@@ -225,6 +225,9 @@ int ParseSingleClass(const char_data *ch) {
 }
 
 int WhichClass(char abbr) {
+    if (abbr=='\0')
+        return -1;
+  
     char* ptr = strchr(pc_class_abbrev, abbr);
 
     return (NULL == ptr) ? -1 : ptr - pc_class_abbrev;
