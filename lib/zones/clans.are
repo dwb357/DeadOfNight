@@ -1527,7 +1527,7 @@ You are standing on a desert island.  Inface, it looks exactly as a
 desert island should.  There is a small palm tree in the center with
 exactly 2 coconuts on it.
 ~
-0 1536 3
+0 512 3
 D0
 ~
 ~
@@ -1727,6 +1727,10 @@ against Bannor, in another realm.  His pennance has been to shade the
 repair man.
 ~
 0 576 0
+D0
+~
+~
+0 0 7710
 D2
 ~
 ~
@@ -1879,6 +1883,246 @@ D5
 ~
 ~
 0 0 7637
+S
+#7708
+The Foyer~
+You have entered into a grand foyer with a vaulted,
+high ceiling that disappears into the darkness above.
+The floor beneath your feet is a smooth, dark stone
+covered by a thin sheet of fine mist that does not
+stir much as you walk upon it. The entire room seems
+to whisper of ancient secrets as if to suggest that
+this place has been here since the beginning of time.
+Although you're sure that no one else is here, you
+can't shake the eerie feeling that you are being
+watched...
+~
+0 584 0
+D5
+~
+~
+0 0 7709
+S
+#7709
+Inland Sea Road~
+  As you trudge down the Inland Sea Road, the Great Inland Sea lies to
+the south and forested hills lie to the north.  A watchtower stands here,
+a rope dangling to the ground.
+~
+0 0 2
+D1
+~
+~
+0 0 31002
+D2
+~
+~
+0 0 31004
+D4
+A small rope hangs from the bottom of a watchtower, dangling to the
+ground.
+~
+rope~
+11 0 7708
+S
+#7710
+Small Path~
+As you Walk out into the Thick Jungle you notice a small path. Having no
+where else to turn you decide to follow it. You Seem to notice there is a
+Large Building to the north. It seems to be a large temple of some kind.
+~
+0 576 3
+D0
+~
+~
+0 0 7711
+D2
+~
+~
+0 0 7697
+E
+temple~
+Yes it is a Temple. But it Looks so old. With the Creepers growing up the
+sides you wonder how long this temple has been here.
+~
+S
+#7711
+In Front of the Temple~
+This temple seems Old beyond all count. You wonder who could have Built
+this place. It seems to be a Large cone shape going straight up into the
+sky. There is a large cresant moon on the top with a Small opening in it.
+Now why would there be an Opening in that?There is also a sign here which
+seems to be made out of silver. It's a bit tarnished but you think you
+can make out whats on it.
+~
+0 576 1
+D0
+~
+~
+0 0 7712
+D2
+~
+~
+0 0 7710
+E
+sign~
+Temple Of the Silver Moon.
+All True Belivers in the Lunarians May enter.
+Unbelivers will pay with the penalty of death!
+
+~
+S
+#7712
+Entrance of the Temple~
+As you enter the temple the words of great deeds fill your ears. This
+Place seems of Special Mystic powers. A place of heroics that the world
+has and will see again. You wonder who would have taken so much time to
+have Built this place.
+~
+0 584 0
+D0
+~
+~
+0 0 7713
+D2
+~
+~
+0 0 7711
+S
+#7713
+Hall of Heroes~
+In this room you see a statue. It has a name under it that reads Luther.
+This must be the great warrior Luther. This heroic figure was a member of
+the ruling force of the Lunarians. To this day he is honored with a place
+in the Hall of Heroes.
+~
+0 584 0
+D0
+~
+~
+0 0 7714
+D1
+~
+~
+0 0 7715
+D2
+~
+~
+0 0 7712
+D3
+~
+~
+0 0 7716
+D4
+~
+~
+0 0 7717
+E
+statue~
+This is Luther. With his mighty arms and huge heart he strode forth and
+gave battle to evil and helped the less fortunate. With his dashing good
+looks women would faint at his sight and men would wish to be him.
+~
+S
+#7714
+Hall of Heroes~
+In this room you see a statue of a slim elf. This could only be Bannor,
+leader and founder of the Lunarians. As you look at this statue something
+strange happens. It appears as if the statue has been magiced to morph
+into a tree. Who has enough money to use this much magic on a simple
+statue?
+~
+0 584 0
+D2
+~
+~
+0 0 7713
+E
+statue~
+Ahh Bannor. There is much to say and so little space. Leader of the
+Lunarians and of the neutral path. A powerful druid that fought for
+balance in the world. It is said that he was of bad temper and many
+disliked him. But a noble figure none the less. This hall was rumoured to
+be made by him so he could leave a lasting mark on the world.
+~
+S
+#7715
+Hall of Heroes~
+Here is a statue of a small gnome. The plaque underneth tells you this is
+Halon. You remember that this cleric was one of the greatest Lunarians in
+history. His bold deeds and actions living far past him into legend. Many
+a deed is told of him saving or helping Bannor in the many deeds of the
+Lunarians. He also was part of the ruling body.
+~
+0 584 0
+D3
+~
+~
+0 0 7713
+E
+statue~
+Halon the Great cleric. His deeds and action live unto legend. He was
+huge overnight. Though seldom seen today his deeds of helping newbies are
+great. Many a time you could see him killing kings guards with lower 
+people to help them in there careers.
+~
+S
+#7716
+Hall of Heroes~
+Here is a mighty figure of time past. It is of a half-orc and the plaque
+reads Elsdragon. This ranger of lore had a mighty heart. Though it spread
+to evil at times as much as good his intentions to the Lunarians have
+always been clear. This mighty figure has always representing the
+Lunarians ruling body with honor and dignity.
+~
+0 584 0
+D1
+~
+~
+0 0 7713
+E
+statue~
+Though with a checkered past this man has more then earned his place with
+the known heroes. His evil along with the good he contained have forged
+him into a true blade of Lunarians might.
+~
+S
+#7717
+The Stairway~
+As you Climb the stairway you notice how much higher it looks from the
+inside then the outside. Must just be a trick of the eye. Down you see is
+the Hall Of Heroes. This is where all the mightiest Lunarians have their
+statue.
+~
+0 584 0
+D4
+~
+~
+0 0 7718
+D5
+~
+~
+0 0 7713
+S
+#7718
+Telescope Room~
+Here on the top of the temple lies a mighty telescope. So that is what the
+opening is for. There is also a Cleric here. He looks at you and says his
+name is Adon. Why does that seems familiar? He says you can <buy> spells
+from him.
+~
+0 584 0
+D5
+~
+~
+0 0 7717
+E
+telescope~
+As you look toward the telescope Adon motions for you to take a look out
+of it. As you do you see many silver creatures sliping across the surface.
+Wait those are dragons. Much like the one that Bannor got to guard the
+bank. You wonder how Bannor ever got to the moon?
+~
 S
 #MOBILES
 #7600
@@ -2153,37 +2397,6 @@ P
 blocker clan up solarian
 P
 generic_paladin
-#7621
-lunarian guard psi~
-a Lunarian guard~
-A man dressed completely in grey stands here.
-~
-An intelligent looking man stands here, dressed from head to toe in a
-grey garb, indicitive of his beliefs.
-~
-65550 0 0 A 4
-50 -29 -29 50d8+1721 5d8+28
--1 0 0 1
-7 7 4 0 7168 0
-P
-generic_psi
-P
-blocker clan down lunarians
-#7622
-lunarian guard paladin~
-a Lunarian Guard~
-A man dressed completely in grey leaps to attack.~
-A muscular man of faith stands before you, bulging with muscles.  His
-armor is all a uniform grey color, symbolizing his beliefs.
-~
-65550 67371136 0 A 4
-50 -29 -29 50d8+1721 5d8+28
--1 0 0 1
-7 7 4 0 7168 0
-P
-generic_paladin
-P
-blocker clan down lunarians
 #7623
 lunarians Kung Pow~
 Kung Pow~
@@ -2211,7 +2424,7 @@ repairing some armor.  You see bursts of green light as he concentrates
 intensely on working the dings and dents out of some armor.  Bannor must
 have some druidic lore to craft such a servant!
 ~
-10 0 0 A 4
+33554442 0 0 A 4
 50 -29 -29 50d8+1721 5d8+28
 -1 1500 1300000 48
 7 7 4 0 0 1
@@ -2315,6 +2528,25 @@ P
 generic_warrior
 S
 Do you have anything you need repaired?~
+#7631
+lunarians Adon merc cleric~
+Adon the cleric~
+Adon is here, contemplating his existance.
+~
+Adon you know where that name comes from. This is the mighty Adon. He
+along with Bannor formed this clan. You heard that he was banished by the
+gods to another plane. Maybe Bannor in his love for Adon saved him. At
+any rate it appers he now resides in the Temple of the Silver Moon
+helping his fellow clan mates out.
+~
+10 128 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+325 0
+7 7 1
+P
+caster_for_hire
+P
+generic_cleric
 #7661
 black hand thief guard~
 A Thief Guard~
@@ -3214,6 +3446,10 @@ M 0 7624 1 7697		; repair guy
 M 0 7626 1 7696		; receptionist
 M 0 7628 2 7685		; guard warrior
 M 0 7628 2 7685		; guard warrior
+M 0 7631 1 7718		; merc cleric adon
+* watchers
+D 0 7709 4 1		; close entrance outside
+D 0 7708 5 1		; close entrance inside
 * All Done, All Through
 S
 #SHOPS
