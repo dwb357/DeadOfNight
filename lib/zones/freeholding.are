@@ -521,9 +521,9 @@ valuable, and worthless junk that he sells to those wishing immortal
 intervention.
 ~
 66 0 0 A 3
-45 20 20 1d4 1d3
+45 20 20 30000 45d100
 4000 0
-7 7 1
+7 7 4 0 2048 0
 P
 shop_keeper
 S
