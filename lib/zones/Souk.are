@@ -337,7 +337,7 @@ his room.  There is no telling where it ends.
 D1
 ~
 ~
-0 -1 6799
+1 -1 6799
 D2
 ~
 ~
@@ -619,10 +619,6 @@ Cleaning crews must not come this way, as the dust has built up along
 the supports, and in the corners of the passage. 
 ~
 41 9 0
-D0
-~
-~
-0 -1 6767
 D1
 ~
 ~
@@ -648,14 +644,6 @@ D1
 ~
 ~
 0 -1 6786
-D2
-~
-~
-0 -1 6783
-D3
-~
-~
-0 -1 6767
 S
 #6786
 Hidden Passage~
@@ -666,18 +654,10 @@ little, with the scent of some unidentifiable spice wafting through
 the passage. 
 ~
 41 9 0
-D0
-~
-~
-0 -1 6767
-D1
-~
-~
-0 -1 6783
 D2
 ~
 ~
-0 -1 6787
+1 -1 6787
 D3
 ~
 ~
@@ -696,7 +676,7 @@ women.
 D0
 ~
 ~
-0 -1 6786
+9 -1 6786
 D3
 ~
 ~
@@ -714,10 +694,6 @@ D1
 ~
 ~
 0 -1 6762
-D3
-~
-~
-0 -1 6789
 S
 #6789
 The Sewers~
@@ -729,10 +705,6 @@ who quickly relieve the poor souls of their pocket change while they
 are passed out. 
 ~
 41 1 4
-D1
-~
-~
-0 -1 6788
 D3
 ~
 ~
@@ -753,10 +725,6 @@ D1
 ~
 ~
 0 -1 6789
-D2
-~
-~
-0 -1 6790
 S
 #6791
 The Sewers~
@@ -765,6 +733,10 @@ the city's sewer system, and you manage to resist the temptation to
 take a really good luck at what exactly it is you're walking in. 
 ~
 41 1 6
+D0
+~
+~
+0 0 6809
 D1
 ~
 ~
@@ -919,7 +891,7 @@ D0
 D3
 ~
 ~
-0 -1 6767
+9 -1 6767
 E
 tapestry wall silk~
 A slight breeze seems to be ruffling this tapestry.  Everywhere else in the
@@ -1133,10 +1105,10 @@ tales of more experienced adventurers.  Suddenly, you hear a growl.
 Obviously, the room is not unguarded...... 
 ~
 41 512 0
-D0
+D2
 ~
-~
-9 0 6861
+grate~
+9 0 6791
 D4
 ~
 trapdoor~
@@ -1873,111 +1845,6 @@ Malacca Sighted!~
 trading port! 
 ~
 41 4 -1 60 6800 1 0
-S
-#6861
-In a secret passage~
-This tunnel must lead out of Malacca.
-~
-76 5 0
-D0
-~
-~
-0 0 6862
-D2
-~
-~
-9 0 6809
-S
-#6862
-In a secret passage~
-You are leaving Malacca via underground tunnel.
-~
-76 5 0
-D0
-~
-~
-0 0 6863
-D2
-~
-~
-0 0 6861
-S
-#6863
-You see a light at the end of the tunnel~
-Its right there ----)
-~
-76 5 0
-D0
-~
-~
-0 0 6864
-D2
-~
-~
-0 0 6862
-S
-#6864
-The tunnel surfaces~
-Well, it has brought you up somewhere, its not Malacca, but I dont think
-its Kansas either, Toto.
-~
-76 4 0
-D2
-~
-~
-0 0 6863
-D4
-~
-~
-0 0 6865
-S
-#6865
-Aboveground~
-You cant see much of anything, at least nothing you recognize.  There is a
-forest to the north.
-~
-76 0 0
-D0
-~
-~
-0 0 6866
-D5
-~
-~
-0 0 6864
-S
-#6866
-Outside a forest~
-You are standing outside of a forest.  Not a remarkable one, just a forest.
-There is a sign stuck in the dirt.
-~
-76 0 0
-D0
-~
-~
-0 0 6867
-D2
-~
-~
-0 0 6865
-E
-sign~
-A monastary lies within these woods.
-~
-S
-#6867
-On a forest path~
-The trees surround you.  You can make out a building in the north.
-~
-76 0 0
-D0
-~
-~
-0 0 6900
-D2
-~
-~
-0 0 6866
 S
 #MOBILES
 #6750
