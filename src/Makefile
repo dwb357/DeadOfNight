@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1996/01/27 05:41:17 $
-#  $Revision: 1.22 $
+#  $Date: 1996/02/06 08:08:42 $
+#  $Revision: 1.23 $
 #
 
 C = cc
@@ -36,7 +36,7 @@ PROFILE =
 OPTIMIZE = -O2
 SYMBOLS = -g
 LIBRARIES =
-OTHER_CFLAGS = -Wall -Wno-switch
+OTHER_CFLAGS = -Wall -Wno-switch -Wno-unused
 CFLAGS = $(OPTIMIZE) $(SYMBOLS) $(PROFILE) $(SYS_CFLAGS) $(OTHER_CFLAGS)
 CXXFLAGS = $(CFLAGS)
 LDFLAGS = $(PROFILE) $(SYS_LDFLAGS)
