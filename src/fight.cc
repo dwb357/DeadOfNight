@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/22 05:12:43 $
-*  $Revision: 1.120 $
+*  $Date: 1998/01/28 02:41:53 $
+*  $Revision: 1.121 $
 */
 
 #include "config.h"
@@ -3004,7 +3004,7 @@ int DamageItem(struct char_data *ch, struct obj_data *o, int num)
     else if (ITEM_TYPE(o) == ITEM_WEAPON) 
     {
 	o->value[2] -= num;
-	if (o->value[2] < 0)
+	if (o->value[2] <= 0)
 	    return TRUE;
     }
 
