@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/09 05:45:21 $
-*  $Revision: 1.161 $
+*  $Date: 1998/11/18 06:42:24 $
+*  $Revision: 1.162 $
 */
 
 #include "config.h"
@@ -1789,6 +1789,8 @@ void DamageMessages( struct char_data *ch, struct char_data *v, int dam,
       
 	if(i < MAX_MESSAGES)
 	{
+	    obj_data* weapon = ch->equipment[WEAR_ONHAND];
+
 	    nr=dice(1,fight_messages[i].number_of_attacks);
 
 	    for(j=1,messages=fight_messages[i].msg;(j<nr)&&(messages);j++)
@@ -1797,35 +1799,35 @@ void DamageMessages( struct char_data *ch, struct char_data *v, int dam,
 	    if (!IS_NPC(v) && IS_IMMORTAL(v)) {
 		if(v != ch)
 		    act(messages->god_msg.attacker_msg, 
-			FALSE, ch, ch->equipment[WEAR_ONHAND], v, TO_CHAR);
+			FALSE, ch, weapon, v, TO_CHAR);
 		act(messages->god_msg.victim_msg, 
-		    FALSE, ch, ch->equipment[WEAR_ONHAND], v, TO_VICT);
+		    FALSE, ch, weapon, v, TO_VICT);
 		act(messages->god_msg.room_msg, 
-		    FALSE, ch, ch->equipment[WEAR_ONHAND], v, TO_NOTVICT);
+		    FALSE, ch, weapon, v, TO_NOTVICT);
 	    } else if (dam == 0) {
 		if(v != ch)
 		    act(messages->miss_msg.attacker_msg, 
-			FALSE, ch, ch->equipment[WEAR_ONHAND], v, TO_CHAR);
+			FALSE, ch, weapon, v, TO_CHAR);
 		act(messages->miss_msg.victim_msg, 
-		    FALSE, ch, ch->equipment[WEAR_ONHAND], v, TO_VICT);
+		    FALSE, ch, weapon, v, TO_VICT);
 		act(messages->miss_msg.room_msg, 
-		    FALSE, ch, ch->equipment[WEAR_ONHAND], v, TO_NOTVICT);
+		    FALSE, ch, weapon, v, TO_NOTVICT);
 	    } else if (GET_POS(v) == POSITION_DEAD) {
 		if(v != ch)
 		    act(messages->die_msg.attacker_msg, 
-			FALSE, ch, ch->equipment[WEAR_ONHAND], v, TO_CHAR);
+			FALSE, ch, weapon, v, TO_CHAR);
 		act(messages->die_msg.victim_msg, 
-		    FALSE, ch, ch->equipment[WEAR_ONHAND], v, TO_VICT);
+		    FALSE, ch, weapon, v, TO_VICT);
 		act(messages->die_msg.room_msg, 
-		    FALSE, ch, ch->equipment[WEAR_ONHAND], v, TO_NOTVICT);
+		    FALSE, ch, weapon, v, TO_NOTVICT);
 	    } else {
 		if(v != ch)
 		    act(messages->hit_msg.attacker_msg, 
-			FALSE, ch, ch->equipment[WEAR_ONHAND], v, TO_CHAR);
+			FALSE, ch, weapon, v, TO_CHAR);
 		act(messages->hit_msg.victim_msg, 
-		    FALSE, ch, ch->equipment[WEAR_ONHAND], v, TO_VICT);
+		    FALSE, ch, weapon, v, TO_VICT);
 		act(messages->hit_msg.room_msg, 
-		    FALSE, ch, ch->equipment[WEAR_ONHAND], v, TO_NOTVICT);
+		    FALSE, ch, weapon, v, TO_NOTVICT);
 	    }
 	}
     }
