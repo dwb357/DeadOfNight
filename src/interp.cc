@@ -1,6 +1,6 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/05/01 06:54:33 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:32 $
 *  $Revision: 1.42 $
 */
 
@@ -90,8 +90,6 @@ int PIRATENUM = 0;
 int PIRATEQST = 0;
 int DISASTER = 0;
 int DISASTERNUM = 0;
-int START_LEVEL = 3;
-int START_GOLD = 2500;
 
 char* AUTH_MESSAGE =
 "--------------->>>>>>>>>>>>>>>>>>>ATTENTION<<<<<<<<<<<<<<<<<----------------\n\r\n\r"
