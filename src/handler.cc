@@ -3,9 +3,9 @@
  *  Usage: Various routines for moving about objects/players               *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/03/26 05:10:19 $
-*  $Revision: 1.32 $
+*  $Author: dwb $
+*  $Date: 1996/04/22 00:29:05 $
+*  $Revision: 1.33 $
  ************************************************************************* */
 
 #include "config.h"
@@ -687,11 +687,11 @@ void extract_char(struct char_data *ch)
     
     if (!IS_PC(ch))
     {
-	free_char(ch);
+	delete ch;
     }
     else if(!t_desc)
     {
-	free_char(ch);
+	delete ch;
     }
     else if (t_desc)
     {

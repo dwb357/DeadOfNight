@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/17 20:34:33 $
-*  $Revision: 1.43 $
+*  $Date: 1996/05/22 05:34:33 $
+*  $Revision: 1.44 $
 ************************************************************************* */
 
 #include "config.h"
@@ -461,7 +461,6 @@ void spell_clone(byte level, struct char_data *ch, int type,
             act("You fail to clone $p and destroy it!",
                 TRUE, ch, obj, 0, TO_CHAR);
 
-            obj_from_char(obj);
             extract_obj(obj);
 
         } else {

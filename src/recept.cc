@@ -1,6 +1,6 @@
 /*
 *  $Author: egreen $
-*  $Date: 1996/03/26 05:10:22 $
+*  $Date: 1996/05/17 20:34:35 $
 *  $Revision: 1.13 $
 */
 
@@ -217,10 +217,7 @@ struct char_data* LoadChar(struct char_data* ch, const char* name, int parts)
 /*    setvbuf(fp, 0, _IOFBF, 8192); */
 	
     if(!ch)
-    {
-	CREATE(ch, struct char_data, 1);
-	clear_char(ch);
-    }
+	ch = new char_data;
     
     if(!ch->aliases)
 	clear_aliases(ch);
@@ -231,7 +228,7 @@ struct char_data* LoadChar(struct char_data* ch, const char* name, int parts)
     if(read_player(ch, fp, parts))
     {
 	print_log("%s: Error reading char %s", strerror(errno), name);
-	free_char(ch);
+	delete ch;
 	ch = NULL;
     }
 

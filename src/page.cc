@@ -2,7 +2,7 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: egreen $
-*  $Date: 1996/03/26 05:10:21 $
+*  $Date: 1996/05/17 20:34:34 $
 *  $Revision: 1.8 $
  */
 
@@ -245,7 +245,7 @@ void add_page(struct char_data* from, char* to, char* message)
 	else if((tmp_ch = LoadChar(0, to, READ_PLAYER)) != 0)
 	{
 	    found = IS_GOD(tmp_ch);
-	    free_char(tmp_ch);
+	    delete tmp_ch;
 	    if(!found)
 	    {
 		send_to_char("No pages for mortals\n\r", from);

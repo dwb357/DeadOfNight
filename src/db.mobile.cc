@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/04/18 23:18:40 $
-*  $Revision: 1.33 $
+*  $Date: 1996/05/19 05:06:24 $
+*  $Revision: 1.34 $
  */
 
 #include "config.h"
@@ -15,6 +15,7 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
+#include <assert.h>
     
 #include "structs.h"
 #include "db.h"
@@ -43,6 +44,10 @@
 #include "utils.h"
 #include "timers.h"
 #include "util_str.h"
+#include "spells.h"
+#include "track.h"
+
+#define PROMPT_DELAY		3
 
 /* globals */
 long mob_count=0;
@@ -99,17 +104,16 @@ struct char_data* make_mobile(int nr, int type)
     else
 	rl = nr;
     
-#if 0
+    if((rl < 0) || (rl > top_of_mobt))
+	return NULL;
+
     if(!mob_index[rl].proto)
 	mob_index[rl].proto = read_mobile(rl);
     
     if(mob_index[rl].proto)
-	mob = clone_mobile((struct char_data*) mob_index[rl].proto);
+	mob = new char_data((struct char_data*) mob_index[rl].proto);
     else
 	mob = 0;
-#else
-    mob = read_mobile(rl);
-#endif
     
     if(mob)
 	char_to_world(mob);
@@ -158,9 +162,8 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
     virt = virt_mobile(nr);
     
     fseek(mob_f, mob_index[nr].pos, 0);
-  
-    CREATE(mob, struct char_data, 1);
-    clear_char(mob);
+
+    mob = new char_data;
     
     /***** String data *** */
   
@@ -692,98 +695,6 @@ int MobVnum( struct char_data *c)
   return(0);
 }
 
-struct char_data* clone_mobile(struct char_data* mob)
-{
-    struct char_data*	clone;
-    int			i;
-    
-    clone = create_mobile();
-    
-    /* copy the majority of the fields */
-    *clone = *mob;
-    
-    /* fix up opinion fields */
-    clone_opinion(&clone->hates);
-    clone_opinion(&clone->fears);
-    
-    /* fix up strings */
-    clone->name = ss_share(clone->name);
-    clone->short_descr = ss_share(clone->short_descr);
-    clone->long_descr = ss_share(clone->long_descr);
-    if(clone->title)
-	clone->title = ss_share(clone->title);
-    if(clone->sounds)
-	clone->sounds = ss_share(clone->sounds);
-    if(clone->distant_snds)
-	clone->distant_snds = ss_share(clone->distant_snds);
-    if(clone->prompt)
-	clone->prompt = str_dup(clone->prompt);
-    clone->hostname = 0;
-    
-    /* just to make sure... */
-    clone->binding = 0;
-    clone->binded_by = 0;
-    clone->ridden_by = 0;
-    clone->mounted_on = 0;
-    clone->followers = 0;
-    clone->master = 0;
-    clone->fighting = 0;
-    clone->hunting = 0;
-    
-    /* clone all the skills */
-    if(clone->skills)
-    {
-	CREATE(clone->skills, struct char_skill_data, MAX_SKILLS);
-	memcpy(clone->skills, mob->skills, 
-	       MAX_SKILLS * sizeof(struct char_skill_data));
-    }
-    
-    /* no affects yet */
-    clone->affected = 0;
-    
-    /* no equipment */
-    for(i = 0 ; i < MAX_WEAR ; ++i)
-	clone->equipment[i] = 0;
-    clone->carrying = 0;
-    
-    /* not connected */
-    clone->desc = 0;
-    clone->orig = 0;
-    clone->curr = 0;
-    clone->next_in_room = 0;
-
-    /* no timers */
-    for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i)
-	clone->timers[i] = 0;
-    
-    /* copy the special procs */
-    SpecialProc** dest = &clone->specials;
-    for(SpecialProc* p = mob->specials ; p ; p = p->next)
-    {
-	SpecialProc* n;
-	
-	CREATE(n, SpecialProc, 1);
-	*n = *p;
-	
-	*dest = n;
-	dest = &n->next;
-
-	n->extra = 0;
-    }
-    *dest = 0;
-    
-    return clone;
-}
-
-struct char_data* create_mobile(void)
-{
-    struct char_data*	mob;
-    
-    CREATE(mob, struct char_data, 1);
-    clear_char(mob);
-    
-    return mob;
-}
 
 void clone_opinion(Opinion* op)
 {
@@ -842,4 +753,446 @@ void ComputeExp(struct char_data* mob)
 
     // set mob exp to appropriate value
     GET_EXP(mob) = (long) base;
+}
+
+
+void char_data::clear(void)
+{
+    int i;
+
+    
+    myIdent = 0;
+    
+    pwd = NULL;
+    
+    in_room = NOWHERE;
+    board = NULL;
+    
+    immune = 0;
+    M_immune = 0;
+    susc = 0;
+    
+    nr = -1;
+    mult_att = 0;
+    
+    race = 0;
+    
+    hatefield = 0;
+    fearfield = 0;
+    
+    memset(&hates, 0, sizeof(Opinion));
+    memset(&fears, 0, sizeof(Opinion));
+    
+    persist = 0;
+    old_room = NOWHERE;
+    
+    name = NULL;
+    short_descr = NULL;
+    long_descr = NULL;
+    description = NULL;
+    title = NULL;
+    sounds = NULL;
+    distant_snds = NULL;
+    for(i = 0; i < MAX_CLASS; i++)
+	level[i] = 0;
+    for(i = 0; i < MAX_CLASS; i++)
+	high_level[i] = 0;
+    max_level = 0;
+    trust = 0;
+
+    for(i = 0; i < MAX_TONGUE; i++)
+	talks[i] = 0;
+    file_version = 0;
+    sex = 0;
+    attackers = 0;
+    invis_level = 0;
+    
+    delete_flag = 0;
+    clss = 0;
+    weight = 0;
+    height = 0;
+    
+    hometown = 0;
+    birth = 0;
+    logon = 0;
+    played = 0;
+    motd = 0;
+    
+    memset(&abilities, 0, sizeof(struct char_ability_data));
+    
+    flee = 0;
+    
+    mana = 0;
+    max_mana = 0;
+    regen_mana = 0;
+    
+    hit = 0;
+    max_hit = 0;
+    regen_hit = 0;
+    
+    move = 0;
+    max_move = 0;
+    regen_move = 0;
+    
+    armor = 200;
+    hitroll = 0;
+    damroll = 0;
+    
+    parry = 0;
+    
+    gold = 0;
+    bankgold = 0;
+    exp = 0;
+    
+    tick = 0;
+    position = POSITION_STANDING;
+    default_pos = POSITION_STANDING;
+    spells_to_learn = 0;
+    carry_items = 0;
+    damnodice = 0;
+    damsizedice = 0;
+    last_direction = 0;
+
+    for(i = 0; i < 3; i++)
+	conditions[i] = 0;
+    
+    carry_weight = 0;
+    timer = 0;
+    was_in_room = NOWHERE;
+    attack_type = TYPE_HIT;
+    alignment = 0;
+    c_alignment = 0;
+    
+    fighting = 0;
+    hunting = 0;
+    
+    binding = NULL;
+    binded_by = NULL;
+    ridden_by = NULL;
+    mounted_on = NULL;
+
+    god_cmds = 0;
+    
+    affected_by = 0;
+    
+    mob_act = 0;
+    flags = 0;
+
+    for(i = 0; i < 5; i++)
+	apply_saving_throw[i] = 0;
+    
+    prompt_delay = PROMPT_DELAY;
+    prompt = NULL;
+    
+    hostname = NULL;
+
+    skills = NULL;
+    
+    affected = NULL;
+    for(i = 0; i < MAX_WEAR; i++)
+	equipment[i] = 0;
+    
+    carrying = NULL;
+    desc = NULL;
+    orig = NULL;
+    curr = NULL;
+    
+    next_in_room = NULL;
+    
+    followers = NULL;
+    master = NULL;
+    
+    rent_cost = 0;
+    
+    aliases = NULL;
+    freeze = 0;
+    
+    channels = 0;
+
+    memset(&res_info, 0, sizeof(res_info));
+
+    for(i = 0; i < MAX_CHAR_TIMERS; i++)
+	timers[i] = NULL;
+    
+    hunt_info = NULL;
+    
+    other_gate = 0;
+    
+    reply_to = 0;
+
+    specials = NULL;
+}
+
+
+char_data::char_data(void)
+{
+    clear();
+}
+
+
+char_data::char_data(char_data *ch)
+{
+    int i;
+
+    
+    clear();
+
+    //myIdent
+    //pwd
+    //in_room
+    //board
+    
+    immune = ch->immune;
+    M_immune = ch->M_immune;
+    susc = ch->susc;
+    
+    nr = ch->nr;
+    mult_att = ch->mult_att;
+    
+    race = ch->race;
+    
+    hatefield = ch->hatefield;
+    fearfield = ch->fearfield;
+
+    hates = ch->hates;
+    clone_opinion(&ch->hates);
+    fears = ch->fears;
+    clone_opinion(&ch->fears);
+    
+    //persist
+    //old_room
+
+    name = ss_share(ch->name);
+    short_descr = ss_share(ch->short_descr);
+    long_descr = ss_share(ch->long_descr);
+    if(ch->title)
+	title = ss_share(ch->title);
+    if(ch->sounds)
+	sounds = ss_share(ch->sounds);
+    if(ch->distant_snds)
+	distant_snds = ss_share(ch->distant_snds);
+
+    for(i = 0; i < MAX_CLASS; i++)
+	level[i] = ch->level[i];
+    for(i = 0; i < MAX_CLASS; i++)
+	high_level[i] = ch->high_level[i];
+    max_level = ch->max_level;
+    trust = ch->trust;
+
+    for(i = 0; i < MAX_TONGUE; i++)
+	talks[i] = ch->talks[i];
+    file_version = ch->file_version;
+    sex = ch->sex;
+    //attackers
+    invis_level = ch->invis_level;
+    
+    delete_flag = ch->delete_flag;
+    clss = ch->clss;
+    weight = ch->weight;
+    height = ch->height;
+    
+    hometown = ch->hometown;
+    birth = ch->birth;
+    logon = ch->logon;
+    played = ch->played;
+    motd = ch->motd;
+
+    abilities = ch->abilities;
+    
+    flee = ch->flee;
+    
+    mana = ch->mana;
+    max_mana = ch->max_mana;
+    regen_mana = ch->regen_mana;
+    
+    hit = ch->hit;
+    max_hit = ch->max_hit;
+    regen_hit = ch->regen_hit;
+    
+    move = ch->move;
+    max_move = ch->max_move;
+    regen_move = ch->regen_move;
+    
+    armor = ch->armor;
+    hitroll = ch->hitroll;
+    damroll = ch->damroll;
+    
+    parry = ch->parry;
+    
+    gold = ch->gold;
+    bankgold = ch->bankgold;
+    exp = ch->exp;
+    
+    //tick
+    position = POSITION_STANDING;
+    default_pos = POSITION_STANDING;
+    spells_to_learn = ch->spells_to_learn;
+    //carry_items
+    damnodice = ch->damnodice;
+    damsizedice = ch->damsizedice;
+    //last_direction
+
+    for(i = 0; i < 3; i++)
+	conditions[i] = ch->conditions[i];
+    
+    //carry_weight
+    //timer
+    //was_in_room
+    attack_type = ch->attack_type;
+    alignment = ch->alignment;
+    c_alignment = ch->c_alignment;
+    
+    //fighting
+    //hunting
+    
+    //binding
+    //binded_by
+    //ridden_by
+    //mounted_on
+
+    god_cmds = ch->god_cmds;
+    
+    affected_by = ch->affected_by;
+    
+    mob_act = ch->mob_act;
+    flags = ch->flags;
+
+    for(i = 0; i < 5; i++)
+	apply_saving_throw[i] = ch->apply_saving_throw[i];
+    
+    prompt_delay = ch->prompt_delay;
+    if(ch->prompt)
+	prompt = str_dup(ch->prompt);
+    
+    //hostname
+
+    if(ch->skills)
+    {
+	CREATE(skills, struct char_skill_data, MAX_SKILLS);
+	memcpy(skills, ch->skills, 
+	       MAX_SKILLS * sizeof(struct char_skill_data));
+    }
+    
+    //affected
+    //for(i = 0; i < MAX_WEAR; i++)
+    //equipment[i]
+    
+    //carrying
+    //desc
+    //orig
+    //curr
+    
+    //next_in_room
+    
+    //followers
+    //master
+    
+    //rent_cost
+    
+    //aliases
+    freeze = ch->freeze;
+    
+    channels = ch->channels;
+
+    res_info = ch->res_info;
+
+    //for(i = 0; i < MAX_CHAR_TIMERS; i++)
+    //timers[i]
+    
+    //hunt_info
+    
+    //other_gate
+    
+    //reply_to
+
+    SpecialProc** dest = &specials;
+    for(SpecialProc* p = ch->specials ; p ; p = p->next)
+    {
+	SpecialProc* n;
+	
+	CREATE(n, SpecialProc, 1);
+	*n = *p;
+	
+	*dest = n;
+	dest = &n->next;
+
+	n->extra = 0;
+    }
+    *dest = 0;
+}
+
+
+char_data::~char_data(void)
+{
+    struct obj_data* obj;
+    struct affected_type* aff;
+    int i;
+
+    assert(!RIDDEN(this) &&
+	   !MOUNTED(this) &&
+	   !followers &&
+	   !master);
+    
+    ss_free(title);
+    ss_free(long_descr);
+    ss_free(description);
+    ss_free(sounds);
+    ss_free(distant_snds);
+
+    FreeHates(this);
+    FreeFears(this);
+
+    if(aliases)
+    {
+	for(i = 0; i < MAX_ALIAS_SAVE; i++)
+	{
+	    if(aliases->pattern[i])
+		FREE(aliases->pattern[i]);
+	    if(aliases->alias[i])
+		FREE(aliases->alias[i]);
+	}
+	FREE(aliases->pattern[MAX_ALIAS_SAVE]);
+	FREE(aliases);
+    }
+
+    if(skills)
+	FREE(skills);
+
+    if(hostname)
+	FREE(hostname);
+
+    if(pwd)
+	FREE(pwd);
+
+    while((obj = carrying) != 0)
+	extract_obj(obj);
+
+    for(i = 0 ; i < MAX_WEAR ; ++i)
+	if((obj = equipment[i]) != 0)
+	    extract_obj(obj);
+
+    while((aff = affected) != 0)
+	affect_remove(this, aff);
+
+    /* kill the tracking information */
+    if(hunt_info)	path_kill(hunt_info);
+    
+    /* leave this for last for error messages */
+    ss_free(name);
+    ss_free(short_descr);
+
+    /* make sure we don't leave events dangling around */
+    for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i)
+	if(timers[i])
+	{
+	    event_cancel(timers[i], 1);
+	    timers[i] = 0;
+	}
+    
+    /* free the special proc structures */
+    while(SpecialProc* proc = specials)
+    {
+	specials = proc->next;
+	FREE(proc);
+    }
 }

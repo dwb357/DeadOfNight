@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/06 02:29:47 $
-*  $Revision: 1.23 $
+*  $Date: 1996/05/17 20:34:28 $
+*  $Revision: 1.22 $
 ************************************************************************* */
 
 #include "config.h"
@@ -664,7 +664,7 @@ void close_socket(struct descriptor_data *d)
 		    GET_REAL_NAME(d->character) : "unnamed");
 	    slog(buf);
 	    WriteToImmort(buf, d->character->invis_level);
-	    free_char(d->character);
+	    delete d->character;
 	}
     }
   

@@ -3,9 +3,9 @@
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:27 $
-*  $Revision: 1.71 $
+*  $Author: dwb $
+*  $Date: 1996/05/22 22:05:02 $
+*  $Revision: 1.72 $
 ************************************************************************* */
 
 #include "config.h"
@@ -423,7 +423,7 @@ void do_passwd(struct char_data *ch, char *argument, int cmdnum)
        /*
 	* and delete them from memory
 	*/
-       free_char(player);
+       delete player;
    }
 
    send_to_char("Changed\n\r", ch);

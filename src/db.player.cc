@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1996/05/22 22:05:04 $
-*  $Revision: 1.44 $
+*  $Author: egreen $
+*  $Date: 1996/05/23 01:53:51 $
+*  $Revision: 1.45 $
  */
 
 
@@ -19,7 +19,6 @@
 #if USE_unistd
 #include <unistd.h>
 #endif
-#include <assert.h>
 
 #include "structs.h"
 #include "db.h"
@@ -34,7 +33,6 @@
 #include "utility.h"
 #include "spells.h"
 #include "hero.h"
-#include "opinion.h"
 #include "track.h"
 #include "actor.h"
 #include "util_mem.h"
@@ -46,7 +44,6 @@
 #define TANNED_GEAR_WEAPON      6648
 #define BOWYERY_WEAPON          6657
 #define FLETCHERY_ARROW         6659
-#define PROMPT_DELAY		3
 
 static long file_version;
 int player_count = 0;
@@ -54,7 +51,6 @@ int player_count = 0;
 char wizlist[MAX_STRING_LENGTH*2];    /* the wizlist */
 
 /* forward declarations */
-void clear_char(struct char_data *ch);
 DIR* open_sub_dir(char* path, char sub);
 char *ClassTitles(struct char_data *ch, char* buf);
 struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl);
@@ -84,85 +80,6 @@ struct obj_data* map_map_ident(object_map* map, int index);
 *  stuff related to the save/load player system
 *********************************************************************** */
 
-
-/* release memory allocated for a char struct */
-void free_char(struct char_data *ch)
-{
-    struct obj_data* obj;
-    struct affected_type* aff;
-    
-    int i;
-
-    assert(!RIDDEN(ch) &&
-	   !MOUNTED(ch) &&
-	   !ch->followers &&
-	   !ch->master);
-    
-    ss_free(ch->title);
-    ss_free(ch->long_descr);
-    ss_free(ch->description);
-    ss_free(ch->sounds);
-    ss_free(ch->distant_snds);
-
-    FreeHates(ch);
-    FreeFears(ch);
-
-    if(ch->aliases)
-    {
-	for(i = 0; i < MAX_ALIAS_SAVE; i++)
-	{
-	    if(ch->aliases->pattern[i])
-		FREE(ch->aliases->pattern[i]);
-	    if(ch->aliases->alias[i])
-		FREE(ch->aliases->alias[i]);
-	}
-	FREE(ch->aliases->pattern[MAX_ALIAS_SAVE]);
-	FREE(ch->aliases);
-    }
-
-    if(ch->skills)
-	FREE(ch->skills);
-
-    if(ch->hostname)
-	FREE(ch->hostname);
-
-    if(ch->pwd)
-	FREE(ch->pwd);
-
-    while((obj = ch->carrying) != 0)
-	extract_obj(obj);
-
-    for(i = 0 ; i < MAX_WEAR ; ++i)
-	if((obj = ch->equipment[i]) != 0)
-	    extract_obj(obj);
-
-    while((aff = ch->affected) != 0)
-	affect_remove(ch, aff);
-
-    /* kill the tracking information */
-    if(ch->hunt_info)	path_kill(ch->hunt_info);
-    
-    /* leave this for last for error messages */
-    ss_free(ch->name);
-    ss_free(ch->short_descr);
-
-    /* make sure we don't leave events dangling around */
-    for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i)
-	if(ch->timers[i])
-	{
-	    event_cancel(ch->timers[i], 1);
-	    ch->timers[i] = 0;
-	}
-    
-    /* free the special proc structures */
-    while(SpecialProc* proc = ch->specials)
-    {
-	ch->specials = proc->next;
-	FREE(proc);
-    }
-    
-    FREE(ch);
-}
 
 /* clear some of the the working variables of a char */
 void reset_char(struct char_data *ch)
@@ -253,19 +170,6 @@ void reset_char(struct char_data *ch)
 	ch->timers[0] = 0;
 }
 
-/* clear ALL the working variables of a char and do NOT free any space alloc'ed*/
-void clear_char(struct char_data *ch)
-{
-    memset(ch, '\0', sizeof(struct char_data));
-
-    ch->in_room = NOWHERE;
-    ch->was_in_room = NOWHERE;
-    ch->position = POSITION_STANDING;
-    ch->default_pos = POSITION_STANDING;
-    GET_AC(ch) = 200;		/* Basic Armor */
-    ch->prompt_delay = PROMPT_DELAY;
-    ch->attack_type = TYPE_HIT;
-}
 
 void clear_aliases(struct char_data *ch)
 {
@@ -1409,8 +1313,7 @@ struct char_data* ReadPlayer(PlayerDir* pd, int flags)
 
 	setvbuf(fp, 0, _IOFBF, 8196);
 	
-	CREATE(ch, struct char_data, 1);
-	clear_char(ch);
+	ch = new char_data;
 	clear_aliases(ch);
 	SpaceForSkills(ch);
 	

@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/17 20:34:40 $
-*  $Revision: 1.38 $
+*  $Date: 1996/05/22 05:34:34 $
+*  $Revision: 1.39 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -272,8 +272,13 @@ struct alias_data
 };
 
 /* ================== Structure for player/non-player ===================== */
-struct char_data
+class char_data : public game_data
 {
+public:
+    char_data(void);
+    char_data(char_data *ch);
+    ~char_data(void);
+    
     CHARACTER		myIdent;
     
     char *pwd;
@@ -435,6 +440,9 @@ struct char_data
     CHARACTER			reply_to;
 
     SpecialProc*		specials;
+
+private:
+    void clear(void);
 };
 
 

@@ -5,9 +5,9 @@
 *  file: db.h , Database module.                          Part of DIKUMUD *
 *  Usage: Loading/Saving chars booting world.                             *
 *
-*  $Author: dwb $
-*  $Date: 1996/05/20 07:10:13 $
-*  $Revision: 1.18 $
+*  $Author: egreen $
+*  $Date: 1996/05/22 05:34:31 $
+*  $Revision: 1.19 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -69,11 +69,8 @@ void kill_zones(void);
 int create_entry(char *name);
 void zone_update(void);
 void renum_zone_table(void);
-void clear_char(struct char_data *ch);
 void clear_aliases(struct char_data *ch);
-void clear_object(struct obj_data *obj);
 void reset_char(struct char_data *ch);
-void free_char(struct char_data *ch);
 #define fread_string(fl)	__fread_string(fl, __FILE__, __LINE__)
 char *__fread_string(FILE *fl, char* file, int line);
 void completely_cleanout_room(struct room_data* rp);

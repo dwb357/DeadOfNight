@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/05/19 05:08:48 $
-*  $Revision: 1.43 $
+*  $Date: 1996/05/22 05:01:51 $
+*  $Revision: 1.44 $
 */
 
 #include "config.h"
@@ -440,8 +440,7 @@ void nanny_name(struct descriptor_data* d, const char* arg)
     {
 	if(!d->character)
 	{
-	    CREATE(d->character, struct char_data, 1);
-	    clear_char(d->character);
+	    d->character = new char_data;
 	    clear_aliases(d->character);
 	    set_descriptor(d->character, d);
 	}
@@ -609,7 +608,7 @@ void reconnect(struct descriptor_data* d, struct char_data* ch)
 	
     }
     
-    free_char(d->character);
+    delete d->character;
     set_descriptor(ch, d);
     d->character = ch;
     

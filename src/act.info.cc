@@ -3,9 +3,9 @@
  *  Usage : Informative commands.                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/05/09 08:09:06 $
-*  $Revision: 1.66 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:25 $
+*  $Revision: 1.63 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2907,7 +2907,7 @@ void do_last(struct char_data *ch, char *argument, int cmd)
 		    GET_NAME(target), ctime(&target->logon));
 
 	if(loaded)
-	    free_char(target);
+	    delete target;
     }
 }
 void do_read_motd(struct char_data* ch, char* argument, int cmd)
