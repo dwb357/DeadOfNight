@@ -30,7 +30,7 @@ end
 create CGuild
 	number	10
 	name	"Sherwood"
-	master	"Gan"
+	master	"Abbadon"
 	entry	15
 end
 create CGuild
@@ -41,7 +41,7 @@ end
 create CGuild
 	number	13
 	name	"Black Hand"
-	master	"Loner"
+	master	"Dalamar"
 	max	7
 	entry	20
 end
