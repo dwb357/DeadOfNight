@@ -14,6 +14,7 @@ BINS =	\
 	equip \
 	findobj \
 	list \
+	mapwld \
 	purge \
 	syntax
 SCRS =	\
@@ -42,6 +43,7 @@ C_SRCS =list.cc \
 	freerent.cc \
 	findobj.cc \
 	equip.cc \
+	mapwld.c \
 	misc.cc \
 	ident.cc \
 	renum.cc \
@@ -107,6 +109,8 @@ ident:	ident.o
 	$(CXX) $(CFLAGS) ident.o -o ident
 renum:	renum.o safe_ofstream.o
 	$(CXX) $(CFLAGS) renum.o safe_ofstream.o -o renum
+mapwld:	mapwld.o
+	$(CC) $(CFLAGS) mapwld.o -o mapwld
 
 depends:$(HDRS) $(C_SRCS)
 	gcc -M $(CXXFLAGS) $(C_SRCS) > Depends
