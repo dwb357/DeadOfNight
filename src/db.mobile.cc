@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:31 $
-*  $Revision: 1.74.2.1 $
+*  $Date: 1999/12/08 08:57:14 $
+*  $Revision: 1.75 $
  */
 
 #include "config.h"
@@ -286,15 +286,12 @@ char_data* parse_mobile(FILE* mob_f, int nr)
 	    mob->mult_att++;
 	}
     
-        SetRacialAttribs(mob);   /* This sets intrinsic attributes - Rob */
-
 	ptr = fgets(buf, sizeof(buf), mob_f);
     
 	/* The new easy monsters */
     
 	GETN(lev);
 	GET_LEVEL(mob, WARRIOR_LEVEL_IND) = lev;
-	
 	/* lets give these guys some random stats to make things interesting */
 	if(lev<10) 
 	{
@@ -453,8 +450,6 @@ char_data* parse_mobile(FILE* mob_f, int nr)
 	mob->logon  = time(0);
 	mob->weight = 200;
 	mob->height = 198;
-    
-        SetRacialAttribs(mob);   /* This sets intrinsic attribs -Rob */	
 
         for (i = 0; i < 3; i++)
 	    GET_COND(mob, i) = -1;
@@ -563,7 +558,9 @@ char_data* parse_mobile(FILE* mob_f, int nr)
 
     /* make sure max level is recorded correctly */
     SET_MAX_LEVEL(mob);
-
+    SET_MOB_LEVEL(mob);
+    // Level Dependence so moved here;
+    SetRacialAttribs(mob);
 #if BYTE_COUNT
     fprintf(stderr,"Mobile [%d]: byte count: %d\n", mob_index[nr].virt, bc);
 #endif
