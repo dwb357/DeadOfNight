@@ -5,8 +5,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/12/08 08:57:20 $						  *
-*  $Revision: 1.22 $							  *
+*  $Date: 2000/07/30 22:55:41 $						  *
+*  $Revision: 1.23 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -92,7 +92,7 @@ void another_hour(int mode)
 
 	case 11 :
 	    /* mob in this case is for chars */
-	    if((number(1,100)==50) || DISASTER==1) {
+	    if((number(1,100) >= 0 ) || DISASTER==1) {
 		slog("begin Earthquake");
 		send_to_all("The earth starts to shake and rumble...\n\r");
 		send_to_outdoor("You are hit by falling debris from above!\n\r");
@@ -110,12 +110,15 @@ void another_hour(int mode)
 			}
 			else if(!IS_GOD(mob))
 			{
-			    use_hp(mob, number(10, 45));
+			    use_hp(mob, number(100, 100));
 			    update_pos(mob);
 			    if(GET_POS(mob)==POSITION_DEAD) {
-				snprintf(buf, sizeof(buf), "### %s was just killed in the earthquake!\n\r", GET_NAME(mob));
+				/* Colorizes earthquake death messages - Sadis 9/25/01 */
+				act( ACT_RED "### $N was just killed in the earthquake!\n\r" ACT_NORMAL, FALSE, mob, NULL, mob, TO_WORLD | ACT_TO_ROOM );
+				/* Spits earthquake deaths to log */
+				print_log( "%s killed by earthquake at %s(%d).",
+					  GET_NAME( mob ), real_roomp( mob->in_room)->name.data(), mob->in_room );
 				DamageEpilog(NULL, mob);
-				send_to_all(buf);
 			    }
 			}
 		    }
