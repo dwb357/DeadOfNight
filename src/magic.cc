@@ -2,9 +2,9 @@
 *  file: newmagic.c , Implementation of spells.           Forbidden Lands *
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
-*  $Author: dwb $
-*  $Date: 1996/04/19 04:03:26 $
-*  $Revision: 1.38 $
+*  $Author: egreen $
+*  $Date: 1996/04/19 05:47:11 $
+*  $Revision: 1.39 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1427,7 +1427,7 @@ void spell_poly_self(byte level, struct char_data *ch, int type,
    struct char_data *mob, struct obj_data *obj, int poly_type)
 {
   char buf[256];
-
+      
   assert(ch);
 
   if(!ch->desc)
@@ -1484,6 +1484,11 @@ void spell_poly_self(byte level, struct char_data *ch, int type,
       
       mob->max_hit = hits;
   }
+
+  /* set new hp proportional to old */
+  mob->hit = (mob->max_hit * GET_HIT(ch)) /
+      (GET_MAX_HIT(ch) ? GET_MAX_HIT(ch) : 1);
+  mob->hit = MIN(mob->max_hit, MAX(1, mob->hit));
   
   use_mana(mob, 30);
 
