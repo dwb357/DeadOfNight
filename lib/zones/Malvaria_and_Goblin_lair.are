@@ -2621,8 +2621,8 @@ A mandolin~
 A well made mandolin lies here
 ~
 ~
-8 0 16385 0
-0 0 0 0
+25 16 16385 0
+2 0 0 0
 7 100 0
 #16026
 lute~
@@ -2630,8 +2630,8 @@ A lute~
 An old lute lies here
 ~
 ~
-8 0 16385 0
-0 0 0 0
+25 16 16385 0
+2 0 0 0
 7 50 0
 #16027
 harp~
@@ -2639,8 +2639,8 @@ A harp~
 A small harp lies here
 ~
 ~
-8 0 16385 0
-0 0 0 0
+25 16 16385 0
+4 0 0 0
 7 200 0
 #16033
 centipede sandwich~
@@ -2927,3 +2927,4 @@ D 0 16050 0 2        ; The treasure room
 M 0 16200 10 16039
 M 0 16200 10 16044
 S
+#SHOPS

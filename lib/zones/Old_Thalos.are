@@ -1488,8 +1488,8 @@ A silver flute~
 A brilliant silver flute glimmers from beneath a rock.
 ~
 ~
-4 65 16385 6
-17 5 5 28
+25 65 16385 0
+1 0 0 0
 6 10500 3500
 #2255
 talisman demon~
@@ -1754,8 +1754,8 @@ A mandolin~
 A mandolin lies against the wall.
 ~
 ~
-4 64 16385 477
-13 3 3 15
+25 16 16385 0
+2 0 0 0
 10 3000 4000
 #2280
 harp golden~
@@ -1763,15 +1763,15 @@ A golden harp~
 A battered golden harp has been tipped over.
 ~
 ~
-4 64 16385 0
-18 5 5 6
+25 16 16385 0
+4 0 0 0
 20 2500 6700
 #2281
 seal ebony~
 An engraved ebony seal~
 A small, engraved ebony seal is here.~
 ~
-18 0 16385
+18 0 16385 0
 30 0 0 0
 2 500 20
 #2282
@@ -1779,7 +1779,7 @@ seal ivory~
 An engraved ivory seal~
 A small, engraved ivory seal lies here.~
 ~
-18 0 16385
+18 0 16385 0
 31 0 0 0
 2 500 20
 #ZONE
