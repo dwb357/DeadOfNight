@@ -880,6 +880,7 @@ Cosa Nostra~
 30934 15 2
 * AUTHOR: beachhunt@netscape.net
 D 0     30900     0     1    1st secret door (north into hall)
+D 0     30900     5     1    entrance closed
 X 0     30902     30905          removes fake board
 O 0     30902     99     30905    fake board
 X 0     30901     30910          removes real board
