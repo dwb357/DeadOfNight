@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/04/16 09:01:44 $
-*  $Revision: 1.118 $
+*  $Author: dwb $
+*  $Date: 2001/04/21 23:30:27 $
+*  $Revision: 1.119 $
 */
 
 #include "config.h"
@@ -3966,16 +3966,16 @@ protected:
 
 		// are they allowed to have it
 		if(!CanHoldObject(char_holding(obj), obj))
+		{
+		    trackedId = obj->Ident();
 		    break;
+		}
 	    }
 	    END;
 
 	    // nothing to fetch
-	    if(0 == obj)
+	    if(0 == trackedId)
 		return GoHome(targ);
-
-	    // found something to fetch
-	    trackedId = obj->Ident();
 	}
     
 	// find out if the object is now some place allowable
