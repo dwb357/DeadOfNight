@@ -3,8 +3,8 @@
 *  Usage : Spells                                                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/04 05:07:16 $
-*  $Revision: 1.20 $
+*  $Date: 1998/08/15 06:10:12 $
+*  $Revision: 1.21 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -273,6 +273,7 @@
 #define SONG_JUDAS		     235
 #define SONG_DANCING		     236
 
+#define SPELL_DARKNESS		     237
 	
 #define MAX_SKILLS		     300
 

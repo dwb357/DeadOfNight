@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/18 04:33:37 $
-*  $Revision: 1.109 $
+*  $Date: 1998/11/18 19:32:56 $
+*  $Revision: 1.110 $
 ************************************************************************* */
 
 #include "config.h"
@@ -260,6 +260,26 @@ void spell_light (byte level, char_data *ch, int type,
   assert(ch);
 
   if (!(tmp_obj = make_object(BALL_OF_LIGHT, VIRTUAL))) {
+    log ("screwup in create light spell.");
+    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
+    return;
+  }
+
+  tmp_obj->value[2] = -1;  /* eternal light */
+  obj_to_char(tmp_obj,ch);
+
+  act("$n waves $s hands and $p suddenly appears.",TRUE,ch,tmp_obj,0,TO_ROOM);
+  act("You wave your hands and $p suddenly appears.",FALSE,ch,tmp_obj,0,TO_CHAR);
+}
+
+void spell_darkness (byte level, char_data *ch, int type,
+                 char_data *victim,  obj_data *obj)
+{
+  obj_data *tmp_obj;
+
+  assert(ch);
+
+  if (!(tmp_obj = make_object(BALL_OF_DARK, VIRTUAL))) {
     log ("screwup in create light spell.");
     send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
     return;

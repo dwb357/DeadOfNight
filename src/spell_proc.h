@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 03:56:43 $
-*  $Revision: 1.8 $
+*  $Date: 1998/08/02 21:12:41 $
+*  $Revision: 1.9 $
 */
 
 #define MAKE_SPELL(name) \
@@ -38,6 +38,7 @@ MAKE_SPELL(cure_light)
 MAKE_SPELL(cure_light_group)
 MAKE_SPELL(cure_serious)
 MAKE_SPELL(curse)
+MAKE_SPELL(darkness)
 MAKE_SPELL(decay)
 MAKE_SPELL(detect_invisibility)
 MAKE_SPELL(detect_magic)

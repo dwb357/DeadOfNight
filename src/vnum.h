@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/18 00:19:37 $
-*  $Revision: 1.23 $
+*  $Date: 1998/07/19 03:41:10 $
+*  $Revision: 1.24 $
 */
 
 #ifndef VNUM_H
@@ -35,6 +35,7 @@
   *******************/
 
 #define BALL_OF_LIGHT   	415
+#define BALL_OF_DARK		503
 #define MUSHROOM        	478
 #define WATER_BARREL    	479
 #define LONG_SWORD   		486
