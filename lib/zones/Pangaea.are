@@ -303,6 +303,10 @@ on its way for a quick dip in the pond and you are suddenly overcome by
 the sweet aroma of fresh Lilac and Cherry blossoms that hangs in the air.
 ~
 100 524288 3
+D0
+~
+~
+0 0 3818
 D1
 ~
 ~
@@ -2366,6 +2370,20 @@ balance         - find out how much you have in the bank
 ~
 P
 bank
+S
+#3818
+Aramith's Stables~
+You stand in a large penned in area.  There appears to be only one break
+in an otherwise solid fence.  The entranceway, to the south, designed
+such that animals may only pass in or out with the aid of the shepherd. 
+Aramith stands in the center of the pen, mysteriously tending his flock
+without moving.
+~
+0 854704 2
+D2
+~
+~
+0 0 3715
 S
 #MOBILES
 #3700

@@ -2147,7 +2147,7 @@ O 0 7639 1 7664		; board
 O 0 7601 1 7665
 *natural order
 M 0 7662 1 7673		; ewok cleric caster 
-D 0 7667 4 1
+D 0 7667 5 1
 * All Done, All Through
 S
 #SHOPS
