@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/30 00:37:39 $
-*  $Revision: 1.57 $
+*  $Date: 1999/01/25 03:41:17 $
+*  $Revision: 1.58 $
  ************************************************************************* */
 
 #include "config.h"
@@ -167,7 +167,7 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
 	    ch->max_hit += mod;
 	    if(ch->hit > GET_MAX_HIT(ch))
 		ch->hit = GET_MAX_HIT(ch);
-	    if(mod < 0)
+	    if(mod < 0 && add)
 	    {
 		update_pos(ch);
 		if(GET_POS(ch) == POSITION_DEAD)
