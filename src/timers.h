@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/10 00:20:40 $
-*  $Revision: 1.7.4.1 $
+*  $Date: 1999/12/10 03:27:45 $
+*  $Revision: 1.8 $
 ************************************************************************* */
 
 #ifndef __TIMERS__
@@ -25,4 +25,4 @@
 #define SWINDLE_TIMER		12
 #define	MAX_MISC_TIMER		19
 
-#endif __TIMERS__
+#endif /* __TIMERS__ */
