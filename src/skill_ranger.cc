@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/04/30 20:27:23 $
-*  $Revision: 1.24 $
+*  $Date: 1997/06/25 06:22:01 $
+*  $Revision: 1.27 $
 */
 #include "config.h"
 
@@ -588,7 +588,7 @@ void do_bowyery(struct char_data *ch, char *argument, int command)
 	    "$n carefully wets the wood and begins bending it.",
 
 	    "The wood shatters into splinters!\n\r",
-	    "$n gasps in suprise as the limb suddenly shatters!",
+	    "$n gasps in surprise as the limb suddenly shatters!",
 	    
 	    "You slowly bend the limb into the proper shape.\n\r",
 	    "$n smiles broadly as they bend the limb into the proper shape."
