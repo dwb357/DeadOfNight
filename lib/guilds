@@ -99,6 +99,6 @@ end
 create CGuild
         number  26
         name    "Gaia's Path"
-        master  "Regnaltus"
+        master  "Odo"
         entry   25
 end
