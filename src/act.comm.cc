@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:47 $
-*  $Revision: 1.11.2.2 $
+*  $Date: 1997/09/30 01:33:41 $
+*  $Revision: 1.14 $
  ************************************************************************* */
 
 #include "config.h"
@@ -97,24 +97,24 @@ void tell_one(struct char_data *ch, struct char_data *vict,
   who = groupflag ? "the group" : "you";
     
   if(CheckColor(vict)) {
-    sprintf(buf,"%s%s ", ANSI_RED, GET_NAME(ch));
+    snprintf(buf, sizeof(buf), "%s%s ", ANSI_RED, GET_NAME(ch));
     if(IS_SET(ch->mob_act, ACT_POLYSELF))
     {
-      sprintf(buf2,"(%s) ", GET_REAL_NAME(real_character(ch)));
-      strcat(buf,buf2);
+      snprintf(buf2,sizeof(buf2),"(%s) ", GET_REAL_NAME(real_character(ch)));
+      strncat(buf,buf2, sizeof(buf));
     }
-    sprintf(buf2,"%stells %s '%s'%s\n\r",
+    snprintf(buf2,sizeof(buf2),"%stells %s '%s'%s\n\r",
 	    ANSI_GREEN, who, message, ANSI_NORMAL);
-    strcat(buf,buf2);
+    strncat(buf,buf2, sizeof(buf));
   } else {
-    sprintf(buf,"%s ", GET_NAME(ch));
+    snprintf(buf,sizeof(buf),"%s ", GET_NAME(ch));
     if(IS_SET(ch->mob_act, ACT_POLYSELF))
     {
-      sprintf(buf2,"(%s) ", GET_REAL_NAME(real_character(ch)));
-      strcat(buf,buf2);
+      snprintf(buf2,sizeof(buf2),"(%s) ", GET_REAL_NAME(real_character(ch)));
+      strncat(buf,buf2, sizeof(buf));
     }
-    sprintf(buf2,"tells %s '%s'\n\r", who, message);
-    strcat(buf,buf2);
+    snprintf(buf2,sizeof(buf2),"tells %s '%s'\n\r", who, message);
+    strncat(buf,buf2,sizeof(buf));
   }
   send_to_char(buf, vict);
     
