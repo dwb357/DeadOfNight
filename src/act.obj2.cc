@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:18 $
-*  $Revision: 1.36 $
+*  $Date: 1998/11/05 01:33:19 $
+*  $Revision: 1.37 $
 ************************************************************************* */
 
 #include "config.h"
@@ -920,6 +920,7 @@ void do_wear(struct char_data *ch, char *argument, int cmd)
         "wrist", "wrist",
         "onhand",
         "offhand",
+	" loaded",
 	"ear", "ear",
 	"eyes",
 	"hover",
