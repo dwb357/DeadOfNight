@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/07 04:40:41 $
-*  $Revision: 1.17 $
+*  $Date: 1998/01/10 06:33:49 $
+*  $Revision: 1.18 $
 */
 
 #include "config.h"
@@ -235,5 +235,5 @@ int IsLevelOk(struct char_data* ch, struct obj_data* obj)
 
 int default_ac(char_data* ch)
 {
-    return 200 + dex_app[GET_DEX(ch)].defensive;
+    return 200;
 }

@@ -1,11 +1,16 @@
+#ifndef __UTILS_H__
+#define __UTILS_H__
+
 /* ************************************************************************
 *  file: utils.h, Utility module.                         Part of DIKUMUD *
 *  Usage: Utility macros                                                  *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:28 $
-*  $Revision: 1.23 $
+*  $Date: 1998/01/10 05:36:56 $
+*  $Revision: 1.24 $
 ************************************************************************* */
+
+#include "constants.h"
 
 int CAN_SEE(struct char_data *s, struct char_data *o);
 int CAN_SEE_OBJ(struct char_data *ch, struct obj_data *obj);
@@ -98,9 +103,23 @@ bool is_light(struct room_data* rp);
 
 #define GET_RACE(ch)     ((ch)->race)
 
+#define AWAKE(ch) (GET_POS(ch) > POSITION_SLEEPING && \
+		   !IS_AFFECTED(ch, AFF_PARALYSIS) )
+
+#define IS_PC(ch) (!IS_NPC((ch)) || IS_SET((ch)->mob_act, ACT_POLYSELF))
+
+#define IS_GOD(ch)	(IS_PC(ch) && (ch)->god_cmds)
+
+template <class T>
+inline T bound(T lo, T val, T hi)
+{
+    return (val < lo) ? lo : (val > hi) ? hi : val;
+}
+
 #define STAT_BOUND(ch, st)						\
-	MAX(race_info[GET_RACE(ch)].stat_min.st,			\
-	    MIN(race_info[GET_RACE(ch)].stat_max.st, (ch)->abilities.st))
+	bound(race_info[GET_RACE(ch)].stat_min.st,			\
+	      (ch)->abilities.st,					\
+	      race_info[GET_RACE(ch)].stat_max.st)
 
 #define GET_STR(ch)     (IS_GOD(ch) ? 30 : STAT_BOUND(ch, str))
 
@@ -112,7 +131,22 @@ bool is_light(struct room_data* rp);
 
 #define GET_CON(ch)     (IS_GOD(ch) ? 30 : STAT_BOUND(ch, con))
 
-#define GET_AC(ch)      (MAX(-200, MIN(200, (ch)->armor)))
+inline int GET_RAW_AC(char_data* ch)
+{
+    return (ch->armor
+	    + (AWAKE(ch) ? dex_app[GET_DEX(ch)].defensive : 0)
+	    + ((GET_POS(ch) != POSITION_STANDING) ? 40 : 0));
+}
+
+inline int GET_AC(char_data* ch)
+{
+    return bound(-200, GET_RAW_AC(ch), 200);
+}
+
+inline int GET_ARMOR(char_data* ch)
+{
+    return ch->armor;
+}
 
 #define GET_HIT(ch)     ((ch)->hit)
 
@@ -149,9 +183,6 @@ bool is_light(struct room_data* rp);
 #define GET_INVIS_LEV(ch)	((ch)->invis_level)
 
 #define GET_TRUST(ch)	(IS_GOD(ch) ? (ch)->trust : 0)
-
-#define AWAKE(ch) (GET_POS(ch) > POSITION_SLEEPING && \
-		   !IS_AFFECTED(ch, AFF_PARALYSIS) )
 
 void WAIT_STATE(struct char_data* ch, int cycle);
 
@@ -210,8 +241,6 @@ void WAIT_STATE(struct char_data* ch, int cycle);
 #define IS_IMMORTAL(ch)	(IS_PC(ch) ? IS_GOD(ch) : \
                          IS_SET((ch)->mob_act, ACT_IMMORTAL))
 
-#define IS_GOD(ch)	(IS_PC(ch) && (ch)->god_cmds)
-
 int IS_POLICE(struct char_data* ch);
 
 #define IS_CORPSE(obj) (GET_ITEM_TYPE((obj))==ITEM_CONTAINER && \
@@ -238,8 +267,6 @@ bool CAN_GO_HUMAN(struct room_data* rp, int door);
 
 #define FIGHTING(ch)	((ch)->fighting != 0)
 
-#define IS_PC(ch) (!IS_NPC((ch)) || IS_SET((ch)->mob_act, ACT_POLYSELF))
-
 extern int EXP_TO_LEVEL(struct char_data* ch, int level);
 
 #define IS_UID_CHAR(str)	((str)[0] == '#' && (str)[1] == 'c')
@@ -248,3 +275,4 @@ extern int EXP_TO_LEVEL(struct char_data* ch, int level);
 
 #include "regen.h"
     
+#endif
