@@ -76,3 +76,9 @@ create CGuild
 	max	7
 	entry	20
 end
+create CGuild
+	number 	14
+	name	"Lunarians"
+	master	"Bannor"
+	entry 	15
+end
