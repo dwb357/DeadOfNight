@@ -204,9 +204,9 @@ void help_data::FindHelpEntry( const char* key,
       }*/
       matched++;
     }
-    if( key[matched] == 0 && matched == strlen(entry->key)) {
+
+    if( strcmp( key, entry->key ) == 0 && strlen(key) == strlen(entry->key ) )
       exact_match = (help_data*) (entry->data);
-    }
 
     /* if its a partial match, put it on the vector */
     if( !key[matched] ) {
@@ -220,6 +220,7 @@ void help_data::FindHelpEntry( const char* key,
 
 void do_help(COMMAND_ARGS) {
   char buf[MAX_STRING_LENGTH];
+  char arg[MAX_STRING_LENGTH];
   
   int exact_match = 0;
   int num_partial = 0;
@@ -238,9 +239,15 @@ void do_help(COMMAND_ARGS) {
   if( !*argument )
     argument = "help";
 
+  int u;
+  for( u = 0 ; u < strlen(argument) ; u++ )
+    arg[u] = toupper(argument[u]);
+
+  arg[u] = '\0';
+
   help_data* exact = new help_data();
   vector <help_data*> partials;
-  exact->FindHelpEntry( argument, exact , partials );
+  exact->FindHelpEntry( arg, exact , partials );
 
   exact_match = exact->keywordCount();
   num_partial = partials.size();
@@ -267,6 +274,9 @@ void do_help(COMMAND_ARGS) {
     sprintf(buf,"YAY!\n\r");
     send_to_char(buf,ch);
     sprintf(buf,"There are %d other matching help files.\n\r",trusted.size()-1);
+    send_to_char(buf,ch);
+  } else {
+    sprintf(buf,"There are %d matching help files.\n\r",trusted.size());
     send_to_char(buf,ch);
   }
 
