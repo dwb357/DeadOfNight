@@ -1714,11 +1714,16 @@ You stand at the entrance to a forest.  Evidence of death and decay are
 everywhere.  An old sign, covered with mushrooms and slime molds, was
 hammered into a large stump.  The letters are just barely legible.
 ~
-0 0 2
+0 4 2
 D3
 ~
 ~
 0 0 16167
+D2
+
+~
+~
+0 0 2358
 E
 sign~
 This forest was once housed the Druid Circle for this part of the realm.
