@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1995/11/24 06:21:49 $
-#  $Revision: 1.17 $
+#  $Date: 1995/11/25 14:37:58 $
+#  $Revision: 1.18 $
 #
 
 C = cc
@@ -106,11 +106,13 @@ DMS_C =  \
 	magicutils.$C \
 	mobact.$C \
 	modify.$C \
+	ns.$C \
 	occur.$C \
 	newsaves.$C \
 	page.$C \
 	parse.$C \
 	periodic.$C \
+	process.$C \
 	recept.$C \
 	sblock.$C \
 	shop.$C \
@@ -179,11 +181,13 @@ HDRS =	\
 	modify.h \
 	multiclass.h \
 	newsaves.h \
+	ns.h \
 	occur.h \
 	opinion.h \
 	page.h \
 	parse.h \
 	periodic.h \
+	process.h \
 	race.h \
 	recept.h \
 	ringlog.h \
