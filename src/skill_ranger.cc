@@ -36,6 +36,7 @@
 #include "util_mem.h"
 #include "craft.h"
 #include "vnum.h"
+#include "ringlog.h"
 
 /*** ranger skills ***/
 
@@ -681,48 +682,75 @@ void do_track(COMMAND_ARGS) {
     WAIT_STATE(ch, PULSE_VIOLENCE*1);
 }
 
-int track(char_data *ch) {
-    char_data* vict;
+#define TRACK_SUCCESS	"##You have found your target!\n\r"
+#define TRACK_FAILURE	"##You have lost the trail!\n\r"
+
+int track(char_data *ch) 
+{
+    char_data*  vict = NULL;
+    const char*	mesg;
     int code;
 
-    if(!ch)
+    // error checking
+    if(!ch || !ch->hunt_info)
         return -1;
 
-    if(!ch->hunt_info)
-        return -1;
-
-    vict = FindChar(ch->hunt_info->victim);
-
-    if (vict ? ch->in_room == vict->in_room
-            : ch->in_room == ch->hunt_info->dest) {
-        if(vict && vict->mob_act & ACT_LURKER)
-            send_to_char("##You have lost the trail!\n\r", ch);
-        else
-            send_to_char("##You have found your target!\n\r",ch);
-
-killtrack:
-        if(ch->hunt_info)
-            ClearHunt(ch);
-        return -1;
+    // if we're tracking somebody, make sure they still exist
+    if(0 != ch->hunt_info->victim)
+    {
+	// if they no longer exist, or they don't exist on this plane,
+	// the trail's been lost
+	if((NULL == (vict = FindChar(ch->hunt_info->victim))) ||
+	   (vict->mob_act & ACT_LURKER))
+	{
+	    send_to_char(TRACK_FAILURE, ch);
+	    ClearHunt(ch);
+	    return -1;
+	}
+	
+	// if we're in the room with our victim, we've got success
+	if(ch->in_room == vict->in_room)
+	{
+	    send_to_char(TRACK_SUCCESS, ch);
+	    ClearHunt(ch);
+	    return -1;
+	}
     }
 
-    if((code = path_dir(ch->in_room, ch->hunt_info)) == -1) {
-        send_to_char("##You have lost the trail.\n\r",ch);
-        goto killtrack;
+    // if we're just moving to a room, see if we've gotten there
+    else if(ch->in_room == ch->hunt_info->dest) 
+    {
+	send_to_char(TRACK_SUCCESS, ch);
+	ClearHunt(ch);
+	return -1;
     }
 
-    if(vict) {
-        if(IsHumanoid(vict))
-            print_ch(ch, "##You see a faint trail of footprints to the %s\n\r",
-                     dirs[code]);
-        else if(IsOoze(vict))
-            print_ch(ch, "##You see a faint slime trail to the %s\n\r",
-                     dirs[code]);
-        else
-            print_ch(ch, "##You see a faint trail to the %s\n\r",
-                     dirs[code]);
+    // check the cached path info to see if we can figure out an
+    // appropriate direction to head
+    if(-1 == (code = path_dir(ch->in_room, ch->hunt_info)))
+    {
+	send_to_char(TRACK_FAILURE, ch);
+	ClearHunt(ch);
+	return -1;
     }
 
+    // we have a direction, figure out what kind of trail it is 
+    if(0 != vict)
+    {
+	if(IsHumanoid(vict))
+	    mesg = "trail of footprints";
+	else if(IsOoze(vict))
+	    mesg = "slime trail";
+	else
+	    mesg = "trail";
+
+	// mumble something about which way to go
+	print_ch(ch, "##You see a faint %s to the %s\n\r", mesg, dirs[code]);
+    }
+    else
+	print_ch(ch, "##Your destination lies to the %s\n\r", dirs[code]);
+
+    // return the appropriate direction
     return code;
 }
 
