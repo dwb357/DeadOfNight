@@ -2138,7 +2138,7 @@ M 0     11910     1     11933    aragorn
 E 1     11905     0     16    aragorn's sword
 G 2     11906     10          strange metal ball
 M 0     11911     1     11931    sam
-E 1     11909     0     16    sam's dagger
+E 1     11909     0     17    sam's dagger
 G 2     11925     15          scroll of sanctuary
 E 3     11917     0     16    stolen sword
 M 0     11912     3     11926    sneaking creature
