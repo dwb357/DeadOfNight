@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1997/02/06 08:16:46 $
-*  $Revision: 1.9 $
+*  $Author: egreen $
+*  $Date: 1997/03/07 07:16:40 $
+*  $Revision: 1.10 $
 */
 #include "config.h"
 #include "structs.h"
@@ -190,9 +190,9 @@ int generic_mage(struct char_data *targ, struct char_data *ch,
 		 SpecialProc *sp)
 {
     static int fight[][MAX_SET_SIZE] = { 
+	{SPELL_DISPEL_MAGIC, 0},
 	{SPELL_ICE_STORM, SPELL_CHAIN_ELECTROCUTION, SPELL_ACID_RAIN,
 	 SPELL_LAVA_STORM, 0},
-	{SPELL_DISPEL_MAGIC, 0},
 	{SPELL_ELECTRIC_FIRE, SPELL_ACID_BLAST, SPELL_FIREBALL,
 	 SPELL_FROST_CLOUD, 0},
 	{SPELL_CHILL_TOUCH, SPELL_BURNING_HANDS, SPELL_SHOCKING_GRASP,

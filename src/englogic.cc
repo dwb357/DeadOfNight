@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/04 05:23:35 $
-*  $Revision: 1.17 $
+*  $Date: 1998/02/02 08:08:50 $
+*  $Revision: 1.18 $
 */
 
 #include "config.h"
@@ -330,15 +330,14 @@ int logic_dispel_magic (struct char_data *ch, struct char_data *vict)
 {
    if (GET_MAX_LEVEL(ch)>=GET_MAX_LEVEL(vict))
       if (IS_AFFECTED(vict, AFF_SANCTUARY) ||
-          affected_by_spell(vict, SPELL_SANCTUARY) ||
           IS_AFFECTED(vict, AFF_FIRESHIELD) ||
-          affected_by_spell(vict, SPELL_FIRESHIELD) ||
 	  affected_by_spell(vict, SPELL_WARD_FIRE) ||
 	  affected_by_spell(vict, SPELL_WARD_COLD) ||
 	  affected_by_spell(vict, SPELL_WARD_ELEC) ||
 	  affected_by_spell(vict, SPELL_WARD_ENERGY) ||
 	  affected_by_spell(vict, SPELL_WARD_ACID) ||
-          affected_by_spell(vict, SPELL_STONE_FIST))
+          affected_by_spell(vict, SPELL_STONE_FIST) ||
+	  affected_by_spell(vict, SPELL_HASTE))
       return (3);
    return (0);
 }
