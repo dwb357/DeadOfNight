@@ -286,17 +286,22 @@ Sisyphus~
 Sisyphus of Corinth stands here, guarding the gate.
 ~
 The once tyrannical King of Corinth has been consigned to barring
-unqualified characters from entering the Tower.  A Sisyphean task
-indeed.
+unqualified characters from entering the Tower.  A Sisyphean task indeed.
 ~
-3 0 1000 A 2
-30 -4 -4 720 4d4+18
+3 0 1000 A 4
+45 -20 -20 45d8+1383 5d8+23
 6000 110000
-8 8 1
+-1 -1 1
 P
 blocker sisyphus west <10
 P
 generic_warrior
+S
+
+~
+F
+
+~
 #OBJECTS
 #1106
 bread~
