@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/08/08 20:58:38 $
-*  $Revision: 1.27 $
+*  $Date: 1997/08/13 03:30:32 $
+*  $Revision: 1.28 $
 */
 #include "config.h"
 
@@ -57,6 +57,8 @@ public:
 	m_vict = to_vict;
 	m_room = to_room;
 	m_char = to_char;
+
+	m_inroom = 0;
     };
 
 
@@ -127,7 +129,6 @@ public:
     }
 
 protected:
-    int		m_mob;
     int		m_inroom;
     int		m_direction;
     const char*	m_vict;
