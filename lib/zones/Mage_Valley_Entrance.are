@@ -1056,7 +1056,7 @@ S
 #2094
 Cramped Fissure~
   You've managed to work yourself into a narrow spot in the fissure. 
-From here you can see both a dark recess in the rock where the crack
+>From here you can see both a dark recess in the rock where the crack
 deepens and down to an area where there's a little more space.  It is
 quite cool here, and if it weren't for the fact that you are wedged
 between a rock and a hard place, you might even be comfortable. 
@@ -2597,7 +2597,7 @@ S
 ~
 #ZONE
 #211
-Mage Valley Entrance~
+Mage Valley Caverns~
 2164 40 2
 M 0     2065     3     2076    ; a desert coyote
 M 0     2065     3     2075    ; a desert coyote

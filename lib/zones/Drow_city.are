@@ -864,17 +864,15 @@ D0
 ~
 ~
 0 0 2219
-D1
-
-~
-~
-0 0 2212
 D2
 ~
 ~
 0 0 2210
+D1
+~
+~
+0 0 2212
 D3
-
 ~
 ~
 0 0 2215
@@ -887,13 +885,7 @@ and west.  As you look down the hallway you can make out one or two
 figures moving away from you. 
 ~
 34 9 0
-D1
-
-~
-~
-0 0 2213
 D3
-
 ~
 ~
 0 0 2211
@@ -914,10 +906,6 @@ D1
 ~
 ~
 0 0 2214
-D3
-~
-~
-0 0 2212
 S
 #2214
 Long Hallway~
@@ -968,7 +956,7 @@ D1
 D2
 ~
 ~
-1 -1 2217
+0 0 2217
 D3
 ~
 ~
@@ -982,10 +970,9 @@ were known for neatness.
 ~
 34 9 0
 D0
-
 ~
 ~
-1 -1 2215
+0 0 2216
 S
 #2218
 Long Hallway~
@@ -1201,8 +1188,9 @@ S
 #2231
 Slave Pen~
   Rotten meat and breads lie about the floor while shackles hang from the
-walls.  The room reeks of death.  You almost become nauseated and decide
-to leave the room since you were obviously too late to save the slaves. 
+walls.  The room reeks of death.  The smell is nauseating, and you might
+as well leave the room since you were obviously too late to save the
+slaves. 
 ~
 34 9 0
 D2

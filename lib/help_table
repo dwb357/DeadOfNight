@@ -1,3 +1,177 @@
+"PKILLING" "PLAYER KILL" "PLOOT" "PLAYER LOOT" "PSTEAL" "PLAYER STEAL" "ANTISOCIAL BEHAVIOR" "ABUSE"
+
+  Pkilling, pstealing, and plooting are the acts of killing, stealing
+from, or looting the corpses of other playing characters.  While these
+acts are allowed on the Dead of Night, they are also considered
+antisocial behavior and as such are watched by the immortal staff.
+Excessive, abusive, or cross-character attacks may get you in trouble
+with the imms and result in anything from a warning to a permanent
+site-ban depending on circumstances and at the imms discretion.
+
+  So why allow these things at all?  The Dead of Night is set in a
+fantasy world, where the players are adventurers of various type.  A
+certain amount of danger adds to the scope of role play (not everyone is
+nice all the time, and who ever heard of a thief who didn't steal?),
+makes the world a more interesting, more 'realistic' place and adds
+challenge to the game.  The Dead of Night has a 'bounty' system, where
+players who pkill or psteal in civilized areas are judged 'wanted' and
+hunted and killed by the bounty hunters, another in-character consequence
+of pstealing or pkilling.  And, of course, if you choose to pkill, loot
+or steal you also take the risk that your victim or their friends or
+relatives will hunt you down in revenge.
+
+  As a side note on pkilling - there is often debate on whether a person
+should be able to pkill a person in revenge for that person pkilling
+them.  If someone kills you, you're dead, right?  So how can you kill
+them for killing you?  This is one of the areas where realism is
+impossible simply because of game mechanics.  After all, when a player
+dies on the DoN, they aren't really dead - they wind up in the Portal of
+Creation, often very angry with whomever sent them there.  Different
+players use different methods to deal with this inconsistency - some play
+by the 'one-kill' rule, where if someone kills you, you cannot take
+revenge on your killer yourself and are 'out' of whatever war or conflict
+you were in.  Some people give their characters a sort of 'voluntary
+amnesia', where the character doesn't really remember what happened for a
+period of time after being pkilled, which gives them a chance to calm
+down (both IC and OOC!).  And, of course, some people will happily take
+revenge on whoever killed them without a second thought.
+
+  There is no hard-and-fast rule about revenge killing on the Dead of
+Night, though we do encourage people to take whatever time necessary to
+prevent out of character feelings from influencing their decision.  And,
+of course, players will be held responsible for their actions - if a
+conflict escalates to the point where the immortals are forced to get
+involved, saying 'They started it!' is unlikely to help.
+
+SEE ALSO:  MULTIPLAY, ROLE PLAY, RULES
+#
+"ROLE PLAY" "RP" "ROLEPLAY"
+
+  Role play is the act of making a character as much a 'real' person as
+possible.  To some extent, anyone playing in a MUD role plays, and the
+character played may be nothing whatsoever like the person playing it.
+Role play is encouraged on the Dead of Night but not required, and we ask
+that you respect the fact that other people may not want to RP to the
+same degree as you, or may be just learning how to role play and not be
+entirely comfortable with it.  Don't intentionally try to mess up
+people's RP, and if you're a hard-core role player, don't try to force
+other people into your game.
+
+  Be aware that you can get killed because of your role play, and in most
+cases this is not abuse.  Think about the way your actions will be seen -
+if you come up to someone and slap them, or threaten them, or insult
+them, it is very possible they may decide to kill you for your actions.
+On the other hand, you are also responsible for they type of character
+you create and certain characters are not appropriate for the Dead of
+Night.  A character who kills anyone who looks at them, for example, has
+probably crossed the line between role play and abuse.  USING ROLE PLAY
+AS AN EXCUSE FOR ANTISOCIAL BEHAVIOR WILL NOT BE TOLERATED.
+
+  Some Suggestions for New Role-Players
+
+  +++ Pick a name that is appropriate for DoN's medieval/fantasy
+      setting.  For more information on choosing names, download the
+      'tips' file from the Dead of Night website
+      (http://dead.greenwing.com/Starting.shtml) under Creating a
+      Character.
+  +++ Make a description!  Your description is often the first thing
+      people notice when they look at you, and can tell a lot about a
+      character.  See Help Description for more information about how to
+      make one.
+  +++ Think about the history of your character, their likes and
+      dislikes, and their goals.  The more you think of your character as
+      if they were a real person, the more depth your character will
+      have.
+  +++ Allow your character to evolve, learn and grow.  Real people
+      change with their experiences, so do pretend people!  You might
+      start out with an elf who things herself superior to all lesser
+      races... but if a half-orc bests her in the arena or a human saves
+      her life, that might change her perspective a little.  Remember
+      that slow changes are more realistic than fast ones though - your
+      evil cleric might wake up one day having 'seen the light' and
+      decide to devote himself to serving others - but it's much more
+      likely that small influences will cause small changes in behavior,
+      that will change your characters likes, dislikes and behavior.
+  +++ Use the set name and set title commands to give depth to your
+      character.  Once you have reached your 21st level you can change
+      your name title and description for example, from "Joe the human"
+      to "Sir Joe, Knight Defender of Midgaard".
+  +++ Work within the limitations the game sets.  Most everyone wants
+      their character to be strong and respected - but the fact is that
+      everyone starts out weak, unequipped and unknown.  If you try to
+      role-play a powerful, arrogant character at level one, you have to
+      expect that people won't be terribly impressed, and some of them
+      will want to put you in your place.
+  +++ Make use of emotes and socials!  But realize if you go around
+      licking everyone you see you aren't going to be taken seriously and
+      if you slap someone they may take offense.
+  +++ There's nothing wrong with being silly, but realize that if your
+      description, name or title aren't serious people will often not
+      take your role play seriously.  Use these tools to create the image
+      that you want for your character.
+  +++ Make use of existing clans - all clans role play within a theme,
+      and part of their purpose is to give people a direction to their
+      RP.  La Cosa Nostra, for example, role play a mafia-type
+      organization, while the Kindred role play a society of vampires.
+      You can use these existing themes to role play a character either
+      with a theme (a newly turned vampire who has just come to Pangaea)
+      - or against a theme (a lawful police type warrior determined to
+      break the mafia's hold on the city).  Most clans are extremely
+      tolerant of people playing within their theme and happy to help
+      people learn to role play.  However, if you choose to role play
+      against a theme you run a much higher risk of being killed because
+      of your role play.
+
+See also:  CLANS, EMOTE, SOCIAL, DESCRIPTION, TITLE
+#
+"DESCRIPTION"
+
+Syntax: desc
+
+  The description command puts you into a text editor which lets you
+customize the description for your character.  Type desc at the prompt,
+followed by a short description of what your character looks like.  Hit
+<enter> after each line, and when you are finished put the @ symbol on a
+blank line to save your description.  You have approximately four
+80-character lines of text to write your description; anything after that
+will be truncated.
+
+  Your description should include what your character looks like, but
+shouldn't include actions, equipment, or assumptions about what whomever
+is looking at you may think or feel.  'You feel a chill run down your
+spine when you look at this black-clad vampire.' may sound great at first
+glance - but if you're wearing white armor it becomes silly, and someone
+who is fifty levels above you isn't likely to be very frightened.
+
+See Also: NOTEBOARD
+#
+"BOARD" "NOTEBOARD"
+
+Syntax: look board
+        read <message #>
+        remove <message #>
+        write <message title>
+
+  There are several boards available in various places throughout the
+land where notes may be left for other players:  pc/pc, Imm/pc letters,
+clan boards and Imm boards.  The primary two are the PC/PC board and the
+IMM/PC board, located in rooms at the Pangaea Inn as well as other
+prominent places throughout the realms.
+
+  Only Immortals (and clan leaders from their own clan boards) can remove
+messages from a board, and only clan members can read or write on private
+clan boards.  Similar goes to the builders.
+
+  If you create a note, you can edit it using the lineeditor dot commands
+before you save and post the note.  If you have already saved a message
+and want it removed, you may page an immortal (for example - page any
+could you please remove my message from the PC/PC board?) and ask them to
+remove it.  Immortals are not able to edit messages, however - if you
+want to change your message you will have to ask for it to be removed and
+then re-write it from the beginning.
+
+See also: LINEEDITOR
+#
 "MULTIPLAYING" "CROSSING CHARACTERS"
 
   Multiplaying is, simply put, using one of your characters in any way to
@@ -3214,25 +3388,34 @@ See Also: SET
 #
 "CLANS"
 
+   The purpose of clans is to provide a role play theme for the mud.  A
+clan should have a definable in-character purpose that is consistent to
+all members.  They should have sufficient restrictions (either by race,
+class, sex, alignment or RP) that eligibility is limited.  All clans are
+required to role play to a certain degree, although how strictly role
+play is enforced is up to the sponsor. Clans are NOT a place for a group
+of out-of-character friends to have a private channel, board and hall!
+
   All potential clans must find an immortal sponsor.  In other words, if
 you have an idea for a clan, and the 50 million coin bribe with which to
 purchase a clan, you should try to convince one of the immortals to
 sponsor your clan.  They will have a part in the ongoing maintenance of
-the clan, insofar as they will have the authority to ensure that the clans
-follow their chosen path.  An immortal may sponsor only one clan.  To find
-out which immortals are already formally sponsoring a clan, make use of
-the 'clans' command.
+the clan, insofar as they will have the authority to ensure that the
+clans follow their chosen path.  An immortal may sponsor only one clan.
+To find out which immortals are already formally sponsoring a clan, make
+use of the 'clans' command.
 
   More information can be found on the Dead of Night web site, at the
 following address:  http://dead.greenwing.com/dead/don_about_clans.htm
 
   Any questions you have about clans in general can be directed to
-Conan either on the mud, or through:
-	clans@dead.greenwing.com
+Kyara either on the mud, or through:
+
+        clans@dead.greenwing.com
 
   We appreciate your understanding.
 
-See Also:  CLAN REQUIREMENTS
+See also: CLAN REQUIREMENTS
 #
 "Amazons"
 
@@ -3331,6 +3514,7 @@ your message should change - eg isn't to aren't.  So if you want it to
 look flawless you will have to use some skill.
 #
 "CLAN REQUIREMENTS"
+
   Each clan must go through a process after a sponsor is found who
 supports the initial concept.  This process is intended to ensure that
 clans will have purpose, and appeal to players.  Through extending the
@@ -3338,20 +3522,24 @@ process of clan creation, the clans at Dead of Night should thrive, and
 provide a better atmosphere for role playing.  Clans will be expected 
 to be based on role-playing, such that clans will not exist for purely 
 out of character goals.
+
   During the approval process, the sponsor and leader should both be 
-available to speak with Conan, to discuss the workings of  the clan.  Our
+available to speak with Kyara, to discuss the workings of the clan.  Our
 purpose is to identify potential problems and address solutions.  The
 clan charter will also be discussed.  This is a document which outlines
 the inner workings of the clan more specifically than the help file.
-Inner workings include, but are not restricted to: the differences between
-various aclan levels within the clan, and  a mechanism for change of
-leadership.  Among other things, this document includes what is expected
-of its members and sponsor.  This need not be available outside the
-clan, but is required before the clan will be created.
+Inner workings include, but are not restricted to: the differences
+between various aclan levels within the clan, and  a mechanism for change
+of leadership.  Among other things, this document includes what is
+expected of its members and sponsor.  This need not be available outside
+the clan, but is required before the clan will be created.
+
   Further, each of the aclan commands, unless the defaults are 
 sufficient, should have an associated aclan level requirement.  The max 
 aclan level is also alterable, if that is also needed to fit your 
 clan.
+
+See also: CLANS
 #
 "BURNING HANDS"
 Type:   spell

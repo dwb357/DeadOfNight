@@ -316,7 +316,7 @@ a small blue flame~
 A small blue flame burns coolly on the ground.
 ~
 ~
-1 33620160 81921 1073742604
+1 33620160 16385 1073742604
 0 0 -1 0
 1 12000 12000
 A
@@ -1510,9 +1510,9 @@ X 0     5202     5252
 O 0     5202     0     5252    ; Stiehl
 M 0     5207     1     5253    ; Allanon
 G 1     5201     1          ; a mithril key
-E 2     5211     0     16    ; A small blue flame
+E 2     5211     0     17    ; A small blue flame
 E 3     5209     0     2    ; a Druid's ring
 E 4     5207     0     5    ; A Druid's robe
-E 5     5210     0     17    ; The book of druid history
+G 5     5210     0          ; The book of druid history
 D 0     5253     5     1    ; The Secret Library of the Druids
 S
