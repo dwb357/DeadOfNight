@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2003/04/14 20:53:11 $
-*  $Revision: 1.55 $
+*  $Author: dwb $
+*  $Date: 2003/04/14 21:00:06 $
+*  $Revision: 1.56 $
 */
 
 #include "system.h"
@@ -491,6 +491,9 @@ Board::Message::Message(const DOMElement* element)
     // remove leading \n\r
     size_t it = mBody.find_first_not_of("\n\r");
     mBody.erase(0, it);
+
+    for(size_t pos = 0 ; string::npos != (pos = mBody.find('\n', pos)) ; pos++)
+	mBody.replace(pos, 1, "\n\r");
 }
 
 Board::Message::Message(const Message& src)
@@ -513,8 +516,15 @@ DOMElement*	Board::Message::BuildDOM(DOMDocument* doc) const
     setAttribute(doc, element, "date", mDate);
     setAttribute(doc, element, "subject", mSubject);
 
-    element->appendChild(doc->createTextNode(gLF));
-    element->appendChild(doc->createTextNode(XMLTranscode(mBody)));
+    string		body(mBody);
+    size_t		pos;
+
+    while(string::npos != (pos = body.find('\r', 0)))
+	body.replace(pos, 1, "");
+
+    body.replace(0, 0, "\n");
+
+    element->appendChild(doc->createTextNode(XMLTranscode(body)));
     
     return element;
 }
