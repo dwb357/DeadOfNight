@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/12/20 21:07:25 $
-*  $Revision: 1.39 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:50 $
+*  $Revision: 1.40 $
 */
 #include "config.h"
 
@@ -228,7 +228,7 @@ void do_consecrate(COMMAND_ARGS) {
         ;
     else {
         print_log("%s consecrating %s (%ld)",
-                  GET_NAME(ch), rp->name.data(), rp->number);
+                  GET_REAL_NAME(ch), rp->name.data(), rp->number);
         consecrate*	e = new consecrate(ch, false);
         e->process(0);
     }
