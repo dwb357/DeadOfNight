@@ -2380,6 +2380,8 @@ The mage guildmaster is here, studying his scrolls.
 6 6 1
 P
 mage_guildmasters
+P
+death_knell
 #3701
 cleric guildmaster low~
 The Guildmaster~
@@ -2392,6 +2394,8 @@ The cleric guildmaster is here, saying his devotions.
 6 6 1
 P
 cleric_guildmasters
+P
+death_knell
 #3702
 warrior guildmaster low~
 The Guildmaster~
@@ -2404,6 +2408,8 @@ The warrior guildmaster is here, fencing with shadows.
 6 6 1
 P
 warrior_guildmasters
+P
+death_knell
 #3703
 thief guildmaster low~
 The Guildmaster~
@@ -2416,6 +2422,8 @@ The thief guildmaster is here, you think.
 6 6 1
 P
 thief_guildmasters
+P
+death_knell
 #3704
 paladin guildmaster low~
 The Guildmaster~
@@ -2428,6 +2436,8 @@ The paladin guildmaster is here, saying her prayers.
 7 7 2
 P
 paladin_guildmasters
+P
+death_knell
 #3705
 druid guildmaster low~
 The Guildmaster~
@@ -2440,6 +2450,8 @@ The druid guildmaster is here, kissing a frog.
 7 7 2
 P
 druid_guildmasters
+P
+death_knell
 #3706
 psi guildmaster low~
 The Guildmaster~
@@ -2452,6 +2464,8 @@ The psi guildmaster is here, staring into space.
 7 7 2
 P
 psi_guildmasters
+P
+death_knell
 #3707
 ranger guildmaster low~
 The Guildmaster~
@@ -2464,6 +2478,8 @@ The ranger guildmaster is here, munching on leaves and squirrels.
 6 6 1
 P
 ranger_guildmasters
+P
+death_knell
 #3708
 shifter guildmaster low~
 The Guildmaster~
@@ -2476,6 +2492,8 @@ The shifter guildmaster is here, braiding her legs.
 6 6 2
 P
 shifter_guildmasters
+P
+death_knell
 #3710
 mage guard low~
 The guildguard~

@@ -1001,6 +1001,8 @@ magic clothing, and she is surrounded by a blue shimmering aura.
 8 8 2
 P
 mage_guildmasters
+P
+death_knell
 #1215
 sylune low cleric guildmaster~
 Sylune the cleric~
@@ -1015,6 +1017,8 @@ Sylune has a peaceful loving look, and is surrounded by a white aura.
 8 8 1
 P
 cleric_guildmasters
+P
+death_knell
 #1216
 maaril low thief guildmaster~
 Maaril the thief~
@@ -1030,6 +1034,8 @@ in poor clothing, giving the appearance of a dirty beggar.
 8 8 2
 P
 thief_guildmasters
+P
+death_knell
 #1217
 wulfgar low warrior guildmaster~
 Wulfgar the warrior~
@@ -1045,6 +1051,8 @@ leads.
 8 8 1
 P
 warrior_guildmasters
+P
+death_knell
 #1218
 akash low mage guildguard~
 Akash the mage guildguard~

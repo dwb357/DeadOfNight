@@ -2953,6 +2953,8 @@ An old man peering through ancient tomes rests here.
 8 8 1
 P
 mage_guildmasters
+P
+death_knell
 #1697
 cleric guildmaster~
 the retired cleric guildmaster~
@@ -2966,6 +2968,8 @@ An older man wrapped in purple, long-flowing robes meditates here.
 8 8 1
 P
 cleric_guildmasters
+P
+death_knell
 #1698
 warrior guildmaster~
 the retired warrior guildmaster~
@@ -2980,6 +2984,8 @@ train you.
 8 8 1
 P
 warrior_guildmasters
+P
+death_knell
 #1699
 thief guildmaster~
 the retired thief guildmaster~
@@ -2995,6 +3001,8 @@ left ear.  "We will now begin", is all he says.
 8 8 1
 P
 thief_guildmasters
+P
+death_knell
 #1700
 Thalos baker~
 the new Thalos baker~

@@ -1842,6 +1842,8 @@ clothing, and is surrounded by a blue shimmering aura.
 8 8 2
 P
 mage_guildmasters
+P
+death_knell
 #1451
 fzoul mid cleric guildmaster~
 Fzoul the cleric~
@@ -1856,6 +1858,8 @@ Fzoul has a peaceful loving look, and is surrounded by a white aura.
 8 8 1
 P
 cleric_guildmasters
+P
+death_knell
 #1452
 balhiir mid thief guildmaster~
 Balhiir the thief~
@@ -1871,6 +1875,8 @@ in poor clothing, giving the appearance of a dirty beggar.
 8 8 2
 P
 thief_guildmasters
+P
+death_knell
 #1453
 durnan mid warrior guildmaster~
 Durnan the warrior~
@@ -1886,6 +1892,8 @@ has led.
 8 8 1
 P
 warrior_guildmasters
+P
+death_knell
 #1454
 zrie mid druid guildmaster~
 Zrie the druid~
@@ -1900,6 +1908,8 @@ council of druids, many still seek him out for his wisdom and knowledge.
 8 8 1
 P
 druid_guildmasters
+P
+death_knell
 #1455
 daryth mid ranger guildmaster~
 Daryth the ranger~
@@ -1915,6 +1925,8 @@ with great agility.
 8 8 1
 P
 ranger_guildmasters
+P
+death_knell
 #1456
 strom mid paladin guildmaster~
 Strom the paladin~
@@ -1930,6 +1942,8 @@ faith with vigor and devotion.
 8 8 1
 P
 paladin_guildmasters
+P
+death_knell
 #1457
 arunsun mid psionist guildmaster~
 Arunsun the psionist~
@@ -1946,6 +1960,8 @@ more devastating.
 8 8 1
 P
 psi_guildmasters
+P
+death_knell
 #1458
 emilither~
 Emilither~
@@ -2367,6 +2383,8 @@ of his features as he turns to face you.
 8 8 2
 P
 shifter_guildmasters
+P
+death_knell
 #OBJECTS
 #1450
 tool picks lock~
