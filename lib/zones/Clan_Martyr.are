@@ -34,7 +34,7 @@ truly make his day if you buy something expensive.
 -1 0 0 4
 7 7 1
 P
-shop keeper
+shop_keeper
 S
 
 ~
@@ -55,7 +55,7 @@ arcane as the supreme power of the unknown flows through her.
 -1 0 0 1
 7 7 2
 P
-caster for hire
+caster_for_hire
 S
 
 ~
@@ -1290,7 +1290,7 @@ D4
 ~
 11 0 30331
 P
-room saver
+room_saver
 S
 #LAYOUT
 30300 1 300 100 350 150
@@ -1383,7 +1383,7 @@ S
 #ZONE
 #30300
 martyrs hall~
-30374 30 2
+30399 30 2
 *                      ************************load mobiles*********************************
 *                      ATTN:  Imp
 *                      Please confirm the load limit on mobiles.
