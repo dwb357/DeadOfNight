@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: egreen $
-*  $Date: 1997/07/01 01:57:12 $
-*  $Revision: 1.90 $
+*  $Date: 1997/07/03 00:26:52 $
+*  $Revision: 1.91 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2710,21 +2710,18 @@ void do_spells(struct char_data *ch, char *argument, int cmd)
   
     for (i = 1, spell = spell_list ; spell->name ; spell++, i++)
     {
-	if(IS_GOD(ch))
-	{
-	    sb.printf("S%c %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
-		      spell->targets & TAR_SKILL ? 'k' : 'p',
-		      spell->number, spell->name,
-		      spell->min_level[MAGE_LEVEL_IND],
-		      spell->min_level[CLERIC_LEVEL_IND], 
-		      spell->min_level[WARRIOR_LEVEL_IND],
-		      spell->min_level[THIEF_LEVEL_IND],
-		      spell->min_level[PALADIN_LEVEL_IND],
-		      spell->min_level[DRUID_LEVEL_IND],
-		      spell->min_level[PSI_LEVEL_IND],
-		      spell->min_level[RANGER_LEVEL_IND],
-		      spell->min_level[SHIFTER_LEVEL_IND]);
-	}
+	sb.printf("S%c %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
+		  spell->targets & TAR_SKILL ? 'k' : 'p',
+		  spell->number, spell->name,
+		  spell->min_level[MAGE_LEVEL_IND],
+		  spell->min_level[CLERIC_LEVEL_IND], 
+		  spell->min_level[WARRIOR_LEVEL_IND],
+		  spell->min_level[THIEF_LEVEL_IND],
+		  spell->min_level[PALADIN_LEVEL_IND],
+		  spell->min_level[DRUID_LEVEL_IND],
+		  spell->min_level[PSI_LEVEL_IND],
+		  spell->min_level[RANGER_LEVEL_IND],
+		  spell->min_level[SHIFTER_LEVEL_IND]);
     }
 
     sb.page_string(ch);
@@ -3093,11 +3090,12 @@ void do_delete(struct char_data* ch, char* arg, int cmd)
 {
     struct char_data*	target;
 
-    if (!IS_PC(ch) || !ch->desc)
+    if (IS_NPC(ch) || !ch->desc)
     {
 	send_to_char("You pretend the world disappears.", ch);
 	act("$n pretends the world disappears.",
 	    true, ch, NULL, NULL, TO_ROOM);
+	return false;
     }
     
     while(isspace(*arg))
