@@ -2,6 +2,7 @@
 
 #include <stdio.h>
 #include <unistd.h>
+#include <string.h>
 
 safe_ofstream::safe_ofstream(const char* name, int mode, int prot)
 : ofstream()
