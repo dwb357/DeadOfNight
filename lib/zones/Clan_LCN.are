@@ -104,18 +104,18 @@ F
 ~
 #OBJECTS
 #30900
-lcn charter cosa nostra~
-a folded slip of paper~
-Some paper lies here, looking very out of place.
+board book clan cosa nostra~
+a large book~
+A book with thousands of pages rests here.
 ~
 use~
-12 16 1 0
+12 0 0 0
 0 0 0 0
-0 0 0
-P
-book
-L
-40
+10000 0 0
+E
+board book clan cosa nostra~
+You don't have the authority to do that.
+~
 #30901
 board book clan cosa nostra~
 a large book~
@@ -128,17 +128,18 @@ use~
 P
 board -guild=9 -remove=5 -read=1 -write=1
 #30902
-board book clan cosa nostra~
-a large book~
-A book with thousands of pages rests here.
+lcn charter cosa nostra~
+a folded slip of paper~
+Some paper lies here, looking very out of place.
 ~
 use~
-12 0 0 0
+12 16 1 0
 0 0 0 0
-10000 0 0
-E
-board book clan cosa nostra~
-You don't have the authority to do that.~
+0 0 0
+P
+book
+L
+40
 #ROOMS
 #30900
 Above the Assassin's Guild~
@@ -146,7 +147,7 @@ You have found a secret room above the Assassin's Guild! This is where
 its members keep their ill-gotten rewards. Unfortunately, there doesn't
 seem to be anything here right now.
 ~
-0 521 0
+0 9 0
 D0
 ~
 ~
@@ -154,7 +155,7 @@ D0
 D5
 ~
 ~
-11 0 6781
+0 0 6781
 S
 #30901
 Hallway~
@@ -230,7 +231,7 @@ messages to the clan's members.
 D4
 ~
 ~
-0 0 30903
+0 0 30904
 D3
 ~
 ~
@@ -238,7 +239,7 @@ D3
 D0
 ~
 ~
-0 0 30919
+0 0 30920
 D1
 ~
 ~
@@ -260,7 +261,7 @@ D1
 S
 #30907
 Vault~
-Here many items lie on shelves. Potions, rings, amulets, and many other
+Here many items lay on shelves. Potions, rings, amulets, and many other
 things line the walls of this place, while larger things rest on the
 floor. This is the vault of the Cosa Nostra, and anything put here can be
 used to further the clan's purposes.
@@ -280,7 +281,7 @@ closed at all times.
 D4
 ~
 ~
-11 0 30919
+11 0 30921
 D5
 ~
 ~
@@ -375,7 +376,7 @@ best not to know what lies on the other side.
 D0
 ~
 ~
-0 0 30915
+0 0 30910
 D4
 ~
 ~
@@ -396,7 +397,7 @@ used to further the clan's purposes.
 D2
 ~
 ~
-0 0 30910
+0 0 30912
 S
 #30915
 Bank~
@@ -409,11 +410,7 @@ is safe here.
 D0
 ~
 ~
-0 0 30911
-D2
-~
-~
-0 0 30913
+0 0 30912
 P
 bank
 S
@@ -431,10 +428,12 @@ D5
 1 0 30913
 E
 chair engraving sensi~
-The chair is covered with engravings depicting the epitome of mortal suffering. Countless demons torture beings of all mortal races. Sensi's name is etched in glowing red letters at the base of the chair.~
+The chair is covered with engravings depicting the epitome of mortal suffering. Countless demons torture beings of all mortal races. Sensi's name is etched in glowing red letters at the base of the chair.
+~
 E
 altar sensi~
-This solid bone altar is dedicated to Sensi, the Gatekeeper of Hell.~
+This solid bone altar is dedicated to Sensi, the Gatekeeper of Hell.
+~
 S
 #30917
 The Grandmaster's Chamber~
@@ -455,7 +454,7 @@ As you crawl into this tight space, the passage behind you shifts to a
 new location. This room looks as though no one has been in it for a long
 time.
 ~
-0 1050441 0 0
+0 1050441 0 2
 D4
 ~
 ~
@@ -474,7 +473,7 @@ stains the floor, and the stench makes your head spin.
 D5
 ~
 ~
-9 0 30908
+11 0 30908
 D0
 ~
 ~
@@ -880,9 +879,8 @@ Cosa Nostra~
 30934 15 2
 * AUTHOR: beachhunt@netscape.net
 D 0     30900     0     1    1st secret door (north into hall)
-D 0     30900     5     1    entrance closed
-X 0     30902     30905          removes fake board
-O 0     30902     99     30905    fake board
+X 0     30900     30905          removes fake board
+O 0     30900     99     30905    fake board
 X 0     30901     30910          removes real board
 O 0     30901     99     30910    real board
 D 0     30919     5     1    2nd secret door (down into hall)
@@ -893,5 +891,5 @@ D 0     30908     4     1    2nd secret door (backside)
 D 0     30901     2     1    1st secret door (backside)
 M 0     30903     1     30911    receptionist (25%)
 M 0     30902     1     30906    receptionist (45%)
-L 0     30900     99          charter load limit
+L 0     1002     99          charter load limit
 S
