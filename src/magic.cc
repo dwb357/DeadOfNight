@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/07 00:54:54 $
-*  $Revision: 1.90 $
+*  $Date: 1998/06/07 05:10:20 $
+*  $Revision: 1.91 $
 ************************************************************************* */
 
 #include "config.h"
@@ -125,6 +125,10 @@ protected:
 void MakeCharmed(struct char_data* caster, struct char_data* victim,
 		 int level, int spell_type, int bonus)
 {
+    if(IS_PC(caster) && IS_PC(victim))
+	print_log("%s charming %s", 
+		  GET_REAL_NAME(caster), GET_REAL_NAME(victim));
+
     /* make sure they're not following no more */
     stop_follower(victim, false);
 
