@@ -191,7 +191,7 @@ void do_helptopicsxml(COMMAND_ARGS) {
         sstring_t key = hmat->getKeyword();
         sprintf(buf,"%-26s",key.c_str());
         sb.append(buf);
-        if( ((i%3) == 0 ) && (i != 0))
+        if( ((i%3) == 2 ) && (i != 0) && ((i+1) != tsize) )
           sb.append("\n\r");
     }
     buf[0]='\0';
