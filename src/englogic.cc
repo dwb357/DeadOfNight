@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/03 08:00:42 $
-*  $Revision: 1.23 $
+*  $Date: 1999/01/03 08:40:28 $
+*  $Revision: 1.24 $
 */
 
 #include "config.h"
@@ -381,11 +381,11 @@ int logic_vampyric_touch(char_data *ch, char_data *vict)
 
 int logic_monsum(char_data *ch, char_data *vict)
 {
-   vict=FindVictim(ch);
+    vict = FindVictim(ch, IS_SET(ch->mob_act, ACT_META_AGG));
 
-   if(!CountFollowers(ch, NULL) || !vict)
-      return (0);
-   return (logic_damage(vict,IMM_BLUNT));
+    if(!CountFollowers(ch, NULL) || !vict)
+	return (0);
+    return (logic_damage(vict,IMM_BLUNT));
 }
 
 int logic_fireshield(char_data *ch, char_data *vict)
@@ -623,15 +623,15 @@ int logic_sunray(char_data *ch, char_data *vict)
 
 int logic_ansum(char_data *ch, char_data *vict)
 {
-   if(!wilderness(ch))
-      return (0); 
+    if(!wilderness(ch))
+	return (0); 
 
-   vict=FindVictim(ch);
+    vict = FindVictim(ch, IS_SET(ch->mob_act, ACT_META_AGG));
 
-   if(!CountFollowers(ch, NULL) || !vict)
-      return (0);
+    if(!CountFollowers(ch, NULL) || !vict)
+	return (0);
 
-   return (logic_damage(vict,IMM_BLUNT));   
+    return (logic_damage(vict,IMM_BLUNT));   
 }
 
 int logic_thorn(char_data *ch, char_data *vict)
@@ -707,12 +707,12 @@ int logic_illusionary_shroud(char_data *ch, char_data *vict)
 
 int logic_phantasmal(char_data *ch, char_data *vict)
 {
-   vict=FindVictim(ch);
+    vict = FindVictim(ch, IS_SET(ch->mob_act, ACT_META_AGG));
 
-   if(!CountFollowers(ch, NULL) || !vict)
-      return (0);
+    if(!CountFollowers(ch, NULL) || !vict)
+	return (0);
 
-   return (logic_damage(vict,IMM_BLUNT));
+    return (logic_damage(vict,IMM_BLUNT));
 }
 
 int logic_spell_shield(char_data *ch, char_data *vict)

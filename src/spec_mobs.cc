@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/31 22:52:16 $
-*  $Revision: 1.98 $
+*  $Date: 1999/01/08 19:31:20 $
+*  $Revision: 1.99 $
 */
 
 #include "config.h"
@@ -641,7 +641,7 @@ int RustMonster(char_data* targ, char_data *ch,
        || !AWAKE(targ))
 	return FALSE;
   
-    if(!ch && !(ch = FindVictim(targ)))
+    if(!ch && !(ch = FindVictim(targ, IS_SET(targ->mob_act, ACT_META_AGG))))
 	return FALSE;
     
     /*
@@ -2811,7 +2811,7 @@ int CarrionCrawler(char_data* targ, char_data *ch,
     if (IS_PC(targ))
 	return (FALSE);
 
-    if (!(vict=FindVictim(targ)))
+    if (!(vict = FindVictim(targ, IS_SET(targ->mob_act, ACT_META_AGG))))
 	return (FALSE);
 
     if(GET_POS(targ)<POSITION_STANDING) {

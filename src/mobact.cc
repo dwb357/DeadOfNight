@@ -4,8 +4,8 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/01 02:06:04 $
-*  $Revision: 1.36 $
+*  $Date: 1999/01/01 02:06:15 $
+*  $Revision: 1.37 $
  ************************************************************************* */
 
 #include "config.h"
@@ -327,22 +327,23 @@ void mobile_activity(char_data *ch)
 	return;
     }
 
-    if (IS_SET(ch->mob_act,ACT_AGGRESSIVE))
+    if (IS_SET(ch->mob_act, ACT_AGGRESSIVE) ||
+	IS_SET(ch->mob_act, ACT_META_AGG))
     {
-	tmp_ch = FindVictim(ch);
+	tmp_ch = FindVictim(ch, IS_SET(ch->mob_act, ACT_META_AGG));
 	if (tmp_ch)
 	{
 	    if (check_peaceful(ch,
-			       "You can't seem to exercise your violent tendencies.\n\r"))
+"You can't seem to exercise your violent tendencies.\n\r"))
 	    {
 		act("$n growls impotently", TRUE, ch, 0, 0, TO_ROOM);
 		return;
 	    }
 
-	    /* check to see if the player is aggressive towards aggressive mobs */
-	    if (IS_SET(tmp_ch->flags,PLR_AGGR)
-		&& (!tmp_ch->fighting) &&
-		CAN_SEE(tmp_ch, ch))
+	    /* check to see if the player is aggressive */
+	    if(IS_SET(tmp_ch->flags, PLR_AGGR) &&
+	       (!tmp_ch->fighting) &&
+	       CAN_SEE(tmp_ch, ch))
 	    {
 		act("$n fumes with rage and attacks $N for no reason!",
 		    TRUE,tmp_ch,0,ch,TO_ROOM);
@@ -355,33 +356,6 @@ void mobile_activity(char_data *ch)
 	    do_attack(ch, tmp_ch);
 	    return;
 	}
-    }
-    if (IS_SET(ch->mob_act, ACT_META_AGG))
-    {
-	tmp_ch = FindMetaVictim(ch);
-	if (tmp_ch) {
-			if (check_peaceful(ch,
-					   "You can't seem to exercise your violent tendencies.\n\r")) {
-													   act("$n growls impotently", TRUE, ch, 0, 0, TO_ROOM);
-													   return;
-												       }
-
-			/* check to see if the player is aggressive towards aggressive mobs */
-			if (IS_SET(tmp_ch->flags, PLR_AGGR)
-			    && (!tmp_ch->fighting))
-			{
-			    act("$n fumes with rage and attacks $N for no reason!",
-				TRUE,tmp_ch,0,ch,TO_ROOM);
-			    act("You fume with rage and heroically attack $N!",
-				FALSE,tmp_ch,0,ch,TO_CHAR);
-			    hit(tmp_ch, ch, 0);
-			    return;
-			}
-
-			do_attack(ch, tmp_ch);
-
-			return;
-		    }
     }
 
     if (IS_SET(ch->mob_act, ACT_GUARDIAN) && mobile_guardian(ch))

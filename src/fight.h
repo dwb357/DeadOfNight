@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/16 00:22:32 $
-*  $Revision: 1.13 $
+*  $Date: 1999/02/12 03:35:33 $
+*  $Revision: 1.14 $
 */
 
 int MissileDamage(char_data *ch, char_data *victim,
@@ -35,9 +35,7 @@ void death_cry(char_data* ch);
 void load_messages(void);
 void kill_messages(void);
 char_data* FindAnAttacker(char_data* ch);
-char_data* FindAnyVictim(char_data* ch);
-char_data* FindVictim(char_data* ch);
-char_data* FindMetaVictim(char_data* ch);
+char_data* FindVictim(char_data* ch, bool metaAgg = false);
 void RemAllAffects(char_data* ch);
 void die(char_data* ch);
 void make_corpse(char_data* ch);

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/20 04:10:39 $
-*  $Revision: 1.18 $
+*  $Date: 1999/01/24 07:11:39 $
+*  $Revision: 1.19 $
 */
 
 #include "config.h"
@@ -151,12 +151,13 @@ int can_do_ability_in_room (char_data *ch, spell_info *ability)
 /*** do it to itself ie: heal or restore sanctuary.                    ***/
 char_data *get_a_victim (char_data *ch, spell_info *ability)
 {
-   if (IS_SET(ability->targets,TAR_VIOLENT) ||
-       ability->skill==SPELL_DISPEL_MAGIC)  /* assuming skills are   */
-      return (FindVictim(ch));               /* defined in spell_list */
+    /* assuming skills are defined in spell_list */
+    if(IS_SET(ability->targets,TAR_VIOLENT) ||
+       ability->skill == SPELL_DISPEL_MAGIC)
+	return FindVictim(ch, IS_SET(ch->mob_act, ACT_META_AGG));
 
    // if the skill is nature walk or astral walk find somebody we hate
-   // and can get to
+   // and that we can get to
    if(ability->skill == SPELL_NATURE_WALK ||
       ability->skill == SPELL_ASTRAL_WALK ||
       ability->skill == SKILL_LESSER_GATE)
@@ -336,7 +337,8 @@ int do_abilities (char_data *ch, char_data* opp,
     if (!can_perform(ch))
 	return (FALSE);
 
-    if (opp || FindVictim(ch)) {
+    if (opp || FindVictim(ch, IS_SET(ch->mob_act, ACT_META_AGG))) 
+    {
 	if (need_to_stand(ch))
 	    return (TRUE); 
 	return (ability_engine(ch, opp, fight));

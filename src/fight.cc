@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/02/08 01:17:41 $
-*  $Revision: 1.184 $
+*  $Date: 1999/02/12 03:35:33 $
+*  $Revision: 1.185 $
 */
 
 #include "config.h"
@@ -3366,10 +3366,10 @@ int sneak_test (char_data *looker, char_data *ch)
   return (TRUE);
 }
 
-char_data *FindVictim(char_data *ch)
+char_data *FindVictim(char_data *ch, bool metaAgg)
 {
     char_data *tmp_ch, *vict;
-    int total=0, tmp_total;
+    int total = -1;
     int fjump, cjump, mjump, tjump;
     room_data* rp;
     
@@ -3412,17 +3412,37 @@ char_data *FindVictim(char_data *ch)
 	fjump=1; cjump=5; tjump=1; mjump=5;
     }
     
+    // loop over everybody in the room and pick a likely suspect
     CHAR_IN_LIST(tmp_ch, rp->people) {
-	if(tmp_ch == ch ||
-	   ch->master == tmp_ch ||
-	   IS_SET(tmp_ch->flags, PLR_NOHASSLE) ||
-	   IS_SET(tmp_ch->mob_act, ACT_LIQUID) ||
-	   sneak_test(ch, tmp_ch) ||
-	   in_group(ch, tmp_ch) ||
-	   !CAN_SEE(ch, tmp_ch)
-	   )
+	// skip if it's ourselves or in our group
+	if(tmp_ch == ch || in_group(ch, tmp_ch))
 	    continue;
-	
+
+	// skip immortals and those who can't be attacked
+	if(IS_SET(tmp_ch->flags, PLR_NOHASSLE) ||
+	   IS_SET(tmp_ch->mob_act, ACT_IMMORTAL) ||
+	   IS_SET(tmp_ch->mob_act, ACT_LIQUID))
+	    continue;
+
+	// skip those we can't see
+	if(!CAN_SEE(ch, tmp_ch))
+	    continue;
+
+	// meta agg won't attack only the same race
+	if(metaAgg)
+	{
+	    // skip those of the same race
+	    if(SameRace(ch, tmp_ch))
+		continue;
+	}
+	// non-meta agg just skips those that aren't pc's or polied
+	else if(IS_NPC(tmp_ch))
+	    continue;
+
+	// skip anybody sneaking
+	if(sneak_test(ch, tmp_ch))
+	    continue;
+
 	// undead won't attack vamps
 	if(IsVampire(tmp_ch) && IsUndead(ch))
 	    continue;
@@ -3439,22 +3459,16 @@ char_data *FindVictim(char_data *ch)
 	if(IS_SET(tmp_ch->flags, PLR_AGGR) &&
 	    GET_POS(tmp_ch) >= POSITION_STANDING)
 	    return tmp_ch;
-
-	/* leave mobs/polys alone */
-	if(IS_NPC(tmp_ch))
-	    continue;
 	    
 	/* pick the easy fight */
 	if(IS_SET(ch->mob_act, ACT_WIMPY) && !AWAKE(tmp_ch))
 	    return tmp_ch;
 
-	/* pick whoever's hitting us */
-	if(tmp_ch->fighting == ch->Ident())
-	    return tmp_ch;
-	
-	/* set up vals for our victim to compare to
-	   others in the room */
-	tmp_total = 0;
+	// set up vals for our victim to compare to others in the
+	// room, note that this really stacks the deck against
+	// multi's, they're much more likely to be attacked than a
+	// single-classed character
+	int tmp_total = 0;
 	if(HasClass(tmp_ch, CLASS_WARRIOR))
 	    tmp_total += fjump;
 	if(HasClass(tmp_ch, CLASS_PALADIN))
@@ -3477,103 +3491,14 @@ char_data *FindVictim(char_data *ch)
 	    tmp_total += tjump;
 
 	/* do we have a better candidate? */
-	if(tmp_total>=total) 
+	if(tmp_total > total) 
 	{
-	    total=tmp_total;
-	    vict=tmp_ch;
+	    total = tmp_total;
+	    vict = tmp_ch;
 	}
     } END;
 
     return IS_SET(ch->mob_act, ACT_WIMPY) ? 0 : vict;
-}
-
-char_data *FindMetaVictim(char_data *ch)
-{
-    char_data *tmp_ch, *vict=NULL;
-    int fjump, cjump, mjump, tjump;
-    int total=0, tmp_total;
-  
-    if(ch->in_room<0)
-	return (NULL);
-
-    /* if we're already fighting somebody use them */
-    if((vict = FindChar(ch->fighting)))
-	return vict;
-
-    if(IS_PC(ch) || !IS_SET(ch->mob_act, ACT_META_AGG) ||
-        IS_AFFECTED(ch, AFF_CHARM))
-	return (NULL);
-
-    /* choose best target based on int and multipliers */
-    if(ch->abilities.intel <= 3) {
-	fjump=6; cjump=1; tjump=4; mjump=1;
-    } else if(ch->abilities.intel <= 9) {
-	fjump=5; cjump=2; tjump=3; mjump=2;
-    } else if(ch->abilities.intel <= 12) {
-	fjump=3; cjump=3; tjump=3; mjump=3;
-    } else if(ch->abilities.intel <= 15) {
-	fjump=2; cjump=4; tjump=2; mjump=4;
-    } else {
-	fjump=1; cjump=5; tjump=1; mjump=5;
-    }
-
-    CHAR_IN_LIST(tmp_ch, real_roomp(ch->in_room)->people)
-	if(CAN_SEE(ch, tmp_ch) && !SameRace(ch, tmp_ch) &&
-	    ch->master!=tmp_ch && !in_group(ch, tmp_ch) &&
-	    !IS_SET(tmp_ch->flags, PLR_NOHASSLE) &&
-	    !sneak_test(ch, tmp_ch) &&
-	    !IS_SET(tmp_ch->mob_act, ACT_LIQUID)) {
-    
-	    // undead won't attack vamps
-	    if(IsVampire(tmp_ch) && IsUndead(ch))
-		continue;
-
-	    /* pick the easy fight */
-	    if(IS_SET(ch->mob_act, ACT_WIMPY) && !AWAKE(tmp_ch))
-		return (tmp_ch);
-
-	    /* priority to those with aggressive set */
-	    if(IS_SET(tmp_ch->flags, PLR_AGGR))
-		return(tmp_ch);
-
-	    // if they're masq'ed and we aren't undead ignore them
-	    if(IS_AFFECTED(tmp_ch, AFF_MASQUERADE) && !IsUndead(ch))
-		continue;
-
-	    /* set up vals for our victim to compare to
-	       others in the room */
-	    tmp_total = 0;
-	    if(HasClass(tmp_ch, CLASS_WARRIOR))
-		tmp_total += fjump;
-	    if(HasClass(tmp_ch, CLASS_PALADIN))
-		tmp_total += fjump;
-	    if(HasClass(tmp_ch, CLASS_RANGER))
-		tmp_total += fjump;
-	    if(HasClass(tmp_ch, CLASS_BARD))
-		tmp_total += fjump;
-	    if(HasClass(tmp_ch, CLASS_CLERIC))
-		tmp_total += cjump;
-	    if(HasClass(tmp_ch,CLASS_MAGIC_USER))
-		tmp_total += mjump;
-	    if(HasClass(tmp_ch,CLASS_PSI))
-		tmp_total += mjump;
-	    if(HasClass(tmp_ch,CLASS_SHIFTER))
-		tmp_total += mjump;
-	    if(HasClass(tmp_ch,CLASS_DRUID))
-		tmp_total += mjump;
-	    if(HasClass(tmp_ch, CLASS_THIEF))
-		tmp_total += tjump;
-
-	    /* do we have a better candidate? */
-	    if(tmp_total>=total) 
-	    {
-		total=tmp_total;
-		vict=tmp_ch;
-	    }
-	}
-    END;
-
-    return (vict);
 }
 
 char_data *FindAnAttacker(char_data *ch)
