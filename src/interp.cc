@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/17 03:21:07 $
-*  $Revision: 1.51 $
+*  $Date: 1997/03/25 02:59:37 $
+*  $Revision: 1.52 $
 */
 
 #include "config.h"
@@ -183,7 +183,7 @@ void command_interpreter(struct char_data *ch, char *argument, int expand)
 	return;
     
     if(expand)
-	input = expand_aliases(ch, argument, expanded, sizeof(expanded));
+	input = expand_aliases(ch, argument, expanded, sizeof(expanded) - 1);
     else
 	input = argument;
     
@@ -849,8 +849,10 @@ char* expand_aliases(struct char_data* ch,
     if(!IS_PC(ch) || !ch->aliases)
 	return (char*) src;
     
-    while(*src && !isspace(*src))
+    while(*src && !isspace(*src)) {
 	*dest++ = *src++;
+	max--;
+    }
     
     *dest = 0;
     
@@ -865,7 +867,7 @@ char* expand_aliases(struct char_data* ch,
 	    strcpy(target, ch->aliases->alias[cnt]);
 	    max -= strlen(dest);
 	    strncat(dest, src, max);
-	    dest[max - 1] = 0;
+	    dest[max] = 0;
 	    return target;
 	}
     }
