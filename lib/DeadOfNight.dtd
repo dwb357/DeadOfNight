@@ -74,6 +74,7 @@
 	title,
 	class*,
 	resinfo?,
+	aliases?,
 	notes?,
 	skill*,
 	worn*,
@@ -138,6 +139,13 @@
 <!ELEMENT	worn		(object)>
 <!ATTLIST	worn
 	where	CDATA			#REQUIRED
+>
+
+<!ELEMENT	aliases		(alias*)>
+
+<!ELEMENT	alias		(#PCDATA)>
+<!ATTLIST	alias
+	key	CDATA			#REQUIRED
 >
 
 <!ELEMENT	object_list		(object*)>

@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:34 $
-*  $Revision: 1.16 $
+*  $Author: dwb $
+*  $Date: 2002/11/29 18:31:48 $
+*  $Revision: 1.16.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -19,6 +19,11 @@
 #include "util_str.h"
 #include "comm.h"
 #include "act.h"
+
+#include <xercesc/dom/DOM.hpp>
+#include <xercesc/util/XMLUniDefs.hpp>
+#include "XMLTranscode.h"
+#include "XMLUtils.h"
 
 CAliases::CAliases(void) {}
 
@@ -103,6 +108,57 @@ bool CAliases::Read(FILE* fp) {
     }
 
     return false;
+}
+
+static XMLCh	gLF[] = { chLF, chNull };
+static XMLCh	aliasesEltName[] = {
+    chLatin_a,
+    chLatin_l,
+    chLatin_i,
+    chLatin_a,
+    chLatin_s,
+    chLatin_e,
+    chLatin_s,
+    chNull
+};
+
+CAliases& CAliases::operator=(DOMElement* element)
+{
+    erase();
+
+    for(DOMNode* c = element->getFirstChild() ; c ; c = c->getNextSibling())
+    {
+	sstring_t	name(c->getNodeName());
+	DOMElement*	e = dynamic_cast<DOMElement*>(c);
+
+	if(name == "alias")
+	{
+	    sstring_t	key;
+	    sstring_t	alias;
+
+	    setFromAttribute(key, e, "key");
+	    setFromElement(alias, e);
+
+	    mAliases[key] = alias;
+	}
+
+    }
+
+    return *this;
+}
+
+DOMElement* CAliases::buildDOM(DOMDocument* doc)
+{
+    DOMElement*		elt = doc->createElement(aliasesEltName);
+
+    elt->appendChild(doc->createTextNode(gLF));
+    for(const_iterator it = mAliases.begin() ; it != mAliases.end() ; ++it)
+    {
+	DOMElement*	a = addTextElement(doc, elt, "alias", (*it).second);
+	setAttribute(doc, a, "key", (*it).first);
+    }
+
+    return elt;
 }
 
 void do_alias(COMMAND_ARGS) {

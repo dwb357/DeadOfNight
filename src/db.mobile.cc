@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/14 06:26:52 $
-*  $Revision: 1.102.2.6 $
+*  $Date: 2002/11/29 18:32:13 $
+*  $Revision: 1.102.2.7 $
  */
 
 #include "system.h"
@@ -1202,6 +1202,10 @@ char_data::char_data(DOMElement* node)
 		obj_to_char(obj, this);
 	    }
 	}
+	else if(name == "aliases")
+	{
+	    aliases = e;
+	}
     }
 
     SetClassAttribs(this);
@@ -1325,6 +1329,14 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 	    setAttribute(doc, riElt, "exp", res_info.exp);
 	    
 	    element->appendChild(riElt);
+	    element->appendChild(doc->createTextNode(gLF));
+	}
+
+	if(!aliases.empty())
+	{
+	    DOMElement* elt = aliases.buildDOM(doc);
+
+	    element->appendChild(elt);
 	    element->appendChild(doc->createTextNode(gLF));
 	}
 

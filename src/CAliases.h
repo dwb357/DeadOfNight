@@ -5,8 +5,8 @@
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 21:59:40 $
-*  $Revision: 1.14 $
+*  $Date: 2002/11/29 18:32:42 $
+*  $Revision: 1.14.4.1 $
  */
 
 #include "util_mem.h"
@@ -16,6 +16,8 @@
 #include <cstdio>
 
 class char_data;
+class DOMElement;
+class DOMDocument;
 
 class CAliases {
 public:
@@ -34,8 +36,10 @@ public:
 
     bool empty() const;
 
-
     bool Read(FILE* fp);
+
+    CAliases&		operator=(DOMElement* element);
+    DOMElement*		buildDOM(DOMDocument* doc);
 
     class order {
     public:
