@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/03/14 08:08:21 $
-*  $Revision: 1.12 $
+*  $Date: 1997/06/07 01:51:38 $
+*  $Revision: 1.13.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -32,6 +32,7 @@
 #include "find.h"
 #include "util_str.h"
 #include "utils.h"
+#include "actor.h"
 
 void do_hit(struct char_data *ch, char *argument, int cmd)
 {
@@ -121,7 +122,10 @@ static void order_follower(struct char_data* ch,
     {
 	sprintf(buf, "$N orders you to '%s'", command);
 	act(buf, FALSE, victim, 0, ch, TO_CHAR);
-	command_interpreter(victim, command, 1);
+	BEGIN_ACTOR(victim) {
+	    command_interpreter(victim, command, 1);
+	}
+	END_ACTOR
     }
 }
 
@@ -155,6 +159,8 @@ void do_order(struct char_data *ch, char *argument, int cmd)
 	    !str_cmp("all", name) ||
 	    (all_f = !strncmp("all.", name, 4)))
     {
+	struct follow_type* next = 0;
+
 	if(all_f)
 	    name += 4;
 	else
@@ -165,8 +171,9 @@ void do_order(struct char_data *ch, char *argument, int cmd)
       
 	org_room = ch->in_room;
       
-	for (k = ch->followers; k; k = k->next) 
+	for (k = ch->followers; k; k = next) 
 	{
+	    next = k->next;
 	    if(org_room == k->follower->in_room &&
 	       IS_AFFECTED(k->follower, AFF_CHARM) &&
 	       (!name || isname(name, GET_IDENT(k->follower))))

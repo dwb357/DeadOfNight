@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:38 $
-*  $Revision: 1.42 $
+*  $Date: 1997/06/03 00:10:10 $
+*  $Revision: 1.43 $
  */
 
 #include "config.h"
@@ -520,7 +520,7 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
     
 	GETN(cnt);
 	GETN(size);
-	mob->max_hit = number(cnt, size);
+	mob->max_hit = dice(cnt, size);
 	mob->hit = mob->max_hit;
     
 	GETN(mob->armor);

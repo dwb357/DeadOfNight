@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/03/14 08:08:23 $
-*  $Revision: 1.22 $
+*  $Date: 1997/05/30 05:10:46 $
+*  $Revision: 1.24 $
 */
 #include "config.h"
 
@@ -48,6 +48,12 @@ int pet_shops(struct room_data* targ, struct char_data *ch,
     if(type != occurCommand)
 	return FALSE;
     
+    if(!IS_PC(ch))
+    {
+	send_to_char("Not in my store!\n\r", ch);
+	return TRUE;
+    }
+
     pet_room = targ->number + 1;
   
     if (cmd==59) {		/* List */
