@@ -2765,6 +2765,13 @@ void delete_player(const char* name, char_data* ch) {
     }
 
     print_log("%s has been deleted", path);
+
+    snprintf(path, sizeof(path), "players.d/%c/%s.xml", *n, n);
+    if(unlink(path) && (errno != ENOENT)) {
+        print_log("%s: %s", path, strerror(errno));
+    }
+
+    print_log("%s has been deleted", path);
     print_log("%s has been deleted", name);
 
     // blacklist the name
