@@ -374,7 +374,7 @@ An aggressive monster is here growling.
 You look at a mean monster that growls at you.
 ~
 34 0 0 A 0
-1 20 20 3d8 1
+1 20 20 3d8 1d1
 -1 65 100 13
 7 7 0
 #9253
@@ -385,7 +385,7 @@ A Monster is here.
 You see a small monster.
 ~
 2 0 0 A 0
-1 20 20 3d8 1
+1 20 20 3d8 1d1
 -1 105 65 13
 7 7 0
 #9254
@@ -408,8 +408,8 @@ An immortal monster sits here waiting for you to kill it.
 ~
 You see a monster that doesn't look like it can be killed.
 ~
-2050 0 0 A -1
-1 0 0 50d8+1721 1
+2050 0 0 A 0
+1 0 0 50d8+1721 1d1
 -1 100 100 13
 7 7 3 0 3072 0
 S
