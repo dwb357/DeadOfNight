@@ -269,9 +269,9 @@ void do_help(COMMAND_ARGS) {
     {
 	char buf[80];
 	snprintf(buf, sizeof(buf),
-		 "There %s %lu other help files matching '%s'.",
+		 "There %s %d other help files matching '%s'.",
 		 (trusted.size() == 2)?"is":"are",
-		 trusted.size()-1,argument);
+		 (int) trusted.size()-1,argument);
 	sb.center(buf, 70);
 	sb.append("\n\r          ");
 
