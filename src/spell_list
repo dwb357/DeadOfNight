@@ -800,7 +800,7 @@
     { "dance", SKILL_DANCE, 5, WHILE_STANDING, 0, 0,
           0, 0,
           TAR_SKILL,
-          { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 57 }},
+          { 0, 0, 0, 0, 0, 0, 0, 0, 0, 57 }},
     { "riddle", SKILL_RIDDLE, 12, WHILE_STANDING, 0, 0,
 	  logic_riddle, pre_riddle,
 	  TAR_SKILL | TAR_CHAR_ROOM | TAR_VIOLENT | TAR_SELF_NONO | TAR_FIGHT_VICT,
