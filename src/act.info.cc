@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:44 $
-*  $Revision: 1.166 $
+*  $Date: 2002/01/26 10:23:34 $
+*  $Revision: 1.167 $
  ***************************************************************************/
 
 #include "config.h"
@@ -983,7 +983,7 @@ void do_look(COMMAND_ARGS) {
                             if (tmp_object->value[1] <= 0) {
                                 act("It is empty.", FALSE, ch, 0, 0, TO_CHAR);
                             } else {
-                                temp=((tmp_object->value[1]*3)/tmp_object->value[0]);
+                                temp=max(min(((tmp_object->value[1]*3)/tmp_object->value[0]),3),0);
                                 print_ch(ch,"It's %sfull of a %s liquid.\n\r",
                                          fullness[temp],color_liquid[tmp_object->value[2]]);
                             }
