@@ -3152,12 +3152,12 @@ See Also: USERS, LINK, CHOMP, PURGE, FORCE
 #
 "ZRESET"
 Level:  Immortal Only!
-Syntax: zreset [<zone number>]
+Syntax: zreset <zone number>
 
   This command is used in conjunction with the Show Zones command.
 Type show zones and to the left hand side of the zone name is a number
 that number obviously is the number of that particular zone.  Running
-this command without a number will reset the current zone.
+this command with -1 will reset all zones.
 #
 "EXP"
 Level:  Immortal Only!
