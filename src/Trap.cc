@@ -49,6 +49,11 @@ void do_settrap( char_data *, char *arg, int cmd) {
 
 int CheckForMoveTrap(char_data *ch, int dir) {
     room_data* rp = real_roomp(ch->in_room);
+    if (!rp)
+        return FALSE;
+// no movement traps in civilised rooms.
+    if(IS_SET(rp->room_flags, CIVILIZED)) 
+        return FALSE;
 
     OBJ_IN_GDLIST(i, rp->contents)
         if ((ITEM_TYPE(i) == ITEM_TRAP) &&
@@ -135,6 +140,7 @@ void FindTrapDamage( char_data *v, obj_data *i) {
 }
 
 void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t) {
+    room_data* rp;
     amnt = SkipImmortals(v, NULL, amnt);
     rp = real_roomp(v->in_room);
     if(rp && IS_SET(rp->room_flags, PEACEFUL)) 
