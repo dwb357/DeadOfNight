@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 21:59:46 $
+*  $Revision: 1.31 $
  ************************************************************************* */
 
 #include "system.h"
@@ -38,11 +38,18 @@ void do_say(COMMAND_ARGS) {
     if (!*argument)
         send_to_char("Yes, but WHAT do you want to say?\n\r", ch);
     else {
-        act("$n says '$T'",
-            FALSE,ch,0,argument,TO_ROOM);
-        if (IS_SET(ch->flags, PLR_ECHO)) {
-            act("You say '$T'",
-                FALSE,ch,0,argument,TO_CHAR);
+        if (IS_PC(ch) {
+            if(IS_SET(ch->flags, PLR_DEFAULT_ISAY)) 
+                do_comm(ch, argument, 462);
+            else
+                do_comm(ch, argument, 463);
+        } else {
+            act("$n says '$T'",
+                FALSE,ch,0,argument,TO_ROOM);
+            if (IS_SET(ch->flags, PLR_ECHO)) {
+                act("You say '$T'",
+                    FALSE,ch,0,argument,TO_CHAR);
+            }
         }
     }
 }

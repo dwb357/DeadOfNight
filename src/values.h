@@ -4,9 +4,9 @@
 /* ************************************************************************
  * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:31:46 $
+*  $Revision: 1.60 $
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -545,7 +545,7 @@
 #define PLR_UID_WHERE ((FLAGS)1<<22) /* player will (or not) see uid's in 'where'*/
 #define PLR_ANON      ((FLAGS)1<<23) // player does not wish to be
 				     // shown in hero list (or who?)
-
+#define PLR_DEFAULT_ISAY ((FLAGS)1<<24) // player wants isay to be default
 
 /* These are for the deletion flag of a character */
 #define DELETE        1

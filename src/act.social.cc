@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:00:40 $
-*  $Revision: 1.24 $
+*  $Date: 2002/10/29 07:35:02 $
+*  $Revision: 1.25 $
 ************************************************************************* */
 
 #include "system.h"
@@ -154,6 +154,9 @@ void do_action(COMMAND_ARGS) {
         send_to_char("That action is not supported.\n\r", ch);
         return;
     }
+
+    //FIXME: use osay/isay for players once cmdtable can be looked up by
+    //command number;
 
     if (action->char_found)
         only_argument(argument, buf);

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/23 06:41:05 $
-*  $Revision: 1.54 $
+*  $Author: smith $
+*  $Date: 2002/10/27 12:59:05 $
+*  $Revision: 1.55 $
 */
 
 #include "system.h"
@@ -39,7 +39,7 @@ class Channel {
 public:
     // constructor/destructor
     Channel(const char* iName, int iKey, int iMana,
-            const char* iMesgFormat, bool iNoisy, int iFlag);
+            const char* iMesgFormat, bool iNoisy, int iFlag, bool iNoTag=false);
     virtual ~Channel(void);
 
     int			Key(void) const		{
@@ -97,6 +97,7 @@ protected:
     sstring_t		mMesgFormat;
     int			mNoisy;
     int			mFlag;
+    bool		mNoTag;
 };
 
 
@@ -134,13 +135,14 @@ static ChannelList	gChannelList;
 // initialize a channel and make sure it's in the channel list
 //
 Channel::Channel(const char* iName, int iKey, int iMana,
-                 const char* iMesgFormat, bool iNoisy, int iFlag) {
+                 const char* iMesgFormat, bool iNoisy, int iFlag, bool iNoTag) {
     mName = iName;
     mKey = iKey;
     mMana = iMana;
     mMesgFormat = iMesgFormat;
     mNoisy = iNoisy;
     mFlag = iFlag;
+    mNoTag = iNoTag;
 
     gChannelList.AddChannel(this);
 }
@@ -448,7 +450,8 @@ void Channel::Emote(char_data* ch, char_data* vict, char* tokens[], game_data* o
 	poly += GET_REAL_NAME(ch);
 	poly += ")";
     }
-    sb.printf("[%s] ", mName.c_str());
+    if (!mNoTag)
+        sb.printf("[%s] ", mName.c_str());
     sb.append(name);
     sb.append(poly);
     sb.append(' ');
@@ -545,7 +548,10 @@ void Channel::Action(char_data* ch, char_data* vict,
 
     expand_act(vict, format, buf, sizeof(buf), ch, NULL, target);
 
-    print_ch(vict, "[%s] %s\n\r", (const char*) mName, buf);
+    if (!mNoTag)
+        print_ch(vict, "[%s] %s\n\r", (const char*) mName, buf);
+    else
+        print_ch(vict, "%s\n\r", buf);
 }
 
 //
@@ -702,6 +708,27 @@ public:
     }
 };
 
+//
+// osay - ooc/ic messages for a single room.
+//
+class OSay : public Channel {
+public:
+    OSay(void) :
+    Channel("osay", 463, 0, "%s%s says '%s'\n\r", false, COM_OSAY, true) {}
+
+    bool Filter(char_data *ch, char_data *vict, const char* mess) const {
+        if(!Channel::Filter(ch, vict, mess))
+            return false;
+        if (ch==NULL)
+            return (GET_POS(vict) >= POSITION_RESTING);
+        return (GET_POS(vict) >= POSITION_RESTING) && (vict->in_room == ch->in_room);
+    }
+    
+    char_data* ActionTarget(char_data* ch, char* buf) {
+        return get_char_room_vis(ch, buf);
+    }
+};
+
 
 //
 // Log - the log messages.
@@ -797,6 +824,7 @@ ChannelList::ChannelList(void) {
     new Gossip;
     new Builders;
     new LRumor;
+    new OSay;
 };
 
 //

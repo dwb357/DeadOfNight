@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/24 14:06:50 $
-*  $Revision: 1.117 $
+*  $Date: 2002/10/24 14:16:58 $
+*  $Revision: 1.118 $
 */
 
 #include "system.h"
@@ -206,7 +206,10 @@ void command_interpreter(char_data *ch, char *argument, int expand) {
     /* Find length of first word, special case ' for say here so that first
        word of ' doesn't get lowercased */
     if(*input == '\'') {
-        strncpy(command, "say",sizeof(command));
+        if (IS_SET(ch->flags, PLR_DEFAULT_ISAY))
+            strncpy(command, "isay",sizeof(command));
+        else
+            strncpy(command, "say",sizeof(command));
         arg = input + 1;
     } else {
         char* ptr;
