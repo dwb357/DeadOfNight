@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/04/24 05:00:13 $
-*  $Revision: 1.33 $
+*  $Date: 1997/04/29 19:54:22 $
+*  $Revision: 1.34 $
 */
 
 #include "config.h"
@@ -340,6 +340,14 @@ void food_proc(event_t* e, long now)
 	    gain_condition(ch,DRUNK,-1);
 	    gain_condition(ch,THIRST,-1);
 	}
+    }
+
+    if(IS_NPC(ch))
+    {
+	if(GET_COND(ch, FULL) == 0)
+	    GET_COND(ch, FULL) = 1;
+	if(GET_COND(ch, THIRST) == 0)
+	    GET_COND(ch, THIRST) = 1;
     }
 
     event_queue_pulse(e, 

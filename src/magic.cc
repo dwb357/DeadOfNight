@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/24 06:02:04 $
-*  $Revision: 1.55 $
+*  $Date: 1997/04/27 20:47:53 $
+*  $Revision: 1.56 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1506,6 +1506,9 @@ void spell_poly_self(byte level, struct char_data *ch, int type,
     /* put the char's original form in storage */
     char_from_room(ch);
     char_to_room(ch, ROOM_STORAGE);
+
+    /* stat the poly eating */
+    start_eating(mob);
 
     /* switch into the mob */
     push_character(ch, mob);
