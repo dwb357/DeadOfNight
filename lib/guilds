@@ -4,7 +4,7 @@
 create CGuild
 	number	4
 	name	"Kindred"
-	master	"Repper"
+	master	"Kyara"
 	sponsor	"Kitiara"
 	entry	30
 	enlist	3
@@ -24,7 +24,7 @@ end
 create CGuild
 	number	7
 	name	"Amazons"
-	master	"Atalanta"
+	master	"Epona"
 	sponsor	"Alicia"
 	max	6
 	enlist	4
@@ -36,7 +36,7 @@ create CGuild
         number  8
         name    "Martyrs"
         master  "Monger"
-        sponsor "Banzai"
+        sponsor "Smith"
         max     8
         enlist  5
         eject   5
