@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:10 $
-*  $Revision: 1.39 $
+*  $Author: smith $
+*  $Date: 2002/06/22 07:42:42 $
+*  $Revision: 1.40 $
 */
 
 #include "system.h"
@@ -540,7 +540,7 @@ public:
         if(!Channel::Filter(ch, vict, mess))
             return false;
 
-        return vict->in_room == ch->in_room;
+        return (GET_POS(vict) >= POSITION_RESTING) && (vict->in_room == ch->in_room);
     }
 };
 

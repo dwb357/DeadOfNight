@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:10 $
-*  $Revision: 1.95 $
+*  $Author: smith $
+*  $Date: 2002/06/22 07:42:42 $
+*  $Revision: 1.96 $
  */
 
 #include "system.h"
@@ -540,7 +540,7 @@ command_info cmd_list[] = {
                                      { "taunt", 459, WHILE_RESTING | whMounted | whFighting, do_taunt, 0, 0 },
                                      { "riddle", 460, WHILE_RESTING | whMounted, do_riddle, 0, 0 },
                                      { "legendlist", 461, WHILE_DEAD, do_legendlist, 0, 0 },
-                                     { "isay", 462, WHILE_DEAD, do_comm, 2, 0 },
+                                     { "isay", 462, WHILE_RESTING | whMounted | whFighting | whBusy , do_comm, 2, 0 },
 
                                      { 0 }
                                  };
