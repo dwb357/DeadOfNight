@@ -38,6 +38,7 @@ XMLTranscode	gHelpMaster("sadis@dead.greenwing.com");
 
 char* classes[] = { "mage","cleric","warrior","thief","paladin","druid","psionist","ranger","shifter","bard",0 };
 
+
 class sListItem {
 public:
   std::string type;
@@ -51,6 +52,8 @@ public:
       classlvl[i]=0;
   }
 };
+
+std::vector<sListItem*> sList;
 
 std::vector<sListItem*> readSList(FILE* fp) {
   int notdone=1;
@@ -117,6 +120,20 @@ void eatSpace( const char* src, char* dest ) {
   }
   strcpy(dest,sbuf+pos);
 
+}
+
+void setAttribute(DOMDocument* document,
+		  DOMElement* element,
+		  const char* name,
+		  const char* value) {
+  XMLTranscode        xName(name);
+  XMLTranscode        xValue(value);
+  DOMAttr*            attr;
+  
+  attr = document->createAttribute(xName);
+  attr->setValue(xValue);
+  
+  element->setAttributeNode(attr);
 }
 
 DOMElement*	AddTextElement(DOMDocument* document,
@@ -293,12 +310,72 @@ DOMElement*	BuildDOMEntry(FILE* fp, DOMDocument* document)
 		text += buffer;
 	}
 
+	// check if keyword is in slist
+	//  if in slist, construct 1..n level tags
+	//               check type tag, correct mismatch
+	sListItem sLI;
+	int clvl;
+	char valStr[3];
+
+	XMLTranscode	tag("keyword");
+	DOMNodeList*	keys = entry->getElementsByTagName(tag.xml_str());
+	
+	for(unsigned int i = 0 ; i < keys->getLength() ; ++i  )
+	  {
+	    DOMNode*	element = keys->item(i);
+
+	    DOMNode* node = element->getFirstChild();
+	    XMLTranscode foo(node->getNodeValue());
+	    
+	    for(unsigned int j=0;j<sList.size();j++) {
+	      sListItem *sLItem=sList[j];
+	      if( !strcasecmp(foo.c_str(),sLItem->name.c_str() ) ) {
+		//keyword match
+		for( unsigned int k=0;k<10;k++)
+		  if((clvl=sLItem->classlvl[k])!=0){
+		    snprintf(valStr, sizeof(valStr), "%d", clvl);
+		    DOMElement* dome=AddTextElement(document, entry, gLevelElement, valStr);
+		    setAttribute(document,dome,"class",classes[k]);
+		    //crosscheck type.  hoorah!
+		    XMLTranscode tig("type");
+		    DOMNodeList* types = entry->getElementsByTagName(tag.xml_str());
+		    for(unsigned int l=0;l<types->getLength();++l) {
+		      int typecheck=0;
+		      DOMNode* elemen=types->item(l);
+		      DOMNode* nod=elemen->getFirstChild();
+		      XMLTranscode fee(nod->getNodeValue());
+		      char stype[10];
+		      if( !strcasecmp(sLItem->type.c_str(),"so")) {
+			strcpy(stype,"song");
+			if( !strcasecmp(fee.c_str(),stype)) {
+			  typecheck=1;
+			}
+		      }
+		      if( !strcasecmp(sLItem->type.c_str(),"sp")) {
+			strcpy(stype,"spell");
+			if( !strcasecmp(fee.c_str(),stype)) {
+			  typecheck=1;
+			}
+		      }
+		      if( !strcasecmp(sLItem->type.c_str(),"sk")) {
+			strcpy(stype,"skill");
+			if( !strcasecmp(fee.c_str(),stype)) {
+			  typecheck=1;
+			}
+		      }
+		      if(!typecheck)
+			DOMElement* domf=AddTextElement(document,entry,gTypeElement, stype );
+		    }
+		  }
+	      }
+	    }
+	  }
 	AddTextElement(document, entry, gDescElement, text.c_str());
 
 	if(see_also.size())
-	    SplitSeeAlso(entry, see_also, document);
+	  SplitSeeAlso(entry, see_also, document);
     }
-
+    
     return entry;
 }
 
@@ -307,7 +384,7 @@ int main(int argc, char* argv[])
     XMLPlatformUtils::Initialize();
 
     {
-        std::vector<sListItem*> sList;
+      //        std::vector<sListItem*> sList;
 	XMLFile		writer;
 	DOMDocument*	document = writer.createDocument(HELP_QUALNAME,
 							 HELP_PUBID,
@@ -341,39 +418,7 @@ int main(int argc, char* argv[])
 	DOMElement*	entry;
 	while(NULL != (entry = BuildDOMEntry(fp, document)))
 	  {
-	    std::string kbuf;
-	    sListItem sLI;
-	    int clvl;
-	    char valStr[3];
 	    root->appendChild(document->createTextNode(gLF));
-
-	    // check if keyword is in slist
-	    //  if in slist, construct 1..n level tags
-	    //               check type tag, correct mismatch
-	    XMLTranscode	tag("keyword");
-	    DOMNodeList*	keys = entry->getElementsByTagName(tag.xml_str());
-
-	    for(unsigned int i = 1 ; i < keys->getLength() ; ++i  )
-	      {
-		DOMNode*	element = keys->item(i);
-		fprintf(stderr,"keys:%d\ti:%d",keys->getLength(),i);
-
-		XMLTranscode foo(element->getNodeValue());
-
-		for(unsigned int j=0;j<sList.size();j++) {
-		  sListItem *sLItem=sList[j];
-		  if( !strcasecmp(foo.c_str(),sLItem->name.c_str() ) ) {
-		    //keyword match
-		    for( unsigned int k=0;k<10;k++)
-		      if((clvl=sLItem->classlvl[k])!=0){
-			snprintf(valStr, sizeof(valStr), "%d", clvl);
-			AddTextElement(document, root, gLevelElement, valStr);
-			;
-		    //create a level/class pair
-		      }
-		  }
-		}
-	      }
 	    root->appendChild(entry);
 	}
 
