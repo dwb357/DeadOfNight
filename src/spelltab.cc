@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/07/17 07:35:38 $
-*  $Revision: 1.43 $
+*  $Date: 1998/07/23 05:51:54 $
+*  $Revision: 1.44 $
  */
 
 #include "config.h"
@@ -23,969 +23,265 @@
 #include "util_mem.h"
 #include "cmdtab.h"
 #include "utility.h"
+#include "util_str.h"
+#include "utils.h"
+#include "multiclass.h"
+#include "fight.h"
+#include "db.h"
 
-/* forward declarations */
-extern struct spell_info spell_list[];
-extern int spell_hash(char);
+static spell_info::spell_list_t *spell_list;
+int spell_count;
 
-/* our globals... */
-struct spell_info* *spell_index;
-short spell_count;
-parse_table *spell_table;
-
-void kill_spell_pointers(void)
+spell_info::spell_info(const char* iName,
+		       int iNumber,
+		       int iBeats,
+		       int iMana,
+		       int iMinPos,
+		       int iFlags,
+		       byte* iLevels)
 {
-    KillParseTable(spell_table);
-    FREE(spell_index);
+    name = iName;
+    skill = iNumber;
+    beats = iBeats;
+    min_usesmana = iMana;
+    minimum_position = iMinPos;
+    targets = iFlags;
+    min_level = iLevels;
+
+    Register(this);
 }
 
-void assign_spell_pointers(void)
+spell_info::~spell_info(void)
 {
-    struct spell_info* info;
+    Unregister(this);
+}
 
-    spell_table = MakeParseTable(spell_hash(0), spell_hash);
-  
-    for(spell_count = 0, info = spell_list ; info->name ; info++)
+void spell_info::Register(spell_info* spell)
+{
+    if(!spell_list)
+	spell_list = new spell_list_t;
+
+    iterator	it = spell_list->find(spell->skill);
+
+    if(it != spell_list->end())
     {
-	AddParseEntry(spell_table, info->name, (void*) info);
-	if(info->number > spell_count)
-	    spell_count = info->number + 1;
+	print_log("Duplicate spell #%d: %s != %s",
+		  spell->skill, spell->name, (*it).second->name);
     }
 
-    if(spell_count < MAX_SKILLS)
-	spell_count = MAX_SKILLS;
-  
-    CREATE(spell_index, struct spell_info*, spell_count);
+    (*spell_list)[spell->skill] = spell;
 
-    for(info = spell_list ; info->name ; info++)
+    if(spell->skill >= spell_count)
+	spell_count = spell->skill + 1;
+}
+
+void spell_info::Unregister(spell_info* spell)
+{
+    if(!spell_list)
+	return;
+    
+    iterator	it = spell_list->find(spell->skill);
+
+    if(it != spell_list->end() && (*it).second == spell)
+	spell_list->erase(it);
+}
+
+spell_info::iterator	spell_info::begin(void)
+{
+    if(!spell_list)
+	spell_list = new spell_list_t;
+
+    return spell_list->begin();
+}
+
+spell_info::iterator	spell_info::end(void)
+{
+    if(!spell_list)
+	spell_list = new spell_list_t;
+
+    return spell_list->end();
+}
+
+spell_info* spell_info::SpellByNumber(int iNumber)
+{
+    iterator	it;
+
+    if(!spell_list)
+	return NULL;
+    else if((it = spell_list->find(iNumber)) != spell_list->end())
+	return (*it).second;
+    else
+	return NULL;
+}
+
+spell_info* spell_info::SpellByName(const char* name, bool* oAmbig)
+{
+    iterator	it;
+    int		len = strlen(name);
+    spell_info*	found = NULL;
+    
+    if(oAmbig)	*oAmbig = false;
+
+    for(it = spell_list->begin() ; it != spell_list->end() ; ++it)
     {
-	if(spell_index[info->number])
-	    print_log("Duplicate spell #%d, %s && %s",
-		      info->number, spell_index[info->number]->name,
-		      info->name);
+	spell_info*	info = (*it).second;
+	int		match;
+
+	/* check for exact, full match */
+	if((match = matchlen(name, info->name)) == len)
+	{
+	    /* exact match? */
+	    if(info->name[len] == 0)
+		return info;
+
+	    /* partial match */
+	    if(found)
+	    {
+		if(oAmbig) *oAmbig = true;
+	    }
+	    else
+		found = info;
+	}
+    }
+
+    return found;
+}
+
+const char* spell_info::SpellName(int iNumber)
+{
+    spell_info* spell = 0;
+    static char buf[32];
+  
+    if((spell = SpellByNumber(iNumber)) != 0)
+	return spell->name;
+
+    sprintf(buf, "Illegal Spell #%d", iNumber);
+
+    return buf;
+}
+
+void spell_info::cast(byte level, char_data *ch, char *arg,
+		       int type, char_data *tar_ch,
+		       obj_data *tar_obj)
+{
+    do_spell(level, ch, type, tar_ch, tar_obj);
+}
+
+void spell_info::do_spell(byte level, struct char_data* ch, int type,
+			  struct char_data *victim, struct obj_data *obj)
+{
+    switch(type) {
+
+    case SPELL_TYPE_SPELL :	/* affect the target */
+    case SPELL_TYPE_SCROLL:	/* or */
+    case SPELL_TYPE_WAND  :	/* affect caster if no target */
+	if (victim || obj)
+	    ;
+	else if(!obj)
+	    victim = ch;
+	break;
+
+    case SPELL_TYPE_POTION:	/* affect the quaffer */
+	victim = ch;
+	obj = 0;
+	break;
+
+    case SPELL_TYPE_STAFF:	/* area affect */
+    case SPELL_TYPE_SONG:
+	if(IS_SET(targets, TAR_AREA))
+	    spell(level, ch, type, victim, obj);
+	else if(IS_SET(targets, TAR_SELF_ONLY))
+	    spell(level, ch, type, ch, NULL);
+	else if(IS_SET(targets, TAR_VIOLENT))
+	    do_area_attack(level, ch, type);
 	else
-	    spell_index[info->number] = info;
+	    do_area_spell(level, ch, type);
+	return;
+
+    default:
+	print_log("Screw-up in do_spell : spell=%d, type=%d", number, type);
+	return;
+    }
+    
+    if(IS_SET(targets, TAR_VIOLENT) &&
+       !IS_SET(targets, TAR_AREA) &&
+       (ch != victim) &&
+       victim &&
+       !StartFight(ch, victim, 1, false))
+	return;
+    
+    spell(level, ch, type, victim, obj);
+}
+
+void spell_info::spell(byte level, char_data *ch,
+		       int type, char_data *tar_ch,
+		       obj_data *tar_obj)
+{
+    print_log("invalid spell invoked: %s by %s", name, GET_REAL_NAME(ch));
+}
+
+int spell_info::logic(char_data *ch, char_data *vict)
+{
+    return 0;
+}
+
+void spell_info::pre_call(char_data *ch, char_data *vict)
+{
+    print_log("invalid spell autoed: %s by %s", name, GET_REAL_NAME(ch));
+}
+
+bool spell_info::CanLearn(char_data* ch)
+{
+    int i, mask;
+
+    if(IS_GOD(ch))
+	return 1;
+    
+    for(i = 0, mask = 1 ; i <= MAX_LEVEL_IND ; ++i, mask <<= 1)
+	if(HasClass(ch, mask) &&
+	   min_level[i] &&
+	   (GET_LEVEL(ch, i) >= min_level[i]))
+	    return 1;
+    return 0;
+}
+
+void spell_info::do_area_attack(byte level, char_data* ch, int type)
+{
+    struct char_data* victim;
+    struct char_data* next;
+    struct room_data* roomp;
+
+    if(!(roomp = real_roomp(ch->in_room)))
+    {
+	print_log("%s used area affect in non-existent room: %ld",
+		GET_NAME(ch), ch->in_room);
+    }
+    
+    for (victim = roomp->people ; victim ; victim = next)
+    {
+	next = victim->next_in_room;
+	if (!IS_IMMORTAL(victim) && !in_group(ch, victim))
+	    spell(level, ch, type, victim, 0);
     }
 }
 
-struct spell_info* spell_by_number(int spellNo)
+void spell_info::do_area_spell(byte level, struct char_data* ch, int type)
 {
-  if((spellNo <= 0) || (spellNo >= spell_count))
-    return 0;
+    struct char_data* victim;
+    struct char_data* next;
+    struct room_data* roomp;
 
-  return spell_index[spellNo];
+    if(!(roomp = real_roomp(ch->in_room)))
+    {
+	print_log("%s used area affect in non-existent room: %ld",
+		GET_NAME(ch), ch->in_room);
+    }
+    
+    for (victim = roomp->people ; victim ; victim = next)
+    {
+	next = victim->next_in_room;
+	if(in_group(ch, victim))
+	    spell(level, ch, type, victim, 0);
+    }
 }
-
-char* spell_name(int spellNo)
-{
-  struct spell_info* spell;
-  static char buf[256];
-  
-  if((spell = spell_by_number(spellNo)) != 0)
-    return spell->name;
-  sprintf(buf, "Illegal Spell #%d", spellNo);
-  return buf;
-}
-
-struct spell_info* locate_spell(char* name, int exact)
-{
-  return (struct spell_info*) FindParseEntry(spell_table, name, exact);
-}
-
-int spell_hash(char data)
-{
-  switch(data)
-  {
-  case '\'':    return 63;
-  case '@':     return 64;
-  case ' ':     return 65;
-  case ':':     return 66;
-  case '*':     return 67;
-  case '_':     return 68;
-  default:
-    if(islower(data))
-      return data - 'a';
-    else if(isupper(data))
-      return data - 'A' + 26;
-    else if(isdigit(data))
-      return data - '0' + 52;
-    return 69;
-  case 0:       return 70;
-  }
-}
-
-/* Extern procedures */
-
-struct spell_info spell_list[] =
-{
-    { "acid rain", SPELL_ACID_RAIN, 6, WHILE_STANDING | whFighting, 30, cast_acid_rain,
-          logic_acid_rain, pre_acid_rain,
-	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
-	  { 41, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "chill touch", SPELL_CHILL_TOUCH, 6, WHILE_STANDING | whFighting, 15,
-	  cast_chill_touch, logic_chill_touch, pre_chill_touch,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  {  1, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "burning hands", SPELL_BURNING_HANDS, 6, WHILE_STANDING | whFighting, 15,
-	  cast_burning_hands, logic_burning_hands, pre_burning_hands,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 10, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "shocking grasp", SPELL_SHOCKING_GRASP, 6, WHILE_STANDING | whFighting, 15,
-	  cast_shocking_grasp, logic_shocking_grasp, pre_shocking_grasp,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  {  2, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "earthquake", SPELL_EARTHQUAKE, 12, WHILE_STANDING | whFighting, 30,
-	  cast_earthquake, logic_earthquake, pre_earthquake,
-	  TAR_IGNORE | TAR_VIOLENT | TAR_AREA,
-	  { 0, 0, 0, 0, 0, 30, 0, 0, 0 }},
-    { "implode", SPELL_IMPLODE, 6, WHILE_STANDING | whFighting, 40,
-	  cast_implode,  logic_implode, pre_implode,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 35, 0, 0, 0, 0, 0, 0, 0 }},
-    { "chain electrocution", SPELL_CHAIN_ELECTROCUTION, 12, WHILE_STANDING | whFighting,
-	  30, cast_chain_electrocution,
-	  logic_chain_electrocution, pre_chain_electrocution,
-	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
-	  { 31, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "harmful touch", SPELL_HARMFUL_TOUCH, 6, WHILE_STANDING | whFighting, 15,
-	  cast_harmful_touch, logic_harmful_touch, pre_harmful_touch,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 5, 0, 0, 0, 0, 0, 0, 0 }},
-    { "fireball", SPELL_FIREBALL, 6, WHILE_STANDING | whFighting, 15,
-	  cast_fireball, logic_fireball, pre_fireball,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 40, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "call lightning", SPELL_CALL_LIGHTNING, 6, WHILE_STANDING | whFighting, 15,
-	  cast_call_lightning, logic_call_lightning, pre_call_lightning,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 15, 0, 0, 0 }},
-    { "energy drain", SPELL_ENERGY_DRAIN, 6, WHILE_STANDING | whFighting, 15,
-	  cast_energy_drain, logic_energy_drain, pre_energy_drain,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 15, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "rupture", SPELL_RUPTURE, 6, WHILE_STANDING | whFighting, 30,
-	  cast_rupture, logic_rupture, pre_rupture,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 25, 0, 0, 0, 0, 0, 0, 0 }},
-    { "armor", SPELL_ARMOR, 12, WHILE_STANDING, 2,
-	  cast_armor, 0, 0,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 2, 1, 0, 0, 4, 0, 0, 0, 0 }},
-    { "teleport", SPELL_TELEPORT, 12, WHILE_STANDING | whFighting, 15,
-	  cast_teleport, logic_teleport, pre_teleport,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_DEFAULT_SELF,
-	  { 14, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "bless", SPELL_BLESS, 12, WHILE_STANDING, 2,
-	  cast_bless, 0, 0,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 13, 0, 0, 15, 0, 0, 0, 0 }},
-    { "blindness", SPELL_BLINDNESS, 12, WHILE_STANDING | whFighting, 10,
-	  cast_blindness, logic_blindness, pre_blindness,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT |
-	      TAR_SELF_NONO,
-	  { 0, 4, 0, 0, 0, 0, 0, 0, 0 }},
-    { "charm", SPELL_CHARM, 12, WHILE_STANDING, 15,
-	  cast_charm, 0, 0,
-	  TAR_CHAR_ROOM | TAR_SELF_NONO,
-	  {  5, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "clone", SPELL_CLONE, 12, WHILE_STANDING, 20,
-	  cast_clone, 0,0,
-	  TAR_OBJ_INV | TAR_OBJ_ROOM,
-	  { 35, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "control weather", SPELL_CONTROL_WEATHER, 24, WHILE_STANDING, 20,
-	  cast_control_weather, 0,0,
-	  TAR_IGNORE,
-	  { 0, 0, 0, 0, 0, 25, 0, 0, 0 }},
-    { "create food", SPELL_CREATE_FOOD, 12, WHILE_STANDING, 5,
-	  cast_create_food, 0,0,
-	  TAR_IGNORE,
-	  { 0, 8, 0, 0, 0, 0, 0, 0, 0 }},
-    { "create water", SPELL_CREATE_WATER, 12, WHILE_STANDING, 5,
-	  cast_create_water, 0,0,
-	  TAR_OBJ_INV | TAR_OBJ_OPTION,
-	  { 0, 7, 0, 0, 0, 8, 0, 0, 0 }},
-    { "cure blind", SPELL_CURE_BLIND, 12, WHILE_STANDING, 10,
-	  cast_cure_blind, logic_cure_blind, pre_cure_blind,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 4, 0, 0, 14, 0, 0, 0, 0 }},
-    { "cure critic", SPELL_CURE_CRITIC, 12, WHILE_STANDING | whFighting, 25,
-	  cast_cure_critic, logic_cure_critic, pre_cure_critic,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 20, 0, 0, 30, 0, 0, 0, 0 }},
-    { "cure light", SPELL_CURE_LIGHT, 12, WHILE_STANDING | whFighting, 5,
-	  cast_cure_light, logic_cure_light, pre_cure_light,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 1, 0, 0, 10, 0, 0, 0, 0 }},
-    { "curse", SPELL_CURSE, 12, WHILE_STANDING | whFighting, 10,
-	  cast_curse, logic_curse, pre_curse,
-	  TAR_CHAR_ROOM | TAR_OBJ_ROOM | TAR_OBJ_INV |
-	      TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 14, 0, 0, 0, 0, 0, 0, 0 }},
-    { "fire wind", SPELL_FIRE_WIND, 6, WHILE_STANDING | whFighting, 15,
-	  cast_fire_wind, logic_fire_wind, pre_fire_wind,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 20, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "detect invisibility", SPELL_DETECT_INVISIBLE, 12, WHILE_STANDING, 3,
-	  cast_detect_invisibility, 0,0,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  {  6, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "frost cloud", SPELL_FROST_CLOUD, 6, WHILE_STANDING | whFighting, 15,
-	  cast_frost_cloud, logic_frost_cloud, pre_frost_cloud,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 9, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "detect poison", SPELL_DETECT_POISON, 12, WHILE_STANDING, 10,
-	  cast_detect_poison, 0,0,
-	  TAR_CHAR_ROOM | TAR_OBJ_INV | TAR_OBJ_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 9, 0, 0, 0, 0, 0, 0, 0 }},
-   { "enchant weapon", SPELL_ENCHANT_WEAPON, 12, WHILE_STANDING, 100,
-	 cast_enchant_weapon, 0,0,
-	 TAR_OBJ_INV | TAR_OBJ_ROOM,
-	 { 16, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "heal", SPELL_HEAL, 12, WHILE_STANDING | whFighting, 50,
-	  cast_heal, logic_heal, pre_heal,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 30, 0, 0, 0, 0, 0, 0, 0 }},
-    { "regenerate", 56, 12, WHILE_STANDING, 50, cast_regen,
-          0, 0,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 25, 0, 0, 0, 0, 0, 0, 0 }},
-    { "invisibility", SPELL_INVISIBLE, 12, WHILE_STANDING, 3,
-	  cast_invisibility, logic_invisibility, pre_invisibility,
-	  TAR_CHAR_ROOM | TAR_OBJ_INV | TAR_OBJ_ROOM | TAR_OBJ_EQUIP | TAR_DEFAULT_SELF,
-	  {  6, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "locate object", SPELL_LOCATE_OBJECT, 12, WHILE_STANDING, 20,
-	  cast_locate_object, 0,0,
-	  TAR_NAME,
-	  { 0, 36, 0, 0, 0, 0, 0, 0, 0 }},
-    { "poison", SPELL_POISON, 6, WHILE_STANDING | whFighting, 15,
-	  cast_poison, logic_poison, pre_poison,
-	  TAR_CHAR_ROOM | TAR_SELF_NONO | TAR_OBJ_INV |
-	      TAR_FIGHT_VICT | TAR_VIOLENT,
-	  { 0, 9, 0, 0, 0, 0, 0, 0, 0 }},
-    { "poison gas", SPELL_POISON_GAS, 12, WHILE_STANDING | whFighting, 30,
-	  cast_poison_gas, logic_poison_gas, pre_poison_gas,
-	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
-	  { 0, 50, 0, 0, 0, 0, 0, 0, 0 }},
-    { "remove curse", SPELL_REMOVE_CURSE, 12, WHILE_STANDING, 10,
-	  cast_remove_curse, logic_remove_curse, pre_remove_curse,
-	  TAR_CHAR_ROOM | TAR_OBJ_INV | TAR_OBJ_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 14, 0, 0, 0, 0, 0, 0, 0 }},
-    { "sanctuary", SPELL_SANCTUARY, 12, WHILE_STANDING, 30,
-	  cast_sanctuary, logic_sanctuary, pre_sanctuary,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 41, 0, 0, 0, 0, 0, 0, 0 }},
-    { "sleep", SPELL_SLEEP, 12, WHILE_STANDING, 15, cast_sleep,
-          logic_sleep, pre_sleep,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT |
-	      TAR_SELF_NONO,
-	  { 4, 0, 0, 0, 0, 0, 4, 0, 0 }},
-    { "strength", SPELL_STRENGTH, 12, WHILE_STANDING, 2, cast_strength,
-          0,0,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 18, 0, 0, 0, 0, 0, 0, 0 }},
-    { "summon", SPELL_SUMMON, 12, WHILE_STANDING, 20, cast_summon,
-          0,0,
-	  TAR_CHAR_WORLD,
-	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "electrocute", SPELL_ELECTROCUTE, 6, WHILE_STANDING | whFighting, 15,
-	  cast_electrocute, logic_electrocute, pre_electrocute,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 13, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "word of recall", SPELL_WORD_OF_RECALL, 12, WHILE_STANDING, 20,
-	  cast_word_of_recall, 0,0,
-	  TAR_SELF_ONLY,
-	  { 0, 17, 0, 0, 34, 0, 0, 0, 0 }},
-    { "remove poison", SPELL_REMOVE_POISON, 12, WHILE_STANDING, 10,
-	  cast_remove_poison, logic_remove_poison, pre_remove_poison,
-	  TAR_CHAR_ROOM | TAR_OBJ_INV | TAR_OBJ_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 9, 0, 0, 19, 0, 0, 0, 0 }},
-    { "sense life", SPELL_SENSE_LIFE, 12, WHILE_STANDING, 3,
-	  cast_sense_life, 0,0,
-	  TAR_CHAR_ROOM | TAR_SELF_ONLY | TAR_DEFAULT_SELF,
-	  { 0, 12, 0, 0, 0, 0, 0, 0, 0 }},
-    { "identify", SPELL_IDENTIFY, 12, WHILE_STANDING, 20,
-	  cast_identify, 0,0,
-	  TAR_OBJ_INV | TAR_OBJ_ROOM,
-	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "infravision", 54, 12, WHILE_STANDING, 3, cast_infravision,
-          0,0,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  {  1, 0, 0, 0, 0, 1, 0, 1, 0 }},
-    { "flamestrike", 57, 6, WHILE_STANDING | whFighting, 15, cast_flamestrike,
-          logic_flamestrike, pre_flamestrike,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 30, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "electric fire", 58, 6, WHILE_STANDING | whFighting, 15, cast_electric_fire,
-          logic_electric_fire, pre_electric_fire,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 21, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "weakness", 59, 6, WHILE_STANDING | whFighting, 15, cast_weakness,
-          logic_weakness, pre_weakness,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT |
-	      TAR_SELF_NONO,
-	  { 0, 18, 0, 0, 0, 0, 0, 0, 0 }},
-    { "dispel magic", 60, 12, WHILE_STANDING | whFighting, 20, cast_dispel_magic,
-          logic_dispel_magic, pre_dispel_magic,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT,
-	  { 26, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "knock", 61, 12, WHILE_STANDING, 10, cast_knock,
-          0,0,
-	  TAR_IGNORE,
-	  { 22, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "sense aura", 62, 12, WHILE_STANDING, 3, cast_sense_aura,
-          0,0,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 1, 0, 0, 0, 0, 3, 0, 0 }},
-    { "animate dead", 63, 12, WHILE_STANDING, 10, cast_animate_dead,
-          0,0,
-	  TAR_OBJ_ROOM,
-	  { 0, 11, 0, 0, 0, 0, 0, 0, 0 }},
-    { "paralyze", 64, 6, WHILE_STANDING | whFighting, 15, cast_paralyze,
-          logic_paralyze, pre_paralyze,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT |
-	      TAR_SELF_NONO,
-	  { 0, 16, 0, 0, 0, 0, 0, 0, 0 }},
-    { "remove paralysis", 65, 12, WHILE_STANDING, 10, cast_remove_paralysis,
-          0,0,
-	  TAR_CHAR_ROOM,
-	  { 0, 16, 0, 0, 26, 0, 0, 0, 0 }},
-    { "fear", 66, 6, WHILE_STANDING | whFighting, 15, cast_fear,
-          logic_fear, pre_fear,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT |
-	      TAR_SELF_NONO,
-	  { 5, 0, 0, 0, 0, 0, 2, 0, 0 }},
-    { "acid blast", 67, 6, WHILE_STANDING | whFighting, 15, cast_acid_blast,
-          logic_acid_blast, pre_acid_blast,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 11, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "waterbreath", 68, 12, WHILE_STANDING, 3, cast_water_breath,
-          0,0,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 23, 0, 0, 0, 0, 23, 0, 0, 0 }},
-    { "fly", 69, 12, WHILE_STANDING, 3, cast_flying,
-          0,0,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  {  7, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "wither", 70, 6, WHILE_STANDING | whFighting, 20, cast_decay,
-          logic_decay, pre_decay,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 15, 0, 0, 0, 0, 0, 0, 0 }},
-    { "wind storm", 71, 12, WHILE_STANDING | whFighting, 15, cast_wind_storm,
-          logic_wind_storm, pre_wind_storm,
-	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
-	  { 0, 0, 0, 0, 0, 10, 0, 0, 0 }},
-    { "ice storm", 72, 12, WHILE_STANDING | whFighting, 30, cast_ice_storm,
-          logic_ice_storm, pre_ice_storm,
-	  TAR_IGNORE | TAR_VIOLENT | TAR_AREA,
-	  { 19, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "shield", 73, 12, WHILE_STANDING, 3, cast_shield,
-          0,0,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 2, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "vampyric touch", 74, 6, WHILE_STANDING | whFighting, 15, cast_vampyric_touch,
-          logic_vampyric_touch, pre_vampyric_touch,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 45, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "empathic heal", 75, 12, WHILE_STANDING, 50, cast_empathic_heal,
-          0, 0,
-	  TAR_CHAR_ROOM | TAR_SELF_NONO,
-	  { 0, 40, 0, 0, 0, 0, 0, 0, 0 }},
-    { "monsum", 76, 12, WHILE_STANDING | whFighting, 20, cast_monsum,
-          logic_monsum, pre_monsum,
-	  TAR_IGNORE,
-	  { 5, 0, 0, 0, 0, 0, 0, 0, 0 }},
-#if 0
-    { "heat metal", 77, 6, WHILE_STANDING | whFighting, 15, cast_heat_metal,
-          0, 0,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "rot", 78, 6, WHILE_STANDING | whFighting, 15, cast_rot,
-          0, 0,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-#endif
-    { "fireshield", 81, 12, WHILE_STANDING, 20, cast_fireshield,
-          logic_fireshield, pre_fireshield,
-	  TAR_CHAR_ROOM | TAR_SELF_ONLY,
-	  {  35, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "cure serious", 83, 12, WHILE_STANDING | whFighting, 13, cast_cure_serious,
-          logic_cure_serious, pre_cure_serious,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 10, 0, 0, 20, 0, 0, 0, 0 }},
-    { "refresh", 85, 12, WHILE_STANDING | whFighting, 10, cast_refresh,
-          logic_refresh, pre_refresh,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 19, 0, 0, 0, 0, 0, 0, 0 }},
-    { "turn", 87, 12, WHILE_STANDING | whFighting, 15, cast_turn,
-          logic_turn, pre_turn,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT |
-	      TAR_SELF_NONO,
-	  { 0, 11, 0, 0, 0, 0, 0, 0, 0 }},
-    { "succor", 88, 12, WHILE_STANDING, 20, cast_succor,
-          0,0,
-	  TAR_IGNORE,
-	  { 0, 29, 0, 0, 0, 0, 0, 0, 0 }},
-    { "create light", 89, 12, WHILE_STANDING, 5, cast_light,
-          0,0,
-	  TAR_IGNORE,
-	  { 6, 6, 0, 0, 0, 0, 0, 0, 0 }},
-    { "calm", 91, 12, WHILE_STANDING | whFighting, 15, cast_calm,
-          0,0,
-	  TAR_CHAR_ROOM | TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 1, 0, 3, 0 }},
-    { "stone skin", 92, 12, WHILE_STANDING, 10, cast_stone_skin,
-          0,0,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 25, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "petrify", 79, 12, WHILE_STANDING, 10, cast_petrify,
-          0,0,
-	  TAR_SELF_ONLY,
-	  { 0, 0, 0, 0, 0, 26, 0, 31, 0 }},
-    { "conjure elemental", 93, 12, WHILE_STANDING, 20, cast_conjure_elemental,
-	  0,0,
-	  TAR_IGNORE,
-	  { 12, 0, 0, 0, 0, 24, 0, 0, 0 }},
-    { "true sight", 94, 12, WHILE_STANDING, 10, cast_true_seeing,
-          logic_true_sight, pre_true_sight,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 24, 0, 0, 26, 24, 0, 0, 0 }},
-    { "minor creation", 95, 12, WHILE_STANDING, 20, cast_creation,
-          0,0,
-	  TAR_IGNORE,
-	  { 18, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "faerie fire", 96, 12, WHILE_STANDING | whFighting, 10, cast_faerie_fire,
-          logic_faerie_fire, pre_faerie_fire,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT |
-	      TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 14, 0, 19, 0 }},
-    { "faerie fog", 97, 12, WHILE_STANDING, 30, cast_faerie_fog,
-          0,0,
-	  TAR_IGNORE | TAR_AREA,
-	  { 0, 0, 0, 0, 0, 16, 0, 21, 0 }},
-    { "possession", 98, 12, WHILE_STANDING, 40, cast_possession,
-          0,0,
-	  TAR_OBJ_ROOM,
-	  { 0, 31, 0, 0, 0, 0, 0, 0, 0 }},
-    { "polymorph self", 99, 12, WHILE_STANDING, 30, cast_poly_self,
-          0,0,
-	  TAR_IGNORE,
-	  {  8, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "mana", 100, 12, WHILE_STANDING | whFighting, 99, cast_mana,
-          0,0,
-          TAR_IGNORE | TAR_SELF_ONLY, 
-	  {  0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "astral walk", 101, 12, WHILE_STANDING, 100, cast_astral_walk,
-          0,0,
-	  TAR_CHAR_WORLD | TAR_SELF_NONO,
-	  { 28, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "nature walk", 129, 12, WHILE_STANDING, 100, cast_nature_walk,
-          0,0,
-	  TAR_CHAR_WORLD | TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 28, 0, 0, 0 }},
-    { "resurrection", 102, 12, WHILE_STANDING, 30, cast_resurrection,
-          0,0,
-	  TAR_OBJ_ROOM,
-	  { 0, 21, 0, 0, 0, 0, 0, 0, 0 }},
-    { "heroes feast", 103, 12, WHILE_STANDING, 40, cast_heroes_feast,
-          0,0,
-	  TAR_IGNORE,
-	  { 0, 39, 0, 0, 0, 0, 0, 0, 0 }},
-    { "group fly", 104, 12, WHILE_STANDING, 50, cast_fly_group,
-          0,0,
-	  TAR_IGNORE,
-	  { 47, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "web", 106, 12, WHILE_STANDING | whFighting, 15, cast_web,
-          logic_web, pre_web,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT |
-	      TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 11, 0, 16, 0 }},
-    { "minor track", 107, 12, WHILE_STANDING, 2, cast_minor_track,
-          0,0,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 17, 0, 0, 0, 0, 18, 0, 0, 0 }},
-    { "major track", 108, 12, WHILE_STANDING, 4, cast_major_track,
-          0,0,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 37, 0, 0, 0, 0, 38, 0, 0, 0 }},
-    { "disintegrate", 109, 6, WHILE_STANDING | whFighting, 50, cast_disintegrate,
-          logic_disintegrate, pre_disintegrate,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 45, 0, 0, 0, 0, 0, 0, 0 }},
-    { "lava storm", 110, 12, WHILE_STANDING | whFighting, 30, cast_lava_storm,
-          logic_lava_storm, pre_lava_storm,
-	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
-	  { 50, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "knowledge", 111, 12, WHILE_STANDING, 30, cast_knowledge,
-          0,0,
-	  TAR_IGNORE,
-	  { 38, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "group armor", 112, 12, WHILE_STANDING, 50, cast_armor_group,
-	  0,0,
-	  TAR_IGNORE,
-	  { 0, 47, 0, 0, 0, 0, 0, 0, 0 }},
-    { "group sight", 90, 12, WHILE_STANDING, 50, cast_true_seeing_group,
-	  0,0,
-	  TAR_IGNORE,
-	  { 0, 48, 0, 0, 0, 0, 0, 0, 0 }},
-    { "group invisible", 114, 12, WHILE_STANDING, 50, cast_invis_group,
-	  0,0,
-	  TAR_IGNORE,
-	  { 48, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "group detect invisible", 113, 12, WHILE_STANDING, 50, cast_dinvis_group,
-	  0,0,
-	  TAR_IGNORE,
-	  { 48, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "group cure light", 115, 12, WHILE_STANDING, 30, cast_cure_light_group,
- 	  0,0,
-	  TAR_IGNORE,
-	  { 0, 46, 0, 0, 0, 0, 0, 0, 0 }},
-    { "group waterbreath", 118, 12, WHILE_STANDING, 50, cast_waterbreath_group,
- 	  0,0,
-	  TAR_IGNORE,
-	  { 49, 0, 0, 0, 0, 50, 0, 0, 0 }},
-    { "group recall", 119, 12, WHILE_STANDING, 50, cast_recall_group,
- 	  0,0,
-	  TAR_IGNORE,
-	  { 0, 49, 0, 0, 0, 0, 0, 0, 0 }},
-    { "golem", 116, 12, WHILE_STANDING, 30, cast_golem,
-          0,0,
-	  TAR_IGNORE,
-	  {  0, 0, 0, 0, 0, 17, 0, 0, 0 }},
-    { "mount", 117, 12, WHILE_STANDING, 25, cast_mount,
-          0,0,
-	  TAR_IGNORE,
-	  {  0, 0, 0, 0, 0, 9, 0, 14, 0 }},
-    { "tree", 124, 12, WHILE_STANDING, 30, cast_tree,
-	  0,0,
-	  TAR_IGNORE,
-	  {  0, 0, 0, 0, 0, 8, 0, 0, 0 }},
-    { "fire ward", SPELL_WARD_FIRE, 12, WHILE_STANDING, 10, cast_ward_fire,
-          0, 0,
-          TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-          { 50, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "cold ward", SPELL_WARD_COLD, 12, WHILE_STANDING, 10, cast_ward_cold,
-          0, 0,
-          TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-          { 19, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "electric ward", SPELL_WARD_ELEC, 12, WHILE_STANDING, 10, cast_ward_elec,
-          0, 0,
-          TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-          { 31, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "energy ward", SPELL_WARD_ENERGY, 12, WHILE_STANDING, 10, cast_ward_energy,
-          0, 0,
-          TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-          { 11, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "acid ward", SPELL_WARD_ACID, 12, WHILE_STANDING, 10, cast_ward_acid,
-          0, 0,
-          TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-          { 41, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "stone fist", SPELL_STONE_FIST, 12, WHILE_STANDING, 10,
-          cast_stone_fist, logic_stone_fist, pre_stone_fist,
-          TAR_CHAR_ROOM | TAR_DEFAULT_SELF | TAR_SELF_ONLY,
-          { 20, 0, 0, 0, 0, 0, 0, 0, 0 }},
-
-	      /* skills from here on down are mostly here to hold
-		 space and to make sure that if a character gets
-		 stuck with an affect or objects, it will show up
-		 as something useful... */
-
-    { "sneak", 45, 5, WHILE_STANDING, 0, 0,
-	  logic_sneak, pre_sneak,
-	  TAR_SKILL,
-	  { 0, 0, 0, 12, 0, 0, 0, 0, 0, 22 }},
-    { "hide", 46, 5, WHILE_STANDING, 0, 0,
-	  logic_hide, pre_hide,
-	  TAR_SKILL,
-	  { 0, 0, 0, 1, 0, 0, 0, 0, 0, 11 }},
-    { "steal", 47, 5, WHILE_STANDING, 0, 0,
-	  0,0,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 2, 0, 0, 0, 0, 0, 5 }},
-    { "throw", 135, 5, WHILE_STANDING, 0, 0,
-          0,0,
-          TAR_SKILL | TAR_SELF_NONO | TAR_VIOLENT,
-          { 0, 0, 0, 9, 0, 0, 0, 0, 0 }},
-    { "backstab", 48, 12, WHILE_STANDING, 0, 0,
-	  logic_backstab, pre_backstab,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 11, 0, 0, 0, 0, 0 }},
-    { "pick lock", 49, 5, WHILE_STANDING, 10, 0,
-	  0,0,
-	  TAR_SKILL,
-	  { 0, 0, 0, 3, 0, 0, 0, 0, 0, 10 }},
-    { "kick", 50, 3, WHILE_STANDING, 0, 0,
-	  logic_kick, pre_kick,
-	  TAR_SKILL | TAR_FIGHT_VICT | TAR_CHAR_ROOM | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 1, 0, 1, 0, 0, 0, 0 }},
-    { "bash", 51, 3, WHILE_STANDING, 0, 0,
-	  logic_bash, pre_bash,
-	  TAR_SKILL | TAR_FIGHT_VICT | TAR_CHAR_ROOM | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 2, 0, 2, 0, 0, 0, 30 }},
-    { "retreat", 162, 5, WHILE_STANDING, 0, 0,
-          0,0,
-          TAR_SKILL,
-          { 0, 0, 3, 0, 0, 0, 0, 0, 0, 5 }},
-    { "rescue", 52, 5, WHILE_STANDING, 0, 0,
-	  0,0,
-	  TAR_SKILL | TAR_SELF_NONO | TAR_CHAR_ROOM,
-	  { 0, 0, 8, 0, 0, 0, 0, 0, 0 }},
-    { "sunray", 120, 6, WHILE_STANDING | whFighting, 15, cast_sunray,
-	  logic_sunray, pre_sunray,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT |
-	      TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 4, 0, 0, 0 }},
-    { "windwalk", 121, 12, WHILE_STANDING, 10, cast_windwalk,
-	  0,0,
-	  TAR_SELF_ONLY,
-	  { 0, 0, 0, 0, 0, 7, 0, 0, 0 }},
-    { "moonbeam", 122, 12, WHILE_STANDING, 5, cast_moonbeam,
-	  0,0,
-	  TAR_IGNORE,
-	  { 0, 0, 0, 0, 0, 6, 0, 0, 0 }},
-    { "goodberry", 123, 12, WHILE_STANDING, 5, cast_goodberry,
-	  0,0,
-	  TAR_IGNORE,
-	  { 0, 0, 0, 0, 0, 5, 0, 0, 0 }},
-    { "ansum", 125, 12, WHILE_STANDING | whFighting, 25, cast_ansum,
-	  logic_ansum, pre_ansum,
-	  TAR_IGNORE,
-	  { 0, 0, 0, 0, 0, 5, 0, 0, 0 }},
-    { "thorn", 126, 6, WHILE_STANDING | whFighting, 15, cast_thorn,
-	  logic_thorn, pre_thorn,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 1, 0, 0, 0 }},
-    { "vine", 128, 6, WHILE_STANDING | whFighting, 15, cast_vine,
-	  logic_vine, pre_vine,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 8, 0, 0, 0 }},
-    { "creeping doom", 127, 6, WHILE_STANDING | whFighting, 30, cast_creep,
-	  logic_creeping_doom, pre_creeping_doom,
-	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
-	  { 0, 0, 0, 0, 0, 40, 0, 0, 0 }},
-    { "camouflage", 80, 12, WHILE_STANDING | whFighting, 10, 0,
-	  logic_camouflage, pre_camouflage,
-	  TAR_SKILL,
-	  { 0, 0, 0, 0, 0, 13, 0, 18, 0 }},
-    { "hypnosis", 130, 5, WHILE_STANDING, 25, 0,
-	  0,0,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 0, 5, 0, 0 }},
-    { "meditate", 131, 5, WHILE_STANDING, 0, 0,
-	  0,0,
-	  TAR_SKILL,
-	  { 0, 0, 0, 0, 0, 0, 9, 0, 0 }},
-    { "scry", 132, 5, WHILE_STANDING, 20, 0,
-	  0,0,
-	  TAR_SKILL,
-	  { 0, 0, 0, 0, 0, 0, 7, 0, 0 }},
-    { "adrenalize", 133, 5, WHILE_STANDING, 5, 0,
-	  0,0,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 0, 0, 0, 0, 0, 22, 0, 0 }},
-    { "greater gate", 134, 5, WHILE_STANDING, 120, 0,
-	  0,0,
-	  TAR_SKILL,
-	  { 0, 0, 0, 0, 0, 0, 28, 0, 0 }},
-    { "vanish", 136, 5, WHILE_STANDING, 5, 0,
-	  logic_vanish, pre_vanish,
-	  TAR_SKILL | TAR_SELF_ONLY,
-	  { 0, 0, 0, 0, 0, 0, 1, 0, 0 }},
-    { "lesser gate", 137, 5, WHILE_STANDING, 100, 0,
-	  0,0,
-	  TAR_SKILL,
-	  { 0, 0, 0, 0, 0, 0, 15, 0, 0 }},
-    { "canibalize", 138, 5, WHILE_STANDING, 0, 0,
-	  0,0,
-	  TAR_SKILL,
-	  { 0, 0, 0, 0, 0, 0, 17, 0, 0 }},
-    { "illusionary shroud", 139, 5, WHILE_STANDING, 5, 0,
-	  logic_illusionary_shroud, pre_illusionary_shroud,
-	  TAR_SKILL,
-	  { 0, 0, 0, 0, 0, 0, 15, 0, 0 }},
-    { "phantasmal killer", 140, 5, WHILE_STANDING, 25, 0,
-	  logic_phantasmal, pre_phantasmal,
-	  TAR_SKILL,
-	  { 0, 0, 0, 0, 0, 0, 13, 0, 0 }},
-    { "levitate", 158, 5, WHILE_STANDING, 5, 0,
-          0,0,
-          TAR_SKILL | TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-          { 0, 0, 0, 0, 0, 0, 6, 0, 0 }},
-    { "great sight", 142, 5, WHILE_STANDING, 10, 0,
-	  0,0,
-	  TAR_SKILL,
-	  { 0, 0, 0, 0, 0, 0, 12, 0, 0 }},
-    { "spell shield", 143, 5, WHILE_STANDING, 50, 0,
-	  logic_spell_shield, pre_spell_shield,
-	  TAR_SKILL,
-	  { 0, 0, 0, 0, 0, 0, 18, 0, 0 }},
-    { "brew", 144, 5, WHILE_STANDING, 15, 0,
-	  0,0,
-	  TAR_SKILL,
-	  { 0, 0, 0, 0, 0, 12, 0, 0, 0 }},
-    { "tan", 145, 5, WHILE_STANDING, 15, 0,
-	  0,0,
-	  TAR_SKILL,
-	  { 0, 0, 0, 0, 0, 21, 0, 5, 0 }},
-    { "blast", 146, 5, WHILE_STANDING, 25, 0,
-	  logic_psionic_blast, pre_psionic_blast,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 0, 30, 0, 0 }},
-    { "brainstorm", SKILL_BRAINSTORM, 5, WHILE_STANDING, 50, 0,
-          0, 0,
-          TAR_SKILL | TAR_IGNORE | TAR_VIOLENT | TAR_AREA,
-          { 0, 0, 0, 0, 0, 0, 40, 0, 0 }},
-    { "combustion", 159, 5, WHILE_STANDING, 20, 0,
-          0,0,
-          TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-          { 0, 0, 0, 0, 0, 0, 20, 0, 0 }},
-    { "thought throw", 160, 5, WHILE_STANDING, 15, 0,
-          0,0,
-          TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-          { 0, 0, 0, 0, 0, 0, 10, 0, 0 }},
-    { "constrict", 161, 5, WHILE_STANDING, 10, 0,
-          0,0,
-          TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-          { 0, 0, 0, 0, 0, 0, 1, 0, 0 }},
-    { "drain mana", 157, 5, WHILE_STANDING, 0, 0,
-          0, 0,
-          TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-          { 0, 0, 0, 0, 0, 0, 23, 0, 0 }},
-    { "layhands", 147, 5, WHILE_STANDING, 35, 0,
-	  logic_lay_on_hands, pre_lay_on_hands,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 0, 0, 0, 40, 0, 0, 0, 0 }},
-    { "warcry", 148, 5, WHILE_STANDING, 5, 0,
-	  logic_holy_warcry, pre_holy_warcry,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 5, 0, 0, 0, 0 }},
-    { "blessing", 149, 5, WHILE_STANDING, 0, 0,
-	  0,0,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-	  { 0, 0, 0, 0, 30, 0, 0, 0, 0 }},
-    { "hrescue", 150, 5, WHILE_STANDING, 0, 0,
-	  0,0,
-	  TAR_SKILL,
-	  { 0, 0, 0, 0, 8, 0, 0, 0, 0 }},
-    { "thrust", 151, 5, WHILE_STANDING, 0, 0,
-	  logic_thrust, pre_thrust,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 0, 0, 1, 0 }},
-    { "ration", 152, 5, WHILE_STANDING, 10, 0,
-	  0,0,
-	  TAR_SKILL,
-	  { 0, 0, 0, 0, 0, 0, 0, 2, 0 }},
-    { "befriend", 153, 5, WHILE_STANDING, 15, 0,
-	  0,0,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_SELF_NONO | TAR_VIOLENT,
-	  { 0, 0, 0, 0, 0, 2, 0, 3, 0 }},
-    { "stun", 154, 5, WHILE_STANDING, 0, 0,
-	  logic_stun, pre_stun,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 0, 0, 5, 0 }},
-    { "archery", 179, 5, WHILE_STANDING, 0, 0,
-          0,0,
-          TAR_SKILL | TAR_VIOLENT | TAR_SELF_NONO,
-          { 0, 0, 0, 0, 0, 0, 0, 10, 0 }},
-    { "ride", 155, 5, WHILE_STANDING, 0, 0,
-	  0,0,
-	  TAR_SKILL,
-	  {  5,  5,  5,  5,  5,  5,  5,  5,  5 }},
-    { "doorbash", 156, 5, WHILE_STANDING, 0, 0,
-	  0,0,
-	  TAR_SKILL,
-	  { 0, 0, 8, 0, 12, 0, 0, 0, 0 }},
-    { "track", 180, 5, WHILE_STANDING, 0, 0,
-	  0,0,
-	  TAR_SKILL,
-	  { 0, 0, 15, 10, 15, 0, 0, 10, 0 }},
-    { "disarm", 183, 5, WHILE_STANDING, 0, 0,
-	  logic_disarm, pre_disarm,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 10, 15, 10, 0, 0, 15, 0 }},
-    { "push", 185, 5, WHILE_STANDING, 0, 0,
-	  0,0,
-	  TAR_SKILL | TAR_VIOLENT | TAR_CHAR_ROOM | TAR_SELF_NONO,
-	  { 0, 0, 5, 0, 5, 0, 0, 0, 0 }},
-    { "dodge", 186, 5, WHILE_STANDING, 0, 0,
-	  0,0,
-	  TAR_SKILL,
-	  { 0, 0, 4, 7, 8, 0, 0, 8, 0, 7 }},
-    { "berserk", 187, 5, WHILE_STANDING, 10, 0,
-	  logic_berserk, pre_berserk,
-	  TAR_SKILL,
-	  { 0, 0, 6, 0, 0, 0, 0, 0, 0 }},
-    { "dual wield", SKILL_DUAL_WIELD, 5, WHILE_STANDING, 0, 0,
-	  0, 0,
-	  TAR_SKILL,
-	  { 0, 0, 10, 15, 0, 0, 0, 5, 20, 25 }},
-    { "quick draw", SKILL_QUICK_DRAW, 5, WHILE_STANDING, 0, 0,
-	  0, 0,
-	  TAR_SKILL,
-	  { 0, 0, 0, 18, 0, 0, 0, 0, 0, 28 }},
-    { "trip", SKILL_TRIP, 5, WHILE_STANDING, 0, 0,
-	  logic_trip, pre_trip,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 9, 0, 0, 0, 0, 0, 19 }},
-    { "circle", SKILL_CIRCLE, 5, WHILE_STANDING, 0, 0,
-	  0, 0,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 26, 0, 0, 0, 0, 0 }},
-    { "search", SKILL_SEARCH, 5, WHILE_STANDING, 10, 0,
-	  0, 0,
-	  TAR_SKILL,
-	  { 0, 0, 0, 22, 0, 0, 0, 0, 0, 32 }},
-
-    { "geyser", SPELL_GEYSER, 12, WHILE_STANDING | whFighting, 30,
-	  cast_geyser, logic_geyser, pre_geyser,
-	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
-	  { 0, 0, 0, 0, 0, 20, 0, 0, 0 }},
-
-    { "fire breath", SPELL_FIRE_BREATH, 12, WHILE_STANDING | whFighting, 30, cast_fire_breath,
-	  0,0,
-	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
-	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "poison gas breath", SPELL_POISON_GAS_BREATH, 12, WHILE_STANDING | whFighting, 30, cast_poison_gas_breath,
-	  0,0,
-	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
-	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "frost breath", SPELL_FROST_BREATH, 12, WHILE_STANDING | whFighting, 30, cast_frost_breath,
-	  0,0,
-	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
-	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "acid breath", SPELL_ACID_BREATH, 12, WHILE_STANDING | whFighting, 30, cast_acid_breath,
-	  0,0,
-	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
-	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "lightning breath", SPELL_LIGHTNING_BREATH, 12, WHILE_STANDING | whFighting, 30, cast_lightning_breath,
-	  0,0,
-	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
-	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-
-    { "form", SKILL_FORM, 5, WHILE_STANDING | whFighting, 5, 0,
-      0,0,
-      TAR_SKILL,
-      { 0, 0, 0, 0, 0, 0, 0, 0, 3 }},
-    { "chameleon skin", SKILL_CHAMELEON, 5, WHILE_STANDING, 5, 0,
-      0, 0,
-      TAR_SKILL,
-      { 0, 0, 0, 0, 0, 0, 0, 0, 10 }},
-    { "melt", SKILL_MELT, 5, WHILE_RESTING, 10, 0,
-      0,0,
-      TAR_SKILL,
-      { 0, 0, 0, 0, 0, 0, 0, 0, 1 }},
-    { "cocoon", SKILL_REGEN, 5, WHILE_STANDING, 0, 0,
-      0, 0,
-      TAR_SKILL,
-      { 0, 0, 0, 0, 0, 0, 0, 0, 15 }},
-    { "shift", SKILL_SHIFT, 5, WHILE_STANDING, 20, 0,
-      0, 0,
-      TAR_SKILL,
-      { 0, 0, 0, 0, 0, 0, 0, 0, 8 }},
-    { "bind", SKILL_BIND, 5, WHILE_STANDING | whFighting, 5, 0,
-      0, 0,
-      TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-      { 0, 0, 0, 0, 0, 0, 0, 0, 20 }},
-    { "contract", SKILL_CONTRACT, 5, WHILE_STANDING | whFighting, 5, 0,
-      0, 0,
-      TAR_SKILL | TAR_FIGHT_VICT | TAR_VIOLENT,
-      { 0, 0, 0, 0, 0, 0, 0, 0, 25 }},
-    { "plate", SKILL_PLATE, 5, WHILE_STANDING, 5, 0,
-      0,0,
-      TAR_SKILL,
-      { 0, 0, 0, 0, 0, 0, 0, 0, 5 }},
-    { "wings", SKILL_WINGS, 5, WHILE_STANDING, 5, 0,
-      0,0,
-      TAR_SKILL,
-      { 0, 0, 0, 0, 0, 0, 0, 0, 6 }},
-    { "gills", SKILL_GILLS, 5, WHILE_STANDING, 5, 0,
-      0,0,
-      TAR_SKILL,
-      { 0, 0, 0, 0, 0, 0, 0, 0, 7 }},
-    { "prayer", SKILL_PRAYER, 5, WHILE_RESTING, 0, 0,
-      0, 0,
-      TAR_SKILL,
-      { 0, 1, 0, 0, 1, 0, 0, 0, 0 }},
-    { "thought fortress", SKILL_THOUGHT_FORTRESS, 5, WHILE_STANDING, 30, 0,
-      logic_thought_fortress, pre_thought_fortress,
-      TAR_SKILL | TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-      { 0, 0, 0, 0, 0, 0, 20, 0, 0}},
-    { "parry", SKILL_PARRY, 5, WHILE_STANDING, 0, 0,
-      0, 0,
-      TAR_SKILL,
-      { 0, 0, 10, 0, 0, 0, 0, 0, 0}},
-    { "bowyery", SKILL_BOWYERY, 5, WHILE_STANDING, 10, 0,
-      0, 0,
-      TAR_SKILL,
-      { 0, 0, 0, 0, 0, 0, 0, 26, 0}},
-    { "fletchery", SKILL_FLETCHERY, 5, WHILE_STANDING, 10, 0,
-      0, 0,
-      TAR_SKILL,
-      { 0, 0, 0, 0, 0, 0, 0, 16, 0}},    
-
-    { "consecrate", SKILL_CONSECRATE, 5, WHILE_STANDING, 10, 0,
-      0, 0,
-      TAR_SKILL,
-      { 0, 35, 0, 0, 60, 0, 0, 0, 0}},    
-    { "last rite", SKILL_LAST_RITE, 5, WHILE_STANDING, 10, 0,
-      0, 0,
-      TAR_SKILL,
-      { 0, 5, 0, 0, 20, 0, 0, 0, 0}},    
-    { "holy veil", SPELL_HOLY_VEIL, 5, WHILE_STANDING, 10, cast_holy_veil,
-      0, 0,
-      TAR_SELF_ONLY,
-      { 0, 7, 0, 0, 20, 0, 0, 0, 0}},    
-    { "haste", SPELL_HASTE, 5, WHILE_STANDING, 20, cast_haste,
-      0, 0,
-      TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
-      { 0, 10, 0, 0, 00, 0, 0, 0, 0}},    
-    { "slow", SPELL_SLOW, 5, WHILE_STANDING, 20, cast_slow,
-      0, 0,
-      TAR_CHAR_ROOM | TAR_VIOLENT | TAR_SELF_NONO | TAR_FIGHT_VICT,
-      { 0, 20, 0, 0, 0, 0, 0, 0, 0}},    
-
-    { "sing", SKILL_SING, 5, WHILE_STANDING, 10, 0,
-      0, 0,
-      TAR_SKILL,
-      { 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}},    
-
-    { "valor", SONG_VALOR, 12, WHILE_STANDING, 2,
-	  cast_valor, 0, 0,
-	  TAR_SONG | TAR_AREA,
-	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "faerie light", SONG_SUGAR_PLUM, 12, WHILE_STANDING, 2,
-	  cast_sugar_plum, 0, 0,
-	  TAR_SONG,
-	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-
-    { "climb", SKILL_CLIMB, 24, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL,
-          { 0, 0, 0, 3, 0, 0, 0, 0, 0 }},
-    { "dirt throw", SKILL_DIRT_THROW, 1, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL | TAR_VIOLENT,
-          { 0, 0, 0, 4, 0, 0, 0, 0, 0 }},
-    { "appraise", SKILL_APPRAISE, 12, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL,
-          { 0, 0, 0, 6, 0, 0, 0, 0, 0 }},
-    { "sleight", SKILL_SLEIGHT, 3, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL,
-          { 0, 0, 0, 8, 0, 0, 0, 0, 0 }},
-    { "spy", SKILL_SPY, 3, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL,
-          { 0, 0, 0, 10, 0, 0, 0, 0, 0 }},
-    { "trail", SKILL_TRAIL, 3, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL,
-          { 0, 0, 0, 20, 0, 0, 0, 0, 0 }},
-
-    { "forge", SKILL_FORGE, 3, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL,
-          { 0, 0, 50, 0, 0, 0, 0, 0, 0 }},
-    { "repair", SKILL_REPAIR, 3, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL,
-          { 0, 0, 60, 0, 0, 0, 0, 0, 0 }},
-    { "charge", SKILL_CHARGE, 3, whMounted, 0,
-          NULL, NULL, NULL, TAR_SKILL,
-          { 0, 0, 30, 0, 0, 0, 0, 0, 0 }},
-
-    { NULL }
-};
 

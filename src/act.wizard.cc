@@ -3,9 +3,9 @@
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwbx $
-*  $Date: 1998/07/23 07:10:49 $
-*  $Revision: 1.133 $
+*  $Author: dwb $
+*  $Date: 1998/07/23 07:34:31 $
+*  $Revision: 1.134 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1631,6 +1631,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	case ITEM_INSTRUMENT:
 	    sprinttype(j->value[0], instrument_types, buf2);
 	    sb.printf("Type: %s", buf2);
+	    sb.printf("Status: %d/%d", j->value[1], j->value[2]);
 	    break;
 	default:
 	    sb.printf("Values 0-3 : [%ld] [%ld] [%ld] [%ld]",
@@ -4104,13 +4105,17 @@ void do_skills(struct char_data *ch, char *argument, int cmd)
 	string_block sb;
 	int col, i;
 
-	for(i = 0, col = 0 ; i < MAX_SKILLS ; ++i) {
-	    if(victim->skills[i].learned > 0)
+	for(i = 0, col = 0 ; i < MAX_SKILLS ; ++i) 
+	{
+	    spell_info*	skill;
+
+	    if(victim->skills[i].learned > 0 &&
+	       (skill = spell_by_number(i)) != NULL)
 	    {
 		sb.printf("%3d%c%-19s%s", 
 			  victim->skills[i].learned, 
-			  CanLearn(victim, spell_by_number(i)) ? ' ' : '*',
-			  spell_name(i), 
+			  CanLearn(victim, skill) ? ' ' : '*',
+			  skill->name,
 			  ((col++ % 3) == 2) ? "\n\r" : "   ");
 	    }
 	}
@@ -4130,11 +4135,11 @@ void do_skills(struct char_data *ch, char *argument, int cmd)
     }
 
     if(value[0])
-	victim->skills[sinfo->number].learned = atoi(value);
+	victim->skills[sinfo->skill].learned = atoi(value);
 
     print_ch(ch, "%19s %3d%c\n\r", 
 	     sinfo->name,
-	     victim->skills[sinfo->number].learned,
+	     victim->skills[sinfo->skill].learned,
 	     CanLearn(victim, sinfo) ? ' ' : '*');
 }
 

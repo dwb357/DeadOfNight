@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/03 23:59:07 $
-*  $Revision: 1.24 $
+*  $Date: 1998/07/06 23:56:13 $
+*  $Revision: 1.25 $
 ***************************************************************************/
 
 #include "config.h"
@@ -80,9 +80,6 @@ void boot_db(void)
     log("   Commands.");
     assign_command_pointers();
     assign_script_cmd_ptrs();
-
-    log("   Spells.");
-    assign_spell_pointers();
 
     log("Booting Mobiles.");
     boot_mobiles(MOB_FILE);
@@ -159,8 +156,6 @@ void close_world(void)
     log("kill object command pointers");
     kill_obj_cmd_ptrs();
     log("kill spell pointers");
-    kill_spell_pointers();
-    log("kill shops");
     kill_shops();
     log("kill pose messages");
     kill_pose_messages();

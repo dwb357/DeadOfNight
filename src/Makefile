@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/03/24 02:46:12 $
-#  $Revision: 1.59 $
+#  $Date: 1998/07/06 23:56:10 $
+#  $Revision: 1.60 $
 #
 
 #
@@ -145,6 +145,7 @@ FILES_c =  \
 	spec_rooms.cc \
 	spec_utils.cc \
 	spec_womb.cc \
+	spell_glue.cc \
 	spell_par.cc \
 	spells.cc \
 	spelltab.cc \
@@ -274,6 +275,17 @@ clean :
 system.h :  $(SYS_HEADER)
 	rm -f system.h
 	ln -s $(SYS_HEADER) system.h
+
+spell_glue.cc: MakeSpellGlue spell_list
+	/bin/sed -e '/^\/\* MACHINE GENERATED STARTS HERE \*\//,$$d' \
+		spell_glue.cc > spell_glue.tmp
+	echo '/* MACHINE GENERATED STARTS HERE */' >> spell_glue.tmp
+	echo '' >> spell_glue.tmp
+	./MakeSpellGlue spell_list >> spell_glue.tmp
+	mv spell_glue.cc spell_glue.bak
+	mv spell_glue.tmp spell_glue.cc
+
+.precious: spell_glue.cc
 
 %.o: %.cc system.h
 	$(CXX) -c $(CPPFLAGS) $(CXXFLAGS) $< -o $@

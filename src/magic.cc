@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/17 00:29:00 $
-*  $Revision: 1.96 $
+*  $Date: 1998/07/17 07:35:34 $
+*  $Revision: 1.97 $
 ************************************************************************* */
 
 #include "config.h"
@@ -42,6 +42,8 @@
 #include "hero.h"
 #include "values.h"
 #include "skills.h"
+#include "cmdtab.h"
+#include "engine.h"
 
 /************************/
 /*** support routines ***/
@@ -527,10 +529,6 @@ void spell_creation(byte level, struct char_data *ch, int type,
 {
   assert(ch && obj);
 
-  obj_to_char(obj,ch);
-
-  act("$n waves $s hands and $p suddenly appears.",TRUE,ch,obj,0,TO_ROOM);
-  act("You wave your hands and $p suddenly appears.",FALSE,ch,obj,0,TO_CHAR);
 }
 
 /*********************************************/
@@ -1444,25 +1442,42 @@ void spell_refresh(byte level, struct char_data *ch, int type,
   act("$n feels refreshed.",TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_track(byte level, struct char_data *ch, int type,
-                 struct char_data *victim, int major)
+
+class SPELL_CLASS(spell_track) : public SpellInfo
 {
-    int skill = major ? SPELL_MAJOR_TRACK : SPELL_MINOR_TRACK;
+ public:
+    SPELL_CLASS(spell_track)(const char* name, int skill, 
+			     int mana, byte* levels) 
+	: SpellInfo(name, skill, 12, mana, 
+		    WHILE_STANDING, TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
+		    levels) {
+    }
+	
+    void spell(byte level, char_data *ch, int type, 
+	       char_data *victim, obj_data* obj) {
+	assert(ch && victim);
+	assert(level >= 0);
 
-    assert(ch && victim);
-    assert(level >= 0);
+	if(affected_by_spell(ch, skill))
+	    return;
 
-    if(affected_by_spell(ch, skill))
-	return;
-
-    MakeAffect(ch, victim, type, skill,
-	       level / 10, major ? 2 : 1,
-	       APPLY_NONE, 0, 0, APPLY_LAST);
+	MakeAffect(ch, victim, type, skill,
+		   level / 10, min_usesmana / 2,
+		   APPLY_NONE, 0, 0, APPLY_LAST);
       
-    send_to_char("You feel your awareness grow!\n\r", victim);
-    act("$n's eyes become brighter and more alert!",
-	FALSE,victim,0,0,TO_NOTVICT);
-}
+	send_to_char("You feel your awareness grow!\n\r", victim);
+	act("$n's eyes become brighter and more alert!",
+	    FALSE,victim,0,0,TO_NOTVICT);
+    }
+};
+static byte minor_levels[NCLASS] = { 17, 0, 0, 0, 0, 18, 0, 0, 0, 0 };
+static SPELL_CLASS(spell_track)
+    minor_track_register("minor track", SPELL_MINOR_TRACK, 2, minor_levels);
+
+static byte major_levels[NCLASS] = { 37, 0, 0, 0, 0, 38, 0, 0, 0, 0 };
+static SPELL_CLASS(spell_track)
+    major_track_register("major track", SPELL_MAJOR_TRACK, 4, major_levels);
+
 
 /* really only practical for a poly to cast, but oh well */
 void spell_calm(byte level, struct char_data *ch, int type,
@@ -1498,78 +1513,6 @@ void spell_calm(byte level, struct char_data *ch, int type,
     }
   }
 
-}
-
-void spell_poly_self(byte level, struct char_data *ch, int type,
-   struct char_data *mob, struct obj_data *obj, int poly_type)
-{
-    char buf[256];
-    int room = ch->in_room;
-
-    assert(ch);
-
-    if(!ch->desc)
-	return;
-
-    /* stop following whomever we were */
-    if (ch->master)
-	stop_follower(ch, false);
-    stop_all_followers(ch);
-
-    /* give all the chars eq/etc to the poly */
-    SwitchStuff(ch, mob);
-
-    /*
-     *  set savings throws, etc, if going into a mob
-     */
-    mob->damnodice=1;
-    mob->damsizedice=2;
-    mob->armor=default_ac(mob);
-    mob->hitroll=mob->damroll=0;
-    mob->apply_saving_throw[0]=0;
-    mob->apply_saving_throw[1]=0;
-    mob->apply_saving_throw[2]=0;
-    mob->apply_saving_throw[3]=0;
-    mob->apply_saving_throw[4]=0;
-
-    /* put the char's original form in storage */
-    char_from_room(ch);
-    char_to_room(ch, ROOM_STORAGE);
-
-    /* stat the poly eating */
-    start_eating(mob);
-
-    /* switch into the mob */
-    push_character(ch, mob);
-
-    /* combine names of poly and player */
-    sprintf(buf,"%s %s", GET_IDENT(mob), GET_IDENT(ch));
-    ss_free(mob->name);
-    mob->name = ss_make(buf);
-
-    /* set the polymorphed flag on the player */
-    mob->mob_act=0;
-    SET_BIT(mob->mob_act, ACT_ISNPC);
-    SET_BIT(mob->mob_act, ACT_POLYSELF);
-
-    GET_POS(mob)=POSITION_STANDING;
-
-    /* set new hp proportional to old */
-    mob->hit = bound(1,
-		     ((mob->max_hit * GET_HIT(ch)) /
-		      (GET_MAX_HIT(ch) ? GET_MAX_HIT(ch) : 1)), 
-		     (int) mob->max_hit);
-  
-    use_mana(mob, 30);
-
-    /* bring the poly form into the room */
-    char_to_room(mob, room);
-
-    /* tell everybody about it */
-    act("$n's flesh melts and flows into the shape of $N",TRUE,ch,0,mob,TO_ROOM);
-    act("Your flesh melts and flows into the shape of $N",TRUE,ch,0,mob,TO_CHAR);
-
-    WAIT_STATE(mob, PULSE_VIOLENCE*2);
 }
 
 void spell_heroes_feast(byte level, struct char_data *ch, int type,
@@ -1646,55 +1589,66 @@ void spell_mount(byte level, struct char_data *ch, int type,
 /*** item spells ***/
 /*******************/
 
-void spell_locate_object(byte level, struct char_data *ch, int type,
-			 struct char_data *victim, char *obj)
+class SPELL_CLASS(locate_object) : public SpellInfo
 {
-    struct obj_data *i;
-    char name[256];
-    int j;
-  
-    assert(ch);
+private:
+    static byte levels[NCLASS];
 
-    strcpy(name, obj);
-
-    j=level>>1;
-
-    EACH_OBJECT(iter, i)
-    {
-	if (isname(name, OBJ_NAME(i)) && CAN_SEE_OBJ(ch, i))
+public:
+    SPELL_CLASS(locate_object)(void)
+	: SpellInfo("locate object", SPELL_LOCATE_OBJECT, 12, 20,
+		     WHILE_STANDING, TAR_NAME, levels)
 	{
-	    if(i->carried_by) {
-		if (strlen(PERS(i->carried_by, ch))>0) {
-		    print_ch(ch,"%s carried by %s.\n\r",
-			    OBJ_SHORT(i),PERS(i->carried_by,ch));
-		}
-	    } else if(i->equipped_by) {
-		if (strlen(PERS(i->equipped_by, ch))>0) {
-		    print_ch(ch,"%s equipped by %s.\n\r",
-			    OBJ_SHORT(i),PERS(i->equipped_by,ch));
-		}
-	    } else if (i->in_obj) {
-		print_ch(ch,"%s in %s.\n\r",
-			OBJ_SHORT(i), OBJ_SHORT(i->in_obj));
-	    } else {
-		print_ch(ch,"%s in %s.\n\r",OBJ_SHORT(i),
-			(i->in_room == NOWHERE ?
-			 "use but uncertain." : real_roomp(i->in_room)->name));
-	    }      
-	    if(--j <= 0)
-		break;
 	}
-    }
-    END_AITER(iter);
+
+    void cast(byte level, char_data *ch, char* name, int type,
+	      char_data *victim, obj_data* obj) {
+	struct obj_data *i;
+	int j;
+  
+	assert(ch);
+
+	j=level>>1;
+
+	EACH_OBJECT(iter, i)
+	{
+	    if (isname(name, OBJ_NAME(i)) && CAN_SEE_OBJ(ch, i))
+	    {
+		if(i->carried_by) {
+		    if (strlen(PERS(i->carried_by, ch))>0) {
+			print_ch(ch,"%s carried by %s.\n\r",
+				 OBJ_SHORT(i),PERS(i->carried_by,ch));
+		    }
+		} else if(i->equipped_by) {
+		    if (strlen(PERS(i->equipped_by, ch))>0) {
+			print_ch(ch,"%s equipped by %s.\n\r",
+				 OBJ_SHORT(i),PERS(i->equipped_by,ch));
+		    }
+		} else if (i->in_obj) {
+		    print_ch(ch,"%s in %s.\n\r",
+			     OBJ_SHORT(i), OBJ_SHORT(i->in_obj));
+		} else {
+		    print_ch(ch,"%s in %s.\n\r",OBJ_SHORT(i),
+			     (i->in_room == NOWHERE ?
+			      "use but uncertain." :
+			      real_roomp(i->in_room)->name));
+		}      
+		if(--j <= 0)
+		    break;
+	    }
+	}
+	END_AITER(iter);
     
-    if(j<=0)
-	send_to_char("You are very confused.\n\r",ch);
-    if(j==level>>1)
-	send_to_char("No such object.\n\r",ch);
-}  
+	if(j<=0)
+	    send_to_char("You are very confused.\n\r",ch);
+	if(j==level>>1)
+	    send_to_char("No such object.\n\r",ch);
+    }  
+};
+REGISTER_SPELL(locate_object,  0, 36, 0, 0, 0, 0, 0, 0, 0, 0);
 
 void spell_enchant_weapon(byte level, struct char_data *ch, int type,
-  struct char_data *victim, struct obj_data *obj)
+			  struct char_data *victim, struct obj_data *obj)
 {
   int i;
 
@@ -1969,26 +1923,62 @@ void spell_web(byte level, struct char_data *ch, int type,
     act("$n is encased in a sticky webbing!",TRUE,victim,0,0,TO_ROOM);
 }
 
-void spell_sleep(byte level, struct char_data *ch, int type,
-                 struct char_data *victim, struct obj_data *obj)
+class SPELL_CLASS(sleep) : public SpellInfo
 {
-  assert(ch && victim);
-    assert(level >= 0);
+    static byte levels[NCLASS];
 
-  if (GET_POS(victim)<=POSITION_SLEEPING)
-    return;
+ public:
+    SPELL_CLASS(sleep)(void)
+	: SpellInfo(
+	    "sleep", SPELL_SLEEP, 12, 15,
+	    WHILE_STANDING,
+	    TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_SELF_NONO,
+	    levels
+	    ) {
+    }
 
-  if(saves_spell(victim, SAVING_SPELL, IMM_SLEEP)) {
-    return;
-  }
+    void do_spell(byte level, char_data* ch, int type,
+		  char_data* victim, obj_data* obj) {
+	if(type == SPELL_TYPE_SONG || type == SPELL_TYPE_STAFF)
+	    do_area_attack(level, ch, type);
+	else
+	    SpellInfo::do_spell(level, ch, type, victim, obj);
+    }
 
-  MakeAffect(ch, victim, type, SPELL_SLEEP, min(5, level), 0, 
-	     APPLY_NONE, 0, AFF_SLEEP, APPLY_LAST);
+    void spell(byte level, struct char_data *ch, int type,
+	       struct char_data *victim, struct obj_data *obj) {
+	assert(ch && victim);
+	assert(level >= 0);
 
-  send_to_char("You suddenly feel very sleepy... zzz...\n\r",victim);
-  act("$n lets out a big yawn and goes to sleep.",TRUE,victim,0,0,TO_ROOM);
-  victim->position=POSITION_SLEEPING;
-}
+	if (GET_POS(victim)<=POSITION_SLEEPING)
+	    return;
+
+	if(saves_spell(victim, SAVING_SPELL, IMM_SLEEP))
+	    return;
+
+	MakeAffect(ch, victim, type, SPELL_SLEEP, min(5, level), 0, 
+		   APPLY_NONE, 0, AFF_SLEEP, APPLY_LAST);
+
+	send_to_char("You suddenly feel very sleepy... zzz...\n\r",victim);
+	act("$n lets out a big yawn and goes to sleep.",
+	    TRUE,victim,0,0,TO_ROOM);
+	victim->position=POSITION_SLEEPING;
+    }
+
+    /* smart mob procs */
+    int logic(struct char_data *ch, struct char_data *vict) {
+	if (GET_POS(ch)>=POSITION_STANDING)
+	    return (logic_saves(vict, SAVING_SPELL, IMM_SLEEP));
+	return (0);
+    }
+
+    void pre_call(struct char_data *ch, struct char_data *vict) {
+	act("With a soothing and relaxed voice, $n utters the word 'sleep'.",
+	    TRUE, ch, 0, 0, TO_ROOM);
+	spell(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict, 0);
+    }
+};
+REGISTER_SPELL(sleep, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0);
 
 /**********************/
 /*** healing spells ***/
@@ -2391,41 +2381,6 @@ void fix_mob_bits(struct char_data *mob)
 	SET_BIT(mob->mob_act, ACT_SENTINEL);
 }
 
-void spell_monsum(byte level, struct char_data *ch, int type,
-                  struct char_data *victim, struct obj_data *obj)
-{
-    assert(ch);
-    assert(level >= 0);
-
-    char_to_room(victim, ch->in_room);
-
-    act("$n waves $s hand, and $N appears!", FALSE, ch, 0, victim, TO_ROOM);
-    act("You wave your hand, and $N appears!", FALSE, ch, 0, victim, TO_CHAR);
-
-    /* make the pet charmed */
-    MakeCharmed(ch, victim, level, SPELL_MONSUM, -4);
-
-    victim->exp = 0;
-}
-
-void spell_ansum(byte level, struct char_data *ch, int type,
-                  struct char_data *victim, struct obj_data *obj)
-{
-  assert(ch);
-    assert(level >= 0);
-
-  char_to_room(victim, ch->in_room);
-
-  act("$n waves $s hand, and summons $N from the wilds!",
-      FALSE,ch,0,victim,TO_ROOM);
-  act("You summon $N from the wilds!",FALSE,ch,0,victim,TO_CHAR);
-
-  /* make the pet charmed */
-  MakeCharmed(ch, victim, level, SPELL_ANSUM, -4);
-
-  victim->exp = 0;
-}
-
 void spell_animate_dead(byte level, struct char_data *ch, int type,
                         struct char_data *victim, struct obj_data *corpse)
 {
@@ -2722,7 +2677,7 @@ void spell_charm(byte level, struct char_data *ch, int type,
   if(!CountFollowers(ch, victim))
     return;
 
-  if(check_peaceful(ch, "It's way to serene here for that.\n\r"))
+  if(check_peaceful(ch, "It's way too serene here for that.\n\r"))
       return;
   
   if(NewSkillSave(ch, victim, SPELL_CHARM, 0, IMM_CHARM))
@@ -3480,71 +3435,70 @@ void spell_recall_group(byte level, struct char_data *ch, int type,
 /*** breath spells ***/
 /*********************/
 
-int breath_damage (byte level, struct char_data *ch,
-                   struct char_data *victim, struct obj_data *obj)
+int breath_damage (byte level, struct char_data *ch, struct obj_data *obj)
 {
-  int dam;
+    int dam;
 
-  dam=GET_HIT(ch);
+    dam=GET_HIT(ch);
 
-  if(IS_PC(ch))
-      dam = dam * 2 / 3;
+    if(IS_PC(ch))
+	dam = dam * 2 / 3;
  
-  return dam;
+    return dam;
 }
 
 void spell_fire_breath(byte level, struct char_data *ch, int type,
                        struct char_data *victim, struct obj_data *obj)
 {
-  int dam;
+    int dam;
 
-  assert(victim && ch);
-  assert(level >= 0);
+    assert(ch);
+    assert(level >= 0);
 
-  dam = breath_damage (level, ch, victim, obj);
+    dam = breath_damage (level, ch, obj);
 
-  area_affect (level, dam, ch, SPELL_FIRE_BREATH, IMM_FIRE,
-    "Searing flames scorch everyone and everything!",
-    "You feel a blast of hot air as the temperature rises dramatically!");
+    area_affect (level, dam, ch, SPELL_FIRE_BREATH, IMM_FIRE,
+		 "Searing flames scorch everyone and everything!",
+		 "You feel a blast of hot air as the temperature rises dramatically!");
 }
 
 void spell_frost_breath(byte level, struct char_data *ch, int type,
                         struct char_data *victim, struct obj_data *obj)
 {
-  int dam;
+    int dam;
 
-  assert(victim && ch);
-  assert(level >= 0);
+    assert(ch);
+    assert(level >= 0);
 
-  dam = breath_damage (level, ch, victim, obj);
+    dam = breath_damage (level, ch, obj);
 
-  area_affect (level, dam, ch, SPELL_FROST_BREATH, IMM_COLD,
-    "Numbing frost blasts everyone and everything!",
-    "You feel a blast of cold air as the temperature drops dramatically!");
+    area_affect (level, dam, ch, SPELL_FROST_BREATH, IMM_COLD,
+		 "Numbing frost blasts everyone and everything!",
+		 "You feel a blast of cold air as the temperature drops dramatically!");
 }
 
 void spell_acid_breath(byte level, struct char_data *ch, int type,
                        struct char_data *victim, struct obj_data *obj)
 {
-  int dam;
+    int dam;
 
-  assert(victim && ch);
-  assert(level >= 0);
+    assert(ch);
+    assert(level >= 0);
 
-  dam = breath_damage (level, ch, victim, obj);
+    dam = breath_damage (level, ch, obj);
 
-  area_affect (level, dam, ch, SPELL_ACID_BREATH, IMM_ACID,
-    "Scorching acid burns everyone and everything!",
-    "You are nearly overwhelmed by the pungent stench of acid nearby!");
+    area_affect (level, dam, ch, SPELL_ACID_BREATH, IMM_ACID,
+		 "Scorching acid burns everyone and everything!",
+		 "You are nearly overwhelmed by the pungent stench of acid nearby!");
 }
 
 void spell_poison_gas_breath(byte level, struct char_data *ch, int type,
                              struct char_data *victim, struct obj_data *obj)
 {
-  assert(victim && ch);
-  assert(level >= 0);
+    assert(ch);
+    assert(level >= 0);
 
-  spell_poison_gas(level, ch, type, victim, obj);
+    spell_poison_gas(level, ch, type, NULL, obj);
 }
 
 void spell_lightning_breath(byte level, struct char_data *ch, int type,
@@ -3552,10 +3506,10 @@ void spell_lightning_breath(byte level, struct char_data *ch, int type,
 {
   int dam;
 
-  assert(victim && ch);
+  assert(ch);
   assert(level >= 0);
 
-  dam = breath_damage (level, ch, victim, obj);
+  dam = breath_damage (level, ch, obj);
 
   area_affect (level, dam, ch, SPELL_LIGHTNING_BREATH, IMM_ELEC,
     "Blinding bursts of electricity hit everyone and everything!",
@@ -3801,4 +3755,3 @@ void spell_slow(byte level, struct char_data *ch, int type,
     if (!victim->fighting)
 	set_fighting(victim, ch);
 }
-

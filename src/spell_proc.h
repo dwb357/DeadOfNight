@@ -3,27 +3,18 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1996/06/04 06:56:24 $
-*  $Revision: 1.7 $
+*  $Date: 1997/09/30 03:56:43 $
+*  $Revision: 1.8 $
 */
 
-void spell_poly_self(byte level, struct char_data *ch, int type,
-   struct char_data *mob, struct obj_data *obj, int poly_type);
-void cast_poly_self(byte level, struct char_data* ch, char* arg, int type,
-   struct char_data* vict, struct obj_data* tar_obj);
-
 #define MAKE_SPELL(name) \
-    void cast_##name(byte level, struct char_data* ch, char* arg, int type, \
-                     struct char_data* vict, struct obj_data* tar_obj); \
-    void spell_##name(byte level, struct char_data* ch, int type, \
-                      struct char_data* vict, struct obj_data* obj); 
+void spell_##name(byte level, struct char_data* ch, int type, \
+		  struct char_data* vict, struct obj_data* obj);
 
 MAKE_SPELL(acid_blast)
 MAKE_SPELL(acid_breath)
 MAKE_SPELL(acid_rain)
 MAKE_SPELL(animate_dead)
-MAKE_SPELL(ansum)
-MAKE_SPELL(ansum)
 MAKE_SPELL(armor)
 MAKE_SPELL(armor_group)
 MAKE_SPELL(astral_walk)
@@ -37,11 +28,9 @@ MAKE_SPELL(chain_electrocution)
 MAKE_SPELL(charm)
 MAKE_SPELL(chill_touch)
 MAKE_SPELL(clone)
-MAKE_SPELL(conjure_elemental)
 MAKE_SPELL(control_weather)
 MAKE_SPELL(create_food)
 MAKE_SPELL(create_water)
-MAKE_SPELL(creation)
 MAKE_SPELL(creep)
 MAKE_SPELL(cure_blind)
 MAKE_SPELL(cure_critic)
@@ -97,7 +86,6 @@ MAKE_SPELL(lightning_breath)
 MAKE_SPELL(major_track)
 MAKE_SPELL(mana)
 MAKE_SPELL(minor_track)
-MAKE_SPELL(monsum)
 MAKE_SPELL(moonbeam)
 MAKE_SPELL(mount)
 MAKE_SPELL(nature_walk)
@@ -132,7 +120,6 @@ MAKE_SPELL(summon)
 MAKE_SPELL(sunray)
 MAKE_SPELL(teleport)
 MAKE_SPELL(thorn)
-MAKE_SPELL(tree)
 MAKE_SPELL(true_seeing)
 MAKE_SPELL(true_seeing_group)
 MAKE_SPELL(turn)
@@ -152,11 +139,6 @@ MAKE_SPELL(web)
 MAKE_SPELL(wind_storm)
 MAKE_SPELL(windwalk)
 MAKE_SPELL(word_of_recall)
-
-void cast_locate_object(byte level, struct char_data* ch, char* arg, int type,
-                        struct char_data* tar_ch, struct obj_data* tar_obj);
-void spell_locate_object(byte level, struct char_data* ch, int type,
-                         struct char_data* victim, char* obj);
 
 void cast_minor_track(byte level, struct char_data *ch, char *arg, int type,
                       struct char_data *tar_ch, struct obj_data *tar_obj);

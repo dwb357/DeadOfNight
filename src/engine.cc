@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:08 $
-*  $Revision: 1.15 $
+*  $Date: 1997/10/03 03:40:20 $
+*  $Revision: 1.16 $
 */
 
 #include "config.h"
@@ -109,7 +109,7 @@ int enough_mana_move (struct char_data *ch, struct spell_info *ability)
     if (ch->mana<ability->min_usesmana)
 	return (FALSE);
 
-    switch(ability->number)
+    switch(ability->skill)
     {
     case SKILL_BASH:		move = 10;			break;
     case SKILL_TRIP:		move = 10;			break;
@@ -150,7 +150,7 @@ int can_do_ability_in_room (struct char_data *ch, struct spell_info *ability)
 struct char_data *get_a_victim (struct char_data *ch, struct spell_info *ability)
 {
    if (IS_SET(ability->targets,TAR_VIOLENT) ||
-       ability->number==SPELL_DISPEL_MAGIC)  /* assuming skills are   */
+       ability->skill==SPELL_DISPEL_MAGIC)  /* assuming skills are   */
       return (FindVictim(ch));               /* defined in spell_list */
    return (ch);
 }
@@ -218,7 +218,7 @@ int best_ability (int size, int rank[MAX_SET_SIZE], int storage[MAX_SET_SIZE])
 int pass_concentration (struct char_data *ch, struct spell_info *ability)
 {
    if (is_spell(ability))
-      if (number(1,101) > ch->skills[ability->number].learned)
+      if (number(1,101) > ch->skills[ability->skill].learned)
          return (FALSE);
    return (TRUE);
 }
@@ -242,15 +242,12 @@ int ability_routine (struct char_data *ch, struct char_data* opp,
 	{
 	    print_log("Illegal ability in smart mob: %d", num);
 	}
-	else if(ch->skills[ability->number].learned) {
+	else if(ch->skills[ability->skill].learned) {
 	    if (enough_mana_move(ch,ability) &&
 		can_do_ability_in_room(ch,ability)) {
                 vict = opp ? opp : get_a_victim(ch, ability);
-		if (ability->logic_pointer && vict) {
-		    if (num<0)
-			val=2;
-		    else
-			val=(ability->logic_pointer)(ch, vict);
+		if (vict) {
+		    val = ability->logic(ch, vict);
 		    if (val>0 && (number(0, 4) <= val)) {
 			storage[index]=abs(num);
 			rank[index]=val;
@@ -268,7 +265,7 @@ int ability_routine (struct char_data *ch, struct char_data* opp,
 	    vict = opp ? opp : get_a_victim(ch, ability);
             if (vict) {
 		if (pass_concentration(ch, ability)) {
-		    (ability->pre_call_pointer)(ch, vict);   
+		    ability->pre_call(ch, vict);   
 		    ability_cost(ch, ability, TRUE);
 		} else
 		    ability_cost(ch, ability, FALSE);

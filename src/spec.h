@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/06 23:56:16 $
-*  $Revision: 1.37 $
+*  $Date: 1998/07/19 03:41:05 $
+*  $Revision: 1.38 $
 */
 
 /*  structures */
@@ -20,7 +20,6 @@ struct memory {
   short c;
 };
 
-void breath_weapon(struct char_data* ch, int mana_cost, breath_func func);
 char* how_good(int percent);
 int affect_status(struct memory *mem, struct char_data* ch,
 		  struct char_data* t, int aff_status);

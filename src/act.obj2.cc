@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/16 07:28:20 $
-*  $Revision: 1.34 $
+*  $Date: 1998/07/18 05:03:03 $
+*  $Revision: 1.35 $
 ************************************************************************* */
 
 #include "config.h"
@@ -259,8 +259,7 @@ void do_eat(struct char_data *ch, char *argument, int cmd)
 	    else
 	    {
 		/* hit 'em with the spell */
-		(spell->spell_pointer)(6, ch, "",
-				       SPELL_TYPE_POTION, ch, 0);
+		spell->cast(6, ch, "", SPELL_TYPE_POTION, ch, 0);
 	    }
 	}
 	

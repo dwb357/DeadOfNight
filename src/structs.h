@@ -5,9 +5,9 @@
  *  file: structs.h , Structures        .                  Part of DIKUMUD *
  *  Usage: Declarations of central data structures                         *
 *
-*  $Author: dwb $
-*  $Date: 1998/06/18 20:15:40 $
-*  $Revision: 1.64 $
+*  $Author: dwbx $
+*  $Date: 1998/06/23 20:28:58 $
+*  $Revision: 1.65 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -614,14 +614,6 @@ struct stat_cap_type
 
 
 /************************************************************/
-
-typedef void (*breath_func)(byte level, char_data *ch, char *arg,
-			    int type, char_data *tar, obj_data *tar_o);
-
-struct breaths {
-    breath_func	func;
-    int mana_cost;
-};
 
 struct social_messg
 {

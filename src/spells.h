@@ -3,8 +3,8 @@
 *  Usage : Spells                                                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/17 00:29:03 $
-*  $Revision: 1.17 $
+*  $Date: 1998/07/17 07:35:37 $
+*  $Revision: 1.18 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -241,6 +241,31 @@
 #define SKILL_REPAIR		     207
 #define SKILL_CHARGE		     208
 
+// bard skills added 7/28/98
+#define SKILL_PLAY		     209
+#define SKILL_TUNE		     210
+#define SKILL_INSTRUMENT	     211
+#define SKILL_IMPROMPTU		     212
+#define SKILL_LORE		     213
+#define SKILL_RIDDLE		     214
+#define SKILL_TAUNT		     215
+
+// bard songs also added 7/28/98
+#define SONG_WABBIT		     216
+#define SONG_LIFE		     217
+#define SONG_HIHO		     218
+#define SONG_SANDMAN		     219
+#define SONG_ERIK		     220
+#define SONG_DRINK		     221
+#define SONG_HOME		     222
+#define SONG_MASQUERADE		     223
+#define SONG_ANGEL		     224
+#define SONG_SILENCE		     225
+#define SONG_WAR		     226
+#define SONG_BLESS		     227
+#define SONG_BANSHEE		     228
+
+	
 #define MAX_SKILLS		     300
 
 /* from here down doesn't get stored in player stuff or other places
@@ -287,27 +312,6 @@
 #define SAVING_BREATH 3
 #define SAVING_SPELL  4
 
-
-#define TAR_IGNORE	(1<< 0)
-#define TAR_CHAR_ROOM	(1<< 1)
-#define TAR_CHAR_WORLD	(1<< 2)
-#define TAR_DEFAULT_SELF	(1<< 3)
-#define TAR_FIGHT_VICT	(1<< 4)
-#define TAR_SELF_ONLY	(1<< 5) /* Only a check, use with ei. TAR_CHAR_ROOM */
-#define TAR_SELF_NONO	(1<< 6) /* Only a check, use with ei. TAR_CHAR_ROOM */
-#define TAR_OBJ_INV	(1<< 7)
-#define TAR_OBJ_ROOM	(1<< 8)
-#define TAR_OBJ_WORLD	(1<< 9)
-#define TAR_OBJ_EQUIP	(1<<10)
-#define TAR_NAME	(1<<11)
-#define TAR_VIOLENT	(1<<12)
-#define TAR_ROOM        (1<<13)  /* spells which target the room  */
-#define TAR_SKILL	(1<<14)  /* spell is really a skill in disguise... */
-#define TAR_AREA	(1<<15)	 /* spell is area affect */
-#define TAR_NOTEACH	(1<<16)	 /* not taught by normal guildmasters */
-#define TAR_SONG	(1<<17)	 /* really a song, changes some rules, like
-				    makes TAR_AREA iterate the room */
-#define TAR_OBJ_OPTION  (1<<18)	 /* target obj is optional */
 
 #define SPELL_TYPE_SPELL   0
 #define SPELL_TYPE_POTION  1

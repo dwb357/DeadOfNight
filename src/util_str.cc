@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/06/11 06:56:47 $						  *
-*  $Revision: 1.21 $							  *
+*  $Date: 1998/07/19 03:41:07 $						  *
+*  $Revision: 1.22 $							  *
 */
 
 #include "config.h"
@@ -643,4 +643,14 @@ void strip_pad(char* buf)
 
     for(ptr = buf + strlen(buf) - 1 ; ptr >= buf && isspace(*ptr) ; --ptr)
 	*ptr = 0;
+}
+
+int matchlen(const char* a, const char* b)
+{
+    int	len = 0;
+
+    while(*a && *a++ == *b++)
+	len++;
+
+    return len;
 }

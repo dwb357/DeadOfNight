@@ -3,9 +3,9 @@
  *  Usage : Informative commands.                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1998/06/16 23:01:10 $
-*  $Revision: 1.110 $
+*  $Author: dwbx $
+*  $Date: 1998/06/23 21:22:41 $
+*  $Revision: 1.111 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2571,16 +2571,17 @@ void do_consider(struct char_data *ch, char *argument, int cmd)
 void do_spells(struct char_data *ch, char *argument, int cmd)
 {
     int i;
-    struct spell_info* spell;
     string_block sb;
-  
+    spell_info::iterator it;
+
     sb.printf("     # %-25s  M  C  W  T Pa  D Ps  R  H\n\r", "Name");
   
-    for (i = 1, spell = spell_list ; spell->name ; spell++, i++)
+    for(i = 1, it = spell_info::begin() ; it != spell_info::end() ; ++it, ++i)
     {
-	sb.printf("S%c %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
-		  spell->targets & TAR_SKILL ? 'k' : 'p',
-		  spell->number, spell->name,
+	spell_info*	spell = (*it).second;
+	
+	sb.printf("%-2.2s %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
+		  spell->type(), spell->skill, spell->name,
 		  spell->min_level[MAGE_LEVEL_IND],
 		  spell->min_level[CLERIC_LEVEL_IND], 
 		  spell->min_level[WARRIOR_LEVEL_IND],

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/11 06:59:06 $
-*  $Revision: 1.11 $
+*  $Date: 1998/07/19 03:41:07 $
+*  $Revision: 1.12 $
 */
 
 #ifndef UTIL_STR
@@ -43,5 +43,6 @@ int wildcmp(const char *s1, const char *s2);
 int newstrlen(const char* str);
 char* strn_cat(char* dest, const char* src, int max);
 void strip_pad(char* buffer);
+int matchlen(const char* a, const char* b);
 
 #endif

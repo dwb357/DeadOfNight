@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:28 $
-*  $Revision: 1.15 $
+*  $Date: 1998/06/20 02:23:43 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 
@@ -36,6 +36,7 @@
 #include "spell_util.h"
 #include "vnum.h"
 #include "skills.h"
+#include "cmdtab.h"
 
 struct bardic_song_t
 {
@@ -303,12 +304,12 @@ void sing_song(struct char_data* ch, bardic_song_t* song)
     if(!info)
 	return;
     
-    (info->spell_pointer)(GET_MAX_LEVEL(ch),
-			  ch,
-			  NULL,
-			  SPELL_TYPE_SONG,
-			  NULL,
-			  NULL);
+    info->cast(GET_MAX_LEVEL(ch),
+		ch,
+		NULL,
+		SPELL_TYPE_SONG,
+		NULL,
+		NULL);
 }
 
 void do_songs(struct char_data *ch, char *argument, int cmd)
@@ -379,56 +380,128 @@ void add_song_affect(struct char_data* bard, struct char_data* victim,
     e->requeue();
 }
 
-void cast_valor(byte level, struct char_data* ch, char* arg, int type,
-		struct char_data* tar_ch, struct obj_data* tar_obj)
+
+class SPELL_CLASS(valor) : public SongInfo
 {
-    do_spell(level, ch, type, SONG_VALOR,
-	     tar_ch, tar_obj, spell_valor);
-}
+    static byte levels[NCLASS];
 
-void spell_valor(byte level, struct char_data* ch, int type,
-		 struct char_data* victim, obj_data* obj)
-{
-    add_song_affect(ch, victim, 12,
-		    SONG_VALOR,
-		    APPLY_HITNDAM, (level + 9) / 10, 0);
-}
-
-
-
-void cast_sugar_plum(byte level, struct char_data* ch, char* arg, int type,
-		struct char_data* tar_ch, struct obj_data* tar_obj)
-{
-    do_spell(level, ch, type, SONG_SUGAR_PLUM,
-	     tar_ch, tar_obj, spell_sugar_plum);
-}
-
-void spell_sugar_plum(byte level, struct char_data* ch, int type,
-		      struct char_data* victim, obj_data* obj)
-{
-    struct char_data* mob;
-    
-    if(!CountFollowers(ch, NULL))
-	return;
-    
-    if(!(mob = make_mobile(VNUM_SUGAR_PLUM, VIRTUAL)))
-    {
-	log("bad mob vnum in sugar plum");
-	return;
+ public:
+    SPELL_CLASS(valor)(void)
+	: SongInfo("valor", SONG_VALOR, 12, 2,
+		    WHILE_STANDING, TAR_AREA, levels) {
     }
 
-    char_to_room(mob, ch->in_room);
+    void spell(byte level, struct char_data* ch, int type,
+	       struct char_data* victim, obj_data* obj)	{
+	add_song_affect(ch, victim, 12,
+			SONG_VALOR,
+			APPLY_HITNDAM, (level + 9) / 10, 0);
+    }
+};
+REGISTER_SPELL(valor, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+
+
+class SPELL_CLASS(sugar_plum) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(sugar_plum)(void)
+	: SongInfo("sugar plum",  SONG_SUGAR_PLUM, 12, 2,
+		   WHILE_STANDING, TAR_SONG, levels) {
+    }
+
+    void cast(byte level, struct char_data* ch, int type,
+	       struct char_data* victim, obj_data* obj)	{
+	struct char_data* mob;
     
-    act("$N suddenly appears in the room.", FALSE, ch, 0, mob, TO_ROOM);
-    act("$N suddenly appears in the room.", FALSE, ch, 0, mob, TO_CHAR);
-
-    fix_mob_bits(mob);
-    add_follower(mob, ch, false);
-
-    SET_BIT(mob->affected_by, AFF_CHARM);
+	if(!CountFollowers(ch, NULL))
+	    return;
     
-    victim->exp = 0;
-}
+	if(!(mob = make_mobile(VNUM_SUGAR_PLUM, VIRTUAL)))
+	{
+	    log("bad mob vnum in sugar plum");
+	    return;
+	}
+
+	char_to_room(mob, ch->in_room);
+    
+	act("$N suddenly appears in the room.", FALSE, ch, 0, mob, TO_ROOM);
+	act("$N suddenly appears in the room.", FALSE, ch, 0, mob, TO_CHAR);
+
+	fix_mob_bits(mob);
+	add_follower(mob, ch, false);
+
+	SET_BIT(mob->affected_by, AFF_CHARM);
+    
+	victim->exp = 0;
+    }
+};
+REGISTER_SPELL(sugar_plum, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 
 
+#if 0
+static byte play_instrument_levels[NCLASS] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 0  };
+static GlueSpell_t register_play_instrument(
+	 "play instrument", SKILL_PLAY, 0, 0,
+	0,
+	TAR_SKILL,
+	NULL, NULL, NULL,
+	play_instrument_levels
+);
 
+static byte tune_instrument_levels[NCLASS] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 0  };
+static GlueSpell_t register_tune_instrument(
+	 "tune instrument", SKILL_TUNE, 0, 0,
+	0,
+	TAR_SKILL,
+	NULL, NULL, NULL,
+	tune_instrument_levels
+);
+
+static byte craft_instrument_levels[NCLASS] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 0  };
+static GlueSpell_t register_craft_instrument(
+	 "craft instrument", SKILL_INSTRUMENT, 0, 0,
+	0,
+	TAR_SKILL,
+	NULL, NULL, NULL,
+	craft_instrument_levels
+);
+
+static byte impromptu_levels[NCLASS] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 0  };
+static GlueSpell_t register_impromptu(
+	 "impromptu", SKILL_IMPROMPTU, 0, 0,
+	0,
+	TAR_SKILL,
+	NULL, NULL, NULL,
+	impromptu_levels
+);
+
+static byte lore_levels[NCLASS] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 0  };
+static GlueSpell_t register_lore(
+	 "lore", SKILL_LORE, 0, 0,
+	0,
+	TAR_SKILL,
+	NULL, NULL, NULL,
+	lore_levels
+);
+
+static byte riddle_levels[NCLASS] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 0  };
+static GlueSpell_t register_riddle(
+	 "riddle", SKILL_RIDDLE, 0, 0,
+	0,
+	TAR_SKILL,
+	NULL, NULL, NULL,
+	riddle_levels
+);
+
+static byte taunt_levels[NCLASS] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 0  };
+static GlueSpell_t register_taunt(
+	 "taunt", SKILL_TAUNT, 0, 0,
+	0,
+	TAR_SKILL,
+	NULL, NULL, NULL,
+	taunt_levels
+);
+
+#endif

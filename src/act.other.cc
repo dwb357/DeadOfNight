@@ -3,9 +3,9 @@
 *  Usage : Other commands.                                                *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwbx $
-*  $Date: 1998/06/23 03:03:32 $
-*  $Revision: 1.54 $
+*  $Author: dwb $
+*  $Date: 1998/06/23 05:55:23 $
+*  $Revision: 1.55 $
 ************************************************************************* */
 
 #include "config.h"
@@ -284,11 +284,11 @@ void do_not_here(struct char_data *ch, char *argument, int cmd)
 
 void do_practice(struct char_data *ch, char *arg, int cmd) 
 {
-    bool told;
+    bool told = false;
     int clss;
-    struct spell_info* spell;
     string_block sb;
-    
+    spell_info::iterator it;
+
     for ( ; isspace(*arg); arg++);
   
     if (!arg || (clss = WhichClass(*arg)) < 0)
@@ -297,8 +297,10 @@ void do_practice(struct char_data *ch, char *arg, int cmd)
 	return;
     }
   
-    for (told = 0, spell=spell_list; spell->name; spell++) 
+    for (told = 0, it = spell_info::begin() ; it != spell_info::end() ; ++it)
     {
+	spell_info* spell = (*it).second;
+
 	if (!(spell->targets & TAR_SKILL) && spell->min_level[clss])
 	{
 	    if(!told++)
@@ -310,7 +312,7 @@ void do_practice(struct char_data *ch, char *arg, int cmd)
 	    if (GET_LEVEL(ch, clss) && ch->skills)
 		sb.printf("[%2d]   %-20s (%s)\n\r",
 			  spell->min_level[clss], spell->name,
-			  how_good(ch->skills[spell->number].learned));
+			  how_good(ch->skills[spell->skill].learned));
 	    else
 		sb.printf("[%2d]   %-20s\n\r",
 			  spell->min_level[clss], spell->name);
@@ -320,8 +322,10 @@ void do_practice(struct char_data *ch, char *arg, int cmd)
     if(told)
 	sb.append("\n\r");
 
-    for (told = 0, spell=spell_list; spell->name; spell++) 
+    for (told = 0, it = spell_info::begin() ; it != spell_info::end() ; ++it)
     {
+	spell_info* spell = (*it).second;
+
 	if ((spell->targets & TAR_SKILL) && spell->min_level[clss])
 	{
 	    if(!told++)
@@ -333,7 +337,7 @@ void do_practice(struct char_data *ch, char *arg, int cmd)
 	    if (GET_LEVEL(ch, clss) && ch->skills)
 		sb.printf("[%2d]   %-20s (%s)\n\r",
 			 spell->min_level[clss], spell->name,
-			 how_good(ch->skills[spell->number].learned));
+			 how_good(ch->skills[spell->skill].learned));
 	    else
 		sb.printf("[%2d]   %-20s\n\r",
 			  spell->min_level[clss], spell->name);
@@ -946,8 +950,7 @@ void do_quaff(struct char_data *ch, char *argument, int cmd)
 	if (temp->value[i] >= 1)
 	{
 	    struct spell_info* spell;
-	    if(!(spell = spell_by_number(temp->value[i])) ||
-	       !spell->spell_pointer)
+	    if(!(spell = spell_by_number(temp->value[i])))
 	    {
 		print_log("Illegal Potion Spell: %ld on %s",
 			  temp->value[i], OBJ_NAME(temp));
@@ -955,8 +958,8 @@ void do_quaff(struct char_data *ch, char *argument, int cmd)
 	    else if(!IS_SET(temp->extra_flags, ITEM_MAGIC) ||
 		    !check_nomagic(ch))
 	    {
-		(*spell->spell_pointer)((byte) temp->value[0],
-					ch, "", SPELL_TYPE_POTION, ch, temp);
+		spell->cast(temp->value[0], ch,
+			     "", SPELL_TYPE_POTION, ch, temp);
 	    }
 	}
   
@@ -1009,8 +1012,7 @@ void do_recite(struct char_data *ch, char *argument, int cmd)
     {
 	if(scroll->value[i] < 1)
 	    continue;
-	if(!(spell = spell_by_number(scroll->value[i])) ||
-	   !spell->spell_pointer)
+	if(!(spell = spell_by_number(scroll->value[i])))
 	{
 	    print_log("Illegal spell %ld on %s\n",
 		      scroll->value[i], OBJ_NAME(scroll));
@@ -1040,14 +1042,13 @@ void do_recite(struct char_data *ch, char *argument, int cmd)
 	for (i=1; i<4; i++)
 	    if (scroll->value[i] >= 1) {
 		struct spell_info* spell;
-		if((spell = spell_by_number(scroll->value[i])) &&
-		   spell->spell_pointer)
+		if((spell = spell_by_number(scroll->value[i])))
 		{
 		    if(IS_SET(spell->targets, TAR_VIOLENT) &&
 		       check_peaceful(ch, "Impolite magic is banned here.\n\r"))
 			continue;
-		    (*spell->spell_pointer)((byte) scroll->value[0],
-					    ch, "", SPELL_TYPE_SCROLL, victim, obj);
+		    spell->cast((byte) scroll->value[0],
+				 ch, "", SPELL_TYPE_SCROLL, victim, obj);
 		}
 	    }
     }  
@@ -1089,8 +1090,7 @@ void do_use(struct char_data *ch, char *argument, int cmd)
       return;
     }
 	
-    if(!(spell = spell_by_number(stick->value[3])) ||
-       !spell->spell_pointer)
+    if(!(spell = spell_by_number(stick->value[3])))
     {
 	print_log("Illegal Staff Spell: %ld on %s",
 	      stick->value[3], OBJ_NAME(stick));
@@ -1104,15 +1104,14 @@ void do_use(struct char_data *ch, char *argument, int cmd)
     if(check_nomagic(ch))
       return;
 	
-    (*spell->spell_pointer)((byte) stick->value[0],
-			    ch, "", SPELL_TYPE_STAFF, 0, 0);
+    spell->cast((byte) stick->value[0],
+		 ch, "", SPELL_TYPE_STAFF, 0, 0);
 
     stick->value[2]--;
   }
   else if (stick->type_flag == ITEM_WAND)
   {
-    if(!(spell = spell_by_number(stick->value[3])) ||
-       !spell->spell_pointer)
+    if(!(spell = spell_by_number(stick->value[3])))
     {
       print_log("Illegal spell %ld on %s\n",
 		stick->value[3], OBJ_NAME(stick));
@@ -1146,9 +1145,9 @@ void do_use(struct char_data *ch, char *argument, int cmd)
 	
     stick->value[2]--;
 
-    (*spell->spell_pointer)((byte) stick->value[0],
-			     ch, argument, SPELL_TYPE_WAND,
-			     tmp_char, tmp_object);
+    spell->cast((byte) stick->value[0],
+		 ch, argument, SPELL_TYPE_WAND,
+		 tmp_char, tmp_object);
   }
   else
     send_to_char("Use is normally only for wand's and staff's.\n\r", ch);

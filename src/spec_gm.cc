@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1998/02/02 08:09:06 $
- *  $Revision: 1.19 $
+ *  $Date: 1998/06/11 03:38:24 $
+ *  $Revision: 1.20 $
  */
 
 #include "config.h"
@@ -141,7 +141,7 @@ int GainLevel(struct char_data *ch, int clss, struct char_data* mast)
 
 void ShowPracs(struct char_data* ch, int max, int clss)
 {
-    struct spell_info* spell;
+    spell_info::iterator i;
     int told;
     int level = GET_LEVEL(ch, clss);
     
@@ -151,8 +151,11 @@ void ShowPracs(struct char_data* ch, int max, int clss)
     if(level < max)
 	max = level;
     
-    for(told = 0, spell = spell_list ; spell->name ; spell++)
+    told = 0;
+    for(i = spell_info::begin() ; i != spell_info::end() ; ++i)
     {
+	spell_info*	spell = (*i).second;
+
 	if((spell->targets & TAR_SKILL) &&
 	   (spell->min_level[clss]) &&
 	   (spell->min_level[clss] <= max) &&
@@ -165,14 +168,17 @@ void ShowPracs(struct char_data* ch, int max, int clss)
 	    }
 	    print_ch(ch,"[%d] %s (%s)\n\r",
 		    spell->min_level[clss], spell->name,
-		    how_good(ch->skills[spell->number].learned));
+		    how_good(ch->skills[spell->skill].learned));
 	}
     }
     if(told)
 	send_to_char("\n\r", ch);
 
-    for(told = 0, spell = spell_list ; spell->name ; spell++)
+    told = 0;
+    for(i = spell_info::begin() ; i != spell_info::end() ; ++i)
     {
+	spell_info*	spell = (*i).second;
+
 	if(!(spell->targets & TAR_SKILL) &&
 	   (spell->min_level[clss]) &&
 	   (spell->min_level[clss] <= max) &&
@@ -185,7 +191,7 @@ void ShowPracs(struct char_data* ch, int max, int clss)
 	    }
 	    print_ch(ch,"[%d] %s (%s)\n\r",
 		    spell->min_level[clss], spell->name,
-		    how_good(ch->skills[spell->number].learned));
+		    how_good(ch->skills[spell->skill].learned));
 	}
     }
 }
@@ -222,7 +228,7 @@ void PracSpell(struct char_data* ch, int max, int clss, char* arg)
 	return;
     }
 
-    number = spell->number;
+    number = spell->skill;
     
     /* Certain skills and spells may only be learned in the guild */
     max = (spell->targets & TAR_SKILL) ? MaxSkill : MaxSpell;

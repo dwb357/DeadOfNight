@@ -3,9 +3,9 @@
 *  Usage: Utility procedures                                              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 1998/07/23 04:17:31 $						  *
-*  $Revision: 1.100 $							  *
+*  $Author: dwbx $							  *
+*  $Date: 1998/07/23 07:11:31 $						  *
+*  $Revision: 1.101 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1870,52 +1870,6 @@ int get_average_level(struct char_data* ch)
   }
 
   return c ? (l / c) : 0;
-}
-
-void do_area_attack(int level, struct char_data* ch,
-		    void (*proc)(byte level, struct char_data* ch, int type,
-				 struct char_data* victim,
-				 struct obj_data* obj), int type)
-{
-    struct char_data* victim;
-    struct char_data* next;
-    struct room_data* roomp;
-
-    if(!(roomp = real_roomp(ch->in_room)))
-    {
-	print_log("%s used area affect in non-existent room: %ld",
-		GET_NAME(ch), ch->in_room);
-    }
-    
-    for (victim = roomp->people ; victim ; victim = next)
-    {
-	next = victim->next_in_room;
-	if (!IS_IMMORTAL(victim) && !in_group(ch, victim))
-	    (*proc)(level, ch, type, victim, 0);
-    }
-}
-
-void do_area_spell(int level, struct char_data* ch,
-		   void (*proc)(byte level, struct char_data* ch, int type,
-				struct char_data* victim,
-				struct obj_data* obj), int type)
-{
-    struct char_data* victim;
-    struct char_data* next;
-    struct room_data* roomp;
-
-    if(!(roomp = real_roomp(ch->in_room)))
-    {
-	print_log("%s used area affect in non-existent room: %ld",
-		GET_NAME(ch), ch->in_room);
-    }
-    
-    for (victim = roomp->people ; victim ; victim = next)
-    {
-	next = victim->next_in_room;
-	if(in_group(ch, victim))
-	    (*proc)(level, ch, type, victim, 0);
-    }
 }
 
 

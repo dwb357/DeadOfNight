@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/06 20:16:29 $
-*  $Revision: 1.21 $
+*  $Date: 1998/07/16 05:38:50 $
+*  $Revision: 1.22 $
  ************************************************************************* */
 
 #include "config.h"
@@ -356,54 +356,4 @@ void do_assist(struct char_data *ch, char *argument, int cmd)
 void do_wimp(struct char_data *ch, char *argument, int cmd)
 {
     send_to_char("use \"set wimpy\" instead\n\r", ch);
-}
-
-/* 5 breath types ranked in ascending order of strength */
-static struct breaths bweapons[] = {    /* func, mana cost */
-  { cast_poison_gas_breath, 10 },
-  { cast_frost_breath, 20 }, 
-  { cast_lightning_breath, 30 }, 
-  { cast_acid_breath, 40 }, 
-  { cast_fire_breath, 50 }
-};
-
-void do_breath(struct char_data *ch, char *argument, int cmd)
-{
-    use_breath(ch, argument, cmd);
-
-    WAIT_STATE(ch, PULSE_VIOLENCE);
-}
-
-bool use_breath(struct char_data* ch, char* argument, int cmd)
-{
-    int i, index, mana_cost;
-    breath_func func = NULL;
-
-    if (check_peaceful(ch,"That wouldn't be nice at all.\n\r"))
-	return FALSE;
-
-    if (GET_RACE(ch) != RACE_DRAGON) {
-	send_to_char("You aren't a dragon. Try not brushing for a while if you want killer breath.\n\r", ch);
-	return FALSE;
-    }
-
-    if (IS_AFFECTED(ch, AFF_CHARM)) {
-	send_to_char("You are too indecisive to do it.\n\r",ch);
-	return FALSE;
-    }
-
-    /* choose best of the 5 breath weapons based on level */
-    index = bound(0, GET_MAX_LEVEL(ch) / 10, 4);
-
-    /* if we don't have the mana for it, then try next lower one */
-    for (i=index; i>=0; i--) {
-	if (GET_MANA(ch) >= bweapons[i].mana_cost) {
-	    func = bweapons[i].func;
-	    mana_cost = bweapons[i].mana_cost;
-	    breath_weapon(ch, mana_cost, func);
-	    return TRUE;
-	}
-    }
-
-    return FALSE;
 }

@@ -25,6 +25,7 @@
 #define SHIFTER_LEVEL_IND 8
 #define BARD_LEVEL_IND	  9
 #define MAX_LEVEL_IND     9
+#define NCLASS		  (MAX_LEVEL_IND + 1)
 #define MAX_CLASS	  16
 
 #define FIRE_DAMAGE 1

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:08:50 $
-*  $Revision: 1.18 $
+*  $Date: 1998/07/15 21:06:12 $
+*  $Revision: 1.19 $
 */
 
 #include "config.h"
@@ -288,13 +288,6 @@ int logic_stone_fist (struct char_data *ch, struct char_data *vict)
      return (3);
     return (0);
  }
-
-int logic_sleep (struct char_data *ch, struct char_data *vict)
-{
-   if (GET_POS(ch)>=POSITION_STANDING)
-      return (logic_saves(vict, SAVING_SPELL, IMM_SLEEP));
-   return (0);
-}
 
 int logic_electrocute (struct char_data *ch, struct char_data *vict)
 {

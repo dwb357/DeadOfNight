@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1998/07/18 21:25:27 $
-*  $Revision: 1.144 $
+*  $Author: dwbx $
+*  $Date: 1998/07/23 06:33:36 $
+*  $Revision: 1.145 $
 */
 
 #include "config.h"
@@ -3299,7 +3299,7 @@ int WeaponSpell(struct char_data *c, struct char_data *v,
 	    {
 		CHARACTER	id = v->Ident();
 
-		(*spell->spell_pointer)(6, c, "", SPELL_TYPE_WAND, v, 0);
+		spell->cast(6, c, "", SPELL_TYPE_WAND, v, 0);
 
 		if(!FindChar(id))		// if they aren't around
 		    return TRUE;		// they must be dead

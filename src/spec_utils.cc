@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/03/31 06:10:38 $
-*  $Revision: 1.8 $
+*  $Date: 1997/04/07 17:52:39 $
+*  $Revision: 1.9 $
 */
 #include "config.h"
 
@@ -248,7 +248,7 @@ int typecaster(struct char_data *ch, int area_affect, int spell_list[],
 	choice=choose_best(ch, spell_list);
 
     ability=spell_by_number(choice);
-    (ability->spell_pointer)(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
+    ability->cast(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
 
     return(TRUE);
 }

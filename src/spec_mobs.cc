@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/23 04:03:33 $
-*  $Revision: 1.84 $
+*  $Date: 1998/07/24 00:31:24 $
+*  $Revision: 1.85 $
 */
 
 #include "config.h"
@@ -439,7 +439,8 @@ int geyser(struct char_data* targ, struct char_data *ch,
     if(type == occurIdle && AWAKE(targ) && number(0,3) == 0)
     {
 	act("You erupt.", 1, targ, 0, 0, TO_CHAR);
-	cast_geyser( GET_MAX_LEVEL(targ), targ, "", SPELL_TYPE_SPELL, 0, 0);
+	cast_spell(SPELL_GEYSER, GET_MAX_LEVEL(targ), targ,
+		   "", SPELL_TYPE_SPELL, 0, 0);
 
 	return(TRUE);
     }
@@ -461,8 +462,8 @@ int green_slime(struct char_data* targ, struct char_data *ch,
 	    {
 		send_to_char(
 "A mass of slime erupts, covering your body!", cons);
-		cast_acid_blast(GET_MAX_LEVEL(targ), targ, "", SPELL_TYPE_SPELL,
-				cons, 0);
+		cast_spell(SPELL_ACID_BLAST, GET_MAX_LEVEL(targ), targ,
+			   "", SPELL_TYPE_SPELL, cons, 0);
 		found = TRUE;
 	    }
     }
@@ -736,7 +737,8 @@ int temple_labrynth_sentry(struct char_data* targ, struct char_data *ch,
 		1, targ, 0, 0, TO_ROOM);
 	    do_say(targ, "You will die for your insolence, pig-dog!", 0);
 	    if ( GET_POS(tch) > POSITION_SITTING)
-		cast_fireball(15, targ, "", SPELL_TYPE_SPELL, tch, 0);
+		cast_spell(SPELL_FIREBALL, 15, targ, "", SPELL_TYPE_SPELL,
+			   tch, 0);
 	    return TRUE;
 	}
 	else
@@ -1396,8 +1398,8 @@ int StormGiant(struct char_data* targ, struct char_data *ch,
     {
 	act("$n creates a crackling ball of electricity!", 
 	    TRUE, targ, 0, 0,TO_ROOM);
-	cast_electrocute(GET_MAX_LEVEL(targ), targ, "",
-			 SPELL_TYPE_SPELL, ch, 0);
+	cast_spell(SPELL_ELECTROCUTE, GET_MAX_LEVEL(targ), targ, "",
+		   SPELL_TYPE_SPELL, ch, 0);
 	return (TRUE);
     }
 
@@ -2704,7 +2706,8 @@ int snake(struct char_data* targ, struct char_data *ch,
   
     act("$n strikes at $N!", TRUE, targ, 0, vict, TO_NOTVICT);
     act("$n strikes at you!", TRUE, targ, 0, vict, TO_VICT);
-    cast_poison( GET_MAX_LEVEL(targ), targ, "", SPELL_TYPE_SPELL, vict, 0);
+    cast_spell(SPELL_POISON, GET_MAX_LEVEL(targ), targ, "",
+	       SPELL_TYPE_SPELL, vict, 0);
     return (TRUE);
 }
 
@@ -2724,7 +2727,8 @@ int blink(struct char_data* targ,  struct char_data *ch,
 
     if (GET_HIT(targ) < GET_MAX_HIT(targ)/3) {
 	act("$n blinks!",TRUE,targ,0,0,TO_ROOM);
-	cast_teleport(GET_MAX_LEVEL(targ), targ, "", SPELL_TYPE_SPELL, targ, 0);
+	cast_spell(SPELL_TELEPORT, GET_MAX_LEVEL(targ), targ, 
+		   "", SPELL_TYPE_SPELL, targ, 0);
 	return(TRUE);
     }
 
@@ -2755,8 +2759,8 @@ int ghoul(struct char_data* targ, struct char_data *ch,
     {
 	act("$n touches $N!", TRUE, targ, 0, vict, TO_NOTVICT);
 	act("$n touches you!", TRUE, targ, 0, vict, TO_VICT);
-	cast_paralyze(GET_MAX_LEVEL(targ), targ, "", 
-		      SPELL_TYPE_SPELL, vict, 0);
+	cast_spell(SPELL_PARALYSIS, GET_MAX_LEVEL(targ), targ, "", 
+		   SPELL_TYPE_SPELL, vict, 0);
 	return (TRUE);
     }
     else
@@ -2787,8 +2791,8 @@ int CarrionCrawler(struct char_data* targ, struct char_data *ch,
     {
 	act("$n touches $N!", TRUE, targ, 0, vict, TO_NOTVICT);
 	act("$n touches you!", TRUE, targ, 0, vict, TO_VICT);
-	cast_paralyze(GET_MAX_LEVEL(targ), targ, "", 
-		      SPELL_TYPE_SPELL, vict, 0);
+	cast_spell(SPELL_PARALYSIS, GET_MAX_LEVEL(targ), targ, "", 
+		   SPELL_TYPE_SPELL, vict, 0);
 	return (TRUE);
     }
     else
@@ -2816,8 +2820,8 @@ int vampire(struct char_data* targ, struct char_data *ch,
   
     act("$n grasps $N!", TRUE, targ, 0, vict, TO_NOTVICT);
     act("$n grasps you!", TRUE, targ, 0, vict, TO_VICT);
-    cast_vampyric_touch(GET_MAX_LEVEL(targ), targ, "", SPELL_TYPE_SPELL,
-			vict, 0);
+    cast_spell(SPELL_VAMPYRIC_TOUCH, GET_MAX_LEVEL(targ), targ,
+	       "", SPELL_TYPE_SPELL, vict, 0);
 
     return (TRUE);
 }
@@ -2843,8 +2847,8 @@ int wraith(struct char_data* targ, struct char_data *ch,
 
     act("$n touches $N!", TRUE, targ, 0, vict, TO_NOTVICT);
     act("$n touches you!", TRUE, targ, 0, vict, TO_VICT);
-    cast_energy_drain(GET_MAX_LEVEL(targ), targ, "", SPELL_TYPE_SPELL, 
-		      vict, 0);
+    cast_spell(SPELL_ENERGY_DRAIN, GET_MAX_LEVEL(targ), targ,
+	       "", SPELL_TYPE_SPELL, vict, 0);
 
     return (TRUE);
 }
@@ -2865,7 +2869,8 @@ int shadow(struct char_data* targ, struct char_data *ch,
   
     act("$n touches $N!", TRUE, targ, 0, ch, TO_NOTVICT);
     act("$n touches you!", TRUE, targ, 0, ch, TO_VICT);
-    cast_chill_touch(GET_MAX_LEVEL(targ), targ, "", SPELL_TYPE_SPELL, ch, 0);
+    cast_spell(SPELL_CHILL_TOUCH, GET_MAX_LEVEL(targ), targ, "",
+	       SPELL_TYPE_SPELL, ch, 0);
 
     return (TRUE);
 }
@@ -2928,7 +2933,8 @@ int web_slinger(struct char_data* targ, struct char_data *ch,
 
     act("$n throws sticky webs at $N!", TRUE, targ, 0, vict, TO_NOTVICT);
     act("$n throws sticky webs at you!", TRUE, targ, 0, 0, TO_VICT);
-    cast_web(GET_MAX_LEVEL(targ), targ, "", SPELL_TYPE_SPELL, vict, 0);
+    cast_spell(SPELL_WEB, GET_MAX_LEVEL(targ), targ,
+	       "", SPELL_TYPE_SPELL, vict, 0);
 
     return (TRUE);
 }
@@ -3089,8 +3095,8 @@ int possession_mob (struct char_data* targ, struct char_data *ch,
 
     act ("$n laughs insanely and reaches out with a clawed black hand!",
         TRUE, targ, 0, 0, TO_ROOM);
-    cast_vampyric_touch (GET_MOB_LEVEL(targ), targ, "", 
-			 SPELL_TYPE_SPELL, vict, 0);
+    cast_spell(SPELL_VAMPYRIC_TOUCH, GET_MOB_LEVEL(targ), targ, "", 
+	       SPELL_TYPE_SPELL, vict, 0);
 
     return (TRUE);
 }
@@ -3171,8 +3177,8 @@ int wild_undead(struct char_data* targ, struct char_data *ch,
 
     act ("$n laughs insanely and reaches out with a clawed black hand!",
         TRUE, targ, 0, 0, TO_ROOM);
-    cast_vampyric_touch(GET_MOB_LEVEL(targ), targ, "", 
-			 SPELL_TYPE_SPELL, vict, 0);
+    cast_spell(SPELL_VAMPYRIC_TOUCH, GET_MOB_LEVEL(targ), targ, "", 
+	       SPELL_TYPE_SPELL, vict, 0);
 
     return (TRUE);
 }
@@ -3193,8 +3199,8 @@ int fire_elemental(struct char_data* targ, struct char_data *ch,
     int level = GET_MOB_LEVEL(targ);
     if(!IS_PC(targ))
 	level += 20;
-    cast_lava_storm(level, targ, "", SPELL_TYPE_SPELL,
-		    FindChar(targ->fighting), 0);
+    cast_spell(SPELL_LAVA_STORM, level, targ, "", SPELL_TYPE_SPELL,
+	       FindChar(targ->fighting), 0);
 
     return (TRUE);
 }
@@ -3215,7 +3221,7 @@ int water_elemental(struct char_data* targ, struct char_data *ch,
     int level = GET_MOB_LEVEL(targ);
     if(!IS_PC(targ))
 	level += 20;
-    cast_geyser(level, targ, "", SPELL_TYPE_SPELL,
+    cast_spell(SPELL_GEYSER, level, targ, "", SPELL_TYPE_SPELL,
 		FindChar(targ->fighting), 0);
 
     return (TRUE);
@@ -3237,8 +3243,8 @@ int air_elemental(struct char_data* targ, struct char_data *ch,
     int level = GET_MOB_LEVEL(targ);
     if(!IS_PC(targ))
 	level += 20;
-    cast_wind_storm(level, targ, "", SPELL_TYPE_SPELL,
-		    FindChar(targ->fighting), 0);
+    cast_spell(SPELL_WIND_STORM, level, targ, "", SPELL_TYPE_SPELL,
+	       FindChar(targ->fighting), 0);
 
     return (TRUE);
 }
@@ -3260,8 +3266,8 @@ int earth_elemental(struct char_data* targ, struct char_data *ch,
     int level = GET_MOB_LEVEL(targ);
     if(!IS_PC(targ))
 	level += 20;
-    cast_earthquake(level, targ, "", SPELL_TYPE_SPELL,
-		    FindChar(targ->fighting), 0);
+    cast_spell(SPELL_EARTHQUAKE, level, targ, "", SPELL_TYPE_SPELL,
+	       FindChar(targ->fighting), 0);
 
     return (TRUE);
 }

@@ -3,9 +3,9 @@
  *  Usage : Interpreter of spells                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1998/06/20 02:23:47 $
-*  $Revision: 1.39 $
+*  $Author: dwbx $
+*  $Date: 1998/06/23 03:03:17 $
+*  $Revision: 1.40 $
  ************************************************************************* */
 
 #include "config.h"
@@ -531,7 +531,7 @@ char *skip_spaces(char *string)
 void do_myspells(struct char_data *ch, char *argument, int cmd)
 {
     string_block sb;
-    struct spell_info* spell;
+    spell_info::iterator i;
   
     if (!IS_PC(ch))    
     {
@@ -553,32 +553,18 @@ void do_myspells(struct char_data *ch, char *argument, int cmd)
 	}
     }
   
-    for (spell = spell_list ; spell->name ; spell++)
-	if (CanLearn(ch, spell) && (ch->skills[spell->number].learned > 0))
+    for(i = spell_info::begin() ; i != spell_info::end() ; ++i)
+    {
+	spell_info* spell = (*i).second;
+
+	if (CanLearn(ch, spell) && (ch->skills[spell->skill].learned > 0))
 	    sb.printf("%-20s  Mana: %3d,%s\n\r",
 		      spell->name, USE_MANA(ch, spell), 
-		      how_good(ch->skills[spell->number].learned));
+		      how_good(ch->skills[spell->skill].learned));
+    }
   
     sb.append("\n\r");
     sb.page_string(ch);
-}
-
-int CanLearn(struct char_data* ch, struct spell_info* spell)
-{
-    int i, mask;
-
-    if(!spell)
-	return 0;
-
-    if(IS_GOD(ch))
-	return 1;
-    
-    for(i = 0, mask = 1 ; i <= MAX_LEVEL_IND ; ++i, mask <<= 1)
-	if(HasClass(ch, mask) &&
-	   spell->min_level[i] &&
-	   (GET_LEVEL(ch, i) >= spell->min_level[i]))
-	    return 1;
-    return 0;
 }
 
 /* Assumes that *argument does start with first letter of chopped string */
@@ -590,7 +576,7 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
     struct spell_info *spell;
     char	buffer[256];
     char	*ptr;
-  
+
     if (!IsHumanoid(ch) && !IS_IMMORTAL(ch) &&
 	!(GET_RACE(ch) == RACE_TREANT && IS_SET(ch->mob_act, ACT_POLYSELF)))
     {
@@ -635,14 +621,23 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
     
     argument = skip_spaces(argument);
   
-    spell = locate_spell(buffer, 0);
+    {
+	bool ambig = false;
+	
+	spell = spell_info::SpellByName(buffer, &ambig);
     
+	if(ambig)
+	{
+	    print_ch(ch, "'%s' is ambiguous, tell me more!\n\r", buffer);
+	    return;
+	}
+    }
+
     if(!ch->skills)
     {
 	send_to_char("You don't know much, do you?\n\r", ch);
     }
     else if(!spell ||
-	    !spell->spell_pointer ||
 	    IS_SET(spell->targets, TAR_SONG) ||
 	    IS_SET(spell->targets, TAR_SKILL))
     {
@@ -701,12 +696,12 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
 	{
 	    WAIT_STATE(ch, spell->beats);
       
-	    if (number(1,101)>ch->skills[spell->number].learned &&
+	    if (number(1,101)>ch->skills[spell->skill].learned &&
                 !IS_IMMORTAL(ch))
 	    {			/* 101% is failure */
 		send_to_char("You lost your concentration!\n\r", ch);
 		use_mana(ch, USE_MANA(ch, spell) / 2);
-                LearnFromMistake(ch, spell->number, 0);
+                LearnFromMistake(ch, spell->skill, 0);
 		return;
 	    }
 	}
@@ -715,9 +710,9 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
 
 	if(!check_nomagic(ch))
 	{
-	    (*spell->spell_pointer)(GET_LEVEL(ch, BestMagicClass(ch)), ch,
-				    argument, SPELL_TYPE_SPELL,
-				    tar_char, tar_obj);
+	    spell->cast(GET_LEVEL(ch, BestMagicClass(ch)), ch,
+			argument, SPELL_TYPE_SPELL,
+			tar_char, tar_obj);
 	}
     
 	use_mana(ch, USE_MANA(ch, spell));
@@ -897,7 +892,15 @@ void do_dispel(struct char_data* ch, char* argument, int cmd)
 
 	if(*spell)
 	{
-	    si = locate_spell(spell, 0);
+	    bool ambig;
+
+	    si = spell_info::SpellByName(spell, &ambig);
+
+	    if(ambig)
+	    {
+		print_ch(ch, "%s is ambiguous, give me more.\n\r", spell);
+		return;
+	    }
 
 	    if(!si)
 	    {
@@ -905,7 +908,7 @@ void do_dispel(struct char_data* ch, char* argument, int cmd)
 		return;
 	    }
 
-	    snum = si->number;
+	    snum = si->skill;
 	}
     }
     else

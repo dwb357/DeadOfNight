@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/04/24 01:00:46 $
-*  $Revision: 1.24 $
+*  $Date: 1998/06/20 02:39:09 $
+*  $Revision: 1.25 $
 */
 
 #include "config.h"
@@ -34,10 +34,6 @@ extern "C"
 int spell_count = 0;
 list_head descriptor_list;
 int pulse = 0;
-breath_func bweapons[] = 
-{
-  0
-};
 
 static	char	print_buffer[MAX_STRING_LENGTH];
 
