@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/07/17 00:29:04 $
-*  $Revision: 1.42 $
+*  $Date: 1998/07/17 07:35:38 $
+*  $Revision: 1.43 $
  */
 
 #include "config.h"
@@ -977,13 +977,13 @@ struct spell_info spell_list[] =
           { 0, 0, 0, 20, 0, 0, 0, 0, 0 }},
 
     { "forge", SKILL_FORGE, 3, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          NULL, NULL, NULL, TAR_SKILL,
           { 0, 0, 50, 0, 0, 0, 0, 0, 0 }},
     { "repair", SKILL_REPAIR, 3, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          NULL, NULL, NULL, TAR_SKILL,
           { 0, 0, 60, 0, 0, 0, 0, 0, 0 }},
     { "charge", SKILL_CHARGE, 3, whMounted, 0,
-          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          NULL, NULL, NULL, TAR_SKILL,
           { 0, 0, 30, 0, 0, 0, 0, 0, 0 }},
 
     { NULL }

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/19 03:41:04 $
-*  $Revision: 1.26 $
+*  $Date: 1998/07/23 04:51:02 $
+*  $Revision: 1.27 $
 */
 #include "config.h"
 
@@ -414,82 +414,81 @@ void slam_into_wall( struct char_data *ch, struct room_direction_data *exitp)
 
 void do_doorbash( struct char_data *ch, char *arg, int cmd)
 {
-  int dir;
-  struct room_direction_data *exitp;
-  int was_in, roll;
-  struct room_data* rp = real_roomp(ch->in_room);
+    int dir;
+    struct room_direction_data *exitp;
+    int was_in, roll;
+    struct room_data* rp = real_roomp(ch->in_room);
   
-  if (!can_do(ch, SKILL_DOORBASH, FALSE))
-    return;
+    if (!can_do(ch, SKILL_DOORBASH, FALSE))
+	return;
 
-  if (GET_MOVE(ch) < 10) {
-    send_to_char("You don't have enough mobility to doorbash.\n\r", ch);
-    return;
-  }
-
-  if(find_container(ch, arg, NULL, &dir))
-  {
-    act("$n looks around, bewildered.", FALSE, ch, 0, 0, TO_ROOM);
-    return;
-  }
-
-  exitp = EXIT(rp, dir);
-  if (!exitp) {
-    send_to_char("You shouldn't have gotten here.\n\r", ch);
-    return;
-  }
-
-  if (dir == UP) {
-    if (real_roomp(exitp->to_room)->sector_type == SECT_AIR &&
-	!IS_AFFECTED(ch, AFF_FLYING)) {
-      send_to_char("You have no way of getting there!\n\r", ch);
-      return;
+    if (GET_MOVE(ch) < 10) {
+	send_to_char("You don't have enough mobility to doorbash.\n\r", ch);
+	return;
     }
-  }
+
+    if(find_container(ch, arg, NULL, &dir))
+    {
+	act("$n looks around, bewildered.", FALSE, ch, 0, 0, TO_ROOM);
+	return;
+    }
+
+    exitp = EXIT(rp, dir);
+    if (!exitp) {
+	send_to_char("You shouldn't have gotten here.\n\r", ch);
+	return;
+    }
+
+    if (dir == UP) {
+	if (real_roomp(exitp->to_room)->sector_type == SECT_AIR &&
+	    !IS_AFFECTED(ch, AFF_FLYING)) {
+	    send_to_char("You have no way of getting there!\n\r", ch);
+	    return;
+	}
+    }
   
-  act("$n charges $Twards.", FALSE, ch, 0, (void*) dirs[dir], TO_ROOM);
-  print_ch(ch, "You charge %swards.\n\r", dirs[dir]);
+    act("$n charges $Twards.", FALSE, ch, 0, (void*) dirs[dir], TO_ROOM);
+    print_ch(ch, "You charge %swards.\n\r", dirs[dir]);
 
     WAIT_STATE(ch, PULSE_VIOLENCE*3);
 
-  if (!IS_SET(exitp->exit_info, EX_CLOSED)) {
-    was_in = ch->in_room;
-    char_from_room(ch);
-    char_to_room(ch, exitp->to_room);
-    do_look(ch, "", 0);
-
-    DisplayMove(ch, dir, was_in, 1);
-    if (IS_SET(RM_FLAGS(ch->in_room), DEATH) && 
-	!IS_IMMORTAL(ch)) {
-      do_death_trap(ch);
-      return;
+    if (!IS_SET(exitp->exit_info, EX_CLOSED)) {
+	if(RawMove(ch, dir))
+	    use_move(ch, 10);
+	return;
     }
+
     use_move(ch, 10);
-    return;
-  }
 
-  use_move(ch, 10);
+    if (IS_SET(exitp->exit_info, EX_LOCKED) &&
+	IS_SET(exitp->exit_info, EX_PICKPROOF)) {
+	slam_into_wall(ch, exitp);
+	return;
+    }
 
-  if (IS_SET(exitp->exit_info, EX_LOCKED) &&
-      IS_SET(exitp->exit_info, EX_PICKPROOF)) {
-    slam_into_wall(ch, exitp);
-    return;
-  }
-
-  /*
-    now we've checked for failures, time to check for success;
+    /*
+      now we've checked for failures, time to check for success;
     */
-  if (ch->skills) {
-    if (ch->skills[SKILL_DOORBASH].learned) {
-      roll = number(1, 100);
-      if (roll > ch->skills[SKILL_DOORBASH].learned) {
+    if (!ch->skills) 
+    {
+	send_to_char("You're just a goofy mob.\n\r", ch);
+    }
+    else if (ch->skills[SKILL_DOORBASH].learned) 
+    {
+	send_to_char("You just don't know the nuances of door-bashing.\n\r", ch);
+	slam_into_wall(ch, exitp);
+    }
+    else if ((roll = number(1, 100) > ch->skills[SKILL_DOORBASH].learned))
+    {
 	slam_into_wall(ch, exitp);
 	if(IS_PC(ch))
-        LearnFromMistake(ch, SKILL_DOORBASH, 0);
-      } else {
+	    LearnFromMistake(ch, SKILL_DOORBASH, 0);
+    }
+    else 
+    {
 	/*
 	  unlock and open the door
-	  */
+	*/
 	act("$n slams into the $T, and it bursts open!",
 	    FALSE, ch, 0, (void*) exitp->keyword, TO_ROOM);
 	print_ch(ch, "You slam into the %s, and it bursts open!\n\r", 
@@ -497,38 +496,16 @@ void do_doorbash( struct char_data *ch, char *arg, int cmd)
 	raw_unlock_door(ch, exitp, dir);
 	raw_open_door(ch, dir);
 	use_hp(ch, number(1, 5));
+
 	/*
 	  Now a dex check to keep from flying into the next room
-	  */
+	*/
 	roll = number(1, MAX_STAT);
-	if (roll > GET_DEX(ch)) {
-	  was_in = ch->in_room;
-
-	  char_from_room(ch);
-	  char_to_room(ch, exitp->to_room);
-	  do_look(ch, "", 0);
-	  DisplayMove(ch, dir, was_in, 1);
-	  if (IS_SET(RM_FLAGS(ch->in_room), DEATH) && 
-	      !IS_IMMORTAL(ch)) {
-	    do_death_trap(ch);
-	    return;
-	  }
-	  use_move(ch, 10);
-	  return;	  
-	} else {
-	  use_move(ch, 5);
-	  return;
-	}
-      }
-    } else {
-      send_to_char("You just don't know the nuances of door-bashing.\n\r", ch);
-      slam_into_wall(ch, exitp);
-      return;
+	if (roll > GET_DEX(ch) && RawMove(ch, dir))
+	    use_move(ch, 10);
+	else
+	    use_move(ch, 5);
     }
-  } else {
-    send_to_char("You're just a goofy mob.\n\r", ch);
-    return;
-  }
 }
 
 void do_disarm(struct char_data *ch, char *argument, int cmd)
@@ -1073,9 +1050,10 @@ void repair_weapon(char_data* ch, obj_data* obj)
 
 void repair_armor(char_data* ch, obj_data* obj)
 {
-    if(obj->value[1] >= obj->value[0])
+    if(obj->value[0] >= obj->value[1])
     {
 	send_to_char("It looks just fine to you.\n\r", ch);
+	obj->value[0] = obj->value[1];
 	return;
     }
 
@@ -1089,7 +1067,7 @@ void repair_armor(char_data* ch, obj_data* obj)
 
     GET_GOLD(ch) -= cost;
 
-    print_ch(ch, "You spend %d gold on materials.\n\r", ch);
+    print_ch(ch, "You spend %d gold on materials.\n\r", cost);
 
     act("$N fiddles with $p.", TRUE, ch, obj, NULL, TO_ROOM);
 
