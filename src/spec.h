@@ -8,9 +8,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/12/02 13:42:10 $
-*  $Revision: 1.49 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/04 04:38:23 $
+*  $Revision: 1.50 $
 */
 
 /*  structures */
@@ -274,7 +274,7 @@ int kill_shift(struct room_data* rp, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int password(struct room_data* rp, struct char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int shared(struct room_data* rp, struct char_data *ch,
+int magic_path(struct room_data* rp, struct char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* for scripts */

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/12/02 13:42:10 $
-*  $Revision: 1.77 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/04 04:38:23 $
+*  $Revision: 1.78 $
 **************************************************************************/
 
 #include "config.h"
@@ -216,7 +216,7 @@ room_proc_associations[] =
     MAKE_PROC(pet_shops, interestCommand),
     MAKE_PROC(pray_for_items, interestCommand),
     MAKE_PROC(room_saver, interestDropped | interestPicked | interestDelete | interestCreate),
-    MAKE_PROC(shared, interestDropped | interestPicked | interestEnter | interestHaveLeft | interestInit | interestFree),
+    MAKE_PROC(magic_path, interestCommand | interestEnter | interestInit | interestFree),
     MAKE_PROC(womb, interestCommand | interestHuh | interestEnter | interestLeft),
 #ifdef JAVA
     { "java", (RoomOccurHandler) java, interestCreate | interestInit }
