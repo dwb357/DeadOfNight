@@ -170,7 +170,7 @@ the dove of pax~
 A small white statue with a dove on top sits here.
 ~
 use~
-4 99 16384 0
+4 99 16385 0
 1 195 7 7
 1 100000 100000
 L
@@ -181,7 +181,7 @@ the devil's eye~
 An eyeball lays in the dust all dried out.
 ~
 use~
-4 67 16384 0
+4 67 16385 0
 1 12 5 5
 1 10000 10000
 L
@@ -192,7 +192,7 @@ the holy staff~
 A staff stands here perfectly on its end.
 ~
 use~
-4 107 16384 0
+4 107 16385 0
 1 36 6 6
 2 100000 100000
 L
@@ -203,7 +203,7 @@ Malice's stick~
 A branch of a tree from Asgard is hanging on the wall.
 ~
 use~
-4 115 16384 0
+4 115 16385 0
 1 9 1 1
 0 0 0
 L
@@ -214,7 +214,7 @@ a blinking rod~
 A rod sits here going in and out of existence.
 ~
 use~
-4 115 16384 0
+4 115 16385 0
 1 139 6 6
 4 10000 10000
 L
@@ -461,6 +461,30 @@ D4
 ~
 ~
 0 0 7158
+S
+#370
+Sensi's Room~
+As you enter Sensi's office your sense of smell is assaulted by the
+pungent odor of sulfur and brimstone. Your ears ring with the anguished
+cries of the eternally damned. Approaching closer to his desk, you see it
+is the source of the cries. Its very substance is made up of the howling 
+and tortured  souls of the lost. Your eyes scan across the walls and see
+blood-caked weapons, implements of pain and torture, and ancient tomes of
+the darkest of magic.  Against one wall a trophy cabinet is filled with
+various shriveled and decaying  mortal heads. You gasp in astonishment
+and wonder if that one could be yours........
+~
+0 545360 0
+D5
+~
+~
+0 0 3703
+D4
+~
+~
+0 0 11381
+P
+bank
 S
 #ZONE
 #200
