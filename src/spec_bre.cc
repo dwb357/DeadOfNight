@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:51 $
-*  $Revision: 1.15 $
+*  $Author: dwb $
+*  $Date: 2002/05/20 22:20:27 $
+*  $Revision: 1.16 $
 */
 #include "system.h"
 
@@ -64,10 +64,11 @@ void breath_weapon(struct char_data *ch, int mana_cost, int numb) {
 
 int BreathWeapon(struct char_data* targ, struct char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    if(type != occurCombat || type != occurFume)
+    if(type != occurCombat && type != occurFume)
         return FALSE;
 
-    if (AWAKE(targ) && !cmd && targ->fighting)
+    // only 50% chance of using breath weapon
+    if (AWAKE(targ) && !cmd && targ->fighting && number(1, 2) == 1)
         return use_breath(targ, "", 0);
 
     return (FALSE);
