@@ -163,7 +163,7 @@ F
 #392
 kalika nightmare horse~
 Kalika~
-Someone needs to write a real view, 'view' isn't terribly descriptive.
+A nightmare with a sleek black coat stands proudly amidst her surroundings.
 ~
 Amber eyes with a hint of flame behind them peer out from beneath a
 thick, loosely falling forelock of the deepest ebony.  This mare's hooves
@@ -925,11 +925,6 @@ feathered tribal mask hanging alongside a tiny wooden object that nearly
 blends in with the walls.
 ~
 0 119416 0
-D5
-  
-~
-~
-1 0 3815
 E
 hay piles~
   This hay almost seems to glow alluringly.  Perhaps it has some magical
@@ -1009,6 +1004,6 @@ L 0     361     99          god's rose
 M 0     389     1     389    pet snake Penthesilea
 M 0     390     1     391    pet gargoyle Spaht
 M 0     391     1     391    pet gargoyle Luhsi
-D 0     392     5     1    door down closed - kyara
+D 0     391     5     1    door down closed - kyara
 M 0     392     1     392    Kalika in hayloft
 S
