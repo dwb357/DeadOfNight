@@ -62,8 +62,7 @@
 	  { 0, 13, 0, 0, 15, 0, 0, 0, 0, 0 }},
     { "blindness", SPELL_BLINDNESS, 12, WHILE_STANDING | whFighting, 10,
 	  cast_blindness, logic_blindness, pre_blindness,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT |
-	      TAR_SELF_NONO,
+	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
 	  { 0, 4, 0, 0, 0, 0, 0, 0, 0, 0 }},
     { "charm", SPELL_CHARM, 12, WHILE_STANDING, 15,
 	  cast_charm, 0, 0,
