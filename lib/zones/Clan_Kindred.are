@@ -62,7 +62,7 @@ E
 kindred clan board~
 ~
 P
-board -guild=4 -remove=6 -read=1 -write=1
+board -guild=4 -remove=5 -read=1 -write=1
 #30602
 dark spectacles~
 a pair of dark tinted spectacles~
