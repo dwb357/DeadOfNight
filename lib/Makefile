@@ -39,7 +39,7 @@ players.d:	DeadOfNight.dtd
 	done
 
 help_table.xml:	help_table
-	help2xml
+	../bin/help2xml
 
 vpath %.are zones
 
