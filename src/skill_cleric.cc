@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 05:14:58 $
-*  $Revision: 1.51 $
+*  $Date: 2002/11/09 16:38:40 $
+*  $Revision: 1.52 $
 */
 #include "system.h"
 
@@ -213,7 +213,6 @@ public:
 
                 StartVampire(rp);
             }
-            equip_align_update(ch);
         } else if(!m_reverse)
             LearnFromMistake(ch, SKILL_CONSECRATE, 1);
     }

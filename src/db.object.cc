@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/20 21:46:33 $
-*  $Revision: 1.86 $
+*  $Author: smith $
+*  $Date: 2002/12/12 13:30:43 $
+*  $Revision: 1.87 $
 */
 
 #include "system.h"
@@ -351,6 +351,10 @@ bool ObjectIterator::iterate(void)
 
 
 bool UnderLimit(int rnum, int most) {
+    if (rnum<0 || rnum>=(int)obj_index.size()) {
+        print_log("UnderLimit called with invalid rnum.");
+        return false;
+    }
     if(most == ONCE_PER_REBOOT) {
         if(obj_index[rnum].limit == ONCE_PER_REBOOT)
             return (number(0, 100) >= RANDOM_LOAD_PERCENT) ? false : true;

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2002/11/25 08:19:21 $
-*  $Revision: 1.84 $
+*  $Author: smith $
+*  $Date: 2002/12/12 13:30:43 $
+*  $Revision: 1.85 $
  */
 
 #include "system.h"
@@ -32,6 +32,7 @@
 #include "multiclass.h"
 #include "smart_mobs.h"
 #include "spec.h"
+#include "ringlog.h"
 
 int top_of_world = 0;                 /* ref to the top element of world */
 #if HASH
@@ -261,6 +262,7 @@ void boot_world(const char* file) {
     room_data	*rp;
     char* ptr, buf[256];
 
+    ring_log(NULL, "init_world\n");
     init_world();
 
     if (!(fl = fopen(file, "r")))	{
@@ -280,8 +282,10 @@ void boot_world(const char* file) {
                 log("while looking for next room");
                 continue;
             }
+            ring_log(NULL, "room_find_create %ld\n", virtual_nr);
             rp = room_find_or_create(virtual_nr);
             rp->number = virtual_nr;
+            ring_log(NULL, "load_one_room\n");
             load_one_room(fl, rp);
         } else if(!strncmp(ptr, "$~", 2))
             break;
@@ -558,6 +562,12 @@ void reset_zone(int zone) {
 
         if((*cmd).if_flag && !cmd[-(*cmd).if_flag].succ)
             continue;
+
+        ring_log(NULL,"Reset command begins; zone %d cmd %ld.\n",
+                      zone, (long) (cmd - z->cmd.begin()));
+        ring_log(NULL,"Command; %c Args: %d %d %d %d.\n",
+                      (*cmd).command, (*cmd).if_flag, 
+                      (*cmd).arg1, (*cmd).arg2, (*cmd).arg3);
 
         switch((*cmd).command) {
         case 'M':		/* read a mobile */
