@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/11 09:53:13 $
-*  $Revision: 1.102.2.1 $
+*  $Date: 2002/11/12 11:16:04 $
+*  $Revision: 1.102.2.2 $
  */
 
 #include "system.h"
@@ -1122,6 +1122,7 @@ char_data::char_data(DOMElement* node)
     setFromAttribute(conditions[FULL], node, "hunger");
     setFromAttribute(conditions[THIRST], node, "thirst");
     setFromAttribute(conditions[DRUNK], node, "drunk");
+    setFromAttribute(rent_cost, node, "rent");
 
     for(DOMNode* c = node->getFirstChild() ; c ; c = c->getNextSibling())
     {
@@ -1144,7 +1145,7 @@ char_data::char_data(DOMElement* node)
 	{
 	    int	i = getIntAttribute(e, "index", -1);
 	    int l = getIntAttribute(e, "level", -1);
-	    int m = getIntAttribute(e, "max", -1);
+	    int m = getIntAttribute(e, "max", l);
 
 	    if(i >= 0 && l > 0)
 	    {
@@ -1165,7 +1166,7 @@ char_data::char_data(DOMElement* node)
 	{
 	    int	i = getIntAttribute(e, "index", -1);
 	    int l = getIntAttribute(e, "learned", -1);
-	    int r = getIntAttribute(e, "recognize", -1);
+	    int r = getIntAttribute(e, "recognize", 0);
 
 	    if(i > 0 && l > 0)
 	    {
@@ -1186,7 +1187,10 @@ char_data::char_data(DOMElement* node)
 		obj_data* obj = (NULL != o) ? new obj_data(o) : 0;
 
 		if(obj)
+		{
+		    obj_to_world(obj, true);
 		    raw_equip(this, obj, slot);
+		}
 	    }
 	}
 	else if(name == "object")
@@ -1194,7 +1198,10 @@ char_data::char_data(DOMElement* node)
 	    obj_data* obj = (NULL != e) ? new obj_data(e) : 0;
 
 	    if(obj)
+	    {
+		obj_to_world(obj, true);
 		obj_to_char(obj, this);
+	    }
 	}
     }
 
@@ -1287,6 +1294,7 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 	setAttribute(doc, element, "hunger", conditions[FULL]);
 	setAttribute(doc, element, "thirst", conditions[THIRST]);
 	setAttribute(doc, element, "drunk", conditions[DRUNK]);
+	setAttribute(doc, element, "rent", rent_cost);
 
 	addTextElement(doc, element, "password", password);
 	addTextElement(doc, element, "title", title);
@@ -1299,7 +1307,8 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 
 		setAttribute(doc, cElt, "index", i);
 		setAttribute(doc, cElt, "level", level[i]);
-		setAttribute(doc, cElt, "max", high_level[i]);
+		if(level[i] != high_level[i])
+		    setAttribute(doc, cElt, "max", high_level[i]);
 
 		element->appendChild(cElt);
 		element->appendChild(doc->createTextNode(gLF));
@@ -1328,7 +1337,8 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 
 		setAttribute(doc, sElt, "index", i);
 		setAttribute(doc, sElt, "learned", skills[i].learned);
-		setAttribute(doc, sElt, "recognize", skills[i].recognize);
+		if(skills[i].recognize)
+		    setAttribute(doc, sElt, "recognize", skills[i].recognize);
 
 		element->appendChild(sElt);
 		element->appendChild(doc->createTextNode(gLF));
