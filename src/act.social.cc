@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.16 $
+*  $Date: 2002/01/18 15:54:45 $
+*  $Revision: 1.17 $
 ************************************************************************* */
 
 #include "config.h"
@@ -37,8 +37,8 @@ soc_mess_list_t	soc_mess_list;
 
 struct pose_type {
     int level;			/* minimum level for poser */
-    char *poser_msg[4];		/* message to poser        */
-    char *room_msg[4];		/* message to room         */
+    char *poser_msg[MAX_CLASS];		/* message to poser        */
+    char *room_msg[MAX_CLASS];		/* message to room         */
 }
 pose_messages[MAX_MESSAGES];
 
@@ -278,11 +278,12 @@ void boot_pose_messages(void) {
         exit(0);
     }
 
-    for (counter = 0;;counter++) {
+    for (counter = 0;counter<MAX_MESSAGES;counter++) {
+        pose_messages[counter].level=-1;
         fscanf(fl, " %d ", &pose_messages[counter].level);
         if (pose_messages[counter].level < 0)
             break;
-        for (clss = 0;clss < 4;clss++) {
+        for (clss = 0;clss < NCLASS;clss++) {
             pose_messages[counter].poser_msg[clss] = fread_action(fl);
             pose_messages[counter].room_msg[clss] = fread_action(fl);
         }
@@ -314,10 +315,15 @@ void do_pose(COMMAND_ARGS) {
     counter--;
 
     to_pose = number(0, counter);
+    
+    vector<int> ch_classes;
+    for (int i=0;i<NCLASS;i++) 
+        if(HasClass(ch,i))
+            ch_classes.push_back(i);
+    int pose_num = number(0,ch_classes.size()-1);
+    int pose_class = ch_classes[pose_num];
+    act(pose_messages[to_pose].poser_msg[pose_class], FALSE, ch, 0, 0, TO_CHAR);
+    act(pose_messages[to_pose].room_msg[pose_class], FALSE, ch, 0, 0, TO_ROOM);
 
-    act(pose_messages[to_pose].poser_msg[0], FALSE, ch, 0, 0, TO_CHAR);
-    act(pose_messages[to_pose].room_msg[0], FALSE, ch, 0, 0, TO_ROOM);
-
-    /* find highest level, use that. */
 
 }
