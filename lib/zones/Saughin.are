@@ -10,8 +10,8 @@ be is formed into the wall.  His face is formed out of part brick, part
 flesh.  He has webbed hand, one clawed.
   My god, what could create such a thing?
 ~
-37782050 33882126 -1000 A 7
-82 -20 -20 82d8+4751 9d8+42
+37782050 33882126 -1000 A 6
+70 -20 -20 70d8+3439 7d8+39
 -1 0 0 11
 7 7 1
 P
@@ -31,9 +31,9 @@ The avatar is waiting to protect its master.
 that it thought would be useful.  It only has one goal in life, to
 protect Talos.
 ~
-32802 1208025088 -1000 A 7
-85 -20 -20 85d8+5112 9d8+45
--1 0 0 12
+32802 134283264 -1000 A 6
+66 -20 -20 66d8+3048 7d8+35
+-1 0 0 5
 7 7 0
 S
 
@@ -43,14 +43,14 @@ F
 ~
 #10252
 lord guard~
-lord guard~
-The Lords Guard is here with all four arms waiting for you.
+lord's guard~
+The Lord's Guard is here with all four arms waiting for you.
 ~
   These Saughin are the top of the line.  They are killers, born and
 bred. So, prepare to fight, or die.
 ~
-34 33554434 -1000 A 6
-76 -20 -20 76d8+4069 8d8+40
+34 65582 -1000 A 6
+65 -20 -20 76d8+4069 8d8+40
 -1 0 0 11
 7 7 2
 S
@@ -67,8 +67,8 @@ The Royal Guard is awaiting a visit from high command.
   These Saughin are very high on the sea food chain.  They all have four
 arms, and razor-sharp teeth.
 ~
-546 33554468 -1000 A 6
-71 -20 -20 71d8+3540 8d8+35
+546 65580 -1000 A 6
+64 -20 -20 64d8+2862 7d8+33
 -1 0 0 11
 7 7 1
 S
@@ -86,8 +86,8 @@ The Saughin Guard is here, not paying attention to his post.
 Their scales are painted so that they are defined as guards to there
 lord.
 ~
-34 262188 -1000 A 6
-66 -20 -20 66d8+3048 7d8+35
+34 327724 -1000 A 6
+63 -20 -20 63d8+2771 7d8+32
 -1 0 0 11
 7 7 1
 S
@@ -104,8 +104,8 @@ The great white is working with the Saughin to capture intruders.
   This puts the Great white shark in the shark reef to shame.  This is a
 large large creature, with lots of teeth.
 ~
-34 294912 -1000 A 6
-66 -20 -20 66d8+3048 7d8+35
+34 360448 -1000 A 6
+65 -20 -20 66d8+3048 7d8+35
 -1 0 0 11
 7 7 0
 S
@@ -122,8 +122,8 @@ A Lord's Shark is awaiting commands from Talos.
 This is the top of the line shark, bred just for being a help to the
 lord's guards.
 ~
-34 819200 -1000 A 6
-79 -20 -20 79d8+4403 8d8+43
+34 884736 -1000 A 6
+68 -20 -20 68d8+3241 7d8+37
 -1 0 0 11
 7 7 0
 S
@@ -140,7 +140,7 @@ Octopus guards wander looking for someone to blind with ink.
   This is just a medium sized octopus that is trained to attack anyone
 but Saughin and sharks.
 ~
-34 262152 -1000 A 6
+34 327688 -1000 A 6
 62 -20 -20 62d8+2681 7d8+31
 -1 0 0 11
 7 7 0
@@ -160,7 +160,7 @@ great knight of the undersea elf kingdom.  His sword is a true work of
 art.
 ~
 2 852020 1000 A 6
-80 -20 -20 80d8+4518 8d8+44
+75 -20 -20 75d8+3960 8d8+39
 -1 0 0 1
 7 7 1
 S
@@ -175,10 +175,10 @@ the demon shark~
 The demon shark has a huge mouth, looking to inhale you in one try.
 ~
   This shark has a shark body, with human arms and legs.  It is about 16
-feet tall, and looks like it is kind of hungry.
+feet tall, and looks like it is kinda hungry.
 ~
-610 8 -1000 A 6
-80 -20 -20 80d8+4518 8d8+44
+610 65544 -1000 A 6
+75 -20 -20 80d8+4518 8d8+44
 -1 0 0 11
 7 7 0
 S
@@ -190,11 +190,11 @@ F
 #OBJECTS
 #10250
 holy sword~
-Holy Sword~
+the holy sword~
 A holy sword is hovering in the air.
 ~
 ~
-5 33554432 8193 1879049007
+5 33554496 8193 1879049007
 0 8 7 3
 10 400000 400000
 A
@@ -202,7 +202,7 @@ A
 A
 46 1
 L
-75
+70
 #10251
 holy ring~
 the holy ring~
@@ -218,41 +218,43 @@ A
 13 10
 A
 12 20
-A
-26 4096
 L
 70
 #10252
 pyramid~
-Pyramid~
+a small pyramid~
 A small pyramid sits on the ground here.
 ~
 ~
 11 0 1048577 1342178074
 0 0 0 0
 0 150000 150000
+A
+3 4
 L
 70
 #10253
-lords sword~
-the sword of the lords guards~
+lord's sword~
+the sword of the lord's guards~
 An odd looking part sword part hammer lies in the corner of the room.
 ~
 ~
-5 0 8193 2415919979
-0 8 8 3
+5 67 8193 2415919979
+0 8 5 3
 18 400000 400000
 A
-40 3
+40 4
+A
+30 58
 L
-75
+65
 #10254
 talos claw~
-Talos claw~
+the Talos claw~
 An odd looking claw is here on the ground gathering dust.
 ~
 ~
-5 33554432 8193 805307292
+5 33554499 8193 805307292
 0 4 8 8
 12 150000 150000
 A
@@ -260,42 +262,42 @@ A
 A
 40 2
 L
-80
+66
 #10255
 splash mace~
-Splash~
+the mace splash~
 You see a mace dancing in front of you.
 ~
 ~
-5 33554560 8193 536871933
-0 8 7 4
+5 33554675 8193 536871933
+0 8 4 4
 6 240000 240000
 A
 30 55
 A
 40 2
 L
-75
+68
 #10256
 achem bracelet~
 an Achem bracelet.~
 An odd looking bracelet is hung on the rack.
 ~
 ~
-11 33554560 4097 805307324
+11 33554432 4097 805307324
 0 0 0 0
-2 600000 600000
+2 100000 100000
 A
-40 1
+40 3
 A
-9 5
+9 10
 A
-26 4096
+17 -30
 L
-75
+66
 #10257
 life shard~
-Life Shard~
+the life shard~
 A shard from the legendary life crystal is here, impaled into the earth.
 ~
 ~
@@ -308,11 +310,11 @@ L
 75
 #10258
 death shard~
-Death Shard~
+the death Shard~
 The extraordinary death shard is here, waiting to be held.
 ~
 ~
-11 33554560 16385 805306368
+11 33554667 16385 805306368
 0 0 0 0
 15 130000 130000
 A
@@ -329,11 +331,13 @@ Pale Blue Stone~
 A small beautiful stone lies gathering moss.
 ~
 ~
-12 128 1048577 0
+11 35 1048577 0
 0 0 0 0
-3 0 0
+3 1000 1000
 A
 17 -30
+A
+29 65536
 L
 60
 #10260
@@ -342,18 +346,16 @@ Giant Hammer~
 A giant hammer looks way too big to wielded by anyone but a god.
 ~
 ~
-5 536870912 8193 8389355
+5 536870983 8193 8389355
 0 12 12 4
-41 0 0
+50 1500000 1500000
 A
-42 12
-A
-43 12
+40 12
 L
 65
 #10261
 shark tooth earring~
-the sharks tooth earring~
+the sharks tooth earring.~
 A sharks tooth lays here with a small hook in it.
 ~
 ~
@@ -373,12 +375,42 @@ use~
 18 0 1 0
 0 0 0 0
 1 10000 0
+#10263
+leggings saughin~
+a pair of shark skin greaves~
+A set of dark greaves lies here.
+~
+use~
+9 3 32 2415919979
+15 15 0 0
+10 75000 75000
+A
+17 -25
+A
+40 3
+L
+65
+#10264
+bracers saughin~
+some saughin bracers~
+A pair of saughin bracers lies gathering dust.
+~
+use~
+9 33554535 256 2415919723
+15 15 0 0
+7 85000 85000
+A
+17 -15
+A
+40 4
+L
+65
 #ROOMS
 #10250
 The Underwater Cliff~
   Beyond this point you can see a partially ruined castle.  There are
-sharks all around it, and a few things come out of the gate.  They
-appear to be sentries looking for their arch-nemesis, the sea elves.
+sharks all around it, and a few things come out of the gate.  They appear
+to be sentries looking for their arch-nemesis, the sea elves.
 ~
 0 65537 9 0 0
 D2
@@ -409,8 +441,8 @@ S
 #10252
 At the gate of the Saughin castle~
   The castle is made of crustacean, and skeletons.  Whoever made this
-castle must have a blood lust for anything.  The door to the castle is
-an orifice that opens when the guard uses an orb on it.
+castle must have a blood lust for anything.  The door to the castle is an
+orifice that has a small key hole right in the center of it.
 ~
 0 1 9 0 0
 D2
@@ -419,14 +451,14 @@ D2
 0 0 10251
 D0
 The door looks like a million insects swarm when it opens and closes.~
-Orifice~
+orifice~
 7 10262 10253
 S
 #10253
 Doom Hall~
-  This whole castle must be made of living, or semi living things.
-There are guards everywhere.  A calamity is being made just to the
-north of here.
+  This whole castle must be made of living, or semi living things. There
+are guards everywhere.  A calamity is being made just to the north of
+here.
 ~
 0 8 9 0 0
 D2
@@ -448,10 +480,9 @@ D3
 S
 #10254
 The War Room~
-  Oops, a few guards and elite guards are here preparing for the
-upcoming war with the sea elves.  You also notice that a drow is here
-talking with the Saughin.  Hopefully the guards don't notice your
-presence.
+  Oops, a few guards and elite guards are here preparing for the upcoming
+war with the sea elves.  You also notice that a drow is here talking with
+the Saughin.  Hopefully the guards don't notice your presence.
 ~
 0 8 9 0 0
 D2
@@ -463,9 +494,9 @@ S
 The Clear Tube~
   This hall looks like a hamster tube.  You can see the beauty of the
 ocean, and at the same time the evil of the Saughin.  This must be the
-path that they make their air-breathing allies use.  There seem to be
-a lot of sharks just outside the tube.  Could it be that the Saughin
-also use this for killing their ex-allies?
+path that they make their air-breathing allies use.  There seem to be a
+lot of sharks just outside the tube.  Could it be that the Saughin also
+use this for killing their ex-allies?
 ~
 0 265 0 0
 D3
@@ -614,10 +645,10 @@ D3
 S
 #10264
 T Crossing~
-  There is a T crossing here, to the south is a stairwell.  To the
-east there are more and more guards.  The hallway is barely lit
-through this whole castle.  The guards are looking bigger and bigger
-as you get deeper in the castle.
+  There is a T crossing here, to the south is a stairwell.  To the east
+there are more and more guards.  The hallway is barely lit through this
+whole castle.  The guards are looking bigger and bigger as you get deeper
+in the castle.
 ~
 0 9 9 0 0
 D2
@@ -792,10 +823,9 @@ D3
 S
 #10274
 Royal Guard Post~
-  This is where the the stronger guards get posted.  They are more
-alert, and await the commands from there leader.  These Saughin each
-have four arms, and look mean.  Maybe speed would be a good thing
-right now.
+  This is where the the stronger guards get posted.  They are more alert,
+and await the commands from their leader.  These Saughin each have four
+arms, and look mean.  Maybe speed would be a good thing right now.
 ~
 0 9 9 0 0
 D0
@@ -817,7 +847,8 @@ D3
 S
 #10275
 Guard Room~
-  There are a few Saughin here.  They look unconcerned with anything right now though.
+  There are a few Saughin here.  They look unconcerned with anything
+right now though.
 ~
 0 9 9 0 0
 D3
@@ -828,7 +859,7 @@ S
 #10276
 Guard Room~
   Just a normal guard post.  There are a few Saughin here with spears,
-though they seem to have other things on there mind than there job.
+though they seem to have other things on their mind than their job.
 ~
 0 9 9 0 0
 D1
@@ -837,11 +868,11 @@ D1
 0 0 10273
 S
 #10277
-Lords Guard Chamber~
-  This is where the lord's guards sit.  There are only two of them.
-This job is for the most powerful Saughin in the kingdom.  They are
-weeded out from the royal guards, and are more powerful than anything
-under the sea.  Their shark helpers are nothing to laugh at either.
+Lord's Guard Chamber~
+  This is where the lord's guards sit.  There are only two of them. This
+job is for the most powerful Saughin in the kingdom.  They are weeded out
+from the royal guards, and are more powerful than anything under the sea. 
+Their shark helpers are nothing to laugh at either.
 ~
 0 65545 9 0 0
 D2
@@ -856,7 +887,7 @@ S
 #10278
 Royal Guard Chamber~
   These are BIG guys.  They are much more attentive than the guards
-earlier.  Some sharks are here also acting as guard dogs with there
+earlier.  Some sharks are here also acting as guard dogs with their
 incredible smelling abilities.
 ~
 0 9 9 0 0
@@ -913,11 +944,55 @@ oh no, SHARK!!!!!~
 ~
 0 1 9 0 0
 S
+#10283
+unnamed~
+~
+0 0 0
+S
+#LAYOUT
+10250 1 1901 774 1951 824
+10251 1 1701 774 1751 824
+10252 1 1501 774 1551 824
+10253 1 1301 774 1351 824
+10254 1 1101 774 1151 824
+10255 1 1301 974 1351 1024
+10256 1 1301 574 1351 624
+10257 1 1301 374 1351 424
+10258 1 1301 174 1351 224
+10259 1 1101 174 1151 224
+10260 1 901 174 951 224
+10261 1 701 174 751 224
+10262 1 701 374 751 424
+10263 1 701 574 751 624
+10264 1 701 774 751 824
+10265 1 1101 974 1151 1024
+10266 1 1101 1174 1151 1224
+10267 1 901 1174 951 1224
+10268 1 701 1174 751 1224
+10269 1 701 974 751 1024
+10270 1 901 774 951 824
+10271 1 1101 774 1151 824
+10272 2 1001 874 1051 924
+10273 2 801 874 851 924
+10274 2 601 874 651 924
+10275 2 801 1074 851 1124
+10276 2 801 674 851 724
+10277 2 401 874 451 924
+10278 2 601 1074 651 1124
+10279 2 601 674 651 724
+10280 2 201 874 251 924
+10281 3 101 974 151 1024
+10282 1 100 174 2000 1274
+10283 1 634 100 684 150
+~
 #ZONE
 #10250
 Saughin Palace~
 10283 42 2
-M 0     10252     1     10254
+M 0     10252     3     10254
+E 1     10263     15     7
+E 2     10264     20     10
+E 3     10253     10     16
 M 0     10254     2     10254
 M 0     10257     2     10254
 M 0     10254     1     10255
@@ -946,8 +1021,6 @@ M 0     10254     2     10276
 M 0     10254     2     10276
 M 0     10252     1     10277
 E 1     10253     14     16
-M 0     10252     1     10277
-M 0     10256     1     10277
 M 0     10256     1     10277
 M 0     10253     1     10278
 E 1     10259     5     22
@@ -956,14 +1029,14 @@ M 0     10253     1     10279
 M 0     10253     1     10279
 M 0     10251     1     10280
 E 1     10255     6     16
-E 2     10256     16     14
-M 0     10250     1     10252
+E 2     10256     20     14
+M 0     10250     1     10281
 E 1     10254     12     16
 E 2     10252     12     22
-G 3     10262     1
-E 4     10258     1     17
-G 5     10257     3
+E 3     10258     1     17
+G 4     10257     3
 M 0     10259     1     10282
 E 1     10260     6     16
 E 2     10261     20     19
+O 0     10262     1     10252
 S

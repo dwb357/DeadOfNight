@@ -43,8 +43,6 @@ E
 kindred clan board~
 ~
 P
-board
-P
 board -guild=4 -remove=6 -read=1 -write=1
 #ROOMS
 #30600
