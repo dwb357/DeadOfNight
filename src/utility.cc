@@ -3,9 +3,9 @@
 *  Usage: Utility procedures                                              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 1996/05/23 20:26:09 $						  *
-*  $Revision: 1.62 $							  *
+*  $Author: egreen $							  *
+*  $Date: 1996/05/28 03:20:34 $						  *
+*  $Revision: 1.63 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2198,7 +2198,7 @@ int EXP_TO_LEVEL(struct char_data* ch, int level)
     static int*	cache = 0;
     static int	max_cache = 0;
     
-    if(level > max_cache)
+    if(level >= max_cache)
     {
 	int	max = level + 5;
 	
