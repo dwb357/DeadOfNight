@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:21:53 $
-*  $Revision: 1.47 $
+*  $Date: 1997/08/22 06:36:36 $
+*  $Revision: 1.48 $
  */
 
 #include "config.h"
@@ -1063,8 +1063,9 @@ void char_data::CopyFields(char_data* ch)
     
     god_cmds = ch->god_cmds;
     
-    affected_by = ch->affected_by;
-    
+    affected_by = ch->affected_by & ~AFF_CHARM;
+    master = 0;
+
     mob_act = ch->mob_act;
     flags = ch->flags;
 
