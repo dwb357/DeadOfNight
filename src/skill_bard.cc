@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/16 05:33:12 $
-*  $Revision: 1.25 $
+*  $Date: 1998/08/17 03:06:12 $
+*  $Revision: 1.26 $
 */
 #include "config.h"
 
@@ -328,6 +328,14 @@ void SongInfo::sing(char_data* ch, char* args)
     send_to_char("You sing a bardic tale.\n\r", ch);
     act("$n begins a bardic tale.", FALSE, ch, NULL, NULL, TO_ROOM);
 
+    // copy appropriate flags from song to our affects
+    if(IS_SET(flags, SONG_INTERRUPTIBLE))
+	SET_BIT(ch->mob_act, ACT_INTER);
+    if(IS_SET(flags, SONG_IMMOBILE))
+	SET_BIT(ch->mob_act, ACT_IMMOBILE);
+    if(IS_SET(flags, SONG_CONCENTRATE))
+	SET_BIT(ch->mob_act, ACT_CONCEN);
+
     // create the periodic event which will actually do the singing.
     // Note that unlike normal events, we fire songs off with a
     // process so that they immediately sing the first line
@@ -429,7 +437,7 @@ bardic_event_t::bardic_event_t(char_data* singer, SongInfo* song, int line)
     singer->timers[SING_TIMER] = this;	// only one song at a time!
  
     if(IS_SET(song->flags, SONG_INTERRUPTIBLE))
-	SET_BIT(singer->mob_act, ACT_INTERRUPTIBLE);
+	SET_BIT(singer->mob_act, ACT_INTER);
  
     if(IS_SET(song->flags, SONG_IMMOBILE))
 	SET_BIT(singer->mob_act, ACT_IMMOBILE);
@@ -445,7 +453,7 @@ bardic_event_t::~bardic_event_t(void)
     if(ch)
     {
 	REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
-	REMOVE_BIT(ch->mob_act, ACT_INTERRUPTIBLE);
+	REMOVE_BIT(ch->mob_act, ACT_INTER);
 	ch->timers[SING_TIMER] = 0;
     }
 }
@@ -1067,6 +1075,7 @@ class SPELL_CLASS(drink) : public SongInfo
 };
 REGISTER_SONG(drink, 29);
 
+
 class SPELL_CLASS(home) : public SongInfo
 {
     static byte levels[NCLASS];
@@ -1131,3 +1140,23 @@ class SPELL_CLASS(home) : public SongInfo
 };
 REGISTER_SONG(home, 40);
 
+
+class SPELL_CLASS(masquerade) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(masquerade)(void)
+	: SongInfo("masquerade",  SONG_MASQUERADE, 15, TAR_SELF_ONLY, levels) {
+    }
+
+    virtual void spell(byte level, char_data *ch,
+		       int type, char_data *victim,
+		       obj_data *tar_obj) {
+	if(IS_NEUTRAL(victim))
+	    add_song_affect(ch, victim, duration, skill,
+			    APPLY_NONE, 0, AFF_MASQUERADE,
+			    APPLY_LAST);
+    }
+};
+REGISTER_SONG(masquerade, 7);
