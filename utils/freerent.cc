@@ -3,6 +3,7 @@
  */
 #include <stdio.h>
 #include <unistd.h>
+#include <netinet/in.h>
 
 /* This is really gross and is likely to break for future versions of */
 /* the player file.  However, we need it right now, and I don't have */
@@ -46,16 +47,29 @@ void freerent(const char* file)
 	return;
     }
     
-    if((read(fd, &hdr, sizeof(hdr)) != sizeof(hdr)) ||
-	    (hdr.magic != PLAYER_MAGIC))
+    if(read(fd, &hdr, sizeof(hdr)) != sizeof(hdr))
     {
-	fprintf(stderr, "%s: not a player file\n", file);
+	fprintf(stderr, "%s: not a player file, too short", file);
+	return;
+    }
+    
+    if(hdr.magic == htonl(PLAYER_MAGIC))
+    {
+	hdr.magic = htonl(hdr.magic);
+	hdr.version = htonl(hdr.version);
+	hdr.p_offset = htonl(hdr.p_offset);
+    }
+    
+    if(hdr.magic != PLAYER_MAGIC)
+    {
+	fprintf(stderr, "%s: not a player file: %lx\n", file, hdr.magic);
     }
     else if(hdr.version > PLAYER_VERSION)
     {
-	fprintf(stderr, "%s: version number to high...\n", file);
+	fprintf(stderr, "%s: version number to high... %d\n", 
+		file, hdr.version);
     }
-    else if(offset = hdr.p_offset + (hdr.version >= 7 ? 4 : 3),
+    else if(offset = hdr.p_offset + 4,
 	    lseek(fd, offset, 0) != offset)
     {
 	fprintf(stderr, "%s: file too short?  can't seek\n", file);

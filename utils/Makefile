@@ -2,8 +2,8 @@
 # Copr 1994. David W. Berry, All Rights Reserved
 #
 SRCDIR = ../src
-CFLAGS = 
-CXXFLAGS = -I$(SRCDIR)
+CFLAGS = -g
+CXXFLAGS = -I$(SRCDIR) -g
 
 BINS =	list \
 	purge \
