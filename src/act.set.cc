@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/23 11:19:47 $
-*  $Revision: 1.58 $
+*  $Date: 2002/10/23 12:04:57 $
+*  $Revision: 1.59 $
 */
 
 #include "system.h"
@@ -648,7 +648,7 @@ static int var_name(char_data* ch,
     else if(GET_TRUST(ch) < TRUST_LORD)
     {
 	name += ' ';
-	name += real_character(ch)->name.capitalize();
+	name += real_character(vict)->name.capitalize();
     }
 
     vict->short_descr = name;
