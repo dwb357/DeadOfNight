@@ -521,12 +521,12 @@ completely around the Chain.
 S
 #3869
 !!!!!!!  UH O !!!!!!!!~
-  WOW!!!  Its dark.  You know the high level cleric guildmaster is
-around here somewhere, but where?  This room looks simple enough...
-WAIT... what was that...
+  WOW!!!  Its dark.  You know the high level cleric guildmaster is around
+here somewhere, but where?  This room looks simple enough... WAIT... what
+was that...
   ...  CLICK CLICK ...  WHOOSH!!! 
 ~
-48 589 0
+48 589 -1 6 3850 1 0
 D0
 ~
 ~
@@ -580,6 +580,31 @@ D5
 ~
 0 -1 3871
 S
+#LAYOUT
+3850 1 900 400 950 450
+3851 1 700 400 750 450
+3852 1 700 200 750 250
+3853 1 700 800 750 850
+3854 1 500 400 550 450
+3855 1 500 200 550 250
+3856 1 300 400 350 450
+3857 1 100 400 150 450
+3858 1 300 600 350 650
+3859 1 600 500 650 550
+3860 1 700 600 750 650
+3861 1 500 600 550 650
+3862 1 700 600 750 650
+3863 1 500 600 550 650
+3864 1 1200 100 1250 150
+3865 1 1100 200 1150 250
+3866 1 1000 300 1050 350
+3867 1 1100 200 1150 250
+3868 1 1000 300 1050 350
+3869 1 600 700 650 750
+3870 1 400 700 450 750
+3871 1 300 800 350 850
+3872 1 200 900 250 950
+~
 #ZONE
 #1400
 Redferne's Residence~
