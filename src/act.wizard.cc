@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/01 06:40:52 $
-*  $Revision: 1.102 $
+*  $Date: 1997/06/25 06:21:52 $
+*  $Revision: 1.104 $
 ************************************************************************* */
 
 #include "config.h"
@@ -831,6 +831,12 @@ void do_at(struct char_data *ch, char *argument, int cmd)
 	return;
     }
 
+    if(!real_roomp(location))
+    {
+	print_log("at %d: room doesn't exist\n", location);
+	return;
+    }
+
     /* a location has been found. */
     original_loc = ch->in_room;
     char_from_room(ch);
@@ -937,7 +943,7 @@ void do_goto(struct char_data *ch, char *argument, int cmd)
   
     if (!(rp = real_roomp(location)))
     {
-	log("Massive error in do_goto. Everyone Off NOW.");
+	print_log("goto %d: room doesn't exist\n", location);
 	return;
     }
   
