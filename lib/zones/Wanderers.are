@@ -1,0 +1,67 @@
+#ROOMS
+#30750
+Healing Room~
+This room was provided by the clan as a sanctuary for weary travelers.
+Feel free to use it, but please leave all minions outside.  Also, please
+dont drop anything in this room, we try to keep a clean house here.
+~
+0 32888 0
+D3
+~
+~
+0 0 31048
+S
+#30751
+Foyer~
+This is the foyer to the October guild clan house.  You look around you
+and notice this clan house is very simple.  Exits go in all cardinal
+directions, except east.
+~
+0 584 0
+D0
+~
+~
+0 0 30752
+D2
+~
+~
+0 0 30753
+D3
+~
+~
+3 0 30750
+S
+#30752
+Clan R and R Room~
+This room has a large sofa and recliners all around it.  In one corner
+you see a dart board, in another you see Playboy Pinball!!! There is a
+fountain in a 3rd corner of this room
+~
+0 584 0
+D2
+~
+~
+0 0 30751
+S
+#30753
+Nature Room~
+This room is for those nature lovers.  There are plants everywhere, and a
+small spring runs through here.  You see a small squirrel, and he runs in
+fear of you.
+~
+0 576 2
+D0
+~
+~
+0 0 30751
+S
+#MOBILES
+#OBJECTS
+#ZONE
+#1
+Wanderers~
+30774 10 2
+* wanderers
+D 0 30751 3 1		; close entrance inside
+* All Done, All Through
+S
