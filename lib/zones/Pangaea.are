@@ -3452,6 +3452,17 @@ use~
 18 4 16385 0
 0 0 0 0
 1 0 0
+#3731
+quest scroll blank~
+a blank scroll~
+a bound scroll is here, unfurled on the ground.
+~
+~
+16 65552 0 0
+0 0 0 0
+1 100 0
+L
+1
 #ZONE
 #3700
 Pangaea~
