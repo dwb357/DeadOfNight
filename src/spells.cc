@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/21 07:12:49 $
-*  $Revision: 1.26 $
+*  $Date: 1997/06/25 06:22:06 $
+*  $Revision: 1.29 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1226,6 +1226,7 @@ void cast_control_weather(byte level,struct char_data *ch, char *arg, int type,
         }
         if (!OUTSIDE(ch)) {
             send_to_char("You need to be outside.\n\r",ch);
+	    return;
         }
 
         if(!str_cmp("better",buffer)) {
