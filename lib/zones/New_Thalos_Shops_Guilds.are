@@ -592,7 +592,7 @@ D3
 D5
 ~
 black~
-11 0 7661
+11 0 30975
 S
 #1848
 The Filthy Unicorn~
@@ -4654,6 +4654,7 @@ G 9 1724 999 		; a leather cap
 G 10 1723 999 		; a pair of leather sleeves
 G 11 1722 999 		; a leather jacket
 G 12 1721 999 		; a buckler
+D 0 1847 5 1		; close door to Black Hand
 M 0 1740 1 1847   ; Patch the bartender
 G 1 1758 999 		; a shot of whisky
 G 2 1757 999 		; a barrel of beer
