@@ -2,9 +2,9 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *
-*  $Author: smith $
-*  $Date: 2003/02/01 07:30:56 $
-*  $Revision: 1.35 $
+*  $Author: sedmonds $
+*  $Date: 2003/04/05 16:47:55 $
+*  $Revision: 1.36 $
 ************************************************************************* */
 
 #include "system.h"
@@ -68,7 +68,7 @@ void craft_event::process(int now) {
             if(!stage->skill)	// done?
             {
                 complete(true);
-                if( FindChar(player()) )
+                if( FindChar(player()->Ident()) )
                   delete this;
                 return;
             }

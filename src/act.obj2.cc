@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:09 $
+*  $Revision: 1.85 $
 ************************************************************************* */
 
 #include "system.h"
@@ -802,7 +802,10 @@ void wear(char_data *ch, obj_data *obj_object, int keyword) {
                 (ch->equipment[WEAR_OFFHAND] != 0 ||
 		 ch->equipment[WEAR_ONHAND] != 0))
             send_to_char("You must have both hands free to use this.\n\r", ch);
-        else
+	else if( (tmp_obj=FindObject(ch->equipment[WEAR_OFFHAND])) ) {
+	    if( IS_SET(tmp_obj->extra_flags, ITEM_TWO_HANDED) )
+		send_to_char("You have no free hands to use this.\n\r", ch );
+        } else
             wear_object(ch, obj_object, keyword);
         break;
 
