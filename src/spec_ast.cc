@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:38 $
-*  $Revision: 1.21.2.1 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.22 $
 */
 #include "config.h"
 
@@ -366,7 +366,7 @@ int astral_ranger (char_data* targ, char_data *ch,
 "\n\rMy, that berry had an unusual taste!\n\r
 ...UHO..I dont feel so good.\n\r
 AARRRGGHHH!  You are torn out of reality as mortals know it.\n\r
-You dift aimlessly in nothingness, for what seems like days.\n\r
+You drift aimlessly in nothingness, for what seems like days.\n\r
 When reality comes into focus...you are elsewhere?!?\n\r"
 
 #define BERRY_ROOM \

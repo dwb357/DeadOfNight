@@ -1012,9 +1012,9 @@ use~
 0 0 0 0
 5 500 0
 #11804
-necronomocon scroll ~
-The Necronomocon~
-A copy of the dreaded Necronomocon is here.
+necronomicon scroll ~
+The Necronomicon~
+A copy of the dreaded Necronomicon is here.
 ~
 use~
 2 65552 1 0
@@ -1051,7 +1051,7 @@ L
 #11807
 cabinet dark~
 the dark cabinet~
-A cabined of dark wood is resting against the wall.
+A cabinet of dark wood is resting against the wall.
 ~
 use~
 15 16 0 0
@@ -3248,7 +3248,7 @@ S
 I'm sorry %s, I don't have that item in stock.~
 Better check again, you don't have that to sell.~
 We seem to have a problem here - I don't deal in that.~
-%s, you cant buy something you can't afford.~
+%s, you can't buy something you can't afford.~
 I'd love to buy it %s, but I'm afraid I don't have the funds.~
 There you go %s, I can sure use %d to help feed my family.~
 Thank you %s,  would you like to buy something now?~

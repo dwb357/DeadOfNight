@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:49:22 $
-*  $Revision: 1.58 $
+*  $Date: 2000/07/30 22:55:40 $
+*  $Revision: 1.59 $
  ************************************************************************* */
 
 #include "config.h"
@@ -1203,13 +1203,13 @@ void do_stand(COMMAND_ARGS)
     case POSITION_SITTING	: { 
 	unmeditate(ch);
 	act("You stand up.", FALSE, ch,0,0,TO_CHAR);
-	act("$n clambers on $s feet.",TRUE, ch, 0, 0, TO_ROOM);
+	act("$n clambers to $s feet.",TRUE, ch, 0, 0, TO_ROOM);
 	SET_POS(ch, POSITION_STANDING);
     } break;
     case POSITION_RESTING	: { 
 	unmeditate(ch);
 	act("You stand up.", FALSE, ch,0,0,TO_CHAR);
-	act("$n clambers on $s feet.", TRUE, ch, 0, 0, TO_ROOM);
+	act("$n clambers to $s feet.", TRUE, ch, 0, 0, TO_ROOM);
 	SET_POS(ch, POSITION_STANDING);
     } break;
     case POSITION_SLEEPING : { 

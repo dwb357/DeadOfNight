@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/02/29 00:53:31 $
-*  $Revision: 1.168 $
+*  $Date: 2000/07/30 22:55:40 $
+*  $Revision: 1.169 $
 ************************************************************************* */
 
 #include "config.h"
@@ -4239,7 +4239,7 @@ void do_bolt(COMMAND_ARGS)
     {
 	act("You strike $N down with a lightning bolt.",
 	    FALSE, ch, NULL, victim, TO_CHAR);
-	act("$n strikes $N with a lighning bolt.",
+	act("$n strikes $N with a lightning bolt.",
 	    FALSE, ch, NULL, victim, ACT_TO_ROOM | ACT_TO_WORLD | ACT_TO_ZONE);
 	act("$n strikes you down with a lighting bolt.",
 	    FALSE, ch, NULL, victim, TO_VICT);

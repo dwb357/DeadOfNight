@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/02/29 00:08:32 $
-*  $Revision: 1.217 $
+*  $Date: 2000/04/08 02:27:14 $
+*  $Revision: 1.218 $
 */
 
 #include "config.h"
@@ -1460,7 +1460,7 @@ void dam_message(int dam, char_data *ch, char_data *victim,
             0,
             "$n aims for $N but misses!",
             "You aim for $N but miss!",
-            "$n aims for you but misses!."   },
+            "$n aims for you but misses!"   },
 
         {
             0,

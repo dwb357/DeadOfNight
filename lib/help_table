@@ -780,8 +780,8 @@ attempt. This is highly useful when playing in groups.
 See Also: HRESCUE
 #
 "STEAL"
-Type:   thief
-Level:  2
+Type:   thief/bard
+Level:  2/11
 Move:   10
 Syntax: steal gold <victim>, steal <item> <victim>
 
@@ -3761,7 +3761,7 @@ Syntax: cas 'cure li' <target>
   This spell heals 3D4 hitpoints of damage from the target.
 
 See Also: CURE SERIOUS, CURE CRITIC, HEAL, EMPATHIC HEAL, LAY HANDS,
-                 HP, GROUP CURE LIGHT
+          HP, GROUP CURE LIGHT
 #
 "GROUP CURE LIGHT"
 Type:   cleric
@@ -3773,7 +3773,7 @@ Syntax: cas 'group cure li'
 affects everyone in the room who is grouped with the caster.
 
 See Also: CURE LIGHT, CURE SERIOUS, CURE CRITIC, HEAL, EMPATHIC HEAL,
-                 LAY HANDS, HP
+          LAY HANDS, HP
 #
 "CURSE"
 Type:     cleric
@@ -3880,9 +3880,7 @@ magnitude of this heal also has the bonus affects of removing poison
 and blindness from the target.
 
 See Also: CURE LIGHT, CURE SERIOUS, CURE CRITIC, EMPATHIC HEAL,
-                 GROUP CURE LIGHT, POISON, BLINDNESS
-          HP
-          LAY HANDS
+          GROUP CURE LIGHT, POISON, BLINDNESS, HP, LAY HANDS
 #
 "REGENERATE"
 Type:   cleric
@@ -3894,9 +3892,7 @@ Syntax: cas 'regen' <target>
 allow the target to regenerate hitpoints at an astounding rate.
 
 See Also: CURE LIGHT, CURE SERIOUS, CURE CRITIC, EMPATHIC HEAL,
-                 GROUP CURE LIGHT
-          HP
-          LAY HANDS
+          GROUP CURE LIGHT, HP, LAY HANDS
 #
 "EMPATHIC HEAL"
 Type:   cleric
@@ -3913,9 +3909,7 @@ and blindness from the target.
        deal of physical healing was required.
 
 See Also: CURE LIGHT, CURE SERIOUS, CURE CRITIC, HEAL, 
-                 GROUP CURE LIGHT, POISON, BLINDNESS
-          HP
-          LAY HANDS
+          GROUP CURE LIGHT, POISON, BLINDNESS, HP, LAY HANDS
 #
 "INVISIBILITY"
 Type:     mage
@@ -4116,7 +4110,7 @@ Syntax: cas 'sense aura' <target>
 
   The affects of this spell allow the benefactor to sense the
 alignment of the creatures around them, as well as noticing magical
-properties of objects. Paladins of greater the level 20 are said to
+properties of objects.  Paladins of greater than level 20 are said to
 have this ability innately.
 
 See Also: ALIGNMENT
@@ -5722,7 +5716,7 @@ Cost:	per song
 syntax:	sing <song name>
 
   Beginning skill in singing.  Allows you to sing the songs for
-bard.  After 3 lines of singing you become visible as monsters and
+bard.  After 3 lines of singing you become visible to monsters and
 players can track you by the sound of your voice.
 
 See Also:  play
