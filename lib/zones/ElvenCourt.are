@@ -3391,7 +3391,9 @@ O 1     16629     0     16674    Moonblade in crypt - v rare
 X 0     16635     16688          remove previous Ghost chest
 O 0     16635     0     16688    Ghost chest
 P 1     16631     0     16635    Dark moonblade in the ghost chest
+X 0	16637	16678
 O 0     16637     20     16678    gold in crypt
+X 0	16647	16676
 O 0     16637     20     16676    gold in crypt
 X 0     16644     16715          remove old berry bush
 O 0     16644     0     16715    berry bush
