@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/29 16:22:53 $
-*  $Revision: 1.20.2.1 $
+*  $Date: 1997/09/30 01:34:02 $
+*  $Revision: 1.23 $
 */
 
 #include "config.h"
@@ -550,9 +550,10 @@ void game_loop(int s)
 	    }
 	}
 
-	ring_log(0, "event_pulse\n");
 	tr_start(busy_times + 3);
+	ring_log(0, "event_pulse\n");
 	event_t::process_all(pulse, TRUE);
+	ring_log(0, "event_real\n");
 	event_t::process_all(time(0), FALSE);
 	tr_end(busy_times + 3);
 	
