@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:36 $
-*  $Revision: 1.68 $
+*  $Date: 2002/11/10 09:59:28 $
+*  $Revision: 1.69 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -248,6 +248,17 @@ public:
     virtual ~RoomIterator(void) {}
 
     virtual bool	operator()(room_data* rp) = 0;
+
+    virtual bool	iterate();
+};
+
+class PlayerIterator
+{
+public:
+    PlayerIterator(void) {}
+    virtual ~PlayerIterator(void) {}
+
+    virtual bool	operator()(char_data* rp) = 0;
 
     virtual bool	iterate();
 };

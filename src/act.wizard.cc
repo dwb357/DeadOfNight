@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/12/09 16:59:28 $
-*  $Revision: 1.237 $
+*  $Date: 2002/12/09 17:14:25 $
+*  $Revision: 1.238 $
 ************************************************************************* */
 
 #include "system.h"
@@ -869,11 +869,109 @@ void do_trans(COMMAND_ARGS) {
 }
 
 
+bool at_internals(char_data* ch, int location, const char* command) {
+    int original_loc;
+    
+    // make sure destination room exists
+    if(!real_roomp(location)) {
+        print_log("at %d: room doesn't exist", location);
+        return true;
+    }
 
+    /* check for peeking */
+    if (IS_SET(real_roomp(location)->room_flags, GOD_RM) &&
+            (GET_TRUST(ch) < TRUST_LORD)) {
+        send_to_char(
+            "If they wanted you nosing around it wouldn't be GOD_ROOM, now would it?\n\r",
+            ch);
+        return true;
+    }
+
+    /* a location has been found. */
+    original_loc = ch->in_room;
+    char_from_room(ch);
+    char_to_room(ch, location);
+
+    command_interpreter(ch, command, 0);
+
+    /* check if the guy's still there */
+    CHAR_IN_GDLIST(target_mob2, real_roomp(location)->people) {
+        if (ch == target_mob2) {
+            char_from_room(ch);
+            char_to_room(ch, original_loc);
+            return true;
+        }
+    } END;
+    return false;
+}
+
+// seems as good a place as any for the moment.
+bool PlayerIterator::iterate(void) {
+    descriptor_data *i;
+    EACH_DESCRIPTOR(i) {
+        char_data* tmp_char = FindChar(i->character);
+        if (tmp_char)
+            if(operator()(tmp_char))
+                return true;
+    } END;
+    return false;
+}
+
+class AtIterator : public PlayerIterator {
+public:
+    AtIterator(char_data* ch, const char* targ, const char* comm) {
+        at_user=ch;
+        world=false;
+        zone=false;
+        room=false;
+        if (!str_cmp(targ, "world"))
+            world=true;
+        if (!str_cmp(targ, "zone"))
+            zone=true;
+        if (!str_cmp(targ, "room"))
+            room=true;
+        if (comm!=NULL)
+            command=comm;
+    }
+    
+    ~AtIterator() {}
+    
+    bool operator()(char_data* ch) {
+        if ((room && (at_user->in_room==ch->in_room)) ||
+                (zone && same_zone(at_user, ch)) ||
+                (world))
+            return !at_internals(at_user, ch->in_room, special(ch));
+        return false;
+    }
+private:
+    sstring_t special(char_data* ch) {
+        sstring_t temp=command;
+        sstring_t::size_type pos=0;
+        while ((pos=temp.find("~n",pos))!=sstring_t::npos) {
+            temp.replace(pos,2,GET_REAL_NAME(ch));
+        }
+        pos=0;
+        while ((pos=temp.find("~N",pos))!=sstring_t::npos) {
+            temp.replace(pos,2,GET_NAME(ch));
+        }
+        pos=0;
+        while ((pos=temp.find("~t",pos))!=sstring_t::npos) {
+            temp.replace(pos,2,"~");
+            pos++;
+        }
+        return temp;
+    }
+// store base commands and what counts for valid targets.
+    sstring_t command;
+    bool room;
+    bool world;
+    bool zone;
+    char_data* at_user;
+};
 
 void do_at(COMMAND_ARGS) {
     char command[MAX_INPUT_LENGTH], loc_str[MAX_INPUT_LENGTH];
-    int loc_nr, location, original_loc;
+    int loc_nr, location;
     char_data *target_mob;
     obj_data *target_obj;
 
@@ -893,6 +991,11 @@ void do_at(COMMAND_ARGS) {
             return;
         }
         location = loc_nr;
+// TRUST_GOD is arbitary - but probably not wise to expose this to all immediately
+    } else if ((GET_TRUST(ch)>TRUST_GOD) && (!str_cmp(loc_str,"room") || !str_cmp(loc_str,"zone") || !str_cmp(loc_str, "world"))) {
+        AtIterator atprocess(ch, loc_str, command);
+        atprocess.iterate();
+        return;
     } else if ((target_mob = get_char_vis(ch, loc_str)) != 0) {
         if (IS_NPC(target_mob))
             location = target_mob->in_room;
@@ -912,37 +1015,9 @@ void do_at(COMMAND_ARGS) {
         send_to_char("No such creature or object around.\n\r", ch);
         return;
     }
+    
+    at_internals(ch, location, command);
 
-    // make sure destination room exists
-    if(!real_roomp(location)) {
-        print_log("at %d: room doesn't exist", location);
-        return;
-    }
-
-    /* check for peeking */
-    if (IS_SET(real_roomp(location)->room_flags, GOD_RM) &&
-            (GET_TRUST(ch) < TRUST_LORD)) {
-        send_to_char(
-            "If they wanted you nosing around it wouldn't be GOD_ROOM, now would it?\n\r",
-            ch);
-        return;
-    }
-
-    /* a location has been found. */
-    original_loc = ch->in_room;
-    char_from_room(ch);
-    char_to_room(ch, location);
-
-    command_interpreter(ch, command, 0);
-
-    /* check if the guy's still there */
-    CHAR_IN_GDLIST(target_mob2, real_roomp(location)->people) {
-        if (ch == target_mob2) {
-            char_from_room(ch);
-            char_to_room(ch, original_loc);
-            break;
-        }
-    } END;
 }
 
 
