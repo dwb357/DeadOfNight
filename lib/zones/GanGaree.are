@@ -46,7 +46,7 @@ potion bubbly waterbreath~
 a bubbly potion~
 A potion lies on the ground fizzing softly.
 ~
-use~
+~
 10 65554 16385 0
 20 68 0 0
 1 9000 1000
@@ -57,7 +57,7 @@ potion crystal clear fly~
 a crystal clear potion~
 A potion lies here and you can see right through it.
 ~
-use~
+~
 10 80 16385 0
 20 69 0 0
 1 6000 1000
@@ -68,16 +68,18 @@ scroll recall~
 a scroll of recall~
 Someone has left a scroll here.
 ~
-use~
+~
 2 16 16385 0
 20 42 0 0
 1 5000 1000
+L
+1
 #15603
 fountain~
 the fountain~
 A pretty tiled fountain trickles here.
 ~
-use~
+~
 17 27 0 0
 24 24 0 2
 20000 1 0
