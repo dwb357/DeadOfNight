@@ -55,7 +55,7 @@ end
 create CGuild
 	number	13
 	name	"Black Hand"
-	master	"Thief"
+	master	"Shadowsyl"
 	max	7
 	entry	20
 end
