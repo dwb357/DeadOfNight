@@ -19,11 +19,11 @@ extern "C"
 
 typedef struct 
 {
-    long magic;
-    long version;
-    long p_offset;
-    long o_offset;
-    long a_offset;
+    unsigned long magic;
+    unsigned long version;
+    unsigned long p_offset;
+    unsigned long o_offset;
+    unsigned long a_offset;
 } player_header;
 
 void freerent(const char* file);
