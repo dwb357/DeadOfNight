@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.53 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:52 $
+*  $Revision: 1.54 $
 */
 
 #include "structs.h"
@@ -69,7 +69,7 @@ void do_area_spell(int level, char_data* ch,
                                 obj_data* obj), int type);
 int NoSummon(char_data* ch);
 void RestoreChar(char_data* ch);
-int HasObject(char_data* ch, int ob_num);
+obj_data* HasObject(char_data* ch, int ob_num);
 void CallForGuard(char_data* ch, char_data* vict,
                   int lev, int area);
 int StandUp(char_data* ch);
