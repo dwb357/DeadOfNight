@@ -9,8 +9,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/08/18 22:43:54 $
-*  $Revision: 1.54.2.1 $
+*  $Date: 2002/08/23 05:00:19 $
+*  $Revision: 1.54.2.2 $
 */
 
 #ifdef LATTIMORE
@@ -298,7 +298,8 @@ protected:
         opt_str,
         opt_sstr
     };
-    struct option_list {
+    class option_list {
+    public:
         char*		mOption;
         option_type	mType;
         union
