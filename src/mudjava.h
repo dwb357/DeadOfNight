@@ -4,9 +4,9 @@
 /*
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
- *  $Author$
- *  $Date$
- *  $Revision$
+ *  $Author: dwb $
+ *  $Date: 2001/12/03 20:42:58 $
+ *  $Revision: 1.8 $
  */
 
 #include "jni.h"
@@ -35,28 +35,28 @@ room_data*	FindRoom(JNIEnv* jni, jobject room);
 extern JNIEnv* gJNI;
 
 // table of native methods for Mobile's and it's size
-extern JNINativeMethod gMobileNatives[]; 
+extern JNINativeMethod gMobileNatives[];
 extern int gMobileNativeCount;
 extern jclass gMobileClass;
 
 // table of native methods for Thing's and it's size
-extern JNINativeMethod gThingNatives[]; 
+extern JNINativeMethod gThingNatives[];
 extern int gThingNativeCount;
 extern jclass gThingClass;
 
 // table of native methods for Room's and it's size
-extern JNINativeMethod gRoomNatives[]; 
+extern JNINativeMethod gRoomNatives[];
 extern int gRoomNativeCount;
 extern jclass gRoomClass;
 
 // table of native methods for Specials's and it's size
-extern JNINativeMethod gSpecialNatives[]; 
+extern JNINativeMethod gSpecialNatives[];
 extern int gSpecialNativeCount;
 extern jclass gSpecialClass;
 
 // interface for java special procs
 int java(game_data* targ, char_data *ch,
-	 OccurType type, int cmd, const void *arg, 
-	 SpecialProc *sp);
+         OccurType type, int cmd, const void *arg,
+         SpecialProc *sp);
 
 #endif

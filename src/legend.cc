@@ -1,8 +1,8 @@
 /*
 *  Legend.cc - based off hero.cc - Gareth Pearce
-*  $Author: dwb $
-*  $Date: 2001/10/22 17:08:41 $
-*  $Revision: 1.3 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.4 $
 */
 #include "config.h"
 
@@ -31,13 +31,12 @@
 #include "act.h"
 
 bool is_legend( char_data *ch) {
-    
+
     char_data* rch;
 
-    if(!ch || !(rch = real_character(ch)))
-    {
-	log("is_legend:  illegal character");
-	return false;
+    if(!ch || !(rch = real_character(ch))) {
+        log("is_legend:  illegal character");
+        return false;
     }
     return IS_SET(rch->flags,PLR_LEGEND);
 }
@@ -45,31 +44,31 @@ bool is_legend( char_data *ch) {
 struct legend_info {
 public:
     legend_info(char_data* ch) {
-	char buf[MAX_STRING_LENGTH];
+        char buf[MAX_STRING_LENGTH];
 
-	name = ch->name;
-	clss = GET_CLASS(ch);
-	race = race_info[ch->race].name;
-	titles = ClassNames(ch, buf);
-	logon = ch->logon;
+        name = ch->name;
+        clss = GET_CLASS(ch);
+        race = race_info[ch->race].name;
+        titles = ClassNames(ch, buf);
+        logon = ch->logon;
     }
 
     legend_info(const legend_info& src) {
-	name = src.name;
-	clss = src.clss;
-	race = src.race;
-	titles = src.titles;
-	logon = src.logon;
+        name = src.name;
+        clss = src.clss;
+        race = src.race;
+        titles = src.titles;
+        logon = src.logon;
     }
 
     legend_info& operator=(const legend_info& src) {
-	name = src.name;
-	clss = src.clss;
-	race = src.race;
-	titles = src.titles;
-	logon = src.logon;
+        name = src.name;
+        clss = src.clss;
+        race = src.race;
+        titles = src.titles;
+        logon = src.logon;
 
-	return *this;
+        return *this;
     }
 
     sstring_t name;
@@ -82,57 +81,50 @@ public:
 static list<legend_info> legends;
 static int legends_changed;
 
-bool operator!=(legend_info& info, char_data* ch)
-{
+bool operator!=(legend_info& info, char_data* ch) {
     return info.name != ch->name;
 }
 
 /* g++ 3 uses == for find instead of != */
-bool operator==(legend_info& info, char_data* ch)
-{
+bool operator==(legend_info& info, char_data* ch) {
     return info.name == ch->name;
 }
 
-void remove_char_from_legend_list(char_data* ch)
-{
+void remove_char_from_legend_list(char_data* ch) {
     char_data* rch;
-    
-    if(!ch || !(rch = real_character(ch)))
-    {
-	log("remove_char_from_legend:  illegal character");
-	return;
+
+    if(!ch || !(rch = real_character(ch))) {
+        log("remove_char_from_legend:  illegal character");
+        return;
     }
 
     list<legend_info>::iterator it = find(legends.begin(), legends.end(), rch);
     if(it == legends.end())
-	return;
+        return;
 
     legends.erase(it);
     legends_changed = 1;
 }
 
-void add_char_to_legend_list(char_data *ch)
-{
+void add_char_to_legend_list(char_data *ch) {
     char_data* rch = 0;
-    
-    if(!ch || !(rch = real_character(ch)) || !rch->name)
-    {
-	log("add_char_to_legend:  illegal character");
-	return;
+
+    if(!ch || !(rch = real_character(ch)) || !rch->name) {
+        log("add_char_to_legend:  illegal character");
+        return;
     }
 
     if(IS_GOD(rch))
-	return;
+        return;
 
     if(!is_legend(rch))
         return;
-    
+
     list<legend_info>::iterator	current = find(legends.begin(),
-					       legends.end(),
-					       rch);
-    
-    if(current == legends.end())
-    {
+                                          legends.end(),
+                                          rch);
+
+    if(current == legends.end()) {
         legends.push_back(legend_info(rch));
         // flag the list as changed
         legends_changed = 1;
@@ -142,53 +134,49 @@ void add_char_to_legend_list(char_data *ch)
 
 }
 
-void kill_legend_list(void)
-{
+void kill_legend_list(void) {
     legends.erase(legends.begin(), legends.end());
 }
 
-void do_legendlist(COMMAND_ARGS)
-{
+void do_legendlist(COMMAND_ARGS) {
     int i;
     static string_block legendlist;
     static string_block immlegendlist;
     int days_off;
     list<legend_info>::iterator	it;
 
-    if(legends_changed)
-    {
-	legends_changed = 0;
+    if(legends_changed) {
+        legends_changed = 0;
 
-	legendlist.empty();
-	immlegendlist.empty();
+        legendlist.empty();
+        immlegendlist.empty();
 
-	immlegendlist.center("*** GREAT HEROES OF PANCEA ***\n\r", 41);
-	legendlist.center("*** GREAT HEROES OF PANCEA ***\n\r", 41);
-        
-	for(i = 1, it = legends.begin() ; it != legends.end() ; ++it, ++i)
-	{
-	    legend_info&	info = *it;
+        immlegendlist.center("*** GREAT HEROES OF PANCEA ***\n\r", 41);
+        legendlist.center("*** GREAT HEROES OF PANCEA ***\n\r", 41);
 
-	    days_off=(time(0) - info.logon) / (60*60*24);
+        for(i = 1, it = legends.begin() ; it != legends.end() ; ++it, ++i) {
+            legend_info&	info = *it;
 
-	    immlegendlist.printf("[%3i days]  %s the %s %s\n\r",
-			       days_off,
-			       info.name.data(),
-			       info.race.data(),
-			       info.titles.data());
+            days_off=(time(0) - info.logon) / (60*60*24);
 
-	    legendlist.printf("%s the %s %s\n\r",
-			    info.name.data(),
-			    info.race.data(),
-			    info.titles.data());
-	}
+            immlegendlist.printf("[%3i days]  %s the %s %s\n\r",
+                                 days_off,
+                                 info.name.data(),
+                                 info.race.data(),
+                                 info.titles.data());
 
-	immlegendlist.center("***** *****  ***** *****\n\r", 78);
-	legendlist.center("***** *****  ***** *****\n\r", 78);
+            legendlist.printf("%s the %s %s\n\r",
+                              info.name.data(),
+                              info.race.data(),
+                              info.titles.data());
+        }
+
+        immlegendlist.center("***** *****  ***** *****\n\r", 78);
+        legendlist.center("***** *****  ***** *****\n\r", 78);
     }
 
     if (IS_GOD(ch))
-	immlegendlist.page_string(ch);
+        immlegendlist.page_string(ch);
     else
-	legendlist.page_string(ch);
+        legendlist.page_string(ch);
 }

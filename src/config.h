@@ -4,9 +4,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.21 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:24 $
+*  $Revision: 1.22 $
  */
 
 #include "system.h"
@@ -63,13 +63,13 @@ extern int	NODUPLICATES;
 ##  Site locking stuff.. written by Scot Gardner
 */
 extern int	MAX_BAN_HOSTS;
- 
+
 /*
 **  Limited item Stuff
 */
 extern int	LONG_TERM_MULT;	// multiply normal rent by
-				// this to get long term rent
- 
+// this to get long term rent
+
 /*
 ##
 */

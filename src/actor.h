@@ -5,22 +5,21 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/11/25 07:06:22 $
-*  $Revision: 1.7 $
+*  $Date: 2001/12/09 14:23:24 $
+*  $Revision: 1.8 $
 */
 
 #include <csetjmp>
 #include "structs.h"
 
-struct Actor
-{
+struct Actor {
     Actor*		next;
     game_data*		data;
     jmp_buf		jb;
     char*		file;
     int			line;
 };
-    
+
 #define	BEGIN_ACTOR(__data)		\
 do {					\
     game_data*		failure;	\

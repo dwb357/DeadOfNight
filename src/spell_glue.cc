@@ -1,9 +1,9 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.4 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.5 $
  */
 
 #include "config.h"
@@ -23,52 +23,51 @@
 #include "multiclass.h"
 
 typedef  void (*spell_proc)(byte level, struct char_data *ch,
-			    int type, struct char_data *tar_ch,
-			    struct obj_data *tar_obj);
+                            int type, struct char_data *tar_ch,
+                            struct obj_data *tar_obj);
 typedef int  (*logic_proc)(struct char_data *ch, struct char_data *vict);
 typedef void (*pre_call_proc)(struct char_data *ch, struct char_data *vict);
 
-class GlueSpell_t : public spell_info
-{
+class GlueSpell_t : public spell_info {
 public:
     GlueSpell_t(const char* iName,
-		int iNumber,
-		int iBeats,
-		int iMana,
-		int iMinPos,
-		int iFlags,
-		spell_proc iSpell,
-		logic_proc iLogic,
-		pre_call_proc iPreCall,
-		byte* iLevels)
-	: spell_info(iName, iNumber, iBeats, iMana, iMinPos,
-		     iFlags, iLevels) {
-	mSpell = iSpell;
-	mLogic = iLogic;
-	mPreCall = iPreCall;
+                int iNumber,
+                int iBeats,
+                int iMana,
+                int iMinPos,
+                int iFlags,
+                spell_proc iSpell,
+                logic_proc iLogic,
+                pre_call_proc iPreCall,
+                byte* iLevels)
+            : spell_info(iName, iNumber, iBeats, iMana, iMinPos,
+                 iFlags, iLevels) {
+        mSpell = iSpell;
+        mLogic = iLogic;
+        mPreCall = iPreCall;
     }
 
     void spell(byte level, char_data *ch,
-	       int type, char_data *tar_ch,
-	       obj_data *tar_obj) {
-	if(mSpell)
-	    (*mSpell)(level, ch, type, tar_ch, tar_obj);
-	else
-	    spell_info::spell(level, ch, type, tar_ch, tar_obj);
+               int type, char_data *tar_ch,
+               obj_data *tar_obj) {
+        if(mSpell)
+            (*mSpell)(level, ch, type, tar_ch, tar_obj);
+        else
+            spell_info::spell(level, ch, type, tar_ch, tar_obj);
     }
 
     int logic(char_data *ch, char_data *vict) {
-	if(mLogic)
-	    return (*mLogic)(ch, vict);
-	else
-	    return spell_info::logic(ch, vict);
+        if(mLogic)
+            return (*mLogic)(ch, vict);
+        else
+            return spell_info::logic(ch, vict);
     }
 
     void pre_call(char_data *ch, char_data *vict) {
-	if(mPreCall)
-	    (*mPreCall)(ch, vict);
-	else
-	    spell_info::pre_call(ch, vict);
+        if(mPreCall)
+            (*mPreCall)(ch, vict);
+        else
+            spell_info::pre_call(ch, vict);
     }
 
 private:
@@ -76,5 +75,5 @@ private:
     logic_proc mLogic;
     pre_call_proc mPreCall;
 };
-    
+
 #include "spell_glue.inc"

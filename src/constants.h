@@ -4,31 +4,28 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:57 $
+*  $Revision: 1.24 $
 */
 
 #include "structs.h"
 #include "race.h"
 
-struct title_type
-{
+struct title_type {
     char*			title_m;
     char*			title_f;
     int				exp;
 };
 
-struct size_info
-{
+struct size_info {
     uword			min_ht;
     uword			max_ht;
     uword			min_wt;
     uword			max_wt;
 };
 
-struct race_info
-{
+struct race_info {
     char*			name;
     struct char_ability_data	stat_max;
     struct char_ability_data	stat_min;
@@ -36,12 +33,12 @@ struct race_info
     struct size_info		size_info[3];
     char			class_mod[NCLASS];
     bool			pc;		// a pc can have this race
-};
+}
+;
 
 /* Attacktypes with grammar */
 
-struct attack_hit_type 
-{
+struct attack_hit_type {
     char *singular;
     char *plural;
 };

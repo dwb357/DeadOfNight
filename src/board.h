@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:57 $
+*  $Revision: 1.12 $
 */
 
 #ifndef OCCUR_H
@@ -16,8 +16,7 @@
 #include "spec.h"
 #endif
 
-class Board : public special_procedure<obj_data>
-{
+class Board : public special_procedure<obj_data> {
 private:
     char **mMsgs;		// array of actual messages
     char **mHead;		// array of message headers
@@ -27,12 +26,12 @@ private:
 
     int mFlags;
     enum {			// bits of mFlags
-	loaded = 1,		// board has been read or init'ed
+        loaded = 1,		// board has been read or init'ed
     };
 
     int mGuild;			// guild this board belongs to, if non-zero
-				// permission levels are based on clan
-				// level instead of trust level
+    // permission levels are based on clan
+    // level instead of trust level
     char *mGuildName;		// guild name
     bool mBuilder;		// board can be read with PLR_BUILDER
 
@@ -49,8 +48,8 @@ public:
 
     // command interpretation
     bool Command(obj_data* obj, char_data* ch,
-		 int cmd, const void* arg,
-		 SpecialProc* sp);
+                 int cmd, const void* arg,
+                 SpecialProc* sp);
     void usage(obj_data* obj);
 
     // the 3 commands we actually implement
@@ -81,6 +80,6 @@ void InitBoards(void);
 void kill_boards(void);
 
 int board(obj_data* targ, char_data* ch,
-	  OccurType type, int cmd, const void *arg, SpecialProc *sp);
+          OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 #endif

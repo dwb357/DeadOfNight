@@ -4,9 +4,9 @@
 /*
  * Copr 1994-5 David W. Berry, All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.7 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.8 $
  */
 
 #include "config.h"
@@ -14,12 +14,12 @@
 #include <cstdlib>
 #endif
 
-typedef struct 
-{
-  size_t        size;
-  int		next;
-  char*		lines;
-} ring_log_t;
+typedef struct {
+    size_t        size;
+    int		next;
+    char*		lines;
+}
+ring_log_t;
 
 void		ring_init(void);
 ring_log_t*	ring_create(size_t size);

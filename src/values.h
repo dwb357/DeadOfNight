@@ -5,8 +5,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2001/12/20 22:29:02 $
-*  $Revision: 1.52 $
+*  $Date: 2001/12/21 18:34:13 $
+*  $Revision: 1.53 $
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -153,16 +153,16 @@
 
 /* Bitvector For 'wear_flags' */
 
-#define ITEM_TAKE              1 
+#define ITEM_TAKE              1
 #define ITEM_WEAR_FINGER       2
 #define ITEM_WEAR_NECK         4
 #define ITEM_WEAR_BODY         8
 #define ITEM_WEAR_HEAD        16
 #define ITEM_WEAR_LEGS        32
 #define ITEM_WEAR_FEET        64
-#define ITEM_WEAR_HANDS      128 
+#define ITEM_WEAR_HANDS      128
 #define ITEM_WEAR_ARMS       256
-#define ITEM_WEAR_ABOUT     1024 
+#define ITEM_WEAR_ABOUT     1024
 #define ITEM_WEAR_WAISTE    2048
 #define ITEM_WEAR_WRIST     4096
 #define ITEM_WEAR_ONHAND    8192
@@ -186,14 +186,14 @@
 #define ITEM_BLESS         (1<<8)
 #define ITEM_NOPURGE	   (1<<9)
 #define ITEM_BRITTLE       (1<<16) /* weapons that break after 1 hit */
-				   /* armor that breaks when hit?    */
+/* armor that breaks when hit?    */
 #define ITEM_RARE	   (1<<25)
 #define ITEM_RESISTANT	   (1<<26)
 #define ITEM_IMMUNE	   (1<<27)
 #define ITEM_NO_LOCATE	   (1<<28)
 #define ITEM_TWO_HANDED	   (1<<29)
-#define ITEM_PLAYER_MADE   (1<<30) // don't update stats, they were 
-				// level based
+#define ITEM_PLAYER_MADE   (1<<30) // don't update stats, they were
+// level based
 
 // restrictions
 #define REST_ANTI_MAGE	   (1 << MAGE_LEVEL_IND)
@@ -472,7 +472,7 @@
 #define POSITION_SITTING	6
 #define POSITION_STANDING	7
 
- // only used for command bit masks
+// only used for command bit masks
 #define PS_POSITION_BUSY       27
 #define PS_POSITION_DANCING    28
 #define	PS_POSITION_ACTING     29
@@ -489,13 +489,13 @@
 #define ACT_AGGRESSIVE (1<<5)  /* Set if automatic attack on NPC's        */
 #define ACT_STAY_ZONE  (1<<6)  /* MOB Must stay inside its own zone       */
 #define ACT_WIMPY      (1<<7)  /* MOB Will flee when injured, and if      */
-			       /* aggressive only attack sleeping players */
+/* aggressive only attack sleeping players */
 #define ACT_ANNOYING   (1<<8)  /* MOB is so utterly irritating that other */
-			       /* monsters will attack it...              */
+/* monsters will attack it...              */
 #define ACT_HATEFUL    (1<<9)  /* MOB will attack a PC or NPC matching a  */
-			       /* specified name                          */
+/* specified name                          */
 #define ACT_AFRAID    (1<<10)  /* MOB is afraid of a certain PC or NPC,   */
-			       /* and will always run away ....           */
+/* and will always run away ....           */
 #define ACT_IMMORTAL  (1<<11)  /* MOB is a natural event, can't be kiled  */
 #define ACT_ILLUSION  (1<<12)  /* used to be ACT_HUNTING */
 #define ACT_DEADLY    (1<<13)  /* MOB has deadly poison                   */
@@ -574,7 +574,7 @@
 #define CON_RECONNECT	8	// really this one's fake...
 #define CON_GREETING	9
 
-/* god commands */  
+/* god commands */
 #define GCMD_CMDSET 	((uqword) 1 << 1)
 #define GCMD_BASIC 	((uqword) 1 << 2)
 #define GCMD_BASIC2	((uqword) 1 << 3)

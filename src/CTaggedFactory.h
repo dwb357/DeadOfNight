@@ -4,9 +4,9 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.8 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:23 $
+*  $Revision: 1.9 $
  */
 
 using namespace std;
@@ -20,9 +20,8 @@ class MTaggedObject;
 
 typedef MTaggedObject*	(*TTaggedCreator)(void);
 
-class CTaggedFactory
-{
-friend class CTaggedAssociation;
+class CTaggedFactory {
+    friend class CTaggedAssociation;
 
 private:
     CTaggedAssociation*		assocList;
@@ -32,39 +31,34 @@ public:
     static CTaggedFactory*	gFactory;
 
     CTaggedFactory(void);
-    
+
     MTaggedObject*	CreateClass(const string& iName, CTaggedFile* iFile);
 };
 
 
 
-class CTaggedAssociation
-{
+class CTaggedAssociation {
 private:
     string			name;
     CTaggedAssociation*		next;
-    
+
 public:
     CTaggedAssociation(const string& iName);
     virtual ~CTaggedAssociation(void) {}
 
     virtual MTaggedObject*		Make(CTaggedFile* iFile) = 0;
 
-friend class CTaggedFactory;
+    friend class CTaggedFactory;
 };
 
 template <class T>
-class CTaggedRegistration : public CTaggedAssociation
-{
+class CTaggedRegistration : public CTaggedAssociation {
 public:
     CTaggedRegistration(const string& name) :
-    CTaggedAssociation(name)
-    {
-    }
-    
-    MTaggedObject*	Make(CTaggedFile* iFile)
-    {
-	return new T(iFile);
+    CTaggedAssociation(name) {}
+
+    MTaggedObject*	Make(CTaggedFile* iFile) {
+        return new T(iFile);
     }
 };
 

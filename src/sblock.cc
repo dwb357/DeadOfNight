@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.19 $
+*  $Date: 2002/01/18 15:21:29 $
+*  $Revision: 1.20 $
 */
 
 #include "config.h"
@@ -26,79 +26,70 @@
 #define SIZE_MASK	1023
 #define PRINTF_INCR	128
 
-string_block::string_block(void)
-{
+string_block::string_block(void) {
     data = 0;
     size = 0;
     cur = 0;
 }
 
-string_block::~string_block(void)
-{
+string_block::~string_block(void) {
     if(data)
-	FREE(data);
+        FREE(data);
 }
 
-void string_block::empty(void)
-{
+void string_block::empty(void) {
     if(data)
-	FREE(data);
+        FREE(data);
 
     size = 0;
     cur = 0;
 }
 
-void string_block::append(const char *str)
-{
+void string_block::append(const char *str) {
     int	slen;
 
     assert(str);
 
     slen = strlen(str);
-    
+
     require(cur + slen + 1);
 
     strncpy(data + cur, str, slen+1);
     cur += slen;
 }
 
-void string_block::center(const char* str, int width)
-{
+void string_block::center(const char* str, int width) {
     int len;
-    
+
     len = strlen(str);
     if((len = (width - len) / 2) < 0)
-	len = 0;
-    
+        len = 0;
+
     append(space(len));
     append(str);
 }
 
-void string_block::page_string(char_data *ch)
-{
+void string_block::page_string(char_data *ch) {
     if(data)
-	::page_string(ch->desc, data, 1);
+        ::page_string(ch->desc, data, 1);
 }
 
-void string_block::send(descriptor_data* d)
-{
+void string_block::send(descriptor_data* d) {
     if(data)
-	SEND_TO_Q(data, d);
+        SEND_TO_Q(data, d);
 }
 
-int string_block::printf(const char* fmt, ...)
-{
+int string_block::printf(const char* fmt, ...) {
     va_list	args;
     int		len;
     int		guess = PRINTF_INCR;
 
     va_start(args, fmt);
 
-    do
-    {
-	require(cur + guess);
-	len = vsnprintf(data + cur, available(), fmt, args);
-	guess += PRINTF_INCR;
+    do {
+        require(cur + guess);
+        len = vsnprintf(data + cur, available(), fmt, args);
+        guess += PRINTF_INCR;
     } while(len == -1);
 
     va_end(args);
@@ -108,58 +99,55 @@ int string_block::printf(const char* fmt, ...)
     return len;
 }
 
-int string_block::is_empty(void)
-{
+int string_block::is_empty(void) {
     return !cur;
 }
 
-void string_block::require(int need)
-{
-    if(!size)
-    {
-	size = (need + SIZE_MASK) & ~SIZE_MASK;
+void string_block::require(int need) {
+    if(!size) {
+        size = (need + SIZE_MASK) & ~SIZE_MASK;
 #ifdef USE_GC
-	data = (char*) GC_debug_malloc_atomic(size, __FILE__, __LINE__);
+
+        data = (char*) GC_debug_malloc_atomic(size, __FILE__, __LINE__);
 #else
-	CREATE(data, char, size);
+
+        CREATE(data, char, size);
 #endif
-    }
-    else if (need > size)
-    {
-	size = (need + SIZE_MASK) & ~SIZE_MASK;
+
+    } else if (need > size) {
+        size = (need + SIZE_MASK) & ~SIZE_MASK;
 #ifdef USE_GC
-	data = (char*) GC_debug_realloc(data, size, __FILE__, __LINE__);
+
+        data = (char*) GC_debug_realloc(data, size, __FILE__, __LINE__);
 #else
-	RECREATE(data, char, size);
+
+        RECREATE(data, char, size);
 #endif
+
     }
 }
 
-void string_block::truncate(const char* chars)
-{
+void string_block::truncate(const char* chars) {
     while(!is_empty() && strchr(chars, data[cur - 1]))
-	cur--;
+        cur--;
 
     data[cur] = 0;
 }
 
-sstring_t string_block::make_string(void)
-{
+sstring_t string_block::make_string(void) {
     return sstring_t(data);
 }
 
-void string_block::load(const char* filename)
-{
+void string_block::load(const char* filename) {
     int fd;
     int length;
 
     empty();
 
-    if((fd = open(filename, O_RDONLY)) < 0)
-    {
-	print_log("string_block: can't open %s", filename);
-	printf("couldn't open %s\n", filename);
-	return;
+    if((fd = open(filename, O_RDONLY)) < 0) {
+        print_log("string_block: can't open %s", filename);
+        printf("couldn't open %s\n", filename);
+        return;
     }
 
     length = lseek(fd, 0, SEEK_END);
@@ -168,13 +156,15 @@ void string_block::load(const char* filename)
 
     size = length;
 #ifdef USE_GC
+
     data = (char*) GC_debug_malloc_atomic(size + 1, __FILE__, __LINE__);
 #else
+
     CREATE(data, char, size + 1);
 #endif
 
     if((length = read(fd, data, size)) != size)
-	print_log("string_block: error reading %s", filename);
+        print_log("string_block: error reading %s", filename);
 
     cur = length < 0 ? 0 : length;
     data[cur] = 0;

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/12/20 21:07:25 $
-*  $Revision: 1.30 $
+*  $Author: smith $
+*  $Date: 2002/01/14 06:20:35 $
+*  $Revision: 1.31 $
 */
 #include "config.h"
 
@@ -39,13 +39,11 @@
 #include "channels.h"
 #include "util_num.h"
 
-void do_bleed(COMMAND_ARGS)
-{
+void do_bleed(COMMAND_ARGS) {
     // use the social if they don't have the skill
-    if(!ch->skills || ch->skills[SKILL_BLEED].learned == 0)
-    {
-	do_action(ch, argument, cmd);
-	return;
+    if(!ch->skills || ch->skills[SKILL_BLEED].learned == 0) {
+        do_action(ch, argument, cmd);
+        return;
     }
 
     // get victim's name
@@ -56,190 +54,170 @@ void do_bleed(COMMAND_ARGS)
     char_data*	vict = NULL;
     obj_data*	corpse = NULL;
 
-    if(generic_find(vict_name, 
-		    FIND_CHAR_ROOM | FIND_OBJ_INV |
-		    FIND_OBJ_ROOM | FIND_OBJ_EQUIP,
-		    ch, &vict, &corpse) == 0)
-    {
-	send_to_char("They don't seem to be around.\n\r", ch);
-	return;
+    if(generic_find(vict_name,
+                    FIND_CHAR_ROOM | FIND_OBJ_INV |
+                    FIND_OBJ_ROOM | FIND_OBJ_EQUIP,
+                    ch, &vict, &corpse) == 0) {
+        send_to_char("They don't seem to be around.\n\r", ch);
+        return;
     }
 
     // see if we can this here
     if(!can_do(ch, SKILL_BLEED, FALSE))
-	return;
+        return;
 
     // gotta be hungry and thirsty
-    if(GET_COND(ch, THIRST) > 23)
-    {
-	send_to_char("You are too full to bleed anybody.\n\r", ch);
-	return;
+    if(GET_COND(ch, THIRST) > 23) {
+        send_to_char("You are too full to bleed anybody.\n\r", ch);
+        return;
     }
 
     // check if we're bleeding a corpse
-    if(corpse)
-    {
-	if(GET_MAX_LEVEL(ch) > 10) 
-	{
-	    send_to_char("You're too proud to drink from something dead.\n\r",
-			 ch);
-	    return;
-	}
+    if(corpse) {
+        if(GET_MAX_LEVEL(ch) > 10) {
+            send_to_char("You're too proud to drink from something dead.\n\r",
+                         ch);
+            return;
+        }
 
-	if(!IsCorpse(corpse)) 
-	{
-	    send_to_char("You can only bleed corpses.\n\r", ch);
-	    return;
-	}
+        if(!IsCorpse(corpse)) {
+            send_to_char("You can only bleed corpses.\n\r", ch);
+            return;
+        }
 
-	if(corpse->value[3] > 1)
-	{
-	    send_to_char("That one's already been bled.\n\r", ch);
-	    return;
-	}
+        if(corpse->value[3] > 1) {
+            send_to_char("That one's already been bled.\n\r", ch);
+            return;
+        }
 
-	act("You drain the blood from $p.", TRUE, ch, corpse, NULL, TO_CHAR);
-	act("$n drains the blood from $p.", TRUE, ch, corpse, NULL, TO_ROOM);
+        act("You drain the blood from $p.", TRUE, ch, corpse, NULL, TO_CHAR);
+        act("$n drains the blood from $p.", TRUE, ch, corpse, NULL, TO_ROOM);
 
-	// flag the corpse drained
-	corpse->value[3]++;
+        // flag the corpse drained
+        corpse->value[3]++;
 
-	// feed us up some
-	gain_condition(ch, THIRST, 1);
-	gain_condition(ch, FULL, 1);
+        // feed us up some
+        gain_condition(ch, THIRST, 1);
+        gain_condition(ch, FULL, 1);
 
-	// give us a little bit of healing
-	int heal = dice(GET_MAX_LEVEL(ch), 2);
-	use_hp(ch, -heal);
-	use_move(ch, -heal);
+        // give us a little bit of healing
+        int heal = dice(GET_MAX_LEVEL(ch), 2);
+        use_hp(ch, -heal);
+        use_move(ch, -heal);
 
-	return;
+        return;
     }
 
-    if(vict == ch)
-    {
-	send_to_char("You can't reach your neck.\n\r", ch);
-	return;
+    if(vict == ch) {
+        send_to_char("You can't reach your neck.\n\r", ch);
+        return;
     }
 
     // can't bleed immortals...
-    if(!CanHurt(ch, vict))
-    {
-	send_to_char("Leave the gods alone.\n\r", ch);
-	return;
+    if(!CanHurt(ch, vict)) {
+        send_to_char("Leave the gods alone.\n\r", ch);
+        return;
     }
 
     // if victim ain't charmed this is an aggressive action
     bool aggr = !IS_AFFECTED(vict, AFF_CHARM) || (vict->master != ch->Ident());
 
     // check saving throw
-    if(NewSkillSave(ch, vict, SKILL_BLEED, aggr ? 0 : -4, 0))
-    {
-	act("You fail to bleed $M.", FALSE, ch, NULL, vict, TO_CHAR);
-	act("$n fails to bleed $N.", FALSE, ch, NULL, vict, TO_ROOM);
-	act("$n fails to bleed you.", FALSE, ch, NULL, vict, TO_VICT);
-	aggr = true;
+    if(NewSkillSave(ch, vict, SKILL_BLEED, aggr ? 0 : -4, 0)) {
+        act("You fail to bleed $M.", FALSE, ch, NULL, vict, TO_CHAR);
+        act("$n fails to bleed $N.", FALSE, ch, NULL, vict, TO_ROOM);
+        act("$n fails to bleed you.", FALSE, ch, NULL, vict, TO_VICT);
+        aggr = true;
 
-	// learn a little
-	LearnFromMistake(ch, SKILL_BLEED, FALSE);
-    }
-    else if(IsUndead(vict) && !IsVampire(vict))
-    {
-	act("You remember that undead have no blood.",
-	    FALSE, ch, NULL, NULL, TO_CHAR);
-	act("$n nibbles daintily on $N's neck.",
-	    FALSE, ch, NULL, vict, TO_ROOM);
-	act("$n nibbles daintily on your neck.",
-	    FALSE, ch, NULL, vict, TO_VICT);
+        // learn a little
+        LearnFromMistake(ch, SKILL_BLEED, FALSE);
+    } else if(IsUndead(vict) && !IsVampire(vict)) {
+        act("You remember that undead have no blood.",
+            FALSE, ch, NULL, NULL, TO_CHAR);
+        act("$n nibbles daintily on $N's neck.",
+            FALSE, ch, NULL, vict, TO_ROOM);
+        act("$n nibbles daintily on your neck.",
+            FALSE, ch, NULL, vict, TO_VICT);
 
-	aggr = TRUE;
-    }
-    else if(!parry_check(ch, vict, SKILL_BLEED))
-    {
-	int	bleed = dice(GET_MAX_LEVEL(ch), 6);
+        aggr = TRUE;
+    } else if(!parry_check(ch, vict, SKILL_BLEED)) {
+        int	bleed = dice(GET_MAX_LEVEL(ch), 6);
 
-	if(bleed > GET_HIT(vict))
-	    bleed = GET_HIT(vict) + 10;
+        if(bleed > GET_HIT(vict))
+            bleed = GET_HIT(vict) + 10;
 
-	act("You drain blood from $M.", FALSE, ch, NULL, vict, TO_CHAR);
-	act("$n drains blood from $N.", FALSE, ch, NULL, vict, TO_ROOM);
-	act("$n drains your blood.", FALSE, ch, NULL, vict, TO_VICT);
+        act("You drain blood from $M.", FALSE, ch, NULL, vict, TO_CHAR);
+        act("$n drains blood from $N.", FALSE, ch, NULL, vict, TO_ROOM);
+        act("$n drains your blood.", FALSE, ch, NULL, vict, TO_VICT);
 
-	use_hp(ch, -bleed / 2);	// heal us
-	use_move(ch, -bleed / 2);
+        use_hp(ch, -bleed / 2);	// heal us
+        use_move(ch, -bleed / 2);
 
-	use_hp(vict, bleed);	// drain them
-	update_pos(vict);
-	if(DamageEpilog(ch, vict, DEATH_NORMAL))
-	    vict = 0;
+        use_hp(vict, bleed);	// drain them
+        update_pos(vict);
+        if(DamageEpilog(ch, vict, DEATH_NORMAL))
+            vict = 0;
 
-	gain_condition(ch, THIRST, 1);
+        gain_condition(ch, THIRST, 1);
     }
 
     // if they're still here and it was an aggressive act start a fight
-    if(vict && aggr)
-    {
-	set_fighting(ch, vict);
-	StartFight(vict, ch, TRUE, FALSE);
+    if(vict && aggr) {
+        set_fighting(ch, vict);
+        StartFight(vict, ch, TRUE, FALSE);
     }
 
     ch->alignment -= 25;
     if(ch->alignment < -1000)
-	ch->alignment = -1000;
+        ch->alignment = -1000;
 
     WAIT_STATE(ch, PULSE_VIOLENCE / 2);
 }
 
-void do_shapeshift(COMMAND_ARGS)
-{
+void do_shapeshift(COMMAND_ARGS) {
     int vnum;
     bool dropped_stuff = FALSE;
 
     if(!can_do(ch, SKILL_SHAPESHIFT, FALSE))
-	return;
+        return;
 
-    if(GET_MANA(ch) < 30)
-    {
-	send_to_char("You don't have enough mana.\n\r", ch);
-	return;
+    if(GET_MANA(ch) < 30) {
+        send_to_char("You don't have enough mana.\n\r", ch);
+        return;
     }
 
-    if(ch->orig)
-    {
-	send_to_char("You must return before assuming another shape.\n\r", ch);
-	return;
+    if(ch->orig) {
+        send_to_char("You must return before assuming another shape.\n\r", ch);
+        return;
     }
 
     while(isspace(*argument))
-	argument++;
+        argument++;
 
     if(is_abbrev(argument, "wolf"))
-	vnum = VAMPIRE_WOLF;
+        vnum = VAMPIRE_WOLF;
     else if(is_abbrev(argument, "bat"))
-	vnum = VAMPIRE_BAT;
+        vnum = VAMPIRE_BAT;
     else if(is_abbrev(argument, "mist"))
-	vnum = VAMPIRE_MIST;
-    else
-    {
-	send_to_char("You must shift into a wolf, bat, or mist.\n\r", ch);
-	return;
+        vnum = VAMPIRE_MIST;
+    else {
+        send_to_char("You must shift into a wolf, bat, or mist.\n\r", ch);
+        return;
     }
 
-    if(FIGHTING(ch) && vnum != VAMPIRE_MIST)
-    {
-	send_to_char("During combat you can only shapeshift to mist.\n\r", ch);
-	return;
+    if(FIGHTING(ch) && vnum != VAMPIRE_MIST) {
+        send_to_char("During combat you can only shapeshift to mist.\n\r", ch);
+        return;
     }
 
-    if(number(1, 100) > ch->skills[SKILL_SHAPESHIFT].learned)
-    {
-	send_to_char("You fail to change your form.\n\r", ch);
-	LearnFromMistake(ch, SKILL_SHAPESHIFT, FALSE);
+    if(number(1, 100) > ch->skills[SKILL_SHAPESHIFT].learned) {
+        send_to_char("You fail to change your form.\n\r", ch);
+        LearnFromMistake(ch, SKILL_SHAPESHIFT, FALSE);
 
-	use_mana(ch, 15);
-	WAIT_STATE(ch, PULSE_VIOLENCE);
+        use_mana(ch, 15);
+        WAIT_STATE(ch, PULSE_VIOLENCE);
 
-	return;
+        return;
     }
 
     char_data*		mob = make_mobile(vnum, REAL);
@@ -250,9 +228,9 @@ void do_shapeshift(COMMAND_ARGS)
     start_eating(mob);
 
     {
-	char buf[256];
-	snprintf(buf, sizeof(buf),  "%s %s", GET_IDENT(mob), GET_IDENT(ch));
-	mob->name = buf;
+        char buf[256];
+        snprintf(buf, sizeof(buf),  "%s %s", GET_IDENT(mob), GET_IDENT(ch));
+        mob->name = buf;
     }
 
     SetAttributes(mob);
@@ -268,33 +246,29 @@ void do_shapeshift(COMMAND_ARGS)
 
     char_to_room(mob, room);
 
-    if(vnum == VAMPIRE_MIST)
-    {
-	while(!mob->carrying.empty())
-	{
-	    obj_data* obj = FindObject(mob->carrying.back());
-	    if (obj) {
-	        obj_from_char(obj);
-	        obj_to_room(obj, ch->in_room);
-	        dropped_stuff = TRUE;
-	    }
-	    else {
-	        print_log("Bad stuff happening in do_shapeshift with mob inventory");
-	        mob->carrying.pop_back();
-	    }
-	}
+    if(vnum == VAMPIRE_MIST) {
+        while(!mob->carrying.empty()) {
+            obj_data* obj = FindObject(mob->carrying.back());
+            if (obj) {
+                obj_from_char(obj);
+                obj_to_room(obj, ch->in_room);
+                dropped_stuff = TRUE;
+            } else {
+                print_log("Bad stuff happening in do_shapeshift with mob inventory");
+                mob->carrying.pop_back();
+            }
+        }
 
-	if (GET_GOLD(mob)>0) 
-	{
-	    obj_to_room(create_money(GET_GOLD(mob)), ch->in_room);
-	    GET_GOLD(mob)=0;
-	    dropped_stuff = TRUE;
-	}
+        if (GET_GOLD(mob)>0) {
+            obj_to_room(create_money(GET_GOLD(mob)), ch->in_room);
+            GET_GOLD(mob)=0;
+            dropped_stuff = TRUE;
+        }
     }
 
     act("Your form blurs into that of $N.", TRUE, ch, 0, mob, TO_CHAR);
     if( dropped_stuff)
-	send_to_char("You lose your grip on your belongings.\n\r",ch);
+        send_to_char("You lose your grip on your belongings.\n\r",ch);
     act("$n's form blurs into that of $N.", TRUE, ch, 0, mob, TO_ROOM);
 
     push_character(ch, mob);
@@ -307,160 +281,151 @@ void do_shapeshift(COMMAND_ARGS)
 }
 
 int vampire_mist(char_data* targ, char_data* ch,
-		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
-{
+                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int legal[]=
-    { 1, 2, 3, 4, 5, 6,		// movement
-      204,			/*return*/
-      16,			/*score*/
-      38,			/*help*/ 
-      39,			/*who*/ 
-      54,			/*news*/
-      69,			/*save*/
-      76,			/*time*/
-      168,			/*info*/
-      174,			/*levels*/
-      200,			/*wizlist*/
-      212,			/*credits*/
-      215,			/*deafen*/
-      236,			/*attribute*/
-      237,			/*world*/
-      238,			/*allspells*/
-      259,			/*spells*/
-      320,			/*commands*/
-      341,			/*color*/
-      347,			/*notell*/
-      348,			/*flags*/
-      351,			/*helptopics*/
-      400,			/*motd*/
-      404,			/*page*/
-      417,			/*channels*/
-      234,			/*whozone*/
-      41,			/*echo*/
-      15,			// look
-      42,			// stand
-      0};
+        { 1, 2, 3, 4, 5, 6,		// movement
+          204,			/*return*/
+          16,			/*score*/
+          38,			/*help*/
+          39,			/*who*/
+          54,			/*news*/
+          69,			/*save*/
+          76,			/*time*/
+          168,			/*info*/
+          174,			/*levels*/
+          200,			/*wizlist*/
+          212,			/*credits*/
+          215,			/*deafen*/
+          236,			/*attribute*/
+          237,			/*world*/
+          238,			/*allspells*/
+          259,			/*spells*/
+          320,			/*commands*/
+          341,			/*color*/
+          347,			/*notell*/
+          348,			/*flags*/
+          351,			/*helptopics*/
+          400,			/*motd*/
+          404,			/*page*/
+          417,			/*channels*/
+          234,			/*whozone*/
+          41,			/*echo*/
+          15,			// look
+          42,			// stand
+          0};
     int *x;
 
     if(targ != ch)
-	return FALSE;
-	
+        return FALSE;
+
     for(x = legal ; *x ; ++x)
-	if(*x == cmd)
-	    return FALSE;
+        if(*x == cmd)
+            return FALSE;
 
     send_to_char("You can't do much in this form.\n\r", targ);
 
     return (TRUE);
 }
 
-class vampire_timer : public event_t
-{
+class vampire_timer : public event_t {
 public:
     vampire_timer(char_data* player)
-	: event_t("vampire: %s", GET_REAL_NAME(player))	{
-	m_player = player->Ident();
-	player->timers[VAMPIRE_TIMER] = this;
-	requeue();
+            : event_t("vampire: %s", GET_REAL_NAME(player))	{
+        m_player = player->Ident();
+        player->timers[VAMPIRE_TIMER] = this;
+        requeue();
     }
 
     ~vampire_timer(void) {
-	char_data*	player = FindChar(m_player);
+        char_data*	player = FindChar(m_player);
 
-	if(player)
-	    player->timers[VAMPIRE_TIMER] = NULL;
+        if(player)
+            player->timers[VAMPIRE_TIMER] = NULL;
     }
 
     void process(int now) {
-	char_data*	ch;
-	room_data*	rp;
-	const char*	what = NULL;
-	char		buf[MAX_STRING_LENGTH];
-	bool		redo = false;
-	int		death_type = 0;
+        char_data*	ch;
+        room_data*	rp;
+        const char*	what = NULL;
+        char		buf[MAX_STRING_LENGTH];
+        bool		redo = false;
+        int		death_type = 0;
 
-	if((ch = FindChar(m_player)) == NULL)
-	{
-	    delete this;
-	    return;
-	}
+        if((ch = FindChar(m_player)) == NULL) {
+            delete this;
+            return;
+        }
 
-	if((rp = real_roomp(ch->in_room)) == NULL)
-	{
-	    delete this;
-	    return;
-	}
+        if((rp = real_roomp(ch->in_room)) == NULL) {
+            delete this;
+            return;
+        }
 
-	if(IS_SET(rp->room_flags, SACRED))
-	{
-	    act("This place is killing you!  Oh the pain!",
-		TRUE, ch, NULL, NULL, TO_CHAR);
-	    act("The flesh seems to melt from $n's body.",
-		TRUE, ch, NULL, NULL, TO_ROOM);
-	    use_hp(ch, dice(GET_MAX_LEVEL(ch), 3));
-	    update_pos(ch);
-	    what = "a SACRED room";
-	    snprintf(buf, sizeof(buf),
-		     "### %s was just burned to death by holy power.",
-		     GET_NAME(ch));
-	    death_type = DEATH_SACRED;
-	    redo = true;
-	}
+        if(IS_SET(rp->room_flags, SACRED)) {
+            act("This place is killing you!  Oh the pain!",
+                TRUE, ch, NULL, NULL, TO_CHAR);
+            act("The flesh seems to melt from $n's body.",
+                TRUE, ch, NULL, NULL, TO_ROOM);
+            use_hp(ch, dice(GET_MAX_LEVEL(ch), 3));
+            update_pos(ch);
+            what = "a SACRED room";
+            snprintf(buf, sizeof(buf),
+                     "### %s was just burned to death by holy power.",
+                     GET_NAME(ch));
+            death_type = DEATH_SACRED;
+            redo = true;
+        }
 
-	if(!indoors(ch))
-	{
-	    if((time_info.hours > 5 && time_info.hours < 20) && is_light(rp))
-	    {
-		act("The sun burns your flesh away!",
-		    TRUE, ch, NULL, NULL, TO_CHAR);
-		act("The sun burns the flesh from $n's body.",
-		    TRUE, ch, NULL, NULL, TO_ROOM);
-		use_hp(ch, dice(GET_MAX_LEVEL(ch), 3));
-		update_pos(ch);
-		what = "the sun";
-		snprintf(buf, sizeof(buf),
-			 "### %s was just burned to a crisp by the sun.",
-			 GET_NAME(ch));
-		death_type = DEATH_SUN;
-	    }
+        if(!indoors(ch)) {
+            if((time_info.hours > 5 && time_info.hours < 20) && is_light(rp)) {
+                act("The sun burns your flesh away!",
+                    TRUE, ch, NULL, NULL, TO_CHAR);
+                act("The sun burns the flesh from $n's body.",
+                    TRUE, ch, NULL, NULL, TO_ROOM);
+                use_hp(ch, dice(GET_MAX_LEVEL(ch), 3));
+                update_pos(ch);
+                what = "the sun";
+                snprintf(buf, sizeof(buf),
+                         "### %s was just burned to a crisp by the sun.",
+                         GET_NAME(ch));
+                death_type = DEATH_SUN;
+            }
 
-	    redo = true;
-	}
+            redo = true;
+        }
 
-	if(what && DamageEpilog(NULL, ch, death_type))
-	{
-/*	    print_log("%s killed by %s at %s",
-		      GET_REAL_NAME(ch), what, rp->name.data());
+        if(what && DamageEpilog(NULL, ch, death_type)) {
+            /*	    print_log("%s killed by %s at %s",
+            		      GET_REAL_NAME(ch), what, rp->name.data());
+             
+            	    EACH_DESCRIPTOR(i) {
+            		if(i->character != ch &&
+            		   i->connected == CON_PLAYING &&
+            		   !IS_SET(i->character->channels, COM_SHOUT) &&
+            		   !check_soundproof(i->character)) 
+            		{
+            		    if(CheckColor(i->character))
+            			send_to_char(ANSI_RED, i->character);
+            		    send_to_char(buf, i->character);
+            		    if(CheckColor(i->character))
+            			send_to_char(ANSI_NORMAL, i->character);
+            		    send_to_char("\n\r", i->character);
+            		}
+            	    } END;
+            */
+            redo = false;
+        }
 
-	    EACH_DESCRIPTOR(i) {
-		if(i->character != ch &&
-		   i->connected == CON_PLAYING &&
-		   !IS_SET(i->character->channels, COM_SHOUT) &&
-		   !check_soundproof(i->character)) 
-		{
-		    if(CheckColor(i->character))
-			send_to_char(ANSI_RED, i->character);
-		    send_to_char(buf, i->character);
-		    if(CheckColor(i->character))
-			send_to_char(ANSI_NORMAL, i->character);
-		    send_to_char("\n\r", i->character);
-		}
-	    } END;
-*/
-	    redo = false;
-	}
-
-	if(this == ch->timers[VAMPIRE_TIMER])
-	{
-	    if(redo)
-		requeue();
-	    else
-		delete this;
-	}
+        if(this == ch->timers[VAMPIRE_TIMER]) {
+            if(redo)
+                requeue();
+            else
+                delete this;
+        }
     }
 
     void requeue(void) {
-	queue(next_pulse(PULSE_VIOLENCE), TRUE);
+        queue(next_pulse(PULSE_VIOLENCE), TRUE);
     }
 
 private:
@@ -468,34 +433,31 @@ private:
 };
 
 
-void StartVampire(room_data* rp)
-{
+void StartVampire(room_data* rp) {
     if(!rp)
-	return;
+        return;
 
     CHAR_IN_CHARLIST(ch, rp->people) {
-	StartVampire(ch);
-    } END;
+        StartVampire(ch);
+    }
+    END;
 }
 
-void StartVampire(char_data* ch)
-{
+void StartVampire(char_data* ch) {
     // they aren't a vampire don't worry about it
     if(!IsVampire(ch))
-	return;
+        return;
 
     room_data*	rp = real_roomp(ch->in_room);
-	
+
     // if they're indoors and it's not a SACRED room kill the timer
-    if(!rp || (indoors(ch) && !IS_SET(rp->room_flags, SACRED)))
-    {
-	if(ch->timers[VAMPIRE_TIMER])
-	    delete ch->timers[VAMPIRE_TIMER];
+    if(!rp || (indoors(ch) && !IS_SET(rp->room_flags, SACRED))) {
+        if(ch->timers[VAMPIRE_TIMER])
+            delete ch->timers[VAMPIRE_TIMER];
     }
 
     // otherwise, start the timer up
-    else if(!ch->timers[VAMPIRE_TIMER])
-    {
-	new vampire_timer(ch);
+    else if(!ch->timers[VAMPIRE_TIMER]) {
+        new vampire_timer(ch);
     }
 }

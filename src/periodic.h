@@ -4,9 +4,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.9 $
 */
 
 int mana_gain(struct char_data* ch);
@@ -21,7 +21,7 @@ enum {
     updateMove = 4,
 
     updateAll = updateHP + updateMana + updateMove
-    };
+};
 
 void update_regens(struct char_data* ch, int which);
 

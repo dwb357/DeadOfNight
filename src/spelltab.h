@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/11/16 04:09:33 $
-*  $Revision: 1.15 $
+*  $Author: smith $
+*  $Date: 2001/11/25 07:06:22 $
+*  $Revision: 1.16 $
 */
 
 #include <map>
@@ -30,19 +30,19 @@
 #define TAR_AREA	 (1<<15) /* spell is area affect */
 #define TAR_NOTEACH	 (1<<16) /* not taught by normal guildmasters */
 #define TAR_SONG	 (1<<17) /* really a song, changes some rules, like
-				    makes TAR_AREA iterate the room */
+makes TAR_AREA iterate the room */
 #define TAR_OBJ_OPTION  (1<<18)	 /* target obj is optional */
 #define TAR_RACIAL	 (1<<19) // racial skill don't show in normal lists
 
 class spell_info {
 public:
     spell_info(const char* iName,
-	       int iNumber,
-	       int iBeats,
-	       int iMana,
-	       int iMinPos,
-	       int iFlags,
-	       byte* iLevels);
+               int iNumber,
+               int iBeats,
+               int iMana,
+               int iMinPos,
+               int iFlags,
+               byte* iLevels);
     virtual ~spell_info(void);
 
     static spell_info* SpellByNumber(int iNumber);
@@ -50,14 +50,14 @@ public:
     static const char* SpellName(int iNumber);
 
     virtual void do_spell(byte level, struct char_data* ch, int type,
-			  struct char_data *victim, struct obj_data *obj);
+                          struct char_data *victim, struct obj_data *obj);
 
     virtual void cast(byte level, char_data *ch, const char *arg,
-		      int type, char_data *tar_ch,
-		      obj_data *tar_obj);
+                      int type, char_data *tar_ch,
+                      obj_data *tar_obj);
     virtual void spell(byte level, char_data *ch,
-		       int type, char_data *tar_ch,
-		       obj_data *tar_obj);
+                       int type, char_data *tar_ch,
+                       obj_data *tar_obj);
     virtual int logic(char_data *ch, char_data *vict);
     virtual void pre_call(char_data *ch, char_data *vict);
 
@@ -66,17 +66,19 @@ public:
 
     virtual bool CanLearn(char_data* ch);
     virtual const char* stype(void) const {
-	switch(type())
-	{
-	case SPELL_TYPE_SPELL:	return "Spell";
-	case SPELL_TYPE_SKILL:	return "Skill";
-	case SPELL_TYPE_SONG:	return "Song";
-	}
-	return "Unknown";
+        switch(type()) {
+        case SPELL_TYPE_SPELL:
+            return "Spell";
+        case SPELL_TYPE_SKILL:
+            return "Skill";
+        case SPELL_TYPE_SONG:
+            return "Song";
+        }
+        return "Unknown";
     }
     virtual int type(void) const {
-	return (targets & TAR_SKILL) ? SPELL_TYPE_SKILL :
-	    ((targets & TAR_SONG) ? SPELL_TYPE_SONG : SPELL_TYPE_SPELL);
+        return (targets & TAR_SKILL) ? SPELL_TYPE_SKILL :
+               ((targets & TAR_SONG) ? SPELL_TYPE_SONG : SPELL_TYPE_SPELL);
     }
 
     typedef vector<spell_info*, collectable>	spell_list_t;
@@ -101,45 +103,39 @@ public:
     byte*	min_level;
 };
 
-inline spell_info* locate_spell(char* name, int exact)
-{
+inline spell_info* locate_spell(char* name, int exact) {
     return spell_info::SpellByName(name);
 }
 
-inline spell_info* spell_by_number(int no)
-{
+inline spell_info* spell_by_number(int no) {
     return spell_info::SpellByNumber(no);
 }
 
-inline const char* spell_name(int no)
-{
+inline const char* spell_name(int no) {
     return spell_info::SpellName(no);
 }
 
 bool spell_target(char_data* ch,
-		  int bits, const char* args,
-		  char_data** tar_char, 
-		  obj_data** tar_obj);
+                  int bits, const char* args,
+                  char_data** tar_char,
+                  obj_data** tar_obj);
 
-inline int CanLearn(char_data* ch, spell_info* spell)
-{
+inline int CanLearn(char_data* ch, spell_info* spell) {
     return spell ? spell->CanLearn(ch) : FALSE;
 }
 
-inline int CanLearn(char_data* ch, int spellNo)
-{
+inline int CanLearn(char_data* ch, int spellNo) {
     return CanLearn(ch, spell_info::SpellByNumber(spellNo));
 }
 
 inline void cast_spell(int spellNo, int level, char_data *ch, char *arg,
-		       int type, char_data *tar_ch,
-		       obj_data *tar_obj)
-{
+                       int type, char_data *tar_ch,
+                       obj_data *tar_obj) {
     if(level > MAX_LEVEL)
-	level = MAX_LEVEL;
+        level = MAX_LEVEL;
     spell_info*	spell = spell_info::SpellByNumber(spellNo);
     if(spell)
-	spell->cast(level, ch, arg, type, tar_ch, tar_obj);
+        spell->cast(level, ch, arg, type, tar_ch, tar_obj);
 }
 
 extern int spell_count;
@@ -147,32 +143,30 @@ extern int spell_count;
 class SkillInfo : public spell_info {
 public:
     SkillInfo(const char* iName,
-	      int iNumber,
-	      int iFlags,
-	      byte* iLevels,
-	      int iBeats = 0,
-	      int iMana = 0,
-	      int iMinPos = WHILE_STANDING)
-	: spell_info(iName, iNumber, iBeats, iMana, iMinPos, 
-		     (iFlags | TAR_SKILL) & ~TAR_SONG, iLevels)
-	{
-	}
-};
+              int iNumber,
+              int iFlags,
+              byte* iLevels,
+              int iBeats = 0,
+              int iMana = 0,
+              int iMinPos = WHILE_STANDING)
+            : spell_info(iName, iNumber, iBeats, iMana, iMinPos,
+                 (iFlags | TAR_SKILL) & ~TAR_SONG, iLevels) {}
+}
+;
 
 class SpellInfo : public spell_info {
 public:
     SpellInfo(const char* iName,
-	      int iNumber,
-	      int iBeats,
-	      int iMana,
-	      int iMinPos,
-	      int iFlags,
-	      byte* iLevels)
-	: spell_info(iName, iNumber, iBeats, iMana, 
-		     iMinPos, iFlags & ~(TAR_SKILL | TAR_SONG), iLevels)
-	{
-	}
-};
+              int iNumber,
+              int iBeats,
+              int iMana,
+              int iMinPos,
+              int iFlags,
+              byte* iLevels)
+            : spell_info(iName, iNumber, iBeats, iMana,
+                 iMinPos, iFlags & ~(TAR_SKILL | TAR_SONG), iLevels) {}
+}
+;
 
 #define SPELL_CLASS(name)	name##_class
 

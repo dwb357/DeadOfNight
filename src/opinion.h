@@ -4,13 +4,13 @@
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.5 $
 */
 
-int RemHated( struct char_data *ch, struct char_data *pud); 
-int AddHated( struct char_data *ch, struct char_data *pud); 
+int RemHated( struct char_data *ch, struct char_data *pud);
+int AddHated( struct char_data *ch, struct char_data *pud);
 void AddHatred( struct char_data *ch, int parm_type, int parm);
 void RemHatred( struct char_data *ch, unsigned short bitv);
 void FreeHates( struct char_data *ch);

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:18 $
-*  $Revision: 1.10 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.11 $
 ************************************************************************* */
 
 #include "config.h"
@@ -18,7 +18,7 @@
 #include <cstdlib>
 #endif
 #include <unistd.h>
-    
+
 #include "structs.h"
 #include "comm.h"
 #include "utils.h"
@@ -39,27 +39,26 @@ void checkpointing(int signo);
 #ifndef _POSIX_SOURCE
 #define signal_intr(signo, func)	signal(signo, func)
 #else
-Sigfunc *signal_intr(int signo, Sigfunc * func)
-{
-  struct sigaction act, oact;
+Sigfunc *signal_intr(int signo, Sigfunc * func) {
+    struct sigaction act, oact;
 
-  act.sa_handler = func;
-  sigemptyset(&act.sa_mask);
-  act.sa_flags = 0;
+    act.sa_handler = func;
+    sigemptyset(&act.sa_mask);
+    act.sa_flags = 0;
 #ifdef SA_INTERRUPT
-  act.sa_flags |= SA_INTERRUPT;	/* SunOS */
+
+    act.sa_flags |= SA_INTERRUPT;	/* SunOS */
 #endif
 
-  if (sigaction(signo, &act, &oact) < 0)
-    return SIG_ERR;
+    if (sigaction(signo, &act, &oact) < 0)
+        return SIG_ERR;
 
-  return oact.sa_handler;
+    return oact.sa_handler;
 }
 #endif
 
 
-void signal_setup(void)
-{
+void signal_setup(void) {
     signal(SIGUSR2, shutdown_request);
 
     /* just to be on the safe side: */
@@ -75,34 +74,39 @@ void signal_setup(void)
 
     signal_intr(SIGABRT,  panic_save);
 #ifndef USE_GC
+
     signal_intr(SIGBUS,   panic_save);
     signal_intr(SIGSEGV,  panic_save);
 #endif
-    signal_intr(SIGFPE,   panic_save); 
+
+    signal_intr(SIGFPE,   panic_save);
 
     /* borrowed from legend */
     signal_intr(SIGILL,   panic_save);
     signal_intr(SIGTRAP,  panic_save);
 #ifdef SIGEMT
+
     signal_intr(SIGEMT,   panic_save);
 #endif
 #ifdef SIGSYS
+
     signal_intr(SIGSYS,   panic_save);
 #endif
+
     signal_intr(SIGIOT,   panic_save);
 
     /* set up the deadlock-protection */
 #if defined(ITIMER_VIRTUAL) && !defined(HPUX)
-  {
-	struct itimerval itime;
-	struct timeval interval;
+    {
+        struct itimerval itime;
+        struct timeval interval;
 
-	interval.tv_sec = 900;
-	interval.tv_usec = 0;
-	itime.it_interval = interval;
-	itime.it_value = interval;
-	setitimer(ITIMER_VIRTUAL, &itime, 0);
-	signal_intr(SIGVTALRM, checkpointing);
+        interval.tv_sec = 900;
+        interval.tv_usec = 0;
+        itime.it_interval = interval;
+        itime.it_value = interval;
+        setitimer(ITIMER_VIRTUAL, &itime, 0);
+        signal_intr(SIGVTALRM, checkpointing);
     }
 #endif
 
@@ -110,19 +114,15 @@ void signal_setup(void)
     signal_intr(SIGCHLD, cleanup_kiddies);
 }
 
-void checkpointing(int signo)
-{
-    if (!tics)
-    {
-	log("CHECKPOINT shutdown: tics not updated");
-	abort();
-    }
-    else
-	tics = 0;
+void checkpointing(int signo) {
+    if (!tics) {
+        log("CHECKPOINT shutdown: tics not updated");
+        abort();
+    } else
+        tics = 0;
 }
 
-void shutdown_request(int signo)
-{
+void shutdown_request(int signo) {
     log("Received USR2 - shutdown request");
     goaway = 1;
 }
@@ -130,60 +130,52 @@ void shutdown_request(int signo)
 
 
 /* kick out players etc */
-void hupsig(int signo)
-{
+void hupsig(int signo) {
     log("Received SIGHUP, SIGINT, or SIGTERM. Shutting down");
 
     goaway = 1;
 }
 
-void logsig(int signo)
-{
+void logsig(int signo) {
     log("Signal received. Ignoring.");
 }
 
 /* borrowed from Sloth */
-void panic_save(int signo)
-{
+void panic_save(int signo) {
     static int interlock = 0;
-    
+
     struct descriptor_data *i;
     char_data *c;
-  
-    if(interlock++)
-    {
-	fprintf(stderr, "interlock already set, looping...\n");
-	signal(signo, SIG_DFL);
-	kill(getpid(), signo);
-	kill(getpid(), SIGKILL);
+
+    if(interlock++) {
+        fprintf(stderr, "interlock already set, looping...\n");
+        signal(signo, SIG_DFL);
+        kill(getpid(), signo);
+        kill(getpid(), SIGKILL);
     }
-    
+
     rl_dump(0);
     fprintf(stderr, "In panic save...  signo %d\n", signo);
 
-    EACH_DESCRIPTOR(i)
-    {
-	if ((i->connected==CON_PLAYING) && 
-	    (i->character)&&(IS_PC(i->character)))
-	{
-	    do_save(i->character,"",0);
-	}
+    EACH_DESCRIPTOR(i) {
+        if ((i->connected==CON_PLAYING) &&
+                (i->character)&&(IS_PC(i->character))) {
+            do_save(i->character,"",0);
+        }
     }
     END;
 
-    EACH_CHARACTER(c)
-    {
-	if((IS_PC(c))&&(!c->desc)) {
-	    do_save(c,"",0);
-	}
+    EACH_CHARACTER(c) {
+        if((IS_PC(c))&&(!c->desc)) {
+            do_save(c,"",0);
+        }
     }
     END;
-		
+
     log("BUG BUG BUG BUG BUG BUG BUG BUG");
     exit(1);
 }
 
-void abort(void)
-{
+void abort(void) {
     panic_save(-1);
 }

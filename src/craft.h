@@ -4,16 +4,15 @@
 /*
  * Copr. 1997-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:57 $
+*  $Revision: 1.12 $
  */
 
 #include "db.h"
 #include "events.h"
 
-struct craft_stage
-{
+struct craft_stage {
     int			duration;
     int			skill;
     int			mana;
@@ -26,8 +25,7 @@ struct craft_stage
     int			hide;
 };
 
-class craft_event : public event_t
-{
+class craft_event : public event_t {
 public:
     craft_event(char_data* player, craft_stage* stage);
     virtual		~craft_event(void);
@@ -36,7 +34,9 @@ public:
     virtual void	complete(bool success) = 0;
     void		requeue(void);
 
-    char_data*		player(void) const	{ return FindChar(m_player); }
+    char_data*		player(void) const	{
+        return FindChar(m_player);
+    }
 
 protected:
     CHARACTER		m_player;
@@ -44,10 +44,10 @@ protected:
 };
 
 void start_craft(craft_event*	event,
-		 struct char_data* ch, 
-		 craft_stage* stage, 
-		 void (*proc)(craft_event* event, int success),
-		 void* extra);
+                 struct char_data* ch,
+                 craft_stage* stage,
+                 void (*proc)(craft_event* event, int success),
+                 void* extra);
 void abort_craft(struct char_data* ch);
 
 // things that can be created with the "craft" command

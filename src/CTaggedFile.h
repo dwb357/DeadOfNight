@@ -4,9 +4,9 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.11 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:23 $
+*  $Revision: 1.12 $
  */
 
 using namespace std;
@@ -20,14 +20,13 @@ using namespace std;
 class CTaggedFactory;
 class MTaggedObject;
 
-class CTaggedFile : public fstream
-{
+class CTaggedFile : public fstream {
 private:
     CTaggedFactory*	factory;
-    
+
 public:
     CTaggedFile(const char* file, openmode mode, CTaggedFactory* iFactory = NULL);
-    
+
     MTaggedObject*	ReadObject(void);
     string		ReadToken(void);
     string		ReadString(void);
@@ -38,7 +37,7 @@ public:
 
     void		WriteString(const char* str);
     void		WriteString(const sstring_t& str) {
-	WriteString(str.data());
+        WriteString(str.data());
     }
 
 protected:

@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:57 $
+*  $Revision: 1.35 $
  */
 
 #include "system.h"
@@ -53,8 +53,8 @@ int MAX_BAN_HOSTS	= 65;
 **  Limited item Stuff
 */
 int LONG_TERM_MULT	= 4;	// multiply normal rent by
-				// this to get long term rent
- 
+// this to get long term rent
+
 /*
 ##  To 
 */
@@ -74,8 +74,7 @@ int HIGH_LOG_ALL	= 8;
 */
 int USE_real_immunity	= 1;
 
-int IMMUNE_DAMAGE(int dam)
-{
+int IMMUNE_DAMAGE(int dam) {
     return USE_real_immunity ? 0 : dam / 4;
 }
 
@@ -94,8 +93,7 @@ int PLUNDER_BANK	= 0;
 /*
  * how much extra to charge a player to repair a weapon
  */
-int SCALE_WEAPON_COST(int cost)
-{
+int SCALE_WEAPON_COST(int cost) {
     return cost;
 }
 

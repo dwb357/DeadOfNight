@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:04 $
-*  $Revision: 1.21.2.1 $
+*  $Date: 2002/01/14 06:20:35 $
+*  $Revision: 1.22 $
 */
 #include "config.h"
 
@@ -38,41 +38,41 @@
 struct hero_info {
 public:
     hero_info(char_data* ch) {
-	char buf[MAX_STRING_LENGTH];
+        char buf[MAX_STRING_LENGTH];
 
-	name = ch->name;
-	char_data* cch=ch;
-	// real xp is on current shift - Smith
-	while(cch&&FindChar(cch->curr))
-	    cch=FindChar(cch->curr);
-	exp = GET_EXP(cch);
-	level = GET_MAX_LEVEL(ch);
-	clss = GET_CLASS(ch);
-	race = race_info[ch->race].name;
-	titles = ClassNames(ch, buf);
-	logon = ch->logon;
+        name = ch->name;
+        char_data* cch=ch;
+        // real xp is on current shift - Smith
+        while(cch&&FindChar(cch->curr))
+            cch=FindChar(cch->curr);
+        exp = GET_EXP(cch);
+        level = GET_MAX_LEVEL(ch);
+        clss = GET_CLASS(ch);
+        race = race_info[ch->race].name;
+        titles = ClassNames(ch, buf);
+        logon = ch->logon;
     }
 
     hero_info(const hero_info& src) {
-	name = src.name;
-	exp = src.exp;
-	level = src.level;
-	clss = src.clss;
-	race = src.race;
-	titles = src.titles;
-	logon = src.logon;
+        name = src.name;
+        exp = src.exp;
+        level = src.level;
+        clss = src.clss;
+        race = src.race;
+        titles = src.titles;
+        logon = src.logon;
     }
 
     hero_info& operator=(const hero_info& src) {
-	name = src.name;
-	exp = src.exp;
-	level = src.level;
-	clss = src.clss;
-	race = src.race;
-	titles = src.titles;
-	logon = src.logon;
+        name = src.name;
+        exp = src.exp;
+        level = src.level;
+        clss = src.clss;
+        race = src.race;
+        titles = src.titles;
+        logon = src.logon;
 
-	return *this;
+        return *this;
     }
 
     sstring_t name;
@@ -87,45 +87,39 @@ public:
 static list<hero_info> heroes;
 static int heroes_changed;
 
-bool operator!=(hero_info& info, char_data* ch)
-{
+bool operator!=(hero_info& info, char_data* ch) {
     return info.name != ch->name;
 }
 
 /* g++ 3 uses == for find rather then != */
-bool operator==(hero_info& info, char_data* ch)
-{
+bool operator==(hero_info& info, char_data* ch) {
     return info.name == ch->name;
 }
 
-void remove_char_from_hero_list(char_data* ch)
-{
+void remove_char_from_hero_list(char_data* ch) {
     char_data* rch;
-    
-    if(!ch || !(rch = real_character(ch)))
-    {
-	log("remove_char_from_hero:  illegal character");
-	return;
+
+    if(!ch || !(rch = real_character(ch))) {
+        log("remove_char_from_hero:  illegal character");
+        return;
     }
 
     list<hero_info>::iterator it = find(heroes.begin(), heroes.end(), rch);
     if(it == heroes.end())
-	return;
+        return;
 
     heroes.erase(it);
     heroes_changed = 1;
 }
 
-void add_char_to_hero_list(char_data *ch)
-{
+void add_char_to_hero_list(char_data *ch) {
     int max_level;
     long exp;
     char_data* rch = 0;
-    
-    if(!ch || !(rch = real_character(ch)) || !rch->name)
-    {
-	log("add_char_to_hero:  illegal character");
-	return;
+
+    if(!ch || !(rch = real_character(ch)) || !rch->name) {
+        log("add_char_to_hero:  illegal character");
+        return;
     }
     // ch instead of rch - as latest poly has the real amount of xp
     // scored by the player - Smith.
@@ -133,131 +127,120 @@ void add_char_to_hero_list(char_data *ch)
     max_level = GET_MAX_LEVEL(rch);
 
     if(IS_GOD(rch))
-	return;
+        return;
     if(is_legend(rch))
         return;
-    
+
     list<hero_info>::iterator	current = find(heroes.begin(),
-					       heroes.end(),
-					       rch);
-    
+                                        heroes.end(),
+                                        rch);
+
     list<hero_info>::iterator	belong;
 
     // find out where in the list we belong now
-    for(belong = heroes.begin() ; belong != heroes.end() ; ++belong)
-    {
-	if(max_level > (*belong).level)
-	    break;
+    for(belong = heroes.begin() ; belong != heroes.end() ; ++belong) {
+        if(max_level > (*belong).level)
+            break;
 
-	if(max_level == (*belong).level && exp > (*belong).exp)
-	    break;
+        if(max_level == (*belong).level && exp > (*belong).exp)
+            break;
     }
 
     // if we don't need to move on the list, just bail
     if(current == belong &&
-       (heroes.size() >= MAX_HEROES || current != heroes.end()))
-    {
-	if(current != heroes.end())
-	{
-	    *current = hero_info(rch);
-	    heroes_changed = 1;
-	}
+            (heroes.size() >= MAX_HEROES || current != heroes.end())) {
+        if(current != heroes.end()) {
+            *current = hero_info(rch);
+            heroes_changed = 1;
+        }
 
-	return;
+        return;
     }
 
     // remove us from our current position
-    if(current != heroes.end())
-    {
-	heroes.erase(current);
+    if(current != heroes.end()) {
+        heroes.erase(current);
 
-	// now find out where to put us in the list, we have to do
-	// this again because iterators aren't valid after erase
-	for(belong = heroes.begin() ; belong != heroes.end() ; ++belong)
-	{
-	    if(max_level > (*belong).level)
-		break;
+        // now find out where to put us in the list, we have to do
+        // this again because iterators aren't valid after erase
+        for(belong = heroes.begin() ; belong != heroes.end() ; ++belong) {
+            if(max_level > (*belong).level)
+                break;
 
-	    if(max_level == (*belong).level && exp > (*belong).exp)
-		break;
-	}
+            if(max_level == (*belong).level && exp > (*belong).exp)
+                break;
+        }
     }
 
     // put us where we found
     if(belong != heroes.end() || heroes.size() < MAX_HEROES)
-	heroes.insert(belong, hero_info(rch));
+        heroes.insert(belong, hero_info(rch));
 
     // truncate the list if it's too long
     while(heroes.size() > MAX_HEROES)
-	heroes.pop_back();
-    
+        heroes.pop_back();
+
     // flag the list as changed
     heroes_changed = 1;
 }
 
-void kill_hero_list(void)
-{
+void kill_hero_list(void) {
     heroes.erase(heroes.begin(), heroes.end());
 }
 
-int is_top_hero(char_data *ch)
-{
+int is_top_hero(char_data *ch) {
     return (heroes.size() > 0 &&
-	    (*heroes.begin()).name == real_character(ch)->name);
+            (*heroes.begin()).name == real_character(ch)->name);
 }
 
-int is_hero(char_data *ch)
-{
+int is_hero(char_data *ch) {
     ch = real_character(ch);
 
     return find(heroes.begin(), heroes.end(), ch) != heroes.end();
 }
 
-void do_herolist(COMMAND_ARGS)
-{
+void do_herolist(COMMAND_ARGS) {
     int i;
     static string_block herolist;
     static string_block immherolist;
     int days_off;
     list<hero_info>::iterator	it;
 
-    if(heroes_changed)
-    {
-	heroes_changed = 0;
+    if(heroes_changed) {
+        heroes_changed = 0;
 
-	herolist.empty();
-	immherolist.empty();
+        herolist.empty();
+        immherolist.empty();
 
-	immherolist.center("*** HEROES OF PANCEA ***\n\r", 41);
-	herolist.center("*** HEROES OF PANCEA ***\n\r", 41);
-        
-	for(i = 1, it = heroes.begin() ; 
-	    it != heroes.end(), i <= SHOW_HEROES ;
-	    ++it, ++i)
-	{
-	    hero_info&	info = *it;
+        immherolist.center("*** HEROES OF PANCEA ***\n\r", 41);
+        herolist.center("*** HEROES OF PANCEA ***\n\r", 41);
 
-	    days_off=(time(0) - info.logon) / (60*60*24);
+        for(i = 1, it = heroes.begin() ;
+                it != heroes.end(), i <= SHOW_HEROES ;
+                ++it, ++i) {
+            hero_info&	info = *it;
 
-	    immherolist.printf("%2i [%3i days] %3i %5.1f mil  %s the %s %s\n\r",
-			       i, days_off, info.level, info.exp / 1000000.,
-			       info.name.data(),
-			       info.race.data(),
-			       info.titles.data());
+            days_off=(time(0) - info.logon) / (60*60*24);
 
-	    herolist.printf("%2i %3i %5.1f mil  %s the %s %s\n\r",
-			    i, info.level, info.exp / 1000000.,
-			    info.name.data(),
-			    info.race.data(),
-			    info.titles.data());
-	}
+            immherolist.printf("%2i [%3i days] %3i %5.1f mil  %s the %s %s\n\r",
+                               i, days_off, info.level, info.exp / 1000000.,
+                               info.name.data(),
+                               info.race.data(),
+                               info.titles.data());
 
-	immherolist.center("***** *****  ***** *****\n\r", 78);
-	herolist.center("***** *****  ***** *****\n\r", 78);
+            herolist.printf("%2i %3i %5.1f mil  %s the %s %s\n\r",
+                            i, info.level, info.exp / 1000000.,
+                            info.name.data(),
+                            info.race.data(),
+                            info.titles.data());
+        }
+
+        immherolist.center("***** *****  ***** *****\n\r", 78);
+        herolist.center("***** *****  ***** *****\n\r", 78);
     }
 
     if (IS_GOD(ch))
-	immherolist.page_string(ch);
+        immherolist.page_string(ch);
     else
-	herolist.page_string(ch);
+        herolist.page_string(ch);
 }

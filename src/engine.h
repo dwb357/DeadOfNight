@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:57 $
+*  $Revision: 1.8 $
 */
 
 #define NO_CUSTOM_MOBS 0   /* set to 0 when custom mobs are implemented */
@@ -31,16 +31,16 @@ void ability_cost (struct char_data *ch, struct spell_info *ability, int pass);
 int best_ability (int size, int rank[MAX_SET_SIZE], int storage[MAX_SET_SIZE]);
 int pass_concentration (struct char_data *ch, struct spell_info *ability);
 int ability_routine (struct char_data *ch, struct char_data* opp,
-		     int ability_set[MAX_SET_SIZE]);
+                     int ability_set[MAX_SET_SIZE]);
 int ability_engine (struct char_data *ch, struct char_data* opp,
-		    int abilities[][MAX_SET_SIZE]);
+                    int abilities[][MAX_SET_SIZE]);
 int do_abilities (struct char_data *ch, struct char_data* opp,
-		  int fight[][MAX_SET_SIZE], int peace[][MAX_SET_SIZE]);
+                  int fight[][MAX_SET_SIZE], int peace[][MAX_SET_SIZE]);
 void init_atts(struct char_data *ch, int mana, int move);
 void init_skills(struct char_data *ch, int clss);
 
 /* prototypes for abillogi.c (logic routines) */
- 
+
 int logic_null (struct char_data *ch, struct char_data *vict);
 int logic_saves (struct char_data *vict, word save_type, long immune_type);
 int logic_skill_saves (int clss, struct char_data *ch, struct char_data *vict);

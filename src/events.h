@@ -4,9 +4,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.17 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.18 $
  */
 
 #include "util_mem.h"
@@ -15,8 +15,7 @@
 
 #include "values.h"
 
-class event_t
-{
+class event_t {
 public:
     // generic constructor/destructor
     event_t(const event_t& src);
@@ -29,7 +28,9 @@ public:
 
     // abort this event, this routine may wind up getting called while
     // the event is active...
-    void	abort(void) { m_abort = true; }
+    void	abort(void) {
+        m_abort = true;
+    }
 
     // check to see if we've been aborted, if we have let's punt
     virtual void handle(int pulse);
@@ -41,12 +42,20 @@ public:
     void	describe(char* buf, int max) const;
 
     // generic accessors
-    const char*	tag(void) const            { return m_tag; }
+    const char*	tag(void) const            {
+        return m_tag;
+    }
     void	tag(const char* fmt, va_list args);
     void	tag(const char* tag, ...);
-    long	when(void) const	   { return m_when; }
-    bool	pulse(void) const	   { return m_pulse; }
-    bool	queued(void) const	   { return m_queue != 0; }
+    long	when(void) const	   {
+        return m_when;
+    }
+    bool	pulse(void) const	   {
+        return m_pulse;
+    }
+    bool	queued(void) const	   {
+        return m_queue != 0;
+    }
 
     // static functions to initialize the lists, process event queues
     static void	init(void);

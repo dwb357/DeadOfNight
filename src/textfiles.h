@@ -4,17 +4,16 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.4 $
 ************************************************************************* */
 
 #include "sblock.h"
 
-struct help_index_element
-{
-	char *keyword;
-	long pos;
+struct help_index_element {
+    char *keyword;
+    long pos;
 };
 
 

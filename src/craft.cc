@@ -3,8 +3,8 @@
  *
 *
 *  $Author: smith $
-*  $Date: 2001/11/25 02:05:48 $
-*  $Revision: 1.23 $
+*  $Date: 2001/11/25 02:19:01 $
+*  $Revision: 1.24 $
 ************************************************************************* */
 
 #include "config.h"
@@ -26,91 +26,80 @@
 #include "occur.h"
 
 craft_event::craft_event(char_data* player, craft_stage* stage)
-    : event_t("craft skill (%s)", GET_NAME(player))
-{
+        : event_t("craft skill (%s)", GET_NAME(player)) {
     m_player = player->Ident();
     m_stage = stage;
 }
 
-craft_event::~craft_event(void)
-{
+craft_event::~craft_event(void) {
     char_data* ch = player();
 
-    if(ch)
-    {
-	ch->timers[CRAFT_TIMER] = 0;
-	REMOVE_BIT(ch->mob_act, ACT_INTER);
-	REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
-	REMOVE_BIT(ch->mob_act, ACT_CONCEN);
+    if(ch) {
+        ch->timers[CRAFT_TIMER] = 0;
+        REMOVE_BIT(ch->mob_act, ACT_INTER);
+        REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
+        REMOVE_BIT(ch->mob_act, ACT_CONCEN);
         OccurToMob(ch, NULL, occurTimeOut, 0, NULL);
     }
 }
 
-void craft_event::process(int now)
-{
+void craft_event::process(int now) {
     craft_stage*	stage = m_stage;
     char_data*	ch = player();
 
-    if(!ch)
-    {
-	delete this;
-	return;
+    if(!ch) {
+        delete this;
+        return;
     }
-    
+
     if(now)			// called from event code
     {
-	if(stage->skill < 0 ||	// use skill == -1 for no skill check
-	   number(1, 100) < ch->skills[stage->skill].learned)
-	{
-	    if(stage->succ_to_char)
-		send_to_char(stage->succ_to_char, ch);
-	    if(stage->succ_to_room)
-		act(stage->succ_to_room, stage->hide, ch, 0, 0, TO_ROOM);
+        if(stage->skill < 0 ||	// use skill == -1 for no skill check
+                number(1, 100) < ch->skills[stage->skill].learned) {
+            if(stage->succ_to_char)
+                send_to_char(stage->succ_to_char, ch);
+            if(stage->succ_to_room)
+                act(stage->succ_to_room, stage->hide, ch, 0, 0, TO_ROOM);
 
-	    stage = ++m_stage; // next stage
-	    
-	    if(!stage->skill)	// done?
-	    {
-		complete(TRUE);
-		delete this;
-		return;
-	    }
-	}
-	else
-	{
-	    if(stage->fail_to_char)
-		send_to_char(stage->fail_to_char, ch);
-	    if(stage->fail_to_room)
-		act(stage->fail_to_room, stage->hide, ch, 0, 0, TO_ROOM);
-	    complete(FALSE);
-	    delete this;
-	    return;
-	}
+            stage = ++m_stage; // next stage
+
+            if(!stage->skill)	// done?
+            {
+                complete(TRUE);
+                delete this;
+                return;
+            }
+        } else {
+            if(stage->fail_to_char)
+                send_to_char(stage->fail_to_char, ch);
+            if(stage->fail_to_room)
+                act(stage->fail_to_room, stage->hide, ch, 0, 0, TO_ROOM);
+            complete(FALSE);
+            delete this;
+            return;
+        }
     }
 
     requeue();
 }
 
-void craft_event::requeue(void)
-{
+void craft_event::requeue(void) {
     char_data* ch = player();
 
-    if(m_stage->mana)
-    {
-	if(m_stage->mana > GET_MANA(ch))
-	{
-	    send_to_char("You don't have the energy to finish\n\r", ch);
-	    delete this;
-	    return;
-	}
-	use_mana(ch, m_stage->mana);
+    if(m_stage->mana) {
+        if(m_stage->mana > GET_MANA(ch)) {
+            send_to_char("You don't have the energy to finish\n\r", ch);
+            delete this;
+            return;
+        }
+        use_mana(ch, m_stage->mana);
     }
 
     if(m_stage->start_to_char)
-	send_to_char(m_stage->start_to_char, ch);
+        send_to_char(m_stage->start_to_char, ch);
     if(m_stage->start_to_room)
-	act(m_stage->start_to_room, m_stage->hide, ch, 0, 0, TO_ROOM);
-    
+        act(m_stage->start_to_room, m_stage->hide, ch, 0, 0, TO_ROOM);
+
     WAIT_STATE(ch, m_stage->duration + 1);
     SET_BIT(ch->mob_act, ACT_IMMOBILE);
     SET_BIT(ch->mob_act, ACT_INTER);
@@ -118,18 +107,15 @@ void craft_event::requeue(void)
     queue(next_pulse(m_stage->duration), TRUE);
 }
 
-void abort_craft(char_data* ch)
-{
+void abort_craft(char_data* ch) {
     if(ch->timers[CRAFT_TIMER])
-	ch->timers[CRAFT_TIMER]->abort();
+        ch->timers[CRAFT_TIMER]->abort();
 }
 
-void do_abort(COMMAND_ARGS)
-{
-    if(!ch->timers[CRAFT_TIMER])
-    {
-	send_to_char("Yeah right...\n\r", ch);
-	return;
+void do_abort(COMMAND_ARGS) {
+    if(!ch->timers[CRAFT_TIMER]) {
+        send_to_char("Yeah right...\n\r", ch);
+        return;
     }
 
     abort_craft(ch);
@@ -138,39 +124,36 @@ void do_abort(COMMAND_ARGS)
 }
 
 
-void do_craft(COMMAND_ARGS)
-{
+void do_craft(COMMAND_ARGS) {
     static craft_types_t	craft_types[] = {
-	{ "arrow",	craft_arrow,		OBJ_ARROW	},
-	{ "bow",	craft_bow,		OBJ_BOW		},
-	{ "violin",	craft_instrument,	OBJ_VIOLIN	},
-	{ "lute",	craft_instrument,	OBJ_LUTE	},
-	{ "flute",	craft_instrument,	OBJ_FLUTE	},
-	{ "pipes",	craft_instrument,	OBJ_PIPES	},
-	{ "harp",	craft_instrument,	OBJ_HARP	},
-	{ "drum",	craft_instrument,	OBJ_DRUM	},
-	{ NULL,		NULL }
-    };
+                                             { "arrow",	craft_arrow,		OBJ_ARROW	},
+                                             { "bow",	craft_bow,		OBJ_BOW		},
+                                             { "violin",	craft_instrument,	OBJ_VIOLIN	},
+                                             { "lute",	craft_instrument,	OBJ_LUTE	},
+                                             { "flute",	craft_instrument,	OBJ_FLUTE	},
+                                             { "pipes",	craft_instrument,	OBJ_PIPES	},
+                                             { "harp",	craft_instrument,	OBJ_HARP	},
+                                             { "drum",	craft_instrument,	OBJ_DRUM	},
+                                             { NULL,		NULL }
+                                         };
     craft_types_t*	type;
     char buf[MAX_INPUT_LENGTH];
 
     one_argument(argument,buf);
 
-    if(!buf) 
-    {
-	send_to_char("Have you been neglecting your thorazine lately?\n\r",ch);
-	return;
+    if(!buf) {
+        send_to_char("Have you been neglecting your thorazine lately?\n\r",ch);
+        return;
     }
 
     for(type = craft_types ; type->name ; type++)
-	if(!str_cmp(buf, type->name))
-	{
-	    (*type->proc)(ch, type);
-	    return;
-	}
+        if(!str_cmp(buf, type->name)) {
+            (*type->proc)(ch, type);
+            return;
+        }
 
     send_to_char("You can craft one of:\n\r", ch);
     for(type = craft_types ; type->name ; type++)
-	print_ch(ch, "\t%s\n\r", type->name);
-}   
+        print_ch(ch, "\t%s\n\r", type->name);
+}
 

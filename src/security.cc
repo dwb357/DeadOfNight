@@ -1,9 +1,9 @@
 /*
  * Copr. 2000 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:00:47 $
-*  $Revision: 1.2 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.3 $
 */
 
 #include "config.h"
@@ -22,37 +22,35 @@
 #include <gdbm.h>
 #include "gdbm_helper.h"
 
-bool track_bad_password(descriptor_data* d, const char* guess)
-{
+bool track_bad_password(descriptor_data* d, const char* guess) {
     // log all bad attempts to detect patterns, probably shouldn't log
     // the attempts to protect from legitimate mistakes.  At least
     // this just goes to the log-file and NOT to all logged in immortals...
     print_slog("Bad Password Attempt: site=%s, name=%s, password=%s",
-	       d->hostname.data(),
-	       GET_REAL_NAME(d->character),
-	       guess);
-    
+               d->hostname.data(),
+               GET_REAL_NAME(d->character),
+               guess);
+
     // give them 3 shots to get the right password
-    if(++d->pwd_attempt < 3)
-    {
-	set_connected(d, CON_NAME);
-	return true;
+    if(++d->pwd_attempt < 3) {
+        set_connected(d, CON_NAME);
+        return true;
     }
 
     // let immortals know what's happening
     print_log("Excessive Password Failures: site=%s, name=%s",
-	      d->hostname.data(),
-	      GET_REAL_NAME(d->character));
+              d->hostname.data(),
+              GET_REAL_NAME(d->character));
 
     // drop them for excessive failures
     set_connected(d, CON_DISCONNECT);
 
     // track how often this site has been dumped for bad attempts
     GDBM_FILE	file = gdbm_open(BAD_PASSWORDS,
-				 2048,
-				 GDBM_WRCREAT,
-				 0666,
-				 0);
+                               2048,
+                               GDBM_WRCREAT,
+                               0666,
+                               0);
 
     // search for an existing entry
     GDBM_Datum	key(d->hostname.data());
@@ -70,14 +68,13 @@ bool track_bad_password(descriptor_data* d, const char* guess)
     gdbm_close(file);
 
     // bump the attempt count and check for excessive failures
-    if(attempts > 4)
-    {
-	// ban the site if warranted
-	add_ban(FALSE, d->hostname, NULL, -1, "Excessive bad passwords");
+    if(attempts > 4) {
+        // ban the site if warranted
+        add_ban(FALSE, d->hostname, NULL, -1, "Excessive bad passwords");
 
-	// let imms know what's up
-	print_log("Site banned for excessive bad passwords:  site=%s",
-		  d->hostname.data());
+        // let imms know what's up
+        print_log("Site banned for excessive bad passwords:  site=%s",
+                  d->hostname.data());
     }
 
     // not ok to proceed in any case

@@ -4,70 +4,70 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/01/14 18:50:00 $
-*  $Revision: 1.28 $
+*  $Author: smith $
+*  $Date: 2001/11/25 02:47:17 $
+*  $Revision: 1.29 $
 ************************************************************************* */
 
 #ifndef SPELLS_H
 #define SPELLS_H
 
 #define MAX_BUF_LENGTH              240
- 
+
 #define TYPE_UNDEFINED               -1
 #define SPELL_RESERVED_DBC            0
 #define SPELL_ARMOR                   1
 #define SPELL_TELEPORT                2
-#define SPELL_BLESS                   3 
-#define SPELL_BLINDNESS               4 
-#define SPELL_BURNING_HANDS           5 
-#define SPELL_CALL_LIGHTNING          6 
+#define SPELL_BLESS                   3
+#define SPELL_BLINDNESS               4
+#define SPELL_BURNING_HANDS           5
+#define SPELL_CALL_LIGHTNING          6
 #define SPELL_CHARM	              7
-#define SPELL_CHILL_TOUCH             8 
-#define SPELL_CLONE                   9 
+#define SPELL_CHILL_TOUCH             8
+#define SPELL_CLONE                   9
 #define SPELL_CHAIN_ELECTROCUTION    10
-#define SPELL_CONTROL_WEATHER        11 
-#define SPELL_CREATE_FOOD            12 
-#define SPELL_CREATE_WATER           13 
-#define SPELL_CURE_BLIND             14 
-#define SPELL_CURE_CRITIC            15 
-#define SPELL_CURE_LIGHT             16 
-#define SPELL_CURSE                  17 
+#define SPELL_CONTROL_WEATHER        11
+#define SPELL_CREATE_FOOD            12
+#define SPELL_CREATE_WATER           13
+#define SPELL_CURE_BLIND             14
+#define SPELL_CURE_CRITIC            15
+#define SPELL_CURE_LIGHT             16
+#define SPELL_CURSE                  17
 #define SPELL_FIRE_WIND              18
-#define SPELL_DETECT_INVISIBLE       19 
+#define SPELL_DETECT_INVISIBLE       19
 #define SPELL_FROST_CLOUD            20
-#define SPELL_DETECT_POISON          21 
+#define SPELL_DETECT_POISON          21
 #define SPELL_HARMFUL_TOUCH          22
-#define SPELL_EARTHQUAKE             23 
-#define SPELL_ENCHANT_WEAPON         24 
-#define SPELL_ENERGY_DRAIN           25 
-#define SPELL_FIREBALL               26 
+#define SPELL_EARTHQUAKE             23
+#define SPELL_ENCHANT_WEAPON         24
+#define SPELL_ENERGY_DRAIN           25
+#define SPELL_FIREBALL               26
 #define SPELL_RUPTURE                27
-#define SPELL_HEAL                   28 
-#define SPELL_INVISIBLE              29 
+#define SPELL_HEAL                   28
+#define SPELL_INVISIBLE              29
 #define SPELL_IMPLODE                30
-#define SPELL_LOCATE_OBJECT          31 
+#define SPELL_LOCATE_OBJECT          31
 #define SPELL_ACID_RAIN              32
-#define SPELL_POISON                 33 
+#define SPELL_POISON                 33
 #define SPELL_POISON_GAS             34
-#define SPELL_REMOVE_CURSE           35 
-#define SPELL_SANCTUARY              36 
-#define SPELL_SHOCKING_GRASP         37 
-#define SPELL_SLEEP                  38 
-#define SPELL_STRENGTH               39 
-#define SPELL_SUMMON                 40 
+#define SPELL_REMOVE_CURSE           35
+#define SPELL_SANCTUARY              36
+#define SPELL_SHOCKING_GRASP         37
+#define SPELL_SLEEP                  38
+#define SPELL_STRENGTH               39
+#define SPELL_SUMMON                 40
 #define SPELL_ELECTROCUTE            41
-#define SPELL_WORD_OF_RECALL         42 
-#define SPELL_REMOVE_POISON          43 
-#define SPELL_SENSE_LIFE             44 
+#define SPELL_WORD_OF_RECALL         42
+#define SPELL_REMOVE_POISON          43
+#define SPELL_SENSE_LIFE             44
 
-#define SKILL_SNEAK                  45 
-#define SKILL_HIDE                   46 
-#define SKILL_STEAL                  47 
-#define SKILL_BACKSTAB               48 
-#define SKILL_PICK_LOCK              49 
-#define SKILL_KICK                   50 
-#define SKILL_BASH                   51 
+#define SKILL_SNEAK                  45
+#define SKILL_HIDE                   46
+#define SKILL_STEAL                  47
+#define SKILL_BACKSTAB               48
+#define SKILL_PICK_LOCK              49
+#define SKILL_KICK                   50
+#define SKILL_BASH                   51
 #define SKILL_RESCUE                 52
 
 #define SPELL_IDENTIFY               53
@@ -169,7 +169,7 @@
 #define SKILL_BREW          144
 #define SKILL_TAN           145
 #define SKILL_PSIONIC_BLAST 146
- 
+
 #define SKILL_LAY_ON_HANDS  147
 #define SKILL_HOLY_WARCRY   148
 #define SKILL_BLESSING      149

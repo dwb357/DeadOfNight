@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.53 $
 */
 
 #include "structs.h"
@@ -28,8 +28,7 @@ int check_soundproof(char_data* ch);
 int check_nomagic(char_data* ch, int noisy = 1);
 struct time_info_data age(char_data* ch);
 
-inline int MobCountInRoom(room_data* rp)
-{
+inline int MobCountInRoom(room_data* rp) {
     return rp->people.size();
 }
 
@@ -61,21 +60,21 @@ int IsSusc(char_data* ch, int bit);
 void DevelopHatred(char_data* ch, char_data* vict);
 void GrowPlants(int nothing);
 void do_area_attack(int level, char_data* ch,
-		    void (*proc)(byte level, char_data* ch, int type,
-				 char_data* victim,
-				 obj_data* obj), int type);
+                    void (*proc)(byte level, char_data* ch, int type,
+                                 char_data* victim,
+                                 obj_data* obj), int type);
 void do_area_spell(int level, char_data* ch,
-		   void (*proc)(byte level, char_data* ch, int type,
-				char_data* victim,
-				obj_data* obj), int type);
+                   void (*proc)(byte level, char_data* ch, int type,
+                                char_data* victim,
+                                obj_data* obj), int type);
 int NoSummon(char_data* ch);
 void RestoreChar(char_data* ch);
 int HasObject(char_data* ch, int ob_num);
 void CallForGuard(char_data* ch, char_data* vict,
-		  int lev, int area);
+                  int lev, int area);
 int StandUp(char_data* ch);
 int CheckForBlockedMove(char_data* ch, int cmd,
-			char* arg, int room, int dir, int clss);
+                        char* arg, int room, int dir, int clss);
 char_data* char_holding(obj_data* obj);
 void FighterMove(char_data* ch);
 struct time_info_data mud_time_passed(time_t t2, time_t t1);
@@ -110,16 +109,16 @@ int total_exp(int level);
 
 int travel_check(char_data* ch, char_data* vict);
 int track_to_room(char_data* ch, int room_nr,
-		  int depth, int flags);
+                  int depth, int flags);
 int track_to_char(char_data* ch, char_data* vict,
-		  int depth, int flags);
+                  int depth, int flags);
 
 int GetRealLevel(char_data* ch);
 
 time_t file_mtime(const char* fname);
 
 int IsEncumbered(char_data *ch, int *encamt);
-int IsRacialEnviro(char_data *ch, room_data *from_here, 
+int IsRacialEnviro(char_data *ch, room_data *from_here,
                    room_data *to_here, int sect);
 
 int ScanAffects(char_data *ch, obj_data *o);
@@ -166,8 +165,8 @@ void ConditionMessages(char_data* ch);
 inline bool IsHungry(char_data* ch) {
     // vampires don't get hungry, just thirsty
     if(IsVampire(ch))
-	return false;
-    
+        return false;
+
     return ch->conditions[FULL] != -1 && ch->conditions[FULL] < 2;
 }
 
@@ -190,12 +189,11 @@ inline bool IsDrunk(char_data* ch) {
 
 int get_raw_con(char_data* ch);
 
-inline bool is_stealthy(char_data* looker, char_data* lookee)
-{
-    return (IS_SET(lookee->flags, PLR_STEALTH) && 
-	    GET_TRUST(lookee) > GET_TRUST(looker));
+inline bool is_stealthy(char_data* looker, char_data* lookee) {
+    return (IS_SET(lookee->flags, PLR_STEALTH) &&
+            GET_TRUST(lookee) > GET_TRUST(looker));
 }
-	
+
 void	CreateUndead(int room, int vnum);
 void	RaiseUndead(void);
 void	SettleUndead(void);

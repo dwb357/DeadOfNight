@@ -4,21 +4,20 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:50 $
-*  $Revision: 1.13 $
+*  $Author: smith $
+*  $Date: 2001/11/25 07:06:22 $
+*  $Revision: 1.14 $
 */
 
 #include "structs.h"
 
-struct command_info
-{
-  char* name;
-  int index;
-  dword minimum_position;
-  void (*command_pointer) (char_data *ch, const char *argument, int cmd);
-  byte minimum_level;
-  uqword godcmd;
+struct command_info {
+    char* name;
+    int index;
+    dword minimum_position;
+    void (*command_pointer) (char_data *ch, const char *argument, int cmd);
+    byte minimum_level;
+    uqword godcmd;
 };
 
 /* forward declaration of huge table, its at the end of this file,

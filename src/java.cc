@@ -3,9 +3,9 @@
 *  Usage : java special proc interface
 *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:16 $
-*  $Revision: 1.4 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:21:29 $
+*  $Revision: 1.5 $
 ************************************************************************* */
 
 #include "config.h"
@@ -39,14 +39,12 @@ jclass			gSpecialClass;
 
 #define MAIN_PROTO	"(Lcom/greenwing/mud/Mobile;[Ljava/lang/String;)V"
 
-void print_exception(char_data* ch, JNIEnv* env)
-{
+void print_exception(char_data* ch, JNIEnv* env) {
     env->ExceptionDescribe();
     env->ExceptionClear();
 }
 
-int java_vfprintf(FILE* fp, const char* fmt, va_list args)
-{
+int java_vfprintf(FILE* fp, const char* fmt, va_list args) {
     // format it up
     char buf[256];
     int len = vsnprintf(buf, sizeof(buf), fmt, args);
@@ -56,13 +54,12 @@ int java_vfprintf(FILE* fp, const char* fmt, va_list args)
 
     // print it to the char
     if(gJavaActor)
-	send_to_char(buf, gJavaActor);
+        send_to_char(buf, gJavaActor);
 
     return len;
 }
 
-void start_java(void)
-{
+void start_java(void) {
     print_log("Starting JVM");
 
     // we use 1.1 of the interface
@@ -103,15 +100,13 @@ void start_java(void)
     gRoomInit = gJNI->GetMethodID(gRoomClass, "<init>", "(I)V");
 }
 
-void kill_java(void)
-{
+void kill_java(void) {
     print_log("Killing JVM");
 
     (gJVM->functions->DestroyJavaVM)(gJVM);
 }
 
-void do_java(char_data *ch, char *argument, int cmd)
-{
+void do_java(char_data *ch, char *argument, int cmd) {
     char	buf[256] = "com.greenwing.mud.";
     jthrowable	error;
 
@@ -122,104 +117,100 @@ void do_java(char_data *ch, char *argument, int cmd)
 
     // find the actual class
     jclass	clazz = gJNI->FindClass(buf);
-    if((error = gJNI->ExceptionOccurred()) != NULL)
-    {
-    exception:
-	print_exception(ch, gJNI);
-	gJavaActor = NULL;
-	return;
+    if((error = gJNI->ExceptionOccurred()) != NULL) {
+exception:
+        print_exception(ch, gJNI);
+        gJavaActor = NULL;
+        return;
     }
 
     // get the main method to invoke
     jmethodID	method = gJNI->GetStaticMethodID(clazz, "main", MAIN_PROTO);
     if((error = gJNI->ExceptionOccurred()) != NULL)
-	goto exception;
+        goto exception;
 
     // count arguments
     int		argc;
     char*	arg;
     for(argc = 0, arg = argument ; *arg ; arg = get_quoted(arg, buf))
-	argc++;
+        argc++;
 
     // create the string vector
     jclass	string = gJNI->FindClass("java.lang.String");
     jobject	args = gJNI->NewObjectArray(argc, string, 0);
     if((error = gJNI->ExceptionOccurred()) != NULL)
-	goto exception;
+        goto exception;
 
     // create the individual strings
-    for(int i = 0 ; i < argc ; ++i)
-    {
-	// parse the next string
-	argument = get_quoted(argument, buf);
+    for(int i = 0 ; i < argc ; ++i) {
+        // parse the next string
+        argument = get_quoted(argument, buf);
 
-	// create the actual string
-	jobject string = gJNI->NewStringUTF(buf);
-	if((error = gJNI->ExceptionOccurred()) != NULL)
-	    goto exception;
+        // create the actual string
+        jobject string = gJNI->NewStringUTF(buf);
+        if((error = gJNI->ExceptionOccurred()) != NULL)
+            goto exception;
 
-	// stuff the string into the array
-	gJNI->SetObjectArrayElement(args, i, string);
-	if((error = gJNI->ExceptionOccurred()) != NULL)
-	    goto exception;
+        // stuff the string into the array
+        gJNI->SetObjectArrayElement(args, i, string);
+        if((error = gJNI->ExceptionOccurred()) != NULL)
+            goto exception;
     }
 
     // create the Mobile
     jobject	mob = JavaMobile(ch);
     if((error = gJNI->ExceptionOccurred()) != NULL)
-	goto exception;
+        goto exception;
 
     // call the target method
     gJNI->CallStaticVoidMethod(clazz, method, mob, args);
     if((error = gJNI->ExceptionOccurred()) != NULL)
-	goto exception;
+        goto exception;
 
     gJavaActor = NULL;
 }
 
 // create a java object for a game_data, pick an appropriate java
 // object depending on the actual object type
-jobject JavaObject(game_data* gd)
-{
-    switch(gd->type())
-    {
-    case DATATYPE_OBJ:	return JavaThing((obj_data*) gd);
-    case DATATYPE_CHAR:	return JavaMobile((char_data*) gd);
-    case DATATYPE_ROOM:	return JavaRoom((room_data*) gd);
-    default:		return NULL;
+jobject JavaObject(game_data* gd) {
+    switch(gd->type()) {
+    case DATATYPE_OBJ:
+        return JavaThing((obj_data*) gd);
+    case DATATYPE_CHAR:
+        return JavaMobile((char_data*) gd);
+    case DATATYPE_ROOM:
+        return JavaRoom((room_data*) gd);
+    default:
+        return NULL;
     }
 }
 
 // create a java object corresponding to a mobile
-jobject JavaMobile(char_data* ch)
-{
+jobject JavaMobile(char_data* ch) {
     if(!ch)
-	return NULL;
+        return NULL;
 
     return gJNI->NewObject(gMobileClass, gMobileInit, ch->Ident());
 }
 
 // create a java object corresponding to an object
-jobject JavaThing(obj_data* obj)
-{
+jobject JavaThing(obj_data* obj) {
     if(!obj)
-	return NULL;
+        return NULL;
 
     return gJNI->NewObject(gThingClass, gThingInit, obj->Ident());
 }
 
 // create a java object corresponding to an object
-jobject JavaRoom(room_data* rp)
-{
+jobject JavaRoom(room_data* rp) {
     if(!rp)
-	return NULL;
+        return NULL;
 
     return gJNI->NewObject(gThingClass, gThingInit, rp->number);
 }
 
 // create a java integer object corresponding to a mobile
-jobject JavaInteger(int value)
-{
+jobject JavaInteger(int value) {
     jclass	clazz = gJNI->FindClass("java/lang/Integer");
     jmethodID	init = gJNI->GetMethodID(clazz, "<init>", "(I)V");
 
@@ -241,9 +232,8 @@ jobject JavaInteger(int value)
 #define INIT_PROTO	"(Lcom/greenwing/mud/MudData;Ljava/lang/String;I)V"
 
 int java(game_data* targ, char_data *ch,
-	 OccurType type, int cmd, const void *arg,
-	 SpecialProc *sp)
-{
+         OccurType type, int cmd, const void *arg,
+         SpecialProc *sp) {
     // extract the actual java object
     jmethodID	method;
     jclass	clazz;
@@ -253,38 +243,36 @@ int java(game_data* targ, char_data *ch,
     jobject	obj = (jobject) sp->extra;
     jobject	extra = NULL;
 
-    if(type == occurInit)
-    {
-	// on an Init event we need to find and instantiate the java
-	// object itself
+    if(type == occurInit) {
+        // on an Init event we need to find and instantiate the java
+        // object itself
 
-	// get the class name
-	strncpy(buf, "com.greenwing.mud.",sizeof(buf));
-	argument = get_quoted((char*) arg, buf + strlen(buf));
+        // get the class name
+        strncpy(buf, "com.greenwing.mud.",sizeof(buf));
+        argument = get_quoted((char*) arg, buf + strlen(buf));
 
-	// find the actual class
-	clazz = gJNI->FindClass(buf);
-	if(gJNI->ExceptionOccurred())
-	{
-	exception:
-	    print_exception(ch, gJNI);
-	    sp->extra = 0;
-	    return rval;
-	}
+        // find the actual class
+        clazz = gJNI->FindClass(buf);
+        if(gJNI->ExceptionOccurred()) {
+exception:
+            print_exception(ch, gJNI);
+            sp->extra = 0;
+            return rval;
+        }
 
-	// find the init method
-	method = gJNI->GetMethodID(clazz, "<init>", INIT_PROTO);
-	if(gJNI->ExceptionOccurred())
-	    goto exception;
+        // find the init method
+        method = gJNI->GetMethodID(clazz, "<init>", INIT_PROTO);
+        if(gJNI->ExceptionOccurred())
+            goto exception;
 
-	// create and initialize the new object
-	obj = gJNI->NewObject(clazz, method, JavaObject(targ),
-			      gJNI->NewStringUTF(argument), sp);
-	if(gJNI->ExceptionOccurred())
-	    goto exception;
-	
-	// save it away for future reference
-	sp->extra = (int) gJNI->NewGlobalRef(obj);
+        // create and initialize the new object
+        obj = gJNI->NewObject(clazz, method, JavaObject(targ),
+                              gJNI->NewStringUTF(argument), sp);
+        if(gJNI->ExceptionOccurred())
+            goto exception;
+
+        // save it away for future reference
+        sp->extra = (int) gJNI->NewGlobalRef(obj);
     }
 
     // if there's no attached object (probably because the class
@@ -292,48 +280,47 @@ int java(game_data* targ, char_data *ch,
     // really do is nuke the special proc so we don't keep getting
     // called.
     if(!sp->extra)
-	return 0;
+        return 0;
 
     // handle events which have extra arguments
-    switch(type)
-    {
+    switch(type) {
     case occurCommand:
     case occurHuh:
-	// Command and Huh have a string argument to be passed
-	extra = gJNI->NewStringUTF(argument);
-	break;
+        // Command and Huh have a string argument to be passed
+        extra = gJNI->NewStringUTF(argument);
+        break;
 
     case occurReceive:
     case occurDropped:
     case occurPicked:
-	// Receive has a java object to be passed.  We call JavaThing
-	// to create the java object and pass it on.
-	extra = JavaThing((obj_data*) arg);
-	break;
+        // Receive has a java object to be passed.  We call JavaThing
+        // to create the java object and pass it on.
+        extra = JavaThing((obj_data*) arg);
+        break;
 
     case occurPay:
     case occurDamage:
-	// Pay and Damage have an extra integer parameter
-	extra = JavaInteger((int) arg);
-	break;
+        // Pay and Damage have an extra integer parameter
+        extra = JavaInteger((int) arg);
+        break;
     }
 
     // get the class from the object
     clazz = gJNI->GetObjectClass(obj);
     if(gJNI->ExceptionOccurred())
-	goto exception;
+        goto exception;
 
     // get it's Handle method
     method = gJNI->GetMethodID(clazz, "Handle", HANDLE_PROTO);
     if(gJNI->ExceptionOccurred())
-	goto exception;
+        goto exception;
 
     // invoke the Handle method
     rval = gJNI->CallIntMethod(obj, method,
-			       JavaObject(targ), JavaMobile(ch),
-			       type, cmd, extra);
+                               JavaObject(targ), JavaMobile(ch),
+                               type, cmd, extra);
     if(gJNI->ExceptionOccurred())
-	goto exception;
+        goto exception;
 
     // return the result of the Handle method
     return rval;

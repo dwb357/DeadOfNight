@@ -4,16 +4,15 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.11 $
+*  $Author: smith $
+*  $Date: 2001/11/25 07:06:22 $
+*  $Revision: 1.12 $
 */
 
 #include "structs.h"
 
 /* string blocks */
-class string_block
-{
+class string_block {
 public:
     // creation/destruction
     string_block(void);
@@ -22,9 +21,8 @@ public:
     // putting stuff in
     void load(const char* filename);
     void append(const char* str);
-    void append(const sstring_t& str)
-    {
-	append(str.data());
+    void append(const sstring_t& str) {
+        append(str.data());
     }
     void center(const char* str, int width);
     int printf(const char* fmt, ...);
@@ -42,7 +40,9 @@ public:
     int is_empty(void);
 
 protected:
-    int available(void) const { return (size - cur); }
+    int available(void) const {
+        return (size - cur);
+    }
     void require(int need);
 
 private:

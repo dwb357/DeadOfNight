@@ -6,9 +6,9 @@
 *  Usage: Prototypes for the common functions in comm.c                   *
 * Copyright 1998-2001 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/05/20 01:32:02 $
-*  $Revision: 1.11 $
+*  $Author: smith $
+*  $Date: 2001/11/25 07:06:22 $
+*  $Revision: 1.12 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -20,7 +20,7 @@ void send_to_except(const char *messg, char_data *ch);
 void send_to_room(const char *messg, int room);
 void send_to_room_except(const char *messg, int room, char_data *ch);
 void send_to_room_except_two(const char *messg, int room,
-			     char_data *ch1, char_data *ch2);
+                             char_data *ch1, char_data *ch2);
 void send_to_outdoor(const char* messg);
 void send_to_indoor(const char* messg);
 void perform_to_all(const char *messg, char_data *ch);
@@ -29,11 +29,11 @@ void perform_complex(char_data *ch1, char_data *ch2,
                      const char *mess, byte mess_type, bool hide);
 
 void act(const char *str, int hide_invisible, char_data *ch,
-	 obj_data *obj, const void *vict_obj, int type);
+         obj_data *obj, const void *vict_obj, int type);
 void expand_act(char_data* to, const char* str,
-		char* buf, int buf_len,
-		char_data* ch, obj_data* obj,
-		const void* vict_obj);
+                char* buf, int buf_len,
+                char_data* ch, obj_data* obj,
+                const void* vict_obj);
 
 void sub_write(char *arg, char_data *ch, byte find_invis, byte targets);
 
@@ -95,7 +95,7 @@ extern game_list<descriptor_data*> descriptor_list;
 
 #define EACH_DESCRIPTOR(desc) \
 	LIVE_IN_LIST(descriptor_data, desc, descriptor_list)
-	
+
 extern long Uptime;
 extern int pulse;
 extern int no_specials;

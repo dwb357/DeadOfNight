@@ -5,9 +5,9 @@
 *
 *  Usage: contains functions ns lookup and ident
 *
-*  $Author: dwb $
-*  $Date: 2001/04/19 03:19:31 $
-*  $Revision: 1.22 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.23 $
 **************************************************************************/
 
 #include "config.h"
@@ -46,17 +46,16 @@ extern void	printhostaddr(struct in_addr* addr, char* buf);
 
 extern descriptor_data*	find_ns_desc(process_t* proc);
 
-int name_server_died(process_t* proc)
-{
+int name_server_died(process_t* proc) {
     struct descriptor_data *d;
-  
+
     if (proc->status) {
-	print_log("name server %d died(%d)", proc->pid, proc->status);
+        print_log("name server %d died(%d)", proc->pid, proc->status);
     }
 
     if((d = find_ns_desc(proc)) != NULL)
-	finish_name_server(d);
-    
+        finish_name_server(d);
+
     return 0;
 }
 
@@ -71,8 +70,7 @@ bool	start_name_server(
     descriptor_data* desc,
     sockaddr_in* local,
     sockaddr_in* remote
-)
-{
+) {
     char	myPort[32];
     char	hisPort[32];
     process_t*	ns_proc;
@@ -82,87 +80,76 @@ bool	start_name_server(
 
     desc->hostname = inet_ntoa(remote->sin_addr);
     snprintf(hisPort, sizeof(hisPort),  "%d", ntohs(remote->sin_port));
-    
+
     if ((ns_proc = process_create(NULL,
-				  &name_server_died,
-				  &name_server_input,
-				  &name_server_error,
-				  IDENT,
-				  "ident",
-				  localHost.data(),
-				  myPort, 
-				  desc->hostname.data(), 
-				  hisPort,
-				  NULL)) == NULL)
-    {
-	log("Couldn't launch name server");
-	set_connected(desc, CON_GREETING);
-    }
-    else
-    {
-	desc->ns_proc = ns_proc;
-	set_connected(desc, CON_IDENTD);
+                                  &name_server_died,
+                                  &name_server_input,
+                                  &name_server_error,
+                                  IDENT,
+                                  "ident",
+                                  localHost.data(),
+                                  myPort,
+                                  desc->hostname.data(),
+                                  hisPort,
+                                  NULL)) == NULL) {
+        log("Couldn't launch name server");
+        set_connected(desc, CON_GREETING);
+    } else {
+        desc->ns_proc = ns_proc;
+        set_connected(desc, CON_IDENTD);
     }
 
     return false;
 }
 
 
-void finish_name_server(struct descriptor_data* desc)
-{
+void finish_name_server(struct descriptor_data* desc) {
     if(!desc)
-	return;
-    
+        return;
+
     desc->ns_proc = NULL;
 
-    if(BanCheck(desc, checkConnect))
-    {
-	SEND_TO_Q("Your site has been banned.\n\r", desc);
-	set_connected(desc, CON_DISCONNECT);
-    }
-    else
-	set_connected(desc, CON_GREETING);
+    if(BanCheck(desc, checkConnect)) {
+        SEND_TO_Q("Your site has been banned.\n\r", desc);
+        set_connected(desc, CON_DISCONNECT);
+    } else
+        set_connected(desc, CON_GREETING);
 }
 
 
-int name_server_input(process_t* proc, char* buf, int len)
-{
+int name_server_input(process_t* proc, char* buf, int len) {
     struct descriptor_data *d;
 
     if(buf)
-	buf[len - 1] = 0;
-	
-    if((d = find_ns_desc(proc)) != NULL)
-    {
-	d->hostname = buf;
+        buf[len - 1] = 0;
 
-	finish_name_server(d);
+    if((d = find_ns_desc(proc)) != NULL) {
+        d->hostname = buf;
+
+        finish_name_server(d);
     }
     return 0;
 }
 
 
-int name_server_error(process_t* proc, char* buf, int len)
-{
+int name_server_error(process_t* proc, char* buf, int len) {
     descriptor_data*	d;
-    
+
     buf[len - 1] = 0;
     print_log("ns_error: %s", buf);
 
     if((d = find_ns_desc(proc)) != NULL)
-	finish_name_server(d);
-  
+        finish_name_server(d);
+
     return 0;
 }
 
-descriptor_data*	find_ns_desc(process_t* proc)
-{
+descriptor_data*	find_ns_desc(process_t* proc) {
     descriptor_data*	d;
-    
-    EACH_DESCRIPTOR(d)
-    {
-	if (d->ns_proc == proc)
-	    return d;
+
+    EACH_DESCRIPTOR(d) {
+        if (d->ns_proc == proc)
+            return d;
     }
     END;
 
@@ -170,20 +157,18 @@ descriptor_data*	find_ns_desc(process_t* proc)
 }
 
 /* print an internet host address prettily */
-void printhost(struct in_addr* addr, char* buf)
-{
-  struct hostent	*h;
-  const char	*s;
+void printhost(struct in_addr* addr, char* buf) {
+    struct hostent	*h;
+    const char	*s;
 
-  h = gethostbyaddr((char*) addr, sizeof(*addr),AF_INET);
-  s = (h==NULL) ? 0 : h->h_name;
+    h = gethostbyaddr((char*) addr, sizeof(*addr),AF_INET);
+    s = (h==NULL) ? 0 : h->h_name;
 
-  strcpy(buf, s ? s : inet_ntoa(*addr));
+    strcpy(buf, s ? s : inet_ntoa(*addr));
 }
 
 /* print an internet host address prettily */
-void printhostaddr(struct in_addr* addr, char* buf)
-{
-  strcpy(buf, inet_ntoa(*addr));
+void printhostaddr(struct in_addr* addr, char* buf) {
+    strcpy(buf, inet_ntoa(*addr));
 }
 

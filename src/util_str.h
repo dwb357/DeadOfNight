@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.18 $
 */
 
 #define str_dup(str)	__strdup(str, __FILE__, __LINE__)
@@ -41,7 +41,7 @@ int is_abbrev(const char *arg1, const char *arg2);
 int is_number(char* str);
 int search_block(const char *arg, const char **list, bool exact);
 int old_search_block(const char *argument,int begin,int length,
-		     const char **list,int mode);
+                     const char **list,int mode);
 int wildcmp(const char *s1, const char *s2);
 int newstrlen(const char* str);
 char* strn_cat(char* dest, const char* src, int max);

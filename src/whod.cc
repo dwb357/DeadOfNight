@@ -7,8 +7,8 @@
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2001/12/09 14:23:28 $						  *
-*  $Revision: 1.12 $							  *
+*  $Date: 2002/01/18 15:21:30 $						  *
+*  $Revision: 1.13 $							  *
 \************************************************************************/
 
 #include "config.h"
@@ -113,97 +113,96 @@ static int    whod_port;
  * Returns    : --
  * Description: MUD command to set the mode of the WHOD-connection according
  *              to the command string.                                  */
-void do_whod (struct char_data *ch, const char *arg, int cmd) 
-{
-  char buf [256];
-  char tmp [MAX_STRING_LENGTH];
-  int  bit;
+void do_whod (struct char_data *ch, const char *arg, int cmd) {
+    char buf [256];
+    char tmp [MAX_STRING_LENGTH];
+    int  bit;
 
-  static const char *modes[] = {
-    "name",
-    "class",
-    "level",
-    "title",
-    "wizinvis",
-    "site",
-    "wizlevel",
-    "on",
-    "off",
-    "\n"
-    };
+    static const char *modes[] = {
+                                     "name",
+                                     "class",
+                                     "level",
+                                     "title",
+                                     "wizinvis",
+                                     "site",
+                                     "wizlevel",
+                                     "on",
+                                     "off",
+                                     "\n"
+                                 };
 
-  if(!USE_whod)
-      return;
-  
-  half_chop(arg, buf, tmp);
-  if (!*buf) {
-    send_to_char("Current WHOD mode:\n\r------------------\n\r", ch);
-    sprintbit((long) whod_mode,modes, buf);
-    strncat(buf,"\n\r",sizeof(buf));
-    send_to_char(buf,ch);
-    return;
-  }
-  
-  if ((bit = old_search_block(buf,0,strlen(buf),modes,FALSE)) == -1) {
-    send_to_char("That mode does not exist.\n\rAvailable modes are:\n\r", ch);
-    *buf='\0';
-    for (bit = 0; *modes [bit] != '\n'; bit++) {
-      strncat(buf,modes[bit],sizeof(buf));
-      strncat(buf," ",sizeof(buf));
-    }
-    strncat(buf,"\n\r",sizeof(buf));
-    send_to_char(buf,ch);
-    return;
-  }
+    if(!USE_whod)
+        return;
 
-  bit--; /* Is bit no + 1 */
-  if (SHOW_ON == 1<<bit) {
-    if (IS_SET(whod_mode,SHOW_ON))
-      send_to_char("WHOD already turned on.\n\r",ch);
-    else {
-      if (IS_SET(whod_mode,SHOW_OFF)) {
-	REMOVE_BIT(whod_mode,SHOW_OFF);
-	SET_BIT(whod_mode,SHOW_ON);
-	send_to_char("WHOD turned on.\n\r",ch);
-	print_log("WHOD turned on by %s.",GET_NAME(ch));
-      }
-    }
-  } else {
-    if (SHOW_OFF == 1<<bit) {
-      if (IS_SET(whod_mode,SHOW_OFF))
-        send_to_char("WHOD already turned off.\n\r",ch);
-      else {
-	if (IS_SET(whod_mode,SHOW_ON)) {
-	  REMOVE_BIT(whod_mode,SHOW_ON);
-	  SET_BIT(whod_mode,SHOW_OFF);
-          send_to_char("WHOD turned off.\n\r",ch);
-          print_log("WHOD turned off by %s.",GET_NAME(ch));
-	}
-      }
-    } else {
-      if (IS_SET(whod_mode,1<<bit)) {
-	  snprintf(buf, sizeof(buf), "%s will not be shown on WHOD.\n\r",modes[bit]);
-	*buf = toupper(*buf);
+    half_chop(arg, buf, tmp);
+    if (!*buf) {
+        send_to_char("Current WHOD mode:\n\r------------------\n\r", ch);
+        sprintbit((long) whod_mode,modes, buf);
+        strncat(buf,"\n\r",sizeof(buf));
         send_to_char(buf,ch);
-	snprintf(buf, sizeof(buf),  "%s removed from WHOD by %s.", modes [bit],GET_NAME(ch));
-	*buf = toupper(*buf);
-        LOG(buf);
-        REMOVE_BIT(whod_mode,1<<bit);
         return;
-      } else {
-	  snprintf(buf, sizeof(buf), "%s will now be shown on WHOD.\n\r",modes[bit]);
-	*buf = toupper(*buf);
-        send_to_char(buf, ch);
-	snprintf(buf, sizeof(buf), "%s added to WHOD by %s.",modes[bit],GET_NAME(ch));
-	*buf = toupper(*buf);
-        LOG(buf);
-        SET_BIT(whod_mode,1<<bit);
-        return;
-      }
     }
-  }
 
-  return;
+    if ((bit = old_search_block(buf,0,strlen(buf),modes,FALSE)) == -1) {
+        send_to_char("That mode does not exist.\n\rAvailable modes are:\n\r", ch);
+        *buf='\0';
+        for (bit = 0; *modes [bit] != '\n'; bit++) {
+            strncat(buf,modes[bit],sizeof(buf));
+            strncat(buf," ",sizeof(buf));
+        }
+        strncat(buf,"\n\r",sizeof(buf));
+        send_to_char(buf,ch);
+        return;
+    }
+
+    bit--; /* Is bit no + 1 */
+    if (SHOW_ON == 1<<bit) {
+        if (IS_SET(whod_mode,SHOW_ON))
+            send_to_char("WHOD already turned on.\n\r",ch);
+        else {
+            if (IS_SET(whod_mode,SHOW_OFF)) {
+                REMOVE_BIT(whod_mode,SHOW_OFF);
+                SET_BIT(whod_mode,SHOW_ON);
+                send_to_char("WHOD turned on.\n\r",ch);
+                print_log("WHOD turned on by %s.",GET_NAME(ch));
+            }
+        }
+    } else {
+        if (SHOW_OFF == 1<<bit) {
+            if (IS_SET(whod_mode,SHOW_OFF))
+                send_to_char("WHOD already turned off.\n\r",ch);
+            else {
+                if (IS_SET(whod_mode,SHOW_ON)) {
+                    REMOVE_BIT(whod_mode,SHOW_ON);
+                    SET_BIT(whod_mode,SHOW_OFF);
+                    send_to_char("WHOD turned off.\n\r",ch);
+                    print_log("WHOD turned off by %s.",GET_NAME(ch));
+                }
+            }
+        } else {
+            if (IS_SET(whod_mode,1<<bit)) {
+                snprintf(buf, sizeof(buf), "%s will not be shown on WHOD.\n\r",modes[bit]);
+                *buf = toupper(*buf);
+                send_to_char(buf,ch);
+                snprintf(buf, sizeof(buf),  "%s removed from WHOD by %s.", modes [bit],GET_NAME(ch));
+                *buf = toupper(*buf);
+                LOG(buf);
+                REMOVE_BIT(whod_mode,1<<bit);
+                return;
+            } else {
+                snprintf(buf, sizeof(buf), "%s will now be shown on WHOD.\n\r",modes[bit]);
+                *buf = toupper(*buf);
+                send_to_char(buf, ch);
+                snprintf(buf, sizeof(buf), "%s added to WHOD by %s.",modes[bit],GET_NAME(ch));
+                *buf = toupper(*buf);
+                LOG(buf);
+                SET_BIT(whod_mode,1<<bit);
+                return;
+            }
+        }
+    }
+
+    return;
 }
 
 
@@ -215,8 +214,7 @@ void do_whod (struct char_data *ch, const char *arg, int cmd)
  * Returns    : --
  * Description: Opens the WHOD port and sets the state of WHO-daemon to
   		OPEN							 */
-void init_whod(int port)
-{
+void init_whod(int port) {
     whod_port = port+1;
     LOG("WHOD port opened.");
     s=init_socket(whod_port);
@@ -228,21 +226,19 @@ void init_whod(int port)
  * Returns    : --
  * Description: Closes the WHOD port and sets the state of WHO-daemon to
  *              CLOSED.                                                  */
-void close_whod (void)
-{
-  if (state != WHOD_CLOSED) {
-    state = WHOD_CLOSED ;
-    close(s);
-    LOG("WHOD port closed.");
-  }
+void close_whod (void) {
+    if (state != WHOD_CLOSED) {
+        state = WHOD_CLOSED ;
+        close(s);
+        LOG("WHOD port closed.");
+    }
 }
 
 /* Function   : whod_loop
  * Parameters : --
  * Returns    : --
  * Description: Serves incoming WHO calls.                              */
-void whod_loop(void)
-{
+void whod_loop(void) {
     int	  nfound, players = 0, gods = 0;
     size_t size;
     int		i;
@@ -261,210 +257,187 @@ void whod_loop(void)
     static  char clss[MAX_CLASS] = {'M','C','W','T','P','D','S','R','H'};
 
     switch (state) {
-	/****************************************************************/
+        /****************************************************************/
     case WHOD_OPENING:
-	s = init_socket(whod_port);
-	LOG("WHOD port opened.");
-	state = WHOD_OPEN;
-	break;
+        s = init_socket(whod_port);
+        LOG("WHOD port opened.");
+        state = WHOD_OPEN;
+        break;
 
-	/****************************************************************/
+        /****************************************************************/
     case WHOD_OPEN:
-    
-	timeout.tv_sec = 0;
-	timeout.tv_usec = 100;
-    
-	FD_ZERO(&in);
-	FD_SET(s, &in);
 
-	nfound = select(s+1, &in, 0, 0, &timeout);
+        timeout.tv_sec = 0;
+        timeout.tv_usec = 100;
 
-	if (FD_ISSET(s,&in))
-	{
-	    size = sizeof(newaddr);
-	    getsockname(s,(struct sockaddr*) &newaddr,&size); 
+        FD_ZERO(&in);
+        FD_SET(s, &in);
 
-	    if ((newdesc = accept(s,(struct sockaddr*) &newaddr,&size)) < 0)
-	    {
-		perror("WHOD - Accept");
-		return;
-	    }
+        nfound = select(s+1, &in, 0, 0, &timeout);
+
+        if (FD_ISSET(s,&in)) {
+            size = sizeof(newaddr);
+            getsockname(s,(struct sockaddr*) &newaddr,&size);
+
+            if ((newdesc = accept(s,(struct sockaddr*) &newaddr,&size)) < 0) {
+                perror("WHOD - Accept");
+                return;
+            }
 
             /* find info */
-            if (getpeername(newdesc, (struct sockaddr*) &newaddr, &size) < 0)
-            {
-              perror("getpeername");
-              return;
-            }
-            else if(SITELOCK)
-            {
-              printhost(&newaddr.sin_addr, temphost);
-              printhostaddr(&newaddr.sin_addr, temphostaddr);
-	      for(i = 0 ; i < numberhosts ; i++)
-	      {
-                  if (wildcmp(hostlist[i],temphost))
-                  {
-		      write_to_descriptor(newdesc,"Your site has been banned.\n\r"
-					  );
-		      print_slog("Host (%s) denied, under restriction (%s)",
-			      temphost, hostlist[i]);
-		      close(newdesc);
-		      return;
-                  }
-              }
+            if (getpeername(newdesc, (struct sockaddr*) &newaddr, &size) < 0) {
+                perror("getpeername");
+                return;
+            } else if(SITELOCK) {
+                printhost(&newaddr.sin_addr, temphost);
+                printhostaddr(&newaddr.sin_addr, temphostaddr);
+                for(i = 0 ; i < numberhosts ; i++) {
+                    if (wildcmp(hostlist[i],temphost)) {
+                        write_to_descriptor(newdesc,"Your site has been banned.\n\r"
+                                           );
+                        print_slog("Host (%s) denied, under restriction (%s)",
+                                   temphost, hostlist[i]);
+                        close(newdesc);
+                        return;
+                    }
+                }
             }
 
-	    if ((hent = gethostbyaddr((char*) &newaddr.sin_addr,
-				     sizeof(newaddr.sin_addr),AF_INET)))
-		print_log("WHO request from %s served.",hent->h_name);
-	    else {
-		hostlong = htonl(newaddr.sin_addr.s_addr); 
-		print_log("WHO request from %ld.%ld.%ld.%ld served.", 
-			(hostlong & 0xff000000) >>24,
-			(hostlong & 0x00ff0000) >>16, 
-			(hostlong & 0x0000ff00) >>8,
-			(hostlong & 0x000000ff) >>0);
-	    }
+            if ((hent = gethostbyaddr((char*) &newaddr.sin_addr,
+                                      sizeof(newaddr.sin_addr),AF_INET)))
+                print_log("WHO request from %s served.",hent->h_name);
+            else {
+                hostlong = htonl(newaddr.sin_addr.s_addr);
+                print_log("WHO request from %ld.%ld.%ld.%ld served.",
+                          (hostlong & 0xff000000) >>24,
+                          (hostlong & 0x00ff0000) >>16,
+                          (hostlong & 0x0000ff00) >>8,
+                          (hostlong & 0x000000ff) >>0);
+            }
 
-	    snprintf(buf, sizeof(buf), "\n\r***  Active players on %s:\n\r\n\r",MUDNAME);
+            snprintf(buf, sizeof(buf), "\n\r***  Active players on %s:\n\r\n\r",MUDNAME);
 
-	    EACH_CHARACTER(ch)
-	    {
-		if ((! IS_NPC(ch)) && (DISPLAY_LINKDEAD || ch->desc))
-		{
-		    if ( (IS_SET(SHOW_INVIS,whod_mode) &&
-			 (GET_MAX_LEVEL(ch) < WIZ_MIN_INVIS)) ||
-			(ch->invis_level == 0) )
-		    {
-		        tmp[0]='\0';
-			if (IS_SET((SHOW_LEVEL | SHOW_CLASS),whod_mode))
-			{
-			    strncat(buf,"[",sizeof(buf));
-			    if (!IS_SET(SHOW_WIZLEVEL,whod_mode) &&
-				(GET_MAX_LEVEL(ch) >= WIZ_MIN_LEVEL))
-			    {
-				if (IS_SET(SHOW_LEVEL,whod_mode) &&
-				    IS_SET(SHOW_CLASS,whod_mode))
-				    strncat(tmp,"-GOD-",sizeof(buf));
-				else strncat(tmp,"GOD",sizeof(buf));
-			    }
-			    else
-			    {
-				if (IS_SET(SHOW_CLASS,whod_mode))
-				{
-				  plyr_class=GET_CLASS(ch);
-				  for(i=0;i<MAX_CLASS;i++)
-				  {
-				    if(IS_SET(1<<i,plyr_class))
-				    {
-				      snprintf(tmpbuf,sizeof(tmpbuf),
-					       "%c",clss[i]);
-				      strncat(tmp,tmpbuf,sizeof(tmp));
-				    }
-				  }
-				}
-				if (IS_SET(SHOW_CLASS,whod_mode) &&
-				    IS_SET(SHOW_LEVEL,whod_mode))
-				{
-				    strncat(tmp," ",sizeof(tmp));
-				}
-				if (IS_SET(SHOW_LEVEL,whod_mode))
-				{
-				  snprintf(tmpbuf,sizeof(tmpbuf),
-					   "%2d",GET_MAX_LEVEL(ch));
-				  strncat(tmp,tmpbuf,sizeof(tmp));
-				}
-			    }
-			    spaces=(8-strlen(tmp))/2;
-         		    for(i=1;i<(8-spaces-(int)strlen(tmp));i++)
-			      strncat(buf," ",sizeof(buf));
-			    strncat(buf,tmp,sizeof(buf));
-			    for(i=1;i<spaces;i++)
-			      strncat(buf," ",sizeof(buf));
-			    strncat(buf,"] ",sizeof(buf));
-			}
+            EACH_CHARACTER(ch) {
+                if ((! IS_NPC(ch)) && (DISPLAY_LINKDEAD || ch->desc)) {
+                    if ( (IS_SET(SHOW_INVIS,whod_mode) &&
+                            (GET_MAX_LEVEL(ch) < WIZ_MIN_INVIS)) ||
+                            (ch->invis_level == 0) ) {
+                        tmp[0]='\0';
+                        if (IS_SET((SHOW_LEVEL | SHOW_CLASS),whod_mode)) {
+                            strncat(buf,"[",sizeof(buf));
+                            if (!IS_SET(SHOW_WIZLEVEL,whod_mode) &&
+                                    (GET_MAX_LEVEL(ch) >= WIZ_MIN_LEVEL)) {
+                                if (IS_SET(SHOW_LEVEL,whod_mode) &&
+                                        IS_SET(SHOW_CLASS,whod_mode))
+                                    strncat(tmp,"-GOD-",sizeof(buf));
+                                else
+                                    strncat(tmp,"GOD",sizeof(buf));
+                            } else {
+                                if (IS_SET(SHOW_CLASS,whod_mode)) {
+                                    plyr_class=GET_CLASS(ch);
+                                    for(i=0;i<MAX_CLASS;i++) {
+                                        if(IS_SET(1<<i,plyr_class)) {
+                                            snprintf(tmpbuf,sizeof(tmpbuf),
+                                                     "%c",clss[i]);
+                                            strncat(tmp,tmpbuf,sizeof(tmp));
+                                        }
+                                    }
+                                }
+                                if (IS_SET(SHOW_CLASS,whod_mode) &&
+                                        IS_SET(SHOW_LEVEL,whod_mode)) {
+                                    strncat(tmp," ",sizeof(tmp));
+                                }
+                                if (IS_SET(SHOW_LEVEL,whod_mode)) {
+                                    snprintf(tmpbuf,sizeof(tmpbuf),
+                                             "%2d",GET_MAX_LEVEL(ch));
+                                    strncat(tmp,tmpbuf,sizeof(tmp));
+                                }
+                            }
+                            spaces=(8-strlen(tmp))/2;
+                            for(i=1;i<(8-spaces-(int)strlen(tmp));i++)
+                                strncat(buf," ",sizeof(buf));
+                            strncat(buf,tmp,sizeof(buf));
+                            for(i=1;i<spaces;i++)
+                                strncat(buf," ",sizeof(buf));
+                            strncat(buf,"] ",sizeof(buf));
+                        }
 
-			if(IS_SET(SHOW_NAME,whod_mode))
-			{
-			  snprintf(tmp,sizeof(tmp),"%-16s",GET_REAL_NAME(ch));
-			  strncat(buf,tmp,sizeof(buf));
-			}
-			
-			    
+                        if(IS_SET(SHOW_NAME,whod_mode)) {
+                            snprintf(tmp,sizeof(tmp),"%-16s",GET_REAL_NAME(ch));
+                            strncat(buf,tmp,sizeof(buf));
+                        }
 
-			if (IS_SET(SHOW_TITLE,whod_mode))
-			{
-			    strncat(buf," ",sizeof(buf));
-			    strncat(buf,GET_TITLE(ch),sizeof(buf));
-			}
-			if (IS_SET(SHOW_SITE,whod_mode))
-			{
-			  if (ch->desc)
-			    if (ch->desc->hostname) {
-			      snprintf(tmp,sizeof(tmp),
-				       " [%s]",ch->desc->hostname.data());
-			    }
-			    else
-			      snprintf(tmp,sizeof(tmp),
-				       " [ ** Unknown ** ]");
-			  else
-			    snprintf(tmp,sizeof(tmp)," [ ** Unknown ** ]");
-			  strncat(buf,tmp,sizeof(buf));
-			}
-	      
-			strncat(buf,"\n\r",sizeof(buf));
-			if (GET_MAX_LEVEL(ch) >= WIZ_MIN_LEVEL)
-			    gods++;
-			else
-			    players++;
-			WRITE (newdesc, buf);
-			*buf='\0';
-		    }
-		}
-	    }
-	    END;
-	    snprintf(tmp,sizeof(tmp),
-		     "\n\rPlayers : %d     Gods : %d\n\r\n\r",players,gods);
-	    strncat(buf, tmp,sizeof(buf));
-	
-	    WRITE(newdesc,buf);
 
-	    disconnect_time = time(NULL) + WHOD_DELAY_TIME;
 
-	    state = WHOD_DELAY;
-	}
-	else
-	    if (IS_SET(SHOW_OFF,whod_mode))
-		state = WHOD_CLOSING;
-    
-	break;
+                        if (IS_SET(SHOW_TITLE,whod_mode)) {
+                            strncat(buf," ",sizeof(buf));
+                            strncat(buf,GET_TITLE(ch),sizeof(buf));
+                        }
+                        if (IS_SET(SHOW_SITE,whod_mode)) {
+                            if (ch->desc)
+                                if (ch->desc->hostname) {
+                                    snprintf(tmp,sizeof(tmp),
+                                             " [%s]",ch->desc->hostname.data());
+                                } else
+                                    snprintf(tmp,sizeof(tmp),
+                                             " [ ** Unknown ** ]");
+                            else
+                                snprintf(tmp,sizeof(tmp)," [ ** Unknown ** ]");
+                            strncat(buf,tmp,sizeof(buf));
+                        }
 
-	/*************************************************************************/
+                        strncat(buf,"\n\r",sizeof(buf));
+                        if (GET_MAX_LEVEL(ch) >= WIZ_MIN_LEVEL)
+                            gods++;
+                        else
+                            players++;
+                        WRITE (newdesc, buf);
+                        *buf='\0';
+                    }
+                }
+            }
+            END;
+            snprintf(tmp,sizeof(tmp),
+                     "\n\rPlayers : %d     Gods : %d\n\r\n\r",players,gods);
+            strncat(buf, tmp,sizeof(buf));
+
+            WRITE(newdesc,buf);
+
+            disconnect_time = time(NULL) + WHOD_DELAY_TIME;
+
+            state = WHOD_DELAY;
+        } else
+            if (IS_SET(SHOW_OFF,whod_mode))
+                state = WHOD_CLOSING;
+
+        break;
+
+        /*************************************************************************/
     case WHOD_DELAY:
-	if (time(NULL) >= disconnect_time) 
-	    state = WHOD_END;
-	break;
+        if (time(NULL) >= disconnect_time)
+            state = WHOD_END;
+        break;
 
-	/****************************************************************/
+        /****************************************************************/
     case WHOD_END:
-	close(newdesc);
-	if (IS_SET(whod_mode,SHOW_OFF))
-	    state = WHOD_CLOSING;
-	else
-	    state = WHOD_OPEN;
-	break;
-    
-	/****************************************************************/
-    case WHOD_CLOSING:
-	close_whod();
-	state = WHOD_CLOSED ;
-	break;
+        close(newdesc);
+        if (IS_SET(whod_mode,SHOW_OFF))
+            state = WHOD_CLOSING;
+        else
+            state = WHOD_OPEN;
+        break;
 
-	/****************************************************************/
+        /****************************************************************/
+    case WHOD_CLOSING:
+        close_whod();
+        state = WHOD_CLOSED ;
+        break;
+
+        /****************************************************************/
     case WHOD_CLOSED:
-	if (IS_SET(whod_mode,SHOW_ON))
-	    state = WHOD_OPENING;
-	break;
+        if (IS_SET(whod_mode,SHOW_ON))
+            state = WHOD_OPENING;
+        break;
 
     }
     return;
@@ -475,9 +448,9 @@ void whod_loop(void)
 /* ***  availeble too.						     *** */
 /*
 WHOD
-
+ 
 The who daemon is run a seperate port. The following commands exists:
-
+ 
 name    : Toggles peoples name on/off the list (useless)
 class   : Toggles peoples level on/off the list
 title   : Toggles peoples title on/off the list
@@ -486,7 +459,7 @@ site    : Toggles peoples site names on/off the list
 wizlevel: Toggles whether or not to show wizards class and level
 on      : Turns the whod on, and thereby opens the port
 off     : Turns the whod off, and thereby closes the port
-
+ 
 NOTE:     The on/off feature is only made to use, if someone starts polling
 	a few times a second or the like, and thereby abusing the net. You
 	might then want to shut down the daemon for 15 minutes or so.

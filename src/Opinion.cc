@@ -3,8 +3,8 @@
   * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:01 $
-*  $Revision: 1.14.2.1 $
+*  $Date: 2002/01/14 06:20:34 $
+*  $Revision: 1.15 $
 */
 
 #include "config.h"
@@ -28,91 +28,83 @@
 
 #include <algorithm>
 
-void FreeHates(char_data *ch)
-{
+void FreeHates(char_data *ch) {
     ch->hates.clist.erase(ch->hates.clist.begin(), ch->hates.clist.end());
 }
 
-void FreeFears(char_data *ch)
-{
+void FreeFears(char_data *ch) {
     ch->fears.clist.erase(ch->fears.clist.begin(), ch->fears.clist.end());
 }
 
 
-int RemHated(char_data *ch, char_data *pud) 
-{
-    if (pud)
-    {
-	vector<CHARACTER, ptrfree>::iterator	it = find(ch->hates.clist.begin(),
-						  ch->hates.clist.end(),
-						  pud->Ident());
+int RemHated(char_data *ch, char_data *pud) {
+    if (pud) {
+        vector<CHARACTER, ptrfree>::iterator	it = find(ch->hates.clist.begin(),
+                ch->hates.clist.end(),
+                pud->Ident());
 
-	if(it != ch->hates.clist.end())
-	    ch->hates.clist.erase(it);
-    } 
+        if(it != ch->hates.clist.end())
+            ch->hates.clist.erase(it);
+    }
 
     if (ch->hates.clist.empty())
-	REMOVE_BIT(ch->hatefield, HATE_CHAR);
+        REMOVE_BIT(ch->hatefield, HATE_CHAR);
 
     if (!ch->hatefield)
-	REMOVE_BIT(ch->mob_act, ACT_HATEFUL);
+        REMOVE_BIT(ch->mob_act, ACT_HATEFUL);
 
     return((pud) ? TRUE : FALSE);
 }
 
-int RemFeared(char_data *ch, char_data *pud) 
-{
-    if (pud)
-    {
-	vector<CHARACTER, ptrfree>::iterator	it = find(ch->fears.clist.begin(),
-						  ch->fears.clist.end(),
-						  pud->Ident());
+int RemFeared(char_data *ch, char_data *pud) {
+    if (pud) {
+        vector<CHARACTER, ptrfree>::iterator	it = find(ch->fears.clist.begin(),
+                ch->fears.clist.end(),
+                pud->Ident());
 
-	if(it != ch->fears.clist.end())
-	    ch->fears.clist.erase(it);
-    } 
+        if(it != ch->fears.clist.end())
+            ch->fears.clist.erase(it);
+    }
 
     if (ch->fears.clist.empty())
-	REMOVE_BIT(ch->fearfield, FEAR_CHAR);
+        REMOVE_BIT(ch->fearfield, FEAR_CHAR);
 
     if (!ch->hatefield)
-	REMOVE_BIT(ch->mob_act, ACT_AFRAID);
+        REMOVE_BIT(ch->mob_act, ACT_AFRAID);
 
     return((pud) ? TRUE : FALSE);
 }
 
 
-int AddHated(char_data *ch, char_data *pud) 
-{
+int AddHated(char_data *ch, char_data *pud) {
     if(!pud || !ch || ch == pud)
-	return(FALSE);
+        return(FALSE);
 
     if(Hates(ch, pud))
-	return FALSE;
-  
+        return FALSE;
+
     ch->hates.clist.push_back(pud->Ident());
 
     SET_BIT(ch->mob_act, ACT_HATEFUL);
     SET_BIT(ch->hatefield, HATE_CHAR);
-    if (IS_IMMORTAL(pud)) 
-	print_ch(pud, "---%s hates you.\n\r", GET_NAME(ch));
+    if (IS_IMMORTAL(pud))
+        print_ch(pud, "---%s hates you.\n\r", GET_NAME(ch));
 
     return TRUE;
 }
 
-int AddFeared(char_data *ch, char_data *pud) 
-{
+int AddFeared(char_data *ch, char_data *pud) {
     if(!pud || pud == ch)
-	return FALSE;
+        return FALSE;
 
     ch->fears.clist.push_back(pud->Ident());
 
     SET_BIT(ch->mob_act, ACT_AFRAID);
     SET_BIT(ch->fearfield, FEAR_CHAR);
 
-    if (IS_IMMORTAL(pud)) 
-	print_ch(pud, "---%s fears you, as well they should\n\r", 
-		 GET_NAME(ch));
+    if (IS_IMMORTAL(pud))
+        print_ch(pud, "---%s fears you, as well they should\n\r",
+                 GET_NAME(ch));
 
     return TRUE;
 }
@@ -120,183 +112,172 @@ int AddFeared(char_data *ch, char_data *pud)
 
 
 
-void AddHatred(char_data *ch, int parm_type, int parm)
-{
+void AddHatred(char_data *ch, int parm_type, int parm) {
     switch(parm_type) {
     case OP_SEX :
-	SET_BIT(ch->hatefield, HATE_SEX);
-	ch->hates.sex = parm;
-	break;
+        SET_BIT(ch->hatefield, HATE_SEX);
+        ch->hates.sex = parm;
+        break;
     case OP_RACE:
-	SET_BIT(ch->hatefield, HATE_RACE);
-	ch->hates.race = parm;
-	break;
+        SET_BIT(ch->hatefield, HATE_RACE);
+        ch->hates.race = parm;
+        break;
     case OP_GOOD:
-	SET_BIT(ch->hatefield, HATE_GOOD);
-	ch->hates.good = parm;
-	break;
+        SET_BIT(ch->hatefield, HATE_GOOD);
+        ch->hates.good = parm;
+        break;
     case OP_EVIL:
-	SET_BIT(ch->hatefield, HATE_EVIL);
-	ch->hates.evil = parm;
-	break;
+        SET_BIT(ch->hatefield, HATE_EVIL);
+        ch->hates.evil = parm;
+        break;
     case OP_CLASS:
-	SET_BIT(ch->hatefield, HATE_CLASS);
-	ch->hates.clss = parm;
-	break;
+        SET_BIT(ch->hatefield, HATE_CLASS);
+        ch->hates.clss = parm;
+        break;
     case OP_VNUM:
-	SET_BIT(ch->hatefield, HATE_VNUM);
-	ch->hates.vnum = parm;
-	break;
+        SET_BIT(ch->hatefield, HATE_VNUM);
+        ch->hates.vnum = parm;
+        break;
     }
     SET_BIT(ch->mob_act, ACT_HATEFUL);
 }
 
-void AddFears(char_data *ch, int parm_type, int parm)
-{
-    switch(parm_type)
-    {
+void AddFears(char_data *ch, int parm_type, int parm) {
+    switch(parm_type) {
     case OP_SEX :
-	SET_BIT(ch->fearfield, FEAR_SEX);
-	ch->fears.sex = parm;
-	break;
+        SET_BIT(ch->fearfield, FEAR_SEX);
+        ch->fears.sex = parm;
+        break;
     case OP_RACE:
-	SET_BIT(ch->fearfield, FEAR_RACE);
-	ch->fears.race = parm;
-	break;
+        SET_BIT(ch->fearfield, FEAR_RACE);
+        ch->fears.race = parm;
+        break;
     case OP_GOOD:
-	SET_BIT(ch->fearfield, FEAR_GOOD);
-	ch->fears.good = parm;
-	break;
+        SET_BIT(ch->fearfield, FEAR_GOOD);
+        ch->fears.good = parm;
+        break;
     case OP_EVIL:
-	SET_BIT(ch->fearfield, FEAR_EVIL);
-	ch->fears.evil = parm;
-	break;
+        SET_BIT(ch->fearfield, FEAR_EVIL);
+        ch->fears.evil = parm;
+        break;
     case OP_CLASS:
-	SET_BIT(ch->fearfield, FEAR_CLASS);
-	ch->fears.clss = parm;
-	break;
+        SET_BIT(ch->fearfield, FEAR_CLASS);
+        ch->fears.clss = parm;
+        break;
     case OP_VNUM:
-	SET_BIT(ch->fearfield, FEAR_VNUM);
-	ch->fears.vnum = parm;
-	break;
+        SET_BIT(ch->fearfield, FEAR_VNUM);
+        ch->fears.vnum = parm;
+        break;
     }
     SET_BIT(ch->mob_act, ACT_AFRAID);
 }
 
 
-void RemHatred(char_data *ch, unsigned short bitv)
-{
+void RemHatred(char_data *ch, unsigned short bitv) {
     REMOVE_BIT(ch->hatefield, bitv);
     if (!ch->hatefield)
-	REMOVE_BIT(ch->mob_act, ACT_HATEFUL);
+        REMOVE_BIT(ch->mob_act, ACT_HATEFUL);
 }
 
 
-int Hates(char_data *ch, char_data *v)
-{
+int Hates(char_data *ch, char_data *v) {
     if (IS_AFFECTED(ch, AFF_PARALYSIS) || ch == v)
-	return(FALSE);
+        return(FALSE);
 
-    if (IS_SET(ch->hatefield, HATE_CHAR))
-    {
-	if(find(ch->hates.clist.begin(), ch->hates.clist.end(), v->Ident())
-	   != ch->hates.clist.end())
-	    return(TRUE);
+    if (IS_SET(ch->hatefield, HATE_CHAR)) {
+        if(find(ch->hates.clist.begin(), ch->hates.clist.end(), v->Ident())
+                != ch->hates.clist.end())
+            return(TRUE);
     }
 
     if (IS_SET(ch->hatefield, HATE_RACE) &&
-	ch->hates.race != -1 &&
-	ch->hates.race == GET_RACE(v))
-	return(TRUE);
+            ch->hates.race != -1 &&
+            ch->hates.race == GET_RACE(v))
+        return(TRUE);
 
     if (IS_SET(ch->hatefield, HATE_SEX) &&
-	ch->hates.sex == GET_SEX(v))
-	return(TRUE);
+            ch->hates.sex == GET_SEX(v))
+        return(TRUE);
 
     if (IS_SET(ch->hatefield, HATE_GOOD) &&
-	ch->hates.good < GET_ALIGNMENT(v))
-	return(TRUE);
+            ch->hates.good < GET_ALIGNMENT(v))
+        return(TRUE);
 
     if (IS_SET(ch->hatefield, HATE_EVIL) &&
-	ch->hates.evil > GET_ALIGNMENT(v))
-	return(TRUE);
+            ch->hates.evil > GET_ALIGNMENT(v))
+        return(TRUE);
 
     if (IS_SET(ch->hatefield, HATE_CLASS) &&
-	HasClass(v, ch->hates.clss))
-	return(TRUE);
+            HasClass(v, ch->hates.clss))
+        return(TRUE);
 
     if (IS_SET(ch->hatefield, HATE_VNUM) &&
-	ch->hates.vnum == virt_mobile(v->nr))
-	return(TRUE);
+            ch->hates.vnum == virt_mobile(v->nr))
+        return(TRUE);
 
     return(FALSE);
 }
 
-int Fears(char_data *ch, char_data *v)
-{
+int Fears(char_data *ch, char_data *v) {
     if (IS_AFFECTED(ch, AFF_PARALYSIS) || !IS_SET(ch->mob_act, ACT_AFRAID))
-	return(FALSE);
+        return(FALSE);
 
-    if (IS_SET(ch->fearfield, FEAR_CHAR))
-    {
-	if(find(ch->fears.clist.begin(), ch->fears.clist.end(), v->Ident())
-	   != ch->fears.clist.end())
-	    return TRUE;
+    if (IS_SET(ch->fearfield, FEAR_CHAR)) {
+        if(find(ch->fears.clist.begin(), ch->fears.clist.end(), v->Ident())
+                != ch->fears.clist.end())
+            return TRUE;
     }
 
     if (IS_SET(ch->fearfield, FEAR_RACE) &&
-	ch->fears.race != -1 &&
-	ch->fears.race == GET_RACE(v))
-	return(TRUE);
+            ch->fears.race != -1 &&
+            ch->fears.race == GET_RACE(v))
+        return(TRUE);
 
     if (IS_SET(ch->fearfield, FEAR_SEX) &&
-	ch->fears.sex == GET_SEX(v))
-	return(TRUE);
+            ch->fears.sex == GET_SEX(v))
+        return(TRUE);
 
     if (IS_SET(ch->fearfield, FEAR_GOOD) &&
-	ch->fears.good < GET_ALIGNMENT(v))
-	return(TRUE);
+            ch->fears.good < GET_ALIGNMENT(v))
+        return(TRUE);
 
     if (IS_SET(ch->fearfield, FEAR_EVIL) &&
-	ch->fears.evil > GET_ALIGNMENT(v))
-	return(TRUE);
+            ch->fears.evil > GET_ALIGNMENT(v))
+        return(TRUE);
 
     if (IS_SET(ch->fearfield, FEAR_CLASS) &&
-	HasClass(v, ch->fears.clss))
-	return(TRUE);
+            HasClass(v, ch->fears.clss))
+        return(TRUE);
 
     if (IS_SET(ch->fearfield, FEAR_VNUM) &&
-	ch->fears.vnum == virt_mobile(v->nr))
-	return(TRUE);
+            ch->fears.vnum == virt_mobile(v->nr))
+        return(TRUE);
 
     return(FALSE);
 }
 
 
-char_data *FindAHatee(char_data *ch) 
-{
+char_data *FindAHatee(char_data *ch) {
     if (ch->in_room < 0)
-	return 0;
+        return 0;
 
     CHAR_IN_CHARLIST(tmp_ch, real_roomp(ch->in_room)->people)
-	if (Hates(ch, tmp_ch) && CAN_SEE(ch, tmp_ch))
-	    return(tmp_ch);
+    if (Hates(ch, tmp_ch) && CAN_SEE(ch, tmp_ch))
+        return(tmp_ch);
     END;
 
     return 0;
 }
 
-char_data *FindAFearee(char_data *ch) 
-{
-   if (ch->in_room < 0)
-     return 0;
+char_data *FindAFearee(char_data *ch) {
+    if (ch->in_room < 0)
+        return 0;
 
-   CHAR_IN_CHARLIST(tmp_ch, real_roomp(ch->in_room)->people)
-       if (Fears(ch, tmp_ch) && (CAN_SEE(ch, tmp_ch)))
-       {
-	   return(tmp_ch);
-       }
-   END;
+    CHAR_IN_CHARLIST(tmp_ch, real_roomp(ch->in_room)->people)
+    if (Fears(ch, tmp_ch) && (CAN_SEE(ch, tmp_ch))) {
+        return(tmp_ch);
+    }
+    END;
 
-   return 0;
+    return 0;
 }

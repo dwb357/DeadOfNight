@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:50 $
-*  $Revision: 1.17 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.18 $
 */
 
 #include "config.h"
@@ -18,24 +18,21 @@
 
 #define RL_COUNT	4096
 
-extern "C"
-{
+extern "C" {
     size_t write(int, const void*, size_t);
 };
 
 static ring_log_t	*RingLog;
 
-void ring_init(void)
-{
+void ring_init(void) {
 #if defined(RL_COUNT) && RL_COUNT > 0
     RingLog = ring_create(RL_COUNT);
 #endif
 }
 
-ring_log_t*	ring_create(size_t size)
-{
+ring_log_t*	ring_create(size_t size) {
     ring_log_t*	log;
-    
+
     CREATE(log, ring_log_t, 1);
     log->size = size;
     log->next = 0;
@@ -44,66 +41,61 @@ ring_log_t*	ring_create(size_t size)
     return log;
 }
 
-void ring_log(ring_log_t* log, const char* fmt, ...)
-{
+void ring_log(ring_log_t* log, const char* fmt, ...) {
     va_list	args;
     char 	buf[256];
     char*	ptr;
     char*	end;
     bool	formatted = false;
-    
+
     if(!log)
-	log = RingLog;
+        log = RingLog;
     if(!log)
-	return;
-  
+        return;
+
     /* copy bytes until we run into a format character */
     ptr = log->lines + log->next;
     end = log->lines + log->size - 1;
-    while(*fmt)
-    {
-	if(!formatted && *fmt == '%')
-	{
-	    // if there's room, just printf into the ringlog directly
-	    if((size_t) (end - ptr) >= sizeof(buf))
-	    {
-		va_start(args, fmt);
-		vsnprintf(ptr, end - ptr, fmt, args);
-		va_end(args);
-		while(*ptr)	// skip over what we just put in
-		    ptr++;
-		break;
-	    }
+    while(*fmt) {
+        if(!formatted && *fmt == '%') {
+            // if there's room, just printf into the ringlog directly
+            if((size_t) (end - ptr) >= sizeof(buf)) {
+                va_start(args, fmt);
+                vsnprintf(ptr, end - ptr, fmt, args);
+                va_end(args);
+                while(*ptr)	// skip over what we just put in
+                    ptr++;
+                break;
+            }
 
-	    va_start(args, fmt);
-	    vsnprintf(buf, sizeof(buf), fmt, args);
-	    va_end(args);
-	    fmt = buf;
-	    formatted = true;
-	}
-	
-	*ptr++ = *fmt++;
+            va_start(args, fmt);
+            vsnprintf(buf, sizeof(buf), fmt, args);
+            va_end(args);
+            fmt = buf;
+            formatted = true;
+        }
 
-	if(ptr >= end)		// if ran out of room, wrap around
-	    ptr = log->lines;
+        *ptr++ = *fmt++;
+
+        if(ptr >= end)		// if ran out of room, wrap around
+            ptr = log->lines;
     }
 
     *ptr = 0;
     log->next = ptr - log->lines;
 }
 
-void rl_dump(ring_log_t* log)
-{
+void rl_dump(ring_log_t* log) {
     char* ptr;
     int fd = fileno(stderr);
     static const char START[] = ">>>>> Dumping Ring Log <<<<<\n";
     static const char END[] = ">>>>> End of Ring Log <<<<<\n";
 
     if(!log)
-	log = RingLog;
+        log = RingLog;
     if(!log)
-	return;
-    
+        return;
+
     write(fd, START, sizeof(START) - 1);
 
     /* dump the last half, (ie., oldest) portion of the buffer */

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/13 21:56:19 $
-*  $Revision: 1.29 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.30 $
  */
 
 #include "config.h"
@@ -33,22 +33,19 @@ static event_t::event_queue_t*	pulse_events;
 static int			pulse_hash;
 
 /* external static routines */
-void event_t::init(void)
-{
+void event_t::init(void) {
     pulse_hash = PULSE_PER_MUD_HOUR * 4;
-    
+
     real_events = new event_queue_t;
     pulse_events = new event_queue_t[pulse_hash];
 }
 
-void event_t::kill(void)
-{
+void event_t::kill(void) {
     delete[] pulse_events;
     delete   real_events;
-}       
+}
 
-event_t::event_t(const char* t, ...)
-{
+event_t::event_t(const char* t, ...) {
     va_list	args;
 
     m_when = 0;
@@ -61,91 +58,81 @@ event_t::event_t(const char* t, ...)
     va_end(args);
 }
 
-event_t::event_t(const event_t& src)
-{
+event_t::event_t(const event_t& src) {
     m_when = src.m_when;
     m_pulse = src.m_pulse;
     m_queue = 0;
     if(src.m_tag)
-	m_tag = str_dup(src.m_tag);
+        m_tag = str_dup(src.m_tag);
     else
-	m_tag = 0;
+        m_tag = 0;
 }
 
-event_t::~event_t(void)
-{
+event_t::~event_t(void) {
     cancel();
     FREE(m_tag);
 }
 
-void event_t::process_all(long when, bool pulse)
-{
+void event_t::process_all(long when, bool pulse) {
     event_queue_t*	list;
 
     if(pulse)
-	list = &pulse_events[when % pulse_hash];
+        list = &pulse_events[when % pulse_hash];
     else
-	list = real_events;
+        list = real_events;
 
-    while(!list->empty())
-    {
-	event_t*	event = *list->begin();
-	
-	if(event->m_tag == (char*) 0xfeedfeed)
-	{
-	    log("Freed event still in queue.");
-	    list->pop_front();
-	    event->m_queue = 0;
-	}
+    while(!list->empty()) {
+        event_t*	event = *list->begin();
 
-	if(event->m_when > when)
-	    break;
+        if(event->m_tag == (char*) 0xfeedfeed) {
+            log("Freed event still in queue.");
+            list->pop_front();
+            event->m_queue = 0;
+        }
 
-	list->pop_front();
-	event->m_queue = 0;
-	event->handle(when);
+        if(event->m_when > when)
+            break;
+
+        list->pop_front();
+        event->m_queue = 0;
+        event->handle(when);
     }
 }
 
-void event_t::handle(int pulse)
-{
+void event_t::handle(int pulse) {
     if(m_abort)
-	delete this;
+        delete this;
     else
-	process(pulse);
+        process(pulse);
 }
 
-void event_t::queue(long when, bool pulse)
-{
+void event_t::queue(long when, bool pulse) {
     cancel();
 
     event_queue_t*	list;
 
-    if(m_abort)
-    {
-	pulse = true;
-	when = next_pulse(1);
+    if(m_abort) {
+        pulse = true;
+        when = next_pulse(1);
     }
 
     if(pulse)
-	list = &pulse_events[when % pulse_hash];
+        list = &pulse_events[when % pulse_hash];
     else
-	list = real_events;
+        list = real_events;
 
     event_queue_t::iterator i;
 
     if(list->end() == list->begin())
-	list->push_back(this);
+        list->push_back(this);
     else if(list->end()[-1]->m_when <= when)
-	list->push_back(this);
-    else
-    {
-	for(i = list->begin() ; i != list->end() ; ++i)
-	{
-	    if((*i)->m_when > when)
-		break;
-	}
-	list->insert(i, this);
+        list->push_back(this);
+    else {
+        for(i = list->begin() ; i != list->end() ; ++i) {
+            if((*i)->m_when > when)
+                break;
+        }
+        list->insert(i, this);
     }
 
     m_queue = list;
@@ -153,29 +140,25 @@ void event_t::queue(long when, bool pulse)
     m_when = when;
 }
 
-void event_t::cancel(void)
-{
-    if(m_queue)
-    {
-	event_queue_t::iterator it = find(m_queue->begin(), 
-					  m_queue->end(),
-					  this);
+void event_t::cancel(void) {
+    if(m_queue) {
+        event_queue_t::iterator it = find(m_queue->begin(),
+                                          m_queue->end(),
+                                          this);
 
-	if(it != m_queue->end())
-	    m_queue->erase(it);
+        if(it != m_queue->end())
+            m_queue->erase(it);
 
-	m_queue = 0;
+        m_queue = 0;
     }
 }
 
-void event_t::describe(char* buf, int max) const
-{
+void event_t::describe(char* buf, int max) const {
     snprintf(buf, max, "%08lx %10.10ld %s\n\r",
-	      (long) this, m_when, m_tag ? m_tag : "no tag");
+             (long) this, m_when, m_tag ? m_tag : "no tag");
 }
 
-void event_t::tag(const char* fmt, ...)
-{
+void event_t::tag(const char* fmt, ...) {
     va_list	args;
 
     va_start(args, fmt);
@@ -183,19 +166,18 @@ void event_t::tag(const char* fmt, ...)
     va_end(args);
 }
 
-void event_t::tag(const char* fmt, va_list args)
-{
+void event_t::tag(const char* fmt, va_list args) {
     char	buf[128];
 
     vsnprintf(buf, sizeof(buf), fmt, args);
 
-    if(m_tag) FREE(m_tag);
+    if(m_tag)
+        FREE(m_tag);
 
     m_tag = str_dup(buf);
 }
-    
-void do_events(COMMAND_ARGS)
-{
+
+void do_events(COMMAND_ARGS) {
     int i;
     char	type[256];
     char	mask[256];
@@ -207,78 +189,63 @@ void do_events(COMMAND_ARGS)
     argument = one_argument(argument, mask);
     mask_len = strlen(mask);
 
-    if(is_abbrev(type, "pulse"))
-    {
-	print_ch(ch, "Pulse Events: (%d)\n\r", pulse);
+    if(is_abbrev(type, "pulse")) {
+        print_ch(ch, "Pulse Events: (%d)\n\r", pulse);
 
-	for(i = 0 ; i < pulse_hash ; ++i)
-	{
-	    event_t::event_queue_t* list = &pulse_events[i];
-	    event_t::event_queue_t::iterator it;
-	    for(it = list->begin() ; it < list->end() ; it++)
-	    {
-		event_t*	ev = *it;
-		if(!strncmp(ev->tag(), mask, mask_len))
-		{
-		    ev->describe(line, sizeof(line));
-		    sb.append(line);
-		}
-	    }
-	}
+        for(i = 0 ; i < pulse_hash ; ++i) {
+            event_t::event_queue_t* list = &pulse_events[i];
+            event_t::event_queue_t::iterator it;
+            for(it = list->begin() ; it < list->end() ; it++) {
+                event_t*	ev = *it;
+                if(!strncmp(ev->tag(), mask, mask_len)) {
+                    ev->describe(line, sizeof(line));
+                    sb.append(line);
+                }
+            }
+        }
 
-	sb.page_string(ch);
-    }
-    else if(is_abbrev(type, "real"))
-    {
-	event_t::event_queue_t::iterator it;
+        sb.page_string(ch);
+    } else if(is_abbrev(type, "real")) {
+        event_t::event_queue_t::iterator it;
 
-	print_ch(ch, "Real Events:\n\r");
+        print_ch(ch, "Real Events:\n\r");
 
-	for(it = real_events->begin() ; it < real_events->end() ; it++)
-	{
-	    event_t*	ev = *it;
-	    if(!strncmp(ev->tag(), mask, mask_len))
-	    {
-		ev->describe(line, sizeof(line));
-		sb.append(line);
-	    }
-	}
+        for(it = real_events->begin() ; it < real_events->end() ; it++) {
+            event_t*	ev = *it;
+            if(!strncmp(ev->tag(), mask, mask_len)) {
+                ev->describe(line, sizeof(line));
+                sb.append(line);
+            }
+        }
 
-	sb.page_string(ch);
-    }
-    else if(is_abbrev(type, "mob"))
-    {
-	struct char_data*	mob;
-	
-	if((mob = get_char_vis(ch, mask)) == NULL)
-	{
-	    send_to_char("can't find 'em\n\r", ch);
-	    return;
-	}
-	
-	print_ch(ch, "Events on %s (now=%d)\n\r", GET_NAME(mob), pulse);
-	
-	for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i)
-	{
-	    event_t*	event;
-	    
-	    if((event = mob->timers[i]) != NULL)
-	    {
-		event->describe(line, sizeof(line));
-		sb.append(line);
-	    }
-	}
+        sb.page_string(ch);
+    } else if(is_abbrev(type, "mob")) {
+        struct char_data*	mob;
 
-	sb.page_string(ch);
-    }
-    else
-	send_to_char("events pulse [mask]\n\r", ch);
+        if((mob = get_char_vis(ch, mask)) == NULL) {
+            send_to_char("can't find 'em\n\r", ch);
+            return;
+        }
+
+        print_ch(ch, "Events on %s (now=%d)\n\r", GET_NAME(mob), pulse);
+
+        for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i) {
+            event_t*	event;
+
+            if((event = mob->timers[i]) != NULL) {
+                event->describe(line, sizeof(line));
+                sb.append(line);
+            }
+        }
+
+        sb.page_string(ch);
+    } else
+        send_to_char("events pulse [mask]\n\r", ch);
 }
 
-int next_pulse(int delta)
-{
+int next_pulse(int delta) {
     while(delta < 0)
-	delta += PULSE_PER_MUD_HOUR;
+        delta += PULSE_PER_MUD_HOUR;
 
     return pulse + delta;
 }

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:25 $
-*  $Revision: 1.3.2.1 $
+*  $Date: 1999/12/08 08:57:09 $
+*  $Revision: 1.4 $
 ************************************************************************* */
 
 #include "CTaggedFactory.h"
@@ -13,34 +13,30 @@
 
 CTaggedFactory* CTaggedFactory::gFactory;
 
-CTaggedFactory::CTaggedFactory(void)
-{
+CTaggedFactory::CTaggedFactory(void) {
     gFactory = this;
     assocList = 0;
 }
 
 MTaggedObject* CTaggedFactory::CreateClass(const string& iName,
-					   CTaggedFile* iFile)
-{
+        CTaggedFile* iFile) {
     CTaggedAssociation*	it;
-    
+
     for(it = assocList ; it ; it = it->next)
-	if(it->name == iName)
-	    break;
-    
+        if(it->name == iName)
+            break;
+
     return it ? it->Make(iFile) : 0;
 }
 
-void CTaggedFactory::AddAssoc(CTaggedAssociation* assoc)
-{
+void CTaggedFactory::AddAssoc(CTaggedAssociation* assoc) {
     assoc->next = assocList;
     assocList = assoc;
 }
 
-CTaggedAssociation::CTaggedAssociation(const string& iName)
-{
+CTaggedAssociation::CTaggedAssociation(const string& iName) {
     name = iName;
     if(!CTaggedFactory::gFactory)
-	new CTaggedFactory();
+        new CTaggedFactory();
     CTaggedFactory::gFactory->AddAssoc(this);
 }

@@ -3,8 +3,8 @@
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:34 $
-*  $Revision: 1.21 $
+*  $Date: 2002/01/18 15:21:28 $
+*  $Revision: 1.22 $
 */
 
 #include "config.h"
@@ -35,125 +35,117 @@
 int TriggerTrap( char_data *ch, obj_data *i);
 
 
-void do_settrap( char_data *, char *arg, int cmd)
-{
+void do_settrap( char_data *, char *arg, int cmd) {
 
-  /* parse for directions */
+    /* parse for directions */
 
-/* trap that affects all directions is an AE trap */
+    /* trap that affects all directions is an AE trap */
 
-  /* parse for type       */
-  /* parse for level      */
+    /* parse for type       */
+    /* parse for level      */
 
 }
 
-int CheckForMoveTrap(char_data *ch, int dir)
-{
+int CheckForMoveTrap(char_data *ch, int dir) {
     room_data* rp = real_roomp(ch->in_room);
 
     OBJ_IN_OBJLIST(i, rp->contents)
-	if ((ITEM_TYPE(i) == ITEM_TRAP) && 
-	    (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_MOVE)) &&
-	    (GET_TRAP_CHARGES(i) > 0))
-	    if (IS_SET(GET_TRAP_EFF(i), TrapDir[dir])) 
-		return TriggerTrap(ch, i);
+    if ((ITEM_TYPE(i) == ITEM_TRAP) &&
+            (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_MOVE)) &&
+            (GET_TRAP_CHARGES(i) > 0))
+        if (IS_SET(GET_TRAP_EFF(i), TrapDir[dir]))
+            return TriggerTrap(ch, i);
     END;
 
     return FALSE;
 }
 
-int CheckForInsideTrap(char_data *ch, obj_data *i)
-{
+int CheckForInsideTrap(char_data *ch, obj_data *i) {
     OBJ_IN_OBJLIST(t, i->contains)
-	if ((ITEM_TYPE(t) == ITEM_TRAP) && 
-	    (IS_SET(GET_TRAP_EFF(t),TRAP_EFF_OBJECT)) &&
-	    (GET_TRAP_CHARGES(t) > 0)) {
-	    return TriggerTrap(ch, t);  
-	}
+    if ((ITEM_TYPE(t) == ITEM_TRAP) &&
+            (IS_SET(GET_TRAP_EFF(t),TRAP_EFF_OBJECT)) &&
+            (GET_TRAP_CHARGES(t) > 0)) {
+        return TriggerTrap(ch, t);
+    }
     END;
 
     return FALSE;
 }
 
-int CheckForAnyTrap(char_data *ch, obj_data *i)
-{
-    if ((ITEM_TYPE(i) == ITEM_TRAP) && 
-	(GET_TRAP_CHARGES(i) > 0))
-	   return(TriggerTrap(ch, i));
+int CheckForAnyTrap(char_data *ch, obj_data *i) {
+    if ((ITEM_TYPE(i) == ITEM_TRAP) &&
+            (GET_TRAP_CHARGES(i) > 0))
+        return(TriggerTrap(ch, i));
 
-  return(FALSE);
-}
-
-
-
-int CheckForGetTrap(char_data *ch, obj_data *i)
-{
-    if ((ITEM_TYPE(i) == ITEM_TRAP) && 
-	(IS_SET(GET_TRAP_EFF(i),TRAP_EFF_OBJECT)) &&
-	(GET_TRAP_CHARGES(i) > 0)) {
-	   return(TriggerTrap(ch, i));  
-	 }
     return(FALSE);
 }
 
 
 
-int TriggerTrap( char_data *ch, obj_data *i)
-{
-  int adj, fireperc, roll;
-
-  if (ITEM_TYPE(i) == ITEM_TRAP) {
-    if (i->value[TRAP_CHARGES]) {
-	adj = GET_TRAP_LEV(i) - GET_MAX_LEVEL(ch);
-	adj -= dex_app[GET_DEX(ch)].reaction * 5;
-	fireperc = 95 + adj;
-	roll = number(1,100);
-	if (roll < fireperc) {   /* trap is sprung */
-	act("You hear a strange noise...", TRUE, ch, 0, 0, TO_ROOM);
-	act("You hear a strange noise...", TRUE, ch, 0, 0, TO_CHAR);
-	  GET_TRAP_CHARGES(i) -= 1;
-	  if (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_ROOM)) {
-	      CHAR_IN_CHARLIST(v, real_roomp(ch->in_room)->people)
-		  FindTrapDamage(v,i);
-	      END;
-	  } else {
-	    FindTrapDamage(ch,i);
-	  }
-	return(TRUE);
-       }
-     }
-  }
-  return(FALSE);
+int CheckForGetTrap(char_data *ch, obj_data *i) {
+    if ((ITEM_TYPE(i) == ITEM_TRAP) &&
+            (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_OBJECT)) &&
+            (GET_TRAP_CHARGES(i) > 0)) {
+        return(TriggerTrap(ch, i));
+    }
+    return(FALSE);
 }
 
-void FindTrapDamage( char_data *v, obj_data *i)
-{
-/*
-   trap types < 0 are special
-*/
 
-  if (GET_TRAP_DAM_TYPE(i) >= 0) {
-    TrapDamage(v,GET_TRAP_DAM_TYPE(i),3*GET_TRAP_LEV(i),i);
-  } else {
-     TrapDamage(v, GET_TRAP_DAM_TYPE(i), 0,i);
-  }
+
+int TriggerTrap( char_data *ch, obj_data *i) {
+    int adj, fireperc, roll;
+
+    if (ITEM_TYPE(i) == ITEM_TRAP) {
+        if (i->value[TRAP_CHARGES]) {
+            adj = GET_TRAP_LEV(i) - GET_MAX_LEVEL(ch);
+            adj -= dex_app[GET_DEX(ch)].reaction * 5;
+            fireperc = 95 + adj;
+            roll = number(1,100);
+            if (roll < fireperc) {   /* trap is sprung */
+                act("You hear a strange noise...", TRUE, ch, 0, 0, TO_ROOM);
+                act("You hear a strange noise...", TRUE, ch, 0, 0, TO_CHAR);
+                GET_TRAP_CHARGES(i) -= 1;
+                if (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_ROOM)) {
+                    CHAR_IN_CHARLIST(v, real_roomp(ch->in_room)->people)
+                    FindTrapDamage(v,i);
+                    END;
+                } else {
+                    FindTrapDamage(ch,i);
+                }
+                return(TRUE);
+            }
+        }
+    }
+    return(FALSE);
+}
+
+void FindTrapDamage( char_data *v, obj_data *i) {
+    /*
+       trap types < 0 are special
+    */
+
+    if (GET_TRAP_DAM_TYPE(i) >= 0) {
+        TrapDamage(v,GET_TRAP_DAM_TYPE(i),3*GET_TRAP_LEV(i),i);
+    } else {
+        TrapDamage(v, GET_TRAP_DAM_TYPE(i), 0,i);
+    }
 
 }
 
-void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t)
-{
+void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t) {
     amnt = SkipImmortals(v, NULL, amnt);
     if (amnt == -1) {
-	return;
+        return;
     }
 
     if (IS_AFFECTED(v, AFF_SANCTUARY))
-	amnt = max((int)(amnt/2), 0); /* Max 1/2 damage when sanct'd */
-        
+        amnt = max((int)(amnt/2), 0); /* Max 1/2 damage when sanct'd */
+
     amnt = PreProcDam(v, damtype, amnt);
 
     if (saves_spell(v, SAVING_PETRI, 0))
-	amnt = max((int)(amnt/2),0);
+        amnt = max((int)(amnt/2),0);
 
     DamageStuff(v, damtype, amnt);
 
@@ -167,19 +159,18 @@ void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t)
 
     InformMess(v);
     if (GET_POS(v) == POSITION_DEAD) {
-	if (!IS_NPC(v)) {
-	    if (real_roomp(v->in_room)->name)
-		print_log("%s killed by a trap at %s",
-			  GET_NAME(v),
-			  real_roomp(v->in_room)->name.data());
-	}
+        if (!IS_NPC(v)) {
+            if (real_roomp(v->in_room)->name)
+                print_log("%s killed by a trap at %s",
+                          GET_NAME(v),
+                          real_roomp(v->in_room)->name.data());
+        }
 
-	die(v);
+        die(v);
     }
-} 
+}
 
-void TrapDam(char_data *v, int damtype, int amnt, obj_data *t)
-{
+void TrapDam(char_data *v, int damtype, int amnt, obj_data *t) {
 
     char desc[20];
     char buf[132];
@@ -187,172 +178,166 @@ void TrapDam(char_data *v, int damtype, int amnt, obj_data *t)
     /* easier than dealing with message(ug) */
     switch(damtype) {
     case TRAP_DAM_PIERCE:
-	strncpy(desc,"pierced",sizeof(desc));
-	break;
+        strncpy(desc,"pierced",sizeof(desc));
+        break;
     case TRAP_DAM_SLASH:
-	strncpy(desc,"sliced",sizeof(desc));
-	break;
+        strncpy(desc,"sliced",sizeof(desc));
+        break;
     case TRAP_DAM_BLUNT:
-	strncpy(desc,"pounded",sizeof(desc));
-	break;
+        strncpy(desc,"pounded",sizeof(desc));
+        break;
     case TRAP_DAM_FIRE:
-	strncpy(desc,"seared",sizeof(desc));
-	break;
+        strncpy(desc,"seared",sizeof(desc));
+        break;
     case TRAP_DAM_COLD:
-	strncpy(desc, "frozen",sizeof(desc));
-	break;
+        strncpy(desc, "frozen",sizeof(desc));
+        break;
     case TRAP_DAM_ACID:
-	strncpy(desc, "corroded",sizeof(desc));
-	break;
+        strncpy(desc, "corroded",sizeof(desc));
+        break;
     case TRAP_DAM_ENERGY:
-	strncpy(desc, "blasted",sizeof(desc));
-	break;
+        strncpy(desc, "blasted",sizeof(desc));
+        break;
     case TRAP_DAM_SLEEP:
-	strncpy(desc, "knocked out",sizeof(desc));
-	break;
+        strncpy(desc, "knocked out",sizeof(desc));
+        break;
     case TRAP_DAM_TELEPORT:
-	strncpy(desc, "transported",sizeof(desc));
-	break;
+        strncpy(desc, "transported",sizeof(desc));
+        break;
     default:
-	strncpy(desc, "blown away",sizeof(desc));
-	break;
+        strncpy(desc, "blown away",sizeof(desc));
+        break;
     }
-   
+
     if ((damtype != TRAP_DAM_TELEPORT)   &&
-	(damtype != TRAP_DAM_SLEEP)) {
-	if (amnt > 0) {
-	    snprintf(buf, sizeof(buf), "$n is %s by $p!", desc);
-	    act(buf,TRUE,v,t,0,TO_ROOM);
-	    snprintf(buf, sizeof(buf), "You are %s by $p!", desc);
-	    act(buf,TRUE,v,t,0,TO_CHAR);
-	} else {
-	    snprintf(buf, sizeof(buf), "$n is almost %s by $p!", desc);
-	    act(buf,TRUE,v,t,0,TO_ROOM);
-	    snprintf(buf, sizeof(buf), "You are almost %s by $p!", desc);
-	    act(buf,TRUE,v,t,0,TO_CHAR);
-	}
+            (damtype != TRAP_DAM_SLEEP)) {
+        if (amnt > 0) {
+            snprintf(buf, sizeof(buf), "$n is %s by $p!", desc);
+            act(buf,TRUE,v,t,0,TO_ROOM);
+            snprintf(buf, sizeof(buf), "You are %s by $p!", desc);
+            act(buf,TRUE,v,t,0,TO_CHAR);
+        } else {
+            snprintf(buf, sizeof(buf), "$n is almost %s by $p!", desc);
+            act(buf,TRUE,v,t,0,TO_ROOM);
+            snprintf(buf, sizeof(buf), "You are almost %s by $p!", desc);
+            act(buf,TRUE,v,t,0,TO_CHAR);
+        }
     }
 
     if (damtype == TRAP_DAM_TELEPORT) {
-	TrapTeleport(v);
+        TrapTeleport(v);
     } else if (damtype == TRAP_DAM_SLEEP) {
-	TrapSleep(v);
+        TrapSleep(v);
     }
 
 }
 
 
-void TrapTeleport(char_data *v) 
-{
-  int to_room;
+void TrapTeleport(char_data *v) {
+    int to_room;
 
-  if (saves_spell(v,SAVING_SPELL, 0)) {
-    send_to_char("You feel strange, but the effect fades.\n\r",v);
-    return;
-  } 
-
-  do {
-    to_room = number(0, top_of_world);
-  } while (IS_SET(real_roomp(to_room)->room_flags, NO_TRAVEL_IN));
-
-  act("$n slowly fade out of existence.", FALSE, v,0,0,TO_ROOM);
-  char_from_room(v);
-  char_to_room(v, to_room);
-  act("$n slowly fade in to existence.", FALSE, v,0,0,TO_ROOM);
-
-  do_look(v, "", 0);
-
-  if (IS_SET(real_roomp(to_room)->room_flags, DEATH) && 
-      !IS_IMMORTAL(v)) {
-    do_death_trap(v);
-  }
-}
-
-void TrapSleep(char_data *v)
-{
-  if ( !saves_spell(v, SAVING_SPELL, IMM_SLEEP) )  {
-      MakeAffect(NULL, v, SPELL_TYPE_POTION,
-		 SPELL_SLEEP, 12, 0,
-		 APPLY_NONE, 0, AFF_SLEEP,
-		 APPLY_LAST);
-
-    if (GET_POS(v)>POSITION_SLEEPING)    {
-      act("You feel very sleepy ..... zzzzzz",FALSE,v,0,0,TO_CHAR);
-      act("$n goes to sleep.",TRUE,v,0,0,TO_ROOM);
-	    SET_POS(v, POSITION_SLEEPING);
+    if (saves_spell(v,SAVING_SPELL, 0)) {
+        send_to_char("You feel strange, but the effect fades.\n\r",v);
+        return;
     }
-  } else {
-    send_to_char("You feel sleepy,but you recover\n\r",v);
-  }
+
+    do {
+        to_room = number(0, top_of_world);
+    } while (IS_SET(real_roomp(to_room)->room_flags, NO_TRAVEL_IN));
+
+    act("$n slowly fade out of existence.", FALSE, v,0,0,TO_ROOM);
+    char_from_room(v);
+    char_to_room(v, to_room);
+    act("$n slowly fade in to existence.", FALSE, v,0,0,TO_ROOM);
+
+    do_look(v, "", 0);
+
+    if (IS_SET(real_roomp(to_room)->room_flags, DEATH) &&
+            !IS_IMMORTAL(v)) {
+        do_death_trap(v);
+    }
+}
+
+void TrapSleep(char_data *v) {
+    if ( !saves_spell(v, SAVING_SPELL, IMM_SLEEP) )  {
+        MakeAffect(NULL, v, SPELL_TYPE_POTION,
+                   SPELL_SLEEP, 12, 0,
+                   APPLY_NONE, 0, AFF_SLEEP,
+                   APPLY_LAST);
+
+        if (GET_POS(v)>POSITION_SLEEPING)    {
+            act("You feel very sleepy ..... zzzzzz",FALSE,v,0,0,TO_CHAR);
+            act("$n goes to sleep.",TRUE,v,0,0,TO_ROOM);
+            SET_POS(v, POSITION_SLEEPING);
+        }
+    } else {
+        send_to_char("You feel sleepy,but you recover\n\r",v);
+    }
 
 }
 
 
-void InformMess( char_data *v)
-{
+void InformMess( char_data *v) {
 
-  switch (GET_POS(v)) {
+    switch (GET_POS(v)) {
     case POSITION_MORTALLYW:
-       	act("$n is mortally wounded.", 
-	    TRUE, v, 0, 0, TO_ROOM);
-       	act("You are mortally wounded.", 
-	    FALSE, v, 0, 0, TO_CHAR);
-	break;
-     case POSITION_INCAP:
-       	act("$n is incapacitated.", 
-	    TRUE, v, 0, 0, TO_ROOM);
-	act("You are incapacitated.", 
-	    FALSE, v, 0, 0, TO_CHAR);
-	break;
-     case POSITION_STUNNED:
-       	act("$n is stunned.", 
-	    TRUE, v, 0, 0, TO_ROOM);
-	act("You're stunned.", 
-	    FALSE, v, 0, 0, TO_CHAR);
-	break;
-      case POSITION_DEAD:
-       	act("$n is dead! R.I.P.", TRUE, v, 0, 0, TO_ROOM);
-       	act("You are dead!  Sorry...", FALSE, v, 0, 0, TO_CHAR);
-       	break;
-      default:  /* >= POSITION SLEEPING */
-       	break;
-      }
+        act("$n is mortally wounded.",
+            TRUE, v, 0, 0, TO_ROOM);
+        act("You are mortally wounded.",
+            FALSE, v, 0, 0, TO_CHAR);
+        break;
+    case POSITION_INCAP:
+        act("$n is incapacitated.",
+            TRUE, v, 0, 0, TO_ROOM);
+        act("You are incapacitated.",
+            FALSE, v, 0, 0, TO_CHAR);
+        break;
+    case POSITION_STUNNED:
+        act("$n is stunned.",
+            TRUE, v, 0, 0, TO_ROOM);
+        act("You're stunned.",
+            FALSE, v, 0, 0, TO_CHAR);
+        break;
+    case POSITION_DEAD:
+        act("$n is dead! R.I.P.", TRUE, v, 0, 0, TO_ROOM);
+        act("You are dead!  Sorry...", FALSE, v, 0, 0, TO_CHAR);
+        break;
+    default:  /* >= POSITION SLEEPING */
+        break;
+    }
 }
 
-void do_death_trap(char_data* v)
-{
+void do_death_trap(char_data* v) {
     char_data* tmp;
 
     print_log("%s hit a death trap: %ld", GET_NAME(v), v->in_room);
 
-    if((tmp = FindChar(v->mounted_on)) != 0)
-    {
-	v->mounted_on = 0;
-	tmp->ridden_by = 0;
-	do_death_trap(tmp);
+    if((tmp = FindChar(v->mounted_on)) != 0) {
+        v->mounted_on = 0;
+        tmp->ridden_by = 0;
+        do_death_trap(tmp);
     }
-    if((tmp = FindChar(v->ridden_by)) != 0)
-    {
-	v->ridden_by = 0;
-	tmp->mounted_on = 0;
-	do_death_trap(tmp);
+    if((tmp = FindChar(v->ridden_by)) != 0) {
+        v->ridden_by = 0;
+        tmp->mounted_on = 0;
+        do_death_trap(tmp);
     }
 
     death_cry(v);
     if (IS_SET(v->mob_act, ACT_POLYSELF)) {
-	/*
-	 *   take char from storage, to room     
-	 */
-	tmp = pop_character(v);
-	char_from_room(tmp);
-	char_to_room(tmp, v->in_room);
-	SwitchStuff(v, tmp);
-	extract_char(v);
-	v = tmp;
+        /*
+         *   take char from storage, to room     
+         */
+        tmp = pop_character(v);
+        char_from_room(tmp);
+        char_to_room(tmp, v->in_room);
+        SwitchStuff(v, tmp);
+        extract_char(v);
+        v = tmp;
     }
 
     StuffToRoom(v, v->in_room);
-    
+
     char_from_room(v);
 
     send_to_char("You bite the big one in a DT!\n\r", v);

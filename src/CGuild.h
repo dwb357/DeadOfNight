@@ -4,9 +4,9 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:57 $
+*  $Revision: 1.18 $
  */
 
 #include "MTaggedObject.h"
@@ -15,8 +15,7 @@
 struct char_data;
 class CTaggedFile;
 
-class CGuild : public MTaggedObject
-{
+class CGuild : public MTaggedObject {
 private:
     int		number;
     int		level;
@@ -33,7 +32,7 @@ public:
     // constructor/destructor
     CGuild(CTaggedFile* iFile);
     ~CGuild(void);
-    
+
     // guild list management
     static void		Kill(void);
     static void		AddGuild(CGuild* iGuild);
@@ -45,11 +44,21 @@ public:
     static void		InitGuilds(void);
 
     // accessors
-    int			Number(void)		{ return number; }
-    sstring_t		Abbrev(void)		{ return abbrev; }
-    sstring_t		Name(void)		{ return name; }
-    sstring_t		Master(void)		{ return master; }
-    sstring_t		Sponsor(void)		{ return sponsor; }
+    int			Number(void)		{
+        return number;
+    }
+    sstring_t		Abbrev(void)		{
+        return abbrev;
+    }
+    sstring_t		Name(void)		{
+        return name;
+    }
+    sstring_t		Master(void)		{
+        return master;
+    }
+    sstring_t		Sponsor(void)		{
+        return sponsor;
+    }
 
     // guild membership management
     int			IsMember(char_data* ch);
@@ -64,7 +73,7 @@ public:
     void		DoEject(char_data* ch, const char* argument);
     void		DoResign(char_data* ch, const char* argument);
     void		DoLevel(char_data* ch, const char* argument);
-    
+
     // MTaggedObject methods
     int			SetField(const string& iName, CTaggedFile* iFile);
     void		WriteFields(CTaggedFile& oFile);

@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:03 $
-*  $Revision: 1.50.6.1 $
+*  $Date: 2002/01/14 06:20:34 $
+*  $Revision: 1.51 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -87,9 +87,8 @@ int write_player(char_data* ch, FILE* fp);
 int read_player(char_data* ch, FILE* fp, int parts);
 
 /* structure for the reset commands */
-struct reset_com
-{
-    char command;   /* current command                      */ 
+struct reset_com {
+    char command;   /* current command                      */
     char if_flag;   // relative index of command back to cond on
     bool succ;	// TRUE if this command succeeded
     int arg1;       /*                                      */
@@ -97,26 +96,25 @@ struct reset_com
     int arg3;       /*                                      */
 
     reset_com(void) {
-	command = 0;
+        command = 0;
     }
 
-    /* 
-	*  Commands:              *
-	*  'M': Read a mobile     *
-	*  'O': Read an object    *
-	*  'G': Give obj to mob   *
-	*  'P': Put obj in obj    *
-	*  'G': Obj to char       *
-	*  'E': Obj to char equip *
-	*  'D': Set state of door *
-	*/
+    /*
+    *  Commands:              *
+    *  'M': Read a mobile     *
+    *  'O': Read an object    *
+    *  'G': Give obj to mob   *
+    *  'P': Put obj in obj    *
+    *  'G': Obj to char       *
+    *  'E': Obj to char equip *
+    *  'D': Set state of door *
+    */
 };
 
 
 
 /* zone definition structure. for the 'zone-table'   */
-struct zone_data
-{
+struct zone_data {
     char *name;			/* name of this zone                  */
     int lifespan;		/* how long between resets (minutes)  */
     int age;			/* current age of this zone (minutes) */
@@ -126,9 +124,9 @@ struct zone_data
     vector<reset_com, ptrfree> cmd;
 
     int pcs_in_zone;		/* count of pc's in this zone	      */
-    
+
     zone_data(void) {
-	name = 0;
+        name = 0;
     }
 
     /*
@@ -141,8 +139,8 @@ struct zone_data
 
 
 /* element in monster and object index-tables   */
-template <class T> struct index_entry
-{
+template <class T>
+struct index_entry {
     long pos;		/* file position of this field              */
     int number;		/* number of existing units of this mob/obj */
     int limit;		/* maximum to load */
@@ -150,20 +148,20 @@ template <class T> struct index_entry
     T proto;
 
     index_entry(void) {
-	pos = 0;
-	number = 0;
-	limit = 0;
-	proto = 0;
+        pos = 0;
+        number = 0;
+        limit = 0;
+        proto = 0;
     }
     ~index_entry(void) {
-	if(proto)
-	    delete proto;
+        if(proto)
+            delete proto;
     }
 };
 
-template <class T> class index_table :
-    public vector<index_entry<T>, collectable >
-{
+template <class T>
+class index_table :
+    public vector<index_entry<T>, collectable > {
 public:
     typedef vector<index_entry<T>, collectable >::iterator iterator;
 
@@ -180,23 +178,23 @@ public:
 
 void update_time(void);
 int parse_dice(const char* file, int ident,
-	       const char** ptr,
-	       long* cnt, long* size, long* mod);
+               const char** ptr,
+               long* cnt, long* size, long* mod);
 int parse_number(const char* file, const char* field, int ident,
-		 const char**ptr, long* num);
+                 const char**ptr, long* num);
 void log_expect(const char* file, int ident,
-		const char* expect, const char* found);
+                const char* expect, const char* found);
 void log_syntax(const char* file, int ident,
-		const char* message, const char* found);
+                const char* message, const char* found);
 
 #include <sys/dir.h>
 
-typedef struct
-{
+typedef struct {
     char	subdir;
     DIR*	dirfd;
     char*	dirName;
-} PlayerDir;
+}
+PlayerDir;
 
 PlayerDir*		OpenPlayers(const char* dirName);
 char_data*	ReadPlayer(PlayerDir* desc, int flags);
@@ -206,7 +204,7 @@ int DetermineExp(char_data* mob, int exp_flags);
 FILE* MakeZoneFile(char_data* ch);
 int MobVnum(char_data* ch);
 void Zwrite(FILE* fp, char chmd, int tf, int a1, int a2, int a3,
-	    const char* desc);
+            const char* desc);
 void RecZwriteObj(FILE* fp, obj_data* o);
 void RoomLoad(char_data* ch, int start, int end, const char* fname);
 void RoomSave(char_data* ch, int start, int end, const char* fname);
@@ -263,13 +261,13 @@ extern char_list character_list;
 	    {								\
                 CHAR_IN_CHARLIST(_v, _rp->people)
 
-		
+
 #define END_CIZ								\
                 END;							\
 	    }								\
 	}								\
     }
-	    
+
 // use the above two macros as:
 //	CHAR_IN_ZONE(zone#, vict)
 //	{
@@ -342,78 +340,68 @@ int putstring(const char* string, FILE* fp);
 extern const int PLAYER_VERSION;
 
 /* generate index table for object or monster file */
-template <class T> 
-int index_table<T>::generate(FILE *fl, const char* type)
-{
+template <class T>
+int index_table<T>::generate(FILE *fl, const char* type) {
     index_entry<T>	entry;
 
     long virt;
     char buf[MAX_INPUT_LENGTH];
-  
+
     rewind(fl);
-  
+
     resize(WORLD_SIZE);
 
-    while (fgets(buf, sizeof(buf), fl))
-    {
-	if (*buf == '#')
-	{
-	    virt = atoi(buf + 1);
-	    
-	    if((*this)[virt].pos)
-	    {
-		print_log("Duplicate %s #%d defined", type, virt);
-	    }
-	    else
-	    {
-		(*this)[virt].pos = ftell(fl);
-		(*this)[virt].limit = -1;
-		(*this)[virt].name.fread(fl);
-	    }
-	}
+    while (fgets(buf, sizeof(buf), fl)) {
+        if (*buf == '#') {
+            virt = atoi(buf + 1);
+
+            if((*this)[virt].pos) {
+                print_log("Duplicate %s #%d defined", type, virt);
+            } else {
+                (*this)[virt].pos = ftell(fl);
+                (*this)[virt].limit = -1;
+                (*this)[virt].name.fread(fl);
+            }
+        }
     }
 
     int unique = 0;
 
     for(iterator it = begin() ; it != end() ; ++it)
-	if((*it).name)
-	    unique++;
+        if((*it).name)
+            unique++;
 
     return unique;
 }
 
 template <class T>
-void index_table<T>::kill(void)
-{
+void index_table<T>::kill(void) {
     erase(begin(), end());
 }
 
 template <class T>
-dword index_table<T>::vtor(dword virt)
-{
+dword index_table<T>::vtor(dword virt) {
     if(virt < 0 || virt >= (dword) size() || !(*this)[virt].name)
-	return -1;
+        return -1;
     else
-	return virt;
+        return virt;
 }
 
 template <class T>
-dword index_table<T>::rtov(dword real)
-{
+dword index_table<T>::rtov(dword real) {
     if(real < 0 || real >= (dword) size() || !(*this)[real].name)
-	return -1;
+        return -1;
     else
-	return real;
+        return real;
 }
 
 template <class T>
-dword index_table<T>::lookup(const char* name)
-{
+dword index_table<T>::lookup(const char* name) {
     iterator	it;
 
     for(it = begin() ; it != end() ; ++it)
-	if((*it).name && isname(name, (*it).name))
-	   return it - begin();
+        if((*it).name && isname(name, (*it).name))
+            return it - begin();
 
     return -1;
 }

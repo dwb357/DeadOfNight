@@ -4,8 +4,8 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:04 $
-*  $Revision: 1.11.4.1 $
+*  $Date: 2002/01/14 06:20:35 $
+*  $Revision: 1.12 $
 */
 
 
@@ -51,7 +51,7 @@ int find_exit(char_data* ch, const char* name);
 /* Generic Find */
 
 int generic_find(const char *arg, int bitvector, char_data *ch, char_data **tar_ch,
-		 obj_data **tar_obj);
+                 obj_data **tar_obj);
 
 #define FIND_CHAR_ROOM     1
 #define FIND_CHAR_WORLD    2

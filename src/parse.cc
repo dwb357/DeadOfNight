@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/05/26 03:01:30 $
-*  $Revision: 1.9 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.10 $
  */
 
 #include "config.h"
@@ -20,166 +20,147 @@
 #include "util_str.h"
 #include "util_mem.h"
 
-void KillParseTable(parse_table* parse)
-{
+void KillParseTable(parse_table* parse) {
     int			i;
 
-    for(i = 0 ; i < parse->range ; ++i)
-    {
-	if(parse->entries[i].next)
-	    KillParseTable(parse->entries[i].next);
+    for(i = 0 ; i < parse->range ; ++i) {
+        if(parse->entries[i].next)
+            KillParseTable(parse->entries[i].next);
     }
 
     FREE(parse->entries);
     FREE(parse);
 }
 
-parse_table* MakeParseTable(int range, parse_hash_func hash)
-{
+parse_table* MakeParseTable(int range, parse_hash_func hash) {
     parse_table*	table;
     parse_entry*	entry;
     int			i;
-    
+
     CREATE(table, parse_table, 1);
     CREATE(table->entries, parse_entry, range);
     table->range = range;
     table->hash = hash;
 
-    for(i = 0, entry = table->entries ; i < range ; ++i, ++entry)
-    {
-	entry->same_len = 0;
-	entry->key = 0;
-	entry->data = 0;
-	entry->next = 0;
+    for(i = 0, entry = table->entries ; i < range ; ++i, ++entry) {
+        entry->same_len = 0;
+        entry->key = 0;
+        entry->data = 0;
+        entry->next = 0;
     }
 
     return table;
 }
 
-void DumpParseTable(parse_table* table, int indent)
-{
+void DumpParseTable(parse_table* table, int indent) {
     int		i;
     parse_entry	*entry;
-    
+
     if(!table)
-	return;
-    
-    for(i = 0, entry = table->entries ; i < table->range ; ++i, ++entry)
-    {
-	if(entry->key)
-	{
-	    fprintf(stderr, "%.*s%2d - %s\n", indent,
-		    "                                               ",
-		    entry->same_len, entry->key);
-	    if(entry->next)
-		DumpParseTable(entry->next, indent + 2);
-	}
+        return;
+
+    for(i = 0, entry = table->entries ; i < table->range ; ++i, ++entry) {
+        if(entry->key) {
+            fprintf(stderr, "%.*s%2d - %s\n", indent,
+                    "                                               ",
+                    entry->same_len, entry->key);
+            if(entry->next)
+                DumpParseTable(entry->next, indent + 2);
+        }
     }
 }
-		    
+
 void AddParseEntry(parse_table* tableP,
-		   char* key,
-		   void* data)
-{
+                   char* key,
+                   void* data) {
     int			match_len = 0;
     parse_entry*	entry;
     parse_table*	table = tableP;
     int			hash;
-    
-    do
-    {
-	hash = (*table->hash)(key[match_len]);
-	if((hash < 0) || (hash >= table->range))
-	  return;
-    
-	entry = &table->entries[hash];
-	
-	if(!entry->key)
-	{
-	    /* empty slot in the table, just fill it */
-	    entry->same_len = strlen(key);
-	    entry->data = data;
-	    entry->next = 0;
-	    entry->key = key;
-	    return;
-	}
-	else
-	{
-	    /* conceivably have to split an entry here */
-	    while((match_len < entry->same_len) &&
-		  (entry->key[match_len] == key[match_len]))
-	    {
-		match_len++;
-	    }
 
-	    if(!entry->key[match_len] && !key[match_len])
-	    {
-		print_log("Duplicate parse entry: %s", key);
-		return;
-	    }
-      
-	    if(!entry->next)
-		entry->next = MakeParseTable(table->range, table->hash);
-      
-	    /* if we have a shorter match then we have to split them */
-	    if(match_len < entry->same_len)
-	    {
-		parse_entry* 	next;
-		parse_table*	tab;
+    do {
+        hash = (*table->hash)(key[match_len]);
+        if((hash < 0) || (hash >= table->range))
+            return;
 
-		tab = MakeParseTable(table->range, table->hash);
-		hash = (table->hash)(entry->key[match_len]);
-		if((hash < 0) || (hash >= table->range))
-		  return;
-		next = &tab->entries[hash];
-		*next = *entry;
-	
-		entry->same_len = match_len;
-		entry->next = tab;
-	    }
-      
-	    table = entry->next;
-	}
-    }
-    while(1);
+        entry = &table->entries[hash];
+
+        if(!entry->key) {
+            /* empty slot in the table, just fill it */
+            entry->same_len = strlen(key);
+            entry->data = data;
+            entry->next = 0;
+            entry->key = key;
+            return;
+        } else {
+            /* conceivably have to split an entry here */
+            while((match_len < entry->same_len) &&
+                    (entry->key[match_len] == key[match_len])) {
+                match_len++;
+            }
+
+            if(!entry->key[match_len] && !key[match_len]) {
+                print_log("Duplicate parse entry: %s", key);
+                return;
+            }
+
+            if(!entry->next)
+                entry->next = MakeParseTable(table->range, table->hash);
+
+            /* if we have a shorter match then we have to split them */
+            if(match_len < entry->same_len) {
+                parse_entry* 	next;
+                parse_table*	tab;
+
+                tab = MakeParseTable(table->range, table->hash);
+                hash = (table->hash)(entry->key[match_len]);
+                if((hash < 0) || (hash >= table->range))
+                    return;
+                next = &tab->entries[hash];
+                *next = *entry;
+
+                entry->same_len = match_len;
+                entry->next = tab;
+            }
+
+            table = entry->next;
+        }
+    } while(1);
 }
 
-void* FindParseEntry(parse_table* table, const char* key, int exact)
-{
+void* FindParseEntry(parse_table* table, const char* key, int exact) {
     int			matched = 0;
     int			hash;
     parse_entry*	entry;
 
-    while(table)
-    {
-	hash = (table->hash)(key[matched]);
-	if((hash < 0) || (hash >= table->range))
-	  return 0;
-	entry = &table->entries[hash];
+    while(table) {
+        hash = (table->hash)(key[matched]);
+        if((hash < 0) || (hash >= table->range))
+            return 0;
+        entry = &table->entries[hash];
 
-	if(!entry->key)
-	    /* if we don't have a key for the sub level, we don't
-	       have the match we're looking for */
-	    return NULL;
-	
-	while((matched < entry->same_len) &&
-	      (key[matched] == entry->key[matched]))
-	{
-	    /* see if we've run out of data, if so we have an
-	       exact match */
-	    if(key[matched] == 0)
-		return entry->data;
-	    matched++;
-	}
+        if(!entry->key)
+            /* if we don't have a key for the sub level, we don't
+               have the match we're looking for */
+            return NULL;
 
-	/* see if we don't need an exact match and we've run out
-	   source pattern */
-	if(!exact && !key[matched])
-	    return entry->data;
+        while((matched < entry->same_len) &&
+                (key[matched] == entry->key[matched])) {
+            /* see if we've run out of data, if so we have an
+               exact match */
+            if(key[matched] == 0)
+                return entry->data;
+            matched++;
+        }
 
-	/* ok, if we get here we don't have a match and need to
-	   recurse a bit */
-	table = entry->next;
+        /* see if we don't need an exact match and we've run out
+           source pattern */
+        if(!exact && !key[matched])
+            return entry->data;
+
+        /* ok, if we get here we don't have a match and need to
+           recurse a bit */
+        table = entry->next;
     }
 
     /* we ran out of tables without a significant enough match */

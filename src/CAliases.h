@@ -5,8 +5,8 @@
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:23 $
-*  $Revision: 1.9 $
+*  $Date: 2001/12/25 02:23:50 $
+*  $Revision: 1.10 $
  */
 
 #include "util_mem.h"
@@ -16,8 +16,7 @@
 
 struct char_data;
 
-class CAliases
-{
+class CAliases {
 public:
     CAliases(void);
     ~CAliases(void);
@@ -34,12 +33,11 @@ public:
     bool Read(FILE* fp);
     bool Write(FILE* fp) const;
 
-    class order
-    {
+    class order {
     public:
-	bool operator()(const char* a, const char* b) const {
-	    return strcmp(a, b) < 0;
-	}
+        bool operator()(const char* a, const char* b) const {
+            return strcmp(a, b) < 0;
+        }
     };
 
     typedef map<const char*, const char*, order, collectable>	alias_map;

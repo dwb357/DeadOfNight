@@ -4,17 +4,16 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.11 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.12 $
  */
 
 #include <cstdio>
 
 class sstring_ref;
 
-class sstring_t
-{
+class sstring_t {
 public:
     sstring_t(void);
     sstring_t(const char* src);
@@ -31,11 +30,11 @@ public:
     int		compare(const sstring_t& src) const;
 
     bool	operator!(void) const {
-	return length() == 0;
+        return length() == 0;
     }
 
     operator bool(void) const {
-	return length() != 0;
+        return length() != 0;
     }
 
     bool	operator==(const char* src) const;
@@ -59,7 +58,9 @@ public:
     int		length(void) const;
     const char*	data(void) const;
 
-    operator const char*(void) const	{ return data(); }
+    operator const char*(void) const	{
+        return data();
+    }
 
     static void	stats(FILE* fp);
 
@@ -67,68 +68,55 @@ private:
     sstring_ref* mData;
 };
 
-inline sstring_t::sstring_t(void)
-{
+inline sstring_t::sstring_t(void) {
     mData = NULL;
 }
 
-inline bool sstring_t::operator==(const char* src) const
-{
+inline bool sstring_t::operator==(const char* src) const {
     return compare(src) == 0;
 }
 
-inline bool sstring_t::operator==(const sstring_t& src) const
-{
+inline bool sstring_t::operator==(const sstring_t& src) const {
     return compare(src) == 0;
 }
 
-inline bool sstring_t::operator!=(const char* src) const
-{
+inline bool sstring_t::operator!=(const char* src) const {
     return compare(src) != 0;
 }
 
-inline bool sstring_t::operator!=(const sstring_t& src) const
-{
+inline bool sstring_t::operator!=(const sstring_t& src) const {
     return compare(src) != 0;
 }
 
-inline bool sstring_t::operator<(const char* src) const
-{
+inline bool sstring_t::operator<(const char* src) const {
     return compare(src) < 0;
 }
 
-inline bool sstring_t::operator<(const sstring_t& src) const
-{
+inline bool sstring_t::operator<(const sstring_t& src) const {
     return compare(src) < 0;
 }
 
-inline bool sstring_t::operator>(const char* src) const
-{
+inline bool sstring_t::operator>(const char* src) const {
     return compare(src) > 0;
 }
 
-inline bool sstring_t::operator>(const sstring_t& src) const
-{
+inline bool sstring_t::operator>(const sstring_t& src) const {
     return compare(src) > 0;
 }
 
-inline bool sstring_t::operator<=(const char* src) const
-{
+inline bool sstring_t::operator<=(const char* src) const {
     return compare(src) <= 0;
 }
 
-inline bool sstring_t::operator<=(const sstring_t& src) const
-{
+inline bool sstring_t::operator<=(const sstring_t& src) const {
     return compare(src) <= 0;
 }
 
-inline bool sstring_t::operator>=(const char* src) const
-{
+inline bool sstring_t::operator>=(const char* src) const {
     return compare(src) >= 0;
 }
 
-inline bool sstring_t::operator>=(const sstring_t& src) const
-{
+inline bool sstring_t::operator>=(const sstring_t& src) const {
     return compare(src) >= 0;
 }
 

@@ -7,9 +7,9 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/09 21:32:34 $
-*  $Revision: 1.39 $
+*  $Author: sedmonds $
+*  $Date: 2001/11/27 04:17:06 $
+*  $Revision: 1.40 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -21,7 +21,7 @@ int CAN_SEE_OBJ(struct char_data *ch, struct obj_data *obj);
 
 #define UPPER(c) (((c)>='a'  && (c) <= 'z') ? ((c)+('A'-'a')) : (c) )
 
-#define ISNEWL(ch) ((ch) == '\n' || (ch) == '\r') 
+#define ISNEWL(ch) ((ch) == '\n' || (ch) == '\r')
 
 #define IS_WEAPON(o) ((o)->type_flag == ITEM_WEAPON)
 
@@ -58,13 +58,15 @@ bool is_light(struct room_data* rp);
 
 #define GET_HIGH_LEVEL(ch, i)	((ch)->high_level[i])
 
-inline int GET_MAX_LEVEL(char_data* ch) { return ch->max_level; }
+inline int GET_MAX_LEVEL(char_data* ch) {
+    return ch->max_level;
+}
 
 inline int GET_MOB_LEVEL(char_data* ch) {
     if(IS_AFFECTED(ch, AFF_CHARM))
-	return ch->mob_level / 2;
+        return ch->mob_level / 2;
     else
-	return ch->mob_level;
+        return ch->mob_level;
 }
 
 #define GET_CLASS_TITLE(ch, class, lev)   ((ch)->sex ?  \
@@ -82,7 +84,7 @@ inline int GET_MOB_LEVEL(char_data* ch) {
 	(((ch)->sex == 1) ? "he" : "she") : "it")
 
 #define HMHR(ch) ((ch)->sex ? 					\
-	(((ch)->sex == 1) ? "him" : "her") : "it")	
+	(((ch)->sex == 1) ? "him" : "her") : "it")
 
 #define ANA(obj) (strchr("aeiouyAEIOUY", *OBJ_NAME(obj)) ? "An" : "A")
 
@@ -100,9 +102,9 @@ extern void SET_POS(char_data* ch, int position);
 #define GET_COND(ch, i) ((ch)->conditions[(i)])
 
 #define GET_IDENT(ch)	((ch)->name.data())
-    
+
 #define GET_REAL_NAME(ch) (real_character(ch)->name.data())
-    
+
 #define GET_NAME(ch)    ((ch)->short_descr.data())
 
 #define GET_TITLE(ch)   ((ch)->title.data())
@@ -136,8 +138,7 @@ DO_INLINES(udword)
 #undef DO_INLINES
 
 template <class T>
-inline T bound(T lo, T val, T hi)
-{
+inline T bound(T lo, T val, T hi) {
     return (lo > val ? lo : (hi < val ? hi : val));
 }
 
@@ -156,20 +157,17 @@ inline T bound(T lo, T val, T hi)
 
 #define GET_CON(ch)     (IS_GOD(ch) ? 30 : STAT_BOUND(ch, con))
 
-inline int GET_RAW_AC(char_data* ch)
-{
+inline int GET_RAW_AC(char_data* ch) {
     return (ch->armor
-	    + (AWAKE(ch) ? dex_app[GET_DEX(ch)].defensive : 0)
-	    + ((GET_POS(ch) != POSITION_STANDING) ? 40 : 0));
+            + (AWAKE(ch) ? dex_app[GET_DEX(ch)].defensive : 0)
+            + ((GET_POS(ch) != POSITION_STANDING) ? 40 : 0));
 }
 
-inline int GET_AC(char_data* ch)
-{
+inline int GET_AC(char_data* ch) {
     return bound(-200, GET_RAW_AC(ch), 200);
 }
 
-inline int GET_ARMOR(char_data* ch)
-{
+inline int GET_ARMOR(char_data* ch) {
     return ch->armor;
 }
 
@@ -265,13 +263,12 @@ void WAIT_STATE(struct char_data* ch, int cycle);
 #define IS_IMMORTAL(ch)	(IS_PC(ch) ? IS_GOD(ch) : \
                          IS_SET((ch)->mob_act, ACT_IMMORTAL))
 
-inline bool CanHurt(char_data* ch, char_data* vict)
-{
+inline bool CanHurt(char_data* ch, char_data* vict) {
     if(!IS_IMMORTAL(vict))
-	return true;
+        return true;
 
     if(IS_IMMORTAL(vict) && !IS_IMMORTAL(ch))
-	return false;
+        return false;
 
     return GET_TRUST(ch) && GET_TRUST(ch) >= GET_TRUST(vict);
 }
@@ -310,13 +307,11 @@ extern int EXP_TO_LEVEL(struct char_data* ch, int level);
 
 #include "regen.h"
 
-inline int GET_SKILL(char_data* ch, int skill_no)
-{
-    if(!ch->skills)
-    {
-	if(!IS_PC(ch))
-	    return GET_MAX_LEVEL(ch);
-	return 0;
+inline int GET_SKILL(char_data* ch, int skill_no) {
+    if(!ch->skills) {
+        if(!IS_PC(ch))
+            return GET_MAX_LEVEL(ch);
+        return 0;
     }
 
     return ch->skills[skill_no].learned;

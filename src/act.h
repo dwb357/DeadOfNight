@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:01 $
-*  $Revision: 1.49.4.2 $
+*  $Date: 2002/01/14 06:20:34 $
+*  $Revision: 1.50 $
 */
 
 #include "structs.h"
@@ -263,7 +263,8 @@ ADD_COMMAND(string);
 ADD_COMMAND(stun);
 ADD_COMMAND(sunray);
 ADD_COMMAND(swindle);
-ADD_COMMAND(switch);
+ADD_COMMAND(switch)
+;
 ADD_COMMAND(system);
 ADD_COMMAND(tag);
 ADD_COMMAND(tan);
@@ -318,24 +319,24 @@ void DisplayMove(char_data* ch, int dir, int was_in, int total);
 int MoveOne(char_data* ch, int dir);
 
 int AddToCharHeap(char_data* heap[], int *top,
-		  int total[], char_data* k);
+                  int total[], char_data* k);
 
 char_data* get_char_linear(char_data* ch, const char* arg,
-				  int* rf, int* df);
+                           int* rf, int* df);
 obj_data* get_object_in_equip_vis(char_data* ch, const char* arg,
-					 OBJECT equipment[], int *j);
+                                  OBJECT equipment[], int *j);
 int can_see_linear(char_data* ch, char_data* targ,
-		   int* rng, int* dir);
+                   int* rng, int* dir);
 
 void do_start(char_data *ch);
 void boot_social_messages(void);
 void kill_social_messages(void);
 void boot_pose_messages(void);
 void kill_pose_messages(void);
-const char* find_container(char_data* ch, 
-			   const char* argument,
-			   obj_data** obj,
-			   int* dir);
+const char* find_container(char_data* ch,
+                           const char* argument,
+                           obj_data** obj,
+                           int* dir);
 void open_door(char_data* ch, int dir);
 
 void name_from_drinkcon(obj_data* obj);
@@ -344,7 +345,7 @@ void weight_change_object(obj_data* obj, int weight);
 
 int ValidMove( char_data *ch, int cmd);
 int RawMove(char_data *ch, int dir);
-void throw_weapon(obj_data *o, int dir, char_data *targ, 
+void throw_weapon(obj_data *o, int dir, char_data *targ,
                   char_data *ch, int att_type);
 void list_char_in_room(CHARLIST& list, char_data *ch);
 void roll_abilities(char_data *ch);
@@ -357,7 +358,7 @@ social_messg* find_action(int cmd);
 social_messg* find_action(const char* name);
 
 bool get_object(char_data* ch, obj_data* obj,
-	        obj_data* cont, bool hide);
+                obj_data* cont, bool hide);
 bool drop_object(char_data* ch, obj_data* obj, bool hide);
 bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide);
 bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide);

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:51:10 $
-*  $Revision: 1.59.2.3 $
+*  $Date: 2002/01/14 06:20:34 $
+*  $Revision: 1.60 $
 */
 
 #include "config.h"
@@ -61,12 +61,10 @@ obj_data* parse_object(FILE* obj_f, int nr);
 
 DEFINE_CLASS(obj_data);
 
-void boot_objects(const char* file)
-{
-    if (!(obj_f = fopen(file, "r")))	
-    {
-	perror(file);
-	exit(0);
+void boot_objects(const char* file) {
+    if (!(obj_f = fopen(file, "r"))) {
+        perror(file);
+        exit(0);
     }
 
     unique_obj = obj_index.generate(obj_f, "object");
@@ -74,45 +72,39 @@ void boot_objects(const char* file)
 
 
 /* create a new instance of an object */
-obj_data* make_object(int nr, int type)
-{
+obj_data* make_object(int nr, int type) {
     int rl;
     obj_data* obj;
-    
-    if(type == VIRTUAL)
-    {
-	if((rl = real_object(nr)) == -1)
-	{
-	    print_log("Object (V) %d does not exist in database.", nr);
-	    return 0;
-	}
-    }
-    else
-	rl = nr;
+
+    if(type == VIRTUAL) {
+        if((rl = real_object(nr)) == -1) {
+            print_log("Object (V) %d does not exist in database.", nr);
+            return 0;
+        }
+    } else
+        rl = nr;
 
     if((rl < 0) || (rl >= (int) obj_index.size()))
-	return NULL;
-    
-    if(!obj_index[rl].proto)
-    {
-	obj_index[rl].proto = read_object(rl);
-	obj_count--;
+        return NULL;
+
+    if(!obj_index[rl].proto) {
+        obj_index[rl].proto = read_object(rl);
+        obj_count--;
     }
-    
+
     if(obj_index[rl].proto)
-	obj = new obj_data(obj_index[rl].proto);
+        obj = new obj_data(obj_index[rl].proto);
     else
-	obj = 0;
+        obj = 0;
 
     if(obj)
-	obj_to_world(obj);
+        obj_to_world(obj);
 
     return obj;
 }
 
 /* read an object from OBJ_FILE */
-obj_data *read_object(int nr)
-{
+obj_data *read_object(int nr) {
     fseek(obj_f, obj_index[nr].pos, 0);
     return parse_object(obj_f, nr);
 }
@@ -125,25 +117,21 @@ obj_data *read_object(int nr)
     fld = tmp; \
 }
 
-struct bit_fix
-{
+struct bit_fix {
     FLAGS	oldbit;
     FLAGS	newbit;
 };
 
-void fix_bits(FLAGS* oP, FLAGS* nP, bit_fix* fix)
-{
+void fix_bits(FLAGS* oP, FLAGS* nP, bit_fix* fix) {
     FLAGS	o = *oP;
     FLAGS	n = *nP;
-    
-    while (o && fix->oldbit)
-    {
-	if(o & fix->oldbit)
-	{
-	    o &= ~fix->oldbit;
-	    n |= fix->newbit;
-	}
-	fix++;
+
+    while (o && fix->oldbit) {
+        if(o & fix->oldbit) {
+            o &= ~fix->oldbit;
+            n |= fix->newbit;
+        }
+        fix++;
     }
 
     *oP = o;
@@ -170,60 +158,56 @@ void fix_bits(FLAGS* oP, FLAGS* nP, bit_fix* fix)
 #define ITEM_ANTI_SHIFTER  (1<<30)
 #define ITEM_GREATER50     (1<<31)
 
-void split_object_flags(obj_data* obj)
-{
+void split_object_flags(obj_data* obj) {
     bit_fix bits_fixed[] =
-    {
+        {
 #define FIX(name)	{ ITEM_##name, REST_##name }
-	FIX(ANTI_GOOD),
-	FIX(ANTI_EVIL),
-	FIX(ANTI_NEUTRAL),
-	FIX(ANTI_CLERIC),
-	FIX(ANTI_MAGE),
-	FIX(ANTI_THIEF),
-	{ ITEM_ANTI_FIGHTER, REST_ANTI_WARRIOR },
-	FIX(ANTI_PALADIN),
-	FIX(ANTI_DRUID),
-	FIX(ANTI_PSI),
-	FIX(ANTI_RANGER),
-	FIX(GREATER10),
-	FIX(GREATER20),
-	FIX(GREATER30),
-	FIX(GREATER40),
-	FIX(GREATER50),
-	{ 0, 0 }
-    };
-    
+            FIX(ANTI_GOOD),
+            FIX(ANTI_EVIL),
+            FIX(ANTI_NEUTRAL),
+            FIX(ANTI_CLERIC),
+            FIX(ANTI_MAGE),
+            FIX(ANTI_THIEF),
+            { ITEM_ANTI_FIGHTER, REST_ANTI_WARRIOR },
+            FIX(ANTI_PALADIN),
+            FIX(ANTI_DRUID),
+            FIX(ANTI_PSI),
+            FIX(ANTI_RANGER),
+            FIX(GREATER10),
+            FIX(GREATER20),
+            FIX(GREATER30),
+            FIX(GREATER40),
+            FIX(GREATER50),
+            { 0, 0 }
+        };
+
     fix_bits(&obj->extra_flags, &obj->rest_flags, bits_fixed);
 }
 
-dword kludge_rest_flags(dword r)
-{
+dword kludge_rest_flags(dword r) {
     if(!(r & CLASS_MASK))	// if no restrictions punt
-	return r;
+        return r;
 
     // if item is restricted to old classes, but not to new classes,
     //	assume it needs kludging
     if(r & (CLASS_MAGIC_USER | CLASS_CLERIC | CLASS_WARRIOR | CLASS_THIEF) &&
-       !(r & (CLASS_PALADIN | CLASS_DRUID | CLASS_PSI | CLASS_RANGER)))
-    {
-	if(r & CLASS_MAGIC_USER)
-	    r |= CLASS_PSI;
-	if(r & CLASS_CLERIC)
-	    r |= CLASS_DRUID;
-	if(r & CLASS_WARRIOR)
-	    r |= CLASS_PALADIN | CLASS_RANGER;
+            !(r & (CLASS_PALADIN | CLASS_DRUID | CLASS_PSI | CLASS_RANGER))) {
+        if(r & CLASS_MAGIC_USER)
+            r |= CLASS_PSI;
+        if(r & CLASS_CLERIC)
+            r |= CLASS_DRUID;
+        if(r & CLASS_WARRIOR)
+            r |= CLASS_PALADIN | CLASS_RANGER;
     }
 
     // for now we always kludge shifter bits
     if(r & CLASS_WARRIOR)
-	r |= CLASS_SHIFTER;
+        r |= CLASS_SHIFTER;
 
     return r;
 }
 
-obj_data* parse_object(FILE* obj_f, int nr)
-{
+obj_data* parse_object(FILE* obj_f, int nr) {
     obj_data *obj;
     char buf[256];
     char* ptr;
@@ -234,197 +218,184 @@ obj_data* parse_object(FILE* obj_f, int nr)
     obj = new obj_data();
 
     virt = virt_object(nr);
-    
+
     /* *** string data *** */
-  
+
     obj->name.fread(obj_f);
     obj->short_description.fread(obj_f);
     obj->description.fread(obj_f);
     obj->action_description.fread(obj_f);
-  
+
     /* *** numeric data *** */
-  
+
     ptr = fgets(buf, sizeof(buf), obj_f);
     GETN(obj->type_flag);
     GETN(obj->extra_flags);
     GETN(obj->wear_flags);
     if(obj->wear_flags & (ITEM_WEAR_SHIELD | ITEM_WEAR_LIGHT))
-	obj->wear_flags |= ITEM_WEAR_OFFHAND;
+        obj->wear_flags |= ITEM_WEAR_OFFHAND;
     while(*ptr && isspace(*ptr))
-	ptr++;
+        ptr++;
     if(isdigit(*ptr))		// if rest flags is already there, use 'em
     {
-	GETN(obj->rest_flags);
-    }
-    else
-    {
-	obj->rest_flags = 0;
-	split_object_flags(obj); // otherwise, concoct from old flags
+        GETN(obj->rest_flags);
+    } else {
+        obj->rest_flags = 0;
+        split_object_flags(obj); // otherwise, concoct from old flags
     }
 
     obj->rest_flags = kludge_rest_flags(obj->rest_flags);
-    
+
     ptr = fgets(buf, sizeof(buf), obj_f);
     GETN(obj->value[0]);
     GETN(obj->value[1]);
     GETN(obj->value[2]);
     GETN(obj->value[3]);
-    
+
     ptr = fgets(buf, sizeof(buf), obj_f);
     GETN(obj->weight);
     GETN(obj->cost);
     GETN(obj->cost_per_day);
-    
+
     /* *** extra descriptions *** */
-    
+
     aff_cnt = 0;
     while((ptr = fgets(buf, sizeof(buf), obj_f)) &&
-	  (*ptr != '#') && (*ptr != '$'))
-    {
-	switch(*ptr)
-	{
-	case 'E':
-	{
-	    new_descr.keyword.fread(obj_f);
-	    new_descr.description.fread(obj_f);
-	    obj->ex_descriptions.push_back(new_descr);
-	    break;
-	}
-	    
-	case 'A':
-	    ptr = fgets(buf, sizeof(buf), obj_f);
-	    GETN(obj->affected[aff_cnt].location);
-	    GETN(obj->affected[aff_cnt].modifier);
-	    aff_cnt++;
-	    break;
-	    
-	case 'P':		// assign special proc
-	    fgets(buf, sizeof(buf), obj_f);
-	    if((ptr = strrchr(buf, '\n')) != 0)
-		*ptr = 0;
-	    if(!AddObjProc(obj, buf))
-		print_log("obj %d has unknown proc: %s", virt, buf);
-	    break;
+            (*ptr != '#') && (*ptr != '$')) {
+        switch(*ptr) {
+        case 'E': {
+                new_descr.keyword.fread(obj_f);
+                new_descr.description.fread(obj_f);
+                obj->ex_descriptions.push_back(new_descr);
+                break;
+            }
 
-	case 'L':
-	    ptr = fgets(buf, sizeof(buf), obj_f);
-	    GETN(obj->level);
-	    break;
-	    
-	default:
-	    log_syntax("obj file", virt, "Expected 'E' or 'A'", ptr);
-	    break;
-	}
+        case 'A':
+            ptr = fgets(buf, sizeof(buf), obj_f);
+            GETN(obj->affected[aff_cnt].location);
+            GETN(obj->affected[aff_cnt].modifier);
+            aff_cnt++;
+            break;
+
+        case 'P':		// assign special proc
+            fgets(buf, sizeof(buf), obj_f);
+            if((ptr = strrchr(buf, '\n')) != 0)
+                *ptr = 0;
+            if(!AddObjProc(obj, buf))
+                print_log("obj %d has unknown proc: %s", virt, buf);
+            break;
+
+        case 'L':
+            ptr = fgets(buf, sizeof(buf), obj_f);
+            GETN(obj->level);
+            break;
+
+        default:
+            log_syntax("obj file", virt, "Expected 'E' or 'A'", ptr);
+            break;
+        }
     }
-    
-    while(aff_cnt < MAX_OBJ_AFFECT)
-    {
-	obj->affected[aff_cnt].location = APPLY_NONE;
-	obj->affected[aff_cnt++].modifier = 0;
+
+    while(aff_cnt < MAX_OBJ_AFFECT) {
+        obj->affected[aff_cnt].location = APPLY_NONE;
+        obj->affected[aff_cnt++].modifier = 0;
     }
-    
+
     obj->in_room = NOWHERE;
     obj->carried_by = 0;
     obj->equipped_by = 0;
     obj->eq_pos = -1;
     obj->in_obj = 0;
-    obj->item_number = nr;	
+    obj->item_number = nr;
     obj->cont_weight = 0;
     obj->loader = 0;
 
     if(obj->type_flag == ITEM_LIGHT && obj->value[3] == 0)
-	obj->value[3] = 100;
-    
+        obj->value[3] = 100;
+
 #if BYTE_COUNT
+
     fprintf(stderr, "Object [%d] uses %d bytes\n", obj_index[nr].virt, bc);
 #endif
-    return (obj);  
+
+    return (obj);
 }
 
 
 /* returns the real number of the object with given virtual number */
-int real_object(int virt)
-{
+int real_object(int virt) {
     return obj_index.vtor(virt);
 }
 
-int virt_object(int real)
-{
+int virt_object(int real) {
     return obj_index.rtov(real);
 }
 
 
-void object_iterate(obj_iterate_func func, void *cdata)
-{
+void object_iterate(obj_iterate_func func, void *cdata) {
     index_table<obj_data*>::iterator it;
     register int i;
 
-    for(it = obj_index.begin(), i = 0  ; it != obj_index.end() ; ++it, ++i)
-    {
-	obj_data *temp;
-	if((temp = (*it).proto) != 0)
-	    (func)(i, temp, cdata);
+    for(it = obj_index.begin(), i = 0  ; it != obj_index.end() ; ++it, ++i) {
+        obj_data *temp;
+        if((temp = (*it).proto) != 0)
+            (func)(i, temp, cdata);
     }
 }
 
 
-int UnderLimit(int rnum, int most, int init)
-{
-    if(most == ONCE_PER_REBOOT)
-    {
-      	if(obj_index[rnum].limit == ONCE_PER_REBOOT)
-	    return (number(0, 100) >= RANDOM_LOAD_PERCENT) ? 0 : 1;
+int UnderLimit(int rnum, int most, int init) {
+    if(most == ONCE_PER_REBOOT) {
+        if(obj_index[rnum].limit == ONCE_PER_REBOOT)
+            return (number(0, 100) >= RANDOM_LOAD_PERCENT) ? 0 : 1;
 
-	return obj_index[rnum].number < obj_index[rnum].limit;
-    }
-    else if(obj_index[rnum].number >= most)
-	return ((most > 1) && (number(0, 100) < OVERLOAD_PERCENT)) ? 1 : 0;
+        return obj_index[rnum].number < obj_index[rnum].limit;
+    } else if(obj_index[rnum].number >= most)
+        return ((most > 1) && (number(0, 100) < OVERLOAD_PERCENT)) ? 1 : 0;
     else
-	return 1;
+        return 1;
 }
 
-int ObjVnum(obj_data *o)
-{
-  if (o->item_number >= 0)
-      return(virt_object(o->item_number));
-  return(-1);
+int ObjVnum(obj_data *o) {
+    if (o->item_number >= 0)
+        return(virt_object(o->item_number));
+    return(-1);
 }
 
 /* Extract an object from the world */
-void extract_obj(obj_data *obj)
-{
+void extract_obj(obj_data *obj) {
     if(obj!=FindObject(obj->Ident())) {
         print_log("%s is not in world, but is being extracted, bringing into world temporarily",OBJ_NAME(obj));
         obj_to_world(obj);
     }
     count_spirit(obj);
-    
+
     char_data* carrier;
     obj_data* container;
     if(obj->in_room != NOWHERE)
-	obj_from_room(obj);
+        obj_from_room(obj);
     else if(obj->carried_by)
-	obj_from_char(obj);
+        obj_from_char(obj);
     else if ((carrier=FindChar(obj->equipped_by))) {
-	if (obj->eq_pos > -1) {
-	    /*
-	     **  set players equipment slot to 0; that will avoid the garbage items.
-	     */
-	    carrier->equipment[(int) obj->eq_pos] = 0;
-      
-	} else {
-	    log("Extract on equipped item in slot -1 on:");
-	    log(GET_NAME(carrier));
-	    log(OBJ_NAME(obj));
-	    return;
-	}
+        if (obj->eq_pos > -1) {
+            /*
+             **  set players equipment slot to 0; that will avoid the garbage items.
+             */
+            carrier->equipment[(int) obj->eq_pos] = 0;
+
+        } else {
+            log("Extract on equipped item in slot -1 on:");
+            log(GET_NAME(carrier));
+            log(OBJ_NAME(obj));
+            return;
+        }
     } else if((container = FindObject(obj->in_obj)))	{
-	container->contains.erase(obj->Ident());
+        container->contains.erase(obj->Ident());
     }
     obj_data* item;
     while(!obj->contains.empty())
         if ((item=FindObject(obj->contains.back())))
-	    extract_obj(item);
+            extract_obj(item);
         else {
             print_log("Bad stuff happening with object contents in extratct_obj");
             obj->contains.pop_back();
@@ -434,59 +405,54 @@ void extract_obj(obj_data *obj)
     obj->kill();
     // do this last - bad karma otherwise.
     obj_from_world(obj);
-    
+
     actor_died(obj);
 }
 
-obj_data *create_money(int amount )
-{
+obj_data *create_money(int amount ) {
     obj_data *obj;
     extra_descr_data new_descr;
     char buf[80];
-  
+
     if(amount<=0) {
-	log("ERROR: Try to create negative money.");
-	exit(1);
+        log("ERROR: Try to create negative money.");
+        exit(1);
     }
-  
+
     obj = new obj_data;
-  
-    if(amount==1){
-	obj->name = "coin gold";
-	obj->short_description = "a gold coin";
-	obj->description = "One miserable gold coin.";
-      
-	new_descr.keyword = "coin gold";
-	new_descr.description = "One miserable gold coin.";
+
+    if(amount==1) {
+        obj->name = "coin gold";
+        obj->short_description = "a gold coin";
+        obj->description = "One miserable gold coin.";
+
+        new_descr.keyword = "coin gold";
+        new_descr.description = "One miserable gold coin.";
     } else {
-	obj->name = "coins gold";
-	obj->short_description = "gold coins";
-	obj->description = "A pile of gold coins.";
-      
-	new_descr.keyword = "coins gold";
-	if(amount<10) {
-	    snprintf(buf,sizeof(buf),"There is %d coins.",amount);
-	    new_descr.description = buf;
-	} 
-	else if (amount<100) {
-	    snprintf(buf,sizeof(buf),"There is about %d coins",10*(amount/10));
-	    new_descr.description = buf;
-	}
-	else if (amount<1000) {
-	    snprintf(buf,sizeof(buf),
-		     "It looks like something round %d coins",100*(amount/100));
-	    new_descr.description = buf;
-	}
-	else if (amount<100000) {
-	    snprintf(buf,sizeof(buf),"You guess there is %d coins",1000*((amount/1000)+ number(0,(amount/1000))));
-	    new_descr.description = buf;
-	}
-	else 
-	    new_descr.description = "There are A LOT of coins";
+        obj->name = "coins gold";
+        obj->short_description = "gold coins";
+        obj->description = "A pile of gold coins.";
+
+        new_descr.keyword = "coins gold";
+        if(amount<10) {
+            snprintf(buf,sizeof(buf),"There is %d coins.",amount);
+            new_descr.description = buf;
+        } else if (amount<100) {
+            snprintf(buf,sizeof(buf),"There is about %d coins",10*(amount/10));
+            new_descr.description = buf;
+        } else if (amount<1000) {
+            snprintf(buf,sizeof(buf),
+                     "It looks like something round %d coins",100*(amount/100));
+            new_descr.description = buf;
+        } else if (amount<100000) {
+            snprintf(buf,sizeof(buf),"You guess there is %d coins",1000*((amount/1000)+ number(0,(amount/1000))));
+            new_descr.description = buf;
+        } else
+            new_descr.description = "There are A LOT of coins";
     }
-  
+
     obj->ex_descriptions.push_back(new_descr);
-  
+
     obj->type_flag = ITEM_MONEY;
     obj->wear_flags = ITEM_TAKE;
     obj->value[0] = amount;
@@ -496,45 +462,41 @@ obj_data *create_money(int amount )
     obj->weight = (amount + 99) / 100;
 
     obj_to_world(obj);
-  
+
     return(obj);
 }
 
-int getFreeAffSlot(obj_data *obj)
-{
-  int i;
+int getFreeAffSlot(obj_data *obj) {
+    int i;
 
-  for (i=0; i < MAX_OBJ_AFFECT; i++)
-    if (obj->affected[i].location == APPLY_NONE)
-      return(i);
+    for (i=0; i < MAX_OBJ_AFFECT; i++)
+        if (obj->affected[i].location == APPLY_NONE)
+            return(i);
 
-  slog("Error in getFreeAffSlot");
-  return(-1); /* do a check for -1 when returning from the call */
-  /* abort(); */
+    slog("Error in getFreeAffSlot");
+    return(-1); /* do a check for -1 when returning from the call */
+    /* abort(); */
 }
 
 
 OBJECT			next_obj = 1;
 
-OBJECT obj_data::Ident(void)
-{
+OBJECT obj_data::Ident(void) {
     if(!myIdent)
-	myIdent = next_obj++;
+        myIdent = next_obj++;
     return myIdent;
 }
 
-void obj_data::Ident(OBJECT i)
-{
+void obj_data::Ident(OBJECT i) {
     myIdent = i;
 }
 
-void obj_data::clear(void)
-{
+void obj_data::clear(void) {
     myIdent = 0;
     item_number = -1;
     char_vnum = 0;
     for(int i = 0; i < 4; i++)
-	value[i] = 0;
+        value[i] = 0;
     type_flag = 0;
     eq_pos = -1;
     level = 0;
@@ -546,10 +508,10 @@ void obj_data::clear(void)
     cost_per_day = 0;
     timer = 0;
     rest_flags = 0;
-    
+
     in_room = NOWHERE;
     memset(affected, 0, sizeof(obj_affected_type) * MAX_OBJ_AFFECT);
-    
+
     name = NULL;
     description = NULL;
     short_description = NULL;
@@ -557,9 +519,9 @@ void obj_data::clear(void)
     loader = NULL;
     carried_by = 0;
     equipped_by = 0;
-    
+
     in_obj = 0;
-    
+
     char_name = NULL;
     corpse_timer = NULL;
     sound_timer = NULL;
@@ -569,52 +531,47 @@ void obj_data::clear(void)
 
 
 obj_data::obj_data(bool stack)
-    : game_data(stack),
-      MTaggedObject("obj_data", this)
-{
+        : game_data(stack),
+MTaggedObject("obj_data", this) {
     clear();
-    
+
     obj_count++;
 }
 
 obj_data::obj_data(CTaggedFile* iFile, bool stack)
-    : game_data(stack),
-      MTaggedObject("obj_data", this)
-{
+        : game_data(stack),
+MTaggedObject("obj_data", this) {
     int		vnum;
     obj_data*	proto;
-    
+
     clear();
-    
+
     vnum = iFile->ReadNumber();
-    if(vnum && (proto = make_object(vnum, VIRTUAL)) != 0)
-    {
-	CopyFields(proto);
-	
-	extract_obj(proto);
+    if(vnum && (proto = make_object(vnum, VIRTUAL)) != 0) {
+        CopyFields(proto);
+
+        extract_obj(proto);
     }
-    
+
     obj_count++;
 }
 
 
 obj_data::obj_data(obj_data *obj, bool stack)
-    : game_data(stack),
-      MTaggedObject("obj_data", this)
-{
+        : game_data(stack),
+MTaggedObject("obj_data", this) {
     clear();
-    
+
     CopyFields(obj);
 
     obj_count++;
 }
 
-void obj_data::CopyFields(obj_data* obj)
-{
+void obj_data::CopyFields(obj_data* obj) {
     /* copy important information */
     item_number = obj->item_number;
     for(int i = 0 ; i < 4 ; ++i)
-	value[i] = obj->value[i];
+        value[i] = obj->value[i];
     type_flag = obj->type_flag;
     wear_flags = obj->wear_flags;
     extra_flags = obj->extra_flags;
@@ -626,7 +583,7 @@ void obj_data::CopyFields(obj_data* obj)
     timer = obj->timer;
     level = obj->level;
     for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
-	affected[i] = obj->affected[i];
+        affected[i] = obj->affected[i];
 
     /* copy strings */
     name = obj->name;
@@ -634,153 +591,142 @@ void obj_data::CopyFields(obj_data* obj)
     short_description = obj->short_description;
     action_description = obj->action_description;
     loader = obj->loader;
-    
+
     // copy extra descriptions
     ex_descriptions = obj->ex_descriptions;
 
     /* copy the special procs */
     SpecialProc** dest = &specials;
-    for(SpecialProc* p = obj->specials ; p ; p = p->next)
-    {
-	SpecialProc* n = new SpecialProc(*p);
-	
-	n->next = p->next;
-	*dest = n;
-	dest = &n->next;
+    for(SpecialProc* p = obj->specials ; p ; p = p->next) {
+        SpecialProc* n = new SpecialProc(*p);
 
-	if(n->interest & interestClone)
-	    ((ObjOccurHandler) n->proc)(this, NULL, occurClone, 0, 0, n);
+        n->next = p->next;
+        *dest = n;
+        dest = &n->next;
+
+        if(n->interest & interestClone)
+            ((ObjOccurHandler) n->proc)(this, NULL, occurClone, 0, 0, n);
     }
     *dest = 0;
 }
 
 
-obj_data::~obj_data(void)
-{
+obj_data::~obj_data(void) {
     obj_count--;
-    
+
 
     if(sound_timer)
-	delete sound_timer;
+        delete sound_timer;
     if(corpse_timer)
-	delete corpse_timer;
+        delete corpse_timer;
 
     /* free up memory */
     if(specials)
-	OccurToObj(this, NULL, occurFree, 0, NULL);
+        OccurToObj(this, NULL, occurFree, 0, NULL);
 
     /* free the special proc structures */
-    while(SpecialProc* proc = specials)
-    {
-	specials = proc->next;
-	delete proc;
+    while(SpecialProc* proc = specials) {
+        specials = proc->next;
+        delete proc;
     }
 }
 
-int obj_data::SetField(const string& iField, CTaggedFile* iFile)
-{
-    if(iField == "type")
-    {
-	int		type = iFile->ReadNumber();
-	if(type != type_flag)
-	{
-	    print_log("Object %s changed type", name.data());
-	}
-	type_flag = type;
-    }
-    else if(iField == "name")
-	name = iFile->ReadString().c_str();
+int obj_data::SetField(const string& iField, CTaggedFile* iFile) {
+    if(iField == "type") {
+        int		type = iFile->ReadNumber();
+        if(type != type_flag) {
+            print_log("Object %s changed type", name.data());
+        }
+        type_flag = type;
+    } else if(iField == "name")
+        name = iFile->ReadString().c_str();
     else if(iField == "description")
-	description = iFile->ReadString().c_str();
+        description = iFile->ReadString().c_str();
     else if(iField == "short")
-	short_description = iFile->ReadString().c_str();
+        short_description = iFile->ReadString().c_str();
     else if(iField == "action")
-	action_description = iFile->ReadString().c_str();
+        action_description = iFile->ReadString().c_str();
     else if(iField == "loader")
-	loader = iFile->ReadString().c_str();
-    else if(iField == "level")	level = iFile->ReadNumber();
-    else if(iField == "wear")	wear_flags = iFile->ReadUnsigned();
-    else if(iField == "extra")	extra_flags = iFile->ReadUnsigned();
-    else if(iField == "values")	
-    {
-	for(int i = 0 ; i < 4 ; ++i)
-	    value[i] = iFile->ReadNumber();
-    }
-    else if(iField == "eq_pos")		eq_pos = iFile->ReadNumber();
-    else if(iField == "weight")		weight = iFile->ReadNumber();
-    else if(iField == "contained")	cont_weight = iFile->ReadNumber();
-    else if(iField == "cost")		cost = iFile->ReadNumber();
-    else if(iField == "rent")		cost_per_day = iFile->ReadNumber();
-    else if(iField == "timer")		timer = iFile->ReadNumber();
-    else if(iField == "restrictions")	rest_flags = iFile->ReadUnsigned();
-    else if(iField == "affect")
-    {
-	int	i;
-	dword location = iFile->ReadNumber();
-	dword modifier = iFile->ReadNumber();
+        loader = iFile->ReadString().c_str();
+    else if(iField == "level")
+        level = iFile->ReadNumber();
+    else if(iField == "wear")
+        wear_flags = iFile->ReadUnsigned();
+    else if(iField == "extra")
+        extra_flags = iFile->ReadUnsigned();
+    else if(iField == "values") {
+        for(int i = 0 ; i < 4 ; ++i)
+            value[i] = iFile->ReadNumber();
+    } else if(iField == "eq_pos")
+        eq_pos = iFile->ReadNumber();
+    else if(iField == "weight")
+        weight = iFile->ReadNumber();
+    else if(iField == "contained")
+        cont_weight = iFile->ReadNumber();
+    else if(iField == "cost")
+        cost = iFile->ReadNumber();
+    else if(iField == "rent")
+        cost_per_day = iFile->ReadNumber();
+    else if(iField == "timer")
+        timer = iFile->ReadNumber();
+    else if(iField == "restrictions")
+        rest_flags = iFile->ReadUnsigned();
+    else if(iField == "affect") {
+        int	i;
+        dword location = iFile->ReadNumber();
+        dword modifier = iFile->ReadNumber();
 
-	for(i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
-	{
-	    if(affected[i].location == APPLY_NONE)
-		break;
-	    if(affected[i].location == location)
-		break;
-	}
-	
-	if(i >= MAX_OBJ_AFFECT)
-	    print_log("saved object has too many affects");
-	else
-	{
-	    affected[i].location = location;
-	    affected[i].modifier = modifier;
-	}
-    }
-    else if(iField == "special")
-    {
-	AddObjProc(this, iFile->ReadString().c_str());
-    }
-    else
-	return 0;
-    
+        for(i = 0 ; i < MAX_OBJ_AFFECT ; ++i) {
+            if(affected[i].location == APPLY_NONE)
+                break;
+            if(affected[i].location == location)
+                break;
+        }
+
+        if(i >= MAX_OBJ_AFFECT)
+            print_log("saved object has too many affects");
+        else {
+            affected[i].location = location;
+            affected[i].modifier = modifier;
+        }
+    } else if(iField == "special") {
+        AddObjProc(this, iFile->ReadString().c_str());
+    } else
+        return 0;
+
     return 1;
 }
 
-void obj_data::WriteExtra(CTaggedFile& oFile)
-{
+void obj_data::WriteExtra(CTaggedFile& oFile) {
     oFile << ' ' << item_number;
 }
 
-void obj_data::WriteFields(CTaggedFile& oFile)
-{
+void obj_data::WriteFields(CTaggedFile& oFile) {
     oFile << "type " << int(type_flag);
     oFile << "\nname ";
     oFile.WriteString(name);
-    if(description.length())
-    {
-	oFile << "\ndescription ";
-	oFile.WriteString(description);
+    if(description.length()) {
+        oFile << "\ndescription ";
+        oFile.WriteString(description);
     }
-    if(short_description.length())
-    {
-	oFile << "\nshort ";
-	oFile.WriteString(short_description);
+    if(short_description.length()) {
+        oFile << "\nshort ";
+        oFile.WriteString(short_description);
     }
-    if(action_description.length())
-    {
-	oFile << "\naction ";
-	oFile.WriteString(action_description);
+    if(action_description.length()) {
+        oFile << "\naction ";
+        oFile.WriteString(action_description);
     }
-    if(loader.length())
-    {
-	oFile << "\nloader ";
-	oFile.WriteString(loader);
+    if(loader.length()) {
+        oFile << "\nloader ";
+        oFile.WriteString(loader);
     }
     oFile << "\nlevel " << int(level);
     oFile << "\nwear " << int(wear_flags);
     oFile << "\nextra " << int(extra_flags);
     oFile << "\nvalues";
     for(int i = 0 ; i < 4 ; ++i)
-	oFile << ' ' << value[i];
+        oFile << ' ' << value[i];
     oFile << "\neq_pos " << int(eq_pos);
     oFile << "\nweight " << weight;
     oFile << "\ncontained " << cont_weight;
@@ -788,16 +734,15 @@ void obj_data::WriteFields(CTaggedFile& oFile)
     oFile << "\nrent " << cost_per_day;
     oFile << "\ntimer " << timer;
     oFile << "\nrestrictions " << rest_flags;
-    
+
     for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
-	if(affected[i].location != APPLY_NONE)
-	    oFile << "\naffect " << int(affected[i].location) <<
-		' ' << affected[i].modifier;
-    
-    for(SpecialProc* proc = specials ; proc ; proc = proc->next)
-    {
-	oFile << "\nspecial ";
-	oFile.WriteString(proc->name);
+        if(affected[i].location != APPLY_NONE)
+            oFile << "\naffect " << int(affected[i].location) <<
+            ' ' << affected[i].modifier;
+
+    for(SpecialProc* proc = specials ; proc ; proc = proc->next) {
+        oFile << "\nspecial ";
+        oFile.WriteString(proc->name);
     }
 
     oFile << '\n';
