@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:30:08 $
-*  $Revision: 1.117 $
+*  $Date: 1998/01/11 20:35:00 $
+*  $Revision: 1.118 $
 */
 
 #include "config.h"
@@ -1028,7 +1028,7 @@ void death_cry(struct char_data *ch)
      act("$n falls to the ground, splattering blood on your armor.", FALSE, ch,0,0,TO_ROOM);
      break;
     case 1:
-     act("You freezes as $n wails a death cry.", FALSE, ch,0,0,TO_ROOM);
+     act("You freeze as $n wails a death cry.", FALSE, ch,0,0,TO_ROOM);
      break;
     case 2:
      act("Your blood becomes cold as $n dies.", FALSE, ch,0,0,TO_ROOM);
