@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2001/04/18 22:28:24 $						  *
-*  $Revision: 1.147 $							  *
+*  $Date: 2001/04/18 22:34:31 $						  *
+*  $Revision: 1.148 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -3221,7 +3221,10 @@ void	CreateUndead(int room, int vnum)
     }
     SET_MAX_LEVEL(zombie);
     SET_MOB_LEVEL(zombie);
-    
+
+    // level based racial stats.
+    SetRacialAttribs(zombie);
+
     zombie->armor = (mob->armor - 200) * UNDEAD_SCALE + 200;
     zombie->hitroll = mob->hitroll * UNDEAD_SCALE;
     zombie->damroll = mob->damroll * UNDEAD_SCALE;
