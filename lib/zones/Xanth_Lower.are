@@ -200,6 +200,8 @@ A
 18 4
 A
 17 -40
+L
+45
 #6401
 castle key~
 the key to Castle Roogna~
@@ -220,6 +222,8 @@ A blade crafted of fine duritium lies in the dirt.
 10 30000 19000
 A
 40 5
+L
+40
 #6403
 duritium blade magical~
 a duritium blade~
@@ -233,6 +237,8 @@ A
 40 2
 A
 9 5
+L
+40
 #6404
 dragon scales~
 some Dragon Scales~
@@ -244,6 +250,8 @@ Some dragon scale armor lies at your feet, reflecting the sunlight.
 5 36000 28000
 A
 40 1
+L
+30
 #6405
 crown ogre~
 the Crown of the Ogre~
@@ -257,6 +265,8 @@ A
 1 1
 A
 25 2
+L
+30
 #6406
 horn plenty~
 a Horn of Plenty~
@@ -266,6 +276,8 @@ A horn bountiful of fine foods lies neatly on the ground.
 4 1 16385 0
 50 10 10 103
 5 10000 15000
+L
+50
 #6407
 magic gloves~
 a pair of magical gloves~
@@ -279,6 +291,8 @@ A
 3 2
 A
 25 2
+L
+35
 #6408
 figurine panther~
 a panther figurine~
@@ -290,6 +304,8 @@ A panther figure is lying here, looking small but life-like.
 5 20000 2000
 A
 17 -15
+L
+50
 #6409
 skexie ankh~
 a Skexie Ankh~
@@ -303,6 +319,8 @@ A
 13 20
 A
 18 3
+L
+40
 #6410
 purple shard~
 a purple shard~
@@ -346,6 +364,8 @@ A
 12 15
 A
 40 1
+L
+25
 #6413
 titan plate~
 some Titan Plate~
@@ -359,6 +379,8 @@ A
 1 1
 A
 18 1
+L
+20
 #6414
 wand magical~
 a magical wand~
@@ -368,6 +390,8 @@ A strange wand lies here glowing.
 4 64 16385 0
 21 3 3 109
 4 5000 5000
+L
+21
 #ROOMS
 #6400
 Climbing into Darkness~
