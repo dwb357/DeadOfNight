@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/03/19 23:43:07 $
-*  $Revision: 1.8 $
+*  $Date: 1996/03/25 06:57:31 $
+*  $Revision: 1.9 $
 */
 
 #ifndef VNUM_H
@@ -111,8 +111,8 @@
 #define ROOM_PORTAL		5
 #define ROOM_WOMB		6
 #define	ROOM_IMMORT_HOME	100
-#define ROOM_RECALL		1208
-#define DONATION_ROOM		1186
+#define ROOM_RECALL		3815
+#define DONATION_ROOM		3798
 
 #define	MOB_UNDEAD		444
 
