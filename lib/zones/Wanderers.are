@@ -1,157 +1,3 @@
-#MOBILES
-#30750
-wanderers tom nixie~
-Tom the nixie~
-Tom the nixie waits to help you.
-~
-Tom is a nixie.
-~
-66 0 0 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 50000 0 11
-7 7 4 0 6144 0
-P
-shop_keeper
-S
-~
-F
-~
-#30751
-wanderers doctor brain~
-the good doctor~
-A good doctor waits to heal you.
-~
-A good doctor looks brainey.
-~
-322 33554560 0 A 4
-50 -20 -20 50d8+1721 5d8+28
-50000 0
-7 7 1
-P
-generic_cleric
-P
-caster_for_hire
-S
-Can I help you fellow Wanderer?
-~
-F
-Is anyone in need of help?
-~
-#30752
-wanderers receptionist jill~
-A cute blond~
-Jill waits to help you.
-~
-Jill is SOOOOOO fine.
-~
-66 0 0 A 4
-50 -20 -20 50d8+1721 5d8+28
-0 0
-7 7 5 0 2048 0
-S
-~
-F
-~
-#30753
-wanderer fish~
-a fish~
-A pretty gold fish.
-~
-A pretty gold fish
-~
-66 0 0 A 0
-1 20 20 1d4 1d3
--1 0 0 11
-7 7 3 0 2048 0
-S
-~
-F
-~
-#OBJECTS
-#30750
-wanderers recall scroll~
-a scroll of recall~
-A scroll of recall is here on the ground.
-~
-~
-2 65616 1 0
-50 42 0 0
-1 4603 0
-L
-1
-#30751
-wanderers scroll identify~
-a scroll of identify~
-An identify scroll lies here.
-~
-~
-2 65616 1 0
-50 53 0 0
-1 4603 0
-L
-1
-#30752
-wanderers refresh potion~
-a brewski~
-A greenish potion lies here.
-~
-use~
-10 0 16385 0
-20 85 0 0
-1 8500 0
-L
-1
-#30753
-wanderers true sight potion~
-a glowing silver potion~
-A glowing silver potion is here, revealing things.
-~
-use~
-10 0 16385 0
-20 94 0 0
-1 45000 0
-#30754
-wanderers heal potion~
-a potion of healing~
-A small potion with a smiley-face skull and crossbones lies here.
-~
-use~
-10 0 16385 0
-40 28 0 0
-1 15000 500
-L
-1
-#30755
-wanderers fountain~
-a fountain~
-A marble fountain in the form of a nude woman bubbles happily.
-~
-~
-17 0 0 0
-24 24 0 2
-0 0 0
-P
-fountain
-#30756
-wanderers atm machine~
-atm machine~
-An ATM machine is here, waiting to service you.
-~
-~
-13 0 0 0
-0 0 0 0
-1000 0 0
-P
-atm_machine
-#30757
-wanderers playboy pinball~
-a playboy pinball machine~
-A Playboy Pinball machine is here, just waiting for your money.
-~
-use~
-13 2 0 0
-0 0 0 0
-0 0 0
 #ROOMS
 #30750
 Healing Room~
@@ -534,6 +380,203 @@ D2
 ~
 0 0 30772
 S
+#MOBILES
+#30750
+wanderers tom nixie~
+Tom the nixie~
+Tom the nixie waits to help you.
+~
+Tom is a nixie.
+~
+66 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 50000 0 11
+7 7 4 0 6144 0
+P
+shop_keeper
+S
+~
+F
+~
+#30751
+wanderers doctor brain~
+the good doctor~
+A good doctor waits to heal you.
+~
+A good doctor looks brainey.
+~
+322 33554560 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+50000 0
+7 7 1
+P
+generic_cleric
+P
+caster_for_hire
+S
+Can I help you fellow Wanderer?
+~
+F
+Is anyone in need of help?
+~
+#30752
+wanderers receptionist jill~
+A cute blond~
+Jill waits to help you.
+~
+Jill is SOOOOOO fine.
+~
+66 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+0 0
+7 7 5 0 2048 0
+P
+receptionist -limited=25
+S
+~
+F
+~
+#30753
+wanderer fish~
+a fish~
+A pretty gold fish.
+~
+A pretty gold fish
+~
+66 0 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 11
+7 7 3 0 2048 0
+S
+~
+F
+~
+#OBJECTS
+#30750
+wanderers recall scroll~
+a scroll of recall~
+A scroll of recall is here on the ground.
+~
+~
+2 65616 1 0
+50 42 0 0
+1 4603 0
+L
+1
+#30751
+wanderers scroll identify~
+a scroll of identify~
+An identify scroll lies here.
+~
+~
+2 65616 1 0
+50 53 0 0
+1 4603 0
+L
+1
+#30752
+wanderers refresh potion~
+a brewski~
+A greenish potion lies here.
+~
+use~
+10 0 16385 0
+20 85 0 0
+1 8500 0
+L
+1
+#30753
+wanderers true sight potion~
+a glowing silver potion~
+A glowing silver potion is here, revealing things.
+~
+use~
+10 0 16385 0
+20 94 0 0
+1 45000 0
+#30754
+wanderers heal potion~
+a potion of healing~
+A small potion with a smiley-face skull and crossbones lies here.
+~
+use~
+10 0 16385 0
+40 28 0 0
+1 15000 500
+L
+1
+#30755
+wanderers fountain~
+a fountain~
+A marble fountain in the form of a nude woman bubbles happily.
+~
+~
+17 0 0 0
+24 24 0 2
+0 0 0
+P
+fountain
+#30756
+wanderers atm machine~
+atm machine~
+An ATM machine is here, waiting to service you.
+~
+~
+13 0 0 0
+0 0 0 0
+1000 0 0
+P
+atm_machine
+#30757
+wanderers playboy pinball~
+a playboy pinball machine~
+A Playboy Pinball machine is here, just waiting for your money.
+~
+use~
+13 2 0 0
+0 0 0 0
+0 0 0
+#30758
+wanderers board cork~
+a cork board~
+A board made of cork is here, ready to hold more messages.
+~
+cork board~
+24 0 0 0
+0 0 0 0
+1 1 1
+P
+board -guild=19 -write=1 -read=1 -remove=6
+#ZONE
+#30750
+Wanderer's Hall~
+30772 10 2
+* AUTHOR: Jelk
+*                      Wanderers
+D 0     30751     3     1    secret door closed
+*
+M 0     30750     1     30768    load tom nixie in Tom's Place
+G 1     30750     1000
+G 2     30751     1000
+G 3     30752     25
+G 4     30753     25
+G 5	30754	  25
+M 0     30751     1     30761    load doctor brain in Hospital Ward
+M 0     30752     1     30770    load receptionist jill in Wanderer's Inn
+*
+O 0     30755     1     30752    load wanderers fountain
+O 0     30756     1     30761    load wanderers atm
+O 0     30757     1     30771    load wanderers pinball
+O 0	30758	  1	30764	 load wanderers board
+*
+M 0     30753     1     30767    load fish please :)
+M 0     30753     1     30765    load fish please :)
+M 0     30753     1     30757    load fish please :)
+*
+*                      All done, All through
+*                      Ok, you already know where the hall goes, so a little reminder to
+*                      make sure recallls and stuff load unlimited, thanks
+S
 #SHOPS
 #30750
 30750
@@ -564,32 +607,3 @@ Thanks a bunch, now I can go visit Jill!~
 20
 0
 0
-#ZONE
-#30750
-Wanderer's Hall~
-30772 10 2
-* AUTHOR: Jelk
-*                      Wanderers
-D 0     30751     3     1    secret door closed
-*
-M 0     30750     1     30768    load tom nixie in Tom's Place
-G 1     30750     1000
-G 2     30751     1000
-G 3     30752     25
-G 4     30753     25
-G 5	30754	  25
-M 0     30751     1     30761    load doctor brain in Hospital Ward
-M 0     30752     1     30770    load receptionist jill in Wanderer's Inn
-*
-O 0     30755     1     30752    load wanderers fountain
-O 0     30756     1     30761    load wanderers atm
-O 0     30757     1     30771    load wanderers pinball
-*
-M 0     30753     1     30767    load fish please :)
-M 0     30753     1     30765    load fish please :)
-M 0     30753     1     30757    load fish please :)
-*
-*                      All done, All through
-*                      Ok, you already know where the hall goes, so a little reminder to
-*                      make sure recallls and stuff load unlimited, thanks
-S

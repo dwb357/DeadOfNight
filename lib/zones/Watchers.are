@@ -1,90 +1,3 @@
-#MOBILES
-#30725
-shalandril guardian watchers~
-Shalandril~
-The Amber Guardian stands before you.
-~
-A beautiful lady with auburn hair stands here, eyes closed in meditation. 
-She is dressed in loose garbs with a tight- fitting sash about her waist.
-At her side is strapped a whip made of stars. Her most distinguishing
-feature, however, is her three eyes; two green eyes, and a central blue
-eye on her forehead that is eternally open; gazing at you with an
-appraising air.
-~
-65538 33554432 0 A 6
-80 -20 -20 80d8+4518 8d8+44
-0 0
-7 7 2
-P
-generic_warrior
-P
-blocker clan north 17
-S
-
-~
-F
-
-~
-#30726
-nevian watchers~
-Nevian~
-Nevian, toys with a rapier and waits to assist you.
-~
-Jet black hair and bright green eyes greet you with warm friendliness. He
-stands ready to assist you, but would love to lean on the counter and
-recount his tales of adventure to you!
-~
-2 0 0 A 4
-50 -20 -20 50d8+1721 5d8+28
-0 0
-7 7 1
-P
-receptionist
-S
-
-~
-F
-
-~
-#OBJECTS
-#30725
-fountain~
-fountain~
-A thin line of light hangs suspended in the air, occasionaly bursting water.
-~
-use~
-17 64 0 0
-0 0 0 0
-0 0 0
-E
-line, light, fountain~
-At first it seems to be only a thin line, but once you have approached it and look over 
-the top you see a pond of purest water. A magical lake that occasionaly bursts forth 
-in a shower of water.~
-P
-Fountain
-#30726
-treasure chest~
-treasure chest~
-An old treasure chest rests here.
-~
-use~
-12 0 0 0
-0 0 0 0
-0 0 0
-P
-atm_machine
-#30727
-silver mirror~
-silver mirror~
-A silver mirror hovers here, showing visions of people and places.
-~
-use~
-24 0 0 0
-0 0 0 0
-0 0 0
-P
-board -guild=17 -write=1 -read=1 -remove=6
 #ROOMS
 #30725
 Old Watchtower~
@@ -95,14 +8,14 @@ looks as if it will give away at any moment. A rather lonely place where
 the wind's tired sighs is its only solace.
 ~
 0 584 0
-D5
-An old rope dangles to the ground ~
-down~
-0 0 30726
 D4
 ~
 up~
 8 0 30727
+D5
+An old rope dangles to the ground ~
+down~
+0 0 30726
 S
 #30726
 Inland Sea Road~
@@ -137,14 +50,14 @@ that no one else is here, you can't shake the eerie feeling that you are
 being watched...
 ~
 0 584 0
-D5
-~
-~
-8 0 30726
 D0
 ~
 north~
 0 0 30728
+D5
+~
+~
+8 0 30726
 S
 #30728
 Courtyard~
@@ -163,14 +76,14 @@ D0
 ~
 north~
 0 0 30729
-D2
-~
-south~
-0 0 30727
 D1
 ~
 east~
 0 0 30732
+D2
+~
+south~
+0 0 30727
 D3
 ~
 west~
@@ -178,7 +91,7 @@ west~
 D5
 ~
 ~
-8 0 30733
+11 0 30733
 S
 #30729
 Grand Ballroom~
@@ -269,7 +182,7 @@ no warmth.
 D4
 ~
 up~
-8 0 30728
+11 0 30728
 P
 room_saver
 S
@@ -280,14 +193,14 @@ lower levels. It was cool and dark down here, but the soft hum of voices
 proves it's no less active than any other part of the castle.
 ~
 0 584 0
-D4
-~
-up~
-0 0 30731
 D1
 ~
 east~
 0 0 30735
+D4
+~
+up~
+0 0 30731
 S
 #30735
 Hallway~
@@ -296,10 +209,6 @@ the castle, the mist drifted softly to cover the floor, but was stirred
 as if visited by many feet.
 ~
 0 584 0
-D3
-~
-west~
-0 0 30734
 D0
 ~
 north~
@@ -312,6 +221,10 @@ D2
 ~
 south~
 0 0 30737
+D3
+~
+west~
+0 0 30734
 S
 #30736
 Counting Room~
@@ -322,14 +235,14 @@ endless task; counting funds that have been gathered over several
 lifetimes.
 ~
 0 584 0
-D5
-~
-down~
-0 0 30739
 D2
 ~
 south~
 0 0 30735
+D5
+~
+down~
+0 0 30739
 S
 #30737
 Repair Shop~
@@ -379,14 +292,14 @@ still there is a sober air amidst the flamboyance for this is also the
 path to the Elders' abodes.
 ~
 0 584 0
-D5
-~
-down~
-0 0 30731
 D1
 ~
 east~
 0 0 30741
+D5
+~
+down~
+0 0 30731
 S
 #30741
 Rotunda~
@@ -398,14 +311,14 @@ is a silver mirror that changes ever, showing people and places both
 mundane and terrible.
 ~
 0 584 0
-D3
-~
-west~
-0 0 30740
 D2
 ~
 south~
 0 0 30742
+D3
+~
+west~
+0 0 30740
 S
 #30742
 Guest Quarters~
@@ -421,6 +334,93 @@ D0
 north~
 0 0 30741
 S
+#MOBILES
+#30725
+shalandril guardian watchers~
+Shalandril~
+The Amber Guardian stands before you.
+~
+A beautiful lady with auburn hair stands here, eyes closed in meditation. 
+She is dressed in loose garbs with a tight- fitting sash about her waist.
+At her side is strapped a whip made of stars. Her most distinguishing
+feature, however, is her three eyes; two green eyes, and a central blue
+eye on her forehead that is eternally open; gazing at you with an
+appraising air.
+~
+65538 33554432 0 A 6
+80 -20 -20 80d8+4518 8d8+44
+0 0
+7 7 2
+P
+generic_warrior
+P
+blocker clan north 17
+S
+
+~
+F
+
+~
+#30726
+nevian watchers~
+Nevian~
+Nevian, toys with a rapier and waits to assist you.
+~
+Jet black hair and bright green eyes greet you with warm friendliness. He
+stands ready to assist you, but would love to lean on the counter and
+recount his tales of adventure to you!
+~
+2 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+0 0
+7 7 1
+P
+receptionist
+S
+
+~
+F
+
+~
+#OBJECTS
+#30725
+watchers fountain~
+fountain~
+A thin line of light hangs suspended in the air, occasionaly bursting water.
+~
+use~
+17 64 0 0
+0 0 0 0
+0 0 0
+E
+line, light, fountain~
+At first it seems to be only a thin line, but once you have approached it and look over 
+the top you see a pond of purest water. A magical lake that occasionaly bursts forth 
+in a shower of water.~
+P
+Fountain
+#30726
+watchers treasure chest~
+treasure chest~
+An old treasure chest rests here.
+~
+use~
+12 0 0 0
+0 0 0 0
+0 0 0
+P
+atm_machine
+#30727
+watchers board silver mirror~
+silver mirror~
+A silver mirror hovers here, showing visions of people and places.
+~
+use~
+24 0 0 0
+0 0 0 0
+0 0 0
+P
+board -guild=17 -write=1 -read=1 -remove=6
 #ZONE
 #30725
 Watchers~
@@ -428,10 +428,13 @@ Watchers~
 *                      watchers
 D 0     30726     4     1    ; close entrance outside
 D 0     30725     5     1    ; close entrance inside
-O 0     30725     0     30728    fountain
-O 0     30726     0     30736    treasure chest
-O 0     30727     0     30741    Silver Mirror
-M 0     30725     0     30727    Shalandril
-M 0     30726     0     30742    Nevian
+D 0	30728	  5	1    ; close entrance to vault or something
+D 0	30733	  4	1    ; close entrance from vault or something
+O 0     30725     1     30728    fountain
+O 0     30726     1     30736    treasure chest
+O 0     30727     1     30741    Silver Mirror
+M 0     30725     1     30727    Shalandril
+M 0     30726     1     30742    Nevian
 *                      All Done, All Through
 S
+#SHOPS
