@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/10/03 00:00:11 $
-*  $Revision: 1.83 $
+*  $Author: sedmonds $
+*  $Date: 2001/11/25 05:17:32 $
+*  $Revision: 1.84 $
 ************************************************************************* */
 
 #include "config.h"
@@ -920,7 +920,10 @@ const char *player_bits[] =
     "NOTELL",
     "AUTOEXIT",
     "AFK",
-    "UNIMP",
+    "LOGALL",
+    "LEGEND",
+    "NOTITLE",
+    "UID",
     "\n"
     };
     
