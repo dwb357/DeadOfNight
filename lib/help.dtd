@@ -40,5 +40,3 @@
 <!ELEMENT	type		(#PCDATA)>
 <!ELEMENT	duration	(#PCDATA)>
 <!ELEMENT	damage		(#PCDATA)>
-<!ELEMENT	lvl		(#PCDATA)>
-<!ELEMENT	clss		(#PCDATA)>

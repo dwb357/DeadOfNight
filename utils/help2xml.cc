@@ -17,8 +17,6 @@
 #define HELP_SYSID	"help.dtd"
 
 XMLTranscode    gLevelElement("level");
-XMLTranscode    gClssElement("clss");
-XMLTranscode    gLvlElement("lvl");
 XMLTranscode    gDamageElement("damage");
 XMLTranscode    gDurationElement("duration");
 XMLTranscode    gTypeElement("type");
@@ -266,11 +264,13 @@ DOMElement*	BuildDOMEntry(FILE* fp, DOMDocument* document)
 	    } else if(!strncmp(buffer,"Level:",6)) {
 	      inSyntax=0;
 	      eatSpace(buffer+6,sbuf);
-	      AddTextElement(document, entry, gLvlElement, sbuf);
+	      // ignore it, we make it up for ourselves later
+	      // AddTextElement(document, entry, gLvlElement, sbuf);
 	    } else if(!strncmp(buffer,"Class:",6)) {
 	      inSyntax=0;
 	      eatSpace(buffer+6,sbuf);
-	      AddTextElement(document, entry, gClssElement, sbuf);
+	      // ignore it, we make it up for ourselves later
+	      // AddTextElement(document, entry, gClssElement, sbuf);
 	    } else if(!strncmp(buffer, "See Also:", 9)) {
 	      inSyntax=0;
 	      if( see_also.size() )
