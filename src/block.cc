@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/06/02 03:09:15 $
-*  $Revision: 1.14 $
+*  $Date: 1996/06/02 03:48:21 $
+*  $Revision: 1.15 $
 */
 #include "config.h"
 
@@ -192,7 +192,7 @@ int blocker(struct char_data *targ, struct char_data* ch,
 	{ 2251,  2292,  SOUTH, warrior_block },
 	{ 2174,  2182,  DOWN,  thief_block },
 	{ 3156,  3174,  DOWN,  paladin_block },
-/*	{ 25145, 16768, DOWN,  druid_block },		*/
+	{ 6427,  6496,  WEST,  druid_block },		
 	{ 6052,  6157,  DOWN,  psi_block },
 	{ 3081,  3121,  DOWN,  ranger_block },
 
