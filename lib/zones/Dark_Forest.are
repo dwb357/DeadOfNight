@@ -639,7 +639,7 @@ A mean owl sits in the tree.
 You look at a black owl.  His eyes glow yellow in the dark.
 ~
 72 33554432 -1000 A 2
-20 1 1 20d8+241 2d8+11
+15 1 1 20d8+241 2d8+11
 -1 243 132990 10
 7 7 0
 #1001
@@ -650,7 +650,7 @@ A huge black bear growls at you.
 You see a 6 foot tall black bear and boy does he look mad.
 ~
 64 2097152 -1000 A 3
-30 -9 -9 30d8+588 3d8+17
+22 -9 -9 30d8+588 3d8+17
 -1 324 209021 13
 7 7 0
 #1002
@@ -661,7 +661,7 @@ An evil looking badger meanders around.
 It looks like a badger, only meaner.
 ~
 72 0 -1000 A 2
-20 1 1 20d8+241 2d8+11
+15 1 1 20d8+241 2d8+11
 -1 23 65004 15
 7 7 0
 #1003
@@ -673,7 +673,7 @@ You look at a huge black bear.  He looks very mad and is weaving his head
 back and forth as he growls.
 ~
 72 0 -1000 A 4
-32 -19 -19 40d8+1081 4d8+22
+25 -19 -19 40d8+1081 4d8+22
 -1 2341 324212 13
 7 7 0
 #1004
@@ -685,7 +685,7 @@ You look at a big deer.  His antlers must be 2 ft across with 15 or 20
 spikes on them.  He grunts at you when he sees you.
 ~
 72 0 -1000 A 3
-25 -4 -4 25d8+396 3d8+12
+17 -4 -4 25d8+396 3d8+12
 -1 235 254902 14
 7 7 0
 #1005
@@ -697,7 +697,7 @@ You try to catch a glimpse of the bat as he flits about your head.  All
 you can really see are a bunch of teeth.
 ~
 72 0 -1000 A 2
-20 1 1 20d8+241 2d8+11
+15 1 1 20d8+241 2d8+11
 -1 123 154094 13
 7 7 0
 #1006
@@ -709,7 +709,7 @@ You see a very large snake.  His 15 ft long body winds its way through
 the tree branches.
 ~
 72 524288 -1000 A 3
-30 -9 -9 30d8+588 3d8+17
+20 -9 -9 30d8+588 3d8+17
 -1 1545 321349 13
 7 7 0
 #1007
@@ -721,7 +721,7 @@ You look at a fox.  His narrow body allows him to run swiftly through the
 woods.
 ~
 72 0 -1000 A 4
-34 -13 -13 34d8+768 4d8+16
+20 -13 -13 34d8+768 4d8+16
 -1 653 346432 13
 7 7 0
 #1008
@@ -732,7 +732,7 @@ An odd looking animal, maybe it's an aardvark, sits on a rock.
 You see a small critter with lots of scales.
 ~
 72 0 -1000 A 3
-25 -4 -4 25d8+396 3d8+12
+18 -4 -4 25d8+396 3d8+12
 -1 498 256783 13
 7 7 0
 #1009
@@ -743,7 +743,7 @@ You look at a huge eagle.  His beak and claws look as though they could
 rip you in two.
 ~
 10 0 -1000 A 5
-40 -29 -29 50d8+1721 5d8+28
+24 -29 -29 50d8+1721 5d8+28
 -1 342 450909 10
 7 7 0
 #1010
@@ -755,7 +755,7 @@ A small mouse tries to hide from you.
 You look at a nice little mouse.  He looks so cute!
 ~
 72 0 -1000 A 4
-35 -14 -14 35d8+816 4d8+17
+18 -14 -14 35d8+816 4d8+17
 -1 329 345673 15
 7 7 0
 #1011
@@ -767,7 +767,7 @@ You barely make out the face of a fox behind all of those gleaming teeth.
 Boy does she look pissed.
 ~
 34 0 -1000 A 5
-40 -29 -29 50d8+1721 5d8+28
+21 -29 -29 50d8+1721 5d8+28
 -1 6983 0 13
 6 6 2
 #OBJECTS
