@@ -1,8 +1,8 @@
 /*
 *									  *
-*  $Author: egreen $							  *
-*  $Date: 1996/05/17 20:34:41 $						  *
-*  $Revision: 1.8 $							  *
+*  $Author: dwb $							  *
+*  $Date: 1996/05/20 07:10:15 $						  *
+*  $Revision: 1.9 $							  *
 */
 
 #include "config.h"
@@ -564,5 +564,5 @@ char* get_quoted(const char* src, char* dst)
 
     *dst = 0;
     
-    return dst;
+    return src;
 }
