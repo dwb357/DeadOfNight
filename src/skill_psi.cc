@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:18 $
-*  $Revision: 1.12 $
+*  $Date: 1997/05/30 05:10:45 $
+*  $Revision: 1.13 $
 */
 #include "config.h"
 
@@ -374,7 +374,7 @@ void do_canibalize (struct char_data *ch, char *argument, int command)
     send_to_char("nice try bozo\n\r", ch);
     return;
   }
-  mana_points = (hit_points * 3) / 2;
+  mana_points = hit_points / 2;
   
   if (GET_HIT(ch) < (hit_points+5)) {
     send_to_char ("You don't have enough physical stamina to canibalize.\n\r",ch);
