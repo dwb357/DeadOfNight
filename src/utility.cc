@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/11/09 19:13:26 $						  *
-*  $Revision: 1.198 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/11/10 02:03:45 $						  *
+*  $Revision: 1.199 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -754,7 +754,7 @@ time_info_data mud_time_passed(time_t t2, time_t t1) {
     return now;
 }
 
-time_info_data age(char_data *ch) {
+time_info_data age(const char_data *ch) {
     time_info_data player_age;
 
     player_age = mud_time_passed(time(0),ch->birth);
@@ -1980,7 +1980,7 @@ int MultiScale(char_data* ch) {
     return 1;
 }
 
-int LearnModifier(char_data *ch, int skillno) {
+int LearnModifier(const char_data *ch, int skillno) {
     int		i;
     spell_info*	info;
     int		mod = 100;

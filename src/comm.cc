@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:40 $
-*  $Revision: 1.75 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:36 $
+*  $Revision: 1.76 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1029,7 +1029,7 @@ void sub_write_to_char(char_data *ch, char *tokens[],
 		       (AWAKE(to) || IS_SET(targets, TO_SLEEP)) && \
 		       !IS_WRITING(to))
 
-void sub_write(char *arg, char_data *ch, byte find_invis, byte targets) {
+void sub_write(char *arg, char_data *ch, bool find_invis, byte targets) {
     char str[MAX_INPUT_LENGTH * 2];
     char type[MAX_INPUT_LENGTH], name[MAX_INPUT_LENGTH];
     char *tokens[MAX_INPUT_LENGTH], *s, *p;

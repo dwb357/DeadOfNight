@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 07:00:11 $
-*  $Revision: 1.74 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:43 $
+*  $Revision: 1.75 $
  ************************************************************************* */
 
 #include "system.h"
@@ -802,8 +802,8 @@ bool spell_target(char_data* ch,
     return true;
 }
 
-bool has_an_affect_of_chars(char_data* ch, game_data* targ) {
-    list<affected_type*>::iterator      aff;
+bool has_an_affect_of_chars(const char_data* ch, const game_data* targ) {
+    list<affected_type*>::const_iterator      aff;
    
     for(aff = targ->affected.begin() ; aff !=targ->affected.end(); aff++) {
         if(ch->GlobalIdent() == (*aff)->caster_id()) {

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:19 $
-*  $Revision: 1.32 $
+*  $Date: 2002/11/09 05:14:55 $
+*  $Revision: 1.33 $
 */
 
 #include "system.h"
@@ -30,7 +30,7 @@
 /*------------------------- SUPPORT ROUTINES  ------------------------*/
 
 /*** test to see if npc is able to perform an ability ***/
-bool can_perform (char_data *ch) {
+bool can_perform (const char_data *ch) {
     if (GET_POS(ch)<POSITION_RESTING || IS_AFFECTED(ch,AFF_PARALYSIS))
         return false;
     return true;
@@ -46,7 +46,7 @@ bool need_to_stand (char_data *ch) {
 }
 
 /*** test to see if npc needs to rest up for mana ***/
-bool need_mana_rest (char_data *ch) {
+bool need_mana_rest (const char_data *ch) {
     int div=1;
 
     if(ch->hunt_info)
@@ -58,7 +58,7 @@ bool need_mana_rest (char_data *ch) {
 }
 
 /*** test to see if npc needs to rest up for hp ***/
-bool need_hp_rest (char_data *ch) {
+bool need_hp_rest (const char_data *ch) {
     int div=1;
 
     if(ch->hunt_info)
@@ -70,7 +70,7 @@ bool need_hp_rest (char_data *ch) {
 }
 
 /*** test to see if npc needs to rest up for move ***/
-bool need_move_rest (char_data *ch) {
+bool need_move_rest (const char_data *ch) {
     int div=1;
 
     if (ch->hunt_info || !IS_SET(ch->mob_act, ACT_SENTINEL))
@@ -92,14 +92,14 @@ void need_to_rest (char_data *ch) {
 }
 
 /*** test to see if ability is a spell or a skill ***/
-bool is_spell (spell_info *ability) {
+bool is_spell (const spell_info *ability) {
     if (IS_SET(ability->targets,TAR_SKILL))
         return false;
     return true;
 }
 
 /*** test to see if the npc has enough mana/move to perform the ability   ***/
-bool enough_mana_move (char_data *ch, spell_info *ability) {
+bool enough_mana_move (const char_data *ch, const spell_info *ability) {
     int	move = 0;
 
     if (ch->mana<ability->min_usesmana)
@@ -149,7 +149,7 @@ bool can_do_ability_in_room (char_data *ch, spell_info *ability) {
     if (is_spell(ability)) {
         if ((IS_SET(ability->targets,TAR_VIOLENT) && check_peaceful(ch,"")) ||
                 check_soundproof(ch) ||
-                check_nomagic(ch, 0))
+                check_nomagic(ch, false))
             return false;
         return true;     /*** right now all skills are permitted in sound ***/
     } else {              /*** proof rooms. sould be be changed eventually ***/

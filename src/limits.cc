@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/08 14:38:20 $
-*  $Revision: 1.24 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:56:21 $
+*  $Revision: 1.25 $
  ************************************************************************* */
 
 #include "system.h"
@@ -59,7 +59,7 @@ int graf(int age, int p0, int p1, int p2, int p3, int p4, int p5, int p6) {
 
 /* The three MAX functions define a characters Effective maximum */
 /* Which is NOT the same as the ch->max_xxxx !!!          */
-word mana_limit(char_data *ch) {
+word mana_limit(const char_data *ch) {
     word max;
 
     max = 100;
@@ -92,7 +92,7 @@ word mana_limit(char_data *ch) {
 }
 
 
-word hit_limit(char_data *ch) {
+word hit_limit(const char_data *ch) {
     word max;
 
     if (IS_PC(ch))
@@ -110,7 +110,7 @@ word hit_limit(char_data *ch) {
 }
 
 
-word move_limit(char_data *ch) {
+word move_limit(const char_data *ch) {
     word max;
 
     if (IS_PC(ch))
@@ -131,7 +131,7 @@ word move_limit(char_data *ch) {
     return max;
 }
 
-bool IsRideable( char_data *ch) {
+bool IsRideable(const char_data *ch) {
     return IS_SET(ch->mob_act, ACT_STEED);
 }
 

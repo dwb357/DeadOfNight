@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:51 $
-*  $Revision: 1.57 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:38 $
+*  $Revision: 1.58 $
 */
 
 #include "system.h"
@@ -132,7 +132,7 @@ time_info_data mud_time_passed(time_t t2, time_t t1) {
 
 
 
-time_info_data age(char_data *ch) {
+time_info_data age(const char_data *ch) {
     time_info_data player_age;
 
     player_age = mud_time_passed(time(0),ch->birth);
@@ -235,8 +235,8 @@ obj_data* get_obj_num(int id) {
     return 0;
 }
 
-void queue_teleports(room_data*, char_data*) {}
-void queue_teleports(room_data*, obj_data*) {}
+void queue_teleports(room_data*, const char_data*) {}
+void queue_teleports(room_data*, const obj_data*) {}
 
 void update_pos(char_data*) {}
 

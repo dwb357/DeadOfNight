@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:40 $
-*  $Revision: 1.65 $
+*  $Date: 2002/11/10 04:15:20 $
+*  $Revision: 1.66 $
 */
 #include "system.h"
 
@@ -103,7 +103,8 @@ void do_retreat(COMMAND_ARGS) {
     char_data *fighting;
     char direction[MAX_INPUT_LENGTH];
     int dir;
-    int did, was_room;
+    int was_room;
+    bool did;
 
     if (!can_do(ch, SKILL_RETREAT, false))
         return;

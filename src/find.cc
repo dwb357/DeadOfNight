@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:56:00 $
-*  $Revision: 1.32 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:38 $
+*  $Revision: 1.33 $
 */
 
 #include "system.h"
@@ -70,7 +70,7 @@ char_data* get_player_vis(char_data* ch, const char* name) {
 
 
 /* Search a given list for an object, and return a pointer to that object */
-obj_data *get_obj_in_list(const char *name, GDLIST& list) {
+obj_data *get_obj_in_list(const char *name, const GDLIST& list) {
     int j, number;
 
     if (IS_UID_OBJ(name)) {
@@ -121,7 +121,7 @@ obj_data *get_obj(const char *name) {
 }
 
 /* search world for object from the viewpoint of a room */
-obj_data  *get_obj_by_room(room_data *room, char *name) {
+obj_data  *get_obj_by_room(const room_data *room, char *name) {
     obj_data *obj;
 
     if ((obj = get_obj_in_list(name, room->contents)))
@@ -254,7 +254,7 @@ char_data *get_char_room_not_wizinvis(const char *name, int room) {
 }
 
 /* search world for char from the viewpoint of the room */
-char_data *get_char_by_room(room_data *room, char *name) {
+char_data *get_char_by_room(const room_data *room, const char *name) {
     char_data *ch;
 
     if ((ch = get_char_room_not_wizinvis(name, room->number)))
@@ -264,7 +264,7 @@ char_data *get_char_by_room(room_data *room, char *name) {
 }
 
 /* search world for obj from viewpoint of obj */
-obj_data *get_obj_by_obj(obj_data *obj, char *name) {
+obj_data *get_obj_by_obj(const obj_data *obj, const char *name) {
     obj_data *i = NULL;
     obj_data* container;
     char_data *ch;
@@ -294,7 +294,7 @@ obj_data *get_obj_by_obj(obj_data *obj, char *name) {
 }
 
 /* search world for char from the viewpoint of obj */
-char_data *get_char_by_obj(obj_data *obj, char *name) {
+char_data *get_char_by_obj(const obj_data *obj, const char *name) {
     char_data *ch;
 
     if (IS_UID_CHAR(name))
@@ -317,7 +317,7 @@ char_data *get_char_by_obj(obj_data *obj, char *name) {
 }
 
 /* finds an object in the equipment of ch */
-obj_data *get_obj_equip(char_data *ch, const char *name, game_test_func test) {
+obj_data *get_obj_equip(const char_data *ch, const char *name, game_test_func test) {
     obj_data *obj;
     int i, j, number;
 
@@ -412,7 +412,7 @@ char_data *get_char_vis(char_data *ch, const char *name, game_test_func test) {
     return get_char_vis_world(ch,name, NULL, test);
 }
 
-obj_data *get_obj_in_list_vis(char_data *ch, const char *name, GDLIST& list, game_test_func test) {
+obj_data *get_obj_in_list_vis(const char_data *ch, const char *name, const GDLIST& list, game_test_func test) {
     int j, number;
 
     if (IS_UID_OBJ(name)) {
@@ -427,7 +427,7 @@ obj_data *get_obj_in_list_vis(char_data *ch, const char *name, GDLIST& list, gam
     }
 
     if(!(number = get_number(&name)))
-        return 0;
+        return NULL;
 
     j = 1;
     OBJ_IN_GDLIST(obj, list) {
@@ -438,10 +438,10 @@ obj_data *get_obj_in_list_vis(char_data *ch, const char *name, GDLIST& list, gam
         }
     } END;
 
-    return 0;
+    return NULL;
 }
 
-obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count, game_test_func test) {
+obj_data *get_obj_vis_world(const char_data *ch, const char *name, int *count, game_test_func test) {
     obj_data *i = 0;
     int j, number;
 
@@ -470,7 +470,7 @@ obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count, game_te
 class RoomNameSearch : public RoomIterator
 {
 public:
-    RoomNameSearch(char_data* ch,
+    RoomNameSearch(const char_data* ch,
 		   int count,
 		   const char* name,
 		   game_test_func func)
@@ -498,7 +498,7 @@ public:
     dword GetCount(void) const { return mCount; }
 
 private:
-    char_data* mChar;
+    const char_data* mChar;
     int mCount;
     game_test_func mFunc;
     dword mAnswer;
@@ -506,7 +506,7 @@ private:
     sstring_t mName;
 };
 
-room_data *get_room_vis_world(char_data *ch, const char *name,
+room_data *get_room_vis_world(const char_data *ch, const char *name,
 			      int *count, game_test_func test)
 {
     RoomNameSearch	iter(ch, count ? *count : 0, name, test);
@@ -522,7 +522,7 @@ room_data *get_room_vis_world(char_data *ch, const char *name,
 
 
 /*search the entire world for an object, and return a pointer  */
-obj_data *get_obj_vis(char_data *ch, const char *name, game_test_func test) {
+obj_data *get_obj_vis(const char_data *ch, const char *name, game_test_func test) {
     obj_data *i;
 
     /* scan items carried */
@@ -536,7 +536,7 @@ obj_data *get_obj_vis(char_data *ch, const char *name, game_test_func test) {
     return get_obj_vis_world(ch, name, NULL, test);
 }
 
-obj_data *get_obj_in_equip_vis(char_data* ch, const char* name, game_test_func test) {
+obj_data *get_obj_in_equip_vis(const char_data* ch, const char* name, game_test_func test) {
     int i;
     obj_data* obj;
 
@@ -562,7 +562,7 @@ obj_data *get_obj_in_equip_vis(char_data* ch, const char* name, game_test_func t
     return NULL;
 }
 
-obj_data *get_obj_vis_accessible(char_data *ch, const char *name, game_test_func test) {
+obj_data *get_obj_vis_accessible(const char_data *ch, const char *name, game_test_func test) {
     int j, number;
     room_data* rp = real_roomp(ch->in_room);
 
@@ -704,7 +704,7 @@ int generic_find(const char *arg, int bitvector, char_data *ch,
     return 0;
 }
 
-int find_exit(char_data* ch, const char* arg) {
+int find_exit(const char_data* ch, const char* arg) {
     room_data* rp = real_roomp(ch->in_room);
     room_direction_data* exit;
 

@@ -1,9 +1,9 @@
 /*
  * Copr. 1996-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:58:16 $
-*  $Revision: 1.54 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:39 $
+*  $Revision: 1.55 $
  */
 
 #include "system.h"
@@ -550,7 +550,7 @@ private:
     int		m_room;
 };
 
-void queue_teleports(room_data* rp, char_data* ch) {
+void queue_teleports(room_data* rp, const char_data* ch) {
     if (MOBS_TRIGGER_TELEPORT || IS_PC(ch)) {
         int		when;
 
@@ -579,7 +579,7 @@ void queue_teleports(room_data* rp, char_data* ch) {
     }
 }
 
-void queue_teleports(room_data* rp, obj_data* obj) {
+void queue_teleports(room_data* rp, const obj_data* obj) {
     if (OBJS_TRIGGER_TELEPORT) {
         int		when;
 
@@ -616,7 +616,7 @@ public:
     void		process(int when_in) {
         if (zone_table[m_zone].reset_mode == 2 ||
                 is_empty(m_zone)) {
-            reset_zone(m_zone, 0);
+            reset_zone(m_zone);
 
             delete this;
         } else
@@ -649,7 +649,7 @@ void zone_update(void) {
 #else
 
             if((*zone).reset_mode == 2 || is_empty(i))
-                reset_zone(i, 0);
+                reset_zone(i);
 #endif
 
         }

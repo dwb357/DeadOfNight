@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:56:01 $
-*  $Revision: 1.88 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:38 $
+*  $Revision: 1.89 $
  ************************************************************************* */
 
 #include "system.h"
@@ -424,8 +424,8 @@ void bit_affect_from_room(room_data* ch, long bits) {
 
 /* Return if a char is affected by a spell (SPELL_XXX), NULL indicates
    not affected                                                        */
-bool affected_by_spell(game_data *ch, short skill ) {
-    list<affected_type*>::iterator blah;
+bool affected_by_spell(const game_data *ch, short skill ) {
+    list<affected_type*>::const_iterator blah;
     for(blah=ch->affected.begin(); blah != ch->affected.end(); blah++)
         if ((*blah)->type() == skill )
             return true;
@@ -480,7 +480,7 @@ void affect_remove_all(game_data* ch) {
 
 
 /* Return the effect of a piece of armor in position eq_pos */
-int apply_ac(obj_data* obj) {
+int apply_ac(const obj_data* obj) {
     assert(obj);
 
     if(GET_ITEM_TYPE(obj) != ITEM_ARMOR)
@@ -529,7 +529,7 @@ void equip_align_update(char_data *ch) {
                     }
 }
 
-bool equip_align_fail(char_data *ch, obj_data *obj) {
+bool equip_align_fail(const char_data *ch, obj_data *obj) {
     if (((IS_SET(obj->rest_flags, REST_ANTI_EVIL) && IS_EVIL(ch)) ||
             (IS_SET(obj->rest_flags, REST_ANTI_GOOD) && IS_GOOD(ch)) ||
             (IS_SET(obj->rest_flags, REST_ANTI_NEUTRAL) && IS_NEUTRAL(ch))) &&
@@ -715,8 +715,8 @@ void update_speed(char_data* ch) {
     }
 }
 
-affected_type* find_affect(game_data* ch, short skill) {
-    list<affected_type*>::iterator hjp;
+affected_type* find_affect(const game_data* ch, short skill) {
+    list<affected_type*>::const_iterator hjp;
 
     for (hjp = ch->affected.begin(); hjp != ch->affected.end(); hjp++)
         if ((*hjp)->type() == skill )

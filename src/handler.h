@@ -6,9 +6,9 @@
 *  Usage: Various routines for moving about objects/players               *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:03:18 $
-*  $Revision: 1.28 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:20 $
+*  $Revision: 1.29 $
 ************************************************************************* */
 
 #include "events.h"
@@ -22,11 +22,11 @@ void affect_from_char( char_data *ch, short skill);
 
 void bit_affect_from_char(char_data* ch, long bits);
 void bit_affect_from_room(room_data* ch, long bits);
-bool affected_by_spell(game_data *ch, short skill );
+bool affected_by_spell(const game_data *ch, short skill );
 void affect_remove_all(game_data* ch);
 void enable_affects(game_data* ch, bool enable);
 
-affected_type* find_affect(game_data* ch, short skill);
+affected_type* find_affect(const game_data* ch, short skill);
 
 class affected_type : public event_t {
 public:
@@ -140,9 +140,9 @@ void equip_char(char_data *ch, obj_data *obj, int pos);
 void extract_char(char_data *ch);
 
 void GiveMinStrToWield(obj_data* obj, char_data*ch);
-int apply_ac(obj_data* obj);
+int apply_ac(const obj_data* obj);
 void equip_align_update(char_data *ch);
-bool equip_align_fail(char_data *ch, obj_data *obj);
+bool equip_align_fail(const char_data *ch, obj_data *obj);
 void update_speed(char_data* ch);
 
 #endif /* HANDLER_H */

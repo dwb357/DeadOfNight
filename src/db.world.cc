@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:38 $
-*  $Revision: 1.81 $
+*  $Date: 2002/11/10 02:03:45 $
+*  $Revision: 1.82 $
  */
 
 #include "system.h"
@@ -536,7 +536,7 @@ void kill_zones(void) {
 }
 
 /* execute the reset command table of a given zone */
-void reset_zone(int zone, int init) {
+void reset_zone(int zone) {
     char_data *mob;
     char_data *master;
     room_data	*rp;
@@ -608,7 +608,7 @@ void reset_zone(int zone, int init) {
             if(!real_roomp((*cmd).arg3)) {
                 print_log("Loading object in nonexistent room #%d",
                           (*cmd).arg3);
-            } else if(UnderLimit((*cmd).arg1, (*cmd).arg2, init)) {
+            } else if(UnderLimit((*cmd).arg1, (*cmd).arg2)) {
 
                 if((obj = make_object((*cmd).arg1, REAL)) == NULL) {
                     print_log("Problem loading object %d",
@@ -623,7 +623,7 @@ void reset_zone(int zone, int init) {
             break;
 
         case 'P':		/* object to object */
-            if(UnderLimit((*cmd).arg1, (*cmd).arg2, init)) {
+            if(UnderLimit((*cmd).arg1, (*cmd).arg2)) {
                 obj_data* obj_to;
 
                 if((obj = make_object((*cmd).arg1, REAL)) == NULL) {
@@ -646,7 +646,7 @@ void reset_zone(int zone, int init) {
             if(!mob) {
                 print_log("No mob to give #%d to",
                           virt_object((*cmd).arg1));
-            } else if(UnderLimit((*cmd).arg1, (*cmd).arg2, init)) {
+            } else if(UnderLimit((*cmd).arg1, (*cmd).arg2)) {
 
                 if((obj = make_object((*cmd).arg1, REAL)) == NULL) {
                     print_log("Problem loading object: %d",
@@ -684,7 +684,7 @@ void reset_zone(int zone, int init) {
             if(!mob) {
                 print_log("Nobody equipped with %d (%d)",
                           virt_object((*cmd).arg1), (*cmd).arg3);
-            } else if(UnderLimit((*cmd).arg1, (*cmd).arg2, init)) {
+            } else if(UnderLimit((*cmd).arg1, (*cmd).arg2)) {
                 if(mob->equipment[(*cmd).arg3]) {
                     print_log(
                         "Error in zone file: mob %d equips location %d more than once",
@@ -914,7 +914,7 @@ room_data *real_roomp(int virt)
 #endif
 }
 
-bool same_zone(char_data* ch, char_data* vict) {
+bool same_zone(const char_data* ch, const char_data* vict) {
     room_data*	cr;
     room_data*	vr;
 

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:47 $
-*  $Revision: 1.82 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:36 $
+*  $Revision: 1.83 $
 */
 
 #include "system.h"
@@ -351,7 +351,7 @@ bool ObjectIterator::iterate(void)
 }
 
 
-bool UnderLimit(int rnum, int most, int init) {
+bool UnderLimit(int rnum, int most) {
     if(most == ONCE_PER_REBOOT) {
         if(obj_index[rnum].limit == ONCE_PER_REBOOT)
             return (number(0, 100) >= RANDOM_LOAD_PERCENT) ? false : true;
@@ -363,7 +363,7 @@ bool UnderLimit(int rnum, int most, int init) {
         return true;
 }
 
-int ObjVnum(obj_data *o) {
+int ObjVnum(const obj_data *o) {
     if (o->item_number >= 0)
         return virt_object(o->item_number);
     return -1;
@@ -472,7 +472,7 @@ obj_data *create_money(int amount ) {
     return obj;
 }
 
-GAMEDATA obj_data::Ident(void) {
+GAMEDATA obj_data::Ident(void) const {
     return GlobalIdent();
 }
 

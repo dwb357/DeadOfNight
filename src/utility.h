@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 05:15:01 $
-*  $Revision: 1.61 $
+*  $Date: 2002/11/09 16:38:44 $
+*  $Revision: 1.62 $
 */
 
 #include "structs.h"
@@ -42,7 +42,7 @@ bool IsPerson(char_data* ch);
 bool IsHumanoid(char_data* ch);
 bool HasHands(char_data* ch);
 void SetHunting(char_data* ch, char_data *tch);
-bool IsRideable(char_data* ch);
+bool IsRideable(const char_data* ch);
 bool IsAnimal(char_data* ch);
 bool IsUndead(const char_data* ch);
 bool IsExtraPlanar(char_data* ch);
@@ -93,6 +93,7 @@ bool IsGiantish( char_data *ch);
 void push_character(char_data* ch, char_data* new_ch);
 char_data* pop_character(char_data* ch);
 char_data* real_character(char_data* ch);
+const char_data* real_character(const char_data* ch);
 char_data* curr_character(char_data* ch);
 void StuffToRoom(char_data* ch, int in_room);
 

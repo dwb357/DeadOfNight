@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 07:00:16 $
-*  $Revision: 1.101 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:43 $
+*  $Revision: 1.102 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -114,17 +114,17 @@ public:
 
     virtual void kill(void);
 
-    virtual byte type(void) = 0;
-    virtual const char *GetName(void) = 0;
+    virtual byte type(void) const = 0;
+    virtual const char *GetName(void) const = 0;
 
     bool	live(bool iLive) {
         return mLive = iLive;
     }
 
-    bool	live(void) {
+    bool	live(void) const {
         return mLive;
     }
-    bool	stack(void) {
+    bool	stack(void) const {
         return mStack;
     }
     GAMEDATA GlobalIdent() const{
@@ -175,6 +175,7 @@ public:
 class GDLIST : public list<GAMEDATA> {
 public:
     typedef list<GAMEDATA>::iterator iterator;
+    typedef list<GAMEDATA>::const_iterator const_iterator;
 
     void erase(iterator it) {
         list<GAMEDATA>::erase(it);
@@ -298,10 +299,10 @@ public:
     obj_data(obj_data *obj, bool stack = false);
     virtual ~obj_data(void);
 
-    byte		type(void)		{
+    byte		type(void) const {
         return DATATYPE_OBJ;
     };
-    const char*		GetName(void)		{
+    const char*		GetName(void) const {
         return name.c_str();
     };
     void affect_modify(byte loc, long mod, long bitv, bool add);
@@ -348,7 +349,7 @@ public:
 
     vector<SpecialProc>	specials;
 
-    GAMEDATA		Ident(void);
+    GAMEDATA		Ident(void) const;
 
 private:
     void clear(void);
@@ -415,13 +416,13 @@ public:
     room_data(bool stack = false);
     ~room_data(void);
 
-    byte type(void) {
+    byte type(void) const{
         return DATATYPE_ROOM;
     };
-    const char *GetName(void) {
+    const char *GetName(void) const {
         return name.c_str();
     };
-    GAMEDATA Ident() {
+    GAMEDATA Ident() const {
         return GlobalIdent();
     };
     void affect_modify(byte loc, long mod, long bitv, bool add);
@@ -503,10 +504,10 @@ public:
     char_data(char_data *ch, bool stack = false);
     ~char_data(void);
 
-    byte type(void) {
+    byte type(void) const {
         return DATATYPE_CHAR;
     };
-    const char *GetName(void) {
+    const char *GetName(void) const {
         return name.c_str();
     };
     void affect_modify(byte loc, long mod, long bitv, bool add);
@@ -685,7 +686,7 @@ public:
 
     vector<SpecialProc>		specials;
 
-    GAMEDATA			Ident(void);
+    GAMEDATA			Ident(void) const;
 
     sstring_t			notes;
 
@@ -742,10 +743,10 @@ public:
     descriptor_data(bool stack = false);
     ~descriptor_data(void);
 
-    byte		type(void)		{
+    byte		type(void) const {
         return DATATYPE_DESC;
     };
-    const char*		GetName(void)		{
+    const char*		GetName(void) const {
         return hostname.c_str();
     };
     void affect_modify(byte loc, long mod, long bitv, bool add);

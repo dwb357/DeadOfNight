@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/10/12 09:32:49 $
-*  $Revision: 1.49 $
+*  $Date: 2002/11/09 05:14:54 $
+*  $Revision: 1.50 $
 ***************************************************************************/
 
 #include "system.h"
@@ -135,7 +135,7 @@ void boot_db(void) {
         e = zone_table[i].top;
         fprintf(stderr, "Performing boot-time reset of %s (rooms %d-%d).\n",
                 s, d, e);
-        reset_zone(i, 1);
+        reset_zone(i);
     }
 
     log("Loading illegal names.");

@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:11 $
-*  $Revision: 1.10 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:19 $
+*  $Revision: 1.11 $
 */
 
 #define NO_CUSTOM_MOBS 0   /* set to 0 when custom mobs are implemented */
@@ -17,14 +17,14 @@
 
 /* prototypes for abilengi.c (ability engine) */
 
-bool can_perform (char_data *ch);
+bool can_perform (const char_data *ch);
 bool need_to_stand (char_data *ch);
-bool need_mana_rest (char_data *ch);
-bool need_hp_rest (char_data *ch);
-bool need_move_rest (char_data *ch);
+bool need_mana_rest (const char_data *ch);
+bool need_hp_rest (const char_data *ch);
+bool need_move_rest (const char_data *ch);
 void need_to_rest (char_data *ch);
-bool is_spell (spell_info *ability);
-bool enough_mana_move (char_data *ch, spell_info *ability);
+bool is_spell (const spell_info *ability);
+bool enough_mana_move (const char_data *ch, const spell_info *ability);
 bool can_do_ability_in_room (char_data *ch, spell_info *ability);
 char_data *get_a_victim (char_data *ch, spell_info *ability);
 void ability_cost (char_data *ch, spell_info *ability, int pass);

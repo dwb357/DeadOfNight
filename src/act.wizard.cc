@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/09 19:13:17 $
-*  $Revision: 1.228 $
+*  $Date: 2002/11/09 20:04:26 $
+*  $Revision: 1.229 $
 ************************************************************************* */
 
 #include "system.h"
@@ -2494,9 +2494,9 @@ void do_zreset(COMMAND_ARGS) {
 
     if (z == -1)
 	for (i = 0; i < (int) zone_table.size() ; i++)
-	    reset_zone(i, 0);
+	    reset_zone(i);
     else if (z >= 0 && z < (int) zone_table.size())
-	reset_zone(z, 0);
+	reset_zone(z);
     else {
 	send_to_char("That's not a real zone.\n\r", ch);
 	return;

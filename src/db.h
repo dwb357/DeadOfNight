@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:17 $
-*  $Revision: 1.67 $
+*  $Date: 2002/11/09 16:38:36 $
+*  $Revision: 1.68 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -47,7 +47,6 @@ void kill_zones(void);
 void boot_songs(const char* file);
 void unload_songs(const char* file);
 
-int create_entry(char *name);
 void zone_update(void);
 void renum_zone_table(void);
 void clear_aliases(char_data *ch);
@@ -57,9 +56,9 @@ char *__fread_string(FILE *fl, const char* file, int line);
 void completely_cleanout_room(room_data* rp);
 void cleanout_room(room_data* rp);
 void set_title(char_data* ch);
-void reset_zone(int zone, int init);
+void reset_zone(int zone);
 bool load_one_room(FILE* fl, room_data* p);
-bool UnderLimit(int rnum, int most, int init);
+bool UnderLimit(int rnum, int most);
 void extract_obj(obj_data *obj);
 obj_data *get_obj_num(int nr);
 
@@ -209,19 +208,16 @@ char_data*	ReadPlayer(PlayerDir* desc, int flags);
 void			ClosePlayers(PlayerDir* desc);
 void SpaceForSkills(char_data* ch);
 FILE* MakeZoneFile(char_data* ch);
-int MobVnum(char_data* ch);
+int MobVnum(const char_data* ch);
 void Zwrite(FILE* fp, char chmd, int tf, int a1, int a2, int a3,
             const char* desc);
 void RecZwriteObj(FILE* fp, obj_data* o);
 void RoomLoad(char_data* ch, int start, int end, const char* fname);
 void RoomSave(char_data* ch, int start, int end, const char* fname);
 
-int real_script(int virt);
-int virt_script(int real);
-
 int real_object(int virt);
 int virt_object(int real);
-int ObjVnum(obj_data *o);
+int ObjVnum(const obj_data *o);
 
 class ObjectIterator
 {
@@ -256,14 +252,14 @@ public:
     virtual bool	iterate();
 };
 
-bool same_zone(char_data* ch, char_data* vict);
-int room_of_object(obj_data* obj);
+bool same_zone(const char_data* ch, const char_data* vict);
+int room_of_object(const obj_data* obj);
 
 void SetClassAttribs(char_data* ch);
 void SetRacialAttribs(char_data *ch);
-int LearnModifier(char_data *ch, int skillno);
-bool IsRacialWeapon(char_data *ch, obj_data *weapon);
-int RacialAttackType ( char_data *ch);
+int LearnModifier(const char_data *ch, int skillno);
+bool IsRacialWeapon(const char_data *ch, const obj_data *weapon);
+int RacialAttackType (const char_data *ch);
 
 extern time_info_data time_info;
 extern weather_data weather_info;
@@ -327,7 +323,7 @@ extern message_list fight_messages[];
    make_object */
 extern bool count_objects;
 
-time_info_data age(char_data *ch);
+time_info_data age(const char_data *ch);
 
 void purge_rooms(void);
 void purge_objects(void);
@@ -348,14 +344,14 @@ void obj_from_world(obj_data* obj);
 void queue_mobile_activity(char_data* mob);
 void cancel_mobile_activity(char_data* mobile);
 
-void queue_teleports(room_data* rp, char_data* ch);
-void queue_teleports(room_data* rp, obj_data* obj);
+void queue_teleports(room_data* rp, const char_data* ch);
+void queue_teleports(room_data* rp, const obj_data* obj);
 
 void SetAttributes(char_data* mob);
 
 bool is_empty(int zone_nr);
 
-int default_ac(char_data* ch);
+int default_ac(const char_data* ch);
 
 SpecialProc*	ProcInList(vector<SpecialProc>& head, void* proc);
 

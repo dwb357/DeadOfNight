@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:50 $
-*  $Revision: 1.69 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:36 $
+*  $Revision: 1.70 $
  */
 
 #include "system.h"
@@ -483,7 +483,7 @@ void GiveMinStrToWield(obj_data *obj, char_data *ch) {
 
 }
 
-int room_of_object(obj_data *obj) {
+int room_of_object(const obj_data *obj) {
     char_data* carrier;
     obj_data* container;
     if (obj->in_room != NOWHERE)
@@ -499,7 +499,7 @@ int room_of_object(obj_data *obj) {
 }
 
 /* Search a given list for an object number, and return a ptr to that obj */
-obj_data *get_obj_in_list_num(int num, GDLIST& list) {
+obj_data *get_obj_in_list_num(int num, const GDLIST& list) {
     OBJ_IN_GDLIST(i, list) {
         if (i->item_number == num)
             return i;

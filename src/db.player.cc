@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:48 $
-*  $Revision: 1.157 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:36 $
+*  $Revision: 1.158 $
  */
 
 
@@ -1464,7 +1464,7 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl) {
     return obj;
 }
 
-int RacialAttackType ( char_data *ch) {
+int RacialAttackType (const char_data *ch) {
     int n;
 
     n = number(1, 100);
@@ -1793,7 +1793,7 @@ void SetRacialAttribs ( char_data *ch) {
     ch->susc |= ch->i_susc;
 }
 
-bool IsRacialWeapon(char_data *ch, obj_data *weapon)
+bool IsRacialWeapon(const char_data *ch, const obj_data *weapon)
 {
     if(weapon->type_flag != ITEM_WEAPON)
 	return false;
@@ -1804,6 +1804,16 @@ bool IsRacialWeapon(char_data *ch, obj_data *weapon)
 	    return true;
 
     return false;
+}
+
+const char_data* real_character(const char_data* ch) {
+    if(!ch)
+        return NULL;
+
+    while(ch && ch->orig)
+        ch = FindChar(ch->orig);
+
+    return ch;
 }
 
 char_data* real_character(char_data* ch) {

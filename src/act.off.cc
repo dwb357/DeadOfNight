@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:52 $
-*  $Revision: 1.41 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:31 $
+*  $Revision: 1.42 $
  ************************************************************************* */
 
 #include "system.h"
@@ -174,7 +174,8 @@ void do_order(COMMAND_ARGS) {
 }
 
 void do_flee(COMMAND_ARGS) {
-    int i, attempt, die, percent, was_room;
+    int i, attempt, percent, was_room;
+    bool die;
     room_data*	rp;
 
     if (!ch->fighting) {
@@ -230,7 +231,7 @@ void do_flee(COMMAND_ARGS) {
             } else {
                 die = MoveOne(ch, attempt);
             }
-            if (die == 1) {
+            if (die == true) {
                 char_data*	opp = FindChar(ch->fighting);
 
                 /* The escape has succeded. We'll be nice. */

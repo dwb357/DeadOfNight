@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:46 $
-*  $Revision: 1.100 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:36 $
+*  $Revision: 1.101 $
  */
 
 #include "system.h"
@@ -596,7 +596,7 @@ int virt_mobile(int real) {
     return mob_index.rtov(real);
 }
 
-int MobVnum(char_data *c) {
+int MobVnum(const char_data *c) {
     if (IS_NPC(c)) {
         return virt_mobile(c->nr);
     }
@@ -636,7 +636,7 @@ void ComputeExp(char_data* mob) {
 }
 
 
-GAMEDATA char_data::Ident(void) {
+GAMEDATA char_data::Ident(void) const {
 
     return GlobalIdent();
 }

@@ -7,8 +7,8 @@
 * Copyright 1998-2001 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:13:00 $
-*  $Revision: 1.14 $
+*  $Date: 2002/11/09 16:38:36 $
+*  $Revision: 1.15 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -35,7 +35,7 @@ void expand_act(const char_data* to, const char* str,
                 char_data* ch, const obj_data* obj,
                 const void* vict_obj);
 
-void sub_write(char *arg, char_data *ch, byte find_invis, byte targets);
+void sub_write(char *arg, char_data *ch, bool find_invis, byte targets);
 
 #define ACT_TO_CHAR		1
 #define ACT_TO_VICT		2

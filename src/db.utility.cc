@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 05:14:54 $
-*  $Revision: 1.43 $
+*  $Date: 2002/11/09 16:38:38 $
+*  $Revision: 1.44 $
 */
 
 #include "system.h"
@@ -162,7 +162,7 @@ bool IsLevelOk(char_data* ch, obj_data* obj, bool quiet)
     return true;
 }
 
-int default_ac(char_data* ch) {
+int default_ac(const char_data* ch) {
     return 200;
 }
 
