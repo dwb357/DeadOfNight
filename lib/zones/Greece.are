@@ -1075,10 +1075,6 @@ D0
 ~
 ~
 0 -1 6309
-D1
-~
-~
-0 -1 17019
 D2
 ~
 ~
@@ -1098,10 +1094,14 @@ Another trail leads into a dark cave and rapidly descends out of
 sight. 
 ~
 46 0 4
+D2
+~
+~
+0 0 6289
 D4
 ~
 ~
-0 -1 13780
+0 -1 6600
 D5
 ~
 ~
