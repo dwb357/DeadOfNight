@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/23 22:28:44 $
-*  $Revision: 1.27 $
+*  $Date: 1998/08/23 23:02:25 $
+*  $Revision: 1.28 $
 */
 #include "config.h"
 
@@ -1206,3 +1206,27 @@ class SPELL_CLASS(angel) : public SongInfo
     }
 };
 REGISTER_SONG(angel, 13);
+
+
+class SPELL_CLASS(silence) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(silence)(void)
+	: SongInfo("silence",  SONG_SILENCE, 40,
+		   TAR_AREA | TAR_VIOLENT, levels) {
+    }
+
+    virtual void spell(byte level, char_data *ch,
+		       int type, char_data *victim,
+		       obj_data *tar_obj) {
+	add_song_affect(ch, victim, duration, skill,
+			APPLY_NONE, 0, AFF_SILENCE,
+			APPLY_LAST);
+
+	// start the fight immediately
+	StartFight(victim, ch, false, false);
+    }
+};
+REGISTER_SONG(silence, 21);
