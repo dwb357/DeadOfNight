@@ -148,7 +148,7 @@
 	target		CDATA		#REQUIRED
 >
 
-<!ELEMENT	loadrules	(#PCDATA)>
+<!ELEMENT	loadrule	(#PCDATA)>
 
 <!ELEMENT	short		(#PCDATA)>
 <!ELEMENT	long		(#PCDATA)>
