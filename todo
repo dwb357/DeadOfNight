@@ -37,8 +37,6 @@ single paged lot, would make better sense to page seperately if possible.
 -Fix donate and any similar command so you dont lose camoflauge -
 without stuffing up how it was just fixed.
 
-- Fix bard track.
-
 - travel_check utility.cc - add check to see if character can see
 victim.  Otherwise modify something so that smart_mobs dont try to
 astral/gate/whatever to people they cant see, which just spams shout for
