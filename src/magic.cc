@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/29 08:06:20 $
-*  $Revision: 1.162 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:12 $
+*  $Revision: 1.163 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1539,7 +1539,7 @@ void spell_heroes_feast(SPELL_ARGS) {
 
         CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
         if ((in_group(tch, ch)) && (GET_POS(ch) > POSITION_SLEEPING))
-            give_feast(level, ch, type, target);
+            give_feast(level, ch, type, tch);
         END;
     } else
         give_feast(level, ch, type, target);
