@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/10/05 03:57:05 $
-*  $Revision: 1.47 $
+*  $Date: 1998/11/05 01:33:18 $
+*  $Revision: 1.48 $
  ************************************************************************* */
 
 #include "config.h"
@@ -777,7 +777,8 @@ void do_run(struct char_data *ch, char *argument, int cmd)
     send_to_char("You take off, running as fast as you can!\n\r", ch);
     act("$n suddenly takes off, running as fast as they can!",
 	TRUE,ch,0,0,TO_ROOM);
-    while ((CAN_GO(rp, keyno)) && (GET_MOVE(ch) > 20) && (RawMove(ch, keyno))) {
+    while (CAN_GO(rp, keyno) && (GET_MOVE(ch) > 20) && RawMove(ch, keyno)) 
+    {
 	DisplayOneMove(ch, keyno, rp->number);
 	use_move(ch, 1);
 	rp = real_roomp(ch->in_room);
