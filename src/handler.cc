@@ -3,9 +3,9 @@
  *  Usage: Various routines for moving about objects/players               *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/04/22 00:29:05 $
-*  $Revision: 1.33 $
+*  $Author: egreen $
+*  $Date: 1996/05/24 04:40:56 $
+*  $Revision: 1.34 $
  ************************************************************************* */
 
 #include "config.h"
@@ -600,8 +600,6 @@ void extract_char(struct char_data *ch)
     struct descriptor_data *t_desc;
     int was_in, j;
   
-    OccurToMob(ch, NULL, occurDelete, 0, NULL);
-    
     if (ch->followers || ch->master)
 	die_follower(ch);
 
