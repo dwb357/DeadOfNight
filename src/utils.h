@@ -7,9 +7,9 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/11/27 04:17:06 $
-*  $Revision: 1.40 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:53 $
+*  $Revision: 1.41 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -288,9 +288,11 @@ bool CAN_GO_HUMAN(struct room_data* rp, int door);
 #define GET_ALIGNMENT(ch) ((ch)->alignment)
 #define GET_CHOSEN_ALIGNMENT(ch)  ((ch)->c_alignment)
 
-#define IS_GOOD(ch)    (GET_ALIGNMENT(ch) >= 350)
-#define IS_EVIL(ch)    (GET_ALIGNMENT(ch) <= -350)
-#define IS_NEUTRAL(ch) (!IS_GOOD(ch) && !IS_EVIL(ch))
+#define MAX_EVIL	(-350)
+#define MIN_GOOD	(350)
+#define IS_GOOD(ch)	(GET_ALIGNMENT(ch) >= MIN_GOOD)
+#define IS_EVIL(ch)	(GET_ALIGNMENT(ch) <= MAX_EVIL)
+#define IS_NEUTRAL(ch)	(!IS_GOOD(ch) && !IS_EVIL(ch))
 
 #define ITEM_TYPE(obj)  ((int)(obj)->type_flag)
 
