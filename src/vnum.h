@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/26 06:30:24 $
-*  $Revision: 1.26 $
+*  $Date: 1998/12/27 09:02:33 $
+*  $Revision: 1.27 $
 */
 
 #ifndef VNUM_H
@@ -204,8 +204,15 @@
 #define OBJ_TANNED_GORGET	507
 
 #define	OBJ_RATION		485
+
+// things to craft
 #define	OBJ_ARROW		454
 #define	OBJ_BOW			452
+#define OBJ_VIOLIN		513
+#define OBJ_PIPES		514
+#define OBJ_LUTE		515
+#define OBJ_FLUTE		516
+#define OBJ_HARP		517
 
 #define	OBJ_LOAF		1108
 #define	OBJ_BISCUIT		1109
@@ -217,6 +224,7 @@
 
 #define VNUM_SUGAR_PLUM		445
 
+// things to forge
 #define VNUM_FORGE_ORE		10793
 #define VNUM_FORGE_FIRST	498
 #define VNUM_FORGE_DAGGER	498
@@ -225,6 +233,7 @@
 #define VNUM_FORGE_SPEAR	501
 #define VNUM_FORGE_AXE		502
 
+// vampire shapeshifts
 #define VAMPIRE_BAT		459
 #define VAMPIRE_WOLF		460
 #define VAMPIRE_MIST		461

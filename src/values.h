@@ -600,6 +600,12 @@
 #define SONG_REPEAT		8	// song repeats endlessly
 #define SONG_INSTRUMENT		16	// song requires accompaniment
 
+// types of instruments
+#define INSTRUMENT_ANY		0
+#define INSTRUMENT_STRING	1
+#define INSTRUMENT_WOODWIND	2
+#define INSTRUMENT_BRASS	3
+#define INSTRUMENT_PERCUSSION	4
 
 /* data type (game_data) */
 #define DATATYPE_OBJ	0

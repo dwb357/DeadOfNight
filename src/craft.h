@@ -41,4 +41,15 @@ void start_craft(craft_event*	event,
 		 void* extra);
 void abort_craft(struct char_data* ch);
 
+// things that can be created with the "craft" command
+struct craft_types_t {
+    char*	name;
+    void	(*proc)(char_data* ch, const craft_types_t* details);
+    dword	object;
+};
+
+void	craft_bow(char_data* ch, const craft_types_t* details);
+void	craft_arrow(char_data* ch, const craft_types_t* details);
+void	craft_instrument(char_data* ch, const craft_types_t* details);
+
 #endif

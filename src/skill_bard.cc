@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/23 23:16:47 $
-*  $Revision: 1.34 $
+*  $Date: 1999/01/26 07:22:58 $
+*  $Revision: 1.35 $
 */
 #include "config.h"
 
@@ -98,7 +98,7 @@ public:
     // we've reached a point in the song where the song should
     // actually take affect, see if we've done it right and take
     // affect on somebody
-    virtual bool affect(struct char_data* ch);
+    virtual bool affect(char_data* ch);
 
     // read in the lyrics and other bits of trivia from the data
     // file.  Not sure how truly useful this is, songs are initialized
@@ -347,7 +347,7 @@ void SongInfo::sing(char_data* ch, char* args)
     event->process(0);
 }
 
-bool SongInfo::affect(struct char_data* ch) 
+bool SongInfo::affect(char_data* ch) 
 {
     int chance;
     int alt = 0;
@@ -467,7 +467,7 @@ bardic_event_t::~bardic_event_t(void)
 // and if it's an affecting line, ask the song to do the right thing.
 void bardic_event_t::process(int now)
 {
-    struct char_data*	ch = FindChar(m_singer);
+    char_data*	ch = FindChar(m_singer);
     int			doit = false;
     const char*		line;
  
@@ -549,7 +549,7 @@ void bardic_event_t::process(int now)
 
 
 
-song_affect::song_affect(struct char_data* bard, struct char_data* victim,
+song_affect::song_affect(char_data* bard, char_data* victim,
 			 int duration, int skill, ...)
     : affected_type(victim, bard, SPELL_TYPE_SONG, skill,
 		    duration, 0, APPLY_LAST)
@@ -560,7 +560,7 @@ song_affect::song_affect(struct char_data* bard, struct char_data* victim,
     va_end(args);
 }
 
-song_affect::song_affect(struct char_data* bard, struct char_data* victim,
+song_affect::song_affect(char_data* bard, char_data* victim,
 			 int duration, int skill, va_list args)
     : affected_type(victim, bard, SPELL_TYPE_SONG, skill,
 		    duration, 0, args) 
@@ -590,7 +590,7 @@ void song_affect::requeue(void)
 void add_song_affect(char_data* bard, char_data* victim,
 		     int duration, int song, ...)
 {
-    struct affected_type*	afp;
+    affected_type*	afp;
     va_list			args;
  
     // first see if we're just updating an existing affect
@@ -612,7 +612,7 @@ void add_song_affect(char_data* bard, char_data* victim,
 
 
 // user interface to the "sing <song>" command
-void do_sing(struct char_data *ch, char *argument, int cmd)
+void do_sing(char_data *ch, char *argument, int cmd)
 {
     char		title[MAX_STRING_LENGTH];
     SongInfo*		song;
@@ -649,7 +649,7 @@ void do_sing(struct char_data *ch, char *argument, int cmd)
 
 // list out the songs known to the system, probably should skip the
 // ones that haven't been initialized, but we don't for now
-void do_songs(struct char_data *ch, char *argument, int cmd)
+void do_songs(char_data *ch, char *argument, int cmd)
 {
     string_block sb;
     sorted_skills	skills(BARD_LEVEL_IND,
@@ -718,7 +718,7 @@ class SPELL_CLASS(sugar_plum) : public SongInfo
 
     virtual void cast(byte level, char_data *ch, char *arg,
 		      int type, char_data *tar_ch, obj_data *tar_obj) {
-	struct char_data* mob;
+	char_data* mob;
     
 	if(!CountFollowers(ch, NULL))
 	    return;
@@ -1245,4 +1245,91 @@ class SPELL_CLASS(wabbit) : public SongInfo
 };
 REGISTER_SONG(wabbit, 5);
 
+class instrument : public craft_event
+{
+    static craft_stage	stages[];
+
+public:
+    instrument(char_data* player, dword result)	: craft_event(player, stages)
+    {
+	mResult = result;
+    }
+
+    void complete(bool success)
+    {
+	obj_data*	obj;
+	char_data*	ch = player();
+    
+	if(!ch)
+	    return;
+    
+	if(success)
+	{
+	    /* build the final result */
+	    if(!(obj = make_object(mResult, VIRTUAL)))
+	    {
+		log("Serious screwup in craft_instrument.");
+		return;
+	    }
+
+	    obj_to_char(obj, ch);
+	}
+	else
+	    LearnFromMistake(ch, SKILL_INSTRUMENT, 1);
+    }
+
+private:
+    dword	mResult;
+};
+
+craft_stage	instrument::stages[] =
+{
+    {
+	PULSE_VIOLENCE * 2,	SKILL_INSTRUMENT,	15,
+
+	"You look for a nicely patterned piece of wood.\n\r",
+	"$n begins looking carefully at the surrounding trees.",
+
+	"You can't seem to find anything to suit your needs.\n\r",
+	"$n grunts and places $s hands on $s hips in exasperation.",
+
+	"You find an nice branch and begin crafting your instrument.\n\r",
+	"$n picks a long, slender branch and begins crafting $s instrument.",
+
+	TRUE
+    },
+    {
+	PULSE_VIOLENCE,		SKILL_INSTRUMENT,	15,
+
+	"You begin carving your instrument...\n\r",
+	"$n begins carving the wood...",
+
+	"You slip and damage the wood.\n\r",
+	"$n slips, damages the wood, and throws the pieces to the ground.",
+
+	"You are pleased with your results.\n\r",
+	"$n seems pleased with the results.",
+
+	TRUE
+    },
+    {
+	0,			0,			0
+    }
+};
+
+void craft_instrument(char_data *ch, const craft_types_t* details)
+{
+    if (!can_do(ch, SKILL_INSTRUMENT, FALSE))
+	return;
+
+    if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) 
+    {
+	send_to_char("You must be in the woods to craft an instrument\n\r",
+		     ch);
+	return;
+    }
+
+    // drag out the actual construction    
+    (new instrument(ch, details->object))->process(0);
+}
 

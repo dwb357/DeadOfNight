@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:27 $
-*  $Revision: 1.71 $
+*  $Date: 1999/01/02 06:09:00 $
+*  $Revision: 1.72 $
 ************************************************************************* */
 
 #include "config.h"
@@ -362,22 +362,6 @@ const char *month_name[17] =
     "Month of the Renegade",	/* used to be Long Shadows */
     "Month of the Ancient Darkness",
     "Month of the Great Evil"
-    };
-
-const int sharp[] =
-{
-    0,
-    0,
-    0,
-    1,				/* Slashing */
-    0,
-    0,
-    0,
-    0,				/* Bludgeon */
-    0,
-    0,
-    0,
-    0				/* Pierce   */
     };
 
 const char *where[] =
@@ -1390,10 +1374,10 @@ const char* moon_stages[] =
 const char* instrument_types[] = 
 {
     "NONE",
-    "WIND",
     "STRING",
+    "WOODWIND",
+    "BRASS",
     "PERCUSSION",
-    "PIANO",
     "\n"
     };
 
