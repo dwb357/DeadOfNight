@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/03/05 06:56:01 $
-#  $Revision: 1.83 $
+#  $Date: 1999/03/05 17:44:45 $
+#  $Revision: 1.84 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -333,8 +333,8 @@ $(LIB) : $(DB_O)
 
 clean : 
 	rm -rf obj gc
-	rm -f dmserver $(LIB) system.h
-	rm -rf $(MUDJAVA_zip) com
+	rm -rf dmserver $(LIB) system.h
+	rm -rf $(MUDJAVA_zip) com $(MUDJAVA_h)
 
 system.h :  $(SYS_HEADER)
 	rm -f system.h
