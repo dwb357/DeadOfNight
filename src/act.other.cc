@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/22 03:31:07 $
-*  $Revision: 1.48 $
+*  $Date: 1998/01/27 07:12:56 $
+*  $Revision: 1.49 $
 ************************************************************************* */
 
 #include "config.h"
@@ -366,7 +366,7 @@ void do_idea(struct char_data *ch, char *argument, int cmd)
 		return;
 	}
 
-	fprintf(fl, "%s: %s\n", GET_NAME(ch), argument);
+	fprintf(fl, "%s: %s\n", GET_REAL_NAME(ch), argument);
 
 	fclose(fl);
 
@@ -403,7 +403,7 @@ void do_typo(struct char_data *ch, char *argument, int cmd)
 	}
 
 	fprintf(fl, "%s[%ld]: %s\n",
-		GET_NAME(ch), ch->in_room, argument);
+		GET_REAL_NAME(ch), ch->in_room, argument);
 
 	fclose(fl);
 
@@ -433,7 +433,7 @@ void do_bug(struct char_data *ch, char *argument, int cmd)
 	return;
     }
 
-    fprintf(fl, "%s[%ld]: %s\n", GET_NAME(ch), ch->in_room, argument);
+    fprintf(fl, "%s[%ld]: %s\n", GET_REAL_NAME(ch), ch->in_room, argument);
 
     fclose(fl);
 
