@@ -205,8 +205,8 @@ D2
 0 -1 6436
 S
 #6442
-Nearing a Huge Hypo-Gorde~
-  You are getting near a huge Hypo-gorde where the winds swirl around
+Nearing a Huge Hypno-Gourd~
+  You are getting near a huge Hypno-gourd where the winds swirl around
 you and straight down into it.  It looks as if the fabric of the
 earth opened wide and swallowed this land.  You sense the presence
 of evil from this gorde and it makes you feel cold inside, it feels
@@ -1679,7 +1679,7 @@ M 0 6421 11 6441   ; a mundane
 M 0 6421 11 6441   ; a mundane
 M 0 6420 11 6442   ; a harpy
 M 0 6421 11 6442   ; a mundane
-D 0 6442 5 2   ; Nearing a Huge Hypo-Gorde
+D 0 6442 5 2   ; Nearing a Huge Hypno-Gourd
 M 0 6420 11 6446   ; a harpy
 M 0 6421 11 6446   ; a mundane
 M 0 6413 7 6449   ; a satyr
