@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:41 $
-*  $Revision: 1.15.2.1 $
+*  $Date: 1999/12/08 08:57:19 $
+*  $Revision: 1.16 $
 */
 
 #ifndef UTIL_STR
@@ -48,5 +48,6 @@ char* strn_cat(char* dest, const char* src, int max);
 void strip_pad(char* buffer);
 int matchlen(const char* a, const char* b);
 const char* skip_spaces(const char* string);
+void lcase(char* string);
 
 #endif

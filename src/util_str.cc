@@ -2,8 +2,8 @@
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2000/10/18 21:36:31 $						  *
-*  $Revision: 1.32.2.1 $							  *
+*  $Date: 2000/10/18 23:16:53 $						  *
+*  $Revision: 1.33 $							  *
 */
 
 #include "config.h"
@@ -612,7 +612,7 @@ int wildcmp(const char *s1, const char *s2)
 	    while(*s2 && (*s2 != *s1)) /* skip the source chars */
 		s2++;
 	}
-	else if(*s1 != (isupper(*s2) ? tolower(*s2) : *s2))
+	else if(*s1 != *s2)
 	    return 0;
 	else
 	    s1++, s2++;
@@ -685,4 +685,17 @@ const char *skip_spaces(const char *string)
 	for(;*string && (*string)==' ';string++);
 
 	return(string);
+}
+
+void lcase(char* string)
+{
+    if(0 != string)
+    {
+	while(0 != *string)
+	{
+	    if(isupper(*string))
+		*string = tolower(*string);
+	    string++;
+	}
+    }
 }

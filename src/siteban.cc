@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 04:00:35 $
-*  $Revision: 1.23 $
+*  $Date: 2000/10/18 23:16:51 $
+*  $Revision: 1.24 $
 ************************************************************************* */
 
 #include "config.h"
@@ -37,6 +37,9 @@ public:
 	mName = (name && *name) ? str_dup(name) : 0;
 	mTrust = trust;
 	mComment = comment ? str_dup(comment) : 0;
+
+	lcase(mSite);
+	lcase(mName);
     }
     SiteBan(void)
     {
@@ -45,6 +48,9 @@ public:
 	mName = NULL;
 	mTrust = 0;
 	mComment = 0;
+
+	lcase(mSite);
+	lcase(mName);
     }
     SiteBan(const SiteBan& src)
     {
@@ -53,6 +59,9 @@ public:
 	mName = src.mName ? str_dup(src.mName) : 0;
 	mTrust = src.mTrust;
 	mComment = src.mComment ? str_dup(src.mComment) : 0;
+
+	lcase(mSite);
+	lcase(mName);
     }
     ~SiteBan(void)
     {
@@ -314,6 +323,9 @@ bool SiteBan::read(istream& str)
     if(*buf != 0)
 	mComment = str_dup(buf);
 	
+    lcase(mSite);
+    lcase(mName);
+
     return true;
 
  gobble:
