@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:45 $
-*  $Revision: 1.32 $
+*  $Date: 1998/01/06 02:04:03 $
+*  $Revision: 1.33 $
 */
 
 #include "config.h"
@@ -59,6 +59,9 @@ static int var_name(struct char_data* ch,
 		    struct char_data* vict,
 		    Variable* var, char* arg);
 static int var_invis(struct char_data* ch,
+		     struct char_data* vict,
+		     Variable* var, char* arg);
+static int var_trust(struct char_data* ch,
 		     struct char_data* vict,
 		     Variable* var, char* arg);
 
@@ -164,7 +167,7 @@ Variable Variables[] =
 	vtByte,		CHAROFF(abilities.con),	0,	TRUST_LORD
     },
     {	"trust",	"",
-	vtByte,		CHAROFF(trust),	0,	MAX_TRUST,	NULL,
+	vtByte,		CHAROFF(trust),	0,	TRUST_IMP,	var_trust,
 	0,	0,	MAX_TRUST
     },
     {	"guild",	"",
@@ -551,3 +554,23 @@ static int var_invis(struct char_data* ch,
     return 1;
 }
 
+static int var_trust(struct char_data* ch,
+		     struct char_data* vict,
+		     Variable* var, char* arg)
+{
+    int		trust = atoi(arg);
+
+    if(trust < 0)
+	trust = 0;
+    else if(GET_TRUST(ch) < MAX_TRUST)
+    {
+	if(trust >= GET_TRUST(ch))
+	    trust = GET_TRUST(ch) - 1;
+    }
+    else if(trust > MAX_TRUST)
+	trust = MAX_TRUST;
+    
+    ch->trust = trust;
+
+    return 1;
+}
