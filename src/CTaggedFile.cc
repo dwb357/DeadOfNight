@@ -1,6 +1,7 @@
 #include "CTaggedFile.h"
 #include "CTaggedFactory.h"
 #include "MTaggedObject.h"
+#include <stdlib.h>
 
 CTaggedFile::CTaggedFile(istream* iStream, CTaggedFactory* iFactory)
 {
