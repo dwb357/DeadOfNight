@@ -3,9 +3,9 @@
 *  Usage : Other commands.                                                *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/06/08 22:41:59 $
-*  $Revision: 1.25 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:01 $
+*  $Revision: 1.26 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1043,7 +1043,7 @@ void do_use(struct char_data *ch, char *argument, int cmd)
     stick->value[2]--;
 
     (*spell->spell_pointer)((byte) stick->value[0],
-			     ch, "", SPELL_TYPE_WAND,
+			     ch, argument, SPELL_TYPE_WAND,
 			     tmp_char, tmp_object);
   }
   else
