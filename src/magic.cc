@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:49:38 $
-*  $Revision: 1.141 $
+*  $Date: 2000/08/04 05:01:59 $
+*  $Revision: 1.142 $
 ************************************************************************* */
 
 #include "config.h"
@@ -998,7 +998,7 @@ void spell_turn(byte level, char_data *ch, int type,
   diff=level-GET_MAX_LEVEL(victim)+1;
 
   for (i=1; i<=diff; i++) {
-    if (!saves_spell(victim, SAVING_SPELL, IMM_HOLD)) {
+    if (!saves_spell(victim, SAVING_SPELL, IMM_FEAR)) {
       act("$n flees in terror!", TRUE, victim, 0, 0, TO_ROOM);
       send_to_char("You flee in terror!",victim);
       do_flee(victim,"",0);
