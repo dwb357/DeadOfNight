@@ -4,10 +4,10 @@ boat-swain~
 a boat-swain~
 A boat-swain stands here making sure everyone does their job right.
 ~
-This man  is ruggedly handsome in his white sailor suit, very friendly
-and has a side to him that can be quite nasty if pushed far enough.  He
+This man is ruggedly handsome in his white sailor suit, very friendly and
+has a side to him that can be quite nasty if pushed far enough.  He
 doesn't like rude behavior and anyone treating the guests of the ship
-wrong will find themselves in deep trouble quickly. I think I'd rather
+wrong will find themselves in deep trouble quickly.  I think I'd rather
 play nicely if I were you.
 ~
 65 1073741824 0 A 9
@@ -28,9 +28,9 @@ a sailor~
 A sailor stands here in his dress whites and watches you closely.
 ~
 This tough looking sailor is wearing his best dressed whites, a blue
-cravat and a sailors cap. Part of the duties he has been given is to
-enforce any and all laws. If you think because he's wearing white he
-might not fight? Wrong, he'll fight you to the end, but will you win? 
+cravat and a sailors cap.  Part of the duties he has been given is to
+enforce any and all laws.  If you think because he's wearing white he
+might not fight?  Wrong, he'll fight you to the end, but will you win? 
 Guess again!
 ~
 65 4 0 A 4
@@ -50,10 +50,10 @@ ships captain~
 a ship's captain~
 A ships captain stands here sailing this ferry into its next port of call.
 ~
-He has a worried frown as he gazes out over the waters. A chart is
+He has a worried frown as he gazes out over the waters.  A chart is
 crumpled tightly in his hands and you wonder what could be the matter. 
 Suddenly, he sighs and a slight smile crosses his face as he suddenly
-notices you standing there. He salutes you smartly and continues on with
+notices you standing there.  He salutes you smartly and continues on with
 his business.
 ~
 195 0 0 A 3
@@ -74,7 +74,7 @@ a ships doctor~
 A ships doctor stands here patiently hoping he can assist you.
 ~
 This doctor can heal some of your afflictions and can remove a curse
-if you have it. Only one thing though, his services aren't cheap, but
+if you have it.  Only one thing though, his services aren't cheap, but
 he's well educated and hold many degrees in this field.
 ~
 2115 0 0 A 4
@@ -97,7 +97,7 @@ a chef~
 A chef stands here waiting to fill your food orders.
 ~
 This chef loves to cook and takes great pride in the various delicacies
-he has to offer. He's wearing your typical white chefs uniform and that
+he has to offer.  He's wearing your typical white chefs uniform and that
 very flamboyant chefs hat.  Only problem with that hat is its to big and
 constantly falls down over his eyes as he works.
 ~
@@ -137,7 +137,7 @@ assistant wedding director~
 an assistant wedding director~
 The Assistant Director is wants to assist you with your wedding plans.
 ~
-She smiles at you charmingly waiting to here what you wish to buy.
+She smiles at you charmingly waiting to hear what you wish to buy.
 ~
 67 262144 0 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -157,8 +157,8 @@ Heidi~
 Heidi stands here waiting to help you into your room.
 ~
 This buxom receptionist loves clothes, weapons, anything that you might
-have on your personage. So you better pay your bills or find yourself
-lacking in a few things. She smiles and then grins at you in glee as she
+have on your personage.  So you better pay your bills or find yourself
+lacking in a few things.  She smiles and then grins at you in glee as she
 helps you into your chambers!
 ~
 2 0 0 A 6
@@ -188,9 +188,10 @@ use~
 A
 17 -10
 E
-ring;gold~
-This simple ring of gold is a reminder to any who see it about the sanctity of marriage and
-the bonds of love that can tie two people together.
+ring gold~
+This simple ring of gold is a reminder to any who see it about the
+sanctity of marriage and the bonds of love that can tie two people
+together.
 ~
 L
 1
@@ -207,8 +208,10 @@ A
 17 -5
 E
 ring~
-This ring means much to any who wears it.  It doesn't look all that special though. It's a 
-simple gold band with the engraved words 'With love and hope for our future together'.~
+This ring means much to any who wears it.  It doesn't look all that
+special though.  It's a simple gold band with the engraved words "With
+love and hope for our future together".
+~
 L
 1
 #11394
@@ -222,10 +225,10 @@ use~
 5 10000 5000
 E
 dress~
-  This dress is made of the finest satin that shimmers and sways when
-you wear it.  Embroidered around the low-cut neckline, sleeves, and
-hem of the dress are flowers hand embroidered with the finest gold and
-silver threads.
+This dress is made of the finest satin that shimmers and sways when you
+wear it.  Embroidered around the low-cut neckline, sleeves, and hem of
+the dress are flowers hand embroidered with the finest gold and silver
+threads.
 ~
 L
 1
@@ -240,7 +243,8 @@ use~
 5 10000 5000
 E
 tuxedo~
-This tuxedo is well tailored. It is black and looks distinguished. You wonder if it will be as comfortable to wear as it looks good.
+This tuxedo is well tailored.  It is black and looks distinguished.  You
+wonder if it will be as comfortable to wear as it looks good.
 ~
 L
 1
@@ -255,7 +259,8 @@ use~
 1 2000 1000
 E
 garter~
-A blue garter thats made of the finest satin and lace.~
+A blue garter thats made of the finest satin and lace.
+~
 L
 1
 #11397
@@ -269,7 +274,8 @@ use~
 1 1000 500
 E
 flower~
-As you smell the flowers you are delighted by the scent of the roses.~
+As you smell the flowers you are delighted by the scent of the roses.
+~
 L
 1
 #11398
@@ -294,7 +300,7 @@ use~
 1 5000 2500
 E
 shoes~
-These shoes are covered in  white satin. On the front is a small white
+These shoes are covered in white satin.  On the front is a small white
 flower hand embroidered in silver and gold threads.
 ~
 L
@@ -310,8 +316,9 @@ use~
 2 5000 2500
 E
 shoes~
-These black shoes are polished to a fine glow. They look as if they would fit your feet
-as if made for you.~
+These black shoes are polished to a fine glow.  They look as if they
+would fit your feet as if made for you.
+~
 L
 1
 #11401
@@ -325,13 +332,15 @@ use~
 5 10000 5000
 E
 robe~
-These are the vestments worn by a priest or cleric to perform ceremonies. They are white with purple and gold trim.~
+These are the vestments worn by a priest or cleric to perform ceremonies.
+They are white with purple and gold trim.
+~
 L
 1
 #11402
 slice wedding cake~
 a slice of wedding cake~
-A slice of wedding cake lays here. It looks like it would taste really good.
+A slice of wedding cake lays here.  It looks like it would taste really good.
 ~
 use~
 19 16 1 0
@@ -339,7 +348,8 @@ use~
 1 10 5
 E
 cake~
-This piece of cake is white with white frosting. There is part of a frosting heart on it.
+This piece of cake is white with white frosting.  There is part of a
+frosting heart on it.
 ~
 L
 1
@@ -354,9 +364,11 @@ use~
 1 25 12
 E
 glass~
-This looks to be made of the finest crystal. You ping the glass and  listen to the delicate
-ring. You turn the glass in your hand admiring the workmanship and then taste the wine.
-You swish it lightly around your mouth savoring the incredible bouquet.~
+This looks to be made of the finest crystal.  You ping the glass and 
+listen to the delicate ring.  You turn the glass in your hand admiring
+the workmanship and then taste the wine.  You swish it lightly around
+your mouth savoring the incredible bouquet.
+~
 L
 1
 #11404
@@ -370,7 +382,8 @@ use~
 2 40 20
 E
 duck~
-This is roast duck in l'orange sauce. You try a small piece and it practically melts in your mouth.
+This is roast duck in l'orange sauce.  You try a small piece and it
+practically melts in your mouth.
 ~
 L
 1
@@ -385,7 +398,8 @@ use~
 1 10 5
 E
 salad~
-This is a fresh green salad the leaves are green and crispy and you cannot help but to try a piece.
+This is a fresh green salad the leaves are green and crispy and you
+cannot help but to try a piece.
 ~
 L
 1
@@ -400,8 +414,9 @@ use~
 2 40 20
 E
 beef~
-This rib of prime beef looks mouth-watering. They are cut small so that you can eat them 
-without to much of a mess.~
+This rib of prime beef looks mouth-watering.  They are cut small so that
+you can eat them  without to much of a mess.
+~
 L
 1
 #11407
@@ -415,7 +430,8 @@ use~
 1 0 -1
 E
 key~
-This key is small and un-adorned.  It has a dull grey appearance, and you wonder where it could go to.
+This key is small and un-adorned.  It has a dull grey appearance, and you
+wonder where it could go to.
 ~
 L
 1
@@ -430,15 +446,16 @@ use~
 1 0 0
 E
 key~
-This key is enameled white with a single deep red heart.~
+This key is enameled white with a single deep red heart.
+~
 L
 1
 #ROOMS
 #11392
 The Docks~
-  This is the dock where the Sherwood Ferry picks up its passengers. It's
-a fair distance out so it may take awhile to get there. There is a sign
-that says 'PLAYER KILLING FORBIDDEN ON THE BOAT'.
+  This is the dock where the Sherwood Ferry picks up its passengers. 
+It's a fair distance out so it may take awhile to get there.  There is a
+sign that says "PLAYER KILLING FORBIDDEN ON THE BOAT".
 ~
 0 524808 -1 150 11393 1 1
 D2
@@ -448,7 +465,7 @@ D2
 S
 #11393
 The Boarding Ramp~
-  Here you can get on and off the ship. It's just pulling into port now,
+  Here you can get on and off the ship.  It's just pulling into port now,
 and the wait to get off should be only moments.
 ~
 0 524808 -1 150 11392 1 0
@@ -460,9 +477,9 @@ S
 #11394
 Main Deck~
   To your north is the Bridal Shop, and to your south is the doctors
-quarters. The deck is hardwood and the walls white washed. You hear faint
-music, but aren't sure what it is. The music seems stronger to the west
-and north.
+quarters.  The deck is hardwood and the walls white washed.  You hear
+faint music, but aren't sure what it is.  The music seems stronger to the
+west and north.
 ~
 0 524808 0
 D0
@@ -484,10 +501,10 @@ D3
 S
 #11395
 The Doctors Quarters~
-  The doctors quarters here are spacious and  well decorated. The air
-smells just a bit antiseptic though. The doctor himself is tall and quite
-plain. He smiles at you gently and asks if there is anything he could
-help you with.
+  The doctors quarters here are spacious and well decorated.  The air
+smells just a bit antiseptic though.  The doctor himself is tall and
+quite plain.  He smiles at you gently and asks if there is anything he
+could help you with.
 ~
 0 536 0
 D0
@@ -497,11 +514,11 @@ D0
 S
 #11396
 The Bridal Shop~
-  This room is decorated in whites and pinks. There are some banners
-strung up on the walls and flowers are scattered everywhere. Here you can
-buy just about anything you might need for your wedding. The wedding
+  This room is decorated in whites and pinks.  There are some banners
+strung up on the walls and flowers are scattered everywhere.  Here you
+can buy just about anything you might need for your wedding.  The wedding
 director looks rather short and plump, but her smile is bright and
-cheerful. The shop continues to the north. 
+cheerful.  The shop continues to the north. 
 ~
 0 536 0
 D0
@@ -516,7 +533,7 @@ S
 #11397
 Main Deck~
   To the north is a small stairwell leading to the upper deck, and to the
-south the guest rooms. Further to the west is the Sherwood Landing side.
+south the guest rooms.  Further to the west is the Sherwood Landing side.
 You peer in that direction and figure we'll be landing shortly.
 ~
 0 524808 0
@@ -539,9 +556,9 @@ D3
 S
 #11398
 The Stairwell~
-  These stairs connect the two decks. They are wrought iron and very
-strong. They appear to be done in almost delicate flower designs.  You
-try to break off a small piece and find it immobile. They must be really
+  These stairs connect the two decks.  They are wrought iron and very
+strong.  They appear to be done in almost delicate flower designs.  You
+try to break off a small piece and find it immobile.  They must be really
 strong.
 ~
 0 524808 0
@@ -561,7 +578,7 @@ S
 #11399
 The Guest Rooms~
   This looks like an excellent place to drop your worries, cares, and
-just rest for the night. The receptionist here looks like she would be
+just rest for the night.  The receptionist here looks like she would be
 willing to help you to your rooms.
 ~
 0 524988 0
@@ -572,7 +589,7 @@ D0
 S
 #11400
 The Boarding Ramp~
-  This is where you get off and on the ship. You're just getting into
+  This is where you get off and on the ship.  You're just getting into
 port so it should be only moments before you disembark.
 ~
 0 524808 -1 150 11401 1 0
@@ -583,9 +600,9 @@ D1
 S
 #11401
 The Ferry Dock~
-  Here a line stretches to board the ferry. It might take you awhile to
-get to the front. The forests of Sherwood lie at your back, and thoughts
-of home beckon you onward. You see a sign saying "NO LOITERING ON  THE
+  Here a line stretches to board the ferry.  It might take you awhile to
+get to the front.  The forests of Sherwood lie at your back, and thoughts
+of home beckon you onward.  You see a sign saying "NO LOITERING ON  THE
 DOCK AND BOAT LAWS ARE ENFORCED".
 ~
 0 524808 -1 150 11400 1 0
@@ -596,11 +613,11 @@ D2
 S
 #11402
 The Upper Deck~
-  Here is the lounge area, There are many tables and chairs with a large
-cleared area for dancing. To the east is a white-board chapel with a tall
-steeple.To your south is an outdoor kitchen with various exotic foods for
-the occasion. West  is a non-descript cabin. Oddly it has few windows on
-this side.
+  Here is the lounge area.  There are many tables and chairs with a large
+cleared area for dancing.  To the east is a white-board chapel with a
+tall steeple.  To your south is an outdoor kitchen with various exotic
+foods for the occasion. West is a non-descript cabin.  Oddly it has few
+windows on this side.
 ~
 0 590344 0
 D1
@@ -623,7 +640,7 @@ S
 #11403
 The Outdoor Kitchen~
   Here guests and the lucky couple can get the food they wish to eat
-before wandering back north to enjoy it. The cook is dressed in white,
+before wandering back north to enjoy it.  The cook is dressed in white,
 and will take your orders.
 ~
 0 536 0
@@ -634,13 +651,13 @@ D0
 S
 #11404
 The Newlywed Suite~
-  This room is decorated in light colors. There are few windows on this
-side of the cabin area, but the room is full of light. The furniture is
-comfortable and all of it was built for two. Along the north wall is a
-fireplace with a thick, soft rug before it. Here newly weds can lock
+  This room is decorated in light colors.  There are few windows on this
+side of the cabin area, but the room is full of light.  The furniture is
+comfortable and all of it was built for two.  Along the north wall is a
+fireplace with a thick, soft rug before it.  Here newly weds can lock
 themselves away from the rest of the world and enjoy each other's company
-for awhile.To the east is a balcony overlooking the water, while to your
-west is the bedroom.
+for awhile.  To the east is a balcony overlooking the water, while to
+your west is the bedroom.
 ~
 0 668 0
 D1
@@ -658,10 +675,10 @@ D3
 S
 #11405
 The Bedroom~
-  This room is tastefully, if somewhat suggestively, decorated. There is
-a large bed dominating the room. It is heart shaped, built low,  and
-looks really comfortable. Just right for a person or two to relax on. On
-the floor is a key. It has a small note attached to it. Perhaps it
+  This room is tastefully, if somewhat suggestively, decorated.  There is
+a large bed dominating the room.  It is heart shaped, built low, and
+looks really comfortable.  Just right for a person or two to relax on. 
+On the floor is a key.  It has a small note attached to it.  Perhaps it
 belongs to the suite's door?
 ~
 0 664 0
@@ -672,11 +689,11 @@ D1
 S
 #11406
 The Balcony~
-  This balcony is shielded from the view of the rest of the ship. Your
+  This balcony is shielded from the view of the rest of the ship.  Your
 view from here is fantastic.  As you look out over the railing you see
 the sparkling waves tinted red-gold by the setting sun and the deeper
-purple of oncoming night. The rail is wrought iron en laid with filigree
-gold, and a matching pair of chairs are nearby. There is a large divan
+purple of oncoming night.  The rail is wrought iron inlaid with filigree
+gold, and a matching pair of chairs are nearby.  There is a large divan
 here that's shielded from the rain, but open to the cool breeze.
 ~
 0 540 0
@@ -687,9 +704,9 @@ D3
 S
 #11407
 The Captains Quarters~
-  This is the captains quarters. Accept for some tightly secured
+  This is the captains quarters.  Accept for some tightly secured
 mementos, all his stuff is secured safely in a trunk at the foot of his
-bed. The captain is an intimidating man and he guards the keys to the
+bed.  The captain is an intimidating man and he guards the keys to the
 vault.
 ~
 0 524840 0
@@ -708,10 +725,10 @@ D3
 S
 #11408
 The Closet~
-  This closet is filled with brooms, other cleaning things, and  various
-mementos from past voyages the captain made in his youth. There is a
+  This closet is filled with brooms, other cleaning things, and various
+mementos from past voyages the captain made in his youth.  There is a
 vague smell of dead fish that wasn't apparent in the other room and you
-begin to feel faint. Perhaps it isn't a good idea to remain in here?
+begin to feel faint.  Perhaps it isn't a good idea to remain in here?
 ~
 0 525017 -1 100 11410 0 0
 D2
@@ -722,7 +739,7 @@ S
 #11409
 The Vault~
   Here the captain allows people to store or withdraw gold according to
-their bank accounts. The vault is bare and the walls are metal. You
+their bank accounts.  The vault is bare and the walls are metal.  You
 wonder if there are additional safeguards here.
 ~
 0 524808 0
@@ -735,9 +752,9 @@ bank
 S
 #11410
 The Closet~
-This closet is dark, but cozy. Perfect for two people who wish to speak
-privately. For some odd reason the closet is empty and the door locks
-from this side. You wonder briefly why it was built, but the way your
+This closet is dark, but cozy.  Perfect for two people who wish to speak
+privately.  For some odd reason the closet is empty and the door locks
+from this side.  You wonder briefly why it was built, but the way your
 companions smiles at you all such thoughts disappear from your head.
 ~
 0 525021 0
@@ -749,13 +766,13 @@ S
 #11411
 The Chapel~
   As you enter this small chapel, you are overawed with the simplistic
-splendor that is presented before you. Rows of oaken pews are on either
-side of a central aisle. These pews have been hand carved with various
+splendor that is presented before you.  Rows of oaken pews are on either
+side of a central aisle.  These pews have been hand carved with various
 types of flowers.  Warm rays from the sun flow through the stained glass
 windows, softly lighting the altar with its warmth.  The smell of fresh
 flowers catches your attention and you glance around wondering where its
 coming from.  Ah, there they are!  In front of the altar are bouquets of
-white gladiolus and peach-colored roses.  The altar itself has been  hand
+white gladiolus and peach-colored roses.  The altar itself has been hand
 carved with figures of various saints, and the sacred testament lays on a
 red velvet cloth on top of it.  A large golden cross hangs on the wall
 behind it.
@@ -791,11 +808,11 @@ D0
 S
 #11413
 The Priests Quarters~
-  A feeling of holy reverence pervades this room. This is where the
+  A feeling of holy reverence pervades this room.  This is where the
 Priest comes for private meditation at times.  At other times, he uses
 this room to counsel his parishioners on matters of a holy nature, such
 as the sanctity of getting married.  A desk with a high-backed chair
-behind it has been placed in front of a stained glass window. Various
+behind it has been placed in front of a stained glass window.  Various
 official looking papers are scattered on top of the desk.  The wall
 across from the desk is lined with bookshelves.  These shelves are filled
 with various religious tomes and artifacts from ancient lands.
@@ -808,10 +825,10 @@ D3
 S
 #11414
 The Bridal Shop~
-  This room is decorated in whites and pinks. There are some banners
-strung up on the walls and flowers are scattered everywhere. Here you can
-buy those rings and extra special items that you might want for your
-wedding. The Assistant Wedding Director wears a bright cheery smile for
+  This room is decorated in whites and pinks.  There are some banners
+strung up on the walls and flowers are scattered everywhere.  Here you
+can buy those rings and extra special items that you might want for your
+wedding.  The Assistant Wedding Director wears a bright cheery smile for
 anyone that needs her help.
 ~
 0 536 0

@@ -176,7 +176,7 @@ A silver glowing key is hovering slightly above the ground here.
 1 0 -1
 #ROOMS
 #1400
-Palace road~
+Palace Road~
   You are walking on a well kept road.  To the northeast is a large house
 surrounded by a wall.
 ~
@@ -199,7 +199,7 @@ D3
 0 0 7979
 S
 #1401
-Palace road~
+Palace Road~
   Here the path turns east and enters the grounds of the palace proper.
 ~
 22 4 1
@@ -213,10 +213,10 @@ D2
 0 -1 1400
 S
 #1402
-Entrance to the manor~
-  You stand before the gates that lead through the wall and into
-the manor.  To the south is a doorway to a guard house and to the
-east is the gates leading to the manor. 
+Entrance to the Manor~
+  You stand before the gates that lead through the wall and into the
+manor.  To the south is a doorway to a guard house and to the east is the
+gates leading to the manor. 
 ~
 22 0 1
 D1
@@ -233,11 +233,11 @@ D3
 0 -1 1401
 S
 #1403
-Guard house~
-  You stand in the entrance room of the King's Guard house.  There is
-a doorway leading to a room to the east while the manor gates lie to
-the north.  If there is not a guard on duty here there is one close
-by so don't start trouble. 
+Guard House~
+  You stand in the entrance room of the King's Guard house.  There is a
+doorway leading to a room to the east while the manor gates lie to the
+north.  If there is not a guard on duty here there is one close by so
+don't start trouble. 
 ~
 22 0 0
 D0
@@ -252,8 +252,8 @@ S
 #1404
 Stairwell~
   This room is little more than a large open trapdoor with a small
-staircase leading down.  There are lanterns along the stairs and you
-see that the stairs are carved out of the stone floor. 
+staircase leading down.  There are lanterns along the stairs and you see
+that the stairs are carved out of the stone floor. 
 ~
 22 8 0
 D3
@@ -267,10 +267,10 @@ D5
 S
 #1405
 Stairwell~
-  You are at the bottome of a small flight of stairs leading up.
-There are lanterns along the walls and you notice the walls are not
-wooden but carved from stone.  This whole house must be built on a
-large stone foundation. 
+  You are at the bottome of a small flight of stairs leading up.  There
+are lanterns along the walls and you notice the walls are not wooden but
+carved from stone.  This whole house must be built on a large stone
+foundation. 
 ~
 22 8 0
 D3
@@ -283,10 +283,10 @@ D4
 0 -1 1404
 S
 #1406
-Dark hall~
-  You are in a short, dark, cold hall.  The stairs are to the east
-and the hall bends to the south.  You see light coming from either
-direction.  You also begin to hear a low thumping sound. 
+Dark Hall~
+  You are in a short, dark, cold hall.  The stairs are to the east and
+the hall bends to the south.  You see light coming from either direction. 
+You also begin to hear a low thumping sound. 
 ~
 22 9 0
 D1
@@ -300,12 +300,12 @@ D2
 S
 #1407
 Guard Station~
-  You are in a small, badly lit room.  There is a guard here on duty
-and he doesn't seem happy.  You really don't notice anything else
-in the room since all your attention is drawn to the glowing door
-to the east. The thumping noise you heard is something on the other
-side of the door trying to get out.  The guard looks at you and says,
-"You get used to the noise after a while.  What can I do for you?  " 
+  You are in a small, badly lit room.  There is a guard here on duty and
+he doesn't seem happy.  You really don't notice anything else in the room
+since all your attention is drawn to the glowing door to the east. The
+thumping noise you heard is something on the other side of the door
+trying to get out.  The guard looks at you and says, 'You get used to the
+noise after a while.  What can I do for you?' 
 ~
 22 2056 0
 D0
@@ -319,11 +319,11 @@ glowing door~
 S
 #1408
 Glowing Cell~
-  The walls glow with a bright, almost blinding, light.  Even though
-the wards were very powerful and the walls stone, you see that the
-walls in here have been smashed by something blunt.  Then you see a
-fist mark on one wall.  You might want to get out of here as fast as
-you can and lock the door behind you! 
+  The walls glow with a bright, almost blinding, light.  Even though the
+wards were very powerful and the walls stone, you see that the walls in
+here have been smashed by something blunt.  Then you see a fist mark on
+one wall.  You might want to get out of here as fast as you can and lock
+the door behind you! 
 ~
 22 2184 0
 D3
@@ -332,14 +332,14 @@ glowing door~
 33 1400 1407
 S
 #1409
-Inside the wall~
-  As you walk through the gate, you realize the wall is about 10
-feet thick.  As you walk through it you notice that it is made of
-ironwood and is reinforced with steel and granite blocks several
-feet thick.  It would take quite an effort to get through these
-walls by conventional means.  You see a small courtyard to the east.
-Engraved in a huge block of granite is some writing.  There is a glow
-rock above it so all who pass may read it. 
+Inside the Wall~
+  As you walk through the gate, you realize the wall is about 10 feet
+thick.  As you walk through it you notice that it is made of ironwood and
+is reinforced with steel and granite blocks several feet thick.  It would
+take quite an effort to get through these walls by conventional means. 
+You see a small courtyard to the east.  Engraved in a huge block of
+granite is some writing.  There is a glow rock above it so all who pass
+may read it. 
 ~
 22 0 1
 D1
@@ -352,17 +352,17 @@ gate~
 1 -1 1402
 E
 rock writing~
-   This is the King's Manor.  It would be greatly appreciated if you
-would not cause trouble for the guards or the staff, such as fighting.
-All who reside within are very skilled fighters in any case.  You have
-been warned!
+  This is the King's Manor.  It would be greatly appreciated if you would
+not cause trouble for the guards or the staff, such as fighting.  All who
+reside within are very skilled fighters in any case.  You have been
+warned!
 ~
 S
 #1410
 Courtyard~
-  You are in the middle of a small courtyard.  To the west is the
-manor and to the north is the servants entrance.  To the south is an
-open archway leading to the King's court. 
+  You are in the middle of a small courtyard.  To the west is the manor
+and to the north is the servants entrance.  To the south is an open
+archway leading to the King's court. 
 ~
 22 0 1
 D0
@@ -385,10 +385,9 @@ S
 #1411
 Kitchen~
   You are in a very busy kitchen.  The cook is wondering when and what
-the king will order for his next meal.  He knows his job is on the
-line if he is late or it isn't done right so I wouldn't bother him.
-The dining room is east and the doorway out to the courtyard is
-south. 
+the king will order for his next meal.  He knows his job is on the line
+if he is late or it isn't done right so I wouldn't bother him.  The
+dining room is east and the doorway out to the courtyard is south. 
 ~
 22 8 0
 D1
@@ -401,12 +400,12 @@ door~
 1 -1 1410
 S
 #1412
-Dining room~
-  You are in a huge dining room.  Dominating the room is a majestic
-table that you could seat 50 people at easily.  There is a large
-chandiler and candle holders, filled and lit, and it just shows off
-the room.  You see, at the far end of the room, a large painting on
-the wall but you need to get closer to see it clearly. 
+Dining Room~
+  You are in a huge dining room.  Dominating the room is a majestic table
+that you could seat 50 people at easily.  There is a large chandiler and
+candle holders, filled and lit, and it just shows off the room.  You see,
+at the far end of the room, a large painting on the wall but you need to
+get closer to see it clearly. 
 ~
 22 8 0
 D1
@@ -419,12 +418,12 @@ door~
 1 -1 1411
 S
 #1413
-Dining room~
-  You are in a huge dining room.  Dominating the room is a majestic
-table that could easily seat 50 people.  There is a large painting
-on the wall showing his Majesty in all his splendor.  The emphasis,
-you notice is on the rings he wears on his pudgy fingers.  There is
-a hallway to your south. 
+Dining Room~
+  You are in a huge dining room.  Dominating the room is a majestic table
+that could easily seat 50 people.  There is a large painting on the wall
+showing his Majesty in all his splendor.  The emphasis, you notice is on
+the rings he wears on his pudgy fingers.  There is a hallway to your
+south. 
 ~
 22 8 0
 D2
@@ -437,10 +436,10 @@ D3
 0 -1 1412
 S
 #1414
-Grand stairwell~
-  There is a grand staircase leading up here.  It is covered in plush
-red carpets and is about 10 feet wide.  There is a door to the west
-and a hallway to the east. 
+Grand Stairwell~
+  There is a grand staircase leading up here.  It is covered in plush red
+carpets and is about 10 feet wide.  There is a door to the west and a
+hallway to the east. 
 ~
 22 8 0
 D1
@@ -459,7 +458,7 @@ S
 #1415
 Hallway~
   You are in a small hallway leading west to the stairs, north to the
-dining room and through a door to the south is the King's court. The
+dining room and through a door to the south is the King's court.  The
 entire hall is carpeted with full red carpets.  The hall is lit with
 covered candles.
 ~
@@ -479,10 +478,9 @@ D3
 S
 #1416
 Back of Court~
-  You are at the very back of the King's court.  Row upon row of
-benches line the room.  The room extends to the south and east.
-The throne is far to the east.  Right by you is an archway leading
-to the courtyard. 
+  You are at the very back of the King's court.  Row upon row of benches
+line the room.  The room extends to the south and east.  The throne is
+far to the east.  Right by you is an archway leading to the courtyard. 
 ~
 22 8 0
 D0
@@ -500,10 +498,10 @@ D2
 S
 #1417
 Middle of Court~
-  You are about halfway to the throne.  Benches surround you as the
-room extends in all directions but north.  You begin to get nervous
-since you have never met the king and you are not sure if you want
-to since your life is his to do with as he pleases. 
+  You are about halfway to the throne.  Benches surround you as the room
+extends in all directions but north.  You begin to get nervous since you
+have never met the king and you are not sure if you want to since your
+life is his to do with as he pleases. 
 ~
 22 8 0
 D1
@@ -543,10 +541,9 @@ D3
 S
 #1419
 Back of Court~
-  You are at the very far corner of the King's Court.  You see the
-throne in the northeast corner but do not see if it is occupied.
-The court extends to your east and north.  Row upon row of benches
-line the room. 
+  You are at the very far corner of the King's Court.  You see the throne
+in the northeast corner but do not see if it is occupied.  The court
+extends to your east and north.  Row upon row of benches line the room. 
 ~
 22 8 0
 D0
@@ -560,10 +557,9 @@ D1
 S
 #1420
 Middle of Court~
-  You stand in the middle of the King's Court room.  His throne is
-about 50 feet away.  You cannot see if he is seated in it.  Rows of
-benches surround you as the rooms extends in all directions but
-south. 
+  You stand in the middle of the King's Court room.  His throne is about
+50 feet away.  You cannot see if he is seated in it.  Rows of benches
+surround you as the rooms extends in all directions but south. 
 ~
 22 8 0
 D0
@@ -581,11 +577,11 @@ D3
 S
 #1421
 Head of Court~
-  You stand at the head of the court room.  The throne is about 20
-feet away from you but from this angle you cannot see if the king is
-there. Right next to you is the Master of Ceremonies seat.  You look
-to the west and see rows of benches for the common folk to sit upon.
-The throne is to the north. 
+  You stand at the head of the court room.  The throne is about 20 feet
+away from you but from this angle you cannot see if the king is there.
+Right next to you is the Master of Ceremonies seat.  You look to the west
+and see rows of benches for the common folk to sit upon.  The throne is
+to the north. 
 ~
 22 8 0
 D0
@@ -599,9 +595,9 @@ D3
 S
 #1422
 Royal Hallway~
-  This is the short hallway leading to the King's bedchamber.  It is
-very clean and brightly lit.  There is a guard post to the south of
-you and the door to the bedroom to the east. 
+  This is the short hallway leading to the King's bedchamber.  It is very
+clean and brightly lit.  There is a guard post to the south of you and
+the door to the bedroom to the east. 
 ~
 22 8 0
 D1
@@ -615,11 +611,11 @@ D2
 S
 #1423
 Royal Bedroom~
-  This is the King's bedroom.  It is very dark in here and as you
-look west you see it is magically dark since the hall light does
-not penetrate the threshold.  He must have a way to shut it off.
-There is a archway east and the door is west.  You cannot make out
-any more details about the room. 
+  This is the King's bedroom.  It is very dark in here and as you look
+west you see it is magically dark since the hall light does not penetrate
+the threshold.  He must have a way to shut it off.  There is a archway
+east and the door is west.  You cannot make out any more details about
+the room. 
 ~
 22 9 0
 D1
@@ -634,9 +630,9 @@ S
 #1424
 Bathroom~
   This room is made almost entirely of carved marble.  There doesn't
-appear it be an edge anywhere in the room.  All flowing marble.
-From the bathtub to the wash pan to the chamberpot.  This room is
-brightly lit by a glowing stone above the archway. 
+appear to be an edge anywhere in the room.  All flowing marble.  From the
+bathtub to the wash pan to the chamberpot.  This room is brightly lit by
+a glowing stone above the archway. 
 ~
 22 8 0
 D3
@@ -646,10 +642,10 @@ D3
 S
 #1425
 Guard Post~
-  This is the guard post for the upper floor of the manor.  If there
-is no guard here there is one close by so it might be a good idea not
-to cause trouble.  The grand stairway is to the east and hallways go
-in either direction, north or south. 
+  This is the guard post for the upper floor of the manor.  If there is
+no guard here there is one close by so it might be a good idea not to
+cause trouble.  The grand stairway is to the east and hallways go in
+either direction, north or south. 
 ~
 22 8 0
 D0
@@ -667,10 +663,10 @@ D2
 S
 #1426
 Grand Stairway~
-  You are at the top of the grand stairway.  To the west is a guard
-post or you can go down to the main floor.  The floor here is covered
-in red carpeting and the walls are finished wood.  Above you is a
-large chandiler but instead of candles there are shaped glow stones. 
+  You are at the top of the grand stairway.  To the west is a guard post
+or you can go down to the main floor.  The floor here is covered in red
+carpeting and the walls are finished wood.  Above you is a large
+chandiler but instead of candles there are shaped glow stones. 
 ~
 22 8 0
 D3
@@ -683,15 +679,15 @@ D5
 0 -1 1414
 S
 #1427
-Strange spiral staircase~
-  You are at the base of a spiriling staircase.  The stairs
-are fashioned from a strange substance.  They are grey in color
-but the workmanship is better than anything you have ever seen.
-Another unusual thing is that this staircase goes along the outside
-of the room which is circular.  This must be the base of a tower.
-Watch out though, the staircase has no railing.  There is a hall
-south of you or you can go up the stairs.  You cannot see up the
-stairs since all light ends about 15 feet up in a wall of darkness. 
+Strange Spiral Staircase~
+  You are at the base of a spiriling staircase.  The stairs are fashioned
+from a strange substance.  They are grey in color but the workmanship is
+better than anything you have ever seen.  Another unusual thing is that
+this staircase goes along the outside of the room which is circular. 
+This must be the base of a tower.  Watch out though, the staircase has no
+railing.  There is a hall south of you or you can go up the stairs.  You
+cannot see up the stairs since all light ends about 15 feet up in a wall
+of darkness. 
 ~
 22 8 0
 D2
@@ -705,8 +701,8 @@ D4
 S
 #1428
 Guest Hallway~
-  This well lit hallway leads to the guest rooms.  There is a guard
-post to the north and the hallway continues to the east.
+  This well lit hallway leads to the guest rooms.  There is a guard post
+to the north and the hallway continues to the east.
 ~
 22 8 0
 D0
@@ -720,9 +716,9 @@ D1
 S
 #1429
 Guest Hallway~
-  This is the middle of the guest wing.  The hall continues to
-the east and west while there is a guest room door to the south.
-The hall is well lit. 
+  This is the middle of the guest wing.  The hall continues to the east
+and west while there is a guest room door to the south.  The hall is well
+lit. 
 ~
 22 8 0
 D1
@@ -740,9 +736,9 @@ D3
 S
 #1430
 Guest Hallway~
-  This is the east end of the guest hallway.  There is a staircase
-to the north, a door to the south, leading to a guest room, and the
-hall runs to the west.  The hall is well lit. 
+  This is the east end of the guest hallway.  There is a staircase to the
+north, a door to the south, leading to a guest room, and the hall runs to
+the west.  The hall is well lit. 
 ~
 22 8 0
 D0
@@ -759,17 +755,16 @@ D3
 0 -1 1429
 S
 #1431
-extra room from king's manor~
+Extra Room From King's Manor~
   This is a large, well furnished room. 
 ~
 22 8 0
 S
 #1432
 Guest Room~
-  This is a large, well furnished room.  It is currently unoccupied,
-but is dust free and the linen is fresh.  Apparently the king runs
-a tight ship and expects the best.  The door to the room is to the
-north. 
+  This is a large, well furnished room.  It is currently unoccupied, but
+is dust free and the linen is fresh.  Apparently the king runs a tight
+ship and expects the best.  The door to the room is to the north. 
 ~
 22 8 0
 D0
@@ -779,10 +774,9 @@ door guest~
 S
 #1433
 Guest Room~
-  This is a large, well furnished room.  It is currently unoccupied,
-but is dust free and the linen is fresh.  Apparently the king runs
-a tight ship and expects the best.  The door to the room is to the
-north. 
+  This is a large, well furnished room.  It is currently unoccupied, but
+is dust free and the linen is fresh.  Apparently the king runs a tight
+ship and expects the best.  The door to the room is to the north. 
 ~
 22 8 0
 D0
@@ -791,10 +785,9 @@ door guest~
 1 -1 1430
 S
 #1434
-Strange spiral stairwell~
-  This part of the stairwell is dangerous.  Apparently it goes up
-another level since you did not come to a landing anywhere.  It is
-pitch black. 
+Strange Spiral Stairwell~
+  This part of the stairwell is dangerous.  Apparently it goes up another
+level since you did not come to a landing anywhere.  It is pitch black. 
 ~
 22 157 0
 D4
@@ -807,11 +800,11 @@ D5
 0 -1 1427
 S
 #1435
-Top of the strange spiral stairwell~
-  You are at the top of a large tower.  You don't remember seeing a
-tower when you arrived at the gates of the manor, then you remember
-that powerful magics are at play.  This tower top is a good 50 feet
-in diameter.  There is too much to see by just standing here. 
+Top of the Strange Spiral Stairwell~
+  You are at the top of a large tower.  You don't remember seeing a tower
+when you arrived at the gates of the manor, then you remember that
+powerful magics are at play.  This tower top is a good 50 feet in
+diameter.  There is too much to see by just standing here. 
 ~
 22 8 0
 D0
@@ -836,13 +829,13 @@ D5
 0 -1 1434
 S
 #1436
-Glass wall~
-  The entire section of toper wall on this side is made of some sort
-of clear substance.  It is harder than glass but that is the only
-word that fits.  The floor is also made of the same substance.  As you
-look out you see stars but you do not recognize any of the formations.
-You feel a slight chill run down your spine.  The glow from the stars
-is enough to see by. 
+Glass Wall~
+  The entire section of toper wall on this side is made of some sort of
+clear substance.  It is harder than glass but that is the only word that
+fits.  The floor is also made of the same substance.  As you look out you
+see stars but you do not recognize any of the formations.  You feel a
+slight chill run down your spine.  The glow from the stars is enough to
+see by. 
 ~
 22 8 0
 D1
@@ -882,11 +875,11 @@ D3
 S
 #1438
 Bedchamber~
-  There is a soft looking bed and a dark wooden night table along
-the wall.  There is a stand up closet at the foot of it with a small
-chest next to that.  There is a comfortable throw rug next to the bed.
-On the bed is a small black cat looking at you cautiously.  There is
-a small glow stone on the night table illuminating the area. 
+  There is a soft looking bed and a dark wooden night table along the
+wall.  There is a stand up closet at the foot of it with a small chest
+next to that.  There is a comfortable throw rug next to the bed.  On the
+bed is a small black cat looking at you cautiously.  There is a small
+glow stone on the night table illuminating the area. 
 ~
 22 8 0
 D0
@@ -904,11 +897,11 @@ D3
 S
 #1439
 Study~
-  There is a small fireplace in the wall and it has a fire in it.
-There is a pair of large chairs facing the fire and a large throw
-rug on the floor.  Along the wall is a large cabinet with literally
-hundreds of small drawers.  A few are open and you see that they
-contain various spell components. 
+  There is a small fireplace in the wall and it has a fire in it.  There
+is a pair of large chairs facing the fire and a large throw rug on the
+floor.  Along the wall is a large cabinet with literally hundreds of
+small drawers.  A few are open and you see that they contain various
+spell components. 
 ~
 22 136 0
 D0

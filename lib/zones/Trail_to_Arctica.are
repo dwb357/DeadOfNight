@@ -58,7 +58,7 @@ the killer penguin~
 The killer attack penguin is standing here.
 ~
 Penguin is a small arctic bird with a sharp beak and an evil look in its
-eye. It also has blood stains around its beak.
+eye.  It also has blood stains around its beak.
 ~
 34 0 -200 A 0
 3 18 18 3d6 1d6
@@ -76,8 +76,8 @@ the silver dragon~
 The noble silver dragon stares at you curiously.
 ~
 The silver dragon stares at you, in dismay, as it wakes when you arrives.
-It says "Oh, adventures welcome to my lair...", while it moves closer she
-tells you, "Beware there is a White dragon in this area".
+It says 'Oh, adventure's welcome to my lair...', while it moves closer
+she tells you, 'Beware there is a White dragon in this area'.
 ~
 4194307 0 1000 A 0
 10 11 11 10d8+41 1d8+6
@@ -165,7 +165,7 @@ F
 #2459
 seal~
 the seal~
-A seal is sitting here, flashing it's big blue eyes at you.
+A seal is sitting here, flashing its big blue eyes at you.
 ~
 The seal looks so cute that you wish you could just hug it.
 ~
@@ -221,8 +221,7 @@ the moose~
 A moose is grazing peacefully here.
 ~
 She is a huge creature standing on long, slender legs, and with brown
-eyes, and a large set of horns looking back at you with an air of
-watchful interest.
+eyes looking back at you with an air of watchful interest.
 ~
 2 0 350 A 0
 3 17 18 8 1d1+2
@@ -239,7 +238,7 @@ jack frost~
 Jack Frost~
 Jack Frost is here, staring angrily at you.
 ~
-He is an exceptionally large, snow white man with icicles for hair. The
+He is an exceptionally large, snow white man with icicles for hair.  The
 only color you see are the red stains on his teeth and hands.
 ~
 34 0 -350 A 0
@@ -332,7 +331,7 @@ snow lizard~
 the snow lizard~
 The snow lizard stares at you.
 ~
-The snow lizard is very thin. His scales are almost as white as snow.
+The snow lizard is very thin.  His scales are almost as white as snow.
 ~
 2 0 -1000 A 0
 2 18 19 4 1d1+2
@@ -369,9 +368,10 @@ purple dragon~
 the purple dragon~
 The dreaded purple dragon stares at you curiously.
 ~
-Here stands the dreaded purple dragon... He looks at you for a second 
+Here stands the dreaded purple dragon...  He looks at you for a second 
 considering eating you but, changes his mind because you don't look
-tasty... Yawning deeply he looks like he might fall asleep at any moment.
+tasty...  Yawning deeply he looks like he might fall asleep at any
+moment.
 ~
 4194338 0 0 A 1
 20 4 4 320 3d3+12
@@ -390,7 +390,7 @@ winter thief~
 the winter thief~
 A thief, all dressed in a snow white suit.
 ~
-You saw what?? or Who??
+You saw what or who??
 ~
 7 1048576 -100 A 0
 10 12 12 80 2d2+6
@@ -489,7 +489,7 @@ A big pile of gold coins is lying here.
 #2459
 neon oakley blades~
 a pair of Oakley Blades~
-a kickin' pair of Oakley sunglasses
+A kickin' pair of Oakley sunglasses
 ~
 ~
 9 0 524289 0
@@ -508,7 +508,7 @@ A
 40 1
 #ROOMS
 #2450
-Forest trail~
+Forest Trail~
   As you wander down the trail, you notice small animals darting through
 the brush.  The trees seem larger and more crowded here and you notice
 that there has been a slight drop in the temperature. 
@@ -528,10 +528,10 @@ D1
 0 0 12551
 S
 #2451
-A small meadow~
-  You emerge from the forest to find yourself in a small meadow
-carpeted with wildflowers.  You can barely see the mountains that
-peek over the treetops to the north. 
+A Small Meadow~
+  You emerge from the forest to find yourself in a small meadow carpeted
+with wildflowers.  You can barely see the mountains that peek over the
+treetops to the north. 
 ~
 68 0 2
 D0
@@ -544,7 +544,7 @@ D2
 0 -1 2450
 S
 #2452
-A trail~
+A Trail~
   The forest here is very dark and desolate.  As you look around you
 notice a small sign on one of the trees. 
 ~
@@ -559,17 +559,16 @@ D2
 0 -1 2451
 E
 sign small~
-You are on the trail to ARCTICA. The lost city of the north. Turn back
+  You are on the trail to ARCTICA, the lost city of the north.  Turn back
 now or you will most surely die!
 ~
 S
 #2453
 Deadwood Forest~
-  You are wandering aimlessly in Deadwood Forest.  The trees here are
-so close together that no sunlight can reach through the treetops
-to warm the frigid air.  As you wander you notice something that
-you failed to notice before ...  there are no forest sounds here...
-only dead silence. 
+  You are wandering aimlessly in Deadwood Forest.  The trees here are so
+close together that no sunlight can reach through the treetops to warm
+the frigid air.  As you wander you notice something that you failed to
+notice before... there are no forest sounds here... only dead silence. 
 ~
 68 1 3
 D0
@@ -583,10 +582,10 @@ D2
 S
 #2454
 The Basin~
-  You emerge to find yourself at the bottom of a large, towering
-ice formation...  The air here chills you to the bone.  As you take a
-look at the glacier you notice that there is a small level spot that
-you might be able to walk on... 
+  You emerge to find yourself at the bottom of a large, towering ice
+formation...  The air here chills you to the bone.  As you take a look at
+the glacier you notice that there is a small level spot that you might be
+able to walk on... 
 ~
 68 0 3
 D0
@@ -600,9 +599,9 @@ D2
 S
 #2455
 The Icy Trail~
-  The trail here is very slippery and it is very hard to maintain
-your balance on this icy area.  The walls of the glacier rise high
-above you...  As you look you notice a small crevice in the ice... 
+  The trail here is very slippery and it is very hard to maintain your
+balance on this icy area.  The walls of the glacier rise high above
+you...  As you look you notice a small crevice in the ice... 
 ~
 68 0 4
 D0
@@ -615,14 +614,15 @@ D2
 0 -1 2454
 E
 crevice~
-The is a small crevice in the ice here..it looks like a tight squeeze but...
+  There is a small crevice in the ice here... it looks like a tight
+squeeze but...
 ~
 S
 #2456
 The Crevice~
-  You are inside a crevice in the ice.  It is a tight squeeze here
-but you are not all that uncomfortable...  There is a hole in the
-ground here. 
+  You are inside a crevice in the ice.  It is a tight squeeze here but
+you are not all that uncomfortable...  There is a hole in the ground
+here. 
 ~
 68 0 4
 D1
@@ -635,13 +635,14 @@ D2
 0 -1 2455
 E
 hole~
-the hole looks dark and desolate...there is no telling how deep it goes.....
+  The hole looks dark and desolate... there is no telling how deep it
+goes...
 ~
 S
 #2457
 The Cool Room...~
-  This room is nice and cool...  so cool that you want to lie down
-and fall asleep..... 
+  This room is nice and cool... so cool that you want to lie down and
+fall asleep..... 
 ~
 68 0 5
 D2
@@ -654,12 +655,11 @@ D3
 0 -1 2462
 S
 #2458
-Another ice cave~
-  The ice in this room has slightly melted...  If you are not careful
-you might...  ...  SLAM!!!!!!!  You slip, hitting your head HARD on
-the ice.  Your head hurts so bad the only thing you can think of is
-getting out of this room...  If only you could remember which way
-you came in. 
+Another Ice Cave~
+  The ice in this room has slightly melted...  If you are not careful you
+might... ...  SLAM!!!!!!!  You slip, hitting your head HARD on the ice. 
+Your head hurts so bad the only thing you can think of is getting out of
+this room...  If only you could remember which way you came in. 
 ~
 68 8 5
 D0
@@ -680,9 +680,9 @@ D3
 0 -1 2459
 S
 #2459
-Another ice cave~
-  This cave looks just like the last couple rooms.  Not much of
-interest here unless you like sucking the ice off the walls. 
+Another Ice Cave~
+  This cave looks just like the last couple rooms.  Not much of interest
+here unless you like sucking the ice off the walls. 
 ~
 68 8 5
 D0
@@ -703,11 +703,10 @@ D5
 0 -1 2460
 S
 #2460
-The lava pool~
-  As you climb down the hole to get here you notice that this room
-is HOT!!!!  REAL HOT!!!  You figure the heat is coming from the pool
-of lava in the center of the room..  You also hope nothing lives in
-the pool... 
+The Lava Pool~
+  As you climb down the hole to get here you notice that this room is
+HOT!!!  REAL HOT!!!  You figure the heat is coming from the pool of lava
+in the center of the room...  You also hope nothing lives in the pool... 
 ~
 68 8 3
 D1
@@ -724,14 +723,15 @@ D5
 0 -1 2461
 E
 pool lava~
-The molten pool is steaming and bubbling... you hope you don't fall in..
+  The molten pool is steaming and bubbling... you hope you don't fall
+in...
 ~
 S
 #2461
-Stair room~
-  As you enter this room your glad to get out of the heat of the
-previous room.  You feel a blast of heat from the hole in the
-floor. there is also a stairway to the south leading down. 
+Stair Room~
+  As you enter this room your glad to get out of the heat of the previous
+room.  You feel a blast of heat from the hole in the floor, there is also
+a stairway to the south leading down. 
 ~
 68 8 2
 D4
@@ -744,10 +744,10 @@ D5
 0 -1 2483
 S
 #2462
-Ice plant cave~
-  As you enter you are amazed by the variety of plants made of ice.
-you wander through the harmless plants enjoying the peacefulness of
-the place. 
+Ice Plant Cave~
+  As you enter you are amazed by the variety of plants made of ice.  You
+wander through the harmless plants enjoying the peacefulness of the
+place. 
 ~
 68 8 1
 D1
@@ -760,14 +760,14 @@ D2
 0 -1 2467
 E
 plant~
-These plants look so much like normal plants you feel like tasting it,
+  These plants look so much like normal plants you feel like tasting it,
 but the white and transparent colors turn you off...
 ~
 S
 #2463
-Bright cave~
-  The light in this cave is intense, you are almost blinded by
-the light.  You can barely make out passages to the west and south. 
+Bright Cave~
+  The light in this cave is intense, you are almost blinded by the light.
+You can barely make out passages to the west and south. 
 ~
 68 8 5
 D2
@@ -780,10 +780,10 @@ D3
 0 -1 2466
 S
 #2464
-Foggy cave~
-  This cave has somehow filled with fog...  Your not sure how it got
-here but it is.  As you feel your way around you find two exits to
-the east and west. 
+Foggy Cave~
+  This cave has somehow filled with fog...  Your not sure how it got here
+but it is.  As you feel your way around you find two exits to the east
+and west. 
 ~
 68 9 3
 D1
@@ -800,8 +800,8 @@ D3
 0 -1 2467
 S
 #2465
-It is pitch black...~
-  Ack 
+It is Pitch Black...~
+  Ack!
 ~
 68 9 4
 D0
@@ -819,12 +819,11 @@ D3
 S
 #2466
 The Lair of The Purple Dragon~
-  This is the Lair of the Dreaded Purple Dragon...  you find there
-is about an inch of dust everywhere as though no ones been here
-for a while.  This room is richly furnished, and seems extremely
-comfortable. There are books and scrolls in shelves written in language
-you don't understand.  You see a pile of bones in one corner of the
-room. 
+  This is the Lair of the Dreaded Purple Dragon...  You find there is
+about an inch of dust everywhere as though no ones been here for a while.
+This room is richly furnished, and seems extremely comfortable.  There
+are books and scrolls in shelves written in language you don't
+understand.  You see a pile of bones in one corner of the room. 
 ~
 68 9 5
 D1
@@ -841,10 +840,10 @@ D3
 0 -1 2475
 S
 #2467
-Animal cave~
+Animal Cave~
   This cave is filled with frozen animals doing various things like
-eating, sleeping and other unmentionables, obviously the person who
-set up this room had a sick mind.  There is a small sign here. 
+eating, sleeping and other unmentionables, obviously the person who set
+up this room had a sick mind.  There is a small sign here. 
 ~
 68 8 3
 D0
@@ -869,17 +868,17 @@ sign~
                             DO
                             NOT
                             GO
-                            DOWN
+                           DOWN
 
-                           Unexplored
-                              Areas
+                         Unexplored
+                           Areas
 ~
 S
 #2468
-The Purple Dragons Waiting room~
-  This is where creatures wait to be honored by being eaten by the
-Purple Dragon.  There are large comfortable chairs and couches to
-rest in while waiting. 
+The Purple Dragons Waiting Room~
+  This is where creatures wait to be honored by being eaten by the Purple
+Dragon.  There are large comfortable chairs and couches to rest in while
+waiting. 
 ~
 68 9 2
 D0
@@ -892,9 +891,9 @@ D1
 0 -1 2467
 S
 #2469
-Ice cavern~
-  This is of nothing of particular interest here.  There are exits
-to the south and east. 
+Ice Cavern~
+  This is of nothing of particular interest here.  There are exits to the
+south and east. 
 ~
 68 8 1
 D1
@@ -907,8 +906,8 @@ D2
 0 -1 2474
 S
 #2470
-Snow cave~
-  This cave is completely filled with snow.  you notice small passages
+Snow Cave~
+  This cave is completely filled with snow.  You notice small passages
 to the east, west, and south. 
 ~
 68 9 4
@@ -927,11 +926,11 @@ D3
 S
 #2471
 Computer Center~
-  As you enter the room you see the massive computer system running
-the MUD.  You are amazed at the complicity of the computer, all the
-lights, buttons, and dials.  You don't touch anything for fear of
-accidently erasing yourself from the world.  You notice portals to
-the north, east, and west. 
+  As you enter the room you see the massive computer system running the
+MUD.  You are amazed at the complicity of the computer, all the lights,
+buttons, and dials.  You don't touch anything for fear of accidently
+erasing yourself from the world.  You notice portals to the north, east,
+and west. 
 ~
 68 8 2
 D0
@@ -948,9 +947,9 @@ D3
 0 -1 2458
 S
 #2472
-Entrance to the penguin lair~
-  Here lies the entrance to the lair of the Emperor Penguin.  You see
-a few penguin come and go as they please from it. 
+Entrance to the Penguin Lair~
+  Here lies the entrance to the lair of the Emperor Penguin.  You see a
+few penguin come and go as they please from it. 
 ~
 68 8 3
 D3
@@ -964,8 +963,8 @@ D5
 S
 #2473
 The Lair of the Great and Terrible Emperor Penguin~
-  This is the lair of the emperor penguin.  It does not look like
-he lives up to the room title thou...  You think you could beat him
+  This is the lair of the emperor penguin.  It does not look like he
+lives up to the room title though...  You think you could beat him
 easily. 
 ~
 68 8 2
@@ -980,9 +979,9 @@ D4
 S
 #2474
 Ice Pool~
-  In the center of the room is a pool of water with large chunks of
-ice floating in it.  It seems as though someone or something has been
-taking water out of the pool. 
+  In the center of the room is a pool of water with large chunks of ice
+floating in it.  It seems as though someone or something has been taking
+water out of the pool. 
 ~
 68 0 2
 D0
@@ -999,13 +998,13 @@ D4
 0 -1 2476
 E
 pool~
-The water in this pool looks real refreshing.
+  The water in this pool looks real refreshing.
 ~
 S
 #2475
-Purple Dragon treasure room~
-  You stand in the once great treasure room of the Purple Dragon.
-Just as the dragon has disappeared so has the treasure. 
+Purple Dragon Treasure Room~
+  You stand in the once great treasure room of the Purple Dragon.  Just
+as the dragon has disappeared so has the treasure. 
 ~
 68 208 1
 D1
@@ -1015,8 +1014,8 @@ D1
 S
 #2476
 ARCTICA~
-  You see below you the frozen city of ARCTICA.  There is a small
-trail leading down to it but it is impassable at this time. 
+  You see below you the frozen city of ARCTICA.  There is a small trail
+leading down to it but it is impassable at this time. 
 ~
 68 8 2
 D4
@@ -1030,8 +1029,8 @@ D5
 S
 #2477
 The Secret Room~
-  You are in the middle of an Ice chamber.  You notice a small hole
-in the ground.  You can also see an exit to the east. 
+  You are in the middle of an Ice chamber.  You notice a small hole in
+the ground.  You can also see an exit to the east. 
 ~
 68 8 2
 D1
@@ -1044,7 +1043,7 @@ D4
 0 -1 2476
 S
 #2478
-The Passage end~
+The Passage End~
   The Passage way dead ends here.  Although you think it is rather
 strange you notice a small breeze coming from somewhere... 
 ~
@@ -1060,8 +1059,8 @@ D3
 S
 #2479
 Narrow Corridor~
-  You are standing in a long corridor running from north to
-south. Which are the only exits you can see. 
+  You are standing in a long corridor running from north to south.  Which
+are the only exits you can see. 
 ~
 68 9 3
 D0
@@ -1074,10 +1073,10 @@ D2
 0 -1 2478
 S
 #2480
-Silver cave~
+Silver Cave~
   You find your self in a large silver cave the ice that make up the
-walls have a strange silver glow to them.  Even though the temperature
-is low enough to freeze water you see a large pool in the middle of the
+walls have a strange silver glow to them.  Even though the temperature is
+low enough to freeze water you see a large pool in the middle of the
 room.  This is the perfect place for a large animal to live near... 
 ~
 68 8 3
@@ -1091,14 +1090,14 @@ D4
 0 -1 2522
 E
 pool water~
-The pool is very deep as you stare into it you find your self lost in the
-beauty of the room.
+  The pool is very deep as you stare into it you find your self lost in
+the beauty of the room.
 ~
 S
 #2481
 Snow Cave~
-  You are standing in the middle of a small chamber.  As you look
-around you notice that there are some tracks in the snow... 
+  You are standing in the middle of a small chamber.  As you look around
+you notice that there are some tracks in the snow... 
 ~
 68 0 3
 D0
@@ -1108,9 +1107,9 @@ D0
 S
 #2482
 Tunnels End~
-  You are standing at the end of a long narrow corridor.  You see a
-white door to the south.  The only other exit you see is to the east
-(back the way you came from) 
+  You are standing at the end of a long narrow corridor.  You see a white
+door to the south.  The only other exit you see is to the east (back the
+way you came from).
 ~
 68 9 3
 D1
@@ -1123,16 +1122,16 @@ D2
 0 -1 2481
 E
 white~
-You see a small white door.
+  You see a small white door.
 ~
 S
 #2483
 Ice Cavern~
   You are Standing in the middle of a large ice cavern.  As you look
-around you notice that the entire room has been carved out of ice.
-You feel a draft of air from a very LARGE hole in the ceiling.
-There are small passages leading north, west and a large tunnel
-leading to the east. 
+around you notice that the entire room has been carved out of ice.  You
+feel a draft of air from a very LARGE hole in the ceiling.  There are
+small passages leading north, west and a large tunnel leading to the
+east. 
 ~
 68 8 3
 D0
@@ -1157,10 +1156,10 @@ D4
 0 -1 2461
 S
 #2484
-A small passage bend~
-  You are at the bend in this small passage.  You notice that the
-walls kind of close in on you the further you go.  Almost like a
-funnel... what could be at the end?? 
+A Small Passage Bend~
+  You are at the bend in this small passage.  You notice that the walls
+kind of close in on you the further you go.  Almost like a funnel... what
+could be at the end?? 
 ~
 68 9 3
 D1
@@ -1173,9 +1172,9 @@ D2
 0 -1 2483
 S
 #2485
-Narrow Passage through the ice~
-  This long ice passage seems to go on forever.  As you make your
-way down it you wonder to yourself...  "Should I be doing this??  " 
+Narrow Passage Through the Ice~
+  This long ice passage seems to go on forever.  As you make your way
+down it you wonder to yourself...  "Should I be doing this??" 
 ~
 68 9 3
 D1
@@ -1204,7 +1203,7 @@ S
 #2487
 Bend~
   Yet another boring bend with passages leading north and east.  You
-  can't help but notice the frozen mage in the ice.  There are tunnels
+can't help but notice the frozen mage in the ice.  There are tunnels
 leading north and east. 
 ~
 68 9 3
@@ -1218,15 +1217,16 @@ D1
 0 -1 2488
 E
 mage ice west~
-You can see quite clearly though the ice a frozen mage. She is quite good
-looking. As you look at her you realize it is someone you have seen before.
+  You can see quite clearly though the ice a frozen mage.  She is quite
+good looking.  As you look at her you realize it is someone you have seen
+before.
 ~
 S
 #2488
 3 way Junction~
-  You are in the middle of a junction with tunnels leading off in
-three directions West, South, and East.  You also note that the walls
-are made of ice yet are not cold to the touch. 
+  You are in the middle of a junction with tunnels leading off in three
+directions west, south, and east.  You also note that the walls are made
+of ice yet are not cold to the touch. 
 ~
 68 9 3
 D1
@@ -1264,9 +1264,9 @@ D2
 0 -1 2490
 E
 room~
-Just north of you is a small opening in the wall. When you look though the
-opening you can see a Large hall and you wander how to get into it. Try as
-you may you can not get though the opening.
+  Just north of you is a small opening in the wall.  When you look though
+the opening you can see a large hall and you wander how to get into it.
+Try as you may you can not get though the opening.
 ~
 S
 #2490
@@ -1290,7 +1290,7 @@ S
 Lair Entrance~
   The tunnel here is very wide.  As if a VERY large creature has been
 coming and going for a long time.  You notice that there is a strange
-sound coming from the east.. 
+sound coming from the east...
 ~
 68 9 3
 D1
@@ -1303,15 +1303,15 @@ D3
 0 -1 2489
 E
 sound~
-You can here a loud clawing noise and heavy breathing.
+  You can here a loud clawing noise and heavy breathing.
 ~
 S
 #2492
-Xenia's cave~
+Xenia's Cave~
   As you enter the room you see that it is the lair of a very large
 Silver Dragon.  To one side of the room is a large pile of straw
-obviously a bed.  But no one or thing is sleeping in it!!  You notice
-a few purple dragon scales piled in one corner of the cave. 
+obviously a bed.  But no one or thing is sleeping in it!!  You notice a
+few purple dragon scales piled in one corner of the cave. 
 ~
 68 9 3
 D1
@@ -1325,8 +1325,8 @@ D3
 S
 #2493
 Tunnel Bend~
-  The bend of this tunnel leads off in two directions.  North you
-can see nothing and to the West you have the same problem. 
+  The bend of this tunnel leads off in two directions.  North you can see
+nothing and to the West you have the same problem. 
 ~
 68 9 3
 D0
@@ -1340,9 +1340,9 @@ D3
 S
 #2494
 Tunnel~
-  You are in the middle of a long narrow tunnel.  As you stop to rest
-you notice a small door to the west that seems to be made of glass. You
-can see right though it in to what looks like a endless passage. 
+  You are in the middle of a long narrow tunnel.  As you stop to rest you
+notice a small door to the west that seems to be made of glass.  You can
+see right though it in to what looks like a endless passage. 
 ~
 68 8 3
 D0
@@ -1360,8 +1360,8 @@ D3
 S
 #2495
 Tunnel Bend~
-  You are at a turning point in a long tunnel.  The tunnel turns here
-and continues to the west and south. 
+  You are at a turning point in a long tunnel.  The tunnel turns here and
+continues to the west and south. 
 ~
 68 9 3
 D2
@@ -1374,11 +1374,11 @@ D3
 0 -1 2497
 S
 #2496
-Bend in the snowy passage~
-  You are at a bend in the long passage.  The passage continues north
-and south.  You can see form the condition of this area that know one
-has been here in a long time.  A small pile of bones in the corner look
-as if they where laid out to look like -> A SKULL AND CROSS BONES <- 
+Bend in the Snowy Passage~
+  You are at a bend in the long passage.  The passage continues north and
+south.  You can see form the condition of this area that know one has
+been here in a long time.  A small pile of bones in the corner look as if
+they where laid out to look like -> A SKULL AND CROSS BONES <- 
 ~
 68 9 3
 D0
@@ -1392,9 +1392,9 @@ D3
 S
 #2497
 Large Caverns~
-  You emerge from the passage to find yourself in a large cavern.
-There are passages leading off to the east, south and west.  The one
-to the south is very narrow you will have to crawl to get though. 
+  You emerge from the passage to find yourself in a large cavern.  There
+are passages leading off to the east, south and west.  The one to the
+south is very narrow you will have to crawl to get though. 
 ~
 68 9 3
 D1
@@ -1412,8 +1412,7 @@ D3
 S
 #2498
 The Bend~
-  You are at at a bend in the corridor which leads to the north and
-east. 
+  You are at at a bend in the corridor which leads to the north and east. 
 ~
 68 9 3
 D0
@@ -1427,8 +1426,8 @@ D1
 S
 #2499
 Dead End~
-  You are at a dead end in the passage and the only exit is back the
-way you came from south. 
+  You are at a dead end in the passage and the only exit is back the way
+you came from south. 
 ~
 68 9 3
 D2
@@ -1438,9 +1437,9 @@ D2
 S
 #2500
 Glass Maze~
-  You are in the middle of a room made entirely of Ice.  The walls
-of the room are so smooth that they appear to be made of glass.
-Exits appear to lead off in all directions. 
+  You are in the middle of a room made entirely of Ice.  The walls of the
+room are so smooth that they appear to be made of glass.  Exits appear to
+lead off in all directions. 
 ~
 68 8 3
 D0
@@ -1470,8 +1469,8 @@ D5
 S
 #2501
 Treasure Room~
-  The walls of this room are made of solid ice.  You see only one
-exit the way you can in to the west. 
+  The walls of this room are made of solid ice.  You see only one exit
+the way you can in to the west. 
 ~
 68 8 3
 D3
@@ -1520,8 +1519,8 @@ S
 #2504
 Top of the Hill~
   With a final step you make it off the long trail.  As you catch your
-breath you see a small downward trail west.  the trail you arrived
-on can't be found.  Looks like you have a big choice. 
+breath you see a small downward trail west.  the trail you arrived on
+can't be found.  Looks like you have a big choice. 
 ~
 68 0 5
 D3
@@ -1534,13 +1533,13 @@ D5
 0 -1 2503
 E
 slope~
-It looks steep.
+  It looks steep.
 ~
 S
 #2505
 The Northwest End of the Valley~
-  The wind blows off the mountain to the north, far above your
-head. This creates an unusual calm.  Trails lead east and south. 
+  The wind blows off the mountain to the north, far above your head. 
+This creates an unusual calm.  Trails lead east and south. 
 ~
 68 0 4
 D1
@@ -1554,8 +1553,8 @@ D2
 S
 #2506
 The T Crossing~
-  The path you're on reminds you of the Great White North, eh.
-The paths leave east, south, and west. 
+  The path you're on reminds you of the Great White North, eh.  The paths
+leave east, south, and west. 
 ~
 68 0 4
 D1
@@ -1573,9 +1572,9 @@ D3
 S
 #2507
 The Northern Path~
-  The path looks like it ended here once, but recently, it would
-appear, someone has carved a path through the ice.  It leads north.
-Another path leads west. 
+  The path looks like it ended here once, but recently, it would appear,
+someone has carved a path through the ice.  It leads north.  Another path
+leads west. 
 ~
 68 0 4
 D0
@@ -1588,7 +1587,8 @@ D3
 0 -1 2506
 E
 sign~
-Yep this is the end of the path. (well not anymore, it's just the end of the zone)
+  Yep this is the end of the path. (well not anymore, it's just the end
+of the zone)
 ~
 S
 #2508
@@ -1621,9 +1621,9 @@ D3
 S
 #2510
 A Turn in the Path~
-  You have come to a T in the path.  You notice a Trail leading
-north and then carry west.  To the south you notice some trees.
-To the west is a path.  There is a sign here. 
+  You have come to a T in the path.  You notice a trail leading north and
+then continuing west.  To the south you notice some trees.  To the west
+is a path.  There is a sign here. 
 ~
 68 0 4
 D0
@@ -1640,12 +1640,12 @@ D3
 0 -1 2509
 E
 sign~
-There come a time in your life when a decision become crucial.
+  There come a time in your life when a decision become crucial.
 ~
 S
 #2511
-The mouth of a Cave~
-  As you look back north you realize the ICE is too slippery to make it
+The Mouth of a Cave~
+  As you look back north you realize the ice is too slippery to make it
 back up the ledge.  A trail down leads east.  A cave is to the south. 
 ~
 68 0 5
@@ -1664,8 +1664,8 @@ D5
 S
 #2512
 Bottom of the Valley~
-  The valley extends beyond.  Paths lead north and south.  The trail back
-to the west is too steep and slippery to climb.
+  The valley extends beyond you.  Paths lead north and south.  The trail
+back to the west is too steep and slippery to climb.
 ~
 68 0 4
 D0
@@ -1679,8 +1679,8 @@ D2
 S
 #2513
 The Middle of the Path~
-  The snow is starting you get deeper here.  Making movement very
-hard. The path branches to the east and north. 
+  The snow is starting to get deeper here, making movement very hard. The
+path branches to the east and north. 
 ~
 68 0 5
 D0
@@ -1694,10 +1694,10 @@ D1
 S
 #2514
 North of a Rocky Path~
-  The path starts to get rocky and slippery..  Your footing is
-very unsure.  The path to the south becomes almost invisible in the
-rock. The trail east takes a sudden bend to the south.  The snow is
-a little deeper to the west. 
+  The path starts to get rocky and slippery...  Your footing is very
+unsure.  The path to the south becomes almost invisible in the rock.  The
+trail east takes a sudden bend to the south.  The snow is a little deeper
+to the west. 
 ~
 68 0 5
 D1
@@ -1715,8 +1715,8 @@ D3
 S
 #2515
 The Ice Path~
-  This place is real icy.  Be careful you just might have a fall.
-The path gets worse toward the north.  It seems clearer to the south. 
+  This place is really icy.  Be careful, you just might have a fall.  The
+path gets worse toward the north.  It seems clearer to the south. 
 ~
 68 0 5
 D0
@@ -1730,9 +1730,9 @@ D2
 S
 #2516
 The Light Brush~
-  Your in some small brush and scrubs.  To the south is a wall of
-trees. Its too dark to see what's beyond them.  The forest to the
-east is not possible to enter. 
+  Your in some small brush and scrubs.  To the south is a wall of trees.
+Its too dark to see what's beyond them.  The forest to the east is not
+possible to enter. 
 ~
 68 0 2
 D0
@@ -1746,9 +1746,9 @@ D2
 S
 #2517
 An Icy Cave~
-  The wind has been swirling and blowing from the north making the
-walls like mirrors.  It makes it so you can't tell which way you came
-in.  In the middle of the room you notice a mass of sticks and cloth. 
+  The wind has been swirling and blowing from the north making the walls
+like mirrors.  It makes it so you can't tell which way you came in.  In
+the middle of the room you notice a mass of sticks and cloth. 
 ~
 68 9 2
 D0
@@ -1758,8 +1758,7 @@ D0
 S
 #2518
 Blind Spot~
-  Because of the snow blowing in from the north, you are quite
-blinded. 
+  Because of the snow blowing in from the north, you are quite blinded. 
 ~
 68 0 5
 D0
@@ -1773,8 +1772,8 @@ D1
 S
 #2519
 Rocky Path~
-  The snow coming from the west makes it hard to see.  The rocks are
-iced and you see ice shapes in the snow. 
+  The snow coming from the west makes it hard to see.  The rocks are icy
+and you see ice shapes in the snow. 
 ~
 68 0 5
 D1
@@ -1788,9 +1787,9 @@ D3
 S
 #2520
 A Rocky Overhang~
-  An interesting rock formation is here.  The rocks pile up like a
-wave. It looks like they have been cemented together.  A wind comes
-in from the west. 
+  An interesting rock formation is here.  The rocks pile up like a wave.
+It looks like they have been cemented together.  A wind comes in from the
+west. 
 ~
 68 1 4
 D0
@@ -1804,10 +1803,9 @@ D3
 S
 #2521
 Start of the Ice Path~
-  After coming down from the rocks you notice the snow is not as
-deep. To the far east you notice a large forest.  To the east is a
-small cabin.  A sign is posted on the door.  The icy path continues
-north. 
+  After coming down from the rocks you notice the snow is not as deep. 
+To the far east you notice a large forest.  To the east is a small cabin.
+A sign is posted on the door.  The icy path continues north. 
 ~
 68 0 5
 D0
@@ -1821,10 +1819,10 @@ D1
 S
 #2522
 Cabin~
-  The place is lavishly furnished.  Paintings adorn the walls.
-There is a bed, table, and chairs.  On the east wall, a fireplace
-is burning bright, causing a warm, shadowy glow to form in the room.
-Makes you want to stay a while. 
+  The place is lavishly furnished.  Paintings adorn the walls.  There is
+a bed, table, and chairs.  On the east wall, a fireplace is burning
+bright, causing a warm, shadowy glow to form in the room.  Makes you want
+to stay a while. 
 ~
 68 8 0
 D3
@@ -1838,9 +1836,9 @@ D5
 S
 #2523
 The Dark Forest~
-  After entering you have seemed to have gotten lost and cannot find
-your way back.  The wind wisping through has covered your tracks.
-A broken sign is nailed to a tree. 
+  After entering you have seemed to have gotten lost and cannot find your
+way back.  The wind wisping through has covered your tracks.  A broken
+sign is nailed to a tree. 
 ~
 68 1 3
 D2
@@ -1850,8 +1848,7 @@ D2
 S
 #2524
 The Dark Forest~
-  This place is dark and dreary.  Maybe you shouldn't have come this
-way. 
+  This place is dark and dreary.  Maybe you shouldn't have come this way. 
 ~
 68 1 3
 D0
@@ -1861,9 +1858,9 @@ D0
 S
 #2525
 The Dark Forest~
-  You are still lost, but wait what is this a landmark.  You stand
-beside a large rock.  The forest continues in all directions, but east.
-To the east is the large rock. 
+  You are still lost, but wait what is this a landmark.  You stand beside
+a large rock.  The forest continues in all directions, but east.  To the
+east is the large rock. 
 ~
 68 1 3
 D0
@@ -1884,13 +1881,12 @@ D3
 0 -1 2524
 E
 rock~
-After taking a closer look you notice tracks leading into the rock.
+  After taking a closer look you notice tracks leading into the rock.
 ~
 S
 #2526
 Under the Rock~
-  You are in a tunnel leading down.  You see a picture on the north
-wall. 
+  You are in a tunnel leading down.  You see a picture on the north wall. 
 ~
 68 9 1
 D3
@@ -1905,11 +1901,10 @@ S
 #2527
 The ICEolation Chamber~
   The walls of this room are very slick as you try to hold to the sides
-you find your self losing your grip and you start to slide down ...
-... down down ...  down ...  You come to rest at the bottom of a cold
-dark pit!  the walls are made of ice and you can find no way out!!
-As you realize you are trapped you can hear a faint laugh in the
-distance.... 
+you find your self losing your grip and you start to slide down... ...
+down down... down...  You come to rest at the bottom of a cold dark pit! 
+The walls are made of ice and you can find no way out!!  As you realize
+you are trapped you can hear a faint laugh in the distance.... 
 ~
 68 5 0
 D0

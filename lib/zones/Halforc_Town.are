@@ -111,10 +111,10 @@ halforc warrior guard~
 A Guard~
 A large guard eyes you up for him to practice on
 ~
-You turn you head as you catch a whiff of him.  His strength and valor has
-been proven many times in forest.  Through his past actions, he has
+You turn you head as you catch a whiff of him.  His strength and valor
+has been proven many times in forest.  Through his past actions, he has
 earned the right to not have to hunt anymore, but to be serviced by the
-people of his village.  He spends his day     s guarding the Chief from
+people of his village.  He spends his days guarding the Chief from
 interruptions.
 ~
 68 33817088 0 A 7
@@ -365,12 +365,12 @@ A finely crafted piece of bone is here.
 #ROOMS
 #10185
 A Path~
-You stand here south of a village on a well trodden path.  Mud and grass
-huts lie to the North and tall grass lies to the South.  A pleasant odor
-of cooking catches your attention making you turn your head to find the
-source.  Loud grunts and bellows echo  from the village making you think
-twice about seeking accommodations. A narrow trail leads North through
-tall grass.
+  You stand here south of a village on a well trodden path.  Mud and
+grass huts lie to the north and tall grass lies to the south.  A pleasant
+odor of cooking catches your attention making you turn your head to find
+the source.  Loud grunts and bellows echo  from the village making you
+think twice about seeking accommodations.  A narrow trail leads north
+through tall grass.
 ~
 0 0 2
 D0
@@ -388,11 +388,11 @@ D2
 S
 #10186
 A Path~
-You stand here south of a village on a well trodden path.  Mud and grass
-huts lie to the North and tall grass lies to the South.  A pleasant odor
-of cooking catches your attention making you turn your head to find the
-source.  Loud grunts and bellows echo  from the village making you think
-twice about seeking accommodations.
+  You stand here south of a village on a well trodden path.  Mud and
+grass huts lie to the north and tall grass lies to the south.  A pleasant
+odor of cooking catches your attention making you turn your head to find
+the source.  Loud grunts and bellows echo from the village making you
+think twice about seeking accommodations.
 ~
 0 0 2
 D1
@@ -410,11 +410,11 @@ D3
 S
 #10187
 A Path~
-You stand here south of a village on a well trodden path.  Mud and grass
-huts lie to the North and tall grass lies to the South.  A pleasant odor
-of cooking catches your attention making you turn your head to find the
-source.  Loud grunts and bellows echo from the village making you think
-twice about seeking accommodations.
+  You stand here south of a village on a well trodden path.  Mud and
+grass huts lie to the north and tall grass lies to the south.  A pleasant
+odor of cooking catches your attention making you turn your head to find
+the source.  Loud grunts and bellows echo from the village making you
+think twice about seeking accommodations.
 ~
 0 0 2
 D1
@@ -432,12 +432,12 @@ D3
 S
 #10188
 A Path~
-You stand here south of a village on a well trodden path.  Mud and grass
-huts lie to the North and tall grass lies to the South.  A pleasant odor
-of cooking catches your attention making you turn your head to find the
-source.  Loud grunts and bellows echo from the village making you think
-twice about seeking accommodations.  A wide path leads North into the
-village and also a path leads West.
+  You stand here south of a village on a well trodden path.  Mud and
+grass huts lie to the north and tall grass lies to the south.  A pleasant
+odor of cooking catches your attention making you turn your head to find
+the source.  Loud grunts and bellows echo from the village making you
+think twice about seeking accommodations.  A wide path leads north into
+the village and also a path leads west.
 ~
 0 0 2
 D0
@@ -455,11 +455,11 @@ D3
 S
 #10189
 A Narrow Trail~
-You walk on a narrow path with tall grass on both sides of you.  Looking
-North, a ways off, you see a hut with bones and skulls fastened to the
-entrance.  Turning around, you spot a clearing and dirt path immediately
-to the South.  Pondering the situation, you notice bones placed in
-strange patterns at intervals along this path which you walk.
+  You walk on a narrow path with tall grass on both sides of you. 
+Looking north, a ways off, you see a hut with bones and skulls fastened
+to the entrance.  Turning around, you spot a clearing and dirt path
+immediately to the south.  Pondering the situation, you notice bones
+placed in strange patterns at intervals along this path which you walk.
 ~
 0 0 2
 D0
@@ -473,10 +473,10 @@ D2
 S
 #10190
 A Narrow Trail~
-You walk on a narrow path with tall grass on both sides of you.  Looking
-North, nearby you see a hut with bones and skulls fastened to the
+  You walk on a narrow path with tall grass on both sides of you. 
+Looking north, nearby you see a hut with bones and skulls fastened to the
 entrance.  Turning around, you spot a clearing and dirt path nearby to
-the South.  Pondering the situation, you notice bones placed in strange
+the south.  Pondering the situation, you notice bones placed in strange
 patterns at intervals along this path which you walk.
 ~
 0 0 2
@@ -491,11 +491,11 @@ D2
 S
 #10191
 A Narrow Trail~
-You walk on a narrow path with tall grass on both sides of you.  Looking
-North, you see a hut with bones and skulls fastened to the entrance. 
-Turning around, you spot a clearing and dirt path a ways to the South. 
-Pondering the situation, you notice bones placed in strange patterns at
-intervals along this path which you walk.
+  You walk on a narrow path with tall grass on both sides of you. 
+Looking north, you see a hut with bones and skulls fastened to the
+entrance.  Turning around, you spot a clearing and dirt path a ways to
+the south.  Pondering the situation, you notice bones placed in strange
+patterns at intervals along this path which you walk.
 ~
 0 0 2
 D0
@@ -513,12 +513,12 @@ D2
 S
 #10192
 Shaman's Hut~
-Uneasiness sets in as you step inside.  Bones and skulls adorn the walls. 
-A vile brew of an unknown substance boils in the center of the room. 
-Stepping closer, you see several heads of animals rolling in the boiling
-water.  Quickly, you turn away.  Crude pottery containing unimaginable
-things lies along the north and west walls of the hut.  What appears to
-be a wolf skin bed is along the western wall.
+  Uneasiness sets in as you step inside.  Bones and skulls adorn the
+walls.  A vile brew of an unknown substance boils in the center of the
+room.  Stepping closer, you see several heads of animals rolling in the
+boiling water.  Quickly, you turn away.  Crude pottery containing
+unimaginable things lies along the north and west walls of the hut.  What
+appears to be a wolf skin bed is along the western wall.
 ~
 0 8 0
 D2
@@ -528,11 +528,11 @@ D2
 S
 #10193
 A Narrow Trail~
-You walk on a narrow path with tall grass on both sides of you.  Looking
-West, you see a hut with bones and skulls fastened to the entrance. 
-Turning around, you spot a clearing and dirt path to the East.  Pondering
-the situation, you notice bones placed  in strange patterns at intervals
-along this path which you walk.
+  You walk on a narrow path with tall grass on both sides of you. 
+Looking west, you see a hut with bones and skulls fastened to the
+entrance.  Turning around, you spot a clearing and dirt path to the east.
+Pondering the situation, you notice bones placed in strange patterns at
+intervals along this path which you walk.
 ~
 0 0 2
 D1
@@ -547,9 +547,9 @@ S
 #10194
 Intersection~
 You stand at an intersection on the outskirts of the village.  A narrow
-trail leads west to a hut with bones and skulls fastened to the entrance. 
-Major pathways lead North and South.  A large ruckus sounds like it is
-coming from the East, but the back sides of huts prevent you from
+trail leads west to a hut with bones and skulls fastened to the entrance.
+Major pathways lead north and south.  A large ruckus sounds like it is
+coming from the east, but the back sides of huts prevent you from
 investigating that direction.   
 ~
 0 0 2
@@ -568,8 +568,8 @@ D3
 S
 #10195
 Bend in Trail~
-The trail bends here turning East.  A small hut has been conspicuously
-constructed to the South.  Small children tussle in dirt together,
+  The trail bends here turning east.  A small hut has been conspicuously
+constructed to the south.  Small children tussle in dirt together,
 obviously knowing how to fight at such young ages.  Domesticated animals
 and dogs run about chasing the children and each other.
 ~
@@ -589,9 +589,9 @@ D2
 S
 #10196
 Citizen's Hut~
-What an utter barbaric way to live.  Fur and grass beds are placed on one
-side of this one-room hut, while goats and chickens are penned on the
-other side.  The stench fills your nostrils and you choke back your bile. 
+  What an utter barbaric way to live.  Fur and grass beds are placed on
+one side of this one-room hut, while goats and chickens are penned on the
+other side.  The stench fills your nostrils and you choke back your bile.
 Wonder if its the owners or their animals that smell so bad?
 ~
 0 8 0
@@ -602,10 +602,10 @@ D0
 S
 #10197
 A Path~
-It looks like Mud huts grow out of the earth as you wander down this
-path.  Huts sprout up in quite a haphazard fashion, but to the East,
+  It looks like Mud huts grow out of the earth as you wander down this
+path.  Huts sprout up in quite a haphazard fashion, but to the east,
 there looks like a circle of huts with a large fire burning.  The loud
-ruckus that you hear gets louder and louder as  you traverse this path.
+ruckus that you hear gets louder and louder as you traverse this path.
 ~
 0 0 2
 D1
@@ -619,8 +619,8 @@ D3
 S
 #10198
 A Path~
-It looks like Mud huts grow out of the earth as you wander down this
-path.  Huts sprout up in quite a haphazard fashion, but to the East,
+  It looks like Mud huts grow out of the earth as you wander down this
+path.  Huts sprout up in quite a haphazard fashion, but to the east,
 there looks like a circle of huts with a large fire burning.  The loud
 ruckus that you hear gets louder and louder as you traverse this path.
 ~
@@ -636,7 +636,7 @@ D3
 S
 #10199
 Fire Pit~
-A large fire burns here.  The flames lick the sky as they leap higher
+  A large fire burns here.  The flames lick the sky as they leap higher
 than the surrounding huts, but unsatisfied, the villagers throw more wood
 into the fire.  The blasts of heat nearly knock you over as the wind
 currents change.  Skinned animals, and quite possibly some elves, are
@@ -664,12 +664,12 @@ D3
 S
 #10200
 Crossroads~
-You stand between too very large huts on your East and West, but and even
-larger hut is a ways to the North.  Female Half Orcs come and go from
-these huts carrying food drink for the inhabitants inside.  An extremely
-loud grunt echos from within, and a female scurries out in terror.  A
-large fire burns to the North that looks it might give you some warmth
-and a chance to cook some food.
+  You stand between too very large huts on your east and west, but and
+even larger hut is a ways to the north.  Female Half Orcs come and go
+from these huts carrying food drink for the inhabitants inside.  An
+extremely loud grunt echos from within, and a female scurries out in
+terror.  A large fire burns to the north that looks it might give you
+some warmth and a chance to cook some food.
 ~
 0 0 2
 D0
@@ -691,11 +691,11 @@ D3
 S
 #10201
 Warrior's Hut~
-This hut is quite a bit larger than the other huts you have been in.  A
+  This hut is quite a bit larger than the other huts you have been in.  A
 large array of brutish and crude weapons lie in piles, as do skulls from
 past kills.  An extremely large Half-Orc sits here gnawing on the cooked
 leg of some creature.  Occasionally a female enters carrying some more
-meat,  and the warrior makes an attempt to pin her down
+meat, and the warrior makes an attempt to pin her down.
 ~
 0 8 0
 D1
@@ -705,11 +705,11 @@ D1
 S
 #10202
 Warrior's Hut~
-This hut is quite a bit larger than the other huts you have been in.  A
+  This hut is quite a bit larger than the other huts you have been in.  A
 large array of brutish and crude weapons lie in piles, as do skulls from
 past kills.  An extremely large Half-Orc sits here gnawing on the cooked
-leg of some creature.  Occasionally a  female enters carrying some more
-meat,  and the warrior makes an attempt to pin her down.
+leg of some creature.  Occasionally a female enters carrying some more
+meat, and the warrior makes an attempt to pin her down.
 ~
 0 8 0
 D3
@@ -719,11 +719,11 @@ D3
 S
 #10203
 A Path~
-You stand here south of a village on a well trodden path.  Mud and grass
-huts lie to the North and tall grass lies far to the South.  A pleasant
-odor of cooking catches your attention making you turn your head to find
-the source.  Loud grunts and bellows echo from the village making you
-think twice about seeking accommodations.
+  You stand here south of a village on a well trodden path.  Mud and
+grass huts lie to the north and tall grass lies far to the south.  A
+pleasant odor of cooking catches your attention making you turn your head
+to find the source.  Loud grunts and bellows echo from the village making
+you think twice about seeking accommodations.
 ~
 0 0 2
 D0
@@ -737,8 +737,8 @@ D2
 S
 #10204
 A Path~
-You stand here south of a village on a well trodden path.  Mud and grass
-huts lie to the North and tall grass lies a ways to the South.  A
+  You stand here south of a village on a well trodden path.  Mud and
+grass huts lie to the north and tall grass lies a ways to the south.  A
 pleasant odor of cooking catches your attention making you turn your
 head to find the source.  Loud grunts and bellows echo from the village
 making you think twice about seeking accommodations.
@@ -755,12 +755,12 @@ D2
 S
 #10205
 Crossroads~
-You stand between too very large huts on your East and West, but and even
-larger hut is a ways to the North.  Female Half-Orcs come and go from
-these huts carrying food drink for the inhabitants inside.  An extremely
-loud grunt echos from within, and a female scurries out in terror.  A
-large fire burns to the South that looks it might give you some warmth
-and a chance to cook some food.
+  You stand between too very large huts on your east and west, but and
+even larger hut is a ways to the north.  Female Half-Orcs come and go
+from these huts carrying food drink for the inhabitants inside.  An
+extremely loud grunt echos from within, and a female scurries out in
+terror.  A large fire burns to the south that looks it might give you
+some warmth and a chance to cook some food.
 ~
 0 0 2
 D0
@@ -782,11 +782,11 @@ D3
 S
 #10206
 Warrior's Hut~
-This hut is quite a bit larger than the other huts you have been in.  A
+  This hut is quite a bit larger than the other huts you have been in.  A
 large array of brutish and crude weapons lie in piles, as do skulls from
 past kills.  An extremely large Half-Orc sits here gnawing on the cooked
 leg of some creature.  Occasionally a female enters carrying some more
-meat,  and the warrior makes an attempt to pin her down
+meat, and the warrior makes an attempt to pin her down
 ~
 0 8 0
 D1
@@ -796,11 +796,11 @@ D1
 S
 #10207
 Warrior's Hut~
-This hut is quite a bit larger than the other huts you have been in.  A
+  This hut is quite a bit larger than the other huts you have been in.  A
 large array of brutish and crude weapons lie in piles, as do skulls from
 past kills.  An extremely large Half-Orc sits here gnawing on the cooked
 leg of some creature.  Occasionally a female enters carrying some more
-meat,  and the warrior makes an attempt to pin her down
+meat, and the warrior makes an attempt to pin her down
 ~
 0 8 0
 D3
@@ -810,11 +810,11 @@ D3
 S
 #10208
 Before a Large Hut~
-Standing before the obviously largest hut in the village, you can't help
-but feel frightened.  Skulls and whole skeletons are staked to the
+  Standing before the obviously largest hut in the village, you can't
+help but feel frightened.  Skulls and whole skeletons are staked to the
 outside.  A large bear-skin hangs in entrance acting as a door.  A wide
 range of sounds escape the hut.  You hear whimpering, grunting, roaring,
-and screams of terror.  Perhaps, you should turn South and head back to
+and screams of terror.  Perhaps, you should turn south and head back to
 the fires.
 ~
 0 0 2
@@ -829,9 +829,9 @@ D2
 S
 #10209
 Inside Chieftain's Hut~
-It's very apparent that being chief means much larger quarters.  To the
-West you see a naked human woman pulling at her chains.  Turning your
-head, you spot the Chief to your East.  There is much dried blood and
+  It's very apparent that being chief means much larger quarters.  To the
+west you see a naked human woman pulling at her chains.  Turning your
+head, you spot the Chief to your east.  There is much dried blood and
 gashes on the dirt and walls.  A dog, or what was a dog, has been
 bludgeoned to death and sliced in two at your feet.  It seems the Chief
 doesn't like being interrupted or having visitors.  
@@ -852,12 +852,12 @@ D3
 S
 #10210
 Chieftain's Hut~
-This must be where the Chieftain keeps his pride. Eight large stakes stick
-out of the dirt with heavy chains attached to them.  You hear some
-whimpering and turn your head.  A mud-covered naked human woman, who looks
-to be with child, pulls at her chain and looks up at you with pleading
-eyes.  You now face the dilemma of trying to rescue her or end her
-misery.
+  This must be where the Chieftain keeps his pride.  Eight large stakes
+stick out of the dirt with heavy chains attached to them.  You hear some
+whimpering and turn your head.  A mud-covered naked human woman, who
+looks to be with child, pulls at her chain and looks up at you with
+pleading eyes.  You now face the dilemma of trying to rescue her or end
+her misery.
 ~
 0 8 0
 D1
@@ -867,12 +867,12 @@ D1
 S
 #10211
 Chieftain's Hut~
-Large feathered spears stand erect along the walls.  At base of each
+  Large feathered spears stand erect along the walls.  At base of each
 spear lies a painted skull carefully placed.   You estimate that there
 are at least fifty skulls; all humanoid.  You don't need your intuition
-to tell you that your skull could be next.  The Chief sits here honing his
-halberd on a granite slab.   He catches your scent and looks up.  Hateful
-rage fills his eyes as he slowly stands up.
+to tell you that your skull could be next.  The Chief sits here honing
+his halberd on a granite slab.   He catches your scent and looks up. 
+Hateful rage fills his eyes as he slowly stands up.
 ~
 0 8 0
 D3
@@ -882,8 +882,8 @@ D3
 S
 #10212
 A Path~
-It looks like Mud huts grow out of the earth as you wander down this
-path.  Huts sprout up in quite a haphazard fashion, but to the West,
+  It looks like Mud huts grow out of the earth as you wander down this
+path.  Huts sprout up in quite a haphazard fashion, but to the west,
 there looks like a circle of huts with a large fire burning.  The loud
 ruckus that you hear gets louder and louder as you traverse this path.
 ~
@@ -899,10 +899,10 @@ D3
 S
 #10213
 An Intersection~
-You stand at an intersection.  South of you lies a small hut with children
-and animals playing outside.  To the North a long trail leads to what
-looks like a stockade.  A ways to the East, lies a hut with smoke
-billowing from a hole in the top.  Going West,  would take  you back to
+  You stand at an intersection.  South of you lies a small hut with
+children and animals playing outside.  To the north a long trail leads to
+what looks like a stockade.  A ways to the east, lies a hut with smoke
+billowing from a hole in the top.  Going west, would take  you back to
 the village center.
 ~
 0 0 2
@@ -925,9 +925,9 @@ D3
 S
 #10214
 Citizen's Hut~
-What an utter barbaric way to live.  Fur and grass beds are placed on one
-side of this one-room hut, while goats and chickens are penned on the
-other side.  The stench fills your nostrils and you choke back your bile. 
+  What an utter barbaric way to live.  Fur and grass beds are placed on
+one side of this one-room hut, while goats and chickens are penned on the
+other side.  The stench fills your nostrils and you choke back your bile.
 Wonder if its the owners or their animals that smell so bad?
 ~
 0 8 0
@@ -938,8 +938,8 @@ D0
 S
 #10215
 A Path~
-You walk along the path to the stockade, not sure what to expect.  Tall
-grass encroaches the path which you walk. Looking around, you can only
+  You walk along the path to the stockade, not sure what to expect.  Tall
+grass encroaches the path which you walk.  Looking around, you can only
 see the stockade ahead, and the tops of huts over the long shoots of
 grass.
 ~
@@ -955,10 +955,10 @@ D2
 S
 #10216
 A Path~
-Close to the stockade, the path opens up and a large hut sits East. 
+  Close to the stockade, the path opens up and a large hut sits east. 
 Several large men and woman sit outside drinking and yelling as they skin
 a carcass.  Not wanting to interrupt their jovial activity, you decide to
-go on. Straight South would bring you before another hut. 
+go on.  Straight south would bring you before another hut. 
 ~
 0 0 2
 D0
@@ -976,11 +976,11 @@ D2
 S
 #10217
 Before a Stockade~
-A fence of long stout wooden post surrounds this stockade.  The pikes are
-all twice your height and look quite sharp at the top.  Load screams of
-pain come from within the walls.  Suddenly, nearby a body falls to the
+  A fence of long stout wooden post surrounds this stockade.  The pikes
+are all twice your height and look quite sharp at the top.  Load screams
+of pain come from within the walls.  Suddenly, nearby a body falls to the
 ground.  You observe a large Half-Orc step through a hole in the wall
-where a pike is missing.  He drags an Elf carcass to the hut South.
+where a pike is missing.  He drags an Elf carcass to the hut south.
 ~
 0 0 2
 D0
@@ -994,10 +994,10 @@ D2
 S
 #10218
 The Out-fitters Hut~
-All sorts of crude weapons and and leather armor line the walls. 
+  All sorts of crude weapons and and leather armor line the walls. 
 Canteens, water sacks, and leather packs are junked together in piles. 
-The Outfitter alertly watches you. He snaps at you, "You have anything to
-sell me? Or do I have to tear your head off?".
+The Outfitter alertly watches you.  He snaps at you, 'You have anything
+to sell me?  Or do I have to tear your head off?'.
 ~
 0 2232 0
 D3
@@ -1009,9 +1009,9 @@ pawnshop
 S
 #10219
 Inside Stockade~
-Inside you stockade, you are surrounded by tall pikes of wood.  Other
+  Inside you stockade, you are surrounded by tall pikes of wood.  Other
 smaller pike have been pounded into the ground with chains fastened to
-them.  Blood and entrails cover the ground. You wonder what would be the
+them.  Blood and entrails cover the ground.  You wonder what would be the
 reason for this large callous captive chamber, but you soon realize it's
 for no other reason than to give a demise to the lesser species of this
 world.
@@ -1036,9 +1036,9 @@ D3
 S
 #10220
 Inside Stockade~
-Inside you stockade, you are surrounded by tall pikes of wood.  Other
+  Inside you stockade, you are surrounded by tall pikes of wood.  Other
 smaller pike have been pounded into the ground with chains fastened to
-them.  Blood and entrails cover the ground. You wonder what would be the
+them.  Blood and entrails cover the ground.  You wonder what would be the
 reason for this large callous captive chamber, but you soon realize it's
 for no other reason than to give a demise to the lesser species of this
 world.
@@ -1055,9 +1055,9 @@ D1
 S
 #10221
 Inside Stockade~
-Inside you stockade, you are surrounded by tall pikes of wood.  Other
+  Inside you stockade, you are surrounded by tall pikes of wood.  Other
 smaller pike have been pounded into the ground with chains fastened to
-them.  Blood and entrails cover the ground. You wonder what would be the
+them.  Blood and entrails cover the ground.  You wonder what would be the
 reason for this large callous captive chamber, but you soon realize it's
 for no other reason than to give a demise to the lesser species of this
 world.
@@ -1078,9 +1078,9 @@ D3
 S
 #10222
 Inside Stockade~
-Inside you stockade, you are surrounded by tall pikes of wood.  Other
+  Inside you stockade, you are surrounded by tall pikes of wood.  Other
 smaller pike have been pounded into the ground with chains fastened to
-them.  Blood and entrails cover the ground. You wonder what would be the
+them.  Blood and entrails cover the ground.  You wonder what would be the
 reason for this large callous captive chamber, but you soon realize it's
 for no other reason than to give a demise to the lesser species of this
 world.
@@ -1097,9 +1097,9 @@ D3
 S
 #10223
 Inside Stockade~
-Inside you stockade, you are surrounded by tall pikes of wood.  Other
+  Inside you stockade, you are surrounded by tall pikes of wood.  Other
 smaller pike have been pounded into the ground with chains fastened to
-them.  Blood and entrails cover the ground. You wonder what would be the
+them.  Blood and entrails cover the ground.  You wonder what would be the
 reason for this large callous captive chamber, but you soon realize it's
 for no other reason than to give a demise to the lesser species of this
 world.
@@ -1116,9 +1116,9 @@ D2
 S
 #10224
 Inside Stockade~
-Inside you stockade, you are surrounded by tall pikes of wood.  Other
+  Inside you stockade, you are surrounded by tall pikes of wood.  Other
 smaller pike have been pounded into the ground with chains fastened to
-them.  Blood and entrails cover the ground. You wonder what would be the
+them.  Blood and entrails cover the ground.  You wonder what would be the
 reason for this large callous captive chamber, but you soon realize it's
 for no other reason than to give a demise to the lesser species of this
 world.
@@ -1135,10 +1135,10 @@ D3
 S
 #10225
 A Path~
-It looks like Mud huts grow out of the earth as you wander down this
-path.  Huts sprout up in quite a haphazard fashion, but to the West,
+  It looks like Mud huts grow out of the earth as you wander down this
+path.  Huts sprout up in quite a haphazard fashion, but to the west,
 there looks like a circle of huts with a large fire burning.  Nearby to
-the East, lies a hut with smoke billowing from a hole in the top.
+the east, lies a hut with smoke billowing from a hole in the top.
 ~
 0 0 2
 D1
@@ -1152,11 +1152,11 @@ D3
 S
 #10226
 Bend in Path~
-You stand before a small hut.  Smoke billows from a hole in the roof.
+  You stand before a small hut.  Smoke billows from a hole in the roof.
 Straining your eyes to look through the smoky doorway, you see a feeble
-old Half-Orc and several large pots boiling away.  The Smell of the smoke
-makes you somewhat nauseous.  The Path bends here, leading North and
-West.
+old Half-Orc and several large pots boiling away.  The smell of the smoke
+makes you feel somewhat nausteated.  The Path bends here, leading north
+and west.
 ~
 0 0 2
 D0
@@ -1174,8 +1174,8 @@ D3
 S
 #10227
 A Path~
-It looks like Mud huts grow out of the earth as you wander down grassy
-path.  Huts sprout up in quite a haphazard fashion. Nearby to the South,
+  It looks like Mud huts grow out of the earth as you wander down grassy
+path.  Huts sprout up in quite a haphazard fashion. Nearby to the south,
 lies a hut with smoke billowing from a hole in the top.  The path is
 somewhat narrower here and  encroached with tall grass.  Your feet get
 wet from walking through the wet grass.
@@ -1192,10 +1192,10 @@ D2
 S
 #10228
 The Brewer's Hut~
-You try to breath as little as possible while standing in here.  The
+  You try to breath as little as possible while standing in here.  The
 smoke stings your eyes as you begin to tear.  Pots boil with all sorts of
 vegetation in them. In the far corner, you see kegs of wine and beer. 
-You probably would need to buy a healing  potion if you bought some of
+You probably would need to buy a healing potion if you bought some of
 that witch's brew.
 ~
 0 2232 0
@@ -1206,8 +1206,8 @@ D3
 S
 #10229
 A Path~
-It looks like Mud huts grow out of the earth as you wander down grassy
-path.  Huts sprout up in quite a haphazard fashion. A ways to the South,
+  It looks like Mud huts grow out of the earth as you wander down grassy
+path.  Huts sprout up in quite a haphazard fashion.  A ways to the south,
 lies a hut with smoke billowing from a hole in the top.  The path is
 somewhat narrower here and  encroached with tall grass.  Your feet get
 wet from walking through the wet grass.
@@ -1224,11 +1224,11 @@ D2
 S
 #10230
 Bend in path~
-The path now bends from West to South.  With a quick can you notice you
+  The path now bends from west to south.  With a quick can you notice you
 are now on the outskirts of the village and almost back into the
 wilderness.  Wild animals skirt back and forth across the path.  It seems
 almost tranquil here, the yelling of the villagers seems distant and
-faint
+faint.
 ~
 0 0 2
 D2
@@ -1242,10 +1242,10 @@ D3
 S
 #10231
 A Path~
-You are on the outskirts of the village and almost back into the
+  You are on the outskirts of the village and almost back into the
 wilderness.  Wild animals skirt back and forth across the path.  It seems
 almost tranquil here, the yelling of the villagers seems distant and
-faint.  An abandoned hut lies immediately South.
+faint.  An abandoned hut lies immediately south.
 ~
 0 0 2
 D1
@@ -1263,7 +1263,7 @@ D3
 S
 #10232
 A Path~
-You are on the outskirts of the village and almost back into the
+  You are on the outskirts of the village and almost back into the
 wilderness.  Wild animals skirt back and forth across the path.  It seems
 almost tranquil here, the yelling of the villagers seems distant and
 faint.  
@@ -1284,10 +1284,11 @@ D3
 S
 #10233
 Run Down Hut~
-Its dark and damp in here and the smell of decay is in the air.  Standing
-here might not be a good idea, as the walls lean in towards you ready to
-collapse.  Quickly looking about in the faint light, you see nothing but
-rats scurrying about through the weeds that now grow on the hut floor.
+  Its dark and damp in here and the smell of decay is in the air. 
+Standing here might not be a good idea, as the walls lean in towards you
+ready to collapse.  Quickly looking about in the faint light, you see
+nothing but rats scurrying about through the weeds that now grow on the
+hut floor.
 ~
 0 9 0
 D0
@@ -1297,10 +1298,10 @@ D0
 S
 #10234
 A Path~
-You are on the outskirts of the village and almost back into the
+  You are on the outskirts of the village and almost back into the
 wilderness.  Wild animals skirt back and forth across the path.  It seems
 almost tranquil here, the yelling of the villagers seems distant and
-faint.  An abandoned hut lies immediately South.
+faint.  An abandoned hut lies immediately south.
 ~
 0 0 2
 D1
@@ -1318,10 +1319,10 @@ D3
 S
 #10235
 A Path~
-You are on the outskirts of the village and almost back into the
+  You are on the outskirts of the village and almost back into the
 wilderness.  Wild animals skirt back and forth across the path.  It seems
 almost tranquil here, the yelling of the villagers seems distant and
-faint.  A shabby hut lies immediately North.
+faint.  A shabby hut lies immediately north.
 ~
 0 0 0
 D0
@@ -1339,10 +1340,11 @@ D2
 S
 #10236
 Run Down Hut~
-Its dark and damp in here and the smell of decay is in the air.  Standing
-here might not be a good idea, as the walls lean in towards you ready to
-collapse.  Quickly looking about in the faint light, you see nothing but
-rats scurrying about through the weeds that now grow on the hut floor.
+  Its dark and damp in here and the smell of decay is in the air. 
+Standing here might not be a good idea, as the walls lean in towards you
+ready to collapse.  Quickly looking about in the faint light, you see
+nothing but rats scurrying about through the weeds that now grow on the
+hut floor.
 ~
 0 9 0
 D0
@@ -1352,7 +1354,7 @@ D0
 S
 #10237
 Outcast's Hut~
-Trash litters the floor.  You see bones, rotten carcasses, discarded
+  Trash litters the floor.  You see bones, rotten carcasses, discarded
 armor and weapons.  The smell of decay is so strong, you have to step
 outside again.  Going back in, your only perception of this hut is that
 it looks like a landfill.  Stepping through  the garbage, you see no bed
@@ -1366,10 +1368,10 @@ D2
 S
 #10238
 A Path~
-Standing on a path, you are on the outskirts of the village and almost
+  Standing on a path, you are on the outskirts of the village and almost
 back into the wilderness.  Wild animals skirt back and forth across the
 path.  It seems almost tranquil here, the yelling of the villagers seems
-distant and faint.  The path leads north to a shabby hut, or South into
+distant and faint.  The path leads north to a shabby hut, or south into
 the village.
 ~
 0 0 2
@@ -1384,7 +1386,7 @@ D2
 S
 #10239
 North of Village~
-Standing outside the village, you question whether to enter the venture
+  Standing outside the village, you question whether to enter the venture
 south and explore the town.  The bushes thin out as the countryside
 begins to look more desolate.  Hot arid air fills your lungs as you gaze
 about.  To the north, you see a long rickety bridge that traverses a deep
@@ -1402,7 +1404,7 @@ D2
 S
 #10240
 On a bridge~
-You grasp both sides of the bridge and try to gain your balance, as the
+  You grasp both sides of the bridge and try to gain your balance, as the
 bridge sways back and forth.  Stealing a glimpse of below, you cringe at
 thought of falling to the rocks.  Off to the south-east you spy the boat
 to Xanth nearing the docks.  To the west you can barely make out Fort

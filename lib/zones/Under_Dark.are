@@ -91,7 +91,7 @@ troll cleric~
 a troll holy man~
 A holy troll preaches here.
 ~
-A troll holy man
+A troll holy man.
 ~
 33554498 132 0 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -125,7 +125,7 @@ F
 #OBJECTS
 #10575
 torch~
-A torch is in a sconce on the wall.~
+a torch~
 A brightly burning torch is ensconced on the wall here.
 ~
 use~
@@ -161,11 +161,11 @@ use~
 5 0 0
 #ROOMS
 #10575
-Underneath the throne~
-You stand beneath what may have once been a majestic throne.  Cobwebs and
-thick dust cover a track, that could have been used to slide the throne
-away from covering this tunnel.  Judging from the look of the thick
-filth, the throne hasn't been moved in years.
+Underneath the Throne~
+  You stand beneath what may have once been a majestic throne.  Cobwebs
+and thick dust cover a track, that could have been used to slide the
+throne away from covering this tunnel.  Judging from the look of the
+thick filth, the throne hasn't been moved in years.
 ~
 0 9 0
 D5
@@ -174,10 +174,10 @@ D5
 0 0 10576
 S
 #10576
-Descending through the earth~
-All of your attention is required to navigate this vertical shaft.  While
-there are many protrusions and knobs, this is a very difficult climb. 
-The walls are not quite dripping wet, but they are very damp.
+Descending Through the Earth~
+  All of your attention is required to navigate this vertical shaft. 
+While there are many protrusions and knobs, this is a very difficult
+climb.  The walls are not quite dripping wet, but they are very damp.
 ~
 0 9 0
 D4
@@ -190,9 +190,10 @@ D5
 0 0 10577
 S
 #10577
-Approaching the bottom~
-You can hear tiny echoes as water droplets splash against the cave floor
-below you.  A tad farther down, the tunnel becomes part of the cave wall.
+Approaching the Bottom~
+  You can hear tiny echoes as water droplets splash against the cave
+floor below you.  A tad farther down, the tunnel becomes part of the cave
+wall.
 ~
 0 9 0
 D4
@@ -205,8 +206,8 @@ D5
 0 0 10578
 S
 #10578
-Cave floor~
-You have finally reached the floor of the cave.  As you take a gasping
+Cave Floor~
+  You have finally reached the floor of the cave.  As you take a gasping
 breath, you glance around and notice smudges on the rock, as if someone
 had been here before you.
 ~
@@ -221,8 +222,8 @@ D4
 0 0 10577
 S
 #10579
-Inside the cave~
-Giant blind crickets scramble out of your way as you walk through the
+Inside the Cave~
+  Giant blind crickets scramble out of your way as you walk through the
 caves.  The trail of smudges continues on ahead of you.
 ~
 0 9 0
@@ -236,8 +237,8 @@ D1
 0 0 10580
 S
 #10580
-Inside the cave~
-Giant blind crickets scramble out of your way as you walk through the
+Inside the Cave~
+  Giant blind crickets scramble out of your way as you walk through the
 caves.  The trail of smudges continues on ahead of you.
 ~
 0 9 0
@@ -251,9 +252,9 @@ D0
 0 0 10581
 S
 #10581
-A carved tunnel~
-A tunnel has been carved into the cave wall here.  The smudge trail goes
-into the tunnel.  Dare you to follow?
+A Carved Tunnel~
+  A tunnel has been carved into the cave wall here.  The smudge trail
+goes into the tunnel.  Dare you to follow?
 ~
 0 9 0
 D2
@@ -266,10 +267,10 @@ D0
 0 0 10582
 S
 #10582
-A carved tunnel~
-The tunnel is lit with torches on either side of the passage.  Ahead you
-hear a faint noise.  The smudges seem to run into the wall here.  Very
-strange.
+A Carved Tunnel~
+  The tunnel is lit with torches on either side of the passage.  Ahead
+you hear a faint noise.  The smudges seem to run into the wall here. 
+Very strange.
 ~
 0 8 0
 D2
@@ -286,8 +287,8 @@ D1
 9 0 10595
 S
 #10583
-An odd contraption~
-This room contains an odd contraption.  It consists of a basket with a
+An Odd Contraption~
+  This room contains an odd contraption.  It consists of a basket with a
 small hinged door, large enough for two or three people to stand inside. 
 Perhaps you should step inside?
 ~
@@ -298,15 +299,15 @@ D2
 0 0 10582
 S
 #10584
-You are descending~
-You watch in awe as the cavern walls slide upwards, and you wonder what
+You are Descending~
+  You watch in awe as the cavern walls slide upwards, and you wonder what
 genius invented this device.
 ~
 0 520 -1 0 10585 2 5 0
 S
 #10585
-On the floor~
-You stand at the bottom of the shaft.  The room has a door to the east.
+On the Floor~
+  You stand at the bottom of the shaft.  The room has a door to the east.
 ~
 0 8 0
 D1
@@ -315,11 +316,11 @@ D1
 3 0 10586
 S
 #10586
-A broad expanse~
-You emerge from the small room and are stunned by the view.  A sprawling
-city lies exposed to your eyes.  Verdant fields surround the city and
-lend it a cultured look.  How can this be?  How can a city this size lay
-undiscovered for so long....
+A Broad Expanse~
+  You emerge from the small room and are stunned by the view.  A
+sprawling city lies exposed to your eyes.  Verdant fields surround the
+city and lend it a cultured look.  How can this be?  How can a city this
+size lay undiscovered for so long...
 ~
 0 8 0
 D3
@@ -332,8 +333,8 @@ D5
 0 0 10589
 S
 #10587
-Inside the shaft room~
-You reenter the room with the odd contraption and stand inside the
+Inside the Shaft Room~
+  You reenter the room with the odd contraption and stand inside the
 basket.  Be patient.
 ~
 0 8 -1 0 10588 2 5 0
@@ -343,14 +344,14 @@ D1
 0 0 10586
 S
 #10588
-You are ascending~
-You feel relieved to know you are heading back towards the surface.
+You are Ascending~
+  You feel relieved to know you are heading back towards the surface.
 ~
 0 8 -1 0 10583 2 5 0
 S
 #10589
-Descending towards the fields~
-You are scrambling down the mass of rock the contraption's chamber sits
+Descending Towards the Fields~
+  You are scrambling down the mass of rock the contraption's chamber sits
 on.  You are almost to the fields.  You can see small figures tending the
 fields from here, but you cannot make out what they are.  A huge ball
 that burns as bright as the sun hovers directly over the city.  You
@@ -367,8 +368,8 @@ D0
 0 0 10590
 S
 #10590
-Almost there~
-You can see humanoid figures using farm implements in the fields.  You
+Almost There~
+  You can see humanoid figures using farm implements in the fields.  You
 decide to cut across one corner of a field to get to a road leading
 towards the city.
 ~
@@ -383,8 +384,8 @@ D1
 0 0 10591
 S
 #10591
-In the field~
-Tall grain like grasses wave gently in an odd breeze.  The air smells
+In the Field~
+  Tall grain like grasses wave gently in an odd breeze.  The air smells
 clean and salty, much like that coming off an ocean.  Here and there you
 see a farmer. 
 ~
@@ -399,8 +400,8 @@ D0
 0 0 10592
 S
 #10592
-In the field~
-You can see the road up ahead.  Occasionally a farmer will stop for a
+In the Field~
+  You can see the road up ahead.  Occasionally a farmer will stop for a
 moment to look at you curiously, then gets back to his work.  The smells
 of a large city tantalize your nose.
 ~
@@ -419,10 +420,10 @@ D0
 0 0 10625
 S
 #10593
-On the road~
-You have reached the road and emerged from the field.  Across the road is
-another field, similar to the wheat field you just left.  To the north is
-a city gate.  Towers line the walls, yet the city is somehow
+On the Road~
+  You have reached the road and emerged from the field.  Across the road
+is another field, similar to the wheat field you just left.  To the north
+is a city gate.  Towers line the walls, yet the city is somehow
 non-threatening.
 ~
 0 524288 2
@@ -436,9 +437,9 @@ D0
 0 0 10594
 S
 #10594
-Approaching the gate~
-As you approach the gate, you notice the guards are not elves.  They seem
-to be some sort of crystalline statue .
+Approaching the Gate~
+  As you approach the gate, you notice the guards are not elves.  They
+seem to be some sort of crystalline statue .
 ~
 0 524288 2
 D2
@@ -452,7 +453,7 @@ D3
 S
 #10595
 Secret Passage~
-You have found a secret passage!  As you pass through the door, you
+  You have found a secret passage!  As you pass through the door, you
 surprise a small heavily muscled figure.  It runs off to the east.
 ~
 0 9 0
@@ -466,8 +467,8 @@ D1
 0 0 10596
 S
 #10596
-A troll tunnel~
-You see many miniature trolls running around here.  They are suck odd
+A Troll Tunnel~
+  You see many miniature trolls running around here.  They are suck odd
 looking creatures you throw your head back and laugh.  They don't seem
 offended and look at you as if you are crazy.
 ~
@@ -491,8 +492,8 @@ D1
 S
 #10597
 Troll Home~
-This is a comfy little cave.  A troll woman and small child are here by a
-small fire.  This is a nice place, especially for trolls.
+  This is a comfy little cave.  A troll woman and small child are here by
+a small fire.  This is a nice place, especially for trolls.
 ~
 0 9 0
 D2
@@ -501,9 +502,9 @@ D2
 0 0 10596
 S
 #10598
-A troll home~
-This is a comfy little cave.  A troll woman and small child are here by a
-small fire.  This is a nice place, especially for trolls.
+A Troll Home~
+  This is a comfy little cave.  A troll woman and small child are here by
+a small fire.  This is a nice place, especially for trolls.
 ~
 0 9 0
 D0
@@ -512,9 +513,9 @@ D0
 0 0 10596
 S
 #10599
-A bend in the tunnel~
-The troll's tunnel bends to the north here.  Ahead seems to be some sort
-of gathering place.  Troll homes branch off every so often from the
+A Bend in the Tunnel~
+  The troll's tunnel bends to the north here.  Ahead seems to be some
+sort of gathering place.  Troll homes branch off every so often from the
 tunnel.  Pleasant smells flow from small openings in the wall.
 ~
 0 9 0
@@ -536,9 +537,9 @@ D0
 0 0 10602
 S
 #10600
-A troll home~
-A troll female bends over a pot, taste her cooking.  A youngster slavers
-over the anticipated meal.  The male invites you to eat.
+A Troll Home~
+  A troll female bends over a pot, taste her cooking.  A youngster
+slavers over the anticipated meal.  The male invites you to eat.
 ~
 0 9 0
 D0
@@ -547,9 +548,9 @@ D0
 0 0 10599
 S
 #10601
-A troll home~
-A troll female bends over a pot, taste her cooking.  A youngster slavers
-over the anticipated meal.  The male invites you to eat.
+A Troll Home~
+  A troll female bends over a pot, taste her cooking.  A youngster
+slavers over the anticipated meal.  The male invites you to eat.
 ~
 0 9 0
 D3
@@ -558,8 +559,8 @@ D3
 0 0 10599
 S
 #10602
-A troll gathering~
-Many trolls are gathered here.  They are standing in a circle around a
+A Troll Gathering~
+  Many trolls are gathered here.  They are standing in a circle around a
 troll on a rock platform.  He seems to be some sort of holy man.
 ~
 0 32777 0
@@ -573,8 +574,8 @@ D0
 0 0 10603
 S
 #10603
-Another tunnel~
-You have no idea where you are going, but you are glad to get away from
+Another Tunnel~
+  You have no idea where you are going, but you are glad to get away from
 that pious windbag.  You hear the murmur of a stream ahead.
 ~
 0 9 0
@@ -588,10 +589,10 @@ D0
 0 0 10604
 S
 #10604
-A small stream~
-You come across a small stream that bubbles from the ground.  Apparently
-the trolls use this for a water supply.  You decide to follow it through
-the tunnel, and see where it goes.
+A Small Stream~
+  You come across a small stream that bubbles from the ground. 
+Apparently the trolls use this for a water supply.  You decide to follow
+it through the tunnel, and see where it goes.
 ~
 0 9 0
 D2
@@ -604,10 +605,10 @@ D1
 0 0 10605
 S
 #10605
-Following the stream~
-The stream starts to get a tad larger as you follow it.  You hear a sound
-like that of a river up ahead.  You wonder if this might be a tributary
-of a larger river.
+Following the Stream~
+  The stream starts to get a tad larger as you follow it.  You hear a
+sound like that of a river up ahead.  You wonder if this might be a
+tributary of a larger river.
 ~
 0 9 0
 D3
@@ -620,9 +621,9 @@ D1
 0 0 10606
 S
 #10606
-The stream runs into a river~
-The stream you have been following empties into a large river here.  You
-get an odd feeling that something isn't right.  Is the river flowing
+The Stream Runs Into a River~
+  The stream you have been following empties into a large river here. 
+You get an odd feeling that something isn't right.  Is the river flowing
 uphill?  Nah, that's too odd.  The river runs to the south.
 ~
 0 1 2
@@ -636,9 +637,9 @@ D2
 0 0 10607
 S
 #10607
-The raging river~
-The river is a raging torrent around you.  Odd fish-like things jump and
-play here.
+The Raging River~
+  The river is a raging torrent around you.  Odd fish-like things jump
+and play here.
 ~
 0 1 6
 D0
@@ -651,9 +652,9 @@ D2
 0 0 10608
 S
 #10608
-The raging river~
-The river is a raging torrent around you.  Odd fish-like things jump and
-play here.
+The Raging River~
+  The river is a raging torrent around you.  Odd fish-like things jump
+and play here.
 ~
 0 1 6
 D0
@@ -667,7 +668,7 @@ D2
 S
 #10609
 Daylight!~
-The river emerges from a cave into bright sunlight.  You try to squint
+  The river emerges from a cave into bright sunlight.  You try to squint
 and see what is ahead of you.  You hear a dull roar ahead.
 ~
 0 0 6
@@ -681,30 +682,30 @@ D2
 0 0 10610
 S
 #10610
-Oh no! A waterfall!~
-You scream in fear as you plunge over the waterfall!
+Oh No!  A Waterfall!~
+  You scream in fear as you plunge over the waterfall!
 ~
 0 0 -1 0 10611 2 3 8
 S
 #10611
-Falling through the air~
-You are falling at seriously high speed.  You wonder whether you will
+Falling Through the Air~
+  You are falling at seriously high speed.  You wonder whether you will
 feel it when you hit.
 ~
 0 0 -1 0 10612 2 3 8
 S
 #10612
 Saved!~
-At the last moment, a bright white ray of light pierces the cloud cover
+  At the last moment, a bright white ray of light pierces the cloud cover
 and slams into you like a hammer.  You stop your headlong plunge and
 drift gently to the ground.  You say a quick prayer of thanks.
 ~
 0 0 -1 0 10613 2 3 3
 S
 #10613
-Beside the waterfall~
-Now that you are seeing it from a different angle, the waterfall is quite
-beautiful.  Stairs carved into the stone lead upwards.
+Beside the Waterfall~
+  Now that you are seeing it from a different angle, the waterfall is
+quite beautiful.  Stairs carved into the stone lead upwards.
 ~
 0 0 3
 D4
@@ -717,9 +718,9 @@ D1
 0 0 10616
 S
 #10614
-Top of the waterfall~
-You have reached the top of the water fall.  There is a small dock here. 
-There is also a sign.
+Top of the Waterfall~
+  You have reached the top of the water fall.  There is a small dock
+here.  There is also a sign.
 ~
 0 0 3
 D5
@@ -732,11 +733,12 @@ D3
 0 0 10615
 E
 sign~
-Beware, there is a waterfall nearby.~
+  Beware, there is a waterfall nearby.
+~
 S
 #10615
-A small pier~
-You are on a small pier.  The river emerges from a cave to the north. 
+A Small Pier~
+  You are on a small pier.  The river emerges from a cave to the north. 
 There is a waterfall to the south.
 ~
 0 0 3
@@ -750,8 +752,8 @@ D0
 0 0 10608
 S
 #10616
-Approaching a forest~
-You are approaching a well tended forest.  You wonder who tends it.
+Approaching a Forest~
+  You are approaching a well tended forest.  You wonder who tends it.
 ~
 0 0 3
 D3

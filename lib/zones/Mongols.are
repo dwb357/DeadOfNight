@@ -5,9 +5,10 @@ the grand Genghis Khan~
 The mighty mongol warrior Genghis Khan.
 ~
 You look into the eyes of a man who has seen 100 fights and not been
-bested. He looks at you angrily and you feel fear. He is well muscled and
-looks like  he could take down a bear or a party of adventurers easily.
-He wears a suit of golden fur armor which seems to glow in the sunlight.
+bested.  He looks at you angrily and you feel fear.  He is well muscled
+and looks like he could take down a bear or a party of adventurers
+easily.  He wears a suit of golden fur armor which seems to glow in the
+sunlight.
 ~
 32807 0 -500 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -156,7 +157,7 @@ flaming efreet~
 an efreet~
 A huge flaming figure stands here, with a glint of evil in his eyes.
 ~
-The creature is formed entirely of flames. The creature gives off an
+The creature is formed entirely of flames.  The creature gives off an
 intense heat.
 ~
 32806 134217728 -1000 A 2
@@ -175,7 +176,7 @@ F
 #5150
 treasure coins gold~
 a small treasure~
-A small treasure
+A small treasure.
 ~
 ~
 20 0 1 0
@@ -375,12 +376,11 @@ L
 18
 #ROOMS
 #5150
-Entrance Into The Camp Of The Mongol Horde~
+Entrance Into the Camp of the Mongol Horde~
   You stand in the gateway to the camp of the Mighty Mongol Warrior
-Genghis Khan.  The guards here look at you with undisguised hatred.
-You can tell that you are not wanted here.  The camp is surrounded
-by high stone walls and the sky is filled with smoke from a thousand
-camp fires. 
+Genghis Khan.  The guards here look at you with undisguised hatred.  You
+can tell that you are not wanted here.  The camp is surrounded by high
+stone walls and the sky is filled with smoke from a thousand camp fires. 
 ~
 29 12 1
 D0
@@ -393,11 +393,11 @@ D2
 0 0 31142
 S
 #5151
-Entrance Into The Common Chamber~
-  This small passage leads into a large common room to the north.
-Skins line the walls of this passage and smoke drifts in from the
-north.  You hear shouting and laughter.  The smell of good food wafts
-in from the north and you start to feel hungry. 
+Entrance Into the Common Chamber~
+  This small passage leads into a large common room to the north.  Skins
+line the walls of this passage and smoke drifts in from the north.  You
+hear shouting and laughter.  The smell of good food wafts in from the
+north and you start to feel hungry. 
 ~
 29 8 1
 D0
@@ -410,7 +410,7 @@ D2
 0 0 5150
 S
 #5152
-The SW End Of The Common Room~
+The SW End of the Common Room~
   As you enter this room your senses are barraged with a multitude of
 smells and sights.  This Chamber is very large and extends more to the
 north and east.  Many figures are here standing over a great bonfire in
@@ -432,12 +432,12 @@ D2
 0 0 5151
 S
 #5153
-NW End Of The Common Room~
+NW End of the Common Room~
   There are few people in this end of the common room for some reason
-Then as you look up you see a fresh corpse tied to the north wall.
-He was obviously bashed and beaten many times.  There is a pool or
-blood on the floor under him.  the sign above his head reads "I AM
-A TRAITOR I HAVE PAID FOR MY CRIMES". 
+Then as you look up you see a fresh corpse tied to the north wall.  He
+was obviously bashed and beaten many times.  There is a pool or blood on
+the floor under him.  The sign above his head reads "I AM A TRAITOR I
+HAVE PAID FOR MY CRIMES". 
 ~
 29 8 1
 D1
@@ -455,11 +455,11 @@ D3
 S
 #5154
 The Common Room~
-  There are a great many people here listening to and old man tell of
-his exploits in a great battle long ago.  The old man is hunched over
-from age and talks in a very soft voice.  The old man stands in front
-of a large bonfire in the south wall.  You seem to become mesmerized
-by his words and you stay until he finishes his story. 
+  There are a great many people here listening to an old man tell of his
+exploits in a great battle long ago.  He is hunched over from age and
+talks in a very soft voice, standing in front of a large bonfire in the
+south wall.  You seem to become mesmerized by his words and you stay
+until he finishes his story. 
 ~
 29 8 1
 D0
@@ -478,10 +478,9 @@ S
 #5155
 Northern Common Chamber~
   There is a large bonfire burning in the north wall.  Shadows flicker
-all around the room.  A group of Mongol warriors are sitting here
-talking quietly.  They turn and look at you in disgust, but let
-you continue on.  The heat from the fire makes this room very
-uncomfortable. 
+all around the room.  A group of Mongol warriors are sitting here talking
+quietly.  They turn and look at you in disgust, but let you continue on. 
+The heat from the fire makes this room very uncomfortable. 
 ~
 29 8 1
 D1
@@ -498,12 +497,11 @@ D3
 0 -1 5153
 S
 #5156
-SE Corner Of The Common Room.~
-  This corner of the common room is used by very seedy looking
-Mongols. They look very sick and ugh...  one of them just threw up
-all over the floor.  there is a passage to the east that disappears
-around a bend. The Mongols here look at you pleadingly and beg you
-for some coins. 
+SE Corner of the Common Room.~
+  This corner of the common room is used by very seedy looking Mongols.
+They look very sick and ugh... one of them just threw up all over the
+floor.  There is a passage to the east that disappears around a bend. 
+The Mongols here look at you pleadingly and beg you for some coins. 
 ~
 29 8 1
 D0
@@ -520,12 +518,12 @@ D3
 0 0 5154
 S
 #5157
-NE End Of The Common Room~
-  This corner of the common room is cleaner than the rest and the
-floor is covered in fur and hides as if to form a rug.  There is a
-large door to the north made out of bronze.  There is a large ox horn
-imprinted upon its surface.  the people in this room try to move in
-front of the door as if to block your passage. 
+NE End of the Common Room~
+  This corner of the common room is cleaner than the rest and the floor
+is covered in fur and hides as if to form a rug.  There is a large door
+to the north made out of bronze.  There is a large ox horn imprinted upon
+its surface.  The people in this room try to move in front of the door as
+if to block your passage. 
 ~
 29 8 1
 D0
@@ -545,9 +543,9 @@ S
 The Hallway~
   This hallway leads from the common chamber to the guard barracks.  A
 drunk guard lies sprawled out on the floor here vomiting frequently.
-Torches line the walls keeping the area lit for the guards.  The
-floors are covered in beautiful oriental rugs taken from a caravan a
-long time ago.
+Torches line the walls keeping the area lit for the guards.  The floors
+are covered in beautiful oriental rugs taken from a caravan a long time
+ago.
 ~
 29 588 1
 D0
@@ -561,9 +559,9 @@ D1
 S
 #5159
 The Hallway~
-  This long narrow hallway it covered in beautiful furs.  Some are
-used on the floor as rugs others are used as hangings, but all are
-equally beautiful. 
+  This long narrow hallway it covered in beautiful furs.  Some are used
+on the floor as rugs others are used as hangings, but all are equally
+beautiful. 
 ~
 29 588 1
 D0
@@ -577,11 +575,11 @@ D2
 S
 #5160
 The Eastern Passage~
-  This passage is large and wide.  Many furs are hung from the
-walls. Off to the side all small boy roasts a small rabbit over a
-cooking fire. He looks at you in awe and says "i want to be just like
-you when i grow up" You hear screams coming from the south and hear
-chanting from the east. 
+  This passage is large and wide.  Many furs are hung from the walls. 
+Off to the side all small boy roasts a small rabbit over a cooking fire.
+He looks at you in awe and says 'I want to be just like you when I grow
+up'.  You hear screams coming from the south and hear chanting from the
+east. 
 ~
 29 588 1
 D1
@@ -598,11 +596,11 @@ D3
 0 0 5156
 S
 #5161
-Entrance to The Dungeon~
-  There is a large hole in the floor here with a ladder leading
-down into it.  A cold wind blows from the depths.  You hear muffled
-screams from below and the crack of a whip.  the smell of blood and
-death assaults you nose and you nearly throw up. 
+Entrance to the Dungeon~
+  There is a large hole in the floor here with a ladder leading down into
+it.  A cold wind blows from the depths.  You hear muffled screams from
+below and the crack of a whip.  The smell of blood and death assaults you
+nose and you nearly throw up. 
 ~
 29 584 1
 D0
@@ -616,11 +614,11 @@ D5
 S
 #5162
 The Eastern Passage~
-  This hallway has torches all along the walls giving good light to
-see by.  There are some precious oriental rugs here.  They seem so
-beautiful to you.  You hear the stomp of boots and harsh voices from
-the north. The chanting you heard gets even louder here, but it is
-still too soft for you to understand. 
+  This hallway has torches all along the walls giving good light to see
+by.  There are some precious oriental rugs here.  They seem so beautiful
+to you.  You hear the stomp of boots and harsh voices from the north. 
+The chanting you heard gets even louder here, but it is still too soft
+for you to understand. 
 ~
 29 520 1
 D0
@@ -634,10 +632,10 @@ D3
 S
 #5163
 The Hallway~
-  WoW!  this hallway doesn't seem to end but you think you are
-getting close to something.  You feel agitated and fearful as you
-proceed further.  You know that Genghis Khan is here somewhere and
-he might be just up ahead. 
+  WoW!  This hallway doesn't seem to end but you think you are getting
+close to something.  You feel agitated and fearful as you proceed
+further.  You know that Genghis Khan is here somewhere and he might be
+just up ahead. 
 ~
 29 584 1
 D0
@@ -675,10 +673,10 @@ D3
 S
 #5165
 The East Guard Post~
-  This is one of the guard posts in the camp of Genghis Khan.
-The Warrior's here a ferocious and are always sharpening their spears
-and dealing death to others.  They leap up as you enter and demand
-your purpose in being here.  They hold their spears at the ready. 
+  This is one of the guard posts in the camp of Genghis Khan.  The
+Warriors here a ferocious and are always sharpening their spears and
+dealing death to others.  They leap up as you enter and demand your
+purpose in being here.  They hold their spears at the ready. 
 ~
 29 72 1
 D3
@@ -689,8 +687,8 @@ S
 #5166
 The West Guard Post~
   This is another guard room in the camp of Genghis Khan.  The warriors
-here are startled to see you and they make a rush for their weapons
-and attack. 
+here are startled to see you and they make a rush for their weapons and
+attack. 
 ~
 29 72 1
 D1
@@ -699,12 +697,12 @@ D1
 0 0 5164
 S
 #5167
-The Throne Room Of Genghis Khan~
-  The Throne room of the Mighty Genghis Khan is more spectacular
-than anything you have ever seen before.  the floors are covered
-with authentic oriental rugs.  The walls have marvelous works of
-art on them. All plunder from his many raids.  He suddenly gets up.
-He towers over you and he ATTACKS!! 
+The Throne Room of Genghis Khan~
+  The Throne room of the Mighty Genghis Khan is more spectacular than
+anything you have ever seen before.  The floors are covered with
+authentic oriental rugs.  The walls have marvelous works of art on them.
+All plunder from his many raids.  He suddenly gets up.  He towers over
+you and he ATTACKS!! 
 ~
 29 584 1
 D2
@@ -718,10 +716,10 @@ D4
 S
 #5168
 The 3-Way Intersection~
-  This intersection leads east to the Shamans chamber and north to
-a closet.  A smell of things old and dead wafts in from the north.
-The Shamans chanting can be heard louder now.  You think he is saying
-"Heark the infidels come to meet their dooms". 
+  This intersection leads east to the Shamans chamber and north to a
+closet.  A smell of things old and dead wafts in from the north.  The
+Shamans chanting can be heard louder now.  You think he is saying 'Heark
+the infidels come to meet their dooms'. 
 ~
 29 520 1
 D0
@@ -739,12 +737,11 @@ D2
 S
 #5169
 The Shamans Path~
-  This hallway leads to the Shaman's room.  You feel a deathly chill
-as you proceed further.  Magical winds suddenly appear from no where
-and push against you.  It takes all your strength to overcome their
-force and continue on.  The Shaman's chanting is now louder and more
-dreadful to hear.  It freezes your bones and you don't want to proceed
-further. 
+  This hallway leads to the Shaman's room.  You feel a deathly chill as
+you proceed further.  Magical winds suddenly appear from no where and
+push against you.  It takes all your strength to overcome their force and
+continue on.  The Shaman's chanting is now louder and more dreadful to
+hear.  It freezes your bones and you don't want to proceed further. 
 ~
 29 584 1
 D1
@@ -759,9 +756,9 @@ S
 #5170
 A Closet~
   This small room has many jars and pots lying on the floor.  They are
-old and rusty and can no longer be used.  Rats scurry by your feet and
-a small cat runs by chasing the rats away.  This would be a good place
-to rest and rejuvenate from your ordeals.
+old and rusty and can no longer be used.  Rats scurry by your feet and a
+small cat runs by chasing the rats away.  This would be a good place to
+rest and rejuvenate from your ordeals.
 ~
 29 584 1
 D2
@@ -771,10 +768,10 @@ D2
 S
 #5171
 The Shaman's Waiting Room~
-  The Shaman's waiting room has skulls of various animals lying about
-and there is an unmistakable smell of death lingering in the room.
-A small man sitting in the middle of the floor leaps up at your
-intrusion and attacks. 
+  The Shaman's waiting room has skulls of various animals lying about and
+there is an unmistakable smell of death lingering in the room.  A small
+man sitting in the middle of the floor leaps up at your intrusion and
+attacks. 
 ~
 29 584 1
 D2
@@ -788,11 +785,11 @@ D3
 S
 #5172
 The Shaman's Room~
-  The Shaman's room has skeletons hanging from the walls and
-ceiling. Magical lights flash all around you.  You see a small man
-look at you in fear.  he mutters some words and suddenly you are
-confronted with a beast so large and terrible you shake in your boots.
-He roars in rage and attacks. 
+  The Shaman's room has skeletons hanging from the walls and ceiling.
+Magical lights flash all around you.  You see a small man look at you in
+fear.  He mutters some words and suddenly you are confronted with a beast
+so large and terrible you shake in your boots.  He roars in rage and
+attacks. 
 ~
 29 520 1
 D0
@@ -802,13 +799,12 @@ D0
 S
 #5173
 The Dungeon~
-  You stand in the entrance to the most feared dungeon in the
-world. This is where the prisoners of Genghis Khan come and are
-tortured slowly until they tell their secrets or die.  You hear the
-screams of the dying nearby and you hear the crack of whips.  You see
-a large man far down the hall beat a prisoner until the prisoner is
-nothing more than a pile of mush.  he throws back his head and laughs
-then walks into the gloom. 
+  You stand in the entrance to the most feared dungeon in the world. 
+This is where the prisoners of Genghis Khan come and are tortured slowly
+until they tell their secrets or die.  You hear the screams of the dying
+nearby and you hear the crack of whips.  You see a large man far down the
+hall beat a prisoner until the prisoner is nothing more than a pile of
+mush.  He throws back his head and laughs then walks into the gloom. 
 ~
 29 713 0
 D1
@@ -822,10 +818,10 @@ D4
 S
 #5174
 The Jail Cells~
-  This is the entry chamber to the cell block where the most heinous
-of Genghis Khan's enemies are kept.  You hear screams and a the crack
-of many whips.  The walls here are dark and stained with some sort
-of red substance, the blood of previous heroes. 
+  This is the entry chamber to the cell block where the most heinous of
+Genghis Khan's enemies are kept.  You hear screams and a the crack of
+many whips.  The walls here are dark and stained with some sort of red
+substance, the blood of previous heroes. 
 ~
 29 521 0
 D1
@@ -840,10 +836,10 @@ S
 #5175
 The Cell Block~
   This dark hallway is where the prisoners of Genghis Khan are stored
-until he finds time enough to kill them.  The floor is wet with blood
-and the air smells of death and blood.  Suddenly all the screams stop
-and everything is quiet.  You wonder if the evil jailor has run out
-of victims for his torture sessions. 
+until he finds time enough to kill them.  The floor is wet with blood and
+the air smells of death and blood.  Suddenly all the screams stop and
+everything is quiet.  You wonder if the evil jailor has run out of
+victims for his torture sessions. 
 ~
 29 585 0
 D0
@@ -865,10 +861,9 @@ D3
 S
 #5176
 An Empty Cell~
-  This small chamber is one of the cells where Genghis Khan keeps
-his worst enemies.  You can't help but think that he would want to
-place you in one of these chambers.  There is a dark red stain on
-the north wall. 
+  This small chamber is one of the cells where Genghis Khan keeps his
+worst enemies.  You can't help but think that he would want to place you
+in one of these chambers.  There is a dark red stain on the north wall. 
 ~
 29 585 0
 D2
@@ -878,10 +873,10 @@ D2
 S
 #5177
 An Empty Cell~
-  This room is dark and wet with water dripping down the walls.
-Green mold grows on the walls here and rats scurry around searching
-for any food they can find.  A small pile of bones in the center of
-the chamber reminds you of the danger of lingering here. 
+  This room is dark and wet with water dripping down the walls.  Green
+mold grows on the walls here and rats scurry around searching for any
+food they can find.  A small pile of bones in the center of the chamber
+reminds you of the danger of lingering here. 
 ~
 29 585 0
 D0
@@ -891,12 +886,12 @@ D0
 S
 #5178
 The Cell Block~
-  This is another room where the Jailor holds his torture
-sessions. Blunt instruments of torture lie on a table nearby.
-The silence is suddenly broken by a horrible scream and a dull thud
-to the south.  You know something terrible is there and you don't
-want to go in.  The floor is covered in a luminous green mold that
-makes squishing sounds every time you step. 
+  This is another room where the Jailor holds his torture sessions. 
+Blunt instruments of torture lie on a table nearby.  The silence is
+suddenly broken by a horrible scream and a dull thud to the south.  You
+know something terrible is there and you don't want to go in.  The floor
+is covered in a luminous green mold that makes squishing sounds every
+time you step. 
 ~
 29 585 0
 D0
@@ -918,11 +913,11 @@ D3
 S
 #5179
 A Prison Cell~
-  This small cell is occupied by a small very very old man.  As you
-walk in he looks up at you and smiles and the hope of rescue enters
-his eyes.  Then the light in his eyes slowly dims and he hunches over.
-The rats are on him at once tearing and ripping.  In a few minutes
-there will be nothing left.  You turn away in disgust. 
+  This small cell is occupied by a small very very old man.  As you walk
+in he looks up at you and smiles and the hope of rescue enters his eyes. 
+Then the light in his eyes slowly dims and he hunches over.  The rats are
+on him at once tearing and ripping.  In a few minutes there will be
+nothing left.  You turn away in disgust. 
 ~
 29 585 0
 D2
@@ -932,21 +927,21 @@ D2
 S
 #5180
 SQUISH!!!~
-  AS you enter this room a wall slides over the exits and the walls
-slowly start to move in upon you.  Is it a hallucination?  The life
-is slowly squeezed out of you.  You have become another red stain on
-the wall. 
+  As you enter this room a wall slides over the exits and the walls
+slowly start to move in upon you.  Is it a hallucination?  The life is
+slowly squeezed out of you.  You have become another red stain on the
+wall. 
 ~
 29 588 0
 S
 #5181
 The Cell Block~
-  This intersection serves as the Jailor's fun room.  One of
-the prisoners is tied to the ceiling and was used as a punching
-bag. Another was used to test the sharpness of the Jailor's blade.
-You sense that more blood has been spilled in this one room than in
-most wars. The Jailor's private chamber is to the east and cells are
-to the North and South. 
+  This intersection serves as the Jailor's fun room.  One of the
+prisoners is tied to the ceiling and was used as a punching bag.  Another
+was used to test the sharpness of the Jailor's blade.  You sense that
+more blood has been spilled in this one room than in most wars.  The
+Jailor's private chamber is to the east and cells are to the North and
+South. 
 ~
 29 584 0
 D0
@@ -968,9 +963,9 @@ D3
 S
 #5182
 An Empty Cell~
-  This small room is empty and has been so for a long time.  There is
-a thick layer of dust on the floor maybe 1/2 inch thick.  The walls
-are dry and cracked as if some great heat burned them long ago. 
+  This small room is empty and has been so for a long time.  There is a
+thick layer of dust on the floor maybe 1/2 inch thick.  The walls are dry
+and cracked as if some great heat burned them long ago. 
 ~
 29 521 0
 D2
@@ -980,9 +975,9 @@ D2
 S
 #5183
 An Empty Cell~
-  This small room has had frequent use in the last several weeks.
-About six fresh corpses line the south wall.  The stink is overbearing.
-You immediately want to leave this room. 
+  This small room has had frequent use in the last several weeks.  About
+six fresh corpses line the south wall.  The stink is overbearing.  You
+immediately want to leave this room. 
 ~
 29 584 -1 15 5181 1 0
 D0
@@ -992,15 +987,14 @@ D0
 S
 #5184
 The Jailor's Room~
-  you have never seen a more terrifying place than this.  Fires burn
-in braziers in the four corners of the room shedding an evil light
-all over the room.  A water clock filled with blood drips evilly on
-the south wall.  After two to three drops you already fell agitated
-and very nervous.  In the center of the room sitting on a chair made
-of human bones sits the Mongol Jailor.  He glows with an eerie light.
-He throws back his head and cackles with glee as you enter.  Suddenly,
-he gets up, drawing a great sword in one fluid motion, and leaps to
-the ATTACK!! 
+  You have never seen a more terrifying place than this.  Fires burn in
+braziers in the four corners of the room shedding an evil light all over
+the room.  A water clock filled with blood drips evilly on the south
+wall.  After two to three drops you already fell agitated and very
+nervous.  In the center of the room sitting on a chair made of human
+bones sits the Mongol Jailor.  He glows with an eerie light.  He throws
+back his head and cackles with glee as you enter.  Suddenly, he gets up,
+drawing a great sword in one fluid motion, and leaps to the ATTACK!! 
 ~
 29 1737 0
 D3
@@ -1010,10 +1004,10 @@ D3
 S
 #5185
 The Hallway~
-  This part of the hallway is lit with many torches all along the
-walls. Voices and harsh laughter can be heard to the west.  The floor
-here is worn from the guards rushing out to battle.  The precious
-rugs here are almost worn through. 
+  This part of the hallway is lit with many torches all along the walls.
+Voices and harsh laughter can be heard to the west.  The floor here is
+worn from the guards rushing out to battle.  The precious rugs here are
+almost worn through. 
 ~
 29 584 1
 D0
@@ -1031,11 +1025,11 @@ D3
 S
 #5186
 The Closet~
-  This closet is dusty and moldy.  Mold grows on everything.  The wood
-in the shelves is rotten and termites swarm the area.  Several rats
-lie dead on the floor here.  They all have turned a strange green
-color. You notice a package of food the rats seemed to have gotten
-into called "Pancake Mix".  You wonder what it could mean. 
+  This closet is dusty and moldy.  Mold grows on everything.  The wood in
+the shelves is rotten and termites swarm the area.  Several rats lie dead
+on the floor here.  They all have turned a strange green color. You
+notice a package of food the rats seemed to have gotten into called
+"Pancake Mix".  You wonder what it could mean. 
 ~
 29 520 1
 D2
@@ -1045,10 +1039,10 @@ D2
 S
 #5187
 The Hallway~
-  You are nearing the guards barracks.  Those beautiful oriental
-rugs are nearly destroyed here.  The torches in the walls seem to
-be burning low and need to be replaced.  You make a note to tell the
-next guard you see that not enough lighting is unsafe. 
+  You are nearing the guards barracks.  Those beautiful oriental rugs are
+nearly destroyed here.  The torches in the walls seem to be burning low
+and need to be replaced.  You make a note to tell the next guard you see
+that not enough lighting is unsafe. 
 ~
 29 584 1
 D1
@@ -1063,10 +1057,9 @@ S
 #5188
 The Intersection~
   This intersection leads to all the guard rooms.  The rugs here are
-totally obliterated from too much stomping around.  The torches in
-the walls burn low and need to be replaced.  There is a faint smoke
-smell in the air from a pipe.  You heard loud laughter to the west
-and south. 
+totally obliterated from too much stomping around.  The torches in the
+walls burn low and need to be replaced.  There is a faint smoke smell in
+the air from a pipe.  You heard loud laughter to the west and south. 
 ~
 29 584 1
 D0
@@ -1089,10 +1082,10 @@ S
 #5189
 The Guard Barracks~
   This is one of the many Mongol guard rooms in the camp.  Several
-warriors lie here sleeping while others play cards and sharpen
-their swords.  At your intrusion the leap up and draw their weapons.
-They eye you wearily and ponder why you are here.  You can see that
-they are agitated and that you shouldn't stay any longer. 
+warriors lie here sleeping while others play cards and sharpen their
+swords.  At your intrusion the leap up and draw their weapons.  They eye
+you wearily and ponder why you are here.  You can see that they are
+agitated and that you shouldn't stay any longer. 
 ~
 29 520 1
 D1
@@ -1102,11 +1095,11 @@ D1
 S
 #5190
 The Southern Hallway~
-  This small hallway leads to another guard room.  The rugs here
-are nonexistent.  The floor is worn and scuffed.  The torches on
-the walls need to be replaced because they are burning low.  On the
-south wall is the symbol of a great Ox horn embedded in the wall.
-You wonder what it could be. 
+  This small hallway leads to another guard room.  The rugs here are
+nonexistent.  The floor is worn and scuffed.  The torches on the walls
+need to be replaced because they are burning low.  On the south wall is
+the symbol of a great Ox horn embedded in the wall.  You wonder what it
+could be. 
 ~
 29 584 1
 D0
@@ -1120,11 +1113,11 @@ D3
 S
 #5191
 The Northern Hallway~
-  This short hallway leads to the guard generals quarters.  From the
-wide berth the other guards give him he must command some terrible
-powers.  This hallway has worn rugs on the floor and the torches are
-recently replaced.  The hallway is lit very brightly and you have to
-squint to see properly. 
+  This short hallway leads to the guard generals quarters.  From the wide
+berth the other guards give him he must command some terrible powers. 
+This hallway has worn rugs on the floor and the torches are recently
+replaced.  The hallway is lit very brightly and you have to squint to see
+properly. 
 ~
 29 584 1
 D2
@@ -1137,12 +1130,12 @@ D3
 0 -1 5192
 S
 #5192
-The Generals Barracks~
-  This is the guard generals quarters.  He sits at his large desk
+The General's Barracks~
+  This is the guard general's quarters.  He sits at his large desk
 humming quietly.  The torches in the walls burn brightly.  There are
-beautiful oriental rugs here covering the floor.  He looks up at you
-and demands to know why you are here.  You can see that this is a
-reasonable man that doesn't want a war. 
+beautiful oriental rugs here covering the floor.  He looks up at you and
+demands to know why you are here.  You can see that this is a reasonable
+man that doesn't want a war. 
 ~
 29 520 1
 D1
@@ -1166,12 +1159,12 @@ D1
 S
 #5194
 The Royal Chambers~
-  This is the level of the camp with the Royal Chambers on it.
-The artistry here awes you.  You thought some of the things you saw
-down below were beautiful, they are merely toys compared to this.
-Rainbow colors scintillate off multi faceted gems embedded in chairs
-and other objects.  You think that the estimated value of this camp
-must be over 5 million coins. 
+  This is the level of the camp with the Royal Chambers on it.  The
+artistry here awes you.  You thought some of the things you saw down
+below were beautiful, they are merely toys compared to this. Rainbow
+colors scintillate off multi faceted gems embedded in chairs and other
+objects.  You think that the estimated value of this camp must be over 5
+million coins. 
 ~
 29 2636 1
 D1
@@ -1185,10 +1178,9 @@ D5
 S
 #5195
 The Royal Hallway~
-  This hallway leads to the Royal Chambers.  The walls have precious
-oil lamps in them from far across the sea.  They burn brightly and
-for a long time.  The sweet smell of incense wafts down the hall from
-the east. 
+  This hallway leads to the Royal Chambers.  The walls have precious oil
+lamps in them from far across the sea.  They burn brightly and for a long
+time.  The sweet smell of incense wafts down the hall from the east. 
 ~
 29 2632 1
 D1
@@ -1202,12 +1194,12 @@ D3
 S
 #5196
 The Intersection~
-  This marvelous intersection leads to the Royal Chambers.  To the
-north is the princess' chambers.  To the east is the Queen's chambers.
-In the center of this room is a large ball of ensorceled light.
-It glows brightly and emits a faint humming sound.  It is surrounded
-by a fierce red flaming aura.  All other precious items are masked
-by this ones beauty and majesty. 
+  This marvelous intersection leads to the Royal Chambers.  To the north
+is the princess' chambers.  To the east is the Queen's chambers.  In the
+center of this room is a large ball of ensorceled light.  It glows
+brightly and emits a faint humming sound.  It is surrounded by a fierce
+red flaming aura.  All other precious items are masked by this ones
+beauty and majesty. 
 ~
 29 2632 1
 D0
@@ -1230,11 +1222,11 @@ S
 #5197
 The Princess' Chamber~
   The princess's chambers are beautiful and adorned with many jewels
-other precious items.  The princess is the most precious of them
-all though.  She is the most beautiful girl you have ever seen.
-She looks up at you shyly and says some words in an unknown language.
-She huddles in a corner shuddering with fear.  She eyes your weapons
-and cowers some more. 
+other precious items.  The princess is the most precious of them all
+though.  She is the most beautiful girl you have ever seen.  She looks up
+at you shyly and says some words in an unknown language.  She huddles in
+a corner shuddering with fear.  She eyes your weapons and cowers some
+more. 
 ~
 29 2664 1
 D2
@@ -1244,13 +1236,12 @@ D2
 S
 #5198
 The Queens Room~
-  The Queens chamber is the most magnificent room in all the
-camp. Chalices adorned with Huge gems lie on a table reflecting
-the light from several torches in the walls.  The queen sits here
-in her majesty dripping with gems and jewels.  She looks up at you
-and screams.  She seems to call something out in an unknown tongue
-but no help seems to arrive.  She leaps to protect her riches
-BONZAI!!!!!!!!. 
+  The Queens chamber is the most magnificent room in all the camp. 
+Chalices adorned with Huge gems lie on a table reflecting the light from
+several torches in the walls.  The queen sits here in her majesty
+dripping with gems and jewels.  She looks up at you and screams.  She
+seems to call something out in an unknown tongue but no help seems to
+arrive.  She leaps to protect her riches BANZAI!!!!!!!!. 
 ~
 29 2664 1
 D3
@@ -1260,9 +1251,8 @@ D3
 S
 #5199
 A Closet~
-  This small closet hold barrels full of pickled foods.  There are
-jugs of water here that have not been used.  The royal larder is well
-stocked. 
+  This small closet hold barrels full of pickled foods.  There are jugs
+of water here that have not been used.  The royal larder is well stocked. 
 ~
 29 524 1
 D0
