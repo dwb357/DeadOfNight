@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:23 $
-*  $Revision: 1.26 $
+*  $Date: 1998/11/05 01:33:24 $
+*  $Revision: 1.27 $
 ***************************************************************************/
 
 #include "config.h"
@@ -174,6 +174,14 @@ void close_world(void)
     purge_objects();
     log("kill mobiles");
     purge_mobiles();
+
+    // kill everything in the delete list
+    while(!delete_list.empty())
+    {
+	delete delete_list.back();
+	delete_list.pop_back();
+    }
+
     log("kill events");
     event_t::kill();
     log("kill guilds");
