@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:49:28 $
-*  $Revision: 1.57 $
+*  $Date: 2000/01/17 19:59:55 $
+*  $Revision: 1.58 $
  */
 
 #include "config.h"
@@ -169,6 +169,11 @@ int load_one_room(FILE *fl, room_data *rp)
 	if (IS_SET(TELE_COUNT, rp->tele_mask))
 	{
 	    GETN(rp->tele_cnt);
+	    if(rp->tele_cnt == 0)
+	    {
+		print_log("room %d has TELE_COUNT with count == 0", rp->number);
+		rp->tele_cnt = rp->tele_time;
+	    }
 	}
 	else
 	    rp->tele_cnt = 0;
