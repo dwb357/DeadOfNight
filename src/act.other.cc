@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2001/05/26 03:01:30 $
-*  $Revision: 1.75 $
+*  $Date: 2001/10/29 04:04:37 $
+*  $Revision: 1.75.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -703,15 +703,12 @@ void do_ungroup(COMMAND_ARGS)
     }
     else if(!strcmp(name, "all")) 
     {
-	for(std::vector<CHARACTER>::iterator it = ch->followers.begin() ;
-	    it != ch->followers.end() ;
-	    ++it)
-	{
+	EACH_FOLLOWER(ch, dude)
 	    char_data* dude = FindChar(*it);
 	    if(IS_AFFECTED(dude, AFF_GROUP) &&
 	       !IS_SET(dude->mob_act, ACT_TRAILING))
 		remove_group(ch, dude);
-	}
+	END;
     }
     else if (!(victim = get_char_room_vis(ch, name))) 
     {
@@ -761,16 +758,12 @@ void do_split(COMMAND_ARGS)
        IS_PC(leader))
 	members++;
 
-    for(std::vector<CHARACTER>::iterator it = leader->followers.begin() ;
-	it != leader->followers.end() ; 
-	++it)
-    {
-	char_data* dude = FindChar(*it);
+    EACH_FOLLOWER(leader, dude)
 	if(IS_AFFECTED(dude, AFF_GROUP) &&
 	   dude->in_room == ch->in_room &&
 	   IS_PC(dude))
 	    members++;
-    }
+    END
 
     if(!members)
     {
@@ -803,12 +796,7 @@ void do_split(COMMAND_ARGS)
 	    send_to_char(buf, leader);
     }
     
-    for(std::vector<CHARACTER>::iterator it = leader->followers.begin() ;
-	it != leader->followers.end() ; 
-	++it)
-    {
-	char_data* dude = FindChar(*it);
-
+    EACH_FOLLOWER(leader, dude)
 	if(IS_AFFECTED(dude, AFF_GROUP) &&
 	   dude->in_room == ch->in_room &&
 	   IS_PC(dude) &&
@@ -817,7 +805,7 @@ void do_split(COMMAND_ARGS)
 	    GET_GOLD(dude) += split;
 	    GET_GOLD(ch) -= split;
 	}
-    }
+    END
 }
 
 void do_quaff(COMMAND_ARGS)

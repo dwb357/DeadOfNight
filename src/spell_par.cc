@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/10/29 06:55:18 $
-*  $Revision: 1.57.2.2 $
+*  $Author: sedmonds $
+*  $Date: 2001/10/31 07:42:12 $
+*  $Revision: 1.57.2.3 $
  ************************************************************************* */
 
 #include "config.h"
@@ -297,9 +297,9 @@ void stop_follower(char_data *ch, bool expire)
 	    FALSE, ch, 0, master, TO_VICT);
     }
   
-    std::vector<CHARACTER>::iterator it = find(master->followers.begin(),
-					       master->followers.end(),
-					       ch->Ident());
+    CHARACTERS::iterator it = find(master->followers.begin(),
+				   master->followers.end(),
+				   ch->Ident());
     if(it != master->followers.end())
 	master->followers.erase(it);
 

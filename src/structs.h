@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/11/27 04:48:12 $
+*  $Revision: 1.78.2.2 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -148,6 +148,7 @@ public:
 
 typedef game_list<obj_data*>	obj_list;
 typedef game_list<char_data*>	char_list;
+typedef std::vector<CHARACTER>	CHARACTERS;
 
 #define LIVE_IN_LIST(type, obj, list)					\
 {									\
@@ -166,9 +167,8 @@ typedef game_list<char_data*>	char_list;
 
 #define EACH_FOLLOWER(ch, follower)					\
 {									\
-    for(std::vector<CHARACTER>::iterator it = ch->followers.begin() ;	\
-	it != ch->followers.end() ;					\
-	it++)								\
+    CHARACTERS	__list = ch->followers;					\
+    for(CHARACTERS::iterator it = __list.begin() ; it != __list.end() ; ++it) \
     {									\
 	char_data* follower = FindChar(*it);				\
 
@@ -511,7 +511,7 @@ public:
     char_data* curr;
     
     CHARACTER master;		// Who is char following?
-    std::vector<CHARACTER> followers; // who's following us
+    CHARACTERS followers;	// who's following us
 
     dword rent_cost;		/* cost of last offer... */
     

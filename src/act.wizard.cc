@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/11/27 04:48:11 $
+*  $Revision: 1.175.2.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1396,17 +1396,13 @@ void do_stat(COMMAND_ARGS)
 	    sb.printf("Master is '%s'\n\r",
 		      (leader ? GET_NAME(leader) : "NOBODY"));
 	    sb.append("Followers are:");
-	    for(std::vector<CHARACTER>::iterator it = k->followers.begin() ;
-		it != k->followers.end() ;
-		++it)
-	    {
-		char_data* fol = FindChar(*it);
+	    EACH_FOLLOWER(k, fol)
 		if(CAN_SEE(k, fol))
 		{
 		    sb.append("\n\r    ");
 		    sb.append(GET_NAME(fol));
 		}
-	    }
+	    END
 	}	
 
 	/* immunities */
