@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2002/01/25 23:31:03 $
-*  $Revision: 1.60 $
+*  $Author: smith $
+*  $Date: 2002/01/26 03:38:35 $
+*  $Revision: 1.61 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1276,6 +1276,8 @@ descriptor_data::descriptor_data(bool stack)
     prompt_timer = 0;
     *buf = '\0';
     str = 0;
+    sstr = NULL;
+    input_fun = NULL;
     showstr_head = 0;
     showstr_point = 0;
     *last_input= '\0';

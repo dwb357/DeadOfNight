@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.30 $
+*  $Date: 2002/01/18 15:54:47 $
+*  $Revision: 1.31 $
  */
 
 #include "config.h"
@@ -52,6 +52,7 @@ event_t::event_t(const char* t, ...) {
     m_pulse = TRUE;
     m_queue = 0;
     m_tag = 0;
+    m_abort = false;
 
     va_start(args, t);
     tag(t, args);
@@ -62,6 +63,8 @@ event_t::event_t(const event_t& src) {
     m_when = src.m_when;
     m_pulse = src.m_pulse;
     m_queue = 0;
+    m_abort=src.m_abort;
+    
     if(src.m_tag)
         m_tag = str_dup(src.m_tag);
     else

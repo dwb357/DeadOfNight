@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:29 $
-*  $Revision: 1.32 $
+*  $Date: 2002/01/18 15:54:47 $
+*  $Revision: 1.33 $
 */
 
 #include "config.h"
@@ -36,6 +36,7 @@ char *__fread_string(FILE *fl, char* file, int line) {
     int flag;
 
     bzero(buf, sizeof(buf));
+    flag=0;
 
     do	{
         if (!fgets(tmp, MAX_STRING_LENGTH, fl))		{
@@ -49,19 +50,19 @@ char *__fread_string(FILE *fl, char* file, int line) {
             exit(0);
         } else
             strncat(buf, tmp, sizeof(buf));
+        int buflen = strlen(buf);
 
-        for (point = buf + strlen(buf) - 2; point >= buf && isspace(*point);
-                point--)
-            ;
-        if ((flag = (*point == '~')) != 0)
-            if (*(buf + strlen(buf) - 3) == '\n') {
-                *(buf + strlen(buf) - 2) = '\r';
-                *(buf + strlen(buf) - 1) = '\0';
+        for (point = buf + buflen - 2; point >= buf && isspace(*point); point--);
+
+        if ((point >= buf) && ((flag = (*point == '~')) != 0))
+            if ((buflen>=3) && (*(buf + buflen - 3) == '\n')) {
+                *(buf + buflen - 2) = '\r';
+                *(buf + buflen - 1) = '\0';
             } else
-                *(buf + strlen(buf) -2) = '\0';
+                *(buf + buflen -2) = '\0';
         else {
-            *(buf + strlen(buf) + 1) = '\0';
-            *(buf + strlen(buf)) = '\r';
+            *(buf + buflen + 1) = '\0';
+            *(buf + buflen) = '\r';
         }
     } while (!flag);
 

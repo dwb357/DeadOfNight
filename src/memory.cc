@@ -2,14 +2,15 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.30 $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.31 $
 */
 
 #include <cstdio>
 #include <cstdlib>
 #include <features.h>
 #include <cerrno>
+#include <cctype>
 
 #include "config.h"
 #include "structs.h"
@@ -65,18 +66,21 @@ typedef struct {
 }
 mem_tail;
 
+
+
 typedef struct mem_head {
     unsigned long 	magic[HEAD_MAGIC_CNT];
 #if DEBUG >= 3
-
+#define PAD_SIZE 7
     struct mem_head*	next;
     struct mem_head*	prev;
     char		perm;
+    char                pad[PAD_SIZE];
 #endif
 #if DEBUG >= 2
 
     const char*		file;
-    unsigned short 	line;
+    unsigned int 	line;
 #endif
 
     mem_tail* 		tail;
@@ -225,9 +229,16 @@ head->tail->head = head;
 set_magic(head->tail->magic, TAIL_MAGIC_CNT, TAIL_MAGIC);
 
 #if DEBUG >= 3
-
+for (int i=0;i<PAD_SIZE;i++)
+   head->pad[i]=0;
 alloc_insert(head, file, line);
 head->perm = 0;
+#else 
+#if DEBUG >= 2
+
+    head->file=file;
+    head->line=line;
+#endif
 #endif
 
 head->checksum = checksum(head->magic, &head->checksum);
@@ -443,13 +454,21 @@ void __malloc_debug(int level, const char* file, int line) {
 
 
 const char* __mm_file(void* ptr) {
+#if defined(DEBUG) && DEBUG >= 2
     mem_head* head = ((mem_head*) ptr) - 1;
     return head->file;
+#else
+    return NULL;
+#endif
 }
 
 int __mm_line(void* ptr) {
+#if defined(DEBUG) && DEBUG >= 2
     mem_head* head = ((mem_head*) ptr) - 1;
     return head->line;
+#else
+    return -1;
+#endif
 }
 
 #endif

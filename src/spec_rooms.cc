@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/05/06 04:01:32 $
-*  $Revision: 1.71 $
+*  $Date: 2002/05/07 10:55:52 $
+*  $Revision: 1.72 $
 */
 #include "config.h"
 
@@ -715,10 +715,12 @@ public:
     password_room(room_data* rp, const char*& options);
     ~password_room(void) {
         kill_options(mOptions);
-
-        FREE(mKeyword);
-        FREE(mMessage);
-        FREE(mCommand);
+        if (mKeyword!=NULL)
+            FREE(mKeyword);
+        if (mMessage!=NULL)
+            FREE(mMessage);
+        if (mCommand!=NULL)
+            FREE(mCommand);
     }
 
     virtual bool Enter(room_data* targ, char_data* ch,

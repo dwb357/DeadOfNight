@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:34 $
-*  $Revision: 1.257 $
+*  $Date: 2002/01/18 15:54:47 $
+*  $Revision: 1.258 $
 */
 
 #include "config.h"
@@ -188,7 +188,6 @@ public:
     void		process(int when) {
         char_data*	attacker = FindChar(m_char);
         char_data*	victim = 0;
-
         BEGIN_ACTOR(attacker) {
             room_data*	rp = real_roomp(attacker->in_room);
 
@@ -244,10 +243,8 @@ public:
             else			/* nobody left to fight */
                 stop_fighting(attacker);
         }
-
-        ACTOR_FAILED		/* attacker died, clear it out */
-        {
-            attacker = 0;
+        ACTOR_FAILED {
+             attacker = 0;
         }
         END_ACTOR;
 
@@ -257,9 +254,11 @@ public:
 
             if(attacker->desc)
                 attacker->desc->wait = next;
-
-            if(!queued())
-                queue(next_pulse(next), TRUE);
+            
+            /* really annoying that we need to do this but - theres no 
+               guarantee that this is actually the attackers timer anymore */
+            if(!(attacker->timers[COMBAT_TIMER]->queued()))
+                attacker->timers[COMBAT_TIMER]->queue(next_pulse(next), TRUE);
         }
     }
 
