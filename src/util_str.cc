@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/08/02 21:12:44 $						  *
-*  $Revision: 1.23 $							  *
+*  $Date: 1998/08/23 08:36:27 $						  *
+*  $Revision: 1.24 $							  *
 */
 
 #include "config.h"
@@ -607,9 +607,10 @@ int wildcmp(const char *s1, const char *s2)
 		    s2++;
 	    }
 	}
-	if(isalpha(*s1) ? tolower(*s1) != tolower(*s2) : *s1 != *s2)
+	else if(*s1 != isupper(*s2) ? tolower(*s2) : *s2)
 	    return 0;
-	s1++, s2++;
+	else
+	    s1++, s2++;
     }
 
     return !*s1 && !*s2;	/* same if we ran out of both at
