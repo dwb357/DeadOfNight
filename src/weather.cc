@@ -6,8 +6,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/11/05 01:33:49 $						  *
-*  $Revision: 1.18 $							  *
+*  $Date: 1999/06/29 20:43:11 $						  *
+*  $Revision: 1.19 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -144,13 +144,14 @@ void another_hour(int mode)
 	    }
 	    break;
 #endif
-	case 7 :
+	case 7 :		// daylight used to begin here.
+	    ;
+	case 8 :
 	    weather_info.sunlight = SUN_LIGHT;
 	    switch_light(SUN_LIGHT);
 	    send_to_outdoor("A new day of adventure has begun.\n\r");
 	    break;	
 #if 0
-	case 8 :
 	    if(PIRATE==1) {
 		if(number(1,2)==1)
 		    send_to_all("The Town Crier shouts 'Alert!  Alert!  The pirates at the pier are going to loot the city!'\n\r");
