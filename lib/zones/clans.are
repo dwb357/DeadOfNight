@@ -330,15 +330,11 @@ D0
 D1
 ~
 ~
-0 0 7621
+0 0 7648
 D2
 ~
 ~
 0 0 7619
-D3
-~
-~
-0 0 7622
 D5
 ~
 ~
@@ -350,10 +346,10 @@ The Bakery~
 large case filled with bakery items.
 ~
 0 33528 0
-D3
+D0
 ~
 ~
-0 0 7620
+0 0 7648
 S
 #7622
 Kranar's Magic Shop~
@@ -361,10 +357,10 @@ Kranar's Magic Shop~
 old as the stone you stand on and wonder if his skills are still sharp.
 ~
 0 33528 0
-D1
+D2
 ~
 ~
-0 0 7620
+0 0 7648
 S
 #7623
 Fountain Court~
@@ -429,10 +425,6 @@ D0
 ~
 ~
 0 0 7629
-D1
-~
-~
-0 0 7627
 D2
 ~
 ~
@@ -448,10 +440,10 @@ Lom's Spells~
 you sure you want him to cast a spell for you?
 ~
 0 33352 0
-D3
+D2
 ~
 ~
-0 0 7626
+0 0 7649
 S
 #7628
 Infirmary~
@@ -734,6 +726,60 @@ D1
 ~
 0 0 7646
 S
+#7648
+Merchant Lane~
+You walk along a small corridor that is brightly lit.  There are shops to
+the north and south with clansmen entering and leaving them.
+~
+0 760 0
+D0
+~
+~
+0 0 7622
+D1
+~
+~
+0 0 7649
+D2
+~
+~
+0 0 7621
+D3
+~
+~
+0 0 7620
+S
+#7649
+Merchant Lane~
+You walk along a small corridor that is brightly lit.  There are shops to
+the north and south with clansmen entering and leaving them.
+~
+0 2808 0
+D0
+~
+~
+0 0 7627
+D2
+~
+~
+0 0 7650
+D3
+~
+~
+0 0 7648
+S
+#7650
+The Holy Cow~
+You enter a small shop.  There are holy symbols on the wall and floor. 
+An elderly man sits on the corner.  He appears to be praying.  Perhaps
+you could buy a spell from him.
+~
+0 2680 0
+D0
+~
+~
+0 0 7649
+S
 #MOBILES
 #7600
 solarian guard~
@@ -829,7 +875,7 @@ Van Helsing stands here guarding the ZHA's from intruders.
 P
 blocker
 #7606
-lom~
+Diablo spellcaster lom~
 Lom~
 Lom hobbles about.~
   You see an old man nearly stooped over double.  He uses a cane with a
@@ -847,7 +893,7 @@ S
 What can I do for you?
 ~
 #7607
-kranar~
+Diablo kranar~
 Kranar~
 A withered old man wanders about.~
   You see a short, wrinkled old man.
@@ -859,7 +905,7 @@ A withered old man wanders about.~
 P
 shop_keeper
 #7608
-baker~
+Diablo baker~
 the baker~
 The Baker Stands here baking.~
   A man stands here wearing a tall white hat.  He has flour on his face.
@@ -871,7 +917,7 @@ The Baker Stands here baking.~
 P
 shop_keeper
 #7609
-receptionist~
+Diablo receptionist~
 the receptionist
 ~
 A tall slender woman stands here talking to the guests.
@@ -885,9 +931,9 @@ A tall slender woman stands here talking to the guests.
 P
 receptionist
 #7610
-bartender~
-the bartender~
-The bartender is pouring drinks for your fellow clansmen.
+Diablo bartender Sean~
+Sean, the bartender~
+Sean, the bartender is pouring drinks for your fellow clansmen.
 ~
   The bartender is faithfully pouring drinks for you and your fellow
 clansmen.
@@ -999,6 +1045,21 @@ P
 blocker
 P
 generic_ranger
+#7618
+Diablo cleric Pindar~
+the old cleric~
+Pindar the cleric sits in the corner meditating.
+~
+You see a wise old man deep in thought.
+~
+10 128 -1000 A 5
+50 -29 -29 50d8+1721 5d8+28
+325 433994
+6 7 1
+P
+caster_for_hire
+P
+generic_cleric
 #OBJECTS
 #7600
 solarian key tiny~
@@ -1435,6 +1496,7 @@ G 1 7621 1000 7124      ; Diablo pint
 G 2 7622 1000 7124      ; Diablo shot
 O 0 7624 1 7635         ; Diablo player board.
 O 0 7619 1 7633         ; Diablo clan board.
+M 0 7618 1 7650 	; Diablo cleric.
 M 0 7611 2 7619
 E 1 7620 1000 9
 M 0 7611 2 7619
