@@ -363,15 +363,15 @@
 #define AFF_HIDE              0x00100000
 #define AFF_SILENCE           0x00200000
 #define AFF_CHARM             0x00400000
-#define AFF_ANIMAL_INVIS      0x00800000
-#define AFF_MYSTIC_LINK       0x01000000
+#define AFF_ANIMAL_INVIS      0x00800000	// UNIMPL
+#define AFF_MASQUERADE        0x01000000
 #define AFF_TRUE_SIGHT        0x02000000
-#define AFF_HOLY_VEIL         0x04000000  /* seeing other rooms */
+#define AFF_HOLY_VEIL         0x04000000
 #define AFF_FIRESHIELD        0x08000000
-#define AFF_BLACKMANTLE	      0x10000000  /* was ADRENALIZE */
+#define AFF_BLACKMANTLE	      0x10000000	// UNUSED
 #define AFF_MEDITATE          0x20000000
 #define AFF_GREAT_SIGHT       0x40000000
-#define AFF_BLADE_BARRIER     0x80000000  /* free affect slot */
+#define AFF_BLADE_BARRIER     0x80000000	// UNUSED
 
 /* modifiers to char's abilities */
 
@@ -485,7 +485,7 @@
 #define ACT_AFRAID    (1<<10)  /* MOB is afraid of a certain PC or NPC,   */
 			       /* and will always run away ....           */
 #define ACT_IMMORTAL  (1<<11)  /* MOB is a natural event, can't be kiled  */
-#define ACT_ILLUSION  (1<<12)	/* used to be ACT_HUNTING */
+#define ACT_ILLUSION  (1<<12)  /* used to be ACT_HUNTING */
 #define ACT_DEADLY    (1<<13)  /* MOB has deadly poison                   */
 #define ACT_POLYSELF  (1<<14)  /* MOB is a polymorphed person             */
 #define ACT_META_AGG  (1<<15)  /* MOB is _very_ aggressive                */
@@ -497,15 +497,16 @@
 #define ACT_STEED     (1<<21)  /* MOB can be used as a mount              */
 #define ACT_HUGE      (1<<22)  /* too big to go indoors                   */
 #define ACT_LURKER    (1<<23)  /* not actually in the room		  */
-#define ACT_INTERRUPTIBLE (1<<24)	// concentrating, can't be drug out of room
-#define ACT_IMMOBILE  (1<<25)	/* we don't move for NOBODY */
-#define ACT_TRAILING  (1<<26)	// trailing, not following
+#define ACT_INTER     (1<<24)  // hitting us stops action
+#define ACT_IMMOBILE  (1<<25)  /* we don't move for NOBODY */
+#define ACT_TRAILING  (1<<26)  // trailing, not following
+#define ACT_CONCEN    (1<<27)  // concentrating, limit action selection
 
 /* For players : flags */
 #define PLR_BRIEF     (1<<0)
-#define PLR_CONTINUOUS (1<<1)	/* don't page output... */
+#define PLR_CONTINUOUS (1<<1)  /* don't page output... */
 #define PLR_COMPACT   (1<<2)
-#define PLR_PKILLER   (1<<3)	/* player has pkilled */
+#define PLR_PKILLER   (1<<3)   /* player has pkilled */
 #define PLR_LOSER     (1<<4)	/* player can be killed at will w/no flag */
 #define PLR_NOHASSLE  (1<<5) /* char won't be attacked by aggressives.      */
 #define PLR_STEALTH   (1<<6) /* char won't be announced in a variety of situations */
