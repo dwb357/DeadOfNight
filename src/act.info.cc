@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:16 $
-*  $Revision: 1.112 $
+*  $Date: 1998/08/04 05:07:04 $
+*  $Revision: 1.113 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2518,7 +2518,7 @@ void do_consider(struct char_data *ch, char *argument, int cmd)
   else if (diff <= 75)
     send_to_char("This mobile has quite a few more hitpoints than you do.\n\r", ch);
   else if (diff <= 115)
-    send_to_char("This mobile has much more hitpoints than you do.\n\r", ch);
+    send_to_char("This mobile has many more hitpoints than you do.\n\r", ch);
   else if (diff <= 155)
     send_to_char("This mobile has many more hitpoints than you do!\n\r", ch);
   else if (diff > 155)
