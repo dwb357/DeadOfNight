@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/22 05:34:33 $
-*  $Revision: 1.44 $
+*  $Date: 1996/05/24 04:40:57 $
+*  $Revision: 1.45 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3396,7 +3396,7 @@ void spell_recall_group(byte level, struct char_data *ch, int type,
 	}
     }
 
-    if(ch->fighting)
+    if(!ch->fighting)
     {
 	act("$n disappears in a puff of smoke!", TRUE, ch, 0, 0, TO_ROOM);
 	char_from_room(ch);
