@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:16 $
-*  $Revision: 1.32 $
+*  $Date: 1997/09/30 03:56:45 $
+*  $Revision: 1.33 $
  */
 
 #include "config.h"
@@ -401,7 +401,7 @@ struct spell_info spell_list[] =
           logic_cure_serious, pre_cure_serious,
 	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
 	  { 0, 10, 0, 0, 20, 0, 0, 0, 0 }},
-    { "refresh", 85, 12, WHILE_STANDING, 10, cast_refresh,
+    { "refresh", 85, 12, WHILE_STANDING | whFighting, 10, cast_refresh,
           logic_refresh, pre_refresh,
 	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
 	  { 0, 19, 0, 0, 0, 0, 0, 0, 0 }},
