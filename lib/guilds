@@ -37,7 +37,7 @@ end
 create CGuild
 	number		7
 	name		"Diablo"
-	master		"Zifnab"
+	master		"Harbinger"
 	entry		15
 end
 create CGuild
@@ -56,12 +56,6 @@ create CGuild
 	number	10
 	name	"Sherwood"
 	master	"Robinhood"
-	entry	15
-end
-create CGuild
-	number	11
-	name	"Mortals"
-	master	"Elyl"
 	entry	15
 end
 create CGuild
