@@ -90,7 +90,8 @@ Pangaean_Stadium		 8050-8074
 #Sherwood			 9075-9249
 newbie		                 9250-9269
 Celtic_Village			10000-10075
-Unallocated			10076-30999
+#LOOTH				10076-10100
+Unallocated			10100-30999
 Northern_Roads                  31000-31099
 Southern_Roads                  31100-33159
 system
