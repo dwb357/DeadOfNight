@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/10/31 01:00:11 $						  *
-*  $Revision: 1.189 $							  *
+*  $Date: 2002/10/31 01:25:03 $						  *
+*  $Revision: 1.190 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -1787,8 +1787,6 @@ void StuffToRoom(char_data* ch, int in_room) {
     }
 }
 
-namespace std {
-
 char* escape(const char* str) {
     static char buf[512];
     char* dst, *end = buf + sizeof(buf) - 2;
@@ -1802,8 +1800,6 @@ char* escape(const char* str) {
     *dst = 0;
 
     return buf;
-}
-
 }
 
 void ObjFromCorpse(obj_data *c) {

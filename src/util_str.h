@@ -5,10 +5,9 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:07:28 $
-*  $Revision: 1.24 $
+*  $Date: 2002/10/27 05:48:06 $
+*  $Revision: 1.25 $
 */
-namespace std {
 #define str_dup(str)	__strdup(str, __FILE__, __LINE__)
 char* __strdup(const char* str, char* file, int line);
 int scan_number(const char* text, int* rval);
@@ -51,5 +50,5 @@ void strip_pad(char* buffer);
 int matchlen(const char* a, const char* b);
 const char* skip_spaces(const char* string);
 void lcase(char* string);
-}
+
 #endif

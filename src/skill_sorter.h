@@ -6,11 +6,9 @@
  *
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.9 $
+*  $Date: 2002/01/18 15:54:50 $
+*  $Revision: 1.10 $
 ************************************************************************* */
-
-using namespace std;
 
 //
 // a couple of utility classes to enable you to get a list of skills

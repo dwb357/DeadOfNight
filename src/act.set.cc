@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/26 02:01:22 $
-*  $Revision: 1.62 $
+*  $Date: 2002/10/31 17:30:43 $
+*  $Revision: 1.63 $
 */
 
 #include "system.h"
@@ -631,12 +631,12 @@ static int var_name(char_data* ch,
     }
 
     sstring_t			name(arg);
-    std::string::size_type	index = name.find("~n");
+    string::size_type	index = name.find("~n");
 
-    if(std::string::npos == index)
+    if(string::npos == index)
 	index = name.find("~N");
 
-    if(std::string::npos != index)
+    if(string::npos != index)
     {
 	sstring_t		repl(real_character(vict)->name.capitalize());
 
@@ -645,7 +645,7 @@ static int var_name(char_data* ch,
 	    if(index > 0 && name[index - 1] != ' ')
 		repl.replace(0, 0, " ");
 
-	    std::string::size_type	end = index + 2;
+	    string::size_type	end = index + 2;
 
 	    if(end < name.size() && name[end] != ' ')
 		repl += ' ';

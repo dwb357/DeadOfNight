@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-7 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:13 $
-*  $Revision: 1.5 $
+*  $Author: smith $
+*  $Date: 2002/08/12 12:56:38 $
+*  $Revision: 1.6 $
  */
 
 //
@@ -55,3 +55,5 @@ typedef long long	qword;
 typedef unsigned long long uqword;
 
 typedef int		socklen_t;
+
+using namespace std;

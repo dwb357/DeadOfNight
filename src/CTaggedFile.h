@@ -4,15 +4,14 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 21:59:42 $
+*  $Revision: 1.14 $
  */
 
-using namespace std;
-
-#include <fstream>
+#include "system.h"
 #include "util_mem.h"
+#include <fstream>
 #include <string>
 
 #include "sstring.h"

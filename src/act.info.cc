@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 22:52:07 $
-*  $Revision: 1.177 $
+*  $Date: 2002/10/24 12:20:48 $
+*  $Revision: 1.178 $
  ***************************************************************************/
 
 #include "system.h"
@@ -521,7 +521,7 @@ void show_char_to_char(char_data *i,
 	else			/* npc with long */
 	{
 	    buffer = i->long_descr;
-	    std::string::size_type index = buffer.find_last_not_of("\r\n ");
+	    string::size_type index = buffer.find_last_not_of("\r\n ");
 	    
 	    if(index < buffer.size() - 1)
 		index++;

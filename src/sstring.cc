@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 00:37:27 $
-*  $Revision: 1.19 $
+*  $Date: 2002/10/23 06:35:40 $
+*  $Revision: 1.20 $
  */
 
 #include "system.h"
@@ -65,7 +65,7 @@ sstring_t& sstring_t::make_lower(void)
     char	temp[size() + 1];
 
     strcpy(temp, c_str());
-    std::lcase(temp);
+    lcase(temp);
     assign(temp);
 
     return *this;
@@ -84,7 +84,7 @@ sstring_t sstring_t::lower(void) const
     char	temp[size() + 1];
 
     strcpy(temp, c_str());
-    std::lcase(temp);
+    lcase(temp);
 
     return sstring_t(temp);
 }

@@ -2,8 +2,8 @@
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/10/21 22:07:27 $						  *
-*  $Revision: 1.45 $							  *
+*  $Date: 2002/10/27 05:48:05 $						  *
+*  $Revision: 1.46 $							  *
 */
 
 #include "system.h"
@@ -24,8 +24,6 @@
 #ifdef USE_GC
 #include "gc.h"
 #endif
-
-namespace std {
 
 /* Create a duplicate of a string */
 char *__strdup(const char* source, char* file, int line) {
@@ -685,6 +683,4 @@ void lcase(char* string) {
             string++;
         }
     }
-}
-
 }

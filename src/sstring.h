@@ -5,21 +5,23 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 00:37:27 $
-*  $Revision: 1.16 $
+*  $Date: 2002/10/23 06:35:41 $
+*  $Revision: 1.17 $
  */
+
+#include "system.h"
 
 #include <cstdio>
 #include <list>
 #include <string>
 
-class sstring_t : public std::string
+class sstring_t : public string
 {
 public:
     sstring_t(void) {}
-    sstring_t(const char* src) : std::string(src) {}
-    sstring_t(const sstring_t& src) : std::string(src) {}
-    sstring_t(const std::string& src) : std::string(src) {}
+    sstring_t(const char* src) : string(src) {}
+    sstring_t(const sstring_t& src) : string(src) {}
+    sstring_t(const string& src) : string(src) {}
     sstring_t(FILE* fp);
 
     sstring_t&	make_lower(void);
