@@ -30,3 +30,12 @@ create CGuild
 	entry	15
 	max	7
 end
+create CGuild
+	number	6
+	name	"Magic Empire"
+	master	"Alicia"
+	sponsor	"Seth"
+	entry	40
+	max	8
+	abbrev	"Mag"
+end
