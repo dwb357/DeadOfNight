@@ -281,7 +281,7 @@ They tend to be extraordinarily average and are best focused into one
 discipline. Because of this focus, they learn skills faster then do
 members of other races, and do not lean towards any particular class.
 
-See Also: RACES, ATTRIBUTES
+See Also: RACES, ATTRIBUTE
           ELF, DWARF, GNOME, HOBBIT, HALFELF, HALFORC, LYCANTHROPE
 #
 "ELF"
@@ -294,7 +294,7 @@ than other races.
 mages, druids, or rangers, but they tend not to fare well in the other
 fighting arts and despise worship of the banished deities.
 
-See Also: RACES, ATTRIBUTES
+See Also: RACES, ATTRIBUTE
           HUMAN, DWARF, GNOME, HOBBIT, HALFELF, HALFORC
 #
 "DWARF"
@@ -315,7 +315,7 @@ they are due. They are quick to defend their strong religious beliefs
 with their ample fighting skills, however, they despise and distrust
 the arcane ways of the magicians.
 
-See Also: RACES, ATTRIBUTES
+See Also: RACES, ATTRIBUTE
           HUMAN, ELF, GNOME, HOBBIT, HALFELF, HALFORC
 #
 "GNOME"
@@ -330,7 +330,7 @@ have allowed them to see others in the dark. Gnomes are fascinated by
 the arcane and the psyche, however, they are so involved in their
 magical studies that they are rather inept warriors.
 
-See Also: RACES, ATTRIBUTES
+See Also: RACES, ATTRIBUTE
           HUMAN, ELF, DWARF, HOBBIT, HALFELF, HALFORC
 #
 "HOBBIT"
@@ -349,7 +349,7 @@ good knife or dagger and thus are especially skilled in their
 use. They are especially skilled clerics and love the whimsical forest
 but are their physical stature has rendered them poor warriors.
 
-See Also: RACES, ATTRIBUTES
+See Also: RACES, ATTRIBUTE
           HUMAN, ELF, DWARF, GNOME, HALFELF, HALFORC
 #
 "HALFELF"
@@ -369,7 +369,7 @@ forefathers and as such remain skilled in the forest. This same elven
 heritage, however, does render them a little chaotic and as such are
 not quite as focused as their human ancestors.
 
-See Also: RACES, ATTRIBUTES
+See Also: RACES, ATTRIBUTE
           HUMAN, ELF, DWARF, GNOME, HOBBIT, HALFORC
 #
 "HALFORC"
@@ -388,7 +388,7 @@ a paladin requires. They fear the psionic realm and view the arcane as
 the tool of the weak, tree-hugging, dirt-munching faeries whom they so
 often squash.
 
-See Also: RACES, ATTRIBUTES
+See Also: RACES, ATTRIBUTE
           HUMAN, ELF, DWARF, GNOME, HALFELF, HOBBIT
 #
 "STEALTH"
@@ -461,7 +461,7 @@ opponent will be in hitting you. AC is roughly defined as follows:
    0  A well armored person (eg: plate mail, shield, etc).
  -200 An armored tank.
 
-See also: ATTRIBUTES, EQUIPMENT
+See also: ATTRIBUTE, EQUIPMENT
 #
 "OPEN" "CLOSE" "LOCK" "UNLOCK"
 
@@ -599,7 +599,7 @@ See also: REMOVE, EQUIPMENT, RESTRICTIONS, LEVELS,
   Whenever you want to check whether you are still alive and healthy
 or simply want to see how much money you have left.
 
-See also: ATTRIBUTES, HP, MOVEMENT, MANA, AGE
+See also: ATTRIBUTE, HP, MOVEMENT, MANA, AGE
 #
 "SAY" "TELL" "WHISPER" "SHOUT" "ASK"
 
@@ -662,7 +662,7 @@ the person is asleep or awake and alert.
 
 See also: RULES
 #
-"ATTRIBUTES"
+"ATTRIBUTE"
 
   This command shows various information about your character such as,
 Armor class, Stats, Hit and Damage, etc... You see more and more
@@ -927,7 +927,7 @@ and experience.
        command in the following format "prac <class name>" to get a
        listing of spells/skills of a particular class.
 
-See also: GAIN, WISDOM, INTELLIGENCE, ATTRIBUTES, LEARNING
+See also: GAIN, WISDOM, INTELLIGENCE, ATTRIBUTE, LEARNING
 #
 "EXITS"
 
@@ -1101,7 +1101,7 @@ your increase in powers your local guildmaster will not be able to
 help you anymore and you must search for a new guildmaster to study
 under.
 
-See also: PRACTICE, GAIN, ATTRIBUTES, RESTRICTIONS
+See also: PRACTICE, GAIN, ATTRIBUTE, RESTRICTIONS
                    LEVELS, ATTACKS
 #
 "INFO"
@@ -1662,7 +1662,7 @@ needed to place you one away from the next highest level.
   When you gain, the experience necessary for the level will be
 deducted, as if spent.
 
-See also:  GUILD, ATTRIBUTES, CONSTITUTION, WISDOM, INTELLIGENCE
+See also:  GUILD, ATTRIBUTE, CONSTITUTION, WISDOM, INTELLIGENCE
                     LEVELS, SPELLS, CAST, ATTACKS, DEATH
 #
 "ALIGNMENT"
@@ -1675,7 +1675,7 @@ use them if you are the improper alignment. Your alignment changes
 based on your level, class and the level and alignment of what you are
 fighting.
 
-See also: SCORE, ATTRIBUTES
+See also: SCORE, ATTRIBUTE
 #
 "DODGE"
 Type:   warrior/thief/paladin/ranger
@@ -1686,7 +1686,7 @@ Syntax: None, it works automatically in battle.
 (ie: it's automatic).  Whether you dodge a blow or not depends on your
 dexterity.
 
-See also: ATTRIBUTES, DEXTERITY
+See also: ATTRIBUTE, DEXTERITY
 #
 "BERSERK"
 Type:   warrior
@@ -1852,7 +1852,7 @@ faster by resting or sleeping. Remember to eat and drink in order to
 regain Mana faster! AGE also plays a part in mana recovery.
 
 
-See also: ATTRIBUTES, CONSTITUTION, SLEEP, REST, AGE
+See also: ATTRIBUTE, CONSTITUTION, SLEEP, REST, AGE
 
 #
 "HIT POINTS", "HP"
@@ -1872,7 +1872,7 @@ move points get to 0, you can't move until you rest or sleep to regain
 them.  Wait a while, and you will regain your hits, mana and moves,
 based on your constitution stat.
 
-See also: ATTRIBUTES, CONSTITUTION, SLEEP, REST, AGE, REFRESH
+See also: ATTRIBUTE, CONSTITUTION, SLEEP, REST, AGE, REFRESH
 #
 "DAMAGE"
 
@@ -1882,7 +1882,7 @@ or even wield.  The higher the damage you have the harder you hit.
 The message you see is based on the % damage that you are doing
 relative to the current hitpoints of your target.
 
-See also: ATTRIBUTES, TOHIT, IDENTIFY, ENCHANT WEAPON
+See also: ATTRIBUTE, TOHIT, IDENTIFY, ENCHANT WEAPON
 #
 "TOHIT"
 
@@ -1890,7 +1890,7 @@ See also: ATTRIBUTES, TOHIT, IDENTIFY, ENCHANT WEAPON
 on your to-hit to the opponants thaco or ac(armor class).  It is affected
 by your attributes, equipment you wear or hold, or even by magical spells.
 
-See also: ATTRIBUTES, DAMAGE, IDENTIFY, ENCHANT WEAPON
+See also: ATTRIBUTE, DAMAGE, IDENTIFY, ENCHANT WEAPON
 #
 "FILET"
 
@@ -2055,7 +2055,7 @@ use some magic.
   Druids also gain mana, hitpoints and movement faster while in their
 natural environment - the wilderness.
 
-See also: PRACTICE, GAIN, RESTRICTIONS, RULES, ATTRIBUTES, 
+See also: PRACTICE, GAIN, RESTRICTIONS, RULES, ATTRIBUTE, 
                    SPELLS, CAST, ATTACKS
 #
 "PALADIN"
@@ -2066,7 +2066,7 @@ will rarely deny a call for aid. All in all they are more highly
 trained than normal warriors, have more skills and have some use of
 minor magic.
 
-See also: PRACTICE, GAIN, RESTRICTIONS, ATTRIBUTES, RULES,
+See also: PRACTICE, GAIN, RESTRICTIONS, ATTRIBUTE, RULES,
                    LEVELS, SPELLS, CAST, ATTACKS
 #
 "PSIONIST"
@@ -2077,7 +2077,7 @@ prowess they almost more than make up for in their mental powers. In
 addition to their psychic powers the Psionist also has some mastery of
 minor magic.
 
-See also: PRACTICE, GAIN, ATTRIBUTES, RESTRCITIONS, LEVELS,
+See also: PRACTICE, GAIN, ATTRIBUTE, RESTRCITIONS, LEVELS,
                    CAST, SPELLS, RULES, ATTACKS
 #
 "SHIFT" "SHIFT SKILL" "SKILL SHIFT"
@@ -2097,7 +2097,7 @@ any special affects, but not the skills or abilities of that creature.
        Also, the shifter is limited by his level as to what he may
        shift into.
 
-See also: ATTRIBUTES
+See also: ATTRIBUTE
 #
 "SHAPESHIFTER" "SHIFTER"
 
@@ -2110,7 +2110,7 @@ their evolutionary descendants.
 they may change form at will and that they also possess some magical
 abilities.
 
-See also: PRACTICE, GAIN, RESTRICTIONS, RULES, ATTRIBUTES, 
+See also: PRACTICE, GAIN, RESTRICTIONS, RULES, ATTRIBUTE, 
                    SPELLS, CAST, ATTACKS
 #
 "BRAINSTORM"
@@ -2431,7 +2431,7 @@ capability.
   Rangers also gain mana, hitpoints and movement faster while in their
 natural environment - the wilderness.
 
-See also: PRACTICE, GAIN, ATTRIBUTES, RESTRICTIONS, RULES,
+See also: PRACTICE, GAIN, ATTRIBUTE, RESTRICTIONS, RULES,
                    LEVELS, CAST, SPELLS, ATTACKS
 #
 "RATION"
@@ -2581,7 +2581,7 @@ See also: SUCCOR, WORD OF RECALL, POLY, TREE
   Wisdom is the attribute of the player that mainly deals with how
 many chances he/she may learn new skills/spells.
 
-See also: GAIN, ATTRIBUTES, INTELLIGENCE
+See also: GAIN, ATTRIBUTE, INTELLIGENCE
 #
 "INTELLIGENCE"
 
@@ -2590,7 +2590,7 @@ how well and how quickly ahe/she may learn a skill/spell. Intelligence
 also is used in certain spells such as charm, and it is also used in
 conjuction with track.
 
-See also: ATTRIBUTES, WISDOM, TRACK
+See also: ATTRIBUTE, WISDOM, TRACK
           CHARM
 #
 "CONSTITUTION"
@@ -2614,7 +2614,7 @@ See also: ATTTRIBUTES, DODGE, AC
 abilities: how heavy a weapon you can wield, how much equipment you
 can carry, and with great strength a damage bonus in battles.
 
-See also: ATTRIBUTES, WIELD
+See also: ATTRIBUTE, WIELD
 #
 "RESISTANCES"
 
@@ -2624,7 +2624,7 @@ recieve HALF the damage normally done back that attack,
   NOTE - some creatures are naturally resistant to certain attacks
 it's up to you to find out which!
 
-See also: ATTRIBUTES, IMMUNITIES, SAVING THROWS
+See also: ATTRIBUTE, IMMUNITIES, SAVING THROWS
           STONE SKIN, PETRIFY
 #
 "IMMUNITIES"
@@ -2634,7 +2634,7 @@ damage that would normally be done by that attack. Certain equipment
 can provide immunities. Unfortunately, many creatures are naturally
 immune to certain attacks!
 
-See also: ATTRIBUTES, RESISTANCES, SAVING THROWS, IDENTIFY
+See also: ATTRIBUTE, RESISTANCES, SAVING THROWS, IDENTIFY
 #
 "SAVING THROWS"
 
@@ -2643,7 +2643,7 @@ chance of avoiding magical attacks and breath weapons. The LOWER the
 saving throws the better! Equipment and certain spells can improve
 saving throws.
 
-See also: ATTRIBUTES, IDENTIFY
+See also: ATTRIBUTE, IDENTIFY
           BLESS
 #
 "PAWN"
@@ -3977,7 +3977,7 @@ Syntax:   cas 'shield' <target>
 resulting in armor class benefits proportional to the level of the
 caster.
 
-See also: AC, ATTRIBUTES
+See also: AC, ATTRIBUTE
 #
 "MONSUM"
 Type:     mage
@@ -4171,7 +4171,7 @@ Duration: level (min 10 hours)
 this spell has its armor class reduced by faerie magic. The amount is
 proportional to the level of the caster.
 
-See also: AC, ATTRIBUTES
+See also: AC, ATTRIBUTE
 #
 "FAERIE FOG"
 Type:   druid/ranger
@@ -4542,7 +4542,7 @@ opponents your victim is fighting (distracting his attention while you
 circle around), as well as your dexterity.
 
 See also: BACKSTAB
-          ATTRIBUTES, DEXTERITY
+          ATTRIBUTE, DEXTERITY
 #
 "DUAL WIELD"
 Type:   ranger/thief/warrior/shifter
@@ -4560,7 +4560,7 @@ grab it.
        will reveal this knowledge to you. Also, weapons which are only
        flagged hold may also be wielded.
 
-See also: ATTRIBUTES, DEXTERITY
+See also: ATTRIBUTE, DEXTERITY
 #
 "TRIP"
 Type:   thief
@@ -4752,7 +4752,7 @@ works on the caster.
 *note* this spell only affects the barehand attacks of monsters and has
        no effect on other attack forms.
 
-See also: ATTRIBUTES
+See also: ATTRIBUTE
 #
 "FORM"
 Class:    shapeshifter
@@ -4770,7 +4770,7 @@ is shown as bare hand damage.
 *note* While the shapeshifters arms and hands are formed into weapons,
        arm and hand items cannot be used.
 
-See also: ATTRIBUTES
+See also: ATTRIBUTE
 #
 "CHAMELEON SKIN"
 Class:    shapeshifter
