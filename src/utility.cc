@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: sedmonds $							  *
-*  $Date: 2001/10/09 23:35:08 $						  *
-*  $Revision: 1.159 $							  *
+*  $Date: 2001/11/24 10:03:01 $						  *
+*  $Revision: 1.160 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1850,6 +1850,51 @@ int can_wear_test(char_data *ch, obj_data *obj)
 	return FALSE;
    
     return TRUE;
+}
+
+int can_wear_pos(obj_data* obj,int pos) {
+    switch(pos) {
+        case WEAR_FINGER_R:
+        case WEAR_FINGER_L:
+	    return CAN_WEAR(obj,ITEM_WEAR_FINGER);
+        case WEAR_NECK_1:
+        case WEAR_NECK_2:
+	    return CAN_WEAR(obj,ITEM_WEAR_NECK);
+        case WEAR_BODY:
+            return CAN_WEAR(obj,ITEM_WEAR_BODY);
+        case WEAR_HEAD:
+            return CAN_WEAR(obj,ITEM_WEAR_HEAD);
+        case WEAR_LEGS:
+            return CAN_WEAR(obj,ITEM_WEAR_LEGS);
+        case WEAR_FEET:
+            return CAN_WEAR(obj,ITEM_WEAR_FEET);
+        case WEAR_HANDS:
+            return CAN_WEAR(obj,ITEM_WEAR_HANDS);
+        case WEAR_ARMS:
+            return CAN_WEAR(obj,ITEM_WEAR_ARMS);
+        case WEAR_BACK:
+            return CAN_WEAR(obj,ITEM_WEAR_BACK);
+        case WEAR_ABOUT:
+            return CAN_WEAR(obj,ITEM_WEAR_ABOUT);
+        case WEAR_WAISTE:
+            return CAN_WEAR(obj,ITEM_WEAR_WAISTE);
+        case WEAR_WRIST_R:
+        case WEAR_WRIST_L:
+            return CAN_WEAR(obj,ITEM_WEAR_WRIST);
+        case WEAR_ONHAND:
+            return CAN_WEAR(obj,ITEM_WEAR_ONHAND);
+        case WEAR_OFFHAND:
+            return CAN_WEAR(obj,ITEM_WEAR_OFFHAND);
+        case WEAR_EAR_R:
+        case WEAR_EAR_L:
+            return CAN_WEAR(obj,ITEM_WEAR_EAR);
+        case WEAR_EYES:
+            return CAN_WEAR(obj,ITEM_WEAR_EYE);
+        case WEAR_HOVER:
+            return CAN_WEAR(obj,ITEM_WEAR_HOVER);
+        default:
+            return FALSE;
+    }
 }
 
 void push_character(char_data* ch, char_data* new_ch)

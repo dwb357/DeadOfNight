@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/07/07 02:48:52 $
-*  $Revision: 1.44 $
+*  $Date: 2001/11/24 10:21:03 $
+*  $Revision: 1.45 $
  */
 
 #include "config.h"
@@ -188,7 +188,7 @@ void raw_equip(char_data* ch, obj_data* obj, int pos)
 {
     int j;
     room_data* rp;
-    if (!CAN_WEAR(obj,pos))
+    if (!can_wear_pos(obj,pos))
         print_log("%s somehow is wearing an item with illegal position in slot %d.",GET_NAME(ch),pos);
     ch->equipment[pos] = obj;
     obj->equipped_by = ch;
