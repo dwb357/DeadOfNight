@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/01/05 01:15:18 $
-*  $Revision: 1.9 $
+*  $Date: 1996/02/06 08:08:32 $
+*  $Revision: 1.10 $
 */
 #include "config.h"
 
@@ -435,6 +435,40 @@ void do_craft(struct char_data *ch, char *arg, int cmd)
 
 }   
 
+void make_arrow(craft_event* event, int success)
+{
+    struct obj_data*	obj;
+    struct char_data*	ch = FindChar(event->player);
+    
+    if(!ch)
+	return;
+    
+    if(success)
+    {
+	/* build the final result */
+	if(!(obj = make_object(6659, VIRTUAL)))
+	{
+	    log("Serious screwup in do_fletchery");
+	    return; 
+	}
+
+	obj->cost_per_day = GET_MAX_LEVEL(ch);
+	obj->cost = GET_MAX_LEVEL(ch);
+	obj->value[0] = 70 - 
+	    GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 100;
+	obj->value[1] = 3 +
+	    GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 1000;
+	obj->value[2] = obj->value[1];
+	obj->value[3] = 1;
+
+	obj_to_char(obj, ch);
+    }
+    else
+    {
+	LearnFromMistake(ch, SKILL_FLETCHERY, 1);
+    }
+}
+
 void do_fletchery(struct char_data *ch, char *argument, int command)
 {
     static craft_stage	fletchery_stages[] =
@@ -488,24 +522,42 @@ void do_fletchery(struct char_data *ch, char *argument, int command)
   
     extract_obj(obj);
 
-    /* build the final result */
-    if(!(obj = make_object(6659, VIRTUAL)))
+    // drag out the actual construction    
+    start_craft(0, ch, fletchery_stages, make_arrow, NULL);
+}
+
+void make_bow(craft_event* event, int success)
+{
+    struct obj_data*	obj;
+    struct char_data*	ch = FindChar(event->player);
+    
+    if(!ch)
+	return;
+    
+    if(success)
     {
-	log("Serious screwup in do_fletchery");
-	return; 
+	/* build the final result */
+	if(!(obj = make_object(6657, VIRTUAL)))
+	{
+	    log("Serious screwup in do_bowyery.");
+	    return;
+	}
+
+	obj->cost_per_day = GET_MAX_LEVEL(ch) * 100;
+	obj->value[0] = GET_STR(ch);
+	obj->value[1] = MIN(GET_STR(ch),
+			    GET_MAX_LEVEL(ch) *
+			    ch->skills[SKILL_BOWYERY].learned
+			    / 500);
+	obj->value[2] = obj->value[1];
+	obj->value[3] = 1;
+
+	obj->weight = 7 + number(1, 3);
+
+	obj_to_char(obj, ch);
     }
-
-    obj->cost_per_day = GET_MAX_LEVEL(ch);
-    obj->cost = GET_MAX_LEVEL(ch);
-    obj->value[0] = 70 - 
-	GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 100;
-    obj->value[1] = 3 +
-	GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 1000;
-    obj->value[2] = obj->value[1];
-    obj->value[3] = 1;
-
-    // drag out the actual construction
-    start_craft(0, ch, fletchery_stages, obj);
+    else
+	LearnFromMistake(ch, SKILL_BOWYERY, 1);
 }
 
 void do_bowyery(struct char_data *ch, char *argument, int command)
@@ -522,7 +574,7 @@ void do_bowyery(struct char_data *ch, char *argument, int command)
 	    "$n stomps around in disgust.",
 
 	    "You carefully look around and pick out an appropriate limb.\n\r",
-	    "$n slides $s hands carefully cuts a long limb from its trunk."
+	    "$n carefully cuts a long limb from its trunk."
 	},
 
 	{
@@ -554,35 +606,17 @@ void do_bowyery(struct char_data *ch, char *argument, int command)
 	    0,			0,			0
 	    }
     };
-    struct obj_data *obj;
 
     if (!can_do(ch, SKILL_BOWYERY, FALSE))
 	return;
 
     if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) 
     {
-	send_to_char("What are you going to do, make a bow out of stone?\n\r", 
-		     ch);
+	send_to_char("What are you going to do, make a stone bow?\n\r", ch);
 	return;
     }
 
-    if(!(obj = make_object(6657, VIRTUAL)))
-    {
-	log("Serious screwup in do_bowyery.");
-	return;
-    }
-
-    obj->cost_per_day = GET_MAX_LEVEL(ch) * 100;
-    obj->value[0] = GET_STR(ch);
-    obj->value[1] = MIN(GET_STR(ch),
-			GET_MAX_LEVEL(ch) * ch->skills[SKILL_BOWYERY].learned
-			/ 500);
-    obj->value[2] = obj->value[1];
-    obj->value[3] = 1;
-
-    obj->weight = 7 + number(1, 3);
-
-    start_craft(0, ch, bow_stages, obj);
+    start_craft(0, ch, bow_stages, make_bow, NULL);
 }  
 
 
