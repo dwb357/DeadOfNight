@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/08 05:46:42 $
-*  $Revision: 1.39 $
+*  $Author: dwb $
+*  $Date: 2002/11/08 19:21:06 $
+*  $Revision: 1.40 $
  */
 
 #include "system.h"
@@ -128,7 +128,7 @@ void event_t::process_all(long when, bool pulse) {
         event->m_queue = 0;
         event->handle(when);
 
-        ring_log(NULL,"processed event - %s\n");
+        ring_log(NULL,"processed event - %s\n", buf);
     }
 }
 
