@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:56:19 $
-*  $Revision: 1.55 $
+*  $Date: 2000/01/17 19:59:55 $
+*  $Revision: 1.56 $
 */
 
 #include "config.h"
@@ -90,7 +90,7 @@ obj_data* make_object(int nr, int type)
     else
 	rl = nr;
 
-    if((rl < 0) || (rl > (int) obj_index.size()))
+    if((rl < 0) || (rl >= (int) obj_index.size()))
 	return NULL;
     
     if(!obj_index[rl].proto)

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:14 $
-*  $Revision: 1.75 $
+*  $Author: smith $
+*  $Date: 2001/04/22 06:18:37 $
+*  $Revision: 1.76 $
  */
 
 #include "config.h"
@@ -102,7 +102,7 @@ char_data* make_mobile(int nr, int type)
     else
 	rl = nr;
     
-    if((rl < 0) || (rl > (int) mob_index.size()))
+    if((rl < 0) || (rl >= (int) mob_index.size()))
 	return NULL;
 
     if(!mob_index[rl].proto)
