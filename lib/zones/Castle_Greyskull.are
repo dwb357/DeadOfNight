@@ -205,6 +205,10 @@ D1
 ~
 ~
 55 8003 8008
+D3
+~
+~
+47 8003 8049
 P
 house
 S
@@ -519,7 +523,7 @@ D5
 S
 #8032
 Behind the Bookcase~
-  You've found a small room behind the bookcase.  It has s chair and a
+  You've found a small room behind the bookcase.  It has a chair and a
 small shelf with books on it.  You squint to see the titles of the books. 
 You can't read most of them, but you barely make out one..."Sorcerer
 Zifnab's Tome of Magic".
@@ -765,6 +769,19 @@ D5
 ~
 0 0 8047
 S
+#8049
+Vault~
+You've entered a large room dimly lit by glowing orbs along the wall. 
+The walls and floor are the same stone that the rest of the castle is
+made of.  It appears to be some sort of store room where great wealth has
+been safely stashed away.
+~
+0 584 0
+D1
+~
+~
+47 8003 8010
+S
 #MOBILES
 #8000
 snake beast slitherak~
@@ -868,7 +885,7 @@ An elegant bow with a dragon's head carved into leans against the wall.~
 L
 30
 #8001
-zifnab's tome magick book~
+zifnab's tome magic book~
 a large leather bound book~
 A large leather bound book sits on the shelf.~
 ~
@@ -876,15 +893,19 @@ A large leather bound book sits on the shelf.~
 0 0 0 0
 10 100000 12000
 A
-12 30
+12 50
 A
 9 5
+A
+4 2
+A
+3 2
 E
 book tome zifnab's leather~
 You see a book entitled "Sorcerer Zifnab's Tome of Magic".
 ~
 L
-35
+75
 #8002
 castle greyskull key~
 a key ~
@@ -902,7 +923,7 @@ a small key~
 A small key vibrates about the floor.
 ~
 ~
-18 2 0 0
+18 2 1 0
 0 0 0 0
 1 0 0
 L
@@ -1009,7 +1030,8 @@ M 0 8002 1 8006    ;Cook
 M 0 8003 2 8007    ;Servant
 G 1 8004 4 8003    ;Give dried meat to the servant
 M 0 8004 2 8005    ;Maid
-O 0 8001 1 8032    ;Tome of magic
+X 0 8001 8032	   ;remove the tome if it's there
+O 0 8001 100 8032    ;Tome of magic
 O 0 8004 4 8027    ;Stick of meat
 D 0 8004 0 2
 D 0 8005 2 2

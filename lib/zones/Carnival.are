@@ -961,8 +961,8 @@ This knight looks rather valiant.  He is here to test his strength
 against the other competitors.
 ~
 194 0 -300 L 1
-18 3 3 18d8+190 2d8+9
-2400 15000
+15 6 6 15d8+123 2d8+6
+1400 15000
 7 7 1
 The knight sneers at you and says "You call yourself competition?
 ~
@@ -1229,6 +1229,17 @@ A well made mandolin lies here
 25 16 16385 0
 2 0 0 0
 7 100 0
+#7501
+dagger throw~
+A dagger of throwing~
+A small dagger lays almost hidden on the ground.
+~
+~
+5 0 49153 0
+0 2 9 1
+5 9000 6000
+L
+10
 #ZONE
 #50
 Carnival~
@@ -1359,6 +1370,7 @@ M 0 7501 40 7536          ; a visitor
 M 0 7517 40 7536          ; a spectator
 M 0 7517 40 7536          ; a spectator
 M 0 7530 1 7537           ; a knife thrower
+E 1 7501 100 16		  ; wield the throwing knife
 M 0 7531 5 7537           ; a knife throwers' target
 M 0 7531 5 7537           ; a knife thrower's target
 M 0 7532 10 7535          ; a merchant
