@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/10/18 23:16:51 $
-*  $Revision: 1.54 $
+*  $Date: 2001/04/18 19:15:52 $
+*  $Revision: 1.55 $
 */
 #include "config.h"
 
@@ -537,7 +537,65 @@ void bardic_event_t::process(int now)
 	delete this;
 	return;
     }
-     
+    room_data* room = real_roomp( ch->in_room );
+
+// Sadis
+// SILENCE squashes active songs
+    if( room ) {
+      if( IS_SET( room->room_flags, SILENCE ) ) {
+        act("You try to sing, but nothing comes out.", FALSE, ch, NULL, NULL, TO_CHAR);
+        act("$n mouthes the words to a song.", FALSE, ch, NULL, NULL, TO_ROOM);
+        delete this;
+	return;
+      }     
+    }
+// Minimum position of our song should probably be enforced while singing
+// in addition to when we try to sing.
+    // appropriate position?
+    if(!IS_SET(m_song->minimum_position, 1 << GET_POS(ch)))
+    {
+        switch(GET_POS(ch)) {
+        case POSITION_SLEEPING :
+            send_to_char("You dream of being a great bard.\n\r", ch);
+            delete this;
+            return;
+            break;
+        case POSITION_RESTING :
+            send_to_char("You can't concentrate enough while resting.\n\r",ch);
+            delete this;
+            return;
+            break;
+        case POSITION_SITTING :
+            send_to_char("You can't do this sitting!\n\r", ch);
+            delete this;
+            return;
+            break;
+        default:
+            send_to_char("It seems like you're in pretty bad shape!\n\r",ch);
+            delete this;
+            return;
+            break;
+        }
+        return;
+      }
+
+    if(MOUNTED(ch) && !IS_SET(m_song->minimum_position, whMounted))
+    {
+        send_to_char("You can't concentrate aboard this beast.\n\r",
+                     ch);
+	delete this;
+        return;
+    }
+
+
+   // violent action in peaceful room?  if so, should probably quit
+    if(IS_SET(m_song->targets, TAR_VIOLENT) &&
+       check_peaceful(ch, "Impolite actions are banned here.\n\r"))
+    {
+	delete this;
+        return;
+    }
+
     unhide(ch);				// can't perform AND hide...
  
     // charge mana on the first line of each song
