@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/10/25 07:49:33 $
-*  $Revision: 1.119 $
+*  $Date: 1998/11/05 01:33:17 $
+*  $Revision: 1.120 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2281,11 +2281,11 @@ void do_where(char_data *ch, char *argument, int cmd)
 		vnum = atoi(name);
 	}
   
-	if(!vnum)
+ 	if(!vnum)
 	{
 	    EACH_CHARACTER(i)
 	    {
-		if (isname(name, GET_REAL_NAME(i)) && CAN_SEE(ch, i))
+		if (isname(name, GET_IDENT(i)) && CAN_SEE(ch, i))
 		{
 		    if ((i->in_room != NOWHERE) &&
 			(IS_GOD(ch) ||
