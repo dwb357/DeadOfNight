@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/12 00:16:37 $
-*  $Revision: 1.23 $
+*  $Date: 1998/02/02 08:09:04 $
+*  $Revision: 1.24 $
 */
 #include "config.h"
 
@@ -226,8 +226,9 @@ void do_melt(struct char_data *ch, char *arg, int cmd)
   for(obj = mob->carrying; obj; obj = nextobj) { /* dump any items on  */
     nextobj = obj->next_content;                 /* the player in room */
     obj_from_char(obj);
-    obj_to_room(obj, mob->in_room);
+    obj_to_room(obj, ch->in_room);
   }
+
   if (GET_GOLD(mob)>0) {
     obj_to_room(create_money(GET_GOLD(mob)), mob->in_room);
     GET_GOLD(mob)=0;
