@@ -193,7 +193,8 @@ room_proc_associations[] =
     MAKE_PROC(pray_for_items, interestCommand),
     MAKE_PROC(room_saver, interestDropped | interestPicked | interestDelete | interestCreate),
     MAKE_PROC(womb, interestCommand | interestHuh | interestEnter | interestCreate | interestLeft),
-    MAKE_PROC(lunar_boat, interestInit | interestCommand)
+    MAKE_PROC(lunar_boat, interestInit | interestCommand),
+    MAKE_PROC(kill_shift, interestCommand)
     };
 const int	room_proc_count = (sizeof(room_proc_associations) /
 				   sizeof(*room_proc_associations));

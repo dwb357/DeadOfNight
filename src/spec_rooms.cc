@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 05:28:56 $
-*  $Revision: 1.36 $
+*  $Date: 1997/10/04 19:09:25 $
+*  $Revision: 1.37 $
 */
 #include "config.h"
 
@@ -773,4 +773,15 @@ int lunar_boat(struct room_data* rp, struct char_data *ch,
     }
 
     return FALSE;
+}
+
+int kill_shift(struct room_data* rp, struct char_data *ch,
+	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+     if(type == occurCommand && cmd == 381)
+     {
+	 send_to_char("A strange force holds your cells in place.\n\r", ch);
+	 return TRUE;
+     }
+     return FALSE;
 }

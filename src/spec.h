@@ -257,6 +257,8 @@ int diablo_gate(struct room_data* targ,  struct char_data* ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int lunar_boat(struct room_data* rp, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int kill_shift(struct room_data* rp, struct char_data *ch,
+	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* for scripts */
 int script_special(game_data *targ, char_data *ch, OccurType type,
