@@ -553,6 +553,9 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
     struct char_data *mob, *target;
     int room = ch->in_room;
 
+    // save away characters immunities
+    dword ch_immune = ch->immune;
+
     if (!IS_PC(ch))
 	return;
 
@@ -607,6 +610,9 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
 	stop_follower(ch, false);
     stop_all_followers(ch);
 
+    // SwitchStuff copies immunities, so save mob's immunities away
+    dword mob_immune = mob->immune;
+
     SwitchStuff(ch, mob);
 
     /* put the char's original form in storage */ 
@@ -643,6 +649,13 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
     mob->max_move = ch->max_move;
     mob->move = ch->move;
     
+    // they get to keep any immunites they had before they shifted
+    mob->immune = ch_immune;
+
+    // they get resistances for any immunities the target has that the
+    // shifter didn't originally have
+    mob->resist |= mob_immune & ~ch_immune;
+
     GET_POS(mob) = POSITION_STANDING;
 
     char_to_room(mob, room);
