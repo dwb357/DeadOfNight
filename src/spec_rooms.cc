@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: egreen $
-*  $Date: 1997/08/22 04:08:51 $
-*  $Revision: 1.31 $
+*  $Date: 1997/08/22 04:25:42 $
+*  $Revision: 1.32 $
 */
 #include "config.h"
 
@@ -765,7 +765,8 @@ int lunar_boat(struct room_data* rp, struct char_data *ch,
 
 		char_from_room(ch);
 		char_to_room(ch, sp->extra);
-
+		do_look(ch, "", 15);
+		
 		return TRUE;
 	    }
 	break;
