@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/28 19:37:41 $
-*  $Revision: 1.40 $
+*  $Date: 1999/06/29 20:20:10 $
+*  $Revision: 1.41 $
 */
 
 void slog(const char* str);
@@ -180,6 +180,10 @@ inline bool IsStarved(char_data* ch) {
 
 inline bool IsParched(char_data* ch) {
     return IS_NPC(ch) ? false : ch->conditions[THIRST] == 0;
+}
+
+inline bool IsDrunk(char_data* ch) {
+    return ch->conditions[DRUNK] > 0;
 }
 
 int get_raw_con(char_data* ch);
