@@ -4,8 +4,8 @@ kluennh high warrior guildmaster~
 Kluennh the warrior~
 Kluennh, the warrior guildmaster, is here instructing students.
 ~
-This is the great Kluennh, huge and strong, and bulging with muscle.
-Several scars across his body attest to the might warrior life Kluennh
+This is the great Kluennh, huge, strong, and bulging with muscle. 
+Several scars across his body attest to the mighty warrior life Kluennh
 has led.
 ~
 3 0 0 A 4
@@ -50,7 +50,7 @@ You meet a beholder's deadly gaze!
 ~
 It has a large central eye that projects an anti-magic ray and ten eye
 stalks atop the round body which can do anything from charm you to
-disintegrate you. Beholders are not known for their personality.
+disintegrate you.  Beholders are not known for their personality.
 ~
 35 1073741824 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -70,8 +70,8 @@ the lamia~
 A strange lamia stands here waiting for her next meal. 
 ~
 This is a creature with the upper torso of a beautiful woman, but the
-lower body of a four-legged beast. She licks her lips as she looks at you
-greedily.
+lower body of a four-legged beast.  She licks her lips as she looks at
+you greedily.
 ~
 100 0 -300 L 0
 10 11 11 10d8+41 1d8+6
@@ -92,7 +92,7 @@ mimic chest~
 the mimic~
 A strong chest lies in one corner of the room.
 ~
-A strong, wooden chest bound with iron straps and a heavy pad-lock on the
+A strong, wooden chest bound with iron straps and a heavy padlock on the
 front.
 ~
 2 4 10 A 1
@@ -196,7 +196,7 @@ the stone golem~
 In the corner you see a large, stone golem faithfully standing watch.
 ~
 It is a big chunk of rock that has been magically formed into a giant
-stone creature. He stands here still guarding the city.
+stone creature.  He stands here still guarding the city.
 ~
 2 0 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -214,8 +214,8 @@ the lamia~
 A strange lamia stands here waiting for her next meal. 
 ~
 This is a creature with the upper torso of a beautiful woman, but the
-lower body of a four-legged beast. She licks her lips as she looks at you
-greedily.
+lower body of a four-legged beast.  She licks her lips as she looks at
+you greedily.
 ~
 100 0 -300 L 0
 10 11 11 10d8+41 1d8+6
@@ -754,9 +754,9 @@ A small, engraved ivory seal lies here.
 #ROOMS
 #2238
 The Grand Gates of Old Thalos~
-  You stand in the archway of a gigantic stone archway.  The two steel
-gates have been forced open and have rusted in place.  A hollow gust of
-wind blows by you into the deserted, and seemingly destroyed, city. 
+  You stand in a gigantic stone archway.  The two steel gates have been
+forced open and have rusted in place.  A hollow gust of wind blows by you
+into the deserted, and seemingly destroyed, city. 
 ~
 35 0 1
 D1
@@ -773,10 +773,10 @@ the streets. You see strange beasts stalking the shadows.
 S
 #2239
 Main Street~
-  This was once a magnificent street, but now is in total ruin.
-The streets are barren and windswept and the silence is unending.
-To the south you see a ruined cottage while north leads into a dark
-back alley. Howls and screams echo through the deserted city. 
+  This was once a magnificent street, but now is in total ruin.  The
+streets are barren and windswept and the silence is unending.  To the
+south you see a ruined cottage while north leads into a dark back alley.
+Howls and screams echo through the deserted city. 
 ~
 35 0 1
 D0
@@ -802,12 +802,11 @@ Main Street lies this way.
 S
 #2240
 Main Street~
-  This was once a magnificent street, but now is in total ruin.
-The streets are barren and windswept and the silence is unending.
-On one side is a collapsed house while on the other is the entrance
-to a large ruined mansion.  Eerie sounds echo within the mansion.
-Near the center of town you see a large domed building, relatively
-intact. 
+  This was once a magnificent street, but now is in total ruin.  The
+streets are barren and windswept and the silence is unending.  On one
+side is a collapsed house while on the other is the entrance to a large
+ruined mansion.  Eerie sounds echo within the mansion.  Near the center
+of town you see a large domed building, relatively intact. 
 ~
 35 0 1
 D0
@@ -831,12 +830,11 @@ A withered garden path lies this way.
 0 0 2241
 S
 #2241
-A garden path~
-  A circular path surrounds a magnificent domed temple in the center
-of the city.  Flowers have withered away and the once lush trees are
-bare. Vines and ivy snake up the sides of the temple and entangle
-themselves around your feet.  A sudden volley of howls pierces the
-air. 
+A Garden Path~
+  A circular path surrounds a magnificent domed temple in the center of
+the city.  Flowers have withered away and the once lush trees are bare.
+Vines and ivy snake up the sides of the temple and entangle themselves
+around your feet.  A sudden volley of howls pierce the air. 
 ~
 35 0 1
 D0
@@ -862,11 +860,11 @@ doorway as well as a few holes in the ceiling.
 0 0 2288
 S
 #2242
-A garden path~
-  A circular path surrounds a magnificent domed temple in the center
-of the city.  Flowers have withered away and the once lush trees are
-bare. Vines and ivy snake up the sides of the temple and entangle
-themselves around your feet. 
+A Garden Path~
+  A circular path surrounds a magnificent domed temple in the center of
+the city.  Flowers have withered away and the once lush trees are bare. 
+Vines and ivy snake up the sides of the temple and entangle themselves
+around your feet. 
 ~
 35 0 1
 D0
@@ -892,11 +890,11 @@ The garden path continues around the building.
 0 0 2243
 S
 #2243
-A garden path~
-  A circular path surrounds a magnificent domed temple in the center
-of the city.  Flowers have withered away and the once lush trees are
-bare. Vines and ivy creep up the sides of the temple and entangle
-themselves around your feet. 
+A Garden Path~
+  A circular path surrounds a magnificent domed temple in the center of
+the city.  Flowers have withered away and the once lush trees are bare. 
+Vines and ivy creep up the sides of the temple and entangle themselves
+around your feet. 
 ~
 35 0 1
 D0
@@ -922,11 +920,11 @@ What looks like a market place lies this way.
 0 0 2245
 S
 #2244
-A garden path~
-  A circular path surrounds a magnificent domed temple in the center
-of the city.  Flowers have withered away and the once lush trees are
-bare. Vines and ivy creep up the sides of the temple and entangle
-themselves around your feet. 
+A Garden Path~
+  A circular path surrounds a magnificent domed temple in the center of
+the city.  Flowers have withered away and the once lush trees are bare. 
+Vines and ivy creep up the sides of the temple and entangle themselves
+around your feet. 
 ~
 35 0 1
 D0
@@ -952,7 +950,7 @@ The garden path continues around the building.
 0 0 2243
 S
 #2245
-The market place~
+The Market Place~
   You stand in the middle of a large square lined on each side with
 baskets, carts, and stands of all shapes and sizes.  Abandoned, these
 little shops still contain some of their goods once sold to a demanding
@@ -983,7 +981,7 @@ The market place continues.
 0 0 2246
 S
 #2246
-The market place~
+The Market Place~
   You stand at the end of the market square.  Stands and carts line each
 side, filled with remnants of fine foods and exquisite goods.
 ~
@@ -1006,10 +1004,9 @@ stand.  It lies totally bare.
 0 0 2255
 S
 #2247
-A side street~
-  This small side street leads east and west into back alleys while
-to the south you see the temple.  The incessant howling tears at your
-mind. 
+A Side Street~
+  This small side street leads east and west into back alleys while to
+the south you see the temple.  The incessant howling tears at your mind. 
 ~
 35 0 1
 D1
@@ -1026,12 +1023,12 @@ D3
 0 0 2266
 S
 #2248
-A side street~
-  You are in the common section of the city.  Ruined buildings made
-of clay and stone is all the view has to offer.  Most of these homes
-are nothing but piles of rubble, but some look almost safe enough
-to venture into.  The street continues north and south and buildings
-line the street. 
+A Side Street~
+  You are in the common section of the city.  Ruined buildings made of
+clay and stone are all the view has to offer.  Most of these homes are
+nothing but piles of rubble, but some look almost safe enough to venture
+into.  The street continues north and south and buildings line the
+street. 
 ~
 35 0 1
 D0
@@ -1054,11 +1051,10 @@ A small clay dwelling sits here.
 0 0 2264
 S
 #2249
-A side street~
-  This small side street leads away from the garden path to the
-south. Around you stand large piles or rubble where the houses of
-commoners used to be.  A lone howl makes you worry greatly about your
-safety here. 
+A Side Street~
+  This small side street leads away from the garden path to the south. 
+Around you stand large piles or rubble where the houses of commoners used
+to be.  A lone howl makes you worry greatly about your safety here. 
 ~
 35 0 1
 D0
@@ -1082,12 +1078,12 @@ Here lies a small stone house with a thatched roof.
 0 0 2265
 S
 #2250
-A side street~
+A Side Street~
   This small side street leads south away from the temple into the
-business section of town.  The destruction that leveled this city
-was not biased; these important looking buildings have been almost
-totally destroyed.  There is a hole in the wall of a very large
-structure to the east. 
+business section of town.  The destruction that leveled this city was not
+biased; these important looking buildings have been almost totally
+destroyed.  There is a hole in the wall of a very large structure to the
+east. 
 ~
 35 0 1
 D0
@@ -1112,11 +1108,11 @@ anvils.
 0 0 2259
 S
 #2251
-A side street~
+A Side Street~
   This small side street is lined with the remains of once great
-buildings.  To the north is a dark, foreboding structure while to
-the south lies the entrance to a small tavern.  The street continues
-north and south. 
+buildings.  To the north is a dark, foreboding structure while to the
+south lies the entrance to a small tavern.  The street continues north
+and south. 
 ~
 35 0 1
 D0
@@ -1143,9 +1139,9 @@ nature makes you wonder about its' origins.
 0 0 2257
 S
 #2252
-A side street~
-  You are at the end of a long street leading to the center of the
-city. A long dark alley runs east and west. 
+A Side Street~
+  You are at the end of a long street leading to the center of the city. 
+A long dark alley runs east and west. 
 ~
 35 0 1
 D0
@@ -1162,7 +1158,7 @@ D3
 0 0 2256
 S
 #2253
-Under a ruined watchtower~
+Under a Ruined Watchtower~
   You stand at the base of a tall watchtower built to protect the city
 from invaders.  From the looks of things, it did not do a good job. 
 ~
@@ -1181,9 +1177,9 @@ D4
 0 0 2285
 S
 #2254
-A back alley~
-  This alley leads to the rear of what used to be a meat stand.
-You wince at the stench.  South is one of the city watchtowers. 
+A Back Alley~
+  This alley leads to the rear of what used to be a meat stand.  You
+wince at the stench.  South is one of the city watchtowers. 
 ~
 35 0 1
 D0
@@ -1198,11 +1194,11 @@ A tall watchtower stands a silent vigil over the city.
 0 0 2253
 S
 #2255
-The meat stand~
-  A large stand has been set up here with metal hooks and wooden
-racks in the background.  Hanging on the hooks are very small scraps
-of meat and other game.  This stand is relatively empty, and a sudden
-burst of howling and screaming makes you realize why this is so. 
+The Meat Stand~
+  A large stand has been set up here with metal hooks and wooden racks in
+the background.  Hanging on the hooks are very small scraps of meat and
+other game.  This stand is relatively empty, and a sudden burst of
+howling and screaming makes you realize why this is so. 
 ~
 35 0 1
 D0
@@ -1221,9 +1217,9 @@ D2
 0 0 2254
 S
 #2256
-A back alley~
-  A narrow alley leads east to a wider street and west to one of the
-city watchtowers. 
+A Back Alley~
+  A narrow alley leads east to a wider street and west to one of the city
+watchtowers. 
 ~
 35 0 1
 D1
@@ -1238,12 +1234,12 @@ A tall watchtower stands a silent vigil over the city.
 0 0 2253
 S
 #2257
-The guild house~
-  You are standing in what once was this city's ONLY guild
-house. Tables and chairs have been smashed and broken weapons lie
-strewn about the floor as if some massive battle had taken place here.
-Draped along the back wall is a tattered, jet-black banner with the
-symbol of the Darkside set upon it. 
+The Guild House~
+  You are standing in what once was this city's ONLY guild house.  Tables
+and chairs have been smashed and broken weapons lie strewn about the
+floor as if some massive battle had taken place here.  Draped along the
+back wall is a tattered, jet-black banner with the symbol of the Darkside
+set upon it. 
 ~
 35 8 1
 D1
@@ -1253,10 +1249,10 @@ A small side street runs past the building.
 0 0 2251
 S
 #2258
-The produce stand~
-  A large cart sits here carrying rotted fruit and vegetables.
-Flies swarm all about what seems to be the last remaining bits of food
-left in the city. 
+The Produce Stand~
+  A large cart sits here carrying rotted fruit and vegetables.  Flies
+swarm all about what seems to be the last remaining bits of food left in
+the city. 
 ~
 35 0 1
 D0
@@ -1271,7 +1267,7 @@ A strong stench emanates from the meat stand next to you.
 0 0 2255
 S
 #2259
-The smithy~
+The Smithy~
   In here you find tools and anvils used to make various weapons and
 items.  The walls have been stripped clean and only a few incomplete
 pieces of armor and weaponry are left. 
@@ -1284,11 +1280,11 @@ A small side street runs past the building.
 0 0 2250
 S
 #2260
-The tapestry stand~
-  Tattered and torn tapestries and rugs lie heaped in piles.
-Fancy robes and various articles of clothing are now just rags.
-You stare at the strange piles for a long time until a piercing howl
-makes you think these might be beds. 
+The Tapestry Stand~
+  Tattered and torn tapestries and rugs lie heaped in piles.  Fancy robes
+and various articles of clothing are now just rags.  You stare at the
+strange piles for a long time until a piercing howl makes you think these
+might be beds. 
 ~
 35 0 1
 D0
@@ -1307,9 +1303,9 @@ The market place is deserted.
 0 0 2246
 S
 #2261
-A back alley~
-  A narrow alley leads north to one of the city watchtowers while to
-the south there lies a market stand full of torn clothes and rugs. 
+A Back Alley~
+  A narrow alley leads north to one of the city watchtowers while to the
+south there lies a market stand full of torn clothes and rugs. 
 ~
 35 0 1
 D0
@@ -1323,9 +1319,9 @@ D2
 0 0 2260
 S
 #2262
-Under the watchtower~
-  You stand under one of the city watchtowers built to protect the
-city from invaders.  Obviously, it failed. 
+Under the Watchtower~
+  You stand under one of the city watchtowers built to protect the city
+from invaders.  Obviously, it failed. 
 ~
 35 0 1
 D1
@@ -1343,10 +1339,10 @@ Above you looms a tall watchtower.
 0 0 2284
 S
 #2263
-The jewelry stand~
-  A table has been tipped over, spilling fine jewelry and gems across
-the market place.  Most of these trinkets are battered and tarnished
-and few would have any value anymore. 
+The Jewelry Stand~
+  A table has been tipped over, spilling fine jewelry and gems across the
+market place.  Most of these trinkets are battered and tarnished and few
+would have any value anymore. 
 ~
 35 0 1
 D2
@@ -1361,7 +1357,7 @@ Next to you is a stand full of ruined clothes and rugs.
 0 0 2260
 S
 #2264
-A ruined clay dwelling~
+A Ruined Clay Dwelling~
   This was once a very plain house with nothing more than a few chairs
 and a bed.  A cold fireplace suggests that the city has been abandoned
 for quite a while.  Almost nothing remains of this humble abode. 
@@ -1374,10 +1370,10 @@ Outside is a small side street.
 0 0 2248
 S
 #2265
-A collapsed stone dwelling~
-  This small house has completely collapsed upon itself leaving piles
-of debris here and there.  A few rafters still stand with thatched
-straw hanging down and a hot wind gusts through the hollow dwelling. 
+A Collapsed Stone Dwelling~
+  This small house has completely collapsed upon itself leaving piles of
+debris here and there.  A few rafters still stand with thatched straw
+hanging down and a hot wind gusts through the hollow dwelling. 
 ~
 35 0 1
 D1
@@ -1387,9 +1383,9 @@ A small side street runs past the house.
 0 0 2249
 S
 #2266
-A back alley~
-  A narrow alley leads east to one of the city watchtowers and west
-to a small side street. 
+A Back Alley~
+  A narrow alley leads east to one of the city watchtowers and west to a
+small side street. 
 ~
 35 0 1
 D1
@@ -1402,11 +1398,11 @@ D3
 0 0 2262
 S
 #2267
-An abandoned shop~
-  From the outside this place looks like an ordinary pile of rubble,
-but inside these cramped quarters you discover what used to be a shop
-filled with armor, weapons, and various other goods.  A small sign
-flutters in the wind. 
+An Abandoned Shop~
+  From the outside this place looks like an ordinary pile of rubble, but
+inside these cramped quarters you discover what used to be a shop filled
+with armor, weapons, and various other goods.  A small sign flutters in
+the wind. 
 ~
 35 8 1
 D3
@@ -1417,12 +1413,12 @@ A small side street runs past the shop.
 S
 #2268
 The Tavern of the Sun~
-  A glorious place in it's prime, this tavern now lies in ruin; tables
-and chairs are broken scattered, bottles and glasses shattered, and
-a small performance stage crushed.  Musical instruments and personal
-belongings lie under the rubble, but the people they once belonged to
-are not with them.  Looking up you see that the entire second floor
-and roof has fallen in, leaving a gaping hole above. 
+  A glorious place in its prime, this tavern now lies in ruin; tables and
+chairs are broken and scattered, bottles and glasses shattered, and a
+small performance stage crushed.  Musical instruments and personal
+belongings lie under the rubble, but the people they once belonged to are
+not with them.  Looking up you see that the entire second floor and roof
+has fallen in, leaving a gaping hole above. 
 ~
 35 0 1
 D3
@@ -1432,13 +1428,12 @@ A small side street runs past the tavern.
 0 0 2251
 S
 #2269
-South wing of the city hall~
-  You stand in a large room attached to this end of the hallway
-which leads back north to the reception area.  Pedestals and columns
-have fallen and most of the valuable items have been taken, leaving
-worthless debris.  A few chairs have survived, as well as a large
-curved desk.  To the east is a vine-covered archway leading out into
-a private courtyard. 
+South Wing of the City Hall~
+  You stand in a large room attached to this end of the hallway which
+leads back north to the reception area.  Pedestals and columns have
+fallen and most of the valuable items have been taken, leaving worthless
+debris.  A few chairs have survived, as well as a large curved desk.  To
+the east is a vine-covered archway leading out into a private courtyard. 
 ~
 35 8 1
 D0
@@ -1452,12 +1447,12 @@ D1
 0 0 2272
 S
 #2270
-The city hall~
-  This is the main reception area of Thalos' city hall.  The walls
-have been charred and scored massively and debris is spread from wall
-to wall.  A large gaping hole in the west wall allows you to see out
-to one of the city's side streets.  Obviously no one will be seeing
-you through today.  Hallways lead south and east. 
+The City Hall~
+  This is the main reception area of Thalos' city hall.  The walls have
+been charred and scored massively and debris is spread from wall to wall.
+A large gaping hole in the west wall allows you to see out to one of the
+city's side streets.  Obviously no one will be seeing you through today. 
+Hallways lead south and east. 
 ~
 35 72 1
 D0
@@ -1481,12 +1476,12 @@ D3
 0 0 2250
 S
 #2271
-East wing of the city hall~
-  Here lies the remnants of a fancy office, possibly the mayor's.
-A few withered plants and broken pieces of furniture make this place
-anything but fancy, though.  The only thing remaining intact here is a
-large glass cabinet.  A long hallway leads west back to the reception
-area and an ivy-covered archway leads south into a private courtyard. 
+East Wing of the City Hall~
+  Here lies the remnants of a fancy office, possibly the mayor's.  A few
+withered plants and broken pieces of furniture make this place anything
+but fancy, though.  The only thing remaining intact here is a large glass
+cabinet.  A long hallway leads west back to the reception area and an
+ivy-covered archway leads south into a private courtyard. 
 ~
 35 8 1
 D2
@@ -1499,14 +1494,14 @@ D3
 0 0 2270
 S
 #2272
-The private gardens and courtyard of Thalos~
+The Private Gardens and Courtyard of Thalos~
   What a shame that this mass destruction also touched this once
-beautiful place.  The temple's garden path has nothing on this
-garden. Flowers and trees have been smashed into the ground and lawn
-benches thrown through walls.  A large marble fountain in the center
-of the courtyard still stands, though, defying any attempts to destroy
-its beauty.  Above stands the remnants of one of the watchtowers.
-Archways north and west lead back into the city hall. 
+beautiful place.  The temple's garden path has nothing on this garden. 
+Flowers and trees have been smashed into the ground and lawn benches
+thrown through walls.  A large marble fountain in the center of the
+courtyard still stands, though, defying any attempts to destroy its
+beauty.  Above stands the remnants of one of the watchtowers.  Archways
+north and west lead back into the city hall. 
 ~
 35 0 1
 D0
@@ -1519,10 +1514,10 @@ D3
 0 0 2269
 S
 #2273
-A small guard house~
-  This was once the barracks for Thalos' cityguards.  Now just an
-empty shell, this small shack still stands guarding the entrance both
-to the city and to the city hall. 
+A Small Guard House~
+  This was once the barracks for Thalos' cityguards.  Now just an empty
+shell, this small shack still stands guarding the entrance both to the
+city and to the city hall. 
 ~
 35 0 1
 D0
@@ -1532,10 +1527,10 @@ Main street runs by this building.
 0 0 2239
 S
 #2274
-A collapsed home~
-  All that's left of this house is a few scattered piles of rubble and
-a very large blast crater.  Obviously someone or something important
-was once housed here.  A shrieking howl chills your blood. 
+A Collapsed Home~
+  All that's left of this house is a few scattered piles of rubble and a
+very large blast crater.  Obviously someone or something important was
+once housed here.  A shrieking howl chills your blood. 
 ~
 35 0 1
 D2
@@ -1545,8 +1540,8 @@ Main street runs past this ruined home.
 0 0 2240
 S
 #2275
-A tall dwelling~
-  This seems to be the tallest structure remaining in the city. At one
+A Tall Dwelling~
+  This seems to be the tallest structure remaining in the city.  At one
 time this could have been an inn of some sort, but now it's just a mess.
 The back wall as been completely knocked down revealing an entrance into
 another building through yet another collapsed wall. Between the two
@@ -1568,13 +1563,13 @@ D4
 0 0 2283
 S
 #2276
-A small shack~
-  This cramped dwelling could not have housed more than one person.
-Now with the back wall missing, it could hold many more.  Looking
-around you find broken shelves and workbenches with various vials and
-pouches spilling contents all across the floor.  This was possibly
-the magic shop of the city.  The doorway to the east is blocked,
-making the only exit back west. 
+A Small Shack~
+  This cramped dwelling could not have housed more than one person.  Now
+with the back wall missing, it could hold many more.  Looking around you
+find broken shelves and workbenches with various vials and pouches
+spilling contents all across the floor.  This was possibly the magic shop
+of the city.  The doorway to the east is blocked, making the only exit
+back west. 
 ~
 35 8 1
 D3
@@ -1583,9 +1578,9 @@ D3
 0 0 2275
 S
 #2277
-A back alley~
-  A narrow back alley goes south to main street and north towards
-a watchtower.  A mass of howls catches you of guard. 
+A Back Alley~
+  A narrow back alley goes south to Main Street and north towards a
+watchtower.  A mass of howls catches you of guard. 
 ~
 35 0 1
 D0
@@ -1599,9 +1594,9 @@ Main street runs past here.
 0 0 2239
 S
 #2278
-A back alley~
+A Back Alley~
   A narrow back alley leads north to one of the city watchtowers and
-south towards main street.  To the west is a doorway to a small house
+south towards Main Street.  To the west is a doorway to a small house
 blocked by debris. 
 ~
 35 0 1
@@ -1616,9 +1611,9 @@ D2
 0 0 2277
 S
 #2279
-Under a watchtower~
-  You stand under a tall watchtower.  Narrow back alleys lead west
-and south and a very weak looking ladder leads up into the tower. 
+Under a Watchtower~
+  You stand under a tall watchtower.  Narrow back alleys lead west and
+south and a very weak looking ladder leads up into the tower. 
 ~
 35 0 1
 D2
@@ -1636,14 +1631,13 @@ Winds howl high above your head in the tower above.
 0 0 2286
 S
 #2280
-A bath house~
-  This was once the bath house for the commoners of the city.
-Hot steamy water still wells up from a hole in the floor.  Obviously
-there is a hot spring located under the city (making the decision
-to put a city here seem much more reasonable).  Closer inspection
-of the water yields a dead body floating around in it, skin melted
-away from months of floating in there.  The west wall has collapsed
-revealing another collapsed house. 
+A Bath House~
+  This was once the bath house for the commoners of the city.  Hot steamy
+water still wells up from a hole in the floor.  Obviously there is a hot
+spring located under the city (making the decision to put a city here
+seem much more reasonable).  Closer inspection of the water yields a dead
+body floating around in it, skin melted away from months of floating in
+there.  The west wall has collapsed revealing another collapsed house. 
 ~
 35 8 1
 D0
@@ -1658,10 +1652,10 @@ creating a new opening in it.
 0 0 2282
 S
 #2281
-A back alley~
-  A narrow back alley leads west to a small side street and east to
-one of the city watchtowers.  Great amounts of steam issue forth from
-the building to the south. 
+A Back Alley~
+  A narrow back alley leads west to a small side street and east to one
+of the city watchtowers.  Great amounts of steam issue forth from the
+building to the south. 
 ~
 35 0 1
 D1
@@ -1680,7 +1674,7 @@ A side street runs by here.
 0 0 2247
 S
 #2282
-An upright house~
+An Upright House~
   This home is practically the only one around that is still standing.
 Except for the massive hole in the east wall, everything else looks
 intact, including the windows.  Great amounts of steam issue forth from
@@ -1698,11 +1692,11 @@ A small side street runs past the house.
 0 0 2248
 S
 #2283
-On the second floor~
-  The minute you step off onto this floor you realize it was a
-mistake. The old rotted floorboards suddenly give way to an enormous
-creature the color of midnight who pulls you down and throws you onto
-the jagged boards below. 
+On the Second Floor~
+  The minute you step off onto this floor you realize it was a mistake. 
+The old rotted floorboards suddenly give way to an enormous creature the
+color of midnight who pulls you down and throws you onto the jagged
+boards below. 
 ~
 35 0 1
 D5
@@ -1711,10 +1705,10 @@ D5
 0 0 2275
 S
 #2284
-The north-west watchtower~
+The Northwest Watchtower~
   You stand atop one of the city watchtowers.  The view is magnificent
-from here and you can see all the way to the western mountains.
-No wonder this place stood for so long. 
+from here and you can see all the way to the western mountains.  No
+wonder this place stood for so long. 
 ~
 35 0 1
 D5
@@ -1724,11 +1718,11 @@ The city lies below.
 0 0 2262
 S
 #2285
-The south-west watchtower~
+The Southwest Watchtower~
   You stand atop one of the city watchtowers.  The view is magnificent
-from here and you can see all the way to the western mountains.
-To the south the desert stretches to the horizon.  No wonder this
-place stood for so long. 
+from here and you can see all the way to the western mountains.  To the
+south the desert stretches to the horizon.  No wonder this place stood
+for so long. 
 ~
 35 0 1
 D4
@@ -1741,11 +1735,11 @@ D5
 0 0 2253
 S
 #2286
-The north-east watchtower~
-  You stand atop one of the city watchtowers.  The view is
-magnificent from here and you can see a great floating pyramid to
-the north-east. Desert sand stretches to the horizon.  No wonder this
-place stood for so long. 
+The Northeast Watchtower~
+  You stand atop one of the city watchtowers.  The view is magnificent
+from here and you can see a great floating pyramid to the northeast.
+Desert sand stretches to the horizon.  No wonder this place stood for so
+long. 
 ~
 35 0 1
 D5
@@ -1756,14 +1750,14 @@ The city lies below.
 S
 #2288
 The Temple of Old Thalos~
-  You stand within one of the most holy places in the realm.
-This stunning domed temple once housed the city's worshippers en
-masse. Unfortunately, it succumbed to the destruction brought on
-this city. Long benches lie toppled and the altar desecrated.  Large
-chunks of stone have fallen from the walls and roof, sending sunlight
-streaming in on you.  A few books lie about, conveying to you a holy
-message in a strange tongue.  Wind gusts through the four archways
-and howls and screams can be heard from all parts of the city. 
+  You stand within one of the most holy places in the realm.  This
+stunning domed temple once housed the city's worshippers en masse.
+Unfortunately, it succumbed to the destruction brought on this city. 
+Long benches lie toppled and the altar desecrated.  Large chunks of stone
+have fallen from the walls and roof, sending sunlight streaming in on
+you.  A few books lie about, conveying to you a holy message in a strange
+tongue.  Wind gusts through the four archways and howls and screams can
+be heard from all parts of the city. 
 ~
 35 136 1
 D0
@@ -1788,11 +1782,11 @@ The market place lies this way.
 0 0 2243
 S
 #2290
-!!!!!!!  UH O !!!!!!!!~
+!!!!!!!  UH O  !!!!!!!!~
   WOW!!!  Its dark.  You know the high level warrior guildmaster is
 around here somewhere, but where?  This room looks simple enough...
 WAIT...  what was that...
-  ...  CLICK CLICK ...  WHOOSH!!! 
+  ... CLICK CLICK ...  WHOOSH!!! 
 ~
 35 589 -1 6 2238 1 0
 D0
@@ -1807,7 +1801,7 @@ S
 #2291
 Challenge!!!~
   The walls seems to encase you in a tomb of rock.  It is very tight
-in here.  Wait was that a movement...  You can see a glowing light
+in here.  Wait was that a movement?  You can see a glowing light
 below. 
 ~
 35 589 1
@@ -1821,10 +1815,13 @@ D3
 0 -1 2292
 S
 #2292
-Entrance to the Warrior's guild~
-  You hear the familiar chant of the thieves cant resounding
-throughout this oblong shaped chamber.  There is a large man cloaked
-in a glowing suit of leather armor standing before you!! 
+Entrance to the Warriors' Guild~
+  This passageway is lined with weapons of all kinds interspaced with
+pictures of great warriors of times past.  The layout of the sparse
+furniture is such that any combat favours the defender and the weapons on
+the walls are all attached firmly so as not to be any use to an attacker.
+Although, given that this is the warriors' guild, the defenders probably
+don't really need any help to keep the main training hall safe.
 ~
 35 588 0
 D1
@@ -1837,13 +1834,15 @@ D2
 0 -1 2293
 S
 #2293
-The Pancea gymnasium~
-  The room is filled with treasure and magic items.  WOW!!  This must
-be the mother load.  Actually, this is the treasure chamber for the
-thieves society of Pancea.  You feel a breeze rustle your hair as
-you turn to see what caused it you think you see someone.  Must be
-your imagination?!?  'DO YOU WISH TO TRAIN OR NOT?  ', a soft voice
-speaks from nowhere. 
+The Pancea Gymnasium~
+  This room serves as the main training hall for the greatest warriors of
+the lands.  An assortment of training weapons are laid out next to a
+training ring.  The dirt in the training ring shows the footmarks from
+the movements of many warriors that have come and trained here.  A
+practice forge is set in one corner with a chimney which allows the smoke
+and some of the hot air to escape out through the roof.  The temperature
+is very warm all the same, prehaps it helps to stress the trainees in
+their combat.
 ~
 35 588 0
 D0

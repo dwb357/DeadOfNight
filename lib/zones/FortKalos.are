@@ -4,7 +4,7 @@ dundred kalos shopkeeper~
 Dundred Kalos~
 Dundred Kalos, the shop's owner, is here organizing his shelves.
 ~
-  As one might expect from someone brave enough to live on the savage
+As one might expect from someone brave enough to live on the savage
 frontier, Dundred Kalos is a very large man.  He stands seventy four
 inches tall, with muscles bulging apparent underneath his simple tunic. 
 In contrast to his rugged nature, Dundred always is seen with a bright
@@ -305,7 +305,7 @@ S
 #7154
 The Black Moon Tavern~
   The room is mostly filled with several wooden tables surrounded with
-crude chairs.  A polished bar sets near the western wall of this room. 
+crude chairs.  A polished bar sits near the western wall of this room. 
 The pleasant smell of a home cooked meal drifts through the kitchen
 entrance behind the bar.  The north wall is taken up by a flight of
 stairs leading up to the receptionist and private rooms.  A curtained
@@ -385,7 +385,7 @@ D5
 S
 #7158
 The Black Moon Temple~
-The small temple is amazingly peaceful.  Newly constructed by the
+  The small temple is amazingly peaceful.  Newly constructed by the
 residents of Fort Kalos, it seems to have been made in the image of the
 temple of Pangaea.  A small altar to the gods has been constructed to the
 west, the tavern to the north.
@@ -402,7 +402,7 @@ D3
 S
 #7159
 A Small Altar~
-A small altar has been erected here, used in the worship of the gods. 
+  A small altar has been erected here, used in the worship of the gods. 
 You get a sense of peace, and serenity here.  A bulletin board sits
 against the wall.
 ~
@@ -438,15 +438,14 @@ S
 11
 9
 5
-%s I am afraid I don't have that in stock right now.  Try back in a few
-weeks.~
+%s I am afraid I don't have that in stock right now.  Try back later.~
 %s I must examine any merchandise before I will consider buying it.~
 %s Sorry, I doubt that would sell in this store.~
 %s I don't think I could sell something that expensive in this shop.~
 %s It looks as if that is beyond your budget.~
 %s Thank you.  That is %d coins.~
 %s Here is your %d coins for that.~
-3
+-1
 0
 7150
 0
