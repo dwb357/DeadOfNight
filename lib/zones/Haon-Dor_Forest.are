@@ -4,7 +4,7 @@ john lumberjack~
 John the lumberjack~
 John the lumberjack is here, looking for some trees to chop down.
 ~
-He is six feet tall and looks quite strong, muscles bulging under his
+He is six feet tall and looks quite strong; muscles bulging under his
 heavy, checkered shirt.  His features are worn with hard work and his
 expression is one of a peaceful man leading a simple life.
 ~
@@ -95,9 +95,9 @@ F
 ~
 #ROOMS
 #3000
-The edge of the forest~
-  You are standing at the eastern edge of a big forest.  To the east is 
-a large silver gate and to the west is a narrow trail, leading in through
+The Edge of the Forest~
+  You are standing at the eastern edge of a big forest.  To the east is a
+large silver gate and to the west is a narrow trail, leading in through
 the forest. 
 ~
 37 4 2
@@ -112,13 +112,13 @@ You see the narrow forest trail winding westwards in between the trees.
 0 -1 3001
 E
 tree trees~
-The trees are quite tall considering most of them appear to be quite young.
-On one of the trees, crude letters forming the word "Haon-Dor" have
-been carved into the bark.
+  The trees are tall considering most of them appear to be quite young. 
+On one of the trees, crude letters forming the word "Haon-Dor" have been
+carved into the bark.
 ~
 S
 #3001
-A trail through the light forest~
+A Trail through the Light Forest~
   You are on a trail leading through the forest.  To the east is the
 forest edge and to the west, the trail leads further into the forest. 
 ~
@@ -136,23 +136,23 @@ trees.
 0 -1 3002
 E
 birds insects animals~
-Very cute little creatures, they seem to enjoy life.
+  Very cute little creatures.  They seem to enjoy life.
 ~
 E
 tree trees~
-The trees here are quite young and fresh.  They seem to accommodate
+  The trees here are quite young and fresh.  They seem to accommodate
 many kinds of birds, insects and other small animals.
 ~
 E
 trail~
-The forest trail winds east-west through the trees.
+  The forest trail winds east-west through the trees.
 ~
 S
 #3002
-A trail through the light forest~
-  You are on a narrow trail leading east and west through the
-forest. To the west, the forest gradually becomes more dense.  A small
-forest path leads south. 
+A Trail through the Light Forest~
+  You are on a narrow trail leading east and west through the forest.  To
+the west, the forest gradually becomes more dense.  A small forest path
+leads south. 
 ~
 37 0 3
 D0
@@ -177,23 +177,21 @@ forest.
 0 -1 3003
 E
 tree trees~
-The young, slender trees look beautiful, their fresh, green leaves
-moving
-lightly in the wind.
+  The young, slender trees look beautiful with their fresh, green leaves
+moving lightly in the wind.
 ~
 E
 trail~
-The forest trail winds east-west through the trees.
+  The forest trail winds east-west through the trees.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 S
 #3003
-A trail through the dense forest~
-  You are on a trail leading east and west through the dense forest. To
+A Trail through the Dense Forest~
+  You are on a trail leading east and west through the dense forest.  To
 the east, the forest gradually seems to become lighter.
 ~
 37 0 3
@@ -210,21 +208,19 @@ forest.
 0 -1 3004
 E
 tree trees~
-The dense crowns of the mature trees leave only a fraction of the
-sky to be seen through the leaves.
+  The dense crowns of the mature trees leave only a fraction of the sky
+to be seen through the leaves.
 ~
 E
 trail~
-The forest trail seems almost fragile compared to the massive
-trunks.
+  The forest trail seems almost fragile compared to the massive trunks.
 ~
 S
 #3004
-A trail through the dense forest~
-  You are on a trail leading east and west through the dense forest.
-To the west, the trees are so huge and their crowns so dense that
-forest remains in total darkness.  A small path leads south through
-the trees. 
+A Trail through the Dense Forest~
+  You are on a trail leading east and west through the dense forest.  To
+the west, the trees are so huge and their crowns so dense that forest
+remains in total darkness.  A small path leads south through the trees. 
 ~
 37 0 3
 D1
@@ -245,24 +241,22 @@ trunks.
 0 -1 3069
 E
 tree trees~
-The crowns of the old trees almost cut out all light.
+  The crowns of the old trees cut out almost all light.
 ~
 E
 trail~
-The forest trail seems almost fragile compared to the massive
-trunks.
+  The forest trail seems almost fragile compared to the massive trunks.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 S
 #3005
-A small path in the dense forest~
-  You are on a small path leading through the dense forest.
-The crowns of the old trees leave the forest in an unreal twilight
-illumination. The path continues north and south. 
+A Small Path in the Dense Forest~
+  You are on a small path leading through the dense forest.  The crowns
+of the old trees leave the forest in an surreal twilight illumination. 
+The path continues north and south. 
 ~
 37 0 3
 D0
@@ -277,19 +271,18 @@ The small path leads south through the trees.
 0 -1 3006
 E
 tree trees~
-The trees are mostly old beeches and oaks.
+  The trees are mostly old beeches and oaks.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 S
 #3006
-A small path in the dense forest~
-  You are on a small path leading through the dense forest.
-The crowns of the old trees leave the forest in an unreal twilight
-illumination. The path continues north and east. 
+A Small Path in the Dense Forest~
+  You are on a small path leading through the dense forest.  The crowns
+of the old trees leave the forest in an surreal twilight illumination. 
+The path continues north and east. 
 ~
 37 0 3
 D0
@@ -304,20 +297,19 @@ The small path leads east through the trees.
 0 -1 3007
 E
 tree trees~
-The trees are mostly old beeches and oaks.
+  The trees are mostly old beeches and oaks.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 S
 #3007
-An intersection in the dense forest~
-  You are on a small path leading through the dense forest.
-The crowns of the old trees leave the forest in an unreal twilight
-illumination. The forest gradually lightens to the east.  Paths lead
-east, west and south. 
+An Intersection in the Dense Forest~
+  You are on a small path leading through the dense forest.  The crowns
+of the old trees leave the forest in an surreal twilight illumination. 
+The forest gradually lightens to the east.  Paths lead east, west and
+south. 
 ~
 37 0 3
 D1
@@ -337,20 +329,19 @@ The small path leads west through the trees.
 0 -1 3006
 E
 tree trees~
-The trees are mostly old beeches and oaks.
+  The trees are mostly old beeches and oaks.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 S
 #3008
-The forest clearing~
+The Forest Clearing~
   You are in a clearing in the forest.  Lots of fresh stumps of varying
-sizes protrude from the ground and heavy logs are stacked neatly in a
-big pile supported by stakes set into the ground.  Paths lead north,
-east and west. 
+sizes protrude from the ground and heavy logs are stacked neatly in a big
+pile supported by stakes set into the ground.  Paths lead north, east and
+west. 
 ~
 37 0 3
 D0
@@ -370,33 +361,32 @@ The small path leads west through the trees.
 0 -1 3007
 E
 tree trees~
-The trees are mostly old beeches and oaks.
+  The trees are mostly old beeches and oaks.
 ~
 E
 stump stumps~
-There are more stumps than logs and some of the stumps are partly
+  There are more stumps than logs and some of the stumps are partly
 covered in moss.
 ~
 E
 stake stakes~
-The stakes keep the logs from rolling down.
+  The stakes keep the logs from rolling down.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 E
 log logs~
-Even though the logs have been chopped to shorter pieces, they are
+  Even though the logs have been chopped to shorter pieces, they are
 quite heavy as they are fresh and still filled with sap.
 ~
 S
 #3009
-Outside a small cabin in the forest~
-  You are outside a small cabin built entirely from heavy logs.
-There is a wooden door to the north and small paths lead west and
-south through the trees. 
+Outside a Small Cabin in the Forest~
+  You are outside a small cabin built entirely from heavy logs.  There is
+a wooden door to the north and small paths lead west and south through
+the trees. 
 ~
 37 0 3
 D0
@@ -417,24 +407,25 @@ The small path leads west through the light forest.
 0 -1 3008
 E
 tree trees~
-The trees are fairly young, not much more than a hundred years or
-so.
+  The tall trees are young and slender, not much more than a hundred
+years or so old.
 ~
 E
 path paths~
-The path is probably used by the cabin's inhabitants.
+  The path is probably used by the cabin's inhabitants.
 ~
 E
 cabin logs~
-It looks simple but comfortable and the slender trees make the whole place seem
-pretty idyllic.  It's a cabin built from logs.  Wooden logs, not system logs.
+  It looks simple but comfortable and the slender trees make the whole
+place seem pretty idyllic.  It's a cabin built from logs.  Wooden logs,
+not system logs.
 ~
 S
 #3010
-Inside the cabin~
-  You are inside a small one-room cabin made entirely from heavy
-logs. It is very sparsely furnished, containing only most basic
-housekeeping equipment, such as a bed, a chair and a table. 
+Inside the Cabin~
+  You are inside a small one-room cabin made entirely from heavy logs. 
+It is very sparsely furnished, containing only the most basic
+housekeeping equipment: a bed, a chair and a table. 
 ~
 37 8 0
 D2
@@ -444,22 +435,22 @@ door wooden~
 1 -1 3009
 E
 table~
-A heavy table that doesn't even appear to rock.
+  A heavy table that doesn't even appear to rock.
 ~
 E
 chair~
-It is made from oak and looks strong and sturdy.
+  It is made from oak and looks strong and sturdy.
 ~
 E
 bed~
-It is definitely not the most comfortable bed you have seen in your
+  It is definitely not the most comfortable bed you have seen in your
 life.
 ~
 S
 #3011
-A small path through the light forest~
-  You are on a small path leading through the forest.  The trees are
-tall and slender.  Paths lead north and south. 
+A Small Path through the Light Forest~
+  You are on a small path leading through the forest.  The trees are tall
+and slender.  Paths lead north and south. 
 ~
 37 0 3
 D0
@@ -474,20 +465,19 @@ The path leads south through the young trees.
 0 -1 3008
 E
 tree trees~
-The trees are fairly young, not much more than a hundred years or
-so.
+  The tall trees are young and slender, not much more than a hundred
+years or so old.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 S
 #3012
-An intersection in the dense forest~
-  You are on a small path leading through the dense forest.
-The crowns of the old trees leave the forest floor in an unreal
-twilight illumination.  Paths lead north, east and south. 
+An Intersection in the Dense Forest~
+  You are on a small path leading through the dense forest.  The crowns
+of the old trees leave the forest floor in an unreal twilight
+illumination.  Paths lead north, east and south. 
 ~
 37 0 3
 D0
@@ -507,19 +497,18 @@ The small path leads south through the trees.
 0 -1 3021
 E
 tree trees~
-The trees are mostly old beeches and oaks.
+  The trees are mostly old beeches and oaks.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 S
 #3013
-A small path in the dense forest~
-  You are on a small path leading through the dense forest.
-The crowns of the old trees leave the forest in an unreal twilight
-illumination. The path continues east and west. 
+A Small Path in the Dense Forest~
+  You are on a small path leading through the dense forest.  The crowns
+of the old trees leave the forest in an unreal twilight illumination. 
+The path continues east and west. 
 ~
 37 0 3
 D1
@@ -534,16 +523,15 @@ The small path leads west through the trees.
 0 -1 3012
 E
 tree trees~
-The trees are mostly old beeches and oaks.
+  The trees are mostly old beeches and oaks.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 S
 #3014
-An intersection in the dense forest~
+An Intersection in the Dense Forest~
   You are on a small path leading through the dense forest.  The forest
 gradually lightens to the north.  Paths lead north, east and west. 
 ~
@@ -565,20 +553,19 @@ The small path leads west through the trees.
 0 -1 3013
 E
 tree trees~
-The crowns of the old trees leave the forest in an unreal twilight
+  The crowns of the old trees leave the forest in an surreal twilight
 illumination.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 S
 #3015
-A small path in the dense forest~
-  You are on a small path leading through the dense forest.
-The crowns of the old trees leave the forest in an unreal twilight
-illumination. The path continues south and west. 
+A Small Path in the Dense Forest~
+  You are on a small path leading through the dense forest.  The crowns
+of the old trees leave the forest in an surreal twilight illumination. 
+The path continues south and west. 
 ~
 37 0 3
 D1
@@ -597,19 +584,18 @@ The small path leads west through the trees.
 0 -1 3014
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 E
 tree trees~
-The trees are mostly old beeches and oaks.
+  The trees are mostly old beeches and oaks.
 ~
 S
 #3016
-A small path in the dense forest~
-  You are on a small path leading through the dense forest.
-The crowns of the old trees leave the forest in an unreal twilight
-illumination. The path continues north and south. 
+A Small Path in the Dense Forest~
+  You are on a small path leading through the dense forest.  The crowns
+of the old trees leave the forest in an surreal twilight illumination. 
+The path continues north and south. 
 ~
 37 0 3
 D0
@@ -624,19 +610,17 @@ The small path leads south through the trees.
 0 -1 3017
 E
 tree trees~
-The trees are mostly old beeches and oaks.
+  The trees are mostly old beeches and oaks.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 S
 #3017
-A small path in the dense forest~
+A Small Path in the Dense Forest~
   You are on a small path leading through the dense forest.  The forest
-seems to become lighter to the west.  The path continues north and
-west. 
+seems to become lighter to the west.  The path continues north and west. 
 ~
 37 0 3
 D0
@@ -652,20 +636,19 @@ the forest.
 0 -1 3018
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 E
 tree trees~
-The crowns of the old trees leave the forest in an unreal twilight
-illumination.
+  The tall trees are young and slender, not much more than a hundred
+years or so old.
 ~
 S
 #3018
-An intersection in the light forest~
-  You are on a small path leading through the forest.  A path leads
-north to a small field and other paths lead east and west into the
-dense forest. 
+An Intersection in the Light Forest~
+  You are on a small path leading through the forest.  A path leads north
+to a small field and other paths lead east and west into the dense
+forest. 
 ~
 37 0 3
 D0
@@ -685,20 +668,18 @@ The path leads west to a dense part of the forest.
 0 -1 3019
 E
 tree trees~
-The tall trees are young and slender, not much more than a hundred
-years or so.
+  The tall trees are young and slender, not much more than a hundred
+years or so old.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 S
 #3019
-A small path in the dense forest~
+A Small Path in the Dense Forest~
   You are on a small path leading through the dense forest.  The forest
-seems to become lighter to the east.  The path continues north and
-east. 
+seems to become lighter to the east.  The path continues north and east. 
 ~
 37 0 3
 D0
@@ -714,20 +695,19 @@ the forest.
 0 -1 3018
 E
 tree trees~
-The crowns of the old trees leave the forest in an unreal twilight
+The crowns of the old trees leave the forest in an surreal twilight
 illumination.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 S
 #3020
-A small path in the dense forest~
-  You are on a small path leading through the dense forest.
-The crowns of the old trees leave the forest in an unreal twilight
-illumination. The path continues south and west. 
+A Small Path in the Dense Forest~
+  You are on a small path leading through the dense forest.  The crowns
+of the old trees leave the forest in an surreal twilight illumination. 
+The path continues south and west. 
 ~
 37 0 3
 D2
@@ -742,17 +722,17 @@ The small path leads west through the trees.
 0 -1 3021
 E
 tree trees~
-The trees are mostly old beeches and oaks.
+  The trees are mostly old beeches and oaks.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 S
 #3021
-A small path in the dense forest~
-  You are on a small path leading through the dense forest.  To the
-west there is a cave entrance.  The path continues north and east. 
+A Small Path in the Dense Forest~
+  You are on a small path leading through the dense forest.  To the west
+there is a cave entrance.  The path continues north and east. 
 ~
 37 0 3
 D0
@@ -772,25 +752,24 @@ The cave is very dark.
 0 -1 3022
 E
 cave entrance~
-The irregular opening is eight feet wide and six feet tall.  An
-acrid smell emanates from within.
+  The irregular opening is eight feet wide and six feet tall.  An acrid
+smell emanates from within.
 ~
 E
 tree trees~
-The crowns of the old trees leave the forest in an unreal twilight
+The crowns of the old trees leave the forest in an surreal twilight
 illumination.
 ~
 E
 path paths~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 S
 #3022
-Inside the cave~
+Inside the Cave~
   You are in a natural cave.  Various sorts of debris cover the stone
-floor, emitting a rather unpleasant smell that makes the air thick
-and hard to breathe.  The only obvious exit is east. 
+floor, emitting a rather unpleasant smell that makes the air thick and
+hard to breathe.  The only obvious exit is east. 
 ~
 37 9 0
 D1
@@ -800,24 +779,23 @@ The cave opening is to the east.
 0 -1 3021
 E
 air smell~
-Kind of transparent, but quite noticeable nevertheless.
+  Kind of transparent, but quite noticeable nevertheless.
 ~
 E
 cave walls floor stone~
-Quite uninteresting.
+  Quite uninteresting.
 ~
 E
 debris~
-It consists mostly of gnawed bones mixed with small pieces of torn
-fur.
+  It consists mostly of gnawed bones mixed with small pieces of torn fur.
 ~
 S
 #3023
-On a small, grassy field~
+On a Small, Grassy Field~
   You are in a small, grassy field somewhere in the forest.  The tall
 grass nearly reaches your waist, and the surrounding oaks and beeches
-form an almost wall-like thicket on all sides of the field.  A small
-path leads south through the trees. 
+form an almost wall-like thicket on all sides of the field.  A small path
+leads south through the trees. 
 ~
 37 0 2
 D2
@@ -827,23 +805,22 @@ The small path leads south in between the trees.
 0 -1 3018
 E
 tree trees thicket~
-The trees form a close thicket.
+  The trees form a close thicket.
 ~
 E
 path~
-The narrow path is probably used by the animals living in the
-forest.
+  The narrow path is probably used by the animals living in the forest.
 ~
 E
 grass~
-The tall grass makes a nice hiding place for animals.
+  The tall grass makes a nice hiding place for animals.
 ~
 S
 #3024
-Newly cut path in the woods.~
-  You are on a fresh path, which could not have been cut more than a
-few days ago.  The path runs mostly north and south through a nice,
-quite forest. 
+Newly Cut Path in the Woods~
+  You are on a fresh path, which could not have been cut more than a few
+days ago.  The path runs mostly north and south through a nice, quiet
+forest. 
 ~
 37 4 3
 D0
@@ -856,9 +833,9 @@ D2
 0 -1 3002
 S
 #3025
-On a wooded path~
-  The path you are on runs north and south through the woods.
-There seems to be a lot of animals around here. 
+On a Wooded Path~
+  The path you are on runs north and south through the woods.  There seem
+to be a lot of animals around here. 
 ~
 37 0 3
 D0
@@ -871,9 +848,9 @@ D2
 0 -1 3024
 S
 #3026
-On a wooded path~
-  The path you are on runs north and south through the woods.
-There seems to be a lot of animals around here. 
+On a Wooded Path~
+  The path you are on runs north and south through the woods.  There seem
+to be a lot of animals around here. 
 ~
 37 0 3
 D0
@@ -886,9 +863,9 @@ D2
 0 -1 3025
 S
 #3027
-On a wooded path~
-  The path you are on runs north and south through the woods.
-There seems to be a lot of animals around here. 
+On a Wooded Path~
+  The path you are on runs north and south through the woods.  There seem
+to be a lot of animals around here. 
 ~
 37 0 3
 D0
@@ -901,9 +878,9 @@ D2
 0 -1 3026
 S
 #3028
-On a wooded path~
-  The path you are on runs north and south through the woods.
-There seems to be a lot of animals around here. 
+On a Wooded Path~
+  The path you are on runs north and south through the woods.  There seem
+to be a lot of animals around here. 
 ~
 37 0 3
 D0
@@ -915,6 +892,37 @@ D2
 ~
 0 -1 3027
 S
+#LAYOUT
+3000 1 1100 900 1150 950
+3001 1 1100 700 1150 750
+3002 1 1100 500 1150 550
+3003 1 1100 300 1150 350
+3004 1 1100 100 1150 150
+3005 1 1300 100 1350 150
+3006 1 1500 100 1550 150
+3007 1 1500 300 1550 350
+3008 1 1500 500 1550 550
+3009 1 1500 700 1550 750
+3010 1 1300 700 1350 750
+3011 1 1300 500 1350 550
+3012 1 1700 300 1750 350
+3013 1 1700 500 1750 550
+3014 1 1700 700 1750 750
+3015 1 1700 900 1750 950
+3016 1 1900 900 1950 950
+3017 1 2100 900 2150 950
+3018 1 2100 700 2150 750
+3019 1 2100 500 2150 550
+3020 1 1900 500 1950 550
+3021 1 1900 300 1950 350
+3022 1 1900 100 1950 150
+3023 1 1900 700 1950 750
+3024 1 900 500 950 550
+3025 1 700 500 750 550
+3026 1 500 500 550 550
+3027 1 300 500 350 550
+3028 1 100 500 150 550
+~
 #ZONE
 #1050
 Haon-Dor Forest~
