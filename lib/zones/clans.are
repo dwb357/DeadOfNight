@@ -212,6 +212,10 @@ D1
 ~
 ~
 0 -1 7614
+D2
+~
+~
+15 7649 7692
 D3
 ~
 ~
@@ -260,6 +264,10 @@ A Vault~
 description
 ~
 0 520 0
+D1
+~
+~
+0 0 7686
 D4
 ~
 ~
@@ -861,7 +869,7 @@ These two paintings are of former Solarian leader, Jaymes, and current
 leader, Stormy.
 ~
 P
-House
+house apollyon
 S
 #7653
 Dannar's Room~
@@ -895,7 +903,7 @@ picture~
 Dannar himself looks at you from a mahogony frame.
 ~
 P
-House
+house dannar
 S
 #7654
 Brightly Lit Corridor~
@@ -954,7 +962,7 @@ displays the huge, terrible teeth.  Green scales contrast with red eyes,
 which seem to be watching your every move.
 ~
 P
-House
+house kelemvor
 S
 #7656
 Alchemy's Room~
@@ -991,7 +999,7 @@ This bright symbol of militant faith has been polished to a high shine.
 Holy symbols have been engraved upon it.
 ~
 P
-House
+house alchemy
 S
 #7657
 Brightly Lit Corridor~
@@ -1038,7 +1046,7 @@ You open the wardrobe to see articles of clothing and armor hung in a
 precise array inside.
 ~
 P
-House
+house stormy
 S
 #7659
 Main Room~
@@ -1053,10 +1061,6 @@ D0
 ~
 ~
 3 0 7660
-D5
-~
-hatch~
-15 7636 1211
 E
 symbol~
 You look at this ornate symbol.  It is a pentagram, circumscribed by a
@@ -1157,10 +1161,14 @@ you must leave immediately to the next or you shall be teleported back to
 the entry way. 
 ~
 0 0 0
+D0
+~
+~
+0 0 7689
 D4
 ~
 ~
-15 7640 7684
+11 0 7684
 D5
 ~
 ~
@@ -1314,10 +1322,14 @@ D0
 ~
 ~
 0 -1 7676
+D2
+~
+~
+0 0 7687
 D4
 ~
 ~
-3 -1 7674
+3 -1 7685
 S
 #7676
 Moon Chamber~
@@ -1349,7 +1361,7 @@ D2
 Looking at the wall, you think that it might open.
 ~
 dirt~
-15 7642 7680
+11 7642 7680
 S
 #7678
 A Brightly Lit Corridor~
@@ -1395,7 +1407,7 @@ hard to walk on.
 D0
 ~
 dirt~
-15 7642 7677
+11 7642 7677
 D1
 ~
 ~
@@ -1472,7 +1484,7 @@ The carving of a long past hero is dusty and worn.  An inscription at the
 bottom reads: yrle.
 ~
 P
-House
+house corsair
 S
 #7684
 Southern Road~
@@ -1496,10 +1508,14 @@ D3
 ~
 ~
 0 0 7500
+D5
+~
+~
+11 0 7665
 S
 #7685
 Desert Island~
-You are standing on a desert island.  Infact, it looks exactly as a
+You are standing on a desert island.  Inface, it looks exactly as a
 desert island should.  There is a small palm tree in the center with
 exactly 2 coconuts on it.
 ~
@@ -1512,7 +1528,117 @@ D5
 Hey! This palm tree looks like its on hinges!
 ~
 palm tree~
-11 -1 7665
+11 -1 7675
+S
+#7686
+A Donation Room~
+Here lies the clans storage facility.  Racks for equipment line the room,
+some filled, some not.
+~
+0 584 0
+D3
+~
+~
+11 0 7616
+P
+room_saver
+S
+#7687
+Green Room~
+You enter the legendary Green Room of the Lunarians.  It feels peaceful
+here, almost as if the mosic Greenman in the floor will not let anything
+happen to you.  You notice all the strange plants that grow around you,
+and one in particular catches your attention.  The fabled Kiwi Tree grows
+only here, perhaps you would be allowed to munch on a kiwi.
+~
+0 33352 0
+D0
+~
+~
+0 0 7675
+D1
+~
+~
+0 0 7688
+S
+#7688
+Potions and Stuff~
+You enter the Lunarians store.  Here, you are welcomed by a hyperactive
+man.   As the warrior monk leaps over the counter to give you a warm hug,
+he yells, "How ya doin?!".  You wonder how such a freak could get a job
+in the hall.  It must be one of Bannor's family members.
+~
+0 584 0
+D3
+~
+~
+0 0 7687
+S
+#7689
+A simple hallway~
+This hallway looks rather peculiar.  The ceiling and walls are made from
+a strange metal, which is sealed together seamlessly.  The floor is a
+foamy carpet, which seems to absorb sound as it is emitted.  To the east
+you see a healing room, while the Guild Cleric rests to the west.
+~
+0 584 0
+D1
+~
+~
+0 0 7691
+D2
+~
+~
+9 0 7665
+D3
+~
+~
+0 0 7690
+S
+#7690
+The Cleric's room~
+Here, the clan cleric meditates.  As you enter, he looks you over with
+warm eyes, and asks which spells he should cast upon you.  He then
+informs you that you must 'buy <spell>' from him, and that each spell has
+a chance of failure.
+~
+0 584 0
+D1
+~
+~
+0 0 7689
+S
+#7691
+The healing room~
+This is a room where guildmembers may rest, and gain their strength for
+the coming battles.
+~
+0 524872 0
+D3
+~
+~
+0 0 7689
+S
+#7692
+Mystic Stronghold~
+Behind closed doors, the Mystics have accululated a cache of equipment
+which is available to clan members.
+~
+0 584 0
+D0
+~
+~
+15 7649 7612
+P
+room_saver
+S
+#7693
+clan eq loading room~
+This room has been created for the sole purpose of enabling the loading
+of 'clan' equipment.  Please post objections to the Wizards board,
+located in Asgard.
+~
+0 806902 0 0
 S
 #MOBILES
 #7600
@@ -1527,7 +1653,7 @@ this guy just to get out of some lousy rose garden.
 0 0
 7 7 4 0 526336 0
 P
-blocker clan west solarian
+blocker clan north solarian
 P
 generic_paladin
 #7601
@@ -1689,7 +1815,7 @@ and you feel that you had better oblige him.~
 5400 1000000
 7 7 3 0 527360 0
 P
-blocker clan north diablo
+blocker clan north ebony flame
 S
 Let me see your papers.  NOW!~
 #7612
@@ -1816,6 +1942,19 @@ P
 generic_paladin
 P
 blocker clan down lunarians
+#7623
+Kung Pow~
+Kung Pow~
+A hyperactive man~
+Send all complaints about this description to Bannor.  I do not want to
+hear them.
+~
+0 0 0 A 1
+20 1 1 20d8+241 2d8+11
+0 25000
+7 7 1
+P
+generic_cleric
 #7661
 black hand thief guard~
 A Thief Guard~
@@ -2095,7 +2234,7 @@ A large fountain is here.
 P
 fountain
 #7619
-board diablo clan~
+diablo clan board~
 a bulletin board~
 A board labelled Clan Leaders Board is on the wall.
 ~
@@ -2157,7 +2296,7 @@ A
 L
 15
 #7624
-board diablo member~
+diablo member board~
 a bulletin board~
 A board labelled clan member to clan member is here.
 ~
@@ -2200,7 +2339,7 @@ downstream!).
 P
 fountain
 #7627
-board sherwood tree~
+sherwood tree board ~
 a bulletin board~
 A tree is here with messages posted to it.
 ~
@@ -2328,7 +2467,7 @@ A large message board hangs on the wall.
 P
 board
 #7639
-board black hand~
+black hand board~
 a bulletin board~
 A large board sits here, emblazoned with a black hand.
 ~
@@ -2348,7 +2487,7 @@ a small brass key~
 0 0 0 0
 1 0 0
 #7641
-board lunarians~
+board Lunarians~
 action~
 A board covered with mystical carvings hangs on one wall.
 ~
@@ -2376,16 +2515,92 @@ use~
 18 0 1 0
 0 0 0 0
 1 200000 1
+#7644
+spicy chicken~
+a piece of spicy chicken~
+This piece of chicken looks to be quite tasty, and spicy.
+~
+~
+19 0 1 0
+12 0 0 0
+2 40 10
+L
+1
+#7645
+essence of light lunarian sanc potion~
+a phial of the very essence of light~
+This potion looks to contain the very essence of light itself.
+~
+~
+10 81 16385 0
+20 36 0 0
+1 5000 0
+#7646
+diana touch lunarian healing potion~
+a potion of healing~
+A small phial is here, waiting to be used.
+~
+~
+10 81 16385 0
+20 15 0 0
+1 6800 0
+#7647
+sea breeze lunarian fly potion~
+a phial of the sea's breeze~
+A small potion, smelling of the sea breeze is here.
+~
+~
+10 81 16385 0
+20 69 0 0
+1 6800 0
+#7648
+moonbeam lunarian true sight potion~
+a phials of the moons beams~
+A potion sits here, looking to be trapped moonbeams.
+~
+~
+10 81 16385 0
+20 94 0 0
+1 6800 0
+#7649
+mystic key vault~
+a mystical key~
+a key created from a metal unknown to common man
+~
+~
+18 5 1 0
+0 0 0 0
+1 200000 1
+#7650
+kiwi tree lunarians~
+a kiwi tree~
+The fabled Kiwi Tree stands here, producing fruit.
+~
+~
+15 16 0 0
+1000000 0 0 0
+1000000 1 1
+#7651
+kiwi fruit lunarians~
+a kiwi fruit~
+This brownish fruit grows only on the fableded Kiwi Tree of the
+Lunarians.
+~
+use~
+19 0 0 0
+10 0 0 0
+1 1 1
 #ZONE
 #1
 Clan Halls~
 7799 10 2
 * solarian
-D 0 7607 5 1		solarian fake entrance
-D 0 7681 4 1		solarian fake entrance
+D 0 7607 5 1		solarian to fake guard
+D 0 7681 4 1		solarian from fake guard
 D 0 7680 0 1		solarian real entrance
 D 0 7677 2 1		solarian real entrance
 D 0 7607 1 1		solarian fake entrance
+D 0 7679 3 1		solarian fake entrance
 M 0 7620 2 7681		solarian fake guard
 M 0 7620 2 7681		solarian fake guard
 M 0 7600 2 7678		solarian clan guard
@@ -2398,7 +2613,7 @@ G 3 7606 1000 7052	barrel
 G 4 7612 1000 7052	loaf of bread
 G 5 7613 1000 7052	seed cake
 M 0 7603 1 7641		cleric
-M 0 7604 1 7639		cleric
+M 0 7604 1 7639		receptionist
 X 0 7601 7600		remove fountain
 O 0 7601 4 7600		solarian fountain
 X 0 7602 7601		remove solarian board
@@ -2417,6 +2632,9 @@ O 0 7610 1 7616		mystic atm machine
 M 0 7619 1 7611		mystic guard
 X 0 7638 7614		remove board
 O 0 7638 99 7614	mystic board
+D 0 7686 3 1		close vault
+D 0 7612 0 2		close and lock room_saver outside
+D 0 7692 2 2		close and lock room_saver inside
 * diablos
 M 0 7606 1 7627
 M 0 7607 1 7622
@@ -2453,7 +2671,8 @@ M 0 7617 1 7646
 E 1 7630 1000 16
 O 0 7625 1 7647
 O 0 7626 1 7647
-O 0 7627 1 7647
+X 0 7627 7647
+O 0 7627 100 7647
 O 0 7629 1 7647
 * Mortals
 D 0 7659 5 2 
@@ -2461,6 +2680,7 @@ D 0 7659 5 2
 D 0 7660 2 1
 D 0 7659 0 1
 * thugs
+D 0 7684 5 1
 D 0 7665 4 1
 * black hand
 D 0 7684 5 2
@@ -2477,11 +2697,67 @@ X 0 7641 7676
 O 0 7641 100 7676	; board
 D 0 7675 5 1		; close palm tree
 D 0 7685 4 1		; close palm tree
-M 0 7621 1 7674		; psi guard
-M 0 7622 1 7674		; paladin guard
+*M 0 7621 1 7674		; psi guard
+*M 0 7622 1 7674		; paladin guard
+M 0 7623 1 7688		; shopkeeper
+G 1 7644 1000 7623	; item1
+G 2 7645 1000 7623	; item2
+G 3 7646 1000 7623	; item3
+G 4 7647 1000 7623	; item4
+G 5 7648 1000 7623	; item5
+O 0 7650 1 7687		; kiwi tree
+O 0 7651 1000 7687	; kiwi fruit
+* clan key loading room (!player)
+X 0 7600 7693
+O 0 7600 100 7693
+X 0 7631 7693
+O 0 7631 100 7693
+X 0 7632 7693
+O 0 7632 100 7693
+X 0 7633 7693
+O 0 7633 100 7693
+X 0 7634 7693
+O 0 7634 100 7693
+X 0 7635 7693
+O 0 7635 100 7693
+X 0 7636 7693
+O 0 7636 100 7693
+X 0 7643 7693
+O 0 7643 100 7693
+X 0 7649 7693
+O 0 7649 100 7693
 * All Done, All Through
 S
 #SHOPS
+#7601
+0
+0
+0
+0
+0
+0.2
+1
+2
+10
+0
+0
+0
+I'm sorry, maybe you should check 'list'.~
+I'm afraid you don't have any of that to sell.~
+I have no interest in such an item.~
+If only I could afford it!~
+You can't afford that now.~
+Thank you for your business!~
+Thank you for your business!~
+0
+0
+7601
+0
+7637
+5
+21
+0
+0
 #7602
 7605
 7622
@@ -2596,5 +2872,34 @@ Thanks.~
 7629
 0
 24
+0
+0
+#7623
+7644
+7645
+7646
+7647
+7648
+0.2
+1
+19
+2
+10
+0
+0
+If I had it, I could sell it, but I don't, so buzz off.~
+You want me to buy WHAT?~
+Now why would I want THAT?~
+I can't afford such a thing!~
+And just how do you plan to pay for it?~
+It's been a pleasure doing business with you.~
+It's been a pleasure doing business with you.~
+0
+0
+7623
+0
+7688
+6
+21
 0
 0
