@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:36 $
-*  $Revision: 1.158 $
+*  $Date: 2002/11/10 09:59:29 $
+*  $Revision: 1.159 $
  */
 
 
@@ -1601,13 +1601,20 @@ inline void SetMinSkill(char_data* ch, int skill_no, int value)
 	SET_SKILL(ch, skill_no, value);
 }
 
+inline void SetImmunity(char_data* ch, int value) {
+    if(IS_SET(ch->mob_act, ACT_SHIFTER))
+        SET_BIT(ch->i_resist, value);
+    else
+        SET_BIT(ch->i_immune, value);
+}
+
 void SetRacialAttribs ( char_data *ch) {
     if(IS_PC(ch) && ch->skills.empty())
         SpaceForSkills(ch);
 
     switch(GET_RACE(ch)) {
     case RACE_ELF:
-        SET_BIT(ch->i_immune, IMM_SLEEP | IMM_CHARM);
+        SetImmunity(ch, IMM_SLEEP | IMM_CHARM);
         SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         if (IS_PC(ch) && HasClass(ch, CLASS_RANGER))
 	    SetMinSkill(ch, SKILL_ARCHERY, 10);
@@ -1641,7 +1648,7 @@ void SetRacialAttribs ( char_data *ch) {
         break;
     case RACE_VAMPIRE:
         SET_BIT(ch->i_affected_by, AFF_TRUE_SIGHT);
-        SET_BIT(ch->i_immune, IMM_CHARM | IMM_SLEEP);
+        SetImmunity(ch, IMM_CHARM | IMM_SLEEP);
         AddWeaponsImmunities(ch, IMM_NONMAG);
 	SetMinSkill(ch, SKILL_BLEED, 20 + GET_INT(ch));
 	SetMinSkill(ch, SKILL_SHAPESHIFT, 20 + GET_INT(ch));
@@ -1680,7 +1687,7 @@ void SetRacialAttribs ( char_data *ch) {
         break;
     case RACE_TROLL:
         SET_BIT(ch->i_affected_by, AFF_INFRAVISION | AFF_REGENERATE);
-        SET_BIT(ch->i_immune, IMM_POISON);
+        SetImmunity(ch, IMM_POISON);
         SET_BIT(ch->i_resist, IMM_COLD);
         SET_BIT(ch->i_susc, IMM_ACID | IMM_FIRE);
         break;
@@ -1694,7 +1701,7 @@ void SetRacialAttribs ( char_data *ch) {
         SET_BIT(ch->i_affected_by, AFF_TRUE_SIGHT | AFF_FLYING);
         AddWeaponsImmunities(ch, IMM_NONMAG);
         SET_BIT(ch->i_resist, IMM_CHARM);
-        SET_BIT(ch->i_immune, IMM_POISON);
+        SetImmunity(ch, IMM_POISON);
         SET_BIT(ch->i_susc, IMM_SLEEP);
         break;
     case RACE_GHOST:
@@ -1702,7 +1709,7 @@ void SetRacialAttribs ( char_data *ch) {
         SET_BIT(ch->i_resist, IMM_SLASH | IMM_PIERCE);
         // NOTE: Fall through
     case RACE_UNDEAD:
-        SET_BIT(ch->i_immune, IMM_DRAIN | IMM_SLEEP | IMM_HOLD | IMM_CHARM | IMM_SHIFT | IMM_PSIONIC);
+        SetImmunity(ch, IMM_DRAIN | IMM_SLEEP | IMM_HOLD | IMM_CHARM | IMM_SHIFT | IMM_PSIONIC);
         AddWeaponsImmunities(ch, IMM_NONMAG);
         SET_BIT(ch->i_affected_by, AFF_SENSE_LIFE | AFF_TRUE_SIGHT);
         SET_BIT(ch->i_susc, IMM_FIRE);
@@ -1710,18 +1717,18 @@ void SetRacialAttribs ( char_data *ch) {
     case RACE_UNDERWORLD:
     case RACE_HEAVEN:
     case RACE_PLANAR:
-        SET_BIT(ch->i_immune, IMM_SLEEP | IMM_CHARM | IMM_DRAIN);
+        SetImmunity(ch, IMM_SLEEP | IMM_CHARM | IMM_DRAIN);
         AddWeaponsImmunities(ch, IMM_NONMAG | IMM_PLUS1);
         break;
     case RACE_DROW:
         SET_BIT(ch->i_affected_by, AFF_INFRAVISION | AFF_DETECT_INVISIBLE | AFF_SENSE_LIFE);
-        SET_BIT(ch->i_immune, IMM_SLEEP | IMM_CHARM);
+        SetImmunity(ch, IMM_SLEEP | IMM_CHARM);
         break;
     case RACE_GOLEM:
         if(GET_MAX_LEVEL(ch) > 15) {
             SET_BIT(ch->i_resist, IMM_CHARM | IMM_HOLD | IMM_SLEEP | IMM_FIRE | IMM_COLD | IMM_ENERGY | IMM_ELEC | IMM_ACID);
         }
-        SET_BIT(ch->i_immune, IMM_PSIONIC);
+        SetImmunity(ch, IMM_PSIONIC);
         AddWeaponsImmunities(ch, IMM_NONMAG);
         break;
     case RACE_ENFAN:
@@ -1736,7 +1743,7 @@ void SetRacialAttribs ( char_data *ch) {
         if(GET_MAX_LEVEL(ch) >= 25)
             SET_BIT(ch->i_affected_by, AFF_ILLUSION);
         AddWeaponsImmunities(ch, IMM_NONMAG);
-        SET_BIT(ch->i_immune, IMM_CHARM | IMM_SLEEP);
+        SetImmunity(ch, IMM_CHARM | IMM_SLEEP);
         SET_BIT(ch->i_affected_by, AFF_TRUE_SIGHT);
         break;
     case RACE_GARGOYLE:
@@ -1757,12 +1764,12 @@ void SetRacialAttribs ( char_data *ch) {
     case RACE_GNOLL:
         break;
     case RACE_SLIME:
-        SET_BIT(ch->i_immune, IMM_BLUNT | IMM_PIERCE | IMM_CHARM | IMM_SLEEP | IMM_SHIFT | IMM_PSIONIC);
+        SetImmunity(ch, IMM_BLUNT | IMM_PIERCE | IMM_CHARM | IMM_SLEEP | IMM_SHIFT | IMM_PSIONIC);
         SET_BIT(ch->i_resist, IMM_SLASH | IMM_HOLD);
         break;
     case RACE_QUICKLING:
         SET_BIT(ch->i_affected_by, AFF_DODGE);
-        SET_BIT(ch->i_immune, IMM_HOLD);
+        SetImmunity(ch, IMM_HOLD);
         break;
     case RACE_TYTAN:
         SET_BIT(ch->i_affected_by, AFF_REGENERATE);

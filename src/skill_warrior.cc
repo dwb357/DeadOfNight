@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:59:17 $
-*  $Revision: 1.70 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:40 $
+*  $Revision: 1.71 $
 */
 #include "system.h"
 
@@ -568,6 +568,7 @@ void do_charge(COMMAND_ARGS) {
     char_data* targ;
     obj_data* wielded;
     int w_type;
+    bool dead = false;
 
     if(!can_do(ch, SKILL_CHARGE, false))
         return;
@@ -671,7 +672,7 @@ void do_charge(COMMAND_ARGS) {
                 int mult = (GET_LEVEL(ch, WARRIOR_LEVEL_IND) - 20) / 10;
                 dam *= mult;
 
-                HitVictim(ch, targ, dam, SKILL_CHARGE, w_type, wielded);
+                dead = damage(ch, targ, dam, w_type, wielded);
 
                 hit = true;
             }
@@ -711,7 +712,7 @@ void do_charge(COMMAND_ARGS) {
     }
 
     // or a hit
-    else if(targ && GET_POS(targ) > POSITION_STUNNED) {
+    else if(targ && !dead && GET_POS(targ) > POSITION_SITTING) {
         act("$n is knocked off their feet.",
             true, targ, NULL, NULL, TO_ROOM);
         send_to_char("You are knocked on your keister.\n\r", targ);
