@@ -116,7 +116,9 @@ Dwarven_Mine                    10792-10842
 sherwood_land	                11147-11373
 Hell_limbo                      11374-11391
 Sherwood_Ferry                  11392-11414
-Unallocated			11415-29999
+The_Pit                         11415-11426
+Nameless_Castle                 11427-11508
+Unallocated			11509-29999
 #Clan Halls			30000-30999
 ZHA                             30700-30724
 Watchers                        30725-30749
