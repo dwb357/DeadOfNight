@@ -1117,6 +1117,8 @@ the right price.
 8 8 1
 P
 generic_ranger
+P
+shopkeeper
 #1223
 midgaard bartender~
 the midgaard bartender~
@@ -2202,13 +2204,13 @@ S
 1206
 1207
 1208
-1
-1
-55
-56
-57
-58
-59
+1.1
+0.9
+6
+7
+0
+0
+0
 %s This is a bow and arrow shop, try list butternuts.~
 %s Why don't you get that item first before getting me all hyped up!~
 %s Sorry bud, I deal with bows and arrows.~
