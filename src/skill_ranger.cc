@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
+*  $Author: dwb $
 */
 #include "system.h"
 
@@ -682,8 +682,21 @@ void do_track(COMMAND_ARGS) {
     WAIT_STATE(ch, PULSE_VIOLENCE*1);
 }
 
-#define TRACK_SUCCESS	"##You have found your target!\n\r"
-#define TRACK_FAILURE	"##You have lost the trail!\n\r"
+#define	TRACK_CHECK(ch) \
+	ring_log(NULL, "Track(%s): Line %d\n", GET_NAME(ch), __LINE__)
+	
+#define TRACK_SUCCESS(ch)	{\
+	send_to_char("##You have found your target!\n\r", ch); \
+	ring_log(NULL, "Track Success: Line %d\n", __LINE__); \
+	ClearHunt(ch); \
+	return -1; \
+}
+#define TRACK_FAILURE(ch)	{\
+	send_to_char("##You have lost the trail!\n\r", ch); \
+	ring_log(NULL, "Track Failure: Line %d\n", __LINE__); \
+	ClearHunt(ch); \
+	return -1; \
+}
 
 int track(char_data *ch) 
 {
@@ -692,49 +705,42 @@ int track(char_data *ch)
     int code;
 
     // error checking
+    TRACK_CHECK(ch);
     if(!ch || !ch->hunt_info)
-        return -1;
+    {
+	ring_log(NULL, "Track Failure: Line %d\n", __LINE__);
+	return -1;
+    }
 
     // if we're tracking somebody, make sure they still exist
+    TRACK_CHECK(ch);
     if(0 != ch->hunt_info->victim)
     {
 	// if they no longer exist, or they don't exist on this plane,
 	// the trail's been lost
+	TRACK_CHECK(ch);
 	if((NULL == (vict = FindChar(ch->hunt_info->victim))) ||
 	   (vict->mob_act & ACT_LURKER))
-	{
-	    send_to_char(TRACK_FAILURE, ch);
-	    ClearHunt(ch);
-	    return -1;
-	}
+	    TRACK_FAILURE(ch);
 	
 	// if we're in the room with our victim, we've got success
+	TRACK_CHECK(ch);
 	if(ch->in_room == vict->in_room)
-	{
-	    send_to_char(TRACK_SUCCESS, ch);
-	    ClearHunt(ch);
-	    return -1;
-	}
+	    TRACK_SUCCESS(ch);
     }
 
     // if we're just moving to a room, see if we've gotten there
     else if(ch->in_room == ch->hunt_info->dest) 
-    {
-	send_to_char(TRACK_SUCCESS, ch);
-	ClearHunt(ch);
-	return -1;
-    }
+	TRACK_SUCCESS(ch);
 
     // check the cached path info to see if we can figure out an
     // appropriate direction to head
+    TRACK_CHECK(ch);
     if(-1 == (code = path_dir(ch->in_room, ch->hunt_info)))
-    {
-	send_to_char(TRACK_FAILURE, ch);
-	ClearHunt(ch);
-	return -1;
-    }
+	TRACK_FAILURE(ch);
 
     // we have a direction, figure out what kind of trail it is 
+    TRACK_CHECK(ch);
     if(0 != vict)
     {
 	if(IsHumanoid(vict))
@@ -751,6 +757,7 @@ int track(char_data *ch)
 	print_ch(ch, "##Your destination lies to the %s\n\r", dirs[code]);
 
     // return the appropriate direction
+    ring_log(NULL, "Track: Return %d\n", code);
     return code;
 }
 
