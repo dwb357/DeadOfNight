@@ -1477,9 +1477,12 @@ M 0 4801 7 4804     ; Draconian         Hallway
 E 1 4800 50 16		; Jagged Spear
 M 0 4814 1 4808     ; large hydra       Guardian's Room
 G 1 4817 1 		; grey key
-E 1 4823 0 17		; silver wand
+E 2 4823 0 17		; silver wand
+X 0 4822 4809
 O 0 4822 0 4809		; golden wand Treasure Room
+X 0 4812 4809
 O 0 4812 0 4809		; stone club Treasure Room
+X 0 4805 4809
 O 0 4805 0 4809		; Huge Pile of Coins Treasure Room
 M 0 4801 10 4810    ; Draconian         Second Floor
 E 1 4800 100 16		; Jagged Spear
@@ -1495,20 +1498,20 @@ M 0 4806 5 4812     ; Concubine         Hall O' Pleasure
 E 1 4801 100 16		; silver dagger
 M 0 4806 5 4812     ; Concubine         Hall O' Pleasure
 G 1 4819 1 		; black key
-E 1 4801 100 16		; silver dagger
+E 2 4801 100 16		; silver dagger
 M 0 4806 5 4812     ; Concubine         Hall O' Pleasure
 E 1 4801 100 16		; silver dagger
 M 0 4803 1 4814     ; Powerful Mage          Library
 E 1 4810 50 12		; Plain Black Robe
-E 1 4826 50 17		; black staff
-E 1 4804 50 13		; Black Silk Belt
-G 1 4824 50 		; staff of the dragon
-G 1 4827 50 		; cyan potion
+E 2 4826 50 17		; black staff
+E 3 4804 50 13		; Black Silk Belt
+G 4 4824 50 		; staff of the dragon
+G 5 4827 50 		; cyan potion
 M 0 4818 5 4814     ; draconian fool         Library
 M 0 4805 1 4815     ; Draconian King         Court Ends
 E 1 4835 50 12		; fur cloak
-E 1 4811 50 16		; Emerald Sword
-G 1 4816 1 		; ruby key
+E 2 4811 50 16		; Emerald Sword
+G 3 4816 1 		; ruby key
 M 0 4807 10 4815    ; bodyguard         Court Ends
 M 0 4807 10 4815    ; bodyguard         Court Ends
 M 0 4807 10 4815    ; bodyguard         Court Ends
@@ -1516,7 +1519,7 @@ M 0 4818 5 4815     ; draconian fool         Court Ends
 M 0 4818 5 4815     ; draconian fool         Court Ends
 M 0 4819 1 4816     ; Draconian Queen   Bed Room
 E 1 4808 50 14		; Platinum Bracelet
-G 1 4818 1 		; stone key
+G 2 4818 1 		; stone key
 M 0 4815 5 4816     ; human slave       Bed Room
 M 0 4815 5 4816     ; human slave       Bed Room
 M 0 4817 5 4816     ; phase dragon      Bed Room
@@ -1526,21 +1529,21 @@ M 0 4816 10 4818    ; Zombie            Crypt
 M 0 4816 10 4818    ; Zombie            Crypt
 M 0 4811 1 4819     ; Great White Dragon     Lair
 E 1 4825 50 5		; scale mail
-E 1 4836 50 7		; dragon scale leggings
+E 2 4836 50 7		; dragon scale leggings
 M 0 4810 1 4820     ; Great Black Dragon     Lair
 E 1 4837 50 10		; dragon scale sleeves
-E 1 4838 50 16		; dragon tailed whip
+E 2 4838 50 16		; dragon tailed whip
 M 0 4804 1 4821     ; Holy Draconian         Crypt Ends
 E 1 4809 50 3		; Holy Symbol
-E 1 4829 50 8		; moth-eaten sandals
-G 1 4807 50 		; White Silk Belt
-G 1 4828 50 		; magenta potion
+E 2 4829 50 8		; moth-eaten sandals
+G 3 4807 50 		; White Silk Belt
+G 4 4828 50 		; magenta potion
 M 0 4801 10 4822    ; Draconian         Entrance to the Great Hall
 M 0 4801 10 4823    ; Draconian         Great Hall
 M 0 4809 1 4825     ; Great Red Dragon  Lair
 E 1 4803 50 14		; Dragon Skin Bracelet
-E 1 4840 50 12		; dragon winged cloak
-G 1 4841 1 		; tarnished gold key
+E 2 4840 50 12		; dragon winged cloak
+G 3 4841 1 		; tarnished gold key
 M 0 4801 10 4828    ; Draconian         Crossroads
 M 0 4801 10 4832    ; Draconian         Prison
 G 1 4806 5 		; note
@@ -1549,16 +1552,16 @@ M 0 4801 10 4832    ; Draconian         Prison
 M 0 4812 1 4832     ; Gold Dragon       Prison
 M 0 4802 1 4833     ; Dragon Master          Secret Chamber.
 E 1 4833 50 9		; dragon skin gloves
-E 1 4802 50 16		; Dragon's Tooth Knife
+E 2 4802 50 16		; Dragon's Tooth Knife
 M 0 4813 1 4837     ; Ancient Green Dragon   Lair
 E 1 4834 50 6		; helm of dragon kind
-E 1 4821 50 11		; crested shield
-G 1 4820 1 		; platinum key
+E 2 4821 50 11		; crested shield
+G 3 4820 1 		; platinum key
 M 0 4808 1 4840     ; Tiamat            End...
 E 1 4813 50 1		; diamond ring
-E 1 4814 50 17		; copper ring
-E 1 4832 50 3		; diamond brooch
-E 1 4830 50 9		; spiked gauntlets
+E 2 4814 50 17		; copper ring
+E 3 4832 50 3		; diamond brooch
+E 4 4830 50 9		; spiked gauntlets
 D 0 4801 0 2        ; Tower Gates  LOCKED to the NORTH
 D 0 4802 2 2        ; Foyer  LOCKED to the SOUTH
 D 0 4804 1 1        ; Hallway  CLOSED to the EAST

@@ -2768,7 +2768,7 @@ M 0 6753 19 6805   ; An arab merchant
 M 0 6753 19 6805   ; An arab merchant
 M 0 6756 5 6806   ; A harbor guard
 E 1 6780 0 11		; a large, blue-tinted iron shield
-E 1 6758 0 16		; iron kris
+E 2 6758 0 16		; iron kris
 M 0 6751 4 6806   ; the Beggar
 M 0 6755 5 6806   ; A foreign trader
 M 0 6752 18 6806   ; A chinese merchant
@@ -2778,31 +2778,34 @@ M 0 6752 18 6807   ; A chinese merchant
 M 0 6753 19 6808   ; An arab merchant
 M 0 6758 2 6808   ; A chieftain's bodyguard
 M 0 6773 1 6809   ; A black crawler
+X 0 6774 6809
 O 0 6774 0 6809		; a fabulous treasure
+X 0 6771 6809
 O 0 6771 0 6809		; boots of levitation
+X 0 6773 6809
 O 0 6773 0 6809		; helm of sight
 M 0 6756 5 6810   ; A harbor guard
 E 1 6780 0 11		; a large, blue-tinted iron shield
-E 1 6758 0 16		; iron kris
+E 2 6758 0 16		; iron kris
 M 0 6752 18 6810   ; A chinese merchant
 M 0 6753 19 6810   ; An arab merchant
 M 0 6753 19 6810   ; An arab merchant
 M 0 6764 1 6811   ; Muhammad
-G 1 6753 0 		; the halberd
-G 1 6751 0 		; a rapier
-G 1 6758 0 		; iron kris
+G 1 6753 999 		; the halberd
+G 2 6751 999 		; a rapier
+G 3 6758 999 		; iron kris
 M 0 6756 5 6812   ; A harbor guard
 E 1 6780 0 11		; a large, blue-tinted iron shield
-E 1 6758 0 16		; iron kris
+E 2 6758 0 16		; iron kris
 M 0 6755 5 6812   ; A foreign trader
 M 0 6752 18 6812   ; A chinese merchant
 M 0 6752 18 6812   ; A chinese merchant
 M 0 6753 19 6812   ; An arab merchant
 M 0 6753 19 6812   ; An arab merchant
 M 0 6763 1 6813   ; Nazlan
-G 1 6781 0 		; a pair of strange boots
-G 1 6782 0 		; a metallic shield
-G 1 6752 0 		; a suit of field plate
+G 1 6781 999 		; a pair of strange boots
+G 2 6782 999 		; a metallic shield
+G 3 6752 999 		; a suit of field plate
 M 0 6752 18 6814   ; A chinese merchant
 M 0 6752 18 6814   ; A chinese merchant
 M 0 6752 18 6815   ; A chinese merchant
@@ -2834,19 +2837,19 @@ M 0 6753 19 6824   ; An arab merchant
 M 0 6754 3 6825   ; A Siamese rogue
 M 0 6756 5 6825   ; A harbor guard
 E 1 6780 0 11		; a large, blue-tinted iron shield
-E 1 6758 0 16		; iron kris
+E 2 6758 0 16		; iron kris
 M 0 6752 18 6825   ; A chinese merchant
 M 0 6756 5 6826   ; A harbor guard
 E 1 6780 0 11		; a large, blue-tinted iron shield
-E 1 6758 0 16		; iron kris
+E 2 6758 0 16		; iron kris
 M 0 6762 1 6827   ; A smuggler
 M 0 6761 1 6827   ; the Temenggung
 G 1 6754 0 		; a huge treasure
 M 0 6765 1 6828   ; Norhani
 G 1 6750 52 		; a white potion
-G 1 6761 0 		; bird's nest soup
-G 1 6760 0 		; carrot juice
-G 1 6759 0 		; bitter herb potion
+G 2 6761 999 		; bird's nest soup
+G 3 6760 999 		; carrot juice
+G 4 6759 999 		; bitter herb potion
 O 0 6772 0 6829		; a fine longsword
 M 0 6767 7 6830   ; A palace guard
 M 0 6754 3 6831   ; A Siamese rogue
@@ -2858,14 +2861,20 @@ M 0 6768 2 6835   ; A harem guard
 E 1 6769 0 5		; silver chain mail
 M 0 6770 1 6837   ; Hang Tuah
 E 1 6767 0 12		; blue sash
-E 1 6768 6 16		; Temang Sari
+E 2 6768 6 16		; Temang Sari
 M 0 6767 7 6838   ; A palace guard
 M 0 6767 7 6840   ; A palace guard
+X 0 6753 6841
 O 0 6753 0 6841		; the halberd
+X 0 6753 6841
 O 0 6753 0 6841		; the halberd
+X 0 6753 6841
 O 0 6753 0 6841		; the halberd
+X 0 6780 6841
 O 0 6780 0 6841		; a large, blue-tinted iron shield
+X 0 6758 0 6841
 O 0 6758 0 6841		; iron kris
+X 0 6752 6841
 O 0 6752 0 6841		; a suit of field plate
 M 0 6767 7 6843   ; A palace guard
 E 1 6753 0 16		; the halberd
@@ -2879,17 +2888,17 @@ E 1 6762 3 16		; steel longsword
 M 0 6774 7 6850   ; A portuguese sailor
 M 0 6775 1 6851   ; The Portuguese Captain
 E 1 6763 0 5		; steel breast plate
-E 1 6762 3 16		; steel longsword
+E 2 6762 3 16		; steel longsword
 M 0 6774 7 6851   ; A portuguese sailor
 E 1 6762 3 16		; steel longsword
 M 0 6767 7 6852   ; A palace guard
 E 1 6775 32 5		; a metal breast plate
-E 1 6777 28 6		; a metal helm
-E 1 6778 30 7		; a pair of metal leggings
-E 1 6776 26 9		; a pair of metal gauntlets
-E 1 6779 33 10		; a pair of metal sleeves
-E 1 6780 48 11		; a large, blue-tinted iron shield
-E 1 6753 8 16		; the halberd
+E 2 6777 28 6		; a metal helm
+E 3 6778 30 7		; a pair of metal leggings
+E 4 6776 26 9		; a pair of metal gauntlets
+E 5 6779 33 10		; a pair of metal sleeves
+E 6 6780 48 11		; a large, blue-tinted iron shield
+E 7 6753 8 16		; the halberd
 M 0 6772 1 6853   ; Tun Perak
 E 1 6766 0 12		; red sash
 M 0 6771 1 6854   ; Sultan Mansur Shah

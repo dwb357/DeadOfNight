@@ -376,17 +376,19 @@ Desert Caverns~
 2183 45 2
 M 0 2172 1 2174          Brass Dragon
 G 1 2175 1 		(golden key)
-G 1 2173 0 		(encrypted scroll)
-G 1 2171 0
-G 1 2171 0
-O 0 2174 0 2179		iron chest
+G 2 2173 0 		(encrypted scroll)
+G 3 2171 0
+G 4 2171 0
+X 0 2174 2179
+O 0 2174 9 2179		iron chest
 P 1 2176 0 2174		(ruby)
-P 1 2177 0 2174		(diamond)
-P 1 2178 0 2174		(sapphire)
-P 1 2179 0 2174		(lapis)
-P 1 2180 0 2174		(Tiger Jewel)
-P 1 2181 0 2174		(Red-eyed jewel)
-P 1 2182 0 2174		(emerald)
+P 2 2177 0 2174		(diamond)
+P 3 2178 0 2174		(sapphire)
+P 4 2179 0 2174		(lapis)
+P 5 2180 0 2174		(Tiger Jewel)
+P 6 2181 0 2174		(Red-eyed jewel)
+P 7 2182 0 2174		(emerald)
+X 0 2172 2179
 O 0 2172 0 2179		$$$
 M 0 2171 1 2183                           Tzanis - thief guildmaster
 M 0 2174 1 2182                        Kwicke - thief guildguard

@@ -1279,20 +1279,20 @@ D 0 5222 1 1   ; The Secret Staircase
 D 0 5222 2 1   ; The Secret Staircase
 M 0 5202 4 5224   ; A Skull Bearer
 E 1 5206 0 6		; A Skull Bearer's helm
-E 1 5205 0 12		; a cloak of The Skull Bearers
-E 1 5204 0 16		; A sword of the Skull Bearers
+E 2 5205 0 12		; a cloak of The Skull Bearers
+E 3 5204 0 16		; A sword of the Skull Bearers
 M 0 5202 4 5224   ; A Skull Bearer
 E 1 5206 0 6		; A Skull Bearer's helm
-E 1 5205 0 12		; a cloak of The Skull Bearers
-E 1 5204 0 16		; A sword of the Skull Bearers
+E 2 5205 0 12		; a cloak of The Skull Bearers
+E 3 5204 0 16		; A sword of the Skull Bearers
 M 0 5200 4 5225   ; A Skull Bearer
 E 1 5206 0 6		; A Skull Bearer's helm
-E 1 5205 0 12		; a cloak of The Skull Bearers
-E 1 5204 0 16		; A sword of the Skull Bearers
+E 2 5205 0 12		; a cloak of The Skull Bearers
+E 3 5204 0 16		; A sword of the Skull Bearers
 M 0 5200 4 5225   ; A Skull Bearer
 E 1 5206 0 6		; A Skull Bearer's helm
-E 1 5205 0 12		; a cloak of The Skull Bearers
-E 1 5204 0 16		; A sword of the Skull Bearers
+E 2 5205 0 12		; a cloak of The Skull Bearers
+E 3 5204 0 16		; A sword of the Skull Bearers
 D 0 5225 1 2   ; The Dungeon of Paramor
 D 0 5225 3 2   ; The Dungeon of Paramor
 M 0 5203 5 5226   ; A prisoner
@@ -1303,25 +1303,25 @@ E 1 5213 5 5		; a prisoners uniform
 D 0 5227 3 2   ; A Small Cell
 M 0 5202 4 5228   ; A Skull Bearer
 E 1 5206 0 6		; A Skull Bearer's helm
-E 1 5205 0 12		; a cloak of The Skull Bearers
-E 1 5204 0 16		; A sword of the Skull Bearers
+E 2 5205 0 12		; a cloak of The Skull Bearers
+E 3 5204 0 16		; A sword of the Skull Bearers
 M 0 5202 1 5228   ; A Skull Bearer
 E 1 5206 0 6		; A Skull Bearer's helm
-E 1 5205 0 12		; a cloak of The Skull Bearers
-E 1 5204 0 16		; A sword of the Skull Bearers
+E 2 5205 0 12		; a cloak of The Skull Bearers
+E 3 5204 0 16		; A sword of the Skull Bearers
 M 0 5201 1 5229   ; The Skull Bearer Jailer
 E 1 5206 0 6		; A Skull Bearer's helm
-E 1 5205 0 12		; a cloak of The Skull Bearers
-E 1 5212 0 16		; A black bull whip
-E 1 5200 1 17		; an ugly iron key
+E 2 5205 0 12		; a cloak of The Skull Bearers
+E 3 5212 0 16		; A black bull whip
+E 4 5200 1 17		; an ugly iron key
 M 0 5200 4 5229   ; A Skull Bearer
 E 1 5206 0 6		; A Skull Bearer's helm
-E 1 5205 0 12		; a cloak of The Skull Bearers
-E 1 5204 0 16		; A sword of the Skull Bearers
+E 2 5205 0 12		; a cloak of The Skull Bearers
+E 3 5204 0 16		; A sword of the Skull Bearers
 M 0 5200 4 5229   ; A Skull Bearer
 E 1 5206 0 6		; A Skull Bearer's helm
-E 1 5205 0 12		; a cloak of The Skull Bearers
-E 1 5204 0 16		; A sword of the Skull Bearers
+E 2 5205 0 12		; a cloak of The Skull Bearers
+E 3 5204 0 16		; A sword of the Skull Bearers
 D 0 5229 0 2   ; The Dungeon of Paramor
 D 0 5229 1 2   ; The Dungeon of Paramor
 D 0 5229 3 2   ; The Dungeon of Paramor
@@ -1338,56 +1338,56 @@ D 0 5232 2 2   ; A Small Cell
 D 0 5234 0 2   ; The Gate to Paramor
 M 0 5204 5 5235   ; A druid guard
 E 1 5209 0 2		; a Druid's ring
-E 1 5207 0 5		; A Druid's robe
-E 1 5208 9 16		; A druidic staff
+E 2 5207 0 5		; A Druid's robe
+E 3 5208 9 16		; A druidic staff
 M 0 5204 5 5235   ; A druid guard
 E 1 5209 0 2		; a Druid's ring
-E 1 5207 0 5		; A Druid's robe
-E 1 5208 9 16		; A druidic staff
+E 2 5207 0 5		; A Druid's robe
+E 3 5208 9 16		; A druidic staff
 D 0 5235 0 1   ; The Library Antechamber
 D 0 5235 1 2   ; The Library Antechamber
 D 0 5235 2 2   ; The Library Antechamber
 M 0 5205 4 5236   ; A Druid Librarian
 E 1 5209 0 2		; a Druid's ring
-E 1 5207 0 5		; A Druid's robe
+E 2 5207 0 5		; A Druid's robe
 D 0 5236 2 1   ; The Druid's Library
 M 0 5204 5 5237   ; A druid guard
 E 1 5209 0 2		; a Druid's ring
-E 1 5207 0 5		; A Druid's robe
-E 1 5208 9 16		; A druidic staff
+E 2 5207 0 5		; A Druid's robe
+E 3 5208 9 16		; A druidic staff
 M 0 5205 4 5237   ; A Druid Librarian
 E 1 5209 0 2		; a Druid's ring
-E 1 5207 0 5		; A Druid's robe
+E 2 5207 0 5		; A Druid's robe
 D 0 5237 3 1   ; The Druid's Library
 D 0 5238 1 1   ; The Secret Staircase
 M 0 5204 5 5239   ; A druid guard
 E 1 5209 0 2		; a Druid's ring
-E 1 5207 0 5		; A Druid's robe
-E 1 5208 9 16		; A druidic staff
+E 2 5207 0 5		; A Druid's robe
+E 3 5208 9 16		; A druidic staff
 M 0 5205 4 5239   ; A Druid Librarian
 E 1 5209 0 2		; a Druid's ring
-E 1 5207 0 5		; A Druid's robe
+E 2 5207 0 5		; A Druid's robe
 D 0 5239 2 2   ; The Druid's Library
 D 0 5240 0 2   ; Base of the Tower
 D 0 5241 2 1   ; Bottom of the Stairway
 M 0 5204 5 5242   ; A druid guard
 E 1 5209 0 2		; a Druid's ring
-E 1 5207 0 5		; A Druid's robe
-E 1 5208 9 16		; A druidic staff
+E 2 5207 0 5		; A Druid's robe
+E 3 5208 9 16		; A druidic staff
 M 0 5205 4 5242   ; A Druid Librarian
 E 1 5209 0 2		; a Druid's ring
-E 1 5207 0 5		; A Druid's robe
+E 2 5207 0 5		; A Druid's robe
 D 0 5242 0 1   ; The Druid's Library
 D 0 5243 3 2   ; Base of the Tower
 D 0 5244 0 2   ; A Landing in the Tower
 M 0 5206 4 5245   ; A Mystic Druid Guard
 E 1 5209 0 2		; a Druid's ring
-E 1 5207 0 5		; A Druid's robe
-E 1 5208 9 16		; A druidic staff
+E 2 5207 0 5		; A Druid's robe
+E 3 5208 9 16		; A druidic staff
 M 0 5206 4 5245   ; A Mystic Druid Guard
 E 1 5209 0 2		; a Druid's ring
-E 1 5207 0 5		; A Druid's robe
-E 1 5208 9 16		; A druidic staff
+E 2 5207 0 5		; A Druid's robe
+E 3 5208 9 16		; A druidic staff
 D 0 5245 0 1   ; End of the Hallway
 D 0 5245 2 2   ; End of the Hallway
 D 0 5246 2 1   ; Top of the Secret Staircase
@@ -1395,21 +1395,23 @@ D 0 5247 4 1   ; A Hallway Over the Library
 D 0 5248 0 2   ; A Landing in the Tower
 M 0 5206 4 5249   ; A Mystic Druid Guard
 E 1 5209 0 2		; a Druid's ring
-E 1 5207 0 5		; A Druid's robe
-E 1 5208 9 16		; A druidic staff
+E 2 5207 0 5		; A Druid's robe
+E 3 5208 9 16		; A druidic staff
 M 0 5206 4 5249   ; A Mystic Druid Guard
 E 1 5209 0 2		; a Druid's ring
-E 1 5207 0 5		; A Druid's robe
-E 1 5208 9 16		; A druidic staff
+E 2 5207 0 5		; A Druid's robe
+E 3 5208 9 16		; A druidic staff
 D 0 5249 2 2   ; End of the Hallway
+X 0 5203 5251
 O 0 5203 0 5251		; The Sword of Shanara
+X 0 5202 5252
 O 0 5202 0 5252		; Stiehl
 M 0 5207 1 5253   ; Allanon
 G 1 5201 1 		; a mithril key
-E 1 5211 0 0		; A small blue flame
-E 1 5209 0 2		; a Druid's ring
-E 1 5207 0 5		; A Druid's robe
-E 1 5210 0 17		; The book of druid history
+E 2 5211 0 0		; A small blue flame
+E 3 5209 0 2		; a Druid's ring
+E 4 5207 0 5		; A Druid's robe
+E 5 5210 0 17		; The book of druid history
 D 0 5253 5 1   ; The Secret Library of the Druids
 S
 #SHOPS

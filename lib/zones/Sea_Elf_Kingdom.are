@@ -2572,7 +2572,7 @@ M 0 6070 6 6086        ; The undead sailor
 M 0 6070 6 6086        ; The undead sailor
 M 0 6071 1 6086        ; The Cursed Captain
 E 1 6076 35 16		; the Night Sabre
-G 1 6081 1 		; a key
+G 2 6081 1 		; a key
 M 0 6053 13 6090      ; The Sea Elf Guard
 M 0 6053 13 6090      ; The Sea Elf Guard
 D 0 6090 0 1                ; Sea Elves' Palace Entry Gate
@@ -2594,13 +2594,13 @@ M 0 6055 1 6101        ; The Selkie Bodyguard
 E 1 6059 0 16		; the Strange Knife
 M 0 6054 1 6101        ; The Visiting Selkie Princess
 E 1 6078 0 8		; a pair of seaweed sandals
-E 1 6062 70 10		; a pair of liquid metal bracers
-E 1 6077 0 13		; a snakeskin belt
+E 2 6062 70 10		; a pair of liquid metal bracers
+E 3 6077 0 13		; a snakeskin belt
 M 0 6053 13 6102     ; The Sea Elf Guard
 M 0 6062 10 6104       ; The Were-Dolphin Guard
 M 0 6057 1 6106       ; The Great Sea Elf Mage
 E 1 6057 0 16		; a Diamond Staff
-E 1 6074 0 17		; the Flash Stone
+E 2 6074 0 17		; the Flash Stone
 D 0 6107 1 1               ; Pale Hallway 
 M 0 6053 13 6108    ; The Sea Elf Guard
 D 0 6108 1 1              ; Pale Hallway 
@@ -2623,12 +2623,12 @@ M 0 6053 13 6115   ; The Sea Elf Guard
 M 0 6053 13 6115   ; The Sea Elf Guard
 M 0 6076 1 6115     ; The Sea Elf General
 E 1 6065 50 5		; a glowing breast plate
-E 1 6069 100 6		; A Glowing Visor
-E 1 6068 0 7		; some glowing leg plates
-E 1 6066 0 9		; a pair of glowing gauntlets
-E 1 6067 0 10		; some arm plates
-E 1 6083 0 11		; a Seashell Shield
-E 1 6070 50 16		; a glowing trident
+E 2 6069 100 6		; A Glowing Visor
+E 3 6068 0 7		; some glowing leg plates
+E 4 6066 0 9		; a pair of glowing gauntlets
+E 5 6067 0 10		; some arm plates
+E 6 6083 0 11		; a Seashell Shield
+E 7 6070 50 16		; a glowing trident
 D 0 6115 2 1              ; The Ready Room
 M 0 6053 13 6116    ; The Sea Elf Guard
 D 0 6116 3 1              ; Sleeping Chamber 
@@ -2664,19 +2664,26 @@ M 0 6053 13 6140      ; The Sea Elf Guard
 D 0 6140 0 1                ; Entrance to the Throne Room
 M 0 6060 1 6141        ; The Sea Elf King
 E 1 6071 200 9		; a coral ring
-E 1 6063 100 17		; a Jewelled Sceptre
-G 1 6082 1 		; a ruby key
+E 2 6063 100 17		; a Jewelled Sceptre
+G 3 6082 1 		; a ruby key
 M 0 6059 1 6141         ; The Seal Elf Queen
 E 1 6075 150 6		; the Opal Crown
-E 1 6071 2 9		; a coral ring
+E 2 6071 2 9		; a coral ring
 D 0 6141 2 1                  ; Throne Room
 D 0 6141 5 2                  ; Throne Room
+X 0 6079 6142
 O 0 6079 5 6142		; the Armlet of the Gods
+X 0 6054 6143
 O 0 6054 2 6143		; A brilliant sapphire
+X 0 6058 6143
 O 0 6058 2 6143		; a Diamond Shield
+X 0 6053 6143
 O 0 6053 3 6143		; A glittering diamond
+X 0 6050 6143
 O 0 6050 6 6143		; a pile of coins is here
+X 0 6050 6143
 O 0 6050 6 6143		; a pile of coins is here
+X 0 6050 6143
 O 0 6050 6 6143		; a pile of coins is here
 D 0 6143 4 2                  ; Treasury
 M 0 6077 1 6145          ; The Elfeater

@@ -2495,14 +2495,14 @@ New Thalos~
 M 0 1551 1 1601   ; the receptionist
 M 0 1552 1 1602   ; the old withered mage/bartender
 G 1 1561 91 		; a bottle of grog
-G 1 1560 91 		; a glass of wine
-G 1 1559 91 		; a glass of blue oasis
+G 2 1560 91 		; a glass of wine
+G 3 1559 91 		; a glass of blue oasis
 M 0 1553 1 1602   ; Brother John
 M 0 1554 1 1603   ; a panhandler
 M 0 1555 1 1604   ; a panhandler
 M 0 1569 1 1605   ; Caramon
 E 1 1554 60 5
-E 1 1565 4 16
+E 2 1565 4 16
 M 0 1567 2 1606   ; the taxcollector
 G 1 1551 1 		; The palace key of New Thalos
 M 0 1570 1 1606   ; Raistlin
@@ -2517,19 +2517,19 @@ M 0 1577 1 1611   ; the lamia
 D 0 1611 0 1   ; Outside the Southern Gate of New Thalos
 M 0 1579 20 1612   ; the sultans guard
 E 1 1553 50 16
-E 1 1555 53 5		; a suit of field plate
-E 1 1550 43 6		; a steel helm
-E 1 1556 52 11		; a splinted shield
+E 2 1555 53 5		; a suit of field plate
+E 3 1550 43 6		; a steel helm
+E 4 1556 52 11		; a splinted shield
 M 0 1580 20 1613   ; the sultans guard
 E 1 1553 50 16
-E 1 1555 53 5		; a suit of field plate
-E 1 1550 43 6		; a steel helm
-E 1 1556 72 11		; a splinted shield
+E 2 1555 53 5		; a suit of field plate
+E 3 1550 43 6		; a steel helm
+E 4 1556 72 11		; a splinted shield
 M 0 1580 20 1613   ; the sultans guard
 E 1 1553 50 16
-E 1 1555 53 5		; a suit of field plate
-E 1 1550 43 6		; a steel helm
-E 1 1556 42 11		; a splinted shield
+E 2 1555 53 5		; a suit of field plate
+E 3 1550 43 6		; a steel helm
+E 4 1556 42 11		; a splinted shield
 D 0 1613 2 1   ; Inside the South Gate of New Thalos
 M 0 1581 15 1614   ; The Royal Guard
 M 0 1571 3 1615   ; Curley GreenLeaf
@@ -2542,40 +2542,40 @@ M 0 1550 14 1617   ; the bodyguard
 M 0 1564 2 1617   ; A nomad merchant
 M 0 1579 20 1618   ; the sultans guard
 E 1 1567 0 16
-E 1 1555 43 5		; a suit of field plate
-E 1 1550 43 6		; a steel helm
-E 1 1556 42 11		; a splinted shield
+E 2 1555 43 5		; a suit of field plate
+E 3 1550 43 6		; a steel helm
+E 4 1556 42 11		; a splinted shield
 M 0 1579 20 1619   ; the sultans guard
 E 1 1553 0 16
-E 1 1555 43 5		; a suit of field plate
-E 1 1550 43 6		; a steel helm
-E 1 1556 42 11		; a splinted shield
+E 2 1555 43 5		; a suit of field plate
+E 3 1550 43 6		; a steel helm
+E 4 1556 42 11		; a splinted shield
 M 0 1579 20 1620   ; the sultans guard
 E 1 1553 0 16
-E 1 1555 43 5		; a suit of field plate
-E 1 1550 43 6		; a steel helm
-E 1 1556 42 11		; a splinted shield
+E 2 1555 43 5		; a suit of field plate
+E 3 1550 43 6		; a steel helm
+E 4 1556 42 11		; a splinted shield
 M 0 1580 20 1622   ; the sultans guard
 E 1 1553 0 16
-E 1 1555 43 5		; a suit of field plate
-E 1 1550 43 6		; a steel helm
-E 1 1556 42 11		; a splinted shield
+E 2 1555 43 5		; a suit of field plate
+E 3 1550 43 6		; a steel helm
+E 4 1556 42 11		; a splinted shield
 M 0 1580 20 1622   ; the sultans guard
 E 1 1553 0 16
-E 1 1555 43 5		; a suit of field plate
-E 1 1550 43 6		; a steel helm
-E 1 1556 42 11		; a splinted shield
+E 2 1555 43 5		; a suit of field plate
+E 3 1550 43 6		; a steel helm
+E 4 1556 42 11		; a splinted shield
 D 0 1622 0 1   ; Inside the Northern Gate of New Thalos
 M 0 1580 20 1623   ; the sultans guard
 E 1 1553 0 16
-E 1 1555 43 5		; a suit of field plate
-E 1 1550 43 6		; a steel helm
-E 1 1556 42 11		; a splinted shield
+E 2 1555 43 5		; a suit of field plate
+E 3 1550 43 6		; a steel helm
+E 4 1556 42 11		; a splinted shield
 M 0 1580 20 1623   ; the sultans guard
 E 1 1553 0 16
-E 1 1555 43 5		; a suit of field plate
-E 1 1550 43 6		; a steel helm
-E 1 1556 42 11		; a splinted shield
+E 2 1555 43 5		; a suit of field plate
+E 3 1550 43 6		; a steel helm
+E 4 1556 42 11		; a splinted shield
 D 0 1623 3 1   ; Inside the West Gate of New Thalos
 M 0 1572 22 1624   ; the wandering prophet
 M 0 1559 2 1625   ; a construction worker
@@ -2588,16 +2588,16 @@ M 0 1574 24 1629   ; the vulture
 M 0 1574 24 1630   ; the vulture
 M 0 1580 20 1631   ; the sultans guard
 E 1 1555 43 5		; a suit of field plate
-E 1 1550 43 6		; a steel helm
-E 1 1556 42 11		; a splinted shield
+E 2 1550 43 6		; a steel helm
+E 3 1556 42 11		; a splinted shield
 M 0 1580 20 1631   ; the sultans guard
 E 1 1555 43 5		; a suit of field plate
-E 1 1550 43 6		; a steel helm
-E 1 1556 42 11		; a splinted shield
+E 2 1550 43 6		; a steel helm
+E 3 1556 42 11		; a splinted shield
 D 0 1631 1 1   ; Inside the Eastern Gate of New Thalos
 M 0 1557 1 1632   ; Cassandra
 G 1 1557 20
-G 1 1558 20
+G 2 1558 20
 M 0 1566 18 1633   ; the dockworker
 M 0 1566 18 1633   ; the dockworker
 M 0 1566 18 1633   ; the dockworker

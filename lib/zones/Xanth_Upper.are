@@ -1605,7 +1605,8 @@ Xanth Upper~
 6495 100 2
 M 0 6409 1 6435   ; the DreamMaster
 E 1 6417 1 17		; The key to your dreams
-O 0 6420 0 6435		; A Huge Boulder
+X 0 6420 6435
+O 0 6420 99 6435	; A Huge Boulder
 D 0 6435 0 2   ; The Magical Barrier
 M 0 6420 11 6436   ; a harpy
 M 0 6420 11 6436   ; a harpy
@@ -1631,7 +1632,7 @@ M 0 6421 11 6451   ; a mundane
 M 0 6420 11 6451   ; a harpy
 M 0 6423 1 6452   ; The Purple Spotted Snorklewacker
 E 1 6424 0 1		; the sapphire ring that is plus to age
-E 1 6410 0 17		; A Purple Shard
+E 2 6410 0 17		; A Purple Shard
 M 0 6412 10 6453   ; a centaur filly
 M 0 6411 4 6453   ; the Centaur Stallion
 M 0 6412 10 6454   ; a centaur filly
@@ -1660,7 +1661,7 @@ M 0 6416 1 6472   ; a leprechaun
 E 1 6419 0 6		; A small green hat
 M 0 6424 1 6475   ; The Rainbow Eagle
 E 1 6422 0 17		; a scroll with a silver seal
-G 1 6422 0 		; a scroll with a silver seal
+G 2 6422 0 		; a scroll with a silver seal
 M 0 6425 4 6476   ; A vicious rogue
 M 0 6425 4 6478   ; A vicious rogue
 M 0 6425 4 6478   ; A vicious rogue
@@ -1681,7 +1682,7 @@ E 1 6426 0 5		; A Golden Scale Hauberk
 M 0 6415 5 6484   ; the Centaur Champion
 M 0 6414 1 6484   ; the Chief Centaur
 E 1 6421 0 8		; A pair of adamatite horseshoes
-E 1 6418 1 17		; A black metallic key
+E 2 6418 1 17		; A black metallic key
 M 0 6415 5 6485   ; the Centaur Champion
 M 0 6415 5 6485   ; the Centaur Champion
 M 0 6412 10 6486   ; a centaur filly

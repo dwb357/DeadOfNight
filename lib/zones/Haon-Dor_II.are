@@ -1403,7 +1403,7 @@ G 1 3071 0
 M 0 3072 2 3096  Ferocious warg
 M 0 3072 2 3096  Ferocious warg
 G 1 3069 100 		white potion
-G 1 3071 0
+G 2 3071 0
 M 0 3073 4 3077  Grey wolf 1
 M 0 3073 4 3077  Grey wolf 1
 M 0 3073 4 3073            2
@@ -1420,17 +1420,17 @@ G 1 3071 0
 M 0 3076 4 3074       2.2
 M 0 3077 1 3107  Green dragon
 G 1 3069 0 		white potion
-G 1 3072 0 		Strength potion (Carried)
-G 1 3071 0
+G 2 3072 0 		Strength potion (Carried)
+G 3 3071 0
 M 0 3078 3 3101  Poisonous spider 1
 M 0 3078 3 3101                   2
 M 0 3078 3 3101                   3
 M 0 3079 1 3102                 Queen Spider
 G 1 3070 100
-G 1 3073 0 		iron scepter
+G 2 3073 0 		iron scepter
 M 0 3080 1 3069                 Shargugh, forest brownie
 E 1 3074 0 1		iron ring
-G 1 3069 0
+G 2 3069 0
 M 0 3069 1 3122                           - ranger guildmaster
 M 0 3081 1 3121                        - ranger guildguard
 M 0 3070 1 3120               ; ranger guardian

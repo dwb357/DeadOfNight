@@ -694,16 +694,9 @@ S
 The Waiting Room~
   You are standing in the waiting room at the town hall.  Wooden chairs
 stand along the walls and a long desk with a typewriter is placed
-in the middle of the room.  To the north is a glowing portal which
-pulsates and shifts with the colors of the rainbow.  You cannot see
-beyond its shifting colors. 
+in the middle of the room.
 ~
 21 8 0
-D0
-A strange glowing portal lies in this direction.
-~
-~
-0 -1 1204
 D1
 It looks like some kind of office.
 ~
@@ -1030,41 +1023,41 @@ M 0 1286 2 1298       Duck 1 in Park
 M 0 1286 2 1300       Duck 2 in Park
 M 0 1287 1 1295       Chief (guard) in H.Q.
 G 1 1285 0 		golden potion
-E 1 1283 100 16		wields a longsword
-E 1 1284 100 5		wears plate armor
-E 1 1286 100 9		wears plate gloves
-E 1 1287 100 6		wears steel helm
-E 1 1288 100 7		wears plate leggings
-E 1 1289 100 10		wears plate sleeves
-E 1 1295 100 11		wears large shield
+E 2 1283 100 16		wields a longsword
+E 3 1284 100 5		wears plate armor
+E 4 1286 100 9		wears plate gloves
+E 5 1287 100 6		wears steel helm
+E 6 1288 100 7		wears plate leggings
+E 7 1289 100 10		wears plate sleeves
+E 8 1295 100 11		wears large shield
 M 0 1288 4 1295       Mad Guard in H.Q.
 E 1 1284 100 5		wears plate armor
-E 1 1286 100 9		wears plate gloves
-E 1 1287 100 6		wears steel helm
-E 1 1288 100 7		wears plate leggings
-E 1 1289 100 10		wears plate sleeves
-E 1 1295 100 11		wears large shield
-M 1 1288 4 1295       Mad Guard in H.Q.
+E 2 1286 100 9		wears plate gloves
+E 3 1287 100 6		wears steel helm
+E 4 1288 100 7		wears plate leggings
+E 5 1289 100 10		wears plate sleeves
+E 6 1295 100 11		wears large shield
+M 0 1288 4 1295       Mad Guard in H.Q.
 E 1 1284 100 5		wears plate armor
-E 1 1286 100 9		wears plate gloves
-E 1 1287 100 6		wears steel helm
-E 1 1288 100 7		wears plate leggings
-E 1 1289 100 10		wears plate sleeves
-E 1 1295 100 11		wears large shield
-M 1 1288 4 1295       Mad Guard in H.Q.
+E 2 1286 100 9		wears plate gloves
+E 3 1287 100 6		wears steel helm
+E 4 1288 100 7		wears plate leggings
+E 5 1289 100 10		wears plate sleeves
+E 6 1295 100 11		wears large shield
+M 0 1288 4 1295       Mad Guard in H.Q.
 E 1 1284 100 5		wears plate armor
-E 1 1286 100 9		wears plate gloves
-E 1 1287 100 6		wears steel helm
-E 1 1288 100 7		wears plate leggings
-E 1 1289 100 10		wears plate sleeves
-E 1 1295 100 11		wears large shield
-M 1 1288 4 1295       Mad Guard in H.Q.
+E 2 1286 100 9		wears plate gloves
+E 3 1287 100 6		wears steel helm
+E 4 1288 100 7		wears plate leggings
+E 5 1289 100 10		wears plate sleeves
+E 6 1295 100 11		wears large shield
+M 0 1288 4 1295       Mad Guard in H.Q.
 E 1 1284 100 5		wears plate armor
-E 1 1286 100 9		wears plate gloves
-E 1 1287 100 6		wears steel helm
-E 1 1288 100 7		wears plate leggings
-E 1 1289 100 10		wears plate sleeves
-E 1 1295 100 11		wears large shield
+E 2 1286 100 9		wears plate gloves
+E 3 1287 100 6		wears steel helm
+E 4 1288 100 7		wears plate leggings
+E 5 1289 100 10		wears plate sleeves
+E 6 1295 100 11		wears large shield
 M 0 1283 20 1296      CityGuard 1
 G 1 1291 1 		Has an iron key to H.Q.
 M 0 1283 20 1296      CityGuard 2
@@ -1074,6 +1067,7 @@ M 0 1289 1 1322       Secretary at town hall
 M 0 1290 1 1323       Mayor at town hall
 G 1 1285 0 		golden potion
 M 0 1291 1 1305       Town Crier
-O 0 1294 0 1326		Fountain on Penny Lane
+X 0 1294 1326
+O 0 1294 99 1326	Fountain on Penny Lane
 S
 #SHOPS

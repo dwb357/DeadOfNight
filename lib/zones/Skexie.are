@@ -2715,8 +2715,8 @@ D 0 2673 1 1   ; Hallway To The Lair
 D 0 2673 3 1   ; Hallway To The Lair
 M 0 2656 1 2674   ; the Ghost of Brackenred
 E 1 2653 0 3		; a fiery orange cloak
-E 1 2652 0 17		; A magical Skexie feather
-G 1 2658 0 		; a blistering red hot potion
+E 2 2652 0 17		; A magical Skexie feather
+G 3 2658 0 		; a blistering red hot potion
 D 0 2674 1 1   ; Brackenred's Chamber
 M 0 2672 1 2675   ; Crandel the Skexie Mage
 D 0 2675 3 1   ; Crandel's Lair
@@ -2774,7 +2774,7 @@ E 1 2654 0 6		; a spiked helm
 D 0 2694 0 2   ; The Lair Entry
 M 0 2681 4 2696   ; the Mulichort
 G 1 2658 15 		; a blistering red hot potion
-G 1 2657 10 		; a sky blue potion
+G 2 2657 10 		; a sky blue potion
 M 0 2681 4 2696   ; the Mulichort
 G 1 2658 15 		; a blistering red hot potion
 M 0 2681 4 2696   ; the Mulichort
@@ -2789,7 +2789,7 @@ M 0 2666 1 2700   ; the Ancient Skexie
 E 1 2651 0 6		; A Skexie Headdress
 M 0 2680 2 2702   ; the Skexie Lair Guard
 E 1 2654 0 6		; a spiked helm
-E 1 2652 0 17		; A magical Skexie feather
+E 2 2652 0 17		; A magical Skexie feather
 M 0 2658 19 2703   ; a secrant
 M 0 2657 13 2703   ; the flying rat
 D 0 2703 1 1   ; Entrance To The Skexie Quarters

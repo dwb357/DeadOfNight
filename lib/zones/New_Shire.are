@@ -4613,7 +4613,8 @@ An intricately carved key of wood lies in the dust here.
 #34
 New Shire~
 3449 30 2
-O 0 3250 0 3253		;welcome sign at area entrance
+X 0 3250 3253
+O 0 3250 99 3253	;welcome sign at area entrance
 D 0 3294 2 1     ;close foyer door
 D 0 3264 0 1             ;close from other side
 D 0 3298 1 0     ;open bedroom door
@@ -4642,7 +4643,7 @@ M 0 3256 4 3268
 M 0 3256 4 3265
 M 0 3257 1 3292   ;raven
 G 1 3252 0 		;give raven eye
-G 1 3258 0 		;give small treasure
+G 2 3258 0 		;give small treasure
 M 0 3258 4 3277   ;millworkers
 M 0 3258 4 3277
 M 0 3258 4 3278
@@ -4682,14 +4683,17 @@ M 0 3271 5 3269
 M 0 3271 5 3273
 M 0 3271 5 3265
 M 0 3272 1 3300   ;bilbo baggins
-O 1 3266 0 3298		;egg
-O 1 3267 0 3302		;seed cake
-O 1 3265 0 3302		;bread
+X 0 3266 3298
+O 0 3266 0 3298		;egg
+X 0 3267 3302
+O 0 3267 0 3302		;seed cake
+X 0 3265 3302
+O 0 3265 0 3302		;bread
 M 0 3273 1 3296   ;thorin
 E 1 3253 0 13		;equip gold and silver belt
-E 1 3254 0 12		;equip sky blue cloak
-E 1 3261 0 16		;equip short dagger
-G 1 3251 1 		;give runed key (too be used in later area)
+E 2 3254 0 12		;equip sky blue cloak
+E 3 3261 0 16		;equip short dagger
+G 4 3251 1 		;give runed key (too be used in later area)
 M 0 3274 12 3296  ;dwarf
 M 0 3274 12 3296
 M 0 3274 12 3302
@@ -4706,9 +4710,9 @@ M 0 3274 12 3270
 M 0 3275 1 3285   ;innkeeper
 M 0 3276 1 3286   ;bartender
 G 1 3262 0 		;give beer keg
-G 1 3263 0 		;give mead barrel
-G 1 3264 0 		;give wineskin
-G 1 3265 0 		;give bread
+G 2 3263 0 		;give mead barrel
+G 3 3264 0 		;give wineskin
+G 4 3265 0 		;give bread
 M 0 3277 3 3286   ;bar patron
 M 0 3277 3 3286
 M 0 3277 3 3286
@@ -4718,12 +4722,20 @@ M 0 3278 1 3308   ;bert
 M 0 3279 1 3309   ;tom
 M 0 3280 1 3313   ;william
 G 1 3271 1 		;give key to cave
-O 1 3268 0 3318		;treasure
-O 1 3269 20 3318		;orcrist sword
-O 1 3270 20 3318		;glamdring sword
-O 1 3272 0 3318		;ale barrel
-O 1 3273 0 3318		;bread
-O 1 3274 0 3318		;cheese
+X 0 3268 3318
+O 0 3268 99 3318	;treasure
+R 0 100 10
+X 1 3269 3318
+O 2 3269 20 3318	;orcrist sword
+R 0 100 10
+X 1 3270 3318
+O 2 3270 20 3318	;glamdring sword
+X 0 3272 3318
+O 0 3272 0 3318		;ale barrel
+X 0 3273 3318
+O 0 3273 0 3318		;bread
+X 0 3274 3318
+O 0 3274 0 3318		;cheese
 M 0 3281 1 3304   ;elven traveller one
 M 0 3282 1 3304   ;elven traveller two
 D 0 3345 1 1     ;outer gate closed

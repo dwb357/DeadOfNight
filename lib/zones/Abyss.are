@@ -2217,14 +2217,14 @@ M 0 5507 4 5537                    ; a White Gold Manticore
 M 0 5507 4 5537                    ; a White Gold Manticore
 M 0 5509 1 5542                      ; the Hydra
 G 1 5522 0 		; The fire blade
-G 1 5523 0 		; the Soul Amulet
-G 1 5521 0 		; An Ivory Bracelet
+G 2 5523 0 		; the Soul Amulet
+G 3 5521 0 		; An Ivory Bracelet
 M 0 5500 1 5546                    ; The Demi-Lich
 E 1 5513 0 1		; A Black Onyx Ring
-E 1 5513 0 2		; A Black Onyx Ring
-E 1 5506 0 5		; A Rune Covered Breast Plate
-E 1 5505 0 6		; The Helm of the Dragons
-E 1 5504 0 13		; A Rune Covered Belt
+E 2 5513 0 2		; A Black Onyx Ring
+E 3 5506 0 5		; A Rune Covered Breast Plate
+E 4 5505 0 6		; The Helm of the Dragons
+E 5 5504 0 13		; A Rune Covered Belt
 D 0 5546 2 0                           ; Castle Throne Room
 M 0 5508 15 5547                 ; an Efreet
 M 0 5508 15 5547                 ; an Efreet
@@ -2234,7 +2234,7 @@ M 0 5506 16 5550                 ; a Storm Giant
 M 0 5506 16 5550                 ; a Storm Giant
 M 0 5506 16 5550                 ; a Storm Giant
 E 1 5502 0 3		; A pile of blue silk
-E 1 5524 1 17		; A Runed Key
+E 2 5524 1 17		; A Runed Key
 M 0 5506 16 5550                ; a Storm Giant
 D 0 5550 1 1                          ; End of the Grand Hallway
 D 0 5551 3 1                          ; A Large Room
@@ -2256,8 +2256,8 @@ D 0 5569 1 0                      ; The Sanctuary
 D 0 5569 3 0                      ; The Sanctuary
 M 0 5502 1 5570              ; A Crimson Death
 E 1 5512 0 15		; A Flaming Bracelet
-E 1 5512 0 14		; A Flaming Bracelet
-E 1 5515 0 16		; A Flaming Two-Handed Sword
+E 2 5512 0 14		; A Flaming Bracelet
+E 3 5515 0 16		; A Flaming Two-Handed Sword
 D 0 5570 1 0                      ; Crimson's Death Room
 M 0 5504 4 5571            ; a Black Slayer
 M 0 5504 4 5571            ; a Black Slayer
@@ -2277,12 +2277,12 @@ M 0 5506 16 5573           ; a Storm Giant
 D 0 5573 2 0                     ; Sanctuary Guard Post
 M 0 5513 1 5574             ; Kalas
 E 1 5513 0 2		; A Black Onyx Ring
-E 1 5502 0 8		; A Pair of Silver Boots
-E 1 5510 0 9		; A Pair of Jeweled Gauntlets
-E 1 5511 0 12		; A Pitch-Black Cloak
-E 1 5512 0 15		; A Flaming Bracelet
-E 1 5518 0 17		; A Crystal Ring
-E 1 5519 10 16         ; A jewelled dagger
+E 2 5502 0 8		; A Pair of Silver Boots
+E 3 5510 0 9		; A Pair of Jeweled Gauntlets
+E 4 5511 0 12		; A Pitch-Black Cloak
+E 5 5512 0 15		; A Flaming Bracelet
+E 6 5518 0 17		; A Crystal Ring
+E 7 5519 10 16         ; A jewelled dagger
 L 0 5519 10     LIMIT ON DAGGER BEST
 D 0 5574 0 0                    ; Chamber of Kalas
 D 0 5577 3 0                    ; End of a Narrow Passage
@@ -2291,8 +2291,8 @@ M 0 5503 4 5578            ; A Mist Daemon
 M 0 5503 4 5578            ; A Mist Daemon
 E 1 5500 0 17		; a bag
 P 1 5507 0 5500		; Silver Shield
-P 1 5509 0 5500		; A Pair of Metallic Leg Plates
-P 1 5508 0 5500		; A Black and Silver Cloak
+P 2 5509 0 5500		; A Pair of Metallic Leg Plates
+P 3 5508 0 5500		; A Black and Silver Cloak
 D 0 5578 1 0                   ; The Mist
 D 0 5580 3 0                   ; The Castle Dungeon
 D 0 5581 1 0                   ; Secret Passage

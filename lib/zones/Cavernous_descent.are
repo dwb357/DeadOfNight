@@ -2932,25 +2932,25 @@ M 0 5363 9 5395   ; A Lesser Xorn
 M 0 5363 9 5396   ; A Lesser Xorn
 M 0 5365 9 5402   ; A cave thing
 G 1 5351 5 		; a red oak staff
-G 1 5386 9 		; human flesh
+G 2 5386 9 		; human flesh
 M 0 5365 9 5404   ; A cave thing
 G 1 5381 21 		; A skull
-G 1 5386 9 		; human flesh
+G 2 5386 9 		; human flesh
 M 0 5366 6 5405   ; A Rok Man
 G 1 5374 5 		; a smoky potion
 M 0 5367 4 5406   ; A Great Hero
 G 1 5378 2 		; A gnarled staff
-G 1 5376 7 		; a glowing potion
+G 2 5376 7 		; a glowing potion
 M 0 5369 7 5409   ; A flame salamander
 G 1 5376 7 		; a glowing potion
 M 0 5372 4 5410   ; A black pudding
 M 0 5373 5 5412   ; A gelatainous cube
 G 1 5357 5 		; A large leg bone
-G 1 5362 4 		; a strange white skull
+G 2 5362 4 		; a strange white skull
 M 0 5371 5 5413   ; A Caecilia
 G 1 5389 3 		; an opal ring
-G 1 5355 45 		; a pair of plate leggings
-G 1 5390 3 		; The corpse of an elven adventurer
+G 2 5355 45 		; a pair of plate leggings
+G 3 5390 3 		; The corpse of an elven adventurer
 M 0 5366 6 5414   ; A Rok Man
 G 1 5367 2 		; A stone sword
 M 0 5365 9 5422   ; A cave thing
@@ -2958,7 +2958,7 @@ M 0 5370 4 5423   ; A purple worm
 G 1 5375 0 		; The wand of pain
 M 0 5365 9 5424   ; A cave thing
 G 1 5359 13 		; A rotten arm
-G 1 5386 9 		; human flesh
+G 2 5386 9 		; human flesh
 M 0 5372 4 5425   ; A black pudding
 G 1 5353 0 		; a mithril axe
 O 0 5363 0 5429		; a bone
@@ -2972,8 +2972,8 @@ M 0 5368 5 5433   ; A frost salamander
 G 1 5371 5 		; a red slimy potion
 M 0 5365 9 5434   ; A cave thing
 G 1 5384 0 		; a pair of drow chain gauntlets
-G 1 5364 5 		; a half-eaten body
-G 1 5386 9 		; human flesh
+G 2 5364 5 		; a half-eaten body
+G 3 5386 9 		; human flesh
 O 0 5392 2 5434		; a pile of broken bones
 M 0 5369 7 5435   ; A flame salamander
 G 1 5379 15 		; a blistering red hot potion
@@ -2984,7 +2984,7 @@ G 1 5393 2 		; A chartreuse potion
 M 0 5369 7 5439   ; A flame salamander
 M 0 5365 9 5440   ; A cave thing
 G 1 5357 5 		; A large leg bone
-G 1 5386 9 		; human flesh
+G 2 5386 9 		; human flesh
 M 0 5363 11 5441   ; A Lesser Xorn
 G 1 5356 2 		; a crystal clear potion
 M 0 5363 11 5441   ; A Lesser Xorn
@@ -2993,7 +2993,7 @@ M 0 5373 5 5444   ; A gelatainous cube
 G 1 5381 21 		; A skull
 M 0 5372 4 5445   ; A black pudding
 G 1 5381 21 		; A skull
-G 1 5382 0 		; A drow longsword
+G 2 5382 0 		; A drow longsword
 M 0 5369 7 5446   ; A flame salamander
 G 1 5376 7 		; a glowing potion
 M 0 5369 7 5446   ; A flame salamander
@@ -3012,22 +3012,22 @@ M 0 5370 4 5456   ; A purple worm
 G 1 5376 7 		; a glowing potion
 M 0 5365 9 5457   ; A cave thing
 G 1 5364 5 		; a half-eaten body
-G 1 5350 5 		; A dwarven holy symbol
-G 1 5358 16 		; A silvery blue wand
+G 2 5350 5 		; A dwarven holy symbol
+G 3 5358 16 		; A silvery blue wand
 M 0 5370 4 5460   ; A purple worm
 G 1 5364 5 		; a half-eaten body
-G 1 5383 2 		; A drow chain shirt
-G 1 5352 3 		; a cloak of minor distortion
-G 1 5374 5 		; a smoky potion
+G 2 5383 2 		; A drow chain shirt
+G 3 5352 3 		; a cloak of minor distortion
+G 4 5374 5 		; a smoky potion
 M 0 5365 9 5460   ; A cave thing
 G 1 5386 9 		; human flesh
 M 0 5373 5 5461   ; A gelatainous cube
 G 1 5357 5 		; A large leg bone
-G 1 5359 13 		; A rotten arm
-G 1 5388 28 		; a metal helm
+G 2 5359 13 		; A rotten arm
+G 3 5388 28 		; a metal helm
 M 0 5373 5 5461   ; A gelatainous cube
 G 1 5381 21 		; A skull
-G 1 5361 59 		; a large round shield
+G 2 5361 59 		; a large round shield
 M 0 5368 5 5462   ; A frost salamander
 G 1 5376 7 		; a glowing potion
 M 0 5364 8 5464   ; A Red Slime
@@ -3037,7 +3037,7 @@ M 0 5373 5 5465   ; A gelatainous cube
 G 1 5370 2 		; A rusty ring
 M 0 5367 4 5467   ; A Great Hero
 G 1 5385 2 		; The Crystal Sword
-G 1 5376 7 		; a glowing potion
+G 2 5376 7 		; a glowing potion
 M 0 5368 5 5468   ; A frost salamander
 G 1 5380 0 		; an ice pike
 M 0 5364 8 5470   ; A Red Slime
@@ -3048,10 +3048,10 @@ M 0 5364 8 5471   ; A Red Slime
 M 0 5364 8 5471   ; A Red Slime
 M 0 5366 6 5472   ; A Rok Man
 G 1 5371 5 		; a red slimy potion
-G 1 5374 5 		; a smoky potion
+G 2 5374 5 		; a smoky potion
 M 0 5371 5 5474   ; A Caecilia
 G 1 5354 53 		; a golden potion
-G 1 5357 5 		; A large leg bone
-G 1 5387 2 		; a bone sword
+G 2 5357 5 		; A large leg bone
+G 3 5387 2 		; a bone sword
 S
 #SHOPS

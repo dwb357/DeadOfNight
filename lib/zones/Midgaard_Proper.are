@@ -1979,62 +1979,62 @@ M 0 1216 1 1232                 Maaril - thief guildmaster
 M 0 1217 1 1226                 Wulfgar - warrior guildmaster
 M 0 1207 1 1234       The Wizard Shop Keeper
 G 1 1229 999 		Give scroll identify
-G 1 1230 999 		Give potion of see invisible.
-G 1 1231 999 		Give ...scroll recall
-G 1 1232 999 		Give ...staff sleep
-G 1 1233 999 		Give ...potion remove poison
-G 1 1234 999 		give ...potion healing (cure critic)
+G 2 1230 999 		Give potion of see invisible.
+G 3 1231 999 		Give ...scroll recall
+G 4 1232 999 		Give ...staff sleep
+G 5 1233 999 		Give ...potion remove poison
+G 6 1234 999 		give ...potion healing (cure critic)
 M 0 1210 1 1214       The weaponsmith
-G 1 1216 0 		dagger
-G 1 1217 0 		small
-G 1 1218 0 		long
-G 1 1219 0 		club
-G 1 1220 0 		hammer
+G 1 1216 9999 		dagger
+G 2 1217 9999 		small
+G 3 1218 9999 		long
+G 4 1219 9999 		club
+G 5 1220 9999 		hammer
 M 0 1211 1 1223       The armourer
-G 1 1224 0 		breast plate
-G 1 1225 0 		chain mail shirt
-G 1 1226 0 		studded leather
-G 1 1227 0 		scale mail
-G 1 1228 0 		bronze plate
-G 1 1237 0 		bronze gauntlets
-G 1 1238 0 		chain gauntlets
-G 1 1239 0 		plate gauntlets
-G 1 1240 0 		bronze helm
-G 1 1241 0 		steel helm
-G 1 1242 0 		chain helm
-G 1 1243 0 		bronze leggings
-G 1 1244 0 		plate
-G 1 1245 0 		chain
-G 1 1246 0 		bronze sleeves
-G 1 1247 0 		plate
-G 1 1248 0 		chain
+G 1 1224 9999 		breast plate
+G 2 1225 9999 		chain mail shirt
+G 3 1226 9999 		studded leather
+G 4 1227 9999 		scale mail
+G 5 1228 9999 		bronze plate
+G 6 1237 9999 		bronze gauntlets
+G 7 1238 9999 		chain gauntlets
+G 8 1239 9999 		plate gauntlets
+G 9 1240 9999 		bronze helm
+G 10 1241 9999 		steel helm
+G 11 1242 9999 		chain helm
+G 12 1243 9999 		bronze leggings
+G 13 1244 9999 		plate
+G 14 1245 9999 		chain
+G 15 1246 9999 		bronze sleeves
+G 16 1247 9999 		plate
+G 17 1248 9999 		chain
 M 0 1209 1 1213       The grocer
-G 1 1221 0 
-G 1 1222 0 
-G 1 1223 0 
+G 1 1221 9999
+G 2 1222 9999
+G 3 1223 9999
 M 0 1208 1 1212       The baker
-G 1 1214 0 
-G 1 1215 0 
+G 1 1214 9999
+G 2 1215 9999
 M 0 1222 1 1235       The archery store
-G 1 1204 0 
-G 1 1205 0 
-G 1 1206 0 
-G 1 1207 0 
-G 1 1208 0 
+G 1 1204 9999
+G 2 1205 9999
+G 3 1206 9999
+G 4 1207 9999
+G 5 1208 9999
 M 0 1212 1 1211       The receptionist
 M 0 1213 1 1245       A Captain (selling boats) at Levee
-G 1 1235 0 		Give a raft to the captain
-G 1 1236 0 		Give canoe to Captain
+G 1 1235 9999 		Give a raft to the captain
+G 2 1236 9999 		Give canoe to Captain
 M 0 1223 1 1210       The bartender
 G 1 1210 9999
-G 1 1211 9999
+G 2 1211 9999
 M 0 1225 1 1206       The Clerics waiter.
 M 0 1224 1 1221       The Magic Users Waiter
 M 0 1227 1 1225       The Fighters Waiter
 M 0 1226 1 1231       The Thieves Waiter
 M 0 1228 1 1244       Filthy (bartender) in Grubby Inn
-G 1 1212 0 
-G 1 1213 0 
+G 1 1212 9999
+G 2 1213 9999
 M 0 1229 12 1207      CityGuard 1
 M 0 1229 12 1217      CityGuard 2
 M 0 1229 12 1220      CityGuard 3

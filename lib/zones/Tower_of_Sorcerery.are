@@ -4632,12 +4632,12 @@ D 0 4966 3 1               Close Kitchen Door
 D 0 4967 5 1               Close Trapdoor
 M 0 4955 1 4968          Strick the Bartender
 G 1 4980 500 		give bread
-G 1 4984 500 		give tea
-G 1 4985 500 		give water barrel
+G 2 4984 500 		give tea
+G 3 4985 500 		give water barrel
 M 0 4956 1 4969          Tatorious the Wizard
 G 1 4981 500
-G 1 4982 500
-G 1 4983 500
+G 2 4982 500
+G 3 4983 500
 M 0 4957 1 4970          The Cook
 M 0 4958 1 4970          Assist. Cook
 D 0 4971 4 1               Close Trapdoor
@@ -4805,7 +4805,7 @@ D 0 5072 1 1
 D 0 5073 3 1
 M 0 4997 1 5075          The Necromancer
 E 1 4960 2 3		wear cowl
-E 1 4961 2 17		hold wand
+E 2 4961 2 17		hold wand
 M 0 4998 4 5075          Skeleton
 M 0 4998 4 5075
 M 0 4987 5 5078          Golem Sentry
@@ -4823,32 +4823,32 @@ D 0 5102 2 1
 D 0 5103 0 1
 M 0 5001 1 5103          Neutral Apprentice
 E 1 4962 0 12		wear robe
-E 1 4964 0 14		wear bracelet
+E 2 4964 0 14		wear bracelet
 M 0 5002 1 5104          Grey Familiar
 M 0 5003 1 5104          Neutral Guildmaster
 E 1 4963 0 3		wear cloak
-E 1 4965 0 16		wield staff
-E 1 4966 0 17		hold ward
+E 2 4965 0 16		wield staff
+E 3 4966 0 17		hold ward
 D 0 5110 1 1
 D 0 5111 3 1
 M 0 5004 1 5111          Evil Apprentice
 E 1 4967 0 12		wear robe
-E 1 4968 0 14		wear bracelet
+E 2 4968 0 14		wear bracelet
 M 0 5005 1 5114          Black Familiar
 M 0 5006 1 5114          Evil Guildmaster
 E 1 4969 0 3		wear cloak
-E 1 4970 0 16		wield shard
-E 1 4966 0 17		hold ward
+E 2 4970 0 16		wield shard
+E 3 4966 0 17		hold ward
 D 0 5116 3 1
 D 0 5117 1 1
 M 0 5007 1 5117          Good Apprentice
 E 1 4971 0 12		wear robe
-E 1 4972 0 14		wear bracelet
+E 2 4972 0 14		wear bracelet
 M 0 5008 1 5118          White Familiar
 M 0 5009 1 5118          Good Guildmaster
 E 1 4973 0 3		wear cloak
-E 1 4974 0 16		wield dagger
-E 1 4966 0 17		hold ward
+E 2 4974 0 16		wield dagger
+E 3 4966 0 17		hold ward
 D 0 5122 0 1
 D 0 5123 0 1
 D 0 5123 2 1
@@ -4859,16 +4859,20 @@ M 0 5010 1 5126          Calico Cat
 E 1 4975 0 3		wear collar
 M 0 5011 1 5126          Grand Master of Magic
 G 1 4950 1 		give key
-E 1 4978 10 16		wield kris
-E 1 4979 2 5		wear scale
-E 1 4976 2 1		wear ring
-E 1 4977 0 17		hold ward
+E 2 4978 10 16		wield kris
+E 3 4979 2 5		wear scale
+E 4 4976 2 1		wear ring
+E 5 4977 0 17		hold ward
 D 0 5129 1 1
 D 0 5129 3 1
 D 0 5130 3 1
+X 0 4951 5131
 O 0 4951 0 5131		cloak
+X 0 4952 5131
 O 0 4952 0 5131		poncho
+X 0 4953 5131
 O 0 4953 0 5131		boots
+X 0 4955 5131
 O 0 4955 0 5131		backpack
 P 1 4954 0 4955		ring
 M 0 4951 1 5136                           - mage guildmaster

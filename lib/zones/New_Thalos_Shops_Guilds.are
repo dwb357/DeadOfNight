@@ -7023,54 +7023,54 @@ M 0 1709 21 1822   ; the wandering prophet
 M 0 1710 14 1823   ; the alley cat
 M 0 1709 21 1823   ; the wandering prophet
 M 0 1702 1 1823   ; Ahkeem the tailor
-G 1 1745 0 		; a pair of hiking boots
-G 1 1744 0 		; a belt
+G 1 1745 999 		; a pair of hiking boots
+G 2 1744 999 		; a belt
 M 0 1694 14 1824   ; the bodyguard
 M 0 1703 1 1824   ; Vera the veggie lady
-G 1 1749 0 		; some dates
-G 1 1748 0 		; a fig
-G 1 1747 0 		; a tomatoe
-G 1 1746 0 		; a carrot
+G 1 1749 999 		; some dates
+G 2 1748 999 		; a fig
+G 3 1747 999 		; a tomatoe
+G 4 1746 999 		; a carrot
 D 0 1826 2 1   ; Base of the Tower
 M 0 1711 27 1831   ; the vulture
 M 0 1704 1 1831   ; Butch the meatcutter
-E 1 1764 0 16		; a meat cleaver
-G 1 1752 0 		; a whole chicken
-G 1 1751 0 		; a side of beef
-G 1 1750 0 		; a leg of lamb
+E 1 1764 999 16		; a meat cleaver
+G 2 1752 999 		; a whole chicken
+G 3 1751 999 		; a side of beef
+G 4 1750 999 		; a leg of lamb
 M 0 1711 27 1832   ; the vulture
 M 0 1737 1 1832   ; Elvira
 G 1 1694 100 		; Travel berry
-G 1 1755 100 		; a dark blue potion
-G 1 1754 100 		; a deep-green potion
-G 1 1753 100 		; a glowing blue vial
+G 2 1755 100 		; a dark blue potion
+G 3 1754 100 		; a deep-green potion
+G 4 1753 100 		; a glowing blue vial
 M 0 1711 27 1833   ; the vulture
 M 0 1694 14 1833   ; the bodyguard
 M 0 1738 1 1833   ; Braheem
-G 1 1763 0 		; a pink wand
-G 1 1762 0 		; a wand of oak
-G 1 1761 2 		; a wand of glinting yellow
-G 1 1760 3 		; a grey-silver wand
-G 1 1759 0 		; a scroll of recall
+G 1 1763 999 		; a pink wand
+G 2 1762 999 		; a wand of oak
+G 3 1761 2 		; a wand of glinting yellow
+G 4 1760 3 		; a grey-silver wand
+G 5 1759 999 		; a scroll of recall
 M 0 1718 1 1834   ; the guildguard
 M 0 1707 12 1835   ; A nomad merchant
 M 0 1720 1 1835   ; the guildguard Warrior
 M 0 1695 2 1836   ; The Repair Guy
 M 0 1701 1 1837   ; the shopkeeper
-G 1 1737 0 		; a belt pouch
-G 1 1738 0 		; a candle
-G 1 1736 0 		; a basket
-G 1 1735 0 		; a backpack
-G 1 1734 0 		; an oil lamp
-G 1 1733 0 		; a sack
+G 1 1737 999 		; a belt pouch
+G 2 1738 999 		; a candle
+G 3 1736 999 		; a basket
+G 4 1735 999 		; a backpack
+G 5 1734 999 		; an oil lamp
+G 6 1733 999 		; a sack
 M 0 1705 1 1838   ; Abdul the armorer
 G 1 1720 14 		; a splinted shield
-G 1 1719 0 		; a wooden shield
-G 1 1718 0 		; a suit of splintmail
-G 1 1717 0 		; a suit of ringmail
-G 1 1716 22 		; a suit of field plate
-G 1 1715 0 		; a suit of brigandine
-G 1 1714 2 		; a suit of banded mail
+G 2 1719 999 		; a wooden shield
+G 3 1718 999 		; a suit of splintmail
+G 4 1717 999 		; a suit of ringmail
+G 5 1716 22 		; a suit of field plate
+G 6 1715 999 		; a suit of brigandine
+G 7 1714 2 		; a suit of banded mail
 D 0 1839 1 1   ; The Mercenary's Guild
 M 0 1724 1 1840   ; the mercenary
 M 0 1711 27 1841   ; the vulture
@@ -7079,51 +7079,51 @@ D 0 1841 3 0   ; Entrance to the Thief's Guild
 M 0 1698 1 1843   ; the guildmaster
 D 0 1843 1 1   ; Tournament and Practice Yard
 M 0 1700 1 1844   ; the baker
-G 1 1743 0 		; some nuts
-G 1 1742 0 		; some iron rations
-G 1 1741 0 		; some dry rations
-G 1 1740 0 		; a bread
-G 1 1739 0 		; a hunk of cheese
+G 1 1743 999 		; some nuts
+G 2 1742 999 		; some iron rations
+G 3 1741 999 		; some dry rations
+G 4 1740 999 		; a bread
+G 5 1739 999 		; a hunk of cheese
 M 0 1707 12 1845   ; A nomad merchant
 M 0 1706 1 1845   ; Igor the weaponsmith
 E 1 1771 1 17   ; a sesame seed
-G 1 1713 0 		; a rapier
-G 1 1712 18 		; a scimitar
-G 1 1711 0 		; a two-handed bastard sword
-G 1 1710 0 		; a sickle
-G 1 1709 0 		; a guisarme
-G 1 1708 0 		; a glaive
-G 1 1707 0 		; a fauchard
-G 1 1706 0 		; a bill-guisarme
-G 1 1705 0 		; a bec de corbine
-G 1 1704 0 		; a bardiche
-G 1 1703 0 		; an awl-pike
-G 1 1702 0 		; a morningstar
+G 2 1713 0 		; a rapier
+G 3 1712 18 		; a scimitar
+G 4 1711 0 		; a two-handed bastard sword
+G 5 1710 0 		; a sickle
+G 6 1709 0 		; a guisarme
+G 7 1708 0 		; a glaive
+G 8 1707 0 		; a fauchard
+G 9 1706 0 		; a bill-guisarme
+G 10 1705 0 		; a bec de corbine
+G 11 1704 0 		; a bardiche
+G 12 1703 999 		; an awl-pike
+G 13 1702 999 		; a morningstar
 D 0 1845 5 2   ; Igor's Implements of Destruction
 M 0 1741 1 1846   ; Stitch, the leather dude.
-G 1 1732 0 		; a leather shield
-G 1 1731 0 		; a pair of studded leather gloves
-G 1 1730 0 		; a pair of studded leather pants
-G 1 1729 0 		; a pair of studded leather sleeves
-G 1 1728 0 		; a studded leather jacket
-G 1 1727 0 		; a pair of padded leather boots
-G 1 1726 0 		; a pair of leather gloves
-G 1 1725 0 		; a pair of leather pants
-G 1 1724 0 		; a leather cap
-G 1 1723 0 		; a pair of leather sleeves
-G 1 1722 0 		; a leather jacket
-G 1 1721 0 		; a buckler
+G 1 1732 999 		; a leather shield
+G 2 1731 999 		; a pair of studded leather gloves
+G 3 1730 999 		; a pair of studded leather pants
+G 4 1729 999 		; a pair of studded leather sleeves
+G 5 1728 999 		; a studded leather jacket
+G 6 1727 999 		; a pair of padded leather boots
+G 7 1726 999 		; a pair of leather gloves
+G 8 1725 999 		; a pair of leather pants
+G 9 1724 999 		; a leather cap
+G 10 1723 999 		; a pair of leather sleeves
+G 11 1722 999 		; a leather jacket
+G 12 1721 999 		; a buckler
 M 0 1740 1 1847   ; Patch the bartender
-G 1 1758 0 		; a shot of whisky
-G 1 1757 0 		; a barrel of beer
-G 1 1756 0 		; a flaming scorpion
+G 1 1758 999 		; a shot of whisky
+G 2 1757 999 		; a barrel of beer
+G 3 1756 999 		; a flaming scorpion
 M 0 1725 1 1851   ; the shipwright
 G 1 1698 2 		; a canoe
-G 1 1697 3 		; a raft
+G 2 1697 3 		; a raft
 M 0 1726 1 1853   ; the blacksmith
-G 1 1767 0 		; a riding crop
-G 1 1766 0 		; a saddle
-G 1 1765 0 		; a horse shoe
+G 1 1767 999 		; a riding crop
+G 2 1766 999 		; a saddle
+G 3 1765 999 		; a horse shoe
 M 0 1727 6 1854   ; a horse
 M 0 1727 6 1854   ; a horse
 M 0 1727 6 1854   ; a horse
@@ -7236,19 +7236,32 @@ M 0 1694 14 1941   ; the bodyguard
 M 0 1749 15 1959    ; an Efreet
 M 0 1749 15 1959    ; an Efreet
 M 0 1749 15 1959    ; an Efreet
-O 0 1769 7 1959		; The Daemon Claw
+R 0 100 10
+X 1 1769 1959
+O 2 1769 7 1959		; The Daemon Claw
 D 0 1959 4 2   ; Igor's Secret Chamber
+X 1 1696 1960
 O 0 1696 0 1960		; a bag
+X 0 1700 1961
 O 0 1700 175 1961		; a cup
+X 0 1700 1961
 O 0 1700 175 1961		; a cup
+X 0 1700 1961
 O 0 1700 175 1961		; a cup
+X 0 1695 1962
 O 0 1695 62 1962		; a bread
+X 0 1695 1962
 O 0 1695 62 1962		; a bread
 D 0 1962 1 0   ; In the mountains
+X 0 1700 1963
 O 0 1700 175 1963		; a cup
+X 0 1770 1964
 O 0 1770 6 1964		; an iron sceptre
+X 0 1695 1965
 O 0 1695 62 1965		; a bread
+X 0 1700 1968
 O 0 1700 175 1968		; a cup
+X 0 1700 1968
 O 0 1700 175 1968		; a cup
 M 0 1711 27 2001   ; the vulture
 M 0 1708 1 2004   ; Raistlin

@@ -1843,7 +1843,7 @@ M 0 5763 1 5797               baby draco
 M 0 5763 2 5799
 M 0 5764 1 5751               aries
 G 1 5772 1 		key of spring
-E 1 5755 0 3		fleece
+E 2 5755 0 3		fleece
 M 0 5765 1 5752               taurus
 E 1 5756 0 8		hoof
 M 0 5766 1 5753               gemini
@@ -1851,22 +1851,22 @@ E 1 5757 0 6		mask
 M 0 5767 1 5753               gemini
 M 0 5768 1 5754               cancer
 G 1 5773 1 		key of summer
-E 1 5758 0 5		shell
+E 2 5758 0 5		shell
 M 0 5769 1 5755               leo
 E 1 5759 0 12		skin
 M 0 5770 1 5756               virgo
 E 1 5760 0 14		bracelet
 M 0 5771 1 5757               libra
 G 1 5774 1 		key of autumn
-G 1 5761 0 		scale
+G 2 5761 0 		scale
 M 0 5772 1 5758               scorpio
 E 1 5762 0 16		sting
 M 0 5773 1 5789               sagittarius
 E 1 5763 0 17		arrow
-E 1 5764 0 16		bow
+E 2 5764 0 16		bow
 M 0 5774 1 5790               capricon
 G 1 5775 1 		key of winter
-E 1 5765 0 9		horn
+E 2 5765 0 9		horn
 M 0 5775 1 5791               aquarius
 E 1 5766 0 17		vessel
 M 0 5776 1 5792               pisces
@@ -1879,7 +1879,7 @@ M 0 5780 1 5806               cepheus
 E 1 5769 0 0		sceptre
 M 0 5781 1 5810               polaris
 E 1 5770 0 2		ring of universe
-E 1 5771 0 16		dipper
+E 2 5771 0 16		dipper
 D 0 5750 4 2
 D 0 5793 4 2
 D 0 5798 1 2

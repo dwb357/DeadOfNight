@@ -1277,8 +1277,8 @@ M 0 2353 11 2355   ; A myconoid warrior
 M 0 2353 11 2358   ; A myconoid warrior
 M 0 2352 1 2361   ; Black Dragon
 G 1 2363 0 		; A Black Onyx Stone
-G 1 2350 4 		; a small treasure
-G 1 2356 3 		; A pile of gold
+G 2 2350 4 		; a small treasure
+G 3 2356 3 		; A pile of gold
 D 0 2361 1 1   ; Inside a mountain cave
 M 0 2353 11 2362   ; A myconoid warrior
 M 0 2359 1 2365   ; A huge white wolf
@@ -1288,7 +1288,7 @@ M 0 2353 11 2368   ; A myconoid warrior
 O 0 2352 0 2368		; A cairn
 M 0 2350 1 2369   ; Silvanus, God of Forests and Nature
 E 1 2362 3 0		; a moonbeam lantern
-E 1 2353 0 5		; An oak leaf tunic
+E 2 2353 0 5		; An oak leaf tunic
 M 0 2351 1 2369   ; A wolf
 D 0 2369 2 2   ; Silvanus's Cottage
 D 0 2371 1 1   ; A Circle of Stone
@@ -1316,9 +1316,9 @@ D 0 2395 0 0   ; Stairwell
 D 0 2395 1 1   ; Stairwell
 O 0 2358 2 2396		; the desk
 P 1 2360 0 2358		; a grey potion
-P 1 2351 0 2358		; an old scroll
-P 1 2359 39 2358		; a potion of mana and other good things
-P 1 2359 39 2358		; a potion of mana and other good things
+P 2 2351 0 2358		; an old scroll
+P 3 2359 39 2358		; a potion of mana and other good things
+P 4 2359 39 2358		; a potion of mana and other good things
 D 0 2396 3 1   ; Loring's Study
 M 0 2354 8 2397   ; Loring's Guard
 G 1 2357 44 		; a long sword
@@ -1349,7 +1349,7 @@ D 0 2403 0 0   ; Loring's Bedroom
 D 0 2404 2 0   ; Laboratory
 M 0 2356 1 2405   ; Krell, Master at Arms
 E 1 2361 0 5		; a suit of full platemail
-E 1 2357 44 16		; a long sword
+E 2 2357 44 16		; a long sword
 D 0 2405 3 2   ; Chapel Antechamber
 M 0 2357 1 2407   ; Loring, the Mad Druid
 E 1 2354 0 16		; A leather whip

@@ -547,6 +547,7 @@ M 0 1328 2 1329
 M 0 1328 2 1330
 M 0 1328 2 1331
 M 0 1329 6 1332  Cocorada
+X 0 1327 1332
 O 0 1327 0 1332		scroll recall lying in room
 M 0 1329 4 1333
 M 0 1329 4 1334
@@ -574,9 +575,10 @@ M 0 1331 4 1345
 M 0 1331 4 1346
 G 1 1328 100 		Healing potion Carried
 M 0 1331 4 1347
-O 0 1331 0 1347		half eaten corpse
+X 0 1331 1347
+O 1 1331 0 1347		half eaten corpse
 P 1 1332 0 1331		dart in corpse
-P 1 1332 0 1331		dart in corpse
-P 1 1332 0 1331		dart in corpse
+P 2 1332 0 1331		dart in corpse
+P 3 1332 0 1331		dart in corpse
 S
 #SHOPS

@@ -1723,8 +1723,8 @@ Moria levels 1-4~
 4350 45 2
 M 0 4250 1 4273     The large snake
 G 1 4256 0 		Carry a goblin corpse
-G 1 4253 100 		white potion
-P 1 4257 5 4256		Which contains 500 coins.
+G 2 4253 100 		white potion
+P 3 4257 5 4256		Which contains 500 coins.
 M 0 4251 10 4268     a green snake
 M 0 4251 10 4268     a green snake
 M 0 4251 10 4258     a green snake
@@ -1741,7 +1741,7 @@ M 0 4252 9 4263     a centipede
 M 0 4252 9 4263     a centipede
 M 0 4256 3 4263     a bugbear
 E 1 4251 20 16
-G 1 4257 5
+G 2 4257 5
 M 0 4253 19 4264     a kobold
 M 0 4253 19 4264     a kobold
 G 1 4254 100 		give him a golden potion
@@ -1783,7 +1783,7 @@ G 1 4255 100 		silver potion
 M 0 4255 19 4265     a large ork
 M 0 4257 3 4287     a warrior
 G 1 4255 100 		silver potion
-G 1 4257 5
+G 2 4257 5
 M 0 4264 6 4287     a bugbear
 G 1 4254 100 		give him a golden potion
 M 0 4257 3 4287     a warrior

@@ -160,6 +160,7 @@ S
 #100
 Immortal Asgard~
 299 20 2
-O 0 403 1 100		Immortal Board
+X 0 403 100
+O 0 403 99 100		Immortal Board
 S
 #SHOPS

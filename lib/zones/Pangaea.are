@@ -1994,7 +1994,7 @@ The Dockyard~
 amidst a frenzy of shouting in an unfamiliar lanuguage.  Huge bolts of
 the finest silk from the orient are lowered carefully into giant crates
 along the dock.  Some will be transported to the Pangaean market while
-others will find their way to Midgarrd and New Thalos.  For the time
+others will find their way to Midgaard and New Thalos.  For the time
 being it will simply be stored at a local warehouse.
 ~
 100 524288 1
@@ -2700,9 +2700,9 @@ Mrs. Benson~
 Mrs. Benson is here, stirring her soup.
 ~
 ~
-18 0 1000 A 0
-1 0 0 1d8+4 1d8
-5 0
+18 0 1000 A 2
+7 6 50 6d13+2 1d1+5
+100 0
 7 7 2
 P
 pangaea_citizen
@@ -2712,9 +2712,9 @@ Charlie Benson~
 Charlie Benson runs around the room yelling and screaming.
 ~
 ~
-6 0 750 A 0
-1 0 0 1d8+4 1d8
-3 0
+6 0 750 A 1
+4 3 20 5d8+4 1d1+3
+30 0
 7 7 1
 P
 pangaea_citizen
@@ -2725,7 +2725,7 @@ Libby Benson sits and quiety sings to herself.
 ~
 ~
 2 0 1000 A 0
-1 0 0 1d8+4 1d8
+1 0 0 1d8+4 1d3
 3 0
 6 6 2
 P
@@ -2737,8 +2737,8 @@ Mary Benson wanders the streets late at night.
 ~
 ~
 0 0 1000 A 0
-1 0 0 1d8+4 1d8
-3 0
+5 4 25 3d8+8 2d3
+50 0
 7 7 2
 P
 pangaea_citizen
@@ -2749,7 +2749,7 @@ Buster Benson runs around the room yelling and screaming.
 ~
 ~
 6 0 750 A 0
-1 0 0 1d8+4 1d8
+3 2 10 2d8+4 1d4
 3 0
 7 7 1
 P
@@ -2793,7 +2793,7 @@ A beggar is here, dining on garbage.
 ~
 ~
 130 0 0 A 0
-1 0 0 1d8+4 1d8
+1 2 5 2d5+4 1d3
 0 0
 6 6 1
 #3735
@@ -2803,7 +2803,7 @@ A beggar is here holding out his bowl.
 ~
 ~
 132 0 0 A 0
-1 0 0 1d8+4 1d8
+8 4 15 4d8+4 1d8
 0 0
 6 6 1
 #3736
@@ -2813,7 +2813,7 @@ The janitor quietly cleans up.
 ~
 ~
 196 0 0 A 0
-1 0 0 1d8+4 1d8
+1 0 0 1d8+4 1d3+3
 0 0
 7 7 1
 P
@@ -2825,7 +2825,7 @@ A stray dog growls at you.
 ~
 ~
 736 0 0 A 0
-1 0 0 1d8+4 1d8
+1 0 0 1d8+4 1d2+2
 -1 0 0 13
 7 7 1
 P
@@ -3288,7 +3288,7 @@ L
 #ZONE
 #370
 Pangaea~
-3849 20 2
+3849 60 2
 M 0 3700 1 3805		mage guildmaster
 M 0 3701 1 3807		cleric guildmaster
 M 0 3702 1 3816		warrior guildmaster
@@ -3336,7 +3336,8 @@ G 1 3720 9999 3725
 G 2 3721 9999 3725
 G 3 3722 9999 3725
 G 4 3723 9999 3725
-O 0 3724 1 3801		Fountain
+X 0 3724 3801
+O 0 3724 99 3801	Fountain
 M 0 3726 1 3707		Mayor
 M 0 3727 1 3702		Ruth Benson
 M 0 3728 1 3702			and her little rugrats
@@ -3346,8 +3347,10 @@ M 0 3731 1 3702
 M 0 3732 1 3757		Bartender at Thieves guild
 G 1 3725 9999 3732
 M 0 3733 1 3815		Receptionist
-O 0 404 3 3799		Mortal Board
-O 0 401 2 3813		PC Board
+X 0 404 3799
+O 0 404 99 3799		Mortal Board
+X 0 401 3813
+O 0 401 99 3813		PC Board
 M 0 3734 1 3780		Beggar at dump
 M 0 3735 2 3783		Beggar near docks
 M 0 3735 2 3767		Beggar in market sq

@@ -2076,18 +2076,18 @@ M 0 1111 8 1120                         pawn
 M 0 1111 8 1121                         pawn
 M 0 1112 3 1134                 Jugglernaut
 G 1 1107 1000 		cup
-G 1 1107 1000 		cup
-G 1 1106 1000 		bread
-G 1 1106 1000 		bread
-G 1 1106 1000 		bread
-G 1 1106 1000 		bread
+G 2 1107 1000 		cup
+G 3 1106 1000 		bread
+G 4 1106 1000 		bread
+G 5 1106 1000 		bread
+G 6 1106 1000 		bread
 M 0 1112 3 1150                 Jugglernaut
 G 1 1107 1000 		cup
-G 1 1107 1000 		cup
-G 1 1107 1000 		cup
-G 1 1107 1000 		cup
-G 1 1107 1000 		cup
-G 1 1107 1000 		cup
+G 2 1107 1000 		cup
+G 3 1107 1000 		cup
+G 4 1107 1000 		cup
+G 5 1107 1000 		cup
+G 6 1107 1000 		cup
 M 0 1113 5 1139                 Mutterfly
 M 0 1113 5 1136                 Mutterfly
 M 0 1114 8 1154                 white pawn

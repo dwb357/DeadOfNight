@@ -3509,8 +3509,8 @@ Mahn-Tor Keep~
 5949 20 2
 M 0 5851 3 5857     Ethereal Knight
 E 1 5898 6 16		Ethereal Blade
-E 1 5896 6 5		Ethereal Plate
-E 1 5897 6 6		Ethereal Helm
+E 2 5896 6 5		Ethereal Plate
+E 3 5897 6 6		Ethereal Helm
 M 0 5852 3 5864     Evil Treant
 M 0 5853 10 5866    Cave Dweller
 M 0 5854 8 5861     Rock Toad
@@ -3549,22 +3549,22 @@ M 0 5860 4 5891     Ogre Guard
 E 1 5937 25 16		Ogre Club
 M 0 5861 1 5899     Ogre Shaman
 E 1 5938 0 12		Bearskin Cloak
-E 1 5939 0 6		Feathered Earings
+E 2 5939 0 6		Feathered Earings
 M 0 5862 1 5900     Ogre Chieftain
 E 1 5940 0 9		Gauntlets of Ogre Power
-E 1 5941 0 16		Massive Club
+E 2 5941 0 16		Massive Club
 M 0 5863 3 5901     Plains Barbarian
 E 1 5942 20 4		Thick Fur Cape
-E 1 5943 20 5		Fur Lined Tunic
-E 1 5910 20 8		Fur Lined Boots
+E 2 5943 20 5		Fur Lined Tunic
+E 3 5910 20 8		Fur Lined Boots
 M 0 5863 3 5904     Plains Barbarian
 E 1 5942 20 4		Thick Fur Cape
-E 1 5943 20 5		Fur Lined Tunic
-E 1 5910 20 8		Fur Lined Boots
+E 2 5943 20 5		Fur Lined Tunic
+E 3 5910 20 8		Fur Lined Boots
 M 0 5863 3 5909     Plains Barbarian
 E 1 5942 20 4		Thick Fur Cape
-E 1 5943 20 5		Fur Lined Tunic
-E 1 5910 20 8		Fur Lined Boots
+E 2 5943 20 5		Fur Lined Tunic
+E 3 5910 20 8		Fur Lined Boots
 M 0 5864 3 5907     White Yeti
 E 1 5911 20 12		Pelt of the Yeti
 M 0 5864 3 5909     White Yeti
@@ -3586,67 +3586,67 @@ M 0 5866 5 5920     Minotaur Citizen
 E 1 5912 20 16		Kopesh Sword
 M 0 5867 3 5918     Minotaur Guard
 E 1 5913 0 10		Steel Vambraces
-E 1 5914 0 7		Steel Greaves
-E 1 5915 0 16		Battle Axe
+E 2 5914 0 7		Steel Greaves
+E 3 5915 0 16		Battle Axe
 M 0 5867 3 5916     Minotaur Guard
 E 1 5913 0 10		Steel Vambraces
-E 1 5914 0 7		Steel Greaves
-E 1 5915 0 16		Battle Axe
+E 2 5914 0 7		Steel Greaves
+E 3 5915 0 16		Battle Axe
 M 0 5867 3 5912     Minotaur Guard
 E 1 5913 0 10		Steel Vambraces
-E 1 5914 0 7		Steel Greaves
-E 1 5915 0 16		Battle Axe
+E 2 5914 0 7		Steel Greaves
+E 3 5915 0 16		Battle Axe
 M 0 5868 3 5917     Minotaur Warrior
 E 1 5916 0 5		Steel Plate
-E 1 5917 0 6		Steel Helm
-E 1 5918 0 16		Huge Halberd
+E 2 5917 0 6		Steel Helm
+E 3 5918 0 16		Huge Halberd
 M 0 5868 3 5926     Minotaur Warrior
 E 1 5916 0 5		Steel Plate
-E 1 5917 0 6		Steel Helm
-E 1 5918 0 16		Huge Halberd
+E 2 5917 0 6		Steel Helm
+E 3 5918 0 16		Huge Halberd
 M 0 5868 3 5928     Minotaur Warrior
 E 1 5916 0 5		Steel Plate
-E 1 5917 0 6		Steel Helm
-E 1 5918 0 16		Huge Halberd
+E 2 5917 0 6		Steel Helm
+E 3 5918 0 16		Huge Halberd
 M 0 5869 1 5927     Minotaur GateKeeper
 G 1 5900 1 		Keep Key
 M 0 5870 2 5930     Minotaur High Guard
 E 1 5919 0 6		Blue Steel Visor
-E 1 5920 0 7		Blue Steel Greaves
-E 1 5921 0 10		Blue Steel Vambraces
-E 1 5916 0 5		Steel Plate
-E 1 5922 0 16		Two-Handed Sword
+E 2 5920 0 7		Blue Steel Greaves
+E 3 5921 0 10		Blue Steel Vambraces
+E 4 5916 0 5		Steel Plate
+E 5 5922 0 16		Two-Handed Sword
 M 0 5870 2 5929     Minotaur High Guard
 E 1 5919 0 6		Blue Steel Visor
-E 1 5920 0 7		Blue Steel Greaves
-E 1 5921 0 10		Blue Steel Vambraces
-E 1 5916 0 5		Steel Plate
-E 1 5922 0 16		Two-Handed Sword
+E 2 5920 0 7		Blue Steel Greaves
+E 3 5921 0 10		Blue Steel Vambraces
+E 4 5916 0 5		Steel Plate
+E 5 5922 0 16		Two-Handed Sword
 M 0 5871 2 5933     Minotaur Royal Guard
 E 1 5923 0 6		Red Steel Visor
-E 1 5924 0 7		Red Steel Greaves
-E 1 5925 0 10		Red Steel Vambraces
-E 1 5916 0 5		Steel Plate
-E 1 5926 0 16		Glaive
+E 2 5924 0 7		Red Steel Greaves
+E 3 5925 0 10		Red Steel Vambraces
+E 4 5916 0 5		Steel Plate
+E 5 5926 0 16		Glaive
 M 0 5871 2 5932     Minotaur Royal Guard
 E 1 5923 0 6		Red Steel Visor
-E 1 5924 0 7		Red Steel Greaves
-E 1 5925 0 10		Red Steel Vambraces
-E 1 5916 0 5		Steel Plate
-E 1 5926 0 16		Glaive
+E 2 5924 0 7		Red Steel Greaves
+E 3 5925 0 10		Red Steel Vambraces
+E 4 5916 0 5		Steel Plate
+E 5 5926 0 16		Glaive
 M 0 5872 2 5935     Minotaur Elite Guard
 E 1 5927 0 6		Crimson Steel Visor
-E 1 5928 0 7		Crimson Steel Greaves
-E 1 5929 0 10		Crimson Steel Vambraces
-E 1 5916 0 5		Steel Plate
-E 1 5930 0 16		Morning Star
+E 2 5928 0 7		Crimson Steel Greaves
+E 3 5929 0 10		Crimson Steel Vambraces
+E 4 5916 0 5		Steel Plate
+E 5 5930 0 16		Morning Star
 M 0 5872 2 5935     Minotaur Elite Guard
 E 1 5927 0 6		Crimson Steel Visor
-E 1 5928 0 7		Crimson Steel Greaves
-E 1 5929 0 10		Crimson Steel Vambraces
-E 1 5916 0 5		Steel Plate
-E 1 5930 0 16		Morning Star
-G 1 5909 1 		Royal Key
+E 2 5928 0 7		Crimson Steel Greaves
+E 3 5929 0 10		Crimson Steel Vambraces
+E 4 5916 0 5		Steel Plate
+E 5 5930 0 16		Morning Star
+G 6 5909 1 		Royal Key
 M 0 5873 5 5943     Harem Girl
 M 0 5873 5 5943     Harem Girl
 M 0 5873 5 5943     Harem Girl
@@ -3655,85 +3655,85 @@ M 0 5873 5 5943     Harem Girl
 M 0 5874 1 5945     Minotaur Butler
 M 0 5875 1 5937     Minotaur Key Holder
 E 1 5931 0 17		Huge Spiked Seste
-E 1 5932 1 13		Multi-Colored Key Ring
+E 2 5932 1 13		Multi-Colored Key Ring
 P 1 5901 1 5932		Red Key
-P 1 5902 1 5932		Black Key
-P 1 5903 1 5932		White Key
-P 1 5904 1 5932		Brown Key
-P 1 5905 1 5932		Yellow Key
-P 1 5906 1 5932		Maroon Key
-P 1 5907 1 5932		Green Key
-P 1 5908 1 5932		Grey Key
-E 1 5933 0 16		Huge Maul
+P 2 5902 1 5932		Black Key
+P 3 5903 1 5932		White Key
+P 4 5904 1 5932		Brown Key
+P 5 5905 1 5932		Yellow Key
+P 6 5906 1 5932		Maroon Key
+P 7 5907 1 5932		Green Key
+P 8 5908 1 5932		Grey Key
+E 10 5933 0 16		Huge Maul
 M 0 5876 1 5922     Gorak (Minotaur Warrior)
 E 1 5850 0 9		Minotaur Combat Gloves
-E 1 5851 0 5		Spiked Garde Armor
-E 1 5852 0 7		Black Minotaur Greaves
-E 1 5853 0 10		Black Minotaur Vambraces
-E 1 5854 0 16		Rod of Weaponry
+E 2 5851 0 5		Spiked Garde Armor
+E 3 5852 0 7		Black Minotaur Greaves
+E 4 5853 0 10		Black Minotaur Vambraces
+E 5 5854 0 16		Rod of Weaponry
 M 0 5877 1 5923     Darkoth (Minotaur Anti-Paladin)
 E 1 5855 0 12		Pitch Black Cloak
-E 1 5856 0 4		Black Plate Neckguard
-E 1 5857 0 9		Spiked Gauntlets
-E 1 5858 0 11		Shadow Shield
-E 1 5859 0 16		NightBringer
+E 2 5856 0 4		Black Plate Neckguard
+E 3 5857 0 9		Spiked Gauntlets
+E 4 5858 0 11		Shadow Shield
+E 5 5859 0 16		NightBringer
 M 0 5878 1 5924     Tyrgoth (Minotaur Paladin)
 E 1 5860 0 6		Gold Helm and Visor
-E 1 5861 0 5		Gilded Gold Breast Plate
-E 1 5862 0 4		Billowing White Cape
-E 1 5863 0 11		Huge Tower Shield
-E 1 5864 0 16		DawnBringer
+E 2 5861 0 5		Gilded Gold Breast Plate
+E 3 5862 0 4		Billowing White Cape
+E 4 5863 0 11		Huge Tower Shield
+E 5 5864 0 16		DawnBringer
 M 0 5879 1 5941     Amyrok (Minotaur Mage)
 E 1 5865 0 1		Gold Rimmed Specs
-E 1 5866 0 2		Banded Ring
-E 1 5867 0 12		Minor Globe of Invulnerability
-E 1 5868 0 16		Gnarled Magius Staff
-E 1 5869 0 13		Girdle of Many Pouches
+E 2 5866 0 2		Banded Ring
+E 3 5867 0 12		Minor Globe of Invulnerability
+E 4 5868 0 16		Gnarled Magius Staff
+E 5 5869 0 13		Girdle of Many Pouches
 M 0 5880 1 5940     Sumaron (Minotaur Cleric)
 E 1 5870 0 12		Heavy Woolen Robe
-E 1 5871 0 3		Broach of Life
-E 1 5872 0 17		Manual of Healing Arts
-E 1 5873 0 16		Mithril Mace
-E 1 5874 0 4		Holy Symbol
+E 2 5871 0 3		Broach of Life
+E 3 5872 0 17		Manual of Healing Arts
+E 4 5873 0 16		Mithril Mace
+E 5 5874 0 4		Holy Symbol
 M 0 5881 1 5944     Nasturn (Minotaur Druid)
 E 1 5875 0 1		Marble Ring
-E 1 5876 0 15		Marble Bracelet
-E 1 5877 0 8		Boots of Striding
-E 1 5878 0 12		Icy White Cloak
-E 1 5879 0 16		Ice Staff
+E 2 5876 0 15		Marble Bracelet
+E 3 5877 0 8		Boots of Striding
+E 4 5878 0 12		Icy White Cloak
+E 5 5879 0 16		Ice Staff
 M 0 5882 1 5949     Belrak (Minotaur Ranger)
 E 1 5880 0 2		Carved Wooden Ring
-E 1 5881 0 17		Horn of Life
-E 1 5882 0 13		Belt of Life
-G 1 5883 0 		Blood Red Stone
-E 1 5884 0 16		Huge CrossBow
+E 2 5881 0 17		Horn of Life
+E 3 5882 0 13		Belt of Life
+G 4 5883 0 		Blood Red Stone
+E 5 5884 0 16		Huge CrossBow
 M 0 5883 1 5948     Dorgar (Minotaur Thief)
 E 1 5885 0 12		Small Leather Pack
-E 1 5886 0 6		Black Leather Hood
-E 1 5887 0 10		Black Leather Sleeves
-E 1 5888 0 7		Black Leather Pants
-E 1 5889 0 16		Wicked Short Sword
+E 2 5886 0 6		Black Leather Hood
+E 3 5887 0 10		Black Leather Sleeves
+E 4 5888 0 7		Black Leather Pants
+E 5 5889 0 16		Wicked Short Sword
 M 0 5884 1 5946     Mahn-Tor (Minotaur King)
 E 1 5890 0 12		Major Globe of Invulnerability
-E 1 5891 0 5		Black Minotaur Chainmail
-E 1 5892 0 14		Spiked Buckler
-E 1 5893 0 2		Studded Ring
-E 1 5894 0 6		Horned Minotaur Helm
-E 1 5895 0 16		Mahn-Tor's Great Axe
+E 2 5891 0 5		Black Minotaur Chainmail
+E 3 5892 0 14		Spiked Buckler
+E 4 5893 0 2		Studded Ring
+E 5 5894 0 6		Horned Minotaur Helm
+E 6 5895 0 16		Mahn-Tor's Great Axe
 *M 0 26 1 2215		Mule Gibbous (CON DM)
-D 1 5927 1 2        Set Door States at Reset
-D 1 5929 3 2
-D 1 5933 1 1
-D 1 5935 1 2
-D 1 5936 3 2
-D 1 5938 1 2
-D 1 5938 3 2
-D 1 5939 1 2
-D 1 5939 3 2
-D 1 5942 1 2
-D 1 5942 3 2
-D 1 5947 1 2
-D 1 5948 3 2
-D 1 5912 2 1
+D 0 5927 1 2        Set Door States at Reset
+D 0 5929 3 2
+D 0 5933 1 1
+D 0 5935 1 2
+D 0 5936 3 2
+D 0 5938 1 2
+D 0 5938 3 2
+D 0 5939 1 2
+D 0 5939 3 2
+D 0 5942 1 2
+D 0 5942 3 2
+D 0 5947 1 2
+D 0 5948 3 2
+D 0 5912 2 1
 S
 #SHOPS

@@ -562,14 +562,14 @@ D 0 3850 0 2
 D 0 3851 2 2
 M 0 3852 1 3850                 Grand Knight of Paladins
 G 1 3858 1
-E 1 3850 0 16		good aligned bastard sword
-E 1 3851 0 5		silvery plate armor
-E 1 3852 0 7		good aligned leg plates
-E 1 3853 0 9		good aligned gloves
-E 1 3854 0 6		good aligned helmet
-E 1 3855 0 11		shield of the rose
-E 1 3857 0 10		good aligned arm plates
-E 1 3856 0 8		good aligned boots
+E 2 3850 0 16		good aligned bastard sword
+E 3 3851 0 5		silvery plate armor
+E 4 3852 0 7		good aligned leg plates
+E 5 3853 0 9		good aligned gloves
+E 6 3854 0 6		good aligned helmet
+E 7 3855 0 11		shield of the rose
+E 8 3857 0 10		good aligned arm plates
+E 9 3856 0 8		good aligned boots
 M 0 3850 1 3872                           - cleric guildmaster
 M 0 3853 1 3871                        - cleric guildguard
 M 0 3851 1 3870                 - guardian cleric

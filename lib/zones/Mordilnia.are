@@ -847,6 +847,10 @@ you that the owner of this place has much wealth.  Northward, through
 the marble support columns, is a large double door. 
 ~
 71 0 1
+D0
+~
+gate~
+33 1482 6950
 D2
 ~
 ~
@@ -1954,6 +1958,12 @@ P
 generic_mage
 P
 shop_keeper
+S
+Emilither says "Hrm...healing potions require belladonna, no?".
+~
+F
+Off in the distance, someone babbles random confusions.
+~
 #1459
 belmirek jeweller~
 Belmirek~
@@ -2258,6 +2268,12 @@ The pauper says "Dost thou have a moment, kind one?  Alms for the poor?".
 ~
 You hear someone begging nearby.
 ~
+S
+The pauper says "Dost thou have a moment, kind one?  Alms for the poor?".
+~
+F
+You hear someone begging nearby.
+~
 #1479
 sylira~
 Sylira~
@@ -2317,6 +2333,17 @@ clothes are all black, and he carries an assortment of knives with him.
 8 8 1
 P
 generic_thief
+#1483
+fence~
+the guild fence~
+A fence-of-all-goods is standing here rubbing his hands and grinning.
+~
+The fence scratches his chin and looks at you warily.
+~
+132 0 0 A 1
+10 9 12 90 1d10+2
+200 6666
+7 7 1
 #OBJECTS
 #1450
 tool picks lock~
@@ -2616,6 +2643,14 @@ A glowing staff lies on the ground, nearly blinding you.
 1 64 81921 0
 0 0 -1 0
 10 500 150
+#1482
+key dark metallic~
+a dark metallic key~
+A dark metallic key is lying here, barely noticable.~
+~
+18 0 16385 0
+1 0 0 0
+2 0 -1
 #ZONE
 #2350
 Mordilnia~
@@ -2623,31 +2658,31 @@ Mordilnia~
 M 0 1480 12 1459                      Gateguard
 M 0 1480 12 1459                      Gateguard
 E 1 1459 27 5		metal breast plate
-E 1 1461 27 6		metal helm
-E 1 1462 27 7		pair of metal leggings
-E 1 1460 26 9		pair of metal gauntlets
-E 1 1463 27 10		pair of metal sleeves
-E 1 1480 24 11		large, blue-tinted iron shield
+E 2 1461 27 6		metal helm
+E 3 1462 27 7		pair of metal leggings
+E 4 1460 26 9		pair of metal gauntlets
+E 5 1463 27 10		pair of metal sleeves
+E 6 1480 24 11		large, blue-tinted iron shield
 D 0 1459 3 1                           Inside the MidWest Gate of Mordilnia
 D 0 1458 1 1
 M 0 1480 12 1465                      Gateguard
 E 1 1459 27 5		metal breast plate
-E 1 1461 27 6		metal helm
-E 1 1462 27 7		pair of metal leggings
-E 1 1460 26 9		pair of metal gauntlets
-E 1 1463 27 10		pair of metal sleeves
-E 1 1480 24 11		large, blue-tinted iron shield
+E 2 1461 27 6		metal helm
+E 3 1462 27 7		pair of metal leggings
+E 4 1460 26 9		pair of metal gauntlets
+E 5 1463 27 10		pair of metal sleeves
+E 6 1480 24 11		large, blue-tinted iron shield
 M 0 1480 12 1465                      Gateguard
 M 0 1459 1 1469                       Belmirek
-G 1 1476 0 		crimson jewel
-G 1 1475 0 		sparkling jewel
-G 1 1471 0 		black pearl
-G 1 1477 0 		emerald
-G 1 1472 0 		glittering black diamond
-G 1 1473 0 		small sapphire
-G 1 1474 0 		white onyx stone
-G 1 1478 0 		spotted stone
-G 1 1479 0 		pulsing scarlet stone
+G 1 1476 999 		crimson jewel
+G 2 1475 999 		sparkling jewel
+G 3 1471 999 		black pearl
+G 4 1477 999 		emerald
+G 5 1472 999 		glittering black diamond
+G 6 1473 999 		small sapphire
+G 7 1474 999 		white onyx stone
+G 8 1478 999 		spotted stone
+G 9 1479 999 		pulsing scarlet stone
 M 0 1473 14 1470                      City Patrolman
 M 0 1473 14 1470                      City Patrolman
 M 0 1473 14 1471                      City Patrolman
@@ -2655,21 +2690,21 @@ M 0 1473 14 1471                      City Patrolman
 M 0 1473 14 1471                      City Patrolman
 M 0 1461 1 1471                       Damathar
 G 1 1480 24 		large, blue-tinted iron shield
-G 1 1461 27 		metal helm
-G 1 1459 27 		metal breast plate
-G 1 1462 27 		pair of metal leggings
-G 1 1460 26 		pair of metal gauntlets
-G 1 1463 27 		pair of metal sleeves
+G 2 1461 27 		metal helm
+G 3 1459 27 		metal breast plate
+G 4 1462 27 		pair of metal leggings
+G 5 1460 26 		pair of metal gauntlets
+G 6 1463 27 		pair of metal sleeves
 M 0 1477 12 1472                      Citizen
 M 0 1477 12 1473                      Citizen
 M 0 1476 9 1475                       Gladiator
 M 0 1472 1 1475                       Adair
-G 1 1468 0 		iron rations
-G 1 1455 0 		bottle
-G 1 1454 0 		barrel
-G 1 1467 0 		round of cheese
-G 1 1469 0 		salted herring
-G 1 1453 0 		grilled dragon leg
+G 1 1468 999 		iron rations
+G 2 1455 999 		bottle
+G 3 1454 999 		barrel
+G 4 1467 999 		round of cheese
+G 5 1469 999 		salted herring
+G 6 1453 999 		grilled dragon leg
 M 0 1481 11 1476                      City Watchman
 M 0 1479 1 1476                       Sylira
 M 0 1473 14 1476                      City Patrolman
@@ -2678,11 +2713,11 @@ M 0 1476 9 1477                       Gladiator
 M 0 1473 14 1477                      City Patrolman
 M 0 1481 11 1478                      City Watchman
 E 1 1459 27 5		metal breast plate
-E 1 1461 27 6		metal helm
-E 1 1462 27 7		pair of metal leggings
-E 1 1460 26 9		pair of metal gauntlets
-E 1 1463 27 10		pair of metal sleeves
-E 1 1480 24 11		large, blue-tinted iron shield
+E 2 1461 27 6		metal helm
+E 3 1462 27 7		pair of metal leggings
+E 4 1460 26 9		pair of metal gauntlets
+E 5 1463 27 10		pair of metal sleeves
+E 6 1480 24 11		large, blue-tinted iron shield
 M 0 1475 7 1478                       rabid cur dog
 M 0 1462 1 1478                       Syrathen
 M 0 1474 7 1479                       Streetsweeper
@@ -2690,37 +2725,37 @@ M 0 1474 7 1479                       Streetsweeper
 M 0 1481 11 1480                      City Watchman
 M 0 1478 2 1480                       Pauper
 M 0 1460 1 1493                       Heimslan
-G 1 1450 0 		lock-picks
-G 1 1456 0 		torch
-G 1 1457 0 		lantern
-G 1 1465 0 		backpack
-G 1 1466 0 		belt pouch
-G 1 1481 0 		runed, glowing staff
-G 1 1451 0 		large sack
-G 1 1464 0 		sack
-G 1 1452 0 		large bag
-G 1 1458 0 		beige bag
+G 1 1450 999 		lock-picks
+G 2 1456 999 		torch
+G 3 1457 999 		lantern
+G 4 1465 999 		backpack
+G 5 1466 999 		belt pouch
+G 6 1481 999 		runed, glowing staff
+G 7 1451 999 		large sack
+G 8 1464 999 		sack
+G 9 1452 999 		large bag
+G 10 1458 999 		beige bag
 M 0 1476 19 1494                       Gladiator
 M 0 1473 14 1494                      City Patrolman
 M 0 1474 7 1494                       Streetsweeper
 M 0 1475 7 1495                       rabid cur dog
 M 0 1481 11 1495                      City Watchman
 E 1 1459 27 5		metal breast plate
-E 1 1461 27 6		metal helm
-E 1 1462 27 7		pair of metal leggings
-E 1 1460 26 9		pair of metal gauntlets
-E 1 1463 27 10		pair of metal sleeves
-E 1 1480 24 11		large, blue-tinted iron shield
+E 2 1461 27 6		metal helm
+E 3 1462 27 7		pair of metal leggings
+E 4 1460 26 9		pair of metal gauntlets
+E 5 1463 27 10		pair of metal sleeves
+E 6 1480 24 11		large, blue-tinted iron shield
 M 0 1477 12 1495              Citizen
 M 0 1481 11 1496                      City Watchman
 M 0 1476 9 1497                       Gladiator
 M 0 1480 12 1497                      Gateguard
 E 1 1459 27 5		metal breast plate
-E 1 1461 27 6		metal helm
-E 1 1462 27 7		pair of metal leggings
-E 1 1460 26 9		pair of metal gauntlets
-E 1 1463 27 10		pair of metal sleeves
-E 1 1480 24 11		large, blue-tinted iron shield
+E 2 1461 27 6		metal helm
+E 3 1462 27 7		pair of metal leggings
+E 4 1460 26 9		pair of metal gauntlets
+E 5 1463 27 10		pair of metal sleeves
+E 6 1480 24 11		large, blue-tinted iron shield
 M 0 1480 12 1497                      Gateguard
 M 0 1482 6 1499                       evil rogue
 M 0 1482 6 1499                       evil rogue
@@ -2731,10 +2766,10 @@ M 0 1477 12 1501                      Citizen
 M 0 1473 14 1501                      City Patrolman
 M 0 1481 11 1501                      City Watchman
 E 1 1459 27 5		metal breast plate
-E 1 1461 27 6		metal helm
-E 1 1462 27 7		pair of metal leggings
-E 1 1460 26 9		pair of metal gauntlets
-E 1 1463 27 10		pair of metal sleeves
+E 2 1461 27 6		metal helm
+E 3 1462 27 7		pair of metal leggings
+E 4 1460 26 9		pair of metal gauntlets
+E 5 1463 27 10		pair of metal sleeves
 M 0 1474 7 1501                       Streetsweeper
 M 0 1476 9 1501                       Gladiator
 M 0 1473 14 1502                      City Patrolman
@@ -2747,11 +2782,11 @@ G 1 1470 0 		bubbly blue potion
 M 0 1473 14 1509                      City Patrolman
 M 0 1480 12 1511                      Gateguard
 E 1 1459 27 5		metal breast plate
-E 1 1461 27 6		metal helm
-E 1 1462 27 7		pair of metal leggings
-E 1 1460 26 9		pair of metal gauntlets
-E 1 1463 27 10		pair of metal sleeves
-E 1 1480 24 11		large, blue-tinted iron shield
+E 2 1461 27 6		metal helm
+E 3 1462 27 7		pair of metal leggings
+E 4 1460 26 9		pair of metal gauntlets
+E 5 1463 27 10		pair of metal sleeves
+E 6 1480 24 11		large, blue-tinted iron shield
 M 0 1480 12 1511                      Gateguard
 D 0 1511 1 0                           Inside the SouthEast Gate of Mordilnia
 M 0 1475 7 1512                       rabid cur dog
@@ -2759,11 +2794,11 @@ M 0 1478 2 1515                       Pauper
 M 0 1475 7 1516                       rabid cur dog
 M 0 1481 11 1516                      City Watchman
 E 1 1459 27 5		metal breast plate
-E 1 1461 27 6		metal helm
-E 1 1462 27 7		pair of metal leggings
-E 1 1460 26 9		pair of metal gauntlets
-E 1 1463 27 10		pair of metal sleeves
-E 1 1480 24 11		large, blue-tinted iron shield
+E 2 1461 27 6		metal helm
+E 3 1462 27 7		pair of metal leggings
+E 4 1460 26 9		pair of metal gauntlets
+E 5 1463 27 10		pair of metal sleeves
+E 6 1480 24 11		large, blue-tinted iron shield
 M 0 1476 9 1520                       Gladiator
 M 0 1476 9 1522                       Gladiator
 M 0 1474 7 1522                       Streetsweeper
@@ -2772,22 +2807,22 @@ M 0 1477 12 1524                      Citizen
 M 0 1480 12 1525                      Gateguard
 M 0 1480 12 1525                      Gateguard
 E 1 1459 27 5		metal breast plate
-E 1 1461 27 6		metal helm
-E 1 1462 27 7		pair of metal leggings
-E 1 1460 26 9		pair of metal gauntlets
-E 1 1463 27 10		pair of metal sleeves
-E 1 1480 24 11		large, blue-tinted iron shield
+E 2 1461 27 6		metal helm
+E 3 1462 27 7		pair of metal leggings
+E 4 1460 26 9		pair of metal gauntlets
+E 5 1463 27 10		pair of metal sleeves
+E 6 1480 24 11		large, blue-tinted iron shield
 M 0 1481 11 1529                      City Watchman
 M 0 1475 7 1528                       rabid cur dog
 M 0 1474 7 1528                       Streetsweeper
 M 0 1475 7 1528                       rabid cur dog
 M 0 1481 11 1529                      City Watchman
 E 1 1459 27 5		metal breast plate
-E 1 1461 27 6		metal helm
-E 1 1462 27 7		pair of metal leggings
-E 1 1460 26 9		pair of metal gauntlets
-E 1 1463 27 10		pair of metal sleeves
-E 1 1480 24 11		large, blue-tinted iron shield
+E 2 1461 27 6		metal helm
+E 3 1462 27 7		pair of metal leggings
+E 4 1460 26 9		pair of metal gauntlets
+E 5 1463 27 10		pair of metal sleeves
+E 6 1480 24 11		large, blue-tinted iron shield
 M 0 1473 14 1530                      City Patrolman
 M 0 1473 14 1530                      City Patrolman
 M 0 1476 9 1531                       Gladiator
@@ -2799,11 +2834,11 @@ M 0 1481 11 1539                      City Watchman
 M 0 1480 12 1539                      Gateguard
 M 0 1480 12 1539                      Gateguard
 E 1 1459 27 5		metal breast plate
-E 1 1461 27 6		metal helm
-E 1 1462 27 7		pair of metal leggings
-E 1 1460 26 9		pair of metal gauntlets
-E 1 1463 27 10		pair of metal sleeves
-E 1 1480 24 11		large, blue-tinted iron shield
+E 2 1461 27 6		metal helm
+E 3 1462 27 7		pair of metal leggings
+E 4 1460 26 9		pair of metal gauntlets
+E 5 1463 27 10		pair of metal sleeves
+E 6 1480 24 11		large, blue-tinted iron shield
 D 0 1539 2 0                           Inside the Southern Gate of Mordilnia
 M 0 1473 14 1540                      City Patrolman
 D 0 1540 0 0                           Outside the Southern Gate of Mordilnia
@@ -2824,6 +2859,9 @@ M 0 1454 1 1455                  Zrie - druid guildmaster
 M 0 1466 1 1454                       Kappiyan - druid guildguard
 M 0 1457 1 1457                  Arunsun - psionist guildmaster
 M 0 1467 1 1456                       Manshoon - psionist guildguard
+D 0 1494 0 2		Door to Thieves Guild
+M 0 1483 1 1494       Fence
+E 1 1482 1 17          holds dark metal key
 S
 #SHOPS
 #1458~

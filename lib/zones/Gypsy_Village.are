@@ -1121,28 +1121,28 @@ E 1 3224 0 16		; a long, curved sabre
 D 0 3207 0 1   ; Gypsy Trail
 D 0 3208 2 1   ; Northern Entrance to Gypsy Village
 M 0 3215 1 3209   ; The Gypsy Shopkeeper
-G 1 3217 0
-G 1 3216 0
-G 1 3200 0
+G 1 3217 999
+G 2 3216 999
+G 3 3200 999
 M 0 3207 1 3210   ; The Gypsy Warlord
 E 1 3226 0 3		; a gypsy medallion
 M 0 3211 1 3211   ; The Warrior CaravanMaster
 M 0 3216 1 3212   ; The Gypsy Weaponsmith
-G 1 3224 0
-G 1 3203 0
-G 1 3210 0
-G 1 3211 0
-G 1 3212 0
+G 1 3224 999
+G 2 3203 999
+G 3 3210 999
+G 4 3211 999
+G 5 3212 999
 M 0 3217 1 3213   ; The Gypsy Armourer
-G 1 3214 0
-G 1 3213 0
-G 1 3215 0
-G 1 3204 0
-G 1 3209 0
+G 1 3214 999
+G 2 3213 999
+G 3 3215 999
+G 4 3204 999
+G 5 3209 999
 M 0 3218 1 3214   ; The Gypsy Alchemist
-G 1 3208 0
-G 1 3207 0
-G 1 3206 0
+G 1 3208 999
+G 2 3207 999
+G 3 3206 999
 M 0 3208 1 3215   ; The Gypsy Wizard
 E 1 3225 0 6		; a glowing red turban
 M 0 3212 1 3216   ; The Mage CaravanMaster
@@ -1152,24 +1152,24 @@ M 0 3213 1 3218   ; The Thief CaravanMaster
 M 0 3203 2 3219   ; The Drunken Gypsy
 M 0 3203 2 3219   ; The Drunken Gypsy
 M 0 3219 1 3219   ; The Gypsy Bartender
-G 1 3221 0
-G 1 3202 0
-G 1 3201 0
+G 1 3221 999
+G 2 3202 999
+G 3 3201 999
 M 0 3200 1 3220   ; Abdul the armorer
 M 0 3220 1 3221   ; The Gypsy Marketmaster
-G 1 3224 0 		; a long, curved sabre
-G 1 3222 0 		; a grey-silver wand
-G 1 3206 0 		; a yellow potion of see invisible
-G 1 3206 0 		; a yellow potion of see invisible
-G 1 3206 0 		; yellow potion of see invisible
-G 1 3205 0 		; a scroll of identify
-G 1 3205 0 		; a scroll of identify
-G 1 3205 0 		; a scroll of identify
+G 1 3224 999 		; a long, curved sabre
+G 2 3222 999 		; a grey-silver wand
+G 3 3206 999 		; a yellow potion of see invisible
+G 4 3206 999 		; a yellow potion of see invisible
+G 5 3206 999 		; yellow potion of see invisible
+G 6 3205 999 		; a scroll of identify
+G 7 3205 999 		; a scroll of identify
+G 8 3205 999 		; a scroll of identify
 M 0 3205 1 3222   ; The Palmreader
 M 0 3221 1 3223   ; The Gypsy Inkeeper
-G 1 3218 0
-G 1 3219 0
-G 1 3220 0
+G 1 3218 999
+G 2 3219 999
+G 3 3220 999
 M 0 3222 1 3224   ; The Gypsy Receptionist
 M 0 3210 1 3226   ; The Gypsy Paladin
 M 0 3214 1 3227   ; The Priest CaravanMaster

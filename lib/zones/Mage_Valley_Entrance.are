@@ -2493,10 +2493,12 @@ M 0 2069 26 2102   ; The dark bat
 M 0 2069 26 2102   ; The dark bat
 M 0 2071 1 2105    ; the yellow mold
 M 0 2072 1 2105    ; the red mold
+X 0 2069 2106
 O 0 2069 0 2106		; broken bones
 M 0 2070 3 2106    ; the cave fisher
 M 0 2070 3 2106    ; the cave fisher
 M 0 2070 3 2106    ; the cave fisher
+X 0 2070 2106
 O 0 2070 0 2106		; fist
 P 1 2071 0 2070		; sapphire ring
 M 0 2078 7 2107    ; cave troll
@@ -2512,6 +2514,7 @@ M 0 2076 3 2145    ; crayfish
 M 0 2074 12 2145   ; blind fish
 M 0 2077 2 2146    ; gar
 M 0 2077 2 2146    ; gar
+X 0 2072 2146
 O 0 2072 0 2146		; broken bones
 P 1 2068 0 2072		; chrome-hoop
 M 0 2078 7 2155    ; cave troll

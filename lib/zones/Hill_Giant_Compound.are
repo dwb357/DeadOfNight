@@ -3204,66 +3204,66 @@ D 0 3940 1 2
 D 0 3937 3 2
 M 0 3910 32 3901   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 D 0 3901 0 2   ; Main Entry to the Hill Giant Compound
 M 0 3910 32 3903   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3913 1 3904   ; The Cloud Giant Ambassador
 E 1 3905 66 5		; a breast plate
-E 1 3907 128 6		; a steel helm
-E 1 3902 2 8		; a pair of old boots
-E 1 3910 63 16		; a two-handed sword
-E 1 3904 65 17		; a bag
+E 2 3907 128 6		; a steel helm
+E 3 3902 2 8		; a pair of old boots
+E 4 3910 63 16		; a two-handed sword
+E 5 3904 65 17		; a bag
 P 1 3906 62 3904		; a golden potion
-P 1 3906 62 3904		; a golden potion
+P 2 3906 62 3904		; a golden potion
 M 0 3927 45 3904   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3904   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 D 0 3904 0 2   ; Main Guest Chamber
 M 0 3910 32 3905   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3905   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3905   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3905   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3905   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3905   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 D 0 3906 3 2   ; Hallway
 M 0 3910 32 3907   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3919 43 16		; The Giant Club
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3919 43 16		; The Giant Club
 D 0 3907 1 2   ; Sub-Chief's Chamber
 D 0 3908 2 2   ; Long Hall
 D 0 3908 3 2   ; Long Hall
@@ -3276,47 +3276,47 @@ D 0 3914 0 2   ; End of the Hallway
 D 0 3916 0 2   ; Hallway
 M 0 3910 32 3917   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3914 2 3918   ; The Stone Giant
 E 1 3905 66 5		; a breast plate
-E 1 3907 128 6		; a steel helm
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3910 63 16		; a two-handed sword
 M 0 3914 2 3918   ; The Stone Giant
 E 1 3905 66 5		; a breast plate
-E 1 3907 128 6		; a steel helm
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3910 63 16		; a two-handed sword
 M 0 3927 45 3918   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3918   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 D 0 3918 2 2   ; Common Room
 M 0 3927 45 3919   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3919   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 D 0 3919 2 2   ; Common Room
 M 0 3915 4 3920   ; The Cave Bear
 M 0 3915 4 3920   ; The Cave Bear
 M 0 3912 1 3920   ; The Hill Giant Chieftess
 E 1 3921 999 5		; A giant's hide armor
-G 1 3916 1 		; A giant bronze key
-G 1 3900 0 		; a Bag of Holding
+G 2 3916 1 		; A giant bronze key
+G 3 3900 0 		; a Bag of Holding
 D 0 3920 0 2   ; Chamber of the Chief's Wife
 M 0 3910 32 3922   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
-G 1 3917 1 		; A ring of giant keys
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
+G 5 3917 1 		; A ring of giant keys
 M 0 3927 45 3922   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 D 0 3923 2 2   ; Hall of the Chief
 D 0 3924 3 2   ; Hallway
 M 0 3927 45 3925   ; a hill giant
@@ -3326,68 +3326,68 @@ M 0 3927 45 3925   ; a hill giant
 D 0 3925 1 2   ; Maid's Quarters
 M 0 3910 32 3927   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
-G 1 3917 1 		; A ring of giant keys
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
+G 5 3917 1 		; A ring of giant keys
 M 0 3910 32 3927   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 D 0 3929 0 2   ; Alcove
 D 0 3932 3 2   ; End of Hallway
 M 0 3911 2 3933   ; the Hill Giant Chieftain
 E 1 3922 0 5		; A Shirt of Blue Dragon Scale Armor
-E 1 3907 0 6		; a steel helm
-E 1 3911 0 8		; a pair of padded leather boots
-E 1 3913 0 11		; a large round shield
-E 1 3920 0 16		; A giant two handed sword
-G 1 3914 1 		; The silver key
-G 1 3918 1 		; A large bone shaped into a strange key
+E 2 3907 0 6		; a steel helm
+E 3 3911 0 8		; a pair of padded leather boots
+E 4 3913 0 11		; a large round shield
+E 5 3920 0 16		; A giant two handed sword
+G 6 3914 1 		; The silver key
+G 7 3918 1 		; A large bone shaped into a strange key
 M 0 3927 45 3933   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3933   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3910 32 3933   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3933   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3933   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3933   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3933   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3933   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 D 0 3933 1 2   ; Great Hall
 D 0 3933 3 2   ; Great Hall
 D 0 3934 1 2   ; Torch Lined Hallway
 M 0 3911 2 3937   ; the Hill Giant Chieftain
 E 1 3922 3 5		; A Shirt of Blue Dragon Scale Armor
-E 1 3907 128 6		; a steel helm
-E 1 3920 2 16		; A giant two handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3920 2 16		; A giant two handed sword
 D 0 3937 2 2   ; Chief's Chamber
 D 0 3937 3 1   ; Chief's Chamber
 D 0 3938 3 2   ; Weapons Closet
@@ -3396,14 +3396,14 @@ D 0 3940 1 1   ; End of Hallway
 D 0 3940 3 2   ; End of Hallway
 M 0 3910 32 3941   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3919 43 16		; The Giant Club
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3919 43 16		; The Giant Club
 M 0 3910 32 3941   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 D 0 3941 1 2   ; Small Dining Room
 D 0 3942 3 2   ; Study
 D 0 3943 1 2   ; Stairwell to Lower Level
@@ -3433,40 +3433,40 @@ M 0 3909 12 3949   ; the vicious warg
 M 0 3909 12 3949   ; the vicious warg
 M 0 3927 45 3953   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3953   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3953   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3953   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3953   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3953   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3953   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3953   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3953   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3953   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3953   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3953   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3924 30 3956   ; the orc
 M 0 3924 30 3956   ; the orc
 M 0 3924 30 3956   ; the orc
@@ -3500,63 +3500,63 @@ M 0 3924 30 3956   ; the orc
 D 0 3956 3 2   ; Orc Slave Quarters
 M 0 3927 45 3957   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 D 0 3957 1 2   ; Servant's Quarters
 M 0 3910 32 3958   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3958   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3958   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3958   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3958   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3927 45 3959   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3910 63 16		; a two-handed sword
+E 2 3910 63 16		; a two-handed sword
 M 0 3927 45 3959   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3959   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3959   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3910 63 16		; a two-handed sword
+E 2 3910 63 16		; a two-handed sword
 M 0 3927 45 3959   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3910 32 3959   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 M 0 3910 32 3959   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 D 0 3959 2 2   ; Dormitory
 M 0 3910 32 3960   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3910 63 16		; a two-handed sword
 M 0 3920 15 3961   ; A troglodyte
 M 0 3920 15 3961   ; A troglodyte
 M 0 3920 15 3963   ; A troglodyte
@@ -3619,10 +3619,10 @@ M 0 3920 15 3979   ; A troglodyte
 D 0 3980 3 1   ; Rough Hallway
 M 0 3927 45 3981   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3981   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 D 0 3981 1 1   ; Blocked End of the Hallway
 D 0 3981 2 2   ; Blocked End of the Hallway
 D 0 3982 0 0   ; Stone Hallway
@@ -3671,9 +3671,9 @@ M 0 3900 22 3993   ; an orc
 D 0 3993 3 2   ; Slave Cell
 M 0 3910 32 3994   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 D 0 3994 0 2   ; Guard Post (use direction to open door)
 D 0 3994 1 2   ; Guard Post (use direction to open door)
 D 0 3994 3 2   ; Guard Post (use direction to open door)
@@ -3681,10 +3681,10 @@ M 0 3901 1 3997   ; a gnoll
 D 0 3997 0 2   ; Row of Cells
 M 0 3927 45 3998   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 3998   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3925 20 3999   ; the bugbear
 E 1 3903 110 16		; a long sword
 M 0 3907 33 4000   ; the kobold
@@ -3724,33 +3724,33 @@ M 0 3915 4 4014   ; The Cave Bear
 M 0 3915 4 4014   ; The Cave Bear
 M 0 3917 1 4014   ; The Keeper of the Hill Giants
 E 1 3905 66 5		; a breast plate
-E 1 3907 128 6		; a steel helm
-E 1 3908 42 7		; a pair of plate leggings
-E 1 3909 45 10		; a pair of plate sleeves
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3908 42 7		; a pair of plate leggings
+E 4 3909 45 10		; a pair of plate sleeves
+E 5 3910 63 16		; a two-handed sword
 M 0 3910 32 4015   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
-G 1 3917 1 		; A ring of giant keys
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
+G 5 3917 1 		; A ring of giant keys
 M 0 3910 32 4015   ; the Elite Hill Giant
 E 1 3921 36 5		; A giant's hide armor
-E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3910 63 16		; a two-handed sword
+E 2 3907 128 6		; a steel helm
+E 3 3913 84 11		; a large round shield
+E 4 3910 63 16		; a two-handed sword
 D 0 4016 0 0   ; Stairwell to Upper Level
 O 0 3915 4 4018		; a silver chest
 P 1 3912 6 3915		; a huge treasure
-P 1 3912 6 3915		; a huge treasure
+P 2 3912 6 3915		; a huge treasure
 O 0 3915 4 4018		; a silver chest
 P 1 3906 62 3915		; a golden potion
-P 1 3906 62 3915		; a golden potion
-P 1 3924 0 3915		; A Cloak of Protection
+P 2 3906 62 3915		; a golden potion
+P 3 3924 0 3915		; A Cloak of Protection
 O 0 3915 4 4018		; a silver chest
 P 1 3926 0 3915		; an opal potion
-P 1 3926 0 3915		; an opal potion
-P 1 3901 89 3915		; a pipeweed bread
+P 2 3926 0 3915		; an opal potion
+P 3 3901 89 3915		; a pipeweed bread
 D 0 4018 1 2   ; Treasure Room
 D 0 4020 3 2   ; Treasure Room
 O 0 3912 6 4021		; a huge treasure
@@ -3760,24 +3760,24 @@ D 0 4021 1 2   ; Chief's Treasure Room
 D 0 4022 2 0   ; Secret Room
 M 0 3927 45 4025   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3913 84 11		; a large round shield
-E 1 3919 43 16		; The Giant Club
+E 2 3913 84 11		; a large round shield
+E 3 3919 43 16		; The Giant Club
 M 0 3927 45 4025   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 D 0 4025 0 2   ; Storage Room
 M 0 3927 45 4028   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 4028   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 4028   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3927 45 4028   ; a hill giant
 E 1 3907 128 6		; a steel helm
-E 1 3919 43 16		; The Giant Club
+E 2 3919 43 16		; The Giant Club
 M 0 3923 4 4035   ; a manticore
 M 0 3923 4 4035   ; a manticore
 M 0 3923 4 4035   ; a manticore
