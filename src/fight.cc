@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/28 12:08:28 $
-*  $Revision: 1.263 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:12 $
+*  $Revision: 1.264 $
 */
 
 #include "system.h"
@@ -3398,6 +3398,7 @@ int GetItemDamageType(int type) {
     case SPELL_FIREBALL:
     case SPELL_LAVA_STORM:
     case SPELL_FIRE_BREATH:
+    case SPELL_FIRESHIELD:
         return(FIRE_DAMAGE);
         break;
 
