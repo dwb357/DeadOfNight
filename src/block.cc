@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/16 04:34:25 $
-*  $Revision: 1.19 $
+*  $Date: 1997/06/14 05:30:56 $
+*  $Revision: 1.20.2.2 $
 */
 #include "config.h"
 
@@ -46,8 +46,9 @@ int clan_block(struct char_data *c, struct char_data *v)
     
     switch(MobVnum(c))
     {
-    case 7050:	guild = 3;	break;
-    case 7080:	guild = 5;	break;
+    case 7600:	guild = 3;	break; // solarian
+    case 7605:	guild = 5;	break; // ZHA
+    case 7617:	guild = 10;	break; // sherwood
     default:	guild = 0;	break;
     }
     
@@ -242,9 +243,10 @@ int blocker(struct char_data *targ, struct char_data* ch,
 	{ 6663,  6669,  NORTH, camelot_block },
 
 	/* clan blockers */
-	{ 7050,  7057,  WEST,  clan_block },	// solarian
-	{ 7080,  7080,  WEST,  clan_block },	// zha
-	{ 7115,  7112,  NORTH, diablo_block },	// diablo
+	{ 7600,  7607,  WEST,  clan_block },	// solarian
+	{ 7605,  7609,  WEST,  clan_block },	// zha
+	{ 7611,  7619,  NORTH, diablo_block },	// diablo
+	{ 7617,  7646,  WEST,  clan_block },	// sherwood
 
 	{ 0, 0, 0, NULL }
     };

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/10 19:44:38 $
-*  $Revision: 1.35.2.1 $
+*  $Date: 1997/06/11 01:12:22 $
+*  $Revision: 1.36 $
 ************************************************************************* */
 
 #include "config.h"
@@ -340,7 +340,7 @@ void do_idea(struct char_data *ch, char *argument, int cmd)
 {
 	FILE *fl;
 
-	if (IS_NPC(ch))	{
+	if (!IS_PC(ch))	{
 		send_to_char("Monsters can't have ideas - Go away.\n\r", ch);
 		return;
 	}

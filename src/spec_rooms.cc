@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/06/07 02:07:41 $
-*  $Revision: 1.25 $
+*  $Date: 1997/06/09 17:50:06 $
+*  $Revision: 1.26 $
 */
 #include "config.h"
 
@@ -622,6 +622,19 @@ int room_saver(struct room_data* rp, struct char_data *ch,
 	break;
 	
     case occurDropped:
+    {
+	obj_data* obj = (obj_data*) arg;
+
+	if(obj->type_flag == ITEM_KEY)
+	{
+	    send_to_room("The key shatters as it hits the floor.\n\r", 
+			 rp->number);
+	    extract_obj(obj);
+	    return TRUE;
+	}
+	// fall through
+    }
+
     case occurPicked:
 	if(!loading && !sp->extra)
 	{

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/03/25 02:59:37 $
-*  $Revision: 1.52 $
+*  $Date: 1997/06/13 20:32:55 $
+*  $Revision: 1.53.2.1 $
 */
 
 #include "config.h"
@@ -487,6 +487,7 @@ void nanny_password(struct descriptor_data* d, const char* arg)
 	    
 	    write(d->descriptor, mesg, sizeof(mesg) - 1);
 	    close_socket(d);
+	    return;
 	}
 
 	d->character->password = ss_make(arg);

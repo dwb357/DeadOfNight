@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/03 00:10:09 $
-*  $Revision: 1.84 $
+*  $Date: 1997/06/12 06:40:37 $
+*  $Revision: 1.85 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1916,7 +1916,9 @@ void do_who(struct char_data *ch, char *argument, int cmd)
 	zone = -1;
     
     if(!godwho)
-	strcpy(bigbuf, "Players\n\r-------\n\r");
+	strcpy(bigbuf, 
+	       "Clan       Players\n\r"
+	       "------     ---------\n\r");
     else
 	strcpy(bigbuf, "Players [God Version -? for help]\n\r---------\n\r");
 
@@ -1987,31 +1989,32 @@ void do_who(struct char_data *ch, char *argument, int cmd)
 	    if(IS_GOD(ch))
 		sprintf(buf, "%-32s - %s [%ld]\n\r",
 			name,
-			roomp ? roomp->name : "Only gods know where",
+			roomp ? roomp->name : "god only knows",
 			person->in_room);
 	    else
 		sprintf(buf, "%-40s - %s\n\r",
 			name,
-			roomp ? roomp->name : "Only gods know where");
+			roomp ? roomp->name : "god only knows");
 	    strcat(bigbuf, buf);
 	}
 	else if(!godwho)
 	{
-	    char invis[] = "";
 	    char *ptr = buf;
 	    CGuild* guild = CGuild::FindGuild(player);
 	    
-	    sprintf(buf, "%-10.10s ", 
-		    guild ? ss_data(guild->Name()) : "");
-	    ptr = buf + strlen(buf);
-
-	    sprintf(ptr, "%s %s", GET_NAME(player),
+	    sprintf(buf, "%-10.10s %s %s",
+		    guild ? ss_data(guild->Name()) : "",
+		    GET_NAME(player),
 		    ss_data(player->title));
-	    
-	    if(IS_GOD(ch))
+
+	    if(strlen(buf) > 70) {
+		strcpy(buf + 67, "...");
+	    }
+
+	    if(IS_GOD(ch) && person->invis_level > 0)
 	    {
-		if(person->invis_level > 0)
-		    sprintf(invis, " (I:%d)", person->invis_level);
+		char invis[16];
+		sprintf(invis, " (I:%d)", person->invis_level);
 		strcat(buf, invis);
 	    }
 
@@ -2020,7 +2023,7 @@ void do_who(struct char_data *ch, char *argument, int cmd)
 		if(IS_SET(person->flags, PLR_LOSER))
 		    strcat(buf, " (OPEN)");
 		if(IS_SET(person->flags, PLR_PKILLER))
-		    strcat(buf, " (PKILLER)");
+		    strcat(buf, " (KILLER)");
 		if(IS_SET(person->flags, PLR_THIEF))
 		    strcat(buf, " (THIEF)");
 	    }
