@@ -2238,7 +2238,7 @@ See also: STRENGTH, TOHIT, DAMAGE
 #
 "LESSER GATEWAY"
 Class:  psionist
-Level:  8
+Level:  15
 Mana:   100
 Syntax: lgate <target>
 
@@ -2771,10 +2771,10 @@ See also: SCORE, MANA, MOVEMENT
 #
 "IDENTIFY"
 
-  Identify, specifically identify scrolly are extremely useful by
+  Identify, specifically identify scroll are extremely useful by
 typeing recite identify <object> you can find out all the information
 on the item in question. Including damage, tohit, rent cost, ac,
-etc.....Laron of the Migaard Magic Shop sells these scrolls or
+etc.
 
 See also: KNOWLEDGE, RECITE, SCROLLS, SHOPS, INVENTORY
 #
@@ -5008,8 +5008,8 @@ See also: FLETCHERY
 #
 "CONSECRATE" "DESECRATE"
 Syntax: consecrate | desecrate
-Class:  cleric
-
+Class:  cleric/paladin
+Level:  35/60
   It's a well-known and under-utilized fact, that undead cannot
 countenance the presence of sacred soil.  With this skill a cleric can
 either bless the current room or remove its blessing.
@@ -5018,7 +5018,8 @@ See also: LASTRITE
 #
 "LAST RITE" "LASTRITE"
 Syntax: lastrite <corpse>
-Class:  cleric
+Class:  cleric/paladin
+Level:  5/20
 
   This skill can be used to lay a soul to rest, thus insuring its
 long and peaceful slumber.
@@ -5124,8 +5125,8 @@ the scourge of wild zombies plaguing the realms.
   Anybody with the proper fortitude of soul can join the Solarians.
 #
 "HOLY VEIL"
-Type:   cleric
-Level:  7
+Type:   cleric/paladin
+Level:  7/20
 Mana:   10+1/hr
 Syntax: cas 'holy veil'
 

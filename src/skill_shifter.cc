@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:22:01 $
-*  $Revision: 1.14 $
+*  $Date: 1997/06/25 15:44:19 $
+*  $Revision: 1.15 $
 */
 #include "config.h"
 
@@ -494,7 +494,7 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 
     if (GET_MAX_LEVEL(mob)>GET_MAX_LEVEL(ch)) 
     {
-	send_to_char("You skill is not powerful enough, yet.\n\r", ch);
+	send_to_char("You skill is not yet great enough.\n\r", ch);
 	act("$n attempts to shift but is not powerful enough.",
 	    TRUE,ch,0,0,TO_ROOM);
 	charge_mana(ch, SKILL_SHIFT, FALSE);
