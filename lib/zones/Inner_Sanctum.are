@@ -1,74 +1,3 @@
-#MOBILES
-#30625
-inner sanctum holy soul~
-the Inner Sanctum Spirit~
-The soul of everything that is holy is hovering here.
-~
-a being made of pure holiness hovers about
-~
-65538 33816704 1000 A 9
-127 -20 -20 127d10+12550 13d9+98
--1 32001 0 1
-7 7 1
-P
-generic_paladin
-P
-blocker clan north 23
-S
-
-~
-F
-
-~
-#30626
-receptionist inner sanctum~
-a cheerful lady~
-The Inner Sanctum receptionist offers to take your baggage up to you room.
-~
-A tall rather strong lady stands before you.
-~
-2 0 0 A 4
-50 -20 -20 50d8+1721 5d8+28
-0 0
-7 7 2
-P
-receptionist -limited=25
-S
-
-~
-F
-
-~
-#OBJECTS
-#30625
-triumverate key innersanctum~
-a key of the triumverate~
-a key bearing the mark of the triumverate is here.
-~
-use~
-18 0 1 0
-0 0 0 0
-1 200000 1
-#30626
-inner sanctum key~
-the inner sanctum key~
-A key bearing the mark of the Inner Sanctum is here.
-~
-use~
-18 0 1 0
-0 0 0 0
-1 200000 1
-#30627
-inner sanctum board~
-the board~
-A bulletin board is here, for posting messages.
-~
-use~
-24 0 0 0
-0 0 0 0
-1 1 1
-P
-board -guild=23 -read=1 -write=1 -remove=6
 #ROOMS
 #30625
 Dark Basement~
@@ -104,7 +33,7 @@ D4
 ~
 3 0 1418
 P
-password -reclose=12 -hide 5 salute statue $n snaps a firm salute at the statue.
+password -reclose=12 -hide down salute statue $n snaps a firm salute at the statue.
 S
 #30626
 Entrance to the Inner Sanctum~
@@ -404,6 +333,73 @@ looking for you.
 ~
 0 585 0
 S
+#MOBILES
+#30625
+inner sanctum holy soul~
+the Inner Sanctum Spirit~
+The soul of everything that is holy is hovering here.
+~
+a being made of pure holiness hovers about
+~
+65538 33816704 1000 A 9
+127 -20 -20 127d10+12550 13d9+98
+-1 32001 0 1
+7 7 1
+P
+generic_paladin
+P
+blocker clan north 23
+S
+~
+F
+~
+#30626
+receptionist inner sanctum~
+a cheerful lady~
+The Inner Sanctum receptionist offers to take your baggage up to you room.
+~
+A tall rather strong lady stands before you.
+~
+2 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+0 0
+7 7 2
+P
+receptionist -limited=25
+S
+~
+F
+~
+#OBJECTS
+#30625
+triumverate key innersanctum~
+a key of the triumverate~
+a key bearing the mark of the triumverate is here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#30626
+inner sanctum key~
+the inner sanctum key~
+A key bearing the mark of the Inner Sanctum is here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#30627
+inner sanctum board~
+the board~
+A bulletin board is here, for posting messages.
+~
+use~
+24 0 0 0
+0 0 0 0
+1 1 1
+P
+board -guild=23 -read=1 -write=1 -remove=6
 #ZONE
 #30625
 Inner Sanctum Hall~
@@ -422,3 +418,4 @@ D 0     30639     0     2    close and lock vault2 door outside
 D 0     30642     2     2    close and lock vault2 inside
 O 0     30627     1     30632    load board
 S
+#SHOPS
