@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:21:52 $
-*  $Revision: 1.25 $
+*  $Date: 1997/06/27 05:45:37 $
+*  $Revision: 1.26 $
 */
 #include "config.h"
 
@@ -85,6 +85,10 @@ public:
 	    return false;
 
 	if(cmd != m_direction)
+	    return false;
+
+	/* not in the right room, then I don't work */
+	if(m_inroom != targ->in_room)
 	    return false;
 
 	/* if i'm fighting, asleep, or can't see them, then i can't block */
