@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 14:39:37 $
-*  $Revision: 1.124.2.2 $
+*  $Date: 2001/12/27 11:02:04 $
+*  $Revision: 1.124.2.2.2.1 $
  */
 
 
@@ -47,7 +47,6 @@ const int PLAYER_VERSION	= 20;
 
 #define TANNED_GEAR_WEAPON      6648
 
-long file_version;
 int player_count = 0;
 
 /* forward declarations */
@@ -331,7 +330,7 @@ int putsstring(const sstring_t& string, FILE* fp)
 		(fwrite(string.data(), sizeof(char), len, fp) != len));
 }
 
-int getsstring(sstring_t& string, FILE* fp)
+int char_data::getsstring(sstring_t& string, FILE* fp)
 {
     word len;
     unsigned char data;
@@ -383,7 +382,7 @@ int putstring(const char* string, FILE* fp)
 		(fwrite(string, sizeof(char), len, fp) != len));
 }
 
-int getstring(char** string, FILE* fp)
+int char_data::getstring(char** string, FILE* fp)
 {
     uword		len;
     ubyte		data;
@@ -536,7 +535,7 @@ int putaffects(affected_type *aff, FILE* fp)
     return putbyte(0, fp);
 }
 
-int getaffects(char_data* ch, FILE* fp)
+int char_data::getaffects(FILE* fp)
 {
     affected_type::raw_affect	*affs = 0, *aff;
     ubyte valid;
@@ -574,7 +573,7 @@ int getaffects(char_data* ch, FILE* fp)
 	    }
 
 #if 0
-	new affected_type(ch, NULL, SPELL_TYPE_SPELL,
+	new affected_type(this, NULL, SPELL_TYPE_SPELL,
 			  type, duration, 0,
 			  count, affs);
 #endif
@@ -660,8 +659,8 @@ int putobject(obj_data* obj, int pos, int own,
 
 extern void split_object_flags(obj_data* obj);
 
-int getobject(obj_data** objP, obj_data* cont,
-	      object_map* map, char_data* ch, FILE* fp)
+int char_data::getobject(obj_data** objP, obj_data* cont,
+	      object_map* map, FILE* fp)
 {
     int i;
     obj_data* obj;
@@ -739,17 +738,17 @@ int getobject(obj_data** objP, obj_data* cont,
     if(tmpl.loader.length() == 0)
 	tmpl.loader = "pre-dawn";
 
-    obj = object_from_data(ch, &tmpl);
+    obj = object_from_data(this, &tmpl);
     
     obj->eq_pos = -1;
 
     map_add_ident(map, me, obj);
     if(pos != -1)
-	ch->raw_equip(obj, pos);
+	raw_equip(obj, pos);
     else if(own && (cont = map_map_ident(map, own)))
 	obj_to_obj(obj, cont);
     else
-	obj_to_char(obj, ch);
+	obj_to_char(obj, this);
     
     *objP = obj;
     
@@ -815,7 +814,7 @@ int getobjects(char_data* ch, FILE* fp)
 
     for(i = 0 ; i < count ; ++i)
     {
-	if(getobject(&obj, 0, map, ch, fp))
+	if(ch->getobject(&obj, 0, map, fp))
 	    return 1;
     }
 
@@ -834,16 +833,16 @@ int putaliases(char_data* ch, FILE* fp)
 	return putbyte(0, fp);
 }
 
-int getaliases(char_data* ch, FILE* fp)
+int char_data::getaliases(FILE* fp)
 {
-    if(ch->aliases)
+    if(aliases)
     {
-	delete ch->aliases;
-	ch->aliases = 0;
+	delete aliases;
+	aliases = 0;
     }
     
-    ch->aliases = new CAliases;
-    return ch->aliases->Read(fp);
+    aliases = new CAliases;
+    return aliases->Read(this, fp);
 }
 
 /* new single file code */
@@ -1049,7 +1048,7 @@ int char_data::read_player(FILE* fp, int flags_in)
        getskills(this, fp) ||
        getwordarray(apply_saving_throw, 5, fp) ||
        getbytearray(conditions, 3, fp) ||
-       getaffects(this, fp) ||
+       getaffects(fp) ||
        getword(&delete_flag, fp) ||
        getsstring(prompt, fp) ||
        getdword(&channels, fp) ||
@@ -1151,7 +1150,7 @@ int char_data::read_player(FILE* fp, int flags_in)
     if(fseek(fp, aliases_off, 0))
       return 13;
 
-    if(getaliases(this, fp))
+    if(getaliases(fp))
       return 14;
   }
     

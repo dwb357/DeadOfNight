@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:06 $
-*  $Revision: 1.82.2.3 $
+*  $Date: 2001/12/27 11:02:07 $
+*  $Revision: 1.82.2.3.2.1 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -32,6 +32,7 @@ typedef long	OBJECT;
 #include <vector>
 #include <algorithm>
 #include <list>
+#include <map>
 
 #define MAX_STRING_LENGTH   4096
 #define MAX_INPUT_LENGTH     160
@@ -187,6 +188,7 @@ public:
 typedef game_list<obj_data*>	obj_list;
 typedef game_list<char_data*>	char_list;
 typedef std::vector<CHARACTER>	CHARACTERS;
+typedef map<int,obj_data*,less<int>,collectable>        object_map;
 
 #define LIVE_IN_LIST(type, obj, list)					\
 {									\
@@ -474,11 +476,17 @@ public:
     void cancel_mobile_activity();
     void SetAttributes();
     int default_ac();
-    
+    int getstring(char** string, FILE* fp);
+    // from db.player.cc - needed so they can access file_version
+    int getsstring(sstring_t& string, FILE* fp);
+    int getobject(obj_data** objP, obj_data* cont, object_map* map, FILE* fp);
+    int getaffects(FILE* fp);
+    int getaliases(FILE* fp);
+        
     //engine.h got a stack to consider.
     // infact - all of engine.h could come in here if we wanted.
     
-    // fight.h - probably could consider some more from here.
+    // fight.h/fight.cc - probably could consider some more from here.
     void range_hit(char_data* targ, obj_data* missile, int dir, int range);
     int check_peaceful(const char* msg);
     void hit_mob(char_data* victim, int type);

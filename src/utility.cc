@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2001/12/26 16:21:13 $						  *
-*  $Revision: 1.164.2.3 $							  *
+*  $Date: 2001/12/27 11:02:07 $						  *
+*  $Revision: 1.164.2.3.2.1 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2530,7 +2530,6 @@ void boot_players(const char* dir)
     char buf[256];
     int i, max;
     int count_by_version[PLAYER_VERSION + 1];
-    extern long file_version;
 
     for(i = 0 ; i <= PLAYER_VERSION ; ++i)
 	count_by_version[i] = 0;
@@ -2545,7 +2544,7 @@ void boot_players(const char* dir)
     {
 	BEGIN_ACTOR(ch) {
 	    player_count++;
-	    count_by_version[file_version]++;
+	    count_by_version[ch->file_version]++;
 	
 	    if(IS_GOD(ch))
 	    {

@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:03 $
-*  $Revision: 1.50.6.1 $
+*  $Date: 2001/12/27 11:02:04 $
+*  $Revision: 1.50.6.1.2.1 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -300,7 +300,6 @@ int is_empty(int zone_nr);
 
 SpecialProc*	ProcInList(SpecialProc* head, void* proc);
 
-int getstring(char** string, FILE* fp);
 int putstring(const char* string, FILE* fp);
 
 extern const int PLAYER_VERSION;

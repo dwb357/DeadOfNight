@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/25 02:23:50 $
-*  $Revision: 1.10 $
+*  $Date: 2001/12/25 14:03:41 $
+*  $Revision: 1.9.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -94,7 +94,7 @@ int CAliases::Size() const {
     return mAliases.size();
 }
 
-bool CAliases::Read(FILE* fp)
+bool CAliases::Read(char_data* ch, FILE* fp)
 {
     byte	cnt;
     char*	pattern;
@@ -105,7 +105,7 @@ bool CAliases::Read(FILE* fp)
 
     for(byte i = 0 ; i < cnt ; ++i)
     {
-	if(getstring(&pattern, fp) || getstring(&alias, fp))
+	if(ch->getstring(&pattern, fp) || ch->getstring(&alias, fp))
 	    return true;
 
 	if(pattern && *pattern && alias && *alias)

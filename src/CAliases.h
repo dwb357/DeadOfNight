@@ -5,8 +5,8 @@
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/25 02:23:50 $
-*  $Revision: 1.10 $
+*  $Date: 2001/12/25 14:03:41 $
+*  $Revision: 1.9.2.1 $
  */
 
 #include "util_mem.h"
@@ -31,7 +31,7 @@ public:
     void List(char_data* ch) const;
     int Size() const;
 
-    bool Read(FILE* fp);
+    bool Read(char_data* ch, FILE* fp);
     bool Write(FILE* fp) const;
 
     class order
