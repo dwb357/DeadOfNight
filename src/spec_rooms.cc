@@ -1,8 +1,8 @@
 /*
 *
-*  $Author: dwb $
-*  $Date: 1997/08/07 19:15:55 $
-*  $Revision: 1.30 $
+*  $Author: egreen $
+*  $Date: 1997/08/22 04:08:51 $
+*  $Revision: 1.31 $
 */
 #include "config.h"
 
@@ -744,7 +744,7 @@ int diablo_gate(struct room_data* rp, struct char_data *ch,
 int lunar_boat(struct room_data* rp, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    char *room;
+    char *room, what[MAX_INPUT_LENGTH];
     switch(type)
     {
     case occurInit:
@@ -754,7 +754,10 @@ int lunar_boat(struct room_data* rp, struct char_data *ch,
 	break;
 
     case occurCommand:
-	if(cmd == 282) // jump
+	room = one_argument((char *)arg, what);
+	
+	if(cmd == 282 &&           // jump
+	   (!strcmp(what, "overboard") || !strcmp(what, "ship")))
 	    if (real_roomp(sp->extra) != NULL) {
 		act("$n jumps over the side of the ship!",
 		    TRUE, ch, 0, 0, TO_ROOM);
