@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/04/16 09:01:43 $
-*  $Revision: 1.153 $
+*  $Author: dwb $
+*  $Date: 2001/04/19 07:24:27 $
+*  $Revision: 1.154 $
  ***************************************************************************/
 
 #include "config.h"
@@ -408,7 +408,6 @@ void list_obj_in_heap(obj_list& list, char_data *ch)
     int k, cond_top, cond_tot[50], found=FALSE;  
     int Num_Inventory = 1;
     cond_top = 0; 
-  
     OBJ_IN_LIST(i, list)
 	if (CAN_SEE_OBJ(ch, i)) {
 	    if (cond_top< 50) {
@@ -445,8 +444,9 @@ void list_obj_in_heap(obj_list& list, char_data *ch)
 	    }	
 	}
     }
+    else 
+	send_to_char("Nothing\n\r", ch);
 }
-
 void show_char_to_char(char_data *i,
 		       char_data *ch,
 		       int mode,
@@ -659,12 +659,8 @@ void show_char_to_char(char_data *i,
 	if (IS_IMMORTAL(ch)) 
 	{
 	    send_to_char("Inventory:\n\r",ch);
-	    OBJ_IN_LIST(obj, i->carrying)
-		show_obj_to_char(obj, ch, 1);
-		found = TRUE;
-	    END;
-	    if (!found) 
-		send_to_char("Nothing\n\r",ch);
+	    // Nicer inventory viewing for Imms - Smith
+	    list_obj_in_heap(i->carrying,ch);
 	}
 	else if (can_do(ch, SKILL_STEAL, true) && (ch != i))
 	{
@@ -909,6 +905,10 @@ void do_farlook(COMMAND_ARGS)
    int rng, dr;
 
    only_argument(argument,arg1);
+   if (!(*arg1)) {
+	send_to_char("Who is it you wish to look for?\n\r", ch); 
+	return;
+   }
    targ = get_char_linear(ch,arg1,&rng,&dr);
    if (!targ) 
        send_to_char("You peer around, but can't find anyone of that description.\n\r",ch);
@@ -2434,7 +2434,8 @@ void do_consider(COMMAND_ARGS)
     send_to_char("Are you crazy?  Is that your problem?\n\r", ch);
   else if (diff <= 100)
     send_to_char("You ARE mad!\n\r", ch);
-
+  else
+    send_to_char("You're certifiably INSANE!!\n\r", ch);
   
   diff = GET_HIT(victim) - GET_HIT(ch);
 
