@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/12/12 01:45:55 $
-*  $Revision: 1.107 $
+*  $Date: 2002/12/12 13:30:41 $
+*  $Revision: 1.108 $
  */
 
 #include "system.h"
@@ -524,5 +524,6 @@ command_info cmd_list[] = {
     { "osay", cmdOsay, WHILE_RESTING | whMounted | whFighting | whBusy , do_comm, 2, 0 },
     { "secho", cmdSecho, WHILE_DEAD, do_echo, 1, GCMD_BASIC2 },
     { "swindle", cmdSwindle, WHILE_SITTING, do_swindle, 1, 0 },
+    { "helpxml", cmdHelpxml, WHILE_DEAD, do_helpxml, 1, GCMD_BASIC2 },
     { (const char*) 0 }
 };

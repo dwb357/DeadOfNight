@@ -6,7 +6,7 @@ FILES.null =	ban.list
 SUBS =		books rooms
 FILES.dtd =	$(addsuffix /DeadOfNight.dtd, $(SUBS))
 
-install:	$(SUBS) tinyworld.zon $(FILES.null) $(FILES.dtd) players.d 
+install:	$(SUBS) tinyworld.zon $(FILES.null) $(FILES.dtd) players.d help_table.xml
 
 distclean:	clean
 
@@ -37,6 +37,9 @@ players.d:	DeadOfNight.dtd
 		install -m2770 -d players.d/$$i ; \
 		ln -sf ../../DeadOfNight.dtd players.d/$$i ; \
 	done
+
+help_table.xml:	help_table
+	help2xml
 
 vpath %.are zones
 

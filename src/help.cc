@@ -206,23 +206,12 @@ void help_data::FindHelpEntry( const char* key,
       matched++;
     }
 
-    /* if its a partial match, put it on the vector */
+    /* Get partial matches.  All of them. */
     if( !key[matched] ) {
       RetrievePartials( part_mat, entry->next );
     }
     ptable = entry->next;
   }
-
-  print_log("partial matches: %d",partial_matches.size() );
-  unsigned int partial_matches_s = partial_matches.size();
-  for( unsigned int ptm = 0 ; ptm < partial_matches_s ; ptm++ ) {
-    for( unsigned int pt = 0 ; pt < part_mat.size() ; pt++ ) {
-      if( !(partial_matches[ptm] == part_mat[pt]) )
-        part_mat.push_back(partial_matches[ptm]);
-    }
-  }
-
-  return;
 }
 
 void do_helpxml(COMMAND_ARGS) {
@@ -230,7 +219,7 @@ void do_helpxml(COMMAND_ARGS) {
   char arg[MAX_STRING_LENGTH];
   
   bool exact_match = false;
-  int num_partial = 0;
+  unsigned int num_partial = 0;
 
   if( !ch->desc )
     return;
@@ -257,42 +246,72 @@ void do_helpxml(COMMAND_ARGS) {
   vector <helpMatch*> partials;
   exact->FindHelpEntry( arg, exact , partials );
 
+/*
+  cases:
+  0 matches exact == NULL
+  1 match  exact != NULL && partials.size() == 0
+  1 match  exact != NULL && partials.size() == 1
+  2+ matches exact == NULL && partials.size() > 1
+  2+ matches exact != NULL && partials.size() > 1
+ */
+
   exact_match = (exact != NULL);
   num_partial = partials.size();
 
+  if( !exact_match ) {
+    sprintf(buf,"There is no help available for: %s.\n\r",argument);
+    send_to_char(buf, ch);
+    return;
+  }
+
   vector <helpMatch*> trusted;
-  if( exact_match ) {
+  if( num_partial <= 0 ) {
     if( exact->minTrust() <= GET_TRUST(ch) ) {
       sstring_t arg_s = arg;
       helpMatch* hpm = new helpMatch(arg_s,exact);
       trusted.push_back(hpm);
+    } else {
+      sprintf(buf,"There is no help available for: %s.\n\r",argument);
+      send_to_char(buf, ch);
+      return;
+    }
+  } else if ( num_partial >= 1 ) {
+    /* doesn't matter what exact is, it'll be in partials */
+    /* unless exact is a subset of the keywords in partials.. */
+    sstring_t arg_s = arg;
+    helpMatch* hpm = new helpMatch(arg_s,exact);
+    trusted.push_back(hpm);
+    for( unsigned int pms = 0 ; pms < num_partial ; pms ++ ) {
+      helpMatch* hm = partials[pms];
+      help_data* helpentry = hm->getHelpData();
+      if( helpentry->minTrust() > GET_TRUST(ch) )
+        continue;
+      unsigned int trusteds = trusted.size();
+      bool trustedmatch = false;
+      for( unsigned int tms = 0 ; tms < trusted.size() ; tms++ ) {
+        helpMatch* hmt = trusted[tms];
+        if( hmt->getHelpData() == helpentry )
+          trustedmatch = true;
+      }
+      if( trustedmatch )
+        continue;
+      trusted.push_back(hm);
     }
   }
-  print_log("Partials: %d\tExact: %s",num_partial, (exact_match) ? "yes" : "no");
-  for( unsigned int i = 0 ; i < num_partial ; i++ ) {
-    helpMatch* hm = partials[i];
-    help_data* hentry = hm->getHelpData();
-    if( hentry->minTrust() > GET_TRUST(ch) )
-      continue;
-    trusted.push_back(hm);
-  }
 
-  help_data *help;
+  help_data* help;
   helpMatch* helpm;
   if( trusted.size() <= 0 ) {
     sprintf(buf,"There is no help available for: %s.\n\r",argument);
     send_to_char(buf, ch);
-  } else if( trusted.size() == 1 ) {
-    helpm = trusted[0];
-    help = helpm->getHelpData();
-    exact->display_help(ch);
-  } else if( trusted.size() > 1 ) {
+    return;
+  } else {
     helpm = trusted[0];
     help = helpm->getHelpData();
     string_block sb = help->display_help(ch);
     sprintf(buf,"There are %d other matching help files.\n\r",trusted.size()-1);
     sb.append(buf);
-    for( unsigned int i = 1 ; i < partials.size() ; i++ ) {
+    for( unsigned int i = 1 ; i < trusted.size() ; i++ ) {
       helpMatch* helm = trusted[i];
       sstring_t keyw = helm->getKeyword();
       sb.append("\t");
@@ -316,16 +335,17 @@ string_block help_data::display_help( char_data *ch ) {
     curr = getKeyword(i);
     if( ( line.size() + curr.size() + 2 ) < 79 ) {
       line += "\"";
-      line += curr;
+      line += curr.c_str();
       line += "\" ";
     } else {
+      line += "\n\r";
       sb.append(line.c_str());
-      line = sstring_t("\"");
-      line += curr;
+      line = sstring_t("\""); 
+      line += curr.c_str();
       line += "\" ";
     }
   }
-  
+  sb.append(line.c_str());
   sb.append("\n\r");
 
 /*

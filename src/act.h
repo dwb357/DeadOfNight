@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/10 02:22:55 $
-*  $Revision: 1.57 $
+*  $Date: 2002/12/12 13:30:39 $
+*  $Revision: 1.58 $
 */
 
 #include "structs.h"
@@ -122,6 +122,7 @@ ADD_COMMAND(group);
 ADD_COMMAND(guard);
 ADD_COMMAND(help);
 ADD_COMMAND(helptopics);
+ADD_COMMAND(helpxml);
 ADD_COMMAND(heroic_rescue);
 ADD_COMMAND(herolist);
 ADD_COMMAND(hi);
@@ -292,7 +293,6 @@ ADD_COMMAND(wizlock);
 ADD_COMMAND(world);
 ADD_COMMAND(write);
 ADD_COMMAND(zreset);
-
 
 int clearpath(char_data* ch, int room, int direc);
 void Dismount(char_data* rider, int pos);

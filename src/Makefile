@@ -1,9 +1,9 @@
 #
 # Copr. 1994-2002 David W. Berry -- All Rights Reserved
 #
-#  $Author$
-#  $Date$
-#  $Revision$
+#  $Author: dwb $
+#  $Date: 2003/02/25 06:34:09 $
+#  $Revision: 1.118 $
 #
 
 ifndef gcc3
@@ -141,6 +141,7 @@ FILES_c =  \
 	whod.cc \
 	CGuild.cc \
 	$(DB_C) \
+	help.cc \
 ## headers
 FILES_h = \
 	act.h \
@@ -216,6 +217,7 @@ FILES_h = \
 	XMLFile.h \
 	XMLTranscode.h \
 	XMLUtils.h \
+	help.h \
 
 SYS_HDRS = \
 	s-cygwin_nt-5.0.h \

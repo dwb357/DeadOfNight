@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/11/10 09:59:28 $
+*  $Revision: 1.51 $
 ***************************************************************************/
 
 #include "system.h"
@@ -51,6 +51,7 @@
 #include "textfiles.h"
 #include "util_num.h"
 #include "page.h"
+#include "help.h"
 
 /**************************************************************************
 *  declarations of most of the 'global' variables                         *
@@ -102,6 +103,12 @@ void boot_db(void) {
 
     log("Loading Help Table.");
     build_help_index();
+
+    log("Loading XML Help Table.");
+    help_data *help_table = new help_data();
+    log("InitHelp()");
+    help_table->InitHelp();
+//    boot_xml_help();
 
     log("Loading zone table.");
     boot_zones(ZONE_FILE);
