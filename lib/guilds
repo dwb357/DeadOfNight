@@ -65,7 +65,7 @@ end
 create CGuild
 	number 11
 	name	"The Rebels"
-	master 	"Sarian"
+	master 	"Tahir"
 	sponsor	"Smith"
 	max	6
 	enlist	4
