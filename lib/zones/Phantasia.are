@@ -1,6 +1,6 @@
 #MOBILES
 #9400
-dragonfly~
+dragonfly bug~
 a dragonfly~
 A black and blue dragonfly rests here.
 ~
@@ -38,7 +38,7 @@ F
 
 ~
 #9402
-dragonfly~
+dragonfly bug~
 a dragonfly~
 A green and red dragonfly rests here.
 ~
@@ -57,7 +57,7 @@ F
 
 ~
 #9403
-dragonfly~
+dragonfly bug~
 a dragonfly~
 A purple and yellow dragonfly rests here.
 ~
@@ -76,7 +76,7 @@ F
 
 ~
 #9404
-kitten~
+kitten cat~
 a kitten~
 A playful little kitten with wings chases after a fly.
 ~
@@ -94,7 +94,7 @@ F
 
 ~
 #9405
-beetle~
+beetle bug~
 a beetle~
 A pink and green polka-dot beetle crawls here.
 ~
@@ -112,7 +112,7 @@ F
 
 ~
 #9406
-stinkbug~
+stinkbug bug~
 a stinkbug~
 A green and blue stinkbug flits its wings here.
 ~
@@ -130,9 +130,9 @@ F
 
 ~
 #9407
-centipede~
+centipede bug~
 a centipede~
-A centipede crawls hurridly across the ground.
+A centipede hurries across the ground.
 ~
 Lots of little legs and a pink and yellow striped body make this creature
 odd indeed.
@@ -166,7 +166,7 @@ F
 
 ~
 #9409
-centaur~
+centaur baby~
 a baby centaur~
 A baby centaur prances about.
 ~
@@ -1209,47 +1209,47 @@ S
 Phantasia~
 9450 30 2
 * AUTHOR: Alexis  rachelschoen@hotmail.com
-M 0     9400     10     9403    loads blue dragonfly
-M 0     9400     10     9409    loads blue dragonfly
-M 0     9402     10     9408    loads green dragonfly
-M 0     9403     10     9411    loads purple dragonfly
-M 0     9403     10     9406    loads purple dragonfly
-M 0     9403     10     9402    loads purple dragonfly
-M 0     9403     10     9405    loads purple dragonfly
-M 0     9403     10     9404    loads purple dragonfly
-M 0     9402     10     9401    loads green dragonfly
-M 0     9402     10     9411    loads green dragonfly
-M 0     9402     10     9410    loads green dragonfly
-M 0     9400     10     9404    loads blue dragonfly
-M 0     9400     10     9406    loads blue dragonfly
-M 0     9400     10     9402    loads blue dragonfly
-M 0     9401     10     9430    loads cat
-M 0     9401     10     9433    loads cat
-M 0     9401     10     9435    loads cat
-M 0     9401     10     9437    loads cat
-M 0     9401     10     9439    loads cat
+M 0     9400     7     9403    loads blue dragonfly
+M 0     9400     7     9409    loads blue dragonfly
+M 0     9402     8     9408    loads green dragonfly
+M 0     9403     7     9411    loads purple dragonfly
+M 0     9403     7     9406    loads purple dragonfly
+M 0     9403     7     9402    loads purple dragonfly
+M 0     9403     7     9405    loads purple dragonfly
+M 0     9403     7     9404    loads purple dragonfly
+M 0     9402     8     9401    loads green dragonfly
+M 0     9402     8     9411    loads green dragonfly
+M 0     9402     8     9410    loads green dragonfly
+M 0     9400     7     9404    loads blue dragonfly
+M 0     9400     7     9406    loads blue dragonfly
+M 0     9400     7     9402    loads blue dragonfly
+M 0     9401     7     9430    loads cat
+M 0     9401     7     9433    loads cat
+M 0     9401     7     9435    loads cat
+M 0     9401     7     9437    loads cat
+M 0     9401     7     9439    loads cat
 M 0     9404     10     9429    loads kitten
 M 0     9404     10     9431    loads kitten
 M 0     9404     10     9434    loads kitten
 M 0     9404     10     9436    loads kitten
 M 0     9404     10     9438    loads kitten
 M 0     9404     10     9432    loads kitten
-M 0     9409     15     9413    loads centaur
-M 0     9409     15     9415    loads centaur
-M 0     9409     15     9418    loads centaur
-M 0     9409     15     9423    loads centaur
-M 0     9409     15     9426    loads centaur
-M 0     9409     15     9422    loads centaur
-M 0     9409     15     9419    loads centaur
-M 0     9409     15     9427    loads centaur
-M 0     9409     15     9425    loads centaur
-M 0     9409     10     9414    loads centaur baby
-M 0     9409     10     9416    loads centaur baby
-M 0     9409     10     9420    loads centaur baby
-M 0     9409     10     9424    loads centaur baby
-M 0     9409     10     9425    loads centaur baby
-M 0     9409     10     9421    loads centaur baby
-M 0     9409     10     9417    loads centaur baby
+M 0     9408     15     9413    loads centaur
+M 0     9408     15     9415    loads centaur
+M 0     9408     15     9418    loads centaur
+M 0     9408     15     9423    loads centaur
+M 0     9408     15     9426    loads centaur
+M 0     9408     15     9422    loads centaur
+M 0     9408     15     9419    loads centaur
+M 0     9408     15     9427    loads centaur
+M 0     9408     15     9425    loads centaur
+M 0     9409     7     9414    loads centaur baby
+M 0     9409     7     9416    loads centaur baby
+M 0     9409     7     9420    loads centaur baby
+M 0     9409     7     9424    loads centaur baby
+M 0     9409     7     9425    loads centaur baby
+M 0     9409     7     9421    loads centaur baby
+M 0     9409     7     9417    loads centaur baby
 M 0     9405     8     9441    loads beetle
 M 0     9406     8     9445    loads stinkbug
 M 0     9407     8     9449    loads centipede
