@@ -1960,7 +1960,7 @@ O 0     3553     1     3589    ; key -> Inner Office of Dragosani
 D 0     3578     4     2    ; The Temple of Dragosani LOCKED to the UP
 D 0     3568     5     2    ; The Actual Temple of Dragosani LOCKED to the DOWN
 D 0     3590     3     1    ; The Altar of Dragosani CLOSED to the WEST
-D 0     3591     2     1    ; The Altar of Dragosani CLOSED to the EAST
+D 0     3591     1     1    ; The Altar of Dragosani CLOSED to the EAST
 M 0     3560     1     3591    ; Dragosani -> Dragosani's Sanctuary
 E 1     3551     0     16    ; staff of electrum
 M 0     3550     7     3593    ; goblin -> Outside the Tower
@@ -1978,7 +1978,7 @@ M 0     3562     6     3634    ; minotaur -> The Bottom of The Dark Pit
 M 0     3572     2     3634    ; shadow daemon -> The Bottom of the Dark Pit
 D 0     3635     0     1    ; Office of Evil  CLOSED to the NORTH
 D 0     3642     0     2    ; Office of Misconception LOCKED TO NORTH
-D 0     3643     1     2    ; Office of Misconception LOCKED TO NORTH
+D 0     3643     0     2    ; Office of Misconception LOCKED TO NORTH
 M 0     3561     1     3644    ; Talonus -> Talonus J Karpathos
 E 1     3550     2     16    ; talonus sword
 S
