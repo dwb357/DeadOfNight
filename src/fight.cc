@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/08/04 22:30:31 $
-*  $Revision: 1.101 $
+*  $Date: 1997/08/07 22:29:50 $
+*  $Revision: 1.102 $
 */
 
 #include "config.h"
@@ -1105,6 +1105,42 @@ void die(struct char_data *ch)
 {
     struct char_data *pers;
     int i, clss, lev;
+    struct room_data* rp = real_roomp(ch->in_room);
+
+    if (IS_AFFECTED(ch, AFF_LIFE_PROT)) 
+    {
+	BreakLifeSaverObj(ch);
+	return;
+    }
+
+    if(rp && IS_SET(rp->room_flags, NO_DEATH))
+    {
+	int	location;
+	    
+	GET_HIT(ch) = 1;
+	    
+	act("$n disappears in a searing burst of flame.",
+	    TRUE, ch, NULL, NULL, TO_ROOM);
+	send_to_char("Your world shifts in a burst of flame.\n\r", ch);
+	    
+	if(!(location = GET_HOME(ch)))
+	    location = ROOM_RECALL;
+	if(!real_roomp(location))
+	{
+	    print_log("NO_DEATH recall %s to %d\n",
+		      GET_NAME(ch), location);
+	}
+	else
+	{
+	    char_from_room(ch);
+	    char_to_room(ch, location);
+	    act("$n suddenly appears in a puff of smoke!",
+		TRUE, ch, 0, 0, TO_ROOM);
+	    do_look(ch, "", 15);
+	}
+
+	return;
+    }
 
     if((pers = pop_character(ch)) != 0)
     {
@@ -1118,7 +1154,6 @@ void die(struct char_data *ch)
 	}
     }
     
-
     for(i = 0, clss = -1, lev = 0 ; i <= MAX_LEVEL_IND ; ++i)
     {
 	if(GET_LEVEL(ch, i) > lev)
@@ -1559,45 +1594,6 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
   
     dam=MAX(dam,0);
   
-    /*
-     *  check if this hit will send the target over the edge to -hits
-     */
-    if (GET_HIT(v)-dam < 1) {
-	if (IS_AFFECTED(v, AFF_LIFE_PROT)) {
-	    BreakLifeSaverObj(v);
-	    return 0;
-	}
-	struct room_data* rp = real_roomp(v->in_room);
-	if(rp && IS_SET(rp->room_flags, NO_DEATH))
-	{
-	    int	location;
-	    
-	    GET_HIT(v) = 1;
-	    
-	    act("$n disappears in a searing burst of flame.",
-		TRUE, v, NULL, NULL, TO_ROOM);
-	    send_to_char("Your world shifts in a burst of flame.\n\r", v);
-	    
-	    if(!(location = GET_HOME(v)))
-		location = ROOM_RECALL;
-	    if(!real_roomp(location))
-	    {
-		print_log("NO_DEATH recall %s to %d\n",
-			  GET_NAME(v), location);
-	    }
-	    else
-	    {
-		char_from_room(v);
-		char_to_room(v, location);
-		act("$n suddenly appears in a puff of smoke!",
-		    TRUE, v, 0, 0, TO_ROOM);
-		do_look(v, "", 15);
-	    }
-
-	    return 0;
-	}
-    }
-
     if (MOUNTED(v)) {
 	if (!RideCheck(v, -(dam/2))) {
 	    FallOffMount(v, MOUNTED(v));
