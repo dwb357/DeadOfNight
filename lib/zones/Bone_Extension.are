@@ -1,3 +1,504 @@
+#MOBILES
+#10138
+half-orc dungeon keeper~
+the Dungeon Keeper~
+A huge Half-Orc is building a rock pile here
+~
+This is the biggest orc you have ever seen.  Well, not quite, but it
+seems that way with his massive build and the way he throws large rocks
+around.  He is quite determined to either kill or imprison littler
+creatures like yourself.  It would be wise to keep your distance from
+her.
+~
+70 295680 -1000 A 7
+100 -20 -20 100d8+7115 10d8+55
+-1 18532 0 7
+7 7 4 245760 8192 0
+P
+generic_warrior
+S
+Grunts
+~
+F
+
+~
+#10139
+zombie creature~
+a zombie~
+A reincarnated creature searches for life 
+~
+This undead beast is the remains of some unfortunate creature, now
+inhabited by a spirit from beyond.
+~
+98 33554432 -1000 A 6
+80 -20 -20 80d8+4518 8d8+44
+-1 0 0 25
+7 7 3 245760 802592 1
+S
+groans
+~
+F
+
+~
+#10140
+terrified elf~
+A terrified elf~
+A terrified elf cowers here
+~
+This puny little elf is badly scarred from many brutal Orc beatings.  His
+frail build have made him no match for his captures. He sits hunched over
+and tries to find a way to escape and avoid further punishment.
+~
+66 0 350 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 1
+6 6 4 3072 0 0
+S
+
+~
+F
+
+~
+#10141
+injured elf~
+An injured elf~
+An injured elf is sleeping here
+~
+This puny little elf is badly scarred from many brutal Orc beatings.  Her
+frail build have made her no match for his captures.  She lies here
+recovering from her latest pummeling
+~
+66 0 700 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 1
+4 4 5 3072 0 0
+S
+
+~
+F
+
+~
+#10142
+terrified gnome~
+A terrified Gnome~
+A terrified gnome cowers here
+~
+The gnome sits here battered from many an Orc beating.  He is lucky to
+have escaped with his life.  His prized large round nose is disjointed
+and bloody.
+~
+66 0 350 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 4
+6 6 1
+S
+
+~
+F
+
+~
+#10143
+injured gnome~
+An injured gnome~
+An injured gnome is sleeping here
+~
+She looks near death with her hair matted with blood from many boot
+blows.  She is lucky to have escaped with her life.  Her prized large
+round nose is disjointed and bloody.  Maybe, before here atrocious
+pummeling, she might have looked pretty.
+~
+2 0 700 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 4
+4 4 2
+S
+
+~
+F
+
+~
+#10144
+necromancer half-orc man~
+The furious necromancer~
+A black clothed man is digging up the rotted remains of some poor creature
+~
+You can barely make out the face of this man.  With teeth that large, he
+is almost certainly part Orc . He is draped in a single-piece black cloak
+that covers him from head to feet.  There is no sense of emotion or life
+in the faint green eyes of this man   .  Whatever he does, he's doing it
+now, and is doomed to doing it forever. 
+~
+32838 100663428 -1000 A 8
+115 -20 -20 115d8+9447 12d8+61
+-1 25416 0 7
+7 7 4 245760 8192 8
+P
+generic_cleric
+P
+generic_mage
+S
+chanting
+~
+F
+
+~
+#10146
+frightened hobbit~
+A frightened hobbit~
+A frightened hobbit searches for food
+~
+He is timid and frail.  His Orc captures have left him to die for many
+days.  Frantically he searches around for food, as starvation is near.
+~
+66 0 350 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 3
+7 7 1
+S
+
+~
+F
+
+~
+#10147
+injured hobbit~
+An injured hobbit~
+An injured hobbit is recuperating here.
+~
+She is near deaths door.  After surviving many days in the dungeons of
+the Orcs, she has finally collapsed from starvation.  Soon the
+Necromancer will use her in his studies.
+~
+66 0 700 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 3
+7 6 2
+S
+
+~
+F
+
+~
+#10148
+lycanthrope shifter~
+The Lycanthrope prisoner~
+A captured Lycanthrope awaits his fate.
+~
+  You're not sure if it is male or female, as it is so weak, it can
+barely hold a recognizable form.  You feel no pity for this creature. 
+Only guessing at the number of creatures that it has slowing squeezed the
+life out of, you wish it also a long slow death.
+~
+32866 0 -600 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 5
+7 6 0
+P
+replicant
+S
+
+~
+F
+
+~
+#10149
+lycanthrope pool shifter~
+a lycanthrope prisoner~
+A pool of gel-like substance is left here to die.
+~
+  Looking a this Lycanthrope, you are certain it will soon perish.  It
+is so weak, that it can't maintain it's from and is spending its few
+remaining days as a pool of slime.
+~
+32866 0 -300 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 5
+4 4 0
+P
+replicant
+S
+
+~
+F
+
+~
+#10150
+halforc warrior massive~
+A violent warrior~
+A massive Half-Orc warrior awaits battle
+~
+A Half-Orc Warrior is covered in battle scars.  He wears a large metal
+helm on his head with massive horns.  His odor is overwhelming, which is
+almost enough to make you want to flee.  The only reason he hasn't killed
+you yet, is because he's still trying to decide if wants your skull
+intact for a trophy.
+~
+68 295424 100 A 6
+80 -20 -20 80d8+4518 8d8+44
+-1 12647 0 7
+7 7 4 245760 8192 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#10151
+massive halforc warrior~
+A violent warrior~
+A massive Half-Orc warrior awaits battle
+~
+A Half-Orc Warrior is covered in battle scars.  She wears a large metal    
+helm on her head with massive horns.  Her odor is overwhelming, which is
+almost enough to make you want to flee.  The only reason she hasn't
+killed you yet, is because she's still trying to decide if she wants your
+skull for a trophy.
+~
+68 295424 -100 A 7
+85 -20 -20 85d8+5112 9d8+45
+-1 18198 0 7
+7 7 5 245760 8192 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#10152
+alpha orc female woman~
+A massive Orc~
+A foul smelling Orc stands here
+~
+  She's not what you call your typical beauty.  Her massive build is
+covered in hair and her pig-like snout make her one of the ugliest
+creatures you've ever seen.  Her hair is matted with dried blood from
+mating rituals, killing other jealous females, and hunting in the Bone
+Forest.  Her jagged lower canine teeth still drip the blood of her last
+kill.
+~
+70 295680 -1000 A 7
+90 -20 -20 90d8+5743 9d8+50
+-1 19318 0 22
+7 7 5 245760 8192 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#10153
+angry man warrior human~
+An angry man~
+A man is resting here
+~
+He is rugged and brash.  His armor is cracked and battered.  At one time
+he was a heroic warrior for the King's Army. Unfortunately, his late
+heroic actions have led him to be captured by the Orcs.  Now he spends
+his remaining days servicing his revolting mate.
+~
+66 262912 -600 A 7
+90 -20 -20 90d8+5743 9d8+50
+11819 0
+5 5 4 245760 8192 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#10154
+bone stag~
+bone stag~
+A skeletal stag stands here pondering your existence.
+~
+An enormous stag is before you, flesh hanging loosely from its
+decomposing body.  Dried blood soaks its coat, and lends to its look of
+terror.
+~
+40 33817088 -1000 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 25
+7 7 4 196704 61440 0
+S
+
+~
+F
+
+~
+#10155
+half orc hunter~
+half orc hunter~
+A half orc blends in with the surroundings.
+~
+This muscular half-orc seems to be hunting a prey of some sort.  Perhaps
+you?
+~
+8 262696 250 A 6
+80 -20 -20 80d8+4518 8d8+44
+-1 13923 0 7
+7 7 4 581632 10240 0
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#10156
+bone moose~
+a bone moose~
+A large skeletal moose is here, grazing on the remains of its last prey.
+~
+Blood drips from the jaw of this undead beast.  Standing 12 feet to the
+shoulder, it would pose a formidable opponent to even the bravest of
+adventurers.
+~
+40 33817088 -1000 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 25
+7 7 5 65632 61440 0
+S
+
+~
+F
+
+~
+#10157
+savage cougar~
+a savage cougar~
+A savage mountain lion stealthily stalks you.
+~
+An enormous cougar looks you over, searching for a weakness to exploit.
+~
+40 34341408 0 A 7
+90 -20 -20 90d8+5743 9d8+50
+-1 0 0 13
+7 7 4 229376 24576 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#10138
+spring water~
+some refreshing spring water~
+A bubbling spring pushes through the granite stone
+~
+use~
+17 0 0 0
+100 100 0 0
+0 0 0
+E
+spring water~
+~
+P
+Fountain
+L
+1
+#10140
+stalactite club~
+a stalactite club~
+a stalactite has been broken off here
+~
+use~
+5 33554432 8193 1073741824
+0 8 8 7
+22 80000 500000
+A
+30 74
+A
+40 6
+E
+stalactite club~
+A massive club broken off from a large stalactite.  It should really
+be turned around and used to lance an opponent, but who are you to
+say?
+~
+L
+110
+#10141
+sliver rock wand~
+a sliver of rock~
+A long sliver of rock is discarded here
+~
+use~
+3 33554432 16385 0
+115 3 3 60
+5 50000 1000000
+E
+sliver wand~
+A sliver of stone that would most certainly cut your hands if you held it~
+L
+115
+#10142
+copper band ring~
+a green copper band~
+A twisted piece of corroded copper has been missed by the janitor
+~
+use~
+9 33554432 3 0
+0 0 0 0
+2 40000 200000
+A
+29 4
+A
+40 3
+E
+copper band ring~
+Looks like it was broken off a piece of armor.  Someone's probably
+looking for this.
+~
+L
+105
+#10143
+sacred cloth~
+the sacred cloth~
+Some neatly folded cloth has been carefully placed here
+~
+use~
+9 33554432 1037 256
+0 0 0 0
+20 75000 1000000
+A
+29 67108864
+A
+40 -2
+E
+sacred cloth~
+Unfolding it, you realize that this black robe is all one piece.
+Running your fingers along it, energy envelopes you.This is a most
+holy piece of cloth.
+~
+L
+115
+#10144
+torn loincloth~
+a torn loincloth~
+A torn, wadded pile of cloth is here.
+~
+use~
+9 33554448 2049 99
+23 23 0 0
+8 25000 500000
+A
+39 20
+A
+40 4
+A
+14 20
+L
+85
 #ROOMS
 #10138
 Grasslands~
@@ -177,7 +678,7 @@ The grass springs back up as you move about, erasing any evidence that
 you were here.  You feel an urgency to seek shelter before a local
 predator finds you easy prey.
 ~
-0 0 0
+0 0 2
 D0
 ~
 ~
@@ -205,7 +706,7 @@ grass springs back up as you move about, erasing any evidence that you
 were here.  You feel an urgency to seek shelter before a local predator
 finds you easy prey.
 ~
-0 0 0
+0 0 2
 D0
 ~
 ~
@@ -256,9 +757,9 @@ Thick Brush~
 Thick brush closes in around you.  Small saplings and branches smart your
 face as you push through.  You cringe as shrill bird calls and annoying 
 squirrel  clucks break the silent air.  These aren't ordinary animals you
-see scurrying about.  You hasten your pace, stumbling over dirt mounds and
-out-cropped roots.  What seems to be a trail, lies to the north.  A dark
-forest beckons to the south, as do mountains to the east.
+see scurrying about.  You hasten your pace, stumbling over dirt mounds
+and out-cropped roots.  What seems to be a trail, lies to the north.  A
+dark forest beckons to the south, as do mountains to the east.
 ~
 0 0 3
 D0
@@ -283,9 +784,9 @@ Thick Brush~
 Thick brush closes in around you.  Small saplings and branches smart your
 face as you push through.  You cringe as shrill bird calls and annoying 
 squirrel  clucks break the silent air.  These aren't ordinary animals you
-see scurrying about.  You hasten your pace, stumbling over dirt mounds and
-out-cropped roots.  What seems to be a trail, lies to the north.  A dark
-forest beckons to the south, as do mountains to the east.
+see scurrying about.  You hasten your pace, stumbling over dirt mounds
+and out-cropped roots.  What seems to be a trail, lies to the north.  A
+dark forest beckons to the south, as do mountains to the east.
 ~
 0 0 3
 D0
@@ -310,9 +811,9 @@ Thick Brush~
 Thick brush closes in around you.  Small saplings and branches smart your
 face as you push through.  You cringe as shrill bird calls and annoying 
 squirrel  clucks break the silent air.  These aren't ordinary animals you
-see scurrying about.  You hasten your pace, stumbling over dirt mounds and
-out-cropped roots.  What seems to be a trail, lies to the east.  A dark
-forest beckons to the south, as do mountains to the east.
+see scurrying about.  You hasten your pace, stumbling over dirt mounds
+and out-cropped roots.  What seems to be a trail, lies to the east.  A
+dark forest beckons to the south, as do mountains to the east.
 ~
 0 0 3
 D0
@@ -337,9 +838,9 @@ Thick Brush~
 Thick brush closes in around you.  Small saplings and branches smart your
 face as you push through.  You cringe as shrill bird calls and annoying 
 squirrel  clucks break the silent air.  These aren't ordinary animals you
-see scurrying about.  You hasten your pace, stumbling over dirt mounds and
-out-cropped roots.  What seems to be a trail, lies to the south.  A dark
-forest beckons to the south, as do mountains to the east.
+see scurrying about.  You hasten your pace, stumbling over dirt mounds
+and out-cropped roots.  What seems to be a trail, lies to the south.  A
+dark forest beckons to the south, as do mountains to the east.
 ~
 0 0 3
 D0
@@ -364,9 +865,9 @@ Thick Brush~
 Thick brush closes in around you.  Small saplings and branches smart your
 face as you push through.  You cringe as shrill bird calls and annoying 
 squirrel  clucks break the silent air.  These aren't ordinary animals you
-see scurrying about.  You hasten your pace, stumbling over dirt mounds and
-out-cropped roots.  What seems to be a trail, lies to the west.  A dark
-forest beckons to the south, as do mountains to the east.
+see scurrying about.  You hasten your pace, stumbling over dirt mounds
+and out-cropped roots.  What seems to be a trail, lies to the west.  A
+dark forest beckons to the south, as do mountains to the east.
 ~
 0 0 3
 D0
@@ -391,9 +892,9 @@ Thick Brush~
 Thick brush closes in around you.  Small saplings and branches smart your
 face as you push through.  You cringe as shrill bird calls and annoying 
 squirrel  clucks break the silent air.  These aren't ordinary animals you
-see scurrying about.  You hasten your pace, stumbling over dirt mounds and
-out-cropped roots.  What seems to be a trail, lies to the east.  A dark
-forest beckons to the south, as do mountains to the east.
+see scurrying about.  You hasten your pace, stumbling over dirt mounds
+and out-cropped roots.  What seems to be a trail, lies to the east.  A
+dark forest beckons to the south, as do mountains to the east.
 ~
 0 0 3
 D0
@@ -418,9 +919,9 @@ Thick Brush~
 Thick brush closes in around you.  Small saplings and branches smart your
 face as you push through.  You cringe as shrill bird calls and annoying 
 squirrel  clucks break the silent air.  These aren't ordinary animals you
-see scurrying about.  You hasten your pace, stumbling over dirt mounds and
-out-cropped roots.  What seems to be a trail, lies to the north.  A dark
-forest beckons to the south, as do mountains to the east.
+see scurrying about.  You hasten your pace, stumbling over dirt mounds
+and out-cropped roots.  What seems to be a trail, lies to the north.  A
+dark forest beckons to the south, as do mountains to the east.
 ~
 0 0 3
 D0
@@ -445,9 +946,9 @@ Thick Brush~
 Thick brush closes in around you.  Small saplings and branches smart your
 face as you push through.  You cringe as shrill bird calls and annoying 
 squirrel  clucks break the silent air.  These aren't ordinary animals you
-see scurrying about.  You hasten your pace, stumbling over dirt mounds and
-out-cropped roots.  What seems to be a trail, lies to the east.  A dark
-forest beckons to the south, as do mountains to the east.
+see scurrying about.  You hasten your pace, stumbling over dirt mounds
+and out-cropped roots.  What seems to be a trail, lies to the east.  A
+dark forest beckons to the south, as do mountains to the east.
 ~
 0 0 3
 D0
@@ -1064,507 +1565,55 @@ D3
 ~
 0 0 10154
 S
-#MOBILES
-#10138
-half-orc dungeon keeper~
-the Dungeon Keeper~
-A huge Half-Orc is building a rock pile here
+#LAYOUT
+10138 1 400 900 450 950
+10139 1 400 1100 450 1150
+10140 1 400 700 450 750
+10141 1 400 900 450 950
+10142 1 600 900 650 950
+10143 1 600 300 650 350
+10144 1 800 900 850 950
+10145 1 600 900 650 950
+10146 1 600 700 650 750
+10147 1 800 700 850 750
+10148 1 800 700 850 750
+10149 1 800 300 850 350
+10150 1 1000 700 1050 750
+10151 1 800 500 850 550
+10152 1 800 500 850 550
+10153 1 1000 300 1050 350
+10154 1 800 300 850 350
+10155 1 800 100 850 150
+10156 1 1000 100 1050 150
+10157 1 800 900 850 950
+10158 1 600 500 650 550
+10159 1 300 1000 350 1050
+10160 1 300 800 350 850
+10161 1 100 800 150 850
+10162 1 200 700 250 750
+10163 1 600 700 650 750
+10164 1 800 700 850 750
+10165 1 800 900 850 950
+10166 1 800 1100 850 1150
+10167 1 800 1300 850 1350
+10168 1 1100 400 1150 450
+10169 1 1100 600 1150 650
+10170 1 700 1200 750 1250
+10171 1 500 1200 550 1250
+10172 1 500 1000 550 1050
+10173 1 300 1000 350 1050
+10174 1 300 800 350 850
+10175 1 100 800 150 850
+10176 1 900 1200 950 1250
+10177 1 1000 1100 1050 1150
+10178 1 1100 1000 1150 1050
+10179 1 900 1000 950 1050
+10180 1 1100 1200 1150 1250
+10181 1 1300 1000 1350 1050
+10182 1 1100 800 1150 850
+10183 1 100 1000 150 1050
+10184 1 800 500 850 550
 ~
-This is the biggest orc you have ever seen.  Well, not quite, but it
-seems that way with his massive build and the way he throws large rocks
-around.  He is quite determined to either kill or imprison littler
-creatures like yourself.  It would be wise to keep your distance from
-her.
-~
-70 295680 -1000 A 7
-100 -20 -20 100d8+7115 10d8+55
--1 18532 0 7
-7 7 4 245760 8192 0
-P
-generic_warrior
-S
-Grunts
-~
-F
-
-~
-#10139
-zombie creature~
-a zombie~
-A reincarnated creature searches for life 
-~
-This undead beast is the remains of some unfortunate creature, now
-inhabited by a spirit from beyond.
-~
-98 33554432 -1000 A 6
-80 -20 -20 80d8+4518 8d8+44
--1 0 0 25
-7 7 3 245760 802592 1
-S
-groans
-~
-F
-
-~
-#10140
-terrified elf~
-A terrified elf~
-A terrified elf cowers here
-~
-This puny little elf is badly scarred from many brutal Orc beatings.  His
-frail build have made him no match for his captures. He sits hunched over
-and tries to find a way to escape and avoid further punishment.
-~
-66 0 350 A 6
-65 -20 -20 65d8+2954 7d8+34
--1 0 0 1
-6 6 4 3072 0 0
-S
-
-~
-F
-
-~
-#10141
-injured elf~
-An injured elf~
-An injured elf is sleeping here
-~
-This puny little elf is badly scarred from many brutal Orc beatings.  Her
-frail build have made her no match for his captures.  She lies here
-recovering from her latest pummeling
-~
-66 0 700 A 6
-65 -20 -20 65d8+2954 7d8+34
--1 0 0 1
-4 4 5 3072 0 0
-S
-
-~
-F
-
-~
-#10142
-terrified gnome~
-A terrified Gnome~
-A terrified gnome cowers here
-~
-The gnome sits here battered from many an Orc beating.  He is lucky to
-have escaped with his life.  His prized large round nose is disjointed
-and bloody.
-~
-66 0 350 A 6
-70 -20 -20 70d8+3439 7d8+39
--1 0 0 4
-6 6 1
-S
-
-~
-F
-
-~
-#10143
-injured gnome~
-An injured gnome~
-An injured gnome is sleeping here
-~
-She looks near death with her hair matted with blood from many boot
-blows.  She is lucky to have escaped with her life.  Her prized large
-round nose is disjointed and bloody.  Maybe, before here atrocious
-pummeling, she might have looked pretty.
-~
-2 0 700 A 6
-70 -20 -20 70d8+3439 7d8+39
--1 0 0 4
-4 4 2
-S
-
-~
-F
-
-~
-#10144
-necromancer half-orc man~
-The furious necromancer~
-A black clothed man is digging up the rotted remains of some poor creature
-~
-You can barely make out the face of this man.  With teeth that large, he
-is almost certainly part Orc . He is draped in a single-piece black cloak
-that covers him from head to feet.  There is no sense of emotion or life
-in the faint green eyes of this man   .  Whatever he does, he's doing it
-now, and is doomed to doing it forever. 
-~
-32838 100663428 -1000 A 8
-115 -20 -20 115d8+9447 12d8+61
--1 25416 0 7
-7 7 4 245760 8192 8
-P
-generic_cleric
-P
-generic_mage
-S
-chanting
-~
-F
-
-~
-#10146
-frightened hobbit~
-A frightened hobbit~
-A frightened hobbit searches for food
-~
-He is timid and frail.  His Orc captures have left him to die for many
-days.  Frantically he searches around for food, as starvation is near.
-~
-66 0 350 A 6
-65 -20 -20 65d8+2954 7d8+34
--1 0 0 3
-7 7 1
-S
-
-~
-F
-
-~
-#10147
-injured hobbit~
-An injured hobbit~
-An injured hobbit is recuperating here.
-~
-She is near deaths door.  After surviving many days in the dungeons of
-the Orcs, she has finally collapsed from starvation.  Soon the
-Necromancer will use her in his studies.
-~
-66 0 700 A 6
-65 -20 -20 65d8+2954 7d8+34
--1 0 0 3
-7 6 2
-S
-
-~
-F
-
-~
-#10148
-lycanthrope shifter~
-The Lycanthrope prisoner~
-A captured Lycanthrope awaits his fate.
-~
-  You're not sure if it is male or female, as it is so weak, it can
-barely hold a recognizable form.  You feel no pity for this creature. 
-Only guessing at the number of creatures that it has slowing squeezed the
-life out of, you wish it also a long slow death.
-~
-32866 0 -600 A 5
-60 -20 -20 60d8+2507 6d8+33
--1 0 0 5
-7 6 0
-P
-replicant
-S
-
-~
-F
-
-~
-#10149
-lycanthrope pool shifter~
-a lycanthrope prisoner~
-A pool of gel-like substance is left here to die.
-~
-  Looking a this Lycanthrope, you are certain it will soon perish.  It
-is so weak, that it can't maintain it's from and is spending its few
-remaining days as a pool of slime.
-~
-32866 0 -300 A 5
-60 -20 -20 60d8+2507 6d8+33
--1 0 0 5
-4 4 0
-P
-replicant
-S
-
-~
-F
-
-~
-#10150
-halforc warrior massive~
-A violent warrior~
-A massive Half-Orc warrior awaits battle
-~
-A Half-Orc Warrior is covered in battle scars.  He wears a large metal
-helm on his head with massive horns.  His odor is overwhelming, which is
-almost enough to make you want to flee.  The only reason he hasn't killed
-you yet, is because he's still trying to decide if wants your skull
-intact for a trophy.
-~
-68 295424 100 A 6
-80 -20 -20 80d8+4518 8d8+44
--1 12647 0 7
-7 7 4 245760 8192 0
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#10151
-massive halforc warrior~
-A violent warrior~
-A massive Half-Orc warrior awaits battle
-~
-A Half-Orc Warrior is covered in battle scars.  She wears a large metal    
-helm on her head with massive horns.  Her odor is overwhelming, which is
-almost enough to make you want to flee.  The only reason she hasn't
-killed you yet, is because she's still trying to decide if she wants your
-skull for a trophy.
-~
-68 295424 -100 A 7
-85 -20 -20 85d8+5112 9d8+45
--1 18198 0 7
-7 7 5 245760 8192 0
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#10152
-alpha orc female woman~
-A massive Orc~
-A foul smelling Orc stands here
-~
-  She's not what you call your typical beauty.  Her massive build is
-covered in hair and her pig-like snout make her one of the ugliest
-creatures you've ever seen.  Her hair is matted with dried blood from
-mating rituals, killing other jealous females, and hunting in the Bone
-Forest.  Her jagged lower canine teeth still drip the blood of her last
-kill.
-~
-70 295680 -1000 A 7
-90 -20 -20 90d8+5743 9d8+50
--1 19318 0 22
-7 7 5 245760 8192 0
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#10153
-angry man warrior human~
-An angry man~
-A man is resting here
-~
-He is rugged and brash.  His armor is cracked and battered.  At one time
-he was a heroic warrior for the King's Army. Unfortunately, his late
-heroic actions have led him to be captured by the Orcs.  Now he spends
-his remaining days servicing his revolting mate.
-~
-66 262912 -600 A 7
-90 -20 -20 90d8+5743 9d8+50
-11819 0
-5 5 4 245760 8192 0
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#10154
-bone stag~
-bone stag~
-A skeletal stag stands here pondering your existence.
-~
-An enormous stag is before you, flesh hanging loosely from its
-decomposing body.  Dried blood soaks its coat, and lends to its look of
-terror.
-~
-40 33817088 -1000 A 5
-60 -20 -20 60d8+2507 6d8+33
--1 0 0 25
-7 7 4 196704 61440 0
-S
-
-~
-F
-
-~
-#10155
-half orc hunter~
-half orc hunter~
-A half orc blends in with the surroundings.
-~
-This muscular half-orc seems to be hunting a prey of some sort.  Perhaps
-you?
-~
-8 262696 250 A 6
-80 -20 -20 80d8+4518 8d8+44
--1 13923 0 7
-7 7 4 581632 10240 0
-P
-generic_ranger
-S
-
-~
-F
-
-~
-#10156
-bone moose~
-a bone moose~
-A large skeletal moose is here, grazing on the remains of its last prey.
-~
-Blood drips from the jaw of this undead beast.  Standing 12 feet to the
-shoulder, it would pose a formidable opponent to even the bravest of
-adventurers.
-~
-40 33817088 -1000 A 6
-65 -20 -20 65d8+2954 7d8+34
--1 0 0 25
-7 7 5 65632 61440 0
-S
-
-~
-F
-
-~
-#10157
-savage cougar~
-a savage cougar~
-A savage mountain lion stealthily stalks you.
-~
-An enormous cougar looks you over, searching for a weakness to exploit.
-~
-40 34341408 0 A 7
-90 -20 -20 90d8+5743 9d8+50
--1 0 0 13
-7 7 4 229376 24576 0
-S
-
-~
-F
-
-~
-#OBJECTS
-#10138
-spring water~
-some refreshing spring water~
-A bubbling spring pushes through the granite stone
-~
-use~
-17 0 0 0
-100 100 0 0
-0 0 0
-E
-spring water~
-~
-P
-Fountain
-L
-1
-#10140
-stalactite club~
-a stalactite club~
-a stalactite has been broken off here
-~
-use~
-5 0 8193 1073741824
-0 8 8 7
-22 80000 500000
-A
-30 74
-A
-40 6
-E
-stalactite club~
-A massive club broken off from a large stalactite.  It should really
-be turned around and used to lance an opponent, but who are you to
-say?
-~
-L
-110
-#10141
-sliver rock wand~
-a sliver of rock~
-A long sliver of rock is discarded here
-~
-use~
-3 0 16385 0
-115 3 3 60
-5 50000 1000000
-E
-sliver wand~
-A sliver of stone that would most certainly cut your hands if you held it~
-L
-115
-#10142
-copper band ring~
-a green copper band~
-A twisted piece of corroded copper has been missed by the janitor
-~
-use~
-9 0 3 0
-0 0 0 0
-2 40000 200000
-A
-29 4
-A
-40 3
-E
-copper band ring~
-Looks like it was broken off a piece of armor.  Someone's probably
-looking for this.
-~
-L
-105
-#10143
-sacred cloth~
-the sacred cloth~
-Some neatly folded cloth has been carefully placed here
-~
-use~
-9 0 1037 256
-0 0 0 0
-20 75000 1000000
-A
-29 67108864
-A
-40 -2
-E
-sacred cloth~
-Unfolding it, you realize that this black robe is all one piece.
-Running your fingers along it, energy envelopes you.This is a most
-holy piece of cloth.
-~
-L
-115
-#10144
-torn loincloth~
-a torn loincloth~
-A torn, wadded pile of cloth is here.
-~
-use~
-9 33554448 2049 99
-23 23 0 0
-8 25000 500000
-A
-39 20
-A
-40 4
-A
-14 20
-L
-85
 #ZONE
 #10138
 castle~
@@ -1613,9 +1662,8 @@ D 0     10179     2     1
 D 0     10180     3     1
 D 0     10181     0     1
 D 0     10182     1     1
-D 0     10169	  1	1
-D 0	10169	  3	1
-D 0 	10168	  1	1
-D 0	10182	  3	1
+D 0     10169     1     1
+D 0     10169     3     1
+D 0     10168     1     1
+D 0     10182     3     1
 S
-#SHOPS
