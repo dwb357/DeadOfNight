@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:08:47 $
-*  $Revision: 1.32 $
+*  $Date: 1998/06/23 06:10:07 $
+*  $Revision: 1.33 $
 ************************************************************************* */
 
 #include "config.h"
@@ -34,6 +34,7 @@
 #include "race.h"
 #include "utils.h"
 #include "magicutils.h"
+#include "fight.h"
 
 /* forward declarations */
 int remove_equip(struct char_data* ch, int index, int verbose);
@@ -648,6 +649,15 @@ void wear(struct char_data *ch, struct obj_data *obj_object, int keyword)
 {
     int BitMask;
   
+    if((ObjVnum(obj_object) == 2278) && IS_AFFECTED(ch, AFF_CHARM))
+    {
+	do_say(ch, "I've heard of these bedamned things", 0);
+	bit_affect_from_char(ch, AFF_CHARM);
+	if(ch->master)
+	    StartFight(ch, ch->master, false, true);
+	return;
+    }
+
     if (!IS_IMMORTAL(ch) & IS_PC(ch))
     {
 	BitMask = GetItemClassRestrictions(obj_object);
