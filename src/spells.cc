@@ -6,8 +6,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/30 18:11:28 $
-*  $Revision: 1.46.4.1 $
+*  $Date: 2000/01/14 18:49:59 $
+*  $Revision: 1.47 $
 ************************************************************************* */
 
 #include "config.h"
@@ -598,6 +598,7 @@ class SPELL_CLASS(conjure_elemental) : public SPELL_CLASS(summoning)
 		victim->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
 		SET_MAX_LEVEL(victim);
 		SET_MOB_LEVEL(victim);
+		SetRacialAttribs(victim);
 		victim->max_hit = victim->hit = dice(GET_MAX_LEVEL(ch), 20);
 		victim->exp = 0;
 	    }
