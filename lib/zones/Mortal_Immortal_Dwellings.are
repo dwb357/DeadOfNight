@@ -24,6 +24,20 @@ D5
 0 0 3703
 S
 #MOBILES
+#358
+The Burly Construction Worker's Receptionist~
+the receptionist~
+A petite lady is here waiting to take you to your room.
+~
+YOu look at a very small woman.  She has beautiful hair of gold and eyes
+of silver.
+~
+0 0 0 A 5
+50 -29 -29 50d8+1721 5d8+28
+0 0
+7 7 2
+P
+receptionist
 #OBJECTS
 #ZONE
 #200
@@ -34,5 +48,6 @@ L 0 401 20		; quest board
 L 0 402 20		; wiz board
 L 0 403 20		; pc-imm board
 L 0 404 20		; fledit board
+M 0 358 1 358		; builders receptionist
 S
 #SHOPS
