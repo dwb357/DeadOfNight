@@ -102,9 +102,9 @@ An Old Dungeon~
 D4
 ~
 ~
-0 0 1418
+3 0 1418
 P
-password -reclose=12 -hide down salute statue $n snaps a firm salute at the statue.
+password -reclose=12 -hide 5 salute statue $n snaps a firm salute at the statue.
 S
 #30626
 Entrance to the Inner Sanctum~
@@ -407,9 +407,10 @@ S
 #ZONE
 #30625
 Inner Sanctum Hall~
-30649 10 2
+30643 10 2
 * AUTHOR: Sune
 M 0     30625     1     30626
+D 0     30625     4     1    close door to king
 D 0     30626     4     1    close interior side of entrance
 D 0     30625     5     2    close and lock entrance (for password proc)
 M 0     30626     1     30629

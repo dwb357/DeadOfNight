@@ -543,7 +543,7 @@ D3
 D5
 ~
 ~
-0 0 30625
+11 0 30625
 S
 #1419
 Back of Court~
@@ -968,6 +968,7 @@ D 0     1411     1     1    ; closed east
 D 0     1412     3     1    ; closed west
 D 0     1415     2     1    ; closed south
 D 0     1418     0     1    ; closed north
+D 0     1418     5     1    close door down from king to inner sanctum
 D 0     1422     1     1    ; closed east
 D 0     1423     3     1    ; closed west
 D 0     1429     2     1    ; closed south
