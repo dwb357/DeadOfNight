@@ -3,9 +3,9 @@
 *  Usage : Other commands.                                                *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1997/06/25 06:21:51 $
-*  $Revision: 1.38 $
+*  $Author: egreen $
+*  $Date: 1997/07/03 04:29:24 $
+*  $Revision: 1.39 $
 ************************************************************************* */
 
 #include "config.h"
@@ -227,6 +227,12 @@ void do_quit(struct char_data *ch, char *argument, int cmd)
 	return;
     }
     
+    if(IS_AFFECTED(ch, AFF_CHARM))
+    {
+	send_to_char("Suicide is no way to live.\n\r", ch);
+	return;
+    }
+
     act("Goodbye, friend.. Come back soon!", FALSE, ch, 0, 0, TO_CHAR);
     act("$n has left the game.", TRUE, ch,0,0,TO_ROOM);
 

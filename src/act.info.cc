@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/07/05 04:31:15 $
-*  $Revision: 1.93 $
+*  $Date: 1997/07/09 22:26:31 $
+*  $Revision: 1.94 $
  ***************************************************************************/
 
 #include "config.h"
@@ -3109,8 +3109,13 @@ void do_delete(struct char_data* ch, char* arg, int cmd)
 	send_to_char("To delete yourself you must use \"delete yes\"\n\r", ch);
 	return;
     }
-    else if(!strcmp(arg, "yes"))
-	delete_player(GET_IDENT(ch), ch);
+    else if(!strcmp(arg, "yes")) 
+    {
+	if(IS_AFFECTED(ch, AFF_CHARM))
+	    send_to_char("Suicide is no way to live.\n\r", ch);
+	else
+	    delete_player(GET_IDENT(ch), ch);
+    }
     else if(GET_TRUST(ch) < TRUST_IMP)
     {
 	send_to_char("To delete yourself you must use \"delete yes\"\n\r", ch);
