@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/14 05:54:12 $
-*  $Revision: 1.102.2.5 $
+*  $Date: 2002/11/14 06:26:52 $
+*  $Revision: 1.102.2.6 $
  */
 
 #include "system.h"
@@ -1266,8 +1266,10 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
     }
     else
     {				// player-only attributes
-	setAttribute(doc, element, "played", played);
-	setAttribute(doc, element, "logon", logon);
+	time_t	now = time(0);
+
+	setAttribute(doc, element, "played", played + now - logon);
+	setAttribute(doc, element, "logon", now);
 	setAttribute(doc, element, "birth", birth);
 	setAttribute(doc, element, "home", hometown);
 	setAttribute(doc, element, "room", in_room);
