@@ -1932,6 +1932,12 @@ John sings "The prince of peace embraced the gloom and walked the night alone".
 ~
 You hear some singing nearby.
 ~
+S
+John sings "The prince of peace embraced the gloom and walked the night alone".
+~
+F
+You hear some singing nearby.
+~
 #1554
 panhandler~
 a panhandler~
@@ -1945,6 +1951,12 @@ A small skinny man rests here hoping to find a warm heart.
 8 8 1
 The panhandler says "Something for the lady?".
 ~
+You hear some talking nearby.
+~
+S
+The panhandler says "Something for the lady?".
+~
+F
 You hear some talking nearby.
 ~
 #1555
@@ -1962,6 +1974,12 @@ The panhandler says "Something for your mother?".
 ~
 You hear talking nearby.
 ~
+S
+The panhandler says "Something for your mother?".
+~
+F
+You hear talking nearby.
+~
 #1556
 beggar~
 a beggar~
@@ -1975,6 +1993,12 @@ This poor soul seems down on his luck, perhaps you might spare a dime?
 8 8 1
 a beggar says "Alms fer de poor?".
 ~
+You hear some groveling nearby.
+~
+S
+a beggar says "Alms fer de poor?".
+~
+F
 You hear some groveling nearby.
 ~
 #1557
@@ -2008,6 +2032,12 @@ and looking at a nearby sundial.
 8 8 1
 The foreman yells obscenities at the workers.
 ~
+You hear shouting nearby.
+~
+S
+The foreman yells obscenities at the workers.
+~
+F
 You hear shouting nearby.
 ~
 #1559
@@ -2126,6 +2156,12 @@ The small man says "Don't be caught paying late fees".
 ~
 You hear some talking nearby.
 ~
+S
+The small man says "Don't be caught paying late fees".
+~
+F
+You hear some talking nearby.
+~
 #1568
 gord~
 Gord~
@@ -2194,6 +2230,12 @@ The wandering prophet bellows "REPENT! The world is coming to an end!".
 ~
 You hear some preaching nearby.
 ~
+S
+The wandering prophet bellows "REPENT! The world is coming to an end!".
+~
+F
+You hear some preaching nearby.
+~
 #1573
 alley cat~
 an alley cat~
@@ -2207,6 +2249,12 @@ You see a small starved cat.
 8 8 1
 A cat hisses as you walk near.
 ~
+You hear the hissing of a cat nearby.
+~
+S
+A cat hisses as you walk near.
+~
+F
 You hear the hissing of a cat nearby.
 ~
 #1574
@@ -2391,6 +2439,8 @@ a salted herring lies here.
 19 0 1 0
 8 0 0 0
 1 8 1
+L
+5
 #1558
 muscle~
 a muscle~
@@ -2400,6 +2450,8 @@ a muscle lies here.
 19 0 1 0
 4 0 0 0
 1 4 1
+L
+5
 #1559
 liquor glass blue oasis~
 a glass of blue oasis~
@@ -2409,6 +2461,8 @@ a glass of blue alcohol rests here.
 17 0 1 0
 5 5 5 0
 1 10 1
+L
+5
 #1560
 wine glass~
 a glass of wine~
@@ -2418,6 +2472,8 @@ a glass rests here.
 17 0 1 0
 3 3 2 0
 1 5 1
+L
+5
 #1561
 bottle grog~
 a bottle of grog~
@@ -2427,6 +2483,8 @@ a bottle lies here.
 17 0 1 0
 5 5 3 0
 1 9 1
+L
+5
 #1562
 fountain pen~
 a fountain pen~
@@ -2639,13 +2697,13 @@ D 0 1691 4 0   ; Dark Passage
 S
 #SHOPS
 #1552
--1
--1
-3667
-3668
-3669
+1561
+1560
+1559
+0
+0
 1.1
-1.0
+1
 0
 0
 0
@@ -2668,13 +2726,13 @@ S
 0
 0
 #1557
--1
--1
--1
-3664
-3665
+1557
+1558
+0
+0
+0
 1.1
-1.0
+1
 0
 0
 0

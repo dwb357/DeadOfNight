@@ -3141,6 +3141,12 @@ The wandering prophet bellows "REPENT! The world is coming to an end!".
 ~
 You hear some preaching nearby.
 ~
+S
+The wandering prophet bellows "REPENT! The world is coming to an end!".
+~
+F
+You hear some preaching nearby.
+~
 #1710
 alley cat~
 an alley cat~
@@ -3154,6 +3160,12 @@ You see a small starved cat.
 8 8 1
 A cat hisses as you walk near.
 ~
+You hear the hissing of a cat nearby.
+~
+S
+A cat hisses as you walk near.
+~
+F
 You hear the hissing of a cat nearby.
 ~
 #1711
@@ -3249,6 +3261,12 @@ You hear Allah nearby.
 ~
 P
 generic_mage
+S
+Allah says "Praise be to me".
+~
+F
+You hear Allah nearby.
+~
 #1718
 mage guildguard~
 the mage guildguard~
@@ -3683,6 +3701,8 @@ A strangely glowing piece of fruit lies here.
 1 2000 200000
 P
 astral_berry
+L
+30
 #1695
 bread~
 a bread~
@@ -3710,6 +3730,8 @@ A raft has been left here.
 22 0 1 0
 0 0 0 0
 100 400 50
+L
+1
 #1698
 canoe~
 a canoe~
@@ -3719,6 +3741,8 @@ A canoe has been left here.
 22 0 1 0
 0 0 0 0
 32 1000 125
+L
+1
 #1700
 water cup~
 a cup~
@@ -3744,108 +3768,132 @@ A small spiked metal ball connected to a rod by links of chain lies
 here.
 ~
 ~
-5 0 8193 0
+5 0 8193 73
 0 2 6 6
 5 200 50
+L
+10
 #1703
 awl pike awl-pike~
 an awl-pike~
 An awl pike lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 107
 0 1 12 1
 3 500 100
+L
+10
 #1704
 bardiche~
 a bardiche~
 A bardiche lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 107
 0 2 6 1
 4 600 110
+L
+10
 #1705
 bec corbin~
 a bec de corbine~
 A bec de corbine lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 73
 0 1 8 1
 3 160 50
+L
+10
 #1706
 bill guisarme~
 a bill-guisarme~
 A bill-guisarme lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 73
 0 1 10 1
 3 140 50
+L
+10
 #1707
 fauchard~
 a fauchard~
 A fauchard lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 73
 0 1 8 1
 3 100 20
+L
+10
 #1708
 glaive~
 a glaive~
 A glaive lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 73
 0 1 10 5
 3 120 20
+L
+10
 #1709
 guisarme~
 a guisarme~
 A guisarme lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 73
 0 2 4 4
 4 100 20
+L
+10
 #1710
 sickle~
 a sickle~
 A sickle lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 351
 0 1 4 3
 1 50 10
+L
+10
 #1711
 bastard two sword~
 a two-handed bastard sword~
 A two handed bastard sword lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 107
 0 2 8 0
 18 1000 400
+L
+10
 #1712
 scimitar~
 a scimitar~
 a scimitar lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 107
 0 1 9 3
 10 500 150
+L
+10
 #1713
 rapier~
 a rapier~
 A rapier lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 34
 0 2 7 3
 10 1000 300
+L
+10
 #1714
 banded mail~
 a suit of banded mail~
@@ -3855,6 +3903,8 @@ A suit of banded mail lies here.
 9 0 9 73
 8 8 0 0
 25 4000 800
+L
+10
 #1715
 brigandine~
 a suit of brigandine~
@@ -3864,6 +3914,8 @@ A suit of brigandine lies here.
 9 0 9 73
 7 7 0 0
 20 2400 420
+L
+10
 #1716
 field plate~
 a suit of field plate~
@@ -3873,6 +3925,8 @@ A suit of field plate lies here.
 9 0 9 73
 12 12 0 0
 28 8000 1000
+L
+10
 #1717
 ringmail ring mail~
 a suit of ringmail~
@@ -3886,6 +3940,8 @@ A
 34 -20
 A
 35 -20
+L
+10
 #1718
 splintmail splint mail~
 a suit of splintmail~
@@ -3899,6 +3955,8 @@ A
 34 -10
 A
 35 -10
+L
+10
 #1719
 wooden shield~
 a wooden shield~
@@ -3908,6 +3966,8 @@ A wooden shield lies here
 9 0 513 0
 1 1 0 0
 1 10 1
+L
+10
 #1720
 splinted shield~
 a splinted shield~
@@ -3917,6 +3977,8 @@ A splinted shield lies here.
 9 0 513 0
 10 10 0 0
 8 75 17
+L
+10
 #1721
 buckler shield~
 a buckler~
@@ -3928,6 +3990,8 @@ A buckler lies here.
 6 1000 500
 A
 17 -10
+L
+1
 #1722
 jacket leather~
 a leather jacket~
@@ -3937,6 +4001,8 @@ A leather jacket lies here.
 9 0 9 0
 2 2 0 0
 6 30 5
+L
+1
 #1723
 sleeves leather~
 a pair of leather sleeves~
@@ -3946,6 +4012,8 @@ A pair of leather sleeves lies here.
 9 0 257 0
 1 1 0 0
 2 5 1
+L
+1
 #1724
 cap leather~
 a leather cap~
@@ -3955,6 +4023,8 @@ A leather cap lies here
 9 0 17 0
 1 1 0 0
 2 5 1
+L
+1
 #1725
 leather pants~
 a pair of leather pants~
@@ -3964,6 +4034,8 @@ A pair of leather pants lies here.
 9 0 33 0
 1 1 0 0
 2 5 1
+L
+1
 #1726
 leather gloves~
 a pair of leather gloves~
@@ -3973,6 +4045,8 @@ A pair of leather gloves lies here.
 9 0 129 0
 1 1 0 0
 2 5 1
+L
+1
 #1727
 padded leather boots~
 a pair of padded leather boots~
@@ -3982,6 +4056,8 @@ A pair of padded leather boots lies here.
 9 0 65 0
 12 12 0 0
 2 10 2
+L
+1
 #1728
 studded leather jacket~
 a studded leather jacket~
@@ -3991,6 +4067,8 @@ A studded leather jacket lies here.
 9 0 9 65
 3 3 0 0
 10 150 20
+L
+1
 #1729
 studded leather sleeves~
 a pair of studded leather sleeves~
@@ -4000,6 +4078,8 @@ A pair of studded leather sleeves lies here.
 9 0 257 65
 4 4 0 0
 3 50 8
+L
+1
 #1730
 studded leather pants~
 a pair of studded leather pants~
@@ -4009,6 +4089,8 @@ A pair of studded leather pants lies here.
 9 0 33 65
 4 4 0 0
 3 50 8
+L
+1
 #1731
 studded leather gloves~
 a pair of studded leather gloves~
@@ -4018,6 +4100,8 @@ A pair of studded leather gloves lies here.
 9 0 129 65
 4 4 0 0
 3 50 8
+L
+1
 #1732
 leather shield~
 a leather shield~
@@ -4027,6 +4111,8 @@ A leather shield lies here.
 9 0 513 0
 6 6 0 0
 3 50 10
+L
+1
 #1733
 sack~
 a sack~
@@ -4036,6 +4122,8 @@ A sack lies here
 15 0 16385 0
 50 0 0 0
 1 20 2
+L
+1
 #1734
 oil lamp oillamp~
 an oil lamp~
@@ -4045,6 +4133,8 @@ An oil lamp lies here
 1 0 65537 0
 0 0 48 0
 1 100 2
+L
+1
 #1735
 backpack back pack~
 a backpack~
@@ -4054,6 +4144,8 @@ A backpack lies here
 15 0 1025 0
 75 1 -1 0
 8 2 1
+L
+1
 #1736
 basket~
 a basket~
@@ -4063,6 +4155,8 @@ A basket lies here.
 15 0 1 0
 50 0 0 0
 4 250 50
+L
+1
 #1737
 belt pouch~
 a belt pouch~
@@ -4072,6 +4166,8 @@ A belt pouch lies here
 15 0 2049 0
 25 0 0 0
 3 300 20
+L
+1
 #1738
 candle~
 a candle~
@@ -4081,6 +4177,8 @@ A candle lies here
 1 0 81921 0
 0 0 50 0
 1 35 10
+L
+1
 #1739
 cheese~
 a hunk of cheese~
@@ -4090,6 +4188,8 @@ A hunk of cheese lies here.
 19 0 1 0
 5 0 0 0
 1 5 1
+L
+1
 #1740
 bread~
 a bread~
@@ -4099,6 +4199,8 @@ A bread lies here.
 19 0 1 0
 3 0 0 0
 1 3 1
+L
+1
 #1741
 dry rations~
 some dry rations~
@@ -4108,6 +4210,8 @@ Some dry rations lie here.
 19 0 1 0
 20 0 0 0
 2 20 3
+L
+1
 #1742
 iron rations~
 some iron rations~
@@ -4117,6 +4221,8 @@ A tin of iron rations lies here.
 19 0 1 0
 25 0 0 0
 3 25 5
+L
+1
 #1743
 nuts~
 some nuts~
@@ -4126,6 +4232,8 @@ Some nuts lies scatterd on the ground.
 19 0 1 0
 1 0 0 0
 1 1 1
+L
+1
 #1744
 belt~
 a belt~
@@ -4135,6 +4243,8 @@ A nicely made belt lies here.
 11 0 2049 0
 0 0 0 0
 2 2 1
+L
+1
 #1745
 hiking boots~
 a pair of hiking boots~
@@ -4144,6 +4254,8 @@ A nicely made pair of boots lies here.
 11 0 65 0
 0 0 0 0
 3 3 1
+L
+1
 #1746
 carrot~
 a carrot~
@@ -4153,6 +4265,8 @@ a carrot lies here.
 19 0 1 0
 3 0 0 0
 1 4 1
+L
+1
 #1747
 tomatoe~
 a tomatoe~
@@ -4162,6 +4276,8 @@ a tomatoe lies here.
 19 0 1 0
 2 0 0 0
 1 8 1
+L
+1
 #1748
 fig~
 a fig~
@@ -4171,6 +4287,8 @@ a fig lies here.
 19 0 1 0
 1 0 0 0
 1 2 1
+L
+1
 #1749
 dates~
 some dates~
@@ -4180,6 +4298,8 @@ a bunch of dates lies here.
 19 0 1 0
 2 0 0 0
 1 4 1
+L
+1
 #1750
 leg lamb~
 a leg of lamb~
@@ -4189,6 +4309,8 @@ a leg of land lies here.
 19 0 1 0
 10 0 0 0
 2 10 2
+L
+1
 #1751
 side beef~
 a side of beef~
@@ -4198,6 +4320,8 @@ a side of beef lies here.
 19 0 1 0
 15 0 0 0
 5 20 5
+L
+1
 #1752
 whole chicken~
 a whole chicken~
@@ -4207,6 +4331,8 @@ a whole skinned chicken lies here.
 19 0 1 0
 12 0 0 0
 3 12 3
+L
+1
 #1753
 glowing vial blue~
 a glowing blue vial~
@@ -4216,6 +4342,8 @@ a glowing blue vial lies here.
 10 65 16385 0
 12 28 -1 -1
 1 8000 950
+L
+20
 #1754
 potion green~
 a deep-green potion~
@@ -4225,6 +4353,8 @@ a deep-green potion lies here.
 10 64 16385 0
 10 85 -1 -1
 1 5000 950
+L
+20
 #1755
 potion dark blue~
 a dark blue potion~
@@ -4234,6 +4364,8 @@ a dark blue potion lies here.
 10 0 16385 0
 10 68 -1 -1
 1 4000 950
+L
+20
 #1756
 beer bottle scorpion flaming~
 a flaming scorpion~
@@ -4243,6 +4375,8 @@ a bottle of strong beer lies here.
 17 0 1 0
 5 5 1 0
 1 10 1
+L
+5
 #1757
 barrel beer~
 a barrel of beer~
@@ -4252,6 +4386,8 @@ a barrel of beer lies here.
 17 0 1 0
 10 10 1 0
 5 50 5
+L
+5
 #1758
 whisky shot~
 a shot of whisky~
@@ -4261,6 +4397,8 @@ a shot of strong liquor lies here.
 17 0 1 0
 1 1 5 0
 1 5 1
+L
+5
 #1759
 scroll recall~
 a scroll of recall~
@@ -4270,6 +4408,8 @@ a scroll of recall lies here.
 2 64 16385 0
 12 42 -1 -1
 4 3200 1600
+L
+1
 #1760
 wand call lightning~
 a grey-silver wand~
@@ -4279,6 +4419,8 @@ a grey-silver wand lies here.
 3 1 16385 477
 15 10 10 6
 1 16000 20000
+L
+20
 #1761
 wand detect invis~
 a wand of glinting yellow~
@@ -4288,6 +4430,8 @@ a wand of glinting yellow lies here.
 3 64 16385 0
 1 15 15 1
 1 5000 1500
+L
+10
 #1762
 wand knock~
 a wand of oak~
@@ -4297,6 +4441,8 @@ a wand of oak lies here.
 3 64 16385 0
 5 10 10 61
 1 5000 1500
+L
+10
 #1763
 wand faerie fire~
 a pink wand~
@@ -4306,6 +4452,8 @@ a pink wand lies here
 3 64 16385 0
 3 10 10 96
 1 5000 1500
+L
+10
 #1764
 meat cleaver~
 a meat cleaver~
@@ -4324,6 +4472,8 @@ a horse shoe lies here.
 9 66 16389 0
 1 1 0 0
 2 500 200
+L
+1
 #1766
 saddle~
 a saddle~
@@ -4333,6 +4483,8 @@ a saddle lies here.
 12 0 1 0
 0 0 0 0
 4 300 50
+L
+1
 #1767
 crop riding~
 a riding crop~
@@ -4342,6 +4494,8 @@ a riding crop lies here.
 5 0 8193 0
 0 1 4 2
 1 50 10
+L
+1
 #1768
 key~
 the jail key~
@@ -4378,7 +4532,7 @@ sesame seed~
 a sesame seed~
 a sesame seed lies here.~
 ~
-18 0 16385
+18 0 1 0
 0 0 0 0
 1 10 -1
 #ZONE
@@ -4644,13 +4798,13 @@ D 0 2008 1 0   ; Lair of the Ixitxachitl
 S
 #SHOPS
 #1700
-3640
-3641
-3642
-3643
-3645
+1743
+1742
+1741
+1740
+1739
 1.1
-1.0
+1
 0
 0
 0
@@ -4673,13 +4827,13 @@ S
 0
 0
 #1701
-3634
-3635
-3636
-3638
-3639
+1738
+1734
+1736
+1735
+1733
 1.1
-1.0
+1
 1
 8
 12
@@ -4702,11 +4856,11 @@ S
 0
 0
 #1702
-3646
-3647
-3648
-3651
-3653
+1745
+1744
+0
+0
+0
 1.3
 0.4
 8
@@ -4731,11 +4885,11 @@ S
 0
 0
 #1703
-3656
-3657
-3658
-3659
-3670
+1749
+1748
+1747
+1746
+0
 1.5
 0.4
 0
@@ -4760,12 +4914,12 @@ S
 0
 0
 #1704
--1
--1
-3661
-3662
-3663
-1.0
+1752
+1751
+1750
+0
+0
+1
 0.5
 0
 0
@@ -4789,13 +4943,13 @@ S
 0
 0
 #1705
-3615
-3616
-3617
-3618
-3619
-1.0
-1.0
+1720
+1719
+1718
+1717
+1715
+1
+1
 9
 11
 0
@@ -4818,13 +4972,13 @@ S
 0
 0
 #1706
-3603
-3604
-3605
-3606
-3613
+1713
+1712
+1711
+1703
+1702
 1.1
-1.0
+1
 5
 6
 7
@@ -4847,11 +5001,11 @@ S
 0
 0
 #1725
--1
--1
--1
-13511
-13510
+1698
+1697
+0
+0
+0
 1.2
 0.9
 22
@@ -4876,13 +5030,13 @@ S
 6
 22
 #1726
--1
--1
-3687
-3689
-3688
-1.0
-1.0
+1767
+1766
+1765
+0
+0
+1
+1
 0
 0
 0
@@ -4911,7 +5065,7 @@ S
 1753
 0
 1.5
-1.0
+1
 10
 19
 0
@@ -4934,13 +5088,13 @@ S
 0
 0
 #1738
-3678
-3679
-3680
-3681
-3682
+1763
+1762
+1761
+1760
+1759
 1.7
-1.0
+1
 2
 3
 4
@@ -4963,11 +5117,11 @@ S
 0
 0
 #1740
-3675
-3676
--1
--1
--1
+1758
+1757
+1756
+0
+0
 1.1
 0.9
 0
@@ -4992,11 +5146,11 @@ S
 23
 24
 #1741
-3622
-3628
-3633
-3623
-3629
+1731
+1730
+1729
+1728
+1724
 1.05
 0.15
 9

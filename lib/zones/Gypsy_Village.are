@@ -515,6 +515,12 @@ You hear talking nearby.
 ~
 P
 generic_warrior
+S
+Abdul says "Welcome to my village".
+~
+F
+You hear talking nearby.
+~
 #3201
 gypsy guard~
 the gypsy guard~
@@ -803,6 +809,12 @@ P
 shop_keeper
 P
 citizen
+S
+The innkeeper says "Enjoy your stay".
+~
+F
+You hear a kindly old voice nearby.
+~
 #3222
 gypsy receptionist~
 the gypsy receptionist~
@@ -829,6 +841,8 @@ An old looking bag is here.
 15 0 16385 0
 200 0 0 0
 5 2000 1000
+L
+1
 #3201
 juice bottle~
 a bottle of cranberry juice~
@@ -838,6 +852,8 @@ a bottle of cranberry juice is here
 17 0 16385 0
 25 25 2 0
 25 1 1
+L
+1
 #3202
 ale bottle dark~
 a bottle~
@@ -847,6 +863,8 @@ A dark bottle of ale has been left here.
 17 0 1 0
 8 8 3 0
 1 20 10
+L
+1
 #3203
 sword long~
 a long sword~
@@ -856,6 +874,8 @@ A long sword has been left here.
 5 0 8193 0
 0 1 8 3
 6 250 35
+L
+10
 #3204
 chain elven~
 An elven chain shirt~
@@ -865,6 +885,8 @@ An elven chain shirt lies here, crumpled on the ground.
 9 0 9 65
 7 7 0 0
 5 1000 200
+L
+10
 #3205
 scroll identify~
 a scroll of identify~
@@ -874,6 +896,8 @@ A scroll has carelessly been left here.
 2 64 16385 0
 12 53 -1 -1
 1 2000 950
+L
+1
 #3206
 potion yellow~
 a yellow potion of see invisible~
@@ -883,6 +907,8 @@ A small yellow potion has carelessly been left here.
 10 64 16385 0
 12 19 -1 -1
 1 600 350
+L
+1
 #3207
 potion white cure poison~
 a white potion~
@@ -892,6 +918,8 @@ A small white potion rests here.
 10 64 16385 0
 12 43 -1 -1
 1 1800 950
+L
+1
 #3208
 potion healing silver~
 a silver potion~
@@ -901,6 +929,8 @@ A small silver vial rests here.
 10 64 16385 0
 12 83 -1 -1
 1 3300 500
+L
+1
 #3209
 sleeves bronze~
 a pair of bronze sleeves~
@@ -910,6 +940,8 @@ A pair of bronze sleeves is lying on the ground.
 9 0 257 73
 6 6 0 0
 4 100 16
+L
+5
 #3210
 scimitar~
 a scimitar~
@@ -919,6 +951,8 @@ a scimitar lies here.
 5 0 8193 0
 0 1 9 3
 10 500 150
+L
+5
 #3211
 rapier~
 a rapier~
@@ -928,6 +962,8 @@ A rapier lies here.
 5 0 8193 0
 0 2 7 3
 10 1000 300
+L
+5
 #3212
 banded mail~
 a suit of banded mail~
@@ -937,6 +973,8 @@ A suit of banded mail lies here.
 9 0 9 73
 8 8 0 0
 25 4000 800
+L
+5
 #3213
 ringmail ring mail~
 a suit of ringmail~
@@ -950,6 +988,8 @@ A
 34 -20
 A
 35 -20
+L
+5
 #3214
 buckler shield~
 a buckler~
@@ -961,6 +1001,8 @@ A buckler lies here.
 6 1000 500
 A
 17 -10
+L
+5
 #3215
 studded leather pants~
 a pair of studded leather pants~
@@ -970,6 +1012,8 @@ A pair of studded leather pants lies here.
 9 0 33 65
 4 4 0 0
 3 50 8
+L
+5
 #3216
 oil lamp oillamp~
 an oil lamp~
@@ -979,6 +1023,8 @@ An oil lamp lies here
 1 0 65537 0
 0 0 48 0
 1 100 2
+L
+5
 #3217
 backpack back pack~
 a backpack~
@@ -988,6 +1034,8 @@ A backpack lies here
 15 0 1025 0
 75 1 -1 0
 8 2 1
+L
+5
 #3218
 cheese~
 a hunk of cheese~
@@ -997,6 +1045,8 @@ A hunk of cheese lies here.
 19 0 1 0
 5 0 0 0
 1 5 1
+L
+1
 #3219
 dry rations~
 some dry rations~
@@ -1006,6 +1056,8 @@ Some dry rations lie here.
 19 0 1 0
 20 0 0 0
 2 20 3
+L
+1
 #3220
 iron rations~
 some iron rations~
@@ -1015,6 +1067,8 @@ A tin of iron rations lies here.
 19 0 1 0
 25 0 0 0
 3 25 5
+L
+1
 #3221
 wine glass~
 a glass of wine~
@@ -1024,6 +1078,8 @@ a glass rests here.
 17 0 1 0
 3 3 2 0
 1 5 1
+L
+1
 #3222
 wand call lightning~
 a grey-silver wand~
@@ -1033,6 +1089,8 @@ a grey-silver wand lies here.
 3 1 16385 477
 15 10 10 6
 1 16000 20000
+L
+15
 #3223
 dice ivory~
 a pair of dice~
@@ -1182,7 +1240,7 @@ S
 0
 0
 1.5
-.5
+0.5
 1
 15
 11
@@ -1210,8 +1268,8 @@ S
 3613
 3614
 3605
-1.50
-.5
+1.5
+0.5
 5
 0
 0
@@ -1239,8 +1297,8 @@ S
 3631
 3047
 3085
-1.50
-.50
+1.5
+0.5
 9
 0
 0
@@ -1268,8 +1326,8 @@ S
 3051
 17017
 0
-1.50
-.50
+1.5
+0.5
 10
 0
 0
@@ -1286,7 +1344,7 @@ S
 0
 3218
 0
-3214  
+3214
 0
 28
 0
@@ -1298,7 +1356,7 @@ S
 0
 0
 1.5
-.5
+0.5
 17
 0
 0
@@ -1326,7 +1384,7 @@ S
 0
 0
 0
-2.0
+2
 1
 5
 8
@@ -1356,7 +1414,7 @@ S
 0
 0
 1.5
-.5
+0.5
 19
 0
 0

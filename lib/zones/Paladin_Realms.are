@@ -445,7 +445,7 @@ D4
 S
 #MOBILES
 #3150
-Calimshan high paladin guildmaster~
+calimshan high paladin guildmaster~
 Calimshan the paladin~
 Calimshan, the paladin guildmaster, demonstrates his prowess in battle.
 ~
@@ -460,8 +460,8 @@ mystic first order, and evil flees in his presence.
 P
 paladin_guildmasters
 #3151
-midgaard receptionist~
-the midgaard receptionist~
+receptionist~
+the receptionist~
 A petite receptionist is here, expertly filing papers.
 ~
 She seems very good at her job.
@@ -490,7 +490,7 @@ RepairGuy
 P
 generic_warrior
 #3153
-paladin guardian Kazgaroth~
+paladin guardian kazgaroth~
 Kazgaroth the paladin guardian~
 A powerful looking figure is standing guard.
 ~
@@ -532,7 +532,7 @@ observing you.
 P
 rivendell_guard
 #3156
-guildguard high level paladin Tothe~
+guildguard high level paladin tothe~
 Tothe~
 Tothe, the paladin guildguard, stands at attention in front of a large altar.
 ~
@@ -602,7 +602,7 @@ O 0 3150 1 3154		; the key to get in
 M 0 3154 20 3155     ; the Paladin Guardsman
 M 0 3154 20 3155     ; the Paladin Guardsman
 D 0 3155 3 2               ; The Hall of Paladins
-M 0 3151 3 3156                        receptionist
+M 0 3151 1 3156                        receptionist
 E 1 3151 1 17		key to paladin guild
 D 0 3157 5 2                ; Meditation Chamber
 M 0 3154 20 3158      ; the Paladin Guardsman

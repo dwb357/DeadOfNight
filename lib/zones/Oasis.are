@@ -1556,6 +1556,12 @@ You hear something eating nearby.
 ~
 P
 fido
+S
+The secrant engulfs some garbage.
+~
+F
+You hear something eating nearby.
+~
 #3567
 pilgrim worshipper~
 a pilgrim~
@@ -1569,6 +1575,12 @@ She is dressed in simple brown cloth.
 8 8 1
 The pilgrim hits herself over the head with a board.
 ~
+You hear someone chanting nearby.
+~
+S
+The pilgrim hits herself over the head with a board.
+~
+F
 You hear someone chanting nearby.
 ~
 #3568
@@ -1587,6 +1599,12 @@ in his eye he is eager to make another sale.
 8 8 1
 The merchant shoves an item in your face, telling you an incredible price.
 ~
+A merchant calls to you from a nearby stall, hawking his goods.
+~
+S
+The merchant shoves an item in your face, telling you an incredible price.
+~
+F
 A merchant calls to you from a nearby stall, hawking his goods.
 ~
 #3569
