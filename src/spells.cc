@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 03:56:44 $
-*  $Revision: 1.32 $
+*  $Date: 1997/12/19 20:50:35 $
+*  $Revision: 1.33 $
 ************************************************************************* */
 
 #include "config.h"
@@ -620,7 +620,7 @@ void cast_tree(byte level, struct char_data *ch, char *arg, int type,
     spell_poly_self(level, ch, type, mob, 0, SPELL_TREE);
 
     /* this has to be done >after< the poly because poly resets it to 200 */
-    mob->hit = mob->max_hit;
+    mob->hit = GET_MAX_HIT(mob);
     mob->abilities.str = MIN(25, 10 + GET_MAX_LEVEL(ch) / 5);
     mob->mult_att = MIN(5, MAX(1, (GET_MAX_LEVEL(ch)/12)+1));
     mob->damnodice = MIN(5, (GET_MAX_LEVEL(ch) / 10) + 1);
