@@ -682,7 +682,7 @@ D0
 S
 #7645
 A Cage~
-You enter a dark cage.  There is a wimpering coming from the corner.
+You enter a dark cage that stinks like captivity.
 ~
 0 2628 0
 D3
@@ -991,45 +991,6 @@ P
 generic_warrior
 S
 Do you have anything you need repaired?~
-#7614
-baby yellow dragon~
-a small yellow dragon~
-A very young yellow dragon is chained in the corner.
-~
-It is small and young and looks very scared to be here.
-~
-0 32768 -500 A 1
-6 15 15 6d8+2 1d8+2
--1 6000 1000 24
-7 7 1
-P
-BreathWeapon
-#7615
-baby purple dragon~
-a purple dragon~
-A small purple dragon is cowering in the corner.
-~
-She looks scared to be here.
-~
-0 32768 0 A 1
-6 15 15 6d8+2 1d8+2
--1 6000 1000 24
-7 7 2
-P
-BreathWeapon
-#7616
-baby bronze dragon~
-a bronze dragon~
-A very small bronze dragon is chained to the wall.
-~
-You look at a small bronze dragon cowering in the corner.
-~
-0 32768 500 A 1
-7 14 14 7d8+10 1d8+3
--1 7000 2000 24
-7 7 2
-P
-BreathWeapon
 #7617
 large man little john guard merry men~
 a large man~
