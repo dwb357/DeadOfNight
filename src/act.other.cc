@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2001/10/29 04:04:37 $
-*  $Revision: 1.75.2.1 $
+*  $Date: 2001/11/27 04:54:38 $
+*  $Revision: 1.75.2.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -704,7 +704,6 @@ void do_ungroup(COMMAND_ARGS)
     else if(!strcmp(name, "all")) 
     {
 	EACH_FOLLOWER(ch, dude)
-	    char_data* dude = FindChar(*it);
 	    if(IS_AFFECTED(dude, AFF_GROUP) &&
 	       !IS_SET(dude->mob_act, ACT_TRAILING))
 		remove_group(ch, dude);
