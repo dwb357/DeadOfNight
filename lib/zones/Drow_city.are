@@ -4,7 +4,7 @@ goblin slave~
 the goblin slave~
 A goblin slave lies here asleep.
 ~
-The defenseless goblin seems to beg for mercy.
+The defenseless goblin seems to beg for mercy even in his dreams.
 ~
 130 32768 100 A 0
 4 17 17 13 1d8+0
@@ -18,7 +18,7 @@ F
 ~
 #2185
 drow commoner~
-the Drow commoner~
+the drow commoner~
 A drow commoner walks around on guard duty.
 ~
 I doubt he is the type to give directions.
@@ -38,7 +38,7 @@ drow warrior~
 the drow warrior~
 The drow warrior stands here guarding his home.
 ~
-He looks kind of p.o.ed!
+He looks kind of p.o.'d!
 ~
 39 32776 -1000 A 1
 15 6 6 15d8+123 2d8+6
@@ -76,7 +76,7 @@ drow priestess~
 the drow priestess~
 The drow priestess is here shouting orders.
 ~
-I wouldn't want go get on her bad side!
+I wouldn't want to get on her bad side!
 ~
 35 32776 -1000 A 1
 15 6 6 15d8+123 2d8+6
@@ -112,7 +112,7 @@ F
 #2190
 drow weaponsmaster~
 the drow weaponsmaster~
-The drow weaponsmaster is here shadow boxing.
+The drow weaponsmaster is here, shadow boxing.
 ~
 He definitely know his way around in combat.
 ~
@@ -133,7 +133,7 @@ drow matron mother~
 the matron mother~
 The matron mother of the house is standing here.
 ~
-She looks really p.o.ed!!!!
+She looks really p.o.'d!!!!
 ~
 39 33554440 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -150,9 +150,9 @@ F
 #2192
 drow matron mother~
 the matron mother~
-The matron mother of the 1st house is waiting for you.
+The matron mother of the first house is waiting for you.
 ~
-She looks like she is about to rip your head of and eat it.
+She looks like she is about to rip your head off and eat it.
 ~
 39 33554568 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -418,7 +418,7 @@ gates stand to your south, finely crafted from adamantine.  You guess the
 workmanship to be that of drow.  Standing to the north, you see a large
 palace, which seems to be made of solid black onyx.  The palace doors are
 trimmed in gold.  From the south, you hear the bustling sounds of a busy
-city.  Looking up, you see a small, mine like tunnel. 
+city.  Looking up, you see a small, mine-like tunnel. 
 ~
 34 8 0
 D0
@@ -499,9 +499,9 @@ D3
 S
 #2188
 3rd House~
-  You stand inside the 3rd house of the city; it is fairly well decorated
-by drow standards having a few statues, murals and such.  A door leads to
-the south. 
+  You stand inside the third house of the city; it is fairly well
+decorated by drow standards having a few statues, murals and such.  A
+door leads to the south. 
 ~
 34 9 0
 D0
@@ -515,7 +515,7 @@ D2
 S
 #2189
 Throne Room~
-  The throne room of the 3rd house is about as decorated as the inner
+  The throne room of the third house is about as decorated as the inner
 courtyard except with a blood covered altar in the center of the room. 
 ~
 34 9 0
@@ -564,7 +564,7 @@ D2
 S
 #2192
 2nd House~
-  You stand inside the 2nd house of the city.  The room is highly
+  You stand inside the second house of the city.  The room is highly
 decorated with statues of spiders and murals everywhere. 
 ~
 34 9 0
@@ -579,8 +579,8 @@ D3
 S
 #2193
 Throne Room~
-  The throne room of the 2nd house is just a little more decorative than
-the inner courtyard, having an altar in the center of the room. 
+  The throne room of the second house is just a little more decorative
+than the inner courtyard, having an altar in the center of the room. 
 ~
 34 9 0
 D1
@@ -590,7 +590,7 @@ D1
 S
 #2194
 Main Gate~
-  You are at the entrance to the 1st house of the city.  A large gate,
+  You are at the entrance to the first house of the city.  A large gate,
 almost as big and elegant as the one at the entrance to the city, stands
 here. 
 ~
@@ -611,7 +611,7 @@ gate~
 S
 #2195
 1st House~
-  You stand in the inner courtyard of the 1st and largest house in the
+  You stand in the inner courtyard of the first and largest house in the
 city.  The room is extremely large and decorative.  Mural and paintings
 hang on the walls depicting some battles and a spider queen. 
 ~
@@ -627,7 +627,7 @@ D3
 S
 #2196
 Throne Room~
-  The throne room of the 1st house is in one word... awesome.  It is so
+  The throne room of the first house is in one word... awesome.  It is so
 horrifying it is almost beautiful. 
 ~
 34 9 0
@@ -812,7 +812,7 @@ D3
 S
 #2208
 4th House~
-  You stand inside the 4th house of the city.  Its inner courtyard is
+  You stand inside the fourth house of the city.  Its inner courtyard is
 rather dull by drow standards and rather small as well. 
 ~
 34 9 0
@@ -1035,7 +1035,7 @@ D5
 S
 #2221
 Mages' Barracks~
-  The mage's living quarters is rather clean with the exception of a few
+  The mages' living quarters are rather clean with the exception of a few
 used component containers.  It is rather well decorated as well.  Cots
 line the floor for the mages to sleep on.  The only door is to the west. 
 ~
@@ -1137,10 +1137,6 @@ Sacrificial Pit~
 your body to shreds.  Lloth thanks you for your sacrifice. 
 ~
 34 4 0
-D4
-~
-~
-0 -1 2229
 S
 #2228
 West Side of Chamber~
@@ -1228,7 +1224,7 @@ S
 #2233
 The Treasury~
   This is obviously only a temporary storage place for the collected
-treasure being rather bare. 
+treasure, since it is rather bare. 
 ~
 34 9 0
 D1
@@ -1274,12 +1270,12 @@ door west~
 S
 #2236
 Wuuty's Room~
-  This is the room of Wuuty, the Dark Dwarf High Priest of Lolth.  This
+  This is the room of Wuuty, the dark dwarf high priest of Lolth.  This
 room is dominated by a large altar, bearing the likeness of the Spider
 Queen herself on the sacrificial table, her legs curling up to surround
 whoever is unfortunate enough to be placed there.  The table is stained
 the dark color of the blood of her sacrifices.  In the corner, you see a
-small bed chamber, where the High Priest sleeps.  The only exit is to the
+small bed chamber, where the high priest sleeps.  The only exit is to the
 west. 
 ~
 35 12 0
@@ -1290,7 +1286,7 @@ door~
 S
 #2237
 Gimhael's Room~
-  This is the bedroom of Gimhael, Prince of the Drow.  The bed in here
+  This is the bedroom of Gimhael, prince of the drow.  The bed in here
 dominates the entire room.  It's canopied in red silk, draping down to
 the edge of the red satin sheets.  The floor is carpeted in a dark black
 shag, which matches the color of the onyx walls.  The only exit is east. 
