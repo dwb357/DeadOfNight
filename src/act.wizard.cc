@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/03/26 22:12:59 $
-*  $Revision: 1.94 $
+*  $Date: 1997/03/26 22:53:33 $
+*  $Revision: 1.95 $
 ************************************************************************* */
 
 #include "config.h"
@@ -59,6 +59,7 @@
 #include "process.h"
 #include "actor.h"
 #include "shop.h"
+#include "find.h"
 
 #ifdef __cplusplus
 extern "C"
@@ -4095,3 +4096,71 @@ void do_finger(struct char_data *ch, char *argument, int cmd)
 	send_to_char("Can't launch finger.\n\r", ch);
 }
 
+void do_skills(struct char_data *ch, char *argument, int cmd)
+{
+    char name[MAX_INPUT_LENGTH];
+    char skill[MAX_INPUT_LENGTH];
+    char value[MAX_INPUT_LENGTH];
+    char_data* victim;
+    spell_info* sinfo;
+
+    argument = one_argument(argument, name);
+    argument = one_argument(argument, skill);
+    argument = one_argument(argument, value);
+
+    if(!name[0]) 
+    {
+	send_to_char("usage: skills <player> [<skill> [<value>]]\n\r", ch);
+	return;
+    }
+
+    if((victim = get_char_vis_world(ch, name, NULL)) == NULL) 
+    {
+	send_to_char("can't find 'em\n\r", ch);
+	return;
+    }
+
+    if(!victim->skills)
+    {
+	send_to_char("They don't know nothing\n\r", ch);
+	return;
+    }
+
+    if(!skill[0])
+    {
+	string_block sb;
+	int col, i;
+
+	for(i = 0, col = 0 ; i < MAX_SKILLS ; ++i) {
+	    if(victim->skills[i].learned)
+	    {
+		sb.printf("%19s %3d%c%s", 
+			  spell_name(i), 
+			  victim->skills[i].learned, 
+			  CanLearn(victim, spell_by_number(i)) ? " " : "*",
+			  ((col++ % 3) == 2) ? "\n\r" : "   ");
+	    }
+	}
+
+	if(col % 3)
+	    sb.append("\n\r");
+
+	sb.page_string(ch);
+	
+	return;
+    }
+
+    if(!(sinfo = locate_spell(skill, FALSE))) 
+    {
+	send_to_char("You don't know of it.\n\r", ch);
+	return;
+    }
+
+    if(value[0])
+	victim->skills[sinfo->number].learned = atoi(value);
+
+    print_ch(ch, "%19s %3d%c\n\r", 
+	     sinfo->name,
+	     victim->skills[sinfo->number].learned,
+	     CanLearn(victim, sinfo) ? " " : "*");
+}

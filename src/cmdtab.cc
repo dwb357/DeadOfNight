@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/12/04 05:58:23 $
-*  $Revision: 1.41 $
+*  $Date: 1997/03/26 01:23:52 $
+*  $Revision: 1.42 $
  */
 
 #include "config.h"
@@ -512,6 +512,7 @@ struct command_info cmd_list[] = {
   { "clan", 440, WHILE_DEAD, do_comm, 0, 0 },
   { "aclan", 441, WHILE_DEAD, do_clan, 0, 0 },
   { "clans", 442, WHILE_DEAD, do_clans, 0, GCMD_BASIC },
+  { "skills", 443, WHILE_DEAD, do_skills, 0, GCMD_BASIC2 },
   
   { 0 }
 };

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:25 $
-*  $Revision: 1.22 $
+*  $Date: 1997/01/01 22:23:30 $
+*  $Revision: 1.23 $
  ************************************************************************* */
 
 #include "config.h"
@@ -587,6 +587,9 @@ void do_myspells(struct char_data *ch, char *argument, int cmd)
 int CanLearn(struct char_data* ch, struct spell_info* spell)
 {
     int i, mask;
+
+    if(!spell)
+	return 0;
 
     if(IS_GOD(ch))
 	return 1;

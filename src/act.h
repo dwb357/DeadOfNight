@@ -2,9 +2,9 @@
 #define ACT_H
 
 /*
-*  $Author: egreen $
-*  $Date: 1996/06/09 07:44:25 $
-*  $Revision: 1.17 $
+*  $Author: dwb $
+*  $Date: 1996/11/16 07:15:29 $
+*  $Revision: 1.18 $
 */
 
 int shifter_form_test(int position);
@@ -221,6 +221,7 @@ void do_sing(struct char_data *ch, char *arg, int cmd);
 void do_sip(struct char_data *ch, char *arg, int cmd);
 void do_sit(struct char_data *ch, char *argument, int cmd);
 void do_sleep(struct char_data *ch, char *argument, int cmd);
+void do_skills(struct char_data *ch, char *argument, int cmd);
 void do_sneak(struct char_data *ch, char *arg, int cmd);
 void do_snoop(struct char_data *ch, char *argument, int cmd);
 void do_songs(struct char_data *ch, char *argument, int cmd);
