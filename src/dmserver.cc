@@ -250,6 +250,8 @@ int run_the_game(int port) {
 
     game_loop(s);
 
+    save_all(CRASH_RENT);
+
     close_sockets(s);
     if(USE_whod)
         close_whod();

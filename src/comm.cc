@@ -637,18 +637,6 @@ void send_to_char(const char *messg, const char_data *ch) {
 }
 
 
-void save_all(void) {
-    descriptor_data *i;
-
-    EACH_DESCRIPTOR(i) {
-        char_data* tmp_char = FindChar(i->character);
-        if ((tmp_char)) {
-	    OfferChar(tmp_char, AUTO_RENT);
-            SaveChar(tmp_char, AUTO_RENT);
-        }
-    } END;
-}
-
 void send_to_all_regardless(const char *messg) {
     descriptor_data *i;
 

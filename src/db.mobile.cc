@@ -1455,8 +1455,8 @@ void SaveRequest::Process(void)
 
     if(NULL != ch)
     {
-	OfferChar(ch, AUTO_RENT);
-	SaveChar(ch, AUTO_RENT);
+	OfferChar(ch, CRASH_RENT);
+	SaveChar(ch, CRASH_RENT);
 
 	send_to_char("Saved.\n\r", ch);
     }
@@ -1516,4 +1516,18 @@ void char_data::save_modified(void)
 	if(saved >= kMaxSave)
 	    break;
     }
+}
+
+void save_all(int room)
+{
+    char_data* ch;
+
+    EACH_CHARACTER(ch) {
+        if(IS_PC(ch))
+	{
+	    ch->set_modified();
+	    OfferChar(ch, room);
+            SaveChar(ch, room);
+        }
+    } END;
 }

@@ -215,8 +215,8 @@ void do_quit(COMMAND_ARGS) {
     StuffToRoom(ch, ch->in_room);
 
     ch->set_modified();
-    OfferChar(ch, AUTO_RENT);
-    if(SaveChar(ch, AUTO_RENT)) {
+    OfferChar(ch, NOWHERE);
+    if(SaveChar(ch, NOWHERE)) {
         send_to_char("!!! SAVE FAILED !!!\n\r", ch);
         return;
     }

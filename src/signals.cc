@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/19 20:09:48 $
-*  $Revision: 1.21 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -148,9 +148,6 @@ void logsig(int signo) {
 void panic_save(int signo) {
     static int interlock = 0;
 
-    descriptor_data *i;
-    char_data *c;
-
     if(interlock++) {
         fprintf(stderr, "interlock already set, looping...\n");
         signal(signo, SIG_DFL);
@@ -161,19 +158,7 @@ void panic_save(int signo) {
     rl_dump(0);
     fprintf(stderr, "In panic save...  signo %d\n", signo);
 
-    EACH_DESCRIPTOR(i) {
-        char_data* tmp_char;
-        if ((i->connected==CON_PLAYING) &&
-            (tmp_char=FindChar(i->character)) && (IS_PC(tmp_char))) {
-            do_save(tmp_char,"", cmd_fake);
-        }
-    } END;
-
-    EACH_CHARACTER(c) {
-        if((IS_PC(c))&&(!c->desc)) {
-            do_save(c,"", cmd_fake);
-        }
-    } END;
+    save_all(CRASH_RENT);
 
     log("BUG BUG BUG BUG BUG BUG BUG BUG");
     exit(1);

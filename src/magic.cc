@@ -1351,8 +1351,8 @@ void spell_resurrection(SPELL_ARGS) {
             tmp_ch->abilities.con -= 1;
 
 	    tmp_ch->set_modified();
-	    OfferChar(tmp_ch, AUTO_RENT);
-            SaveChar(tmp_ch, AUTO_RENT);
+	    OfferChar(tmp_ch, CRASH_RENT);
+            SaveChar(tmp_ch, CRASH_RENT);
 
             act("A clear bell rings throughout the heavens",
                 true, ch, 0, 0, TO_CHAR);

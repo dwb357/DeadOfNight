@@ -661,30 +661,36 @@ static void drop_unrented_obj(char_data* ch, obj_data* obj) {
 }
 
 bool ChargeRent(char_data* ch) {
-    dword		total_rent;
-    char		buf[256];
-    int			gold;
+    dword	total_rent;
+    char	buf[256];
+    int		gold;
+    long	time_off = time(0) - ch->logon;
+    double	hours_off = ((double) time_off) / (60. * 60.);
+    double	days_off = hours_off / 24.;
+    char*	type = "";
 
-    if(IS_SET(ch->delete_flag, HOUSED)) 
-    {
-        total_rent = 0;
-        strncpy(buf, "Char reconnected from check-in",sizeof(buf));
-    }
-    else if(ch->in_room == CRASH_RENT) 
-    {
-        total_rent = 0;
-        strncpy(buf, "Char reconnecting after crash-rent", sizeof(buf));
-    }
+    total_rent = (long) ((double) ch->rent_cost * days_off);
+
+    if(IS_SET(ch->delete_flag, HOUSED))
+	type = " (Check-In)";
     else
     {
-        long time_off = time(0) - ch->logon;
-        double hours_off = ((double) time_off) / (60. * 60.);
-        double days_off = hours_off / 24.;
-        total_rent = (long) ((double) ch->rent_cost * days_off);
-        snprintf(buf, sizeof(buf),  "%sRent %ld for %.1f hours",
-                 ch->in_room == AUTO_RENT ? "Auto-" : "",
-                 total_rent, hours_off);
+	switch(ch->in_room)
+	{
+	case AUTO_RENT:
+	    type = " (Auto)";
+	    break;
+	case CRASH_RENT:
+	    type = " (Crash/Reboot)";
+	    break;
+	case NOWHERE:
+	    type = " (Quit)";
+	    break;
+	}
     }
+
+    snprintf(buf, sizeof(buf),  "Rent for %.1f hours = %ld%s",
+	     hours_off, total_rent, type);
 
     slog(buf);
     WriteToImmort(buf, ch->invis_level);
