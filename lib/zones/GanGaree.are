@@ -1004,7 +1004,7 @@ A Whirlpool!~
   Now you've done it.  You begin to move in slow wide circles with the
 water.  The circles tighten and quicken, and you are sucked in!
 ~
-0 0 -1 30 15653 3 20 7 20 0
+0 0 -1 30 15653 3 20 7 0 0
 S
 #15653
 Inside the Whirlpool~
@@ -1499,7 +1499,7 @@ than once, you've narrowly avoided being smashed into the walls.  In
 spots, the current seems to pull you in different directions.  All in
 all, you're feeling pretty lost.
 ~
-0 1 9 24 0
+0 1 9 0 0
 D1
 ~
 ~
