@@ -1,0 +1,1099 @@
+#MOBILES
+#10050
+bartender zaryna~
+Zaryna~
+Zaryna attends to her duties as the lounge's bartender.
+~
+She has long, curly black hair which seems to set off her bright green
+eyes. She glances at the window every so often, checking to make sure the
+race hasn't started yet. She taps her fingernails on the bar counter,
+awaiting her next customer.
+~
+2 262144 500 A 6
+70 -20 -20 70d8+3439 7d8+39
+0 0
+7 7 5 0 1048576 0
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#10051
+glyneth owner~
+Glyneth~
+Glyneth, the owner of this raceway, stands here in a fancy hat.
+~
+She looks embarrassed to have the likes of you enter her lovely little
+loft! A pair of field goggles hang around her neck, the better to see the
+panthers with. She holds a mint julep in her right hand, and looks rather
+fashionable.
+~
+2 33816704 700 A 6
+75 -20 -20 75d8+3960 8d8+39
+11500 0
+7 7 5 0 1048576 0
+S
+
+~
+F
+
+~
+#10052
+parthetariat panther~
+Parthetariat~
+Parthetariat lifts his head from his massive copper paws to meet your gaze.
+~
+This panther must be one of nature's greatest achievements! His copper
+hide glistens, seemingly of its own accord. Eyes a yellow-brown in color
+suggest an intelligence beyond catlike.
+~
+2097154 262656 100 A 6
+80 -20 -20 80d8+4518 8d8+44
+-1 0 0 13
+5 5 4 0 1048576 0
+S
+
+~
+F
+
+~
+#10053
+youth jockey~
+A young jockey~
+A youth in blue racing silks talks proudly of his latest achievement.
+~
+He has blond hair, light grey eyes, and looks far too young to ride these
+magnificient creatures.
+~
+2 262144 500 A 6
+80 -20 -20 80d8+4518 8d8+44
+-1 8000 0 1
+7 7 4 0 1048576 0
+S
+
+~
+F
+
+~
+#10054
+female panther~
+A female panther~
+A young female panther eyes you with hesitation.
+~
+ Her hide shines with a blue-black tint, and though small in stature she
+appears quite agile.  She glances up at you with minor annoyance, and you
+can see her question reflecting in her deep eyes...  "Who are you, and
+what did you do with my trainer?"
+~
+2097154 262144 500 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 13
+5 5 5 0 1048576 0
+S
+
+~
+F
+
+~
+#10055
+racer panther~
+A panther~
+A panther warms up in preparation for the race.
+~
+Catlike eyes size you up, and massive paws stamp against the soft earth.
+Perhaps you shouldn't get in the way of such determination.
+~
+2097154 262144 500 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 13
+7 7 4 0 1048576 0
+S
+
+~
+F
+
+~
+#10056
+dwarf jockey dwarven~
+A dwarven jockey~
+A dwarven jockey growls and kicks his panther roughly to the left.
+~
+You're rather lucky that the jockey is in control, and not the panther.
+Perhaps you should head somewhere else, in case the next jockey isn't
+quite so proficient.
+~
+2 262144 500 A 6
+75 -20 -20 75d8+3960 8d8+39
+-1 7000 0 2
+7 7 4 0 1048576 0
+S
+
+~
+F
+
+~
+#10057
+gnome jockey gnomish~
+A gnomish jockey~
+A gnomish jockey begins to scream at you heatedly from her panther's back.
+~
+Her yellow racing silks do nothing to compliment the frown on her face.
+To be honest, she looks as though she might have been happier if she had 
+run you over.
+~
+2 262144 500 A 6
+75 -20 -20 75d8+3960 8d8+39
+-1 7000 0 4
+7 7 5 0 1048576 0
+S
+
+~
+F
+
+~
+#10058
+elf jockey girl elven~
+An elven jockey~
+An elven girl waves a hand at you, nearly falling from her panther's back.
+~
+Her golden blonde hair falls over racing silks of a vibrant green color.
+She has a gentle nature about her, causing you to wonder how she can
+control these beasts.
+~
+2 262144 500 A 6
+75 -20 -20 75d8+3960 8d8+39
+-1 7000 0 1
+7 7 5 0 1048576 0
+S
+
+~
+F
+
+~
+#10059
+woman gambler~
+A gambling woman~
+A lady in an evening gown intently studies her racing program.
+~
+Her eyebrows furrow as she attempts to appear studious and cute at the
+same time. She looks to be better dressed for a ball than for a day at
+the races.
+~
+2 262144 500 A 6
+65 -20 -20 65d8+2954 7d8+34
+9000 0
+7 7 5 0 1048576 0
+S
+
+~
+F
+
+~
+#10060
+fat trainer~
+A portly trainer~
+A portly trainer yells loudly to his panther's jockey.
+~
+He seems underdressed for the occasion. Perhaps that's because he sees
+this as work and not as a day in the park.
+~
+2 262144 500 A 6
+70 -20 -20 70d8+3439 7d8+39
+7000 0
+7 7 4 0 1048576 0
+S
+
+~
+F
+
+~
+#10061
+human jockey~
+A human jockey~
+A jockey sits on the ground, brushing a spot of dirt from his riding silks.
+~
+Frustration and anger are apparent in his cold eyes, but he doesn't seem
+intimidating. The bright colors of his racing silks only partially
+compensate for his small build.
+~
+2 262144 500 A 6
+70 -20 -20 70d8+3439 7d8+39
+7000 0
+6 6 4 0 1048576 0
+S
+
+~
+F
+
+~
+#10062
+man gambler~
+A gambling man~
+A richly dressed man watches the panthers and the women with equal regard.
+~
+His suit suggests that perhaps he has done some winning here before.  If
+only you could be so lucky!
+~
+2 262144 500 A 6
+75 -20 -20 75d8+3960 8d8+39
+9000 0
+7 7 4 0 1048576 0
+S
+
+~
+F
+
+~
+#10063
+gossiper lady~
+A gossip~
+This woman talks about the latest gossip instead of the upcoming race.
+~
+Every crease of her dress seems meticulously in place, along with each
+hair on her head. This must be an important social event for her.
+~
+2 262144 500 A 6
+65 -20 -20 65d8+2954 7d8+34
+7000 0
+7 7 5 0 1048576 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#10050
+mint julep~
+a mint julep~
+A small drink decorated by a sprig of mint tempts your thirst.
+~
+use~
+17 0 16385 0
+1 1 5 0
+2 1500 0
+E
+mint julep~
+Only the elite among gamblers drink this stuff.
+You sure are lucky to have some in your possession!~
+L
+1
+#10051
+racing whip~
+a braided leather racing whip~
+A braided leather racing whip lies here, coiled up on the ground. 
+~
+use~
+5 33554434 24577 369
+0 3 3 2
+0 200000 120000
+A
+46 1
+A
+2 2
+L
+75
+#10052
+diamond chain~
+a chain of black diamonds~
+A silver chain studded with black diamonds emits an alluring glow.
+~
+use~
+11 33554433 2049 324
+0 0 0 0
+4 50000 20000
+A
+50 2
+L
+70
+#10053
+blue velvet choker~
+a blue velvet choker with a metal clasp~
+A long velvet strip with a metal clasp lies crumpled on the ground.
+~
+use~
+11 33554464 5 2147484019
+0 0 0 0
+3 15000 10000
+A
+13 40
+A
+14 30
+L
+70
+#ROOMS
+#10050
+Off to the Races~
+    The path here appears to be a mosaic of rounded onyx stones, and each
+side is marked by a large pewter figurine of a running panther.  To the
+north a large set of double doors grabs your attention.  One of the doors
+is decorated with a flawless polished sign of engraved silver.
+~
+0 524288 1
+D0
+The doors are without a dent or scratch, which is quite impressive
+considering their size.~
+oaken double~
+1 0 10051
+E
+sign silver engraved~
+                    Welcome to Glyneth's Raceway
+
+Proper attire and a proper bankroll are highly recommended. 
+May you be blessed with a bit of luck and a lovely time.~
+S
+#10051
+Main Lobby~
+    Here people of all races crowd about, whispering furtively to each
+other - possibly tips about the potential winner of the upcoming race? 
+The floor is of smooth black marble and glows with a soft sheen.  Plush
+velvet couches are gathered around elegant oaken tables throughout the
+lobby, providing a place for gamblers to discuss their racing strategies. 
+Pictures of past champions adorn the walls, encircled by wide frames
+plated in solid gold.  Large double doors dominate the southern wall.  To
+the west you see a long white counter attended by employees of the
+raceway, and to the east you see a bar to accomodate the more elite
+gamblers in attendance.
+~
+0 524296 0
+D2
+The doors are without a dent or scratch, which is quite impressive
+considering their size.~
+oaken door~
+1 0 10050
+D1
+~
+~
+0 0 10052
+D3
+~
+~
+0 0 10053
+E
+pictures~
+Most of the pictures are the same size, except a large one in the center of the gallery.
+Its frame encircles a copper colored panther, and beneath the picture a gold
+plaque reads, 'Parthetariat'.~
+S
+#10052
+Glyneth's Lounge~
+    Lush carpet of dark green and velvet chairs of navy blue lend to the
+warm though somewhat pompous atmosphere of this lounge.  Ladies in
+evening gowns flirt with men in finely tailored suits as they sip on mint
+juleps.  A massive window takes up the entire north wall, providing the
+lounge's patrons with a lovely view of the racetrack.  Gazing out at the
+track, you see a few panthers of various sizes and colors warming up for
+the next race.  A shapely woman in a red dress attends the bar counter
+along the eastern wall.  Bottles of bourbon line the shelves behind her,
+giving you the sense that selection is lacking around here.
+~
+0 524312 0
+D3
+~
+~
+0 0 10051
+S
+#10053
+Betting Counter~
+    An immaculate counter of white spans the length of this room. 
+Attendants are stationed at various points along the counter, recording
+bets of the customers who have been waiting patiently in line.  A crowd
+is gathered before a huge chart adorning the eastern wall.  Upon closer
+inspection, you note that it lists the statistics of the panthers
+involved in the upcoming race.  More and more people crowd into the room
+to place their bets; the next race must be beginning soon.  The north
+wall is open to the outside, where grandstands line the southern stretch
+of the track.
+~
+0 524296 0
+D1
+~
+~
+0 0 10051
+D0
+~
+~
+0 0 10054
+S
+#10054
+The Grandstand~
+   A broad expanse of seating is becoming quickly filled by the crowd
+that filters in.  If you'd like a good seat, you'd better claim one soon! 
+Just in front of the grandstand, benches line the siderail of the dirt
+raceway.  You notice a young boy and girl fighting over who gets the last
+open spot on these benches.  Just beyond the siderail, a massive black
+panther dashes by, driven on by a small elven jockey with long blond
+hair.
+~
+0 524288 1
+D2
+~
+~
+0 0 10053
+D3
+~
+~
+0 0 10055
+D1
+~
+~
+0 0 10056
+S
+#10055
+The Grandstand~
+   A broad expanse of seating is becoming quickly filled by the crowd
+that filters in.  If you would like a good seat, you'd better claim one
+soon!  Just in front of the grandstand, benches line the siderail of the
+dirt raceway.  To your west, you see a small arena where jockeys mount
+their panthers and head out to the track for the next race. The arena is
+left open to the raceway on its northern end.
+~
+0 524288 1
+D1
+~
+~
+0 0 10054
+D3
+~
+~
+0 0 10057
+S
+#10056
+The Grandstand~
+   A broad expanse of seating is becoming quickly filled by the crowd
+that filters in.  If you would like a good seat, you'd better claim one
+soon!  Just in front of the grandstand, benches line the siderail of the
+dirt raceway.  Small children crowd onto the benches, filling every last
+spot.  Just beyond the siderail, a fair skinned elven jockey leads his
+young, toned panther to the outer edge of the track.  Children stand on
+the benches, leaning over the siderail to talk to the jockey and pet his
+sleek grey steed.
+~
+0 524288 1
+D3
+~
+~
+0 0 10054
+S
+#10057
+A Small Arena~
+    A few anxious jockeys rush to hop onto their panthers as the call to
+post is made.  Trainers yell out their last reminders from the meeting
+area to the south.  Jockey silks and panther hides combine to form a
+rainbow of colors, adding to the charged atmosphere of the area.  One
+pale yellow panther utters a growl of readiness, strutting proudly as her
+jockey leads her onto the track to the north.
+~
+0 0 2
+D1
+~
+~
+0 0 10055
+D0
+~
+~
+0 0 10058
+D2
+~
+~
+0 0 10071
+S
+#10058
+Bend in the Racetrack~
+    This track is huge!  It sure is a good thing the panthers have to
+race on it and not you.  A quick scan down the length of the track
+reveals quite a bit of activity - some jockeys show their steeds to the
+crowd, and some get tossed from their errant panthers in a hopeless
+attempt to warm up for the race.  Wait a minute, is that a house you see
+alongside the track to the east?  Just past the curious building, a tall
+red post marks the location of the finish line.
+~
+0 0 2
+D2
+~
+~
+0 0 10057
+D0
+~
+~
+0 0 10059
+D1
+~
+~
+0 0 10069
+S
+#10059
+The Racetrack~
+    The ground here is extremely soft.  It's no surprise to you really,
+once you consider how many massive panther paws have stirred it up time
+and time again.  The inner side of the rail is decorated by splashes of
+displaced dirt, and the length of the track is accentuated by the
+occasional torn piece of silk or broken racing whip.
+~
+0 0 2
+D2
+~
+~
+0 0 10058
+D0
+~
+~
+0 0 10060
+S
+#10060
+Bend in the Racetrack~
+   Thankfully, the constant chatter seems to fade as you put some
+distance between yourself and the grandstands.  However, things are far
+from peaceful here.  A quick scan along the length of the track reveals
+quite a bit of activity - some jockeys fire their panthers up by urging
+them to full speed, and some get tossed from the more delinquent panthers
+in a hopeless attempt to warm up for the race.  
+~
+0 0 2
+D2
+~
+~
+0 0 10059
+D1
+~
+~
+0 0 10061
+S
+#10061
+The Racetrack~
+    The ground here is extremely soft.  It's no surprise to you really,
+once you consider how many massive panther paws have stirred it up time
+and time again.  The inner side of the rail is decorated by splashes of
+displaced dirt, and the length of the track is accentuated by the
+occasional torn piece of silk or broken racing whip.
+~
+0 0 2
+D1
+~
+~
+0 0 10062
+D3
+~
+~
+0 0 10060
+S
+#10062
+The Racetrack~
+    The ground here is extremely soft.  It's no surprise to you really,
+once you consider how many massive panther paws have stirred it up time
+and time again.  The inner side of the rail is decorated by splashes of
+displaced dirt, and the length of the track is accentuated by the
+occasional torn piece of silk or broken racing whip.
+~
+0 0 2
+D3
+~
+~
+0 0 10061
+D1
+~
+~
+0 0 10063
+S
+#10063
+The Racetrack~
+    The ground here is extremely soft.  It's no surprise to you really,
+once you consider how many massive panther paws have stirred it up time
+and time again.  The inner side of the rail is decorated by splashes of
+displaced dirt, and the length of the track is accentuated by the
+occasional torn piece of silk or broken racing whip.
+~
+0 0 2
+D3
+~
+~
+0 0 10062
+D1
+~
+~
+0 0 10064
+S
+#10064
+Bend in the Racetrack~
+    You try to convince yourself that you're supposed to be on this
+track, as no exits are within the reaches of your gaze.  It's a rather
+impossible task to achieve, however, as all other people within the metal
+side rails wear brightly colored silks.  Perhaps you should find a
+similar outfit so you fit in, or maybe you should just find a way back to
+where you belong.
+~
+0 0 2
+D3
+~
+~
+0 0 10063
+D2
+~
+~
+0 0 10065
+S
+#10065
+The Racetrack~
+    The ground here is extremely soft.  It's no surprise to you really,
+once you consider how many massive panther paws have stirred it up time
+and time again.  The inner side of the rail is decorated by splashes of
+displaced dirt, and the length of the track is accentuated by the
+occasional torn piece of silk or broken racing whip.
+~
+0 0 2
+D0
+~
+~
+0 0 10064
+D2
+~
+~
+0 0 10066
+S
+#10066
+Bend in the Racetrack~
+   You look to the south and see the large window of Glyneth's lounge. 
+You see some people crowded at the window and wave happily in their
+direction.  You squint your eyes, as you try to look closer.  Well, they
+sure have some nerve!  Why are they laughing at you??
+~
+0 0 2
+D0
+~
+~
+0 0 10065
+D3
+~
+~
+0 0 10067
+S
+#10067
+The Gates~
+    This appears to be where the next race will begin.  Scrolls of paper
+rest on the ground just outside the rail, and you figure they are
+probably the notes of judges who try to assure that the races are fair. 
+With the way they're left abandoned, though, you can't help but wonder
+about the validity of such fairness.  After a look around you,  you note
+the finish line off to the west, and the large window of a lounge to the
+southeast.
+~
+0 0 2
+D1
+~
+~
+0 0 10066
+D3
+~
+~
+0 0 10068
+S
+#10068
+The Finish Line~
+    The crowd behind the rail seems thickest at this point.  A large red
+post marks this as the finishing point of all panther races.  To the
+northeast a solitary building seems to stand watch over the entire dirt
+track, and to the north a veritable fountain of beautiful yellow roses
+catches both your eye and your nose alike.
+~
+0 0 2
+D1
+~
+~
+0 0 10067
+D3
+~
+~
+0 0 10069
+D0
+~
+~
+0 0 10070
+S
+#10069
+The Racetrack~
+    The ground here is extremely soft.  It's no surprise to you really,
+once you consider how many massive panther paws have stirred it up time
+and time again.  A house borders the northern rail of the track.  That
+seems rather odd, what would a house be doing out here?
+~
+0 0 2
+D1
+~
+~
+0 0 10068
+D3
+~
+~
+0 0 10058
+D0
+This door is colored a warm shade of red.~
+red door~
+3 0 10082
+S
+#10070
+The Winner's Circle~
+    Cascades of yellow roses adorn every portion of the rail encircling
+this area.  Unlike the dirt that makes up the rest of the track, this
+circle is carpeted by lush green grass.  Everything about this area seems
+to be meticulously well kept, right down to the ground beneath your feet.
+~
+0 0 2
+D2
+~
+~
+0 0 10068
+S
+#10071
+Meeting Area~
+   This area is devoted to providing trainers and jockeys with a last
+place to exchange tips and tactics before the race.   A small building
+marks the eastern edge of the area, and you see a large stable to the
+south.
+~
+0 0 2
+D0
+~
+~
+0 0 10057
+D1
+~
+~
+0 0 10072
+D2
+~
+~
+0 0 10073
+S
+#10072
+Dressing Room~
+   This room is abandoned, as all of the jockeys are heading out onto the
+track for the upcoming race.  Lockers line each of the four walls,
+containing a dizzying array of jockey silks.  Each pattern of silks
+represents a different stable.  Many of these stables bring their
+panthers long distances from the far corners of the realms, just for a
+chance to compete.  From here you can only return the way you came.
+~
+0 8 0
+D3
+~
+~
+0 0 10071
+S
+#10073
+Glyneth's Stable~
+    Here is where the trainers keep their panthers when they are not
+racing.  A long aisleway is lined on both sides with numerous stalls,
+many of them occupied by panthers who are resting up for their next
+chance to prove their worth.  The floor consists of soft dirt, and the
+scents of liniment and cats waft in the air.  Even so, the stable appears
+to be kept extremely clean.
+~
+0 8 0
+D0
+~
+~
+0 0 10071
+D1
+~
+~
+0 0 10074
+D3
+~
+~
+0 0 10075
+D2
+~
+~
+0 0 10076
+S
+#10074
+A Panther Stall~
+    Although this stall is unoccupied, it looks as though it hasn't been
+that way for long.  An unfinished piece of meat is heaped into the back
+corner, next to a metal trough of water.  This panther must be one of
+higher stature, as its trainer has provided it with a plush floor mat to
+sleep on.
+~
+0 8 0
+D3
+~
+~
+0 0 10073
+S
+#10075
+A Panther Stall~
+    You take a couple steps and trip over an oversized cat toy.  As you
+regain your balance, you look about to see the scattered remnants of a
+cut of meat and an empty water trough.  The walls are spotless, save an
+occasional claw mark here or there.  The damage makes you wonder...  who
+would want to ride a creature with such capabilities for destruction?
+~
+0 8 0
+D1
+~
+~
+0 0 10073
+S
+#10076
+Glyneth's Stable~
+    Here is where the trainers keep their panthers when they are not
+racing.  A long aisleway is lined on both sides with numerous stalls,
+many of them occupied by panthers who are resting up for their next
+chance to prove their worth.  The floor consists of soft dirt, and the
+scents of liniment and cats waft in the air.  Even so, the stable appears
+to be kept extremely clean.
+~
+0 8 0
+D0
+~
+~
+0 0 10073
+D1
+~
+~
+0 0 10077
+D3
+~
+~
+0 0 10078
+D2
+~
+~
+0 0 10079
+S
+#10077
+A Panther Stall~
+    Although this stall is unoccupied, it looks as though it hasn't been
+that way for long.  An unfinished piece of meat is heaped into the back
+corner, next to a metal trough of water.  A large red ribbon adorns the
+door, suggesting that this panther gets some extra special care.
+~
+0 8 0
+D3
+~
+~
+0 0 10076
+S
+#10078
+A Panther Stall~
+    Although this stall is unoccupied, it looks as though it hasn't been
+that way for long.  An unfinished piece of meat is heaped into the back
+corner, next to a metal trough of water.  Other than the provided
+necessities, this stall looks unusually bare.
+~
+0 8 0
+D1
+~
+~
+0 0 10076
+S
+#10079
+Glyneth's Stable~
+    Here is where the trainers keep their panthers when they are not
+racing.  A long aisleway is lined on both sides with numerous stalls,
+some of them occupied by panthers who are resting up for their next
+chance to prove their worth.  The floor consists of soft dirt, and the
+scents of liniment and cats waft in the air.  Even so, the stable appears
+to be kept extremely clean.
+~
+0 8 0
+D0
+~
+~
+0 0 10076
+D1
+~
+~
+0 0 10080
+D3
+~
+~
+0 0 10081
+S
+#10080
+Parthetariat's Stall~
+    Unlike the soft dirt that lines the floor of the other stalls, this
+stall is lined with plush black carpet.  In one corner, the carpet looks
+to be torn by razor sharp claws.  In the other corner, a prime cut of
+meat adorns a silver platter.  Next to the platter is an incredibly large
+saucer, filled with an unidentifiable dark liquid.
+~
+0 8 0
+D3
+~
+~
+0 0 10079
+S
+#10081
+A Panther Stall~
+    Although this stall is unoccupied, it looks as though it hasn't been
+that way for long.  An unfinished piece of meat is heaped into the back
+corner, next to a metal trough of water.  The dirt floor looks incredibly
+agitated, perhaps this is home to one of the more high strung panthers?
+~
+0 8 0
+D1
+~
+~
+0 0 10079
+S
+#10082
+Glyneth's House~
+    What an unusual location for a house!  You pause in disbelief, but
+your eyes soon affirm for you what your mind could not.  Hardwood floors
+frame the delightful rug beneath your feet.  Oversized plush chairs are
+in each corner of this main room, and a table at the room's center is
+covered with edible delights.  Just beyond the table, a spiral staircase
+leads upwards.
+~
+0 8 0
+D2
+This door is colored a warm shade of red.~
+red door~
+3 0 10069
+D4
+~
+~
+0 0 10083
+S
+#10083
+Glyneth's Loft~
+    As you climb up into the simple though elegantly furnished loft, the
+resoning behind Glyneth's choice of location becomes clear to you. 
+Windows line all of the walls, providing an uninhibited view of the
+entire track.  You're certain you've just found the best seats around,
+now if only you could be certain that you wouldn't be caught here without
+an invitation...  The only way out is down the spiral staircase that led
+you here.
+~
+0 8 0
+D5
+~
+~
+0 0 10082
+S
+#LAYOUT
+10050 1 536 400 586 450
+10051 1 465 400 515 450
+10052 1 465 475 515 525
+10053 1 465 323 515 373
+10054 1 394 323 444 373
+10055 1 394 246 444 296
+10056 1 394 399 444 449
+10057 1 394 172 444 222
+10058 1 319 172 369 222
+10059 1 244 172 294 222
+10060 1 173 172 223 222
+10061 1 173 247 223 297
+10062 1 173 322 223 372
+10063 1 173 398 223 448
+10064 1 173 472 223 522
+10065 1 246 472 296 522
+10066 1 319 472 369 522
+10067 1 319 398 369 448
+10068 1 319 324 369 374
+10069 1 319 246 369 296
+10070 1 245 324 295 374
+10071 1 465 172 515 222
+10072 1 465 245 515 295
+10073 1 538 172 588 222
+10074 1 538 247 588 297
+10075 1 538 100 588 150
+10076 1 612 172 662 222
+10077 1 612 248 662 298
+10078 1 612 100 662 150
+10079 1 686 172 736 222
+10080 1 686 247 736 297
+10081 1 686 100 736 150
+10082 1 244 246 294 296
+10083 1 100 322 150 372
+~
+#SHOPS
+#10050
+10050
+0
+0
+0
+0
+1.4
+0.5
+0
+0
+0
+0
+0
+%s You can't sell what you ain't got.~
+%s You can have whatever you'd like, so long as it's a mint julep.~
+%s Try somebody who cares.~
+%s Sorry, but I just can't afford it right now.~
+%s Go win some money on the races first.~
+%s That'll be %d gold. Enjoy!~
+%s Here you go.~
+1
+0
+10050
+0
+10052
+0
+24
+0
+0
+#ZONE
+#10050
+Glyneth's Raceway~
+10099 30 2
+* AUTHOR: Epona, email: foxsara1@msu.edu, AIM: CranberryMadness
+*                      Two (initially closed) unlocked doors in this area - main entrance and house entrance
+D 0     10050     0     1    door leading north from entrance to lobby
+D 0     10051     2     1    door leading south from lobby to entrance
+D 0     10069     0     1    door leading north from track to Glyneth's house
+D 0     10082     2     1    door leading south from Glyneth's house to track
+*                      The following mobile is my only shopkeeper. (Bartender)
+M 0     10050     1     10052    Zaryna
+G 1     10050     9999          mint julep
+*                      The following mobiles load objects from my items section. (Ordered by room vnum)
+M 0     10053     1     10070    young jockey
+E 1     10051     0     17    racing whip
+M 0     10052     1     10080    Parthetariat
+E 1     10053     0     3    blue velvet choker
+M 0     10051     1     10083    Glyneth
+E 1     10052     0     13    diamond chain
+G 2     10050     9999          mint julip
+*                      All other mobiles do not load items. (Ordered by room vnum)
+M 0     10059     3     10050    woman gambler
+M 0     10062     12     10050    man gambler
+M 0     10062     12     10050    man gambler
+M 0     10059     3     10055    woman gambler
+M 0     10062     12     10055    man gambler
+M 0     10062     12     10055    man gambler
+M 0     10060     2     10055    fat trainer
+M 0     10059     3     10056    woman gambler
+M 0     10062     12     10056    man gambler
+M 0     10062     12     10056    man gambler
+M 0     10056     1     10058    dwarven jockey
+M 0     10055     4     10059    racer panther
+M 0     10061     4     10059    human jockey
+M 0     10057     1     10060    gnomish jockey
+M 0     10055     4     10061    racer panther
+M 0     10061     4     10061    human jockey
+M 0     10058     1     10064    elven jockey
+M 0     10055     4     10065    racer panther
+M 0     10061     4     10065    human jockey
+M 0     10055     4     10067    racer panther
+M 0     10061     4     10067    human jockey
+M 0     10060     2     10071    fat trainer
+M 0     10054     1     10075    female panther
+M 0     10063     4     10083    gossiper lady
+M 0     10063     4     10083    gossiper lady
+*                      General Notes:
+*                      Overall, the area is good aligned: 500-700 align
+*                      Mobile levels fall in the range of 65-80
+*                      Gold on mobiles ranges from 5k-12k. 
+*                      The only civilized part of the track is the part which would be intended for the public. (Front building and grandstands)
+*                      The front building is indoors, the grandstands are outdoors.
+*                      All other areas are of field terrain and outdoors, excluding the dressing room, Glyneth's house and the stable. (Indoors)
+*                      As for the logistics of having jockeys on panthers as mobiles, I took the carni knights approach. 1 mobile, with the panther in the view.
+S
