@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:30 $
-*  $Revision: 1.21 $
+*  $Date: 1998/12/27 22:15:45 $
+*  $Revision: 1.22 $
 */
 #include "config.h"
 
@@ -248,6 +248,8 @@ void do_consecrate(char_data* ch, char* args, int cmd)
 	;
     else
     {
+	print_log("%s consecrating %s (%ld)",
+		  GET_NAME(ch), rp->name, rp->number);
 	consecrate*	e = new consecrate(ch, false);
 	e->process(0);
     }
@@ -271,6 +273,8 @@ void do_desecrate(char_data* ch, char* args, int cmd)
 	;
     else
     {
+	print_log("%s desecrating %s (%ld)",
+		  GET_NAME(ch), rp->name, rp->number);
 	consecrate*	e = new consecrate(ch, true);
 	e->process(0);
     }
