@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/12/15 22:13:46 $						  *
-*  $Revision: 1.8 $							  *
+*  $Date: 1999/03/12 02:57:38 $						  *
+*  $Revision: 1.9 $							  *
  */
 
 #include "config.h"
@@ -153,6 +153,9 @@ int path_dir(int room_nr, track_path* path)
 
     if(path->victim)
     {
+	if(path->victim->mob_act & ACT_LURKER)
+	    return -1;
+
 	if(path->victim->in_room == room_nr)
 	    return -1;
 	

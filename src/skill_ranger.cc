@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/02/19 23:12:14 $
-*  $Revision: 1.55 $
+*  $Date: 1999/03/05 06:56:13 $
+*  $Revision: 1.56 $
 */
 #include "config.h"
 
@@ -797,7 +797,11 @@ int track(struct char_data *ch)
     if (vict ? ch->in_room == vict->in_room
 	: ch->in_room == ch->hunt_info->dest)
     {
-	send_to_char("##You have found your target!\n\r",ch);
+	if(vict->mob_act & ACT_LURKER)
+	    send_to_char("##You have lost the trail!\n\r", ch);
+	else
+	    send_to_char("##You have found your target!\n\r",ch);
+
     killtrack:
 	if(ch->hunt_info)
 	    ClearHunt(ch);
