@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/03/24 08:08:50 $
-*  $Revision: 1.31 $
+*  $Date: 1997/04/07 17:33:01 $
+*  $Revision: 1.32 $
 ************************************************************************* */
 
 #include "config.h"
@@ -821,12 +821,12 @@ void do_quaff(struct char_data *ch, char *argument, int cmd)
     }
   
     if (!IS_IMMORTAL(ch)) {
-	if (GET_COND(ch,FULL)>20) {
+	if (GET_COND(ch,FULL)>22) {
 	    act("Your stomach can't contain anymore!",FALSE,ch,0,0,TO_CHAR);
 	    return;
 	} else {
-	    if(GET_COND(ch, FULL) != -1)
-		GET_COND(ch, FULL)+=1;
+	    if(GET_COND(ch, FULL) != -1 && (number(1, 2) == 2))
+		GET_COND(ch, FULL) += 1;
 	}
     }
 
