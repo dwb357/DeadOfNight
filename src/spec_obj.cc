@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 17:31:01 $
-*  $Revision: 1.16 $
+*  $Date: 1996/12/06 08:06:35 $
+*  $Revision: 1.17 $
 */
 #include "config.h"
 
@@ -25,6 +25,8 @@
 #include "periodic.h"
 #include "occur.h"
 #include "recept.h"
+#include "util_mem.h"
+#include "sblock.h"
 
 /* ********************************************************************
 *  Special procedures for objects                                     *
@@ -564,4 +566,132 @@ int atm_machine(struct obj_data* rp, struct char_data *ch,
     }
 
     return TRUE;
+}
+
+class book_data : public mem_debug {
+public:
+    book_data(int vnum);
+    ~book_data(void);
+
+    void	read(char_data* ch, const char* name, const char* arg);
+
+private:
+    int		iChapCount;
+    sstring_t**	iChapText;
+};
+
+int book(struct obj_data* obj, struct char_data *ch,
+	 OccurType type, int cmd, const void *args, SpecialProc *sp)
+{
+    switch(type) {
+    case occurCreate:		// read in the book and built it's index
+	sp->extra = (long) new book_data(virt_object(obj->item_number));
+	break;
+	
+    case occurDelete:		// release our extra structures
+	delete (book_data*) sp->extra;
+	break;
+
+    case occurCommand:
+    {
+	struct obj_data*	target;
+	char			name[MAX_INPUT_LENGTH];
+	const char*		arg = one_argument((const char*) args, name);
+
+	if(cmd == 63 &&		// "read"
+	   (target = get_obj_in_list_vis(ch, name, ch->carrying)) &&
+	   (target == obj)) {
+	    ((book_data*) sp->extra)->read(ch, name, arg);
+	    return TRUE;
+	}
+    }
+
+    default:
+	return FALSE;
+    }
+
+    return TRUE;
+}
+
+book_data::book_data(int vnum) {
+    char		buf[256];
+    FILE*		fp;
+    sstring_t**		chapters = 0;
+    int			max = 0, cnt = 1;
+    string_block	sb;
+    string_block	titles;
+    bool		titled = false;
+
+    snprintf(buf, sizeof(buf), "books/%d", vnum);
+    
+    if(!(fp = fopen(buf, "r"))) {
+	print_log("Can't open book datafile: %s", buf);
+	CREATE(iChapText, sstring_t*, 1);
+	iChapText[0] = ss_make("You seem to have found an empty book");
+	iChapCount = 1;
+	return;
+    }
+
+    while(fgets(buf, sizeof(buf), fp)) {
+	if(!strcmp(buf, "#\n")) {
+	    if(titled) {
+		if(cnt >= max) {
+		    if((max += 10) <= 10) {
+			CREATE(chapters, sstring_t*, max);
+		    } else {
+			RECREATE(chapters, sstring_t*, max);
+		    }
+		}
+		chapters[cnt++] = sb.make_string();
+		sb.empty();
+		titled = false;
+	    }
+	} else {
+	    if(!titled) {
+		titled = true;
+		titles.printf("%2d.  %s\r", cnt, buf);
+	    }
+
+	    sb.append(buf);
+	    sb.append("\r");
+	}
+    }
+
+    if(titled) {
+	if(cnt >= max) {
+	    if((max += 10) <= 10) {
+		CREATE(chapters, sstring_t*, max);
+	    } else {
+		RECREATE(chapters, sstring_t*, max);
+	    }
+	}
+	chapters[cnt++] = sb.make_string();
+	sb.empty();
+    }
+
+    chapters[0] = titles.make_string();
+    iChapCount = cnt;
+    iChapText = chapters;
+
+    fclose(fp);
+}
+
+book_data::~book_data(void) {
+    for(int i = 0 ; i < iChapCount ; ++i)
+	ss_free(iChapText[i]);
+    FREE(iChapText);
+}
+
+void book_data::read(char_data* ch, const char* name, const char* arg) {
+    int	idx = atoi(arg);
+    
+    if(idx < 0 || idx > iChapCount)
+	idx = 0;
+
+    send_to_char(ss_data(iChapText[idx]), ch);
+
+    if(idx == 0)
+       print_ch(ch, 
+		"\n\rTo read a chapter type \"read %s <chapter>\"\n\r",
+		name);
 }

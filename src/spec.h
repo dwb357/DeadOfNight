@@ -6,9 +6,9 @@
 #endif
 
 /*
-*  $Author: dwb $
-*  $Date: 1996/11/30 17:31:00 $
-*  $Revision: 1.18 $
+*  $Author: egreen $
+*  $Date: 1997/03/08 09:08:03 $
+*  $Revision: 1.19 $
 */
 
 /*  structures */
@@ -224,6 +224,8 @@ int obj_hero_ring(struct obj_data* targ, struct char_data *ch,
 int Fountain(struct obj_data* targ,  struct char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int atm_machine(struct obj_data* targ,  struct char_data *ch,
+		OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int book(struct obj_data* targ,  struct char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
     /* rooms */

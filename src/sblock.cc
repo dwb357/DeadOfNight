@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/06/08 22:42:01 $
-*  $Revision: 1.3 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:16 $
+*  $Revision: 1.4 $
 */
 
 #include "config.h"
@@ -15,6 +15,24 @@
 
 string_block::string_block(void)
 {
+    data = 0;
+    empty();
+}
+
+string_block::~string_block(void)
+{
+    if(data)
+    {
+	FREE(data);
+	data = NULL;
+    }
+}
+
+void string_block::empty(void)
+{
+    if(data)
+	FREE(data);
+
     size = 50;
     CREATE(data, char, size);
     *data = '\0';
@@ -60,17 +78,12 @@ int string_block::printf(const char* fmt, ...)
     return len;
 }
 
-string_block::~string_block(void)
-{
-    if(data)
-    {
-	FREE(data);
-	data = NULL;
-    }
-}
-
-
 int string_block::is_empty(void)
 {
     return !cur;
+}
+
+sstring_t* string_block::make_string(void)
+{
+    return ss_make(data);
 }

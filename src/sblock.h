@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/06/08 22:42:01 $
-*  $Revision: 1.3 $
+*  $Author: dwb $
+*  $Date: 1996/12/17 03:02:19 $
+*  $Revision: 1.4 $
 */
 
 /* string blocks */
@@ -19,6 +19,9 @@ public:
     int printf(const char* fmt, ...);
     void page_string(char_data *ch);
     int is_empty(void);
+
+    sstring_t* make_string(void);
+    void empty(void);
 
 private:
     int			size;
