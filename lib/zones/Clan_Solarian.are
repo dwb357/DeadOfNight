@@ -383,7 +383,7 @@ L 0     30806     99          limit solarian potion green refresh
 L 0     30807     99          limit solarian recall scroll
 L 0     30808     99          limit solarian scroll blank
 X 0     30800     30800          solarian charter
-O 0     99     30800     30800    solarian charter load
+O 0     30800     99     30800    solarian charter load
 L 0     30800     99
 S
 #SHOPS
