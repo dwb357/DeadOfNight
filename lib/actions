@@ -54,7 +54,7 @@ You giggle.
 $n giggles.
 #
 
-29 0 5
+29 0 0
 You shake your head.
 $n shakes $s head.
 You shake $S hand.
@@ -84,7 +84,7 @@ ARRRRRRRRRRGH!!!!!
 $n screams loudly!
 #
 
-34 0 5
+34 0 0
 Do you feel uncomfortable?
 #
 You comfort $M.
@@ -149,7 +149,7 @@ No.. they aren't here..
 I'm sorry, friend, but that's impossible.
 #
 
-53 0 5
+53 0 0
 Waaaaah..
 $n bursts into tears.
 You cry on $S shoulder.
@@ -169,7 +169,7 @@ You can't poke someone who's not here !.
 You poke yourself in the ribs, feeling very silly.
 $n pokes $mself in the ribs, looking very sheepish.
 
-96 0 5
+96 0 0
 Accuse who??
 #
 You look accusingly at $M.
@@ -179,7 +179,7 @@ Accuse somebody who's not even there ??
 You accuse yourself.
 $n seems to have a bad conscience.
 
-97 0 6
+97 0 0
 You grin evilly.
 $n grins evilly.
 You give $M an evil grin.
@@ -190,7 +190,7 @@ You grin to yourself.
 $n grins evilly to $sself.
 
 
-98 0 5
+98 0 0
 You bow deeply.
 $n bows deeply.
 You bow before $M.
@@ -245,7 +245,7 @@ You flip head over heels.
 $n flips head over heels.
 #
 
-113 0 5
+113 0 0
 Who needs to be fondled ?
 #
 You fondly fondle $M.
@@ -265,7 +265,7 @@ You gasp in astonishment.
 $n gasps in astonishment.
 #
 
-116 0 5
+116 0 0
 You glare at nothing in particular.
 $n glares around $m.
 You glare icily at $M.
@@ -280,7 +280,7 @@ You groan loudly.
 $n groans loudly.
 #
 
-118 0 5
+118 0 0
 Whom do you wish to grope ??
 #
 Well, what sort of noise do you expect here ?
@@ -425,7 +425,7 @@ Where, what, how, WHO ???
 You squeeze yourself - try to relax a little !
 $n squeezes $mself.
 
-139 0 5
+139 0 0
 You stare at the sky.
 $n stares at the sky.
 You stare dreamily at $N, completely lost in $S eyes..
@@ -440,7 +440,7 @@ Strut your stuff.
 $n struts proudly.
 #
 
-141 0 5
+141 0 0
 Thank you too.
 #
 You thank $N heartily.
@@ -475,7 +475,7 @@ Your wiggle your bottom.
 $n wiggles $s bottom.
 #
 
-146 0 5
+146 0 0
 Have you got something in your eye ?
 $n winks suggestively.
 You wink suggestively at $N.
@@ -589,7 +589,7 @@ You dream of better times.
 $n looks absent-minded, his eyes staring into space.
 #
 
-182 1 5
+182 1 0
 Take it easy now! count to ten, very slowly.
 $n grits $s teeth and fumes with rage.
 You stare at $M, fuming.
@@ -644,7 +644,7 @@ The noggin has to be available first, doughhead.
 You bonk yourself on the head.
 $n bonks $mself on the head.
 
-262 0 5
+262 0 0
 You flirt around, displaying your hardware.
 $n flirts around in front of you, making you nervous.
 You flirt with $M.
@@ -679,7 +679,7 @@ DUH WHO?
 You duh to yourself.
 $n duh's to $sself.
 
-266 0 5
+266 0 0
 You expose yourself!
 $n opens their coat and exposes $sself!
 You show your goods to $M.
@@ -753,7 +753,7 @@ You howl at the moon.
 $n howls like a wolf!
 #
 
-279 0 5
+279 0 0
 You bum around.
 $n bums around.
 You try to bum some change from $M
@@ -763,7 +763,7 @@ Never around when needed.
 You feel bummed out.
 $n is all bummed out.
 
-280 0 5
+280 0 0
 You ignore your surroundings.
 $n ignores his surroundings.
 You ignore $M.
@@ -863,7 +863,7 @@ No one here by that name to spank!
 You spank yourself! You are SO BAD!
 $n spanks $sself what a massochist!
 
-293 0 5
+293 0 0
 You look startled!
 $n is startled!
 You startle $M!
@@ -873,7 +873,7 @@ Startle who?
 You startle yourself!
 $n startles $sself, what a strange person.
 
-294 0 5
+294 0 7
 You tackle the ground!
 $n tackles the ground!
 You tackle $M! What a player!
@@ -963,7 +963,7 @@ Beep who?
 You beep yourself on the nose.
 $n beeps $sself on the nose.
 
-309 0 5
+309 0 0
 You apologize.
 $n apologizes.
 You apologize to $M
@@ -1015,7 +1015,7 @@ $n cheers for $sself!!
 
 316 0 0
 You caress nothing!
-$n caresses $s sexual organ.
+$n caresses $mself.
 You caress $M gently.
 $n caresses $N gently.
 $n caresses your body, running their hands up and down.
@@ -1083,7 +1083,7 @@ Cheer up!
 You express your feelings of what a sad individual you are.
 $n expresses $s feelings that $e is oh so sad...
  
-410 0 4
+410 0 0
 Who do you wish to salute?
 #
 You salute $N.
@@ -1093,7 +1093,7 @@ Brown-nosing don't do no good if they ain't here.
 Want a medal or a monument?
 $n takes out a mirror and salutes $mself.  Good morning, General!
 
-411 0 5
+411 0 0
 Who do you wish to moon?
 #
 You moon $S
@@ -1113,12 +1113,12 @@ Only a moron like you could mispell their name
 You ARE a MORON  !!!!!!!!!!!!!!!!!!!!!!!
 $n thinks that $e is a MORON!!! At least $e can admit it.
 
-413 0 7
+413 0 0
 You shout 'Yabba Dabba Do!!!!!!!'.
 $n thinks that $e is Fred Flintstone.
 #
 
-430 1 5
+430 1 0
 You assume the crash position.
 $n assumes the crash position.
 You assume the crash position as far away from $N as possible.
@@ -1128,7 +1128,7 @@ Oops, they've already crashed and burned!
 You feel an impending doom.
 $n crouches in fear like a big cry baby.
 
-438 0 5
+438 0 0
 You agree completely.
 $n agrees completely.
 You agree completely with $N.
