@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/13 21:56:21 $
-*  $Revision: 1.55 $
+*  $Author: smith $
+*  $Date: 2001/04/16 09:01:44 $
+*  $Revision: 1.56 $
  ************************************************************************* */
 
 #include "config.h"
@@ -452,7 +452,7 @@ bool saves_spell(struct char_data *ch,
       return(TRUE);
   }
 
-  save = max(1, save);
+  save = min(max(5, save), 95);
   
   while(tries-- > 0)
   {
