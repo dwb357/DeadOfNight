@@ -243,8 +243,9 @@
 
 /* The following defs are for room_data  */
 
-#define NOWHERE    -1    /* nil reference for room-database      */
-#define AUTO_RENT  -2    /* other special room, for auto-renting */
+#define NOWHERE    -1		// nil reference for room-database
+#define AUTO_RENT  -2		// other special room, for auto-renting
+#define CRASH_RENT -3		// saved by the panic saver
 
 /* Bitvector For 'room_flags' */
 
