@@ -3,9 +3,9 @@
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/28 03:20:31 $
-*  $Revision: 1.74 $
+*  $Author: dwb $
+*  $Date: 1996/06/04 21:01:40 $
+*  $Revision: 1.75 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2986,16 +2986,7 @@ void do_purge(struct char_data *ch, char *argument, int cmd)
 	{
 	    next_v = vict->next_in_room;
 	    if(!IS_PC(vict))
-	    {
-		BEGIN_ACTOR(vict)
-		{
-		    purge_char(vict);
-		}
-		ACTOR_FAILED
-		{
-		}
-		END_ACTOR;
-	    }
+		purge_char(vict);
 	}
       
 	for (obj = real_roomp(ch->in_room)->contents; obj; obj = next_o) 
@@ -3010,13 +3001,14 @@ void do_purge(struct char_data *ch, char *argument, int cmd)
 
 void purge_char(struct char_data* vict)
 {
-  if(vict->orig)
-    do_return(vict, "", 0);
-  
-  close_socket(vict->desc);
-  vict->desc = 0;
-
-  extract_char(vict);
+    BEGIN_ACTOR(vict)
+    {
+	if(vict->orig)
+	    do_return(vict, "", 0);
+    
+	extract_char(vict);
+    }
+    END_ACTOR;
 }
 
 /* Give pointers to the five abilities */
