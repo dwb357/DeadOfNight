@@ -315,7 +315,7 @@ S
 On the floor~
 You stand at the bottom of the shaft.  The room has a door to the east.
 ~
-0 524 0
+0 8 0
 D1
 ~
 ~
@@ -328,7 +328,7 @@ city lies exposed to your eyes.  Verdant fields surround the city and
 lend it a cultured look.  How can this be?  How can a city this size lay
 undiscovered for so long....
 ~
-0 520 0
+0 8 0
 D3
 ~
 ~
@@ -343,7 +343,7 @@ Inside the shaft room~
 You reenter the room with the odd contraption and stand inside the
 basket.  Be patient.
 ~
-0 524 -1 0 10588 2 5 0
+0 8 -1 0 10588 2 5 0
 D1
 ~
 ~
@@ -353,7 +353,7 @@ S
 You are ascending~
 You feel relieved to know you are heading back towards the surface.
 ~
-0 520 -1 0 10583 2 5 0
+0 8 -1 0 10583 2 5 0
 S
 #10589
 Descending towards the fields~
@@ -363,7 +363,7 @@ fields from here, but you cannot make out what they are.  A huge ball
 that burns as bright as the sun hovers directly over the city.  You
 wonder if it ever goes out.
 ~
-0 1049100 0
+0 8 0
 D4
 ~
 ~
@@ -379,7 +379,7 @@ You can see humanoid figures using farm implements in the fields.  You
 decide to cut across one corner of a field to get to a road leading
 towards the city.
 ~
-0 1049100 0
+0 0 2
 D2
 ~
 ~
@@ -395,7 +395,7 @@ Tall grain like grasses wave gently in an odd breeze.  The air smells
 clean and salty, much like that coming off an ocean.  Here and there you
 see a farmer. 
 ~
-0 520 0
+0 0 2
 D3
 ~
 ~
@@ -411,7 +411,7 @@ You can see the road up ahead.  Occasionally a farmer will stop for a
 moment to look at you curiously, then gets back to his work.  The smells
 of a large city tantalize your nose.
 ~
-0 520 0
+0 0 2
 D2
 ~
 ~
@@ -432,7 +432,7 @@ another field, similar to the wheat field you just left.  To the north is
 a city gate.  Towers line the walls, yet the city is somehow
 non-threatening.
 ~
-0 524808 0
+0 524288 2
 D3
 ~
 ~
@@ -447,7 +447,7 @@ Approaching the gate~
 As you approach the gate, you notice the guards are not elves.  They seem
 to be some sort of crystalline statue .
 ~
-0 524808 0
+0 524288 2
 D2
 ~
 ~
@@ -616,7 +616,7 @@ The stream starts to get a tad larger as you follow it.  You hear a sound
 like that of a river up ahead.  You wonder if this might be a tributary
 of a larger river.
 ~
-0 13 0
+0 9 0
 D3
 ~
 ~
@@ -632,7 +632,7 @@ The stream you have been following empties into a large river here.  You
 get an odd feeling that something isn't right.  Is the river flowing
 uphill?  Nah, that's too odd.  The river runs to the south.
 ~
-0 9 0
+0 1 2
 D3
 ~
 ~
@@ -647,7 +647,7 @@ The raging river~
 The river is a raging torrent around you.  Odd fish-like things jump and
 play here.
 ~
-0 9 6
+0 1 6
 D0
 ~
 ~
@@ -662,7 +662,7 @@ The raging river~
 The river is a raging torrent around you.  Odd fish-like things jump and
 play here.
 ~
-0 9 6
+0 1 6
 D0
 ~
 ~
@@ -677,7 +677,7 @@ Daylight!~
 The river emerges from a cave into bright sunlight.  You try to squint
 and see what is ahead of you.  You hear a dull roar ahead.
 ~
-0 4 6
+0 0 6
 D0
 ~
 ~
@@ -760,7 +760,7 @@ S
 Approaching a forest~
 You are approaching a well tended forest.  You wonder who tends it.
 ~
-0 4 3
+0 0 3
 D3
 ~
 ~
