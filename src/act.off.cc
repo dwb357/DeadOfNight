@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:18 $
-*  $Revision: 1.23 $
+*  $Date: 1998/11/05 01:33:20 $
+*  $Revision: 1.24 $
  ************************************************************************* */
 
 #include "config.h"
@@ -59,6 +59,10 @@ void do_hit(struct char_data *ch, char *argument, int cmd)
     else if (IS_PC(victim) && (GET_MAX_LEVEL(ch) < 5)) 
     {
 	send_to_char("You can not attack players until you reach level 5.\n\r", ch);
+    }
+    else if (IS_IMMORTAL(victim) && !IS_IMMORTAL(ch))
+    {
+	send_to_char("Leave the gods alone.\n\r", ch);
     }
     else if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master == victim)) 
     {
