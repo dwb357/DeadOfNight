@@ -1,44 +1,4 @@
 #ROOMS
-#7659
-Main Room~
-As you walk into the secret attic of the Midgaard Tower, you look and see
-the emblem of the Mortals Clan.  You see a door to the north which bears
-the symbol of the five annointed.  This room has a large main table in
-the centre, with chairs around it.  This could very well be where the
-clan will meet to discuss future expansion.
-~
-0 584 0
-D0
-~
-~
-3 0 7660
-E
-symbol~
-You look at this ornate symbol.  It is a pentagram, circumscribed by a
-circle.  It may seem evil, but for the colored point, the colors of "The
-Five".  The five colors form a sort of rainbow, from white, to blue, to
-green, to red, to orange.
-~
-E
-table~
-This table is old, and well worn, and is obviously a leftover from the
-Midgaard Tower.  Carved into it, are many pictures and initials.  The
-chairs surrounding the table are made of the same type of wood, but are
-very clean, and look quite new.
-~
-S
-#7660
-Room of the Annointed~
-Are you positive that you should be here?  This is the room in which "The
-Five" meet to discuss the fate of the clan.  A granite table sits in the
-center of the room, bearing the symbol of the annointed.
-~
-0 584 0
-D2
-~
-~
-3 0 7659
-S
 #MOBILES
 #OBJECTS
 #7600
