@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:06 $
-*  $Revision: 1.14 $
+*  $Date: 1999/06/07 03:08:18 $
+*  $Revision: 1.15 $
 */
 
 #include <stdio.h>
@@ -15,13 +15,13 @@
 #include "spells.h"
 #include "comm.h"
 #include "engine.h"
+#include "utils.h"
 #include "utility.h"
 #include "spell_proc.h"
 #include "multiclass.h"
 #include "act.h"
 #include "handler.h"
 #include "magicutils.h"
-#include "utils.h"
 #include "interp.h"
 #include "channels.h"
 

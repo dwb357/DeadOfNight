@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:45 $
-*  $Revision: 1.15 $
+*  $Date: 1999/03/05 06:56:12 $
+*  $Revision: 1.16 $
 */
 
 #include "config.h"
@@ -17,6 +17,7 @@
 #include "modify.h"
 #include "util_mem.h"
 #include "sblock.h"
+#include "utils.h"
 #include "utility.h"
 #include "comm.h"
 #include "util_str.h"

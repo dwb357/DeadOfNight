@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/08/04 00:24:21 $
-*  $Revision: 1.12 $
+*  $Date: 1999/03/05 06:56:08 $
+*  $Revision: 1.13 $
  ************************************************************************* */
 
 #include "config.h"
@@ -23,6 +23,7 @@
 #include "race.h"
 #include "constants.h"
 #include "multiclass.h"
+#include "utils.h"
 #include "utility.h"
 #include "db.h"
 #include "fight.h"

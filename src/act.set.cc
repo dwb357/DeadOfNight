@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/02/16 06:08:28 $
-*  $Revision: 1.37 $
+*  $Date: 1999/03/05 06:56:02 $
+*  $Revision: 1.38 $
 */
 
 #include "config.h"
@@ -16,6 +16,7 @@
 #endif
     
 #include "structs.h"
+#include "utils.h"
 #include "comm.h"
 #include "sstring.h"
 #include "util_str.h"
@@ -23,7 +24,6 @@
 #include "utility.h"
 #include "find.h"
 #include "util_mem.h"
-#include "utils.h"
 
 #define MAX_NAME_LEN	20
 

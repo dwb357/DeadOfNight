@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:45 $
-*  $Revision: 1.6 $
+*  $Date: 1999/03/05 06:56:12 $
+*  $Revision: 1.7 $
 ************************************************************************* */
 
 #include "config.h"
@@ -20,11 +20,11 @@
     
 #include "structs.h"
 #include "comm.h"
+#include "utils.h"
 #include "utility.h"
 #include "signals.h"
 #include "process.h"
 #include "ringlog.h"
-#include "utils.h"
 #include "act.h"
 #include "db.h"
 

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:56 $
-*  $Revision: 1.31 $
+*  $Date: 1999/03/05 06:56:06 $
+*  $Revision: 1.32 $
 */
 
 #include "config.h"
@@ -14,9 +14,9 @@
 #endif
 
 #include "structs.h"
+#include "utils.h"
 #include "utility.h"
 #include "track.h"
-#include "utils.h"
 #include "occur.h"
 #include "handler.h"
 #include "spelltab.h"

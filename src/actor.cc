@@ -2,13 +2,14 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/01/09 22:37:55 $
-*  $Revision: 1.6 $
+*  $Date: 1999/03/05 06:56:03 $
+*  $Revision: 1.7 $
 */
 
 #include "config.h"
 #include "structs.h"
 #include "actor.h"
+#include "utils.h"
 #include "utility.h"
 #include "ringlog.h"
 

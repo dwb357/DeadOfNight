@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/12 03:35:35 $
-*  $Revision: 1.51 $
+*  $Date: 1999/03/05 06:56:17 $
+*  $Revision: 1.52 $
  */
 
 #include "config.h"
@@ -22,9 +22,9 @@
 #include "eng_procs.h"
 #include "util_mem.h"
 #include "cmdtab.h"
+#include "utils.h"
 #include "utility.h"
 #include "util_str.h"
-#include "utils.h"
 #include "multiclass.h"
 #include "fight.h"
 #include "db.h"

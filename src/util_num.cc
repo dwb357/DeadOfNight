@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/06/06 23:05:06 $						  *
-*  $Revision: 1.5 $							  *
+*  $Date: 1999/06/06 23:34:20 $						  *
+*  $Revision: 1.6 $							  *
 */
 
 #include "config.h"
@@ -13,6 +13,7 @@
 #endif
 
 #include "structs.h"
+#include "utils.h"
 #include "utility.h"
 
 /* creates a random number in interval [from;to] */

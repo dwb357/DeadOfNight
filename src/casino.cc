@@ -7,8 +7,8 @@ J. Hendrickson
 
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:03 $
-*  $Revision: 1.4 $
+*  $Date: 1998/04/20 19:02:43 $
+*  $Revision: 1.5 $
 
 ******************************************************************/
 
@@ -21,10 +21,10 @@ J. Hendrickson
 
 #include "structs.h"
 #include "comm.h"
+#include "utils.h"
 #include "utility.h"
 #include "util_str.h"
 #include "interp.h"
-#include "utils.h"
 
 #define BLACKJACK 2629		/* Room to play black jack in. */
 #define MAX_BLACKJACK 10	/* Max number of Blackjack players */

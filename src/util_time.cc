@@ -2,8 +2,8 @@
 *  Copyright (C) 1996 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/01/05 01:15:18 $						  *
-*  $Revision: 1.4 $							  *
+*  $Date: 1999/03/05 06:56:18 $						  *
+*  $Revision: 1.5 $							  *
 */
 
 #include <sys/time.h>
@@ -14,6 +14,7 @@
 #include "comm.h"
 #include "util_str.h"
 #include "util_time.h"
+#include "utils.h"
 #include "utility.h"
 
 struct timeval timediff(struct timeval a, struct timeval b)

@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:10 $
-*  $Revision: 1.16 $
+*  $Date: 1999/03/17 04:25:23 $
+*  $Revision: 1.17 $
  */
 
 #include "config.h"
@@ -12,9 +12,9 @@
 
 #include "structs.h"
 #include "newsaves.h"
+#include "utils.h"
 #include "utility.h"
 #include "multiclass.h"
-#include "utils.h"
 #include "spelltab.h"
 
 /* positive extraMods makes the save easier, decreasing

@@ -2,8 +2,8 @@
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/03/22 23:47:45 $
-*  $Revision: 1.5 $
+*  $Date: 1999/03/05 06:56:10 $
+*  $Revision: 1.6 $
  */
 
 #include "config.h"
@@ -15,6 +15,7 @@
 
 #include "structs.h"
 #include "parse.h"
+#include "utils.h"
 #include "utility.h"
 #include "util_str.h"
 #include "util_mem.h"
