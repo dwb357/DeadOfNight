@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/05/20 07:10:16 $						  *
-*  $Revision: 1.61 $							  *
+*  $Date: 1996/05/23 20:26:09 $						  *
+*  $Revision: 1.62 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1048,7 +1048,7 @@ void RoomLoad( struct char_data *ch, int start, int end, const char *fname)
     int found = FALSE, x;
     long vnum;
     char buf[256], *ptr;
-    struct room_data *rp, dummy;
+    struct room_data *rp, *dummy;
   
     sprintf(buf, "world/%s", fname ? fname : GET_IDENT(ch));
     
@@ -1080,7 +1080,7 @@ void RoomLoad( struct char_data *ch, int start, int end, const char *fname)
 		    found = TRUE;
       
 		if ((rp=real_roomp(vnum)) == 0) { /* empty room */
-		    CREATE(rp, struct room_data, 1);
+		    rp = new room_data;
 		    room_enter(vnum, rp);
 		    send_to_char("+",ch);
 		} else {
@@ -1100,9 +1100,10 @@ void RoomLoad( struct char_data *ch, int start, int end, const char *fname)
 	    {
 		send_to_char(".",ch);
 		/*  read w/out loading */
-		dummy.number = vnum;
-		load_one_room(fp, &dummy);
-		cleanout_room(&dummy);
+		dummy = new room_data;
+		dummy->number = vnum;
+		load_one_room(fp, dummy);
+		delete dummy;
 	    }
 	}
 	else if(!strncmp(ptr, "$~", 2))

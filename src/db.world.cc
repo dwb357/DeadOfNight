@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: egreen $
-*  $Date: 1996/05/03 06:35:19 $
-*  $Revision: 1.30 $
+*  $Date: 1996/05/17 20:34:31 $
+*  $Revision: 1.29 $
  */
 
 #include "config.h"
@@ -86,6 +86,7 @@ void cleanout_room(struct room_data *rp)
 	ss_free(exptr->description);
 	FREE(exptr);
     }
+    rp->ex_description = NULL;
 
     /* no dangling events */
     event_cancel(rp->tele_event, 1);
@@ -269,7 +270,6 @@ int load_one_room(FILE *fl, struct room_data *rp)
 	fprintf(stderr, "Byte count for this room[%d]: %d\n",rp->number,  bc);
 #endif
     total_bc += bc;
-    room_count++;
 
     OccurToRoom(rp, 0, occurCreate, 0, NULL);
     
@@ -309,7 +309,6 @@ void boot_world(const char* file)
 		continue;
 	    }
 	    rp = room_find_or_create(virtual_nr);
-	    bzero(rp, sizeof(*rp));
 	    rp->number = virtual_nr;
 	    load_one_room(fl, rp);
 	}
@@ -992,8 +991,8 @@ struct room_data *room_find_or_create(int key)
   rv = real_roomp(key);
   if (rv)
     return rv;
-  
-  CREATE(rv, struct room_data, 1);
+
+  rv = new room_data;
 
   room_enter(key, rv);
 
@@ -1033,8 +1032,7 @@ int room_remove(int key)
    room_db[key] = 0;
 #endif
 
-   if (tmp)
-     FREE(tmp);
+   delete tmp;
 
    return(0);
 }
@@ -1105,8 +1103,7 @@ void purge_rooms(void)
 	    
 	    while(rp->contents)
 		extract_obj(rp->contents);
-	    cleanout_room(room_db[i]);
-	    FREE(rp);
+	    delete rp;
 	}
     }
 }
@@ -1129,3 +1126,110 @@ void SetObjectLevel(struct obj_data* obj, int level)
 	proto->level = level;
 }
 
+
+void free_dir(struct room_direction_data *dir)
+{
+    if(dir->general_description)
+	FREE(dir->general_description);
+    if(dir->keyword)
+	FREE(dir->keyword);
+
+    FREE(dir);
+}
+
+
+void free_extra_descr(struct extra_descr_data *extra)
+{
+    ss_free(extra->keyword);
+    ss_free(extra->description);
+
+    FREE(extra);
+}
+
+
+room_data::room_data(void)
+{
+    int i;
+
+    
+    number = -1;
+    zone = -1;
+    sector_type = 0;
+    
+    river_dir = 0;
+    river_speed = 0;
+    
+    light = 0;
+    
+    moblim = 0;
+    
+    tele_mask = 0;
+    
+    tele_time = 0;
+    tele_targ = 0;
+    tele_cnt = 0;
+    tele_event = NULL;
+    river_event = NULL;
+    
+    name = NULL;
+    description = NULL;
+    ex_description = NULL;
+    for(i = 0; i < 6; i++)
+	dir_option[i] = NULL;
+    room_flags = 0;
+
+    specials = NULL;
+
+    contents = NULL;
+    people = NULL;
+    mob_count = 0;
+    pcs_in_room = 0;
+    
+    lurkers = 0;
+    deaths = NULL;
+
+    room_count++;
+}
+
+
+room_data::~room_data(void)
+{
+    int i;
+    struct extra_descr_data *ptr, *next_one;
+    mob_death *md;
+    
+    if(tele_event)
+	event_cancel(tele_event, 1);
+    if(river_event)
+	event_cancel(river_event, 1);
+    
+    if(name)
+	FREE(name);
+    if(description)
+	FREE(description);
+
+    for(ptr = ex_description ; ptr ; ptr = next_one)
+    {
+	next_one = ptr->next;
+	free_extra_descr(ptr);
+    }
+
+    for(i = 0; i < 6; i++)
+	if(dir_option[i])
+	    free_dir(dir_option[i]);
+
+    /* free the special proc structures */
+    while(SpecialProc* proc = specials)
+    {
+	specials = proc->next;
+	FREE(proc);
+    }
+
+    while((md = deaths) != NULL)
+    {
+	deaths = md->next;
+	FREE(md);
+    }
+
+    room_count--;
+}

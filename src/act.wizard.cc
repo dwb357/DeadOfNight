@@ -3,9 +3,9 @@
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/05/22 22:05:02 $
-*  $Revision: 1.72 $
+*  $Author: egreen $
+*  $Date: 1996/05/24 04:40:54 $
+*  $Revision: 1.73 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2868,7 +2868,6 @@ static void purge_one_room(int rnum, struct room_data *rp, int *range)
 
   completely_cleanout_room(rp); /* clear out the pointers */
   room_remove(rnum);
-  room_count--;
 }
 
 void purge_char(struct char_data* vict);
@@ -3777,7 +3776,6 @@ void CreateOneRoom(dword loc_nr)
     char buf[256];
     
     rp = room_find_or_create(loc_nr);
-    bzero(rp, sizeof(*rp));
     
     rp->number = loc_nr;
     if (top_of_zone_table >= 0) {

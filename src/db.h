@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/22 05:34:31 $
-*  $Revision: 1.19 $
+*  $Date: 1996/05/24 04:40:55 $
+*  $Revision: 1.20 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -231,6 +231,8 @@ typedef void (*room_iterate_func)(int index, struct room_data* rd,
 void room_iterate(room_iterate_func func, void *cdata);
 int same_zone(struct char_data* ch, struct char_data* vict);
 int room_of_object(struct obj_data* obj);
+void free_dir(struct room_direction_data *dir);
+void free_extra_descr(struct extra_descr_data *extra);
 
 int getFreeAffSlot(struct obj_data* obj);
 

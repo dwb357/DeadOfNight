@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/22 05:34:34 $
-*  $Revision: 1.39 $
+*  $Date: 1996/05/24 04:40:59 $
+*  $Revision: 1.40 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -175,8 +175,12 @@ struct mob_death
 };
 
 /* ========================= Structure for room ========================== */
-struct room_data
+class room_data
 {
+public:
+    room_data(void);
+    ~room_data(void);
+    
     dword number;               /* Rooms number                       */
     word zone;			/* Room zone (for resetting)          */
     int sector_type;		/* sector type (move/hide)            */

@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/05/19 05:06:24 $
-*  $Revision: 1.26 $
+*  $Author: egreen $
+*  $Date: 1996/05/22 05:34:32 $
+*  $Revision: 1.27 $
 */
 
 #include "config.h"
@@ -697,9 +697,7 @@ obj_data::~obj_data(void)
     for(ptr = ex_description ; ptr ; ptr = next_one)
     {
 	next_one = ptr->next;
-	ss_free(ptr->keyword);
-	ss_free(ptr->description);
-	FREE(ptr);
+	free_extra_descr(ptr);
     }
 
     ss_free(char_name);

@@ -3,9 +3,9 @@
 *  Usage: Run-time modification (by users) of game variables              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/04/01 09:29:05 $
-*  $Revision: 1.9 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:34 $
+*  $Revision: 1.8 $
 ************************************************************************ */
 
 #include "config.h"
@@ -605,7 +605,7 @@ void do_edit(struct char_data *ch, char *arg, int cmd)
 	rp->dir_option[dir]->to_room = exroom;
       } else {
 	send_to_char("Deleting exit.\n\r",ch);
-	FREE(rp->dir_option[dir]);
+	free_dir(rp->dir_option[dir]);
 	rp->dir_option[dir] = 0;
 	return;
       }
