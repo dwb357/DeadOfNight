@@ -2,7 +2,7 @@
 #4250
 snake~
 the snake~
-A large dreadful snake.
+A large dreadful snake hisses angrily.
 ~
 It looks hungry.
 ~
@@ -21,7 +21,7 @@ F
 #4251
 snake~
 the green snake~
-A small green snake.
+A small green snake slithers across the rocks.
 ~
 It looks harmless.
 ~
@@ -40,7 +40,7 @@ F
 #4252
 centipede~
 the centipede~
-A small centipede.
+A small centipede crawls up the wall.
 ~
 It looks completely harmless.
 ~
@@ -57,7 +57,7 @@ F
 #4253
 kobold~
 the kobold~
-A ugly kobold.
+A ugly kobold drools hungrily.
 ~
 It looks ugly.
 ~
@@ -91,7 +91,7 @@ F
 #4255
 orc~
 the orc~
-A large orc, really mean.
+A large orc, really mean, glares at the room in general.
 ~
 He looks dreadful.
 ~
@@ -125,7 +125,7 @@ F
 #4257
 warrior~
 the warrior~
-A tall dangerous warrior. He has more scars than anyone you have seen before.
+A tall, dangerous warrior with lots of scars looks around fiercely.
 ~
 Well he looks like a strong, brainless fighter.
 ~
@@ -144,7 +144,7 @@ F
 #4258
 warrior~
 the warrior~
-A tall warrior.
+A tall warrior brandishes his blade.
 ~
 He seems to know his way with weapons.
 ~
@@ -286,8 +286,8 @@ mage~
 the mage~
 A small intelligent looking mage is standing here.
 ~
-It looks like he knows his way with the magic. His IQ makes almost any
-dikumud player look stupid..
+It looks like he knows his way with the magic.  His IQ makes almost any
+mud player look stupid...
 ~
 39 8 -400 A 0
 10 12 12 80 2d2+6
@@ -304,7 +304,7 @@ F
 #4267
 troll~
 the troll~
-A large mean-looking troll is here.
+A large, mean-looking troll is here.
 ~
 Well, he looks dangerous!
 ~
@@ -321,7 +321,7 @@ F
 #4268
 snake~
 the snake~
-A large green snake, looks like a guardian for an evil force.
+A large green snake looks like a guardian for an evil force.
 ~
 You see a evil creature.
 ~
@@ -376,7 +376,7 @@ F
 #4271
 warrior~
 a warrior~
-A human warrior is here. He has a evil grin in his face.
+A human warrior is here.  He has a evil grin in his face.
 ~
 He doesn't look friendly at all...
 ~
@@ -469,7 +469,7 @@ A
 #4252
 battle axe~
 a battle axe~
-A battle axe rests here
+A battle axe rests here.
 ~
 ~
 5 0 8193 107
@@ -505,7 +505,7 @@ A small silver vial rests here.
 #4256
 body~
 a body~
-A halfways decayed body of a goblin.
+A halfway decayed body of a goblin stinks up the room.
 ~
 ~
 15 0 1 0
@@ -532,7 +532,7 @@ A purple potion is here.
 #4259
 helmet metal~
 a metal helmet~
-A metal helmet in here.
+A metal helmet is here.
 ~
 ~
 9 0 16401 73
@@ -565,7 +565,7 @@ A
 #4262
 scroll identify~
 a scroll which reads "ysafg"~
-A scroll which reads "ysafg", it looks very fragile and quite old.
+Here is a scroll which reads "ysafg" - it looks very fragile and quite old.
 ~
 ~
 2 0 1 0
@@ -573,9 +573,9 @@ A scroll which reads "ysafg", it looks very fragile and quite old.
 1 1500 500
 #ROOMS
 #4250
-The hills~
-  You are on a path leading north, small hills surround you.
-You feel the forces of evil approach you from the north. 
+The Hills~
+  You are on a path leading north and west.  Small hills surround you. 
+You feel the forces of evil from the north. 
 ~
 27 0 4
 D0
@@ -588,8 +588,8 @@ D3
 0 0 3089
 S
 #4251
-The hills~
-  You are on a small path leading north, dark threatening hills surround
+The Hills~
+  You are on a small path leading north.  Dark threatening hills surround
 you to almost all sides.
 ~
 27 0 4
@@ -603,9 +603,9 @@ D2
 0 -1 4250
 S
 #4252
-End of the path~
-  The path stops here, to the north is a single mountain and around
-you are some threatening hills.  There is a dark cave to the north.
+End of the Path~
+  The path leads away from the single mountain to the north, winding
+around some threatening hills.  There is a dark cave to the north.
 ~
 27 4 4
 D0
@@ -618,11 +618,11 @@ D2
 0 0 4251
 S
 #4253
-The cave~
-  You are in a cave, to the south you sense fresh air.  To the north
-a small tunnel continues into the mountain. 
+The Cave~
+  You are in a cave.  To the south you sense fresh air.  To the north a
+small tunnel continues into the mountain. 
 ~
-27 9 2
+27 9 0
 D0
 ~
 ~
@@ -633,11 +633,11 @@ D2
 0 0 4252
 S
 #4254
-The tunnel~
-  You force your way through a small tunnel, to you south you sense
+The Tunnel~
+  You force your way through a small tunnel.  To you south you sense
 a little fresh air, and to the north the tunnel continues. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -648,11 +648,11 @@ D2
 0 0 4253
 S
 #4255
-The tunnel~
-  You are in a small tunnel, to the north there is a cave.  The tunnel
+The Tunnel~
+  You are in a small tunnel with a cave to the north.  The tunnel
 continues to the east. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -663,11 +663,11 @@ D1
 0 0 4256
 S
 #4256
-The tunnel~
-  You are in a small tunnel leading east-west.  The floor is covered
-by dust. 
+The Tunnel~
+  You are in a small tunnel leading east-west.  The floor is covered with
+dust. 
 ~
-27 9 3
+27 9 0
 D1
 ~
 ~
@@ -678,11 +678,11 @@ D3
 0 0 4255
 S
 #4257
-The tunnel~
+The Tunnel~
   You are in a tunnel, the tunnel continues to the south and to the
 west, to the north there is a cave. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -697,10 +697,10 @@ D3
 0 0 4256
 S
 #4258
-The tunnel~
-  You are in a small tunnel, the tunnel continues east. 
+The Tunnel~
+  You are in a small tunnel that continues east and north. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -711,11 +711,11 @@ D1
 0 0 4263
 S
 #4259
-The large cave~
-  You are in a large cave, the cave continues east and west, to the
-south you notice a small tunnel. 
+The Large Cave~
+  You are in a large cave that continues east and west.  To the south you
+notice a small tunnel. 
 ~
-27 9 2
+27 9 0
 D1
 ~
 ~
@@ -730,21 +730,21 @@ D3
 0 0 4266
 S
 #4260
-The large cave~
-  You are in the east end of the large cave. 
+The Large Cave~
+  You are in the east end of a large cave. 
 ~
-27 9 2
+27 9 0
 D3
 ~
 ~
 0 0 4259
 S
 #4261
-The cave~
-  You are in the south end of a cave, to the south you see a
-tunnel. You notice a large pile of bones in the corner. 
+The Cave~
+  You are in the south end of a cave.  To the south you see a tunnel. 
+You notice a large pile of bones in the corner. 
 ~
-27 9 2
+27 9 0
 D0
 ~
 ~
@@ -755,10 +755,10 @@ D2
 0 0 4257
 S
 #4262
-The tunnel~
-  You are in a north-south leading tunnel. 
+The Tunnel~
+  You are in a tunnel leading north-south. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -769,10 +769,10 @@ D2
 0 0 4258
 S
 #4263
-The tunnel~
+The Tunnel~
   You are in a tunnel leading north and west. 
 ~
-27 13 3
+27 13 0
 D0
 ~
 ~
@@ -783,10 +783,10 @@ D3
 0 0 4258
 S
 #4264
-The hole~
-  You are by a hole in the floor, exits are down or east. 
+The Hole~
+  You are by a hole in the floor.  There are exits down or east. 
 ~
-27 13 3
+27 13 0
 D1
 ~
 ~
@@ -797,11 +797,11 @@ D5
 0 0 4315
 S
 #4265
-The damp tunnel~
-  You are in a damp tunnel, your clothes feel wet.  The tunnel
-continues to the north, and to the east there is a large cave. 
+The Damp Tunnel~
+  You are in a damp tunnel - your clothes feel wet.  The tunnel continues
+to the north, and to the east there is a large cave. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -812,11 +812,11 @@ D1
 0 0 4266
 S
 #4266
-The large cave~
-  You are in the western part of the large cave, to the west you see
-a damp tunnel. 
+The Large Cave~
+  You are in the western part of a large cave.  To the west you see a
+tunnel. 
 ~
-27 9 2
+27 9 0
 D1
 ~
 ~
@@ -827,10 +827,10 @@ D3
 0 0 4265
 S
 #4267
-The damp tunnel~
-  You are in a damp tunnel, that leads west and south. 
+The Damp Tunnel~
+  You are in a damp tunnel that leads west and south. 
 ~
-27 9 3
+27 9 0
 D2
 ~
 ~
@@ -841,11 +841,11 @@ D3
 0 0 4264
 S
 #4268
-The cave~
-  You are in the north end of a cave.  To the east you see some
-tunnels which leads in many directions. 
+The Cave~
+  You are in the north end of a cave.  To the east you see some tunnels
+that lead in many directions. 
 ~
-27 9 2
+27 9 0
 D1
 ~
 ~
@@ -856,10 +856,10 @@ D2
 0 0 4261
 S
 #4269
-The many tunnels~
-  You are in a tunnel, that leads of in all directions. 
+The Many Tunnels~
+  You are in a tunnel that leads off in several directions. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -874,11 +874,11 @@ D3
 0 0 4268
 S
 #4270
-The tunnel~
-  You are in a north-south leading tunnel.  From the north you sense
-the fresh air! 
+The Tunnel~
+  You are in a tunnel leading north-south.  From the north you sense
+fresh air! 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -889,11 +889,11 @@ D2
 0 0 4263
 S
 #4271
-The smelly tunnel~
-  You are in a north-south leading tunnel, you see a small light to
-the north.  You notice a strange smell from the north.. 
+The Smelly Tunnel~
+  You are in a north-south leading tunnel.  You see a small light to
+the north.  You notice a strange smell from there also... 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -904,7 +904,7 @@ D2
 0 0 4269
 S
 #4272
-The cave~
+The Cave~
   You are in a cave that is filled with fresh air, you sense the wind
 blowing from the north.  To the south you see a small tunnel continue
 into the mountain. 
@@ -920,7 +920,7 @@ D2
 0 0 4270
 S
 #4273
-The light cave~
+The Light Cave~
   You are in a light cave, through a hole large above you, you see
 the sky.  A small tunnel to the south is the only way out.  You notice
 the source of the strange smell, all around you there is corpses from
@@ -933,7 +933,7 @@ D2
 0 0 4271
 S
 #4274
-The valley~
+The Valley~
   You are in a small valley, surrounded by hills and a mountain to
 the south.  In the mountain there is a cave.
 ~
@@ -944,11 +944,11 @@ D2
 0 0 4272
 E
 cave~
-Well it doesn't look nice, but it's the only way out..
+  Well it doesn't look nice, but it's the only way out.
 ~
 S
 #4275
-The tunnel~
+The Tunnel~
   You are in a tunnel, which turns here.  The tunnel continues to
 the east and the south. 
 ~
@@ -963,7 +963,7 @@ D2
 0 0 4278
 S
 #4276
-The tunnel~
+The Tunnel~
   You are in an east-west leading tunnel.  The tunnel is very narrow
 here. 
 ~
@@ -978,7 +978,7 @@ D3
 0 0 4275
 S
 #4277
-The tunnel~
+The Tunnel~
   You are in an east-west leading tunnel. 
 ~
 27 9 3
@@ -992,7 +992,7 @@ D3
 0 0 4276
 S
 #4278
-The tunnel~
+The Tunnel~
   You are at a turn, the tunnel continues north and east. 
 ~
 27 9 3
@@ -1006,7 +1006,7 @@ D1
 0 0 4279
 S
 #4279
-The light cave~
+The Light Cave~
   You are in a cave, there is a large fire that lights the entire
 cave, to the west a tunnel leads off while to the east is the rest
 of the cave. 
@@ -1022,9 +1022,9 @@ D3
 0 0 4278
 S
 #4280
-The light cave.~
+The Light Cave~
   You are in a cave, there is a large fire that lights the entire
-cave. To the east there is a tunnel and to the west is the rest of
+cave.  To the east there is a tunnel and to the west is the rest of
 the cave. 
 ~
 27 9 3
@@ -1038,7 +1038,7 @@ D3
 0 0 4279
 S
 #4281
-Tunnel bend~
+Tunnel Bend~
   You are in a tunnel which bends to the south.  There is an
 illuminated cave to the west. 
 ~
@@ -1053,7 +1053,7 @@ D3
 0 0 4280
 S
 #4282
-Tunnel bend~
+Tunnel Bend~
   You are in a tunnel which bends to the north.  There is an
 illuminated cave to the west. 
 ~
@@ -1068,12 +1068,12 @@ D3
 0 0 4283
 S
 #4283
-East side of cave~
+East Side of the Cave~
   You are in the east side of a large cave.  There is a large fire
-burning in the middle of the cave.  There is a tunnel to the east
-and the rest of the cave to the west. 
+burning in the middle of the cave.  There is a tunnel to the east and the
+rest of the cave is to the west. 
 ~
-27 9 3
+27 9 0
 D1
 ~
 ~
@@ -1084,11 +1084,10 @@ D3
 0 0 4286
 S
 #4284
-The tunnel bend~
-  You are in a tunnel which bends to the south.  There are exits to
-the east and south. 
+Tunnel Bend~
+  You are in a tunnel which bends to the south and to the east.
 ~
-27 13 3
+27 13 0
 D1
 ~
 ~
@@ -1099,12 +1098,12 @@ D2
 0 0 4290
 S
 #4285
-West side of cave~
+West Side of the Cave~
   You are in the west side of a large cave.  There is a large fire
-burning in the middle of the cave.  There is a tunnel to the west
-and the rest of the cave to the east. 
+burning in the middle of the cave.  There is a tunnel to the west and the
+rest of the cave is to the east. 
 ~
-27 9 3
+27 9 0
 D1
 ~
 ~
@@ -1115,11 +1114,11 @@ D3
 0 0 4284
 S
 #4286
-The large cave~
-  You are in the middle of a large cave.  The is a large fire burning
-in front of you.  The cave extends to the east and west. 
+The Large Cave~
+  You are in the middle of a large cave.  The is a large fire burning in
+front of you.  The cave extends to the east and west. 
 ~
-27 8 2
+27 8 0
 D1
 ~
 ~
@@ -1130,11 +1129,11 @@ D3
 0 0 4285
 S
 #4287
-Hidden tunnel~
-  You are in a small tunnel hidden in the maze.  The maze is to the
-south and there is a smaller passage to the east. 
+Hidden Tunnel~
+  You are in a small tunnel hidden in the maze.  The maze is to the south
+and there is a smaller passage to the east. 
 ~
-27 9 3
+27 9 0
 D1
 ~
 ~
@@ -1145,11 +1144,11 @@ D2
 0 0 4297
 S
 #4288
-The small tunnel~
-  You are in a small tunnel that quickly gets smaller to the west.
-To the east is a larger tunnel. 
+The Small Tunnel~
+  You are in a small tunnel that quickly gets smaller to the west.  To
+the east is a larger tunnel. 
 ~
-27 9 3
+27 9 0
 D1
 ~
 ~
@@ -1160,11 +1159,11 @@ D3
 0 0 4277
 S
 #4289
-The tunnel~
-  You are in a tunnel, only exit is west - Only exit, well there is
+The Tunnel~
+  You are in a tunnel whose only exit is west.  Only exit, well there is
 also a hole in the ceiling. 
 ~
-27 9 3
+27 9 0
 D3
 ~
 ~
@@ -1175,11 +1174,10 @@ D4
 0 0 4300
 S
 #4290
-The maze~
-  You are in a maze of small damp tunnels.  Exits lead in all
-directions. 
+The Maze~
+  You are in a maze of small damp tunnels.  Exits lead in all directions. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -1198,11 +1196,10 @@ D3
 0 0 4290
 S
 #4291
-The maze~
-  You are in a maze of small damp tunnels.  Exits lead in all
-directions. 
+The Maze~
+  You are in a maze of small damp tunnels.  Exits lead in all directions. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -1221,11 +1218,10 @@ D3
 0 0 4290
 S
 #4292
-The maze~
-  You are in a maze of small damp tunnels.  Exits lead in all
-directions. 
+The Maze~
+  You are in a maze of small damp tunnels.  Exits lead in all directions. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -1248,11 +1244,10 @@ D5
 0 0 4450
 S
 #4293
-The maze~
-  You are in a maze of small damp tunnels.  Exits lead in all
-directions. 
+The Maze~
+  You are in a maze of small damp tunnels.  Exits lead in all directions. 
 ~
-27 9 2
+27 9 0
 D0
 ~
 ~
@@ -1271,11 +1266,10 @@ D3
 0 0 4292
 S
 #4294
-The maze~
-  You are in a maze of small damp tunnels.  Exits lead in all
-directions. 
+The Maze~
+  You are in a maze of small damp tunnels.  Exits lead in all directions. 
 ~
-27 9 2
+27 9 0
 D0
 ~
 ~
@@ -1294,11 +1288,10 @@ D3
 0 0 4293
 S
 #4295
-The maze~
-  You are in a maze of small damp tunnels.  Exits lead in all
-directions. 
+The Maze~
+  You are in a maze of small damp tunnels.  Exits lead in all directions. 
 ~
-27 9 2
+27 9 0
 D0
 ~
 ~
@@ -1317,11 +1310,10 @@ D3
 0 0 4290
 S
 #4296
-The maze~
-  You are in a maze of small damp tunnels.  Exits lead in all
-directions. 
+The Maze~
+  You are in a maze of small damp tunnels.  Exits lead in all directions. 
 ~
-27 9 2
+27 9 0
 D0
 ~
 ~
@@ -1340,11 +1332,10 @@ D3
 0 0 4295
 S
 #4297
-The maze~
-  You are in a maze of small damp tunnels.  Exits lead in all
-directions. 
+The Maze~
+  You are in a maze of small damp tunnels.  Exits lead in all directions. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -1363,10 +1354,10 @@ D3
 0 0 4296
 S
 #4298
-Bend in secret tunnel~
-  The secret tunnel bends to the south here. 
+Bend in the Secret Tunnel~
+  The secret tunnel bends to the south and to the west from here. 
 ~
-27 9 3
+27 9 0
 D2
 ~
 ~
@@ -1377,12 +1368,12 @@ D3
 0 0 4287
 S
 #4299
-The end of the tunnel~
-  You are at the end of the secret tunnel in the maze.  There is a
-gate to the east.  It is rusty but looks used.  It also looks quite
-strong. If you had the right key you could get through. 
+The End of the Tunnel~
+  You are at the end of the secret tunnel in the maze.  There is a gate
+to the east.  It is rusty but looks used.  It also looks quite strong. 
+If you had the right key you could get through. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -1393,11 +1384,11 @@ gate~
 33 0 4032
 S
 #4300
-The tunnel~
-  Suddenly you feel that the tunnel leads slightly down..  The only
-exits are to the west, and down..... 
+The Tunnel~
+  Suddenly you feel that the tunnel leads slightly down.  The only exits
+are to the west, and down...
 ~
-27 13 3
+27 13 0
 D3
 ~
 ~
@@ -1408,11 +1399,11 @@ D5
 0 0 4289
 S
 #4301
-The long tunnel~
-  You are in a long east-west leading tunnel.  The tunnel is quite
-wide at this point. 
+The Long Tunnel~
+  You are in a long tunnel leading east-west.  The tunnel is quite wide
+at this point. 
 ~
-27 9 3
+27 9 0
 D1
 ~
 ~
@@ -1423,11 +1414,11 @@ D3
 0 0 4302
 S
 #4302
-The long tunnel~
-  You are in a long east-west leading tunnel.  The tunnel becomes
-narrow to the west. 
+The Long Tunnel~
+  You are in a long tunnel leading east-west.  The tunnel becomes narrow
+to the west. 
 ~
-27 9 3
+27 9 0
 D1
 ~
 ~
@@ -1438,11 +1429,11 @@ D3
 0 0 4303
 S
 #4303
-The long tunnel~
-  You are in a long east-west leading tunnel.  The tunnel is quite
-narrow at this point.  You notice a small hole leading south. 
+The Long Tunnel~
+  You are in a long tunnel leading east-west.  The tunnel is quite narrow
+at this point.  You notice a small hole leading south. 
 ~
-27 9 3
+27 9 0
 D1
 ~
 ~
@@ -1457,22 +1448,22 @@ D3
 0 0 4304
 S
 #4304
-The long tunnel~
-  You are in a long east-west leading tunnel.  The tunnel starts sloping
+The Long Tunnel~
+  You are in a long tunnel leading east-west.  The tunnel starts sloping
 down towards the east.
 ~
-27 9 3
+27 9 0
 D1
 ~
 ~
 0 0 4303
 S
 #4305
-The golden cave~
-  You are in a giant cave, all the walls are shining with a soft
-golden light.  The cave continues to the south and west. 
+The Golden Cave~
+  You are in a giant cave; all the walls are shining with a soft golden
+light.  The cave continues to the south and west. 
 ~
-27 8 1
+27 8 0
 D2
 ~
 ~
@@ -1483,17 +1474,16 @@ D3
 0 0 4306
 E
 light gold golden~
-It looks good, but as you look closely you notice that it has no
-value.
+  It looks good, but as you look closely you notice that it has no value.
 ~
 S
 #4306
-The golden cave~
-  You are in a giant cave, all the walls are shining with a soft
-golden light.  The cave continues to the south and east, to the north
-i a narrow tunnel. 
+The Golden Cave~
+  You are in a giant cave; all the walls are shining with a soft golden
+light.  The cave continues to the south and east, while to the north is a
+narrow tunnel. 
 ~
-27 8 1
+27 8 0
 D0
 ~
 ~
@@ -1508,16 +1498,16 @@ D2
 0 0 4309
 E
 light gold golden~
-It looks good, but as you look closely you realize that it has no
+  It looks good, but as you look closely you realize that it has no
 value.
 ~
 S
 #4307
-The passage~
-  You are in a small passage, it leads south, to the west is a golden
+The Passage~
+  You are in a small passage leading south.  To the west is a golden
 cave. 
 ~
-27 9 3
+27 9 0
 D2
 ~
 ~
@@ -1528,12 +1518,12 @@ D3
 0 0 4308
 S
 #4308
-The golden cave~
-  You are in a giant cave, all the walls are shining with a soft
-golden light.  The cave continues to the north and west, east from
-you there is a small passage. 
+The Golden Cave~
+  You are in a giant cave; all the walls are shining with a soft golden
+light.  The cave continues to the north and west, and east from you there
+is a small passage. 
 ~
-27 8 1
+27 8 0
 D0
 ~
 ~
@@ -1548,16 +1538,15 @@ D3
 0 0 4309
 E
 light gold golden~
-It looks good, but as you look closely you notice that it has no
-value.
+  It looks good, but as you look closely you notice that it has no value.
 ~
 S
 #4309
-The golden cave~
-  You are in a giant cave, all the walls are shining with a soft
-golden light.  The cave continues to the south, east and north. 
+The Golden Cave~
+  You are in a giant cave; all the walls are shining with a soft golden
+light.  The cave continues to the south, east and north. 
 ~
-27 8 1
+27 8 0
 D0
 ~
 ~
@@ -1572,16 +1561,15 @@ D2
 0 0 4314
 E
 light gold golden~
-It looks good, but as you look closely you notice that it has no
-value.
+  It looks good, but as you look closely you notice that it has no value.
 ~
 S
 #4310
-The hole~
-  You are standing by a large hole in the floor, when you looks down
-into the darkness you feel frightened. 
+The Hole~
+  You are standing by a large hole in the floor.  When you look down you
+can see the darkness of another cavern. 
 ~
-27 77 3
+27 77 0
 D3
 ~
 ~
@@ -1592,15 +1580,15 @@ D5
 0 0 4350
 E
 hole~
-It goes down. It looks dark down there...
+  It goes down. It looks dark down there...
 ~
 S
 #4311
-The tunnel~
-  You are in a small tunnel, it leads from east to the west.  There is
+The Tunnel~
+  You are in a small tunnel which leads from east to the west.  There is
 a small tunnel to the south. 
 ~
-27 9 3
+27 9 0
 D1
 ~
 ~
@@ -1615,10 +1603,10 @@ D3
 0 0 4312
 S
 #4312
-The tunnel~
-  You are in a larger tunnel, it leads from west to east. 
+The Tunnel~
+  You are in a larger tunnel, which leads from west to east. 
 ~
-27 9 3
+27 9 0
 D1
 ~
 ~
@@ -1629,10 +1617,10 @@ D3
 0 0 4316
 S
 #4313
-The passage~
-  You are in a passage that leads towards the south and north. 
+The Passage~
+  You are in a passage that leads to the south and north. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -1643,12 +1631,12 @@ D2
 0 0 4316
 S
 #4314
-The golden cave~
-  You are in a giant cave, all the walls are shining with a soft
-golden light.  The cave continues to the north, to the west you see
-a dark passage. 
+The Golden Cave~
+  You are in a giant cave; all the walls are shining with a soft golden
+light.  The cave continues to the north, and to the west you see a dark
+passage. 
 ~
-27 8 1
+27 8 0
 D0
 ~
 ~
@@ -1659,16 +1647,15 @@ D3
 0 0 4315
 E
 light gold golden~
-It looks good, but as you look closely you notice that it has no
-value.
+  It looks good, but as you look closely you notice that it has no value.
 ~
 S
 #4315
-The dark passage.~
-  You are in a dark passage, that leads east.  In the ceiling you
-notice a small hole, just big enough to pass through. 
+The Dark Passage~
+  You are in a dark passage that leads east.  In the ceiling you notice a
+small hole, just big enough to pass through. 
 ~
-27 9 3
+27 9 0
 D1
 ~
 ~
@@ -1679,12 +1666,11 @@ D4
 0 0 4264
 S
 #4316
-The passage~
-  You are in a passage that leads north-south.  You notice a small
-light to the south.  You also notice a very small passage to the
-east. 
+The Passage~
+  You are in a passage that leads north-south.  You notice a small light
+to the south.  You also notice a very small passage to the east. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -1699,27 +1685,26 @@ D2
 0 0 4320
 E
 light~
-Well you can't see where it comes from..
+  You can't see where it comes from.
 ~
 S
 #4317
-The secret room~
-  You are in a secret room.  To the south you is the rest of the
-room. 
+The Secret Room~
+  You are in a secret room.  To the south you is the rest of the room. 
 ~
-27 9 3
+27 9 0
 D2
 ~
 ~
 0 0 4322
 S
 #4318
-The cave~
-  You are in a light cave, from torches several feet above your head
-fire lights the room.  The cave continues to the west and south.
-To the north a small hole leads to a tunnel. 
+The Cave~
+  You are in a light cave; from torches several feet above your head fire
+lights the room.  The cave continues to the west and south.  To the north
+a small hole leads to a tunnel. 
 ~
-27 8 1
+27 8 0
 D0
 ~
 ~
@@ -1734,11 +1719,11 @@ D3
 0 0 4319
 S
 #4319
-The cave~
-  You are in a light cave, from torches several feet above your head
-fire lights the room.  The cave continues to the east and west. 
+The Cave~
+  You are in a light cave; from torches several feet above your head fire
+lights the room.  The cave continues to the east and west. 
 ~
-27 8 1
+27 8 0
 D1
 ~
 ~
@@ -1749,11 +1734,10 @@ D3
 0 0 4321
 S
 #4320
-The passage~
-  You are in a north-south leading passage.  To the south you see
-light. 
+The Passage~
+  You are in a passage leading north-south.  To the south you see light. 
 ~
-27 9 3
+27 9 0
 D0
 ~
 ~
@@ -1764,12 +1748,12 @@ D2
 0 0 4325
 E
 light~
-It nearly is enough to light the passage.
+  It nearly is enough to light the passage.
 ~
 S
 #4321
-The secret tunnel~
-  You are in a secret tunnel that leads west, you feel evil approaching
+The Secret Tunnel~
+  You are in a secret tunnel that leads west.  You feel evil approaching
 you as you continue west. 
 ~
 27 9 3
@@ -1783,9 +1767,8 @@ door~
 33 0 4322
 S
 #4322
-The secret chamber~
-  You are in a secret chamber, the room is filled with an evil
-feeling. 
+The Secret Chamber~
+  You are in a secret chamber.  The room is filled with an evil aura. 
 ~
 27 9 3
 D0
@@ -1798,9 +1781,9 @@ door~
 33 0 4321
 S
 #4323
-The cave~
-  You are in a light cave, from torches several feet above your head
-fire lights the room.  The cave continues to the north and west. 
+The Cave~
+  You are in a light cave; from torches several feet above your head fire
+lights the room.  The cave continues to the north and west. 
 ~
 27 8 1
 D0
@@ -1813,10 +1796,10 @@ D3
 0 0 4324
 S
 #4324
-The cave~
-  You are in a light cave, from torches several feet above your head
-fire lights the room.  The cave continues to the east.  To the west
-a passage leads north. 
+The Cave~
+  You are in a light cave; from torches several feet above your head fire
+lights the room.  The cave continues to the east.  To the west a passage
+leads north. 
 ~
 27 8 1
 D1
@@ -1829,10 +1812,9 @@ D3
 0 0 4325
 S
 #4325
-The passage~
-  You are in a passage, to the east you see a cave.  Light from the
-cave lights up the passage.  To the north the passage leads into the
-darkness.. 
+The Passage~
+  You are in a passage; to the east you see a cave.  Light from the cave
+lights up the passage.  To the north the passage leads into the darkness.
 ~
 27 8 3
 D0
@@ -1846,15 +1828,15 @@ D1
 S
 #4350
 Ancient Road~
-  Long ago, this road must have been a thoroughfare, as it is easily
-forty feet across.  The stones that form it are still in very good
-shape here, as the elements have not been able to abuse it as they
-have where it is exposed to the open sky.  You have entered the
-arching tunnel mouth, which towers above your head impressively.
-It is still possible to see here, from the light coming in through
-the tunnel entrance.  The road continues straight and level into the
-heart of the mountains; no end is visible from here, as it is shrouded
-in darkness a few hundred feet beyond your current position. 
+  Long ago this road must have been a thoroughfare, as it is easily forty
+feet across.  The stones that form it are still in very good shape here,
+as the elements have not been able to abuse it as they have where it is
+exposed to the open sky.  You have entered the arching tunnel mouth,
+which towers above your head impressively.  It is still possible to see
+here, from the light coming in through the tunnel entrance.  The road
+continues straight and level into the heart of the mountains; no end is
+visible from here, as it is shrouded in darkness a few hundred feet
+beyond your current position. 
 ~
 63 8 0
 D1
