@@ -417,6 +417,8 @@ A brilliant silver flute glimmers from beneath a rock.
 25 4 16385 0
 1 0 0 0
 6 10500 3500
+L
+1
 #6417
 key dream~
 the key to your dreams~
@@ -437,19 +439,23 @@ A dark black key lies shimmering in the dirt.
 18 0 16385 0
 3160 0 0 0
 1 77770 -1
+L
+1
 #6419
 leprechaun hat green~
 a small green hat~
 A tiny green hat is bouncing around on the ground.
 ~
 ~
-9 33554432 17 4
+9 33554432 17 404
 10 10 0 0
 5 32000 32000
 A
 3 2
 A
 4 1
+L
+24
 #6420
 huge boulder~
 a huge boulder~
@@ -459,6 +465,8 @@ A huge boulder is here generating a force field.
 13 99 0 0
 0 0 0 0
 1000 10000 -1
+L
+1
 #6421
 adamantite horseshoes~
 a pair of adamantite horseshoes~
@@ -472,6 +480,8 @@ A
 1 2
 A
 33 5
+L
+20
 #6422
 scroll silver~
 a scroll with a silver seal~
@@ -481,6 +491,8 @@ A scroll with a silver seal lies neatly on the ground.
 2 195 16385 0
 50 102 4 -1
 1 50000 19999
+L
+30
 #6423
 chest leather large~
 a large leather chest~
@@ -490,6 +502,8 @@ A large leather chest sits in the corner of the room.
 15 0 0 0
 20 5 -1 0
 0 50 100
+L
+1
 #6424
 ring sapphire gold~
 a ring with a sapphire set in gold~
@@ -517,19 +531,23 @@ A
 40 3
 A
 12 75
+L
+65
 #6426
 hauberk golden~
 a golden scale hauberk~
 A fabulous suit of armor is just waiting to be taken.
 ~
 ~
-9 33554755 9 107
+9 33554755 9 619
 17 17 0 0
 15 40000 48000
 A
 1 2
 A
 40 2
+L
+35
 #6427
 unicorn horn~
 a unicorn's white horn~
@@ -543,6 +561,8 @@ A
 3 1
 A
 40 2
+L
+25
 #ROOMS
 #6432
 Sandy Beach~

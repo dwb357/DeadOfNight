@@ -203,6 +203,8 @@ Your eyes fall upon a large mound of coins.
 20 0 1 0
 30000 0 0 0
 1 30000 0
+L
+1
 #6428
 scroll blue~
 a scroll written on blue paper~
@@ -212,6 +214,8 @@ A blue scroll has been left here.
 2 64 1 0
 50 24 -1 -1
 1 20000 15000
+L
+25
 #6429
 potion heal blue~
 a blue potion~
@@ -221,6 +225,8 @@ A blue potion is here.
 10 64 1 0
 24 28 28 28
 2 9000 500
+L
+15
 #6430
 whip electrowhip~
 a bluish whip~
@@ -230,6 +236,8 @@ A strange, metallic blue whip has been carelessly left here.
 5 3 24577 958
 0 1 20 2
 1 100 100
+L
+15
 #6431
 artifacts key xanth~
 A blood red cross~
@@ -239,6 +247,8 @@ A blood red cross lies on the ground in the shape of a key.
 18 0 16385 0
 2 0 0 0
 1 11110 -1
+L
+1
 #6432
 key ring cell~
 a large ring of cell keys~
@@ -248,6 +258,8 @@ A loop with many keys dangling from it catches your eye on the ground.
 18 0 16385 0
 3160 0 0 0
 1 10010 -1
+L
+1
 #6433
 key evil iron~
 a huge iron key~
@@ -257,6 +269,8 @@ A large iron key lies in the dirt giving off an evil presence.
 18 0 16385 0
 3160 0 0 0
 1 66660 -1
+L
+1
 #6434
 jet black shield~
 a jet black shield~
@@ -290,7 +304,7 @@ A
 A
 26 3
 L
-76
+55
 #6436
 memory~
 a memory of days past~
@@ -345,7 +359,7 @@ A
 A
 33 15
 L
-78
+55
 #6439
 torch~
 a torch~
@@ -355,6 +369,8 @@ A torch is mounted to the wall here, desperately trying to light the room.
 13 1 0 0
 0 0 0 0
 20 10000 10000
+L
+1
 #6440
 sword chaos~
 the sword of chaos~

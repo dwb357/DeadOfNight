@@ -795,6 +795,8 @@ use~
 20 0 1 0
 25000 0 0 0
 1 0 0
+L
+1
 #9513
 rust rusted cutlass sword~
 a rusty cutlass~
@@ -844,7 +846,7 @@ a shining dagger~
 A shining dagger has been embedded in the wall here.
 ~
 use~
-5 33554436 24577 2149581468
+5 33554436 24577 2149581724
 0 5 5 11
 3 30000 10000
 A
@@ -892,6 +894,8 @@ seachest~
 bindings around the chest are made from tempered iron, and have a magical
 glow about them.
 ~
+L
+1
 #9518
 large key iron~
 a large iron key~
@@ -906,6 +910,8 @@ key iron~
   A key in the shape of a sea-squid.  Its tentacles curl around and form
 the key itself.
 ~
+L
+1
 #9519
 sea spirit~
 the Spirit of the Sea~
@@ -942,6 +948,8 @@ key copper~
 about each other.  The edges of the metal have turned a strange shade of
 green.
 ~
+L
+1
 #9521
 corpse man dead ~
 a dead man~
@@ -1007,6 +1015,8 @@ stomach~
   Resembling a large pink bag, this stomach has a small opening at the
 top, and another, slightly smaller opening at the bottom.
 ~
+L
+1
 #9525
 food digested ~
 a mass of half-digested food~
@@ -1021,6 +1031,8 @@ food digested~
   A disgusting mass of green bile and previously pink food; why anyone
 would want to carry this round is a mystery.
 ~
+L
+1
 #9526
 chainmail mail shirt~
 a chainmail shirt~
@@ -1191,7 +1203,7 @@ a pair of chain leggings~
 A pair of leggings, made from chainmail, lie here.
 ~
 use~
-11 134 33 2097300
+11 134 33 2097556
 0 0 0 0
 3 1200 3500
 A
@@ -1307,6 +1319,8 @@ woolen night cap nightcap~
   This hat is made out of rough wool.  Pale blue stripes run up the side
 of the blue fabric.  At the tip of the hat, a large bobble has been sewn.
 ~
+L
+1
 #9541
 slippers fluffy~
 a pair of fluffy slippers~
@@ -1319,7 +1333,7 @@ use~
 A
 2 1
 A
-34 20
+34 15
 A
 14 25
 L
@@ -1410,6 +1424,8 @@ use~
 20 0 1 0
 50000 0 0 0
 2 0 0
+L
+1
 #9547
 seachest chest sea~
 a small, plain seachest~

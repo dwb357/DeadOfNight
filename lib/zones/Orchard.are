@@ -179,6 +179,8 @@ A red apple looks delicious.
 19 0 1 0
 5 0 0 0
 1 1 0
+L
+1
 #7452
 well old~
 the old well~
@@ -188,6 +190,8 @@ An old well draws your attention.
 15 0 0 0
 100 0 -1 0
 10000 1 -1
+L
+1
 #7453
 rusty machete~
 the rusty machete~
@@ -206,6 +210,8 @@ A wicked looking swingblade lies on the ground.
 5 0 8193 65
 0 1 8 3
 5 1 0
+L
+1
 #7455
 bench wooden~
 the wooden bench~
@@ -215,6 +221,8 @@ This wooden bench is under a shade branch.
 13 0 0 0
 0 0 0 0
 10000 1 -1
+L
+1
 #7456
 bucket water~
 the water bucket~
@@ -224,6 +232,8 @@ A slopping full water bucket sits here.
 17 0 1 0
 9 9 0 0
 10 1 0
+L
+1
 #7457
 basket apple~
 the apple basket~
@@ -233,6 +243,8 @@ A wooden apple basket sits here.
 15 0 1 0
 9 0 0 0
 10 1 0
+L
+1
 #7458
 pipe bone~
 a bone pipe~
@@ -242,6 +254,8 @@ An intricately carved bone pipe catches your attention.
 25 1 16385 0
 2 2 2 0
 1 1 0
+L
+1
 #7459
 sandals leather~
 a pair of leather sandals~
@@ -251,6 +265,8 @@ A pair of leather sandals are thrown on the ground.
 9 0 65 0
 10 10 0 0
 1 1 0
+L
+1
 #7460
 hat straw hat~
 a straw hat~
@@ -260,6 +276,8 @@ A large stained straw hat is on the ground.
 9 0 17 0
 10 10 0 0
 2 1 0
+L
+1
 #7461
 belt rope~
 a rope belt~
@@ -269,6 +287,8 @@ A rope belt is thrown carelessly on the ground.
 9 0 2049 0
 10 10 0 0
 1 1 0
+L
+1
 #7462
 shirt cotton~
 a cotton shirt~
@@ -278,14 +298,16 @@ A white, hand-woven shirt lays here.
 9 0 9 0
 10 10 0 0
 2 1 0
+L
+1
 #7463
 sting wasp~
 a wasp's sting~
 A wasp's sting lies here ** careful ** it's sharp.
 ~
 ~
-5 33554432 8193 0
-0 3 3 2
+5 33554432 24577 0
+0 3 6 2
 2 50000 50000
 A
 18 2
@@ -293,6 +315,8 @@ A
 2 2
 A
 30 33
+L
+15
 #ROOMS
 #7450
 New Orchard Entrance~

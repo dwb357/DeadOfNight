@@ -168,7 +168,7 @@ a huge shield~
 Aegis lies here.
 ~
 ~
-9 33554435 513 73
+9 33554435 16897 73
 0 0 0 0
 10 40000 40000
 A
@@ -176,7 +176,7 @@ A
 A
 17 -50
 L
-65
+40
 #6601
 mirror silver~
 a silver mirror~
@@ -248,6 +248,8 @@ Athena's spear has been left here.
 10 32000 32000
 A
 40 2
+L
+20
 #6606
 key god~
 a key~
@@ -257,6 +259,8 @@ The key of the gods is here.
 18 0 1 0
 0 0 0 0
 1 0 -1
+L
+1
 #6607
 sandals old~
 a pair of old sandals~
@@ -271,7 +275,7 @@ A
 A
 25 -2
 L
-53
+33
 #ROOMS
 #6600
 Ascent to Mt Olympus~

@@ -283,6 +283,8 @@ chest~
   The chest seems to be only partly in this reality.  In fact you can
 almost see through it.
 ~
+L
+1
 #9751
 phased key~
 a phased key~
@@ -292,6 +294,8 @@ use~
 18 65543 16385 0
 0 0 0 0
 1 0 -1
+L
+1
 #9752
 wand unreality~
 a wand of unreality~
@@ -350,6 +354,8 @@ colors though nothing is quite distinguishable.
 ~
 P
 range_gate -in -peace 3216
+L
+1
 #ROOMS
 #9750
 Inside the Gate~

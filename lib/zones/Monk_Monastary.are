@@ -644,6 +644,8 @@ A short sword lies here.
 6 2000 1000
 A
 40 1
+L
+1
 #6901
 potion detect inv goldenrod~
 a goldenrod potion~
@@ -653,6 +655,8 @@ A goldenrod potion is half covered in dirt.
 10 64 1 0
 16 19 19 -1
 2 1000 550
+L
+1
 #6902
 potion recall milky white~
 a milky white potion~
@@ -662,13 +666,15 @@ A milky white potion sits on the ground.
 10 0 1 0
 14 42 -1 -1
 2 7500 6000
+L
+1
 #6903
 beads prayer necklace string~
 a string of prayer beads~
 A small bead necklace lies in a pile here.
 ~
 ~
-15 256 16389 1090519040
+11 256 16389 1090519040
 200 1 -1 0
 1 30 1
 A
@@ -686,6 +692,8 @@ A small vial of what appears to be water is on the ground.
 10 64 16385 536870912
 15 3 16 -1
 1 450 100
+L
+1
 #6905
 wafer holy~
 a holy wafer~
@@ -695,6 +703,8 @@ A small, light colored wafer with a holy symbol on it lies here.
 19 0 1 536870912
 4 0 0 0
 2 20 1
+L
+1
 #6906
 robe saffron~
 a saffron colored robe~
@@ -709,11 +719,11 @@ A
 A
 2 1
 A
-35 20
+35 15
 A
 40 1
 L
-56
+40
 #6907
 fungus green~
 a piece of luminous green fungus~
@@ -723,6 +733,8 @@ A piece of luminous green fungus is lying here.
 1 1 65537 0
 0 0 50 0
 1 20 5
+L
+1
 #6908
 fungus red~
 a piece of luminous red fungus~
@@ -732,6 +744,8 @@ A piece of luminous red fungus is lying here.
 1 1 65537 0
 0 0 50 0
 1 15 3
+L
+1
 #6909
 water cup~
 a cup~
@@ -741,6 +755,8 @@ A cup has been set here.
 17 0 1 0
 5 5 0 0
 6 2 1
+L
+1
 #6910
 nail iron~
 an iron nail~
@@ -752,6 +768,8 @@ A small metal nail is lying on the ground.
 1 1000 1000
 A
 40 3
+L
+1
 #6911
 money pouch gold monastery~
 the monastery's money pouch~
@@ -761,6 +779,8 @@ WOW!  Some FOOL has just left a large pouch of GOLD lying here!
 20 0 1 0
 7500 0 0 0
 1 7501 1
+L
+1
 #6912
 beer barrel~
 a barrel~
@@ -770,6 +790,8 @@ A beer barrel has been left here.
 17 0 1 0
 50 50 1 0
 65 300 10
+L
+1
 #6913
 bread~
 a loaf of bread~
@@ -779,6 +801,8 @@ A loaf of bread has been left here.
 19 0 1 0
 12 0 0 0
 1 10 5
+L
+1
 #6914
 sword long~
 a long sword~
@@ -788,15 +812,19 @@ A long sword has been left here.
 5 0 8193 0
 0 1 8 3
 6 250 35
+L
+1
 #6915
-bronze breast plate~
-a bronze breast plate~
+bronze breastplate plate~
+a bronze breastplate~
 A bronze breastplate is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 6 6 0 0
 29 550 75
+L
+1
 #6916
 potion detect inv yellow~
 a yellow potion~
@@ -806,6 +834,8 @@ A small yellow potion has carelessly been left here.
 10 64 16385 0
 12 19 -1 -1
 1 600 350
+L
+1
 #6917
 potion cure poison white~
 a white potion~
@@ -815,6 +845,8 @@ A small white potion rests here.
 10 64 16385 0
 12 43 -1 -1
 1 1800 950
+L
+1
 #6918
 potion healing golden~
 a golden potion~
@@ -824,6 +856,8 @@ A small golden potion rests here.
 10 64 16385 0
 12 15 -1 -1
 1 5500 950
+L
+1
 #6919
 potion healing silver~
 a silver potion~
@@ -833,42 +867,52 @@ A small silver vial rests here.
 10 64 16385 0
 12 83 -1 -1
 1 3300 500
+L
+1
 #6920
 gauntlets bronze~
 a pair of bronze gauntlets~
 A pair of bronze gauntlets is lying on the ground.
 ~
 ~
-9 0 129 73
+9 0 129 585
 6 6 0 0
 4 100 16
+L
+1
 #6921
 helmet bronze~
 a bronze helmet~
 A bronze helmet is lying on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 5 5 0 0
 4 150 20
+L
+1
 #6922
 leggings bronze~
 a pair of bronze leggings~
 A pair of bronze leggings is lying on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 6 6 0 0
 4 100 16
+L
+1
 #6923
 sleeves bronze~
 a pair of bronze sleeves~
 A pair of bronze sleeves is lying on the ground.
 ~
 ~
-9 0 257 73
+9 0 257 585
 6 6 0 0
 4 100 16
+L
+1
 #6924
 water cup~
 a cup~
@@ -878,6 +922,8 @@ A cup has been set here.
 17 0 1 0
 16 16 0 0
 17 2 1
+L
+1
 #6925
 potion refresh green deep~
 a deep-green potion~
@@ -887,6 +933,8 @@ A deep-green potion lies here.
 10 64 16385 0
 10 85 -1 -1
 1 5000 950
+L
+1
 #6926
 potion waterbreath glowing~
 a glowing red potion~
@@ -896,6 +944,8 @@ A glowing red potion lies here.
 10 0 16385 0
 10 68 -1 -1
 1 4000 950
+L
+1
 #6927
 potion strength simmering crimson~
 a simmering crimson potion~
@@ -905,6 +955,8 @@ A simmering crimson potion has been left here.
 10 64 1 0
 15 39 -1 -1
 1 1000 300
+L
+1
 #ROOMS
 #6900
 Path through the Forest~

@@ -318,7 +318,7 @@ a cavers' helmet~
 A hard helmet with a small glowing light on the front illuminates the room.
 ~
 use~
-9 5 17 0
+9 5 65553 0
 15 15 0 0
 5 7000 7000
 A
@@ -363,7 +363,7 @@ a shell earring~
 An iridescent seashell earring has been left here.
 ~
 use~
-11 33554705 262145 4194436
+11 33554705 262145 4194692
 0 0 0 0
 1 25000 25000
 A

@@ -561,7 +561,7 @@ a shimmering cloak~
 A cloak lies here.  It shimmers like a rainbow.
 ~
 ~
-9 33554497 1037 67109124
+9 33554497 1037 67109268
 25 25 0 0
 6 122500 122500
 A
@@ -586,7 +586,7 @@ A
 A
 40 3
 L
-83
+65
 #7352
 jeweled mace~
 a jeweled mace~
@@ -601,7 +601,7 @@ A
 A
 30 58
 L
-76
+62
 #7353
 shield transparent~
 a transparent shield~
@@ -618,7 +618,7 @@ A
 A
 12 15
 L
-82
+52
 #7354
 splint mail jeweled~
 some jeweled splint mail~
@@ -642,7 +642,7 @@ a silver broad sword~
 A glowing sword lies here.
 ~
 ~
-5 167772224 8193 33554539
+5 167772224 8193 33555051
 0 6 6 3
 8 46500 49500
 A
@@ -655,7 +655,7 @@ a suit of banded plate~
 A fine suit of green armor lies here.
 ~
 ~
-9 134217728 9 33554505
+9 134217728 9 33555017
 20 20 0 0
 10 19500 19500
 A
@@ -676,7 +676,7 @@ A
 A
 57 3
 L
-38
+25
 #7358
 armor leather cured~
 some cured leather armor~
@@ -687,13 +687,13 @@ A suit of leather armor lies here.
 20 20 0 0
 10 40000 40000
 A
-36 35
+36 15
 A
 40 2
 A
 1 2
 L
-74
+50
 #7359
 bracelet stone demon~
 a stone bracelet~
@@ -710,7 +710,7 @@ A
 A
 17 -5
 L
-36
+25
 #7360
 scimitar gold~
 a golden scimitar~
@@ -725,7 +725,7 @@ A
 A
 30 25
 L
-76
+53
 #7361
 robe tattered demon~
 a tattered robe~
@@ -755,7 +755,7 @@ A
 A
 40 2
 L
-47
+34
 #7363
 dragon whip~
 a dragon tail whip~
@@ -770,7 +770,7 @@ A
 A
 30 26
 L
-83
+51
 #7364
 staff mithril~
 a mithril staff~
@@ -780,15 +780,17 @@ A staff lies here.
 4 64 16385 989
 50 25 25 72
 5 75000 75000
+L
+30
 #7365
 longsword sword silver~
 a silver longsword~
 You see a finely crafted silver longsword lying here.
 ~
 ~
-5 33554432 8193 107
+5 33554432 8193 619
 0 3 5 3
-20 230000 230000
+20 230000 100000
 A
 40 2
 A
@@ -798,16 +800,16 @@ A
 A
 57 29
 L
-52
+25
 #7366
 longsword sword silver~
 a silver longsword~
 You see a finely crafted silver longsword lying here.
 ~
 ~
-5 33554432 8193 107
+5 33554432 8193 619
 0 3 5 3
-20 230000 230000
+20 230000 60000
 A
 40 2
 A
@@ -817,7 +819,7 @@ A
 A
 57 29
 L
-54
+18
 #ROOMS
 #7350
 Astral Plane~

@@ -281,7 +281,7 @@ Excalibur, the Sword of Kings~
 A gleaming sword, unblemished by the passage of time lies here.
 ~
 ~
-5 33554499 8193 1610612843
+5 33554499 8193 1610613355
 0 5 6 3
 22 50000 50000
 A
@@ -294,7 +294,7 @@ a suit of golden armor~
 A suit of armor made all of gold lies unclaimed on the floor.
 ~
 ~
-9 64 9 2684354633
+9 64 9 2684355145
 16 16 0 0
 8 20000 7000
 A
@@ -307,7 +307,7 @@ the shield of the Pendragon~
 A glorious shield, emblazoned with a golden dragon rampant sits here.
 ~
 ~
-9 33554432 513 107
+9 33554432 513 619
 40 40 0 0
 8 50000 60000
 A
@@ -322,7 +322,7 @@ a mithril battle girth~
 A beautiful girth fashioned of pure mithril lies unclaimed here.
 ~
 ~
-9 33554432 2049 107
+9 33554432 2049 619
 10 10 0 0
 8 30000 48000
 A
@@ -337,7 +337,7 @@ a mithril war helm~
 A war helm of pure mithril has been carelessly dropped here.
 ~
 ~
-9 33554432 17 107
+9 33554432 17 619
 20 20 0 0
 4 60000 48000
 A
@@ -366,6 +366,8 @@ A fabulous treasure lies before you!
 20 0 1 0
 63891 0 0 0
 1 1 1
+L
+1
 #6657
 holy defender sword quality~
 a holy defender~
@@ -380,7 +382,7 @@ A
 A
 30 59
 L
-74
+55
 #ROOMS
 #6650
 Outside Camelot~

@@ -215,6 +215,8 @@ glasses~
   A genuine one of a kind item.  It would kinda be a shame to lose them,
 wouldn't it?
 ~
+L
+1
 #9851
 liver tea~
 some liver tea~
@@ -229,6 +231,8 @@ tea liver~
   Yuck.  So that's what liver tea is - the juices squeezed out of a fresh
 liver.
 ~
+L
+1
 #9852
 blud glass blood~
 a glass of blood~
@@ -243,6 +247,8 @@ blud glass~
   A nice refreshing drink for a vampire.  Any non vampire who would drink
 this is just plain sick.
 ~
+L
+1
 #9853
 beer~
 a mug of beer~
@@ -252,6 +258,8 @@ use~
 17 0 16385 0
 10 10 1 0
 11 100 0
+L
+1
 #9854
 other beer~
 the other beer~
@@ -261,6 +269,8 @@ use~
 17 0 16385 0
 10 5 8 0
 6 10 0
+L
+1
 #9855
 strong beer~
 some strong beer~
@@ -270,6 +280,8 @@ use~
 17 0 16385 0
 10 5 7 0
 6 10 0
+L
+1
 #9856
 rock~
 a pointy rock~
@@ -279,6 +291,8 @@ use~
 5 8 32769 0
 0 4 4 4
 10 10 0
+L
+15
 #9858
 magic putty~
 some magic putty~
@@ -305,6 +319,8 @@ E
 pile straw~
   It is nice and yellow and fresh and fragrant.
 ~
+L
+1
 #ROOMS
 #9850
 Trail through the Brush~

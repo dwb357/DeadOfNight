@@ -177,6 +177,8 @@ A large key with a dragon emblazoned on it lies here.
 18 0 1 2147483648
 0 0 0 0
 1 0 -1
+L
+1
 #8003
 zifnabs key~
 a small key~
@@ -226,7 +228,7 @@ A vest with a dragon embroidered in it lies crumpled in the corner.
 A
 17 -20
 L
-30
+20
 #8007
 dragon sword~
 the Dragon Sword~

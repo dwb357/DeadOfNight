@@ -551,6 +551,8 @@ A small white potion rests here.
 10 64 16385 0
 12 43 -1 -1
 1 1800 950
+L
+1
 #6751
 rapier~
 a rapier~
@@ -560,15 +562,19 @@ A rapier lies here.
 5 0 8193 0
 0 2 7 3
 10 1000 300
+L
+8
 #6752
 field plate~
 a suit of field plate~
 A suit of field plate lies here.
 ~
 ~
-9 0 9 73
+9 0 9 585
 12 12 0 0
 28 8000 1000
+L
+1
 #6753
 halberd~
 the halberd~
@@ -580,6 +586,8 @@ slash~
 15 9000 3000
 A
 40 3
+L
+1
 #6754
 treasure coins gold~
 a huge treasure~
@@ -589,6 +597,8 @@ your eyes fall upon a large mound of coins
 20 0 1 0
 30000 0 0 0
 1 30000 0
+L
+1
 #6755
 key warehouse~
 a warehouse key~
@@ -598,6 +608,8 @@ A large, chunky looking key lies here.
 18 0 16385 0
 2 0 0 0
 1 1 -1
+L
+1
 #6756
 key chinese~
 a chinese quarters key~
@@ -607,6 +619,8 @@ A key with Chinese inscriptions on it lies here.
 18 0 16385 0
 6224 0 0 0
 1 1 -1
+L
+1
 #6757
 key~
 a vault key~
@@ -616,6 +630,8 @@ A complicated looking key is buried here in the dust.
 18 0 16385 0
 6225 0 0 0
 1 1 -1
+L
+1
 #6758
 kris iron~
 an iron kris~
@@ -625,6 +641,8 @@ A wavy bladed weapon lies here, glinting in the sunlight.
 5 4 24577 0
 0 2 4 1
 5 300 50
+L
+1
 #6759
 potion strength bitter herb~
 a bitter herb potion~
@@ -634,6 +652,8 @@ A bitter smelling vial lies here.
 10 64 16385 0
 10 39 -1 -1
 1 500 500
+L
+1
 #6760
 potion true site orange carrot~
 a carrot juice~
@@ -643,6 +663,8 @@ A murky orange potion has been carelessly dropped here.
 10 64 16385 0
 15 94 -1 -1
 1 500 1000
+L
+1
 #6761
 potion fly bird nest soup~
 a birds nest soup~
@@ -652,6 +674,8 @@ A bowl of soup made from swallow's nests lies here.
 10 64 16385 0
 10 69 -1 -1
 1 500 2000
+L
+1
 #6762
 steel longsword sword~
 a steel longsword~
@@ -667,28 +691,34 @@ A
 57 1
 A
 57 29
+L
+1
 #6763
 steel plate breast~
 a steel breast plate~
 A glinting piece of steel lies here, slowly getting dirty
 ~
 ~
-9 65 9 73
+9 65 9 585
 5 5 0 0
 10 10000 2000
 A
 40 1
+L
+5
 #6764
 sash yellow~
 a yellow sash~
 A strip of yellow cloth lies trampled into the dirt.
 ~
 ~
-9 66 1025 12
+9 66 1025 924
 15 15 0 0
 5 15000 5000
 A
 9 10
+L
+10
 #6765
 grey elven robe~
 a grey elven robe~
@@ -700,6 +730,8 @@ A grey, intricately woven piece of cloth lies here.
 5 15000 5000
 A
 40 1
+L
+10
 #6766
 red sash~
 a red sash~
@@ -711,17 +743,21 @@ A red strip of cloth lies here, slowly getting muddied.
 5 10000 3000
 A
 3 2
+L
+10
 #6767
 blue sash~
 a blue sash~
 A glorious strip of blue cloth is slowly being dirtied here.
 ~
 ~
-9 65 1025 73
+9 65 1025 585
 1 1 0 0
 5 15000 2000
 A
 26 32
+L
+10
 #6768
 temang sari kris~
 the Temang Sari~
@@ -735,6 +771,8 @@ A
 30 59
 A
 40 2
+L
+13
 #6769
 silver chain mail~
 some silver chain mail~
@@ -746,6 +784,8 @@ Some finely interwoven silver links lie here tarnishing away.
 10 5000 1000
 A
 2 1
+L
+8
 #6770
 palace key~
 the Palace key~
@@ -755,6 +795,8 @@ The key to the Souk palace lies here.
 18 0 16385 0
 6239 0 0 0
 1 1 -1
+L
+1
 #6771
 boots levitation~
 some boots of levitation~
@@ -766,6 +808,8 @@ Some strange boots are hovering above the ground here.
 5 3000 500
 A
 29 2048
+L
+1
 #6772
 fine longsword sword~
 a fine longsword~
@@ -794,6 +838,8 @@ A conspicuous helm lies here.
 5 3000 500
 A
 29 33554432
+L
+1
 #6774
 treasure coins gold~
 a fabulous treasure~
@@ -803,49 +849,59 @@ A fabulous treasure lies on the floor!
 20 0 1 0
 50000 0 0 0
 1 0 0
+L
+1
 #6775
 metal plate breast~
 a metal breast plate~
 A metal breastplate is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 7 7 0 0
 32 2000 250
+L
+1
 #6776
 gauntlets metal~
 a pair of metal gauntlets~
 A pair of metal gauntlets is lying on the ground.
 ~
 ~
-9 0 129 73
+9 0 129 585
 7 7 0 0
 8 500 70
+L
+1
 #6777
 helm metal~
 a metal helm~
 A metal helm is lying here on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 7 7 0 0
 8 500 70
+L
+1
 #6778
 leggings metal~
 a pair of metal leggings~
 A pair of metal leggings are lying here on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 7 7 0 0
 8 500 70
+L
+1
 #6779
 metal sleeves~
 a pair of metal sleeves~
-a pair of metal sleeves is lying here.
+A pair of metal sleeves are lying here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 7 7 0 0
 8 500 70
 #6780
@@ -854,16 +910,18 @@ a blue-tinted iron shield~
 A large, blue-tinted iron shield has been left here.
 ~
 ~
-9 0 513 73
+9 0 513 585
 15 15 0 0
 10 100 8
+L
+1
 #6781
 boots strange~
 a pair of strange boots~
 A pair of strange boots sit on the floor rather correctly
 ~
 ~
-9 0 65 14
+9 0 65 958
 7 7 0 0
 2 8500 6200
 A
@@ -878,7 +936,7 @@ a metallic shield~
 A metallic shield has been dropped here.
 ~
 ~
-9 33554432 513 73
+9 33554432 513 585
 5 5 0 0
 6 6000 6000
 A
@@ -887,6 +945,8 @@ A
 24 -2
 A
 17 -30
+L
+20
 #ROOMS
 #6750
 The Dock~
