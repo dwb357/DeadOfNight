@@ -4,9 +4,9 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/04/10 11:02:25 $
-*  $Revision: 1.55 $
+*  $Author: smith $
+*  $Date: 2003/04/24 10:21:12 $
+*  $Revision: 1.56 $
  ************************************************************************* */
 
 #include "system.h"
@@ -229,30 +229,30 @@ void do_attack(char_data* ch, char_data* vict) {
         hit(ch, vict, 0);
 }
 
-void mobile_activity(char_data *ch) {
+bool mobile_activity(char_data *ch) {
     char_data *tmp_ch = 0;
 
     // has the mob croaked already and it got missed?
     if(!FindLiveChar(ch->Ident())) {
         print_log("mobile_activity: %s says, \"But I'm dead!\"",
                   GET_NAME(ch).c_str());
-        return;
+        return false;
     }
 
     /* polies don't do auto actions */
     if(IS_SET(ch->mob_act, ACT_POLYSELF))
-        return;
+        return false;
 
     if(IS_PC(ch)) {
         print_log("mobile_activity: %s is a pc!", GET_NAME(ch).c_str());
-        return;
+        return false;
     }
 
     if (ch->in_room == -1)
     {
         print_log("mobile_activity: %s says, \"But I'm dead??\"",
                   GET_NAME(ch).c_str());
-        return;
+        return false;
     }
 
     /* some status checking for errors */
@@ -265,53 +265,53 @@ void mobile_activity(char_data *ch) {
 
     /* bound mobs are unable to do specials */
     if (ch->binded_by)
-        return;
+        return true;
 
     /* neither do lurkers */
     if(IS_SET(ch->mob_act, ACT_LURKER))
-        return;
+        return true;
 
     if(MobHunt(ch))
-        return;
+        return true;
 
     /* check to see if the monster is possessed */
     ring_log(0, "Doing mob actions: %s\n", GET_NAME(ch).c_str());
 
     /* if we're already fighting or sleeping don't do any of this stuff */
     if(ch->fighting)
-        return;
+        return true;
 
     if(OccurToMob(ch, NULL, occurIdle, cmd_fake, NULL))
-        return;
+        return true;
 
     if(!AWAKE(ch))
-        return;
+        return true;
 
     if(AssistFriend(ch))
-        return;
+        return true;
 
     if (IS_SET(ch->mob_act, ACT_SCAVENGER) && MobScavenge(ch))
-        return;
+        return true;
 
     if (!IS_SET(ch->mob_act, ACT_SENTINEL) && mobile_wander(ch))
-        return;
+        return true;
 
     if ((GET_HIT(ch) < (GET_MAX_HIT(ch)/2)) &&
             IS_SET(ch->mob_act, ACT_AFRAID) &&
             ((tmp_ch = FindAFearee(ch)) != NULL)) {
         do_flee(ch, "", cmd_fake);
-        return;
+        return true;
     }
 
     if (IS_SET(ch->mob_act, ACT_HATEFUL) && (tmp_ch = FindAHatee(ch))) {
         FoundHated (ch, tmp_ch);
-        return;
+        return true;
     }
 
     if (IS_SET(ch->mob_act, ACT_AFRAID) &&
             (tmp_ch = FindAFearee(ch))!= NULL) {
         do_flee(ch, "", cmd_fake);
-        return;
+        return true;
     }
 
     if (IS_SET(ch->mob_act, ACT_AGGRESSIVE) ||
@@ -321,7 +321,7 @@ void mobile_activity(char_data *ch) {
             if (check_peaceful(ch,
                                "You can't seem to exercise your violent tendencies.\n\r")) {
                 act("$n growls impotently", true, ch, 0, 0, TO_ROOM);
-                return;
+                return true;
             }
 
             /* check to see if the player is aggressive */
@@ -333,16 +333,17 @@ void mobile_activity(char_data *ch) {
                 act("You fume with rage and heroically attack $N!",
                     false,tmp_ch,0,ch,TO_CHAR);
                 hit(tmp_ch, ch, 0);
-                return;
+                return true;
             }
 
             do_attack(ch, tmp_ch);
-            return;
+            return true;
         }
     }
 
     if (IS_SET(ch->mob_act, ACT_GUARDIAN) && mobile_guardian(ch))
-        return;
+        return true;
+    return true;
 }
 
 

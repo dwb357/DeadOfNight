@@ -2,8 +2,8 @@
  * Copr. 1996-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/02/25 06:34:12 $
-*  $Revision: 1.60 $
+*  $Date: 2003/04/10 11:03:16 $
+*  $Revision: 1.61 $
  */
 
 #include "system.h"
@@ -127,7 +127,10 @@ public:
 
         strncpy(died, GET_NAME(m),sizeof(died));
 
-        mobile_activity(m);
+        // if not supposed to have mobile activity - dont requeue
+        if (!mobile_activity(m)) 
+            return;
+
         m = mob();
         if (m==NULL)
             ring_log(0, "%s: died in mobact\n", died);
@@ -315,12 +318,20 @@ int next_mobile_activity(char_data* mob) {
     room_data*	rp;
     long		flags = 0;
 
-    /* if we're hunting, make it quicker... */
-    if(mob->hunt_info)
-        return PULSE_MOBILE;
+    if (!mob->live())
+        return -1;
+
+    /* find out where we are */
+    rp = real_roomp(mob->in_room);
+    if (!rp)
+        return -1;
 
     if(IS_PC(mob))
         return -1;
+
+    /* if we're hunting, make it quicker... */
+    if(mob->hunt_info)
+        return PULSE_MOBILE;
 
     /* if there's a special proc and it gets idles */
     if(IS_SET(mob->mob_act, ACT_IDLE) && !mob->specials.empty())
@@ -329,9 +340,6 @@ int next_mobile_activity(char_data* mob) {
     /* stuff that always get's time */
     if(IS_SET(mob->mob_act, ACT_SCAVENGER))
         return MOBILE_TIME;
-
-    /* find out where we are */
-    rp = real_roomp(mob->in_room);
 
     /* these require somebody in the room */
     if(rp && (flags = (mob->mob_act &
