@@ -22,6 +22,7 @@ SCRS =	\
 	findpurged \
 	unpurge
 PERLS =	\
+	demerc \
 	dg-to-don.mob \
 	dg-to-don.obj \
 	dg-to-don.wld \
@@ -30,6 +31,7 @@ PERLS =	\
 	maketiny \
 	split \
 	splitare
+
 UTILS =	$(BINS) $(SCRS) $(PERLS)
 BINDIR = ../bin/
 INST_BIN = $(addprefix $(BINDIR), $(UTILS))
