@@ -1,0 +1,233 @@
+<!--
+"-//dead.greenwing.com//Area File 1.0//EN"
+-->
+
+<!ENTITY	% positions	'
+(dead|mortal|incapacitated|stunned|sleeping|resting|sitting|standing)
+'>
+<!ENTITY	% directions	'
+(north|east|south|west|up|down)
+'>
+<!ENTITY	% sector.types	'
+(inside|city|field|forest|hills|mountain|water|water_noswim|air|underwater|desert)
+'>
+
+<!ELEMENT	zone		(
+	(mobile|object|room|loadrule)*
+)>
+<!ATTLIST	zone		
+	name	CDATA			#REQUIRED
+	end	CDATA			"0"
+	rate	CDATA			"30"
+	when	(never|always|empty)	"empty"
+>
+
+<!ELEMENT	mobile		(
+	short,
+	long,
+	description,
+	(proc|sound)*,
+	worn*,
+	object*
+)>
+<!ENTITY	% mobile.fields	'
+	name	NMTOKENS		#REQUIRED
+	level	CDATA			#IMPLIED
+	damage	CDATA			#IMPLIED
+	speed	CDATA			#IMPLIED
+	immune	CDATA			"0"
+	resist	CDATA			"0"
+	susc	CDATA			"0"
+	affected CDATA			"0"
+	acts	CDATA			"0"
+	sex	(0|1|2|male|female|neuter)	#REQUIRED
+	str	CDATA			#IMPLIED
+	dex	CDATA			#IMPLIED
+	con	CDATA			#IMPLIED
+	int	CDATA			#IMPLIED
+	wis	CDATA			#IMPLIED
+	mana	CDATA			#IMPLIED
+	mmana	CDATA			#IMPLIED
+	hits	CDATA			#IMPLIED
+	mhits	CDATA			#IMPLIED
+	move	CDATA			#IMPLIED
+	mmove	CDATA			#IMPLIED
+	armor	CDATA			#IMPLIED
+	tohit	CDATA			#IMPLIED
+	todam	CDATA			#IMPLIED
+	damtype	CDATA			#IMPLIED
+	gold	CDATA			#IMPLIED
+	position %positions;		"standing"
+	defpos	%positions;		"standing"
+	align	CDATA			"0"
+	race	CDATA			#REQUIRED
+'>
+<!ATTLIST	mobile
+	vnum	CDATA			#REQUIRED
+	%mobile.fields;
+>
+
+<!ELEMENT	player		(
+	short,
+	description,
+	password,
+	title,
+	class*,
+	resinfo?,
+	notes?,
+	skill*,
+	worn*,
+	object*
+)>
+<!ATTLIST	player			
+	%mobile.fields;
+	played	CDATA		#REQUIRED
+	logon	CDATA		#REQUIRED
+	rent	CDATA		"0"
+	birth	CDATA		#REQUIRED
+	home	CDATA		#REQUIRED
+	room	CDATA		#REQUIRED
+	weight	CDATA		#REQUIRED
+	height	CDATA		#REQUIRED
+	class	CDATA		#REQUIRED
+	trust	CDATA		#REQUIRED
+	flee	CDATA		"0"
+	bank	CDATA		"0"
+	exp	CDATA		"0"
+	prac	CDATA		"0"
+	godcmds	CDATA		"0"
+	invis	CDATA		"0"
+	delete	CDATA		"0"
+	chans	CDATA		"0"
+	host	CDATA		#IMPLIED
+	motd	CDATA		"0"
+	imotd	CDATA		"0"
+	promptdelay	CDATA		"3"
+	guild	CDATA		#IMPLIED
+	glevel	CDATA		#IMPLIED
+>
+
+<!ELEMENT	skill		EMPTY>
+<!ATTLIST	skill
+	index	CDATA		#REQUIRED
+	learned	CDATA		#REQUIRED
+	recognize	CDATA	"0"
+>
+
+<!ELEMENT	class		EMPTY>
+<!ATTLIST	class
+	index	CDATA		#REQUIRED
+	level	CDATA		#REQUIRED
+	max	CDATA		#REQUIRED
+>
+
+<!ELEMENT	resinfo		EMPTY>
+<!ATTLIST	resinfo
+	class	CDATA		#REQUIRED
+	level	CDATA		#REQUIRED
+	exp	CDATA		#REQUIRED
+>
+
+<!ELEMENT	sound		(#PCDATA)>
+<!ATTLIST	sound
+	dist	(near|far)		#REQUIRED
+>
+
+<!ELEMENT	worn		(object)>
+<!ATTLIST	worn
+	where	CDATA			#REQUIRED
+>
+
+<!ELEMENT	object_list		(object*)>
+
+<!ELEMENT	object		(
+	short,
+	long,
+	action?,
+	(obj_affect|extra_desc)*,
+	object*
+)>
+<!ATTLIST	object
+	vnum	CDATA			#REQUIRED
+	name	NMTOKENS		#REQUIRED
+	type	CDATA			#REQUIRED
+	wearable CDATA			"0"
+	extra	CDATA			"0"
+	rest	CDATA			"0"
+	weight	CDATA			#REQUIRED
+	rent	CDATA			#REQUIRED
+	value	CDATA			#REQUIRED
+	value0	CDATA			"0"
+	value1	CDATA			"0"
+	value2	CDATA			"0"
+	value3	CDATA			"0"
+	level	CDATA			#IMPLIED
+	loader	CDATA			#IMPLIED
+>
+
+<!ELEMENT	extra_desc	(#PCDATA)>
+<!ATTLIST	extra_desc
+	keywords NMTOKENS		#REQUIRED
+>
+
+<!ELEMENT	obj_affect	EMPTY>
+<!ATTLIST	obj_affect
+	location	CDATA		#REQUIRED
+	modifier	CDATA		#REQUIRED
+>
+
+<!ELEMENT	room		(
+	description,
+	river?,
+	teleport?,
+	exit*,
+	extra_desc*,
+	(mobile|object)*
+)>
+<!ATTLIST	room
+	vnum		CDATA		#REQUIRED
+	name		CDATA		#REQUIRED
+	type		%sector.types;	#REQUIRED
+	moblimit	CDATA		"0"
+	flags		CDATA		"0"
+	location	CDATA		#IMPLIED
+	size		CDATA		#IMPLIED
+>
+
+<!ELEMENT	exit		(#PCDATA)>
+<!ATTLIST	exit
+	keyword		NMTOKENS	#IMPLIED
+	direction	%directions;	#REQUIRED
+	flags		CDATA		"0"
+	target		CDATA		#REQUIRED
+>
+
+<!ELEMENT	river		EMPTY>
+<!ATTLIST	river
+	direction	%directions;	#REQUIRED
+	speed		CDATA		#REQUIRED
+>
+
+<!ELEMENT	teleport	EMPTY>
+<!ATTLIST	teleport
+	mask		CDATA		#REQUIRED
+	time		CDATA		#REQUIRED
+	target		CDATA		#REQUIRED
+>
+
+<!ELEMENT	loadrule	(#PCDATA)>
+
+<!ELEMENT	short		(#PCDATA)>
+<!ELEMENT	long		(#PCDATA)>
+<!ELEMENT	description	(#PCDATA)>
+<!ELEMENT	action		(#PCDATA)>
+<!ELEMENT	proc		(#PCDATA)>
+<!ELEMENT	title		(#PCDATA)>
+<!ELEMENT	notes		(#PCDATA)>
+<!ELEMENT	password	(#PCDATA)>
+
+<!ELEMENT	book		(chapter+)>
+<!ELEMENT	chapter		(#PCDATA)>
+<!ATTLIST	chapter
+	title		CDATA		#REQUIRED
+>
