@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:45 $
-*  $Revision: 1.43 $
+*  $Date: 2002/01/26 10:23:35 $
+*  $Revision: 1.44 $
 ************************************************************************* */
 
 #include "config.h"
@@ -873,6 +873,16 @@ void do_give(COMMAND_ARGS) {
         if (vict == ch) {
             send_to_char("Ok.\n\r", ch);
             return;
+        }
+        // actually count items - stop procs from causing infinite loop by
+        // returning items as we go when doing give all.object
+        if (num==-1) {
+            num++;
+            OBJ_IN_OBJLIST(obj2, ch->carrying)
+                if(isname(obj_name, OBJ_NAME(obj2)) && CAN_SEE_OBJ(ch, obj2)) {
+                    num++;
+                }
+            END;         
         }
 
         while (num != 0) {
