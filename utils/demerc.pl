@@ -449,6 +449,7 @@ sub do_resets {
 
     open OUT, ">$basename.zon" || die "$basename.zon: $!\n";
 
+    print OUT "#1\n";
     print OUT "$basename~\n";
     print OUT "0 60 2\n";
 
