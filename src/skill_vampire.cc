@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:41 $
-*  $Revision: 1.32 $
+*  $Date: 1998/12/27 09:02:30 $
+*  $Revision: 1.1 $
 */
 #include "config.h"
 
@@ -133,8 +133,8 @@ void do_bleed(char_data *ch, char* args, int cmdNo)
 	act("$n drains blood from $N.", FALSE, ch, NULL, vict, TO_ROOM);
 	act("$n drains your blood.", FALSE, ch, NULL, vict, TO_VICT);
 
-	use_hp(ch, -bleed);	// heal us
-	use_move(ch, -bleed);
+	use_hp(ch, -bleed / 2);	// heal us
+	use_move(ch, -bleed / 2);
 
 	use_hp(vict, bleed);	// drain them
 	update_pos(vict);
