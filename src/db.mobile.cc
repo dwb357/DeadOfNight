@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/04/01 04:43:36 $
-*  $Revision: 1.31 $
+*  $Date: 1996/04/06 22:27:46 $
+*  $Revision: 1.32 $
  */
 
 #include "config.h"
@@ -1098,7 +1098,7 @@ int CountBitsSet(unsigned long val)
 
 void ComputeExp(struct char_data* mob)
 {
-    double		base = (double) EXP_TO_LEVEL(GET_MAX_LEVEL(mob));
+    double		base = (double) EXP_TO_LEVEL(NULL, GET_MAX_LEVEL(mob));
     int			bonus;
     
     // base exp is 5% of exp for level

@@ -3,9 +3,9 @@
  *  Usage : Interpreter of spells                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/04/01 09:35:49 $
-*  $Revision: 1.14 $
+*  $Author: dwb $
+*  $Date: 1996/04/10 23:23:54 $
+*  $Revision: 1.15 $
  ************************************************************************* */
 
 #include "config.h"
@@ -777,11 +777,9 @@ bool spell_target(struct char_data* ch,
 	else if(IS_SET(targets, TAR_CHAR_ROOM) &&
 	   (*tar_char = get_char_room_vis(ch, name)))
 	{
-	    if((*tar_char != ch) &&
-	       ch->fighting &&
-	       (((*tar_char)->myIdent != ch->fighting) ||
-		((*tar_char)->attackers >= 6 &&
-		 (*tar_char)->fighting != ch->myIdent)))
+	    if((*tar_char != ch) &&		// not me
+	       ((*tar_char)->attackers > 6 &&
+		ch->fighting != (*tar_char)->myIdent))
 	    {
 		send_to_char("Too much fighting, you can't get a clear shot.\n\r", ch);
 		return FALSE;

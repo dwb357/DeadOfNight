@@ -2,9 +2,9 @@
 *  file: newmagic.c , Implementation of spells.           Forbidden Lands *
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
-*  $Author: dwb $
-*  $Date: 1996/04/10 22:42:36 $
-*  $Revision: 1.34 $
+*  $Author: egreen $
+*  $Date: 1996/04/17 00:28:30 $
+*  $Revision: 1.35 $
 ************************************************************************* */
 
 #include "config.h"
@@ -949,9 +949,6 @@ void spell_turn(byte level, struct char_data *ch, int type,
   assert(ch && victim);
   assert(level >= 0);
 
-  if (!victim->fighting)
-    set_fighting(victim, ch);
-
   if (!IsUndead(victim) || GET_MAX_LEVEL(victim)>level)
     return;
 
@@ -1164,7 +1161,7 @@ void spell_resurrection(byte level, struct char_data *ch, int type,
  
   if (!obj) return;
  
-  if (!CountFollowers(ch))
+  if (!CountFollowers(ch, NULL))
     return;
 
   if (IS_CORPSE(obj))
@@ -1647,9 +1644,6 @@ void spell_blindness(byte level, struct char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  if (!victim->fighting)
-    set_fighting(victim, ch);
-
   if (affected_by_spell(victim, SPELL_BLINDNESS))
     return;
 
@@ -1705,9 +1699,6 @@ void spell_paralyze(byte level, struct char_data *ch, int type,
   if (IsUndead(victim))
     return;
 
-  if (!victim->fighting)
-    set_fighting(victim, ch);
-
   if (GET_MAX_LEVEL(victim) > level+3)
     return;
 
@@ -1736,9 +1727,6 @@ void spell_curse(byte level, struct char_data *ch, int type,
     return;
   }
 
-  if (!victim->fighting)
-    set_fighting(victim, ch);
-
   if (affected_by_spell(victim, SPELL_CURSE))
     return;
 
@@ -1758,9 +1746,6 @@ void spell_faerie_fire (byte level, struct char_data *ch, int type,
 {
   assert(ch && victim);
     assert(level >= 0);
-
-  if (!victim->fighting)
-    set_fighting(victim, ch);
 
   if (affected_by_spell(victim, SPELL_FAERIE_FIRE))
     return;
@@ -1835,9 +1820,6 @@ void spell_weakness(byte level, struct char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  if (!victim->fighting)
-    set_fighting(victim, ch);
-
   if (affected_by_spell(victim,SPELL_WEAKNESS))
     return;
 
@@ -1857,9 +1839,6 @@ void spell_web(byte level, struct char_data *ch, int type,
 {
   assert(ch && victim);
     assert(level >= 0);
-
-  if (!victim->fighting)
-    set_fighting(victim, ch);
 
   if (saves_spell(victim, SAVING_SPELL, IMM_HOLD))
     return;
@@ -1889,8 +1868,6 @@ void spell_sleep(byte level, struct char_data *ch, int type,
     return;
 
   if(saves_spell(victim, SAVING_SPELL, IMM_SLEEP)) {
-    if (!victim->fighting)
-      set_fighting(victim, ch);
     return;
   }
 
@@ -2151,10 +2128,6 @@ void spell_teleport(byte level, struct char_data *ch, int type,
   if (victim != ch) {
     if (saves_spell(victim,SAVING_SPELL, IMM_HOLD) || IS_IMMORTAL(victim)) {
       send_to_char("Your spell has no effect.\n\r",ch);
-      if (!IS_PC(victim)) {
-        if (!victim->fighting)
-          set_fighting(victim, ch);
-      }
       return;
     } else
       send_to_char("You feel momentarily disoriented.\n\r",victim);
@@ -2346,7 +2319,7 @@ void spell_animate_dead(byte level, struct char_data *ch, int type,
 	return;
     }
 
-    if(!CountFollowers(ch))
+    if(!CountFollowers(ch, NULL))
 	return;
 
     /* load up a zombie and set some things on it */
@@ -2404,7 +2377,7 @@ void spell_possession(byte level, struct char_data *ch, int type,
     return;
   }
 
-  if(!CountFollowers(ch))
+  if(!CountFollowers(ch, NULL))
     return;
 
   /* load up a possessor and set some things on it */
@@ -2624,24 +2597,8 @@ void spell_charm(byte level, struct char_data *ch, int type,
     return;
   }
 
-  if(!CountFollowers(ch))
+  if(!CountFollowers(ch, victim))
     return;
-
-  for (k = ch->followers; k; k = k->next)
-    if (IS_AFFECTED(k->follower, AFF_CHARM) &&
-	affected_by_spell(k->follower, SPELL_CHARM))
-      levels += GET_MAX_LEVEL(k->follower);
-
-  /* limit charmed followers to 6*level */
-  if (levels + GET_MAX_LEVEL(victim) > 6 * GET_MAX_LEVEL(ch)) {
-    if (!levels)
-      act("$N's mind is much too powerful for you to control.",
-	  TRUE, ch, 0, victim, TO_CHAR);
-    else
-      act("Your mind is taxed too much already controlling other minds.",
-	  TRUE, ch, 0, victim, TO_CHAR);
-    return;
-  }
 
 
   if(NewSkillSave(ch, victim, SPELL_CHARM, 0, IMM_CHARM))
@@ -2651,11 +2608,7 @@ void spell_charm(byte level, struct char_data *ch, int type,
       act("You are angered by $n's attempt to charm you!",TRUE,ch,0,victim,TO_VICT);
       act("$n fails to charm the now angry $N!",TRUE,ch,0,victim,TO_ROOM);
       AddHated(victim, ch);
-      if (!victim->fighting)
-      {
-	  SetVictFighting(ch, victim);
-	  SetCharFighting(ch, victim);
-      }
+      StartFight(ch, victim, 0);
     } else {
       act("You fail to charm $N.",FALSE,ch,0,victim,TO_CHAR);
       act("$n attempts to charm you.",TRUE,ch,0,victim,TO_VICT);
@@ -2983,9 +2936,6 @@ void spell_energy_drain(byte level, struct char_data *ch, int type,
     return;
   }
 
-  if (!victim->fighting)
-    set_fighting(victim, ch);
-
   damage(ch, victim, dam, SPELL_ENERGY_DRAIN, NULL);
 }
 
@@ -2997,9 +2947,6 @@ void spell_vampyric_touch(byte level, struct char_data *ch, int type,
 
   assert(victim && ch);
     assert(level >= 0);
-
-  if (!victim->fighting)
-    set_fighting(victim, ch);
 
   dam = dice(level,6);
 
@@ -3039,9 +2986,6 @@ void spell_poison(byte level, struct char_data *ch, int type,
     return;
   }
 
-  if (!victim->fighting)
-    set_fighting(victim, ch);
-
   poison_effect (level, ch, victim);
 }
 
@@ -3074,8 +3018,6 @@ void spell_poison_gas(byte level, struct char_data *ch, int type,
 		send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
 	    else
 	    {
-		if (!vict->fighting)
-		    set_fighting(vict, ch);
 		poison_effect (level, ch, vict);
 	    }
 	}
@@ -3575,7 +3517,7 @@ void spell_dispel_magic(byte level, struct char_data *ch, int type,
     }
 
     if (agg && !IS_PC(victim) && !victim->fighting)
-	set_fighting(victim, ch);
+	StartFight(ch, victim, 0);
 }
 
 /***************************/

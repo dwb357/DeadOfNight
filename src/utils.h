@@ -2,9 +2,9 @@
 *  file: utils.h, Utility module.                         Part of DIKUMUD *
 *  Usage: Utility macros                                                  *
 *
-*  $Author: dwb $
-*  $Date: 1996/04/01 01:16:27 $
-*  $Revision: 1.14 $
+*  $Author: egreen $
+*  $Date: 1996/04/03 07:24:01 $
+*  $Revision: 1.15 $
 ************************************************************************* */
 
 int CAN_SEE(struct char_data *s, struct char_data *o);
@@ -244,8 +244,7 @@ bool CAN_GO_HUMAN(struct room_data* rp, int door);
 
 #define IS_PC(ch) (!IS_NPC((ch)) || IS_SET((ch)->mob_act, ACT_POLYSELF))
 
-#define EXP_TO_LEVEL(level)     ((level)*(level)*                      \
-				 (-75 + (level)* (100 + (level))))
+extern int EXP_TO_LEVEL(struct char_data* ch, int level);
 
 #include "limits.h"
     

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: egreen $
-*  $Date: 1996/04/13 04:40:16 $
-*  $Revision: 1.59 $
+*  $Date: 1996/04/18 05:25:43 $
+*  $Revision: 1.60 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1502,7 +1502,7 @@ void do_score(struct char_data *ch, char *argument, int)
       if(GET_LEVEL(ch,idx)>0) \
       { \
 	    print_ch(ch, #name ":%ld  ", \
-		     EXP_TO_LEVEL(GET_LEVEL(ch, idx) + 1) - GET_EXP(ch)); \
+		     EXP_TO_LEVEL(ch, GET_LEVEL(ch, idx) + 1) - GET_EXP(ch)); \
       }
   SHOW_EXP_TO_LEVEL(Ma, MAGE_LEVEL_IND);
   SHOW_EXP_TO_LEVEL(Cl, CLERIC_LEVEL_IND);
@@ -2508,12 +2508,12 @@ void do_levels(struct char_data *ch, char *argument, int cmd)
     
     while(start++ < end)
     {
-	total += EXP_TO_LEVEL(start);
+	total += EXP_TO_LEVEL(NULL, start);
 	if(GET_TRUST(ch))
 	    sprintf(buf, "[%2d] %9d %9d\n\r", 
-		    start, EXP_TO_LEVEL(start), total);
+		    start, EXP_TO_LEVEL(NULL, start), total);
 	else
-	    sprintf(buf, "[%2d] %9d\n\r", start, EXP_TO_LEVEL(start));
+	    sprintf(buf, "[%2d] %9d\n\r", start, EXP_TO_LEVEL(NULL, start));
     
 	append_to_string_block(&sb, buf);
     }

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/11 02:15:43 $
-*  $Revision: 1.75 $
+*  $Date: 1996/04/12 19:00:37 $
+*  $Revision: 1.76 $
 */
 
 #include "config.h"
@@ -402,6 +402,30 @@ int thaco(struct char_data *ch)
     return MAX(0, thaco);
 }
 
+
+int StartFight(struct char_data* ch, struct char_data* opp, int verbose)
+{
+    if(opp->attackers > 5 && (ch->fighting != opp->myIdent))
+    {
+	if(verbose)
+	    send_to_char("You can't find room.\n\r", ch);
+	return 0;
+    }
+    
+    if(ch->attackers > 5 && (opp->fighting != ch->myIdent))
+    {
+	if(verbose)
+	    send_to_char("You're way to busy with your own problems.\n\r", ch);
+	return 0;
+    }
+    
+    set_fighting(ch, opp);
+    
+    if(!opp->fighting)
+	set_fighting(opp, ch);
+
+    return 1;
+}
 
 /* start one char fighting another (yes, it is horrible, I know... )  */
 void set_fighting(struct char_data *ch, struct char_data *vict)
@@ -1099,8 +1123,8 @@ void die(struct char_data *ch)
 	GET_MAX_LEVEL(ch) = GetMaxLevel(ch);
 	
 	/* if we could gain before, set exp to 1 shy of gaining, otherwise 0 */
-	if(GET_EXP(ch) > EXP_TO_LEVEL(lev))
-	    GET_EXP(ch) = EXP_TO_LEVEL(lev) - 1;
+	if(GET_EXP(ch) > EXP_TO_LEVEL(ch, lev))
+	    GET_EXP(ch) = EXP_TO_LEVEL(ch, lev) - 1;
 	else
 	    GET_EXP(ch) = 0;
 
@@ -2370,11 +2394,7 @@ void root_hit(struct char_data *ch, struct char_data *victim, int type,
 	MissVictim(ch, victim, type, w_type, wielded, dam_func);
 	break;
     case 1:
-	if (!ch->fighting)
-	{
-	    set_fighting(ch, victim);
-	    SetVictFighting(ch, victim);
-	}
+	StartFight(ch, victim, 0);
 	break;
     default:
 	if ((dam = GetWeaponDam(ch, victim, wielded, w_type)) > 0) {

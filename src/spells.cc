@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: egreen $
-*  $Date: 1996/04/03 07:24:01 $
-*  $Revision: 1.12 $
+*  $Date: 1996/04/16 02:32:54 $
+*  $Revision: 1.13 $
 ************************************************************************* */
 
 #include "config.h"
@@ -29,6 +29,7 @@
 #include "magicutils.h"
 #include "utils.h"
 #include "vnum.h"
+#include "fight.h"
 
 struct PolyType {
   char *name;
@@ -91,6 +92,10 @@ void do_spell(byte level, struct char_data* ch,
 		  spell_no, type);
 	return;
     }
+    
+    if(IS_SET(spell->targets, TAR_VIOLENT) &&
+       StartFight(ch, victim, 1))
+	return;
     
     (*proc)(level, ch, type, victim, obj);
 }
@@ -776,7 +781,7 @@ void cast_monsum(byte level, struct char_data *ch, char *arg, int type,
     int vnum;
     char buffer[40];
 
-    if(!CountFollowers(ch))
+    if(!CountFollowers(ch, NULL))
 	return;
 
     one_argument(arg, buffer);
@@ -823,7 +828,7 @@ void cast_ansum(byte level, struct char_data *ch, char *arg, int type,
     char buffer[40];
     struct room_data* rp;
     
-    if(!CountFollowers(ch))
+    if(!CountFollowers(ch, NULL))
 	return;
 
     rp=real_roomp(ch->in_room);

@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1996/04/01 02:18:13 $
-*  $Revision: 1.10 $
+*  $Date: 1996/04/06 21:27:44 $
+*  $Revision: 1.11 $
 */
 #include "config.h"
 
@@ -437,7 +437,7 @@ void womb_done(womb_state* state, char_data* ch, const char* cmd)
 
 	do_start(ch);
 
-	GET_EXP(ch) = total_exp(START_LEVEL) - EXP_TO_LEVEL(1);
+	GET_EXP(ch) = total_exp(START_LEVEL) - EXP_TO_LEVEL(NULL, 1);
 	GET_GOLD(ch) = START_GOLD;
 
 	SaveChar(NULL, ch, AUTO_RENT, TRUE);

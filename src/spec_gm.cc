@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1996/04/01 01:16:25 $
- *  $Revision: 1.12 $
+ *  $Date: 1996/04/01 02:18:13 $
+ *  $Revision: 1.13 $
  */
 
 #include "config.h"
@@ -110,7 +110,7 @@ int GainLevel(struct char_data *ch, int clss, struct char_data* mast)
     }
 
     temp = GET_LEVEL(ch, clss) + 1;
-    temp = EXP_TO_LEVEL(temp);
+    temp = EXP_TO_LEVEL(ch, temp);
 
     if (GET_EXP(ch) < temp)
     {

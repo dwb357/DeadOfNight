@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/03/26 05:10:23 $
-*  $Revision: 1.15 $
+*  $Author: dwb $
+*  $Date: 1996/04/02 22:52:49 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 
@@ -630,6 +630,9 @@ void do_stun(struct char_data *ch, char *argument, int command)
   if (!(target=set_target(ch, argument, SKILL_STUN)))
     return;
 
+  if(!StartFight(ch, target, 1))
+      return;
+  
   if (GET_MOVE(ch) < 20)
   {
     send_to_char ("You're too exhausted to attempt stunning anyone.\n\r",ch);
@@ -762,7 +765,7 @@ void do_animal_friendship(struct char_data *ch, char *argument,int command)
     return;
   }
 
-  if(!CountFollowers(ch))
+  if(!CountFollowers(ch, target))
     return;
 
   if (!IsAnimal(target))

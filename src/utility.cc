@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/04/07 23:28:20 $						  *
-*  $Revision: 1.55 $							  *
+*  $Date: 1996/04/11 04:10:30 $						  *
+*  $Revision: 1.56 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -155,7 +155,7 @@ void ShifterTargetReaction (struct char_data *ch, struct char_data *targ)
            do_action(targ,"",272);
            act("$N roars in rage and attacks $n!",TRUE,ch,0,targ,TO_ROOM);
            act("$N roars in rage at your act and attacks you!",TRUE,ch,0,targ,TO_CHAR);
-           set_fighting(targ, ch);
+	   StartFight(ch, targ, 0);
            return;
          }
        } else if (!shifted) {
@@ -170,7 +170,7 @@ void ShifterTargetReaction (struct char_data *ch, struct char_data *targ)
          } else if (GET_INT(targ) <=22) {
            if (number(1,4) == 1) {
            act("$N says 'You jackass! What the hell are you trying to do?'",TRUE,ch,0,targ,TO_NOTVICT);
-           set_fighting(targ,ch);
+	   StartFight(ch, targ, 0);
            AddHated(targ, ch);
            return;
          } 
@@ -285,26 +285,46 @@ void DoesDisruptSpellAff(struct char_data *ch, struct obj_data *obj, int flag, i
     }
 }
 
-int CountFollowers(struct char_data *ch)
+int CountFollowers(struct char_data *ch, struct char_data* victim)
 {
-    int count=0;
-    int checknum=0;
+    int count = 0;
     struct follow_type *k;
- 
-    for(k=ch->followers;k;k=k->next) {
+    int	levels = 0;
+    
+    for (k = ch->followers; k; k = k->next)
+    {
 	count++;
+
+	if (IS_AFFECTED(k->follower, AFF_CHARM) &&
+	    affected_by_spell(k->follower, SPELL_CHARM))
+	{
+	    levels += GET_MAX_LEVEL(k->follower);
+	}
+    }
+    
+    /* limit charmed followers to 6*level */
+    if((levels + (victim ? GET_MAX_LEVEL(victim) : 1)) >
+       (6 * GET_MAX_LEVEL(ch)))
+    {
+	if (!levels)
+	    act("$N's mind is much too powerful for you to control.",
+		TRUE, ch, 0, victim, TO_CHAR);
+	else
+	    act("Your mind is taxed too much already controlling other minds.",
+		TRUE, ch, 0, victim, TO_CHAR);
+	return FALSE;
     }
 
-    if(ch->in_room==500)
-	checknum=9;
-    else
-	checknum=49;
+    for(k=ch->followers;k;k=k->next)
+	count++;
 
-    if(count>checknum) {
-	send_to_char("You can not possibly have any more followers than you do now!\n\r", ch);
-	return(FALSE);
-    } else return(TRUE);
+    if(count > 49)
+    {
+	send_to_char("You cannot possibly control more followers.\n\r", ch);
+	return FALSE;
+    }
 
+    return(TRUE);
 }
 
 int DoPsiSaveCheck(struct char_data *vict)
@@ -2043,7 +2063,8 @@ void gain_exp(struct char_data *ch, int gain)
 		for (i = 0; i <= MAX_LEVEL_IND; i++)
 		{
 		    int level = GET_LEVEL(ch, i) + 1;
-		    int need = EXP_TO_LEVEL(level) + EXP_TO_LEVEL(level + 1);
+		    int need = (EXP_TO_LEVEL(ch, level) + 
+				EXP_TO_LEVEL(ch, level + 1));
 	  
 		    if (level > 1 && (level < MAX_LEVEL) && (next > need))
 		    {
@@ -2062,8 +2083,8 @@ void gain_exp(struct char_data *ch, int gain)
 			int level = GET_LEVEL(ch, i) + 1;
 	  
 			if(level > 1 &&
-			   (exp < EXP_TO_LEVEL(level)) &&
-			   (next >= EXP_TO_LEVEL(level)))
+			   (exp < EXP_TO_LEVEL(ch, level)) &&
+			   (next >= EXP_TO_LEVEL(ch, level)))
 			{
 			    send_to_char(
 "You have received enough exp to level.\n\r", ch);
@@ -2173,10 +2194,43 @@ int total_exp(int level)
     int		i, exp;
 
     for(i = 1, exp = 0 ; i <= level ; ++i)
-	exp += EXP_TO_LEVEL(i);
+	exp += EXP_TO_LEVEL(NULL, i);
 
     return exp;
 }
+
+static int MultiScale(struct char_data* ch)
+{
+    int	scale[] = { 1, 1, 2, 4, 7, 13, 24, 44, 81, 149 };
+    
+    return ch ? scale[HowManyClasses(ch)] : 1;
+}
+
+int EXP_TO_LEVEL(struct char_data* ch, int level)
+{
+    static int*	cache = 0;
+    static int	max_cache = 0;
+    
+    if(level > max_cache)
+    {
+	int	max = level + 5;
+	
+	if(!cache)
+	    CREATE(cache, int, max);
+	else
+	    RECREATE(cache, int, max);
+	
+	while(max_cache < max)
+	{
+	    cache[max_cache] = (max_cache * max_cache * 
+				(-75 + max_cache * (100 + max_cache)));
+	    max_cache++;
+	}
+    }
+
+    return cache[level] * MultiScale(ch);
+}
+
 
 int travel_check(struct char_data* ch, struct char_data* vict)
 {

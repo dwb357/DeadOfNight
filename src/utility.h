@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/07 20:59:50 $
-*  $Revision: 1.9 $
+*  $Date: 1996/04/07 23:28:20 $
+*  $Revision: 1.10 $
 */
 
 void slog(const char* str);
@@ -27,7 +27,7 @@ int MobCountInRoom(struct char_data* list);
 int RideCheck(struct char_data* ch, int mod);
 int MountEgoCheck(struct char_data* ch, struct char_data* horse);
 void FallOffMount(struct char_data* ch, struct char_data* vict);
-int CountFollowers(struct char_data* ch);
+int CountFollowers(struct char_data* ch, struct char_data* target);
 int get_average_level(struct char_data* ch);
 int IsLevelOk(struct char_data* ch, struct obj_data* obj);
 #ifndef MIN

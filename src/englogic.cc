@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/02/27 10:25:04 $
-*  $Revision: 1.11 $
+*  $Author: egreen $
+*  $Date: 1996/04/01 09:35:48 $
+*  $Revision: 1.12 $
 */
 
 #include "config.h"
@@ -391,7 +391,7 @@ int logic_monsum (struct char_data *ch, struct char_data *vict)
 {
    vict=FindVictim(ch);
 
-   if (!CountFollowers(ch) || !vict)
+   if (!CountFollowers(ch, NULL) || !vict)
       return (0);
    return (logic_damage(vict,IMM_BLUNT));
 }
@@ -562,7 +562,7 @@ int logic_ansum (struct char_data *ch, struct char_data *vict)
 
    vict=FindVictim(ch);
 
-   if (!CountFollowers(ch) || !vict)
+   if (!CountFollowers(ch, NULL) || !vict)
       return (0);
 
    return (logic_damage(vict,IMM_BLUNT));   
@@ -629,7 +629,7 @@ int logic_phantasmal (struct char_data *ch, struct char_data *vict)
 {
    vict=FindVictim(ch);
 
-   if (!CountFollowers(ch) || !vict)
+   if (!CountFollowers(ch, NULL) || !vict)
       return (0);
 
    return (logic_damage(vict,IMM_BLUNT));
