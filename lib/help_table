@@ -5803,7 +5803,7 @@ of the song is greatly reduced when sung acappella.
 
 See Also:  sing
 #
-"KILL THE WABBIT"
+"KILL THE WABBIT" "WABBIT"
 Type:    song
 Class:   bard
 Level:   7
@@ -5813,7 +5813,7 @@ Inst:    any
   This obnoxious little ditty harms the ears of all those not grouped
 with the bard.
 #
-"OFF WE GO TO WAR"
+"OFF WE GO TO WAR" "OFF" "WAR"
 Type:    song
 Class:   bard
 Level:   1
@@ -5824,7 +5824,7 @@ Inst:    percussion
 bonus to armor class and ability to hit and damage an opponent.  This
 bonus is provided to all those grouped with the bard.
 #
-"WAIL OF THE BANSHEE"
+"WAIL OF THE BANSHEE" "WAIL" "BANSHEE"
 Type:    song
 Class:   bard
 Level:   5
@@ -5834,11 +5834,11 @@ Inst:    none
   The sheer horror of this song causes all those within hearing to
 flee from the bard.
 #
-"ENTER SANDMAN"
+"ENTER SANDMAN" "SANDMAN"
 Type:    song
 Class:   bard
 Level:   9
-Syntax:  sing enter
+Syntax:  sing sandman
 Inst:    string
 
   This quiet lullaby entices all those within hearing into a deep
@@ -5853,7 +5853,7 @@ Syntax:  sing masq
   This disguise song allows a neutral bard and party members to travel
 unmoleted through the lands.
 #
-"ERIK THE AWFUL"
+"ERIK THE AWFUL" "ERIK"
 Type:    song
 Class:   bard
 Level:   29
@@ -5862,7 +5862,7 @@ Syntax:  sing erik
   Those grouped with the bard are driven into a frenzy, attacking all
 those around them with astonishing ferocity.
 #
-"SUGAR PLUM"
+"SUGAR PLUM" "SUGAR"
 Type:    song
 Class:   bard
 Level:   3
@@ -5884,7 +5884,7 @@ be used to terminate it.
 
 See Also:  abort
 #
-"ANGEL OF MUSIC"
+"ANGEL OF MUSIC" "ANGEL"
 Type:    song
 Class:   bard
 Level:   13
@@ -5904,7 +5904,7 @@ Inst:    any
 that they attack those around them.  Those grouped with the bard are
 immune to this powerful affect.
 #
-"KEEP HIM TALKING"
+"KEEP HIM TALKING" "SILENCE"
 Type:    song
 Class:   bard
 Level:   61
@@ -5938,7 +5938,7 @@ Inst:    any
   This song provides a rousing good party for all those grouped with
 the bard.  The party comes complete with food, beverage, and alcohol.
 #
-"BRAIN DAMAGE"
+"BRAIN DAMAGE" "BRAIN"
 Type:    song
 Class:   bard
 Level:   67
@@ -5949,7 +5949,7 @@ Inst:    brass
 the bard.  The blinding headache suffered by the survivers severely
 impedes their thought processes.
 #
-"BRING HIM HOME"
+"BRING HIM HOME" "HOME"
 Type:    song
 Class:   bard
 Level:   59
@@ -5959,7 +5959,7 @@ Inst:    any
   This song immediately takes the bard and those grouped him to the
 bard's recall point.
 #
-"SONG OF LIFE"
+"SONG OF LIFE" "LIFE"
 Type:    song
 Class:   bard
 Level:   51
@@ -5971,7 +5971,7 @@ around him.
 
 See Also:  SENSE LIFE
 #
-"GIFT OF THE BARD"
+"GIFT OF THE BARD" "GIFT"
 Type:    song
 Class:   bard
 Level:   25
