@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:26 $
-*  $Revision: 1.93 $
+*  $Date: 1998/11/20 01:53:16 $
+*  $Revision: 1.94 $
  */
 
 
@@ -1547,6 +1547,7 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl)
 	    obj->cost_per_day = tmpl->cost_per_day;
 	}
 	break;
+
     case ITEM_DRINKCON:
     case ITEM_FOOD:
 	/* contents and quantity */
@@ -1560,6 +1561,14 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl)
 	/* save locked state */
 	obj->value[1] = tmpl->value[1];
 	break;
+
+    case ITEM_MONEY:
+	// make sure it has the correct weight, really shouldn't have
+	// to bother with this because there shouldn't be any way for
+	// a player to be carrying an ITEM_MONEY, but...
+	obj->weight = (obj->value[0] + 99) / 100;
+	break;
+
     }
 
     return obj;
