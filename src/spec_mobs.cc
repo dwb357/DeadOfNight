@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:55 $
-*  $Revision: 1.114.2.1 $
+*  $Date: 2000/10/18 23:16:51 $
+*  $Revision: 1.115 $
 */
 
 #include "config.h"
@@ -802,6 +802,12 @@ int NudgeNudge(char_data* targ, char_data *ch,
 	act ("$n nudges $N.", FALSE, targ, 0, targ->master, TO_ROOM);
 	break;
     case NN_FOLLOW:
+        // Special case - mob has lost follow but still thinks it is
+        // following, stops <VOID> messages - Smith
+        if (!targ->master) {
+            sp->extra = NN_LOOSE;
+            break;
+        }
 	switch(number(0,20)) {
 	case 0:
 	    if (!check_soundproof(targ))
