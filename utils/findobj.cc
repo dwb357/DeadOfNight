@@ -20,8 +20,9 @@ int	rnum;
 char*	name;
 
 void WhereDirectory(void);
-void search_object(struct char_data* ch, struct obj_data* obj);
-void search_player(struct char_data* ch);
+void search_object(char_data* ch, const obj_list& obj);
+void search_object(char_data* ch, const obj_data* obj);
+void search_player(char_data* ch);
 void Usage(const char* name);
 
 int main(int argc, char** argv)
@@ -68,7 +69,7 @@ void Usage(const char* name)
 void WhereDirectory(void)
 {
     PlayerDir*		dir;
-    struct char_data*	ch;
+    char_data*	ch;
 
     if(!(dir = db_open_players()))
 	return;
@@ -82,15 +83,12 @@ void WhereDirectory(void)
     ClosePlayers(dir);
 }
 
-void search_player(struct char_data* ch)
+void search_player(char_data* ch)
 {
-    struct obj_data*	obj;
+    obj_data*	obj;
     int			i;
   
-    for(obj = ch->carrying ; obj ; obj = obj->next_content)
-    {
-	search_object(ch, obj);
-    }
+    search_object(ch, ch->carrying);
 
     for(i = 0 ; i < MAX_WEAR ; ++i)
     {
@@ -99,13 +97,20 @@ void search_player(struct char_data* ch)
     }
 }
 
-void search_object(struct char_data* ch, struct obj_data* obj)
+void search_object(char_data* ch, const obj_list& obj)
+{
+    obj_list::const_iterator	it;
+
+    for(it = obj.begin() ; it != obj.end() ; ++it)
+	search_object(ch, *it);
+}
+
+void search_object(char_data* ch, const obj_data* obj)
 {
     if(name ? isname(name, ss_data(obj->name)) : obj->item_number == rnum)
 	printf("%-20.20s %s\n",
 	       ss_data(ch->name),
 	       ss_data(obj->name));
 
-    for(obj = obj->contains ; obj ; obj = obj->next_content)
-	search_object(ch, obj);
+    search_object(ch, obj->contains);
 }

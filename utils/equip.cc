@@ -16,8 +16,9 @@
 void EquipAllPlayers(void);
 void EquipPlayer(char* name);
 void Usage(const char* name);
-void equip(struct char_data* ch);
-void show_equip(struct char_data* ch, struct obj_data* obj, int indent);
+void equip(char_data* ch);
+void show_equip(char_data* ch, const obj_list& obj, int indent);
+void show_equip(char_data* ch, const obj_data* obj, int indent);
 
 bool		show_loader = FALSE;
 sstring_t*	find_loader = 0;
@@ -71,7 +72,7 @@ void Usage(const char* name)
 void EquipAllPlayers(void)
 {
     PlayerDir*		dir;
-    struct char_data*	ch;
+    char_data*	ch;
     
     if(!(dir = db_open_players()))
 	return;
@@ -87,7 +88,7 @@ void EquipAllPlayers(void)
 
 void EquipPlayer(char* name)
 {
-    struct char_data* ch;
+    char_data* ch;
     
     if(!(ch = db_load_player(name, READ_PLAYER | READ_OBJECTS)))
 	return;
@@ -97,7 +98,7 @@ void EquipPlayer(char* name)
     delete ch;
 }
 
-void equip(struct char_data* ch)
+void equip(char_data* ch)
 {
     int		i;
     
@@ -115,30 +116,37 @@ void equip(struct char_data* ch)
     show_equip(ch, ch->carrying, 0);
 }
 
-void show_equip(struct char_data* ch, struct obj_data* obj, int indent)
+void show_equip(char_data* ch, const obj_list& obj, int indent)
+{
+    obj_list::const_iterator	it;
+
+    for(it = obj.begin() ; it != obj.end() ; ++it)
+	show_equip(ch, *it, indent);
+}
+
+void show_equip(char_data* ch, const obj_data* obj, int indent)
 {
     static char* spaces =
 	"                                                                   ";
 
-    while(obj)
+    if(!obj)
+	return;
+
+    if(find_loader == 0 || ss_match(find_loader, obj->loader, true))
     {
-	if(find_loader == 0 || ss_match(find_loader, obj->loader, true))
+	if(!loader_found)
 	{
-	    if(!loader_found)
-	    {
-		printf("%s:\n", ss_data(ch->name));
-		loader_found = TRUE;
-	    }
-	    
-	    printf("%.*s%-5d %-40.40s",
-		   indent * 2, spaces, obj->item_number, ss_data(obj->name));
-
-	    if(show_loader)
-		printf(" %s", ss_data(obj->loader));
-
-	    printf("\n");
+	    printf("%s:\n", ss_data(ch->name));
+	    loader_found = TRUE;
 	}
-	show_equip(ch, obj->contains, indent + 1);
-	obj = obj->next_content;
+	    
+	printf("%.*s%-5d %-40.40s",
+	       indent * 2, spaces, obj->item_number, ss_data(obj->name));
+
+	if(show_loader)
+	    printf(" %s", ss_data(obj->loader));
+
+	printf("\n");
     }
+    show_equip(ch, obj->contains, indent + 1);
 }

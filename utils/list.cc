@@ -50,7 +50,7 @@ int ClassMask = -1;
 
 void ListPlayer(char* name);
 void ListDirectory(void);
-void list(struct char_data* ch);
+void show(char_data* ch);
 
 void Usage(const char* name)
 {
@@ -121,7 +121,7 @@ int main(int argc, char **argv)
 
 void ListPlayer(char* name)
 {
-    struct char_data* ch;
+    char_data* ch;
     
     if(!(ch = db_load_player(name, READ_PLAYER)))
     {
@@ -129,7 +129,7 @@ void ListPlayer(char* name)
 	return;
     }
 
-    list(ch);
+    show(ch);
 
     delete ch;
 }
@@ -137,14 +137,14 @@ void ListPlayer(char* name)
 void ListDirectory(void)
 {
     PlayerDir*		dir;
-    struct char_data*	ch;
+    char_data*	ch;
 
     if(!(dir = db_open_players()))
 	return;
 
     while(ch = ReadPlayer(dir, READ_PLAYER))
     {
-	list(ch);
+	show(ch);
 
 	delete ch;
     }
@@ -152,7 +152,7 @@ void ListDirectory(void)
     ClosePlayers(dir);
 }
 
-void list(struct char_data *ch)
+void show(char_data *ch)
 {
     char *point;
     char class_text[MAX_LEVEL_IND + 2];
