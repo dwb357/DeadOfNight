@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/08/10 10:02:08 $
-*  $Revision: 1.130 $
+*  $Date: 2002/08/12 12:48:05 $
+*  $Revision: 1.131 $
  */
 
 
@@ -255,9 +255,11 @@ int getdword(udword* ptr, FILE* fp) {
     return getdword((dword*) ptr, fp);
 }
 
+#ifdef TIME_T_ISNT_DWORD
 int getdword(time_t* ptr, FILE* fp) {
     return getdword((dword*) ptr, fp);
 }
+#endif
 
 int putqword(qword data, FILE* fp) {
     return putint(data, sizeof(qword), fp);
