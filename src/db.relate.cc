@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/06/12 08:32:11 $
-*  $Revision: 1.57 $
+*  $Date: 2002/09/06 02:38:11 $
+*  $Revision: 1.58 $
  */
 
 #include "system.h"
@@ -35,8 +35,6 @@
 
 /* put an object in an object (quaint)  */
 void obj_to_obj(obj_data *obj, obj_data *obj_to) {
-    obj_data *tmp_obj;
-
     obj_to->contains.push_front(obj->Ident());
     obj->in_obj = obj_to->Ident();
 
@@ -55,7 +53,7 @@ void obj_to_obj(obj_data *obj, obj_data *obj_to) {
 
 /* remove an object from an object */
 void obj_from_obj(obj_data *obj) {
-    obj_data *tmp, *obj_from;
+    obj_data *obj_from;
 
     assert(!obj->carried_by && !obj->equipped_by && obj->in_room == NOWHERE);
 
