@@ -1,16 +1,4 @@
 #ROOMS
-#30750
-Healing Room~
-This room was provided by the clan as a sanctuary for weary travelers.
-Feel free to use it, but please leave all minions outside.  Also, please
-dont drop anything in this room, we try to keep a clean house here.
-~
-0 32888 0
-D3
-~
-~
-0 0 31048
-S
 #30751
 Foyer~
 This is the foyer to the October guild clan house.  You look around you
@@ -54,6 +42,18 @@ D0
 ~
 ~
 0 0 30751
+S
+#30754
+Healing Room~
+This room was provided by the clan as a sanctuary for weary travelers.
+Feel free to use it, but please leave all minions outside.  Also, please
+dont drop anything in this room, we try to keep a clean house here.
+~
+0 32888 0
+D3
+~
+~
+0 0 31048
 S
 #ZONE
 #1
