@@ -19,4 +19,4 @@ split
 splitare
 mapwld
 .cvsignore
-Depends
+*.d
