@@ -4344,7 +4344,7 @@ See also: GROUP, ORDER, EQUIPMENT
 #
 "RIDE"
 Type:   mage/cleric/warrior/thief/paladin/druid/psionist/ranger/shapeshifter
-Level:  22/22/17/17/17/7/22/12/22
+Level:  5/5/5/5/5/5/5/5/5
 Syntax: mount <steed name> or dismount <steed name>
 
   You can ride any creature which is a herbivor. There are several
