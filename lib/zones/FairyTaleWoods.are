@@ -98,7 +98,7 @@ the Prince~
 The Prince is here, trying to make his way to the main entrance.
 ~
 He looks quite distraught as he straightens the sleeves of his crisp army
-uniform.  He appears to be in persuit of something. 
+uniform.  He appears to be in pursuit of something. 
 ~
 66 0 -200 A 4
 41 -20 -20 41d8+1138 5d8+19
@@ -193,8 +193,8 @@ prince young man~
 the prince~
 A young prince fumbles about here, apparently blinded.
 ~
-He has blood on his fance and his hands.  It seems that he somehow fell,
-face first, into the thorny bushes nearby.  How...terrible.  He screams
+He has blood on his face and his hands.  It seems that he somehow fell,
+face first, into the thorny bushes nearby.  How... terrible.  He screams
 in self-pity.
 ~
 66 1 100 A 3
@@ -348,7 +348,7 @@ F
 #OBJECTS
 #16350
 witchs staff curse~
-the Witch's Staff~
+the witch's staff~
 A twisted wooden staff lies here, pulsing.
 ~
 use~
@@ -357,7 +357,8 @@ use~
 4 5000 5000
 E
 staff witchs curse~
-Hell hath no fury like a woman's scorn.~
+Hell hath no fury like a woman's scorn.
+~
 L
 35
 #16351
@@ -402,7 +403,7 @@ L
 #ROOMS
 #16350
 The Shoreline~
-You stand on a beach of pebbles.  Blue pebbles, brown pebbles, sharp
+  You stand on a beach of pebbles.  Blue pebbles, brown pebbles, sharp
 pebbles, round pebbles.  Pebbles for maybe sixty yards, and then a strip
 of grass.  Beyond the grass is a bit of dense forest with a path going
 through it.
@@ -419,9 +420,9 @@ D2
 S
 #16351
 Into the Woods~
-The woods here are light and cheerful as birdsong fills the air.  A warm
-breeze blows through and brings you the scent of wildflowers. The path
-continues to the east.  A sign is here.
+  The woods here are light and cheerful as birdsong fills the air.  A
+warm breeze blows through and brings you the scent of wildflowers. The
+path continues to the east.  A sign is here.
 ~
 0 0 3
 D2
@@ -434,13 +435,14 @@ D1
 0 0 16352
 E
 sign~
-This forest was the creation of a madman as dictated to a mad woman.~
+  This forest was the creation of a madman as dictated to a mad woman.
+~
 S
 #16352
 In the Woods~
-You think you hear a deep voice singing from somewhere in the forest. 
+  You think you hear a deep voice singing from somewhere in the forest. 
 "...what's the rush?  You're missing all the flowers.  The sun won't set
-for hours...take your time."
+for hours... take your time."
 ~
 0 0 3
 D3
@@ -454,7 +456,7 @@ D1
 S
 #16353
 In the Woods~
-The words continue "...hark and hush; the birds are singing sweetly. 
+  The words continue "...hark and hush; the birds are singing sweetly. 
 You're traveling so fleetly.  Take your time."
 ~
 0 0 3
@@ -473,8 +475,8 @@ D0
 S
 #16354
 On the Step of the Palace~
-A huge set of marble stairs go from the driveway to the main entrance of
-the palace.  Pillars flank the great silver doors and are carved with
+  A huge set of marble stairs go from the driveway to the main entrance
+of the palace.  Pillars flank the great silver doors and are carved with
 delicately curving designs.  When you look more closely at the steps
 themselves, you see that they are inlaid with bits of colored glass.  The
 middle of the staircase is covered in something black.
@@ -490,8 +492,8 @@ D2
 0 0 16359
 S
 #16355
-The Trail Through the Woods~
-The forest goes suddenly dark and quiet....
+The Trail through the Woods~
+  The forest goes suddenly dark and quiet....
 ~
 0 0 3
 D2
@@ -509,7 +511,7 @@ D0
 S
 #16356
 The Baker's House~
-A big oven takes up most of this small cottage, but at least it's warm! 
+  A big oven takes up most of this small cottage, but at least it's warm! 
 A table is against one wall and it is loaded with breads, pies, and
 pastries.  The roof is thatched and the floor is stone.
 ~
@@ -520,8 +522,8 @@ D3
 0 0 16355
 S
 #16357
-The Path Through the Woods~
-The way is clear.  The light is good.  You have no fear, nor no one
+The Path through the Woods~
+  The way is clear.  The light is good.  You have no fear, nor no one
 should.  The woods are just trees.  The trees are just wood.  No need to
 be afraid there.  There's something in the glade there!
 ~
@@ -545,9 +547,9 @@ D3
 S
 #16358
 The Witch's Garden~
-You see greens, greens, and nothing but greens: parsley, peppers,
+  You see greens, greens, and nothing but greens: parsley, peppers,
 cabbages and celery, asparagus and watercress and fiddleferns and
-lettuce...oh, and beans.  Someone sure cares a lot for this garden, and
+lettuce... oh, and beans.  Someone sure cares a lot for this garden, and
 there she is!
 ~
 0 0 3
@@ -562,10 +564,10 @@ D1
 S
 #16359
 In the Palace~
-There is obviously a grand ball taking place.  Quite a festival, indeed. 
-A large group of very finely dressed young people dance to music played
-by a live orchestra.  Silk-covered tables hold the greatest delicacies of
-the realms.  What more could a prince possibly want?
+  There is obviously a grand ball taking place.  Quite a festival,
+indeed.  A large group of very finely dressed young people dance to music
+played by a live orchestra.  Silk-covered tables hold the greatest
+delicacies of the realms.  What more could a prince possibly want?
 ~
 0 8 0
 D0
@@ -575,7 +577,7 @@ D0
 S
 #16360
 A Tower in the Woods~
-Here in the forest past the Witch's garden stands a tall stone tower. 
+  Here in the forest past the Witch's garden stands a tall stone tower. 
 You walk around and around it and find no door.  You look up to the top
 of the tower and see only a small window.  The end of a braid sticks out
 of the window but you have a strange feeling that it isn't attached to
@@ -594,7 +596,7 @@ D4
 S
 #16361
 Climbing a Long Braid~
-You're climbing someone's hair to get to the window at the top of the
+  You're climbing someone's hair to get to the window at the top of the
 tower.  You hear pleading and screaming from up above you.  Are you sure
 you want to keep going?
 ~
@@ -610,15 +612,15 @@ D4
 S
 #16362
 Nearing the Top~
-The sounds of sobbing become louder as you approach the window.  You hear
-a young voice imploring with tears and an older voice that changes in
-tone from sadness to rage.  You feel a crackle of energy...
+  The sounds of sobbing become louder as you approach the window.  You
+hear a young voice imploring with tears and an older voice that changes
+in tone from sadness to rage.  You feel a crackle of energy...
 ~
 0 0 -1 32 16363 3 32 8
 S
 #16363
 A Sudden Jolt~
-You reached the window just as the spell was flung, and unfortunately,
+  You reached the window just as the spell was flung, and unfortunately,
 you got hit too!  You feel yourself hurtling through space and suddenly
 consider the young man at the bottom of the tower lucky.  
 ~
@@ -626,7 +628,7 @@ consider the young man at the bottom of the tower lucky.
 S
 #16364
 The Wasteland~
-The ground around you is brown and sere and devoid of all life.  Large
+  The ground around you is brown and sere and devoid of all life.  Large
 boulders dot the scenery around you, but not a tree is in sight.  Just
 peachy.  How are you going to get out of this one?
 ~
@@ -650,14 +652,14 @@ D3
 S
 #16365
 Hitting the Earth~
-You land with a hard thud on your back.  You sit up slowly, checking for
-injuries, and look around you.
+  You land with a hard thud on your back.  You sit up slowly, checking
+for injuries, and look around you.
 ~
 0 0 -1 30 16364 3 30 2
 S
 #16366
-The Path Through the Woods~
-You've reached a split in the path.  To the north is a run down little
+The Path through the Woods~
+  You've reached a split in the path.  To the north is a run down little
 shack with a bit of smoke coming from its chimney.  To the west the
 forest begins to thin and to the east, you see a greenish glow.
 ~
@@ -681,9 +683,9 @@ D3
 S
 #16367
 Jack's House~
-Chimney stack starting to crack, the mice are getting bolder, the floor's
-gone slack...This delapidated little house is very chilly despite the
-tiny fire burning in the hearth.
+  Chimney stack starting to crack, the mice are getting bolder, the
+floor's gone slack... This dilapidated little house is very chilly
+despite the tiny fire burning in the hearth.
 ~
 0 8 0
 D2
@@ -693,7 +695,7 @@ D2
 S
 #16368
 Towards the Light~
-As you get closer to the source of the odd light, you begin to hear a
+  As you get closer to the source of the odd light, you begin to hear a
 dull rumbling from the sky.  The trees here are quite tall and have very
 thick trunks.
 ~
@@ -708,8 +710,8 @@ D1
 0 0 16369
 S
 #16369
-You See Something Through the Trees~
-At this point, you can tell that the green light isn't coming from some
+You See Something through the Trees~
+  At this point, you can tell that the green light isn't coming from some
 strange light source.  Rather, it is normal sunlight being reflected off
 of something huge and green.  You see bits of leafy-green monstrosity
 through the trees.
@@ -726,7 +728,7 @@ D0
 S
 #16370
 At the Beanstalk~
-You've reached the base of  huge beanstalk.  As you squint against the
+  You've reached the base of a huge beanstalk.  As you squint against the
 bright sunlight, you see that the big green stalk has many sprouts off of
 it.  Fortunately, it looks like this stalk can be descended as well as it
 can be climbed.  
@@ -743,9 +745,9 @@ D4
 S
 #16371
 On a Big Leaf~
-The leaf you stand on is as long as you are tall.  Its surface is smooth
-but not slippery, and it is supported rather firmly by the stem.  From
-here, you can see the entire forest and most of the Dragon Spine
+  The leaf you stand on is as long as you are tall.  Its surface is
+smooth but not slippery, and it is supported rather firmly by the stem. 
+From here, you can see the entire forest and most of the Dragon Spine
 Mountains that are so nearby.
 ~
 0 0 8
@@ -756,9 +758,9 @@ D5
 S
 #16372
 In the Woods~
-Into the woods, but mind the past.  Into the woods, but mind the future. 
-Into the woods, but not to stray, or tempt the Wolf or steal from the
-Giant...
+  Into the woods, but mind the past.  Into the woods, but mind the
+future.  Into the woods, but not to stray, or tempt the Wolf or steal
+from the Giant...
 ~
 0 0 3
 D1
@@ -769,13 +771,17 @@ D3
 ~
 ~
 0 0 16373
+D0
+  Barely visible is a long-unused trail to the north.
+~
+~
+0 0 7550
 S
 #16373
 Out of the Woods~
-Whew...that irritating singing is finally fading away.  The forest begins
-to thin out and you can see much better in the sunlight.  You feel a cool
-fresh breeze blowing into the forest from the north, and you pull your
-cloak more tightly about yourself.
+  Whew...that irritating singing is finally fading away.  The forest
+begins to thin out and you can see much better in the sunlight.  You feel
+a cool fresh breeze blowing into the forest from the north.
 ~
 0 0 3
 D1
@@ -789,10 +795,10 @@ D0
 S
 #16374
 A Clearing in the Forest~
-A small clearing in the woods is here.  The ground is covered with moss
+  A small clearing in the woods is here.  The ground is covered with moss
 and smooth stones and a few woodland creatures gather here.  On the far
 side of the clearing is a large tree which is said to be inhabited by the
-ghost of Cinderella's Mother.
+ghost of Cinderella's mother.
 ~
 0 0 3
 D1
@@ -806,8 +812,8 @@ D3
 S
 #16375
 Inside the Tree~
-You are inside a very very large tree.  The walls around you are soft and
-sort of decaying, and they are full of nasty bugs.  All the same, it
+  You are inside a very very large tree.  The walls around you are soft
+and sort of decaying, and they are full of nasty bugs.  All the same, it
 seems to be a safe place.
 ~
 0 8 0

@@ -130,13 +130,18 @@ L
 A Mountain Trail~
   A lone dirt path trails slowly off towards a mountain in the distance. 
 Wildflowers grow wildly throughout the oft unused path.  The remains of
-an old worn sign lie across the path, snapped in half.
+an old, worn sign lie across the path, snapped in half.
 ~
 0 512 5
 D1
 ~
 ~
 0 0 7551
+D2
+
+~
+~
+0 0 16372
 E
 sign~
 No hunt\  \
@@ -179,7 +184,7 @@ S
 A Sharply Descending Path~
   The path suddenly juts upwards at such a steep angle that you cannot
 possibly get back down safely.  The flowers still grow in bunches along
-the sides of the path, as well as in the middle of it.  Looking upwards
+the sides of the path, as well as in the middle of it.  Looking upwards,
 you notice the mountain peak nearing.
 ~
 0 512 -1 20 7576 3 20 5
