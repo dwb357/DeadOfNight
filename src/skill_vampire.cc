@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.26 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/09 18:55:46 $
+*  $Revision: 1.27 $
 */
 #include "config.h"
 
@@ -397,7 +397,7 @@ public:
 	    snprintf(buf, sizeof(buf),
 		     "### %s was just burned to death by holy power.",
 		     GET_NAME(ch));
-
+	    death_type = DEATH_SACRED;
 	    redo = true;
 	}
 
@@ -415,6 +415,7 @@ public:
 		snprintf(buf, sizeof(buf),
 			 "### %s was just burned to a crisp by the sun.",
 			 GET_NAME(ch));
+		death_type = DEATH_SUN;
 	    }
 
 	    redo = true;
