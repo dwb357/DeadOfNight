@@ -1,6 +1,75 @@
+#MOBILES
+#30400
+amazons receptionist kechara~
+Kechara~
+a young girl waits to show you to your bed.
+~
+With her colorful beads strung into her hair, Kechara looks every bit an
+amazon warrior woman. Once she is fully grown, she will no doubt be a
+fine addition to the tribe.
+~
+2 32776 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 1
+7 7 2
+P
+receptionist -limited=25
+S
+
+~
+F
+
+~
+#30401
+amazons tsallandria~
+Tsallandria~
+You hear a soft rustle off to your left.
+~
+She has blonde hair and a dark tan from many days under the sun.  As you
+look into her pale blue eyes, you see years of pain...a brief image of a
+man with a knife...She and her twin sister bear small matching scars. 
+~
+65538 33554432 0 A 4
+75 -20 -20 75d8+3960 8d8+39
+-1 0 0 1
+7 7 5 0 1055744 0
+P
+generic_warrior
+P
+blocker clan north 0
+S
+
+~
+F
+
+~
+#30402
+amazons aviananne~
+Aviananne~
+You feel a brush of air as something moves in behind you.
+~
+Ice blue eyes look you up and down.  Her armor consists of a long leather
+skirt and a chestpiece crafted of bone beads.  Aviananne's golden hair is
+woven into many tiny braids which are looped into  elaborate coils about
+her head.
+~
+65538 33554432 0 A 4
+75 -20 -20 75d8+3960 8d8+39
+-1 0 0 1
+7 7 5 0 1055744 0
+P
+generic_warrior
+P
+blocker clan north 0
+S
+
+~
+F
+
+~
 #OBJECTS
 #30400
-amazon faq charter~
+amazons faq charter~
 the Amazons charter~
 A grand text, covered in a collage of nature is here.
 ~
@@ -10,10 +79,1356 @@ use~
 5 1 1
 P
 book
+#30401
+amazons fountain basin water~
+the stone basin~
+A stone basin is filled from a small pump with cold clear water.
+~
+use~
+12 402653704 0 0
+0 0 0 0
+10000 0 0
+P
+Fountain
+#30402
+board amazons~
+a large notice board~
+A huge piece hide is fastened to the wall, covered with messages
+~
+use~
+24 402653200 0 0
+0 0 0 0
+20 0 0
+P
+board
+#30403
+amazons tree atm shade~
+the magical tree~
+A giant shade spreads its branches over you.
+~
+use~
+12 402653201 0 0
+0 0 0 0
+2000 0 0
+E
+tree magical magic giant shade~
+This tree is quite quite tall, but more importantly, it has a very thick trunk.  You see, near eye level, a deep black hole, and you have a feeling that you could safely store gold in there.  It sparkles with some kind of magic.~
+P
+atm_machine
+#ROOMS
+#30400
+A tree with a view~
+A tree rises up high here, but it seems to go no farther.  The view is
+beautiful and seems to go for many moons.
+~
+0 0 3
+D5
+~
+~
+0 0 3085
+D4
+~
+~
+11 0 30401
+S
+#30401
+Entrance to City~
+Before you you see the remains of an ancient city in the trees. 
+Countless pontoon bridges criss-cross the area, leading to huts of all
+different sizes.  The canopy is very thick and you have no idea how far
+off the ground you are.  A junction of bridges lies to the north.
+~
+0 512 1
+D0
+~
+~
+0 0 30402
+D5
+~
+~
+11 0 30400
+S
+#30402
+Junction in Bridges~
+Some pontoon bridges interesect here, there are many running in all
+directions.  Some long some short.  The forest looks the same in all
+directions and the sun barely peeks through the thick trees.  Some small
+bridges lead to crude looking but sturdy huts where the ancient
+inhabitants lived.
+~
+0 512 3
+D1
+~
+~
+0 0 30403
+D2
+~
+~
+0 0 30401
+D3
+~
+~
+0 0 30404
+D0
+~
+~
+0 0 30408
+S
+#30403
+Pontoon Bridge~
+A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around. You wonder what kind of devilish mind
+could have created such a city and wonder how the inhabitants ever found
+their way home. Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto....
+~
+0 512 3
+D3
+~
+~
+0 0 30402
+D1
+~
+~
+0 0 30405
+D2
+~
+~
+0 0 30418
+S
+#30404
+Pontoon Bridge~
+A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around. You wonder what kind of devilish mind
+could have created such a city and wonder how the inhabitants ever found
+their way home. Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto....
+~
+0 512 3
+D1
+~
+~
+0 0 30402
+D3
+~
+~
+0 0 30414
+S
+#30405
+Junction in Bridges~
+Some pontoon bridges interesect here, there are many running in all
+directions.  Some long some short.  The forest looks the same in all
+directions and the sun barely peeks through the thick trees.  Some small
+bridges lead to crude looking but sturdy huts where the ancient
+inhabitants lived.
+~
+0 512 0
+D3
+~
+~
+0 0 30403
+D2
+~
+~
+0 0 30406
+S
+#30406
+Pontoon Bridge~
+A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around. You wonder what kind of devilish mind
+could have created such a city and wonder how the inhabitants ever found
+their way home. Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto....
+~
+0 512 3
+D0
+~
+~
+0 0 30405
+D1
+~
+~
+0 0 30407
+D3
+~
+~
+0 0 30414
+S
+#30407
+Pontoon Bridge~
+A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around. You wonder what kind of devilish mind
+could have created such a city and wonder how the inhabitants ever found
+their way home. Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto....
+~
+0 512 3
+D3
+~
+~
+0 0 30406
+D1
+~
+~
+0 0 30409
+D0
+~
+~
+0 0 30414
+D2
+~
+~
+0 0 30416
+S
+#30408
+Pontoon Bridge~
+A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around. You wonder what kind of devilish mind
+could have created such a city and wonder how the inhabitants ever found
+their way home. Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto....
+~
+0 512 3
+D2
+~
+~
+0 0 30402
+D0
+~
+~
+0 0 30410
+D3
+~
+~
+0 0 30416
+D1
+~
+~
+0 0 30416
+S
+#30409
+Junction in Bridges~
+Some pontoon bridges interesect here, there are many running in all
+directions.  Some long some short.  The forest looks the same in all
+directions and the sun barely peeks through the thick trees.  Some small
+bridges lead to crude looking but sturdy huts where the ancient
+inhabitants lived.
+~
+0 512 3
+D3
+~
+~
+0 0 30407
+S
+#30410
+Pontoon Bridge~
+A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around. You wonder what kind of devilish mind
+could have created such a city and wonder how the inhabitants ever found
+their way home. Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto....
+~
+0 512 3
+D2
+~
+~
+0 0 30408
+D1
+~
+~
+0 0 30411
+D0
+~
+~
+0 0 30409
+D3
+~
+~
+0 0 30413
+S
+#30411
+Pontoon Bridge~
+A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around. You wonder what kind of devilish mind
+could have created such a city and wonder how the inhabitants ever found
+their way home. Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto....
+~
+0 512 3
+D3
+~
+~
+0 0 30410
+D1
+~
+~
+0 0 30412
+D2
+~
+~
+0 0 30411
+D0
+~
+~
+0 0 30415
+S
+#30412
+Junction in Bridges~
+Some pontoon bridges interesect here, there are many running in all
+directions.  Some long some short.  The forest looks the same in all
+directions and the sun barely peeks through the thick trees.  Some small
+bridges lead to crude looking but sturdy huts where the ancient
+inhabitants lived.
+~
+0 512 3
+D3
+~
+~
+0 0 30411
+D1
+~
+~
+0 0 30413
+D2
+~
+~
+0 0 30409
+D0
+~
+~
+0 0 30416
+S
+#30413
+Pontoon Bridge~
+A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around. You wonder what kind of devilish mind
+could have created such a city and wonder how the inhabitants ever found
+their way home. Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto....
+~
+0 512 3
+D3
+~
+~
+0 0 30412
+D2
+~
+~
+0 0 30414
+D0
+~
+~
+0 0 30417
+S
+#30414
+Junction in Bridges~
+Some pontoon bridges interesect here, there are many running in all
+directions.  Some long some short.  The forest looks the same in all
+directions and the sun barely peeks through the thick trees.  Some small
+bridges lead to crude looking but sturdy huts where the ancient
+inhabitants lived.
+~
+0 512 3
+D2
+~
+~
+0 0 30407
+D0
+~
+~
+0 0 30413
+S
+#30415
+You fall to your bloody death~
+WHOOPS!.... You make a wrong turn and fall off the bridge.  You plummet
+through the forest, branches scraping you all the way down.  My the
+ground is approaching awful fast, time to break out the old recall?
+~
+0 576 3
+D5
+~
+~
+8 0 30420
+D2
+~
+~
+8 0 30411
+S
+#30416
+You fall to your bloody death~
+WHOOPS!.... You make a wrong turn and fall off the bridge.  You plummet
+through the forest, branches scraping you all the way down.  My the
+ground is approaching awful fast, time to break out the old recall?
+~
+0 576 3
+S
+#30417
+Pontoon Bridge~
+A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around. You wonder what kind of devilish mind
+could have created such a city and wonder how the inhabitants ever found
+their way home. Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto....
+~
+0 512 3
+D1
+~
+~
+0 0 30417
+D0
+~
+~
+0 0 30417
+D3
+~
+~
+0 0 30405
+S
+#30418
+Junction in Bridges~
+Some pontoon bridges interesect here, there are many running in all
+directions.  Some long some short.  The forest looks the same in all
+directions and the sun barely peeks through the thick trees.  Some small
+bridges lead to crude looking but sturdy huts where the ancient
+inhabitants lived.
+~
+0 512 3
+D0
+~
+~
+0 0 30403
+D2
+~
+~
+0 0 30419
+S
+#30419
+Pontoon Bridge~
+A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around. You wonder what kind of devilish mind
+could have created such a city and wonder how the inhabitants ever found
+their way home. Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto....
+~
+0 512 3
+D0
+~
+~
+0 0 30418
+D3
+~
+~
+0 0 30414
+S
+#30420
+The Ground~
+*THUD* You land on a well placed bed of leaves on the forest floor.   A
+path leads north to a meadow of some sort.  You wonder what land you have
+entered, and you have a new and very compelling urge to explore.  Please
+do explore...the wind makes a noise that sounds unmistakeably like
+laughter...
+~
+0 512 3
+D4
+~
+~
+0 0 30415
+D0
+~
+~
+0 0 30422
+S
+#30421
+Beneath a Maple Tree~
+Above you lace the branches of a huge maple tree.  There are black
+raspberry bushes on the far side of the tree from you and you're tempted
+to stuff a few in your mouth.  I don't think the berries would appreciate
+that though...they don't know where your mouth has been.  The path to the
+west seems go to slightly downhill, while the path to the east is up.
+~
+0 512 3
+D2
+~
+~
+0 0 30443
+D1
+~
+~
+0 0 30444
+D3
+~
+~
+0 0 30461
+S
+#30422
+A Field of Poppies~
+You find yourself facing a vast field of red flowers.  Bees float gently
+from one to another gathering nectar for their honey.  The dull buzzing
+is extremely lulling.  The sky above you has opened up and is a clear
+blue full of picturesque, cotton-candy clouds.  Off in the distance . . .
+what's that shining green shape on the horizon?  You look at your
+companions and find them not as they were . . . the scent of the blossoms
+seems to permeate your body and you feel so peaceful . . . so sleepy . .
+.
+~
+0 512 -1 12 30425 3 8 2
+D2
+~
+~
+0 0 30420
+D0
+~
+~
+0 0 30423
+S
+#30423
+The Dense Forest~
+You are suddenly back in a dense forest but can't remember how you got
+here.  Things are strangely silent , as if the forest animals feel the
+presence of of a predator.  You, too, sense something out there.  The
+hairs on the back of your neck stand on end as you stand, afraid to move,
+waiting for something to pounce...
+~
+0 263680 3
+D2
+~
+~
+0 0 30422
+D0
+~
+gate~
+3 0 30424
+S
+#30424
+Southern Training Area~
+You have entered the village of the Amazons.  They do not like outsiders
+visiting, so intruders beware.  You stand in the southern area of a field
+that seems to be the common area of the village.  From here you can see
+that around the field is a semicircle of straw huts.  The gate is to the
+south.  
+~
+0 512 2
+D2
+~
+~
+3 0 30423
+D0
+~
+~
+0 0 30426
+D1
+~
+~
+0 0 30427
+D3
+~
+~
+2 0 30428
+S
+#30425
+DRAT!~
+What the..?  Snow?  Darn her to heck.  She just ruins everything for
+me...go on.  Wake up.
+~
+0 576 -1 8 30401 3 4 2
+S
+#30426
+A Ring of Stones~
+You are in the center of the field.  This area is perfectly circular and
+its bounds are marked by smooth white stones the size of a woman's fist. 
+There are some scuff marks in the grass here that show you that someone
+was fighting here.  There are benches at opposite edges of the circle
+which are probably for combatants to sit on and rest.  There are also
+ashes on the ground which tell you that this might be the site of Amazons
+ceremonies.   All around you is the training ground for young warriors.
+~
+0 131840 2 2
+D2
+~
+~
+0 0 30424
+D3
+~
+~
+0 0 30432
+D1
+~
+~
+0 0 30429
+D0
+~
+~
+0 0 30436
+S
+#30427
+Southeastern Training Area~
+This is the southeastern corner of the central field.  Nearby, you see
+some girls around three or four years old being taught how to mix body
+paints.  You smile as you realize that they have been given a task that
+can be messed up pretty badly and still be salvageable.  
+~
+0 512 2
+D3
+~
+~
+0 0 30424
+D1
+~
+~
+0 0 30430
+D0
+~
+~
+0 0 30429
+S
+#30428
+Southwestern Training Area~
+In this area of the training grounds, a small group of musicians practice
+for a festival that appears to be coming up.  A hobbit woman plays the
+pipe, a gnome plays the drums, and a half-elf plays a lute of some sort. 
+To the east you see a very large hut.  You note that the women inside the
+hut, like you, cannot help to dance to the enchanting rhythm.
+~
+0 512 2
+D1
+~
+~
+0 0 30424
+D0
+~
+~
+0 0 30432
+D3
+~
+~
+0 0 30433
+S
+#30429
+Eastern Training Area~
+This is the eastern section of the main field.  From here you can see the
+stone circle to the west and a strange thatched pavillion to the east.  A
+very pregnant woman sits here mending armor, while other women work on
+preparing the next meal.  This seems to be the dining area.  
+~
+0 512 2
+D2
+~
+~
+0 0 30427
+D3
+~
+~
+0 0 30426
+D1
+~
+~
+0 0 30431
+D0
+~
+~
+0 0 30437
+E
+woman pregnant~
+When you see this woman, you can tell that she is due soon.  As a matter of fact, there seem to be a lot of children around.  And yet you haven't seen a single man.  Hmmm...~
+S
+#30430
+the Nursery~
+Here is where the Amazons' small children are cared for.  The babies seem 
+happy chewing on their toes, while the toddlers hold little battles with 
+their dolls.  The women of the tribe take turns caring for the children.  
+Each girl bonds closely with her mother, but also with the other women
+and  girls of the tribe.  
+~
+0 520 0
+D3
+~
+~
+0 0 30427
+S
+#30431
+A Mud Bath~
+Six thick posts surround this natural mud bath and support the straw
+roofing that keeps the harsh sun out.  The lack of walls lets a cool
+breeze through as you sink to your shoulders in the warm mud.  From the
+nearby forest, you hear birdcalls and in the distance you hear gentle
+thunder.  You feel completely at home and back to nature here, and your
+leather armor lies safely on the stones near the bath.  This is the place
+to relax, heal, and anticipate the next battle. 
+~
+0 295428 3
+D3
+~
+~
+0 0 30429
+S
+#30432
+Western Training Area~
+The sparring ring is to the east of here and you see a large hut to the
+southwest.  In this area of the field, girls of about seven or eight
+years of age are fletching arrows with amazing efficiency.  The girls
+chatter excitedly about their first archery lesson which will take place
+later today.  
+~
+0 512 2
+D1
+~
+~
+0 0 30426
+D2
+~
+~
+0 0 30428
+D3
+~
+~
+0 0 30434
+D0
+~
+~
+0 0 30435
+E
+girl amazon~
+She pauses in her work to give you a bright smile.  Her eyes are a pale green that pose a vivid contrast to her midnight hair.  She looks back to the arrow she had been working on, and her hands become a blur.~
+S
+#30433
+A Large Hut~
+Here you can set down what little baggage you have and settle in for a
+nice long rest.  It isn't the most luxurious place you've ever stayed in,
+but it's dry and will keep the wild animals away.  The woven mats on the
+floor give the place a cared-for feeling.  Then you realize that those
+are the beds.  Well...at least it's cheap.
+~
+0 652 0
+D1
+~
+~
+0 0 30428
+S
+#30434
+Donation Room~
+This seems to be the junk hut.  Things of all natures lie about this
+place.  You see old spears and shields but also bits of armor, food, and
+plant matter.  What is going on in here anyway?
+~
+0 524 0
+D1
+~
+~
+0 0 30432
+E
+bits~
+This used to be a room full of masks and costumes for the amazons rituals.  What happened here is that a wild boar got into the village and laid waste to this room before it was killed.  Since then, they Amazons have put random stuff in here.~
+P
+room_saver
+S
+#30435
+Northwestern Training Area~
+In the northwestern part of the training ground, young women are being
+trained in spearfighting.  Each one is paired with an experienced
+warrior, and they have practice battles.  The grunts of effort are
+occasionally punctuated by an exclamation as someone is cut with an
+unblunted edge. 
+~
+0 512 2
+D2
+~
+~
+0 0 30432
+D1
+~
+~
+2 0 30436
+D0
+~
+~
+3 0 30440
+D3
+~
+~
+1 0 30441
+S
+#30436
+Northern Training Area~
+You have reached the Northernmost part of the field.  The girls here are
+around eleven or twelve.  This particular group is hearing a storytelling
+that teaches them why men are not to be trusted.  They listen intently as
+the storyteller weaves a special innate magick.  To the girls, her word
+is truth as sure as there are stars in the sky.
+~
+0 512 2
+D2
+~
+~
+0 0 30426
+D3
+~
+~
+0 0 30435
+D1
+~
+~
+0 0 30437
+D0
+~
+~
+0 0 30443
+E
+storyteller~
+She wears colored robes with tiny charms hung off it that chime against each other when she moves.  Her hair is pulled back into warriors' braids and it looks like this middle aged woman could still pose a challenge to you.  ~
+S
+#30437
+Northeastern Training Area~
+In this corner of the field, the adult women practice.  Some spar with
+spear or sword, while others practice archery.  A small group set apart
+from the others practices martial arts.  You can see them practice throws
+from where you stand and you hope never to be on the receiving end of
+that deadly skill.  
+~
+0 512 2
+D3
+~
+~
+0 0 30436
+D2
+~
+~
+0 0 30429
+D1
+~
+~
+1 1041 30438
+D0
+~
+~
+1 0 30439
+S
+#30438
+Recreation Hut~
+You look around this room and see women of all ages enjoying some fun and
+games after a hard day of hunt or practice.  At one table, two redheaded
+dwarves play dice, while a crowd of half-orcs in the far corner are
+watching an armwrestling match.  You notice the table next to you move a
+little and realize that under it, an elf and a human are kissing
+passionately.   Maybe this wouldn't be such a bad place to have a private
+conversation.  Everyone around here is too busy too listen anyway...
+~
+0 512 0
+D3
+~
+~
+1 1041 30437
+S
+#30439
+Clan Meeting Hall~
+This hut holds tables and cabinets full of maps and essays on strategy. 
+In times of war, the tribe leaders gather here to discuss battle plans. 
+During peacetime, this is simply where the tribe will meet to conduct
+official business like trials, mediations, or some votes.  
+~
+0 528 0
+D2
+~
+~
+1 0 30437
+S
+#30440
+Valkyerie's Quarters~
+This is where the tribes second in command lives.  It was designed with
+practicality in mind but also with a tasteful eye.  The straw pallet in
+the corner is overlaid with a featherbed which is clothed in deep green
+silk.  The floor is packed dirt, but with patterend woven mats covering
+it.  The leather flap by the door is well made and painted with symbols
+of protection, and a delicate glass windchime hangs near it.  It's
+tinkling sound carries into the room and makes it feel light and airy.  
+~
+0 512 0
+D2
+~
+~
+3 0 30435
+P
+House -limited=25 epona
+S
+#30441
+Queen's Quarters~
+This is, without a doubt, very mundane for royalty.  The Queen sleeps on
+a large straw pallet which has been wrapped in linen.  Her blankets are
+of plain cotten but are not really necessary in this part of the forest. 
+The packed dirt floor is swept clean and the walls of the hut are thick
+and strong.  There are two luxuries afforded the Queen.  She keeps an oil
+lamp, but even better, a bamboo pipe comes through her wall at about
+chest level.  The pipe is as big around as a baby's wrist and is
+stoppered with a piece of cork.   It holds cold, clear, water that is
+pumped in from a nearby stream.  
+~
+0 512 0
+D1
+~
+~
+1 0 30435
+D3
+~
+~
+0 0 30442
+P
+House -limited=25 tamrissa
+S
+#30442
+The Queen's Private Garden~
+This is where the Queen can go to relax but still be near in case she is
+needed.  Here she can absorb the beauty of nature in so many of its
+forms.  Walled in by thorny hedges, the garden consists of a tiny spring,
+and many colors of flowers on the garden's trellises.  The spring holds
+barely a double handful of water and is sometimes still enough to be used
+as a magic mirror.  All around are the golds, pinks, and peaches of
+climbing viny flowers.  
+~
+0 528 3
+D1
+~
+~
+0 0 30441
+E
+spring water mirror~
+You gaze into its clear waters and suddenly the bottom seems fathoms away.  Before your eyes are images of shadow intruders in the Amazon village.  These intruders set straw huts ablaze...the water bursts into flames!~
+S
+#30443
+An Ivied Archway~
+Here you find what seems to be an entrace of some sort.  There is an arch
+made completely of ivy that shades this area from the burning sun.  There
+must be a trellis under there somewhere but if there is, it's been
+covered for years.  Benches have been placed inside either end of the
+archway and have been kept completely free of ivy.  To the north you see
+what appears to be a reserve of some sort. 
+~
+0 512 3
+D2
+~
+~
+0 0 30436
+D0
+~
+~
+0 0 30421
+S
+#30444
+Up a small hill~
+Your feet take to the gentle slope here, and your breath in the fragrance
+of the scented grasses that yo tread on.  It's an all around beautiful
+day and you can't help but enjoy the fresh air and light excercise.  Some
+insect-eating birds dart overhead chasing things that you cannot see.  To
+the east the ground gets a bit steeper, and back to the west you see a
+large tree.  
+~
+0 512 2
+D3
+~
+~
+0 0 30421
+D1
+~
+~
+0 0 30445
+S
+#30445
+The ground gets steeper~
+You're definitely going up a really big hill now.  The terrain gets
+rockier and most of the plants you see are flowering weeds that grow in
+rock crevices.  To the north, the going gets a little more challenging,
+but certianly isn't impossible, while to the east you can head back to
+the vaillage.
+~
+0 512 4
+D3
+~
+~
+0 0 30444
+D0
+~
+~
+0 0 30446
+S
+#30446
+A Pleasant Hike~
+You adjust your pack to accommodate a bit of a climb.  At this point, you
+are pretty much climbing over boulders, but in your fit condition, it's
+not a problem.  You suddenly notice a cave to the north of you that seems
+to go straight through the top of the hill.  The air at this altitude is
+pleasantly cooler than the air of the forest floor. 
+~
+0 512 4
+D2
+~
+~
+0 0 30445
+D0
+~
+~
+0 0 30447
+S
+#30447
+A Dry Cave~
+Even your magic sight can't penetrate the deepest parts of this cavern
+and you wonder what wildlife make their home here.  The cave is
+surprisingly dry.  To the north you see light.  
+~
+0 513 0
+D2
+~
+~
+0 0 30446
+D0
+~
+~
+0 0 30449
+S
+#30448
+A Great View~
+You stand on a breezy cliff that faces south.  It is more than wide
+enough to make you feel safe, and you can see all of the reserve and the
+village from here.  Far to the south you can just make out a semicircle
+of huts, while closer  is the wooded part of the reserve.  Just below you
+spreads a small field of wildflowers, and there is a steep trail that you
+should be able to travel safely.  
+~
+0 512 5
+D1
+~
+~
+0 0 30449
+D5
+~
+~
+0 0 30450
+S
+#30449
+The cave opens up~
+You have reached a point at which you are still walled in, but the sky is
+open to you.  You cannot see what lied ahead because the passage you are
+in turns due west about thirty feet in front of you.  
+~
+0 512 5
+D2
+~
+~
+0 0 30447
+D3
+~
+~
+0 0 30448
+S
+#30450
+On the trail~
+You start down the path but it seems you were mistaken.  You lose your
+footing after only a few steps and begin to slide down the cliff face on
+your thickly armored behind.  You'll probably come out ok with minor cuts
+and bruises, but a very sore bottom.
+~
+0 512 5
+D5
+~
+~
+0 0 30451
+S
+#30451
+A Flowery Field~
+The flowers here are simply extraordinary.  The patch you stand in now
+are in all shades of blues and violets.  There are bluebells, asters,
+crocuses and violets but surprisingly no bees.  Perhaps, by some freak of
+nature, they found a place with more choice flowers than this.  You stand
+near a large flat rock that is only inches above the ground.  It looks
+perfect for a picnic.  Further south the field continues though the
+colors of the flowers are different.  To the west you see the edge of
+what might be an orchard.  
+~
+0 512 2
+D2
+~
+~
+0 0 30452
+D3
+~
+~
+0 0 30453
+S
+#30452
+A Corner of the Meadow~
+The flowers here are in bright shades of red, orange, yellow and pink. 
+You note buttercups and pink clover, though most of the others are
+unfamiliar to you.  There is a small pond here that is fed by a brook and
+a baby weeping willow shades one mossy bank.  You think you can get
+through a thicket of blackberry bushes to the south, but you probably
+won't be able to get back.  
+~
+0 512 2
+D0
+~
+~
+0 0 30451
+D2
+~
+~
+0 0 30444
+S
+#30453
+The Edge of the Orchard~
+This is where the trees end and the flowers begin.  Or the other way
+around.  In any case, the trees thicken to the west and are absent in the
+east. 
+~
+0 512 3
+D1
+~
+~
+0 0 30451
+D3
+~
+~
+0 0 30454
+S
+#30454
+The Lemon Orchard~
+Lemons? Hmm...this is a little silly.  What could anyone use all these
+lemons for?  Maybe they're used for poisons or body paints.  Who knows? 
+These trees are all under fifteen years old, but to the south you spot a
+really big one.  
+~
+0 512 3
+D1
+~
+~
+0 0 30453
+D2
+~
+~
+0 0 30455
+D3
+~
+~
+0 0 30457
+S
+#30455
+Under a HUGE Lemon Tree~
+WOW.  You didn't know lemon trees could grow this big...but then again
+you didn't even know lemons grew on trees.  There is a wooden bench here
+whose seat is some kind of animal hide.  This seems like a peaceful
+enough spot.  When you look up you spy lots of lemons.  And lots of
+birds.  Maybe this sin't such a great place after all.
+~
+0 512 3
+D0
+~
+~
+0 0 30454
+D4
+~
+~
+11 0 30456
+S
+#30456
+The Secret Treehouse~
+It was awfully lucky of you to find this place.  You look around and see
+some dolls that must have belonged to some little girls years ago.  There
+is a small window in each wall of the treehouse and they all show you the
+leaves and lemons of the tree.  Strange, though.  This place is awfully
+clean and well kept.  
+~
+0 512 0
+D5
+~
+~
+3 0 30455
+S
+#30457
+The Peach Orchard~
+There are lovely ripe peaches growing on trees all around you.  Their
+rosy spots remind you of a beautiful girl you once knew who blushed a
+lot.  You really like peaches, so you pull one off a nearby branch.  You
+take a big bite and groan at the juicy sweetness like none you have ever
+experienced before.  Through the trees to the north, you spot a small
+grass hut adorned in flower garlands.
+~
+0 512 3
+D1
+~
+~
+0 0 30454
+D0
+~
+~
+0 0 30458
+D2
+~
+~
+0 0 30459
+S
+#30458
+A Small Shrine~
+This is a small decorated hut dedicated to the worship of the Amazons'
+goddess, Alicia.  There is a small icon of her on an altar and there are
+fresh flowers strewn about the floor.  A fountain of rose water burbles
+softly by the altar and a light amber inscense fills the room.  The straw
+walls are laced here and there with a token of victory.  The ring of a
+slain ememy is pinned into the wall, here.  You kneel to pay your
+respects to the Goddess.  
+~
+0 262656 0
+D2
+~
+~
+0 0 30457
+E
+ring wall~
+Among the many shiny prizes here is a large masculine ring.  A faceted ruby is set into the open mouth of a dragon.  Truly revolting. ~
+S
+#30459
+The Pear Orchard~
+This is the first of a set of orchards.  Here grow many luscious pears on
+trees that seem to shift silver-green when the wind rustles their leaves. 
+The trees here are not very tall or very old.  The ground is littered
+with twigs and leaves, but not with a single wasted fruit.  To the north,
+the orchards continue, and to the south, there is a swamp of some sort.
+~
+0 512 3
+D0
+~
+~
+0 0 30457
+D2
+~
+~
+0 0 30460
+S
+#30460
+A Marsh~
+You traverse a narrow board walkway here which was designed to keep a
+wanderer's feet dry.  Near you in the water float lilies.  They are
+mostly white and are as large as your head.  There are cattails and reeds
+here as well as bamboo.  All these things are used by the amazons in one
+way or another.  
+~
+0 512 3
+D0
+~
+~
+0 0 30459
+D1
+~
+~
+0 0 30461
+S
+#30461
+The ground gets softer~
+As you head away from the tree you notice that the ground gets a little
+softer.  It is actually close to muddy.  Here grow many long-stalked
+flowers like irises and tiger lilies, with a wild daffodil or two thrown
+in for variety.  Further west the ground reaches a low point and the turf
+becomes marshy.  Or you could squelch that urge for adventure and go back
+to the east.  
+~
+0 512 3
+D3
+~
+~
+0 0 30460
+D1
+~
+~
+0 0 30421
+S
+#LAYOUT
+30400 1 100 100 1383 654
+30401 1 1208 253 1258 303
+30402 1 1132 253 1182 303
+30403 1 1132 329 1182 379
+30404 1 1132 178 1182 228
+30405 1 1132 403 1182 453
+30406 1 1207 403 1257 453
+30407 1 1207 479 1257 529
+30408 1 1057 253 1107 303
+30409 1 1207 554 1257 604
+30410 1 982 253 1032 303
+30411 1 982 328 1032 378
+30412 1 982 403 1032 453
+30413 1 982 479 1032 529
+30414 1 1133 479 1183 529
+30415 1 907 328 957 378
+30416 1 1039 177 1089 227
+30417 1 907 479 957 529
+30418 1 1208 329 1258 379
+30419 1 1283 329 1333 379
+30420 0 830 325 880 375
+30421 1 328 325 378 375
+30422 0 755 325 805 375
+30423 0 680 324 730 374
+30424 0 605 325 655 375
+30425 0 755 254 805 304
+30426 0 536 325 586 375
+30427 0 605 400 655 450
+30428 0 605 250 655 300
+30429 0 537 400 587 450
+30430 0 605 475 655 525
+30431 0 537 475 587 525
+30432 0 537 250 587 300
+30433 0 605 175 655 225
+30434 0 537 175 587 225
+30435 0 462 250 512 300
+30436 0 462 325 512 375
+30437 0 462 400 512 450
+30438 0 462 475 512 525
+30439 0 387 400 437 450
+30440 0 386 248 436 298
+30441 0 461 174 511 224
+30442 0 462 100 512 150
+30443 0 387 325 437 375
+30444 0 325 400 375 450
+30445 0 325 475 375 525
+30446 0 250 475 300 525
+30447 0 175 475 225 525
+30448 0 100 400 150 450
+30449 0 100 475 150 525
+30450 -1 155 400 205 450
+30451 -2 210 400 260 450
+30452 -2 267 400 317 450
+30453 -2 210 325 260 375
+30454 -2 210 250 260 300
+30455 -2 271 250 321 300
+30456 -1 269 323 319 373
+30457 -2 210 175 260 225
+30458 -2 135 175 185 225
+30459 -2 269 175 319 225
+30460 -2 329 175 379 225
+30461 -2 329 250 379 300
+~
 #ZONE
 #30400
-Amazons Clan Hall~
-30499 10 2
-* AUTHOR: Clan Administrator
-L 0 30400 999
+Amazon Clan hall~
+30461 15 2
+* AUTHOR: Tamrissa with some tutoring from Alicia and smith
+*                      objects
+X 0     30403     30436          remove atm
+O 0     30403     1     30436    load atm
+X 0     30401     30429          remove basin
+O 0     30401     1     30429    Loads the water pump in the dining area
+X 0     30402     30439          remove board
+O 0     30402     1     30439    clan board in the meeting room
+*                      mobs
+M 0     30400     1     30433    Loads the receptionist
+M 0     30401     1     30423    guard
+M 0     30402     1     30423    guard
+*                      doors
+D 0     30423     0     1    entrance gate
+D 0     30424     2     1    exit gate
+D 0     30435     3     0    queen's quarters entrance
+D 0     30441     1     0    queen's quarters exit
+D 0     30435     0     1    valkyerie's quarters entrance
+D 0     30440     2     1    valkyerie's quarters exit
+D 0     30437     0     0    meeting hall entrance
+D 0     30439     2     0    meeting hall exit
+D 0     30437     1     0    rec hut entrance
+D 0     30438     3     0    rec hut exit
+D 0     30455     4     1    treehouse entrance
+D 0     30456     5     1    treehouse exit
+D 0     30400     4     1    entrance door
+D 0     30401     5     1    entrance door
 S
