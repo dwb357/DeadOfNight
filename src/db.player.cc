@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:29 $
-*  $Revision: 1.159 $
+*  $Author: dwb $
+*  $Date: 2002/11/11 09:53:18 $
+*  $Revision: 1.159.2.1 $
  */
 
 
@@ -939,7 +939,8 @@ wrapup:
     return status;
 }
 
-int read_player(char_data* ch, FILE* fp, int flags) {
+int read_player(char_data* ch, FILE* fp) 
+{
     int	status;
     dword	player_off, objects_off, aliases_off;
     dword	magic;
@@ -959,174 +960,163 @@ int read_player(char_data* ch, FILE* fp, int flags) {
 
     ch->file_version = file_version;
 
-    if(flags & READ_PLAYER) {
-        reset_char(ch);
+    reset_char(ch);
 
-        if(fseek(fp, player_off, 0))
-            return 9;
+    if(fseek(fp, player_off, 0))
+	return 9;
 
-        ch->in_room = 0;
+    ch->in_room = 0;
 
-	byte talks[3];
+    byte talks[3];
 
-        if(getdword(&ch->rent_cost, fp) || /* important to leave this first */
-	   getsstring(ch->name, fp) ||
-	   getsstring(ch->short_descr, fp) ||
-	   getsstring(ch->description, fp) ||
-	   getsstring(ch->title, fp) ||
-	   (file_version <= 24 && getbytearray(talks, sizeof(talks), fp)) ||
-	   getsstring(ch->password, fp) ||
-	   getdword(&ch->birth, fp) ||
-	   getdword(&ch->played, fp) ||
-	   getdword(&ch->logon, fp) ||
-	   getdword(&GET_HOME(ch), fp) ||
-	   getdword(&ch->in_room, fp) ||
-	   getword(&ch->weight, fp) ||
-	   getword(&ch->height, fp) ||
-	   getbyte(&GET_SEX(ch), fp) ||
-	   getword(&ch->clss, fp) ||
-	   getbytearray(ch->level, MAX_CLASS, fp) ||
-	   getbytearray(ch->high_level, MAX_CLASS, fp) ||
-	   (file_version <= 14 && getbyte(&ch->max_level, fp)) ||
-	   (file_version < 4 && getbyte(&tmp, fp)) ||
-	   (file_version > 3 && getbyte(&ch->trust, fp)) ||
-	   getword(&GET_RACE(ch), fp) ||
-	   getabilities(&ch->abilities, fp) ||
-	   getword(&ch->mana, fp) ||
-	   getword(&ch->max_mana, fp) ||
-	   getword(&ch->hit, fp) ||
-	   getword(&ch->max_hit, fp) ||
-	   (file_version > 0 && getword(&ch->flee, fp)) ||
-	   getword(&ch->move, fp) ||
-	   getword(&ch->max_move, fp) ||
-	   getword(&ch->armor, fp) ||
-	   getdword(&ch->gold, fp) ||
-	   getdword(&ch->bankgold, fp) ||
-	   getdword(&ch->exp, fp) ||
-	   getbyte(&ch->hitroll, fp) ||
-	   getbyte(&ch->damroll, fp) ||
-	   getword(&ch->alignment, fp) ||
-	   getbyte(&ch->spells_to_learn, fp) ||
-	   (file_version > 3 && getqword(&ch->god_cmds, fp)) ||
-	   getdword(&ch->flags, fp) ||
-	   getbyte(&ch->invis_level, fp) ||
-	   getskills(ch, fp) ||
-	   getwordarray(ch->apply_saving_throw, 5, fp) ||
-	   getbytearray(ch->conditions, 3, fp) ||
-	   getaffects(ch, fp) ||
-	   getword(&ch->delete_flag, fp) ||
-	   getsstring(ch->prompt, fp) ||
-	   getdword(&ch->channels, fp) ||
-	   getsstring(ch->hostname, fp) ||
-	   getbyte(&ch->res_info.valid, fp) ||
-	   (ch->res_info.valid &&
-	    (getbyte(&ch->res_info.clss, fp) ||
-	     getbyte(&ch->res_info.level, fp) ||
-	     getdword(&ch->res_info.exp, fp))) ||
-	   getdword(&ch->motd, fp) ||
-	   (file_version > 15 && getdword(&ch->imotd, fp)) ||
-	   getword(&ch->c_alignment, fp) ||
-	   getword(&ch->prompt_delay, fp) ||
-	   (file_version > 7 &&
-	    (getword(&ch->guild, fp) ||
-	     getword(&ch->guild_level, fp))) ||
-	   (file_version > 21 &&
-	    getsstring(ch->notes, fp))
-	   )
-            return 10;
+    if(getdword(&ch->rent_cost, fp) || /* important to leave this first */
+       getsstring(ch->name, fp) ||
+       getsstring(ch->short_descr, fp) ||
+       getsstring(ch->description, fp) ||
+       getsstring(ch->title, fp) ||
+       (file_version <= 24 && getbytearray(talks, sizeof(talks), fp)) ||
+       getsstring(ch->password, fp) ||
+       getdword(&ch->birth, fp) ||
+       getdword(&ch->played, fp) ||
+       getdword(&ch->logon, fp) ||
+       getdword(&GET_HOME(ch), fp) ||
+       getdword(&ch->in_room, fp) ||
+       getword(&ch->weight, fp) ||
+       getword(&ch->height, fp) ||
+       getbyte(&GET_SEX(ch), fp) ||
+       getword(&ch->clss, fp) ||
+       getbytearray(ch->level, MAX_CLASS, fp) ||
+       getbytearray(ch->high_level, MAX_CLASS, fp) ||
+       (file_version <= 14 && getbyte(&ch->max_level, fp)) ||
+       (file_version < 4 && getbyte(&tmp, fp)) ||
+       (file_version > 3 && getbyte(&ch->trust, fp)) ||
+       getword(&GET_RACE(ch), fp) ||
+       getabilities(&ch->abilities, fp) ||
+       getword(&ch->mana, fp) ||
+       getword(&ch->max_mana, fp) ||
+       getword(&ch->hit, fp) ||
+       getword(&ch->max_hit, fp) ||
+       (file_version > 0 && getword(&ch->flee, fp)) ||
+       getword(&ch->move, fp) ||
+       getword(&ch->max_move, fp) ||
+       getword(&ch->armor, fp) ||
+       getdword(&ch->gold, fp) ||
+       getdword(&ch->bankgold, fp) ||
+       getdword(&ch->exp, fp) ||
+       getbyte(&ch->hitroll, fp) ||
+       getbyte(&ch->damroll, fp) ||
+       getword(&ch->alignment, fp) ||
+       getbyte(&ch->spells_to_learn, fp) ||
+       (file_version > 3 && getqword(&ch->god_cmds, fp)) ||
+       getdword(&ch->flags, fp) ||
+       getbyte(&ch->invis_level, fp) ||
+       getskills(ch, fp) ||
+       getwordarray(ch->apply_saving_throw, 5, fp) ||
+       getbytearray(ch->conditions, 3, fp) ||
+       getaffects(ch, fp) ||
+       getword(&ch->delete_flag, fp) ||
+       getsstring(ch->prompt, fp) ||
+       getdword(&ch->channels, fp) ||
+       getsstring(ch->hostname, fp) ||
+       getbyte(&ch->res_info.valid, fp) ||
+       (ch->res_info.valid &&
+	(getbyte(&ch->res_info.clss, fp) ||
+	 getbyte(&ch->res_info.level, fp) ||
+	 getdword(&ch->res_info.exp, fp))) ||
+       getdword(&ch->motd, fp) ||
+       (file_version > 15 && getdword(&ch->imotd, fp)) ||
+       getword(&ch->c_alignment, fp) ||
+       getword(&ch->prompt_delay, fp) ||
+       (file_version > 7 &&
+	(getword(&ch->guild, fp) ||
+	 getword(&ch->guild_level, fp))) ||
+       (file_version > 21 &&
+	getsstring(ch->notes, fp))
+       )
+	return 10;
 
-        if(ch->guild) {
-            // fix up old clan numbers to jive with new ones
-            if(file_version < 18) {
-                switch(ch->guild) {
-                case 1:			// immortals doesn't change
-                    break;
+    if(ch->guild) {
+	// fix up old clan numbers to jive with new ones
+	if(file_version < 18) {
+	    switch(ch->guild) {
+	    case 1:			// immortals doesn't change
+		break;
 
-                case 12:		// builders becomes clan 2
-                    ch->guild = 2;
-                    break;
+	    case 12:		// builders becomes clan 2
+		ch->guild = 2;
+		break;
 
-                default:		// everybody else just clear the clan
-                    ch->guild = 0;	// and level
-                    ch->guild_level = 0;
-                    break;
-                }
-            } else if(file_version < 19) {
-                switch(ch->guild) {
-                case 1:
-                    ch->guild = 0;
-                    ch->guild_level = 0;
-                    break;
+	    default:		// everybody else just clear the clan
+		ch->guild = 0;	// and level
+		ch->guild_level = 0;
+		break;
+	    }
+	} else if(file_version < 19) {
+	    switch(ch->guild) {
+	    case 1:
+		ch->guild = 0;
+		ch->guild_level = 0;
+		break;
 
-                case 2:
-                    SET_BIT(ch->flags, PLR_BUILDER);
-                    ch->guild = 0;
-                    ch->guild_level = 0;
-                    break;
-                }
-            } else if((ch->guild>=0)&&(NULL == CGuild::FindGuild(ch->guild))) {
-                print_log("%s: invalid guild: #%d", GET_REAL_NAME(ch).c_str(), ch->guild);
+	    case 2:
+		SET_BIT(ch->flags, PLR_BUILDER);
+		ch->guild = 0;
+		ch->guild_level = 0;
+		break;
+	    }
+	} else if((ch->guild>=0)&&(NULL == CGuild::FindGuild(ch->guild))) {
+	    print_log("%s: invalid guild: #%d", GET_REAL_NAME(ch).c_str(), ch->guild);
 
-                // make sure guild field is valid, clear it if not
-                ch->guild = 0;
-                ch->guild_level = 0;
-            }
-        }
-
-        if(!IS_GOD(ch))
-            ch->flags &= ~GOD_FLAGS;
-
-	// ignore saved affects and immunities, should be zero, but
-	// older file versions might be bugged
-	ch->affected_by = 0;
-	ch->immune = 0;
-	ch->resist = 0;
-	ch->susc = 0;
-
-        SET_MAX_LEVEL(ch);
-        SET_MOB_LEVEL(ch);
-        SetRacialAttribs(ch);
-        SetClassAttribs(ch);
-
-        // limit flee to 1/3rd of hps
-        if(ch->flee > GET_MAX_HIT(ch) / 3)
-            ch->flee = GET_MAX_HIT(ch) / 3;
-
-        {
-            int armor = default_ac(ch);
-
-            if(ch->armor != armor)
-	    {
-                print_see_log(ch, "%s has invalid ac %d should be %d (fixed)",
-                              GET_IDENT(ch).c_str(), ch->armor, armor);
-                ch->armor = armor;
-            }
-        }
-
-	ch->name.make_lower();
-	ch->name.make_capitalize();
+	    // make sure guild field is valid, clear it if not
+	    ch->guild = 0;
+	    ch->guild_level = 0;
+	}
     }
 
-    if(flags & READ_ALIASES) {
-        if(fseek(fp, aliases_off, 0))
-            return 13;
+    if(!IS_GOD(ch))
+	ch->flags &= ~GOD_FLAGS;
 
-        if(getaliases(ch, fp))
-            return 14;
+    // ignore saved affects and immunities, should be zero, but
+    // older file versions might be bugged
+    ch->affected_by = 0;
+    ch->immune = 0;
+    ch->resist = 0;
+    ch->susc = 0;
+
+    SET_MAX_LEVEL(ch);
+    SET_MOB_LEVEL(ch);
+    SetRacialAttribs(ch);
+    SetClassAttribs(ch);
+
+    // limit flee to 1/3rd of hps
+    if(ch->flee > GET_MAX_HIT(ch) / 3)
+	ch->flee = GET_MAX_HIT(ch) / 3;
+
+    {
+	int armor = default_ac(ch);
+
+	if(ch->armor != armor)
+	{
+	    print_see_log(ch, "%s has invalid ac %d should be %d (fixed)",
+			  GET_IDENT(ch).c_str(), ch->armor, armor);
+	    ch->armor = armor;
+	}
     }
 
-    if(flags & READ_OBJECTS) {
-        if(fseek(fp, objects_off, 0))
-            return 11;
+    ch->name.make_lower();
+    ch->name.make_capitalize();
 
-        if(!(flags & READ_DO_COUNT))
-            count_objects = false;
+    if(fseek(fp, aliases_off, 0))
+	return 13;
 
-        if(getobjects(ch, fp))
-            return 12;
+    if(getaliases(ch, fp))
+	return 14;
 
-        count_objects = true;
-    }
+    if(fseek(fp, objects_off, 0))
+	return 11;
+
+    if(getobjects(ch, fp))
+	return 12;
 
     // fix up old multi's hit points
     {
@@ -1171,7 +1161,7 @@ void ClosePlayers(PlayerDir* pd) {
     delete pd;
 }
 
-char_data* ReadPlayer(PlayerDir* pd, int flags) {
+char_data* ReadPlayer(PlayerDir* pd) {
     char_data* 	ch = 0;
 #ifndef HAVE_DIRENT_H
     direct*	dir;
@@ -1214,7 +1204,7 @@ char_data* ReadPlayer(PlayerDir* pd, int flags) {
         ch = new char_data;
         SpaceForSkills(ch);
 
-        status = read_player(ch, fp, flags);
+        status = read_player(ch, fp);
         char_to_world(ch);
         fclose(fp);
 
@@ -1839,7 +1829,10 @@ char_data* curr_character(char_data* ch) {
 
 void set_descriptor(char_data* ch, descriptor_data* desc) {
     if (desc)
+    {
         ch->desc = desc->Ident();
+	desc->character = ch->Ident();
+    }
     else
         ch->desc = 0;
 }

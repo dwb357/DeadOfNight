@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:30 $
-*  $Revision: 1.103 $
+*  $Author: dwb $
+*  $Date: 2002/11/11 09:53:25 $
+*  $Revision: 1.103.2.1 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -750,6 +750,7 @@ public:
     void affect_modify(byte loc, long mod, long bitv, bool add);
 
     int descriptor;		/* file descriptor for socket */
+    sstring_t	name;
     sstring_t	hostname;
     int connected;		/* mode of 'connectedness'    */
     int wait;			/* wait for how many loops    */

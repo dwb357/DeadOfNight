@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:29 $
-*  $Revision: 1.102 $
+*  $Author: dwb $
+*  $Date: 2002/11/11 09:53:13 $
+*  $Revision: 1.102.2.1 $
  */
 
 #include "system.h"
@@ -1046,10 +1046,6 @@ void SetAttributes(char_data* mob) {
     }
 }
 
-char_data::char_data(DOMElement* node)
-{
-}
-
 static XMLTranscode	gPlayerName("player");
 static XMLTranscode	gMobileName("mobile");
 static XMLTranscode	gClassName("class");
@@ -1057,6 +1053,159 @@ static XMLTranscode	gResInfoName("resinfo");
 static XMLTranscode	gSkillName("skill");
 static XMLTranscode	gWornName("worn");
 static XMLTranscode	gLF("\n");
+
+char_data::char_data(DOMElement* node)
+{
+    clear();
+
+    nr = getIntAttribute(node, "vnum", -1);
+
+    if(-1 != nr)
+    {
+	char_data*	mob = make_mobile(nr, VIRTUAL);
+	if(NULL != mob)
+	    CopyFields(mob);
+	extract_char(mob);
+    }
+
+    setFromAttribute(name, node, "name");
+    setFromAttribute(mob_act, node, "acts");
+    setFromAttribute(flags, node, "flags");
+    setFromAttribute(sex, node, "sex");
+    setFromAttribute(abilities.str, node, "str");
+    setFromAttribute(abilities.intel, node, "int");
+    setFromAttribute(abilities.wis, node, "wis");
+    setFromAttribute(abilities.dex, node, "dex");
+    setFromAttribute(abilities.con, node, "con");
+    setFromAttribute(mana, node, "mana");
+    setFromAttribute(max_mana, node, "mmana");
+    setFromAttribute(hit, node, "hits");
+    setFromAttribute(max_hit, node, "mhits");
+    setFromAttribute(move, node, "move");
+    setFromAttribute(max_move, node, "mmove");
+    setFromAttribute(armor, node, "armor");
+    setFromAttribute(hitroll, node, "tohit");
+    setFromAttribute(damroll, node, "todam");
+    setFromAttribute(race, node, "race");
+    setFromAttribute(alignment, node, "align");
+    setFromAttribute(level[WARRIOR_LEVEL_IND], node, "level");
+    setFromAttribute(mult_att, node, "speed");
+    setFromAttribute(immune, node, "immune");
+    setFromAttribute(resist, node, "resist");
+    setFromAttribute(susc, node, "susc");
+    setFromAttribute(attack_type, node, "damtype");
+    setFromAttribute(position, node, "position");
+    setFromAttribute(default_pos, node, "defpos");
+    setFromAttribute(played, node, "played");
+    setFromAttribute(logon, node, "logon");
+    setFromAttribute(birth, node, "birth");
+    setFromAttribute(hometown, node, "home");
+    setFromAttribute(in_room, node, "room");
+    setFromAttribute(weight, node, "weight");
+    setFromAttribute(height, node, "height");
+    setFromAttribute(clss, node, "class");
+    setFromAttribute(trust, node, "trust");
+    setFromAttribute(flee, node, "flee");
+    setFromAttribute(bankgold, node, "bank");
+    setFromAttribute(exp, node, "exp");
+    setFromAttribute(spells_to_learn, node, "prac");
+    setFromAttribute(god_cmds, node, "godcmds");
+    setFromAttribute(invis_level, node, "invis");
+    setFromAttribute(delete_flag, node, "delete");
+    setFromAttribute(channels, node, "chans");
+    setFromAttribute(hostname, node, "host");
+    setFromAttribute(motd, node, "motd");
+    setFromAttribute(imotd, node, "imotd");
+    setFromAttribute(prompt_delay, node, "promptdelay");
+    setFromAttribute(guild, node, "guild");
+    setFromAttribute(guild_level, node, "glevel");
+    setFromAttribute(conditions[FULL], node, "hunger");
+    setFromAttribute(conditions[THIRST], node, "thirst");
+    setFromAttribute(conditions[DRUNK], node, "drunk");
+
+    for(DOMNode* c = node->getFirstChild() ; c ; c = c->getNextSibling())
+    {
+	sstring_t	name(c->getNodeName());
+	DOMElement*	e = dynamic_cast<DOMElement*>(c);
+
+	if(name == "short")
+	    setFromElement(short_descr, e);
+	else if(name == "description")
+	    setFromElement(description, e);
+	else if(name == "long")
+	    setFromElement(long_descr, e);
+	else if(name == "password")
+	    setFromElement(password, e);
+	else if(name == "title")
+	    setFromElement(title, e);
+	else if(name == "notes")
+	    setFromElement(notes, e);
+	else if(name == "class")
+	{
+	    int	i = getIntAttribute(e, "index", -1);
+	    int l = getIntAttribute(e, "level", -1);
+	    int m = getIntAttribute(e, "max", -1);
+
+	    if(i >= 0 && l > 0)
+	    {
+		level[i] = l;
+		high_level[i] = max(level[i], m);
+	    }
+	}
+	else if(name == "resinfo")
+	{
+	    res_info.clss = getIntAttribute(e, "class", -1);
+	    res_info.level = getIntAttribute(e, "level", -1);
+	    res_info.exp = getIntAttribute(e, "exp", -1);
+	    res_info.valid = (res_info.clss > 0 &&
+			      res_info.level > 0 &&
+			      res_info.exp > 0);
+	}
+	else if(name == "skill")
+	{
+	    int	i = getIntAttribute(e, "index", -1);
+	    int l = getIntAttribute(e, "learned", -1);
+	    int r = getIntAttribute(e, "recognize", -1);
+
+	    if(i > 0 && l > 0)
+	    {
+		if(i >= (int) skills.size())
+		    skills.resize(i + 1);
+		skills[i].learned = l;
+		skills[i].recognize = r;
+	    }
+	}
+	else if(name == "worn")
+	{
+	    int slot = getIntAttribute(e, "where", -1);
+
+	    if(slot > 0 && slot < MAX_WEAR)
+	    {
+		DOMElement* o =
+		    dynamic_cast<DOMElement*>(getNamedChild(c, "object"));
+		obj_data* obj = (NULL != o) ? new obj_data(o) : 0;
+
+		if(obj)
+		    raw_equip(this, obj, slot);
+	    }
+	}
+	else if(name == "object")
+	{
+	    obj_data* obj = (NULL != e) ? new obj_data(e) : 0;
+
+	    if(obj)
+		obj_to_char(obj, this);
+	}
+    }
+
+    SetClassAttribs(this);
+    SetRacialAttribs(this);
+
+    SET_MAX_LEVEL(this);
+    SET_MOB_LEVEL(this);
+
+    update_speed(this);
+}
 
 DOMElement* char_data::buildDOM(DOMDocument* doc)
 {
@@ -1126,6 +1275,7 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 	setAttribute(doc, element, "prac", spells_to_learn);
 	setAttribute(doc, element, "godcmds", god_cmds);
 	setAttribute(doc, element, "invis", invis_level);
+	setAttribute(doc, element, "flags", flags);
 	setAttribute(doc, element, "delete", delete_flag);
 	setAttribute(doc, element, "chans", channels);
 	setAttribute(doc, element, "host", hostname);
@@ -1134,20 +1284,26 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 	setAttribute(doc, element, "promptdelay", prompt_delay);
 	setAttribute(doc, element, "guild", guild);
 	setAttribute(doc, element, "glevel", guild_level);
+	setAttribute(doc, element, "hunger", conditions[FULL]);
+	setAttribute(doc, element, "thirst", conditions[THIRST]);
+	setAttribute(doc, element, "drunk", conditions[DRUNK]);
 
 	addTextElement(doc, element, "password", password);
 	addTextElement(doc, element, "title", title);
 
 	for(int i = 0 ; i < MAX_LEVEL_IND ; ++i)
 	{
-	    DOMElement*	cElt = doc->createElement(gClassName);
+	    if(level[i] > 0)
+	    {
+		DOMElement*	cElt = doc->createElement(gClassName);
 
-	    setAttribute(doc, cElt, "index", i);
-	    setAttribute(doc, cElt, "level", level[i]);
-	    setAttribute(doc, cElt, "max", high_level[i]);
+		setAttribute(doc, cElt, "index", i);
+		setAttribute(doc, cElt, "level", level[i]);
+		setAttribute(doc, cElt, "max", high_level[i]);
 
-	    element->appendChild(cElt);
-	    element->appendChild(doc->createTextNode(gLF));
+		element->appendChild(cElt);
+		element->appendChild(doc->createTextNode(gLF));
+	    }
 	}
 
 	if(res_info.valid)
@@ -1209,4 +1365,3 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 
     return element;
 }
-

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:27 $
-*  $Revision: 1.230 $
+*  $Author: dwb $
+*  $Date: 2002/11/11 09:52:46 $
+*  $Revision: 1.230.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -312,7 +312,7 @@ void do_passwd(COMMAND_ARGS) {
         /*
         *   Look up character
         */
-        if(!(player = LoadChar(0, name, READ_ALL))) {
+        if(!(player = LoadChar(name))) {
             send_to_char("No such player\n\r", ch);
             return;
         }
@@ -2699,7 +2699,7 @@ void do_make(COMMAND_ARGS) {
 	    return;
 	}
 
-	if(!(victim = LoadChar(0, num, READ_ALL))) {
+	if(!(victim = LoadChar(num))) {
 	    send_to_char("No player by that name.\n\r", ch);
 	    return;
 	}

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:29 $
-*  $Revision: 1.84 $
+*  $Author: dwb $
+*  $Date: 2002/11/11 09:53:15 $
+*  $Revision: 1.84.2.1 $
 */
 
 #include "system.h"
@@ -809,6 +809,8 @@ obj_data::obj_data(DOMElement* node)
 	else if(!strcmp(type, "extra_desc"))
 	    ex_descriptions.push_back(extra_descr_data((DOMElement*) child));
     }
+
+    // TBD:  Load Contents and string items
 
     if(setall)
     {

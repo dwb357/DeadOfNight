@@ -35,11 +35,11 @@
 	level	CDATA			#IMPLIED
 	damage	CDATA			#IMPLIED
 	speed	CDATA			#IMPLIED
-	immune	CDATA			"0"
-	resist	CDATA			"0"
-	susc	CDATA			"0"
-	affected CDATA			"0"
-	acts	CDATA			"0"
+	immune	CDATA			#IMPLIED
+	resist	CDATA			#IMPLIED
+	susc	CDATA			#IMPLIED
+	affected CDATA			#IMPLIED
+	acts	CDATA			#IMPLIED
 	sex	(0|1|2|male|female|neuter)	#REQUIRED
 	str	CDATA			#IMPLIED
 	dex	CDATA			#IMPLIED
@@ -57,9 +57,9 @@
 	todam	CDATA			#IMPLIED
 	damtype	CDATA			#IMPLIED
 	gold	CDATA			#IMPLIED
-	position %positions;		"standing"
-	defpos	%positions;		"standing"
-	align	CDATA			"0"
+	position %positions;		#IMPLIED
+	defpos	%positions;		#IMPLIED
+	align	CDATA			#IMPLIED
 	race	CDATA			#REQUIRED
 '>
 <!ATTLIST	mobile
@@ -105,6 +105,9 @@
 	promptdelay	CDATA		"3"
 	guild	CDATA		#IMPLIED
 	glevel	CDATA		#IMPLIED
+	hunger	CDATA		"0"
+	drunk	CDATA		"0"
+	thirst	CDATA		"0"
 >
 
 <!ELEMENT	skill		EMPTY>
@@ -151,16 +154,16 @@
 	vnum	CDATA			#REQUIRED
 	name	NMTOKENS		#REQUIRED
 	type	CDATA			#REQUIRED
-	wearable CDATA			"0"
-	extra	CDATA			"0"
-	rest	CDATA			"0"
+	wearable CDATA			#IMPLIED
+	extra	CDATA			#IMPLIED
+	rest	CDATA			#IMPLIED
 	weight	CDATA			#REQUIRED
 	rent	CDATA			#REQUIRED
 	value	CDATA			#REQUIRED
-	value0	CDATA			"0"
-	value1	CDATA			"0"
-	value2	CDATA			"0"
-	value3	CDATA			"0"
+	value0	CDATA			#IMPLIED
+	value1	CDATA			#IMPLIED
+	value2	CDATA			#IMPLIED
+	value3	CDATA			#IMPLIED
 	level	CDATA			#IMPLIED
 	loader	CDATA			#IMPLIED
 >

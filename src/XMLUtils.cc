@@ -47,8 +47,11 @@ void addTextElement(DOMDocument* document,
     while(sstring_t::npos != (index = str.find('\r')))
 	str.replace(index, 1, "");
 
-    DOMElement*	node = document->createElement(XMLTranscode(name));
-    DOMText*	text = document->createTextNode(XMLTranscode(str.c_str()));
+    XMLTranscode	nameX(name);
+    DOMElement*		node = document->createElement(nameX);
+    
+    XMLTranscode	textX(str.c_str());
+    DOMText*		text = document->createTextNode(textX);
 
     node->appendChild(text);
     element->appendChild(node);
@@ -69,17 +72,26 @@ bool setFromAttribute(sstring_t& field, DOMElement* node, const char* attr)
 
 int getIntAttribute(DOMElement* node, const char* attr, int defValue)
 {
-    const XMLCh*	val = node->getAttribute(XMLTranscode(attr));
-    if(NULL == val)
+    XMLTranscode	attrX(attr);
+
+    if(!node->hasAttribute(attrX))
 	return defValue;
 
-    return XMLString::parseInt(val);
+    try
+    {
+	defValue = XMLString::parseInt(node->getAttribute(attrX));
+    }
+    catch(...)
+    {
+    }
+
+    return defValue;
 }
 
 void XMLDump(const DOMNode* node, int indent, bool recurse, ostream& str)
 {
     XMLTranscode	name(node->getNodeName());
-    XMLTranscode	value(node->getNodeValue());
+
     const char* types[] = {
 	"BADTYPE",
 	"ELEMENT",
@@ -104,6 +116,20 @@ void XMLDump(const DOMNode* node, int indent, bool recurse, ostream& str)
 	      << "' type="
 	      << types[node->getNodeType()];
 
+    DOMNamedNodeMap*	atts = node->getAttributes();
+
+    if(NULL != atts)
+    {
+	for(unsigned int i = 0 ; i < atts->getLength() ; ++i)
+	{
+	    DOMNode*	attr = atts->item(i);
+	    XMLTranscode	name(attr->getNodeName());
+	    XMLTranscode	value(attr->getNodeValue());
+
+	    str << " " << name.c_str() << "='" << value.c_str() << "'";
+	}
+    }
+
     switch(node->getNodeType())
     {
     case DOMNode::DOCUMENT_TYPE_NODE:
@@ -112,19 +138,26 @@ void XMLDump(const DOMNode* node, int indent, bool recurse, ostream& str)
 
 	    if(dt->getPublicId())
 	    {
-		str << " pub='"
-			  << XMLTranscode(dt->getPublicId())
-			  << "'";
+		XMLTranscode	pubID(dt->getPublicId());
+		str << " pub='" << pubID << "'";
 	    }
 	    else
 		str << " pub=NULL";
 
 	    if(dt->getSystemId())
-		str << " sys='"
-			  << XMLTranscode(dt->getSystemId())
-			  << "'";
+	    {
+		XMLTranscode	sysID(dt->getSystemId());
+		str << " sys='" << sysID << "'";
+	    }
 	    else
 		str << " sys=NULL";
+	    break;
+	}
+
+    case DOMNode::TEXT_NODE:
+	{
+	    XMLTranscode	value(node->getNodeValue());
+	    str << " '" << value.c_str() << "'";
 	    break;
 	}
     }
@@ -136,5 +169,35 @@ void XMLDump(const DOMNode* node, int indent, bool recurse, ostream& str)
 	    node ;
 	    node = node->getNextSibling())
 	    XMLDump(node, indent + 2, true);
+}
+
+DOMNode* getNamedChild(DOMNode* node, const char* name)
+{
+    XMLTranscode	nameX(name);
+
+    for(DOMNode* c = node->getFirstChild() ; c ; c = c->getNextSibling())
+	if(0 == XMLString::compareString(nameX, c->getNodeName()))
+	    return c;
+
+    return NULL;
+}
+
+void setFromElement(sstring_t& str, DOMElement* node)
+{
+    static XMLTranscode	gTextName("#text");
+
+    str = "";
+
+    if(node)
+    {
+	for(DOMNode* c = node->getFirstChild() ; c ; c = c->getNextSibling())
+	{
+	    if(DOMNode::TEXT_NODE == c->getNodeType())
+	    {
+		XMLTranscode	value(c->getNodeValue());
+		str += value.c_str();
+	    }
+	}
+    }
 }
 

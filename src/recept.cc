@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:39 $
-*  $Revision: 1.85 $
+*  $Author: dwb $
+*  $Date: 2002/11/11 09:53:23 $
+*  $Revision: 1.85.2.1 $
 */
 
 #include "system.h"
@@ -149,6 +149,8 @@ int SaveChar(char_data* recep, char_data* ch,
 	    print_log("%s: Can't unlink(%s) after save",
 		      strerror(errno), bak_file);
 	}
+
+	// TBD: remove old-format save file as well
     }
     catch(...)
     {
@@ -176,40 +178,69 @@ int SaveChar(char_data* recep, char_data* ch,
     return status;
 }
 
-char_data* LoadChar(char_data* ch, const char* name, int parts) {
+static char_data* OldLoadChar(const char* file, const char* name) 
+{
     FILE*	fp;
-    char	file[256];
-    char*	ln;
-    bool	created = false;
-
-    ln = lower(name);
-    snprintf(file, sizeof(file), "players.d/%c/%s", *ln, ln);
+    bool	good = true;
+    char_data*	ch = NULL;
 
     if(!(fp = fopen(file, "r")))
         return NULL;
 
     setvbuf(fp, 0, _IOFBF, 8192);
 
-    if(!ch) {
-        created=true;
-        ch = new char_data;
-    }
+    ch = new char_data;
 
     if(ch->skills.empty())
         SpaceForSkills(ch);
 
-    if(read_player(ch, fp, parts)) {
-        print_log("%s: Error reading char %s", strerror(errno), name);
-        if (created) {
-            delete ch;
-        } else {
-            print_log("Probably corrupted player.");
-            // Consider throwing exceptions here.
-        }
-        ch = NULL;
-    }
+    good = 0 == read_player(ch, fp);
 
     fclose(fp);
+
+    if(!good)
+    {
+        print_log("%s: Error reading char %s", strerror(errno), name);
+	delete ch;
+	return NULL;
+    }
+
+    return ch;
+}
+
+static char_data* NewLoadChar(const char* file, const char* name)
+{
+    XMLFile		parser;
+
+    DOMDocument*	doc = parser.parse(file, "player");
+    if(NULL == doc)
+    {
+	print_log("%s: %s", file, parser.GetError().c_str());
+	return NULL;
+    }
+
+    DOMElement*		elt = doc->getDocumentElement();
+	
+    char_data*		ch = new char_data(elt);
+
+    return ch;
+}
+
+char_data* LoadChar(const char* name)
+{
+    char	file[256];
+    char*	ln = lower(name);
+    char_data*	ch = NULL;
+
+    snprintf(file, sizeof(file), "players.d/%c/%s.xml", *ln, ln);
+    if(0 == access(file, R_OK))
+	ch = NewLoadChar(file, name);
+    else
+    {
+	snprintf(file, sizeof(file), "players.d/%c/%s", *ln, ln);
+	if(0 == access(file, R_OK))
+	    ch = OldLoadChar(file, name);
+    }
 
     if(ch && !IS_NPC(ch))
         add_char_to_hero_list(ch);
@@ -864,6 +895,8 @@ bool ChargeRent(char_data* ch) {
         GET_GOLD(ch) = 0;
         if(PLUNDER_BANK)
             GET_BANK(ch) = 0;
+
+	// TBD:  Nuke their stuff
         return true;
     }
 
