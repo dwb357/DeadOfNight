@@ -304,7 +304,7 @@ north~
 D1
 leads to: near the stables~
 east~
-3 0 5010
+3 0 10863
 D3
 leads to: the foyer~
 west~
@@ -417,7 +417,7 @@ Menion.
 D0
 leads to: near the stables~
 north~
-0 0 5010
+0 0 10863
 S
 #10865
 Under the gazebo~
