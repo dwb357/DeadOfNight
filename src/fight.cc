@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/17 00:28:58 $
-*  $Revision: 1.141 $
+*  $Date: 1998/07/17 07:35:32 $
+*  $Revision: 1.142 $
 */
 
 #include "config.h"
@@ -1707,7 +1707,7 @@ void FireShieldCheck(struct char_data* ch, struct char_data* v,
 	return;
 
     default:
-	if(type < TYPE_HIT)
+	if(type < FIRST_WEAPON_DAMAGE || type > LAST_WEAPON_DAMAGE)
 	    return;
 
     case SKILL_BACKSTAB:
