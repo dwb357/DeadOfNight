@@ -27,24 +27,51 @@ bool setFromAttribute(T& field, DOMElement* node, const char* attr)
 }
 
 bool setFromAttribute(sstring_t& field, DOMElement* node, const char* attr);
+bool setFromAttribute(udword& field, DOMElement* node, const char* attr);
+bool setFromAttribute(dword& field, DOMElement* node, const char* attr);
+bool setFromAttribute(uqword& field, DOMElement* node, const char* attr);
+bool setFromAttribute(qword& field, DOMElement* node, const char* attr);
 
+template <typename T> inline
+DOMAttr* setAttribute(DOMDocument* document,
+		      DOMElement* element,
+		      const char* name,
+		      T value)
+{
+    char		valStr[32];
+    snprintf(valStr, sizeof(valStr), "%d", value);
+
+    return setAttribute(document, element, name, valStr);
+}
+
+DOMAttr* setAttribute(DOMDocument* document,
+		      DOMElement* element,
+		      const char* name,
+		      const sstring_t& value);
+DOMAttr* setAttribute(DOMDocument* document,
+		      DOMElement* element,
+		      const char* name,
+		      char* value);
 DOMAttr* setAttribute(DOMDocument* document,
 		      DOMElement* element,
 		      const char* name,
 		      const char* value);
-
 DOMAttr* setAttribute(DOMDocument* document,
 		      DOMElement* element,
 		      const char* name,
-		      int value);
-
-inline DOMAttr* setAttribute(DOMDocument* document,
-			     DOMElement* element,
-			     const char* name,
-			     const sstring_t& value)
-{
-    return setAttribute(document, element, name, value.c_str());
-}
+		      dword value);
+DOMAttr* setAttribute(DOMDocument* document,
+		      DOMElement* element,
+		      const char* name,
+		      udword value);
+DOMAttr* setAttribute(DOMDocument* document,
+		      DOMElement* element,
+		      const char* name,
+		      qword value);
+DOMAttr* setAttribute(DOMDocument* document,
+		      DOMElement* element,
+		      const char* name,
+		      uqword value);
 
 DOMElement* addTextElement(DOMDocument* document,
 			   DOMElement* element,

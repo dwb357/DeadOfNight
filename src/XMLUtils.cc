@@ -28,10 +28,67 @@ DOMAttr* setAttribute(DOMDocument* document,
 DOMAttr* setAttribute(DOMDocument* document,
 		      DOMElement* element,
 		      const char* name,
-		      int value)
+		      char* value)
+{
+    XMLTranscode	xName(name);
+    DOMAttr*		attr = document->createAttribute(xName);
+
+    XMLTranscode	xValue(value);
+    attr->setValue(xValue);
+
+    element->setAttributeNode(attr);
+
+    return attr;
+}
+
+DOMAttr* setAttribute(DOMDocument* document,
+		      DOMElement* element,
+		      const char* name,
+		      const sstring_t& value)
+{
+    return setAttribute(document, element, name, value.c_str());
+}
+
+DOMAttr* setAttribute(DOMDocument* document,
+		      DOMElement* element,
+		      const char* name,
+		      udword value)
 {
     char		valStr[32];
-    snprintf(valStr, sizeof(valStr), "%d", value);
+    snprintf(valStr, sizeof(valStr), "%lu", value);
+
+    return setAttribute(document, element, name, (const char*) valStr);
+}
+
+DOMAttr* setAttribute(DOMDocument* document,
+		      DOMElement* element,
+		      const char* name,
+		      dword value)
+{
+    char		valStr[32];
+    snprintf(valStr, sizeof(valStr), "%ld", value);
+
+    return setAttribute(document, element, name, valStr);
+}
+
+DOMAttr* setAttribute(DOMDocument* document,
+		      DOMElement* element,
+		      const char* name,
+		      qword value)
+{
+    char		valStr[64];
+    snprintf(valStr, sizeof(valStr), "%lld", value);
+
+    return setAttribute(document, element, name, valStr);
+}
+
+DOMAttr* setAttribute(DOMDocument* document,
+		      DOMElement* element,
+		      const char* name,
+		      uqword value)
+{
+    char		valStr[64];
+    snprintf(valStr, sizeof(valStr), "%llu", value);
 
     return setAttribute(document, element, name, valStr);
 }
@@ -68,6 +125,62 @@ bool setFromAttribute(sstring_t& field, DOMElement* node, const char* attr)
 	return false;
 
     field = node->getAttribute(attrX);
+
+    return true;
+}
+
+bool setFromAttribute(dword& field, DOMElement* node, const char* attr)
+{
+    XMLTranscode	attrX(attr);
+
+    if(!node->hasAttribute(attrX))
+	return false;
+
+    XMLTranscode	value(node->getAttribute(attrX));
+
+    field = strtol(value, NULL, 10);
+
+    return true;
+}
+
+bool setFromAttribute(udword& field, DOMElement* node, const char* attr)
+{
+    XMLTranscode	attrX(attr);
+
+    if(!node->hasAttribute(attrX))
+	return false;
+
+    XMLTranscode	value(node->getAttribute(attrX));
+
+    field = strtoul(value, NULL, 10);
+
+    return true;
+}
+
+bool setFromAttribute(qword& field, DOMElement* node, const char* attr)
+{
+    XMLTranscode	attrX(attr);
+
+    if(!node->hasAttribute(attrX))
+	return false;
+
+    XMLTranscode	value(node->getAttribute(attrX));
+
+    field = strtoll(value, NULL, 10);
+
+    return true;
+}
+
+bool setFromAttribute(uqword& field, DOMElement* node, const char* attr)
+{
+    XMLTranscode	attrX(attr);
+
+    if(!node->hasAttribute(attrX))
+	return false;
+
+    XMLTranscode	value(node->getAttribute(attrX));
+
+    field = strtoull(value, NULL, 10);
 
     return true;
 }
