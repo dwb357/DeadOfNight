@@ -58,6 +58,17 @@ void AddMessage(DOMDocument* doc,
     AddAttribute(doc, mesg, gDate, XMLTranscode(date));
     AddAttribute(doc, mesg, gSubject, XMLTranscode(subject));
 
+    string		str(message);
+    {
+	sstring_t::size_type	index;
+	while(sstring_t::npos != (index = str.find('\r')))
+	    str.replace(index, 1, "");
+	str.replace(0, 0, "\n");
+    }
+
+    DOMText*		text = doc->createTextNode(XMLTranscode(str.c_str()));
+    mesg->appendChild(text);
+
     DOMElement*	root = dynamic_cast<DOMElement*>(doc->getDocumentElement());
     root->appendChild(mesg);
     root->appendChild(doc->createTextNode(gLF));
