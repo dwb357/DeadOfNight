@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:55 $
-*  $Revision: 1.292 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:38 $
+*  $Revision: 1.293 $
 */
 
 #include "system.h"
@@ -161,6 +161,7 @@ public:
 
     void		process(int when_in) {
         char_data*	attacker = FindChar(m_char);
+        GAMEDATA	old_char=m_char;
         char_data*	victim = 0;
         room_data*	rp = real_roomp(attacker->in_room);
 
@@ -197,7 +198,8 @@ public:
 
                 hit(attacker, victim, TYPE_MELEE);
 
-                if((victim = FindChar(attacker->fighting)) &&
+                if((attacker = FindChar(old_char)) &&
+                        (victim = FindChar(attacker->fighting)) &&
                         (weapon = FindObject(attacker->equipment[WEAR_OFFHAND])) &&
                         (weapon->type_flag == ITEM_WEAPON) &&
                         can_do(attacker, SKILL_DUAL_WIELD, true) &&
@@ -216,7 +218,7 @@ public:
         else			/* nobody left to fight */
             stop_fighting(attacker);
 
-        attacker = FindChar(m_char);
+        attacker = FindChar(old_char);
 
         /* if we're still alive and kicking, schedule us to come back soon */
         if(attacker && attacker->timers[COMBAT_TIMER]) {
