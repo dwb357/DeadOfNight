@@ -45,7 +45,7 @@ The retired mage guildmaster stands here.
 An old man peering through ancient tomes rests here.
 ~
 3 8 1000 A 0
-22 2 3 388 3d3+14
+20 2 3 388 3d3+14
 4400 65000
 -1 -1 4 0 1051648 0
 P
@@ -66,7 +66,7 @@ The retired cleric guildmaster stands here.
 An older man wrapped in purple, long-flowing robes meditates here.
 ~
 3 0 1000 A 0
-22 2 3 388 3d3+14
+20 2 3 388 3d3+14
 4400 65000
 -1 -1 4 0 1051648 0
 P
@@ -88,7 +88,7 @@ A smaller man dressed in nothing but a tunic stands here waiting to train
 you.
 ~
 3 0 1000 A 1
-22 2 3 388 3d3+14
+20 2 3 388 3d3+14
 4400 65000
 -1 -1 4 0 1051648 0
 P
@@ -111,7 +111,7 @@ grabs a knife and throws it at you.  It sticks in the wall next to your
 left ear.  'We will now begin', is all he says.
 ~
 3 0 1000 A 1
-22 2 3 388 3d3+14
+20 2 3 388 3d3+14
 -1 4400 65000 3
 -1 -1 4 0 1051648 0
 P
