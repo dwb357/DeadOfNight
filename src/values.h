@@ -5,8 +5,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2001/12/20 21:07:25 $
-*  $Revision: 1.51 $
+*  $Date: 2001/12/20 22:29:02 $
+*  $Revision: 1.52 $
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -538,6 +538,8 @@
 #define PLR_LOGALL    (1<<19) /* log all commands by player */
 #define PLR_LEGEND    (1<<20) /* player is a legend */
 #define PLR_NOTITLE   (1<<21) /* player is not allowed to set title/name*/
+#define PLR_UID_WHERE (1<<22) /* player will (or not) see uid's in 'where'*/
+
 /* These are for the deletion flag of a character */
 #define DELETE        1
 #define PROTECT       2

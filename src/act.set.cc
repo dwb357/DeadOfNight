@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.45 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/20 22:29:02 $
+*  $Revision: 1.46 $
 */
 
 #include "config.h"
@@ -198,6 +198,10 @@ Variable Variables[] =
     {   "notitle",	"allow/deny target from setting name/title",
         vtFlag,		CHAROFF(flags),	0,1,
 	NULL,	PLR_NOTITLE
+    },
+    {   "uid",       "see uid's in 'where'",
+        vtFlag,         CHAROFF(flags),         0,      TRUST_LORD,
+        NULL,   PLR_UID_WHERE
     },
     {	NULL   }
 };
