@@ -3283,7 +3283,7 @@ M 0     4358     18     4391    ; The troglodyte clansman
 E 1     4397     100     5    ; a leather jacket
 E 2     4366     100     6    ; a leather cap
 E 3     4371     100     7    ; a pair of leather pants
-E 4     4370     100     10    ; a pair of bronze leggings
+E 4     4375     100     10    ; a pair of bronze sleeves
 E 5     4386     100     16    ; a glaive
 M 0     4358     18     4391    ; The troglodyte clansman
 E 1     4397     100     5    ; a leather jacket
@@ -3302,7 +3302,7 @@ M 0     4358     18     4392    ; The troglodyte clansman
 E 1     4397     100     5    ; a leather jacket
 E 2     4366     100     6    ; a leather cap
 E 3     4371     100     7    ; a pair of leather pants
-E 4     4370     100     10    ; a pair of bronze leggings
+E 4     4375     100     10    ; a pair of bronze sleeves
 E 5     4361     100     17    ; a shield
 E 6     4357     100     16    ; a long sword
 M 0     4365     2     4393    ; the troglodyte matron
@@ -3355,7 +3355,7 @@ M 0     4371     18     4396    ; The troglodyte clansman
 E 1     4397     100     5    ; a leather jacket
 E 2     4366     100     6    ; a leather cap
 E 3     4371     100     7    ; a pair of leather pants
-E 4     4370     100     10    ; a pair of bronze leggings
+E 4     4375     100     10    ; a pair of bronze sleeves
 E 5     4361     100     17    ; a shield
 E 6     4351     100     16    ; a battle axe
 M 0     4358     3     4397    ; The troglodyte clansman

@@ -2879,7 +2879,7 @@ M 0     6053     13     6115    ; The Sea Elf Guard
 M 0     6053     13     6115    ; The Sea Elf Guard
 M 0     6076     1     6115    ; The Sea Elf General
 E 1     6065     50     5    ; a glowing breast plate
-E 2     6069     100     6    ; A Glowing Visor
+E 2     6069     100     21    ; A Glowing Visor
 E 3     6068     0     7    ; some glowing leg plates
 E 4     6066     0     9    ; a pair of glowing gauntlets
 E 5     6067     0     10    ; some arm plates
