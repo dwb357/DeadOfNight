@@ -39,7 +39,7 @@ Temple Antechamber~
 compose your thoughts as to your next course of action.  The healer
 glances towards you with concern and you accept his restorative gift with
 a simple prayer of thanks.  You listen to the echo of your heart beating
-as it rings out against the high ceilings of this vast place. 
+as it rings out against the high ceilings of this vast place.
 ~
 100 821368 0
 D0
@@ -64,7 +64,6 @@ into the parlor you notice the family cat asleep in the crooked paws of
 Hamish, the Kippler's old Retriever.  The fire crackles and dances it's
 light around the room as you make your way across to the Settee to enjoy
 an evening of friendly conversation and hospitality.
-
 ~
 100 524296 0
 D2
@@ -148,7 +147,6 @@ Intersection of Brock and Cartier~
 Boulevard.  Continuing west will bring you to the town's city hall.  A
 residential area lies to the north.  The south strikes you as being less
 clearly defined as you watch Cartier bend and twist towards the harbor.
- 
 ~
 100 524288 1
 D0
@@ -200,7 +198,6 @@ Intersection of Brock and Amundsen~
 you catch a glimpse of the magnificent entry gates that beckon travellers
 to explore Pangaea.  Amunsden trails south towards Fisherman's Warf.  You
 press on anxious to learn the secrets of this town.
-.
 ~
 100 524288 1
 D0
@@ -221,8 +218,7 @@ D3
 0 -1 3710
 S
 #3712
-Intersection of Brock and Charlotte
-~
+Intersection of Brock and Charlotte~
 This description is yet unfinished...
 ~
 100 524288 1
@@ -245,7 +241,7 @@ Brock Street~
 district.  Grand mansions meet your gaze and leave you pondering the
 inhabitants and the lives they must lead.  Straining to hear you listen
 to the faint sounds of children laughing to the west and you recollect
-the directions to Rambler's Haven, the local parkland.  
+the directions to Rambler's Haven, the local parkland.
 ~
 100 524288 1
 D0
@@ -268,7 +264,7 @@ have directed you towards.  You peer down Baranardo Street pondering
 whether or not you are up to exploring some of the nastier sections of
 town that lie further to the south near Achren Road.  For the time being
 the tall trees and peaceful tranquility of this residential area brings
-you comfort.  
+you comfort.
 ~
 100 524288 1
 D0
@@ -391,11 +387,12 @@ S
 #3720
 Mage Guildhall~
   You glance about the room as young mages wait in anxious anticipation
-to practice and train within the walls of the Mage's Library to the west. 
+to practice and train within the walls of the Mage's Library to the west.
 Huge leatherbound books lie on the tables around the room begging to be
-read.  The most motivated of you, may in fact become wizards one day. 
-How you practice and train now will set forth the course for your destiny 
-as a Mage.~
+read.  The most motivated of you, may in fact become wizards one day.
+How you practice and train now will set forth the course for your destiny
+as a Mage.
+~
 100 524296 0
 D1
 ~
@@ -437,7 +434,7 @@ Psionist Guildhall~
   You instantly feel your mind begin to hum as you enter this sacred
 training ground for the Psionists.  While you are not yet a master of
 mind control, you realize the importance of daily practicing to refine
-the skills you have.  You wait patiently for your turn with your master. 
+the skills you have.  You wait patiently for your turn with your master.
 He is in the library to the east with one of his more promising students.
 Soon you will make him proud.
 ~
@@ -495,7 +492,6 @@ to the window are the young orphans of Pangaea.  After the Great Plague
 many of these children were left to fend for themselves, but thanks to
 the Vicar and his wife, this building was erected in an attempt to
 provide them with a safe place to grow up.
-
 ~
 100 524296 0
 D1
@@ -531,7 +527,7 @@ D3
 0 -1 3726
 S
 #3728
-Intersection of Cartier and Hopewell ~
+Intersection of Cartier and Hopewell~
   Cartier Boulevard extends in a north south direction from here while
 Hopewell flows to the east and west.
 ~
@@ -554,8 +550,12 @@ D3
 0 -1 3727
 S
 #3729
-Street~
-This description is yet unfinished...
+Hopewell Avenue~
+  Ambling down Hopewell you begin to notice a series of strong warriors
+appearing from the south.  You assume their training area must be
+somewhere near.  Having been told about the Market area that lies further
+on to the east, you stop and wonder what your best course of action would
+be for now.
 ~
 100 524288 1
 D1
@@ -572,7 +572,7 @@ D3
 0 -1 3728
 S
 #3730
-Intersection of Hopewell and Tyrany ~
+Intersection of Hopewell and Tyrany~
   Tyrany Road extends south to the Dockyards crossing through a fairly
 rough part of town.  You glance east and west down Hopewell to try to
 make sense of your bearings.  The main shopping district is not far from
@@ -866,8 +866,12 @@ D1
 0 -1 3746
 S
 #3746
-Street~
-This description is yet unfinished...
+Farrier's Lane~
+  Farrier's Lane is one of the older sectors of town.  Homes are badly in
+need of some attention here, but few receive it.  The homes are removed
+from this narrow laneway forcing visitors to hunt out the homes they
+seek. Huge trees that have resided here longer than any of the locals
+tower over the street like night watchmen out to protect thier territory.
 ~
 100 524288 1
 D0
@@ -926,7 +930,12 @@ D3
 S
 #3749
 W Market Sq~
-This description is yet unfinished...
+  Strolling along you wander into the fruit and vegetable section of the
+market.  Here you can smell the succulent scent of fresh peaches, apples
+and oranges.  You feel your hunger start to naw at the inside of your
+stomach and decide it is probably time to have a bite to eat.  You bite
+into a peach and giggle to yourself as the juice streams down your face
+and neck.  Satiated, you decide to further investigate this area.
 ~
 100 524288 1
 D0
@@ -1249,7 +1258,12 @@ D3
 S
 #3766
 S Market Sq~
-This description is yet unfinished...
+  Young flower girls approach you in an effort to sell you an assortment
+of beautiful cuttings from their selections. You breathe in the scent of
+lavender, rose and lilac and marvel at the brilliant colours that abound
+on all the stands nearby.  The day is long for those who come to market
+to sell their goods, but any of them will tell you it is the most
+profitable way to sell what they have to offer.
 ~
 100 524288 1
 D0
@@ -1788,8 +1802,7 @@ D3
 0 -1 4778
 S
 #3795
-The Dockyard
-~
+The Dockyard~
   You watch in fascination as crate after crate of fine teas are unloaded
 onto the dock area.  Finest blends such as Jasmine and Selong are stamped
 across the enormous, wooden containers.  The dockworkers move in a slow,
@@ -1872,7 +1885,13 @@ D3
 S
 #3801
 Central Market Square~
-description
+  All around you merchants are hustling by with their wares.  You stop to
+peek at the various displays that line the cobblestone streets and are
+overwhelmed by the various selections offered here.  Everything from
+fresh chickens to hand woven rugs may be purchased at this open market.
+You find it difficult to concentrate over the hum of bleating goats,
+quacking ducks, children, merchants....the noise is simply deafening.
+You decide to make a few quick purchases and continue on your treck.
 ~
 0 0 0
 D0
