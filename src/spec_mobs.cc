@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/27 00:16:54 $
-*  $Revision: 1.97 $
+*  $Date: 1998/12/31 22:52:16 $
+*  $Revision: 1.98 $
 */
 
 #include "config.h"
@@ -3154,7 +3154,9 @@ int wild_undead(char_data* targ, char_data *ch,
 			boss_level = GET_MAX_LEVEL(tempch);
 		    }
 		}
-		else if(!vict && !IS_NPC(tempch))
+		else if(!vict &&
+			!IS_NPC(tempch) &&
+			!IsVampire(tempch))
 		{
 		    vict = tempch;
 		}
