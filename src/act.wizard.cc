@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/26 10:23:35 $
-*  $Revision: 1.185 $
+*  $Author: dwb $
+*  $Date: 2002/04/12 18:29:42 $
+*  $Revision: 1.186 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3413,7 +3413,7 @@ void do_show(COMMAND_ARGS) {
         show_int_struct sis;
 
         only_argument(argument, zonenum);
-        if (!*zonenum || !isdigit(*zonenum))
+        if (!*zonenum || !isdigit(*zonenum) || !real_roomp(atoi(zonenum)))
             sb.append("That is not a valid room number.\n\r");
 
         else {
