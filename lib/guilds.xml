@@ -66,4 +66,16 @@
 		entry="40"
 		abbrev="Reb"
 	/>
+	<guild
+		number="12"
+		name="Order of Magic"
+		master="Vaylnn"
+		sponsor="Epona"
+		max="8"
+		enlist="5"
+		level="5"
+		eject="6"
+		entry="15"
+		abbrev="Magi"
+	/>
 </guildlist>
