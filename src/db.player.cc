@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 09:33:00 $
-*  $Revision: 1.141 $
+*  $Date: 2002/10/22 12:18:28 $
+*  $Revision: 1.142 $
  */
 
 
@@ -1844,9 +1844,6 @@ void SetRacialAttribs ( char_data *ch) {
     }
 }
 
-// this function is outdated, no longer in use, and merely here to
-// maintain the list of vnums until somebody gets the weapons all
-// flagged with APPLY_RACIAL_WEAPON
 bool IsRacialWeapon(char_data *ch, obj_data *weapon) 
 {
     if(weapon->type_flag != ITEM_WEAPON)
@@ -1858,62 +1855,6 @@ bool IsRacialWeapon(char_data *ch, obj_data *weapon)
 	    return true;
 
     return false;
-
-#if 0
-    int virt;
-
-    virt = ObjVnum(weapon);
-
-
-    switch(GET_RACE(ch)) {
-    case RACE_ELF:
-    case RACE_DROW:
-        if(virt == 5 || virt == 44 || virt == 2022 || virt == 3022 || virt == 16200
-                || virt == 2918 || virt == 2921 || virt == 6231 || virt == 6241 ||
-                virt == 6607 || virt == 6914 || virt == 9426 || virt == 12456 ||
-                virt == 16063 || virt == 18244 || virt == 24000 || virt == 24001 ||
-                virt == 24002 || virt == 24003 || virt == 24004 || virt == 24005 ||
-                virt == 24006 || virt == 24007 || virt == 24008 || virt == 24009 ||
-                virt == 24010 || virt == 25101 || virt == 25607 || virt == 29801 ||
-                virt == 5100 || virt == 5101 || virt == 5105 || virt == 4 || virt == 45
-                || virt == 6204 || virt == 7211 || virt == 16200 || virt == 19208 ||
-                virt == 2107 || virt == 2209 || virt == 2239 || virt == 755)
-            return(TRUE);
-        if (GET_RACE(ch) == RACE_DROW)
-            if(virt == 5102 || virt == 5103 || virt == 5104 || virt == 5106 ||
-                    virt == 5107 || virt == 5113)
-                return(TRUE);
-        break;
-    case RACE_DWARF:
-    case RACE_MINOTAUR:
-        if(virt == 46 || virt == 1107 || virt == 2109 || virt == 2245 ||
-                virt == 2265 || virt == 2922 || virt == 3025 || virt == 3091 ||
-                virt == 6509 || virt == 9401 || virt == 9410 || virt == 12451 ||
-                virt == 19203 || virt == 25239 || virt == 25510 || virt == 6504 ||
-                virt == 6508 || virt == 9209 || virt == 2086 || virt == 2946 ||
-                virt == 3024 || virt == 3554 || virt == 3686 || virt == 9443 ||
-                virt == 12472 || virt == 25608 || virt == 7)
-            return(TRUE);
-        break;
-    case RACE_HOBBIT:
-        if(virt == 4 || virt == 45 || virt == 6204 || virt == 7211 || virt == 16200
-                || virt == 19208 || virt == 2107 || virt == 2209 || virt == 2239 ||
-                virt == 3 || virt == 127 || virt == 167 || virt == 711 || virt == 1109 ||
-                virt ==  1594 || virt == 2001 || virt == 2932 || virt == 3020 ||
-                virt == 4132 || virt == 5313 || virt == 6402 || virt == 7607 ||
-                virt == 8702 || virt == 9500 || virt == 9502 || virt == 9503 ||
-                virt == 9504 || virt == 9509 || virt == 9520 || virt == 10063 ||
-                virt == 16747 || virt == 18246 || virt == 21012 || virt == 25014 ||
-                virt == 25019)
-            return(TRUE);
-        break;
-    default:
-        return(FALSE);
-        break;
-    }
-
-    return(FALSE);
-#endif
 }
 
 char_data* real_character(char_data* ch) {
