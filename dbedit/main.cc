@@ -35,6 +35,9 @@ public:
     }
     
     void		Edit(void)	{ if(editor) editor->Edit(); }
+    int			Changed(void)	
+				{ return editor ? editor->Changed() : 0; }
+
     const char*		Name(void)	{ return name; }
 
     int			Write(void)	{ return editor->WriteIfChanged(); }
@@ -56,6 +59,8 @@ public:
     void		EditItem(int item);
     VNUM		GetVNum(int item) const;
     const char*		GetName(int item) const;
+    void		Describe(int item, char* name, size_t max) const;
+    
     void		SortItems(void);
     
     void		DeleteItem(int item);
@@ -235,6 +240,20 @@ VNUM FileList::GetVNum(int item) const
 const char* FileList::GetName(int item) const
 {
     return list[item] ? list[item]->Name() : "";
+}
+
+void FileList::Describe(int item, char* name, size_t max) const
+{
+    File*	file = list[item];
+    
+    if(file)
+    {
+	snprintf(name, max, "%s%s", 
+		 file->Changed() ? "*" : "",
+		 file->Name());
+    }
+    else
+	name[0] = 0;
 }
 
 void FileList::SortItems(void)

@@ -168,8 +168,9 @@ void BaseListEditor::UseItem(int item)
 void BaseListEditor::DrawItem(int item, int high)
 {
     char	buf[256];
-    
-    sprintf(buf, " %5ld %s", GetVNum(item), GetName(item));
+
+    sprintf(buf, " %5ld", GetVNum(item));
+    Describe(item, buf + 5, sizeof(buf) - 5);
     
     move(item - start + 1, 1);
     

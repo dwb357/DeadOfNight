@@ -37,7 +37,7 @@ protected:
     void		DrawItems(void);
     void		SelectItem(int item);
     void		UseItem(int item);
-
+    
     void		StartSearch(int forward);
     void		Search(char ch);
     void		EndSearch(void);
@@ -49,6 +49,7 @@ protected:
     virtual void	EditItem(int item) = 0;
     virtual VNUM	GetVNum(int item) const = 0;
     virtual const char*	GetName(int item) const = 0;
+    virtual void	Describe(int item, char* buf, size_t len) const = 0;
     virtual void	SortItems(void) = 0;
 
     virtual void	DeleteItem(int item) = 0;
@@ -82,6 +83,7 @@ protected:
     virtual void	EditItem(int item);
     virtual VNUM	GetVNum(int item) const;
     virtual const char*	GetName(int item) const;
+    virtual void	Describe(int item, char* name, size_t max) const;
     
     virtual void	DeleteItem(int item);
     virtual void	CreateItem(void);
@@ -203,6 +205,13 @@ template <class T> VNUM ListEditor<T>::GetVNum(int item) const
 template <class T> const char* ListEditor<T>::GetName(int item) const
 {
     return list[item]->Name();
+}
+
+template <class T> void ListEditor<T>::Describe(
+    int item, char* buf, size_t max
+) const
+{
+    strncpy(buf, list[item]->Name(), max);
 }
 
 template <class T> void ListEditor<T>::DeleteItem(int item)
