@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/03/03 00:59:11 $
-*  $Revision: 1.91 $
+*  $Author: sedmonds $
+*  $Date: 2003/03/03 18:15:44 $
+*  $Revision: 1.92 $
 */
 
 #include "system.h"
@@ -195,13 +195,15 @@ dword kludge_rest_flags(dword r) {
     // if item is restricted to old classes, but not to new classes,
     //	assume it needs kludging
     if(r & (CLASS_MAGIC_USER | CLASS_CLERIC | CLASS_WARRIOR | CLASS_THIEF) &&
-            !(r & (CLASS_PALADIN | CLASS_DRUID | CLASS_PSI | CLASS_RANGER))) {
+            !(r & (CLASS_PALADIN | CLASS_DRUID | CLASS_PSI | CLASS_RANGER | CLASS_BARD ))) {
         if(r & CLASS_MAGIC_USER)
             r |= CLASS_PSI;
         if(r & CLASS_CLERIC)
             r |= CLASS_DRUID;
         if(r & CLASS_WARRIOR)
             r |= CLASS_PALADIN | CLASS_RANGER;
+	if(r & CLASS_THIEF)
+	    r |= CLASS_BARD;
     }
 
     // for now we always kludge shifter bits
