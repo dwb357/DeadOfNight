@@ -1,5 +1,8 @@
 			  Dead of Night News
-			  Updated: 8/07/97  
+			  Updated: 8/11/97  
+
+Changes as of 8/11/97
+1)  Only ONE character per player logged on regardless of the number of other players on.
 				  
 Changes as of 8/07/97
 1)  There's now a stadium where players may battle each other.
@@ -17,8 +20,6 @@ Changes as of 6/24/97
 1)  Several bugs that shifters have been taking advantage of have been
     fixed.  You are warned, be careful.
 2)  Few new skills for paladins.  Check it out.
-3)  New Rule:  Only one character per player if there are more than 10
-    players in the game.
 
 
 New Commands:
