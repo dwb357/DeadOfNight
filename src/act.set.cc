@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/05/31 03:50:50 $
-*  $Revision: 1.34 $
+*  $Date: 1998/06/02 23:38:30 $
+*  $Revision: 1.35 $
 */
 
 #include "config.h"
@@ -445,6 +445,12 @@ void do_mortal_set(struct char_data *ch, char *argument, int cmd)
     else
 	vict = ch;
     
+    if(!IS_PC(vict))
+    {
+	send_to_char("Not for monsters, sorry.\n\r", vict);
+	return;
+    }
+
     argument = one_argument(argument, name);
 
     if(!strcmp(name, "all"))
