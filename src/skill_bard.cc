@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:45 $
-*  $Revision: 1.31 $
+*  $Date: 1998/12/27 09:02:29 $
+*  $Revision: 1.32 $
 */
 #include "config.h"
 
@@ -1228,3 +1228,24 @@ class SPELL_CLASS(silence) : public SongInfo
     }
 };
 REGISTER_SONG(silence, 21);
+
+
+class SPELL_CLASS(wabbit) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(wabbit)(void)
+	: SongInfo("wabbit",  SONG_WABBIT, 10,
+		   TAR_AREA | TAR_VIOLENT, levels) {
+    }
+
+    virtual void spell(byte level, char_data *ch,
+		       int type, char_data *victim,
+		       obj_data *tar_obj) {
+	damage(ch, victim, dice(level, 3), SONG_BRAIN_DAMAGE, NULL);
+    }
+};
+REGISTER_SONG(wabbit, 5);
+
+
