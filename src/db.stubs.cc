@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 04:19:08 $
-*  $Revision: 1.37.2.1 $
+*  $Date: 2000/10/18 23:16:50 $
+*  $Revision: 1.38 $
 */
 
 #include "config.h"
@@ -348,6 +348,10 @@ void count_spirit(obj_data*)
 }
 
 CGuild* CGuild::FindGuild(int num)
+{
+    return 0;
+}
+int wilderness(char_data* in)
 {
     return 0;
 }
