@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1998/12/27 20:48:17 $
- *  $Revision: 1.27 $
+ *  $Date: 1999/01/01 20:15:48 $
+ *  $Revision: 1.28 $
  */
 
 #include "config.h"
@@ -166,12 +166,12 @@ void ShowPracs(struct char_data* ch, int max, int clss)
 	    print_ch(ch, "\n\rYou can practice the following %ss:\n\r",
 		     spell->stype());
 	    type = spell->type();
-
-	    if(spell->CanLearn(ch))
-		print_ch(ch,"[%d] %s (%s)\n\r",
-			 spell->min_level[clss], spell->name,
-			 how_good(ch->skills[spell->skill].learned));
 	}
+
+	if(spell->CanLearn(ch))
+	    print_ch(ch,"[%d] %s (%s)\n\r",
+		     spell->min_level[clss], spell->name,
+		     how_good(ch->skills[spell->skill].learned));
     }
 }
 
