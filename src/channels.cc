@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/06/22 14:10:35 $
-*  $Revision: 1.44 $
+*  $Date: 2002/06/22 15:26:46 $
+*  $Revision: 1.45 $
 */
 
 #include "system.h"
@@ -266,6 +266,9 @@ void Channel::EmoteAll(char_data* ch, const char* mesg) {
     int i;
 
     tokens[0] = str;
+
+    while(isspace(*mesg))
+        mesg++;
 
     for (i = 0, p = (char*) mesg, s = str; *p;) {
         switch (*p) {
@@ -683,7 +686,7 @@ public:
     }
     
     char_data* ActionTarget(char_data* ch, char* buf) {
-        return get_char_room_vis(ch, buf, NULL);
+        return get_char_room_vis(ch, buf);
     }
 };
 
