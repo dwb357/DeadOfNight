@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/04/01 05:46:37 $
-*  $Revision: 1.43 $
+*  $Date: 1997/05/01 06:40:52 $
+*  $Revision: 1.44 $
  */
 
 #include "config.h"
@@ -513,7 +513,8 @@ struct command_info cmd_list[] = {
   { "aclan", 441, WHILE_DEAD, do_clan, 0, 0 },
   { "clans", 442, WHILE_DEAD, do_clans, 0, GCMD_BASIC },
   { "skills", 443, WHILE_DEAD, do_skills, 0, GCMD_BASIC2 },
-  
+  { "ungroup", 444, WHILE_RESTING | whMounted | whFighting, do_ungroup, 1, 0 },
   { 0 }
 };
+
 

@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/04/01 05:46:35 $
-*  $Revision: 1.19 $
+*  $Date: 1997/05/01 06:40:51 $
+*  $Revision: 1.20 $
 */
 
 int shifter_form_test(int position);
@@ -256,6 +256,7 @@ void do_trans(struct char_data *ch, char *argument, int cmd);
 void do_trip(struct char_data *ch, char *argument, int cmd);
 void do_typo(struct char_data *ch, char *arg, int cmd);
 void do_unalias(struct char_data *ch, char *arg, int cmd);
+void do_ungroup(struct char_data *ch, char *arg, int cmd);
 void do_unlock(struct char_data* ch, char* argument, int cmd);
 void do_uptime(struct char_data *ch, char *arg, int cmd); /* jdb 12-3 */
 void do_use(struct char_data *ch, char *argument, int cmd);

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/19 04:41:19 $
-*  $Revision: 1.33 $
+*  $Date: 1997/04/29 22:10:24 $
+*  $Revision: 1.34 $
 ************************************************************************* */
 
 #include "config.h"
@@ -600,109 +600,179 @@ void do_commands(struct char_data *ch, char *arg, int cmd)
   page_string(ch->desc, buf, 1);
 }
 
-void do_group(struct char_data *ch, char *argument, int cmd)
+void add_group(char_data* leader, char_data* follower)
 {
-  char name[MAX_INPUT_LENGTH];
-  char buf[MAX_STRING_LENGTH];
-  struct char_data *victim, *k;
-  struct follow_type *f;
-  bool found;
-  
-  only_argument(argument, name);
-  
-  if (!*name) {
-    if (!IS_AFFECTED(ch, AFF_GROUP)) {
-      send_to_char("But you are a member of no group?!\n\r", ch);
-    } else {
-      send_to_char("Your group consists of:\n\r", ch);
-      if (ch->master)
-	k = ch->master;
-      else
-	k = ch;
-      
-      if (IS_AFFECTED(k, AFF_GROUP)) {
-	sprintf(buf, "     Leader: $N   [%d,%d,%d]",
-		GET_HIT(k),GET_MANA(k),GET_MOVE(k));
-	act(buf,FALSE,ch, 0, k, TO_CHAR);
-      }
-      
-      for(f=k->followers; f; f=f->next) {
-	if(IS_AFFECTED(f->follower, AFF_GROUP)) {
-	  sprintf(buf,"             $N   [%d,%d,%d]",
-	     GET_HIT(f->follower),GET_MANA(f->follower),GET_MOVE(f->follower));
-	  act(buf,FALSE,ch, 0, f->follower, TO_CHAR);
-	}
-      }
+    if (IS_GOD(follower))
+    {
+	act("You really don't want $n in your group.",
+	    TRUE, follower, 0, 0, TO_CHAR);
     }
-    
-    return;
-  }
-  
-  if (!(victim = get_char_room_vis(ch, name))) {
-    send_to_char("No one here by that name.\n\r", ch);
-  } else {
-    
-    if (ch->master) {
-      act("You can not enroll group members without being head of a group.",
-	  FALSE, ch, 0, 0, TO_CHAR);
-      return;
+    else if (IS_GOD(leader))
+    {
+	act("Now now.  That would be CHEATING!",FALSE,leader,0,0,TO_CHAR);
     }
-    
-    found = FALSE;
-    
-    if (victim == ch)
-      found = TRUE;
-    else {
-      for(f=ch->followers; f; f=f->next) {
-	if (f->follower == victim) {
-	  found = TRUE;
-	  break;
-	}
-      }
-    }
-    
-    if (found) {
-      if (IS_AFFECTED(victim, AFF_GROUP)) {
-	act("$n has been kicked out of $N's group!",
-	    FALSE, victim, 0, ch, TO_ROOM);
-	if(ch != victim)
-	{
-	    act("You are no longer a member of $N's group!",
-		FALSE, victim, 0, ch, TO_CHAR);
-	    act("$N is no longer in your group!",
-		FALSE, ch, 0, victim, TO_CHAR);
-	}
-	else
-	    send_to_char("You are no longer a member of your group!\n\r", ch);
-	REMOVE_BIT(victim->affected_by, AFF_GROUP);
-      } else {
-	if (IS_GOD(victim) && (GET_TRUST(victim)<TRUST_IMP))
-	{
-	  act("You really don't want $n in your group.",
-	      FALSE, victim, 0, 0, TO_CHAR);
-	  return;
-	}
-	if (IS_GOD(ch) && (GET_TRUST(ch)<TRUST_IMP)) {
-	  act("Now now.  That would be CHEATING!",FALSE,ch,0,0,TO_CHAR);
-	  return;  
-	}
-	act("$n is now a member of $N's group.", 
-	    FALSE, victim, 0, ch, TO_ROOM);
-	if(ch != victim)
+    else
+    {
+	if(leader != follower)
 	{
 	    act("You are now a member of $N's group.", 
-		FALSE, victim, 0, ch, TO_CHAR);
-	    act("$N is now in your group!", FALSE, ch, 0, victim, TO_CHAR);
+		FALSE, follower, 0, leader, TO_CHAR);
+	    act("$N is now in your group!", 
+		FALSE, leader, 0, follower, TO_CHAR);
+	    act("$N is now a member of $n's group.",
+		FALSE, leader, 0, follower, TO_ROOM);
 	}
 	else
-	    send_to_char("You are now a member of your own group!\n\r", ch);
-	SET_BIT(victim->affected_by, AFF_GROUP);
-      }
-    } else {
-      act("$N must follow you, to enter the group", 
-	  FALSE, ch, 0, victim, TO_CHAR);
+	{
+	    act("$n is now a member of their own group.",
+		FALSE, leader, 0, 0, TO_ROOM);
+	    send_to_char("You are now a member of your own group!\n\r", 
+			 leader);
+	}
+	SET_BIT(follower->affected_by, AFF_GROUP);
     }
-  }
+}
+
+void do_group(struct char_data *ch, char *argument, int cmd)
+{
+    char name[MAX_INPUT_LENGTH];
+    struct char_data *victim, *k;
+    struct follow_type *f;
+
+    only_argument(argument, name);
+  
+    if (!*name) 
+    {
+	if (!IS_AFFECTED(ch, AFF_GROUP)) 
+	{
+	    send_to_char("But you are a member of no group?!\n\r", ch);
+	}
+	else
+	{
+	    send_to_char("Your group consists of:\n\r", ch);
+	    if (ch->master)
+		k = ch->master;
+	    else
+		k = ch;
+      
+	    if (IS_AFFECTED(k, AFF_GROUP)) 
+	    {
+		char buf[MAX_STRING_LENGTH];
+
+		sprintf(buf, "     Leader: $N   [%d,%d,%d]",
+			GET_HIT(k),GET_MANA(k),GET_MOVE(k));
+		act(buf,FALSE,ch, 0, k, TO_CHAR);
+	    }
+      
+	    for(f=k->followers; f; f=f->next) 
+	    {
+		if(IS_AFFECTED(f->follower, AFF_GROUP)) 
+		{
+		    char buf[256];
+		    sprintf(buf,"             $N   [%d,%d,%d]",
+			    GET_HIT(f->follower),
+			    GET_MANA(f->follower),
+			    GET_MOVE(f->follower));
+		    act(buf,FALSE,ch, 0, f->follower, TO_CHAR);
+		}
+	    }
+	}
+    
+	return;
+    }
+  
+    if (ch->master) 
+    {
+	act("You're busy following somebody else.",
+	    FALSE, ch, 0, 0, TO_CHAR);
+    }
+    else if(!strcmp(name, "all")) 
+    {
+	for(f = ch->followers ; f ; f = f->next)
+	{
+	    victim = f->follower;
+	    if(!IS_AFFECTED(victim, AFF_GROUP))
+		add_group(ch, victim);
+	}
+    }
+    else if (!(victim = get_char_room_vis(ch, name))) 
+    {
+	send_to_char("No one here by that name.\n\r", ch);
+    }
+    else if(victim != ch && victim->master != ch)
+    {
+	act("$N must follow you, to enter the group", 
+	    FALSE, ch, 0, victim, TO_CHAR);
+    }
+    else if(IS_AFFECTED(victim, AFF_GROUP))
+    {
+	if(victim == ch)
+	    send_to_char(
+"You're already a group member, use ungroup instead.\n\r", ch);
+	else
+	    send_to_char(
+"They're already a member of the group, use ungroup instead.\n\r", ch);
+    }
+    else
+	add_group(ch, victim);
+}
+
+void remove_group(char_data* leader, char_data* follower)
+{
+    if(leader != follower)
+    {
+	act("$N has been kicked out of $n's group!",
+	    FALSE, leader, 0, follower, TO_ROOM);
+	act("You are no longer a member of $N's group!",
+	    FALSE, follower, 0, leader, TO_CHAR);
+	act("$N is no longer in your group!",
+	    FALSE, leader, 0, follower, TO_CHAR);
+    }
+    else
+    {
+	act("$n is no longer in their own group.",
+	    FALSE, leader, 0, 0, TO_ROOM);
+	send_to_char("You are no longer a member of your group!\n\r", leader);
+    }
+    REMOVE_BIT(follower->affected_by, AFF_GROUP);
+}
+
+void do_ungroup(struct char_data *ch, char *argument, int cmd)
+{
+    char name[MAX_INPUT_LENGTH];
+    struct char_data *victim, *k;
+    struct follow_type *f;
+
+    only_argument(argument, name);
+  
+    if (ch->master) 
+    {
+	act("You're busy following somebody else.",
+	    FALSE, ch, 0, 0, TO_CHAR);
+    }
+    else if(!strcmp(name, "all")) 
+    {
+	for(f = ch->followers ; f ; f = f->next)
+	{
+	    victim = f->follower;
+	    if(IS_AFFECTED(victim, AFF_GROUP))
+		remove_group(ch, victim);
+	}
+    }
+    else if (!(victim = get_char_room_vis(ch, name))) 
+    {
+	send_to_char("No one here by that name.\n\r", ch);
+    }
+    else if((victim != ch && victim->master != ch) ||
+	    !IS_AFFECTED(victim, AFF_GROUP))
+    {
+	if(victim == ch)
+	    send_to_char("You aren't in your own group.\n\r", ch);
+	else
+	    act("$N isn't in your group.", FALSE, ch, 0, victim, TO_CHAR);
+    }
+    else
+	remove_group(ch, victim);
 }
 
 void do_split(struct char_data *ch, char *argument, int cmd)
