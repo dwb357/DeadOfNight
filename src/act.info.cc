@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:35 $
-*  $Revision: 1.83 $
+*  $Date: 1997/06/03 00:10:09 $
+*  $Revision: 1.84 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2700,31 +2700,22 @@ void do_spells(struct char_data *ch, char *argument, int cmd)
     struct spell_info* spell;
     string_block sb;
   
-    if (!IS_PC(ch))    
-    {
-	send_to_char("You ain't nothin' but a hound-dog.\n\r", ch);
-	return;
-    }
-
     sb.printf("     # %-25s  M  C  W  T Pa  D Ps  R  H\n\r", "Name");
   
     for (i = 1, spell = spell_list ; spell->name ; spell++, i++)
     {
-	if(IS_GOD(ch))
-	{
-	    sb.printf("S%c %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
-		      spell->targets & TAR_SKILL ? 'k' : 'p',
-		      spell->number, spell->name,
-		      spell->min_level[MAGE_LEVEL_IND],
-		      spell->min_level[CLERIC_LEVEL_IND], 
-		      spell->min_level[WARRIOR_LEVEL_IND],
-		      spell->min_level[THIEF_LEVEL_IND],
-		      spell->min_level[PALADIN_LEVEL_IND],
-		      spell->min_level[DRUID_LEVEL_IND],
-		      spell->min_level[PSI_LEVEL_IND],
-		      spell->min_level[RANGER_LEVEL_IND],
-		      spell->min_level[SHIFTER_LEVEL_IND]);
-	}
+	sb.printf("S%c %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
+		  spell->targets & TAR_SKILL ? 'k' : 'p',
+		  spell->number, spell->name,
+		  spell->min_level[MAGE_LEVEL_IND],
+		  spell->min_level[CLERIC_LEVEL_IND], 
+		  spell->min_level[WARRIOR_LEVEL_IND],
+		  spell->min_level[THIEF_LEVEL_IND],
+		  spell->min_level[PALADIN_LEVEL_IND],
+		  spell->min_level[DRUID_LEVEL_IND],
+		  spell->min_level[PSI_LEVEL_IND],
+		  spell->min_level[RANGER_LEVEL_IND],
+		  spell->min_level[SHIFTER_LEVEL_IND]);
     }
 
     sb.page_string(ch);
