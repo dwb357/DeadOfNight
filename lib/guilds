@@ -33,7 +33,7 @@ end
 create CGuild
 	number	6
 	name	"Magic Empire"
-	master	"Alicia"
+	master	"Cyprian"
 	sponsor	"Seth"
 	entry	40
 	max	8
