@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:16 $
-*  $Revision: 1.19 $
+*  $Date: 1998/01/21 22:19:39 $
+*  $Revision: 1.20 $
 ***************************************************************************/
 
 #include "config.h"
@@ -102,8 +102,11 @@ void boot_db(void)
     log("Booting Objects.");
     boot_objects(OBJ_FILE);
 	
-    log("Booting Players.");
-    boot_players(PLAYER_DIR);
+    if(!no_pscan)
+    {
+	log("Booting Players.");
+	boot_players(PLAYER_DIR);
+    }
 
     log("Booting Shops.");
     boot_the_shops();

@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: dwb $
-*  $Date: 1997/12/12 03:26:14 $
-*  $Revision: 1.31 $
+*  $Date: 1998/01/27 07:13:02 $
+*  $Revision: 1.32 $
 ************************************************************************* */
 
 #include "config.h"
@@ -77,10 +77,11 @@
 
 int maxdesc, avail_descs, real_avail_descs;
 list_head descriptor_list;
-int slow_death = 0;     /* Shut her down, Martha, she's sucking mud */
-int goaway = 0;       /* clean shutdown */
-int no_specials = 0;    /* Suppress ass. of special routines */
-long Uptime;            /* time that the game has been up */
+int slow_death = 0;		/* Shut her down, Martha, she's sucking mud */
+int goaway = 0;			/* clean shutdown */
+int no_specials = 0;		/* Suppress ass. of special routines */
+int no_pscan = 0;		// suppress scanning players at boot time
+long Uptime;			/* time that the game has been up */
 
 long bytes_written = 0;		/* total bytes written */
 long bytes_read = 0;		/* total bytes read */

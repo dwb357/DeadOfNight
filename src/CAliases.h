@@ -16,14 +16,15 @@ public:
     ~CAliases(void);
 
     void Add(const char* pattern, const char* alias);
-    char* Expand(const char* pattern, char* destination, int max);
+    char* Expand(const char* pattern, char* destination, int max) const;
+    const char* Find(const char* pattern) const;
     void Delete(const char* pattern);
-    bool Aliased(const char* pattern);
+    bool Aliased(const char* pattern) const;
 
-    void List(char_data* ch);
+    void List(char_data* ch) const;
 
     bool Read(FILE* fp);
-    bool Write(FILE* fp);
+    bool Write(FILE* fp) const;
 
     class order
     {
@@ -33,10 +34,12 @@ public:
 	}
     };
 
-    typedef map<const char*, const char*, order>::iterator	iterator;
+    typedef map<const char*, const char*, order>	alias_map;
+    typedef alias_map::iterator				iterator;
+    typedef alias_map::const_iterator			const_iterator;
 
 private:
-    map<const char*, const char*, order>	mAliases;
+    alias_map						mAliases;
 };
 
 

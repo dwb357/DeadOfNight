@@ -5,9 +5,9 @@
 *  file: comm.h , Communication module.                   Part of DIKUMUD *
 *  Usage: Prototypes for the common functions in comm.c                   *
 *
-*  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Author: egreen $
+*  $Date: 1996/07/20 00:41:46 $
+*  $Revision: 1.3 $
 ************************************************************************* */
 
 void send_to_all(const char *messg);
@@ -82,6 +82,7 @@ extern list_head descriptor_list;
 extern long Uptime;
 extern int pulse;
 extern int no_specials;
+extern int no_pscan;
 extern int slow_death;
 extern long bytes_read, bytes_written;
 

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:02 $
-*  $Revision: 1.23 $
+*  $Date: 1997/09/30 15:12:33 $
+*  $Revision: 1.24 $
 */
 
 #include "config.h"
@@ -133,7 +133,7 @@ int main (int argc, char **argv)
     WizLock = FALSE;
     CHAOS = FALSE;
 
-    while((opt = getopt(argc, argv, "lwxd:s")) != EOF)
+    while((opt = getopt(argc, argv, "lwxd:sf")) != EOF)
     {
 	switch(opt)
 	{
@@ -155,6 +155,10 @@ int main (int argc, char **argv)
 	case 's':
 	    no_specials = 1;
 	    log("Suppressing assignment of special routines.");
+	    break;
+	case 'f':
+	    no_pscan = 1;
+	    log("Suppressing player scan.");
 	    break;
 	case 'a':
 	    if(!is_abbrev(optarg, "yes"))

@@ -1716,8 +1716,8 @@ variety of situations.
 #
 "ALIAS" "UNALIAS"
  
-  These commands are for creating/removing aliases.  You can have a
-maximum of 20, and they are stored WHEN YOU RENT.
+  These commands are for creating/removing aliases.  They are stored
+WHEN YOU RENT.
 
 For example:
   alias km kill monster
@@ -1732,13 +1732,12 @@ For example:
   unalias km
   unalias gc
 
-  will get rid of the two aliases listed above, making room for more
-(since you can only have a maximum of 20).
+  will get rid of the two aliases listed above, making room for more.
  
-  To get a plain listing of your aliases, just type alias
+  To get a plain listing of your aliases, just type alias.
 
-   *note* you are completely responsible for your aliases. No reimbursements
-          will be given for misaliases.
+  *note* you are completely responsible for your aliases. No reimbursements
+         will be given for misaliases.
 #
 "PUSH"
 Type:   warrior/paladin

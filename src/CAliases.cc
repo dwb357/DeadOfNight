@@ -30,11 +30,11 @@ void CAliases::Add(const char* pattern, const char* alias)
     mAliases[pattern] = alias;
 }
 
-char* CAliases::Expand(const char* pattern, char* dest, int max)
+char* CAliases::Expand(const char* pattern, char* dest, int max) const
 {
-    char	pat[MAX_INPUT_LENGTH];
-    char*	arg = one_argument(pattern, pat);
-    iterator	it = mAliases.find(pat);
+    char		pat[MAX_INPUT_LENGTH];
+    char*		arg = one_argument(pattern, pat);
+    const_iterator	it = mAliases.find(pat);
 
     if(it != mAliases.end())
     {
@@ -45,6 +45,16 @@ char* CAliases::Expand(const char* pattern, char* dest, int max)
     }
     else
 	return (char*) pattern;
+}
+
+const char* CAliases::Find(const char* pattern) const
+{
+    const_iterator	it = mAliases.find(pattern);
+
+    if(it != mAliases.end())
+	return (*it).second;
+    else
+	return NULL;
 }
 
 void CAliases::Delete(const char* pattern)
@@ -59,14 +69,14 @@ void CAliases::Delete(const char* pattern)
     }
 }
 
-bool CAliases::Aliased(const char* pattern)
+bool CAliases::Aliased(const char* pattern) const
 {
     return mAliases.find(pattern) != mAliases.end();
 }
 
-void CAliases::List(char_data* ch)
+void CAliases::List(char_data* ch) const
 {
-    for(iterator it = mAliases.begin() ; it != mAliases.end() ; it++)
+    for(const_iterator it = mAliases.begin() ; it != mAliases.end() ; it++)
 	print_ch(ch, "%s: %s\n\r", (*it).first, (*it).second);
 }
 
@@ -84,20 +94,21 @@ bool CAliases::Read(FILE* fp)
 	if(getstring(&pattern, fp) || getstring(&alias, fp))
 	    return true;
 
-	Add(pattern, alias);
+	if(pattern && *pattern && alias && *alias)
+	    Add(pattern, alias);
     }
 
     return false;
 }
 
-bool CAliases::Write(FILE* fp)
+bool CAliases::Write(FILE* fp) const
 {
     byte	cnt = mAliases.size();
 
     if(fwrite(&cnt, sizeof(byte), 1, fp) != 1)
 	return true;
 
-    for(iterator it = mAliases.begin() ; it != mAliases.end() ; it++)
+    for(const_iterator it = mAliases.begin() ; it != mAliases.end() ; it++)
 	if(putstring((*it).first, fp) || putstring((*it).second, fp))
 	    return true;
 
@@ -122,13 +133,22 @@ void do_alias(struct char_data *ch, char *argument, int cmd)
     }
     else 
     {
-	if(!ch->aliases)
-	    ch->aliases = new CAliases;
-	
+	const char* replace;
+
 	while(isspace(*argument))
 	    argument++;
 
-	ch->aliases->Add(str_dup(key), str_dup(argument));
+	if(*argument)
+	{
+	    if(!ch->aliases)
+		ch->aliases = new CAliases;
+	
+	    ch->aliases->Add(str_dup(key), str_dup(argument));
+	}
+	else if(ch->aliases && (replace = ch->aliases->Find(key)))
+	    print_ch(ch, "%s: %s\n\r", key, replace);
+	else
+	    send_to_char("No such alias\n\r", ch);
     }
 }
 
