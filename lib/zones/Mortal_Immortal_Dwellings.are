@@ -74,7 +74,7 @@ The Burly Construction Worker's Receptionist~
 the receptionist~
 A petite lady is here waiting to take you to your room.
 ~
-YOu look at a very small woman.  She has beautiful hair of gold and eyes
+You look at a very small woman.  She has beautiful hair of gold and eyes
 of silver.
 ~
 0 0 0 A 5
@@ -82,7 +82,7 @@ of silver.
 0 0
 7 7 2
 P
-receptionist
+receptionist -limited 10000
 #OBJECTS
 #360
 board bulletin builders~

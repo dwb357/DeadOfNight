@@ -2059,7 +2059,7 @@ unpredictable.
 4600 70000
 8 8 2
 P
-receptionist
+receptionist -limited 29
 P
 citizen
 #1464

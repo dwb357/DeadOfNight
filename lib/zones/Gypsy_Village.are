@@ -827,7 +827,7 @@ sleep here.
 2000 5000
 8 8 2
 P
-receptionist
+receptionist -limited 28
 P
 citizen
 #OBJECTS

@@ -714,7 +714,7 @@ She looks very healthy.
 2000 5000
 8 8 2
 P
-receptionist
+receptionist -limited 29
 P
 citizen
 #OBJECTS

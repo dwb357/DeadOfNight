@@ -33,7 +33,7 @@ PERLS =	\
 	split \
 	splitare
 
-UTILS =	$(BINS) $(SCRS) $(PERLS)
+UTILS =	$(SCRS) $(PERLS) $(BINS)
 BINDIR = ../bin/
 INST_BIN = $(addprefix $(BINDIR), $(UTILS))
 C_SRCS =list.cc \
