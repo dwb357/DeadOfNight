@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/12 03:20:50 $
-*  $Revision: 1.23 $
+*  $Date: 1998/12/12 23:39:47 $
+*  $Revision: 1.24 $
 */
 
 #include <stdio.h>
@@ -74,18 +74,20 @@ typedef struct
 typedef struct mem_head
 {
     unsigned long 	magic[HEAD_MAGIC_CNT];
-#if DEBUG >= 2
+#if DEBUG >= 3
     struct mem_head*	next;
     struct mem_head*	prev;
+    char		perm;
+#endif
+#if DEBUG >= 2
     const char*		file;
     unsigned short 	line;
-    char		perm;
 #endif
     mem_tail* 		tail;
     unsigned long 	checksum;
 } mem_head;
 
-#if DEBUG >= 2
+#if DEBUG >= 3
 mem_head* alloc_head = 0;
 static void alloc_insert(mem_head* head, const char* file, int line);
 static void alloc_delete(mem_head* head);
@@ -141,7 +143,7 @@ static void check_head(mem_head* head, const char* when,
 	
 	fprintf(stderr, "File: \"%s\"  Line: %d: %s: bad header checksum (0x%lx)\n",
 		file, line, when, (long) (head + 1));
-#if DEBUG >= 2
+#if DEBUG >= 3
 	mem_head* block;
 	
 	for(block = alloc_head ; block ; block = block->next)
@@ -192,7 +194,7 @@ void* __debug_calloc(size_t size, int count, const char* file, int line)
 #if !defined(DEBUG) || (DEBUG <= 0)
     return calloc(size, count);
 #else
-#if DEBUG >= 3
+#if DEBUG >= 4
     if(!mem_log)
 	mem_log = ring_create(32768);
 #endif
@@ -227,7 +229,7 @@ void* __debug_calloc(size_t size, int count, const char* file, int line)
     
     set_magic(head->tail->magic, TAIL_MAGIC_CNT, TAIL_MAGIC);
     
-#if DEBUG >= 2
+#if DEBUG >= 3
     alloc_insert(head, file, line);
     head->perm = 0;
 #endif
@@ -303,25 +305,26 @@ void __debug_free(void* ptr, const char* file, int line)
     check_head(head, "free", file, line);
     check_tail(head->tail, "free", file, line);
 
-#if DEBUG >= 2
+#if DEBUG >= 3
     alloc_delete(head);
+#endif
+
+#if DEBUG >= 2
     head->file = file;
     head->line = line;
-    set_magic(head->tail->magic, TAIL_MAGIC_CNT, FREED_MAGIC);
-    set_magic(head->magic, HEAD_MAGIC_CNT + 2, FREED_MAGIC);
     set_magic((unsigned long*) (head + 1),
 	      ((long) head->tail - (long) ptr) / sizeof(long),
 	      FREED_MAGIC);
-#else
-    set_magic(head->magic, HEAD_MAGIC_CNT, FREED_MAGIC);
-    set_magic(head->tail->magic, TAIL_MAGIC_CNT, FREED_MAGIC);
 #endif
+
+    set_magic(head->tail->magic, TAIL_MAGIC_CNT, FREED_MAGIC);
+    set_magic(head->magic, HEAD_MAGIC_CNT + 2, FREED_MAGIC);
     
     free((void*) head);
 #endif
 }
 
-#if DEBUG >= 2
+#if DEBUG >= 3
 static void alloc_insert(mem_head* head, const char* file, int line)
 {
     if(alloc_head)
@@ -390,7 +393,7 @@ void __debug_check(void* ptr, const char* file, int line)
 
 void check_allocs(void)
 {
-#if defined(DEBUG) && (DEBUG >= 2)
+#if defined(DEBUG) && (DEBUG >= 3)
     mem_head*	head;
 
     for(head = alloc_head ; head ; head = head->next)
@@ -403,7 +406,7 @@ void check_allocs(void)
 
 void dump_allocs(FILE* fp)
 {
-#if defined(DEBUG) && (DEBUG >= 2)
+#if defined(DEBUG) && (DEBUG >= 3)
     mem_head*	head;
 
     for(head = alloc_head ; head ; head = head->next)
@@ -437,18 +440,14 @@ void dump_allocs(FILE* fp)
 
 void __mm_perm(void* ptr, char perm, const char* file, int line)
 {
-#if defined(DEBUG) && DEBUG > 0
-#if DEBUG >= 2
+#if defined(DEBUG) && DEBUG >= 3
     mem_head*	head;
-#endif
 
     __debug_check(ptr, file, line);
 
-#if DEBUG >= 2
     head = ((mem_head*) ptr) - 1;
     head->perm = perm;
     head->checksum = checksum(head->magic, &head->checksum);
-#endif
 #endif
 }
 
