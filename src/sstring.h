@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/02/22 03:28:45 $
-*  $Revision: 1.4 $
+*  $Date: 1998/12/12 23:39:48 $
+*  $Revision: 1.5 $
  */
 
 #ifndef __sstring_h
@@ -24,8 +24,8 @@ struct sstring_t
 typedef struct sstring_t sstring_t;
 #endif
 
-#define ss_data(ss)	((ss)->data)
-#define ss_length(ss)	((ss)->byte_count)
+#define ss_data(ss)	((ss) ? (ss)->data : NULL)
+#define ss_length(ss)	((ss) ? (ss)->byte_count : 0)
 
 #define ss_empty(len)	__ss_empty(len, __FILE__, __LINE__)
 #define ss_make(str)	__ss_make(str, __FILE__, __LINE__)
