@@ -835,7 +835,7 @@ A skeletal looking giant rabbit stands here, ready to attack!
 This rabbit is absolutley huge.  Standing nearly 15' tall, it looks as
 though this would be indeed a fierce foe.
 ~
-262184 262656 -1000 A 6
+40 262656 -1000 A 6
 65 -20 -20 65d8+2954 7d8+34
 -1 0 0 25
 7 7 3 27656 2 128
@@ -853,7 +853,7 @@ A skeletal fox is here, ready to kill!
 This fox is enormous.  He looks fierce and may well shred you to ribbons
 if he so wishes.
 ~
-262184 262656 -1000 A 6
+40 262656 -1000 A 6
 70 -20 -20 70d8+3439 7d8+39
 -1 0 0 25
 7 7 3 25608 0 0
@@ -871,7 +871,7 @@ A skeletal wolf stands here waiting to kill.
 This wolf is huge, towering over you.  You think maybe you should leave
 it alone for your own safety.
 ~
-262184 262656 -1000 A 6
+40 262656 -1000 A 6
 75 -20 -20 75d8+3960 8d8+39
 -1 0 0 25
 7 7 3 229408 27650 128
@@ -985,17 +985,21 @@ L
 #ZONE
 #1
 apollyon~
-10137 10 2
+10137 90 2
 D 0     10122     2     1    ; close cabin outside door (outside)
 D 0     10123     0     1    ; close cabin outside door (inside)
 D 0     10136     0     1    ; close cabin inside door (inside)
 D 0     10125     2     1    ; close cabin inside door (outside)
 M 0     10105     3     10114    ; bone fox
+M 0     10105     3     10115    ; bone fox
 G 1     10102     20          ; bone dagger
 M 0     10106     3     10116    ; bone wolf
+M 0     10106	  3	10108 	; bone wolf
 G 1     10105     20          ; bone knife
 M 0     10102     4     10107    ; kodiak bear (cubs)
+M 0	10102	  4	10114	 ; kodiak bear (cubs)
 M 0     10101     2     10119    ; kodiak bear (middle)
+M 0     10101     2     10113	 ; kodiak bear (middle)
 M 0     10103     1     10109    ; kodiak bear great
 G 1     10101     20          ; kodiak cloak
 M 0     10107     1     10137    ; shaitan madman
