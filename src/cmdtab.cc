@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:55 $
-*  $Revision: 1.75 $
+*  $Date: 1999/03/05 06:56:04 $
+*  $Revision: 1.76 $
  */
 
 #include "config.h"
@@ -529,8 +529,10 @@ struct command_info cmd_list[] = {
   { "empty", 453, WHILE_RESTING, do_empty, 0, 0 },
 
 #ifdef JAVA
-  { "java", 453, WHILE_RESTING, do_java, 1, GCMD_JAVA },
+  { "java", 454, WHILE_RESTING, do_java, 1, GCMD_JAVA },
 #endif
+
+  { "lore", 455, WHILE_SITTING, do_lore, 1, 0 },
 
   { 0 }
 };

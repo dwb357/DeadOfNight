@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/04 02:07:27 $
-*  $Revision: 1.39 $
+*  $Date: 1999/03/05 06:56:01 $
+*  $Revision: 1.40 $
 */
 
 int shifter_form_test(int position);
@@ -161,6 +161,7 @@ ADD_COMMAND(levitate);
 ADD_COMMAND(load);
 ADD_COMMAND(lock);
 ADD_COMMAND(look);
+ADD_COMMAND(lore);
 ADD_COMMAND(make);
 ADD_COMMAND(meditation);
 ADD_COMMAND(melt);

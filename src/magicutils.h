@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/01/26 07:22:58 $
-*  $Revision: 1.8 $
+*  $Date: 1999/03/05 06:56:09 $
+*  $Revision: 1.9 $
 */
 
 #ifndef MAGICUTILS_H
@@ -47,5 +47,6 @@ affected_type* MakeAffect(char_data* caster,
 			  ...);		// modifier, location, bitvector
 
 int summon_check(char_data* ch);
+void identify(char_data* ch, obj_data* obj);
 
 #endif
