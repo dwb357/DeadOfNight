@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/17 06:23:02 $
-*  $Revision: 1.154 $
+*  $Date: 2002/01/18 15:54:48 $
+*  $Revision: 1.155 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1251,10 +1251,10 @@ void spell_resurrection(byte level, char_data *ch, int type,
             /* find them already playing */
             if((tmp_ch = get_player(NULL, obj->char_name)) != 0)
                 in_game = 1;
-            else if(!(tmp_ch = LoadChar(0, obj->char_name, READ_ALL))) {
+            else if(!ALLOW_RES_NOT_PLAYING || !(tmp_ch = LoadChar(0, obj->char_name, READ_ALL))) {
                 print_log("Ressing non existent char: %s",
                           obj->char_name.data());
-                send_to_char("That's doesn't appear to be a real pc.\n\r", ch);
+                send_to_char("That's doesn't appear to be possible.\n\r", ch);
                 return;
             }
 

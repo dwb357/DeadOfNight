@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/26 03:38:35 $
-*  $Revision: 1.61 $
+*  $Date: 2002/05/11 00:59:28 $
+*  $Revision: 1.62 $
 ************************************************************************* */
 
 #include "config.h"
@@ -130,8 +130,9 @@ int get_from_q(txt_q *queue, char *dest, int max) {
     bool all = true;
 
     /* Q empty? */
-    if (!(tmp = queue->head))
-        return(0);
+    if (queue->empty())
+        return 0;
+    tmp = queue->front();
 
     if((len = strlen(tmp->text + tmp->start)) > (max - 1)) {
         len = max - 1;
@@ -142,16 +143,14 @@ int get_from_q(txt_q *queue, char *dest, int max) {
     dest[len] = 0;
 
     if(all) {
-        queue->head = tmp->next;
-        if(!queue->head)
-            queue->tail = NULL;
+        queue->pop_front();
 
         FREE(tmp->text);
         FREE(tmp);
     } else
         tmp->start += len;
 
-    return(1);
+    return 1;
 }
 
 void write_to_q(const char *txt, txt_q *queue) {
@@ -164,20 +163,17 @@ void write_to_q(const char *txt, txt_q *queue) {
 
     if(!txt)
         return;
+    if (queue->size()>(unsigned long)MAX_QUEUE_LENGTH) {
+        fprintf(stderr, "Queue length exceeded, dropping txt_blocks\n");
+        return;
+    }
 
     CREATE(n, txt_block, 1);
     n->text = str_dup(txt);
     n->start = 0;
 
-    n->next = NULL;
-
     /* Q empty? */
-    if (!queue->head)  {
-        queue->head = queue->tail = n;
-    } else	{
-        queue->tail->next = n;
-        queue->tail = n;
-    }
+    queue->push_back(n); 
 }
 
 
@@ -1281,8 +1277,6 @@ descriptor_data::descriptor_data(bool stack)
     showstr_head = 0;
     showstr_point = 0;
     *last_input= '\0';
-    output.head = NULL;
-    input.head = NULL;
     character = 0;
     snoop.snooping = 0;
     snoop.snoop_by = 0;

@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:47 $
-*  $Revision: 1.258 $
+*  $Date: 2002/05/11 00:59:29 $
+*  $Revision: 1.259 $
 */
 
 #include "config.h"
@@ -704,7 +704,7 @@ void deal_bound(char_data* attacker) {
         act("$N thrashes violently to free $Mself from $n...",
             TRUE,victim,0,attacker,TO_ROOM);
         damage(attacker, victim,
-               dice(3, GET_MAX_LEVEL(attacker)), TYPE_MELEE, NULL);
+               dice(3, GET_MAX_LEVEL(attacker))/BIND_THRASH_REDUCTION_FACTOR, TYPE_MELEE, NULL);
     }
 }
 

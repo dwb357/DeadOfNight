@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:51 $
-*  $Revision: 1.128 $
+*  $Date: 2002/02/12 00:19:22 $
+*  $Revision: 1.129 $
 */
 
 #include "config.h"
@@ -2919,6 +2919,8 @@ int wild_undead(char_data* targ, char_data *ch,
 
     if(number(1, 2) == 1)	// 50% chance to cast
         return (FALSE);
+    if(IsImmune(vict, IMM_DRAIN)) //make em smarter then the average bear.
+        return FALSE;
 
     act ("$n laughs insanely and reaches out with a clawed black hand!",
          TRUE, targ, 0, 0, TO_ROOM);

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:47 $
-*  $Revision: 1.44 $
+*  $Date: 2002/05/09 04:21:48 $
+*  $Revision: 1.45 $
 */
 
 #include "config.h"
@@ -93,7 +93,7 @@ void send_to_char(const char* mesg, struct char_data* ch) {
 
 void do_return(struct char_data* ch, const char* arg, int cmd) {}
 
-              void write_to_q(const char *txt, struct txt_q *queue) {}
+              void write_to_q(const char *txt, txt_q *queue) {}
 
               int CAN_SEE(struct char_data* ch, struct char_data* vict) {
                   return 1;

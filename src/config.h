@@ -5,8 +5,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:46 $
-*  $Revision: 1.23 $
+*  $Date: 2002/05/09 04:21:47 $
+*  $Revision: 1.24 $
  */
 
 #include "system.h"
@@ -207,5 +207,20 @@ extern bool	HARD_CARRY_LIMIT;
 
 // how long to blacklist names for by default
 extern int	DEFAULT_BLACKLIST;
+
+/*
+ * factor by which to reduce bind damage from 3dLevel
+ */
+extern int	BIND_THRASH_REDUCTION_FACTOR;
+
+/*
+ * Alow players to be ressurrected while not loged in.
+ */
+extern int	ALLOW_RES_NOT_PLAYING;
+
+/*
+ * Maximum Queue length for comm.cc
+ */
+extern int MAX_QUEUE_LENGTH;
 
 #endif /* CONFIG_H */

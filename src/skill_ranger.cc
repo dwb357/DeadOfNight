@@ -550,6 +550,7 @@ void do_track(COMMAND_ARGS) {
     char name[MAX_INPUT_LENGTH];
     int dist = 0;
     int flags;
+    bool magic_track=true;
 
     if(NOTRACK) {
         send_to_char("Sorry, tracking is disabled. Try again after reboot.\n\r",ch);
@@ -577,6 +578,7 @@ void do_track(COMMAND_ARGS) {
     else if(!can_do(ch, SKILL_HUNT, false))
         return;
     else {
+        magic_track=false;
         if (IS_SET(ch->clss, CLASS_RANGER))
             dist = 10 * GET_LEVEL(ch, RANGER_LEVEL_IND);
         else if(IS_SET(ch->clss, CLASS_DRUID))
@@ -641,7 +643,7 @@ void do_track(COMMAND_ARGS) {
     }
     // Changed to True - already checked unless by spell/imm then we dont
     // need to tell the player they cant do it - Smith
-    else if(can_do(ch, SKILL_HUNT, TRUE) &&
+    else if(!magic_track && can_do(ch, SKILL_HUNT, TRUE) &&
             ch->skills &&
             number(1, 100) > ch->skills[SKILL_HUNT].learned) {
         send_to_char("You are unable to find traces of one.\n\r", ch);

@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:46 $
-*  $Revision: 1.36 $
+*  $Date: 2002/05/09 04:21:47 $
+*  $Revision: 1.37 $
  */
 
 #include "system.h"
@@ -202,3 +202,7 @@ bool HARD_CARRY_LIMIT	= FALSE;
 
 // how long to blacklist names for by default
 int DEFAULT_BLACKLIST	= 15;
+
+int BIND_THRASH_REDUCTION_FACTOR = 4;
+int ALLOW_RES_NOT_PLAYING = 0;
+int MAX_QUEUE_LENGTH = 5000;

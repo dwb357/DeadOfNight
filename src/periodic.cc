@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:49 $
-*  $Revision: 1.74 $
+*  $Date: 2002/01/26 10:41:37 $
+*  $Revision: 1.75 $
 */
 
 #include "config.h"
@@ -363,7 +363,7 @@ void start_eating(struct char_data* ch) {
 
 class regen_event : public event_t {
 public:
-    regen_event(char_data* player, int which, int rate)
+    regen_event(char_data* player, int which, int rate, int carry_rate)
             : event_t("%s: %s",
                   which == MANA_TIMER ? "mana" :
                   (which == MOVE_TIMER ? "move" : "heal"),
@@ -371,6 +371,8 @@ public:
         m_player = player->Ident();
         m_which = which;
         m_rate = rate;
+        m_carry_rate = carry_rate;
+        m_carry=0;
         player->timers[which] = this;
 
         linkcheck();
@@ -387,8 +389,9 @@ public:
     int		rate(void) const	{
         return m_rate;
     }
-    void	rate(int r)		{
+    void	rate(int r, int c)		{
         m_rate = r;
+        m_carry_rate = c;
     }
 
     void linkcheck(void) {
@@ -433,9 +436,14 @@ public:
                 break;
             }
         }
+        m_carry+=m_carry_rate;
 
         if(redo)
-            queue(next_pulse(m_rate), TRUE);
+            if (m_carry>=PULSE_PER_MUD_HOUR) {
+                m_carry-=PULSE_PER_MUD_HOUR;
+                queue(next_pulse(m_rate+1), TRUE);
+            } else
+                queue(next_pulse(m_rate), TRUE);
         else
             delete this;
     }
@@ -444,6 +452,8 @@ protected:
     CHARACTER		m_player;
     int			m_which;
     int			m_rate;
+    int			m_carry;
+    int			m_carry_rate;
 };
 
 void update_one_regen(struct char_data* ch, int index,
@@ -460,22 +470,24 @@ void update_one_regen(struct char_data* ch, int index,
             cur = max;
     } else {				// need healing
         regen_event*	event;
-
+        int remainder=0;
         if(gain) {
+            int oldgain=gain;
             gain = (PULSE_PER_MUD_HOUR + gain - 1) / gain;
+            remainder = (PULSE_PER_MUD_HOUR + oldgain - 1)*PULSE_PER_MUD_HOUR/oldgain - gain*PULSE_PER_MUD_HOUR;
             gain = bound(0, gain, PULSE_PER_MUD_HOUR);
         } else
             gain = PULSE_PER_MUD_HOUR;
 
         if(!(event = (regen_event*) ch->timers[index])) {			// not yet healing, queue new event
-            event = new regen_event(ch, index, gain);
+            event = new regen_event(ch, index, gain, remainder);
             event->queue(next_pulse(gain), TRUE);
         } else if(event->rate() != gain) {			// already healing, update when
             int next = gain - (pulse - (event->when() - event->rate()));
 
             next = bound(0, next, gain);
 
-            event->rate(gain);
+            event->rate(gain, remainder);
             event->cancel();
             event->queue(next_pulse(next), TRUE);
         }

@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:35 $
-*  $Revision: 1.84 $
+*  $Date: 2002/01/18 15:54:52 $
+*  $Revision: 1.85 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -32,6 +32,7 @@ typedef long	OBJECT;
 #include <vector>
 #include <algorithm>
 #include <list>
+#include <deque>
 
 #define MAX_STRING_LENGTH   4096
 #define MAX_INPUT_LENGTH     160
@@ -639,13 +640,9 @@ struct obj_cost		/* used in act.other.c:do_save as
 struct txt_block {
     char *text;
     int	start;
-    struct txt_block *next;
 };
 
-struct txt_q {
-    struct txt_block *head;
-    struct txt_block *tail;
-};
+typedef deque<txt_block*> txt_q;
 
 struct snoop_data {
     CHARACTER snooping;
@@ -682,8 +679,8 @@ public:
     short prompt_timer;	/* control of prompt-printing */
     char buf[MAX_STRING_LENGTH]; /* buffer for raw input       */
     char last_input[MAX_INPUT_LENGTH]; /* the last input         */
-    struct txt_q output;	       /* q of strings to send       */
-    struct txt_q input;		       /* q of unprocessed input     */
+    txt_q output;	       /* q of strings to send       */
+    txt_q input;		       /* q of unprocessed input     */
 
     // Cant change this to CHARACTER - because it is needed during the
     // connection process, before char_to_world occurs!

@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.41 $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.42 $
 */
 
 #include "config.h"
@@ -343,7 +343,7 @@ void game_loop(int s) {
         EACH_DESCRIPTOR(point) {
             FD_SET(point->descriptor, &input_set);
             FD_SET(point->descriptor, &exc_set);
-            if(point->output.head)
+            if(!point->output.empty())
                 FD_SET(point->descriptor, &output_set);
         }
         END;
@@ -407,7 +407,7 @@ void game_loop(int s) {
             EACH_DESCRIPTOR(point) {
                 if (FD_ISSET(point->descriptor, &output_set)) {
                     FD_CLR(point->descriptor, &output_set);
-                    if(point->output.head) {
+                    if(!point->output.empty()) {
                         if (process_output(point) < 0) {
                             FD_CLR(point->descriptor, &exc_set);
                             FD_CLR(point->descriptor, &input_set);
