@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/04/08 02:27:14 $
-*  $Revision: 1.218 $
+*  $Date: 2000/08/01 22:52:41 $
+*  $Revision: 1.219 $
 */
 
 #include "config.h"
@@ -575,7 +575,7 @@ int StartFight(char_data* ch, char_data* opp,
     if(ch->attackers > 5 && (opp->fighting != ch->Ident()))
     {
 	if(verbose)
-	    send_to_char("You're way to busy with your own problems.\n\r", ch);
+	    send_to_char("You're way too busy with your own problems.\n\r", ch);
 	return 0;
     }
     

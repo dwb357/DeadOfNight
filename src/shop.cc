@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 23:16:50 $
-*  $Revision: 1.33 $
+*  $Date: 2000/10/20 21:41:08 $
+*  $Revision: 1.34 $
 ************************************************************************* */
 
 #include "config.h"
@@ -491,7 +491,7 @@ int shop_keeper(char_data *targ, char_data *ch,
 
 	    if(FIGHTING(targ))
 	    {
-		do_say(targ, "I'm to busy for that right now", 0);
+		do_say(targ, "I'm too busy for that right now", 0);
 		return true;
 	    }
 	    shopping_buy((char *) arg,ch,targ,shop);
@@ -503,7 +503,7 @@ int shop_keeper(char_data *targ, char_data *ch,
 
 	    if(FIGHTING(targ))
 	    {
-		do_say(targ, "I'm to busy for that right now", 0);
+		do_say(targ, "I'm too busy for that right now", 0);
 		return true;
 	    }
 	    shopping_sell((char *) arg,ch,targ,shop);
@@ -515,7 +515,7 @@ int shop_keeper(char_data *targ, char_data *ch,
 
 	    if(FIGHTING(targ))
 	    {
-		do_say(targ, "I'm to busy for that right now", 0);
+		do_say(targ, "I'm too busy for that right now", 0);
 		return true;
 	    }
 	    shopping_value((char *) arg,ch,targ,shop);
@@ -527,7 +527,7 @@ int shop_keeper(char_data *targ, char_data *ch,
 
 	    if(FIGHTING(targ))
 	    {
-		do_say(targ, "I'm to busy for that right now", 0);
+		do_say(targ, "I'm too busy for that right now", 0);
 		return true;
 	    }
 	    shopping_list((char *) arg,ch,targ,shop);

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:33 $
-*  $Revision: 1.62.2.1 $
+*  $Date: 1999/12/08 08:57:15 $
+*  $Revision: 1.63 $
  ************************************************************************* */
 
 #include "config.h"
@@ -441,7 +441,7 @@ void equip_align_update(struct char_data *ch)
        if (!IsLevelOk(ch, ch->equipment[pos], false)) 
          if (ch->in_room != NOWHERE ) {
            act("You hear insane laughter in your mind as $p is filled with the spirit of Loki and falls from your grasp!", FALSE, ch, ch->equipment[pos], 0, TO_CHAR);
-           act("$n suddenly looks very sheepish and insecure...\n\r$n removes $p and stowes it away.", FALSE, ch, ch->equipment[pos], 0, TO_ROOM);
+           act("$n suddenly looks very sheepish and insecure...\n\r$n removes $p and stows it away.", FALSE, ch, ch->equipment[pos], 0, TO_ROOM);
            obj_to_char(unequip_char(ch, pos), ch);
          } else {
            log("MAJOR ERROR: ch->in_room = NOWHERE when level drained and humming show tunes.");

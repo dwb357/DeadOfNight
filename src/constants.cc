@@ -5,8 +5,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/27 06:20:29 $
-*  $Revision: 1.79.4.1 $
+*  $Date: 1999/12/28 18:41:20 $
+*  $Revision: 1.80 $
 ************************************************************************* */
 
 #include "config.h"
@@ -846,6 +846,22 @@ const char *pc_class_types[] =
     "ranger",
     "shifter",
     "bard",
+    "\n"
+    };
+
+// avoid ugly hack by making an almost redundent constant - Smith
+const char *pc_class_plurals[] =
+{
+    "mages",
+    "clerics",
+    "warriors",
+    "thieves",
+    "paladins",
+    "druids",
+    "psionists",
+    "rangers",
+    "shifters",
+    "bards",
     "\n"
     };
 

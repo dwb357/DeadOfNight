@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 2000/01/08 05:28:16 $
- *  $Revision: 1.33.4.1 $
+ *  $Date: 2000/01/14 18:49:48 $
+ *  $Revision: 1.34 $
  */
 
 #include "config.h"
@@ -433,8 +433,8 @@ void do_practice(COMMAND_ARGS)
 	    
 	if(type != spell->type())
 	{
-	    sb.printf("\n\r%ss have the following %ss:\n", 
-		      pc_class_types[clss], spell->stype());
+	    sb.printf("\n\r%s have the following %ss:\n", 
+		      pc_class_plurals[clss], spell->stype());
 	    sb.printf("Level  %s\n", spell->stype());
 	    type = spell->type();
 	}

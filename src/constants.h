@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:30 $
-*  $Revision: 1.21.2.1 $
+*  $Date: 1999/12/08 08:57:13 $
+*  $Revision: 1.22 $
 */
 
 #ifndef CONSTANTS_H
@@ -82,6 +82,7 @@ extern const char* affected_bits[];
 extern const char* immunity_names[];
 extern const char* apply_types[];
 extern const char* pc_class_types[];
+extern const char* pc_class_plurals[];
 extern const char* action_bits[];
 extern const char* player_bits[];
 extern const char* position_types[];

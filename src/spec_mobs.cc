@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:51 $
-*  $Revision: 1.115 $
+*  $Author: smith $
+*  $Date: 2001/04/15 06:43:08 $
+*  $Revision: 1.116 $
 */
 
 #include "config.h"
@@ -3559,7 +3559,7 @@ int mob_hero_ring(char_data* targ, char_data *ch,
 	act("$N smiles as $n bows to $M.",
 	    TRUE,ch,0,targ,TO_ROOM);
 	snprintf(buf, sizeof(buf), "%s, I am looking for the hero of the land.",
-		GET_REAL_NAME(targ));
+		GET_REAL_NAME(ch));
 	do_say(targ, buf, 0);
 	do_say(targ, "Have you seen such a one?", 0);
 	break;
@@ -3799,7 +3799,7 @@ int herohunter(char_data* targ, char_data *ch,
 		    break;
 
 		default:
-		    act("Something powerful overwhelmes you...\n\r"
+		    act("Something powerful overwhelms you...\n\r"
 			"You surrender the $p to $n.", FALSE, targ, ring,
 			victim,	TO_VICT);
 		    act("$N quickly surrenders the $p to $n.", FALSE, targ, ring,
