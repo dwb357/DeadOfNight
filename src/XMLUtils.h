@@ -46,10 +46,10 @@ inline DOMAttr* setAttribute(DOMDocument* document,
     return setAttribute(document, element, name, value.c_str());
 }
 
-void addTextElement(DOMDocument* document,
-		    DOMElement* element,
-		    const char* name,
-		    const sstring_t& value);
+DOMElement* addTextElement(DOMDocument* document,
+			   DOMElement* element,
+			   const char* name,
+			   const sstring_t& value);
 
 int getIntAttribute(DOMElement* node, const char* attr, int defValue);
 

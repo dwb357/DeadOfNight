@@ -36,10 +36,10 @@ DOMAttr* setAttribute(DOMDocument* document,
     return setAttribute(document, element, name, valStr);
 }
 
-void addTextElement(DOMDocument* document,
-		    DOMElement* element,
-		    const char* name,
-		    const sstring_t& value)
+DOMElement* addTextElement(DOMDocument* document,
+			   DOMElement* element,
+			   const char* name,
+			   const sstring_t& value)
 {
     sstring_t			str(value);
     sstring_t::size_type	index;
@@ -56,6 +56,8 @@ void addTextElement(DOMDocument* document,
     node->appendChild(text);
     element->appendChild(node);
     element->appendChild(document->createTextNode(gLF));
+
+    return node;
 }
 
 bool setFromAttribute(sstring_t& field, DOMElement* node, const char* attr)
