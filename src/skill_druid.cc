@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.21 $
+*  $Date: 2002/05/20 22:20:26 $
+*  $Revision: 1.22 $
 */
 #include "system.h"
 
@@ -141,21 +141,21 @@ void do_tan(COMMAND_ARGS) {
         const char*	name;
         int		vnum;
     };
-    const tan_type_t tan_types[]= {
-                                      { "leggings",	OBJ_TANNED_LEGGINGS
-                                      },
-                                      { "sleeves",	OBJ_TANNED_SLEEVES },
-                                      { "helm",	OBJ_TANNED_HELM },
-                                      { "gauntlets",	OBJ_TANNED_GAUNTLETS },
-                                      { "boots",	OBJ_TANNED_BOOTS },
-                                      { "hauberk",	OBJ_TANNED_HAUBERK },
-                                      { "shield",	OBJ_TANNED_SHIELD },
-                                      { "whip",	OBJ_TANNED_WHIP },
-                                      { "backpack",	OBJ_TANNED_BACKPACK },
-                                      { "bracer",	OBJ_TANNED_BRACER },
-                                      { "gorget",	OBJ_TANNED_GORGET },
-                                      { NULL }
-                                  };
+    const tan_type_t tan_types[]= 
+	{
+	    { "leggings",	OBJ_TANNED_LEGGINGS },
+	    { "sleeves",	OBJ_TANNED_SLEEVES },
+	    { "helm",		OBJ_TANNED_HELM },
+	    { "gauntlets",	OBJ_TANNED_GAUNTLETS },
+	    { "boots",		OBJ_TANNED_BOOTS },
+	    { "hauberk",	OBJ_TANNED_HAUBERK },
+	    { "shield",		OBJ_TANNED_SHIELD },
+	    { "whip",		OBJ_TANNED_WHIP },
+	    { "backpack",	OBJ_TANNED_BACKPACK },
+	    { "bracer",		OBJ_TANNED_BRACER },
+	    { "gorget",		OBJ_TANNED_GORGET },
+	    { NULL }
+	};
     const tan_type_t* type;
 
     if(!can_do(ch, SKILL_TAN, FALSE))
