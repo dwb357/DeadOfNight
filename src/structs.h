@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/03 03:16:21 $
-*  $Revision: 1.61 $
+*  $Date: 1998/03/22 23:47:46 $
+*  $Revision: 1.62 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -242,7 +242,6 @@ public:
 /* The following defs and structures are related to char_data   */
 
 #define MAX_TONGUE  3
-#define MAX_SKILLS  200
 #define MAX_AFFECT  25 
 
 struct char_ability_data
