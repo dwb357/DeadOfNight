@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:56:18 $
-*  $Revision: 1.33 $
+*  $Date: 2000/08/04 05:01:59 $
+*  $Revision: 1.34 $
 ************************************************************************* */
 
 #include "config.h"
@@ -992,13 +992,16 @@ void do_give(COMMAND_ARGS)
 
 	while (num != 0) 
 	{
-	    if (!(obj = get_obj_in_list_vis(ch, obj_name, ch->carrying))
-		|| !give_object(ch, obj, vict, false))
+            // Fix some cases where you dont seem to have is an invalid
+            // message - Smith
+	    if (!(obj = get_obj_in_list_vis(ch, obj_name, ch->carrying)))
+                break;
+	    found += 1;
+            if (!give_object(ch, obj, vict, false))
 		break;
 
 	    if (num > 0) num--;
 
-	    found += 1;
 	}
 
 	if(!found)
