@@ -1,0 +1,4555 @@
+#MOBILES
+#16850
+lion~
+the lion~
+A large sand colored cat with a mane swishes its tail.
+~
+Large and proud, the lion has golden eyes and sand colored fur.  It even
+looks regal when it's asleep.
+~
+64 256 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 13
+7 7 1
+S
+
+~
+F
+
+~
+#16851
+lioness~
+the lioness~
+A large sand colored cat surveys the land around her.
+~
+Big, sleek, smooth, this kitty looks dangerous.
+~
+64 256 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 13
+7 7 2
+S
+
+~
+F
+
+~
+#16852
+leopard~
+the leopard~
+A large spotted cat crouches here.
+~
+The spots are grouped as if someone put black on their fingertips and
+then placed their fingertips against the skin of the cat.  The cat looks
+sleek and strong.
+~
+64 0 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#16853
+spider monkey~
+the monkey~
+A small monkey hoots at you.
+~
+Small with thin arms and legs, it somewhat resembles its namesake,
+especially when swinging from tree to tree.
+~
+192 0 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 15
+7 7 0
+S
+
+~
+F
+
+~
+#16854
+baboon~
+the baboon~
+A large monkey like creature sits here.
+~
+It looks like someone has applied paint liberally on this monkey.  Red
+nose, blue cheeks, there are less colorful clowns!
+~
+100 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 15
+7 7 0
+S
+
+~
+F
+
+~
+#16855
+warthog~
+the warthog~
+A large warty pig grunts here.
+~
+Big tusks, lots of warts, small beady eyes, a face only another warthog
+could love.
+~
+102 256 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 15
+7 7 0
+S
+
+~
+F
+
+~
+#16856
+crocodile~
+the crocodile~
+A large bumpy log floats here.
+~
+As you look closer, you notice eyes and nostrils, and teeth...oh my.
+~
+98 268500992 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#16857
+gnashers fish~
+the fish~
+A small fish with big teeth is nibbling on something.
+~
+Well, someone told this fishie that pirahna wouldn't be anywhere near an
+area like this, so it just changed its name.
+~
+98 268500992 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#16858
+water moccasin snake~
+the snake~
+A stick floats by with a slither.
+~
+A rather large stick...um...snake that is looking around with its beady
+eyes.  Despite the name, the snake doesn't look anything like a leather
+shoe, yet.
+~
+98 268533760 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 50
+7 7 0
+S
+
+~
+F
+
+~
+#16859
+anaconda snake~
+the snake~
+A really big vine hangs down from a branch.
+~
+This vine has little eyes, and looking closely you can see the scales.
+~
+98 32768 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 50
+7 7 0
+S
+
+~
+F
+
+~
+#16860
+vulture bird~
+the vulture~
+A large ugly bird waddles around.
+~
+A bald head, a white collar of feathers, brown-black feathers on the
+wings and back, looks like a vulture to me!
+~
+64 0 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 10
+7 7 0
+P
+fido
+S
+
+~
+F
+
+~
+#16861
+wildebeest gnu~
+the wildebeest~
+A large cow-like creature stands here.
+~
+Cattle.  Well, cattle with attitude.  Big, muscular, horns don't seem to
+be an accessory, yes certainly with attitude.
+~
+64 256 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#16862
+goat~
+the goat~
+A goat stands here, looking around.
+~
+With those horns and yellow slit eyes, this creature LOOKS evil.
+~
+66 0 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#16863
+zebra~
+the zebra~
+A striped horse loafs here.
+~
+Is it white with black stripes?  Or black with white stripes?  Well,
+whichever, it stands around flicking the flies off itself with its tail.
+~
+2097216 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#16864
+gazelle~
+the gazelle~
+A small gazelle is looking around nervously.
+~
+Small and sooo cute!  Those horns are surely not very dangerous on a
+creature so small and cute!
+~
+192 0 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#16865
+antelope~
+the antelope~
+An antelope stands here, flicking its ears.
+~
+This poor deer like creature looks rather nervous.
+~
+192 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#16866
+leech~
+the leech~
+A small piece of mud swims through the water.
+~
+A small rubbery bit of flesh.
+~
+98 268500992 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#16867
+hippo~
+the hippo~
+A large almost horse like creature looks at you, unconcerned.
+~
+Big tusks, small eyes and ears, large head, short stumpy legs.  What a
+beautiful beast, or not.
+~
+98 268500992 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#16868
+hyena~
+the hyena~
+A strange dog like creature laughs here.
+~
+Heavy jaws and very muscular foreparts, looks ready to rip apart and eat
+anything.
+~
+96 0 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 13
+7 7 0
+P
+fido
+S
+
+~
+F
+
+~
+#16869
+jackal dog~
+the jackal~
+A wild looking dog looks around.
+~
+It is mainly black with orangy and white stripes, kind of pretty if you
+ignore the snarling.
+~
+96 0 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 13
+7 7 0
+P
+fido
+S
+
+~
+F
+
+~
+#16870
+giraffe~
+the giraffe~
+A large spotted creature with a long neck grazes here.
+~
+It is yellow with brown spots the size of dinner platters.  The neck
+reaches up, up, up to graze at the leaves that other creatures cannot
+reach, although you can sometimes see it grazing on grasses.
+~
+64 0 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#16871
+elephant~
+the elephant~
+A large grey elephant swings its trunk.
+~
+Large, grey and wrinkled, looks like its skin is slightly too large for
+its huge body.
+~
+64 256 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#16872
+meercat~
+the meercat~
+A small thin creature regards the world.
+~
+Standing on two legs nearly as often as four, it has a little brown mask,
+striped body, and brown gloves.
+~
+194 256 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 15
+7 7 0
+S
+
+~
+F
+
+~
+#16873
+antlion~
+the antlion~
+A strange half ant, half lion stands here.
+~
+Someone forgot to tell this creature that its name was not literal.  With
+the head of an ant, the body of a lion, this creature certainly looks
+fierce.
+~
+98 32768 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 13
+7 7 0
+P
+fido
+S
+
+~
+F
+
+~
+#16874
+villager warrior woman~
+the woman~
+A tall dark woman stands here.
+~
+A spear in hand, blue and red stripes across her cheeks, she looks
+formidible.
+~
+66 256 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+500 0
+7 7 2
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#16875
+villager hunter man~
+the man~
+A tall dark man stands here.
+~
+With a spear and a look of determination, it looks like he could be ready
+for anything.
+~
+66 256 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+500 0
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#16876
+villager elder man~
+the elder~
+An old man sits here.
+~
+His eyes hold the mysteries of countless ages.
+~
+66 256 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+500 0
+7 7 1
+P
+generic_druid
+S
+
+~
+F
+
+~
+#16877
+villager elder woman~
+the elder~
+An old woman sits here.
+~
+She is rather busy at her gossip, don't bother the poor old dear too
+much...
+~
+66 256 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+500 0
+7 7 2
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#16878
+villager child kid~
+the child~
+A small, dark child runs around.
+~
+Small and dark with laughing eyes, it looks like this kid gets enough
+time to play.
+~
+194 0 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+50 0
+7 7 0
+S
+
+~
+F
+
+~
+#16879
+cheetah~
+the cheetah~
+An anorexic spotted cat pants here.
+~
+Thin, whipcord and sinew, this yellow cat has small black spots all over
+it.
+~
+96 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#16880
+tortoise leopard~
+the tortoise~
+A large, slow moving tortoise, is moving slowly.
+~
+The spots on his thick shell indicate how this tortoise got its fierce
+name.
+~
+66 0 0 A 3
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 15
+7 7 0
+S
+
+~
+F
+
+~
+#16881
+rhino~
+the rhino~
+A large horse-like creature looks around in a surly manner.
+~
+Okay, so not really that horse like, it has what looks like armor for
+skin, a couple of horns curving up from its nose, small piggish eyes, and
+a large sturdy body and legs.
+~
+64 0 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#16882
+hawk~
+the hawk~
+A large bird looks around for prey.
+~
+What a wing span!  A fierce looking beak and talons make it look fairly
+dangerous.
+~
+64 2048 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 10
+7 7 0
+S
+
+~
+F
+
+~
+#16883
+fleas sand~
+the fleas~
+Some sand fleas hop around.
+~
+These tiny creatures wouldn't be any threat if they didn't hop around in
+such large numbers!
+~
+98 0 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 9
+7 7 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#16850
+spear wooden~
+a wooden spear~
+A long piece of sharpened wood lies here.
+~
+use~
+5 16 8193 65
+0 5 5 13
+10 2000 2000
+L
+60
+#16851
+shield hide~
+a hide shield~
+A large oval of stretched hide lies on the ground.
+~
+use~
+9 16 16385 65
+40 40 0 0
+10 2000 2000
+A
+17 -40
+L
+60
+#16852
+spots~
+some spots~
+A set of perfectly good spots lies here.
+~
+use~
+11 16 1025 0
+0 0 0 0
+5 2000 2000
+A
+17 -30
+A
+35 30
+L
+60
+#16853
+walking stick~
+a walking stick~
+A stick lies here.
+~
+use~
+12 33554448 16385 0
+0 0 0 0
+10 20000 30000
+A
+52 5
+L
+60
+#16854
+pot~
+a stew pot~
+A large stew pot sits here.
+~
+use~
+15 4 16385 0
+5 0 0 0
+10 2000 2000
+L
+60
+#16855
+stew~
+some meat stew~
+Large chunks of meat and vegetables swim in gravy in a small wooden bowl.
+~
+use~
+19 16 1 0
+3 0 0 0
+5 100 100
+#ROOMS
+#16850
+Down a Rabbit Hole~
+At least, it looks a bit like a rabbit's burrow, all rounded with tufts
+of soft fur on the edges of the burrow.  But there weren't any rabbits
+around were there?  As large as this burrow is, it would also have to be
+a rather BIG rabbit as well.
+~
+0 9 0
+D4
+The light of the savanna leads the way out of the burrow.~
+savanna~
+0 0 16851
+S
+#16851
+Savanna~
+The long grass sways in a constant breeze.  The grass here is rather
+sparse, surviving in clumps with stretches of sand between the clumps of
+grass.  Strangely, you can smell water not too far away.
+~
+0 0 2
+D5
+You can just make out the entrance of a burrow of sorts among the roots
+of a large clump of grass.~
+down a rabbit hole~
+0 0 16850
+D1
+Grass everywhere!~
+savanna~
+0 0 16852
+D2
+The grasslands continue~
+savanna~
+0 0 16859
+S
+#16852
+Savanna~
+Large clumps of grass are seperated by stretches of sand, you can see a
+true desert to the north.  The grasslands stretch out to the south and
+east.
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16851
+D1
+The grasslands continue~
+savanna~
+0 0 16853
+D2
+The grasslands continue~
+savanna~
+0 0 16860
+D0
+~
+~
+0 0 17010
+S
+#16853
+Savanna~
+The grass here seems just a little bit greener, you can smell and hear a
+waterhole to the southeast.  Small insects chirp and call from the grass.
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16852
+D1
+the ground is damp and slick with mud~
+near a waterhole~
+0 0 16854
+D2
+The ground is wet and slick with mud~
+near a waterhole~
+0 0 16861
+S
+#16854
+Near the Waterhole~
+The ground here is wet and muddy.  Not much of the grass is taking root
+here, too many hooves and feet tread here regularly.  You can see a large
+pool of water to the south.
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16853
+D1
+A hard packed path~
+near a village~
+0 0 16855
+D2
+Water, water everywhere~
+waterhole~
+0 0 16917
+S
+#16855
+Near a Village~
+The ground here is hard packed from many feet and hooves.  You can see a
+small village to the south.  The sounds of cattle and people fill the
+air.
+~
+0 0 2
+D3
+The ground is wet and slick with mud~
+near a waterhole~
+0 0 16854
+D1
+The grasslands continue~
+savanna~
+0 0 16856
+D2
+A packed down path~
+village~
+0 0 16936
+S
+#16856
+Savanna~
+The air is filled with the chirps and calls of insects, while a breeze
+stirs the high grasses.  You can see a small village to the southwest. 
+The grass is somewhat sparse here due to the nearby desert to the north.
+~
+0 0 2
+D3
+The ground is packed down by many feet~
+near a village~
+0 0 16855
+D1
+The grasslands continue~
+savanna~
+0 0 16857
+D2
+The grasslands continue~
+savanna~
+0 0 16862
+S
+#16857
+Savanna~
+The grasses bow and sway, dancing with their mistress the wind.  You can
+hear the chirps of many different small insects in the tall grasses,
+hopefully not too many of them will consider you lunch!
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16856
+D1
+The grasslands continue~
+savanna~
+0 0 16858
+D2
+The grasslands continue~
+savanna~
+0 0 16863
+S
+#16858
+Savanna~
+The mountains to the northeast loom over the grasslands, slightly
+stunting some of the grass with their long shadows.  The clumps of grass
+look to be well grazed here as well, perhaps the animals enjoy the shade
+when the sun is particularily hot.
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16857
+D2
+The grasslands continue~
+savanna~
+0 0 16864
+S
+#16859
+Savanna~
+The grass here is thicker than to the north, where you can see sand dunes
+encroaching upon the grasslands.  The grass sways in the errant breezes.
+~
+0 0 2
+D1
+The grasslands continue~
+savanna~
+0 0 16860
+D0
+The grasslands continue~
+savanna~
+0 0 16851
+D2
+The grasslands continue~
+savanna~
+0 0 16865
+S
+#16860
+Savanna~
+The grass is filled with the music of the insects that shelter in the
+tall vegetation.  With the wind caressing the grass and making it dance,
+it could remind one of a natural ballroom.
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16859
+D0
+The grasslands continue~
+savanna~
+0 0 16852
+D2
+The grasslands continue~
+savanna~
+0 0 16866
+D1
+The ground is wet and slick with mud~
+near a waterhole~
+0 0 16861
+S
+#16861
+Near the Waterhole~
+The ground here has been trampled by all the animal life trying to reach
+one of the few sources of water in the grasslands.  As a result, the
+ground is slick and muddy, one misstep and you could end up in the water!
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16860
+D1
+Water, water everywhere~
+waterhole~
+0 0 16921
+D0
+The grasslands continue~
+savanna~
+0 0 16853
+D2
+The ground here is wet and slick with mud~
+near a waterhole~
+0 0 16867
+S
+#16862
+Savanna~
+The grasses dip and sway with the breeze, showing more of their color as
+the underside of the blades are turned over.  The chirps and calls of
+insects give the impression of a lazy scene of tranquility.  You can see
+a village to the west, although a small ravine makes travel in that
+direction impossible.
+~
+0 0 2
+D0
+The grasslands continue~
+savanna~
+0 0 16856
+D2
+The grasslands continue~
+savanna~
+0 0 16868
+D1
+~
+savanna~
+0 0 16863
+S
+#16863
+Savanna~
+Some of the clumps of grass are flattened here, as if a large creature
+passed through without any regard at all to its impact on the enviroment. 
+And looking at the grass, it had a LARGE impact...
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16862
+D1
+The grasslands continue~
+savanna~
+0 0 16864
+D0
+The grasslands continue~
+savanna~
+0 0 16857
+D2
+The grasslands continue~
+savanna~
+0 0 16869
+S
+#16864
+Savanna~
+The grass has been flattened here, as if some large animal has rolled
+around, crushing everything in its path.  To the north, you can see some
+mountains looming in a rather impressive manner.
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16863
+D0
+The grasslands continue~
+savanna~
+0 0 16858
+D2
+The grasslands continue~
+savanna~
+0 0 16870
+S
+#16865
+Savanna~
+The grass here is rather sparse, infused with a few hardy desert and
+beach grasses.  You can see stretches of sand between the clumps of
+grass.  To the north, some sand dunes rise up on the horizon.
+~
+0 0 2
+D0
+The grasslands continue~
+savanna~
+0 0 16859
+D2
+The grasslands continue~
+savanna~
+0 0 16871
+D1
+The grasslands continue~
+savanna~
+0 0 16866
+S
+#16866
+Savanna~
+The grass sways and dances in the breeze that blows perpetually over the
+lands.  Small insects chirp and call inside their little homes in the
+grass.  You can smell and hear water somewhere to the east.
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16865
+D1
+The ground is wet and slick with mud~
+near a waterhole~
+0 0 16867
+D0
+The grasslands continue~
+savanna~
+0 0 16860
+D2
+The grasslands continue~
+savanna~
+0 0 16872
+S
+#16867
+Near the Waterhole~
+The ground here is wet and slick with mud.  There's a discernable path
+down to the waterhole where many large animals have clambered down.  The
+path seems perhaps a bit too steep, it is not certain that you could
+climb up the slick mud even if you managed to slide down into the water.
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16866
+D1
+Water, water, everywhere~
+waterhole~
+0 0 16931
+D0
+The ground is wet and slick with mud~
+near the waterhole~
+0 0 16861
+D2
+The grasslands continue~
+savanna~
+0 0 16873
+S
+#16868
+Savanna~
+The grass bows and dances in the winds that race across it.  You can see
+a small village to the west, but a ravine prevents you from walking
+straight to it.
+~
+0 0 2
+D1
+The grasslands continue~
+savanna~
+0 0 16869
+D0
+The grasslands continue~
+savanna~
+0 0 16862
+D2
+The grasslands continue~
+savanna~
+0 0 16876
+S
+#16869
+Savanna~
+The grass here is flat in places, as if something very large had a good
+roll (crop circles in the savanna?). The wind dances around you, having
+no other suitable partner, apparently.
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16868
+D1
+The grasslands continue~
+savanna~
+0 0 16870
+D0
+The grasslands continue~
+savanna~
+0 0 16863
+D2
+The grasslands continue~
+savanna~
+0 0 16877
+S
+#16870
+Savanna~
+Tall grass grows lush and abundant here, feeding many different types of
+life, one way or another.  You can hear some odd sounds in the distance,
+like many large animals on the move.  To the north are some nicely
+impressive mountains.
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16869
+D0
+The grasslands continue~
+savanna~
+0 0 16864
+D2
+The grasslands continue~
+savanna~
+0 0 16878
+S
+#16871
+Savanna~
+Tall grasses sway and dip in the breeze, hiding more than they display
+with their movement.  An occassional flicker of yellow orange can be seen
+among the stalks, surely that is merely more of the drying grass...
+~
+0 0 2
+D0
+The grasslands continue~
+savanna~
+0 0 16865
+D2
+The grasslands continue~
+savanna~
+0 0 16879
+D1
+~
+savanna~
+0 0 16872
+S
+#16872
+Savanna~
+The plains of grass seem nearly boundless, the dunes to the north seem
+far off indeed, while to the south and the east you can see nothing but
+swaying grasses.  The grass does seem to thin out to the west however.
+~
+0 0 2
+D0
+The grasslands continue~
+savanna~
+0 0 16866
+D2
+The grasslands continue~
+savanna~
+0 0 16880
+D3
+The grasslands continue~
+savanna~
+0 0 16871
+D1
+The grasslands continue~
+savanna~
+0 0 16873
+S
+#16873
+Savanna~
+The grass here seems particularily lush.  You can see even greener grass
+to the east.  The scent of water is heavy in the air.
+~
+0 0 2
+D0
+The ground turns muddy and slippery near the waterhole.~
+near the waterhole~
+0 0 16867
+D2
+The grasslands continue~
+savanna~
+0 0 16881
+D3
+The grasslands continue~
+savanna~
+0 0 16872
+D1
+The grasslands continue~
+savanna~
+0 0 16874
+S
+#16874
+Near the Waterhole~
+The grass here is very green and thick.  You can see a waterhole to the
+north, but the banks are too steep to climb down to it.  To the west the
+bank seems more approachable.
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16873
+D1
+The grasslands continue~
+savanna~
+0 0 16875
+D2
+The grasslands continue.~
+savanna~
+0 0 16882
+S
+#16875
+Near a Village~
+The ground slopes down to the north, where you can see a small village. 
+The grasslands continue in all other directions.
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16874
+D1
+The grasslands continue~
+savanna~
+0 0 16876
+D0
+The dirt ground is packed hard from many hooves and feet.~
+village~
+0 0 16949
+D2
+~
+~
+0 0 16883
+S
+#16876
+Savanna~
+The grass dips and sways to the errant breezes.  You can hear insects,
+birds, and the cries of small animals hidden in the tall grass.
+~
+0 0 2
+D3
+The grasslands continue~
+savanna~
+0 0 16875
+D1
+The grasslands continue~
+savanna~
+0 0 16877
+D0
+The grasslands continue~
+savanna~
+0 0 16868
+D2
+The grasslands continue~
+savanna~
+0 0 16884
+S
+#16877
+Savanna~
+Tall grasses surround you, hiding much from your sight.  You can hear the
+distant sounds of large animals on the hunt.  At least...you may hope
+they are distant.
+~
+0 0 2
+D0
+The grasslands continue~
+savanna~
+0 0 16869
+D2
+The grasslands continue~
+savanna~
+0 0 16885
+D3
+The grasslands continue~
+savanna~
+0 0 16876
+D1
+The grasslands continue~
+savanna~
+0 0 16878
+S
+#16878
+Savanna~
+The grasses sway around you, the mountains loom over you, the crickets
+sing and the animals scream in death throes. What a lovely day!
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16870
+D2
+The grasslands continue.~
+savanna~
+0 0 16886
+D3
+The grasslands continue.~
+savanna~
+0 0 16877
+S
+#16879
+Savanna~
+The grass here is thinner than to the east.  You can see a beach of sorts
+to the southwest and a desert to the north.  If you like sand, you have
+found your version of heaven!
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16871
+D2
+The grasslands continue.~
+savanna~
+0 0 16887
+D1
+The grasslands continue.~
+savanna~
+0 0 16880
+S
+#16880
+Savanna~
+The tall grasses sway and dip with the wind, dancing with a partner that
+is almost never absent from these plains.  The movement of the grass
+hides some of the life that is here, an occassional swish of grass that
+has nothing to do with the winds alerts you to the life hidden here.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16872
+D2
+The ground turns rocky.~
+near rock mound~
+0 0 16888
+D3
+The grasslands continue.~
+savanna~
+0 0 16879
+D1
+The grasslands continue.~
+savanna~
+0 0 16881
+S
+#16881
+Savanna~
+The constant movement of the grasses make the plains resemble an ocean,
+with the grass as the water, the wind ruffling it to look like waves. 
+Speaking of oceans, you can smell water nearby...
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16873
+D2
+The grasslands continue.~
+savanna~
+0 0 16889
+D3
+The grasslands continue.~
+savanna~
+0 0 16880
+D1
+The grasslands continue.~
+savanna~
+0 0 16882
+S
+#16882
+Savanna~
+The grass here is trampled from hooves, feet, paws, and claws.  You can
+smell water fairly strongly here, that may have been what has attracted
+so many animals to this place at one time or another.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16874
+D2
+The grasslands continue.~
+savanna~
+0 0 16890
+D3
+The grasslands continue.~
+savanna~
+0 0 16881
+D1
+The grasslands continue.~
+savanna~
+0 0 16883
+S
+#16883
+Savanna~
+Grass, grass, everywhere you see...well okay, there's some tree tops you
+can see to the south, and a large lump of rock to the southwest, and
+there is a small village to the north, and you can smell water from
+somewhere as well.  But otherwise, there is just lots and lots of grass
+here.
+~
+0 0 2
+D0
+The ground is trampled down by many feet and hooves.~
+near a village~
+0 0 16875
+D2
+The grasslands continue.~
+savanna~
+0 0 16891
+D3
+The grasslands continue.~
+savanna~
+0 0 16882
+D1
+The grasslands continue.~
+savanna~
+0 0 16884
+S
+#16884
+Savanna~
+Tall grasses surround you on all sides.  However, you can see a small
+village just to the northwest.  You can smell water and damp earth (mud)
+from here, perhaps it is coming from the village.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16876
+D2
+The grasslands continue.~
+savanna~
+0 0 16892
+D3
+The grasslands continue.~
+savanna~
+0 0 16883
+D1
+The grasslands continue.~
+savanna~
+0 0 16885
+S
+#16885
+Savanna~
+Tall grasses move and sway to the slightest breeze.  Considering the
+chirps and squeaks, there must be a lot of life hidden in these grasses.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16877
+D2
+The grasslands continue.~
+savanna~
+0 0 16893
+D3
+The grasslands continue.~
+savanna~
+0 0 16884
+D1
+The grasslands continue.~
+savanna~
+0 0 16886
+S
+#16886
+Savanna~
+You are on a large plain of tall grasses, a continual breeze sweeps
+through, stirring the grass and making it appear almost alive.  You can
+see some mountain tops far to the north and some pyramids are poking up
+to the east.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16878
+D2
+The grasslands continue.~
+savanna~
+0 0 16894
+D3
+The grasslands continue.~
+savanna~
+0 0 16885
+S
+#16887
+Savanna~
+The grass here is pretty thin when compared to the plains to the east. 
+The sand that the grass is rooted in is clearly visible between the
+clumps.  You can see a rock mound to the southeast and dunes to the west.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16879
+D2
+The grasslands continue.~
+savanna~
+0 0 16895
+D1
+The grasslands continue.~
+savanna~
+0 0 16888
+S
+#16888
+Near a Rock Mound~
+Grass surrounds you on all sides save to the south where you can see a
+large outcrop of rock.  The rock looks steep enough that few of the
+animals of the plain could navigate up it, save possibly lions.  Wait,
+was that a roar?
+~
+0 0 4
+D0
+The grasslands continue.~
+savanna~
+0 0 16880
+D2
+The ground is rough and rocky.~
+near rock mound~
+0 0 16896
+D3
+The grasslands continue.~
+savanna~
+0 0 16887
+D1
+The grasslands continue.~
+savanna~
+0 0 16889
+S
+#16889
+Savanna~
+Tall waving grass surrounds you, seeming to stretch to every horizon. 
+The only feature worth noting in the seemingly endless sea of grass is a
+large outcrop of rock to the southwest.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16881
+D2
+The grasslands continue.~
+savanna~
+0 0 16897
+D3
+The ground becomes rocky and hilly.~
+near rock mound~
+0 0 16888
+D1
+The grasslands continue.~
+savanna~
+0 0 16890
+S
+#16890
+Savanna~
+Tall grasses surrounds you on all sides.  Clicks and chirps in the grass
+indicate some of the many insects hidden in the grasses.  An occasional
+small bird or bat swoops down from the sky to feast upon them.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16882
+D2
+The grasslands continue.~
+savanna~
+0 0 16898
+D3
+The grasslands continue.~
+savanna~
+0 0 16889
+D1
+The grasslands continue.~
+savanna~
+0 0 16891
+S
+#16891
+Savanna~
+Surrounded by grass, you can still see treetops to the south and what
+appears to be a small village to the north.  The soft shushing of the
+wind through the grass is cut at times by the squeals of a dying animal.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16883
+D2
+The grasslands continue.~
+savanna~
+0 0 16899
+D3
+The grasslands continue.~
+savanna~
+0 0 16890
+D1
+The grasslands continue.~
+savanna~
+0 0 16892
+S
+#16892
+Savanna~
+Grass surrounds you on all sides, swaying and dipping in the wind.  The
+individual blades of grass whip and twine around you, including you in
+their eternal dance with the wind, whether you wish it or not!  What
+presumption!
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16884
+D2
+The grasslands continue.~
+savanna~
+0 0 16900
+D3
+The grasslands continue.~
+savanna~
+0 0 16891
+D1
+The grasslands continue.~
+savanna~
+0 0 16893
+S
+#16893
+Savanna~
+Stuck in the middle of a wheat field might be more interesting than this
+plain of grass.  At least the wheat tends to yellow faster than this...On
+the positive side, you can see the tips of some pyramids to the east, on
+every other side there is just grass, grass, and more grass.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16885
+D2
+The grasslands continue.~
+savanna~
+0 0 16901
+D3
+The grasslands continue.~
+savanna~
+0 0 16892
+D1
+The grasslands continue.~
+savanna~
+0 0 16894
+S
+#16894
+Savanna~
+Tall grasses sway in the breeze all around you.  You can hear the chirps
+and clicks of many hidden insects.  Birds and bats swoop down every now
+and then to capture some of the small animals hidden on the ground.  You
+can see the tips of some pyramids to the east.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16886
+D2
+The grasslands continue.~
+savanna~
+0 0 16902
+D3
+The grasslands continue.~
+savanna~
+0 0 16893
+S
+#16895
+Savanna~
+Tall grasses surround you, swaying in the errant breezes.  The grasses
+here have not been cropped down as much as most of the rest of the
+plains, perhaps because of the high salt content.  You can smell the salt
+here, and see white granules stark against the yellow green blades.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16887
+D2
+The grasslands continue.~
+savanna~
+0 0 16903
+D1
+The ground becomes rough and rocky.~
+near rock mound~
+0 0 16896
+S
+#16896
+Near a Rock Mound~
+The ground here is rocky and nearly barren.  The walking is not nearly so
+easy as you have to step (or glide) over cracks in the rocks.  There is a
+large rock outcrop above you and tall grass in every other direction.
+~
+0 0 4
+D0
+The ground here is rocky.~
+near rock mound~
+0 0 16888
+D2
+The grasslands continue.~
+savanna~
+0 0 16904
+D3
+The grasslands continue.~
+savanna~
+0 0 16895
+D4
+~
+rock mound~
+64 0 16986
+S
+#16897
+Savanna~
+Tall grasses filled with insects surround you on all sides, save directly
+to the west.  To the west is a cliff of rock, too steep to climb up on
+this side, perhaps if you went around...
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16889
+D2
+The grasslands continue.~
+savanna~
+0 0 16905
+D1
+The grasslands continue.~
+savanna~
+0 0 16898
+S
+#16898
+Savanna~
+Tall grasses dip and sway in the breeze all around you.  To the west you
+can just see the top of a rock outcropping.  To the southeast you can see
+the tops of some trees.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16890
+D2
+The grasslands continue.~
+savanna~
+0 0 16906
+D3
+The grasslands continue.~
+savanna~
+0 0 16897
+D1
+The grasslands continue.~
+savanna~
+0 0 16899
+S
+#16899
+Savanna~
+The ground here is not as thick with grass as to the north.  The thinning
+effect could easily be explained by the trees that loom over you in a
+grove to the south.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16891
+D3
+The grasslands continue.~
+savanna~
+0 0 16898
+D1
+The grasslands continue.~
+savanna~
+0 0 16900
+D2
+Tall trees, lots of them.~
+trees~
+0 0 16955
+S
+#16900
+Savanna~
+Looking about you, you can see tall grass in every direction, except to
+the south.  Small animals, birds, and insects stir the grass and make
+their small noises.  To the south you can see a grove.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16892
+D2
+Dense tree growth.~
+trees~
+0 0 16957
+D3
+The grasslands continue.~
+savanna~
+0 0 16899
+D1
+The grasslands continue.~
+savanna~
+0 0 16901
+S
+#16901
+Savanna~
+You can see the ground between large clumps of grass.  The ground seems
+to be made of some sort of reddish yellow sandstone.  The grasses thin
+even more to the south, the ground nearly barren in that direction.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16893
+D2
+The ground is hard and sandy.~
+sandy ground~
+0 0 16975
+D3
+The grasslands continue.~
+savanna~
+0 0 16900
+D1
+The grasslands continue.~
+savanna~
+0 0 16902
+S
+#16902
+Savanna~
+Tall grasses surround you, though the clumps seem thin and a bit on the
+sparse side, especially when compared to the land to the north and west. 
+You can barely make out the tips of some pyramids to the east.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16894
+D2
+The grasslands continue.~
+savanna~
+0 0 16907
+D3
+The grasslands continue.~
+savanna~
+0 0 16901
+S
+#16903
+Savanna~
+There is a salt tang to the air, even the grasses that surround you have
+small white granules on their blades.  The sand between the grass clumps
+is a lovely shade of white/yellow/grey.  Okay, maybe only lovely to the
+color blind.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16895
+D2
+The grasslands continue.~
+savanna~
+0 0 16908
+D1
+The grasslands continue.~
+savanna~
+0 0 16904
+S
+#16904
+Savanna~
+The grass here is thicker than to the south and west, but not by much. 
+The ground between grass clumps is somewhat rocky.  To the northeast is a
+large rock outcrop.
+~
+0 0 2
+D0
+The ground is hard and rocky.~
+near rock mound~
+0 0 16896
+D2
+The grasslands continue.~
+savanna~
+0 0 16909
+D3
+The grasslands continue.~
+savanna~
+0 0 16903
+D1
+The grasslands continue.~
+savanna~
+0 0 16905
+S
+#16905
+Savanna~
+Tall clumps of grass surround you, swaying in the errant breezes.  To the
+northwest you can see a large outcrop of rock.  To the east you can see a
+grove of trees.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16897
+D2
+The grasslands continue.~
+savanna~
+0 0 16910
+D3
+The grasslands continue.~
+savanna~
+0 0 16904
+D1
+The grasslands continue.~
+savanna~
+0 0 16906
+S
+#16906
+Savanna~
+Sparse clumps of grass surround you, they look as if they have been
+cropped down by some large animals.  A thin layer of dried leaves crunch
+and crackle around your feet.  You can see a grove of trees directly to
+the east.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16898
+D2
+The grasslands continue.~
+savanna~
+0 0 16911
+D3
+The grasslands continue.~
+savanna~
+0 0 16905
+D1
+Large trees everywhere.~
+trees~
+0 0 16964
+S
+#16907
+Savanna~
+The ground here is clearly visible between the short clumps of dried
+grass.  It looks like something has been cropping the short grass.  There
+is 'sign' of largish animals on the ground, be sure you don't step in it!
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16902
+D2
+The grasslands continue.~
+savanna~
+0 0 16915
+D3
+The ground is hard and sandy.~
+sandy ground~
+0 0 16981
+S
+#16908
+Savanna~
+You stand at the corner of the grasslands, you can see lush, tall, green
+grasses swaying to the northeast.  The grass here is sparse and hardly
+fit for grazing, being mostly saw grass rooted in sand.  You can see what
+looks like a beach to the south, the slight greenish blue glimmer in the
+distance, salt tang to the air, and rushing sound of large amounts of
+water moving upon a sand beach all clue you in.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16903
+D1
+The grasslands continue.~
+savanna~
+0 0 16909
+S
+#16909
+Savanna~
+Clumps of saw grass attempt to attack your ankles at every step. 
+White/yellow/grey sand stretches out as far as you can see to the south. 
+A glimpse of white on something greenish blue can be seen far to the
+south, almost like a mirage.  The grass thickens and becomes greener to
+the north.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16904
+D3
+The grasslands continue.~
+savanna~
+0 0 16908
+D1
+The grasslands continue.~
+savanna~
+0 0 16910
+S
+#16910
+Savanna~
+Lots of sand, lots of saw grass, lots of shallow cuts with salt rubbed
+into them.  What a lovely place to walk!  The grass looks less sharp to
+the north.  Sand and clumps of saw grass continue off to the south.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16905
+D3
+The grasslands continue.~
+savanna~
+0 0 16909
+D1
+The grasslands continue.~
+savanna~
+0 0 16911
+S
+#16911
+Savanna~
+The grass here is tall, sparse, and sharp!  Small insects hop around in
+the sand, after a moment you can see they are sand fleas, what a
+wonderful place to be walking around.  It looks like the grass is thicker
+and greener to the north.  To the northeast you can see a grove of trees.
+~
+0 4 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16906
+D3
+The grasslands continue.~
+savanna~
+0 0 16910
+D1
+The grasslands continue.~
+savanna~
+0 0 16912
+S
+#16912
+Savanna~
+The grass here is intersparsed with saw grass.  If you come too close to
+a clump of the greenish yellow grass, you'll soon find out why it is
+called 'saw' grass, ouch!  Dried leaves are scattered over the sand
+between the clumps of grass.  You can see a grove of trees directly to
+the north.
+~
+0 4 2
+D0
+Trees, trees, everywhere.~
+trees~
+0 0 16970
+D3
+The grasslands continue.~
+savanna~
+0 0 16911
+D1
+The grasslands continue.~
+savanna~
+0 0 16913
+S
+#16913
+Savanna~
+Sand and grass seem to be the main inhabitants of this area.  Although
+you do get a nibble from the odd sand flea as well if you aren't very
+lucky!  Directly to the north is a grove of trees.
+~
+0 4 2
+D0
+Trees everywhere you look, must be a grove!~
+trees~
+0 0 16972
+D3
+The grasslands continue.~
+savanna~
+0 0 16912
+D1
+The grasslands continue.~
+savanna~
+0 0 16914
+S
+#16914
+Savanna~
+The ground here appears to be firm sand, with a reddish tinge to it. 
+Looking to the west you can see more of the sand, but it looks looser and
+doesn't have the red tint.  To the north you can see a large stretch of
+nearly barren sandstone, before the lush grasses of the savanna take
+over.
+~
+0 0 2
+D0
+The ground is hard, sandy, and gouged.~
+sandy ground~
+0 0 16984
+D3
+The grasslands continue.~
+savanna~
+0 0 16913
+D1
+The grasslands continue.~
+savanna~
+0 0 16915
+S
+#16915
+Savanna~
+The grass here is yellowish and sparse, hardly worth the effort of
+grazing.  It doesn't look like it is a favored grazing spot either, no
+'sign' of large animals.
+~
+0 0 2
+D3
+The grasslands continue.~
+savanna~
+0 0 16914
+D0
+The grasslands continue.~
+savanna~
+0 0 16907
+S
+#16916
+Waterhole~
+Warm water surrounds you, envelopes you, soothes you... hm... maybe you
+better not relax too much, I think that log just moved.
+~
+0 0 6
+D2
+More water, splish, splash.~
+waterhole~
+0 0 16921
+D1
+Water! Splash!~
+waterhole~
+0 0 16917
+S
+#16917
+Waterhole~
+The water sure is deep here for it being so close to shore.  Maybe that's
+so that when animals fall in, the crocodiles can get them... um... I did
+mention there might be crocodiles here, didn't I?  Oh well, I'm sure that
+log that seems to be floating against the current is really just a big
+bumpy log...
+~
+0 0 6
+D0
+The ground here is wet and muddy.~
+near the waterhole~
+0 0 16854
+D2
+Splish, Splash, I was taking a...~
+waterhole~
+0 0 16922
+D3
+Lots of water.~
+waterhole~
+0 0 16916
+D1
+Water, water everywhere, and everyone coming to drink.~
+waterhole~
+0 0 16918
+S
+#16918
+Waterhole~
+Lots of water, everywhere you look.  This waterhole must provide water
+for the whole population of the grasslands.  You can see the shore
+directly to the north, too bad the slope out is too steep and slick to
+climb out.
+~
+0 0 6
+D3
+Water, splish, splash.~
+waterhole~
+0 0 16917
+D1
+Lots of water.~
+waterhole~
+0 0 16919
+D2
+The waterhole continues.~
+waterhole~
+0 0 16923
+S
+#16919
+Waterhole~
+Sure is a lot of water in this waterhole, seems like you could swim
+for... well a long time if you wanted to.  You can see the savanna to the
+north, but the slope here is too steep and slippery to climb out.
+~
+0 0 6
+D3
+Water everywhere, better swim for it!~
+waterhole~
+0 0 16918
+D1
+Water, water everywhere, and yup, critters drink here.~
+waterhole~
+0 0 16920
+D2
+Oh No!  More Water!~
+waterhole~
+0 0 16924
+S
+#16920
+Waterhole~
+Up to your neck in warm water, whatever will you do?  Well, for starters
+you might look a bit closer at all those sticks and logs that seem to be
+floating around in the water... hm... there doesn't appear to be any
+trees on the banks, maybe all the trees fell in?
+~
+0 0 6
+D3
+Water, water, more water.~
+waterhole~
+0 0 16919
+D2
+Hm...hope you can swim...more water this way too!~
+waterhole~
+0 0 16925
+S
+#16921
+Waterhole~
+You are surrounded by warm, muddy water.  The bottom is not visible.  I'm
+sure whatever is nibbling your toes is perfectly harmless... Directly to
+the west is a muddy bank, if you can reach it in time that is...
+~
+0 0 6
+D0
+Water water everywhere.~
+waterhole~
+0 0 16916
+D1
+Yup, lots of deep water.~
+waterhole~
+0 0 16922
+D2
+Water, water, splish, splash!~
+waterhole~
+0 0 16926
+D3
+The ground here is slippery with mud.~
+near the waterhole~
+0 0 16861
+S
+#16922
+Waterhole~
+Water surrounds you on every side.  Small ripples in the water give you
+hints that something might be living beneath the murky surface.  You can
+see steep banks out of the waterhole to the north and to the west.
+~
+0 0 6
+D0
+Water, water everywhere.~
+waterhole~
+0 0 16917
+D2
+Splish!  Splash!~
+waterhole~
+0 0 16927
+D3
+The waterhole continues.~
+waterhole~
+0 0 16921
+D1
+You might need a rubber ducky, even more water in that direction!~
+waterhole~
+0 0 16923
+S
+#16923
+Waterhole~
+The nice warm water might make you want to whip out a bar of lye and take
+a bath.  Only problem is the water being far too muddy to be used to
+clean anything!  You can feel water swishing by your legs as currents and
+creatures disturb the water under you.
+~
+0 0 6
+D0
+The waterhole continues.~
+waterhole~
+0 0 16918
+D2
+Water in this direction too!~
+waterhole~
+0 0 16928
+D3
+Yup, more water.~
+waterhole~
+0 0 16922
+D1
+Splish, splash!~
+waterhole~
+0 0 16924
+S
+#16924
+Waterhole~
+Cold currents of water flow beneath your feet, chilly in comparison with
+the warm bathlike upper layer of water.  Lots of creatures must roll
+around in the waterhole for it to be this muddy.  The sediment doesn't
+seem inclined to settle anytime soon either.
+~
+0 0 6
+D0
+Water, more Water!~
+waterhole~
+0 0 16919
+D2
+Yes sir, more water in this direction too!~
+waterhole~
+0 0 16929
+D3
+Splish Splash!~
+waterhole~
+0 0 16923
+D1
+The waterhole continues.~
+waterhole~
+0 0 16925
+S
+#16925
+Waterhole~
+Treading muddy water is just sooo exciting.  There is a muddy bank
+directly east of you, unfortunately it is too steep and slick to climb
+out of the waterhole in that direction.
+~
+0 0 6
+D0
+The waterhole continues.~
+waterhole~
+0 0 16920
+D2
+More Water!~
+waterhole~
+0 0 16930
+D3
+Yup, you can see water here!~
+waterhole~
+0 0 16924
+S
+#16926
+Waterhole~
+Muddy water surrounds you.  You can go any direction and tread more muddy
+water if you want.  Well any direction except to the west where you can
+see a muddy slope.  The slope is too steep and slick to use to climb out
+of the water though...
+~
+0 0 6
+D0
+The waterhole continues.~
+waterhole~
+0 0 16921
+D2
+Water!~
+waterhole~
+0 0 16931
+D1
+o/~ Oh that muddy water o/~~
+waterhole~
+0 0 16927
+S
+#16927
+Waterhole~
+Muddy water everywhere you look... well you can see the banks of the
+waterhole, but many of them are completely unscaleable.  Hm... what could
+that be nibbling on your toes?
+~
+0 0 6
+D0
+Water water everywhere...~
+waterhole~
+0 0 16922
+D2
+More water!~
+waterhole~
+0 0 16932
+D3
+The waterhole continues.~
+waterhole~
+0 0 16926
+D1
+More Water!~
+waterhole~
+0 0 16928
+S
+#16928
+Waterhole~
+The water is a bit clearer here near the center of the waterhole.  You
+still can't see the bottom or whatever it is that is under you making all
+those currents in the otherwise still water.
+~
+0 0 6
+D0
+Splish!~
+waterhole~
+0 0 16923
+D2
+Splash!~
+waterhole~
+0 0 16933
+D3
+More bath!  I mean water...~
+waterhole~
+0 0 16927
+D1
+The waterhole continues.~
+waterhole~
+0 0 16929
+S
+#16929
+Waterhole~
+The water here is nice and warm, about blood temperature... hm... blood. 
+Lots of sticks and logs cruising around out there, aren't there?  Did one
+just open an eye and look at you?
+~
+0 0 6
+D0
+Look!  Water!~
+waterhole~
+0 0 16924
+D2
+Water, water everywhere, and lots and lots to drink.~
+waterhole~
+0 0 16934
+D3
+The waterhole continues.~
+waterhole~
+0 0 16928
+D1
+More water!~
+waterhole~
+0 0 16930
+S
+#16930
+Waterhole~
+You are at the eastern edge of the waterhole.  A nice steep, slick, muddy
+bank is directly to the east.  Too steep and slick to climb
+unfortunately.  It looks like there's a path into the water to the south
+of you though.  The water is very muddy this close to the bank.
+~
+0 0 6
+D0
+Look ma!  Water!~
+waterhole~
+0 0 16925
+D2
+Could there be?  Yes!  There is more water!~
+waterhole~
+0 0 16935
+D3
+Water, water, everywhere.~
+waterhole~
+0 0 16929
+S
+#16931
+Waterhole~
+Lots of mud here, the bank to the west looks pretty well gouged, as if
+panic stricken animals had tried to escape from the water's edge.  With
+all the mud churned into the water it's difficult to say what there might
+be that would threaten the large animals of the grass plains.
+~
+0 0 6
+D0
+The waterhole continues.~
+waterhole~
+0 0 16926
+D3
+Muddy and slick ground.~
+near the waterhole~
+0 0 16867
+D1
+The waterhole continues.~
+waterhole~
+0 0 16932
+S
+#16932
+Waterhole~
+You are in a large body of muddy water.  The muddy cliff to the south is
+continuously erroded, adding to the murky qualities of the warm water.
+~
+0 0 6
+D0
+The water continues.~
+waterhole~
+0 0 16927
+D3
+Lots of water.~
+waterhole~
+0 0 16931
+D1
+More water!~
+waterhole~
+0 0 16933
+S
+#16933
+Waterhole~
+Nice warm water, would be quite a nice bath if it were not so muddy.  Of
+course, for some this would a good thing... eww...
+~
+0 0 6
+D0
+Water, water everywhere.~
+waterhole~
+0 0 16928
+D3
+The waterhole continues.~
+waterhole~
+0 0 16932
+D1
+More water!~
+waterhole~
+0 0 16934
+S
+#16934
+Waterhole~
+You are surrounded by nice warm, blood temperature water... hm... blood. 
+There sure do seem to be a lot of logs in the water today, which is odd
+considering that there are no trees around the waterhole.
+~
+0 0 6
+D0
+Water!~
+waterhole~
+0 0 16929
+D3
+Splish!~
+waterhole~
+0 0 16933
+D1
+Splash!~
+waterhole~
+0 0 16935
+S
+#16935
+Waterhole~
+Just treading water is such good exercise!  And this water is nice and
+muddy, so it should be better exercise as it is thicker than most water. 
+Just to the east is a small village, you can see where someone (or
+several someones) have worked with the steep slope into the waterhole so
+that climbing out of it is easier.
+~
+0 0 6
+D0
+Water, water, everywhere.~
+waterhole~
+0 0 16930
+D3
+o/~ Oh that muddy water... o/~~
+waterhole~
+0 0 16934
+D1
+The ground is wet, muddy, and slick.~
+near water hole~
+0 0 16948
+S
+#16936
+Village~
+You are standing on some hard packed dirt.  Many feet and hooves have
+compacted this trail over the years.  To the east you can see a small
+hut.  To the north you can see the grasslands.  The village continues to
+the south.
+~
+0 0 1
+D0
+The ground is hard packed and barren.~
+near a village~
+0 0 16855
+D2
+The hard packed trail continues through the village.~
+village~
+0 0 16938
+D1
+Bit dark in there.~
+hut~
+0 0 16937
+S
+#16937
+Hut~
+You are inside a small hut.  The builders of this hut have used the
+grasses of the savanna, twisting them into thick bundles to form the
+walls and the ceiling.  Grass mats line the floor and there have been
+some attempts at furniture using the same material.
+~
+0 9 0
+D3
+Hard packed ground out there.~
+village~
+0 0 16936
+S
+#16938
+Village~
+The ground beneath you is hard packed from many feet and hooves passing
+over it through the years.  You can see more of the village to the north
+and south.  A largish hut is to the east.
+~
+0 0 1
+D0
+The trail through the village continues.~
+village~
+0 0 16936
+D2
+The trail continues.~
+village~
+0 0 16942
+D1
+Kinda dark in there.~
+hut~
+0 0 16939
+S
+#16939
+Hut~
+The walls and ceiling of this hut have been fashioned of twisted bundles
+of grasses.  Someone has gone to the trouble of finding many different
+colors of grass to twine them into different geometric shapes.  Grass
+rugs of different hues line the floor.  A thin grass curtain seperates
+this room of the hut from the one to the east.
+~
+0 9 0
+D3
+Nice hard packed ground out there.~
+village~
+0 0 16938
+D1
+A thin grass curtain blocks your view into the next room.~
+hut~
+0 0 16940
+S
+#16940
+Hut~
+This room appears to be a bedroom.  Someone has sewn several hides
+together to make a mattress.  The mattress is stuffed with straw and lays
+in the southernmost corner.  Small hooks of antler and bone line the
+walls, some have pieces of worked grass, bone, and antler attached to
+them.
+~
+0 9 0
+D3
+A grass curtain blocks your view into the next room.~
+hut~
+0 0 16939
+S
+#16941
+Hut~
+You are inside a small straw hut.  The floor is lined with braided grass
+rugs.  Several hooks of bone line the wall.
+~
+0 9 0
+D1
+Hard packed ground.~
+village~
+0 0 16942
+S
+#16942
+Village~
+You are standing on a hard packed trail through a small village.  There
+is a small hut to the west and a larger one to the east.  The folk of
+this village have used the plentiful grass of the savanna to make their
+huts with.  A small fire outside the larger hut seems to be used for
+cooking.  It is set up, ready for a spit to char animal flesh.
+~
+0 0 1
+D0
+Hard packed ground.~
+village~
+0 0 16938
+D2
+The trail through the village continues.~
+village~
+0 0 16946
+D3
+Kinda dark inside.~
+hut~
+0 0 16941
+D1
+Rather dark in there.~
+hut~
+0 0 16943
+S
+#16943
+Hut~
+You are in a largish hut made of straw and twisted bundles of grass.  The
+ceiling is well constructed as it does not allow any sunlight or
+moonlight into the room.  This appears to be a common room with several
+small mats on the floor.  The mats have been dyed many shades of red,
+yellow, and green.  A thin grass curtain seperates this room from the one
+to the east.
+~
+0 9 0
+D3
+Hard packed trail outside.~
+village~
+0 0 16942
+D1
+A thin grass curtain blocks your view.~
+hut~
+0 0 16944
+S
+#16944
+Hut~
+You appear to be in a bedroom in a grass hut.  There is a pile of hides
+in the southeastern corner of the room.  Several large baskets of woven
+grass are being manufactured here, they are in different stages of
+completion.
+~
+0 9 0
+D3
+A thin grass curtain blocks your view.~
+hut~
+0 0 16943
+S
+#16945
+Hut~
+You are inside a small hut.  The walls and ceiling have been fashioned of
+bundles of twisted grass.  Several rugs line the floor made of braided
+grasses.
+~
+0 9 0
+D1
+Hard packed dirt.~
+village~
+0 0 16946
+S
+#16946
+Village~
+You are on a hard packed trail through a small village.  Many feet and
+hooves have pounded all the life from this reddish brown ground.  There
+is a hut directly to the west.  The village continues to the north and
+south.
+~
+0 0 1
+D3
+Kind of dark in there.~
+hut~
+0 0 16945
+D0
+The trail through the village continues.~
+village~
+0 0 16942
+D2
+The trail through the village continues.~
+village~
+0 0 16947
+S
+#16947
+Village~
+You are standing on a hard packed trail through a small village.  You can
+see (and smell!) a small corral to the southeast.  It looks like there is
+a slope to the southwest leading down to the waterhole.  Several huts are
+to the north.
+~
+0 0 1
+D0
+The trail continues.~
+village~
+0 0 16946
+D2
+The ground is wet and muddy.~
+to water hole~
+0 0 16948
+S
+#16948
+To the Waterhole~
+The ground here is wet and muddy.  You can see that a lot of straw had
+been imbedded into the mud of the slope down to the waterhole.  To the
+north are some huts, and a corral to the south.
+~
+0 0 1
+D3
+Lots of water down there.~
+waterhole~
+0 0 16935
+D0
+Hard packed ground.~
+village~
+0 0 16947
+D2
+Hard packed ground.~
+village~
+0 0 16949
+S
+#16949
+Village~
+As you stand on this hard packed trail, you can see where the villagers
+keep the cattle that have tramped down this trail.  The smell alone would
+give it away, don't they ever clean out the corral?  The corral is made
+of bundles of twisted grasses, it seems that the cattle would eat the
+fence, but so far they don't seem to have made much of a dent in it.
+~
+0 0 1
+D0
+Slick muddy ground.~
+to waterhole~
+0 0 16948
+D2
+The grasslands continue.~
+savanna~
+0 0 16875
+D1
+A grass enclosure with a small field in it.~
+corral~
+0 0 16950
+S
+#16950
+Corral~
+You are in a small enclosure.  This little field is fenced in by large
+twisted bundles of straw.  If you look closely, you can see that some
+thorns have been imbedded into the straw fence to deter too much nibbling
+by the cattle and goats that are kept here much of the time.
+~
+0 0 2
+D3
+Hard packed dirt.~
+village~
+0 0 16949
+D1
+More enclosed field.~
+corral~
+0 0 16951
+D2
+~
+~
+0 0 16953
+S
+#16951
+Corral~
+You are in a small enclosed field.  It looks like the fence is made
+entirely of large twisted bundles of straw, looking closer you can see
+some bits of bone and some thorns imbedded into the fence to discourage
+nibbling of the inhabitants.
+~
+0 0 2
+D3
+More enclosed field.~
+corral~
+0 0 16950
+D2
+More enclosed field.~
+corral~
+0 0 16952
+S
+#16952
+Corral~
+You are standing in the southeastern corner of a small enclosed field. 
+The fence that surrounds this field seems to be made entirely of large
+bundles of straw.
+~
+0 0 2
+D0
+More enclosed field.~
+corral~
+0 0 16951
+D3
+More enclosed field.~
+corral~
+0 0 16953
+S
+#16953
+Corral~
+You are in a small enclosed field.  The enclosure seems to be fashioned
+entirely of large twisted bundles of straw.  Looking closer, you can see
+some bits of bone, antler, and thorns embedded in the fence.
+~
+0 0 2
+D0
+More enclosed field.~
+corral~
+0 0 16950
+D1
+More enclosed field.~
+corral~
+0 0 16952
+S
+#16954
+Trees~
+You are at the edge of a grove of trees.  The trees are rather
+jungle-like with vines, creepers, and moss on them.  They thicken to the
+southeast.
+~
+0 0 3
+D2
+More trees.~
+trees~
+0 0 16959
+D1
+Edge of the grove.~
+trees~
+0 0 16955
+D0
+The grasslands continue.~
+savanna~
+0 0 16899
+D3
+The grasslands continue.~
+savanna~
+0 0 16906
+S
+#16955
+Trees~
+You are at the edge of a small jungle like grove of trees.  The trees
+thicken to the south.  The grasslands are to the north.
+~
+0 0 3
+D3
+Edge of the grove.~
+trees~
+0 0 16954
+D1
+Edge of the grove.~
+trees~
+0 0 16956
+D0
+The grasslands continue.~
+savanna~
+0 0 16899
+D2
+The trees thicken.~
+trees~
+0 0 16960
+S
+#16956
+Trees~
+You are at the edge of a jungle-like grove of trees.  Strange birds and
+small animals howl from the interior of the grove.  The trees thicken up
+to the south.
+~
+0 0 3
+D3
+The edge of the grove.~
+trees~
+0 0 16955
+D1
+The edge of the grove.~
+trees~
+0 0 16957
+D2
+The trees thicken.~
+trees~
+0 0 16961
+D0
+The grasslands continue.~
+savanna~
+0 0 16899
+S
+#16957
+Trees~
+You are at the edge of a small grove of trees.  This tiny jungle meets
+with the grasslands here.  The grass thickens up to the north, the trees
+become more dense to the south.
+~
+0 0 3
+D3
+The edge of the grove.~
+trees~
+0 0 16956
+D1
+The edge of the grove.~
+trees~
+0 0 16958
+D0
+The grasslands continue.~
+savanna~
+0 0 16900
+D2
+The trees thicken.~
+trees~
+0 0 16962
+S
+#16958
+Trees~
+You are at the northeastern edge of a small grove of trees.  The trees
+are sparsely scattered here, but you can see that they grow more dense to
+the southwest.
+~
+0 0 3
+D3
+The edge of the grove.~
+trees~
+0 0 16957
+D2
+The edge of the grove.~
+trees~
+0 0 16963
+D0
+The grasslands continue.~
+savanna~
+0 0 16900
+D1
+Hard packed sand.~
+sandy ground~
+0 0 16974
+S
+#16959
+Trees~
+You are at the edge of a small jungle-like grove of trees.  The sparsely
+scattered trees have vines, trailers, and moss all over them.  The jungle
+gets more dense to the east.
+~
+0 0 3
+D0
+The edge of the grove.~
+trees~
+0 0 16954
+D2
+The edge of the grove.~
+trees~
+0 0 16964
+D1
+The trees thicken.~
+trees~
+0 0 16960
+D3
+The grasslands continue.~
+savanna~
+0 0 16906
+S
+#16960
+Trees~
+The trees here are dense, their canopy blocking out most of the natural
+light, casting the ground into a perpetual twilight.  You can hear much
+slithering, rustling, and occassional screams and shrieks from all the
+denizens of the small jungle.  It looks as if you can climb up one of
+these trees if you wished to.
+~
+0 1 3
+D3
+The edge of the grove.~
+trees~
+0 0 16959
+D0
+The edge of the trees.~
+trees~
+0 0 16955
+D1
+Lotsa trees.~
+trees~
+0 0 16961
+D2
+More trees.~
+trees~
+0 0 16965
+D4
+Up a tree.~
+canopy~
+0 0 16999
+S
+#16961
+Trees~
+You are in the middle of a small but dense jungle.  The canopy overhead
+is so dense that it blocks most of the sunlight from the jungle floor. 
+Shrieks, screams, calls, rustles in the bushes, all combine to provide
+proof of the great number of animals that call this place home.
+~
+0 1 3
+D0
+Edge of the grove.~
+trees~
+0 0 16956
+D2
+More trees.~
+trees~
+0 0 16966
+D3
+Lotsa trees.~
+trees~
+0 0 16960
+D1
+Yes, even more trees!~
+trees~
+0 0 16962
+S
+#16962
+Trees~
+You are standing in the midst of a dense jungle-like grove of trees. 
+There is little in the way of underbrush here as the canopy of the trees
+blocks almost all sunlight from the ground.
+~
+0 1 3
+D0
+Edge of the grove.~
+trees~
+0 0 16957
+D2
+More trees.~
+trees~
+0 0 16967
+D3
+Trees...~
+trees~
+0 0 16961
+D1
+Edge of the grove.~
+trees~
+0 0 16963
+D4
+Up a tree.~
+canopy~
+0 0 17001
+S
+#16963
+Trees~
+There are several large trees here, but they are fairly far apart.  The
+hard sandy ground between the trees is nearly barren.  Here and there you
+can see signs where something large and angry thrashed about killing the
+already sparse undergrowth.  To the east the trees completely end, to the
+west they thicken up.
+~
+0 0 3
+D0
+Edge of the grove.~
+trees~
+0 0 16958
+D2
+Edge of the grove.~
+trees~
+0 0 16968
+D3
+The trees thicken.~
+trees~
+0 0 16962
+D1
+The ground is hard and sandy.~
+sandy ground~
+0 0 16978
+S
+#16964
+Trees~
+You are on the edge of a jungle-like grove of trees.  You can see the
+savanna and a really BIG rock sticking out of the grasslands to the west. 
+To the east the trees thicken and become something like a real jungle.
+~
+0 0 3
+D0
+Edge of the grove.~
+trees~
+0 0 16959
+D2
+Edge of the grove.~
+trees~
+0 0 16969
+D3
+The grasslands continue.~
+savanna~
+0 0 16906
+D1
+The trees thicken.~
+trees~
+0 0 16965
+S
+#16965
+Trees~
+Lots of creepers and crawlers here.  The ground beneath the trees is
+barren of undergrowth, but not barren of debris and insects that eat
+debris.  The canopy is so thick here it casts the ground into perpetual
+twilight.
+~
+0 1 3
+D0
+More trees.~
+trees~
+0 0 16960
+D2
+Edge of the grove.~
+trees~
+0 0 16970
+D3
+Edge of the grove.~
+trees~
+0 0 16964
+D1
+Lotsa trees.~
+trees~
+0 0 16966
+D4
+Up a tree.~
+canopy~
+0 0 17005
+S
+#16966
+Trees~
+Lots of big trees here.  The trees are growing so closely together that
+they form a canopy that blocks out most of the sunlight from the jungle
+floor.  Moss, creepers, and vines trail down from the heights.
+~
+0 1 3
+D0
+More trees.~
+trees~
+0 0 16961
+D2
+Edge of grove.~
+trees~
+0 0 16971
+D3
+Lots of trees.~
+trees~
+0 0 16965
+D1
+Even more trees.~
+trees~
+0 0 16967
+S
+#16967
+Trees~
+The large trees here grow close enough together to form a nearly
+impenitrable barrier, letting very little light through to the ground. 
+Vines and creepers trail down many of the trees, some of them look thick
+enough to climb.
+~
+0 1 3
+D0
+Lots of trees.~
+trees~
+0 0 16962
+D2
+Edge of grove.~
+trees~
+0 0 16972
+D3
+More trees.~
+trees~
+0 0 16966
+D1
+Edge of grove.~
+trees~
+0 0 16968
+D4
+Up a tree.~
+canopy~
+0 0 17007
+S
+#16968
+Trees~
+You are at the edge of a large jungle like growth of trees.  The ground
+between the trees is rough and sandy with a red tinge to the sandstone. 
+The trees thicken to the west.
+~
+0 0 3
+D0
+Edge of grove.~
+trees~
+0 0 16963
+D2
+Edge of grove.~
+trees~
+0 0 16973
+D3
+The trees thicken.~
+trees~
+0 0 16967
+D1
+No Trees?~
+sandy ground~
+0 0 16978
+S
+#16969
+Trees~
+The trees here are sparse with grass clumps growing between them.  A
+large piece of rock seems to grow out of the ground to the west.  To the
+northeast the trees thicken up, becoming a small jungle.
+~
+0 0 3
+D0
+Edge of grove.~
+trees~
+0 0 16964
+D1
+Edge of grove.~
+trees~
+0 0 16970
+D3
+The grasslands continue.~
+savanna~
+0 0 16906
+D2
+The grasslands continue.~
+savanna~
+0 0 16912
+S
+#16970
+Trees~
+You are in a small grove of trees.  The trees here are sparse and small,
+to the north you can see that the trees get much bigger and closer
+together.  To the south are some sparsely covered grasslands.
+~
+0 0 3
+D0
+More trees.~
+trees~
+0 0 16965
+D2
+The grasslands continue.~
+savanna~
+0 0 16912
+D3
+Edge of grove.~
+trees~
+0 0 16969
+D1
+Edge of grove.~
+trees~
+0 0 16971
+S
+#16971
+Trees~
+Trees surround you, but not too closely.  Several large and small trees
+stand by themselves, trying to pretend they are part of the more densely
+forested interior to the north.
+~
+0 0 3
+D0
+More trees.~
+trees~
+0 0 16966
+D3
+The edge of the grove.~
+trees~
+0 0 16970
+D1
+Edge of the grove.~
+trees~
+0 0 16972
+D2
+The grasslands continue.~
+savanna~
+0 0 16912
+S
+#16972
+Trees~
+The trees here are small and fairly far apart.  Large clumps of grass
+grow between the trees.  You can see denser jungle to the north and
+thicker grasslands to the south.
+~
+0 0 3
+D0
+Lots of trees.~
+trees~
+0 0 16967
+D3
+Edge of grove.~
+trees~
+0 0 16971
+D1
+Edge of grove.~
+trees~
+0 0 16973
+D2
+The grasslands continue.~
+savanna~
+0 0 16913
+S
+#16973
+Trees~
+You are at the southeastern corner of a small jungle-like grove of trees. 
+The trees here are fairly sparse, small and far apart.  You can see that
+they thicken up to resemble a true jungle to the northwest.
+~
+0 0 3
+D0
+Edge of grove.~
+trees~
+0 0 16968
+D3
+Edge of grove.~
+trees~
+0 0 16972
+D2
+The grasslands continue.~
+savanna~
+0 0 16913
+D1
+Red rock...red rock...~
+sandy ground~
+0 0 16982
+S
+#16974
+Sandy Ground~
+The ground here is made of some type of reddish sandstone.  You can see
+it through the short grass that has managed to grow in small clumps.  The
+tops of the grasses are crisped.  The ground looks as if something large
+has been gouging it.  A rather large gash looks like it extends down into
+the ground, if you think *small* thoughts you might be able to pass
+through the opening.
+~
+0 0 2
+D2
+Rough, sandstone, barren ground.~
+sandy ground~
+0 0 16978
+D1
+Rough sandstone ground.~
+sandy ground~
+0 0 16975
+D5
+Down a hole.~
+down a burrow~
+0 0 16991
+D0
+The grasslands continue.~
+savanna~
+0 0 16901
+D3
+Trees.~
+trees~
+0 0 16958
+S
+#16975
+Sandy Ground~
+The ground here is made of a reddish sandstone, lots of iron in the
+ground it would appear.  The ground cover is sparse and dying here, but
+you can see where it thickens into a lush green grassland to the north. 
+You can also see a small hole in the ground.
+~
+0 0 2
+D0
+The grasslands continue.~
+savanna~
+0 0 16901
+D2
+More reddish sandstone.~
+sandy ground~
+0 0 16979
+D3
+Reddish sandstone for ground.~
+sandy ground~
+0 0 16974
+D1
+Barren red sandstone.~
+sandy ground~
+0 0 16976
+D5
+Down a hole.~
+down a burrow~
+0 0 16993
+S
+#16976
+Sandy Ground~
+The ground here looks rough and sandy; scraping away the top layer of
+sand, you can see reddish sandstone underneath.  Small clumps of hardy
+grasses are trying to survive.  The ground looks gouged, as if something
+really large clawed at it.
+~
+0 0 2
+D3
+Reddish sandstone for ground.~
+sandy ground~
+0 0 16975
+D1
+Reddish sandstone with small clumps of grass.~
+sandy ground~
+0 0 16977
+D2
+Reddish, barren, sandstone.~
+sandy ground~
+0 0 16980
+D0
+The grasslands continue.~
+savanna~
+0 0 16901
+S
+#16977
+Sandy Ground~
+The ground here is rough and sandy.  The few clumps of dry looking hardy
+grasses are rooted in a reddish sandstone.  You can see a small hole in
+the ground that if you really want to, you could crawl into.  There are
+small tufts of stiff hair at the entrance of the hole.
+~
+0 0 2
+D3
+Reddish sandy ground.~
+sandy ground~
+0 0 16976
+D2
+Reddish, sandy, rough, it's sandstone!~
+sandy ground~
+0 0 16981
+D5
+Down a hole.~
+down a burrow~
+0 0 16994
+D0
+The grasslands continue.~
+savanna~
+0 0 16901
+D1
+The grasslands continue.~
+savanna~
+0 0 16907
+S
+#16978
+Sandy Ground~
+The ground here is rough and hard, made of a reddish sandstone.  It
+doesn't look as if the lush grasses to the north would stand much of a
+chance here, something has been close cropping the few hardy grasses that
+grow on this nearly barren stretch of the plains.  You can see some trees
+to the west.
+~
+0 0 2
+D0
+Reddish sandstone.~
+sandy ground~
+0 0 16974
+D3
+Edge of grove.~
+trees~
+0 0 16963
+D1
+Reddish sandstone.~
+sandy ground~
+0 0 16979
+D2
+Reddish, barren, sandy.~
+sandy ground~
+0 0 16982
+S
+#16979
+Sandy Ground~
+There is a reddish sandstone all around you, beneath you and to every
+direction.  You can see some tree tops to the west.  To the north the
+land looks more lush, deep green grasses wave at you in the distance.
+~
+0 0 2
+D0
+More sandstone!~
+sandy ground~
+0 0 16975
+D2
+Lots of red sandstone.~
+sandy ground~
+0 0 16983
+D3
+More barren red sandstone.~
+sandy ground~
+0 0 16978
+D1
+More barren red sandstone.~
+sandy ground~
+0 0 16980
+S
+#16980
+Sandy Ground~
+You are in the middle of a small desolate plain.  The ground is a
+yellow-red sandstone.  A few hardy grasses grow in scraggly clumps.
+~
+0 0 2
+D0
+Barren, desolute, not much to look at.~
+sandy ground~
+0 0 16976
+D2
+Reddish sandstone all over.~
+sandy ground~
+0 0 16984
+D3
+Lots of ground, all sandstone.~
+sandy ground~
+0 0 16979
+D1
+Sandstone, lots of it.~
+sandy ground~
+0 0 16981
+S
+#16981
+Sandy Ground~
+The ground around here is hard, rough and sandy.  It looks like the
+ground is composed of some sort of reddish sandstone.  There are several
+gouges in the ground as if something really large clawed at it.  Small
+clumps of dryed up grasses are scattered about, trying their best to live
+here.
+~
+0 0 2
+D0
+Rough and sandy ground.~
+sandy ground~
+0 0 16977
+D2
+Edge of the desolute plain.~
+sandy ground~
+0 0 16985
+D3
+Lots of yellow-reddish sandstone.~
+sandy ground~
+0 0 16980
+D1
+The grasslands continue.~
+savanna~
+0 0 16907
+S
+#16982
+Sandy Ground~
+You are at the southwestern corner of a small desolate field.  The ground
+appears to be made of some sort of reddish-yellow sandstone.  A few hardy
+grasses have managed to grow in small clumps scattered over the field.
+~
+0 0 2
+D0
+The ground is rough and sandy.~
+sandy ground~
+0 0 16978
+D1
+Reddish sandstone, lots of it.~
+sandy ground~
+0 0 16983
+D3
+Trees.~
+trees~
+0 0 16973
+D2
+The grasslands continue.~
+savanna~
+0 0 16914
+S
+#16983
+Sandy Ground~
+The ground is hard and dry under your feet.  A few clumps of hardy
+grasses straggle here and there.  There are long gouges in the ground as
+if something large and angry clawed the ground.
+~
+0 0 2
+D0
+The ground is rough and sandy.~
+sandy ground~
+0 0 16979
+D3
+The ground is rough and sandy.~
+sandy ground~
+0 0 16982
+D1
+The ground is rough and sandy.~
+sandy ground~
+0 0 16984
+D2
+The grasslands continue.~
+savanna~
+0 0 16914
+S
+#16984
+Sandy Ground~
+The reddish yellow sandstone ground has been deeply ravaged here.  It
+looks like a large animal has done its very best (or worst) to claw the
+ground into pieces.  One of the gashes look large enough to enter, if you
+fancy crawling.
+~
+0 0 2
+D3
+More hard sandy ground.~
+sandy ground~
+0 0 16983
+D1
+More hard sandy ground.~
+sandy ground~
+0 0 16985
+D0
+Yet more hard sandy ground.~
+sandy ground~
+0 0 16980
+D2
+The grasslands continue.~
+savanna~
+0 0 16914
+D5
+Down a hole.~
+burrow~
+0 0 16998
+S
+#16985
+Sandy Ground~
+You are in the southeastern corner of a desolute field.  Few grasses grow
+here, only the most hardy seem to be able to get a roothold here.  Even
+those poor clumps have been grazed down nearly to the ground.  Small
+tufts of stiff hair stick out of the ground here and there.
+~
+0 0 2
+D3
+More hard sandy ground.~
+sandy ground~
+0 0 16984
+D0
+More hard sandy ground.~
+sandy ground~
+0 0 16981
+D2
+The grasslands continue.~
+savanna~
+0 0 16914
+D1
+The grasslands continue.~
+savanna~
+0 0 16907
+S
+#16986
+Rock Mound~
+You are on a small natural plateau, okay, more of a goat path, on a large
+outcrop of rock.  From here you can see lush grasslands stretching out to
+the north, south, and west.
+~
+0 0 5
+D5
+My that *IS* steep.~
+near rock mound~
+64 0 16896
+D1
+Very rocky, isn't it?~
+rock mound~
+0 0 16987
+S
+#16987
+Rock Mound~
+You are standing on the edge of a small track up the large black rock. 
+If you squint and ignore all caution, it looks like you could climb
+further up this rock.  Or there is a small trail leading off to the west.
+~
+0 0 5
+D3
+Nice narrow trail...~
+rock mound~
+0 0 16986
+D4
+Looks pretty steep.~
+rock mound~
+64 0 16988
+S
+#16988
+Rock Mound~
+As you hang on the side of the black rock, you can see more of the
+countryside.  Well, you could if you would turn around and put your back
+to the cliff face, but of course that could be fatal.  Right now the view
+of rough black rock with a few hand and toeholds should make you pretty
+happy.
+~
+0 0 5
+D5
+Don't slip, long way down.~
+rock mound~
+64 0 16987
+D4
+My, isn't rock climbing fun?~
+rock mound~
+64 0 16989
+S
+#16989
+Rock Mound~
+Isn't this cozy?  Several feet in the air... okay, more than just several
+feet.  But I didn't want to worry you if you happen to be a tad
+acrophobic.  At least it doesn't look like you are very far from the top. 
+I just don't have any good news for you if you're climbing *down*
+sorry...
+~
+0 0 5
+D5
+Looong way down....maybe you shouldn't look.~
+rock mound~
+64 0 16988
+D4
+What?  More climbing?  ack!~
+rock mound~
+64 0 16990
+S
+#16990
+Rock Mound~
+You are at the pinacle!  From this, the highest point that is accessible
+on the large black rock outcrop, you can see a considerable amount of the
+grasslands...and beyond.  There is a waterhole to the north, beyond which
+you can see a strip of savanna, then a large area of sand dunes.  To the
+northeast is a small village, the straw huts looking like toys from here. 
+To the south you can see a beach, beyond which the ocean glints at you. 
+The east is hidden from view by part of the rock mound that you cannot
+climb around.
+~
+0 0 5
+D5
+My my, that does look steep, and such a loooong way down.~
+rock mound~
+0 0 16989
+S
+#16991
+Down a Burrow~
+My this is a cozy place.  There is scarcely room to crawl on hands and
+knees, very little room to turn around in either.  The sides of the
+burrow have been carved out of the sandstone by large claws it looks
+like.  Small tufts of stiff hair are embedded in the walls.  Bits of dead
+grass line the floor.
+~
+0 265 0 2
+D4
+Pretty small hole, but I bet you can squeeze through.~
+sandy ground~
+0 0 16974
+D1
+Looks snug, doesn't it?~
+down a burrow~
+0 0 16992
+S
+#16992
+Down a Burrow~
+Well, at least it's a bit larger in this part of the hole.  A lage pile
+of dried grass and bits of fur lie in one corner.  I do hope no one's
+home currently.  Could be rather a shock if there is...
+~
+0 9 0
+D3
+Pretty narrow, hope you can fit through it.~
+down a burrow~
+0 0 16991
+S
+#16993
+Down a Burrow~
+You are at the start (or end depending on your point of view) of a narrow
+tunnel.  Something with rather huge claws must have dug it out, judging
+from the large furrows in the sides, floor, and ceiling of the tunnel. 
+For the size of the furrows, the creature must not be too large, the
+tunnel is really quite cramped. 
+~
+0 265 0 2
+D4
+Looks kind of small, but you can probably squeeze through.~
+sandy ground~
+0 0 16975
+D2
+Narrow tunnel.~
+down a burrow~
+0 0 16995
+S
+#16994
+Down a Burrow~
+Dark, close, narrow, tight, gee... I do hope you aren't claustrophobic. 
+This hole is really small, as in Not Big.  If you think tiny thoughts
+there is barely room to turn around.
+~
+0 265 0 2
+D4
+Up and out.~
+sandy ground~
+0 0 16977
+S
+#16995
+Down a Burrow~
+You are in a narrow sandstone cave.  Don't stand up!  Not only is it
+narrow it has a low ceiling, a VERY low ceiling.  That's right, crawling
+room only.  Could make a person wonder how something with claws big
+enough to make the furrows in the sides of the tunnel could move around
+down here.
+~
+0 265 0 2
+D0
+Narrow squeeze.~
+down a burrow~
+0 0 16993
+D2
+Think thin!~
+down a burrow~
+0 0 16996
+S
+#16996
+Down a Burrow~
+You are in a sandstone tunnel, the walls are an odd rusty red with black
+streaks running through.  Small bits of fur and grass line the floor. 
+The tunnel takes a sharp corner and you can go north or east from here.
+~
+0 265 0 2
+D0
+Narrow, isn't it?~
+down a burrow~
+0 0 16995
+D1
+Tight squeeze.~
+down a burrow~
+0 0 16997
+S
+#16997
+Down a Burrow~
+No matter which direction you are heading, the red sandstone tunnel seems
+to narrow even further.  Suddenly the tales that old people tell young
+people about having to 'walk uphill both ways' may just begin to make
+some sense.  Ah, but crawling is such fun, I'm sure you'll have many
+glorious tales to tell around the fireplace after this.
+~
+0 265 0 2
+D3
+Narrow, isn't it?~
+down a burrow~
+0 0 16996
+D1
+Tight squeeze.~
+down a burrow~
+0 0 16998
+S
+#16998
+Down a burrow~
+You are at the beginning (or end depending on which direction you are
+facing) of a narrow, low clearance tunnel.  Crawling is the only option
+for forward motion.  There is barely enough room to turn around in here.
+~
+0 265 0 2
+D3
+Small and narrow.~
+down a burrow~
+0 0 16997
+D4
+Up and out!~
+sandy ground~
+0 0 16984
+S
+#16999
+Canopy~
+You are standing on a sort of high rise natural highway.  The branches of
+the different trees overlap allowing people (and animals) to cross them
+without decending to the jungle floor.  The wind moves the branches
+around quite a bit, do hope the 'road' stays where it is...
+~
+0 0 3
+D5
+To the jungle floor.~
+trees~
+0 0 16960
+D2
+Across a swaying branch.~
+canopy~
+0 0 17002
+S
+#17000
+Canopy~
+The branches under you sway with the wind, your added weight doesn't seem
+to be helping its stability. There seems to be a really large nest or
+something snarled in one of the trees.  Something really smells too...
+~
+0 0 3
+D2
+Up a tree.~
+canopy~
+0 0 17003
+E
+nest snarl~
+The 'nest' is made of tree branches, bones, rotted meat, dried leaves and bits of fur.~
+S
+#17001
+Canopy~
+Birds call, animals scream, vines twist and twine.  Hey, did that vine
+just move?  Hm.  Must be the imagination running away.  The ground is
+under you somewhere under all that thick growth.  You can either climb
+down to the jungle floor or take the branch 'highway' to the south.
+~
+0 0 3
+D2
+Up a tree.~
+canopy~
+0 0 17004
+D5
+Trees, trees, and ground.~
+trees~
+0 0 16962
+S
+#17002
+Canopy~
+On top of the world!  Okay, maybe not, you can see that the rock outcrop
+to the west is higher than the canopy by a considerable amount.  But
+you're still pretty high up.  The branches under you sway with the wind.
+~
+0 0 3
+D0
+Up a tree.~
+canopy~
+0 0 16999
+D2
+Up a tree.~
+canopy~
+0 0 17005
+S
+#17003
+Canopy~
+Walking along a thick branch to leap to the next one when you get to
+it... hm... maybe not the brightest occupation in the world, but it gets
+you where you are going without having to travel on the jungle ground. 
+Of course, the tree tops have their own dangers.  Was that a growl?
+~
+0 0 3
+D0
+Lots of vines in the way keep you from seeing the end of the branch
+highway.~
+canopy~
+8 0 17000
+D1
+Up a tree.~
+canopy~
+0 0 17004
+S
+#17004
+Canopy~
+Lots of foliage, lots of insects eating foliage, lots of birds eating the
+insects eating the foliage, lots of snakes... there seems to be a pattern
+here.  I do hope you are at the TOP of the food chain.
+~
+0 0 3
+D3
+Up a tree.~
+canopy~
+0 0 17003
+D0
+Up a tree.~
+canopy~
+0 0 17001
+D2
+Up a tree.~
+canopy~
+0 0 17007
+S
+#17005
+Canopy~
+Isn't it nice up here?  What a lovely view, you can see a really big rock
+that is trying to be a mountian to the west.  And in nearly every other
+direction you can see the tops of the other trees.  Okay, so maybe the
+view isn't as revealing as one could have hoped.
+~
+0 0 3
+D0
+Up a tree.~
+canopy~
+0 0 17002
+D1
+Up a tree.~
+canopy~
+0 0 17006
+D5
+Down the tree.~
+trees~
+0 0 16965
+S
+#17006
+Canopy~
+The branches under you sway at the slightest breeze.  At this height
+there aren't too many *slight* breezes, they tend more toward strong and
+nearly gale force.  The insects and birds that are sharing the branch
+highway with you don't seem to be worried about it, of course, most of
+them can fly...
+~
+0 0 3
+D3
+Up a tree.~
+canopy~
+0 0 17005
+D1
+Up a tree.~
+canopy~
+0 0 17007
+S
+#17007
+Canopy~
+You are way, way, waaay up a tree.  You can see quite a bit from here. 
+To the east is a barren plain, beyond which is some more grass, and
+beyond that you can just make out some signs of civilization, looks like
+a road or clearing.  To the south you can see some grass, beyond which is
+a long expanse of sandy beach ending in an ocean.  The other directions
+are blocked by the tops of the rest of the trees in the jungle.
+~
+0 0 3
+D0
+Up a tree.~
+canopy~
+0 0 17004
+D3
+Up a tree.~
+canopy~
+0 0 17006
+D5
+Down a tree.~
+trees~
+0 0 16967
+S
+#17008
+Beginnings of some grasslands~
+The grasslands to the south and the desert to the north seem to merge
+slightly here with tufts of grass appearing amongst the sand.
+~
+0 0 2
+D2
+~
+~
+0 0 16852
+D0
+~
+~
+0 0 17009
+S
+#17009
+Miles and miles of desert~
+Sand whips up in a tremendous flurry, blinding you slightly as the heat
+bakes your bones. Gazing southwards, you can see what looks like
+grasslands and trees on the distant horizon.
+~
+0 0 2
+D2
+~
+~
+0 0 17008
+D3
+~
+~
+0 0 17011
+S
+#17010
+Ends of some grasslands~
+The grasslands to the south and the desert to the north seem to merge
+slightly here with tufts of grass appearing amongst the sand.
+~
+0 0 2
+D2
+~
+~
+0 0 16852
+D0
+~
+~
+0 0 17009
+S
+#17011
+Miles and miles of desert~
+Baked by the sun, your feet slipping in the sand dunes. This desert seems
+to be continuing for ever.
+~
+0 0 2
+D1
+~
+~
+0 0 17009
+D0
+~
+~
+0 0 17012
+S
+#17012
+South of the beaten path~
+The desert to the south is giving way here to grasslands to the north and
+you can see a winding path off to the north running east and west through
+the wilderness.
+~
+0 0 2
+D2
+~
+~
+0 0 17011
+D0
+~
+~
+0 0 15167
+S
+#LAYOUT
+16850 1 491 100 541 150
+16851 1 371 200 421 250
+16852 1 371 301 421 351
+16853 1 361 420 411 470
+16854 1 361 630 411 680
+16855 1 371 990 421 1040
+16856 1 361 1530 411 1580
+16857 1 361 1620 411 1670
+16858 1 371 1710 421 1760
+16859 1 541 200 591 250
+16860 1 541 300 591 350
+16861 1 531 420 581 470
+16862 1 471 1540 521 1590
+16863 1 471 1630 521 1680
+16864 1 481 1700 531 1750
+16865 1 741 200 791 250
+16866 1 741 300 791 350
+16867 1 741 430 791 480
+16868 1 571 1540 621 1590
+16869 1 581 1620 631 1670
+16870 1 571 1700 621 1750
+16871 1 861 190 911 240
+16872 1 881 310 931 360
+16873 1 891 430 941 480
+16874 1 891 640 941 690
+16875 1 891 980 941 1030
+16876 1 681 1520 731 1570
+16877 1 671 1620 721 1670
+16878 1 671 1690 721 1740
+16879 1 971 190 1021 240
+16880 1 961 300 1011 350
+16881 1 981 430 1031 480
+16882 1 981 640 1031 690
+16883 1 971 970 1021 1020
+16884 1 771 1500 821 1550
+16885 1 771 1620 821 1670
+16886 1 771 1710 821 1760
+16887 1 1071 190 1121 240
+16888 1 1071 300 1121 350
+16889 1 1071 440 1121 490
+16890 1 1062 640 1112 690
+16891 1 1051 970 1101 1020
+16892 1 971 1470 1021 1520
+16893 1 951 1610 1001 1660
+16894 1 951 1720 1001 1770
+16895 1 1161 191 1211 241
+16896 1 1171 310 1221 360
+16897 1 1161 440 1211 490
+16898 1 1141 640 1191 690
+16899 1 1141 970 1191 1020
+16900 1 1091 1450 1141 1500
+16901 1 1081 1600 1131 1650
+16902 1 1071 1720 1121 1770
+16903 1 1251 190 1301 240
+16904 1 1261 310 1311 360
+16905 1 1251 430 1301 480
+16906 1 1251 640 1301 690
+16907 1 1311 1960 1361 2010
+16908 1 1341 200 1391 250
+16909 1 1331 300 1381 350
+16910 1 1331 430 1381 480
+16911 1 1341 630 1391 680
+16912 1 1361 750 1411 800
+16913 1 1621 1150 1671 1200
+16914 1 1661 1470 1711 1520
+16915 1 1531 1880 1581 1930
+16916 1 441 551 491 601
+16917 1 441 630 491 680
+16918 1 431 700 481 750
+16919 1 431 770 481 820
+16920 1 441 850 491 900
+16921 1 521 550 571 600
+16922 1 531 620 581 670
+16923 1 531 690 581 740
+16924 1 531 770 581 820
+16925 1 521 850 571 900
+16926 1 651 550 701 600
+16927 1 661 620 711 670
+16928 1 651 700 701 750
+16929 1 651 780 701 830
+16930 1 661 850 711 900
+16931 1 751 550 801 600
+16932 1 751 620 801 670
+16933 1 751 700 801 750
+16934 1 761 770 811 820
+16935 1 741 850 791 900
+16936 1 431 990 481 1040
+16937 1 431 1070 481 1120
+16938 1 501 990 551 1040
+16939 1 501 1070 551 1120
+16940 1 501 1140 551 1190
+16941 1 561 920 611 970
+16942 1 561 990 611 1040
+16943 1 561 1060 611 1110
+16944 1 561 1130 611 1180
+16945 1 621 920 671 970
+16946 1 621 990 671 1040
+16947 1 681 990 731 1040
+16948 1 741 990 791 1040
+16949 1 801 990 851 1040
+16950 1 771 1060 821 1110
+16951 1 771 1130 821 1180
+16952 1 831 1130 881 1180
+16953 1 831 1060 881 1110
+16954 1 1241 880 1291 930
+16955 1 1241 960 1291 1010
+16956 1 1251 1040 1301 1090
+16957 1 1271 1130 1321 1180
+16958 1 1271 1210 1321 1260
+16959 1 1341 890 1391 940
+16960 1 1341 970 1391 1020
+16961 1 1341 1050 1391 1100
+16962 1 1351 1130 1401 1180
+16963 1 1351 1210 1401 1260
+16964 1 1431 890 1481 940
+16965 1 1431 970 1481 1020
+16966 1 1431 1050 1481 1100
+16967 1 1441 1140 1491 1190
+16968 1 1441 1210 1491 1260
+16969 1 1231 750 1281 800
+16970 1 1521 970 1571 1020
+16971 1 1521 1060 1571 1110
+16972 1 1521 1130 1571 1180
+16973 1 1521 1210 1571 1260
+16974 1 1251 1360 1301 1410
+16975 1 1231 1530 1281 1580
+16976 1 1231 1660 1281 1710
+16977 1 1231 1800 1281 1850
+16978 1 1441 1300 1491 1350
+16979 1 1361 1590 1411 1640
+16980 1 1361 1680 1411 1730
+16981 1 1351 1810 1401 1860
+16982 1 1521 1300 1571 1350
+16983 1 1421 1590 1471 1640
+16984 1 1431 1700 1481 1750
+16985 1 1431 1800 1481 1850
+16986 1 1411 390 1461 440
+16987 1 1411 460 1461 510
+16988 1 1411 530 1461 580
+16989 1 1401 600 1451 650
+16990 1 1401 680 1451 730
+16991 1 1321 1290 1371 1340
+16992 1 1321 1360 1371 1410
+16993 1 1331 1470 1381 1520
+16994 1 1291 1740 1341 1790
+16995 1 1411 1470 1461 1520
+16996 1 1581 1460 1631 1510
+16997 1 1581 1580 1631 1630
+16998 1 1521 1650 1571 1700
+16999 1 1701 1130 1751 1180
+17000 1 1701 1260 1751 1310
+17001 1 1711 1360 1761 1410
+17002 1 1781 1130 1831 1180
+17003 1 1781 1250 1831 1300
+17004 1 1781 1360 1831 1410
+17005 1 1861 1140 1911 1190
+17006 1 1861 1240 1911 1290
+17007 1 1851 1350 1901 1400
+17008 1 276 266 326 316
+17009 1 193 300 243 350
+17010 1 271 346 321 396
+17011 1 196 184 246 234
+17012 1 100 183 150 233
+~
+#ZONE
+#16850
+Savanna~
+17024 45 2
+* AUTHOR: Sandy Spitz level 55-70
+*                      Savanna is mostly grasslands,
+*                      it is a very basic area.  158 rooms,
+*                      SAVANNA
+M 0     16880     10     16851    Leopard Tortoise
+M 0     16865     20     16853    Antelope
+M 0     16865     20     16853    Antelope
+M 0     16863     12     16854    Zebra
+M 0     16863     12     16854    Zebra
+M 0     16871     10     16856    Elephant
+M 0     16864     20     16857    Antelope
+M 0     16864     20     16857    Antelope
+M 0     16864     20     16857    Antelope
+M 0     16864     20     16857    Antelope
+M 0     16860     12     16859    Vulture
+M 0     16861     20     16860    Wildebeest
+M 0     16861     20     16860    Wildebeest
+M 0     16868     14     16861    Hyena
+M 0     16868     14     16861    Hyena
+M 0     16881     6     16863    Rhino
+M 0     16881     6     16864    Rhino
+M 0     16869     16     16865    Jackal
+M 0     16869     16     16865    Jackal
+M 0     16863     12     16866    Zebra
+M 0     16863     12     16866    Zebra
+M 0     16871     10     16867    Elephant
+M 0     16869     16     16869    Jackal
+M 0     16869     16     16869    Jackal
+M 0     16864     20     16870    Gazelle
+M 0     16864     20     16870    Gazelle
+M 0     16879     8     16871    Cheetah
+M 0     16871     10     16872    Elephant
+M 0     16869     16     16873    Jackal
+M 0     16869     16     16873    Jackal
+M 0     16861     20     16874    Wildebeest
+M 0     16861     20     16874    Wildebeest
+M 0     16865     20     16875    Antelope
+M 0     16865     20     16875    Antelope
+M 0     16863     12     16876    Zebra
+M 0     16863     12     16876    Zebra
+M 0     16850     6     16877    Lion
+M 0     16851     16     16878    Lioness
+M 0     16851     16     16878    Lioness
+M 0     16860     12     16879    Vulture
+M 0     16860     12     16879    Vulture
+M 0     16851     16     16880    Lioness
+M 0     16851     16     16880    Lioness
+M 0     16871     10     16881    Elephant
+M 0     16879     8     16883    Cheetah
+M 0     16864     20     16884    Gazelle
+M 0     16864     20     16884    Gazelle
+M 0     16868     14     16885    Hyena
+M 0     16868     14     16885    Hyena
+M 0     16865     20     16887    Antelope
+M 0     16865     20     16887    Antelope
+M 0     16868     14     16889    Hyena
+M 0     16868     14     16889    Hyena
+M 0     16861     20     16890    Wildebeest
+M 0     16861     20     16890    Wildebeest
+M 0     16869     16     16892    Jackal
+M 0     16869     16     16892    Jackal
+M 0     16880     10     16893    Leopard Tortoise
+M 0     16864     20     16894    Gazelle
+M 0     16864     20     16894    Gazelle
+M 0     16865     20     16896    Antelope
+M 0     16865     20     16896    Antelope
+M 0     16868     14     16897    Hyena
+M 0     16861     20     16898    Wildebeest
+M 0     16861     20     16898    Wildebeest
+M 0     16864     20     16899    Gazelle
+M 0     16864     20     16899    Gazelle
+M 0     16879     8     16900    Cheetah
+M 0     16871     10     16902    Elephant
+M 0     16880     10     16903    Leopard Tortoise
+M 0     16879     8     16904    Cheetah
+M 0     16864     20     16905    Gazelle
+M 0     16864     20     16905    Gazelle
+M 0     16860     12     16907    Vulture
+M 0     16860     12     16907    Vulture
+M 0     16864     20     16908    Gazelle
+M 0     16864     20     16908    Gazelle
+M 0     16881     6     16909    Rhino
+M 0     16883     8     16910    Sandfleas
+M 0     16880     10     16911    Leopard Tortoise
+M 0     16883     8     16912    Sandfleas
+M 0     16883     8     16913    Sandfleas
+M 0     16883     8     16915    Sandfleas
+*                      WATERHOLE
+M 0     16866     8     16916    Leech
+M 0     16866     8     16918    Leech
+M 0     16856     10     16919    Crocodile
+M 0     16856     10     16919    Crocodile
+M 0     16858     8     16920    Water Moccasin
+M 0     16857     8     16922    Gnashers
+M 0     16856     10     16923    Crocodile
+M 0     16857     8     16924    Gnashers
+M 0     16867     8     16925    Hippo
+M 0     16858     8     16926    Water Moccasin
+M 0     16867     8     16927    Hippo
+M 0     16857     8     16928    Gnashers
+M 0     16857     8     16928    Gnashers
+M 0     16858     8     16929    Water Moccasin
+M 0     16858     8     16930    Water Moccasin
+M 0     16867     8     16931    Hippo
+M 0     16867     8     16931    Hippo
+M 0     16866     8     16932    Leech
+M 0     16856     10     16933    Crocodile
+M 0     16856     10     16933    Crocodile
+M 0     16866     8     16934    Leech
+*                      VILLAGE
+M 0     16874     10     16936    Warrior Woman
+E 1     16850     99     16    Spear
+E 2     16851     99     17    Shield
+M 0     16874     10     16936    Warrior Woman
+E 1     16850     99     16    Spear
+E 2     16851     99     17    Shield
+M 0     16874     10     16938    Warrior Woman
+E 1     16850     99     16    Spear
+E 2     16851     99     17    Shield
+M 0     16876     2     16940    Elder Man
+E 1     16853     5     17    Stick
+M 0     16877     6     16942    Elder Woman
+X 0     16854     16942          removes old pot
+O 0     16854     999     16942    Stew Pot
+P 1     16855     999     16854    Stew
+M 0     16876     2     16943    Elder Man
+E 1     16853     5     17    Stick
+M 0     16877     6     16943    Elder Woman
+M 0     16877     6     16943    Elder Woman
+M 0     16878     8     16943    Child
+M 0     16878     8     16943    Child
+M 0     16878     8     16946    Child
+M 0     16878     8     16946    Child
+M 0     16874     10     16949    Warrior Woman
+E 1     16850     99     16    Spear
+E 2     16851     99     17    Shield
+M 0     16874     10     16949    Warrior Woman
+E 1     16850     99     16    Spear
+E 2     16851     99     17    Shield
+M 0     16875     6     16950    Hunter Man
+E 1     16850     99     16    Spear
+M 0     16875     6     16950    Hunter Man
+E 1     16850     99     16    Spear
+M 0     16862     8     16950    Goat
+M 0     16862     8     16950    Goat
+M 0     16861     20     16951    Wildebeest
+M 0     16861     20     16951    Wildebeest
+M 0     16875     6     16952    Hunter Man
+E 1     16850     99     16    Spear
+M 0     16862     8     16952    Goat
+M 0     16862     8     16952    Goat
+M 0     16861     20     16953    Wildebeest
+M 0     16861     20     16953    Wildebeest
+*                      TREES
+M 0     16853     12     16954    Spider Monkey
+M 0     16853     12     16954    Spider Monkey
+M 0     16870     10     16955    Giraffe
+M 0     16870     10     16955    Giraffe
+M 0     16853     12     16957    Spider Monkey
+M 0     16853     12     16957    Spider Monkey
+M 0     16852     8     16959    Leopard
+E 1     16852     99     12    Spots
+M 0     16853     12     16962    Spider Monkey
+M 0     16853     12     16962    Spider Monkey
+M 0     16854     8     16964    Baboon
+M 0     16852     8     16965    Leopard
+E 1     16852     99     12    Spots
+M 0     16870     10     16967    Giraffe
+M 0     16852     8     16968    Leopard
+E 1     16852     99     12    Spots
+M 0     16854     8     16969    Baboon
+M 0     16870     10     16970    Giraffe
+M 0     16870     10     16970    Giraffe
+M 0     16852     8     16972    Leopard
+E 1     16852     99     12    Spots
+*                      SANDY GROUND
+M 0     16880     10     16974    Leopard Tortoise
+M 0     16855     10     16975    Warthog
+M 0     16855     10     16977    Warthog
+M 0     16855     10     16977    Warthog
+M 0     16872     16     16978    Meercat
+M 0     16872     16     16978    Meercat
+M 0     16872     16     16980    Meercat
+M 0     16872     16     16980    Meercat
+M 0     16855     10     16980    Warthog
+M 0     16860     12     16982    Vulture
+M 0     16855     10     16983    Warthog
+M 0     16872     16     16984    Meercat
+M 0     16872     16     16984    Meercat
+M 0     16872     16     16985    Meercat
+M 0     16872     16     16985    Meercat
+*                      ROCK MOUND
+M 0     16850     6     16986    Lion
+M 0     16850     6     16988    Lion
+M 0     16851     16     16989    Lioness
+M 0     16851     16     16989    Lioness
+M 0     16851     16     16990    Lioness
+M 0     16851     16     16990    Lioness
+*                      BURROWS (under sandy ground)
+M 0     16873     12     16991    Antlion
+M 0     16873     12     16993    Antlion
+M 0     16873     12     16993    Antlion
+M 0     16873     12     16995    Antlion
+M 0     16873     12     16997    Antlion
+M 0     16873     12     16997    Antlion
+*                      CANOPY (upperstory trees)
+M 0     16882     10     16999    Hawk
+M 0     16859     1     17000    Anaconda
+M 0     16882     10     17002    Hawk
+M 0     16854     8     17003    Baboon
+M 0     16882     10     17004    Hawk
+M 0     16854     8     17005    Baboon
+M 0     16882     10     17006    Hawk
+M 0     16882     10     17006    Hawk
+S
