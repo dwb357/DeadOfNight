@@ -8,3 +8,11 @@ create CGuild
 	name	"Builders"
 	master	"Mbuna"
 end
+create CGuild
+	number	3
+	name	"Solarians"
+	master	"Henry -> Stormy"
+	entry	30
+	max	7
+end
+
