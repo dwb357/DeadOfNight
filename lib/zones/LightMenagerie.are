@@ -1,0 +1,1554 @@
+#MOBILES
+#13600
+bunny rabbit~
+the bunny~
+A fluffy grey bunny nibbles on the grass.
+~
+Ah, so cute and fluffy.  A white underneath and grey above, bright shiny
+eyes, and a nose that wiggles - the epitome of 'cute bunny'.
+~
+192 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#13601
+kit baby bunny rabbit~
+the baby bunny~
+A tiny ball of fluff snuffles at the grass.
+~
+This little ball of grey fluff resolves itself into a very fluffy baby
+bunny as you look closer at it.  It wiggles its nose in a cutest way.
+~
+192 0 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#13602
+cat kitty kittie~
+the kitty~
+A pretty little kitty surveys her realm like a queen.
+~
+With slitted green eyes, and a multicolored coat, she seems oblivious to
+any beneath her dignity... which is everyone.
+~
+64 0 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 13
+7 7 2
+S
+
+~
+F
+
+~
+#13603
+kitten kitty kittie baby cat~
+the kitten~
+A ball of fluff pounces around.
+~
+As you look closer, the ball of fluff resolves itself into a kitten.  It
+pounces around playfully.
+~
+64 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#13604
+duck duckie~
+the duckie~
+A white bird quacks as it waddles around.
+~
+This is a domestic duck.  Thus its white coloration, and no way to tell
+the difference between male and female, or at least none that is not
+terribly invasive!
+~
+192 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 10
+7 7 0
+S
+
+~
+F
+
+~
+#13605
+duckling duck baby~
+the duckling~
+A ball of yellow fluff waddles around.
+~
+Strange how the baby is yellow and the adult white.  But that's evolution
+for you!
+~
+192 0 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 0 0 10
+7 7 0
+S
+
+~
+F
+
+~
+#13606
+swan~
+the swan~
+A lovely vision of white grace glides by.
+~
+The gracefully arched slender neck and the pristine bright white of the
+feathers proclaim this the queen of birds.  Why then is her head bowed,
+and her eyes closed, as if in sorrow?
+~
+2 0 1000 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 10
+7 7 2
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#13607
+ugly duckling baby~
+the ugly duckling~
+An ugly ball of grey fluff waddles around quorking.
+~
+What an ugly duckling!  The grey fluff looks so dirty.
+~
+64 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 10
+7 7 0
+S
+
+~
+F
+
+~
+#13608
+unicorn~
+the unicorn~
+A white unicorn looks sadly at the ground.
+~
+Her mane and tail are so long, and so carefully brushed.  She must be
+well tended, yet she looks so sad... it's almost as if she is more than
+she appears to be.
+~
+2097216 0 1000 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 14
+7 7 2
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#13609
+sheep~
+the sheep~
+A fluffy white sheep grazes contentedly.
+~
+It looks like a walking white cloud.  No burr or tangle mars the wool of
+this animal.
+~
+64 0 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#13610
+lamb lambie baby~
+the lamb~
+A cute little lambie frisks around.
+~
+So cute, so innocent, this little baby has never heard anyone cry wolf.
+~
+64 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#13600
+horn unicorn~
+the horn~
+A spiral of white horn lays here.
+~
+use~
+3 167772243 16385 1610612736
+50 5 3 3
+5 50000 50000
+L
+50
+#ROOMS
+#13600
+Entrance Way~
+  You are standing in an archway fashioned from carefully pruned hedges. 
+To the east is a large meadow with a small pond in the center of it.  To
+the west is a perfumed fountain, the spray of which is making the air
+here hard to breathe.  Who thought that floral scent would mingle nicely
+with musk?
+~
+0 4 2
+D1
+
+~
+~
+0 0 13605
+D3
+
+~
+~
+0 0 9936
+S
+#13601
+Meadow~
+  You are in the corner of a nice green rolling meadow.  There is soft
+green grass underfoot, pretty blue-green hedges hemming in the borders,
+and a nice little pond in the center.  Who could ask for anything more
+picturesque?
+~
+0 0 2
+D1
+
+~
+~
+0 0 13610
+D2
+
+~
+~
+0 0 13602
+S
+#13602
+Meadow~
+  There is very green grass beneath you, very blue sky above you, and
+small dots of color all over the meadow in impossibly bright hues.  It's
+just as if you had stepped into a child's color book!  A dense blue-green
+hedge makes it impossible to go west.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13601
+D2
+
+~
+~
+0 0 13603
+D1
+
+~
+~
+0 0 13611
+S
+#13603
+Meadow~
+  The beautiful green carpet beneath you has been pruned so that each
+blade is the same height as every other blade.  A most exacting task,
+considering the ground is not even, but rolls gently across the breadth
+of the meadow.  A dense blue-green hedge prevents any movement to the
+west.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13602
+D2
+
+~
+~
+0 0 13604
+D1
+
+~
+~
+0 0 13612
+S
+#13604
+Meadow~
+  There is very green grass beneath you, very blue sky above you, and
+small dots of color all over the meadow in impossibly bright hues.  It's
+just as if you had stepped into a child's color book!  A dense blue-green
+hedge makes it impossible to go west.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13603
+D2
+
+~
+~
+0 0 13605
+D1
+
+~
+~
+0 0 13613
+S
+#13605
+Meadow~
+  Beautiful green grass underfoot, soothing sounds of a small pond
+lapping at its shores, and the scent of carefully cultivated 'wild'
+flowers all blend together to form someone's idea of the perfect
+countryside.  An odd and unpleasant stench comes from an archway directly
+to the west.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13604
+D2
+
+~
+~
+0 0 13606
+D1
+
+~
+~
+0 0 13614
+D3
+
+~
+~
+0 0 13600
+S
+#13606
+Meadow~
+  The beautiful green carpet beneath you has been pruned so that each
+blade is the same height as every other blade.  A most exacting task,
+considering the ground is not even, but rolls gently across the breadth
+of the meadow.  A dense blue-green hedge prevents any movement to the
+west.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13605
+D2
+
+~
+~
+0 0 13607
+D1
+
+~
+~
+0 0 13615
+S
+#13607
+Meadow~
+  There is very green grass beneath you, very blue sky above you, and
+small dots of color all over the meadow in impossibly bright hues.  It's
+just as if you had stepped into a child's color book!  A dense blue-green
+hedge makes it impossible to go west.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13606
+D2
+
+~
+~
+0 0 13608
+D1
+
+~
+~
+0 0 13616
+S
+#13608
+Meadow~
+  The beautiful green carpet beneath you has been pruned so that each
+blade is the same height as every other blade.  A most exacting task,
+considering the ground is not even, but rolls gently across the breadth
+of the meadow.  A dense blue green hedge prevents any movement to the
+west.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13607
+D2
+
+~
+~
+0 0 13609
+D1
+
+~
+~
+0 0 13617
+S
+#13609
+Meadow~
+  You are in the corner of a nice green rolling meadow.  There is soft
+green grass underfoot, pretty blue-green hedges hemming in the borders,
+and a nice little pond in the center.  Who could ask for anything more
+picturesque?
+~
+0 0 2
+D0
+
+~
+~
+0 0 13608
+D1
+
+~
+~
+0 0 13618
+S
+#13610
+Meadow~
+  The beautiful green carpet beneath you has been pruned so that each
+blade is the same height as every other blade.  A most exacting task,
+considering the ground is not even, but rolls gently across the breadth
+of the meadow.  A dense blue-green hedge prevents any movement to the
+north.
+~
+0 0 2
+D2
+
+~
+~
+0 0 13611
+D3
+
+~
+~
+0 0 13601
+D1
+
+~
+~
+0 0 13619
+S
+#13611
+Meadow~
+  You are in the center of countryside perfection.  Smooth rolling hills
+of soft green grass, a small pond of deep blue, and assorted 'wild'
+flowers placed about the meadows in perfect randomization, all contribute
+to this idyllic scene.  Yes, it is too perfect and contrived and no
+countryside worth the name would stand for it!
+~
+0 0 2
+D0
+
+~
+~
+0 0 13610
+D2
+
+~
+~
+0 0 13612
+D3
+
+~
+~
+0 0 13602
+D1
+
+~
+~
+0 0 13620
+S
+#13612
+Meadow~
+  Green, blue, purple, yellow, orange, all colors seem to be represented
+in the small 'wild' flowers that dot the meadow.  If you bend down to
+sniff one, however, you will soon see that they were chosen for looks and
+not scent.  While the scents are pleasing enough individually, they do
+not mesh at all pleasantly.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13611
+D2
+
+~
+~
+0 0 13613
+D3
+
+~
+~
+0 0 13603
+D1
+
+~
+~
+0 0 13621
+S
+#13613
+Meadow~
+  Soft green grass grows right up to the shore of a small pond.  The pond
+laps idly at the banks, in a very idealistic way.  Blue-green hedges can
+be seen in the distance on every side, hemming in this piece of
+countryside perfection.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13612
+D2
+
+~
+~
+0 0 13614
+D3
+
+~
+~
+0 0 13604
+D1
+
+~
+~
+0 0 13622
+S
+#13614
+Meadow~
+  Soft green grass grows right up to the shore of a small pond.  The pond
+laps idly at the banks, in a very idealistic way.  Blue-green hedges can
+be seen in the distance on every side, hemming in this piece of
+countryside perfection.  An odd rippling in the water directly to the
+east goes against the flow of the pond waves.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13613
+D2
+
+~
+~
+0 0 13615
+D3
+
+~
+~
+0 0 13605
+D1
+
+~
+~
+0 0 13623
+S
+#13615
+Meadow~
+  Soft green grass grows right up to the shore of a small pond.  The pond
+laps idly at the banks, in a very idealistic way.  Blue-green hedges can
+be seen in the distance on every side, hemming in this piece of
+countryside perfection.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13614
+D2
+
+~
+~
+0 0 13616
+D3
+
+~
+~
+0 0 13606
+D1
+
+~
+~
+0 0 13624
+S
+#13616
+Meadow~
+  Green, blue, purple, yellow, orange, all colors seem to be represented
+in the small 'wild' flowers that dot the meadow.  If you bend down to
+sniff one, however, you will soon see that they were chosen for looks and
+not scent.  While the scents are pleasing enough individually, they do
+not mesh at all pleasantly.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13615
+D2
+
+~
+~
+0 0 13617
+D3
+
+~
+~
+0 0 13607
+D1
+
+~
+~
+0 0 13625
+S
+#13617
+Meadow~
+  You are in the center of countryside perfection.  Smooth rolling hills
+of soft green grass, a small pond of deep blue, and assorted 'wild'
+flowers placed about the meadows in perfect randomization, all contribute
+to this idyllic scene.  Yes, it is too perfect and contrived and no
+countryside worth the name would stand for it!
+~
+0 0 2
+D0
+
+~
+~
+0 0 13616
+D2
+
+~
+~
+0 0 13618
+D3
+
+~
+~
+0 0 13608
+D1
+
+~
+~
+0 0 13626
+S
+#13618
+Meadow~
+  The beautiful green carpet beneath you has been pruned so that each
+blade is the same height as every other blade.  A most exacting task,
+considering the ground is not even, but rolls gently across the breadth
+of the meadow.  A dense blue green hedge prevents any movement to the
+south.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13617
+D3
+
+~
+~
+0 0 13609
+D1
+
+~
+~
+0 0 13627
+S
+#13619
+Meadow~
+  A lush green meadow, dotted with perfect little wildflowers rolls out
+to the south.  In the center of the meadow, you can see a pretty little
+blue pond.  A dense blue-green hedge blocks all movement to the north.
+~
+0 0 2
+D2
+
+~
+~
+0 0 13620
+D3
+
+~
+~
+0 0 13610
+D1
+
+~
+~
+0 0 13628
+S
+#13620
+Meadow~
+  Green, blue, purple, yellow, orange, all colors seem to be represented
+in the small 'wild' flowers that dot the meadow.  If you bend down to
+sniff one, however, you will soon see that they were chosen for looks and
+not scent.  While the scents are pleasing enough individually, they do
+not mesh at all pleasantly.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13619
+D2
+
+~
+~
+0 0 13621
+D3
+
+~
+~
+0 0 13611
+D1
+
+~
+~
+0 0 13629
+S
+#13621
+Meadow~
+  Soft green grass grows right up to the shore of a small pond.  The pond
+laps idly at the banks, in a very idealistic way.  Blue-green hedges can
+be seen in the distance on every side, hemming in this piece of
+countryside perfection.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13620
+D2
+
+~
+~
+0 0 13622
+D3
+
+~
+~
+0 0 13612
+D1
+
+~
+~
+0 0 13630
+S
+#13622
+Pond~
+  This pond is a lovely shade of blue, so clear and pure, you'd swear
+they had painted the bottom to achieve such a color.  Perhaps they have. 
+The stones on the edge of the pond look to have been carefully selected
+and sorted by size and color.  The pond extends to the south and east, or
+you can climb out and dry yourself in the meadow to the north and west.
+~
+0 4 6
+D0
+
+~
+~
+0 0 13621
+D2
+
+~
+~
+0 0 13623
+D3
+
+~
+~
+0 0 13613
+D1
+
+~
+~
+0 0 13631
+S
+#13623
+Pond~
+  Odd ripples go against the little wavelets lapping on the shore.  The
+blue water is an even deeper blue here.  The pond does not appear to be
+very deep anywhere else, but here you cannot see the bottom, as it is
+lost in darkness.  Little bubbles drift up to the surface and *pop*,
+leaving a slightly sour scent behind.
+~
+0 4 6
+D0
+
+~
+~
+0 0 13622
+D2
+
+~
+~
+0 0 13624
+D3
+
+~
+~
+0 0 13614
+D1
+
+~
+~
+0 0 13632
+S
+#13624
+Pond~
+  This pond is a lovely shade of blue, so clear and pure, you'd swear
+they had painted the bottom to achieve such a color.  Perhaps they have. 
+The stones on the edge of the pond look to have been carefully selected
+and sorted by size and color.  The pond continues to the north and east,
+while the meadow can be seen to the south and west.
+~
+0 4 6
+D0
+
+~
+~
+0 0 13623
+D2
+
+~
+~
+0 0 13625
+D3
+
+~
+~
+0 0 13615
+D1
+
+~
+~
+0 0 13633
+S
+#13625
+Meadow~
+  Soft green grass grows right up to the shore of a small pond.  The pond
+laps idly at the banks, in a very idealistic way.  Blue-green hedges can
+be seen in the distance on every side, hemming in this piece of
+countryside perfection.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13624
+D2
+
+~
+~
+0 0 13626
+D3
+
+~
+~
+0 0 13616
+D1
+
+~
+~
+0 0 13634
+S
+#13626
+Meadow~
+  Green, blue, purple, yellow, orange, all colors seem to be represented
+in the small 'wild' flowers that dot the meadow.  If you bend down to
+sniff one, however, you will soon see that they were chosen for looks and
+not scent.  While the scents are pleasing enough individually, they do
+not mesh at all pleasantly.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13625
+D2
+
+~
+~
+0 0 13627
+D3
+
+~
+~
+0 0 13617
+D1
+
+~
+~
+0 0 13635
+S
+#13627
+Meadow~
+  There is very green grass beneath you, very blue sky above you, and
+small dots of color all over the meadow in impossibly bright hues.  It's
+just as if you had stepped into a child's color book!  A dense blue-green
+hedge makes it impossible to go south.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13626
+D3
+
+~
+~
+0 0 13618
+D1
+
+~
+~
+0 0 13636
+S
+#13628
+Meadow~
+  There is very green grass beneath you, very blue sky above you, and
+small dots of color all over the meadow in impossibly bright hues.  It's
+just as if you had stepped into a child's color book!  A dense blue-green
+hedge makes it impossible to go north.
+~
+0 0 2
+D2
+
+~
+~
+0 0 13629
+D3
+
+~
+~
+0 0 13619
+D1
+
+~
+~
+0 0 13637
+S
+#13629
+Meadow~
+  You are in the center of countryside perfection.  Smooth rolling hills
+of soft green grass, a small pond of deep blue, and assorted 'wild'
+flowers placed about the meadows in perfect randomization, all contribute
+to this idyllic scene.  Yes, it is too perfect and contrived and no
+countryside worth the name would stand for it!
+~
+0 0 2
+D0
+
+~
+~
+0 0 13628
+D2
+
+~
+~
+0 0 13630
+D3
+
+~
+~
+0 0 13620
+D1
+
+~
+~
+0 0 13638
+S
+#13630
+Meadow~
+  Soft green grass grows right up to the shore of a small pond.  The pond
+laps idly at the banks, in a very idealistic way.  Blue-green hedges can
+be seen in the distance on every side, hemming in this piece of
+countryside perfection.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13629
+D2
+
+~
+~
+0 0 13631
+D3
+
+~
+~
+0 0 13621
+D1
+
+~
+~
+0 0 13639
+S
+#13631
+Pond~
+  This pond is a lovely shade of blue, so clear and pure, you'd swear
+they had painted the bottom to achieve such a color.  Perhaps they have. 
+The stones on the edge of the pond look to have been carefully selected
+and sorted by size and color.  The pond continues to the south and west,
+while the meadow takes over in the other cardinal directions.
+~
+0 4 6
+D0
+
+~
+~
+0 0 13630
+D2
+
+~
+~
+0 0 13632
+D3
+
+~
+~
+0 0 13622
+D1
+
+~
+~
+0 0 13640
+S
+#13632
+Pond~
+  This pond is a lovely shade of blue, so clear and pure, you'd swear
+they had painted the bottom to achieve such a color.  Perhaps they have. 
+Water lilies and reeds have been carefully cultivated here.  The stones
+on the edge of the pond look to have been carefully selected and sorted
+by size and color.
+~
+0 4 6
+D0
+
+~
+~
+0 0 13631
+D2
+
+~
+~
+0 0 13633
+D3
+
+~
+~
+0 0 13623
+D1
+
+~
+~
+0 0 13641
+S
+#13633
+Pond~
+  This pond is a lovely shade of blue, so clear and pure, you'd swear
+they had painted the bottom to achieve such a color.  Perhaps they have. 
+The stones on the edge of the pond look to have been carefully selected
+and sorted by size and color.  The pond continues to the north and west,
+while the meadow takes over in the other cardinal directions.
+~
+0 4 6
+D0
+
+~
+~
+0 0 13632
+D2
+
+~
+~
+0 0 13634
+D3
+
+~
+~
+0 0 13624
+D1
+
+~
+~
+0 0 13642
+S
+#13634
+Meadow~
+  Soft green grass grows right up to the shore of a small pond.  The pond
+laps idly at the banks, in a very idealistic way.  Blue-green hedges can
+be seen in the distance on every side, hemming in this piece of
+countryside perfection.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13633
+D2
+
+~
+~
+0 0 13635
+D3
+
+~
+~
+0 0 13625
+D1
+
+~
+~
+0 0 13643
+S
+#13635
+Meadow~
+  You are in the center of countryside perfection.  Smooth rolling hills
+of soft green grass, a small pond of deep blue, and assorted 'wild'
+flowers placed about the meadows in perfect randomization, all contribute
+to this idyllic scene.  Yes, it is too perfect and contrived and no
+countryside worth the name would stand for it!
+~
+0 0 2
+D0
+
+~
+~
+0 0 13634
+D2
+
+~
+~
+0 0 13636
+D3
+
+~
+~
+0 0 13626
+D1
+
+~
+~
+0 0 13644
+S
+#13636
+Meadow~
+  Green, blue, purple, yellow, orange, all colors seem to be represented
+in the small 'wild' flowers that dot the meadow.  If you bend down to
+sniff one, however, you will soon see that they were chosen for looks and
+not scent.  While the scents are pleasing enough individually, they do
+not mesh at all pleasantly.  A dense blue-green hedge prevents any
+movement to the south.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13635
+D3
+
+~
+~
+0 0 13627
+D1
+
+~
+~
+0 0 13645
+S
+#13637
+Meadow~
+  You are in the corner of a nice green rolling meadow.  Soft green grass
+underfoot, pretty blue-green hedges hemming in the borders, and a nice
+little pond in the center.  Who could ask for anything more picturesque?
+~
+0 0 2
+D2
+
+~
+~
+0 0 13638
+D3
+
+~
+~
+0 0 13628
+S
+#13638
+Meadow~
+  The beautiful green carpet beneath you has been pruned so that each
+blade is the same height as every other blade.  A most exacting task,
+considering the ground is not even, but rolls gently across the breadth
+of the meadow.  A dense blue-green hedge prevents any movement to the
+east.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13637
+D2
+
+~
+~
+0 0 13639
+D3
+
+~
+~
+0 0 13629
+S
+#13639
+Meadow~
+  There is very green grass beneath you, very blue sky above you, and
+small dots of color all over the meadow in impossibly bright hues.  It's
+just as if you had stepped into a child's color book!  A dense blue-green
+hedge makes it impossible to go east.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13638
+D2
+
+~
+~
+0 0 13640
+D3
+
+~
+~
+0 0 13630
+S
+#13640
+Meadow~
+  Soft green grass grows right up to the shore of a small pond.  The pond
+laps idly at the banks, in a very idealistic way.  Dense blue-green
+hedges directly to the east block your movement in that direction.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13639
+D2
+
+~
+~
+0 0 13641
+D3
+
+~
+~
+0 0 13631
+S
+#13641
+Meadow~
+  Soft green grass grows right up to the shore of a small pond.  The pond
+laps idly at the banks, in a very idealistic way.  Dense blue-green
+hedges directly to the east block your movement in that direction.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13640
+D2
+
+~
+~
+0 0 13642
+D3
+
+~
+~
+0 0 13632
+S
+#13642
+Meadow~
+  Soft green grass grows right up to the shore of a small pond.  The pond
+laps idly at the banks, in a very idealistic way.  Dense blue-green
+hedges directly to the east block your movement in that direction.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13641
+D2
+
+~
+~
+0 0 13643
+D3
+
+~
+~
+0 0 13633
+S
+#13643
+Meadow~
+  There is very green grass beneath you, very blue sky above you, and
+small dots of color all over the meadow in impossibly bright hues.  It's
+just as if you had stepped into a child's color book!  A dense blue-green
+hedge makes it impossible to go east.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13642
+D2
+
+~
+~
+0 0 13644
+D3
+
+~
+~
+0 0 13634
+S
+#13644
+Meadow~
+  The beautiful green carpet beneath you has been pruned so that each
+blade is the same height as every other blade.  A most exacting task,
+considering the ground is not even, but rolls gently across the breadth
+of the meadow.  A dense blue-green hedge prevents any movement to the
+east.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13643
+D2
+
+~
+~
+0 0 13645
+D3
+
+~
+~
+0 0 13635
+S
+#13645
+Meadow~
+  You are in the corner of a nice green rolling meadow.  Soft green grass
+underfoot, pretty blue-green hedges hemming in the borders, and a nice
+little pond in the center.  Who could ask for anything more picturesque?
+~
+0 0 2
+D0
+
+~
+~
+0 0 13644
+D3
+
+~
+~
+0 0 13636
+S
+#LAYOUT
+13600 1 384 100 434 150
+13601 1 100 180 150 230
+13602 1 170 180 220 230
+13603 1 243 179 293 229
+13604 1 313 179 363 229
+13605 1 384 180 434 230
+13606 1 452 182 502 232
+13607 1 518 184 568 234
+13608 1 584 186 634 236
+13609 1 652 188 702 238
+13610 1 100 268 150 318
+13611 1 171 268 221 318
+13612 1 243 267 293 317
+13613 1 314 265 364 315
+13614 1 385 267 435 317
+13615 1 452 265 502 315
+13616 1 517 264 567 314
+13617 1 583 265 633 315
+13618 1 651 265 701 315
+13619 1 102 346 152 396
+13620 1 170 347 220 397
+13621 1 243 345 293 395
+13622 1 315 346 365 396
+13623 1 384 346 434 396
+13624 1 452 345 502 395
+13625 1 517 346 567 396
+13626 1 583 346 633 396
+13627 1 652 346 702 396
+13628 1 101 425 151 475
+13629 1 168 424 218 474
+13630 1 241 425 291 475
+13631 1 312 427 362 477
+13632 1 383 428 433 478
+13633 1 452 429 502 479
+13634 1 517 430 567 480
+13635 1 582 432 632 482
+13636 1 651 429 701 479
+13637 1 101 501 151 551
+13638 1 167 500 217 550
+13639 1 239 500 289 550
+13640 1 311 503 361 553
+13641 1 383 503 433 553
+13642 1 451 505 501 555
+13643 1 516 504 566 554
+13644 1 581 506 631 556
+13645 1 648 505 698 555
+~
+#ZONE
+#13600
+Light Menagerie~
+13649 30 2
+* AUTHOR: Stormy
+*                      Room #1000 connect west to hedge maze
+*                      connect from hedge maze east to Room #1000
+*                      I apologize for not knowing the room #, but the room
+*                      in hedge maze this connects to is the east most room
+*                      beyond the fountain.
+*                      Here come the mobs!
+M 0     13608     1     13642    Unicorn in back meadow
+G 1     13600     5          Unicorn horn, wand with mana
+M 0     13606     5     13622    Swan in Pond
+M 0     13606     5     13624    Swan in Pond
+M 0     13606     5     13631    Swan in Pond
+M 0     13606     5     13632    Swan in Pond
+M 0     13606     5     13633    Swan in Pond
+M 0     13600     20     13601    Bunny with kit
+C 1     13601     20     1001    Baby Bunny
+M 0     13609     10     13602    Sheep
+M 0     13602     10     13603    Kitty with kitten
+C 1     13603     20     1003    kitten
+M 0     13610     20     13604    lamb
+M 0     13609     10     13605    Sheep
+M 0     13600     20     13606    Bunny with kit
+C 1     13601     20     1006    Baby Bunny
+M 0     13602     10     13607    Kitty with kitten
+M 1     13603     20     13607    kitten
+M 0     13600     20     13608    Bunny with kit
+C 1     13601     20     1008    Baby Bunny
+M 0     13610     20     13609    lamb
+M 0     13602     10     13610    Kitty with kitten
+C 1     13603     20     1010    kitten
+M 0     13609     10     13611    Sheep
+M 0     13610     20     13612    lamb
+M 0     13600     20     13613    Bunny with kit
+C 1     13601     20     1013    Baby Bunny
+M 0     13604     5     13614    Duck with Duckling
+C 1     13605     10     1014    Duckling
+M 0     13609     10     13615    Sheep
+M 0     13602     10     13616    Kitty with kitten
+C 1     13603     20     1016    kitten
+M 0     13610     20     13617    lamb
+M 0     13600     20     13618    Bunny with kit
+C 1     13601     20     1018    Baby Bunny
+M 0     13610     20     13619    lamb
+M 0     13600     20     13620    Bunny with kit
+C 1     13601     20     1020    Baby Bunny
+M 0     13604     5     13621    Duck with Duckling
+C 1     13605     10     1021    Duckling
+M 0     13602     10     13625    Kitty with kitten
+C 1     13603     20     1003    kitten
+M 0     13610     20     13626    lamb
+M 0     13600     20     13627    Bunny with kit
+C 1     13601     20     1027    Baby Bunny
+M 0     13607     2     13628    Ugly Duckling
+M 0     13610     20     13629    lamb
+M 0     13604     5     13630    Duck with Duckling
+C 1     13605     10     1030    Duckling
+M 0     13604     5     13634    Duck with Duckling
+C 1     13605     10     1034    Duckling
+M 0     13607     2     13635    Ugly Duckling
+M 0     13609     10     13636    Sheep
+M 0     13600     20     13637    Bunny with kit
+C 1     13601     20     1037    Baby Bunny
+M 0     13602     10     13638    Kitty with kitten
+C 1     13603     20     1038    kitten
+M 0     13610     20     13639    lamb
+M 0     13600     20     13640    Bunny with kit
+C 1     13601     20     1040    Baby Bunny
+M 0     13604     5     13641    Duck with Duckling
+C 1     13605     10     1041    Duckling
+M 0     13602     10     13642    Kitty with kitten
+C 1     13603     20     1042    kitten
+M 0     13610     20     13643    lamb
+M 0     13600     20     13644    Bunny with kit
+C 1     13601     20     1044    Baby Bunny
+M 0     13610     20     13645    lamb
+S
