@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/09 04:17:44 $
-*  $Revision: 1.51 $
+*  $Date: 1996/12/09 04:19:03 $
+*  $Revision: 1.52 $
 ************************************************************************* */
 
 #include "config.h"
@@ -41,6 +41,7 @@
 #include "vnum.h"
 #include "utils.h"
 #include "hero.h"
+#include "values.h"
 
 /************************/
 /*** support routines ***/
@@ -346,24 +347,53 @@ void spell_goodberry(byte level, struct char_data *ch, int type,
 void spell_create_water(byte level, struct char_data *ch, int type,
                         struct char_data *victim, struct obj_data *obj)
 {
-  struct obj_data *tmp_obj;
+    struct obj_data *tmp_obj = 0;
+    int		room;
+    
+    assert(ch);
+    assert(level >= 0);
 
-  assert(ch);
-  assert(level >= 0);
+    if(obj)
+    {
+	if(obj->type_flag != ITEM_DRINKCON)
+	{
+	    send_to_char("You can't put water in that.\n\r", ch);
+	    return;
+	}
+	
+	tmp_obj = obj;
 
-  if(!(tmp_obj=make_object(WATER_BARREL, VIRTUAL))) {
-    log ("screwup in create water.");
-    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
-    return;
-  }
+	act("$n waves $s hands over $p.",
+	    TRUE,ch,tmp_obj,0,TO_ROOM);
+	act("You wave your hands over $p.",
+	    FALSE,ch,tmp_obj,0,TO_CHAR);
+	
+	if(tmp_obj->value[2] != LIQ_WATER)
+	    tmp_obj->value[2] = LIQ_SLIME;
+    }
+    else if(!(tmp_obj=make_object(WATER_BARREL, VIRTUAL))) 
+    {
+	log ("screwup in create water.");
+	send_to_char("This spell is experiencing technical difficulty.\n\r", 
+		     ch);
+	return;
+    }
+    else
+    {
+	act("$n waves $s hands and $p suddenly appears.",
+	    TRUE,ch,tmp_obj,0,TO_ROOM);
+	act("You wave your hands and $p suddenly appears.",
+	    FALSE,ch,tmp_obj,0,TO_CHAR);
+	
+	tmp_obj->value[2] =  LIQ_WATER;
 
-  tmp_obj->value[0]=50;
-  tmp_obj->value[1]=MIN(50,level);
-  tmp_obj->value[2]=0; /* water */
-  obj_to_char(tmp_obj,ch);
-
-  act("$n waves $s hands and $p suddenly appears.",TRUE,ch,tmp_obj,0,TO_ROOM);
-  act("You wave your hands and $p suddenly appears.",FALSE,ch,tmp_obj,0,TO_CHAR);
+	obj_to_char(tmp_obj,ch);
+    }
+  
+    room = tmp_obj->value[0] - tmp_obj->value[1];
+    if(level > room)
+	level = room;
+    tmp_obj->value[1] += level;
 }
 
 void spell_succor(byte level, struct char_data *ch, int type,

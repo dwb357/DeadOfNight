@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/11/27 05:57:48 $
-*  $Revision: 1.25 $
+*  $Date: 1996/12/03 20:36:19 $
+*  $Revision: 1.26 $
  */
 
 #include "config.h"
@@ -191,7 +191,7 @@ struct spell_info spell_list[] =
 	  { 0, 8, 0, 0, 0, 0, 0, 0, 0 }},
     { "create water", SPELL_CREATE_WATER, 12, WHILE_STANDING, 5,
 	  cast_create_water, 0,0,
-	  TAR_IGNORE,
+	  TAR_OBJ_INV | TAR_OBJ_OPTION,
 	  { 0, 7, 0, 0, 0, 8, 0, 0, 0 }},
     { "cure blind", SPELL_CURE_BLIND, 12, WHILE_STANDING, 10,
 	  cast_cure_blind, logic_cure_blind, pre_cure_blind,

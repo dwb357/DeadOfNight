@@ -3,8 +3,8 @@
 *  Usage : Spells                                                         *
 *
 *  $Author: dwb $
-*  $Date: 1996/05/22 05:01:54 $
-*  $Revision: 1.8 $
+*  $Date: 1996/06/04 06:56:25 $
+*  $Revision: 1.9 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -289,6 +289,7 @@
 #define TAR_NOTEACH	(1<<16)	 /* not taught by normal guildmasters */
 #define TAR_SONG	(1<<17)	 /* really a song, changes some rules, like
 				    makes TAR_AREA iterate the room */
+#define TAR_OBJ_OPTION  (1<<18)	 /* target obj is optional */
 
 #define SPELL_TYPE_SPELL   0
 #define SPELL_TYPE_POTION  1

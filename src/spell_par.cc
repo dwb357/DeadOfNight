@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/06/07 03:02:13 $
-*  $Revision: 1.21 $
+*  $Date: 1996/11/30 06:02:25 $
+*  $Revision: 1.22 $
  ************************************************************************* */
 
 #include "config.h"
@@ -822,13 +822,14 @@ bool spell_target(struct char_data* ch,
     {
 	*tar_char = ch;
     }
-    else
+    else if (targets < TAR_OBJ_INV)
     {
-	if (targets < TAR_OBJ_INV)
-	    send_to_char("Who should this be done to?\n\r", ch);
-	else
-	    send_to_char("What should this be done to?\n\r", ch);
-
+	send_to_char("Who should this be done to?\n\r", ch);
+	return FALSE;
+    }
+    else if(!IS_SET(targets, TAR_OBJ_OPTION))
+    {
+	send_to_char("What should this be done to?\n\r", ch);
 	return FALSE;
     }
   
@@ -867,8 +868,8 @@ bool spell_target(struct char_data* ch,
 	    return FALSE;
 	}
     }  
-    else if(!*tar_obj)		/* otherwise make sure we're
-				   returning something... */
+    else if(!*tar_obj &&			/* otherwise make sure we're */
+	    !IS_SET(targets, TAR_OBJ_OPTION))	/* returning something... */
     {
 	if (IS_SET(targets, TAR_CHAR_WORLD))
 	    send_to_char("Nobody playing by that name.\n\r", ch);
