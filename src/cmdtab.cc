@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 23:16:50 $
-*  $Revision: 1.85 $
+*  $Date: 2001/02/06 21:38:38 $
+*  $Revision: 1.86 $
  */
 
 #include "config.h"
@@ -462,7 +462,7 @@ struct command_info cmd_list[] = {
    { "bless", 392, WHILE_STANDING | whMounted, do_blessing, 1, 0 },
    { "hrescue", 393, WHILE_STANDING | whFighting, do_heroic_rescue, 1, 0 },
    { "mount", 394, WHILE_STANDING, do_mount, 1, 0 },
-   { "dismount", 395, WHILE_STANDING | whMounted | whFighting, do_mount, 1, 0 },
+   { "dismount", 395, WHILE_RESTING | whMounted | whFighting, do_mount, 1, 0 },
    { "ride", 396, WHILE_STANDING, do_mount, 1, 0 },
    { "doorbash", 397, WHILE_STANDING, do_doorbash, 1, 0 },
    { "auth", 398, WHILE_DEAD, do_auth, 1, GCMD_BASIC },
