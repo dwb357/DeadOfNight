@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1997/03/08 04:47:34 $						  *
-*  $Revision: 1.71 $							  *
+*  $Date: 1997/03/14 08:08:24 $						  *
+*  $Revision: 1.72 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2022,7 +2022,7 @@ void gain_exp(struct char_data *ch, int gain, bool quiet)
 	{
 	    gain = MIN(MaxExpPerKill, gain);
   
-	    if (GET_MAX_LEVEL(ch) <= 10)
+	    if (IS_PC(ch) && (GET_MAX_LEVEL(ch) <= 10))
 		gain *= 2;
 
 	    exp = GET_EXP(ch);
