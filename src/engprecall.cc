@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Author: egreen $
+*  $Date: 1997/03/08 09:08:03 $
+*  $Revision: 1.3 $
 */
 
 #include <stdio.h>
@@ -346,14 +346,14 @@ void pre_fear (struct char_data *ch, struct char_data *vict)
 {
    act("$n exploits hidden terrors with the word 'fear'.",
       TRUE, ch, 0, 0, TO_ROOM);
-   cast_fear(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, ch, 0);
+   cast_fear(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
 }
 
 void pre_turn (struct char_data *ch, struct char_data *vict)
 {
    act("$n repels the undead with the word 'turn'.",
       TRUE, ch, 0, 0, TO_ROOM);
-   cast_turn(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, ch, 0);
+   cast_turn(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
 }
 
 void pre_faerie_fire (struct char_data *ch, struct char_data *vict)
