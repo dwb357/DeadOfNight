@@ -2287,7 +2287,7 @@ A magical device is on the wall here, with slots for coins.~
 P
 atm_machine
 #7611
-diablo black mages hat~
+sherwood black mages hat~
 a black pointy hat~
 A Black Pointy hat lies here.~
 ~
@@ -2301,7 +2301,7 @@ A
 L
 20
 #7612
-diablo loaf bread~
+sherwood loaf bread~
 a loaf of bread~
 A loaf of bread sits here.
 ~
@@ -2312,7 +2312,7 @@ A loaf of bread sits here.
 L
 1
 #7613
-diablo seed cake~
+sherwood seed cake~
 a seed cake~
 A tasty seed cake has been left here.
 ~
@@ -2323,7 +2323,7 @@ A tasty seed cake has been left here.
 L
 1
 #7614
-diablo danish pastry~
+sherwood danish pastry~
 a danish pastry~
 A small danish pastry sits here.
 ~
@@ -2334,7 +2334,7 @@ A small danish pastry sits here.
 L
 1
 #7615
-diablo potion healing~
+potion sherwood healing cure critic~
 a potion of healing~
 A vial with an international white and red label is here.
 ~
@@ -2345,7 +2345,7 @@ A vial with an international white and red label is here.
 L
 1
 #7616
-diablo staff purple black~
+sherwood staff purple black~
 a purple and black staff~
 A purple and black staff has been carelessly left here.
 ~
@@ -2369,7 +2369,7 @@ A scroll of recall is here on the ground.
 L
 1
 #7618
-diablo fountain~
+sherwood fountain~
 a fountain~
 A large fountain is here.
 ~
@@ -2380,7 +2380,7 @@ A large fountain is here.
 P
 fountain
 #7619
-diablo clan board~
+sherwood clan board~
 a bulletin board~
 A board labelled Clan Leaders Board is on the wall.
 ~
@@ -2391,7 +2391,7 @@ A board labelled Clan Leaders Board is on the wall.
 P
 board
 #7620
-diablo silky grey gloves~
+sherwood silky grey gloves~
 some silky grey gloves~
 A pair of silky grey gloves is on the ground. 
 ~
@@ -2429,7 +2429,7 @@ A lovely shot glass with amber liquid sits on the bar.
 1 1 5 0
 1 50 0
 #7623
-diablo earring~
+sherwood earring~
 a black ruby earring~
 A dark stone earring rests on the floor.
 ~
@@ -2442,7 +2442,7 @@ A
 L
 15
 #7624
-diablo member board~
+sherwood member board~
 a bulletin board~
 A board labelled clan member to clan member is here.
 ~
@@ -2586,7 +2586,7 @@ use~
 0 0 0 0
 1 200000 1
 #7637
-diablo sign~
+sherwood sign~
 a sign~
 A large sign hangs on the wall.
 ~
@@ -2673,7 +2673,7 @@ This piece of chicken looks to be quite tasty, and spicy.
 L
 1
 #7645
-lunarians essence light sanc potion~
+potion sanc essence lunarians~
 a phial of the very essence of light~
 This potion looks to contain the very essence of light itself.
 ~
@@ -2682,7 +2682,7 @@ This potion looks to contain the very essence of light itself.
 20 36 0 0
 1 37500 0
 #7646
-lunarians diana touch cure critic potion~
+potion cure critic lunarians diana touch~
 a phial containing the touch of Diana~
 A small phial is here, waiting to be used.
 ~
@@ -2691,7 +2691,7 @@ A small phial is here, waiting to be used.
 20 15 0 0
 1 2500 0
 #7647
-lunarians sea breeze fly potion~
+potion fly lunarians sea breeze~
 a phial of the sea's breeze~
 A small potion, smelling of the sea breeze is here.
 ~
@@ -2700,14 +2700,14 @@ A small potion, smelling of the sea breeze is here.
 20 69 0 0
 1 8500 0
 #7648
-lunarians moonbeam true sight potion~
-a phials of the moons beams~
+potion true sight lunarians moon beams~
+a phial of the moons beams~
 A potion sits here, looking to be trapped moonbeams.
 ~
 ~
 10 81 16385 0
 20 94 0 0
-1 25000 0
+1 35000 0
 #7649
 mystics key vault~
 a mystical key~
@@ -2779,7 +2779,7 @@ A small jug full of a hot, brown liquid sits here.
 ~
 use~
 17 0 1 0
-5 5 12 0
+2 2 1 0
 10 150 0
 #ZONE
 #1
@@ -2897,7 +2897,7 @@ G 1 7644 1000 7623	; spicy chicken
 G 2 7645 25 7623	; sanc potion
 G 3 7646 1000 7623	; cure critic potion
 G 4 7647 50 7623	; fly potion
-G 5 7648 25 7623	; true sight potion
+G 5 7648 15 7623	; true sight potion
 G 6 7617 1000 7623	; scroll of recall
 M 0 7625 1 7698		; shopkeeper kimdo
 G 1 7656 1000 7625	; coffee jug
@@ -2916,8 +2916,8 @@ S
 7655
 0
 0
-0.2
-1
+1.5
+0.5
 2
 10
 0
@@ -2945,8 +2945,8 @@ Thank you for your business!~
 7606
 7612
 7613
-0.9
-1.1
+1.5
+0.5
 0
 0
 0
@@ -2974,8 +2974,8 @@ Here you are %s, that will be %d gold.~
 7620
 7616
 7611
+1.5
 0.5
-1.1
 4
 3
 2
@@ -3003,8 +3003,8 @@ Here you go.  That will be %d.~
 7613
 0
 0
+1.5
 0.5
-1.1
 19
 0
 0
@@ -3032,8 +3032,8 @@ That'll cost you %d.~
 0
 0
 0
+1.5
 0.5
-1.1
 0
 0
 0
@@ -3057,12 +3057,12 @@ Thanks.~
 0
 #7623
 7644
-0
+7645
 7646
 7647
-7648
-1
-0.8
+0
+1.5
+0.5
 19
 2
 10
@@ -3089,9 +3089,9 @@ It's been a pleasure doing business with you.~
 7617
 7646
 7647
-7648
-0.8
-1
+7644
+1.5
+0.5
 19
 2
 10
@@ -3109,7 +3109,7 @@ Thank you, come again!~
 7625
 0
 7698
+0
+9
 21
-8
-0
-0
+24
