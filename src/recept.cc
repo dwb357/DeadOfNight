@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/11/11 09:53:23 $
-*  $Revision: 1.85.2.1 $
+*  $Date: 2002/11/12 11:18:04 $
+*  $Revision: 1.85.2.2 $
 */
 
 #include "system.h"
@@ -857,13 +857,18 @@ bool ChargeRent(char_data* ch) {
     char		buf[256];
     int			gold;
 
-    if(IS_SET(ch->delete_flag, HOUSED)) {
+    if(IS_SET(ch->delete_flag, HOUSED)) 
+    {
         total_rent = 0;
         strncpy(buf, "Char reconnected from check-in",sizeof(buf));
-    } else if(ch->in_room == CRASH_RENT) {
+    }
+    else if(ch->in_room == CRASH_RENT) 
+    {
         total_rent = 0;
         strncpy(buf, "Char reconnecting after crash-rent", sizeof(buf));
-    } else {
+    }
+    else
+    {
         long time_off = time(0) - ch->logon;
         double hours_off = ((double) time_off) / (60. * 60.);
         double days_off = hours_off / 24.;
@@ -880,15 +885,18 @@ bool ChargeRent(char_data* ch) {
 
     gold = GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0);
 
-    if((GET_GOLD(ch) + GET_BANK(ch)) > 10000000) {
+    if((GET_GOLD(ch) + GET_BANK(ch)) > 10000000) 
+    {
         snprintf(buf, sizeof(buf),  "Char has more than 10 mil coins (%ld)",
                  GET_GOLD(ch) + GET_BANK(ch));
         slog(buf);
         WriteToImmort(buf, ch->invis_level);
     }
 
-    if(total_rent > gold) {
-        send_to_char("\007\007You dead beat!  You stiffed me on my rent!\n\r", ch);
+    if(total_rent > gold) 
+    {
+        send_to_char("\007\007You dead beat!  You stiffed me on my rent!\n\r",
+		     ch);
         slog("Char ran out of money in rent");
         WriteToImmort("Char ran out of money in rent", ch->invis_level);
 
@@ -896,18 +904,36 @@ bool ChargeRent(char_data* ch) {
         if(PLUNDER_BANK)
             GET_BANK(ch) = 0;
 
-	// TBD:  Nuke their stuff
+	for(int i = 1 ; i < MAX_WEAR ; ++i)
+	{
+	    obj_data*	obj = unequip_char(ch, i);
+	    if(NULL != obj)
+		extract_obj(obj);
+	}
+
+	while (!ch->carrying.empty())
+	{
+	    obj_data* item = FindObject(ch->carrying.back());
+
+	    if(NULL != item)
+		extract_obj(item);
+	    else 
+		ch->carrying.pop_back();
+	}
+
         return true;
     }
 
-    if(PLUNDER_BANK && total_rent > GET_GOLD(ch)) {
-        GET_GOLD(ch) += GET_BANK(ch);
-        GET_BANK(ch) = 0;
-        send_to_char("Your bank account has been emptied to pay your rent\n\r",
+    GET_GOLD(ch) -= total_rent;
+
+    if(PLUNDER_BANK && GET_GOLD(ch) < 0)
+    {
+	GET_BANK(ch) += GET_GOLD(ch);
+	GET_GOLD(ch) = 0;
+
+	send_to_char("Your rent has been charged to your bank account\n\r",
                      ch);
     }
-
-    GET_GOLD(ch) -= total_rent;
 
     return false;
 }
