@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/05 20:25:00 $
-*  $Revision: 1.37 $
+*  $Date: 1998/10/25 02:29:34 $
+*  $Revision: 1.38 $
 */
 #include "config.h"
 
@@ -559,19 +559,18 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
 	return;
     }
 
-    generic_find(argument, FIND_CHAR_ROOM | FIND_OBJ_INV | FIND_OBJ_ROOM,
-		 ch, &target, &corpse);
-  
-    // force 'em back visible in case they're camouflaged or chameleoned
-    unhide(ch);
-
     // give up any current shape change first
     if (IS_SET(ch->mob_act, ACT_POLYSELF)) 
     {
-	char_data* temp_ch = ch->orig;
-	do_return(ch, "", -1);
-	ch = temp_ch;
+	send_to_char("You should return to your own shape first.\n\r", ch);
+	return;
     }
+
+    // force 'em back visible in case they're camouflaged or chameleoned
+    unhide(ch);
+
+    generic_find(argument, FIND_CHAR_ROOM | FIND_OBJ_INV | FIND_OBJ_ROOM,
+		 ch, &target, &corpse);
 
     if(!corpse && !target) 
     {
