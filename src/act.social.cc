@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:12 $
-*  $Revision: 1.12 $
+*  $Date: 1999/12/13 21:56:18 $
+*  $Revision: 1.13 $
 ************************************************************************* */
 
 #include "config.h"
@@ -260,7 +260,9 @@ void do_insult(COMMAND_ARGS)
 		send_to_char("You feel insulted.\n\r", ch);
 	    }
 	}
-    } else send_to_char("Sure you don't want to insult everybody.\n\r", ch);
+    } else 
+	send_to_char("Surely you don't want to insult everybody.\n\r", 
+		ch);
 }
 
 void kill_pose_messages(void)
