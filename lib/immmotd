@@ -3,13 +3,20 @@
 
 1.  Reminder, if you're seeing this it's changed, so READ it.
 
-2.  New object flag, !LOCATE.  Only thing that has it right now is the
+2.  All clan zones are on hold until further notice, as well as the
+    following: New_Thalos_Shops_Guilds.are, Northern_Roads.are,
+    Tyrsis.are, Dark_Forest.are, Carnival.are, bart.are, Pangaea.are,
+    Pancea_Manor.are, Haon-Dor_II.are, New_Shire.are, Southern_Roads.are.
+    help_table, guilds also.  Please notify Sadis if any of these zones
+    are changed.
+
+3.  New object flag, !LOCATE.  Only thing that has it right now is the
     'quest baggie bag' for hiding quest objects from locate.
 
-3.  where #.keyword has been fixed.
+4.  where #.keyword has been fixed.
 
-4.  Site bans should now be working on numeric addresses, let me know
+5.  Site bans should now be working on numeric addresses, let me know
     if you have any problems with them.
 
-5.  deadedit 0.20 is up now.
+6.  deadedit 0.20 is up now.
 
