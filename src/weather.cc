@@ -5,8 +5,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: sedmonds $							  *
-*  $Date: 2001/09/26 06:10:23 $						  *
-*  $Revision: 1.24 $							  *
+*  $Date: 2001/09/27 23:18:27 $						  *
+*  $Revision: 1.25 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -92,7 +92,7 @@ void another_hour(int mode)
 
 	case 11 :
 	    /* mob in this case is for chars */
-	    if((number(10,45) == 50 ) || DISASTER==1) {
+	    if((number(1,100) == 50 ) || DISASTER==1) {
 		slog("begin Earthquake");
 		send_to_all("The earth starts to shake and rumble...\n\r");
 		send_to_outdoor("You are hit by falling debris from above!\n\r");
@@ -110,7 +110,7 @@ void another_hour(int mode)
 			}
 			else if(!IS_GOD(mob))
 			{
-			    use_hp(mob, number(100, 100));
+			    use_hp(mob, number(10, 45));
 			    update_pos(mob);
 			    if(GET_POS(mob)==POSITION_DEAD) {
 				/* Colorizes earthquake death messages - Sadis 9/25/01 */
