@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/15 19:25:35 $
-*  $Revision: 1.138 $
+*  $Date: 1998/08/23 08:36:24 $
+*  $Revision: 1.139 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1425,10 +1425,12 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	       "\n\rAffecting Spells/Skills:\n\r------------------------\n\r");
 	    for(aff = k->affected; aff; aff = aff->next()) 
 	    {
-		if (IS_SET(spell_by_number(aff->type())->targets, TAR_SKILL))
-		    sb.printf("Skill : '%s'\n\r", spell_name(aff->type()));
-                else
-                    sb.printf("Spell : '%s'\n\r", spell_name(aff->type()));
+		spell_info*	spell = spell_by_number(aff->type());
+
+		sb.printf("%5.5s : '%s'\n\r",
+			  spell ? spell->stype() : "spell?",
+			  spell_name(aff->type()));
+		
 		if(aff->mana_cost())
 		{
 		    struct char_data* caster = aff->caster();
@@ -1438,7 +1440,10 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		}
 		if(aff->duration())
 		{
-		    sb.printf("     Expires in %d hours\n\r", aff->duration());
+		    sb.printf("     Expires in %d %s\n\r", 
+			      aff->duration(),
+			      ((spell && spell->type() == SPELL_TYPE_SONG)
+			       ? "pulses" : "hours"));
 		}
 //		sb.printf("     Save Bonus: %d\n\r", aff->save_bonus);
 		for(i = 0 ; i < aff->count() ; ++i)
