@@ -129,9 +129,7 @@ int ExtraDescEditor::DoCommand(int cmd)
     case cSELECT:
     case cTOGGLE:
 	EditItem(curItem);
-	erase();
-	DrawFrame();
-	DrawItems();
+	Redraw(0);
 	break;
 
     default:

@@ -320,9 +320,7 @@ void RoomListEditor::DoSimulate(void)
 	    
     simulator.Run();
 
-    erase();
-    DrawFrame();
-    DrawItems();
+    Redraw(0);
 }
 
 int CheckCreate(const char* name)

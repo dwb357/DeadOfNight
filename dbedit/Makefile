@@ -8,7 +8,7 @@ SRCS =	main.cc ListEditor.cc 				\
 	Editors.cc Flags.cc Select.cc			\
 	Simulator.cc					\
 	YNDialog.cc					\
-	diku.cc constants.cc CursesW.cc
+	diku.cc constants.cc CursesW.cc misc.cc
 
 HDRS =	edit.h			\
 	diku.h			\
@@ -26,7 +26,8 @@ HDRS =	edit.h			\
 	Simulator.h		\
 	YNDialog.h		\
 	constants.h 		\
-	CursesW.h
+	CursesW.h		\
+	misc.h
 	
 OBJS =	$(SRCS:.cc=.o)
 

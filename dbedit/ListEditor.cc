@@ -62,10 +62,6 @@ int BaseListEditor::DoCommand(int cmd)
 	StartSearch(0);
 	break;
 
-    case cSORT:
-	PickSort();
-	break;
-	
     case cQUIT:
 	return ItemEditor::DoCommand(cmd);
 	break;
@@ -74,18 +70,14 @@ int BaseListEditor::DoCommand(int cmd)
 	CreateItem();
 	curItem = items - 1;
 	SortItems();
-	erase();
-	DrawFrame();
-	DrawItems();
+	Redraw(0);
 	break;
        
     case 'c':
 	CloneItem(curItem);
 	curItem = items - 1;
 	SortItems();
-	erase();
-	DrawFrame();
-	DrawItems();
+	Redraw(0);
 	break;
 	
     case cDELETE_B:
@@ -103,9 +95,7 @@ int BaseListEditor::DoCommand(int cmd)
 	if(curItem >= items)
 	    curItem--;
 	
-	erase();
-	DrawFrame();
-	DrawItems();
+	Redraw(0);
 	break;
 	
     default:
@@ -139,9 +129,7 @@ void BaseListEditor::SelectItem(int item)
 
 	curItem = item;
 	
-	erase();
-	DrawFrame();
-	DrawItems();
+	Redraw(0);
     }
     else if(curItem != item)
     {
@@ -159,10 +147,7 @@ void BaseListEditor::UseItem(int item)
 
     SortItems();
 
-    erase();
-    
-    DrawFrame();
-    DrawItems();
+    Redraw(0);
 }
 
 void BaseListEditor::DrawItem(int item, int high)
@@ -189,10 +174,6 @@ void BaseListEditor::SetSort(SortCriteria crit)
 {
     sort = crit;
     SortItems();
-}
-
-void BaseListEditor::PickSort(void)
-{
 }
 
 void BaseListEditor::StartSearch(int forward)

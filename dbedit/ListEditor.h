@@ -30,7 +30,6 @@ public:
     
 protected:
     int			DoCommand(int cmd);
-    void		PickSort(void);
     
     void		SetSort(SortCriteria crit);
     

@@ -28,6 +28,7 @@ public:
 				   int lines, int cols);
     
 protected:
+    virtual void	Redraw(int force);
     virtual void	DrawFrame(void);
     virtual void	DrawItems(void) = 0;
     virtual void	Save(void) = 0;

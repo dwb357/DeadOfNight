@@ -36,10 +36,12 @@ protected:
     virtual void	Save(void);
     virtual void	Undo(void);
 
+protected:
+    T*			item;
+
 private:
     int			curItem;
     T			saved;
-    T*			item;
     ItemDesc<T>*	list;
     int			count;
 };
@@ -155,10 +157,7 @@ template <class T> int ItemDescEditor<T>::DoCommand(int cmd)
 	{
 	    if((item->*list[curItem].editor)(curItem))
 		SetChanged(1);
-	    touchwin();
-	    erase();
-	    DrawFrame();
-	    DrawItems();
+	    Redraw(1);
 	}
 	break;
 

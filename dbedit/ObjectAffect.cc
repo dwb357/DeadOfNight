@@ -96,9 +96,7 @@ int AffectEditor::DoCommand(int cmd)
     case cSELECT:
     case cTOGGLE:
 	EditItem(curItem);
-	erase();
-	DrawFrame();
-	DrawItems();
+	Redraw(0);
 	break;
 
     default:
@@ -191,9 +189,7 @@ void AffectEditor::EditItem(int item)
 	break;
     }
 
-    erase();
-    DrawFrame();
-    DrawItems();
+    Redraw(0);
 }
 
 

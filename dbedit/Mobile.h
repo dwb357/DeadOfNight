@@ -25,6 +25,8 @@ public:
     Mobile&		operator=(const Mobile& mob);
     
     int			Edit(void);
+    int			Standardize(void);
+    void		Evaluate(void);
     
     VNUM		VNum(void) const	{ return number; }
     const char*		Name(void) const	{ return name; }

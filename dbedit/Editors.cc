@@ -18,6 +18,15 @@ Editor::~Editor(void)
 	free((void*) title);
 }
 
+void Editor::Redraw(int force)
+{
+    if(force)
+	touchwin();
+    erase();
+    DrawFrame();
+    DrawItems();
+}
+
 int Editor::Edit(void)
 {
     cbreak();
@@ -25,10 +34,7 @@ int Editor::Edit(void)
 
     Save();
     
-    erase();
-    DrawFrame();
-
-    DrawItems();
+    Redraw(0);
     
     do
     {
@@ -58,10 +64,7 @@ int Editor::DoCommand(int cmd)
 
     case cREDRAW:
 	::clearok(stdscr, 1);
-	touchwin();
-	erase();
-	DrawFrame();
-	DrawItems();
+	Redraw(1);
 	break;
 	
     }
@@ -180,11 +183,7 @@ int ItemEditor::Items(int i)
 {
     items = i;
 
-    erase();
-    
-    DrawFrame();
-
-    DrawItems();
+    Redraw(0);
 
     return items;
 }

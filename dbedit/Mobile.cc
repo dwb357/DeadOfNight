@@ -4,15 +4,16 @@
 #include "ItemDescEditor.h"
 #include "constants.h"
 #include "diku.h"
+#include "misc.h"
 
 #include <string.h>
 #include <stdlib.h>
 #include <ctype.h>
+#include <math.h>
 
 #define EDIT_COLS	78
 #define EDIT_LINES	21
 
-typedef ItemDescEditor<Mobile>		MobileEditor;
 typedef ItemDesc<Mobile>		MobileItemDesc;
 
 enum
@@ -93,6 +94,19 @@ MobileItemDesc MobileItems[MobileItemCount] =
     
 };
 
+class MobileEditor : public ItemDescEditor<Mobile>
+{
+public:
+    MobileEditor(Mobile* mob) 
+	: ItemDescEditor<Mobile>(mob, mob->Name(),
+				 MobileItems, MobileItemCount,
+				 EDIT_LINES, EDIT_COLS)
+    {
+    };
+
+    int			DoCommand(int cmd);
+};
+
 
 Mobile::Mobile(void)
     : mob_act(action_bits, action_bits_count),
@@ -119,12 +133,10 @@ Mobile::Mobile(void)
     speed = 0;
     
     level = 1;
-    hitroll = 20;
-    armor = 20;
-    
-    damage = strdup("1d8");
+    max_hit = 0;
+    damage = 0;
+    Standardize();
 
-    max_hit = strdup("1d8");
     max_mana = 0;
     max_move = 0;
     
@@ -133,6 +145,9 @@ Mobile::Mobile(void)
 
     sound = 0;
     distant = 0;
+
+    position = 7;
+    def_position = 7;
 
     for(int i = 0 ; i < Mobile::MAX_MOB_PROC ; ++i)
 	procs[i] = 0;
@@ -243,11 +258,103 @@ Mobile::~Mobile(void)
 
 int Mobile::Edit(void)
 {
-    MobileEditor	editor(this, name, 
-			       MobileItems, MobileItemCount,
-			       EDIT_LINES, EDIT_COLS);
+    MobileEditor	editor(this);
 
     return editor.Edit();
+}
+
+int Mobile::Standardize(void)
+{
+    char buf[32];
+
+    switch(level)
+    {
+    case 1:
+	Damage("1d3");	
+	MaxHit("1d4");
+	break;
+    case 2:
+	Damage("1d4");
+	MaxHit("2d5");
+	break;
+    case 3:
+	Damage("1d6");
+	MaxHit("3d6");
+	break;
+    case 4:
+	Damage("4d7");
+	goto damage;
+    case 5:
+	Damage("5d8");
+	goto damage;
+    default:
+    {
+	double hps = level;
+
+	hps = .7322 * hps * hps + 2.5506 * hps - 11.934;
+	hps -= (double) level * 4.5;
+	snprintf(buf, sizeof(buf), "%ldd8+%ld", level, (long) hps);
+	MaxHit(buf);
+    }
+
+    damage:
+    {
+	dword dice = (level + 9) / 10;
+	dword bonus = level - (dice * 9 / 2);
+
+	snprintf(buf, sizeof(buf), "%ldd8+%ld", dice, bonus);
+	Damage(buf);
+	break;
+    }
+
+    }
+
+    hitroll = 21 - level;
+
+    armor = 21 - level;
+
+    speed = (level + 9) / 10;
+    if(speed > 6)
+	speed = 6;
+
+    return 1;
+}
+
+const EVAL_W = 30;
+const EVAL_H = 8;
+
+void Mobile::Evaluate(void)
+{
+    CursesWindow	window(EVAL_H, EVAL_W,
+			       (LINES - EVAL_H) / 2, (COLS - EVAL_W) / 2);
+    double		hp_level;
+    int			use = 0;
+
+    // title/frame
+    window.erase();
+    window.box('|', '-');
+    window.mvaddstr(0, (EVAL_W - strlen(Name())) / 2, Name());
+
+    hp_level = 2.5506 * 2.5506 - 4 * .7322 * (-11.934 - 
+					      DoDieRolls(max_hit, 1));
+    hp_level = -2.5506 + sqrt(hp_level) / 2. / .7322;
+
+    window.mvprintw(1, 2, "Level:           %4d", level);
+    window.mvprintw(2, 2, "Dam:   %-9s %4d", damage, DoDieRolls(damage, 1));
+    window.mvprintw(3, 2, "Hps:   %-9s %4d", max_hit, (int) hp_level);
+    window.mvprintw(4, 2, "AC:    %-9d %4d", armor, 21 - armor);
+    window.mvprintw(5, 2, "ToHit: %-9d %4d", hitroll, 21 - hitroll);
+
+    use = (DoDieRolls(damage, 1) * 3 +
+	   (int) hp_level * 3) / 6;
+
+    window.mvprintw(6, 2, "Use:             %4d", use);
+
+    // get it drawn
+    refresh();
+
+    // wait for acknowledgement
+    window.getch();
 }
 
 void Mobile::Name(const char* n)
@@ -444,12 +551,13 @@ int Mobile::EditNumber(int index)
 {
     long*		val;
     const char*		name;
-    
+    int			rval, old = 0;
+
     switch(index)
     {
     case itemNumber:	val = &number;	name = "VNum";	break;
     case itemSpeed:	val = &speed;	name = "Speed";	break;
-    case itemLevel:	val = &level;	name = "Level";	break;
+    case itemLevel:	val = &level;	name = "Level";	old = level; break;
     case itemHitRoll:	val = &hitroll;	name = "Hit Roll"; break;
     case itemArmor:	val = &armor;	name = "Armor";	break;
     case itemMaxMana:	val = &max_mana;name = "Mana";	break;
@@ -460,9 +568,16 @@ int Mobile::EditNumber(int index)
     default:		return 0;
     }
 
-    NumberEditor	editor(val, name);
+    {
+	NumberEditor	editor(val, name);
 
-    return editor.Edit();
+	rval = editor.Edit();
+    }
+
+    if(rval && (index == itemLevel) && (old == 1))
+	Standardize();
+
+    return rval;
 }
 
 void Mobile::DrawNumber(Editor* win, int index, int high)
@@ -767,4 +882,24 @@ ostream& operator<<(ostream& str, Mobile& mob)
 	str << "F\n" << mob.distant << "~\n";
     
     return str;
+}
+
+int MobileEditor::DoCommand(int cmd)
+{
+    switch(cmd)
+    {
+    case cSTANDARDIZE:	
+	item->Standardize();
+	SetChanged(1);
+	Redraw(0);
+	break;
+    case cEVALUATE:	
+	item->Evaluate();
+	Redraw(0);
+	break;
+    default:
+	return ItemDescEditor<Mobile>::DoCommand(cmd);
+    }
+
+    return 1;
 }
