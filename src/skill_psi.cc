@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:45 $
-*  $Revision: 1.13 $
+*  $Date: 1997/06/10 03:25:59 $
+*  $Revision: 1.14 $
 */
 #include "config.h"
 
@@ -32,6 +32,7 @@
 #include "constants.h"
 #include "util_mem.h"
 #include "spec.h"
+#include "multiclass.h"
 
 /*** psionist skills ***/ 
 
@@ -374,8 +375,12 @@ void do_canibalize (struct char_data *ch, char *argument, int command)
     send_to_char("nice try bozo\n\r", ch);
     return;
   }
-  mana_points = hit_points / 2;
-  
+
+  if(HowManyClasses(ch) > 1)
+      mana_points = hit_points / 2;
+  else
+      mana_points = (hit_points * 3) / 2;
+
   if (GET_HIT(ch) < (hit_points+5)) {
     send_to_char ("You don't have enough physical stamina to canibalize.\n\r",ch);
     return;
