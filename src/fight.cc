@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/19 18:49:24 $
-*  $Revision: 1.80 $
+*  $Date: 1996/04/19 22:41:30 $
+*  $Revision: 1.81 $
 */
 
 #include "config.h"
@@ -444,6 +444,9 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
     if(!ch || !vict)
 	return;
    
+    if(ch->in_room != vict->in_room)
+	return;
+    
     if (affected_by_spell(ch, SKILL_CHAMELEON)) {
       affect_from_char(ch, SKILL_CHAMELEON);
       send_to_char("You reveal yourself...\n\r", ch);
@@ -1448,7 +1451,8 @@ int SetVictFighting(struct char_data *ch, struct char_data *v)
     if (v == ch || 
 	GET_POS(v) <= POSITION_STUNNED || 
 	v->fighting ||
-	ch->attackers >= 6)
+	ch->attackers >= 6 ||
+	ch->in_room != v->in_room)
 	return FALSE;
     
     if(!IS_SET(v->mob_act, ACT_PATTACK))

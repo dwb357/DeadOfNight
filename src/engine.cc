@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/02 03:13:51 $
-*  $Revision: 1.11 $
+*  $Date: 1996/04/22 00:29:05 $
+*  $Revision: 1.12 $
 */
 
 #include "config.h"
@@ -178,7 +178,7 @@ int bestlevel (int spellno)
 
    lvl = LEVEL_RESERVED;
 
-   for (x=1; x<MAX_LEVEL_IND; x++)
+   for (x = 0 ; x <= MAX_LEVEL_IND ; x++)
        if(ability->min_level[x] && ability->min_level[x] < lvl)
 	   lvl = ability->min_level[x];
 
