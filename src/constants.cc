@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/21 07:22:20 $
-*  $Revision: 1.70 $
+*  $Date: 1998/12/27 09:02:27 $
+*  $Revision: 1.71 $
 ************************************************************************* */
 
 #include "config.h"
@@ -414,7 +414,7 @@ const char *drinknames[]=
     "wine",
     "ale",
     "dark ale",
-    "whisky",
+    "whiskey",
     "lemonade",
     "firebreather",
     "local speciality",
