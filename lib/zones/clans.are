@@ -214,6 +214,17 @@ self-defense or the strictest of circumstances.  Examples of
 circumstances which MIGHT be ruled justifiable are the protection of
 other innocents being unjustly persecuted.
 ~
+#7054
+atm machine~
+atm machine~
+An ATM Machine is here, property of the Solarians.
+~
+~
+13 0 0 0
+0 0 0 0
+1000 0 0
+P
+atm_machine
 #ZONE
 #1
 Clan Halls~
@@ -222,6 +233,7 @@ M 0 7050 1 7057		solarian clan guard
 O 0 7051 1 7050		solarian fountain
 O 0 7052 1 7051		solarian board
 O 0 7053 1 7051		solarian rulebook
+O 0 7054 1 7050		solarian atm machine
 D 0 7056 1 2		lock vault door
 D 0 7054 3 2		lock vault door
 S

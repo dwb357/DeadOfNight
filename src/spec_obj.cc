@@ -1,12 +1,13 @@
 /*
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:38 $
-*  $Revision: 1.14 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:23 $
+*  $Revision: 1.15 $
 */
 #include "config.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "structs.h"
 #include "db.h"
@@ -23,6 +24,7 @@
 #include "utility.h"
 #include "periodic.h"
 #include "occur.h"
+#include "recept.h"
 
 /* ********************************************************************
 *  Special procedures for objects                                     *
@@ -448,4 +450,74 @@ int Fountain(struct obj_data* targ, struct char_data *ch,
 	act("$n fills $p with water.", FALSE, ch,obj,0,TO_ROOM);
     }
     return(TRUE);
+}
+
+int atm_machine(struct obj_data* rp, struct char_data *ch,
+		OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    int money;
+  
+    if(type != occurCommand || (cmd != 219 && cmd != 220 && cmd != 221))
+	return FALSE;
+	
+    money = atoi((char *) arg);
+  
+    if (IS_NPC(ch))
+    {
+	send_to_char("We're sorry, but you don't have an account here.\n\r", 
+		     ch);
+	return(TRUE);
+    }
+
+    if (GET_BANK(ch) > GET_MAX_LEVEL(ch)*800000) 
+    {
+	send_to_char("We're sorry, mud law limits deposits to 800k/level.\n\r",
+		     ch);
+	GET_GOLD(ch) += GET_BANK(ch)-GET_MAX_LEVEL(ch)*800000;
+	GET_BANK(ch) = GET_MAX_LEVEL(ch)*800000;
+    }
+
+
+    switch(cmd)
+    {
+    case 219:			// deposit
+	if (money > GET_GOLD(ch))
+	    send_to_char("You can't afford that.\n\r", ch);
+	else if (money <= 0)
+	    send_to_char("User Error\n\r", ch);
+	else if (money + GET_BANK(ch) > GET_MAX_LEVEL(ch)*800000)
+	    send_to_char(
+"We're sorry, mud law limits deposits to 800k/level.\n\r", ch);
+	else {
+	    send_to_char("Thank you.\n\r",ch);
+	    GET_GOLD(ch) = GET_GOLD(ch) - money;
+	    GET_BANK(ch) = GET_BANK(ch) + money;
+	    print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
+	    SaveChar(NULL, ch, ch->in_room, FALSE);
+	}
+	break;
+
+    case 220:			// withdraw
+	if (money > GET_BANK(ch))
+	    send_to_char("You don't have enough in the bank for that!\n\r", 
+			 ch);
+	else if (money <= 0)
+	    send_to_char("User Error\n\r", ch);
+	else if((GET_GOLD(ch)>=2000000) && (GET_TRUST(ch)<=TRUST_SAINT))
+	    send_to_char("You can not possibly carry any more coins!\n\r", ch);
+	else
+	{
+	    send_to_char("Thank you.\n\r",ch);
+	    GET_GOLD(ch) = GET_GOLD(ch) + money;
+	    GET_BANK(ch) = GET_BANK(ch) - money;
+	    print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
+	}
+	break;
+
+    case 221:
+	print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
+	break;
+    }
+
+    return TRUE;
 }

@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1996/09/22 09:38:27 $
-*  $Revision: 1.16 $
+*  $Date: 1996/11/30 06:02:21 $
+*  $Revision: 1.17 $
 */
 
 /*  structures */
@@ -220,6 +220,8 @@ int obj_hero_ring(struct obj_data* targ, struct char_data *ch,
 		  OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int Fountain(struct obj_data* targ,  struct char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int atm_machine(struct obj_data* targ,  struct char_data *ch,
+		OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
     /* rooms */
 int dump(struct room_data* targ, struct char_data *ch,

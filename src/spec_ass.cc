@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/20 17:15:17 $
-*  $Revision: 1.31 $
+*  $Date: 1996/11/30 06:02:22 $
+*  $Revision: 1.32 $
 **************************************************************************/
 
 #include "config.h"
@@ -165,7 +165,8 @@ obj_proc_associations[] =
     MAKE_PROC(Fountain, interestCommand),
     MAKE_PROC(obj_hero_ring, interestCommand),
     MAKE_PROC(soap, interestCommand),
-    MAKE_PROC(nodrop, interestCommand)
+    MAKE_PROC(nodrop, interestCommand),
+    MAKE_PROC(atm_machine, interestCommand)
     };
 const int	obj_proc_count = (sizeof(obj_proc_associations) /
 				  sizeof(*obj_proc_associations));
