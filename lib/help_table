@@ -3066,23 +3066,35 @@ are ignored.  To remove a freeze the command is the same as to place it.
 these are as follows.
 
 1) Level restrictions on items 
-  You have to be of at least the level 5 below the level of the item and
-also satisfy any level restrictions directly specified.
+  You have to be 5 levels below the level of the item or higher and also
+satisfy any level restrictions directly specified in order to wear the
+item.
 
 2) Class restrictions
   These are listed as a set of classes which may not use the item, if
 you have any class not listed you can use it.  An exception takes place
-if the item is labeled ONLY-CLASS.  In this special case all of your
-classes must be of those listed.
+if the item is labeled ONLY-CLASS.  In this special case you will be
+unable to use the item if you have any classes other then those listed.  
+For example, an item that is restricted as !mage !cleric !druid ONLY
+could not be used by a mage/thief but could be used by a mage or
+mage/cleric.
 
-3) Allignment restrictions
-  For these restrictions your allignment must not be of any listed in
+3) Alignment restrictions
+  For these restrictions your current alignment must not be listed in
 order to wear the item.  If an item is restricted !GOOD you must be
 either evil (-1000 to -350) or neutral (-349 to 349).
 
 4) Gender restrictions
-  Straightforward, your gender may not be listed in the restrictions if
+  Straightforward; your gender may not be listed in the restrictions if
 you wish to wear the item.
+
+5) Race restrictions
+  Vampires, being undead abominations, are therefore unable to wear
+items that are blessed.  Bless is not techically a restriction, and will
+not be found listed with the other restrictions - it is a property of
+the item, and will be listed with other properties such as MAGIC, RARE
+or BRITTLE.  All items tanned by rangers or druids will automatically be
+blessed.
  
 See Also:  GROUP, EQUIPMENT, WEAR, WIELD, LEVELS, IDENTIFY
 #
