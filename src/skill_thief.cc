@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.53 $
+*  $Date: 2002/05/20 22:20:27 $
+*  $Revision: 1.54 $
 */
 #include "system.h"
 
@@ -678,6 +678,8 @@ void do_hide(COMMAND_ARGS) {
     act("You try to conceal yourself as best as possible...",TRUE,ch,0,0,TO_CHAR);
     if (number(1,101) <= (ch->skills[SKILL_HIDE].learned - mod))
         SET_BIT(ch->affected_by, AFF_HIDE);
+    else
+	LearnFromMistake(ch, SKILL_HIDE, TRUE);
 }
 
 void do_sneak(COMMAND_ARGS) {
@@ -708,6 +710,8 @@ void do_sneak(COMMAND_ARGS) {
     act("You try to move as silently as possible...",TRUE,ch,0,0,TO_CHAR);
     if (number(1,101) <= (ch->skills[SKILL_SNEAK].learned - mod))
         SET_BIT(ch->affected_by, AFF_SNEAK);
+    else
+	LearnFromMistake(ch, SKILL_SNEAK, TRUE);
 }
 
 int search_object(char_data* ch, obj_data* obj, int chance);
