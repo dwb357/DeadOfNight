@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/03/26 22:13:00 $
-*  $Revision: 1.35 $
+*  $Date: 1997/05/30 05:10:45 $
+*  $Revision: 1.38 $
 **************************************************************************/
 
 #include "config.h"
@@ -61,6 +61,7 @@ mob_proc_associations[] =
     MAKE_PROC(bounty_hunter, interestIdle),
     MAKE_PROC(BreathWeapon, interestCombat | interestFume),
     MAKE_PROC(CarrionCrawler, interestCombat | interestFume),
+    MAKE_PROC(caster_for_hire, interestCommand),
     MAKE_PROC(citizen, interestCombat),
     MAKE_PROC(cityguard, interestCombat | interestIdle),
     MAKE_PROC(cleric_guildmasters, interestGM),
