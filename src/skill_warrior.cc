@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:31:37 $
+*  $Revision: 1.67 $
 */
 #include "system.h"
 
@@ -1139,11 +1139,11 @@ void do_compare(COMMAND_ARGS) {
     else
         send_to_char("You think they'd serve you equally well.\n\r", ch);
 
-    if(item1->affected[0].location != 0)
+    if(item1->affected.size() != 0)
         act("$p seems to have some magical properties.",
             FALSE, ch, item1, NULL, TO_CHAR);
 
-    if(item2->affected[0].location != 0)
+    if(item2->affected.size() != 0)
         act("$p seems to have some magical properties.",
             FALSE, ch, item2, NULL, TO_CHAR);
 }
