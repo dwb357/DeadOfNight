@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/27 03:38:31 $
-*  $Revision: 1.71 $
+*  $Date: 1999/01/31 06:04:55 $
+*  $Revision: 1.72 $
  */
 
 #include "config.h"
@@ -324,8 +324,8 @@ struct command_info cmd_list[] = {
   { "dispel", 252, WHILE_RESTING | whMounted, do_dispel, 1, 0 },
   { "leeches", 253, WHILE_SLEEPING | whMounted, do_ongoing_mana, 1, 0 },
   { "create", 254, WHILE_STANDING | whMounted, do_create, 1, GCMD_EDIT },
-  { "consecrate", 255, WHILE_STANDING, do_consecrate, 35, 0 },
-  { "desecrate", 256, WHILE_STANDING, do_desecrate, 35, 0 },
+  { "consecrate", 255, WHILE_STANDING, do_consecrate, 1, 0 },
+  { "desecrate", 256, WHILE_STANDING, do_desecrate, 1, 0 },
   { "vis", 257, WHILE_RESTING | whMounted, do_invis, 1, 0 },
   { "split", 258, WHILE_RESTING | whMounted | whFighting, do_split, 1, 0 },
   { "spells", 259, WHILE_SLEEPING | whMounted | whFighting, do_myspells, 1, 0 },
