@@ -1,3 +1,116 @@
+#MOBILES
+#10792
+dwarven miner~
+a dwarven miner~
+The dwarven worker wanders around tapping the walls with his pick.
+~
+  The dwarven worker is grimy. His beard stretches halfway down his body
+and is gray with dust. You  wonder how long its been since he's had a
+bath. He is wearing a sturdy pair of trousers and a thick leather jacket.
+He totally ignores your presence.
+~
+72 262916 500 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 15436 0 2
+7 7 4 32 262144 64
+S
+Screams 'BANZAI!!, ATTACK!, SPOON!'
+~
+F
+
+~
+#10793
+dwarven foreman~
+the dwarven foreman~
+The dwarven foreman stands over his desk poring over maps.
+~
+  This dwarf is cleaner than the rest, but by the reek of him he hasn't
+had a bath in awhile either. He's got a compass and a sextant in his
+pocket, as well as the almost prerequisite pick.
+~
+2 262788 500 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 23145 0 2
+7 7 4 0 2176 0
+S
+
+~
+F
+
+~
+#10794
+ore rock mimic~
+the mimic~
+A funny black rock rests here half buried in the dirt.
+~
+  This rock is metallic and parts of it are smooth and shiny. You wonder
+what it could be made of.
+~
+2 294912 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 9
+7 7 3 2064 0 128
+S
+
+~
+F
+
+~
+#OBJECTS
+#10792
+pick axe~
+the pick~
+A pick-axe lies in the dust.
+~
+~
+5 570425348 24577 1344274497
+0 6 6 0
+25 40000 100000
+A
+40 3
+A
+2 -2
+A
+1 2
+E
+pick axe pickaxe pick-axe tool~
+  This pick-axe looks serviceable and durable. Its wooden handle
+smoothed by years of use.
+~
+L
+50
+#10793
+ore rock~
+a metallic rock~
+A funny black rock rests here half buried in the dirt. 
+~
+  This rock is metallic and parts of it are smooth and shiny. You wonder
+what it could be made of.
+~
+8 33619976 16385 268436475
+0 0 0 0
+40 0 -1
+E
+ore rock~
+  This rock is metallic and parts of it are smooth and shiny. You wonder what it could be made of.~
+L
+50
+#10794
+compass~
+the compass~
+A shiny metal object lies abandoned on the floor.
+~
+~
+11 0 16384 0
+0 0 0 0
+5 80000 100000
+A
+39 50
+E
+compass~
+The compass looks like it would be very useful helping you find things.~
+L
+60
 #ROOMS
 #10792
 The mine entrance~
@@ -864,119 +977,6 @@ D3
 P
 forge
 S
-#MOBILES
-#10792
-dwarven miner~
-a dwarven miner~
-The dwarven worker wanders around tapping the walls with his pick.
-~
-  The dwarven worker is grimy. His beard stretches halfway down his body
-and is gray with dust. You  wonder how long its been since he's had a
-bath. He is wearing a sturdy pair of trousers and a thick leather jacket.
-He totally ignores your presence.
-~
-72 262916 500 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 15436 0 2
-7 7 4 32 262144 64
-S
-Screams 'BANZAI!!, ATTACK!, SPOON!'
-~
-F
-
-~
-#10793
-dwarven foreman~
-the dwarven foreman~
-The dwarven foreman stands over his desk poring over maps.
-~
-  This dwarf is cleaner than the rest, but by the reek of him he hasn't
-had a bath in awhile either. He's got a compass and a sextant in his
-pocket, as well as the almost prerequisite pick.
-~
-2 262788 500 A 5
-60 -20 -20 60d8+2507 6d8+33
--1 23145 0 2
-7 7 4 0 2176 0
-S
-
-~
-F
-
-~
-#10794
-ore rock mimic~
-the mimic~
-A funny black rock rests here half buried in the dirt.
-~
-  This rock is metallic and parts of it are smooth and shiny. You wonder
-what it could be made of.
-~
-2 294912 0 A 5
-55 -20 -20 55d8+2095 6d8+28
--1 0 0 9
-7 7 3 2064 0 128
-S
-
-~
-F
-
-~
-#OBJECTS
-#10792
-pick axe~
-the pick~
-A pick-axe lies in the dust.
-~
-~
-5 570425348 24577 1344274497
-0 6 6 0
-25 40000 100000
-A
-40 3
-A
-2 -2
-A
-1 2
-E
-pick axe pickaxe pick-axe tool~
-  This pick-axe looks serviceable and durable. Its wooden handle
-smoothed by years of use.
-~
-L
-50
-#10793
-ore rock~
-a metallic rock~
-A funny black rock rests here half buried in the dirt. 
-~
-  This rock is metallic and parts of it are smooth and shiny. You wonder
-what it could be made of.
-~
-8 33619976 16385 268436475
-0 0 0 0
-40 0 -1
-E
-ore rock~
-  This rock is metallic and parts of it are smooth and shiny. You wonder what it could be made of.~
-L
-50
-#10794
-compass~
-the compass~
-A shiny metal object lies abandoned on the floor.
-~
-~
-11 0 16384 0
-0 0 0 0
-5 80000 100000
-A
-39 50
-E
-compass~
-The compass looks like it would be very useful helping you find things.~
-L
-60
 #ZONE
 #10792
 Dwarven Mine~
@@ -985,8 +985,6 @@ Dwarven Mine~
 L 0     10792     100
 L 0     10793     50
 L 0     10794     100
-M 0     10792     50     10796
-E 1     10792     0     16
 M 0     10794     10     10801
 M 0     10794     10     10814
 M 0     10794     10     10832
@@ -995,26 +993,27 @@ M 0     10794     10     10819
 M 0     10794     10     10842
 M 0     10794     10     10796
 M 0     10794     10     10825
-M 0     10792     50     10841
+M 0     10792     10     10811
 E 1     10792     0     16
-M 0     10792     50     10836
-E 1     10792     0     16
-M 0     10792     50     10831
-E 1     10792     0     16
-M 0     10792     50     10826
-E 1     10792     0     16
-M 0     10792     50     10821
-E 1     10792     0     16
-M 0     10792     50     10816
-E 1     10792     0     16
-M 0     10792     50     10811
-E 1     10792     0     16
-M 0     10792     50     10806
+M 0     10792     10     10806
 E 1     10792     1     16
+M 0     10792     10     10841
+E 1     10792     0     16
+M 0     10792     10     10796
+E 1     10792     0     16
+M 0     10792     10     10836
+E 1     10792     0     16
+M 0     10792     10     10831
+E 1     10792     0     16
+M 0     10792     10     10826
+E 1     10792     0     16
+M 0     10792     10     10821
+E 1     10792     0     16
+M 0     10792     10     10816
+E 1     10792     0     16
+M 0     10792     10     10842
+E 1     10792     0     16
 M 0     10793     1     10842
 E 1     10792     0     16
 E 2     10794     0     17
-M 0     10792     50     10842
-E 1     10792     0     16
 S
-#SHOPS
