@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/12/15 17:32:27 $
-*  $Revision: 1.3 $
+*  $Date: 1996/01/08 07:11:33 $
+*  $Revision: 1.4 $
 */
 
 #ifndef VNUM_H
@@ -101,5 +101,7 @@
 #define	ROOM_STORAGE	3
 #define ROOM_RECALL	3001
 #define ROOM_PORTAL	3001
+
+#define	MOB_UNDEAD	32000	// not really in tinyworld.mob...
 
 #endif
