@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/06/22 07:39:16 $
-*  $Revision: 1.192 $
+*  $Date: 2002/07/27 06:34:47 $
+*  $Revision: 1.193 $
 ************************************************************************* */
 
 #include "system.h"
@@ -668,7 +668,9 @@ void do_trans(COMMAND_ARGS) {
     } else			/* Trans All */ {
         EACH_DESCRIPTOR(i) {
             char_data* tmp_char = FindChar(i->character);
-            if (tmp_char && tmp_char != ch && i->connected == CON_PLAYING) {
+            if (!tmp_char || (GET_TRUST(ch) < GET_TRUST(tmp_char))) 
+                continue;
+            if (tmp_char != ch && i->connected == CON_PLAYING) {
                 victim = tmp_char;
                 act("$n disappears with a loud bang!", FALSE, victim, 0, 0, TO_ROOM);
                 target = ch->in_room;
@@ -3946,21 +3948,7 @@ void do_wizlock(COMMAND_ARGS) {
         send_to_char("Usage: wizlock <level>|on|off\n\r", ch);
 }
 
-void do_bolt(COMMAND_ARGS) {
-    char	name[MAX_INPUT_LENGTH];
-    char_data*	victim;
-
-    argument = one_argument(argument, name);
-    if(!*name) {
-        send_to_char("Bolt who?\n\r", ch);
-        return;
-    }
-
-    if((victim = get_char_vis_world(ch, name, NULL)) == NULL) {
-        send_to_char("You can't seem to find them.\n\r", ch);
-        return;
-    }
-
+void bolt_target(char_data* ch, char_data* victim) {
     if(GET_TRUST(victim) > GET_TRUST(ch) ||
        ((GET_TRUST(victim) == GET_TRUST(ch)) && (number(1, 2) == 1))) {
         act("They carelessly return your lightning bolt.",
@@ -3969,7 +3957,7 @@ void do_bolt(COMMAND_ARGS) {
             FALSE, ch, NULL, victim, ACT_TO_ROOM | ACT_TO_WORLD | ACT_TO_ZONE);
         act("$n throws a lightning bolt which you casually return.",
             FALSE, ch, NULL, victim, TO_VICT);
-
+            
         GET_HIT(ch) = 1;
         GET_MANA(ch) = 1;
         GET_MOVE(ch) = 1;
@@ -3984,5 +3972,36 @@ void do_bolt(COMMAND_ARGS) {
         GET_HIT(victim) = 1;
         GET_MANA(victim) = 1;
         GET_MOVE(victim) = 1;
+    }
+}
+
+void do_bolt(COMMAND_ARGS) {
+    char	name[MAX_INPUT_LENGTH];
+    char_data*	victim;
+
+    argument = one_argument(argument, name);
+    if(!*name) {
+        send_to_char("Bolt who?\n\r", ch);
+        return;
+    }
+
+    if (str_cmp("all", name)) {
+
+        if((victim = get_char_vis_world(ch, name, NULL)) == NULL) {
+            send_to_char("You can't seem to find them.\n\r", ch);
+            return;
+        }
+        bolt_target(ch, victim);
+
+    } else if (GET_TRUST(ch)>=TRUST_LORD){
+        descriptor_data* i;
+        EACH_DESCRIPTOR(i) {
+            char_data* tmp_char = FindChar(i->character);
+            if (tmp_char && CAN_SEE(ch,tmp_char))
+                bolt_target(ch, tmp_char);
+        }
+        END;
+    } else {
+        send_to_char("Oh no you don't!\n\r", ch);
     }
 }
