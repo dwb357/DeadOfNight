@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/02 23:38:30 $
-*  $Revision: 1.35 $
+*  $Date: 1999/01/03 08:08:22 $
+*  $Revision: 1.36 $
 */
 
 #include "config.h"
@@ -64,6 +64,9 @@ static int var_invis(struct char_data* ch,
 static int var_trust(struct char_data* ch,
 		     struct char_data* vict,
 		     Variable* var, char* arg);
+static int var_flee(struct char_data* ch,
+		    struct char_data* vict,
+		    Variable* var, char* arg);
 
 #define	OFFSET_OF(field, type)	((long) &((type*) 0)->field)
 #define	ADDR_OF(ptr, off, type)	((type) ((long) (ptr) + off))
@@ -117,7 +120,7 @@ Variable Variables[] =
 	PLR_WIMPY
     },
     {	"flee",		"Hit point threshold for wimpy",
-	vtWord,		CHAROFF(flee),		1,	0,	NULL,	0
+	vtWord,		CHAROFF(flee),		1,	0,	var_flee,
     },
     {	"display",	"display hp, man, move in prompt",
 	vtFlag,		CHAROFF(flags),		0,	0,	NULL,
@@ -580,3 +583,24 @@ static int var_trust(struct char_data* ch,
 
     return 1;
 }
+
+static int var_flee(struct char_data* ch,
+		     struct char_data* vict,
+		     Variable* var, char* arg)
+{
+    int		flee = atoi(arg);
+    int		hp = GET_MAX_HIT(vict) / 3;
+
+    if(flee < 0)
+	flee = 0;
+    else if(flee > hp)
+    {
+	print_ch(ch, "flee must be between 0 and %d\n\r", hp);
+	flee = hp;
+    }
+
+    vict->flee = flee;
+
+    return 1;
+}
+

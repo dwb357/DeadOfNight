@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/23 07:15:01 $
-*  $Revision: 1.100 $
+*  $Date: 1999/01/25 02:49:07 $
+*  $Revision: 1.101 $
  */
 
 
@@ -1071,6 +1071,10 @@ int read_player(char_data* ch, FILE* fp, int flags)
     SET_MOB_LEVEL(ch);
     SetRacialAttribs(ch);
     SetClassAttribs(ch);
+
+    // limit flee to 1/3rd of hps
+    if(ch->flee > GET_MAX_HIT(ch) / 3)
+	ch->flee = GET_MAX_HIT(ch) / 3;
 
     {
 	int armor = default_ac(ch);
