@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/05/11 07:19:27 $
-*  $Revision: 1.43 $
+*  $Date: 2002/05/18 17:23:29 $
+*  $Revision: 1.43.2.1 $
 */
 
 #include "config.h"
@@ -480,7 +480,7 @@ void game_loop(int s) {
                 } else
                     point->prompt_timer = 3;
 
-                if (point->str || point->sstr) {
+                if (point->sstr) {
                     ring_log(0, "add input: %s: \"%s\"\n", STATE_NAME(point), comm);
                     string_add(point, comm);
                 } else if (point->connected == CON_PLAYING) {
@@ -512,7 +512,7 @@ void game_loop(int s) {
             if(point->prompt_timer < 0)
                 continue;
             if(point->prompt_timer-- == 0) {
-                if ((point->str || point->sstr) && !point->showstr_point)
+                if ((point->sstr) && !point->showstr_point)
                     editor_prompt(point);
                 else if (point->connected == CON_PLAYING) {
                     if (point->showstr_point)
