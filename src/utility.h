@@ -2,9 +2,9 @@
 #define UTILITY_H
 
 /*
-*  $Author: dwb $
-*  $Date: 1998/07/19 03:41:10 $
-*  $Revision: 1.26 $
+*  $Author: dwbx $
+*  $Date: 1998/07/23 03:36:12 $
+*  $Revision: 1.27 $
 */
 
 void slog(const char* str);
@@ -42,7 +42,7 @@ int IsAnimal(struct char_data* ch);
 int IsUndead(struct char_data* ch);
 int IsExtraPlanar(struct char_data* ch);
 int ObjVnum(struct obj_data* o);
-void LearnFromMistake(struct char_data* ch, int sknum, int silent);
+int LearnFromMistake(struct char_data* ch, int sknum, int silent);
 int CheckMeditating(struct char_data* s);
 char in_group(struct char_data* ch, struct char_data* ch2);
 int IsImmune(struct char_data* ch, int bit);

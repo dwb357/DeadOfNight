@@ -3,9 +3,9 @@
 *  Usage: Utility procedures                                              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: dwbx $							  *
-*  $Date: 1998/07/23 07:11:31 $						  *
-*  $Revision: 1.101 $							  *
+*  $Author: dwb $							  *
+*  $Date: 1998/08/02 21:12:45 $						  *
+*  $Revision: 1.102 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -353,37 +353,41 @@ int DoPsiSaveCheck(struct char_data *vict)
 
 /* The following function relates to the learning of skills by use -Rob */
 
-void LearnFromMistake(struct char_data *ch, int sknum, int silent)
+int LearnFromMistake(struct char_data *ch, int sknum, int silent)
 {
     spell_info*	info = spell_by_number(sknum);
     int		max = IS_SET(info->targets, TAR_SKILL) ? MaxSkill : MaxSpell;
     
-    if (!ch->skills) return;
+    if (!ch->skills) return false;
 
-    if (!IS_PC(ch)) return;
+    if (!IS_PC(ch)) return false;
 
     max -= RacialLearnModifier(ch, sknum);
     
-    if (ch->skills[sknum].learned < max && ch->skills[sknum].learned > 0) 
+    if (ch->skills[sknum].learned >= max || ch->skills[sknum].learned == 0) 
+	return false;
+
+    if (number(1, 101) <= (ch->skills[sknum].learned 
+			   + RacialLearnModifier(ch, sknum)))
+	return false;
+
+    if (!silent)
+	send_to_char("You suddenly feel more insightful.\n\r",ch);
+
+    if(GET_RACE(ch) == RACE_HUMAN)
+	ch->skills[sknum].learned += 2;
+    else
+	ch->skills[sknum].learned += 1;
+
+    if (ch->skills[sknum].learned >= max)
     {
-	if (number(1, 101) > (ch->skills[sknum].learned 
-                              + RacialLearnModifier(ch, sknum)))
-	{
-	    if (!silent)
-		send_to_char("You suddenly feel more insightful.\n\r",ch);
-	    if(GET_RACE(ch) == RACE_HUMAN)
-		ch->skills[sknum].learned += 2;
-	    else
-		ch->skills[sknum].learned += 1;
-	}
-	if (ch->skills[sknum].learned >= max)
-	{
-	    ch->skills[sknum].learned = max;
-	    if(!silent)
-		send_to_char("You feel that you are learned in this area!\n\r",
-			     ch);
-	}
-    }   
+	ch->skills[sknum].learned = max;
+	if(!silent)
+	    send_to_char("You feel that you are learned in this area!\n\r",
+			 ch);
+    }
+
+    return true;
 }
 
 
