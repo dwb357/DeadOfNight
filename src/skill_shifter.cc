@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/23 04:24:46 $
-*  $Revision: 1.31 $
+*  $Date: 1998/07/23 04:26:21 $
+*  $Revision: 1.32 $
 */
 #include "config.h"
 
@@ -470,18 +470,19 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 	return NULL;
     }
 
+    if((mob = make_mobile(corpse->char_vnum, VIRTUAL)) == NULL)
+    {
+	send_to_char("This spell is experiencing technical problems.\n\r", ch);
+	return NULL;
+    }
+
     if (GET_MAX_LEVEL(mob)>GET_MAX_LEVEL(ch)) 
     {
 	send_to_char("Your skill is not yet great enough.\n\r", ch);
 	act("$n attempts to shift but is not powerful enough.",
 	    TRUE,ch,0,0,TO_ROOM);
 	charge_mana(ch, SKILL_SHIFT, FALSE);
-	return NULL;
-    }
-
-    if((mob = make_mobile(corpse->char_vnum, VIRTUAL)) == NULL)
-    {
-	send_to_char("This spell is experiencing technical problems.\n\r", ch);
+	extract_char(mob);
 	return NULL;
     }
 
@@ -499,7 +500,7 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 
 	LearnFromMistake(ch, SKILL_SHIFT, 0);
 
-	extract_mob(mob);
+	extract_char(mob);
 
 	return NULL;
     }
