@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/04/03 03:39:20 $
-*  $Revision: 1.72 $
+*  $Author: dwb $
+*  $Date: 1996/04/06 22:07:46 $
+*  $Revision: 1.73 $
 */
 
 #include "config.h"
@@ -2141,6 +2141,9 @@ int CalcThaco(struct char_data *ch, struct obj_data* wpn)
 
     if(GET_POS(ch) != POSITION_STANDING)
 	calc_thaco += 4;
+
+    if(IS_SET(ch->affected_by, AFF_BLIND))
+	calc_thaco += 4;
   
     return(calc_thaco);
 }
@@ -2177,6 +2180,9 @@ int HitOrMiss(struct char_data *ch, struct char_data *victim, int calc_thaco)
        return (1);
      }
 
+  if(IS_SET(victim->affected_by, AFF_BLIND))
+      calc_thaco -= 4;
+  
   diceroll  = number(1,40 /*30*/); /* a little more random */
   victim_ac = (GET_AC(victim)+dex_app[GET_DEX(victim)].defensive)/10;
   if(GET_POS(victim) != POSITION_STANDING)
