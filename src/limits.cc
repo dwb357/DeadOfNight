@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:00 $
-*  $Revision: 1.8 $
+*  $Date: 1997/10/03 03:40:23 $
+*  $Revision: 1.9 $
  ************************************************************************* */
 
 #include "config.h"
@@ -116,7 +116,7 @@ int move_limit(struct char_data *ch)
     if (IS_PC(ch))
 	max = 100 + age(ch).year + GET_MAX_LEVEL(ch);
     else
-	max = ch->max_move;
+	max = GET_MAX_LEVEL(ch);
 
     if (IsRideable(ch))
 	max *= 2;
@@ -133,10 +133,7 @@ int move_limit(struct char_data *ch)
 
 int IsRideable( struct char_data *ch)
 {
-    if (IS_SET(ch->mob_act, ACT_STEED))
-      return (TRUE);
-
-    return (FALSE);
+    return IS_SET(ch->mob_act, ACT_STEED);
 }
 
 void use_mana(struct char_data* ch, int mana)
