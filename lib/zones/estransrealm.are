@@ -250,9 +250,9 @@ it.
 -1 30000 0 39
 7 7 3 0 1314144 2
 P
-blocker up
-P
 RustMonster
+P
+blocker all up
 S
 
 ~
@@ -1278,7 +1278,6 @@ D 0     12918     3     1
 *
 M 0     12909     1     12928    Turtle Warrior
 E 1     12917     10     16    Equiping warrior with nunchaku
-E 2     12918     10     21    Equiping warrior with mask
 M 0     12912     1     12931    blobby thing on top of tower
 M 0     12910     1     12929    Spider Man
 E 1     12919     20     5    Equiping with tights

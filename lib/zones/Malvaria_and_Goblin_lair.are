@@ -747,6 +747,58 @@ S
 F
 
 ~
+#9341
+giant~
+a giant~
+A giant looms over you.
+~
+Well, he's big - gigantic, really.  He could squash you with one
+misplaced step.  But you know what they say, the bigger they are...
+~
+64 0 -500 A 1
+15 6 6 15d8+123 2d8+6
+-1 1023 0 20
+7 7 1
+S
+
+~
+F
+
+~
+#9342
+giantess giant female~
+a giantess~
+A female giant nearly brushes her head on the ceiling.
+~
+What a woman!
+~
+64 0 -450 A 1
+12 9 9 12d8+70 2d8+3
+-1 1921 0 20
+7 7 2
+S
+
+~
+F
+
+~
+#9343
+giant child~
+a giant child~
+A young giant plays with a ball the size of a horse.
+~
+He may be a child, but he's still bigger than your average half-orc.
+~
+64 0 -351 A 0
+8 13 13 8d8+19 1d8+4
+-1 650 0 20
+7 7 0
+S
+
+~
+F
+
+~
 #OBJECTS
 #9300
 knife razor sharp~
@@ -1675,7 +1727,7 @@ To the west, the slope rises rapidly into the mountains, while to the
 east, it levels off as it approaches a valley deep in the heart of the
 Eastern mountains.  To the north, you can see a huge cave entrance. 
 ~
-66 0 5
+66 4 5
 D0
 ~
 ~
@@ -2244,7 +2296,7 @@ of debris, or trash.  The cave continues to the east, and there is large
 tunnel to the north, and a mountain trail lies to the south.  You smell
 something cooking from inside the cave, it smells rather good. 
 ~
-66 13 0
+66 9 0
 D0
 ~
 ~
@@ -2953,15 +3005,15 @@ S
 9303 1 1100 500 1150 550
 9304 1 1100 700 1150 750
 9305 1 1100 900 1150 950
-9306 1 900 900 950 950
+9306 1 899 900 949 950
 9307 3 1500 1700 1550 1750
-9308 3 1300 1700 1350 1750
-9309 3 1300 1900 1350 1950
-9310 3 1100 1900 1150 1950
+9308 3 1284 1699 1334 1749
+9309 3 1284 1823 1334 1873
+9310 3 1100 1821 1150 1871
 9311 3 1100 2100 1150 2150
 9312 3 900 1900 950 1950
 9313 3 700 2300 750 2350
-9314 3 700 1900 750 1950
+9314 3 699 1900 749 1950
 9315 3 500 1900 550 1950
 9316 3 500 2100 550 2150
 9317 3 300 2100 350 2150
@@ -2970,26 +3022,26 @@ S
 9320 3 300 2700 350 2750
 9321 1 490 2500 540 2550
 9322 3 300 2900 350 2950
-9323 3 499 2900 549 2950
+9323 3 498 2900 548 2950
 9324 3 700 2900 750 2950
 9325 3 900 2900 950 2950
 9326 3 900 2700 950 2750
 9327 3 900 3100 950 3150
-9328 3 1100 3100 1150 3150
+9328 3 1099 3100 1149 3150
 9329 3 1100 3300 1150 3350
-9330 3 1100 3500 1150 3550
-9331 1 1100 1100 1150 1150
+9330 3 1100 3501 1150 3551
+9331 1 1099 1100 1149 1150
 9332 1 1100 1300 1150 1350
 9333 1 1300 1300 1350 1350
 9334 1 1100 1500 1150 1550
 9335 1 1300 1500 1350 1550
 9336 1 1500 1300 1550 1350
 9337 1 1500 1500 1550 1550
-9338 1 1300 1700 1350 1750
+9338 1 1342 1700 1392 1750
 9339 1 1700 1500 1750 1550
 9340 1 1700 1300 1750 1350
 9341 1 1700 1700 1750 1750
-9342 1 1300 1900 1350 1950
+9342 1 1341 1900 1391 1950
 9343 1 1900 1700 1950 1750
 9344 1 1900 1300 1950 1350
 9345 1 1900 1500 1950 1550
@@ -3011,7 +3063,7 @@ S
 9361 3 900 3300 950 3350
 9362 3 700 3300 750 3350
 9363 3 900 3500 950 3550
-9364 3 700 3500 750 3550
+9364 3 700 3501 750 3551
 9365 3 500 3500 550 3550
 9366 3 300 3500 350 3550
 9367 3 300 3700 350 3750
@@ -3035,9 +3087,9 @@ S
 9385 2 600 2000 650 2050
 9386 3 217 2300 267 2350
 9387 0 1000 2000 1050 2050
-9388 -1 1100 1900 1150 1950
-9389 -1 1300 1900 1350 1950
-9390 -1 1300 2100 1350 2150
+9388 -1 1113 1955 1163 2005
+9389 -1 1291 1955 1341 2005
+9390 -1 1289 2101 1339 2151
 9391 3 1300 2299 1350 2349
 9392 2 1400 2200 1450 2250
 9393 3 1500 2300 1550 2350
@@ -3052,27 +3104,26 @@ S
 #9300
 Malvaria & Goblin lair~
 9399 30 2
-M 0     9302     5     9301    ; A wandering minstrel
+M 0     9302     2     9301    ; A wandering minstrel
 E 1     9305     999     16    ; a long sword
 G 2     9329     999          ; A leather pouch
 E 3     9331     999     17    ; A mandolin
-M 0     9302     5     9314    ; A wandering minstrel
+M 0     9302     2     9330    ; A wandering minstrel
 E 1     9332     999     17    ; A lute
 M 0     9327     2     9330    ; A bard
 E 1     9322     999     16    ; a rapier
 E 2     9333     999     17    ; A harp
-M 0     9307     5     9307    ; A pilgrim
-M 0     9307     5     9307    ; A pilgrim
-M 0     9306     5     9304    ; A mime
-M 0     9306     5     9305    ; A mime
+M 0     9307     2     9307    ; A pilgrim
+M 0     9307     2     9327    ; A pilgrim
+M 0     9306     2     9304    ; A mime
+M 0     9306     2     9305    ; A mime
 M 0     9311     5     9312    ; A traveler
+C 1     9305     4     0    pack horse
 M 0     9312     5     9315    ; A traveler
 M 0     9314     5     9303    ; A traveler
+C 1     9305     4     0    pack horse
 M 0     9313     5     9329    ; A traveler
 E 1     9327     999     17    ; a leather satchel
-M 0     9318     2     9323    ; A squire
-E 1     9305     999     16    ; a long sword
-E 2     9327     999     17    ; a leather satchel
 M 0     9317     1     9323    ; A knight
 E 1     9323     999     5    ; a suit of field plate
 E 2     9313     999     6    ; a steel helm
@@ -3080,20 +3131,25 @@ E 3     9316     999     7    ; a pair of plate leggings
 E 4     9311     999     9    ; a pair of plate gauntlets
 E 5     9318     999     10    ; a pair of plate sleeves
 E 6     9305     999     16    ; a long sword
+C 7     9318     2     0    squire follows knight
+E 1     9305     999     16    long sword
+E 2     9327     999     17    leather satchel
 M 0     9315     1     9322    ; An old man
 M 0     9304     1     9306    ; A merchant
+C 1     9305     4     0    pack horse
 M 0     9316     1     9323    ; A lady
 M 0     9322     1     9326    ; A cleric
 M 0     9323     1     9328    ; A warrior
 E 1     9320     999     16    ; A battle axe
 E 2     9327     999     17    ; a leather satchel
+C 3     9305     4     0
 M 0     9328     1     9329    ; A paladin
 E 1     9323     999     5    ; a suit of field plate
 E 2     9313     999     6    ; a steel helm
 E 3     9316     999     7    ; a pair of plate leggings
 E 4     9311     999     9    ; a pair of plate gauntlets
 E 5     9318     999     10    ; a pair of plate sleeves
-E 6     9330     20     11    ; A glass shield
+E 6     9330     20     16    ; A glass shield
 G 7     9326     999          ; A two-handed sword
 M 0     9308     2     9309    ; A dangerous looking man
 E 1     9310     999     5    ; a scale mail jacket
@@ -3145,11 +3201,6 @@ E 4     9328     999     16    ; A curved blade
 E 5     9327     999     17    ; a leather satchel
 P 1     9324     999     9327    ; a hunk of cheese
 P 2     9324     999     9327    ; a hunk of cheese
-M 0     9305     4     9306    ; A pack horse
-M 0     9305     4     9306    ; A pack horse
-M 0     9305     4     9306    ; A pack horse
-M 0     9305     4     9323    ; A pack horse
-G 1     9338     999     0    ; a large bag
 M 0     9319     4     9313    ; A hawk
 M 0     9319     4     9313    ; A hawk
 M 0     9319     1     9325    ; A hawk
@@ -3165,12 +3216,11 @@ M 0     9332     10     9345    ; A white centipede
 M 0     9332     10     9348    ; A white centipede
 M 0     9332     10     9345    ; A white centipede
 M 0     9332     10     9346    ; A white centipede
-M 0     9335     13     9342    ; A goblin soldier
-M 0     9335     13     9342    ; A goblin soldier
-M 0     9335     3     9309    ; A goblin soldier
-M 0     9335     13     9342    ; A goblin soldier
-M 0     9335     13     9342    ; A goblin soldier
-M 0     9335     13     9342    ; A goblin soldier
+M 0     9335     5     9342    ; A goblin soldier
+M 0     9335     5     9342    ; A goblin soldier
+M 0     9335     5     9309    ; A goblin soldier
+M 0     9335     5     9342    ; A goblin soldier
+M 0     9335     5     9342    ; A goblin soldier
 M 0     9330     7     9348    ; A small goblin
 M 0     9330     7     9337    ; A small goblin
 M 0     9330     7     9331    ; A small goblin
@@ -3182,42 +3232,18 @@ M 0     9329     2     9331    ; A small goblin
 G 1     9334     15          ; A centipede sandwich
 M 0     9330     7     9338    ; A small goblin
 M 0     9330     7     9340    ; A small goblin
-M 0     9331     15     9346    ; A goblin girl
-M 0     9331     15     9337    ; A goblin girl
-M 0     9331     15     9337    ; A goblin girl
-M 0     9331     15     9334    ; A goblin girl
-M 0     9331     15     9337    ; A goblin girl
-M 0     9331     15     9333    ; A goblin girl
-M 0     9331     15     9339    ; A goblin girl
-M 0     9331     15     9339    ; A goblin girl
-M 0     9331     15     9339    ; A goblin girl
-M 0     9331     15     9340    ; A goblin girl
-M 0     9331     15     9340    ; A goblin girl
-M 0     9331     15     9340    ; A goblin girl
-M 0     9331     15     9344    ; A goblin girl
-M 0     9331     15     9343    ; A goblin girl
-M 0     9331     15     9344    ; A goblin girl
-M 0     9333     19     9348    ; A goblin
-M 0     9300     10     9302    ; a goblin
+M 0     9331     10     9346    ; A goblin girl
+M 0     9331     10     9337    ; A goblin girl
+M 0     9331     10     9334    ; A goblin girl
+M 0     9331     10     9333    ; A goblin girl
+M 0     9331     10     9339    ; A goblin girl
+M 0     9333     12     9348    ; A goblin
+M 0     9300     12     9302    ; a goblin
 G 1     9335     999          ; A piece of bone
-M 0     9333     19     9334    ; A goblin
-M 0     9333     19     9336    ; A goblin
-M 0     9333     19     9332    ; A goblin
-M 0     9333     19     9336    ; A goblin
-M 0     9333     19     9306    ; A goblin
-M 0     9333     19     9331    ; A goblin
-M 0     9333     19     9337    ; A goblin
-M 0     9333     19     9343    ; A goblin
-M 0     9333     19     9343    ; A goblin
-M 0     9333     19     9340    ; A goblin
-M 0     9333     19     9340    ; A goblin
-M 0     9333     19     9340    ; A goblin
-M 0     9333     19     9341    ; A goblin
-M 0     9333     19     9343    ; A goblin
-M 0     9333     19     9346    ; A goblin
-M 0     9333     19     9346    ; A goblin
-M 0     9333     19     9347    ; A goblin
-M 0     9333     19     9349    ; A goblin
+M 0     9333     12     9334    ; A goblin
+M 0     9333     12     9336    ; A goblin
+M 0     9333     12     9332    ; A goblin
+M 0     9333     12     9336    ; A goblin
 M 0     9334     13     9347    ; A goblin guard
 E 1     9304     999     16    ; a small sword
 M 0     9334     13     9336    ; A goblin guard
@@ -3245,6 +3271,19 @@ M 0     9339     15     9394    harpy
 M 0     9339     15     9398    harpy
 M 0     9338     5     9386    stirges
 M 0     9340     1     9384    the roc
+M 0     9341     10     9362    giant
+M 0     9341     10     9364    giant
+M 0     9341     10     9366    giant
+M 0     9341     10     9368    giant
+M 0     9341     10     9370    giant
+M 0     9342     10     9361    giantess
+M 0     9342     10     9363    giantess
+M 0     9342     10     9365    giantess
+M 0     9342     10     9367    giantess
+M 0     9342     10     9372    giantess
+M 0     9343     6     9372    giant child
+M 0     9343     6     9371    giant child
+M 0     9343     6     9365    giant child
 X 0     9336     9350
 O 0     9336     1     9350    ; a wooden chest
 P 1     9321     0     9336    gold in treasure chest

@@ -358,7 +358,7 @@ Some scattered coins lay strewn about the floor.
 ~
 use~
 20 4 1 0
-10000 0 0 0
+14259 0 0 0
 0 0 0
 #12837
 mound dirt~
@@ -1664,7 +1664,7 @@ their cash has made its way here as well.
 D5
 
 ~
-whirlpool~
+~
 0 0 12880
 E
 whirlpool~
@@ -2069,7 +2069,7 @@ D 0     12890     3     1    west to Leap of Faith
 *
 M 0     12830     1     12857    Groundskeeper Willy
 G 1     12841     1          giving ornate key to Willy
-E 2     12844     100     13    Puttin on Willys kilt.  Ye would nae have him be naked would ye?
+E 2     12844     20     13    Puttin on Willys kilt.  Ye would nae have him be naked would ye?
 M 0     12825     10     12832    Dark Warriors
 E 1     12830     50     16    Sword
 E 2     12829     50     10    Arms
@@ -2114,7 +2114,7 @@ P 4     12834     9999     12835    putting pamphlet in box
 P 5     12834     9999     12835    putting pamphlet in box
 X 0     12843     12860          removing preserved corpse
 O 0     12843     1     12860    loading preserved corpse
-P 1     12842     400     12843    placing blessed hammer in preserved corpse
+P 1     12842     20     12843    placing blessed hammer in preserved corpse
 X 0     12825     12841          removing fountain
 O 0     12825     99     12841    loading fountain
 X 0     12833     12842          remove fire gem
