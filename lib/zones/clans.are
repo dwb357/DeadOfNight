@@ -1508,6 +1508,10 @@ D3
 ~
 ~
 0 0 7500
+D5
+~
+~
+11 0 7665
 S
 #7685
 Desert Island~
@@ -1773,12 +1777,14 @@ Kranar~
 A withered old man wanders about.~
   You see a short, wrinkled old man.
 ~
-2 134217728 -1000 A 1
-20 1 1 20d8+241 2d8+11
+2 134217728 -1000 A 5
+100 -79 -79 100d8+7115 10d8+55
 -1 2312 143002 1
-7 7 4 0 2048 0
+7 7 4 1040783 2048 0
 P
 shop_keeper
+P
+generic_mage
 #7608
 Diablo baker~
 the baker~
