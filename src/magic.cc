@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/04/22 05:55:06 $
-*  $Revision: 1.145 $
+*  $Date: 2001/04/22 06:51:01 $
+*  $Revision: 1.146 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2620,37 +2620,6 @@ void spell_possession(byte level, char_data *ch, int type,
     extract_obj(corpse);
 }
 
-/*** victim is the type of elemental, obj is the stone used ***/
-void spell_conjure_elemental(byte level, char_data *ch, int type,
-                             char_data *victim, obj_data *obj)
-{
-  assert(ch && victim && obj);
-
-  /*** stone:	elemental:
-    red      	fire
-    pale blue	water
-    grey	earth
-    clear	air	***/
-
-  act("$n gestures, and $p dissolves into a large cloud of smoke!",
-      TRUE,ch,obj,0,TO_ROOM);
-  act("You gesture, and $p dissolves into a large cloud of smoke!",
-      TRUE,ch,obj,0,TO_CHAR);
-
-  obj_from_char(obj);
-  extract_obj(obj);
-  char_to_room(victim, ch->in_room);
-  act("The cloud quickly dissipates revealing $n!",TRUE,victim,0,0,TO_ROOM);
-  victim->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
-  SET_MAX_LEVEL(victim);
-  SET_MOB_LEVEL(victim);
-  victim->max_hit = victim->hit = dice(GET_MAX_LEVEL(ch), 20);
-  victim->exp = 0;
-
-  /* charm elemental for a while */
-  MakeCharmed(ch, victim, level, SPELL_CONJURE_ELEMENTAL, -4, TRUE);
-}
-
 void spell_golem(byte level, char_data *ch, int type,
 		 char_data *victim, obj_data *obj)
 {
@@ -2739,6 +2708,9 @@ void spell_golem(byte level, char_data *ch, int type,
     gol->mult_att=max(1, GET_MAX_LEVEL(ch)/15);
     gol->level[WARRIOR_LEVEL_IND]=GET_MAX_LEVEL(ch);
     gol->exp = 0;
+    SET_MAX_LEVEL(gol);
+    SET_MOB_LEVEL(gol);
+    SetRacialAttribs(gol);
   
     act("$n waves $s hands over a pile of armor on the ground...",TRUE,ch,0,0,TO_ROOM);
     act("You wave your hands over a pile of armor...", TRUE, ch, 0, 0, TO_CHAR);
