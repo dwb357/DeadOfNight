@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/09 07:14:39 $
-*  $Revision: 1.19 $
+*  $Date: 1996/12/09 07:21:33 $
+*  $Revision: 1.20 $
 */
 
 #include "config.h"
@@ -307,7 +307,7 @@ int OfferChar(struct char_data* recep, struct char_data* ch,
     act(buf,FALSE,recep,0,ch,TO_VICT);
 
     if(ri->limited > 0)
-	send_to_char(ch, "");
+	send_to_char("", ch);
   }
     
   ch->rent_cost = cost->total_cost;
