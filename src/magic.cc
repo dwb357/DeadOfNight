@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 05:28:55 $
-*  $Revision: 1.71 $
+*  $Date: 1997/10/01 03:05:08 $
+*  $Revision: 1.72 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3637,6 +3637,7 @@ static void ward(char_data* ch, char_data* victim,
 
     if(affected_by_spell(victim, spell)) 
     {
+	affect_from_char(victim, spell);
 	apply = APPLY_M_IMMUNE;
 	leech = 40;
     } 
