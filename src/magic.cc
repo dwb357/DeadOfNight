@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/27 20:47:53 $
-*  $Revision: 1.56 $
+*  $Date: 1997/05/02 05:11:17 $
+*  $Revision: 1.57 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1139,25 +1139,78 @@ void spell_cure_blind(byte level, struct char_data *ch, int type,
 void spell_remove_curse(byte level, struct char_data *ch, int type,
                         struct char_data *victim, struct obj_data *obj)
 {
-  assert(ch && (victim || obj));
+    assert(ch && (victim || obj));
 
-  if (obj) {
-    if (IS_SET(obj->extra_flags, ITEM_NODROP)) {
-      REMOVE_BIT(obj->extra_flags, ITEM_NODROP);
-      act("$p briefly glows blue for a moment.", FALSE, ch, obj, 0, TO_CHAR);
-      act("$p briefly glows blue for a moment.", FALSE, ch, obj, 0, TO_ROOM);
-    } else {
-      act("$p is not cursed!", FALSE, ch, obj, 0, TO_CHAR);
+    if(obj) 
+    {
+	if(IS_SET(obj->extra_flags, ITEM_NODROP)) 
+	{
+	    REMOVE_BIT(obj->extra_flags, ITEM_NODROP);
+	    act("$p briefly glows blue for a moment.",
+		FALSE, ch, obj, 0, TO_CHAR);
+	    act("$p briefly glows blue for a moment.",
+		FALSE, ch, obj, 0, TO_ROOM);
+	}
+	else 
+	    act("$p is not cursed!", FALSE, ch, obj, 0, TO_CHAR);
+	return;
     }
-    return;
-  }
+    else
+    {
+	int cursed = 0;
+	obj_data* eq;
+	obj_data* next_obj;
 
-  if (affected_by_spell(victim, SPELL_CURSE) ) {
-      affect_from_char(victim, SPELL_CURSE);
-      send_to_char("You feel better now.\n\r",victim);
-      act("$n is not cursed anymore.",TRUE, victim, 0, 0, TO_ROOM);
-  } else
-      act("$N is not cursed!", FALSE, ch, 0, victim, TO_CHAR);
+	if(affected_by_spell(victim, SPELL_CURSE) ) 
+	{
+	    affect_from_char(victim, SPELL_CURSE);
+	    send_to_char("You feel better now.\n\r",victim);
+	    act("$n is not cursed anymore.",TRUE, victim, 0, 0, TO_ROOM);
+	    cursed++;
+	}
+
+	if(IS_PC(victim))
+	{
+	    for(int i = 0 ; i < MAX_WEAR ; ++i)
+	    {
+		if(((eq = victim->equipment[i]) != 0) &&
+		   IS_SET(eq->extra_flags, ITEM_NODROP))
+		{
+		    eq = unequip_char(victim, i);
+		    act("$p glows with a pink light and $n throws it down.",
+			TRUE, victim, eq, 0, TO_ROOM);
+		    act("$p glows with a pink light and you throw it down.",
+			TRUE, victim, eq, 0, TO_CHAR);
+		    obj_to_room(eq, victim->in_room);
+		    cursed++;
+		}
+	    }
+
+	    for(eq = victim->carrying ; eq ; eq = next_obj)
+	    {
+		next_obj = eq->next_content;
+		if(IS_SET(eq->extra_flags, ITEM_NODROP))
+		{
+		    act("$p glows with a pink light and $n throws it down.",
+			TRUE, victim, eq, 0, TO_ROOM);
+		    act("$p glows with a pink light and you throw it down.",
+			TRUE, victim, eq, 0, TO_CHAR);
+		    obj_from_char(eq);
+		    obj_to_room(eq, victim->in_room);
+		    cursed++;
+		}
+	    }
+	}
+
+	if(!cursed)
+	{
+	    if(ch != victim)
+		act("$n does not seem to be afflicted.",
+		    TRUE, victim, 0, 0, TO_CHAR);
+	    else
+		send_to_char("You do not seem to be afflicted.", ch);
+	}
+    }
 }
 
 void spell_remove_poison(byte level, struct char_data *ch, int type,

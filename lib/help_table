@@ -3478,7 +3478,8 @@ Syntax: cas 'remove cur' <target | object>
 
   Will remove the curse on objects in the casters inventory or lying
 in the room. Can also be used to remove the curse from a persons in
-the room.
+the room.  If cast on a player all cursed objects the player is
+equipped with or in inventory will be thrown to the ground.
 
 See also: CURSE, BLESS
 #
