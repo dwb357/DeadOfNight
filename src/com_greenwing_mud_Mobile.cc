@@ -2,8 +2,8 @@
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/03/06 22:41:23 $
- *  $Revision: 1.5 $
+ *  $Date: 1999/03/07 05:06:15 $
+ *  $Revision: 1.6 $
  */
 
 #include "config.h"
@@ -34,7 +34,7 @@ JNINativeMethod gMobileNatives[] = {
     {	"Send",		"(Ljava/lang/String;)V",	MNAME(Send) },
     {	"AddThing",	"(Lcom/greenwing/mud/Thing;)V",	MNAME(AddThing) },
     
-    {	"Create",	"(I)Lcom/greenwing/mud/Mobile;",MNAME(Create) }
+    {	"Create",	"(I)Lcom/greenwing/mud/Mobile;",MNAME(Create) },
 };
 
 // how many methods there are
@@ -70,7 +70,7 @@ char_data*	FindMobile(JNIEnv* env, jobject obj)
 
 
 // void Send(String) - send a string to a this mobile
-void Java_com_greenwing_mud_Mobile_Send(JNIEnv* env, jobject obj, jstring mesg)
+void JNICALL Java_com_greenwing_mud_Mobile_Send(JNIEnv* env, jobject obj, jstring mesg)
 {
     // find 'em
     char_data*	mob = FindMobile(env, obj);
@@ -89,7 +89,7 @@ void Java_com_greenwing_mud_Mobile_Send(JNIEnv* env, jobject obj, jstring mesg)
 }
 
 // return the name of the mobile as a java string
-jstring Java_com_greenwing_mud_Mobile_Name(JNIEnv* env, jobject obj)
+jstring JNICALL Java_com_greenwing_mud_Mobile_Name(JNIEnv* env, jobject obj)
 {
     // find 'em
     char_data*	mob = FindMobile(env, obj);
@@ -101,7 +101,7 @@ jstring Java_com_greenwing_mud_Mobile_Name(JNIEnv* env, jobject obj)
 }
 
 // return the title of this mobile
-jstring Java_com_greenwing_mud_Mobile_Title(JNIEnv* env, jobject obj)
+jstring JNICALL Java_com_greenwing_mud_Mobile_Title(JNIEnv* env, jobject obj)
 {
     // find 'em
     char_data*	mob = FindMobile(env, obj);
@@ -113,7 +113,7 @@ jstring Java_com_greenwing_mud_Mobile_Title(JNIEnv* env, jobject obj)
 }
 
 // return the long description (what you see when you look at the room)
-jstring Java_com_greenwing_mud_Mobile_LongName(JNIEnv* env, jobject obj)
+jstring JNICALL Java_com_greenwing_mud_Mobile_LongName(JNIEnv* env, jobject obj)
 {
     // find 'em
     char_data*	mob = FindMobile(env, obj);
@@ -125,7 +125,7 @@ jstring Java_com_greenwing_mud_Mobile_LongName(JNIEnv* env, jobject obj)
 }
 
 // return the keywords for the mobile
-jstring Java_com_greenwing_mud_Mobile_Keywords(JNIEnv* env, jobject obj)
+jstring JNICALL Java_com_greenwing_mud_Mobile_Keywords(JNIEnv* env, jobject obj)
 {
     // find 'em
     char_data*	mob = FindMobile(env, obj);
@@ -137,7 +137,7 @@ jstring Java_com_greenwing_mud_Mobile_Keywords(JNIEnv* env, jobject obj)
 }
 
 // return the short desc (what you see when the mobile does something)
-jstring Java_com_greenwing_mud_Mobile_Description(JNIEnv* env, jobject obj)
+jstring JNICALL Java_com_greenwing_mud_Mobile_Description(JNIEnv* env, jobject obj)
 {
     // find 'em
     char_data*	mob = FindMobile(env, obj);
@@ -151,7 +151,7 @@ jstring Java_com_greenwing_mud_Mobile_Description(JNIEnv* env, jobject obj)
 //
 // DoCommand - have this mobile execute a command
 //
-void Java_com_greenwing_mud_Mobile_DoCommand(JNIEnv* env, jobject obj, 
+void JNICALL Java_com_greenwing_mud_Mobile_DoCommand(JNIEnv* env, jobject obj, 
 					     jstring command)
 {
     // find our real data
@@ -177,7 +177,7 @@ void Java_com_greenwing_mud_Mobile_DoCommand(JNIEnv* env, jobject obj,
     command_interpreter(mob, buf, FALSE);
 }
 
-void Java_com_greenwing_mud_Mobile_AddThing(JNIEnv* env, jobject mob, 
+void JNICALL Java_com_greenwing_mud_Mobile_AddThing(JNIEnv* env, jobject mob, 
 					    jobject thing)
 {
     char_data* cp = FindMobile(env, mob);	// find the room
@@ -200,8 +200,7 @@ void Java_com_greenwing_mud_Mobile_AddThing(JNIEnv* env, jobject mob,
 	obj_to_char(obj, cp);
 }
 
-jobject Java_com_greenwing_mud_Mobile_Create(JNIEnv* env, jclass cls, 
-					     jint vnum)
+jobject JNICALL  Java_com_greenwing_mud_Mobile_Create(JNIEnv* env, jclass cls, jint vnum)
 {
     char_data*	ch = make_mobile(vnum, VIRTUAL);
     if(!ch)

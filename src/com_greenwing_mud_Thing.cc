@@ -2,8 +2,8 @@
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/03/05 18:43:40 $
- *  $Revision: 1.1 $
+ *  $Date: 1999/03/06 22:41:24 $
+ *  $Revision: 1.2 $
  */
 
 #include "config.h"
@@ -46,6 +46,7 @@ JNINativeMethod gThingNatives[] = {
     {	"Contents",	"()[Lcom/greenwing/mud/Thing;",	MNAME(Contents) },
     {	"Extract",	"()V",				MNAME(Extract) },
     {	"AddThing",	"(Lcom/greenwing/mud/Thing;)V",	MNAME(AddThing) },
+
     {	"Create",	"(I)Lcom/greenwing/mud/Thing;",	MNAME(Create) }
 };
 
@@ -82,7 +83,7 @@ obj_data*	FindThing(JNIEnv* env, jobject thing)
 
 // return the Name of an object, or the string that will be used when
 // the item is worn, etc.
-jstring Java_com_greenwing_mud_Thing_Name(JNIEnv* env, jobject thing) 
+jstring JNICALL Java_com_greenwing_mud_Thing_Name(JNIEnv* env, jobject thing) 
 {
     // find it
     obj_data*	obj = FindThing(env, thing);
@@ -94,7 +95,7 @@ jstring Java_com_greenwing_mud_Thing_Name(JNIEnv* env, jobject thing)
 
 // return the Action string of an object.  The action string is used
 // when the item is "used"
-jstring Java_com_greenwing_mud_Thing_Action(JNIEnv* env, jobject thing) 
+jstring JNICALL Java_com_greenwing_mud_Thing_Action(JNIEnv* env, jobject thing) 
 {
     // find it
     obj_data*	obj = FindThing(env, thing);
@@ -105,7 +106,7 @@ jstring Java_com_greenwing_mud_Thing_Action(JNIEnv* env, jobject thing)
 }
 
 // the long name of this object, used when the object is seen in a room.
-jstring Java_com_greenwing_mud_Thing_LongName(JNIEnv* env, jobject thing)
+jstring JNICALL Java_com_greenwing_mud_Thing_LongName(JNIEnv* env, jobject thing)
 {
     // find it
     obj_data*	obj = FindThing(env, thing);
@@ -116,7 +117,7 @@ jstring Java_com_greenwing_mud_Thing_LongName(JNIEnv* env, jobject thing)
 }
 
 // the keywords of the object
-jstring Java_com_greenwing_mud_Thing_Keywords(JNIEnv* env, jobject thing) 
+jstring JNICALL Java_com_greenwing_mud_Thing_Keywords(JNIEnv* env, jobject thing) 
 {
     // find it
     obj_data*	obj = FindThing(env, thing);
@@ -126,79 +127,79 @@ jstring Java_com_greenwing_mud_Thing_Keywords(JNIEnv* env, jobject thing)
     return OBJ_NAME(obj) ? env->NewStringUTF(OBJ_NAME(obj)) : NULL;
 }
 
-jint Java_com_greenwing_mud_Thing_VNum(JNIEnv* env, jobject thing)
+jint JNICALL Java_com_greenwing_mud_Thing_VNum(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
     return obj ? obj->item_number : 0;
 }
 
-jint Java_com_greenwing_mud_Thing_Value(JNIEnv* env, jobject thing, int index)
+jint JNICALL Java_com_greenwing_mud_Thing_Value(JNIEnv* env, jobject thing, int index)
 {
     obj_data*	obj = FindThing(env, thing);
     return (obj && index >= 0 && index <= 3) ? obj->value[index] : 0;
 }
 
-jint Java_com_greenwing_mud_Thing_Rent(JNIEnv* env, jobject thing)
+jint JNICALL Java_com_greenwing_mud_Thing_Rent(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
     return obj ? obj->cost_per_day : 0;
 }
 
-jint Java_com_greenwing_mud_Thing_Cost(JNIEnv* env, jobject thing)
+jint JNICALL Java_com_greenwing_mud_Thing_Cost(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
     return obj ? obj->cost: 0;
 }
 
-jint Java_com_greenwing_mud_Thing_Worn(JNIEnv* env, jobject thing)
+jint JNICALL Java_com_greenwing_mud_Thing_Worn(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
     return obj ? obj->eq_pos : 0;
 }
 
-jint Java_com_greenwing_mud_Thing_Flags(JNIEnv* env, jobject thing)
+jint JNICALL Java_com_greenwing_mud_Thing_Flags(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
     return obj ? obj->extra_flags : 0;
 }
 
-jint Java_com_greenwing_mud_Thing_Level(JNIEnv* env, jobject thing)
+jint JNICALL Java_com_greenwing_mud_Thing_Level(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
     return obj ? obj->level : 0;
 }
 
-jint Java_com_greenwing_mud_Thing_Weight(JNIEnv* env, jobject thing)
+jint JNICALL Java_com_greenwing_mud_Thing_Weight(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
     return obj ? obj->weight : 0;
 }
 
-jint Java_com_greenwing_mud_Thing_ObjType(JNIEnv* env, jobject thing)
+jint JNICALL Java_com_greenwing_mud_Thing_ObjType(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
     return obj ? obj->type_flag : 0;
 }
 
-jint Java_com_greenwing_mud_Thing_WearFlags(JNIEnv* env, jobject thing)
+jint JNICALL Java_com_greenwing_mud_Thing_WearFlags(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
     return obj ? obj->wear_flags : 0;
 }
 
-jint Java_com_greenwing_mud_Thing_ContWeight(JNIEnv* env, jobject thing)
+jint JNICALL Java_com_greenwing_mud_Thing_ContWeight(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
     return obj ? obj->cont_weight : 0;
 }
 
-jint Java_com_greenwing_mud_Thing_Restrictions(JNIEnv* env, jobject thing)
+jint JNICALL Java_com_greenwing_mud_Thing_Restrictions(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
     return obj ? obj->rest_flags : 0;
 }
 
-jobject Java_com_greenwing_mud_Thing_Carried(JNIEnv* env, jobject thing)
+jobject JNICALL Java_com_greenwing_mud_Thing_Carried(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
     if(!obj)	return NULL;
@@ -212,7 +213,7 @@ jobject Java_com_greenwing_mud_Thing_Carried(JNIEnv* env, jobject thing)
     return NULL;
 }
 
-jobject Java_com_greenwing_mud_Thing_InRoom(JNIEnv* env, jobject thing)
+jobject JNICALL Java_com_greenwing_mud_Thing_InRoom(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
     if(!obj)	return NULL;
@@ -223,13 +224,13 @@ jobject Java_com_greenwing_mud_Thing_InRoom(JNIEnv* env, jobject thing)
     return NULL;
 }
 
-jobject Java_com_greenwing_mud_Thing_Container(JNIEnv* env, jobject thing)
+jobject JNICALL Java_com_greenwing_mud_Thing_Container(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
     return obj ? JavaThing(obj->in_obj) : 0;
 }
 
-jarray Java_com_greenwing_mud_Thing_Contents(JNIEnv* env, jobject thing)
+jarray JNICALL Java_com_greenwing_mud_Thing_Contents(JNIEnv* env, jobject thing)
 {
     // find us
     obj_data*	obj = FindThing(env, thing);
@@ -253,7 +254,7 @@ jarray Java_com_greenwing_mud_Thing_Contents(JNIEnv* env, jobject thing)
     return array;
 }
 
-void Java_com_greenwing_mud_Thing_AddThing(JNIEnv* env, jobject cont, 
+void JNICALL Java_com_greenwing_mud_Thing_AddThing(JNIEnv* env, jobject cont, 
 					   jobject thing)
 {
     obj_data* cp = FindThing(env, cont);	// find the container
@@ -279,7 +280,7 @@ void Java_com_greenwing_mud_Thing_AddThing(JNIEnv* env, jobject cont,
 	obj_to_obj(op, cp);
 }
 
-void Java_com_greenwing_mud_Thing_Extract(JNIEnv* env, jobject thing)
+void JNICALL Java_com_greenwing_mud_Thing_Extract(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
 
@@ -295,7 +296,7 @@ void Java_com_greenwing_mud_Thing_Extract(JNIEnv* env, jobject thing)
 	obj_from_room(obj);
 }
 
-jobject Java_com_greenwing_mud_Thing_Create(JNIEnv* env, jclass cls, jint vnum)
+jobject JNICALL Java_com_greenwing_mud_Thing_Create(JNIEnv* env, jclass cls, jint vnum)
 {
     obj_data*	obj = make_object(vnum, VIRTUAL);
     if(!obj)
@@ -307,4 +308,3 @@ jobject Java_com_greenwing_mud_Thing_Create(JNIEnv* env, jclass cls, jint vnum)
     else
 	return JavaThing(obj);
 }
-
