@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 21:59:48 $
+*  $Revision: 1.175 $
  ***************************************************************************/
 
 #include "system.h"
@@ -521,12 +521,12 @@ void show_char_to_char(char_data *i,
 	else			/* npc with long */
 	{
 	    buffer = i->long_descr;
-	    std::string::iterator it = buffer.end();
+	    std::string::size_type index = buffer.find_last_not_of("\r\n ");
+	    
+	    if(index < buffer.size() - 1)
+		index++;
 
-	    while(it != buffer.begin())
-		if(NULL == strchr("\r\n ", *--it))
-		    break;
-	    buffer.erase(it, buffer.end());
+	    buffer.replace(index, buffer.size(), "");
         }
 
 	if (num > 1)
