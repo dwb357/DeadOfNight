@@ -158,8 +158,8 @@ F
 ~
 #2303
 crocodile nile~
-the nile crocodile~
-The nile crocodile swallows the last of his rat appetizer.
+the Nile crocodile~
+The Nile crocodile swallows the last of his rat appetizer.
 ~
 I bet you're next!
 ~
@@ -318,7 +318,7 @@ A smaller duplicate of the outer sarcophagus lie here.
 24 50000 50000
 E
 coffin sarcophagus~
-Looking at Akinra's final resting place you see a small emerald lock.
+  Looking at Akinra's final resting place you see a small emerald lock.
 ~
 #2304
 coffin outer sarcophagus~
@@ -345,6 +345,17 @@ A sapphire bracelet sits here.
 10 5000 5000
 A
 25 -2
+#2306
+key~
+a nonexistant key~
+A key isn't here.
+~
+use~
+18 0 0 0
+0 0 0 0
+1 1 -1
+L
+1
 #ROOMS
 #2294
 The Rope to the Pyramid~
@@ -453,7 +464,7 @@ You see a door here with no apparent keyhole.
 I trust you have a mage or thief with you.
 ~
 door~
-5 -1 2302
+5 2306 2302
 D2
 ~
 ~
@@ -463,9 +474,10 @@ D3
 ~
 0 -1 2303
 D5
+
 ~
-Coffin~
-5 2305 2295
+coffin~
+5 2296 2295
 E
 coffin~
   After brushing off some of the dust, a sapphire bracelet becomes
@@ -508,7 +520,7 @@ D2
 S
 #2301
 The Rope to the Pyramid~
-  You have a good view from up here, hope you aren't afraid of heights.
+  You have a good view from up here; hope you aren't afraid of heights.
 The rope continues up disappearing over a ledge.  Looking over your
 shoulder you see the vast expanses of the desert stretching off to the
 horizon.  Evil permeates the stones of the pyramid.  The rope continues
@@ -531,9 +543,10 @@ chests.
 ~
 36 9 0
 D3
+
 ~
 ~
-4 -1 2298
+4 2302 2298
 S
 #2303
 Passage to Tomb~
@@ -568,14 +581,17 @@ at its height of power.  Passages lead east west and south.
 ~
 36 9 0
 D1
+
 ~
 ~
 0 -1 2312
 D2
+
 ~
 ~
 0 -1 2314
 D3
+
 ~
 ~
 0 -1 2309
@@ -1224,6 +1240,7 @@ The Pyramid~
 2349 52 2
 M 0     2294     5     2311    IRON GOLEM
 G 1     2297     1          EMERALD KEY (was equip but invalid pos:hold)
+*                      Final obj #2306, a key, isn't meant to load - its purpose is to make the door to the mimics pickable/knockable.
 M 0     2295     5     2310    CLAY GOLEM
 G 1     2296     1          DIAMOND KEY (was equip but invalid pos:hold)
 M 0     2296     5     2308    STONE GOLEM

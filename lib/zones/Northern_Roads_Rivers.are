@@ -48,7 +48,7 @@ A loaf of bread has been left here.
 #31251
 bag~
 a bag~
-A small bag.
+A small bag lies here.
 ~
 ~
 15 0 16385 0
@@ -66,9 +66,9 @@ A cup has been set here.
 16 16 0 0
 17 2 1
 #31253
-sceptre iron~
-an iron sceptre~
-An iron sceptre lies on the ground.
+scepter iron~
+an iron scepter~
+An iron scepter lies on the ground.
 ~
 ~
 1 64 81921 0
@@ -89,7 +89,7 @@ S
 #31251
 Ishtar River~
   The river calms a bit after being thrashed in the interior of the
-mountain.  Although still deep within the rocks you can see faint traces
+mountain.  Although still deep within the rocks, you can see faint traces
 of green to the east 
 ~
 61 0 7 15 1
@@ -139,7 +139,7 @@ S
 #31254
 Ishtar River~
   The river flows under the wall of the city to the east and stretches
-off towards high snow capped mountains far far to the west. 
+off towards high snow capped mountains far, far to the west. 
 ~
 61 0 7 15 1
 D1
@@ -154,7 +154,7 @@ S
 #31255
 Ishtar River~
   The river flows out from the city down a long winding gully towards the
-Sea of Dragons.  To the south of you lies the great eastern desert and
+Sea of Dragons.  To the south of you lies the Great Eastern Desert and
 north a wide open expanse of grass.  You can just barely make out a road
 that seems to be traveling along side the river but the banks are to
 steep for you to see very far. 
@@ -456,7 +456,7 @@ S
 #31274
 In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike.
+Ishtar and Dark Rivers.  It's funny how all the rocks look alike.
 ~
 61 0 5
 D0
@@ -479,7 +479,7 @@ S
 #31275
 In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike.
+Ishtar and Dark Rivers.  It's funny how all the rocks look alike.
 ~
 61 0 5
 D0
@@ -502,7 +502,7 @@ S
 #31276
 In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike.
+Ishtar and Dark Rivers.  It's funny how all the rocks look alike.
 ~
 61 1 5
 D0
@@ -525,7 +525,7 @@ S
 #31277
 In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike.
+Ishtar and Dark Rivers.  It's funny how all the rocks look alike.
 ~
 61 0 5
 D0
@@ -548,7 +548,7 @@ S
 #31278
 In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike.
+Ishtar and Dark Rivers.  It's funny how all the rocks look alike.
 ~
 61 0 5
 D0
@@ -571,7 +571,7 @@ S
 #31279
 In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike.
+Ishtar and Dark Rivers.  It's funny how all the rocks look alike.
 ~
 61 0 0
 D0
@@ -594,7 +594,7 @@ S
 #31280
 In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike. 
+Ishtar and Dark Rivers.  It's funny how all the rocks look alike. 
 ~
 61 0 5
 D1
@@ -613,7 +613,7 @@ S
 #31281
 In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike.
+Ishtar and Dark Rivers.  It's funny how all the rocks look alike.
 ~
 61 0 5
 D0
@@ -636,7 +636,7 @@ S
 #31282
 In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike.
+Ishtar and Dark Rivers.  It's funny how all the rocks look alike.
 ~
 61 0 5
 D0
@@ -798,7 +798,7 @@ On the Dark River~
   The river slowly flows west towards the city of Midgaard and east
 through a dark forest.  It looks as if at one time there was a path on
 the north and south banks, but now it has all overgrown to the point of
-impassablity.
+impassability.
 ~
 61 1 7 45 3
 D1
@@ -936,9 +936,9 @@ D3
 S
 #31301
 The Dragon Sea~
-  You are on the clear blue seas of the Dragon Sea.  Water extends in all
-directions as far as the eye can see.  Off in the distance you think you
-might see a small dock to the north. 
+  You are on the clear blue waters of the Dragon Sea.  Water extends in
+all directions as far as the eye can see.  Off in the distance you think
+you might see a small dock to the north. 
 ~
 61 0 0
 D0
@@ -980,9 +980,9 @@ D2
 S
 #31303
 The Dragon Sea~
-  You are on the clear blue seas of the Dragon Sea.  Water extends in all
-directions as far as the eye can see.  Off in the distance you think you
-might see a small dock to the west. 
+  You are on the clear blue waters of the Dragon Sea.  Water extends in
+all directions as far as the eye can see.  Off in the distance you think
+you might see a small dock to the west. 
 ~
 61 0 0
 D0
@@ -1000,9 +1000,9 @@ D2
 S
 #31304
 The Dragon Sea~
-  You are on the clear blue seas of the Dragon Sea.  Water extends in all
-directions as far as the eye can see.  Off in the distance you think you
-might see a small dock to the west. 
+  You are on the clear blue waters of the Dragon Sea.  Water extends in
+all directions as far as the eye can see.  Off in the distance you think
+you might see a small dock to the west. 
 ~
 61 0 0
 D0
@@ -1163,9 +1163,8 @@ D3
 S
 #31312
 The Dragon Sea~
-  The ocean spreads out in all directions rolling gently.  In the
-distance you can see an island on the horizon.  To the west you see the
-mainland. 
+  The sea spreads out in all directions rolling gently.  In the distance
+you can see an island on the horizon.  To the west you see the mainland. 
 ~
 61 0 0
 D0
@@ -1209,9 +1208,10 @@ D4
 S
 #31314
 Lair of the Ixitxachitl~
-  Blood swirls around in the water as the Ixitxachitl devours the last of
-its meal.  Swirling around quickly as you intrude upon his meal the large
-sting ray attacks! 
+  Blood swirls around in the water from the remains of the Ixitxachitl's
+last meal.  The murky water makes it difficult to see what may or may not
+still be lurking about, hungry.  Wait - was that just the current, or is
+something moving over there?
 ~
 61 1 9 0 0
 D1
@@ -1225,7 +1225,7 @@ D0
 S
 #31315
 Along the Dark River~
-Between long sweeping turns in the river, you feel the current drawing
+  Between long sweeping turns in the river, you feel the current drawing
 you southward.  Steep banks prevent any movement out from under the
 darkness provided by the canopy of the trees clinging to the riverbank.
 ~
@@ -1241,7 +1241,7 @@ D0
 S
 #31316
 A Turn in the Dark River~
-You float along in the midst of a long, sweeping turn in the river. 
+  You float along in the midst of a long, sweeping turn in the river. 
 Steep banks prevent escape from the unending pull of the river into the
 forest above.  The ancient trees of the forest reach over the breadth of
 the river, concealing it in total darkness.
@@ -1258,7 +1258,7 @@ D3
 S
 #31317
 A Turn in the Dark River~
-The current continues pulling you in a southwesterly direction.  The
+  The current continues pulling you in a southwesterly direction.  The
 banks of this river show signs of years of rapid eroding of the soil. 
 Atop the steep inclines along the river, an ageless forest reaches
 across, blocking all but the faintest of light.  The river sweeps east,
@@ -1276,7 +1276,7 @@ D1
 S
 #31318
 A Turn in the Dark River~
-Long, sweeping turns in the river continue pull against you.  The banks
+  Long, sweeping turns in the river continue pull against you.  The banks
 seem to have been worn through quickly, leaving them too steep to
 traverse.  Broad leafy branches reach across the river, blocking out all
 light from above.
@@ -1293,7 +1293,7 @@ D0
 S
 #31319
 Along the Dark River~
-The river straightens somewhat, though the banks remain too steep to
+  The river straightens somewhat, though the banks remain too steep to
 climb.  The current pulls against you, drawing you westward.  The forest
 provides a canopy above the river, preventing light from penetrating the
 darkness which surrounds you.
@@ -1310,7 +1310,7 @@ D1
 S
 #31320
 A Turn in the Dark River~
-A long, sweeping turn leads north and east.  The current of the river
+  A long, sweeping turn leads north and east.  The current of the river
 pulls northward, through the deep cavern the river occupies.  The steep
 banks seem to be unclimbable, even by the most adept mountaineers.  The
 canopy provided by the forest filters out all lighting.
@@ -1327,7 +1327,7 @@ D1
 S
 #31321
 A Turn in the Dark River~
-A long, sweeping turn in the river leads southward and westward.  The
+  A long, sweeping turn in the river leads southward and westward.  The
 canopy provided by the forest above prevents any light from penetrating
 the surroundings of the river.  Steep banks climb from the river edge. 
 Worn rapidly over the years, the smooth bank prevents escape from this
@@ -1345,7 +1345,7 @@ D3
 S
 #31322
 Along the Dark River~
-The river straightens somewhat compared to the twists and turns you can
+  The river straightens somewhat compared to the twists and turns you can
 make out to the east.  The banks remain too steep to climb.  The current
 pulls against you, drawing you westward.  The forest provides a canopy
 above the river, preventing light from penetrating the darkness which
@@ -1363,10 +1363,10 @@ D1
 S
 #31323
 Along the Dark River~
-The river flows slowly westward, drawing small bits of dust and dirt from
-the deep banks.  A canopy of thick leafy branches reaches out overhead,
-filtering out the light from above.  Thick mud reaches up from the river,
-making the embankments too slick to climb.
+  The river flows slowly westward, drawing small bits of dust and dirt
+from the deep banks.  A canopy of thick leafy branches reaches out
+overhead, filtering out the light from above.  Thick mud reaches up from
+the river, making the embankments too slick to climb.
 ~
 0 1 7 45 3
 D3
@@ -1380,7 +1380,7 @@ D1
 S
 #31324
 Along the Dark River~
-A deep flowing river leads from east to west.  The banks climb rapidly,
+  A deep flowing river leads from east to west.  The banks climb rapidly,
 eroded over the years deeply into the forest bed.  Thick branches stretch
 across the river, blocking out light and the elements alike.  The smell
 of salty sea water wafts through the slight breeze leading eastward.
@@ -1397,12 +1397,12 @@ D1
 S
 #31325
 Along the Dark River~
-A canopy of vegetation reaches over the river, blocking out the light
+  A canopy of vegetation reaches over the river, blocking out the light
 from above.  Huge trees line the top of the rivers bank, stretching
 upwards beyond the reach even of giants.  The banks climb rapidly upward
 from the rivers edge, covered in a cold sludge which makes them
 impassable.  The current of the river pulls westward, toward the
-noticable scent of the ocean.
+noticeable scent of the ocean.
 ~
 0 1 7 45 3
 D3
@@ -1416,7 +1416,7 @@ D1
 S
 #31326
 The Dark River Delta~
-A small island stands between the flowing arms of the Dark River. 
+  A small island stands between the flowing arms of the Dark River. 
 Covered in towering old forest growth, the miniature island seems to
 support an impossible amount of foliage, given the muddy base upon which
 these enormous trees stand.  The scent of the ocean air is strong in the
@@ -1436,8 +1436,8 @@ D1
 S
 #31327
 The Sea of Storms~
-Large rock outcroppings erupt from the sea, cushioning the shoreline from
-the buffetting of the waves and tides of the sea, preventing you from
+  Large rock outcroppings erupt from the sea, cushioning the shoreline
+from the buffeting of the waves and tides of the sea, preventing you from
 venturing further into the violent sea.  The churning sea rumbles as the
 ancient rocks halt the ebb and flow of the enormous force of the oceanic
 currents.  Dark forbidding clouds extend westward as far as the eye can

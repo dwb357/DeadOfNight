@@ -147,8 +147,8 @@ D3
 S
 #31010
 Plains Road~
-To the west you see what looks like the beginnings of a sea port.  A small
-dock lies directly northward.
+  To the west you see what looks like the beginnings of a sea port.  A
+small dock lies directly northward.
 ~
 0 0 1
 D0
@@ -265,10 +265,10 @@ S
 #31017
 Crossroads~
   You stand at a major crossroads.  Well traveled roads with deep ruts
-carved by numerous wagons and carts meet here, coming from the east, west,
-and south.  To the north is a great forest, extending up the mountain
-slopes far to north and west.  A narrow foot trail leads into the darkness
-of the forest.
+carved by numerous wagons and carts meet here, coming from the east,
+west, and south.  To the north is a great forest, extending up the
+mountain slopes far to north and west.  A narrow foot trail leads into
+the darkness of the forest.
   A sign post stands in the center of the intersection.
 ~
 0 0 2
@@ -290,8 +290,9 @@ The road heads west along the Great Inland Sea.~
 0 0 31016
 E
 sign~
-The sign points west to Midgaard, east to New Thalos, and south to
-Pangaea.~
+  The sign points west to Midgaard, east to New Thalos, and south to
+Pangaea.
+~
 S
 #31018
 Bridge~
@@ -466,8 +467,8 @@ D3
 S
 #31027
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 260 1 7 60 2
 D1
@@ -481,9 +482,9 @@ D2
 S
 #31028
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.  You barely spy a carefully hidden path to
-the south.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.  You barely spy a carefully hidden path
+to the south.
 ~
 260 1 7 60 3
 D1
@@ -501,8 +502,8 @@ D3
 S
 #31029
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 260 1 7 60 3
 D1
@@ -577,8 +578,8 @@ D3
 S
 #31033
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 260 1 7 60 2
 D1
@@ -592,8 +593,8 @@ D2
 S
 #31034
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 260 1 7 60 3
 D0
@@ -683,7 +684,7 @@ D3
 S
 #31039
 Southern Road~
-You stand on the Southern Road north of Pangaea.  Further to the north
+  You stand on the Southern Road north of Pangaea.  Further to the north
 lies a dense forest.
 ~
 260 0 4
@@ -706,6 +707,10 @@ D3
 S
 #31040
 Big River~
+  You're traveling along the Big River.  I wonder why they named it that? 
+Maybe it has something to do with the fact that from the middle of the
+stream the sides are barely visible, and the only reason you can be
+positive you're not on a lake is the steady eastern current.
 ~
 260 0 7 10 1
 D0
@@ -719,6 +724,10 @@ D1
 S
 #31041
 Big River~
+  You're traveling along the Big River.  I wonder why they named it that? 
+Maybe it has something to do with the fact that from the middle of the
+stream the sides are barely visible, and the only reason you can be
+positive you're not on a lake is the steady eastern current.
 ~
 260 0 7 10 1
 D1
@@ -732,6 +741,10 @@ D3
 S
 #31042
 Big River~
+  You're traveling along the Big River.  I wonder why they named it that? 
+Maybe it has something to do with the fact that from the middle of the
+stream the sides are barely visible, and the only reason you can be
+positive you're not on a lake is the steady northern current.
 ~
 260 0 7 30 0
 D0
@@ -753,6 +766,10 @@ D3
 S
 #31043
 Big River~
+  You're traveling along the Big River.  I wonder why they named it that? 
+Maybe it has something to do with the fact that from the middle of the
+stream the sides are barely visible, and the only reason you can be
+positive you're not on a lake is the steady eastern current.
 ~
 260 0 7 30 1
 D1
@@ -766,6 +783,10 @@ D2
 S
 #31044
 Big River~
+  You're traveling along the Big River.  I wonder why they named it that? 
+Maybe it has something to do with the fact that from the middle of the
+stream the sides are barely visible, and the only reason you can be
+positive you're not on a lake is the steady eastern current.
 ~
 260 0 7 30 1
 D1
@@ -783,6 +804,10 @@ D3
 S
 #31045
 Big River~
+  You're traveling along the Big River.  I wonder why they named it that? 
+Maybe it has something to do with the fact that from the middle of the
+stream the sides are barely visible, and the only reason you can be
+positive you're not on a lake is the steady southern current.
 ~
 260 0 7 30 2
 D2
@@ -796,8 +821,8 @@ D3
 S
 #31046
 Southern Road~
-You travel the Southern Road, north out of Pangaea.  A ways to the north
-you spy a dark forest.
+  You travel the Southern Road, north out of Pangaea.  A ways to the
+north you spy a dark forest.
 ~
 0 0 4
 D0
@@ -815,6 +840,10 @@ D2
 S
 #31047
 Big River~
+  You're traveling along the Big River.  I wonder why they named it that? 
+Maybe it has something to do with the fact that from the middle of the
+stream the sides are barely visible, and the only reason you can be
+positive you're not on a lake is the steady southern current.
 ~
 260 0 7 30 2
 D0
@@ -855,6 +884,10 @@ D3
 S
 #31049
 Big River~
+  You're traveling along the Big River.  I wonder why they named it that? 
+Maybe it has something to do with the fact that from the middle of the
+stream the sides are barely visible, and the only reason you can be
+positive you're not on a lake is the steady eastern current.
 ~
 260 0 7 40 1
 D0
@@ -868,6 +901,10 @@ D1
 S
 #31050
 Big River~
+  You're traveling along the Big River.  I wonder why they named it that? 
+Maybe it has something to do with the fact that from the middle of the
+stream the sides are barely visible, and the only reason you can be
+positive you're not on a lake is the steady eastern current.
 ~
 260 0 7 40 1
 D0
@@ -885,6 +922,10 @@ D3
 S
 #31051
 Big River~
+  You're traveling along the Big River.  I wonder why they named it that? 
+Maybe it has something to do with the fact that from the middle of the
+stream the sides are barely visible, and the only reason you can be
+positive you're not on a lake is the steady southern current.
 ~
 260 0 7 10 2
 D0
@@ -902,7 +943,7 @@ D3
 S
 #31052
 Rise off the Big River~
-Immediately to the west is a wide, flowing river.  Trees grow here in
+  Immediately to the west is a wide, flowing river.  Trees grow here in
 abundance, nearly obscuring the path heading north.
 ~
 260 1 3
@@ -917,6 +958,10 @@ D3
 S
 #31053
 Big River~
+  You're traveling along the Big River.  I wonder why they named it that? 
+Maybe it has something to do with the fact that from the middle of the
+stream the sides are barely visible, and the only reason you can be
+positive you're not on a lake is the steady eastern current.
 ~
 260 0 7 10 1
 D0
@@ -930,6 +975,10 @@ D1
 S
 #31054
 Big River~
+  You're traveling along the Big River.  I wonder why they named it that? 
+Maybe it has something to do with the fact that from the middle of the
+stream the sides are barely visible, and the only reason you can be
+positive you're not on a lake is the steady eastern current.
 ~
 260 0 7 10 1
 D1
@@ -943,6 +992,10 @@ D3
 S
 #31055
 Big River~
+  You're traveling along the Big River.  I wonder why they named it that? 
+Maybe it has something to do with the fact that from the middle of the
+stream the sides are barely visible, and the only reason you can be
+positive you're not on a lake is the steady eastern current.
 ~
 260 0 7 10 1
 D1
@@ -955,8 +1008,8 @@ D3
 0 0 31054
 S
 #31056
-Wagon Trail through Lighter Forest~
-  You follow a wagon trail into the forest.  It's narrow ruts make it
+Wagon Trail through the Lighter Forest~
+  You follow a wagon trail into the forest.  Its narrow ruts make it
 hard to walk on.
 ~
 0 0 4
@@ -971,6 +1024,8 @@ D3
 S
 #31059
 Central Highway~
+  You travel along the Central Highway which runs from New Thalos in the
+east to Midgaard in the west.
 ~
 0 0 1
 D1
@@ -988,6 +1043,8 @@ D3
 S
 #31060
 Central Highway~
+  You travel along the Central Highway which runs from New Thalos in the
+east to Midgaard in the west.
 ~
 0 0 1
 D1
@@ -1020,6 +1077,8 @@ D5
 S
 #31062
 Central Highway~
+  You travel along the Central Highway which runs from New Thalos in the
+east to Midgaard in the west.
 ~
 0 0 1
 D2
@@ -1033,6 +1092,8 @@ D3
 S
 #31063
 Central Highway~
+  You travel along the Central Highway which runs from New Thalos in the
+east to Midgaard in the west.
 ~
 0 0 1
 D0
@@ -1046,6 +1107,8 @@ D1
 S
 #31064
 Central Highway~
+  You travel along the Central Highway which runs from New Thalos in the
+east to Midgaard in the west.
 ~
 0 0 1
 D1
@@ -1059,8 +1122,8 @@ D3
 S
 #31066
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 0 1 7 60 3
 D0
@@ -1074,8 +1137,8 @@ D3
 S
 #31067
 Dark River under a Bridge~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 0 1 7 60 2
 D0
@@ -1093,8 +1156,8 @@ D4
 S
 #31068
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 60 1 7 60 2
 D0
@@ -1108,8 +1171,8 @@ D2
 S
 #31069
 Fork in Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 0 1 7 60 2
 D1
@@ -1127,8 +1190,8 @@ D3
 S
 #31070
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 260 1 7 60 3
 D0
@@ -1142,8 +1205,8 @@ D3
 S
 #31071
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 0 1 7 60 1
 D0
@@ -1157,8 +1220,8 @@ D1
 S
 #31072
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 60 1 7 0 0
 D0
@@ -1172,8 +1235,8 @@ D2
 S
 #31073
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 0 0 0
 D2
@@ -1183,8 +1246,8 @@ D2
 S
 #31074
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 0 1 7 60 2
 D2
@@ -1194,8 +1257,8 @@ D2
 S
 #31075
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 0 1 7 60 2
 D0
@@ -1209,8 +1272,8 @@ D2
 S
 #31076
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 0 1 7 60 2
 D2
@@ -1224,8 +1287,8 @@ D3
 S
 #31077
 Dark River~
-  You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.
+  You travel down a slow, wide river.  Overhead you can barely see the
+sky for the canopy of the trees.
 ~
 0 1 7 60 1
 D1
@@ -1235,10 +1298,10 @@ D1
 S
 #31078
 Narrow Trail~
-  A foot path leads through the forest, coming from the Central Highway to
-the south and heading deeper into the woods to the north.  The air is
-filled with the sounds of the wildlife, of birds chirping from their hidden
-nests and small animals rustling the dry underbrush.
+  A foot path leads through the forest, coming from the Central Highway
+to the south and heading deeper into the woods to the north.  The air is
+filled with the sounds of the wildlife, of birds chirping from their
+hidden nests and small animals rustling the dry underbrush.
 ~
 0 0 2
 D2
@@ -1316,7 +1379,7 @@ D2
 S
 #31084
 Pangaea Harbor~
-You've entered the small harbor.  Off in the distance you see a boat
+  You've entered the small harbor.  Off in the distance you see a boat
 sailing southwards.
 ~
 0 0 1
@@ -1329,14 +1392,6 @@ D3
 ~
 0 0 31055
 S
-#MOBILES
-#OBJECTS
-#ZONE
-#310
-Northern Roads~
-31099 0 0
-S
-#SHOPS
 #LAYOUT
 31001 1 150 1412 200 1462
 31002 1 150 1300 200 1350
@@ -1419,3 +1474,8 @@ S
 31082 1 200 2100 250 2150
 31084 1 2100 2800 2150 2850
 ~
+#ZONE
+#310
+Northern Roads~
+31099 0 0
+S
