@@ -4518,9 +4518,11 @@ Type:   spell
 Class:  mage/cleric
 Level:  6/6
 Mana:   5
-Syntax: cast 'create light'
+Syntax: cast 'create light' [<object> | room]
 
-  This spell instantly creates a glowing light source.
+  This spell instantly creates a glowing light source.  It can also
+cause non magic items to glow.  Also, it can be used to make a room
+brighter, but this has an ongoing mana cost.
 
 See Also: MINOR CREATION, MOONBEAM, CREATE DARKNESS
 #
@@ -4529,10 +4531,12 @@ Type:   spell
 Class:  mage/cleric
 Level:  6/6
 Mana:   5
-Syntax: cast 'create d'
+Syntax: cast 'create d' [<object> | room]
 
   This spell instantly creates a ball of darkness which can be used to
-make rooms darker.
+make rooms darker.  It can also darken non-magic items that are
+glowing.  Also, it can be used to make a room darker directly, but
+this has an ongoing mana cost.
 
 See Also: MINOR CREATION, MOONBEAM, CREATE LIGHT
 #
@@ -4977,14 +4981,15 @@ humming objects have less effect on this ability then do glowing ones.
 See Also: HIDE
 #
 "DISPEL"
-Syntax: dispel [char] [spell]
+Syntax: dispel [<char | object | room> [<spell>]]
 
   Dispel can be used to stop paying mana for long term spells with
 ongoing mana.  If <spell> is omitted it will default to all spells on
-the indicated character.  Omitting <char> will default to the
+the indicated target.  Omitting the target will default to the
 character using dispel.  You must be able to see the character whose
 enchantments you wish to stop paying for.  This does not mean that they
-must be in the same room.
+must be in the same room.  If the target is a room the full name
+should be enclosed in quotes.
 
 See Also:  LEECH, ONGOING MANA
 #
@@ -5574,6 +5579,7 @@ Class:  cleric/paladin
 Level:  35/60
 Mana:   300
 Syntax: consecrate
+Duration: 2*level hours
 
   It's a well-known and under-utilized fact, that undead cannot
 countenance the presence of sacred soil.  With this skill a cleric can

@@ -1,6 +1,10 @@
 			  Dead of Night News
 			  Updated: 6/12/2002
 
+Changes as of 6/13/02
+1)  Remember to turn on the new room targets for create light
+    and create darkness.
+
 Changes as of 6/12/02
 1)  The duration of Consecrate is now limited.
 2)  Numerous internal changes to apply affects to rooms and objects
