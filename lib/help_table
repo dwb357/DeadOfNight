@@ -1918,12 +1918,14 @@ See also: TASTE, EAT
 9) Cursing is frowned upon.
 10) You are responsible for reading the Imm-PC noard north of the
    Temple Antechamber in Pangaea.
+11) You are responsible for your password.  Hacked passwords will not be
+   responsibility of the immortal staff of Dead of Night.
 
   Punishment can be very harsh from, keeping you in hell to banning
 your site to enter the game.
 
 See also: visit the Hall of Rules (up from Temple Altar) or ask a God!
-          AREAAFFECT, PAGE, WRITE
+          AREAAFFECT, PAGE, WRITE, PASSWORD, CHPWD
 #            
 "NOTCH"
  
@@ -5328,9 +5330,15 @@ See Also: slow
 #
 "PASSWORD"
 
+You are responsible for ensuring that your password is unique, and not
+easily 'hacked'.  This means that your password should be at least 8
+characters, which should combine both alphas, and numerics.  Using all
+number, or all letters, common words or phrases, and dates are not
+advised, as these are the easiest to 'hack'.
+
 See chpwd
-#
-"CHPWD"
+# "CHPWD"
+
 Syntax:	  chpwd newpassword
 
 This command changes your player password.
