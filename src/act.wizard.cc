@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/03/01 06:25:34 $
-*  $Revision: 1.246 $
+*  $Author: sedmonds $
+*  $Date: 2003/03/05 04:46:54 $
+*  $Revision: 1.247 $
 ************************************************************************* */
 
 #include "system.h"
@@ -2922,9 +2922,7 @@ void do_make(COMMAND_ARGS) {
 	    help.load(HELP_PAGE_FILE);
 	    send_to_char("Help re-loaded.\n\r", ch);
         } else if( is_abbrev(num, "helpxml")) {
-            help_data* helpxml = new help_data();
-            helpxml->InitHelp();
-            delete helpxml;
+            help_data::InitHelp();
 	} else if(is_abbrev(num, "helptable")) {
 	    delete_help_index();
 	    build_help_index();

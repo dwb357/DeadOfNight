@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2003/03/02 22:35:55 $
-*  $Revision: 1.54 $
+*  $Date: 2003/03/05 04:46:55 $
+*  $Revision: 1.55 $
 ***************************************************************************/
 
 #include "system.h"
@@ -105,9 +105,7 @@ void boot_db(void) {
     build_help_index();
 
     log("Loading XML Help Table.");
-    help_data *help_table = new help_data();
-    log("Loading XML Help Table.");
-    help_table->InitHelp();
+    help_data::InitHelp();
 
     log("Loading zone table.");
     boot_zones(ZONE_FILE);
