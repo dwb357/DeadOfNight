@@ -2784,8 +2784,8 @@ Shaddath Road~
   This part of the road is just east of the intersection of Shaddath
 Walk, the path to the Keep.  It goes west toward the main shops in town
 and on to the marketplace.  Further to the east you can faintly make out
-the other end of Shaddath Gap.  To the north is more fenced in farmland,
-the little bit there is here, anyway!
+the other end of Shaddath Gap.  A well worn path heads to the north where
+substantial activity can be seen.
 ~
 0 524288 1
 D1
@@ -2800,6 +2800,11 @@ D3
 ~
 ~
 0 0 15895
+D0
+
+~
+~
+0 0 10050
 S
 #15923
 Shaddath Road~
