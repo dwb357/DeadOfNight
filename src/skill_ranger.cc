@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/02/06 18:20:44 $
-*  $Revision: 1.11 $
+*  $Author: egreen $
+*  $Date: 1996/03/03 22:38:28 $
+*  $Revision: 1.12 $
 */
 #include "config.h"
 
@@ -35,6 +35,7 @@
 #include "timers.h"
 #include "util_mem.h"
 #include "craft.h"
+#include "vnum.h"
 
 /*** ranger skills ***/ 
  
@@ -212,7 +213,7 @@ void do_ration(struct char_data *ch, char *argument, int cmd)
     charge_mana(ch, SKILL_RATION, TRUE);
     act("$n carves up the $p and creates a healthy ration.",FALSE,ch,corpse,0,TO_ROOM);
     send_to_char("You carve up a fat ration.\n\r",ch);
-    if(!(food=make_object(544,1))) {
+    if(!(food=make_object(OBJ_RATION,1))) {
 	send_to_char("Sorry, I can't create a ration\n\r", ch);
 	return;
     }
@@ -446,7 +447,7 @@ void make_arrow(craft_event* event, int success)
     if(success)
     {
 	/* build the final result */
-	if(!(obj = make_object(6659, VIRTUAL)))
+	if(!(obj = make_object(OBJ_ARROW, VIRTUAL)))
 	{
 	    log("Serious screwup in do_fletchery");
 	    return; 
@@ -537,7 +538,7 @@ void make_bow(craft_event* event, int success)
     if(success)
     {
 	/* build the final result */
-	if(!(obj = make_object(6657, VIRTUAL)))
+	if(!(obj = make_object(OBJ_BOW, VIRTUAL)))
 	{
 	    log("Serious screwup in do_bowyery.");
 	    return;
