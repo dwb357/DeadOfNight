@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/17 04:25:23 $
-*  $Revision: 1.33 $
+*  $Date: 1999/06/06 20:13:30 $
+*  $Revision: 1.34 $
 */
 #include "config.h"
 
@@ -38,9 +38,9 @@
 
 /*** psionist skills ***/ 
 
-void do_hypnosis (struct char_data *ch, char *argument, int command)
+void do_hypnosis (char_data *ch, char *argument, int command)
 {
-    struct char_data *victim;
+    char_data *victim;
     
     if (!can_do(ch, SKILL_HYPNOSIS, FALSE))
 	return;
@@ -100,7 +100,7 @@ void do_hypnosis (struct char_data *ch, char *argument, int command)
 }
  
  
-void do_meditation (struct char_data *ch, char *argument, int command)
+void do_meditation (char_data *ch, char *argument, int command)
 {
   if (!can_do(ch, SKILL_MEDITATE, FALSE))
     return;
@@ -129,12 +129,12 @@ void do_meditation (struct char_data *ch, char *argument, int command)
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
  
-void do_scry (struct char_data *ch, char *argument, int command)
+void do_scry (char_data *ch, char *argument, int command)
 {
     char target_name[MAX_INPUT_LENGTH];
-    struct char_data *target;
+    char_data *target;
     int location,old_location;
-    struct room_data *rp;
+    room_data *rp;
 
     if (!can_do(ch, SKILL_SCRY, FALSE))
 	return;
@@ -167,11 +167,11 @@ void do_scry (struct char_data *ch, char *argument, int command)
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
 
-void do_thought_fortress (struct char_data *ch, char *argument, int commands)
+void do_thought_fortress (char_data *ch, char *argument, int commands)
 {
   int leech=10;
   long apply=APPLY_RESIST;
-  struct char_data *target;
+  char_data *target;
 
   if (!can_do(ch, SKILL_THOUGHT_FORTRESS, FALSE))
     return;
@@ -239,9 +239,9 @@ void do_thought_fortress (struct char_data *ch, char *argument, int commands)
     WAIT_STATE(ch, 2 *PULSE_VIOLENCE);
 }
 
-void do_adrenalize (struct char_data *ch, char *argument, int command)
+void do_adrenalize (char_data *ch, char *argument, int command)
 {
-  struct char_data *target;
+  char_data *target;
 
   if (!can_do(ch, SKILL_ADRENALIZE, FALSE))
     return;
@@ -283,9 +283,9 @@ void do_adrenalize (struct char_data *ch, char *argument, int command)
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
 
-void do_levitate (struct char_data *ch, char *argument, int command)
+void do_levitate (char_data *ch, char *argument, int command)
 {
-  struct char_data *target;
+  char_data *target;
 
   if (!can_do(ch, SKILL_LEVITATE, FALSE))
     return;
@@ -318,7 +318,7 @@ void do_levitate (struct char_data *ch, char *argument, int command)
   WAIT_STATE(ch,PULSE_VIOLENCE);
 }
 
-void do_invisibility (struct char_data *ch, char *argument, int command)
+void do_invisibility (char_data *ch, char *argument, int command)
 {
   if (!can_do(ch, SKILL_INVIS, FALSE))
     return;
@@ -343,7 +343,7 @@ void do_invisibility (struct char_data *ch, char *argument, int command)
   WAIT_STATE(ch,PULSE_VIOLENCE);
 }
  
-void do_canibalize (struct char_data *ch, char *argument, int command)
+void do_canibalize (char_data *ch, char *argument, int command)
 {
   
   int hit_points,mana_points;
@@ -397,34 +397,35 @@ void do_canibalize (struct char_data *ch, char *argument, int command)
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
  
-void do_illusionary_shroud(struct char_data *ch, char *argument, int command)
+void do_illusionary_shroud(char_data *ch, char *argument, int command)
 {
-  if (!can_do(ch, SKILL_ILLUSIONARY_SHROUD, FALSE))
-    return; 
+    if (!can_do(ch, SKILL_ILLUSIONARY_SHROUD, FALSE))
+	return; 
 
-  if (IS_AFFECTED(ch, AFF_ILLUSION)) {
-    send_to_char ("You are already enveloped in an illusionary shroud.\n\r",ch);
-    return;
-  }
+    if (IS_AFFECTED(ch, AFF_ILLUSION)) {
+	send_to_char ("You are already enveloped in an illusionary shroud.\n\r",ch);
+	return;
+    }
 
-  if (ch->skills[SKILL_ILLUSIONARY_SHROUD].learned < number(1,101)) {
-    send_to_char ("You blink in and out of reality for a moment but it does not last.\n\r",ch);
-    act("$n seems to blink in and out of reality for a moment.",TRUE,ch,0,0,TO_ROOM);
     charge_mana(ch, SKILL_ILLUSIONARY_SHROUD, FALSE);
-    if(IS_PC(ch))
-    LearnFromMistake(ch, SKILL_ILLUSIONARY_SHROUD, 0);
-  } else {
-    send_to_char ("You begin blinking in and out of reality!\n\r",ch);
-    act ("$n suddenly begins blinking in and out of reality!",TRUE,ch,0,0,TO_ROOM);
-    MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_ILLUSIONARY_SHROUD, 5, 10,
-	       APPLY_NONE, 0, AFF_ILLUSION, APPLY_LAST);
-  }
-  WAIT_STATE (ch,PULSE_VIOLENCE*2);
+
+    if (ch->skills[SKILL_ILLUSIONARY_SHROUD].learned < number(1,101)) {
+	send_to_char ("You blink in and out of reality for a moment but it does not last.\n\r",ch);
+	act("$n seems to blink in and out of reality for a moment.",TRUE,ch,0,0,TO_ROOM);
+	if(IS_PC(ch))
+	    LearnFromMistake(ch, SKILL_ILLUSIONARY_SHROUD, 0);
+    } else {
+	send_to_char ("You begin blinking in and out of reality!\n\r",ch);
+	act ("$n suddenly begins blinking in and out of reality!",TRUE,ch,0,0,TO_ROOM);
+	MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_ILLUSIONARY_SHROUD, 5, 10,
+		   APPLY_NONE, 0, AFF_ILLUSION, APPLY_LAST);
+    }
+    WAIT_STATE (ch,PULSE_VIOLENCE*2);
 }
  
-void do_phantasmal_killer (struct char_data *ch, char *argument, int command)
+void do_phantasmal_killer (char_data *ch, char *argument, int command)
 {
-  struct char_data *killer;
+  char_data *killer;
 
   if(!can_do(ch,SKILL_PHANTASMAL, FALSE))
     return;
@@ -467,10 +468,10 @@ void do_phantasmal_killer (struct char_data *ch, char *argument, int command)
   WAIT_STATE (ch,PULSE_VIOLENCE*2);
 }
 
-void do_drain_mana(struct char_data *ch, char *argument, int command)
+void do_drain_mana(char_data *ch, char *argument, int command)
 {
   int dam, mana_before, mana_diff;
-  struct char_data *target;
+  char_data *target;
 
   if (!can_do(ch, SKILL_DRAIN_MANA, FALSE))
     return;
@@ -507,7 +508,7 @@ void do_drain_mana(struct char_data *ch, char *argument, int command)
   WAIT_STATE(ch, 4);
 }
 
-void do_great_sight(struct char_data *ch, char *argument, int command)
+void do_great_sight(char_data *ch, char *argument, int command)
 {
   if (!can_do(ch, SKILL_GREAT_SIGHT, FALSE))
     return;
@@ -535,7 +536,7 @@ void do_great_sight(struct char_data *ch, char *argument, int command)
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
 
-void do_spell_shield (struct char_data *ch, char *argument, int command)
+void do_spell_shield (char_data *ch, char *argument, int command)
 {
   if (!can_do(ch, SKILL_SPELL_SHIELD, FALSE))
     return;
@@ -578,8 +579,8 @@ public:
 
     void process(int now)
     {
-	extern void		destroy_gate(struct char_data*);
-	struct char_data*	ch;
+	extern void		destroy_gate(char_data*);
+	char_data*	ch;
     
 	if((ch = FindChar(m_gate1)) != NULL)
 	    destroy_gate(ch);
@@ -593,10 +594,10 @@ private:
     CHARACTER		m_gate1, m_gate2;
 };
 
-void do_gateway(struct char_data *ch, char *argument, int cmd)
+void do_gateway(char_data *ch, char *argument, int cmd)
 {
     char tar_name[MAX_INPUT_LENGTH];
-    struct char_data *target, *gate1, *gate2 = 0;
+    char_data *target, *gate1, *gate2 = 0;
     int skill;
     gate_event*	event;
     
@@ -671,9 +672,9 @@ void do_gateway(struct char_data *ch, char *argument, int cmd)
     WAIT_STATE(ch,PULSE_VIOLENCE);
 }
 
-void do_psi_attack (struct char_data *ch, char *arg, int cmd)
+void do_psi_attack (char_data *ch, char *arg, int cmd)
 {
-  struct char_data *victim;
+  char_data *victim;
   int dam, skill;
 
   switch (cmd) {
@@ -770,11 +771,11 @@ void do_psi_attack (struct char_data *ch, char *arg, int cmd)
   }      
 }
 
-void do_brainstorm (struct char_data *ch, char *arg, int cmd)
+void do_brainstorm (char_data *ch, char *arg, int cmd)
 {
-    struct char_data *vict;
-    struct char_data* nch;
-    struct room_data* rp;
+    char_data *vict;
+    char_data* nch;
+    room_data* rp;
   
     int dam;
 
