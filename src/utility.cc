@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2000/01/23 21:15:58 $						  *
-*  $Revision: 1.143 $							  *
+*  $Date: 2000/01/28 22:48:46 $						  *
+*  $Revision: 1.144 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -393,7 +393,6 @@ int LearnFromMistake(char_data *ch, int sknum, int silent)
 void GrowPlants(int nothing)
 {
     obj_data *obj;
-    char buf[150];
     struct 
     {
 	int plant, room, chance;
@@ -432,7 +431,6 @@ void GrowPlants(int nothing)
 	    obj_to_room(obj, plant->room);
 	    print_room(plant->room ,"All of a sudden, %s sprouts up!\n\r",
 		       OBJ_SHORT(obj));
-	    send_to_room(buf, plant->room);
 	}
     }
 
