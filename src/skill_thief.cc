@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/04/18 18:15:06 $
-*  $Revision: 1.45 $
+*  $Date: 2001/10/07 08:11:52 $
+*  $Revision: 1.46 $
 */
 #include "config.h"
 
@@ -1066,25 +1066,15 @@ public:
 
 void do_dirt_throw(COMMAND_ARGS)
 {
-    char name[MAX_INPUT_LENGTH];
     char_data* opp = 0;
 
     if(!can_do(ch, SKILL_DIRT_THROW, false))
 	return;
 
-    argument = get_quoted(argument, name);
+    if(NULL == (opp = set_target(ch, argument, SKILL_DIRT_THROW)))
+	return;
 
-    if(*name && !(opp = get_char_room_vis(ch, name)))
-	send_to_char("You don't see them anywhere.\n\r", ch);
-    else if(!*name && !(opp = FindChar(ch->fighting)))
-    {
-	send_to_char("You toss some dirt up in the air.\n\r", ch);
-	act("$n tosses some dirt up in the air.",
-	    FALSE, ch, NULL, NULL, TO_ROOM);
-    }
-    else if(GET_TRUST(opp) > GET_TRUST(ch))
-	send_to_char("Leave the gods alone.\n\r", ch);
-    else if(NewSkillSave(ch, opp, SKILL_DIRT_THROW, 0, 0))
+    if(NewSkillSave(ch, opp, SKILL_DIRT_THROW, 0, 0))
     {
 	send_to_char("You ineffectually toss dirt around.\n\r", ch);
 	act("$n tosses some dirt at $N.", 
@@ -1106,7 +1096,11 @@ void do_dirt_throw(COMMAND_ARGS)
 	act("$n tosses dirt in your eyes.",
 	    FALSE, ch, NULL, opp, TO_VICT);
 
-	(new blinded_by_dirt(ch, opp))->requeue();
+	affected_type*	affect = find_affect(opp, SKILL_DIRT_THROW);
+	
+	if(0 == affect)
+	    affect = new blinded_by_dirt(ch, opp);
+	affect->requeue();
 
 	if(ch != opp)
 	    StartFight(opp, ch, FALSE, FALSE);
