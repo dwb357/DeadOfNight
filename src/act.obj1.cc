@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/03 23:39:21 $
-*  $Revision: 1.25 $
+*  $Date: 1999/01/01 20:38:46 $
+*  $Revision: 1.26 $
 ************************************************************************* */
 
 #include "config.h"
@@ -36,9 +36,9 @@
 #include "occur.h"
 #include "vnum.h"
 
-int get(struct char_data *ch,
-	struct obj_data *obj_object, 
-	struct obj_data *sub_object,
+int get(char_data *ch,
+	obj_data *obj_object, 
+	obj_data *sub_object,
 	bool hide_from_others) 
 {
     if (sub_object) 
@@ -141,9 +141,9 @@ int get(struct char_data *ch,
     return 1;
 }
 
-bool get_object(struct char_data* ch,
-		struct obj_data* obj,
-		struct obj_data* sub_object,
+bool get_object(char_data* ch,
+		obj_data* obj,
+		obj_data* sub_object,
 		bool hide_from_others)
 {
     /*
@@ -182,13 +182,13 @@ bool get_object(struct char_data* ch,
     return get(ch, obj, sub_object, hide_from_others);
 }
 
-void do_get(struct char_data *ch, char *argument, int cmd)
+void do_get(char_data *ch, char *argument, int cmd)
 {
     char arg1[MAX_STRING_LENGTH];
     char arg2[MAX_STRING_LENGTH];
-    struct obj_data *sub_object;
-    struct obj_data *obj_object;
-    struct obj_data *next_obj;
+    obj_data *sub;
+    obj_data *obj;
+    obj_data *next_obj;
     bool found = FALSE;
     bool fail  = FALSE;
     int type   = 3;
@@ -197,6 +197,48 @@ void do_get(struct char_data *ch, char *argument, int cmd)
   
     argument_interpreter(argument, arg1, arg2);
   
+    if(IS_UID_OBJ(arg1) && GET_TRUST(ch) >= 7)
+    {
+	// get the object
+	if((obj = get_obj_vis_world(ch, arg1, NULL)) == NULL)
+	{
+	    send_to_char("Can't find it.\n\r", ch);
+	    return;
+	}
+
+	// find the top-level object
+	for(sub = obj ; sub->in_obj ; sub = sub->in_obj)
+	    ;
+
+	// make sure it's not something bigger than we are
+	if(sub->carried_by && (GET_TRUST(sub->carried_by) > GET_TRUST(ch)))
+	{
+	    send_to_char("They'd probably be annoyed.\n\r", ch);
+	    return;
+	}
+
+	// scarf it from wherever it is right now
+	if(obj->carried_by)
+	    obj_from_char(obj);
+	else if(obj->equipped_by)
+	    unequip_char(obj->equipped_by, obj->eq_pos);
+	else if(obj->in_obj)
+	    obj_from_obj(obj);
+	else if(obj->in_room >= 0)
+	    obj_from_room(obj);
+
+	// give it to the obnoxious twit
+	obj_to_char(obj, ch);
+
+	// print some messages
+	act("$n reaches into a fold in space and grabs $o.",
+	    TRUE, ch, obj, NULL, TO_ROOM);
+	act("You grab $o from a fold in space.",
+	    TRUE, ch, obj, NULL, TO_CHAR);
+
+	return;
+    }
+
     /* get type */
     if (!*arg1) {
 	type = 0;
@@ -233,7 +275,7 @@ void do_get(struct char_data *ch, char *argument, int cmd)
     case 1:{ 
 	obj_data* obj;
 
-	sub_object = 0;
+	sub = 0;
 	found = FALSE;
 	fail = FALSE;
 	OBJ_IN_LIST(obj, real_roomp(ch->in_room)->contents)
@@ -250,7 +292,7 @@ void do_get(struct char_data *ch, char *argument, int cmd)
     } break;
 	/* get ??? (something) */
     case 2:{
-	sub_object = 0;
+	sub = 0;
 	found = FALSE;
 	fail = FALSE;
 	if (getall(arg1,newarg)) {
@@ -264,11 +306,11 @@ void do_get(struct char_data *ch, char *argument, int cmd)
 	}
     
 	while (num != 0) {
-	    obj_object = get_obj_in_list_vis(ch, arg1, 
+	    obj = get_obj_in_list_vis(ch, arg1, 
 					     real_roomp(ch->in_room)->contents);
-	    if (obj_object){
+	    if (obj){
 		found = TRUE;
-		if(get_object(ch, obj_object, NULL, false)){
+		if(get_object(ch, obj, NULL, false)){
 		    if (num > 0) num--;
 		}else{
 		    num = 0;
@@ -290,30 +332,30 @@ void do_get(struct char_data *ch, char *argument, int cmd)
     case 4:{
 	found = FALSE;
 	fail	= FALSE; 
-	sub_object = (struct obj_data *) get_obj_vis_accessible(ch, arg2);
-	if (sub_object) {
-	    if (GET_ITEM_TYPE(sub_object)==ITEM_CONTAINER){
-		if (IS_SET(sub_object->value[1], CONT_CLOSED)) {
-		    act("$P must be opened first.",1,ch,0,sub_object,TO_CHAR);
+	sub = (obj_data *) get_obj_vis_accessible(ch, arg2);
+	if (sub) {
+	    if (GET_ITEM_TYPE(sub)==ITEM_CONTAINER){
+		if (IS_SET(sub->value[1], CONT_CLOSED)) {
+		    act("$P must be opened first.",1,ch,0,sub,TO_CHAR);
 		    fail = TRUE;
 		}
 		else {
-		    OBJ_IN_LIST(obj_object, sub_object->contains)
+		    OBJ_IN_LIST(obj, sub->contains)
 			/* check for trap (jdb - 11/9) */
-			if(CAN_SEE_OBJ(ch, obj_object)){
+			if(CAN_SEE_OBJ(ch, obj)){
 			    found = TRUE;
-			    fail = !get_object(ch, obj_object, sub_object, false);
+			    fail = !get_object(ch, obj, sub, false);
 			}
 		    END;
 		}
 		if (!found && !fail) {
 		    print_ch(ch,"You do not see anything in %s.\n\r", 
-			    OBJ_SHORT(sub_object));
+			    OBJ_SHORT(sub));
 		    fail = TRUE;
 		}
 	    } else {
 		print_ch(ch, "%s is not a container.\n\r",
-			OBJ_SHORT(sub_object));
+			OBJ_SHORT(sub));
 		fail = TRUE;
 	    }
 	} else { 
@@ -332,12 +374,12 @@ void do_get(struct char_data *ch, char *argument, int cmd)
     case 6:{
 	found = FALSE;
 	fail	= FALSE;
-	sub_object = (struct obj_data *)
+	sub = (obj_data *)
 	    get_obj_vis_accessible(ch, arg2);
-	if (sub_object) {
-	    if (GET_ITEM_TYPE(sub_object) == ITEM_CONTAINER) {
-		if (IS_SET(sub_object->value[1], CONT_CLOSED)) {
-		    act("$P must be opened first.",1,ch,0,sub_object,TO_CHAR);
+	if (sub) {
+	    if (GET_ITEM_TYPE(sub) == ITEM_CONTAINER) {
+		if (IS_SET(sub->value[1], CONT_CLOSED)) {
+		    act("$P must be opened first.",1,ch,0,sub,TO_CHAR);
 		    fail = TRUE;
 		    num = 0;
 		} else if (getall(arg1,newarg)) {
@@ -352,11 +394,11 @@ void do_get(struct char_data *ch, char *argument, int cmd)
 	
 		while (num != 0) {
 	  
-		    obj_object = get_obj_in_list_vis(ch, arg1, 
-						     sub_object->contains);
-		    if (obj_object){
+		    obj = get_obj_in_list_vis(ch, arg1, 
+						     sub->contains);
+		    if (obj){
 			found = TRUE;
-			if(get_object(ch, obj_object, sub_object, false)){
+			if(get_object(ch, obj, sub, false)){
 			    if(num>0) num--;
 			}else{
 			    fail = TRUE;
@@ -369,11 +411,11 @@ void do_get(struct char_data *ch, char *argument, int cmd)
 
 		if(!found && !fail){
 		    print_ch(ch,"%s does not contain the %s.\n\r",
-			    OBJ_SHORT(sub_object), arg1);
+			    OBJ_SHORT(sub), arg1);
 		}
 	    } else {
 		print_ch(ch, "%s is not a container.\n\r",
-			 OBJ_SHORT(sub_object));
+			 OBJ_SHORT(sub));
 		fail = TRUE;
 	    }
 	} else {
@@ -384,10 +426,10 @@ void do_get(struct char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_donate(struct char_data *ch, char *argument, int cmd) 
+void do_donate(char_data *ch, char *argument, int cmd) 
 {
     char arg[MAX_INPUT_LENGTH];
-    struct obj_data *object;
+    obj_data *object;
     int room;
   
     only_argument(argument, arg);
@@ -456,12 +498,12 @@ bool drop_object(char_data* ch, obj_data* obj, bool hide_from_others)
     return true;
 }
 
-void do_drop(struct char_data *ch, char *argument, int cmd) 
+void do_drop(char_data *ch, char *argument, int cmd) 
 {
     char arg[MAX_INPUT_LENGTH];
     int amount;
-    struct obj_data *tmp_object;
-    struct obj_data *next_obj;
+    obj_data *tmp;
+    obj_data *next_obj;
     bool test = FALSE;
     char newarg[MAX_INPUT_LENGTH];
     int num, p;
@@ -485,8 +527,8 @@ void do_drop(struct char_data *ch, char *argument, int cmd)
 	    return;
     
 	act("$n drops some gold.", FALSE, ch, 0, 0, TO_ROOM);
-	tmp_object = create_money(amount);
-	obj_to_room(tmp_object,ch->in_room);
+	tmp = create_money(amount);
+	obj_to_room(tmp,ch->in_room);
 	GET_GOLD(ch)-=amount;
 	return;
     }
@@ -496,8 +538,8 @@ void do_drop(struct char_data *ch, char *argument, int cmd)
 	    if (ch->carrying.empty()) {
 		send_to_char("You do not seem to have anything.\n\r", ch);
 	    } else {
-		OBJ_IN_LIST(tmp_object, ch->carrying)
-		    drop_object(ch, tmp_object, false);
+		OBJ_IN_LIST(tmp, ch->carrying)
+		    drop_object(ch, tmp, false);
 		END;
 
 		if(NODUPLICATES)
@@ -516,9 +558,9 @@ void do_drop(struct char_data *ch, char *argument, int cmd)
 	    }
       
 	    while (num != 0) {
-		tmp_object = get_obj_in_list_vis(ch, arg, ch->carrying);
-		if (tmp_object) {
-		    if(!drop_object(ch, tmp_object, false))
+		tmp = get_obj_in_list_vis(ch, arg, ch->carrying);
+		if (tmp) {
+		    if(!drop_object(ch, tmp, false))
 			num = 0;
 		} else {
 		    if (num > 0)
@@ -585,13 +627,13 @@ bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide)
     return true;
 }
 
-void do_put(struct char_data *ch, char *argument, int cmd)
+void do_put(char_data *ch, char *argument, int cmd)
 {
     char arg1[MAX_INPUT_LENGTH];
     char arg2[MAX_INPUT_LENGTH];
-    struct obj_data *obj;
-    struct obj_data *cont;
-    struct char_data *tmp_char;
+    obj_data *obj;
+    obj_data *cont;
+    char_data *tmp_char;
     int bits,ocweight,sweight;
     char newarg[MAX_INPUT_LENGTH];
     int num, p;
@@ -656,8 +698,8 @@ void do_put(struct char_data *ch, char *argument, int cmd)
     }
 }
 
-void throw_weapon(struct obj_data *o, int dir, struct char_data *targ, 
-                  struct char_data *ch, int att_type)
+void throw_weapon(obj_data *o, int dir, char_data *targ, 
+                  char_data *ch, int att_type)
 {
     int range, maxrange, found, room;
 
@@ -697,9 +739,9 @@ void throw_weapon(struct obj_data *o, int dir, struct char_data *targ,
     range_hit(ch, targ, o, dir, range);
 }
 
-void do_load(struct char_data *ch, char *argument, int cmd)
+void do_load(char_data *ch, char *argument, int cmd)
 {
-   struct obj_data *fw, *ms;
+   obj_data *fw, *ms;
    char arg1[MAX_INPUT_LENGTH], arg2[MAX_INPUT_LENGTH];
 
    fw = ch->equipment[WEAR_ONHAND];
@@ -749,12 +791,12 @@ void do_load(struct char_data *ch, char *argument, int cmd)
    WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
-int clearpath(struct char_data *ch, int room, int direc)
+int clearpath(char_data *ch, int room, int direc)
 {
-   struct room_data*		from;
-   struct room_direction_data*	fromexit = 0;
-   struct room_direction_data*	toexit = 0;
-   struct room_data*		to = 0;
+   room_data*		from;
+   room_direction_data*	fromexit = 0;
+   room_direction_data*	toexit = 0;
+   room_data*		to = 0;
    
    if(!(from = real_roomp(room)) ||
       !(fromexit = from->dir_option[direc]) ||
@@ -818,13 +860,13 @@ bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide)
     return true;
 }
 
-void do_give(struct char_data *ch, char *argument, int cmd)
+void do_give(char_data *ch, char *argument, int cmd)
 {
     char obj_name[MAX_INPUT_LENGTH], vict_name[MAX_INPUT_LENGTH];
     char arg[MAX_INPUT_LENGTH], newarg[MAX_STRING_LENGTH];
     int amount, num, p;
-    struct char_data *vict;
-    struct obj_data *obj;
+    char_data *vict;
+    obj_data *obj;
   
     argument=one_argument(argument,obj_name);
     if(is_number(obj_name))
