@@ -500,7 +500,7 @@ A Barren Room~
 floor bare.  You seem to sense some sort of magic in the air upon
 entering.  The only exit from the room lies back to the south. 
 ~
-78 8 -1 60 3168 0 0
+78 8 -1 60 3168 1 0
 D2
 ~
 ~
@@ -578,7 +578,7 @@ around here somewhere, but where?  This room looks simple enough...
 WAIT...  what was that...
   ...  CLICK CLICK ...  WHOOSH!!! 
 ~
-78 589 -1 12 3815 3 0 0
+78 589 -1 60 3815 1 0
 D0
 ~
 ~
