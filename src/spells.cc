@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/30 05:35:48 $
-*  $Revision: 1.34 $
+*  $Date: 1998/02/02 08:09:12 $
+*  $Revision: 1.35 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1275,7 +1275,7 @@ void cast_control_weather(byte level,struct char_data *ch, char *arg, int type,
             }
             if (weather_info.sky == SKY_RAINING) {
                 if ((time_info.month>3)&&(time_info.month < 14))
-                    send_to_outdoor("You are caught in lightning storm.\n\r");
+                    send_to_outdoor("You are caught in a lightning storm.\n\r");
                 else
                     send_to_outdoor("You are caught in a blizzard. \n\r");
                 weather_info.sky=SKY_LIGHTNING;

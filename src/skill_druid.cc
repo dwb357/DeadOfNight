@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/04/25 04:21:00 $
-*  $Revision: 1.6 $
+*  $Date: 1998/02/02 08:09:00 $
+*  $Revision: 1.7 $
 */
 #include "config.h"
 
@@ -187,7 +187,7 @@ void do_tan (struct char_data *ch, char *argument, int cmd)
     char_corpse=TRUE;
   }
   
-  sprintf(buffer ,"%s made out of %s hide",tan_types[item],
+  sprintf(buffer ,"a %s made out of %s hide",tan_types[item],
 	  OBJ_SHORT(corpse)+14);
   sprintf(buffer2,"A %s made of %s hide is lying on the ground.",
 	  tan_types[item],OBJ_SHORT(corpse)+14);

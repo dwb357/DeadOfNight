@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/03/03 03:16:14 $
-*  $Revision: 1.55 $
+*  $Date: 1998/03/22 23:47:44 $
+*  $Revision: 1.56 $
  */
 
 #include "config.h"
@@ -254,7 +254,7 @@ struct command_info cmd_list[] = {
   { "grovel", 183, WHILE_RESTING, do_action, 0, 0 },
   { "hit", 184, WHILE_SITTING, do_hit, 1, 0 },
   { "nudge", 185, WHILE_RESTING | whMounted, do_action, 0, 0 },
-  { "ooc", 186, WHILE_RESTING | whMounted | whFighting, do_comm, 2, 0 },
+  { "ooc", 186, WHILE_DEAD, do_comm, 2, 0 },
   { "point", 187, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "imotd", 188, WHILE_DEAD, do_imotd, 1, GCMD_BASIC },
   { "report", 321, WHILE_RESTING | whMounted | whFighting, do_report, 1, 0 },
@@ -483,7 +483,7 @@ struct command_info cmd_list[] = {
   { "counsel", 412, WHILE_SITTING, do_action, 0, 0 },
   { "yabba", 413, WHILE_SITTING, do_action, 0, 0 },
   { "name", 414, WHILE_DEAD, do_name, 21, 0 },
-  { "auction", 415, WHILE_DEAD, do_comm, 2, 0 },
+  { "auction", 415, WHILE_RESTING, do_comm, 2, 0 },
   { "rumor", 416, WHILE_RESTING | whMounted | whFighting, do_comm, 2, 0 },
   { "channels", 417, WHILE_DEAD, do_channels, 1, 0 },
   { "terrain", 418, WHILE_RESTING | whMounted, do_terrain, 0, 0 },

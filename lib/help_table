@@ -992,7 +992,7 @@ innkeeper tell you the cost of storing your carried items for one day.
 'rent' will store the items and make you leave the game. The next time
 you enter, you will start out in the reception where you left. The inn
 will store your items as long as you have the gold to pay the rent.
-'checkin' will store your items, charge you a bit more money and wave
+'checkin' will store your items, charge you a bit more money and waive
 the daily rent charges.  Characters that have been rented with
 check-in are also safe from purges for longer.
 
@@ -2338,7 +2338,7 @@ Syntax: great
 
   This is perhaps the most powerful vision ability in the world.  With
 great sight enabled, not even hidden creatures can escape the
-Psionists watchful eyes. This skill will also allow the psionist to
+Psionist's watchful eyes. This skill will also allow the psionist to
 look into adjoining rooms and see what they look like. Type look <dir>
 to use this.
 

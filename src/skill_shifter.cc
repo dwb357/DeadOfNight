@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:09:04 $
-*  $Revision: 1.24 $
+*  $Date: 1998/03/01 06:45:17 $
+*  $Revision: 1.25 $
 */
 #include "config.h"
 
@@ -493,7 +493,7 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 
     if (GET_MAX_LEVEL(mob)>GET_MAX_LEVEL(ch)) 
     {
-	send_to_char("You skill is not yet great enough.\n\r", ch);
+	send_to_char("Your skill is not yet great enough.\n\r", ch);
 	act("$n attempts to shift but is not powerful enough.",
 	    TRUE,ch,0,0,TO_ROOM);
 	charge_mana(ch, SKILL_SHIFT, FALSE);
@@ -770,7 +770,7 @@ void do_wings(struct char_data *ch, char *argument, int cmd)
     return;
 
   if (number(1,101)>ch->skills[SKILL_WINGS].learned) {
-    send_to_char("You try form wings but fail.\n\r",ch);
+    send_to_char("You try to form wings but fail.\n\r",ch);
     act("$n concentrates intently for a moment and forms a single, useless feather.",TRUE,ch,0,0,TO_ROOM);
     charge_mana(ch, SKILL_WINGS, FALSE);
     if(IS_PC(ch))
