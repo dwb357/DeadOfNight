@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:04 $
+*  $Revision: 1.37 $
  */
 
 #include "system.h"
@@ -101,6 +101,7 @@ void event_t::kill_me() {
 
 void event_t::process_all(long when, bool pulse) {
     event_queue_t*	list;
+    char buf[256];
 
     if(pulse)
         list = &pulse_events[when % pulse_hash];
@@ -119,10 +120,12 @@ void event_t::process_all(long when, bool pulse) {
 
         if(event->m_when > when)
             break;
-
+        event->describe(buf,sizeof(buf));
+        ring_log(NULL,"processing event - %s",buf);
         list->pop_front();
         event->m_queue = 0;
         event->handle(when);
+        ring_log(NULL,".\n");
     }
 }
 
