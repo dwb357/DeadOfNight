@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/16 00:05:41 $
-*  $Revision: 1.130 $
+*  $Date: 1998/02/23 23:55:36 $
+*  $Revision: 1.131 $
 */
 
 #include "config.h"
@@ -2314,61 +2314,68 @@ int CalcThaco(struct char_data *ch, struct obj_data* wpn)
  */
 int HitOrMiss(struct char_data *ch, struct char_data *victim, int calc_thaco) 
 {
-  int diceroll, victim_ac, scoot;
-  double dodge;
+    int diceroll, victim_ac, scoot;
+    double dodge;
 
-  if (!AWAKE(victim) || IS_AFFECTED(victim, AFF_PARALYSIS) ||
-      affected_by_spell(victim, SPELL_WEB))
-    return (2);
+    if (!AWAKE(victim) || IS_AFFECTED(victim, AFF_PARALYSIS) ||
+	affected_by_spell(victim, SPELL_WEB))
+	return (2);
 
-  if (IS_AFFECTED(victim,AFF_ILLUSION) && number(1,8-(GET_MAX_LEVEL(victim)/10))==1) {
-    act("$N's blow lands on an illusion of $n.",FALSE,victim,0,ch,TO_NOTVICT);
-    act("$N's blow lands on an illusion.",FALSE,victim,0,ch,TO_CHAR);
-    act("Your blow lands on an illusion of $n.",FALSE,victim,0,ch,TO_VICT);
-    return (1);
-  }
+    if (IS_AFFECTED(victim,AFF_ILLUSION) &&
+	!IS_AFFECTED(ch, AFF_TRUE_SIGHT) &&
+	!IS_AFFECTED(ch, AFF_GREAT_SIGHT))
+    {
+	int images = (GET_MAX_LEVEL(victim) + 9) / 10;
 
-  scoot = (number(0, 20) + GET_DEX(victim)/6);
-
-  if (IS_SET(ch->mob_act, ACT_HUGE) 
-         && (GET_RACE(victim) == RACE_GNOME)) 
-     if (number(0, 100) < scoot) {
-       act("$n squirts around $N's big, clumsy attack!",FALSE,victim,0,ch,TO_NOTVICT);
-       act("You quickly scoot out of the way of $N's big, clumsy swipe!",FALSE,victim,0,ch,TO_CHAR);
-       act("That little shit $n quickly scoots out of the way of your swing!",FALSE,victim,0,ch,TO_VICT);
-       return (1);
-     }
-
-  if(IS_SET(victim->affected_by, AFF_BLIND))
-      calc_thaco -= 4;
-  
-  diceroll  = number(1,40 /*30*/); /* a little more random */
-  victim_ac = GET_AC(victim);
-  victim_ac /= 10;
-  if (diceroll<30 && (diceroll==1 || (calc_thaco-diceroll)>victim_ac))
-    return(0); /* missed */
-  else {
-    if (!victim->skills && !IS_AFFECTED(victim, AFF_DODGE))
-      return (2);
-
-    if (!victim->skills || victim->binded_by || GET_POS(victim) <= POSITION_SLEEPING)
-      dodge=1.0;
-    else
-      dodge= (double)(victim->skills[SKILL_DODGE].learned) / 100.0;
-    dodge = (double)(GET_DEX(victim)-GET_DEX(ch)+15) * dodge;
-
-    if (number(1, 40) < (int)(dodge)) {
-      if (GET_POS(victim)>POSITION_SITTING) {
-        act("$n dodges $N's blow.", FALSE, victim, 0, ch, TO_NOTVICT);
-        act("You dodge $N's blow.", FALSE, victim, 0, ch, TO_CHAR);
-        act("$n dodges your blow.", FALSE, victim, 0, ch, TO_VICT);
-        return(1);
-      }
+	if(number(1, images) != 1) {
+	    act("$N's blow lands on an illusion of $n.",FALSE,victim,0,ch,TO_NOTVICT);
+	    act("$N's blow lands on an illusion.",FALSE,victim,0,ch,TO_CHAR);
+	    act("Your blow lands on an illusion of $n.",FALSE,victim,0,ch,TO_VICT);
+	    return (1);
+	}
     }
-    else if(number(1,10) <= 3)
-	LearnFromMistake(victim, SKILL_DODGE, 0);
-   }
-  return(2);
+
+    scoot = (number(0, 20) + GET_DEX(victim)/6);
+
+    if (IS_SET(ch->mob_act, ACT_HUGE) 
+	&& (GET_RACE(victim) == RACE_GNOME)) 
+	if (number(0, 100) < scoot) {
+	    act("$n squirts around $N's big, clumsy attack!",FALSE,victim,0,ch,TO_NOTVICT);
+	    act("You quickly scoot out of the way of $N's big, clumsy swipe!",FALSE,victim,0,ch,TO_CHAR);
+	    act("That little shit $n quickly scoots out of the way of your swing!",FALSE,victim,0,ch,TO_VICT);
+	    return (1);
+	}
+
+    if(IS_SET(victim->affected_by, AFF_BLIND))
+	calc_thaco -= 4;
+  
+    diceroll  = number(1,40 /*30*/); /* a little more random */
+    victim_ac = GET_AC(victim);
+    victim_ac /= 10;
+    if (diceroll<30 && (diceroll==1 || (calc_thaco-diceroll)>victim_ac))
+	return(0); /* missed */
+    else {
+	if (!victim->skills && !IS_AFFECTED(victim, AFF_DODGE))
+	    return (2);
+
+	if (!victim->skills || victim->binded_by || GET_POS(victim) <= POSITION_SLEEPING)
+	    dodge=1.0;
+	else
+	    dodge= (double)(victim->skills[SKILL_DODGE].learned) / 100.0;
+	dodge = (double)(GET_DEX(victim)-GET_DEX(ch)+15) * dodge;
+
+	if (number(1, 40) < (int)(dodge)) {
+	    if (GET_POS(victim)>POSITION_SITTING) {
+		act("$n dodges $N's blow.", FALSE, victim, 0, ch, TO_NOTVICT);
+		act("You dodge $N's blow.", FALSE, victim, 0, ch, TO_CHAR);
+		act("$n dodges your blow.", FALSE, victim, 0, ch, TO_VICT);
+		return(1);
+	    }
+	}
+	else if(number(1,10) <= 3)
+	    LearnFromMistake(victim, SKILL_DODGE, 0);
+    }
+    return(2);
 }
 
 void MissVictim(struct char_data *ch, struct char_data *v, int type,
