@@ -1,5 +1,5 @@
 .gdbinit
 spell_glue.inc
-gc
+system.h
 obj
-prof
+obj_*
