@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/07/19 03:41:00 $
-*  $Revision: 1.64 $
+*  $Date: 1998/10/18 21:11:42 $
+*  $Revision: 1.65 $
  */
 
 #include "config.h"
@@ -484,7 +484,7 @@ struct command_info cmd_list[] = {
   { "counsel", 412, WHILE_SITTING, do_action, 0, 0 },
   { "yabba", 413, WHILE_SITTING, do_action, 0, 0 },
   { "name", 414, WHILE_DEAD, do_name, 21, 0 },
-  { "auction", 415, WHILE_RESTING, do_comm, 2, 0 },
+  { "auction", 415, WHILE_RESTING | whMounted, do_comm, 2, 0 },
   { "rumor", 416, WHILE_RESTING | whMounted | whFighting, do_comm, 2, 0 },
   { "channels", 417, WHILE_DEAD, do_channels, 1, 0 },
   { "terrain", 418, WHILE_RESTING | whMounted, do_terrain, 0, 0 },
