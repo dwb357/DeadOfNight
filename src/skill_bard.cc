@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2003/04/10 11:03:27 $
-*  $Revision: 1.84 $
+*  $Date: 2003/04/10 12:32:20 $
+*  $Revision: 1.85 $
 */
 #include "system.h"
 
@@ -47,7 +47,7 @@
 #include "find.h"
 #include "occur.h"
 #include "interp.h"
-
+#include "mobact.h"
 
 // all the meaningless empty skills of bards.  Songs come later, but
 // this gets the various skills into the registry so they can be
@@ -1524,9 +1524,11 @@ public:
     dancing_affect(char_data* bard, char_data* victim, int duration_in) :
             song_affect(bard, victim, duration_in, SONG_DANCING,
                         APPLY_NONE, 0, AFF_DANCING,
-                APPLY_LAST) {}
+			APPLY_LAST) {
+    }
 
-    ~dancing_affect(void) {}
+    ~dancing_affect(void) {
+    }
 
     virtual void do_expire(void) {
         char_data*	victim = dynamic_cast<char_data*>(holder());
@@ -1534,11 +1536,16 @@ public:
         if (!victim || !bard)
             return;
          
-        stop_fighting(victim);
-
         if(victim->in_room == bard->in_room) {
-            do_say(victim, "You foul, lying scum!  You'll die for that!", cmd_fake);
+	    stop_fighting(victim);
+
+            do_say(victim, "You foul, lying scum!  You'll die for that!",
+		   cmd_fake);
             player_attack(bard, victim);
+
+	    // starting a fight cancels the song which deletes it and
+	    // we crash when we try to delete it again later
+	    remove();
             StartFight(victim, bard, false, false);
         } else {
             do_say(victim, "I'll moiderize the bum!", cmd_fake);
