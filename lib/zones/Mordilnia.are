@@ -2379,6 +2379,8 @@ A bunch of small, thin pieces of metal lie on the ground.
 1 1000 -1
 A
 37 15
+L
+1
 #1451
 sack large~
 a large sack~
@@ -2388,6 +2390,8 @@ A large sack lies here at your feet.
 15 66 1 0
 100 0 0 0
 1 5000 200
+L
+1
 #1452
 bag large~
 a large bag~
@@ -2397,6 +2401,8 @@ A large bag is here.
 15 0 16385 0
 200 0 0 0
 5 2000 1000
+L
+1
 #1453
 dragon leg grilled~
 a grilled dragon leg~
@@ -2406,6 +2412,8 @@ A grilled dragon's leg lies here.
 19 0 1 0
 24 0 0 0
 1 13 2
+L
+1
 #1454
 beer barrel~
 a barrel~
@@ -2415,6 +2423,8 @@ A beer barrel has been left here.
 17 0 1 0
 50 50 1 0
 65 300 10
+L
+1
 #1455
 beer bottle~
 a bottle~
@@ -2424,6 +2434,8 @@ A beer bottle has been left here.
 17 0 1 0
 8 8 1 0
 1 20 10
+L
+1
 #1456
 torch~
 a torch~
@@ -2433,6 +2445,8 @@ A large torch lies here.
 1 0 65537 0
 0 0 24 0
 1 10 5
+L
+1
 #1457
 lantern hooded~
 a lantern~
@@ -2442,6 +2456,8 @@ A hooded lantern lies here.
 1 0 65537 0
 0 0 96 0
 1 70 35
+L
+1
 #1458
 bag beige~
 a beige bag~
@@ -2451,6 +2467,8 @@ A beige bag lies here.
 15 0 16385 0
 50 0 0 0
 2 10 5
+L
+1
 #1459
 metal plate breast~
 a metal breast plate~
@@ -2460,6 +2478,8 @@ A metal breast plate is lying on the ground.
 9 0 9 73
 7 7 0 0
 32 2000 250
+L
+5
 #1460
 gauntlets metal~
 a pair of metal gauntlets~
@@ -2469,6 +2489,8 @@ A pair of metal gauntlets is lying on the ground.
 9 0 129 73
 7 7 0 0
 8 500 70
+L
+5
 #1461
 helm metal~
 a metal helm~
@@ -2478,6 +2500,8 @@ A metal helm is lying here on the ground.
 9 0 17 73
 7 7 0 0
 8 500 70
+L
+5
 #1462
 leggings metal~
 a pair of metal leggings~
@@ -2487,6 +2511,8 @@ A pair of metal leggings are lying here on the ground.
 9 0 33 73
 7 7 0 0
 8 500 70
+L
+5
 #1463
 metal sleeves~
 a pair of metal sleeves~
@@ -2496,6 +2522,8 @@ a pair of metal sleeves is lying here.
 9 0 257 73
 7 7 0 0
 8 500 70
+L
+5
 #1464
 sack~
 a sack~
@@ -2505,6 +2533,8 @@ A sack lies here
 15 0 16385 0
 50 0 0 0
 1 20 2
+L
+1
 #1465
 backpack back pack~
 a backpack~
@@ -2514,6 +2544,8 @@ A backpack lies here
 15 0 1025 0
 75 1 0 0
 8 500 100
+L
+1
 #1466
 pouch belt~
 a belt pouch~
@@ -2523,6 +2555,8 @@ A belt pouch lies here
 15 0 2049 0
 25 0 0 0
 3 300 20
+L
+1
 #1467
 cheese round~
 a round of cheese~
@@ -2532,6 +2566,8 @@ A round of cheese lies here.
 19 0 1 0
 5 0 0 0
 1 5 1
+L
+1
 #1468
 rations iron~
 some iron rations~
@@ -2541,6 +2577,8 @@ A tin of iron rations lie here.
 19 0 1 0
 25 0 0 0
 3 25 5
+L
+1
 #1469
 herring salted~
 a salted herring~
@@ -2550,6 +2588,8 @@ A salted herring lies here.
 19 0 1 0
 8 0 0 0
 1 8 1
+L
+1
 #1470
 potion bubbly blue~
 a bubbly blue potion~
@@ -2568,6 +2608,8 @@ A black pearl lies here on the ground.
 8 192 1 0
 20 0 0 0
 1 4000 400
+L
+1
 #1472
 gem diamond black~
 A glittering black diamond~
@@ -2577,6 +2619,8 @@ A glittering black diamond lies at your feet.
 8 64 1 0
 21 0 0 0
 1 9500 950
+L
+1
 #1473
 gem sapphire~
 A small sapphire~
@@ -2586,6 +2630,8 @@ A small sapphire lies here.
 8 64 1 0
 22 0 0 0
 1 3500 350
+L
+1
 #1474
 stone white onyx~
 a white onyx stone~
@@ -2595,6 +2641,8 @@ A white onyx stone lies here.
 8 64 1 0
 24 0 0 0
 1 8500 850
+L
+1
 #1475
 jewel sparkling~
 a sparkling jewel~
@@ -2606,6 +2654,8 @@ You see a sparkling jewel at your feet.
 1 5000 2500
 A
 2 1
+L
+1
 #1476
 jewel crimson~
 a crimson jewel~
@@ -2617,6 +2667,8 @@ A crimson jewel lies here.
 1 5000 100
 A
 3 -2
+L
+1
 #1477
 emerald~
 an emerald~
@@ -2626,6 +2678,8 @@ An emerald sits here.
 8 64 1 0
 23 0 0 0
 1 5500 550
+L
+1
 #1478
 stone spotted~
 A spotted stone~
@@ -2637,6 +2691,8 @@ A spotted stone sits here.
 10 5500 2000
 A
 1 1
+L
+1
 #1479
 stone pulsing scarlet~
 A pulsing scarlet stone~
@@ -2648,6 +2704,8 @@ A pulsing scarlet stone has been dropped here.
 10 5500 2000
 A
 3 1
+L
+1
 #1480
 shield blue iron~
 blue-tinted iron shield~
@@ -2657,6 +2715,8 @@ A large, blue-tinted iron shield has been left here.
 9 0 513 73
 15 15 0 0
 10 100 8
+L
+5
 #1481
 staff runed glowing~
 a runed, glowing staff~
@@ -2666,6 +2726,8 @@ A glowing staff lies on the ground, nearly blinding you.
 1 64 81921 0
 0 0 -1 0
 10 500 150
+L
+1
 #1482
 key dark metallic~
 a dark metallic key~
