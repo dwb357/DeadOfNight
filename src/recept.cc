@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:58:13 $
-*  $Revision: 1.84 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:39 $
+*  $Revision: 1.85 $
 */
 
 #include "system.h"
@@ -342,15 +342,11 @@ public:
 
     virtual ~player_house(void) {}
 
-    virtual bool Command(room_data *targ,
-                         char_data *ch,
-                         int cmd,
-                         void const *arg,
-                         SpecialProc *sp) {
+    virtual bool Command(SPEC_CLASS_ROOM_ARGS) {
         obj_cost cost;
 
         // if (cmd != rent) ignore
-        if(cmd != 92)
+        if(cmd != cmdRent)
             return false;
 
         // at least make 'em return first
@@ -444,8 +440,7 @@ base_special_procedure::option_list	player_house::mOptions[] =
     { NULL }
 };
 
-bool House(room_data *targ, char_data *ch,
-          OccurType type, int cmd, void const *arg, SpecialProc *sp) {
+bool House(SPEC_ROOM_ARGS) {
     return special_glue(targ, ch, type, cmd, arg, sp, (player_house*) 0);
 }
 
@@ -522,9 +517,7 @@ public:
         kill_options(mOptions);
     }
 
-    virtual bool Enter(char_data* targ, char_data* ch,
-                       int cmd, const void* arg,
-                       SpecialProc* sp) {
+    virtual bool Enter(SPEC_CLASS_MOB_ARGS) {
         if(!ch) {
             if(!mHome)
                 mHome = targ->in_room;
@@ -534,19 +527,13 @@ public:
         return false;
     }
 
-    virtual bool Dropped(char_data* targ, char_data* ch,
-                         int cmd, const void* arg,
-                         SpecialProc* sp) {
+    virtual bool Dropped(SPEC_CLASS_MOB_ARGS) {
         (new receptionist_purge_timer(targ))->queue(next_pulse(1), true);
 
         return false;
     }
 
-    virtual bool Command(char_data *targ,
-                         char_data *ch,
-                         int cmd,
-                         void const *arg,
-                         SpecialProc *sp) {
+    virtual bool Command(SPEC_CLASS_MOB_ARGS) {
         obj_cost cost;
         int everything;
 
@@ -555,50 +542,50 @@ public:
             return false;
 
         // if (cmd != rent) ignore
-        if(cmd != 92 && cmd != 177 && cmd != 93 && cmd != 255)
+        if(cmd != cmdRent && cmd != cmdCheckin && cmd != cmdOffer && cmd != cmdConsecrate)
             return false;
 
-        if (!AWAKE(targ) && cmd != 255) {
+        if (!AWAKE(targ) && cmd != cmdConsecrate) {
             act("$e isn't able to talk to you...",
                 false, targ, 0, ch, TO_VICT);
             return true;
         }
 
-        if (!CAN_SEE(targ, ch) && !IS_GOD(ch) && cmd != 255) {
+        if (!CAN_SEE(targ, ch) && !IS_GOD(ch) && cmd != cmdConsecrate) {
             act("$n says, 'I don't deal with people I can't see!'",
                 false, targ, 0, 0, TO_ROOM);
             return true;
         }
 
-        if(IS_NPC(ch) && cmd != 255) {
+        if(IS_NPC(ch) && cmd != cmdConsecrate) {
             act("$n says, 'I don't deal with monsters!'",
                 false, targ, 0, 0, TO_ROOM);
             return true;
         }
 
-        if(mBuilder && !IS_SET(ch->flags, PLR_BUILDER) && cmd != 255) {
+        if(mBuilder && !IS_SET(ch->flags, PLR_BUILDER) && cmd != cmdConsecrate) {
             act("$n says, 'You don't seem to be on the guest list!'",
                 false, targ, 0, 0, TO_ROOM);
             return true;
         }
 
-        if(mGuild >= 0 && ch->guild != mGuild && cmd != 255) {
+        if(mGuild >= 0 && ch->guild != mGuild && cmd != cmdConsecrate) {
             act("$n says, 'I can't seem to find your membership!'",
                 false, targ, 0, 0, TO_ROOM);
             return true;
         }
 
-        if(IS_SET(ch->mob_act, ACT_SWINDLER) && cmd != 255) {
-            do_say(targ, "I don't deal with swindling thieves.", 0);
+        if(IS_SET(ch->mob_act, ACT_SWINDLER) && cmd != cmdConsecrate) {
+            do_say(targ, "I don't deal with swindling thieves.", cmd_fake);
             return true;
         }
 
         switch(cmd) {
-        case 255:
+        case cmdConsecrate:
             act("$n says, 'I'll have none of that here!'",
                 false, targ, 0, 0, TO_ROOM);
             break;
-        case 92:
+        case cmdRent:
             // can't rent while you're tagged
             if(IS_SET(ch->mob_act, ACT_IT)) {
                 send_to_char("You can not rent now!  Tag someone first!!\n\r",
@@ -658,7 +645,7 @@ public:
             extract_char(ch);
             break;
 
-        case 177:
+        case cmdCheckin:
             if(IS_SET(ch->mob_act, ACT_IT)) {
                 send_to_char("You can not check in now!  Tag someone first!\n\r",
                              ch);
@@ -719,11 +706,13 @@ public:
             extract_char(ch);
             break;
 
-        case 93: {
+        case cmdOffer: {
                 rent_info_t	mRate = { mNormal, mLimited };
                 OfferChar(targ, ch, &cost, ch->in_room, &mRate);
             }
             act("$N gives $n an offer.", false, ch, 0, targ, TO_ROOM);
+            break;
+        default:
             break;
         }
 
@@ -767,8 +756,7 @@ receptionist_object::receptionist_object(char_data* rp, const char*& options)
         mGuild = -1;
 }
 
-bool receptionist(char_data *targ, char_data *ch,
-                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool receptionist(SPEC_MOB_ARGS) {
     return special_glue(targ, ch, type, cmd, arg, sp,
                         (receptionist_object*) 0);
 }

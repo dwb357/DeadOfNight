@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/20 21:46:31 $
-*  $Revision: 1.187 $
+*  $Author: smith $
+*  $Date: 2002/12/09 16:59:28 $
+*  $Revision: 1.188 $
  ***************************************************************************/
 
 #include "system.h"
@@ -1041,7 +1041,7 @@ void do_look(COMMAND_ARGS) {
                         if (ch != tmp_char) {
                             bool show = true;
 
-                            if(cmd == 449 && can_do(ch, SKILL_SPY, true)) {
+                            if(cmd == cmdSpy && can_do(ch, SKILL_SPY, true)) {
 				if(number(1, 100) < GET_SKILL(ch, SKILL_SPY))
                                     show = false;
                                 else if(ch != tmp_char)
@@ -1234,7 +1234,7 @@ void do_read(COMMAND_ARGS) {
 
     /* This is just for now - To be changed later.! */
     snprintf(buf,sizeof(buf),"at %s",argument);
-    do_look(ch,buf,15);
+    do_look(ch,buf, cmdLook);
 }
 
 
@@ -1249,12 +1249,12 @@ void do_examine(COMMAND_ARGS) {
         argument++;
 
     if(!*argument) {
-        do_look(ch, "room", 15);
+        do_look(ch, "room", cmdLook);
         return;
     }
 
     snprintf(buf,sizeof(buf),"at %s",argument);
-    do_look(ch,buf,15);
+    do_look(ch,buf,cmdLook);
 
     one_argument(argument, name);
 
@@ -1271,7 +1271,7 @@ void do_examine(COMMAND_ARGS) {
                 (GET_ITEM_TYPE(tmp_object)==ITEM_CONTAINER)) {
             send_to_char("When you look inside, you see:\n\r", ch);
             snprintf(buf,sizeof(buf),"in %s",argument);
-            do_look(ch,buf,15);
+            do_look(ch,buf,cmdLook);
         }
     }
 }
@@ -1755,7 +1755,7 @@ void do_who(COMMAND_ARGS) {
         match[0] = 0;
     }
 
-    if((cmd == 234) || zone > -1) {
+    if((cmd == cmdWhozone) || zone > -1) {
         roomp = real_roomp(ch->in_room);
         zone = !roomp ? -1 : roomp->zone;
     } else
@@ -1763,7 +1763,7 @@ void do_who(COMMAND_ARGS) {
 
     if(godwho)
         sb.append("Players [God Version -? for help]\n\r---------\n\r");
-    else if(cmd == 234)
+    else if(cmd == cmdWhozone)
         sb.append("Players\n\r---------\n\r");
     else
         sb.append("Clan Players\n\r"
@@ -1817,7 +1817,7 @@ void do_who(COMMAND_ARGS) {
         listed++;
 
         /* gonna display them, figure out how */
-        if(cmd == 234) {
+        if(cmd == cmdWhozone) {
 	    sstring_t name(GET_NAME(person));
 
             if(IS_NPC(person)) {

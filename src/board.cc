@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/12/12 08:52:36 $
+*  $Revision: 1.49 $
 */
 
 #include "system.h"
@@ -44,8 +44,7 @@
 #define MAX_MSGS 30		// default Max number of messages
 #define MAX_MESSAGE_LENGTH 2048 // that should be enough
 
-bool board(obj_data *targ, char_data *ch,
-          OccurType type, int cmd, const void* arg, SpecialProc* sp) {
+bool board(SPEC_OBJ_ARGS) {
     return special_glue(targ, ch, type, cmd, arg, sp, (Board*) 0);
 }
 
@@ -105,9 +104,7 @@ Board::~Board(void) {
     }
 }
 
-bool Board::Command(obj_data* obj, char_data* ch,
-                    int cmd, const void* arg,
-                    SpecialProc* sp) {
+bool Board::Command(SPEC_CLASS_OBJ_ARGS) {
     if(!IS_PC(ch)) {
         send_to_char("Bah, you can't even read or write.\n\r", ch);
         return false;
@@ -117,14 +114,16 @@ bool Board::Command(obj_data* obj, char_data* ch,
         return false;
 
     switch(cmd) {
-    case 15:
-        return look(obj, ch, (const char*) arg, sp);
-    case 63:
-        return read(obj, ch, (const char*) arg, sp);
-    case 149:
-        return write(obj, ch, (const char*) arg, sp);
-    case 66:
-        return remove(obj, ch, (const char*) arg, sp);
+    case cmdLook:
+        return look(targ, ch, (const char*) arg, sp);
+    case cmdRead:
+        return read(targ, ch, (const char*) arg, sp);
+    case cmdWrite:
+        return write(targ, ch, (const char*) arg, sp);
+    case cmdRemove:
+        return remove(targ, ch, (const char*) arg, sp);
+    default:
+        break;
     }
 
     return false;

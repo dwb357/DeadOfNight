@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:56:21 $
-*  $Revision: 1.25 $
+*  $Author: smith $
+*  $Date: 2002/11/10 09:59:30 $
+*  $Revision: 1.26 $
  ************************************************************************* */
 
 #include "system.h"
@@ -139,7 +139,7 @@ void use_mana(char_data* ch, word mana)
 {
     ch->mana = bound((word) 0, (word) (ch->mana - mana), GET_MAX_MANA(ch));
 
-    OccurToMob(ch, NULL, occurDamage, updateMana, (const char*) (int) mana);
+    OccurToMob(ch, NULL, occurDamage, (CmdType) updateMana, (const char*) (int) mana);
 
     update_regens(ch, updateMana);
 }
@@ -148,7 +148,7 @@ void use_move(char_data* ch, word move)
 {
     ch->move = bound((word) 0, (word) (ch->move - move), GET_MAX_MOVE(ch));
 
-    OccurToMob(ch, NULL, occurDamage, updateMove, (const char*) (int) move);
+    OccurToMob(ch, NULL, occurDamage, (CmdType) updateMove, (const char*) (int) move);
 
     update_regens(ch, updateMove);
 }
@@ -158,7 +158,7 @@ void use_hp(char_data* ch, word hit)
 {
     ch->hit = bound((word) -10, (word) (ch->hit - hit), GET_MAX_HIT(ch));
 
-    OccurToMob(ch, NULL, occurDamage, updateHP, (const char*) (int) hit);
+    OccurToMob(ch, NULL, occurDamage, (CmdType) updateHP, (const char*) (int) hit);
 
     update_regens(ch, updateHP);
 }

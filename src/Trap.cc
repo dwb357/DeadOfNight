@@ -2,9 +2,9 @@
   Various utilities for handling traps
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:13 $
-*  $Revision: 1.31 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:34 $
+*  $Revision: 1.32 $
 */
 
 #include "system.h"
@@ -268,7 +268,7 @@ void TrapTeleport(char_data *v) {
     char_to_room(v, to_room);
     act("$n slowly fade in to existence.", false, v,0,0,TO_ROOM);
 
-    do_look(v, "", 0);
+    do_look(v, "", cmd_fake);
 
     if (IS_SET(real_roomp(to_room)->room_flags, DEATH) &&
             !IS_IMMORTAL(v)) {

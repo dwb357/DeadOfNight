@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 05:14:59 $
-*  $Revision: 1.29 $
+*  $Date: 2002/11/09 16:38:41 $
+*  $Revision: 1.30 $
 */
 #include "system.h"
 
@@ -30,8 +30,7 @@
 #include "trap.h"
 #include "util_num.h"
 
-bool astral_pool(char_data *targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool astral_pool(SPEC_MOB_ARGS) {
     int x, index, exit;
     char buf[256];
 
@@ -59,7 +58,7 @@ bool astral_pool(char_data *targ, char_data *ch,
             {4188, 4169, 4170, 4177, 4187, 0},	/* 7364 orshingal */
         };
 
-    if (type != occurCommand || (cmd!=7 && cmd!=15 && cmd!=166))
+    if (type != occurCommand || (cmd!=cmdEnter && cmd!=cmdLook && cmd!=cmdExamine))
         return false;
 
     one_argument((const char *) arg, buf);
@@ -80,7 +79,7 @@ bool astral_pool(char_data *targ, char_data *ch,
         return true;
     }
 
-    if (cmd==7) {
+    if (cmd==cmdEnter) {
         act("$n slowly wades into the pool and is enveloped by the lights.", 0,
             ch, 0, 0, TO_ROOM);
         send_to_char("You slowly wade into the shimmering lights of the pool...\n\r",
@@ -90,7 +89,7 @@ bool astral_pool(char_data *targ, char_data *ch,
 
         char_from_room(ch);
         char_to_room(ch, exit);
-        do_look(ch, "", 0);
+        do_look(ch, "", cmd_fake);
     } else {
         send_to_char("As you gaze into the pool, you become mesmerized by the swirling lights.\n\r",ch);
         send_to_char("An image begins to emerge as you look more closely...\n\r\n\r",
@@ -105,8 +104,7 @@ bool astral_pool(char_data *targ, char_data *ch,
 }
 
 /* Smart mobs for astral plane */
-bool githyanki_knight(char_data *targ, char_data *ch,
-                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool githyanki_knight(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_DISPEL_MAGIC, SKILL_BERSERK, 0},
                                            {SKILL_BASH, SKILL_KICK, SKILL_DISARM, SKILL_DODGE, 0},
@@ -141,8 +139,7 @@ bool githyanki_knight(char_data *targ, char_data *ch,
 }
 
 
-bool astral_cleric(char_data *targ, char_data *ch,
-                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool astral_cleric(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_DISPEL_MAGIC, SPELL_EARTHQUAKE, 0},
                                            {SPELL_ANIMATE_DEAD, SPELL_HEAL, SPELL_SANCTUARY, 0},
@@ -174,8 +171,7 @@ bool astral_cleric(char_data *targ, char_data *ch,
     return false;
 }
 
-bool astral_psionist (char_data* targ, char_data *ch,
-                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool astral_psionist (SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_PSIONIC_BLAST, SKILL_PHANTASMAL, 0},
                                            {0}
@@ -208,8 +204,7 @@ bool astral_psionist (char_data* targ, char_data *ch,
 }
 
 
-bool githyanki_mage (char_data* targ, char_data *ch,
-                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool githyanki_mage (SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_ICE_STORM, SPELL_EARTHQUAKE, 0},
                                            {SPELL_DISPEL_MAGIC, SPELL_WEB, 0},
@@ -243,8 +238,7 @@ bool githyanki_mage (char_data* targ, char_data *ch,
     return false;
 }
 
-bool astral_beholder (char_data* targ, char_data *ch,
-                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool astral_beholder (SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_DISPEL_MAGIC, SKILL_KICK, SKILL_BASH, SKILL_BERSERK,
                                             SKILL_DISARM, SKILL_DODGE, SKILL_SPELL_SHIELD, 0},
@@ -289,8 +283,7 @@ bool astral_beholder (char_data* targ, char_data *ch,
    of course). however, we'll give them disarm for now.
 */
 
-bool astral_spy (char_data* targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool astral_spy (SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_DISARM, SKILL_BACKSTAB, SKILL_DODGE, 0},
                                            {0}
@@ -322,8 +315,7 @@ bool astral_spy (char_data* targ, char_data *ch,
 
 
 
-bool astral_ranger (char_data* targ, char_data *ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool astral_ranger (SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_KICK, SPELL_DISPEL_MAGIC, SKILL_DODGE, SKILL_BERSERK, 0},
                                            {SKILL_THRUST, SKILL_DISARM, SPELL_HEAL, 0},
@@ -376,11 +368,10 @@ $n IS GONE!!!\n\r"
 #define BERRY_SHOUT \
 "AARRRGGGGHHH, I'm being sucked in...."
 
-bool astral_berry(obj_data* targ, char_data *ch,
-                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool astral_berry(SPEC_OBJ_ARGS) {
     obj_data* berry;
 
-    if (type != occurCommand || cmd != 12)
+    if (type != occurCommand || cmd != cmdEat)
         return false;
 
     if(!(berry = get_obj_in_list_vis(ch, (const char*) arg, ch->carrying))) {
@@ -396,7 +387,7 @@ bool astral_berry(obj_data* targ, char_data *ch,
         return true;
     }
 
-    do_eat(ch, (const char *) arg, 12);
+    do_eat(ch, (const char *) arg, cmdEat);
 
     /* now let's see if they still have the object, if they do, for
        some reason they couldn't eat it */
@@ -405,17 +396,16 @@ bool astral_berry(obj_data* targ, char_data *ch,
 
     /* looks like they managed to eat it, go ahead and transport them */
     send_to_char(BERRY_CHAR, ch);
-    do_shout(ch, BERRY_SHOUT, 0);
+    do_shout(ch, BERRY_SHOUT, cmd_fake);
     act(BERRY_ROOM, true, ch, 0, 0, TO_ROOM);
     char_from_room(ch);
     char_to_room(ch, ROOM_ASTRAL_ENTRY);
-    do_look(ch, "", 15);
+    do_look(ch, "", cmdLook);
 
     return true;
 }
 
-bool mana_regen(char_data* targ, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool mana_regen(SPEC_MOB_ARGS) {
     if(type == occurIdle) {
         if (GET_MANA(targ) < GET_MAX_MANA(targ)) {
             use_mana(targ, -50);
@@ -442,8 +432,7 @@ void destroy_gate(char_data *gate) {
     extract_char(gate);
 }
 
-bool gate_proc(char_data* targ, char_data *ch,
-              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool gate_proc(SPEC_MOB_ARGS) {
     int old_room, tar_room;
     char buf[256];
     char_data* other;
@@ -455,7 +444,7 @@ bool gate_proc(char_data* targ, char_data *ch,
         return true;
 
     case occurCommand:
-        if (cmd!=7 && cmd!=15 && cmd!=166)
+        if (cmd!=cmdEnter && cmd!=cmdLook && cmd!=cmdExamine)
             return false;
 
         one_argument((const char *) arg, buf);
@@ -472,7 +461,7 @@ bool gate_proc(char_data* targ, char_data *ch,
                 real_roomp(other->in_room))
             tar_room = other->in_room;
 
-        if (cmd==15 || cmd==166) {
+        if (cmd==cmdLook || cmd==cmdExamine) {
             act("You shelter your eyes and peer into the gateway...",
                 false,ch,0,0,TO_CHAR);
             act("$n shelters $s eyes and peers into the gateway.",
@@ -494,7 +483,7 @@ bool gate_proc(char_data* targ, char_data *ch,
                 true,ch,0,0,TO_ROOM);
             if(sp->extra == SKILL_LESSER_GATE)
                 destroy_gate(targ);
-            do_look(ch, "", 0);
+            do_look(ch, "", cmd_fake);
         }
 
         if (IS_SET(real_roomp(ch->in_room)->room_flags, DEATH) &&

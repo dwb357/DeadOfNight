@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 07:00:10 $
-*  $Revision: 1.46 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:43 $
+*  $Revision: 1.47 $
 */
 #include "system.h"
 
@@ -72,8 +72,7 @@ void		womb_sex(char_data* ch, const char* cmd);
 void		womb_done(char_data* ch, const char* cmd);
 void		womb_status(char_data* ch);
 
-bool womb(room_data* targ, char_data *ch,
-         OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool womb(SPEC_ROOM_ARGS) {
     switch(type) {
 
     case occurEnter:
@@ -118,19 +117,21 @@ bool womb(room_data* targ, char_data *ch,
 
     case occurCommand:
         switch(cmd) {
-        case 59:		// list
+        case cmdList:		// list
             womb_fetuses(ch);
             return true;
             break;
 
-        case 73:		// quit, don't save if they aren't complete!
+        case cmdQuit:		// quit, don't save if they aren't complete!
             return womb_quit(ch);
             break;
 
-        case 7:			// enter
-        case 103:		// leave
+        case cmdEnter:			// enter
+        case cmdLeave:		// leave
             womb_done(ch, (const char*) arg);
             return true;
+        default:
+            return false;
         }
         break;
     
@@ -350,9 +351,9 @@ void womb_done(char_data* ch, const char* cmd) {
         char_to_world(ch);
         char_to_room(ch, ROOM_PORTAL);
 
-        do_read_motd(ch, "", 0);
+        do_read_motd(ch, "", cmd_fake);
 
-        do_look(ch, "", 0);
+        do_look(ch, "", cmd_fake);
         descriptor_data* tmp_desc = FindDescriptor(ch->desc);
         if (tmp_desc)
             tmp_desc->prompt_timer = 1;

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2002/12/10 22:38:21 $
-*  $Revision: 1.43 $
+*  $Author: smith $
+*  $Date: 2002/12/11 00:50:02 $
+*  $Revision: 1.44 $
 */
 #include "system.h"
 
@@ -335,45 +335,43 @@ void do_shapeshift(COMMAND_ARGS) {
     WAIT_STATE(mob, PULSE_VIOLENCE * 2);
 }
 
-bool vampire_mist(char_data* targ, char_data* ch,
-                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    static int legal[]=
-        { 1, 2, 3, 4, 5, 6,		// movement
-          204,			/*return*/
-          16,			/*score*/
-          38,			/*help*/
-          39,			/*who*/
-          54,			/*news*/
-          69,			/*save*/
-          76,			/*time*/
-          168,			/*info*/
-          174,			/*levels*/
-          200,			/*wizlist*/
-          212,			/*credits*/
-          215,			/*deafen*/
-          236,			/*attribute*/
-          237,			/*world*/
-          238,			/*allspells*/
-          259,			/*spells*/
-          320,			/*commands*/
-          341,			/*color*/
-          347,			/*notell*/
-          348,			/*flags*/
-          351,			/*helptopics*/
-          400,			/*motd*/
-          404,			/*page*/
-          417,			/*channels*/
-          234,			/*whozone*/
-          41,			/*echo*/
-          15,			// look
-          42,			// stand
-          0};
-    int *x;
+bool vampire_mist(SPEC_MOB_ARGS) {
+    static CmdType legal[]=
+        { cmdNorth, cmdEast, cmdSouth, cmdWest, cmdUp, cmdDown,
+          cmdReturn,
+          cmdScore,
+          cmdHelp,
+          cmdWho,
+          cmdNews,
+          cmdSave,
+          cmdTime,
+          cmdInfo,
+          cmdLevels,
+          cmdWizlist,
+          cmdCredits,
+          cmdDeafen,
+          cmdAttribute,
+          cmdWorld,
+          cmdAllspells,
+          cmdSpells,
+          cmdCommands,
+          cmdFlags,
+          cmdHelptopics,
+          cmdMotd,
+          cmdPage,
+          cmdChannels,
+          cmdWhozone,
+          cmdEcho,
+          cmdLook,
+          cmdStand,
+          cmd_fake};
+
+    CmdType *x;
 
     if(targ != ch)
         return false;
 
-    for(x = legal ; *x ; ++x)
+    for(x = legal ; *x != cmd_fake ; ++x)
         if(*x == cmd)
             return false;
 

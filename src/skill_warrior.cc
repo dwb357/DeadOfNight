@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:40 $
-*  $Revision: 1.71 $
+*  $Date: 2002/12/10 21:04:20 $
+*  $Revision: 1.72 $
 */
 #include "system.h"
 
@@ -166,17 +166,17 @@ void do_kick(COMMAND_ARGS) {
     }
 }
 
-void push_message(char_data *ch, char_data *victim, int cmd, bool succeed) {
+void push_message(char_data *ch, char_data *victim, int dir, bool succeed) {
 
     char buf[MAX_STRING_LENGTH];
     if (succeed) {
         snprintf(buf, sizeof(buf), "$n throws $mself against you, pushing you %s!",
-                 (const char*) dir_desc[cmd]);
+                 (const char*) dir_desc[dir]);
         act(buf,false,ch,0,victim,TO_VICT);
         snprintf(buf, sizeof(buf), "You throw yourself against $N and push $M %s!",
-                 (const char*) dir_desc[cmd]);
+                 (const char*) dir_desc[dir]);
         act(buf,false,ch,0,victim,TO_CHAR);
-        snprintf(buf, sizeof(buf), "$n throws $mself against $N and pushes $M out of the room %s!", (const char*) dir_desc[cmd]);
+        snprintf(buf, sizeof(buf), "$n throws $mself against $N and pushes $M out of the room %s!", (const char*) dir_desc[dir]);
         act(buf,false,ch,0,victim,TO_NOTVICT);
     } else {
         snprintf(buf, sizeof(buf), "$n throws $mself against you, but fails to accomplish anything.");
@@ -632,7 +632,7 @@ void do_charge(COMMAND_ARGS) {
         char_from_room(ch);
         char_to_room(ch, now_in);
 
-        do_look(ch, "", 0);
+        do_look(ch, "", cmd_fake);
 
         char buf[80];
         snprintf(buf, sizeof(buf),  "$n charges $N from the %s.", (const char*) dirs[rev_dir[dir]]);
@@ -699,7 +699,7 @@ void do_charge(COMMAND_ARGS) {
             char_from_room(ch);
             char_to_room(ch, now_in);
 
-            do_look(ch, "", 0);
+            do_look(ch, "", cmd_fake);
 
             act("$n charges in from the $T.",
                 true, ch, NULL, (const void*) dirs[rev_dir[dir]], TO_ROOM);
@@ -1054,8 +1054,7 @@ void warrior_repair(char_data *ch, const char* args) {
     }
 }
 
-int forge(room_data* rp, char_data *ch,
-          OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool forge(SPEC_ROOM_ARGS) {
     char buf[MAX_INPUT_LENGTH];
     const char* args = (const char*) arg;
 

@@ -2,8 +2,8 @@
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 05:14:53 $
-*  $Revision: 1.45 $
+*  $Date: 2002/11/09 16:38:35 $
+*  $Revision: 1.46 $
 */
 #include "system.h"
 
@@ -63,15 +63,14 @@ public:
         m_inroom = 0;
     };
 
-    virtual bool Command(char_data *targ, char_data* ch,
-                            int cmd, const void *arg,
-                            SpecialProc *sp) {
+    virtual bool Command(SPEC_CLASS_MOB_ARGS) {
+        int dir = cmd;
         /* this is an intercepted command,
            let's first see if it's a direction */
-        if (cmd-- > 6)
+        if (dir-- > 6)
             return false;
 
-        if(cmd != m_direction)
+        if(dir != m_direction)
             return false;
 
         /* not in the right room, then I don't work */
@@ -90,9 +89,7 @@ public:
             return false;
     }
 
-    virtual bool Enter(char_data* targ, char_data* ch,
-                          int cmd, const void* arg,
-                          SpecialProc* sp) {
+    virtual bool Enter(SPEC_CLASS_MOB_ARGS) {
         if(ch == NULL && !m_inroom)
             m_inroom = targ->in_room;
         return false;
@@ -284,8 +281,7 @@ public:
                          "$n snarls angrily and bars your passage.",
                          "$n snarls angrily and bars $N's passage.",
                  "You snarl angrily and bar $N's passage.") {}
-}
-;
+};
 
 class camelot_blocker : public block_proc {
 public:
@@ -294,11 +290,9 @@ public:
                          "$n says 'I'm not dead yet!'",
                          "$n says 'I'm not dead yet!'",
                  "You say 'I'm not dead yet!'") {}
-}
-;
+};
 
-bool blocker(char_data *targ, char_data* ch,
-            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool blocker(SPEC_MOB_ARGS) {
     block_proc*	proc = (block_proc*) sp->extra;
 
     if(proc)

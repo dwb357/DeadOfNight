@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 05:14:59 $
-*  $Revision: 1.25 $
+*  $Date: 2002/11/09 16:38:41 $
+*  $Revision: 1.26 $
 */
 
 #include "system.h"
@@ -21,8 +21,7 @@
 #include "vnum.h"
 /*** smart procs for rivendell mobs ***/
 
-bool rivendell_guard (char_data *targ, char_data *ch,
-                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool rivendell_guard (SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BASH, SKILL_KICK, SKILL_HOLY_WARCRY, SKILL_DISARM, 0},
                                            {SPELL_REMOVE_POISON, SPELL_CURE_LIGHT, SPELL_CURE_CRITIC,
@@ -55,9 +54,7 @@ bool rivendell_guard (char_data *targ, char_data *ch,
     return false;
 }
 
-bool rivendell_gandalf(char_data *targ, char_data *ch,
-                      OccurType type, int cmd, const void *arg,
-                      SpecialProc *sp) {
+bool rivendell_gandalf(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_ICE_STORM, SPELL_CHAIN_ELECTROCUTION,
                                             SPELL_ACID_RAIN, SPELL_LAVA_STORM, 0},
@@ -92,9 +89,7 @@ bool rivendell_gandalf(char_data *targ, char_data *ch,
     return false;
 }
 
-bool weaponsmaster(char_data *targ, char_data *ch,
-                  OccurType type, int cmd, const void *arg,
-                  SpecialProc *sp) {
+bool weaponsmaster(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_THRUST, SKILL_BASH, SKILL_BERSERK, SKILL_KICK, 0},
                                            {SPELL_HEAL, SPELL_DISINTEGRATE, SKILL_DISARM, 0},
@@ -126,9 +121,7 @@ bool weaponsmaster(char_data *targ, char_data *ch,
     return false;
 }
 
-bool nightmare (char_data *targ, char_data *ch,
-               OccurType type, int cmd, const void *arg,
-               SpecialProc *sp) {
+bool nightmare (SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_CREEPING_DOOM, SPELL_LAVA_STORM, SPELL_ICE_STORM,
                                             SPELL_ACID_RAIN, SPELL_POISON_GAS, SPELL_CHAIN_ELECTROCUTION, 0},
@@ -172,6 +165,7 @@ bool nightmare (char_data *targ, char_data *ch,
 bool generic_smart_mob(char_data* targ, char_data* opp,
                       OccurType type, int clss,
                       int fight[][MAX_SET_SIZE], int peace[][MAX_SET_SIZE]) {
+
     switch(type) {
     case occurCreate:
         init_atts(targ, 100, 100);
@@ -192,9 +186,7 @@ bool generic_smart_mob(char_data* targ, char_data* opp,
     return false;
 }
 
-bool generic_mage(char_data *targ, char_data *ch,
-                 OccurType type, int cmd, const void *arg,
-                 SpecialProc *sp) {
+bool generic_mage(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_DISPEL_MAGIC, 0},
                                            {SPELL_ICE_STORM, SPELL_CHAIN_ELECTROCUTION, SPELL_ACID_RAIN,
@@ -215,8 +207,7 @@ bool generic_mage(char_data *targ, char_data *ch,
     return generic_smart_mob(targ, ch, type, MAGE_LEVEL_IND, fight, peace);
 }
 
-bool generic_cleric(char_data *targ, char_data *ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool generic_cleric(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_POISON_GAS, 0},
                                            {SPELL_HARMFUL_TOUCH, SPELL_WITHER, SPELL_RUPTURE, SPELL_IMPLODE,
@@ -236,8 +227,7 @@ bool generic_cleric(char_data *targ, char_data *ch,
     return generic_smart_mob(targ, ch, type, CLERIC_LEVEL_IND, fight, peace);
 }
 
-bool generic_thief(char_data *targ, char_data *ch,
-                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool generic_thief(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BACKSTAB, SKILL_CIRCLE, SKILL_DIRT_THROW, 0},
                                            {SKILL_DISARM, SKILL_TRIP, 0},
@@ -252,8 +242,7 @@ bool generic_thief(char_data *targ, char_data *ch,
     return generic_smart_mob(targ, ch, type, THIEF_LEVEL_IND, fight, peace);
 }
 
-bool generic_warrior(char_data *targ, char_data *ch,
-                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool generic_warrior(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BERSERK, 0},
                                            {SKILL_BASH, SKILL_KICK, SKILL_DISARM, 0},
@@ -266,8 +255,7 @@ bool generic_warrior(char_data *targ, char_data *ch,
     return generic_smart_mob(targ, ch, type, WARRIOR_LEVEL_IND, fight, peace);
 }
 
-bool generic_paladin(char_data *targ, char_data *ch,
-                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool generic_paladin(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BASH, SKILL_KICK, SKILL_HOLY_WARCRY, SKILL_DISARM, 0},
                                            {SPELL_REMOVE_POISON, SPELL_CURE_LIGHT, SPELL_CURE_CRITIC,
@@ -283,8 +271,7 @@ bool generic_paladin(char_data *targ, char_data *ch,
     return generic_smart_mob(targ, ch, type, PALADIN_LEVEL_IND, fight, peace);
 }
 
-bool generic_druid(char_data *targ, char_data *ch,
-                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool generic_druid(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_CREEPING_DOOM, SPELL_GEYSER, SPELL_EARTHQUAKE,
                                             SPELL_WIND_STORM, 0},
@@ -301,8 +288,7 @@ bool generic_druid(char_data *targ, char_data *ch,
     return generic_smart_mob(targ, ch, type, DRUID_LEVEL_IND, fight, peace);
 }
 
-bool generic_psi(char_data *targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool generic_psi(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_DRAIN_MANA, 0},
                                            {SKILL_PSIONIC_BLAST, SKILL_PHANTASMAL, SPELL_FEAR, 0},
@@ -319,8 +305,7 @@ bool generic_psi(char_data *targ, char_data *ch,
 }
 
 
-bool generic_ranger(char_data *targ, char_data *ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool generic_ranger(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_STUN, 0},
                                            {SKILL_THRUST, SPELL_WEB, SPELL_FAERIE_FIRE, 0},
@@ -334,9 +319,7 @@ bool generic_ranger(char_data *targ, char_data *ch,
     return generic_smart_mob(targ, ch, type, RANGER_LEVEL_IND, fight, peace);
 }
 
-bool retarded_bard(char_data *targ, char_data *ch,
-                 OccurType type, int cmd, const void *arg,
-                 SpecialProc *sp) {
+bool retarded_bard(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_TRIP, SKILL_DISARM, SKILL_TAUNT, 0},
                                            {SKILL_DODGE, SKILL_DANCE, 0},
@@ -352,9 +335,7 @@ bool retarded_bard(char_data *targ, char_data *ch,
 
 /* slightly smarter bard */
 
-bool generic_bard(char_data *targ, char_data *ch,
-                  OccurType type, int cmd, const void *arg,
-                  SpecialProc *sp) {
+bool generic_bard(SPEC_MOB_ARGS) {
     room_data* rp = 0;
     bool make_drum;
     obj_data* obj = 0;

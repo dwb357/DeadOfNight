@@ -5,19 +5,19 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:34 $
-*  $Revision: 1.56 $
+*  $Date: 2002/11/10 02:22:55 $
+*  $Revision: 1.57 $
 */
 
 #include "structs.h"
+#include "cmdtab.h"
 
 bool shifter_form_test(int position);
 bool shifter_plate_test(int position);
 void trans_affects(char_data *from, char_data *to);
 void stop_all_followers(char_data *ch);
-void hide_test(char_data *ch, int cmd);
+void hide_test(char_data *ch, CmdType cmd);
 
-#define COMMAND_ARGS	char_data* ch, const char* argument, int cmd
 #define ADD_COMMAND(name)	\
 void do_##name(COMMAND_ARGS)
 
@@ -328,7 +328,7 @@ void open_door(char_data* ch, int dir);
 void name_from_drinkcon(obj_data* obj);
 void name_to_drinkcon(obj_data* obj);
 
-bool ValidMove( char_data *ch, int cmd);
+bool ValidMove( char_data *ch, int dir);
 bool RawMove(char_data *ch, int dir);
 void throw_weapon(obj_data *o, int dir, char_data *targ,
                   char_data *ch, int att_type);
@@ -337,9 +337,9 @@ void roll_abilities(char_data *ch);
 
 void give_reimb_items(char_data* ch, int level);
 
-bool use_breath(char_data* ch, const char* argument, int cmd);
+bool use_breath(COMMAND_ARGS);
 
-social_messg* find_action(int cmd);
+social_messg* find_action(CmdType cmd);
 social_messg* find_action(const char* name);
 
 bool get_object(char_data* ch, obj_data* obj,

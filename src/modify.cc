@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/12/12 09:25:49 $
+*  $Revision: 1.29 $
 ************************************************************************ */
 
 #include "system.h"
@@ -307,7 +307,7 @@ void do_string(COMMAND_ARGS) {
                 }
                 mob->name = string;
                 mob->short_descr = mob->name;
-                do_save(mob, "", 69);
+                do_save(mob, "", cmdSave);
                 send_to_char(
                     "WARNING: You have changed the name of a player!\n\r", ch);
             } else

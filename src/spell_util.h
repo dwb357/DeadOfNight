@@ -5,11 +5,13 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 05:15:01 $
-*  $Revision: 1.15 $
+*  $Date: 2002/11/09 16:38:43 $
+*  $Revision: 1.16 $
 */
 
 #include "structs.h"
+
+#include "cmdtab.h"
 
 bool saves_spell(char_data* ch, word save_type, long immune_type);
 void stop_follower(char_data* ch, bool expire);
@@ -26,7 +28,7 @@ void do_attack_spell(byte level, char_data* ch,
                                   char_data* victim,
                                   obj_data* obj));
 bool typecaster(char_data *ch, int area_affect, int spell_list[],
-               const char *buf, int cmd);
+               const char *buf, CmdType cmd);
 void do_spell(byte level, char_data* ch,
               int type, int spell_no,
               char_data *victim, obj_data *obj,

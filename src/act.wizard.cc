@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/12/12 08:52:21 $
+*  $Revision: 1.241 $
 ************************************************************************* */
 
 #include "system.h"
@@ -131,7 +131,7 @@ void do_reimburse(COMMAND_ARGS) {
     if(ch)
         send_to_char("You reequip them.\n\r", ch);
 
-    do_save(victim, "", 69);
+    do_save(victim, "", cmdSave);
 }
 
 void give_reimb_items(char_data* ch, int level) {
@@ -568,7 +568,7 @@ void do_rsave(COMMAND_ARGS) {
 void do_emote(COMMAND_ARGS) {
     char buf[MAX_STRING_LENGTH];
 
-    /* if (IS_NPC(ch) && (cmd != 0))
+    /* if (IS_NPC(ch) && (cmd != cmd_fake))
        return; */
 
     if (apply_soundproof(ch)) {
@@ -763,7 +763,7 @@ void do_echo(COMMAND_ARGS)
     char buf[MAX_INPUT_LENGTH + 3];
     char outbuf[MAX_INPUT_LENGTH*3];
 
-    if (cmd==464) {
+    if (cmd==cmdSecho) {
         SendToFlagged sendthing(ch, argument);
         argument=skip_flags(argument);
         argument=one_argument(argument, buf);
@@ -844,7 +844,7 @@ void do_trans(COMMAND_ARGS) {
             act("$n arrives with a blinding flash of green light.",
                 false, victim, 0, 0, TO_ROOM);
             act("$n has transferred you!",false,ch,0,victim,TO_VICT);
-            do_look(victim,"",15);
+            do_look(victim,"",cmdLook);
             send_to_char("Ok.\n\r",ch);
         }
     } else			/* Trans All */ {
@@ -860,7 +860,7 @@ void do_trans(COMMAND_ARGS) {
                 char_to_room(victim,target);
                 act("$n arrives with a blinding flash of green light.", false, victim, 0, 0, TO_ROOM);
                 act("$n has transferred you!",false,ch,0,victim,TO_VICT);
-                do_look(victim,"",15);
+                do_look(victim,"",cmdLook);
             }
 	} END;
 
@@ -1146,7 +1146,7 @@ void do_goto(COMMAND_ARGS) {
         act("$n slowly fades into existence.", true, ch, 0, 0, TO_ROOM);
     }
 
-    do_look(ch, "",15);
+    do_look(ch, "", cmdLook);
 }
 
 void affects_stat(game_data* k, string_block& sb) {
@@ -2287,16 +2287,16 @@ public:
                 if (!d->connected && (tmp_char)) {
                     send_to_char("The demi-lich has forced you to 'wake'.\n\r",
                                  tmp_char);
-                    do_wake(tmp_char, "", 46);
+                    do_wake(tmp_char, "", cmdWake);
                     send_to_char("The tangle tree has forced you to 'stand'.\n\r",
                                  tmp_char);
-                    do_stand(tmp_char, "", 42);
+                    do_stand(tmp_char, "", cmdStand);
                     send_to_char("The avatar of Lue Chi Woe has forced you to 'return'.\n\r",
                                  tmp_char);
-                    do_return(tmp_char, "", 204);
+                    do_return(tmp_char, "", cmdReturn);
                     send_to_char("The Purple Spotted Snorklewacker has forced you to 'save'.\n\r",
                                  tmp_char);
-                    do_save(tmp_char, "", 69);
+                    do_save(tmp_char, "", cmdSave);
                 }
 	    } END;
 
@@ -2548,7 +2548,7 @@ void do_return(COMMAND_ARGS) {
 	return;
     }
 
-    if (cmd>=0) {
+    if (cmd>=cmd_fake) {
 	if(MobHasProc(per, liquid_proc))
 	    send_to_char("You solidify and return to your original form.\n\r", per);
 	else if(MobHasProc(per, cocoon_proc))
@@ -2569,7 +2569,7 @@ void do_return(COMMAND_ARGS) {
 
 	SwitchStuff(ch, per);
 
-	if (cmd>=0) {
+	if (cmd>=cmd_fake) {
 	    if(MobHasProc(per, liquid_proc))
 		act("$n begins to stir and solidify, reforming as $N.",true,ch,0,per,TO_ROOM);
 	    else if(MobHasProc(per, cocoon_proc))
@@ -2581,7 +2581,7 @@ void do_return(COMMAND_ARGS) {
 	trans_fights(ch, per);
 
 	extract_char(ch);
-	do_save(per, "", 0);
+	do_save(per, "", cmd_fake);
     }
 
     WAIT_STATE(per, 18);
@@ -2593,7 +2593,7 @@ void do_force(COMMAND_ARGS) {
     char name[MAX_INPUT_LENGTH], to_force[MAX_INPUT_LENGTH];
     char buf[MAX_INPUT_LENGTH];
 
-    if (IS_NPC(ch) && (cmd != 0))
+    if (IS_NPC(ch) && (cmd != cmd_fake))
 	return;
 
     half_chop(argument, name, to_force);
@@ -3024,7 +3024,7 @@ public:
 			     ch);
 		char_from_room(ch);
 		char_to_room(ch, ROOM_NULL);	// send character to the void
-		do_look(ch, "", 15);
+		do_look(ch, "", cmdLook);
 		act("$n tumbles into the Void.", true, ch, 0, 0, TO_ROOM);
 	    }
 	    else
@@ -3085,7 +3085,7 @@ void do_purge(COMMAND_ARGS) {
                 return;
             }
 
-            if (cmd==349) {	/* chomp */
+            if (cmd==cmdChomp) {	/* chomp */
                 act("$n chomps you!",false,ch,0,vict,TO_VICT);
                 act("$n chomps $N whole!",
                     false,ch,0,vict,TO_NOTVICT);
@@ -3097,7 +3097,7 @@ void do_purge(COMMAND_ARGS) {
             purge_char(vict);
         } else if((obj = get_obj_in_list_vis(ch, name,
                                              real_roomp(ch->in_room)->contents)) != 0) {
-            if(!cmd==349)
+            if(!(cmd==cmdChomp))
                 act("$n destroys $p.", false, ch, obj, 0, TO_ROOM);
             else
                 act("$n chomps $p.  BURP!", false, ch, obj, 0, TO_ROOM);
@@ -3147,7 +3147,7 @@ void do_purge(COMMAND_ARGS) {
             return;
         }
 
-        if(cmd!=349)
+        if(cmd!=cmdChomp)
             act("Thousands of tiny scrubbing bubbles fill the room!\n\r",
                 false, ch, 0, 0, TO_ROOM);
         else
@@ -3170,7 +3170,7 @@ void do_purge(COMMAND_ARGS) {
 
 void purge_char(char_data* vict) {
     if(vict->orig)
-        do_return(vict, "", 0);
+        do_return(vict, "", cmd_fake);
     else
         extract_char(vict);
 }
@@ -3538,7 +3538,7 @@ void do_restore(COMMAND_ARGS) {
     char_data *victim;
     char buf[MAX_INPUT_LENGTH];
 
-    if (cmd == 0)
+    if (cmd == cmd_fake)
         return;
 
     only_argument(argument,buf);
@@ -4029,10 +4029,10 @@ void do_home(COMMAND_ARGS) {
 void do_invis(COMMAND_ARGS) {
     int	level;
 
-    if (cmd == 242 && !IS_GOD(ch))
+    if (cmd == cmdInvisible && !IS_GOD(ch))
         return;
 
-    if (cmd != 242) {
+    if (cmd != cmdInvisible) {
         appear(ch);
         ch->invis_level = 0;
         return;

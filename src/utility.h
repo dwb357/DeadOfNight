@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:31 $
-*  $Revision: 1.63 $
+*  $Author: sedmonds $
+*  $Date: 2002/12/10 22:38:21 $
+*  $Revision: 1.64 $
 */
 
 #include "structs.h"
@@ -74,8 +74,6 @@ obj_data* HasObject(char_data* ch, int ob_num);
 void CallForGuard(char_data* ch, char_data* vict,
                   int lev, int area);
 bool StandUp(char_data* ch);
-bool CheckForBlockedMove(char_data* ch, int cmd,
-                        char* arg, int room, int dir, int clss);
 char_data* char_holding(obj_data* obj);
 void FighterMove(char_data* ch);
 time_info_data mud_time_passed(time_t t2, time_t t1);

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:59:11 $
-*  $Revision: 1.77 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:40 $
+*  $Revision: 1.78 $
 */
 #include "system.h"
 
@@ -108,7 +108,7 @@ void do_form(COMMAND_ARGS) {
     charge_mana(ch, SKILL_FORM, true);
 
     if (affected_by_spell(ch, SKILL_FORM)) {
-        do_form(ch, "", -1);
+        do_form(ch, "", cmd_fake);
     }
 
     for (i=1; i<MAX_WEAR; i++) {
@@ -229,7 +229,7 @@ void do_melt(COMMAND_ARGS) {
             print_log("BAD!! Melt skill called on %s with invalid original char",GET_NAME(ch).c_str());
             abort();
         }
-        do_return(ch, "", -1);  /* cmd=-1 indicates no messages from do_return */
+        do_return(ch, "", cmd_fake_quiet);  /* cmd=-1 indicates no messages from do_return */
         ch=temp_ch;
     }
 
@@ -346,7 +346,7 @@ void do_cocoon(COMMAND_ARGS) {
             print_log("BAD!! Cocoon called on %s with invalid original character",GET_NAME(ch).c_str());
             abort();
         }
-        do_return(ch, "", -1);
+        do_return(ch, "", cmd_fake_quiet);
         ch=temp_ch;
     }
 
@@ -561,7 +561,7 @@ public:
 
         delete this;
         if (h)
-            do_return(h, "", 0);
+            do_return(h, "", cmd_fake);
     }
 };
 

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/11/10 09:59:31 $						  *
-*  $Revision: 1.200 $							  *
+*  $Author: sedmonds $							  *
+*  $Date: 2002/12/10 22:38:21 $						  *
+*  $Revision: 1.201 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -124,7 +124,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
             (GET_MAX_LEVEL(targ) > GET_MAX_LEVEL(ch))) {
         do_shout(targ,
                  "You vile lycanthropic freaks must be purged from the earth!",
-                 0);
+                 cmd_fake);
         // safe - never called on targ=PC
         StartFight(targ, ch, false, true);
         AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
@@ -133,13 +133,13 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
         if (GET_INT(targ) < 7) {
             act("$N's eyes suddenly widen in terror, and they panic for their lives!",true,ch,0,targ,TO_CHAR);
             act("$N's eyes suddenly widen in terror, and they panic for their lives!",true,ch,0,targ,TO_ROOM);
-            do_flee(targ,"",-1);
+            do_flee(targ,"",cmd_fake);
             AddFeared(targ, ch);
         } else if (GET_INT(targ) < 13) {
-            do_action(targ,"",115);
+            do_action(targ,"", cmdGasp);
             act("$N's eyes open in shock, and their jaw drops to the floor!",true,ch,0,targ,TO_NOTVICT);
         } else {
-            do_action(targ,"",272);
+            do_action(targ,"", cmdGrimace);
             act("$N roars in rage and attacks $n!",true,ch,0,targ,TO_ROOM);
             act("$N roars in rage at your act and attacks you!",true,ch,0,targ,TO_CHAR);
             // safe - never called on targ=PC
@@ -149,7 +149,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
         }
     } else {
         if (GET_INT(targ) < 7) {
-            do_action(targ,"",288);
+            do_action(targ,"", cmdPuzzle);
             act("$N says 'Why for you touch me?'",true,ch,0,targ,TO_NOTVICT);
         } else if (GET_INT(targ) < 13) {
             act("$N says 'Hey chief, hands off!', and slaps $n!",true,ch,0,targ,TO_NOTVICT);
@@ -1426,28 +1426,28 @@ void FighterMove(char_data *ch) {
     if (num == 2) {
         if (!GET_SKILL(ch, SKILL_BASH))
             SET_SKILL(ch, SKILL_BASH, 10 + GET_MAX_LEVEL(ch)*4);
-        do_bash(ch, GET_NAME(vict), 0);
+        do_bash(ch, GET_NAME(vict), cmd_fake);
     } else if (num == 1) {
         if ((!IS_SET(ch->mob_act,ACT_WIMPY)) ||
                 (number(1,15)==5)) {
             if (!GET_SKILL(ch, SKILL_BERSERK))
                 SET_SKILL(ch, SKILL_BERSERK, 10 + GET_MAX_LEVEL(ch)*4);
-            do_berserk(ch, "", 0);
+            do_berserk(ch, "", cmd_fake);
         }
     } else if (num == 3) {
         if (ch->equipment[WEAR_ONHAND]) {
             if (!GET_SKILL(ch, SKILL_DISARM))
                 SET_SKILL(ch, SKILL_DISARM, 10 + GET_MAX_LEVEL(ch)*4);
-            do_disarm(ch, GET_NAME(vict), 0);
+            do_disarm(ch, GET_NAME(vict), cmd_fake);
         } else {
             if (!GET_SKILL(ch, SKILL_DISARM))
                 SET_SKILL(ch, SKILL_DISARM, 60 + GET_MAX_LEVEL(ch)*4);
-            do_disarm(ch, GET_NAME(vict), 0);
+            do_disarm(ch, GET_NAME(vict), cmd_fake);
         }
     } else {
         if (!GET_SKILL(ch, SKILL_KICK))
             SET_SKILL(ch, SKILL_KICK, 10 + GET_MAX_LEVEL(ch)*4);
-        do_kick(ch, GET_NAME(vict), 0);
+        do_kick(ch, GET_NAME(vict), cmd_fake);
     }
 }
 
@@ -1552,32 +1552,6 @@ void RestoreChar(char_data *ch) {
         SET_COND(ch,THIRST,-1);
         SET_COND(ch,FULL,-1);
     }
-
-}
-
-bool CheckForBlockedMove(char_data *ch, int cmd,
-                        char *arg, int room, int dir, int clss) {
-
-    char buf[256], buf2[256];
-
-    if (cmd>6 || cmd<1)
-        return false;
-
-    strncpy(buf,  "The guard humiliates you, and block your way.\n\r",sizeof(buf));
-    strncpy(buf2, "The guard humiliates $n, and blocks $s way.",sizeof(buf2));
-
-    if ((IS_NPC(ch) && (IS_POLICE(ch))) || (GET_TRUST(ch) >= TRUST_DEMIGOD) ||
-            (IS_AFFECTED(ch, AFF_SNEAK)))
-        return false;
-
-    if ((ch->in_room == room) && (cmd == dir+1)) {
-        if (!HasClass(ch,clss))  {
-            act(buf2, false, ch, 0, 0, TO_ROOM);
-            send_to_char(buf, ch);
-            return true;
-        }
-    }
-    return false;
 
 }
 

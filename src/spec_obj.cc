@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/11 04:07:35 $
-*  $Revision: 1.50 $
+*  $Date: 2002/11/11 06:38:52 $
+*  $Revision: 1.51 $
 */
 #include "system.h"
 
@@ -45,13 +45,12 @@
 ******************************************************************** */
 
 
-bool soap(obj_data* targ, char_data *ch,
-         OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool soap(SPEC_OBJ_ARGS) {
     char_data *t;
     obj_data *obj;
     char dummy[MAX_INPUT_LENGTH], name[MAX_INPUT_LENGTH], *argument;
 
-    if (type != occurCommand || cmd != 172)
+    if (type != occurCommand || cmd != cmdUse)
         return false;
 
     if((obj = FindObject(ch->equipment[WEAR_OFFHAND])) != targ)
@@ -84,8 +83,7 @@ bool soap(obj_data* targ, char_data *ch,
     return false;
 }
 
-bool nodrop(obj_data* targ, char_data *ch,
-           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool nodrop(SPEC_OBJ_ARGS) {
     obj_data *obj, *i;
     char buf[MAX_INPUT_LENGTH], obj_name[MAX_INPUT_LENGTH];
     char vict_name[MAX_INPUT_LENGTH], *argument;
@@ -98,10 +96,10 @@ bool nodrop(obj_data* targ, char_data *ch,
         return false;
 
     switch(cmd) {
-    case 10:			/* Get */
-    case 60:			/* Drop */
-    case 72:			/* Give */
-    case 156:			/* Steal */
+    case cmdGet:			/* Get */
+    case cmdDrop:			/* Drop */
+    case cmdGive:			/* Give */
+    case cmdSteal:			/* Steal */
         break;
     default:
         return false;
@@ -125,7 +123,7 @@ bool nodrop(obj_data* targ, char_data *ch,
     }
 
     /* Look in the room first, in get case */
-    if(cmd == 10) {
+    if(cmd == cmdGet) {
         room_data* rp = real_roomp(ch->in_room);
         j = 1;
         OBJ_IN_GDLIST(i2, rp->contents) {
@@ -144,7 +142,7 @@ bool nodrop(obj_data* targ, char_data *ch,
     /* Check the character's inventory for give, drop, steal. */
     if(!obj)
         /* Don't bother with get anymore */
-        if(cmd == 10)
+        if(cmd == cmdGet)
             return false;
 
     OBJ_IN_GDLIST(i2, ch->carrying) {
@@ -164,7 +162,7 @@ bool nodrop(obj_data* targ, char_data *ch,
     if(!obj)
         return false;
 
-    if((cmd == 72) || (cmd == 156)) {
+    if((cmd == cmdGive) || (cmd == cmdSteal)) {
         only_argument(argument, vict_name);
         if((!*vict_name) || (!(t = get_char_room_vis(ch, vict_name))))
             return false;
@@ -172,7 +170,7 @@ bool nodrop(obj_data* targ, char_data *ch,
 
     switch(cmd) {
 
-    case 10:
+    case cmdGet:
         if(!IS_IMMORTAL(ch)) {
             act("$p disintegrates when you try to pick it up!",
                 false, ch, obj, 0, TO_CHAR);
@@ -186,7 +184,7 @@ bool nodrop(obj_data* targ, char_data *ch,
         } else
             return false;
 
-    case 60:
+    case cmdDrop:
         if(!IS_SET(obj->extra_flags,ITEM_NODROP)) {
             act("You drop $p to the ground, and it shatters!",
                 false, ch, obj, 0, TO_CHAR);
@@ -205,7 +203,7 @@ bool nodrop(obj_data* targ, char_data *ch,
         } else
             return false;
 
-    case 72:
+    case cmdGive:
         if(!IS_SET(obj->extra_flags,ITEM_NODROP)) {
             if(!IS_IMMORTAL(ch)) {
                 act("You try to give $p to $N, but it vanishes!",
@@ -224,7 +222,7 @@ bool nodrop(obj_data* targ, char_data *ch,
         } else
             return false;
 
-    case 156:			/* Steal */
+    case cmdSteal:			/* Steal */
         if(!IS_SET(obj->extra_flags,ITEM_NODROP)) {
             act("You cannot seem to steal $p from $N.",
                 false, ch, obj, t, TO_CHAR);
@@ -242,8 +240,7 @@ bool nodrop(obj_data* targ, char_data *ch,
 }
 
 #define HERO_EXP_RESTORE 20000000l
-bool obj_hero_ring(obj_data* targ, char_data *ch,
-                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool obj_hero_ring(SPEC_OBJ_ARGS) {
     obj_data *obj, *i;
     char buf[MAX_INPUT_LENGTH], obj_name[MAX_INPUT_LENGTH];
     char vict_name[MAX_INPUT_LENGTH], *argument;
@@ -256,11 +253,11 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
         return false;
 
     switch(cmd) {
-    case 10:			/* Get */
-    case 60:			/* Drop */
-    case 72:			/* Give */
-    case 156:			/* Steal */
-    case 172:			/* Use */
+    case cmdGet:			/* Get */
+    case cmdDrop:			/* Drop */
+    case cmdGive:			/* Give */
+    case cmdSteal:			/* Steal */
+    case cmdUse:			/* Use */
         break;
     default:
         return false;
@@ -284,7 +281,7 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
     }
 
     /* Look in the room first, in get case */
-    if(cmd == 10) {
+    if(cmd == cmdGet) {
         room_data* rp = real_roomp(ch->in_room);
 
         j = 1;
@@ -304,7 +301,7 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
     /* Check the character's inventory for give, drop, steal. */
     if(!obj)
         /* Don't bother with get anymore */
-        if(cmd == 10)
+        if(cmd == cmdGet)
             return false;
 
     j = 1;
@@ -322,10 +319,10 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
     } END;
 
     /* Musta been something else unless cmd==USE of course.*/
-    if( (!obj) && (cmd!=172) )
+    if( (!obj) && (cmd!=cmdUse) )
         return false;
 
-    if((cmd == 72) || (cmd == 156)) {
+    if((cmd == cmdGive) || (cmd == cmdSteal)) {
         only_argument(argument, vict_name);
         if((!*vict_name) || (!(t = get_char_room_vis(ch, vict_name))))
             return false;
@@ -333,7 +330,7 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
 
     switch(cmd) {
 
-    case 10:
+    case cmdGet:
         if(!IS_IMMORTAL(ch)) {
             act("$p disintegrates when you try to pick it up!",
                 false, ch, obj, 0, TO_CHAR);
@@ -347,7 +344,7 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
         } else
             return false;
 
-    case 60:
+    case cmdDrop:
         if (!IS_SET(obj->extra_flags,ITEM_NODROP)) {
             act("You drop $p to the ground, and it shatters!",
                 false, ch, obj, 0, TO_CHAR);
@@ -366,7 +363,7 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
         } else
             return false;
 
-    case 72:
+    case cmdGive:
         if (!IS_SET(obj->extra_flags,ITEM_NODROP)) {
             if(!IS_IMMORTAL(ch)) {
                 act("You try to give $p to $N, but it vanishes!",
@@ -385,7 +382,7 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
         } else
             return false;
 
-    case 156:			/* Steal */
+    case cmdSteal:			/* Steal */
         if(!IS_SET(obj->extra_flags,ITEM_NODROP)) {
             act("You cannot seem to steal $p from $N.",
                 false, ch, obj, t, TO_CHAR);
@@ -395,7 +392,7 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
         } else
             return false;
 
-    case 172:
+    case cmdUse:
         /*
          *  If the ring is not being held, abort.
          */
@@ -449,8 +446,7 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
 }
 
 
-bool Fountain(obj_data* targ, char_data *ch,
-             OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool Fountain(SPEC_OBJ_ARGS) {
     int bits, water;
     char buf[MAX_INPUT_LENGTH];
     char_data *tmp_char;
@@ -459,7 +455,7 @@ bool Fountain(obj_data* targ, char_data *ch,
     if(type != occurCommand)
         return false;
 
-    if(cmd == 248) {
+    if(cmd == cmdFill) {
         one_argument((const char *) arg, buf); /* buf = object */
         bits = generic_find(buf, FIND_OBJ_INV | FIND_OBJ_ROOM |
                             FIND_OBJ_EQUIP, ch, &tmp_char, &obj);
@@ -495,7 +491,7 @@ bool Fountain(obj_data* targ, char_data *ch,
             act("$p is filled.", false, ch,obj,0,TO_CHAR);
             act("$n fills $p with water.", false, ch,obj,0,TO_ROOM);
         }
-    } else if(cmd == 11) {
+    } else if(cmd == cmdDrink) {
         only_argument((const char*) arg,buf);
 
         if (str_cmp(buf, "fountain") && str_cmp(buf, "water")) {
@@ -537,11 +533,10 @@ bool Fountain(obj_data* targ, char_data *ch,
     return true;
 }
 
-bool atm_machine(obj_data* rp, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool atm_machine(SPEC_OBJ_ARGS) {
     int money;
 
-    if(type != occurCommand || (cmd != 219 && cmd != 220 && cmd != 221))
+    if(type != occurCommand || (cmd != cmdDeposit && cmd != cmdWithdraw && cmd != cmdBalance))
         return false;
 
     money = atoi((const char *) arg);
@@ -561,7 +556,7 @@ bool atm_machine(obj_data* rp, char_data *ch,
 
 
     switch(cmd) {
-    case 219:			// deposit
+    case cmdDeposit:			// deposit
         if (money > GET_GOLD(ch))
             send_to_char("You can't afford that.\n\r", ch);
         else if (money <= 0)
@@ -578,7 +573,7 @@ bool atm_machine(obj_data* rp, char_data *ch,
         }
         break;
 
-    case 220:			// withdraw
+    case cmdWithdraw:			// withdraw
         if (money > GET_BANK(ch))
             send_to_char("You don't have enough in the bank for that!\n\r",
                          ch);
@@ -594,8 +589,10 @@ bool atm_machine(obj_data* rp, char_data *ch,
         }
         break;
 
-    case 221:
+    case cmdBalance:
         print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
+        break;
+    default:
         break;
     }
 
@@ -655,21 +652,19 @@ public:
     {
     }
 
-    virtual bool Command(obj_data* obj, char_data* ch,
-                         int cmd, const void* args,
-                         SpecialProc* sp)
+    virtual bool Command(SPEC_CLASS_OBJ_ARGS)
     {
-	if(cmd != 63)
+	if(cmd != cmdRead)
 	   return false;
 
 	char		name[MAX_INPUT_LENGTH];
-	const char*	arg = one_argument((const char*) args, name);
+	const char*	argument = one_argument((const char*) arg, name);
 	obj_data*	target;
 
-	if((target = get_obj_vis_accessible(ch, name)) != obj)
+	if((target = get_obj_vis_accessible(ch, name)) != targ)
 	    return false;
 
-	read(ch, name, arg);
+	read(ch, name, argument);
 
 	return true;
     }
@@ -745,9 +740,8 @@ private:
 };
 
 
-bool book(obj_data* obj, char_data* ch,
-               OccurType type, int cmd, const void* arg, SpecialProc* sp) {
-    return special_glue(obj, ch, type, cmd, arg, sp, (book_proc*) 0);
+bool book(SPEC_OBJ_ARGS) {
+    return special_glue(targ, ch, type, cmd, arg, sp, (book_proc*) 0);
 }
 
 class range_gate_proc : public special_procedure<obj_data> {
@@ -794,13 +788,11 @@ public:
                   OBJ_NAME(obj).c_str());
     }
 
-    virtual bool Command(obj_data* obj, char_data* ch,
-                         int cmd, const void* arg,
-                         SpecialProc* sp) {
+    virtual bool Command(SPEC_CLASS_OBJ_ARGS) {
         const char* argument = (const char*) arg;
 
         // only enter is important
-        if(cmd != 7)
+        if(cmd != cmdEnter)
             return false;
 
         // skip whitespace
@@ -808,13 +800,13 @@ public:
             argument++;
 
         // make sure they're entering this gate
-        if(!isname((const char*) argument, OBJ_NAME(obj)))
+        if(!isname((const char*) argument, OBJ_NAME(targ)))
             return false;
 
         // make sure there's somewhere to go
         if(mTargets.size() == 0) {
             print_log("range_gate (%s) has no targets",
-                      OBJ_NAME(obj).c_str());
+                      OBJ_NAME(targ).c_str());
             return true;
         }
 
@@ -824,15 +816,15 @@ public:
 
         if(!rp) {
             print_log("range_gate (%s) has invalid target: %ld",
-                      OBJ_NAME(obj).c_str(), vnum);
+                      OBJ_NAME(targ).c_str(), vnum);
             return true;
         }
 
         // print some messages
         act("You step into $p and the world shifts around you.\n\r",
-            false, ch, obj, NULL, TO_CHAR);
+            false, ch, targ, NULL, TO_CHAR);
         act("$n steps into $p and fades from existence.\n\r",
-            true, ch, obj, NULL, TO_ROOM);
+            true, ch, targ, NULL, TO_ROOM);
 
         // transfer them
         char_from_room(ch);
@@ -843,7 +835,7 @@ public:
             false, ch, NULL, NULL, TO_ROOM);
 
         // make them look around
-        do_look(ch, "", -1);
+        do_look(ch, "", cmd_fake);
 
         return true;
     }
@@ -878,7 +870,6 @@ base_special_procedure::option_list	range_gate_proc::mOptions[] = {
             { NULL }
         };
 
-bool range_gate(obj_data* obj, char_data* ch,
-               OccurType type, int cmd, const void* arg, SpecialProc* sp) {
-    return special_glue(obj, ch, type, cmd, arg, sp, (range_gate_proc*) 0);
+bool range_gate(SPEC_OBJ_ARGS) {
+    return special_glue(targ, ch, type, cmd, arg, sp, (range_gate_proc*) 0);
 }

@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
+*  $Author: dwb $
 */
 #include "system.h"
 
@@ -416,7 +416,7 @@ void do_stun(COMMAND_ARGS) {
                     SET_BIT(target->affected_by, AFF_BLIND);
                     act("$N was blinded by your strike!",true,ch,0,target,TO_CHAR);
                     act("$N suddenly grabs $S now bleeding eye!",true,ch,0,target,TO_ROOM);
-                    do_action(target,"",32);
+                    do_action(target,"", cmdScream);
                 }
 #endif
                 break;
@@ -424,7 +424,7 @@ void do_stun(COMMAND_ARGS) {
                 act("With a lightning fast strike, you stun $N with a stab to their groin!",true,ch,0,target,TO_CHAR);
                 act("$n suddenly lashes out at $N's groin and stuns $M with a wicked strike!",true,ch,0,target,TO_ROOM);
                 act("Suddenly your mind is filled with pain as $n delivers a wicked strike to your groin!",true,ch,0,target,TO_VICT);
-                do_action(target,"",32);
+                do_action(target,"", cmdScream);
                 break;
             default:
                 act("You deliver a nasty strike to $N's torso, stunning $M!",true,ch,0,target,TO_CHAR);
@@ -448,7 +448,7 @@ void do_stun(COMMAND_ARGS) {
                 act("$N is stunned by your wicked slash to $S face!",true,ch,0,target,TO_CHAR);
                 act("$n suddenly delivers a wicked slash to $N face!",true,ch,0,target,TO_ROOM);
                 act("Your mind is filled with pain as $n delivers a wicked slash to your face!",true,ch,0,target,TO_VICT);
-                do_action(target,"",32);
+                do_action(target,"", cmdScream);
                 break;
             default:
                 act("$N writhes in pain as $n stuns them with a slash to the knee!",true,ch,0,target,TO_ROOM);
@@ -467,13 +467,13 @@ void do_stun(COMMAND_ARGS) {
                 act("$N's eyes flare with pain as you crush their leg, stunning $M!",true,ch,0,target,TO_CHAR);
                 act("$N's eyes widen in pain as $n crushes their leg, stunning $M!",true,ch,0,target,TO_ROOM);
                 act("Your eyes widen in pain as $n crushes your leg!",true,ch,0,target,TO_VICT);
-                do_action(target,"",272);
+                do_action(target,"", cmdGrimace);
                 break;
             default:
                 act("$N staggers as you deliver a tremendous blow to $S torso!",true,ch,0,target,TO_CHAR);
                 act("$n hammers $N's torso with a tremendous blow, stunning $S!",true,ch,0,target,TO_ROOM);
                 act("$n spanks you so hard that you are stunned in ectasy!",true,ch,0,target,TO_VICT);
-                do_action(target,"",274);
+                do_action(target,"", cmdGrunt);
                 break;
             }
         }

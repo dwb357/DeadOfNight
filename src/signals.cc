@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/19 20:09:48 $
+*  $Revision: 1.21 $
 ************************************************************************* */
 
 #include "system.h"
@@ -165,13 +165,13 @@ void panic_save(int signo) {
         char_data* tmp_char;
         if ((i->connected==CON_PLAYING) &&
             (tmp_char=FindChar(i->character)) && (IS_PC(tmp_char))) {
-            do_save(tmp_char,"",0);
+            do_save(tmp_char,"", cmd_fake);
         }
     } END;
 
     EACH_CHARACTER(c) {
         if((IS_PC(c))&&(!c->desc)) {
-            do_save(c,"",0);
+            do_save(c,"", cmd_fake);
         }
     } END;
 

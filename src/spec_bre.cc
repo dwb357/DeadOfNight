@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:59 $
-*  $Revision: 1.20 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 07:00:04 $
+*  $Revision: 1.21 $
 */
 #include "system.h"
 
@@ -49,7 +49,7 @@ void breath_weapon(char_data *ch, int mana_cost, int numb) {
         /* give the suckers a chance to get away */
         CHAR_IN_GDLIST(tmp, real_roomp(ch->in_room)->people) {
             if (tmp!=ch && !IS_IMMORTAL(tmp) && AWAKE(tmp) && !IsImmune(tmp, IMM_FEAR))
-                do_flee(tmp, "", 0);
+                do_flee(tmp, "", cmd_fake);
 	} END;
 
         act("You breathe...", true,ch,0,0,TO_CHAR);
@@ -63,14 +63,13 @@ void breath_weapon(char_data *ch, int mana_cost, int numb) {
     }
 }
 
-bool BreathWeapon(char_data* targ, char_data *ch,
-                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool BreathWeapon(SPEC_MOB_ARGS) {
     if(type != occurCombat && type != occurFume)
         return false;
 
     // only 50% chance of using breath weapon
-    if (AWAKE(targ) && !cmd && targ->fighting && number(1, 2) == 1)
-        return use_breath(targ, "", 0);
+    if (AWAKE(targ) && targ->fighting && number(1, 2) == 1)
+        return use_breath(targ, "", cmd_fake);
 
     return false;
 }
@@ -82,7 +81,7 @@ void do_breath(COMMAND_ARGS) {
     WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
-bool use_breath(char_data* ch, const char* argument, int cmd) {
+bool use_breath(COMMAND_ARGS) {
     int index;
 
     if (check_peaceful(ch,"That wouldn't be nice at all.\n\r"))

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/12/05 16:38:23 $
-*  $Revision: 1.295 $
+*  $Author: sedmonds $
+*  $Date: 2002/12/10 22:38:20 $
+*  $Revision: 1.296 $
 */
 
 #include "system.h"
@@ -180,7 +180,7 @@ public:
         else if(attacker->binding) {
             deal_binding(attacker);
             if ((victim = FindChar(attacker->binding)))
-                OccurToMob(attacker, victim, occurBindAction, 0, NULL );
+                OccurToMob(attacker, victim, occurBindAction, cmd_fake, NULL );
         } else if((victim = FindChar(attacker->fighting))) {
             if(!IS_PC(attacker))
                 DevelopHatred(attacker, victim);
@@ -192,7 +192,7 @@ public:
                 stop_fighting(attacker);
             } else if(GET_POS(attacker) < POSITION_STANDING) {
                 StandUp(attacker);
-            } else if(!OccurToMob(attacker, victim, occurCombat, 0, NULL)) {
+            } else if(!OccurToMob(attacker, victim, occurCombat, cmd_fake, NULL)) {
                 int			skill = 0;
                 obj_data*	weapon = 0;
 
@@ -277,7 +277,7 @@ public:
                 true,charger,0,victim,TO_VICT);
             hit(charger, victim, TYPE_MELEE);
         } else if(clearpath(charger, charger->in_room, m_dir)) {
-            do_move(charger, "\0", m_dir + 1);
+            do_move(charger, "\0", (CmdType) (m_dir + 1));
         } else {
             stop_charging(charger);
             act("$n growls and starts searching for $N.",
@@ -1656,7 +1656,7 @@ int DamageTrivia(char_data *ch, char_data *v,
             char_from_room(v);
         char_to_room(v, ROOM_COMBAT_STORAGE);
         if(IS_NPC(v)) {
-            do_return(v, "", 0);
+            do_return(v, "", cmd_fake);
         }
         experience_t exp = GET_MAX_LEVEL(v) * 30000;
         if(GET_MAX_LEVEL(v)<6)
@@ -1892,7 +1892,7 @@ void DamageMessages(char_data *ch, char_data *v, int dam,
                 if(GET_POS(v) != POSITION_STANDING)
                     StandUp(v);
                 else
-                    do_flee(v, "", 0);
+                    do_flee(v, "", cmd_fake);
             }
         }
         if(MOUNTED(v)) {
@@ -1935,7 +1935,7 @@ bool LifeSavers(char_data* ch) {
             if(IS_NPC(ch)) {
                 char_data* real = real_character(ch);
 
-                do_return(ch, "", 0);
+                do_return(ch, "", cmd_fake);
 
                 ch = real;
             }
@@ -1947,7 +1947,7 @@ bool LifeSavers(char_data* ch) {
             char_to_room(ch, location);
             act("$n suddenly appears in a puff of smoke!",
                 true, ch, 0, 0, TO_ROOM);
-            do_look(ch, "", 15);
+            do_look(ch, "", cmdLook);
         }
     } else
         return false;
@@ -1971,8 +1971,8 @@ bool DamageEpilog(char_data *ch, char_data *victim, int death_type) {
     if(ch && (ch != victim) && victim) {
         if(GET_POS(victim) == POSITION_DEAD) {
             if(!IS_PC(victim)) {
-                OccurToMob(victim, ch, occurDeath, 0, NULL);
-                OccurToMob(ch, victim, occurKill, 0, NULL);
+                OccurToMob(victim, ch, occurDeath, cmd_fake, NULL);
+                OccurToMob(ch, victim, occurKill, cmd_fake, NULL);
 
                 death_exp(ch, victim);
             }
@@ -1982,8 +1982,8 @@ bool DamageEpilog(char_data *ch, char_data *victim, int death_type) {
 
         if(GET_POS(ch) == POSITION_DEAD) {
             if(!IS_PC(ch)) {
-                OccurToMob(ch, victim, occurDeath, 0, NULL);
-                OccurToMob(victim, ch, occurKill, 0, NULL);
+                OccurToMob(ch, victim, occurDeath, cmd_fake, NULL);
+                OccurToMob(victim, ch, occurKill, cmd_fake, NULL);
 
                 death_exp(victim, ch);
             } else
@@ -2870,7 +2870,7 @@ void BreakLifeSaverObj(char_data *ch) {
         char_from_room(ch);
         char_to_room(ch, location);
         act("$n appears in the middle of the room.", true, ch, 0, 0, TO_ROOM);
-        do_look(ch, "",15);
+        do_look(ch, "", cmdLook);
     } else {
         print_log("%s has AFF_LIFE_PROT but no life saver", GET_NAME(ch).c_str());
     }

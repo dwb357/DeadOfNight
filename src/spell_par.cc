@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/20 21:46:34 $
+*  $Revision: 1.77 $
  ************************************************************************* */
 
 #include "system.h"
@@ -305,7 +305,7 @@ void stop_follower(char_data *ch, bool expire) {
     REMOVE_BIT(ch->affected_by, AFF_CHARM | AFF_GROUP);
     REMOVE_BIT(ch->mob_act, ACT_TRAILING);
 
-    OccurToMob(ch, master, occurAbandon, 0, NULL);
+    OccurToMob(ch, master, occurAbandon, cmd_fake, NULL);
 }
 
 

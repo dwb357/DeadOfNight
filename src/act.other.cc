@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:35 $
-*  $Revision: 1.96 $
+*  $Date: 2002/11/10 02:22:55 $
+*  $Revision: 1.97 $
 ************************************************************************* */
 
 #include "system.h"
@@ -242,10 +242,10 @@ void do_save(COMMAND_ARGS) {
 
     equip_align_update(ch);
 
-    if(cmd)
+    if(cmd != cmd_fake)
         send_to_char("Saving.\n\r", ch);
 
-    if(SaveChar(NULL, ch, CRASH_RENT, true) && cmd)
+    if(SaveChar(NULL, ch, CRASH_RENT, true) && (cmd!=cmd_fake))
         send_to_char("!!!SAVE FAILED!!!\n\r", ch);
 }
 
@@ -966,7 +966,7 @@ void do_mount(COMMAND_ARGS) {
     int check;
     char_data *horse;
 
-    if (cmd == 394 || cmd == 396) {
+    if (cmd == cmdMount || cmd == cmdRide) {
         only_argument(argument, name);
 
         if (!(horse = get_char_room_vis(ch, name))) {
@@ -1039,7 +1039,7 @@ void do_mount(COMMAND_ARGS) {
     } else if(!(horse = FindChar(MOUNTED(ch)))) {
         send_to_char("You hop off your hobbyhorse with remarkable agility.\n\r",
                      ch);
-    } else if (cmd == 395) {
+    } else if (cmd == cmdDismount) {
         act("You dismount from $N.", false, ch, 0, horse, TO_CHAR);
         act("$n dismounts from $N.", false, ch, 0, horse, TO_NOTVICT);
         act("$n dismounts from you", false, ch, 0, horse, TO_VICT);

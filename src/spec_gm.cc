@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
  *  $Author: smith $
- *  $Date: 2002/11/09 05:14:59 $
- *  $Revision: 1.48 $
+ *  $Date: 2002/11/09 16:38:41 $
+ *  $Revision: 1.49 $
  */
 
 #include "system.h"
@@ -39,37 +39,37 @@ bool GainLevel(char_data *ch, int clss, char_data* mast);
 /*** Guildmaster procs ***/
 /*************************/
 
-bool GuildMaster(char_data* mast, char_data* ch,
-                OccurType type, int cmd, const char* arg, int clss,
+bool GuildMaster(char_data* targ, char_data* ch, OccurType type, CmdType cmd, const void* arg, int clss,
                 int fight[][MAX_SET_SIZE], int peace[][MAX_SET_SIZE]) {
+    const char* argument = (const char*) arg;
     switch(type) {
     case occurCreate:
-        init_atts(mast, 100, 100);
-        init_skills(mast, clss);
+        init_atts(targ, 100, 100);
+        init_skills(targ, clss);
         return true;
 
     case occurIdle:
-        return do_abilities(mast, NULL, fight, peace);
+        return do_abilities(targ, NULL, fight, peace);
 
     case occurCombat:
     case occurFume:
-        return do_abilities(mast, ch, fight, peace);
+        return do_abilities(targ, ch, fight, peace);
 
     case occurCommand: {
             int	mask = 1 << clss;
-            int max = GET_LEVEL(mast, clss);
+            int max = GET_LEVEL(targ, clss);
 
-            if(cmd != 243 && cmd != 170 && cmd != 164)
+            if(cmd != cmdGain && cmd != cmdPractise && cmd != cmdPractice)
                 return false;
 
-            if(!mast ||
+            if(!targ ||
                     check_soundproof(ch) ||
                     ch->skills.empty() ||
                     !HasClass(ch, mask))
                 return false;
 
-            if(!HasClass(mast, mask))
-                max = GET_MAX_LEVEL(mast);
+            if(!HasClass(targ, mask))
+                max = GET_MAX_LEVEL(targ);
 
             if(max < 50)
                 max -= 10;
@@ -77,24 +77,26 @@ bool GuildMaster(char_data* mast, char_data* ch,
                 max = MAX_LEVEL;
 
             switch(cmd) {
-            case 243:		/* gain */
+            case cmdGain:		/* gain */
                 if(GET_LEVEL(ch, clss) < max)
-                    GainLevel(ch, clss, mast);
+                    GainLevel(ch, clss, targ);
                 else
                     send_to_char("I cannot train you.\n\r", ch);
                 break;
 
-            case 170:
-            case 164:		/* practice */
-                while(*arg && *arg == ' ')
-                    arg++;
-                if(!*arg)
+            case cmdPractise:
+            case cmdPractice:		/* practice */
+                while(*argument && *argument == ' ')
+                    argument++;
+                if(!*argument)
                     ShowPracs(ch, max, clss);
                 else {
                     // unhide the character (since practice command not unhiding them)
                     unhide(ch);
-                    PracSpell(ch, max, clss, arg);
+                    PracSpell(ch, max, clss, argument);
                 }
+                break;
+            default:
                 break;
             }
             return true;
@@ -136,12 +138,12 @@ bool GainLevel(char_data *ch, int clss, char_data* mast) {
         char	buf[256];
         snprintf(buf, sizeof(buf),  "%s, congratulations on your advancement!",
                  GET_NAME(ch).c_str());
-        do_comm(mast, buf, 416);
+        do_comm(mast, buf, cmdRumor);
     }
 
     add_char_to_hero_list(ch);
 
-    do_save(ch, "", 0);
+    do_save(ch, "", cmd_fake);
 
     return true;
 }
@@ -224,9 +226,7 @@ void PracSpell(char_data* ch, int max, int clss, const char* arg) {
 
 /*** smart procs for guildmasters ***/
 
-bool mage_guildmasters(char_data *targ, char_data *ch,
-                      OccurType type, int cmd, const void *arg,
-                      SpecialProc *sp) {
+bool mage_guildmasters(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_ICE_STORM, SPELL_CHAIN_ELECTROCUTION, SPELL_ACID_RAIN,
                                             SPELL_LAVA_STORM, 0},
@@ -247,9 +247,7 @@ bool mage_guildmasters(char_data *targ, char_data *ch,
                        MAGE_LEVEL_IND, fight, peace);
 }
 
-bool cleric_guildmasters(char_data *targ, char_data *ch,
-                        OccurType type, int cmd, const void *arg,
-                        SpecialProc *sp) {
+bool cleric_guildmasters(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_POISON_GAS, 0},
                                            {SPELL_DISPEL_MAGIC, 0},
@@ -270,9 +268,7 @@ bool cleric_guildmasters(char_data *targ, char_data *ch,
                        CLERIC_LEVEL_IND, fight, peace);
 }
 
-bool thief_guildmasters (char_data *targ, char_data *ch,
-                        OccurType type, int cmd, const void *arg,
-                        SpecialProc *sp) {
+bool thief_guildmasters (SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BACKSTAB, SKILL_CIRCLE, 0},
                                            {SKILL_DISARM, SKILL_KICK, 0},
@@ -287,9 +283,7 @@ bool thief_guildmasters (char_data *targ, char_data *ch,
                        THIEF_LEVEL_IND, fight, peace);
 }
 
-bool warrior_guildmasters (char_data *targ, char_data *ch,
-                          OccurType type, int cmd, const void *arg,
-                          SpecialProc *sp) {
+bool warrior_guildmasters (SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BERSERK, 0},
                                            {SKILL_BASH, SKILL_KICK, SKILL_DISARM, 0},
@@ -303,9 +297,7 @@ bool warrior_guildmasters (char_data *targ, char_data *ch,
                        WARRIOR_LEVEL_IND, fight, peace);
 }
 
-bool paladin_guildmasters(char_data *targ, char_data *ch,
-                         OccurType type, int cmd, const void *arg,
-                         SpecialProc *sp) {
+bool paladin_guildmasters(SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BASH, SKILL_KICK, SKILL_HOLY_WARCRY, SKILL_DISARM, 0},
                                            {SPELL_REMOVE_POISON, SPELL_CURE_LIGHT, SPELL_CURE_CRITIC,
@@ -322,9 +314,7 @@ bool paladin_guildmasters(char_data *targ, char_data *ch,
                        PALADIN_LEVEL_IND, fight, peace);
 }
 
-bool druid_guildmasters (char_data *targ, char_data *ch,
-                        OccurType type, int cmd, const void *arg,
-                        SpecialProc *sp) {
+bool druid_guildmasters (SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_CREEPING_DOOM, SPELL_GEYSER, SPELL_EARTHQUAKE,
                                             SPELL_WIND_STORM, 0},
@@ -341,9 +331,7 @@ bool druid_guildmasters (char_data *targ, char_data *ch,
                        DRUID_LEVEL_IND, fight, peace);
 }
 
-bool psi_guildmasters (char_data *targ, char_data *ch,
-                      OccurType type, int cmd, const void *arg,
-                      SpecialProc *sp) {
+bool psi_guildmasters (SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_PSIONIC_BLAST, SKILL_THOUGHT_THROW,
                                             SPELL_FEAR, SKILL_PHANTASMAL, 0},
@@ -359,9 +347,7 @@ bool psi_guildmasters (char_data *targ, char_data *ch,
                        PSI_LEVEL_IND, fight, peace);
 }
 
-bool ranger_guildmasters (char_data *targ, char_data *ch,
-                         OccurType type, int cmd, const void *arg,
-                         SpecialProc *sp) {
+bool ranger_guildmasters (SPEC_MOB_ARGS) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_THRUST, SKILL_KICK, SPELL_WEB, SPELL_FAERIE_FIRE, 0},
                                            {0}
@@ -375,16 +361,12 @@ bool ranger_guildmasters (char_data *targ, char_data *ch,
                        RANGER_LEVEL_IND, fight, peace);
 }
 
-bool shifter_guildmasters (char_data *targ, char_data *ch,
-                          OccurType type, int cmd, const void *arg,
-                          SpecialProc *sp) {
+bool shifter_guildmasters (SPEC_MOB_ARGS) {
     return GuildMaster(targ, ch, type, cmd, (const char *) arg,
                        SHIFTER_LEVEL_IND, NULL, NULL);
 }
 
-bool bard_guildmasters (char_data *targ, char_data *ch,
-                       OccurType type, int cmd, const void *arg,
-                       SpecialProc *sp) {
+bool bard_guildmasters (SPEC_MOB_ARGS) {
     return GuildMaster(targ, ch, type, cmd, (const char *) arg,
                        BARD_LEVEL_IND, NULL, NULL);
 }

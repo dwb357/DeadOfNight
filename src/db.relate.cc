@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:36 $
-*  $Revision: 1.70 $
+*  $Date: 2002/11/10 09:59:29 $
+*  $Revision: 1.71 $
  */
 
 #include "system.h"
@@ -106,17 +106,17 @@ void obj_to_room(obj_data *object, int room) {
         object->loader = "system";
 
     // notify the room
-    OccurToRoom(roomp, NULL, occurDropped, 0, (char*) object);
+    OccurToRoom(roomp, NULL, occurDropped, cmd_fake, (char*) object);
 
     // notify the room occupants
     // start up any mobs in the room
     CHAR_IN_GDLIST(mob, roomp->people) {
-        OccurToMob(mob, NULL, occurDropped, 0, (char*) object);
+        OccurToMob(mob, NULL, occurDropped, cmd_fake, (char*) object);
     } END;
 
     // notify any objects in the room
     OBJ_IN_GDLIST(obj, roomp->contents) {
-        OccurToObj(obj, NULL, occurDropped, 0, (char*) object);
+        OccurToObj(obj, NULL, occurDropped, cmd_fake, (char*) object);
     } END;
 
     queue_teleports(roomp, object);
@@ -150,17 +150,17 @@ void obj_from_room(obj_data *object) {
     }
 
     // notify the room
-    OccurToRoom(rp, NULL, occurPicked, 0, (char*) object);
+    OccurToRoom(rp, NULL, occurPicked, cmd_fake, (char*) object);
 
     // notify the room occupants
     // start up any mobs in the room
     CHAR_IN_GDLIST(mob, rp->people) {
-        OccurToMob(mob, NULL, occurPicked, 0, (char*) object);
+        OccurToMob(mob, NULL, occurPicked, cmd_fake, (char*) object);
     } END;
 
     // notify any objects in the room
     OBJ_IN_GDLIST(obj, rp->contents) {
-        OccurToObj(obj, NULL, occurPicked, 0, (char*) object);
+        OccurToObj(obj, NULL, occurPicked, cmd_fake, (char*) object);
     } END;
 }
 
@@ -277,15 +277,15 @@ void char_from_room(char_data *ch) {
             rp->pcs_in_room--;
         }
 
-        OccurToRoom(rp, ch, occurLeft, 0, NULL);
+        OccurToRoom(rp, ch, occurLeft, cmd_fake, NULL);
 
         CHAR_IN_GDLIST(tch, rp->people) {
             if(tch != ch)
-                OccurToMob(tch, ch, occurLeft, 0, NULL);
+                OccurToMob(tch, ch, occurLeft, cmd_fake, NULL);
 	} END;
 
         OBJ_IN_GDLIST(obj2, rp->contents) {
-            OccurToObj(obj2, ch, occurLeft, 0, NULL);
+            OccurToObj(obj2, ch, occurLeft, cmd_fake, NULL);
         } END;
 
         rp->mob_count--;
@@ -301,25 +301,25 @@ void char_from_room(char_data *ch) {
             }
         }
 
-        OccurToMob(ch, NULL, occurLeft, 0, NULL);
+        OccurToMob(ch, NULL, occurLeft, cmd_fake, NULL);
     }
 
     /* remove from the list */
     i->erase(it);
 
     if(!IS_SET(ch->mob_act, ACT_LURKER)) {
-        OccurToRoom(rp, ch, occurHaveLeft, 0, NULL);
+        OccurToRoom(rp, ch, occurHaveLeft, cmd_fake, NULL);
 
         CHAR_IN_GDLIST(tch, rp->people) {
             if(tch != ch)
-                OccurToMob(tch, ch, occurHaveLeft, 0, NULL);
+                OccurToMob(tch, ch, occurHaveLeft, cmd_fake, NULL);
 	} END;
 
         OBJ_IN_GDLIST(obj2, rp->contents) {
-            OccurToObj(obj2, ch, occurHaveLeft, 0, NULL);
+            OccurToObj(obj2, ch, occurHaveLeft, cmd_fake, NULL);
         } END;
 
-        OccurToMob(ch, NULL, occurHaveLeft, 0, NULL);
+        OccurToMob(ch, NULL, occurHaveLeft, cmd_fake, NULL);
     } else
         REMOVE_BIT(ch->mob_act, ACT_LURKER);
 
@@ -379,12 +379,12 @@ void char_to_room(char_data *ch, int room) {
     rp->mob_count++;
 
     // notify the room
-    OccurToRoom(rp, ch, occurEnter, 0, NULL);
+    OccurToRoom(rp, ch, occurEnter, cmd_fake, NULL);
 
     // start up any mobs in the room
     CHAR_IN_GDLIST(mob, rp->people) {
         if(mob != ch)
-            OccurToMob(mob, ch, occurEnter, 0, NULL);
+            OccurToMob(mob, ch, occurEnter, cmd_fake, NULL);
 
         if(!mob->timers[ACTIVITY_TIMER])
             queue_mobile_activity(mob);
@@ -392,7 +392,7 @@ void char_to_room(char_data *ch, int room) {
 
     // notify any objects in the room
     OBJ_IN_GDLIST(obj2, rp->contents) {
-        OccurToObj(obj2, ch, occurEnter, 0, NULL);
+        OccurToObj(obj2, ch, occurEnter, cmd_fake, NULL);
     } END;
 
     for(int i = 1 ; i < MAX_WEAR ; ++i) {
@@ -406,7 +406,7 @@ void char_to_room(char_data *ch, int room) {
         }
     }
 
-    OccurToMob(ch, NULL, occurEnter, 0, NULL);
+    OccurToMob(ch, NULL, occurEnter, cmd_fake, NULL);
 
     queue_teleports(rp, ch);
 

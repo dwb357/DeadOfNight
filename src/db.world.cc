@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:29 $
-*  $Revision: 1.83 $
+*  $Author: sedmonds $
+*  $Date: 2002/11/25 08:19:21 $
+*  $Revision: 1.84 $
  */
 
 #include "system.h"
@@ -70,7 +70,7 @@ room_data*      FindRoom(GAMEDATA id) {
 void cleanout_room(room_data *rp) {
     int	i;
 
-    OccurToRoom(rp, 0, occurDelete, 0, NULL);
+    OccurToRoom(rp, 0, occurDelete, cmd_fake, NULL);
 
     for (i=0; i<6; i++)
         if (rp->dir_option[i]) {
@@ -247,7 +247,7 @@ bool load_one_room(FILE *fl, room_data *rp) {
         }
     }
 
-    OccurToRoom(rp, 0, occurCreate, 0, NULL);
+    OccurToRoom(rp, 0, occurCreate, cmd_fake, NULL);
 
     return true;
 }
@@ -1063,8 +1063,8 @@ room_data::~room_data(void) {
 
     /* free up memory */
     if(!specials.empty()) {
-        OccurToRoom(this, NULL, occurDelete, 0, NULL);
-        OccurToRoom(this, NULL, occurFree, 0, NULL);
+        OccurToRoom(this, NULL, occurDelete, cmd_fake, NULL);
+        OccurToRoom(this, NULL, occurFree, cmd_fake, NULL);
     }
     specials.erase(specials.begin(),specials.end());
 

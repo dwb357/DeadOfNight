@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/12/12 08:52:16 $
+*  $Revision: 1.38 $
  ************************************************************************* */
 
 #include "system.h"
@@ -170,7 +170,7 @@ void do_tell(COMMAND_ARGS) {
     if (apply_soundproof(ch))
         return;
 
-    if(cmd == 189)		// reply
+    if(cmd == cmdReply)		// reply
     {
         if(!ch->reply_to) {
             send_to_char("Nobody's bothered you recently.\n\r", ch);
@@ -195,7 +195,7 @@ void do_tell(COMMAND_ARGS) {
         if(!*name || !*message) {
             send_to_char("Who do you wish to tell what??\n\r", ch);
         } else if(!strcmp(name, "group")) {
-            do_tell_group(ch, message, -1);
+            do_tell_group(ch, message, cmd_fake);
         } else if (!(vict = get_char_vis(ch, name))) {
             send_to_char("No-one by that name here..\n\r", ch);
         } else {

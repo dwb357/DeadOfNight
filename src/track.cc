@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/11/09 07:00:17 $						  *
-*  $Revision: 1.20 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/11/09 16:38:43 $						  *
+*  $Revision: 1.21 $							  *
  */
 
 #include "system.h"
@@ -299,14 +299,14 @@ track_path* path_rebuild(int from_room, track_path* path) {
     return path;
 }
 
-void do_path(char_data* ch, const char* arg, int cmd) {
+void do_path(COMMAND_ARGS) {
     char		name[MAX_INPUT_LENGTH];
     track_path*		path;
     char		directs[MAX_INPUT_LENGTH];
     char*		dir;
     int			next;
 
-    only_argument(arg, name);
+    only_argument(argument, name);
 
     if(!name[0]) {
         send_to_char("find path to who?\n\r", ch);

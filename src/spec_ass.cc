@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/11 04:07:35 $
+*  $Revision: 1.91 $
 **************************************************************************/
 
 #include "system.h"
@@ -277,7 +277,7 @@ bool AddMobProc(char_data* mob, const char* full) {
     SpecialProc* it = &mob->specials.back();
 
     if(it->interest & interestInit)
-        ((MobOccurHandler) it->proc)(mob, NULL, occurInit, 0, name, it);
+        ((MobOccurHandler) it->proc)(mob, NULL, occurInit, cmd_fake, name, it);
 
     /* make sure the idle time bit is set correctly */
     REMOVE_BIT(mob->mob_act, ACT_IDLE);
@@ -307,7 +307,7 @@ bool AddObjProc(obj_data* obj, const char* full) {
     SpecialProc* it = &obj->specials.back();
 
     if(it->interest & interestInit)
-        ((ObjOccurHandler) it->proc)(obj, NULL, occurInit, 0, name, it);
+        ((ObjOccurHandler) it->proc)(obj, NULL, occurInit, cmd_fake, name, it);
 
     return true;
 }
@@ -330,7 +330,7 @@ bool AddRoomProc(room_data* room, const char* full) {
     SpecialProc* it = &room->specials.back();
 
     if(it->interest & interestInit)
-        ((RoomOccurHandler) it->proc)(room, NULL, occurInit, 0, name, it);
+        ((RoomOccurHandler) it->proc)(room, NULL, occurInit, cmd_fake, name, it);
 
     return true;
 }
@@ -396,7 +396,7 @@ usage:
         else {
             AddObjProc(obj, argument);
 
-            (hnd)(obj, NULL, occurCreate, 0, NULL,
+            (hnd)(obj, NULL, occurCreate, cmd_fake, NULL,
                   ProcInList(obj->specials, (void*) hnd));
         }
     } else if(is_abbrev(type, "mobile")) {
@@ -418,7 +418,7 @@ usage:
         else {
             AddMobProc(mob, argument);
 
-            (hnd)(mob, NULL, occurCreate, 0, NULL,
+            (hnd)(mob, NULL, occurCreate, cmd_fake, NULL,
                   ProcInList(mob->specials, (void*) hnd));
         }
     } else if(is_abbrev(type, "room")) {
@@ -436,7 +436,7 @@ usage:
         else {
             AddRoomProc(room, argument);
 
-            (hnd)(room, NULL, occurCreate, 0, NULL,
+            (hnd)(room, NULL, occurCreate, cmd_fake, NULL,
                   ProcInList(room->specials, (void*) hnd));
         }
     } else

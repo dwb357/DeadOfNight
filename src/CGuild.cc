@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:12 $
-*  $Revision: 1.45 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:34 $
+*  $Revision: 1.46 $
 ************************************************************************* */
 
 #include "system.h"
@@ -217,7 +217,7 @@ int CGuild::Level(char_data* ch) {
     return 0;
 }
 
-void CGuild::DoCommand(char_data* ch, const char* argument, int cmd) {
+void CGuild::DoCommand(COMMAND_ARGS) {
     char		buf[MAX_STRING_LENGTH];
 
     argument = one_argument(argument, buf);

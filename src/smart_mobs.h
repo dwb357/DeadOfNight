@@ -11,71 +11,35 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 05:14:59 $
-*  $Revision: 1.10 $
+*  $Date: 2002/11/09 16:38:41 $
+*  $Revision: 1.11 $
 */
 
-bool rivendell_guard (char_data* targ, char_data *ch,
-                     OccurType type, int cmd, const void *arg,
-                     SpecialProc *sp);
-bool rivendell_gandalf (char_data* targ, char_data* ch,
-                       OccurType type, int cmd, const void *arg,
-                       SpecialProc *sp);
+bool rivendell_guard (SPEC_MOB_ARGS);
+bool rivendell_gandalf (SPEC_MOB_ARGS);
 
-bool weaponsmaster (char_data* targ, char_data* ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
+bool weaponsmaster (SPEC_MOB_ARGS);
 
-bool nightmare (char_data* targ, char_data* ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp);
+bool nightmare (SPEC_MOB_ARGS);
 
-bool astral_cleric (char_data* targ, char_data* ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-bool astral_ranger (char_data* targ, char_data* ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-bool astral_psionist (char_data* targ, char_data* ch,
-                     OccurType type, int cmd, const void *arg,
-                     SpecialProc *sp);
-bool astral_beholder (char_data* targ, char_data* ch,
-                     OccurType type, int cmd, const void *arg,
-                     SpecialProc *sp);
-bool astral_spy (char_data* targ, char_data* ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-bool githyanki_knight (char_data* targ, char_data* ch,
-                      OccurType type, int cmd, const void *arg,
-                      SpecialProc *sp);
-bool githyanki_mage (char_data* targ, char_data* ch,
-                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
+bool astral_cleric (SPEC_MOB_ARGS);
+bool astral_ranger (SPEC_MOB_ARGS);
+bool astral_psionist (SPEC_MOB_ARGS);
+bool astral_beholder (SPEC_MOB_ARGS);
+bool astral_spy (SPEC_MOB_ARGS);
+bool githyanki_knight (SPEC_MOB_ARGS);
+bool githyanki_mage (SPEC_MOB_ARGS);
 
-bool mage_guildmasters (char_data* targ, char_data *ch,
-                       OccurType type, int cmd, const void *arg,
-                       SpecialProc *sp);
-bool cleric_guildmasters (char_data* targ, char_data *ch,
-                         OccurType type, int cmd, const void *arg,
-                         SpecialProc *sp);
-bool thief_guildmasters (char_data* targ, char_data *ch,
-                        OccurType type, int cmd, const void *arg,
-                        SpecialProc *sp);
-bool warrior_guildmasters (char_data* targ, char_data *ch,
-                          OccurType type, int cmd, const void *arg,
-                          SpecialProc *sp);
-bool paladin_guildmasters (char_data* targ, char_data *ch,
-                          OccurType type, int cmd, const void *arg,
-                          SpecialProc *sp);
-bool druid_guildmasters (char_data* targ, char_data *ch,
-                        OccurType type, int cmd, const void *arg,
-                        SpecialProc *sp);
-bool psi_guildmasters (char_data* targ, char_data *ch,
-                      OccurType type, int cmd, const void *arg,
-                      SpecialProc *sp);
-bool ranger_guildmasters (char_data* targ, char_data *ch,
-                         OccurType type, int cmd, const void *arg,
-                         SpecialProc *sp);
-bool shifter_guildmasters (char_data* targ, char_data *ch,
-                          OccurType type, int cmd, const void *arg,
-                          SpecialProc *sp);
-bool bard_guildmasters (char_data* targ, char_data *ch,
-                       OccurType type, int cmd, const void *arg,
-                       SpecialProc *sp);
+bool mage_guildmasters (SPEC_MOB_ARGS);
+bool cleric_guildmasters (SPEC_MOB_ARGS);
+bool thief_guildmasters (SPEC_MOB_ARGS);
+bool warrior_guildmasters (SPEC_MOB_ARGS);
+bool paladin_guildmasters (SPEC_MOB_ARGS);
+bool druid_guildmasters (SPEC_MOB_ARGS);
+bool psi_guildmasters (SPEC_MOB_ARGS);
+bool ranger_guildmasters (SPEC_MOB_ARGS);
+bool shifter_guildmasters (SPEC_MOB_ARGS);
+bool bard_guildmasters (SPEC_MOB_ARGS);
 
 #endif
 

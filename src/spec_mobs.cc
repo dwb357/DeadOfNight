@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/20 21:46:34 $
+*  $Revision: 1.144 $
 */
 
 #include "system.h"
@@ -54,8 +54,7 @@ bool attack_convict(char_data* ch);
 
 /* special procs for mobs */
 
-bool mayor(char_data* targ, char_data *ch,
-          OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool mayor(SPEC_MOB_ARGS) {
     static char open_path[] =
         "W3a3003b33000c111d0d111Oe333333Oe22c222112212111a1S.";
 
@@ -90,7 +89,7 @@ bool mayor(char_data* targ, char_data *ch,
     case '1' :
     case '2' :
     case '3' :
-        do_move(targ,"",path[index]-'0'+1);
+        do_move(targ,"",(CmdType) (path[index]-'0'+1));
         break;
 
     case 'W' :
@@ -105,42 +104,42 @@ bool mayor(char_data* targ, char_data *ch,
         break;
 
     case 'a' :
-        do_say(targ, "Hello Honey!", 0);
-        do_action(targ, "", 131);
+        do_say(targ, "Hello Honey!", cmd_fake);
+        do_action(targ, "", cmdSmirk);
         break;
 
     case 'b' :
         do_say(targ,
                "What a view! I must get something done about that dump!",
-               0);
+               cmd_fake);
         break;
 
     case 'c' :
         do_say(targ,
                "Vandals! Youngsters nowadays have no respect for anything!",
-               0);
+               cmd_fake);
         break;
 
     case 'd' :
-        do_say(targ, "Good day, citizens!", 0);
+        do_say(targ, "Good day, citizens!", cmd_fake);
         break;
 
     case 'e' :
-        do_say(targ, "I hereby declare the bazaar open!", 0);
+        do_say(targ, "I hereby declare the bazaar open!", cmd_fake);
         break;
 
     case 'E' :
-        do_say(targ, "I hereby declare Midgaard closed!", 0);
+        do_say(targ, "I hereby declare Midgaard closed!", cmd_fake);
         break;
 
     case 'O' :
-        do_unlock(targ, "gate", 0);
-        do_open(targ, "gate", 0);
+        do_unlock(targ, "gate", cmd_fake);
+        do_open(targ, "gate", cmd_fake);
         break;
 
     case 'C' :
-        do_close(targ, "gate", 0);
-        do_lock(targ, "gate", 0);
+        do_close(targ, "gate", cmd_fake);
+        do_lock(targ, "gate", cmd_fake);
         break;
 
     case '.' :
@@ -154,8 +153,7 @@ bool mayor(char_data* targ, char_data *ch,
     return true;
 }
 
-bool RepairGuy(char_data* targ,  char_data *ch,
-              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool RepairGuy(SPEC_MOB_ARGS) {
     int cost, ave;
     const obj_data *obj_tmp;
     obj_data *obj;
@@ -266,8 +264,7 @@ return_it:
     return true;
 }
 
-bool WeaponGuy(char_data* targ,  char_data *ch,
-              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool WeaponGuy(SPEC_MOB_ARGS) {
     int cost, ave;
     const obj_data *obj_tmp;
     obj_data *obj;
@@ -303,7 +300,7 @@ bool WeaponGuy(char_data* targ,  char_data *ch,
             act("$N shakes $S head.\n\r",
                 true, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
         } else
-            do_say(targ, "I don't know what that is.", 17);
+            do_say(targ, "I don't know what that is.", cmdSay);
         goto return_it;
     }
 
@@ -312,7 +309,7 @@ bool WeaponGuy(char_data* targ,  char_data *ch,
             act("$N chuckles slightly.\n\r",
                 true, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
         else
-            do_say(targ, "That doesn't need repair.", 17);
+            do_say(targ, "That doesn't need repair.", cmdSay);
         goto return_it;
     }
 
@@ -388,8 +385,7 @@ return_it:
     return true;
 }
 
-bool MidgaardCitizen(char_data* targ, char_data *ch,
-                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool MidgaardCitizen(SPEC_MOB_ARGS) {
     switch(type) {
     case occurCombat:
         if(!AWAKE(targ) && check_soundproof(targ)) {
@@ -410,8 +406,7 @@ bool MidgaardCitizen(char_data* targ, char_data *ch,
     return false;
 }
 
-bool geyser(char_data* targ, char_data *ch,
-           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool geyser(SPEC_MOB_ARGS) {
     if(type == occurIdle && AWAKE(targ) && number(0,3) == 0) {
         act("You erupt.", 1, targ, 0, 0, TO_CHAR);
         cast_spell(SPELL_GEYSER, GET_MAX_LEVEL(targ), targ,
@@ -422,8 +417,7 @@ bool geyser(char_data* targ, char_data *ch,
     return false;
 }
 
-bool green_slime(char_data* targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool green_slime(SPEC_MOB_ARGS) {
     bool found = false;
 
     if(type == occurIdle && AWAKE(targ)) {
@@ -441,8 +435,7 @@ bool green_slime(char_data* targ, char_data *ch,
     return found;
 }
 
-bool thief(char_data* targ, char_data *ch,
-          OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool thief(SPEC_MOB_ARGS) {
     if(type == occurIdle && AWAKE(targ) && GET_POS(targ) == POSITION_STANDING) {
         CHAR_IN_GDLIST(cons, real_roomp(targ->in_room)->people) {
 	    if(!IS_NPC(cons) &&
@@ -457,8 +450,7 @@ bool thief(char_data* targ, char_data *ch,
     return false;
 }
 
-bool Summoner(char_data* targ, char_data *ch,
-             OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool Summoner(SPEC_MOB_ARGS) {
     vector<GAMEDATA, ptrfree>::iterator i;
     char_data* vict = 0;
 
@@ -490,8 +482,7 @@ bool Summoner(char_data* targ, char_data *ch,
     return true;
 }
 
-bool replicant(char_data* targ,  char_data *ch,
-              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool replicant(SPEC_MOB_ARGS) {
     char_data *mob;
 
     if((type == occurIdle) &&
@@ -519,8 +510,7 @@ bool replicant(char_data* targ,  char_data *ch,
 
 }
 
-bool fido(char_data* targ, char_data *ch,
-         OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool fido(SPEC_MOB_ARGS) {
     register room_data *rp = 0;
 
     if (type != occurIdle ||
@@ -554,8 +544,7 @@ bool fido(char_data* targ, char_data *ch,
     return false;
 }
 
-bool janitor(char_data* targ, char_data *ch,
-            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool janitor(SPEC_MOB_ARGS) {
     room_data* rp;
 
     if(type != occurIdle || !AWAKE(targ))
@@ -571,7 +560,7 @@ bool janitor(char_data* targ, char_data *ch,
 	    obj_from_room(i);
 	    obj_to_char(i, targ);
 	    if((!CAN_WEAR(i, ITEM_WEAR_ONHAND)) && (can_wear_test(targ,i)))
-		do_wear(targ,fname(OBJ_NAME(i)),0);
+		do_wear(targ,fname(OBJ_NAME(i)), cmd_fake);
 	    return true;
 	}
     } END;
@@ -579,16 +568,14 @@ bool janitor(char_data* targ, char_data *ch,
     return false;
 }
 
-bool tormentor(char_data* targ, char_data *ch,
-              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool tormentor(SPEC_MOB_ARGS) {
     if(type == occurCommand && IS_PC(ch) && !IS_IMMORTAL(ch))
         return true;
 
     return false;
 }
 
-bool RustMonster(char_data* targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool RustMonster(SPEC_MOB_ARGS) {
     obj_data *t_item;
     int t_pos;
 
@@ -641,50 +628,48 @@ bool RustMonster(char_data* targ, char_data *ch,
     return true;
 }
 
-bool temple_labrynth_liar(char_data* targ, char_data *ch,
-                         OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool temple_labrynth_liar(SPEC_MOB_ARGS) {
     if(type != occurIdle || !AWAKE(targ) || check_soundproof(targ))
         return false;
 
     switch (number(0, 15)) {
     case 0:
-        do_say(targ, "I'd go west if I were you.", 0);
+        do_say(targ, "I'd go west if I were you.", cmd_fake);
         break;
     case 1:
-        do_say(targ, "I heard that Vile is a cute babe.", 0);
+        do_say(targ, "I heard that Vile is a cute babe.", cmd_fake);
         break;
     case 2:
-        do_say(targ, "Going east will avoid the beast!", 0);
+        do_say(targ, "Going east will avoid the beast!", cmd_fake);
         break;
     case 4:
-        do_say(targ, "North is the way to go.", 0);
+        do_say(targ, "North is the way to go.", cmd_fake);
         break;
     case 6:
-        do_say(targ, "Dont dilly dally go south.", 0);
+        do_say(targ, "Dont dilly dally go south.", cmd_fake);
         break;
     case 8:
-        do_say(targ, "Great treasure lies ahead", 0);
+        do_say(targ, "Great treasure lies ahead", cmd_fake);
         break;
     case 10:
         do_say(targ,
-               "I wouldn't kill the sentry if I were more than level 9. No way!", 0);
+               "I wouldn't kill the sentry if I were more than level 9. No way!", cmd_fake);
         break;
     case 12:
-        do_say(targ, "I am a very clever liar.", 0);
+        do_say(targ, "I am a very clever liar.", cmd_fake);
         break;
     case 14:
-        do_say(targ, "Loki is a really great guy!", 0);
+        do_say(targ, "Loki is a really great guy!", cmd_fake);
         break;
     default:
-        do_say(targ, "Then again I could be wrong!", 0);
+        do_say(targ, "Then again I could be wrong!", cmd_fake);
         break;
     }
 
     return true;
 }
 
-bool temple_labrynth_sentry(char_data* targ, char_data *ch,
-                           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool temple_labrynth_sentry(SPEC_MOB_ARGS) {
     if(type != occurCombat || !AWAKE(targ) || check_soundproof(targ))
         return false;
 
@@ -694,7 +679,7 @@ bool temple_labrynth_sentry(char_data* targ, char_data *ch,
 	if( GET_MAX_LEVEL(tch)>10 && CAN_SEE(targ, tch)) {
 	    act("The sentry snaps out of his trance and ...",
 		1, targ, 0, 0, TO_ROOM);
-	    do_say(targ, "You will die for your insolence, pig-dog!", 0);
+	    do_say(targ, "You will die for your insolence, pig-dog!", cmd_fake);
 	    if ( GET_POS(tch) > POSITION_SITTING)
 		cast_spell(SPELL_FIREBALL, 15, targ, "", SPELL_TYPE_SPELL,
 			   tch);
@@ -703,7 +688,7 @@ bool temple_labrynth_sentry(char_data* targ, char_data *ch,
 	    act("The sentry looks concerned and continues to push you away",
 		1, targ, 0, 0, TO_ROOM);
 	    do_say(targ,
-		   "Leave me alone. My vows do not permit me to kill you!", 0);
+		   "Leave me alone. My vows do not permit me to kill you!", cmd_fake);
 	}
     } END;
 
@@ -715,8 +700,7 @@ bool temple_labrynth_sentry(char_data* targ, char_data *ch,
 #define NN_FOLLOW 1
 #define NN_STOP   2
 
-bool NudgeNudge(char_data* targ, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool NudgeNudge(SPEC_MOB_ARGS) {
     char_data *vict;
 
     if(type != occurIdle || !AWAKE(targ) || targ->fighting)
@@ -739,7 +723,7 @@ bool NudgeNudge(char_data* targ, char_data *ch,
         add_follower(targ, vict, false);
         sp->extra = NN_FOLLOW;
         if (!check_soundproof(targ))
-            do_say (targ, "Good Evenin' Squire!" , 0 );
+            do_say (targ, "Good Evenin' Squire!" , cmd_fake);
         act ("$n nudges you.", false, targ, 0, 0, TO_CHAR);
         act ("$n nudges $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
         break;
@@ -753,7 +737,7 @@ bool NudgeNudge(char_data* targ, char_data *ch,
         switch(number(0,20)) {
         case 0:
             if (!check_soundproof(targ))
-                do_say  (targ, "Is your wife a goer?  Know what I mean, eh?", 0 );
+                do_say  (targ, "Is your wife a goer?  Know what I mean, eh?", cmd_fake);
             act ("$n nudges you.", false, targ, 0, 0, TO_CHAR);
             act ("$n nudges $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
             break;
@@ -767,12 +751,12 @@ bool NudgeNudge(char_data* targ, char_data *ch,
             act ("$n nudges you.", false, targ, 0, 0, TO_CHAR);
             act ("$n nudges $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
             if (!check_soundproof(targ))
-                do_say  (targ, "Say no more!  Say no MORE!", 0);
+                do_say  (targ, "Say no more!  Say no MORE!", cmd_fake);
             break;
         case 2:
             if (!check_soundproof(targ)) {
-                do_say  (targ, "You been around, eh?", 0);
-                do_say  (targ, "...I mean you've ..... done it, eh?", 0);
+                do_say  (targ, "You been around, eh?", cmd_fake);
+                do_say  (targ, "...I mean you've ..... done it, eh?", cmd_fake);
             }
             act ("$n nudges you.", false, targ, 0, 0, TO_CHAR);
             act ("$n nudges $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
@@ -781,7 +765,7 @@ bool NudgeNudge(char_data* targ, char_data *ch,
             break;
         case 3:
             if (!check_soundproof(targ))
-                do_say  (targ, "A nod's as good as a wink to a blind bat, eh?", 0);
+                do_say  (targ, "A nod's as good as a wink to a blind bat, eh?", cmd_fake);
             act ("$n nudges you.", false, targ, 0, 0, TO_CHAR);
             act ("$n nudges $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
             act ("$n nudges you.", false, targ, 0, 0, TO_CHAR);
@@ -789,7 +773,7 @@ bool NudgeNudge(char_data* targ, char_data *ch,
             break;
         case 4:
             if (!check_soundproof(targ))
-                do_say  (targ, "You're WICKED, eh!  WICKED!", 0);
+                do_say  (targ, "You're WICKED, eh!  WICKED!", cmd_fake);
             act ("$n winks at you.", false, targ, 0, 0, TO_CHAR);
             act ("$n winks at you.", false, targ, 0, 0, TO_CHAR);
             act ("$n winks at $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
@@ -797,11 +781,11 @@ bool NudgeNudge(char_data* targ, char_data *ch,
             break;
         case 5:
             if (!check_soundproof(targ))
-                do_say  (targ, "Wink. Wink.", 0);
+                do_say  (targ, "Wink. Wink.", cmd_fake);
             break;
         case 6:
             if (!check_soundproof(targ))
-                do_say  (targ, "Nudge. Nudge.", 0);
+                do_say  (targ, "Nudge. Nudge.", cmd_fake);
             break;
         case 7:
         case 8:
@@ -816,7 +800,7 @@ bool NudgeNudge(char_data* targ, char_data *ch,
          **  Stop following
          */
         if (!check_soundproof(targ))
-            do_say(targ, "Evening, Squire", 0);
+            do_say(targ, "Evening, Squire", cmd_fake);
         stop_follower(targ, false);
         sp->extra = NN_LOOSE;
         break;
@@ -828,8 +812,7 @@ bool NudgeNudge(char_data* targ, char_data *ch,
     return true;
 }
 
-bool citizen(char_data* targ, char_data *ch,
-            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool citizen(SPEC_MOB_ARGS) {
     if(type == occurCombat && AWAKE(targ) && !check_soundproof(targ)) {
         if (number(0,18) == 0) {
             act("$n shouts 'Guards! Help me! Please!'",
@@ -842,8 +825,7 @@ bool citizen(char_data* targ, char_data *ch,
     return false;
 }
 
-bool cityguard(char_data* targ, char_data *ch,
-              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool cityguard(SPEC_MOB_ARGS) {
     char_data *evil;
     char_data* vict;
     int max_evil;
@@ -890,7 +872,7 @@ bool cityguard(char_data* targ, char_data *ch,
                             act("$n screams 'PROTECT THE INNOCENT! BANZAI!!! CHARGE!!! SPOON!'",
                                 false, targ, 0, 0, TO_ROOM);
                         if(targ->master == evil->Ident())
-                            do_action(targ, fname(GET_NAME(evil)), 130);
+                            do_action(targ, fname(GET_NAME(evil)), cmdSlap);
                         else
                             hit(targ, evil, TYPE_UNDEFINED);
                         return true;
@@ -906,9 +888,9 @@ bool cityguard(char_data* targ, char_data *ch,
                             SET_SKILL(targ, SKILL_RESCUE,
 				      GET_MAX_LEVEL(targ)*3+30);
                         if(targ->master == evil->Ident())
-                            do_action(targ, fname(GET_NAME(evil)), 130);
+                            do_action(targ, fname(GET_NAME(evil)), cmdSlap);
                         else
-                            do_rescue(targ, GET_NAME(vict), 0);
+                            do_rescue(targ, GET_NAME(vict), cmd_fake);
                         return true;
                     }
                 }
@@ -934,9 +916,8 @@ bool cityguard(char_data* targ, char_data *ch,
     return false;
 }
 
-bool banana(char_data* targ, char_data *ch,
-           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    if ((cmd >= 1) && (cmd <= 6) &&
+bool banana(SPEC_MOB_ARGS) {
+    if ((cmd >= cmd_first_direction) && (cmd <= cmd_last_direction) &&
             (ch != targ) &&
             (GET_POS(ch) == POSITION_STANDING) &&
             IS_PC(ch) &&
@@ -964,8 +945,7 @@ bool banana(char_data* targ, char_data *ch,
  *  list of room #s
  */
 
-bool jugglernaut(char_data* targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool jugglernaut(SPEC_MOB_ARGS) {
     obj_data* tmp_obj = 0;
     int i;
 
@@ -1007,8 +987,7 @@ bool jugglernaut(char_data* targ, char_data *ch,
     return false;
 }
 
-bool delivery_elf(char_data* targ, char_data *ch,
-                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool delivery_elf(SPEC_MOB_ARGS) {
 #define ELF_INIT     0
 #define ELF_RESTING  1
 #define ELF_GETTING  2
@@ -1033,17 +1012,17 @@ bool delivery_elf(char_data* targ, char_data *ch,
             /* he has been banished to the Void */
         } else if (targ->in_room != Elf_Home) {
             if (GET_POS(targ) == POSITION_SLEEPING) {
-                do_wake(targ, "", 0);
-                do_stand(targ, "", 0);
+                do_wake(targ, "", cmd_fake);
+                do_stand(targ, "", cmd_fake);
             }
-            do_say(targ, "Woah! How did i get here!", 0);
-            do_emote(targ, "waves his arm, and vanishes!", 0);
+            do_say(targ, "Woah! How did i get here!", cmd_fake);
+            do_emote(targ, "waves his arm, and vanishes!", cmd_fake);
             char_from_room(targ);
             char_to_room(targ, Elf_Home);
-            do_emote(targ, "arrives with a Bamf!", 0);
+            do_emote(targ, "arrives with a Bamf!", cmd_fake);
 elf_sleep:
-            do_emote(targ, "yawns", 0);
-            do_sleep(targ, "", 0);
+            do_emote(targ, "yawns", cmd_fake);
+            do_sleep(targ, "", cmd_fake);
             sp->extra = ELF_RESTING;
         } else {
             sp->extra = ELF_RESTING;
@@ -1052,16 +1031,16 @@ elf_sleep:
     case ELF_RESTING:
         if(time_info.hours == 7 &&
                 !real_roomp(targ->in_room)->contents.empty()) {
-            do_wake(targ, "", 0);
-            do_stand(targ, "", 0);
+            do_wake(targ, "", cmd_fake);
+            do_stand(targ, "", cmd_fake);
             sp->extra = ELF_GETTING;
             return true;
         }
         break;
 
     case ELF_GETTING:
-        do_get(targ, "all.loaf", 0);
-        do_get(targ, "all.biscuit", 0);
+        do_get(targ, "all.loaf", cmd_fake);
+        do_get(targ, "all.biscuit", cmd_fake);
         if(!targ->carrying.empty())
             sp->extra = ELF_DELIVERY;
         else
@@ -1073,9 +1052,9 @@ elf_sleep:
             track_to_room(targ, Bakery, 200, HUNT_GLOBAL|HUNT_THRU_DOORS);
 
         } else {
-            do_give(targ, "6*biscuit grocer", 0);
-            do_give(targ, "6*loaf grocer", 0);
-            do_say(targ, "That'll be 33 coins, please.", 0);
+            do_give(targ, "6*biscuit grocer", cmd_fake);
+            do_give(targ, "6*loaf grocer", cmd_fake);
+            do_say(targ, "That'll be 33 coins, please.", cmd_fake);
             sp->extra = ELF_DUMP;
             return true;
         }
@@ -1085,8 +1064,8 @@ elf_sleep:
         if (targ->in_room != Dump)   {
             track_to_room(targ, Dump, 200, HUNT_GLOBAL|HUNT_THRU_DOORS);
         } else {
-            do_drop(targ, "all.biscuit", 0);
-            do_drop(targ, "all.loaf", 0);
+            do_drop(targ, "all.biscuit", cmd_fake);
+            do_drop(targ, "all.loaf", cmd_fake);
             sp->extra = ELF_RETURN_TOWER;
             return true;
         }
@@ -1105,12 +1084,12 @@ elf_sleep:
             track_to_room(targ, Elf_Home, 100, HUNT_GLOBAL|HUNT_THRU_DOORS);
         } else {
             if (time_info.hours > 21) {
-                do_say(targ, "Done at last!", 0);
-                do_sleep(targ, "", 0);
+                do_say(targ, "Done at last!", cmd_fake);
+                do_sleep(targ, "", cmd_fake);
                 sp->extra = ELF_RESTING;
                 return true;
             } else {
-                do_say(targ, "An elf's work is never done.", 0);
+                do_say(targ, "An elf's work is never done.", cmd_fake);
                 sp->extra = ELF_GETTING;
             }
         }
@@ -1124,8 +1103,7 @@ elf_sleep:
     return false;
 }
 
-bool delivery_beast(char_data* targ, char_data *ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool delivery_beast(SPEC_MOB_ARGS) {
     obj_data *o;
 
     if(type != occurIdle)
@@ -1133,9 +1111,9 @@ bool delivery_beast(char_data* targ, char_data *ch,
 
     if (time_info.hours == 6 && !targ->carrying.empty()) {
         if(GET_POS(targ) == POSITION_SLEEPING)
-            do_wake(targ, "", 0);
+            do_wake(targ, "", cmd_fake);
         else
-            do_drop(targ, "all",0);
+            do_drop(targ, "all", cmd_fake);
         return true;
     } else if (time_info.hours == 5) {
         if (number(0,1)) {
@@ -1147,7 +1125,7 @@ bool delivery_beast(char_data* targ, char_data *ch,
         }
     } else {
         if (GET_POS(targ) > POSITION_SLEEPING) {
-            do_sleep(targ, "", 0);
+            do_sleep(targ, "", cmd_fake);
             return true;
         }
     }
@@ -1158,8 +1136,7 @@ bool delivery_beast(char_data* targ, char_data *ch,
 /*
  * ABYSS Special Procs
  */
-bool Keftab(char_data* targ, char_data *ch,
-           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool Keftab(SPEC_MOB_ARGS) {
     bool found = false;
     int  targ_item;
     char_data *i;
@@ -1204,8 +1181,7 @@ bool Keftab(char_data* targ, char_data *ch,
     return found;
 }
 
-bool StormGiant(char_data* targ, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool StormGiant(SPEC_MOB_ARGS) {
     if (IS_PC(targ))
         return false;
 
@@ -1249,8 +1225,7 @@ bool StormGiant(char_data* targ, char_data *ch,
 #define NTMSUSP     14
 #define NTM_FIX     15
 
-bool NewThalosMayor(char_data* targ, char_data *ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool NewThalosMayor(SPEC_MOB_ARGS) {
     if(type != occurIdle || !AWAKE(targ))
         return false;
 
@@ -1270,8 +1245,8 @@ bool NewThalosMayor(char_data* targ, char_data *ch,
             /*
              * unlock and open door.
              */
-            do_unlock(targ, " gate", 0);
-            do_open(targ, " gate", 0);
+            do_unlock(targ, " gate", cmd_fake);
+            do_open(targ, " gate", cmd_fake);
             sp->extra = NTMGOALEM;
             return true;
         }
@@ -1283,8 +1258,8 @@ bool NewThalosMayor(char_data* targ, char_data *ch,
             /*
              * unlock and open door.
              */
-            do_unlock(targ, " gate", 0);
-            do_open(targ, " gate", 0);
+            do_unlock(targ, " gate", cmd_fake);
+            do_open(targ, " gate", cmd_fake);
             sp->extra = NTMGOALSM;
             return true;
         }
@@ -1296,8 +1271,8 @@ bool NewThalosMayor(char_data* targ, char_data *ch,
             /*
              * unlock and open door.
              */
-            do_unlock(targ, " gate", 0);
-            do_open(targ, " gate", 0);
+            do_unlock(targ, " gate", cmd_fake);
+            do_open(targ, " gate", cmd_fake);
             sp->extra = NTMGOALWM;
             return true;
         }
@@ -1310,8 +1285,8 @@ bool NewThalosMayor(char_data* targ, char_data *ch,
             /*
              * unlock and open door.
              */
-            do_unlock(targ, " gate", 0);
-            do_open(targ, " gate", 0);
+            do_unlock(targ, " gate", cmd_fake);
+            do_open(targ, " gate", cmd_fake);
             sp->extra = NTMGOALOM;
             return true;
         }
@@ -1337,8 +1312,8 @@ bool NewThalosMayor(char_data* targ, char_data *ch,
             /*
              * lock and open door.
              */
-            do_lock(targ, " gate", 0);
-            do_close(targ, " gate", 0);
+            do_lock(targ, " gate", cmd_fake);
+            do_close(targ, " gate", cmd_fake);
             sp->extra = NTMGOALEN;
             return true;
         }
@@ -1351,8 +1326,8 @@ bool NewThalosMayor(char_data* targ, char_data *ch,
             /*
              * lock and open door.
              */
-            do_lock(targ, " gate", 0);
-            do_close(targ, " gate", 0);
+            do_lock(targ, " gate", cmd_fake);
+            do_close(targ, " gate", cmd_fake);
             sp->extra = NTMGOALSN;
             return true;
         }
@@ -1364,8 +1339,8 @@ bool NewThalosMayor(char_data* targ, char_data *ch,
             /*
              * lock and open door.
              */
-            do_lock(targ, " gate", 0);
-            do_close(targ, " gate", 0);
+            do_lock(targ, " gate", cmd_fake);
+            do_close(targ, " gate", cmd_fake);
             sp->extra = NTMGOALWN;
             return true;
         }
@@ -1377,8 +1352,8 @@ bool NewThalosMayor(char_data* targ, char_data *ch,
             /*
              * unlock and open door.
              */
-            do_lock(targ, " gate", 0);
-            do_close(targ, " gate", 0);
+            do_lock(targ, " gate", cmd_fake);
+            do_close(targ, " gate", cmd_fake);
             sp->extra = NTMGOALOM;
             return true;
         }
@@ -1394,7 +1369,7 @@ bool NewThalosMayor(char_data* targ, char_data *ch,
         /*
          * move to correct spot (office)
          */
-        do_say(targ, "Woah! How did i get here!", 0);
+        do_say(targ, "Woah! How did i get here!", cmd_fake);
         char_from_room(targ);
         char_to_room(targ, NTMOFFICE);
         sp->extra = NTMWMORN;
@@ -1407,8 +1382,7 @@ bool NewThalosMayor(char_data* targ, char_data *ch,
     return false;
 }
 
-bool SultanGuard(char_data* targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool SultanGuard(SPEC_MOB_ARGS) {
     char_data *evil;
     char_data* vict;
     int max_evil;
@@ -1473,8 +1447,7 @@ bool SultanGuard(char_data* targ, char_data *ch,
 
 /******************Mordilnia citizens************************************/
 
-bool MordGuard(char_data* targ, char_data *ch,
-              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool MordGuard(SPEC_MOB_ARGS) {
     char_data *evil;
     int max_evil;
 
@@ -1537,8 +1510,7 @@ bool MordGuard(char_data* targ, char_data *ch,
 }
 
 /* gypsy village mobs */
-bool StatTeller(char_data* targ, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool StatTeller(SPEC_MOB_ARGS) {
     int choice;
 
     if(IS_PC(targ))
@@ -1547,7 +1519,7 @@ bool StatTeller(char_data* targ, char_data *ch,
     switch(type) {
 
     case occurCommand:
-        if (cmd == 56) {	/* buy */
+        if (cmd == cmdBuy) {	/* buy */
             /*
              ** randomly tells a player 3 of his/her stats.. for a price
              */
@@ -1625,7 +1597,7 @@ bool ThrowChar(char_data *ch, char_data *v, int dir) {
         old_room = v->in_room;
         char_from_room(v);
         char_to_room(v,(real_roomp(old_room))->dir_option[dir]->to_room);
-        do_look(v, "\0",15);
+        do_look(v, "\0", cmdLook);
 
         if (IS_SET(RM_FLAGS(v->in_room), DEATH) && !IS_IMMORTAL(v)) {
             do_death_trap(v);
@@ -1635,8 +1607,7 @@ bool ThrowChar(char_data *ch, char_data *v, int dir) {
     return false;
 }
 
-bool ThrowerMob(char_data* targ, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool ThrowerMob(SPEC_MOB_ARGS) {
     /*
      **  Throws people in various directions
      */
@@ -1653,7 +1624,7 @@ bool ThrowerMob(char_data* targ, char_data *ch,
         break;
 
     case occurCommand:
-        if(targ->in_room == 13912 && cmd == 1) {
+        if(targ->in_room == 13912 && cmd == cmdNorth) {
             send_to_char("The Troll blocks your way.\n\r", ch);
             return true;
         }
@@ -1704,8 +1675,7 @@ char *lattimore_descs[] = {
                               "An orc is traveling down the corridor at high speed.\n\r"
                           };
 
-bool lattimore(char_data* targ, char_data *ch,
-              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool lattimore(SPEC_MOB_ARGS) {
 #define Lattimore_Initialize  0
 #define Lattimore_Lockers     1
 #define Lattimore_FoodRun     2
@@ -2035,8 +2005,7 @@ bool lattimore(char_data* targ, char_data *ch,
 }
 #endif
 
-bool trapper(char_data* targ, char_data *ch,
-            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool trapper(SPEC_MOB_ARGS) {
     char_data *tch = 0;
 
     if (!AWAKE(targ))
@@ -2099,8 +2068,7 @@ bool trapper(char_data* targ, char_data *ch,
     return false;
 }
 
-bool trogcook(char_data* targ, char_data *ch,
-             OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool trogcook(SPEC_MOB_ARGS) {
     obj_data *corpse;
     char buf[MAX_INPUT_LENGTH];
 
@@ -2123,7 +2091,7 @@ bool trogcook(char_data* targ, char_data *ch,
     corpse = get_obj_in_list_vis(targ,"corpse",
                                  real_roomp(targ->in_room)->contents);
     if (corpse) {
-        do_get(targ, "corpse", -1	/* irrelevant */);
+        do_get(targ, "corpse",cmd_fake);
         act("$n cackles 'Into the soup with it!'", false, targ, 0, 0, TO_ROOM);
         snprintf(buf, sizeof(buf),  "put corpse pot");
         command_interpreter(targ, buf, 1);
@@ -2134,8 +2102,7 @@ bool trogcook(char_data* targ, char_data *ch,
 }
 
 #ifdef TROG_SHAMAN
-bool shaman(char_data* targ, char_data *ch,
-           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool shaman(SPEC_MOB_ARGS) {
     char_data *god, *tch;
 
     if((type == occurCombat || type == occurIdle) &&
@@ -2164,8 +2131,7 @@ bool shaman(char_data* targ, char_data *ch,
     return false;
 }
 
-bool golgar(char_data* targ, char_data *ch,
-           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool golgar(SPEC_MOB_ARGS) {
     char_data *shaman, *tch;
     char_data* vict;
 
@@ -2205,8 +2171,7 @@ bool golgar(char_data* targ, char_data *ch,
 }
 #endif
 
-bool troguard(char_data* targ, char_data *ch,
-             OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool troguard(SPEC_MOB_ARGS) {
     char_data *good;
     int max_good;
 
@@ -2255,8 +2220,7 @@ bool troguard(char_data* targ, char_data *ch,
 }
 
 #ifdef TROG_SHAMAN
-bool keystone(char_data* targ, char_data *ch,
-             OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool keystone(SPEC_MOB_ARGS) {
     /* Must be a unique identifier for this mob type, or we lose */
 
     char_data *ghost, *master, *vict;
@@ -2312,8 +2276,7 @@ bool keystone(char_data* targ, char_data *ch,
     return false;
 }
 
-bool ghostsoldier(char_data* targ, char_data *ch,
-                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool ghostsoldier(SPEC_MOB_ARGS) {
     char_data *tch, *good, *master;
     int max_good;
     char_data* vict;
@@ -2381,8 +2344,7 @@ bool ghostsoldier(char_data* targ, char_data *ch,
 /*** new and updated mob procs by bjh ***/
 /****************************************/
 
-bool lone_troll (char_data* targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool lone_troll (SPEC_MOB_ARGS) {
     room_data* rp;
 
     if (type != occurIdle || !AWAKE(targ))
@@ -2405,7 +2367,7 @@ bool lone_troll (char_data* targ, char_data *ch,
 		    /*** wear item if not a weapon ***/
 		    if((!CAN_WEAR(temp, ITEM_WEAR_ONHAND)) &&
 		       (can_wear_test(targ,temp)))
-			do_wear(targ,fname(OBJ_NAME(temp)),0);
+			do_wear(targ,fname(OBJ_NAME(temp)), cmd_fake);
 
 		    /*** cannot take item, so transfer from corpse to room ***/
 		} else {
@@ -2423,8 +2385,7 @@ bool lone_troll (char_data* targ, char_data *ch,
     return false;
 }
 
-bool tyrsis_magician (char_data* targ, char_data *ch,
-                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool tyrsis_magician (SPEC_MOB_ARGS) {
     if(type == occurCombat &&
             AWAKE(targ) &&
             number(0,1) &&
@@ -2436,8 +2397,7 @@ bool tyrsis_magician (char_data* targ, char_data *ch,
     return false;
 }
 
-bool snake(char_data* targ, char_data *ch,
-          OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool snake(SPEC_MOB_ARGS) {
     char_data *vict;
 
     if (IS_PC(targ))
@@ -2461,8 +2421,7 @@ bool snake(char_data* targ, char_data *ch,
     return true;
 }
 
-bool constrictor_snake(char_data* targ, char_data *ch, OccurType type,
-                      int cmd, const void *arg, SpecialProc *sp) {
+bool constrictor_snake(SPEC_MOB_ARGS) {
     char_data* vict;
     int dam;
 
@@ -2530,8 +2489,7 @@ if( !targ->binding && !vict->binded_by && ( number( 1, 5 ) >= 4 ) ) {
     return false;
 }
 
-bool blink(char_data* targ,  char_data *ch,
-          OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool blink(SPEC_MOB_ARGS) {
     if (IS_PC(targ))
         return false;
 
@@ -2553,8 +2511,7 @@ bool blink(char_data* targ,  char_data *ch,
     return false;
 }
 
-bool ghoul(char_data* targ, char_data *ch,
-          OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool ghoul(SPEC_MOB_ARGS) {
     char_data *vict;
 
     if (IS_PC(targ))
@@ -2582,8 +2539,7 @@ bool ghoul(char_data* targ, char_data *ch,
         return false;
 }
 
-bool CarrionCrawler(char_data* targ, char_data *ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool CarrionCrawler(SPEC_MOB_ARGS) {
     char_data *vict;
 
     if (type != occurCombat || !AWAKE(targ) ||
@@ -2611,8 +2567,7 @@ bool CarrionCrawler(char_data* targ, char_data *ch,
         return false;
 }
 
-bool vampire(char_data* targ, char_data *ch,
-            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool vampire(SPEC_MOB_ARGS) {
     char_data *vict;
 
     if (IS_PC(targ))
@@ -2637,8 +2592,7 @@ bool vampire(char_data* targ, char_data *ch,
     return true;
 }
 
-bool wraith(char_data* targ, char_data *ch,
-           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool wraith(SPEC_MOB_ARGS) {
     char_data *vict;
 
     if (IS_PC(targ))
@@ -2663,8 +2617,7 @@ bool wraith(char_data* targ, char_data *ch,
     return true;
 }
 
-bool shadow(char_data* targ, char_data *ch,
-           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool shadow(SPEC_MOB_ARGS) {
     if (IS_PC(targ))
         return false;
 
@@ -2684,8 +2637,7 @@ bool shadow(char_data* targ, char_data *ch,
     return true;
 }
 
-bool coldcaster(char_data* targ, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool coldcaster(SPEC_MOB_ARGS) {
     int spell_list[]={
                          SPELL_CHILL_TOUCH,
                          SPELL_FROST_CLOUD,
@@ -2699,8 +2651,7 @@ bool coldcaster(char_data* targ, char_data *ch,
         return false;
 }
 
-bool firecaster(char_data* targ, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool firecaster(SPEC_MOB_ARGS) {
     int spell_list[]={SPELL_BURNING_HANDS, SPELL_FIRE_WIND, SPELL_FLAMESTRIKE,
                       SPELL_FIREBALL, 0};
 
@@ -2711,8 +2662,7 @@ bool firecaster(char_data* targ, char_data *ch,
         return false;
 }
 
-bool eleccaster(char_data* targ, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool eleccaster(SPEC_MOB_ARGS) {
     int spell_list[]={SPELL_SHOCKING_GRASP, SPELL_ELECTROCUTE,
                       SPELL_ELECTRIC_FIRE, 0};
 
@@ -2723,8 +2673,7 @@ bool eleccaster(char_data* targ, char_data *ch,
         return false;
 }
 
-bool web_slinger(char_data* targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool web_slinger(SPEC_MOB_ARGS) {
     char_data *vict;
 
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
@@ -2753,8 +2702,7 @@ bool web_slinger(char_data* targ, char_data *ch,
 
 /*** uses psi mindblast skill ***/
 
-bool mindflayer(char_data* targ, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool mindflayer(SPEC_MOB_ARGS) {
     int real_mana;
     bool flag=false;
 
@@ -2777,7 +2725,7 @@ bool mindflayer(char_data* targ, char_data *ch,
     real_mana=targ->mana;
     targ->mana=25;
 
-    do_psi_attack (targ, "", 389);
+    do_psi_attack (targ, "", cmdBlast);
 
     targ->mana=real_mana;
 
@@ -2795,8 +2743,7 @@ bool mindflayer(char_data* targ, char_data *ch,
      the routine processes all the chars in the room and sets the guard to
      attack the most evil aligned pc or npc. ***/
 
-bool attack_evil (char_data* targ, char_data *ch,
-                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool attack_evil (SPEC_MOB_ARGS) {
     char_data *evilch;
     int evil_align=-350;
 
@@ -2823,7 +2770,7 @@ bool attack_evil (char_data* targ, char_data *ch,
 	}
 	if(IS_SET(tempch->flags, PLR_LOSER)) {
 	    if(!check_soundproof(targ)) {
-		do_action(targ,"",27);
+		do_action(targ,"", cmdLaugh);
 		act ("$n says 'We don't need your kind around here BOY'",
 		     false, targ, 0, 0, TO_ROOM);
 	    }
@@ -2856,8 +2803,7 @@ bool attack_evil (char_data* targ, char_data *ch,
     return false;
 }
 
-bool possession_mob (char_data* targ, char_data *ch,
-                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool possession_mob (SPEC_MOB_ARGS) {
     char_data*	vict = NULL;
 
     switch(type) {
@@ -2902,8 +2848,7 @@ bool possession_mob (char_data* targ, char_data *ch,
     return true;
 }
 
-bool wild_undead(char_data* targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool wild_undead(SPEC_MOB_ARGS) {
     char_data*	vict = NULL;
     char_data*	boss = NULL;
     int		      	boss_level = GET_MAX_LEVEL(targ) - 1;
@@ -2978,8 +2923,7 @@ bool wild_undead(char_data* targ, char_data *ch,
     return true;
 }
 
-bool fire_elemental(char_data* targ, char_data *ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool fire_elemental(SPEC_MOB_ARGS) {
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
         return false;
 
@@ -2999,8 +2943,7 @@ bool fire_elemental(char_data* targ, char_data *ch,
     return true;
 }
 
-bool water_elemental(char_data* targ, char_data *ch,
-                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool water_elemental(SPEC_MOB_ARGS) {
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
         return false;
 
@@ -3020,8 +2963,7 @@ bool water_elemental(char_data* targ, char_data *ch,
     return true;
 }
 
-bool air_elemental(char_data* targ, char_data *ch,
-                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool air_elemental(SPEC_MOB_ARGS) {
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
         return false;
 
@@ -3041,8 +2983,7 @@ bool air_elemental(char_data* targ, char_data *ch,
     return true;
 }
 
-bool earth_elemental(char_data* targ, char_data *ch,
-                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool earth_elemental(SPEC_MOB_ARGS) {
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
         return false;
 
@@ -3063,8 +3004,7 @@ bool earth_elemental(char_data* targ, char_data *ch,
     return true;
 }
 
-bool bounty_hunter(char_data* targ, char_data* ch,
-                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool bounty_hunter(SPEC_MOB_ARGS) {
     descriptor_data *i;
     char_data *found;
     int level, my_lev = GET_MAX_LEVEL(targ);
@@ -3127,54 +3067,48 @@ bool bounty_hunter(char_data* targ, char_data* ch,
     return false;
 }
 
-bool liquid_proc(char_data* targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    static int legal[]=
-        { 1, 2, 3, 4, 5, 6, 7	/*dirs and enter*/,
-          8				/*exits*/,
-          16			/*score*/,
-          38			/*help*/,
-          39			/*who*/,
-          42			/*stand*/,
-          54			/*news*/,
-          62			/*weather*/,
-          69			/*save*/,
-          76			/*time*/,
-          168			/*info*/,
-          174			/*levels*/,
-          199			/*brief*/,
-          200			/*wizlist*/,
-          201			/*consider*/,
-          212			/*credits*/,
-          213			/*compact*/,
-          215			/*deafen*/,
-          236			/*attribute*/,
-          237			/*world*/,
-          238			/*allspells*/,
-          259			/*spells*/,
-          320			/*commands*/,
-          337			/*display*/,
-          341			/*color*/,
-          347			/*notell*/,
-          348			/*flags*/,
-          350			/*autoexit*/,
-          351			/*helptopics*/,
-          400			/*motd*/,
-          404			/*page*/,
-          417			/*channels*/,
-          234			/*whozone*/,
-          41			/*echo*/,
-          204			/*return*/,
-          15			/*look*/,
-          253			/*leech*/,
-          0};
-    int *x;
+bool liquid_proc(SPEC_MOB_ARGS) {
+    static CmdType legal[]=
+        { cmdNorth, cmdEast, cmdSouth, cmdWest, cmdUp, cmdDown, cmdEnter,
+          cmdExits,
+          cmdScore,
+          cmdHelp,
+          cmdWho,
+          cmdStand,
+          cmdNews,
+          cmdWeather,
+          cmdSave,
+          cmdTime,
+          cmdInfo,
+          cmdLevels,
+          cmdWizlist,
+          cmdConsider,
+          cmdCredits,
+          cmdDeafen,
+          cmdAttribute,
+          cmdWorld,
+          cmdAllspells,
+          cmdSpells,
+          cmdCommands,
+          cmdFlags,
+          cmdHelptopics,
+          cmdMotd,
+          cmdPage,
+          cmdChannels,
+          cmdWhozone,
+          cmdEcho,
+          cmdReturn,
+          cmdLook,
+          cmdLeeches,
+          cmd_fake};
+
+    CmdType *x;
 
     if(type != occurCommand)
         return false;
 
     if(targ != ch) {				/* intercept others looking at the pool */
-        if(cmd != 15 && cmd != 166) // not look or examine
+        if(cmd != cmdLook && cmd != cmdExamine) // not look or examine
             return false;
 
         if(targ != get_char_room_vis(ch, (const char *) arg)) // not targeting pool
@@ -3186,10 +3120,10 @@ bool liquid_proc(char_data* targ, char_data *ch,
         return true;
     }
 
-    if (!cmd)
+    if (cmd == cmd_fake)
         return false;
 
-    for(x = legal ; *x ; ++x)
+    for(x = legal ; *x != cmd_fake; ++x)
         if (*x == cmd) {
             act("You notice some strange motions in $n...",
                 true,targ,0,0,TO_ROOM);
@@ -3200,36 +3134,34 @@ bool liquid_proc(char_data* targ, char_data *ch,
     return true;
 }
 
-bool cocoon_proc(char_data* targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    static int legal[]=
-        { 204			/*return*/,
-          16			/*score*/,
-          38			/*help*/,
-          39			/*who*/,
-          54			/*news*/,
-          69			/*save*/,
-          76			/*time*/,
-          168			/*info*/,
-          174			/*levels*/,
-          200			/*wizlist*/,
-          212			/*credits*/,
-          215			/*deafen*/,
-          236			/*attribute*/,
-          237			/*world*/,
-          238			/*allspells*/,
-          259			/*spells*/,
-          320			/*commands*/,
-          341			/*color*/,
-          347			/*notell*/,
-          348			/*flags*/,
-          351			/*helptopics*/,
-          400			/*motd*/,
-          404			/*page*/,
-          417			/*channels*/,
-          234			/*whozone*/,
-          41			/*echo*/, 0};
-    int *x;
+bool cocoon_proc(SPEC_MOB_ARGS) {
+    static CmdType legal[]=
+        { cmdReturn,
+          cmdScore,
+          cmdHelp,
+          cmdWho,
+          cmdNews,
+          cmdSave,
+          cmdTime,
+          cmdInfo,
+          cmdLevels,
+          cmdWizlist,
+          cmdCredits,
+          cmdDeafen,
+          cmdAttribute,
+          cmdWorld,
+          cmdAllspells,
+          cmdSpells,
+          cmdCommands,
+          cmdFlags,
+          cmdHelptopics,
+          cmdMotd,
+          cmdPage,
+          cmdChannels,
+          cmdWhozone,
+          cmdEcho, 
+          cmd_fake};
+    CmdType *x;
 
     if(type == occurIdle) {
         use_hp(targ, -hit_gain(targ));
@@ -3242,7 +3174,7 @@ bool cocoon_proc(char_data* targ, char_data *ch,
         return false;
 
     if(targ != ch) {				/* intercept others looking at the pool */
-        if(cmd != 15 && cmd != 166) // not look or examine
+        if(cmd != cmdLook && cmd != cmdExamine) // not look or examine
             return false;
 
         if(targ != get_char_room_vis(ch, (const char *) arg)) // not targeting pool
@@ -3256,10 +3188,10 @@ bool cocoon_proc(char_data* targ, char_data *ch,
         return true;
     }
 
-    if (!cmd)
+    if (cmd == cmd_fake)
         return false;
 
-    for(x = legal ; *x ; ++x)
+    for(x = legal ; *x != cmd_fake ; ++x)
         if (*x == cmd) {
             act("You notice some movement from within $n...",
                 true,targ,0,0,TO_ROOM);
@@ -3270,14 +3202,13 @@ bool cocoon_proc(char_data* targ, char_data *ch,
     return true;
 }
 
-bool mob_hero_ring(char_data* targ, char_data *ch,
-                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool mob_hero_ring(SPEC_MOB_ARGS) {
     int action=0;
     int rl,i;
     obj_data *ring, *obj;
     char buf[MAX_STRING_LENGTH];
 
-    if(type != occurCommand || cmd != 98)
+    if(type != occurCommand || cmd != cmdBow)
         return false;
 
     if( (rl=real_object(HERO_RING))==-1) {
@@ -3311,8 +3242,8 @@ bool mob_hero_ring(char_data* targ, char_data *ch,
             true,ch,0,targ,TO_ROOM);
         snprintf(buf, sizeof(buf), "%s, I am looking for the hero of the land.",
                  GET_REAL_NAME(ch).c_str());
-        do_say(targ, buf, 0);
-        do_say(targ, "Have you seen such a one?", 0);
+        do_say(targ, buf, cmd_fake);
+        do_say(targ, "Have you seen such a one?", cmd_fake);
         break;
 
     case 2:
@@ -3331,8 +3262,7 @@ bool mob_hero_ring(char_data* targ, char_data *ch,
     return true;
 }
 
-bool lag_monster(char_data* targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool lag_monster(SPEC_MOB_ARGS) {
 
     if(type == occurCommand && !IS_IMMORTAL(ch))
         WAIT_STATE(ch, 2 * PULSE_VIOLENCE);
@@ -3340,8 +3270,7 @@ bool lag_monster(char_data* targ, char_data *ch,
     return false;
 }
 
-bool sugar_plum(char_data* targ, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool sugar_plum(SPEC_MOB_ARGS) {
     room_data*	rp;
 
     switch(type) {
@@ -3379,9 +3308,10 @@ bool sugar_plum(char_data* targ, char_data *ch,
     return false;
 }
 
-bool punching_bag(char_data* targ, char_data *ch,
-                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool punching_bag(SPEC_MOB_ARGS) {
     char	buf[MAX_STRING_LENGTH];
+
+// CmdType being used for other uses - but oh well.
 
     if(type == occurDamage) {
         switch(cmd) {
@@ -3397,46 +3327,47 @@ bool punching_bag(char_data* targ, char_data *ch,
             snprintf(buf, sizeof(buf), "I used %d move now %d/%d",
                      (int) arg, GET_MOVE(targ), GET_MAX_MOVE(targ));
             break;
+        default:
+            break;
         }
 
-        do_say(targ, buf, 0);
+        do_say(targ, buf, cmd_fake);
     }
 
     return false;
 }
 
-bool pawn_owner (char_data* owner, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool pawn_owner (SPEC_MOB_ARGS) {
     obj_data *obj;
     int cost, discount, vone, vtwo;
     char argm[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH];
 
-    if (type != occurCommand || (cmd != 56) && (cmd != 57) && (cmd != 58))
+    if (type != occurCommand || (cmd != cmdBuy) && (cmd != cmdSell) && (cmd != cmdOffer))
         return false;
 
-    if(!(CAN_SEE(owner, ch))) {
-        do_say(owner, "I don't trade with someone I can't see!", 17);
+    if(!(CAN_SEE(targ, ch))) {
+        do_say(targ, "I don't trade with someone I can't see!", cmdSay);
         return true;
     };
 
     switch(cmd) {
-    case 56:
+    case cmdBuy:
         snprintf(buf, sizeof(buf),  "%s Sorry bud, I only BUY stuff!!", GET_REAL_NAME(ch).c_str());
-        do_tell(owner, buf, 19);
+        do_tell(targ, buf, cmdTell);
         break;
 
-    case 58:
+    case cmdValue:
         only_argument((const char *) arg, argm);
         if(!(*argm)) {
             snprintf(buf, sizeof(buf),  "%s What do you want to value??", GET_REAL_NAME(ch).c_str());
-            do_tell(owner, buf, 19);
+            do_tell(targ, buf, cmdTell);
             return true;
         }
 
         if (!( obj = get_obj_in_list_vis(ch, argm ,ch->carrying))) {
             snprintf(buf, sizeof(buf),  "%s You are not carrying that item!",
                      GET_REAL_NAME(ch).c_str());
-            do_tell(owner, buf, 19);
+            do_tell(targ, buf, cmdTell);
             return true;
         }
 
@@ -3449,7 +3380,7 @@ bool pawn_owner (char_data* owner, char_data *ch,
             snprintf(buf, sizeof(buf),
                      "%s Perhaps you would like to empty it before selling it?",
                      GET_REAL_NAME(ch).c_str());
-            do_tell(owner, buf, 19);
+            do_tell(targ, buf, cmdTell);
             return true;
         }
 
@@ -3468,22 +3399,22 @@ bool pawn_owner (char_data* owner, char_data *ch,
 
         snprintf(buf, sizeof(buf),  "%s I value this item at %d to %d coins.",
                  GET_REAL_NAME(ch).c_str(), vone, vtwo);
-        do_tell(owner, buf, 19);
+        do_tell(targ, buf, cmdTell);
         break;
 
-    case 57:
+    case cmdSell:
         only_argument((const char *) arg, argm);
 
         if(!(*argm)) {
             snprintf(buf, sizeof(buf),  "%s What do you want to pawn??", GET_REAL_NAME(ch).c_str());
-            do_tell(owner, buf, 19);
+            do_tell(targ, buf, cmdTell);
             return true;
         }
 
         if (!( obj = get_obj_in_list_vis(ch, argm, ch->carrying))) {
             snprintf(buf, sizeof(buf),  "%s You are not carrying that item!",
                      GET_REAL_NAME(ch).c_str());
-            do_tell(owner, buf, 19);
+            do_tell(targ, buf, cmdTell);
             return true;
         }
 
@@ -3496,7 +3427,7 @@ bool pawn_owner (char_data* owner, char_data *ch,
             snprintf(buf, sizeof(buf),
                      "%s Perhaps you would like to empty it before selling it?",
                      GET_REAL_NAME(ch).c_str());
-            do_tell(owner, buf, 19);
+            do_tell(targ, buf, cmdTell);
             return true;
         }
 
@@ -3513,7 +3444,7 @@ bool pawn_owner (char_data* owner, char_data *ch,
             return true;
 
         snprintf(buf, sizeof(buf),  "$N gives you %d coins for $p.", cost);
-        act(buf, false, ch, obj, owner, TO_CHAR);
+        act(buf, false, ch, obj, targ, TO_CHAR);
         act("$n pawns $p.", false, ch, obj, 0, TO_ROOM);
 
         GET_GOLD(ch) += cost;
@@ -3526,6 +3457,8 @@ bool pawn_owner (char_data* owner, char_data *ch,
         }
 
         extract_obj(obj);
+        break;
+    default:
         break;
     }
 
@@ -3548,15 +3481,14 @@ int SpellCost(char_data* ch, spell_info* spell) {
     return cost * cost * 500;
 }
 
-bool caster_for_hire(char_data* targ, char_data *ch,
-                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool caster_for_hire(SPEC_MOB_ARGS) {
     spell_info*		info;
     int			cost;
     const char*		ptr = (const char*) arg;
     char		buf[256];
 
     /* make sure we're doing a buy, we don't do anything else */
-    if(type != occurCommand || cmd != 56)
+    if(type != occurCommand || cmd != cmdBuy)
         return false;
 
     /* skip the spaces */
@@ -3566,39 +3498,39 @@ bool caster_for_hire(char_data* targ, char_data *ch,
     /* see if we can do this one */
     if((info = locate_spell(ptr, false)) == NULL ||
             !CanLearn(targ, info)) {
-        do_say(targ, "I'm afraid I've never heard of that one.", 0);
+        do_say(targ, "I'm afraid I've never heard of that one.", cmd_fake);
         return true;
     }
 
     /* figure out how much to charge */
     if((cost = SpellCost(targ, info)) > GET_GOLD(ch)) {
-        do_say(targ, "You can't afford it!", 0);
+        do_say(targ, "You can't afford it!", cmd_fake);
         return true;
     }
 
     /* enough mana? */
     if(info->min_usesmana > GET_MANA(targ)) {
-        do_say(targ, "I'm a little tired right now, try again later.", 0);
-        do_sleep(targ, "", 0);
+        do_say(targ, "I'm a little tired right now, try again later.", cmd_fake);
+        do_sleep(targ, "", cmd_fake);
         return true;
     }
 
     /* see if we should cast it on the loser */
     if(IS_SET(info->targets, TAR_SELF_ONLY) ||
             !IS_SET(info->targets, TAR_CHAR_ROOM)) {
-        do_say(targ, "I can't cast that on you.", 0);
+        do_say(targ, "I can't cast that on you.", cmd_fake);
         return true;
     }
 
     if(IS_SET(info->targets, TAR_VIOLENT)) {
         do_say(targ, "Attacking you after taking your money would be rude.",
-               0);
+               cmd_fake);
         return true;
     }
 
     /* visible? */
     if(!CAN_SEE(targ, ch)) {
-        do_say(targ, "I would, but I can't see you.", 0);
+        do_say(targ, "I would, but I can't see you.", cmd_fake);
         return true;
     }
 
@@ -3607,7 +3539,7 @@ bool caster_for_hire(char_data* targ, char_data *ch,
 
     /* last but not least, cast it */
     snprintf(buf, sizeof(buf),  " '%s' %s", info->name, ch->StrIdent().c_str());
-    do_cast(targ, buf, 0);
+    do_cast(targ, buf, cmd_fake);
 
     return true;
 }
@@ -3632,9 +3564,7 @@ public:
 
 ~death_knell_object(void) {}
 
-    virtual bool Death(char_data* targ, char_data* ch,
-                       int cmd, const void* arg,
-                       SpecialProc* sp) {
+    virtual bool Death(SPEC_CLASS_MOB_ARGS) {
         while(ch->master && IS_AFFECTED(ch, AFF_CHARM))
             ch = FindChar(ch->master);
         act(mShout, false, targ, NULL, ch,
@@ -3644,8 +3574,7 @@ public:
 };
 
 
-bool death_knell(char_data *targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool death_knell(SPEC_MOB_ARGS) {
     return special_glue(targ, ch, type, cmd, arg, sp,
                         (death_knell_object*) 0);
 }
@@ -3702,14 +3631,14 @@ protected:
         switch (chances++) {
         case 0:
             // first wake them up and ask for the ring
-            do_wake(targ, GET_NAME(victim), 0);
+            do_wake(targ, GET_NAME(victim), cmd_fake);
             if (!check_soundproof(targ)) {
                 snprintf(buf, sizeof(buf),
                          "%s, give me %s.",
                          GET_NAME(victim).c_str(),
                          OBJ_SHORT(obj).c_str()
                         );
-                do_say(targ, buf, 0);
+                do_say(targ, buf, cmd_fake);
             } else {
                 act("$n pokes you in the ribs.",
                     false, targ, NULL, victim, TO_VICT);
@@ -3733,7 +3662,7 @@ protected:
                              GET_NAME(victim).c_str(),
                              OBJ_SHORT(obj).c_str()
                             );
-                    do_say(targ, buf, 0);
+                    do_say(targ, buf, cmd_fake);
                 } else {
                     act("$n pokes $N in the ribs very painfully.",
                         false, targ, NULL, victim, TO_ROOM);
@@ -3772,13 +3701,7 @@ protected:
         return true;
     }
 
-    virtual bool Idle(
-        char_data* targ,
-        char_data* ch,
-        int cmd,
-        const void* arg,
-        SpecialProc* sp
-    ) {
+    virtual bool Idle(SPEC_CLASS_MOB_ARGS) {
         if(0 == homeRoom)
             homeRoom = targ->in_room;
 
@@ -3786,8 +3709,8 @@ protected:
             return false;
 
         if(GET_POS(targ) < POSITION_STANDING) {
-            do_wake(targ,"",0);
-            do_stand(targ,"",0);
+            do_wake(targ,"", cmd_fake);
+            do_stand(targ,"", cmd_fake);
             return true;
         }
 
@@ -3910,8 +3833,7 @@ public:
 };
 
 
-bool herohunter(char_data *targ, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool herohunter(SPEC_MOB_ARGS) {
     return special_glue(targ, ch, type, cmd, arg, sp,
                         (herohunter_proc*) 0);
 }
@@ -3956,8 +3878,7 @@ public:
     }
 };
 
-bool Ringwraith(char_data* targ,  char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool Ringwraith(SPEC_MOB_ARGS) {
     return special_glue(targ, ch, type, cmd, arg, sp,
                         (ringwraith_proc*) 0);
 }

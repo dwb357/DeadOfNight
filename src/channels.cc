@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:40 $
-*  $Revision: 1.60 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:36 $
+*  $Revision: 1.61 $
 */
 
 #include "system.h"
@@ -38,11 +38,11 @@
 class Channel {
 public:
     // constructor/destructor
-    Channel(const char* iName, int iKey, int iMana,
+    Channel(const char* iName, CmdType iKey, int iMana,
             const char* iMesgFormat, bool iNoisy, int iFlag, bool iNoTag=false);
     virtual ~Channel(void);
 
-    int			Key(void) const		{
+    CmdType			Key(void) const		{
         return mKey;
     };
     const char*		Name(void) const	{
@@ -54,7 +54,7 @@ public:
 
 public:
     // generic channel interface, handles parsing of channel arguments
-    virtual void	Use(char_data* sender, const char* args, int key);
+    virtual void	Use(COMMAND_ARGS);
 
     // should receiver get a message on this channel from sender
     // special case sender == NULL asks should receiver get messages
@@ -92,7 +92,7 @@ protected:
 
 protected:
     sstring_t		mName;
-    int			mKey;
+    CmdType		mKey;
     int			mMana;
     sstring_t		mMesgFormat;
     int			mNoisy;
@@ -104,16 +104,16 @@ protected:
 //
 // the list of accessible channels, indexed by cmdNo
 //
-class ChannelList : public map<int, Channel*, less<int>, collectable > {
+class ChannelList : public map<CmdType, Channel*, less<CmdType>, collectable > {
 public:
     ChannelList(void);
     ~ChannelList(void);
 
     // execute <channel> command
-    void		DoChannel(char_data* ch, const char* arg, int cmd);
+    void		DoChannel(COMMAND_ARGS);
 
     // execute the channels command
-    void		DoChannels(char_data* ch, const char* arg, int cmd);
+    void		DoChannels(COMMAND_ARGS);
 
     // insert and remove channels from our list
     void		AddChannel(Channel* channel);
@@ -121,7 +121,7 @@ public:
 
 private:
     // locate a channel in our list
-    Channel*		FindChannel(int Key);
+    Channel*		FindChannel(CmdType cmd);
 };
 
 
@@ -134,7 +134,7 @@ static ChannelList	gChannelList;
 //
 // initialize a channel and make sure it's in the channel list
 //
-Channel::Channel(const char* iName, int iKey, int iMana,
+Channel::Channel(const char* iName, CmdType iKey, int iMana,
                  const char* iMesgFormat, bool iNoisy, int iFlag, bool iNoTag) {
     mName = iName;
     mKey = iKey;
@@ -162,7 +162,7 @@ Channel::~Channel(void) {
 //	<channel> , <mesg>	- sends the message as an emote
 //	<channel> @<social>	- sends the social on the channel
 //
-void Channel::Use(char_data *ch, const char *argument, int cmd) {
+void Channel::Use(COMMAND_ARGS) {
     room_data* rp;
 
     while(isspace(*argument))
@@ -565,7 +565,7 @@ void Channel::Action(char_data* ch, char_data* vict,
 class Think : public Channel {
 public:
     Think(void) :
-    Channel("think", 195, 0, "%s%s thinks '%s'\n\r", false, COM_THINK) {}
+    Channel("think", cmdThink, 0, "%s%s thinks '%s'\n\r", false, COM_THINK) {}
 
     bool Filter(char_data* ch, char_data* vict, const char* mess) const {
         if(!Channel::Filter(ch, vict, mess))
@@ -589,7 +589,7 @@ public:
 class Imp : public Channel {
 public:
     Imp(void) :
-    Channel("imp", 399, 0, "%s%s: %s\n\r", false, COM_IMP) {}
+    Channel("imp", cmdImp, 0, "%s%s: %s\n\r", false, COM_IMP) {}
 
     bool Filter(char_data *ch, char_data *vict, const char* mess) const {
         if(!Channel::Filter(ch, vict, mess))
@@ -609,14 +609,14 @@ public:
 class Builders : public Channel {
 public:
     Builders(void) :
-            Channel("builders", 456, 0, "%s%s (builder): %s\n\r",
+            Channel("builders", cmdBuilder, 0, "%s%s (builder): %s\n\r",
             false, COM_BUILDERS) {}
 
-    virtual void	Use(char_data* sender, const char* args, int key) {
-        if(!IS_SET(sender->flags, PLR_BUILDER))
-            send_to_char("But you aren't a builder!\n\r", sender);
+    virtual void	Use(COMMAND_ARGS) {
+        if(!IS_SET(ch->flags, PLR_BUILDER))
+            send_to_char("But you aren't a builder!\n\r", ch);
         else
-            Channel::Use(sender, args, key);
+            Channel::Use(ch, argument, cmd);
     }
 
     bool Filter(char_data *ch, char_data *vict, const char* mess) const {
@@ -635,7 +635,7 @@ public:
 class Shout : public Channel {
 public:
     Shout(void) :
-    Channel("shout", 18, 10, "%s%s shouts '%s'\n\r", true, COM_SHOUT) {}
+    Channel("shout", cmdShout, 10, "%s%s shouts '%s'\n\r", true, COM_SHOUT) {}
 }
 ;
 
@@ -646,7 +646,7 @@ public:
 class Auction : public Channel {
 public:
     Auction(void) :
-    Channel("auction", 415, 0, "%s%s auctions '%s'\n\r", true, COM_AUCTION) {}
+    Channel("auction", cmdAuction, 0, "%s%s auctions '%s'\n\r", true, COM_AUCTION) {}
 
     bool Filter(char_data *ch, char_data *vict, const char* mess) const {
         if(!Channel::Filter(ch, vict, mess))
@@ -664,7 +664,7 @@ public:
 class Rumor : public Channel {
 public:
     Rumor(void) :
-    Channel("rumor", 416, 0, "%s%s rumors '%s'\n\r", true, COM_RUMOR) {}
+    Channel("rumor", cmdRumor, 0, "%s%s rumors '%s'\n\r", true, COM_RUMOR) {}
 
     bool Filter(char_data *ch, char_data *vict, const char* mess) const {
         if(!Channel::Filter(ch, vict, mess))
@@ -681,7 +681,7 @@ public:
 class Gossip : public Channel {
 public:
     Gossip(void) :
-    Channel("ooc", 186, 0, "%s%s gossips (ooc) '%s'\n\r", false, COM_OOC) {}
+    Channel("ooc", cmdOoc, 0, "%s%s gossips (ooc) '%s'\n\r", false, COM_OOC) {}
 };
 
 //
@@ -690,7 +690,7 @@ public:
 class LRumor : public Channel {
 public:
     LRumor(void) :
-    Channel("isay", 462, 0, "%s%s says (ic) '%s'\n\r", false, COM_ISAY) {}
+    Channel("isay", cmdIsay, 0, "%s%s says (ic) '%s'\n\r", false, COM_ISAY) {}
 
     bool Filter(char_data *ch, char_data *vict, const char* mess) const {
         if(!Channel::Filter(ch, vict, mess))
@@ -711,7 +711,7 @@ public:
 class OSay : public Channel {
 public:
     OSay(void) :
-    Channel("osay", 463, 0, "%s%s says '%s'\n\r", false, COM_OSAY, true) {}
+    Channel("osay", cmdOsay, 0, "%s%s says '%s'\n\r", false, COM_OSAY, true) {}
 
     bool Filter(char_data *ch, char_data *vict, const char* mess) const {
         if(!Channel::Filter(ch, vict, mess))
@@ -733,7 +733,7 @@ public:
 class Log : public Channel {
 public:
     Log(void) :
-    Channel("log", 346, 0, "%s: %s", true, COM_LOG) {}
+    Channel("log", cmdLog, 0, "%s: %s", true, COM_LOG) {}
 
     bool Filter(char_data* ch, char_data* vict, const char* mess) const {
         if(!Channel::Filter(ch, vict, mess))
@@ -756,7 +756,7 @@ public:
 class Clan : public Channel {
 public:
     Clan(void) :
-    Channel("clan", 440, 0, "%s%s tells the clan '%s'\n\r", true, COM_CLAN) {}
+    Channel("clan", cmdClan, 0, "%s%s tells the clan '%s'\n\r", true, COM_CLAN) {}
 
     bool Filter(char_data* ch, char_data* vict, const char* mess) const {
         if(!Channel::Filter(ch, vict, mess))
@@ -840,7 +840,7 @@ ChannelList::~ChannelList(void) {
 // execute a channel command by finding the appropriate channel
 //	and using it.
 //
-void ChannelList::DoChannel(char_data* ch, const char* argument, int cmd) {
+void ChannelList::DoChannel(COMMAND_ARGS) {
     Channel*	channel;
 
     if (ch->master && IS_AFFECTED(ch, AFF_CHARM)) {
@@ -861,7 +861,7 @@ void ChannelList::DoChannel(char_data* ch, const char* argument, int cmd) {
 //
 // display all the channels available to the user and their current status
 //
-void ChannelList::DoChannels(char_data* ch, const char* argument, int cmd) {
+void ChannelList::DoChannels(COMMAND_ARGS) {
     for(iterator it = begin() ; it != end() ; ++it) {
         Channel*	channel = (*it).second;
 
@@ -897,7 +897,7 @@ void ChannelList::RemoveChannel(Channel* channel) {
 //
 // give a cmdNo, find the appropriate channel
 //
-Channel* ChannelList::FindChannel(int key) {
+Channel* ChannelList::FindChannel(CmdType key) {
     iterator it = find(key);
 
     if(it != end())
@@ -927,7 +927,7 @@ void do_deafen(COMMAND_ARGS) {
 }
 
 void do_shout(COMMAND_ARGS) {
-    do_comm(ch, argument, 18);
+    do_comm(ch, argument, cmdShout);
 }
 
 void do_comm(COMMAND_ARGS) {

@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/09 06:55:35 $
-*  $Revision: 1.29 $
+*  $Date: 2002/11/09 09:15:14 $
+*  $Revision: 1.30 $
 ************************************************************************* */
 
 #include "system.h"
@@ -127,7 +127,7 @@ void boot_social_messages(void) {
     fclose(fl);
 }
 
-social_messg* find_action(int cmd) {
+social_messg* find_action(CmdType cmd) {
     soc_mess_list_t::iterator it;
 
     for(it = soc_mess_list.begin() ; it != soc_mess_list.end() ; ++it) {

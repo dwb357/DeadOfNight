@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/20 21:46:33 $
+*  $Revision: 1.86 $
 */
 
 #include "system.h"
@@ -561,7 +561,7 @@ void obj_data::CopyFields(obj_data* obj) {
         SpecialProc* n=&specials.back();
 
         if(n->interest & interestClone)
-            ((ObjOccurHandler) n->proc)(this, NULL, occurClone, 0, 0, n);
+            ((ObjOccurHandler) n->proc)(this, NULL, occurClone, cmd_fake, NULL, n);
     }
 }
 
@@ -583,7 +583,7 @@ obj_data::~obj_data(void) {
 
     /* free up memory */
     if(!specials.empty())
-        OccurToObj(this, NULL, occurFree, 0, NULL);
+        OccurToObj(this, NULL, occurFree, cmd_fake, NULL);
 
     specials.erase(specials.begin(),specials.end());
 }

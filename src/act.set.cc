@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:35 $
-*  $Revision: 1.71 $
+*  $Author: sedmonds $
+*  $Date: 2002/11/21 02:42:22 $
+*  $Revision: 1.72 $
 */
 
 #include "system.h"
@@ -563,8 +563,8 @@ static void show_all_variables(char_data* ch,
         send_to_char("\n\r", ch);
 }
 
-static void set_usage(char_data* ch, int cmd) {
-    if(cmd == 194)
+static void set_usage(char_data* ch, CmdType cmd) {
+    if(cmd == cmdOset)
         send_to_char("usage: oset <char> <variable> [<value>]\n\r", ch);
     else
         send_to_char("usage: set <variable> [<value>]\n\r", ch);
@@ -578,7 +578,7 @@ void do_mortal_set(COMMAND_ARGS) {
     Variable*		var;
     char_data*	vict;
 
-    if(cmd == 194) {
+    if(cmd == cmdOset) {
         argument = one_argument(argument, name);
         if(!*argument) {
             set_usage(ch, cmd);

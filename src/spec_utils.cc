@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 07:00:09 $
-*  $Revision: 1.27 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:43 $
+*  $Revision: 1.28 $
 */
 #include "system.h"
 
@@ -96,12 +96,12 @@ int choose_best(char_data *ch, const int* spell_list) {
 }
 
 bool typecaster(char_data *ch, int area_affect, int spell_list[],
-               const char *buf, int cmd) {
+               const char *buf, CmdType cmd) {
     char_data *vict;
     spell_info *ability = 0;
     int choice;
 
-    if (cmd || !AWAKE(ch))
+    if ((cmd !=cmd_fake) || !AWAKE(ch))
         return false;
 
     if (!(vict = FindChar(ch->fighting)))

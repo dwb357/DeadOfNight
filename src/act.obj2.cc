@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/19 20:09:46 $
+*  $Revision: 1.81 $
 ************************************************************************* */
 
 #include "system.h"
@@ -458,7 +458,7 @@ void do_taste(COMMAND_ARGS) {
     }
 
     if(temp->type_flag==ITEM_DRINKCON) {
-        do_sip(ch,argument,0);
+        do_sip(ch, argument, cmd_fake);
         return;
     }
 
@@ -610,7 +610,7 @@ void wear(char_data *ch, obj_data *obj_object, int keyword) {
     obj_data* tmp_obj;
 
     if((ObjVnum(obj_object) == 2278) && IS_AFFECTED(ch, AFF_CHARM)) {
-        do_say(ch, "I've heard of these bedamned things", 0);
+        do_say(ch, "I've heard of these bedamned things", cmd_fake);
         bit_affect_from_char(ch, AFF_CHARM);
         if(ch->master)
             StartFight(ch, FindChar(ch->master), false, true);

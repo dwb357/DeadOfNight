@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/19 20:09:49 $
+*  $Revision: 1.25 $
  */
 
 // FIXME:  Unused File.
@@ -177,7 +177,7 @@ int dungeon_master(char_data* targ, char_data *ch,
         return dm_do_give(targ, ch, (obj_data*) arg, sp);
 
     case occurCommand:
-        if(cmd == 59)
+        if(cmd == cmdList)
             return dm_do_list(targ, ch, sp);
         break;
 

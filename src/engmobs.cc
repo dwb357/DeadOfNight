@@ -1,65 +1,9 @@
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:12 $
-*  $Revision: 1.7 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:55 $
+*  $Revision: 1.8 $
 */
 
-#include "system.h"
-
-#include "structs.h"
-#include "spelltab.h"
-#include "engine.h"
-
-
-/*-------------------- EXAMPLE SPEC_PROC DEFINITIONS -------------------*/
-
-int sample_magic_user_npc (char_data *ch, char* arg, int cmd)
-{
-    int fight[][MAX_SET_SIZE] = {         /*** abilities to perform ***/
-                                    {52},                              /*** while fighting       ***/
-                                    {9, 102},                          /*** values are used from ***/
-                                    {6, 56, 49},                       /*** the allspells list   ***/
-                                    {0}
-                                };
-    int peace[][MAX_SET_SIZE] = {         /*** abilities to perform ***/
-                                    {23},                              /*** while not fighting   ***/
-                                    {43},
-                                    {0},
-                                };
-
-    return do_abilities(ch, fight, peace, cmd);
-}
-
-int sample_psi_npc (char_data *ch, char* arg, int cmd) {
-    int fight[][MAX_SET_SIZE] = {
-                                    {142},  /*** mindblast     ***/
-                                    {136},  /*** phantomkiller ***/
-                                    {0}
-                                };
-    int peace[][MAX_SET_SIZE] = {
-                                    {135},  /*** restore flameshroud if dispelled ***/
-                                    {0}
-                                };
-    /*** because skills check the class level, we will   ***/
-    /* init_psi(ch, TRUE); */ /*** have to set the npc's psi level, and anything   ***/
-    /*** that needs doing to use the existing skill code ***/
-    /*** the true flag is for the special case of the    ***/
-    /*** psi npc being able to meditate instead of rest  ***/
-
-    return do_abilities(ch, fight, peace, cmd);
-}
-
-
-int lava_man_npc (char_data *ch, char* arg, int cmd) {
-    int fight[][MAX_SET_SIZE] = {
-                                    {3, 49, -102},
-                                    {0}
-                                };
-    int peace[][MAX_SET_SIZE] = {   /*** no peace abilities ***/
-                                    {0}
-                                };
-
-    return do_abilities(ch, fight, peace, cmd);
-}
+// FIXME: empty file. the old contents were broke anyway.

@@ -3,9 +3,9 @@
 *  Usage : java special proc interface
 *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:48 $
-*  $Revision: 1.6 $
+*  $Author: dwb $
+*  $Date: 2002/05/20 22:20:25 $
+*  $Revision: 1.7 $
 ************************************************************************* */
 
 #include "system.h"
@@ -107,7 +107,7 @@ void kill_java(void) {
     (gJVM->functions->DestroyJavaVM)(gJVM);
 }
 
-void do_java(char_data *ch, char *argument, int cmd) {
+void do_java(COMMAND_ARGS) {
     char	buf[256] = "com.greenwing.mud.";
     jthrowable	error;
 
@@ -233,7 +233,7 @@ jobject JavaInteger(int value) {
 #define INIT_PROTO	"(Lcom/greenwing/mud/MudData;Ljava/lang/String;I)V"
 
 int java(game_data* targ, char_data *ch,
-         OccurType type, int cmd, const void *arg,
+         OccurType type, CmdType cmd, const void *arg,
          SpecialProc *sp) {
     // extract the actual java object
     jmethodID	method;

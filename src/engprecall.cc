@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/20 21:46:33 $
-*  $Revision: 1.29 $
+*  $Author: smith $
+*  $Date: 2002/11/24 11:23:39 $
+*  $Revision: 1.30 $
 */
 
 #include "system.h"
@@ -272,7 +272,7 @@ void pre_monsum (char_data *ch, char_data *vict) {
     EACH_FOLLOWER(ch, dude) {
         if (IS_AFFECTED(dude, AFF_CHARM)) {
             if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
-                do_order(ch, "followers guard on", 0);
+                do_order(ch, "followers guard on", cmd_fake);
         }
     } END;
 }
@@ -318,7 +318,7 @@ void pre_astral_walk(char_data* ch, char_data* vict) {
 
     buf += ", YOU are history!";
 
-    do_comm(ch, buf, 416);
+    do_comm(ch, buf, cmdRumor);
 
     spell_astral_walk(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict);
 
@@ -330,7 +330,7 @@ void pre_nature_walk(char_data* ch, char_data* vict)
     sstring_t buf(GET_NAME(vict));
     buf +=  ", you shall return the dirt!";
 
-    do_comm(ch, buf, 416);
+    do_comm(ch, buf, cmdRumor);
 
     spell_nature_walk(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict);
     StartFight(ch, vict, true, true);
@@ -341,10 +341,10 @@ void pre_lesser_gate(char_data* ch, char_data* vict)
     {
 	sstring_t buf(GET_NAME(vict));
 	buf += ", prepare to meet your maker!";
-	do_comm(ch, buf, 416);
+	do_comm(ch, buf, cmdRumor);
     }
 
-    do_gateway(ch, vict->StrIdent(), 383);
+    do_gateway(ch, vict->StrIdent(), cmdLgate);
 
     command_interpreter(ch, "enter gate", false);
 
@@ -381,57 +381,57 @@ void pre_true_sight (char_data *ch, char_data *vict) {
 
 
 void pre_sneak (char_data *ch, char_data *vict) {
-    do_sneak (ch, "", 0);
+    do_sneak (ch, "", cmd_fake);
 }
 
 void pre_hide (char_data *ch, char_data *vict) {
     act("$n quietly slips into the shadows...",
         true, ch, 0, 0, TO_ROOM);
-    do_hide (ch, "", 0);
+    do_hide (ch, "", cmd_fake);
 }
 
 void pre_circle (char_data *ch, char_data *vict) {
-    do_backstab (ch, GET_REAL_NAME(vict), 376 );
+    do_backstab (ch, GET_REAL_NAME(vict), cmdCircle);
 }
 
 void pre_taunt (char_data *ch, char_data *vict) {
-    do_taunt (ch, GET_REAL_NAME( vict ), 0 );
+    do_taunt (ch, GET_REAL_NAME( vict ), cmd_fake);
 }
 
 void pre_riddle (char_data *ch, char_data *vict) {
-    do_riddle (ch, GET_REAL_NAME( vict ), 0 );
+    do_riddle (ch, GET_REAL_NAME( vict ), cmd_fake);
 }
 
 void pre_backstab (char_data *ch, char_data *vict) {
-    do_backstab (ch, GET_REAL_NAME(vict), 0);
+    do_backstab (ch, GET_REAL_NAME(vict), cmd_fake);
 }
 
 void pre_dirt_throw (char_data *ch, char_data *vict) {
     if( ch->fighting )
-        do_dirt_throw (ch, "", 0 );
+        do_dirt_throw (ch, "", cmd_fake);
     else
-        do_dirt_throw (ch, GET_REAL_NAME(vict), 0);
+        do_dirt_throw (ch, GET_REAL_NAME(vict), cmd_fake);
 }
 
 void pre_trip (char_data *ch, char_data *vict) {
     if(ch->fighting)
-        do_bash (ch, "", 375);
+        do_bash (ch, "", cmdTrip);
     else
-        do_bash (ch, GET_REAL_NAME(vict), 375);
+        do_bash (ch, GET_REAL_NAME(vict), cmdTrip);
 }
 
 void pre_kick (char_data *ch, char_data *vict) {
     if(ch->fighting)    /* looks redundant, but is needed because */
-        do_kick (ch, "", 0);      /* of poly's having the same name */
+        do_kick (ch, "", cmd_fake);      /* of poly's having the same name */
     else
-        do_kick (ch, GET_REAL_NAME(vict), 0);
+        do_kick (ch, GET_REAL_NAME(vict), cmd_fake);
 }
 
 void pre_bash (char_data *ch, char_data *vict) {
     if(ch->fighting)
-        do_bash (ch, "", 157);
+        do_bash (ch, "", cmdBash);
     else
-        do_bash (ch, GET_REAL_NAME(vict), 157);
+        do_bash (ch, GET_REAL_NAME(vict), cmdBash);
 }
 
 void pre_sunray (char_data *ch, char_data *vict) {
@@ -449,7 +449,7 @@ void pre_ansum (char_data *ch, char_data *vict) {
     EACH_FOLLOWER(ch, dude) {
         if (IS_AFFECTED(dude, AFF_CHARM)) {
             if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
-                do_order(ch, "followers guard on", 0);
+                do_order(ch, "followers guard on", cmd_fake);
         }
     } END;
 }
@@ -473,7 +473,7 @@ void pre_creeping_doom (char_data *ch, char_data *vict) {
 void pre_camouflage (char_data *ch, char_data *vict) {
     act("$n camouflages $mself and fades into the foliage.",
         true, ch, 0, 0, TO_ROOM);
-    do_camouflage(ch, "", 0);
+    do_camouflage(ch, "", cmd_fake);
 }
 
 void pre_geyser (char_data* ch, char_data* vict) {
@@ -481,69 +481,69 @@ void pre_geyser (char_data* ch, char_data* vict) {
 }
 
 void pre_drain_mana(char_data* ch, char_data* vict) {
-    do_drain_mana(ch, "", 0);
+    do_drain_mana(ch, "", cmd_fake);
 }
 
 void pre_vanish (char_data *ch, char_data *vict) {
-    do_invisibility(ch, "", 0);
+    do_invisibility(ch, "", cmd_fake);
 }
 
 void pre_illusionary_shroud(char_data *ch, char_data *vict) {
-    do_illusionary_shroud(ch, "", 0);
+    do_illusionary_shroud(ch, "", cmd_fake);
 }
 
 void pre_thought_fortress(char_data *ch, char_data *vict) {
-    do_thought_fortress(ch, "",0);
+    do_thought_fortress(ch, "",cmd_fake);
 }
 
 void pre_phantasmal (char_data *ch, char_data *vict) {
-    do_phantasmal_killer (ch, "", 0);
-    do_order(ch, "followers guard on", 0);
+    do_phantasmal_killer (ch, "", cmd_fake);
+    do_order(ch, "followers guard on", cmd_fake);
 }
 
 void pre_spell_shield (char_data *ch, char_data *vict) {
-    do_spell_shield(ch, "", 0);
+    do_spell_shield(ch, "", cmd_fake);
 }
 
 void pre_psionic_blast (char_data *ch, char_data *vict) {
     if(ch->fighting)
-        do_psi_attack (ch, "", 389);
+        do_psi_attack (ch, "", cmdBlast);
     else
-        do_psi_attack (ch, GET_REAL_NAME(vict), 389);
+        do_psi_attack (ch, GET_REAL_NAME(vict), cmdBlast);
 }
 
 void pre_lay_on_hands (char_data *ch, char_data *vict) {
-    do_lay_on_hands (ch, GET_REAL_NAME(ch), 0);
+    do_lay_on_hands (ch, GET_REAL_NAME(ch), cmd_fake);
 }
 
 void pre_holy_warcry (char_data *ch, char_data *vict) {
     if(ch->fighting)
-        do_holy_warcry (ch, "", 0);
+        do_holy_warcry (ch, "", cmd_fake);
     else
-        do_holy_warcry (ch, GET_REAL_NAME(vict), 0);
+        do_holy_warcry (ch, GET_REAL_NAME(vict), cmd_fake);
 }
 
 void pre_thrust (char_data *ch, char_data *vict) {
     if(ch->fighting)
-        do_thrust (ch, "", 0);
+        do_thrust (ch, "", cmd_fake);
     else
-        do_thrust (ch, GET_REAL_NAME(vict), 0);
+        do_thrust (ch, GET_REAL_NAME(vict), cmd_fake);
 }
 
 void pre_stun (char_data *ch, char_data *vict) {
     if(ch->fighting)
-        do_stun (ch, "", 0);
+        do_stun (ch, "", cmd_fake);
     else
-        do_stun (ch, GET_REAL_NAME(vict), 0);
+        do_stun (ch, GET_REAL_NAME(vict), cmd_fake);
 }
 
 void pre_disarm (char_data *ch, char_data *vict) {
     if(ch->fighting)
-        do_disarm (ch, "", 0);
+        do_disarm (ch, "", cmd_fake);
     else
-        do_disarm (ch, GET_REAL_NAME(vict), 0);
+        do_disarm (ch, GET_REAL_NAME(vict), cmd_fake);
 }
 
 void pre_berserk (char_data *ch, char_data *vict) {
-    do_berserk (ch, "", 0);
+    do_berserk (ch, "", cmd_fake);
 }

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:58:18 $
-*  $Revision: 1.80 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:40 $
+*  $Revision: 1.81 $
 */
 #include "system.h"
 
@@ -564,7 +564,7 @@ bardic_event_t::~bardic_event_t(void) {
         REMOVE_BIT(ch->mob_act, ACT_INTER);
         REMOVE_BIT(ch->mob_act, ACT_CONCEN);
         ch->timers[SING_TIMER] = 0;
-        OccurToMob(ch, NULL, occurTimeOut, 0, NULL);
+        OccurToMob(ch, NULL, occurTimeOut, cmd_fake, NULL);
     }
 }
 
@@ -1117,11 +1117,11 @@ public:
         stop_fighting(victim);
 
         if(victim->in_room == bard->in_room) {
-            do_say(victim, "You foul, lying scum!  You'll die for that!", 0);
+            do_say(victim, "You foul, lying scum!  You'll die for that!", cmd_fake);
             player_attack(bard, victim);
             StartFight(victim, bard, false, false);
         } else {
-            do_say(victim, "I'll kill that lying scum!", 0);
+            do_say(victim, "I'll kill that lying scum!", cmd_fake);
             AddHated(victim, bard);
         }
     }
@@ -1191,11 +1191,11 @@ public:
 
         // burp
         if(number(1, 6) == 1)
-            do_action(victim, "", 106);
+            do_action(victim, "", cmdBurp);
 
         // puke
         if(number(1, 6) == 1) {
-            do_action(victim, "", 30);
+            do_action(victim, "", cmdPuke);
             for(int i = 0 ; i < 3 ; ++i)
                 victim->conditions[i] /= 2;
         }
@@ -1257,7 +1257,7 @@ public:
         act("$n suddenly appears in a puff of smoke!",
             true, victim, 0, 0, TO_ROOM);
 
-        do_look(victim, "",15);
+        do_look(victim, "", cmdLook);
     }
 };
 REGISTER_SONG(home, 59);
@@ -1535,11 +1535,11 @@ public:
         stop_fighting(victim);
 
         if(victim->in_room == bard->in_room) {
-            do_say(victim, "You foul, lying scum!  You'll die for that!", 0);
+            do_say(victim, "You foul, lying scum!  You'll die for that!", cmd_fake);
             player_attack(bard, victim);
             StartFight(victim, bard, false, false);
         } else {
-            do_say(victim, "I'll moiderize the bum!", 0);
+            do_say(victim, "I'll moiderize the bum!", cmd_fake);
             AddHated(victim, bard);
         }
     }
@@ -1746,7 +1746,7 @@ void do_sing(COMMAND_ARGS) {
     // can they actually sing?
     if(ch->skills.empty() || !GET_SKILL(ch, SKILL_SING) || !IsHumanoid(ch)) {
         // if not fall back to the old emote
-        do_action(ch, argument, 129);
+        do_action(ch, argument, cmdAsing);
         return;
     }
     //charmies lose ability to sing
@@ -1872,7 +1872,7 @@ void MakeSwindler(char_data* ch, char_data* victim) {
     if(victim) {
         snprintf(buf, sizeof(buf),
                  "%s is a lying, swindling, thief!", GET_NAME(ch).c_str());
-        do_shout(victim, buf, 0);
+        do_shout(victim, buf, cmd_fake);
 
         if(!check_peaceful(ch, NULL)) {
             player_attack(ch, victim);
@@ -1972,7 +1972,7 @@ void do_swindle(COMMAND_ARGS) {
 
     // see if the victim has enough cash
     if(amount > GET_GOLD(victim)) {
-        do_say(victim, "I can't afford it, even at such a bargain.\n\r", 0);
+        do_say(victim, "I can't afford it, even at such a bargain.\n\r", cmd_fake);
         return;
     }
 
@@ -1992,7 +1992,7 @@ void do_taunt(COMMAND_ARGS) {
     char	name[MAX_STRING_LENGTH];
 
     if(!can_do(ch, SKILL_TAUNT, true)) {
-        do_action(ch, argument, 296);
+        do_action(ch, argument, cmdAtaunt);
         return;
     }
 

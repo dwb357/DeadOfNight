@@ -4,9 +4,9 @@
 /*
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
- *  $Author: dwb $
- *  $Date: 2001/12/03 20:42:58 $
- *  $Revision: 1.8 $
+ *  $Author: smith $
+ *  $Date: 2002/01/18 15:54:49 $
+ *  $Revision: 1.9 $
  */
 
 #include "jni.h"
@@ -56,7 +56,7 @@ extern jclass gSpecialClass;
 
 // interface for java special procs
 int java(game_data* targ, char_data *ch,
-         OccurType type, int cmd, const void *arg,
+         OccurType type, CmdType cmd, const void *arg,
          SpecialProc *sp);
 
 #endif

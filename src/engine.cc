@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 05:14:55 $
-*  $Revision: 1.33 $
+*  $Date: 2002/11/10 09:59:29 $
+*  $Revision: 1.34 $
 */
 
 #include "system.h"
@@ -85,9 +85,9 @@ bool need_move_rest (const char_data *ch) {
 void need_to_rest (char_data *ch) {
     if (!IS_AFFECTED(ch,AFF_MEDITATE) && GET_POS(ch)==POSITION_STANDING) {
         if ((ch->clss & CLASS_PSI) && GET_SKILL(ch, SKILL_MEDITATE))
-            do_meditation (ch, "", 0);
+            do_meditation (ch, "", cmd_fake);
         else
-            do_rest(ch, "", 0);
+            do_rest(ch, "", cmd_fake);
     }
 }
 

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:38 $
-*  $Revision: 1.58 $
+*  $Date: 2002/11/10 09:59:29 $
+*  $Revision: 1.59 $
 */
 
 #include "system.h"
@@ -100,7 +100,7 @@ void send_to_char(const char* mesg, const char_data* ch) {
     fprintf(stderr, "%s: %s", GET_NAME(ch).c_str(), mesg);
 }
 
-void do_return(char_data* ch, const char* arg, int cmd) {}
+void do_return(COMMAND_ARGS) {}
 
 void write_to_q(const char *txt, txt_q *queue) {}
 
@@ -171,7 +171,7 @@ int NewSkillSave(char_data* ch, char_data* vict,
     return 0;
 }
 
-void do_look(char_data* ch, char* arg, int cmd) {}
+void do_look(COMMAND_ARGS) {}
 
 void do_death_trap(char_data* v) {}
 
@@ -197,15 +197,15 @@ bool AddRoomProc(room_data*, char const*) {
     return false;
 }
 
-bool OccurToMob(char_data*, char_data*, OccurType, long, const char*) {
+bool OccurToMob(char_data*, char_data*, OccurType, CmdType, const char*) {
     return false;
 }
 
-bool OccurToObj(obj_data*, char_data*, OccurType, long, const char*) {
+bool OccurToObj(obj_data*, char_data*, OccurType, CmdType, const char*) {
     return false;
 }
 
-bool OccurToRoom(room_data*, char_data*, OccurType, long, const char*) {
+bool OccurToRoom(room_data*, char_data*, OccurType, CmdType, const char*) {
     return false;
 }
 

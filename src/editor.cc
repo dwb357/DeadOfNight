@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:19 $
-*  $Revision: 1.22 $
+*  $Date: 2002/11/09 05:14:54 $
+*  $Revision: 1.23 $
 */
 
 #include "system.h"
@@ -107,7 +107,7 @@ bool editor_parser(descriptor_data *d, char *str) {
     case 'h':			/* display the help screen  */
     case '?':
         send_to_char("\n\r", d_char);
-        do_help(d_char, *text ? text : LINE_EDITOR_TOPIC, 0);
+        do_help(d_char, *text ? text : LINE_EDITOR_TOPIC, cmd_fake);
         break;
 
     case 's':			/* quit and save the message */

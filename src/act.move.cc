@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:28 $
-*  $Revision: 1.82 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:34 $
+*  $Revision: 1.83 $
  ************************************************************************* */
 
 #include "system.h"
@@ -51,10 +51,10 @@ void NotLegalMove(char_data *ch) {
 }
 
 
-bool ValidMove(char_data *ch, int cmd) {
+bool ValidMove(char_data *ch, int dir) {
     room_direction_data	*exitp;
 
-    exitp = EXIT(real_roomp(ch->in_room), cmd);
+    exitp = EXIT(real_roomp(ch->in_room), dir);
 
     if (affected_by_spell(ch, SPELL_WEB)) {
         if (!saves_spell(ch, SAVING_PARA, 0)) {
@@ -100,7 +100,7 @@ bool ValidMove(char_data *ch, int cmd) {
 
     if(!rp) {
         print_log("bogus exit %s from %ld to %ld",
-                  (const char*) dirs[cmd], ch->in_room, exitp->to_room);
+                  (const char*) dirs[dir], ch->in_room, exitp->to_room);
         return false;
     }
 
@@ -159,7 +159,7 @@ bool RawMove(char_data *ch, int dir)
     }
 
     ring_log(NULL, "special(%s, %d)\n", GET_NAME(ch).c_str(), dir + 1);
-    if (special(ch, dir+1, ""))	/* Check for special routines(North is 1)*/
+    if (special(ch,(CmdType) (dir+1), ""))	/* Check for special routines(North is 1)*/
     {
 	ring_log(NULL, "~RawMove(%s, %d): special\n", GET_NAME(ch).c_str(), dir);
         return false;
@@ -443,7 +443,7 @@ bool RawMove(char_data *ch, int dir)
     }
 
     ring_log(NULL, "do_look\n");
-    do_look(ch, "\0",15);
+    do_look(ch, "\0", cmdLook);
 
     ring_log(NULL, "environment check\n");
     if(wilderness(ch) &&
@@ -1191,7 +1191,7 @@ void do_enter(COMMAND_ARGS) {
         for (door = 0; door <= 5; door++)
             if (exit_ok(exitp=EXIT(rp, door), NULL) && exitp->keyword &&
                     0==str_cmp(exitp->keyword, buf)) {
-                do_move(ch, "", ++door);
+                do_move(ch, "", (CmdType) ++door);
                 return;
             }
         print_ch(ch, "There is no %s here.\n\r", buf);
@@ -1203,7 +1203,7 @@ void do_enter(COMMAND_ARGS) {
             if (exit_ok(exitp=EXIT(rp, door), &to) &&
                     !IS_SET(exitp->exit_info, EX_CLOSED) &&
                     IS_SET(to->room_flags, INDOORS)) {
-                do_move(ch, "", ++door);
+                do_move(ch, "", (CmdType) ++door);
                 return;
             }
         send_to_char("You can't seem to find anything to enter.\n\r", ch);
@@ -1226,7 +1226,7 @@ void do_leave(COMMAND_ARGS) {
             if (exit_ok(exitp=EXIT(rp, door), &to) &&
                     !IS_SET(exitp->exit_info, EX_CLOSED) &&
                     !IS_SET(to->room_flags, INDOORS)) {
-                do_move(ch, "", ++door);
+                do_move(ch, "", (CmdType) ++door);
                 return;
             }
         send_to_char("I see no obvious exits to the outside.\n\r", ch);
@@ -1448,7 +1448,7 @@ void do_follow(COMMAND_ARGS) {
         if (ch->master)
             stop_follower(ch, false);
 
-        if(cmd == 450 && can_do(ch, SKILL_TRAIL, true)) {
+        if(cmd == cmdTrail && can_do(ch, SKILL_TRAIL, true)) {
             if(number(1, 100) < GET_SKILL(ch, SKILL_TRAIL)) {
                 quiet = true;
                 SET_BIT(ch->mob_act, ACT_TRAILING);

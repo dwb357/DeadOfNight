@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/20 21:46:33 $
+*  $Revision: 1.103 $
  */
 
 #include "system.h"
@@ -944,7 +944,7 @@ void char_data::CopyFields(char_data* ch)
         SpecialProc* n=&specials.back();
 
         if(n->interest & interestClone)
-            ((MobOccurHandler) n->proc)(this, NULL, occurClone, 0, 0, n);
+            ((MobOccurHandler) n->proc)(this, NULL, occurClone, cmd_fake, NULL, n);
     }
 
     enable_affects(ch, true);
@@ -991,7 +991,7 @@ char_data::~char_data(void) {
 
     /* free up memory */
     if(!specials.empty())
-        OccurToMob(this, NULL, occurFree, 0, NULL);
+        OccurToMob(this, NULL, occurFree, cmd_fake, NULL);
 
     specials.erase(specials.begin(),specials.end());
 }

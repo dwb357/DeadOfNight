@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:31 $
-*  $Revision: 1.42 $
+*  $Author: smith $
+*  $Date: 2002/11/10 09:59:27 $
+*  $Revision: 1.43 $
  ************************************************************************* */
 
 #include "system.h"
@@ -72,7 +72,7 @@ void do_kill(COMMAND_ARGS) {
     char_data *victim;
 
     if ((GET_TRUST(ch) < TRUST_LRGOD) || IS_NPC(ch)) {
-        do_hit(ch, argument, 0);
+        do_hit(ch, argument, cmd_fake);
         return;
     }
 
@@ -183,7 +183,7 @@ void do_flee(COMMAND_ARGS) {
         return;
     }
 
-    if(IS_AFFECTED(ch, AFF_BERSERK) && cmd) {
+    if(IS_AFFECTED(ch, AFF_BERSERK)) {
         send_to_char("Flee ??? NEVER !\n\r", ch);
         return;
     }

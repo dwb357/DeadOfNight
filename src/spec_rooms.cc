@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:41 $
-*  $Revision: 1.91 $
+*  $Date: 2002/11/10 01:29:57 $
+*  $Revision: 1.92 $
 */
 #include "system.h"
 
@@ -50,8 +50,7 @@
 *  Special procedures for rooms                                       *
 ******************************************************************** */
 
-bool pet_shops(room_data* targ, char_data *ch,
-              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool pet_shops(SPEC_ROOM_ARGS) {
     char buf[MAX_STRING_LENGTH], pet_name[MAX_INPUT_LENGTH];
     char *argument;
     int pet_room, count=0;
@@ -65,14 +64,14 @@ bool pet_shops(room_data* targ, char_data *ch,
 
     pet_room = targ->number + 1;
 
-    if (cmd==59) {		/* List */
+    if (cmd==cmdList) {		/* List */
         send_to_char("Available pets are:\n\r", ch);
         CHAR_IN_GDLIST(pet2, real_roomp(pet_room)->people) {
             if(!IS_PC(pet2) && (6 * GET_EXP(pet2)) > 0)
                 print_ch(ch, "%8ld - %s\n\r", 6*GET_EXP(pet2), GET_NAME(pet2).c_str());
         } END;
         return true;
-    } else if (cmd==56) {	/* Buy */
+    } else if (cmd==cmdBuy) {	/* Buy */
 
         if(!IS_PC(ch)) {
             send_to_char("Not in my store!\n\r", ch);
@@ -152,37 +151,36 @@ bool pet_shops(room_data* targ, char_data *ch,
     return false;
 }
 
-bool dump(room_data* rp, char_data *ch,
-         OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool dump(SPEC_ROOM_ARGS) {
     obj_data *k;
     int value=0;
 
-    if(!rp)
+    if(!targ)
         return false;
 
     /* clean up the room just in case trash got left around somehow */
-    while(!rp->contents.empty()) {
-        k = FindObject(rp->contents.back());
+    while(!targ->contents.empty()) {
+        k = FindObject(targ->contents.back());
         if (k) {
-            if(!rp->people.empty())
+            if(!targ->people.empty())
                 act("$p vanishes in a puff of smoke.",
-                    true, FindChar(rp->people.back()), k, NULL, ACT_TO_CHAR | TO_ROOM);
+                    true, FindChar(targ->people.back()), k, NULL, ACT_TO_CHAR | TO_ROOM);
             extract_obj(k);
         } else {
             print_log("Bad stuff happening with room contents in dump proc");
-            rp->contents.pop_back();
+            targ->contents.pop_back();
         }
     }
 
-    if(type != occurCommand || cmd != 60)
+    if(type != occurCommand || cmd != cmdDrop)
         return false;
 
-    do_drop(ch, (const char *) arg, cmd);
+    do_drop(ch, (const char *) arg, cmdDrop);
 
     value = 0;
 
-    while(!rp->contents.empty()) {
-        k = FindObject(rp->contents.back());
+    while(!targ->contents.empty()) {
+        k = FindObject(targ->contents.back());
         if (k) {
             act("$p vanishes in a puff of smoke.",
                 true, ch, k, NULL, ACT_TO_ROOM | ACT_TO_CHAR);
@@ -195,7 +193,7 @@ bool dump(room_data* rp, char_data *ch,
             extract_obj(k);
         } else {
             print_log("Bad stuff happening with room contents in dump proc - message 2");
-            rp->contents.pop_back();
+            targ->contents.pop_back();
         }
     }
 
@@ -219,11 +217,10 @@ bool dump(room_data* rp, char_data *ch,
 /*
 **  donation room
 */
-bool Donation(room_data* rp, char_data *ch,
-             OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool Donation(SPEC_ROOM_ARGS) {
     char check[MAX_INPUT_LENGTH], *tmp;
 
-    if ((type != occurCommand) || ((cmd != 10) && (cmd != 167)))
+    if ((type != occurCommand) || ((cmd != cmdGet) && (cmd != cmdTake)))
         return false;
 
     tmp = one_argument((const char *)arg, check);
@@ -254,13 +251,12 @@ obj_data *find_key(char_data *ch, int key) {
     return NULL;
 }
 
-bool feed_lock(room_data* rp, char_data *ch,
-              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool feed_lock(SPEC_ROOM_ARGS) {
     obj_data *obj;
     int door;
     room_direction_data* exit;
 
-    if ((type != occurCommand) || (cmd != 102))
+    if ((type != occurCommand) || (cmd != cmdUnlock))
         return false;
 
     if(find_container(ch, (const char *) arg, NULL, &door))
@@ -269,7 +265,7 @@ bool feed_lock(room_data* rp, char_data *ch,
     if (!(obj=find_key(ch, exit->key)))
         return false;
     if (IS_SET(exit->exit_info, EX_LOCKED)) {
-        do_unlock(ch, (const char *)arg, cmd);
+        do_unlock(ch, (const char *)arg, cmdUnlock);
         act("The Lock looks at $p.\n\rthe Lock grins evily.\n\r\n\r",
             true,ch,obj,0,ACT_TO_ROOM|ACT_TO_CHAR);
         act("Hey!. The Lock has eaten $p.\n\r",
@@ -294,18 +290,23 @@ bool feed_lock(room_data* rp, char_data *ch,
 /* The (keys) must all be stored in a room which is (virtually)  */
 /* adjacent to the room of the lock smith.                       */
 
-bool pray_for_items(room_data* rp, char_data *ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+//huh?
+
+/* not used due to lack of prayer command for starters. */
+
+bool pray_for_items(SPEC_ROOM_ARGS) {
+    return false;
+/*
     char buf[256];
     int key_room, gold;
     bool found;
     obj_data *obj;
     vector<extra_descr_data>::iterator ext;
 
-    if (type != occurCommand || cmd != 176) /* pray to get the stuff */
+    if (type != occurCommand || cmd != cmdPrayer) 
         return false;
 
-    key_room = 1 + rp->number;
+    key_room = 1 + targ->number;
 
     strncpy(buf, "item_for_",sizeof(buf));
     strncat(buf, GET_NAME(ch),sizeof(buf));
@@ -313,8 +314,8 @@ bool pray_for_items(room_data* rp, char_data *ch,
     gold = 0;
     found = false;
 
-    rp = real_roomp(key_room);
-    OBJ_IN_GDLIST(tmp_obj, rp->contents) {
+    targ = real_roomp(key_room);
+    OBJ_IN_GDLIST(tmp_obj, targ->contents) {
         for(ext = tmp_obj->ex_descriptions.begin() ;
                 ext != tmp_obj->ex_descriptions.end() ;
                 ext++)
@@ -344,29 +345,34 @@ bool pray_for_items(room_data* rp, char_data *ch,
     }
 
     return false;
+*/
 }
 
-bool kings_hall(room_data* rp, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    if (type != occurCommand || cmd != 176)
+/* not used due to lack of prayer command for starters. */
+
+bool kings_hall(SPEC_ROOM_ARGS) {
+    return false;
+/*
+    if (type != occurCommand || cmd != cmdPrayer)
         return false;
 
-    do_action(ch, (const char *) arg, 176);
+    do_action(ch, (const char *) arg, cmdPrayer);
 
     send_to_char("Your feel a strong force pull at your being!\n\r", ch);
     act("$n is struck by a bright beam of light.", true, ch, 0, 0,
         TO_ROOM);
     char_from_room(ch);
     char_to_room(ch, ROOM_ASTRAL_ENTRY);
-    do_look(ch, "", 15);
+    do_look(ch, "", cmdLook);
     return true;
+*/
 }
 
-bool bank (room_data* rp, char_data *ch,
-          OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+
+bool bank (SPEC_ROOM_ARGS) {
     int money;
 
-    if(type != occurCommand || (cmd != 219 && cmd != 220 && cmd != 221))
+    if(type != occurCommand || (cmd != cmdDeposit && cmd != cmdWithdraw && cmd != cmdBalance))
         return false;
 
     money = atoi((const char *) arg);
@@ -392,7 +398,7 @@ bool bank (room_data* rp, char_data *ch,
     }
 
     /*deposit*/
-    if (cmd==219) {
+    if (cmd==cmdDeposit) {
         if (money > GET_GOLD(ch)) {
             send_to_char("You don't have enough for that!\n\r", ch);
             return true;
@@ -412,7 +418,7 @@ bool bank (room_data* rp, char_data *ch,
         }
         /*withdraw*/
 
-    } else if (cmd==220) {
+    } else if (cmd==cmdWithdraw) {
 
         if (money > GET_BANK(ch)) {
             send_to_char("You don't have enough in the bank for that!\n\r", ch);
@@ -429,7 +435,7 @@ bool bank (room_data* rp, char_data *ch,
                 return true;
             }
         }
-    } else if (cmd == 221) {
+    } else if (cmd == cmdBalance) {
         print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
         return true;
     }
@@ -437,21 +443,20 @@ bool bank (room_data* rp, char_data *ch,
 }
 
 
-bool pawnshop (room_data* rp, char_data *ch,
-              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool pawnshop (SPEC_ROOM_ARGS) {
     obj_data *temp1;
     int cost, discount, vone, vtwo;
     char argm[MAX_INPUT_LENGTH];
 
-    if (type != occurCommand || (cmd != 56) && (cmd != 57) && (cmd != 58))
+    if (type != occurCommand || (cmd != cmdBuy) && (cmd != cmdSell) && (cmd != cmdValue))
         return false;
 
     switch(cmd) {
-    case 56:
+    case cmdBuy:
         send_to_char("Sorry bud, I only BUY stuff!", ch);
         break;
 
-    case 58:
+    case cmdSell:
         only_argument((const char *) arg, argm);
         if(!(*argm)) {
             send_to_char("What do you want to value??\n\r", ch);
@@ -485,7 +490,7 @@ bool pawnshop (room_data* rp, char_data *ch,
         print_ch(ch,"I value this item at %d to %d coins.'\n\r", vone, vtwo);
         break;
 
-    case 57:
+    case cmdValue:
         only_argument((const char *) arg, argm);
 
         if(!(*argm)) {
@@ -529,6 +534,8 @@ bool pawnshop (room_data* rp, char_data *ch,
         }
 
         extract_obj(temp1);
+        break;
+    default:
         break;
     }
 
@@ -640,8 +647,7 @@ private:
     SpecialProc*	m_proc;
 };
 
-bool room_saver(room_data* rp, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool room_saver(SPEC_ROOM_ARGS) {
     static int loading = 0;
 
     switch(type) {
@@ -654,7 +660,7 @@ bool room_saver(room_data* rp, char_data *ch,
 
     case occurCreate:
         loading++;
-        LoadRoomObjects(rp);
+        LoadRoomObjects(targ);
         loading--;
         break;
 
@@ -664,27 +670,27 @@ bool room_saver(room_data* rp, char_data *ch,
             
             if(obj->type_flag == ITEM_CONTAINER) {
                 send_to_room("The container spills as it hits the floor.\n\r",
-                             rp->number);
+                             targ->number);
                 char_data* ch2 = 0;
-                if (!rp->people.empty())
-                    ch2 = FindChar(rp->people.front());
+                if (!targ->people.empty())
+                    ch2 = FindChar(targ->people.front());
                 OBJ_IN_GDLIST(obj2, obj->contains) {
                     if(ch2)
                         act("$p falls to the ground.",true,ch2,obj2,0,TO_ROOM|TO_CHAR);
                    
                     obj_from_obj(obj2);
-                    obj_to_room(obj2, rp->number);
+                    obj_to_room(obj2, targ->number);
                 } END;
             }
             if(obj->type_flag == ITEM_KEY) {
                 send_to_room("The key shatters as it hits the floor.\n\r",
-                             rp->number);
+                             targ->number);
                 extract_obj(obj);
                 return true;
             }
             if(obj->type_flag == ITEM_TRASH || !obj->cost || !obj->cost_per_day) {
                 send_to_room("The trash disappears as it hits the floor.\n\r",
-                             rp->number);
+                             targ->number);
 		print_slog("Trash nuked: %s\n", obj->name.c_str());
                 extract_obj(obj);
                 return true;
@@ -695,7 +701,7 @@ bool room_saver(room_data* rp, char_data *ch,
 
     case occurPicked:
         if(!loading && !sp->extra) {
-            rs_event_t*	event = new rs_event_t(rp->number, sp);
+            rs_event_t*	event = new rs_event_t(targ->number, sp);
             event->queue(next_pulse(1), true);
             sp->extra = (dword) event;
         }
@@ -751,7 +757,7 @@ private:
     char*	mKeyword;
     char*	mMessage;
     char*	mCommand;
-    int		mCmdNo;
+    CmdType	mCmdNo;
     int		mReclose;
     int		mTarget;
     int		mClass;
@@ -775,9 +781,7 @@ public:
             delete[] mCommand;
     }
 
-    virtual bool Enter(room_data* targ, char_data* ch,
-                     int cmd, const void* arg,
-                     SpecialProc* sp) {
+    virtual bool Enter(SPEC_CLASS_ROOM_ARGS) {
         if (mClass==0&&mRace==-1)
             return false;
         if (((GET_CLASS(ch)&mClass)==0)&&(GET_RACE(ch)!=mRace))
@@ -790,14 +794,12 @@ public:
         return true;
     }
 
-    virtual bool Huh(room_data* targ, char_data* ch,
-                     int cmd, const void* arg,
-                     SpecialProc* sp) {
+    virtual bool Huh(SPEC_CLASS_ROOM_ARGS) {
         char buf[256];
         const char* argument = (const char*) arg;
 
         // check if this is an arbitrary command
-        if(mCmdNo != -1 || mCommand == NULL)
+        if(mCmdNo != cmd_fake || mCommand == NULL)
             return false;
         if(gaincheck(ch))
             return false;
@@ -823,12 +825,10 @@ public:
         return true;
     }
 
-    virtual bool Command(room_data* targ, char_data* ch,
-                         int cmd, const void* arg,
-                         SpecialProc* sp) {
+    virtual bool Command(SPEC_CLASS_ROOM_ARGS) {
         const char* argument = (const char*) arg;
 
-        if(mCmdNo == -1 || cmd != mCmdNo)
+        if(mCmdNo == cmd_fake || cmd != mCmdNo)
             return false;
         if(gaincheck(ch))
             return false;
@@ -867,7 +867,7 @@ public:
             send_to_char("The world shifts around you.\n\r", ch);
             char_from_room(ch);
             char_to_room(ch, mTarget);
-            do_look(ch, "", 0);
+            do_look(ch, "", cmd_fake);
         }
     }
 
@@ -939,7 +939,7 @@ password_room::password_room(room_data* rp, const char*& options)
     mCommand = 0;
     mClass = 0;
     mRace = -1;
-    mCmdNo = -1;
+    mCmdNo = cmd_fake;
     mTarget = -1;
     mExit = false;
     mGain = false;
@@ -973,7 +973,7 @@ password_room::password_room(room_data* rp, const char*& options)
     }
     command_info* cmd;
     if((cmd = lookup_command(buf, 0)) == 0) {
-        mCmdNo = -1;
+        mCmdNo = cmd_fake;
         mCommand = str_dup(buf);
     } else {
         mCmdNo = cmd->index;
@@ -990,9 +990,8 @@ password_room::password_room(room_data* rp, const char*& options)
     mMessage = str_dup(options);
 }
 
-bool password(room_data* rp, char_data *ch,
-             OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    return special_glue(rp, ch, type, cmd, arg, sp, (password_room*) 0);
+bool password(SPEC_ROOM_ARGS) {
+    return special_glue(targ, ch, type, cmd, arg, sp, (password_room*) 0);
 }
 
 class magic_path_room : public special_procedure<room_data> {
@@ -1013,9 +1012,7 @@ public:
         kill_options(mOptions);
     }
 
-    virtual bool Enter(room_data* targ, char_data* ch,
-                       int cmd, const void* arg,
-                       SpecialProc* sp) {
+    virtual bool Enter(SPEC_CLASS_ROOM_ARGS) {
         if (!mValid)
 	    return false;
 
@@ -1064,16 +1061,14 @@ public:
         return true;
     }
 
-    virtual bool Command(room_data* targ, char_data* ch,
-                         int cmd, const void* arg,
-                         SpecialProc* sp) {
+    virtual bool Command(SPEC_CLASS_ROOM_ARGS) {
 	if(!mValid)
 	    return false;
 
 	if(!IsExit())
 	    return false;
 
-	if(cmd<1||cmd>6)
+	if(cmd<cmd_first_direction || cmd>cmd_last_direction)
 	    return false;
 
 	map<GAMEDATA,int>& thisPath = mPaths[mStart];
@@ -1091,7 +1086,7 @@ public:
 		if (mNoisy)
 		    send_to_char(
 "You dont seem to be going where you intended.\n\r",ch);
-		do_look(ch, "",15);
+		do_look(ch, "", cmdLook);
 	    } else {
 		error(targ, "invalid target room", mTarget);
 		mValid = false;
@@ -1170,21 +1165,18 @@ magic_path_room::magic_path_room(room_data* rp, const char*& options)
     }
 }
 
-bool magic_path(room_data* rp, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    return special_glue(rp, ch, type, cmd, arg, sp, (magic_path_room*) 0);
+bool magic_path(SPEC_ROOM_ARGS) {
+    return special_glue(targ, ch, type, cmd, arg, sp, (magic_path_room*) 0);
 }
 
-bool kill_shift(room_data* rp, char_data *ch,
-               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    if(type == occurCommand && cmd == 381) {
+bool kill_shift(SPEC_ROOM_ARGS) {
+    if(type == occurCommand && cmd == cmdShift) {
         send_to_char("A strange force holds your cells in place.\n\r", ch);
         return true;
     }
     return false;
 }
 
-bool god_protected(room_data* rp, char_data *ch,
-                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool god_protected(SPEC_ROOM_ARGS) {
     return false;
 }

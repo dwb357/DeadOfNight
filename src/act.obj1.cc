@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:29 $
-*  $Revision: 1.55 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:34 $
+*  $Revision: 1.56 $
 ************************************************************************* */
 
 #include "system.h"
@@ -428,7 +428,7 @@ bool drop_object(char_data* ch, obj_data* obj, bool hide_from_others) {
         return false;
     }
 
-    if(OccurToObj(obj, ch, occurDrop, 0, NULL))
+    if(OccurToObj(obj, ch, occurDrop, cmd_fake, NULL))
         return false;
 
     act("You drop $p.", false, ch, obj, 0, TO_CHAR);
@@ -491,7 +491,7 @@ void do_drop(COMMAND_ARGS) {
                 } END;
 
                 if(NODUPLICATES)
-                    do_save(ch, "", 0);
+                    do_save(ch, "", cmd_fake);
             }
         } else {
             /* &&&&&& */
@@ -520,7 +520,7 @@ void do_drop(COMMAND_ARGS) {
                     num--;
             }
             if(NODUPLICATES)
-                do_save(ch, "", 0);
+                do_save(ch, "", cmd_fake);
         }
     } else {
         send_to_char("Drop what?\n\r", ch);
@@ -612,7 +612,7 @@ void do_put(COMMAND_ARGS) {
                 num--;
             }
             if(NODUPLICATES)
-                do_save(ch, "", 0);
+                do_save(ch, "", cmd_fake);
         }
     }
 }
@@ -755,7 +755,7 @@ bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide) {
             0, ch, 0, vict, TO_CHAR);
         return false;
     }
-    if(OccurToObj(obj, vict, occurGive, 0, NULL))
+    if(OccurToObj(obj, vict, occurGive, cmd_fake, NULL))
         return false;
 
     obj_from_char(obj);
@@ -775,7 +775,7 @@ bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide) {
     }
     act("You give $p to $N", 0, ch, obj, vict, TO_CHAR);
 
-    OccurToMob(vict, ch, occurReceive, 0, (const char*) obj);
+    OccurToMob(vict, ch, occurReceive, cmd_fake, (const char*) obj);
 
     if(ScanAffects(vict,obj))
         send_to_char("Your stealth is disrupted by your newfound item...\n\r", vict);
@@ -842,7 +842,7 @@ void do_give(COMMAND_ARGS) {
                 GET_GOLD(ch)-=amount;
             GET_GOLD(vict)+=amount;
 
-            OccurToMob(vict, ch, occurPay, 0, (const char*) amount);
+            OccurToMob(vict, ch, occurPay, cmd_fake, (const char*) amount);
 
             SaveChar(NULL, ch, AUTO_RENT, 0);
 
@@ -916,8 +916,8 @@ void do_give(COMMAND_ARGS) {
             send_to_char("You do not seem to have that.\n\r", ch);
 
         if(NODUPLICATES) {
-            do_save(ch, "", 0);
-            do_save(vict, "", 0);
+            do_save(ch, "", cmd_fake);
+            do_save(vict, "", cmd_fake);
         }
     }
 }

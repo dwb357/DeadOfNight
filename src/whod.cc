@@ -6,9 +6,9 @@
 *		      robert@diku.dk (Robert Martin-Legene),             *
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/11/09 05:15:02 $						  *
-*  $Revision: 1.22 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/11/09 07:01:24 $						  *
+*  $Revision: 1.23 $							  *
 \************************************************************************/
 
 #include "system.h"
@@ -37,6 +37,7 @@
 #include "db.h"
 #include "util_str.h"
 #include "utility.h"
+#include "whod.h"
 
 void printhostaddr(in_addr* addr, char* buf);
 void printhost(in_addr* addr, char* buf);
@@ -114,7 +115,7 @@ static int    whod_port;
  * Returns    : --
  * Description: MUD command to set the mode of the WHOD-connection according
  *              to the command string.                                  */
-void do_whod (char_data *ch, const char *arg, int cmd) {
+void do_whod (COMMAND_ARGS) {
     char buf [256];
     char tmp [MAX_STRING_LENGTH];
     int  bit;
@@ -135,7 +136,7 @@ void do_whod (char_data *ch, const char *arg, int cmd) {
     if(!USE_whod)
         return;
 
-    half_chop(arg, buf, tmp);
+    half_chop(argument, buf, tmp);
     if (!*buf) {
         send_to_char("Current WHOD mode:\n\r------------------\n\r", ch);
         snprintbit((long) whod_mode,modes, buf,sizeof(buf));

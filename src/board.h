@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 05:14:53 $
-*  $Revision: 1.16 $
+*  $Date: 2002/11/09 16:38:36 $
+*  $Revision: 1.17 $
 */
 
 #ifndef OCCUR_H
@@ -47,9 +47,7 @@ public:
     ~Board(void);
 
     // command interpretation
-    bool Command(obj_data* obj, char_data* ch,
-                 int cmd, const void* arg,
-                 SpecialProc* sp);
+    bool Command(SPEC_CLASS_OBJ_ARGS);
     void usage(obj_data* obj);
 
     // the 3 commands we actually implement
@@ -79,7 +77,6 @@ protected:
 void InitBoards(void);
 void kill_boards(void);
 
-bool board(obj_data* targ, char_data* ch,
-          OccurType type, int cmd, const void *arg, SpecialProc *sp);
+bool board(SPEC_OBJ_ARGS);
 
 #endif

@@ -4,15 +4,17 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:13 $
-*  $Revision: 1.23 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:56 $
+*  $Revision: 1.24 $
  */
 #ifndef __EVENTS__
 #include "events.h"
 #endif
 
 #include "structs.h"
+
+#include "cmdtab.h"
 
 enum OccurType
 {
@@ -90,48 +92,39 @@ enum InterestType
     interestAll = -1
 };
 
-typedef bool (*MobOccurHandler)(char_data* target,
-                               char_data* sender,
-                               OccurType type,
-                               int subType,
-                               const void* argument,
-                               SpecialProc *sp);
+#define SPEC_MOB_ARGS char_data* targ, char_data *ch, OccurType type, CmdType cmd, const void*arg, SpecialProc *sp
 
-typedef bool (*ObjOccurHandler)(obj_data* target,
-                               char_data* sender,
-                               OccurType type,
-                               int subType,
-                               const void* argument,
-                               SpecialProc *sp);
+typedef bool (*MobOccurHandler)(SPEC_MOB_ARGS);
 
-typedef bool (*RoomOccurHandler)(room_data* target,
-                                char_data* sender,
-                                OccurType type,
-                                int subType,
-                                const void* argument,
-                                SpecialProc *sp);
+#define SPEC_OBJ_ARGS obj_data* targ, char_data *ch, OccurType type, CmdType cmd, const void*arg, SpecialProc *sp
+
+typedef bool (*ObjOccurHandler)(SPEC_OBJ_ARGS);
+
+#define SPEC_ROOM_ARGS room_data* targ, char_data *ch, OccurType type, CmdType cmd, const void*arg, SpecialProc *sp
+
+typedef bool (*RoomOccurHandler)(SPEC_ROOM_ARGS);
 
 bool OccurToPresent(char_data* ch, // check everything in same room
                     OccurType type,
-                    int subType,
+                    CmdType subType,
                     const char* argument);
 
 bool OccurToMob(char_data* targ,
                 char_data* sender,
                 OccurType type,
-                long subType,
+                CmdType subType,
                 const char* argument);
 
 bool OccurToObj(obj_data* targ,
                 char_data* sender,
                 OccurType type,
-                long subType,
+                CmdType subType,
                 const char* argument);
 
 bool OccurToRoom(room_data* targ,
                  char_data* sender,
                  OccurType type,
-                 long subType,
+                 CmdType subType,
                  const char* argument);
 
 bool	AddMobProc(char_data* mob, const char* name);

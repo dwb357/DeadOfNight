@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:58:17 $
-*  $Revision: 1.50 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:40 $
+*  $Revision: 1.51 $
 ************************************************************************* */
 
 #include "system.h"
@@ -144,27 +144,27 @@ shop_data* shop_find(int nr);
 bool is_ok(char_data *keeper, char_data *ch, shop_data* shop) {
     if (IS_PC(keeper) ) {
         do_say(keeper,
-               "What do I know about running a shop?",17);
+               "What do I know about running a shop?", cmdSay);
         return false;
     }
     if (shop->open1>time_info.hours) {
         do_say(keeper,
-               "Come back later!",17);
+               "Come back later!", cmdSay);
         return false;
     } else if (shop->close1<time_info.hours)
         if (shop->open2>time_info.hours) {
             do_say(keeper,
-                   "Sorry, we have closed, but come back later.",17);
+                   "Sorry, we have closed, but come back later.", cmdSay);
             return false;
         } else if (shop->close2<time_info.hours) {
             do_say(keeper,
-                   "Sorry, come back tomorrow.",17);
+                   "Sorry, come back tomorrow.", cmdSay);
             return false;
         };
 
     if(!(CAN_SEE(keeper,ch)))	{
         do_say(keeper,
-               "I don't trade with someone I can't see!",17);
+               "I don't trade with someone I can't see!",cmdSay);
         return false;
     };
 
@@ -172,7 +172,7 @@ bool is_ok(char_data *keeper, char_data *ch, shop_data* shop) {
         return false;
 
     if(IS_SET(ch->mob_act, ACT_SWINDLER)) {
-        do_say(keeper, "I don't deal with swindling thieves!", 0);
+        do_say(keeper, "I don't deal with swindling thieves!", cmd_fake);
         return false;
     }
 
@@ -226,7 +226,7 @@ void shopping_buy( const char *arg, char_data *ch,
     only_argument(arg, argm);
     if(!(*argm)) {
         snprintf(buf, sizeof(buf),  "%s what do you want to buy??", GET_REAL_NAME(ch).c_str());
-        do_tell(keeper,buf,19);
+        do_tell(keeper,buf, cmdTell);
         return;
     };
 
@@ -237,7 +237,7 @@ void shopping_buy( const char *arg, char_data *ch,
 
     if(!(temp1 = get_obj_in_list_vis(ch,argm,keeper->carrying))) {
         snprintf(buf, sizeof(buf),  shop->no_such_item1, GET_REAL_NAME(ch).c_str());
-        do_tell(keeper,buf,19);
+        do_tell(keeper,buf, cmdTell);
         return;
     }
 
@@ -252,7 +252,7 @@ void shopping_buy( const char *arg, char_data *ch,
 
         if(!it) {
             snprintf(buf, sizeof(buf),  "I seem to have run out of those!\n\r");
-            do_tell(keeper, buf, 19);
+            do_tell(keeper, buf, cmdTell);
             break;
         }
 
@@ -278,14 +278,14 @@ void shopping_buy( const char *arg, char_data *ch,
             snprintf(buf, sizeof(buf),
                      shop->missing_cash2,
                      GET_REAL_NAME(ch).c_str());
-            do_tell(keeper,buf,19);
+            do_tell(keeper,buf,cmdTell);
 
             switch(shop->temper1)	{
             case 0:
-                do_action(keeper,GET_REAL_NAME(ch),30);
+                do_action(keeper,GET_REAL_NAME(ch), cmdPuke);
                 break;
             case 1:
-                do_emote(keeper,"grins happily",36);
+                do_emote(keeper,"grins happily", cmdEmote);
                 break;
             }
             break;
@@ -315,7 +315,7 @@ void shopping_buy( const char *arg, char_data *ch,
 
     if(total) {
         snprintf(buf, sizeof(buf),  shop->message_buy, GET_REAL_NAME(ch).c_str(), total);
-        do_tell(keeper,buf,19);
+        do_tell(keeper,buf, cmdTell);
     }
 
     GET_GOLD(keeper) += total;
@@ -336,13 +336,13 @@ void shopping_sell( const char *arg, char_data *ch,
     if(!(*argm))	{
         snprintf(buf, sizeof(buf),  "%s What do you want to sell??",
                  GET_REAL_NAME(ch).c_str());
-        do_tell(keeper,buf,19);
+        do_tell(keeper, buf, cmdTell);
         return;
     }
 
     if (!( temp1 = get_obj_in_list_vis(ch,argm,ch->carrying))) {
         snprintf(buf, sizeof(buf),  shop->no_such_item2,GET_REAL_NAME(ch).c_str());
-        do_tell(keeper,buf,19);
+        do_tell(keeper,buf, cmdTell);
         return;
     }
 
@@ -355,7 +355,7 @@ void shopping_sell( const char *arg, char_data *ch,
     if (!(trade_with(temp1,shop))||(temp1->cost<1)) {
         snprintf(buf, sizeof(buf), shop->do_not_buy,
                  GET_REAL_NAME(ch).c_str());
-        do_tell(keeper,buf,19);
+        do_tell(keeper,buf, cmdTell);
         return;
     }
 
@@ -363,7 +363,7 @@ void shopping_sell( const char *arg, char_data *ch,
                                 shop->profit_sell)) {
         snprintf(buf, sizeof(buf), shop->missing_cash1
                  ,GET_REAL_NAME(ch).c_str());
-        do_tell(keeper,buf,19);
+        do_tell(keeper,buf, cmdTell);
         return;
     }
 
@@ -399,7 +399,7 @@ void shopping_sell( const char *arg, char_data *ch,
     snprintf(buf, sizeof(buf), shop->message_sell,
              GET_REAL_NAME(ch).c_str(), cost);
 
-    do_tell(keeper,buf,19);
+    do_tell(keeper,buf, cmdTell);
 
     print_ch(ch,"The shopkeeper now has %s.\n\r", OBJ_SHORT(temp1).c_str());
 
@@ -407,7 +407,7 @@ void shopping_sell( const char *arg, char_data *ch,
                                 shop->profit_sell)) {
         snprintf(buf, sizeof(buf), shop->missing_cash1
                  ,GET_REAL_NAME(ch).c_str());
-        do_tell(keeper,buf,19);
+        do_tell(keeper,buf, cmdTell);
         return;
     }
 
@@ -440,26 +440,26 @@ void shopping_value( const char *arg, char_data *ch,
     if(!(*argm)) {
         snprintf(buf, sizeof(buf), "%s What do you want me to valuate??",
                  GET_REAL_NAME(ch).c_str());
-        do_tell(keeper,buf,19);
+        do_tell(keeper,buf, cmdTell);
         return;
     }
 
     if(!( temp1 = get_obj_in_list_vis(ch,argm,ch->carrying))) {
         snprintf(buf, sizeof(buf), shop->no_such_item2,
                  GET_REAL_NAME(ch).c_str());
-        do_tell(keeper,buf,19);
+        do_tell(keeper,buf, cmdTell);
         return;
     }
 
     if(!(trade_with(temp1,shop))) {
         snprintf(buf, sizeof(buf),  shop->do_not_buy, GET_REAL_NAME(ch).c_str());
-        do_tell(keeper,buf,19);
+        do_tell(keeper,buf, cmdTell);
         return;
     }
 
     snprintf(buf, sizeof(buf), "%s I'll give you %d gold coins for that!",
              GET_REAL_NAME(ch).c_str(),(int) (temp1->cost * shop->profit_sell));
-    do_tell(keeper,buf,19);
+    do_tell(keeper,buf, cmdTell);
 }
 
 void shopping_list( const char *arg, char_data *ch,
@@ -497,13 +497,13 @@ void shopping_kill( const char *arg, char_data *ch,
     case 0:
         snprintf(buf, sizeof(buf), "%s Don't ever try that again!",
                  GET_REAL_NAME(ch).c_str());
-        do_tell(keeper,buf,19);
+        do_tell(keeper,buf, cmdTell);
         return;
 
     case 1:
         snprintf(buf, sizeof(buf), "%s Scram - midget!",
                  GET_REAL_NAME(ch).c_str());
-        do_tell(keeper,buf,19);
+        do_tell(keeper,buf, cmdTell);
         return;
 
     default :
@@ -512,14 +512,13 @@ void shopping_kill( const char *arg, char_data *ch,
 }
 
 
-bool shop_keeper(char_data *targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
+bool shop_keeper(SPEC_MOB_ARGS) {
     char argm[MAX_INPUT_LENGTH];
 
     switch(type) {
 
     case occurDeath:
-        do_say(targ, "Fortunately, I just went to the bank.", 0);
+        do_say(targ, "Fortunately, I just went to the bank.", cmd_fake);
         GET_GOLD(targ) = 0;
         break;
 
@@ -533,52 +532,52 @@ bool shop_keeper(char_data *targ, char_data *ch,
                 break;
 
             switch(cmd) {
-            case 56:		// buy
+            case cmdBuy:		// buy
                 if(!AWAKE(targ))
                     return false;
 
                 if(FIGHTING(targ)) {
-                    do_say(targ, "I'm too busy for that right now", 0);
+                    do_say(targ, "I'm too busy for that right now", cmd_fake);
                     return true;
                 }
                 shopping_buy((const char *) arg,ch,targ,shop);
                 return true;
 
-            case 57:		// sell
+            case cmdSell:		// sell
                 if(!AWAKE(targ))
                     return false;
 
                 if(FIGHTING(targ)) {
-                    do_say(targ, "I'm too busy for that right now", 0);
+                    do_say(targ, "I'm too busy for that right now", cmd_fake);
                     return true;
                 }
                 shopping_sell((const char *) arg,ch,targ,shop);
                 return true;
 
-            case 58:		// value
+            case cmdValue:		// value
                 if(!AWAKE(targ))
                     return false;
 
                 if(FIGHTING(targ)) {
-                    do_say(targ, "I'm too busy for that right now", 0);
+                    do_say(targ, "I'm too busy for that right now", cmd_fake);
                     return true;
                 }
                 shopping_value((const char *) arg,ch,targ,shop);
                 return true;
 
-            case 59:		// list
+            case cmdList:		// list
                 if(!AWAKE(targ))
                     return false;
 
                 if(FIGHTING(targ)) {
-                    do_say(targ, "I'm too busy for that right now", 0);
+                    do_say(targ, "I'm too busy for that right now", cmd_fake);
                     return true;
                 }
                 shopping_list((const char *) arg,ch,targ,shop);
                 return true;
 
-           case 25:		// kill
-            case 70:		// hit
+            case cmdKill:		// kill
+            case cmdHit:		// hit
                 only_argument((const char *) arg, argm);
 
                 if (targ == get_char_room(argm, ch->in_room)) {
@@ -587,12 +586,14 @@ bool shop_keeper(char_data *targ, char_data *ch,
                 }
                 break;
 
-            case 84:		// cast
-            case 207:		// recite
-            case 172:		// use
+            case cmdCast:		// cast
+            case cmdRecite:		// recite
+            case cmdUse:		// use
                 act("$N tells you 'No magic here - kid!'.",
                     false, ch, 0, targ, TO_CHAR);
                 return true;
+            default:
+                return false;
             }
         }
         break;

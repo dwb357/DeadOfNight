@@ -5,11 +5,13 @@
  * Copr. 1994-6 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/10/12 09:32:52 $
-*  $Revision: 1.10 $
+*  $Date: 2002/11/09 05:15:01 $
+*  $Revision: 1.11 $
  */
 
 #include <vector>
+
+#include "cmdtab.h"
 
 class track_step {
 public:
@@ -64,6 +66,6 @@ track_path*	path_rebuild(int in_room, track_path* path);
 /* do ongoing maintenance of an in-progress track */
 int track(char_data* ch);
 
-void		do_path(char_data* ch, const char* arg, int cmd);
+void		do_path(COMMAND_ARGS);
 
 #endif

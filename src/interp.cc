@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:56:20 $
-*  $Revision: 1.122 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:38 $
+*  $Revision: 1.123 $
 */
 
 #include "system.h"
@@ -111,37 +111,38 @@ const char* AUTH_MESSAGE =
 
     "PLEASE BE PATIENT AND ALLOW AN IMMORTAL TO REVIEW YOUR CASE AND AUTHORIZE YOU!\n\r\n\r";
 
-void hide_test(char_data *ch, int cmd) {
+void hide_test(char_data *ch, CmdType cmd) {
     /* for now legal commands include tell/gtell, can be removed later */
-    static int legal[]={8 /*exits*/, 15 /*look*/, 16 /*score*/, 19 /*tell*/,
-                        20 /*inventory*/, 38 /*help*/, 39 /*who*/,
-                        54 /*news*/, 55 /*equipment*/, 62 /*weather*/,
-                        65 /*last*/, 69 /*save*/, 76 /*time*/,
-                        80, 81, 82, /*idea, bug, typo*/ 152, /* sneak */
-                        153 /*hide*/, 156 /* steal */,
-                        164 /* practise */, 168 /*info*/, 170 /*practice*/,
-                        174 /*levels*/, 186 /*ooc*/, 189 /*reply*/,
-                        193 /*set*/, 200 /*wizlist*/,
-                        201 /*consider*/, 212 /*credits*/,
-                        215 /*deafen*/, 234 /*whozone*/,
-                        236 /*attribute*/, 237 /*world*/, 238 /*allspells*/,
-                        247 /*chpwd*/, 253 /*leeches*/,
-                        259 /*spells*/, 320 /*commands*/, 323 /*gtell*/,
-                        324 /*alias*/, 325 /*unalias*/, 335 /*cls*/,
-                        348 /*flags*/, 351 /*helptopics*/,
-                        400 /*motd*/, 404 /*page*/, 417 /*channels*/,
-                        406 /*policy*/, 428 /* herolist */,
-                        441 /* aclan */, 442 /*clans*/,
-                        447 /*palm*/, 448 /*place*/,
-                        449 /*spy*/ , 450 /*trail*/,
-                        461 /* legendlist */,
-			302 /* keywords */,
-			74 /* stat */,
-                        0};
-    static int sneak_legal[] = {1,2,3,4,5,6, /*directions*/
-                        7, /*enter*/
-                        103, /*leave*/
-                        0};
+    static CmdType legal[]={cmdExits, cmdLook, cmdScore, cmdTell,
+                        cmdInventory, cmdHelp, cmdWho,
+                        cmdNews, cmdEquipment, cmdWeather,
+                        cmdLast, cmdSave, cmdTime,
+                        cmdIdea, cmdTypo, cmdBuy, cmdSneak, 
+                        cmdHide, cmdSteal,
+                        cmdPractise, cmdInfo, cmdPractice,
+                        cmdLevels, cmdOoc, cmdReply,
+                        cmdSet, cmdWizlist,
+                        cmdConsider, cmdCredits,
+                        cmdDeafen, cmdWhozone,
+                        cmdAttribute, cmdWorld, cmdAllspells,
+                        cmdChpwd, cmdLeeches,
+                        cmdSpells , cmdCommands, cmdGtell,
+                        cmdAlias, cmdUnalias, cmdCls,
+                        cmdFlags, cmdHelptopics,
+                        cmdMotd, cmdPage, cmdChannels,
+                        cmdPolicy, cmdHerolist,
+                        cmdAclan, cmdClans,
+                        cmdPalm, cmdPlace,
+                        cmdSpy , cmdTrail,
+                        cmdLegendlist,
+			cmdKeywords,
+			cmdStat,
+                        cmd_fake};
+
+    static CmdType sneak_legal[] = {cmdNorth,cmdEast,cmdSouth,cmdWest,cmdUp,cmdDown,
+                        cmdEnter,
+                        cmdLeave,
+                        cmd_fake};
 
 
     if (!IS_AFFECTED(ch, AFF_HIDE)
@@ -150,18 +151,18 @@ void hide_test(char_data *ch, int cmd) {
         return;
        
     /* special case for inside do_move */
-    if (IS_AFFECTED(ch, AFF_SNEAK) && (cmd == 0))
+    if (IS_AFFECTED(ch, AFF_SNEAK) && (cmd == cmd_fake))
         return;
        
     /* special sneak protected command list */
     if (IS_AFFECTED(ch, AFF_SNEAK))
-        for (const int* ptr = sneak_legal ; *ptr ; ++ptr)
+        for (const CmdType* ptr = sneak_legal ; *ptr != cmd_fake ; ++ptr)
             if(*ptr == cmd &&
 	       (!IS_PC(ch) ||
 		IS_IMMORTAL(ch) ? true : number(1,101) <= GET_SKILL(ch, SKILL_SNEAK)))
                 return;
 
-    for(const int* ptr = legal ; *ptr ; ++ptr)
+    for(const CmdType* ptr = legal ; *ptr != cmd_fake ; ++ptr)
         if(*ptr == cmd)
             return;
 
@@ -231,8 +232,8 @@ void command_interpreter(char_data *ch, const char *argument, int expand) {
     }
 
     if(IS_AFK(ch)) {
-        do_afk(ch, "", 420);
-        if(cmd->index == 420)
+        do_afk(ch, "", cmdAfk);
+        if(cmd->index == cmdAfk)
             return;
     }
 
@@ -285,9 +286,9 @@ void command_interpreter(char_data *ch, const char *argument, int expand) {
     } else if(cmd->command_pointer == 0) {
         send_to_char("Sorry, but that command has yet to be implemented...\n\r",
                     ch);
-    } else if(cmd->index <= 6 || no_specials || !special(ch, cmd->index, arg)) {
+    } else if(cmd->index <= cmd_last_direction || no_specials || !special(ch, cmd->index, arg)) {
         /* never log directions or chpwd command */
-        if(cmd->index > 6 && cmd->index != 247) {
+        if(cmd->index > cmd_last_direction && cmd->index != cmdChpwd) {
             if (IS_SET(ch->flags, PLR_LOGALL)) {
                 print_slog("%s:%s %s (logall)",
                           GET_REAL_NAME(ch).c_str(), command, arg);
@@ -340,12 +341,12 @@ void argument_interpreter(const char *argument,char *first_arg,char *second_arg 
 }
 
 
-bool special(char_data *ch, int cmd, const char *arg) {
+bool special(char_data *ch, CmdType cmd, const char *arg) {
     return OccurToPresent(ch, occurCommand, cmd, arg);
 }
 
 bool do_huh(char_data* ch, const char* command) {
-    if(!OccurToPresent(ch, occurHuh, 0, command)) {
+    if(!OccurToPresent(ch, occurHuh, cmd_fake, command)) {
         send_to_char("Pardon? \n\r", ch);
         return false;
     }
@@ -740,7 +741,7 @@ void create_player(char_data* ch) {
 
     set_connected(tmp_desc, CON_RECONNECT);
 
-    do_look(ch, "", 0);
+    do_look(ch, "", cmd_fake);
 }
 
 int show_motd(descriptor_data* d) {
@@ -865,7 +866,7 @@ void enter_game(descriptor_data* d, int to_room) {
 
     act("$n has entered the game.",
         true, ch, 0, 0, TO_ROOM);
-    do_look(ch, "",15);
+    do_look(ch, "", cmdLook);
     if(IS_GOD(ch))
         list_pages(ch, 0);
     d->prompt_timer = 1;

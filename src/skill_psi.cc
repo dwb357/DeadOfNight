@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:58 $
-*  $Revision: 1.64 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:58:21 $
+*  $Revision: 1.65 $
 */
 #include "system.h"
 
@@ -510,7 +510,7 @@ void do_drain_mana(COMMAND_ARGS) {
     } else {
         act("You drain precious mana from $N!",false,ch,0,target,TO_CHAR);
         act("You scream in pain as $n drains raw mana from you!",true,ch,0,target,TO_VICT);
-        do_action(target,"",32);
+        do_action(target,"", cmdScream);
         use_mana(ch, -mana_diff / 2);
     }
 
@@ -605,7 +605,7 @@ void do_gateway(COMMAND_ARGS) {
     gate_event*	event;
 
 
-    if (cmd==383)
+    if (cmd==cmdLgate)
         skill=SKILL_LESSER_GATE;
     else
         skill=SKILL_GREATER_GATE;
@@ -679,22 +679,24 @@ void do_psi_attack (COMMAND_ARGS) {
     int dam, skill;
 
     switch (cmd) {
-    case 389:
+    case cmdBlast:
         skill=SKILL_PSIONIC_BLAST;
         dam=dice(GET_MAX_LEVEL(ch),9);
         break;
-    case 422:
+    case cmdCombust:
         skill=SKILL_COMBUSTION;
         dam=dice(GET_MAX_LEVEL(ch),7);
         break;
-    case 423:
+    case cmdThought:
         skill=SKILL_THOUGHT_THROW;
         dam=dice(GET_MAX_LEVEL(ch),5);
         break;
-    default:
+    case cmdConstrict:
         skill=SKILL_CONSTRICT;
         dam=dice(GET_MAX_LEVEL(ch),3);
         break;
+    default:
+        return;
     }
 
     if (!can_do(ch, skill, false))
@@ -735,7 +737,7 @@ void do_psi_attack (COMMAND_ARGS) {
             act("$N locks eyes with you for a moment..",true,ch,0,victim,TO_CHAR);
             act("$N locks eyes with $n for a moment...",true,ch,0,victim,TO_ROOM);
             if(IsImmune(victim, IMM_PSIONIC))
-                do_action(victim,"",27);
+                do_action(victim,"", cmdLaugh);
             else if(IsResist(victim, IMM_PSIONIC) && number(1,2) == 1) {
                 act("You smash through $N's feeble psionic barrier and crush $N sanity!",true,ch,0,victim,TO_CHAR);
                 if(IsHumanoid(victim))
@@ -750,10 +752,10 @@ void do_psi_attack (COMMAND_ARGS) {
                 else
                     act("$N shivers for a moment...",true,ch,0,victim,TO_ROOM);
             } else if(IsSusc(victim, IMM_PSIONIC)) {
-                do_action(victim,"",32);
+                do_action(victim,"", cmdScream);
                 stun_opponent(ch, victim, SKILL_PSIONIC_BLAST, 0, IMM_PSIONIC);
             } else {
-                do_action(victim,"",272);
+                do_action(victim,"", cmdGrimace);
                 stun_opponent(ch, victim, SKILL_PSIONIC_BLAST, 0, IMM_PSIONIC);
             }
         }

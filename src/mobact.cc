@@ -4,9 +4,9 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:57:59 $
-*  $Revision: 1.52 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:39 $
+*  $Revision: 1.53 $
  ************************************************************************* */
 
 #include "system.h"
@@ -217,7 +217,7 @@ bool MobScavenge(char_data *ch) {
             obj_to_char(best_obj, ch);
             act("$n gets $p.",false,ch,best_obj,0,TO_ROOM);
             if((!CAN_WEAR(best_obj, WEAR_ONHAND)) && (can_wear_test(ch,best_obj)))
-                do_wear(ch,fname(OBJ_NAME(best_obj)),0); /*** wear item ***/
+                do_wear(ch,fname(OBJ_NAME(best_obj)), cmd_fake); /*** wear item ***/
             return true;
         }
     }
@@ -225,7 +225,7 @@ bool MobScavenge(char_data *ch) {
 }
 
 void do_attack(char_data* ch, char_data* vict) {
-    if(!OccurToMob(ch, vict, occurFume, 0, NULL))
+    if(!OccurToMob(ch, vict, occurFume, cmd_fake, NULL))
         hit(ch, vict, 0);
 }
 
@@ -274,7 +274,7 @@ void mobile_activity(char_data *ch) {
     if(ch->fighting)
         return;
 
-    if(OccurToMob(ch, NULL, occurIdle, 0, NULL))
+    if(OccurToMob(ch, NULL, occurIdle, cmd_fake, NULL))
         return;
 
     if(!AWAKE(ch))
@@ -292,7 +292,7 @@ void mobile_activity(char_data *ch) {
     if ((GET_HIT(ch) < (GET_MAX_HIT(ch)/2)) &&
             IS_SET(ch->mob_act, ACT_AFRAID) &&
             ((tmp_ch = FindAFearee(ch)) != NULL)) {
-        do_flee(ch, "", 0);
+        do_flee(ch, "", cmd_fake);
         return;
     }
 
@@ -303,7 +303,7 @@ void mobile_activity(char_data *ch) {
 
     if (IS_SET(ch->mob_act, ACT_AFRAID) &&
             (tmp_ch = FindAFearee(ch))!= NULL) {
-        do_flee(ch, "", 0);
+        do_flee(ch, "", cmd_fake);
         return;
     }
 
@@ -478,7 +478,7 @@ void FindABetterWeapon(char_data *mob) {
 
     if (GetHandDamage(mob) > GetDamage(best, mob)) {
         if ((item=FindObject(mob->equipment[WEAR_ONHAND]))) {
-            do_remove(mob, OBJ_NAME(item), 0);
+            do_remove(mob, OBJ_NAME(item), cmd_fake);
         }
     } else {
         /*
@@ -486,14 +486,14 @@ void FindABetterWeapon(char_data *mob) {
         */
         if (best->carried_by == mob->Ident()) {
             if ((item=FindObject(mob->equipment[WEAR_ONHAND]))) {
-                do_remove(mob, OBJ_NAME(item), 0);
+                do_remove(mob, OBJ_NAME(item), cmd_fake);
             }
-            do_wield(mob, OBJ_NAME(best), 0);
+            do_wield(mob, OBJ_NAME(best), cmd_fake);
         } else if (best->equipped_by == mob->Ident()) {
             /* do nothing */
             return;
         } else {
-            do_get(mob, OBJ_NAME(best), 0);
+            do_get(mob, OBJ_NAME(best), cmd_fake);
         }
     }
 }
@@ -563,7 +563,7 @@ bool go_direction(char_data *ch, int dir, int tracking) {
             return false;
     }
     if (!IS_SET(EXIT(rp,dir)->exit_info, EX_CLOSED)) {
-        do_move(ch, "", dir+1);
+        do_move(ch, "", (CmdType) (dir+1));
         return true;
     } else if ( IsHumanoid(ch) && !IS_SET(EXIT(rp,dir)->exit_info, EX_LOCKED) ) {
         open_door(ch, dir);

@@ -4,12 +4,13 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/06 17:42:33 $
-*  $Revision: 1.23 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:34 $
+*  $Revision: 1.24 $
  */
 
 #include "sstring.h"
+#include "cmdtab.h"
 
 class DOMElement;
 class char_data;
@@ -68,7 +69,7 @@ public:
     int			Level(char_data* ch);
 
     // execute the "clan" command
-    void		DoCommand(char_data* ch, const char* argument, int cmd);
+    void		DoCommand(COMMAND_ARGS);
     void		DoEnlist(char_data* ch, const char* argument);
     void		DoEject(char_data* ch, const char* argument);
     void		DoResign(char_data* ch, const char* argument);

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/10 04:15:20 $
-*  $Revision: 1.66 $
+*  $Date: 2002/11/10 09:59:30 $
+*  $Revision: 1.67 $
 */
 #include "system.h"
 
@@ -37,8 +37,8 @@
 void do_bash(COMMAND_ARGS) {
     char_data *victim;
     int mods;
-    const char* verb = cmd == 157 ? "bash" : "trip";
-    int skill = cmd == 157 ? SKILL_BASH : SKILL_TRIP;
+    const char* verb = (cmd == cmdBash) ? "bash" : "trip";
+    int skill = (cmd == cmdBash) ? SKILL_BASH : SKILL_TRIP;
 
     if (!can_do(ch, skill, false))
         return;
@@ -185,7 +185,7 @@ void do_backstab(COMMAND_ARGS) {
     int mods;
     obj_data* wielded;
     int w_type;
-    int skill = (cmd == 154) ? SKILL_BACKSTAB : SKILL_CIRCLE;
+    int skill = (cmd == cmdBackstab) ? SKILL_BACKSTAB : SKILL_CIRCLE;
 
     if (!can_do(ch, skill, false))
         return;
@@ -193,7 +193,7 @@ void do_backstab(COMMAND_ARGS) {
     if (NULL == (victim = set_target(ch, argument, skill)))
         return;
 
-    if (cmd != 376) {
+    if (cmd != cmdCircle) {
         if (ch->attackers) {
             send_to_char("There's no way to reach that back while you're fighting!\n\r", ch);
             return;
@@ -261,7 +261,7 @@ void do_backstab(COMMAND_ARGS) {
     if(!StartFight(ch, victim, 1, false))
         return;
 
-    if (cmd == 376) {
+    if (cmd == cmdCircle) {
         act("$n circles around behind $N for a backstab...",
             true,ch,0,victim,TO_NOTVICT);
         act("You circle around behind $N for a backstab...",
@@ -306,7 +306,7 @@ void do_backstab(COMMAND_ARGS) {
     if (!CAN_SEE(victim, ch))
         mods -= 4;
 
-    if ((cmd != 376) ||
+    if ((cmd != cmdCircle) ||
             !NewSkillSave(ch, victim, SKILL_CIRCLE,2 - victim->attackers, 0)) {
         if (!ch->skills.empty() && GET_SKILL(ch, SKILL_BACKSTAB) &&
                 (!AWAKE(victim) || !NewSkillSave(ch,victim,SKILL_BACKSTAB,mods,0))) {
@@ -554,7 +554,7 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
         if (IS_SET(victim->mob_act, ACT_NICE_THIEF)) {
             char buf[256];
             snprintf(buf, sizeof(buf),  "%s is a bloody thief.", GET_NAME(ch).c_str());
-            do_shout(victim, buf, 0);
+            do_shout(victim, buf, cmd_fake);
             send_to_char("Don't you ever do that again!\n\r", ch);
         } else if(!IS_PC(victim)) {
             //safe because victim isnt PC.
@@ -649,7 +649,7 @@ void do_steal(COMMAND_ARGS) {
                 ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) >= CAN_CARRY_W(ch))) {
             send_to_char("You cannot carry that much.\n\r", ch);
         } else {
-            if(OccurToObj(obj, ch, occurSteal, 0, NULL))
+            if(OccurToObj(obj, ch, occurSteal, cmd_fake, NULL))
                 return;
             if(eq_pos > -1)
                 obj = unequip_char(victim, eq_pos);
@@ -662,8 +662,8 @@ void do_steal(COMMAND_ARGS) {
                 obj_to_char(obj, ch);
             }
             if(NODUPLICATES) {
-                do_save(ch, "", 0);
-                do_save(victim, "", 0);
+                do_save(ch, "", cmd_fake);
+                do_save(victim, "", cmd_fake);
             }
         }
     } else {
@@ -964,7 +964,7 @@ void do_climb(COMMAND_ARGS) {
             act("$n drops down from $T.", true, ch, NULL, desc, TO_ROOM);
         }
 
-        do_look(ch, "", 0);
+        do_look(ch, "", cmd_fake);
     }
 
     WAIT_STATE(ch, PULSE_VIOLENCE);

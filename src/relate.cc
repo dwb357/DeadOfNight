@@ -1,9 +1,9 @@
 /*
  * Copr. 1996-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/20 21:46:33 $
+*  $Revision: 1.58 $
  */
 
 #include "system.h"
@@ -196,11 +196,11 @@ void obj_to_world(obj_data* obj) {
             obj_index[obj->item_number].number++;
     }
 
-    OccurToObj(obj, 0, occurCreate, 0, NULL);
+    OccurToObj(obj, 0, occurCreate, cmd_fake, NULL);
 }
 
 void obj_from_world(obj_data* obj) {
-    OccurToObj(obj, 0, occurDelete, 0, NULL);
+    OccurToObj(obj, 0, occurDelete, cmd_fake, NULL);
 
     object_list.erase(obj);
     event_t* temp;
@@ -249,11 +249,11 @@ void char_to_world(char_data* ch) {
 
     queue_mobile_activity(ch);
 
-    OccurToMob(ch, 0, occurCreate, 0, NULL);
+    OccurToMob(ch, 0, occurCreate, cmd_fake, NULL);
 }
 
 void char_from_world(char_data* ch) {
-    OccurToMob(ch, 0, occurDelete, 0, NULL);
+    OccurToMob(ch, 0, occurDelete, cmd_fake, NULL);
 
     if(ch->nr >= 0) {
         mob_index[ch->nr].number--;
@@ -439,7 +439,7 @@ public:
                 char_to_room(ch, rp->tele_targ);
 
                 if(IS_SET(rp->tele_mask, TELE_LOOK))
-                    do_look(ch, "", 15);
+                    do_look(ch, "", cmdLook);
 
                 if(IS_SET(dest->room_flags, DEATH) && !IS_IMMORTAL(ch))
                     do_death_trap(ch);
@@ -532,7 +532,7 @@ clear_river:
 
                     char_from_room(c);
                     char_to_room(c, targ);
-                    do_look(c, "", 15);
+                    do_look(c, "", cmdLook);
                 }
 	    } END;
         }

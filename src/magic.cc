@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:57:34 $
-*  $Revision: 1.173 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:39 $
+*  $Revision: 1.174 $
 ************************************************************************* */
 
 #include "system.h"
@@ -959,7 +959,7 @@ void spell_fear(SPELL_ARGS) {
         if (!saves_spell(victim, SAVING_SPELL, IMM_FEAR)) {
             act("$n flees in terror!", true, victim, 0, 0, TO_ROOM);
             send_to_char("You flee in terror!\n\r",victim);
-            do_flee(victim,"",0);
+            do_flee(victim,"",cmd_fake);
             return;
         }
     }
@@ -981,7 +981,7 @@ void spell_turn(SPELL_ARGS) {
         if (!saves_spell(victim, SAVING_SPELL, IMM_FEAR)) {
             act("$n flees in terror!", true, victim, 0, 0, TO_ROOM);
             send_to_char("You flee in terror!\n\r",victim);
-            do_flee(victim,"",0);
+            do_flee(victim,"",cmd_fake);
             return;
         }
     }
@@ -1262,7 +1262,7 @@ void spell_resurrection(SPELL_ARGS) {
             */
 
             if(NewSkillSave(ch, victim, SPELL_RESURRECTION, -7, IMM_CHARM)) {
-                do_say(victim, "Thank you very much!", 0);
+                do_say(victim, "Thank you very much!", cmd_fake);
                 ch->hit = GET_MAX_HIT(victim) / 2;
                 update_regens(victim, updateHP);
                 update_pos(victim);
@@ -2144,7 +2144,7 @@ void spell_astral_walk(SPELL_ARGS) {
     char_from_room(ch);
     char_to_room(ch, victim->in_room);
     act("You are blinded for a moment as $n appears in a flash of light!",true,ch,0,0,TO_ROOM);
-    do_look(ch, "",15);
+    do_look(ch, "", cmdLook);
 }
 
 void spell_word_of_recall(SPELL_ARGS) {
@@ -2192,7 +2192,7 @@ void spell_word_of_recall(SPELL_ARGS) {
     char_from_room(victim);
     char_to_room(victim, location);
     act("$n suddenly appears in a puff of smoke!", true, victim, 0, 0, TO_ROOM);
-    do_look(victim, "",15);
+    do_look(victim, "", cmdLook);
 }
 
 void spell_nature_walk(SPELL_ARGS) {
@@ -2228,7 +2228,7 @@ void spell_nature_walk(SPELL_ARGS) {
     char_to_room(ch, victim->in_room);
 
     act("You feel a rush of wind as $n suddenly appears!",true,ch,0,0,TO_ROOM);
-    do_look(ch, "",15);
+    do_look(ch, "", cmdLook);
 }
 
 void spell_teleport(SPELL_ARGS) {
@@ -2264,7 +2264,7 @@ void spell_teleport(SPELL_ARGS) {
     char_to_room(victim, to_room);
 
     act("$n slowly fades in to existence.", true, victim,0,0,TO_ROOM);
-    do_look(victim, "", 0);
+    do_look(victim, "", cmdLook);
 
     if (IS_SET(real_roomp(to_room)->room_flags, DEATH) &&
             !IS_IMMORTAL(victim))
@@ -2347,7 +2347,7 @@ void RawSummon(char_data *victim, char_data *ch) {
     char_to_room(victim, ch->in_room);
     act("$n arrives suddenly.",true,victim,0,0,TO_ROOM);
     act("$n has summoned you!",false,ch,0,victim,TO_VICT);
-    do_look(victim,"",15);
+    do_look(victim, "", cmdLook);
 }
 
 /***********************/
@@ -3321,7 +3321,7 @@ void spell_recall_group(SPELL_ARGS) {
                 char_to_room(tch, location);
                 act("$n suddenly appears in a puff of smoke!",
                     true, tch, 0, 0, TO_ROOM);
-                do_look(tch, "",15);
+                do_look(tch, "", cmdLook);
             }
         }
     } END;
@@ -3332,7 +3332,7 @@ void spell_recall_group(SPELL_ARGS) {
         char_to_room(ch, location);
         act("$n suddenly appears in a puff of smoke!",
             true, ch, 0, 0, TO_ROOM);
-        do_look(ch, "",15);
+        do_look(ch, "", cmdLook);
     }
 }
 

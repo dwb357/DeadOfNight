@@ -2,9 +2,9 @@
  *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:58:11 $
-*  $Revision: 1.17 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:39 $
+*  $Revision: 1.18 $
 ************************************************************************* */
 
 #include "system.h"
@@ -14,7 +14,7 @@
 #include "db.h"
 
 bool OccurToPresent(char_data* ch, OccurType type,
-                    int subType, const char* argument) {
+                    CmdType subType, const char* argument) {
     obj_data* obj;
     room_data* rp;
 
@@ -75,7 +75,7 @@ bool OccurToPresent(char_data* ch, OccurType type,
 bool OccurToMob(char_data* targ,
                 char_data* sender,
                 OccurType type,
-                long subType,
+                CmdType subType,
                 const char* argument) {
     MobOccurHandler	proc;
     InterestType	interest = (InterestType) (1 << type);
@@ -93,7 +93,7 @@ bool OccurToMob(char_data* targ,
 bool OccurToObj(obj_data* targ,
                 char_data* sender,
                 OccurType type,
-                long subType,
+                CmdType subType,
                 const char* argument) {
     ObjOccurHandler	proc;
     InterestType	interest = (InterestType) (1 << type);
@@ -111,7 +111,7 @@ bool OccurToObj(obj_data* targ,
 bool OccurToRoom(room_data* targ,
                  char_data* sender,
                  OccurType type,
-                 long subType,
+                 CmdType subType,
                  const char* argument) {
     RoomOccurHandler	proc;
     InterestType	interest = (InterestType) (1 << type);
