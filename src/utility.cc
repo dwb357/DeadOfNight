@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2001/04/22 20:31:25 $						  *
-*  $Revision: 1.150 $							  *
+*  $Author: smith $							  *
+*  $Date: 2001/04/23 01:31:28 $						  *
+*  $Revision: 1.151 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2485,7 +2485,7 @@ void boot_players(const char* dir)
 		ptr = wizards + GET_TRUST(ch);
 
 		if(ptr->number >= GODS_PER_LEVEL)
-		    print_log("Too many gods at level %d\n", GET_TRUST(ch));
+		    print_log("Too many gods at level %d", GET_TRUST(ch));
 		else
 		{
 		    char* line;

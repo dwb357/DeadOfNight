@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.9 $
+*  $Date: 1999/12/13 19:45:20 $
+*  $Revision: 1.10 $
  */
 
 #include "config.h"
@@ -203,7 +203,7 @@ sstring_ref* sstring_ref::ref(void)
     }
     else
     {
-	print_log("Splitting stringref: count = %d\n", mLinks);
+	print_log("Splitting stringref: count = %d", mLinks);
 	return (new sstring_ref(*this))->ref();
     }
 }

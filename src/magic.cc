@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/04/22 08:06:04 $
-*  $Revision: 1.147 $
+*  $Author: dwb $
+*  $Date: 2001/05/01 02:25:54 $
+*  $Revision: 1.148 $
 ************************************************************************* */
 
 #include "config.h"
@@ -648,7 +648,7 @@ void spell_clone(byte level, char_data *ch, int type,
 
     } else if (vict) {
 
-        print_log("%s tried to clone %s\n", GET_NAME(ch), GET_NAME(vict));
+        print_log("%s tried to clone %s", GET_NAME(ch), GET_NAME(vict));
         send_to_char("Sorry, can't clone people yet.\n\r", ch);
     }
 }

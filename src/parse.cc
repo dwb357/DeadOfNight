@@ -2,8 +2,8 @@
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:35 $
-*  $Revision: 1.7.2.1 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.8 $
  */
 
 #include "config.h"
@@ -114,7 +114,7 @@ void AddParseEntry(parse_table* tableP,
 
 	    if(!entry->key[match_len] && !key[match_len])
 	    {
-		print_log("Duplicate parse entry: %s\n", key);
+		print_log("Duplicate parse entry: %s", key);
 		return;
 	    }
       

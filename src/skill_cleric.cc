@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/08/04 05:01:59 $
-*  $Revision: 1.34 $
+*  $Author: smith $
+*  $Date: 2001/04/16 09:01:44 $
+*  $Revision: 1.35 $
 */
 #include "config.h"
 
@@ -242,7 +242,7 @@ void do_consecrate(COMMAND_ARGS)
     if(!rp)
     {
 	send_to_char("Where are you anyway?\n\r", ch);
-	print_log("Consecrate used by %s in unknown room %d\n",
+	print_log("Consecrate used by %s in unknown room %d",
 		  GET_NAME(ch), ch->in_room);
     }
     else if(IS_SET(rp->room_flags, SACRED))
@@ -267,7 +267,7 @@ void do_desecrate(COMMAND_ARGS)
     if(!rp)
     {
 	send_to_char("Where are you anyway?\n\r", ch);
-	print_log("Desecrate used by %s in unknown room %d\n",
+	print_log("Desecrate used by %s in unknown room %d",
 		  GET_NAME(ch), ch->in_room);
     }
     else if(!IS_SET(rp->room_flags, SACRED))

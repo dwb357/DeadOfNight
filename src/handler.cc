@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:15 $
-*  $Revision: 1.63 $
+*  $Author: smith $
+*  $Date: 2001/04/15 12:57:56 $
+*  $Revision: 1.64 $
  ************************************************************************* */
 
 #include "config.h"
@@ -95,7 +95,7 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
 	    amt = mod && 0xffff;
 	    if(skill < 0 || skill > MAX_SKILLS)
 	    {
-		print_log("bad skill apply: %d %d\n", skill, mod);
+		print_log("bad skill apply: %d %d", skill, mod);
 	    }
 	    else if(add)
 		ch->skills[skill].learned += amt;

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:38 $
-*  $Revision: 1.14.2.1 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.15 $
  */
 
 #include "config.h"
@@ -386,7 +386,7 @@ static void dm_do_change(struct char_data* ch, dm_info* info, int rnum)
 	ch->conditions[2] = -1;
 	break;
     default:
-	print_log("Unknown dm_type in room %ld: %d\n",
+	print_log("Unknown dm_type in room %ld: %d",
 		ch->in_room, info->type);
     }
 }

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/04/22 04:24:39 $
-*  $Revision: 1.231 $
+*  $Author: dwb $
+*  $Date: 2001/04/25 18:46:25 $
+*  $Revision: 1.232 $
 */
 
 #include "config.h"
@@ -2684,7 +2684,7 @@ void hit(char_data *ch, char_data *victim, int type)
 
     if(GET_POS(ch) <= POSITION_STUNNED)
     {
-	print_log("hit: attacker (%s) is stunned\n", GET_NAME(ch));
+	print_log("hit: attacker (%s) is stunned", GET_NAME(ch));
 	return;
     }
 
@@ -2948,7 +2948,7 @@ void BreakLifeSaverObj(char_data *ch)
 
 	if(!real_roomp(location))
 	{
-	    print_log("Recalling %s to non-exist room %d\n\r",
+	    print_log("Recalling %s to non-exist room %d",
 		      GET_NAME(ch), location);
 	    location = ROOM_RECALL;
 	}

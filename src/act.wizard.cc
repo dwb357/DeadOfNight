@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/08/01 22:52:39 $
-*  $Revision: 1.170 $
+*  $Author: smith $
+*  $Date: 2001/04/16 09:01:43 $
+*  $Revision: 1.171 $
 ************************************************************************* */
 
 #include "config.h"
@@ -801,7 +801,7 @@ void do_at(COMMAND_ARGS)
 
     if(!real_roomp(location))
     {
-	print_log("at %d: room doesn't exist\n", location);
+	print_log("at %d: room doesn't exist", location);
 	return;
     }
 
@@ -911,7 +911,7 @@ void do_goto(COMMAND_ARGS)
   
     if (!(rp = real_roomp(location)))
     {
-	print_log("goto %d: room doesn't exist\n", location);
+	print_log("goto %d: room doesn't exist", location);
 	return;
     }
   

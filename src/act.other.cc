@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/01/14 18:49:24 $
-*  $Revision: 1.73 $
+*  $Author: smith $
+*  $Date: 2001/04/16 09:01:43 $
+*  $Revision: 1.74 $
 ************************************************************************* */
 
 #include "config.h"
@@ -966,7 +966,7 @@ void do_recite(COMMAND_ARGS)
 	    continue;
 	if(!(spell = spell_by_number(scroll->value[i])))
 	{
-	    print_log("Illegal spell %ld on %s\n",
+	    print_log("Illegal spell %ld on %s",
 		      scroll->value[i], OBJ_NAME(scroll));
 	}
 	else if(!IS_SET(spell->targets, TAR_IGNORE))
@@ -1055,7 +1055,7 @@ void do_use(COMMAND_ARGS)
   {
     if(!(spell = spell_by_number(stick->value[3])))
     {
-      print_log("Illegal spell %ld on %s\n",
+      print_log("Illegal spell %ld on %s",
 		stick->value[3], OBJ_NAME(stick));
     }
 

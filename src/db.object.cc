@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/17 19:59:55 $
-*  $Revision: 1.56 $
+*  $Date: 2001/04/22 06:39:13 $
+*  $Revision: 1.57 $
 */
 
 #include "config.h"
@@ -673,7 +673,7 @@ int obj_data::SetField(const string& iField, CTaggedFile* iFile)
 	int		type = iFile->ReadNumber();
 	if(type != type_flag)
 	{
-	    print_log("Object %s changed type\n", name.data());
+	    print_log("Object %s changed type", name.data());
 	}
 	type_flag = type;
     }
