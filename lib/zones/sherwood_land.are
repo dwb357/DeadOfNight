@@ -9984,7 +9984,7 @@ M 0     11205     1     11255    death
 E 1     11193     1     16    silver sickle
 X 0     11242     11255          black coffin
 O 0     11242     20     11255    black box
-P 0     11243     20     11242    puts green wreath in black box
+P 1     11243     20     11242    puts green wreath in black box
 *
 M 0     11206     1     11235    old man
 E 1     11194     30     17    tin cup
