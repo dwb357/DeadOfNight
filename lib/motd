@@ -1,15 +1,14 @@
-DEAD OF NIGHT NEWS                              Updated:  19 Jan 1999
+DEAD OF NIGHT NEWS                              Updated:  23 Jan 1999
 
 			    ** Changes **
 
++  An old bug in saving throws was fixed.  They should now work
+   instead of virtually always failing them.
 +  New areas The Crypt and Forgotten Lake
 +  There's now a quest board in the Fox and Hound.
 +  New area Ankheg Caves.
 +  Please read 'help clans'
 +  Remember, balance changes are constant.  Be careful out there.
-+  Do to abuse by some clerics who found it amusing to shut vampires
-   out of half the world, consecrate will no longer yield any
-   alignment bonus.
 +  You are advised to get below 50 items and STOP dropping link
    instead of renting.  Auto-rent has been raised to 100% on ALL
    items.  Hoarding will be stopped :)

@@ -1,10 +1,15 @@
 			  Dead of Night News
-			   Updated: 1/10/99
+			   Updated: 1/23/99
 
 		       ****** IMPORTANT ******
 Just a reminder.  ANYBODY that I catch intentionally crashing the mud
 will be IMMEDIATELY AND PERMANENTLY site-banned and deleted.  This is
 your first last and only warning.
+
+Changes as of 01/23/99
+1)  An old bug in saving throws was fixed.  They should now work
+    instead of virtually always failing them.
+2)  NEW RACE:  Vampire.  CHECK OUT HELP VAMPIRE BEFORE CREATING A VAMPIRE.
 
 Changes as of 01/21/99
 1)  New areas The Crypt and Forgotten Lake
