@@ -5,10 +5,12 @@
 #include "XMLTranscode.h"
 
 #include <xercesc/util/XMLString.hpp>
+#include <iostream>
 
 class DOMAttr;
 class DOMElement;
 class DOMDocument;
+class DOMNode;
 class sstring_t;
 
 template <typename T> inline
@@ -50,5 +52,10 @@ void addTextElement(DOMDocument* document,
 		    const sstring_t& value);
 
 int getIntAttribute(DOMElement* node, const char* attr, int defValue);
+
+void XMLDump(const DOMNode* node, 
+	     int indent = 0,
+	     bool recurse = true,
+	     ostream& str = std::cerr);
 
 #endif

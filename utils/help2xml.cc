@@ -7,7 +7,6 @@
 
 #include "XMLFile.h"
 #include "XMLTranscode.h"
-#include "XMLDump.h"
 
 #define SLIST_FILE      "slist"
 #define OLD_HELP_FILE	"help_table"

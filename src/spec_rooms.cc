@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/05 18:07:50 $
-*  $Revision: 1.85 $
+*  $Author: smith $
+*  $Date: 2002/11/06 13:28:02 $
+*  $Revision: 1.86 $
 */
 #include "system.h"
 
@@ -42,7 +42,6 @@
 #include "magicutils.h"
 #include "XMLFile.h"
 #include "XMLTranscode.h"
-#include "XMLDump.h"
 #include <xercesc/dom/DOM.hpp>
 #include <xercesc/util/XMLUniDefs.hpp>
 #include <iostream>

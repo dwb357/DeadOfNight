@@ -2,8 +2,8 @@
 # Copr. 1994-2002 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 2002/11/04 17:36:33 $
-#  $Revision: 1.113 $
+#  $Date: 2002/11/06 17:42:33 $
+#  $Revision: 1.114 $
 #
 
 ifndef gcc3
@@ -51,7 +51,6 @@ DB_C = \
 	util_num.cc \
 	util_str.cc \
 	CAliases.cc \
-	XMLDump.cc \
 	XMLFile.cc \
 	XMLUtils.cc \
 
@@ -218,7 +217,6 @@ FILES_h = \
         vnum.h \
 	CAliases.h \
 	CGuild.h \
-	XMLDump.h \
 	XMLFile.h \
 	XMLTranscode.h \
 	XMLUtils.h \
