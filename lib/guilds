@@ -6,7 +6,7 @@ end
 create CGuild
 	number	2
 	name	"Black Furies"
-	master	"Mo"
+	master	"Adara"
 	entry	10
 end
 create CGuild
@@ -18,7 +18,7 @@ end
 create CGuild
 	number	4
 	name	"Mystic"
-	master	"Torich"
+	master	"Torich and/or Pan"
 	entry	16
 end
 create CGuild
@@ -30,7 +30,7 @@ end
 create CGuild
 	number	10
 	name	"Sherwood"
-	master	"Ginni"
+	master	"Gan"
 	entry	15
 end
 create CGuild
@@ -48,7 +48,7 @@ end
 create CGuild
 	number 	14
 	name	"Lunarians"
-	master	"Ugluk"
+	master	"Bannor"
 	entry 	15
 end
 create CGuild
@@ -72,7 +72,7 @@ end
 create CGuild
 	number	20
 	name	"Natural Order"
-	master	"Hellion"
+	master	"Rusty"
 	entry	15
 end
 create CGuild
