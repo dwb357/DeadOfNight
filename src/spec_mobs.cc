@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/02/18 07:46:00 $
-*  $Revision: 1.51 $
+*  $Date: 1997/02/20 07:37:00 $
+*  $Revision: 1.52 $
 */
 
 #include "config.h"
@@ -968,7 +968,7 @@ int cityguard(struct char_data* targ, struct char_data *ch,
 	{
 	    if (number(0,20) == 0)
 	    {
-		act("To me, my fellows! I am in need of thy aid!",
+		act("$n shouts 'To me, my fellows! I am in need of thy aid!'",
 		    TRUE, targ, 0, 0, ACT_TO_ZONE);
 		CallForGuard(targ, FindChar(targ->fighting), 3, MIDGAARD);
 	    }
