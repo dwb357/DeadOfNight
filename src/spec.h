@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/03/26 22:13:00 $
-*  $Revision: 1.20 $
+*  $Date: 1997/05/30 05:10:45 $
+*  $Revision: 1.23 $
 */
 
 /*  structures */
@@ -187,6 +187,8 @@ int sugar_plum(struct char_data* targ, struct char_data *ch,
 int punching_bag(struct char_data* targ, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int pawn_owner (char_data* owner, char_data *ch,
+		OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int caster_for_hire (char_data* owner, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 
