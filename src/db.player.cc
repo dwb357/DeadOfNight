@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/10/09 06:34:33 $
-*  $Revision: 1.90 $
+*  $Date: 1998/10/09 20:38:14 $
+*  $Revision: 1.91 $
  */
 
 
@@ -490,46 +490,29 @@ int getskills(struct char_data* ch, FILE* fp)
 	p++;
     }
 
-    if(spell_count && !IS_GOD(ch))
+    if(spell_count > 0 && !IS_GOD(ch))
     {
 	for(i = 0, p = ch->skills ; i < MAX_SKILLS ; ++i, ++p)
 	{
-	    if(spell_count > 0)
+	    struct spell_info*	info;
+
+	    if((info = spell_by_number(i)) != 0)
 	    {
-		struct spell_info*	info;
+		int max = SkillCap(ch, i);
 
-		if((info = spell_by_number(i)) != 0)
+		if(p->learned && p->learned > max)
 		{
-		    int max = (info->targets & TAR_SKILL) ? MaxSkill : MaxSpell;
-		    if((max -= LearnModifier(ch, i)) < 0)
-			max = 0;
-		    if(p->learned > max)
-		    {
-			print_see_log(ch, "%s illegal value: %s (%d)",
-				      GET_IDENT(ch), info->name, p->learned);
-			p->learned = max;
-		    }
-		}
-		else if(p->learned)
-		{
-		    print_see_log(ch, "%s knows non-existent skill: %d, %d",
-				  GET_IDENT(ch), i, p->learned);
-		    p->learned = 0;
-		}
-
-		if (info && p->learned) {
-		    for (x=0, check=FALSE; x<=MAX_LEVEL_IND && !check; x++) {
-			if (GET_LEVEL(ch, x) > 0)
-			    check=TRUE;
-		    }
-		    if (!check) {
-			print_log("%s has skill outside of class: %s",
-				  GET_IDENT(ch), info->name);
-			p->learned=0;
-		    }
+		    print_see_log(ch, "%s illegal value: %s (%d>%d)",
+				  GET_IDENT(ch), info->name, p->learned, max);
+		    p->learned = max;
 		}
 	    }
-	    
+	    else if(p->learned)
+	    {
+		print_see_log(ch, "%s knows non-existent skill: %d, %d",
+			      GET_IDENT(ch), i, p->learned);
+		p->learned = 0;
+	    }
 	}
     }	    
 

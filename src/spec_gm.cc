@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1998/08/15 07:28:26 $
- *  $Revision: 1.24 $
+ *  $Date: 1998/10/09 20:38:15 $
+ *  $Revision: 1.25 $
  */
 
 #include "config.h"
@@ -233,8 +233,7 @@ void PracSpell(struct char_data* ch, int max, int clss, char* arg)
     number = spell->skill;
     
     /* Certain skills and spells may only be learned in the guild */
-    max = (spell->targets & TAR_SKILL) ? MaxSkill : MaxSpell;
-    max -= LearnModifier(ch, number);
+    max = SkillCap(ch, number);
 
     if(ch->skills[number].learned >= max)
     { 

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/10/07 04:29:51 $						  *
-*  $Revision: 1.108 $							  *
+*  $Date: 1998/10/09 20:38:16 $						  *
+*  $Revision: 1.109 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -355,15 +355,12 @@ int DoPsiSaveCheck(struct char_data *vict)
 
 int LearnFromMistake(struct char_data *ch, int sknum, int silent)
 {
-    spell_info*	info = spell_by_number(sknum);
-    int		max = IS_SET(info->targets, TAR_SKILL) ? MaxSkill : MaxSpell;
+    int		max = SkillCap(ch, sknum);
     
     if (!ch->skills) return false;
 
     if (!IS_PC(ch)) return false;
 
-    max -= LearnModifier(ch, sknum);
-    
     if (ch->skills[sknum].learned >= max || ch->skills[sknum].learned == 0) 
 	return false;
 
@@ -2229,6 +2226,37 @@ int LearnModifier(struct char_data *ch, int skillno)
     mod += 10 * (HowManyClasses(ch) - 1);
     
     return mod;
+}
+
+int SkillCap(struct char_data* ch, int sknum)
+{
+    spell_info*	info = spell_by_number(sknum);
+    int		cap = IS_SET(info->targets, TAR_SKILL) ? MaxSkill : MaxSpell;
+
+    cap -= LearnModifier(ch, sknum);
+
+    cap = max(cap, 0);
+
+    switch(GET_RACE(ch)) {
+    case RACE_ELF:
+	if(sknum == SKILL_ARCHERY && HasClass(ch, CLASS_RANGER))
+	    cap = max(10, cap);
+	break;
+    case RACE_DWARF:
+	if(sknum == SKILL_FORGE && HasClass(ch, CLASS_WARRIOR))
+	    cap = max(10, cap);
+	break;
+    case RACE_HOBBIT:
+	if(sknum == SKILL_THROW && HasClass(ch, CLASS_THIEF))
+	    cap = max(10, cap);
+	break;
+    case RACE_HALFORC:
+	if(sknum == SKILL_BACKSTAB && HasClass(ch, CLASS_THIEF))
+	    cap = max(20, cap);
+	break;
+    }
+
+    return cap;
 }
 
 int EXP_TO_LEVEL(struct char_data* ch, int level)

@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 05:32:56 $
-*  $Revision: 1.28 $
+*  $Date: 1998/08/15 19:25:48 $
+*  $Revision: 1.29 $
 */
 
 void slog(const char* str);
@@ -140,5 +140,7 @@ void appear(char_data* ch);
 void unmeditate(char_data* ch);
 void unsneak(char_data* ch);
 void unhide(char_data* ch);
+
+int SkillCap(struct char_data* ch, int skillno);
 
 #endif
