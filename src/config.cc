@@ -1,9 +1,9 @@
 /*
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1996/03/31 03:39:08 $
-*  $Revision: 1.16 $
+*  $Author: egreen $
+*  $Date: 1996/04/03 04:51:05 $
+*  $Revision: 1.17 $
  */
 
 #include "system.h"
@@ -51,8 +51,8 @@ int MAX_BAN_HOSTS	= 65;
 /*
 **  Limited item Stuff
 */
-int LONG_TERM_MULT	= 0;	// multiply normal rent by
-					// this to get long term rent
+int LONG_TERM_MULT	= 4;	// multiply normal rent by
+				// this to get long term rent
  
 /*
 ##  To 
