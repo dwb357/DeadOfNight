@@ -1,113 +1,3 @@
-#MOBILES
-#11374
-overseer demon~
-the demon~
-The overseer is here tormenting lost souls.
-~
-This demon is deep red with a long forked tail. His legs are furred and
-goat-like. He looks at you in boredom and almost absently tightens the
-thumb-screw on an already screaming victim.
-~
-2 134217728 -1000 A 2
-30 -9 -9 30d8+588 3d8+17
--1 1542 0 32
-7 7 4 0 1 8
-S
-
-~
-F
-
-~
-#11375
-thug demon~
-the demon~
-This demon drags you around hell looking for a place to torment you.
-~
-This demon looks heavily muscled, but about as smart as the rocks around
-you. He gives you a glassy look and you notice drool coming from his open
-mouth.
-~
-66 134217728 -1000 A 2
-25 -4 -4 25d8+396 3d8+12
--1 1543 0 32
-7 7 4 0 0 8
-S
-
-~
-F
-
-~
-#11376
-barney demon~
-Barney~
-A giant purple dinosaur stands here with a goofy grin on his face.
-~
-Barney is a giant purple dinosaur with green spots and a yellow belly. He
-grins at you with a goofy grin and says 'Hello boys and girls, my name is
-Barney, do you want to play?'
-~
-4194338 134217728 -1000 A 3
-35 -14 -14 35d8+816 4d8+17
--1 2343 0 8
-7 7 4 0 1 8
-P
-firecaster
-P
-BreathWeapon
-S
-emote sings 'I love you.. you love me... we're a happy family'
-~
-F
-
-~
-#OBJECTS
-#11347
-pitchfork fork~
-the pitchfork~
-A deep red pitchfork is here shimmering as if hot.
-~
-use~
-5 536870916 24576 2147483648
-0 3 6 11
-15 50000 50000
-A
-28 1
-L
-25
-#11348
-book of lost souls~
-the book of lost souls~
-A book covered in tanned human skin floats here waiting to be signed.
-~
-use~
-3 33619985 16385 2751463424
-35 30 30 98
-15 300000 300000
-E
-book souls lost~
-This is the book of lost souls, all who make a deal with the devil must sign here in blood and forfeit their souls. With this book you control all who have signed it.
-~
-L
-35
-#11349
-burning whip~
-a burning whip~
-A strange burnin whip is here bburning brightly but not being consumed.
-~
-use~
-5 33554480 24577 2214592512
-0 6 6 2
-20 200000 200000
-A
-30 26
-A
-28 1
-E
-whip~
-This whip burns with its own inner fire it glows with heat and nearly burns you till you touch the handle then the heat is strangly gone.
-~
-L
-30
 #ROOMS
 #11374
 Darkness~
@@ -450,6 +340,114 @@ then becomes more solid. You have been transported, but to WHERE?
 ~
 0 16964 -1 75 11411 1 0
 S
+#MOBILES
+#11374
+overseer demon~
+the demon~
+The overseer is here tormenting lost souls.
+~
+This demon is deep red with a long forked tail. His legs are furred and
+goat-like. He looks at you in boredom and almost absently tightens the
+thumb-screw on an already screaming victim.
+~
+2 134217728 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 1542 0 32
+7 7 4 0 1 8
+S
+
+~
+F
+
+~
+#11375
+thug demon~
+the demon~
+This demon drags you around hell looking for a place to torment you.
+~
+This demon looks heavily muscled, but about as smart as the rocks around
+you. He gives you a glassy look and you notice drool coming from his open
+mouth.
+~
+66 134217728 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 1543 0 32
+7 7 4 0 0 8
+S
+
+~
+F
+
+~
+#11376
+barney demon~
+Barney~
+A giant purple dinosaur stands here with a goofy grin on his face.
+~
+Barney is a giant purple dinosaur with green spots and a yellow belly. He
+grins at you with a goofy grin and says 'Hello boys and girls, my name is
+Barney, do you want to play?'
+~
+4194338 134217728 -1000 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 2343 0 8
+7 7 4 0 1 8
+P
+firecaster
+P
+BreathWeapon
+S
+emote sings 'I love you.. you love me... we're a happy family'
+~
+F
+
+~
+#OBJECTS
+#11347
+pitchfork fork~
+the pitchfork~
+A deep red pitchfork is here shimmering as if hot.
+~
+~
+5 536870916 24576 2147483648
+0 3 6 11
+15 50000 50000
+A
+28 1
+L
+25
+#11348
+book of lost souls~
+the book of lost souls~
+A book covered in tanned human skin floats here waiting to be signed.
+~
+~
+3 33619985 16385 2751463424
+35 30 30 98
+15 300000 300000
+E
+book souls lost~
+This is the book of lost souls, all who make a deal with the devil must sign here in blood and forfeit their souls. With this book you control all who have signed it.
+~
+L
+35
+#11349
+burning whip~
+a burning whip~
+A strange burning whip is here bburning brightly but not being consumed.
+~
+use~
+5 33554480 24577 2147483648
+0 6 6 2
+20 200000 200000
+A
+30 26
+E
+whip~
+This whip burns with its own inner fire it glows with heat and nearly burns you till you touch the handle then the heat is strangly gone.
+~
+L
+40
 #ZONE
 #0
 Hell_limbo~
@@ -464,3 +462,4 @@ G 1     11349     100
 M 0     11375     2     11380    thugs who haul you around the tports
 M 0     11375     2     11380    thugs who haul you around the tports
 S
+#SHOPS
