@@ -4,7 +4,7 @@ goblin humanoid~
 a goblin~
 A goblin is here, arguing over a few coins on the floor.
 ~
-He looks scrawny, hungry perhaps?
+He looks scrawny - hungry perhaps?
 ~
 38 32768 -500 A 0
 1 20 20 1d4 1d3
@@ -72,7 +72,7 @@ wolf white~
 a huge white wolf~
 A huge white wolf jumps up and pounces on you!
 ~
-It's drooling at you!  Better not let it get what it wants, would ruin
+It's drooling at you!  Better not let it get what it wants, it would ruin
 your whole day.
 ~
 96 0 -1000 A 0
@@ -223,13 +223,12 @@ A huge statue of a shepherd stands in the middle of the room.
 500 0 0
 E
 statue shepherd~
-The statue of a shepherd says 'Beware of the trapdoor in the locked
-room...'
+  The statue of a shepherd says 'Beware of the trapdoor in the locked room...'
 ~
 #3452
 a glowing gland~
 a glowing gland~
-There is something half covered in dirt here, its giving off light.
+There is something half covered in dirt here, giving off light.
 ~
 ~
 1 0 81921 0
@@ -253,7 +252,7 @@ L
 #3454
 gem moonstone~
 a small moonstone~
-A moonstone lies at your feet, its white with a pale blue aura.
+A moonstone lies at your feet, it's white with a pale blue aura.
 ~
 ~
 8 0 1 0
@@ -313,7 +312,7 @@ A spear lies thrown on the ground here.
 #3460
 key large rusted~
 a large rusted key~
-A rusted key is lying on the ground..
+A rusted key is lying on the ground.
 ~
 ~
 18 0 16385 0
@@ -466,8 +465,8 @@ S
 #3458
 A Hallway~
   You are in a hallway with a stone floor and walls.  It continues east
-and west, and there is a door north.  Light streams in from a small
-skylight above. 
+and west, and there is a door to the north.  Light streams in from a
+small skylight above. 
 ~
 192 8 0
 D0
@@ -486,8 +485,8 @@ S
 #3459
 A Bedroom~
   You have entered a small bedroom.  There is a door at the north end of
-the room, and also at the south.  On either side of the northern door are
-windows above your reach. 
+the room, and also one at the south.  On either side of the northern door
+are windows above your reach. 
 ~
 192 8 0
 D0
@@ -581,9 +580,9 @@ door oak large oaken~
 S
 #3463
 The Southeastern Tower~
-  You see a circular room, about 40 feet in diameter, with eight openings
-spaced evenly about the outside wall.  The windows extend from about
-waist height to about head height for a normal human.  These are
+  You see a circular room, about forty feet in diameter, with eight
+openings spaced evenly about the outside wall.  The windows extend from
+about waist height to about head height for a normal human.  These are
 obviously ports through which arrows can be fired.  The room appears to
 be empty. 
 ~
@@ -596,10 +595,10 @@ You see the hallway..
 S
 #3464
 The Southwestern Tower~
-  You see a circular room, about 40 feet in diameter, with eight openings
-spaced evenly about the outside wall.  The windows extend from about
-waist height to about head height for a normal human.  A tree limb has
-grown through one of the windows.  These are obviously ports through
+  You see a circular room, about forty feet in diameter, with eight
+openings spaced evenly about the outside wall.  The windows extend from
+about waist height to about head height for a normal human.  A tree limb
+has grown through one of the windows.  These are obviously ports through
 which arrows can be fired.  The room appears to be empty. 
 ~
 192 8 0
@@ -640,7 +639,7 @@ S
 #3466
 The Courtyard~
   You see a grassy courtyard open to the sky.  Three doors, including the
-one by which you entered, line the walls.  The courtyard continues south.
+one by which you entered, line the walls.  The courtyard continues south. 
 There is a large oak tree growing here. 
 ~
 192 0 2
@@ -861,7 +860,7 @@ The hallway continues..
 S
 #3477
 A Storeroom~
-  The east wall of this room has a ledge about seven feet from the floor.
+  The east wall of this room has a ledge about seven feet from the floor. 
 There are two small windows above the ledge.  Except for some trash on
 the floor, the room appears to be empty. 
 ~
@@ -874,7 +873,7 @@ door oak heavy~
 S
 #3478
 A Storeroom~
-  The east wall of this room has a ledge about seven feet from the floor.
+  The east wall of this room has a ledge about seven feet from the floor. 
 There are two small windows above the ledge.  Except for some trash on
 the floor, the room appears to be empty. 
 ~
@@ -935,9 +934,9 @@ The hallway continues south..
 S
 #3481
 A Storeroom~
-  The east wall of this room has a ledge about seven feet from the floor.
+  The east wall of this room has a ledge about seven feet from the floor. 
 There are two small windows above the ledge.  Except for two long tables
-along the south wall, the room appears to be empty.  As you enter the
+along the south wall, the room appears to be empty.   As you enter the
 room, you hear the sound of small wings. 
 ~
 192 8 0
@@ -1017,7 +1016,7 @@ The hallway continues west..
 S
 #3485
 The Northeastern Tower~
-  You are in a circular room, about 40 feet in diameter, with eight
+  You are in a circular room, about forty feet in diameter, with eight
 openings spaced evenly and from about waist height to about head height
 for a normal human.  These are obviously ports through which arrows can
 be fired.  The floor of the room is covered with rubbish. 
@@ -1214,6 +1213,9 @@ The hallway lies east..
 ~
 door oak heavy~
 2 3460 3498
+E
+trapdoor~
+  It looks like it is nailed shut.~
 S
 #3498
 The Hallway~
@@ -1266,9 +1268,9 @@ The hallway continues south..
 S
 #3500
 The Northwestern Tower~
-  You see a circular room, about 40 feet in diameter, with eight openings
-spaced evenly about the outside wall.  The windows extend from about
-waist height to about head height for a normal human.  These are
+  You see a circular room, about forty feet in diameter, with eight
+openings spaced evenly about the outside wall.  The windows extend from
+about waist height to about head height for a normal human.  These are
 obviously ports through which arrows can be fired.  The room appears to
 be empty except for the remains of a skeleton on the floor. 
 ~
@@ -1280,7 +1282,7 @@ The hallway lies south..
 0 -1 3499
 E
 skeleton~
-It has been there for many years. It was once a defender of this castle.
+  It has been there for many years.  It was once a defender of this castle.
 
 ~
 S
@@ -1319,7 +1321,7 @@ A Guardroom~
 floor, with small windows above the ledge.  The room looks as if it might
 have been a guard post.  There are a few beds, some pegs on the walls for
 clothing, a rack to hold weapons, and a long table with a drawer that
-might have once served as a desk.  There are moth eaten clothes on the
+might have once served as a desk.  There are moth-eaten clothes on the
 bed, but the room appears to be otherwise empty. 
 ~
 192 8 0
