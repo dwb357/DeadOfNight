@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/10/23 20:16:23 $						  *
-*  $Revision: 1.182 $							  *
+*  $Date: 2002/10/23 23:45:59 $						  *
+*  $Revision: 1.183 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -2928,6 +2928,7 @@ void	CreateUndead(int room, int vnum)
     zombie->long_descr = zombie->short_descr.capitalize();
     zombie->long_descr += " is here, slowly animating\n\r";
 
+    zombie->name = mob->name;
     zombie->name.replace(0, 0, "corpse zombie ");
 
     // now tone 'em down a bit
