@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/06 23:56:17 $
-*  $Revision: 1.55 $
+*  $Date: 1998/07/19 03:41:06 $
+*  $Revision: 1.56 $
 **************************************************************************/
 
 #include "config.h"
@@ -130,7 +130,7 @@ mob_proc_associations[] =
     MAKE_PROC(shaman, interestCombat | interestIdle),
 #endif
     MAKE_PROC(shifter_guildmasters, interestGM),
-    MAKE_PROC(shop_keeper, interestCommand),
+    MAKE_PROC(shop_keeper, interestCommand | interestDeath),
     MAKE_PROC(snake, interestCombat | interestFume),
     MAKE_PROC(StatTeller, interestCombat | interestCommand),
     MAKE_PROC(StormGiant, interestCombat | interestFume),
