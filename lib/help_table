@@ -20,7 +20,7 @@ includes, but is not limited to:
   Multiclassing allows a character to have skills from more than one
 class.  To all things, however, there is a price.  As a multi-class
 you will be a jack-of-many-trades, but a master of none.  The more
-classes you have, the poor your individual skills will be.  Put in OOC
+classes you have, the poorer your individual skills will be.  Put in OOC
 terms for each class you have beyond 1 your max skill will drop by
 10%.  So a dual-class char pays a 10% penalty, a tri pays a 20%.
   At earlier times there was a healthy penalty to be paid in the cost
@@ -28,7 +28,6 @@ of gaining levels as well.  At this point there is no such penalty.
   The amount of hit points gained with each increase in skill is now
 more accurately prorated so that over the long your hitpoints should
 work out to about the average hit points for your various classes.
-
 #
 "RACE"
 Syntax: race <chosen race>
@@ -560,7 +559,7 @@ See Also:  SNEAK, STEALTH
 #
 "LOOK"
 Type:   GENERAL INFORMATION
-Syntax: look at/in/direction  character, mob, or item/container/udnews
+Syntax: look [at/in] [character/mob/item/direction]
 
   Use this command to study your surroundings.
 
@@ -568,12 +567,12 @@ Examples:
   look                                      
   look AT the angel
   look IN the bag
-  look to the south   (or just: look south)
+  look south
 
-  *Note* if you LOOK AT CORPSE you will not see its inventory.  To see
-what is inside a container (e.i. Corpse) use LOOK IN <OBJECT>.
+  *Note* if you LOOK AT CORPSE you will not see its contents.  To see
+what is inside a container (i.e. a corpse) use LOOK IN <OBJECT>.
 
-See Also: EXAMINE, READ
+See Also: EXAMINE, READ, GREAT SIGHT
 #
 "AC" "ARMOR CLASS"
 
@@ -596,11 +595,11 @@ Syntax: (examples):
 #
 "NORTH" "SOUTH" "EAST" "WEST" "UP" "DOWN"
 
-To walk in a given direction.
+  Use these commands to walk in a given direction.
 #
 "EAT" "DRINK" "SIP" "TASTE"
 
-If you are hungry or thirsty. Examples:
+  Use these commands if you are hungry or thirsty. Examples:
     eat hamburger
     drink beer
     eat bread
@@ -700,7 +699,9 @@ See Also: INVENTORY, REPAIR, RESTRICTIONS, LEVELS, IDENTIFY, REIMB
 #
 "WEAR"
 
-  If you want to wear some clothes, armor or the likes.  i.e.: wear boots
+  Use this if you want to wear some clothes, armor or the likes.
+
+  Example: wear boots
 
 See Also: REMOVE, EQUIPMENT, RESTRICTIONS, LEVELS, IDENTIFY, REIMB
 #
@@ -714,8 +715,8 @@ See Also: REMOVE, EQUIPMENT, RESTRICTIONS, LEVELS,
 #
 "SCORE"
 
-  Whenever you want to check whether you are still alive and healthy
-or simply want to see how much money you have left.
+  Use this command whenever you want to check whether you are still
+alive and healthy or simply want to see how much money you have left.
 
 See Also: ATTRIBUTE, HP, MOVEMENT, MANA, AGE
 #
@@ -898,14 +899,14 @@ See Also: GROUP
 #
 "BUY" "SELL" "LIST"
 
-  Commands for the shops - very useful too !
+  Commands for the shops - very useful too!
 
 See Also: PAWN, VALUE, BANK, IDENTIFY, SWINDLE
 #
 "WEATHER"
 
   If you are uncertain whether the sun is shining or the rain is
-pouring down.
+pouring down, use this command.
 
 See Also: CONTROL WEATHER, CALL LIGHTNING, SUNRAY
 #
@@ -917,8 +918,9 @@ you are interested in and type read # of message.
 #
 "REMOVE"
 
-   If you tire of wearing some armor or wielding a weapon.
-i.e.: remove sword
+  Use this command if you tire of wearing some armor or wielding a
+weapon.  
+  Example: remove sword
 #
 "SHOPS"
 
@@ -985,9 +987,9 @@ mortals) :)
   Warriors are known to have more strength than the average player.
 This makes them better at hand-to-hand-combat, as they possess skills
 of violence and fighting unequaled by the members of any other class.
-However, they lack the ability to use magic of any sort. You can
+However, they lack the ability to use magic of any sort.  You can
 improve your skills by using the practice command, in the room of the
-swordspeople's guild with the guildmaster (usually the last room)
+swordspeople's guild with the guildmaster.
 
 See Also: BASH, KICK, DODGE, BERSERK, PARRY, RESCUE
 #
@@ -1078,9 +1080,9 @@ enter window
 #
 "TIME"
 
-  Gives you the current 'gametime'. Your initial reaction to the
+  Gives you the current 'gametime'.  Your initial reaction to the
 output of this command may be one of surprise, but you will get used
-to it. you will have to, at any rate, since certain things in the game
+to it.  You will have to, at any rate, since certain things in the game
 depend on this particular notion of time; the opening hours of the
 shops, for example.
 #
@@ -1176,16 +1178,17 @@ once in a while.  NOT checking it out will probably get you dead.
 #
 "SLEEPING" "WAKE" "REST" "SIT" "STAND"
 
-  For changing your position. If you feel weary, It is probably a good
-idea to sit and rest for awhile; or maybe even take a nap.  Caution
-don’t sleep in open areas of town. Creatures like wombats and fidos
-like to attack sleeping players!
+  These commands are for changing your position.  If you feel weary, it
+is probably a good idea to sit and rest for awhile; or maybe even take a
+nap.  Caution: don’t sleep in open areas of town.  Some creatures like 
+to attack sleeping players!
 
 See Also: CONSTITUTION, MANA, HP, MOVEMENT
 #
 "POUR"
 
-  If you want to pour some liquid from one container to another.
+  Use pour if you want to pour some liquid from one container to
+another.
 #
 "FOLLOW"
 
@@ -1239,9 +1242,10 @@ See Also: PRACTICE, GAIN, ATTRIBUTE, RESTRICTIONS
   Gives you some useful hints and information about the game.
 #
 "WHERE"
+Type:     immortal
+Usage:    where [item/mob/player]
 
-  Tells you the location of a monster, a player or an
-object.
+  Tells you the location of a monster, a player or an object.
 
 Examples:
 
@@ -1250,10 +1254,9 @@ Examples:
  where 4.ring       (gives you the container traceback so you can find
                     out WHO has that One Ring)
 
-  Mortals can no longer use the where command due to its function.
-
   Immortals may type 'where' without arguments to see where everybody
-is in the game.
+is in the game.  Additional methods of use include where <vnum> and
+where <unique id>.
 #
 "USERS"
 
@@ -1462,9 +1465,7 @@ Level:  Immortals Only!
 Syntax: noshout <player>
 
   Can be used with the name of a player, to prevent him/her from
-hearing shouts, as well as from shouting. Can only be used by certain
-more powerful beings.
-
+using any channels. Can only be used by certain more powerful beings.
 #
 "RESTORE"
 Type:   resets players
@@ -1908,7 +1909,7 @@ Level:  15/10/15/10/18
 Syntax: track <target>
 
   This will let you track down a player or mobile that is in the area.
-Success is based on how well you have learned and level, and
+Success is based on how well you have learned, level, and
 intelligence. You cannot track monsters or people that are sneaking.
 Your ability to track is also affected by weather.
 
@@ -1960,12 +1961,10 @@ See Also: WHO, SET
 #
 "MANA"
 
-  Mana is used in spell casting, paladin/druid/psionist/ranger skills,
-and Warrior's berserk skill. Each skill/spell requires a certain
-amount of Mana. When your mana reaches 0 you can restore your mana
-faster by resting or sleeping. Remember to eat and drink in order to
-regain Mana faster! AGE also plays a part in mana recovery.
-
+  Mana is used in spell casting and some skills.  Each skill/spell
+requires a certain amount of mana. When your mana is low you can
+restore it faster by resting or sleeping.  Remember to eat and drink in
+order to regain mana faster!  AGE also plays a part in mana recovery.
 
 See Also: ATTRIBUTE, CONSTITUTION, SLEEP, REST, AGE
 
@@ -1980,7 +1979,7 @@ See Also: WIMPY, FLEE, HEAL
 #
 "MOVEMENT POINTS"  
 
-  This is your movement points that keep you moving.  As you fight,
+  It is your movement points that keep you moving.  As you fight,
 you tire and consequently lose movement points. If you are over
 encumbered, you will find that you tire faster than usual. When your
 move points get to 0, you can't move until you rest or sleep to regain
@@ -2197,9 +2196,9 @@ See Also: PRACTICE, GAIN, RESTRICTIONS, ATTRIBUTE, RULES,
 
   Ultimately trained in the use of the their minds, the psionists are
 generally weak hand to hand fighters. But, what they lack in physical
-prowess they almost more than make up for in their mental powers. In
-addition to their psychic powers the Psionist also has some mastery of
-minor magic.
+prowess they more than make up for in their mental powers. In addition
+to their psychic powers the psionist also has some mastery of minor
+magic.
 
 See Also: PRACTICE, GAIN, ATTRIBUTE, RESTRICTIONS, LEVELS,
                    CAST, SPELLS, RULES, ATTACKS
@@ -2225,14 +2224,14 @@ See Also: ATTRIBUTE
 #
 "SHAPESHIFTER" "SHIFTER" "LYCANTHROPE"
 
-  Shapeshifters are shrouded in mystery.  This truly foreign races
-possesses abilities those of any other known in the realms.  Little is
+  Shapeshifters are shrouded in mystery.  This truly foreign race
+possesses abilities unlike those of any other in the realms.  Little is
 known of their secret rites, though folklore and myth say they may
 change form at will.
  
   Since the shapeshifting abilities of a lycanthrope are tied to these
-bodily abilities, only those of the Lycanthrope race may become
-shapeshifters and all Lycanthropes must include shapeshifting in their
+bodily abilities, only those of the lycanthrope race may become
+shapeshifters and all lycanthropes must include shapeshifting in their
 class selection.
  
 See Also: PRACTICE, GAIN, RESTRICTIONS, RULES, ATTRIBUTE, ATTACKS
@@ -2258,7 +2257,7 @@ Mana:   25
 Syntax: blast <victim>
 Damage: levelD9
 
-  Mindblast is the strongest offensive skill of the Psionist. His
+  Mindblast is the strongest offensive skill of the psionist.  His
 ability to project devastating psychic power enables him to literally
 blow an opponents head apart.
 
@@ -2421,9 +2420,9 @@ Level:  1
 Mana:   5+1/hr
 Syntax: vanish
 
-  The mental skills of the Psionist are many and diverse, one of these
-skills, Vanish, sets up a mental block in the minds of those around
-him, causing the Psionist to vanish from sight.
+  The mental skills of the psionist are many and diverse, one of these
+skills, vanish, sets up a mental block in the minds of those around
+him, causing the psionist to vanish from sight.
 
 See Also:  VISIBLE
 #
@@ -2443,9 +2442,9 @@ Level:  13
 Mana:   25
 Syntax: phant
 
-  What Evil lurks in the minds of men? Well the Psionists know, and
-are not afraid to let it loose every now and again. This skill delves
-deep into the human Psyche and brings forth an evil nightmare of an
+  What evil lurks in the minds of men? Well the psionists know, and
+are not afraid to let it loose every now and again.  This skill delves
+deep into the human psyche and brings forth an evil nightmare of an
 apparition to fight for the summoner.
 
 See Also: GROUP, ORDER
@@ -2528,11 +2527,11 @@ Mana:   5
 Damage: varies according to level and alignment
 Syntax: war <victim>
 
-  In battle the Paladin is a formidable foe. His fighting prowess is a
-thing to behold. Many an evil being has cringed at the sound of a
-Paladins warcry.  The War cry strikes fear into the Paladins enemy
-causing minor damage and in some cases death. The power behind the war
-cry is tied directly to how powerful and pure the Paladin is as well
+  In battle the Paladin is a formidable foe.  His fighting prowess is a
+thing to behold.  Many an evil being has cringed at the sound of a
+paladin's warcry.  The warcry strikes fear into the paladin's enemy
+causing minor damage and in some cases death.  The power behind the war
+cry is tied directly to how powerful and pure the paladin is as well
 as the power of the enemy he is fighting.
 
 *note* The effect of the warcry diminishes against victims who are of
@@ -2544,10 +2543,10 @@ See Also: ALIGNMENT
 "RANGER"
 
   This particular class is somewhat curious. They spend most of their
-time out in the wilderness like their often allies, the Druids. But,
-Rangers are less reclusive than druids and have more contact with the
-city dwellers but are just as likely to be found in the wilds.  They
-are the warriors of the forest, friend to man and beast alike.
+time out in the wilderness like their often allies, the druids. But,
+rangers are less reclusive than druids and have a little more contact
+with the city dwellers.  They are the warriors of the forest, friend to
+man and beast alike.
 
   Rangers have a few skills that help them in the wilderness. With
 these they are capable of defending their woodland home with some
@@ -2566,9 +2565,9 @@ Level:  2
 Mana:   10
 Syntax: ration <corpse>
 
-  Rangers being woodland dwellers, have to catch their food. Since
+  Rangers being woodland dwellers have to catch their food.  Since
 they must subsist on captured food most of the time they have
-developed into some of the best cooks in the realms. Their food is so
+developed into some of the best cooks in the realms.  Their food is so
 good that one eating their food will be cured of minor ailments.
 Despite their best intentions, this food will occasionally spoil.
 
@@ -2681,7 +2680,8 @@ See Also: SUCCOR, WORD OF RECALL, POLY, TREE
 "WISDOM"
 
   Wisdom is the attribute of the player that mainly deals with how
-many chances he/she may learn new skills/spells.
+many practices he/she will receive each level to learn new
+skills/spells.
 
 See Also: GAIN, ATTRIBUTE, INTELLIGENCE
 #
@@ -2751,7 +2751,7 @@ See Also: ATTRIBUTE, IDENTIFY
 #
 "PAWN"
 
-  Slick Willy's shop which is located on Penny Lane in Migaard will
+  Slick Willy's shop which is located in the tower in Migaard will
 BUY anything which you wish to sell. Just type sell <object>.
 
 See Also: SHOP, SELL, VALUE, BANK
@@ -2853,13 +2853,28 @@ Syntax: freeze <player>
 #
 "RESTRICTIONS"
 
-There is only one restriction on the mud currently.
-1) There level restrictions on items...You may have to be a certain
-   level to be able to use an item.
+  There are many types of restrictions associated with items.  Currently
+these are as follows.
 
-  These restrictions are subject to change so see the latest NEWS for
-current info.
+1) Level restrictions on items 
+  You have to be of at least the level 5 below the level of the item and
+also satisfy any level restrictions directly specified.
 
+2) Class restrictions
+  These are listed as a set of classes which may not use the item, if
+you have any class not listed you can use it.  An exception takes place
+if the item is labeled ONLY-CLASS.  In this special case all of your
+classes must be of those listed.
+
+3) Allignment restrictions
+  For these restrictions your allignment must not be of any listed in
+order to wear the item.  If an item is restricted !GOOD you must be
+either evil (-1000 to -350) or neutral (-349 to 349).
+
+4) Gender restrictions
+  Straightforward, your gender may not be listed in the restrictions if
+you wish to wear the item.
+ 
 See Also:  GROUP, EQUIPMENT, WEAR, WIELD, LEVELS, IDENTIFY
 #
 "BANK"
@@ -2905,7 +2920,6 @@ regular armor. The rent on these items is fairly cheap.  These items
 are not designed as regular game items!!!  So, don’t ask a god to reimb
 a lost reimb item.  Once you start acquiring regular game items, you
 should get rid of the reimb items, after all, you don’t need them
-A
 anymore.  HINT: it is best to keep these item equipped until you are
 ready to replace the item with a regular piece of armor :) This is the
 std policy on reimb for this posting forward.  SO DON’T WHINE, just
@@ -3642,8 +3656,8 @@ Level:  14
 Mana:   10
 Syntax: cas 'remove cur' <target | object>
 
-  Will remove the curse on objects in the casters inventory or lying
-in the room. Can also be used to remove the curse from a persons in
+  Will remove the curse on objects in the caster's inventory or lying
+in the room.  Can also be used to remove the curse from a persons in
 the room.  If cast on a player all cursed objects the player is
 equipped with or in inventory will be thrown to the ground.
 
@@ -3882,9 +3896,9 @@ Level:  9/19
 Mana    10
 Syntax: cas 'remove poi' <target | object>
 
-  Will remove poison from the specified object in the casters
-inventory or in the room. Will also remove the poison from a specified
-player in the room.
+  This will remove poison from the specified object in the caster's
+inventory or in the room.  It will also remove the poison from a
+specified player in the room.
 
 See Also: POISON, DETECT POISON
 #
@@ -4000,9 +4014,9 @@ Syntax:   cast 'para' <victim>
 Duration: variable
  
   Casting this spell on a monster or player will paralyze them, making
-them unable to move or fight back effectively making them stunned
-until either it is either killed, the target of a remove paralysis or
-manages to free itself from the spell.
+them unable to move or fight back.  It will effectively make the target
+stunned until either it is killed, manages to free itself from the spell
+or is the target of a 'remove paralysis' spell.
 
 See Also: REMOVE PARALYSIS
 #
@@ -4228,7 +4242,7 @@ Mana:     10+4/hr
 Syntax:   cas 'petrify'
 Duration: level (min 10 hours)
 
-  Petrify gives the casters skin hard and rock like properties.
+  Petrify gives the caster's skin hard and rock like properties.
 Moderately better than stone skin, petrify improves the armor class as
 well as giving resistance to pierce attacks.
 
@@ -4264,9 +4278,8 @@ Level:    24/24/26
 Mana:     10+2/hr
 Syntax:   cas 'true' <target>
 
-  True sight allows you to see in the dark, as well as invisible
-creatures. While true sight allows you to see invisible creatures it
-will not allow you to see hidden ones.
+  True sight allows you to see in the dark. Also, true sight allows you
+to see invisible creatures but it will not allow you to see hidden ones.
 
 See Also: INFRAVISION, DETECT INVISIBILITY, SENSE LIFE, SENSE AURA,
                  GROUP SIGHT, GROUP DETECT INVISIBILITY
@@ -4336,7 +4349,7 @@ Duration: type "return" to unpolymorph
   There is a rather long, and involved list of monsters that you can
 poly into, and the list expands as you get higher in level.  Humanoid
 polymorphs (*), may cast cleric or mage spells and use thief skills
-if they are of the appropriate classes. Also when you poly all your
+if you are of the appropriate classes. Also when you poly all your
 equip you are wearing will be put into your inventory and you have to
 "wear all"... the same is true when you return from poly shape.
 
@@ -4504,7 +4517,7 @@ Level:  9/14
 Mana:   25
 Syntax: cas 'mount'
 
-  The mount spell creates a mount dependent on your level and your
+  The mount spell creates a mount dependant on your level and your
 alignment. You will automatically be saddled in.
 
 See Also: RIDE
@@ -5087,7 +5100,7 @@ effects of this skill are cumulative with itself but not with items as
 the fortress must be reinforced twice in order to provide total
 immunity.
 
-See Also: PSIONIC BLAST, DRAIN MANA, CONSTRICT, THOUGHT THROW
+See Also: BLAST, DRAIN MANA, CONSTRICT, THOUGHT THROW
                  BRAINSTORM, COMBUST
 #
 "PARRY"
@@ -5096,10 +5109,9 @@ Level: 10
 Syntax: automatic skill
 
   From their years of training in arms and armor, the warrior has
-learned to use their shield to deflect and absorb some of the damage
-from a blow.  The effectiveness of this skill is directly related to
-the dexterity of the warrior and the strength and integrity of their
-shield. A shield is required for use of this skill.
+learned to use their two-hand or offhand weapon, or shield to deflect
+some blows in combat.  The effectiveness of this skill is related to the
+dexterity of the warrior.
 #
 "BOWYERY"
 Class: ranger
@@ -5209,6 +5221,7 @@ See Also: SET
 Usage: page <immortal> <message>
        page cancel <immortal>
        page answer <mortal who has paged you>
+       page list
 
 MORTALS:    Using this command, you may send a message to the immortals
           of The Dead of Night.  To send a message to a specific
@@ -5219,9 +5232,8 @@ MORTALS:    Using this command, you may send a message to the immortals
           This will negate a page sent to <immortal>.  If you do not use
           the <immortal> field, it will cancel your oldest page.
 
-IMMORTALS:  The page answer command is used to acknowledge a page sent
-          from a player.  MALICE, PLEASE FILL IN APPROPRIATE INFORMATION
-          ABOUT THIS COMMAND FOR IMMORTALS!
+IMMORTALS:  The page answer command is used to clear that page.
+            The page list command lists all waiting pages.
 #
 "DIAGNOSE"
 Syntax: diagnose <person>
@@ -5294,17 +5306,17 @@ Syntax:   cast 'haste' <target>
   The haste spell increases the number of actions <target> gets in a
 combat round.
 
-See Also: slow
+See Also: SLOW
 #
 "PASSWORD"
 
 You are responsible for ensuring that your password is unique, and not
 easily 'hacked'.  This means that your password should be at least 8
-characters, which should combine both alphas, and numerics.  Using all
-number, or all letters, common words or phrases, and dates are not
+characters, which should combine both alphas and numerics.  Using all
+numbers, or all letters, common words or phrases, and dates are not
 advised, as these are the easiest to 'hack'.
 
-See chpwd
+See Also: CHPWD
 # 
 "CHPWD"
 
@@ -5321,7 +5333,7 @@ Syntax:   cast 'slow' <target>
   The slow spell decreases the number of actions <target> gets in a
 combat round.
 
-See Also: haste
+See Also: HASTE
 #
 "SITEBAN"
 Type:     immortal
@@ -5331,8 +5343,8 @@ Syntax:   siteban list
           siteban deny|allow <site> [<trust>|<cname>|"<comment>"]
 
   The siteban command is used to maintain the site ban list.  The list
-itself has 2 primary types of entries, deny and allow.  "deny" entries
-deny access to matching sites that are don't match "allow" entries.
+itself has 2 primary types of entries, deny and allow.  "Deny" entries
+deny access to matching sites that don't match "allow" entries.
 
   Entries can apply to either levels of trust or to specific character
 names.  In general nothing more specific than denying a given site
@@ -5371,8 +5383,7 @@ can set:
   tohit, todam, armorclass, bank, gold, practice, age, str, int,
   wis, dex, con, peaceful, mana, mmana, thirst, hunger, drunk,
   home, delete, damnodice, damsizedice, move, mmove, help, trust,
-  godcmd
-	
+  godcmd	
 #
 CLIMB
 Type:   thief
@@ -5383,7 +5394,6 @@ those that would be considered gates.
   BUILDERS: a gate can be climbed over if it has the EX_CLIMB flag.
   NOTE: climbing over a gate does NOT require the gate to be open or
 openable and will not open the gate.
-
 #
 "DIRT THROW" "DIRT"
 Class:  Thief
@@ -5392,16 +5402,15 @@ Syntax: dirt [<opponent>]
 
   The thief picks up a handful of dirt and debris and attempts to
 blind his opponent.
-
 #
 "APPRAISE"
 Class:  Thief
 Level:  6
 Syntax: appraise <item>
+
   The thief attempts to guess the base price of an item.  Even a
 correct guess will not tell you how much a given shopkeeper will pay
 for an item since they each have private profit margins.
-
 #
 "SLEIGHT"
 Class:  Thief
@@ -5417,6 +5426,7 @@ See Also: PLACE, PALM
 Class:  Thief
 Level:  8
 Syntax: palm <item> [<container>]
+
   The thief attempts to surreptiously take an item from the floor or a
 container.  Any container must be either on the thief's person or on
 the floor.
@@ -5429,12 +5439,12 @@ See Also:  PLACE, GET, STEAL, SLEIGHT
 Class:  Thief
 Level:  8
 Syntax: place <item> [<container>] [<person>]
+
   The thief attempts to discretely place an item either on the floor,
 into another container, or onto another's person.
   Palm and place use the same skill, sleight.
 
 See Also:  PALM, PUT, SLEIGHT
-
 #
 "SPY"
 Class:  Thief
@@ -5445,7 +5455,6 @@ Syntax: spy <person>
 future attention.  In otherwords, what's the mark got on him?
 
 See Also:  LOOK
-
 #
 "TRAIL"
 Class:  Thief
@@ -5453,10 +5462,9 @@ Level:  20
 Syntax: trail <person>
 
   Similar to follow except the trailer attempts to remain a discrete
-distance behind is victim.
+distance behind his victim.
 
 See Also:  TRACK, FOLLOW
-
 #
 "FORGE"
 Type:   warrior
@@ -5502,7 +5510,6 @@ The resultant attack does much more damage than normal if successful
 and the opponent will likely be knocked to the ground for a short time.
   The wise warrior will immediately dismount and continue the fight
 afoot.
-
 #
 "REPAIR"
 Type:    warrior
@@ -5522,6 +5529,7 @@ Repair Guy is not as reliable as the Super Repair Guy!
 Type:    any
 Level:   1
 Syntax:  keywords
+
   A great way to determine the name of that unidentifiable object
 laying on the ground.  This command will list the keywords of all
 objects and mobiles in the room with you.
@@ -5594,7 +5602,7 @@ Syntax:  swindle <object> <name> [<amount>]
 Class:   bard
 Level:   35
 
-  Attempts to sell a item to a character.  The likelihood of success is 
+  Attempts to sell an item to a character.  The likelihood of success is 
 based on a wide variety of factors including the bard's intelligence,
 the victim's intelligence, the actual value of the item, and the item
 value as claimed by the bard.  If no value is claimed, the bard will
@@ -5834,7 +5842,7 @@ Level:   23
 Syntax:  riddle <victim>
 
   With this command the bard poses a riddle to his victim.  If the
-bard is successful in his endeavor, the victim will stop it's every
+bard is successful in his endeavor, the victim will stop its every
 action in an attempt to resolve the quandry.
 #
 "ABORT"
@@ -5850,8 +5858,8 @@ Class:   bard
 Level:   53
 Syntax:  taunt <target>
 
-  Target becomes enraged, and attacks furiously, they lose hnd and ac
-depending on the level of the bard, as the words deprive them of
+  Target becomes enraged and attacks furiously; they lose hnd and ac
+depending on the level of the bard as the words deprive them of
 reason.
 #
 "DANCE"
