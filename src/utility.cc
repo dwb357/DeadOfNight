@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2003/04/17 12:39:38 $						  *
-*  $Revision: 1.207 $							  *
+*  $Author: smith $							  *
+*  $Date: 2003/04/21 17:13:44 $						  *
+*  $Revision: 1.208 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -3229,7 +3229,7 @@ void save_all(int room)
     char_data* ch;
 
     EACH_CHARACTER(ch) {
-        if(IS_PC(ch))
+	if(IS_PC(ch) && (ch->in_room != ROOM_STORAGE))
 	{
 	    OfferChar(ch, room);
             SaveChar(ch, room, true);
