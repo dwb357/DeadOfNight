@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/17 00:28:59 $
-*  $Revision: 1.11 $
+*  $Date: 1998/07/17 07:35:33 $
+*  $Revision: 1.12 $
 */
 
 int MissileDamage(struct char_data *ch, struct char_data *victim,
@@ -68,6 +68,8 @@ void HitVictim(struct char_data *ch, struct char_data *v, int dam,
 	       int type, int w_type, struct obj_data* w);
 void MissVictim(struct char_data *ch, struct char_data *v, int type,
 	       int w_type, struct obj_data* w);
+
+int sneak_test (struct char_data *looker, struct char_data *ch);
 
 #endif
 
