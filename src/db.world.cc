@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/12/09 06:38:23 $
-*  $Revision: 1.32 $
+*  $Date: 1997/06/25 06:21:54 $
+*  $Revision: 1.35 $
  */
 
 #include "config.h"
@@ -58,6 +58,15 @@ typedef struct
   int			zone_to_reset; /* ref to zone_data */
 } reset_q_element;
 int zone_update_proc(reset_q_element* element, int now);
+
+/* for setting zone flags */
+struct zone_flag
+{
+    FLAGS	add_flags;	// flags to add
+    FLAGS	del_flags;	// flags to remove
+    word	zone;		// zone to operate
+};
+void zone_room_flags(int rnum, room_data *rp, void *data);
 
 void cleanout_room(struct room_data *rp)
 {
@@ -472,6 +481,15 @@ void renum_zone_table(void)
 		    LOG_ZONE_ERROR("object", zone, cmd);
 		cmd->arg1 = rnum;
 		break;
+	    case 'Z':
+		struct zone_flag zflag;
+
+		zflag.add_flags = cmd->arg1;
+		zflag.del_flags = cmd->arg2;
+		zflag.zone = zone;
+		
+		room_iterate((room_iterate_func) zone_room_flags, &zflag);
+		break;
 	    }
 }
 
@@ -725,6 +743,7 @@ void reset_zone(int zone, int init)
 	    break;
 	    
 	case 'L':		/* set limit, we did this already so ignore */
+	case 'Z':		// set roomflags, already done
 	    cmd->succ = 1;
 	    break;
 		
@@ -1052,6 +1071,18 @@ void room_iterate(room_iterate_func func, void *cdata)
        (func)(i, temp, cdata);
   }
 #endif
+}
+
+
+void zone_room_flags(int rnum, room_data *rp, void *data)
+{
+    struct zone_flag *zflags = (struct zone_flag *) data;
+
+    if (zflags->zone == rp->zone)
+    {
+	SET_BIT(rp->room_flags, zflags->add_flags);
+	REMOVE_BIT(rp->room_flags, zflags->del_flags);
+    }
 }
 
 /*
