@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/01/01 22:23:29 $
-*  $Revision: 1.53 $
+*  $Date: 1997/04/09 16:56:56 $
+*  $Revision: 1.54 $
 ************************************************************************* */
 
 #include "config.h"
@@ -42,6 +42,7 @@
 #include "utils.h"
 #include "hero.h"
 #include "values.h"
+#include "skills.h"
 
 /************************/
 /*** support routines ***/
@@ -147,7 +148,6 @@ void poison_effect(byte	level, struct char_data *ch, struct char_data *victim)
   send_to_char("Deadly poison runs through your body!\n\r",victim);
   act("$n is poisoned!",TRUE,victim,0,0,TO_ROOM);
 
-
   MakeAffect(0, victim, SPELL_TYPE_POTION,
              SPELL_POISON, -1, APPLY_STR, AFF_POISON,
              level, 0, TRUE, FALSE, FALSE, NULL, NULL);
@@ -155,13 +155,8 @@ void poison_effect(byte	level, struct char_data *ch, struct char_data *victim)
   if (!IS_AFFECTED(victim, AFF_PARALYSIS)) {
     if (!saves_spell(victim, SAVING_SPELL, IMM_HOLD)) { 
       send_to_char("The poison overcomes you!", victim);
-
-      MakeAffect(0, victim, SPELL_TYPE_POTION,
-		 SPELL_PARALYSIS, 0, APPLY_NONE, AFF_PARALYSIS,
-		 0, 0, FALSE, FALSE, FALSE, NULL, NULL);
-
       act("$n is paralyzed by the poison!",TRUE,victim,0,0,TO_ROOM);
-      victim->position=POSITION_STUNNED;
+      stun_opponent(ch, victim, SPELL_POISON, 0);
     }
   }
 }

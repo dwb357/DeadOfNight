@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/06/12 02:11:35 $
-*  $Revision: 1.19 $
+*  $Date: 1996/11/30 06:02:19 $
+*  $Revision: 1.20 $
 */
 #include "config.h"
 
@@ -301,7 +301,7 @@ int stun_event(AffectTimer* timer, int now)
     struct char_data *t;
     struct char_data*	caster = FindChar(aff->caster);
     
-    if(!aff->caster || TRUE || /* always recover for now */
+    if(!aff->caster ||
        NewSkillSave(caster, aff->holder, aff->type,
 		    aff->save_bonus, IMM_HOLD))
     {
@@ -322,11 +322,11 @@ int stun_event(AffectTimer* timer, int now)
     }
     else
     {
-      aff->save_bonus++;
-      event_queue_pulse(aff->timer,
-			next_pulse(PULSE_VIOLENCE),
-			(event_func) stun_event,
-			NULL);
+	aff->save_bonus++;
+	event_queue_pulse(aff->timer,
+			  next_pulse(PULSE_VIOLENCE),
+			  (event_func) stun_event,
+			  NULL);
     }
 
     return 0;
@@ -356,6 +356,12 @@ void stun_opponent(struct char_data* ch,
 		    skill, APPLY_NONE, 0, AFF_PARALYSIS,
 		    0, 0, FALSE, FALSE, FALSE,
 		    NULL, (event_func) stun_event);
+
+    event_cancel(af->timer, false);
+    event_queue_pulse(af->timer,
+		      next_pulse(PULSE_VIOLENCE),
+		      (event_func) stun_event,
+		      NULL);
 }
 
 void do_camouflage(struct char_data *ch, char *argument, int cmd)

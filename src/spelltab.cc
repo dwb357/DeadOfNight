@@ -1,9 +1,9 @@
 /*
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1997/01/01 22:23:31 $
-*  $Revision: 1.27 $
+*  $Author: egreen $
+*  $Date: 1997/03/08 09:08:04 $
+*  $Revision: 1.28 $
  */
 
 #include "config.h"
@@ -770,7 +770,7 @@ struct spell_info spell_list[] =
     { "stun", 154, 5, WHILE_STANDING, 0, 0,
 	  logic_stun, pre_stun,
 	  TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
+	  { 0, 0, 0, 0, 0, 0, 0, 5, 0 }},
     { "archery", 179, 5, WHILE_STANDING, 0, 0,
           0,0,
           TAR_SKILL | TAR_VIOLENT | TAR_SELF_NONO,
