@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/28 02:13:35 $
-*  $Revision: 1.98 $
+*  $Date: 1997/07/21 06:15:17 $
+*  $Revision: 1.99 $
 */
 
 #include "config.h"
@@ -2627,7 +2627,7 @@ int get_speed(struct char_data* ch)
     struct attack_counts *ptr;
 
     if(IS_NPC(ch))
-	return ch->mult_att + 1;
+	return ch->mult_att;
     
     if(GET_TRUST(ch) >= TRUST_IMP)
 	return PULSE_VIOLENCE;
