@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:08 $
-*  $Revision: 1.85 $
+*  $Date: 1999/06/06 21:59:47 $
+*  $Revision: 1.86 $
 */
 
 #include "config.h"
@@ -286,12 +286,14 @@ void command_interpreter(char_data *ch, char *argument, int expand)
 	    {
 		if (IS_SET(ch->flags, PLR_LOGALL))
 		{
-		    print_slog("%s:%s (logall)", GET_REAL_NAME(ch), argument);
+		    print_slog("%s:%s %s (logall)",
+			       GET_REAL_NAME(ch), command, arg);
 		}
 		else if(IS_GOD(ch) && (GET_TRUST(ch)>=LOW_LOG_ALL)&&
 			(GET_TRUST(ch)<=HIGH_LOG_ALL))
 		{
-		    print_slog("%s:%s (std log)",GET_REAL_NAME(ch),argument);
+		    print_slog("%s:%s %s (std log)",
+			       GET_REAL_NAME(ch), command, arg);
 		}
 	    }
 	    
