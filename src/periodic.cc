@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:58:12 $
-*  $Revision: 1.89 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -242,7 +242,6 @@ word move_gain(char_data *ch)
         gain /= 4;
 
 #if 0
-
     gain += CheckMeditating(ch);
 #endif
 
@@ -342,6 +341,12 @@ public:
             return;
 	}
 
+	if(NULL == (rp = real_roomp(ch->in_room)))
+	{
+	    ring_log(NULL, "char in non-existent room: %ld\n", ch->in_room);
+	    return;
+	}
+
         // end of out of place code, this is what we're really here for
         if((rp = real_roomp(ch->in_room)) != NULL) {
 	    ring_log(NULL, "name(%s) room(%ld) sector_type(%d)\n",
@@ -371,8 +376,6 @@ public:
                 gain_condition(ch,THIRST,-1);
             }
         }
-	else
-	    ring_log(NULL, "char in non-existent room: %ld\n", ch->in_room);
 
 	ring_log(NULL, "requeueing\n");
         queue(next_pulse(PULSE_PER_MUD_HOUR - 20 + number(0, 40)), true);
