@@ -1482,10 +1482,6 @@ D1
 ~
 ~
 0 -1 2112
-D3
-~
-~
-0 -1 30128
 D4
 You could probably climb the rock here, as the eighty percent grade makes
 the task merely very difficult. You can't tell how far up the top is, though,
@@ -1858,6 +1854,10 @@ D1
 ~
 ~
 0 -1 2130
+D3
+~
+~
+0 -1 30128
 S
 #2134
 Tributary Path~
