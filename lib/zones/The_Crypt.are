@@ -126,8 +126,8 @@ A
 L
 55
 #11580
-tomb book~
-the Tomb of the Zakreen~
+tome book~
+the Tome of the Zakreen~
 A large book sits here with glowing runes all about it.
 ~
 use~
@@ -846,6 +846,10 @@ appear to be the same.  This whole place has been decorated in strange
 Egyptian runes.
 ~
 0 0 0
+D1
+~
+~
+0 0 11634
 D2
 ~
 ~
@@ -899,6 +903,10 @@ D1
 ~
 ~
 0 0 11617
+D2
+~
+~
+0 0 11632
 D3
 ~
 ~
@@ -935,6 +943,10 @@ D1
 ~
 ~
 0 0 11619
+D2
+~
+~
+0 0 11629
 D3
 ~
 ~

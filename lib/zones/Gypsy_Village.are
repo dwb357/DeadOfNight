@@ -785,17 +785,25 @@ travel.  To the north, you see a small village, made up partly of small
 buildings and partly of wagon caravans.  The worn road seems to run
 straight through the valley village, and continues past it. There is a
 set of makeshift gates marking the official entrance, with a small sign
-posted on them. 
+posted on them.  A small river winds its way east and west.
 ~
 67 4 0
 D0
 ~
 gates gate~
 65 0 3201
+D1
+~
+~
+0 0 1980
 D2
 ~
 ~
 0 0 3072
+D3
+~
+~
+0 0 1981
 E
 sign~
                       Welcome to the Gypsy Village

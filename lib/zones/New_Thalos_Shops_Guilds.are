@@ -4395,8 +4395,8 @@ D3
 S
 #1980
 On the Dark River~
-  The river flows west through a grating into the city of Midgaard
-and east towards some tall mountains. 
+  The river flows west through a grating into a small city and east
+towards some tall mountains. 
 ~
 61 0 7 45 3
 D1
@@ -4406,11 +4406,11 @@ D1
 D3
 ~
 ~
-0 -1 3205
+0 -1 3200
 S
 #1981
 On the Dark River~
-  The river flows to the east under the walls of Midgaard and west
+  The river flows to the east toward a small village and west
 snaking through a dark forest. 
 ~
 61 0 7 45 3
