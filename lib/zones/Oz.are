@@ -1,0 +1,3406 @@
+#MOBILES
+#11775
+munchkin lad~
+A Munchkin Lad~
+A Munchkin lad is standing here in blue, smiling happily.
+~
+This Munchkin male is neither young or old.  He is dressed in all blue. 
+He is handsome, but rather tiny, and he smiles alot.
+~
+64 0 1000 A 3
+51 -20 -20 51d8+1793 6d8+24
+-1 5100 0 4
+7 7 1
+S
+
+~
+F
+
+~
+#11776
+munchkin lass~
+A Munchkin Lass~
+A Munchkin lass is here in blue, smiling happily.
+~
+This Munchkin female is neither young nor old.  Her short, slender body
+is dressed in blue.  She is rather beautiful, and she smiles a lot.
+~
+64 0 1000 A 3
+52 -20 -20 52d8+1866 6d8+25
+-1 5200 0 4
+7 7 2
+S
+
+~
+F
+
+~
+#11777
+munchkin child~
+The Munchkin Child~
+A Munchkin child is here.
+~
+You are unable to tell if the child is male or female.  It is dressed in
+blue clothing.
+~
+68 0 1000 A 2
+46 -20 -20 46d8+1447 5d8+24
+-1 4600 0 4
+7 7 0
+S
+The Munchkin Child laughs with delight.
+~
+F
+You can hear a child laughing somewhere nearby.
+~
+#11778
+munchkin elder~
+The Munchkin Elder~
+A Munchkin Elder is here, smiling.
+~
+This elder Munchkin male is dressed in all blue.  He moves a bit slower
+than the younger munchkins.  He beams goodwill at everyone he sees.
+~
+192 0 1000 A 2
+48 -20 -20 48d8+1581 5d8+26
+-1 4800 0 4
+7 7 1
+S
+
+~
+F
+
+~
+#11779
+munchkin elder~
+The Munchkin Elder~
+A Munchkin elder is standing here.
+~
+This female Munchkin elder is dressed in blue.  She is quite a bit older
+than the other munchkins, but still rather attractive.
+~
+192 0 1000 A 2
+49 -20 -20 49d8+1650 5d8+27
+-1 4900 0 4
+7 7 2
+S
+
+~
+F
+
+~
+#11780
+munchkin guard~
+A Munchkin Guard~
+A Munchkin guard is here, smiling faintly and watching the surroundings.
+~
+The Munchkin guard is dressed in blue.  She looks a bit larger and
+stronger than the other Munchkins around the place, but she is no less
+attractive.
+~
+64 512 1000 A 3
+55 -20 -20 55d8+2095 6d8+28
+-1 5500 0 4
+7 7 2
+S
+
+~
+F
+
+~
+#11781
+munchkin guard sergeant~
+The Munchkin Sergeant~
+A Munchkin guard is here, carefully watching and grinning slightly.
+~
+The guard sergeant is dressed in blue.  She is a somewhat larger than the
+other munchkins, but she is still attractive.  
+~
+33554496 262656 1000 A 3
+60 -20 -20 60d8+2507 6d8+33
+-1 6900 0 4
+7 7 2
+S
+
+~
+F
+
+~
+#11782
+munchkin shopkeeper~
+The Shopkeeper~
+The Munchkin shopkeeper waits to take your order.
+~
+The shopkeeper wears a blue apron.  His hair is starting to grey.  He
+looks like a kindly older man.
+~
+66 0 1000 A 3
+61 -20 -20 61d8+2593 7d8+30
+-1 10000 0 4
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#11783
+good white witch~
+A woman dressed in white~
+A tall woman dressed in white is here.
+~
+This tall woman is dressed entrely in white.  She looks middle age, and
+has a look of power about her.
+~
+64 1210073088 1000 A 3
+65 -20 -20 65d8+2954 7d8+34
+12000 0
+7 7 5 524288 0 0
+S
+
+~
+F
+
+~
+#11784
+munchkin mayor~
+The Mayor~
+The village mayor is standing here, beaming smiles at everyone.
+~
+The mayor is an older munchkin male.  He is dressed in all blue, and
+while he isn't fat, he could be described as portly.
+~
+66 0 1000 A 3
+53 -20 -20 53d8+1941 6d8+26
+-1 5300 0 4
+7 7 1
+S
+
+~
+F
+
+~
+#11785
+scarecrow~
+The Scarecrow~
+There is a raggedy Scarecrow here.
+~
+The Scarecrow is made from odds and ends of old, worn clothing.  His head
+is made of a burlap bag, with his face just painted on.  You can see bits
+of straw poking out of holes in his clothes.
+~
+194 65536 0 A 3
+60 -20 -20 60d8+2507 6d8+33
+-1 6900 0 30
+7 7 4 0 0 1
+S
+
+~
+F
+
+~
+#11786
+cowardly lion~
+The large lion~
+There is a large lion cringing here.
+~
+This big yellow lion looks like he could easily tear you apart.  He
+doesn't look very fierce though.
+~
+2098244 1835040 0 A 3
+61 -20 -20 61d8+2593 7d8+30
+-1 8000 0 13
+7 7 4 0 0 262144
+S
+
+~
+F
+
+~
+#11787
+tinman~
+a man made of tin~
+A man made of silvery metal is here, holding an axe.
+~
+This is a man made entirely of metal.  You can see signs of rust
+beginning to take its toll on him.
+~
+64 295424 0 A 3
+63 -20 -20 63d8+2771 7d8+32
+-1 9000 0 30
+7 7 4 0 0 4
+S
+
+~
+F
+
+~
+#11788
+yellow warg~
+a large yellow wolf~
+A large yellow wolf paces here, eyeing you hungrily.
+~
+This large wolf, or warg as some call them, has long yellow fur. Even the
+eyes of this majestic beast are yellow.
+~
+102 32808 0 A 3
+56 -20 -20 56d8+2175 6d8+29
+-1 0 0 13
+7 7 0
+S
+The warg throws back his head and howls at the sky.
+~
+F
+Somewhere nearby, a wolf howls.
+~
+#11789
+black tree~
+A tree~
+A large tree with darkly colored bark stands here, aware of your presence.
+~
+This large tree has bark that is so dark it could be called black.  Two
+branches extend out below the crown and end in what look like hands. 
+There are no feet, instead a mass of tangled roots end where the feet
+should be.
+~
+32836 544 -1000 A 3
+59 -20 -20 59d8+2421 6d8+32
+-1 5900 0 48
+7 7 3 0 0 1
+S
+
+~
+F
+
+~
+#11790
+flying monkey~
+A Flying Monkey~
+A flying monkey eyes you and stretches its filthy wings.
+~
+This foul beast is part monkey, part avian.  It's fur is dirty and
+tangled.  The long teeth and claws look like they could do some real
+damage.
+~
+612 792576 -1000 A 3
+56 -20 -20 56d8+2175 6d8+29
+-1 5600 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#11791
+flying monkey sergeant~
+A Flying Monkey Sergeant~
+A flying monkey sergeant watches you warily.
+~
+This foul beast is part monkey, part avian.  It's dark fur, which is
+dirty and tangled, has patches of white.
+~
+608 793088 -1000 A 3
+61 -20 -20 61d8+2593 7d8+30
+-1 8000 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#11792
+wurm~
+The huge Wurm~
+A huge Wurm is gliding throught the water.
+~
+This serpent is darkly colored, and very large.  It has no arms, or legs;
+just head, body, and more body.
+~
+41975874 33619968 -1000 A 3
+62 -20 -20 62d8+2681 7d8+31
+-1 9500 0 24
+7 7 3 2048 0 0
+S
+
+~
+F
+
+~
+#11793
+evil black witch~
+An old hag dressed in black~
+An old hag dressed in black is here.
+~
+The old hag is dressed entirely in black.  Her skin faintly glows with a
+green tint.
+~
+610 1210059776 -1000 A 3
+67 -20 -20 67d8+3144 7d8+36
+12000 0
+7 7 5 524288 0 0
+S
+The old hag curses "I'll get you my pretty!"
+~
+F
+You can hear someone cursing nearby.
+~
+#11794
+giant butterfly~
+The Giant Butterfly~
+A giant butterfly with yellow wings is hovering here.
+~
+This is the king of the butterflies.  It's yellow wings are huge, it's
+body is huge - it's huge.  Somehow it also appears majestic, and serene.
+~
+131168 2048 0 A 2
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 9
+7 7 0
+S
+
+~
+F
+
+~
+#11795
+dog guard~
+A dog-headed guard~
+A dog-headed guard is standing here.
+~
+This guard is a human with the head of a beagle.  Decent muscles, large
+floppy ears and a big sad face.
+~
+66 8 0 A 3
+56 -20 -20 56d8+2175 6d8+29
+-1 5600 0 44
+7 7 0
+S
+
+~
+F
+
+~
+#11796
+dog guard corporal~
+A large dog-headed guard~
+A large dog-headed guard is standing here, watching.
+~
+This guard is a human, with the head of a beagle.  Big muscles, big
+floppy ears, and a big sad face.
+~
+64 520 0 A 3
+60 -20 -20 60d8+2507 6d8+33
+-1 6900 0 44
+7 7 0
+S
+
+~
+F
+
+~
+#11797
+dog guard sergeant~
+A huge dog-headed guard~
+A huge dog-headed guard is standing here, watching intently.
+~
+This guard is a human, with the head of a beagle.  Huge muscles, huge
+floppy ears, huge sad face.
+~
+64 776 0 A 3
+63 -20 -20 63d8+2771 7d8+32
+-1 9000 0 44
+7 7 0
+S
+
+~
+F
+
+~
+#11798
+male citizen~
+A Citizen~
+A Citizen is here, going about his business.
+~
+A male citizen of Emerald City.  Dressed nicely but not richly in dark
+woolen clothes.
+~
+1092 0 0 A 2
+52 -20 -20 52d8+1866 6d8+25
+5000 0
+7 7 1
+S
+
+~
+F
+
+~
+#11799
+female citizen~
+A Citizen~
+A Citizen is here, going about her business.
+~
+A female citizen of Emerald City.  Dressed nicely but not richly in
+woolen clothes.
+~
+1088 0 0 A 2
+52 -20 -20 52d8+1866 6d8+25
+5000 0
+7 7 2
+S
+
+~
+F
+
+~
+#11800
+street urchin~
+The Street Urchin~
+A Street Urchin begs for coins and avoids the guards.
+~
+This filthy, raggedy being looks poor but well-fed, and is dressed in
+darkly colored rags.  You catch a faint scent of filth coming from this
+beggar.
+~
+1108 1572864 -500 A 1
+49 -20 -20 49d8+1650 5d8+27
+5600 0
+7 7 0
+S
+
+~
+F
+
+~
+#11801
+assassin~
+The Assassin~
+There is someone here dressed in dark flowing clothing.
+~
+From what you can tell,  this person looks very limber and agile.  Dark
+flowing clothing hides most of the bodily features.
+~
+8388708 35389440 -1000 A 3
+62 -20 -20 62d8+2681 7d8+31
+8000 0
+7 7 0
+S
+
+~
+F
+
+~
+#11802
+servant~
+A Servant~
+A Servant is here, bowing and scraping.
+~
+This sexless servant wears loose flowing clothing in dark colors.
+~
+1220 1048576 0 A 2
+42 -20 -20 42d8+1197 5d8+20
+1000 0
+7 7 0
+S
+
+~
+F
+
+~
+#11803
+wizard~
+The Wizard~
+The great Wizard of Oz is here, smiling at you nervously.
+~
+This little old man looks nearly harmless.  Light reflects off of his
+bald head.  He is dressed in robes that once were regal, but are now
+little more than rags.
+~
+66 167864320 0 A 2
+53 -20 -20 53d8+1941 6d8+26
+1000 0
+6 7 1
+S
+
+~
+F
+
+~
+#11804
+dark phantom~
+The Dark Phantom~
+A dark mass of shapeless darkness is here.
+~
+A shadow within shadows, a dark boiling cloud.  
+~
+42467938 268700704 -1000 A 3
+66 -20 -20 66d8+3048 7d8+35
+-1 12000 0 28
+7 7 0
+S
+The Dark Phantom wails evilly.
+~
+F
+You can hear an evil wailing from nearby.
+~
+#11805
+necromancer~
+The Necromancer~
+The evil Necromancer is here, his gaze sending a chill down your back.
+~
+Neither young nor old, fair nor repulsive, large nor small, the
+Necromancer has a strong, creased face and thick bushy eyebrows. 
+Piercing eyes of crystal grey complete this picture.
+~
+33554530 308290564 -1000 A 3
+70 -20 -20 70d8+3439 7d8+39
+16000 0
+7 7 1
+S
+The Necromancer laughs at you evilly.
+~
+F
+You hear evil laughter in the distance.
+~
+#11806
+walking dead~
+The Walking Dead~
+There is a Citizen here, who has pale skin and dull eyes.
+~
+Closer examination convinces you that this citizen has recently died. 
+Pale skin, glazed eyes, and signs of recent injury tell the story.
+~
+8389216 1056 -1000 A 3
+65 -20 -20 65d8+2954 7d8+34
+-1 650 0 25
+7 7 0
+S
+
+~
+F
+
+~
+#11807
+stalker~
+The Stalker~
+Something is here with you.
+~
+You cannot really see this thing, but you can feel its evil presence.
+~
+8520290 270533638 -1000 A 3
+60 -20 -20 60d8+2507 6d8+33
+-1 5800 0 28
+7 7 0
+S
+
+~
+F
+
+~
+#11808
+djin~
+A Djin~
+A Djin is here, looking fairly angry.
+~
+The Djin is a muscular, bald-headed man with a beard.  He wears an
+earring in one ear.  His chest is bare, and from the waist down you can
+see nothing exept a whirlwind in action.
+~
+9 26632 0 A 1
+30 -9 -9 30d8+588 3d8+17
+-1 1500 0 17
+7 7 1
+S
+
+~
+F
+
+~
+#11809
+steamer dragon~
+The Steamer~
+A huge steamer is here, thinking that you are lunch.
+~
+This huge dragon has scales that catch the light like opals.
+~
+33554468 0 -1000 A 3
+66 -20 -20 66d8+3048 7d8+35
+-1 13000 0 24
+7 7 3 2048 0 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#11775
+fountain~
+a fountain~
+A large fountain made of some kind of pearly white stone is here.
+~
+use~
+17 134217736 0 0
+0 0 0 0
+10000 0 0
+P
+Fountain
+#11776
+corn bread cornbread~
+The Cornbread~
+A small piece of cornbread is sitting here.
+~
+use~
+19 65552 1 0
+8 0 0 0
+1 30 0
+E
+cornbread~
+This yellow bread looks like it would just melt in your mouth.~
+L
+1
+#11777
+blue helmet~
+A blue helmet~
+A blue helmet is resting here.
+~
+use~
+11 69 17 73
+0 0 0 0
+10 7500 2000
+A
+14 10
+A
+17 -20
+E
+blue helmet~
+This blue helmet rises to a small point at the top, with little bells around the brim.~
+L
+40
+#11778
+blue armor~
+some blue armor~
+A suit of blue armor is resting here.
+~
+use~
+9 68 9 65
+20 20 0 0
+15 9000 0
+L
+60
+#11779
+blue leather~
+some blue leather~
+Some blue leather armor has been left here.
+~
+use~
+9 65552 9 0
+20 20 0 0
+10 5000 0
+L
+40
+#11780
+quarterstaff staff quarter~
+a quarterstaff~
+A quarterstaff made of dark wood is resting here.
+~
+use~
+5 81 24577 0
+0 3 8 7
+6 9500 0
+A
+18 3
+L
+40
+#11781
+great oaken staff oak~
+A great staff made of oak~
+A great staff made of dark oak is lying here.
+~
+use~
+5 81 8193 1073741824
+0 6 6 7
+10 30000 0
+A
+18 3
+A
+30 59
+E
+great oak staff~
+This great oaken staff is shod in silver.~
+L
+60
+#11782
+glass key~
+A glass key~
+A key made of glass rests here.
+~
+use~
+18 65544 1 0
+0 0 0 0
+0 1 -1
+E
+glass key~
+Looking at this key, you can see items through it, although they are a bit distorted.~
+#11783
+dog key~
+A dog key~
+A key engraved with a dog's image is lying here.
+~
+use~
+18 8 1 0
+0 0 0 0
+0 1 -1
+#11784
+bone key~
+A bone key~
+A key made out of bone is resting here.
+~
+use~
+18 16 1 0
+0 0 0 0
+1 1 -1
+L
+30
+#11785
+oil can~
+An oil can~
+A small container made of tin is resting here.
+~
+use~
+14 75 16385 0
+21 57 35 10
+3 500 0
+#11786
+black wurm fragment~
+A black fragment~
+A black fragment of Wurm armor is lying here.
+~
+use~
+8 4 16385 0
+0 0 0 0
+15 10000 0
+E
+fragment~
+This fragment of the armor of a Wurm is two handwidths large, and fairly heavy for it's
+size.  It glows faintly in the light, and has an almost oily texture.~
+L
+30
+#11787
+pantry~
+the pantry~
+There is a fairly large pantry made of wood here.
+~
+use~
+15 65552 0 0
+20 5 0 0
+10000 1 0
+E
+pantry~
+This pantry is essentially a large cabinet made for holding food.  It is made out of wood, 
+has door, and a number of shelves inside.~
+#11788
+banana~
+A banana~
+A slightly mushy yellow banana is here.
+~
+use~
+19 65552 16385 0
+5 0 0 0
+1 5 0
+E
+banana~
+The banana is definately ripe enough to eat.~
+#11789
+orange~
+An orange~
+A big juicy orange is here, tempting you.
+~
+use~
+19 65552 16385 0
+5 0 0 0
+1 5 0
+#11790
+groundhog pendant~
+The groundhog pendant~
+A small jade pendant in the shape of a groundhog is here.
+~
+use~
+14 9 5 0
+6 38 50 10
+1 1000 0
+L
+10
+#11791
+green bottle~
+A green bottle~
+A large green bottle is here.
+~
+use~
+15 33620041 1 0
+1 5 0 0
+7 150000 20000
+E
+bottle green~
+The green bottle is fairly large, and is closed with a stopper sealed with wax.  Looking
+closely, you think you can see movement inside of it.~
+#11792
+black leather armor~
+some black leather armor~
+Some black leather armor has been left here.
+~
+use~
+9 65552 9 0
+20 20 0 0
+10 5000 0
+L
+50
+#11793
+black cape~
+a black cape~
+A black cape is pooled here like an opening into the night.
+~
+use~
+9 80 13 0
+20 20 0 0
+6 6500 0
+A
+29 8
+L
+60
+#11794
+claw dagger~
+a claw dagger~
+A monkey claw dagger is here.
+~
+use~
+5 33554504 24577 0
+0 3 4 1
+4 5000 50000
+A
+40 3
+A
+30 33
+E
+monkey claw dagger~
+This long evil looking dagger has a monkey claw etched into the blade.~
+L
+50
+#11795
+claw sword~
+A claw sword~
+A monkey claw sword is lying here.
+~
+use~
+5 33554504 8193 0
+0 4 6 3
+9 8000 50000
+A
+40 3
+A
+30 33
+L
+60
+#11796
+shiningcape~
+the shining cape~
+A shining cape is resting here.
+~
+use~
+9 19 13 0
+20 20 0 0
+9 12000 0
+A
+51 1
+L
+60
+#11797
+brown boots~
+a pair of brown boots~
+A pair of dusty brown boots is resting here.
+~
+use~
+9 33554448 65 0
+10 10 0 0
+5 4500 20000
+A
+29 2048
+A
+25 -3
+L
+55
+#11798
+claymore~
+a large claymore~
+A large claymore is resting here.
+~
+use~
+5 570425416 8193 763
+0 5 8 3
+15 50000 20000
+A
+40 4
+L
+63
+#11799
+bulg pike~
+a Bulg Pike~
+The short bulg pike is resting here.
+~
+use~
+5 33554504 8193 107
+0 5 6 11
+10 5000 40000
+A
+40 2
+A
+30 74
+L
+50
+#11800
+black dagger~
+A black dagger~
+A deadly black dagger is here.
+~
+use~
+5 33554504 24577 2147484001
+0 2 6 1
+0 60000 25000
+A
+30 64
+A
+40 2
+L
+40
+#11801
+basket~
+A basket~
+A small woven basket sits here.
+~
+use~
+15 16 1 0
+5 0 0 0
+2 50 0
+E
+basket~
+This is a simple basket woven from long thin leaves.  It's good for holding fruit.~
+#11802
+dwikaa fruit~
+The dwikaa fruit~
+A dwikaa fruit is sitting here, begging to be eaten.
+~
+use~
+19 65552 1 0
+10 0 0 0
+5 50 0
+E
+dwikaa fruit~
+This large, juicy friut has a farily tough outer shell.  Once you break them open, the
+delicious red meat inside makes a decent meal.~
+L
+10
+#11803
+bauble~
+A bauble~
+A brightly colored bauble is here, shining faintly.
+~
+use~
+13 4 1 0
+0 0 0 0
+5 500 0
+#11804
+necronomocon scroll ~
+The Necronomocon~
+A copy of the dreaded Necronomocon is here.
+~
+use~
+2 65552 1 0
+30 63 0 0
+7 50000 0
+E
+necronomocon~
+The Necronomocon is bound in human flesh, and inked in blood.  While looking at it,
+you get a whiff of something that reminds you of death.~
+L
+25
+#11805
+brown parchment scroll~
+A brown parchment~
+A brown parchment is here, collecting dust.
+~
+use~
+2 33619984 1 0
+35 102 0 0
+2 250000 30000
+L
+25
+#11806
+bronze potion~
+A bronze potion~
+A bronze potion is sitting here.
+~
+use~
+10 65552 1 0
+30 4 17 59
+4 1000 0
+L
+22
+#11807
+cabinet dark~
+the dark cabinet~
+A cabined of dark wood is resting against the wall.
+~
+use~
+15 16 0 0
+7 15 11784 0
+10000 1 0
+E
+cabinet~
+This cabinet of rich dark wood has a door which is closed.  You can see a small keyhole in the door.~
+#11808
+bone potion~
+a bone colored potion~
+A bone colored potion is resting here.
+~
+use~
+10 65552 1 0
+40 44 94 0
+3 10000 0
+E
+bone~
+A bone colored potion.  Bleached white.~
+L
+35
+#11809
+dusty scroll~
+a dusty scroll~
+A dusty scroll is lying here.
+~
+use~
+2 65552 0 0
+30 137 0 0
+2 15000 0
+L
+40
+#11810
+sweet sweetwater potion~
+a sweetwater potion~
+A sweetwater potion is resting here.
+~
+use~
+10 65553 1 0
+45 15 0 0
+5 12500 0
+E
+sweet sweetwater~
+The sweetwater potion is filled with a clear, slightly syrupy liquid.~
+L
+40
+#ROOMS
+#11775
+Outside The Village~
+  Standing in a field of daisies, you see the most amazing sight to the
+south: a village surrounded by a wall so low that even a child could
+climb it easily.  You notice that all the houses and other buildings are
+painted blue.  Looking closer, you can see that the residents of this
+village are dressed in various shades of blue.  You notice a sign
+standing here.
+~
+0 576 2
+D2
+~
+Village Gate~
+0 0 11776
+D0
+~
+field of dasies~
+0 0 11875
+E
+sign~
+Welcome to the area controlled by the Muchkins.  If you're friendily, we're harmless.
+If you intend to do us harm, turn right around brother.~
+S
+#11776
+Village Gate~
+  This is the North Gate of Munchkin Village.  Although it stands open,
+you can tell that it was made to be quickly closed in an emergency. 
+Peering into the village to the south, you see the seemingly defenseless
+Munchkin residents, each dressed in shades of blue and going about their
+everyday chores.  
+~
+0 576 1
+D0
+~
+Outside the Village~
+0 0 11775
+D2
+~
+Main Street~
+1 0 11778
+S
+#11777
+West Avenue~
+  This is the northern end of West Avenue.  A low wall blocks your path
+to the north. The village path continues to the south and east, leading
+to the quaint homes of the Munchkins themselves.  The air smells faintly
+of daisies, and a kind of serenity permeates the area.
+~
+0 576 1
+D2
+~
+West Avenue~
+0 0 11781
+D1
+~
+Main Street~
+0 0 11778
+S
+#11778
+Main Street~
+  This is the northern end of Main Street proper.  The air here seems
+charged with goodwill.  Even the faded yellow cobblestones seem to
+radiate happiness.  The entrance to the village is to the north, or you
+may continue in any other direction into town.
+~
+0 576 1
+D0
+~
+Village Gate~
+1 0 11776
+D2
+~
+Main Street~
+0 0 11782
+D1
+~
+East Avenue~
+0 0 11779
+D3
+~
+West Avenue~
+0 0 11777
+S
+#11779
+East Avenue~
+  This is the northeastern corner of the Village.  A low wall prevents
+you from continuing north, but you may continue west along the northern
+wall or south into town.  A humble home is to your east, with a small
+yard neatly adorned with daisies.
+~
+0 576 1
+D3
+~
+Main Street~
+0 0 11778
+D2
+~
+East Avenue~
+0 0 11783
+D1
+This bright green door has the words "Ten East Avenue" painted on it in bright yellow script.~
+Munchkin Home~
+3 0 11855
+S
+#11780
+Munchkin Shop~
+  This bright and cheerful place is the village General Store.  The stock
+is somewhat unkempt, but clean as a whistle.  There is quite an
+assortment of odd items strewn about the spotless room, some of them
+looking quite useful!  Perhaps the shopkeeper will provide you with a
+list of his inventory.
+~
+0 728 0
+D1
+~
+West Avenue~
+0 0 11781
+S
+#11781
+West Avenue~
+  This street continues north and south along the western side of the
+Village.  The General Store is to your west, and the rest of the town
+lies to your east.  Beautiful wildflowers adorn each side of the road,
+and their delightful spring-like scent permeates the air. 
+~
+0 576 1
+D0
+~
+West Avenue~
+0 0 11777
+D2
+~
+West Avenue~
+0 0 11784
+D1
+~
+Main Street~
+0 0 11782
+D3
+~
+Munchkin Shop~
+0 0 11780
+S
+#11782
+Main Street~
+  This is the Main Street of the village.  There is a lot of bustle, as
+the residents of this quaint village conduct their daily business.  To
+the south, you can see the Village Square, and the fountain.  Far to the
+west is the General Store, and the village entrance is far to the north.
+~
+0 576 1
+D0
+~
+Main Street~
+0 0 11778
+D2
+~
+Village Square~
+0 0 11785
+D1
+~
+East Avenue~
+0 0 11783
+D3
+~
+West Avenue~
+0 0 11781
+S
+#11783
+East Avenue~
+  This street continues north and south along the eastern side of the
+village.  Sounds of children's laughter fill the air, and seem to come
+from the busier part of town to the west.  To the east is a quaint
+dwelling, very modest but strikingly neat.  A faint smell of apple pie
+and wildflowers compliments the atmosphere perfectly.
+~
+0 576 1
+D0
+~
+East Avenue~
+0 0 11779
+D2
+~
+East Avenue~
+0 0 11786
+D3
+~
+Main Street~
+0 0 11782
+D1
+This bright red door is decorated with intricate scrollwork.  Worked into the design are the words "Twenty East Avenue".~
+Munchkin Home~
+3 0 11856
+S
+#11784
+West Avenue~
+  From your vantage here on the western side of the Village, you can see
+the Square and the fountain if you look to the east.  Families hustle and
+bustle there, going about some undecided business.  A bird sings
+cheerfully nearby, and the tempting smells of something savory cooking
+makes the atmosphere  positively charged with life.
+~
+0 576 1
+D0
+~
+West Avenue~
+0 0 11781
+D2
+~
+West Avenue~
+0 0 11787
+D1
+~
+Main Square~
+0 0 11785
+S
+#11785
+Main Square~
+  This huge area is the central gathering place for the Village. 
+Munchkin families bustle around you as if in a hurry to get some large
+task accomplished, to no obvious avail.  A large fountain occupies the
+center of the square, with a couple of children padding their feet in its
+refreshing water.  A savory smell fills your nostrils, something
+delicious must be cooking nearby!
+~
+0 576 1
+D0
+~
+main street~
+0 0 11782
+D2
+~
+main street~
+0 0 11788
+D1
+~
+East Avenue~
+0 0 11786
+D3
+~
+West Avenue~
+0 0 11784
+S
+#11786
+East Avenue~
+  From your vantage here on the east side of the Village, you can see the
+Main Square and the fountain just to the west.  To the east, you can see
+a private dwelling, but noone coming or going from it.  There is a strong
+aroma from something savory cooking nearby, and the sounds of children
+laughing and mothers scolding reaches your ears from the busier part of
+town.
+~
+0 576 1
+D0
+~
+East Avenue~
+0 0 11783
+D2
+~
+East Avenue~
+0 0 11789
+D3
+~
+Main Square~
+0 0 11785
+D1
+This freshly painted white door displays the hand lettered words "Thirty East Avenue".~
+Munchkin Home~
+3 0 11857
+S
+#11787
+West Avenue~
+  West Avenue continues north and to the southern end of the village
+closeby to the south.  The fresh air is exhilerating, and the happy
+sounds of activity to the northeast complete the peaceful atmosphere. 
+Various beautiful wildflowers adorn each side of the road, as if begging
+you to stay!
+~
+0 576 1
+D0
+~
+West Avenue~
+0 0 11784
+D2
+~
+West Avenue~
+0 0 11790
+D1
+~
+Main Street~
+0 0 11788
+S
+#11788
+Main Street~
+  This bright and cheerful place is near the southern end of the Village. 
+Looking south, you can see the Southern Gate.  Looking north, you can see
+the Main Square and the fountain.  East and west are quieter parts of
+town, taking you to the village edges.
+~
+0 576 1
+D0
+~
+Main Street~
+0 0 11785
+D2
+~
+Main Street~
+0 0 11791
+D1
+~
+East Avenue~
+0 0 11789
+D3
+~
+West Avenue~
+0 0 11787
+S
+#11789
+East Avenue~
+  This avenue leads north for a ways, and south to what you see nearby as
+the southeastern corner of the village.  To the northwest seems to be a
+busier part of town, as laughter and joyful conversation fill your ears
+from that direction.  Enticing aromas beckon you toward the center of
+town, where something savory must be cooking!  To the east, you see a
+brightly painted dwelling.         
+~
+0 576 1
+D0
+~
+East Avenue~
+0 0 11786
+D2
+~
+East Avenue~
+0 0 11792
+D3
+~
+Main Street~
+0 0 11788
+D1
+"Fourty East Avenue" is inlaid in silver on this red door.~
+Munchkin Home~
+3 0 11858
+S
+#11790
+West Avenue~
+  You can travel no farther south nor west, as this is the southwestern
+corner of the Village.  West Avenue continues north along the western
+side of the village, with beautiful wildflowers adorning its sides along
+the way.  The main part of town seems to be to the northeast, as you hear
+joyful sounds of playing and conversation from that direction.
+~
+0 576 1
+D0
+~
+West Avenue~
+0 0 11787
+D1
+~
+Main Street~
+0 0 11791
+S
+#11791
+Main Street~
+  This is the south end of Main Street.  To the south, you see a sturdy
+gate.  Looking north, you can see the Village like some brightly colored
+patchwork.  East and west lead you to quieter corners of town.  Pleasant
+smells come from all directions, and cheerful sounds fill the air. The
+Village practically oozes goodwill.
+~
+0 576 1
+D0
+~
+Main Street~
+0 0 11788
+D1
+~
+East Avenue~
+0 0 11792
+D3
+~
+West Avenue~
+0 0 11790
+D2
+This sturdy gate looks like it is intended to keep someone or something out of the Village.~
+Yellow Brick Road~
+3 0 11793
+E
+gate~
+This sturdy gate looks like it was designed to keep something out of the village.~
+S
+#11792
+East Avenue~
+  This is the southern end of East Avenue.  It stretches further to the
+north along the eastern side of the village.  To the northwest seems to
+be the busier part of the village, as sounds and smells fill your senses
+from that direction.  To the east, you see a house that is painted in
+bright colors.
+~
+0 576 1
+D0
+~
+East Avenue~
+0 0 11789
+D3
+~
+~
+0 0 11791
+D1
+"Fifty East Avenue" is inlaid on this bright blue door.~
+Munchkin Home~
+3 0 11859
+S
+#11793
+Yellow Brick Road~
+  There is a gate here, half-heartedly guarding the entrance to a village
+to the north.  Upon the gate is a sign, hardly decipherable from its
+weather-beaten age.  Below your feet is a path of yellow bricks, shiny as
+they can be, and stretching south as far as the eye can see!
+~
+0 576 2
+D0
+This sturdy gate looks like it was designed to keep someone out.  Hope it's not locked!~
+Main Street~
+3 0 11791
+D2
+~
+Yellow Brick Road~
+0 0 11799
+E
+sign~
+Please keep your vileness out of our fair village, or else!~
+E
+gate~
+This sturdy gate looks like it was designed to keep something out.  Hope it's not locked!~
+S
+#11794
+Bleak Forest~
+  This dark and ominous forest seems intent to drive you insane!  Even
+the wind has been driven away, and the stillness is maddening.  The only
+sound you hear is that of some small animal scurrying to get away from
+you.  Peering into the trees is in vain, for you can see nothing in them.
+~
+0 576 3
+D2
+~
+Bleak Forest~
+0 0 11798
+D3
+~
+Bleak Forest~
+0 0 11795
+S
+#11795
+Bleak Forest~
+  No path to follow, little light, and no hope that this forest will ever
+be more than what it is now.  Small bugs swarm around your head and face,
+as if trying to warn you of the danger.  The trees completely block light
+from above, but seem to do so on sheer willpower, for they seem dead in
+appearance with no foliage to form a canopy.
+~
+0 576 3
+D2
+~
+Bleak Forest~
+0 0 11797
+D1
+~
+Bleak Forest~
+0 0 11794
+S
+#11796
+Bleak Forest~
+  The dark and evil trees seem to close in around you, making the only
+direction of escape the way from which you came.  The trees seem to hate
+life, for they allow no light from above nor movement of virtually any
+kind, and they most definately seem unhappy with your appearance!
+~
+0 64 3
+D1
+~
+Bleak Forest~
+0 0 11797
+S
+#11797
+Bleak Forest~
+  Hopelessly caught in the middle of a dark and evil forest, you can see
+no relief in sight.  You may move in any direction, but lack of light
+from above nor wind from any direction make it impossible to tell from
+which direction you came, or which direction you should go!  The forest
+itself seems to whisper to you, urging you to turn tail and run!
+~
+0 576 3
+D0
+~
+Bleak Forest~
+0 0 11795
+D2
+~
+Bleak Forest~
+0 0 11801
+D1
+~
+Bleak Forest~
+0 0 11798
+D3
+~
+Bleak Forest~
+0 0 11796
+S
+#11798
+Bleak Forest~
+  Here in the forest, you can no longer hear birds singing.  The air is
+muggy and hard to breathe.  What little bit of light filters through the
+treetops has a greenish tint, giving the forest an ominous feel.  Somehow
+you perceive that the very trees of this forest hate you.
+~
+0 576 3
+D0
+~
+Bleak Forest~
+0 0 11794
+D2
+~
+Bleak Forest~
+0 0 11802
+D1
+~
+Yellow Brick Road~
+0 0 11799
+D3
+~
+Bleak Forest~
+0 0 11797
+S
+#11799
+Yellow Brick Road~
+  This wide and shiny road of yellow bricks stretches south as far as the
+eye can see, but to the north seems to lead to a village of some sort. 
+Wildflowers adorn each side of the road, with beautiful butterflies
+competing with them for your attention.  A dark and forbidding forest
+looms to the west.  
+~
+0 576 2
+D0
+~
+Yellow Brick Road~
+0 0 11793
+D2
+~
+Yellow Brick Road~
+0 0 11803
+D3
+~
+Bleak Forest~
+0 0 11798
+S
+#11800
+Cabin~
+  You have entered a very simple, crudely made woodsman's cabin.  A few
+simple furnishings lie scattered about, roughly hewn from some type of
+dark hardwood.  The cupboards are bare, and there are no signs of life
+within, save the mice that scurried away at your intrusion.
+~
+0 584 0
+D1
+~
+Bleak Forest~
+3 0 11801
+S
+#11801
+Bleak Forest~
+  You are deep within this dark and evil forest, with little light to
+guide your way.  The forest itself seems bent on terrifying you, its
+trees seem to intentionally block the sun from providing you with its
+warmth.  Every direction looks the same, save west, where you see a small
+cabin.
+~
+0 64 3
+D0
+~
+Bleak Forest~
+0 0 11797
+D2
+~
+Bleak Forest~
+0 0 11806
+D1
+~
+Bleak Forest~
+0 0 11802
+D3
+~
+Cabin~
+3 0 11800
+S
+#11802
+Bleak Forest~
+  Here in the forest, you can hear no birds singing.  The air is muggy
+and hard to breathe.  What little bit of light filters in through the
+treetops has a dark tint, giving the forest an ominous feel.  Somehow you
+can tell that the trees of this forest hate you.
+~
+0 576 3
+D0
+~
+Bleak Forest~
+0 0 11798
+D2
+~
+Bleak Forest~
+0 0 11805
+D1
+~
+Yellow Brick Road~
+0 0 11803
+D3
+~
+Bleak Forest~
+0 0 11801
+S
+#11803
+Yellow Brick Road~
+  This wide and shiny road of yellow brick stretches north and south as
+far as the eye can see.  Wildflowers adorn each side of the road, with
+beautiful butterflies competing with them for your attention. A dark and
+forbidding forest looms to the west.
+~
+0 576 2
+D0
+~
+Yellow Brick Road~
+0 0 11799
+D2
+~
+Yellow Brick Road~
+0 0 11804
+D3
+~
+Bleak Forest~
+0 0 11802
+S
+#11804
+Yellow Brick Road~
+  This wide wide and shiny road of yellow brick stretches north and south
+as far as the eye can see.  Wildflowers adorn both sides of the road,
+with beautiful butterflies competing with them for your attention.  Birds
+sing all around, what a beautiful place!
+~
+0 576 2
+D0
+~
+Yellow Brick Road~
+0 0 11803
+D2
+~
+Yellow Brick Road~
+0 0 11807
+S
+#11805
+Bleak Forest~
+  Once again, the trees have proven their intent to render you powerless,
+as they move forward to block your path.  Your only retreat is to the
+north, and it seems some smaller saplings are headed that way as well! 
+If only they would release a bit more light from above to guide your
+steps...
+~
+0 576 3
+D0
+~
+Bleak Forest~
+0 0 11802
+S
+#11806
+Bleak Forest~
+  This is a dark and evil place.  The air feels heavy as you trod along
+through the forest.  The trees close in behind you, making it impossible
+to go back the way you came.  They block out all entrances save east, as
+if leading you deeper into the bleakest depths of their forest.
+~
+0 576 3
+D1
+~
+Bleak Forest~
+0 0 11805
+S
+#11807
+Yellow Brick Road~
+  This wide and shiny road of yellow brick stretches north and south as
+far as the eye can see.  Wildflowers adorn each side of the road, with
+beautiful butterflies competing with them for your attention. To the
+east, a path of some sort leads to a hidden destination, but it doesn't
+appear to be very inviting.
+~
+0 576 2
+D0
+~
+Yellow Brick Road~
+0 0 11804
+D2
+~
+Yellow Brick Road~
+0 0 11821
+D1
+~
+Dark Path~
+0 0 11808
+S
+#11808
+Dark Path~
+  This path runs east and west through a dark and silent forest.  You
+catch a slight whiff of decay, and hear the bones of small dead creatures
+crunching underfoot.  The only sound is the chilling breeze whistling
+throught the tree branches.
+~
+0 580 3
+D1
+~
+Dark Path~
+0 0 11809
+D3
+~
+Yellow Brick Road~
+0 0 11807
+S
+#11809
+Dark Path~
+  This path leads both east and west through a dark and silent forest. 
+The smell of death is stronger here, but with no apparent source.  Little
+light filters through the trees above, making everything you see appear
+somewhat clouded.  You are faintly able to make out the image of a dark
+fortress to the east, perhaps at the end of the path.
+~
+0 576 3
+D1
+~
+Dark Path~
+0 0 11810
+D3
+~
+Dark Path~
+0 0 11808
+S
+#11810
+Dark Path~
+  This path leads east and west through a dark and lifeless forest.  The
+stench of death and decay is so strong here that it seems perhaps the
+very ground itself is dead!  Just to the east is a lowered drawbridge
+leading to the blackened fortress.
+~
+0 576 3
+D1
+~
+Bridge~
+0 0 11811
+D3
+~
+Dark Path~
+0 0 11809
+S
+#11811
+Bridge~
+  You stand on a lowered drawbridge at the enterance to an imposing
+fortress.  The black walls of the fortress seem to permeate an aura of
+evil.  To the west, a dark path leads off through the trees.  Looking
+down, you see a dark and slimy moat.  The smell of decay is almost
+overpowering.
+~
+0 64 2
+D1
+~
+Black Castle~
+0 0 11814
+D3
+~
+Dark Path~
+0 0 11810
+D5
+~
+moat~
+0 0 11820
+S
+#11812
+Black Castle~
+  This sparsely decorated room appears to be a barracks of some sort. 
+There are cots and beds scattered around haphazardly.  There is a broken
+table lying in one corner, and a few uncomfortable looking chairs.  Tufts
+of dark fur are on nearly everything here.
+~
+0 576 0
+D2
+~
+Black Castle~
+0 0 11814
+D1
+~
+Black Castle~
+0 0 11813
+S
+#11813
+Black Castle~
+  You have found what is a crude imitation of a guard sergeant's office. 
+There is a small cot in one corner, and a rickety desk and chair are
+here.  A small plate sits on the table, but its contents have long since
+been looted by the resident rats.
+~
+0 576 0
+D2
+~
+Black Castle~
+0 0 11815
+D3
+~
+Black Castle~
+0 0 11812
+S
+#11814
+Black Castle~
+  This huge room is bare of all furnishings.  Looking at the walls, you
+can see the faint outlines of where weapons or tapestries used to hang
+but have long since been removed.  Cobwebs fill every corner, and in fact
+hang so low from the ceiling that it is difficult to walk.
+~
+0 66112 0
+D0
+~
+Black Castle~
+0 0 11812
+D2
+~
+Black Castle~
+0 0 11816
+D1
+~
+Black Castle~
+0 0 11815
+D3
+~
+Bridge~
+0 0 11811
+S
+#11815
+Black Castle~
+  This huge room is bare of all furnishings.  High on the eastern wall,
+the remains of an elven warrior hang by a tattered and greasy rope.  His
+uniform is barely clutching to his bones due to the many holes, but
+intact is a shiny medal attached to the left side of the chest.
+~
+0 66112 0
+D0
+~
+black castle~
+0 0 11813
+D2
+~
+Black Castle~
+0 0 11817
+D3
+~
+Black Castle~
+0 0 11814
+S
+#11816
+Black Castle~
+  This huge room is bare of all furnishings.  In the center of the room,
+there is a large pile of ash and charred wood, the obvious remains of
+chairs and tables.  The air has the faint smell of old woodsmoke, and of
+death, and even the large webs hanging from every corner seem to have
+been abandoned by their inhabitants.  There is a small doorway on the
+south wall of the room.
+~
+0 66112 0
+D0
+~
+Black Castle~
+0 0 11814
+D1
+~
+Black Castle~
+0 0 11817
+D2
+~
+Black Castle~
+7 11782 11860
+S
+#11817
+Black Castle~
+  This huge room is bare of all furnishings.  A door to the south leads
+to what may have been used as guest quarters.  A spiraling staircase
+leads up from here to the tower above. 
+~
+0 66112 0
+D0
+~
+Black Castle~
+0 0 11815
+D4
+There is a narrow staircase spiraling up.~
+Tower~
+0 0 11818
+D3
+~
+Black Castle~
+0 0 11816
+D2
+~
+Black Castle~
+0 0 11861
+S
+#11818
+Tower~
+  This narrow spiral staircase leads both up and down, its rickety steps
+creaking beneath your every step and threatening to release you into the
+depths below.  The tower is completely dark, preventing you from seeing
+in any direction and preventing you from seeing how close you are to the
+top.
+~
+0 585 0
+D4
+~
+Tower~
+0 0 11819
+D5
+~
+Black Castle~
+0 0 11817
+S
+#11819
+Tower~
+  This small chamber at the top of the tower is well furnished.   A
+comfortable bed, a large table, and a few nice chairs are here.   A
+number of books rest inside a locked glass case.  There is a faint dusty
+smell here, like an old library.
+~
+0 584 0
+D5
+~
+Tower~
+0 0 11818
+S
+#11820
+Moat~
+  The water here is vile and stagnant.  You cannot see into its murky
+depths, even though the water looks as though it hasn't been stirred in
+centuries.  Stepping into it, the water seems unusually thick, as if the
+moat may not be filled with water at all, but rather has been filled with
+thick, black blood.
+~
+0 66112 6
+D4
+~
+~
+0 0 11811
+S
+#11821
+Yellow Brick Road~
+  This wide and shiny road of yellow brick leads north as far as the eye
+can see, and south into a field of beautiful flowers.  Various beautiful
+plantlife adorn both sides of the road, supporting a multitude of equally
+beautiful insects that seem to be playing some sort of innocent child's
+game.
+~
+0 576 2
+D0
+~
+Yellow Brick Road~
+0 0 11807
+D2
+~
+poppy field~
+0 0 11823
+S
+#11822
+Poppy Field~
+  Rolling hills are covered with bright flowers as far as the eye can
+see. The landscape before you seems almost out of a dream! In fact,
+something about the smell of the flowers, the peaceful clam, and the
+beauty of it all brings a lull to your senses. Somehow lying down to
+dream sounds like a fine idea right about now!
+~
+0 66240 4
+D2
+~
+poppy field~
+0 0 11824
+D0
+~
+poppy field~
+0 0 11827
+D3
+~
+poppy field~
+0 0 11823
+S
+#11823
+Poppy Field~
+  Rolling hills covered with bright flowers are all you can see in any
+direction except north, where you see a road of yellow brick.  Something
+about the smell of the flowers seems to dull your senses, making it
+difficult to concentrate.
+~
+0 66240 4
+D0
+~
+yellow brick road~
+0 0 11821
+D2
+~
+poppy field~
+0 0 11825
+D1
+~
+poppy field~
+0 0 11822
+S
+#11824
+Poppy Field~
+  Rolling hills covered with bright flowers are all you can see in any
+direction.  Something about the flowers seems to dull your senses, making
+it difficult to concentrate.
+~
+0 66240 4
+D2
+~
+poppy field~
+0 0 11826
+D3
+~
+poppy field~
+0 0 11825
+D0
+~
+poppy field~
+0 0 11822
+S
+#11825
+Poppy Field~
+  Rolling hills covered with bright flowers are all you can see in any
+direction.  Something about the flowers seems to dull your senses, making
+it difficult to concentrate.
+~
+0 66240 4
+D0
+~
+poppy field~
+0 0 11823
+D1
+~
+poppy field~
+0 0 11824
+D2
+~
+poppy field~
+0 0 11827
+S
+#11826
+Poppy Field~
+  Rolling hills covered with bright flowers are all you can see in any
+direction except south, where you see a road of yellow brick.  Something
+about the flowers seems to dull your senses, making it difficult to
+concentrate.     
+~
+0 66240 4
+D0
+~
+poppy field~
+0 0 11824
+D2
+~
+yellow brick road~
+0 0 11828
+D3
+~
+poppy field~
+0 0 11827
+S
+#11827
+Poppy Field~
+  Rolling hills are covered with bright flowers as far as the eye can
+see.  Something about the smell of the flowers seems to dull your senses,
+making it difficult to concentrate.    
+~
+0 66240 4
+D0
+~
+poppy field~
+0 0 11825
+D1
+~
+poppy field~
+0 0 11826
+D2
+~
+poppy field~
+0 0 11822
+S
+#11828
+Yellow Brick Road~
+  Standing on a wide road of yellow brick, you can see a field of
+alluring bright flowers to the north, and a sparkling city to the south.
+~
+0 576 2
+D0
+~
+Poppy Field~
+0 0 11826
+D2
+~
+emerald city gate~
+0 0 11829
+S
+#11829
+Emerald City Gate~
+  You are now just outside Emerald City.  The huge city walls sparkle
+like... well, emeralds.  The Wizard waits inside to speak with you.  The
+gate seems well-guarded, and with apparent good reason.  Such a beautiful
+city, who wouldn't want to peer inside?
+~
+0 576 2
+D0
+~
+Yellow Brick Road~
+0 0 11828
+D2
+~
+emerald city~
+7 11783 11831
+S
+#11830
+Emerald City~
+  As you walk the fair streets of Emerald City, the shining buildings
+simply dazzle before your eyes.  Everything here is bright and clean, and
+it all seems to shimmer with a bright shade of green.  The citizens
+casually glance your way with mild interest, smile, then turn back to
+their business.
+~
+0 576 1
+D2
+~
+emerald city~
+0 0 11832
+D1
+~
+emerald city~
+0 0 11831
+D3
+~
+emerald city~
+0 0 11831
+S
+#11831
+Emerald City~
+  Just south of the City Gate, you look around in awe.  How this amazing
+city was built is a wonder, as is how anyone manages to find his way
+around this maze of streets!  The residents here must have some magical
+ability.
+~
+0 576 1
+D0
+~
+Emerald City Gate~
+7 11783 11829
+D2
+~
+emerald city~
+0 0 11833
+D3
+~
+emerald city~
+0 0 11830
+D1
+~
+emerald city~
+0 0 11830
+S
+#11832
+Emerald City~
+  A city at it's finest.  Emerald City.  The entire city sparkles with a
+green lustre, and is spotlessly clean.  Although beautiful, however, it
+lacks the feeling of home.  Now just to find the Wizard and have him send
+you home!
+~
+0 576 1
+D0
+~
+Emerald City~
+0 0 11830
+D2
+~
+Emerald City~
+0 0 11835
+D1
+~
+Emerald City~
+0 0 11833
+S
+#11833
+Emerald City~
+  You are standing on what seems to be the main street of the city. 
+There's really no way to tell where you are, and all the citizens seem to
+be going about their business.  Looking north, you can see the main gate
+in the distance.  Looking south, you can see some kind of square.  East
+and west?  You can see no difference.
+~
+0 576 1
+D0
+~
+Emerald City~
+0 0 11831
+D2
+~
+Emerald City~
+0 0 11836
+D1
+~
+emerald city~
+0 0 11834
+D3
+~
+emerald city~
+0 0 11832
+S
+#11834
+Emerald City~
+  You've stumbled into a dark alley.  The sparkling green has turned into
+more the color of mold, and it seems that you can even smell its source,
+as there is a faint repugnant odor here.  A manhole in the street leads
+to unknown depths.
+~
+0 577 1
+D2
+~
+emerald city~
+0 0 11837
+D3
+~
+Emerald City~
+0 0 11833
+D5
+~
+sewers~
+8 0 11872
+S
+#11835
+Emerald City~
+  You find yourself wandering another of the bright and shiny streets. 
+Your wandering eye happens to stray across a street drain cover that
+hasn't been put on properly.  You can't quite see down into it, you'll
+have to climb down if you want to investigate properly...
+~
+0 576 1
+D0
+~
+emerald city~
+0 0 11832
+D2
+~
+emerald city~
+0 0 11838
+D5
+~
+sewers~
+0 0 11864
+D1
+~
+~
+0 0 11836
+S
+#11836
+Emerald City~
+  This is a city square of sorts.  The fountain doesn't appear to be
+working.  It seems that not all is well with this fair city.  There are a
+number of booths here, with the merchants trying to sell all sorts of
+things, none of which are worth buying.  Directly to the south, you can
+see the door to a large building that sparkles just like everything else
+here.
+~
+0 576 1
+D0
+~
+emerald city~
+0 0 11833
+D2
+~
+city hall~
+0 0 11839
+D1
+~
+Emerald City~
+0 0 11837
+D3
+~
+emerald city~
+0 0 11835
+E
+Fountain~
+There is nothing in the fountain but a fine layer of dirt.~
+S
+#11837
+Emerald City~
+  You are standing in Downtown Emerald City Slums.  The buildings here
+are cracked and chipped, as if the residents have been chipping pieces
+off to sell.  Garbage is piled in the street, and there is a strong odor
+of sewage here.
+~
+0 576 1
+D0
+~
+Emerald City~
+0 0 11834
+D2
+~
+emerald city~
+0 0 11840
+D3
+~
+Emerald City~
+0 0 11836
+S
+#11838
+Emerald City~
+  This is the southwest corner of the city.  Somewhere nearby you can
+hear a merchant calling out her wares to sell.  To the north, you see the
+bright and shiny streets and the residents bustling about in them.  To
+the west is Emerald Hall.
+~
+0 576 1
+D0
+~
+emerald city~
+0 0 11835
+D1
+~
+Emerald City~
+0 0 11839
+S
+#11839
+Emerald Hall ~
+  You stand before the door to what can only be the city seat of
+government.  The door looks like citizens have thrown rotten food
+articles on it.  You start to wonder what kind of city the Wizard is
+running here.  To the south an entrance leads into the city's ballroom.
+~
+0 576 1
+D0
+~
+Emerald City~
+0 0 11836
+D2
+~
+emerald hall~
+7 11783 11842
+D1
+~
+Emerald City~
+0 0 11840
+D3
+~
+Emerald City~
+0 0 11838
+S
+#11840
+Emerald City~
+  This is the southeast corner of the city.  This appears to be a poor
+area where the residents would rather rob you than wish you a good day. 
+To the west you can see the door to City Hall, while to the north you can
+see an area that definately does not look inviting.
+~
+0 576 1
+D0
+~
+Emerald City~
+0 0 11837
+D3
+~
+Emerald City~
+0 0 11839
+S
+#11841
+Emerald Hall~
+  This appears to be a sitting room, where weary visitors can relax and
+rest for a bit.  This room is finely decorated, and even contains a large
+basket of fruit.  You notice a small handwritten sign tacked to the back
+of the door.
+~
+0 262732 0
+D1
+~
+Emerald Hall~
+3 0 11842
+E
+sign~
+I, Mormegil of Mysti Abby, have consecrated this room so that you may rest well.~
+S
+#11842
+Emerald Hall~
+  You have finally arrived!  Emerald Hall, home of the Wizard.  This
+place simply oozes richness, from the tapestries on the wall to the
+servants scurrying around.  Rich foreign rugs adorn the floor, and a
+servant immediately offers his services to remove your shoes!
+~
+0 576 0
+D0
+~
+Emerald Hall~
+7 11783 11839
+D2
+~
+Emerald Hall~
+0 0 11845
+D1
+~
+emerald hall~
+0 0 11843
+D3
+~
+emerald hall~
+3 0 11841
+S
+#11843
+Emerald Hall~
+  This is obviously the Guardroom.  Low cots line one wall, while a large
+desk and matching chair dominate the other.  There is a faintly canine
+smell in the air here.  The servants' quarters are to the south,  while
+the Hall's foyer lies to your east.
+~
+0 576 0
+D3
+~
+emerald hall~
+0 0 11842
+D2
+~
+emerald hall~
+0 0 11846
+S
+#11844
+Emerald Hall~
+  This appears to be a sitting room, where weary visitors can relax and
+rest for a bit.  This room is finely decorated, with plush lounges and
+rockers inviting you to enjoy them, and a small table in the corner with
+a basket of fresh fruit.
+~
+0 576 0
+D1
+~
+Emerald Hall~
+3 0 11845
+D2
+~
+Emerald Hall~
+1 0 11847
+S
+#11845
+Emerald Hall~
+  This magnificent room is obviously the city's ballroom.  Rich dark wood
+compliments a floor made just for dancing.  The floor is hardly scuffed,
+however, and though the tables alongside the edges of the room are
+decorated beautifully, a closer examination reveals them to be covered in
+dust.  To the west is a comfortable-looking sitting room, but your
+attention is drawn to the entrance to the throne room to the south.
+~
+0 576 0
+D0
+~
+emerald hall~
+0 0 11842
+D2
+~
+emerald hall~
+0 0 11848
+D1
+~
+Emerald Hall~
+3 0 11846
+D3
+~
+Emerald Hall~
+3 0 11844
+S
+#11846
+Emerald Hall~
+  This room appears to be the servants' quarters.  The furnishings are
+old and battered, but neat.  Beds are neatly made with tattered sheets,
+and moth-eaten draperies hang loosely over the window.  To the north is
+another chamber of some sort, and the western door appears to lead into
+the ballroom.
+~
+0 576 0
+D3
+~
+emerald hall~
+3 0 11845
+D0
+~
+Emerald Hall~
+0 0 11843
+S
+#11847
+Emerald Hall~
+  This appears to be a sitting room, where weary visitors can relax and
+rest for a bit.  This room is finely decorated, with plush lounges and
+rockers inviting you to enjoy them, and a small table in the corner with
+a basket of fresh fruit.
+~
+0 576 0
+D1
+~
+Emerald Hall~
+3 0 11848
+D0
+~
+emerald hall~
+1 0 11844
+S
+#11848
+Emerald Hall~
+  Just north of the throne, this room is obviously where important
+visitors wait to see the Wizard.  If you happen to see a guard here,
+you'll notice that he has a somber look, being this near to greatness. 
+To the north is the Hall's ballroom, and to the east is a large,
+comfortable-looking sitting room.
+~
+0 576 0
+D0
+~
+Emerald Hall~
+0 0 11845
+D2
+~
+emerald throne~
+0 0 11850
+D1
+~
+emerald hall~
+7 11776 11849
+D3
+~
+emerald hall~
+3 0 11847
+S
+#11849
+Emerald Hall~
+  This is the storeroom for the City Hall.  Row upon row of shelves are
+here, but are hardly occupied with nearly the provisions you would have
+expected for such a fine city.  A few baskets and wooden crates line the
+walls beneath the shelves, but these too are virtually empty.
+~
+0 576 0
+D3
+~
+Emerald Hall~
+7 11776 11848
+S
+#11850
+Emerald Throne~
+  This large room is dominated by a huge throne of emerald.  Three steps
+lead up to the throne.  The walls emit a greenish glow from some unknown
+source, creating an almost eerie feeling in the room that was not present
+on the streets of the city.  On the wall behind the throne, there is a
+huge cloth tapestry.
+~
+0 576 0
+D0
+~
+Emerald Hall~
+0 0 11848
+D1
+~
+wizard's chamber~
+3 0 11851
+E
+tapestry~
+The tapestry is a coat of arms.  The fields rampant are a skull, a sword, and a crescent moon.~
+E
+cloth~
+The tapestry is a coat of arms.  The fields rampant are a skull, a sword, and a crescent moon.~
+S
+#11851
+Wizard's Chamber~
+  This is the inner sanctum of the Wizard.  It's sparsely decorated, as
+you might expect one so powerful to abstain from having anything he
+desires.  On the south wall, there is a large doorframe, but no door. 
+The area inside the frame shimmers with a silvery glow.
+~
+0 576 0
+D3
+~
+Emerald Throne~
+3 0 11850
+D5
+~
+antechamber~
+8 0 11852
+D2
+This strange portal seems to shimmer.~
+going home!~
+0 0 11862
+S
+#11852
+Antechamber~
+  This strange, bare room is set into the rock below the hall.  A
+greenish light seems to come from everywhere and nowhere.  There is a
+large and ornate door to the south, and a door above with a small ladder
+leading up to it.
+~
+0 840 0 8
+D4
+~
+Wizard's Chamber~
+0 0 11851
+D2
+~
+quarters~
+3 0 11853
+S
+#11853
+Quarters of the Necromancer~
+  This large chamber is obviously home to a working Necromancer.  Vials
+and potions litter a long table to one side.  Rich rugs adorn the floor. 
+A large bed and a huge chair complete the accomodations.   A light seems
+to come from everywhere, although this chamber is underground.  
+~
+0 19296 0 8
+D0
+~
+Antechamber~
+3 0 11852
+D3
+~
+evil storage~
+3 0 11854
+S
+#11854
+Evil Storage~
+  This large underground room is obviously used for some dark and evil
+purpose.  It's very damp in here, and there is a smell of rotten things. 
+A greenish light seems to come from everywhere and nowhere.  There are
+cabinets along the wall, filled with unrecognizable junk and books.
+~
+0 19264 0 8
+D1
+~
+Quarters of the Necromancer~
+3 0 11853
+D3
+This is a secret door made of heavy wood and bound in iron.~
+catacombs~
+11 0 11874
+S
+#11855
+Twenty East Avenue~
+  This comfortable one-room dwelling is obviously home to a Munchkin
+family.  Brightly colored curtains adorn the windows, and modest
+furnishings are arranged neatly around the room covered in various
+brightly colored decorations.  This is a very happy home, as if decorated
+by a child's imagination.
+~
+0 584 0
+D3
+~
+East Avenue~
+3 0 11779
+S
+#11856
+Twenty East Avenue~
+  This is a modestly furnished home.  Low beds are covered with brightly
+colored quilts.  A small bag contains yarn and needles.  Flowers in
+bright pots decorate the windowsill, alongside a freshly baked pie. 
+(Apple, it seems?)  Everything is very neat and orderly, and very homey.
+~
+0 584 0
+D3
+~
+East Avenue~
+3 0 11783
+S
+#11857
+Thirty East Avenue~
+  This home appears to be unused.  It has the usual bright, cheerful
+decor, but no evidence of daily use. The cupboards are bare, the closets
+are empty, and the beds are untouched.  It is quite a beautiful home,
+however.  The walls are painted a bright, cheery blue, and the
+furnishings scatter a few happy reds and yellows around the room, making
+it quite an inviting place to stay!
+~
+0 584 0
+D3
+~
+East Avenue~
+3 0 11786
+S
+#11858
+Fourty East Avenue~
+  Although this one-room home is small, it's well decorated in bright
+colors. Walls are painted a cheerful melon, adorned with yellow and
+orange decorations.  The furninshings are as modest as the rest of the
+village, but it seems that the Munchkins are quite satisfied with their
+happy home.  
+~
+0 584 0
+D3
+~
+East Avenue~
+3 0 11789
+S
+#11859
+Fifty East Avenue~
+  For a small dwelling, this home is richly furnished.  Comfortable
+chairs with brightly colored cushions dominate the room, as if it is used
+for a meeting area of some sort.  A single low bed rests in the corner, 
+covered by a richly embroidered comforter.  Wonder who could live here?
+~
+0 584 0
+D3
+~
+East Avenue~
+3 0 11792
+S
+#11860
+Black Castle~
+  This tiny room was probably once a storage room, for the planks that
+once served as shelves now lie crumpled on the floor like old rags.  A
+thick coating of dust covers everything, and fills your nostrils making
+it difficult to breathe.
+~
+0 576 0
+D0
+~
+Black Castle~
+7 11782 11816
+S
+#11861
+Black Castle~
+  This small room is what obviously used to be guest quarters.  No way to
+tell what happened to the guests, because the room is now totally bare.
+~
+0 576 0
+D0
+~
+Black Castle~
+0 0 11817
+S
+#11862
+Going Home!~
+  This room is a square cube of black rock.  There is a doorframe to the
+north, but no door.  The air inside the frame shimmers with a silvery
+light.
+~
+0 18377 0 8
+D0
+~
+behind the curtain~
+0 0 11863
+S
+#11863
+Behind The Curtain~
+  This room is a square cube of black rock.  There is a doorframe  in the
+south wall, but no door.  The air inside the doorframe shimmers with a
+silvery light.
+~
+0 18381 0 8
+D2
+~
+main square~
+0 0 11785
+S
+#11864
+Sewers~
+  This smelly hole is part of the city sewer system.  A little light
+filters down from the street above.  You can faintly hear what sounds
+like giant sewer rats splashing through the tunnels, but it is impossible
+to tell which direction the sound is coming from in the darkness.
+~
+0 844 0 8
+D4
+~
+Emerald City~
+0 0 11835
+D2
+~
+Sewers~
+0 0 11867
+D1
+~
+Sewers~
+0 0 11865
+S
+#11865
+Sewers~
+  This smelly hole is part of the city sewer system.  There is no light
+to be seen in any direction.  You can faintly hear what sounds like giant
+sewer rats splashing through the tunnels, but it is impossible to tell
+which direction the sound is coming from in the darkness.
+~
+0 833 0 8
+D2
+~
+Sewers~
+0 0 11868
+D3
+~
+Sewers~
+0 0 11864
+D1
+~
+sewers~
+0 0 11872
+S
+#11866
+Catacombs~
+  This strange tunnel looks like it was made by running water.  There are
+faint footprints in the thin layer of sand on the floor of this cavern,
+but the scarce light makes it impossible to tell what may have made them. 
+Faint splashing sounds fill your ears from the distance, but your sense
+of direction is quickly lost in these twisting underground tunnels.
+~
+0 833 0 8
+D1
+~
+sewers~
+0 0 11867
+D2
+~
+Catacombs~
+0 0 11869
+S
+#11867
+Sewers~
+  This is part of the city sewer system.  The terrible stench is almost
+overwhelming.  You can faintly hear what sounds like giant sewer rats
+splashing through the tunnels, but it is impossible to tell which
+direction the sound is coming from through the dense darkness.
+~
+0 833 0 8
+D0
+~
+sewers~
+0 0 11864
+D1
+~
+sewers~
+0 0 11868
+D3
+~
+Catacombs~
+0 0 11866
+S
+#11868
+Sewers~
+  This is part of the city sewer system.  A faint light filters down from
+a grate above, but it appears to be rusted shut.  You can faintly hear
+what sounds like giant sewer rats splashing through the tunnels, but it
+is impossible to tell which direction the sound is coming from in the
+dense darkness.
+~
+0 832 0 8
+D0
+~
+sewers~
+0 0 11865
+D3
+~
+Sewers~
+0 0 11867
+S
+#11869
+Catacombs~
+  This tunnel appears to have been made by running water.  No light is
+allowed in from any direction. You hear a faint murmuring sound from
+somewhere nearby, but your sense of direction is completely lost in these
+underground tunnels.  
+~
+0 833 0 8
+D0
+~
+catacombs~
+0 0 11866
+D2
+~
+Catacombs~
+0 0 11873
+D1
+~
+~
+0 0 11870
+S
+#11870
+Catacombs~
+  This cavern appears to have been made by running water.  There is a
+wooden door to the east, and you can hear what sounds like voices behind
+it.  To the south and west are dark tunnels leading to some unknown
+underground destination.
+~
+0 833 0 8
+D1
+~
+underground room~
+3 0 11871
+D3
+~
+catacombs~
+0 0 11869
+S
+#11871
+Underground Room~
+  This large cavern is obviously the headquarters for the city's more
+seedy element.  Burning torches are spaced in metal holders around the
+room; the air is acrid and makes your eyes sting.  There is a large table
+here, and a few odds and ends that no one has botherd to sort through
+yet.
+~
+0 840 0 10
+D3
+~
+Catacombs~
+3 0 11870
+S
+#11872
+Sewers~
+  This smelly hole is part of the city sewer system.  A little light
+filters down from the grate above.  You can faintly hear what sounds like
+giant sewer rats splashing through the tunnels, but it is impossible to
+tell which direction the sound is coming from in the darkness.
+~
+0 832 0 8
+D4
+~
+Emerald City~
+0 0 11834
+D3
+~
+Sewers~
+0 0 11865
+S
+#11873
+Catacombs~
+  This tunnel appears to have been carved out by water.  You can hear
+rats scurrying around in the distance, but you are unable to tell whether
+the sounds are moving toward or away from you.  There is no light at all,
+so your sense of direction is quickly lost in these underground tunnels.
+~
+0 833 0 8
+D0
+~
+Catacombs~
+0 0 11869
+D1
+~
+Catacombs~
+0 0 11874
+S
+#11874
+Catacombs~
+  This tunnel appears to have been carved out by running water.  You can
+hear rats scurrying around in the distance, but you are unable to tell
+whether the sounds are moving toward or away from you.  There is no light
+at all, so your sense of direction is quickly lost in these underground
+tunnels.
+~
+0 833 0 8
+D0
+~
+catacombs~
+0 0 11870
+D3
+~
+catacombs~
+0 0 11873
+D1
+There is a secret door made of heavy wood and bound with iron.~
+Evil Storage~
+11 0 11854
+S
+#11875
+Field of Daisies~
+You stand in the midst of a field of daisies.  Their mild, sweet scent
+fills your nostrils, and butterflies gently grace them with their
+presence.  Far to the south appears to be a small, brightly colored
+village.
+~
+0 576 2
+D2
+~
+~
+0 0 11775
+D3
+~
+~
+0 0 11876
+S
+#11876
+Trail of Daisies~
+This trail leads east toward a field of daisies.  You see a grove of
+trees to the northwest, and feel an odd stiff breeze from that direction. 
+The daisies give the air a fresh, clean scent, and the distant chirping
+of birds completes the serene atmosphere.
+~
+0 576 0
+D1
+~
+~
+0 0 11875
+D3
+~
+~
+0 0 11877
+S
+#11877
+A Trail~
+A small trail leads east and slightly northwest from here.  To the
+northwest stands a small grove of trees. A stiff breeze comes from that
+direction, but seems to originate from nowhere, as the trees themselves
+do not rustle in the wind.  Far to the east is a field of daisies, with a
+daisy-lined path leading the way. 
+~
+0 576 0
+D1
+~
+~
+0 0 11876
+D3
+~
+~
+0 0 6443
+S
+#LAYOUT
+11775 1 210 700 260 750
+11776 1 410 700 460 750
+11777 1 610 500 660 550
+11778 1 610 700 660 750
+11779 1 610 900 660 950
+11780 1 810 300 860 350
+11781 1 810 500 860 550
+11782 1 810 700 860 750
+11783 1 810 900 860 950
+11784 1 1010 500 1060 550
+11785 1 1010 700 1060 750
+11786 1 1010 900 1060 950
+11787 1 1210 500 1260 550
+11788 1 1210 700 1260 750
+11789 1 1210 900 1260 950
+11790 1 1410 500 1460 550
+11791 1 1410 700 1460 750
+11792 1 1410 900 1460 950
+11793 1 1610 700 1660 750
+11794 1 1610 500 1660 550
+11795 1 1610 300 1660 350
+11796 1 1810 100 1860 150
+11797 1 1810 301 1860 351
+11798 1 1809 500 1859 550
+11799 1 1810 700 1860 750
+11800 1 2010 100 2060 150
+11801 1 2010 300 2060 350
+11802 1 2010 500 2060 550
+11803 1 2009 699 2059 749
+11804 1 2209 699 2259 749
+11805 1 2210 500 2260 550
+11806 1 2210 300 2260 350
+11807 1 2410 700 2460 750
+11808 1 2410 899 2460 949
+11809 1 2410 1101 2460 1151
+11810 1 2410 1300 2460 1350
+11811 1 2410 1499 2460 1549
+11812 1 2210 1700 2260 1750
+11813 1 2210 1900 2260 1950
+11814 1 2410 1700 2460 1750
+11815 1 2410 1900 2460 1950
+11816 1 2610 1700 2660 1750
+11817 1 2610 1900 2660 1950
+11818 1 2510 2000 2560 2050
+11819 1 2410 2100 2460 2150
+11820 1 2511 1400 2561 1450
+11821 1 2610 700 2660 750
+11822 1 2814 861 2864 911
+11823 1 2814 699 2864 749
+11824 1 2917 861 2967 911
+11825 1 2917 699 2967 749
+11826 1 3034 861 3084 911
+11827 1 3034 699 3084 749
+11828 1 3152 863 3202 913
+11829 1 3277 863 3327 913
+11830 1 3405 718 3455 768
+11831 1 3347 867 3397 917
+11832 1 3478 720 3528 770
+11833 1 3473 866 3523 916
+11834 1 3475 997 3525 1047
+11835 1 3590 724 3640 774
+11836 1 3590 865 3640 915
+11837 1 3587 1000 3637 1050
+11838 1 3707 727 3757 777
+11839 1 3700 866 3750 916
+11840 1 3697 1002 3747 1052
+11841 1 3779 773 3829 823
+11842 1 3776 866 3826 916
+11843 1 3775 1002 3825 1052
+11844 1 3848 783 3898 833
+11845 1 3850 866 3900 916
+11846 1 3852 1001 3902 1051
+11847 1 3919 780 3969 830
+11848 1 3920 866 3970 916
+11849 1 3920 1002 3970 1052
+11850 1 3999 867 4049 917
+11851 1 3999 994 4049 1044
+11852 1 4069 908 4119 958
+11853 1 4146 907 4196 957
+11854 1 4153 741 4203 791
+11855 1 610 1100 660 1150
+11856 1 810 1100 860 1150
+11857 1 1009 1100 1059 1150
+11858 1 1210 1100 1260 1150
+11859 1 1410 1100 1460 1150
+11860 1 2810 1700 2860 1750
+11861 1 2810 1900 2860 1950
+11862 1 4078 996 4128 1046
+11863 1 3868 1145 3918 1195
+11864 1 3886 506 3936 556
+11865 1 3883 603 3933 653
+11866 1 3967 404 4017 454
+11867 1 3968 507 4018 557
+11868 1 3967 604 4017 654
+11869 1 4064 406 4114 456
+11870 1 4063 504 4113 554
+11871 1 4063 599 4113 649
+11872 1 3883 704 3933 754
+11873 1 4157 404 4207 454
+11874 1 4157 506 4207 556
+11875 1 100 700 150 750
+11876 1 100 594 150 644
+11877 1 100 500 150 550
+~
+#SHOPS
+#11782
+11776
+11802
+11810
+11803
+0
+1.5
+0.5
+19
+19
+10
+13
+8
+I'm sorry %s, I don't have that item in stock.~
+Better check again, you don't have that to sell.~
+We seem to have a problem here - I don't deal in that.~
+%s, you cant buy something you can't afford.~
+I'd love to buy it %s, but I'm afraid I don't have the funds.~
+There you go %s, I can sure use %d to help feed my family.~
+Thank you %s,  would you like to buy something now?~
+1
+0
+11782
+0
+11780
+8
+20
+0
+0
+#ZONE
+#11775
+Oz~
+11899 30 2
+*                      Munchkin Village Params
+M 0     11775     2     11785    Munchkin Lad
+M 0     11775     2     11856    Munchkin Lad
+M 0     11776     3     11777    Munchkin Lass
+M 0     11776     3     11789    Munchkin Lass
+M 0     11776     3     11856    Munchkin Lass
+M 0     11777     2     11788    Munchkin Child
+M 0     11778     2     11782    Munchkin Child
+M 0     11778     1     11784    Munchkin Elder - Male
+M 0     11779     1     11784    Munchkin Elder - Female
+M 0     11780     3     11791    Munchkin Guard
+E 1     11777     999     6    blue helmet
+M 0     11780     3     11788    Munchkin Guard
+E 1     11779     999     5    blue leather
+M 0     11780     3     11859    Munchkin Guard
+G 1     11780     999          quarterstaff
+M 0     11781     2     11784    Munchkin Sergeant
+G 1     11781     0          oaken staff
+M 0     11781     2     11859    Munchkin Sergeant
+E 1     11778     999     5    blue armor
+M 0     11782     1     11780    Munchkin Shopkeeper
+G 1     11803     999          bauble
+G 2     11810     999          sweetwater potion
+G 3     11802     999          dwikaa fruit
+G 4     11776     999          cornbread
+M 0     11783     1     11787    Good Witch
+M 0     11784     1     11859    Munchkin Mayor
+O 0     11775     1     11785    Munchkin Village Fountain
+O 0     11776     5     11858    Cornbread in Residence
+*                      End Munchkin Village
+*                      Begin Forest Params
+M 0     11785     1     11793    Scarecrow
+M 0     11786     1     11805    Cowardly Lion
+M 0     11787     1     11800    Tinman
+M 0     11788     6     11799    Yellow Wargs
+M 0     11788     6     11799    Yellow Wargs
+M 0     11788     6     11803    Yellow Wargs
+M 0     11788     6     11803    Yellow Wargs
+M 0     11788     6     11804    Yellow Wargs
+M 0     11788     6     11804    Yellow Wargs
+M 0     11789     3     11794    Evil Tree
+M 0     11789     3     11795    Evil Tree
+G 1     11806     999          Bronze Potion
+M 0     11789     3     11797    Evil Tree
+O 0     11785     1     11800    Oil Can
+*                      End Forest
+*                      Begin Witch Castle Params
+M 0     11790     4     11810    Flying Monkey
+E 1     11794     0     16    Claw Dagger
+E 2     11792     999     12    Black Leather
+M 0     11790     4     11811    Flying Monkey
+E 1     11794     0     16    Claw Dagger
+E 2     11792     999     12    Black Leather
+M 0     11790     4     11812    Flying Monkey
+E 1     11794     0     16    Claw Dagger
+E 2     11792     999     12    Black Leather
+M 0     11790     4     11815    Flying Monkey
+E 1     11792     999     12    Black Leather
+E 2     11794     0     16    Claw Dagger
+M 0     11791     3     11813    Monkey Sergeant
+G 1     11790     0          Groundhog Pendant Trap
+E 2     11795     0     16    Claw Sword
+M 0     11791     3     11811    Monkey Sergeant
+E 1     11793     999     3    Black Cape
+M 0     11791     3     11818    Monkey Sergeant
+G 1     11788     999          Banana
+M 0     11792     1     11820    Wurm
+G 1     11786     999          Wurm Fragment
+M 0     11793     1     11819    Evil Witch
+G 1     11782     1          Glass Key
+G 2     11791     0          Green Djin Bottle
+*                      Need proc coded to place Djin in bottle
+M 0     11809     1     11817    Steamer Dragon
+O 0     11787     1     11860    Pantry in Black Castle
+P 1     11789     999     11787    orange
+P 2     11788     999     11787    banana
+*                      End Witch Castle
+*                      Begin Poppy Field Params
+M 0     11794     5     11822    Giant Butterfly
+M 0     11794     5     11823    Giant Butterfly
+M 0     11794     5     11824    Giant Butterfly
+M 0     11794     5     11825    Giant Butterfly
+M 0     11794     5     11827    Giant Butterfly
+*                      End Poppy Field
+*                      Begin Emerald City Params
+M 0     11795     7     11829    Dog Guard
+G 1     11783     1          dog key
+M 0     11795     7     11829    dog guard
+E 1     11797     0     8    brown boots
+M 0     11795     7     11830    Dog Guard
+M 0     11795     7     11831    Dog Guard
+M 0     11795     7     11832    dog guard
+E 1     11797     0     8    brown boots
+M 0     11795     7     11836    Dog Guard
+M 0     11795     7     11837    Dog Guard
+M 0     11796     2     11833    Dog Corporal
+E 1     11799     0     16    bulg pike
+M 0     11796     2     11839    Dog Corporal
+E 1     11797     0     8    brown boots
+M 0     11797     2     11836    Dog Sergeant
+E 1     11798     0     16    claymore
+E 2     11796     0     4    shining cape
+M 0     11798     2     11830    Citizen - Male
+M 0     11798     2     11832    Citizen - Male
+M 0     11799     2     11830    Citizen - Female
+M 0     11799     2     11832    Citizen - Female
+M 0     11800     8     11840    Urchin
+M 0     11800     8     11835    Urchin
+M 0     11800     8     11865    Urchin
+M 0     11800     8     11871    Urchin
+M 0     11801     3     11834    Assassin
+E 1     11793     0     3    black cape
+E 2     11800     0     16    black dagger
+M 0     11801     3     11873    Assassin
+E 1     11800     0     16    black dagger
+M 0     11801     3     11871    Assassin
+E 1     11800     0     16    black dagger
+*                      End Emerald City
+*                      Begin Emerald Hall Params
+M 0     11802     2     11849    Servant
+M 0     11802     2     11847    Servant
+M 0     11803     1     11851    Wizard
+G 1     11803     999          bauble
+M 0     11804     1     11852    Dark Phantom
+M 0     11805     1     11853    Necromancer
+G 1     11784     1          bone key
+G 2     11808     999          bone potion
+M 0     11806     3     11854    Walking Dead
+M 0     11806     3     11854    walking dead
+M 0     11806     3     11874    Walking Dead
+M 0     11807     1     11862    Stalker
+O 0     11801     1     11841    Basket
+O 0     11807     1     11853    Dark Cabinet
+P 1     11804     0     11807    necronomocon
+P 2     11804     0     11807    brown parchment
+P 3     11809     0     11807    dusty scroll
+O 0     11787     1     11846    Pantry 
+*                      End Emerald Hall
+S

@@ -129,69 +129,9 @@ an incredibly beautiful rose~
 A Rose like none you've ever imagined grows here.
 ~
 ~
-12 33554451 278529 0
+12 33554451 16385 0
 0 0 0 0
 1 0 0
-#362
-mbuna hammer~
-Mbuna's Hammer~
-A large hammer sizzling with electricity hovers here.
-~
-~
-5 33554432 24577 3758096384
-0 20 100 6
-35 0 0
-A
-30 58
-A
-17 -100
-A
-18 50
-A
-19 50
-L
-50
-#363
-sword god~
-an exquisite sword~
-An exquisite sword is here.
-~
-an exquisite sword~
-5 33554437 24577 0
-0 5 8 3
-5 100000 100000
-A
-40 5
-#364
-helm lords god~
-the helm of the lords~
-The Helm of the Lords is resting upon the floor.
-~
-use~
-9 33554437 17 0
-12 6 0 0
-2 132098 132098
-A
-3 1
-A
-4 1
-A
-28 140
-A
-17 40
-#365
-gold emerald ring god~
-a golden ring with a large emerald in it~
-Someone has carelessly left a golden ring with a huge emerald in it.
-~
-an emerald ring~
-11 33554437 3 0
-0 0 0 0
-2 45678 45678
-A
-9 50
-A
-25 -3
 #366
 candy cane~
 a red and white striped candy cane~
@@ -238,7 +178,7 @@ a red rose~
 A red rose with a lovely fragrence grows here.
 ~
 use~
-12 16 278529 0
+12 16 16385 0
 0 0 0 0
 1 0 0
 L

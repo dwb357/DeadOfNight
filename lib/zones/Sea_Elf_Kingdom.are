@@ -1,3 +1,998 @@
+#MOBILES
+#6050
+pawldo high psionist guildmaster~
+Pawldo the psionist~
+Pawldo, the psionist guildmaster, bends bars of iron with his mind.
+~
+Master psionist Pawldo stands before you in all his grandeur.  Not known
+for his humility, he is always eager to show off his powers to a willing
+audience.
+~
+3 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 4 0 1051648 0
+P
+psi_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#6051
+psionist guardian manxam~
+Manxam the psionist guardian~
+A powerful looking figure is standing guard.
+~
+He looks quite adept.
+~
+3 0 500 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+P
+generic_psi
+S
+
+~
+F
+
+~
+#6052
+guildguard high level psionist prakis~
+Prakis~
+Prakis, the psionist guildguard, is here running around in circles?!?
+~
+This tall, lanky young man is running around a little track here.  He
+seems to be building his endurance.  Odd, you wouldn't think a mentalist
+would need a fit body as well!  After all look at Whinfed!!!
+~
+3 1073741824 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 1
+P
+blocker guild down psi
+P
+generic_psi
+S
+
+~
+F
+
+~
+#6053
+elf guard~
+the sea elf guard~
+A fierce sea elf blocks your way!
+~
+Dressed in sharkhide and seashell armor this sea elf stands ready to
+protect the Sea Elf Palace from all trespassers. Gripped in his fiercely
+determined hands is an adamantine tipped trident.
+~
+101 65536 1000 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 7000 160000 1
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6054
+selkie princess~
+the visiting selkie Princess~
+The visiting selkie Princess is here.
+~
+Webbed feet and hands do not detract from this creature's beauty. Long
+silky hair and lithe athletic figure make this woman both an incredible
+woman and an incredible fighter.
+~
+2 65536 1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 11
+-1 -1 2
+S
+
+~
+F
+
+~
+#6055
+selkie bodyguard~
+the selkie bodyguard~
+The selkie bodyguard is here.
+~
+The muscular selkie stands beside his princess protecting both her life
+and her luscious limb. A strange looking knife is sheathed on his seaweed
+belt.
+~
+35 65536 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 11
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6056
+drow spy~
+a strange sea elf~
+An odd-acting sea elf is here.
+~
+This strange sea elf acts very oddly. As if... wait a minute... the
+illusion wavers and in your midst is a DROW SPY!
+~
+35 65536 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 12000 110000 29
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6057
+magister mage elf~
+the great sea elf mage~
+In amber-colored robes the great sea elf begins to cast a spell.
+~
+Dressed in rich amber robes this venerable sea elf mage shows great
+wisdom and has a veritable aura of power about him.
+~
+35 65544 1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 9000 330000 1
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#6058
+elf priestess~
+the sea elf priestess~
+The sea elf priestess blesses you.
+~
+Clothed in snow-white robes of office this most holy sea elf worships her
+goddess Umbrelee with all the fervor and passion of a truly devoted
+cleric.
+~
+3 33619968 1000 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 7000 160000 1
+-1 -1 2
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#6059
+queen sea elf~
+the sea elf Queen~
+The regal sea elf Queen is sitting here.
+~
+The sea elf queen is one of the most beautiful creatures in the world. 
+Long black tresses combined with sparkling green eyes is enough to drive
+most men (of any race) to giddiness.
+~
+34 65536 1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 1
+6 6 2
+S
+
+~
+F
+
+~
+#6060
+king sea elf~
+the sea elf King~
+The sea elf King is sitting on an opal throne.
+~
+Warrior, scholar, adventurer, and finally King. The elf has seen and done
+more than you will ever do no matter how long your lifespan is. Even
+though the King is a warrior no more he has kept in good shape and looks
+like he would be more than a match for you.
+~
+35 33619968 1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 9000 330000 1
+6 6 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6061
+maiden sea elf~
+the sea elf maiden~
+A beautiful sea elf maiden is cleaning this chamber.
+~
+Long of limb, soft silky skin with those adorable almond shape eyes makes
+this wisp of a woman quite ravishing.
+~
+2 65536 1000 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 1
+-1 -1 2
+S
+
+~
+F
+
+~
+#6062
+guard dolphin were~
+the were-dolphin guard~
+A were-dolphin is guarding this room.
+~
+You see a man with webbed feet and hands, however this not stop him from
+being very imposing. Especially since he has a very large and very deadly
+spiked net in his hands.
+~
+101 98308 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 5
+-1 -1 1
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#6063
+shark tiger~
+the tiger shark~
+A tiger shark is circling you.
+~
+This long and powerful creature is quite capable of rending the flesh
+from your body in quick snap of its great jaws.
+~
+34 65536 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 220000 11
+-1 -1 1
+S
+
+~
+F
+
+~
+#6064
+shark white great~
+the great white shark~
+A gigantic shark rises up before you.
+~
+Its extra thick hide is covered with sharp ridges which makes it almost
+impervious to all physical attacks. Let's not forget the twin sets of
+razor sharp teeth!
+~
+32802 65536 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 800000 11
+-1 -1 1
+S
+
+~
+F
+
+~
+#6065
+shark hammerhead~
+the hammerhead shark~
+The shark glides across the ocean floor.
+~
+You face yet another predator of the depths!
+~
+96 65536 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 110000 11
+-1 -1 2
+S
+
+~
+F
+
+~
+#6066
+shark mako~
+the mako shark~
+You encounter the mako shark!
+~
+One of the deadliest sharks in the world. It is renowned for its great
+jaws which can penetrate almost any armor with those great piercing
+teeth.
+~
+34 65536 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 220000 11
+-1 -1 1
+S
+
+~
+F
+
+~
+#6067
+shark lemon~
+the lemon shark~
+A shark swims toward you.
+~
+Perhaps not the most deadly of the sharks but this great beast still can
+wreck havoc upon your body.
+~
+96 65536 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 110000 11
+-1 -1 2
+S
+
+~
+F
+
+~
+#6068
+cleric saughin~
+the saughin cleric~
+The saughin cleric begins a death chant.
+~
+One of the most vile races of the undersea kingdom this vicious humanoid
+worships the God Talos and would just to dedicate your blood to his
+altar.
+~
+32803 33619968 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#6069
+warrior saughin~
+the saughin warrior~
+The saughin warrior bares his poisoned spear at you!
+~
+This fierce warrior enjoys the taste of blood more than the sweet
+satisfaction of knowing he has killed another air-breather!
+~
+39 65536 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6070
+sailor undead~
+the undead sailor~
+One of the cursed crew is here.
+~
+This poor soul has been cursed to a life of undeath and evil. As the
+flesh slowly rots off its sodden carcass he reaches out to you in an
+effort to tear your heart from your body!
+~
+34 65536 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 25
+-1 -1 1
+S
+
+~
+F
+
+~
+#6071
+spectre cursed captain~
+the cursed captain~
+A very undead monster ready to kill you is here!
+~
+Cursed by the Gods for his incompetence and cruelty the captain of this
+ship is forced to spend eternity guarding this ship now filled with salty
+brine and undead cargo!
+~
+35 65536 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 25
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6072
+snake sea~
+a sea snake~
+An enormous sea snake is slithering on the ocean's floor.
+~
+It is quite similar to it's land/air breathing cousins.... Long with
+mottles scales and very sharp poisonous fangs, and HUGE!
+~
+34 65536 -1000 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 160000 8
+-1 -1 1
+P
+snake
+S
+
+~
+F
+
+~
+#6073
+crab giant sea~
+the giant crab~
+The giant crab scuttles across the ocean's Floor.
+~
+Huge pincers are ready to tear you limb from limb.
+~
+34 65536 -1000 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 160000 11
+-1 -1 1
+S
+
+~
+F
+
+~
+#6074
+anemone sea~
+the sea anemone~
+The sea anemone's tentacles wave back in forth.
+~
+This creature has many tentacles to which to poison you with! Beautiful
+colors swirl within its body.
+~
+2 65536 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 80000 11
+-1 -1 0
+P
+snake
+S
+
+~
+F
+
+~
+#6075
+silverbow~
+Silverbow the arms smith~
+Silverbow the arms smith is waiting for your damaged goods.
+~
+This ancient (by human standards, only 200 years) elf is one of the most
+skilled and talented smiths in all the world Right now he is working on a
+Holy Avenger sword but I'm sure he would be more than willing to help
+you.
+~
+2 65536 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 1
+-1 -1 1
+P
+WeaponGuy
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6076
+general elf sea~
+the sea elf general~
+A powerful looking sea elf is looking over some maps here.
+~
+This sea elf is in charge of the great sea elf army and palace guard
+units. He will stop at nothing to destroy the saughin from the face of
+the earth!
+~
+35 65536 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 1
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6077
+elfeater~
+Elfeater the sea demon~
+Elfeater the sea demon is here!
+~
+This is a disgusting creature created by the God Talos to destroy and
+wreck havoc upon the elven race. This towering demon is poly-pedal and
+has dozens of tentacles. The great gaping maw lies ready to consume
+anything that crosses its path!
+~
+97 1073807360 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 600000 26
+-1 -1 1
+P
+lone_troll
+S
+
+~
+F
+
+~
+#OBJECTS
+#6050
+gold treasure coins~
+a pile of coins is here~
+a pile of coins is here
+~
+~
+20 0 1 0
+23574 0 0 0
+1 0 0
+#6051
+ebony kris blade~
+the ebony kris~
+a wavy bladed knife made of ebony is here
+~
+~
+5 33554496 8193 0
+0 3 4 11
+9 160000 160000
+A
+40 1
+A
+30 25
+#6052
+gem ruby~
+a large ruby~
+A large ruby lies on the ground collecting dust.
+~
+~
+8 192 1 0
+20 0 0 0
+1 4000 -1
+#6053
+gem diamond~
+a glittering diamond~
+A glittering diamond lies at your feet.
+~
+~
+8 64 1 0
+21 0 0 0
+1 9500 950
+#6054
+gem sapphire~
+a brilliant sapphire~
+A brilliant sapphire lies here twinkling.
+~
+~
+8 64 1 0
+22 0 0 0
+1 3500 350
+#6055
+bracelet minotaur~
+a bracelet~
+A worn bracelet has been left here.
+~
+~
+9 0 4097 0
+10 10 0 0
+1 2500 2500
+A
+40 1
+A
+1 1
+#6056
+scroll sanctuary~
+a scroll of sanctuary~
+A scroll has been left here.
+~
+~
+2 64 16385 0
+1 36 -1 -1
+1 1200 300
+#6057
+diamond staff~
+a Diamond Staff~
+A diamond staff lies here.
+~
+~
+5 0 8193 958
+0 3 5 7
+5 25000 15000
+A
+40 2
+A
+12 15
+#6058
+diamond shield~
+a Diamond Shield~
+A diamond covered shield rests here.
+~
+~
+9 0 513 73
+13 13 0 0
+3 22000 12000
+A
+26 2
+A
+5 1
+#6059
+knife strange~
+the Strange Knife~
+A glowing knife is lying on the floor.
+~
+~
+5 33554433 24577 1073741858
+0 5 4 11
+10 10000 19999
+A
+2 1
+A
+32 5
+A
+30 59
+#6060
+grey spear talos~
+the grey spear of Talos~
+A large spear with an unholy grey luster is here.
+~
+~
+5 33554496 8193 2684355061
+0 6 6 13
+10 10000 15700
+A
+19 3
+A
+2 1
+A
+32 -5
+#6061
+net spiked~
+a spiked net~
+A net with sharp coral tips is lying on the floor.
+~
+~
+5 33554432 32769 65
+0 3 3 9
+24 100000 100000
+A
+40 2
+A
+30 64
+A
+30 106
+#6062
+bracers glowing~
+a pair of glowing bracers~
+A pair of bracers that seem to always be in flux is on the ground.
+~
+~
+9 33554496 257 1610612736
+10 10 0 0
+5 50000 50000
+A
+2 2
+A
+40 1
+A
+14 25
+#6063
+sceptre jewelled~
+a jewelled steel sceptre~
+A gem encrusted sceptre lies here.
+~
+~
+5 33554433 81921 1610612744
+0 2 4 0
+10 50000 60000
+A
+40 2
+#6064
+grey mace talos~
+the grey mace of Talos~
+You've found a bloody grey mace of massive size.
+~
+~
+5 33554497 8193 2684354969
+0 4 4 4
+24 10000 50000
+A
+9 10
+A
+40 3
+A
+30 25
+#6065
+breast plate glowing~
+a glowing breast plate~
+A glowing breast plate is lying here.
+~
+~
+9 33554437 9 1610612841
+20 20 0 0
+25 50000 80000
+A
+1 1
+A
+17 -40
+#6066
+gauntlets glowing~
+a pair of glowing gauntlets~
+A pair of glowing gauntlets are left carelessly on the ground.
+~
+~
+9 33554435 129 1610612809
+20 20 0 0
+10 25000 10000
+A
+1 2
+A
+19 3
+A
+41 2
+#6067
+arm plates glowing~
+some arm plates~
+Some glowing arm plates
+~
+~
+9 1 257 1610613097
+20 20 0 0
+10 30000 15000
+A
+40 2
+#6068
+leg plates glowing~
+some glowing leg plates~
+There are some glowing leg plates lying on the ground.
+~
+~
+9 33554435 33 1610613097
+20 20 0 0
+10 20000 19000
+A
+33 10
+A
+14 25
+A
+1 3
+#6069
+visor glowing~
+a glowing translucent visor~
+A shimmering visor blinks in and out of reality here.
+~
+~
+9 1 524289 1207959915
+4 4 0 0
+15 20000 50000
+A
+29 33554432
+A
+40 1
+#6070
+trident glowing~
+a glowing trident~
+A glowing trident lies on the floor.
+~
+~
+5 33554497 8193 1610612835
+0 3 6 11
+22 40000 175000
+A
+40 3
+A
+26 143
+#6071
+ring coral~
+a coral ring~
+A coral ring is under a some debris here.
+~
+~
+11 33554433 3 1073742604
+0 0 0 0
+5 60000 60000
+A
+12 20
+A
+9 5
+A
+27 2
+#6072
+tooth shark~
+a jagged shark's tooth~
+A large shark's tooth lies here.
+~
+~
+5 33554432 8193 2684354998
+0 7 3 11
+15 25000 100000
+A
+32 5
+A
+40 1
+#6073
+hide shark~
+some shark hide~
+Some shark hide lies on the ground.
+~
+~
+9 0 3073 20
+10 10 0 0
+10 50000 55000
+A
+17 -20
+A
+40 1
+#6074
+stone flash~
+the flash stone~
+A glowing stone lies on the ground.
+~
+~
+1 1 81921 1610612736
+0 0 -1 0
+1 6000 10000
+A
+3 2
+A
+25 -1
+#6075
+crown opal~
+the Opal Crown~
+A beautiful Opal Crown lies on the ground.
+~
+~
+9 67 17 1610612744
+5 5 0 0
+2 50000 25000
+A
+4 2
+#6076
+sabre night~
+the Night Sabre~
+A huge jet-black sabre is lying on the floor.
+~
+~
+5 33554496 8193 2684354659
+0 3 10 5
+23 80000 80000
+A
+40 3
+A
+3 -6
+A
+30 4
+#6077
+belt snakeskin~
+a snakeskin belt~
+A long wrap of snakeskin lies on the ground.
+~
+~
+11 33554432 2049 0
+0 0 0 0
+10 8500 8500
+A
+29 65536
+A
+13 10
+#6078
+sandals seaweed~
+a pair of seaweed sandals~
+A pair of seaweed sandals are abandoned here.
+~
+~
+9 33554432 65 0
+5 5 0 0
+1 10000 10000
+A
+14 50
+A
+29 65536
+A
+2 1
+A
+18 1
+#6079
+armlet gods~
+the Armlet of the Gods~
+A blinding white armlet hangs in mid-air!
+~
+~
+11 64 4097 1610612809
+0 0 0 0
+10 0 -1
+A
+29 128
+A
+40 -5
+#6080
+amulet pearl~
+a pearl amulet~
+A pearl amulet lies on the ground.
+~
+~
+18 0 16389 0
+29501 0 0 0
+30 0 -1
+A
+29 1
+#6081
+key green~
+a key~
+A rusty green key lies forgotten on the ground.
+~
+~
+18 0 16385 0
+29502 0 0 0
+1 0 -1
+#6082
+key ruby~
+a ruby key~
+A ruby key lies on the ground.
+~
+~
+18 0 16385 0
+29503 0 0 0
+1 0 -1
+#6083
+shield seashell~
+a seashell-encrusted shield~
+A shield composed of seashells rests here.
+~
+~
+9 33554432 513 65
+5 5 0 0
+18 10000 15000
+A
+19 1
+A
+36 5
+A
+23 -4
 #ROOMS
 #6051
 Under the Surface~
@@ -1699,1001 +2694,115 @@ D4
 ~
 0 -1 6157
 S
-#MOBILES
-#6050
-pawldo high psionist guildmaster~
-Pawldo the psionist~
-Pawldo, the psionist guildmaster, bends bars of iron with his mind.
+#LAYOUT
+6051 1 3000 1600 3050 1650
+6052 0 3100 1500 3150 1550
+6053 -1 3200 1400 3250 1450
+6054 1 100 100 4500 2800
+6055 -2 3300 1300 3350 1350
+6056 -2 3100 1300 3150 1350
+6057 -2 3300 1500 3350 1550
+6058 -2 3500 1300 3550 1350
+6059 -2 3300 1100 3350 1150
+6060 -2 2900 1300 2950 1350
+6061 -2 3100 1500 3150 1550
+6062 -2 3100 1100 3150 1150
+6063 -2 3500 1300 3550 1350
+6064 -2 3100 1500 3150 1550
+6065 -2 2900 1100 2950 1150
+6066 -2 3700 1100 3750 1150
+6067 -2 3700 1300 3750 1350
+6068 -2 2900 1100 2950 1150
+6069 -2 3300 900 3350 950
+6070 -2 3500 1100 3550 1150
+6071 -2 2900 900 2950 950
+6072 1 100 100 4550 2850
+6073 -2 2900 1500 2950 1550
+6074 -2 3100 900 3150 950
+6075 -2 3100 700 3150 750
+6076 -2 2900 700 2950 750
+6077 -2 2900 500 2950 550
+6078 -2 2900 300 2950 350
+6079 -2 2900 100 2950 150
+6080 -1 2800 400 2850 450
+6081 -1 2600 400 2650 450
+6082 -1 2400 400 2450 450
+6083 -1 2400 200 2450 250
+6084 -1 3000 400 3050 450
+6085 1 100 100 4600 2900
+6086 0 2500 500 2550 550
+6087 -2 2700 1500 2750 1550
+6088 -2 2500 1500 2550 1550
+6089 -2 2300 1500 2350 1550
+6090 -2 2100 1500 2150 1550
+6091 -2 1900 1500 1950 1550
+6092 -2 1900 1700 1950 1750
+6093 -2 1900 1300 1950 1350
+6094 -2 1700 1500 1750 1550
+6095 -2 1900 1900 1950 1950
+6096 -2 1900 2100 1950 2150
+6097 -2 1900 2300 1950 2350
+6098 -2 1900 2500 1950 2550
+6100 -1 1800 2600 1850 2650
+6101 0 1700 2700 1750 2750
+6102 -2 1900 1100 1950 1150
+6103 -2 1900 900 1950 950
+6104 -2 1900 700 1950 750
+6105 -1 1800 800 1850 850
+6106 0 1700 900 1750 950
+6107 -2 1700 700 1750 750
+6108 -2 1500 700 1550 750
+6109 -2 1500 900 1550 950
+6110 -2 1300 700 1350 750
+6111 -2 1100 700 1150 750
+6112 -2 1300 900 1350 950
+6113 -2 1100 900 1150 950
+6114 -2 900 700 950 750
+6115 -2 700 700 750 750
+6116 -2 1700 900 1750 950
+6117 -2 1700 2500 1750 2550
+6118 -2 1700 2300 1750 2350
+6119 -2 1500 2500 1550 2550
+6120 -2 1500 2300 1550 2350
+6121 -2 1300 2500 1350 2550
+6122 -2 1300 2300 1350 2350
+6123 -2 1100 2500 1150 2550
+6124 -2 1100 2300 1150 2350
+6125 -2 900 2300 950 2350
+6126 -2 1300 2300 1350 2350
+6127 -2 1100 2100 1150 2150
+6128 -2 1500 1500 1550 1550
+6129 -2 1300 1500 1350 1550
+6130 -2 1500 1700 1550 1750
+6131 -2 1300 1700 1350 1750
+6132 -2 1300 1300 1350 1350
+6133 -2 1500 1300 1550 1350
+6134 -2 1100 1500 1150 1550
+6135 -2 1100 1700 1150 1750
+6136 -2 1100 1300 1150 1350
+6137 -2 900 1500 950 1550
+6138 -2 700 1500 750 1550
+6139 -2 500 1500 550 1550
+6140 -2 300 1500 350 1550
+6141 -2 100 1500 150 1550
+6142 -1 1200 1600 1250 1650
+6143 -3 200 1400 250 1450
+6144 -2 3700 1300 3750 1350
+6145 -2 3700 1500 3750 1550
+6146 -2 3900 1500 3950 1550
+6147 -2 4100 1500 4150 1550
+6148 -3 4200 1400 4250 1450
+6149 -3 4200 1200 4250 1250
+6150 -3 4400 1400 4450 1450
+6151 -3 4000 1400 4050 1450
+6152 -3 4200 1600 4250 1650
+6153 1 100 100 4650 2950
+6154 1 100 100 4700 3000
+6155 0 2300 500 2350 550
+6156 0 2100 500 2150 550
+6157 0 2100 300 2150 350
+6158 -1 2200 200 2250 250
 ~
-Master psionist Pawldo stands before you in all his grandeur.  Not known
-for his humility, he is always eager to show off his powers to a willing
-audience.
-~
-3 0 0 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 4 0 1051648 0
-P
-psi_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
-#6051
-psionist guardian manxam~
-Manxam the psionist guardian~
-A powerful looking figure is standing guard.
-~
-He looks quite adept.
-~
-3 0 500 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 1
-P
-generic_psi
-S
-
-~
-F
-
-~
-#6052
-guildguard high level psionist prakis~
-Prakis~
-Prakis, the psionist guildguard, is here running around in circles?!?
-~
-This tall, lanky young man is running around a little track here.  He
-seems to be building his endurance.  Odd, you wouldn't think a mentalist
-would need a fit body as well!  After all look at Whinfed!!!
-~
-3 1073741824 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 1
-P
-blocker guild down psi
-P
-generic_psi
-S
-
-~
-F
-
-~
-#6053
-elf guard~
-the sea elf guard~
-A fierce sea elf blocks your way!
-~
-Dressed in sharkhide and seashell armor this sea elf stands ready to
-protect the Sea Elf Palace from all trespassers. Gripped in his fiercely
-determined hands is an adamantine tipped trident.
-~
-101 65536 1000 A 3
-35 -14 -14 35d8+816 4d8+17
--1 7000 160000 1
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6054
-selkie princess~
-the visiting selkie Princess~
-The visiting selkie Princess is here.
-~
-Webbed feet and hands do not detract from this creature's beauty. Long
-silky hair and lithe athletic figure make this woman both an incredible
-woman and an incredible fighter.
-~
-2 65536 1000 A 2
-30 -9 -9 30d8+588 3d8+17
--1 6000 110000 11
--1 -1 2
-S
-
-~
-F
-
-~
-#6055
-selkie bodyguard~
-the selkie bodyguard~
-The selkie bodyguard is here.
-~
-The muscular selkie stands beside his princess protecting both her life
-and her luscious limb. A strange looking knife is sheathed on his seaweed
-belt.
-~
-35 65536 1000 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 8000 220000 11
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6056
-drow spy~
-a strange sea elf~
-An odd-acting sea elf is here.
-~
-This strange sea elf acts very oddly. As if... wait a minute... the
-illusion wavers and in your midst is a DROW SPY!
-~
-35 65536 -1000 A 2
-30 -9 -9 30d8+588 3d8+17
--1 12000 110000 29
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#6057
-magister mage elf~
-the great sea elf mage~
-In amber-colored robes the great sea elf begins to cast a spell.
-~
-Dressed in rich amber robes this venerable sea elf mage shows great
-wisdom and has a veritable aura of power about him.
-~
-35 65544 1000 A 4
-45 -20 -20 45d8+1383 5d8+23
--1 9000 330000 1
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#6058
-elf priestess~
-the sea elf priestess~
-The sea elf priestess blesses you.
-~
-Clothed in snow-white robes of office this most holy sea elf worships her
-goddess Umbrelee with all the fervor and passion of a truly devoted
-cleric.
-~
-3 33619968 1000 A 3
-35 -14 -14 35d8+816 4d8+17
--1 7000 160000 1
--1 -1 2
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#6059
-queen sea elf~
-the sea elf Queen~
-The regal sea elf Queen is sitting here.
-~
-The sea elf queen is one of the most beautiful creatures in the world. 
-Long black tresses combined with sparkling green eyes is enough to drive
-most men (of any race) to giddiness.
-~
-34 65536 1000 A 2
-30 -9 -9 30d8+588 3d8+17
--1 6000 110000 1
-6 6 2
-S
-
-~
-F
-
-~
-#6060
-king sea elf~
-the sea elf King~
-The sea elf King is sitting on an opal throne.
-~
-Warrior, scholar, adventurer, and finally King. The elf has seen and done
-more than you will ever do no matter how long your lifespan is. Even
-though the King is a warrior no more he has kept in good shape and looks
-like he would be more than a match for you.
-~
-35 33619968 1000 A 4
-45 -20 -20 45d8+1383 5d8+23
--1 9000 330000 1
-6 6 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6061
-maiden sea elf~
-the sea elf maiden~
-A beautiful sea elf maiden is cleaning this chamber.
-~
-Long of limb, soft silky skin with those adorable almond shape eyes makes
-this wisp of a woman quite ravishing.
-~
-2 65536 1000 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 1
--1 -1 2
-S
-
-~
-F
-
-~
-#6062
-guard dolphin were~
-the were-dolphin guard~
-A were-dolphin is guarding this room.
-~
-You see a man with webbed feet and hands, however this not stop him from
-being very imposing. Especially since he has a very large and very deadly
-spiked net in his hands.
-~
-101 98308 1000 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 8000 220000 5
--1 -1 1
-P
-generic_ranger
-S
-
-~
-F
-
-~
-#6063
-shark tiger~
-the tiger shark~
-A tiger shark is circling you.
-~
-This long and powerful creature is quite capable of rending the flesh
-from your body in quick snap of its great jaws.
-~
-34 65536 -1000 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 0 220000 11
--1 -1 1
-S
-
-~
-F
-
-~
-#6064
-shark white great~
-the great white shark~
-A gigantic shark rises up before you.
-~
-Its extra thick hide is covered with sharp ridges which makes it almost
-impervious to all physical attacks. Let's not forget the twin sets of
-razor sharp teeth!
-~
-32802 65536 -1000 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 0 800000 11
--1 -1 1
-S
-
-~
-F
-
-~
-#6065
-shark hammerhead~
-the hammerhead shark~
-The shark glides across the ocean floor.
-~
-You face yet another predator of the depths!
-~
-96 65536 -1000 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 110000 11
--1 -1 2
-S
-
-~
-F
-
-~
-#6066
-shark mako~
-the mako shark~
-You encounter the mako shark!
-~
-One of the deadliest sharks in the world. It is renowned for its great
-jaws which can penetrate almost any armor with those great piercing
-teeth.
-~
-34 65536 -1000 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 0 220000 11
--1 -1 1
-S
-
-~
-F
-
-~
-#6067
-shark lemon~
-the lemon shark~
-A shark swims toward you.
-~
-Perhaps not the most deadly of the sharks but this great beast still can
-wreck havoc upon your body.
-~
-96 65536 -1000 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 110000 11
--1 -1 2
-S
-
-~
-F
-
-~
-#6068
-cleric saughin~
-the saughin cleric~
-The saughin cleric begins a death chant.
-~
-One of the most vile races of the undersea kingdom this vicious humanoid
-worships the God Talos and would just to dedicate your blood to his
-altar.
-~
-32803 33619968 -1000 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
--1 -1 1
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#6069
-warrior saughin~
-the saughin warrior~
-The saughin warrior bares his poisoned spear at you!
-~
-This fierce warrior enjoys the taste of blood more than the sweet
-satisfaction of knowing he has killed another air-breather!
-~
-39 65536 -1000 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6070
-sailor undead~
-the undead sailor~
-One of the cursed crew is here.
-~
-This poor soul has been cursed to a life of undeath and evil. As the
-flesh slowly rots off its sodden carcass he reaches out to you in an
-effort to tear your heart from your body!
-~
-34 65536 -1000 A 2
-25 -4 -4 25d8+396 3d8+12
--1 5000 80000 25
--1 -1 1
-S
-
-~
-F
-
-~
-#6071
-spectre cursed captain~
-the cursed captain~
-A very undead monster ready to kill you is here!
-~
-Cursed by the Gods for his incompetence and cruelty the captain of this
-ship is forced to spend eternity guarding this ship now filled with salty
-brine and undead cargo!
-~
-35 65536 -1000 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 8000 220000 25
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6072
-snake sea~
-a sea snake~
-An enormous sea snake is slithering on the ocean's floor.
-~
-It is quite similar to it's land/air breathing cousins.... Long with
-mottles scales and very sharp poisonous fangs, and HUGE!
-~
-34 65536 -1000 A 3
-35 -14 -14 35d8+816 4d8+17
--1 0 160000 8
--1 -1 1
-P
-snake
-S
-
-~
-F
-
-~
-#6073
-crab giant sea~
-the giant crab~
-The giant crab scuttles across the ocean's Floor.
-~
-Huge pincers are ready to tear you limb from limb.
-~
-34 65536 -1000 A 3
-35 -14 -14 35d8+816 4d8+17
--1 0 160000 11
--1 -1 1
-S
-
-~
-F
-
-~
-#6074
-anemone sea~
-the sea anemone~
-The sea anemone's tentacles wave back in forth.
-~
-This creature has many tentacles to which to poison you with! Beautiful
-colors swirl within its body.
-~
-2 65536 -1000 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 80000 11
--1 -1 0
-P
-snake
-S
-
-~
-F
-
-~
-#6075
-silverbow~
-Silverbow the arms smith~
-Silverbow the arms smith is waiting for your damaged goods.
-~
-This ancient (by human standards, only 200 years) elf is one of the most
-skilled and talented smiths in all the world Right now he is working on a
-Holy Avenger sword but I'm sure he would be more than willing to help
-you.
-~
-2 65536 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 10000 500000 1
--1 -1 1
-P
-WeaponGuy
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6076
-general elf sea~
-the sea elf general~
-A powerful looking sea elf is looking over some maps here.
-~
-This sea elf is in charge of the great sea elf army and palace guard
-units. He will stop at nothing to destroy the saughin from the face of
-the earth!
-~
-35 65536 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 10000 500000 1
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6077
-elfeater~
-Elfeater the sea demon~
-Elfeater the sea demon is here!
-~
-This is a disgusting creature created by the God Talos to destroy and
-wreck havoc upon the elven race. This towering demon is poly-pedal and
-has dozens of tentacles. The great gaping maw lies ready to consume
-anything that crosses its path!
-~
-97 1073807360 -1000 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 10000 600000 26
--1 -1 1
-P
-lone_troll
-S
-
-~
-F
-
-~
-#OBJECTS
-#6050
-gold treasure coins~
-a pile of coins is here~
-a pile of coins is here
-~
-~
-20 0 1 0
-23574 0 0 0
-1 0 0
-#6051
-ebony kris blade~
-the ebony kris~
-a wavy bladed knife made of ebony is here
-~
-~
-5 33554496 8193 0
-0 3 4 11
-9 160000 160000
-A
-40 1
-A
-30 25
-#6052
-gem ruby~
-a large ruby~
-A large ruby lies on the ground collecting dust.
-~
-~
-8 192 1 0
-20 0 0 0
-1 4000 -1
-#6053
-gem diamond~
-a glittering diamond~
-A glittering diamond lies at your feet.
-~
-~
-8 64 1 0
-21 0 0 0
-1 9500 950
-#6054
-gem sapphire~
-a brilliant sapphire~
-A brilliant sapphire lies here twinkling.
-~
-~
-8 64 1 0
-22 0 0 0
-1 3500 350
-#6055
-bracelet minotaur~
-a bracelet~
-A worn bracelet has been left here.
-~
-~
-9 0 4097 0
-10 10 0 0
-1 2500 2500
-A
-40 1
-A
-1 1
-#6056
-scroll sanctuary~
-a scroll of sanctuary~
-A scroll has been left here.
-~
-~
-2 64 16385 0
-1 36 -1 -1
-1 1200 300
-#6057
-diamond staff~
-a Diamond Staff~
-A diamond staff lies here.
-~
-~
-5 0 8193 14
-0 3 5 7
-5 25000 15000
-A
-40 2
-A
-12 15
-#6058
-diamond shield~
-a Diamond Shield~
-A diamond covered shield rests here.
-~
-~
-9 0 513 73
-13 13 0 0
-3 22000 12000
-A
-26 2
-A
-5 1
-#6059
-knife strange~
-the Strange Knife~
-A glowing knife is lying on the floor.
-~
-~
-5 33554433 24577 1073741826
-0 5 4 11
-10 10000 19999
-A
-2 1
-A
-32 5
-A
-30 59
-#6060
-grey spear talos~
-the grey spear of Talos~
-A large spear with an unholy grey luster is here.
-~
-~
-5 33554496 8193 2684354997
-0 6 6 13
-10 10000 15700
-A
-19 3
-A
-2 1
-A
-32 -5
-#6061
-net spiked~
-a spiked net~
-A net with sharp coral tips is lying on the floor.
-~
-~
-5 33554432 32769 321
-0 3 3 9
-24 100000 100000
-A
-40 2
-A
-30 64
-A
-30 106
-#6062
-bracers glowing~
-a pair of glowing bracers~
-A pair of bracers that seem to always be in flux is on the ground.
-~
-~
-9 33554496 257 1610612736
-10 10 0 0
-5 50000 50000
-A
-2 2
-A
-40 1
-A
-14 25
-#6063
-sceptre jewelled~
-a jewelled steel sceptre~
-A gem encrusted sceptre lies here.
-~
-~
-5 33554433 81921 1610612744
-0 2 4 0
-10 50000 60000
-A
-40 2
-#6064
-grey mace talos~
-the grey mace of Talos~
-You've found a bloody grey mace of massive size.
-~
-~
-5 33554497 8193 2684354969
-0 4 4 4
-24 10000 50000
-A
-9 10
-A
-40 3
-A
-30 25
-#6065
-breast plate glowing~
-a glowing breast plate~
-A glowing breast plate is lying here.
-~
-~
-9 33554437 9 1610613033
-20 20 0 0
-25 50000 80000
-A
-1 1
-A
-17 -40
-#6066
-gauntlets glowing~
-a pair of glowing gauntlets~
-A pair of glowing gauntlets are left carelessly on the ground.
-~
-~
-9 33554435 129 1610612809
-20 20 0 0
-10 25000 10000
-A
-1 2
-A
-19 3
-A
-41 2
-#6067
-arm plates glowing~
-some arm plates~
-Some glowing arm plates
-~
-~
-9 1 257 1610613097
-20 20 0 0
-10 30000 15000
-A
-40 2
-#6068
-leg plates glowing~
-some glowing leg plates~
-There are some glowing leg plates lying on the ground.
-~
-~
-9 33554435 33 1610613097
-20 20 0 0
-10 20000 19000
-A
-33 10
-A
-14 25
-A
-1 3
-#6069
-visor glowing~
-a glowing translucent visor~
-A shimmering visor blinks in and out of reality here.
-~
-~
-9 1 524289 1207959883
-4 4 0 0
-15 20000 50000
-A
-29 33554432
-A
-40 1
-#6070
-trident glowing~
-a glowing trident~
-A glowing trident lies on the floor.
-~
-~
-5 33554497 8193 1610612835
-0 3 6 11
-22 40000 175000
-A
-40 3
-A
-26 143
-#6071
-ring coral~
-a coral ring~
-A coral ring is under a some debris here.
-~
-~
-11 33554433 3 1073741836
-0 0 0 0
-5 60000 60000
-A
-12 20
-A
-9 5
-A
-27 2
-#6072
-tooth shark~
-a jagged shark's tooth~
-A large shark's tooth lies here.
-~
-~
-5 33554432 8193 2684354902
-0 7 3 11
-15 25000 100000
-A
-32 5
-A
-40 1
-#6073
-hide shark~
-some shark hide~
-Some shark hide lies on the ground.
-~
-~
-9 0 3073 20
-10 10 0 0
-10 50000 55000
-A
-17 -20
-A
-40 1
-#6074
-stone flash~
-the flash stone~
-A glowing stone lies on the ground.
-~
-~
-1 1 81921 1610612736
-0 0 -1 0
-1 6000 10000
-A
-3 2
-A
-25 -1
-#6075
-crown opal~
-the Opal Crown~
-A beautiful Opal Crown lies on the ground.
-~
-~
-9 67 17 1610612744
-5 5 0 0
-2 50000 25000
-A
-4 2
-#6076
-sabre night~
-the Night Sabre~
-A huge jet-black sabre is lying on the floor.
-~
-~
-5 33554496 8193 2684354659
-0 3 10 5
-23 80000 80000
-A
-40 3
-A
-3 -6
-A
-30 4
-#6077
-belt snakeskin~
-a snakeskin belt~
-A long wrap of snakeskin lies on the ground.
-~
-~
-11 33554432 2049 0
-0 0 0 0
-10 8500 8500
-A
-29 65536
-A
-13 10
-#6078
-sandals seaweed~
-a pair of seaweed sandals~
-A pair of seaweed sandals are abandoned here.
-~
-~
-9 33554432 65 0
-5 5 0 0
-1 10000 10000
-A
-14 50
-A
-29 65536
-A
-2 1
-A
-18 1
-#6079
-armlet gods~
-the Armlet of the Gods~
-A blinding white armlet hangs in mid-air!
-~
-~
-11 64 4097 1610612809
-0 0 0 0
-10 0 -1
-A
-29 128
-A
-40 -5
-#6080
-amulet pearl~
-a pearl amulet~
-A pearl amulet lies on the ground.
-~
-~
-18 0 16389 0
-29501 0 0 0
-30 0 -1
-A
-29 1
-#6081
-key green~
-a key~
-A rusty green key lies forgotten on the ground.
-~
-~
-18 0 16385 0
-29502 0 0 0
-1 0 -1
-#6082
-key ruby~
-a ruby key~
-A ruby key lies on the ground.
-~
-~
-18 0 16385 0
-29503 0 0 0
-1 0 -1
-#6083
-shield seashell~
-a seashell-encrusted shield~
-A shield composed of seashells rests here.
-~
-~
-9 33554432 513 448
-5 5 0 0
-18 10000 15000
-A
-19 1
-A
-36 5
-A
-23 -4
 #ZONE
 #2795
 Sea Elf Kingdom~
@@ -2863,4 +2972,3 @@ M 0     6050     1     6158    Pawldo - psionist guildmaster
 M 0     6052     1     6157    Prakis - psionist guildguard
 M 0     6051     1     6156    Manxam- psionist guardian
 S
-#SHOPS

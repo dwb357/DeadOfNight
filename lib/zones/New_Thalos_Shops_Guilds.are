@@ -1237,7 +1237,7 @@ a sickle~
 A sickle lies here.
 ~
 ~
-5 0 8193 351
+5 0 8193 863
 0 1 4 3
 1 50 10
 L
@@ -1270,7 +1270,7 @@ a rapier~
 A rapier lies here.
 ~
 ~
-5 0 8193 34
+5 0 8193 99
 0 2 7 3
 10 1000 300
 L
@@ -1797,7 +1797,7 @@ a grey-silver wand~
 A grey-silver wand lies here.
 ~
 ~
-3 1 16385 477
+3 1 16385 989
 15 10 10 6
 1 16000 20000
 L
@@ -1911,7 +1911,8 @@ An iron sceptre lies on the ground.
 #1771
 sesame seed~
 a sesame seed~
-a sesame seed lies here.~
+a sesame seed lies here.
+~
 ~
 18 0 1 0
 0 0 0 0

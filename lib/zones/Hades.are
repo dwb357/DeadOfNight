@@ -1,3 +1,347 @@
+#MOBILES
+#5700
+cerebus guardian~
+Cerebus~
+Cerebus, the guardian of Hades is here.
+~
+Cerebus has three heads, all of which are much bigger than you!  His
+teeth look like a knife shop, and it makes you wander whether you should
+try to enter Hades after all.
+~
+3 0 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 110000 13
+-1 -1 1
+P
+blocker all e
+S
+
+~
+F
+
+~
+#5701
+spirit dead~
+a spirit~
+A peaceful spirit resides here.
+~
+There is really not much to see, just the outline of a human.
+~
+2 2 1000 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 25
+-1 -1 1
+S
+
+~
+F
+
+~
+#5702
+guardian warrior skeletal~
+a skeletal warrior~
+A skeletal warrior guards the way back to Graecia
+~
+This creature was once a powerful warrior in his mortal days, but now his
+only care is that you don't leave the underworld.
+~
+3 0 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 25
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5703
+torturer~
+a torturer~
+A torturer is here, eager to show you the meaning of pain.
+~
+He is big, mean, and ugly. He looks at you like you are his special
+project.
+~
+34 0 -1000 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+S
+
+~
+F
+
+~
+#5704
+acid monster~
+the acid monster~
+The acid monster reaches out to corrode you.
+~
+There is not much here except decaying flesh.
+~
+34 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 110000 25
+-1 -1 4 0 128 0
+P
+RustMonster
+S
+
+~
+F
+
+~
+#5705
+doctor guillotine~
+Doctor Guillotine~
+Doctor Guillotine is ready to behead you.
+~
+This man is quite inventive and eager to test his new toy.
+~
+34 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 1
+S
+
+~
+F
+
+~
+#5706
+centaur master~
+the evil centaur~
+The evil master centaur is staring at you.
+~
+This half-man and half-horse would draw and quarter you himself, but he
+has too many volunteers today.
+~
+35 0 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 44
+-1 -1 1
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#5707
+vlad~
+Vlad the Impaler~
+Vlad the Impaler is standing here.
+~
+Vlad is everything you expect him to be... mean, nasty, and cruel.
+~
+34 0 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 1
+S
+
+~
+F
+
+~
+#5708
+roper~
+a roper~
+A roper is looking for something to strangle.
+~
+This creature has eight tentacles and a huge mouth with decaying teeth.
+~
+34 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 55000 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#5709
+octopus giant~
+a giant octopus~
+A giant octopus is swimming here.
+~
+This guy is pretty simple, 8 tentacles and a strong beak.
+~
+34 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 55000 11
+-1 -1 1
+S
+
+~
+F
+
+~
+#5710
+squid giant~
+a giant squid~
+A giant squid is here, pulling victims underwater.
+~
+Like his friend the octopus, he has many tentacles to grab you with.
+~
+34 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 55000 11
+-1 -1 1
+S
+
+~
+F
+
+~
+#5711
+master torturer~
+the master torturer~
+The master torturer of the underworld is standing here.
+~
+This spirit is big and mean, and he is going to show you the meaning of
+pain.
+~
+34 0 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 1
+S
+
+~
+F
+
+~
+#5712
+proserpina~
+Proserpina~
+Proserpina is weeping here.
+~
+This woman is really beautiful and has the most beautiful eyes you have
+ever seen.
+~
+2 33554560 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 2
+S
+
+~
+F
+
+~
+#5713
+pluto~
+Pluto, ruler of the Underworld~
+Pluto, ruler of the Underworld is sitting here.
+~
+What do you expect??
+~
+2 33554560 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 28
+-1 -1 1
+P
+firecaster
+S
+
+~
+F
+
+~
+#OBJECTS
+#5700
+key black~
+a black key~
+A Black Key is lying here.
+~
+~
+18 2 16385 0
+0 0 0 0
+1 0 -1
+#5701
+key white~
+a white key~
+A white key is lying here.
+~
+~
+18 1 16385 0
+0 0 0 0
+1 0 -1
+#5702
+rusty shield~
+a rusty shield~
+A Rusty Shield is here.
+~
+~
+9 1 513 1073741824
+0 0 0 0
+5 20000 25000
+A
+17 -20
+A
+25 -1
+L
+32
+#5703
+girdle silver~
+a silver girdle~
+A Silvery strip of cloth is lying here.
+~
+~
+9 32 2049 0
+0 0 0 0
+1 50000 15000
+A
+17 -10
+A
+19 1
+L
+21
+#5704
+helm bowl~
+a wooden helm~
+A wooden bowl is lying here.
+~
+~
+9 64 17 0
+0 0 0 0
+4 10000 20000
+A
+17 -20
+A
+3 2
+L
+39
+#5705
+carved key~
+a carved key~
+A carved key is lying here.
+~
+~
+18 32 16385 0
+0 0 0 0
+1 1 -1
+#5706
+moonblade sword~
+the moonblade~
+The Moonblade is lying here.
+~
+~
+5 33554499 8193 2684354625
+0 6 6 3
+20 10000 50000
+A
+25 2
+A
+13 -1
+L
+34
 #ROOMS
 #5700
 Entrance to Hades~
@@ -434,350 +778,31 @@ D3
 ~
 0 -1 5720
 S
-#MOBILES
-#5700
-cerebus guardian~
-Cerebus~
-Cerebus, the guardian of Hades is here.
+#LAYOUT
+5700 1 500 100 550 150
+5701 1 500 300 550 350
+5702 1 500 500 550 550
+5703 1 300 500 350 550
+5704 1 100 500 150 550
+5705 1 100 700 150 750
+5706 1 100 100 1400 1200
+5707 1 700 500 750 550
+5708 1 700 700 750 750
+5709 1 700 300 750 350
+5710 1 900 500 950 550
+5711 1 900 700 950 750
+5712 1 900 900 950 950
+5713 1 1100 700 1150 750
+5714 1 1100 900 1150 950
+5715 1 1300 700 1350 750
+5716 1 1300 900 1350 950
+5717 1 1300 500 1350 550
+5718 1 1100 500 1150 550
+5719 1 500 700 550 750
+5720 1 500 900 550 950
+5721 1 300 900 350 950
+5722 1 500 1100 550 1150
 ~
-Cerebus has three heads, all of which are much bigger than you!  His
-teeth look like a knife shop, and it makes you wander whether you should
-try to enter Hades after all.
-~
-3 0 -1000 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 110000 13
--1 -1 1
-P
-blocker all e
-S
-
-~
-F
-
-~
-#5701
-spirit dead~
-a spirit~
-A peaceful spirit resides here.
-~
-There is really not much to see, just the outline of a human.
-~
-2 2 1000 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 25
--1 -1 1
-S
-
-~
-F
-
-~
-#5702
-guardian warrior skeletal~
-a skeletal warrior~
-A skeletal warrior guards the way back to Graecia
-~
-This creature was once a powerful warrior in his mortal days, but now his
-only care is that you don't leave the underworld.
-~
-3 0 -1000 A 2
-30 -9 -9 30d8+588 3d8+17
--1 6000 110000 25
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#5703
-torturer~
-a torturer~
-A torturer is here, eager to show you the meaning of pain.
-~
-He is big, mean, and ugly. He looks at you like you are his special
-project.
-~
-34 0 -1000 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 1
-S
-
-~
-F
-
-~
-#5704
-acid monster~
-the acid monster~
-The acid monster reaches out to corrode you.
-~
-There is not much here except decaying flesh.
-~
-34 0 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 110000 25
--1 -1 4 0 128 0
-P
-RustMonster
-S
-
-~
-F
-
-~
-#5705
-doctor guillotine~
-Doctor Guillotine~
-Doctor Guillotine is ready to behead you.
-~
-This man is quite inventive and eager to test his new toy.
-~
-34 0 0 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
--1 -1 1
-S
-
-~
-F
-
-~
-#5706
-centaur master~
-the evil centaur~
-The evil master centaur is staring at you.
-~
-This half-man and half-horse would draw and quarter you himself, but he
-has too many volunteers today.
-~
-35 0 -1000 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 8000 220000 44
--1 -1 1
-P
-generic_ranger
-S
-
-~
-F
-
-~
-#5707
-vlad~
-Vlad the Impaler~
-Vlad the Impaler is standing here.
-~
-Vlad is everything you expect him to be... mean, nasty, and cruel.
-~
-34 0 -1000 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
--1 -1 1
-S
-
-~
-F
-
-~
-#5708
-roper~
-a roper~
-A roper is looking for something to strangle.
-~
-This creature has eight tentacles and a huge mouth with decaying teeth.
-~
-34 0 0 A 1
-20 1 1 20d8+241 2d8+11
--1 0 55000 8
--1 -1 1
-S
-
-~
-F
-
-~
-#5709
-octopus giant~
-a giant octopus~
-A giant octopus is swimming here.
-~
-This guy is pretty simple, 8 tentacles and a strong beak.
-~
-34 0 0 A 1
-20 1 1 20d8+241 2d8+11
--1 0 55000 11
--1 -1 1
-S
-
-~
-F
-
-~
-#5710
-squid giant~
-a giant squid~
-A giant squid is here, pulling victims underwater.
-~
-Like his friend the octopus, he has many tentacles to grab you with.
-~
-34 0 0 A 1
-20 1 1 20d8+241 2d8+11
--1 0 55000 11
--1 -1 1
-S
-
-~
-F
-
-~
-#5711
-master torturer~
-the master torturer~
-The master torturer of the underworld is standing here.
-~
-This spirit is big and mean, and he is going to show you the meaning of
-pain.
-~
-34 0 -1000 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
--1 -1 1
-S
-
-~
-F
-
-~
-#5712
-proserpina~
-Proserpina~
-Proserpina is weeping here.
-~
-This woman is really beautiful and has the most beautiful eyes you have
-ever seen.
-~
-2 33554560 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 2
-S
-
-~
-F
-
-~
-#5713
-pluto~
-Pluto, ruler of the Underworld~
-Pluto, ruler of the Underworld is sitting here.
-~
-What do you expect??
-~
-2 33554560 -1000 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 10000 500000 28
--1 -1 1
-P
-firecaster
-S
-
-~
-F
-
-~
-#OBJECTS
-#5700
-key black~
-a black key~
-A Black Key is lying here.
-~
-~
-18 2 16385 0
-0 0 0 0
-1 0 -1
-#5701
-key white~
-a white key~
-A white key is lying here.
-~
-~
-18 1 16385 0
-0 0 0 0
-1 0 -1
-#5702
-rusty shield~
-a rusty shield~
-A Rusty Shield is here.
-~
-~
-9 1 513 1073741824
-0 0 0 0
-5 20000 25000
-A
-17 -20
-A
-25 -1
-L
-32
-#5703
-girdle silver~
-a silver girdle~
-A Silvery strip of cloth is lying here.
-~
-~
-9 32 2049 0
-0 0 0 0
-1 50000 15000
-A
-17 -10
-A
-19 1
-L
-21
-#5704
-helm bowl~
-a wooden helm~
-A wooden bowl is lying here.
-~
-~
-9 64 17 0
-0 0 0 0
-4 10000 20000
-A
-17 -20
-A
-3 2
-L
-39
-#5705
-carved key~
-a carved key~
-A carved key is lying here.
-~
-~
-18 32 16385 0
-0 0 0 0
-1 1 -1
-#5706
-moonblade sword~
-the moonblade~
-The Moonblade is lying here.
-~
-~
-5 33554499 8193 2684354560
-0 6 6 3
-20 10000 50000
-A
-25 2
-A
-13 -1
-L
-34
 #ZONE
 #137
 Hades~
@@ -823,4 +848,3 @@ D 0     5702     3     2
 D 0     5705     4     2
 D 0     5717     0     2
 S
-#SHOPS

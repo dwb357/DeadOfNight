@@ -287,7 +287,7 @@ a Bloody Battle Axe~
 A Bloody Battle Axe lies here.
 ~
 ~
-5 0 8193 619
+5 0 8193 107
 0 1 8 3
 10 5000 0
 A
@@ -300,7 +300,7 @@ elven Mithril Chainmail~
 A suit of Elven Mithril Chainmail sits here.
 ~
 ~
-9 0 9 611
+9 0 9 99
 10 10 0 0
 7 3000 0
 A
@@ -313,7 +313,7 @@ a Jeweled Headdress~
 A glowing jeweled headdress floats here.
 ~
 ~
-9 1 16401 4194956
+9 1 16401 4195084
 10 10 0 0
 5 10000 0
 A
@@ -323,9 +323,10 @@ L
 #7803
 ruby amulet~
 a Ruby Amulet~
-A small ruby hangs on a chain here.~
+A small ruby hangs on a chain here.
 ~
-9 0 16389 652
+~
+9 0 16389 844
 10 10 0 0
 3 8500 0
 A
@@ -335,9 +336,10 @@ L
 #7804
 elven sword longsword~
 an Elven Longsword~
-A beautiful elven longsword lies here.~
+A beautiful elven longsword lies here.
 ~
-5 0 8193 619
+~
+5 0 8193 107
 0 1 8 3
 5 3000 0
 L
@@ -345,7 +347,8 @@ L
 #7805
 rat~
 a dead Rat~
-A dead Rat lies here deathly still.~
+A dead Rat lies here deathly still.
+~
 ~
 19 0 1 0
 5 0 0 0
@@ -353,7 +356,8 @@ A dead Rat lies here deathly still.~
 #7806
 potion rem curse rem poison green~
 a green potion~
-A small green potion sits here.~
+A small green potion sits here.
+~
 ~
 10 0 16385 0
 12 35 43 0

@@ -1,0 +1,3325 @@
+#MOBILES
+#12000
+jojo woman lady~
+the lady~
+A petite young woman stands here, eyeing you with wonder.
+~
+She is rather pretty, with an urchin-like appeal.  Her thin face has some
+smudges on it and her fingers are calloused.
+~
+66 0 500 A 2
+42 -20 -20 42d8+1197 5d8+20
+2000 0
+7 7 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#12001
+pidgeon bird~
+the pidgeon~
+A smallish fat bird pecks for insects here.
+~
+The soft 'cooing' noises and the hungry way it regards you should tell
+you that it is that bane of all park benches, the pidgeon!
+~
+192 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 10
+7 7 0
+S
+coo coo coooooo
+~
+F
+
+~
+#12002
+guard man~
+the guard~
+A large man in uniform stands stifly to attention.
+~
+He seems to take his job very seriously and gives you a once over that
+has you wondering if he knows what you ate at last meal.
+~
+66 256 500 A 2
+35 -14 -14 35d8+816 4d8+17
+1500 0
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#12003
+cat~
+the cat~
+A slim cat eyes you knowingly.
+~
+She seems to know exactly what you have done recently...and it's very
+clear she does not approve of you at all.
+~
+192 0 0 A 2
+32 -11 -11 32d8+675 4d8+14
+-1 0 0 13
+7 7 2
+S
+meeeooooow
+~
+F
+
+~
+#12004
+mercenary woman~
+the woman~
+A lady in adventurering gear stands here at ease.
+~
+She looks like she has seen her share of battle.  She watches you and
+everything else with a wary suspicion.
+~
+192 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+2500 0
+7 7 2
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#12005
+drunk sailor man~
+the sailor~
+A drunken sailor is busy holding up a lamp post.
+~
+He sways from side to side as he tries to remember the lyrics to a bawdy
+tune.
+~
+448 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+1200 0
+7 7 1
+S
+
+~
+F
+
+~
+#12006
+sailor man~
+the sailor~
+A sailor walks around with a rolling gait.
+~
+He's been on the ocean too long and his skin is tanned and weathered. 
+There is a kind twinkle in his eye though.
+~
+192 0 500 A 2
+37 -16 -16 37d8+918 4d8+19
+2000 0
+7 7 1
+S
+
+~
+F
+
+~
+#12007
+thug half-orc~
+the thug~
+A large half-orc is half-hidden in the shadows.
+~
+This brute looks like he would rather split you then look at you.
+~
+224 0 -500 A 2
+35 -14 -14 35d8+816 4d8+17
+-1 1500 0 7
+7 7 1
+P
+generic_thief
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#12008
+streetcleaner janitor man~
+the streetcleaner~
+You see a man pushing a broom and towing a garbage container.
+~
+He looks like he is thinking of everything but what he is doing.
+~
+192 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+1000 0
+7 7 1
+P
+janitor
+S
+
+~
+F
+
+~
+#12009
+citizen woman shopper~
+the citizen~
+A lady walks by you with a shopping basket under one arm.
+~
+She seems rather intent on her purchases and inclined to ignore your
+staring.
+~
+192 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+1500 0
+7 7 2
+S
+
+~
+F
+
+~
+#12010
+crier announcer boy~
+the boy~
+A young boy is reading a small piece of paper.
+~
+He looks very intent on that piece of paper, you can even see his lips
+move as he slowly goes over the words written down.
+~
+192 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+500 0
+7 7 1
+S
+
+~
+F
+
+~
+#12011
+peacekeeper guard man~
+the guard~
+A peacekeeper stands here, looking suspicious of all who pass.
+~
+He looks as tough as the armor he is wearing.  Scars on his face and
+hands show that he is no stranger to battle.
+~
+64 0 500 A 3
+40 -19 -19 40d8+1081 4d8+22
+2000 0
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#12012
+dog cur~
+the dog~
+A dog slinks by, looking for scraps.
+~
+Boy is he thin.  Looks like it's been a while since he saw anything with
+meat on it.
+~
+196 0 0 A 2
+34 -13 -13 34d8+768 4d8+16
+-1 0 0 13
+7 7 0
+P
+fido
+S
+
+~
+F
+
+~
+#12013
+pig swine~
+the pig~
+A large pig trots around.
+~
+This swine is on the largish side and certainly ready for the butcher
+block.
+~
+192 0 0 A 2
+36 -15 -15 36d8+866 4d8+18
+-1 0 0 15
+7 7 0
+S
+oink oink
+~
+F
+
+~
+#12014
+pigherder girl~
+the girl~
+A girl stands here, leaning on a shepherd's crook.
+~
+She looks pretty bored as she watches her charges mill around.  She
+doesn't even seem interested in making sure they all stay with her.
+~
+192 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+500 0
+7 7 2
+S
+
+~
+F
+
+~
+#12015
+elder oldster man~
+the man~
+An elder sits here, resting his tired feet.
+~
+This old man looks like he has seen his share of years, and perhaps a
+handful more.
+~
+192 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+500 0
+7 6 1
+S
+
+~
+F
+
+~
+#12016
+rat~
+the rat~
+A rat quietly gnaws at a scrap of food.
+~
+This ugly disgusting rodent...well maybe he isn't that bad, but those red
+eyes make him look evil anyway.
+~
+100 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 46
+7 7 0
+S
+
+~
+F
+
+~
+#12017
+shawnee bartender barkeep~
+the barkeep~
+An older lady stands here, polishing glasses.
+~
+She smiles as she sees you looking her way and lifts one eyebrow in
+silent query.
+~
+66 0 500 A 3
+45 -20 -20 45d8+1383 5d8+23
+2000 0
+7 7 2
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#12018
+gloria receptionist~
+the receptionist~
+A young lady sits behind a desk, waiting for customers.
+~
+She looks like she'd rather be washing her auburn hair, but you can't
+blame a girl...at least she's working at an honest trade!
+~
+66 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+1000 0
+7 7 2
+P
+receptionist
+S
+
+~
+F
+
+~
+#12019
+lout man knave~
+the lout~
+An unmannerly lout stands here grinning at all those who pass by.
+~
+This awful man has the audacity to suggest that you (and everyone else he
+talks to) may be doing improper things!  What a lout!
+~
+468 0 -500 A 2
+30 -9 -9 30d8+588 3d8+17
+1500 0
+7 7 1
+P
+NudgeNudge
+S
+
+~
+F
+
+~
+#12020
+doris woman lady~
+Doris~
+A beautiful young lady stands behind the counter.
+~
+When she sees you looking at her, she smiles graciously at you.  Her soft
+brown hair glows in the light of the shop, displaying blonde and red
+highlights.
+~
+66 0 750 A 3
+45 -20 -20 45d8+1383 5d8+23
+2500 0
+7 7 2
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#12021
+errand runner boy~
+the boy~
+A boy stands here, catching his breath.
+~
+He looks like he needs to make haste more slowly.  He seems to think he
+is on a very important errand, but surely it wouldn't kill him to brush
+his hair?
+~
+192 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+500 0
+7 7 1
+S
+
+~
+F
+
+~
+#12022
+leather worker woman~
+the woman~
+A woman with very large hands stands here.
+~
+This lady has worked for much of her life it looks like.  Her hands are
+large and calloused.  Her stare is not unfriendly, but it isn't
+particularily friendly either.
+~
+66 0 0 A 2
+37 -16 -16 37d8+918 4d8+19
+1500 0
+7 7 2
+S
+
+~
+F
+
+~
+#12023
+leather dyer man~
+the man~
+A large man stands here, looking bored.
+~
+He has worked with the dyes so long that his hands are dyed a permenant
+shade of purple.  It appears that he must be caught up on his work as he
+stands here, his hands hanging down at his sides.
+~
+66 0 0 A 2
+39 -18 -18 39d8+1025 4d8+21
+1500 0
+7 7 1
+S
+
+~
+F
+
+~
+#12024
+torvish citizen bird~
+the bird~
+You see a bird like creature standing here.
+~
+This creature resembles a very large puffin, but its legs are longer and
+its wings much larger.  Its beak is also less conspicious, resembling a
+nose...almost.
+~
+192 0 0 A 2
+35 -14 -14 35d8+816 4d8+17
+-1 2000 0 10
+7 7 0
+S
+
+~
+F
+
+~
+#12025
+torvish ambassador bird~
+the bird~
+A rather large and pompous looking Torvish stands here.
+~
+This creature looks rather like a pumped up puffin with long legs, large
+wings, and a very small nose like beak.  It seems rather taken with its
+importance.
+~
+322 0 0 A 3
+42 -20 -20 42d8+1197 5d8+20
+-1 4000 0 10
+7 7 0
+S
+
+~
+F
+
+~
+#12026
+maid woman cleaner~
+the maid~
+A young girl stands here, duster in hand.
+~
+She sees you looking at her and looks back with frank admiration for such
+a wordly traveler!
+~
+192 0 500 A 2
+35 -14 -14 35d8+816 4d8+17
+1000 0
+7 7 2
+P
+janitor
+S
+
+~
+F
+
+~
+#12027
+ginger woman lady~
+the old lady~
+You see an old lady, muttering to herself.
+~
+As you step closer, you can hear some of what she is muttering about, the
+name 'Foss' seems to come up regularily, as does 'Kelwin'.
+~
+194 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+2000 0
+7 7 2
+S
+
+~
+F
+
+~
+#12028
+head master trinist man~
+the master~
+A slight man stands here, concentrating on...something.
+~
+He has grey and silver in his hair and wrinkles on his face, but his
+hands are as supple as they ever were, allowing him the full range of
+motion necessary to perform his tasks.
+~
+32770 0 0 A 3
+45 -20 -20 45d8+1383 5d8+23
+2000 0
+7 7 1
+P
+generic_psi
+S
+
+~
+F
+
+~
+#12029
+trinist~
+the trinist~
+You see a person, heavily shrouded in robes.
+~
+It's hard to tell much about this person, even judging age and gender are
+not possible as the hands are folded carefully into the sleeves of the
+robe.
+~
+66 0 0 A 2
+35 -14 -14 35d8+816 4d8+17
+2000 0
+7 7 0
+P
+generic_psi
+S
+
+~
+F
+
+~
+#12030
+groom stableboy boy~
+the groom~
+A young lad stands here, looking after the animals.
+~
+With straw in his hair and dirt on his hands, you might wonder what else
+the lad has been doing (besides caring for the animals in the stables)!
+~
+192 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+500 0
+7 7 1
+S
+
+~
+F
+
+~
+#12031
+badger~
+the badger~
+A rather grumpy looking badger waddles around.
+~
+He doesn't look happy, someone must have disturbed his beauty sleep.
+~
+102 0 0 A 2
+36 -15 -15 36d8+866 4d8+18
+-1 0 0 15
+7 7 0
+S
+
+~
+F
+
+~
+#12032
+head priest~
+the priest~
+A holy looking man chants quietly.
+~
+He is dressed in white flowing robes, pristine as the newly fallen snow. 
+His pious expression is so sincere, it undoubtably helps him in his
+interaction with the gods.
+~
+32834 0 0 A 3
+45 -20 -20 45d8+1383 5d8+23
+3000 0
+7 7 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#12033
+point man~
+Point~
+You see a small, rather seedy looking man.
+~
+He seems a bit nervous, his hands are always in motion.  He gestures
+often, usually at his incredible collection of destructiveness.
+~
+66 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+2000 0
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#12034
+deller man~
+Deller~
+A man of many campaigns stands here.
+~
+His scarred face and body tell of the many battles he has been the victor
+of.  His weathered face breaks into a grin at the prospect of a buyer.
+~
+66 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+2000 0
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#12035
+ghoul~
+the ghoul~
+A humanoid in rags sits here muttering inanely.
+~
+A closer look does not improve the view.  The smell of rotting meat rises
+from it; whether from the clothes or the body is a good question.
+~
+102 0 0 A 2
+35 -14 -14 35d8+816 4d8+17
+-1 2000 0 25
+7 7 0
+S
+
+~
+F
+
+~
+#12036
+peacock bird~
+the peacock~
+A peacock struts its stuff.
+~
+A lovely bird with irridescent small blue feathers covering its body and
+large tail feathers fanned out in full display.  It must have escaped
+from a ship or from the Menagerie.
+~
+0 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 10
+7 7 1
+S
+
+~
+F
+
+~
+#12037
+rabbit bunny~
+the bunny~
+A cute little bunny hops slowly around, looking for clover.
+~
+It wiggles its nose and hops about, the cute little fluff ball tail
+bobbing up and down to its motions...It is sooooo CUTE! 
+~
+192 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#12038
+squirrel~
+a squirrel~
+A squirrel looks around, flirting its tail.
+~
+It seems to be quite content to look for the odd tidbit and scold anyone
+it sees for not giving more generously.
+~
+192 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#12039
+saori woman~
+Saori~
+A small grey haired woman eyes you with trepidation.
+~
+She doesn't look like this is her idea of a good time.  She looks old
+enough to retire, yet she still stays here, waiting on customers, with a
+smile like a lemon.
+~
+70 0 0 A 1
+40 20 20 1d4 1d3
+3000 0
+7 7 2
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#OBJECTS
+#12000
+sword claymore~
+the sword~
+A huge sword lies in the dust.
+~
+use~
+5 536870916 8193 1003
+0 3 8 3
+6 10000 10000
+A
+40 2
+L
+30
+#12001
+cloak cloth blue~
+the cloak~
+A pile of blue material lies here in a heap
+~
+use~
+11 112 1029 924
+0 0 0 0
+3 10000 10000
+A
+17 10
+A
+25 3
+L
+40
+#12002
+sword short~
+the sword~
+A sword on the shortish side waits here to be polished.
+~
+use~
+5 4 8193 65
+0 2 6 5
+5 5000 5000
+A
+18 1
+L
+20
+#12003
+banana fried~
+the fried banana~
+Fried bananas swim in a carmel sauce on a blue plate.
+~
+use~
+19 16 16385 0
+6 0 0 0
+1 25 25
+#12004
+mug whiskey~
+the mug~
+A clay mug sits here.
+~
+use~
+17 65544 16385 0
+4 4 3 0
+2 25 25
+L
+1
+#12005
+sap sand~
+the sap~
+A small bag of sand lies in the dust.
+~
+use~
+5 8 24577 0
+0 1 6 4
+2 20 20
+L
+1
+#12006
+broom pushbroom~
+the broom~
+A pushbroom lies here, in the dirt that it should be sweeping.
+~
+use~
+13 16 24577 0
+0 0 0 0
+1 20 20
+L
+1
+#12007
+trash container can trashcan~
+the trashcan~
+A small wheeled cart sits here.
+~
+use~
+13 4 1 0
+0 0 0 0
+10 100 100
+#12008
+scroll~
+the scroll~
+A scroll sits here, written in an odd language.
+~
+use~
+13 16 1 0
+0 0 0 0
+1 5 5
+#12009
+breastplate plate~
+the breastplate~
+A shiny piece of armor lays here.
+~
+use~
+9 4 9 73
+8 8 0 0
+10 1000 2000
+A
+17 30
+L
+30
+#12010
+greaves~
+the greaves~
+Some shiny metal lies here.
+~
+use~
+9 4 33 73
+6 6 0 0
+6 10000 2000
+A
+17 25
+L
+30
+#12011
+arms sleeves~
+the sleeves~
+A pile of shiny metal lies here.
+~
+use~
+9 4 257 73
+6 6 0 0
+5 10000 2000
+A
+17 25
+L
+30
+#12012
+shield~
+the shield~
+A large oval shield lies here.
+~
+use~
+9 4 16385 73
+8 8 0 0
+20 100 0
+A
+17 25
+L
+30
+#12013
+crook~
+the crook~
+A shepherd's crook lies here, collecting dust.
+~
+use~
+5 16 8193 0
+0 3 6 4
+7 100 1000
+A
+52 1
+L
+30
+#12014
+rotgut whiskey glass~
+a glass~
+A glass of rotgut whiskey gently steams on the ground.
+~
+use~
+17 8 1 0
+24 24 7 1
+2 50 50
+L
+20
+#12015
+bottle water~
+the bottle~
+A bottle of clear mineral water sits here.
+~
+use~
+17 8 1 0
+4 4 0 2
+1 30 30
+L
+10
+#12016
+sushi fish~
+the sushi~
+A piece of raw fish is rolled up with kelp and rice, waiting to be eaten.
+~
+use~
+19 16 1 0
+6 0 0 0
+1 20 20
+L
+10
+#12017
+bottle beer~
+the bottle~
+A bottle of beer sits here, the label is rather exotic.
+~
+use~
+17 8 1 0
+4 4 3 0
+1 20 20
+L
+10
+#12018
+escargo snails~
+the escargo~
+You see a fancy plate with snails dripping with herbed garlic butter on it.
+~
+use~
+19 16 1 0
+6 0 0 0
+1 200 200
+L
+10
+#12019
+calamari~
+the calamari~
+Some deep fried, battered circles sit on a plate.
+~
+use~
+19 16 1 0
+6 0 0 0
+1 50 50
+L
+10
+#12020
+muffin spiced fruit~
+the muffin~
+A spiced fruit muffin entices you with its smell.
+~
+use~
+19 16 1 0
+12 0 0 0
+1 10 10
+L
+10
+#12021
+sash~
+the sash~
+A piece of multicolored silk lies here.
+~
+use~
+11 33619984 2049 0
+0 0 0 0
+1 50000 15000
+A
+25 2
+A
+41 2
+L
+40
+#12022
+feathers duster featherduster~
+the featherduster~
+A pile of feathers lays here in a forlorn heap.
+~
+use~
+13 16 16385 0
+0 0 0 0
+1 50 50
+#12023
+spectacles glasses~
+the spectacles~
+A wire frame holds a pair of small oval pieces of glass.
+~
+use~
+11 33619980 524289 148
+0 0 0 0
+1 50000 50000
+A
+29 33554464
+L
+40
+#12024
+rolling pin~
+the rolling pin~
+A large marble rolling pin sits here.
+~
+use~
+5 8 8193 4194304
+0 3 6 4
+10 5000 5000
+A
+40 2
+L
+30
+#12025
+hat cone~
+the hat~
+A cone shaped hat with odd markings collects dust.
+~
+use~
+11 33554640 17 0
+0 0 0 0
+2 50000 50000
+A
+29 2097152
+L
+30
+#12026
+robe office coth~
+the robe~
+A pile of cloth lies here.
+~
+use~
+11 301990160 9 1005
+0 0 0 0
+5 50000 50000
+A
+29 536870912
+L
+30
+#12027
+dagger~
+the dagger~
+A thin dagger lays here.
+~
+use~
+5 4 57345 0
+0 2 6 10
+3 2500 2500
+L
+30
+#12028
+axe hatchet~
+the axe~
+A small axe gleams here.
+~
+use~
+5 4 57345 65
+0 2 6 5
+5 2500 2500
+L
+30
+#12029
+awl pike spear~
+the pike~
+A very long spear lies here.
+~
+use~
+5 20 8193 107
+0 2 6 11
+15 5000 5000
+L
+30
+#12030
+rapier~
+the rapier~
+A slim blade glints evilly at you.
+~
+use~
+5 4 8193 65
+0 3 6 11
+10 30000 10000
+L
+30
+#12031
+boots~
+the boots~
+A pair of boots lie here.
+~
+use~
+9 20 65 0
+10 10 0 0
+5 5000 5000
+A
+17 20
+A
+14 10
+E
+leather boots~
+You see a pair of boots fashioned of leather with
+steel reinforcements (most notably at the toe).
+~
+L
+30
+#12032
+neckguard leather~
+the neckguard~
+A loop of leather lies here.
+~
+use~
+9 16 5 0
+10 10 0 0
+5 5000 5000
+A
+17 15
+L
+30
+#12033
+belt leather girdle~
+the belt~
+A thick strip of leather lies here.
+~
+use~
+9 16 2049 0
+10 10 0 0
+2 15000 5000
+A
+17 20
+A
+40 1
+L
+30
+#12034
+bracer leather~
+the bracer~
+A small loop of leather lies here.
+~
+use~
+9 16 4097 0
+10 10 0 0
+5 15000 5000
+A
+17 15
+A
+1 1
+L
+30
+#12035
+dagger blood bloody~
+the dagger~
+A bloody dagger lies here.
+~
+use~
+5 33554564 57345 2147484151
+0 2 6 10
+5 20000 10000
+A
+32 10
+A
+40 2
+E
+blood bloody dagger~
+The blood on this dagger seems very fresh,
+but no amount of rubbing seems to be able
+to clean it off.~
+L
+30
+#12036
+cloak leather~
+the cloak~
+A pile of leather scraps lie here.
+~
+use~
+11 33554448 1029 503
+0 0 0 0
+10 25000 15000
+A
+17 10
+A
+35 20
+E
+cloak leather scraps~
+This cloak is all pieced together from different
+hides giving it a rather uneven appearance.~
+L
+30
+#12037
+shirt leather~
+the shirt~
+A pile of leather lies here.
+~
+use~
+11 16 9 0
+0 0 0 0
+3 10000 10000
+A
+17 30
+L
+30
+#12038
+pants leather~
+the pants~
+A pile of leather lays here.
+~
+use~
+11 16 33 0
+0 0 0 0
+8 20000 10000
+A
+17 30
+L
+30
+#12039
+moccasins slippers leather~
+the moccasins~
+Some old worn leather slippers lie here.
+~
+use~
+11 16 65 0
+0 0 0 0
+3 15000 5000
+A
+17 20
+A
+14 10
+L
+30
+#ROOMS
+#12000
+City Gates~
+There are some very massive gates here, too bad the wall doesn't look all
+that insurmountable.  These huge iron gates would keep out a horde, if
+they didn't climb over the 7 foot wall.  If you peer through the gates,
+you see a small portside city.  You don't have to look at all to know
+it's a port city though, what a ripe smell!
+~
+0 524288 1
+D1
+~
+plains road~
+0 0 12084
+D2
+~
+ropemakers street~
+0 0 12001
+E
+gates gate~
+These huge wrought iron gates are fairly new, they haven't
+even begun to rust yet.  The bars have been shaped with
+careful craftmanship to indicate fish and waves.~
+E
+wall~
+The wall is made of stone, and as new as the
+gates.  As you look down along it, it looks as
+if they ran out of bricks for the wall, the top is
+uneven with a brick missing here and there.~
+S
+#12001
+Ropemaker's Street and Tanner's Row~
+As you stand on the cobble paved street, you can see the huge gates of
+the city to the north.  This part of the city looks very new and nice;
+the houses are painted bright colors, even the cobbles in the street look
+polished.  To the east, Ropermaker's Street continues.  It is the
+straightest street you have ever seen, a few very thick, VERY long ropes
+are being made on this street.  To the south, you see more of Tanner's
+Row.
+~
+0 524292 1
+D0
+~
+city gates~
+0 0 12000
+D2
+~
+tanner's row~
+0 0 12002
+D1
+~
+ropemaker's street~
+0 0 12013
+S
+#12002
+Tanner's Row~
+You can see the huge iron gates of the city to the north, while to the
+east is a large, imposing building.  Squinting at the highly polished
+brass sign, you see that the building is the Hall of Records.  Your nose
+is giving you hints as to why this road is called Tanner's Row, the sharp
+chemical scents combine with the tang of butchered animals.
+~
+0 524288 1
+D0
+~
+ropemaker's street~
+0 0 12001
+D2
+~
+tanner's row~
+0 0 12003
+D1
+~
+hall of records~
+0 0 12064
+S
+#12003
+Tanner's Row~
+Here the smell of tanning hides overpowers even the fish stink of the
+nearby wharves.  You see workshops lining both sides of the road.  Vats
+of chemicals and piles of hides are everywhere.  Some of the piles extend
+into the street itself.  Lines of drying hides are strung between the
+buildings.
+~
+0 524288 1
+D0
+~
+tanner's row~
+0 0 12002
+D2
+~
+royal way~
+0 0 12004
+D1
+~
+workshop~
+0 0 12077
+S
+#12004
+Tanner's Row and Royal Way~
+The smell of the Tanning industry is not as intense here as it is
+directly to the north, your eyes only water a little at it.  You can see
+that this is where many of the treated hides are dyed, a large open air
+building to the west seems to be the processing center for this portion
+of the business.
+~
+0 524288 1
+D0
+~
+tanner's row~
+0 0 12003
+D2
+~
+tanner's row~
+0 0 12005
+D1
+~
+royal way~
+0 0 12011
+D3
+~
+dying compound~
+0 0 12078
+S
+#12005
+Tanner's Row~
+The horrible smells of the Tanner's guild are almost overcome by the
+stench of the wharves here.  To the north, you can see where the tanners
+work.  To the east is a small shop for local trade of leathers.  To the
+south, the cobbled road continues.
+~
+0 524288 1
+D0
+~
+royal way~
+0 0 12004
+D2
+~
+tanner's row~
+0 0 12006
+D1
+~
+leather shop~
+0 0 12079
+S
+#12006
+Tanner's Row~
+You can hear the bleat of goats and the lowing of cattle here, but you
+see no sign of them.  The buildings on either side of the road are large
+and barnlike.  They must be where the animals are kept for slaughter,
+before the leatherworkers get the hides.  You can see the harbor to the
+west, between the large barnlike buildings.
+~
+0 524288 1
+D0
+~
+tanner's row~
+0 0 12005
+D2
+~
+foss road~
+0 0 12007
+S
+#12007
+Tanner's Row and Foss Road~
+From here, you can see where the money ran out on building the wall that
+encircles the city.  The 'wall' to the south is no more then 4 feet high
+at its highest parts, you can see the rolling hills beyond it.  To the
+north, you can see (and smell!) Tanner's Row, where the tanners' guilds
+process all their leather goods.  To the west, you can see the docks,
+lots of boats are here on trading runs.  Glancing off to the east, you
+can see that the city becomes more prosperous in that area.
+~
+0 524288 1
+D0
+~
+tanner's row~
+0 0 12006
+D1
+~
+foss road~
+0 0 12008
+S
+#12008
+Foss Road~
+The cobbles have been polished to a high sheen on this section of
+roadway.  Looking to the south, you can see that 'protective' wall that
+encircles the city, it looks to be just over 4 feet tall here.  To the
+north you can see some tumbled down stones that run parallel to Wall
+Road.  Foss Road continues to the west and east.
+~
+0 524288 1
+D3
+~
+foss road~
+0 0 12007
+D1
+~
+foss road~
+0 0 12018
+D0
+~
+wall road~
+0 0 12009
+S
+#12009
+Wall Road~
+As you walk down this short street, you see how it came about its name. 
+A low, very old section of wall is displayed to the east.  Several signs
+in many different languages warn you of the consequences of touching the
+'wall'.  To the north, you can see a large brass plaque opposite a row of
+benches.  To the south you can see Foss Road.  Just before the begining
+of the tumbled stone 'wall' is a small path leading into a forested
+parklike area.
+~
+0 524288 1
+D0
+~
+wall road~
+0 0 12010
+D2
+~
+foss road~
+0 0 12008
+D1
+~
+park road~
+0 0 12067
+S
+#12010
+Wall Road~
+To the east is a line of tumbled down stone, that may have been a wall. 
+Several signs warn you to not touch the stones.  A large brass plaque is
+set opposite some benches near the wall.  To the south, Wall Road
+continues, to the north you can see Royal Way.
+~
+0 524288 1
+D2
+~
+wall road~
+0 0 12009
+D0
+~
+royal way~
+0 0 12011
+E
+plaque brass sign~
+You see the wall that once defended the legendary
+T'are' from the undead hordes in the last battle.  This
+is believed to the be the only section of wall left to
+mark this ancient conflict.~
+S
+#12011
+Royal Way~
+As you walk down this road, you realize that the cobbles have been edged
+with a glittering silver substance.  To the south you can see Wall Road,
+with a pile of stones tumbled beside it.  The trees of the park near the
+'wall' is clearly visible over the roofs of the houses here.  Royal Way
+continues to the east and west.  To the north you can see an imposing
+structure with runes carved over the doorways and windows.
+~
+0 524288 1
+D0
+~
+jojo's house~
+0 0 12060
+D2
+~
+wall road~
+0 0 12010
+D3
+~
+royal way~
+0 0 12004
+D1
+~
+royal way~
+0 0 12016
+S
+#12012
+Crofter's Hold~
+The inhabitants of this small hold (more of a large house really), have
+kept the place very neat.  The floors are swept, furnishings dusted, even
+the fireplace has been cleaned recently.  The furnishings are not very
+expensive looking, consisting mainly of finely worked pine.  You are
+standing in the reception room, there are coat hooks and boot racks for
+those that are staying for a while.  A bit further into the room are
+several comfortable looking chairs facing the fireplace.
+~
+0 524296 0
+D1
+~
+twill circle~
+0 0 12015
+S
+#12013
+Ropemaker's Street~
+You are on a very long, very straight street.  The street continues to
+the east and west.  You can see large spools of hemp and other rope
+making materials in front of the large buildings that line this street. 
+There are even a couple works in progress lining the street.
+~
+0 524288 1
+D1
+~
+ropemaker's street~
+0 0 12014
+D3
+~
+ropemaker's street~
+0 0 12001
+S
+#12014
+Ropemaker's Street~
+Yup, a long straight street.  With rope being made here.  The smell of
+hemp fills the air and makes you just a little bit giddy.
+~
+0 524288 1
+D3
+~
+ropemaker's street~
+0 0 12013
+D1
+~
+ropemaker's street~
+0 0 12023
+S
+#12015
+Twill Circle~
+The road circles around here, to allow carts to turn around more easily. 
+To the west is a small holding, more of a large house.  To the south you
+can see Royal Way.  An overgrown thicket that has not yet been cleared
+away lies to the east.
+~
+0 524288 1
+D3
+~
+crofter's hold~
+0 0 12012
+D1
+~
+thicket~
+0 0 12022
+D2
+~
+royal way~
+0 0 12016
+S
+#12016
+Royal Way~
+This has to be one of the cleanest streets you've ever seen, the cobbles
+fairly sparkle.  Royal Way continues to the east and the west.  To the
+south, you can see a beautiful park path, inviting you to tarry just a
+bit.  To the north is a large circle of cobbles for carts and wagons to
+turn around.
+~
+0 524288 1
+D3
+~
+royal way~
+0 0 12011
+D1
+~
+royal way~
+0 0 12021
+D2
+~
+parkway~
+0 0 12076
+D0
+~
+twill circle~
+0 0 12015
+S
+#12017
+Doris' Delicious Deli~
+Oh the smells in this place could make a person fat!  A lovely lady
+stands behind the counter, waiting for you to decide on just what
+delicacy you would like.  Tables and chairs invite a patron to enjoy his
+meal in the establishment.  Large, clear, glass windows allow you
+unobstructed views of the park to the west.
+~
+0 524316 0
+D1
+~
+fountain square~
+0 0 12020
+S
+#12018
+Foss Road~
+This street is flanked by the city wall to the south and runs east and
+west.  To the north is an odd cone shaped building, reminding you of an
+upside down wasp nest.  There are twisted shapes all over its exterior,
+blending one into another.
+~
+0 524288 1
+D3
+~
+foss road~
+0 0 12008
+D1
+~
+foss road~
+0 0 12019
+D0
+~
+torvish embassy~
+0 0 12062
+E
+shapes decorations shape decoration~
+The forms twist and twine, sometimes resembling
+animals, sometimes blending into a more formless
+shape.  Claws, tails, wings, and other pieces of
+animal are strewn throughout the 'art'.  Looks rather
+like a hurricane hit a bunch of different animals really.~
+S
+#12019
+Foss Road~
+The wall to the south that encircles the city is nearly 5 feet tall here. 
+A certain determent to all who would enter without using the gates, or
+perhaps not.  Foss Road continues to the west and east.  The houses that
+line this street look larger and nicer to the east.  To the north, you
+can see a large marble fountain, merrily spraying water up in an arch.
+~
+0 524288 1
+D0
+~
+fountain square~
+0 0 12020
+D3
+~
+foss road~
+0 0 12018
+D1
+~
+foss road~
+0 0 12029
+S
+#12020
+Fountain Square~
+A lovely Marble fountain dominates this square.  Wooden and stone benches
+line the square, facing the fountain.  To the west you can smell exotic
+food cooking.  To the south is Foss Road, to the north you can spy the
+sparkle of Royal Way.  To the east you can hear the clink of glass and
+some merry drinking songs.
+~
+0 524288 1
+D0
+~
+royal way~
+0 0 12021
+D2
+~
+foss road~
+0 0 12019
+D3
+~
+doris' delicious deli~
+0 0 12017
+D1
+~
+the dude dropped inn~
+0 0 12028
+S
+#12021
+Royal Way~
+As you look down, you realize that all that sparkles is not gold.  No,
+these sparkling cobbles are edged with silver.  Too bad there doesn't
+seem to be an easy way to scrape up the silver for your own use.  The
+sparkling road continues to the east and west.  To the east, you can just
+see a large mansion.  To the south you see a lovely marble fountain.  The
+people who have bought the houses lining this street must be somewhat
+influential.  These houses in particular have all the signs of wealth,
+from their gargoyle-lined gutters to their wrought iron fences.
+~
+0 524288 1
+D2
+~
+fountain square~
+0 0 12020
+D3
+~
+royal way~
+0 0 12016
+D1
+~
+royal way~
+0 0 12027
+S
+#12022
+Thicket~
+You push your way through a dense thicket, wondering where the path in it
+may lead.  Peering through the foliage, you can just make out a road to
+the west and a clearing of sorts to the east.
+~
+0 524292 3
+D3
+~
+twill circle~
+0 0 12015
+D1
+~
+shadowed glen~
+0 0 12025
+S
+#12023
+Ropemaker's Street~
+Did you notice how long and very straight the street is?  Must be so they
+can make those long ropes you see lining the roads.  To the south, you
+notice a large pink building with white gutters, shutters, and trim
+covering the front of it.  Yes, it does look a bit like a cake with pink
+frosting and white icing...
+~
+0 524288 1
+D3
+~
+ropemaker's street~
+0 0 12014
+D1
+~
+ropemaker's street~
+0 0 12024
+D2
+~
+ginger's house~
+0 0 12049
+S
+#12024
+Ropemaker's Street~
+As you step over pieces of hemp, you can just see a corner of a large
+mansion to the east.  As you look east, you see that the shops are giving
+way to residential houses.  The street continues to the east and west.
+~
+0 524288 1
+D3
+~
+ropemaker's street~
+0 0 12023
+D1
+~
+ropemaker's street~
+0 0 12036
+S
+#12025
+Shadowed Glen~
+You stand in a lovely glen, you can hear the trickle of water nearby,
+there must be a stream.  To the west is a thicket, to the east you see a
+burrow with an opening just large enough to crawl through.
+~
+0 524288 3
+D3
+~
+thicket~
+0 0 12022
+D1
+~
+burrow~
+0 0 12026
+S
+#12026
+Burrow~
+This burrow is certainly more than it seems from the outside!  It is
+large enough for several people to stand and fight, which could come in
+handy if any of the inhabitants happen to be home...
+~
+0 524296 3
+D3
+~
+shadowed glen~
+0 0 12025
+S
+#12027
+Royal Way~
+The sparkling cobbles beneath your feet become more heavily gilded to the
+east, where you can see a huge mansion rising above the other residential
+houses.  Royal Way continues to the east and west.
+~
+0 524288 1
+D3
+~
+royal way~
+0 0 12021
+D1
+~
+royal way~
+0 0 12033
+S
+#12028
+The Dude Dropped Inn~
+After a quick look around, you can almost guess how this Inn got its
+name.  A large, vaguely humanoid shaped, hole is in the ceiling.  After
+you gaze at it for a moment, you realize someone has covered the hole
+with glass somehow, creating a window in the ceiling!  The dark polished
+wood of the interior gives the place a nice rich look.  There is a
+hallway behind the counter with many doors lining it.  This Inn could
+house many patrons if needed.
+~
+0 524476 0
+D3
+~
+fountain square~
+0 0 12020
+D1
+~
+the dude dropped inn pub~
+0 0 12032
+S
+#12029
+Foss Road~
+The wall that marches beside this road slowly gains height to the east,
+and loses height to the west.  Right here it is about 6 feet high in the
+highest portions.  The houses along this road are richer as you go east
+as well.  Foss road continues east and west.
+~
+0 524288 1
+D3
+~
+foss road~
+0 0 12019
+D1
+~
+foss road~
+0 0 12030
+S
+#12030
+Foss Road~
+There are some really nice houses with manicured lawns beside the road. 
+As you look north, you see Chela Circle, a wide side road, constructed so
+that carts and wagons could turn around here.  Foss Road continues east
+and west.
+~
+0 524288 1
+D3
+~
+foss road~
+0 0 12029
+D1
+~
+foss road~
+0 0 12042
+D0
+~
+chela circle~
+0 0 12031
+S
+#12031
+Chela Circle~
+This lovely little side road connects Foss Road and Royal Way.  It is
+shaded by large willow trees on either side.  To the south is Foss Road. 
+To the east, the Circle continues.
+~
+0 524288 1
+D2
+~
+foss road~
+0 0 12030
+D1
+~
+chela circle~
+0 0 12041
+S
+#12032
+The Dude Dropped Inn Pub~
+The large counter is made of oak and glass.  There is a coin collection
+under the glass.  A mirror runs the length of the room behind the
+counter, allowing patrons to watch themselves get drunk.  Large wooden
+kegs are lined up just in front of the mirror.
+~
+0 524424 0
+D0
+~
+royal way~
+0 0 12033
+D3
+~
+the dude droppped inn~
+0 0 12028
+D5
+~
+cellar~
+8 0 12058
+E
+coin collection counter~
+Under the glass of the counter, you see the currancy
+of every nation that trades with Seaside, and a few
+that do not.  The owner must have spent years
+amassing such a collection.  If you try to pry up the
+glass you find it to be fixed permenantly to the counter.~
+S
+#12033
+Royal Way and Torry Way~
+From here, you can see the huge white colonades of the Mansion that lays
+to the east.  The cobbles are brightly polished here, showing off their
+silver filigree.  Royal Way continues to the east and west.  A large
+wooden building from which you can hear laughter is to the south.  Torry
+Way is to the north.
+~
+0 524288 1
+D3
+~
+royal way~
+0 0 12027
+D1
+~
+royal way~
+0 0 12039
+D0
+~
+torry way~
+0 0 12034
+D2
+~
+chela circle~
+0 0 12032
+S
+#12034
+Torry Way~
+This short side street connects Ropemaker's Street to the north and Royal
+Way to the south.  While the area is primarily residential here, you see
+a couple shops to the west and the east.
+~
+0 524288 1
+D0
+~
+torry way~
+0 0 12035
+D2
+~
+royal way~
+0 0 12033
+D1
+~
+defensive destruction~
+0 0 12080
+D3
+~
+point's points~
+0 0 12081
+S
+#12035
+Torry Way~
+This cobble paved road isn't very wide, but carts and wagons still insist
+on trying to fit through, going north to Ropemaker's Street or south to
+Royal Way.  In the busiest part of the day, it can be quite an effort to
+walk this street.
+~
+0 524288 1
+D0
+~
+ropemaker's street~
+0 0 12036
+D2
+~
+torry way~
+0 0 12034
+S
+#12036
+Ropemaker's Street and Torry Way~
+You are coming to the end of this street.  The mansion to the east looks
+fairly impressive, from here you can just make out some of the gargoyles
+that line the roof as rain gutters.  To the south is Torry Way, the
+street continues east and west.
+~
+0 524288 1
+D2
+~
+torry way~
+0 0 12035
+D1
+~
+ropemaker's street~
+0 0 12037
+D3
+~
+ropemaker's street~
+0 0 12024
+S
+#12037
+Ropemaker's Street~
+Large spools to wind the rope on litter the sides of the street, most of
+the spools are empty right now.  You are nearly to the east end of the
+long street.  The houses that line this street are pretty fancy, you
+might want to check your hair in case someone looks at you.
+~
+0 524288 1
+D3
+~
+ropemaker's street~
+0 0 12036
+D1
+~
+ropemaker's street~
+0 0 12048
+S
+#12038
+Keelen Corner~
+This wide circle connects Royal Way with Foss Path allowing the larger
+traffic more room to turn around. To the north, you can see an odd
+building made all of white and black stone.  The building is pyramidal in
+shape and the stones have been arranged in geometric patterns.  Royal Way
+is to the south, and Foss Path is to the east.
+~
+0 524288 1
+D0
+~
+trinist~
+0 0 12056
+D2
+~
+royal way~
+0 0 12039
+D1
+~
+foss path~
+0 0 12047
+S
+#12039
+Royal Way~
+This lovely road is kept polished and as spotless as possible this close
+to the Manor (which you can see to the east).  The tannery to the west is
+so far away that you can't even smell it, a blessing in itself!  You can
+see Keelen Corner to the north.
+~
+0 524288 1
+D0
+~
+keelen corner~
+0 0 12038
+D3
+~
+royal way~
+0 0 12033
+D1
+~
+royal way~
+0 0 12046
+S
+#12040
+Chela Circle~
+This rather large circle is a road in itself.  It was originally designed
+to help those with large deliveries for the Temple to turn around more
+easily when they were done with the unloading.  It is now a rather nice
+park-like area for those residences with more wealth.  As close as it is
+to the Temple and the Manor, it is much sought-after property indeed.
+~
+0 524288 1
+D2
+~
+chela circle~
+0 0 12041
+D1
+~
+foss path~
+0 0 12045
+S
+#12041
+Chela Circle~
+This lovely little turn around is a road in its own right.  Lined with
+large houses and mature landscaping, it is obviously a place much
+sought-after by the well-to-do.
+~
+0 524288 1
+D0
+~
+chela circle~
+0 0 12040
+D3
+~
+chela circle~
+0 0 12031
+S
+#12042
+Foss Road~
+The houses on this stretch of Foss Road are really getting more upscale,
+rare is the house without a wrought iron gate and pillars supporting a
+large front porch.  The road continues to the east and west.
+~
+0 524288 1
+D3
+~
+foss road~
+0 0 12030
+D1
+~
+foss road~
+0 0 12043
+S
+#12043
+Foss Road~
+The road goes only west from here, but Foss Path continues to the north. 
+Also to the north you can see a large sprawling building done all in
+white marble.
+~
+0 524288 1
+D0
+~
+foss path~
+0 0 12044
+D3
+~
+foss road~
+0 0 12042
+S
+#12044
+Foss Path~
+A large, beautiful white marble building lies directly east of you.  The
+building sprawls over a large amount of terrain, with incredible
+landscaping around it.
+~
+0 524288 1
+D1
+~
+temple entrance~
+0 0 12051
+D0
+~
+foss path~
+0 0 12045
+D2
+~
+foss road~
+0 0 12043
+S
+#12045
+Foss Path~
+You see a wide avenue to the west, allowing carts and wagons space to
+turn around after delivering their loads to this part of the city.  To
+the north you can see Foss Manor, what an imressive building!  To the
+south you can see the white marble of the Temple.  The whole area reeks
+of conspicuous consumption.
+~
+0 524288 1
+D0
+~
+royal way~
+0 0 12046
+D2
+~
+foss path~
+0 0 12044
+D3
+~
+chela circle~
+0 0 12040
+S
+#12046
+Royal Way~
+This is the easternmost corner of Royal Way.  You can see the sparkling
+road winding its way west from here.  To the south and north are sections
+of Foss Path.
+~
+0 524288 1
+D0
+~
+foss path~
+0 0 12047
+D2
+~
+foss path~
+0 0 12045
+D3
+~
+royal way~
+0 0 12039
+S
+#12047
+Foss Path~
+This section of the path is hemmed in on the south by Royal Way and the
+north by Ropemaker's Street. To the east, you can peer through the
+wrought iron fence and see a lovely landscaped yard in front of a huge
+mansion.  To the west, you can see a wide avenue allowing larger traffic
+more room to turn around.
+~
+0 524288 1
+D3
+~
+keelen corner~
+0 0 12038
+D2
+~
+royal way~
+0 0 12046
+D0
+~
+ropemaker's street~
+0 0 12048
+S
+#12048
+Ropemaker's Street~
+You can see a long straight street to the west, lined with rope in the
+making.  To the south is Foss Path. However, the most remarkable feature
+you can see from here is a palatial mansion to the east.
+~
+0 524288 1
+D2
+~
+foss path~
+0 0 12047
+D3
+~
+ropemaker's street~
+0 0 12037
+S
+#12049
+Ginger's House~
+The entrance to this large pink house is every bit as confectionary as
+the outside would suggest.  The smell of sweets, including gingerbread,
+wafts through the air.  The tables are all covered with frilly lace
+doilies, topped with exquisite figurines.  The chairs are so frail
+looking, even an elf child would hesitate to sit in one for fear of it
+breaking.
+~
+0 589836 0
+D0
+~
+ropemaker's street~
+0 0 12023
+D1
+~
+kitchen~
+0 0 12050
+E
+tables table~
+These fragile looking wooden creations
+have slender, exquisitely carved legs
+and carefully enameled tops.~
+E
+chairs chair~
+You know the story about the three
+bears and how the baby bear's chair
+broke...well baby bear's chair would
+be a monolith in comparison to these
+delicately carved cherry wood sculptures.~
+E
+doilies doily~
+Large, lacy, and in many different
+colors and shapes.  They have
+been starched so stiffly that you
+wonder if they would hold more
+weight than the delicate tables!~
+E
+figurines statues figurine statue~
+They come from a variety of places, by looking
+at the differences in style, color and theme.
+The only thing that unifies them is their
+apparant fragility.~
+S
+#12050
+Kitchen~
+Ah, so this is where all those incredible smells are coming from!  The
+oven looks to be full of some delicacy or the other, while other sweets
+cool on racks beside the mammoth oven.  The furniture in this room, at
+least, looks substantial enough for people to use.  A large block table
+rests in the middle of the kitchen with stools set around it.
+~
+0 524288 0
+D3
+~
+ginger's house~
+0 0 12049
+E
+table block~
+This table has a thick wooden top.  By
+the scarred look of it, it has seen many
+cleavers throughout the years.  If you
+peer close enough, you can just make
+out where someone has carved G&F.~
+S
+#12051
+Temple Entrance~
+As you stand in the entrance to the Temple, you feel peace slowly steal
+over you.  You can see a door to what looks like an indoor stable to the
+south.  Further into the building you can see pews and the corner of a
+raised dias where an altar is likely located.
+~
+0 851996 0
+D3
+~
+foss path~
+0 0 12044
+D2
+~
+temple stables~
+0 0 12052
+D1
+~
+temple chambers~
+0 0 12054
+S
+#12052
+Temple Stables~
+There is an incredible calm quality to this place.  Steeds and pets of
+all sorts share stalls without any fear or aggression apparant in their
+actions.
+~
+0 851992 0
+D0
+~
+temple entrance~
+0 0 12051
+D3
+~
+tack room~
+0 0 12053
+S
+#12053
+Tack Room~
+As you look over this room, you realize this is where the grooms relax. 
+There is a table, of just the right size for gaming, in the middle of
+this small room.  There are signs that the grooms engage in behavior the
+Temple may not approve of while in here.  Someone has been too hasty in
+cleaning up after a gaming session and a couple of bones have been left
+on the table.
+~
+0 524296 0
+D1
+~
+temple stables~
+0 0 12052
+S
+#12054
+Temple Chambers~
+This large chamber echoes with the sound of the faithful as they shuffle
+about to worship.  The vaulted ceiling, alabastar altar, and massive
+stained glass windows, all serve to inspire feelings of awe in the
+masses.
+~
+0 885372 0
+D3
+~
+temple entrance~
+0 0 12051
+D4
+~
+priest chambers~
+8 0 12055
+S
+#12055
+Priest's Chambers~
+How dare you violate this most sacred of places?!  This is obviously
+where the priest speaks with the Gods themselves.  While not very large a
+room, it does have all the equipment necessary for a worthy soul to seek
+enlightenment.  A small duplicate of the altar downstairs rests in a
+corner.  The pad in front of it is well worn, permenantly dented by the
+knees that have rested on it for hours on end.
+~
+0 803404 0
+D5
+~
+temple chambers~
+0 0 12054
+S
+#12056
+Trinist~
+The inside of this odd building is fairly large, as you stare up at the
+domed roof, you can see spirals running along the inside of the room,
+climbing up to meet at the peek of the pyramid.  The black and white
+stone designs have been duplicated on the inside of this building.  Oddly
+enough, the room is without furnishings of any kind.
+~
+0 589836 0
+D2
+~
+keelen corner~
+0 0 12038
+D1
+~
+secret chamber~
+8 0 12057
+S
+#12057
+secret chamber~
+The geometric patterns on the inside walls of the Trinist distort the
+look of the room enough that this small niche could be overlooked.  A
+fact that someone was obviously counting on.  The patterns inset into the
+walls of this room almost make sense.  If you just stare at them long
+enough, you might be able to unravel all the secrets of the universe!
+~
+0 524424 0
+D3
+~
+trinist~
+8 0 12056
+S
+#12058
+Cellar~
+The cellar of the pub is rather dusty.  The footprints and clear spaces
+show you where the Tavern Keeper and his assistants have come down and
+rearranged the contents of the cellar as wine or beer has been needed
+above.  You can smell an odd flat, rusty scent coming from the east.
+~
+0 524301 0
+D4
+~
+dude dropped inn pub~
+0 0 12032
+D1
+~
+cellar~
+0 0 12059
+S
+#12059
+Cellar~
+As you wander further into the cellar, the scent gets clearer.  Isn't
+that the smell of...blood?  Oh oh.
+~
+0 524296 0
+D3
+~
+cellar~
+0 0 12058
+S
+#12060
+Jojo's House~
+This large dwelling has lots of 'atmosphere' in it, enough to satisfy any
+bard.  The fire barely lights the room, leaving more shadows than it
+dispells.  The large, dark furnishings further help along the sinister
+feeling to the room.  Heavy curtains block the large windows.
+~
+0 524292 0
+D2
+~
+royal way~
+0 0 12011
+D1
+~
+jojo's house~
+0 0 12061
+S
+#12061
+Laboratory~
+You blink as you enter this room, nearly blinded by the intense mage
+lights that fill the room.  After you can see properly, there are plenty
+of distractions for the eye.  Beakers of bubbling, strangely colored
+liquids are connected by lines of glass in an intricate maze that defies
+you to find its source.  The walls are covered with shelves, which in
+turn are filled with books and odd bits and pieces from many lands.
+~
+0 524872 0
+D3
+~
+jojo's house~
+0 0 12060
+S
+#12062
+Torvish Embassy~
+This large airy room has been cheerfully arranged so that guests of all
+nationalities may feel at ease.  Different styles of chairs and tables
+are artfully arranged so as not to clash.  The large windows are
+uncovered to allow the most outside light inside and allowing the guests
+of the embassy to look out at the beautiful gardens of the embassy.
+~
+0 589832 0
+D2
+~
+foss road~
+0 0 12018
+D3
+~
+embassy gardens~
+0 0 12063
+S
+#12063
+Embassy Gardens~
+The gardens which could be seen from the western windows are even more
+beautiful up close.  Through the use of a glass enclosure, the embassy is
+able to maintain several varieties of tropical and seasonal plants year
+round.  A splashing water garden in the northern corner completes the
+garden.
+~
+0 589824 0
+D1
+~
+torvish embassy~
+0 0 12062
+S
+#12064
+Hall of Records~
+The walls of this stately building are covered with pictures and words
+depicting the building of the port city of Seaside.  If you read the
+script, Foss is the big hero of the day for the city.  He brought
+civilization where it was deeply needed and single handedly built the
+city from the ground up.  You can see smaller rooms to the north and
+east.
+~
+0 589836 0
+D0
+~
+gossip room~
+0 0 12066
+D1
+~
+petition to the gods~
+0 0 12065
+D3
+~
+~
+0 0 12002
+S
+#12065
+Petitioners Room~
+The peace and quiet of this small room give it the feel of a sacred
+place.  The colors of the walls are a nice neutral color, a beigy, tan,
+brown, whitish color.  This is where you can speak to the very Gods
+themselves, or so it is said...
+~
+0 525340 0
+D3
+~
+hall of records~
+0 0 12064
+S
+#12066
+Gossip Room~
+Looking around, this room looks perfect for gossip sessions.  There are
+comfortable looking chairs facing each other for those who wish to
+converse.  There is also a place to put messages for those that are not
+present.
+~
+0 524316 0
+D2
+~
+hall of records~
+0 0 12064
+S
+#12067
+Parkway~
+This path winds through some trees.  Flowers grow on either side of the
+path, beautifying the park and helping to hide the odors of the city..
+~
+0 524292 3
+D3
+~
+wall road~
+0 0 12009
+D1
+~
+parkway~
+0 0 12068
+S
+#12068
+Parkway~
+The path winds through the trees; soon all signs of civilization are lost
+among the foliage.
+~
+0 524288 3
+D3
+~
+parkway~
+0 0 12067
+D1
+~
+parkway~
+0 0 12069
+S
+#12069
+Parkway~
+The trees shelter the path, giving a feeling of being in a wild wood. 
+You can't even smell or hear the city in this small forest.
+~
+0 524288 3
+D3
+~
+parkway~
+0 0 12068
+D0
+~
+parkway~
+0 0 12070
+S
+#12070
+Parkway~
+The trees shelter the path, giving you the feel of being in a wild wood. 
+You can't even smell or hear the city from this small forest.
+~
+0 524288 3
+D2
+~
+parkway~
+0 0 12069
+D3
+~
+parkway~
+0 0 12071
+S
+#12071
+Parkway~
+The forest is particularly dense here.  You can hardly see the hand in
+front of your face as you walk between the large trees.
+~
+0 524297 3
+D1
+~
+parkway~
+0 0 12070
+D3
+~
+parkway~
+0 0 12072
+S
+#12072
+Parkway~
+The trees are crowding each other over the pathway, creating an arch that
+blocks out most of the sun.  The smell of humus and decay is heavy in
+this place.
+~
+0 524297 3
+D1
+~
+parkway~
+0 0 12071
+D0
+~
+parkway~
+0 0 12073
+S
+#12073
+Parkway~
+Trees line the path with wild flowers growing between them.  The chirping
+of birds complete the forest scene.
+~
+0 524288 3
+D2
+~
+parkway~
+0 0 12072
+D0
+~
+parkway~
+0 0 12074
+S
+#12074
+Parkway~
+It is hard to believe this lovely park is surrounded by a bustling port
+city.  The large trees cut out much of the noise and smell of the port.
+~
+0 524288 3
+D2
+~
+parkway~
+0 0 12073
+D1
+~
+parkway~
+0 0 12075
+S
+#12075
+Parkway~
+The trees and wild flowers lining the path freshen the air around you,
+helping you forget the tannery and fishery that is so close to the park.
+~
+0 524288 3
+D1
+~
+parkway~
+0 0 12076
+D3
+~
+parkway~
+0 0 12074
+S
+#12076
+Parkway~
+The path is very close to the road here.  You can see Royal Way to the
+north.  The park with all its trees and flowers urge you to explore the
+park pathway that wanders off to the west.
+~
+0 524292 3
+D0
+~
+royal way~
+0 0 12016
+D3
+~
+parkway~
+0 0 12075
+S
+#12077
+Leather Workshop~
+This workshop is filled with vats of obnoxious smelling chemicals and
+strung end to end with drying hides.  Thankfully, the hides have already
+been cleaned by the time they reach this building...not that the chemical
+smell wouldn't completely mask that stench as it has the fish stench of
+the nearby wharves.
+~
+0 589832 0
+D3
+~
+tanner's row~
+0 0 12003
+S
+#12078
+Leather Dye Compound~
+This building is not nearly as noisome as the actual tanning workshop. 
+Yarn and leather compete for space on the drying racks and lines.  Other
+articles are soaking up dye in huge vats of different colored liquid. 
+Next to the vats are bins, barrels, and tubs of vegetable matter, crushed
+bugs, and crushed rocks.
+~
+0 589832 0
+D1
+~
+tanner's row~
+0 0 12004
+S
+#12079
+Leather Shop~
+This is where all the finished product from the row is sold to the
+locals.  There doesn't seem to be much in stock, most of the leather
+goods must be by special order or shipped out to other locations.  The
+only chair in the place is set behind the counter for the shopkeeper.  It
+doesn't look like customers are very appreciated here!
+~
+0 524296 0
+D3
+~
+tanner's row~
+0 0 12005
+S
+#12080
+Defensive Destruction~
+All manner of armor and defensive objects are displayed along the walls. 
+Most of the items seem to be a personal collection, and not for sale. 
+The items for sale under the glass of the counter look effective enough,
+perhaps it was worth coming in after all.
+~
+0 524296 0
+D3
+~
+torry way~
+0 0 12034
+S
+#12081
+Point's Points~
+The sheer number and variety of killing implements in this shop boggle
+the mind.  Put on the walls in a loving display, that only a true
+aficionado of the cause of killing could show, is nearly every variety of
+personal killing tool you have ever heard of.  Several mass killing
+machines have diagrams in their honor along the walls beside their
+smaller cousins.
+~
+0 524296 0
+D1
+~
+torry way~
+0 0 12034
+S
+#12082
+Plains Road~
+Traveling along this road, you see a port city to the west and a ferry
+crossing to the east.  The high calls of sea birds can be heard over the
+far off sounds of a busy city.  A faint tang of salt tickles your tongue
+and nose.
+~
+0 0 2
+D3
+~
+plains road~
+0 0 12083
+D1
+~
+plains road~
+0 0 31010
+S
+#12083
+Plains Road~
+A very busy port city is not far off to the west.  You can already smell
+the offensive mingling of fish, processed animals, and the stench of
+several hundred people living closely together.
+~
+0 0 2
+D3
+~
+before the city gates~
+0 0 12084
+D1
+~
+plains road~
+0 0 12082
+S
+#12084
+Before the City Gates~
+Just to the west of here you see a pair of imposing city gates and a low
+defensive wall.  The tops of the buildings peek over the wall giving you
+a tantalizing glimpse of the city itself.  The road continues on to the
+east.
+~
+0 4 2
+D3
+~
+city gates~
+0 0 12000
+D1
+~
+plains road~
+0 0 12083
+S
+#LAYOUT
+12000 1 100 500 150 550
+12001 1 300 500 350 550
+12002 1 500 500 550 550
+12003 1 700 500 750 550
+12004 1 100 500 800 800
+12005 1 100 500 850 850
+12006 1 100 500 900 900
+12007 1 100 500 950 950
+12008 1 100 500 1000 1000
+12009 1 100 500 1050 1050
+12010 1 100 500 1100 1100
+12011 1 100 500 1150 1150
+12012 1 100 500 1200 1200
+12013 1 100 500 1250 1250
+12014 1 100 500 1300 1300
+12015 1 300 700 350 750
+12016 1 100 500 1350 1350
+12017 1 100 500 1400 1400
+12018 1 100 500 1450 1450
+12019 1 100 500 1500 1500
+12020 1 100 500 1550 1550
+12021 1 100 500 1600 1600
+12022 1 100 500 1650 1650
+12023 1 100 500 1700 1700
+12024 1 100 500 1750 1750
+12025 1 100 500 1800 1800
+12026 1 100 500 1850 1850
+12027 1 100 500 1900 1900
+12028 1 100 500 1950 1950
+12029 1 100 500 2000 2000
+12030 1 100 500 2050 2050
+12031 1 100 500 2100 2100
+12032 1 100 500 2150 2150
+12033 1 100 500 2200 2200
+12034 1 100 500 2250 2250
+12035 1 100 500 2300 2300
+12036 1 100 500 2350 2350
+12037 1 100 500 2400 2400
+12038 1 100 500 2450 2450
+12039 1 100 500 2500 2500
+12040 1 100 500 2550 2550
+12041 1 100 500 2600 2600
+12042 1 100 500 2650 2650
+12043 1 100 500 2700 2700
+12044 1 100 500 2750 2750
+12045 1 100 500 2800 2800
+12046 1 100 500 2850 2850
+12047 1 100 500 2900 2900
+12048 1 100 500 2950 2950
+12049 1 100 500 3000 3000
+12050 1 100 500 3050 3050
+12051 1 100 500 3100 3100
+12052 1 100 500 3150 3150
+12053 1 100 500 3200 3200
+12054 1 100 500 3250 3250
+12055 1 100 500 3300 3300
+12056 1 100 500 3350 3350
+12057 1 100 500 3400 3400
+12058 1 100 500 3450 3450
+12059 1 100 500 3500 3500
+12060 1 100 500 3550 3550
+12061 1 100 500 3600 3600
+12062 1 100 500 3650 3650
+12063 1 100 500 3700 3700
+12064 1 100 500 3750 3750
+12065 1 100 500 3800 3800
+12066 1 100 500 3850 3850
+12067 1 100 500 3900 3900
+12068 1 100 500 3950 3950
+12069 1 100 500 4000 4000
+12070 1 100 500 4050 4050
+12071 1 100 500 4100 4100
+12072 1 100 500 4150 4150
+12073 1 100 500 4200 4200
+12074 1 100 500 4250 4250
+12075 1 100 500 4300 4300
+12076 1 100 500 4350 4350
+12077 1 100 500 4400 4400
+12078 1 100 500 4450 4450
+12079 1 100 500 4500 4500
+12080 1 100 500 4550 4550
+12081 1 100 500 4600 4600
+12082 1 100 500 4650 4650
+12083 1 100 300 4650 4450
+12084 1 100 100 4650 4250
+~
+#SHOPS
+#12017
+12014
+12015
+12016
+12017
+0
+0.6
+1.25
+17
+19
+8
+0
+0
+%s You don't have that!~
+%s I don't have that!~
+%s Try somewhere else.~
+%s Sorry, I don't have that much gold!~
+%s You want something, you have to pay for it.~
+%s Here's %d gold for your trouble.~
+%s That'll be %d gold.~
+1
+0
+12017
+0
+12032
+8
+20
+0
+0
+#12020
+12003
+12018
+12019
+12020
+0
+0.7
+1.25
+19
+17
+8
+0
+0
+%s You don't seem to have that on you Sugar.~
+%s I don't have anything like that Sweetie.~
+%s You'll have to go see someone else about that.~
+%s Sorry, I just don't carry that much gold with me.~
+%s Sorry Sweetheart, you can't afford that.~
+%s Here's %d gold for your trouble.~
+%s Thank you Sweetheart.~
+1
+0
+12020
+0
+12017
+8
+20
+0
+0
+#12033
+12027
+12028
+12029
+12030
+0
+0.7
+1.25
+5
+6
+7
+8
+0
+%s You can't sell what you ain't got.~
+%s I just ain't got it.~
+%s Try somebody who cares.~
+%s Sorry, but I just can't afford it right now.~
+%s Be nice if you had the cash, freak.~
+%s Here's %d gold for your trouble.~
+%s That'll be %d gold.~
+0
+0
+12033
+0
+12081
+8
+20
+0
+0
+#12034
+12031
+12032
+12033
+12034
+0
+0.7
+1.25
+11
+9
+0
+0
+0
+%s You can't sell what you ain't got.~
+%s I just ain't got it.~
+%s Try somebody who cares.~
+%s Sorry, but I just can't afford it right now.~
+%s Be nice if you had the cash, freak.~
+%s Here's %d gold for your trouble.~
+%s That'll be %d gold.~
+0
+0
+12034
+0
+12080
+8
+20
+0
+0
+#12039
+12036
+12037
+12038
+12039
+0
+0.65
+1.25
+11
+9
+8
+0
+0
+%s Next you'll try to sell me air!~
+%s Oh go away, I don't have that.~
+%s Try somebody who cares.~
+%s What do you think I am?  A gold mine?~
+%s Be nice if you had the cash, freak.~
+%s Here's %d gold for your trouble.~
+%s That'll be %d gold.~
+0
+0
+12039
+0
+12079
+8
+20
+0
+0
+#ZONE
+#12000
+Seaside~
+12100 30 2
+* AUTHOR: Stormy aka Sandy Spitz
+*                      Seaside is a port city beyond the Sherwood ferry crossing.
+*                      Room #1082 should be connected to Room #31010
+*                      The change should be an exit 'west' from #31010 to #1082
+M 0     12002     20     12000    Guard at Gate
+E 1     12002     99     16    short sword
+M 0     12002     20     12000    Guard at Gate
+E 1     12002     99     16    short sword
+M 0     12002     20     12000    Guard at Gate
+E 1     12002     99     16    short sword
+M 0     12002     20     12000    Guard at Gate
+E 1     12002     99     16    short sword
+M 0     12005     4     12001    Drunk Sailor
+G 1     12004     99          mug of whiskey
+M 0     12006     2     12001    Sailor
+M 0     12001     6     12001    Pigeon
+M 0     12022     2     12002    Leatherworker
+M 0     12003     6     12002    Cat
+M 0     12012     5     12002    Dog
+M 0     12003     6     12004    Cat
+M 0     12008     5     12004    Streetcleaner
+E 1     12006     99     16    pushbroom
+G 2     12007     99          trash container
+M 0     12005     4     12004    Drunk Sailor
+G 1     12004     99          mug of whiskey
+M 0     12007     4     12005    Thug
+E 1     12005     99     16    sap
+M 0     12013     4     12005    Pig
+M 0     12014     2     12005    Pigherder
+E 1     12013     99     16    crook
+M 0     12019     1     12006    Lout
+M 0     12016     5     12006    Rat
+M 0     12016     5     12006    Rat
+M 0     12007     4     12007    Thug
+E 1     12005     99     16    sap
+M 0     12007     4     12007    Thug
+E 1     12005     99     16    sap
+M 0     12021     1     12008    Errand boy
+M 0     12005     4     12008    Drunk Sailor
+G 1     12004     99          mug of whiskey
+M 0     12002     20     12010    Guard
+E 1     12002     99     16    short sword
+M 0     12004     3     12010    Mercenary
+E 1     12000     99     16    claymore
+E 2     12012     99     17    shield
+M 0     12015     5     12010    Old Man
+M 0     12015     5     12010    Old Man
+M 0     12008     5     12011    Streetcleaner
+E 1     12006     99     16    pushbroom
+G 2     12007     99          trash container
+M 0     12026     5     12012    Maid
+G 1     12022     99          feather duster
+M 0     12009     20     12013    Citizen
+M 0     12003     6     12013    Cat
+M 0     12010     6     12014    Crier
+M 0     12012     5     12014    Dog
+M 0     12014     2     12015    Pigherder
+E 1     12013     99     16    crook
+M 0     12013     4     12015    Pig
+M 0     12013     4     12015    Pig
+M 0     12013     4     12015    Pig
+M 0     12008     5     12016    Streetcleaner
+E 1     12006     99     16    pushbroom
+G 2     12007     99          trash container
+M 0     12020     1     12017    Doris
+G 1     12003     999
+G 2     12018     999
+G 3     12019     999
+G 4     12020     999
+M 0     12024     15     12017    Torvish Citizen
+M 0     12011     6     12018    Peacekeeper
+E 1     12009     99     5    breastplate
+E 2     12010     99     7    greaves
+E 3     12011     99     10    arms
+M 0     12036     1     12018    Peacock
+M 0     12009     6     12019    Citizen
+M 0     12009     6     12019    Citizen
+M 0     12010     2     12019    Crier
+M 0     12012     5     12019    Dog
+M 0     12015     5     12020    Old Man
+M 0     12011     6     12021    Peacekeeper
+E 1     12009     99     5    breastplate
+E 2     12010     99     7    greaves
+E 3     12011     99     10    arms
+M 0     12001     6     12021    Pigeon
+M 0     12001     6     12021    Pigeon
+M 0     12024     4     12022    Torvish Citizen
+M 0     12038     4     12022    Squirrel
+M 0     12007     4     12023    Thug
+E 1     12005     99     16    sap
+M 0     12005     4     12023    Drunk Sailor
+G 1     12004     99          mug of whiskey
+M 0     12006     2     12023    sailor
+M 0     12037     4     12025    Bunny
+M 0     12038     4     12025    Squirrel
+M 0     12031     1     12026    Badger
+M 0     12012     5     12026    Dog
+M 0     12011     6     12027    Peacekeeper
+E 1     12009     99     5    breastplate
+E 2     12010     99     7    greaves
+E 3     12011     99     10    arms
+M 0     12004     3     12027    Mercenary
+E 1     12000     99     16    claymore
+E 2     12012     99     17    shield
+M 0     12018     1     12028    Gloria
+M 0     12002     20     12029    Guard
+E 1     12002     99     16    short sword
+M 0     12002     20     12029    Guard
+E 1     12002     99     16    short sword
+M 0     12008     5     12029    Streetcleaner
+E 1     12006     99     16    pushbroom
+G 2     12007     99          trash container
+M 0     12009     6     12030    Citizen
+M 0     12016     5     12030    Rat
+M 0     12015     5     12031    Old Man
+M 0     12003     6     12031    Cat
+M 0     12017     1     12032    Shawnee
+G 1     12014     99
+G 2     12015     99
+G 3     12016     99
+G 4     12017     99
+M 0     12012     5     12032    Dog
+M 0     12010     2     12033    Crier
+M 0     12002     20     12034    Guard
+E 1     12002     99     16    short sword
+M 0     12002     20     12034    Guard
+E 1     12002     99     16    short sword
+M 0     12015     5     12035    Old Man
+M 0     12024     4     12035    Torvish Citizen
+M 0     12001     6     12035    Pigeon
+M 0     12016     5     12036    Rat
+M 0     12004     3     12037    Mercenary
+E 1     12000     99     16    claymore
+E 2     12012     99     17    shield
+M 0     12029     6     12038    Trinist
+M 0     12011     6     12039    Peacekeeper
+E 1     12009     99     5    breastplate
+E 2     12010     99     7    greaves
+E 3     12011     99     10    arms
+M 0     12011     6     12039    Peacekeeper
+E 1     12009     99     5    breastplate
+E 2     12010     99     7    greaves
+E 3     12011     99     10    arms
+M 0     12025     2     12041    Torvish Ambassador
+E 1     12021     0     13    sash
+M 0     12029     6     12045    Trinist
+M 0     12029     6     12045    Trinist
+M 0     12011     6     12046    Peacekeeper
+E 1     12009     99     5    breastplate
+E 2     12010     99     7    greaves
+E 3     12011     99     10    arms
+M 0     12026     3     12049    Maid
+G 1     12022     99          feather duster
+M 0     12027     1     12050    Ginger
+E 1     12023     0     21    spectacles
+E 2     12024     99     16    rolling pin
+M 0     12026     3     12050    Maid
+G 1     12022     99          feather duster
+M 0     12030     2     12052    Stable boy
+M 0     12030     2     12053    Stable boy
+M 0     12032     1     12055    Head Priest
+E 1     12026     0     5    robe of office
+M 0     12029     6     12056    Trinist
+M 0     12029     6     12056    Trinist
+M 0     12029     6     12056    Trinist
+M 0     12028     1     12057    Master Trinist
+E 1     12025     0     6    hat
+M 0     12035     1     12059    Ghoul
+E 1     12035     0     16    bloody dagger
+M 0     12026     3     12060    Maid
+G 1     12022     99          feather duster
+M 0     12000     1     12061    Jojo
+E 1     12001     0     3    blue cloak
+M 0     12024     4     12062    Torvish Citizen
+M 0     12025     2     12062    Torvish Ambassador
+E 1     12021     0     13    sash
+M 0     12024     4     12063    Torvish Citizen
+M 0     12001     6     12063    Pigeon
+X 0     404     12065          Remove old pc-imm board
+O 0     404     1     12065    Pc-Immortal board
+X 0     401     12066          Remove old Pc-Pc board
+O 0     401     99     12066    Pc-Pc Board
+M 0     12037     4     12067    Bunny
+M 0     12001     6     12067    Pigeon
+M 0     12009     6     12068    Citizen
+M 0     12009     6     12068    Citizen
+M 0     12008     5     12069    Streetcleaner
+E 1     12006     99     16    pushbroom
+G 2     12007     99          trash container
+M 0     12037     4     12070    Bunny
+M 0     12016     5     12070    Rat
+M 0     12009     6     12071    Citizen
+M 0     12038     4     12071    Squirrel
+M 0     12002     20     12072    Guard
+E 1     12002     99     16    short sword
+M 0     12003     6     12072    Cat
+M 0     12003     6     12073    Cat
+M 0     12038     4     12073    Squirrel
+M 0     12037     4     12076    Bunny
+M 0     12022     2     12077    Leather worker
+M 0     12023     1     12078    Leather Dyer
+M 0     12039     1     12079    Saori
+G 1     12036     99
+G 2     12037     99
+G 3     12038     99
+G 4     12039     99
+M 0     12034     1     12080    Deller
+G 1     12031     99
+G 2     12032     99
+G 3     12033     0
+G 4     12034     0
+M 0     12033     1     12081    Point
+G 1     12027     99
+G 2     12028     99
+G 3     12029     0
+G 4     12030     0
+S

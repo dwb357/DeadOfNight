@@ -1025,7 +1025,7 @@ a gold and silver belt~
 A fine belt has been carelessly left here.
 ~
 ~
-12 65 2049 1073741972
+12 65 2049 1073742228
 0 0 0 0
 6 8000 1500
 A
@@ -1051,7 +1051,7 @@ a strange orb~
 A strange glowing orb lies here.
 ~
 ~
-1 67 81921 4
+1 67 81921 260
 0 0 -1 0
 2 5000 1000
 A
@@ -1175,9 +1175,9 @@ A tasty seed cake has been left here.
 12 0 0 0
 2 40 10
 #3268
-horde coins gold lone~
-a horde of gold~
-A horde of gold
+hoard coins gold lone~
+a hoard of gold~
+A hoard of gold
 ~
 ~
 20 0 1 0
@@ -1204,7 +1204,7 @@ Glamdring the elven sword~
 A finely crafted sword with a jeweled hilt lies on the ground here.
 ~
 ~
-5 65 8193 1090519196
+5 65 8193 1090519964
 0 4 6 3
 10 24000 12000
 A
@@ -1255,7 +1255,7 @@ a gnarled staff~
 A staff of gnarled oak lays here.
 ~
 ~
-5 64 8193 134218238
+5 64 8193 134218750
 0 4 10 4
 20 200000 50000
 A
@@ -1294,7 +1294,7 @@ a crystal amulet~
 An amulet made of a small crystal has been dropped here.
 ~
 ~
-12 67 5 16777406
+12 67 5 16778174
 0 0 0 0
 3 20000 15000
 A
@@ -1318,7 +1318,7 @@ a grey alloy shield~
 A shield made of a strange alloy has been left here.
 ~
 ~
-12 65 513 16777249
+12 65 513 16777315
 5 5 0 0
 15 20000 10000
 A

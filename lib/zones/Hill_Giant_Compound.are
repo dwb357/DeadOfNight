@@ -561,7 +561,7 @@ a long sword~
 A long sword has been left here.
 ~
 ~
-5 0 8193 0
+5 0 8193 65
 0 1 8 3
 6 250 35
 #3904
@@ -626,7 +626,7 @@ a two-handed sword~
 A two-handed sword lies here
 ~
 ~
-5 536870912 8193 0
+5 536870912 8193 73
 0 3 5 3
 30 850 150
 #3911
@@ -755,7 +755,7 @@ a ring of protection~
 A small gold ring lies here.
 ~
 ~
-11 65 3 14
+11 65 3 958
 0 0 0 0
 1 20000 5000
 A
@@ -770,7 +770,7 @@ a cloak of protection~
 A grey cloak lies in a pile on the ground here.
 ~
 ~
-11 65 9 14
+11 65 9 958
 0 0 0 0
 1 20000 50000
 A
@@ -785,7 +785,7 @@ a dwarven hammer~
 A large hammer sits on the floor here.
 ~
 ~
-5 0 8193 477
+5 0 8193 989
 0 3 5 6
 10 5000 5000
 A
