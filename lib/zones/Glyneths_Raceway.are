@@ -286,16 +286,14 @@ racing whip~
 a braided leather racing whip~
 A braided leather racing whip lies here, coiled up on the ground. 
 ~
-use~
+racing whip~
 5 33554434 24577 369
 0 3 3 2
-0 200000 120000
-A
-46 1
+0 20000 12000
 A
 2 2
 L
-75
+25
 #10052
 diamond chain~
 a chain of black diamonds~
