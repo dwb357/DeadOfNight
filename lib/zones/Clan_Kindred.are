@@ -1,49 +1,3 @@
-#MOBILES
-#30600
-kindred receptionist tragoth ~
-Tragoth~
-Tragoth is standing here.
-~
-A nice little receptionist waiting to help you in your chambers.
-~
-65538 1107296256 -1000 A 0
-1 20 20 1d4 1d3
--1 10000 0 51
-7 7 5 0 2048 0
-P
-receptionist -limited=25 -guild=4
-S
-
-~
-F
-
-~
-#OBJECTS
-#30600
-kindred faq charter~
-the Kindred charter~
-A dark tome, bearing the mark of the Kindred is here.
-~
-use~
-12 0 1 0
-0 0 0 0
-5 1 1
-P
-book
-#30601
-kindred clan board~
-a piece of dried human skin~
-There is a large piece of dried human skin hanging here on the wall.
-~
-use~
-24 0 0 0
-0 0 0 0
-0 0 0
-E
-kindred clan board~
-~
-P
-board -guild=4 -remove=6 -read=1 -write=1
 #ROOMS
 #30600
 A secret passage~
@@ -72,14 +26,14 @@ possibly be?  You start to fill dizzy the longer you stay here.  Better
 turn back now before you lose consciousness.
 ~
 0 513 0
-D2
-~
-~
-0 0 30600
 D0
 ~
 ~
 0 0 30624
+D2
+~
+~
+0 0 30600
 S
 #30602
 Lost in the Catacombs~
@@ -95,18 +49,6 @@ D0
 ~
 ~
 0 0 30641
-D4
-~
-~
-0 0 30624
-D5
-~
-~
-0 0 30624
-D3
-~
-~
-0 0 30639
 D1
 ~
 ~
@@ -115,6 +57,18 @@ D2
 ~
 ~
 0 0 30638
+D3
+~
+~
+0 0 30639
+D4
+~
+~
+0 0 30624
+D5
+~
+~
+0 0 30624
 S
 #30604
 The Kindred's Underground Fortress~
@@ -133,7 +87,7 @@ D2
 D4
 ~
 ~
-3 0 30602
+0 0 30602
 S
 #30605
 Southern Wall~
@@ -160,14 +114,14 @@ You kick a small peeble off the stairs as you climb down into the
 darkness.....you never hear it hit the bottom.
 ~
 0 513 0
-D5
-~
-~
-0 0 30607
 D4
 ~
 ~
 2 0 30605
+D5
+~
+~
+0 0 30607
 S
 #30607
 Spiral-Staircase~
@@ -276,14 +230,14 @@ D1
 ~
 ~
 0 0 30632
-D3
-~
-~
-0 0 30618
 D2
 ~
 ~
 0 0 30633
+D3
+~
+~
+0 0 30618
 D4
 ~
 ~
@@ -315,6 +269,10 @@ D2
 ~
 ~
 0 0 30635
+D3
+~
+~
+0 0 30632
 D4
 ~
 ~
@@ -323,10 +281,6 @@ D5
 ~
 ~
 0 0 30618
-D3
-~
-~
-0 0 30632
 S
 #30619
 Lost in the Catacombs~
@@ -338,6 +292,14 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
+D0
+~
+~
+0 0 30625
+D1
+~
+~
+0 0 30621
 D2
 ~
 ~
@@ -346,14 +308,6 @@ D3
 ~
 ~
 0 0 30620
-D1
-~
-~
-0 0 30621
-D0
-~
-~
-0 0 30625
 D4
 ~
 ~
@@ -373,22 +327,22 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
-D1
-~
-~
-0 0 30619
-D3
-~
-~
-0 0 30621
-D2
-~
-~
-0 0 30626
 D0
 ~
 ~
 0 0 30624
+D1
+~
+~
+0 0 30619
+D2
+~
+~
+0 0 30626
+D3
+~
+~
+0 0 30621
 D4
 ~
 ~
@@ -408,6 +362,10 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
+D0
+~
+~
+0 0 30622
 D1
 ~
 ~
@@ -416,22 +374,18 @@ D2
 ~
 ~
 0 0 30622
-D5
-~
-~
-0 0 30635
 D3
 ~
 ~
 0 0 30619
-D0
-~
-~
-0 0 30622
 D4
 ~
 ~
 0 0 30621
+D5
+~
+~
+0 0 30635
 S
 #30622
 Lost in the Catacombs~
@@ -446,24 +400,20 @@ way to go quickly before  you suffocate.
 D0
 ~
 ~
-0 0 30621
-D2
-~
-~
-0 0 30623
+0 0 30622
 D1
 ~
 ~
 0 0 30626
+D2
+~
+~
+0 0 30623
 D3
 ~
 ~
 0 0 30627
 D4
-~
-~
-0 0 30622
-D0
 ~
 ~
 0 0 30622
@@ -482,14 +432,18 @@ D0
 ~
 ~
 0 0 30622
-D3
+D1
 ~
 ~
-0 0 30625
+0 0 30624
 D2
 ~
 ~
 0 0 30623
+D3
+~
+~
+0 0 30625
 D4
 ~
 ~
@@ -498,10 +452,6 @@ D5
 ~
 ~
 0 0 30623
-D1
-~
-~
-0 0 30624
 S
 #30624
 Lost in the Catacombs~
@@ -513,27 +463,27 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
-D3
-~
-~
-0 0 30623
-D1
-~
-~
-0 0 30625
 D0
 ~
 ~
 0 0 30626
+D1
+~
+~
+0 0 30625
 D2
 ~
 ~
 0 0 30601
-D5
+D3
+~
+~
+0 0 30623
+D4
 ~
 ~
 0 0 30624
-D4
+D5
 ~
 ~
 0 0 30624
@@ -552,10 +502,6 @@ D0
 ~
 ~
 0 0 30627
-D3
-~
-~
-0 0 30624
 D1
 ~
 ~
@@ -564,6 +510,10 @@ D2
 ~
 ~
 0 0 30619
+D3
+~
+~
+0 0 30624
 D4
 ~
 ~
@@ -587,14 +537,14 @@ D0
 ~
 ~
 0 0 30620
-D2
-~
-~
-0 0 30624
 D1
 ~
 ~
 0 0 30627
+D2
+~
+~
+0 0 30624
 D3
 ~
 ~
@@ -618,22 +568,22 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
-D2
-~
-~
-0 0 30625
 D0
 ~
 ~
 0 0 30619
-D3
-~
-~
-0 0 30626
 D1
 ~
 ~
 0 0 30622
+D2
+~
+~
+0 0 30625
+D3
+~
+~
+0 0 30626
 D4
 ~
 ~
@@ -653,6 +603,10 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
+D0
+~
+~
+0 0 30637
 D1
 ~
 ~
@@ -661,22 +615,18 @@ D2
 ~
 ~
 0 0 30642
-D5
-~
-~
-0 0 30635
-D4
-~
-~
-0 0 30628
-D0
-~
-~
-0 0 30637
 D3
 ~
 ~
 0 0 30628
+D4
+~
+~
+0 0 30628
+D5
+~
+~
+0 0 30635
 S
 #30629
 Lost in the Catacombs~
@@ -688,10 +638,6 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
-D3
-~
-~
-0 0 30638
 D0
 ~
 ~
@@ -704,6 +650,10 @@ D2
 ~
 ~
 0 0 30640
+D3
+~
+~
+0 0 30638
 D4
 ~
 ~
@@ -723,14 +673,6 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
-D2
-~
-~
-0 0 30631
-D3
-~
-~
-0 0 30633
 D0
 ~
 ~
@@ -739,6 +681,14 @@ D1
 ~
 ~
 0 0 30630
+D2
+~
+~
+0 0 30631
+D3
+~
+~
+0 0 30633
 D4
 ~
 ~
@@ -762,6 +712,10 @@ D0
 ~
 ~
 0 0 30630
+D1
+~
+~
+0 0 30632
 D2
 ~
 ~
@@ -770,10 +724,6 @@ D3
 ~
 ~
 0 0 30634
-D1
-~
-~
-0 0 30632
 D4
 ~
 ~
@@ -797,26 +747,26 @@ D0
 ~
 ~
 0 0 30631
-D3
-~
-~
-0 0 30617
-D5
-~
-~
-0 0 30638
-D2
-~
-~
-0 0 30630
 D1
 ~
 ~
 0 0 30631
+D2
+~
+~
+0 0 30630
+D3
+~
+~
+0 0 30617
 D4
 ~
 ~
 0 0 30632
+D5
+~
+~
+0 0 30638
 S
 #30633
 Lost in the Catacombs~
@@ -828,27 +778,23 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
-D2
+D0
 ~
 ~
-0 0 30634
+0 0 30633
 D1
 ~
 ~
 0 0 30630
+D2
+~
+~
+0 0 30634
 D3
 ~
 ~
 0 0 30635
-D0
-~
-~
-0 0 30617
 D4
-~
-~
-0 0 30633
-D0
 ~
 ~
 0 0 30633
@@ -867,14 +813,14 @@ D0
 ~
 ~
 0 0 30633
-D2
-~
-~
-0 0 30617
 D1
 ~
 ~
 0 0 30631
+D2
+~
+~
+0 0 30617
 D3
 ~
 ~
@@ -898,22 +844,22 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
-D2
-~
-~
-0 0 30636
-D1
-~
-~
-0 0 30633
-D4
-~
-~
-0 0 30621
 D0
 ~
 ~
 0 0 30618
+D1
+~
+~
+0 0 30633
+D2
+~
+~
+0 0 30636
+D4
+~
+~
+0 0 30621
 S
 #30636
 Lost in the Catacombs~
@@ -929,14 +875,14 @@ D0
 ~
 ~
 0 0 30636
-D2
-~
-~
-0 0 30618
 D1
 ~
 ~
 0 0 30634
+D2
+~
+~
+0 0 30618
 D3
 ~
 ~
@@ -960,19 +906,15 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
-D1
-~
-~
-0 0 30638
 D0
 ~
 ~
 0 0 30642
-D5
+D1
 ~
 ~
-0 0 30637
-D4
+0 0 30638
+D2
 ~
 ~
 0 0 30637
@@ -980,7 +922,11 @@ D3
 ~
 ~
 0 0 30639
-D2
+D4
+~
+~
+0 0 30637
+D5
 ~
 ~
 0 0 30637
@@ -995,10 +941,18 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
+D0
+~
+~
+0 0 30638
 D1
 ~
 ~
 0 0 30629
+D2
+~
+~
+0 0 30638
 D3
 ~
 ~
@@ -1008,14 +962,6 @@ D4
 ~
 0 0 30632
 D5
-~
-~
-0 0 30638
-D0
-~
-~
-0 0 30638
-D2
 ~
 ~
 0 0 30638
@@ -1034,14 +980,14 @@ D0
 ~
 ~
 0 0 30640
-D2
-~
-~
-0 0 30629
 D1
 ~
 ~
 0 0 30642
+D2
+~
+~
+0 0 30629
 D3
 ~
 ~
@@ -1065,22 +1011,6 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
-D3
-~
-~
-0 0 30641
-D2
-~
-~
-0 0 30639
-D5
-~
-~
-0 0 30630
-D4
-~
-~
-0 0 30640
 D0
 ~
 ~
@@ -1089,6 +1019,22 @@ D1
 ~
 ~
 0 0 30640
+D2
+~
+~
+0 0 30639
+D3
+~
+~
+0 0 30641
+D4
+~
+~
+0 0 30640
+D5
+~
+~
+0 0 30630
 S
 #30641
 Lost in the Catacombs~
@@ -1100,30 +1046,30 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
-D3
-~
-~
-0 0 30628
-D2
-~
-~
-0 0 30602
-D1
-~
-~
-0 0 30640
-D5
-~
-~
-0 0 30633
-D4
-~
-~
-0 0 30641
 D0
 ~
 ~
 0 0 30638
+D1
+~
+~
+0 0 30640
+D2
+~
+~
+0 0 30602
+D3
+~
+~
+0 0 30628
+D4
+~
+~
+0 0 30641
+D5
+~
+~
+0 0 30633
 S
 #30642
 Lost in the Catacombs~
@@ -1135,14 +1081,22 @@ directions and a ladder in the middle of the room.  Better decide which
 way to go quickly before  you suffocate.
 ~
 0 521 0
-D2
-~
-~
-0 0 30637
 D0
 ~
 ~
 0 0 30628
+D1
+~
+~
+0 0 30637
+D2
+~
+~
+0 0 30639
+D3
+~
+~
+0 0 30639
 D4
 ~
 ~
@@ -1151,18 +1105,6 @@ D5
 ~
 ~
 0 0 30642
-D3
-~
-~
-0 0 30639
-D2
-~
-~
-0 0 30639
-D1
-~
-~
-0 0 30637
 S
 #30643
 Intersection in Sewers of Tyrsis~
@@ -1184,6 +1126,67 @@ D2
 ~
 0 0 4760
 S
+#MOBILES
+#30600
+kindred receptionist tragoth ~
+Tragoth~
+Tragoth is standing here.
+~
+A nice little receptionist waiting to help you in your chambers.
+~
+65538 1107296256 -1000 A 0
+1 20 20 1d4 1d3
+-1 10000 0 51
+7 7 5 0 2048 0
+P
+receptionist -limited=25 -guild=4
+S
+
+~
+F
+
+~
+#OBJECTS
+#30600
+kindred faq charter~
+the Kindred charter~
+A dark tome, bearing the mark of the Kindred is here.
+~
+use~
+12 0 1 0
+0 0 0 0
+5 1 1
+P
+book
+#30601
+kindred clan board~
+a piece of dried human skin~
+There is a large piece of dried human skin hanging here on the wall.
+~
+use~
+24 0 0 0
+0 0 0 0
+0 0 0
+E
+kindred clan board~
+~
+P
+board -guild=4 -remove=6 -read=1 -write=1
+#ZONE
+#30600
+kindred clan hall~
+30699 30 2
+* AUTHOR: dracula
+*                      Kindred clan hall
+M 0     30600     1     30613    Receptionist   COST: 10 mil + 40 mil (-20% rent)= 50 mil
+D 0     30600     2     1    S. Door; Clan hall entrance; Closed
+D 0     30643     0     1    N. Door; Clan hall entrance; Closed; Hidden; Cost 25 mil
+D 0     30605     5     1    Inner Statue door; Down; Closed; Hidden; Cost 25mil
+D 0     30606     4     1    Inner Statue door, Up; Closed
+O 0     30601     1     30609    Kindred clan board;Cost 1Mil
+*                      Total cost: 76 mil at present time.
+S
+#SHOPS
 #LAYOUT
 30600 1 759 332 809 382
 30601 1 671 332 721 382
@@ -1225,17 +1228,3 @@ S
 30642 1 207 453 257 503
 30643 1 834 332 884 382
 ~
-#ZONE
-#30600
-kindred clan hall~
-30699 30 2
-* AUTHOR: dracula
-*                      Kindred clan hall
-M 0     30600     1     30613    Receptionist   COST: 10 mil + 40 mil (-20% rent)= 50 mil
-D 0     30600     2     1    S. Door; Clan hall entrance; Closed
-D 0     30643     0     1    N. Door; Clan hall entrance; Closed; Hidden; Cost 25 mil
-D 0     30605     5     1    Inner Statue door; Down; Closed; Hidden; Cost 25mil
-D 0     30606     4     1    Inner Statue door, Up; Closed
-O 0     30601     1     30609    Kindred clan board;Cost 1Mil
-*                      Total cost: 76 mil at present time.
-S
