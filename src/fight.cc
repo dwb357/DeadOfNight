@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/07 08:30:41 $
-*  $Revision: 1.74 $
+*  $Date: 1996/04/11 02:15:43 $
+*  $Revision: 1.75 $
 */
 
 #include "config.h"
@@ -3036,7 +3036,7 @@ int WeaponCheck(struct char_data *ch, struct char_data *v,
     return(dam);
   } else {
     if (IS_NPC(ch)) {
-      return (GET_MAX_LEVEL(ch) > (3*Immunity)+1) ? dam : IMMUNE_DAMAGE(dam);
+      return (GET_MAX_LEVEL(ch) > (10*Immunity)+1) ? dam : IMMUNE_DAMAGE(dam);
     } else {
       total = 0;
       if (!wpn)
