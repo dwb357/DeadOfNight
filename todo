@@ -16,6 +16,7 @@ fight.cc - int WeaponCheck
 
 -group spell targeting - should require to be master or actually grouped/
 not just following.
+--committed 10/1/2001
 
 -clan board breaking - handwavey reason of autorented imms/holding it.
 
@@ -32,6 +33,7 @@ initiator of combat
 ways?)
 
 -riddle/imm - crash (dont really know how)
+--committed 10/1/2001
 
 -range attacks causing corpses to chase ... means they dont disapear on
 sunrise.
@@ -62,3 +64,4 @@ single paged lot, would make better sense to page seperately if possible.
 without stuffing up how it was just fixed.
 
 -Fix room_saver mud crash.
+-- commited 10/1/2001
