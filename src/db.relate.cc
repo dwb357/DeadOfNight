@@ -179,7 +179,7 @@ void raw_equip(char_data* ch, obj_data* obj, int pos)
 
     ch->armor -= apply_ac(obj);
 
-    for(j=0; j<MAX_OBJ_AFFECT; j++)
+    for(j=0; j<obj->affected.size(); j++)
 	ch->affect_modify(obj->affected[j].location,
 			  obj->affected[j].modifier, 0, TRUE);
 

@@ -7,21 +7,6 @@
 
 #include "XMLTranscode.h"
 
-static void DumpNode(const DOMNode* node, int indent = 0)
-{
-    XMLTranscode	name(node->getNodeName());
-    XMLTranscode	value(node->getNodeValue());
-
-    for(int i = 0 ; i < indent ; ++i)
-	putchar(' ');
-
-    printf("name='%s' type=%d\n",
-	   name.c_str(), node->getNodeType());
-
-    for(node = node->getFirstChild() ; node ; node = node->getNextSibling())
-	DumpNode(node, indent + 2);
-}
-
 XMLParser::XMLParser(void)
 {
     // Instantiate the DOM parser.
@@ -53,6 +38,7 @@ XMLParser::~XMLParser(void)
 DOMDocument* XMLParser::parse(const char* fileName, const char* rootType)
 {
     DOMDocument*	document = NULL;
+    std::string		error;
 
     parser->resetDocumentPool();
 
@@ -105,6 +91,12 @@ DOMDocument* XMLParser::parse(const char* fileName, const char* rootType)
     if(SawError())
 	return NULL;
 
+    if(error != "")
+    {
+	SetError(error);
+	return NULL;
+    }
+
     if(document)
     {
 	if(rootType)
@@ -135,53 +127,5 @@ DOMDocument* XMLParser::parse(const char* fileName, const char* rootType)
     }
 
     return document;
-}
-
-// ---------------------------------------------------------------------------
-//  MyHandlers: Overrides of the DOM ErrorHandler interface
-// ---------------------------------------------------------------------------
-bool XMLParser::handleError(const DOMError& domError)
-{
-    std::string	mesg;
-
-#if 0
-    DOMLocator*		loc = domError.getLocation();
-    const XMLCh*	uri = loc ? loc->getURI() : NULL;
-
-    if(uri)
-    {
-	mesg += XMLTranscode(uri).c_str();
-	mesg += ":";
-	mesg += loc->getLineNumber();
-
-	switch(domError.getSeverity())
-	{
-	case DOMError::DOM_SEVERITY_WARNING:
-	    mesg += ": Warning: ";
-	    break;
-
-	case DOMError::DOM_SEVERITY_ERROR:
-	    mesg += ": Error: ";
-	    break;
-
-	default:
-	    mesg += ": Fatal: ";
-	    break;
-	}
-    }
-#endif
-
-    if(domError.getMessage())
-	mesg += XMLTranscode(domError.getMessage()).c_str();
-
-    if(error == "")
-	error = mesg;
-
-    return domError.getSeverity() == DOMError::DOM_SEVERITY_WARNING;
-}
-
-void XMLParser::resetErrors()
-{
-    error = "";
 }
 

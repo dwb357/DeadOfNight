@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/29 13:53:56 $
-*  $Revision: 1.94 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -49,9 +49,6 @@
 #include "CAliases.h"
 #include "util_num.h"
 
-#include "CTaggedFile.h"
-#include "CTaggedFactory.h"
-
 #define PROMPT_DELAY		3
 
 /* globals */
@@ -75,8 +72,6 @@ void queue_mobile_activity(char_data* mob);
 int next_mobile_activity(char_data* mob);
 
 void ComputeExp(char_data* mob);
-
-DEFINE_CLASS(char_data);
 
 char_data*      FindChar(GAMEDATA id) {
     return dynamic_cast<char_data*>(game_data::FindGame(id));
@@ -812,36 +807,20 @@ void char_data::clear(void) {
 }
 
 
-char_data::char_data(bool stack)
-        : game_data(stack),
-MTaggedObject("char_data", this) {
+char_data::char_data(bool stack) : game_data(stack) {
     clear();
 }
 
 
 char_data::char_data(char_data *ch, bool stack)
-        : game_data(stack),
-MTaggedObject("char_data", this) {
+    : game_data(stack)
+{
     clear();
     CopyFields(ch);
 }
 
-char_data::char_data(CTaggedFile* iFile, bool stack)
-        : game_data(stack),
-MTaggedObject("char_data", this) {
-    int		vnum;
-    char_data*	proto;
-
-    vnum = iFile->ReadNumber();
-    if(vnum && (proto = make_mobile(vnum, VIRTUAL)) != 0) {
-        CopyFields(proto);
-
-        extract_char(proto);
-    }
-}
-
-
-void char_data::CopyFields(char_data* ch) {
+void char_data::CopyFields(char_data* ch) 
+{
     int i;
 
     // undo the affects of any spells the holder has
@@ -1024,16 +1003,6 @@ char_data::~char_data(void) {
 
     specials.erase(specials.begin(),specials.end());
 }
-
-int char_data::SetField(const string& iField, CTaggedFile* iFile) {
-    return 0;
-}
-
-void char_data::WriteExtra(CTaggedFile& oFile) {
-    oFile << ' ' << nr;
-}
-
-void char_data::WriteFields(CTaggedFile& oFile) {}
 
 void SetAttributes(char_data* mob) {
     int lev = GetMaxLevel(mob);

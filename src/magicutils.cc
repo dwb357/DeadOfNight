@@ -3,9 +3,9 @@
 *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/27 13:40:04 $
-*  $Revision: 1.41 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -194,10 +194,7 @@ int summon_check(char_data* ch) {
 }
 
 void identify(char_data* ch, obj_data* obj) {
-    bool found = false;
-    obj_affected_type *aff;
     time_info_data age(char_data *ch);
-    int i;
     char buf[MAX_STRING_LENGTH],
     buf2[MAX_STRING_LENGTH],
     buf3[MAX_STRING_LENGTH];
@@ -289,49 +286,52 @@ void identify(char_data* ch, obj_data* obj) {
         break;
     }
 
-    for (aff = obj->affected, i=0 ; i<MAX_OBJ_AFFECT ; aff++, i++) {
-        if((aff->location != APPLY_NONE) && (aff->modifier != 0)) {
-            if (!found) {
-                send_to_char("Can affect you as:\n\r", ch);
-                found = TRUE;
-            }
-            spell_info* applyspell;
-            snprinttype(aff->location,apply_types,buf2,sizeof(buf2));
-            switch(aff->location) {
-            case APPLY_SPELL:
-                snprintbit(aff->modifier, affected_bits, buf3,sizeof(buf3));
-                print_ch(ch, "    Affects: %s By %s\n\r", buf2, buf3);
-                break;
+    if (obj->affected.size() > 0)
+	send_to_char("Can affect you as:\n\r", ch);
 
-            case APPLY_WEAPON_SPELL:
-            case APPLY_EAT_SPELL:
-                print_ch(ch, "    Affects: %s By %s\n\r", buf2,
-                         spell_name(aff->modifier));
-                break;
+    for (unsigned int i = 0 ; i < obj->affected.size() ; i++)
+    {
+	obj_affected_type *aff = &obj->affected[i];
 
-            case APPLY_RESIST:
-            case APPLY_IMMUNE:
-            case APPLY_SUSC:
-                snprintbit(aff->modifier, immunity_names, buf3,sizeof(buf3));
-                print_ch(ch, "    Affects: %s By %s\n\r", buf2, buf3);
-                break;
+	spell_info* applyspell;
+	snprinttype(aff->location,apply_types,buf2,sizeof(buf2));
+	switch(aff->location) {
+	case APPLY_SPELL:
+	    snprintbit(aff->modifier, affected_bits, buf3,sizeof(buf3));
+	    print_ch(ch, "    Affects: %s By %s\n\r", buf2, buf3);
+	    break;
 
-	    case APPLY_RACIAL_WEAPON:
-		print_ch(ch, "    Racial Weapon: %s\n\r",
-			 race_info[aff->modifier].name);
-		break;
+	case APPLY_WEAPON_SPELL:
+	case APPLY_EAT_SPELL:
+	    print_ch(ch, "    Affects: %s By %s\n\r", buf2,
+		     spell_name(aff->modifier));
+	    break;
 
-            case APPLY_SKILL:
-                applyspell=spell_by_number((aff->modifier>>16) & 0xffff);
-                if (applyspell)
-                    print_ch(ch, "    Affects: %s %s by %d\n\r", buf2, (const char*) applyspell->name, aff->modifier & 0xffff);
-                else 
-                    print_ch(ch, "    Affects: %s no. %d by %d\n\r", buf2, (aff->modifier >> 16) & 0xffff, aff->modifier & 0xffff);
-                break;
+	case APPLY_RESIST:
+	case APPLY_IMMUNE:
+	case APPLY_SUSC:
+	    snprintbit(aff->modifier, immunity_names, buf3,sizeof(buf3));
+	    print_ch(ch, "    Affects: %s By %s\n\r", buf2, buf3);
+	    break;
 
-            default:
-                print_ch(ch, "    Affects: %s By %ld\n\r", buf2,aff->modifier);
-            }
-        }
+	case APPLY_RACIAL_WEAPON:
+	    print_ch(ch, "    Racial Weapon: %s\n\r",
+		     race_info[aff->modifier].name);
+	    break;
+
+	case APPLY_SKILL:
+	    applyspell=spell_by_number((aff->modifier>>16) & 0xffff);
+	    if (applyspell)
+		print_ch(ch, "    Affects: %s %s by %d\n\r",
+			 buf2, applyspell->name, aff->modifier & 0xffff);
+	    else 
+		print_ch(ch, "    Affects: %s no. %d by %d\n\r", 
+			 buf2, (aff->modifier >> 16) & 0xffff,
+			 aff->modifier & 0xffff);
+	    break;
+
+	default:
+	    print_ch(ch, "    Affects: %s By %ld\n\r", buf2,aff->modifier);
+	}
     }
 }

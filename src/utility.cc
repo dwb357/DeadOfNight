@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/10/31 01:25:03 $						  *
-*  $Revision: 1.190 $							  *
+*  $Author$							  *
+*  $Date$						  *
+*  $Revision$							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -2406,10 +2406,10 @@ int GetDamage(obj_data *w, char_data *ch) {
 }
 
 int GetDamBonus(obj_data *w) {
-    int j, tot=0;
+    int tot=0;
 
     /* return the damage bonus from a weapon */
-    for(j=0; j<MAX_OBJ_AFFECT; j++) {
+    for(unsigned int j=0; j<w->affected.size(); j++) {
         if (w->affected[j].location == APPLY_DAMROLL ||
                 w->affected[j].location == APPLY_HITNDAM) {
             tot += w->affected[j].modifier;
@@ -2461,7 +2461,7 @@ int GetArmor(obj_data* armor, char_data* ch) {
     else if(IS_SET(armor->wear_flags, ITEM_WEAR_OFFHAND))
         ac = armor->value[0];
 
-    for(int j = 0 ; j < MAX_OBJ_AFFECT ; j++) {
+    for(unsigned int j = 0 ; j < armor->affected.size() ; j++) {
         if (armor->affected[j].location == APPLY_AC)
             ac -= armor->affected[j].modifier;
     }

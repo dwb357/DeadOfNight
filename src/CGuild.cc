@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/31 17:30:43 $
-*  $Revision: 1.38 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -11,8 +11,6 @@
 #include "config.h"
 #include "comm.h"
 #include "CGuild.h"
-#include "CTaggedFile.h"
-#include "CTaggedFactory.h"
 #include <fstream>
 #include "utils.h"
 #include "utility.h"

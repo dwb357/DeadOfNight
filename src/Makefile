@@ -1,9 +1,9 @@
 #
 # Copr. 1994-2002 David W. Berry -- All Rights Reserved
 #
-#  $Author: dwb $
-#  $Date: 2002/10/21 21:59:43 $
-#  $Revision: 1.110 $
+#  $Author$
+#  $Date$
+#  $Revision$
 #
 
 ifndef gcc3
@@ -51,10 +51,10 @@ DB_C = \
 	util_num.cc \
 	util_str.cc \
 	CAliases.cc \
-	CTaggedFile.cc \
-	CTaggedFactory.cc \
-	MTaggedObject.cc \
-	XMLParser.cc
+	XMLDump.cc \
+	XMLErrorHandler.cc \
+	XMLParser.cc \
+	XMLWriter.cc
 
 ## all the source files we use
 FILES_c =  \
@@ -219,13 +219,17 @@ FILES_h = \
         vnum.h \
 	CAliases.h \
 	CGuild.h \
+	XMLDump.h \
+	XMLErrorHandler.h \
+	XMLParser.h \
+	XMLTranscode.h \
+	XMLWriter.h
 
 SYS_HDRS = \
-	s-aux.h \
-	s-hpux.h \
+	s-cygwin_nt-5.0.h \
+	s-darwin.h \
 	s-linux.h \
-	s-sparc.h \
-	s-ultrix.h
+	s-osf1.h
 
 ##
 DB_O =	$(addprefix $(OBJDIR),$(DB_C:.cc=.o) db.stubs.o)

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/28 00:53:08 $
-*  $Revision: 1.65 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -767,7 +767,7 @@ public:
                     obj->value[1] += 2;
             }
 
-            for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i) {
+            for(unsigned int i = 0 ; i < obj->affected.size() ; ++i) {
                 if(obj->affected[i].location == APPLY_HITNDAM)
                     obj->affected[i].modifier = (level - 50) / 20;
             }
