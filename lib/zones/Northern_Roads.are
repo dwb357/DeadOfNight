@@ -154,6 +154,10 @@ D1
 ~
 ~
 0 0 31009
+D0
+~
+~
+0 0 11392
 S
 #31011
 Inland Sea Road East of Midgaard~
@@ -1263,11 +1267,8 @@ D3
 ~
 0 0 31055
 S
-#MOBILES
-#OBJECTS
 #ZONE
 #310
 Northern Roads~
 31099 0 0
 S
-#SHOPS
