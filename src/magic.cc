@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:03:22 $
-*  $Revision: 1.165 $
+*  $Date: 2002/10/22 02:00:16 $
+*  $Revision: 1.166 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1809,8 +1809,8 @@ void spell_faerie_fire (SPELL_ARGS) {
     MakeAffect(ch, victim, 0, SPELL_FAERIE_FIRE, 10, 1,
                APPLY_AC, 10 + level, 0, APPLY_LAST);
 
-    send_to_char("You are briefly surrounded by a redish glow!\n\r",victim);
-    act("$n is briefly surrounded by a redish glow!",TRUE,victim,0,0,TO_ROOM);
+    send_to_char("You are briefly surrounded by a reddish glow!\n\r",victim);
+    act("$n is briefly surrounded by a reddish glow!",TRUE,victim,0,0,TO_ROOM);
 }
 
 void spell_faerie_fog (SPELL_ARGS) {

@@ -61,7 +61,7 @@ other people into your game.
 cases this is not abuse.  Think about the way your actions will be seen -
 if you come up to someone and slap them, or threaten them, or insult
 them, it is very possible they may decide to kill you for your actions.
-On the other hand, you are also responsible for they type of character
+On the other hand, you are also responsible for the type of character
 you create and certain characters are not appropriate for the Dead of
 Night.  A character who kills anyone who looks at them, for example, has
 probably crossed the line between role play and abuse.  USING ROLE PLAY
@@ -84,7 +84,7 @@ AS AN EXCUSE FOR ANTISOCIAL BEHAVIOR WILL NOT BE TOLERATED.
       have.
   +++ Allow your character to evolve, learn and grow.  Real people
       change with their experiences, so do pretend people!  You might
-      start out with an elf who things herself superior to all lesser
+      start out with an elf who thinks herself superior to all lesser
       races... but if a half-orc bests her in the arena or a human saves
       her life, that might change her perspective a little.  Remember
       that slow changes are more realistic than fast ones though - your
@@ -2422,7 +2422,7 @@ See Also: ARCHERY, THROW
 Type:   skill
 Class:  thief/bard
 Level:  9/47
-Syntax: throw <throw object> <target>
+Syntax: throw <object> <target>
  
   This will enable you to throw a weapon, that has a THROW flag, at a
 target in an adjacent room.  Your victim will likely be enraged and
@@ -3018,7 +3018,7 @@ attack.
 Type:   skill
 Class:  druid
 Level:  12
-Mana:   10
+Mana:   15
 Syntax: brew <type>|help
 
   Bubble, Bubble, toil and trouble; fire burn and cauldron bubble!
@@ -4186,7 +4186,7 @@ Duration: level hours (min of 10)
 
   Casting curse on a victim will reduce the victims saving throws by an
 amount proportional to the level of the caster.  On an item it makes the
-item unable to be removed or droped.
+item unable to be removed or dropped.
 
 See Also: REMOVE CURSE, BLESS
           SAVING THROWS 
@@ -4812,7 +4812,7 @@ Type:     spell
 Class:    mage
 Level:    25
 Mana:     10+4/hr
-Syntax:   cas 'stone' [<target>]
+Syntax:   cas 'stone s' [<target>]
 Duration: level hours (min of 10)
 
   Stone skin transforms the targets skin into rock like substance,
@@ -4955,15 +4955,15 @@ equip you are wearing will be put into your inventory and you have to
   NAME                LEVEL
 
  hawk                    8         
- pink ENFAN             10       
- ogre                   15       
+*pink ENFAN             10       
+*ogre                   15       
  salamander             20
- minotaur               25                   
- troglodyte             30
- troll                  35
- DROW warrior           40
- stone GOLEM            45
- master MINDFLAYER      50
+*minotaur               25                   
+*troglodyte             30
+*troll                  35
+*DROW warrior           40
+*stone GOLEM            45
+*master MINDFLAYER      50
 
 See Also: AREAAFFECT
           TREE

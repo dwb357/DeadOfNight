@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:07:20 $
+*  $Revision: 1.57 $
 ************************************************************************* */
 
 #include "system.h"
@@ -312,20 +312,18 @@ public:
 };
 
 static const PolyType PolyList[] = {
-            {"hawk", 8, MOB_FIRST_POLY
-            }
-            ,
-            {"enfan", 10, MOB_FIRST_POLY + 1},
-            {"ogre", 15, MOB_FIRST_POLY + 2},
-            {"salamander", 20, MOB_FIRST_POLY + 3},
-            {"minotaur", 25, MOB_FIRST_POLY + 4},
-            {"troglodyte", 30, MOB_FIRST_POLY + 5},
-            {"troll", 35, MOB_FIRST_POLY + 6},
-            {"drow", 40, MOB_FIRST_POLY + 7},
-            {"golem", 45, MOB_FIRST_POLY + 8},
-            {"mindflayer", 50, MOB_FIRST_POLY + 9},
-            {(const char*) 0, 0, 0},
-        };
+    {"hawk", 8, MOB_FIRST_POLY },
+    {"enfan", 10, MOB_FIRST_POLY + 1},
+    {"ogre", 15, MOB_FIRST_POLY + 2},
+    {"salamander", 20, MOB_FIRST_POLY + 3},
+    {"minotaur", 25, MOB_FIRST_POLY + 4},
+    {"troglodyte", 30, MOB_FIRST_POLY + 5},
+    {"troll", 35, MOB_FIRST_POLY + 6},
+    {"drow", 40, MOB_FIRST_POLY + 7},
+    {"golem", 45, MOB_FIRST_POLY + 8},
+    {"mindflayer", 50, MOB_FIRST_POLY + 9},
+    {0, 0, 0},
+};
 
 static byte poly_self_levels[NCLASS] = { 8, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 static SPELL_CLASS(poly_self)	poly_self_register(
