@@ -624,7 +624,7 @@ a pair of lustrous leggings~
 A lustrous pair of leggings lies here.
 ~
 ~
-11 33554501 33 107
+11 33554501 33 619
 15 15 0 0
 5 200000 50000
 A
@@ -641,7 +641,7 @@ a set of lustrous sleeves~
 A pair of lustrous sleeves lies here.
 ~
 ~
-11 33554501 257 107
+11 33554501 257 619
 15 15 0 0
 5 200000 60000
 A
@@ -660,7 +660,7 @@ a lustrous helm~
 A lustrous helm lies here.
 ~
 ~
-9 33554501 17 107
+9 33554501 17 619
 15 15 0 0
 4 200000 60000
 A
@@ -685,7 +685,7 @@ A
 A
 40 2
 L
-40
+30
 #15205
 bola~
 a bola~
@@ -706,6 +706,8 @@ A chiseled key lies here.
 18 8 1 0
 0 0 0 0
 1 0 -1
+L
+1
 #15207
 chest ivory~
 the ivory chest~

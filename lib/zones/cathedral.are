@@ -155,13 +155,13 @@ a pair of shadowy studded leggings~
 A small shadow lies here, absorbing the light.
 ~
 use~
-9 33554436 33 2147484535
+9 33554436 33 2147484023
 10 10 0 0
 10 10000 80000
 A
 40 4
 L
-65
+40
 #12951
 dagger unholy~
 an unholy dagger~
@@ -174,7 +174,7 @@ use~
 A
 57 3
 L
-50
+35
 #12952
 key dark~
 a small black key~
@@ -184,6 +184,8 @@ use~
 18 4 1 0
 0 0 0 0
 1 10 -1
+L
+1
 #12953
 treasure~
 a large bag of gold~
@@ -201,7 +203,7 @@ a pair of shadowy studded sleeves~
 An outline of a shadow can be seen here, absorbing the soft light.
 ~
 use~
-9 33554436 257 2147484535
+9 33554436 257 2147484023
 10 10 0 0
 10 10000 40000
 A
@@ -209,7 +211,7 @@ A
 A
 40 2
 L
-65
+40
 #12955
 fountain~
 a fountain~

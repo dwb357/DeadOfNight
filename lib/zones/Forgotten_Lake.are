@@ -134,7 +134,7 @@ Shadow Hawk~
 Before you hovers a massive black-bladed sword burning with a blue flame.
 ~
 ~
-5 33554501 8193 2684354667
+5 33554501 8193 2684355179
 0 8 6 3
 20 50000 75000
 A
@@ -144,7 +144,7 @@ A
 A
 5 -1
 L
-70
+50
 #11655
 treasure gold huge~
 a huge treasure~
@@ -154,6 +154,8 @@ A huge treasure is here.
 20 0 1 0
 100000 0 0 0
 100 0 0
+L
+1
 #11656
 tentacle~
 huge tentacles~
@@ -165,6 +167,8 @@ Before you lie the dangerous tentacles of an aboleth.
 20 0 0
 A
 19 28
+L
+1
 #ROOMS
 #11654
 A Large Cave~
@@ -886,7 +890,6 @@ Forgotten Lake~
 11692 43 2
 * AUTHOR: Jason Malcolm       caricature= Cerberus  - The devoted one.           cerberus@iag.net
 M 0     11654     1     11674    Dragon Mother
-E 1     11654     2     16    flame
 M 0     11655     4     11671
 M 0     11655     4     11671
 M 0     11656     3     11675
@@ -894,8 +897,10 @@ M 0     11655     4     11676
 M 0     11656     3     11676
 M 0     11655     4     11678
 M 0     11656     3     11677
-X 0     11655     11674
-O 0     11655     0     11674    gold
+X 0     11654     11680
+O 0     11654     5     11680    shadow hawk in secret room
+X 0     11655     11679
+O 0     11655     0     11679    gold
 M 0     11659     14     11683    slave
 M 0     11659     14     11685    slave
 M 0     11659     14     11687    slave

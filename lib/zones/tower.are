@@ -63,7 +63,7 @@ This ancient being doesn't appear to be completely alive anymore, though
 his eyes glow with an unholy vitality.  He isn't quite furious yet but he
 does seem rather annoyed.
 ~
-34 1207959684 -1000 A 5
+34 1073741956 -1000 A 5
 50 -20 -20 60d8+2507 6d8+33
 -1 5031 0 25
 7 7 4 132 1048577 2
@@ -194,6 +194,8 @@ brass knocker~
   This huge brass knocker must weigh at least 100 pounds.  The door it
 goes to must be huge, or at least very thick.
 ~
+L
+1
 #13301
 armor flame flaming~
 flaming armor~
@@ -302,6 +304,8 @@ something~
   On even closer examination, and your eyes are watering by now, the full
 name can be read as Todd Hawkins
 ~
+L
+1
 #13305
 finger bone~
 a finger bone~
@@ -316,6 +320,8 @@ finger bone~
   The skeletal finger wiggles constantly as though animated by some power
 straight out of hell.
 ~
+L
+1
 #13306
 sharpened teaspoon~
 a sharpened teaspoon~
@@ -2932,7 +2938,7 @@ S
 #ZONE
 #13300
 Necromancers Tower~
-13410 30 2
+13449 30 2
 * AUTHOR: Scialania   Scialania@hotmail.com
 *                      The arrow slits are meant to be one way tunnels which allow missile fire from the room to the grounds below.
 *                      There is not supposed to be a key to the guard rooms.

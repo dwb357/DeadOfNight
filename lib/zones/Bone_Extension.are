@@ -405,7 +405,7 @@ A stalactite has been broken off here.
 ~
 5 33554432 8193 1073741824
 0 8 8 7
-22 80000 500000
+22 80000 250000
 A
 30 74
 A
@@ -417,7 +417,7 @@ be turned around and used to lance an opponent, but who are you to
 say?
 ~
 L
-110
+90
 #10141
 sliver rock wand~
 a sliver of rock~
@@ -485,7 +485,7 @@ A torn, wadded pile of cloth is here.
 23 23 0 0
 8 25000 500000
 A
-39 20
+39 15
 A
 40 4
 A
@@ -1632,7 +1632,7 @@ M 0     10139     2     10167    Zombie on sandy shore
 M 0     10155     2     10150    load halforc hunter
 E 1     10144     15     13    load loincloth on hunter
 M 0     10144     1     10183    Necromancer
-* E 1     10143     0     5    load sacred cloth on necromancer
+*                      E 1     10143     0     5    load sacred cloth on necromancer
 G 1     10141     0
 L 0     10143     5
 L 0     10141     5

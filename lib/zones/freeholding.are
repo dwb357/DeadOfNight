@@ -595,22 +595,22 @@ the stone spear~
 A spear made entirely of black stone rests here.
 ~
 ~
-5 8 8193 73
+5 8 8193 585
 0 2 8 11
 15 200 200
 L
-30
+20
 #15001
 spear small~
 the spear~
 A small sharpened bit of wood lies here on the ground.
 ~
 ~
-5 16 57345 73
+5 16 57345 585
 0 1 6 11
 10 200 200
 L
-30
+1
 #15002
 ritual dagger~
 the dagger~
@@ -623,31 +623,31 @@ An ornate dagger gleams at you from the ground.
 A
 57 3
 L
-30
+1
 #15003
 spear~
 the spear~
 A large war spear lies here on the ground.
 ~
 ~
-5 16 8193 73
+5 16 8193 585
 0 2 6 11
 22 5000 5000
 L
-30
+10
 #15004
 shield~
 the shield~
 An oblong piece of iron wood lies upon the ground.
 ~
 ~
-9 16 16385 73
+9 16 16385 585
 15 15 0 0
 10 600 600
 A
 17 -30
 L
-30
+15
 #15005
 flower shirt~
 the shirt~
@@ -682,7 +682,7 @@ A necklace with jade beads sits here.
 A
 4 1
 L
-30
+10
 #15008
 string beads~
 the string of beads~

@@ -3601,7 +3601,7 @@ Leaning against the wall is a wooden banjo.
 ~
 ~
 25 128 16385 0
-0 0 0 0
+2 0 0 0
 1 50 2
 A
 2 -10
@@ -3695,7 +3695,7 @@ of a head of a viper, with its tail circling round and round to form the
 grip.
 ~
 L
-20
+30
 #11161
 acrimonious scepter~
 a scepter of Acrimonious~
@@ -3807,7 +3807,7 @@ a mithril dirk~
 The mithril dirk lays buried in the dirt.
 ~
 ~
-5 4 49153 1073741972
+5 4 49153 1073742228
 0 3 4 0
 1 75 20
 A
@@ -3954,7 +3954,7 @@ a white satin gown~
 A soft billowing white satin gown lies crumpled on the ground.
 ~
 ~
-9 33554432 9 4194364
+9 33554432 9 4195132
 15 15 15000 5000
 2 40000 800000
 A
@@ -4035,7 +4035,7 @@ Beezlebub's Dagger~
 An ivory-handled dagger with a blood-encrusted blade lies here.
 ~
 ~
-5 4 24577 1073741980
+5 4 24577 1073742236
 0 2 4 0
 1 3500 750
 A
@@ -4160,7 +4160,7 @@ death's scythe~
 A gleaming scythe lies here radiating with destructive power.
 ~
 ~
-5 33554496 24577 361
+5 33554496 24577 873
 0 4 12 0
 12 100000 50000
 A
@@ -4170,7 +4170,7 @@ A
 A
 40 3
 L
-35
+45
 #11194
 tin cup~
 a tin cup~
@@ -4420,14 +4420,14 @@ A
 A
 9 10
 L
-20
+30
 #11211
 white robe~
 a white robe~
 A white robe lies crumpled on the ground.
 ~
 ~
-9 16 9 444
+9 16 9 956
 3 3 0 0
 3 2500 1250
 L
@@ -4438,7 +4438,7 @@ the golden wings~
 A pair of golden wings, made of spun gold, lays here.
 ~
 ~
-11 33554434 131073 1073742088
+11 33554434 131073 1073742600
 0 0 0 0
 2 10000 5000
 A

@@ -807,12 +807,14 @@ A small, razor sharp knife lies here.
 ~
 ~
 5 0 8193 0
-0 5 1 11
+0 5 3 11
 1 1000 500
 A
 38 15
 A
 57 3
+L
+20
 #9301
 key brass~
 a brass key~
@@ -822,6 +824,8 @@ A brass key lies here.
 18 64 1 65
 0 0 0 0
 1 0 -1
+L
+1
 #9302
 iron key~
 an iron key~
@@ -831,6 +835,8 @@ An iron key has been left here to rust.
 18 0 1 0
 0 0 0 0
 1 0 -1
+L
+1
 #9303
 pouch leather~
 a leather pouch~
@@ -840,6 +846,8 @@ a leather pouch is on the ground here
 15 64 16385 0
 50 0 -1 0
 2 1750 50
+L
+1
 #9304
 sword small~
 a small sword~
@@ -849,6 +857,8 @@ A small sword lies here.
 5 0 8193 65
 0 1 6 1
 4 80 10
+L
+1
 #9305
 sword long~
 a long sword~
@@ -872,31 +882,37 @@ a battle axe~
 A battle axe rests here
 ~
 ~
-5 0 8193 73
+5 0 8193 585
 0 1 10 5
 10 500 1
 A
 57 2
 A
 57 32
+L
+1
 #9307
-breast plate~
+breast plate breastplate~
 a breast plate~
 A breast plate is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 7 7 0 0
 32 2000 250
+L
+1
 #9308
 chain mail shirt~
 a chain mail shirt~
 A chain mail shirt is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 5 5 0 0
 16 450 60
+L
+1
 #9309
 jacket tough leather~
 a leather jacket~
@@ -906,24 +922,30 @@ A tough leather jacket is lying on the ground.
 9 0 9 65
 1 1 0 0
 6 30 5
+L
+1
 #9310
 jacket scale mail~
 a scale mail jacket~
 A scale mail jacket is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 4 4 0 0
 28 250 40
+L
+1
 #9311
 gauntlets plate~
 a pair of plate gauntlets~
 A pair of plate gauntlets is lying on the ground.
 ~
 ~
-9 0 129 73
+9 0 129 585
 7 7 0 0
 8 500 70
+L
+1
 #9312
 gloves studded leather~
 a pair of studded leather gloves~
@@ -933,24 +955,30 @@ A pair of studded leather gloves is lying on the ground.
 9 0 129 65
 3 3 0 0
 3 50 8
+L
+1
 #9313
 steel helm~
 a steel helm~
 A steel helm is lying here on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 7 7 0 0
 8 500 70
+L
+1
 #9314
 chain helm~
 a chain helm~
 A chain helm is lying here on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 5 5 0 0
 5 100 15
+L
+1
 #9315
 pants leather~
 a pair of leather pants~
@@ -960,15 +988,19 @@ A pair of leather pants is lying on the ground.
 9 0 33 0
 1 1 0 0
 2 5 1
+L
+1
 #9316
 plate leggings~
 a pair of plate leggings~
 A pair of plate leggings is lying here on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 7 7 0 0
 8 500 70
+L
+1
 #9317
 pants studded leather~
 a pair of studded leather pants~
@@ -978,15 +1010,19 @@ A pair of studded leather pants is lying on the ground.
 9 0 33 65
 3 3 0 0
 3 50 8
+L
+1
 #9318
 sleeves plate~
 a pair of plate sleeves~
 a pair of plate sleeves is lying here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 7 7 0 0
 8 500 70
+L
+1
 #9319
 sleeves studded leather~
 a pair of sleeves~
@@ -996,6 +1032,8 @@ A pair of studded leather sleeves is lying on the ground.
 9 0 257 65
 3 3 0 0
 3 50 8
+L
+1
 #9320
 axe battle~
 a battle axe~
@@ -1024,6 +1062,8 @@ A small pile of gold coins lies here.
 20 0 1 0
 5000 0 0 0
 0 0 0
+L
+1
 #9322
 rapier~
 a rapier~
@@ -1033,15 +1073,19 @@ A rapier lies here.
 5 0 8193 65
 0 2 7 3
 10 1000 300
+L
+9
 #9323
 field plate~
 a suit of field plate~
 A suit of field plate lies here.
 ~
 ~
-9 0 9 73
+9 0 9 585
 12 12 0 0
 28 8000 1000
+L
+1
 #9324
 cheese~
 a hunk of cheese~
@@ -1051,6 +1095,8 @@ A hunk of cheese lies here.
 19 0 1 0
 5 0 0 0
 1 5 1
+L
+1
 #9325
 hiking boots~
 a pair of hiking boots~
@@ -1060,13 +1106,15 @@ A nicely made pair of boots lies here.
 11 0 65 0
 0 0 0 0
 3 3 1
+L
+1
 #9326
 two-handed two sword~
 a two-handed sword~
 A nice two-handed sword hangs on a hook in the wall.
 ~
 ~
-5 536870981 8193 107
+5 536870981 8193 619
 0 4 5 3
 20 10000 4000
 A
@@ -1104,17 +1152,21 @@ A leather pouch sits here on the floor
 15 0 16385 0
 10 0 0 0
 1 5 1
+L
+1
 #9330
 shield glass~
 a glass shield~
 A shield of glass lies here
 ~
 ~
-9 65536 513 0
+9 65536 16897 0
 15 15 0 0
 10 1700 800
 A
 25 5
+L
+1
 #9331
 mandolin~
 a mandolin~
@@ -1124,6 +1176,8 @@ A well made mandolin lies here
 25 16 16385 0
 2 0 0 0
 7 100 0
+L
+1
 #9332
 lute~
 a lute~
@@ -1133,6 +1187,8 @@ An old lute lies here
 25 16 16385 0
 2 0 0 0
 7 50 0
+L
+1
 #9333
 harp~
 a harp~
@@ -1142,6 +1198,8 @@ A small harp lies here
 25 16 16385 0
 2 0 0 0
 7 200 0
+L
+1
 #9334
 centipede sandwich~
 a centipede sandwich~
@@ -1151,6 +1209,8 @@ A centipede sandwich lies here, mm, tasty!
 19 0 16385 0
 6 0 0 0
 1 5 5
+L
+1
 #9335
 bone piece~
 a piece of bone~
@@ -1160,6 +1220,8 @@ A piece of bone lies here
 13 0 16385 0
 0 0 0 0
 1 0 0
+L
+1
 #9336
 chest~
 a wooden chest~
@@ -1169,6 +1231,8 @@ A wooden chest sits in the corner
 15 0 1 0
 100 15 9337 0
 500 100 -1
+L
+1
 #9337
 key~
 a small wooden key~
@@ -1178,6 +1242,8 @@ A small wooden key lies here
 18 0 16385 0
 0 0 0 0
 1 0 -1
+L
+1
 #9338
 bag large~
 a large bag~
@@ -1198,6 +1264,8 @@ A spear lies thrown on the ground here..
 5 0 8193 65
 0 2 5 13
 10 300 980
+L
+1
 #ROOMS
 #9300
 Eastern Path~

@@ -120,7 +120,7 @@ the leggings of junk~
 There are leggings made of junk lying here.
 ~
 ~
-9 4 33 134217833
+9 4 33 134218345
 20 20 0 0
 3 15000 15000
 A
@@ -128,14 +128,14 @@ A
 A
 40 2
 L
-50
+20
 #12252
 junk armlets~
 the junk armlets~
 There are armlets made of junk lying here.
 ~
 ~
-9 4 257 134217833
+9 4 257 134218345
 25 25 0 0
 6 15000 15000
 A
@@ -143,14 +143,14 @@ A
 A
 40 3
 L
-49
+20
 #12253
 rusty sword~
 the rusty sword~
 A rusty sword lies here rusting.
 ~
 ~
-5 536871109 8193 107
+5 536871109 8193 619
 0 8 8 3
 13 25000 25000
 A
@@ -178,7 +178,7 @@ a rat's axe~
 An axe of the rat kingdom is hanging on the wall.
 ~
 ~
-5 536871044 8193 2147483755
+5 536871044 8193 2147484267
 0 8 8 3
 16 15000 15000
 A
@@ -737,7 +737,7 @@ S
 ~
 #ZONE
 #12250
-ratking~
+Rat Kingdom~
 12299 12 2
 * AUTHOR: Val
 *                      This is the first of five zones for this set.

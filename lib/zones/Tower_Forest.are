@@ -200,7 +200,7 @@ a large round shield~
 A large steel shield with a golden lion's head leans against the wall.
 ~
 ~
-9 0 147969 73
+9 0 147969 585
 0 0 0 0
 15 5000 500
 A
@@ -213,7 +213,7 @@ a sword of black stone~
 A large scimitar made of black stone rests in the dirt.
 ~
 ~
-5 0 8193 73
+5 0 8193 585
 0 2 5 3
 20 30000 30000
 A
@@ -221,7 +221,7 @@ A
 A
 19 3
 L
-20
+10
 #10453
 punch dagger steel bar~
 a needle of steel~
@@ -236,7 +236,7 @@ A
 A
 32 2
 L
-30
+10
 #10454
 priest cowl hood satin black~
 a hood of soft black material~

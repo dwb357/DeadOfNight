@@ -195,13 +195,13 @@ A holy sword is hovering in the air.
 ~
 5 33554496 8193 1879049071
 0 8 7 3
-10 40000 400000
+10 40000 150000
 A
 30 57
 A
 46 1
 L
-70
+55
 #10251
 holy ring~
 the holy ring~
@@ -218,27 +218,27 @@ A
 A
 12 20
 L
-70
+40
 #10252
 small pyramid~
 a small pyramid~
 A small pyramid sits on the ground here.
 ~
 ~
-11 33554432 1048577 1342177466
+11 33554432 1048577 1342177978
 0 0 0 0
 10 15000 15000
 A
 3 4
 L
-70
+55
 #10253
 lord's sword~
 the sword of the lord's guards~
 An odd looking part sword/part hammer lies in the corner of the room.
 ~
 ~
-5 67 8193 2415919211
+5 67 8193 2415919723
 0 7 5 3
 18 35000 399999
 A
@@ -246,7 +246,7 @@ A
 A
 30 58
 L
-65
+50
 #10254
 talos claw~
 the Talos claw~
@@ -261,10 +261,10 @@ A
 A
 40 2
 L
-66
+30
 #10255
 splash mace~
-the mace splash~
+the mace Splash~
 You see a mace dancing in front of you.
 ~
 ~
@@ -276,7 +276,7 @@ A
 A
 40 2
 L
-68
+30
 #10256
 achem bracelet~
 an Achem bracelet~
@@ -306,7 +306,7 @@ A shard from the legendary life crystal is here, impaled into the earth.
 A
 13 70
 L
-75
+45
 #10258
 death shard~
 the death shard~
@@ -323,7 +323,7 @@ A
 A
 40 10
 L
-80
+50
 #10259
 pale blue stone~
 a pale-blue stone~
@@ -345,7 +345,7 @@ a giant hammer~
 A giant hammer looks way too big to wielded by anyone but a god.
 ~
 ~
-5 536870983 8193 8388715
+5 536870983 8193 8389227
 0 12 12 4
 50 15000 -1
 A
@@ -358,7 +358,7 @@ the shark's tooth earring~
 A shark's tooth lays here with a small hook in it.
 ~
 ~
-11 33554432 262145 276824169
+11 33554432 262145 276824681
 0 0 0 0
 1 2000 20000
 A
@@ -374,13 +374,15 @@ You see a small key.
 18 0 1 0
 0 0 0 0
 1 10000 -1
+L
+1
 #10263
 leggings saughin greaves~
 a pair of shark skin greaves~
 A set of dark greaves lie here.
 ~
 ~
-9 33554435 33 2415919211
+9 33554435 33 2415919723
 15 15 0 0
 10 15000 75000
 A
@@ -395,7 +397,7 @@ some saughin bracers~
 A pair of saughin bracers lie gathering dust.
 ~
 ~
-9 33554535 257 2415919211
+9 33554535 257 2415919723
 15 15 0 0
 7 25000 135000
 A

@@ -214,7 +214,7 @@ A wooden sword lies here.
 A
 19 2
 L
-20
+10
 #10366
 longsword~
 a longsword~
@@ -263,7 +263,7 @@ A
 A
 5 -1
 L
-30
+15
 #10369
 pole-arm~
 a pole-arm~
@@ -288,6 +288,8 @@ A small burbling fountain is here.
 9999 0 -1
 P
 Fountain
+L
+1
 #ROOMS
 #10365
 Fisben's Bedroom~

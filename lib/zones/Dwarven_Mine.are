@@ -78,7 +78,7 @@ pick axe pickaxe pick-axe tool~
 is smoothed by years of use.
 ~
 L
-50
+30
 #10793
 ore rock~
 a metallic rock~
@@ -107,13 +107,13 @@ A shiny metal object lies abandoned on the floor.
 0 0 0 0
 5 80000 100000
 A
-39 50
+39 15
 E
 compass~
 The compass looks like it would be very useful helping you find things.
 ~
 L
-60
+20
 #ROOMS
 #10792
 The Mine Entrance~

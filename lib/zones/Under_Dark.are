@@ -132,6 +132,8 @@ use~
 1 0 16385 0
 100 0 0 0
 1 0 0
+L
+1
 #10576
 elven hoe tool~
 a forlorn hoe~
@@ -139,8 +141,10 @@ A tool rests against the wall.
 ~
 use~
 5 4 8193 619
-6 6 0 0
+0 6 6 0
 5 0 0
+L
+1
 #10577
 troll bread~
 a piece of bread~
@@ -150,15 +154,19 @@ use~
 19 0 1 0
 1 0 0 0
 1 0 0
+L
+1
 #10578
 troll staff~
 a KNOTTY staff~
 A knotty staff leans against the wall.
 ~
 use~
-4 67 16385 67109261
+4 67 16385 67109773
 6 15 15 20
 5 0 0
+L
+1
 #ROOMS
 #10575
 Underneath the Throne~

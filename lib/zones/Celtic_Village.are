@@ -571,7 +571,7 @@ a fine sword~
 A sword with celtic knotwork engraved in the blade is here.
 ~
 ~
-5 33554501 8193 268435563
+5 33554501 8193 268436075
 0 8 8 3
 25 90000 90000
 A
@@ -588,9 +588,9 @@ some silver armor~
 Some silver armor with celtic knotwork engraved on it is here.
 ~
 ~
-9 33554437 9 73
+9 33554437 9 585
 3 5 0 0
-8 120000 120000
+8 120000 80000
 A
 17 -50
 A

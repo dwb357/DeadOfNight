@@ -2,7 +2,7 @@
 #400
 elemental fire conjure_spell~
 a fire elemental~
-A elemental fire burns fiercely here.
+A fire elemental burns fiercely here.
 ~
 It is a searing mass of animated flame.  The fire elemental burns like
 an inferno as it moves about.
@@ -82,10 +82,10 @@ F
 #404
 hawk poly_spell~
 a hawk~
-a beautiful hawk circles above your head. 
+A beautiful hawk circles above your head. 
 ~
 This beautiful hawk is covered in glorious bronze and copper colored
-feathers. Its eyes show signs of a keen intelligence.
+feathers.  Its eyes show signs of a keen intelligence.
 ~
 0 0 0 A 0
 8 20 20 30 1d2+0
@@ -100,9 +100,9 @@ F
 #405
 enfan poly_spell~
 a pink enfan~
-a little pink enfan is standing here kicking at the dirt.
+A little pink enfan is standing here kicking at the dirt.
 ~
-This little pink enfan has a very sad look on its face. Its face vaguely
+This little pink enfan has a very sad look on its face.  Its face vaguely
 reminds you of one of its brethren except for an exceptionally large
 nose.
 ~
@@ -119,9 +119,9 @@ F
 #406
 ogre poly_spell~
 an ogre~
-a large ogre is here looking at you queerly.
+A large ogre is here looking at you queerly.
 ~
-This huge hulk of a beast looks down at you with a stupid smile. As
+This huge hulk of a beast looks down at you with a stupid smile.  As
 you reach up to pat it on its head, the ogre says 'Why for you pat head?'
 and then offers you a little copper bowl.
 ~
@@ -140,8 +140,8 @@ salamander poly_spell~
 a salamander~
 A long, slimy salamander slithers around on the ground.
 ~
-Looking at this makes you want to puke, it seems to remind you of 
-a slimy mandrake root.
+Looking at this makes you want to puke, it seems to remind you of a slimy
+mandrake root.
 ~
 0 0 0 A 0
 20 20 20 40 1d2+0
@@ -158,9 +158,9 @@ minotaur poly_spell~
 a minotaur~
 A large minotaur stands before you snorting and pawing at the ground.
 ~
-This arms of this minotaur bulge with huge muscles and it snarls at
-you with an intense ferocity. For all of this anger, however, you
-seem to sense an intellect in this beast.
+This arms of this minotaur bulge with huge muscles and it snarls at you
+with an intense ferocity.  For all of this anger, however, you seem to
+sense an intellect in this beast.
 ~
 0 0 0 A 0
 25 20 20 50 1d2+0
@@ -211,11 +211,11 @@ F
 #411
 drow warrior poly_spell~
 a drow warrior~
-A slender black skinned figure quickly slips into the shadows.
+A slender, black-skinned figure quickly slips into the shadows.
 ~
-This drow looks at you with a haughty, arrogant look in its eyes.
-As you eye its equipment, it smirks and says 'Greedy hands quickly
-become nice sacrifices to Lloth, freak!'
+This drow looks at you with a haughty, arrogant look in its eyes.  As you
+eye its equipment, it smirks and says 'Greedy hands quickly become nice
+sacrifices to Lloth, freak!'
 ~
 0 0 0 A 0
 40 20 20 60 1d2+0
@@ -232,10 +232,10 @@ stone golem poly_spell~
 a stone golem~
 A gigantic stone golem stands before you staring off into space.
 ~
-This enormous being appears to be fashioned from solid stone. 
-While it does not have muscles per se, it appears as if it could
-smash through a wall without even noticing. Something tells you
-this is a very powerful creation.
+This enormous being appears to be fashioned from solid stone.  While it
+does not have muscles, per se, it appears as if it could smash through a
+wall without even noticing.  Something tells you this is a very powerful
+creation.
 ~
 0 0 0 A 2
 45 20 20 70 1d2+0
@@ -252,11 +252,10 @@ mindflayer poly_spell~
 a master mindflayer~
 A tall mindflayer looks at you hungrily and snarls.
 ~
-This enormous mindflayer is dressed all in black and purple and has
-four great tentacles coming off its "face". Its eyes stare down at you
-hatefully and it seems to be looking at your head with a hunger
-that makes you shiver. Something tells you leaving would be a good
-idea.
+This enormous mindflayer is dressed all in black and purple and has four
+great tentacles coming off its "face".  Its eyes stare down at you
+hatefully and it seems to be looking at your head with a hunger that
+makes you shiver.  Something tells you leaving would be a good idea.
 ~
 0 0 0 A 0
 50 20 20 70 1d2+0
@@ -273,10 +272,10 @@ solar poly_spell~
 a solar~
 A tall, glorious winged figure stands before you eyeing you thoughtfully.
 ~
-This gigantic bronze skinned figure has golden hair and two huge,
-white wings. The aura of power surrounding this figure fills you
-with fear and awe and you cannot help but wonder why this glorious
-being is before someone like yourself.
+This gigantic bronze skinned figure has golden hair and two huge, white
+wings.  The aura of power surrounding this figure fills you with fear and
+awe and you cannot help but wonder why this glorious being is before
+someone like yourself.
 ~
 0 0 0 A 10
 59 -80 -30 20000 20d100+100
@@ -293,7 +292,7 @@ zombie animate_spell~
 a zombie~
 A rotting zombie stands here vacantly.
 ~
-Its eyes show no sign of intelligence, or free will. It is but the
+Its eyes show no sign of intelligence, or free will.  It is but the
 animated flesh of some luckless being.
 ~
 2 0 0 A 0
@@ -329,8 +328,8 @@ orc monsum_spell~
 a large orc~
 A large orc is here.
 ~
-This pig faced monstrosity would make even its mother cry. Standing
-about 4 feet tall, this creature looks like a bipedal pig, with an
+This pig-faced monstrosity would make even its mother cry.  Standing
+about 4 feet tall, this creature looks like a bipedal pig with an
 attitude.
 ~
 2 32768 0 A 0
@@ -348,9 +347,9 @@ kobold monsum_spell~
 an enormous kobold~
 An extremely large kobold is here.
 ~
-This pointed ear freak, looks like a cross between a dog and an orc. 
-Yuck! It stands about 6 feet tall, and is considered rather large for its
-species.
+This pointed-ear freak looks like a cross between a dog and an orc. 
+Yuck!  It stands about 6 feet tall, and is considered rather large for
+its species.
 ~
 2 32768 0 A 0
 5 16 16 20 1d1+3
@@ -367,7 +366,7 @@ bugbear monsum_spell~
 a bugbear~
 A large bugbear is here.
 ~
-These 7 foot monsters are distant cousins to goblins.  They earned their
+These 7-foot monsters are distant cousins to goblins.  They earned their
 name due to their bear shaped noses.  They are normally a very
 disorganized species, but their devotion to the tribe often overcomes
 this flaw.
@@ -387,8 +386,8 @@ cockatrice monsum_spell~
 a cockatrice~
 A large cockatrice is here.
 ~
-This thing is a the result of failed experiments by mage's.  It is a
-cross between a rooster, bat, and lizard.  It has a mean temper, and is
+This thing is a the result of failed experiments by mages.  It is a cross
+between a rooster, bat, and lizard.  It has a mean temper and is
 considered a nasty opponent.
 ~
 2 2048 0 A 0
@@ -406,7 +405,7 @@ griffon monsum_spell~
 a griffon~
 A winged griffon is here.
 ~
-This avian abomination is also thought to be the result of mage's
+This avian abomination is also thought to be the result of mages'
 tampering with mother nature.  Griffons are ferocious opponents.  They
 love herd animal quarry, especially horses.
 ~
@@ -425,7 +424,7 @@ behir monsum_spell~
 a behir~
 A reptilian behir is here.
 ~
-This strange creature is considered an experimental success by mage's
+This strange creature is considered an experimental success by mages
 everywhere.  It is the perfect guardian.  It is loyal and obedient and a
 vicious fighter.
 ~
@@ -600,8 +599,8 @@ golem golem_spell~
 an armor golem~
 An armor golem is standing here, as silent and still as a statue.
 ~
-This creature seems to have been made out of many pieces of normal
-armor. You can see that the armor is empty, however.
+This creature seems to have been made out of many pieces of normal armor. 
+You can see that the armor is empty, however.
 ~
 2 0 0 A 0
 10 20 20 1 5d5+10
@@ -792,8 +791,8 @@ cocoon~
 a large cocoon~
 A large and pulsating cocoon lies here.
 ~
-The cocoon pulsates slowly, and you detect movement through its
-opaque skin.
+The cocoon pulsates slowly, and you detect movement through its opaque
+skin.
 ~
 526338 4 0 A 0
 0 20 20 1 1d2+0
@@ -809,7 +808,7 @@ F
 ~
 #444
 zombie corpse system~
-An animate corpse~
+an animated corpse~
 A faceless corpse is here, slowly animating.
 ~
 
@@ -850,7 +849,7 @@ bounty hunter~
 a bounty hunter~
 A disreputable bounty hunter is here, scanning faces all around him.
 ~
-What do you expect?  He's battle scarred and war torn.
+What do you expect?  He's battle-scarred and war-torn.
 ~
 1 128 500 A 0
 10 11 11 10d8+41 1d8+6
@@ -871,7 +870,7 @@ bounty hunter~
 a bounty hunter~
 A bounty hunter is here, scanning faces all around him.
 ~
-What do you expect?  He's battle scarred and war torn.
+What do you expect?  He's battle-scarred and war-torn.
 ~
 1 128 500 A 1
 20 1 1 20d8+241 2d8+11
@@ -892,7 +891,7 @@ bounty hunter~
 a bounty hunter~
 A veteran bounty hunter is here, scanning faces all around him.
 ~
-What do you expect?  He's battle scarred and war torn.
+What do you expect?  He's battle-scarred and war-torn.
 ~
 1 128 500 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -913,7 +912,7 @@ bounty hunter~
 a bounty hunter~
 A reputable bounty hunter is here, scanning faces all around him.
 ~
-What do you expect?  He's battle scarred and war torn.
+What do you expect?  He's battle-scarred and war-torn.
 ~
 1 128 500 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -934,7 +933,7 @@ bounty hunter~
 a bounty hunter~
 A famous bounty hunter is here, scanning faces all around him.
 ~
-What do you expect?  He's battle scarred and war torn.
+What do you expect?  He's battle-scarred and war-torn.
 ~
 1 128 500 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -955,7 +954,7 @@ bounty hunter~
 a bounty hunter~
 A bounty hunter is here scanning faces.
 ~
-What do you expect?  He's battle scarred and war torn.
+What do you expect?  He's battle-scarred and war-torn.
 ~
 1 128 1000 A 5
 60 -20 -20 60d8+2507 6d8+33
@@ -976,7 +975,7 @@ bounty hunter~
 a bounty hunter~
 A large bounty hunter looks intently at you.
 ~
-What do you expect?  He's battle scarred and war torn.
+What do you expect?  He's battle scarred-and war-torn.
 ~
 1 128 1000 A 6
 70 -20 -20 70d8+3439 7d8+39
@@ -997,7 +996,7 @@ bounty hunter~
 a bounty hunter~
 A bounty hunter glares at you.
 ~
-What do you expect?  He's battle scarred and war torn.
+What do you expect?  He's battle-scarred and war-torn.
 ~
 1 128 1000 A 6
 80 -20 -20 80d8+4518 8d8+44
@@ -1018,7 +1017,7 @@ bounty hunter~
 a bounty hunter~
 A very successful bounty hunter stands here.
 ~
-What do you expect?  He's battle scarred and war torn.
+What do you expect?  He's battle-scarred and war-torn.
 ~
 1 128 1000 A 7
 90 -20 -20 90d8+5743 9d8+50
@@ -1039,7 +1038,7 @@ bounty hunter~
 a bounty hunter~
 The master hunter looks around for traces of the wanted.
 ~
-What do you expect?  He's battle scarred and war torn.
+What do you expect?  He's battle-scarred and war-torn.
 ~
 1 128 1000 A 7
 100 -20 -20 100d8+7115 10d8+55
@@ -1060,7 +1059,7 @@ bounty hunter~
 a bounty hunter~
 The master hunter looks around for traces of the wanted.
 ~
-What do you expect?  He's battle scarred and war torn.
+What do you expect?  He's battle-scarred and war-torn.
 ~
 1 128 1000 A 8
 110 -20 -20 110d8+8633 11d8+61
@@ -1081,7 +1080,7 @@ bounty hunter~
 a bounty hunter~
 The master hunter looks around for traces of the wanted.
 ~
-What do you expect?  He's battle scarred and war torn.
+What do you expect?  He's battle-scarred and war-torn.
 ~
 1 128 1000 A 8
 120 -20 -20 120d8+10297 12d8+66
@@ -1123,7 +1122,7 @@ vampire bat~
 a bat~
 A bat flutters around in the darkness.
 ~
-Small mouse-like critter with leathery wings, what did you expect?
+A small mouse-like critter with leathery wings... what did you expect?
 ~
 0 33556480 0 A 0
 1 20 20 1d4 1d3
@@ -1140,12 +1139,13 @@ vampire wolf~
 a wolf~
 A jet black wolf paces soundlessly.
 ~
-
+A glorious specimen of lupine kind, this wolf stands nearly four feet
+tall at the shoulder and has glowing, blood-red eyes.
 ~
 0 301989888 0 A 0
 1 20 20 1d4 1d3
 -1 0 0 13
-7 7 4 2048 0 0
+7 7 3 2048 0 0
 S
 
 ~
@@ -1157,7 +1157,8 @@ vampire mist~
 a fine mist~
 A fine mist fills the room.
 ~
-
+This foggy, pale grey mist seems more cohesive than it should, and does
+not dissipate even in the breeze.
 ~
 526336 33556480 0 A 0
 1 20 20 1d4 1d3
@@ -1184,9 +1185,9 @@ msgs".
 0 0 0
 E
 board~
-Use "Look AT board" to see a listing of the messages. Use "Read
-<message number" or "Remove <msg number>" to read or remove a
-message, respectively.
+  Use "Look AT board" to see a listing of the messages.  Use "Read
+<message number" or "Remove <msg number>" to read or remove a message,
+respectively.
 ~
 P
 board -read=8 -write=8 -remove=8
@@ -1202,9 +1203,9 @@ msgs".
 0 0 0
 E
 board~
-Use "Look AT board" to see a listing of the messages. Use "Read
-<message number" or "Remove <msg number>" to read or remove a
-message, respectively.
+  Use "Look AT board" to see a listing of the messages. Use "Read
+<message number" or "Remove <msg number>" to read or remove a message,
+respectively.
 ~
 P
 board
@@ -1219,9 +1220,9 @@ A large Quest board is mounted on a wall here.
 0 0 0
 E
 board~
-Use "Look AT board" to see a listing of the messages. Use "Read
-<message number>" or "Remove <message number>" to read or remove
-a message, respectively.
+  Use "Look AT board" to see a listing of the messages.  Use "Read
+<message number>" or "Remove <message number>" to read or remove a
+message, respectively.
 ~
 P
 board -write=1
@@ -1247,9 +1248,9 @@ A large bulletin board stands here, labeled "Immortal-PC letters".
 0 0 0
 E
 board~
-Use "Look AT board" to see a listing of the messages. Use "Read
-<message number>" or "Remove <message number>" to read or remove
-a message, respectively.
+  Use "Look AT board" to see a listing of the messages.  Use "Read
+<message number>" or "Remove <message number>" to read or remove a
+message, respectively.
 ~
 P
 board
@@ -1275,7 +1276,8 @@ A
 57 3
 E
 dagger~
-A rusty inscription reads 'This trusty little dagger will serve you well'
+  A rusty inscription reads 'This trusty little dagger will serve you
+well.'
 ~
 #407
 shield newbie system~
@@ -1316,7 +1318,7 @@ A cup has been set here.
 #411
 bag newbie~
 a bag~
-A bag.
+A bag is here.
 ~
 ~
 15 0 16385 0
@@ -1345,7 +1347,7 @@ A quilled pen lies here.
 #414
 parchment paper note system write~
 some parchment~
-A small piece of parchment
+A small piece of parchment is here.
 ~
 ~
 16 0 16385 0
@@ -1363,7 +1365,7 @@ You see a bright ball of light
 #416
 scrap scraps pile~
 a pile of scraps~
-There is a bunch of scraps here, piled up into a very very very small
+There is a bunch of scraps here, piled up into a very very small pile.
 heap.
 ~
 ~
@@ -1567,7 +1569,7 @@ L
 #435
 ring hero~
 a Hero's ring~
-The ring of hero's lies here.
+The ring of heros lies here.
 ~
 ~
 11 64 16386 0
@@ -1575,15 +1577,15 @@ The ring of hero's lies here.
 0 0 20000
 E
 ring hero~
-Perfectly circular, the ring is an absolute work of art.  Made of
-seemingly 24 Karat gold and faceted with 20 different rare gemstones,
-the ring is more intricate than the King of Pancea's most prized
-jewelry.  There seems to be in inscription.
+  Perfectly circular, the ring is an absolute work of art.  Made of
+seemingly 24 Karat gold and faceted with 20 different rare gemstones, the
+ring is more intricate than the King of Pancea's most prized jewelry. 
+There seems to be in inscription.
 ~
 E
 inscription~
-Etched along the inside of the ring are the words
-"heroes hold high the standard".
+  Etched along the inside of the ring are the words
+  "heroes hold high the standard".
 ~
 P
 obj_hero_ring
@@ -1662,7 +1664,7 @@ A fine leather whip.
 #444
 potion cure light druid~
 a druidic potion of cure light~
-a druidic potion of cure light has been left here.
+A druidic potion of cure light has been left here.
 ~
 ~
 10 0 1 0
@@ -1671,7 +1673,7 @@ a druidic potion of cure light has been left here.
 #445
 potion cure critic druid~
 a druidic potion of cure critic~
-a druidic potion of cure critic has been left here.
+A druidic potion of cure critic has been left here.
 ~
 ~
 10 0 1 0
@@ -1680,7 +1682,7 @@ a druidic potion of cure critic has been left here.
 #446
 potion cure serious druid~
 a druidic potion of cure serious~
-a druidic potion of cure serious has been left here.
+A druidic potion of cure serious has been left here.
 ~
 ~
 10 0 1 0
@@ -1689,7 +1691,7 @@ a druidic potion of cure serious has been left here.
 #447
 potion heal druid~
 a druidic potion of healing~
-a druidic potion of healing has been left here.
+A druidic potion of healing has been left here.
 ~
 ~
 10 0 1 0
@@ -1698,7 +1700,7 @@ a druidic potion of healing has been left here.
 #448
 potion remove poison druid~
 a druidic potion of remove poison~
-a druidic potion of remove poison has been left here.
+A druidic potion of remove poison has been left here.
 ~
 ~
 10 0 1 0
@@ -1707,7 +1709,7 @@ a druidic potion of remove poison has been left here.
 #449
 potion cure blindness druid~
 a druidic potion of cure blindness~
-a druidic potion of cure blindness has been left here.
+A druidic potion of cure blindness has been left here.
 ~
 ~
 10 0 1 0
@@ -1716,7 +1718,7 @@ a druidic potion of cure blindness has been left here.
 #450
 potion strength druid~
 a druidic potion of strength~
-a druidic potion of strength has been left here.
+A druidic potion of strength has been left here.
 ~
 ~
 10 0 1 0
@@ -1725,7 +1727,7 @@ a druidic potion of strength has been left here.
 #451
 potion refresh druid~
 a druidic potion of refresh~
-a druidic potion of refresh has been left here.
+A druidic potion of refresh has been left here.
 ~
 ~
 10 0 1 0
@@ -1734,7 +1736,7 @@ a druidic potion of refresh has been left here.
 #452
 bow longbow ranger crafted~
 a great oaken longbow~
-a large longbow lies here covered in dust.
+A large longbow lies here covered in dust.
 ~
 ~
 6 1610612736 8193 0
@@ -1743,7 +1745,7 @@ a large longbow lies here covered in dust.
 #453
 feathers feather ranger~
 a little clump of feathers~
-a little clump of feathers is lying here in a pile.
+A little clump of feathers is lying here in a pile.
 ~
 ~
 12 0 16385 0
@@ -1752,7 +1754,7 @@ a little clump of feathers is lying here in a pile.
 #454
 arrow ranger crafted~
 a long, slender arrow~
-a long, straight arrow lies here, blurred by dust.
+A long, straight arrow lies here, blurred by dust.
 ~
 ~
 7 1073741824 1 0
@@ -1770,7 +1772,7 @@ A dark and evil looking plant grows here.  It is as dark as night.
 #456
 midnight plant eye~
 an eye of midnight~
-An odd looking plant grows here.  It has midnight colored eyes.
+An odd-looking plant grows here.  It has midnight colored eyes.
 ~
 ~
 8 64 1 0
@@ -1815,7 +1817,7 @@ Some hellebore grows here.
 #461
 mistletoe plant~
 a sprig of mistletoe~
-A holly like plant grows here.  Kind of makes you want to kiss someone.
+A holly-like plant grows here.  Kind of makes you want to kiss someone.
 ~
 ~
 8 64 1 0
@@ -1842,7 +1844,7 @@ A plant grows here.  Its leaves look like a rooster's comb.
 #464
 black lotus plant~
 a black lotus plant~
-A black and evil looking plant grows here.
+A black and evil-looking plant grows here.
 ~
 ~
 8 64 1 0
@@ -2113,7 +2115,8 @@ You see a small piece of paper that looks important.
 1 0 -1
 E
 clue~
-The butler did it~
+The butler did it
+~
 #492
 donut~
 a powdered donut~
@@ -2134,7 +2137,8 @@ You see an insignificant detail on the ground.  Perhaps it's a life?
 1 10000 -1
 E
 clue~
-The butler did it~
+The butler did it
+~
 #494
 newbie faq brochure~
 a newbie brochure~
@@ -2154,7 +2158,7 @@ a 1 point quest token~
 A quest token worth 1 point is here.
 ~
 ~
-12 0 16385 0
+12 67108864 16385 0
 0 0 0 0
 1 0 0
 #496
@@ -2163,7 +2167,7 @@ a 5 point quest token~
 A quest token worth 5 points is here.
 ~
 ~
-12 0 16385 0
+12 67108864 16385 0
 0 0 0 0
 1 0 0
 #498
@@ -2395,9 +2399,9 @@ A large bulletin board is mounted to a wall here, labeled "Stories".
 0 0 0
 E
 board~
-Use "Look AT board" to see a listing of the messages. Use "Read
-<message number" or "Remove <msg number>" to read or remove a
-message, respectively.
+  Use "Look AT board" to see a listing of the messages. Use "Read
+<message number" or "Remove <msg number>" to read or remove a message,
+respectively.
 ~
 P
 board -max=50
@@ -2412,9 +2416,9 @@ A large bulletin board is mounted to a wall here, labeled "History".
 0 0 0
 E
 board~
-Use "Look AT board" to see a listing of the messages. Use "Read
-<message number" or "Remove <msg number>" to read or remove a
-message, respectively.
+  Use "Look AT board" to see a listing of the messages.  Use "Read
+<message number" or "Remove <msg number>" to read or remove a message,
+respectively.
 ~
 P
 board

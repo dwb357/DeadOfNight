@@ -197,14 +197,14 @@ A
 A
 40 3
 L
-60
+45
 #12226
 kelt shaman staff~
 the shaman's staff~
 The staff of the shaman lies in the dirt here.
 ~
 ~
-5 33554817 24577 2415919481
+5 33554817 24577 2415919993
 0 5 7 6
 15 10000 100000
 A
@@ -214,7 +214,7 @@ A
 A
 1 1
 L
-70
+60
 #ROOMS
 #12225
 Dense Forest~

@@ -132,6 +132,8 @@ use~
 10000 0 -1
 P
 Fountain
+L
+1
 #12826
 obsidian armor~
 some obsidian armor~
@@ -230,6 +232,8 @@ E
 bone~
   An old bone that used to belong to somebody.
 ~
+L
+1
 #12832
 giant club~
 a huge club~
@@ -338,6 +342,8 @@ gods to seal Estran's forces deep within the earth.  And here did they
 lay to rest the greatest soldiers of the light so that none would forget
 what had happened.
 ~
+L
+1
 #12835
 box~
 a box~
@@ -351,6 +357,8 @@ E
 box~
   The box contains pamphlets and has a small lid to keep out the rain.
 ~
+L
+1
 #12836
 some scattered coins~
 some coins~
@@ -360,6 +368,8 @@ use~
 20 4 1 0
 14259 0 0 0
 0 0 0
+L
+1
 #12837
 mound dirt~
 mound dirt~
@@ -374,6 +384,8 @@ mound dirt~
   The dirt is heaped up slightly higher here as if something were beneath
 it.
 ~
+L
+1
 #12838
 skimpy chainmail bikini~
 a skimpy chainmail bikini top~
@@ -395,7 +407,7 @@ skimpy chainmail bikini top ~
 Feminine yet not too dainty.
 ~
 L
-45
+35
 #12839
 skimpy chainmail loincloth~
 a skimpy chainmail loincloth~
@@ -408,7 +420,7 @@ use~
 A
 9 -10
 A
-33 20
+33 15
 A
 17 -30
 E
@@ -417,7 +429,7 @@ skimpy chainmail~
 nasty thrust?
 ~
 L
-45
+35
 #12840
 dirt mound~
 mound dirt~
@@ -432,6 +444,8 @@ mound dirt~
   The dirt is heaped up slightly higher here as if something were beneath
 it.
 ~
+L
+1
 #12841
 ornate key~
 an ornate key~
@@ -446,6 +460,8 @@ ornate key~
   It has so many scrolls and curlicues that it's hard to tell which part
 goes into the lock.  In fact it may open several different locks.
 ~
+L
+1
 #12842
 blessed hammer~
 a holy hammer~
@@ -484,6 +500,8 @@ body preserved corpse~
   This appears to be the body of some unknown holy woman.  Neither the
 body nor her items have suffered the slightest bit of decay.
 ~
+L
+1
 #12844
 kilt skirt~
 a green and red checkered skirt~
@@ -2033,7 +2051,7 @@ S
 ~
 #ZONE
 #12825
-Evil realm~
+Evil Realm~
 12899 30 2
 * AUTHOR: Todd Hawkins          toddjhawkins@hotmail.com
 *                      The door in room 1059 needs to lead to the ticket taker in the opera house in Shaddathdale

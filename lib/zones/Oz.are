@@ -648,6 +648,8 @@ A large fountain made of some kind of pearly white stone is here.
 10000 0 -1
 P
 Fountain
+L
+1
 #11776
 corn bread cornbread~
 the cornbread~
@@ -669,7 +671,7 @@ a blue helmet~
 A blue helmet is resting here.
 ~
 ~
-11 69 17 73
+11 69 17 585
 0 0 0 0
 10 7500 2000
 A
@@ -682,7 +684,7 @@ blue helmet~
 around the brim.
 ~
 L
-40
+30
 #11778
 blue armor~
 some blue armor~
@@ -751,6 +753,8 @@ glass key~
   Looking at this key, you can see items through it, although they are a
 bit distorted.
 ~
+L
+1
 #11783
 dog key~
 a dog key~
@@ -760,6 +764,8 @@ A key engraved with a dog's image is lying here.
 18 8 1 0
 0 0 0 0
 0 1 -1
+L
+1
 #11784
 bone key~
 a bone key~
@@ -780,6 +786,8 @@ A small container made of tin is resting here.
 14 75 16385 0
 21 57 35 10
 3 500 -1
+L
+1
 #11786
 black wurm fragment~
 a black fragment~
@@ -811,6 +819,8 @@ pantry~
   This pantry is essentially a large cabinet made for holding food.  It
 is made out of wood, has door, and a number of shelves inside.
 ~
+L
+1
 #11788
 banana~
 a banana~
@@ -824,6 +834,8 @@ E
 banana~
   The banana is definitely ripe enough to eat.
 ~
+L
+1
 #11789
 orange~
 an orange~
@@ -833,6 +845,8 @@ A big juicy orange is here, tempting you.
 19 65552 16385 0
 5 0 0 0
 1 5 0
+L
+1
 #11790
 groundhog pendant~
 the groundhog pendant~
@@ -858,6 +872,8 @@ bottle green~
   The green bottle is fairly large, and is closed with a stopper sealed
 with wax.  Looking closely, you think you can see movement inside of it.
 ~
+L
+1
 #11792
 black leather armor~
 some black leather armor~
@@ -900,7 +916,7 @@ monkey claw dagger~
   This long, evil looking dagger has a monkey claw etched into the blade.
 ~
 L
-50
+22
 #11795
 claw sword~
 a claw sword~
@@ -915,7 +931,7 @@ A
 A
 30 33
 L
-60
+30
 #11796
 shining cape~
 the shining cape~
@@ -956,14 +972,14 @@ A large claymore is resting here.
 A
 40 4
 L
-63
+35
 #11799
 bulg pike~
 a bulg pike~
 The short bulg pike is resting here.
 ~
 ~
-5 33554504 8193 107
+5 33554504 8193 619
 0 5 6 11
 10 5000 40000
 A
@@ -986,7 +1002,7 @@ A
 A
 40 2
 L
-40
+18
 #11801
 basket~
 a basket~
@@ -1001,6 +1017,8 @@ basket~
   This is a simple basket woven from long thin leaves.  It's good for
 holding fruit.
 ~
+L
+1
 #11802
 dwikaa fruit~
 the dwikaa fruit~
@@ -1026,6 +1044,8 @@ A brightly colored bauble is here, shining faintly.
 13 4 1 0
 0 0 0 0
 5 500 0
+L
+1
 #11804
 necronomicon scroll ~
 the Necronomicon~
@@ -1043,7 +1063,7 @@ looking at it, you get a whiff of something that reminds you of death.
 L
 25
 #11805
-brown parchment scroll~
+brown parchment scroll ~
 a brown parchment~
 A brown parchment is here, collecting dust.
 ~
@@ -1054,7 +1074,7 @@ A brown parchment is here, collecting dust.
 L
 25
 #11806
-bronze potion curse~
+bronze potion curse blind ~
 a bronze potion~
 A bronze potion is sitting here.
 ~
@@ -1078,6 +1098,8 @@ cabinet~
   This cabinet of rich dark wood has a door which is closed.  You can see
 a small keyhole in the door.
 ~
+L
+1
 #11808
 bone potion true sight sense ~
 a bone colored potion~

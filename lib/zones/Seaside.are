@@ -778,7 +778,7 @@ A huge sword lies in the dust.
 A
 40 2
 L
-30
+18
 #12001
 cloak cloth blue~
 the cloak~
@@ -791,7 +791,7 @@ A pile of blue material lies here in a heap.
 A
 17 10
 A
-25 3
+25 -3
 L
 40
 #12002
@@ -816,6 +816,8 @@ Fried bananas swim in a caramel sauce on a blue plate.
 19 16 16385 0
 6 0 0 0
 1 25 25
+L
+1
 #12004
 mug whiskey~
 the mug~
@@ -858,6 +860,8 @@ A small, wheeled cart sits here.
 13 4 1 0
 0 0 0 0
 10 100 100
+L
+1
 #12008
 scroll~
 the scroll~
@@ -867,6 +871,8 @@ A scroll sits here, written in an odd language.
 13 16 1 0
 0 0 0 0
 1 5 5
+L
+1
 #12009
 breastplate plate~
 the breastplate~
@@ -877,7 +883,7 @@ A shiny piece of armor lays here.
 8 8 0 0
 10 1000 2000
 A
-17 30
+17 -30
 L
 30
 #12010
@@ -890,7 +896,7 @@ Some shiny metal lies here.
 6 6 0 0
 6 10000 2000
 A
-17 25
+17 -25
 L
 30
 #12011
@@ -903,7 +909,7 @@ A pile of shiny metal lies here.
 6 6 0 0
 5 10000 2000
 A
-17 25
+17 -25
 L
 30
 #12012
@@ -916,7 +922,7 @@ A large oval shield lies here.
 8 8 0 0
 20 100 0
 A
-17 25
+17 -25
 L
 30
 #12013
@@ -1033,6 +1039,8 @@ A pile of feathers lays here in a forlorn heap.
 13 16 16385 0
 0 0 0 0
 1 50 50
+L
+1
 #12023
 spectacles glasses~
 the spectacles~
@@ -1078,7 +1086,7 @@ the robe~
 A pile of cloth lies here.
 ~
 ~
-11 301990160 9 1005
+11 33554704 9 1005
 0 0 0 0
 5 50000 50000
 A
@@ -1145,7 +1153,7 @@ A pair of boots lie here.
 10 10 0 0
 5 5000 5000
 A
-17 20
+17 -20
 A
 14 10
 E
@@ -1154,7 +1162,7 @@ leather boots~
 (most notably at the toe).
 ~
 L
-30
+15
 #12032
 neckguard leather~
 the neckguard~
@@ -1165,7 +1173,7 @@ A loop of leather lies here.
 10 10 0 0
 5 5000 5000
 A
-17 15
+17 -15
 L
 30
 #12033
@@ -1178,7 +1186,7 @@ A thick strip of leather lies here.
 10 10 0 0
 2 15000 5000
 A
-17 20
+17 -20
 A
 40 1
 L
@@ -1193,7 +1201,7 @@ A small loop of leather lies here.
 10 10 0 0
 5 15000 5000
 A
-17 15
+17 -15
 A
 1 1
 L
@@ -1219,7 +1227,7 @@ blood bloody dagger~
 seems to be able to clean it off.
 ~
 L
-30
+20
 #12036
 cloak leather~
 the cloak~
@@ -1232,7 +1240,7 @@ A pile of leather scraps lie here.
 A
 17 10
 A
-35 20
+35 15
 E
 cloak leather scraps~
   This cloak is all pieced together from different hides, giving it a
@@ -1250,7 +1258,7 @@ A pile of leather lies here.
 0 0 0 0
 3 10000 10000
 A
-17 30
+17 -30
 L
 30
 #12038
@@ -1263,7 +1271,7 @@ A pile of leather lays here.
 0 0 0 0
 8 20000 10000
 A
-17 30
+17 -30
 L
 30
 #12039
@@ -1276,11 +1284,11 @@ Some old worn leather slippers lie here.
 0 0 0 0
 3 15000 5000
 A
-17 20
+17 -20
 A
 14 10
 L
-30
+15
 #ROOMS
 #12000
 City Gates~
@@ -3186,6 +3194,8 @@ G 3     12016     99
 G 4     12017     99
 M 0     12012     5     12032    Dog
 M 0     12010     2     12033    Crier
+E 1     12026     10     5    robe of office
+G 0     12008     99          scroll
 M 0     12002     20     12034    Guard
 E 1     12002     99     16    short sword
 M 0     12002     20     12034    Guard

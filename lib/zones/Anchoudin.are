@@ -389,6 +389,8 @@ use~
 15 0 0 0
 50 13 10416 0
 100 0 -1
+L
+1
 #10416
 small cabinet key~
 key~
@@ -406,15 +408,15 @@ a pair of bladed boots~
 A pair of razor tipped boots lay on the floor.
 ~
 use~
-9 33554721 65 1610613229
+9 33554721 65 1610613741
 15 15 0 0
 4 150000 150000
 A
 2 3
 A
-33 20
+33 15
 L
-60
+40
 #10418
 pile gold treasure~
 gold~
@@ -424,6 +426,8 @@ use~
 20 0 1 0
 20000 0 0 0
 20 0 0
+L
+1
 #10419
 asha sword sharp golden~
 a razor sharp sword~
@@ -432,7 +436,7 @@ A razor sharp blade with a golden hilt lies here.
 use~
 5 33554465 8193 1073742827
 0 8 7 5
-18 150000 150000
+18 150000 100000
 A
 13 25
 A
@@ -440,7 +444,7 @@ A
 A
 46 1
 L
-75
+55
 #10420
 crested sword~
 a crested sword~
@@ -464,7 +468,7 @@ use~
 0 5 5 11
 4 50000 50000
 A
-32 20
+32 15
 A
 40 3
 L
@@ -475,9 +479,9 @@ a cracked amulet~
 A small crest, cracked and beaten by time, lies here in the dust.
 ~
 use~
-11 33554496 5 1073741832
+11 33554496 5 1073742344
 12 12 0 0
-5 250000 250000
+5 250000 180000
 A
 3 2
 A
@@ -537,7 +541,7 @@ This collar seems to fluctuate on the ground.
 use~
 9 33554432 5 1073741824
 20 20 0 0
-4 120000 120000
+4 120000 80000
 A
 1 1
 A
@@ -552,9 +556,9 @@ a rusty knife~
 You see a small rusty knife.
 ~
 use~
-5 33554433 24577 134217876
+5 33554433 24577 134218132
 0 5 6 11
-9 150000 150000
+9 150000 80000
 A
 1 1
 A
@@ -600,23 +604,25 @@ use~
 19 0 49153 0
 5 0 0 0
 1 15 15
+L
+1
 #10431
 shield asha gold silver~
 a gold and silver shield~
 A large dish laced with gold and silver rests on the floor.
 ~
 use~
-9 33554465 16897 1073742155
+9 33554465 16897 1073742667
 45 45 0 0
 10 250000 250000
 A
-36 20
+36 15
 A
 14 30
 A
 40 3
 L
-70
+45
 #ROOMS
 #10415
 Before a Great Altar~

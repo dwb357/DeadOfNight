@@ -381,6 +381,8 @@ A secret key lies here.
 18 32 1 0
 0 0 0 0
 1 0 -1
+L
+1
 #11901
 key treasury~
 treasury key~
@@ -390,6 +392,8 @@ The key to the treasury lies here.
 18 0 1 0
 0 0 0 0
 5 0 -1
+L
+1
 #11902
 ring one~
 the One Ring~
@@ -406,7 +410,7 @@ A
 A
 12 20
 L
-60
+45
 #11903
 crown saruman~
 the Crown of Saruman~
@@ -428,13 +432,13 @@ the sword of Frodo~
 An old sword lies here.
 ~
 ~
-5 33554496 8193 270532612
+5 33554496 8193 270533012
 0 6 7 3
 10 100000 100000
 A
 40 4
 L
-60
+50
 #11905
 sword aragorn~
 the sword of Aragorn~
@@ -451,7 +455,7 @@ A
 A
 57 29
 L
-60
+50
 #11906
 ball water metal~
 a strange ball of metal~
@@ -468,10 +472,10 @@ L
 #11907
 axe gimli ~
 Gimli's axe~
-Gimli's Axe lies here.
+Gimli's axe lies here.
 ~
 ~
-5 134217793 24577 268435537
+5 134217793 24577 81
 0 4 8 5
 10 200000 20000
 A
@@ -481,7 +485,7 @@ A
 A
 57 2
 L
-60
+40
 #11908
 key shelob~
 the key of Shelob~
@@ -491,6 +495,8 @@ An old key lies here, forgotten.
 18 134217731 1 0
 0 0 0 0
 5 0 -1
+L
+1
 #11909
 dagger sam~
 Sam's dagger~
@@ -512,7 +518,7 @@ the bow of Legolas~
 The bow of Legolas lies here, lost.
 ~
 ~
-6 96 24577 1342177366
+6 96 24577 1342177622
 18 4 0 0
 12 250000 25000
 A
@@ -525,7 +531,7 @@ a Dark Rider's sword~
 A Dark Rider's sword lies here, forgotten.
 ~
 ~
-5 33554497 8193 2952790089
+5 33554497 8193 2952790601
 0 5 5 3
 10 200000 40000
 A
@@ -537,14 +543,14 @@ A
 A
 57 29
 L
-65
+50
 #11912
 sword king dark rider ~
 the Nazgul King's sword~
 The Dark Rider King's sword is here, gathering dust.
 ~
 ~
-5 33554529 24577 2952790139
+5 33554529 24577 2952790651
 0 5 8 3
 12 100000 45000
 A
@@ -558,7 +564,7 @@ A
 A
 57 29
 L
-80
+50
 #11913
 gauntlets kings dark rider~
 the Nazgul King's gauntlets~
@@ -575,7 +581,7 @@ A
 A
 1 1
 L
-80
+60
 #11914
 spectacles eye glasses~
 some all-seeing glasses~
@@ -598,6 +604,8 @@ A treasure lies here, forgotten.
 20 0 1 0
 25000 0 0 0
 10 0 0
+L
+1
 #11916
 huge treasure coins~
 a huge treasure~
@@ -607,6 +615,8 @@ A huge treasure lies here.
 20 0 1 0
 50000 0 0 0
 0 0 0
+L
+1
 #11917
 sword stolen strength~
 a stolen sword~
@@ -625,7 +635,7 @@ A
 A
 57 29
 L
-70
+50
 #11918
 eye spuelga~
 the Eye of Spuelga~
@@ -638,72 +648,72 @@ The Eye of Spuelga lies here.
 A
 29 33554432
 L
-70
+50
 #11919
 armor saruman plate~
 Saruman's plate~
 An old, scarred breastplate lies here.
 ~
 ~
-9 33 9 270532609
+9 33 9 270532673
 20 20 0 0
 40 20000 50000
 A
 13 20
 L
-60
+50
 #11920
 leggings saruman armor~
 Saruman's leggings~
 A pair of leggings lies here, lost.
 ~
 ~
-9 134217794 33 270532609
+9 134217794 33 270532673
 15 15 0 0
 25 20000 50000
 A
 14 40
 L
-60
+50
 #11921
 sleeves saruman armor~
 the sleeves of Saruman~
 A pair of sleeves lie here, forgotten long ago.
 ~
 ~
-9 33554496 257 270532609
+9 33554496 257 270532673
 15 15 0 0
 15 15000 60000
 A
 1 3
 L
-60
+50
 #11922
 helm saruman armor~
 Saruman's helm~
 A rusted helm lies on the ground.
 ~
 ~
-9 66 17 270532609
+9 66 17 270532673
 5 5 0 0
 5 18000 60000
 A
 12 40
 L
-60
+50
 #11923
 gauntlets saruman armor~
 Saruman's gauntlets~
 A pair of gauntlets lie here, rusting in the water.
 ~
 ~
-9 65 129 270532609
+9 65 129 270532673
 10 10 0 0
 5 14000 75000
 A
 41 3
 L
-60
+50
 #11924
 potion heal aqua~
 an aqua potion~

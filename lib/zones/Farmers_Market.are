@@ -535,6 +535,8 @@ A sausage in a grease soaked bun lays here uneaten.
 19 16 1 0
 12 0 0 0
 1 25 25
+L
+1
 #11547
 rat stick~
 a rat on a stick~
@@ -544,6 +546,8 @@ A rat that's been skewered on a stick and dipped in ketchup lays here.
 19 16 1 0
 12 0 0 0
 1 25 25
+L
+1
 #11548
 small wooden club~
 a club~
@@ -551,10 +555,12 @@ A small wooden club has been carelessly discarded here.
 ~
 ~
 5 16 8193 0
-0 1 1 4
+0 1 8 4
 5 500 500
 A
 19 1
+L
+1
 #11549
 dwarven bread~
 a bread~
@@ -568,6 +574,8 @@ A
 18 -2
 A
 19 1
+L
+1
 #11550
 leather apron~
 an apron~
@@ -578,7 +586,9 @@ A pile of leather lies on the floor.
 0 0 0 0
 40 750 750
 A
-17 10
+17 -10
+L
+1
 #11551
 razor~
 a razor~
@@ -601,6 +611,8 @@ A really big rock sits here.
 8 8 1 0
 0 0 0 0
 250 5 5
+L
+1
 #11553
 gem stone rock~
 a shiny rock~
@@ -610,6 +622,8 @@ A shiny gem glints at you from the floor.
 8 8 1 0
 0 0 0 0
 1 250 250
+L
+1
 #11554
 display case~
 a case~
@@ -619,6 +633,8 @@ A display case for gemstones sits here.
 13 4 0 0
 0 0 0 0
 750 0 -1
+L
+1
 #ROOMS
 #11546
 In Front of the Farmer's Market~

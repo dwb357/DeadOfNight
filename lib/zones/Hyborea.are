@@ -611,7 +611,7 @@ the Atlantean Sword~
 The sword of a dead Atlantean king is propped up here!
 ~
 ~
-5 100663300 8193 107
+5 100663300 8193 619
 0 6 8 3
 20 150000 60000
 A
@@ -715,7 +715,7 @@ A bowl of gooey black paint glistens in the light.
 0 0 0 0
 1 25000 2000
 A
-35 20
+35 15
 A
 17 -5
 L
@@ -741,7 +741,7 @@ the Canach sword~
 This finely crafted bastard sword has a bloody blade!
 ~
 ~
-5 4 8193 134217835
+5 4 8193 134218347
 0 5 6 3
 18 130000 26000
 A
@@ -763,13 +763,15 @@ A
 5 -2
 P
 nodrop
+L
+1
 #15385
 thorgrims hammer~
 Thorgrim's Hammer~
 A heavy hammer of hard wood lies here.
 ~
 ~
-5 603979856 8193 134217835
+5 603979856 8193 134218347
 0 5 5 6
 19 90000 9000
 A
@@ -784,7 +786,7 @@ Rexor's Axe~
 A large, double-headed axe is waiting to be picked up and used!
 ~
 ~
-5 637534276 8193 134217835
+5 637534276 8193 134218347
 0 4 6 5
 18 80000 30000
 A
@@ -806,6 +808,8 @@ A bottle of beer with three frogs on the label is dripping with condensation.
 17 65536 1 0
 3 2 1 0
 4 25 0
+L
+1
 #15388
 lizard lager~
 a bottle of Lizard Lager~
@@ -815,6 +819,8 @@ A nice bottle of beer with a lizard on the label is sweating in the heat!
 17 65552 1 0
 3 2 1 0
 4 25 0
+L
+1
 #15389
 warthog whiskey~
 a flask of Warthog Whiskey~
@@ -824,6 +830,8 @@ Here is a nifty metal flask with a carved hog's head for a cap.
 17 4 1 0
 6 1 5 0
 7 40 0
+L
+1
 #15390
 wolfgangs brew~
 a mug of Wolfgang's Brew~
@@ -833,6 +841,8 @@ A large, fancy mug containing a dark, bubbling fluid waits to be consumed.
 17 4 1 0
 3 3 3 3
 4 45 0
+L
+1
 #15391
 beef jerky~
 a strip of "Macho Guy" beef jerky~
@@ -842,6 +852,8 @@ The image of a strange man appears on the wrapper of this piece of beef jerky
 19 16 1 0
 2 0 0 0
 0 25 0
+L
+1
 #15392
 helm war antique~
 an antique war helm~
@@ -908,7 +920,7 @@ the Aquilonian plate~
 The armor worn by an Aquilonian guardsman lies here.
 ~
 ~
-9 4 9 107
+9 4 9 619
 20 20 0 0
 25 40000 4000
 A

@@ -309,6 +309,8 @@ A small grey potion is here waiting to be quaffed.
 10 81 16385 0
 20 15 0 0
 1 2500 0
+L
+1
 #10186
 barrel water~
 a barrel~
@@ -329,6 +331,8 @@ An opaque potion sits here in the dust.
 10 0 16385 0
 20 85 0 0
 1 6500 0
+L
+10
 #10188
 mug beer~
 a mug of beer~
@@ -343,6 +347,8 @@ pint guinness~
   It has a smooth white head on it.  You take a moment to carve a smiley
 face in the foam with your finger.
 ~
+L
+1
 #10189
 barrel beer~
 a barrel of beer~
@@ -363,6 +369,8 @@ A finely crafted piece of bone is here.
 18 134217728 1 0
 0 0 0 0
 1 1 1
+L
+1
 #ROOMS
 #10185
 A Path~

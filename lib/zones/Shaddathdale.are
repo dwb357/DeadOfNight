@@ -1250,6 +1250,8 @@ A lumpy green fruit of some sort lies here.
 19 16 1 0
 2 0 0 0
 1 18 0
+L
+1
 #15877
 mango~
 a mango~
@@ -1259,6 +1261,8 @@ An unusual piece of fruit sits here, ripe for eating.
 19 16 1 0
 3 0 0 0
 1 24 0
+L
+1
 #15878
 strawberry~
 a strawberry~
@@ -1268,6 +1272,8 @@ A luscious red strawberry just begs to be eaten.
 19 16 1 0
 1 0 0 0
 1 4 0
+L
+1
 #15879
 bablemelon~
 a bablemelon~
@@ -1277,6 +1283,8 @@ A coconut-sized, peach colored fruit with a small stem is here.
 19 16 1 0
 4 0 0 0
 2 25 0
+L
+1
 #15880
 ginger~
 some ginger~
@@ -1286,6 +1294,8 @@ Some ginger sits here, ready to season your pies.
 19 16 1 0
 1 0 0 0
 1 150 0
+L
+1
 #15881
 cinnamon stick~
 a cinnamon stick~
@@ -1295,6 +1305,8 @@ A brown stick that smells of cinnamon lies here.
 19 16 1 0
 1 0 0 0
 1 100 0
+L
+1
 #15882
 ginseng root~
 a ginseng root~
@@ -1317,6 +1329,8 @@ A paper box containing some cloves rests here.
 19 16 1 0
 1 0 0 0
 1 100 0
+L
+1
 #15884
 pepper black shaker~
 some black pepper~
@@ -1338,7 +1352,7 @@ A pair of thick wool socks wait to warm your feet.
 10 10 0 0
 1 15000 3000
 L
-30
+1
 #15886
 tunic hooded pink hood~
 a hooded tunic~
@@ -1351,7 +1365,7 @@ A stylish pink tunic with a hood is folded up neatly.
 A
 17 -10
 L
-30
+10
 #15887
 shirt silk~
 silk shirt~
@@ -1361,6 +1375,8 @@ A silk shirt of the finest quality is getting wrinkled lying here.
 11 16 9 0
 0 0 0 0
 2 175 0
+L
+1
 #15888
 cloak satin blue~
 a satin cloak~
@@ -1451,6 +1467,8 @@ A small, glimmering black stone lies on the ground at your feet.
 8 8 16385 0
 0 0 0 0
 1 15000 0
+L
+1
 #15896
 red emote stone~
 a red emote stone~
@@ -1460,6 +1478,8 @@ A small, glimmering red stone lies on the ground at your feet.
 8 8 16385 0
 0 0 0 0
 1 15000 0
+L
+1
 #15897
 blue emote stone~
 a blue emote stone~
@@ -1469,6 +1489,8 @@ A small, glimmering blue stone lies on the ground at your feet.
 8 8 16385 0
 0 0 0 0
 1 15000 0
+L
+1
 #15898
 white emote stone~
 a white emote stone~
@@ -1478,6 +1500,8 @@ A small, glimmering white stone lies on the ground at your feet.
 8 8 16385 0
 0 0 0 0
 1 15000 0
+L
+1
 #15899
 purple emote stone~
 a purple emote stone~
@@ -1487,6 +1511,8 @@ A small, glimmering purple stone lies on the ground at your feet.
 8 8 16385 0
 0 0 0 0
 1 15000 0
+L
+1
 #15900
 pumpernickel bread~
 a loaf of pumpernickel bread~
@@ -1496,6 +1522,8 @@ A small loaf of dark-colored bread sits here steaming.
 19 16 1 0
 8 0 0 0
 1 65 0
+L
+1
 #15901
 cinnamon roll~
 a cinnamon roll~
@@ -1505,6 +1533,8 @@ A fresh, hot cinnamon roll sits here with a raisin poking out its top.
 19 16 1 0
 2 0 0 0
 1 30 0
+L
+1
 #15902
 cheese danish~
 a cheese danish~
@@ -1514,6 +1544,8 @@ A fresh cream cheese danish is waiting to melt in your mouth.
 19 16 16385 0
 2 0 0 0
 1 35 0
+L
+1
 #15903
 chocolate cake~
 a chocolate cake~
@@ -1523,6 +1555,8 @@ A big, fresh chocolate cake is still hot.
 19 16 16385 0
 12 0 0 0
 2 100 0
+L
+1
 #15904
 chocolate chip cookie~
 a chocolate chip cookie~
@@ -1532,13 +1566,15 @@ A fresh classic chocolate chip cookie has been left here for you.
 19 16 1 0
 2 0 0 0
 1 20 0
+L
+1
 #15905
 plate spring dawn~
 the Plate of the Spring Dawn~
 A brightly polished suit of plate awaits a noble wearer.
 ~
 ~
-9 33554437 9 1142948311
+9 33554437 9 1142948309
 20 20 0 0
 30 125000 75000
 A
@@ -1558,7 +1594,7 @@ the Holy Sword of the Rising Sun~
 A longsword with a bright, unblemished blade lies here.
 ~
 ~
-5 33554437 8193 1142948341
+5 33554437 8193 1142948309
 0 4 6 3
 12 150000 80000
 A
@@ -1595,11 +1631,11 @@ a short sword of backstabbing~
 A short sword with a slightly curved blade is waiting to be used.
 ~
 ~
-5 33554500 24577 2216690188
+5 33554500 24577 2216690588
 0 3 6 1
 8 54000 24000
 A
-32 20
+32 15
 A
 40 1
 L
@@ -1625,7 +1661,7 @@ the Flame Tongue~
 A longsword with a flaming red blade lies here.
 ~
 ~
-5 33554503 8193 107
+5 33554503 8193 619
 0 5 6 3
 10 300000 70000
 A
@@ -1646,7 +1682,7 @@ Some sticky gloves lie here.
 0 0 0 0
 1 125000 40000
 A
-38 20
+38 15
 L
 30
 #15912
@@ -1699,6 +1735,8 @@ A very old vase sits here, better be careful!
 8 8 1 0
 0 0 0 0
 2 1200 0
+L
+1
 #15917
 picture frame antique~
 an antique picture frame~
@@ -1759,7 +1797,7 @@ A pair of leather boots with fine, thick soles sits here.
 A
 2 1
 L
-20
+5
 #15922
 shoes leather~
 a pair of leather shoes~
@@ -1772,7 +1810,7 @@ A pair of leather shoes with thick soles sits here.
 A
 14 10
 L
-15
+5
 #15923
 sandals leather~
 a pair of leather sandals~
@@ -1785,7 +1823,7 @@ A pair of nice leather sandals with thick soles sits here.
 A
 12 10
 L
-15
+5
 #15924
 hat leather~
 leather hat~
@@ -1798,7 +1836,7 @@ A nice hat of the thickest leather is kept here.
 A
 3 1
 L
-20
+10
 #ROOMS
 #15875
 Shadow Gap~

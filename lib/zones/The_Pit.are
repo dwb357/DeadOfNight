@@ -186,7 +186,7 @@ steel-toe boots~
 A pair of boots with reinforced toes lay here waiting to be worn.
 ~
 ~
-11 4 65 1090519403
+11 4 65 1090519915
 0 0 0 0
 15 23000 12500
 A
@@ -202,6 +202,8 @@ A small pile of blood-splattered coins lay here!
 20 0 1 0
 5000 0 0 0
 5 0 -1
+L
+1
 #ROOMS
 #11415
 The Pit~

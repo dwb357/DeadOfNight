@@ -189,13 +189,15 @@ use~
 13 17 16385 0
 0 0 0 0
 1 0 0
+L
+1
 #13501
 sword ancient runed~
 the ancient sword~
 An ancient sword lays here, its intricate runes gleaming faintly.
 ~
 use~
-5 33554692 8193 1610612843
+5 33554692 8193 1610613355
 0 6 8 3
 10 75000 100000
 A
@@ -205,7 +207,7 @@ A
 A
 1 1
 L
-60
+50
 #13502
 silver visor~
 the silver visor~
@@ -239,7 +241,7 @@ A
 A
 57 3
 L
-50
+55
 #13504
 thorn whip~
 the thorn whip~
@@ -250,7 +252,7 @@ use~
 0 2 6 2
 5 500 500
 L
-50
+25
 #ROOMS
 #13500
 Hedge Maze~
@@ -1761,7 +1763,6 @@ D2
 ~
 0 0 13575
 D3
-
 ~
 ~
 0 0 13577
@@ -1827,6 +1828,10 @@ D3
 ~
 ~
 0 0 13580
+D1
+~
+~
+0 0 13574
 S
 #13578
 Burrow~
@@ -2060,7 +2065,7 @@ S
 13574 1 215 384 265 434
 13575 1 287 384 337 434
 13576 1 285 312 335 362
-13577 1 213 310 263 360
+13577 1 212 310 262 360
 13578 1 133 306 183 356
 13579 1 132 236 182 286
 13580 1 211 232 261 282
@@ -2073,7 +2078,7 @@ S
 #ZONE
 #13500
 Garden Gnome Home~
-13585 30 2
+13599 30 2
 * AUTHOR: Stormy
 *                      room #1083 connects north to  hedge maze room #9908
 *                      hedge maze room #9908 connects south to room #1083

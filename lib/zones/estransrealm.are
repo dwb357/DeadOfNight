@@ -324,7 +324,7 @@ an owl helm~
 A helm resembling the head of an owl lies here.
 ~
 use~
-9 33554500 17 1610613148
+9 33554500 17 1610613660
 5 5 0 0
 10 100000 200000
 A
@@ -489,6 +489,8 @@ use~
 15 8 0 0
 20 15 12912 0
 10000 0 -1
+L
+1
 #12912
 obsidian key~
 an obsidian key~
@@ -508,6 +510,8 @@ necklace silver~
   The wire necklace isn't strung through the key but actually grows out
 of it.
 ~
+L
+1
 #12913
 soul gem~
 a soul gem~
@@ -534,6 +538,8 @@ A
 31 59
 A
 53 20
+L
+1
 #12915
 rusty ladle~
 a rusty ladle~
@@ -554,7 +560,7 @@ ladle rusty~
   Ick!
 ~
 L
-80
+65
 #12916
 claws beast~
 razor sharp claws~
@@ -608,7 +614,7 @@ a katar~
 A sharp pointed weapon of some sort lies here.
 ~
 use~
-5 36 24577 2097160
+5 36 24577 2097672
 0 6 6 11
 5 50000 75000
 A
