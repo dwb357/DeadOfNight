@@ -306,7 +306,7 @@ the sweet aroma of fresh Lilac and Cherry blossoms that hangs in the air.
 D0
 ~
 ~
-0 0 3818
+0 0 3819
 D1
 ~
 ~
@@ -2380,6 +2380,22 @@ Aramith stands in the center of the pen, mysteriously tending his flock
 without moving.
 ~
 0 854704 2
+D2
+~
+~
+0 0 3819
+S
+#3819
+Entrance to the stables~
+You enter a small walkway leading to Aramith's Stables.  There is a
+wooden fence running the length of the walkway to keep your pets from
+wandering away.
+~
+0 592628 1
+D0
+~
+~
+0 0 3818
 D2
 ~
 ~
