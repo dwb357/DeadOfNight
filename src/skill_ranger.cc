@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:22:01 $
-*  $Revision: 1.27 $
+*  $Date: 1997/06/28 01:21:41 $
+*  $Revision: 1.28 $
 */
 #include "config.h"
 
@@ -826,9 +826,7 @@ void do_animal_friendship(struct char_data *ch, char *argument,int command)
   if (target->master)
     stop_follower(target, NULL, 0);
 
-  add_follower (target,ch);
-  fix_mob_bits (target);
-  SET_BIT(target->affected_by, AFF_CHARM);
+  MakeCharmed(ch, target, GET_MAX_LEVEL(ch), SKILL_ANIMAL_FRIENDSHIP, 12);
 
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
