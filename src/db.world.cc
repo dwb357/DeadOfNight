@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/30 20:56:40 $
-*  $Revision: 1.76 $
+*  $Date: 2002/10/30 22:51:16 $
+*  $Revision: 1.77 $
  */
 
 #include "system.h"
@@ -47,8 +47,8 @@ vector<zone_data, collectable>	zone_table;
 
 long room_count=0;
 
-int setup_dir(FILE *fl, room_data* rp, int dir);
-int is_empty(int zone_nr);
+bool setup_dir(FILE *fl, room_data* rp, int dir);
+bool is_empty(int zone_nr);
 void randomize_mob(char_data* ch);
 
 /* for setting zone flags */
@@ -137,11 +137,11 @@ void completely_cleanout_room(room_data *rp) {
     long tmp; \
 	  if(!parse_number("room file", #fld, \
 			   rp->number, (const char**) &ptr, &tmp)) \
-			       return 0; \
+			       return false; \
 				   fld = tmp; \
 				   }
 
-int load_one_room(FILE *fl, room_data *rp) {
+bool load_one_room(FILE *fl, room_data *rp) {
     int dir;
     int	tmp;
     char buf[256];
@@ -253,7 +253,7 @@ int load_one_room(FILE *fl, room_data *rp) {
 
     OccurToRoom(rp, 0, occurCreate, 0, NULL);
 
-    return 1;
+    return true;
 }
 
 
@@ -300,7 +300,7 @@ void boot_world(const char* file) {
 }
 
 /* read direction data */
-int setup_dir(FILE *fl, room_data* rp, int dir) {
+bool setup_dir(FILE *fl, room_data* rp, int dir) {
     char* ptr;
     char buf[256];
     room_direction_data* exit;
@@ -321,7 +321,7 @@ int setup_dir(FILE *fl, room_data* rp, int dir) {
     if(exit->keyword && isname("secret", exit->keyword))
         exit->exit_info |= EX_SECRET;
 
-    return 1;
+    return true;
 }
 
 
@@ -781,7 +781,7 @@ void reset_zone(int zone, int init) {
 }
 
 /* for use in reset_zone; return TRUE if zone 'nr' is free of PC's  */
-int is_empty(int zone_nr) {
+bool is_empty(int zone_nr) {
     return zone_table[zone_nr].pcs_in_zone == 0;
 }
 
@@ -798,11 +798,11 @@ void RecZwriteObj(FILE *fp, obj_data *o) {
     if (ITEM_TYPE(o) == ITEM_CONTAINER) {
 
         OBJ_IN_GDLIST(obj, o->contains)
-        Zwrite(fp, 'P', 1,
-               ObjVnum(obj),
-               obj_index[obj->item_number].number,
-               ObjVnum(obj), OBJ_SHORT(obj));
-        RecZwriteObj(fp, obj);
+            Zwrite(fp, 'P', 1,
+                   ObjVnum(obj),
+                   obj_index[obj->item_number].number,
+                   ObjVnum(obj), OBJ_SHORT(obj));
+            RecZwriteObj(fp, obj);
         END;
     }
 }
@@ -814,9 +814,9 @@ FILE *MakeZoneFile( char_data *c) {
     snprintf(buf, sizeof(buf), "zone/%s.zon", GET_NAME(c).c_str());
 
     if ((fp = fopen(buf, "w")) != NULL)
-        return(fp);
+        return fp;
     else
-        return(0);
+        return NULL;
 
 }
 
@@ -843,26 +843,26 @@ room_data *room_find_or_create(int key) {
     return rv;
 }
 
-int room_enter(int key, room_data* rv) {
+bool room_enter(int key, room_data* rv) {
     if((key < 0) || (key >= WORLD_SIZE)) {
         print_log("room_enter: Illegal room #%d", key);
-        return 0;
+        return false;
     }
 
 #if HASH
     return hash_enter(&room_db, key, rv);
 #else
     if(room_db[key])
-        return 0;
+        return false;
 
     room_db[key] = rv;
     if(key > top_of_world)
         top_of_world = key;
-    return 1;
+    return true;
 #endif
 }
 
-int room_remove(int key) {
+void room_remove(int key) {
     room_data *tmp;
 
 #if HASH
@@ -874,7 +874,6 @@ int room_remove(int key) {
 
     delete tmp;
 
-    return(0);
 }
 
 bool RoomIterator::iterate(void) 
@@ -918,16 +917,16 @@ room_data *real_roomp(int virt)
     return hash_find(&room_db, virt);
 #else
 
-    return((virt<=top_of_world&&virt>-1)?room_db[virt]:0);
+    return (virt<=top_of_world && virt>-1) ? room_db[virt] : 0;
 #endif
 }
 
-int same_zone(char_data* ch, char_data* vict) {
+bool same_zone(char_data* ch, char_data* vict) {
     room_data*	cr;
     room_data*	vr;
 
     if(!ch || !vict)
-        return 0;
+        return false;
 
     cr = real_roomp(ch->in_room);
     vr = real_roomp(vict->in_room);
@@ -945,18 +944,20 @@ void purge_rooms(void) {
             while(!rp->people.empty()) {
                 char_data*	ch = FindChar(rp->people.back());
 
-                BEGIN_ACTOR(ch) {
-                    extract_char(ch);
-                }
+                BEGIN_ACTOR(ch) 
+                    {
+                        extract_char(ch);
+                    }
                 END_ACTOR;
             }
 
             while(!rp->lurkers.empty()) {
                 char_data*	ch = FindChar(rp->lurkers.back());
 
-                BEGIN_ACTOR(ch) {
-                    extract_char(ch);
-                }
+                BEGIN_ACTOR(ch) 
+                    {
+                        extract_char(ch);
+                    }
                 END_ACTOR;
             }
             obj_data* item;

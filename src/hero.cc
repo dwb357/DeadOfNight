@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/23 23:47:56 $
-*  $Revision: 1.30 $
+*  $Date: 2002/10/26 02:02:46 $
+*  $Revision: 1.31 $
 */
 #include "system.h"
 
@@ -194,12 +194,12 @@ void kill_hero_list(void) {
     heroes.erase(heroes.begin(), heroes.end());
 }
 
-int is_top_hero(char_data *ch) {
+bool is_top_hero(char_data *ch) {
     return (heroes.size() > 0 &&
             (*heroes.begin()).name == real_character(ch)->name);
 }
 
-int is_hero(char_data *ch) {
+bool is_hero(char_data *ch) {
     ch = real_character(ch);
 
     return find(heroes.begin(), heroes.end(), ch) != heroes.end();

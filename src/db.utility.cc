@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/27 13:39:57 $
-*  $Revision: 1.40 $
+*  $Date: 2002/10/30 22:51:15 $
+*  $Revision: 1.41 $
 */
 
 #include "system.h"
@@ -34,16 +34,16 @@ char *__fread_string(FILE *fl, char* file, int line) {
     char buf[MAX_STRING_LENGTH], tmp[MAX_STRING_LENGTH];
     char *rslt;
     register char *point;
-    int flag;
+    bool flag;
 
     bzero(buf, sizeof(buf));
-    flag=0;
+    flag=false;
 
     do	{
         if (!fgets(tmp, MAX_STRING_LENGTH, fl))		{
             perror("fread_str");
             log("File read error.");
-            return("Empty");
+            return "Empty";
         }
 
         if (strlen(tmp) + strlen(buf) + 1 > MAX_STRING_LENGTH) {
@@ -55,7 +55,7 @@ char *__fread_string(FILE *fl, char* file, int line) {
 
         for (point = buf + buflen - 2; point >= buf && isspace(*point); point--);
 
-        if ((point >= buf) && ((flag = (*point == '~')) != 0))
+        if ((point >= buf) && (flag = (*point == '~')))
             if ((buflen>=3) && (*(buf + buflen - 3) == '\n')) {
                 *(buf + buflen - 2) = '\r';
                 *(buf + buflen - 1) = '\0';
@@ -73,7 +73,7 @@ char *__fread_string(FILE *fl, char* file, int line) {
         rslt = __strdup(buf, file, line);
     }  else
         rslt = 0;
-    return(rslt);
+    return rslt;
 }
 
 
@@ -98,7 +98,7 @@ void log_expect(const char* file, int ident,
 }
 
 /* read a number from a buffer and complain if we don't get one */
-int parse_number(const char* file, const char* field, int ident,
+bool parse_number(const char* file, const char* field, int ident,
                  const char** ptr, long* num) {
     char*	next;
 
@@ -110,35 +110,35 @@ int parse_number(const char* file, const char* field, int ident,
         *num = strtoul(*ptr, &next, 10);
     if(*ptr == next) {
         log_expect(file, ident, field, *ptr);
-        return 0;
+        return false;
     }
 
     *ptr = next;
 
-    return 1;
+    return true;
 }
 
 /* parse a die specifier (of the form %dD%d+%d) */
-int parse_dice(const char* file, int ident,
+bool parse_dice(const char* file, int ident,
                const char** ptr,
                long* cnt, long* size, long* mod) {
     if(!parse_number(file, "die count", ident, ptr, cnt))
-        return 0;
+        return false;
     if((**ptr != 'D') && (**ptr != 'd')) {
         log_expect(file, ident, "d", *ptr);
-        return 0;
+        return false;
     }
     (*ptr)++;
 
     if(!parse_number(file, "die size", ident, ptr, size))
-        return 0;
+        return false;
     if(isspace(**ptr) || (**ptr == '\n') || !**ptr)
         *mod = 0;
     else if((**ptr != '+') && (**ptr != '-')) {
         log_expect(file, ident, "+/-", (*ptr) - 1);
-        return 0;
+        return false;
     } else if(!parse_number(file, "die mod", ident, ptr, mod))
-        return 0;
+        return false;
 
     if(*size <= 0)
         print_log("%s: %d: die size == 0", file, ident);
@@ -146,27 +146,27 @@ int parse_dice(const char* file, int ident,
     if(*cnt <= 0)
         print_log("%s: %d: die count == 0", file, ident);
 
-    return 1;
+    return true;
 }
 
-int IsLevelOk(char_data* ch, obj_data* obj, bool quiet)
+bool IsLevelOk(char_data* ch, obj_data* obj, bool quiet)
 {
     if(GET_MAX_LEVEL(ch) < GetObjectLevel(obj))
     {
         if(!quiet)
             act("You feel far too puny to use $p.",
                 FALSE, ch, obj, 0, TO_CHAR);
-        return 0;
+        return false;
     }
 
-    return 1;
+    return true;
 }
 
 int default_ac(char_data* ch) {
     return 200;
 }
 
-int can_wear_pos(obj_data* obj,int pos) {
+bool can_wear_pos(obj_data* obj,int pos) {
     switch(pos) {
     case WEAR_FINGER_R:
     case WEAR_FINGER_L:
@@ -207,6 +207,6 @@ int can_wear_pos(obj_data* obj,int pos) {
     case WEAR_HOVER:
         return CAN_WEAR(obj,ITEM_WEAR_HOVER);
     default:
-        return FALSE;
+        return false;
     }
 }

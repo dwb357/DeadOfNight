@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:01 $
+*  $Revision: 1.25 $
 */
 
 #include "system.h"
@@ -270,10 +270,10 @@ void pre_monsum (char_data *ch, char_data *vict) {
     spell->cast(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict);
 
     EACH_FOLLOWER(ch, dude)
-    if (IS_AFFECTED(dude, AFF_CHARM)) {
-        if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
-            do_order(ch, "followers guard on", 0);
-    }
+        if (IS_AFFECTED(dude, AFF_CHARM)) {
+            if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
+                do_order(ch, "followers guard on", 0);
+        }
     END;
 }
 
@@ -451,10 +451,10 @@ void pre_ansum (char_data *ch, char_data *vict) {
                SPELL_TYPE_SPELL, vict);
 
     EACH_FOLLOWER(ch, dude)
-    if (IS_AFFECTED(dude, AFF_CHARM)) {
-        if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
-            do_order(ch, "followers guard on", 0);
-    }
+        if (IS_AFFECTED(dude, AFF_CHARM)) {
+            if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
+                do_order(ch, "followers guard on", 0);
+        }
     END;
 }
 

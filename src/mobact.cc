@@ -4,9 +4,9 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:53 $
+*  $Revision: 1.49 $
  ************************************************************************* */
 
 #include "system.h"
@@ -41,10 +41,10 @@
 #include "util_num.h"
 
 /* forward declarations */
-int AssistFriend( char_data *ch);
-int SameRace( char_data *ch1, char_data *ch2);
-int MobFriend( char_data *ch, char_data *f);
-int mobile_sounds(char_data* ch);
+bool AssistFriend( char_data *ch);
+bool SameRace( char_data *ch1, char_data *ch2);
+bool MobFriend( char_data *ch, char_data *f);
+bool mobile_sounds(char_data* ch);
 
 char_data *aggro_scan(char_data *mob, int range, int cnd, int *tdr) {
     int i, r, rm = mob->in_room;
@@ -57,16 +57,16 @@ char_data *aggro_scan(char_data *mob, int range, int cnd, int *tdr) {
                 rm = real_roomp(rm)->dir_option[i]->to_room;
                 r++;
                 CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
-                if(CAN_SEE(mob, spud) &&
-                        !IS_MOB(spud) &&
-                        !IS_GOD(spud) &&
-                        (!IS_SET(mob->mob_act, ACT_STAY_ZONE) ||
-                         real_roomp(rm)->zone ==
-                         real_roomp(mob->in_room)->zone)) {
-                    *tdr = i;
-                    if (cnd==0)
-                        return spud;
-                }
+                    if(CAN_SEE(mob, spud) &&
+                            !IS_MOB(spud) &&
+                            !IS_GOD(spud) &&
+                            (!IS_SET(mob->mob_act, ACT_STAY_ZONE) ||
+                             real_roomp(rm)->zone ==
+                             real_roomp(mob->in_room)->zone)) {
+                        *tdr = i;
+                        if (cnd==0)
+                            return spud;
+                    }
                 END;
             } else {
                 r = range + 1;
@@ -76,13 +76,13 @@ char_data *aggro_scan(char_data *mob, int range, int cnd, int *tdr) {
     return NULL;
 }
 
-int mobile_guardian(char_data *ch) {
+bool mobile_guardian(char_data *ch) {
     char_data *targ = 0;
     int i;
 
     if (ch->in_room > -1) {
         if ((!ch->master) || (!IS_AFFECTED(ch, AFF_CHARM)))
-            return FALSE;
+            return false;
         char_data* master = FindChar(ch->master);
         if (master->fighting) {
             for(i=0; i<10 ;i++) {
@@ -91,7 +91,7 @@ int mobile_guardian(char_data *ch) {
             }
 
             if(!targ)
-                return FALSE;
+                return false;
 
             if (!SameRace(targ, ch)) {
                 if (IsHumanoid(ch)) {
@@ -103,16 +103,16 @@ int mobile_guardian(char_data *ch) {
                 }
                 if ((CAN_SEE(ch, targ)) && (ch->in_room == master->in_room)) {
                     hit(ch, targ,0);
-                    return TRUE;
+                    return true;
                 }
             }
         }
     }
 
-    return FALSE;
+    return false;
 }
 
-int mobile_wander(char_data *ch) {
+bool mobile_wander(char_data *ch) {
     int	door = 0;
     room_direction_data	*exitp = 0;
     room_data*	rp = 0;
@@ -127,7 +127,7 @@ int mobile_wander(char_data *ch) {
             IS_SET(dst->room_flags, DEATH) ||
             (IS_SET(ch->mob_act, ACT_STAY_ZONE) &&
              (rp->zone != real_roomp(ch->in_room)->zone)))
-        return FALSE;
+        return false;
 
     if (IsHumanoid(ch) ? CAN_GO_HUMAN(rp, door) : CAN_GO(rp, door)) {
         if (ch->last_direction == door) {
@@ -135,11 +135,11 @@ int mobile_wander(char_data *ch) {
         } else {
             ch->last_direction = door;
             go_direction(ch, door, 0);
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 void FoundHated (char_data *ch, char_data *targ) {
@@ -160,19 +160,19 @@ void FoundHated (char_data *ch, char_data *targ) {
     hit (ch, targ, 0);
 }
 
-int MobHunt(char_data *ch) {
+bool MobHunt(char_data *ch) {
     int res, dest;
     char_data* vict;
 
     if(IS_PC(ch))
-        return 0;
+        return false;
 
     if(!ch->hunt_info)
-        return 0;
+        return false;
 
     if(ch->persist<=0) {
         ClearHunt(ch);
-        return 0;
+        return false;
     }
 
     ch->persist -= 1;
@@ -190,12 +190,12 @@ int MobHunt(char_data *ch) {
         } else if(dest == ch->in_room) {
             ClearHunt(ch);
         }
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
-int MobScavenge(char_data *ch) {
+bool MobScavenge(char_data *ch) {
     room_data* rp = real_roomp(ch->in_room);
 
     if(!rp->contents.empty() && !number(0,5)) {
@@ -203,27 +203,27 @@ int MobScavenge(char_data *ch) {
         obj_data *best_obj = 0;
 
         OBJ_IN_GDLIST(obj, rp->contents)
-        if (CAN_GET_OBJ(ch, obj)) {
-            if (obj->cost > max) {
-                best_obj = obj;
-                max = best_obj->cost;
+            if (CAN_GET_OBJ(ch, obj)) {
+                if (obj->cost > max) {
+                    best_obj = obj;
+                    max = best_obj->cost;
+                }
             }
-        }
         END;
 
         if (best_obj) {
             if (CheckForAnyTrap(ch, best_obj))
-                return TRUE;
+                return true;
 
             obj_from_room(best_obj);
             obj_to_char(best_obj, ch);
             act("$n gets $p.",FALSE,ch,best_obj,0,TO_ROOM);
             if((!CAN_WEAR(best_obj, WEAR_ONHAND)) && (can_wear_test(ch,best_obj)))
                 do_wear(ch,fname(OBJ_NAME(best_obj)),0); /*** wear item ***/
-            return TRUE;
+            return true;
         }
     }
-    return FALSE;
+    return false;
 }
 
 void do_attack(char_data* ch, char_data* vict) {
@@ -342,27 +342,27 @@ void mobile_activity(char_data *ch) {
 
 
 
-int SameRace( char_data *ch1, char_data *ch2) {
+bool SameRace( char_data *ch1, char_data *ch2) {
     if ((!ch1) || (!ch2))
-        return(FALSE);
+        return false;
 
     if (ch1 == ch2)
-        return(TRUE);
+        return true;
 
     if (IS_NPC(ch1) && IS_NPC(ch2) && ch1->nr == ch2->nr)
-        return (TRUE);
+        return true;
 
     if (in_group(ch1,ch2))
-        return(TRUE);
+        return true;
 
     if (GET_RACE(ch1) == GET_RACE(ch2)) {
-        return(TRUE);
+        return true;
     }
 
-    return(FALSE);
+    return false;
 }
 
-int AssistFriend( char_data *ch) {
+bool AssistFriend( char_data *ch) {
     char_data *damsel, *targ;
     room_data* rp;
 
@@ -371,41 +371,41 @@ int AssistFriend( char_data *ch) {
 
     if(!(rp = real_roomp(ch->in_room))) {
         char_to_room(ch, ROOM_VOID);
-        return FALSE;
+        return false;
     }
 
     /* if we're the only one in the room, don't bother */
     if(rp->mob_count <= 1)
-        return FALSE;
+        return false;
 
     /* if we're blind, don't bother */
     if(IS_AFFECTED(ch, AFF_BLIND))
-        return FALSE;
+        return false;
 
     if (check_peaceful(ch, ""))
-        return FALSE;
+        return false;
 
     /* wimps don't assist */
     if(IS_SET(ch->mob_act, ACT_WIMPY))
-        return FALSE;
+        return false;
 
     /*
        find the people who are fighting
        */
 
     CHAR_IN_GDLIST(tmp_ch, rp->people)
-    char_data*	race = 0;
+        char_data*	race = NULL;
 
-    if(tmp_ch->fighting && CAN_SEE(ch, tmp_ch)) {
-        if(tmp_ch->nr == ch->nr) {
-            damsel = tmp_ch;
-            break;
-        } else if(MobFriend(tmp_ch, ch))
-            race = tmp_ch;
-    }
+        if(tmp_ch->fighting && CAN_SEE(ch, tmp_ch)) {
+            if(tmp_ch->nr == ch->nr) {
+                damsel = tmp_ch;
+                break;
+            } else if(MobFriend(tmp_ch, ch))
+                race = tmp_ch;
+        }
 
-    if(!damsel)
-        damsel = race;
+        if(!damsel)
+            damsel = race;
     END;
 
     if (damsel) {
@@ -416,11 +416,11 @@ int AssistFriend( char_data *ch) {
         if (targ && targ->fighting && (targ->in_room == ch->in_room)) {
             if (!IS_AFFECTED(ch, AFF_CHARM) || ch->master != targ->Ident()) {
                 hit(ch, targ, 0);
-                return TRUE;
+                return true;
             }
         }
     }
-    return FALSE;
+    return false;
 }
 
 obj_data* FindABetterWeapon(char_data *mob, obj_data* best, obj_data* obj) {
@@ -437,14 +437,14 @@ obj_data* FindABetterWeapon(char_data *mob, obj_data* best, GDLIST& list) {
     int		dam = best ? GetDamage(best, mob) : 0;
 
     OBJ_IN_GDLIST(obj, list)
-    if(IS_WEAPON(obj)) {
-        int		t = GetDamage(obj, mob);
+        if(IS_WEAPON(obj)) {
+            int		t = GetDamage(obj, mob);
 
-        if(!best || (t > dam)) {
-            best = obj;
-            dam = t;
+            if(!best || (t > dam)) {
+                best = obj;
+                dam = t;
+            }
         }
-    }
     END;
 
     return best;
@@ -506,20 +506,20 @@ void FindABetterWeapon(char_data *mob) {
 */
 
 
-int MobFriend( char_data *ch, char_data *f) {
+bool MobFriend( char_data *ch, char_data *f) {
     if(ch->master == f->Ident())
-        return TRUE;
+        return true;
 
     if (SameRace(ch, f)) {
         if (IS_GOOD(ch)) {
             return IS_GOOD(f);
         } else if (IS_NPC(f))
-            return(TRUE);
+            return true;
     }
-    return(FALSE);
+    return false;
 }
 
-int mobile_sounds(char_data* ch) {
+bool mobile_sounds(char_data* ch) {
     char buf[256];
 
     if(ch->sounds && !IS_PC(ch) && (number(0, 5) == 0)) {
@@ -542,34 +542,34 @@ int mobile_sounds(char_data* ch) {
             MakeNoise(ch->in_room, ch->sounds, ch->distant_snds);
         }
 
-        return 1;
+        return true;
     }
 
-    return 0;
+    return false;
 }
 
-int go_direction(char_data *ch, int dir, int tracking) {
+bool go_direction(char_data *ch, int dir, int tracking) {
     room_data *rp = real_roomp(ch->in_room);
     room_data *new_room;
 
     if (ch->fighting)
-        return 0;
+        return false;
     if (!IS_PC(ch)) {
         new_room=real_roomp(rp->dir_option[dir]->to_room);
         if(!tracking) {
             if(IS_SET(new_room->room_flags, NO_MOB))
-                return 0;
+                return false;
         }
         if(IS_SET(ch->mob_act, ACT_STAY_ZONE) &&
                 new_room->zone != rp->zone)
-            return 0;
+            return false;
     }
     if (!IS_SET(EXIT(rp,dir)->exit_info, EX_CLOSED)) {
         do_move(ch, "", dir+1);
-        return 1;
+        return true;
     } else if ( IsHumanoid(ch) && !IS_SET(EXIT(rp,dir)->exit_info, EX_LOCKED) ) {
         open_door(ch, dir);
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }

@@ -6,9 +6,9 @@
 *  Usage: Various routines for moving about objects/players               *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:18 $
+*  $Revision: 1.28 $
 ************************************************************************* */
 
 #include "events.h"
@@ -139,10 +139,10 @@ void equip_char(char_data *ch, obj_data *obj, int pos);
 
 void extract_char(char_data *ch);
 
-int GiveMinStrToWield(obj_data* obj, char_data*ch);
+void GiveMinStrToWield(obj_data* obj, char_data*ch);
 int apply_ac(obj_data* obj);
 void equip_align_update(char_data *ch);
-int equip_align_fail(char_data *ch, obj_data *obj);
+bool equip_align_fail(char_data *ch, obj_data *obj);
 void update_speed(char_data* ch);
 
 #endif /* HANDLER_H */

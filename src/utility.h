@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:52 $
-*  $Revision: 1.58 $
+*  $Author: dwb $
+*  $Date: 2002/10/23 23:45:48 $
+*  $Revision: 1.59 $
 */
 
 #include "structs.h"
@@ -37,14 +37,14 @@ int MountEgoCheck(char_data* ch, char_data* horse);
 void FallOffMount(char_data* ch, char_data* vict);
 int CountFollowers(char_data* ch, char_data* target);
 int get_average_level(char_data* ch);
-int IsLevelOk(char_data* ch, obj_data* obj, bool quiet);
+bool IsLevelOk(char_data* ch, obj_data* obj, bool quiet);
 int GetItemClassRestrictions(obj_data* obj);
 int IsPerson(char_data* ch);
 int IsHumanoid(char_data* ch);
 int HasHands(char_data* ch);
 int IsImmune(char_data* ch, int bit);
 void SetHunting(char_data* ch, char_data *tch);
-int IsRideable(char_data* ch);
+bool IsRideable(char_data* ch);
 int IsAnimal(char_data* ch);
 int IsUndead(char_data* ch);
 int IsExtraPlanar(char_data* ch);
@@ -79,7 +79,7 @@ char_data* char_holding(obj_data* obj);
 void FighterMove(char_data* ch);
 time_info_data mud_time_passed(time_t t2, time_t t1);
 int can_wear_test(char_data *ch, obj_data *obj);
-int can_wear_pos(obj_data *obj, int pos);
+bool can_wear_pos(obj_data *obj, int pos);
 void ObjFromCorpse(obj_data* c);
 void gain_exp(char_data* ch, experience_t gain, bool quiet);
 void drop_level(char_data* ch, int clss);

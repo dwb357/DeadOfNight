@@ -3,9 +3,9 @@
 *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:31:32 $
+*  $Revision: 1.43 $
 */
 
 #include "system.h"
@@ -182,15 +182,15 @@ void FailCalm(char_data *victim, char_data *ch) {
         StartFight(ch, victim, 0, true);
 }
 
-int summon_check(char_data* ch) {
+bool summon_check(char_data* ch) {
     room_data* rp = real_roomp(ch->in_room);
 
     if(IS_SET(rp->room_flags, NO_SUMMON)) {
         send_to_char("A mysterious force prevents your summoning\n\r", ch);
-        return 1;
+        return true;
     }
 
-    return 0;
+    return false;
 }
 
 void identify(char_data* ch, obj_data* obj) {

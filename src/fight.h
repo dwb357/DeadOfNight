@@ -4,8 +4,8 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *  $Author: dwb $
-*  $Date: 2002/06/12 08:32:12 $
-*  $Revision: 1.26 $
+*  $Date: 2002/10/24 12:21:39 $
+*  $Revision: 1.27 $
 */
 #include "structs.h"
 
@@ -20,17 +20,17 @@ int WeaponCheck(char_data* ch, char_data* v,
                 int type, int dam, obj_data* wpn);
 void range_hit(char_data *ch, char_data *targ, obj_data
                *missile, int dir, int range);
-int check_peaceful(char_data* ch, const char* msg);
+bool check_peaceful(char_data* ch, const char* msg);
 void hit(char_data* ch, char_data* victim, int type);
 void raw_kill(char_data* ch);
-int damage(char_data* ch, char_data* vict,
+bool damage(char_data* ch, char_data* vict,
            int dam, int attacktype, obj_data* wpn);
-int DamageOneItem(char_data* ch, int dam_type, obj_data* obj);
+bool DamageOneItem(char_data* ch, int dam_type, obj_data* obj);
 void stop_fighting(char_data* ch);
 void set_fighting(char_data* ch, char_data* opp);
 void switch_fighting(char_data* ch, char_data* opp);
 void stop_opponents(char_data* ch, int was_room);
-int StartFight(char_data* ch, char_data* opp, bool verbose, bool attack);
+bool StartFight(char_data* ch, char_data* opp, bool verbose, bool attack);
 void shoot(char_data* ch, char_data* victim);
 void update_pos(char_data* vict);
 void death_cry(char_data* ch);
@@ -45,12 +45,12 @@ void make_corpse(char_data* ch);
 void MakeScrap(char_data* ch, obj_data* obj, int dam_type);
 void DamageStuff(char_data* v, int type, int dam);
 int SkipImmortals(char_data* v, char_data* ch, int amnt);
-int SetVictFighting(char_data *ch, char_data *v);
-int SetCharFighting(char_data *ch, char_data *v);
+bool SetVictFighting(char_data *ch, char_data *v);
+bool SetCharFighting(char_data *ch, char_data *v);
 void DamageMessages( char_data *ch, char_data *v, int dam,
                      int attacktype);
-int DamageEpilog(char_data *ch, char_data *victim, int death_type);
-int is_charging(char_data* charger, char_data* chargee);
+bool DamageEpilog(char_data *ch, char_data *victim, int death_type);
+bool is_charging(char_data* charger, char_data* chargee);
 void stop_charging(char_data* charger);
 void set_charging(char_data* ch, char_data* targ, int dir);
 int next_combat(char_data* ch);
@@ -71,7 +71,7 @@ void HitVictim(char_data *ch, char_data *v, int dam,
 void MissVictim(char_data *ch, char_data *v, int type,
                 int w_type, obj_data* w);
 
-int sneak_test(char_data *looker, char_data *ch);
+bool sneak_test(char_data *looker, char_data *ch);
 
 bool parry_check(char_data* attack, char_data* vict, int type);
 

@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:13 $
-*  $Revision: 1.16 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:43 $
+*  $Revision: 1.17 $
 */
 
 #include "structs.h"
@@ -54,7 +54,7 @@ affected_type* MakeAffect(game_data* caster,
 			  int affect_count,
 			  affected_type::raw_affect* affects);
 
-int summon_check(char_data* ch);
+bool summon_check(char_data* ch);
 void identify(char_data* ch, obj_data* obj);
 
 #endif

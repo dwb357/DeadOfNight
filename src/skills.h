@@ -4,12 +4,12 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:17 $
-*  $Revision: 1.10 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:44 $
+*  $Revision: 1.11 $
 */
 
-int go_direction(char_data* ch, int dir, int tracking);
+bool go_direction(char_data* ch, int dir, int tracking);
 
 bool SkillSave (int clss,char_data *ch,char_data *target);
 bool can_do(char_data* ch, int skill, bool quiet, bool concentration = true);

@@ -8,9 +8,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/03 00:31:13 $
-*  $Revision: 1.65 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:41 $
+*  $Revision: 1.66 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -58,8 +58,8 @@ void completely_cleanout_room(room_data* rp);
 void cleanout_room(room_data* rp);
 void set_title(char_data* ch);
 void reset_zone(int zone, int init);
-int load_one_room(FILE* fl, room_data* p);
-int UnderLimit(int rnum, int most, int init);
+bool load_one_room(FILE* fl, room_data* p);
+bool UnderLimit(int rnum, int most, int init);
 void extract_obj(obj_data *obj);
 obj_data *get_obj_num(int nr);
 
@@ -183,10 +183,10 @@ public:
 };
 
 void update_time(void);
-int parse_dice(const char* file, int ident,
+bool parse_dice(const char* file, int ident,
                const char** ptr,
                long* cnt, long* size, long* mod);
-int parse_number(const char* file, const char* field, int ident,
+bool parse_number(const char* file, const char* field, int ident,
                  const char**ptr, long* num);
 void log_expect(const char* file, int ident,
                 const char* expect, const char* found);
@@ -244,9 +244,9 @@ void init_world(void);
 void close_world(void);
 
 room_data *real_roomp(int virt);
-int room_enter(int key, room_data *rp);
+bool room_enter(int key, room_data *rp);
 room_data *room_find_or_create(int key);
-int room_remove(int key);
+void room_remove(int key);
 
 class RoomIterator
 {
@@ -259,7 +259,7 @@ public:
     virtual bool	iterate();
 };
 
-int same_zone(char_data* ch, char_data* vict);
+bool same_zone(char_data* ch, char_data* vict);
 int room_of_object(obj_data* obj);
 
 void SetClassAttribs(char_data* ch);
@@ -356,7 +356,7 @@ void queue_teleports(room_data* rp, obj_data* obj);
 
 void SetAttributes(char_data* mob);
 
-int is_empty(int zone_nr);
+bool is_empty(int zone_nr);
 
 int default_ac(char_data* ch);
 

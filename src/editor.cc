@@ -1,9 +1,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.21 $
 */
 
 #include "system.h"
@@ -75,7 +75,7 @@ void editor_prompt(descriptor_data* point) {
  *
  *                                                             -jwoodall
  */
-int editor_parser(descriptor_data *d, char *str) {
+bool editor_parser(descriptor_data *d, char *str) {
     /* obtain help screen on editor. */
     /* If the name changes in        */
     /* 'help_table', it must be also */
@@ -86,19 +86,19 @@ int editor_parser(descriptor_data *d, char *str) {
     char_data* d_char = FindChar(d->character);
     if (!d_char) {
         print_log("editor_parser - called with no valid character associated to descriptor!!");
-        return 0; // this is bad - bad bad bad;
+        return false; // this is bad - bad bad bad;
     }
 
     if ( (*linePtr++ != '.') || (*(linePtr) == 0) )
         /* the line does not start with a period, or is just a single period */
-        return 0;
+        return false;
 
     command = *linePtr++;
     command = LOWER(command);
 
     if ( (*linePtr != ' ') && (*linePtr != 0) )
         /* the command is not followed by a space or a NULL */
-        return 0;
+        return false;
 
     editor_get_arguments(linePtr, &lineNo1, &lineNo2, &text);
 
@@ -113,7 +113,7 @@ int editor_parser(descriptor_data *d, char *str) {
     case 's':			/* quit and save the message */
         *str = '@';
         str[1] = 0;
-        return 0;
+        return false;
 
     case 'm':			/* memory display */
         {
@@ -152,10 +152,10 @@ int editor_parser(descriptor_data *d, char *str) {
         break;
 
     default:			/* this shouldn't be reached */
-        return 0;
+        return false;
     }
 
-    return 1;
+    return true;
 }
 
 

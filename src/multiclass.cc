@@ -2,17 +2,17 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:56 $
+*  $Revision: 1.19 $
 ************************************************************************* */
 
 /*
 **  Levels:  int levels[8]
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:56 $
+*  $Revision: 1.19 $
 */
 
 /*
@@ -50,9 +50,9 @@ int GetALevel(char_data *ch, int which);
 int GetClassLevel(char_data *ch, int clss) {
 
     if (IS_SET(ch->clss, clss)) {
-        return(GET_LEVEL(ch, ClassIndex(clss)));
+        return GET_LEVEL(ch, ClassIndex(clss));
     }
-    return(0);
+    return 0;
 }
 
 int ClassIndex(int clss) {
@@ -66,7 +66,7 @@ int ClassIndex(int clss) {
     return -1;
 }
 
-int OnlyClass( char_data *ch, int clss) {
+bool OnlyClass( char_data *ch, int clss) {
     return (ch->clss ^ clss) == 0;
 }
 
@@ -84,63 +84,63 @@ int HowManyClasses(char_data *ch) {
 
 int BestFightingClass(char_data *ch) {
     if (GET_LEVEL(ch, WARRIOR_LEVEL_IND))
-        return(WARRIOR_LEVEL_IND);
+        return WARRIOR_LEVEL_IND;
     if (GET_LEVEL(ch, PALADIN_LEVEL_IND))
-        return(PALADIN_LEVEL_IND);
+        return PALADIN_LEVEL_IND;
     if (GET_LEVEL(ch, BARD_LEVEL_IND))
         return BARD_LEVEL_IND;
     if (GET_LEVEL(ch, CLERIC_LEVEL_IND))
-        return(CLERIC_LEVEL_IND);
+        return CLERIC_LEVEL_IND;
     if (GET_LEVEL(ch, RANGER_LEVEL_IND))
-        return(RANGER_LEVEL_IND);
+        return RANGER_LEVEL_IND;
     if (GET_LEVEL(ch, THIEF_LEVEL_IND))
-        return(THIEF_LEVEL_IND);
+        return THIEF_LEVEL_IND;
     if (GET_LEVEL(ch, MAGE_LEVEL_IND))
-        return(MAGE_LEVEL_IND);
+        return MAGE_LEVEL_IND;
     if (GET_LEVEL(ch, SHIFTER_LEVEL_IND))
-        return (SHIFTER_LEVEL_IND);
+        return SHIFTER_LEVEL_IND;
     if (GET_LEVEL(ch, PSI_LEVEL_IND))
-        return(PSI_LEVEL_IND);
+        return PSI_LEVEL_IND;
     if (GET_LEVEL(ch, DRUID_LEVEL_IND))
-        return(DRUID_LEVEL_IND);
+        return DRUID_LEVEL_IND;
 
     print_log("Massive error.. character has no recognized class: %s",
               GET_NAME(ch).c_str());
 
-    return(1);
+    return 1;
 }
 
 int BestMagicClass(char_data *ch) {
 
     if (GET_LEVEL(ch, MAGE_LEVEL_IND))
-        return(MAGE_LEVEL_IND);
+        return MAGE_LEVEL_IND;
     if (GET_LEVEL(ch, CLERIC_LEVEL_IND))
-        return(CLERIC_LEVEL_IND);
+        return CLERIC_LEVEL_IND;
     if (GET_LEVEL(ch, DRUID_LEVEL_IND))
-        return(DRUID_LEVEL_IND);
+        return DRUID_LEVEL_IND;
     if (GET_LEVEL(ch, PSI_LEVEL_IND))
-        return(PSI_LEVEL_IND);
+        return PSI_LEVEL_IND;
     if (GET_LEVEL(ch, SHIFTER_LEVEL_IND))
-        return (SHIFTER_LEVEL_IND);
+        return SHIFTER_LEVEL_IND;
     if (GET_LEVEL(ch, PALADIN_LEVEL_IND))
-        return(PALADIN_LEVEL_IND);
+        return PALADIN_LEVEL_IND;
     if (GET_LEVEL(ch, RANGER_LEVEL_IND))
-        return(RANGER_LEVEL_IND);
+        return RANGER_LEVEL_IND;
     if (GET_LEVEL(ch, BARD_LEVEL_IND))
-        return(BARD_LEVEL_IND);
+        return BARD_LEVEL_IND;
     if (GET_LEVEL(ch, THIEF_LEVEL_IND))
-        return(THIEF_LEVEL_IND);
+        return THIEF_LEVEL_IND;
     if (GET_LEVEL(ch, WARRIOR_LEVEL_IND))
-        return(WARRIOR_LEVEL_IND);
+        return WARRIOR_LEVEL_IND;
 
     print_log("Massive error.. character has no recognized class: %s",
               GET_NAME(ch).c_str());
 
-    return(1);
+    return 1;
 }
 
 int GetSecMaxLev(char_data *ch) {
-    return(GetALevel(ch, 2));
+    return GetALevel(ch, 2);
 }
 
 int GetALevel(char_data *ch, int which) {
@@ -154,6 +154,7 @@ int GetALevel(char_data *ch, int which) {
     /*
     *  chintzy sort. (just to prove that I did learn something in college)
      */
+    // aka bubble sort improved?? - Smith :P
 
     for (i = 0; i<= (MAX_LEVEL_IND-1); i++) {
         for (j=i+1;j<=MAX_LEVEL_IND;j++) {
@@ -173,7 +174,7 @@ int GetALevel(char_data *ch, int which) {
 }
 
 int GetThirdMaxLev(char_data *ch) {
-    return(GetALevel(ch, 3));
+    return GetALevel(ch, 3);
 }
 
 int GetMaxLevel(char_data *ch) {
@@ -184,7 +185,7 @@ int GetMaxLevel(char_data *ch) {
             max = GET_LEVEL(ch,i);
     }
 
-    return(max);
+    return max;
 }
 
 int GetTotLevel(char_data *ch) {
@@ -193,7 +194,7 @@ int GetTotLevel(char_data *ch) {
     for (x=0; x<=MAX_LEVEL_IND; x++)
         tot+=GET_LEVEL(ch, x);
 
-    return (tot);
+    return tot;
 }
 
 int BestClass(char_data *ch) {
@@ -209,7 +210,7 @@ int BestClass(char_data *ch) {
     if (max == 0) /* eek */
         abort();
 
-    return(clss);
+    return clss;
 
 }
 
@@ -220,7 +221,7 @@ int ParseSingleClass(char_data *ch) {
         if(HasClass(ch, 1 << i))
             return i;
 
-    return(2); /* Default to warrior */
+    return 2; /* Default to warrior */
 }
 
 int WhichClass(char abbr) {

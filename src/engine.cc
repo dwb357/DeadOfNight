@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/20 02:17:32 $
-*  $Revision: 1.30 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:42 $
+*  $Revision: 1.31 $
 */
 
 #include "system.h"
@@ -30,55 +30,55 @@
 /*------------------------- SUPPORT ROUTINES  ------------------------*/
 
 /*** test to see if npc is able to perform an ability ***/
-int can_perform (char_data *ch) {
+bool can_perform (char_data *ch) {
     if (GET_POS(ch)<POSITION_RESTING || IS_AFFECTED(ch,AFF_PARALYSIS))
-        return (FALSE);
-    return (TRUE);
+        return false;
+    return true;
 }
 
 /*** test if npc needs to stand up ***/
-int need_to_stand (char_data *ch) {
+bool need_to_stand (char_data *ch) {
     if (GET_POS(ch)<POSITION_STANDING) {
         StandUp(ch);
-        return (TRUE);
+        return true;
     }
-    return (FALSE);
+    return false;
 }
 
 /*** test to see if npc needs to rest up for mana ***/
-int need_mana_rest (char_data *ch) {
+bool need_mana_rest (char_data *ch) {
     int div=1;
 
     if(ch->hunt_info)
         div=2;
 
     if (GET_MANA(ch)<GET_MAX_MANA(ch)/div)
-        return (TRUE);
-    return (FALSE);
+        return true;
+    return false;
 }
 
 /*** test to see if npc needs to rest up for hp ***/
-int need_hp_rest (char_data *ch) {
+bool need_hp_rest (char_data *ch) {
     int div=1;
 
     if(ch->hunt_info)
         div=2;
 
     if (GET_HIT(ch)<GET_MAX_HIT(ch)/div)
-        return (TRUE);
-    return (FALSE);
+        return true;
+    return false;
 }
 
 /*** test to see if npc needs to rest up for move ***/
-int need_move_rest (char_data *ch) {
+bool need_move_rest (char_data *ch) {
     int div=1;
 
     if (ch->hunt_info || !IS_SET(ch->mob_act, ACT_SENTINEL))
         div=2;
 
     if (GET_MOVE(ch)<GET_MAX_MOVE(ch)/div)
-        return (TRUE);
-    return (FALSE);
+        return true;
+    return false;
 }
 
 /*** sit and rest, or meditate if npc is a psi and has that skill ***/
@@ -92,18 +92,18 @@ void need_to_rest (char_data *ch) {
 }
 
 /*** test to see if ability is a spell or a skill ***/
-int is_spell (spell_info *ability) {
+bool is_spell (spell_info *ability) {
     if (IS_SET(ability->targets,TAR_SKILL))
-        return (FALSE);
-    return (TRUE);
+        return false;
+    return true;
 }
 
 /*** test to see if the npc has enough mana/move to perform the ability   ***/
-int enough_mana_move (char_data *ch, spell_info *ability) {
+bool enough_mana_move (char_data *ch, spell_info *ability) {
     int	move = 0;
 
     if (ch->mana<ability->min_usesmana)
-        return (FALSE);
+        return false;
 
     switch(ability->skill) {
     case SKILL_BASH:
@@ -145,17 +145,17 @@ int enough_mana_move (char_data *ch, spell_info *ability) {
 }
 
 /*** test to see if ability can be done in the room the npc is in ***/
-int can_do_ability_in_room (char_data *ch, spell_info *ability) {
+bool can_do_ability_in_room (char_data *ch, spell_info *ability) {
     if (is_spell(ability)) {
         if ((IS_SET(ability->targets,TAR_VIOLENT) && check_peaceful(ch,"")) ||
                 check_soundproof(ch) ||
                 check_nomagic(ch, 0))
-            return (FALSE);
-        return (TRUE);     /*** right now all skills are permitted in sound ***/
+            return false;
+        return true;     /*** right now all skills are permitted in sound ***/
     } else {              /*** proof rooms. sould be be changed eventually ***/
         if (IS_SET(ability->targets,TAR_VIOLENT) && check_peaceful(ch,""))
-            return (FALSE);
-        return (TRUE);
+            return false;
+        return true;
     }
 }
 
@@ -189,7 +189,7 @@ char_data *get_a_victim (char_data *ch, spell_info *ability) {
         return NULL;
     }
 
-    return (ch);
+    return ch;
 }
 
 /*** charges the npc the appropriate amount of mana ***/
@@ -215,7 +215,7 @@ int bestlevel (int spellno) {
         if(ability->min_level[x] && ability->min_level[x] < lvl)
             lvl = ability->min_level[x];
 
-    return (lvl);
+    return lvl;
 }
 
 /*** selects the ability which received the highest rank. if there is ***/
@@ -246,14 +246,14 @@ int best_ability (int size, int rank[MAX_SET_SIZE], int storage[MAX_SET_SIZE]) {
         }
     }
 
-    return (stemp[number(0,tindex-1)]);
+    return stemp[number(0,tindex-1)];
 }
 
-int pass_concentration (char_data *ch, spell_info *ability) {
+bool pass_concentration (char_data *ch, spell_info *ability) {
     if (is_spell(ability))
         if (number(1,101) > GET_SKILL(ch, ability->skill))
-            return (FALSE);
-    return (TRUE);
+            return false;
+    return true;
 }
 
 /*-------------------------- ENGINE ROUTINES --------------------------*/
@@ -261,7 +261,7 @@ int pass_concentration (char_data *ch, spell_info *ability) {
 /*** takes the selected ability set and determines which ability in the ***/
 /*** set is the best in the current situation, checking for enough mana ***/
 /*** and/or move at the same time.                                      ***/
-int ability_routine (char_data *ch, char_data* opp,
+bool ability_routine (char_data *ch, char_data* opp,
                      int ability_set[MAX_SET_SIZE]) {
     int x, index, num, val, storage[MAX_SET_SIZE], rank[MAX_SET_SIZE];
     char_data  *vict;
@@ -301,62 +301,62 @@ int ability_routine (char_data *ch, char_data* opp,
                     ability_cost(ch, ability, FALSE);
             }
         }
-        return (TRUE);
+        return true;
     }
-    return (FALSE);
+    return false;
 }
 
 /*** goes through the sets of abilities, selecting until an ability has ***/
 /*** been performed, or no abilities are left to select from            ***/
-int ability_engine (char_data *ch, char_data* opp,
+bool ability_engine (char_data *ch, char_data* opp,
                     int abilities[][MAX_SET_SIZE]) {
     int x=0;
     bool flag=false;
 
     if(!abilities)
-        return FALSE;
+        return false;
 
     while (!flag && abilities[x][0]) {
         flag=ability_routine(ch, opp, abilities[x]);
         x++;
     }
-    return (flag);
+    return flag;
 }
 
 /*** this routine makes sure the npc is able to perform its abilities   ***/
 /*** (ie: not immobilized). tt also calls the ability_engine with the   ***/
 /*** correct set of spells if the npc is fighting or not. and as a last ***/
 /*** feature, it sets the npc resting if mana or hp are below max       ***/
-int do_abilities (char_data *ch, char_data* opp,
+bool do_abilities (char_data *ch, char_data* opp,
                   int fight[][MAX_SET_SIZE], int peace[][MAX_SET_SIZE]) {
     if(IS_PC(ch))
-        return FALSE;
+        return false;
 
     if(IS_AFFECTED(ch, AFF_CHARM))
-        return (FALSE);
+        return false;
 
     if (!can_perform(ch))
-        return (FALSE);
+        return false;
 
     if (opp || FindVictim(ch, IS_SET(ch->mob_act, ACT_META_AGG))) {
         if (need_to_stand(ch))
-            return (TRUE);
-        return (ability_engine(ch, opp, fight));
+            return true;
+        return ability_engine(ch, opp, fight);
     }
 
     if(ch->hunt_info)
-        return (FALSE);
+        return false;
 
     if (ability_engine(ch, opp, peace))
-        return (TRUE);
+        return true;
     /*
       if (need_hp_rest(ch) || need_mana_rest(ch) || need_move_rest(ch)) {
       if (GET_POS(ch)!=POSITION_RESTING) {
       need_to_rest(ch);
-      return (TRUE);
+      return true;
       }
-      return (FALSE);
+      return false;
       }
     */
-    return (need_to_stand(ch));
+    return need_to_stand(ch);
 }

@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/03 00:31:28 $
-*  $Revision: 1.169 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:43 $
+*  $Revision: 1.170 $
 ************************************************************************* */
 
 #include "system.h"
@@ -277,8 +277,8 @@ void area_affect(int level, int dam, char_data *ch,
     rp = real_roomp(ch->in_room);
 
     CHAR_IN_GDLIST(vict, rp->people)
-    if(ch != vict && !in_group(ch, vict))
-        targets.push_back(vict->Ident());
+        if(ch != vict && !in_group(ch, vict))
+            targets.push_back(vict->Ident());
     END;
 
     for(it = targets.begin() ; it != targets.end() ; ++it) {
@@ -3039,17 +3039,17 @@ void spell_poison_gas(SPELL_ARGS) {
         TRUE, ch, 0, 0, TO_ROOM);
 
     CHAR_IN_GDLIST(vict, real_roomp(ch->in_room)->people)
-    if (ch!=vict && !in_group(ch,vict)) {
-        if(!CanHurt(ch, vict))
-            send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
-        else if( IS_SET(vict->mob_act, ACT_LIQUID ) )
-            send_to_char( "You absorb some of the cloud, but escape harm.\n\r", vict );
-        else {
-            player_attack(ch, vict);
-            StartFight(vict, ch, false, false);
-            poison_effect (level, ch, vict);
+        if (ch!=vict && !in_group(ch,vict)) {
+            if(!CanHurt(ch, vict))
+                send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
+            else if( IS_SET(vict->mob_act, ACT_LIQUID ) )
+                send_to_char( "You absorb some of the cloud, but escape harm.\n\r", vict );
+            else {
+                player_attack(ch, vict);
+                StartFight(vict, ch, false, false);
+                poison_effect (level, ch, vict);
+            }
         }
-    }
     END;
 
     act("You feel nauseated as you catch the scent of poison gas!",
@@ -3207,9 +3207,9 @@ void spell_fly_group(SPELL_ARGS) {
         return;
 
     CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
-    if (in_group(ch, tch)) {
-        spell_flying(level, ch, type, tch);
-    }
+        if (in_group(ch, tch)) {
+            spell_flying(level, ch, type, tch);
+        }
     END;
 }
 
@@ -3220,9 +3220,9 @@ void spell_armor_group(SPELL_ARGS) {
         return;
 
     CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
-    if (in_group(ch, tch)) {
-        spell_armor (level, ch, type, tch);
-    }
+        if (in_group(ch, tch)) {
+            spell_armor (level, ch, type, tch);
+        }
     END;
 }
 
@@ -3233,9 +3233,9 @@ void spell_invis_group(SPELL_ARGS) {
         return;
 
     CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
-    if (in_group(ch, tch)) {
-        spell_invisibility (level, ch, type, tch);
-    }
+        if (in_group(ch, tch)) {
+            spell_invisibility (level, ch, type, tch);
+        }
     END;
 }
 
@@ -3246,9 +3246,9 @@ void spell_dinvis_group(SPELL_ARGS) {
         return;
 
     CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
-    if (in_group(ch, tch)) {
-        spell_detect_invisibility (level, ch, type, tch);
-    }
+        if (in_group(ch, tch)) {
+            spell_detect_invisibility (level, ch, type, tch);
+        }
     END;
 }
 
@@ -3259,9 +3259,9 @@ void spell_true_seeing_group(SPELL_ARGS) {
         return;
 
     CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
-    if (in_group(ch, tch)) {
-        spell_true_seeing(level, ch, type, tch);
-    }
+        if (in_group(ch, tch)) {
+            spell_true_seeing(level, ch, type, tch);
+        }
     END;
 }
 
@@ -3272,9 +3272,9 @@ void spell_cure_light_group(SPELL_ARGS) {
         return;
 
     CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
-    if (in_group(ch, tch)) {
-        spell_cure_light (level, ch, type, tch);
-    }
+        if (in_group(ch, tch)) {
+            spell_cure_light (level, ch, type, tch);
+        }
     END;
 }
 
@@ -3285,9 +3285,9 @@ void spell_waterbreath_group(SPELL_ARGS) {
         return;
 
     CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
-    if (in_group(ch, tch)) {
-        spell_water_breath (level, ch, type, tch);
-    }
+        if (in_group(ch, tch)) {
+            spell_water_breath (level, ch, type, tch);
+        }
     END;
 }
 
@@ -3315,17 +3315,17 @@ void spell_recall_group(SPELL_ARGS) {
     }
 
     CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
-    if (ch!=tch && in_group(ch, tch)) {
-        if(!tch->fighting) {
-            act("$n disappears in a puff of smoke!",
-                TRUE, tch, 0, 0, TO_ROOM);
-            char_from_room(tch);
-            char_to_room(tch, location);
-            act("$n suddenly appears in a puff of smoke!",
-                TRUE, tch, 0, 0, TO_ROOM);
-            do_look(tch, "",15);
+        if (ch!=tch && in_group(ch, tch)) {
+            if(!tch->fighting) {
+                act("$n disappears in a puff of smoke!",
+                    TRUE, tch, 0, 0, TO_ROOM);
+                char_from_room(tch);
+                char_to_room(tch, location);
+                act("$n suddenly appears in a puff of smoke!",
+                    TRUE, tch, 0, 0, TO_ROOM);
+                do_look(tch, "",15);
+            }
         }
-    }
     END;
 
     if(!ch->fighting) {

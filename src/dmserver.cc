@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/01 16:02:32 $
-*  $Revision: 1.8 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:42 $
+*  $Revision: 1.9 $
 */
 
 #include "system.h"
@@ -67,19 +67,6 @@ static int run_the_game(int port);
 
 #ifdef USE_GC
 #include "gc.h"
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-    /* some unix stuff we shouldn't have to declare, but doesn't seem
-    to be anywhere I can find */
-#ifndef HPUX
-    int select(int width, fd_set* readfds, fd_set* writefds,
-               fd_set* exceptfds, timeval* timeout);
-#endif
-#ifdef __cplusplus
-};
 #endif
 
 /* local globals */
@@ -348,12 +335,13 @@ void game_loop(int s) {
         FD_ZERO(&output_set);
         FD_ZERO(&exc_set);
         FD_SET(s, &input_set);
-        EACH_DESCRIPTOR(point) {
-            FD_SET(point->descriptor, &input_set);
-            FD_SET(point->descriptor, &exc_set);
-            if(!point->output.empty())
-                FD_SET(point->descriptor, &output_set);
-        }
+        EACH_DESCRIPTOR(point) 
+            {
+                FD_SET(point->descriptor, &input_set);
+                FD_SET(point->descriptor, &exc_set);
+                if(!point->output.empty())
+                    FD_SET(point->descriptor, &output_set);
+            }
         END;
 
         gettimeofday(&now, (struct timezone *) 0);
@@ -384,50 +372,53 @@ void game_loop(int s) {
 
             /* kick out the freaky folks */
             ring_log(0, "checking link dead\n");
-            EACH_DESCRIPTOR(point) {
-                if (FD_ISSET(point->descriptor, &exc_set)) {
-                    ring_log(0, "dumping descriptor: %s\n", STATE_NAME(point));
-                    FD_CLR(point->descriptor, &exc_set);
-                    FD_CLR(point->descriptor, &input_set);
-                    FD_CLR(point->descriptor, &output_set);
-                    close_socket(point);
-                }
-            }
-            END;
-
-            ring_log(0, "checking input\n");
-            EACH_DESCRIPTOR(point) {
-                if (FD_ISSET(point->descriptor, &input_set)) {
-                    FD_CLR(point->descriptor, &input_set);
-                    ring_log(0, "getting input from: %s\n", STATE_NAME(point));
-                    if (process_input(point) < 0) {
-                        ring_log(0, "dumping descriptor: %s\n",
-                                 STATE_NAME(point));
+            EACH_DESCRIPTOR(point) 
+                {
+                    if (FD_ISSET(point->descriptor, &exc_set)) {
+                        ring_log(0, "dumping descriptor: %s\n", STATE_NAME(point));
                         FD_CLR(point->descriptor, &exc_set);
+                        FD_CLR(point->descriptor, &input_set);
                         FD_CLR(point->descriptor, &output_set);
                         close_socket(point);
                     }
                 }
-            }
+            END;
+
+            ring_log(0, "checking input\n");
+            EACH_DESCRIPTOR(point) 
+                {
+                    if (FD_ISSET(point->descriptor, &input_set)) {
+                        FD_CLR(point->descriptor, &input_set);
+                        ring_log(0, "getting input from: %s\n", STATE_NAME(point));
+                        if (process_input(point) < 0) {
+                            ring_log(0, "dumping descriptor: %s\n",
+                                     STATE_NAME(point));
+                            FD_CLR(point->descriptor, &exc_set);
+                            FD_CLR(point->descriptor, &output_set);
+                            close_socket(point);
+                        }
+                    }
+                }
             END;
 
             ring_log(0, "process output\n");
-            EACH_DESCRIPTOR(point) {
-                if (FD_ISSET(point->descriptor, &output_set)) {
-                    FD_CLR(point->descriptor, &output_set);
-                    if(!point->output.empty()) {
-                        char_data* tmp_char;
-                        if (process_output(point) < 0) {
-                            FD_CLR(point->descriptor, &exc_set);
-                            FD_CLR(point->descriptor, &input_set);
+            EACH_DESCRIPTOR(point) 
+                {
+                    if (FD_ISSET(point->descriptor, &output_set)) {
+                        FD_CLR(point->descriptor, &output_set);
+                        if(!point->output.empty()) {
+                            char_data* tmp_char;
+                            if (process_output(point) < 0) {
+                                FD_CLR(point->descriptor, &exc_set);
+                                FD_CLR(point->descriptor, &input_set);
+                                close_socket(point);
+                            } else if((tmp_char=FindChar(point->character)))
+                                point->prompt_timer =
+                                    tmp_char->prompt_delay;
+                        } else if(point->connected == CON_DISCONNECT)
                             close_socket(point);
-                        } else if((tmp_char=FindChar(point->character)))
-                            point->prompt_timer =
-                                tmp_char->prompt_delay;
-                    } else if(point->connected == CON_DISCONNECT)
-                        close_socket(point);
+                    }
                 }
-            }
             END;
 
             {
@@ -464,83 +455,85 @@ void game_loop(int s) {
         /* process_commands; */
         ring_log(0, "processing commands\n");
         tr_start(busy_times + 0);
-        EACH_DESCRIPTOR(point) {
-            if(point->connected == CON_IDENTD)
-                continue;
+        EACH_DESCRIPTOR(point) 
+            {
+                if(point->connected == CON_IDENTD)
+                    continue;
 
-            ring_log(0, "check line from %s\n", STATE_NAME(point));
-            if(((--point->wait <= 0) &&
-                    get_from_q(&point->input, comm, sizeof(comm))) ||
-                    (point->connected < 0)) {
-                char_data* tmp_char = FindChar(point->character);
-                if (tmp_char && point->connected == CON_PLAYING &&
-                        tmp_char->was_in_room != NOWHERE) {
+                ring_log(0, "check line from %s\n", STATE_NAME(point));
+                if(((--point->wait <= 0) &&
+                        get_from_q(&point->input, comm, sizeof(comm))) ||
+                        (point->connected < 0)) {
+                    char_data* tmp_char = FindChar(point->character);
+                    if (tmp_char && point->connected == CON_PLAYING &&
+                            tmp_char->was_in_room != NOWHERE) {
 
-                    if (tmp_char->in_room != NOWHERE)
-                        char_from_room(tmp_char);
-                    char_to_room(tmp_char, tmp_char->was_in_room);
-                    tmp_char->was_in_room = NOWHERE;
-                    act("$n has returned.", TRUE, tmp_char, 0, 0, TO_ROOM);
-                }
-
-                point->wait = 1;
-                if (tmp_char) {
-                    tmp_char->timer = 0;
-                    point->prompt_timer = tmp_char->prompt_delay;
-                } else
-                    point->prompt_timer = 3;
-
-                if (point->sstr) {
-                    ring_log(0, "add input: %s: \"%s\"\n", STATE_NAME(point), comm);
-                    string_add(point, comm);
-                } else if (point->connected == CON_PLAYING) {
-                    if (point->showstr_point) {
-                        ring_log(0, "show_string: %s: %s\n", STATE_NAME(point), comm);
-                        show_string(point, comm);
-                    } else if(tmp_char&&(f = point->input_fun) != 0) {
-                        ring_log(0, "input func: %s: %s\n", STATE_NAME(point), comm);
-                        point->input_fun = NULL;
-                        f(tmp_char, comm);
-                    } else if (tmp_char){
-			char_data*	ch = (0 != point) ?
-			    FindChar(point->character) : 0;
-			const char*	name = (0 != ch && 0 != ch->name.size()) ?
-			    GET_IDENT(ch) : "<unnamed>";
-			int		room = (0 != ch) ? ch->in_room : -1;
-
-                        ring_log(0, "do command: %s (room#%d): %s\n",
-				 name, room, comm);
-
-                        command_interpreter(tmp_char, comm, 1);
+                        if (tmp_char->in_room != NOWHERE)
+                            char_from_room(tmp_char);
+                        char_to_room(tmp_char, tmp_char->was_in_room);
+                        tmp_char->was_in_room = NOWHERE;
+                        act("$n has returned.", TRUE, tmp_char, 0, 0, TO_ROOM);
                     }
-                } else {
-                    ring_log(0, "nanny(%d): %s: %s\n", point->connected,
-                             STATE_NAME(point), comm);
-                    nanny(point, comm);
+
+                    point->wait = 1;
+                    if (tmp_char) {
+                        tmp_char->timer = 0;
+                        point->prompt_timer = tmp_char->prompt_delay;
+                    } else
+                        point->prompt_timer = 3;
+
+                    if (point->sstr) {
+                        ring_log(0, "add input: %s: \"%s\"\n", STATE_NAME(point), comm);
+                        string_add(point, comm);
+                    } else if (point->connected == CON_PLAYING) {
+                        if (point->showstr_point) {
+                            ring_log(0, "show_string: %s: %s\n", STATE_NAME(point), comm);
+                            show_string(point, comm);
+                        } else if(tmp_char&&(f = point->input_fun) != 0) {
+                            ring_log(0, "input func: %s: %s\n", STATE_NAME(point), comm);
+                            point->input_fun = NULL;
+                            f(tmp_char, comm);
+                        } else if (tmp_char){
+                            char_data*	ch = (0 != point) ?
+                                FindChar(point->character) : 0;
+                            const char*	name = (0 != ch && 0 != ch->name.size()) ?
+                                GET_IDENT(ch) : "<unnamed>";
+                            int	room = (0 != ch) ? ch->in_room : -1;
+
+                            ring_log(0, "do command: %s (room#%d): %s\n",
+                                name, room, comm);
+
+                            command_interpreter(tmp_char, comm, 1);
+                        }
+                    } else {
+                        ring_log(0, "nanny(%d): %s: %s\n", point->connected,
+                                 STATE_NAME(point), comm);
+                        nanny(point, comm);
+                    }
                 }
             }
-        }
         END;
         tr_end(busy_times + 0);
 
         ring_log(0, "present prompts\n");
         /* give the people some prompts  */
         tr_start(busy_times + 1);
-        EACH_DESCRIPTOR(point) {
-            if(point->prompt_timer < 0)
-                continue;
-            if(point->prompt_timer-- == 0) {
-                if ((point->sstr) && !point->showstr_point)
-                    editor_prompt(point);
-                else if (point->connected == CON_PLAYING) {
-                    if (point->showstr_point)
-                        write_to_descriptor(point->descriptor,
-                                            "*** Press return to continue / Any other key to exit ***");
-                    else
-                        player_prompt(point);
+        EACH_DESCRIPTOR(point) 
+            {
+                if(point->prompt_timer < 0)
+                    continue;
+                if(point->prompt_timer-- == 0) {
+                    if ((point->sstr) && !point->showstr_point)
+                        editor_prompt(point);
+                    else if (point->connected == CON_PLAYING) {
+                        if (point->showstr_point)
+                            write_to_descriptor(point->descriptor,
+                                                "*** Press return to continue / Any other key to exit ***");
+                        else
+                            player_prompt(point);
+                    }
                 }
             }
-        }
         END;
         tr_end(busy_times + 1);
 

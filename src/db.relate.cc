@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/03 00:31:20 $
-*  $Revision: 1.65 $
+*  $Date: 2002/11/03 01:12:03 $
+*  $Revision: 1.66 $
  */
 
 #include "system.h"
@@ -32,6 +32,7 @@
 #include "timers.h"
 #include "periodic.h"
 #include "spells.h"
+#include "vnum.h"
 
 /* put an object in an object (quaint)  */
 void obj_to_obj(obj_data *obj, obj_data *obj_to) {
@@ -78,7 +79,7 @@ void obj_to_room(obj_data *object, int room) {
     room_data* roomp;
 
     if (room == -1)
-        room = 4;
+        room = ROOM_COMBAT_STORAGE;
 
     assert(object && !object->equipped_by && object->eq_pos == -1);
 
@@ -110,12 +111,12 @@ void obj_to_room(obj_data *object, int room) {
     // notify the room occupants
     // start up any mobs in the room
     CHAR_IN_GDLIST(mob, roomp->people)
-    OccurToMob(mob, NULL, occurDropped, 0, (char*) object);
+        OccurToMob(mob, NULL, occurDropped, 0, (char*) object);
     END;
 
     // notify any objects in the room
     OBJ_IN_GDLIST(obj, roomp->contents)
-    OccurToObj(obj, NULL, occurDropped, 0, (char*) object);
+        OccurToObj(obj, NULL, occurDropped, 0, (char*) object);
     END;
 
     queue_teleports(roomp, object);
@@ -154,12 +155,12 @@ void obj_from_room(obj_data *object) {
     // notify the room occupants
     // start up any mobs in the room
     CHAR_IN_GDLIST(mob, rp->people)
-    OccurToMob(mob, NULL, occurPicked, 0, (char*) object);
+        OccurToMob(mob, NULL, occurPicked, 0, (char*) object);
     END;
 
     // notify any objects in the room
     OBJ_IN_GDLIST(obj, rp->contents)
-    OccurToObj(obj, NULL, occurPicked, 0, (char*) object);
+        OccurToObj(obj, NULL, occurPicked, 0, (char*) object);
     END;
 }
 
@@ -230,7 +231,7 @@ obj_data *unequip_char(char_data *ch, int pos)
             rp->light -= obj->value[3];
     }
 
-    return(obj);
+    return obj;
 }
 
 
@@ -279,12 +280,12 @@ void char_from_room(char_data *ch) {
         OccurToRoom(rp, ch, occurLeft, 0, NULL);
 
         CHAR_IN_GDLIST(tch, rp->people)
-        if(tch != ch)
-            OccurToMob(tch, ch, occurLeft, 0, NULL);
+            if(tch != ch)
+                OccurToMob(tch, ch, occurLeft, 0, NULL);
         END;
 
         OBJ_IN_GDLIST(obj, rp->contents)
-        OccurToObj(obj, ch, occurLeft, 0, NULL);
+            OccurToObj(obj, ch, occurLeft, 0, NULL);
         END;
 
         rp->mob_count--;
@@ -310,12 +311,12 @@ void char_from_room(char_data *ch) {
         OccurToRoom(rp, ch, occurHaveLeft, 0, NULL);
 
         CHAR_IN_GDLIST(tch, rp->people)
-        if(tch != ch)
-            OccurToMob(tch, ch, occurHaveLeft, 0, NULL);
+            if(tch != ch)
+                OccurToMob(tch, ch, occurHaveLeft, 0, NULL);
         END;
 
         OBJ_IN_GDLIST(obj, rp->contents)
-        OccurToObj(obj, ch, occurHaveLeft, 0, NULL);
+            OccurToObj(obj, ch, occurHaveLeft, 0, NULL);
         END;
 
         OccurToMob(ch, NULL, occurHaveLeft, 0, NULL);
@@ -382,16 +383,16 @@ void char_to_room(char_data *ch, int room) {
 
     // start up any mobs in the room
     CHAR_IN_GDLIST(mob, rp->people)
-    if(mob != ch)
-        OccurToMob(mob, ch, occurEnter, 0, NULL);
+        if(mob != ch)
+            OccurToMob(mob, ch, occurEnter, 0, NULL);
 
-    if(!mob->timers[ACTIVITY_TIMER])
-        queue_mobile_activity(mob);
+        if(!mob->timers[ACTIVITY_TIMER])
+            queue_mobile_activity(mob);
     END;
 
     // notify any objects in the room
     OBJ_IN_GDLIST(obj, rp->contents)
-    OccurToObj(obj, ch, occurEnter, 0, NULL);
+        OccurToObj(obj, ch, occurEnter, 0, NULL);
     END;
 
     for(int i = 1 ; i < MAX_WEAR ; ++i) {
@@ -468,8 +469,7 @@ void obj_from_char(obj_data *object) {
     object->in_obj = 0;
 }
 
-int GiveMinStrToWield(obj_data *obj, char_data *ch) {
-    int str=0;
+void GiveMinStrToWield(obj_data *obj, char_data *ch) {
 
     ch->abilities.str = 16;	/* nice, semi-reasonable start */
 
@@ -481,7 +481,6 @@ int GiveMinStrToWield(obj_data *obj, char_data *ch) {
             (GET_OBJ_WEIGHT(obj) > str_app[GET_STR(ch)].wield_w))
         ch->abilities.str++;
 
-    return(str);
 }
 
 int room_of_object(obj_data *obj) {
@@ -502,10 +501,10 @@ int room_of_object(obj_data *obj) {
 /* Search a given list for an object number, and return a ptr to that obj */
 obj_data *get_obj_in_list_num(int num, GDLIST& list) {
     OBJ_IN_GDLIST(i, list)
-    if (i->item_number == num)
-        return i;
+        if (i->item_number == num)
+            return i;
     END;
 
-    return 0;
+    return NULL;
 }
 

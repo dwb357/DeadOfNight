@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/03 01:11:49 $
-*  $Revision: 1.84 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:43 $
+*  $Revision: 1.85 $
  ************************************************************************* */
 
 #include "system.h"
@@ -103,17 +103,17 @@ void char_data::affect_modify(byte loc, long mod,
 	break;
 
     case APPLY_SKILL: {
-	int skill, amt;
+	    int skill, amt;
 
-	if(skills.empty())
-	    return;
-	skill = (mod >> 16) & 0xffff;
-	amt = mod & 0xffff;
-	if(skill < 0 || skill > MAX_SKILLS)
-	    print_log("bad skill apply: %d %d", skill, mod);
-	else
-	    ADD_SKILL(this, skill, add ? amt : -amt);
-    }
+	    if(skills.empty())
+	        return;
+	    skill = (mod >> 16) & 0xffff;
+	    amt = mod & 0xffff;
+	    if(skill < 0 || skill > MAX_SKILLS)
+	        print_log("bad skill apply: %d %d", skill, mod);
+	    else
+	        ADD_SKILL(this, skill, add ? amt : -amt);
+        }
 	break;
 
     case APPLY_RACIAL_WEAPON:
@@ -234,9 +234,9 @@ void char_data::affect_modify(byte loc, long mod,
 	    break;
 
 	case APPLY_SAVE_ALL: {
-	    for (int i=0;i<=4;i++)
-		apply_saving_throw[i] += mod;
-	}
+	        for (int i=0;i<=4;i++)
+                    apply_saving_throw[i] += mod;
+	    }
 	    break;
 
 	case APPLY_HITNDAM:
@@ -369,9 +369,11 @@ void room_data::affect_modify(byte loc, long mod,
 
 void obj_data::affect_modify(byte loc, long mod,
                    long bitv, bool add) {
+    log("obj_data::affect_modify called - see code for details.");
 }
 void descriptor_data::affect_modify(byte loc, long mod,
                    long bitv, bool add) {
+    log("descriptor_data::affect_modify called - see code for details.");
 }
 
 /* Call affect_remove with every spell of spelltype "skill" */
@@ -427,9 +429,9 @@ bool affected_by_spell(game_data *ch, short skill ) {
     list<affected_type*>::iterator blah;
     for(blah=ch->affected.begin(); blah != ch->affected.end(); blah++)
         if ((*blah)->type() == skill )
-            return TRUE;
+            return true;
 
-    return FALSE;
+    return false;
 }
 
 void enable_affects(game_data* data, bool enable) 
@@ -528,20 +530,20 @@ void equip_align_update(char_data *ch) {
                     }
 }
 
-int equip_align_fail(char_data *ch, obj_data *obj) {
+bool equip_align_fail(char_data *ch, obj_data *obj) {
     if (((IS_SET(obj->rest_flags, REST_ANTI_EVIL) && IS_EVIL(ch)) ||
             (IS_SET(obj->rest_flags, REST_ANTI_GOOD) && IS_GOOD(ch)) ||
             (IS_SET(obj->rest_flags, REST_ANTI_NEUTRAL) && IS_NEUTRAL(ch))) &&
             !IS_GOD(ch)) {
         if (ch->in_room != NOWHERE) {
-            return(TRUE);
+            return true;
         } else {
             log("MAJOR ERROR: DANGER WILL ROBINSON! DANGER! ch->in_room = NOWHERE when equipping char.");
             extract_obj(obj);
-            return(TRUE);
+            return true;
         }
     }
-    return(FALSE);
+    return false;
 
 }
 
@@ -558,7 +560,6 @@ void equip_char(char_data *ch, obj_data *obj, int pos) {
     if (obj->in_room!=NOWHERE) {
         log("EQUIP: Obj is in_room when equip.");
         abort();
-        return;
     }
 
     if(GET_ITEM_TYPE(obj) == ITEM_WEAPON &&
@@ -595,6 +596,7 @@ void extract_char(char_data *ch) {
             extract_char(ch);
         ch = k;
     }
+
     descriptor_data* tmp_desc;
     descriptor_data* tmp_desc2;
     if((tmp_desc=FindDescriptor(ch->desc))) {
@@ -669,6 +671,7 @@ void extract_char(char_data *ch) {
                 delete temp;
             ch->timers[j] = 0;
         }
+
     if (!IS_PC(ch) || !(tmp_desc=FindDescriptor(ch->desc)))
         ch->kill();
     else
@@ -721,7 +724,7 @@ affected_type* find_affect(game_data* ch, short skill) {
 
     for (hjp = ch->affected.begin(); hjp != ch->affected.end(); hjp++)
         if ((*hjp)->type() == skill )
-            return (*hjp);
+            return *hjp;
 
     return NULL;
 }

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/03 00:31:17 $
-*  $Revision: 1.153 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:41 $
+*  $Revision: 1.154 $
  */
 
 
@@ -1479,28 +1479,28 @@ int RacialAttackType ( char_data *ch) {
     case RACE_OMNIVORE:
     case RACE_REPTILE:
         if (n <= 50)
-            return(TYPE_CLAW);
+            return TYPE_CLAW;
         else
-            return(TYPE_BITE);
+            return TYPE_BITE;
         break;
     case RACE_DRAGON:
     case RACE_TROLL:
         if(n <= 66)
-            return(TYPE_CLAW);
+            return TYPE_CLAW;
         else
-            return(TYPE_BITE);
+            return TYPE_BITE;
         break;
     case RACE_INSECT:
         if(n <= 50)
-            return(TYPE_BITE);
+            return TYPE_BITE;
         else
-            return(TYPE_STING);
+            return TYPE_STING;
         break;
     case RACE_AVIAN:
     case RACE_TROGLODYTE:
     case RACE_UNDERWORLD:
     case RACE_SKEXIE:
-        return(TYPE_CLAW);
+        return TYPE_CLAW;
         break;
     case RACE_HALFOGRE:
     case RACE_GIANT:
@@ -1508,39 +1508,39 @@ int RacialAttackType ( char_data *ch) {
     case RACE_GOLEM:
     case RACE_CYCLOPS:
         if(n <= 25)
-            return(TYPE_SMASH);
+            return TYPE_SMASH;
         else if(n <= 50)
-            return(TYPE_BLUDGEON);
+            return TYPE_BLUDGEON;
         else if(n <= 75)
-            return(TYPE_CRUSH);
+            return TYPE_CRUSH;
         else
-            return(TYPE_HIT);
+            return TYPE_HIT;
         break;
     case RACE_MINOTAUR:
         if(n <= 66)
-            return(TYPE_BLUDGEON);
+            return TYPE_BLUDGEON;
         else
-            return(TYPE_BITE);
+            return TYPE_BITE;
         break;
     case RACE_MINDFLAYER:
         if(n <= 60)
-            return(TYPE_WHIP);
+            return TYPE_WHIP;
         else if(n <= 80)
-            return(TYPE_BITE);
+            return TYPE_BITE;
         else
-            return(TYPE_HIT);
+            return TYPE_HIT;
         break;
     case RACE_MARINE:
-        return(TYPE_BITE);
+        return TYPE_BITE;
         break;
     case RACE_TREANT:
         if(n <= 50)
-            return(TYPE_SMITE);
+            return TYPE_SMITE;
         else
-            return(TYPE_CRUSH);
+            return TYPE_CRUSH;
         break;
     default:
-        return(TYPE_HIT);
+        return TYPE_HIT;
         break;
     }
 }
@@ -1669,7 +1669,7 @@ void SetRacialAttribs ( char_data *ch) {
         break;
     case RACE_FLORA:
         SET_BIT(ch->i_susc, IMM_FIRE);
-        ch->max_move -= 50;
+        ch->max_move -= 50;  // FIXME: this is bad.
         break;
     case RACE_ELEMENTAL:
         AddWeaponsImmunities(ch, IMM_NONMAG | IMM_PLUS1);
@@ -1754,7 +1754,7 @@ void SetRacialAttribs ( char_data *ch) {
         break;
     case RACE_TROGLODYTE:
         SET_BIT(ch->i_affected_by, AFF_WATERBREATH);
-        if(number(1,3) == 1)
+        if(number(1,3) == 1)  //FIXME: type save 3 times to get perma-hide?
             SET_BIT(ch->i_affected_by, AFF_HIDE);
         SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         break;

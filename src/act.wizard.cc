@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/04 23:01:23 $
-*  $Revision: 1.221 $
+*  $Date: 2002/11/07 13:12:59 $
+*  $Revision: 1.222 $
 ************************************************************************* */
 
 #include "system.h"
@@ -32,7 +32,6 @@
 #include "handler.h"
 #include "db.h"
 #include "spells.h"
-#include "heap.h"
 #include "race.h"
 #include "multiclass.h"
 #include "constants.h"

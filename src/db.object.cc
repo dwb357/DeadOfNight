@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/06 17:42:35 $
-*  $Revision: 1.78 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:41 $
+*  $Revision: 1.79 $
 */
 
 #include "system.h"
@@ -323,7 +323,7 @@ obj_data* parse_object(FILE* obj_f, int nr) {
     fprintf(stderr, "Object [%d] uses %d bytes\n", obj_index[nr].virt, bc);
 #endif
 
-    return (obj);
+    return obj;
 }
 
 
@@ -353,22 +353,22 @@ bool ObjectIterator::iterate(void)
 }
 
 
-int UnderLimit(int rnum, int most, int init) {
+bool UnderLimit(int rnum, int most, int init) {
     if(most == ONCE_PER_REBOOT) {
         if(obj_index[rnum].limit == ONCE_PER_REBOOT)
-            return (number(0, 100) >= RANDOM_LOAD_PERCENT) ? 0 : 1;
+            return (number(0, 100) >= RANDOM_LOAD_PERCENT) ? false : true;
 
         return obj_index[rnum].number < obj_index[rnum].limit;
     } else if(obj_index[rnum].number >= most)
-        return ((most > 1) && (number(0, 100) < OVERLOAD_PERCENT)) ? 1 : 0;
+        return ((most > 1) && (number(0, 100) < OVERLOAD_PERCENT)) ? true : false;
     else
-        return 1;
+        return true;
 }
 
 int ObjVnum(obj_data *o) {
     if (o->item_number >= 0)
-        return(virt_object(o->item_number));
-    return(-1);
+        return virt_object(o->item_number);
+    return -1;
 }
 
 /* Extract an object from the world */
@@ -472,7 +472,7 @@ obj_data *create_money(int amount ) {
 
     obj_to_world(obj);
 
-    return(obj);
+    return obj;
 }
 
 GAMEDATA obj_data::Ident(void) {
