@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/29 20:43:08 $
-*  $Revision: 1.200 $
+*  $Date: 1999/09/25 03:40:21 $
+*  $Revision: 1.201 $
 */
 
 #include "config.h"
@@ -955,13 +955,13 @@ void make_corpse(char_data *ch)
 	ss_free(corpse->description);
 	ss_free(corpse->short_description);
       
-	sprintf(buf, "corpse %s",GET_REAL_NAME(ch));
+	snprintf(buf, sizeof(buf), "corpse %s",GET_REAL_NAME(ch));
 	corpse->name = ss_make(buf);
     
-	sprintf(buf, "The corpse of %s is lying here.", GET_NAME(ch));
+	snprintf(buf, sizeof(buf), "The corpse of %s is lying here.", GET_NAME(ch));
 	corpse->description = ss_make(buf);
     
-	sprintf(buf, "the corpse of %s", GET_NAME(ch));
+	snprintf(buf, sizeof(buf), "the corpse of %s", GET_NAME(ch));
 	corpse->short_description = ss_make(buf);
     
 	corpse->weight = GET_WEIGHT(ch);
@@ -1004,7 +1004,7 @@ void make_corpse(char_data *ch)
     corpse->carried_by = 0;
     corpse->equipped_by = 0;
   
-    sprintf(buf, "corpse %s", OBJ_NAME(corpse));
+    snprintf(buf, sizeof(buf), "corpse %s", OBJ_NAME(corpse));
     (new corpse_timer(corpse))->requeue();
 
     obj_to_world(corpse);
