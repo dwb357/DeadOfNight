@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/03/29 22:58:04 $
-*  $Revision: 1.57 $
+*  $Date: 1998/06/10 21:28:46 $
+*  $Revision: 1.58 $
  */
 
 #include "config.h"
@@ -514,6 +514,15 @@ struct command_info cmd_list[] = {
   { "clans", 442, WHILE_DEAD, do_clans, 0, GCMD_BASIC },
   { "skills", 443, WHILE_DEAD, do_skills, 0, GCMD_BASIC2 },
   { "ungroup", 444, WHILE_RESTING | whMounted | whFighting, do_ungroup, 1, 0 },
+
+  { "dirt", 445, WHILE_STANDING | whFighting, do_dirt_throw, 1, 0 },
+  { "appraise", 446, WHILE_RESTING, do_appraise, 1, 0 },
+  { "palm", 447, WHILE_RESTING, do_palm, 1, 0 },
+  { "place", 448, WHILE_RESTING, do_place, 1, 0 },
+  { "spy", 449, WHILE_RESTING, do_spy, 1, 0 },
+  { "trail", 450, WHILE_STANDING, do_trail, 1, 0 },
+  { "climb", 451, WHILE_STANDING, do_climb, 1, 0 },
+
   { 0 }
 };
 

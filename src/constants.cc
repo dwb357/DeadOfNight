@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/29 22:49:05 $
-*  $Revision: 1.53 $
+*  $Date: 1998/06/07 00:59:10 $
+*  $Revision: 1.54 $
 ************************************************************************* */
 
 #include "config.h"
@@ -15,6 +15,7 @@
 #include "constants.h"
 #include "values.h"
 #include "race.h"
+#include "spells.h"
 
 const char *spell_wear_off_msg[MAX_SKILLS] =
 {
@@ -208,7 +209,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "spell 187 please report.",
     "spell 188 please report.",
     "spell 189 please report.",
-    "spell 190 please report.",
+    "spell 190 please report.",				// 190
     "spell 191 please report.",
     "spell 192 please report.",
     "spell 193 please report.",
@@ -217,7 +218,13 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "spell 196 please report.",
     "spell 197 please report.",
     "Your nerves calm as you slow down.",
-    "The feeling of being encased in jello subsides."
+    "The feeling of being encased in jello subsides.",
+    "!CLIMB!",						// 200
+    "!DIRT!",
+    "!APPRAISE!",
+    "!SLEIGHT!",
+    "!SPY!",
+    "!TRAIL!"						// 205
     };
 
 

@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/02/17 03:57:28 $
-*  $Revision: 1.35 $
+*  $Date: 1998/03/14 05:45:55 $
+*  $Revision: 1.36 $
  */
 
 #include "config.h"
@@ -51,6 +51,9 @@ void assign_spell_pointers(void)
       spell_count = info->number + 1;
   }
 
+  if(spell_count < MAX_SKILLS)
+      spell_count = MAX_SKILLS;
+  
   CREATE(spell_index, struct spell_info*, spell_count);
 
   for(info = spell_list ; info->name ; info++)
@@ -781,7 +784,7 @@ struct spell_info spell_list[] =
 	  {  5,  5,  5,  5,  5,  5,  5,  5,  5 }},
     { "doorbash", 156, 5, WHILE_STANDING, 0, 0,
 	  0,0,
-	  TAR_SKILL | TAR_NOTEACH,
+	  TAR_SKILL,
 	  { 0, 0, 8, 0, 12, 0, 0, 0, 0 }},
     { "track", 180, 5, WHILE_STANDING, 0, 0,
 	  0,0,
@@ -945,6 +948,26 @@ struct spell_info spell_list[] =
 	  cast_sugar_plum, 0, 0,
 	  TAR_SONG,
 	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
+
+    { "climb", SKILL_CLIMB, 24, WHILE_STANDING, 0,
+          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          { 0, 0, 0, 1, 0, 0, 0, 0, 0 }},
+    { "dirt throw", SKILL_DIRT_THROW, 1, WHILE_STANDING, 0,
+          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          { 0, 0, 0, 1, 0, 0, 0, 0, 0 }},
+    { "appraise", SKILL_APPRAISE, 12, WHILE_STANDING, 0,
+          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          { 0, 0, 0, 1, 0, 0, 0, 0, 0 }},
+    { "sleight", SKILL_SLEIGHT, 3, WHILE_STANDING, 0,
+          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          { 0, 0, 0, 1, 0, 0, 0, 0, 0 }},
+    { "spy", SKILL_SPY, 3, WHILE_STANDING, 0,
+          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          { 0, 0, 0, 1, 0, 0, 0, 0, 0 }},
+    { "trail", SKILL_TRAIL, 3, WHILE_STANDING, 0,
+          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          { 0, 0, 0, 1, 0, 0, 0, 0, 0 }},
+
     { NULL }
 };
 

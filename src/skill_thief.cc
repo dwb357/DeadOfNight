@@ -193,7 +193,7 @@ void do_backstab(struct char_data *ch, char *argument, int cmd)
 	    return;
 	}
     } else {
-	if (victim->fighting == ch->myIdent)
+	if (victim->fighting == ch->myIdent && CAN_SEE(victim, ch))
 	{
 	    act("$E's paying far too much attention to you.",FALSE,ch,0,victim,TO_CHAR);
 	    return;
@@ -902,3 +902,298 @@ int search_exit(struct char_data* ch, struct room_data* rp,
     return found;
 }
 
+void do_appraise(struct char_data* ch, char* arg, int cmd)
+{
+    char item[MAX_INPUT_LENGTH];
+    obj_data* it;
+    int diff;
+
+    if(!can_do(ch, SKILL_APPRAISE, false))
+	return;
+
+    arg = get_quoted(arg, item);
+
+    if(!*item)
+	send_to_char("Appraise what?\n\r", ch);
+    else if(!(it = get_obj_vis_accessible(ch, item)))
+	send_to_char("You can't seem to find it.\n\r", ch);
+    else if((diff = ch->skills[SKILL_APPRAISE].learned - number(1, 100)) > 0)
+    {				// success
+	print_ch(ch, "You'd guess it's value at %d coins.\n\r",
+		 it->cost * 100 / (98 + number(1, 3)));
+    }
+    else
+    {				// failure
+	LearnFromMistake(ch, SKILL_APPRAISE, true);
+	print_ch(ch, "You'd guess it's value at %d coins.\n\r",
+		 it->cost * 100 / (100 - diff + number(1, -2 * diff)));
+    }
+}
+
+
+void do_climb(struct char_data* ch, char* arg, int cmd)
+{
+    char name[MAX_INPUT_LENGTH];
+    int dir;
+    room_direction_data* exit;
+    room_data* dest;
+
+    if(!can_do(ch, SKILL_CLIMB, false))
+	return;
+
+    arg = get_quoted(arg, name);
+
+    if(!*name)
+	send_to_char("Climb what?\n\r", ch);
+    else if((dir = find_exit(ch, name)) < 0)
+	send_to_char("You can't seem to find it.\n\r", ch);
+    else if(!(exit = EXIT(real_roomp(ch->in_room), dir)))
+	send_to_char("You see no where to climb there.\n\r", ch);
+    else if(!IS_SET(exit->exit_info, EX_ISDOOR) ||
+	    !IS_SET(exit->exit_info, EX_CLOSED))
+	send_to_char("Why don't you just walk through?\n\r", ch);
+    else if(!IS_SET(exit->exit_info, EX_CLIMB))
+	send_to_char("You see no way to scale that.\n\r", ch);
+    else if(number(1, 100) >= ch->skills[SKILL_CLIMB].learned)
+    {
+	send_to_char("You fail in your attempt.\n\r", ch);
+	LearnFromMistake(ch, SKILL_CLIMB, false);
+    }
+    else if(!(dest = real_roomp(exit->to_room)))
+    {
+	send_to_char("Internal Error\n\r", ch);
+	print_log("%s in room#%d with bad exits", 
+		  GET_REAL_NAME(ch), ch->in_room);
+    }
+    else
+    {
+	char* desc;
+	char buf[256];
+
+	if(exit->keyword)
+	    desc = exit->keyword;
+	else
+	{
+	    desc = buf;
+	    snprintf(buf, sizeof(buf), "the exit to the %s", dirs[dir]);
+	}
+
+	act("You scale $T.", FALSE, ch, NULL, desc, TO_CHAR);
+	act("$n scales $T.", TRUE, ch, NULL, desc, TO_ROOM);
+
+	char_from_room(ch);
+	char_to_room(ch, exit->to_room);
+
+	if(!(exit = EXIT(dest, rev_dir[dir])))
+	    act("$n drops in from out of nowhere.", 
+		TRUE, ch, NULL, desc, TO_ROOM);
+	else
+	{
+	    if(exit->keyword)
+		desc = exit->keyword;
+	    else
+	    {
+		desc = buf;
+		snprintf(buf, sizeof(buf), "the exit to the %s", dirs[dir]);
+	    }
+
+	    act("$n drops down from $T.", TRUE, ch, NULL, desc, TO_ROOM);
+	}
+
+	do_look(ch, "", 0);
+    }
+
+    WAIT_STATE(ch, 12);
+}
+
+class blinded_by_dirt : public affected_type
+{
+public:
+    blinded_by_dirt(char_data* ch, char_data* vict)
+	: affected_type(vict, ch, 
+			SPELL_TYPE_SPELL, SKILL_DIRT_THROW,
+			0, 0,
+			APPLY_NONE, 0, AFF_BLIND,
+			APPLY_LAST) {
+    }
+
+    void show_expire(void) {
+	send_to_char("You rub the dirt from your eyes.\n\r", holder());
+	act("$n rubs the dirt from their eyes.",
+	    TRUE, holder(), NULL, NULL, TO_ROOM);
+    }
+
+    void requeue(void) {
+	queue(next_pulse(PULSE_VIOLENCE / 2 + number(1, PULSE_VIOLENCE)),
+	      TRUE);
+    }
+
+    void process(int when) {
+	if(!holder() || !caster())
+	{
+	    delete this;
+	    return;
+	}
+
+	expire();
+    }
+};
+
+void do_dirt_throw(struct char_data* ch, char* arg, int cmd)
+{
+    char name[MAX_INPUT_LENGTH];
+    char_data* opp;
+
+    if(!can_do(ch, SKILL_DIRT_THROW, false))
+	return;
+
+    arg = get_quoted(arg, name);
+
+    if(*name && !(opp = get_char_room_vis(ch, name)))
+	send_to_char("You don't see them anywhere.\n\r", ch);
+    else if(!*name && !(opp = FindChar(ch->fighting)))
+    {
+	send_to_char("You toss some dirt up in the air.\n\r", ch);
+	act("$n tosses some dirt up in the air.",
+	    FALSE, ch, NULL, NULL, TO_ROOM);
+    }
+    else if(NewSkillSave(ch, opp, SKILL_DIRT_THROW, 0, 0))
+    {
+	send_to_char("You ineffectually toss dirt around.\n\r", ch);
+	act("$n tosses some dirt at $N.", 
+	    FALSE, ch, NULL, opp, TO_ROOM);
+	act("$n tosses some dirt at you.", 
+	    FALSE, ch, NULL, opp, TO_VICT);
+	LearnFromMistake(ch, SKILL_DIRT_THROW, false);
+	damage(ch, opp, 0, 0, NULL);
+    }
+    else
+    {
+	send_to_char("You toss dirt in their eyes.\n\r", ch);
+	act("$n tosses dirt in $N's eyes.",
+	    FALSE, ch, NULL, opp, TO_ROOM);
+	act("$n tosses dirt in your eyes.",
+	    FALSE, ch, NULL, opp, TO_VICT);
+
+	(new blinded_by_dirt(ch, opp))->requeue();
+
+	damage(ch, opp, 0, 0, NULL);
+    }
+
+    WAIT_STATE(ch, 3);
+}
+
+void do_palm(struct char_data* ch, char* arg, int cmd)
+{
+    char	arg1[MAX_INPUT_LENGTH];
+    char	arg2[MAX_INPUT_LENGTH];
+    obj_data*	targ = NULL;
+    obj_data*	cont = NULL;
+    bool	succ;
+
+    if(!can_do(ch, SKILL_SLEIGHT, false))
+	return;
+
+    argument_interpreter(arg, arg1, arg2);
+
+    if(!*arg1)
+    {
+	send_to_char("Palm what?\n\r", ch);
+	return;
+    }
+    
+    if(*arg2)			// palm <targ> <cont>
+    {
+	if(!(cont = get_obj_vis_accessible(ch, arg2)))
+	{
+	    print_ch(ch, "You can't find %s\n\r", arg2);
+	    return;
+	}
+
+	if(!(targ = get_obj_in_list_vis(ch, arg1, cont->contains)))
+	{
+	    print_ch(ch, "The %s isn't in %s\n\r", arg1, OBJ_NAME(cont));
+	    return;
+	}
+    }
+    else if(!(targ = get_obj_in_list_vis(ch, arg1, 
+					 real_roomp(ch->in_room)->contents)))
+    {
+	print_ch(ch, "You can't find %s\n\r", arg1);
+	return;
+    }
+
+    if(!(succ = (number(1, 100) < ch->skills[SKILL_SLEIGHT].learned)))
+	LearnFromMistake(ch, SKILL_SLEIGHT, TRUE);
+
+    try_to_get(ch, targ, cont, succ);
+
+    WAIT_STATE(ch, 12);
+}
+
+void do_place(struct char_data* ch, char* arg, int cmd)
+{
+#if 0
+    char	arg1[MAX_INPUT_LENGTH];
+    char	arg2[MAX_INPUT_LENGTH];
+    obj_data*	cont = NULL;
+    bool	succ;
+
+    if(!can_do(ch, SKILL_SLEIGHT, false))
+	return;
+
+    argument_interpreter(arg, arg1, arg2);
+
+    if(!*arg1)
+    {
+	send_to_char("Place what?\n\r", ch);
+	return;
+    }
+
+    if(!(targ = get_obj_vis_accessible(ch, arg1)))
+    {
+	send_char("You can't seem to find it.\n\r", ch);
+	return;
+    }
+
+    succ = number(1, 100) < ch->skills[SKILL_SLEIGHT].learned;
+
+    if(*arg2)			// place <object> <dest>
+    {
+	int bits = (FIND_CHAR_ROOM | FIND_OBJ_INV | 
+		    FIND_OBJ_ROOM | FIND_OBJ_EQUIP);
+	obj_data*	targ = NULL;
+	char_data*	tar_ch = NULL;
+
+	if(!(bits = generic_find(arg2, bits, ch, &tar_ch, &cont)))
+	{
+	    send_char("You can't seem to find it.\n\r", ch);
+	    return;
+	}
+
+	if(tar_ch)		// place <object> <person>
+	{
+	}
+	else if(cont == targ)
+	{
+	    send_char("You can't seem to fold it in on itself.\n\r", ch);
+	    return;
+	}
+	else			// place <object> <container>
+	{
+	}
+    }
+    else			// place <object>
+    {
+	
+    }
+#endif
+}
+
+void do_spy(struct char_data* ch, char* arg, int cmd)
+{
+}
+
+void do_trail(struct char_data* ch, char* arg, int cmd)
+{
+}

@@ -3,8 +3,8 @@
 *  Usage : Spells                                                         *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:16 $
-*  $Revision: 1.14 $
+*  $Date: 1997/09/30 03:56:44 $
+*  $Revision: 1.15 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -228,34 +228,45 @@
 #define	SPELL_HASTE		     198
 #define SPELL_SLOW		     199
 
+// thief skills added 6/10/98
+#define SKILL_CLIMB		     200
+#define SKILL_DIRT_THROW             201
+#define SKILL_APPRAISE               202
+#define SKILL_SLEIGHT                203
+#define SKILL_SPY                    204
+#define SKILL_TRAIL                  205
+
+#define MAX_SKILLS		     300
+
 /* from here down doesn't get stored in player stuff or other places
-   because they're above MAX_SPELLS */
+   because they're above MAX_SKILLS */
 
-#define FIRST_BREATH_WEAPON	     200
-#define SPELL_FIRE_BREATH            201
-#define SPELL_POISON_GAS_BREATH      202
-#define SPELL_FROST_BREATH           203
-#define SPELL_ACID_BREATH            204
-#define SPELL_LIGHTNING_BREATH       205
-#define LAST_BREATH_WEAPON	     205
+#define FIRST_BREATH_WEAPON	     MAX_SKILLS
+#define SPELL_FIRE_BREATH            (FIRST_BREATH_WEAPON + 0)
+#define SPELL_POISON_GAS_BREATH      (FIRST_BREATH_WEAPON + 1)
+#define SPELL_FROST_BREATH           (FIRST_BREATH_WEAPON + 2)
+#define SPELL_ACID_BREATH            (FIRST_BREATH_WEAPON + 3)
+#define SPELL_LIGHTNING_BREATH       (FIRST_BREATH_WEAPON + 4)
+#define LAST_BREATH_WEAPON	     (FIRST_BREATH_WEAPON + 4)
 
 
-#define TYPE_HIT                     206
-#define TYPE_BLUDGEON                207
-#define TYPE_PIERCE                  208
-#define TYPE_SLASH                   209
-#define TYPE_WHIP                    210 
-#define TYPE_CLAW                    211
-#define TYPE_BITE                    212
-#define TYPE_STING                   213
-#define TYPE_CRUSH                   214
-#define TYPE_CLEAVE                  215
-#define TYPE_STAB                    216
-#define TYPE_SMASH                   217
-#define TYPE_SMITE                   218
-#define TYPE_RANGEWEAPON             219
-#define TYPE_SUFFERING               220
-#define TYPE_MELEE		     221
+#define FIRST_WEAPON_DAMAGE	     (LAST_BREATH_WEAPON + 1)
+#define TYPE_HIT                     (FIRST_WEAPON_DAMAGE + 0)
+#define TYPE_BLUDGEON                (FIRST_WEAPON_DAMAGE + 1)
+#define TYPE_PIERCE                  (FIRST_WEAPON_DAMAGE + 2)
+#define TYPE_SLASH                   (FIRST_WEAPON_DAMAGE + 3)
+#define TYPE_WHIP                    (FIRST_WEAPON_DAMAGE + 4)
+#define TYPE_CLAW                    (FIRST_WEAPON_DAMAGE + 5)
+#define TYPE_BITE                    (FIRST_WEAPON_DAMAGE + 6)
+#define TYPE_STING                   (FIRST_WEAPON_DAMAGE + 7)
+#define TYPE_CRUSH                   (FIRST_WEAPON_DAMAGE + 8)
+#define TYPE_CLEAVE                  (FIRST_WEAPON_DAMAGE + 9)
+#define TYPE_STAB                    (FIRST_WEAPON_DAMAGE + 10)
+#define TYPE_SMASH                   (FIRST_WEAPON_DAMAGE + 11)
+#define TYPE_SMITE                   (FIRST_WEAPON_DAMAGE + 12)
+#define TYPE_RANGEWEAPON             (FIRST_WEAPON_DAMAGE + 13)
+#define TYPE_SUFFERING               (FIRST_WEAPON_DAMAGE + 14)
+#define TYPE_MELEE		     (FIRST_WEAPON_DAMAGE + 15)
 
 
 /* More anything but spells and weapontypes can be insterted here! */
@@ -268,9 +279,6 @@
 #define SAVING_PETRI  2
 #define SAVING_BREATH 3
 #define SAVING_SPELL  4
-
-
-#define MAX_SPL_LIST	215
 
 
 #define TAR_IGNORE	(1<< 0)
