@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/10 17:34:32 $
-*  $Revision: 1.108 $
+*  $Date: 1999/12/13 21:56:20 $
+*  $Revision: 1.109 $
 */
 
 #include "config.h"
@@ -4157,6 +4157,8 @@ public:
     virtual bool Death(char_data* targ, char_data* ch,
 		       int cmd, const void* arg,
 		       SpecialProc* sp) {
+	while(ch->master && IS_AFFECTED(ch, AFF_CHARM))
+	    ch = ch->master;
 	act(mShout, FALSE, targ, NULL, ch,
 	    TO_WORLD | ACT_TO_ROOM | ACT_TO_CHAR);
 	return false;
