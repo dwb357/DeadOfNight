@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/26 07:52:38 $
-*  $Revision: 1.121 $
+*  $Date: 1999/01/26 08:21:11 $
+*  $Revision: 1.122 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1702,16 +1702,20 @@ public:
 	      char_data *victim, obj_data* obj) {
 	obj_data *i;
 	int j;
-  
+
 	assert(ch);
 
 	j=level>>1;
 
 	EACH_OBJECT(i)
 	{
+	    char_data* vict;
+
 	    if(isname(name, OBJ_NAME(i)) &&
 	       CAN_SEE_OBJ(ch, i) &&
-	       !IS_OBJ_STAT(i, ITEM_NO_LOCATE))
+	       !IS_OBJ_STAT(i, ITEM_NO_LOCATE) &&
+	       ((vict = char_holding(i)) == NULL ||
+		!IS_IMMORTAL(vict)))
 	    {
 		if(i->carried_by) {
 		    if (strlen(PERS(i->carried_by, ch))>0) {
