@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:02 $
-*  $Revision: 1.23 $
+*  $Date: 1996/12/26 05:52:37 $
+*  $Revision: 1.24 $
 */
 
 #include "config.h"
@@ -164,14 +164,11 @@ Variable Variables[] =
 	0,	0,	MAX_TRUST
     },
     {	"guild",	"",
-	vtWord,		CHAROFF(guild),	0,	0,	NULL,
-	0,	0,	MAX_TRUST
+	vtWord,		CHAROFF(guild),	0,	MAX_TRUST,	NULL
     },
     {	"glevel",	"",
-	vtWord,		CHAROFF(guild_level),	0,	0,	NULL,
-	0,	0,	MAX_TRUST
+	vtWord,		CHAROFF(guild_level),0,	MAX_TRUST,	NULL
     },
-    
     {	NULL   }
 };
 	
