@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/01 20:38:46 $
-*  $Revision: 1.26 $
+*  $Date: 1999/01/25 05:59:53 $
+*  $Revision: 1.27 $
 ************************************************************************* */
 
 #include "config.h"
@@ -231,9 +231,9 @@ void do_get(char_data *ch, char *argument, int cmd)
 	obj_to_char(obj, ch);
 
 	// print some messages
-	act("$n reaches into a fold in space and grabs $o.",
+	act("$n reaches into a fold in space and grabs $p.",
 	    TRUE, ch, obj, NULL, TO_ROOM);
-	act("You grab $o from a fold in space.",
+	act("You grab $p from a fold in space.",
 	    TRUE, ch, obj, NULL, TO_CHAR);
 
 	return;
