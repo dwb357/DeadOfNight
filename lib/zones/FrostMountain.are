@@ -153,7 +153,7 @@ D4
 S
 #12303
 A Narrow, Twisting Mountain Path~
-  The path is almost gone, you can just barely make out what you think
+  The path is almost gone; you can just barely make out what you think
 might be a trail.  The wind blows, cold, hard and fast, forcing you to
 pull your cloak even more tightly about you.  The path disappears into
 the mist just ahead of you.
@@ -303,9 +303,9 @@ D3
 S
 #12312
 A HUGE Pile of Dead Trees~
-  A massive pile of trees, it must be at least 40 feet high and you can't
-tell how big around, juts up out of the cold grey granite.  You can climb
-over the pile with some difficulty.
+  A massive pile of trees, at least 40 feet high and you can't tell how
+big around, juts up out of the cold grey granite.  You can climb over the
+pile with some difficulty.
 ~
 0 0 5
 D1
@@ -319,9 +319,9 @@ D4
 S
 #12313
 A HUGE Pile of Dead Trees~
-  A massive pile of trees, it must be at least 40 feet high and you can't
-tell how big around, juts up out of the cold grey granite.  You can climb
-up to the top of the pile, into the nest, or back down.
+  A massive pile of trees, at least 40 feet high and you can't tell how
+big around, juts up out of the cold grey granite.  You can climb up to
+the top of the pile, into the nest, or back down.
 ~
 0 0 5
 D5
@@ -492,7 +492,7 @@ D4
 S
 #12322
 The Air above the Outcrop~
-  You are in the air,  about one hundred feet above a huge outcrop of
+  You are in the air, about one hundred feet above a huge outcrop of
 granite.  Occasionally you can see large birds of prey flying by.  The
 view is actually pretty dull.  You can see a large nest to the west.
 ~
@@ -951,96 +951,56 @@ D3
 0 0 12314
 S
 #LAYOUT
-12300 1 1769 475 1819 525
-12301 1 1669 575 1719 625
-12302 1 1569 675 1619 725
-12303 1 1469 775 1519 825
-12304 1 1369 875 1419 925
-12305 1 1269 975 1319 1025
-12306 1 1169 1075 1219 1125
-12307 1 1169 942 1219 992
-12308 1 1169 805 1219 855
-12309 1 1169 668 1219 718
-12310 1 1169 518 1219 568
-12311 1 1169 369 1219 419
-12312 1 1169 208 1219 258
-12313 1 1076 274 1126 324
-12314 1 935 362 985 412
-12315 1 857 371 907 421
-12316 1 774 374 824 424
-12317 1 1094 1157 1144 1207
-12318 1 1094 1007 1144 1057
-12319 1 1094 870 1144 920
-12320 1 1094 743 1144 793
-12321 1 1094 586 1144 636
-12322 1 1094 463 1144 513
-12323 1 1031 1229 1081 1279
-12324 1 1014 1086 1064 1136
-12325 1 1021 938 1071 988
-12326 1 1017 811 1067 861
-12327 1 1024 650 1074 700
-12328 1 1025 531 1075 581
-12329 1 922 1076 972 1126
-12330 1 842 1076 892 1126
-12331 1 756 1076 806 1126
-12332 1 649 1076 699 1126
-12333 1 555 1076 605 1126
-12334 1 461 1076 511 1126
-12335 1 365 1076 415 1126
-12336 1 276 1076 326 1126
-12337 1 189 1076 239 1126
-12338 1 100 1076 150 1126
-12339 1 100 1167 150 1217
-12340 1 100 1256 150 1306
-12341 1 829 100 879 150
-12342 1 921 100 971 150
-12343 1 1005 100 1055 150
-12344 1 1005 179 1055 229
-12345 1 1005 262 1055 312
-12346 1 1005 360 1055 410
-12347 1 1005 441 1055 491
-12348 1 734 650 784 700
-12349 1 801 577 851 627
-12350 1 871 506 921 556
-12351 1 935 431 985 481
+12300 1 2700 700 2750 750
+12301 2 2600 800 2650 850
+12302 3 2500 900 2550 950
+12303 4 2400 1000 2450 1050
+12304 5 2300 1100 2350 1150
+12305 6 2200 1200 2250 1250
+12306 7 2100 1300 2150 1350
+12307 7 2100 1100 2150 1150
+12308 7 2100 900 2150 950
+12309 7 2100 700 2150 750
+12310 7 2100 500 2150 550
+12311 7 2100 300 2150 350
+12312 7 2100 100 2150 150
+12313 8 2000 200 2050 250
+12314 9 1900 300 1950 350
+12315 9 1700 300 1750 350
+12316 9 1500 300 1550 350
+12317 8 2000 1400 2050 1450
+12318 8 2000 1200 2050 1250
+12319 8 2000 1000 2050 1050
+12320 8 2000 800 2050 850
+12321 8 2000 600 2050 650
+12322 8 2000 400 2050 450
+12323 9 1900 1500 1950 1550
+12324 9 1900 1300 1950 1350
+12325 9 1900 1100 1950 1150
+12326 9 1900 900 1950 950
+12327 9 1900 700 1950 750
+12328 9 1900 500 1950 550
+12329 7 1900 1300 1950 1350
+12330 7 1700 1300 1750 1350
+12331 7 1500 1300 1550 1350
+12332 7 1300 1300 1350 1350
+12333 7 1100 1300 1150 1350
+12334 7 900 1300 950 1350
+12335 7 700 1300 750 1350
+12336 7 500 1300 550 1350
+12337 7 300 1300 350 1350
+12338 7 100 1300 150 1350
+12339 7 100 1500 150 1550
+12340 7 100 1700 150 1750
+12341 9 1500 100 1550 150
+12342 9 1700 100 1750 150
+12343 9 1900 100 1950 150
+12344 9 1900 300 1950 350
+12345 9 1900 500 1950 550
+12346 9 1900 700 1950 750
+12347 9 1900 900 1950 950
+12348 9 1900 1100 1950 1150
+12349 8 2000 1000 2050 1050
+12350 7 2100 900 2150 950
+12351 6 2200 800 2250 850
 ~
-#ZONE
-#12300
-frost mountain~
-12374 60 2
-M 0     12300     4     12315    baby eagle sentinel
-M 0     12301     8     12315    baby eagle
-M 0     12301     8     12315    baby eagle
-*
-M 0     12300     4     12316    baby eagle sentinel
-M 0     12300     8     12316    baby eagle
-M 0     12300     8     12316    baby eagle
-*
-M 0     12304     9     12338    frost eagle
-*
-M 0     12304     9     12339    frost eagle
-*
-M 0     12304     9     12340    frost eagle
-*
-M 0     12302     8     12341    huge female eagle
-M 0     12302     8     12341    huge female eagle
-M 0     12303     12     12341    huge male eagle
-*
-M 0     12302     8     12342    huge female eagle
-M 0     12303     12     12342    huge male eagle
-M 0     12303     12     12342    huge male eagle
-*
-M 0     12302     8     12343    huge female eagle
-M 0     12303     12     12343    huge male eagle
-M 0     12303     12     12343    huge male eagle
-*
-M 0     12302     8     12344    huge female eagle
-M 0     12302     8     12344    huge female eagle
-M 0     12303     12     12344    huge male eagle
-*
-M 0     12302     8     12345    huge female eagle
-M 0     12303     12     12345    huge male eagle
-*
-M 0     12302     8     12346    huge female eagle
-M 0     12303     12     12346    huge male eagle
-S

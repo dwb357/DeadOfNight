@@ -101,7 +101,7 @@ An old man stands here, gazing into your eyes.
 ~
 A thin, wiry old man with a long, white beard stands here.  He gazes
 deeply into your eyes, starts to ask you a question, and then says, "Nah,
-why should i ask you another question.  You still haven't figured out the
+why should I ask you another question.  You still haven't figured out the
 sound of one hand clapping yet."
 ~
 2 1073750020 0 A 6
@@ -165,7 +165,7 @@ An evil-looking old man stands here, gazing into your eyes.
 ~
 A thin, wiry old man with a long, white beard stands here.  He gazes
 deeply into your eyes, starts to ask you a question, and then says, "Nah,
-why should i ask you another question.  You still haven't figured out the
+why should I ask you another question.  You still haven't figured out the
 sound of one hand clapping yet.  You're more useful for target practice."
 ~
 2 1073750020 -1000 A 6
@@ -183,7 +183,7 @@ F
 #ROOMS
 #12375
 A Snow-Covered Entrance~
-You stand at the entrance to a beautiful valley.  From high above, you
+  You stand at the entrance to a beautiful valley.  From high above, you
 can look down on its green, living beauty.  All around you, the snow is
 deep and cold.  A trail leads down to the valley.
 ~
@@ -199,7 +199,7 @@ D2
 S
 #12376
 A Mountain Trail~
-This trail leads down to the valley below, and up to the top of a peak. 
+  This trail leads down to the valley below, and up to the top of a peak. 
 The snow is deep, and it is very cold.
 ~
 0 0 5
@@ -214,7 +214,7 @@ D5
 S
 #12377
 A Mountain Trail~
-This trail leads down to the valley below, and up to the top of a peak. 
+  This trail leads down to the valley below, and up to the top of a peak. 
 The snow is deep, and it is very cold.  Small, furry white creatures gaze
 at you with big, round eyes.
 ~
@@ -230,7 +230,7 @@ D4
 S
 #12378
 A Mountain Trail~
-This trail leads down to the valley below, and up to the top of a peak. 
+  This trail leads down to the valley below, and up to the top of a peak. 
 The snow is deep, and it is very cold.  You can hear ominous, creaking,
 cracking noises coming from up above you.
 ~
@@ -246,9 +246,9 @@ D4
 S
 #12379
 Avalanche!~
-Massive amounts of snow crash all around you.  Any efforts to go back up
-are futile.  You can only go down, and hope you don't get buried in all
-this cold, dry snow.
+  Massive amounts of snow crash all around you.  Any efforts to go back
+up are futile.  You can only go down, and hope you don't get buried in
+all this cold, dry snow.
 ~
 0 0 5
 D5
@@ -258,9 +258,9 @@ D5
 S
 #12380
 Avalanche!~
-Massive amounts of snow continue to crash all around you.  Any efforts to
-go back up are worse than  futile.  You can only go down, and try to keep
-your head above the surging, crashing tons of snow roaring down the
+  Massive amounts of snow continue to crash all around you.  Any efforts
+to go back up are worse than futile.  You can only go down, and try to
+keep your head above the surging, crashing tons of snow roaring down the
 mountainside.
 ~
 0 0 5
@@ -271,9 +271,9 @@ D5
 S
 #12381
 Avalanche!~
-Massive amounts of snow continue to crash all around you.  Any efforts to
-go back up are worse than  futile.  You can only go down, and try to keep
-your head above the surging, crashing tons of snow roaring down the
+  Massive amounts of snow continue to crash all around you.  Any efforts
+to go back up are worse than futile.  You can only go down, and try to
+keep your head above the surging, crashing tons of snow roaring down the
 mountainside.  You notice that several large trees have been uprooted and
 are snapping like giant toothpicks as you continue your insane ride to
 the valley below.
@@ -286,9 +286,9 @@ D5
 S
 #12382
 Avalanche!~
-The deafening roar all around you is beginning to subside.  You can feel
-yourself slowing down, and the avalanche has become more of a flow, and
-less of a turbulent, angry mass of white destruction.
+  The deafening roar all around you is beginning to subside.  You can
+feel yourself slowing down, and the avalanche has become more of a flow,
+and less of a turbulent, angry mass of white destruction.
 ~
 0 0 5
 D5
@@ -298,7 +298,7 @@ D5
 S
 #12383
 Buried Alive!~
-The avalance has stopped, and you are buried in an icy white tomb of
+  The avalanche has stopped, and you are buried in an icy white tomb of
 snow.  You think that you can see light coming from up above you.  If you
 are lucky, and strong enough, you might be able to dig your way out. 
 ~
@@ -310,7 +310,7 @@ D4
 S
 #12384
 Buried Alive!~
-The icy white tomb of snow that surrounds you appears to be deeper than
+  The icy white tomb of snow that surrounds you appears to be deeper than
 you thought at first.  You think that you can see light coming from up
 above you.  If you are lucky, and strong enough, you might be able to dig
 your way out. 
@@ -323,8 +323,8 @@ D4
 S
 #12385
 Buried Alive!~
-The icy white tomb of snow continues to imprison you.  You think that you
-can see light coming from up above you.  If you are lucky, and strong
+  The icy white tomb of snow continues to imprison you.  You think that
+you can see light coming from up above you.  If you are lucky, and strong
 enough, you might be able to dig your way out. 
 ~
 0 0 5
@@ -335,7 +335,7 @@ D4
 S
 #12386
 Buried Alive!~
- You think that you can see light coming from up above you.  This light
+  You think that you can see light coming from up above you.  This light
 is brighter now.  You may continue to dig yourself out, with renewed
 courage.
 ~
@@ -347,7 +347,7 @@ D4
 S
 #12387
 Fresh Air at Last!~
-You manage to pull yourself out of the snow, pick yourself up and dust
+  You manage to pull yourself out of the snow, pick yourself up and dust
 yourself off, taking in your new surroundings.  Everything is
 mysteriously green and fresh, save the snow beneath your feet.  You can
 see a sign hanging from a tree.  A path heads off to the east, through
@@ -360,11 +360,12 @@ D1
 0 0 12388
 E
 sign~
-Welcome to Shambala!~
+  Welcome to Shambala!
+~
 S
 #12388
-The Trail Through the Forest~
-This forest is green and light.  Various furry and feathered critters
+The Trail through the Forest~
+  This forest is green and light.  Various furry and feathered critters
 wander around, completely unafraid of you.  The atmosphere is very
 relaxing.  
 ~
@@ -379,8 +380,8 @@ D1
 0 0 12389
 S
 #12389
-The Trail Through the Forest~
-This forest is green and light.  Various furry and feathered critters
+The Trail through the Forest~
+  This forest is green and light.  Various furry and feathered critters
 wander around, completely unafraid of you.  They act as though you could
 walk right up to them!
 ~
@@ -395,8 +396,8 @@ D1
 0 0 12390
 S
 #12390
-The Trail Through the Forest~
-This forest is green and light.  The trees are all perfectly green and
+The Trail through the Forest~
+  This forest is green and light.  The trees are all perfectly green and
 healthy.  It is just as a dream.  Everything seems surreal.  Is this a
 good thing?  
 ~
@@ -411,10 +412,10 @@ D1
 0 0 12391
 S
 #12391
-The Trail Through the Forest~
-The trail continues east and west through this green forest.  Everything
-is calm and peaceful, with only a soft breeze and the faint sounds of
-stirring in the underbrush to break the silence. 
+The Trail through the Forest~
+  The trail continues east and west through this green forest. 
+Everything is calm and peaceful, with only a soft breeze and the faint
+sounds of stirring in the underbrush to break the silence. 
 ~
 0 0 3
 D3
@@ -427,11 +428,11 @@ D1
 0 0 12392
 S
 #12392
-The Trail Through the Forest~
-The trail continues east and west through this green forest.  Everything
-is calm and peaceful, with only a soft breeze and the faint sounds of
-stirring in the underbrush to break the silence.  Small, furry critters
-walk right up to you and beg for food.
+The Trail through the Forest~
+  The trail continues east and west through this green forest. 
+Everything is calm and peaceful, with only a soft breeze and the faint
+sounds of stirring in the underbrush to break the silence.  Small, furry
+critters walk right up to you and beg for food.
 ~
 0 0 3
 D3
@@ -444,11 +445,11 @@ D1
 0 0 12393
 S
 #12393
-The Trail Through the Forest~
-The trail continues east and west through this green forest.  Everything
-is calm and peaceful, with only a soft breeze and the faint sounds of
-stirring in the underbrush to break the silence.  Tiny little sparrows
-fly around your head, playing tag with each other. 
+The Trail through the Forest~
+  The trail continues east and west through this green forest. 
+Everything is calm and peaceful, with only a soft breeze and the faint
+sounds of stirring in the underbrush to break the silence.  Tiny little
+sparrows fly around your head, playing tag with each other. 
 ~
 0 0 3
 D3
@@ -461,11 +462,11 @@ D1
 0 0 12394
 S
 #12394
-The Trail Through the Forest~
-The trail continues east and west through this green forest.  Everything
-is calm and peaceful, with only a soft breeze and the faint sounds of
-stirring in the underbrush to break the silence.  To the east you can see
-a fork in the trail.
+The Trail through the Forest~
+  The trail continues east and west through this green forest. 
+Everything is calm and peaceful, with only a soft breeze and the faint
+sounds of stirring in the underbrush to break the silence.  To the east
+you can see a fork in the trail.
 ~
 0 0 3
 D3
@@ -479,7 +480,7 @@ D1
 S
 #12395
 A Crossroads~
-The trail continues west, north, and south through this green forest. 
+  The trail continues west, north, and south through this green forest. 
 You can see a sign off to the side of the trail.
 ~
 0 0 3
@@ -497,14 +498,15 @@ D2
 0 0 12419
 E
 sign~
-North:  The Oaken Cathedral of the Shambala Masters
-South:  The Cursed Grove of the Shambala Outcasts
-West:   The Woodlands of Shambala~
+  North:  The Oaken Cathedral of the Shambala Masters
+  South:  The Cursed Grove of the Shambala Outcasts
+   West:  The Woodlands of Shambala
+~
 S
 #12396
 North to the Shambala Masters~
-The trail heads north through the forest.  It has no turns or twists, and
-you can see the Great Oaken Cathedral of the Shambala Masters in the
+  The trail heads north through the forest.  It has no turns or twists,
+and you can see the great oaken Cathedral of the Shambala masters in the
 distance.  A crossroads is just to the south.
 ~
 0 0 3
@@ -519,8 +521,8 @@ D2
 S
 #12397
 North to the Shambala Masters~
-The trail heads north through the forest.  It has no turns or twists, and
-you can see the Great Oaken Cathedral of the Shambala Masters in the
+  The trail heads north through the forest.  It has no turns or twists,
+and you can see the great oaken Cathedral of the Shambala masters in the
 distance.  Everything is green and peaceful. 
 ~
 0 0 3
@@ -535,8 +537,8 @@ D2
 S
 #12398
 North to the Shambala Masters~
-The trail heads north through the forest.  It has no turns or twists, and
-you can see the Great Oaken Cathedral of the Shambala Masters in the
+  The trail heads north through the forest.  It has no turns or twists,
+and you can see the great oaken Cathedral of the Shambala masters in the
 distance.  This beautiful, green forest is extremely calm and tranquil.
 ~
 0 0 3
@@ -551,7 +553,7 @@ D2
 S
 #12399
 North to the Shambala Masters~
-The Great Oaken Cathedral of the Shambala Masters looms up ahead.  This
+  The great oaken Cathedral of the Shambala masters looms up ahead.  This
 beautiful, green forest has a calming effect on everything within.  A
 tranquility is found here that is unlike any in the realms.
 ~
@@ -567,7 +569,7 @@ D2
 S
 #12400
 North to the Shambala Masters~
-The Great Oaken Cathedral of the Shambala Masters looms up ahead.  This
+  The great oaken Cathedral of the Shambala masters looms up ahead.  This
 beautiful, green forest has a calm and tranquil effect on everything
 within.  You can just barely hear the sounds of the Shambala masters
 practicing.
@@ -584,7 +586,7 @@ D2
 S
 #12401
 North to the Shambala Masters~
-The Great Oaken Cathedral of the Shambala Masters looms up ahead.  This
+  The great oaken Cathedral of the Shambala masters looms up ahead.  This
 beautiful, green forest has a calm and tranquil effect on everything
 within.  You can hear the sounds of the Shambala masters practicing, and
 just barely hear the sound of chanting as well.
@@ -601,7 +603,7 @@ D2
 S
 #12402
 North to the Shambala Masters~
-The Great Oaken Cathedral of the Shambala Masters looms up ahead.   You
+  The great oaken Cathedral of the Shambala masters looms up ahead.  You
 can hear the sounds of the Shambala masters practicing, and the sound of
 chanting as well.
 ~
@@ -617,7 +619,7 @@ D2
 S
 #12403
 North to the Shambala Masters~
-The Great Oaken Cathedral of the Shambala Masters looms up ahead.  You
+  The great oaken Cathedral of the Shambala masters looms up ahead.  You
 can hear the voices of the Shambala masters, instructing their novices in
 the ways of the arcane.
 ~
@@ -633,7 +635,7 @@ D2
 S
 #12404
 North to the Shambala Masters~
-The Great Oaken Cathedral of the Shambala Masters looms up just ahead. 
+  The great oaken Cathedral of the Shambala masters looms up just ahead. 
 This legendary realm lies just before you!
 ~
 0 0 3
@@ -648,9 +650,9 @@ D2
 S
 #12405
 The Entrance to the Great Oaken Cathedral of the Shambala Masters ~
-You stand at the entrance of a large, wooden structure that appears to be
-carved out of a single tree.  You can see a sign carved into the thick,
-brown bark of the tree.
+  You stand at the entrance of a large, wooden structure that appears to
+be carved out of a single tree.  You can see a sign carved into the
+thick, brown bark of the tree.
 ~
 0 0 3
 D0
@@ -663,15 +665,17 @@ D2
 0 0 12404
 E
 sign~
-Welcome to the Great Oaken Cathedral!
-Donations are always welcome.  Our pets, novices, adepts, and masters are all willing
-and eager to provide you with tests of skill.  We will not be held responsible for
-any accidents that you may experience while visiting us.~
+  Welcome to the Great Oaken Cathedral!
+  Donations are always welcome.  Our pets, novices, adepts, and masters
+are all willing and eager to provide you with tests of skill.  We will
+not be held responsible for any accidents that you may experience while
+visiting us.
+~
 S
 #12406
 The Great Oaken Cathedral of the Shambala Masters~
-You made it!  You are in the home of the great Shambala masters--a legend
-to the rest of the world, but you know they are real!  
+  You made it!  You are in the home of the great Shambala masters - a
+legend to the rest of the world, but you know they are real!  
 ~
 0 0 3
 D0
@@ -689,8 +693,8 @@ D3
 S
 #12407
 The Great Oaken Cathedral of the Shambala Masters~
-You made it!  You are in the home of the great Shambala masters--a legend
-to the rest of the world, but you know they are real!  If you look
+  You made it!  You are in the home of the great Shambala masters - a
+legend to the rest of the world, but you know they are real!  If you look
 around, you may find someone with which to practice your martial arts and
 other skills.
 ~
@@ -710,9 +714,9 @@ D3
 S
 #12408
 The Great Oaken Cathedral of the Shambala Masters~
-You made it!  You are in the home of the great Shambala masters--a legend
-to the rest of the world, but you know they are real!  If you look
-around, you may find someonewith which to practice your martial arts and
+  You made it!  You are in the home of the great Shambala masters--a
+legend to the rest of the world, but you know they are real!  If you look
+around, you may find someone with which to practice your martial arts and
 other skills.
 ~
 0 0 3
@@ -723,8 +727,8 @@ D2
 S
 #12409
 The Great Oaken Cathedral of the Shambala Masters~
-You made it!  You are in the home of the great Shambala masters--a legend
-to the rest of the world, but you know they are real!  If you look
+  You made it!  You are in the home of the great Shambala masters--a
+legend to the rest of the world, but you know they are real!  If you look
 around, you may find someone with which to practice your martial arts and
 other skills.  The Cathedral continues to the east and west.
 ~
@@ -740,8 +744,8 @@ D3
 S
 #12410
 The Great Oaken Cathedral of the Shambala Masters~
-You made it!  You are in the home of the great Shambala masters--a legend
-to the rest of the world, but you know they are real!  If you look
+  You made it!  You are in the home of the great Shambala masters--a
+legend to the rest of the world, but you know they are real!  If you look
 around, you may find someone with which to practice your martial arts and
 other skills.  The Cathedral continues to the east.
 ~
@@ -753,8 +757,8 @@ D1
 S
 #12411
 The Great Oaken Cathedral of the Shambala Masters~
-You made it!  You are in the home of the great Shambala masters--a legend
-to the rest of the world, but you know they are real!  If you look
+  You made it!  You are in the home of the great Shambala masters--a
+legend to the rest of the world, but you know they are real!  If you look
 around, you may find someone with which to practice your martial arts and
 other skills.  You notice a staircase carved into the wood of this giant
 tree, ascending the tree.
@@ -771,7 +775,7 @@ D4
 S
 #12412
 The Spiral Wooden Staircase in the Great Oaken Cathedral ~
-This staircase winds around the inside of this enormous oak tree.  
+  This staircase winds around the inside of this enormous oak tree.  
 ~
 0 0 3
 D5
@@ -785,7 +789,7 @@ D4
 S
 #12413
 The Spiral Wooden Staircase in the Great Oaken Cathedral ~
-This staircase winds around the inside of this enormous oak tree.  How
+  This staircase winds around the inside of this enormous oak tree.  How
 ancient this tree must be, to be able to house so many people in such
 comfort!
 ~
@@ -801,7 +805,7 @@ D4
 S
 #12414
 The Spiral Wooden Staircase in the Great Oaken Cathedral ~
-This staircase winds around, higher and higher, up to the top of this
+  This staircase winds around, higher and higher, up to the top of this
 enormous oak tree.  How ancient this tree must be, to be able to house so
 many people in such comfort!   
 ~
@@ -817,7 +821,7 @@ D4
 S
 #12415
 The Spiral Wooden Staircase in the Great Oaken Cathedral ~
-This staircase winds around, higher and higher, up to the top of this
+  This staircase winds around, higher and higher, up to the top of this
 enormous oak tree.  How ancient this tree must be, to be able to house so
 many people in such comfort!  You can hear faint noises coming from above
 you.
@@ -834,7 +838,7 @@ D4
 S
 #12416
 The Spiral Wooden Staircase in the Great Oaken Cathedral ~
-This staircase winds around, higher and higher, up to the top of this
+  This staircase winds around, higher and higher, up to the top of this
 enormous oak tree.  How ancient this tree must be, to be able to house so
 many people in such comfort!  The noise from above you is growing louder
 and louder.
@@ -851,7 +855,7 @@ D4
 S
 #12417
 The Spiral Wooden Staircase in the Great Oaken Cathedral ~
-This staircase winds around, higher and higher, up to the top of this
+  This staircase winds around, higher and higher, up to the top of this
 enormous oak tree.  How ancient this tree must be, to be able to house so
 many people in such comfort!  You can see the stairs end above you at the
 entrance to something.  A pounding, throbbing sensation in your head
@@ -870,8 +874,8 @@ D4
 S
 #12418
 The Testing Grounds of the Shambala Masters~
-You enter a large room full of Shambala masters.  A little light seeps in
-from outside.  The floor closes up behind you as you enter from the
+  You enter a large room full of Shambala masters.  A little light seeps
+in from outside.  The floor closes up behind you as you enter from the
 stairs.  You can see several old, powerful Shambala masters battling with
 each other, honing their psychic skills to a razor's edge.  
 ~
@@ -883,7 +887,7 @@ D5
 S
 #12419
 South to the Cursed Grove~
-This trail takes you south to the Cursed Grove.  The forest gradually
+  This trail takes you south to the Cursed Grove.  The forest gradually
 becomes darker, and the critters running around have a sinister, dark
 look.  
 ~
@@ -899,7 +903,7 @@ D2
 S
 #12420
 South to the Cursed Grove~
-This trail takes you south to the Cursed Grove.  The forest gradually
+  This trail takes you south to the Cursed Grove.  The forest gradually
 becomes darker, and the critters running around have a sinister, dark
 look.  You can see a monument standing off to the side of the road. 
 ~
@@ -914,15 +918,15 @@ D2
 0 0 12421
 E
 monument~
-A Monument to those slain in battle
+  A monument to those slain in battle
 
-We honor our ancestors who died fighting the proud, self-righteous Shambala 
-masters.  Their blood will be avenged!
+  We honor our ancestors who died fighting the proud, self-righteous
+Shambala masters.  Their blood will be avenged!
 ~
 S
 #12421
 South to the Cursed Grove~
-This trail takes you south to the Cursed Grove.  The forest gradually
+  This trail takes you south to the cursed grove.  The forest gradually
 becomes darker, and the critters running around have a sinister, dark
 look.  You can see a memorial standing off to the side of the road. 
 ~
@@ -937,16 +941,16 @@ D2
 0 0 12422
 E
 memorial~
-A Memorial to those slain in battle
+  A memorial to those slain in battle
 
-We honor our ancestors who died fighting the proud, self-righteous Shambala 
-masters.  Darkness shall be victorious!
+  We honor our ancestors who died fighting the proud, self-righteous
+Shambala masters.  Darkness shall be victorious!
 ~
 S
 #12422
 South to the Cursed Grove~
-This trail takes you south to the Cursed Grove.  The forest is dark, and
-there is an oppressive air of evil that weighs down your soul like a
+  This trail takes you south to the cursed grove.  The forest is dark,
+and there is an oppressive air of evil that weighs down your soul like a
 heavy iron anchor.
 ~
 0 0 3
@@ -961,8 +965,8 @@ D2
 S
 #12423
 South to the Cursed Grove~
-This trail takes you south to the Cursed Grove.  The forest becomes pitch
-black, and you cannot see without a light.
+  This trail takes you south to the cursed grove.  The forest becomes
+pitch black, and you cannot see without a light.
 ~
 0 1 3
 D0
@@ -975,8 +979,8 @@ D2
 0 0 12424
 S
 #12424
-Stumbling Around in the Dark~
-Everything is pitch black.  The trail suddenly comes to an end, and you
+Stumbling around in the Dark~
+  Everything is pitch black.  The trail suddenly comes to an end, and you
 are left stranded in a dark, deep forest.  You can make out a thinning of
 the forest to the south. 
 ~
@@ -987,8 +991,8 @@ D2
 0 0 12425
 S
 #12425
-Stumbling Around in the Dark~
-Everything is pitch black.  The trail suddenly comes to an end, and you
+Stumbling around in the Dark~
+  Everything is pitch black.  The trail suddenly comes to an end, and you
 are left stranded in a dark, deep forest.  You can make out a thinning of
 the forest to the west.
 ~
@@ -999,8 +1003,8 @@ D3
 0 0 12426
 S
 #12426
-Stumbling Around in the Dark~
-Everything is pitch black.  The trail suddenly comes to an end, and you
+Stumbling around in the Dark~
+  Everything is pitch black.  The trail suddenly comes to an end, and you
 are left stranded in a dark, deep forest.  You can make out a thinning of
 the forest to the north.
 ~
@@ -1011,8 +1015,8 @@ D0
 0 0 12427
 S
 #12427
-Stumbling Around in the Dark~
-Everything is pitch black.  The trail suddenly comes to an end, and you
+Stumbling around in the Dark~
+  Everything is pitch black.  The trail suddenly comes to an end, and you
 are left stranded in a dark, deep forest.  The forest thins out to the
 north.
 ~
@@ -1023,8 +1027,8 @@ D0
 0 0 12428
 S
 #12428
-Stumbling Around in the Dark~
-Everything is pitch black.  The trail suddenly comes to an end, and you
+Stumbling around in the Dark~
+  Everything is pitch black.  The trail suddenly comes to an end, and you
 are left stranded in a dark, deep forest.  The forest thins out to the
 north.
 ~
@@ -1035,8 +1039,8 @@ D0
 0 0 12429
 S
 #12429
-Stumbling Around in the Dark~
-Everything is pitch black.  The trail suddenly comes to an end, and you
+Stumbling around in the Dark~
+  Everything is pitch black.  The trail suddenly comes to an end, and you
 are left stranded in a dark, deep forest.  The forest changes to the
 north, becoming slightly less dense.
 ~
@@ -1048,7 +1052,7 @@ D0
 S
 #12430
 The Cursed Grove of the Dark Shambala Masters~
-The thick, tangled forest to the south ends abruptly, and you enter a
+  The thick, tangled forest to the south ends abruptly, and you enter a
 grove of massive, twisted oak trees.  The trees are all very old, and
 very diseased, with massive mushrooms and thick, brown moss growing out
 of all of them.  A few of the trees have fallen to the ground, and are
@@ -1067,9 +1071,9 @@ D0
 S
 #12431
 A Gigantic Fallen Oak~
-This is an enormous oak tree that fell to the ground years ago.  Only the
-thick, outer layer of bark is still intact.  Part of the bark has fallen
-away, and you can enter the fallen oak to your south.
+  This is an enormous oak tree that fell to the ground years ago.  Only
+the thick, outer layer of bark is still intact.  Part of the bark has
+fallen away, and you can enter the fallen oak to your south.
 ~
 0 0 3
 D2
@@ -1083,8 +1087,8 @@ D1
 S
 #12432
 The Cursed Grove of the Dark Shambala Masters~
-The trees grow even more twisted and diseased as you head north.  You can
-hear evil laughter ringing inside your head.  A feeling of incredible
+  The trees grow even more twisted and diseased as you head north.  You
+can hear evil laughter ringing inside your head.  A feeling of incredible
 evil overwhelms you from the north.  
 ~
 0 0 3
@@ -1099,9 +1103,9 @@ D2
 S
 #12433
 A Nest of Lemmings~
-You have stumbled into a nest of lemmings.  They live inside this rotten
-log.  It may seem damp, dark, and unpleasant to you, but to these little
-furballs, it's home.
+  You have stumbled into a nest of lemmings.  They live inside this
+rotten log.  It may seem damp, dark, and unpleasant to you, but to these
+little furballs, it's home.
 ~
 0 0 3
 D2
@@ -1111,8 +1115,8 @@ D2
 S
 #12434
 A Nest of Lemmings~
-The log crumbles behind you, and you can only go forward.  There sure are
-a lot of lemmings here.
+  The log crumbles behind you, and you can only go forward.  There sure
+are a lot of lemmings around.
 ~
 0 0 3
 D2
@@ -1122,7 +1126,7 @@ D2
 S
 #12435
 Lemmings' Nest Exit~
-Part of the log crumbles away, and you can climb out through a hole in
+  Part of the log crumbles away, and you can climb out through a hole in
 the top of the log.  There sure are a lot of lemmings here!  Their
 chirping and scurrying has become quite nerve-racking, but relief awaits
 above!
@@ -1135,7 +1139,7 @@ D4
 S
 #12436
 The Dark Shambala Masters~
-As you enter this room, everything starts to spin, and a feeling of
+  As you enter this room, everything starts to spin, and a feeling of
 nausea overwhelms you.  You realize that you are no longer in the forest. 
 You are in the same place, but everything is changed.  The trees are
 tall, straight, and healthy.  A tall, gaunt, twisted man in a robe

@@ -4,13 +4,13 @@ giant bee drone~
 a four-foot long bee~
 A huge, fat bee buzzes angrily at you.
 ~
-  This is a huge bee that looks as much like a wasp as a bee.  She
-buzzes continually while glaring angrily at you.  
+This is a huge bee that looks as much like a wasp as a bee.  He buzzes
+continually while glaring angrily at you.  
 ~
 192 0 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
 -1 0 0 9
-7 7 2
+7 7 1
 P
 generic_warrior
 S
@@ -24,8 +24,8 @@ giant bee worker~
 a three-foot long bee~
 A large, wiry bee buzzes by, ignoring you entirely.
 ~
-  This is a huge bee that looks as much like a wasp as a bee.  She
-buzzes occasionally, while busily moving from one point to another.
+This is a huge bee that looks as much like a wasp as a bee.  She buzzes
+occasionally, while busily moving from one point to another.
 ~
 192 0 -1000 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -42,7 +42,7 @@ giant queen bee~
 a mammoth bee with no wings or legs~
 A gigantic, disgustingly-deformed bee looks lazily at you.
 ~
-  A huge, vaguely bee-like bee looks at you momentarily, then looks away.  
+A huge, vaguely bee-like bee looks at you momentarily, then looks away.  
 ~
 66 0 -1000 A 5
 60 -20 -20 60d8+2507 6d8+33
@@ -59,7 +59,7 @@ hivemaster twisted insect~
 a twisted half-human, half-insect~
 A twisted half-human, half-insect ignores you.
 ~
-  A huge, vaguely bee-like man looks at you momentarily, then looks away. 
+A huge, vaguely bee-like man looks at you momentarily, then looks away. 
 He ignores you, and goes back to tending his hive, his enormous hive of
 giant bees.  Before you turn away, you notice that he shimmers, and tends
 to appear and disappear at random.
@@ -83,7 +83,7 @@ giant bee guard~
 giant bee guard~
 You see an enormous insect with wicked claws, standing stiffly at attention.
 ~
-  This enormous bee has wicked claws and a bad attitude.  Her job is to
+This enormous bee has wicked claws and a bad attitude.  Her job is to
 keep outsiders out of the hive.  She is very well-trained and
 intelligent.  You notice that she is covered with ashes, but appears
 completely unhurt.  By the way, YOU are an outsider!
@@ -136,8 +136,8 @@ L
 The Entrance to the Hive~
   Before you lies the entrance to the hive of the giant bees.  These
 enormous insects have made a huge home for themselves, a city built
-almost entirely of beeswax.  Bees come and go, not paying any
-attention to you at all.
+almost entirely of beeswax.  Bees come and go, not paying any attention
+to you at all.
 ~
 0 4 2
 D1
@@ -151,9 +151,9 @@ D3
 S
 #12451
 The Outer Ring~
-  An enormous hallway extends in front and behind you.  You can also
-exit out of the hive, to your west.  A little bit of sunlight seeps in
-through the wax.
+  An enormous hallway extends in front and behind you.  You can also exit
+out of the hive, to your west.  A little bit of sunlight seeps in through
+the wax.
 ~
 0 0 0
 D3
@@ -190,9 +190,9 @@ S
 The Outer Ring~
   An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
-honey, and carrying trash out of the hive. The expression "busy as
-bees" definitely applies to this place.  A little bit of sunlight
-seeps in through the wax.
+honey, and carrying trash out of the hive. The expression "busy as bees"
+definitely applies to this place.  A little bit of sunlight seeps in
+through the wax.
 ~
 0 0 0
 D0
@@ -1279,7 +1279,7 @@ D2
 0 0 12511
 S
 #12513
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
@@ -1302,11 +1302,11 @@ D2
 0 0 12510
 S
 #12514
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1321,11 +1321,11 @@ D2
 0 0 12513
 S
 #12515
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1344,11 +1344,11 @@ D1
 0 0 12538
 S
 #12516
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1363,11 +1363,11 @@ D2
 0 0 12515
 S
 #12517
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1386,11 +1386,11 @@ D0
 0 0 12491
 S
 #12518
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1405,11 +1405,11 @@ D3
 0 0 12517
 S
 #12519
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1424,11 +1424,11 @@ D3
 0 0 12518
 S
 #12520
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1447,11 +1447,11 @@ D2
 0 0 12535
 S
 #12521
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1466,11 +1466,11 @@ D3
 0 0 12520
 S
 #12522
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1485,11 +1485,11 @@ D3
 0 0 12521
 S
 #12523
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1508,11 +1508,11 @@ D0
 0 0 12497
 S
 #12524
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1527,11 +1527,11 @@ D0
 0 0 12523
 S
 #12525
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1550,11 +1550,11 @@ D3
 0 0 12539
 S
 #12526
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1569,11 +1569,11 @@ D0
 0 0 12525
 S
 #12527
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1588,11 +1588,11 @@ D0
 0 0 12526
 S
 #12528
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1611,11 +1611,11 @@ D2
 0 0 12506
 S
 #12529
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1630,11 +1630,11 @@ D1
 0 0 12528
 S
 #12530
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1649,11 +1649,11 @@ D1
 0 0 12529
 S
 #12531
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1672,11 +1672,11 @@ D0
 0 0 12536
 S
 #12532
-Deep Within the Hive~
+Deep within the Hive~
   The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
-removing the pollen, they leave, off to get yet another load for the
+removing the pollen, they leave; off to get yet another load for the
 hive.  Mindless yet efficient, it seems hard to believe that some kind of
 intelligence isn't at work here. 
 ~
@@ -1728,8 +1728,7 @@ S
 The North Center Chamber~
   This is a gigantic hexagonal room, entirely encased in beeswax walls. 
 You occasionally see a giant bee carry an egg, and put it into a small
-hexagonal hole in the wall.  A disgusting, deformed bee with stubby wings
-and legs looks you over.  
+hexagonal hole in the wall.
 ~
 0 0 0
 D0
@@ -1745,8 +1744,7 @@ S
 The South Center Chamber~
   This is a gigantic hexagonal room, entirely encased in beeswax walls. 
 You occasionally see a giant bee carry an egg, and put it into a small
-hexagonal hole in the wall.  A disgusting, deformed bee with stubby wings
-and legs looks you over.  
+hexagonal hole in the wall.
 ~
 0 0 0
 D0
@@ -1787,8 +1785,7 @@ S
 The West Center Chamber~
   This is a gigantic hexagonal room, entirely encased in beeswax walls. 
 You occasionally see a giant bee carry an egg, and put it into a small
-hexagonal hole in the wall.  A disgusting, deformed bee with stubby wings
-and legs looks you over.  
+hexagonal hole in the wall. 
 ~
 0 0 0
 D3
@@ -1804,8 +1801,7 @@ S
 The East Center Chamber~
   This is a gigantic hexagonal room, entirely encased in beeswax walls. 
 You occasionally see a giant bee carry an egg, and put it into a small
-hexagonal hole in the wall.  A disgusting, deformed bee with stubby wings
-and legs looks you over.  
+hexagonal hole in the wall. 
 ~
 0 0 0
 D3
@@ -1921,7 +1917,7 @@ D1
 0 0 12544
 S
 #12546
-Upper Entrance to the hive~
+Upper Entrance to the Hive~
   You are standing on top of an enormous hive, made of wood and beeswax. 
 It appears rather old, and various small plants are growing on top of it. 
 You can hear the buzzing of bees.  You can look down and see bees busily
@@ -1955,7 +1951,7 @@ D1
 0 0 12548
 S
 #12548
-An Entrance Down into the Hive~
+An Entrance down into the Hive~
   You are standing on top of an enormous hive, made of wood and beeswax. 
 It appears rather old, and various small plants are growing on top of it. 
 You can hear the buzzing of bees.  You can look down and see bees busily
@@ -1986,9 +1982,9 @@ D3
 S
 #12550
 Drone's Station~
-  You notice drones stop off in this waxy hexagonal room often.  You can't
-see what's really going on or understand any of their buzzing, but this
-room seems to be important for something.
+  You notice drones stop off in this waxy hexagonal room often.  You
+can't see what's really going on or understand any of their buzzing, but
+this room seems to be important for something.
 ~
 0 0 0
 D1
