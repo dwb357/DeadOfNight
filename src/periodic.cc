@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/01/01 20:03:24 $
-*  $Revision: 1.57 $
+*  $Date: 1999/03/05 06:56:10 $
+*  $Revision: 1.58 $
 */
 
 #include "config.h"
@@ -283,9 +283,7 @@ void gain_condition(struct char_data *ch,int condition,int value)
 
     switch(condition){
     case FULL :
-	if(IsVampire(ch))
-	    send_to_char("You thirst for blood.\n\r", ch);
-	else
+	if(!IsVampire(ch))
 	    send_to_char("You are hungry.\n\r",ch);
 	break;
 	

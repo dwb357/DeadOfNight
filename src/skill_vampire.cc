@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:13 $
-*  $Revision: 1.16 $
+*  $Date: 1999/03/17 04:25:24 $
+*  $Revision: 1.17 $
 */
 #include "config.h"
 
@@ -67,8 +67,7 @@ void do_bleed(char_data *ch, char* args, int cmdNo)
 	return;
 
     // gotta be hungry and thirsty
-    if(GET_COND(ch, THIRST) > 23 ||
-       GET_COND(ch, FULL) > 23)
+    if(GET_COND(ch, THIRST) > 23)
     {
 	send_to_char("You are too full to bleed anybody.\n\r", ch);
 	return;
@@ -172,7 +171,6 @@ void do_bleed(char_data *ch, char* args, int cmdNo)
 	    vict = 0;
 
 	gain_condition(ch, THIRST, 1);
-	gain_condition(ch, FULL, 1);
     }
 
     // if they're still here and it was an aggressive act start a fight

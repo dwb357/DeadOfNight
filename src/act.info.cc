@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/06 20:13:28 $
-*  $Revision: 1.133 $
+*  $Date: 1999/06/06 20:45:05 $
+*  $Revision: 1.134 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1454,8 +1454,7 @@ void do_score(char_data *ch, char *argument, int)
 	    send_to_char("You are intoxicated.\n\r", ch);
 	if(IsVampire(ch))
 	{
-	    if((GET_COND(ch, FULL) < 2 && GET_COND(ch, FULL) != -1) ||
-	       (GET_COND(ch, THIRST) < 2 && GET_COND(ch, THIRST) != -1))
+	    if(GET_COND(ch, THIRST) < 2 && GET_COND(ch, THIRST) != -1)
 		send_to_char("You thirst for blood...\n\r", ch);
 	}
 	else
