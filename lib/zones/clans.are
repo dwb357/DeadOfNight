@@ -1301,6 +1301,10 @@ You stand on the shore of a desert island.  Facing southward, you see a
 sign, and beyond it, a coconut tree.
 ~
 0 512 2
+D0
+~
+~
+0 0 7699
 D2
 ~
 ~
@@ -1731,6 +1735,26 @@ D0
 ~
 ~
 0 0 7687
+S
+#7699
+Swimming Out to Sea~
+You swim in the waters between the boat, and the island.  You feel the
+currents of the ocean churning, waiting to deposit you god knows where. 
+You frantically swim towards the boat.
+~
+0 576 -1 10 7700 1 6
+D2
+~
+~
+0 0 7674
+S
+#7700
+Pulled Aboard~
+You continue swimming frantically, and reach the boat.  Crew members
+reach over, and pull you up into the craft.  Happy to be out of the
+water, you smile inwardly.
+~
+0 576 -1 6 4780 1 1
 S
 #MOBILES
 #7600
