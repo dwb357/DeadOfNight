@@ -4334,7 +4334,7 @@ See also: GROUP, ORDER
 "TRUE SIGHT"
 Type:     cleric/druid/paladin
 Level:    24/24/26
-Mana:     5+2/hr
+Mana:     10+2/hr
 Syntax:   cas 'true' <target>
 
   True sight allows you to see in the dark, as well as invisible
@@ -5240,7 +5240,7 @@ Syntax: desecrate
 Class:  any
 Level:  1
 Mana:   30
-  
+
   The counterpart to consecration, desecration can be used by any
 character to desecrate holy ground.
 
@@ -5254,7 +5254,7 @@ Mana:   300
 
   It's a well-known and under-utilized fact, that undead cannot
 countenance the presence of sacred soil.  With this skill a cleric can
-either bless the current room.
+bless the current room.
 
 See also: LASTRITE, DESECRATE
 #
