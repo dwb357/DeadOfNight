@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:10 $
+*  $Revision: 1.245 $
 ************************************************************************* */
 
 #include "system.h"
@@ -4464,6 +4464,7 @@ void do_notes(COMMAND_ARGS)
 
 	    string_block	sb(victim->notes);
 	    sb.page_string(ch);
+            victim->set_modified();
 	}
     }
     else if(victim->notes)
