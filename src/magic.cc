@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:41 $
-*  $Revision: 1.60 $
+*  $Date: 1997/06/03 00:10:11 $
+*  $Revision: 1.61 $
 ************************************************************************* */
 
 #include "config.h"
@@ -138,26 +138,36 @@ void MakeCharmed(struct char_data* caster, struct char_data* victim,
 
 int wilderness(struct char_data *ch) 
 {
-   switch (real_roomp(ch->in_room)->sector_type) {
-      case SECT_FIELD:
-      case SECT_FOREST:
-      case SECT_HILLS:
-      case SECT_MOUNTAIN:
-      case SECT_DESERT:
-         return (TRUE);
-      default:
-         return (FALSE);
-   }
+    room_data* rp = real_roomp(ch->in_room);
+
+    if(!rp)
+	return FALSE;
+
+    switch (rp->sector_type) {
+    case SECT_FIELD:
+    case SECT_FOREST:
+    case SECT_HILLS:
+    case SECT_MOUNTAIN:
+    case SECT_DESERT:
+	return (TRUE);
+    default:
+	return (FALSE);
+    }
 }
 
 int underwater(struct char_data *ch)
 {
-   switch (real_roomp(ch->in_room)->sector_type) {
-   case SECT_UNDERWATER:
-     return (TRUE);
-   default:
-     return (FALSE);
-   }
+    room_data* rp = real_roomp(ch->in_room);
+
+    if(!rp)
+	return FALSE;
+
+    switch (rp->sector_type) {
+    case SECT_UNDERWATER:
+	return (TRUE);
+    default:
+	return (FALSE);
+    }
 }
 
 /*** all successful poison spells have the extra capacity of stunning ***/

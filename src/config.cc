@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/06/02 19:20:44 $
-*  $Revision: 1.20 $
+*  $Date: 1997/06/09 00:29:43 $
+*  $Revision: 1.21 $
  */
 
 #include "system.h"
@@ -119,6 +119,7 @@ int ONCE_PER_REBOOT	= 0;
  * percent chance of once-per-reboot items loading each reset
  */
 int RANDOM_LOAD_PERCENT	= 20;
+int OVERLOAD_PERCENT	= 5;
 
 /*
  * turn whod on and off

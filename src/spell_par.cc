@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/01 05:46:37 $
-*  $Revision: 1.24 $
+*  $Date: 1997/05/30 05:10:46 $
+*  $Revision: 1.26 $
  ************************************************************************* */
 
 #include "config.h"
@@ -625,6 +625,12 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
 	return;
     }
   
+    if (IS_AFFECTED(ch, AFF_CHARM))
+    {
+	send_to_char("Sorry, you can't pull your thoughts together.\n\r", ch);
+	return;
+    }
+
     if (!IS_IMMORTAL(ch)) {
 	if (BestMagicClass(ch) == WARRIOR_LEVEL_IND) {
 	    send_to_char("Think you had better stick to fighting...\n\r", ch);

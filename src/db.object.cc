@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:38 $
-*  $Revision: 1.36 $
+*  $Date: 1997/05/31 04:44:06 $
+*  $Revision: 1.37 $
 */
 
 #include "config.h"
@@ -422,8 +422,10 @@ int UnderLimit(int rnum, int most, int init)
 
 	return obj_index[rnum].number < obj_index[rnum].limit;
     }
+    else if(obj_index[rnum].number >= most)
+	return (number(0, 100) >= OVERLOAD_PERCENT) ? 0 : 1;
     else
-	return obj_index[rnum].number < most;
+	return 1;
 }
 
 int ObjVnum( struct obj_data *o)

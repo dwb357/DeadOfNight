@@ -1,9 +1,9 @@
 /*
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:29 $
-*  $Revision: 1.9 $
+*  $Author: dwb $
+*  $Date: 1997/06/19 07:04:30 $
+*  $Revision: 1.10.2.1 $
  */
 
 #include "system.h"
@@ -125,6 +125,7 @@ extern int	ONCE_PER_REBOOT;
  * percent chance of once-per-reboot items loading each reset
  */
 extern int	RANDOM_LOAD_PERCENT;
+extern int	OVERLOAD_PERCENT;
 
 /*
  * turn whod on and off

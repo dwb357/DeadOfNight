@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/02 03:13:50 $
-*  $Revision: 1.9 $
+*  $Date: 1997/06/18 20:06:23 $
+*  $Revision: 1.10.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -348,11 +348,8 @@ void do_write(struct char_data *ch, char *argument, int)
 	send_to_char
 	    ("Ok.. go ahead and write.. end the note with a @.\n\r", ch);
 	act("$n begins to jot down a note.", TRUE, ch, 0,0,TO_ROOM);
-	if(paper->action_description)
-	{
-	    FREE(paper->action_description);
-	    paper->action_description = 0;
-	}
+	ss_free(paper->action_description);
+	paper->action_description = 0;
 	ch->desc->sstr = &paper->action_description;
 	ch->desc->max_str = MAX_NOTE_LENGTH;
     }

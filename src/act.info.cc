@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/12 06:40:37 $
-*  $Revision: 1.85 $
+*  $Date: 1997/06/14 05:43:05 $
+*  $Revision: 1.86 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1915,12 +1915,14 @@ void do_who(struct char_data *ch, char *argument, int cmd)
     else
 	zone = -1;
     
-    if(!godwho)
+    if(godwho)
+	strcpy(bigbuf, "Players [God Version -? for help]\n\r---------\n\r");
+    else if(cmd == 234)
+	strcpy(bigbuf, "Players\n\r---------\n\r");
+    else
 	strcpy(bigbuf, 
 	       "Clan       Players\n\r"
 	       "------     ---------\n\r");
-    else
-	strcpy(bigbuf, "Players [God Version -? for help]\n\r---------\n\r");
 
     EACH_CHARACTER(iter, person)
     {

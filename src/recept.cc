@@ -1,7 +1,7 @@
 /*
 *  $Author: egreen $
-*  $Date: 1997/02/28 08:23:11 $
-*  $Revision: 1.27 $
+*  $Date: 1997/02/28 08:28:04 $
+*  $Revision: 1.28 $
 */
 
 #include "config.h"
@@ -349,9 +349,9 @@ int OfferChar(struct char_data* recep, struct char_data* ch,
 /*
   house routine for saved items.
   */
-
-int House(struct room_data *targ, struct char_data *ch,
-	  OccurType type, int cmd, void const *arg, SpecialProc *sp) 
+int private_rent(struct room_data *targ, struct char_data *ch,
+		 OccurType type, int cmd, void const *arg, SpecialProc *sp,
+		 bool charge) 
 {
     struct obj_cost cost;
 
@@ -379,23 +379,31 @@ int House(struct room_data *targ, struct char_data *ch,
     
     OfferChar(NULL, ch, &cost, targ->number, 0);
     
-    if (cost.lims > 22)
+    if(!charge)
     {
-	send_to_char("I'm sorry, but you have more than 22 \n\r", ch);
-	send_to_char("limited items.  Due to hoarding problems\n\r", ch);
-	send_to_char("I have been forced to restrict the houses\n\r", ch);
-	return TRUE;
-    }
+	if (cost.lims > 22)
+	{
+	    send_to_char("I'm sorry, but you have more than 22 \n\r", ch);
+	    send_to_char("limited items.  Due to hoarding problems\n\r", ch);
+	    send_to_char("I have been forced to restrict the houses\n\r", ch);
+	    return TRUE;
+	}
 
-    if (cost.total_cost > 1000000)
+	if (cost.total_cost > 1000000)
+	{
+	    send_to_char("Only 1.0 million coins rent is free\n\r", ch);
+	    cost.total_cost -= 1000000;
+	    print_ch(ch, "It will cost you %d coins per day\n\r",
+		     cost.total_cost);
+	}
+	else
+	    cost.total_cost = 0;
+    }
+    else
     {
-	send_to_char("You only get 1.0 million coins worth for free\n\r",ch);
-	cost.total_cost -= 1000000;
 	print_ch(ch, "It will cost you %d coins per day\n\r",
 		 cost.total_cost);
     }
-    else
-	cost.total_cost = 0;
 
     ch->rent_cost = cost.total_cost;
     
@@ -408,12 +416,26 @@ int House(struct room_data *targ, struct char_data *ch,
 
     drop_unrented(ch);
     
-    print_log("%s housing out", GET_NAME(ch));
+    print_log("%s housing out with%s rent", GET_NAME(ch), 
+	      charge ? "" : "out");
     
     extract_char(ch);
     
     return TRUE;
 }
+
+int House(struct room_data *targ, struct char_data *ch,
+	  OccurType type, int cmd, void const *arg, SpecialProc *sp) 
+{
+    return private_rent(targ, ch, type, cmd, arg, sp, FALSE);
+}
+
+int rent_house(struct room_data *targ, struct char_data *ch,
+	       OccurType type, int cmd, void const *arg, SpecialProc *sp) 
+{
+    return private_rent(targ, ch, type, cmd, arg, sp, TRUE);
+}
+
 
 int receptionist(struct char_data *targ, struct char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
