@@ -3210,7 +3210,7 @@ See also: FROST CLOUD, ICE STORM, WEAKNESS
 Type:   mage
 Level:  9
 Mana:   15
-Syntax: cas 'frost' <victim>
+Syntax: cas 'frost c' <victim>
 Damage: levelD6
 
   Frost cloud surrounds the victim with a cloud of incredibly cold air
