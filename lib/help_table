@@ -2087,7 +2087,7 @@ minor magic.
 See also: PRACTICE, GAIN, ATTRIBUTE, RESTRICTIONS, LEVELS,
                    CAST, SPELLS, RULES, ATTACKS
 #
-"SHIFT" "SHIFT SKILL" "SKILL SHIFT"
+"SHIFT"
 Class:    shapeshifter
 Level:    8
 Mana:     20+10/hr
@@ -5614,6 +5614,68 @@ can set:
   home, delete, damnodice, damsizedice, move, mmove, help, trust,
   godcmd
 	
+#
+CLIMB
+Syntax: climb <door>
+  This skill allows the thief to climb over some doors, particularly
+those that would be considered gates.  
+  BUILDERS: a gate can be climbed over if it has the EX_CLIMB flag.
+  NOTE: climbing over a gate does NOT require the gate to be open or
+openable and will not open the gate.
+
+#
+"DIRT THROW" "DIRT"
+Syntax: dirt [<opponent>]
+  The thief picks up a handful of dirt and debris and attempts to
+blind his opponent.
+
+#
+APPRAISE
+Syntax: appraise <item>
+  The thief attempts to guess the base price of an item.  Even a
+correct guess will not tell you how much a given shopkeeper will pay
+for an item since they each have private profit margins.
+
+#
+SLEIGHT
+  Sleight of hand is the skill which allows a thief to surreptiously
+manipulate his surroundings, be it by palming an object or discretely
+leaving something no longer needed behind.
+
+See Also: PLACE, PALM
+#
+PALM
+Syntax: palm <item> [<container>]
+  The thief attempts to surreptiously take an item from the floor or a
+container.  Any container must be either on the thiefs person or on
+the floor.
+  Palm and place use the same skill, sleight.
+
+See Also:  PLACE, GET, STEAL, SLEIGHT
+
+#
+PLACE
+Syntax: place <item> [<container>] [<person>]
+  The thief attempts to discretely place an item either on the floor,
+into another container, or onto another's person.
+  Palm and place use the same skill, sleight.
+
+See Also:  PALM, PUT, SLEIGHT
+
+#
+SPY
+Syntax: spy <person>
+  The thief attempts to subtlely evaluate a targets worthiness for
+future attention.  In otherwords, what's the mark got on him?
+
+See Also:  LOOK
+
+#
+TRAIL
+Syntax: trail <person>
+  Similar to follow except the trailer attempts to remain a discrete
+distance behind is victim.
+
+See Also:  TRACK, FOLLOW
 
 #~
-
