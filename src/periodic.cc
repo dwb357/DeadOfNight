@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/16 00:05:46 $
-*  $Revision: 1.53 $
+*  $Date: 1998/06/18 20:15:26 $
+*  $Revision: 1.54 $
 */
 
 #include "config.h"
@@ -271,11 +271,8 @@ void gain_condition(struct char_data *ch,int condition,int value)
   
     GET_COND(ch,condition) = bound(0, GET_COND(ch,condition) + value, 24);
   
-    if(IS_NPC(ch))
-    {
-	if(GET_COND(ch, condition) < 1)
-	    GET_COND(ch, condition) = 1;
-    }
+    if((condition != DRUNK) && IS_NPC(ch) && GET_COND(ch, condition) < 1)
+	GET_COND(ch, condition) = 1;
 
     update_regens(ch, updateAll);
 
