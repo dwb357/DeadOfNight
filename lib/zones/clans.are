@@ -1276,6 +1276,48 @@ D0
 ~
 0 0 7672
 S
+#7674
+Desert Island~
+   You are standing on a small desert island.  Inface it looks exactly
+what a desert island should look like.  A small palm tree in the center
+with exactly 2 coconuts.
+~
+0 524800 3
+D5
+Hey!  This palm tree looks like its on hinges!
+~
+palm tree~
+11 -1 7675
+S
+#7675
+Foyer~
+   You are standing in a small foyer.  It seems rather nice though a bit
+preoccupied with all the decorations of the room.  But a nice place to
+sit and think.
+~
+0 0 0
+D0
+~
+~
+0 -1 7676
+D4
+~
+~
+3 -1 7674
+S
+#7676
+Moon Chamber~
+   You stand within the main chamber of the Lunarian clan hall.  It is
+fabled that this was the very room the founders were in the day the
+moonbeam struct them and they got their vision of greatness.  You hope
+you too may be struct with that moonbeam.
+~
+0 557576 0
+D2
+~
+~
+0 -1 7675
+S
 #MOBILES
 #7600
 solarian guard~
@@ -2066,6 +2108,17 @@ a small brass key~
 18 0 1 0
 0 0 0 0
 1 0 0
+#7641
+board Lunarians~
+action~
+A board covered with mystical carvings hangs on one wall.
+~
+board~
+24 0 0 0
+0 0 0 0
+1000 -1 -1
+P
+board
 #ZONE
 #1
 Clan Halls~
@@ -2149,6 +2202,11 @@ O 0 7601 1 7665
 *natural order
 M 0 7662 1 7673		; ewok cleric caster 
 D 0 7667 5 1
+* Lunarians
+X 0 7641 7676
+O 0 7641 100 7676	; board
+D 0 7674 5 1		; close palm tree
+D 0 7674 4 1		; close palm tree
 * All Done, All Through
 S
 #SHOPS
