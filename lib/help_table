@@ -16,10 +16,10 @@ nice all the time, and who ever heard of a thief who didn't steal?),
 makes the world a more interesting, more 'realistic' place and adds
 challenge to the game.  The Dead of Night has a 'bounty' system, where
 players who pkill or psteal in civilized areas are judged 'wanted' and
-hunted and killed by the bounty hunters, another in-character consequence
-of pstealing or pkilling.  And, of course, if you choose to pkill, loot
-or steal you also take the risk that your victim or their friends or
-relatives will hunt you down in revenge.
+hunted and killed by the bounty hunters, another in-character
+consequence of pstealing or pkilling.  And, of course, if you choose to
+pkill, loot or steal you also take the risk that your victim or their
+friends or relatives will hunt you down in revenge.
 
   As a side note on pkilling - there is often debate on whether a person
 should be able to pkill a person in revenge for that person pkilling
@@ -27,7 +27,7 @@ them.  If someone kills you, you're dead, right?  So how can you kill
 them for killing you?  This is one of the areas where realism is
 impossible simply because of game mechanics.  After all, when a player
 dies on the DoN, they aren't really dead - they wind up in the Portal of
-Creation, often very angry with whomever sent them there.  Different
+Creation, often very angry with whoever sent them there.  Different
 players use different methods to deal with this inconsistency - some
 play by the 'one-kill' rule, where if someone kills you, you cannot take
 revenge on your killer yourself and are 'out' of whatever war or
@@ -65,7 +65,7 @@ if you come up to someone and slap them, or threaten them, or insult
 them, it is very possible they may decide to kill you for your actions.
 On the other hand, you are also responsible for the type of character
 you create and certain characters are not appropriate for the Dead of
-Night.  A character who kills anyone who looks at them, for example, has
+Night.  A character that kills anyone who looks at them, for example, has
 probably crossed the line between role play and abuse.  USING ROLE PLAY
 AS AN EXCUSE FOR ANTISOCIAL BEHAVIOR WILL NOT BE TOLERATED.
 
@@ -113,8 +113,8 @@ AS AN EXCUSE FOR ANTISOCIAL BEHAVIOR WILL NOT BE TOLERATED.
       that you want for your character.
   +++ Make use of existing clans - all clans role play within a theme,
       and part of their purpose is to give people a direction to their
-      RP.  La Cosa Nostra, for example, role play a mafia-type
-      organization, while the Kindred role play a society of vampires.
+      RP.  La Cosa Nostra, for example, role plays a mafia-type
+      organization, while the Kindred role plays a society of vampires.
       You can use these existing themes to role play a character either
       with a theme (a newly turned vampire who has just come to Pangaea)
       - or against a theme (a lawful police type warrior determined to
@@ -184,7 +184,7 @@ includes, but is not limited to:
   +  Sharing equipment, or gold between your characters, regardless
        of how the transfer was done.
   +  Sharing the knowledge of one character to do any of the following,
-       which are not necessarily all inclusive, with another of your characters
+       which are not necessarily all inclusive, with another of your characters.
        -  Carry out a vendetta
        -  Determine the location of a piece of equipment
        -  Execute an action for a clan
@@ -223,7 +223,7 @@ See Also:  HUMAN, ELF, DWARF, HOBBIT, GNOME, LYCANTHROPE, HALF-ELF
 Syntax: sex <chosen sex>
 
   When you create your character, it helps if you select a gender for
-yourself.  You can chose to be either: male, or female.
+yourself.  You can choose to be either: male, or female.
 
 See Also:  CLASS, RACE, CREATION
 #
@@ -273,7 +273,7 @@ DETAILED DESCRIPTION:
 being entered.
 
 
-.l [<line1> [<line2>]] --  List message with line numbers prepended
+.l [<line1> [<line2>]] --  List message with line numbers
 
   List displays each line of your message with their related line
 number.  The display is sent through the page system.
@@ -357,7 +357,7 @@ as entering the terminating character in the first column.
 .m                      -- Memory Available
 
   This command displays the total memory allotted, used, and
-remaining.  Each memory unit represents a single character.  Newlines
+remaining.  Each memory unit represents a single character.  New lines
 count as two characters, and the terminating character counts as zero.
 #
 "AFK"
@@ -407,9 +407,9 @@ Syntax: auth Newbie yes         (lets Newbie in game)
         auth Newbie message     (message to Newbie)
 
 Special Syntax for higher trust:
-        auth all yes		(turns off authorization)
-	auth all no		(denies all future requests)
-	auth all ask		(turns on authorization)
+        auth all yes            (turns off authorization)
+        auth all no             (denies all future requests)
+        auth all ask            (turns on authorization)
 #
 "HOUSE"
 
@@ -623,7 +623,7 @@ traditional model of blood-sucking evil creatures of the night.  As
 such, they have super-human characteristics but are incredibly hampered
 by all things holy or even the light of the sun itself.
 
-  Vampires naturally high strength and intelligence make them excellent
+  Vampires' naturally high strength and intelligence make them excellent
 mages, warriors, or psionists.  Their inhuman nature makes them
 incredibly unfit for any of the so-called "holy" occupations of cleric,
 druid, paladin, or even ranger.
@@ -669,7 +669,7 @@ See Also:  VAMPIRE
 "SHAPESHIFT"
 Type:    racial skill
 Race:    vampire
-Mana:	 30
+Mana:    30
 Syntax:  shape < wolf | bat | mist >
 
   A vampire has the natural ability to change his form into that of
@@ -694,13 +694,13 @@ Type:   RACIAL INFORMATION
 races.  They are exceptionally brutal, violent, sneaky creatures and
 thus make excellent assassins.  They are stronger and healthier than
 most races, but their reliance on physical prowess has rendered them
-less intellectual.  They retain many of the innate hunting abilitis of
+less intellectual.  They retain many of the innate hunting abilities of
 their orcish ancestors and thus have the ability to see others at night. 
 Few races trust halforcs, viewing them as brutish and crude.  They are
 exceptionally powerful warriors and have a strong faith in their pagan
 gods, a faith which often disrupts the focus that a paladin requires. 
 They fear the psionic realm and view the arcane as the tool of the weak,
-tree-hugging, dirt-munching faeries whom they so often squash.
+tree-hugging, dirt-munching faeries that they so often squash.
 
 See Also: RACES, ATTRIBUTE
           HUMAN, ELF, DWARF, GNOME, HALFELF, HOBBIT
@@ -990,7 +990,7 @@ Type:   skill
 Class:  warrior/paladin
 Level:  1/1
 Syntax: kick [<victim>]
-Move:	10
+Move:   10
 
   The success of a kick depends upon how well you are learned.  The
 higher level you reach, the harder you kick.
@@ -1038,11 +1038,11 @@ See Also: RULES
 "ATTRIBUTE"
 Syntax: attribute
 
-  This command shows various information about your character such as,
+  This command shows various bits of information about your character such as,
 Armor Class, Stats, Hit and Damage, etc...  You see more and more
 information as your levels increase.  You should be able to see your
 stats at level 12 and Hit and Damage by 14th level, 20th finally 
-brings the immunities, reistances and susceptabilities.  After that
+brings the immunities, resistances and susceptibilities.  After that
 no more details should be revealed.
 
 See Also: TOHIT, DAMAGE, RESISTANCES, IMMUNITIES, ARMOR CLASS,
@@ -1095,7 +1095,7 @@ Example:
         than one word.
 
   When a spell has a target, in many but not all cases, the target may
-be omited.  If the target is omited than for offensive spells it will
+be omitted.  If the target is omitted than for offensive spells it will
 target the person/mob that you are fighting.  For other spells it will
 target yourself.
 
@@ -1510,7 +1510,7 @@ to attack sleeping players!
 See Also: CONSTITUTION, MANA, HP, MOVEMENT
 #
 "POUR"
-Syntax: pour <drink container> <drink conainter>|out
+Syntax: pour <drink container> <drink container>|out
 
   Use pour if you want to pour some liquid from one container to
 another.
@@ -1608,16 +1608,16 @@ Syntax: levels [a [b]]
 specific level.
 
 Examples:
-  levels	- lists 1-20
-  levels n	- lists n-n+10
-  levels a b	- lists a-b
+  levels        - lists 1-20
+  levels n      - lists n-n+10
+  levels a b    - lists a-b
 
 See Also: RESTRICTIONS, ATTACKS
 #
 "SET"
 Syntax: set <field> [<value>]
 
-  This command is used with a number fields to set many things.
+  This command is used with a number of fields to set many things.
 Here is a list of possible fields for 'set':
 
    <field>      |  summary
@@ -1805,7 +1805,7 @@ present.
 Level:  Immortal Only!
 Syntax: oset <player> noshout [on|off]
 
-  This command allows you to view, set or remove a players noshout
+  This command allows you to view, set or remove a player's noshout
 status.  A player with their noshout status set will be unable to use
 any channels.
 #
@@ -1814,8 +1814,8 @@ Level:  Immortal Only!
 Syntax: notes <player>
         notes <player> <text to add>
 
-  This command allows an immortal to either view a players PERMANENT
-comments or add PERMANENT comments to the players record.  As comments
+  This command allows an immortal to either view a player's PERMANENT
+comments or add PERMANENT comments to the player's record.  As comments
 are permanent the immortal should make certain they are relevant.  The
 date and immortals name will be added to the comment text.
 
@@ -1909,7 +1909,7 @@ Syntax: set flee [<number>]
 lost all but <number> of your hit points.  If flee is 0 then you will
 flee at some game determined point.  For this setting to have any effect
 set wimpy must be on.  The maximum value that your flee can be set to is
-1/3rd of your maximum hit points, any atempt to set it higher will
+1/3rd of your maximum hit points, any attempt to set it higher will
 result in the maximum value being chosen.
 
 *Note*  Fleeing is not guaranteed under any circumstances, and is, in
@@ -1997,13 +1997,13 @@ Level:  Immortal Only!
 Syntax: edit ex <dir> <doorflags> <key> <to_room>
 
   Doorflags are the sum of:
-  EX_ISDOOR		1
-  EX_CLOSED		2
-  EX_LOCKED		4
-  EX_SECRET		8
-  EX_RSLOCKED		16
-  EX_PICKPROOF		32
-  EX_CLIMB		64
+  EX_ISDOOR             1
+  EX_CLOSED             2
+  EX_LOCKED             4
+  EX_SECRET             8
+  EX_RSLOCKED           16
+  EX_PICKPROOF          32
+  EX_CLIMB              64
 
   So a visible pickproof door would have flags of 33.  If door isn't
 set then the rest of the flags are meaningless.
@@ -2092,7 +2092,7 @@ Syntax: secho [<flags>] <target> <message>
 
   This command sends the message to a collection of players.  The 
 targets will depend on the flags and target parameter.  Valid targets 
-are room, zone, world or a players name.  Valid flags are -i, -o, -d, 
+are room, zone, world or a player's name.  Valid flags are -i, -o, -d, 
 -s and -a.  
 
   Flags i and o select inside or outside players respectively, if 
@@ -2427,10 +2427,10 @@ See Also: ATTRIBUTE, DAMAGE, IDENTIFY, ENCHANT WEAPON
 
 1)  Abusing other players is frowned upon.  This includes, but is not
     limited to include killing, stealing, looting, or other
-    anti-social behaviours.  You are always responsible for your
+    anti-social behaviors.  You are always responsible for your
     charmies, any action taken by them is assumed to be at your
     direction.
-2)  Channel abuse will result in your channel priviledges being
+2)  Channel abuse will result in your channel privileges being
     suspended.  This includes excessively spamming them and/or using
     channels for the wrong purposes.  Penalty is loss of channels at
     the imms discretion.
@@ -2786,7 +2786,7 @@ Level:  7
 Mana:   20
 Syntax: scry <victim>
 
-  The mystic art of Scrying allows the scryer to get in touch with the
+  The mystic art of scrying allows the scryer to get in touch with the
 mind of a person who is far distant and look through his eyes as if he
 were there himself.
 #
@@ -3086,7 +3086,7 @@ The Unknown Reagents:
   remove poison   a plant rumored by natives to grow in the forest and
                   sparkle like gems.
   cure critic     a strange plant whose leaves have a distinct and
-                  pungent antiseptic odour.
+                  pungent antiseptic odor.
   heal            little is known of this mysterious reagent, except 
                   that it is some type of dark berry.
 
@@ -3201,7 +3201,7 @@ Syntax: csocket <number of player>
 
   This command is used in conjunction with the Users command.  Type
 users and in the left hand side of the user's name is a number.  That
-number is the players socket.  To cut the players link type csocket
+number is the player's socket.  To cut the players link type csocket
 <socket number>.
 
 See Also: USERS, LINK, CHOMP, PURGE, FORCE
@@ -3217,13 +3217,13 @@ command with -1 will reset all zones.
 #
 "EXP"
 Level:  Immortal Only!
-Syntax: exp <player|amount|auth> <amt of exps>
+Syntax: exp <player|amount|auth> <amt of exp>
 
   This command gives exp points to player, both fields are required.
 Higher immortals may change the maximum number of exp points that can be
 given in a single go by using auth as name instead of the name.
 
-*Note*  The max. exps (normally) that can be added each time is 100,000.
+*Note*  The max. exp. (normally) that can be added each time is 100,000.
         The real max. can be seen with exp <amount> <something>.
 #
 "RSAVE"
@@ -3322,7 +3322,7 @@ these are as follows.
 
 5) Race restrictions
    Vampires, being undead abominations, are therefore unable to wear
-   items that are blessed.  Bless is not techically a restriction, and
+   items that are blessed.  Bless is not technically a restriction, and
    will not be found listed with the other restrictions - it is a
    property of the item and will be listed with other properties such as
    MAGIC, RARE or BRITTLE.  All items tanned by rangers or druids will
@@ -3358,9 +3358,9 @@ See Also: KNOWLEDGE, RECITE, SCROLLS, SHOPS, INVENTORY
 "REIMB"
 
   From now on, do not expect to get back game items when you need a
-reimb.  We have gone to alot of trouble to create special items called
+reimb.  We have gone to a lot of trouble to create special items called
 reimb items!!  These items are balanced for character level.  So, a
-level 3 player wont get as many items as a level 45 player.  Also, these
+level 3 player won't get as many items as a level 45 player.  Also, these
 items are designed to give the appropriate bonuses at the proper
 levels.  These items are to help the naked character get a good start
 on recovering his equipment.  When you need a reimb ask a god and they
@@ -3379,7 +3379,7 @@ accept it.  These items are very fair!  I will listen to comments on
 how to alter the various items.  Positive feedback is always
 appreciated.
 
-  If you die with any reimb items, you wont be able to get them from
+  If you die with any reimb items, you won't be able to get them from
 your corpse.  
 There are 2 solutions: 
   1) DON'T DIE until you have replaced most of the reimb armor. 
@@ -3392,9 +3392,9 @@ Syntax: show zones
         show mob|obj|rooms <zone number>
         show mob|obj <keyword> 
         show rooms <flagname>
-	show errors
-	show exits <room number>
-	show key <key number>
+        show errors
+        show exits <room number>
+        show key <key number>
 
   The main use of show is of the first 3 syntaxes.  These are fairly
 straight forward.  The first syntax includes zone numbers for use with
@@ -3421,8 +3421,8 @@ allows to find all locks which use a given key.
         50+  3 attacks/ round.
      Clerics, Druids:
         1+   1 attack/ round.
-	50+  2 attacks/ round.
-     Mages, Psionicists:
+        50+  2 attacks/ round.
+     Mages, Psionists:
         1+   1 attack/ round.
 #
 "SET NAME" "NAME"
@@ -3519,7 +3519,7 @@ channels, more may be coming later:
              is where to do it.
    clan      Private to your clan if you're in one.
    shout     This channel is only here so that true newbies can
-	     'shout help' and have it do something productive.
+             'shout help' and have it do something productive.
    builder   Private to the builders if you happen to be one.
    isay      If you want to send a message specifically in character
              to everyone in the room.
@@ -3527,7 +3527,7 @@ channels, more may be coming later:
 See Also: DEAFEN EMOTE
 #
 "EMOTE"
-Syntax: emote <message containg optional ~ @ & ^ * ` targeters>
+Syntax: emote <message containing optional ~ @ & ^ * ` targeters>
         : <message like above>
         channel : <message like above>
 
@@ -3565,8 +3565,8 @@ Koya sees:   Scratch glances at you, silently going through your pockets
 Stormy sees: Scratch glances at Playful Koya, silently going through his 
              pockets while he isn't looking.
 
-  Note that the system wont automatically determine that some words in 
-your message should change - eg isn't to aren't.  So if you want it to 
+  Note that the system won't automatically determine that some words in 
+your message should change - e.g. isn't to aren't.  So if you want it to 
 look flawless you will have to use some skill.
 #
 "CLAN REQUIREMENTS"
@@ -3855,7 +3855,7 @@ Syntax:   cas 'poison g'
 Duration: level hours
 
   This spell releases a cloud of poisonous gases, hitting everyone in
-the room who is not grouped with the caster.
+the room that is not grouped with the caster.
 
 *Note*  All poison spells have a chance of paralyzing the victim as the
         poison courses through their veins.  Poison also affects the
@@ -3886,7 +3886,7 @@ Syntax: cas 'wither' [<victim>]
 Damage: levelD5
 
   This spell causes rapid aging and decay of certain areas of the
-victims body, which can result in an agonizing death.
+victim's body, which can result in an agonizing death.
 
 See Also: HARMFUL TOUCH, RUPTURE, IMPLODE, DISINTEGRATE
 #
@@ -3999,7 +3999,7 @@ Mana:   15
 Syntax: cas 'call' [<victim>]
 Damage: levelD6 indoors, levelD18 outdoors
 
-  Perhaps the most powerful spell in a druids arsenal.  Call lightning
+  Perhaps the most powerful spell in a druid's arsenal.  Call lightning
 harnesses the strength of one of natures most powerful and violent
 forces, directing all its fury at a single victim.
 
@@ -4514,7 +4514,7 @@ See Also: HIDE
           DETECT INVISIBILITY, TRUE SIGHT, FAERIE FOG
 #
 "INFRAVISION"
-Type:     spel
+Type:     spell
 Class:    mage/druid/ranger
 Level:    1/1/1
 Mana:     3+1/hr
@@ -4801,7 +4801,7 @@ Mana:   20
 Syntax: cas 'succor'
 
   This prayer creates a scroll of recall.  This scroll can be used to
-return to the users home room.
+return to the user's home room.
 
 See Also: RECALL, WORD OF RECALL, GROUP RECALL
 #
@@ -5067,8 +5067,8 @@ Players:  The spell costs 150,000 gold coins and 1 CON point is
           subtracted from the resurrected character.
 
 Monsters: The spell costs 2,000 gold coins per level of monster.
-	  Monster is charmed for as long as the caster can maintain
-	  the charm.  There is no guarantee the resurrected monster
+          Monster is charmed for as long as the caster can maintain
+          the charm.  There is no guarantee the resurrected monster
           will follow you, it may just thank you.
 
 See Also: CONSTITUTION, GROUP, ORDER
@@ -5403,7 +5403,7 @@ Level:  3
 Move:   as per move
 Syntax: retreat <direction>
 
-  The warrior, being the most proficient and knowledgable in the ways
+  The warrior, being the most proficient and knowledgeable in the ways
 of fighting, has the ability to make a strategic withdrawal from a
 potentially lethal situation.
 
@@ -5969,7 +5969,7 @@ See Also: WARRIOR, PALADIN, RANGER, MAGE, DRUID, CLERIC, THIEF
 
 Syntax: aclan <enlist|eject|resign|level> [<player>]
 
-  The comands aclan enlist and aclan eject are used by your clan leaders
+  The commands aclan enlist and aclan eject are used by your clan leaders
 to enlist people in your clan and eject them from it.  Qualifications
 for clan membership are entirely up to the individual clans.
 
@@ -6028,7 +6028,7 @@ advised, as these are the easiest to 'hack'.
 See Also: CHPWD
 # 
 "CHPWD"
-Syntax:	  chpwd newpassword
+Syntax: chpwd newpassword
 
   This command changes your player password.
 #
@@ -6092,7 +6092,7 @@ can set:
   tohit, todam, armorclass, bank, gold, practice, age, str, int,
   wis, dex, con, peaceful, mana, mmana, thirst, hunger, drunk,
   home, delete, damnodice, damsizedice, move, mmove, help, trust,
-  godcmd	
+  godcmd
 #
 "CLIMB"
 Type:   skill
@@ -6174,7 +6174,7 @@ Level:  10
 Syntax: spy <person>
 
   The thief attempts to subtly evaluate a targets worthiness for
-future attention.  In otherwords, what's the mark got on him?
+future attention.  In other words, what's the mark got on him?
 
 See Also:  LOOK
 #
@@ -6288,7 +6288,7 @@ default blacklist duration of 30 days to be applied.
 Type:   skill
 Class:  bard
 Level:  1
-Syntax:	sing <song name>
+Syntax: sing <song name>
 
   Beginning skill in singing.  Allows you to sing the songs for
 bard.  After 3 lines of singing you become visible to monsters and
@@ -6388,7 +6388,7 @@ Level:   1
 Syntax:  sing off
 Inst:    percussion
 
-  This song is the bard's basic warchant and provides a short-term
+  This song is the bard's basic war chant and provides a short-term
 bonus to armor class and ability to hit and damage an opponent.  This
 bonus is provided to all those grouped with the bard.
 #
@@ -6570,9 +6570,9 @@ Syntax:  sing witches
 Inst:    percussion
 
   This song has been described by one faithful as a Grateful Dead
-concert.  To quote, "You eat something weird, dance alot, get tired,
+concert.  To quote, "You eat something weird, dance a lot, get tired,
 but feel real magical."  The something weird is a sprig of mistletoe.
-The really magical is a restoration of mana.  Dancing alot and getting
+The really magical is a restoration of mana.  Dancing a lot and getting
 tired you can hopefully figure out on your own.
 #
 "RIDDLE"
@@ -6583,7 +6583,7 @@ Syntax:  riddle <victim>
 
   With this command the bard poses a riddle to his victim.  If the
 bard is successful in his endeavor, the victim will stop its every
-action in an attempt to resolve the quandry.
+action in an attempt to resolve the quandary.
 #
 "ABORT"
 Syntax:  abort
@@ -6699,9 +6699,9 @@ Notes:
   The minimum requirement to join La Cosa Nostra is to be level 40. 
 There are currently no class or class combo restrictions on membership,
 but levels alone will not guarantee membership.  Enlistment is based
-more on roleplaying ability than any physical characteristics.
+more on role playing ability than any physical characteristics.
 
-  Though the clan emphasizes roleplaying an organized crime group, no
+  Though the clan emphasizes role playing an organized crime group, no
 members are to violate the rules of the mud.  An evil clan is NOT a way
 to "get around" being civil.
 #
@@ -6731,7 +6731,7 @@ evil wolves.  The three decided to build a small lodge where they might
 live and learn from each other's experiences.  Throughout the years they
 lived, trusted, and depended on one another despite their obvious
 differences.  Outsiders, intrigued by the rumors of a paladin, general,
-and vampyre living and prospering together in harmony, traveled the long
+and vampire living and prospering together in harmony, traveled the long
 distance to the lodge the three had built and called home.  Many of the
 outsiders stayed so as to learn the ideals the three lived by, and over
 time the lodge grew and became known by outsiders as Haven - a place
@@ -6756,7 +6756,7 @@ experiment in accessing the weave and learning its ways. And the Order
 of Wisdom, in honor of the female paladin who valued the knowledge any
 had, was created for those who also valued knowledge above all else. 
 Together these factions make up Haven, started by three individuals with
-very different lifestyles who treated each other with respect and as
+very different lifestyles that treated each other with respect and as
 equals in hopes others would follow their lead...
 
   Written by a scribe, member of the Order of Wisdom, who wished to
@@ -6811,7 +6811,7 @@ Pangaea.  Each, coming from an entirely different background, came
 together, appalled by the morality that had come to be accepted by most
 everyone.  Vampires conversing with mortals on a regular basis, another
 group who had stated that they would protect anyone - for a handsome
-price, and even the supposed lawmakers with light aura's had become
+price, and even the supposed lawmakers with light auras had become
 corrupt - bounty hunters would hunt anyone down that would kill a
 tainted soul in the town...  And so the group formed, vowing to help
 prevent the innocent from becoming corrupt, to help the sanctified that
@@ -6850,12 +6850,12 @@ from all across the planes regardless of alignment.  In the year 361,
 during the Month of the Grand Struggle, they opened their doors to the
 world.
 
-  All pure magic users are welcome to join.  Only magicians and psions
+  All pure magic users are welcome to join.  Only magicians and psionists
 fall under that category - paladins and clerics receive their powers
 through deities, druids turn to nature for powers, and bards use songs
 to gain a limited control over magic.  We will still welcome you should
 you chose to take on additional training in other areas.  The minimum
-level required for joining as a mage is 28, and for psions it is 15.  We
+level required for joining as a mage is 28, and for psionists it is 15.  We
 have no racial preferences.
 
   ooc note: The Order of Magic is a RP-oriented clan. All members and
@@ -6876,3 +6876,4 @@ to dwb@greenwing.com.
 --Lord Malice
 David W. Berry
 #~
+
