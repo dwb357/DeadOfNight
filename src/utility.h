@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/12/12 13:30:50 $
-*  $Revision: 1.65 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "structs.h"
@@ -208,5 +208,8 @@ sstring_t ClassTitles(char_data *ch);
 bool	can_carry_gold(char_data* ch, char_data* giver, int gold, bool verbose);
 
 experience_t	MaxExpPerKill(char_data* ch);
+
+void save_all(int room);
+
 
 #endif
