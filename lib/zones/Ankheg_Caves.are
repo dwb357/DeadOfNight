@@ -1,11 +1,11 @@
 #MOBILES
 #10655
 bug ankheg baby~
-a baby Ankheg~
+a baby ankheg~
 A strange centipede-like bug slithers about here.
 ~
-Now that you take a better look at this strange bug, you stare at it for
-a moment and think, "babies are seldom without mothers," and wonder if
+Now that you take a better look at this strange bug, it occurs to you it
+looks very small and immature.  Babies are seldom without mothers - maybe
 you should leave it be.
 ~
 64 294944 0 A 3
@@ -20,11 +20,11 @@ F
 ~
 #10656
 ankheg bug mother queen~
-a Queen Ankheg~
-Before you stands a furiously large Mother Ankheg guarding her young.
+a queen ankheg~
+Before you stands a furiously large mother ankheg guarding her young.
 ~
-The Queen looks very intent on protecting her young.  She stands at least
-25 feet tall.  She gives you an evil glare as if saying "lunch".  You
+The queen looks very intent on protecting her young.  She stands at least
+25 feet tall.  She gives you an evil glare as if thinking, "lunch!"  You
 think it may be time to leave!
 ~
 98 294944 0 A 5
@@ -40,8 +40,8 @@ close.
 ~
 #10657
 bug young ankheg~
-a young Ankheg~
-A large centipede-like bug slithers about here looking for food.
+a young ankheg~
+A rather large centipede-like bug slithers about here looking for food.
 ~
 This large snake-like bug is about 12 feet long.  It looks very menacing
 and stares at you with a look of hunger.  You think it would probably be
@@ -59,12 +59,11 @@ F
 ~
 #10658
 bug adult ankheg~
-a large Ankheg~
-A rather large looking Ankheg glares at you hungrily.
+a large ankheg~
+A large looking ankheg glares at you hungrily.
 ~
-This large Ankheg doesn't look as if he could get much bigger.  In your
-mind you think, "That's one mammoth Ankheg!"  Standing about 20 feet
-tall, it doesn't look friendly. 
+This ankheg doesn't look as if it could get much bigger.  That is one
+mammoth ankheg!  Standing about 20 feet tall, it doesn't look friendly. 
 ~
 64 294944 0 A 4
 48 -20 -20 48d8+1581 5d8+26
@@ -97,14 +96,14 @@ F
 #10660
 corpse traveler~
 a slain traveler~
-A poor helpless fool seems to have fallen victim to the Ankhegs
+A poor helpless fool seems to have fallen victim to the ankhegs
 ~
 The corpse looks as if it has been dead for quite some time.  It has been
 half eaten and torn apart.
 ~
 2 0 0 A 3
 40 -19 -19 40d8+1081 4d8+22
-2567 0
+-1 2567 0 25
 0 0 4 789504 0 0
 S
 
@@ -114,11 +113,11 @@ F
 ~
 #10661
 king ankheg gigantic~
-a King Ankheg~
-A gigantic Ankheg rises in fury at your abrupt arrival.
+a king ankheg~
+A gigantic ankheg rises in fury at your abrupt arrival.
 ~
-This horribly large Ankheg is about 35 feet long.  He doesn't look very
-happy and actually looks very intent on dismembering you.
+This horribly large ankheg is about 35 feet long.  He doesn't look very
+happy... in fact, he seems intent on dismembering you.
 ~
 98 262144 0 A 5
 58 -20 -20 58d8+2338 6d8+31
@@ -132,10 +131,10 @@ F
 ~
 #10662
 nurser ankheg bug~
-an Ankheg nurser~
-A large Ankheg walks about here taking care of the young.
+an ankheg nurser~
+A large ankheg walks about here taking care of the young.
 ~
-This Ankheg seems to be much bigger than the adults.  It is in charge of
+This ankheg seems to be much bigger than the adults.  It is in charge of
 taking care of the young.
 ~
 64 0 0 A 4
@@ -154,7 +153,7 @@ a Crypt Thing~
 Before you stands a heavily cloaked skeletal figure guarding the tomb.
 ~
 This man-sized skeletal figure doesn't look very pleasant.  It seems to
-have been placed here to guard this tomb you have entered.
+have been placed here to guard a tomb.
 ~
 98 33554432 0 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -169,10 +168,10 @@ F
 #OBJECTS
 #10655
 ankheg shield shell~
-a large Ankheg shell~
+a large ankheg shell~
 A large shell of some type of bug lies in front of you.
 ~
-~
+use~
 11 33554448 513 67108864
 10 0 0 0
 10 15000 15000
@@ -184,7 +183,7 @@ A
 14 -30
 E
 shell shield~
-It would prove to be a very protective shield.
+aaIt would prove to be a very protective shield.
 ~
 L
 40
@@ -193,7 +192,7 @@ veil steel helm~
 a veil of steel~
 A large ceremonial helm constructed of shimmering steel lies here.
 ~
-~
+use~
 11 33554757 17 1073742152
 0 0 0 0
 10 25000 25000
@@ -209,33 +208,33 @@ L
 50
 #10657
 egg~
-an Ankheg egg~
+an ankheg egg~
 You see a giant egg lying on the ground.
 ~
-~
+use~
 19 16 16385 0
 5 0 0 0
 3 15 15
 #10658
 grail king~
-a Grail of Kings~
-A Grail fit only for a king lies here.
+the Grail of Kings~
+A grail fit only for a king lies here.
 ~
-~
+use~
 8 261 16385 0
 0 0 0 0
 3 10000 0
 E
 grail king~
-The grail is a silvery cup with a set of double handles.  It glows with
+  The grail is a silvery cup with a set of double handles.  It glows with
 its own holy light and you wonder what it could be.
 ~
 #10659
 shank axe ice~
-an Ice Shank~
+an ice shank~
 You see a large axe with frost on its blade stuck in the wall here.
 ~
-~
+use~
 5 33554501 8193 256
 0 6 8 5
 15 102300 102300
@@ -252,7 +251,7 @@ valor armor fenix~
 the Fenix's Valor~
 The armor of an ancient king, now long gone, lies here.
 ~
-~
+use~
 9 33554501 9 1610613064
 10 10 0 0
 25 40000 40000
@@ -267,10 +266,10 @@ L
 #ROOMS
 #10655
 A Strange Hole~
-  You stand at a familiar spot in the forest, yet something strange and
-not so familiar is here.  A strange hole, which you could swear wasn't
-here last time you passed by, seems to have been dug.  By whom or what
-you don't know, but something tells you you don't want to find out!
+  You stand at an average spot in the forest, yet something strange and
+not so familiar is here.  A large hole, the earth around it newly
+disturbed, seems to have been dug.  By whom or what you don't know, but
+something tells you that you don't want to find out!
 ~
 0 0 3
 D5
@@ -306,9 +305,8 @@ Turn in a Dark Tunnel~
   Here the narrow dark tunnel seems to turn rather suddenly.  The walls
 of the tunnel all seem to be freshly dug.  You still wonder if you
 actually want to see what kind of creature made this.  You hear the
-strange clicking sound again.  This time it seems much closer.  All
-source of light has now gone and only your small light helps you see.  In
-spite of all of these things you still decide to press onward. 
+strange clicking sound again; this time it seems much closer.  All
+outside light has now gone.
 ~
 0 257 0 4
 D1
@@ -322,14 +320,12 @@ D2
 S
 #10658
 The Tunnel Widens~
-  As you walk through the tunnel you notice it seems to slowly widen.  As
-you go further down it widens to where you can actually move freely
-again.  You take a small look around and see a few very strange, small
-snake-like creatures.  They seem to be hatchlings.  Of what you have no
-idea, but perhaps they were the ones making that strange sound.  Then it
-dawns on you, babies are very seldom without a mother.  You shiver at the
-thought and now must decide to go on or get out, perhaps while you still
-can!
+  As you walk through the tunnel you notice it seems to slowly widen. 
+Further down it widens to where you can actually move freely again.  You
+take a small look around and see a few very strange, small snake-like
+creatures.  They seem to be hatchlings, though of what is not entirely
+clear.  Perhaps they were the ones making that strange sound?  Better be
+careful - babies are very seldom without a mother.  
 ~
 0 1 0
 D1
@@ -343,12 +339,12 @@ D3
 S
 #10659
 A Wide Fork~
-  The tunnel has now widened to where there is ample room to move.
-Unfortunately you have come to a fork in the tunnel.  You see two small
-tunnels: one leading east and the other south.  The wider one, which you
-are following, still continues to the east.  You have a strange feeling
-that you will see more of these creatures since you can hear them click
-and chatter throughout the tunnels.
+  The tunnel here has widened to where there is ample room to move.
+Unfortunately you have come to a fork in the tunnel.  A large passage
+upward to the west forks here into two small tunnels: one leading east
+and the other south.  The wider one continues to the east.  You have a
+strange feeling that you will see more of these creatures since you can
+hear them click and chatter throughout the tunnels.
 ~
 0 1 0
 D2
@@ -366,9 +362,9 @@ D3
 S
 #10660
 Turn-off of the Main Tunnel~
-  As you walk through this tunnel you notice it is very much like the one
-you traveled through to get here; but again, like the tunnel before this,
-your movement is hindered.
+  You travel through this narrow tunnel, nearly indistinguishable from
+the passages before and after it.  This particular passage leads north
+and south.
 ~
 0 1 0
 D0
@@ -382,10 +378,9 @@ D2
 S
 #10661
 A Sharp Turn~
-  The tunnel seems to make an abrupt turn to the east.  All of the walls
-still seem freshly cut.  You wonder, "what kind of creature could do
-this?"  The clicking sound you hear seems to increase with every step.
-You don't think it will ever stop!  Still, you press on.
+  The tunnel seems to make an abrupt turn from the north to the east. 
+All of the walls still seem freshly cut.  What kind of creature could do
+this?  The clicking sound you hear seems to increase with every step.  
 ~
 0 1 0
 D1
@@ -399,10 +394,9 @@ D0
 S
 #10662
 The Narrow Tunnel Ends~
-  The narrow tunnel ends up ahead, but as you realize this, the tunnel up
-ahead seems just like the one you came from.  Then you realize that both
-tunnels separated and then rejoined later.  "Curses," you think, "this
-place is nothing but a huge maze of tunnels". 
+  The narrow tunnel leads east to west, ending just off in the distance. 
+All the tunnels look the same - apparently this place is nothing but a
+huge maze.
 ~
 0 1 0
 D3
@@ -435,10 +429,11 @@ S
 #10664
 Wide Tunnel Fork~
   The wide cave seems to be endless, but then it forks once again.  One
-narrow tunnel is to the north, and the wide tunnel becomes narrow to form
-a smaller tunnel to the south.  All of the tunnels are now starting to
-look the same.  You wonder if it's the tunnels that look the same or if
-it's just you.  Either way, it doesn't seem good.
+narrow tunnel is to the north, and the wide tunnel from the west turns
+and becomes narrow to form a smaller tunnel to the south.  All of the
+tunnels are now starting to look the same.  You wonder if it's the
+tunnels that look the same or if it's just you.  Either way, it doesn't
+seem good.
 ~
 0 1 0
 D2
@@ -457,12 +452,11 @@ S
 #10665
 The Wide Tunnel Ends~
   The tunnel seems to never end and is maze-like in its construction.
-Still you wonder what made these tunnels. It couldn't have been the
-babies.  You believe they were probably made by a bigger one, or perhaps
-and most likely their parents.  In any case it doesn't seem...  Suddenly,
-while you were pondering all of this, the tunnel just came to an end! 
-The corridor goes straight down about fifteen feet.  You feel it could be
-climbable, but you wonder if you should attempt it or not. 
+Still you wonder what made these tunnels?  It couldn't have been the
+babies.  You believe they were probably made by a bigger one, perhaps and
+most likely their parents.  In any case, this particular tunnel curves
+from the west to the north, and right here is a steep decline.  It looks
+like you could climb down it if you wanted to.
 ~
 0 1 0
 D3
@@ -479,7 +473,7 @@ D0
 0 0 10664
 S
 #10666
-An Off-Tunnel~
+An Off Tunnel~
   All of the tunnels are now starting to look the same, nothing changing,
 nothing ending.  Still you wonder what could have made such tunnels.  It
 couldn't have been the baby creatures you see running about.  Something
@@ -497,11 +491,9 @@ D1
 S
 #10667
 Dead End~
-  Dead End! The tunnel ends very abruptly.  All about you are old rotted
-corpses of small creatures.  You wonder what could do this.  Then you see
-it!  It must be at least ten feet long and it looks angry!  You have a
-strange feeling you should leave quickly, but it doesn't seem to want you
-to.
+  Dead end!  The tunnel ends very abruptly.  All about you are old rotted
+corpses of small creatures.  This must be where the ankhegs drag their
+kills to store them for later eating.
 ~
 0 1 0
 D3
@@ -510,10 +502,10 @@ D3
 0 0 10666
 S
 #10668
-Downward Spiral~
-  Here the tunnel seems to spiral downward into the unknown.  You feel
-the earth move as if something passed under you.  The tunnels are
-becoming damp and even more dreary as you descend.
+Spiral~
+  Here the tunnel seems to spiral into the unknown.  You feel the earth
+move as if something passed under you.  The tunnels are becoming damp and
+even drearier as you climb.
 ~
 0 257 0 4
 D4
@@ -527,11 +519,11 @@ D5
 S
 #10669
 Damp Tunnel~
-  The spiral has ended and sloped into a flat surface.  Here the tunnel
-seems to have hardened into an almost rock-like form, as if to suggest
-that these tunnels were dug quite some time ago.  These tunnels are much
-larger than those you saw before and the moistness has grown to be almost
-fog-like. 
+  A spiral tunnel from above ends here, sloping into a flat surface. 
+Here the tunnel seems to have hardened into an almost rock-like form, as
+if to suggest that these tunnels were dug quite some time ago.  These
+tunnels are much larger than those you saw before and the moistness has
+grown to be almost fog-like. 
 ~
 0 1 0
 D4
@@ -544,9 +536,9 @@ D3
 0 0 10670
 S
 #10670
-Curve In The Tunnel~
+Curve in the Tunnel~
   Here the tunnel seems to curve.  You notice a large crack in the wall
-which has that horrid clicking sound emanating from it.  As you look into
+that has that horrid clicking sound emanating from it.  As you look into
 the crack, you see that one of the strange creatures seems to have made a
 small lair in it.
 ~
@@ -604,7 +596,7 @@ Dirt Passage~
   The ground is covered in very fine sand.  You now must crouch to
 proceed through this small passage.  You twitch as you recognize the
 clicking sound which you have learned to loath.  Almost at a crawl, you
-proceed eastward.
+proceed.
 ~
 0 257 0 4
 D3
@@ -620,7 +612,7 @@ S
 A Dirt Slope~
   Thankfully the tunnel widens out again to ease your travel.  The
 hideous clicking sound is now back at its full intensity.  You notice
-that the corridor heads in a downward, southerly slope.
+that the corridor heads downward to the south and upward to the west.
 ~
 0 1 0
 D2
@@ -635,9 +627,9 @@ S
 #10675
 Small Ankheg Lair~
   You realize, to your horror, that you shouldn't have turned that last
-bend since you are now half-standing in an Ankheg lair!  The smell of
-Ankheg dung is unbearable and you turn about to catch your bearings. 
-There are no other exits except for the way you came in.  
+bend since you are now half-standing in an ankheg lair!  The smell of
+ankheg dung is unbearable and you turn about to catch your bearings. 
+There are no other exits except to the north.  
 ~
 0 1 0
 D0
@@ -649,8 +641,7 @@ S
 Southward Curve~
   The walls are now completely stone.  These passageways must have been
 formed decades ago, since there is almost no evidence of activity for
-years.  As you continue your travel, the tunnels bend once more to the
-south.
+years.  As you continue your travel, the tunnels bend from east to south.
 ~
 0 1 0
 D1
@@ -664,7 +655,7 @@ D2
 S
 #10677
 West Passage~
-  You turn the corner to see a long passageway to the west.  This
+  You turn the corner of a long passageway heading north to west.  This
 passageway actually continues about eighty feet before it veers north
 again.  The clicking sound that you can hear coming from the west is not
 very promising.  It is becoming damp again.
@@ -681,10 +672,9 @@ D3
 S
 #10678
 North Tunnel~
-  These rock tunnels extend both north and east.  You walk slowly down
-the dark tunnels, glad that your light source has not extinguished.  The
-clicking sound is growing louder than you thought it ever could get, and
-all hope of making it stop seems to drift away.
+  These rock tunnels extend both north and east.  The clicking sound is
+growing louder than you thought it ever could get, and all hope of making
+it stop seems to drift away.
 ~
 0 1 0
 D1
@@ -698,11 +688,11 @@ D0
 S
 #10679
 Rocky Fork~
-  The clicking sound is now unbearably loud.  Covering your ears, you
-trudge on only to come to another fork.  There are three passages: one to
-the west; one that is a hole in the side of the tunnel wall, descending
-downward; and one back to the east.  The hole slopes steeply, almost a
-direct drop into the dark corridors below.
+  The clicking sound is unbearably loud.  You trudge on, only to come to
+another fork.  There are three passages: one to the west; one that is a
+hole in the side of the tunnel wall, descending downward; and one back to
+the east.  The hole slopes steeply, almost a direct drop into the dark
+corridors below.
 ~
 0 1 0
 D2
@@ -719,12 +709,11 @@ D3
 0 0 10686
 S
 #10680
-Down A Small Hole~
-  This tunnel looks freshly dug.  You feel more tremors from the Ankhegs
+Down a Small Hole~
+  This tunnel looks freshly dug.  You feel more tremors from the ankhegs
 moving about in the walls and floors.  They seem to get very close to you
 as they move in the walls, but don't seem to break through.  Some of the
-clicking sound has stopped so you can now remove your hands from your
-ears.
+clicking sound has stopped.
 ~
 0 1 0
 D3
@@ -738,9 +727,9 @@ D4
 S
 #10681
 The Small Tunnel Continues~
-  As you continue down the small tunnel, you stumble over a large number
-of boulders.  Regaining your balance, you figure there is nothing more to
-do here but to venture onward.
+  As you walk down the small tunnel, you notice a large number of
+boulders.  Walking here is treacherous, it would be easy to slip and fall
+among the rubble.
 ~
 0 1 0
 D1
@@ -748,6 +737,7 @@ D1
 ~
 0 0 10680
 D5
+
 ~
 ~
 72 0 10682
@@ -757,12 +747,13 @@ D3
 0 0 10685
 S
 #10682
-Down the Secret Passage~
-  After pushing the boulder aside and venturing down, you see that this
-passage goes down for quite some distance.
+Down the Passage~
+  This passage goes down for quite some distance, and emerges upward into
+a rock-strewn tunnel.
 ~
 0 257 0 4
 D4
+
 ~
 ~
 64 0 10681
@@ -772,11 +763,11 @@ D5
 64 0 10683
 S
 #10683
-Base of The Passage~
-  You have finally reached the base of the hole.  Now as you look about
-you see, to your horror, hundreds of dead bodies lying about.  Some old
-and nothing but bone, others that seem to have been dead only days.  You
-wonder what did this and hope you don't meet up with it.
+Base of the Passage~
+  You are standing at the base of the hole.  Now as you look about you
+see hundreds of dead bodies lying about... some old and nothing but bone,
+others that seem to have been dead only days.  It would be best to avoid
+whatever destroyed all of these creatures.
 ~
 0 257 0 4
 D4
@@ -789,11 +780,10 @@ D1
 0 0 10684
 S
 #10684
-The Kings Lair~
+The King's Lair~
   The place is the ultimate show of carnage.  All about you are dead
-bodies--dismembered, gutted, decapitated and any other way you could
-possibly think of.  As you look about the room, you notice a huge Ankheg
-eating one of the fresher corpses.
+bodies - dismembered, gutted, decapitated and any other way you could
+possibly think of.
 ~
 0 1 0
 D3
@@ -803,9 +793,8 @@ D3
 S
 #10685
 The Tunnel Turns~
-  The tunnel seems to take a small turn upward, since you can now hear
-the clicking sound again.  It is louder than it ever was before.  You
-feel if it doesn't stop soon, you may go mad! 
+  The tunnel seems to take a small turn upward here, since you can now
+hear the clicking sound again.  It is louder than it ever was before.  
 ~
 0 257 0 4
 D1
@@ -819,10 +808,11 @@ D4
 S
 #10686
 West Passage~
-  As you continue your journey deep into the heart of the Ankheg tunnels,
+  As you continue your journey deep into the heart of the ankheg tunnels,
 you pass through a simplistic stone passage.  It's totally devoid of
-anything interesting or amazing.  A steep slope leads downward.  As the
-clicking sound continues, you make your way through this damp tunnel.
+anything interesting or amazing.  A steep slope leads downward, and a
+passage leads from east to west.  As the clicking sound continues, you
+make your way through this damp tunnel.
 ~
 0 1 0
 D1
@@ -840,10 +830,9 @@ D5
 S
 #10687
 North Passage~
-  As you walk along, a sudden tremor causes you to fall.  As you clamber
-to your feet, you realize that something must have caused this small
-quake, something big.  You hear rocks fall in the passage ahead and you
-quickly move onward to see what has happened.
+  As you walk along, a sudden tremor shakes the room.  You realize that
+something must have caused this small quake, something big.  You hear
+rocks fall in the passage ahead.
 ~
 0 1 0
 D1
@@ -861,8 +850,8 @@ North Tunnels~
 tremors.  Checking your new location, you figure that a greater circuit
 of tunnels must run underneath where you now travel, since you feel a
 great amount of activity beneath you.  You listen intently to the
-clicking and snapping noises from the north, but from the east you hear
-nothing.
+clicking and snapping noises from the north and south, but from the east
+you hear nothing.
 ~
 0 1 0
 D0
@@ -880,10 +869,10 @@ D1
 S
 #10689
 South Feeding Area~
-  You gag as you witness the dismemberment of something vaguely human.  A
-few Ankhegs glance your way before returning to the feast, but most pay
-no attention to you.  It may be a good idea to proceed with caution and
-try not to become their next meal!
+  You have the privilege of witnessing the dismemberment of something
+vaguely human.  A few ankhegs glance your way before returning to the
+feast, but most pay no attention to you.  It may be a good idea to
+proceed with caution and try not to become their next meal!
 ~
 0 1 0
 D2
@@ -906,9 +895,9 @@ S
 #10690
 Bone Pile~
   You circle around a disgustingly large pile of bone.  Some bones you
-can recognize.  Some... you can not.  There are not many Ankhegs around
-this pile.  It appears that this is a "garbage" pile for scraps of
-unwanted material and other wastes.
+can recognize; some, you can not.  There are not many ankhegs around this
+pile.  It appears that this is a "garbage" pile for scraps of unwanted
+material and other wastes.
 ~
 0 1 0
 D1
@@ -922,10 +911,10 @@ D0
 S
 #10691
 Ankheg Resting Ground~
-  Many Ankhegs lay about feeding on various carcasses.  The horrible
+  Many ankhegs lay about feeding on various carcasses.  The horrible
 smell of digestive juices and rotten flesh hangs in the air.  As you walk
-by you are almost hit by a dismembered arm thrown by an Ankheg.  He seems
-to be done with it, so you think.
+by you are almost hit by a dismembered arm thrown by an ankheg.  He seems
+to be done with it, or so it seems.
 ~
 0 1 0
 D3
@@ -939,10 +928,10 @@ D0
 S
 #10692
 Ankheg Feeding Ground~
-  The highest number of Ankhegs reside here, feeding on many animals of
+  The highest number of ankhegs reside here, feeding on many animals of
 nature.  Most of the animals are dead, but some are still in their death
-throws.  An indescribable stench fills this area as you attempt, 
-unsuccessfully, to cover your nose.
+throes.  An indescribable stench fills this area as you attempt, 
+unsuccessfully, to ignore the smell.
 ~
 0 1 0
 D2
@@ -960,9 +949,9 @@ D0
 S
 #10693
 Abandoned Ditch~
-  No Ankhegs seem to inhabit this desolate area.  You trip head-first
-into a large ditch, only to have the fall softened by the rotten flesh
-and maggots of the Ankhegs' unending feast.
+  No ankhegs seem to inhabit this desolate area, which is a large ditch,
+filled with the the rotten flesh and maggots of the Ankhegs' unending
+feast.
 ~
 0 1 0
 D2
@@ -980,10 +969,9 @@ D0
 S
 #10694
 Ankheg Sleeping Area~
-  A few Ankhegs are sleeping here.  It would be wise not to disturb them
-since they very much outnumber you.  Unfortunately for you, you
-accidently step on, from what you could tell, an arm of one of them.
-Although it was awakened by this, it seems to go right back to sleep.
+  This area is where the ankhegs come to sleep.  The rock floor is worn
+in hollows from their huge bodies, and bits of abandoned midnight snacks
+(in other words, pieces of adventurer) have been left here.
 ~
 0 1 0
 D2
@@ -1001,10 +989,9 @@ D0
 S
 #10695
 Northern Ankheg Lair~
-  Backed up against a wall, many Ankhegs eye you suspiciously.  They need
-a fresh meal.  You slowly edge around the giant bugs and crawl toward the
-exit, trying not to provoke a conflict.  Also, you are trying to save
-your life at the same time!
+  Ankhegs eye you suspiciously as you walk through the caverns.  This
+part of the lair has a large passage leading east-west and a smaller one
+leading south.
 ~
 0 1 0
 D2
@@ -1022,10 +1009,10 @@ D1
 S
 #10696
 Ankheg Food Storage~
-  You could hardly bear to approach this ghastly pile of flesh.  Deer,
-bear, unlucky travelers, and other poor creatures lie on top of one
-another.  The pile is steadily being devoured by the Ankhegs.  You feel
-you must leave this place before you choke on the vile fumes.
+  This ghastly pile of dead and rotting flesh reeks even in the cold of
+the caverns.  Deer, bear, unlucky travelers, and other poor creatures lie
+on top of one another.  The pile is steadily being devoured by the
+ankhegs.  
 ~
 0 1 0
 D3
@@ -1039,10 +1026,10 @@ D2
 S
 #10697
 Northwest Ankheg Lair~
-  Many Ankhegs stand here.  They look like they would enjoy devouring
-you!  As you pass, they emit a sharp clicking noise.  You begin to run as
-they closely follow you.  If you hadn't passed a pile of putrid flesh,
-they might still be chasing you!
+  Many ankhegs stand here.  They look like they would enjoy devouring
+you!  As you pass, they emit a sharp clicking noise.  If you hadn't
+passed a pile of putrid flesh, covering your scent, they might decide to
+chase you!
 ~
 0 1 0
 D1
@@ -1056,12 +1043,12 @@ D2
 S
 #10698
 East Passage~
-  As you clear the rubble from your path, you press onward.  Walking for
-another 30 feet, you notice that the tunnel seems to slowly slope
-downward.  In the far distance you think you can make out what appears to
-be the corpse of a giant centipede.  Before moving on, you stop to
-contemplate what could have taken down something that's a good 40 feet
-long!
+  Rubble is strewn across the path, making journeying onward awkward. 
+About 30 feet in the distance, you notice that the tunnel seems to slowly
+slope downward.  In the far distance you think you can make out what
+appears to be the corpse of a giant centipede.  Before moving on, you
+might be advised to stop to contemplate what could have taken down
+something that's a good 40 feet long!
 ~
 0 1 0
 D3
@@ -1076,9 +1063,9 @@ S
 #10699
 East Passage~
   These tunnels seem to be unending, never changing.  Just when you think
-the sound of that horrid clicking has ended, you are horrified to find
-that it hasn't stopped.  It's more likely that your ears are actually
-becoming deaf because of the maddening sound.
+the sound of that horrid clicking has ended, it begins again in the
+distance.  It's more likely that your ears are actually becoming deaf
+because of the maddening sound.
 ~
 0 1 0
 D3
@@ -1092,10 +1079,9 @@ D0
 S
 #10700
 Northern Curve~
-  Finally, the seemingly unending tunnel has turned to the north.  You
-are actually amazed by this fact, though seemingly insignificant.  You
+  Finally, the seemingly unending tunnel reaches a south-east bend.  You
 now think you can make out what you believe to be another hole to the
-northeast which seems to lead downward.
+northeast that seems to lead downward.
 ~
 0 1 0
 D2
@@ -1109,11 +1095,9 @@ D1
 S
 #10701
 A Large Hole~
-  Again you see a large hole leading straight down.  Insanity begins to
-creep into your mind as you notice the tunnels seem to never end!  You
-find yourself wanting to scratch at the wall to get out, but then you
-feel a tremor in the ground from a passing Ankheg and your sanity
-returns.
+  You see a large hole leading straight down.  These tunnels never seem
+to never end!  You feel a tremor in the ground from a passing ankheg,
+searching for someone new and interesting to feed on.  Be careful!
 ~
 0 1 0
 D3
@@ -1127,11 +1111,10 @@ D5
 S
 #10702
 Tunnel Entrance~
-  The drop steadily slopes off into a wide tunnel area.  You assume that
-this must be the bottom-most subterranean level of the nest, since you
-feel no tremors beneath you.  Apparently this tunnel goes on for some
-time.  The air is not stale, which indicates something has recently
-passed by.
+  The drop steadily slopes off into a wide tunnel area.  You can assume
+that this must be the bottom-most level of the nest, since you feel no
+tremors beneath you.  Apparently this tunnel goes on for some time.  The
+air is not stale, which indicates something has recently passed by.
 ~
 0 1 0
 D4
@@ -1145,10 +1128,11 @@ D1
 S
 #10703
 East Tunnel Fork~
-  After a few yards the tunnel forks again, leaving you with two choices:
-north and south.  The south passage seems more freshly dug and made of
-softer sand.  The north passage is still cave-like rock, and moisture
-covers the cave walls.
+  The tunnel forks here, leaving you with three choices: north, west and
+south.  The south passage seems more freshly dug and made of softer sand. 
+The north passage is still cave-like rock, and moisture covers the cave
+walls.  The east tunnel is rock, and heads vaguely upward as far as you
+can see.
 ~
 0 1 0
 D3
@@ -1182,10 +1166,10 @@ D2
 0 0 10705
 S
 #10705
-Curve In A Fresh Tunnel~
-  Now this small tunnel takes a rather sudden turn to the west.  Not
-really knowing where this tunnel nor any of these other terribly dark
-tunnels lead, you slowly press onward.
+Curve in a Fresh Tunnel~
+  Now this small tunnel takes a rather sudden turn from north to west. 
+You cannot see very far in either direction because of twists and turns
+in the tunnel.
 ~
 0 1 0
 D0
@@ -1199,11 +1183,9 @@ D3
 S
 #10706
 Fresh Tunnel~
-  Walking through the strange, freshly dug tunnel you notice that you are
-getting further and further from the horrid clicking sound you have
-learned to dread.  Of all the things you have learned to dread, however,
-the worst is the sudden shaking of the walls as Ankhegs seem to almost
-swim by.
+  Walking through the strange, freshly dug tunnel you notice that the
+horrible clicking sound is fainter here.  As ankhegs pass by, the walls
+and floor shake with the tremors of their passage.
 ~
 0 1 0
 D1
@@ -1217,10 +1199,9 @@ D3
 S
 #10707
 Upward Fresh Passage~
-  As you walk through the small tunnel, you notice that you are slowly
-ascending upwards.  You now begin to hear a strange clicking sound ahead
-of you.  It almost causes you to run in fear, but you catch yourself and
-begin your slow walk forward again.
+  As you walk through the small tunnel, you notice that there is a slight
+change in elevation as you progress.  A strange clicking sound can be
+heard faintly in the distance.
 ~
 0 1 0
 D1
@@ -1234,9 +1215,9 @@ D2
 S
 #10708
 Steady Passage~
-  Now this unending tunnel seems to have stopped its upward slope and has
-leveled off.  The passage seems to go west once again.  You sigh in
-disbelief, wondering if it will ever end.
+  A long tunnel stops here, and the passage heads steeply downward to the
+north.  It is difficult to tell direction or see where the tunnels lead
+because of all the twists and turns.
 ~
 0 1 0
 D0
@@ -1250,10 +1231,9 @@ D3
 S
 #10709
 A Small Opening~
-  As you walk through the various tunnels you stumble onto what you think
-to be some type of lair to the south.  You wonder if you want to go any
-further, since you have already witnessed many horrors, but still for
-some reason you press onward.
+  As you walk through the various tunnels you see what you think to be
+some type of lair to the south.  The main passage bends here from the
+east to the north.
 ~
 0 1 0
 D1
@@ -1271,10 +1251,9 @@ D0
 S
 #10710
 Fresh Ankheg Lair~
-  As you walk through the passage you stumble onto a rather large Ankheg
-lair.  Adult Ankhegs roam all about.  It seems the tunnel you have been
-following all this time was just their new nest and, to your misfortune,
-could also be your death!
+  As you walk through the passage you enter into a rather large ankheg
+lair.  It seems the tunnel are in was just their new nest and, to your
+misfortune, could also be your death!
 ~
 0 1 0
 D0
@@ -1300,8 +1279,8 @@ S
 #10712
 A Cave Tunnel~
   This tunnel is almost cave-like, suggesting that it was dug years ago.
-You do not hear that horrid clicking sound as much, making you think you
-are moving away from it.  You hope you are anyway!
+A horrid clicking sound can be heard, but only occasionally and very
+faintly, as if from a long distance away.
 ~
 0 1 0
 D1
@@ -1314,10 +1293,10 @@ D0
 0 0 10713
 S
 #10713
-A Cave Like Tunnel~
+A Cave-like Tunnel~
   This tunnel is all rock.  You see many rocks and boulders lying about.
 There must have been some type of avalanche here, but the avalanche could
-have been years ago from what you can tell.  The sound of the Ankhegs can
+have been years ago from what you can tell.  The sound of the ankhegs can
 be heard from afar.
 ~
 0 1 0
@@ -1333,9 +1312,9 @@ S
 #10714
 Rocky Tunnel~
   This tunnel is completely rock.  It must have been dug centuries ago. 
-You wonder how long these creatures have been here.  What are they doing
-here?  You feel all of your questions will be answered once you get to
-the center.
+How long have these creatures been here?  What are they doing here? 
+Perhaps all your questions will be answered if you travel to the center
+of the lair.
 ~
 0 1 0
 D3
@@ -1349,10 +1328,10 @@ D1
 S
 #10715
 Rocky Tunnel~
-  The tunnel is all rock.  All of the tunnels on this level seem to be
-this way.  It must have been dug centuries ago.  How is it no one ever
-found these creatures?  Then you think about the ones who did and realize
-why many do not know about them!
+  This tunnel is completely rock.  It must have been dug centuries ago. 
+How long have these creatures been here?  What are they doing here? 
+Perhaps all your questions will be answered if you travel to the center
+of the lair.
 ~
 0 1 0
 D3
@@ -1366,11 +1345,11 @@ D1
 S
 #10716
 North Tunnel Fork~
-  Again you see a small fork in the passage, one leading west and one
-east.  You have a feeling you may wish to go west, just because you hear
-that horrible sound to the east.  You see small rocks and boulders laying
-about, apparently having fallen from the walls and ceiling.  You hope
-this doesn't happen while you are in here.
+  You see a small fork in the passage, one leading west and one east, and
+a wide passage heading south.  You have a feeling you may wish to go
+west, just because you hear horrible clicking sounds to the east.  You
+see small rocks and boulders laying about, apparently having fallen from
+the walls and ceiling.  Hope that doesn't happen while you are in here!
 ~
 0 1 0
 D3
@@ -1388,9 +1367,10 @@ D1
 S
 #10717
 Eastward Tunnel~
-  More of the same here: rocks, dirt, mist, and that infernal clicking. 
-You shouldn't have too much further to go, only because whatever runs
-this place sounds as if it is only a few twists and turns away...
+  Rocks, dirt, mist, and in the distance a maddening clicking sound - all
+of these passages are pretty similar.  You shouldn't have too much
+further to go, because whatever runs this place sounds as if it is only a
+few twists and turns away...
 ~
 0 1 0
 D3
@@ -1403,11 +1383,11 @@ D1
 0 0 10718
 S
 #10718
-North And South Fork~
-  More of the same here: rocks, dirt, mist, and that infernal clicking. 
-You see a yet another strange fork leading north and south.  You
-shouldn't have too much further to go, only because whatever runs this
-place sounds as if it is only a few twists and turns away...  
+North and South Fork~
+  Rocks, dirt, mist, and in the distance a maddening clicking sound - all
+of these passages are pretty similar.  You shouldn't have too much
+further to go, because whatever runs this place sounds as if it is only a
+few twists and turns away...
 ~
 0 1 0
 D3
@@ -1425,10 +1405,10 @@ D2
 S
 #10719
 Northern Curve~
-  As you take the north fork you find yourself traveling a very long
-tunnel.  It must be at least 50 feet until you hit a point when the
-tunnel takes a sudden turn to the right.  You see various shadows of the
-creatures you now hate, but never seem to get a good look at them.
+  A very long tunnel stretches out to the south.  It must be at least 50
+feet until you hit a point when the tunnel takes a sudden turn to the
+right.  You see various shadows of the disgusting creatures that inhabit
+this place.
 ~
 0 1 0
 D2
@@ -1443,8 +1423,7 @@ S
 #10720
 Dull Cave~
   This cave is very dull in the fact that almost nothing in it seems to
-change in the least.  You struggle onward trying to keep your sanity and
-your head.
+change in the least.  Perhaps it would be best to move onward.
 ~
 0 1 0
 D3
@@ -1457,11 +1436,11 @@ D1
 0 0 10721
 S
 #10721
-Beginning of A Large Nest~
-  Before you is a huge Ankheg nest.  This nest dwarfs any you've ever
+Beginning of a Large Nest~
+  Before you is a huge ankheg nest.  This nest dwarfs any you've ever
 seen before.  The nest must be at least 100 square feet.  In the center
 of the nest you believe you can make out what you "think" is an
-over-sized Ankheg, but you're still not sure.
+over-sized ankheg, but you're still not sure.
 ~
 0 1 0
 D3
@@ -1474,12 +1453,10 @@ D2
 0 0 10722
 S
 #10722
-Into A Large Nest~
-  Now that you have gone into the nest you see hundreds of Ankhegs
-everywhere!  From your hiding spot in the shadows, it looks as if the
-floor is alive because there are so many of them, and the figure you saw
-before is definitely an Ankheg.  It seems to be at least twenty feet long
-from where you stand!
+Into a Large Nest~
+  From your place in the shadows it looks as if the floor is alive with
+ankhegs.  This huge nest is a cave that stretches for hundreds of feet to
+the north, south and west.
 ~
 0 1 0
 D0
@@ -1497,10 +1474,9 @@ D3
 S
 #10723
 The Queen's Nest~
-  You have entered the central part of the nest.  The Queen of this brood
-is standing here.  She seems to be guarding her eggs, and doesn't take
-kindly to your arrival.  In fact, she looks like she is very intent on
-killing you!
+  You have entered the central part of the nest.  This is where the queen
+ankheg must sit to guard her eggs.  I would be careful if I were you,
+most mothers are very protective of their young!
 ~
 0 1 0
 D0
@@ -1522,9 +1498,9 @@ D1
 S
 #10724
 Southward Cave~
-  After taking the south fork you find yourself in a very open cave.  The
-cave itself seems very dull and nothing seems to ever change.  From what
-you can tell, the cave seems to go on for about another 80 feet.
+  This open cave is a wide passage leading north and south.  The cave
+itself seems very dull and nothing seems to ever change.  From what you
+can tell, the cave seems to go on for about 80 feet in each direction.
 ~
 0 1 0
 D0
@@ -1538,9 +1514,9 @@ D2
 S
 #10725
 Southward Cave~
-  This cave, like the last, is nothing but rock.  You still can see that
-you have about 60 feet before the cave even changes in the slightest. 
-The clicking sound seems to grow louder with every step now.
+  This cave is nothing but rock.  You still can see that you have about
+60 feet in either direction before the cave even changes in the
+slightest.  The clicking sound seems to grow louder with every step now.
 ~
 0 1 0
 D0
@@ -1553,11 +1529,11 @@ D2
 0 0 10726
 S
 #10726
-Beginning of A Large Nest~
-  Before you, you see a huge Ankheg Nest.  This nest dwarfs any you've
+Beginning of a Large Nest~
+  Before you, you see a huge ankheg nest.  This nest dwarfs any you've
 ever seen before.  The nest must be at least one hundred square feet.  In
-the center of the nest you believe you can make out what you "think" is
-an over-sized Ankheg, but you're still not sure.
+the center of the nest you believe you can make out what you think is an
+over-sized ankheg, but you're still not sure.
 ~
 0 1 0
 D0
@@ -1574,12 +1550,10 @@ D2
 0 0 10731
 S
 #10727
-Into A Large Nest~
-  Now that you have gone into the nest you see hundreds of Ankhegs
-everywhere!  From your hiding place in the shadows it looks as if the
-floor is alive because there are so many of them, and the figure you saw
-before is definitely an Ankheg.  It appears to be at least twenty feet
-long from where you stand!
+Into a Large Nest~
+  From your place in the shadows it looks as if the floor is alive with
+ankhegs.  This huge nest is a cave that stretches for hundreds of feet to
+the north, east and west.
 ~
 0 1 0
 D0
@@ -1596,12 +1570,10 @@ D3
 0 0 10726
 S
 #10728
-Into A Large Nest~
-  Now that you have gone into the nest you see hundreds of Ankheg
-everywhere!  From your hiding place in the shadows it looks as if the
-floor is alive because there are so many of them, and the figure you saw
-before is definitely an Ankheg.  It appears to be at least twenty feet
-long from where you stand!
+Into a Large Nest~
+  From your place in the shadows it looks as if the floor is alive with
+ankhegs.  This huge nest is a cave that stretches for hundreds of feet to
+the south and east.
 ~
 0 1 0
 D2
@@ -1639,10 +1611,10 @@ D0
 S
 #10731
 Southern Cave~
-  After walking past the nest, you enter the normal caves that you
-remember--rock hard, slightly moist, and still emitting that horrible
-sound.  Although you are away from the nest, you can tell that there are
-more of them about.
+  After walking past the nest, you enter pretty normal cavern tunnels. 
+Rock hard and dripping moisture, they echo a maddening clicking sound
+that seems to come from everywhere.  Although you are away from the nest,
+you can tell that there are more of them about.
 ~
 0 1 0
 D0
@@ -1660,10 +1632,10 @@ D3
 S
 #10732
 Southern Cave~
-  After walking past the nest, you enter the normal caves that you
-remember--rock hard, slightly moist, and still emitting that horrible
-sound.  Although you are away from the nest, you can tell that there are
-more of them about.
+  After walking past the nest, you enter pretty normal cavern tunnels. 
+Rock hard and dripping moisture, they echo a maddening clicking sound
+that seems to come from everywhere.  Although you are away from the nest,
+you can tell that there are more of them about.
 ~
 0 1 0
 D0
@@ -1677,10 +1649,10 @@ D2
 S
 #10733
 Southern Cave~
-  After walking past the nest, you enter the normal caves that you
-remember--rock hard, slightly moist, and still emitting that horrible
-sound.  Although you are away from the nest, you can tell that there are
-more of them about.
+  After walking past the nest, you enter pretty normal cavern tunnels. 
+Rock hard and dripping moisture, they echo a maddening clicking sound
+that seems to come from everywhere.  Although you are away from the nest,
+you can tell that there are more of them about.
 ~
 0 1 0
 D0
@@ -1698,10 +1670,10 @@ D3
 S
 #10734
 Southern Cave~
-  After walking past the nest, you enter the normal caves that you
-remember--rock hard, slightly moist, and still emitting that horrible
-sound.  Although you are away from the nest, you can tell that there are
-more of them about.
+  After walking past the nest, you enter pretty normal cavern tunnels. 
+Rock hard and dripping moisture, they echo a maddening clicking sound
+that seems to come from everywhere.  Although you are away from the nest,
+you can tell that there are more of them about.
 ~
 0 1 0
 D0
@@ -1717,7 +1689,7 @@ S
 Off-Turn of Southern Cave~
   Here the cave is still rock, yet some part of it is dirt.  This fact
 leads you to believe that you may be going into another freshly dug
-tunnel.  You wonder if the caves ever end and where they all lead.
+tunnel.
 ~
 0 1 0
 D1
@@ -1733,7 +1705,7 @@ S
 Off-Turn of Southern Cave~
   Here the cave is still rock, yet some part of it is dirt.  This fact
 leads you to believe that you may be going into another freshly dug
-tunnel.  You wonder if the caves ever end and where they all lead. 
+tunnel.  
 ~
 0 1 0
 D1
@@ -1749,7 +1721,7 @@ S
 Off-Turn of Southern Cave~
   Here the cave is still rock, yet some part of it is dirt.  This fact
 leads you to believe that you may be going into another freshly dug
-tunnel.  You wonder if the caves ever end and where they all lead. 
+tunnel. 
 ~
 0 1 0
 D0
@@ -1765,7 +1737,7 @@ S
 Off-Turn of Southern Cave~
   Here the cave is still rock, yet some part of it is dirt.  This fact
 leads you to believe that you may be going into another freshly dug
-tunnel.  You wonder if the caves ever end and where they all lead.
+tunnel. 
 ~
 0 1 0
 D0
@@ -1781,7 +1753,7 @@ S
 Off-Turn of Southern Cave~
   Here the cave is still rock, yet some part of it is dirt.  This fact
 leads you to believe that you may be going into another freshly dug
-tunnel.  You wonder if the caves ever end and where they all lead.
+tunnel.
 ~
 0 1 0
 D3
@@ -1795,9 +1767,9 @@ D1
 S
 #10740
 Southern Fork~
-  Before you is a small fork in the cave, one leading south and one
-north.  You can hear what's left of the clicking sound to the south, and
-only silence to the north.
+  Before you is a small fork in the cave, with a passage leading
+north-south and another leading west.  You can hear a faint clicking
+sound to the south and west, and only silence to the north.
 ~
 0 1 0
 D2
@@ -1814,11 +1786,11 @@ D3
 0 0 10734
 S
 #10741
-Before A Small Lair~
+Before a Small Lair~
   Just before you carelessly walk into it, you notice there is a small
-Ankheg nest up ahead.  This seems to be all that's left of the clicking
-sound.  You can smell the terrible stench of death coming from the nest,
-this is quite foreboding to you! 
+ankheg nest up ahead.  The clicking sound is much rarer here, which might
+mean fewer ankhegs are about.  You can smell the terrible stench of death
+coming from the nest.
 ~
 0 1 0
 D0
@@ -1831,12 +1803,10 @@ D2
 0 0 10742
 S
 #10742
-Inside An Ankheg Lair~
-  Now, as you carefully enter the Ankheg lair, you see almost as much
-death as you saw in the feeding grounds.  Terrible things have happened
-to the poor victims of these terrible creatures.  You wonder how much
-destruction they have done?  How many of them are there actually?  No one
-knows for sure.
+Inside an Ankheg Lair~
+  Now, as you carefully enter the ankheg lair, you see corpses and pieces
+of corpses strewn everywhere.  Terrible things have happened to the poor
+victims of these terrible creatures.  
 ~
 0 1 0
 D0
@@ -1853,10 +1823,10 @@ D3
 0 0 10745
 S
 #10743
-Inside An Ankheg Lair~
-  All about you are corpses of poor victims of the Ankhegs.  The Ankhegs
+Inside an Ankheg Lair~
+  All about you are corpses of poor victims of the ankhegs.  The ankhegs
 themselves seem to take no interest in you.  This is probably because
-they seem to be enjoying another poor fool.  You think you should leave
+they seem to be enjoying another poor fool.  Perhaps you should leave
 before the next poor fool is you!
 ~
 0 1 0
@@ -1870,10 +1840,10 @@ D3
 0 0 10744
 S
 #10744
-Inside An Ankheg Lair~
-  All about you are corpses of poor victims of the Ankhegs.  The Ankhegs
+Inside an Ankheg Lair~
+  All about you are corpses of poor victims of the ankhegs.  The ankhegs
 themselves seem to take no interest in you.  This is probably because
-they seem to be enjoying another poor fool.  You think you should leave
+they seem to be enjoying another poor fool.  Perhaps you should leave
 before the next poor fool is you!
 ~
 0 1 0
@@ -1887,12 +1857,10 @@ D0
 0 0 10745
 S
 #10745
-Inside An Ankheg Lair~
-  Now, as you carefully enter the Ankheg lair, you see almost as much
-death as you saw in the feeding grounds.  Terrible things have happened
-to the poor victims of these terrible creatures.  You wonder how much
-destruction they have done?  How many of them are there actually?  No one
-knows for sure.
+Inside an Ankheg Lair~
+  Now, as you carefully enter the ankheg lair, you see corpses and pieces
+of corpses strewn everywhere.  Terrible things have happened to the poor
+victims of these terrible creatures.  
 ~
 0 1 0
 D1
@@ -1906,9 +1874,9 @@ D2
 S
 #10746
 A Freshly Dug Tunnel~
-  This tunnel looks very fresh, although you do not see many Ankheg.  You
-get a strange odor of "old" death, very old death.  Something down here
-smells like a tomb and you don't like it one bit.
+  This tunnel looks very fresh, although you do not see many ankhegs. 
+You get a strange odor of "old" death, very old death.  Something down
+here smells like a tomb.
 ~
 0 1 0
 D2
@@ -1921,10 +1889,10 @@ D1
 0 0 10747
 S
 #10747
-Marble In The Tunnel~
-  As you walk down the long tunnel you notice something shimmer on the
+Marble in the Tunnel~
+  As you walk down a long tunnel you notice something shimmer on the
 walls.  As you take a better look, you can tell that it is actually
-marble laced with fine gold.  What the...?  As you walk further, the
+marble, laced with fine gold.  What the...?  As you walk further, the
 marble seems to show up more often.  The stench of old death lingers
 throughout the tunnel.
 ~
@@ -1940,11 +1908,11 @@ D3
 S
 #10748
 Marble Tunnels~
-  Now the marble in the tunnels seems to be very frequent.  All around
-there is beautiful marble.  Stunning!  You wonder what all this could be
-for and where were they digging to?   You have a small idea that they may
-have disturbed the crypt of some old king, due to the fact that a
-terrible stench of death permeates the tunnel. 
+  Here the marble in the tunnels seems to be very frequent.  All around
+there is beautiful marble.  Stunning!  Who dug this, and what were they
+digging to?  A terrible stench of death permeates the tunnel, but of
+ancient, dusty skeletons or mummies, not fresh bloody meat or even
+rotting bodies. 
 ~
 0 1 0
 D0
@@ -1957,10 +1925,10 @@ D3
 0 0 10747
 S
 #10749
-Break Through~
+Breakthrough~
   As you walk through the now almost all marble-walled tunnel, you spot
-something in the distance.  As you walk closer, you find that the Ankhegs
-did in fact dig up an old crypt.
+something in the distance.  It looks like the ankhegs - or someone -
+managed to dig up an old crypt.
 ~
 0 1 0
 D2
@@ -1974,12 +1942,12 @@ D0
 S
 #10750
 The Crypt~
-  Glancing about, you notice the large stone tomb covered in glowing
-runes.  On the walls torches burn with an eternal sickly green light. 
-Though the Ankhegs burrowed in, it appears they didn't stay long because,
-aside from their hole, the crypt appears undisturbed.  To your disbelief,
-the way north has been blocked by fallen rocks, probably by an earthquake
-that occurred years ago.
+  You notice here a large stone tomb covered in glowing runes.  On the
+walls torches burn with an eternal sickly green light.  Though the
+ankhegs burrowed in, it appears they didn't stay long because, aside from
+their hole, the crypt appears undisturbed.  There is a passage north, but
+it has been blocked by fallen rocks, probably by an earthquake that
+occurred years ago.
 ~
 0 0 0
 D2
@@ -2017,8 +1985,8 @@ S
 10677 1 1100 900 1150 950
 10678 1 1100 700 1150 750
 10679 1 900 700 950 750
-10680 1 1000 600 1050 650
-10681 1 1000 600 1050 650
+10680 1 1052 615 1102 665
+10681 1 1019 533 1069 583
 10682 1 1100 500 1150 550
 10683 1 1200 400 1250 450
 10684 1 1200 600 1250 650
@@ -2039,9 +2007,9 @@ S
 10699 1 700 700 750 750
 10700 1 500 700 550 750
 10701 1 500 900 550 950
-10702 1 600 800 650 850
-10703 1 600 1000 650 1050
-10704 1 800 1000 850 1050
+10702 1 667 842 717 892
+10703 1 667 1000 717 1050
+10704 1 799 1000 849 1050
 10705 1 600 1200 650 1250
 10706 1 600 1000 650 1050
 10707 1 600 800 650 850
