@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:13 $
+*  $Revision: 1.28 $
  */
 
 #include "system.h"
@@ -52,7 +52,7 @@ sstring_t& sstring_t::operator=(const sstring_t& src)
 
 sstring_t& sstring_t::operator=(const XMLCh* src)
 {
-    if(NULL != src)
+    if(NULL != src && XMLString::stringLen(src))
     {
 	XMLTranscode	str(src);
 	string::operator=(str.c_str());
