@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/09/24 04:49:00 $
-*  $Revision: 1.83 $
+*  $Date: 1996/11/30 06:02:02 $
+*  $Revision: 1.84 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3414,7 +3414,33 @@ static void show_room_zone(int rnum, struct room_data *rp, void* data)
     print_room(rnum, rp, srzs->sb);
 }
 
-void do_show(struct char_data *ch, char *argument, int cmd)
+
+void show_room_errors(int rnum, room_data *rp, void* data)
+{
+    string_block *sb = (string_block *) data;
+    struct room_direction_data *exitp;
+    int i;
+
+    for (i = 0; i < 6; i++)
+    {
+	if ((exitp = EXIT(rp, i)))
+	{
+	    if (real_roomp(exitp->to_room) == NULL)
+		sb->printf("  %d: invalid exit to room %d.\n\r",
+			   rp->number, exitp->to_room);
+	    if (exitp->key > 0 && real_object(exitp->key) < 0)
+		sb->printf("  %d: missing key object %d.\n\r",
+			   rp->number, exitp->key);
+	}
+    }
+
+    if (rp->tele_time > 0 && real_roomp(rp->tele_targ) < 0)
+	sb->printf("  %d: invalid teleport target %d.\n\r",
+		   rp->number, rp->tele_targ);
+}
+
+
+void do_show(char_data *ch, char *argument, int cmd)
 {
     int	zone;
     char buf[MAX_STRING_LENGTH], zonenum[MAX_INPUT_LENGTH];
@@ -3521,11 +3547,20 @@ void do_show(struct char_data *ch, char *argument, int cmd)
 		srzs.blank = 0;
 	    }
 	}
-    } else {
+
+    }
+    else if (is_abbrev(buf, "errors"))
+    {
+	sb.printf("Room Errors\n\r-----------\n\r");
+	room_iterate(show_room_errors, &sb);
+    }
+    else
+    {
 	sb.append("Usage:\n\r"
 		  "  show zones\n\r"
 		  "  show (objects|mobiles|scripts) (zone#|name)\n\r"
-		  "  show rooms (zone#|death|private)\n\r");
+		  "  show rooms (zone#|death|private)\n\r"
+                  "  show errors\n\r");
     }
     sb.page_string(ch);
 }
