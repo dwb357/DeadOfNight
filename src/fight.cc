@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/06 22:07:46 $
-*  $Revision: 1.73 $
+*  $Date: 1996/04/07 08:30:41 $
+*  $Revision: 1.74 $
 */
 
 #include "config.h"
@@ -3346,6 +3346,10 @@ struct char_data *FindVictim(struct char_data *ch)
 	if (IS_SET(ch->mob_act, ACT_WIMPY) && !AWAKE(tmp_ch))
 	    return tmp_ch;
 
+	/* pick whoever's hitting us */
+	if (tmp_ch->fighting == ch->myIdent)
+	    return tmp_ch;
+	
 	/* set up vals for our victim to compare to
 	   others in the room */
 	tmp_total = 0;
