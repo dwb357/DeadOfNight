@@ -19,12 +19,12 @@ D5
 S
 #101
 Valhalla~
-  This is the huge Hall of Valhalla, where the Gods rule supreme.
-The cavernous building stretches infinitely in all directions except
-up, which returns you to Asgard, and down, which takes you to the
-Market Square. 
+  This is the huge Hall of Valhalla, where the Gods rule supreme. The
+cavernous building stretches infinitely in all directions except up,
+which returns you to Asgard, and down, which takes you to the Market
+Square. 
 ~
-8 8 0
+8 584 0
 D0
 ~
 ~
@@ -41,22 +41,21 @@ S
 #102
 Immortal Hall of Rules~
 RULES FOR IMMORTALS
-  1.  Do not aid mortals except in the execution of your duties: i.e.
-no passing out experience, gold, items, information, or other help
-unless it is part of a reimbursal, quest, or other appropriate
-activity.  This includes aid to YOUR characters as well as to other
-players.
-  2.  Do not interfere with mortals so as to harm them, to piss them
-off, or in any other way take away from their fun.  If you are not
-qualified to deal with problem mortals, get someone who is, don't
-botch an attempt at raw justice.
-  3.  Your mortal characters are still you.  What you do with them is
-not to be separated from what you do with your immort.  Do not pass
-out exp like candy by allowing others to follow you.  A little aid in
-recovering from death, or getting up to 5th level is ok.  This is not
-a popularity contest.
+  1.  Do not aid mortals except in the execution of your duties: i.e. no
+passing out experience, gold, items, information, or other help unless it
+is part of a reimbursal, quest, or other appropriate activity.  This
+includes aid to YOUR characters as well as to other players.
+  2.  Do not interfere with mortals so as to harm them, to piss them off,
+or in any other way take away from their fun.  If you are not qualified
+to deal with problem mortals, get someone who is, don't botch an attempt
+at raw justice.
+  3.  Your mortal characters are still you.  What you do with them is not
+to be separated from what you do with your immort.  Do not pass out exp
+like candy by allowing others to follow you.  A little aid in recovering
+from death, or getting up to 5th level is ok.  This is not a popularity
+contest.
 ~
-8 2 0
+8 578 0
 D4
 ~
 ~
@@ -69,25 +68,24 @@ S
 #103
 Immortal Hall of Rules~
 RULES FOR IMMORTALS
-  4.  Reimbursal is to be conducted only by 53rd and higher level
-gods. Do not pass out slews of limited gear.  Do not pass out millions
-of experience unless you are darn sure you know they deserve it.
-People with 0 gold likely died or ran out of rent, and probably don't
-merit a reimbursal.  People who lose link in battle or hit death traps
-are not entitled to a reimbursal.  You may, however, show partial
-mercy in these situations; use JUDGEMENT.  If you catch people lying
-to you during reimbursal show them no mercy, and notify a higher
-authority immediately.
-  5.  Quests may be run by any god, but be reasonable in the rewards
-you hand out.  Examples of excessive prizes are levels, limited items,
+  4.  Reimbursal is to be conducted only by 53rd and higher level gods.
+Do not pass out slews of limited gear.  Do not pass out millions of
+experience unless you are darn sure you know they deserve it. People with
+0 gold likely died or ran out of rent, and probably don't merit a
+reimbursal.  People who lose link in battle or hit death traps are not
+entitled to a reimbursal.  You may, however, show partial mercy in these
+situations; use JUDGEMENT.  If you catch people lying to you during
+reimbursal show them no mercy, and notify a higher authority immediately.
+  5.  Quests may be run by any god, but be reasonable in the rewards you
+hand out.  Examples of excessive prizes are levels, limited items,
 privileged information, and increased ability scores.  Note that this
-list is not exhaustive.  CONSULT WITH A GREATER GOD ON THE PROPER
-PRIZES TO AWARD!!!
+list is not exhaustive.  CONSULT WITH A GREATER GOD ON THE PROPER PRIZES
+TO AWARD!!!
   6.  Please note the listed responsibilities for immortals of your
 specific rank.  Executing these well, and displaying maturity and
 trustworthiness are the best ways to get promoted on this mud.
 ~
-8 2 0
+8 578 0
 D4
 ~
 ~
@@ -100,20 +98,19 @@ S
 #104
 Immortal Hall of Rules~
 RULES FOR IMMORTALS
-  7.  It is impossible to anticipate every situation you may face; if
-you have a question about the rules or are unsure what your actions
-should be, ask any greater god.  LESSER GODS (levels 51-55) You are in
-charge of leading the mud.  When things get out of hand, use your
-influence to calm people down. Settle disputes between players.
-Answer questions people have about the mud (within reason).  Work on
-creating your area, and learn about those parts of the mud you didn't
-see as a mortal.  Contact a higher level immortal for problems with
-players that are beyond your ability to solve.  You are the mainstay
-of the immortal force here on the mud.  Reimburse players who suffered
-loss through the fault of the mud, and punish players who violate the
-rules.  Show the ropes to newer gods.
+  7.  It is impossible to anticipate every situation you may face; if you
+have a question about the rules or are unsure what your actions should
+be, ask any greater god.  LESSER GODS (levels 51-55) You are in charge of
+leading the mud.  When things get out of hand, use your influence to calm
+people down. Settle disputes between players. Answer questions people
+have about the mud (within reason).  Work on creating your area, and
+learn about those parts of the mud you didn't see as a mortal.  Contact a
+higher level immortal for problems with players that are beyond your
+ability to solve.  You are the mainstay of the immortal force here on the
+mud.  Reimburse players who suffered loss through the fault of the mud,
+and punish players who violate the rules.  Show the ropes to newer gods.
 ~
-8 2 0
+8 578 0
 D4
 ~
 ~
@@ -127,14 +124,14 @@ S
 Immortal Hall of Rules ~
 DUTIES FOR IMMORTALS GREATER GODS (levels 56-58) 
   You have extensive experience as immortals on the mud, and therefore
-also have greater responsibilities.  Settle troublesome disputes
-between players.  Make the calls on tougher reimbursals, and handle
-tricky players.  Use SNOOP to keep an eye on mortals.  Assist the
-implementors and the other gods by promulgating and explaining policy.
-Use advanced powers to aid other gods in the execution of their
-duties.  Do "behind the scenes" work on the code.
+also have greater responsibilities.  Settle troublesome disputes between
+players.  Make the calls on tougher reimbursals, and handle tricky
+players.  Use SNOOP to keep an eye on mortals.  Assist the implementors
+and the other gods by promulgating and explaining policy. Use advanced
+powers to aid other gods in the execution of their duties.  Do "behind
+the scenes" work on the code.
 ~
-8 2 0
+8 578 0
 D4
 ~
 ~
@@ -148,21 +145,18 @@ S
 Immortal Hall of Rules~
   DUTIES FOR IMMORTALS 
 ~
-8 2 0
+8 578 0
 D5
 ~
 ~
 0 -1 105
 S
-#MOBILES
-#OBJECTS
 #ZONE
 #100
 Immortal Asgard~
 299 20 2
-X 0 403 100
-O 0 403 99 100		Immortal Board
-L 0 495 9999		limit quest tokens (1)
-L 0 496 9999		limit quest tokens (5)
+X 0     403     100
+O 0     403     99     100    Immortal Board
+L 0     495     9999          limit quest tokens (1)
+L 0     496     9999          limit quest tokens (5)
 S
-#SHOPS

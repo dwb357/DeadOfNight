@@ -1,3 +1,23 @@
+#MOBILES
+#0
+tormentor~
+the Tormentor~
+The Tormentor stands here.
+~
+He sneers at you.
+~
+0 0 -1000 A 3
+50 -20 -20 2000 6d6+30
+10000 500000
+-1 -1 1
+P
+tormentor
+S
+
+~
+F
+
+~
 #ROOMS
 #0
 Void~
@@ -28,7 +48,7 @@ Hell~
   You can feel a very warm heat radiating from all directions in this
 resting place of the damned! 
 ~
-0 72 0
+0 1065672 0
 D0
 ~
 ~
@@ -74,10 +94,8 @@ S
 #5
 Portal of Creation~
   Welcome to the MUD!  May you become a great hero in this strange and
-wonderful land!  Watch your back and have fun. 
-
-For those of you new to this land, please take a moment and go UP to the
-school.
+wonderful land!  Watch your back and have fun.   For those of you new to
+this land, please take a moment and go UP to the school.
 ~
 19 524924 0
 D4
@@ -106,25 +124,9 @@ lycanthrope, half-elf, or half-orc
 P
 womb
 S
-#MOBILES
-#0
-tormentor~
-the Tormentor~
-The Tormentor stands here.
-~
-He sneers at you.
-~
-0 0 -1000 A 3
-50 -20 -20 2000 6d6+30
-10000 500000
-8 8 1
-P
-tormentor
-#OBJECTS
 #ZONE
 #1
 System Rooms~
 99 0 1
-M 0 0 1 2              ; Tormentor
+M 0     0     1     2    ; Tormentor
 S
-#SHOPS
