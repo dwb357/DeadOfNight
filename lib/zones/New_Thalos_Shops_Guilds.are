@@ -2977,8 +2977,8 @@ door~
 S
 #1876
 Outside the Northern Gate of New Thalos~
-  You stand outside the gate of New Thalos.  The city lies to the
-south, and wilderness to the north. 
+  You stand outside the gate of New Thalos.  The city lies to the south,
+and wilderness to the north. 
 ~
 61 0 1
 D0
@@ -2988,12 +2988,12 @@ D0
 D2
 ~
 ~
-0 -1 1622
+64 -1 1622
 S
 #1877
 Outside the Eastern Gate of New Thalos~
-  You stand outside the protective walls of the city.  The massive
-iron gate sits to the west and the unknown awaits you eastward. 
+  You stand outside the protective walls of the city.  The massive iron
+gate sits to the west and the unknown awaits you eastward. 
 ~
 61 0 1
 D1
@@ -3007,18 +3007,18 @@ D2
 D3
 ~
 ~
-0 -1 1631
+64 -1 1631
 S
 #1878
 Outside the West Gate of New Thalos~
-  You stand outside the city walls, the iron gate to the east.
-The city lies in that direction and the road to Midgaard lies west. 
+  You stand outside the city walls, the iron gate to the east. The city
+lies in that direction and the road to Midgaard lies west. 
 ~
 61 0 1
 D1
 ~
 gate~
-1 1551 1623
+65 1551 1623
 D3
 ~
 ~

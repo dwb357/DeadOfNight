@@ -1334,10 +1334,6 @@ D1
 ~
 ~
 0 -1 1210
-*D3
-*~
-*~
-*0 -1 1191
 D4
 ~
 ~
@@ -1383,11 +1379,6 @@ the entrance hall.  There is a small sign on the counter. You notice the
 faint outline of a hatch in the ceiling.
 ~
 19 524924 0
-*D4
-*You just barely see the outline of a hatch in the ceiling.
-*~
-*the hatch~
-*15 7636 7659
 D5
 ~
 ~
@@ -1808,9 +1799,9 @@ D4
 S
 #1236
 Inside the West Gate of Midgaard~
-  You are by two small towers that have been built into the city
-wall and connected with a footbridge across the heavy wooden gate.
-Main Street leads east and Wall Road leads south from here. 
+  You are by two small towers that have been built into the city wall and
+connected with a footbridge across the heavy wooden gate. Main Street
+leads east and Wall Road leads south from here. 
 ~
 19 524296 1
 D1
@@ -1824,7 +1815,7 @@ D2
 D3
 ~
 ~
-0 -1 1248
+65 -1 1248
 S
 #1237
 Inside the East Gate of Midgaard~
@@ -1836,7 +1827,7 @@ leads west from here.
 D1
 ~
 ~
-0 -1 1249
+65 -1 1249
 D3
 ~
 ~
@@ -1997,15 +1988,15 @@ D2
 S
 #1248
 Outside the West Gate of Midgaard~
-  You are by two small towers that have been built into the city wall
-and connected with a footbridge across the heavy wooden gate.  To the
-west you can see the edge of a big forest.
+  You are by two small towers that have been built into the city wall and
+connected with a footbridge across the heavy wooden gate.  To the west
+you can see the edge of a big forest.
 ~
 19 0 1
 D1
 ~
 ~
-0 -1 1236
+65 -1 1236
 D3
 ~
 ~
@@ -2013,10 +2004,9 @@ D3
 S
 #1249
 Outside the East Gate of Midgaard~
-  You are by two small towers that have been built into the city
-wall and connected with a footbridge across the heavy wooden gate.
-To the east the plains stretch out in the distance.  A small path
-leads north 
+  You are by two small towers that have been built into the city wall and
+connected with a footbridge across the heavy wooden gate. To the east the
+plains stretch out in the distance.  A small path leads north 
 ~
 19 0 1
 D1
@@ -2026,7 +2016,7 @@ D1
 D3
 ~
 ~
-0 -1 1237
+65 -1 1237
 S
 #1250
 By the Temple Altar~

@@ -780,18 +780,18 @@ L
 #3200
 Southern Entrance to the Gypsy Village~
   The trail you have been following has become a small road.  It is
-basically a wide path with deep ruts carved into it from constant
-wagon travel.  To the north, you see a small village, made up partly
-of small buildings and partly of wagon caravans.  The worn road seems
-to run straight through the valley village, and continues past it.
-There is a set of makeshift gates marking the official entrance, with
-a small sign posted on them. 
+basically a wide path with deep ruts carved into it from constant wagon
+travel.  To the north, you see a small village, made up partly of small
+buildings and partly of wagon caravans.  The worn road seems to run
+straight through the valley village, and continues past it. There is a
+set of makeshift gates marking the official entrance, with a small sign
+posted on them. 
 ~
 67 4 0
 D0
 ~
 gates gate~
-1 0 3201
+65 0 3201
 D2
 ~
 ~
@@ -805,9 +805,9 @@ sign~
 S
 #3201
 Gypsy Trail~
-  You are standing on the southern end of the Gypsy Trail.  To the
-south, you see the small, makeshift gates marking the village entrance,
-and the Gypsy Trail continues to the north. 
+  You are standing on the southern end of the Gypsy Trail.  To the south,
+you see the small, makeshift gates marking the village entrance, and the
+Gypsy Trail continues to the north. 
 ~
 67 0 1
 D0
@@ -817,7 +817,7 @@ D0
 D2
 ~
 gates gate~
-1 0 3200
+65 0 3200
 S
 #3202
 Gypsy Trail~

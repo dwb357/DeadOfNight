@@ -1061,11 +1061,11 @@ D3
 S
 #1610
 The Common Square~
-  People pass by talking to each other, or rest their weary bones
-on this grassy field.  You can hear faint sounds of the river to the
-south of you as it passes through the city.  Ishtar drive heads east
-and west from here and the medinais to the north.  South lies the
-Ishtar River bridge and the southern gate. 
+  People pass by talking to each other, or rest their weary bones on this
+grassy field.  You can hear faint sounds of the river to the south of you
+as it passes through the city.  Ishtar drive heads east and west from
+here and the medinais to the north.  South lies the Ishtar River bridge
+and the southern gate. 
 ~
 26 524288 1
 D0
@@ -1090,15 +1090,15 @@ S
 #1611
 Outside the Southern Gate of New Thalos~
   You see before you the expanse of the Great Easter Desert.  You have
-heard many tales of the Great Pyramid, the Lost city of Thalos and
-the friendly brass dragon the lies under the desert.  To the south
-lies the desert and the city of New Thalos is to the north. 
+heard many tales of the Great Pyramid, the Lost city of Thalos and the
+friendly brass dragon the lies under the desert.  To the south lies the
+desert and the city of New Thalos is to the north. 
 ~
 26 524292 1
 D0
 ~
 gate~
-1 1701 1613
+65 1701 1613
 D2
 ~
 ~
@@ -1126,11 +1126,11 @@ D5
 S
 #1613
 Inside the South Gate of New Thalos~
-  Two large stone towers rise up to greet you with the massive iron
-gate swinging on ornately crafted hinges and emblazoned with the
-crest of New Thalos.  The makers of the city spared no expense in
-rebuilding the defenses or their home.  The Ishtar River bridge lies
-to the north and wilderness to the south. 
+  Two large stone towers rise up to greet you with the massive iron gate
+swinging on ornately crafted hinges and emblazoned with the crest of New
+Thalos.  The makers of the city spared no expense in rebuilding the
+defenses or their home.  The Ishtar River bridge lies to the north and
+wilderness to the south. 
 ~
 26 524288 1
 D0
@@ -1140,7 +1140,7 @@ D0
 D2
 ~
 gate~
-1 1701 1611
+65 1701 1611
 S
 #1614
 The Northwestern Market Square~
@@ -1321,18 +1321,17 @@ D2
 S
 #1622
 Inside the Northern Gate of New Thalos~
-  Two large stone towers rise up to greet you with a massive iron
-gate swinging between on ornately crafted hinges and emblazoned with
-the crest of New Thalos.  The makers of this city spared no costs
-in rebuilding the defenses of their home.  Sultan's Walk runs to the
-south and the Casbah stretches out east and west.  To the north lay
-wilderness. 
+  Two large stone towers rise up to greet you with a massive iron gate
+swinging between on ornately crafted hinges and emblazoned with the crest
+of New Thalos.  The makers of this city spared no costs in rebuilding the
+defenses of their home.  Sultan's Walk runs to the south and the Casbah
+stretches out east and west.  To the north lay wilderness. 
 ~
 26 524288 0
 D0
 ~
 gate~
-1 1701 1876
+65 1701 1876
 D1
 ~
 ~
@@ -1348,12 +1347,12 @@ D3
 S
 #1623
 Inside the West Gate of New Thalos~
-  Two large stone towers embedded in the wall loom over you.
-The massive iron gate, emblazoned with the crest of New Thalos, swings
-easily on four ornately crafted hinges.  It is obvious the makers of
-this city spared no expense in protecting their home.  Main street
-heads towards the market eastward and the wilderness beckons from
-the west. To the south lies the entrance the warriors guild. 
+  Two large stone towers embedded in the wall loom over you. The massive
+iron gate, emblazoned with the crest of New Thalos, swings easily on four
+ornately crafted hinges.  It is obvious the makers of this city spared no
+expense in protecting their home.  Main street heads towards the market
+eastward and the wilderness beckons from the west. To the south lies the
+entrance the warriors guild. 
 ~
 26 524288 1
 D1
@@ -1367,7 +1366,7 @@ D2
 D3
 ~
 gate~
-1 1701 1878
+65 1701 1878
 S
 #1624
 West Main Street~
@@ -1539,12 +1538,12 @@ D3
 S
 #1631
 Inside the Eastern Gate of New Thalos~
-  Two large stone towers imbedded in the wall loom over you.
-The massive iron gate, emblazoned with the crest of New Thalos, swings
-easily on four ornately crafted hinges.  It is obvious the makers of
-this city spared no expense in protecting their home.  Main street
-heads towards the market westward and the wilderness beckons from
-the east. To the north lies the entrance to the mages guild. 
+  Two large stone towers imbedded in the wall loom over you. The massive
+iron gate, emblazoned with the crest of New Thalos, swings easily on four
+ornately crafted hinges.  It is obvious the makers of this city spared no
+expense in protecting their home.  Main street heads towards the market
+westward and the wilderness beckons from the east. To the north lies the
+entrance to the mages guild. 
 ~
 26 524288 1
 D0
@@ -1554,7 +1553,7 @@ D0
 D1
 ~
 gate~
-1 1701 1877
+65 1701 1877
 D3
 ~
 ~

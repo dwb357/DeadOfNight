@@ -8,21 +8,34 @@ This creature looks absolutely ferocious.  Blood hangs from its teeth,
 onto its matted fur.  It looks to be a giant polar bear, though much more
 fierce and deadly.
 ~
-4489320 33817092 -1000 A 5
-85 -59 -59 80d8+4518 8d8+44
+4489320 33817092 -1000 A 7
+85 -20 -20 85d8+5112 9d8+45
 -1 0 0 13
 7 7 3 647280 2 128
+S
+
+~
+F
+
+~
 #10102
 kodiak cub bear~
 a kodiak bear~
-A large ferocious bear is here, ready to attack!~
+A large ferocious bear is here, ready to attack!
+~
 This large bear stands 8' tall when on all fours.  It's huge paws look to
 be forbidable, and quite lethal.  Blood drips from its huge teeth.
 ~
-295016 33817088 -1000 A 5
-75 -54 -54 75d8+3960 8d8+39
+295016 33817088 -1000 A 6
+75 -20 -20 75d8+3960 8d8+39
 -1 0 0 13
 7 7 3 57458 0 128
+S
+
+~
+F
+
+~
 #10103
 great kodiak bear~
 a kodiak bear~
@@ -32,21 +45,34 @@ This mammoth creature looks to be the lord of the kodiak.  He stands a
 full 20 feet tall when on all four, and looks to be a viscous monster. 
 You ought to think twice about tangling with this beast!
 ~
-33849386 33817092 -1000 A 5
-100 -79 -79 100d8+7115 10d8+55
+33849386 33817092 -1000 A 7
+100 -20 -20 100d8+7115 10d8+55
 -1 0 0 13
 7 7 3 196608 584730 128
+S
+
+~
+F
+
+~
 #10104
 bone rabbit~
 a bone rabbit~
-A skeletal looking giant rabbit stands here, ready to attack!~
+A skeletal looking giant rabbit stands here, ready to attack!
+~
 This rabbit is absolutley huge.  Standing nearly 15' tall, it looks as
 though this would be indeed a fierce foe.
 ~
-295016 262656 -1000 A 5
-65 -44 -44 65d8+2954 7d8+34
+295016 262656 -1000 A 6
+65 -20 -20 65d8+2954 7d8+34
 -1 0 0 14
 7 7 3 27656 2 128
+S
+
+~
+F
+
+~
 #10105
 bone fox~
 a bone fox~
@@ -55,10 +81,16 @@ A skeletal fox is here, ready to kill!
 This fox is enormous.  He looks fierce and may well shred you to ribbons
 if he so wishes.
 ~
-295016 262656 -1000 A 5
-70 -49 -49 70d8+3439 7d8+39
+295016 262656 -1000 A 6
+70 -20 -20 70d8+3439 7d8+39
 -1 0 0 13
 7 7 0
+S
+
+~
+F
+
+~
 #10106
 bone wolf~
 a bone wolf~
@@ -67,10 +99,16 @@ A skeletal wolf stands here waiting to kill.
 This wolf is huge, towering over you.  You think maybe you should leave
 it alone for your own safety.
 ~
-295016 262656 -1000 A 5
-75 -54 -54 75d8+3960 8d8+39
+295016 262656 -1000 A 6
+75 -20 -20 75d8+3960 8d8+39
 -1 0 0 13
 7 7 3 229408 27650 128
+S
+
+~
+F
+
+~
 #10107
 shaitan madman~
 Shaitan, the madman~
@@ -80,12 +118,18 @@ This man looks to be absolutely insane.  You doubt he cares much for
 himself, judging by some obviously self inflicted scars and the absent
 look in his eyes.
 ~
-294954 1074004480 -1000 A 5
-75 -54 -54 75d8+3960 8d8+39
+294954 1074004480 -1000 A 6
+75 -20 -20 75d8+3960 8d8+39
 -1 0 0 1
 7 7 4 142 7168 0
 P
 generic_psi
+S
+
+~
+F
+
+~
 #OBJECTS
 #10101
 kodiak fur cloak~

@@ -472,7 +472,7 @@ L
 #10422
 amulet auchindoun~
 amulet~
-A Small crest, cracked and beaten by time, lays here in the dust.
+A Small crest, cracked and beaten by time, lies here in the dust.
 ~
 use~
 11 33554496 18436 1073741832
@@ -509,7 +509,7 @@ You see a small green and gold speckled potion.
 use~
 10 33554432 16385 0
 35 56 100 39
-2 100000 10000
+2 100000 100000
 L
 20
 #10425

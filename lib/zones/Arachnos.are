@@ -499,11 +499,11 @@ An iron sceptre lies on the ground.
 #ROOMS
 #4050
 Webbed Entrance~
-  Sticky, sticky, sticky!  The ground is cluttered with leaves,
-decayed remains of webbed crickets, beetle, rats, dogs (?  ), and
-even humans. You begin to wonder about what lies ahead.  The air is
-damp here, and even the little light that shines through the canopy
-seems absorbed into the webbing. 
+  Sticky, sticky, sticky!  The ground is cluttered with leaves, decayed
+remains of webbed crickets, beetle, rats, dogs (?  ), and even humans.
+You begin to wonder about what lies ahead.  The air is damp here, and
+even the little light that shines through the canopy seems absorbed into
+the webbing. 
 ~
 72 4 3
 D0
@@ -517,10 +517,9 @@ D2
 S
 #4051
 Webbed Passage~
-  You find that footing here is very good, almost too good.
-The limbs are coated with cobwebs and seem unusually strong for tree
-branches. Paths lead in four directions.  The eastward path goes down
-a bit. 
+  You find that footing here is very good, almost too good. The limbs are
+coated with cobwebs and seem unusually strong for tree branches. Paths
+lead in four directions.  The eastward path goes down a bit. 
 ~
 72 0 2
 D0
@@ -569,9 +568,9 @@ D2
 S
 #4054
 Beneath the Busy Path~
-  You here the sounds of crawling arachnids above.  The rhythms of
-the footsteps suggest a primitive order in there movement.  The light
-seems brighter upwards. 
+  You here the sounds of crawling arachnids above.  The rhythms of the
+footsteps suggest a primitive order in there movement.  The light seems
+brighter upwards. 
 ~
 72 0 2
 D3

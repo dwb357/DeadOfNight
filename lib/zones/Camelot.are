@@ -381,12 +381,12 @@ L
 #ROOMS
 #6650
 Outside Camelot~
-  The King's Road has its western terminus here just north of a
-glorious castle.  High, unbreached walls of granite and majestic
-towers of gold characterize this imposing fortress, which can only
-be the legendary Camelot.  A stout drawbridge, down at the moment,
-offers entrance to the gate house, where you see occasional flashes
-of Arthur's white and gold liveried guards. 
+  The King's Road has its western terminus here just north of a glorious
+castle.  High, unbreached walls of granite and majestic towers of gold
+characterize this imposing fortress, which can only be the legendary
+Camelot.  A stout drawbridge, down at the moment, offers entrance to the
+gate house, where you see occasional flashes of Arthur's white and gold
+liveried guards. 
 ~
 43 0 2
 D1
@@ -412,10 +412,10 @@ D1
 S
 #6652
 The Gatehouse~
-  This solid stone building meets all visitors as they arrive and
-depart noble Camelot.  A great iron portcullis is suspended overhead,
-ready to drop and deny ingress to the enemies of the king, but surely
-no-one would desire as an enemy the good king, Arthur! 
+  This solid stone building meets all visitors as they arrive and depart
+noble Camelot.  A great iron portcullis is suspended overhead, ready to
+drop and deny ingress to the enemies of the king, but surely no-one would
+desire as an enemy the good king, Arthur! 
 ~
 43 8 0
 D0
@@ -429,7 +429,7 @@ D1
 D2
 ~
 ~
-0 -1 6654
+64 -1 6654
 D3
 ~
 ~

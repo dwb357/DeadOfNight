@@ -311,9 +311,9 @@ L
 #ROOMS
 #5300
 Entrance to the Guild of Antipaladins~
-  This room is eerily quiet, as if the only occupants of the region
-moved about only with deathly silence!  Walls of black marble surround
-you on every side except for the south. 
+  This room is eerily quiet, as if the only occupants of the region moved
+about only with deathly silence!  Walls of black marble surround you on
+every side except for the south. 
 ~
 45 584 0
 D2
@@ -327,12 +327,12 @@ D4
 S
 #5301
 Hall of Evil~
-  You are in a dark and mysterious hallway that literally emanates
-evil from every direction.  For some reason, almost no sounds are
-audible... you know that this place can't really be empty.  The air
-has an uncomfortable chill. 
+  You are in a dark and mysterious hallway that literally emanates evil
+from every direction.  For some reason, almost no sounds are audible...
+you know that this place can't really be empty.  The air has an
+uncomfortable chill. 
 ~
-45 584 0
+45 1608 0
 D0
 ~
 ~
@@ -352,12 +352,12 @@ D3
 S
 #5302
 Hall of Evil~
-  You are in a dark and mysterious hallway that literally emanates
-evil from every direction.  For some reason, almost no sounds are
-audible... you know that this place can't really be empty.  The air
-has an uncomfortable chill. 
+  You are in a dark and mysterious hallway that literally emanates evil
+from every direction.  For some reason, almost no sounds are audible...
+you know that this place can't really be empty.  The air has an
+uncomfortable chill. 
 ~
-45 584 0
+45 1608 0
 D0
 ~
 ~
@@ -377,12 +377,12 @@ D3
 S
 #5303
 Hall of Evil~
-  You are in a dark and mysterious hallway that literally emanates
-evil from every direction.  For some reason, almost no sounds are
-audible... you know that this place can't really be empty.  The air
-has an uncomfortable chill. 
+  You are in a dark and mysterious hallway that literally emanates evil
+from every direction.  For some reason, almost no sounds are audible...
+you know that this place can't really be empty.  The air has an
+uncomfortable chill. 
 ~
-45 584 0
+45 1608 0
 D0
 ~
 ~
@@ -394,12 +394,12 @@ D2
 S
 #5304
 Hall of Evil~
-  You are in a dark and mysterious hallway that literally emanates
-evil from every direction.  For some reason, almost no sounds are
-audible... you know that this place can't really be empty.  The air
-has an uncomfortable chill. 
+  You are in a dark and mysterious hallway that literally emanates evil
+from every direction.  For some reason, almost no sounds are audible...
+you know that this place can't really be empty.  The air has an
+uncomfortable chill. 
 ~
-45 584 0
+45 1608 0
 D0
 ~
 ~
@@ -411,12 +411,12 @@ D1
 S
 #5305
 Hall of Evil~
-  You are in a dark and mysterious hallway that literally emanates
-evil from every direction.  For some reason, almost no sounds are
-audible... you know that this place can't really be empty.  The air
-has an uncomfortable chill. 
+  You are in a dark and mysterious hallway that literally emanates evil
+from every direction.  For some reason, almost no sounds are audible...
+you know that this place can't really be empty.  The air has an
+uncomfortable chill. 
 ~
-45 584 0
+45 1608 0
 D1
 ~
 ~
@@ -428,12 +428,12 @@ D3
 S
 #5306
 Hall of Evil~
-  You are in a dark and mysterious hallway that literally emanates
-evil from every direction.  For some reason, almost no sounds are
-audible... you know that this place can't really be empty.  The air
-has an uncomfortable chill. 
+  You are in a dark and mysterious hallway that literally emanates evil
+from every direction.  For some reason, almost no sounds are audible...
+you know that this place can't really be empty.  The air has an
+uncomfortable chill. 
 ~
-45 584 0
+45 1608 0
 D1
 ~
 door~
@@ -445,12 +445,12 @@ D3
 S
 #5307
 Chamber of the Grand Master~
-  This room is the home and office of the dreaded Grand Master of
-the order of Antipaladins.  A dull red glow with no apparent source
-really does not give enough illumination by which to see, but it
-helps to add to the atmosphere of dread. 
+  This room is the home and office of the dreaded Grand Master of the
+order of Antipaladins.  A dull red glow with no apparent source really
+does not give enough illumination by which to see, but it helps to add to
+the atmosphere of dread. 
 ~
-45 584 0
+45 585 0
 D3
 ~
 door~
@@ -476,9 +476,9 @@ secret~
 S
 #5309
 Room of Evil Recreation~
-  This chamber serves as a place for Antipaladins to come and have
-a good time.  Here they are not graded on the maliciousness of their
-kills, nor are they required to rape or pillage if they are tired. 
+  This chamber serves as a place for Antipaladins to come and have a good
+time.  Here they are not graded on the maliciousness of their kills, nor
+are they required to rape or pillage if they are tired. 
 ~
 45 584 0
 D3
@@ -488,9 +488,9 @@ D3
 S
 #5310
 Demon Pin~
-  The smell of death is overpowering here, and you get a general
-feeling of nausea, as if there were DEMONS nearby.  Uh-oh -- looks
-like you stumbled onto the official Antipaladin Demon Pin! 
+  The smell of death is overpowering here, and you get a general feeling
+of nausea, as if there were DEMONS nearby.  Uh-oh -- looks like you
+stumbled onto the official Antipaladin Demon Pin! 
 ~
 45 584 0
 D1
@@ -500,18 +500,18 @@ D1
 S
 #5311
 Room of Despair~
-  This room is well named, for you discover upon entering that it has
-no exits!  Looks like time to break out the old scroll of recall--
-I hope you brought one with you. 
+  This room is well named, for you discover upon entering that it has no
+exits!  Looks like time to break out the old scroll of recall-- I hope
+you brought one with you. 
 ~
 45 589 0
 S
 #5312
 Patrol Post~
-  The dutiful Antipaladin Patrol is based here, and takes its job
-very seriously.  They will exterminate any outsider they lay eyes
-on, including YOU!  Pictures cover the walls, with subject matter
-ranging from grizzly deaths to prolonged and painful torture. 
+  The dutiful Antipaladin Patrol is based here, and takes its job very
+seriously.  They will exterminate any outsider they lay eyes on,
+including YOU!  Pictures cover the walls, with subject matter ranging
+from grizzly deaths to prolonged and painful torture. 
 ~
 45 584 0
 D3
