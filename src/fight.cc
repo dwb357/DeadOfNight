@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/06/25 14:26:15 $
-*  $Revision: 1.235 $
+*  $Date: 2001/06/28 01:01:10 $
+*  $Revision: 1.236 $
 */
 
 #include "config.h"
@@ -2986,8 +2986,11 @@ int BrittleCheck(char_data *ch, int dam)
 			 OBJ_SHORT(obj));
 		MakeScrap(ch, obj, BLOW_DAMAGE);
 		if (ch->equipment[LOADED]&&
-		  0!=(obj=unequip_char(ch,LOADED)))
+		  0!=(obj=unequip_char(ch,LOADED))) {
+		    print_ch(ch, "%s falls out and onto the ground.\n\r",
+			OBJ_SHORT(obj));
 		    obj_to_room(obj,ch->in_room);
+		}
 		return(TRUE);
 	    }
 	}
@@ -3227,8 +3230,11 @@ void DamageAllStuff(char_data *ch, int dam_type)
 			0 != (obj = unequip_char(ch,LOADED)))
 			if (DamageOneItem(ch, dam_type, obj))
 		            MakeScrap(ch, obj, dam_type);
-			else
+			else {
+    			    act("$p falls to the ground.", TRUE, ch, obj,0, TO_CHAR);
+    			    act("$p falls to the ground.", TRUE, ch, obj,0, TO_ROOM);			    
 			    obj_to_room(obj,ch->in_room);
+			}
 		} else {
 		    log("hmm, really wierd!");
 		}
@@ -3478,8 +3484,11 @@ void DamageStuff(char_data *v, int type, int dam)
 	  0 != (obj = unequip_char(v,LOADED)))
 	    if (DamageOneItem(v, BLOW_DAMAGE, obj))
                 MakeScrap(v, obj, BLOW_DAMAGE);
-	    else
+	    else {
+    		act("$p falls to the ground.", TRUE, v, obj,0, TO_CHAR);
+    		act("$p falls to the ground.", TRUE, v, obj,0, TO_ROOM);
 	        obj_to_room(obj,v->in_room);
+	    }
     } 
 }
 
