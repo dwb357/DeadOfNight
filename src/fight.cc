@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/07/27 07:57:02 $
-*  $Revision: 1.266 $
+*  $Date: 2002/07/27 08:03:23 $
+*  $Revision: 1.267 $
 */
 
 #include "system.h"
@@ -382,7 +382,7 @@ void update_pos(char_data *victim ) {
         SET_POS(victim, POSITION_INCAP);
     else {
         suffering = false;
-        SET_POS(victim, POSITION_STUNNED);
+        SET_POS(victim, POSITION_INCAP);
     }
 
     if(suffering) {
@@ -783,7 +783,8 @@ void stop_fighting(char_data *ch) {
 
     update_pos(ch);
 
-    if(GET_POS(ch) != POSITION_DEAD)
+//  This seems wrong to me, but its the best i can come up with - Smith.
+    if(GET_POS(ch) > POSITION_INCAP)
         REMOVE_BIT(ch->mob_act, ACT_PATTACK);
 
     update_regens(ch, updateAll);
