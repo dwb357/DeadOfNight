@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 20:23:54 $
-*  $Revision: 1.151 $
+*  $Date: 1998/08/18 03:03:47 $
+*  $Revision: 1.152 $
 */
 
 #include "config.h"
@@ -931,7 +931,7 @@ void make_corpse(struct char_data *ch)
     }
   
     if(IsFeathered(ch) &&
-       ((misc = make_object(OBJ_FEATHERS, VIRTUAL))) != NULL) {
+       ((misc = make_object(OBJ_FEATHERS, VIRTUAL))) != NULL)
 	obj_to_obj(misc, corpse);
 
     corpse->type_flag = ITEM_CONTAINER;
