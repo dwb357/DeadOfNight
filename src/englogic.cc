@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/02/16 05:16:31 $
-*  $Revision: 1.25 $
+*  $Date: 1999/03/05 06:56:06 $
+*  $Revision: 1.26 $
 */
 
 #include "config.h"
@@ -677,8 +677,24 @@ int logic_geyser(char_data *ch, char_data *vict)
 
 int logic_drain_mana(char_data* ch, char_data* vict)
 {
-    double	need = (double) GET_MANA(ch) / (double) GET_MAX_MANA(ch);
+    double	need = (((double) (GET_MAX_MANA(ch) - GET_MANA(ch))) /
+			(double) GET_MAX_MANA(ch));
 
+    // less important if they don't use mana
+    if(!HasClass(vict, (CLASS_MAGIC_USER |
+			CLASS_CLERIC |
+			CLASS_PALADIN |
+			CLASS_DRUID |
+			CLASS_PSI |
+			CLASS_RANGER |
+			CLASS_SHIFTER)))
+	need /= 2.;
+
+    // don't bother if they don't have mana
+    if(GET_MANA(vict) < 50)
+	return 0;
+
+    // figure out how susceptible they are
     if(IsImmune(vict, IMM_PSIONIC))
 	return 0;
     else if(IsResist(vict, IMM_PSIONIC))
