@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/20 02:39:09 $
-*  $Revision: 1.25 $
+*  $Date: 1998/08/02 21:12:24 $
+*  $Revision: 1.26 $
 */
 
 #include "config.h"
@@ -17,6 +17,7 @@
 #include "utils.h"
 #include "occur.h"
 #include "handler.h"
+#include "spelltab.h"
 
 #include <stdarg.h>
 
@@ -164,11 +165,6 @@ void Dismount(struct char_data* ch, struct char_data*h, int pos)
     GET_POS(ch) = pos;
 }    
 
-struct spell_info* spell_by_number(int spellNo)
-{
-    return NULL;
-}
-
 struct char_data* pop_character(struct char_data* ch)
 {
     return NULL;
@@ -212,11 +208,6 @@ void path_kill(track_path* path)
 
 void stop_opponents(struct char_data* ch, int was_room)
 {
-}
-
-char* spell_name(int spellno)
-{
-    return "no named spells";
 }
 
 int next_pulse(int wait)
@@ -328,4 +319,14 @@ int print_ch(struct char_data* ch, const char* fmt, ...)
 
 void ClearHunt(struct char_data* ch)
 {
+}
+
+int SkillCap(struct char_data* ch, int sknum)
+{
+    return 100;
+}
+
+spell_info* spell_info::SpellByNumber(int iNumber)
+{
+    return 0;
 }
