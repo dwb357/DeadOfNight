@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:56 $
-*  $Revision: 1.31.2.1 $
+*  $Date: 2000/10/18 23:16:52 $
+*  $Revision: 1.32 $
 */
 #include "config.h"
 
@@ -397,8 +397,8 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 	    /*
 	     * Not enough exp to power the ring.
 	     */
-	    act("As you hold the $o up, nothing happens...",TRUE,ch,obj,NULL,TO_CHAR);
-	    act("As $N holds $S $o up, $s gets an unhappy look upon $m face.",TRUE,ch,obj,ch,TO_ROOM);
+	    act("As you hold the $p up, nothing happens...",TRUE,ch,targ,NULL,TO_CHAR);
+	    act("As $N holds $S $p up, $s gets an unhappy look upon $m face.",TRUE,ch,targ,ch,TO_ROOM);
 	    break;
 
 	case 1:
@@ -408,13 +408,13 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 	     */
 	    if(!IS_IMMORTAL(ch))
 		GET_EXP(ch)-=HERO_EXP_RESTORE;
-	    act("As you hold the $o up towards the heavens,",
-		TRUE,ch,obj,NULL,TO_CHAR);
+	    act("As you hold the $p up towards the heavens,",
+		TRUE,ch,targ,NULL,TO_CHAR);
 	    act("you feel drained of energy but then...",
-		TRUE,ch,obj,NULL,TO_CHAR);
+		TRUE,ch,targ,NULL,TO_CHAR);
 	    act("you feel a rush of power flow through you.",
 		TRUE,ch,obj,NULL,TO_CHAR);
-	    act("As $N holds $S $o up towards the sky, an aura of power forms about $m.",TRUE,ch,obj,ch,TO_ROOM);
+	    act("As $N holds $S $p up towards the sky, an aura of power forms about $m.",TRUE,ch,targ,ch,TO_ROOM);
 
 	    GET_MANA(ch)=GET_MAX_MANA(ch);
 	    GET_HIT(ch)=GET_MAX_HIT(ch);
