@@ -5,8 +5,8 @@
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2003/03/04 20:25:06 $
-*  $Revision: 1.15 $
+*  $Date: 2003/03/08 03:47:19 $
+*  $Revision: 1.16 $
  */
 
 #include <vector>
@@ -28,8 +28,6 @@ public:
         content_node = false;
         empty = true;
         entries.resize(range_in);
-        for (unsigned int i = 0; i < entries.size(); ++i)
-            entries[i] = 0;
     }
 
     ~hash_tree()
@@ -43,7 +41,10 @@ public:
     {
         for (unsigned int i = 0; i < entries.size(); ++i)
             if (entries[i])
+            {
                 delete entries[i];
+                entries[i] = NULL;
+            }
 
         content_node = false;
         empty = true;
