@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/04/20 19:02:39 $
-*  $Revision: 1.52 $
+*  $Date: 1998/06/22 18:06:29 $
+*  $Revision: 1.53 $
 ************************************************************************* */
 
 #include "config.h"
@@ -700,6 +700,7 @@ void do_group(struct char_data *ch, char *argument, int cmd)
 	EACH_FOLLOWER(iter, victim, ch)
 	    {
 		if(!IS_AFFECTED(victim, AFF_GROUP) && 
+		   !IS_SET(victim->mob_act, ACT_TRAILING) &&
 		   victim->in_room == ch->in_room)
 		    add_group(ch, victim);
 	    }
@@ -711,8 +712,9 @@ void do_group(struct char_data *ch, char *argument, int cmd)
     }
     else if(victim != ch && victim->master != ch)
     {
-	act("$N must follow you, to enter the group", 
-	    FALSE, ch, 0, victim, TO_CHAR);
+	if(IS_SET(victim->mob_act, ACT_TRAILING))
+	   act("$N must follow you, to enter the group", 
+	       FALSE, ch, 0, victim, TO_CHAR);
     }
     else if(IS_AFFECTED(victim, AFF_GROUP))
     {
@@ -729,6 +731,9 @@ void do_group(struct char_data *ch, char *argument, int cmd)
 
 void remove_group(char_data* leader, char_data* follower)
 {
+    if(IS_SET(follower->mob_act, ACT_TRAILING))
+	return;
+
     if(leader != follower)
     {
 	act("$N has been kicked out of $n's group!",
@@ -763,7 +768,8 @@ void do_ungroup(struct char_data *ch, char *argument, int cmd)
     {
 	EACH_FOLLOWER(iter, victim, ch)
 	    {
-		if(IS_AFFECTED(victim, AFF_GROUP))
+		if(IS_AFFECTED(victim, AFF_GROUP) &&
+		   !IS_SET(victim->mob_act, ACT_TRAILING))
 		    remove_group(ch, victim);
 	    }
 	END_AITER(iter);
