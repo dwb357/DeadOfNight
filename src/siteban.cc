@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/23 00:37:26 $
-*  $Revision: 1.38 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:40 $
+*  $Revision: 1.39 $
 ************************************************************************* */
 
 #include "system.h"
@@ -368,7 +368,7 @@ void do_siteban(COMMAND_ARGS) {
     } else if(is_abbrev(com, "new")) {
         char	comment[100];
 
-        comment[sizeof(comment)] = 0;
+        comment[sizeof(comment)-1] = 0;
         strncpy(comment, GET_REAL_NAME(ch), sizeof(comment));
 
         if(0 != *argument) {
@@ -391,7 +391,7 @@ void do_siteban(COMMAND_ARGS) {
         int	trust;
         char	comment[100];
 
-        comment[sizeof(comment)] = 0;
+        comment[sizeof(comment)-1] = 0;
         strncpy(comment, GET_REAL_NAME(ch), sizeof(comment));
 
         name[0] = 0;
