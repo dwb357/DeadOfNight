@@ -4,8 +4,8 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/06 02:37:30 $
-*  $Revision: 1.28 $
+*  $Date: 1998/06/11 06:57:49 $
+*  $Revision: 1.29 $
  ************************************************************************* */
 
 #include "config.h"
@@ -240,6 +240,12 @@ int MobScavenge(struct char_data *ch)
   return FALSE;
 }
 
+void do_attack(char_data* ch, char_data* vict)
+{
+    if(!OccurToMob(ch, vict, occurFume, 0, NULL))
+	hit(ch, vict, 0);
+}
+
 void mobile_activity(struct char_data *ch)
 {
     struct char_data *tmp_ch = 0;
@@ -341,8 +347,7 @@ void mobile_activity(struct char_data *ch)
 		return;
 	    }
 
-	    if(!OccurToMob(ch, tmp_ch, occurFume, 0, NULL))
-		hit(ch, tmp_ch, 0);
+	    do_attack(ch, tmp_ch);
 	    return;
 	}
     }
@@ -368,8 +373,8 @@ void mobile_activity(struct char_data *ch)
 			    return;
 			}
 
-			if(!OccurToMob(ch, tmp_ch, occurFume, 0, NULL))
-			    hit(ch, tmp_ch, 0);
+			do_attack(ch, tmp_ch);
+
 			return;
 		    }
     }
