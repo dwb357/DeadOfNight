@@ -8,9 +8,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/11/27 04:17:06 $
-*  $Revision: 1.47 $
+*  $Author: smith $
+*  $Date: 2001/12/02 13:10:39 $
+*  $Revision: 1.48 $
 */
 
 /*  structures */
@@ -272,6 +272,8 @@ int kill_shift(struct room_data* rp, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int password(struct room_data* rp, struct char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int shared(struct room_data* rp, struct char_data *ch,
+	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* for scripts */
 int script_special(game_data *targ, char_data *ch, OccurType type,
@@ -382,6 +384,7 @@ public:
 
 	HANDLER(Enter);
 	HANDLER(Left);
+	HANDLER(HaveLeft);
 	HANDLER(Dropped);
 	HANDLER(Picked);
 
@@ -422,6 +425,7 @@ virtual bool event(T* targ, char_data* ch,	\
 
 	HANDLER(Enter);
 	HANDLER(Left);
+	HANDLER(HaveLeft);
 	HANDLER(Dropped);
 	HANDLER(Picked);
 

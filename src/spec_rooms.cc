@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.59 $
+*  $Date: 2000/08/04 04:40:08 $
+*  $Revision: 1.60 $
 */
 #include "config.h"
 
@@ -958,6 +958,155 @@ int password(room_data* rp, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     return special_glue(rp, ch, type, cmd, arg, sp, (password_room*) 0);
+}
+
+class shared_room : public special_procedure<room_data>
+{
+private:
+    int		mTarget;
+    room_data*	mRoom;
+    room_data*	mTargetRoom;
+
+    static base_special_procedure::option_list	mOptions[];
+    
+public:
+    shared_room(room_data* rp, const char*& options);
+    ~shared_room(void) {
+	kill_options(mOptions);
+    }
+
+    virtual bool Enter(room_data* targ, char_data* ch,
+		     int cmd, const void* arg,
+		     SpecialProc* sp) {
+	if ((mTargetRoom = real_roomp(mTarget))) {
+	    bool found=false;
+	    char_data* ch2;
+	    CHAR_IN_LIST(ch2, mTargetRoom->people)
+	        if (ch==ch2)
+	            found=true;
+	    END;
+	    if (!found) {
+	        ch->in_room=NOWHERE;
+	        char_to_room(ch,mTarget);
+	        ch->in_room=targ->number;
+	    }
+	}
+	return true;
+    }
+
+    virtual bool HaveLeft(room_data* targ, char_data* ch,
+			 int cmd, const void* arg,
+			 SpecialProc* sp) {
+	if ((mTargetRoom = real_roomp(mTarget))) {
+	    bool found=false;
+	    char_data* ch2;
+	    CHAR_IN_LIST(ch2, mTargetRoom->people)
+	        if (ch==ch2)
+	            found=true;
+	    END;
+
+	    if (found) {
+	        ch->in_room=mTarget;
+	        char_from_room(ch);
+	    }
+	}
+	return true;
+    }
+
+    virtual bool Dropped(room_data* targ, char_data* ch,
+		     int cmd, const void* arg,
+		     SpecialProc* sp) {
+	obj_data* obj= (obj_data*) arg;
+	if ((mTargetRoom = real_roomp(mTarget))) {
+	    bool found=false;
+	    obj_data* obj2;
+	    OBJ_IN_LIST(obj2, mTargetRoom->contents)
+	        if (obj==obj2)
+	            found=true;
+	    END;
+	    if (!found) {
+	        obj->in_room=NOWHERE;
+	        obj_to_room(obj,mTarget);
+	        obj->in_room=targ->number;
+	    }
+	}
+	return true;
+    }
+
+    virtual bool Picked(room_data* targ, char_data* ch,
+			 int cmd, const void* arg,
+			 SpecialProc* sp) {
+	obj_data* obj = (obj_data*) arg;
+	if ((mTargetRoom = real_roomp(mTarget))) {
+	    bool found=false;
+	    obj_data* obj2;
+	    OBJ_IN_LIST(obj2, mTargetRoom->contents)
+	        if (obj==obj2)
+	            found=true;
+	    END;
+
+	    if (found) {
+	        obj->in_room=mTarget;
+	        obj_from_room(obj);
+	    }
+	}
+	return true;
+    }
+
+protected:
+    void usage(room_data* rp) {
+	print_log("shared(%d): usage "
+"\"shared <room>\"",
+		  rp->number);
+    }
+
+    void error(room_data* rp, const char* error, const char* mesg) {
+	print_log("shared(%d): %s: %s", rp->number, error, mesg);
+    }
+
+    void error(room_data* rp, const char* error, int mesg) {
+	print_log("shared(%d): %s: %d", rp->number, error, mesg);
+    }
+};
+
+base_special_procedure::option_list	shared_room::mOptions[] = {
+    { NULL }
+};
+	
+shared_room::shared_room(room_data* rp, const char*& options) 
+: special_procedure<room_data>(rp) 
+{
+    mTarget = -1;
+    mRoom = rp;
+    mTargetRoom = NULL;
+
+    if(!parse_options(options, mOptions))
+	usage(rp);
+
+    char buf[MAX_STRING_LENGTH];
+
+    // get exit or target
+    options = one_argument(options, buf);
+    if(!*buf)
+    {
+	usage(rp);
+	return;
+    }
+    if(isdigit(buf[0])) {
+	mTarget = atoi(buf);
+	mTargetRoom = real_roomp(mTarget);
+    }
+    else 
+    {
+	usage(rp);
+	return;
+    }
+}
+
+int shared(room_data* rp, char_data *ch,
+	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    return special_glue(rp, ch, type, cmd, arg, sp, (shared_room*) 0);
 }
 
 int kill_shift(room_data* rp, char_data *ch,

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/11/25 02:05:48 $
-*  $Revision: 1.17 $
+*  $Date: 2001/11/25 07:06:22 $
+*  $Revision: 1.18 $
  */
 #ifndef OCCUR_H
 #define OCCUR_H
@@ -26,6 +26,7 @@ enum OccurType
     occurClone,			// copied
     occurEnter,			// somebody entered the room
     occurLeft,			// somebody left the room
+    occurHaveLeft,		// somebody REALLY left the room
     occurDropped,		// something dropped
     occurPicked,		// something picked up
 
@@ -63,6 +64,7 @@ enum InterestType
 /* room specific selectors */
     interestEnter = 1 << occurEnter,
     interestLeft = 1 << occurLeft,
+    interestHaveLeft = 1 << occurHaveLeft,
     interestDropped = 1 << occurDropped,
     interestPicked = 1 << occurPicked,
 
