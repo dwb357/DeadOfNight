@@ -7,8 +7,8 @@
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/12/15 08:00:30 $						  *
-*  $Revision: 1.7 $							  *
+*  $Date: 1997/12/10 00:45:32 $						  *
+*  $Revision: 1.8 $							  *
 \************************************************************************/
 
 #include "config.h"
@@ -328,7 +328,7 @@ void whod_loop(void)
 
 	    sprintf(buf,"\n\r***  Active players on %s:\n\r\n\r",MUDNAME);
 
-	    EACH_CHARACTER(iter, ch)
+	    EACH_CHARACTER(ch)
 	    {
 		if ((! IS_NPC(ch)) && (DISPLAY_LINKDEAD || ch->desc))
 		{
@@ -418,7 +418,7 @@ void whod_loop(void)
 		    }
 		}
 	    }
-	    END_AITER(iter);
+	    END;
 	    sprintf(tmp,"\n\rPlayers : %d     Gods : %d\n\r\n\r",players,gods);
 	    strcat(buf, tmp);
 	

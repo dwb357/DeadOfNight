@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/10/25 04:35:58 $
-*  $Revision: 1.118 $
+*  $Date: 1998/10/25 07:49:33 $
+*  $Revision: 1.119 $
  ***************************************************************************/
 
 #include "config.h"
@@ -29,7 +29,6 @@
 #include "spells.h"
 #include "race.h"
 #include "trap.h"
-#include "hash.h"
 #include "utility.h"
 #include "multiclass.h"
 #include "act.h"
@@ -63,8 +62,6 @@ extern "C"
 #endif
 
 /* intern functions */
-void list_obj_to_char(obj_data *list,char_data *ch, int mode,
-		      bool show);
 void show_obj_to_char(obj_data *object, char_data *ch, int mode);
  
 
@@ -134,7 +131,7 @@ void show_equiped(char_data *looker, char_data *lookee)
   int i, found;
 
   found=FALSE;
-  for (i=0; i<MAX_WEAR; i++) {
+  for (i=1; i<MAX_WEAR; i++) {
     if (i==WEAR_ONHAND && affected_by_spell(lookee, SKILL_FORM)) {
       found=TRUE;
       show_form(looker, lookee);
@@ -209,7 +206,7 @@ void argument_split_2(char *argument, char *first_arg, char *second_arg)
 obj_data *get_object_in_equip_vis(char_data *ch,
        		 const char *arg, obj_data *equipment[], int *j)
 {
-  for ((*j) = 0; (*j) < MAX_WEAR ; (*j)++)
+  for ((*j) = 1; (*j) < MAX_WEAR ; (*j)++)
     if (equipment[(*j)])
       if (CAN_SEE_OBJ(ch,equipment[(*j)]))
 	if (isname(arg, OBJ_NAME(equipment[(*j)])))
@@ -353,15 +350,15 @@ void show_mult_obj_to_char(obj_data *object, char_data *ch,
     sb.page_string(ch);
 }
 
-void list_obj_in_room(obj_data *list, char_data *ch)
+void list_obj_in_room(obj_list& list, char_data *ch)
 {
   obj_data *i, *cond_ptr[50];
   int Inventory_Num = 1, num;
   int k, cond_top, cond_tot[50], found=FALSE;
-  
+
   cond_top = 0; 
   
-  for (i=list; i; i = i->next_content) {
+  OBJ_IN_LIST(i, list)
     if (CAN_SEE_OBJ(ch, i)) {
       if (cond_top< 50) {
 	found = FALSE;
@@ -390,7 +387,7 @@ void list_obj_in_room(obj_data *list, char_data *ch)
 	}
       }
     }
-  }
+  END;
   
   if (cond_top) {
     for (k=0; k<cond_top; k++) {
@@ -416,70 +413,50 @@ void list_obj_in_room(obj_data *list, char_data *ch)
   }
 }
 
-void list_obj_in_heap(obj_data *list, char_data *ch)
+void list_obj_in_heap(obj_list& list, char_data *ch)
 {
-  obj_data *i, *cond_ptr[50];
-  int k, cond_top, cond_tot[50], found=FALSE;  
+    obj_data *i, *cond_ptr[50];
+    int k, cond_top, cond_tot[50], found=FALSE;  
+    int Num_Inventory = 1;
+    cond_top = 0; 
   
-  int Num_Inventory = 1;
-  cond_top = 0; 
-  
-  for (i=list; i; i = i->next_content) {
-    if (CAN_SEE_OBJ(ch, i)) {
-      if (cond_top< 50) {
-	found = FALSE;
-        for (k=0;(k<cond_top&& !found);k++) {
-          if (cond_top>0) {
-            if ((i->item_number == cond_ptr[k]->item_number) &&
-		(OBJ_SHORT(i) && OBJ_SHORT(cond_ptr[k]) &&
-		 (!strcmp(OBJ_SHORT(i),OBJ_SHORT(cond_ptr[k]))))){
-	      cond_tot[k] += 1;
-	      found=TRUE;
+    OBJ_IN_LIST(i, list)
+	if (CAN_SEE_OBJ(ch, i)) {
+	    if (cond_top< 50) {
+		found = FALSE;
+		for (k=0;(k<cond_top&& !found);k++) {
+		    if (cond_top>0) {
+			if ((i->item_number == cond_ptr[k]->item_number) &&
+			    (OBJ_SHORT(i) && OBJ_SHORT(cond_ptr[k]) &&
+			     (!strcmp(OBJ_SHORT(i),OBJ_SHORT(cond_ptr[k]))))){
+			    cond_tot[k] += 1;
+			    found=TRUE;
+			}
+		    }        
+		}
+		if (!found) {
+		    cond_ptr[cond_top] = i;
+		    cond_tot[cond_top] = 1;
+		    cond_top+=1;
+		}
+	    } else {
+		show_obj_to_char(i,ch,2);
 	    }
-	  }        
 	}
-	if (!found) {
-	  cond_ptr[cond_top] = i;
-	  cond_tot[cond_top] = 1;
-	  cond_top+=1;
+    END;
+  
+    if (cond_top) {
+	for (k=0; k<cond_top; k++) {
+	    print_ch(ch, "[%2d] ",Num_Inventory++);
+	    if (cond_tot[k] > 1) {
+		Num_Inventory += cond_tot[k] - 1;
+		show_mult_obj_to_char(cond_ptr[k],ch,2,cond_tot[k]);
+	    } else {
+		show_obj_to_char(cond_ptr[k],ch,2);
+	    }	
 	}
-      } else {
-	show_obj_to_char(i,ch,2);
-      }
     }
-  }
-  
-  if (cond_top) {
-    for (k=0; k<cond_top; k++) {
-      print_ch(ch, "[%2d] ",Num_Inventory++);
-      if (cond_tot[k] > 1) {
-	Num_Inventory += cond_tot[k] - 1;
-	show_mult_obj_to_char(cond_ptr[k],ch,2,cond_tot[k]);
-      } else {
-	show_obj_to_char(cond_ptr[k],ch,2);
-      }	
-    }
-  }
 }
-
-void list_obj_to_char(obj_data *list,char_data *ch, int mode, 
-		      bool show) {
-  int Num_In_Bag = 1;
-  obj_data *i;
-  bool found;
-  
-  found = FALSE;
-  for ( i = list ; i ; i = i->next_content ) { 
-    if (CAN_SEE_OBJ(ch,i)) {
-      print_ch(ch, "[%2d] ",Num_In_Bag++);
-      show_obj_to_char(i, ch, mode);
-      found = TRUE;
-    }    
-  }  
-  if ((! found) && (show)) send_to_char("Nothing\n\r", ch);
-}
-
-
 
 void show_char_to_char(char_data *i,
 		       char_data *ch,
@@ -488,8 +465,8 @@ void show_char_to_char(char_data *i,
 {
     char buffer[MAX_STRING_LENGTH], buf[80];
     int found = FALSE, percent;
-    obj_data *tmp_obj;
-  
+    obj_data* obj;
+
     if (mode == 0) 
     {
 	if(!CAN_SEE(ch, i))
@@ -690,28 +667,26 @@ void show_char_to_char(char_data *i,
 	if (IS_IMMORTAL(ch)) 
 	{
 	    send_to_char("Inventory:\n\r",ch);
-	    for(tmp_obj = i->carrying; tmp_obj; 
-		tmp_obj = tmp_obj->next_content) {
-		show_obj_to_char(tmp_obj, ch, 1);
+	    OBJ_IN_LIST(obj, i->carrying)
+		show_obj_to_char(obj, ch, 1);
 		found = TRUE;
-	    }
-	    if (!found) {
+	    END;
+	    if (!found) 
 		send_to_char("Nothing\n\r",ch);
-	    }
 	}
 	else if (HasClass(ch, CLASS_THIEF) && (ch != i))
 	{
 	    found = FALSE;
 	    send_to_char
 		("\n\rYou attempt to peek at the inventory:\n\r", ch);
-	    for(tmp_obj = i->carrying; tmp_obj; 
-		tmp_obj = tmp_obj->next_content) {
-		if (CAN_SEE_OBJ(ch, tmp_obj) && 
+	    OBJ_IN_LIST(obj, i->carrying)
+		if (CAN_SEE_OBJ(ch, obj) && 
 		    (number(0,GET_MAX_LEVEL(i)) < GET_MAX_LEVEL(ch))) {
-		    show_obj_to_char(tmp_obj, ch, 1);
+		    show_obj_to_char(obj, ch, 1);
 		    found = TRUE;
 		}
-	    }
+	    END;
+
 	    if (!found)
 		send_to_char("You can't see anything.\n\r", ch);
 	}
@@ -724,14 +699,14 @@ void show_char_to_char(char_data *i,
 }
 
 
-void list_char_in_room(char_data *list, char_data *ch)
+void list_char_in_room(char_list& list, char_data *ch)
 {
     char_data *i, *cond_ptr[50];
     int k, cond_top, cond_tot[50], found=FALSE;  
   
     cond_top = 0; 
   
-    for (i=list; i; i = i->next_in_room) {
+    CHAR_IN_LIST(i, list)
 	if (ch!=i && !RIDDEN(i) &&
 	    (CAN_SEE(ch, i) ||
 	     (IS_AFFECTED(i, AFF_HIDE) && IS_AFFECTED(ch, AFF_SENSE_LIFE))))
@@ -759,7 +734,7 @@ void list_char_in_room(char_data *list, char_data *ch)
 		show_char_to_char(i,ch,0,1);
 	    }
 	}
-    }
+    END;
   
     if (cond_top) {
 	for (k=0; k<cond_top; k++) {
@@ -773,14 +748,14 @@ void list_char_in_room(char_data *list, char_data *ch)
 }
 
 
-void list_char_to_char(char_data *list, char_data *ch, int)
+void list_char_to_char(char_list& list, char_data *ch, int)
 {
     char_data *i;
   
-    for (i = list; i ; i = i->next_in_room) {
+    CHAR_IN_LIST(i, list)
 	if(ch != i)
 	    show_char_to_char(i, ch, 0, 1);
-    } 
+    END;
 }
 
 
@@ -798,13 +773,13 @@ int can_see_linear(char_data *ch, char_data *targ, int *rng, int *dr)
          range++;
          if (clearpath(ch, rm,i)) {
             rm = real_roomp(rm)->dir_option[i]->to_room; 
-            for (spud=real_roomp(rm)->people;spud;spud=spud->next_in_room) {
+	    CHAR_IN_LIST(spud, real_roomp(rm)->people)
                if ((spud==targ)&&(CAN_SEE(ch,spud))) {
                   *rng = range;
                   *dr = i;
                   return i;
                }
-            }
+	    END;
          }
       } 
    } 
@@ -827,7 +802,7 @@ char_data *get_char_linear(char_data *ch, const char *arg,
    rm = ch->in_room;
    i = 0;
    range = 0;
-   for (spud=real_roomp(rm)->people;spud;spud=spud->next_in_room) {
+   CHAR_IN_LIST(spud, real_roomp(rm)->people)
       if ((isname(tmp, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
          n_sofar++;
          if (n_sofar==n) {
@@ -836,7 +811,7 @@ char_data *get_char_linear(char_data *ch, const char *arg,
             return spud;
          }
       }
-   }
+   END;
   
    for (i=0;i<6;i++) {
       rm = ch->in_room;
@@ -845,7 +820,7 @@ char_data *get_char_linear(char_data *ch, const char *arg,
          range++;
          if (clearpath(ch, rm,i)) {
             rm = real_roomp(rm)->dir_option[i]->to_room; 
-            for (spud=real_roomp(rm)->people;spud;spud=spud->next_in_room) {
+	    CHAR_IN_LIST(spud, real_roomp(rm)->people)
                if ((isname(tmp, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
                   n_sofar++;
                   if (n_sofar==n) {
@@ -854,7 +829,7 @@ char_data *get_char_linear(char_data *ch, const char *arg,
                      return spud;
                   }
                }
-            }
+	    END;
          } else {
             range = max_range+1;
          } 
@@ -898,12 +873,13 @@ void do_scan(char_data *ch, char *argument, int)
 
     nfnd = 0;
     /* Check in room first */
-    for (spud=real_roomp(ch->in_room)->people;spud;spud=spud->next_in_room) {
+    CHAR_IN_LIST(spud, real_roomp(ch->in_room)->people)
 	if (spud!=ch && CAN_SEE(ch, spud)) {
 	    print_ch(ch, "%30s : right here\n\r", GET_NAME(spud));
 	    nfnd++;
 	}
-    }
+    END;
+
     for (i=smin;i<=smax;i++) {
 	rm = ch->in_room;
 	range = 0;
@@ -911,13 +887,13 @@ void do_scan(char_data *ch, char *argument, int)
 	    range++;
 	    if (clearpath(ch, rm,i)) {
 		rm = real_roomp(rm)->dir_option[i]->to_room;
-		for (spud=real_roomp(rm)->people;spud;spud=spud->next_in_room) {
+		CHAR_IN_LIST(spud, real_roomp(rm)->people)
 		    if (spud!=ch && CAN_SEE(ch, spud)) {
 			print_ch(ch,"%30s : %s %s\n\r",
 				 GET_NAME(spud),rng_desc[range],dir_desc[i]);
 			nfnd++;
 		    }
-		}
+		END;
 	    } else {
 		range = max_range + 1;
 	    }
@@ -966,7 +942,7 @@ void do_look(char_data *ch, char *argument, int cmd)
     obj_data *tmp_object, *found_object;
     char_data *tmp_char;
     room_direction_data	*exitdata;
-    char *tmp_desc;
+    char *desc;
 
     if (!ch->desc)
 	return;
@@ -1013,7 +989,7 @@ void do_look(char_data *ch, char *argument, int cmd)
     
 	tmp_object = 0;
 	tmp_char	 = 0;
-	tmp_desc	 = 0;
+	desc	 = 0;
     
 	switch(keyword_no) {
 	case 0:			/* look <exit> */
@@ -1150,53 +1126,55 @@ void do_look(char_data *ch, char *argument, int cmd)
 		*/
 	
 		/* Extra description in room?? */
-		tmp_desc = find_ex_description(arg2, 
+		desc = find_ex_description(arg2, 
 					       rp->ex_description);
-		if (tmp_desc) {
-		    page_string(ch->desc, tmp_desc, 1);
+		if (desc) {
+		    page_string(ch->desc, desc, 1);
 		    return; 
 		}
 	
 		/* extra descriptions in items */
 	
 		/* Equipment Used */
-		for (j = 0; j< MAX_WEAR ; j++) {
+		for (j = 1; j< MAX_WEAR ; j++) {
 		    if (ch->equipment[j] && CAN_SEE_OBJ(ch,ch->equipment[j])) {
-			tmp_desc = find_ex_description(arg2, 
-						       ch->equipment[j]->ex_description);
-			if (tmp_desc) {
-			    page_string(ch->desc, tmp_desc, 1);
+			desc = find_ex_description(arg2, 
+						   ch->equipment[j]->ex_description);
+			if (desc) {
+			    page_string(ch->desc, desc, 1);
 			    return;
 			}
 		    }
 		}
 
 		/* In inventory */
-		for(tmp_object = ch->carrying; 
-		    tmp_object ; 
-		    tmp_object = tmp_object->next_content) {
-		    if (CAN_SEE_OBJ(ch, tmp_object)) {
-			tmp_desc = find_ex_description(arg2, 
-						       tmp_object->ex_description);
-			if (tmp_desc) {
-			    page_string(ch->desc, tmp_desc, 1);
-			    return;
+		{
+		    obj_data* obj;
+		    OBJ_IN_LIST(obj, ch->carrying)
+			if (CAN_SEE_OBJ(ch, obj)) {
+			    desc = find_ex_description(arg2, 
+						       obj->ex_description);
+			    if (desc) {
+				page_string(ch->desc, desc, 1);
+				return;
+			    }
 			}
-		    }
+		    END;
 		}
 
 		/* Object In room */
-		for(tmp_object = rp->contents; 
-		    tmp_object ; 
-		    tmp_object = tmp_object->next_content) {
-		    if (CAN_SEE_OBJ(ch, tmp_object)) {
-			tmp_desc = find_ex_description(arg2, 
-						       tmp_object->ex_description);
-			if (tmp_desc) {
-			    page_string(ch->desc, tmp_desc, 1);
-			    return;
+		{
+		    obj_data* obj;
+		    OBJ_IN_LIST(obj, rp->contents)
+			if (CAN_SEE_OBJ(ch, obj)) {
+			    desc = find_ex_description(arg2, 
+						       obj->ex_description);
+			    if (desc) {
+				page_string(ch->desc, desc, 1);
+				return;
+			    }
 			}
-		    }
+		    END;
 		}
 
 		/* wrong argument */
@@ -1839,7 +1817,7 @@ void do_who(char_data *ch, char *argument, int cmd)
 	sb.append("Clan       Players\n\r"
 		  "------     ---------\n\r");
 
-    EACH_CHARACTER(iter, person)
+    EACH_CHARACTER(person)
     {
 	/* skip mobs or players behind polies */
 	if(!IS_PC(person) || (person->in_room == 3))
@@ -2001,7 +1979,7 @@ void do_who(char_data *ch, char *argument, int cmd)
 	    sb.append("\n\r");
 	}
     }
-    END_AITER(iter);
+    END;
     
     if(!godwho)
 	sb.printf("\n\rTotal visible %s: %d\n\r\n\r",
@@ -2062,7 +2040,7 @@ void do_users(char_data *ch, char *argument, int)
   
     info = infos;
     
-    EACH_DESCRIPTOR(d_iter, d)
+    EACH_DESCRIPTOR(d)
     {
 	info->socket = d->descriptor;
 	info->connected = d->connected;
@@ -2090,7 +2068,7 @@ void do_users(char_data *ch, char *argument, int)
 
 	info++;
     }
-    END_ITER(d_iter);
+    END;
 
     qsort(infos, info - infos, sizeof(*info), users_by_host);
 
@@ -2171,7 +2149,7 @@ static int which_number_mobile(char_data *ch, char_data *mob)
     int	number = 0;
   
     name = GET_REAL_NAME(mob);
-    EACH_CHARACTER(iter, i)
+    EACH_CHARACTER(i)
     {
 	if (isname(name, GET_REAL_NAME(i)) && i->in_room != NOWHERE)
 	{
@@ -2180,7 +2158,7 @@ static int which_number_mobile(char_data *ch, char_data *mob)
 		break;
 	}
     }
-    END_AITER(iter);
+    END;
 
     return i ? number : 0;
 }
@@ -2265,7 +2243,7 @@ void do_where(char_data *ch, char *argument, int cmd)
 	} else 	{
 	    sb.append("Players:\n\r--------\n\r");
       
-	    EACH_DESCRIPTOR(d_iter, d)
+	    EACH_DESCRIPTOR(d)
 	    {
 		if (d->character && (d->connected == CON_PLAYING) && 
 		    (d->character->in_room != NOWHERE)) {
@@ -2284,7 +2262,7 @@ void do_where(char_data *ch, char *argument, int cmd)
 
 		}
 	    }
-	    END_ITER(d_iter);
+	    END;
 	    sb.page_string(ch);
 	}
     }
@@ -2305,7 +2283,7 @@ void do_where(char_data *ch, char *argument, int cmd)
   
 	if(!vnum)
 	{
-	    EACH_CHARACTER(iter, i)
+	    EACH_CHARACTER(i)
 	    {
 		if (isname(name, GET_REAL_NAME(i)) && CAN_SEE(ch, i))
 		{
@@ -2327,11 +2305,11 @@ void do_where(char_data *ch, char *argument, int cmd)
 		    }
 		}
 	    }
-	    END_AITER(iter);
+	    END;
 	
 	    if (IS_GOD(ch))
 	    {
-		EACH_OBJECT(iter, k)
+		EACH_OBJECT(k)
 		{
 		    if (isname(name, OBJ_NAME(k)) && CAN_SEE_OBJ(ch, k))
 		    {
@@ -2345,19 +2323,19 @@ void do_where(char_data *ch, char *argument, int cmd)
 			}
 		    }
 		}
-		END_AITER(iter);
+		END;
 	    }
 	}
 	else if(GET_TRUST(ch) >= TRUST_LORD)
 	{
 	    int rnum = real_object(vnum);
 	    
-	    EACH_OBJECT(iter, k)
+	    EACH_OBJECT(k)
 	    {
 		if(k->item_number == rnum)
 		    do_where_object(ch, k, 0, &sb);
 	    }
-	    END_AITER(iter);
+	    END;
 	}
 	
 	if (sb.is_empty())
@@ -2965,22 +2943,28 @@ void do_keywords(char_data* ch, char* arg, int cmd)
 {
     room_data*	rp = real_roomp(ch->in_room);
 
-    if(rp->contents)
+    if(!rp->contents.empty())
     {
+	obj_data* obj;
+
 	print_ch(ch, "Objects:\n\r");
-	for(obj_data* obj = rp->contents ; obj ; obj = obj->next_content)
+	OBJ_IN_LIST(obj, rp->contents)
 	    if(CAN_SEE_OBJ(ch, obj))
 		print_ch(ch, "%s -- %s", OBJ_NAME(obj), OBJ_DESC(obj));
+	END;
 
-	if(rp->people)
+	if(!rp->people.empty())
 	    print_ch(ch, "\n\r");
     }
 
-    if(rp->people)
+    if(!rp->people.empty())
     {
+	char_data* targ;
+
 	print_ch(ch, "Mobiles:\n\r");
-	for(char_data* targ = rp->people ; targ ; targ = targ->next_in_room)
+	CHAR_IN_LIST(targ, rp->people)
 	    if((ch != targ) && CAN_SEE(ch, targ))
 		print_ch(ch, "%s -- %s\n\r", GET_IDENT(targ), GET_NAME(targ));
+	END;
     }
 }

@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/10/16 00:35:42 $
-*  $Revision: 1.46 $
+*  $Date: 1998/10/16 04:55:08 $
+*  $Revision: 1.47 $
 */
 #include "config.h"
 
@@ -42,13 +42,13 @@
 *  Special procedures for rooms                                       *
 ******************************************************************** */
 
-int pet_shops(struct room_data* targ, struct char_data *ch,
+int pet_shops(room_data* targ, char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     char buf[MAX_STRING_LENGTH], pet_name[MAX_INPUT_LENGTH];
     char *argument;
     int pet_room, count=0;
-    struct char_data *pet;
+    char_data *pet;
   
     if(type != occurCommand)
 	return FALSE;
@@ -60,10 +60,10 @@ int pet_shops(struct room_data* targ, struct char_data *ch,
   
     if (cmd==59) {		/* List */
 	send_to_char("Available pets are:\n\r", ch);
-	for(pet = real_roomp(pet_room)->people; pet; pet = pet->next_in_room) {
+	CHAR_IN_LIST(pet, real_roomp(pet_room)->people)
 	    if(!IS_PC(pet) && (6 * GET_EXP(pet)) > 0)
 		print_ch(ch, "%8ld - %s\n\r", 6*GET_EXP(pet), GET_NAME(pet));
-	}
+	END;
 	return(TRUE);
     } else if (cmd==56) {	/* Buy */
     
@@ -80,12 +80,10 @@ int pet_shops(struct room_data* targ, struct char_data *ch,
 	if(!CountFollowers(ch, NULL))
 	    return(TRUE);
 
-	EACH_FOLLOWER(iter, pet, ch)
-	    {
-		if (!IS_PC(pet))
-		    count++;
-	    }
-	END_AITER(iter);
+	CHAR_IN_LIST(pet, ch->followers)
+	    if (!IS_PC(pet))
+		count++;
+	END;
 
         if (count>=3) {
             send_to_char("Sorry, but SPCA rules forbid ownership of more than three pets.\n\r", ch);
@@ -137,21 +135,22 @@ int pet_shops(struct room_data* targ, struct char_data *ch,
     return(FALSE);
 }
 
-int dump(struct room_data* rp, struct char_data *ch,
+int dump(room_data* rp, char_data *ch,
 	 OccurType type, int cmd, const void *arg, SpecialProc *sp) 
 {
-    struct obj_data *k;
+    obj_data *k;
     int value=0;
     
     if(!rp)
 	return FALSE;
     
     /* clean up the room just in case trash got left around somehow */
-    while((k = rp->contents) != NULL)
+    while(!rp->contents.empty())
     {
-	if(rp->people)
+	k = rp->contents.back();
+	if(!rp->people.empty())
 	    act("$p vanishes in a puff of smoke.", 
-		TRUE, rp->people, k, NULL, TO_ROOM);
+		TRUE, rp->people.back(), k, NULL, ACT_TO_CHAR | TO_ROOM);
 	extract_obj(k);
     }
 
@@ -162,8 +161,10 @@ int dump(struct room_data* rp, struct char_data *ch,
   
     value = 0;
   
-    while((k = rp->contents) != NULL)
+    while(!rp->contents.empty())
     {
+	k = rp->contents.back();
+
 	act("$p vanishes in a puff of smoke.", 
 	    TRUE, ch, k, NULL, ACT_TO_ROOM | ACT_TO_CHAR);
 
@@ -196,7 +197,7 @@ int dump(struct room_data* rp, struct char_data *ch,
 /*
 **  donation room
 */
-int Donation(struct room_data* rp, struct char_data *ch,
+int Donation(room_data* rp, char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp) 
 {
     char check[MAX_INPUT_LENGTH], *tmp;
@@ -217,27 +218,28 @@ int Donation(struct room_data* rp, struct char_data *ch,
 
 
 /* Function related to the feed_lock special procedure */
-struct obj_data *find_key(struct char_data *ch, int key)
+obj_data *find_key(char_data *ch, int key)
 {
-    struct obj_data* o;
-    
+    obj_data* o;
+
     if(ch->equipment[WEAR_OFFHAND])
 	if(ObjVnum(ch->equipment[WEAR_OFFHAND]) == key)
 	    return ch->equipment[WEAR_OFFHAND];
 
-    for(o=ch->carrying; o; o=o->next_content)
+    OBJ_IN_LIST(o, ch->carrying)
 	if(ObjVnum(o) == key)
 	    return o;
+    END;
 
     return 0;
 }
 
-int feed_lock(struct room_data* rp, struct char_data *ch,
+int feed_lock(room_data* rp, char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {	
-    struct obj_data *obj;
+    obj_data *obj;
     int door;
-    struct room_direction_data* exit;
+    room_direction_data* exit;
     
     if ((type != occurCommand) || (cmd != 102))
 	return FALSE;
@@ -272,15 +274,15 @@ int feed_lock(struct room_data* rp, struct char_data *ch,
 /* The (keys) must all be stored in a room which is (virtually)  */
 /* adjacent to the room of the lock smith.                       */
 
-int pray_for_items(struct room_data* rp, struct char_data *ch,
+int pray_for_items(room_data* rp, char_data *ch,
 		   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     char buf[256];
     int key_room, gold;
     bool found;
-    struct obj_data *tmp_obj, *obj;
-    struct extra_descr_data *ext;
-  
+    obj_data *tmp_obj, *obj;
+    extra_descr_data *ext;
+
     if (type != occurCommand || cmd != 176) /* pray to get the stuff */
 	return FALSE;
   
@@ -292,7 +294,8 @@ int pray_for_items(struct room_data* rp, struct char_data *ch,
     gold = 0;
     found = FALSE;
   
-    for (tmp_obj = real_roomp(key_room)->contents; tmp_obj; tmp_obj = tmp_obj->next_content)
+    rp = real_roomp(key_room);
+    OBJ_IN_LIST(tmp_obj, rp->contents)
 	for(ext = tmp_obj->ex_description; ext; ext = ext->next)
 	    if (str_cmp(buf, ss_data(ext->keyword)) == 0) {
 		if (gold == 0) {
@@ -310,6 +313,7 @@ int pray_for_items(struct room_data* rp, struct char_data *ch,
 		gold += obj->cost;
 		found = TRUE;
 	    }
+    END;
   
   
     if (found) {
@@ -321,7 +325,7 @@ int pray_for_items(struct room_data* rp, struct char_data *ch,
     return FALSE;
 }
 
-int kings_hall(struct room_data* rp, struct char_data *ch,
+int kings_hall(room_data* rp, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if (type != occurCommand || cmd != 176)
@@ -338,7 +342,7 @@ int kings_hall(struct room_data* rp, struct char_data *ch,
     return(1);
 }
 
-int bank (struct room_data* rp, struct char_data *ch,
+int bank (room_data* rp, char_data *ch,
 	  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int money;
@@ -418,10 +422,10 @@ int bank (struct room_data* rp, struct char_data *ch,
 }
 
 
-int pawnshop (struct room_data* rp, struct char_data *ch,
+int pawnshop (room_data* rp, char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct obj_data *temp1;
+    obj_data *temp1;
     int cost, discount, vone, vtwo;
     char argm[MAX_INPUT_LENGTH];
 
@@ -534,7 +538,6 @@ void SaveRoomObjects(room_data* rp)
 {    
     char	buf[256];
     CBitMap	map(top_of_objt);
-    obj_data*	next;
     obj_data*	obj;
 
     sprintf(buf, "rooms/%ld", rp->number);
@@ -548,10 +551,7 @@ void SaveRoomObjects(room_data* rp)
 
     CTaggedFile	file(&stream);
     
-    for(obj = rp->contents ; obj ; obj = next)
-    {
-	next = obj->next_content;
-	
+    OBJ_IN_LIST(obj, rp->contents)
 	if(!obj->cost || !obj->cost_per_day || 
 	   obj->type_flag == ITEM_KEY || obj->type_flag == ITEM_TRASH)
 	    extract_obj(obj);
@@ -560,7 +560,7 @@ void SaveRoomObjects(room_data* rp)
 	    map.Set(obj->item_number);
 	    obj->WriteObject(file);
 	}
-    }
+    END;
 }
 
 void LoadRoomObjects(room_data* rp)
@@ -624,7 +624,7 @@ private:
     SpecialProc*	m_proc;
 };
 
-int room_saver(struct room_data* rp, struct char_data *ch,
+int room_saver(room_data* rp, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static int loading = 0;
@@ -934,13 +934,13 @@ password_room::password_room(room_data* rp, char*& options)
     mMessage = str_dup(options);
 }
 
-int password(struct room_data* rp, struct char_data *ch,
+int password(room_data* rp, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     return special_glue(rp, ch, type, cmd, arg, sp, (password_room*) 0);
 }
 
-int kill_shift(struct room_data* rp, struct char_data *ch,
+int kill_shift(room_data* rp, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
      if(type == occurCommand && cmd == 381)
@@ -951,7 +951,7 @@ int kill_shift(struct room_data* rp, struct char_data *ch,
      return FALSE;
 }
 
-int god_protected(struct room_data* rp, struct char_data *ch,
+int god_protected(room_data* rp, char_data *ch,
 		  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     return FALSE;

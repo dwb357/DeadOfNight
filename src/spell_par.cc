@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/15 06:16:42 $
-*  $Revision: 1.42 $
+*  $Date: 1998/08/15 19:25:46 $
+*  $Revision: 1.43 $
  ************************************************************************* */
 
 #include "config.h"
@@ -293,9 +293,10 @@ void stop_follower(struct char_data *ch, bool expire)
 	    FALSE, ch, 0, ch->master, TO_VICT);
     }
   
-    array_delete(ch->master->followers, ch);
+    ch->master->followers.erase(ch);
 
     ch->master = 0;
+
     REMOVE_BIT(ch->affected_by, AFF_CHARM | AFF_GROUP);
     REMOVE_BIT(ch->mob_act, ACT_TRAILING);
 
@@ -312,11 +313,9 @@ void die_follower(struct char_data *ch)
     if (ch->master)
 	stop_follower(ch, false);
 
-    EACH_FOLLOWER(iter, dude, ch)
-	{
-	    stop_follower(dude, false);
-	}
-    END_AITER(iter);
+    CHAR_IN_LIST(dude, ch->followers)
+	stop_follower(dude, false);
+    END;
 }
 
 
@@ -329,9 +328,7 @@ void add_follower(struct char_data *ch, struct char_data *leader, bool quiet)
 
     ch->master = leader;
 
-    if(!leader->followers)
-	leader->followers = array_init(NULL, 16, 16);
-    array_insert(leader->followers, ch);
+    leader->followers.push_back(ch);
 
     act("You now follow $N.", FALSE, ch, 0, leader, TO_CHAR);
 
@@ -409,9 +406,7 @@ void say_spell( struct char_data *ch, struct spell_info* spell)
   sprintf(buf2,"$n utters the words, '%s'", buf);
   sprintf(buf, "$n utters the words, '%s'", spell->name);
 
-  for(temp_char = real_roomp(ch->in_room)->people;
-      temp_char;
-      temp_char = temp_char->next_in_room)
+  CHAR_IN_LIST(temp_char, real_roomp(ch->in_room)->people)
     if(temp_char != ch) {
       /*
        **  Remove-For-Multi-Class
@@ -422,7 +417,7 @@ void say_spell( struct char_data *ch, struct spell_info* spell)
 	act(buf2, FALSE, ch, 0, temp_char, TO_VICT);
 
     }
-
+  END;
 }
 
 bool saves_spell(struct char_data *ch,
@@ -878,7 +873,7 @@ void do_dispel(struct char_data* ch, char* argument, int cmd)
 	tar = get_char_room_vis(ch, targ);
 	if(!tar)
 	{
-	    count = 1;
+	    count = 0;
 	    tar = get_char_vis_world(ch, targ, &count);
 	    if(!tar)
 	    {
@@ -944,7 +939,7 @@ void do_ongoing_mana(struct char_data* ch, char* argument, int cmd)
     struct affected_type*	aff;
     struct char_data*		targ;
     
-    EACH_CHARACTER(c_iter, targ) {
+    EACH_CHARACTER(targ) {
 	for(aff = targ->affected ; aff ; aff = aff->next())
 	{
 	    if(ch->Ident() == aff->caster_id())
@@ -954,7 +949,7 @@ void do_ongoing_mana(struct char_data* ch, char* argument, int cmd)
 	    }
 	}
     }
-    END_AITER(c_iter);
+    END;
 
     print_ch(ch, "%-20s %3d\n\r", "Total:", total);
 }

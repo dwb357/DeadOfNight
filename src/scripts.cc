@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1998/08/23 08:36:25 $
-*  $Revision: 1.25 $
+*  $Date: 1998/10/16 04:55:06 $
+*  $Revision: 1.26 $
 **************************************************************************/
 
 
@@ -510,7 +510,7 @@ game_data *find_var_object(char *var, game_data *go)
 /* sets str to the replacement for random.field */
 void find_random_replacement(game_data *go, char *field, char *str)
 {
-    char_data *rndm = NULL, *ch, *c;
+    char_data *rndm = NULL, *ch, *c = 0;
     obj_data *obj = NULL;
     room_data *room = NULL;
     int count = 0, num = 0;
@@ -523,7 +523,7 @@ void find_random_replacement(game_data *go, char *field, char *str)
 	{
 	case DATATYPE_CHAR:
 	    ch = (char_data *) go;
-	    for (c = real_roomp(ch->in_room)->people; c; c = c->next_in_room)
+	    CHAR_IN_LIST(c, real_roomp(ch->in_room)->people)
 		if (!IS_SET(c->flags, PLR_NOHASSLE) && (c != ch) &&
 		    CAN_SEE(ch, c))
 		{
@@ -531,6 +531,7 @@ void find_random_replacement(game_data *go, char *field, char *str)
 			rndm = c;
 		    count++;
 		}
+	    END;
 	    break;
 
 	case DATATYPE_OBJ:
@@ -538,24 +539,26 @@ void find_random_replacement(game_data *go, char *field, char *str)
 	    if ((room = real_roomp(room_of_object(obj))) == NULL)
 		break;
 	    
-	    for (c = room->people; c; c = c->next_in_room)
+	    CHAR_IN_LIST(ch, room->people)
 		if (!IS_SET(c->flags, PLR_NOHASSLE) && !GET_INVIS_LEV(c))
 		{
 		    if (!number(0, count))
 			rndm = c;
 		    count++;
 		}
+	    END;
 	    break;
 
 	case DATATYPE_ROOM:
 	    room = (room_data *) go;
-	    for (c = room->people; c; c = c->next_in_room)
+	    CHAR_IN_LIST(c, room->people)
 		if (!IS_SET(c->flags, PLR_NOHASSLE) && !GET_INVIS_LEV(c))
 		{
 		    if (!number(0, count))
 			rndm = c;
 		    count++;
 		}
+	    END;
 	    break;
 	}
 	

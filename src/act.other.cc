@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/04 05:07:07 $
-*  $Revision: 1.57 $
+*  $Date: 1998/09/29 02:38:24 $
+*  $Revision: 1.58 $
 ************************************************************************* */
 
 #include "config.h"
@@ -405,15 +405,14 @@ void do_afk(char_data *ch, char *argument, int cmd)
         strcpy(message, "$n returns to the keyboard.");
     }   
         
-    for (v = real_roomp(ch->in_room)->people; v; v = v->next_in_room)
-    {   
+    CHAR_IN_LIST(v, real_roomp(ch->in_room)->people)
         if (ch == v)
             continue;
         else if (stealth && (GET_TRUST(v) < ch->invis_level))
             continue;
         else
             act(message, FALSE, ch, 0, v, TO_VICT);
-    }  
+    END;
 }       
 
 void do_brief(char_data *ch, char *argument, int cmd)
@@ -615,19 +614,17 @@ void do_group(char_data *ch, char *argument, int cmd)
 		act(buf,FALSE,ch, 0, k, TO_CHAR);
 	    }
       
-	    EACH_FOLLOWER(iter, dude, k)
+	    CHAR_IN_LIST(dude, k->followers)
+		if(IS_AFFECTED(dude, AFF_GROUP)) 
 		{
-		    if(IS_AFFECTED(dude, AFF_GROUP)) 
-		    {
-			char buf[256];
-			sprintf(buf,"             $N   [%d,%d,%d]",
-				GET_HIT(dude),
-				GET_MANA(dude),
-				GET_MOVE(dude));
-			act(buf,FALSE,ch, 0, dude, TO_CHAR);
-		    }
+		    char buf[256];
+		    sprintf(buf,"             $N   [%d,%d,%d]",
+			    GET_HIT(dude),
+			    GET_MANA(dude),
+			    GET_MOVE(dude));
+		    act(buf,FALSE,ch, 0, dude, TO_CHAR);
 		}
-	    END_AITER(iter);
+	    END;
 	}
     
 	return;
@@ -640,14 +637,12 @@ void do_group(char_data *ch, char *argument, int cmd)
     }
     else if(!strcmp(name, "all")) 
     {
-	EACH_FOLLOWER(iter, victim, ch)
-	    {
-		if(!IS_AFFECTED(victim, AFF_GROUP) && 
-		   !IS_SET(victim->mob_act, ACT_TRAILING) &&
-		   victim->in_room == ch->in_room)
-		    add_group(ch, victim);
-	    }
-	END_AITER(iter);
+	CHAR_IN_LIST(victim, ch->followers)
+	    if(!IS_AFFECTED(victim, AFF_GROUP) && 
+	       !IS_SET(victim->mob_act, ACT_TRAILING) &&
+	       victim->in_room == ch->in_room)
+		add_group(ch, victim);
+	END;
     }
     else if (!(victim = get_char_room_vis(ch, name))) 
     {
@@ -709,13 +704,11 @@ void do_ungroup(char_data *ch, char *argument, int cmd)
     }
     else if(!strcmp(name, "all")) 
     {
-	EACH_FOLLOWER(iter, victim, ch)
-	    {
-		if(IS_AFFECTED(victim, AFF_GROUP) &&
-		   !IS_SET(victim->mob_act, ACT_TRAILING))
-		    remove_group(ch, victim);
-	    }
-	END_AITER(iter);
+	CHAR_IN_LIST(victim, ch->followers)
+	    if(IS_AFFECTED(victim, AFF_GROUP) &&
+	       !IS_SET(victim->mob_act, ACT_TRAILING))
+		remove_group(ch, victim);
+	END;
     }
     else if (!(victim = get_char_room_vis(ch, name))) 
     {
@@ -765,14 +758,12 @@ void do_split(char_data *ch, char *argument, int cmd)
        IS_PC(leader))
 	members++;
 
-    EACH_FOLLOWER(iter, dude, leader)
-	{
-	    if(IS_AFFECTED(dude, AFF_GROUP) &&
-	       dude->in_room == ch->in_room &&
-	       IS_PC(dude))
-		members++;
-	}
-    END_AITER(iter);
+    CHAR_IN_LIST(dude, leader->followers)
+	if(IS_AFFECTED(dude, AFF_GROUP) &&
+	   dude->in_room == ch->in_room &&
+	   IS_PC(dude))
+	    members++;
+    END;
 
     if(!members)
     {
@@ -804,28 +795,27 @@ void do_split(char_data *ch, char *argument, int cmd)
 	if(ch != leader)
 	    send_to_char(buf, leader);
     }
-    EACH_FOLLOWER(iter, dude, leader)
+    
+    CHAR_IN_LIST(dude, leader->followers)
+	if(IS_AFFECTED(dude, AFF_GROUP) &&
+	   dude->in_room == ch->in_room &&
+	   IS_PC(dude))
 	{
-	    if(IS_AFFECTED(dude, AFF_GROUP) &&
-	       dude->in_room == ch->in_room &&
-	       IS_PC(dude))
-	    {
-		if((GET_GOLD(dude)<2000000) || (GET_TRUST(ch)>TRUST_SAINT) ||
-		   (GET_TRUST(dude)>TRUST_SAINT)) {
-		    GET_GOLD(dude) += split;
-		    GET_GOLD(ch) -= split;
-		    if(ch != dude)
-			send_to_char(buf, dude);
-		} else {
-		    send_to_char("You can not possibly carry any more coins!  Visit a bank.\n\r", dude);
+	    if((GET_GOLD(dude)<2000000) || (GET_TRUST(ch)>TRUST_SAINT) ||
+	       (GET_TRUST(dude)>TRUST_SAINT)) {
+		GET_GOLD(dude) += split;
+		GET_GOLD(ch) -= split;
+		if(ch != dude)
+		    send_to_char(buf, dude);
+	    } else {
+		send_to_char("You can not possibly carry any more coins!  Visit a bank.\n\r", dude);
 
-		    if(ch!=dude)
-			print_ch(ch,"%s can not possibly carry any more coins!\n\r",
-				 GET_NAME(dude));
-		}
+		if(ch!=dude)
+		    print_ch(ch,"%s can not possibly carry any more coins!\n\r",
+			     GET_NAME(dude));
 	    }
 	}
-    END_AITER(iter);
+    END;
 }
 
 void do_quaff(char_data *ch, char *argument, int cmd)
@@ -1212,7 +1202,7 @@ void panic_save(int signo)
     rl_dump(0);
     fprintf(stderr, "In panic save...  signo %d\n", signo);
 
-    EACH_DESCRIPTOR(d_iter, i)
+    EACH_DESCRIPTOR(i)
     {
 	if ((i->connected==CON_PLAYING) && 
 	    (i->character)&&(IS_PC(i->character)))
@@ -1220,15 +1210,15 @@ void panic_save(int signo)
 	    do_save(i->character,"",0);
 	}
     }
-    END_ITER(d_iter);
+    END;
 
-    EACH_CHARACTER(c_iter, c)
+    EACH_CHARACTER(c)
     {
 	if((IS_PC(c))&&(!c->desc)) {
 	    do_save(c,"",0);
 	}
     }
-    END_AITER(c_iter);
+    END;
 		
     log("BUG BUG BUG BUG BUG BUG BUG BUG");
     kill(getpid(), SIGKILL);

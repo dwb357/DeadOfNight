@@ -27,7 +27,6 @@
 #include "occur.h"
 #include "timers.h"
 #include "periodic.h"
-#include "hash.h"
 #include "actor.h"
 #include "sound.h"
 #include "mobact.h"
@@ -36,13 +35,29 @@
 #include "spells.h"
 #include "spelltab.h"
 
-#define OBJ_HASH	16383
-hash_header		obj_hash;
-array_t			object_list;
+#include <map>
 
-#define	CHAR_HASH	16383
-hash_header		mob_hash;
-array_t			character_list;		/* global l-list of chars */
+template <class T>
+class game_map : public map<unsigned long, T>
+{
+public:
+    void erase(unsigned long id) {
+	iterator it = map<unsigned long, T>::find(id);
+	if(it != end())
+	    map<unsigned long, T>::erase(it);
+    }
+
+    T find(unsigned long id) {
+	iterator it = map<unsigned long, T>::find(id);
+	return (it != end()) ? (*it).second : NULL;
+    }
+};
+
+game_map<obj_data*>	obj_hash;
+obj_list		object_list;
+
+game_map<char_data*>	mob_hash;
+char_list		character_list;
 
 #define ZO_DEAD  999
 
@@ -199,18 +214,10 @@ public:
 void obj_to_world(struct obj_data* obj)
 {
     char		buf[256];
-    static int		initted = 0;
     
-    if(!initted)
-    {
-	initted++;
-	array_init(&object_list, 8196, 1024);
-	init_hash_table(&obj_hash, 0, OBJ_HASH);
-    }
-    
-    array_insert(&object_list, obj);
+    object_list.push_front(obj);
 
-    hash_enter(&obj_hash, obj->Ident(), obj);
+    obj_hash[obj->Ident()] = obj;
 	
     if((ITEM_TYPE(obj) == ITEM_AUDIO) && obj->value[0])
 	(new obj_sound_event(obj))->requeue();
@@ -228,9 +235,9 @@ void obj_from_world(struct obj_data* obj)
 {
     OccurToObj(obj, 0, occurDelete, 0, NULL);
     
-    array_delete(&object_list, obj);
+    object_list.erase(obj);
 
-    hash_remove(&obj_hash, obj->Ident());
+    obj_hash.erase(obj->Ident());
     
     if(obj->corpse_timer)
 	delete obj->corpse_timer;
@@ -244,14 +251,14 @@ void obj_from_world(struct obj_data* obj)
 
 struct char_data*	FindChar(CHARACTER id)
 {
-    return id ? (struct char_data*) hash_find(&mob_hash, id) : 0;
+    return mob_hash.find(id);
 }
 
 void purge_mobiles(void)
 {
     struct char_data*	ch;
     
-    EACH_CHARACTER(iter, ch)
+    EACH_CHARACTER(ch)
     {
 	BEGIN_ACTOR(ch)
 	{
@@ -260,36 +267,26 @@ void purge_mobiles(void)
 	}
 	END_ACTOR;
     }
-    END_AITER(iter);
+    END;
 
     kill_index(mob_index, top_of_mobt);
-
-    array_kill(&character_list);
-
-    destroy_hash_table(&mob_hash, NULL);
 }
 
 
 void char_to_world(struct char_data* ch)
 {
-    static int	initted = 0;
-    
-    if(!initted)
-    {
-	initted++;
-	array_init(&character_list, 8196, 1024);
-	init_hash_table(&mob_hash, 0, CHAR_HASH);
-    }
-    
     if(ch->nr >= 0)
     {
 	mob_index[ch->nr].number++;
 	mob_count++;
     }
 
-    array_insert(&character_list, ch);
+    if(IS_PC(ch))
+	character_list.push_front(ch);
+    else
+	character_list.push_back(ch);
 
-    hash_enter(&mob_hash, ch->Ident(), ch);
+    mob_hash[ch->Ident()] = ch;
 
     queue_mobile_activity(ch);
 
@@ -315,9 +312,9 @@ void char_from_world(struct char_data* ch)
 	    ch->timers[i] = 0;
 	}
 
-    hash_remove(&mob_hash, ch->Ident());
+    mob_hash.erase(ch->Ident());
 
-    array_delete(&character_list, ch);
+    character_list.erase(ch);
 }
 
 
@@ -326,16 +323,14 @@ void purge_objects(void)
     int			i;
     struct obj_data*	obj;
     
-    EACH_OBJECT(iter, obj)
+    EACH_OBJECT(obj)
     {
 	fprintf(stderr, "Undeleted object: %s\n", OBJ_NAME(obj));
 	extract_obj(obj);
     }
-    END_AITER(iter);
+    END;
 
     kill_index(obj_index, top_of_objt);
-
-    array_kill(&object_list);
 }
 
 /*search the entire world for an object number, and return a pointer  */
@@ -343,19 +338,19 @@ struct obj_data *get_obj_num(int nr)
 {
     struct obj_data *i;
 
-    EACH_OBJECT(iter, i)
+    EACH_OBJECT(i)
     {
 	if (i->item_number == nr) 
-	    break;
+	    return i;
     }
-    END_AITER(iter);
+    END;
     
-    return i;
+    return 0;
 }
 
 struct obj_data*	FindObject(OBJECT id)
 {
-    return id ? (struct obj_data*) hash_find(&obj_hash, id) : 0;
+    return obj_hash.find(id);
 }
 
 #define MOBILE_TIME	(PULSE_MOBILE * TICK_WRAP_COUNT)
@@ -396,11 +391,10 @@ int next_mobile_activity(struct char_data* mob)
 	   target, but... */
 	flags = flags != ACT_AGGRESSIVE;
 
-	for(targ = rp->people ; targ ; targ = targ->next_in_room)
-	{
+	CHAR_IN_LIST(targ, rp->people)
 	    if((targ != mob) && (flags || IS_PC(targ)))
 		return MOBILE_TIME;
-	}
+	END;
     }
     
     /* wandering mobs always get pulses, this should probably
@@ -494,14 +488,16 @@ public:
 	    goto kill_event;
 	}
     
-	while((obj = rp->contents) != 0)
+	while(!rp->contents.empty())
 	{
+	    obj = rp->contents.back();
 	    obj_from_room(obj);
 	    obj_to_room(obj, rp->tele_targ);
 	}
     
-	while((ch = rp->people) != 0)
+	while(!rp->people.empty())
 	{
+	    ch = rp->people.back();
 	    char_from_room(ch);
 	    char_to_room(ch, rp->tele_targ);
 
@@ -575,18 +571,16 @@ public:
 	    goto clear_river;
 	}
 
-	while((obj = rp->contents) != 0)
+	while(!rp->contents.empty())
 	{
+	    obj = rp->contents.back();
 	    obj_from_room(obj);
 	    obj_to_room(obj, targ);
 	}
 
 	sprintf(buf, "You drift %s\n\r", dirs[rd]);
     
-	for(ch = rp->people ; ch ; ch = next_ch)
-	{
-	    next_ch = ch->next_in_room;
-
+	CHAR_IN_LIST(ch, rp->people)
 	    if(MOUNTED(ch) ||	/* wait for mount */
 	       IS_AFFECTED(ch, AFF_FLYING)) /* flyers don't drift */
 		continue;
@@ -598,16 +592,13 @@ public:
 	    
 		send_to_char(buf, c);
 
-		if(c == next_ch)
-		    next_ch = c->next_in_room;
-
 		char_from_room(c);
 		char_to_room(c, targ);
 		do_look(c, "", 15);
 	    }
-	}
+	END;
 
-	if(rp->people)		/* if anybody still in room resched */
+	if(!rp->people.empty())	/* if anybody still in room resched */
 	    queue(next_pulse(rp->river_speed), TRUE);
 	else
 	{

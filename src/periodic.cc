@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:26 $
-*  $Revision: 1.54 $
+*  $Date: 1998/10/05 21:44:23 $
+*  $Revision: 1.55 $
 */
 
 #include "config.h"
@@ -635,8 +635,9 @@ void	RaiseUndead(void)
 		    FREE(md);
 		}
 
-		while((mob = rp->lurkers) != NULL)
+		while(!rp->lurkers.empty())
 		{
+		    mob = rp->lurkers.back();
 		    char_from_room(mob);
 		    char_to_room(mob, i);
 		    act("With a fearsome groan $n emerges from the ground.\n",
@@ -662,12 +663,8 @@ void	SettleUndead(void)
 	if(rp)
 	{
 	    struct char_data*	mob;
-	    struct char_data*	next;
 	    
-	    for(mob = rp->people ; mob ; mob = next)
-	    {
-		next = mob->next_in_room;
-		
+	    CHAR_IN_LIST(mob, rp->people)
 		if(MobVnum(mob) == MOB_UNDEAD)
 		{
 		    act("With a mind-numbing shriek $n sinks into the ground.",
@@ -675,7 +672,7 @@ void	SettleUndead(void)
 		    char_from_room(mob);
 		    char_lurk_room(mob, i);
 		}
-	    }
+	    END;
 	}
     }
 }

@@ -4,8 +4,8 @@
 *  Usage: contains functions ns lookup and ident
 *
 *  $Author: dwb $
-*  $Date: 1998/03/03 23:58:31 $
-*  $Revision: 1.17 $
+*  $Date: 1998/04/20 19:02:50 $
+*  $Revision: 1.18 $
 **************************************************************************/
 
 #include "config.h"
@@ -149,14 +149,14 @@ descriptor_data*	find_ns_desc(process_t* proc)
 {
     descriptor_data*	d;
     
-    EACH_DESCRIPTOR(iter, d)
+    EACH_DESCRIPTOR(d)
     {
 	if (d->ns_proc == proc)
-	    break;
+	    return d;
     }
-    END_ITER(iter);
+    END;
 
-    return d;
+    return 0;
 }
 
 /* print an internet host address prettily */

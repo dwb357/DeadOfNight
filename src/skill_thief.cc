@@ -25,9 +25,9 @@
 #include "multiclass.h"
 #include "occur.h"
  
-void do_bash(struct char_data *ch, char *argument, int cmd)
+void do_bash(char_data *ch, char *argument, int cmd)
 {
-    struct char_data *victim;
+    char_data *victim;
     int mods;
     char* verb = cmd == 157 ? "bash" : "trip";
     int skill = cmd == 157 ? SKILL_BASH : SKILL_TRIP;
@@ -91,9 +91,9 @@ void do_bash(struct char_data *ch, char *argument, int cmd)
     WAIT_STATE(ch, 4);
 }
 
-void do_retreat(struct char_data *ch, char *argument, int cmd)
+void do_retreat(char_data *ch, char *argument, int cmd)
 {
-    struct char_data *fighting;
+    char_data *fighting;
     char direction[MAX_INPUT_LENGTH];
     int dir;
     int did, was_room;
@@ -162,9 +162,9 @@ void do_retreat(struct char_data *ch, char *argument, int cmd)
 
 /*** thief skills ***/
 
-void do_backstab(struct char_data *ch, char *argument, int cmd)
+void do_backstab(char_data *ch, char *argument, int cmd)
 {
-    struct char_data *victim;
+    char_data *victim;
     int mods;
     obj_data* wielded;
     int w_type;
@@ -339,12 +339,12 @@ void do_backstab(struct char_data *ch, char *argument, int cmd)
     WAIT_STATE(ch, PULSE_VIOLENCE);
 }
   
-void do_throw(struct char_data *ch, char *argument, int cmd)
+void do_throw(char_data *ch, char *argument, int cmd)
 {
-  struct obj_data *obj;
+  obj_data *obj;
   char arg1[MAX_INPUT_LENGTH],arg2[MAX_INPUT_LENGTH];
   int rng, dr;
-  struct char_data *targ;
+  char_data *targ;
 
   if (!can_do(ch, SKILL_THROW, FALSE))
     return;
@@ -396,13 +396,13 @@ void do_throw(struct char_data *ch, char *argument, int cmd)
   WAIT_STATE(ch,PULSE_VIOLENCE);
 }
 
-void do_pick(struct char_data *ch, char *argument, int cmd)
+void do_pick(char_data *ch, char *argument, int cmd)
 {
     int percent;
     int door;
-    struct room_direction_data *back = 0, *exitp ;
-    struct obj_data *obj;
-    struct room_data      *rp = real_roomp(ch->in_room);
+    room_direction_data *back = 0, *exitp ;
+    obj_data *obj;
+    room_data      *rp = real_roomp(ch->in_room);
     const char* error;
     
     if (!can_do(ch, SKILL_PICK_LOCK, FALSE))
@@ -494,7 +494,7 @@ bool IsCivilized(int room)
     return rp && IS_SET(rp->room_flags, CIVILIZED);
 }
 
-void FailSteal(struct char_data* ch, struct char_data* victim, int percent,
+void FailSteal(char_data* ch, char_data* victim, int percent,
                char* mVict, char* mOthers)
 {
     act("Oops..", FALSE, ch,0,0,TO_CHAR);
@@ -535,7 +535,7 @@ void FailSteal(struct char_data* ch, struct char_data* victim, int percent,
 
         if(IS_SET(ch->mob_act, ACT_POLYSELF))
         {
-            struct char_data* o = real_character(ch);
+            char_data* o = real_character(ch);
 
             if(GET_NAME(o) && IS_PC(victim))
                 print_ch(victim,"You recognize that mobile as %s!\n\r",
@@ -555,10 +555,10 @@ void FailSteal(struct char_data* ch, struct char_data* victim, int percent,
     }
 }
 
-void do_steal(struct char_data *ch, char *argument, int cmd)
+void do_steal(char_data *ch, char *argument, int cmd)
 {
-    struct char_data *victim;
-    struct obj_data *obj = 0;
+    char_data *victim;
+    obj_data *obj = 0;
     char obj_name[MAX_INPUT_LENGTH];
     int percent = 0;
     int gold, eq_pos = -1;
@@ -592,7 +592,7 @@ void do_steal(struct char_data *ch, char *argument, int cmd)
     {
         if (!(obj = get_obj_in_list_vis(ch, obj_name, victim->carrying)))
         {
-            for (eq_pos = 0; (eq_pos < MAX_WEAR); eq_pos++)
+            for (eq_pos = 1; (eq_pos < MAX_WEAR); eq_pos++)
                 if (victim->equipment[eq_pos] &&
                     (isname(obj_name, OBJ_NAME(victim->equipment[eq_pos]))) &&
                     CAN_SEE_OBJ(ch,victim->equipment[eq_pos])) 
@@ -681,7 +681,7 @@ void do_steal(struct char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_hide(struct char_data *ch, char *argument, int cmd)
+void do_hide(char_data *ch, char *argument, int cmd)
 {
   int mod;
 
@@ -710,7 +710,7 @@ void do_hide(struct char_data *ch, char *argument, int cmd)
       SET_BIT(ch->affected_by, AFF_HIDE);
 }
 
-void do_sneak(struct char_data *ch, char *arg, int cmd)
+void do_sneak(char_data *ch, char *arg, int cmd)
 {
   
   int mod;
@@ -741,16 +741,16 @@ void do_sneak(struct char_data *ch, char *arg, int cmd)
       SET_BIT(ch->affected_by, AFF_SNEAK);
 }
 
-int search_object(struct char_data* ch, struct obj_data* obj, int chance);
-void search_room(struct char_data* ch, int chance);
-int search_exit(struct char_data* ch, struct room_data* rp,
+int search_object(char_data* ch, obj_data* obj, int chance);
+void search_room(char_data* ch, int chance);
+int search_exit(char_data* ch, room_data* rp,
                 int dir, int chance);
 
-void do_search(struct char_data *ch, char *arg, int cmd)
+void do_search(char_data *ch, char *arg, int cmd)
 {
     char                item[MAX_INPUT_LENGTH];
-    struct obj_data*    obj;
-    struct room_data*   rp;
+    obj_data*    obj;
+    room_data*   rp;
     int                 chance;
     int                 dir;
 
@@ -793,7 +793,7 @@ void do_search(struct char_data *ch, char *arg, int cmd)
     WAIT_STATE(ch, 2 * PULSE_VIOLENCE);
 }
 
-int search_object(struct char_data* ch, struct obj_data* obj, int chance)
+int search_object(char_data* ch, obj_data* obj, int chance)
 {
     if(!CAN_SEE_OBJ(ch, obj))
         return 0;
@@ -810,10 +810,10 @@ int search_object(struct char_data* ch, struct obj_data* obj, int chance)
     return 0;
 }
 
-void search_room(struct char_data* ch, int chance)
+void search_room(char_data* ch, int chance)
 {
-    struct room_data*   rp;
-    struct obj_data*    obj;
+    room_data*   rp;
+    obj_data*	obj;
     int                 dir;
     int                 found = 0;
 
@@ -834,9 +834,10 @@ void search_room(struct char_data* ch, int chance)
         if(search_exit(ch, rp, dir, chance))
             found++;
 
-    for(obj = rp->contents ; obj ; obj = obj->next_content)
+    OBJ_IN_LIST(obj, rp->contents)
         if(search_object(ch, obj, chance))
             found++;
+    END;
 
     if(!found)
     {
@@ -845,15 +846,15 @@ void search_room(struct char_data* ch, int chance)
     }
 }
 
-int search_exit(struct char_data* ch, struct room_data* rp,
+int search_exit(char_data* ch, room_data* rp,
                 int dir, int chance)
 {
     int                         found = 0;
-    struct room_direction_data* exit;
+    room_direction_data* exit;
 
     if((exit = rp->dir_option[dir]) != NULL)
     {
-        struct room_data*       dest;
+        room_data*       dest;
         int                     seen = 1;
 
         /* is the exit secret? */
@@ -894,7 +895,7 @@ int search_exit(struct char_data* ch, struct room_data* rp,
     return found;
 }
 
-void do_appraise(struct char_data* ch, char* arg, int cmd)
+void do_appraise(char_data* ch, char* arg, int cmd)
 {
     char item[MAX_INPUT_LENGTH];
     obj_data* it;
@@ -925,7 +926,7 @@ void do_appraise(struct char_data* ch, char* arg, int cmd)
 }
 
 
-void do_climb(struct char_data* ch, char* arg, int cmd)
+void do_climb(char_data* ch, char* arg, int cmd)
 {
     char name[MAX_INPUT_LENGTH];
     int dir;
@@ -1033,7 +1034,7 @@ public:
     }
 };
 
-void do_dirt_throw(struct char_data* ch, char* arg, int cmd)
+void do_dirt_throw(char_data* ch, char* arg, int cmd)
 {
     char name[MAX_INPUT_LENGTH];
     char_data* opp;
@@ -1077,7 +1078,7 @@ void do_dirt_throw(struct char_data* ch, char* arg, int cmd)
     WAIT_STATE(ch, 4);
 }
 
-void do_palm(struct char_data* ch, char* arg, int cmd)
+void do_palm(char_data* ch, char* arg, int cmd)
 {
     char	arg1[MAX_INPUT_LENGTH];
     char	arg2[MAX_INPUT_LENGTH];
@@ -1125,7 +1126,7 @@ void do_palm(struct char_data* ch, char* arg, int cmd)
     WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
-void do_place(struct char_data* ch, char* arg, int cmd)
+void do_place(char_data* ch, char* arg, int cmd)
 {
     char	arg1[MAX_INPUT_LENGTH];
     char	arg2[MAX_INPUT_LENGTH];

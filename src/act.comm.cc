@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/06 03:26:14 $
-*  $Revision: 1.16 $
+*  $Date: 1998/06/18 20:15:13 $
+*  $Revision: 1.17 $
  ************************************************************************* */
 
 #include "config.h"
@@ -158,12 +158,10 @@ void do_tell_group(struct char_data *ch, char *message, int)
     
     tell_one(ch, leader, message, 1);
     
-    EACH_FOLLOWER(iter, f, leader) 
-	{
-	    if(IS_AFFECTED(f, AFF_GROUP))
-		tell_one(ch, f, message, 1);
-	}
-    END_AITER(iter);
+    CHAR_IN_LIST(f, leader->followers)
+	if(IS_AFFECTED(f, AFF_GROUP))
+	    tell_one(ch, f, message, 1);
+    END;
 }
 
 void do_tell(struct char_data *ch, char *argument, int cmd)

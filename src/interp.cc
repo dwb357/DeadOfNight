@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 19:25:41 $
-*  $Revision: 1.75 $
+*  $Date: 1998/08/23 22:29:05 $
+*  $Revision: 1.76 $
 */
 
 #include "config.h"
@@ -54,21 +54,21 @@ inline int STATE(descriptor_data* d)
 #define	MAX_NAME_LEN	15
 
 /* forward declarations */
-int do_huh(struct char_data *ch, char *arg);
-void enter_game(struct descriptor_data* d, int to_room);
-void nanny_name(struct descriptor_data* d, const char* arg);
-void nanny_password(struct descriptor_data* d, const char* arg);
-void nanny_confirm(struct descriptor_data* d, const char* arg);
-void nanny_auth(struct descriptor_data* d, const char* arg);
-void nanny_motd(struct descriptor_data* d, const char* arg);
-void nanny_imotd(struct descriptor_data* d, const char* arg);
+int do_huh(char_data *ch, char *arg);
+void enter_game(descriptor_data* d, int to_room);
+void nanny_name(descriptor_data* d, const char* arg);
+void nanny_password(descriptor_data* d, const char* arg);
+void nanny_confirm(descriptor_data* d, const char* arg);
+void nanny_auth(descriptor_data* d, const char* arg);
+void nanny_motd(descriptor_data* d, const char* arg);
+void nanny_imotd(descriptor_data* d, const char* arg);
 
-int show_motd(struct descriptor_data* d);
-int show_imotd(struct descriptor_data* d);
-void request_auth(struct descriptor_data* d);
-int check_reconnect(struct descriptor_data* d);
-void reconnect(struct descriptor_data* d, struct char_data* ch);
-void create_player(struct char_data* ch);
+int show_motd(descriptor_data* d);
+int show_imotd(descriptor_data* d);
+void request_auth(descriptor_data* d);
+int check_reconnect(descriptor_data* d);
+void reconnect(descriptor_data* d, char_data* ch);
+void create_player(char_data* ch);
 
 #ifdef __cplusplus
 extern "C"
@@ -108,7 +108,7 @@ char* AUTH_MESSAGE =
 
 "PLEASE BE PATIENT AND ALLOW AN IMMORTAL TO REVIEW YOUR CASE AND AUTHORIZE YOU!\n\r\n\r";
 
-void hide_test(struct char_data *ch, int cmd)
+void hide_test(char_data *ch, int cmd)
 {
   /* for now legal commands include tell/gtell, can be removed later */  
   static int legal[]={8 /*exits*/, 15 /*look*/, 16 /*score*/, 19 /*tell*/,
@@ -141,9 +141,9 @@ void hide_test(struct char_data *ch, int cmd)
   unhide(ch);
 }
 
-void command_interpreter(struct char_data *ch, char *argument, int expand)
+void command_interpreter(char_data *ch, char *argument, int expand)
 {
-    struct command_info* cmd;
+    command_info* cmd;
     int index;
     char* input;
     char* arg;
@@ -342,12 +342,12 @@ void argument_interpreter(char *argument,char *first_arg,char *second_arg )
 }
 
 
-int special(struct char_data *ch, int cmd, char *arg)
+int special(char_data *ch, int cmd, char *arg)
 {
     return OccurToPresent(ch, occurCommand, cmd, arg);
 }
 
-int do_huh(struct char_data* ch, char* command)
+int do_huh(char_data* ch, char* command)
 {
     if(!OccurToPresent(ch, occurHuh, 0, command))
     {
@@ -503,7 +503,7 @@ void set_connected(descriptor_data* d, int state)
 }
 
 /* deal with newcomers and other non-playing sockets */
-void nanny(struct descriptor_data *d, const char *arg)
+void nanny(descriptor_data *d, const char *arg)
 {
     ring_log(0, "nanny: name=%s: state=%d: %s\n",
 	     d->character ? GET_NAME(d->character) : "unnamed",
@@ -530,7 +530,7 @@ void nanny(struct descriptor_data *d, const char *arg)
     }
 }
 
-void nanny_name(struct descriptor_data* d, const char* arg)
+void nanny_name(descriptor_data* d, const char* arg)
 {
     char	name[MAX_NAME_LEN + 1];
 
@@ -571,7 +571,7 @@ void nanny_name(struct descriptor_data* d, const char* arg)
     }
 }
 
-void nanny_password(struct descriptor_data* d, const char* arg)
+void nanny_password(descriptor_data* d, const char* arg)
 {
     if (!*arg)
 	set_connected(d, CON_DISCONNECT);
@@ -611,17 +611,17 @@ void nanny_password(struct descriptor_data* d, const char* arg)
     }
 }
 
-void nanny_motd(struct descriptor_data* d, const char* arg)
+void nanny_motd(descriptor_data* d, const char* arg)
 {
     set_connected(d, CON_IMOTD);
 }
 
-void nanny_imotd(struct descriptor_data* d, const char* arg)
+void nanny_imotd(descriptor_data* d, const char* arg)
 {
     set_connected(d, CON_PLAYING);
 }
 
-void nanny_confirm(struct descriptor_data* d, const char* arg)
+void nanny_confirm(descriptor_data* d, const char* arg)
 {
     if(strcmp(ss_data(d->character->password), arg))
 	set_connected(d, CON_NAME);
@@ -629,7 +629,7 @@ void nanny_confirm(struct descriptor_data* d, const char* arg)
 	set_connected(d, CON_AUTH);
 }
 
-void nanny_auth(struct descriptor_data* d, const char* arg)
+void nanny_auth(descriptor_data* d, const char* arg)
 {
     if(d->auth_state == NEWBIE_START)
 	create_player(d->character);
@@ -639,7 +639,7 @@ void nanny_auth(struct descriptor_data* d, const char* arg)
 	request_auth(d);
 }
 
-void request_auth(struct descriptor_data* d)
+void request_auth(descriptor_data* d)
 {
     char	buf[256];
 
@@ -650,36 +650,37 @@ void request_auth(struct descriptor_data* d)
     WriteToImmort(buf, 0);
 }
 
-int check_reconnect(struct descriptor_data* d)
+int check_reconnect(descriptor_data* d)
 {
     char*	conn = GET_REAL_NAME(d->character);
     char*	name;
-    struct char_data*		ch = 0;
-    
-    EACH_CHARACTER(c_iter, ch)
+    char_data*	ch = 0;
+    char_data*	found = 0;
+
+    EACH_CHARACTER(ch)
     {
 	if(ch->desc != d &&
 	   ch != d->character &&
 	   IS_PC(ch) &&
 	   !str_cmp(conn, GET_REAL_NAME(ch)))
-	    break;
+	{
+	    reconnect(d, ch);
+	    return 1;
+	}
     }
-    END_AITER(c_iter);
-
-    if(ch)
-    {
-	reconnect(d, ch);
-	return 1;
-    }
+    END;
 
     return 0;
 }
 
-void reconnect(struct descriptor_data* d, struct char_data* ch)
+void reconnect(descriptor_data* d, char_data* ch)
 {
     char	buf[MAX_STRING_LENGTH];
     bool	overtake = false;
     
+    while(ch->curr)
+	ch = ch->curr;
+
     if(ch->desc)
     {				// nuke old descriptor
 	ch->desc->character = 0;
@@ -751,15 +752,15 @@ void reconnect(struct descriptor_data* d, struct char_data* ch)
     ch->was_fighting = 0;
 }
 
-void create_player(struct char_data* ch)
+void create_player(char_data* ch)
 {
     char*	pwd = crypt(ss_data(ch->password), GET_NAME(ch));
-    struct char_data*		tch = 0;
+    char_data*		tch = 0;
     
     // do one last check for player dupping before entering the game
     // We can't just use the check reconnect, because the passwds might
     // be different (different people creating same char at same time)
-    EACH_CHARACTER(c_iter, tch)
+    EACH_CHARACTER(tch)
     {
 	if(tch->desc != ch->desc &&
 	   tch != ch &&
@@ -767,7 +768,7 @@ void create_player(struct char_data* ch)
 	   !str_cmp(GET_REAL_NAME(ch), GET_REAL_NAME(tch)))
 	    break;
     }
-    END_AITER(c_iter);
+    END;
 
     if (tch)
     {
@@ -795,7 +796,7 @@ void create_player(struct char_data* ch)
     }
 }	
 
-int show_motd(struct descriptor_data* d)
+int show_motd(descriptor_data* d)
 {
     if(d->character->motd < motd_time)
     {
@@ -807,7 +808,7 @@ int show_motd(struct descriptor_data* d)
     return CON_IMOTD;
 }
 
-int show_imotd(struct descriptor_data* d)
+int show_imotd(descriptor_data* d)
 {
     if(GET_TRUST(d->character) && (d->character->imotd < imotd_time))
     {
@@ -819,11 +820,11 @@ int show_imotd(struct descriptor_data* d)
     return CON_PLAYING;
 }
 
-void enter_game(struct descriptor_data* d, int to_room)
+void enter_game(descriptor_data* d, int to_room)
 {
     char buf[256];
     int time_off;
-    struct char_data* ch = d->character;
+    char_data* ch = d->character;
     
     print_see_log(ch, "%s(%s) connected", GET_IDENT(ch), ss_data(d->hostname));
     print_see_log(ch, "Loading %s's equipment", GET_IDENT(ch));

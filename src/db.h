@@ -6,12 +6,11 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/03 23:59:07 $
-*  $Revision: 1.37 $
+*  $Date: 1998/10/09 20:38:13 $
+*  $Revision: 1.38 $
 ************************************************************************* */
 
 #include "structs.h"
-#include "array.h"
 #include "utils.h"
 
 #define WORLD_SIZE 50000
@@ -220,10 +219,9 @@ int RacialAttackType ( struct char_data *ch);
 extern struct time_info_data time_info;
 extern struct weather_data weather_info;
 
-extern array_t		character_list;
+extern char_list character_list;
 
-#define EACH_CHARACTER(iter, ch) \
-    AITER_B(iter, ch, struct char_data*, &character_list)
+#define EACH_CHARACTER(ch)	CHAR_IN_LIST(ch, character_list)
 
 #define	CHAR_IN_ZONE(_start, _v)					\
     {									\
@@ -237,15 +235,11 @@ extern array_t		character_list;
 									\
 	    if((_rp = real_roomp(_room)) != NULL)			\
 	    {								\
-		_nch = _rp->people;					\
-		while(_nch)						\
-		{							\
-		    _v = _nch;						\
-		    _nch = _nch->next_in_room;		    
+                CHAR_IN_LIST(_v, _rp->people)
 
 		
 #define END_CIZ								\
-		}							\
+                END;							\
 	    }								\
 	}								\
     }
@@ -264,9 +258,8 @@ extern long unique_mob;
 extern int top_of_p_table;
 extern int top_of_p_file;
 
-extern array_t object_list;
-#define EACH_OBJECT(iter, obj) \
-    AITER_B(iter, obj, struct obj_data*, &object_list)
+extern obj_list	object_list;
+#define EACH_OBJECT(obj)	OBJ_IN_LIST(obj, object_list)
 
 extern struct index_data* obj_index;
 extern int top_of_objt;

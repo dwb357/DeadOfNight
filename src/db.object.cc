@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:18 $
-*  $Revision: 1.44 $
+*  $Date: 1998/10/25 05:08:38 $
+*  $Revision: 1.45 $
 */
 
 #include "config.h"
@@ -18,7 +18,6 @@
 #include "handler.h"
 #include "race.h"
 #include "opinion.h"
-#include "hash.h"
 #include "wizlist.h"
 #include "utility.h"
 #include "fight.h"
@@ -343,12 +342,10 @@ struct obj_data* parse_object(FILE* obj_f, int nr)
     }
     
     obj->in_room = NOWHERE;
-    obj->next_content = 0;
     obj->carried_by = 0;
     obj->equipped_by = 0;
     obj->eq_pos = -1;
     obj->in_obj = 0;
-    obj->contains = 0;
     obj->item_number = nr;	
     obj->cont_weight = 0;
     obj->loader = 0;
@@ -492,25 +489,17 @@ void extract_obj(struct obj_data *obj)
 	    return;
 	}
     } else if(obj->in_obj)	{
-	temp1 = obj->in_obj;
-	if(temp1->contains == obj) /* head of list */
-	    temp1->contains = obj->next_content;
-	else		{
-	    for( temp2 = temp1->contains ;
-		temp2 && (temp2->next_content != obj);
-		temp2 = temp2->next_content );
-      
-	    if(temp2) {
-		temp2->next_content =
-		    obj->next_content; 
-	    }
-	}
+	obj->in_obj->contains.erase(obj);
     }
   
-    for( ; obj->contains; extract_obj(obj->contains)); 
-    /* leaves nothing ! */
-  
-    delete obj;
+    while(!obj->contains.empty())
+	extract_obj(obj->contains.back());
+
+    // flag for later deletion
+    obj->Ident(-1);
+
+    // put on the list to be deleted
+    delete_list.push_back(obj);
 
     actor_died(obj);
 }
@@ -605,6 +594,11 @@ OBJECT obj_data::Ident(void)
     return myIdent;
 }
 
+void obj_data::Ident(OBJECT i)
+{
+    myIdent = i;
+}
+
 void obj_data::clear(void)
 {
     myIdent = 0;
@@ -637,9 +631,7 @@ void obj_data::clear(void)
     equipped_by = NULL;
     
     in_obj = NULL;
-    contains = NULL;
     
-    next_content = NULL;
     char_name = NULL;
     corpse_timer = NULL;
     sound_timer = NULL;

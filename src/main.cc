@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/17 07:35:35 $
-*  $Revision: 1.28 $
+*  $Date: 1998/10/16 04:55:05 $
+*  $Revision: 1.29 $
 */
 
 #include "config.h"
@@ -77,6 +77,8 @@ int port;
 #define MAX_BUSY	6
 struct time_record	busy_times[MAX_BUSY];
 int			busy_count = MAX_BUSY;
+
+vector<game_data*>	delete_list;
 
 #define STATE_NAME(p)	(((p)->character && (p)->character->name) \
 			 ? GET_IDENT(p->character) : "unnamed")
@@ -220,8 +222,6 @@ void run_the_game(int port)
 {
     int s; 
     
-    list_init(&descriptor_list, 0);
-    
     log("Signal trapping.");
     signal_setup();
   
@@ -252,8 +252,13 @@ void run_the_game(int port)
     if(CHECK_MEMORY_LEAKS)
     {
 	log("kill descriptors");
-	list_kill(&descriptor_list);
-    
+	while(!descriptor_list.empty())
+	{
+	    descriptor_data* d = descriptor_list.back();
+	    descriptor_list.pop_back();
+	    delete d;
+	}
+
 	log("kill pages");
 	kill_pages();
     
@@ -322,14 +327,14 @@ void game_loop(int s)
 	FD_ZERO(&output_set);
 	FD_ZERO(&exc_set);
 	FD_SET(s, &input_set);
-	EACH_DESCRIPTOR(d_iter, point)
+	EACH_DESCRIPTOR(point)
 	{
 	    FD_SET(point->descriptor, &input_set);
 	    FD_SET(point->descriptor, &exc_set);
 	    if(point->output.head)
 		FD_SET(point->descriptor, &output_set);
 	}
-	END_ITER(d_iter);
+	END;
     
         gettimeofday(&now, (struct timezone *) 0);
 
@@ -362,7 +367,7 @@ void game_loop(int s)
     
 	    /* kick out the freaky folks */
 	    ring_log(0, "checking link dead\n");
-	    EACH_DESCRIPTOR(d_iter, point)
+	    EACH_DESCRIPTOR(point)
 	    {
 		if (FD_ISSET(point->descriptor, &exc_set))
 		{
@@ -373,10 +378,10 @@ void game_loop(int s)
 		    close_socket(point);
 		}
 	    }
-	    END_ITER(d_iter);
+	    END;
     
 	    ring_log(0, "checking input\n");
-	    EACH_DESCRIPTOR(d_iter, point)
+	    EACH_DESCRIPTOR(point)
 	    {
 		if (FD_ISSET(point->descriptor, &input_set))
 		{
@@ -392,10 +397,10 @@ void game_loop(int s)
 		    }
 		}
 	    }
-	    END_ITER(d_iter);
+	    END;
     
 	    ring_log(0, "process output\n");
-	    EACH_DESCRIPTOR(d_iter, point)
+	    EACH_DESCRIPTOR(point)
 	    {
 		if (FD_ISSET(point->descriptor, &output_set))
 		{
@@ -416,7 +421,7 @@ void game_loop(int s)
 			close_socket(point);
 		}
 	    }
-	    END_ITER(d_iter);
+	    END;
 
 	    {
 		for(int i = 0 ; i < maxdesc + 1 ; ++i)
@@ -453,7 +458,7 @@ void game_loop(int s)
 	/* process_commands; */
 	ring_log(0, "processing commands\n");
 	tr_start(busy_times + 0);
-	EACH_DESCRIPTOR(d_iter, point)
+	EACH_DESCRIPTOR(point)
 	{
 	    if(point->connected == CON_IDENTD)
 		continue;
@@ -515,13 +520,13 @@ void game_loop(int s)
 		}
 	    }
 	}
-	END_ITER(d_iter);
+	END;
 	tr_end(busy_times + 0);
 	
 	ring_log(0, "present prompts\n");
 	/* give the people some prompts  */
 	tr_start(busy_times + 1);
-	EACH_DESCRIPTOR(d_iter, point)
+	EACH_DESCRIPTOR(point)
 	{
 	    if(point->prompt_timer < 0)
 		continue;
@@ -539,7 +544,7 @@ void game_loop(int s)
 		}
 	    }
 	}
-	END_ITER(d_iter);
+	END;
 	tr_end(busy_times + 1);
 	
 	/* handle heartbeat stuff */
@@ -576,6 +581,13 @@ void game_loop(int s)
 	tics++;			/* tics since last checkpoint signal */
 
 	tr_end(busy_times + 5);
+
+	// kill everything in the delete list
+	while(!delete_list.empty())
+	{
+	    delete delete_list.back();
+	    delete_list.pop_back();
+	}
     }
     ring_log(0, "bottom of loop\n");
 }

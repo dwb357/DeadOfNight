@@ -3,9 +3,9 @@
 *  Usage: Procedures handling shops and shopkeepers.                      *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwbx $
-*  $Date: 1998/07/23 07:16:02 $
-*  $Revision: 1.21 $
+*  $Author: dwb $
+*  $Date: 1998/08/23 08:36:25 $
+*  $Revision: 1.22 $
 ************************************************************************* */
 
 #include "config.h"
@@ -406,7 +406,7 @@ void shopping_value( char *arg, struct char_data *ch,
 void shopping_list( char *arg, struct char_data *ch,
 		   struct char_data *keeper, int shop_nr)
 {
-    struct obj_data *temp1;
+    obj_data* temp1;
     int found_obj;
     double cost, fac;
     struct shop_data* shop;
@@ -420,7 +420,7 @@ void shopping_list( char *arg, struct char_data *ch,
 
     shop = shop_index + shop_nr;
     
-    for(temp1=keeper->carrying ; temp1 ; temp1 = temp1->next_content)
+    OBJ_IN_LIST(temp1, keeper->carrying)
 	if((CAN_SEE_OBJ(ch,temp1)) && (temp1->cost>0))
 	{
 	    if(!found_obj)
@@ -442,7 +442,8 @@ void shopping_list( char *arg, struct char_data *ch,
 		print_ch(ch, "%3d %5d %s of %s\n\r",
 			 temp1->level, (int) cost, OBJ_SHORT(temp1), buf);
 	    }
-	};
+	}
+    END;
   
     if(!found_obj)
 	send_to_char("Nothing!!\n\r", ch);
@@ -722,7 +723,7 @@ void check_shops(char_data* ch)
     void*		proc = MobProcByName("shop_keeper");
     string_block	sb;
     
-    EACH_CHARACTER(iter, mob)
+    EACH_CHARACTER(mob)
     {
 	if(MobHasProc(mob, proc))
 	{
@@ -737,13 +738,18 @@ void check_shops(char_data* ch)
 		{
 		    if(data->producing[i] > 0)
 		    {
-			obj_data*	o;
-		    
-			for(o = mob->carrying ; o ; o = o->next_content)
-			    if(o->item_number == data->producing[i])
+			obj_data* obj;
+			bool found = false;
+
+			OBJ_IN_LIST(obj, mob->carrying)
+			    if(obj->item_number == data->producing[i])
+			    {
+				found = true;
 				break;
-		    
-			if(!o)
+			    }
+			END;
+
+			if(!found)
 			    sb.printf("Mob %d doesn't have %d\n\r",
 				      MobVnum(mob), data->producing[i]);
 		    }
@@ -751,7 +757,7 @@ void check_shops(char_data* ch)
 	    }
 	}
     }
-    END_AITER(iter);
+    END;
 
     sb.page_string(ch);
 }

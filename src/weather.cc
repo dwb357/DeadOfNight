@@ -6,8 +6,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1997/09/30 01:34:20 $						  *
-*  $Revision: 1.16 $							  *
+*  $Date: 1998/02/02 08:09:17 $						  *
+*  $Revision: 1.17 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -175,7 +175,7 @@ void another_hour(int mode)
 		DISASTER=0;
 		DISASTERNUM++;
 
-		EACH_CHARACTER(iter, mob)
+		EACH_CHARACTER(mob)
 		{
 		    if(mob->desc && OUTSIDE(mob))
 		    {
@@ -195,7 +195,7 @@ void another_hour(int mode)
 			}
 		    }
 		}
-		END_AITER(iter);
+		END;
 	    }
 	    break;
 	case 12 :

@@ -3,9 +3,9 @@
 *  Usage : Commands mainly moving around objects.                         *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwbx $
-*  $Date: 1998/06/23 02:16:14 $
-*  $Revision: 1.22 $
+*  $Author: dwb $
+*  $Date: 1998/06/23 06:10:06 $
+*  $Revision: 1.23 $
 ************************************************************************* */
 
 #include "config.h"
@@ -184,23 +184,22 @@ void do_get(struct char_data *ch, char *argument, int cmd)
     } break;
 	/* get all */
     case 1:{ 
+	obj_data* obj;
+
 	sub_object = 0;
 	found = FALSE;
 	fail = FALSE;
-	for(obj_object = real_roomp(ch->in_room)->contents;
-	    obj_object;
-	    obj_object = next_obj) {
-	    next_obj = obj_object->next_content;
-	    if (CAN_SEE_OBJ(ch,obj_object)) {
+	OBJ_IN_LIST(obj, real_roomp(ch->in_room)->contents)
+	    if (CAN_SEE_OBJ(ch, obj)) {
 		found = TRUE;
-		fail = get_object(ch, obj_object, NULL, false);
+		fail = get_object(ch, obj, NULL, false);
 	    }
-	}
-	if (found) {
+	END
+
+	if (found)
 	    send_to_char("OK.\n\r", ch);
-	} else {
-	    if (!fail) send_to_char("You see nothing here.\n\r", ch);
-	}
+	else if (!fail)
+	    send_to_char("You see nothing here.\n\r", ch);
     } break;
 	/* get ??? (something) */
     case 2:{
@@ -252,16 +251,13 @@ void do_get(struct char_data *ch, char *argument, int cmd)
 		    fail = TRUE;
 		}
 		else {
-		    for(obj_object = sub_object->contains;
-			obj_object;
-			obj_object = next_obj) {
-			next_obj = obj_object->next_content;
+		    OBJ_IN_LIST(obj_object, sub_object->contains)
 			/* check for trap (jdb - 11/9) */
 			if(CAN_SEE_OBJ(ch, obj_object)){
 			    found = TRUE;
 			    fail = !get_object(ch, obj_object, sub_object, false);
 			}
-		    }
+		    END;
 		}
 		if (!found && !fail) {
 		    print_ch(ch,"You do not see anything in %s.\n\r", 
@@ -450,15 +446,13 @@ void do_drop(struct char_data *ch, char *argument, int cmd)
   
     if (*arg) {
 	if (!str_cmp(arg,"all")) {
-	    if (!ch->carrying) {
+	    if (ch->carrying.empty()) {
 		send_to_char("You do not seem to have anything.\n\r", ch);
 	    } else {
-		for(tmp_object = ch->carrying;
-		    tmp_object;
-		    tmp_object = next_obj) {
-		    next_obj = tmp_object->next_content;
+		OBJ_IN_LIST(tmp_object, ch->carrying)
 		    drop_object(ch, tmp_object, false);
-		}
+		END;
+
 		if(NODUPLICATES)
 		    do_save(ch, "", 0);
 	    }

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/10/10 03:19:10 $						  *
-*  $Revision: 1.110 $							  *
+*  $Date: 1998/10/25 06:54:57 $						  *
+*  $Revision: 1.111 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -24,7 +24,6 @@
 #include "db.h"
 #include "opinion.h"
 #include "comm.h"
-#include "hash.h"
 #include "area.h"
 #include "multiclass.h"
 #include "handler.h"
@@ -52,9 +51,9 @@
 #include "sblock.h"
 
 /* forward declarations */
-int RecCompObjNum(struct obj_data* o, int obj_num);
+int RecCompObjNum(obj_data* o, int obj_num);
 
-int GetItemClassRestrictions(struct obj_data *obj)
+int GetItemClassRestrictions(obj_data *obj)
 {
     return obj->rest_flags & CLASS_MASK;
 }
@@ -90,7 +89,7 @@ int SecurityCheck(char *arg, char *site)
       return(0);
 } 
 
-void ShifterTargetReaction (struct char_data *ch, struct char_data *targ)
+void ShifterTargetReaction (char_data *ch, char_data *targ)
 {
     bool shifted;
 
@@ -176,35 +175,37 @@ void ShifterTargetReaction (struct char_data *ch, struct char_data *targ)
     }
 }
 
-void CountInvBits(struct char_data *ch, int flag, int fail, int *count)
+void CountInvBits(char_data *ch, int flag, int fail, int *count)
 {
-    struct obj_data *o;
+    obj_data* o;
   
     *count = 0;
 
-    for(o=ch->carrying;o;o = o->next_content) {
-      if(IS_SET(o->extra_flags, flag))
-        *count += 1;
-    }
-      if(*count > fail)
-         *count = fail;
+    OBJ_IN_LIST(o, ch->carrying)
+	if(IS_SET(o->extra_flags, flag))
+	    *count += 1;
+    END;
+
+    if(*count > fail)
+	*count = fail;
 }
 
-void CountEqBits(struct char_data *ch, int flag, int fail, int *count)
+void CountEqBits(char_data *ch, int flag, int fail, int *count)
 {
     int pos;
 
     *count = 0;
 
-    for(pos = 0; pos < MAX_WEAR; pos++) {
-      if(ch->equipment[pos] && IS_SET(ch->equipment[pos]->extra_flags, flag))
-      *count +=1;
+    for(pos = 1; pos < MAX_WEAR; pos++) {
+	if(ch->equipment[pos] && IS_SET(ch->equipment[pos]->extra_flags, flag))
+	    *count +=1;
     }
-     if(*count > fail)
-       *count = fail;
+
+    if(*count > fail)
+	*count = fail;
 }
 
-void CountChBits(struct char_data *ch, int flag, int fail, int *count)
+void CountChBits(char_data *ch, int flag, int fail, int *count)
 {
     int n;
     
@@ -224,7 +225,7 @@ void CountChBits(struct char_data *ch, int flag, int fail, int *count)
    like camouflage, chameleon, etc., call DoesDisruptSpellAffect. For any
    other affects, like sneak, hide, etc., call DoesDisruptAffect */
 
-int ScanAffects(struct char_data *ch, struct obj_data *o)
+int ScanAffects(char_data *ch, obj_data *o)
 {
   int count;
 
@@ -240,7 +241,7 @@ int ScanAffects(struct char_data *ch, struct obj_data *o)
     return(FALSE);
 }
 
-void DoesDisruptAffect(struct char_data *ch, struct obj_data *obj, int *count)
+void DoesDisruptAffect(char_data *ch, obj_data *obj, int *count)
 {
     int num =0;
 
@@ -266,7 +267,7 @@ void DoesDisruptAffect(struct char_data *ch, struct obj_data *obj, int *count)
     }
 }
 
-void DoesDisruptSpellAff(struct char_data *ch, struct obj_data *obj, int flag, int skillnum, int limit, int *count)
+void DoesDisruptSpellAff(char_data *ch, obj_data *obj, int flag, int skillnum, int limit, int *count)
 {
     int num =0;
 
@@ -280,23 +281,21 @@ void DoesDisruptSpellAff(struct char_data *ch, struct obj_data *obj, int flag, i
     }
 }
 
-int CountFollowers(struct char_data *ch, struct char_data* victim)
+int CountFollowers(char_data *ch, char_data* victim)
 {
     int count = 0;
     char_data *k;
     int	levels = 0;
     
-    EACH_FOLLOWER(iter, k, ch)
-	{
-	    count++;
+    CHAR_IN_LIST(k, ch->followers) {
+	count++;
 
-	    if (IS_AFFECTED(k, AFF_CHARM) &&
-		affected_by_spell(k, SPELL_CHARM))
-	    {
-		levels += GET_MAX_LEVEL(k);
-	    }
+	if (IS_AFFECTED(k, AFF_CHARM) &&
+	    affected_by_spell(k, SPELL_CHARM))
+	{
+	    levels += GET_MAX_LEVEL(k);
 	}
-    END_AITER(iter);
+    } END;
     
     /* limit charmed followers to 6*level */
     if((levels + (victim ? GET_MAX_LEVEL(victim) : 1)) >
@@ -311,11 +310,9 @@ int CountFollowers(struct char_data *ch, struct char_data* victim)
 	return FALSE;
     }
 
-    EACH_FOLLOWER(iter, k, ch)
-	{
-	    count++;
-	}
-    END_AITER(iter);
+    CHAR_IN_LIST(k, ch->followers) {
+	count++;
+    } END;
 
     if(count > 49)
     {
@@ -326,7 +323,7 @@ int CountFollowers(struct char_data *ch, struct char_data* victim)
     return(TRUE);
 }
 
-int DoPsiSaveCheck(struct char_data *vict)
+int DoPsiSaveCheck(char_data *vict)
 {
     int mod=0;
 
@@ -353,7 +350,7 @@ int DoPsiSaveCheck(struct char_data *vict)
 
 /* The following function relates to the learning of skills by use -Rob */
 
-int LearnFromMistake(struct char_data *ch, int sknum, int silent)
+int LearnFromMistake(char_data *ch, int sknum, int silent)
 {
     int		max = SkillCap(ch, sknum);
     
@@ -390,7 +387,7 @@ int LearnFromMistake(struct char_data *ch, int sknum, int silent)
 
 void GrowPlants(int nothing)
 {
-    struct obj_data *obj;
+    obj_data *obj;
     char buf[150];
     struct 
     {
@@ -450,7 +447,7 @@ void GrowPlants(int nothing)
     }
 }
 
-int CheckMeditating(struct char_data *s)
+int CheckMeditating(char_data *s)
 {
     int div = 2;
 
@@ -470,7 +467,7 @@ int CheckMeditating(struct char_data *s)
     return (GET_MAX_LEVEL(s)/div);
 }
 
-int MountEgoCheck(struct char_data *ch, struct char_data *horse)
+int MountEgoCheck(char_data *ch, char_data *horse)
 {
     int ride_ego, drag_ego, align, check;
 
@@ -521,7 +518,7 @@ int MountEgoCheck(struct char_data *ch, struct char_data *horse)
     }    
 } 
 
-int RideCheck( struct char_data *ch, int mod)
+int RideCheck(char_data *ch, int mod)
 {
     if (ch->skills) {
 	if (number(1, 101) > ch->skills[SKILL_RIDE].learned+mod) {
@@ -534,7 +531,7 @@ int RideCheck( struct char_data *ch, int mod)
     }
 }
 
-void FallOffMount(struct char_data *ch, struct char_data *h)
+void FallOffMount(char_data *ch, char_data *h)
 {
     act("$n loses control and falls off of $N", FALSE, ch, 0, h, TO_NOTVICT);
     act("$n loses control and falls off of you", FALSE, ch, 0, h, TO_VICT);
@@ -542,12 +539,12 @@ void FallOffMount(struct char_data *ch, struct char_data *h)
 }
 
 
-int CheckColor(struct char_data *s)
+int CheckColor(char_data *s)
 {
     return IS_SET(s->flags, PLR_COLOR);
 }
 
-int CAN_SEE_OBJ(struct char_data *ch, struct obj_data *obj)
+int CAN_SEE_OBJ(char_data *ch, obj_data *obj)
 {
     if (IS_IMMORTAL(ch))
 	return (TRUE);
@@ -573,7 +570,7 @@ int CAN_SEE_OBJ(struct char_data *ch, struct obj_data *obj)
     return (TRUE);
 }
 
-int CAN_SEE(struct char_data *s, struct char_data *o)
+int CAN_SEE(char_data *s, char_data *o)
 {
     if(s == o)
 	return TRUE;
@@ -624,9 +621,9 @@ int CAN_SEE(struct char_data *s, struct char_data *o)
 }
 
 
-int exit_ok(struct room_direction_data	*exit, struct room_data **rpp)
+int exit_ok(room_direction_data	*exit, room_data **rpp)
 {
-  struct room_data* rp = NULL;
+  room_data* rp = NULL;
 
   if (exit) 
     rp = real_roomp(exit->to_room);
@@ -637,23 +634,23 @@ int exit_ok(struct room_direction_data	*exit, struct room_data **rpp)
   return rp != NULL;
 }
 
-bool CAN_GO(struct room_data* rp, int door)
+bool CAN_GO(room_data* rp, int door)
 {
-    struct room_direction_data*	exit = 0;
+    room_direction_data*	exit = 0;
     
     return rp && (exit = EXIT(rp, door)) &&
 	real_roomp(exit->to_room) && !IS_SET(exit->exit_info, EX_CLOSED);
 }
 
-bool CAN_GO_HUMAN(struct room_data* rp, int door)
+bool CAN_GO_HUMAN(room_data* rp, int door)
 {
-    struct room_direction_data*	exit = 0;
+    room_direction_data*	exit = 0;
     
     return rp && (exit = EXIT(rp, door)) &&
 	real_roomp(exit->to_room) && !IS_SET(exit->exit_info, EX_LOCKED);
 }
 
-int WeaponImmune(struct char_data *ch)
+int WeaponImmune(char_data *ch)
 {
     if (IS_SET(IMM_NONMAG, ch->M_immune) ||
 	IS_SET(IMM_PLUS1, ch->M_immune) ||
@@ -665,17 +662,17 @@ int WeaponImmune(struct char_data *ch)
 
 }
 
-int IsImmune(struct char_data *ch, int bit)
+int IsImmune(char_data *ch, int bit)
 {
     return(IS_SET(bit, ch->M_immune));
 }
 
-int IsResist(struct char_data *ch, int bit)
+int IsResist(char_data *ch, int bit)
 {
     return(IS_SET(bit, ch->immune));
 }
 
-int IsSusc(struct char_data *ch, int bit)
+int IsSusc(char_data *ch, int bit)
 {
     return(IS_SET(bit, ch->susc));
 }
@@ -683,18 +680,18 @@ int IsSusc(struct char_data *ch, int bit)
 void WriteToImmort(const char *str, int level)
 {
     char buf[500];
-    struct descriptor_data *i;
+    descriptor_data *i;
 
     if (str)
 	sprintf(buf,"[%s]\n\r",str);
-    EACH_DESCRIPTOR(d_iter, i)
+    EACH_DESCRIPTOR(i)
     {
 	if ((i->connected == CON_PLAYING) && (IS_GOD(i->character)) &&
 	    (GET_TRUST(i->character) >= level) &&
 	    (!IS_SET(i->character->channels, COM_LOG)))
 	    write_to_q(buf, &i->output);
     }
-    END_ITER(d_iter);
+    END;
 }              
 
 static	char	print_buffer[MAX_STRING_LENGTH];
@@ -742,7 +739,7 @@ int print_slog(const char* fmt, ...)
     return len;
 }
 
-int print_ch(struct char_data* ch, const char* fmt, ...)
+int print_ch(char_data* ch, const char* fmt, ...)
 {
     va_list	args;
     int		len;
@@ -774,29 +771,29 @@ int print_room(int room, const char* fmt, ...)
 void log(const char *str)
 {
     char buf[500];
-    struct descriptor_data *i;
+    descriptor_data *i;
 
     slog(str);
     
-    if(descriptor_list.first)
+    if(!descriptor_list.empty())
     {
 	sprintf(buf,"[%s]\n\r",str);
 
-	EACH_DESCRIPTOR(d_iter, i)
+	EACH_DESCRIPTOR(i)
 	{
 	    if (i->connected == CON_PLAYING &&
 		IS_GOD(i->character) &&
 		(!IS_SET(i->character->channels, COM_LOG)))
 		write_to_q(buf, &i->output);
 	}
-	END_ITER(d_iter);
+	END;
     }
 }
 
 void slog(const char *str)
 {
     long ct;
-    struct tm *tm;
+    tm *tm;
     
     ct = time(0);
     tm = localtime(&ct);
@@ -805,10 +802,10 @@ void slog(const char *str)
 }
 	
 /* Calculate the REAL time passed over the last t2-t1 centuries (secs) */
-struct time_info_data real_time_passed(time_t t2, time_t t1)
+time_info_data real_time_passed(time_t t2, time_t t1)
 {
     long secs;
-    struct time_info_data now;
+    time_info_data now;
     
     secs = (long) (t2 - t1);
     
@@ -825,10 +822,10 @@ struct time_info_data real_time_passed(time_t t2, time_t t1)
 }
 
 /* Calculate the MUD time passed over the last t2-t1 centuries (secs) */
-struct time_info_data mud_time_passed(time_t t2, time_t t1)
+time_info_data mud_time_passed(time_t t2, time_t t1)
 {
     long secs;
-    struct time_info_data now;
+    time_info_data now;
 
     secs = (long) (t2 - t1);
 
@@ -846,9 +843,9 @@ struct time_info_data mud_time_passed(time_t t2, time_t t1)
     return now;
 }
 
-struct time_info_data age(struct char_data *ch)
+time_info_data age(char_data *ch)
 {
-    struct time_info_data player_age;
+    time_info_data player_age;
 
     player_age = mud_time_passed(time(0),ch->birth);
 
@@ -857,7 +854,7 @@ struct time_info_data age(struct char_data *ch)
     return(player_age);
 }
 
-char in_group ( struct char_data *ch1, struct char_data *ch2)
+char in_group (char_data *ch1, char_data *ch2)
 {
     /* 
       three possibilities ->
@@ -905,7 +902,7 @@ char in_group ( struct char_data *ch1, struct char_data *ch2)
   more new procedures 
 */
 
-int access_check(struct char_data* ch, char* file)
+int access_check(char_data* ch, char* file)
 {
   if((GET_TRUST(ch) < TRUST_LORD) && index(file, '/'))
   {
@@ -916,15 +913,15 @@ int access_check(struct char_data* ch, char* file)
   return 0;
 }
 
-void RoomSave(struct char_data *ch, int start, int end, const char *fname)
+void RoomSave(char_data *ch, int start, int end, const char *fname)
 {
     char temp[2048], buf[80];
     int rstart, rend, i, j, x;
     size_t k;
-    struct extra_descr_data *exptr;
+    extra_descr_data *exptr;
     FILE *fp;
-    struct room_data	*rp;
-    struct room_direction_data	*rdd;
+    room_data	*rp;
+    room_direction_data	*rdd;
 
     sprintf(buf, "world/%s", fname ? fname : GET_IDENT(ch));
    
@@ -1070,13 +1067,13 @@ void RoomSave(struct char_data *ch, int start, int end, const char *fname)
 }
 
 
-void RoomLoad( struct char_data *ch, int start, int end, const char *fname)
+void RoomLoad(char_data *ch, int start, int end, const char *fname)
 {
     FILE *fp;
     int found = FALSE, x;
     long vnum;
     char buf[256], *ptr;
-    struct room_data *rp, *dummy;
+    room_data *rp, *dummy;
   
     sprintf(buf, "world/%s", fname ? fname : GET_IDENT(ch));
     
@@ -1112,9 +1109,10 @@ void RoomLoad( struct char_data *ch, int start, int end, const char *fname)
 		    room_enter(vnum, rp);
 		    send_to_char("+",ch);
 		} else {
-		    if (rp->people) {
+		    if (!rp->people.empty()) {
 			act("$n reaches down and scrambles reality.",
-			    FALSE, ch, NULL, rp->people, TO_ROOM);
+			    FALSE, ch, NULL, rp->people.back(), 
+			    ACT_TO_CHAR | TO_ROOM);
 		    }
 		    cleanout_room(rp);
 		    send_to_char("-",ch);
@@ -1169,7 +1167,7 @@ void fake_setup_dir(FILE *fl, int room, int dir)
 }
 
 
-int IsHumanoid( struct char_data *ch)
+int IsHumanoid(char_data *ch)
 {
   /* these are all very arbitrary */
 
@@ -1214,7 +1212,7 @@ int IsHumanoid( struct char_data *ch)
 
 }
 
-int IsAnimal( struct char_data *ch)
+int IsAnimal(char_data *ch)
 {
 
   switch(GET_RACE(ch))
@@ -1237,7 +1235,7 @@ int IsAnimal( struct char_data *ch)
 
 }
 
-int IsLarge( struct char_data *ch)
+int IsLarge(char_data *ch)
 {
   if(IsGiantish(ch)) 
     return(TRUE);
@@ -1253,7 +1251,7 @@ int IsLarge( struct char_data *ch)
   }
 }
 
-int IsGiantish( struct char_data *ch)
+int IsGiantish(char_data *ch)
 {
 
   switch(GET_RACE(ch)) {
@@ -1272,7 +1270,7 @@ int IsGiantish( struct char_data *ch)
 
 }
 
-int IsUndead( struct char_data *ch)
+int IsUndead(char_data *ch)
 {
 
   switch(GET_RACE(ch)) {
@@ -1287,7 +1285,7 @@ int IsUndead( struct char_data *ch)
 
 }
 
-int IsOoze(struct char_data *ch)
+int IsOoze(char_data *ch)
 {
   switch (GET_RACE(ch)) {
   case RACE_SLIME:
@@ -1300,7 +1298,7 @@ int IsOoze(struct char_data *ch)
 
 }
 
-int IsLycanthrope( struct char_data *ch)
+int IsLycanthrope(char_data *ch)
 {
   switch (GET_RACE(ch)) {
   case RACE_LYCANTH:
@@ -1313,7 +1311,7 @@ int IsLycanthrope( struct char_data *ch)
 
 }
 
-int IsDiabolic( struct char_data *ch)
+int IsDiabolic(char_data *ch)
 {
 
   switch(GET_RACE(ch))
@@ -1329,7 +1327,7 @@ int IsDiabolic( struct char_data *ch)
 
 }
 
-int IsReptile( struct char_data *ch)
+int IsReptile(char_data *ch)
 {
   switch(GET_RACE(ch)) {
     case RACE_AMPHIBIAN:
@@ -1343,7 +1341,7 @@ int IsReptile( struct char_data *ch)
     }
 }
 
-int HasHands( struct char_data *ch)
+int HasHands(char_data *ch)
 {
 
   if (IsHumanoid(ch))
@@ -1359,7 +1357,7 @@ int HasHands( struct char_data *ch)
   return(FALSE);
 }
 
-int IsPerson( struct char_data *ch)
+int IsPerson(char_data *ch)
 {
 
   switch(GET_RACE(ch))
@@ -1387,7 +1385,7 @@ int IsPerson( struct char_data *ch)
 
 }
 
-int IsMindless( struct char_data *ch)
+int IsMindless(char_data *ch)
 {
   switch(GET_RACE(ch)) {
   case RACE_GOLEM:
@@ -1402,7 +1400,7 @@ int IsMindless( struct char_data *ch)
   }
 }
 
-int IsFeathered( struct char_data *ch)
+int IsFeathered(char_data *ch)
 {
   switch(GET_RACE(ch)) {
   case RACE_SKEXIE:
@@ -1415,7 +1413,7 @@ int IsFeathered( struct char_data *ch)
   }
 }
 
-int IsExtraPlanar( struct char_data *ch)
+int IsExtraPlanar(char_data *ch)
 {
   switch(GET_RACE(ch)) {
   case RACE_PLANAR:
@@ -1433,8 +1431,8 @@ int IsExtraPlanar( struct char_data *ch)
 /* These modifications are designed to make mobs and players more realistic
    with respect to their races. - Rob */
 
-int IsRacialEnviro(struct char_data *ch, struct room_data *from_here, 
-                   struct room_data *to_here, int sect)
+int IsRacialEnviro(char_data *ch, room_data *from_here, 
+                   room_data *to_here, int sect)
 {
    
     switch(sect) {
@@ -1453,7 +1451,7 @@ int IsRacialEnviro(struct char_data *ch, struct room_data *from_here,
    return(FALSE);
 }
 
-int IsEncumbered(struct char_data *ch, int *encamt)
+int IsEncumbered(char_data *ch, int *encamt)
 {
 
   if(IS_CARRYING_W(ch) > CAN_CARRY_W(ch)) {
@@ -1463,7 +1461,7 @@ int IsEncumbered(struct char_data *ch, int *encamt)
     return(FALSE);
 }
 
-void SetHunting( struct char_data *ch, struct char_data *tch)
+void SetHunting(char_data *ch, char_data *tch)
 {
   int dist;
   int align;
@@ -1505,10 +1503,10 @@ void SetHunting( struct char_data *ch, struct char_data *tch)
 }
 
 
-void CallForGuard(struct char_data *ch, struct char_data *vict,
+void CallForGuard(char_data *ch, char_data *vict,
 		  int lev, int area)
 {
-    struct char_data *i;
+    char_data *i;
     int type1, type2;
 
     if(!vict)
@@ -1555,7 +1553,7 @@ void CallForGuard(struct char_data *ch, struct char_data *vict,
     END_CIZ;
 }
 
-int StandUp (struct char_data *ch)
+int StandUp (char_data *ch)
 {
     if(GET_POS(ch) == POSITION_SITTING ||
        GET_POS(ch) == POSITION_RESTING ||
@@ -1583,10 +1581,10 @@ int StandUp (struct char_data *ch)
 }
 
 
-void FighterMove( struct char_data *ch)
+void FighterMove(char_data *ch)
 {
   int num;
-  struct char_data* vict = FindChar(ch->fighting);
+  char_data* vict = FindChar(ch->fighting);
   
   if (!ch->skills)
     SpaceForSkills(ch);
@@ -1620,7 +1618,7 @@ void FighterMove( struct char_data *ch)
 }
 
 
-void DevelopHatred( struct char_data *ch, struct char_data *v)
+void DevelopHatred(char_data *ch, char_data *v)
 {
    int diff, patience, var;
 
@@ -1650,10 +1648,10 @@ void DevelopHatred( struct char_data *ch, struct char_data *v)
 
 }
 
-int HasObject( struct char_data *ch, int ob_num)
+int HasObject(char_data *ch, int ob_num)
 {
     int j, found;
-    struct obj_data *i;
+    obj_data* i;
 
     /*
 	equipment too
@@ -1661,7 +1659,7 @@ int HasObject( struct char_data *ch, int ob_num)
 
     found = 0;
 
-    for (j=0; j<MAX_WEAR; j++)
+    for (j=1; j<MAX_WEAR; j++)
 	if (ch->equipment[j])
 	    found += RecCompObjNum(ch->equipment[j], ob_num);
 
@@ -1669,17 +1667,15 @@ int HasObject( struct char_data *ch, int ob_num)
 	return(TRUE);
 
 	/* carrying */
-    for (i = ch->carrying; i; i = i->next_content)
+    OBJ_IN_LIST(i, ch->carrying)
 	found += RecCompObjNum(i, ob_num);
+    END;
 
-    if (found > 0)
-	return(TRUE);
-    else
-	return(FALSE);
+    return found > 0;
 }
 
 
-struct char_data *char_holding(struct obj_data *obj)
+char_data *char_holding(obj_data *obj)
 {
     if(obj->in_room != NOWHERE)
 	return NULL;
@@ -1693,24 +1689,25 @@ struct char_data *char_holding(struct obj_data *obj)
 	return NULL;
 }
 
-int RecCompObjNum( struct obj_data *o, int obj_num)
+int RecCompObjNum(obj_data *o, int obj_num)
 {
+    int total = 0;
 
-int total=0;
-struct obj_data *i;
+    if(ObjVnum(o) == obj_num)
+	total = 1;
 
-  if(ObjVnum(o) == obj_num)
-    total = 1;
+    if (ITEM_TYPE(o) == ITEM_CONTAINER) {
+	obj_data* it;
 
-  if (ITEM_TYPE(o) == ITEM_CONTAINER) {
-    for (i = o->contains; i; i = i->next_content)
-      total += RecCompObjNum( i, obj_num);
-  }
-  return(total);
+	OBJ_IN_LIST(it, o->contains)
+	    total += RecCompObjNum(it, obj_num);
+	END;
+    }
 
+    return(total);
 }
 
-void RestoreChar(struct char_data *ch)
+void RestoreChar(char_data *ch)
 {
 
   GET_MANA(ch) = GET_MAX_MANA(ch);
@@ -1729,7 +1726,7 @@ void RestoreChar(struct char_data *ch)
 
 }
 
-int CheckForBlockedMove(struct char_data *ch, int cmd,
+int CheckForBlockedMove(char_data *ch, int cmd,
 			char *arg, int room, int dir, int clss)
 {
   
@@ -1759,9 +1756,9 @@ int CheckForBlockedMove(struct char_data *ch, int cmd,
 /*
 **  Apply soundproof is for ch making noise
 */
-int apply_soundproof(struct char_data *ch)
+int apply_soundproof(char_data *ch)
 {
-  struct room_data *rp;
+  room_data *rp;
 
   if (IS_AFFECTED(ch, AFF_SILENCE)) {
     send_to_char("You are silenced, you can't make a sound!\n\r", ch);
@@ -1780,9 +1777,9 @@ int apply_soundproof(struct char_data *ch)
 
 }
 
-int check_nomagic(struct char_data* ch, int noisy)
+int check_nomagic(char_data* ch, int noisy)
 {
-    struct room_data* rp;
+    room_data* rp;
 
     if(IS_IMMORTAL(ch))
 	return 0;
@@ -1803,9 +1800,9 @@ int check_nomagic(struct char_data* ch, int noisy)
 /*
 **  check_soundproof is for others making noise
 */
-int check_soundproof(struct char_data *ch)
+int check_soundproof(char_data *ch)
 {
-  struct room_data *rp;
+  room_data *rp;
 
   if (IS_AFFECTED(ch, AFF_SILENCE)) {
     return(TRUE);
@@ -1821,25 +1818,13 @@ int check_soundproof(struct char_data *ch)
   return(FALSE);
 }
 
-int MobCountInRoom( struct char_data *list)
-{
-    int i;
-    struct char_data *tmp;
-
-    for (i=0, tmp = list; tmp; tmp = tmp->next_in_room)
-	if(!IS_SET(tmp->mob_act, ACT_LURKER))
-	    ++i;
-
-    return(i);
-}
-
 /*
   returns, extracts, switches etc.. anyone.
 */
-void NailThisSucker( struct char_data *ch)
+void NailThisSucker(char_data *ch)
 {
 
-  struct char_data *pers;
+  char_data *pers;
 
   death_cry(ch);
     
@@ -1860,7 +1845,7 @@ void NailThisSucker( struct char_data *ch)
 
 
 
-int get_average_level(struct char_data* ch)
+int get_average_level(char_data* ch)
 {
   int c, l, i;
 
@@ -1883,7 +1868,7 @@ int get_average_level(struct char_data* ch)
 /*** and my trolls :) can make use of it as well. i will submit     ***/
 /*** updated versions of their spec_procs right away. ***/
 
-int can_wear_test(struct char_data *ch, struct obj_data *obj)
+int can_wear_test(char_data *ch, obj_data *obj)
 {
     if(IS_IMMORTAL(ch))
 	return TRUE;
@@ -1898,9 +1883,9 @@ int can_wear_test(struct char_data *ch, struct obj_data *obj)
     return TRUE;
 }
 
-void push_character(struct char_data* ch, struct char_data* new_ch)
+void push_character(char_data* ch, char_data* new_ch)
 {
-    struct char_data* god;
+    char_data* god;
 
     if(ch->desc)
     {
@@ -1920,10 +1905,10 @@ void push_character(struct char_data* ch, struct char_data* new_ch)
     ch->curr = new_ch;
 }
 
-struct char_data* pop_character(struct char_data* ch)
+char_data* pop_character(char_data* ch)
 {
-    struct char_data* new_ch;
-    struct char_data* god;
+    char_data* new_ch;
+    char_data* god;
 
     if((new_ch = ch->orig) != 0)
     {
@@ -1950,19 +1935,20 @@ struct char_data* pop_character(struct char_data* ch)
 
 /* drop everything a character has in a room.  Typically because they
    quit or dt'd... */
-void StuffToRoom(struct char_data* ch, int in_room)
+void StuffToRoom(char_data* ch, int in_room)
 {
-    struct obj_data*	obj;
+    obj_data*	obj;
     int			i;
 
-    for(i = 0 ; i < MAX_WEAR ; ++i)
+    for(i = 1 ; i < MAX_WEAR ; ++i)
     {
 	if(ch->equipment[i])
 	    obj_to_room(unequip_char(ch, i), in_room);
     }
 
-    while((obj = ch->carrying) != 0)
+    while(!ch->carrying.empty())
     {
+	obj = ch->carrying.back();
 	obj_from_char(obj);
 	obj_to_room(obj, in_room);
     }
@@ -1986,35 +1972,27 @@ char* escape(const char* str)
 }
 
 
-void ObjFromCorpse( struct obj_data *c)
+void ObjFromCorpse(obj_data *c)
 {
-  struct obj_data *jj, *next_thing;
+    obj_data *jj, *next_thing;
 
-  for(jj = c->contains; jj; jj = next_thing) {
-    next_thing = jj->next_content;/* Next in inventory */
-    if (jj->in_obj) {
-      obj_from_obj(jj);
-      if (c->in_obj)
-	obj_to_obj(jj,c->in_obj);
-      else if (c->carried_by)
-	obj_to_room(jj,c->carried_by->in_room);
-      else if (c->in_room != NOWHERE)
-	obj_to_room(jj,c->in_room);
-      else
-	assert(FALSE);
-    } else {
-      /*
-       **  hmm..  it isn't in the object it says it is in.
-       **  don't extract it.
-       */
-      c->contains = 0;
-      log("Memory lost in ObjFromCorpse.");
+    while(!c->contains.empty())
+    {
+	jj = c->contains.back();
+	obj_from_obj(jj);
+
+	if (c->in_obj)
+	    obj_to_obj(jj,c->in_obj);
+	else if (c->carried_by)
+	    obj_to_room(jj,c->carried_by->in_room);
+	else if (c->in_room != NOWHERE)
+	    obj_to_room(jj,c->in_room);
     }
-  }
-  extract_obj(c);
+
+    extract_obj(c);
 }
 
-void gain_exp(struct char_data *ch, int gain, bool quiet)
+void gain_exp(char_data *ch, int gain, bool quiet)
 {
     int i;
     int maxed = 0, next, exp;
@@ -2103,18 +2081,7 @@ void gain_exp(struct char_data *ch, int gain, bool quiet)
 	bit_affect_from_char(ch, AFF_MASQUERADE);
 }
 
-
-/* Set all carried_by to point to new owner */
-void object_list_new_owner(struct obj_data *list, struct char_data *ch)
-{
-  if (list) {
-    object_list_new_owner(list->contains, ch);
-    object_list_new_owner(list->next_content, ch);
-    list->carried_by = ch;
-  }
-}
-
-int check_convict(struct char_data* ch, struct char_data* keeper)
+int check_convict(char_data* ch, char_data* keeper)
 {
     if(IS_SET(ch->flags, PLR_PKILLER))
     {
@@ -2144,7 +2111,7 @@ void launch_hunter(int level)
 	int		level;
 	int		vnum;
     };
-    static struct hunter_info hunters[] = 
+    static hunter_info hunters[] = 
     {
 	{ 10,		MOB_FIRST_HUNTER + 0 },
 	{ 20,		MOB_FIRST_HUNTER + 1 },
@@ -2158,9 +2125,9 @@ void launch_hunter(int level)
 	{ 100,		MOB_FIRST_HUNTER + 9 },
 	{ 0,		0 }
     };
-    struct hunter_info* hunter;
-    struct room_data* rp;
-    struct char_data* mob;
+    hunter_info* hunter;
+    room_data* rp;
+    char_data* mob;
     
     for(hunter = hunters ; hunter->level && hunter->level < level ; hunter++)
 	;
@@ -2196,12 +2163,12 @@ int total_exp(int level)
     return exp;
 }
 
-int MultiScale(struct char_data* ch)
+int MultiScale(char_data* ch)
 {
     return 1;
 }
 
-int LearnModifier(struct char_data *ch, int skillno)
+int LearnModifier(char_data *ch, int skillno)
 {
     int		i;
     spell_info*	info;
@@ -2228,7 +2195,7 @@ int LearnModifier(struct char_data *ch, int skillno)
     return mod;
 }
 
-int SkillCap(struct char_data* ch, int sknum)
+int SkillCap(char_data* ch, int sknum)
 {
     spell_info*	info = spell_by_number(sknum);
     int		cap = IS_SET(info->targets, TAR_SKILL) ? MaxSkill : MaxSpell;
@@ -2259,7 +2226,7 @@ int SkillCap(struct char_data* ch, int sknum)
     return cap;
 }
 
-int EXP_TO_LEVEL(struct char_data* ch, int level)
+int EXP_TO_LEVEL(char_data* ch, int level)
 {
     static int*	cache = 0;
     static int	max_cache = 0;
@@ -2289,9 +2256,9 @@ int EXP_TO_LEVEL(struct char_data* ch, int level)
 }
 
 
-int travel_check(struct char_data* ch, struct char_data* vict)
+int travel_check(char_data* ch, char_data* vict)
 {
-    struct room_data* rp;
+    room_data* rp;
 
     if(!(rp = real_roomp(ch->in_room)) ||
        IS_SET(rp->room_flags, NO_TRAVEL_OUT))
@@ -2310,7 +2277,7 @@ int travel_check(struct char_data* ch, struct char_data* vict)
     return 1;
 }
 
-int track_to_room(struct char_data* ch, int room_nr,
+int track_to_room(char_data* ch, int room_nr,
 		  int depth, int flags)
 {
     if(ch->hunt_info)
@@ -2326,7 +2293,7 @@ int track_to_room(struct char_data* ch, int room_nr,
     return 1;
 }
 
-int track_to_char(struct char_data* ch, struct char_data* vict,
+int track_to_char(char_data* ch, char_data* vict,
 		  int depth, int flags)
 {
   if(ch->hunt_info)
@@ -2342,22 +2309,22 @@ int track_to_char(struct char_data* ch, struct char_data* vict,
   return 1;
 }
 
-int GetRealLevel(struct char_data* ch)
+int GetRealLevel(char_data* ch)
 {
   return GET_MAX_LEVEL(real_character(ch));
 }
 
 time_t file_mtime(const char* fname)
 {
-   struct stat         sbuf;
+    struct stat         sbuf;
 
-   if(stat(fname, &sbuf))
-       return 0;
+    if(stat(fname, &sbuf))
+	return 0;
 
-   return sbuf.st_mtime;
+    return sbuf.st_mtime;
 }
 
-bool is_light(struct room_data* rp)
+bool is_light(room_data* rp)
 {
     int		amb = 0;
     
@@ -2372,7 +2339,7 @@ bool is_light(struct room_data* rp)
     return (rp->light + amb) > 0;
 }
 
-void WAIT_STATE(struct char_data* ch, int cycle)
+void WAIT_STATE(char_data* ch, int cycle)
 {
     assert(cycle > 0);
     
@@ -2410,7 +2377,7 @@ void WAIT_STATE(struct char_data* ch, int cycle)
     }
 }
 
-int IS_POLICE(struct char_data* ch)
+int IS_POLICE(char_data* ch)
 {
     switch(MobVnum(ch)) {
     case 3060:
@@ -2422,9 +2389,9 @@ int IS_POLICE(struct char_data* ch)
     return false;
 }
 
-void update_hostname(struct descriptor_data* desc)
+void update_hostname(descriptor_data* desc)
 {
-    struct char_data*	ch;
+    char_data*	ch;
     
     if(!(ch = real_character(desc->character)))
 	return;
@@ -2433,7 +2400,7 @@ void update_hostname(struct descriptor_data* desc)
     ch->hostname = ss_share(desc->hostname);
 }
 
-void check_hostname(struct descriptor_data* d)
+void check_hostname(descriptor_data* d)
 {
     if(!ss_match(d->character->hostname, d->hostname, false))
     {
@@ -2445,7 +2412,7 @@ void check_hostname(struct descriptor_data* d)
     }
 }	
 
-int wilderness(struct char_data *ch) 
+int wilderness(char_data *ch) 
 {
     room_data* rp = real_roomp(ch->in_room);
 
@@ -2464,7 +2431,7 @@ int wilderness(struct char_data *ch)
     }
 }
 
-int underwater(struct char_data *ch)
+int underwater(char_data *ch)
 {
     room_data* rp = real_roomp(ch->in_room);
 
@@ -2479,7 +2446,7 @@ int underwater(struct char_data *ch)
     }
 }
 
-void ClearHunt (struct char_data *ch)
+void ClearHunt (char_data *ch)
 {
     if(ch->hunt_info)
     {
@@ -2514,9 +2481,9 @@ void boot_players(const char* dir)
 	{	"Supreme Taco" 	},
 	{	0		}
     };
-    struct char_data* ch;
+    char_data* ch;
     PlayerDir* pd;
-    struct wiz_info* ptr;
+    wiz_info* ptr;
     char buf[256];
     char* p;
     int i, max;
@@ -2601,10 +2568,10 @@ void boot_players(const char* dir)
     wizlist.append("\n\r");
 }
 
-int GetDamage(struct obj_data *w, struct char_data *ch) 
+int GetDamage(obj_data *w, char_data *ch) 
 {
     int ave;
-    struct char_data*	victim = FindChar(ch->fighting);
+    char_data*	victim = FindChar(ch->fighting);
     
     /*
        return the average damage of the weapon, with plusses.
@@ -2639,7 +2606,7 @@ int GetDamage(struct obj_data *w, struct char_data *ch)
     return(ave);
 }
       
-int GetDamBonus(struct obj_data *w)
+int GetDamBonus(obj_data *w)
 {
    int j, tot=0;
 
@@ -2653,10 +2620,10 @@ int GetDamBonus(struct obj_data *w)
     return(tot);
 }
 	      
-int GetHandDamage(struct char_data *ch) 
+int GetHandDamage(char_data *ch) 
 {
     int num, size, ave;
-    struct char_data*	victim = FindChar(ch->fighting);
+    char_data*	victim = FindChar(ch->fighting);
 
     /*
        return the hand damage of the weapon, with plusses.
@@ -2752,7 +2719,7 @@ char_data* FindAnnoy(char_data* ch)
 {
     int count;
     room_data* rp;
-    char_data* tar;
+    char_data* tar = 0;
 
     /* if we aren't in a room, obviously no other victims */
     if(!(rp = real_roomp(ch->in_room)))
@@ -2772,9 +2739,11 @@ char_data* FindAnnoy(char_data* ch)
 	return NULL;
     
     /* count possibilities */
-    for(count = 0, tar = rp->people ; tar ; tar = tar->next_in_room)
+    count = 0;
+    CHAR_IN_LIST(tar, rp->people)
 	if(ch != tar && CAN_SEE(ch, tar) && !IS_NPC(tar) && !IS_IMMORTAL(tar))
 	    count++;
+    END;
 
     // if we can't find any, just punt 
     if(!count)
@@ -2783,12 +2752,13 @@ char_data* FindAnnoy(char_data* ch)
     // pick a random target
     count = number(1, count);
 
-    for(tar = rp->people ; tar ; tar = tar->next_in_room)
+    CHAR_IN_LIST(tar, rp->people)
 	if(ch != tar && CAN_SEE(ch, tar) && !IS_NPC(tar) && !IS_IMMORTAL(tar))
 	{
 	    if(count-- >= 0)
 		break;
 	}
+    END;
 
     return tar;
 }

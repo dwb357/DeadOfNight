@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/31 16:40:16 $
-*  $Revision: 1.30 $
+*  $Date: 1998/08/23 08:36:25 $
+*  $Revision: 1.31 $
 */
 #include "config.h"
 
@@ -15,7 +15,6 @@
 #include "spells.h"
 #include "comm.h"
 #include "handler.h"
-#include "hash.h"
 #include "db.h"
 #include "interp.h"
 #include "fight.h"
@@ -46,63 +45,68 @@
 /*** skill procs ***/ 
 void do_rescue(struct char_data *ch, char *argument, int cmd)
 {
-  struct char_data *victim, *tmp_ch;
+    struct char_data *victim, *tmp_ch;
  
-  if (!can_do(ch, SKILL_RESCUE, FALSE))
-    return;
+    if (!can_do(ch, SKILL_RESCUE, FALSE))
+	return;
 
-  if (!(victim=set_target(ch, argument, SKILL_RESCUE)))
-    return;
+    if (!(victim=set_target(ch, argument, SKILL_RESCUE)))
+	return;
 
-  if (ch->fighting == victim->Ident()) {
-    send_to_char("How can you rescue someone you are trying to kill?\n\r",ch);
-    return;
-  }
+    if (ch->fighting == victim->Ident()) {
+	send_to_char("How can you rescue someone you are trying to kill?\n\r",
+		     ch);
+	return;
+    }
 
-  if (victim->attackers >= 3) {
-    send_to_char("You can't get close enough to them to rescue!\n\r", ch);
-    return;
-  }
+    if (victim->attackers >= 3) {
+	send_to_char("You can't get close enough to them to rescue!\n\r", ch);
+	return;
+    }
 
-  for (tmp_ch=real_roomp(ch->in_room)->people; tmp_ch &&
-       (tmp_ch->fighting != victim->Ident()); tmp_ch=tmp_ch->next_in_room)  ;
+    tmp_ch = 0;
+    CHAR_IN_LIST(tmp_ch, real_roomp(ch->in_room)->people)
+	if(tmp_ch->fighting == victim->Ident())
+	    break;
+    END;
  
-  if (!tmp_ch) {
-    act("But nobody is fighting $M?", FALSE, ch, 0, victim, TO_CHAR);
-    return;
-  }
+    if (!tmp_ch || tmp_ch->fighting != victim->Ident()) {
+	act("But nobody is fighting $M?", FALSE, ch, 0, victim, TO_CHAR);
+	return;
+    }
 
-  if (GET_MOVE(ch) < 10) {
-    act("You don't have enough mobility to attempt a rescue.",TRUE,ch,0,0,TO_CHAR);
-    return;
-  }
+    if (GET_MOVE(ch) < 10) {
+	act("You don't have enough mobility to attempt a rescue.",
+	    TRUE,ch,0,0,TO_CHAR);
+	return;
+    }
 
-  WAIT_STATE(victim, 6);
+    WAIT_STATE(victim, 6);
 
-  if (number(1, 101) > ch->skills[SKILL_RESCUE].learned) {
-      use_move(ch, 5);
-    act("You try to rescue $N but fail utterly.",FALSE,ch,0,victim,TO_CHAR);
-    act("$n tries to rescue you but fails utterly.",TRUE,ch,0,victim,TO_VICT);
-    act("$n tries to rescue $N but fails utterly.",TRUE,ch,0,victim,TO_ROOM);
-    if(IS_PC(ch))
-    LearnFromMistake(ch, SKILL_RESCUE, 0);
-    return;
-  }
+    if (number(1, 101) > ch->skills[SKILL_RESCUE].learned) {
+	use_move(ch, 5);
+	act("You try to rescue $N but fail utterly.",FALSE,ch,0,victim,TO_CHAR);
+	act("$n tries to rescue you but fails utterly.",TRUE,ch,0,victim,TO_VICT);
+	act("$n tries to rescue $N but fails utterly.",TRUE,ch,0,victim,TO_ROOM);
+	if(IS_PC(ch))
+	    LearnFromMistake(ch, SKILL_RESCUE, 0);
+	return;
+    }
 
-  use_move(ch, 10);
-  send_to_char("Banzai! To the rescue...\n\r", ch);
-  act("You are rescued by $N, you are confused!", FALSE, victim, 0, ch, TO_CHAR);
-  act("$n heroically rescues $N.", FALSE, ch, 0, victim, TO_NOTVICT);
+    use_move(ch, 10);
+    send_to_char("Banzai! To the rescue...\n\r", ch);
+    act("You are rescued by $N, you are confused!", FALSE, victim, 0, ch, TO_CHAR);
+    act("$n heroically rescues $N.", FALSE, ch, 0, victim, TO_NOTVICT);
 
-  if (victim->fighting == tmp_ch->Ident())
-    stop_fighting(victim);
-  if (tmp_ch->fighting)
-    stop_fighting(tmp_ch);
-  if (ch->fighting)
-    stop_fighting(ch);
+    if (victim->fighting == tmp_ch->Ident())
+	stop_fighting(victim);
+    if (tmp_ch->fighting)
+	stop_fighting(tmp_ch);
+    if (ch->fighting)
+	stop_fighting(ch);
 
-  set_fighting(ch, tmp_ch);
-  set_fighting(tmp_ch, ch);
+    set_fighting(ch, tmp_ch);
+    set_fighting(tmp_ch, ch);
 }
 
 void do_kick(struct char_data *ch, char *argument, int cmd)
@@ -905,14 +909,13 @@ void forge_weapon(struct char_data *ch, char* args)
     {
 	obj_data*	ores[10];
 	int		count = 0;
-	obj_data*	ptr;
+	obj_data*	obj;
 
 	// find enough ore to make the item
-	for(ptr = ch->carrying ;
-	    ptr && count < info->ore ;
-	    ptr = ptr->next_content)
-	    if(ObjVnum(ptr) == VNUM_FORGE_ORE)
-		ores[count++] = ptr;
+	OBJ_IN_LIST(obj, ch->carrying)
+	    if(ObjVnum(obj) == VNUM_FORGE_ORE)
+		ores[count++] = obj;
+	END;
 
 	// did they have it?
 	if(count < info->ore)

@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1997/06/03 00:10:10 $
-*  $Revision: 1.13 $
+*  $Date: 1997/09/30 01:33:54 $
+*  $Revision: 1.15 $
 **************************************************************************/
 
 #include "config.h"
@@ -18,8 +18,6 @@
     
 #include "structs.h"
 #include "db.h"
-#include "array.h"
-#include "hash.h"
 #include "utility.h"
 #include "util_mem.h"
 #include "utils.h"
@@ -35,18 +33,13 @@ long unique_script = 0;
 FILE *script_f;				/* file containing script prototypes */
 struct index_data *script_index;	/* index table for script file       */
 int top_of_scriptt = 10000;		/* top of script index table         */
-array_t script_list;			/* global l-list of scripts          */
-
-#define	SCRIPT_HASH	16383
-hash_header		script_hash;
-
+game_list<script_data>	script_list;
 
 struct script_data *read_script(int nr);
 struct script_data *clone_script(struct script_data *script);
 struct script_data *parse_script(FILE *script_f, int nr);
 byte parse_script_type(char *str);
 struct trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc);
-
 
 struct trig_type_table trig_types[] = {
     { "command"	, 0, 1 },
@@ -71,10 +64,6 @@ struct trig_type_table trig_types[] = {
 
 void boot_scripts(const char* file)
 {
-    array_init(&script_list, 8196, 1024);
-
-    init_hash_table(&script_hash, 0, SCRIPT_HASH);
-    
     if (!(script_f = fopen(file, "r"))) {
 	perror(file);
 	exit(0);

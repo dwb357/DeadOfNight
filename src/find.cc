@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/16 18:54:18 $
-*  $Revision: 1.13 $
+*  $Date: 1998/06/18 20:15:20 $
+*  $Revision: 1.14 $
 */
 
 #include "config.h"
@@ -30,32 +30,33 @@ char_data* find_player_in_world(const char* name)
 	return NULL;
     }
     
-    EACH_CHARACTER(iter, tmp_ch)
+    EACH_CHARACTER(tmp_ch)
     {
 	if(IS_PC(tmp_ch) && !str_cmp(name, GET_REAL_NAME(tmp_ch)))
-	    break;
+	    return tmp_ch;
     }
-    END_AITER(iter)
+    END;
 
-    return tmp_ch;
+    return NULL;
 }
 
 
 /* Search a given list for an object, and return a pointer to that object */
-obj_data *get_obj_in_list(char *name, struct obj_data *list)
+obj_data *get_obj_in_list(char *name, obj_list& list)
 {
-    obj_data *i;
     int j, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
+    obj_data* obj;
 
     if (IS_UID_OBJ(name))
     {
 	OBJECT id = atoi(name + 2);
 	
-	for (i = list; i; i = i->next_content)
-	    if (i->Ident() == id)
-		return(i);
+	OBJ_IN_LIST(obj, list)
+	    if (obj->Ident() == id)
+		return obj;
+	END;
 
 	return NULL;	
     }
@@ -66,13 +67,16 @@ obj_data *get_obj_in_list(char *name, struct obj_data *list)
     if (!(number = get_number(&tmp)))
 	return(0);
   
-    for (i = list, j = 1; i && (j <= number); i = i->next_content)
-	if (isname(tmp, OBJ_NAME(i))) {
+    j = 1;
+    OBJ_IN_LIST(obj, list)
+	if (isname(tmp, OBJ_NAME(obj)))
+	{
 	    if (j == number) 
-		return(i);
+		return obj;
 	    j++;
 	}
-  
+    END;
+
     return(0);
 }
 
@@ -92,7 +96,7 @@ obj_data *get_obj(char *name)
     if(!(number = get_number(&tmp)))
 	return(0);
 
-    EACH_OBJECT(iter, i)
+    EACH_OBJECT(i)
     {
 	if (isname(tmp, OBJ_NAME(i)))
 	{
@@ -100,7 +104,7 @@ obj_data *get_obj(char *name)
 		break;
 	}
     }
-    END_AITER(iter);
+    END;
     
     return i;
 }
@@ -128,9 +132,10 @@ char_data *get_char_room(char *name, int room)
     {
 	CHARACTER id = atoi(name + 2);
 	
-	for (i = real_roomp(room)->people; i; i = i->next_in_room)
+	CHAR_IN_LIST(i, real_roomp(room)->people)
 	    if (i->Ident() == id)
 		return i;
+	END;
 
 	return NULL;
     }
@@ -140,14 +145,15 @@ char_data *get_char_room(char *name, int room)
     if(!(number = get_number(&tmp)))
 	return(0);
   
-    for (i = real_roomp(room)->people, j = 1; i && (j <= number);
-	 i = i->next_in_room)
+    j = 1;
+    CHAR_IN_LIST(i, real_roomp(room)->people)
 	if (isname(tmp, GET_REAL_NAME(i))) {
 	    if (j == number)
 		return(i);
 	    j++;
 	}
-  
+    END;
+
     return(0);
 }
 
@@ -167,7 +173,7 @@ char_data *get_char(char *name)
     if(!(number = get_number(&tmp)))
 	return(0);
   
-    EACH_CHARACTER(iter, i)
+    EACH_CHARACTER(i)
     {
 	if (isname(tmp, GET_IDENT(i)))
 	{
@@ -175,7 +181,7 @@ char_data *get_char(char *name)
 		break;
 	}
     }
-    END_AITER(iter);
+    END;
 	
     return i;
 }
@@ -185,12 +191,12 @@ char_data *get_char_num(int nr)
 {
     char_data *i = 0;
   
-    EACH_CHARACTER(iter, i)
+    EACH_CHARACTER(i)
     {
 	if (i->nr == nr)
 	    break;
     }
-    END_AITER(iter);
+    END;
     
     return i;
 }
@@ -226,7 +232,8 @@ char_data *get_char_not_wizinvis(char *name)
     if(!(number = get_number(&tmp)))
 	return(0);
   
-    EACH_CHARACTER(iter, i)
+    j = 1;
+    EACH_CHARACTER(i)
     {
 	if (isname(tmp, GET_IDENT(i)) && !GET_INVIS_LEV(i))
 	{
@@ -234,7 +241,7 @@ char_data *get_char_not_wizinvis(char *name)
 		break;
 	}
     }
-    END_AITER(iter);
+    END;
 	
     return i;
 }
@@ -260,14 +267,15 @@ char_data *get_char_room_not_wizinvis(char *name, int room)
     if(!(number = get_number(&tmp)))
 	return(0);
   
-    for (i = real_roomp(room)->people, j = 1; i && (j <= number);
-	 i = i->next_in_room)
+    j = 1;
+    CHAR_IN_LIST(i, real_roomp(room)->people)
 	if (isname(tmp, GET_REAL_NAME(i)) && !GET_INVIS_LEV(i)) {
 	    if (j == number)
 		return(i);
 	    j++;
 	}
-  
+    END;
+
     return(0);
 }
 
@@ -292,7 +300,7 @@ obj_data *get_obj_by_obj(obj_data *obj, char *name)
     if (IS_UID_OBJ(name))
 	return FindObject(atoi(name + 2));
 
-    if (obj->contains && (i = get_obj_in_list(name, obj->contains)))
+    if (!obj->contains.empty() && (i = get_obj_in_list(name, obj->contains)))
 	return i;
 
     else if (obj->in_obj && isname(name, OBJ_NAME(obj->in_obj)))
@@ -315,7 +323,7 @@ obj_data *get_obj_by_obj(obj_data *obj, char *name)
 /* search world for char from the viewpoint of obj */
 char_data *get_char_by_obj(obj_data *obj, char *name)
 {
-    struct char_data *ch;
+    char_data *ch;
 
     if (IS_UID_CHAR(name))
 	if ((ch = FindChar(atoi(name + 2))) && !GET_INVIS_LEV(ch))
@@ -355,7 +363,7 @@ obj_data *get_obj_equip(char_data *ch, char *name)
     if(!(number = get_number(&tmp)))
 	return(0);
   
-    for(i=0, j = 1; i < MAX_WEAR && (j <= number); i++)
+    for(i=1, j = 1; i < MAX_WEAR && (j <= number); i++)
 	if (ch->equipment[i] && !str_cmp(name, OBJ_NAME(ch->equipment[i])) &&
 	    (j++ == number))
 	    return ch->equipment[i];
@@ -390,15 +398,16 @@ char_data *get_char_room_vis(char_data *ch, char *name)
     if(!(number = get_number(&tmp)))
 	return(0);
   
-    for (i = real_roomp(ch->in_room)->people, j = 1; 
-	 i && (j <= number); i = i->next_in_room)
+    j = 1;
+    CHAR_IN_LIST(i, real_roomp(ch->in_room)->people)
 	if (isname(tmp, GET_IDENT(i)))
 	    if (CAN_SEE(ch, i))	{
 		if (j == number) 
 		    return(i);
 		j++;
 	    }
-  
+    END;
+
     return(0);
 }
 
@@ -408,8 +417,6 @@ char_data *get_char_vis_world(char_data *ch, char *name, int *count)
 {
     char_data *i = 0;
     int j, number;
-    char tmpname[MAX_STRING_LENGTH];
-    char *tmp;
 
     if (IS_UID_CHAR(name))
     {
@@ -421,26 +428,21 @@ char_data *get_char_vis_world(char_data *ch, char *name, int *count)
     if(!strcmp(name, "me") || !strcmp(name, "self"))
 	return ch;
 
-    strcpy(tmpname,name);
-    tmp = tmpname;
-    if(!(number = get_number(&tmp)))
-	return(0);
-  
-    j = count ? *count : 1;
+    j = count ? *count : 0;
+    number = get_number(&name);
 
-    EACH_CHARACTER(iter, i)
+    EACH_CHARACTER(i)
     {
-	if (isname(tmp, GET_IDENT(i)))
-	    if (CAN_SEE(ch, i))	{
-		if (j == number)
-		    break;
-		j++;
-	    }
+	if (isname(name, GET_IDENT(i)) && CAN_SEE(ch, i))
+	    if(++j == number)
+		return i;
     }
-    END_AITER(iter);
+    END;
     
-    if (count && i) *count = j;
-    return i;
+    if(count)
+	*count = j;
+
+    return NULL;
 }
 
 char_data *get_char_vis(char_data *ch, char *name)
@@ -454,20 +456,21 @@ char_data *get_char_vis(char_data *ch, char *name)
     return get_char_vis_world(ch,name, NULL);
 }
 
-obj_data *get_obj_in_list_vis(char_data *ch, char *name, obj_data *list)
+obj_data *get_obj_in_list_vis(char_data *ch, char *name, obj_list& list)
 {
-    obj_data *i;
     int j, number;
     char tmpname[MAX_STRING_LENGTH];
     char *tmp;
+    obj_data* obj;
 
     if (IS_UID_OBJ(name))
     {
 	OBJECT id = atoi(name + 2);
 	
-	for (i = list; i; i = i->next_content)
-	    if(i->Ident() == id && CAN_SEE_OBJ(ch, i))
-		return i;
+	OBJ_IN_LIST(obj, list)
+	    if(obj->Ident() == id && CAN_SEE_OBJ(ch, obj))
+		return obj;
+	END;
 
 	return NULL;
     }
@@ -477,22 +480,23 @@ obj_data *get_obj_in_list_vis(char_data *ch, char *name, obj_data *list)
     if(!(number = get_number(&tmp)))
 	return(0);
   
-    for (i = list, j = 1; i && (j <= number); i = i->next_content)
-	if(isname(tmp, OBJ_NAME(i)) && CAN_SEE_OBJ(ch, i))
+    j = 1;
+    OBJ_IN_LIST(obj, list)
+	if(isname(tmp, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj))
 	{
 	    if (j == number)
-		return(i);
+		return obj;
 	    j++;
 	}
-    return(0);
+    END;
+
+    return 0;
 }
 
 obj_data *get_obj_vis_world(char_data *ch, char *name, int *count)
 {
     obj_data *i = 0;
     int j, number;
-    char tmpname[MAX_INPUT_LENGTH];
-    char *tmp;
 
     if (IS_UID_OBJ(name))
     {
@@ -501,29 +505,22 @@ obj_data *get_obj_vis_world(char_data *ch, char *name, int *count)
 	return NULL;
     }
 
-    strcpy(tmpname,name);
-    tmp = tmpname;
-    if(!(number = get_number(&tmp)))
-	return(0);
-  
-    j = count ? *count : 1;
+    number = get_number(&name);
+    j = count ? *count : 0;
   
     /* ok.. no luck yet. scan the entire obj list   */
-    EACH_OBJECT(iter, i)
+    EACH_OBJECT(i)
     {
-	if(CAN_SEE_OBJ(ch, i) && isname(tmp, OBJ_NAME(i)))
-	{
-	    if (j == number)
-		break;
-	    j++;
-	}
+	if(CAN_SEE_OBJ(ch, i) && isname(name, OBJ_NAME(i)))
+	    if(++j == number)
+		return i;
     }
-    END_AITER(iter);
+    END;
     
-    if (!i && count)
+    if (count)
 	*count = j;
 
-    return i;
+    return NULL;
 }
 
 /*search the entire world for an object, and return a pointer  */
@@ -536,7 +533,7 @@ obj_data *get_obj_vis(char_data *ch, char *name)
 	return(i);
   
     /* scan room */
-    if ((i = get_obj_in_list_vis(ch, name, real_roomp(ch->in_room)->contents)) != 0)
+    if((i = get_obj_in_list_vis(ch, name, real_roomp(ch->in_room)->contents)))
 	return(i);
   
     return get_obj_vis_world(ch, name, NULL);
@@ -551,7 +548,7 @@ obj_data *get_obj_in_equip_vis(char_data* ch, char* name)
     {
 	OBJECT id = atoi(name + 2);
 	
-	for(i = 0 ; i < MAX_WEAR ; ++i)
+	for(i = 1 ; i < MAX_WEAR ; ++i)
 	{
 	    if((obj = ch->equipment[i]) && obj->Ident() == id &&
 	       CAN_SEE_OBJ(ch, obj))
@@ -561,36 +558,39 @@ obj_data *get_obj_in_equip_vis(char_data* ch, char* name)
 	return NULL;
     }
     
-    for(i = 0 ; i < MAX_WEAR ; ++i)
+    for(i = 1 ; i < MAX_WEAR ; ++i)
     {
 	if((obj = ch->equipment[i]) &&
 	   isname(name, OBJ_NAME(obj)) &&
 	   CAN_SEE_OBJ(ch, obj))
 	    return obj;
     }
+
     return NULL;
 }
 
 obj_data *get_obj_vis_accessible(char_data *ch, char *name)
 {
-    obj_data *i;
+    obj_data* obj;
     int j, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
+    room_data* rp = real_roomp(ch->in_room);
 
     if (IS_UID_OBJ(name))
     {
 	OBJECT id = atoi(name + 2);
 	
 	/* scan items carried */
-	for (i = ch->carrying; i; i = i->next_content)
-	    if (i->Ident() == id && CAN_SEE_OBJ(ch, i))
-		return i;
+	OBJ_IN_LIST(obj, ch->carrying)
+	    if (obj->Ident() == id && CAN_SEE_OBJ(ch, obj))
+		return obj;
+	END;
 
-	for (i = real_roomp(ch->in_room)->contents; i;
-	     i = i->next_content)
-	    if (i->Ident() == id && CAN_SEE_OBJ(ch, i))
-		return i;
+	OBJ_IN_LIST(obj, rp->contents)
+	    if (obj->Ident() == id && CAN_SEE_OBJ(ch, obj))
+		return obj;
+	END;
 
 	return NULL;
     }
@@ -601,19 +601,27 @@ obj_data *get_obj_vis_accessible(char_data *ch, char *name)
 	return(0);
   
     /* scan items carried */
-    for (i = ch->carrying, j=1; i && j<=number; i = i->next_content)
-	if (isname(tmp, OBJ_NAME(i)) && CAN_SEE_OBJ(ch, i))
+    j = 1;
+    OBJ_IN_LIST(obj, ch->carrying)
+	if (isname(tmp, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj))
+	{
 	    if (j == number)
-		return(i);
+		return obj;
 	    else
 		j++;
-    for (i = real_roomp(ch->in_room)->contents; i && j<=number;
-	 i = i->next_content)
-	if (isname(tmp, OBJ_NAME(i)) && CAN_SEE_OBJ(ch, i))
-	    if (j==number)
-		return(i);
+	}
+    END;
+
+    OBJ_IN_LIST(obj, rp->contents)
+	if (isname(tmp, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj))
+	{
+	    if (j == number)
+		return obj;
 	    else
 		j++;
+	}
+    END;
+
     return 0;
 }
 

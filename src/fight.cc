@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/25 06:32:36 $
-*  $Revision: 1.158 $
+*  $Date: 1998/10/30 06:44:18 $
+*  $Revision: 1.159 $
 */
 
 #include "config.h"
@@ -746,11 +746,10 @@ void stop_opponents(struct char_data* ch, int was_room)
     if(!(rp = real_roomp(was_room)))
 	return;
 
-    for(pers = rp->people ; pers ; pers = pers->next_in_room)
-    {
+    CHAR_IN_LIST(pers, rp->people)
 	if(pers->fighting == ch->Ident())
 	    stop_fighting(pers);
-    }
+    END;
 }
 
 void switch_fighting(char_data* ch, char_data* victim)
@@ -860,12 +859,11 @@ public:
 		    act("$p dissolves.", 
 			FALSE, j->carried_by, j, 0, TO_CHAR);
 		else if ((j->in_room != NOWHERE) && 
-			 (real_roomp(j->in_room)->people))
+			 (!real_roomp(j->in_room)->people.empty()))
 		{
 		    act("$p dissolves.",
-			TRUE, real_roomp(j->in_room)->people, j, 0, TO_ROOM);
-		    act("$p dissolves.",
-			TRUE, real_roomp(j->in_room)->people, j, 0, TO_CHAR);
+			TRUE, real_roomp(j->in_room)->people.back(),
+			j, 0, ACT_TO_CHAR | TO_ROOM);
 		}
 		delete this;
 		ObjFromCorpse(j);
@@ -951,12 +949,13 @@ void make_corpse(struct char_data *ch)
     else
 	corpse->timer = MAX_PC_CORPSE_TIME;
   
-    for (i=0; i<MAX_WEAR; i++)
+     for (i=1; i<MAX_WEAR; i++)
 	if (ch->equipment[i])
 	    obj_to_obj(unequip_char(ch, i), corpse);
 
-    while((o = ch->carrying) != 0)
+    while(!ch->carrying.empty())
     {
+	o = ch->carrying.back();
 	obj_from_char(o);
 	obj_to_obj(o, corpse);
     }
@@ -1124,12 +1123,12 @@ void raw_kill(struct char_data *ch)
     {
 	struct char_data*	pud;
     
-	EACH_CHARACTER(iter, pud)
+	EACH_CHARACTER(pud)
 	{
 	    RemHated(pud, ch);
 	    RemFeared(pud, ch);
 	}
-	END_AITER(iter);
+	END;
     }
     
     /*
@@ -1251,14 +1250,12 @@ void group_gain(struct char_data *ch, struct char_data *victim)
     else
 	no_members = 0;
   
-    EACH_FOLLOWER(iter, f, k)
-	{
-	    if (IS_AFFECTED(f, AFF_GROUP) &&
-		(f->in_room == ch->in_room))
-		no_members += GET_MAX_LEVEL(f) * 
-		    GET_MAX_LEVEL(f);
-	}
-    END_AITER(iter);
+    CHAR_IN_LIST(f, k->followers)
+	if (IS_AFFECTED(f, AFF_GROUP) &&
+	    (f->in_room == ch->in_room))
+	    no_members += GET_MAX_LEVEL(f) * 
+		GET_MAX_LEVEL(f);
+    END;
 
     if (no_members >= 1)
 	share = (double) GET_EXP(victim) / (double) no_members / 2.;
@@ -1274,19 +1271,16 @@ void group_gain(struct char_data *ch, struct char_data *victim)
 	change_alignment(k, victim);
     }
   
-    EACH_FOLLOWER(iter, f, k)
+    CHAR_IN_LIST(f, k->followers)
+	if (IS_AFFECTED(f, AFF_GROUP) && (f->in_room == ch->in_room)) 
 	{
-	    if (IS_AFFECTED(f, AFF_GROUP) &&
-		(f->in_room == ch->in_room)) 
-	    {
-		gain_exp(f, (int)
-			 ((double) (GET_MAX_LEVEL(f) *
-				    GET_MAX_LEVEL(f)) * share),
-			 FALSE);
-		change_alignment(f, victim);
-	    }
+	    gain_exp(f, (int)
+		     ((double) (GET_MAX_LEVEL(f) *
+				GET_MAX_LEVEL(f)) * share),
+		     FALSE);
+	    change_alignment(f, victim);
 	}
-    END_AITER(iter);
+    END;
 }
 
 char *replace_string(char *str, char *weapon, char *weapon_s)
@@ -2065,7 +2059,7 @@ void death_cries(struct char_data* ch, struct char_data* victim)
 					   sizeof(*death_messages) - 1)],
 		vict, name);
 
-    EACH_DESCRIPTOR(d_iter, i)
+    EACH_DESCRIPTOR(i)
     {
 	if (i->character != ch && i->character != victim &&
 	    i->connected == CON_PLAYING &&
@@ -2078,7 +2072,7 @@ void death_cries(struct char_data* ch, struct char_data* victim)
 		send_to_char(ANSI_NORMAL, i->character);
 	}
     }
-    END_ITER(d_iter);
+    END;
 }
 
 int damage(struct char_data *ch, struct char_data *victim,
@@ -2712,7 +2706,7 @@ void BreakLifeSaverObj( struct char_data *ch)
     /*
      *  check eq for object with the effect
      */
-    for (i = 0; i< MAX_WEAR && !found; i++) {
+    for (i = 1; i< MAX_WEAR && !found; i++) {
 	if (ch->equipment[i]) {
 	    o = ch->equipment[i];
 	    for (j=0; j<MAX_OBJ_AFFECT; j++) {
@@ -2960,81 +2954,84 @@ int DamageOneItem( struct char_data *ch, int dam_type, struct obj_data *obj)
 
 void MakeScrap( struct char_data *ch, struct obj_data *obj, int dam_type)
 {
-  struct obj_data *t, *obj2, *next;
-  char buf[256];
+    char buf[256];
+    obj_data* t;
 
-  if (GET_ITEM_TYPE(obj)==ITEM_CONTAINER) {
-    if (obj->contains) {
-      act("The contents of $p spill out.",TRUE,ch,obj,0,TO_CHAR);
-      act("The contents of $p spill out.",TRUE,ch,obj,0,TO_ROOM);
-      for(obj2=obj->contains; obj2; obj2=next) {
-	next=obj2->next_content;
-	obj_from_obj(obj2);
-	obj_to_char(obj2, ch);
-	if (DamageOneItem(ch, dam_type, obj2))
-	  MakeScrap(ch, obj2, dam_type);
-	else {
-	  act("$p falls to the ground.",TRUE,ch,obj2,0,TO_CHAR);
-	  act("$p falls to the ground.",TRUE,ch,obj2,0,TO_ROOM);
-	  obj_from_char(obj2);
-	  obj_to_room(obj2, ch->in_room);
+    if (GET_ITEM_TYPE(obj)==ITEM_CONTAINER) 
+    {
+	if (!obj->contains.empty()) 
+	{
+	    obj_data* obj2;
+
+	    act("The contents of $p spill out.",TRUE,ch,obj,0,TO_CHAR);
+	    act("The contents of $p spill out.",TRUE,ch,obj,0,TO_ROOM);
+
+	    OBJ_IN_LIST(obj2, obj->contains)
+		if (DamageOneItem(ch, dam_type, obj2))
+		    MakeScrap(ch, obj2, dam_type);
+		else 
+		{
+		    act("$p falls to the ground.",TRUE,ch,obj2,0,TO_CHAR);
+		    act("$p falls to the ground.",TRUE,ch,obj2,0,TO_ROOM);
+
+		    obj_from_obj(obj2);
+		    obj_to_room(obj2, ch->in_room);
+		}
+	    END;
 	}
-      }
     }
-  }
 
-  act("$p falls to the ground in scraps.", TRUE, ch, obj, 0, TO_CHAR);
-  act("$p falls to the ground in scraps.", TRUE, ch, obj, 0, TO_ROOM);
+    act("$p falls to the ground in scraps.", TRUE, ch, obj, 0, TO_CHAR);
+    act("$p falls to the ground in scraps.", TRUE, ch, obj, 0, TO_ROOM);
   
-  if(!(t = make_object(OBJ_SCRAPS, VIRTUAL)))
-    return;
-  
-  ss_free(t->description);
-  sprintf(buf, "%s scraps lie here.", OBJ_SHORT(obj));
-  t->description = ss_make(buf);
+    if (obj->carried_by)
+	obj_from_char(obj);
+    else if (obj->equipped_by)
+	obj = unequip_char(ch, obj->eq_pos);
+    else if(obj->in_obj)
+	obj_from_obj(obj);
+    extract_obj(obj);
 
-  obj_to_room(t, ch->in_room);
-  if (obj->carried_by) {
-    obj_from_char(obj);
-  } else if (obj->equipped_by) {
-    obj = unequip_char(ch, obj->eq_pos);
-  }
-  extract_obj(obj);
+    if(!(t = make_object(OBJ_SCRAPS, VIRTUAL)))
+	return;
+  
+    ss_free(t->description);
+    sprintf(buf, "%s scraps lie here.", OBJ_SHORT(obj));
+    t->description = ss_make(buf);
+
+    obj_to_room(t, ch->in_room);
 }
 
 void DamageAllStuff( struct char_data *ch, int dam_type)
 {
-  int j;
-  struct obj_data *obj, *next;
+    int j;
+    struct obj_data *obj, *next;
   
-  /* this procedure takes all of the items in equipment and inventory
-     and damages the ones that should be damaged */
+    /* this procedure takes all of the items in equipment and inventory
+       and damages the ones that should be damaged */
   
-  /* equipment */
-  for (j = 0; j < MAX_WEAR; j++) {
-    if (ch->equipment[j] && ch->equipment[j]->item_number>=0) {
-      obj = ch->equipment[j];
-      if (DamageOneItem(ch, dam_type, obj)) { /* TRUE == destroyed */
-	if ((obj = unequip_char(ch,j))!=NULL) {
-	  MakeScrap(ch, obj, dam_type);
-	} else {
-	  log("hmm, really wierd!");
+    /* equipment */
+    for (j = 1; j < MAX_WEAR; j++) {
+	if (ch->equipment[j] && ch->equipment[j]->item_number>=0) {
+	    obj = ch->equipment[j];
+	    if (DamageOneItem(ch, dam_type, obj)) { /* TRUE == destroyed */
+		if ((obj = unequip_char(ch,j))!=NULL) {
+		    MakeScrap(ch, obj, dam_type);
+		} else {
+		    log("hmm, really wierd!");
+		}
+	    }
 	}
-      }
     }
-  }
   
-  /* inventory */
-  obj=ch->carrying;
-  while (obj) {
-    next=obj->next_content;
-    if (obj->item_number >= 0) {
-      if (DamageOneItem(ch, dam_type, obj)) {
-	MakeScrap(ch, obj, dam_type);
-      }
-    }
-    obj = next;
-  }
+    /* inventory */
+    OBJ_IN_LIST(obj, ch->carrying)
+	if (obj->item_number >= 0) {
+	    if (DamageOneItem(ch, dam_type, obj)) {
+		MakeScrap(ch, obj, dam_type);
+	    }
+	}
+    END;
 }
 
 int DamageItem(struct char_data *ch, struct obj_data *o, int num)
@@ -3380,8 +3377,7 @@ struct char_data *FindVictim(struct char_data *ch)
 	fjump=1; cjump=5; tjump=1; mjump=5;
     }
     
-    for(tmp_ch = rp->people ; tmp_ch ; tmp_ch = tmp_ch->next_in_room)
-    {
+    CHAR_IN_LIST(tmp_ch, rp->people)
 	if(tmp_ch == ch ||
 	   ch->master == tmp_ch ||
 	   IS_SET(tmp_ch->flags, PLR_NOHASSLE) ||
@@ -3447,7 +3443,7 @@ struct char_data *FindVictim(struct char_data *ch)
 	    total=tmp_total;
 	    vict=tmp_ch;
 	}
-    }
+    END;
 
     return IS_SET(ch->mob_act, ACT_WIMPY) ? 0 : vict;
 }
@@ -3482,9 +3478,7 @@ struct char_data *FindMetaVictim(struct char_data *ch)
 	fjump=1; cjump=5; tjump=1; mjump=5;
     }
 
-    for (tmp_ch=(real_roomp(ch->in_room))->people; tmp_ch;
-	 tmp_ch=tmp_ch->next_in_room) {
-
+    CHAR_IN_LIST(tmp_ch, real_roomp(ch->in_room)->people)
 	if (CAN_SEE(ch, tmp_ch) && !SameRace(ch, tmp_ch) &&
 	    ch->master!=tmp_ch && !in_group(ch, tmp_ch) &&
 	    !IS_SET(tmp_ch->flags, PLR_NOHASSLE) &&
@@ -3534,7 +3528,7 @@ struct char_data *FindMetaVictim(struct char_data *ch)
 		vict=tmp_ch;
 	    }
 	}
-    }
+    END;
 
     return (vict);
 }
@@ -3566,9 +3560,7 @@ struct char_data *FindAnAttacker(struct char_data *ch)
       fjump=1; cjump=5; tjump=1; mjump=5; }
 
     /* loop through those in the room */
-    for (tmp_ch=(real_roomp(ch->in_room))->people; tmp_ch;
-	 tmp_ch=tmp_ch->next_in_room) {
-
+    CHAR_IN_LIST(tmp_ch, real_roomp(ch->in_room)->people)
       if (tmp_ch->fighting==ch->Ident() && tmp_ch!=ch) {
 
         /* priority to those with aggressive set */
@@ -3606,7 +3598,7 @@ struct char_data *FindAnAttacker(struct char_data *ch)
           vict=tmp_ch;
         }
       }
-    }
+    END;
 
     return(vict);
 }

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/08/15 04:32:05 $
-*  $Revision: 1.63 $
+*  $Date: 1998/10/16 04:55:04 $
+*  $Revision: 1.64 $
  */
 
 #include "config.h"
@@ -22,7 +22,6 @@
 #include "handler.h"
 #include "race.h"
 #include "opinion.h"
-#include "hash.h"
 #include "wizlist.h"
 #include "utility.h"
 #include "fight.h"
@@ -598,7 +597,7 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 	mob->hitroll = max(1, GET_LEVEL(mob,WARRIOR_LEVEL_IND)-3);
     }
   
-    for (i = 0; i < MAX_WEAR; i++) /* Initialisering Ok */
+    for (i = 0 ; i < MAX_WEAR; i++) /* Initialisering Ok */
 	mob->equipment[i] = 0;
   
     mob->nr = nr;
@@ -726,28 +725,6 @@ int MobVnum( struct char_data *c)
 }
 
 
-void clone_opinion(Opinion* op)
-{
-    struct char_list*	head = NULL;
-    struct char_list**	ptr;
-    struct char_list*	src;
-    
-    for(src = op->clist, ptr = &head ; src ; src = src->next)
-    {
-	struct char_list*	cl;
-	CREATE(cl, struct char_list, 1);
-
-	cl->next = NULL;
-	cl->who = src->who;
-	
-	*ptr = cl->next;
-
-	ptr = &cl->next;
-    }
-
-    op->clist = head;
-}
-
 int CountBitsSet(unsigned long val)
 {
     int		set;
@@ -793,6 +770,11 @@ CHARACTER char_data::Ident(void)
 	myIdent = next_mob++;
 
     return myIdent;
+}
+
+void char_data::Ident(CHARACTER id)
+{
+    myIdent = id;
 }
 
 void char_data::clear(void)
@@ -932,14 +914,12 @@ void char_data::clear(void)
     for(i = 0; i < MAX_WEAR; i++)
 	equipment[i] = 0;
     
-    carrying = NULL;
+    carrying.clear();
+
     desc = NULL;
     orig = NULL;
     curr = NULL;
     
-    next_in_room = NULL;
-    
-    followers = NULL;
     master = NULL;
     
     rent_cost = 0;
@@ -1016,9 +996,7 @@ void char_data::CopyFields(char_data* ch)
     fearfield = ch->fearfield;
 
     hates = ch->hates;
-    clone_opinion(&ch->hates);
     fears = ch->fears;
-    clone_opinion(&ch->fears);
     
     name = ss_share(ch->name);
     short_descr = ss_share(ch->short_descr);
@@ -1170,11 +1148,7 @@ char_data::~char_data(void)
 	aliases = 0;
     }
 
-    if(followers)
-    {
-	array_kill(followers);
-	followers = 0;
-    }
+    followers.clear();
 
     if(skills)
 	FREE(skills);
@@ -1183,10 +1157,10 @@ char_data::~char_data(void)
     ss_free(password);
     ss_free(prompt);
     
-    while((obj = carrying) != 0)
-	extract_obj(obj);
+    while(!carrying.empty())
+	extract_obj(carrying.back());
 
-    for(i = 0 ; i < MAX_WEAR ; ++i)
+    for(i = 1 ; i < MAX_WEAR ; ++i)
 	if((obj = equipment[i]) != 0)
 	    extract_obj(obj);
 

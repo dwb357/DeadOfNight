@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/10/09 20:38:14 $
-*  $Revision: 1.91 $
+*  $Date: 1998/10/10 03:19:08 $
+*  $Revision: 1.92 $
  */
 
 
@@ -50,27 +50,27 @@ int player_count = 0;
 
 /* forward declarations */
 DIR* open_sub_dir(char* path, char sub);
-char *ClassTitles(struct char_data *ch, char* buf);
-struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl);
+char *ClassTitles(char_data *ch, char* buf);
+obj_data* object_from_data(char_data* ch, obj_data* tmpl);
 
 int putint(uqword number, int bytes, FILE* fp);
 int getint(uqword* number, int bytes, FILE* fp);
 
-void SetRacialAttribs ( struct char_data *ch);
+void SetRacialAttribs ( char_data *ch);
 
 /* object mapping stuff */
 typedef struct
 {
-    struct obj_data**	objects;
+    obj_data**	objects;
     int			count;
     int			max;
 } object_map;
 
 object_map* new_object_map(void);
 void kill_object_map(object_map* map);
-int map_add_object(object_map* map, struct obj_data* obj);
-void map_add_ident(object_map* map, int index, struct obj_data* obj);
-struct obj_data* map_map_ident(object_map* map, int index);
+int map_add_object(object_map* map, obj_data* obj);
+void map_add_ident(object_map* map, int index, obj_data* obj);
+obj_data* map_map_ident(object_map* map, int index);
 
 #define GOD_FLAGS	(PLR_NOHASSLE|PLR_STEALTH)
 
@@ -79,16 +79,15 @@ struct obj_data* map_map_ident(object_map* map, int index);
 *********************************************************************** */
 
 /* clear some of the the working variables of a char */
-void reset_char(struct char_data *ch)
+void reset_char(char_data *ch)
 {
     int i;
   
-    for (i = 0; i < MAX_WEAR; i++) /* Initializing */
+    for (i = 1; i < MAX_WEAR; i++) /* Initializing */
 	ch->equipment[i] = 0;
   
-    ch->followers = 0;
     ch->master = 0;
-    ch->carrying = 0;
+    ch->carrying.clear();
   
     ch->immune = 0;
     ch->M_immune = 0;
@@ -120,8 +119,8 @@ void reset_char(struct char_data *ch)
     
     ch->hatefield = 0;
     ch->fearfield = 0;
-    ch->hates.clist = 0;
-    ch->fears.clist = 0;
+    ch->hates.clist.erase(ch->hates.clist.begin(), ch->hates.clist.end());
+    ch->fears.clist.erase(ch->fears.clist.begin(), ch->fears.clist.end());
   
     /* AC adjustment */
     ch->armor = default_ac(ch);
@@ -132,7 +131,6 @@ void reset_char(struct char_data *ch)
     GET_HITROLL(ch)=0;
     GET_DAMROLL(ch)=0;
   
-    ch->next_in_room = 0;
     ch->fighting = 0;
     ch->position = POSITION_STANDING;
     ch->default_pos = POSITION_STANDING;
@@ -421,7 +419,7 @@ int getstring(char** string, FILE* fp)
     return fread(*string, sizeof(char), len, fp) != len;
 }
 
-int putabilities(struct char_ability_data* abil, FILE* fp)
+int putabilities(char_ability_data* abil, FILE* fp)
 {
     return (putbyte(abil->str, fp) ||
 	    putbyte(abil->intel, fp) ||
@@ -430,7 +428,7 @@ int putabilities(struct char_ability_data* abil, FILE* fp)
 	    putbyte(abil->con, fp));
 }
 
-int getabilities(struct char_ability_data* abil, FILE* fp)
+int getabilities(char_ability_data* abil, FILE* fp)
 {
   int ret;
   
@@ -443,7 +441,7 @@ int getabilities(struct char_ability_data* abil, FILE* fp)
   return ret;
 }
 
-int putskills(struct char_skill_data *p, FILE* fp)
+int putskills(char_skill_data *p, FILE* fp)
 {
     word	i, cnt = 0;
 
@@ -465,11 +463,11 @@ int putskills(struct char_skill_data *p, FILE* fp)
     return 0;
 }
 
-int getskills(struct char_data* ch, FILE* fp)
+int getskills(char_data* ch, FILE* fp)
 {
     int			i, check, x;
     word		size;
-    struct char_skill_data *p = ch->skills;
+    char_skill_data *p = ch->skills;
     
     if(getword(&size, fp))
 	return 1;
@@ -494,7 +492,7 @@ int getskills(struct char_data* ch, FILE* fp)
     {
 	for(i = 0, p = ch->skills ; i < MAX_SKILLS ; ++i, ++p)
 	{
-	    struct spell_info*	info;
+	    spell_info*	info;
 
 	    if((info = spell_by_number(i)) != 0)
 	    {
@@ -545,7 +543,7 @@ int putaffects(affected_type *aff, FILE* fp)
     return putbyte(0, fp);
 }
 
-int getaffects(struct char_data* ch, FILE* fp)
+int getaffects(char_data* ch, FILE* fp)
 {
     affected_type::raw_affect	*affs = 0, *aff;
     ubyte valid;
@@ -592,13 +590,27 @@ int getaffects(struct char_data* ch, FILE* fp)
     }
 }
 
-int putobject(struct obj_data* obj, int pos, int own,
+int putobject(obj_data* obj, int pos, int own, object_map* map, FILE* fp);
+
+int putobject(obj_list& list, int own, object_map* map, FILE* fp)
+{
+    obj_data* obj;
+
+    OBJ_IN_LIST(obj, list)
+	if(putobject(obj, -1, own, map, fp))
+	    return 1;
+    END;
+
+    return 0;
+}
+
+int putobject(obj_data* obj, int pos, int own,
 	      object_map* map, FILE* fp)
 {
     int i;
     int weight;
     int me;
-    
+
     if(obj->cost_per_day >= 0)
     {
 	weight = obj->weight;
@@ -634,28 +646,24 @@ int putobject(struct obj_data* obj, int pos, int own,
 	       putdword(obj->affected[i].modifier, fp))
 		return 1;
 	}
-
-	if(obj->contains && putobject(obj->contains, -1, me, map, fp))
+	
+	if(putobject(obj->contains, me, map, fp))
 	    return 1;
-
     }
 
-    if(obj->next_content && putobject(obj->next_content, -1, own, map, fp))
-	return 1;
-    
     return 0;
 }
 
-extern void split_object_flags(struct obj_data* obj);
+extern void split_object_flags(obj_data* obj);
 
-int getobject(struct obj_data** objP, struct obj_data* cont,
-	      object_map* map, struct char_data* ch, FILE* fp)
+int getobject(obj_data** objP, obj_data* cont,
+	      object_map* map, char_data* ch, FILE* fp)
 {
     int i;
-    struct obj_data* obj;
+    obj_data* obj;
     short pos, own, me;
     dword weight;
-    struct obj_data tmpl;
+    obj_data tmpl;
     
     if(file_version < 3)
     {
@@ -712,8 +720,6 @@ int getobject(struct obj_data** objP, struct obj_data* cont,
     obj = object_from_data(ch, &tmpl);
     
     obj->eq_pos = -1;
-    obj->next_content = 0;
-    obj->contains = 0;
 
     map_add_ident(map, me, obj);
     if(pos != -1)
@@ -728,7 +734,7 @@ int getobject(struct obj_data** objP, struct obj_data* cont,
     return 0;
 }
 
-int putobjects(struct char_data* ch, FILE* fp)
+int putobjects(char_data* ch, FILE* fp)
 {
     int i;
     object_map*	map;
@@ -740,7 +746,7 @@ int putobjects(struct char_data* ch, FILE* fp)
     
     map = new_object_map();
     
-    for(i = 0 ; i < MAX_WEAR ; ++i)
+    for(i = 1 ; i < MAX_WEAR ; ++i)
     {
 	if(ch->equipment[i])
 	    if(putobject(ch->equipment[i], i, 0, map, fp))
@@ -750,8 +756,8 @@ int putobjects(struct char_data* ch, FILE* fp)
 	    }
     }
 
-    if(ch->carrying)
-	if(putobject(ch->carrying, -1, 0, map, fp))
+    if(!ch->carrying.empty())
+	if(putobject(ch->carrying, 0, map, fp))
 	{
 	    kill_object_map(map);
 	    return 1;
@@ -769,12 +775,12 @@ int putobjects(struct char_data* ch, FILE* fp)
     return 0;
 }
 
-int getobjects(struct char_data* ch, FILE* fp)
+int getobjects(char_data* ch, FILE* fp)
 {
     object_map*	map;
     short	count;
     short	i;
-    struct obj_data* obj;
+    obj_data* obj;
     dword	rm = ch->in_room;
     
     ch->in_room = 0;
@@ -797,7 +803,7 @@ int getobjects(struct char_data* ch, FILE* fp)
     return 0;
 }
 
-int putaliases(struct char_data* ch, FILE* fp)
+int putaliases(char_data* ch, FILE* fp)
 {
     if(ch->aliases)
 	return ch->aliases->Write(fp);
@@ -805,7 +811,7 @@ int putaliases(struct char_data* ch, FILE* fp)
 	return putbyte(0, fp);
 }
 
-int getaliases(struct char_data* ch, FILE* fp)
+int getaliases(char_data* ch, FILE* fp)
 {
     if(ch->aliases)
     {
@@ -818,11 +824,11 @@ int getaliases(struct char_data* ch, FILE* fp)
 }
 
 /* new single file code */
-int write_player(struct char_data* ch, FILE* fp)
+int write_player(char_data* ch, FILE* fp)
 {
     int	now, i, status;
-    struct affected_type* af;
-    struct obj_data* char_eq[MAX_WEAR];
+    affected_type* af;
+    obj_data* char_eq[MAX_WEAR];
     dword directory_off = 0, player_off = 0, objects_off, aliases_off;
     
     now = time(0);
@@ -949,7 +955,7 @@ int write_player(struct char_data* ch, FILE* fp)
     return status;
 }
 
-int read_player(struct char_data* ch, FILE* fp, int flags)
+int read_player(char_data* ch, FILE* fp, int flags)
 {
   int	status;
   dword	player_off, objects_off, aliases_off;
@@ -1143,10 +1149,10 @@ void ClosePlayers(PlayerDir* pd)
     FREE(pd);
 }
 
-struct char_data* ReadPlayer(PlayerDir* pd, int flags)
+char_data* ReadPlayer(PlayerDir* pd, int flags)
 {
-    struct char_data* 	ch = 0;
-    struct direct*	dir;
+    char_data* 	ch = 0;
+    direct*	dir;
     FILE*		fp;
     char		buf[256];
     int			status;
@@ -1227,19 +1233,19 @@ DIR* open_sub_dir(char* path, char sub)
     return dd;
 }
 
-void SpaceForSkills(struct char_data *ch)
+void SpaceForSkills(char_data *ch)
 {
     /*
       create space for the skills for some mobile or character.
       */
 
     if(spell_count < MAX_SKILLS)
-	CREATE(ch->skills, struct char_skill_data, MAX_SKILLS);
+	CREATE(ch->skills, char_skill_data, MAX_SKILLS);
     else
-	CREATE(ch->skills, struct char_skill_data, spell_count + 1);
+	CREATE(ch->skills, char_skill_data, spell_count + 1);
 }
 
-void set_title(struct char_data *ch)
+void set_title(char_data *ch)
 {
     char buf[256], buf2[256];
   
@@ -1249,7 +1255,7 @@ void set_title(struct char_data *ch)
     ch->title = ss_make(buf);
 }
 
-char *ClassTitles(struct char_data *ch, char* buf)
+char *ClassTitles(char_data *ch, char* buf)
 {
     int i, count=0;
 
@@ -1269,7 +1275,7 @@ char *ClassTitles(struct char_data *ch, char* buf)
 }
 
 /* Gain maximum in various points */
-void advance_level(struct char_data *ch, int clss)
+void advance_level(char_data *ch, int clss)
 {
     int add_hp, i;
   
@@ -1361,7 +1367,7 @@ object_map* new_object_map(void)
 
     map->max = MAX_OBJ_SAVE;
     map->count = 0;
-    CREATE(map->objects, struct obj_data*, map->max);
+    CREATE(map->objects, obj_data*, map->max);
 
     return map;
 }
@@ -1372,12 +1378,12 @@ void kill_object_map(object_map* map)
     FREE(map);
 }
 
-int map_add_object(object_map* map, struct obj_data* obj)
+int map_add_object(object_map* map, obj_data* obj)
 {
     if(map->count >= map->max)
     {
 	map->max += MAX_OBJ_SAVE;
-	RECREATE(map->objects, struct obj_data*, map->max);
+	RECREATE(map->objects, obj_data*, map->max);
     }
 
     map->objects[map->count] = obj;
@@ -1385,12 +1391,12 @@ int map_add_object(object_map* map, struct obj_data* obj)
     return map->count++;
 }
 
-void map_add_ident(object_map* map, int index, struct obj_data* obj)
+void map_add_ident(object_map* map, int index, obj_data* obj)
 {
     if(index >= map->max)
     {
 	map->max = index + MAX_OBJ_SAVE;
-	RECREATE(map->objects, struct obj_data*, map->max);
+	RECREATE(map->objects, obj_data*, map->max);
     }
 
     map->objects[index] = obj;
@@ -1399,7 +1405,7 @@ void map_add_ident(object_map* map, int index, struct obj_data* obj)
 	map->count = index;
 }
 
-struct obj_data* map_map_ident(object_map* map, int index)
+obj_data* map_map_ident(object_map* map, int index)
 {
     if(index >= map->count)
 	return 0;
@@ -1414,9 +1420,9 @@ if(!ss_match(sa, sb, 1))	\
     sa = ss_share(sb);		\
 }
    
-struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl)
+obj_data* object_from_data(char_data* ch, obj_data* tmpl)
 {
-    struct obj_data* obj = 0;
+    obj_data* obj = 0;
   
     if(IS_SET(tmpl->extra_flags, ITEM_PLAYER_MADE))
     {
@@ -1559,7 +1565,7 @@ struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl)
     return obj;
 }
 
-int RacialAttackType ( struct char_data *ch)
+int RacialAttackType ( char_data *ch)
 {
     int n;
    
@@ -1637,7 +1643,7 @@ int RacialAttackType ( struct char_data *ch)
     }
 }     
 
-void SetClassAttribs(struct char_data* ch)
+void SetClassAttribs(char_data* ch)
 {
     if (HasClass(ch, CLASS_PALADIN) && GET_MAX_LEVEL(ch) > 20)
         if (!IS_AFFECTED(ch, AFF_SENSE_AURA))
@@ -1649,7 +1655,7 @@ void SetClassAttribs(struct char_data* ch)
         SET_BIT(ch->M_immune, IMM_FEAR);
 }
 
-void SetRacialAttribs ( struct char_data *ch)
+void SetRacialAttribs ( char_data *ch)
 {
     if(IS_PC(ch) && !ch->skills)
 	SpaceForSkills(ch);
@@ -1876,7 +1882,7 @@ file is changed such that vnums change or weapons are added, this function
 needs to be updated. This is the hacked solution to our lack of individual
 weapon types such as TYPE_LONG_SWORD. */
 
-bool IsRacialWeapon(struct char_data *ch, struct obj_data *weapon)
+bool IsRacialWeapon(char_data *ch, obj_data *weapon)
 {
 
   int virt;
@@ -1935,7 +1941,7 @@ bool IsRacialWeapon(struct char_data *ch, struct obj_data *weapon)
 
 }
 
-struct char_data* real_character(struct char_data* ch)
+char_data* real_character(char_data* ch)
 {
     if(!ch)
 	return NULL;
@@ -1946,7 +1952,7 @@ struct char_data* real_character(struct char_data* ch)
     return ch;
 }
 
-struct char_data* curr_character(struct char_data* ch)
+char_data* curr_character(char_data* ch)
 {
     if(!ch)
 	return NULL;
@@ -1957,7 +1963,7 @@ struct char_data* curr_character(struct char_data* ch)
     return ch;
 }
 
-void set_descriptor(struct char_data* ch, struct descriptor_data* desc)
+void set_descriptor(char_data* ch, descriptor_data* desc)
 {
     ch->desc = desc;
 }

@@ -14,7 +14,7 @@
 #include "siteban.h"
 #include "interp.h"
 
-#include <list.h>
+#include <list>
 #include <fstream.h>
 #include <strstream.h>
 

@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/04/15 02:16:11 $
-*  $Revision: 1.11 $
+*  $Date: 1998/04/15 19:12:59 $
+*  $Revision: 1.12 $
  */
 
 #include <stdio.h>
@@ -11,10 +11,10 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
+#include <list>
 
 #include "config.h"
 #include "structs.h"
-#include "list.h"
 #include "comm.h"
 #include "utility.h"
 #include "multiclass.h"
@@ -25,45 +25,48 @@
 #include "utils.h"
 
 /* internal data structures */
-struct page
+struct page_t
 {
-    list_element	link;
     sstring_t*		pager;
     sstring_t*		pagee;
     char*		message;
 };
 
 /* global variables */
-static list_head gPageList;
+typedef list<page_t*>	pagelist_t;
+pagelist_t		gPageList;
 
 /* user interface prototypes */
-void help_page(struct char_data* to);
-void list_pages(struct char_data* to, int byCommand);
-void cancel_page(struct char_data* from, char* to);
-void answer_page(struct char_data* to, char* from);
-void add_page(struct char_data* from, char* to, char* message);
-void all_pages(struct char_data* from);
+void help_page(char_data* to);
+void list_pages(char_data* to, int byCommand);
+void cancel_page(char_data* from, char* to);
+void answer_page(char_data* to, char* from);
+void add_page(char_data* from, char* to, char* message);
+void all_pages(char_data* from);
 
 /* real work prototypes */
-void insert_page(struct page* page);
-void remove_page(struct page* page);
-struct page* find_page(sstring_t* pager, sstring_t* pagee);
-struct page* create_page(sstring_t* pager, sstring_t* pagee, char* message);
-void delete_page(struct page* page);
+void insert_page(page_t* page);
+void remove_page(page_t* page);
+page_t* find_page(sstring_t* pager, sstring_t* pagee);
+page_t* create_page(sstring_t* pager, sstring_t* pagee, char* message);
+void delete_page(page_t* page);
 
 void init_pages(void)
 {
-    list_init(&gPageList, 0);
 }
 
 void kill_pages(void)
 {
-    list_kill(&gPageList);
+    while(!gPageList.empty())
+    {
+	delete_page(gPageList.back());
+	gPageList.pop_back();
+    }
 }
 
 /* basic command interface, just switch into one of the routines to
    do the real work */
-void do_page(struct char_data *ch, char *arg, int cmd)
+void do_page(char_data *ch, char *arg, int cmd)
 {
     char who[MAX_STRING_LENGTH];
 
@@ -95,7 +98,7 @@ void do_page(struct char_data *ch, char *arg, int cmd)
 	add_page(ch, who, arg);
 }
 
-void help_page(struct char_data* to)
+void help_page(char_data* to)
 {
     send_to_char("page help - get this message\n\r", to);
     send_to_char("page any <message> - send a message to any god\n\r", to);
@@ -112,9 +115,9 @@ void help_page(struct char_data* to)
 	send_to_char("page all - show all messages in the system\n\r", to);
 }
 
-void cancel_page(struct char_data* from, char* to)
+void cancel_page(char_data* from, char* to)
 {
-    struct page*	page;
+    page_t*	page;
     sstring_t*		tok = to ? ss_make(to) : 0;
     
     if(!(page = find_page(real_character(from)->name, tok)))
@@ -130,28 +133,24 @@ void cancel_page(struct char_data* from, char* to)
     ss_free(tok);
 }
 
-struct show_info
+static int show_a_page(char_data* ch, page_t* page, sstring_t* name, int found)
 {
-    sstring_t* name;
-    int found;
-    struct char_data* ch;
-};
-
-static int show_a_page(struct page* page, struct show_info* info)
-{
-    if(!page->pagee || !info->name || ss_match(page->pagee, info->name, 1))
+    if(!page->pagee || !name || ss_match(page->pagee, name, 1))
     {
-	print_ch(info->ch, "%2d %-20s %s\n\r", ++info->found,
+	print_ch(ch, "%2d %-20s %s\n\r", found,
 		 ss_data(page->pager),
 		 page->pagee ? ss_data(page->pagee) : "any");
-	print_ch(info->ch, "%s\n\r", page->message);
+	print_ch(ch, "%s\n\r", page->message);
+	return 1;
     }
-    return 1;
+
+    return 0;
 }
 
-void list_pages(struct char_data* to, int byCommand)
+void list_pages(char_data* to, int byCommand)
 {
-    struct show_info	info;
+    int found;
+    pagelist_t::iterator it;
 
     if(!IS_GOD(to))
     {
@@ -159,20 +158,17 @@ void list_pages(struct char_data* to, int byCommand)
 	return;
     }
 
-    info.name = to ? to->name : 0;
-    info.ch = to;
-    info.found = 0;
+    for(found = 0, it = gPageList.begin() ; it != gPageList.end() ; ++it)
+	found += show_a_page(to, *it, to ? to->name : 0, found);
     
-    list_find(&gPageList, (list_find_func) show_a_page, &info);
-    
-    if(!info.found && byCommand)
+    if(!found && byCommand)
 	send_to_char("Nobody loves you!\n\r", to);
 }
 
-void answer_page(struct char_data* to, char* from)
+void answer_page(char_data* to, char* from)
 {
-    struct page*	page;
-    sstring_t*		tok = from ? ss_make(from) : 0;
+    page_t*	page;
+    sstring_t*	tok = from ? ss_make(from) : 0;
     
     if(!(page = find_page(tok, real_character(to)->name)))
     {
@@ -187,14 +183,14 @@ void answer_page(struct char_data* to, char* from)
     ss_free(tok);
 }
 
-void add_page(struct char_data* from, char* to, char* message)
+void add_page(char_data* from, char* to, char* message)
 {
     int	found;
-    struct char_data* play = 0;
-    struct char_data* tmp_ch;
-    struct descriptor_data* desc;
+    char_data* play = 0;
+    char_data* tmp_ch;
+    descriptor_data* desc;
     char msg[MAX_STRING_LENGTH];
-    struct page* page;
+    page_t* page;
     sstring_t*	tok = ss_make(to);
     sstring_t*	sender = real_character(from)->name;
 
@@ -220,14 +216,14 @@ void add_page(struct char_data* from, char* to, char* message)
     else
     {
 	/* check for an active player first */
-	EACH_DESCRIPTOR(d_iter, desc)
+	EACH_DESCRIPTOR(desc)
 	{
 	    if((play = desc->character) && 
 	       ss_match(tok, real_character(play)->name, 1))
 		break;
 	    play = 0;
 	}
-	END_ITER(d_iter);
+	END;
 
 	/* found an active player, see if they're a god... */
 	if(play)
@@ -272,9 +268,10 @@ void add_page(struct char_data* from, char* to, char* message)
     ss_free(tok);
 }
 
-void all_pages(struct char_data* ch)
+void all_pages(char_data* ch)
 {
-    struct show_info info;
+    pagelist_t::iterator it;
+    int found;
     
     if(GET_TRUST(ch) < TRUST_IMP)
     {
@@ -283,55 +280,46 @@ void all_pages(struct char_data* ch)
 	return;
     }
 
-    info.name = 0;
-    info.ch = ch;
-    info.found = 0;
-    
-    list_find(&gPageList, (list_find_func) show_a_page, &info);
+    for(found = 0, it = gPageList.begin() ; it != gPageList.end() ; ++it)
+	found += show_a_page(ch, *it, 0, found);
 
     send_to_char("OK\n\r", ch);
 }
 
-void insert_page(struct page* page)
+void insert_page(page_t* page)
 {
-    list_append(&gPageList, &page->link);
+    gPageList.push_back(page);
 }
 
-void remove_page(struct page* page)
+void remove_page(page_t* page)
 {
-    list_delete(&gPageList, &page->link);
+    pagelist_t::iterator it;
+
+    for(it = gPageList.begin() ; it != gPageList.end() ; ++it)
+	if(*it == page)
+	    gPageList.erase(it);
 }
 
-struct find_page_info
+page_t* find_page(sstring_t* pager, sstring_t* pagee)
 {
-    sstring_t* pager;
-    sstring_t* pagee;
-};
+    pagelist_t::iterator it;
 
-static int find_page_func(struct page* page, struct find_page_info* in)
-{
-    if ((!in->pager || !page->pager || ss_match(page->pager, in->pager, 1)) &&
-	(!in->pagee || !page->pagee || ss_match(page->pagee, in->pagee, 1)))
-	return 0;
-    return 1;
+    for(it = gPageList.begin() ; it != gPageList.end() ; ++it)
+    {
+	page_t* page = *it;
+	if ((!pager || !page->pager || ss_match(page->pager, pager, 1)) &&
+	    (!pagee || !page->pagee || ss_match(page->pagee, pagee, 1)))
+	    return page;
+    }
+
+    return 0;
 }
 
-struct page* find_page(sstring_t* pager, sstring_t* pagee)
+page_t* create_page(sstring_t* pager, sstring_t* pagee, char* message)
 {
-    struct find_page_info info;
-
-    info.pager = pager;
-    info.pagee = pagee;
+    page_t* page;
     
-    return (struct page*) list_find(&gPageList,
-				    (list_find_func) find_page_func, &info);
-}
-
-struct page* create_page(sstring_t* pager, sstring_t* pagee, char* message)
-{
-    struct page* page;
-    
-    CREATE(page, struct page, 1);
+    CREATE(page, page_t, 1);
 
     page->pager = ss_share(pager);
     page->pagee = ss_share(pagee);
@@ -348,7 +336,7 @@ struct page* create_page(sstring_t* pager, sstring_t* pagee, char* message)
     return page;
 }
 
-void delete_page(struct page* page)
+void delete_page(page_t* page)
 {
     if(page->pager)	ss_free(page->pager);
     if(page->pagee)	ss_free(page->pagee);

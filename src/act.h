@@ -3,18 +3,18 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/18 21:11:40 $
-*  $Revision: 1.32 $
+*  $Date: 1998/10/25 04:35:57 $
+*  $Revision: 1.33 $
 */
 
 int shifter_form_test(int position);
 int shifter_plate_test(int position);
-void trans_affects(struct char_data *from, struct char_data *to);
-void stop_all_followers(struct char_data *ch);
-void hide_test(struct char_data *ch, int cmd);
+void trans_affects(char_data *from, char_data *to);
+void stop_all_followers(char_data *ch);
+void hide_test(char_data *ch, int cmd);
 
 #define ADD_COMMAND(name)	\
-void do_##name(struct char_data* ch, char* arg, int cmd)
+void do_##name(char_data* ch, char* arg, int cmd)
 
 ADD_COMMAND(abort);
 ADD_COMMAND(action);
@@ -290,56 +290,56 @@ ADD_COMMAND(world);
 ADD_COMMAND(write);
 ADD_COMMAND(zreset);
 
-int clearpath(struct char_data* ch, int room, int direc);
-void Dismount(struct char_data* ch, struct char_data* h, int pos);
+int clearpath(char_data* ch, int room, int direc);
+void Dismount(char_data* ch, char_data* h, int pos);
 
-void DisplayOneMove(struct char_data* ch, int dir, int was_in);
-void DisplayGroupMove(struct char_data* ch, int dir, int was_in, int total);
-void DisplayMove(struct char_data* ch, int dir, int was_in, int total);
+void DisplayOneMove(char_data* ch, int dir, int was_in);
+void DisplayGroupMove(char_data* ch, int dir, int was_in, int total);
+void DisplayMove(char_data* ch, int dir, int was_in, int total);
 
-int MoveOne(struct char_data* ch, int dir);
+int MoveOne(char_data* ch, int dir);
 
-int AddToCharHeap(struct char_data* heap[], int *top,
-		  int total[], struct char_data* k);
+int AddToCharHeap(char_data* heap[], int *top,
+		  int total[], char_data* k);
 
-struct char_data* get_char_linear(struct char_data* ch, const char* arg,
+char_data* get_char_linear(char_data* ch, const char* arg,
 				  int* rf, int* df);
-struct obj_data* get_object_in_equip_vis(struct char_data* ch, const char* arg,
-					 struct obj_data *equipment[], int *j);
-int can_see_linear(struct char_data* ch, struct char_data* targ,
+obj_data* get_object_in_equip_vis(char_data* ch, const char* arg,
+					 obj_data *equipment[], int *j);
+int can_see_linear(char_data* ch, char_data* targ,
 		   int* rng, int* dir);
 
-void do_start(struct char_data *ch);
+void do_start(char_data *ch);
 void boot_social_messages(void);
 void kill_social_messages(void);
 void boot_pose_messages(void);
 void kill_pose_messages(void);
-const char* find_container(struct char_data* ch, 
+const char* find_container(char_data* ch, 
 			   const char* argument,
-			   struct obj_data** obj,
+			   obj_data** obj,
 			   int* dir);
-void open_door(struct char_data* ch, int dir);
+void open_door(char_data* ch, int dir);
 
-void name_from_drinkcon(struct obj_data* obj);
-void name_to_drinkcon(struct obj_data* obj);
-void weight_change_object(struct obj_data* obj, int weight);
+void name_from_drinkcon(obj_data* obj);
+void name_to_drinkcon(obj_data* obj);
+void weight_change_object(obj_data* obj, int weight);
 
-int ValidMove( struct char_data *ch, int cmd);
-int RawMove(struct char_data *ch, int dir);
-void throw_weapon(struct obj_data *o, int dir, struct char_data *targ, 
-                  struct char_data *ch, int att_type);
-void list_char_in_room(struct char_data *list, struct char_data *ch);
-void roll_abilities(struct char_data *ch);
+int ValidMove( char_data *ch, int cmd);
+int RawMove(char_data *ch, int dir);
+void throw_weapon(obj_data *o, int dir, char_data *targ, 
+                  char_data *ch, int att_type);
+void list_char_in_room(char_list& list, char_data *ch);
+void roll_abilities(char_data *ch);
 
-void give_reimb_items(struct char_data* ch, int level);
+void give_reimb_items(char_data* ch, int level);
 
-bool use_breath(struct char_data* ch, char* argument, int cmd);
+bool use_breath(char_data* ch, char* argument, int cmd);
 
 social_messg* find_action(int cmd);
 social_messg* find_action(const char* name);
 
-bool get_object(struct char_data* ch, struct obj_data* obj,
-	       struct obj_data* cont, bool hide);
+bool get_object(char_data* ch, obj_data* obj,
+	        obj_data* cont, bool hide);
 bool drop_object(char_data* ch, obj_data* obj, bool hide);
 bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide);
 bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide);

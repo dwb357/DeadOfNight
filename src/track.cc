@@ -1,17 +1,15 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 1996/03/26 04:43:14 $						  *
+*  $Author: egreen $							  *
+*  $Date: 1996/05/17 20:34:40 $						  *
 *  $Revision: 1.6 $							  *
  */
 
 #include "config.h"
 #include "structs.h"
 #include "track.h"
-#include "list.h"
 #include "db.h"
-#include "hash.h"
 #include "constants.h"
 #include "util_str.h"
 #include "comm.h"
@@ -19,41 +17,42 @@
 #include "util_mem.h"
 #include "utility.h"
 
+#include <map>
+
 /* build a path to the nearest character answering to name */
-typedef struct
+struct ncir_data
 {
-    char*		name;
-    struct char_data*	victim;
-} ncir_data;
+    char*	name;
+    char_data*	victim;
+};
 
 static int named_char_in_room(int room_nr, void* c_data)
 {
     ncir_data*		ncir = (ncir_data*) c_data;
-    struct room_data*	roomp;
-    struct char_data*	ch;
+    room_data*	roomp;
+    char_data*	ch;
 
     if((roomp = real_roomp(room_nr)) != 0)
     {
-	for(ch = roomp->people ; ch ; ch = ch->next_in_room)
-	{
+	CHAR_IN_LIST(ch, roomp->people)
 	    if(isname(ncir->name, GET_IDENT(ch)))
 	    {
 		ncir->victim = ch;
 		return 1;
 	    }
-	}
+	END;
     }
 
     return 0;
 }
 
-track_path* path_to_name(int in_room, char* name,
-			 int depth, int flags)
+track_path* path_to_name(int in_room, char* name, int depth, int flags)
 {
-    ncir_data		ncir = { name, 0 };
-    track_path*		path;
+    ncir_data	ncir = { name, 0 };
+    track_path*	path;
 
-    if((path = path_build(in_room, named_char_in_room, &ncir, depth, flags)) != 0)
+    if((path = path_build(in_room, named_char_in_room,
+			  &ncir, depth, flags)) != 0)
 	path->victim = ncir.victim;
 
     return path;
@@ -61,28 +60,27 @@ track_path* path_to_name(int in_room, char* name,
 
 
 /* build a path to the nearest character with the exact name */
-typedef struct
+struct fnir_data
 {
-    sstring_t*		name;
-    struct char_data*	victim;
-} fnir_data;
+    sstring_t*	name;
+    char_data*	victim;
+};
 
 static int full_name_in_room(int room_nr, void* c_data)
 {
     fnir_data*		fnir = (fnir_data*) c_data;
-    struct room_data*	roomp;
-    struct char_data*	ch;
+    room_data*	roomp;
+    char_data*	ch;
     
     if((roomp = real_roomp(room_nr)) != 0)
     {
-	for(ch = roomp->people ; ch ; ch = ch->next_in_room)
-	{
+	CHAR_IN_LIST(ch, roomp->people)
 	    if(ss_match(ch->name, fnir->name, 1))
 	    {
 		fnir->victim = ch;
 		return 1;
 	    }
-	}
+	END;
     }
 
     return 0;
@@ -110,18 +108,21 @@ track_path* path_to_full_name(int in_room, char* name,
 /* build a path to a specific character */
 static int char_in_room(int room_nr, void* c_data)
 {
-    struct room_data*	roomp;
-    struct char_data*	ch;
+    room_data*	roomp;
+    char_data*	ch;
     
     if((roomp = real_roomp(room_nr)) != 0)
-	for(ch = roomp->people ; ch ; ch = ch->next_in_room)
-	    if(ch == (struct char_data*) c_data)
+    {
+	CHAR_IN_LIST(ch, roomp->people)
+	    if(ch == (char_data*) c_data)
 		return 1;
+	END;
+    }
 
     return 0;
 }
 
-track_path* path_to_char(int in_room, struct char_data* ch,
+track_path* path_to_char(int in_room, char_data* ch,
 			 int depth, int flags)
 {
     track_path* path;
@@ -139,8 +140,7 @@ static int same_room_nr(int room_nr, void* c_data)
     return room_nr == (int) c_data;
 }
 
-track_path* path_to_room(int in_room, int to_room,
-			 int depth, int flags)
+track_path* path_to_room(int in_room, int to_room, int depth, int flags)
 {
     return path_build(in_room, same_room_nr, (void*) to_room, depth, flags);
 }
@@ -201,61 +201,57 @@ void path_kill(track_path* path)
 #define GO_OK_SMARTER(exit)  (!IS_SET(exit->exit_info,EX_LOCKED)\
                  && (exit->to_room != NOWHERE))
 
-typedef struct
+struct bp_elem
 {
-  int		room_nr;
-  int		dir;
-} bp_elem;
+    bp_elem(void) {
+	room_nr = -1;
+	dir = -1;
+    }
+    bp_elem(int r, int d) {
+	room_nr = r;
+	dir = d;
+    }
 
-struct room_q
-{
-  list_element	link;
-  int		room_nr;
+    int		room_nr;
+    int		dir;
 };
 
-static void kill_bp_elem(bp_elem* elem)
-{
-  if(elem != (void*) -1)
-    FREE(elem);
-}
+
 
 track_path* path_build(int in_room, build_path_func predicate,
 		       void* c_data, int depth, int flags)
 {
-    struct hash_header	x_room;
-    list_head		queue;
     int			dir;
-    int			tmp_room = 0;
     int			count = 0;
-    struct room_data	*herep;
-    struct room_data	*therep;
-    struct room_data	*startp;
-    struct room_direction_data        *exitp;
-    room_q*		q_head;
-    room_q*		tmp_q;
-    bp_elem*		elem;
+    int			tmp_room = 0;
+    room_data*		herep;
+    room_data*		therep;
+    room_data*		startp;
+    room_direction_data*exitp;
     track_path*		path = 0;
-		    
-  
+
+    vector<int>		queue;
+    map<int, bp_elem>	visited;
+    map<int, bp_elem>	it;
+    bp_elem		elem;
+
     /* If start = destination we are done */
     if ((predicate)(in_room, c_data))
 	return NULL;
 
     startp = real_roomp(in_room);
 
-    init_hash_table(&x_room, sizeof(int), 2047);
-    hash_enter(&x_room, in_room, (void*)-1);
-
-    /* initialize queue */
-    list_init(&queue, NULL);
+    visited[in_room] = bp_elem(in_room, -1);
   
-    CREATE(q_head, room_q, 1);
-    q_head->room_nr = in_room;
-    list_append(&queue, &q_head->link);
+    queue.push_back(in_room);
 
-    while(!path && (q_head = (room_q*) list_pop(&queue)) != 0)
+    while(!path && !queue.empty())
     {
-	herep = real_roomp(q_head->room_nr);
+	int room_nr = queue.back();
+	queue.pop_back();
+
+	herep = real_roomp(room_nr);
+
 	for(dir = 0 ; !path && dir <= 5 ; ++dir)
 	{
 	    exitp = herep->dir_option[dir];
@@ -265,7 +261,7 @@ track_path* path_build(int in_room, build_path_func predicate,
 		 || (startp->zone == therep->zone)) &&
 		(IS_SET(flags, HUNT_THRU_DOORS)
 		 ? GO_OK_SMARTER(exitp) : GO_OK(exitp)) &&
-		!hash_find(&x_room, tmp_room = exitp->to_room))
+		visited.find(tmp_room = exitp->to_room) == visited.end())
 	    {
 		/* next room */
 		if((predicate)(tmp_room, c_data))
@@ -278,49 +274,33 @@ track_path* path_build(int in_room, build_path_func predicate,
 		    path->depth = depth;
 		    path->search = count;
 		    
-		    /* have reached our goal so free queue */
-		    tmp_room = q_head->room_nr;
-
 		    path->moves[0].dir = dir;
-		    path->moves[0].room_nr = tmp_room;
+		    path->moves[0].room_nr = room_nr;
 		    path->count = 1;
 
 		    /* walk the hash table chain of directions */
-		    while((elem = (bp_elem*) hash_find(&x_room, tmp_room))
-			  != (void*) -1)
+		    while(room_nr != in_room)
 		    {
-			path->moves[path->count].dir = elem->dir;
-			path->moves[path->count].room_nr = elem->room_nr;
-			path->count++;
-			tmp_room = elem->room_nr;
+			elem = visited[room_nr];
+			
+			if(elem.room_nr == -1)
+			    break;
+			path->moves[path->count].dir = elem.dir;
+			path->moves[path->count++].room_nr = elem.room_nr;
+			room_nr = elem.room_nr;
 		    }
 		}
 		else if(++count < depth)
 		{
 		    /* put room on queue */
-		    CREATE(tmp_q, room_q, 1);
-		    tmp_q->room_nr = tmp_room;
-		    list_append(&queue, &tmp_q->link);
+		    queue.push_back(tmp_room);
 
 		    /* mark the room as visited */
-		    CREATE(elem, bp_elem, 1);
-		    elem->room_nr = q_head->room_nr;
-		    elem->dir = dir;
-		    hash_enter(&x_room, tmp_room, elem);
+		    visited[tmp_room] = bp_elem(room_nr, dir);
 		}
 	    }
 	}
- 
-	FREE(q_head);
     }
-
-    /* couldn't find path */
-    while((q_head = (room_q*) list_pop(&queue)) != 0)
-	FREE(q_head);
-
-    destroy_hash_table(&x_room, (destroy_hash_func) kill_bp_elem);
-
-    list_kill(&queue);
 
     return path;
 }
@@ -348,7 +328,7 @@ track_path* path_rebuild(int from_room, track_path* path)
     return path;
 }
 
-void do_path(struct char_data* ch, char* arg, int cmd)
+void do_path(char_data* ch, char* arg, int cmd)
 {
     char		name[MAX_INPUT_LENGTH];
     track_path*		path;

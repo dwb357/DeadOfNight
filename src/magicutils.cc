@@ -1,9 +1,9 @@
 /*
 **  magicutils -- stuff that makes the magic files easier to read.
 *
-*  $Author: dwbx $
-*  $Date: 1998/07/16 22:56:39 $
-*  $Revision: 1.19 $
+*  $Author: dwb $
+*  $Date: 1998/10/09 06:34:35 $
+*  $Revision: 1.20 $
 */
 
 #include "config.h"
@@ -23,9 +23,9 @@
 #include "utils.h"
 #include "periodic.h"
 
-void SwitchStuff( struct char_data *giver, struct char_data *taker)
+void SwitchStuff( char_data *giver, char_data *taker)
 {
-    struct obj_data *obj, *next;
+    obj_data *obj;
     int j;
   
     /*
@@ -33,15 +33,16 @@ void SwitchStuff( struct char_data *giver, struct char_data *taker)
      *  taker
      */
   
-    for (j = 0; j< MAX_WEAR; j++) {
+    for (j = 1; j< MAX_WEAR; j++) {
 	if (giver->equipment[j]) {
 	    obj = unequip_char(giver, j);
 	    obj_to_char(obj, taker);
 	}
     }
   
-    for (obj = giver->carrying; obj; obj = next) {
-	next = obj->next_content;
+    while(!giver->carrying.empty())
+    {
+	obj = giver->carrying.back();
 	obj_from_char(obj);
 	obj_to_char(obj, taker);
     }
@@ -134,7 +135,7 @@ void SwitchStuff( struct char_data *giver, struct char_data *taker)
 }
 
 
-void FailCharm(struct char_data *victim, struct char_data *ch)
+void FailCharm(char_data *victim, char_data *ch)
 {
   if (IS_NPC(victim)) {
       StartFight(ch, victim, 0, true);
@@ -143,7 +144,7 @@ void FailCharm(struct char_data *victim, struct char_data *ch)
   }
 }
 
-void FailSleep(struct char_data *victim, struct char_data *ch)
+void FailSleep(char_data *victim, char_data *ch)
 {
   
   send_to_char("You feel sleepy for a moment,but then you recover\n\r",victim);
@@ -153,7 +154,7 @@ void FailSleep(struct char_data *victim, struct char_data *ch)
 }
 
 
-void FailPara(struct char_data *victim, struct char_data *ch)
+void FailPara(char_data *victim, char_data *ch)
 {
   send_to_char("You feel frozen for a moment,but then you recover\n\r",victim);
   if (IS_NPC(victim))
@@ -161,14 +162,14 @@ void FailPara(struct char_data *victim, struct char_data *ch)
 	StartFight(ch, victim, 0, true);
 }
 
-void FailCalm(struct char_data *victim, struct char_data *ch)
+void FailCalm(char_data *victim, char_data *ch)
 {
     send_to_char("You feel happy and easygoing, but the effect soon fades.\n\r",victim);
     if (IS_NPC(victim))
 	StartFight(ch, victim, 0, true);
 }
 
-int summon_check(struct char_data* ch)
+int summon_check(char_data* ch)
 {
     room_data* rp = real_roomp(ch->in_room);
 

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/15 17:51:24 $
-*  $Revision: 1.54 $
+*  $Date: 1998/08/15 19:25:40 $
+*  $Revision: 1.55 $
  ************************************************************************* */
 
 #include "config.h"
@@ -418,7 +418,7 @@ int apply_ac(obj_data* obj)
 void equip_align_update(struct char_data *ch)
 {
    int pos;
-   for (pos = 0; pos < MAX_WEAR; pos++)  
+   for (pos = 1; pos < MAX_WEAR; pos++)  
     if (ch->equipment[pos])
      if (equip_align_fail(ch, ch->equipment[pos])) {
        act("You feel sickened at the thought of wearing $p, and throw it to the ground!",FALSE, ch, ch->equipment[pos], 0, TO_CHAR);
@@ -460,7 +460,7 @@ int equip_align_fail(struct char_data *ch, struct obj_data *obj)
 
 void equip_char(struct char_data *ch, struct obj_data *obj, int pos)
 {
-  assert(pos>=0 && pos<MAX_WEAR);
+  assert(pos>0 && pos<MAX_WEAR);
   assert(!(ch->equipment[pos]));
   
   if (obj->carried_by) {
@@ -496,7 +496,7 @@ void extract_char(struct char_data *ch)
     struct char_data *k;
     int was_in, j;
   
-    if (ch->followers || ch->master)
+    if (!ch->followers.empty() || ch->master)
 	die_follower(ch);
 
     /* eliminate the character and all of it's polies... */
@@ -532,17 +532,14 @@ void extract_char(struct char_data *ch)
 	count_objects = FALSE;
     
     /* purge carried objects */
-    while (ch->carrying)
-    {
-	i = ch->carrying;
-	extract_obj(i);
-    }
+    while (!ch->carrying.empty())
+	extract_obj(ch->carrying.back());
 
     /*
       equipment too
       */
   
-    for (j=0; j<MAX_WEAR; j++)
+    for (j=1; j<MAX_WEAR; j++)
 	if ((i = ch->equipment[j]) != 0)
 	    extract_obj(unequip_char(ch, j));
 
@@ -577,7 +574,8 @@ void extract_char(struct char_data *ch)
     
     if (!IS_PC(ch) || !ch->desc)
     {
-	delete ch;
+	ch->Ident(-1);
+	delete_list.push_back(ch);
     }
     else
     {
@@ -621,7 +619,7 @@ void update_speed(struct char_data* ch)
 		ch->mult_att += aff->modifier(i);
     
     // update for object affects
-    for(int i = 0 ; i < MAX_WEAR ; ++i)
+    for(int i = 1 ; i < MAX_WEAR ; ++i)
     {
 	struct obj_data* obj	= ch->equipment[i];
 	if(obj)
@@ -637,7 +635,7 @@ void update_speed(struct char_data* ch)
 
 void disable_equipment(char_data* ch, obj_data** char_eq)
 {
-    for(int i = 0 ; i < MAX_WEAR ; i++) 
+    for(int i = 1 ; i < MAX_WEAR ; i++) 
     {
 	if (ch->equipment[i])
 	    char_eq[i] = unequip_char(ch, i);
@@ -648,7 +646,7 @@ void disable_equipment(char_data* ch, obj_data** char_eq)
 
 void enable_equipment(char_data* ch, obj_data** char_eq)
 {
-    for(int i = 0 ; i < MAX_WEAR ; i++) 
+    for(int i = 1 ; i < MAX_WEAR ; i++) 
 	if(char_eq[i])
 	    raw_equip(ch, char_eq[i], i);
 }

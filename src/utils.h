@@ -6,8 +6,8 @@
 *  Usage: Utility macros                                                  *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/17 00:29:05 $
-*  $Revision: 1.29 $
+*  $Date: 1998/10/16 04:55:09 $
+*  $Revision: 1.30 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -21,7 +21,7 @@ int CAN_SEE_OBJ(struct char_data *ch, struct obj_data *obj);
 
 #define ISNEWL(ch) ((ch) == '\n' || (ch) == '\r') 
 
-#define IS_WEAPON(o) (o->type_flag == ITEM_WEAPON)
+#define IS_WEAPON(o) ((o)->type_flag == ITEM_WEAPON)
 
 #define IF_STR(st) ((st) ? (st) : "\0")
 

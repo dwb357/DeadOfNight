@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 20:34:59 $
-*  $Revision: 1.32 $
+*  $Date: 1998/01/28 06:46:33 $
+*  $Revision: 1.33 $
  */
 
 #include "config.h"
@@ -32,13 +32,13 @@
 #include "periodic.h"
 
 /* put an object in an object (quaint)  */
-void obj_to_obj(struct obj_data *obj, struct obj_data *obj_to)
+void obj_to_obj(obj_data *obj, obj_data *obj_to)
 {
-    struct obj_data *tmp_obj;
+    obj_data *tmp_obj;
   
-    obj->next_content = obj_to->contains;
-    obj_to->contains = obj;
+    obj_to->contains.push_front(obj);
     obj->in_obj = obj_to;
+
     /*  
        (jdb)  hopefully this will fix the object problem   
        */
@@ -59,28 +59,15 @@ void obj_to_obj(struct obj_data *obj, struct obj_data *obj_to)
 
 
 /* remove an object from an object */
-void obj_from_obj(struct obj_data *obj)
+void obj_from_obj(obj_data *obj)
 {
-    struct obj_data *tmp, *obj_from;
+    obj_data *tmp, *obj_from;
 
     assert(!obj->carried_by && !obj->equipped_by && obj->in_room == NOWHERE);
   
     if (obj->in_obj) {
 	obj_from = obj->in_obj;
-	if (obj == obj_from->contains) /* head of list */
-	    obj_from->contains = obj->next_content;
-	else {
-	    for (tmp = obj_from->contains; 
-		 tmp && (tmp->next_content != obj);
-		 tmp = tmp->next_content); /* locate previous */
-      
-	    if (!tmp) {
-		perror("Fatal error in object structures.");
-		abort();
-	    }
-      
-	    tmp->next_content = obj->next_content;
-	}
+	obj_from->contains.erase(obj);
         
 	for(tmp = obj->in_obj ; tmp ; tmp = tmp->in_obj)
 	{
@@ -91,7 +78,6 @@ void obj_from_obj(struct obj_data *obj)
 	}
 
 	obj->in_obj = 0;
-	obj->next_content = 0;
     } else {
 	perror("Trying to object from object when in no object.");
 	abort();
@@ -101,9 +87,9 @@ void obj_from_obj(struct obj_data *obj)
 
 
 /* put an object in a room */
-void obj_to_room(struct obj_data *object, int room)
+void obj_to_room(obj_data *object, int room)
 {
-    struct room_data* roomp;
+    room_data* roomp;
 
     if (room == -1)
 	room = 4;
@@ -119,8 +105,8 @@ void obj_to_room(struct obj_data *object, int room)
     if (object->in_room > NOWHERE) 
 	obj_from_room(object);
 
-    object->next_content = roomp->contents;
-    roomp->contents = object;
+    roomp->contents.push_front(object);
+
     object->in_room = room;
     object->carried_by = 0;
     object->equipped_by = 0;	/* should be unnecessary */
@@ -139,10 +125,10 @@ void obj_to_room(struct obj_data *object, int room)
 
 
 /* Take an object from a room */
-void obj_from_room(struct obj_data *object)
+void obj_from_room(obj_data *object)
 {
-    struct obj_data *i;
-    struct room_data* rp;
+    obj_data *i;
+    room_data* rp;
     
     /* remove object from room */
 
@@ -155,25 +141,9 @@ void obj_from_room(struct obj_data *object)
 	return;			/* its not in a room */
     }
   
-    if(object == rp->contents)
-	rp->contents = object->next_content;
-    else			/* locate previous element in list */
-    {
-	for(i = rp->contents ; i && i->next_content != object ; 
-	    i = i->next_content)
-	    ;
-	
-      
-	if (i) {
-	    i->next_content = object->next_content;
-	} else {
-	    log("Couldn't find object in room");
-	    abort();
-	}
-    }
+    rp->contents.erase(object);
   
     object->in_room = NOWHERE;
-    object->next_content = 0;
 
     if(object)
     {
@@ -188,10 +158,10 @@ void obj_from_room(struct obj_data *object)
 }
 
 
-void raw_equip(struct char_data* ch, struct obj_data* obj, int pos)
+void raw_equip(char_data* ch, obj_data* obj, int pos)
 {
     int j;
-    struct room_data* rp;
+    room_data* rp;
     
     ch->equipment[pos] = obj;
     obj->equipped_by = ch;
@@ -226,13 +196,13 @@ void raw_equip(struct char_data* ch, struct obj_data* obj, int pos)
 	obj->loader = ss_share(real_character(ch)->name);
 }    
 
-struct obj_data *unequip_char(struct char_data *ch, int pos)
+obj_data *unequip_char(char_data *ch, int pos)
 {
     int j;
-    struct obj_data *obj;
-    struct room_data* rp;
+    obj_data *obj;
+    room_data* rp;
     
-    assert(pos>=0 && pos<MAX_WEAR);
+    assert(pos>0 && pos<MAX_WEAR);
     /* assert(ch->equipment[pos]); */
     if(!ch->equipment[pos]) {
 	print_log("Trying to unequip something that is not there from %s position: %d",GET_NAME(ch),pos);
@@ -272,12 +242,14 @@ struct obj_data *unequip_char(struct char_data *ch, int pos)
 
 
 /* move a player out of a room */
-void char_from_room(struct char_data *ch)
+void char_from_room(char_data *ch)
 {
-    struct char_data **i;
-    struct room_data *rp;
-    int			j;
-    
+    char_list* i;
+    room_data *rp;
+    obj_data*	obj;
+    int	j;
+    char_data* tch = 0;
+
     if (ch->in_room == NOWHERE) 
     {
 	log("NOWHERE extracting char from room (char_from_room)");
@@ -296,10 +268,12 @@ void char_from_room(struct char_data *ch)
     else
 	i = &rp->lurkers;
     
-    while(*i && *i != ch)
-	i = &(*i)->next_in_room;
+    CHAR_IN_LIST(tch, *i)
+	if(tch == ch)
+	    break;
+    END;
     
-    if(*i == NULL)
+    if(tch != ch)
     {
 	print_log("char_from_room: char (%s) not in room #%d",
 		  GET_NAME(ch), ch->in_room);
@@ -320,18 +294,20 @@ void char_from_room(struct char_data *ch)
 
 	OccurToRoom(rp, ch, occurLeft, 0, NULL);
 	
-	for(struct char_data* tch = rp->people ; tch ; tch = tch->next_in_room)
+	CHAR_IN_LIST(tch, rp->people)
 	    if(tch != ch)
 		OccurToMob(tch, ch, occurLeft, 0, NULL);
+	END;
 
-	for(struct obj_data* obj = rp->contents ; obj ; obj = obj->next_content)
+	OBJ_IN_LIST(obj, rp->contents)
 	    OccurToObj(obj, ch, occurLeft, 0, NULL);
-	    
+	END;
+
 	rp->mob_count--;
     
-	for(j = 0 ; j < MAX_WEAR ; ++j)
+	for(j = 1 ; j < MAX_WEAR ; ++j)
 	{
-	    struct obj_data*	obj = ch->equipment[j];
+	    obj = ch->equipment[j];
 	
 	    if(obj)
 	    {
@@ -348,17 +324,16 @@ void char_from_room(struct char_data *ch)
 	REMOVE_BIT(ch->mob_act, ACT_LURKER);
     
     /* remove from the list */
-    *i = ch->next_in_room;
+    i->erase(ch);
 
     ch->in_room = NOWHERE;
-    ch->next_in_room = 0;
 }
 
 
 /* place a character in a room */
-void char_lurk_room(struct char_data* ch, int room)
+void char_lurk_room(char_data* ch, int room)
 {
-    struct room_data	*rp;
+    room_data	*rp;
     
     rp = real_roomp(room);
     if (!rp) 
@@ -372,8 +347,7 @@ void char_lurk_room(struct char_data* ch, int room)
 	}
     }
 
-    ch->next_in_room = rp->lurkers;
-    rp->lurkers = ch;
+    rp->lurkers.push_front(ch);
     ch->in_room = room;
 
     SET_BIT(ch->mob_act, ACT_LURKER);
@@ -381,11 +355,12 @@ void char_lurk_room(struct char_data* ch, int room)
     update_regens(ch, updateAll);
 }
 
-void char_to_room(struct char_data *ch, int room)
+void char_to_room(char_data *ch, int room)
 {
-    struct room_data	*rp;
-    struct char_data*	mob;
-    struct obj_data*	obj;
+    room_data	*rp;
+    char_data*	mob;
+    obj_data*	obj;
+
     char		buf[256];
     
     if(ch->in_room != NOWHERE)
@@ -404,8 +379,7 @@ void char_to_room(struct char_data *ch, int room)
 	}
     }
 
-    ch->next_in_room = rp->people;
-    rp->people = ch;
+    rp->people.push_front(ch);
     ch->in_room = room;
 
     if(IS_PC(ch))
@@ -420,20 +394,22 @@ void char_to_room(struct char_data *ch, int room)
     OccurToRoom(rp, ch, occurEnter, 0, NULL);
     
     // start up any mobs in the room
-    for(mob = rp->people ; mob ; mob = mob->next_in_room)
+    CHAR_IN_LIST(mob, rp->people)
 	if(!mob->timers[ACTIVITY_TIMER])
 	{
 	    OccurToMob(mob, ch, occurEnter, 0, NULL);
 	    queue_mobile_activity(mob);
 	}
-    
+    END;
+
     // notify any objects in the room
-    for(obj = rp->contents ; obj ; obj = obj->next_content)
+    OBJ_IN_LIST(obj, rp->contents)
 	OccurToObj(obj, ch, occurEnter, 0, NULL);
-    
-    for(int i = 0 ; i < MAX_WEAR ; ++i)
+    END;
+
+    for(int i = 1 ; i < MAX_WEAR ; ++i)
     {
-	struct obj_data*	obj = ch->equipment[i];
+	obj = ch->equipment[i];
 	
 	if(obj)
 	{
@@ -453,15 +429,14 @@ void char_to_room(struct char_data *ch, int room)
 
 
 /* give an object to a char   */
-void obj_to_char(struct obj_data *object, struct char_data *ch)
+void obj_to_char(obj_data *object, char_data *ch)
 {
     assert(!object->in_obj && !object->carried_by && !object->equipped_by &&
 	   object->in_room == NOWHERE);
   
-    object->next_content = ch->carrying;
-  
-    ch->carrying = object;
+    ch->carrying.push_front(object);
     object->carried_by = ch;
+
     object->in_room = NOWHERE;
     object->equipped_by = 0;
     object->in_obj = 0;
@@ -474,65 +449,34 @@ void obj_to_char(struct obj_data *object, struct char_data *ch)
 
 
 /* take an object from a char */
-void obj_from_char(struct obj_data *object)
+void obj_from_char(obj_data *object)
 {
-    struct obj_data *tmp;
-  
+    char_data* carrier = object->carried_by;
+
     if (!object) {
 	log("No object to be take from char.");
 	abort();
     }
   
-    if (!object->carried_by) {
+    if (!carrier) {
 	log("this object is not carried by anyone");
 	abort();
     }
   
-    if (!object->carried_by->carrying) {
-	log("No one is carrying this object");
-	abort();
-    }
-
-    if (object->in_obj) {
-	log("Obj in more than one place.");
-	abort();
-    }
-
-    if (object->equipped_by) {
-	log("Obj in more than one place.");
-	abort();
-    }
+    carrier->carrying.erase(object);
   
-    if (object->carried_by->carrying == object)	/* head of list */
-	object->carried_by->carrying = object->next_content;
-  
-    else
-    {
-	for (tmp = object->carried_by->carrying; 
-	     tmp && (tmp->next_content != object); 
-	     tmp = tmp->next_content); /* locate previous */
-      
-	if (!tmp) {
-	    log("Couldn't find object on character");
-	    abort();
-	}
-      
-	tmp->next_content = object->next_content;
-    }
-  
-    IS_CARRYING_W(object->carried_by) -= GET_OBJ_WEIGHT(object);
-    if(IS_CARRYING_W(object->carried_by) < 0)
-	IS_CARRYING_W(object->carried_by) = 0;
-    if(--IS_CARRYING_N(object->carried_by) < 0)
-	IS_CARRYING_N(object->carried_by) = 0;
+    IS_CARRYING_W(carrier) -= GET_OBJ_WEIGHT(object);
+    if(IS_CARRYING_W(carrier) < 0)
+	IS_CARRYING_W(carrier) = 0;
+    if(--IS_CARRYING_N(carrier) < 0)
+	IS_CARRYING_N(carrier) = 0;
   
     object->carried_by = 0;
     object->equipped_by = 0;	/* should be unnecessary, but, why risk it */
-    object->next_content = 0;
     object->in_obj = 0;
 }
 
-int GiveMinStrToWield(struct obj_data *obj, struct char_data *ch)
+int GiveMinStrToWield(obj_data *obj, char_data *ch)
 {
     int str=0;
 
@@ -549,7 +493,7 @@ int GiveMinStrToWield(struct obj_data *obj, struct char_data *ch)
     return(str);
 }
 
-int room_of_object(struct obj_data *obj)
+int room_of_object(obj_data *obj)
 {
     if (obj->in_room != NOWHERE)
 	return obj->in_room;
@@ -564,13 +508,14 @@ int room_of_object(struct obj_data *obj)
 }
 
 /* Search a given list for an object number, and return a ptr to that obj */
-struct obj_data *get_obj_in_list_num(int num, struct obj_data *list)
+obj_data *get_obj_in_list_num(int num, obj_list& list)
 {
-    struct obj_data *i;
-  
-    for (i = list; i; i = i->next_content)
+    obj_data* i;
+
+    OBJ_IN_LIST(i, list)
 	if (i->item_number == num) 
 	    return(i);
+    END;
   
     return(0);
 }

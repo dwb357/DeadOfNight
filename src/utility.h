@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/10 03:19:11 $
-*  $Revision: 1.30 $
+*  $Date: 1998/10/25 06:54:57 $
+*  $Revision: 1.31 $
 */
 
 void slog(const char* str);
@@ -24,7 +24,12 @@ int apply_soundproof(struct char_data* ch);
 int check_soundproof(struct char_data* ch);
 int check_nomagic(struct char_data* ch, int noisy = 1);
 struct time_info_data age(struct char_data* ch);
-int MobCountInRoom(struct char_data* list);
+
+static int MobCountInRoom(char_list& list)
+{
+    return list.size();
+}
+
 int RideCheck(struct char_data* ch, int mod);
 int MountEgoCheck(struct char_data* ch, struct char_data* horse);
 void FallOffMount(struct char_data* ch, struct char_data* vict);
@@ -84,8 +89,6 @@ void ShifterTargetReaction (struct char_data *ch, struct char_data *targ);
 void DoesDisruptSpellAff(struct char_data *ch, struct obj_data *obj, int flag, int skillnum, int limit, int *count);
 void DoesDisruptAffect(struct char_data *ch, struct obj_data *obj, int *count);
 int IsGiantish( struct char_data *ch);
-
-void object_list_new_owner(struct obj_data *list, struct char_data *ch);
 
 void push_character(struct char_data* ch, struct char_data* new_ch);
 struct char_data* pop_character(struct char_data* ch);

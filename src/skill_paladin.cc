@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/16 03:32:22 $
-*  $Revision: 1.9 $
+*  $Date: 1998/07/16 05:38:52 $
+*  $Revision: 1.10 $
 */
 #include "config.h"
 
@@ -28,13 +28,21 @@
 
 void do_heroic_rescue(struct char_data *ch, char *arguement, int command)
 {
-    struct char_data *dude, *enemy;
+    struct char_data *dude = 0, *enemy;
 
     if (!can_do(ch, SKILL_HEROIC_RESCUE, FALSE))
       return;
 
-    for (dude=real_roomp(ch->in_room)->people;dude && !(dude->fighting);dude=dude->next_in_room);
-    if (!dude)
+    enemy = 0;
+    CHAR_IN_LIST(dude, real_roomp(ch->in_room)->people)
+	if(dude->fighting)
+	{
+	    enemy = dude;
+	    break;
+	}
+    END;
+
+    if (!enemy)
     {
 	send_to_char("But there is no battle here!?!?\n\r",ch);
 	return;
@@ -56,7 +64,7 @@ void do_heroic_rescue(struct char_data *ch, char *arguement, int command)
 	act("$n leaps heroically to the front of the battle!",FALSE,ch,0,0,TO_ROOM);
 	send_to_char("You heroically leap to the front of the battle!\n\r", ch);
  
-	for (enemy=real_roomp(ch->in_room)->people;enemy;enemy=enemy->next_in_room)
+	CHAR_IN_LIST(enemy, real_roomp(ch->in_room)->people)
 	    if(enemy != ch && 			/* if it isn't me */
 	       (dude = FindChar(enemy->fighting)) &&	/* is fighting */
 	       (dude != ch) &&			/* isn't fighting me */
@@ -81,6 +89,7 @@ void do_heroic_rescue(struct char_data *ch, char *arguement, int command)
 
 		WAIT_STATE (dude,PULSE_VIOLENCE);
 	    }
+	END;
     }
 }
 

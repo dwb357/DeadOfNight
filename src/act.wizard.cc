@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/23 08:36:24 $
-*  $Revision: 1.139 $
+*  $Date: 1998/08/23 22:27:20 $
+*  $Revision: 1.140 $
 ************************************************************************* */
 
 #include "config.h"
@@ -28,7 +28,6 @@
 #include "db.h"
 #include "spells.h"
 #include "heap.h"
-#include "hash.h"
 #include "race.h"
 #include "multiclass.h"
 #include "constants.h"
@@ -78,20 +77,20 @@ extern "C"
     void CreateOneRoom(dword loc_nr);
 
 
-void stop_all_followers(struct char_data *ch)
+void stop_all_followers(char_data *ch)
 {
-  register struct char_data *i;
+  register char_data *i;
 
-  EACH_CHARACTER(m_iter, i) {
+  EACH_CHARACTER(i) {
     if (i->master==ch)
       stop_follower(i, false);
   }
-  END_AITER(m_iter);
+  END;
 }
 
-void trans_affects(struct char_data *from, struct char_data *to)
+void trans_affects(char_data *from, char_data *to)
 {
-    struct affected_type *af;
+    affected_type *af;
 
     while((af = from->affected) != NULL)
     {
@@ -100,10 +99,10 @@ void trans_affects(struct char_data *from, struct char_data *to)
     }
 }
 
-void do_reimburse(struct char_data *ch, char *argument, int cmd)
+void do_reimburse(char_data *ch, char *argument, int cmd)
 {
   char name[MAX_INPUT_LENGTH];
-  struct char_data *victim;
+  char_data *victim;
   int level;
     
   argument = one_argument(argument, name);
@@ -134,9 +133,9 @@ void do_reimburse(struct char_data *ch, char *argument, int cmd)
   do_save(victim, "", 69);
 }    
 
-void give_reimb_items(struct char_data* ch, int level)
+void give_reimb_items(char_data* ch, int level)
 {
-    struct obj_data* obj;
+    obj_data* obj;
     struct
     {
 	int item, level;
@@ -171,12 +170,12 @@ void give_reimb_items(struct char_data* ch, int level)
 	    obj_to_char(obj, ch);
 }
 
-void do_auth(struct char_data *ch, char *argument, int cmd)
+void do_auth(char_data *ch, char *argument, int cmd)
 {
     char name[MAX_INPUT_LENGTH];
     char buf[256];
     int done=FALSE;
-    struct descriptor_data *d;
+    descriptor_data *d;
     int flag = -1;
 
     if (IS_NPC(ch)) return;
@@ -247,7 +246,7 @@ void do_auth(struct char_data *ch, char *argument, int cmd)
       */
     done = 0;
     
-    EACH_DESCRIPTOR(d_iter, d)
+    EACH_DESCRIPTOR(d)
     {
 	if(d->character && d->character->name &&
 	   d->connected == CON_AUTH)
@@ -290,7 +289,7 @@ void do_auth(struct char_data *ch, char *argument, int cmd)
 	    }
 	}
     }
-    END_ITER(d_iter);
+    END;
   
 
     /*
@@ -300,10 +299,10 @@ void do_auth(struct char_data *ch, char *argument, int cmd)
 	send_to_char("That player was not found.\n\r", ch);
 }
 
-void do_passwd(struct char_data *ch, char *argument, int cmdnum)
+void do_passwd(char_data *ch, char *argument, int cmdnum)
 {
    char name[MAX_INPUT_LENGTH], npasswd[MAX_INPUT_LENGTH];
-   struct char_data* player;
+   char_data* player;
    char* ptr;
 
    /*
@@ -399,124 +398,126 @@ void do_passwd(struct char_data *ch, char *argument, int cmdnum)
    send_to_char("Changed\n\r", ch);
 }
 
-void do_instazone(struct char_data *ch, char *argument, int cmdnum)
+void do_instazone(char_data *ch, char *argument, int cmdnum)
 {
-  char cmd, c, buf[80];
-  int i, start_room, end_room, j, arg1, arg2, arg3;
-  struct char_data *p;
-  struct obj_data *o;
-  struct room_data *room;
-  FILE *fp;
+    char cmd, c, buf[80];
+    int i, start_room, end_room, j, arg1, arg2, arg3;
+    char_data *p;
+    obj_data *o;
+    room_data *room;
+    FILE *fp;
   
   
-  if (IS_NPC(ch))
-    return;
+    if (IS_NPC(ch))
+	return;
   
-  /*
-   *   read in parameters (room #s)
-   */
-  start_room = -1; end_room = -1;
-  sscanf(argument, "%d%c%d", &start_room, &c, &end_room);
+    /*
+     *   read in parameters (room #s)
+     */
+    start_room = -1; end_room = -1;
+    sscanf(argument, "%d%c%d", &start_room, &c, &end_room);
   
-  if ((start_room == -1) || (end_room == -1)) {
-    send_to_char("Instazone <start_room> <end_room>\n\r", ch);
-    return;
-  }
-  
-  fp = (FILE *)MakeZoneFile(ch);
-  
-  if (!fp) {
-    send_to_char("Couldn't make file.. try again later\n\r", ch);
-    return;
-  }
-  
-  for (i = start_room; i<=end_room; i++) {
-    room = real_roomp(i);
-    if (room) {
-      /*
-       *  first write out monsters
-       */
-      for (p = room->people; p; p = p->next_in_room) {
-	if (IS_NPC(p)) {
-	  cmd = 'M';
-	  arg1 = MobVnum(p);
-	  arg2 = mob_index[p->nr].number;
-	  arg3 = i;
-	  Zwrite(fp, cmd, 0, arg1, arg2, arg3, GET_NAME(p));
-	  for (j = 0; j<MAX_WEAR; j++) {
-	    if (p->equipment[j]) {
-	      if (p->equipment[j]->item_number >= 0) {
-		cmd = 'E'; 
-		arg1 = ObjVnum(p->equipment[j]);
-		arg2 = obj_index[p->equipment[j]->item_number].number;
-		arg3 = j;
-		strcpy(buf, OBJ_SHORT(p->equipment[j]));
-		Zwrite(fp, cmd,1,arg1, arg2, arg3, 
-		       buf);
-		RecZwriteObj(fp, p->equipment[j]);
-	      }
-	    }
-	  }
-	  for (o = p->carrying; o; o=o->next_content) {
-	    if (o->item_number >= 0) {
-	      cmd = 'G';
-	      arg1 = ObjVnum(o);
-	      arg2 = obj_index[o->item_number].number;
-	      arg3 = 0;
-	      Zwrite(fp, cmd, 1, arg1, arg2, arg3, OBJ_SHORT(o));
-	      RecZwriteObj(fp, o);
-	    }
-	  }
-	}
-      }
-      /*
-       *  write out objects in rooms
-       */
-      for (o = room->contents; o; o= o->next_content) {
-	if (o->item_number >= 0) {
-	  cmd = 'O';
-	  arg1 = ObjVnum(o);
-	  arg2 = obj_index[o->item_number].number;
-	  arg3 = i;
-	  Zwrite(fp, cmd, 0, arg1, arg2, arg3, OBJ_SHORT(o));
-	  RecZwriteObj(fp, o);
-	}
-      }
-      /*
-       *  lastly.. doors
-       */
-      
-      for (j = 0; j < 6; j++) {
-	/*
-	 *  if there is an door type exit, write it.
-	 */
-	if (room->dir_option[j]) {  /* is a door */
-	  if (room->dir_option[j]->exit_info) {
-	    cmd = 'D';
-	    arg1 = i ;
-	    arg2 = j;
-	    arg3 = 0;
-	    if (IS_SET(room->dir_option[j]->exit_info, EX_CLOSED)) {
-	      arg3 = 1;
-	    }
-	    if (IS_SET(room->dir_option[j]->exit_info, EX_LOCKED)) {
-	      arg3 = 2;
-	    }
-	    Zwrite(fp, cmd, 0, arg1, arg2, arg3, room->name);
-	  }
-	}
-      }
+    if ((start_room == -1) || (end_room == -1)) {
+	send_to_char("Instazone <start_room> <end_room>\n\r", ch);
+	return;
     }
-  }
-  fclose(fp);
+  
+    fp = (FILE *)MakeZoneFile(ch);
+  
+    if (!fp) {
+	send_to_char("Couldn't make file.. try again later\n\r", ch);
+	return;
+    }
+  
+    for (i = start_room; i<=end_room; i++) {
+	room = real_roomp(i);
+	if (room) {
+	    /*
+	     *  first write out monsters
+	     */
+	    CHAR_IN_LIST(p, room->people)
+		if (IS_NPC(p)) {
+		    cmd = 'M';
+		    arg1 = MobVnum(p);
+		    arg2 = mob_index[p->nr].number;
+		    arg3 = i;
+		    Zwrite(fp, cmd, 0, arg1, arg2, arg3, GET_NAME(p));
+		    for (j = 1; j<MAX_WEAR; j++) {
+			if (p->equipment[j]) {
+			    if (p->equipment[j]->item_number >= 0) {
+				cmd = 'E'; 
+				arg1 = ObjVnum(p->equipment[j]);
+				arg2 = obj_index[p->equipment[j]->item_number].number;
+				arg3 = j;
+				strcpy(buf, OBJ_SHORT(p->equipment[j]));
+				Zwrite(fp, cmd,1,arg1, arg2, arg3, 
+				       buf);
+				RecZwriteObj(fp, p->equipment[j]);
+			    }
+			}
+		    }
+		    OBJ_IN_LIST(o, p->carrying)
+			if (o->item_number >= 0) {
+			    cmd = 'G';
+			    arg1 = ObjVnum(o);
+			    arg2 = obj_index[o->item_number].number;
+			    arg3 = 0;
+			    Zwrite(fp, cmd, 1, arg1, arg2, arg3, OBJ_SHORT(o));
+			    RecZwriteObj(fp, o);
+			}
+		    END;
+		}
+	    END;
+
+	    /*
+	     *  write out objects in rooms
+	     */
+	    OBJ_IN_LIST(o, room->contents)
+		if (o->item_number >= 0) {
+		    cmd = 'O';
+		    arg1 = ObjVnum(o);
+		    arg2 = obj_index[o->item_number].number;
+		    arg3 = i;
+		    Zwrite(fp, cmd, 0, arg1, arg2, arg3, OBJ_SHORT(o));
+		    RecZwriteObj(fp, o);
+		}
+	    END;
+
+	    /*
+	     *  lastly.. doors
+	     */
+      
+	    for (j = 0; j < 6; j++) {
+		/*
+		 *  if there is an door type exit, write it.
+		 */
+		if (room->dir_option[j]) {  /* is a door */
+		    if (room->dir_option[j]->exit_info) {
+			cmd = 'D';
+			arg1 = i ;
+			arg2 = j;
+			arg3 = 0;
+			if (IS_SET(room->dir_option[j]->exit_info, EX_CLOSED)) {
+			    arg3 = 1;
+			}
+			if (IS_SET(room->dir_option[j]->exit_info, EX_LOCKED)) {
+			    arg3 = 2;
+			}
+			Zwrite(fp, cmd, 0, arg1, arg2, arg3, room->name);
+		    }
+		}
+	    }
+	}
+    }
+    fclose(fp);
 
 }
 
 
-void do_highfive(struct char_data *ch, char *argument, int cmd)
+void do_highfive(char_data *ch, char *argument, int cmd)
 {
     char buf[MAX_INPUT_LENGTH];
-    struct char_data *tch;
+    char_data *tch;
 
     if(!argument)
     {
@@ -558,7 +559,7 @@ void do_highfive(struct char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_rload(struct char_data *ch, char *argument, int cmd)
+void do_rload(char_data *ch, char *argument, int cmd)
 {
   char i, fname[MAX_INPUT_LENGTH];
   int start= -1, end = -2; 
@@ -580,7 +581,7 @@ void do_rload(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_rsave(struct char_data *ch, char *argument, int cmd)
+void do_rsave(char_data *ch, char *argument, int cmd)
 {
     char i, buf[256], fname[MAX_INPUT_LENGTH];
     int start= -1, end = -2; 
@@ -610,7 +611,7 @@ void do_rsave(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_emote(struct char_data *ch, char *argument, int cmd)
+void do_emote(char_data *ch, char *argument, int cmd)
 {
     char buf[MAX_STRING_LENGTH];
 
@@ -643,7 +644,7 @@ void do_emote(struct char_data *ch, char *argument, int cmd)
 
 
 
-void do_echo(struct char_data *ch, char *argument, int cmd)
+void do_echo(char_data *ch, char *argument, int cmd)
 {
     char buf[MAX_INPUT_LENGTH + 3];
 	
@@ -665,7 +666,7 @@ void do_echo(struct char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_system(struct char_data *ch, char *argument, int cmd)
+void do_system(char_data *ch, char *argument, int cmd)
 {
 	char buf[256];
 	
@@ -685,10 +686,10 @@ void do_system(struct char_data *ch, char *argument, int cmd)
 
 
 
-void do_trans(struct char_data *ch, char *argument, int cmd)
+void do_trans(char_data *ch, char *argument, int cmd)
 {
-    struct descriptor_data *i;
-    struct char_data *victim;
+    descriptor_data *i;
+    char_data *victim;
     char buf[MAX_INPUT_LENGTH];
     dword target;
 
@@ -722,7 +723,7 @@ void do_trans(struct char_data *ch, char *argument, int cmd)
     }
     else			/* Trans All */
     {
-	EACH_DESCRIPTOR(d_iter, i)
+	EACH_DESCRIPTOR(i)
 	{
 	    if (i->character != ch && i->connected == CON_PLAYING) {
 		victim = i->character;
@@ -735,7 +736,7 @@ void do_trans(struct char_data *ch, char *argument, int cmd)
 		do_look(victim,"",15);
 	    }
 	}
-	END_ITER(d_iter);
+	END;
 
 	send_to_char("Ok.\n\r",ch);
     }
@@ -744,12 +745,12 @@ void do_trans(struct char_data *ch, char *argument, int cmd)
 
 
 
-void do_at(struct char_data *ch, char *argument, int cmd)
+void do_at(char_data *ch, char *argument, int cmd)
 {
     char command[MAX_INPUT_LENGTH], loc_str[MAX_INPUT_LENGTH];
     int loc_nr, location, original_loc;
-    struct char_data *target_mob;
-    struct obj_data *target_obj;
+    char_data *target_mob;
+    obj_data *target_obj;
   
     if (IS_NPC(ch))
 	return;
@@ -814,23 +815,23 @@ void do_at(struct char_data *ch, char *argument, int cmd)
     command_interpreter(ch, command, 0);
   
     /* check if the guy's still there */
-    for (target_mob = real_roomp(location)->people; target_mob; target_mob =
-	 target_mob->next_in_room)
+    CHAR_IN_LIST(target_mob, real_roomp(location)->people)
 	if (ch == target_mob) {
 	    char_from_room(ch);
 	    char_to_room(ch, original_loc);
 	    break;
 	}
+    END;
 }
 
 
-void do_goto(struct char_data *ch, char *argument, int cmd)
+void do_goto(char_data *ch, char *argument, int cmd)
 {
     char buf[MAX_INPUT_LENGTH];
     int loc_nr, location;
-    struct char_data *target_mob, *v;
-    struct obj_data *target_obj;
-    struct room_data* rp;
+    char_data *target_mob, *v;
+    obj_data *target_obj;
+    room_data* rp;
     
     if (IS_NPC(ch))
 	return;
@@ -928,7 +929,7 @@ void do_goto(struct char_data *ch, char *argument, int cmd)
     }
   
     if (IS_SET(ch->flags, PLR_STEALTH) && (GET_INVIS_LEV(ch) < TRUST_DEMIGOD)) {
-	for (v = real_roomp(ch->in_room)->people; v; v= v->next_in_room) {
+	CHAR_IN_LIST(v, real_roomp(ch->in_room)->people)
 	    if ((ch != v) && (GET_TRUST(v) >= GET_INVIS_LEV(ch))) {
 #if 0
 		if (IS_SET(ch->pmask, BIT_POOF_OUT) &&
@@ -939,7 +940,7 @@ void do_goto(struct char_data *ch, char *argument, int cmd)
 		    act("$n steps into the shadows.", 
 			FALSE, ch, 0, v, TO_VICT);
 	    }
-	}
+	END;
     } else if (GET_INVIS_LEV(ch) < TRUST_DEMIGOD) {
 #if 0
 	if (IS_SET(ch->pmask, BIT_POOF_OUT) &&
@@ -964,7 +965,7 @@ void do_goto(struct char_data *ch, char *argument, int cmd)
     char_to_room(ch, location);
   
     if (IS_SET(ch->flags, PLR_STEALTH) && (GET_INVIS_LEV(ch) < TRUST_DEMIGOD)) {
-	for (v = real_roomp(ch->in_room)->people; v; v= v->next_in_room) {
+	CHAR_IN_LIST(v, real_roomp(ch->in_room)->people)
 	    if ((ch != v) && IS_GOD(v)) {
 #if 0
 		if (IS_SET(ch->pmask, BIT_POOF_IN) &&
@@ -975,7 +976,7 @@ void do_goto(struct char_data *ch, char *argument, int cmd)
 		    act("$n slowly fades into existence.", 
 			TRUE, ch, 0,v,TO_VICT);	
 	    }
-	}
+	END;
     } else if (GET_INVIS_LEV(ch) < TRUST_DEMIGOD) {
 #if 0
 	if (IS_SET(ch->pmask, BIT_POOF_IN) ||
@@ -991,20 +992,20 @@ void do_goto(struct char_data *ch, char *argument, int cmd)
 
 
 
-void do_stat(struct char_data *ch, char *argument, int cmd)
+void do_stat(char_data *ch, char *argument, int cmd)
 {
-    struct affected_type *aff;
-    struct obj_affected_type *at;
+    affected_type *aff;
+    obj_affected_type *at;
     char arg1[MAX_STRING_LENGTH];
     char buf[MAX_STRING_LENGTH];
     char buf2[MAX_STRING_LENGTH];
     char buf3[MAX_STRING_LENGTH];
-    struct room_data *rm=0;
-    struct char_data *k=0;
-    struct obj_data  *j=0;
-    struct obj_data  *j2=0;
-    struct extra_descr_data *desc;
-    struct char_data* tch;
+    room_data *rm=0;
+    char_data *k=0;
+    obj_data  *j=0;
+    obj_data  *j2=0;
+    extra_descr_data *desc;
+    char_data* tch;
     int i, virt;
     int i2, count;
     bool found;
@@ -1013,7 +1014,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 
     only_argument(argument, arg1);
 
-    count = 1;
+    count = 0;
   
     /* no argument */
     if (!*arg1)
@@ -1078,8 +1079,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	}
       
 	sb.append("\n\r------- Chars present -------\n\r");
-	for (k = rm->people; k; k = k->next_in_room)
-	{
+	CHAR_IN_LIST(k, rm->people)
 	    if(CAN_SEE(ch, k))
 	    {
 		sb.append(GET_NAME(k));
@@ -1094,25 +1094,24 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		else
 		    sb.append("(PC)\n\r");
 	    }
-	}
+	END;
 
-	if(rm->lurkers)
+	if(!rm->lurkers.empty())
 	{
 	    sb.append("\n\r------- Lurkers present -------\n\r");
-	    for (k = rm->lurkers; k; k = k->next_in_room)
-	    {
+	    CHAR_IN_LIST(k, rm->lurkers)
 		sb.append(GET_NAME(k));
-		if(IS_NPC(k))
-		{
-		    if(IS_SET(k->mob_act, ACT_POLYSELF))
-			sb.printf(" (%s) (PC)\n\r",
-				  GET_NAME(real_character(k)));
-		    else
-			sb.append("(MOB)\n\r");
-		}
+	    if(IS_NPC(k))
+	    {
+		if(IS_SET(k->mob_act, ACT_POLYSELF))
+		    sb.printf(" (%s) (PC)\n\r",
+			      GET_NAME(real_character(k)));
 		else
-		    sb.append("(PC)\n\r");
+		    sb.append("(MOB)\n\r");
 	    }
+	    else
+		sb.append("(PC)\n\r");
+	    END;
 	}
 	
 	if(rm->deaths)
@@ -1129,11 +1128,10 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	}
 	
 	sb.append("\n\r--------- Contents ----------\n\r");
-	for (j = rm->contents; j; j = j->next_content)
-	{
+	OBJ_IN_LIST(j, rm->contents)
 	    sb.append(OBJ_NAME(j));
-	    sb.append("\n\r");
-	}
+	sb.append("\n\r");
+	END;
       
 	sb.append("\n\r------- Exits defined -------\n\r");
 	for (i = 0; i <= 5; i++) {
@@ -1153,9 +1151,9 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		sprintbit((unsigned long) rm->dir_option[i]->exit_info,
 			  exit_bits,buf2);
 		sb.printf(
-       "Exit flag: %s \n\rKey no: %ld\n\rTo room (R-Number): %ld\n\r",
-                          buf2, rm->dir_option[i]->key,
-			  rm->dir_option[i]->to_room);
+		    "Exit flag: %s \n\rKey no: %ld\n\rTo room (R-Number): %ld\n\r",
+		    buf2, rm->dir_option[i]->key,
+		    rm->dir_option[i]->to_room);
 	    }
 	}
     }
@@ -1198,13 +1196,13 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	sb.append((k->description ? ss_data(k->description) : "None"));
 	sb.append("\n\r");
       
-        sb.append("Local sounds: ");
-        sb.append(k->sounds ? ss_data(k->sounds) : "None");
-        sb.append("\n\r");
+	sb.append("Local sounds: ");
+	sb.append(k->sounds ? ss_data(k->sounds) : "None");
+	sb.append("\n\r");
 
-        sb.append("Distant sounds: ");
-        sb.append((k->distant_snds ? ss_data(k->distant_snds) : "None"));
-        sb.append("\n\r");
+	sb.append("Distant sounds: ");
+	sb.append((k->distant_snds ? ss_data(k->distant_snds) : "None"));
+	sb.append("\n\r");
 
 	sb.append("Class: ");
 	sprintbit(k->clss,pc_class_types, buf);
@@ -1335,7 +1333,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	sb.printf("%dd%d", k->damnodice, k->damsizedice);
 
 	{
-	    struct obj_data* eq;
+	    obj_data* eq;
 	    
 	    if((eq = k->equipment[WEAR_ONHAND]) != NULL &&
 	       eq->type_flag == ITEM_WEAPON)
@@ -1355,16 +1353,15 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	    }
 	}
 	
-        sb.printf("  SPD: %d\n\r", k->mult_att);
+	sb.printf("  SPD: %d\n\r", k->mult_att);
    
-       	sb.printf("Carried weight: %d   Carried items: %d\n\r",
+	sb.printf("Carried weight: %d   Carried items: %d\n\r",
 		  IS_CARRYING_W(k),
 		  IS_CARRYING_N(k) );
       
-	for(i=0,j=k->carrying;j;j=j->next_content,i++);
-	sb.printf("Items in inventory: %d  ",i);
+	sb.printf("Items in inventory: %d  ", k->carrying.size());
 
-	for(i=0,i2=0;i<MAX_WEAR;i++)
+	for(i=1,i2=0;i<MAX_WEAR;i++)
 	    if (k->equipment[i]) i2++;
 	sb.printf("Items in equipment: %d\n\r", i2);
       
@@ -1375,7 +1372,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		  k->apply_saving_throw[3],
 		  k->apply_saving_throw[4]);
       
-        if(IS_PC(k))
+	if(IS_PC(k))
 	    sb.printf("Thirst: %d, Hunger: %d, Drunk: %d\n\r",
 		      k->conditions[THIRST],
 		      k->conditions[FULL],
@@ -1384,15 +1381,13 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	sb.printf("Master is '%s'\n\r",
 		  ((k->master) ? GET_NAME(k->master) : "NOBODY"));
 	sb.append("Followers are:");
-	EACH_FOLLOWER(iter, fol, k)
+	CHAR_IN_LIST(fol, k->followers)
+	    if(CAN_SEE(k, fol))
 	    {
-		if(CAN_SEE(k, fol))
-		{
-		    sb.append("\n\r    ");
-		    sb.append(GET_NAME(fol));
-		}
+		sb.append("\n\r    ");
+		sb.append(GET_NAME(fol));
 	    }
-	END_AITER(iter);
+	END;
 	
 	/* immunities */
 	sb.append("\n\r\n\rImmune to:"); 
@@ -1422,7 +1417,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	/* Routine to show what spells a char is affected by */
 	if (k->affected) {
 	    sb.append(
-	       "\n\rAffecting Spells/Skills:\n\r------------------------\n\r");
+		"\n\rAffecting Spells/Skills:\n\r------------------------\n\r");
 	    for(aff = k->affected; aff; aff = aff->next()) 
 	    {
 		spell_info*	spell = spell_by_number(aff->type());
@@ -1433,7 +1428,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		
 		if(aff->mana_cost())
 		{
-		    struct char_data* caster = aff->caster();
+		    char_data* caster = aff->caster();
 		    sb.printf("     Mana: %d  Caster: %s\n\r",
 			      aff->mana_cost(),
 			      caster ? GET_NAME(caster) : "disconnected...");
@@ -1523,10 +1518,10 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	sb.append("\n\r");
 	
 	sb.printf(
-  "Weight: %ld, Value: %ld, Cost/day: %ld, Timer: %ld, CWeight: %ld\n\r",
-                  j->weight,j->cost,
-		  j->cost_per_day,  j->timer,
-		  j->cont_weight);
+	    "Weight: %ld, Value: %ld, Cost/day: %ld, Timer: %ld, CWeight: %ld\n\r",
+	    j->weight,j->cost,
+	    j->cost_per_day,  j->timer,
+	    j->cont_weight);
       
 	if(room_of_object(j) != NOWHERE)
 	    sb.printf("In room: %d", room_of_object(j));
@@ -1550,11 +1545,11 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	switch (j->type_flag) {
 	case ITEM_LIGHT : 
 	    sb.printf(
-"Colour : [%ld]\n\rType : [%ld]\n\rHours : [%ld]\n\rIntensity: [%ld]\n\r",
-		      j->value[0],
-		      j->value[1],
-		      j->value[2],
-		      j->value[3]);
+		"Colour : [%ld]\n\rType : [%ld]\n\rHours : [%ld]\n\rIntensity: [%ld]\n\r",
+		j->value[0],
+		j->value[1],
+		j->value[2],
+		j->value[3]);
 	    break;
 	case ITEM_SCROLL : 
 	case ITEM_POTION : 
@@ -1616,11 +1611,11 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	case ITEM_DRINKCON :
 	    sprinttype(j->value[2],drinknames,buf2);
 	    sb.printf(
-       "Max-contains : %ld\n\rContains : %ld\n\rPoisoned : %ld\n\rLiquid: %s",
-	 	      j->value[0],
-		      j->value[1],
-		      j->value[3],
-		      buf2);
+		"Max-contains : %ld\n\rContains : %ld\n\rPoisoned : %ld\n\rLiquid: %s",
+		j->value[0],
+		j->value[1],
+		j->value[3],
+		buf2);
 	    break;
 	case ITEM_NOTE :
 	    sb.printf("Tongue : %ld", j->value[0]);
@@ -1659,13 +1654,15 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	else
 	    sb.append("\n\rNo Special Proc\n\r");
       
-        if(j->contains)
-        {
+	if(!j->contains.empty())
+	{
+	    obj_data* obj;
+
 	    sb.append("Contains :\n\r");
-	    for(j2=j->contains;j2;j2 = j2->next_content) {
-	        sb.append(fname(OBJ_NAME(j2)));
-		sb.append("\n\r");
-	    }
+	    OBJ_IN_LIST(obj, j->contains)
+		sb.append(fname(OBJ_NAME(obj)));
+	    sb.append("\n\r");
+	    END;
 	}
 	else
 	    sb.append("Contains : Nothing\n\r");
@@ -1682,28 +1679,28 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		switch(at->location)
 		{
 		case APPLY_SPELL:
-		    {
-			sprintbit(at->modifier, affected_bits, buf3);
-			sb.printf("    Affects : %s By %s\n\r", buf2, buf3);
-		    }
-		    break;
+		{
+		    sprintbit(at->modifier, affected_bits, buf3);
+		    sb.printf("    Affects : %s By %s\n\r", buf2, buf3);
+		}
+		break;
 
 		case APPLY_WEAPON_SPELL:
 		case APPLY_EAT_SPELL:
-		    {
-			sb.printf("    Affects : %s By %s\n\r", buf2,
-				  spell_name(at->modifier));
-		    }
-		    break;
+		{
+		    sb.printf("    Affects : %s By %s\n\r", buf2,
+			      spell_name(at->modifier));
+		}
+		break;
 
 		case APPLY_IMMUNE:
 		case APPLY_M_IMMUNE:
 		case APPLY_SUSC:
-		    {
-			sprintbit(at->modifier, immunity_names, buf3);
-			sb.printf("    Affects : %s By %s\n\r", buf2, buf3);
-		    }
-		    break;
+		{
+		    sprintbit(at->modifier, immunity_names, buf3);
+		    sb.printf("    Affects : %s By %s\n\r", buf2, buf3);
+		}
+		break;
 
 		default:
 		    sb.printf("    Affects : %s By %ld\n\r", buf2,
@@ -1716,11 +1713,12 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
     {
 	sb.append("No mobile or object by that name in the world\n\r");
     }
+
     sb.page_string(ch);
 }
 
 
-void do_viewfile(struct char_data *ch, char *argument, int cmd)
+void do_viewfile(char_data *ch, char *argument, int cmd)
 {
     char namefile[MAX_INPUT_LENGTH];
     char bigbuf[32000];
@@ -1742,11 +1740,11 @@ void do_viewfile(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_set(struct char_data *ch, char *argument, int cmd)
+void do_set(char_data *ch, char *argument, int cmd)
 {
     char field[MAX_INPUT_LENGTH], name[MAX_INPUT_LENGTH], parmstr[MAX_INPUT_LENGTH], buf2[MAX_INPUT_LENGTH], str[MAX_INPUT_LENGTH];
-    struct char_data *mob;
-    struct command_info* command;
+    char_data *mob;
+    command_info* command;
     int parm, parm2, on;
     
     if (IS_NPC(ch))
@@ -2046,7 +2044,7 @@ void do_set(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_shutdow(struct char_data *ch, char *argument, int cmd)
+void do_shutdow(char_data *ch, char *argument, int cmd)
 {
 	send_to_char("If you want to shut something down - say so!\n\r", ch);
 }
@@ -2078,11 +2076,11 @@ public:
 
 	if (delta <= 0)
 	{
-	    struct descriptor_data *d;
+	    descriptor_data *d;
 
 	    print_log("shutdown occuring: %s", ctime((time_t*) &now));
 
-	    EACH_DESCRIPTOR(d_iter, d) 
+	    EACH_DESCRIPTOR(d) 
 	    {
 		if (!d->connected && d->character)
 		{
@@ -2100,7 +2098,7 @@ public:
 		    do_save(d->character, "", 69);
 		}
 	    }
-	    END_ITER(d_iter);
+	    END;
 
 	    send_to_all_regardless("\n\rThe world explodes, scattering bits of humanity across the universe.\n\r\n\r");
 
@@ -2149,7 +2147,7 @@ private:
     long	m_time;
 };
 
-void do_shutdown(struct char_data *ch, char *argument, int cmd)
+void do_shutdown(char_data *ch, char *argument, int cmd)
 {
     char buf[MAX_INPUT_LENGTH], arg[MAX_INPUT_LENGTH];
     int tm = 0;
@@ -2231,10 +2229,10 @@ void do_shutdown(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_snoop(struct char_data *ch, char *argument, int cmd)
+void do_snoop(char_data *ch, char *argument, int cmd)
 {
   char arg[MAX_STRING_LENGTH];
-  struct char_data *victim;
+  char_data *victim;
   
   if (!ch->desc)
     return;
@@ -2302,10 +2300,10 @@ void do_snoop(struct char_data *ch, char *argument, int cmd)
 
 
 
-void do_switch(struct char_data *ch, char *argument, int cmd)
+void do_switch(char_data *ch, char *argument, int cmd)
 {
     char arg[MAX_INPUT_LENGTH];
-    struct char_data *victim;
+    char_data *victim;
  
     if(!ch->desc)
 	return;
@@ -2337,9 +2335,9 @@ void do_switch(struct char_data *ch, char *argument, int cmd)
     }
 }
 
-void trans_fights(struct char_data *old, struct char_data *to)
+void trans_fights(char_data *old, char_data *to)
 {
-    struct char_data*	tmp;
+    char_data*	tmp;
 
     if (!old->attackers && !old->fighting)
 	return;
@@ -2352,9 +2350,9 @@ void trans_fights(struct char_data *old, struct char_data *to)
     }
 }
 
-void do_return(struct char_data *ch, char *argument, int cmd)
+void do_return(char_data *ch, char *argument, int cmd)
 {
-  struct char_data *per;
+  char_data *per;
 
   if (!ch->desc)
     return;
@@ -2404,10 +2402,10 @@ void do_return(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_force(struct char_data *ch, char *argument, int cmd)
+void do_force(char_data *ch, char *argument, int cmd)
 {
-    struct descriptor_data *i;
-    struct char_data *vict;
+    descriptor_data *i;
+    char_data *vict;
     char name[MAX_INPUT_LENGTH], to_force[MAX_INPUT_LENGTH],buf[MAX_INPUT_LENGTH + 100]; 
   
     if (IS_NPC(ch) && (cmd != 0))
@@ -2439,7 +2437,7 @@ void do_force(struct char_data *ch, char *argument, int cmd)
     }
     else			/* force all */
     {
-	EACH_DESCRIPTOR(d_iter, i)
+	EACH_DESCRIPTOR(i)
 	{
 	    if (i->character != ch && i->connected == CON_PLAYING) 
 	    {
@@ -2452,17 +2450,17 @@ void do_force(struct char_data *ch, char *argument, int cmd)
 		}
 	    }
 	}
-	END_ITER(d_iter);
+	END;
 	send_to_char("Ok.\n\r", ch);
     }
 }
 
 
 
-void do_expset(struct char_data *ch, char *argument, int cmd)
+void do_expset(char_data *ch, char *argument, int cmd)
 {
     char name[MAX_INPUT_LENGTH], parmstr[MAX_INPUT_LENGTH];
-    struct char_data *mob;
+    char_data *mob;
     int parm;
 
     argument = one_argument(argument, name);
@@ -2514,10 +2512,10 @@ void do_expset(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_csocket(struct char_data *ch, char *argument, int cmd)
+void do_csocket(char_data *ch, char *argument, int cmd)
 {
     int i;
-    struct descriptor_data *d;
+    descriptor_data *d;
 
     i = 0;
     if(!scan_number(argument, &i)) 
@@ -2527,30 +2525,30 @@ void do_csocket(struct char_data *ch, char *argument, int cmd)
 	send_to_char("Number must be greater than 0.\n\r", ch);
     else
     {
-	EACH_DESCRIPTOR(d_iter, d)
+	EACH_DESCRIPTOR(d)
 	{
 	    if (d->descriptor == i)
-		break;
+	    {
+		if(d->character && GET_TRUST(ch) < GET_TRUST(d->character))
+		    send_to_char("No, that's violent.\n\r", ch);
+		else
+		{
+		    print_see_log(ch, "CSOCKET: %s.", GET_NAME(ch));
+		    close_socket(d);
+		}
+	    }
+	    return;
 	}
-	END_ITER(d_iter);
+	END;
 
-	if(!d)
-	    send_to_char("Sorry, I couldn't find that socket.\n\r", ch);
-	else if(d->character &&
-		GET_TRUST(ch) < GET_TRUST(d->character))
-	    send_to_char("No, that's violent.\n\r", ch);
-	else
-	{
-	    print_see_log(ch, "CSOCKET: %s.", GET_NAME(ch));
-	    close_socket(d);
-	}
+	send_to_char("Sorry, I couldn't find that socket.\n\r", ch);
     }
 }
 
 
-void do_freeze(struct char_data *ch, char *argument, int cmd)
+void do_freeze(char_data *ch, char *argument, int cmd)
 {
-    struct char_data *mob;
+    char_data *mob;
     char name[MAX_INPUT_LENGTH],*arg2;
 
     arg2 = one_argument(argument, name);
@@ -2571,7 +2569,7 @@ void do_freeze(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_zreset(struct char_data *ch, char *argument, int cmd)
+void do_zreset(char_data *ch, char *argument, int cmd)
 {
   int z, i;
 
@@ -2590,10 +2588,10 @@ void do_zreset(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_make(struct char_data *ch, char *argument, int cmd)
+void do_make(char_data *ch, char *argument, int cmd)
 {
-    struct char_data *mob;
-    struct obj_data *obj;
+    char_data *mob;
+    obj_data *obj;
     char type[MAX_INPUT_LENGTH], num[MAX_INPUT_LENGTH], fname[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH];
     int number;
   
@@ -2770,7 +2768,7 @@ void do_make(struct char_data *ch, char *argument, int cmd)
     }
     else if(is_abbrev(type, "player"))
     {
-	struct char_data* victim;
+	char_data* victim;
 	
 	if(GET_TRUST(ch) < TRUST_IMP)
 	{
@@ -2823,17 +2821,17 @@ void do_make(struct char_data *ch, char *argument, int cmd)
 
 
 
-static void purge_one_room(int rnum, struct room_data *rp, int *range)
+static void purge_one_room(int rnum, room_data *rp, int *range)
 {
-  struct char_data	*ch;
-  struct obj_data	*obj;
+  char_data	*ch;
+  obj_data	*obj;
 
   if (rnum==0 ||		/* purge the void?  I think not */
       rnum < range[0] || rnum > range[1])
     return;
 
-  while (rp->people) {
-    ch = rp->people;
+  while(!rp->people.empty()) {
+    ch = rp->people.back();
     send_to_char("A god strikes the heavens making the ground around you erupt into a", ch);
     send_to_char("fluid fountain boiling into the ether.  All that's left is the Void.", ch);
     char_from_room(ch);
@@ -2842,8 +2840,8 @@ static void purge_one_room(int rnum, struct room_data *rp, int *range)
     act("$n tumbles into the Void.", TRUE, ch, 0, 0, TO_ROOM);
   }
 
-  while (rp->contents) {
-    obj = rp->contents;
+  while (!rp->contents.empty()) {
+    obj = rp->contents.back();
     obj_from_room(obj);
     obj_to_room(obj, ROOM_NULL);	/* send item to the void */
   }
@@ -2852,13 +2850,13 @@ static void purge_one_room(int rnum, struct room_data *rp, int *range)
   room_remove(rnum);
 }
 
-void purge_char(struct char_data* vict);
+void purge_char(char_data* vict);
 
 /* clean a room of all mobiles and objects */
-void do_purge(struct char_data *ch, char *argument, int cmd)
+void do_purge(char_data *ch, char *argument, int cmd)
 {
-    struct char_data *vict = NULL, *next_v;
-    struct obj_data *obj, *next_o;
+    char_data *vict = NULL;
+    obj_data *obj;
     char name[MAX_INPUT_LENGTH];
   
     if (IS_NPC(ch))
@@ -2966,25 +2964,21 @@ void do_purge(struct char_data *ch, char *argument, int cmd)
 	    act("$n purges the room.\n\r",
 		FALSE, ch, 0, 0, TO_ROOM);
 
-	for (vict = real_roomp(ch->in_room)->people; vict; vict = next_v) 
-	{
-	    next_v = vict->next_in_room;
+	CHAR_IN_LIST(vict, real_roomp(ch->in_room)->people)
 	    if(!IS_PC(vict))
 		purge_char(vict);
-	}
+	END;
       
-	for (obj = real_roomp(ch->in_room)->contents; obj; obj = next_o) 
-	{
-	    next_o = obj->next_content;
+	OBJ_IN_LIST(obj, real_roomp(ch->in_room)->contents)
 	    if(!IS_OBJ_STAT(obj, ITEM_NOPURGE) || all)
 		extract_obj(obj);
-	}
+	END;
 
 	send_to_room("The world is cleaner.\n\r", ch->in_room);
     }
 }
 
-void purge_char(struct char_data* vict)
+void purge_char(char_data* vict)
 {
     BEGIN_ACTOR(vict)
     {
@@ -3001,8 +2995,9 @@ struct class_info
 {
     uword			clss;
     struct char_ability_data	prio; // stat rankings
-}
-class_info[] = 
+};
+
+const class_info class_info[] = 
 {				// str int wis dex con
     {	CLASS_MAGIC_USER,	{   5,	1,  3,  2,  4	}},
     {	CLASS_CLERIC,		{   2,	4,  1,  5,  3	}},
@@ -3020,12 +3015,12 @@ class_info[] =
     {	0,			{   1,	2,  3,  4,  5	}}
 };
 
-void roll_abilities(struct char_data *ch)
+void roll_abilities(char_data *ch)
 {
     int			i, j;
     ubyte		rolls[5];
-    const struct class_info*	ci;
-    const struct race_info*	ri;
+    const struct class_info*		ci;
+    const struct race_info*		ri;
     
     for(i = 0 ; i < 5 ; ++i)
 	rolls[i] = 6 + roll_drop(3, 6, 1);
@@ -3065,7 +3060,7 @@ void roll_abilities(struct char_data *ch)
 
 #define MAX_CLASS_OBJ		4
 
-void equip_newbie(struct char_data* ch)
+void equip_newbie(char_data* ch)
 {
     int start_objs[] = { NEWBIE_BREAD, NEWBIE_BREAD,
 			 NEWBIE_CUP, NEWBIE_CUP,
@@ -3086,7 +3081,7 @@ void equip_newbie(struct char_data* ch)
 	{ NEWBIE_L_SWORD, NEWBIE_JACKET, NEWBIE_SHIELD, 0 }	// bard
     };
     int*		ptr;
-    struct obj_data*	obj;
+    obj_data*	obj;
     
     for(ptr = start_objs ; *ptr ; ptr++)
     {
@@ -3101,10 +3096,10 @@ void equip_newbie(struct char_data* ch)
     }
 }
     
-void do_start(struct char_data *ch)
+void do_start(char_data *ch)
 {
     int i;
-    const struct size_info *si;
+    const size_info *si;
     
     send_to_char("Welcome to the MUD.  Enjoy the game...\n\r",ch);
     
@@ -3112,7 +3107,7 @@ void do_start(struct char_data *ch)
     ch->played = 0;
     ch->logon = time(0);
     
-    if(player_count++ < 1)
+    if(!no_pscan && player_count++ < 1)
     {
 	for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
 	    GET_LEVEL(ch,i) = 1;
@@ -3188,9 +3183,9 @@ void do_start(struct char_data *ch)
 }
 
 
-void do_advance(struct char_data *ch, char *argument, int cmd)
+void do_advance(char_data *ch, char *argument, int cmd)
 {
-    struct char_data *victim;
+    char_data *victim;
     char name[MAX_INPUT_LENGTH];
     char level[MAX_INPUT_LENGTH];
     char cstr[MAX_INPUT_LENGTH];
@@ -3272,9 +3267,9 @@ void do_advance(struct char_data *ch, char *argument, int cmd)
     send_to_char("Character is now advanced.\n\r", ch);
 }
 
-void do_reroll(struct char_data *ch, char *argument, int cmd)
+void do_reroll(char_data *ch, char *argument, int cmd)
 {
-    struct char_data *victim;
+    char_data *victim;
     char buf[MAX_INPUT_LENGTH];
     
     if (IS_NPC(ch))
@@ -3296,7 +3291,7 @@ void do_reroll(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void restore_one(struct char_data* victim, struct char_data* ch)
+void restore_one(char_data* victim, char_data* ch)
 {
     int	i;
     
@@ -3344,9 +3339,9 @@ void restore_one(struct char_data* victim, struct char_data* ch)
 	FALSE, victim, 0, ch, TO_CHAR);
 }
 
-void do_restore(struct char_data *ch, char *argument, int cmd)
+void do_restore(char_data *ch, char *argument, int cmd)
 {
-    struct char_data *victim;
+    char_data *victim;
     char buf[MAX_INPUT_LENGTH];
      
     if (cmd == 0) return;
@@ -3357,16 +3352,16 @@ void do_restore(struct char_data *ch, char *argument, int cmd)
  	send_to_char("Who do you wish to restore?\n\r",ch);
     else if(!strcmp(buf, "all"))
     {
-	EACH_CHARACTER(iter, victim)
+	EACH_CHARACTER(victim)
 	{
 	    if(IS_PC(victim))
 		restore_one(victim, ch);
 	}
-	END_AITER(iter);
+	END;
     }
     else if(!strcmp(buf, "room"))
     {
-	struct room_data*	rp = real_roomp(ch->in_room);
+	room_data*	rp = real_roomp(ch->in_room);
 	
 	if(!rp)
 	{
@@ -3374,9 +3369,10 @@ void do_restore(struct char_data *ch, char *argument, int cmd)
 	    return;
 	}
 	
-	for(victim = rp->people ; victim ; victim = victim->next_in_room)
+	CHAR_IN_LIST(victim, rp->people)
 	    if(IS_PC(victim))
 		restore_one(victim, ch);
+	END;
     }
     else if(!(victim = get_char_vis(ch, buf)))
  	send_to_char("No-one by that name in the world.\n\r",ch);
@@ -3384,22 +3380,22 @@ void do_restore(struct char_data *ch, char *argument, int cmd)
 	restore_one(victim, ch);
 }
 
-void do_noshout(struct char_data *ch, char *argument, int cmd)
+void do_noshout(char_data *ch, char *argument, int cmd)
 {
     send_to_char("use \"set noshout\" instead\n\r", ch);
 }
 
-void do_nohassle(struct char_data *ch, char *argument, int cmd)
+void do_nohassle(char_data *ch, char *argument, int cmd)
 {
     send_to_char("use \"set nohassle\" instead\n\r", ch);
 }
 
-void do_stealth(struct char_data *ch, char *argument, int cmd)
+void do_stealth(char_data *ch, char *argument, int cmd)
 {
     send_to_char("use \"set stealth\" instead", ch);
 }
 
-static void print_room(int rnum, struct room_data *rp, string_block *sb)
+static void print_room(int rnum, room_data *rp, string_block *sb)
 {
     char	buf[MAX_STRING_LENGTH];
     char buf2[MAX_STRING_LENGTH];
@@ -3418,13 +3414,13 @@ static void print_room(int rnum, struct room_data *rp, string_block *sb)
     sb->append(buf);
 }
 
-static void print_death_room(int rnum, struct room_data *rp, void *sb)
+static void print_death_room(int rnum, room_data *rp, void *sb)
 {
     if (rp && rp->room_flags&DEATH)
 	print_room(rnum, rp, (string_block*) sb);
 }
 
-static void print_nomagic_room(int rnum, struct room_data *rp, void *sb)
+static void print_nomagic_room(int rnum, room_data *rp, void *sb)
 {
     if (rp && rp->room_flags&NO_MAGIC)
 	print_room(rnum, rp, (string_block*) sb);
@@ -3437,9 +3433,9 @@ struct show_room_zone_struct {
     string_block *sb;
 };
 
-static void show_room_zone(int rnum, struct room_data *rp, void* data)
+static void show_room_zone(int rnum, room_data *rp, void* data)
 {
-    struct show_room_zone_struct *srzs = (struct show_room_zone_struct*) data;
+    show_room_zone_struct *srzs = (show_room_zone_struct*) data;
     
     char buf[MAX_STRING_LENGTH];
     
@@ -3472,7 +3468,7 @@ static void show_room_zone(int rnum, struct room_data *rp, void* data)
 static void show_room_errors(int rnum, room_data *rp, void* data)
 {
     string_block *sb = (string_block *) data;
-    struct room_direction_data *exitp;
+    room_direction_data *exitp;
     int i;
 
     for (i = 0; i < 6; i++)
@@ -3502,7 +3498,7 @@ struct show_int_struct
 
 static void show_room_exits(int rnum, room_data *rp, void *data)
 {
-    struct show_int_struct *sis = (struct show_int_struct *) data;
+    show_int_struct *sis = (show_int_struct *) data;
     int i;
 
     for (i = 0; i < 6; i++)
@@ -3518,7 +3514,7 @@ static void show_room_exits(int rnum, room_data *rp, void *data)
 
 static void show_room_key(int rnum, room_data *rp, void *data)
 {
-    struct show_int_struct *sis = (struct show_int_struct *) data;
+    show_int_struct *sis = (show_int_struct *) data;
     int i;
 
     for (i = 0; i < 6; i++)
@@ -3531,7 +3527,7 @@ static void show_room_key(int rnum, room_data *rp, void *data)
 
 static void show_obj_key(int rnum, obj_data *obj, void *data)
 {
-    struct show_int_struct *sis = (struct show_int_struct *) data;
+    show_int_struct *sis = (show_int_struct *) data;
     int i;
 
     if (obj->type_flag == ITEM_CONTAINER &&
@@ -3544,7 +3540,7 @@ void do_show(char_data *ch, char *argument, int cmd)
 {
     int	zone;
     char buf[MAX_STRING_LENGTH], zonenum[MAX_INPUT_LENGTH];
-    struct index_data	*which_i = 0;
+    index_data	*which_i = 0;
     int	bottom = 0, top = 0, topi = 0;
     string_block	sb;
     
@@ -3554,7 +3550,7 @@ void do_show(char_data *ch, char *argument, int cmd)
     argument = one_argument(argument, buf);
     
     if (is_abbrev(buf, "zones")) {
-	struct zone_data	*zd;
+	zone_data	*zd;
 	
 	bottom = 0;
 	sb.append(
@@ -3587,7 +3583,7 @@ void do_show(char_data *ch, char *argument, int cmd)
 	      (which_i=script_index,topi=top_of_scriptt)))
     {
 	int		objn;
-	struct index_data	*oi;
+	index_data	*oi;
 	
 	only_argument(argument, zonenum);
 	zone = -1;
@@ -3634,7 +3630,7 @@ void do_show(char_data *ch, char *argument, int cmd)
 	    
 	    
 	} else {
-	    struct show_room_zone_struct	srzs;
+	    show_room_zone_struct	srzs;
 	    
 	    srzs.bottom = zone ? (zone_table[zone-1].top+1) : 0;
 	    srzs.top = zone_table[zone].top;
@@ -3659,7 +3655,7 @@ void do_show(char_data *ch, char *argument, int cmd)
     
     else if (is_abbrev(buf, "exits"))
     {
-	struct show_int_struct sis;
+	show_int_struct sis;
 	
 	only_argument(argument, zonenum);
 	if (!*zonenum || !isdigit(*zonenum))
@@ -3677,7 +3673,7 @@ void do_show(char_data *ch, char *argument, int cmd)
     
     else if (is_abbrev(buf, "key"))
     {
-	struct show_int_struct sis;
+	show_int_struct sis;
 	
 	only_argument(argument, zonenum);
 	if (!*zonenum || !isdigit(*zonenum))
@@ -3710,7 +3706,7 @@ void do_show(char_data *ch, char *argument, int cmd)
     sb.page_string(ch);
 }
 
-extern struct time_record	busy_times[];
+extern time_record	busy_times[];
 extern int			busy_count;
 
 class pulse_timer : public event_t
@@ -3726,8 +3722,8 @@ public:
 
     void process(int now)
     {
-	struct char_data* ch;
-	struct timeval	end;
+	char_data* ch;
+	timeval	end;
     
 	if((ch = FindChar(m_who)))
 	{
@@ -3761,7 +3757,7 @@ private:
     CHARACTER		m_who;
 };
 
-void do_debug(struct char_data *ch, char *argument, int cmd)
+void do_debug(char_data *ch, char *argument, int cmd)
 {
     char arg[MAX_INPUT_LENGTH];
     
@@ -3780,7 +3776,7 @@ void do_debug(struct char_data *ch, char *argument, int cmd)
     case 2:
 #ifdef HAVE_MALLINFO
 	{
-	    struct mallinfo	mi;
+	    mallinfo	mi;
 	    mi = mallinfo();
 	    
 	    print_ch(ch, "arena:        %x\n\r", mi.arena);
@@ -3826,13 +3822,13 @@ void do_debug(struct char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_home(struct char_data *ch, char *arg, int cmd)
+void do_home(char_data *ch, char *arg, int cmd)
 {
     send_to_char("The home command has been replaced with \"set home\"\n\r",
 		 ch);
 }
 
-void do_invis(struct char_data *ch, char *argument, int cmd)
+void do_invis(char_data *ch, char *argument, int cmd)
 {
     int	level;
     
@@ -3860,7 +3856,7 @@ void do_invis(struct char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_create( struct char_data *ch, char *argument, int cmd)
+void do_create( char_data *ch, char *argument, int cmd)
 {
     int i, count, start, end;
     
@@ -3890,7 +3886,7 @@ void do_create( struct char_data *ch, char *argument, int cmd)
 
 void CreateOneRoom(dword loc_nr)
 {
-    struct room_data *rp;
+    room_data *rp;
     char buf[256];
     
     rp = room_find_or_create(loc_nr);
@@ -3934,7 +3930,7 @@ flag_table* find_flag(const char* str, flag_table* table)
     return NULL;
 }
 
-void do_judge( struct char_data *ch, char *argument, int cmd)
+void do_judge( char_data *ch, char *argument, int cmd)
 {
     char	buf[MAX_INPUT_LENGTH];
     struct	char_data* victim;
@@ -4029,7 +4025,7 @@ void do_judge( struct char_data *ch, char *argument, int cmd)
 
 int finger_input(process_t* proc, char* line, int len)
 {
-    struct char_data*	ch;
+    char_data*	ch;
     
     if((ch = FindChar((CHARACTER) proc->refcon)) != NULL)
 	send_to_char(line, ch);
@@ -4037,9 +4033,9 @@ int finger_input(process_t* proc, char* line, int len)
     return 0;
 }
 
-void do_finger(struct char_data *ch, char *argument, int cmd)
+void do_finger(char_data *ch, char *argument, int cmd)
 {
-    struct char_data*	victim;
+    char_data*	victim;
     char*		arg;
     char		buf[256];
     
@@ -4074,7 +4070,7 @@ void do_finger(struct char_data *ch, char *argument, int cmd)
 	send_to_char("Can't launch finger.\n\r", ch);
 }
 
-void do_skills(struct char_data *ch, char *argument, int cmd)
+void do_skills(char_data *ch, char *argument, int cmd)
 {
     char name[MAX_INPUT_LENGTH];
     char skill[MAX_INPUT_LENGTH];
@@ -4147,7 +4143,7 @@ void do_skills(struct char_data *ch, char *argument, int cmd)
 	     CanLearn(victim, sinfo) ? ' ' : '*');
 }
 
-void do_wizlock(struct char_data *ch, char *argument, int cmd)
+void do_wizlock(char_data *ch, char *argument, int cmd)
 {
     FILE *fp;
     char *test;

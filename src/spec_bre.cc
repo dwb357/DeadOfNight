@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/03/21 07:09:03 $
-*  $Revision: 1.7 $
+*  $Author: dwb $
+*  $Date: 1998/08/02 21:12:33 $
+*  $Revision: 1.8 $
 */
 #include "config.h"
 
@@ -46,10 +46,10 @@ void breath_weapon(struct char_data *ch, int mana_cost, int numb)
     if ((spell = spell_info::SpellByNumber(numb)) != NULL)
     {
         /* give the suckers a chance to get away */
-        for (tmp = real_roomp(ch->in_room)->people; tmp; tmp = tmp->next_in_room) {
+	CHAR_IN_LIST(tmp, real_roomp(ch->in_room)->people)
            if (tmp!=ch && !IS_IMMORTAL(tmp) && AWAKE(tmp) && !IsImmune(tmp, IMM_FEAR))
                do_flee(tmp, "", 0);
-        }
+        END;
 
         act("You breath...", TRUE,ch,0,0,TO_CHAR);
         act("$n breathes...",TRUE,ch,0,0,TO_ROOM);

@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/04/07 17:52:39 $
-*  $Revision: 1.9 $
+*  $Date: 1998/08/02 21:12:38 $
+*  $Revision: 1.10 $
 */
 #include "config.h"
 
@@ -264,11 +264,8 @@ int attack_convict(struct char_data* ch)
     if((rp = real_roomp(ch->in_room)) == NULL)
 	return 0;
 
-    for(targ = rp->people ; targ ; targ = nch)
-    {
+    CHAR_IN_LIST(targ, rp->people)
 	char*	why = 0;
-
-	nch = targ->next_in_room;
 
         if(IS_SET(targ->flags, PLR_LOSER))
 	{
@@ -297,7 +294,7 @@ int attack_convict(struct char_data* ch)
             why = "$n screams 'You pathetic thieving scumbag!'";
 	    goto start_fighting;
 	}
-    }
+    END;
 
     return FALSE;
 }

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/16 05:38:52 $
-*  $Revision: 1.26 $
+*  $Date: 1998/10/25 04:36:00 $
+*  $Revision: 1.27 $
 */
 #include "config.h"
 
@@ -791,11 +791,7 @@ void do_brainstorm (struct char_data *ch, char *arg, int cmd)
 	TRUE,ch,0,0,TO_ROOM);
 
     rp = real_roomp(ch->in_room);
-    for(nch = rp->people ; nch ; )
-    {
-	vict = nch;
-	nch = vict->next_in_room;
-      
+    CHAR_IN_LIST(vict, rp->people)
 	if(ch!=vict && !in_group(ch,vict)) {
 	    if(IS_IMMORTAL(vict))
 		send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
@@ -813,7 +809,7 @@ void do_brainstorm (struct char_data *ch, char *arg, int cmd)
 		damage(ch, vict, dam, SKILL_BRAINSTORM, NULL);
 	    }
 	}
-    }
+    END;
 
     act("Your head reels as intense pain shoots through your mind!",
 	FALSE,ch,0,0,ACT_TO_ZONE);

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/06 23:56:13 $
-*  $Revision: 1.25 $
+*  $Date: 1998/08/02 21:12:23 $
+*  $Revision: 1.26 $
 ***************************************************************************/
 
 #include "config.h"
@@ -23,7 +23,6 @@
 #include "handler.h"
 #include "race.h"
 #include "opinion.h"
-#include "hash.h"
 #include "wizlist.h"
 #include "utility.h"
 #include "fight.h"

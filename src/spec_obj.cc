@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/03/26 22:13:00 $
-*  $Revision: 1.18 $
+*  $Date: 1997/03/27 00:26:16 $
+*  $Revision: 1.19 $
 */
 #include "config.h"
 
@@ -33,11 +33,11 @@
 ******************************************************************** */
 
 
-int soap(struct obj_data* targ, struct char_data *ch,
+int soap(obj_data* targ, char_data *ch,
 	 OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *t;
-    struct obj_data *obj;
+    char_data *t;
+    obj_data *obj;
     char dummy[MAX_INPUT_LENGTH], name[MAX_INPUT_LENGTH], *argument;
 
     if (type != occurCommand || cmd != 172) return(FALSE);
@@ -70,16 +70,16 @@ int soap(struct obj_data* targ, struct char_data *ch,
     return FALSE;
 }  
 
-int nodrop(struct obj_data* targ, struct char_data *ch,
+int nodrop(obj_data* targ, char_data *ch,
 	   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct obj_data *obj, *i;
+    obj_data *obj, *i;
     char buf[MAX_INPUT_LENGTH], obj_name[MAX_INPUT_LENGTH];
     char vict_name[MAX_INPUT_LENGTH], *name, *argument;
     bool do_all;
-    int j, num;
-    struct char_data* t = 0;
-    
+    int j = 0, num;
+    char_data* t = 0;
+
     if(type != occurCommand)
 	return FALSE;
     
@@ -111,7 +111,10 @@ int nodrop(struct obj_data* targ, struct char_data *ch,
 
     /* Look in the room first, in get case */
     if(cmd == 10)
-	for (i=real_roomp(ch->in_room)->contents,j=1;i&&(j<=num);i=i->next_content)
+    {
+	room_data* rp = real_roomp(ch->in_room);
+	j = 1;
+	OBJ_IN_LIST(i, rp->contents)
 	    if (i->item_number>=0)
 		if (do_all || isname(name, OBJ_NAME(i)))
 		    if(do_all || j == num) {
@@ -121,13 +124,17 @@ int nodrop(struct obj_data* targ, struct char_data *ch,
 			    break;
 			}
 		    }
-		    else ++j;
-  
+		    else
+			++j;
+	END;
+    }
+
     /* Check the character's inventory for give, drop, steal. */
     if(!obj)
 	/* Don't bother with get anymore */
 	if(cmd == 10) return(FALSE);
-    for (i = ch->carrying,j=1;i&&(j<=num);i=i->next_content)
+
+    OBJ_IN_LIST(i, ch->carrying)
 	if (i->item_number>=0)
 	    if (do_all || isname(name, OBJ_NAME(i)))
 		if(do_all || j == num) {
@@ -138,7 +145,8 @@ int nodrop(struct obj_data* targ, struct char_data *ch,
 		    else if(!do_all) return(FALSE);
 		}
 		else ++j;
-  
+    END;
+
     /* Musta been something else */
     if(!obj) return(FALSE);
   
@@ -215,15 +223,15 @@ int nodrop(struct obj_data* targ, struct char_data *ch,
 }
 
 #define HERO_EXP_RESTORE 20000000
-int obj_hero_ring(struct obj_data* targ, struct char_data *ch,
+int obj_hero_ring(obj_data* targ, char_data *ch,
 		  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct obj_data *obj, *i;
+    obj_data *obj, *i;
     char buf[MAX_INPUT_LENGTH], obj_name[MAX_INPUT_LENGTH];
     char vict_name[MAX_INPUT_LENGTH], *name, *argument;
     bool do_all;
     int j, num, action;
-    struct char_data* t = 0;
+    char_data* t = 0;
   
     if(type != occurCommand)
 	return FALSE;
@@ -257,7 +265,11 @@ int obj_hero_ring(struct obj_data* targ, struct char_data *ch,
 
     /* Look in the room first, in get case */
     if(cmd == 10)
-	for (i=real_roomp(ch->in_room)->contents,j=1;i&&(j<=num);i=i->next_content)
+    {
+	room_data* rp = real_roomp(ch->in_room);
+
+	j = 1;
+	OBJ_IN_LIST(i, rp->contents)
 	    if (i->item_number>=0)
 		if (do_all || isname(name, OBJ_NAME(i)))
 		    if(do_all || j == num) {
@@ -266,13 +278,18 @@ int obj_hero_ring(struct obj_data* targ, struct char_data *ch,
 			    break;
 			}
 		    }
-		    else ++j;
-  
+		    else
+			++j;
+	END;
+    }
+
     /* Check the character's inventory for give, drop, steal. */
     if(!obj)
 	/* Don't bother with get anymore */
 	if(cmd == 10) return(FALSE);
-    for (i = ch->carrying,j=1;i&&(j<=num);i=i->next_content)
+
+    j = 1;
+    OBJ_IN_LIST(i, ch->carrying)
 	if (i->item_number>=0)
 	    if (do_all || isname(name, OBJ_NAME(i)))
 		if(do_all || j == num) {
@@ -282,8 +299,10 @@ int obj_hero_ring(struct obj_data* targ, struct char_data *ch,
 		    }
 		    else if(!do_all) return(FALSE);
 		}
-		else ++j;
-  
+		else
+		    ++j;
+    END;
+
     /* Musta been something else unless cmd==USE of course.*/
     if( (!obj) && (cmd!=172) ) return(FALSE);
   
@@ -408,13 +427,13 @@ int obj_hero_ring(struct obj_data* targ, struct char_data *ch,
 }
 
 
-int Fountain(struct obj_data* targ, struct char_data *ch,
+int Fountain(obj_data* targ, char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int bits, water, max_exp;
     char buf[MAX_INPUT_LENGTH];
-    struct char_data *tmp_char;
-    struct obj_data* obj;
+    char_data *tmp_char;
+    obj_data* obj;
     
     if(type != occurCommand)
 	return FALSE;
@@ -498,7 +517,7 @@ int Fountain(struct obj_data* targ, struct char_data *ch,
     return TRUE;
 }
 
-int atm_machine(struct obj_data* rp, struct char_data *ch,
+int atm_machine(obj_data* rp, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int money;
@@ -580,7 +599,7 @@ private:
     sstring_t**	iChapText;
 };
 
-int book(struct obj_data* obj, struct char_data *ch,
+int book(obj_data* obj, char_data *ch,
 	 OccurType type, int cmd, const void *args, SpecialProc *sp)
 {
     switch(type) {
@@ -594,7 +613,7 @@ int book(struct obj_data* obj, struct char_data *ch,
 
     case occurCommand:
     {
-	struct obj_data*	target;
+	obj_data*	target;
 	char			name[MAX_INPUT_LENGTH];
 	const char*		arg = one_argument((const char*) args, name);
 

@@ -2,8 +2,8 @@
   Various utilities for handling traps
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 01:57:19 $
-*  $Revision: 1.12 $
+*  $Date: 1998/02/02 08:08:46 $
+*  $Revision: 1.13 $
 */
 
 #include "config.h"
@@ -30,10 +30,10 @@
 #include "vnum.h"
 
 /* forward declarations */
-int TriggerTrap( struct char_data *ch, struct obj_data *i);
+int TriggerTrap( char_data *ch, obj_data *i);
 
 
-void do_settrap( struct char_data *, char *arg, int cmd)
+void do_settrap( char_data *, char *arg, int cmd)
 {
 
   /* parse for directions */
@@ -45,37 +45,40 @@ void do_settrap( struct char_data *, char *arg, int cmd)
 
 }
 
-int CheckForMoveTrap(struct char_data *ch, int dir)
+int CheckForMoveTrap(char_data *ch, int dir)
 {
-  struct obj_data *i;
+    obj_data *i;
+    room_data* rp = real_roomp(ch->in_room);
 
-  for (i = real_roomp(ch->in_room)->contents; i; i = i->next_content) {
+    OBJ_IN_LIST(i, rp->contents)
+	if ((ITEM_TYPE(i) == ITEM_TRAP) && 
+	    (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_MOVE)) &&
+	    (GET_TRAP_CHARGES(i) > 0))
+	    if (IS_SET(GET_TRAP_EFF(i), TrapDir[dir])) 
+		return(TriggerTrap(ch, i));
+    END;
+
+    return(FALSE);
+}
+
+int CheckForInsideTrap(char_data *ch, obj_data *i)
+{
+    obj_data* t;
+
+    OBJ_IN_LIST(t, i->contains)
+	if ((ITEM_TYPE(t) == ITEM_TRAP) && 
+	    (IS_SET(GET_TRAP_EFF(t),TRAP_EFF_OBJECT)) &&
+	    (GET_TRAP_CHARGES(t) > 0)) {
+	    return(TriggerTrap(ch, t));  
+	}
+    END;
+
+    return(FALSE);
+}
+
+int CheckForAnyTrap(char_data *ch, obj_data *i)
+{
     if ((ITEM_TYPE(i) == ITEM_TRAP) && 
-	(IS_SET(GET_TRAP_EFF(i),TRAP_EFF_MOVE)) &&
-	(GET_TRAP_CHARGES(i) > 0))
-        if (IS_SET(GET_TRAP_EFF(i), TrapDir[dir])) 
-	   return(TriggerTrap(ch, i));
-  }
-  return(FALSE);
-}
-
-int CheckForInsideTrap(struct char_data *ch, struct obj_data *i)
-{
-  struct obj_data *t;
-
-  for (t = i->contains; t; t = t->next_content) {
-    if ((ITEM_TYPE(t) == ITEM_TRAP) && 
-	(IS_SET(GET_TRAP_EFF(t),TRAP_EFF_OBJECT)) &&
-	(GET_TRAP_CHARGES(t) > 0)) {
-	   return(TriggerTrap(ch, t));  
-	 }
-  }
-  return(FALSE);
-}
-
-int CheckForAnyTrap(struct char_data *ch, struct obj_data *i)
-{
-    if ((ITEM_TYPE(i) == ITEM_TRAP) && 
 	(GET_TRAP_CHARGES(i) > 0))
 	   return(TriggerTrap(ch, i));
 
@@ -84,7 +87,7 @@ int CheckForAnyTrap(struct char_data *ch, struct obj_data *i)
 
 
 
-int CheckForGetTrap(struct char_data *ch, struct obj_data *i)
+int CheckForGetTrap(char_data *ch, obj_data *i)
 {
     if ((ITEM_TYPE(i) == ITEM_TRAP) && 
 	(IS_SET(GET_TRAP_EFF(i),TRAP_EFF_OBJECT)) &&
@@ -96,10 +99,10 @@ int CheckForGetTrap(struct char_data *ch, struct obj_data *i)
 
 
 
-int TriggerTrap( struct char_data *ch, struct obj_data *i)
+int TriggerTrap( char_data *ch, obj_data *i)
 {
   int adj, fireperc, roll;
-  struct char_data *v, *nv;
+  char_data *v;
 
   if (ITEM_TYPE(i) == ITEM_TRAP) {
     if (i->value[TRAP_CHARGES]) {
@@ -112,10 +115,9 @@ int TriggerTrap( struct char_data *ch, struct obj_data *i)
 	act("You hear a strange noise...", TRUE, ch, 0, 0, TO_CHAR);
 	  GET_TRAP_CHARGES(i) -= 1;
 	  if (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_ROOM)) {
-	    for (v = real_roomp(ch->in_room)->people;v;v = nv) {
-		nv = v->next_in_room;
-	      FindTrapDamage(v,i);
-	    }	    
+	      CHAR_IN_LIST(v, real_roomp(ch->in_room)->people)
+		  FindTrapDamage(v,i);
+	      END;
 	  } else {
 	    FindTrapDamage(ch,i);
 	  }
@@ -126,7 +128,7 @@ int TriggerTrap( struct char_data *ch, struct obj_data *i)
   return(FALSE);
 }
 
-void FindTrapDamage( struct char_data *v, struct obj_data *i)
+void FindTrapDamage( char_data *v, obj_data *i)
 {
 /*
    trap types < 0 are special
@@ -140,7 +142,7 @@ void FindTrapDamage( struct char_data *v, struct obj_data *i)
 
 }
 
-void TrapDamage(struct char_data *v, int damtype, int amnt, struct obj_data *t)
+void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t)
 {
     amnt = SkipImmortals(v, amnt);
     if (amnt == -1) {
@@ -178,7 +180,7 @@ void TrapDamage(struct char_data *v, int damtype, int amnt, struct obj_data *t)
     }
 } 
 
-void TrapDam(struct char_data *v, int damtype, int amnt, struct obj_data *t)
+void TrapDam(char_data *v, int damtype, int amnt, obj_data *t)
 {
 
     char desc[20];
@@ -242,7 +244,7 @@ void TrapDam(struct char_data *v, int damtype, int amnt, struct obj_data *t)
 }
 
 
-void TrapTeleport(struct char_data *v) 
+void TrapTeleport(char_data *v) 
 {
   int to_room;
 
@@ -268,7 +270,7 @@ void TrapTeleport(struct char_data *v)
   }
 }
 
-void TrapSleep(struct char_data *v)
+void TrapSleep(char_data *v)
 {
   if ( !saves_spell(v, SAVING_SPELL, IMM_SLEEP) )  {
       MakeAffect(NULL, v, SPELL_TYPE_POTION,
@@ -288,7 +290,7 @@ void TrapSleep(struct char_data *v)
 }
 
 
-void InformMess( struct char_data *v)
+void InformMess( char_data *v)
 {
 
   switch (GET_POS(v)) {
@@ -319,9 +321,9 @@ void InformMess( struct char_data *v)
       }
 }
 
-void do_death_trap(struct char_data* v)
+void do_death_trap(char_data* v)
 {
-    struct char_data* tmp;
+    char_data* tmp;
 
     print_log("%s hit a death trap: %ld", GET_NAME(v), v->in_room);
 

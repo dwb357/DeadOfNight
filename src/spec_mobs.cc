@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/16 04:55:07 $
-*  $Revision: 1.91 $
+*  $Date: 1998/10/25 06:54:56 $
+*  $Revision: 1.92 $
 */
 
 #include "config.h"
@@ -50,11 +50,11 @@ struct social_type {
 };
 
 /* forward declarations */
-int attack_convict(struct char_data* ch);
+int attack_convict(char_data* ch);
 
 /* special procs for mobs */
 
-int mayor(struct char_data* targ, struct char_data *ch,
+int mayor(char_data* targ, char_data *ch,
 	  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static char open_path[] =
@@ -161,11 +161,11 @@ int mayor(struct char_data* targ, struct char_data *ch,
     return TRUE;
 }
 
-int RepairGuy(struct char_data* targ,  struct char_data *ch,
+int RepairGuy(char_data* targ,  char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int cost, ave;
-    struct obj_data *obj;
+    obj_data *obj;
     bool super;
     char buf[256];
     
@@ -175,7 +175,7 @@ int RepairGuy(struct char_data* targ,  struct char_data *ch,
     if (!AWAKE(targ))
 	return(FALSE);
 
-    obj = (struct obj_data*) cmd;
+    obj = (obj_data*) cmd;
     
     if(ITEM_TYPE(obj) != ITEM_ARMOR ||
        obj->value[1] <= 0 ||
@@ -279,11 +279,11 @@ return_it:
     return TRUE;
 }
 
-int WeaponGuy(struct char_data* targ,  struct char_data *ch,
+int WeaponGuy(char_data* targ,  char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int cost, ave;
-    struct obj_data *obj, *nw = 0;
+    obj_data *obj, *nw = 0;
     bool super;
     char buf[256];
     
@@ -293,7 +293,7 @@ int WeaponGuy(struct char_data* targ,  struct char_data *ch,
     if (!AWAKE(targ))
 	return(FALSE);
 
-    obj = (struct obj_data*) cmd;
+    obj = (obj_data*) cmd;
     
     if(ITEM_TYPE(obj) != ITEM_WEAPON ||
        obj->level > GET_MAX_LEVEL(ch) ||
@@ -409,7 +409,7 @@ return_it:
     return TRUE;
 }
 
-int MidgaardCitizen(struct char_data* targ, struct char_data *ch,
+int MidgaardCitizen(char_data* targ, char_data *ch,
 		    OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     switch(type)
@@ -433,7 +433,7 @@ int MidgaardCitizen(struct char_data* targ, struct char_data *ch,
     return FALSE;
 }
 
-int geyser(struct char_data* targ, struct char_data *ch,
+int geyser(char_data* targ, char_data *ch,
 	   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if(type == occurIdle && AWAKE(targ) && number(0,3) == 0)
@@ -447,39 +447,37 @@ int geyser(struct char_data* targ, struct char_data *ch,
     return FALSE;
 }
 
-int green_slime(struct char_data* targ, struct char_data *ch,
+int green_slime(char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *cons;
+    char_data *cons;
     int found = FALSE;
 
     if(type == occurIdle && AWAKE(targ))
     {
-	for (cons = real_roomp(targ->in_room)->people ;
-	     cons ;
-	     cons = cons->next_in_room)
+	CHAR_IN_LIST(cons, real_roomp(targ->in_room)->people)
 	    if((!IS_NPC(cons)) && !IS_IMMORTAL(cons))
 	    {
 		send_to_char(
-"A mass of slime erupts, covering your body!", cons);
+		    "A mass of slime erupts, covering your body!", cons);
 		cast_spell(SPELL_ACID_BLAST, GET_MAX_LEVEL(targ), targ,
 			   "", SPELL_TYPE_SPELL, cons, 0);
 		found = TRUE;
 	    }
+	END;
     }
     
     return found;
 }
 
-int thief(struct char_data* targ, struct char_data *ch,
+int thief(char_data* targ, char_data *ch,
 	  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *cons;
+    char_data *cons;
 
     if(type == occurIdle && AWAKE(targ) && GET_POS(targ) == POSITION_STANDING)
     {
-	for(cons = real_roomp(targ->in_room)->people; cons;
-	    cons = cons->next_in_room )
+	CHAR_IN_LIST(cons, real_roomp(targ->in_room)->people)
 	    if(!IS_NPC(cons) &&
 	       !IS_IMMORTAL(cons) &&
 	       (number(1,5)<=2) && CAN_SEE(targ, cons))
@@ -487,16 +485,17 @@ int thief(struct char_data* targ, struct char_data *ch,
 		npc_steal(targ, cons);
 		return TRUE;
 	    }
+	END;
     }
     
     return FALSE;
 }
 
-int Summoner(struct char_data* targ, struct char_data *ch,
+int Summoner(char_data* targ, char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_list *i;
-    struct char_data* vict = 0;
+    vector<CHARACTER>::iterator i;
+    char_data* vict = 0;
     
     if(type != occurIdle ||
        !AWAKE(targ) ||
@@ -506,9 +505,9 @@ int Summoner(struct char_data* targ, struct char_data *ch,
        GET_HIT(targ) < (GET_MAX_HIT(targ) * 3 / 4))	// 75% healed?
 	return(FALSE);
 
-    for (i = targ->hates.clist; i; i = i->next)
+    for(i = targ->hates.clist.begin() ; i != targ->hates.clist.end() ; ++i)
     {
-	if ((vict = FindChar(i->who)))
+	if ((vict = FindChar(*i)) != NULL)
 	{
 	    if (IS_PC(vict))
 		break;
@@ -529,10 +528,10 @@ int Summoner(struct char_data* targ, struct char_data *ch,
     return TRUE;
 }
 
-int replicant(struct char_data* targ,  struct char_data *ch,
+int replicant(char_data* targ,  char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *mob;
+    char_data *mob;
 
     if((type == occurIdle) &&
        (GET_HIT(targ) < GET_MAX_HIT(targ)) &&
@@ -561,27 +560,27 @@ int replicant(struct char_data* targ,  struct char_data *ch,
 
 }
 
-int fido(struct char_data* targ, struct char_data *ch,
+int fido(char_data* targ, char_data *ch,
 	 OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    register struct obj_data *i;
-    register struct room_data *rp = 0;
-  
+    register obj_data *i;
+    register room_data *rp = 0;
+
     if (type != occurIdle ||
 	!AWAKE(targ) || 
 	(rp = real_roomp(targ->in_room)) == 0)
 	return(FALSE);
     
-    for (i = rp->contents; i; i = i->next_content)
-    {
+    OBJ_IN_LIST(i, rp->contents)
 	if (GET_ITEM_TYPE(i)==ITEM_CONTAINER && i->value[3]) 
 	{
-	    struct obj_data* temp;
+	    obj_data* temp;
 	    
 	    act("$n savagely devours a corpse.", FALSE, targ, 0, 0, TO_ROOM);
 
-	    while((temp = i->contains) != NULL)
+	    while(!i->contains.empty())
 	    {
+		temp = i->contains.back();
 		obj_from_obj(temp);
 		obj_to_room(temp, targ->in_room);
 	    }
@@ -590,19 +589,23 @@ int fido(struct char_data* targ, struct char_data *ch,
 
 	    return(TRUE);
 	}
-    }
+    END;
+
     return(FALSE);
 }
 
-int janitor(struct char_data* targ, struct char_data *ch,
+int janitor(char_data* targ, char_data *ch,
 	    OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct obj_data *i;
+    obj_data* i;
+
+    room_data* rp;
 
     if(type != occurIdle || !AWAKE(targ))
         return(FALSE);
-  
-    for (i = real_roomp(targ->in_room)->contents; i; i = i->next_content) {
+
+    rp = real_roomp(targ->in_room);
+    OBJ_IN_LIST(i, rp->contents)
         if (IS_SET(i->wear_flags, ITEM_TAKE) && 
             ((i->type_flag == ITEM_DRINKCON) ||
              (i->cost <= 10))) {
@@ -614,11 +617,12 @@ int janitor(struct char_data* targ, struct char_data *ch,
 		do_wear(targ,fname(OBJ_NAME(i)),0);
             return(TRUE);
         }
-    }
+    END;
+
     return(FALSE);
 }
 
-int tormentor(struct char_data* targ, struct char_data *ch,
+int tormentor(char_data* targ, char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if(type == occurCommand && IS_PC(ch) && !IS_IMMORTAL(ch))
@@ -627,10 +631,10 @@ int tormentor(struct char_data* targ, struct char_data *ch,
     return(FALSE);
 }
 
-int RustMonster(struct char_data* targ, struct char_data *ch,
+int RustMonster(char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct obj_data *t_item;
+    obj_data *t_item;
     int t_pos;
 
     if((type != occurIdle && type != occurCombat && type != occurFume)
@@ -702,7 +706,7 @@ int RustMonster(struct char_data* targ, struct char_data *ch,
     return TRUE;
 }
 
-int temple_labrynth_liar(struct char_data* targ, struct char_data *ch,
+int temple_labrynth_liar(char_data* targ, char_data *ch,
 			 OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if(type != occurIdle || !AWAKE(targ) || check_soundproof(targ))
@@ -728,18 +732,17 @@ int temple_labrynth_liar(struct char_data* targ, struct char_data *ch,
     return TRUE;
 }
 
-int temple_labrynth_sentry(struct char_data* targ, struct char_data *ch,
+int temple_labrynth_sentry(char_data* targ, char_data *ch,
 			   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *tch;
+    char_data *tch;
   
     if(type != occurCombat || !AWAKE(targ) || check_soundproof(targ))
 	return FALSE;
     
     /* Find a dude to do very evil things upon ! */
   
-    for (tch=real_roomp(targ->in_room)->people; tch; tch = tch->next_in_room) 
-    {
+    CHAR_IN_LIST(tch, real_roomp(targ->in_room)->people)
 	if( GET_MAX_LEVEL(tch)>10 && CAN_SEE(targ, tch)) 
 	{
 	    act("The sentry snaps out of his trance and ...", 
@@ -757,7 +760,8 @@ int temple_labrynth_sentry(struct char_data* targ, struct char_data *ch,
 	    do_say(targ,
 "Leave me alone. My vows do not permit me to kill you!", 0);
 	}
-    }
+    END;
+
     return FALSE;
 }
 
@@ -766,10 +770,10 @@ int temple_labrynth_sentry(struct char_data* targ, struct char_data *ch,
 #define NN_FOLLOW 1
 #define NN_STOP   2
 
-int NudgeNudge(struct char_data* targ, struct char_data *ch,
+int NudgeNudge(char_data* targ, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *vict;
+    char_data *vict;
     
     if(type != occurIdle || !AWAKE(targ) || targ->fighting)
 	return(FALSE);
@@ -874,7 +878,7 @@ int NudgeNudge(struct char_data* targ, struct char_data *ch,
     return TRUE;
 }
 
-int citizen(struct char_data* targ, struct char_data *ch,
+int citizen(char_data* targ, char_data *ch,
 	    OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if(type == occurCombat && AWAKE(targ) && !check_soundproof(targ))
@@ -892,11 +896,11 @@ int citizen(struct char_data* targ, struct char_data *ch,
     return FALSE;
 }
 
-int cityguard(struct char_data* targ, struct char_data *ch,
+int cityguard(char_data* targ, char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *tch, *evil;
-    struct char_data* vict;
+    char_data *tch, *evil;
+    char_data* vict;
     int max_evil;
   
     if(!AWAKE(targ))
@@ -913,9 +917,7 @@ int cityguard(struct char_data* targ, struct char_data *ch,
   
 	if (!check_peaceful(targ, ""))
 	{
-	    for (tch=real_roomp(targ->in_room)->people; tch;
-		 tch = tch->next_in_room) 
-	    {
+	    CHAR_IN_LIST(tch, real_roomp(targ->in_room)->people)
 		if (IS_NPC(tch) &&
 		    IsUndead(tch) &&
 		    CAN_SEE(targ, tch) &&
@@ -936,7 +938,7 @@ int cityguard(struct char_data* targ, struct char_data *ch,
 			evil = tch;
 		    }
 		}
-	    }
+	    END;
   
 	    if(evil)
 	    {
@@ -996,7 +998,7 @@ int cityguard(struct char_data* targ, struct char_data *ch,
     return FALSE;
 }
 
-int banana(struct char_data* targ, struct char_data *ch,
+int banana(char_data* targ, char_data *ch,
 	    OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if ((cmd >= 1) && (cmd <= 6) &&
@@ -1015,13 +1017,13 @@ int banana(struct char_data* targ, struct char_data *ch,
     return(FALSE);
 }
 
-int Ringwraith(struct char_data* targ,  struct char_data *ch,
+int Ringwraith(char_data* targ,  char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     char buf[256];
-    struct char_data *victim;
-    static int	howmanyrings=-1;
-    struct obj_data	*ring;
+    char_data *victim;
+    int	howmanyrings;
+    obj_data	*ring;
     struct wraith_hunt {
 	int	ringnumber;
 	int	chances;
@@ -1042,28 +1044,23 @@ int Ringwraith(struct char_data* targ,  struct char_data *ch,
     if(type != occurIdle || !AWAKE(targ) || !IS_NPC(targ))
 	return FALSE;
 
-    if (howmanyrings==-1) {	/* how many one rings are in the game? */
-	howmanyrings = 1;
-	get_obj_vis_world(targ, "999.one ring.", &howmanyrings);
-    }
+    howmanyrings = 0;
+    get_obj_vis_world(targ, "999.one ring", &howmanyrings);
   
     if (sp->extra==0) {	/* does our ringwraith have his state info? */
-	CREATE(wh, struct wraith_hunt, 1);
+	CREATE(wh, wraith_hunt, 1);
 	sp->extra = (int) wh;
 	wh->ringnumber=0;
     } else
-	wh = (struct wraith_hunt*)sp->extra; /* yuck, talk to loki about the act_ptr */
+	wh = (wraith_hunt*)sp->extra; /* yuck, talk to loki about the act_ptr */
   
     if (!wh->ringnumber) {	/* is he currently tracking a ring */
 	wh->chances=0;
-	wh->ringnumber = number(1,howmanyrings++);
+	wh->ringnumber = number(1, howmanyrings);
     }
   
-    sprintf(buf, "%d.one ring.", (int)wh->ringnumber); /* where is this ring? */
+    sprintf(buf, "%d.one ring", (int)wh->ringnumber); /* where is this ring? */
     if (NULL== (ring=get_obj_vis_world(targ, buf, NULL))) {
-	/* there aren't as many one rings in the game as we thought */
-	howmanyrings = 1;
-	get_obj_vis_world(targ, "999.one ring.", &howmanyrings);
 	wh->ringnumber = 0;
 	return FALSE;
     }
@@ -1168,10 +1165,10 @@ int Ringwraith(struct char_data* targ,  struct char_data *ch,
  *  list of room #s
  */
 
-int jugglernaut(struct char_data* targ, struct char_data *ch,
+int jugglernaut(char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct obj_data *tmp_obj;
+    obj_data* tmp_obj = 0;
     int i;
   
     if(type != occurIdle)
@@ -1186,13 +1183,11 @@ int jugglernaut(struct char_data* targ, struct char_data *ch,
 	if (IS_CARRYING_N(targ) < 1) return FALSE;
     
 	i = number(0,IS_CARRYING_N(targ));
-	for (tmp_obj = targ->carrying; tmp_obj && i > 0 ; i--) {
-	    tmp_obj = tmp_obj->next_content;
-	}
-    
-	if(!tmp_obj)
-	    return FALSE;
-	
+	OBJ_IN_LIST(tmp_obj, targ->carrying)
+	    if(--i <= 0)
+		break;
+	END;
+
 	if (number(0,6)) {
 	    if (number(0,2)) {
 		act("$n tosses $p high into the air and catches it.", TRUE, targ, tmp_obj, NULL, TO_ROOM);
@@ -1210,7 +1205,7 @@ int jugglernaut(struct char_data* targ, struct char_data *ch,
     return(FALSE);
 }
 
-int delivery_elf(struct char_data* targ, struct char_data *ch,
+int delivery_elf(char_data* targ, char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
 #define ELF_INIT     0
@@ -1254,7 +1249,8 @@ int delivery_elf(struct char_data* targ, struct char_data *ch,
 	}
 	return TRUE;
     case ELF_RESTING:
-	if(time_info.hours == 7 && real_roomp(targ->in_room)->contents)
+	if(time_info.hours == 7 &&
+	   !real_roomp(targ->in_room)->contents.empty())
 	{
 	    do_wake(targ, "", 0);
 	    do_stand(targ, "", 0);
@@ -1266,7 +1262,7 @@ int delivery_elf(struct char_data* targ, struct char_data *ch,
     case ELF_GETTING:
 	do_get(targ, "all.loaf", 0);
 	do_get(targ, "all.biscuit", 0);
-	if(targ->carrying)
+	if(!targ->carrying.empty())
 	    sp->extra = ELF_DELIVERY;
 	else
 	    goto elf_sleep;
@@ -1328,15 +1324,15 @@ int delivery_elf(struct char_data* targ, struct char_data *ch,
     return FALSE;
 }
 
-int delivery_beast(struct char_data* targ, struct char_data *ch,
+int delivery_beast(char_data* targ, char_data *ch,
 		   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct obj_data *o;
+    obj_data *o;
   
     if(type != occurIdle)
 	return(FALSE);
   
-    if (time_info.hours == 6 && targ->carrying) {
+    if (time_info.hours == 6 && !targ->carrying.empty()) {
 	if(GET_POS(targ) == POSITION_SLEEPING)
 	    do_wake(targ, "", 0);
 	else
@@ -1363,11 +1359,11 @@ int delivery_beast(struct char_data* targ, struct char_data *ch,
 /*
  * ABYSS Special Procs
  */
-int Keftab(struct char_data* targ, struct char_data *ch,
+int Keftab(char_data* targ, char_data *ch,
 	   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int found = FALSE, targ_item;
-    struct char_data *i;
+    char_data *i;
   
     if(type != occurIdle)
 	return FALSE;
@@ -1376,7 +1372,7 @@ int Keftab(struct char_data* targ, struct char_data *ch,
 	/* find a victim */
     
 	found = FALSE;
-	EACH_CHARACTER(iter, i)
+	EACH_CHARACTER(i)
 	{
 	    if (!IS_NPC(targ))
 	    {
@@ -1393,7 +1389,7 @@ int Keftab(struct char_data* targ, struct char_data *ch,
 		}
 	    }
 	}
-	END_AITER(iter);
+	END;
     } else {
     
 	/* check to make sure that the victim still has an item */
@@ -1412,7 +1408,7 @@ int Keftab(struct char_data* targ, struct char_data *ch,
     return found;
 }
 
-int StormGiant(struct char_data* targ, struct char_data *ch,
+int StormGiant(char_data* targ, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if (IS_PC(targ))
@@ -1459,7 +1455,7 @@ int StormGiant(struct char_data* targ, struct char_data *ch,
 #define NTMSUSP     14
 #define NTM_FIX     15
 
-int NewThalosMayor(struct char_data* targ, struct char_data *ch,
+int NewThalosMayor(char_data* targ, char_data *ch,
 		   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if(type != occurIdle || !AWAKE(targ)) 
@@ -1618,11 +1614,11 @@ int NewThalosMayor(struct char_data* targ, struct char_data *ch,
     return FALSE;
 }
 
-int SultanGuard(struct char_data* targ, struct char_data *ch,
+int SultanGuard(char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *tch, *evil;
-    struct char_data* vict;
+    char_data *tch, *evil;
+    char_data* vict;
     int max_evil;
   
     if(!AWAKE(targ))
@@ -1651,7 +1647,7 @@ int SultanGuard(struct char_data* targ, struct char_data *ch,
 	if (check_peaceful(targ, ""))
 	    return FALSE;
   
-	for (tch=real_roomp(targ->in_room)->people; tch; tch = tch->next_in_room) {
+	CHAR_IN_LIST(tch, real_roomp(targ->in_room)->people)
 	    if(IS_SET(tch->flags, PLR_PKILLER))
 	    {
 		if(!check_soundproof(targ))
@@ -1668,7 +1664,7 @@ int SultanGuard(struct char_data* targ, struct char_data *ch,
 		    evil = tch;
 		}
 	    }
-	}
+	END;
   
 	if (evil && (GET_ALIGNMENT(FindChar(evil->fighting)) >= 0))
 	{
@@ -1687,10 +1683,10 @@ int SultanGuard(struct char_data* targ, struct char_data *ch,
 
 /******************Mordilnia citizens************************************/
 
-int MordGuard(struct char_data* targ, struct char_data *ch,
+int MordGuard(char_data* targ, char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *tch, *evil;
+    char_data *tch, *evil;
     int max_evil;
   
     if(!AWAKE(targ))
@@ -1719,7 +1715,7 @@ int MordGuard(struct char_data* targ, struct char_data *ch,
 	if (check_peaceful(targ, ""))
 	    break;
   
-	for (tch=real_roomp(targ->in_room)->people; tch; tch = tch->next_in_room) {
+	CHAR_IN_LIST(tch, real_roomp(targ->in_room)->people)
 	    if(IS_SET(tch->flags, PLR_PKILLER))
 	    {
 		if(!check_soundproof(targ))
@@ -1735,7 +1731,7 @@ int MordGuard(struct char_data* targ, struct char_data *ch,
 		    evil = tch;
 		}
 	    }
-	}
+	END;
   
 	if (evil && (GET_ALIGNMENT(FindChar(evil->fighting)) >= 0)) {
 	    if (!check_soundproof(targ)) {
@@ -1751,7 +1747,7 @@ int MordGuard(struct char_data* targ, struct char_data *ch,
 }
 
 /* gypsy village mobs */
-int StatTeller(struct char_data* targ, struct char_data *ch,
+int StatTeller(char_data* targ, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int choice;
@@ -1825,9 +1821,9 @@ int StatTeller(struct char_data* targ, struct char_data *ch,
 }
 
 /* utility for thrower */
-int ThrowChar(struct char_data *ch, struct char_data *v, int dir)
+int ThrowChar(char_data *ch, char_data *v, int dir)
 {
-    struct room_data *rp;
+    room_data *rp;
     int or;
 
     rp = real_roomp(v->in_room);
@@ -1852,7 +1848,7 @@ int ThrowChar(struct char_data *ch, struct char_data *v, int dir)
     return FALSE;
 }
 
-int ThrowerMob(struct char_data* targ, struct char_data *ch,
+int ThrowerMob(char_data* targ, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     /*
@@ -1888,8 +1884,8 @@ int ThrowerMob(struct char_data* targ, struct char_data *ch,
 #ifdef LATTIMORE
 /* utilities used by lattimore */
 /* Returns the index to the dude who did it */
-int affect_status(struct memory *mem, struct char_data *ch,
-		  struct char_data *t, int aff_status)
+int affect_status(memory *mem, char_data *ch,
+		  char_data *t, int aff_status)
 {
     int i;
 
@@ -1927,7 +1923,7 @@ char *lattimore_descs[] = {
     "An orc is traveling down the corridor at high speed.\n\r"
     };
 
-int lattimore(struct char_data* targ, struct char_data *ch,
+int lattimore(char_data* targ, char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
 #define Lattimore_Initialize  0
@@ -1939,9 +1935,9 @@ int lattimore(struct char_data* targ, struct char_data *ch,
 #define Lattimore_Sleeping    6
 #define Lattimore_Run         7
 #define Lattimore_Item        8
-    struct memory *mem;
-    struct char_data *t;
-    struct obj_data *obj = 0;
+    memory *mem;
+    char_data *t;
+    obj_data *obj = 0;
 
     switch(type)
     {
@@ -1953,11 +1949,11 @@ int lattimore(struct char_data* targ, struct char_data *ch,
     case occurIdle:
 	if (!targ->hunt_info) {
 	    if(!sp->extra) {
-		CREATE(mem, struct memory, 1);
+		CREATE(mem, memory, 1);
 		mem->pointer = mem->c = mem->index = 0;
 		sp->extra = (int) mem;
 	    }
-	    else mem = (struct memory *) sp->extra;
+	    else mem = (memory *) sp->extra;
 
 	    if (targ->master) {
 		mem->pointer = 0;
@@ -1966,7 +1962,7 @@ int lattimore(struct char_data* targ, struct char_data *ch,
 	    if(!AWAKE(targ)) return(FALSE);
     
 	    if (targ->fighting) {
-		struct char_data*	vict = FindChar(targ->fighting);
+		char_data*	vict = FindChar(targ->fighting);
 	    
 		if(!IS_MOB(vict) && CAN_SEE(targ,vict))
 		    affect_status(mem, targ, vict, -5);
@@ -2221,14 +2217,14 @@ int lattimore(struct char_data* targ, struct char_data *ch,
     case occurReceive:
 	if(!sp->extra) 
 	{
-	    CREATE(mem, struct memory, 1);
+	    CREATE(mem, memory, 1);
 	    sp->extra = (int) mem;
 	    mem->pointer = mem->c = mem->index = 0;
 	}
 	else
-	    mem = (struct memory *) sp->extra;
+	    mem = (memory *) sp->extra;
 
-	obj = (struct obj_data*) cmd;
+	obj = (obj_data*) cmd;
 	
 	switch(obj->type_flag) {
 	    
@@ -2298,10 +2294,10 @@ int lattimore(struct char_data* targ, struct char_data *ch,
 }
 #endif
 
-int trapper(struct char_data* targ, struct char_data *ch,
+int trapper(char_data* targ, char_data *ch,
 	    OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *tch = 0;
+    char_data *tch = 0;
 
     if (!AWAKE(targ))
 	return (FALSE);
@@ -2310,13 +2306,14 @@ int trapper(struct char_data* targ, struct char_data *ch,
     {
     case occurIdle:
 	// attack anybody walking on us
-	for (tch=real_roomp(targ->in_room)->people;tch;tch=tch->next_in_room)
+	CHAR_IN_LIST(tch, real_roomp(targ->in_room)->people)
 	    if(targ != tch && !IS_IMMORTAL(tch) &&
 	       !IS_AFFECTED(tch,AFF_FLYING)) 
 	    {
 		set_fighting(targ,tch);
 		return(TRUE);
 	    }
+	END;
 	return FALSE;
 	
     case occurCombat:
@@ -2364,11 +2361,11 @@ int trapper(struct char_data* targ, struct char_data *ch,
     return FALSE;
 }
 
-int trogcook(struct char_data* targ, struct char_data *ch,
+int trogcook(char_data* targ, char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *tch;
-    struct obj_data *corpse;
+    char_data *tch;
+    obj_data *corpse;
     char buf[MAX_INPUT_LENGTH];
 
     if (!AWAKE(targ)) return (FALSE);
@@ -2376,7 +2373,7 @@ int trogcook(struct char_data* targ, struct char_data *ch,
     if(type != occurIdle)
 	return FALSE;
 	
-    for (tch=real_roomp(targ->in_room)->people; tch; tch = tch->next_in_room)
+    CHAR_IN_LIST(tch, real_roomp(targ->in_room)->people)
 	if(IS_NPC(tch) && IsAnimal(tch) && CAN_SEE(targ, tch)) 
 	{
 	    if (!check_soundproof(targ))
@@ -2385,7 +2382,8 @@ int trogcook(struct char_data* targ, struct char_data *ch,
 	    hit(targ, tch, TYPE_UNDEFINED);
 	    return (TRUE);
 	}
-  
+    END;
+
     corpse = get_obj_in_list_vis(targ,"corpse",
 				 real_roomp(targ->in_room)->contents);
     if (corpse)
@@ -2401,10 +2399,10 @@ int trogcook(struct char_data* targ, struct char_data *ch,
 }
 
 #ifdef TROG_SHAMAN
-int shaman(struct char_data* targ, struct char_data *ch,
+int shaman(char_data* targ, char_data *ch,
 	   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *god, *tch;
+    char_data *god, *tch;
   
     if((type == occurCombat || type == occurIdle) &&
        AWAKE(targ) &&
@@ -2434,11 +2432,11 @@ int shaman(struct char_data* targ, struct char_data *ch,
     return FALSE;
 }
 
-int golgar(struct char_data* targ, struct char_data *ch,
+int golgar(char_data* targ, char_data *ch,
 	   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *shaman, *tch;
-    struct char_data* vict;
+    char_data *shaman, *tch;
+    char_data* vict;
     
     if(type == occurIdle)
     {
@@ -2485,10 +2483,10 @@ int golgar(struct char_data* targ, struct char_data *ch,
 }
 #endif
 
-int troguard(struct char_data* targ, struct char_data *ch,
+int troguard(char_data* targ, char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *tch, *good;
+    char_data *tch, *good;
     int max_good;
   
     if (!AWAKE(targ))
@@ -2510,14 +2508,15 @@ int troguard(struct char_data* targ, struct char_data *ch,
 	max_good = -1001;
 	good = 0;
   
-	for (tch=real_roomp(targ->in_room)->people; tch; tch = tch->next_in_room)
+	CHAR_IN_LIST(tch, real_roomp(targ->in_room)->people)
 	    if ((GET_ALIGNMENT(tch) > max_good) && !IS_IMMORTAL(tch) &&
 		(!IS_NPC(tch) || (IS_NPC(tch) && (GET_RACE(tch) != RACE_TROGLODYTE))))
 	    {
 		max_good = GET_ALIGNMENT(tch);
 		good = tch;
 	    }
-  
+	END;
+
 	if (check_peaceful(targ, ""))
 	    return FALSE;
   
@@ -2534,12 +2533,12 @@ int troguard(struct char_data* targ, struct char_data *ch,
 }
 
 #ifdef TROG_SHAMAN
-int keystone(struct char_data* targ, struct char_data *ch,
+int keystone(char_data* targ, char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     /* Must be a unique identifier for this mob type, or we lose */
 				  
-    struct char_data *ghost, *master, *vict;
+    char_data *ghost, *master, *vict;
     int i;
 				  
     if (!AWAKE(targ)) return(FALSE);
@@ -2590,12 +2589,12 @@ int keystone(struct char_data* targ, struct char_data *ch,
     return(FALSE);
 }
 
-int ghostsoldier(struct char_data* targ, struct char_data *ch,
+int ghostsoldier(char_data* targ, char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *tch, *good, *master;
+    char_data *tch, *good, *master;
     int max_good;
-    struct char_data* vict;
+    char_data* vict;
     
     if(time_info.hours > 4 && time_info.hours < 22) {
 	act("$n slowly fades out of existence.", FALSE, targ, 0, 0, TO_ROOM);
@@ -2658,27 +2657,24 @@ int ghostsoldier(struct char_data* targ, struct char_data *ch,
 /*** new and updated mob procs by bjh ***/
 /****************************************/
 
-int lone_troll (struct char_data* targ, struct char_data *ch,
+int lone_troll (char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct obj_data *i, *temp, *next_obj, *next_r_obj;
-   
+    obj_data *i, *temp, *next_obj, *next_r_obj;
+    room_data* rp;
+
     if (type != occurIdle || !AWAKE(targ))
 	return(FALSE);
 
     /*** go through contents of room ***/   
-    for (i=real_roomp(targ->in_room)->contents; i; i=next_r_obj) {
-	next_r_obj=i->next_content;
-
+    rp = real_roomp(targ->in_room);
+    OBJ_IN_LIST(i, rp->contents)
 	/*** check for a corpse ***/
 	if (GET_ITEM_TYPE(i)==ITEM_CONTAINER && i->value[3]) {
 	    act("$n plunders a corpse and then hungrily devours it!",
 		FALSE, targ, 0, 0, TO_ROOM);
 
-	    /*** go through items contained in the corpse ***/
-	    for (temp=i->contains; temp; temp=next_obj) {
-		next_obj=temp->next_content;
-
+	    OBJ_IN_LIST(temp, i->contains)
 		/*** take item from corpse if possible ***/
 		if (IS_SET(temp->wear_flags, ITEM_TAKE)) {
 		    obj_from_obj(temp);
@@ -2694,16 +2690,18 @@ int lone_troll (struct char_data* targ, struct char_data *ch,
 		    obj_from_obj(temp);
 		    obj_to_room(temp,targ->in_room);
 		}
-	    }
+	    END;
+
 	    /*** destroy the corpse ***/
 	    extract_obj(i);
 	    return(TRUE);
 	}
-    }
+    END;
+
     return(FALSE);
 }
 
-int tyrsis_magician (struct char_data* targ, struct char_data *ch,
+int tyrsis_magician (char_data* targ, char_data *ch,
 		     OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if(type == occurCombat &&
@@ -2717,10 +2715,10 @@ int tyrsis_magician (struct char_data* targ, struct char_data *ch,
     return FALSE;
 }
 
-int snake(struct char_data* targ, struct char_data *ch,
+int snake(char_data* targ, char_data *ch,
 	  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *vict;
+    char_data *vict;
 
     if (IS_PC(targ))
 	return (FALSE);
@@ -2743,7 +2741,7 @@ int snake(struct char_data* targ, struct char_data *ch,
     return (TRUE);
 }
 
-int blink(struct char_data* targ,  struct char_data *ch,
+int blink(char_data* targ,  char_data *ch,
 	  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if (IS_PC(targ))
@@ -2767,10 +2765,10 @@ int blink(struct char_data* targ,  struct char_data *ch,
     return(FALSE);
 }
 
-int ghoul(struct char_data* targ, struct char_data *ch,
+int ghoul(char_data* targ, char_data *ch,
 	  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *vict;
+    char_data *vict;
  
     if (IS_PC(targ))
 	return (FALSE);
@@ -2799,10 +2797,10 @@ int ghoul(struct char_data* targ, struct char_data *ch,
 	return FALSE;
 }
 
-int CarrionCrawler(struct char_data* targ, struct char_data *ch,
+int CarrionCrawler(char_data* targ, char_data *ch,
 		   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *vict;
+    char_data *vict;
   
     if (type != occurCombat || !AWAKE(targ) ||
 	!targ->fighting || type != occurFume)
@@ -2831,10 +2829,10 @@ int CarrionCrawler(struct char_data* targ, struct char_data *ch,
 	return FALSE;
 }
 
-int vampire(struct char_data* targ, struct char_data *ch,
+int vampire(char_data* targ, char_data *ch,
 	    OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *vict;
+    char_data *vict;
 
     if (IS_PC(targ))
 	return (FALSE);
@@ -2858,10 +2856,10 @@ int vampire(struct char_data* targ, struct char_data *ch,
     return (TRUE);
 }
 
-int wraith(struct char_data* targ, struct char_data *ch,
+int wraith(char_data* targ, char_data *ch,
 	   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *vict;
+    char_data *vict;
 
     if (IS_PC(targ))
 	return (FALSE);
@@ -2885,7 +2883,7 @@ int wraith(struct char_data* targ, struct char_data *ch,
     return (TRUE);
 }
 
-int shadow(struct char_data* targ, struct char_data *ch,
+int shadow(char_data* targ, char_data *ch,
 	   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {	
     if (IS_PC(targ))
@@ -2907,7 +2905,7 @@ int shadow(struct char_data* targ, struct char_data *ch,
     return (TRUE);
 }
 
-int coldcaster(struct char_data* targ, struct char_data *ch,
+int coldcaster(char_data* targ, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int spell_list[]={SPELL_CHILL_TOUCH, SPELL_FROST_CLOUD, 0};
@@ -2919,7 +2917,7 @@ int coldcaster(struct char_data* targ, struct char_data *ch,
 	return FALSE;
 }
 
-int firecaster(struct char_data* targ, struct char_data *ch,
+int firecaster(char_data* targ, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int spell_list[]={SPELL_BURNING_HANDS, SPELL_FIRE_WIND, SPELL_FLAMESTRIKE,
@@ -2932,7 +2930,7 @@ int firecaster(struct char_data* targ, struct char_data *ch,
 	return FALSE;
 }
 
-int eleccaster(struct char_data* targ, struct char_data *ch,
+int eleccaster(char_data* targ, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int spell_list[]={SPELL_SHOCKING_GRASP, SPELL_ELECTROCUTE,
@@ -2945,10 +2943,10 @@ int eleccaster(struct char_data* targ, struct char_data *ch,
 	return FALSE;
 }
 
-int web_slinger(struct char_data* targ, struct char_data *ch,
+int web_slinger(char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *vict;
+    char_data *vict;
 
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
 	return(FALSE);
@@ -2973,7 +2971,7 @@ int web_slinger(struct char_data* targ, struct char_data *ch,
 
 /*** uses psi mindblast skill ***/
 
-int mindflayer(struct char_data* targ, struct char_data *ch,
+int mindflayer(char_data* targ, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int real_mana, flag=FALSE;
@@ -3015,10 +3013,10 @@ int mindflayer(struct char_data* targ, struct char_data *ch,
      the routine processes all the chars in the room and sets the guard to
      attack the most evil aligned pc or npc. ***/ 
 
-int attack_evil (struct char_data* targ, struct char_data *ch,
+int attack_evil (char_data* targ, char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data *tempch, *evilch;
+    char_data *tempch, *evilch;
     int evil_align=-350;
 
     /*** do nothing if asleep or fighting ***/
@@ -3027,9 +3025,7 @@ int attack_evil (struct char_data* targ, struct char_data *ch,
    
     /*** find the most evil pc or npc in the room (except for gods :) ***/
     evilch=NULL;
-    for (tempch=real_roomp(targ->in_room)->people; tempch;
-	 tempch=tempch->next_in_room)
-    {
+    CHAR_IN_LIST(tempch, real_roomp(targ->in_room)->people)
 	if(IS_SET(tempch->flags, PLR_PKILLER))
 	{
 	    if(!check_soundproof(targ))
@@ -3061,7 +3057,7 @@ int attack_evil (struct char_data* targ, struct char_data *ch,
 	    evil_align=GET_ALIGNMENT(tempch); 
 	    evilch=tempch;
 	}
-    }
+    END;
    
     /*** if we found an evil pc or npc then attack it ***/
     if (evilch && (!check_peaceful(targ,""))) {
@@ -3082,21 +3078,18 @@ int attack_evil (struct char_data* targ, struct char_data *ch,
     return (FALSE);
 }
 
-int possession_mob (struct char_data* targ, struct char_data *ch,
+int possession_mob (char_data* targ, char_data *ch,
 		    OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data*	tempch;
-    struct char_data*	vict = NULL;
+    char_data*	tempch;
+    char_data*	vict = NULL;
 
     switch(type)
     {
     case occurIdle:
 	// possession zombies can't abide the presence of other
 	//  undead, rather jealous chaps you might say...
-	for(tempch = real_roomp(targ->in_room)->people ; 
-	    tempch && !vict;
-	    tempch = tempch->next_in_room)
-	{
+	CHAR_IN_LIST(tempch, real_roomp(targ->in_room)->people)
 	    if(targ != tempch && 
 	       tempch->race == RACE_UNDEAD &&
 	       !IS_IMMORTAL(tempch) &&
@@ -3105,7 +3098,7 @@ int possession_mob (struct char_data* targ, struct char_data *ch,
 		vict = tempch;
 		break;
 	    }
-	}
+	END;
 	break;
 
     case occurCombat:
@@ -3133,12 +3126,12 @@ int possession_mob (struct char_data* targ, struct char_data *ch,
     return (TRUE);
 }
 
-int wild_undead(struct char_data* targ, struct char_data *ch,
+int wild_undead(char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct char_data*	tempch;
-    struct char_data*	vict = NULL;
-    struct char_data*	boss = NULL;
+    char_data*	tempch;
+    char_data*	vict = NULL;
+    char_data*	boss = NULL;
     int		      	boss_level = GET_MAX_LEVEL(targ) - 1;
 
     switch(type)
@@ -3147,10 +3140,7 @@ int wild_undead(struct char_data* targ, struct char_data *ch,
 	// search the room for both the highest level
 	//  similar undead in the room and the first
 	//  player.
-	for(tempch = real_roomp(targ->in_room)->people ; 
-	    tempch ;
-	    tempch = tempch->next_in_room)
-	{
+	CHAR_IN_LIST(tempch, real_roomp(targ->in_room)->people)
 	    if(CAN_SEE(targ, tempch) &&
 	       !IS_SET(tempch->flags, PLR_NOHASSLE))
 	    {
@@ -3167,7 +3157,7 @@ int wild_undead(struct char_data* targ, struct char_data *ch,
 		    vict = tempch;
 		}
 	    }
-	}
+	END;
 
 	// if we found somebody to be a boss and it isn't
 	//  and we aren't already following them, then
@@ -3215,7 +3205,7 @@ int wild_undead(struct char_data* targ, struct char_data *ch,
     return (TRUE);
 }
 
-int fire_elemental(struct char_data* targ, struct char_data *ch,
+int fire_elemental(char_data* targ, char_data *ch,
 		   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
@@ -3237,7 +3227,7 @@ int fire_elemental(struct char_data* targ, struct char_data *ch,
     return (TRUE);
 }
 
-int water_elemental(struct char_data* targ, struct char_data *ch,
+int water_elemental(char_data* targ, char_data *ch,
 		    OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
@@ -3259,7 +3249,7 @@ int water_elemental(struct char_data* targ, struct char_data *ch,
     return (TRUE);
 }
 
-int air_elemental(struct char_data* targ, struct char_data *ch,
+int air_elemental(char_data* targ, char_data *ch,
 		  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
@@ -3281,7 +3271,7 @@ int air_elemental(struct char_data* targ, struct char_data *ch,
     return (TRUE);
 }
 
-int earth_elemental(struct char_data* targ, struct char_data *ch,
+int earth_elemental(char_data* targ, char_data *ch,
 		    OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
@@ -3304,11 +3294,11 @@ int earth_elemental(struct char_data* targ, struct char_data *ch,
     return (TRUE);
 }
 
-int bounty_hunter(struct char_data* targ, struct char_data* ch,
+int bounty_hunter(char_data* targ, char_data* ch,
 		  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct descriptor_data *i;
-    struct char_data *found;
+    descriptor_data *i;
+    char_data *found;
     int level, my_lev = GET_MAX_LEVEL(targ);
   
     if(type != occurIdle || targ->fighting)
@@ -3326,9 +3316,9 @@ int bounty_hunter(struct char_data* targ, struct char_data* ch,
 	found = NULL;
 	level = 0;
 	
-	EACH_DESCRIPTOR(iter, i)
+	EACH_DESCRIPTOR(i)
 	{
-	    struct char_data*	ch = NULL;
+	    char_data*	ch = NULL;
 	    
 	    if(i->connected == CON_PLAYING && 
 	       (ch = i->character) &&
@@ -3347,7 +3337,7 @@ int bounty_hunter(struct char_data* targ, struct char_data* ch,
 		}
 	    }
 	}
-	END_ITER(iter);
+	END;
 	
 	if(targ->hunt_info)
 	    return TRUE;
@@ -3369,7 +3359,7 @@ int bounty_hunter(struct char_data* targ, struct char_data* ch,
     return FALSE;
 }
 
-int liquid_proc(struct char_data* targ, struct char_data *ch,
+int liquid_proc(char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static int legal[]=
@@ -3444,7 +3434,7 @@ int liquid_proc(struct char_data* targ, struct char_data *ch,
     return (TRUE);
 }
 
-int cocoon_proc(struct char_data* targ, struct char_data *ch,
+int cocoon_proc(char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static int legal[]=
@@ -3517,12 +3507,12 @@ int cocoon_proc(struct char_data* targ, struct char_data *ch,
     return (TRUE);
 }
 
-int mob_hero_ring(struct char_data* targ, struct char_data *ch,
+int mob_hero_ring(char_data* targ, char_data *ch,
 		  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int action=0;
     int rl,i;
-    struct obj_data *ring, *obj;
+    obj_data *ring, *obj;
     char buf[MAX_STRING_LENGTH];
 
     if(type != occurCommand || cmd != 98)
@@ -3583,7 +3573,7 @@ int mob_hero_ring(struct char_data* targ, struct char_data *ch,
     return(TRUE);
 }
 
-int herohunter_go(struct char_data *ch,int rnum)
+int herohunter_go(char_data *ch,int rnum)
 {
     unsigned long rmflags;
 
@@ -3604,8 +3594,8 @@ int herohunter_go(struct char_data *ch,int rnum)
     }
 }
 
-int herohunter_take(struct char_data *ch,
-		    struct obj_data *obj, struct char_data *victim)
+int herohunter_take(char_data *ch,
+		    obj_data *obj, char_data *victim)
 {
     if((!obj)||(!ch)||(!victim))
 	return(FALSE);
@@ -3622,15 +3612,15 @@ int herohunter_take(struct char_data *ch,
 }
 
 
-int herohunter(struct char_data* targ, struct char_data *ch,
+int herohunter(char_data* targ, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     char buf[256];
-    struct char_data *victim;
+    char_data *victim;
     int i;
     static int nr=-1;
     static int	howmanyrings=-1;
-    struct obj_data	*ring=NULL;
+    obj_data	*ring=NULL;
     struct wraith_hunt {
 	int	ringnumber;
 	int	chances;
@@ -3664,11 +3654,11 @@ int herohunter(struct char_data* targ, struct char_data *ch,
   
 	/* does our ringwraith have his state info? */
 	if (sp->extra==0) {	
-	    CREATE(wh, struct wraith_hunt, 1);
+	    CREATE(wh, wraith_hunt, 1);
 	    sp->extra = (int) wh;
 	    wh->ringnumber=0;
 	} else
-	    wh = (struct wraith_hunt*)sp->extra;
+	    wh = (wraith_hunt*)sp->extra;
 	/* yuck, talk to loki about the act_ptr */
 
 	/* how many hero rings are in the game? */
@@ -3832,7 +3822,7 @@ int herohunter(struct char_data* targ, struct char_data *ch,
 }
 
 
-int lag_monster(struct char_data* targ, struct char_data *ch,
+int lag_monster(char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
 
@@ -3842,11 +3832,11 @@ int lag_monster(struct char_data* targ, struct char_data *ch,
     return(FALSE);
 }
 
-int sugar_plum(struct char_data* targ, struct char_data *ch,
+int sugar_plum(char_data* targ, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    struct room_data*	rp;
-    struct char_data*	bard;
+    room_data*	rp;
+    char_data*	bard;
     
     switch(type)
     {
@@ -3883,7 +3873,7 @@ int sugar_plum(struct char_data* targ, struct char_data *ch,
     return FALSE;
 }
 
-int punching_bag(struct char_data* targ, struct char_data *ch,
+int punching_bag(char_data* targ, char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     char	buf[MAX_STRING_LENGTH];
@@ -3958,7 +3948,7 @@ int pawn_owner (char_data* owner, char_data *ch,
 	    return TRUE;
 	}
 
-	if (obj->contains)
+	if (!obj->contains.empty())
 	{
 	    sprintf(buf,
 		    "%s Perhaps you would like to empty it before selling it?",
@@ -4010,7 +4000,7 @@ int pawn_owner (char_data* owner, char_data *ch,
 	    return TRUE;
 	}
 
-	if (obj->contains)
+	if (!obj->contains.empty())
 	{
 	    sprintf(buf,
 		    "%s Perhaps you would like to empty it before selling it?",
@@ -4057,7 +4047,7 @@ int pawn_owner (char_data* owner, char_data *ch,
     return TRUE;
 }
 
-int SpellCost(struct char_data* ch, spell_info* spell)
+int SpellCost(char_data* ch, spell_info* spell)
 {
     int i;
     int cost = 100;
@@ -4075,7 +4065,7 @@ int SpellCost(struct char_data* ch, spell_info* spell)
     return cost * cost * 500;
 }
 
-int caster_for_hire(struct char_data* targ, struct char_data *ch,
+int caster_for_hire(char_data* targ, char_data *ch,
 		    OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     spell_info*		info;
@@ -4146,7 +4136,7 @@ int caster_for_hire(struct char_data* targ, struct char_data *ch,
     return TRUE;
 }
 
-int death_knell(struct char_data* targ, struct char_data *ch,
+int death_knell(char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     switch(type)

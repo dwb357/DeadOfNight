@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/09/29 02:37:45 $
-#  $Revision: 1.64 $
+#  $Date: 1998/10/16 04:55:03 $
+#  $Revision: 1.65 $
 #
 
 #
@@ -46,7 +46,6 @@ DB_C = \
 	config.cc \
 	Opinion.cc \
 	actor.cc \
-	array.cc \
 	constants.cc \
 	db.mobile.cc \
 	db.object.cc \
@@ -56,9 +55,7 @@ DB_C = \
 	db.utility.cc \
 	db.world.cc \
 	handler.cc \
-	hash.cc \
 	limits.cc \
-	list.cc \
 	memory.cc \
 	multiclass.cc \
 	ringlog.cc \
@@ -166,7 +163,6 @@ FILES_h = \
 	act.h \
 	actor.h \
 	area.h \
-	array.h \
 	board.h \
 	casino.h \
 	channels.h \
@@ -184,12 +180,10 @@ FILES_h = \
 	fight.h \
 	find.h \
 	handler.h \
-	hash.h \
 	heap.h \
 	hero.h \
 	interp.h \
 	regen.h \
-	list.h \
 	magicutils.h \
 	mobact.h \
 	modify.h \

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Date: 1996/11/30 06:01:59 $
+*  $Revision: 1.3 $
 */
 
 /*
@@ -28,22 +28,23 @@ void MakeNoise(int room, char *local_snd, char *distant_snd)
     rp = real_roomp(room);
     
     if (rp) {
-	for (ch = rp->people; ch; ch = ch->next_in_room) {
+	CHAR_IN_LIST(ch, rp->people)
 	    if (!IS_NPC(ch) &&
 		!IS_AFFECTED(ch, AFF_SILENCE) &&
 		(GET_POS(ch) > POSITION_SLEEPING)) {
 		send_to_char(local_snd, ch);
 	    }
-	}
+	END;
+
 	for (door = 0; door <= 5; door++) {
 	    if (rp->dir_option[door] &&
 		(orp = real_roomp(rp->dir_option[door]->to_room)) ) {
-		for (ch = orp->people; ch; ch = ch->next_in_room) {
+		CHAR_IN_LIST(ch, orp->people)
 		    if (IS_PC(ch) && !IS_AFFECTED(ch, AFF_SILENCE) &&
 			(GET_POS(ch) > POSITION_SLEEPING)) {
 			send_to_char(distant_snd, ch);
 		    }
-		}
+		END;
 	    }
 	}
     }

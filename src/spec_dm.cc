@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:38 $
-*  $Revision: 1.10 $
+*  $Author: dwb $
+*  $Date: 1998/02/02 08:09:06 $
+*  $Revision: 1.11 $
  */
 
 #include "config.h"
@@ -517,13 +517,13 @@ static int dm_pick_item(dm_info* info)
   start = number(0, info->obj_count - 1);
 
 #if 1
-  EACH_OBJECT(o_iter, obj)
+  EACH_OBJECT(obj)
   {
     if(obj->item_number >= 0)
       map[obj->item_number / BITS_PER_LONG] |=
 	1 << obj->item_number % BITS_PER_LONG;
   }
-  END_AITER(o_iter);
+  END;
 
   for(idx = start ; ; )
   {

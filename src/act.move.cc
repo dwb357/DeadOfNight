@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/23 22:30:02 $
-*  $Revision: 1.46 $
+*  $Date: 1998/10/05 03:57:05 $
+*  $Revision: 1.47 $
  ************************************************************************* */
 
 #include "config.h"
@@ -247,11 +247,16 @@ int RawMove(struct char_data *ch, int dir)
 	    }
 	    else if(!IS_AFFECTED(ch, AFF_FLYING))
 	    {
+		obj_data* obj;
+
 		has_boat = FALSE;
 		/* See if char is carrying a boat */
-		for (obj=ch->carrying; obj; obj=obj->next_content)
+		
+		OBJ_IN_LIST(obj, ch->carrying)
 		    if (obj->type_flag == ITEM_BOAT)
 			has_boat = TRUE;
+		END;
+
 		if (!has_boat && !IS_AFFECTED(ch, AFF_WATERBREATH))
 		{
 		    send_to_char("You need a boat to go there.\n\r", ch);
@@ -427,34 +432,32 @@ void MoveGroup( struct char_data *ch, int dir)
     was_in = ch->in_room;
     if (RawMove(ch, dir)) {	/* no error */
 	DisplayOneMove(ch, dir, was_in);
-	if (ch->followers) {
+	if (!ch->followers.empty()) {
 	    heap_top = 0;
-	    EACH_FOLLOWER(iter, dude, ch) 
+	    CHAR_IN_LIST(dude, ch->followers)
+		/*
+		 *  compose a list of followers, w/heaping
+		 */
+		if (was_in == dude->in_room &&
+		    GET_POS(dude) >= POSITION_STANDING &&
+		    !dude->fighting &&
+		    !IS_SET(dude->mob_act, ACT_TRAILING))
 		{
-		    /*
-		     *  compose a list of followers, w/heaping
-		     */
-		    if (was_in == dude->in_room &&
-			GET_POS(dude) >= POSITION_STANDING &&
-			!dude->fighting &&
-			!IS_SET(dude->mob_act, ACT_TRAILING))
-		    {
-			hide_test(dude, 0);
-			act("You follow $N.", FALSE, dude, 0, ch, TO_CHAR);
+		    hide_test(dude, 0);
+		    act("You follow $N.", FALSE, dude, 0, ch, TO_CHAR);
       
-			if (dude->followers) {
-			    MoveGroup(dude, dir);
-			} else {
-			    if (RawMove(dude, dir) &&
-				!AddToCharHeap(heap_ptr, &heap_top,
-					       heap_tot, dude))
-			    {
-				DisplayOneMove(dude, dir, was_in);
-			    }
+		    if (!dude->followers.empty()) {
+			MoveGroup(dude, dir);
+		    } else {
+			if (RawMove(dude, dir) &&
+			    !AddToCharHeap(heap_ptr, &heap_top,
+					   heap_tot, dude))
+			{
+			    DisplayOneMove(dude, dir, was_in);
 			}
 		    }
 		}
-	    END_AITER(iter);
+	    END;
 
 	    /*
 	     *  now, print out the heaped display message
@@ -468,29 +471,27 @@ void MoveGroup( struct char_data *ch, int dir)
 	    }
 
 	    // drag along the trailers
-	    EACH_FOLLOWER(iter, dude, ch)
-		{
-		    room_data*	rp;
+	    CHAR_IN_LIST(dude, ch->followers) {
+		room_data*	rp;
 
-		    if(IS_SET(dude->mob_act, ACT_TRAILING) &&
-		       !dude->fighting &&
-		       !IS_SET(dude->mob_act, ACT_IMMOBILE) &&
-		       (dude->in_room != ch->in_room) &&
-		       (rp = real_roomp(dude->in_room)))
+		if(IS_SET(dude->mob_act, ACT_TRAILING) &&
+		   !dude->fighting &&
+		   !IS_SET(dude->mob_act, ACT_IMMOBILE) &&
+		   (dude->in_room != ch->in_room) &&
+		   (rp = real_roomp(dude->in_room)))
+		{
+		    for(i = 0 ; i < 6 ; ++i)
 		    {
-			for(i = 0 ; i < 6 ; ++i)
+			room_direction_data* exit = EXIT(rp, i);
+			if(exit && exit->to_room == was_in)
 			{
-			    room_direction_data* exit = EXIT(rp, i);
-			    if(exit && exit->to_room == was_in)
-			    {
-				send_to_char("You trail your prey.\n\r", dude);
-				MoveGroup(dude, i);
-				break;
-			    }
+			    send_to_char("You trail your prey.\n\r", dude);
+			    MoveGroup(dude, i);
+			    break;
 			}
 		    }
 		}
-	    END_AITER(iter);
+	    } END;
 	}
     }
 }
@@ -525,7 +526,7 @@ void do_move(struct char_data *ch, char *argument, int cmd)
    ** the move is valid, check for follower/master conflicts.
    */
   
-  if(ch->followers)
+  if(!ch->followers.empty())
       MoveGroup(ch, cmd);
   else
       MoveOne(ch, cmd);
@@ -541,8 +542,7 @@ void liquid_move(struct char_data *ch, int was_in, int dir)
   else
     flag=FALSE;
 
-  for (tmp_ch = real_roomp(was_in)->people; tmp_ch;
-    tmp_ch= tmp_ch->next_in_room) {
+  CHAR_IN_LIST(tmp_ch, real_roomp(was_in)->people)
     if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
       if (flag)
 	  print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
@@ -551,10 +551,9 @@ void liquid_move(struct char_data *ch, int was_in, int dir)
 	  print_ch(tmp_ch, "%s slithers off %s.\n\r",
 		   PERS(ch, tmp_ch), dir_desc[dir]);
     }
-  }
+  END;
 
-  for (tmp_ch = real_roomp(ch->in_room)->people; tmp_ch;
-    tmp_ch= tmp_ch->next_in_room) {
+  CHAR_IN_LIST(tmp_ch, real_roomp(ch->in_room)->people)
     if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
       if (flag)
 	  print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
@@ -563,7 +562,7 @@ void liquid_move(struct char_data *ch, int was_in, int dir)
 	  print_ch(tmp_ch, "%s slithers in %s.\n\r",
 		   PERS(ch, tmp_ch), dir_from[dir]);
     }
-  }
+  END;
 }
 
 
@@ -601,8 +600,7 @@ void DisplayMove( struct char_data *ch, int dir, int was_in, int total)
 		capitalize(ss_data(ch->short_descr)), dirs[dir]);
     }
 	      
-    for (tmp_ch = real_roomp(was_in)->people; tmp_ch; 
-	 tmp_ch= tmp_ch->next_in_room) {
+    CHAR_IN_LIST(tmp_ch, real_roomp(was_in)->people)
 	if (ch!=tmp_ch && AWAKE(tmp_ch) &&
 	    (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
 	    (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)))
@@ -614,7 +612,7 @@ void DisplayMove( struct char_data *ch, int dir, int was_in, int total)
 	    
 	    send_to_char(buf[mesg], tmp_ch);
 	}
-    }
+    END;
   
     if((mount = MOUNTED(ch)) != NULL)
     {
@@ -635,8 +633,7 @@ void DisplayMove( struct char_data *ch, int dir, int was_in, int total)
 		capitalize(ss_data(ch->short_descr)), dir_from[dir]);
     }
 	      
-    for (tmp_ch = real_roomp(ch->in_room)->people; tmp_ch; 
-	 tmp_ch = tmp_ch->next_in_room) {
+    CHAR_IN_LIST(tmp_ch, real_roomp(ch->in_room)->people)
 	if (ch!=tmp_ch && AWAKE(tmp_ch) &&
 	    (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
 	    (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)))
@@ -648,7 +645,7 @@ void DisplayMove( struct char_data *ch, int dir, int was_in, int total)
 	    
 	    send_to_char(buf[mesg], tmp_ch);
 	}
-    }
+    END;
 }
 
 int AddToCharHeap(struct char_data *heap[50], int *top, int total[50], 
@@ -712,17 +709,17 @@ void open_door(struct char_data *ch, int dir)
 	(back->to_room == ch->in_room))
     {
 	REMOVE_BIT(back->exit_info, EX_CLOSED);
-	if(rp->people)
+	if(!rp->people.empty())
 	{
-	    if (back->keyword)	
+	    if(back->keyword)	
 	    {
 		act("The $T is opened from the other side.\n\r",
-		    FALSE, rp->people, 0, fname(back->keyword),
+		    FALSE, rp->people.back(), 0, fname(back->keyword),
 		    ACT_TO_ROOM|ACT_TO_CHAR);
 	    }
 	    else
 		act("The door is opened from the other side.\n\r",
-		    FALSE, rp->people, 0, 0, ACT_TO_ROOM|ACT_TO_CHAR);
+		    FALSE, rp->people.back(), 0, 0, ACT_TO_ROOM|ACT_TO_CHAR);
 	}
     }				 
 }
@@ -980,17 +977,18 @@ void do_close(struct char_data *ch, char *argument, int cmd)
 
 int has_key(struct char_data *ch, int key)
 {
-  struct obj_data *o;
+    obj_data* obj;
+
+    OBJ_IN_LIST(obj, ch->carrying)
+	if(ObjVnum(obj) == key)
+	    return(1);
+    END;
+
+    if (ch->equipment[WEAR_OFFHAND])
+	if(ObjVnum(ch->equipment[WEAR_OFFHAND]) == key)
+	    return(1);
   
-  for (o = ch->carrying; o; o = o->next_content)
-      if(ObjVnum(o) == key)
-	  return(1);
-  
-  if (ch->equipment[WEAR_OFFHAND])
-      if(ObjVnum(ch->equipment[WEAR_OFFHAND]) == key)
-      return(1);
-  
-  return(0);
+    return(0);
 }
 
 

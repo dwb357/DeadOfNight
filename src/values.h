@@ -607,6 +607,7 @@
 #define DATATYPE_CHAR	1
 #define DATATYPE_ROOM	2
 #define DATATYPE_SCRIPT 3
+#define DATATYPE_DESC   4
 
 #define TRUE  1
 #define FALSE 0

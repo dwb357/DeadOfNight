@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/30 04:14:13 $
-*  $Revision: 1.46 $
+*  $Date: 1998/10/16 04:55:06 $
+*  $Revision: 1.47 $
 */
 
 #include "config.h"
@@ -59,14 +59,15 @@ extern "C"
 rent_info_t auto_rent_info =  {	DEFAULT_RENT_LIMITED, 50 };
 rent_info_t default_rent_info = { DEFAULT_RENT_NORMAL, DEFAULT_RENT_LIMITED };
 
-static void drop_unrented_obj(struct char_data* ch, struct obj_data* obj);
+static void drop_unrented_obj(char_data* ch, obj_data* obj);
+static void drop_unrented_obj(char_data* ch, obj_list& list);
 
-int SaveChar(struct char_data* recep, struct char_data* ch,
+int SaveChar(char_data* recep, char_data* ch,
 	     int in_room, int get_offer)
 {
     int status = 0;
-    struct char_data*	rch;
-    struct obj_data*	was_equip[MAX_WEAR];
+    char_data*	rch;
+    obj_data*	was_equip[MAX_WEAR];
     int	i;
     char file[256], new_file[256], bak_file[256];
     char *name;
@@ -84,14 +85,14 @@ int SaveChar(struct char_data* recep, struct char_data* ch,
     
     if(get_offer)
     {
-	struct obj_cost cost;
+	obj_cost cost;
 	
 	OfferChar(recep, ch, &cost, in_room, FALSE);
     }
     
     if(rch != ch)
     {
-	for(i = 0 ; i < MAX_WEAR ; ++i)
+	for(i = 1 ; i < MAX_WEAR ; ++i)
 	    was_equip[i] = ch->equipment[i];
 	
 	SwitchStuff(ch, rch);
@@ -134,7 +135,7 @@ int SaveChar(struct char_data* recep, struct char_data* ch,
 	SwitchStuff(rch, ch);
 	rch->desc = 0;
 	
-	for(i = 0 ; i < MAX_WEAR ; ++i)
+	for(i = 1 ; i < MAX_WEAR ; ++i)
 	{
 	    if(was_equip[i])
 	    {
@@ -177,7 +178,7 @@ int SaveChar(struct char_data* recep, struct char_data* ch,
     return 0;
 }
 
-struct char_data* LoadChar(struct char_data* ch, const char* name, int parts)
+char_data* LoadChar(char_data* ch, const char* name, int parts)
 {
     FILE*	fp;
     char	file[256];
@@ -212,18 +213,32 @@ struct char_data* LoadChar(struct char_data* ch, const char* name, int parts)
     return ch;
 }
 
-void add_obj_cost(struct char_data *ch, struct char_data *re,
-                  struct obj_data *obj, struct obj_cost *cost,
+void add_obj_cost(char_data *ch, char_data *re,
+                  obj_data *obj, obj_cost *cost,
+		  int rent_reg, int rent_lim);
+
+void add_obj_cost(char_data *ch, char_data *re,
+                  obj_list& list, obj_cost *cost,
+		  int rent_reg, int rent_lim)
+{
+    obj_data* obj;
+
+    OBJ_IN_LIST(obj, list)
+	add_obj_cost(ch, re, obj, cost, rent_reg, rent_lim);
+    END;
+}
+
+void add_obj_cost(char_data *ch, char_data *re,
+                  obj_data *obj, obj_cost *cost,
 		  int rent_reg, int rent_lim)
 {
     int  temp;
-    struct obj_data* next_obj;
+    obj_data* next_obj;
     
     /* Add cost for an item and it's contents, and next->contents */
     
     if (obj)
     {
-	next_obj = obj->next_content;
 	if(obj->cost_per_day < 0)
 	{
 	    if (re)
@@ -253,12 +268,11 @@ void add_obj_cost(struct char_data *ch, struct char_data *re,
 	    cost->no_carried++;
 	    add_obj_cost(ch, re, obj->contains, cost, rent_reg, rent_lim);
 	}
-	add_obj_cost(ch, re, next_obj, cost, rent_reg, rent_lim);
     }
 }
 
-int OfferChar(struct char_data* recep, struct char_data* ch,
-	      struct obj_cost* cost, int room, int noisy,
+int OfferChar(char_data* recep, char_data* ch,
+	      obj_cost* cost, int room, int noisy,
 	      rent_info_t* ri)
 {
     char buf[256];
@@ -276,14 +290,14 @@ int OfferChar(struct char_data* recep, struct char_data* ch,
 	    ri = &default_rent_info;
     }
 
-    for(i = 0 ; i < MAX_WEAR ; ++i)
+    for(i = 1 ; i < MAX_WEAR ; ++i)
     {
 	if(ch->equipment[i])
 	    add_obj_cost(ch, recep, ch->equipment[i], cost, 
 			 ri->normal, ri->limited);
     }
     
-    if(ch->carrying)
+    if(!ch->carrying.empty())
 	add_obj_cost(ch, recep, ch->carrying, cost, ri->normal, ri->limited);
     
     if(recep)
@@ -350,13 +364,13 @@ public:
 	    ss_free(mOwner);
     }
 
-    virtual bool Command(struct room_data *targ, 
-			 struct char_data *ch,
+    virtual bool Command(room_data *targ, 
+			 char_data *ch,
 			 int cmd,
 			 void const *arg,
 			 SpecialProc *sp)
     {
-	struct obj_cost cost;
+	obj_cost cost;
 
 	// if (cmd != rent) ignore
 	if(cmd != 92)
@@ -499,13 +513,13 @@ public:
 	return false;
     }
 
-    virtual bool Command(struct char_data *targ, 
-			    struct char_data *ch,
+    virtual bool Command(char_data *targ, 
+			    char_data *ch,
 			    int cmd,
 			    void const *arg,
 			    SpecialProc *sp)
     {
-	struct obj_cost cost;
+	obj_cost cost;
 	int everything;
 
 	// if not in right room punt
@@ -689,50 +703,53 @@ base_special_procedure::option_list	receptionist_object::mOptions[] = {
     { NULL }
 };
 
-int receptionist(struct char_data *targ, struct char_data *ch,
+int receptionist(char_data *targ, char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     return special_glue(targ, ch, type, cmd, arg, sp,
 			(receptionist_object*) 0);
 }
 
-void drop_unrented(struct char_data* ch)
+void drop_unrented(char_data* ch)
 {
     int i;
   
     drop_unrented_obj(ch, ch->carrying);
 
-    for(i = 0 ; i < MAX_WEAR ; ++i)
+    for(i = 1 ; i < MAX_WEAR ; ++i)
     {
 	if(ch->equipment[i])
 	    drop_unrented_obj(ch, ch->equipment[i]);
     }
 }
 
-static void drop_unrented_obj(struct char_data* ch, struct obj_data* obj)
+static void drop_unrented_obj(char_data* ch, obj_list& list)
 {
-    struct obj_data* no;
+    obj_data* obj;
 
-    while(obj)
+    OBJ_IN_LIST(obj, list)
+	drop_unrented_obj(ch, obj);
+    END;
+}
+
+static void drop_unrented_obj(char_data* ch, obj_data* obj)
+{
+
+    if(obj->cost_per_day < 0)
     {
-	no = obj->next_content;
-	if(obj->cost_per_day < 0)
-	{
-	    if(obj->in_obj)
-		obj_from_obj(obj);
-	    else if(obj->carried_by)
-		obj_from_char(obj);
-	    else if(obj->equipped_by)
-		unequip_char(obj->equipped_by, obj->eq_pos);
-	    obj_to_room(obj, ch->in_room);
-	}
-	else
-	    drop_unrented_obj(ch, obj->contains);
-	obj = no;
+	if(obj->in_obj)
+	    obj_from_obj(obj);
+	else if(obj->carried_by)
+	    obj_from_char(obj);
+	else if(obj->equipped_by)
+	    unequip_char(obj->equipped_by, obj->eq_pos);
+	obj_to_room(obj, ch->in_room);
     }
+    else
+	drop_unrented_obj(ch, obj->contains);
 }    
 
-int ChargeRent(struct char_data* ch)
+int ChargeRent(char_data* ch)
 {
     long		time_off;
     dword		total_rent;

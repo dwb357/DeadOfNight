@@ -5,9 +5,9 @@
  *  file: structs.h , Structures        .                  Part of DIKUMUD *
  *  Usage: Declarations of central data structures                         *
 *
-*  $Author: dwbx $
-*  $Date: 1998/06/23 20:28:58 $
-*  $Revision: 1.65 $
+*  $Author: dwb $
+*  $Date: 1998/08/02 21:12:44 $
+*  $Revision: 1.66 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -16,14 +16,16 @@
 typedef ubyte bool;
 #endif
 
-typedef	unsigned long	CHARACTER;
-typedef unsigned long	OBJECT;
+typedef	long	CHARACTER;
+typedef long	OBJECT;
 
-#include "list.h"
 #include "sstring.h"
 #include "values.h"
 #include "MTaggedObject.h"
-#include "array.h"
+
+#include <vector>
+#include <algorithm>
+#include <list>
 
 #define MAX_STRING_LENGTH   4096
 #define MAX_INPUT_LENGTH     160
@@ -53,15 +55,9 @@ struct time_info_data
 /*
  * memory stuff 
  */
-struct char_list
-{
-    CHARACTER		who;
-    struct char_list*	next;
-};
-
 typedef struct
 {
-    struct char_list	*clist;
+    vector<CHARACTER>	clist;
     int    		sex;	/*number 1=male,2=female,3=both,
 				  4=neut,5=m&n,6=f&n,7=all*/
     int    		race;	/*number */
@@ -97,6 +93,40 @@ public:
 class obj_data;
 class room_data;
 class char_data;
+
+template <class T>
+class game_list : public vector<T>
+{
+public:
+    void erase(T targ) {
+	iterator	it = find(begin(), end(), targ);
+	if(it != end())
+	    vector<T>::erase(it);
+    }
+    void push_front(T& targ) {
+	vector<T>::insert(begin(), targ);
+    }
+};
+
+typedef game_list<obj_data*>	obj_list;
+typedef game_list<char_data*>	char_list;
+
+#define LIVE_IN_LIST(type, obj, list)					\
+{									\
+    game_list<type*>		__list = list;				\
+    game_list<type*>::iterator	__it;					\
+									\
+    for(__it = (__list).begin() ; __it != (__list).end() ; ++__it)	\
+	if((*__it)->Ident() != -1)					\
+	{								\
+	    obj = *__it;
+									    
+#define END	}}
+
+#define OBJ_IN_LIST(obj, list)	LIVE_IN_LIST(obj_data, obj, list)
+#define CHAR_IN_LIST(ch, list)	LIVE_IN_LIST(char_data, ch, list)
+
+extern vector<game_data*>	delete_list;
 
 /* ======================== Structure for object ========================= */
 struct extra_descr_data
@@ -158,9 +188,8 @@ public:
     char_data *equipped_by;     /* equipped by :NULL in room/conta  */
     
     obj_data *in_obj;		/* In what object NULL when none    */
-    obj_data *contains;		/* Contains objects                 */
+    obj_list contains;		/* Contains objects                 */
     
-    obj_data*  next_content;	/* For 'contains' lists             */
     sstring_t* char_name;
     event_t*   corpse_timer;
     event_t*   sound_timer;
@@ -168,6 +197,7 @@ public:
     SpecialProc*	specials;
 
     OBJECT		Ident(void);
+    void		Ident(OBJECT id);
 
 private:
     OBJECT myIdent;		// unique identifier
@@ -230,13 +260,15 @@ public:
 
     SpecialProc* specials;	// special proc list
 
-    obj_data *contents;		/* List of items in room              */
-    char_data *people;		/* List of NPC / PC in room           */
+    obj_list contents;		/* List of items in room              */
+    char_list people;		/* List of NPC / PC in room           */
+
     int mob_count;		/* how many in room		       */
     int pcs_in_room;
     
-    char_data *lurkers;		// list of mobs that will be back in the
+    char_list lurkers;		// list of mobs that will be back in the
 				// room come nightfall
+
     mob_death* deaths;		// record of who's died here lately
 };
 /* ======================================================================== */
@@ -260,12 +292,6 @@ struct char_skill_data
 {
     word learned : 15;		/* % chance for success 0 = not learned   */
     bool recognize : 1;		/* If you can recognise the scroll etc.   */
-};
-
-struct follow_type
-{
-    char_data *follower;
-    struct follow_type *next;
 };
 
 /* ================== Structure for player/non-player ===================== */
@@ -414,17 +440,13 @@ public:
     affected_type *affected; /* affected by what spells    */
     obj_data *equipment[MAX_WEAR]; /* Equipment array            */
     
-    obj_data *carrying;		/* Head of list               */
+    obj_list carrying;
+
     struct descriptor_data *desc; /* NULL for mobiles           */
     char_data* orig;		/* Special for polymorph      */
     char_data* curr;
     
-    char_data *next_in_room;	/* For room->people - list      */
-    
-    array_t* followers;		// List of chars followers
-#define EACH_FOLLOWER(iter, ch, leader) \
-    AITER_F(iter, ch, struct char_data*, leader->followers)
-
+    char_list followers;
     char_data *master;		/* Who is char following?     */
     
     dword rent_cost;		/* cost of last offer... */
@@ -457,6 +479,7 @@ public:
     SpecialProc*		specials;
 
     CHARACTER			Ident(void);
+    void			Ident(CHARACTER);
 
 private:
     CHARACTER		myIdent;
@@ -512,9 +535,15 @@ struct snoop_data
 
 struct process_t;
 
-struct descriptor_data
+class descriptor_data : public game_data
 {
-    list_element link;
+public:
+    descriptor_data(void);
+    ~descriptor_data(void);
+
+    byte		type(void)		{ return DATATYPE_DESC; };
+    char*		GetName(void)		{ return ss_data(hostname); };
+
     int descriptor;		/* file descriptor for socket */
     sstring_t*	hostname;
     int connected;		/* mode of 'connectedness'    */
@@ -536,6 +565,11 @@ struct descriptor_data
     int pwd_attempt;
     int auth_state;		// how authorized are they
     process_t*	ns_proc;
+
+    int Ident(void) const { return myIdent; }
+    void Ident(int id) { myIdent = id; }
+
+    int myIdent;
 };
 
 struct msg_type 

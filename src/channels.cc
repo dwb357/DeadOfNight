@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/04/20 19:02:44 $
-*  $Revision: 1.20 $
+*  $Date: 1998/07/04 21:53:38 $
+*  $Revision: 1.21 $
 */
 
 #include "config.h"
@@ -220,7 +220,7 @@ void Channel::Who(char_data* ch)
     char_data* vict;
     int	god_flag = IS_GOD(ch);
   
-    EACH_DESCRIPTOR(d_iter, i) 
+    EACH_DESCRIPTOR(i) 
     {
 	vict = i->character;
 	if (i->connected == CON_PLAYING &&
@@ -240,7 +240,7 @@ void Channel::Who(char_data* ch)
 		print_ch(ch, "%s %s\n\r", GET_NAME(vict), GET_TITLE(vict));
 	}
     }
-    END_ITER(d_iter);
+    END;
 }
 
 //
@@ -252,7 +252,7 @@ void Channel::TellAll(char_data* ch, const char* mesg)
     char_data* vict = 0;
     int	god_flag = IS_GOD(ch);
 
-    EACH_DESCRIPTOR(d_iter, i) 
+    EACH_DESCRIPTOR(i) 
 	{
 	    if (i->connected == CON_PLAYING &&
 		(vict = i->character) &&
@@ -262,7 +262,7 @@ void Channel::TellAll(char_data* ch, const char* mesg)
 		Tell(ch, vict, mesg);
 	    }
 	}
-    END_ITER(d_iter);
+    END;
 }
 
 //
@@ -274,7 +274,7 @@ void Channel::EmoteAll(char_data* ch, const char* mesg)
     char_data* vict = 0;
     int	god_flag = IS_GOD(ch);
 
-    EACH_DESCRIPTOR(d_iter, i) 
+    EACH_DESCRIPTOR(i) 
 	{
 	    if (i->connected == CON_PLAYING &&
 		(vict = i->character) &&
@@ -284,7 +284,7 @@ void Channel::EmoteAll(char_data* ch, const char* mesg)
 		Emote(ch, vict, mesg);
 	    }
 	}
-    END_ITER(d_iter);
+    END;
 }
 
 //
@@ -320,7 +320,7 @@ void Channel::ActionAll(char_data* ch, const char* mesg)
     else
 	buf[0] = '\0';
 
-    EACH_DESCRIPTOR(d_iter, i) 
+    EACH_DESCRIPTOR(i) 
 	{
 	    if (i->connected == CON_PLAYING &&
 		(vict = i->character) &&
@@ -330,7 +330,7 @@ void Channel::ActionAll(char_data* ch, const char* mesg)
 		Action(ch, vict, action, targ);
 	    }
 	}
-    END_ITER(d_iter);
+    END;
 }
 
 //

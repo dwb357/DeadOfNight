@@ -6,8 +6,8 @@
 *  Usage: Prototypes for the common functions in comm.c                   *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/24 00:08:49 $
-*  $Revision: 1.4 $
+*  $Date: 1998/03/22 23:47:45 $
+*  $Revision: 1.5 $
 ************************************************************************* */
 
 void send_to_all(const char *messg);
@@ -77,10 +77,11 @@ int process_output(struct descriptor_data *t);
 int new_connection(int s);
 void player_prompt(struct descriptor_data* point);
 
-extern list_head descriptor_list;
-#define EACH_DESCRIPTOR(iter, desc) \
-    START_ITER(iter, desc, struct descriptor_data*, &descriptor_list)
+extern game_list<descriptor_data*> descriptor_list;
 
+#define EACH_DESCRIPTOR(desc) \
+	LIVE_IN_LIST(descriptor_data, desc, descriptor_list)
+	
 extern long Uptime;
 extern int pulse;
 extern int no_specials;

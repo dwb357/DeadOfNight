@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/10/16 00:35:39 $
-*  $Revision: 1.103 $
+*  $Date: 1998/10/25 04:11:47 $
+*  $Revision: 1.104 $
 ************************************************************************* */
 
 #include "config.h"
@@ -205,19 +205,23 @@ void area_affect(int level, int dam, char_data *ch,
                  char mes1[MAX_STRING_LENGTH], char mes2[MAX_STRING_LENGTH])
 {
     char_data *vict;
-    char_data* nch;
     struct room_data* rp;
-    
+    vector<char_data*>			targets;
+    vector<char_data*>::iterator	it;
+
     act(mes1, FALSE, ch, 0, 0, TO_CHAR);
     act(mes1, TRUE, ch, 0, 0, TO_ROOM);
 
     rp = real_roomp(ch->in_room);
     
-    for(nch = rp->people ; nch ; )
+    CHAR_IN_LIST(vict, rp->people)
+	targets.push_back(vict);
+    END;
+
+    for(it = targets.begin() ; it != targets.end() ; ++it)
     {
-	vict = nch;
-	nch = vict->next_in_room;
-	if(ch!=vict && !in_group(ch,vict)) 
+	vict = *it;
+	if(ch != vict && !in_group(ch,vict)) 
 	{
 	    int done = dam;
 		 
@@ -1143,7 +1147,6 @@ void spell_remove_curse(byte level, char_data *ch, int type,
     {
 	int cursed = 0;
 	obj_data* eq;
-	obj_data* next_obj;
 
 	if(affected_by_spell(victim, SPELL_CURSE) ) 
 	{
@@ -1155,7 +1158,7 @@ void spell_remove_curse(byte level, char_data *ch, int type,
 
 	if(IS_PC(victim))
 	{
-	    for(int i = 0 ; i < MAX_WEAR ; ++i)
+	    for(int i = 1 ; i < MAX_WEAR ; ++i)
 	    {
 		if(((eq = victim->equipment[i]) != 0) &&
 		   IS_SET(eq->extra_flags, ITEM_NODROP))
@@ -1170,9 +1173,7 @@ void spell_remove_curse(byte level, char_data *ch, int type,
 		}
 	    }
 
-	    for(eq = victim->carrying ; eq ; eq = next_obj)
-	    {
-		next_obj = eq->next_content;
+	    OBJ_IN_LIST(eq, victim->carrying)
 		if(IS_SET(eq->extra_flags, ITEM_NODROP))
 		{
 		    act("$p glows with a pink light and $n throws it down.",
@@ -1183,7 +1184,7 @@ void spell_remove_curse(byte level, char_data *ch, int type,
 		    obj_to_room(eq, victim->in_room);
 		    cursed++;
 		}
-	    }
+	    END;
 	}
 
 	if(!cursed)
@@ -1244,191 +1245,191 @@ void spell_remove_paralysis(byte level, char_data *ch, int type,
 void spell_resurrection(byte level, char_data *ch, int type,
 			char_data *victim, obj_data *obj)
 {
-  obj_data *obj_object, *next_obj;
-  char_data* tmp_ch;
+    obj_data *obj_object, *next_obj;
+    char_data* tmp_ch;
  
-  if (!obj) return;
+    if (!obj) return;
  
-  if (!CountFollowers(ch, NULL))
-    return;
-
-  if (IS_CORPSE(obj))
-  {
-    if (obj->char_vnum) {	/* corpse is a npc */
-      victim = make_mobile(obj->char_vnum, VIRTUAL);
-
-      if(!IS_GOD(ch))
-      {
-	int cost = GET_MAX_LEVEL(victim) * 2000;
-		
-	if (GET_GOLD(ch) < cost)
-	{
-	  send_to_char(
-		       "The gods are not happy with your sacrifice.\n\r",
-		       ch);
-	  extract_char(victim);
-	  return;
-	}
-
-	GET_GOLD(ch) -= cost;
-      }	    
-
-      char_to_room(victim, ch->in_room);
-      GET_GOLD(victim)=0;
-      GET_EXP(victim)=0;
-      GET_HIT(victim)=1;
-      update_regens(victim, updateHP);
-      GET_POS(victim)=POSITION_STUNNED;
-
-      act("With mystic power, $n resurrects a corpse.", TRUE, ch,
-	  0, 0, TO_ROOM);
-
-      act("$N slowly rises from the ground.",
-	  FALSE, ch, 0, victim, TO_ROOM);
-
-      /*
-	 should be charmed and follower ch
-	 */
-
-      if(NewSkillSave(ch, victim, SPELL_RESURRECTION, -7, IMM_CHARM))
-      {
-	do_say(victim, "Thank you very much!", 0);
-	GET_HIT(victim) = GET_MAX_HIT(victim) / 2;
-	update_regens(victim, updateHP);
-	update_pos(victim);
-      }
-      else
-      {
-	MakeCharmed(ch, victim, level, SPELL_RESURRECTION, -4);
-      }
-
-      IS_CARRYING_W(victim) = 0;
-      IS_CARRYING_N(victim) = 0;
-
-      /*
-	 take all from corpse, and give to person
-	 */
-
-      for (obj_object=obj->contains; obj_object; obj_object=next_obj) {
-	next_obj = obj_object->next_content;
-	obj_from_obj(obj_object);
-	obj_to_char(obj_object, victim);
-      }
-
-      /*
-	 get rid of corpse
-	 */
-      extract_obj(obj);
-    } else {			/* corpse is a pc  */
-      int	in_game = 0;
-      struct descriptor_data* desc;
-
-      /* find them already playing */
-      if((tmp_ch = find_player_in_world(ss_data(obj->char_name))) != 0)
-      {
-	in_game = 1;
-      }
-      else
-      {				/* find them at the menu */
-	EACH_DESCRIPTOR(d_iter, desc)
-	{
-	  if(desc->character &&
-	     GET_IDENT(desc->character) &&
-	     !str_cmp(GET_IDENT(desc->character),
-		      ss_data(obj->char_name)))
-	  {
-	    tmp_ch = desc->character;
-	    in_game = 1;
-	  }
-	}
-	END_ITER(d_iter);
-      }
-
-      /* find them in the file */
-      if(!tmp_ch &&
-	 !(tmp_ch = LoadChar(0, ss_data(obj->char_name), READ_ALL)))
-      {
-	print_log("Ressing non existent char: %s",
-		  ss_data(obj->char_name));
-	send_to_char("That's doesn't appear to be a real pc.\n\r", ch);
+    if (!CountFollowers(ch, NULL))
 	return;
-      }
 
-      if(!tmp_ch->res_info.valid)
-      {
-	send_to_char("The gods like him dead...\n\r", ch);
-	goto done;
-      }
+    if (IS_CORPSE(obj))
+    {
+	if (obj->char_vnum) {	/* corpse is a npc */
+	    victim = make_mobile(obj->char_vnum, VIRTUAL);
 
-      if(!IS_GOD(ch) || GET_TRUST(ch) < TRUST_DEMIGOD)
-      {
-	if (GET_GOLD(ch) < 150000)
-	{
-	  send_to_char(
-		       "The gods are not happy with your sacrifice.\n\r",
-		       ch);
-	  goto done;
-	}
+	    if(!IS_GOD(ch))
+	    {
+		int cost = GET_MAX_LEVEL(victim) * 2000;
+		
+		if (GET_GOLD(ch) < cost)
+		{
+		    send_to_char(
+			"The gods are not happy with your sacrifice.\n\r",
+			ch);
+		    extract_char(victim);
+		    return;
+		}
 
-	GET_GOLD(ch) -= 150000;
-      }
+		GET_GOLD(ch) -= cost;
+	    }	    
+
+	    char_to_room(victim, ch->in_room);
+	    GET_GOLD(victim)=0;
+	    GET_EXP(victim)=0;
+	    GET_HIT(victim)=1;
+	    update_regens(victim, updateHP);
+	    GET_POS(victim)=POSITION_STUNNED;
+
+	    act("With mystic power, $n resurrects a corpse.", TRUE, ch,
+		0, 0, TO_ROOM);
+
+	    act("$N slowly rises from the ground.",
+		FALSE, ch, 0, victim, TO_ROOM);
+
+	    /*
+	      should be charmed and follower ch
+	    */
+
+	    if(NewSkillSave(ch, victim, SPELL_RESURRECTION, -7, IMM_CHARM))
+	    {
+		do_say(victim, "Thank you very much!", 0);
+		GET_HIT(victim) = GET_MAX_HIT(victim) / 2;
+		update_regens(victim, updateHP);
+		update_pos(victim);
+	    }
+	    else
+	    {
+		MakeCharmed(ch, victim, level, SPELL_RESURRECTION, -4);
+	    }
+
+	    IS_CARRYING_W(victim) = 0;
+	    IS_CARRYING_N(victim) = 0;
+
+	    /*
+	      take all from corpse, and give to person
+	    */
+
+	    while(!obj->contains.empty()) {
+		obj_object = obj->contains.back();
+		obj_from_obj(obj_object);
+		obj_to_char(obj_object, victim);
+	    }
+
+	    /*
+	      get rid of corpse
+	    */
+	    extract_obj(obj);
+	} else {			/* corpse is a pc  */
+	    int	in_game = 0;
+	    struct descriptor_data* desc;
+
+	    /* find them already playing */
+	    if((tmp_ch = find_player_in_world(ss_data(obj->char_name))) != 0)
+	    {
+		in_game = 1;
+	    }
+	    else
+	    {				/* find them at the menu */
+		EACH_DESCRIPTOR(desc)
+		{
+		    if(desc->character &&
+		       GET_IDENT(desc->character) &&
+		       !str_cmp(GET_IDENT(desc->character),
+				ss_data(obj->char_name)))
+		    {
+			tmp_ch = desc->character;
+			in_game = 1;
+		    }
+		}
+		END;
+	    }
+
+	    /* find them in the file */
+	    if(!tmp_ch &&
+	       !(tmp_ch = LoadChar(0, ss_data(obj->char_name), READ_ALL)))
+	    {
+		print_log("Ressing non existent char: %s",
+			  ss_data(obj->char_name));
+		send_to_char("That's doesn't appear to be a real pc.\n\r", ch);
+		return;
+	    }
+
+	    if(!tmp_ch->res_info.valid)
+	    {
+		send_to_char("The gods like him dead...\n\r", ch);
+		goto done;
+	    }
+
+	    if(!IS_GOD(ch) || GET_TRUST(ch) < TRUST_DEMIGOD)
+	    {
+		if (GET_GOLD(ch) < 150000)
+		{
+		    send_to_char(
+			"The gods are not happy with your sacrifice.\n\r",
+			ch);
+		    goto done;
+		}
+
+		GET_GOLD(ch) -= 150000;
+	    }
 	    
-      if(GET_CON(tmp_ch) <= 3)
-      {
-	send_to_char(
-		     "The body does not have the strength to be recreated.\n\r", ch);
-	goto done;
-      }
+	    if(GET_CON(tmp_ch) <= 3)
+	    {
+		send_to_char(
+		    "The body does not have the strength to be recreated.\n\r", ch);
+		goto done;
+	    }
 
-      tmp_ch->exp = tmp_ch->res_info.exp;
-      GET_LEVEL(tmp_ch, (int) tmp_ch->res_info.clss) =
-	tmp_ch->res_info.level;
-      tmp_ch->res_info.valid = 0;
-      SET_MAX_LEVEL(tmp_ch);
-      SET_MOB_LEVEL(tmp_ch);
-      add_char_to_hero_list(tmp_ch);
+	    tmp_ch->exp = tmp_ch->res_info.exp;
+	    GET_LEVEL(tmp_ch, (int) tmp_ch->res_info.clss) =
+		tmp_ch->res_info.level;
+	    tmp_ch->res_info.valid = 0;
+	    SET_MAX_LEVEL(tmp_ch);
+	    SET_MOB_LEVEL(tmp_ch);
+	    add_char_to_hero_list(tmp_ch);
       
-      tmp_ch->abilities.con -= 1;
-      SaveChar(NULL, tmp_ch, AUTO_RENT, 0);
+	    tmp_ch->abilities.con -= 1;
+	    SaveChar(NULL, tmp_ch, AUTO_RENT, 0);
 
-      act("A clear bell rings throughout the heavens",
-	  TRUE, ch, 0, 0, TO_CHAR);
-      act("A ghostly spirit smiles, and says 'Thank you'",
-	  TRUE, ch, 0, 0, TO_CHAR);
-      act("A clear bell rings throughout the heavens",
-	  TRUE, ch, 0, 0, TO_ROOM);
-      act("A ghostly spirit smiles, and says 'Thank you'",
-	  TRUE, ch, 0, 0, TO_ROOM);
-      act("$p dissappears in the blink of an eye.",
-	  TRUE, ch, obj, 0, TO_ROOM);
-      act("$p dissappears in the blink of an eye.",
-	  TRUE, ch, obj, 0, TO_ROOM);
-      GET_MANA(ch) = 1;
-      GET_MOVE(ch) = 1;
-      GET_HIT(ch) = 1;
-      update_regens(ch, updateAll);
+	    act("A clear bell rings throughout the heavens",
+		TRUE, ch, 0, 0, TO_CHAR);
+	    act("A ghostly spirit smiles, and says 'Thank you'",
+		TRUE, ch, 0, 0, TO_CHAR);
+	    act("A clear bell rings throughout the heavens",
+		TRUE, ch, 0, 0, TO_ROOM);
+	    act("A ghostly spirit smiles, and says 'Thank you'",
+		TRUE, ch, 0, 0, TO_ROOM);
+	    act("$p dissappears in the blink of an eye.",
+		TRUE, ch, obj, 0, TO_ROOM);
+	    act("$p dissappears in the blink of an eye.",
+		TRUE, ch, obj, 0, TO_ROOM);
+	    GET_MANA(ch) = 1;
+	    GET_MOVE(ch) = 1;
+	    GET_HIT(ch) = 1;
+	    update_regens(ch, updateAll);
       
-      GET_POS(ch) = POSITION_STUNNED;
-      act("$n collapses from the effort!",TRUE, ch, 0, 0, TO_ROOM);
-      send_to_char("You collapse from the effort\n\r",ch);
-      ObjFromCorpse(obj);
+	    GET_POS(ch) = POSITION_STUNNED;
+	    act("$n collapses from the effort!",TRUE, ch, 0, 0, TO_ROOM);
+	    send_to_char("You collapse from the effort\n\r",ch);
+	    ObjFromCorpse(obj);
 
-      if(in_game &&
-	 tmp_ch->desc &&
-	 tmp_ch->desc->connected == CON_PLAYING)
-      {
-	char_from_room(tmp_ch);
-	char_to_room(tmp_ch, ch->in_room);
+	    if(in_game &&
+	       tmp_ch->desc &&
+	       tmp_ch->desc->connected == CON_PLAYING)
+	    {
+		char_from_room(tmp_ch);
+		char_to_room(tmp_ch, ch->in_room);
 
-	send_to_char(
-		     "You feel strangely disembodied as your world spins around you.\n\r", tmp_ch);
-      }
+		send_to_char(
+		    "You feel strangely disembodied as your world spins around you.\n\r", tmp_ch);
+	    }
 
-    done:
-      if(!in_game)
-	extract_char(tmp_ch);
-    }
-  } 
+	done:
+	    if(!in_game)
+		extract_char(tmp_ch);
+	}
+    } 
 }
 
 void spell_refresh(byte level, char_data *ch, int type,
@@ -1546,9 +1547,10 @@ void spell_heroes_feast(byte level, char_data *ch, int type,
 	if (!real_roomp(ch->in_room))
 	    return;
 
-	for (tch=real_roomp(ch->in_room)->people; tch; tch=tch->next_in_room) 
+	CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
 	    if ((in_group(tch, ch)) && (GET_POS(ch) > POSITION_SLEEPING)) 
 		give_feast(level, ch, type, tch);
+	END;
     }
     else
 	give_feast(level, ch, type, victim);
@@ -1623,7 +1625,7 @@ public:
 
 	j=level>>1;
 
-	EACH_OBJECT(iter, i)
+	EACH_OBJECT(i)
 	{
 	    if (isname(name, OBJ_NAME(i)) && CAN_SEE_OBJ(ch, i))
 	    {
@@ -1650,7 +1652,7 @@ public:
 		    break;
 	    }
 	}
-	END_AITER(iter);
+	END;
     
 	if(j<=0)
 	    send_to_char("You are very confused.\n\r",ch);
@@ -1845,7 +1847,7 @@ void spell_faerie_fog (byte level, char_data *ch, int type,
   send_to_char("A redish glowing fog envelops the area.\n\r",ch);
   act("A redish glowing fog envelops the area.",FALSE,ch,0,0,TO_ROOM);
 
-  for (tch=real_roomp(ch->in_room)->people; tch; tch=tch->next_in_room) {
+  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
     if (!in_group(tch, ch) && !IS_IMMORTAL(tch)) {
       found=FALSE;
       if (affected_by_spell(tch,SPELL_INVISIBLE)) {
@@ -1880,7 +1882,7 @@ void spell_faerie_fog (byte level, char_data *ch, int type,
         send_to_char("You are revealed!\n\r", tch);
         act("$n is revealed!",TRUE,tch,0,0,TO_ROOM);
     }
-  }
+  END;
 }
 
 void spell_weakness(byte level, char_data *ch, int type,
@@ -2120,6 +2122,8 @@ void spell_empathic_heal(byte level, char_data *ch, int type,
     GET_ALIGNMENT(ch) += (30 * will_heal) / GET_HIT(ch);
     if(GET_ALIGNMENT(ch) > 1000)
 	GET_ALIGNMENT(ch) = 1000;
+    else if(GET_ALIGNMENT(ch) < -1000)
+	GET_ALIGNMENT(ch) = -1000;
 }
 
 /****************************************/
@@ -2311,7 +2315,7 @@ void spell_summon(byte level, char_data *ch, int type,
 
 void RawSummon(char_data *victim, char_data *ch)
 {
-    obj_data *obj, *n;
+    obj_data* obj;
     int j;
 
     if (IS_IMMORTAL(victim)) 
@@ -2334,19 +2338,18 @@ void RawSummon(char_data *victim, char_data *ch)
 	    act("$N struggles violently, and all of $S items are destroyed!",
 		TRUE,ch,0,victim,TO_CHAR);
 
-	    for (j=0; j<MAX_WEAR; j++) 
+	    for (j=1; j<MAX_WEAR; j++) 
 	    {
 		if (victim->equipment[j]) {
 		    obj=unequip_char(victim, j);
 		    extract_obj(obj);
 		}
 	    }
-	    for (obj=victim->carrying; obj; obj=n) 
-	    {
-		n=obj->next_content;
+
+	    OBJ_IN_LIST(obj, victim->carrying)
 		obj_from_char(obj);
 		extract_obj(obj);
-	    }
+	    END;
 
 	    /* our mob is not happy being summoned by such a lowly mortal */
 	    AddHated(victim, ch);
@@ -2456,8 +2459,8 @@ void spell_animate_dead(byte level, char_data *ch, int type,
     /* transfer items from the corpse to the zombie */
     IS_CARRYING_W(mob) = 0;
     IS_CARRYING_N(mob) = 0;
-    for (obj_object=corpse->contains; obj_object; obj_object=next_obj) {
-	next_obj = obj_object->next_content;
+    while(!corpse->contains.empty()) {
+	obj_object = corpse->contains.back();
 	obj_from_obj(obj_object);
 	obj_to_char(obj_object, mob);
     }
@@ -2533,8 +2536,9 @@ void spell_possession(byte level, char_data *ch, int type,
     /* transfer items from the corpse to the possesser */
     IS_CARRYING_W(mob) = 0;
     IS_CARRYING_N(mob) = 0;
-    for (obj_object=corpse->contains; obj_object; obj_object=next_obj) {
-	next_obj = obj_object->next_content;
+    while(!corpse->contains.empty())
+    {
+	obj_object = corpse->contains.back();
 	obj_from_obj(obj_object);
 	obj_to_char(obj_object, mob);
     }
@@ -2577,112 +2581,113 @@ void spell_conjure_elemental(byte level, char_data *ch, int type,
 void spell_golem(byte level, char_data *ch, int type,
 		 char_data *victim, obj_data *obj)
 {
-  char_data *gol;
-  obj_data *helm, *jacket, *leggings, *sleeves, *gloves, *boots, *o;
-  struct room_data *rp;
-  int armor, count=0;
+    char_data *gol;
+    obj_data *helm, *jacket, *leggings, *sleeves, *gloves, *boots, *o;
+
+    struct room_data *rp;
+    int armor, count=0;
   
-  if (!wilderness(ch)) {
-    send_to_char("You have to be in the wilderness to use mother nature's creation power!", ch);
-    return;
-  }
-
-  helm=jacket=leggings=sleeves=gloves=boots=0;
-  rp=real_roomp(ch->in_room);
-
-  for (o=rp->contents; o; o=o->next_content) {
-    if (ITEM_TYPE(o) == ITEM_ARMOR) {
-      if (IS_SET(o->wear_flags, ITEM_WEAR_HEAD)) {
-	if (!helm) {
-	  count++;
-	  helm = o;
-	  continue;/* next item */
-	}
-      }
-      if (IS_SET(o->wear_flags, ITEM_WEAR_FEET)) {
-	if (!boots) {
-	  count++;
-	  boots = o;
-	  continue;/* next item */
-	}
-      }
-      if (IS_SET(o->wear_flags, ITEM_WEAR_BODY)) {
-	if (!jacket) {
-	  count++;
-	  jacket = o;
-	  continue;/* next item */
-	}
-      }
-      if (IS_SET(o->wear_flags, ITEM_WEAR_LEGS)) {
-	if (!leggings) {
-	  count++;
-	  leggings = o;
-	  continue;/* next item */
-	}
-      }
-      if (IS_SET(o->wear_flags, ITEM_WEAR_ARMS)) {
-	if (!sleeves) {
-	  count++;
-	  sleeves = o;
-	  continue;/* next item */
-	}
-      }
-      if (IS_SET(o->wear_flags, ITEM_WEAR_HANDS)) {
-	if (!gloves) {
-	  count++;
-	  gloves = o;
-	  continue;/* next item */
-	}
-      }
+    if (!wilderness(ch)) {
+	send_to_char("You have to be in the wilderness to use mother nature's creation power!", ch);
+	return;
     }
-  }
 
-  if (!boots || !sleeves || !gloves || !helm || !jacket || !leggings) {
-    send_to_char("You don't have all the correct pieces of armor!\n\r", ch);
-    return;
-  }
+    helm=jacket=leggings=sleeves=gloves=boots=0;
+    rp=real_roomp(ch->in_room);
 
-  if(!(gol=make_mobile(GOLEM, VIRTUAL))) {
-    log ("screwup in golem.");
-    send_to_char("This spell is experiencing technical difficulty.\n\r",ch);
-    return;
-  }
-  char_to_room(gol, ch->in_room);
+    OBJ_IN_LIST(o, rp->contents)
+	if (ITEM_TYPE(o) == ITEM_ARMOR) {
+	    if (IS_SET(o->wear_flags, ITEM_WEAR_HEAD)) {
+		if (!helm) {
+		    count++;
+		    helm = o;
+		    continue;/* next item */
+		}
+	    }
+	    if (IS_SET(o->wear_flags, ITEM_WEAR_FEET)) {
+		if (!boots) {
+		    count++;
+		    boots = o;
+		    continue;/* next item */
+		}
+	    }
+	    if (IS_SET(o->wear_flags, ITEM_WEAR_BODY)) {
+		if (!jacket) {
+		    count++;
+		    jacket = o;
+		    continue;/* next item */
+		}
+	    }
+	    if (IS_SET(o->wear_flags, ITEM_WEAR_LEGS)) {
+		if (!leggings) {
+		    count++;
+		    leggings = o;
+		    continue;/* next item */
+		}
+	    }
+	    if (IS_SET(o->wear_flags, ITEM_WEAR_ARMS)) {
+		if (!sleeves) {
+		    count++;
+		    sleeves = o;
+		    continue;/* next item */
+		}
+	    }
+	    if (IS_SET(o->wear_flags, ITEM_WEAR_HANDS)) {
+		if (!gloves) {
+		    count++;
+		    gloves = o;
+		    continue;/* next item */
+		}
+	    }
+	}
+    END;
 
-  /* add up the armor values in the pieces */
-  armor = boots->value[0] + helm->value[0] +
-          gloves->value[0] + (leggings->value[0]*2) +
-          (sleeves->value[0]*2) + (jacket->value[0]*3);
+    if (!boots || !sleeves || !gloves || !helm || !jacket || !leggings) {
+	send_to_char("You don't have all the correct pieces of armor!\n\r", ch);
+	return;
+    }
 
-  gol->armor -= armor;
-  gol->max_hit=gol->hit=dice(armor/5, GET_MAX_LEVEL(ch));
-  gol->hitroll=gol->damroll=armor/10;
-  gol->damnodice=gol->damsizedice=GET_MAX_LEVEL(ch)/10;
-  gol->mult_att=max(1, GET_MAX_LEVEL(ch)/15);
-  gol->level[WARRIOR_LEVEL_IND]=GET_MAX_LEVEL(ch);
-  gol->exp = 0;
+    if(!(gol=make_mobile(GOLEM, VIRTUAL))) {
+	log ("screwup in golem.");
+	send_to_char("This spell is experiencing technical difficulty.\n\r",ch);
+	return;
+    }
+    char_to_room(gol, ch->in_room);
+
+    /* add up the armor values in the pieces */
+    armor = boots->value[0] + helm->value[0] +
+	gloves->value[0] + (leggings->value[0]*2) +
+	(sleeves->value[0]*2) + (jacket->value[0]*3);
+
+    gol->armor -= armor;
+    gol->max_hit=gol->hit=dice(armor/5, GET_MAX_LEVEL(ch));
+    gol->hitroll=gol->damroll=armor/10;
+    gol->damnodice=gol->damsizedice=GET_MAX_LEVEL(ch)/10;
+    gol->mult_att=max(1, GET_MAX_LEVEL(ch)/15);
+    gol->level[WARRIOR_LEVEL_IND]=GET_MAX_LEVEL(ch);
+    gol->exp = 0;
   
-  act("$n waves $s hands over a pile of armor on the ground...",TRUE,ch,0,0,TO_ROOM);
-  act("You wave your hands over a pile of armor...", TRUE, ch, 0, 0, TO_CHAR);
-  act("The armor flys together to form a humanoid figure!",TRUE,ch,0,0,TO_ROOM);
-  act("$N is quickly assembled from the pieces of armor!",TRUE,ch,0,gol,TO_CHAR);
+    act("$n waves $s hands over a pile of armor on the ground...",TRUE,ch,0,0,TO_ROOM);
+    act("You wave your hands over a pile of armor...", TRUE, ch, 0, 0, TO_CHAR);
+    act("The armor flys together to form a humanoid figure!",TRUE,ch,0,0,TO_ROOM);
+    act("$N is quickly assembled from the pieces of armor!",TRUE,ch,0,gol,TO_CHAR);
 
-  AddAffects(gol,boots);
-  AddAffects(gol,gloves);
-  AddAffects(gol,jacket);
-  AddAffects(gol,sleeves);
-  AddAffects(gol,leggings);
-  AddAffects(gol,helm);
-  extract_obj(helm);
-  extract_obj(boots);
-  extract_obj(gloves);
-  extract_obj(leggings);
-  extract_obj(sleeves);
-  extract_obj(jacket);
+    AddAffects(gol,boots);
+    AddAffects(gol,gloves);
+    AddAffects(gol,jacket);
+    AddAffects(gol,sleeves);
+    AddAffects(gol,leggings);
+    AddAffects(gol,helm);
+    extract_obj(helm);
+    extract_obj(boots);
+    extract_obj(gloves);
+    extract_obj(leggings);
+    extract_obj(sleeves);
+    extract_obj(jacket);
 
-  fix_mob_bits(gol);
-  SET_BIT(gol->affected_by, AFF_CHARM);
-  add_follower(gol, ch, false);
+    fix_mob_bits(gol);
+    SET_BIT(gol->affected_by, AFF_CHARM);
+    add_follower(gol, ch, false);
 }
 
 void spell_charm(byte level, char_data *ch, int type,
@@ -3108,7 +3113,6 @@ void spell_poison_gas(byte level, char_data *ch, int type,
 {
     char_data *vict;
     char_data* nch;
-    struct room_data* rp;
     
     assert(ch);
     assert(level >= 0);
@@ -3118,12 +3122,7 @@ void spell_poison_gas(byte level, char_data *ch, int type,
     act("A billowing green cloud of poison gas envelops the area!",
 	TRUE, ch, 0, 0, TO_ROOM);
 
-    rp = real_roomp(ch->in_room);
-    for(nch = rp->people ; nch ; )
-    {
-	vict = nch;
-	nch = vict->next_in_room;
-	
+    CHAR_IN_LIST(vict, real_roomp(ch->in_room)->people)
 	if (ch!=vict && !in_group(ch,vict))
 	{
 	    if(IS_IMMORTAL(vict))
@@ -3133,7 +3132,7 @@ void spell_poison_gas(byte level, char_data *ch, int type,
 		poison_effect (level, ch, vict);
 	    }
 	}
-    }
+    END;
 
     act("You feel nauseated as you catch the scent of poison gas!",
 	FALSE, ch, 0, 0, ACT_TO_ZONE);
@@ -3305,11 +3304,11 @@ void spell_fly_group(byte level, char_data *ch, int type,
   if (!real_roomp(ch->in_room))
     return;
 
-  for (tch=real_roomp(ch->in_room)->people; tch; tch=tch->next_in_room) {
+  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
       spell_flying(level, ch, type, tch, obj);
     }
-  }
+  END;
 }
 
 void spell_armor_group(byte level, char_data *ch, int type,
@@ -3322,11 +3321,11 @@ void spell_armor_group(byte level, char_data *ch, int type,
   if (!real_roomp(ch->in_room))
     return;
 
-  for (tch=real_roomp(ch->in_room)->people; tch; tch=tch->next_in_room) {
+  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
       spell_armor (level, ch, type, tch, obj);
     }
-  }
+  END;
 }
 
 void spell_invis_group(byte level, char_data *ch, int type,
@@ -3339,11 +3338,11 @@ void spell_invis_group(byte level, char_data *ch, int type,
   if (!real_roomp(ch->in_room))
     return;
 
-  for (tch=real_roomp(ch->in_room)->people; tch; tch=tch->next_in_room) {
+  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
       spell_invisibility (level, ch, type, tch, obj);
     }
-  }
+  END;
 }
 
 void spell_dinvis_group(byte level, char_data *ch, int type,
@@ -3356,11 +3355,11 @@ void spell_dinvis_group(byte level, char_data *ch, int type,
   if (!real_roomp(ch->in_room))
     return;
 
-  for (tch=real_roomp(ch->in_room)->people; tch; tch=tch->next_in_room) {
+  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
       spell_detect_invisibility (level, ch, type, tch, obj);
     }
-  }
+  END;
 }
 
 void spell_true_seeing_group(byte level, char_data *ch, int type,
@@ -3373,11 +3372,11 @@ void spell_true_seeing_group(byte level, char_data *ch, int type,
   if (!real_roomp(ch->in_room))
     return;
 
-  for (tch=real_roomp(ch->in_room)->people; tch; tch=tch->next_in_room) {
+  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
       spell_true_seeing(level, ch, type, tch, obj);
     }
-  }
+  END;
 }
 
 void spell_cure_light_group(byte level, char_data *ch, int type,
@@ -3390,11 +3389,11 @@ void spell_cure_light_group(byte level, char_data *ch, int type,
   if (!real_roomp(ch->in_room))
     return;
 
-  for (tch=real_roomp(ch->in_room)->people; tch; tch=tch->next_in_room) {
+  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
       spell_cure_light (level, ch, type, tch, obj);
     }
-  }
+  END;
 }
 
 void spell_waterbreath_group(byte level, char_data *ch, int type,
@@ -3407,11 +3406,11 @@ void spell_waterbreath_group(byte level, char_data *ch, int type,
   if (!real_roomp(ch->in_room))
     return;
 
-  for (tch=real_roomp(ch->in_room)->people; tch; tch=tch->next_in_room) {
+  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
       spell_water_breath (level, ch, type, tch, obj);
     }
-  }
+  END;
 }
 
 void spell_recall_group(byte level, char_data *ch, int type,
@@ -3441,9 +3440,7 @@ void spell_recall_group(byte level, char_data *ch, int type,
 	return;
     }
     
-    for (tch=real_roomp(ch->in_room)->people; tch; tch=next)
-    {
-	next = tch->next_in_room;
+    CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
 	if (ch!=tch && in_group(ch, tch))
 	{
 	    if(!tch->fighting)
@@ -3457,7 +3454,7 @@ void spell_recall_group(byte level, char_data *ch, int type,
 		do_look(tch, "",15);
 	    }
 	}
-    }
+    END;
 
     if(!ch->fighting)
     {

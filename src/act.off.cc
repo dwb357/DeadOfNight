@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/16 05:38:50 $
-*  $Revision: 1.22 $
+*  $Date: 1998/08/02 21:12:18 $
+*  $Revision: 1.23 $
  ************************************************************************* */
 
 #include "config.h"
@@ -168,17 +168,15 @@ void do_order(struct char_data *ch, char *argument, int cmd)
       
 	org_room = ch->in_room;
       
-	EACH_FOLLOWER(iter, dude, ch)
+	CHAR_IN_LIST(dude, ch->followers)
+	    if(org_room == dude->in_room &&
+	       IS_AFFECTED(dude, AFF_CHARM) &&
+	       (!name || isname(name, GET_IDENT(dude))))
 	    {
-		if(org_room == dude->in_room &&
-		   IS_AFFECTED(dude, AFF_CHARM) &&
-		   (!name || isname(name, GET_IDENT(dude))))
-		{
-		    found = TRUE;
-		    order_follower(ch, dude, message);
-		}
+		found = TRUE;
+		order_follower(ch, dude, message);
 	    }
-	END_AITER(iter);
+	END;
 
 	if (found)
 	    send_to_char("Ok.\n\r", ch);

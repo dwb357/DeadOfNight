@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:24 $
-*  $Revision: 1.26 $
+*  $Date: 1998/10/25 03:08:16 $
+*  $Revision: 1.27 $
 */
 
 #include "config.h"
@@ -33,7 +33,6 @@ extern "C"
 #endif
 
 int spell_count = 0;
-list_head descriptor_list;
 int pulse = 0;
 
 static	char	print_buffer[MAX_STRING_LENGTH];

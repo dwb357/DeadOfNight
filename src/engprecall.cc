@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:55 $
-*  $Revision: 1.8 $
+*  $Date: 1998/08/02 21:12:25 $
+*  $Revision: 1.9 $
 */
 
 #include <stdio.h>
@@ -306,15 +306,13 @@ void pre_monsum (struct char_data *ch, struct char_data *vict)
     spell_info* spell = spell_by_number(SPELL_MONSUM);
     spell->cast(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
 
-    EACH_FOLLOWER(iter, dude, ch)
+    CHAR_IN_LIST(dude, ch->followers)
+	if (IS_AFFECTED(dude, AFF_CHARM))
 	{
-	    if (IS_AFFECTED(dude, AFF_CHARM))
-	    {
-		if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
-		    do_order(ch, "followers guard on", 0);
-	    }
+	    if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
+		do_order(ch, "followers guard on", 0);
 	}
-    END_AITER(iter);
+    END;
 }
 
 void pre_fireshield (struct char_data *ch, struct char_data *vict)
@@ -448,15 +446,13 @@ void pre_ansum (struct char_data *ch, struct char_data *vict)
     cast_spell(SPELL_ANSUM, GET_MAX_LEVEL(ch), ch, "",
 	       SPELL_TYPE_SPELL, vict, 0);
 
-    EACH_FOLLOWER(iter, dude, ch)
+    CHAR_IN_LIST(dude, ch->followers)
+	if (IS_AFFECTED(dude, AFF_CHARM))
 	{
-	    if (IS_AFFECTED(dude, AFF_CHARM))
-	    {
-		if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
-		    do_order(ch, "followers guard on", 0);
-	    }
+	    if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
+		do_order(ch, "followers guard on", 0);
 	}
-    END_AITER(iter);
+    END;
 }
 
 void pre_thorn (struct char_data *ch, struct char_data *vict)

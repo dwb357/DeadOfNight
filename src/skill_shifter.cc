@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/25 04:11:48 $
-*  $Revision: 1.40 $
+*  $Date: 1998/10/30 06:40:38 $
+*  $Revision: 1.41 $
 */
 #include "config.h"
 
@@ -103,7 +103,7 @@ void do_form(struct char_data *ch, char *argument, int cmd)
     do_form(ch, "", -1);
   }
 
-  for (i=0; i<MAX_WEAR; i++) {
+  for (i=1; i<MAX_WEAR; i++) {
     if (shifter_form_test(i) && ch->equipment[i])
       obj_to_char(unequip_char(ch, i), ch);
   }
@@ -224,10 +224,11 @@ void do_melt(struct char_data *ch, char *arg, int cmd)
 
   SwitchStuff(ch, mob);
 
-  for(obj = mob->carrying; obj; obj = nextobj) { /* dump any items on  */
-    nextobj = obj->next_content;                 /* the player in room */
-    obj_from_char(obj);
-    obj_to_room(obj, ch->in_room);
+  while(!mob->carrying.empty())
+  {
+      obj = mob->carrying.back();
+      obj_from_char(obj);
+      obj_to_room(obj, ch->in_room);
   }
 
   if (GET_GOLD(mob)>0) {
@@ -501,9 +502,10 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 
 	LearnFromMistake(ch, SKILL_SHIFT, 0);
 
-	extract_char(mob);
-
-	corpse->corpse_timer->process(pulse);
+	if(corpse->corpse_timer)
+	    corpse->corpse_timer->process(pulse);
+	else
+	    extract_obj(corpse);
 
 	return NULL;
     }
@@ -571,13 +573,13 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
     generic_find(argument, FIND_CHAR_ROOM | FIND_OBJ_INV | FIND_OBJ_ROOM,
 		 ch, &target, &corpse);
 
-    if(!corpse && !target) 
+    if (corpse) 
+	mob = shift_corpse(ch, corpse);
+    else if(!target) 
     {
 	send_to_char("Shift into what?\n\r",ch);
 	return;
     }
-    else if (!target) 
-	mob = shift_corpse(ch, corpse);
     else if(IS_IMMORTAL(target))
     {
 	send_to_char("Leave the gods alone\n\r", ch);

@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: dwb $
-*  $Date: 1998/04/20 19:02:44 $
-*  $Revision: 1.37 $
+*  $Date: 1998/08/23 08:36:24 $
+*  $Revision: 1.39 $
 ************************************************************************* */
 
 #include "config.h"
@@ -77,7 +77,9 @@
 #define STATE(d) ((d)->connected)
 
 int maxdesc, avail_descs, real_avail_descs;
-list_head descriptor_list;
+
+game_list<descriptor_data*> descriptor_list;
+
 int slow_death = 0;		/* Shut her down, Martha, she's sucking mud */
 int goaway = 0;			/* clean shutdown */
 int no_specials = 0;		/* Suppress ass. of special routines */
@@ -107,27 +109,27 @@ extern "C"
 /* forward declarations */
 int new_connection(int s);
 int new_descriptor(int s);
-int process_output(struct descriptor_data *t);
-int process_input(struct descriptor_data *t);
+int process_output(descriptor_data *t);
+int process_input(descriptor_data *t);
 void close_sockets(int s);
-void close_socket(struct descriptor_data *d);
-void flush_queues(struct descriptor_data *d);
+void close_socket(descriptor_data *d);
+void flush_queues(descriptor_data *d);
 void nonblock(int s);
-void parse_name(struct descriptor_data *desc, char *arg);
+void parse_name(descriptor_data *desc, char *arg);
 void save_all(void);
-void player_prompt(struct descriptor_data* point);
-void mobile_prompt(struct descriptor_data* point);
-void mortal_prompt(struct descriptor_data* point);
-void immortal_prompt(struct descriptor_data* point);
+void player_prompt(descriptor_data* point);
+void mobile_prompt(descriptor_data* point);
+void mortal_prompt(descriptor_data* point);
+void immortal_prompt(descriptor_data* point);
 
 /* ******************************************************************
 *  general utility stuff (for local use)									 *
 ****************************************************************** */
 
 
-int get_from_q(struct txt_q *queue, char *dest, int max)
+int get_from_q(txt_q *queue, char *dest, int max)
 {
-	struct txt_block *tmp;
+	txt_block *tmp;
 	int len;
 	bool all = true;
 	
@@ -159,9 +161,9 @@ int get_from_q(struct txt_q *queue, char *dest, int max)
 	return(1);
 }
 
-void write_to_q(const char *txt, struct txt_q *queue)
+void write_to_q(const char *txt, txt_q *queue)
 {
-	struct txt_block *n;
+	txt_block *n;
 
         if (!queue) {
 	  log("Output message to non-existant queue");
@@ -171,7 +173,7 @@ void write_to_q(const char *txt, struct txt_q *queue)
 	if(!txt)
 	    return;
 	
-	CREATE(n, struct txt_block, 1);
+	CREATE(n, txt_block, 1);
 	n->text = str_dup(txt);
 	n->start = 0;
 
@@ -199,7 +201,7 @@ void write_to_q(const char *txt, struct txt_q *queue)
 
 
 /* Empty the queues before closing connection */
-void flush_queues(struct descriptor_data *d)
+void flush_queues(descriptor_data *d)
 {
 	char dummy[MAX_STRING_LENGTH];
 
@@ -254,11 +256,11 @@ int init_socket(int port)
 {
     int s, attempts, opt;
     char hostname[MAX_HOSTNAME+1];
-    struct sockaddr_in sa;
-    struct hostent *hp;
+    sockaddr_in sa;
+    hostent *hp;
     int last_port = port + 10;
 
-    bzero(&sa, sizeof(struct sockaddr_in));
+    bzero(&sa, sizeof(sockaddr_in));
     gethostname(hostname, MAX_HOSTNAME);
     if(!(hp = gethostbyname(hostname)))
     {
@@ -304,7 +306,7 @@ int init_socket(int port)
 
 #if defined(SO_LINGER)
     {
-	struct linger ld;
+	linger ld;
 
 	ld.l_onoff = 0;
 	ld.l_linger = 0;
@@ -321,7 +323,7 @@ int init_socket(int port)
 	sa.sin_port = htons(port);
 	for(attempts = 2 ; attempts >= 0 ; --attempts)
 	{
-	    if (bind(s, (struct sockaddr*) &sa, sizeof(sa)) == 0)	
+	    if (bind(s, (sockaddr*) &sa, sizeof(sa)) == 0)	
 	    {
 		print_log("Using Port: %d", port);
 
@@ -347,26 +349,26 @@ int init_socket(int port)
 
 int new_connection(int s)
 {
-	struct sockaddr_in isa;
-	/* struct sockaddr peer; */
-	size_t i;
-	int t;
+    sockaddr_in isa;
+    /* sockaddr peer; */
+    size_t i;
+    int t;
 
-	i = sizeof(isa);
-	getsockname(s, (struct sockaddr*) &isa, &i);
+    i = sizeof(isa);
+    getsockname(s, (sockaddr*) &isa, &i);
 
-	if ((t = accept(s, (struct sockaddr*) &isa, &i)) < 0)
-	{
-		perror("Accept");
-		return(-1);
-	}
-	nonblock(t);
+    if ((t = accept(s, (sockaddr*) &isa, &i)) < 0)
+    {
+	perror("Accept");
+	return(-1);
+    }
+    nonblock(t);
 
-	return(t);
+    return(t);
 }
 
 #ifndef HAVE_inet_ntoa
-char* inet_ntoa(struct in_addr addr)
+char* inet_ntoa(in_addr addr)
 {
     static char buf[64];
     
@@ -382,8 +384,8 @@ int new_descriptor(int s)
 {
     int desc;
     size_t size;
-    struct descriptor_data *newd;
-    struct sockaddr_in sock;
+    descriptor_data *newd;
+    sockaddr_in sock;
   
     if ((desc = new_connection(s)) < 0)
 	return (-1);
@@ -401,7 +403,7 @@ int new_descriptor(int s)
   
     /* find info */
     size = sizeof(sock);
-    if (getpeername(desc, (struct sockaddr *) &sock, &size) < 0)
+    if (getpeername(desc, (sockaddr *) &sock, &size) < 0)
     {
 	perror("getpeername");
 	write_to_descriptor(desc, "Sorry.. I can't tell where you are...\n\r");
@@ -409,35 +411,19 @@ int new_descriptor(int s)
 	return 0;
     }
   
-    CREATE(newd, struct descriptor_data, 1);
-	
-    /* init desc data */
+    newd = new descriptor_data();
     newd->descriptor = desc;
-    newd->connected  = CON_NAME;
-    newd->wait = 1;
-    newd->prompt_timer = 0;
-    *newd->buf = '\0';
-    newd->str = 0;
-    newd->showstr_head = 0;
-    newd->showstr_point = 0;
-    *newd->last_input= '\0';
-    newd->output.head = NULL;
-    newd->input.head = NULL;
-    newd->character = 0;
-    newd->snoop.snooping = 0;
-    newd->snoop.snoop_by = 0;
-    newd->hostname = 0;
-    
+	
     if(start_name_server(newd, &sock))
 	return 0;
     
     /* prepend to list */
-    list_push(&descriptor_list, &newd->link);
+    descriptor_list.push_back(newd);
 
     return(0);
 }
 
-int process_output(struct descriptor_data *t)
+int process_output(descriptor_data *t)
 {
     char i[MAX_STRING_LENGTH + 1];
 
@@ -484,7 +470,7 @@ int write_to_descriptor(int desc, const char *txt)
     return(0);
 }
 
-int process_input(struct descriptor_data *t)
+int process_input(descriptor_data *t)
 {
     int sofar, thisround, begin, squelch, i, k, flag;
     char tmp[MAX_INPUT_LENGTH+2], buffer[MAX_INPUT_LENGTH + 60];
@@ -586,15 +572,15 @@ int process_input(struct descriptor_data *t)
 
 void close_sockets(int s)
 {
-    struct descriptor_data* desc;
+    descriptor_data* desc;
     
     log("Closing all sockets.");
 
-    EACH_DESCRIPTOR(d_iter, desc)
+    EACH_DESCRIPTOR(desc)
     {
 	close_socket(desc);
     }
-    END_ITER(d_iter);
+    END;
 
     close(s);
 }
@@ -603,7 +589,7 @@ void close_sockets(int s)
 
 
 
-void close_socket(struct descriptor_data *d)
+void close_socket(descriptor_data *d)
 {
     char buf[100];
 
@@ -611,7 +597,7 @@ void close_socket(struct descriptor_data *d)
   
     /* remove from the list early so we don't put stuff in our queue
      * if we wind up calling "log" */
-    list_delete(&descriptor_list, &d->link);
+    d->Ident(-1);
 
     close(d->descriptor);
     flush_queues(d);
@@ -666,13 +652,6 @@ void close_socket(struct descriptor_data *d)
 	    extract_char(d->character);
 	}
     }
-  
-    if (d->showstr_head)
-	FREE(d->showstr_head);
-    
-    ss_free(d->hostname);
-
-    FREE(d);
 }
 
 
@@ -700,7 +679,7 @@ void nonblock(int s)
 
 
 
-void send_to_char(const char *messg, struct char_data *ch)
+void send_to_char(const char *messg, char_data *ch)
 {
   if (ch)
      if (ch->desc && messg)
@@ -710,96 +689,96 @@ void send_to_char(const char *messg, struct char_data *ch)
 
 void save_all(void)
 {
-    struct descriptor_data *i;
+    descriptor_data *i;
 
-    EACH_DESCRIPTOR(d_iter, i)
+    EACH_DESCRIPTOR(i)
     {
 	if (i->character)
 	{
 	    SaveChar(NULL, i->character, AUTO_RENT, TRUE);
 	}
     }
-    END_ITER(d_iter);
+    END;
 }
 
 void send_to_all_regardless(const char *messg)
 {
-    struct descriptor_data *i;
+    descriptor_data *i;
 
     if (messg)
     {
-	EACH_DESCRIPTOR(d_iter, i)
+	EACH_DESCRIPTOR(i)
 	{
 	    if (i->connected == CON_PLAYING)
 		write_to_q(messg, &i->output);
 	}
-	END_ITER(d_iter);
+	END;
     }
 }
 
 void send_to_all(const char *messg)
 {
-    struct descriptor_data *i;
+    descriptor_data *i;
 
     if (messg)
     {
-	EACH_DESCRIPTOR(d_iter, i)
+	EACH_DESCRIPTOR(i)
 	{
 	    if (i->connected == CON_PLAYING)
 		if(!IS_WRITING(i->character))
 		    write_to_q(messg, &i->output);
 	}
-	END_ITER(d_iter);
+	END;
     }
 }
 
 
 void send_to_indoor(const char *messg)
 {
-    struct descriptor_data *i;
+    descriptor_data *i;
    
     if (messg)
     {
-	EACH_DESCRIPTOR(d_iter, i)
+	EACH_DESCRIPTOR(i)
 	{
 	    if (i->connected == CON_PLAYING)
 		if (!OUTSIDE(i->character) && !IS_WRITING(i->character))
 		    write_to_q(messg, &i->output);
 	}
-	END_ITER(d_iter);
+	END;
     }
 }
 
 void send_to_outdoor(const char *messg)
 {
-    struct descriptor_data *i;
+    descriptor_data *i;
 
     if (messg)
     {
-	EACH_DESCRIPTOR(d_iter, i)
+	EACH_DESCRIPTOR(i)
 	{
 	    if (i->connected == CON_PLAYING)
 		if (OUTSIDE(i->character) && !IS_WRITING(i->character))
 		    write_to_q(messg, &i->output);
 	}
-	END_ITER(d_iter);
+	END;
     }
 }
 
 
-void send_to_except(const char *messg, struct char_data *ch)
+void send_to_except(const char *messg, char_data *ch)
 {
-    struct descriptor_data *i;
+    descriptor_data *i;
 
     if (messg)
     {
-	EACH_DESCRIPTOR(d_iter, i)
+	EACH_DESCRIPTOR(i)
 	{
 	    if (ch->desc != i && i->connected == CON_PLAYING
 		&& !IS_WRITING(i->character))
 		write_to_q(messg, &i->output);
 	}
-	END_ITER(d_iter);
+	END;
     }
 }
 
@@ -807,49 +786,52 @@ void send_to_except(const char *messg, struct char_data *ch)
 
 void send_to_room(const char *messg, int room)
 {
-	struct char_data *i;
+    char_data *i;
 	
-	if (messg)
-	  for (i = real_roomp(room)->people; i; i = i->next_in_room)
+    if (messg)
+	CHAR_IN_LIST(i, real_roomp(room)->people)
 	    if (i->desc && !IS_WRITING(i))
-	      write_to_q(messg, &i->desc->output);
-      }
-
-
-
-
-void send_to_room_except(const char *messg, int room, struct char_data *ch)
-{
-  struct char_data *i;
-  
-  if (messg)
-    for (i = real_roomp(room)->people; i; i = i->next_in_room)
-      if (i != ch && i->desc && !IS_WRITING(i))
-	write_to_q(messg, &i->desc->output);
+		write_to_q(messg, &i->desc->output);
+        END;
 }
 
-void send_to_room_except_two
-  (const char *messg, int room, struct char_data *ch1, struct char_data *ch2)
+
+
+
+void send_to_room_except(const char *messg, int room, char_data *ch)
 {
-  struct char_data *i;
+    char_data *i;
   
-  if (messg)
-    for (i = real_roomp(room)->people; i; i = i->next_in_room)
-      if (i != ch1 && i != ch2 && i->desc && !IS_WRITING(i))
-	write_to_q(messg, &i->desc->output);
+    if (messg)
+	CHAR_IN_LIST(i, real_roomp(room)->people)
+	    if (i != ch && i->desc && !IS_WRITING(i))
+		write_to_q(messg, &i->desc->output);
+        END;
+}
+
+void send_to_room_except_two(const char *messg, int room,
+			     char_data *ch1, char_data *ch2)
+{
+    char_data *i;
+  
+    if (messg)
+	CHAR_IN_LIST(i, real_roomp(room)->people)
+	    if (i != ch1 && i != ch2 && i->desc && !IS_WRITING(i))
+		write_to_q(messg, &i->desc->output);
+        END;
 }
 
 
 
 /* higher-level communication */
-void expand_act(struct char_data* to, const char* str, char* buf,
-		struct char_data* ch, struct obj_data* obj, void* vict_obj)
+void expand_act(char_data* to, const char* str, char* buf,
+		char_data* ch, obj_data* obj, void* vict_obj)
 {
     const char* strp;
     char* point;
     char* i;
-    struct char_data* vict = (struct char_data*) vict_obj;
-    struct obj_data* obj2 = (struct obj_data*) vict_obj;
+    char_data* vict = (char_data*) vict_obj;
+    obj_data* obj2 = (obj_data*) vict_obj;
     
     for (strp = str, point = buf ; *strp ; strp++)
     {
@@ -929,8 +911,8 @@ void expand_act(struct char_data* to, const char* str, char* buf,
     buf[0] = UPPER(buf[0]);
 }
 
-void act_to_char(struct char_data* to, const char* str, int hide_invisible,
-		 struct char_data* ch, struct obj_data* obj, void* vict_obj)
+void act_to_char(char_data* to, const char* str, int hide_invisible,
+		 char_data* ch, obj_data* obj, void* vict_obj)
 {
     char buf[256];
 
@@ -946,18 +928,18 @@ void act_to_char(struct char_data* to, const char* str, int hide_invisible,
     send_to_char(buf, to);
 }
 
-void act(const char *str, int hide_invisible, struct char_data *ch,
-	 struct obj_data *obj, void *vict_obj, int type)
+void act(const char *str, int hide_invisible, char_data *ch,
+	 obj_data *obj, void *vict_obj, int type)
 {
-    struct room_data* rp = 0;
-    struct char_data* to;
+    room_data* rp = 0;
+    char_data* to;
     char buf[256];
     int subtype;
     
     if(!str || !*str)
 	return;
     
-    if(ch == (struct char_data*) vict_obj)
+    if(ch == (char_data*) vict_obj)
     {
 	if(type & (ACT_TO_CHAR|ACT_TO_VICT))
 	    act_to_char(ch, str, hide_invisible, ch, obj, vict_obj);
@@ -968,7 +950,7 @@ void act(const char *str, int hide_invisible, struct char_data *ch,
 	    act_to_char(ch, str, hide_invisible, ch, obj, vict_obj);
 
 	if(type & ACT_TO_VICT)
-	    act_to_char((struct char_data*) vict_obj, str, hide_invisible,
+	    act_to_char((char_data*) vict_obj, str, hide_invisible,
 			ch, obj, vict_obj);
     }
 
@@ -980,11 +962,10 @@ void act(const char *str, int hide_invisible, struct char_data *ch,
 		TRUE, ch, NULL, NULL, TO_LOG);
 	    return;
 	}
-	for(to = rp->people ; to ; to = to->next_in_room)
-	{
-	    if((to != ch) && (to != (struct char_data*) vict_obj))
+	CHAR_IN_LIST(to, rp->people)
+	    if((to != ch) && (to != (char_data*) vict_obj))
 		act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
-	}
+	END;
     }
 
     if((subtype = (type & (ACT_TO_ZONE|ACT_TO_WORLD|ACT_TO_IMMORT))) != 0)
@@ -996,17 +977,17 @@ void act(const char *str, int hide_invisible, struct char_data *ch,
 
 	if(subtype == ACT_TO_ZONE)
 	{
-	    struct char_data*	to;
+	    char_data*	to;
 	    
 #if 0
     {
-	struct room_data*	_rp = real_roomp(ch->in_room);
-	struct zone_data*	_zp = &zone_table[_rp->zone];
+	room_data*	_rp = real_roomp(ch->in_room);
+	zone_data*	_zp = &zone_table[_rp->zone];
 	int			_room;
 	
 	for(_room = _zp[-1].top + 1 ; _room < _zp[0].top ; _room++)
 	{
-	    struct char_data*	_nch;
+	    char_data*	_nch;
 	    
 	    if((_rp = real_roomp(_room)) != NULL)
 	    {
@@ -1018,7 +999,7 @@ void act(const char *str, int hide_invisible, struct char_data *ch,
 		    
 		    if(to->in_room != ch->in_room &&
 		       to != ch &&
-		       to != (struct char_data*) vict_obj)
+		       to != (char_data*) vict_obj)
 			act_to_char(to, str, hide_invisible, 
 				    ch, obj, vict_obj);
 		}
@@ -1031,7 +1012,7 @@ void act(const char *str, int hide_invisible, struct char_data *ch,
 	    {
 		if(to->in_room != ch->in_room &&
 		   to != ch &&
-		   to != (struct char_data*) vict_obj)
+		   to != (char_data*) vict_obj)
 		    act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
 	    }
 	    END_CIZ;
@@ -1040,14 +1021,14 @@ void act(const char *str, int hide_invisible, struct char_data *ch,
 	}
 	else
 	{
-	    EACH_CHARACTER(c_iter, to)
+	    EACH_CHARACTER(to)
 	    {
 		/* if this is for mortals, elminate the inappropriate ones */
 		if(type & (ACT_TO_WORLD|ACT_TO_ZONE))
 		{
 		    /* exclude char and victim, they've already seen it if
 		       appropriate */
-		    if((to == ch) || (to == (struct char_data*) vict_obj))
+		    if((to == ch) || (to == (char_data*) vict_obj))
 			continue;
 
 		    /* exclude room, it's already been done if appropriate */
@@ -1069,7 +1050,7 @@ void act(const char *str, int hide_invisible, struct char_data *ch,
 		/* if we got this far, they might as well see it */
 		act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
 	    }
-	    END_AITER(c_iter);
+	    END;
 	}
 	
     }
@@ -1167,6 +1148,7 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets)
     char *tokens[MAX_INPUT_LENGTH], *s, *p;
     game_data *otokens[MAX_INPUT_LENGTH];
     obj_data *obj;
+    char_data* to;
     int i, tmp;
 
     if (!arg)
@@ -1227,16 +1209,16 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets)
 	sub_write_to_char(ch, tokens, otokens, type);
 
     if (IS_SET(targets, TO_ROOM))
-	for (char_data *to = real_roomp(ch->in_room)->people;
-	     to; to = to->next_in_room)
+	CHAR_IN_LIST(to, real_roomp(ch->in_room)->people)
 	    if (to != ch && SEND_OKAY(to))
 		sub_write_to_char(to, tokens, otokens, type);
+        END;
 }
 
-void immortal_prompt(struct descriptor_data* point)
+void immortal_prompt(descriptor_data* point)
 {
-    struct char_data* ch = point->character;
-    struct room_data* rm = real_roomp(ch->in_room);
+    char_data* ch = point->character;
+    room_data* rm = real_roomp(ch->in_room);
     char promptbuf[80], *prompt;
     
     prompt = promptbuf;
@@ -1266,9 +1248,9 @@ void immortal_prompt(struct descriptor_data* point)
     write_to_descriptor(point->descriptor, promptbuf);
 }
 
-void mortal_prompt(struct descriptor_data* point)
+void mortal_prompt(descriptor_data* point)
 {
-    struct char_data* ch = point->character;
+    char_data* ch = point->character;
     char promptbuf[80];
     char* prompt;
     int display;
@@ -1311,9 +1293,9 @@ void mortal_prompt(struct descriptor_data* point)
     write_to_descriptor(point->descriptor, promptbuf);
 }
 
-void mobile_prompt(struct descriptor_data* point)
+void mobile_prompt(descriptor_data* point)
 {
-    struct char_data* ch = point->character;
+    char_data* ch = point->character;
     char promptbuf[80];
 
     sprintf(promptbuf,"*H:%d V:%d> ",
@@ -1323,9 +1305,9 @@ void mobile_prompt(struct descriptor_data* point)
     write_to_descriptor(point->descriptor, promptbuf);
 }    
 
-void player_prompt(struct descriptor_data* point)
+void player_prompt(descriptor_data* point)
 {
-    struct char_data* ch = point->character;
+    char_data* ch = point->character;
     
     if(!IS_SET(ch->flags, PLR_COMPACT))
 	if (write_to_descriptor(point->descriptor, "\n\r") < 0)
@@ -1341,13 +1323,13 @@ void player_prompt(struct descriptor_data* point)
 
 
 
-void check_idling(struct char_data *ch)
+void check_idling(char_data *ch)
 {
-    struct descriptor_data* d;
+    descriptor_data* d;
     
     if(++ch->timer > 27)
     {
-	struct obj_cost cost;
+	obj_cost cost;
 	int res;
 
 	if(ch->in_room == ROOM_STORAGE)
@@ -1413,5 +1395,33 @@ void check_idling(struct char_data *ch)
 	    char_from_room(ch);
 	    char_to_room(ch, ROOM_VOID);	/* Into room number 1 */
 	}
+    }
+}
+
+descriptor_data::descriptor_data(void)
+{
+    /* init desc data */
+    connected  = CON_NAME;
+    wait = 1;
+    prompt_timer = 0;
+    *buf = '\0';
+    str = 0;
+    showstr_head = 0;
+    showstr_point = 0;
+    *last_input= '\0';
+    output.head = NULL;
+    input.head = NULL;
+    character = 0;
+    snoop.snooping = 0;
+    snoop.snoop_by = 0;
+    hostname = 0;
+}
+
+descriptor_data::~descriptor_data(void)
+{
+    if(hostname)
+    {
+	ss_free(hostname);
+	hostname = 0;
     }
 }

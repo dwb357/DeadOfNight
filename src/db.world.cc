@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/06/20 02:23:41 $
-*  $Revision: 1.42 $
+*  $Date: 1998/07/06 23:56:14 $
+*  $Revision: 1.43 $
  */
 
 #include "config.h"
@@ -17,7 +17,6 @@
 #include "structs.h"
 #include "db.h"
 #include "comm.h"
-#include "hash.h"
 #include "handler.h"
 #include "find.h"
 #include "utility.h"
@@ -39,9 +38,7 @@ struct hash_header	room_db;
 struct room_data        *room_db[WORLD_SIZE];
 #endif
 
-list_head reset_q;
-
-struct zone_data *zone_table;         /* table of reset data             */
+zone_data *zone_table;         /* table of reset data             */
 int top_of_zone_table = 0;
 long total_bc = 0;
 
@@ -49,7 +46,7 @@ long room_count=0;
 
 int setup_dir(FILE *fl, int room, int dir);
 int is_empty(int zone_nr);
-void SetObjectLevel(struct obj_data* obj, int level);
+void SetObjectLevel(obj_data* obj, int level);
 
 /* for setting zone flags */
 struct zone_flag
@@ -60,10 +57,10 @@ struct zone_flag
 };
 void zone_room_flags(int rnum, room_data *rp, void *data);
 
-void cleanout_room(struct room_data *rp)
+void cleanout_room(room_data *rp)
 {
     int	i;
-    struct extra_descr_data *exptr;
+    extra_descr_data *exptr;
     
     OccurToRoom(rp, 0, occurDelete, 0, NULL);
     
@@ -95,30 +92,38 @@ void cleanout_room(struct room_data *rp)
     }
 }
 
-void completely_cleanout_room(struct room_data *rp)
+void completely_cleanout_room(room_data *rp)
 {
-    struct char_data	*ch;
-    struct obj_data	*obj;
+    char_data	*ch;
+    obj_data	*obj;
     mob_death*		md;
     
-    while ((ch = rp->people) != NULL)
+    while(!rp->people.empty())
     {
+	ch = rp->people.back();
+	rp->people.pop_back();
+
 	act("The hand of god sweeps across the land and you are swept into the Void.", FALSE, NULL, NULL, NULL, TO_VICT);
 	char_from_room(ch);
 	char_to_room(ch, ROOM_NULL);	/* send character to the void */
     }
     
-    while((ch = rp->lurkers) != NULL)
+    while(!rp->lurkers.empty())
+    {
+	ch = rp->lurkers.back();
+	rp->people.pop_back();
 	extract_char(ch);
-    
+    }
+
     while((md = rp->deaths) != NULL)
     {
 	rp->deaths = md->next;
 	FREE(md);
     }
     
-    while ((obj = rp->contents) != NULL)
+    while(!rp->contents.empty())
     {
+	obj = rp->contents.back();
 	obj_from_room(obj);
 	obj_to_room(obj, ROOM_NULL);	/* send item to the void */
     }
@@ -135,7 +140,7 @@ void completely_cleanout_room(struct room_data *rp)
 				   fld = tmp; \
 				   }
 
-int load_one_room(FILE *fl, struct room_data *rp)
+int load_one_room(FILE *fl, room_data *rp)
 {
     char chk[50];
     int dir;
@@ -144,9 +149,9 @@ int load_one_room(FILE *fl, struct room_data *rp)
     char buf[256];
     char* ptr;
     
-    struct extra_descr_data *new_descr;
+    extra_descr_data *new_descr;
     
-    bc = sizeof(struct room_data);
+    bc = sizeof(room_data);
     
     rp->name = fread_string(fl);
     if (rp->name && *rp->name)
@@ -236,12 +241,12 @@ int load_one_room(FILE *fl, struct room_data *rp)
 	case 'D':
 	    GETN(dir);
 	    setup_dir(fl, rp->number, dir);
-	    bc += sizeof(struct room_direction_data);
+	    bc += sizeof(room_direction_data);
 	    break;
 	    
 	case 'E':		/* extra description field */
-	    CREATE(new_descr,struct extra_descr_data,1);
-	    bc += sizeof(struct extra_descr_data);
+	    CREATE(new_descr,extra_descr_data,1);
+	    bc += sizeof(extra_descr_data);
 	    
 	    new_descr->keyword = ss_fread(fl);
 	    bc += ss_length(new_descr->keyword);
@@ -284,7 +289,7 @@ void boot_world(const char* file)
 {
     FILE *fl;
     long virtual_nr;
-    struct room_data	*rp;
+    room_data	*rp;
     char* ptr, buf[256];
   
     init_world();
@@ -329,10 +334,10 @@ void boot_world(const char* file)
 /* read direction data */
 int setup_dir(FILE *fl, int room, int dir)
 {
-    struct room_data	*rp, dummy;
+    room_data	*rp, dummy;
     char* ptr;
     char buf[256];
-    struct room_direction_data*	exit;
+    room_direction_data*	exit;
     
     rp = real_roomp(room);
 
@@ -343,7 +348,7 @@ int setup_dir(FILE *fl, int room, int dir)
 	dummy.number = room;	/* stop crashing   */
     }
 
-    CREATE(exit, struct room_direction_data, 1);
+    CREATE(exit, room_direction_data, 1);
     rp->dir_option[dir] = exit;
 
     exit->general_description = fread_string(fl);
@@ -371,7 +376,7 @@ int setup_dir(FILE *fl, int room, int dir)
 void renum_zone_table(void)
 {
     int zone, comm, rnum, rnum2;
-    struct reset_com *cmd;
+    reset_com *cmd;
 
     for (zone = 0; zone <= top_of_zone_table; zone++)
 	for (comm = 0; zone_table[zone].cmd[comm].command != 'S'; comm++)
@@ -474,7 +479,7 @@ void renum_zone_table(void)
 		cmd->arg1 = rnum;
 		break;
 	    case 'Z':
-		struct zone_flag zflag;
+		zone_flag zflag;
 
 		zflag.add_flags = cmd->arg1;
 		zflag.del_flags = cmd->arg2;
@@ -525,11 +530,11 @@ void boot_zones(const char* file)
 	if (!zon)
 	{
 	    zc = 100;
-	    CREATE(zone_table, struct zone_data, zc);
+	    CREATE(zone_table, zone_data, zc);
 	}
 	else if (zon >= zc) {
 	    zc += 10;
-	    RECREATE(zone_table, struct zone_data, zc);
+	    RECREATE(zone_table, zone_data, zc);
 	}
     
 	zone_table[zon].name = fread_string(fl);
@@ -557,12 +562,12 @@ void boot_zones(const char* file)
 	    if (!zone_table[zon].cmd)
 	    {
 		cc = 50;
-		CREATE(zone_table[zon].cmd, struct reset_com, cc);
+		CREATE(zone_table[zon].cmd, reset_com, cc);
 	    }
 	    else if (cmd_no >= cc)
 	    {
 		cc += 20;
-		RECREATE(zone_table[zon].cmd, struct reset_com, cc);
+		RECREATE(zone_table[zon].cmd, reset_com, cc);
 	    }
 
 	    zone_table[zon].cmd[cmd_no].command = *ptr;
@@ -604,7 +609,7 @@ void boot_zones(const char* file)
 void kill_zones(void)
 {
     int			zone;
-    struct zone_data*	z;
+    zone_data*	z;
     
     for(zone = top_of_zone_table, z = zone_table ; zone >= 0 ; --zone, ++z)
     {
@@ -617,14 +622,14 @@ void kill_zones(void)
 /* execute the reset command table of a given zone */
 void reset_zone(int zone, int init)
 {
-    struct char_data *mob;
-    struct char_data *master;
-    struct obj_data *obj, *obj_to;
-    struct room_data	*rp;
+    char_data *mob;
+    char_data *master;
+    room_data	*rp;
     int low, high;
-    struct zone_data*	z = zone_table + zone;
-    struct reset_com*	cmd;
-    
+    zone_data*	z = zone_table + zone;
+    reset_com*	cmd;
+    obj_data* obj;
+
     low = zone > 0 ? zone_table[zone - 1].top + 1 : 0;
     high = zone_table[zone].top;
     
@@ -698,6 +703,8 @@ void reset_zone(int zone, int init)
 	    }
 	    else if(UnderLimit(cmd->arg1, cmd->arg2, init))
 	    {
+		obj_data* obj;
+
 		if((obj = make_object(cmd->arg1, REAL)) == NULL)
 		{
 		    print_log("Problem loading object %d",
@@ -714,6 +721,9 @@ void reset_zone(int zone, int init)
 	case 'P':		/* object to object */
 	    if(UnderLimit(cmd->arg1, cmd->arg2, init))
 	    {
+		obj_data* obj;
+		obj_data* obj_to;
+
 		if((obj = make_object(cmd->arg1, REAL)) == NULL)
 		{
 		    print_log("Problem loading object %d",
@@ -742,6 +752,8 @@ void reset_zone(int zone, int init)
 	    }
 	    else if(UnderLimit(cmd->arg1, cmd->arg2, init))
 	    {
+		obj_data* obj;
+
 		if((obj = make_object(cmd->arg1, REAL)) == NULL)
 		{
 		    print_log("Problem loading object: %d",
@@ -796,6 +808,11 @@ void reset_zone(int zone, int init)
 		    print_log(
 			      "Error in zone file: mob %d equips location %d more than once",
 			      virt_mobile(mob->nr), cmd->arg3);
+		}
+		else if(cmd->arg3 < 1 || cmd->arg3 >= MAX_WEAR)
+		{
+		    print_log("Object %d equipped illegal pos #%d",
+			      cmd->arg1, cmd->arg3);
 		}
 		else if(!(obj = make_object(cmd->arg1, REAL)))
 		{
@@ -905,22 +922,22 @@ void Zwrite (FILE *fp, char cmd, int tf, int arg1, int arg2, int arg3,
    }
 }
 
-void RecZwriteObj(FILE *fp, struct obj_data *o)
+void RecZwriteObj(FILE *fp, obj_data *o)
 {
-   struct obj_data *t;
+    if (ITEM_TYPE(o) == ITEM_CONTAINER) {
+	obj_data* obj;
 
-   if (ITEM_TYPE(o) == ITEM_CONTAINER) {
-     for (t = o->contains; t; t=t->next_content) {
-       Zwrite(fp, 'P', 1, ObjVnum(t), obj_index[t->item_number].number,
-	      ObjVnum(o), OBJ_SHORT(t));
-       RecZwriteObj(fp, t);
-     }
-   } else {
-     return;
-   }
+	OBJ_IN_LIST(obj, o->contains)
+	    Zwrite(fp, 'P', 1,
+		   ObjVnum(obj),
+		   obj_index[obj->item_number].number,
+		   ObjVnum(obj), OBJ_SHORT(obj));
+	    RecZwriteObj(fp, obj);
+	END;
+    }
 }
 
-FILE *MakeZoneFile( struct char_data *c)
+FILE *MakeZoneFile( char_data *c)
 {
   char buf[256];
   FILE *fp;
@@ -941,9 +958,9 @@ void init_world(void)
 #endif
 }
 
-struct room_data *room_find_or_create(int key)
+room_data *room_find_or_create(int key)
 {
-  struct room_data *rv;
+  room_data *rv;
 
   rv = real_roomp(key);
   if (rv)
@@ -956,7 +973,7 @@ struct room_data *room_find_or_create(int key)
   return rv;
 }
 
-int room_enter(int key, struct room_data* rv)
+int room_enter(int key, room_data* rv)
 {
   if((key < 0) || (key >= WORLD_SIZE))
   {
@@ -980,7 +997,7 @@ int room_enter(int key, struct room_data* rv)
 
 int room_remove(int key)
 {
-   struct room_data *tmp;
+   room_data *tmp;
 
 #if HASH
    tmp = hash_remove(&room_db, key);
@@ -1003,7 +1020,7 @@ void room_iterate(room_iterate_func func, void *cdata)
 
   for (i=0; i<=top_of_world; i++)
   {
-    struct room_data  *temp;
+    room_data  *temp;
   
     if((temp = room_db[i]) != 0)
        (func)(i, temp, cdata);
@@ -1014,7 +1031,7 @@ void room_iterate(room_iterate_func func, void *cdata)
 
 void zone_room_flags(int rnum, room_data *rp, void *data)
 {
-    struct zone_flag *zflags = (struct zone_flag *) data;
+    zone_flag *zflags = (zone_flag *) data;
 
     if (zflags->zone == rp->zone)
     {
@@ -1026,7 +1043,7 @@ void zone_room_flags(int rnum, room_data *rp, void *data)
 /*
 **  this duplicates the code in room_find, because it is much quicker this way.
 */
-struct room_data *real_roomp(int virt)
+room_data *real_roomp(int virt)
 {
 #if HASH
   return hash_find(&room_db, virt);
@@ -1035,10 +1052,10 @@ struct room_data *real_roomp(int virt)
 #endif
 }
 
-int same_zone(struct char_data* ch, struct char_data* vict)
+int same_zone(char_data* ch, char_data* vict)
 {
-    struct room_data*	cr;
-    struct room_data*	vr;
+    room_data*	cr;
+    room_data*	vr;
 
     if(!ch || !vict)
 	return 0;
@@ -1055,14 +1072,15 @@ void purge_rooms(void)
     
     for(i = 0 ; i < WORLD_SIZE ; ++i)
     {
-	struct room_data*	rp =  room_db[i];
+	room_data*	rp =  room_db[i];
 
 	if(rp)
 	{
-	    struct char_data*	ch;
-	    
-	    while((ch = rp->people))
+	    while(!rp->people.empty())
 	    {
+		char_data*	ch = rp->people.back();
+		rp->people.pop_back();
+
 		BEGIN_ACTOR(ch)
 		{
 		    extract_char(ch);
@@ -1070,18 +1088,18 @@ void purge_rooms(void)
 		END_ACTOR;
 	    }
 	    
-	    while(rp->contents)
-		extract_obj(rp->contents);
+	    while(!rp->contents.empty())
+		extract_obj(rp->contents.back());
 	    delete rp;
 	}
     }
 }
 
-void SetObjectLevel(struct obj_data* obj, int level)
+void SetObjectLevel(obj_data* obj, int level)
 {
-    struct obj_data*	proto;
+    obj_data*	proto;
     
-    proto = (struct obj_data*) obj_index[obj->item_number].proto;
+    proto = (obj_data*) obj_index[obj->item_number].proto;
     
     if(proto && proto->level && proto->level < level)
 	level = proto->level;
@@ -1096,7 +1114,7 @@ void SetObjectLevel(struct obj_data* obj, int level)
 }
 
 
-void free_dir(struct room_direction_data *dir)
+void free_dir(room_direction_data *dir)
 {
     if(dir->general_description)
 	FREE(dir->general_description);
@@ -1107,7 +1125,7 @@ void free_dir(struct room_direction_data *dir)
 }
 
 
-void free_extra_descr(struct extra_descr_data *extra)
+void free_extra_descr(extra_descr_data *extra)
 {
     ss_free(extra->keyword);
     ss_free(extra->description);
@@ -1149,12 +1167,9 @@ room_data::room_data(void)
 
     specials = NULL;
 
-    contents = NULL;
-    people = NULL;
     mob_count = 0;
     pcs_in_room = 0;
     
-    lurkers = 0;
     deaths = NULL;
 
     room_count++;
@@ -1164,9 +1179,10 @@ room_data::room_data(void)
 room_data::~room_data(void)
 {
     int i;
-    struct extra_descr_data *ptr, *next_one;
+    extra_descr_data *ptr, *next_one;
     mob_death *md;
-    
+    char_data* ch;
+
     if(tele_event)
 	delete tele_event;
     if(river_event)
@@ -1188,12 +1204,18 @@ room_data::~room_data(void)
 	    free_dir(dir_option[i]);
 
     /* release characters */
-    while(char_data* ch = people)
-	extract_char(ch);
+    while(!people.empty())
+    {
+	extract_char(people.back());
+	people.pop_back();
+    }
 
     /* and lurkers */
-    while(char_data* ch = lurkers)
-	extract_char(ch);
+    while(!lurkers.empty())
+    {
+	extract_char(lurkers.back());
+	lurkers.pop_back();
+    }
 
     /* death records */
     while((md = deaths) != NULL)

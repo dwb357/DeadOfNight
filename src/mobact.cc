@@ -4,8 +4,8 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/19 03:41:03 $
-*  $Revision: 1.31 $
+*  $Date: 1998/08/23 08:36:25 $
+*  $Revision: 1.32 $
  ************************************************************************* */
 
 #include "config.h"
@@ -25,7 +25,6 @@
 #include "utility.h"
 #include "constants.h"
 #include "mobact.h"
-#include "hash.h"
 #include "skills.h"
 #include "util_str.h"
 #include "track.h"
@@ -39,47 +38,46 @@
 #include "vnum.h"
 
 /* forward declarations */
-int AssistFriend( struct char_data *ch);
-int SameRace( struct char_data *ch1, struct char_data *ch2);
-int MobFriend( struct char_data *ch, struct char_data *f);
-int mobile_sounds(struct char_data* ch);
+int AssistFriend( char_data *ch);
+int SameRace( char_data *ch1, char_data *ch2);
+int MobFriend( char_data *ch, char_data *f);
+int mobile_sounds(char_data* ch);
 
-struct char_data *aggro_scan(struct char_data *mob, int range, int cnd, int *tdr) 
+char_data *aggro_scan(char_data *mob, int range, int cnd, int *tdr) 
 {
-   int i, r, rm = mob->in_room;
-   struct char_data *spud;
+    int i, r, rm = mob->in_room;
+    char_data *spud;
 
-   for (i=0;i<6;i++) {
-      r = 0;
-      rm = mob->in_room;
-      while (r<range) {
-         if (clearpath(mob, rm,i)) {
-            rm = real_roomp(rm)->dir_option[i]->to_room;
-            r++;
-            for (spud=real_roomp(rm)->people;spud;spud=spud->next_in_room) {
-               if ((CAN_SEE(mob,spud))&&(!IS_MOB(spud))&&(GET_MAX_LEVEL(spud)<61)) {
-                  if(!IS_SET(mob->mob_act,ACT_STAY_ZONE) ||
-		     (real_roomp(rm)->zone==real_roomp(mob->in_room)->zone))
-		  {
-                     *tdr = i; 
-                     if (cnd==0) return spud;
-/*
-                     if ((cnd==1)&&(is_pissed(mob,spud))) return spud;
-*/
-                  }
-               }
-            }
-         } else {
-            r = range + 1;
-         }
-      }
-   }
-   return NULL;
+    for (i=0;i<6;i++) {
+	r = 0;
+	rm = mob->in_room;
+	while (r<range) {
+	    if (clearpath(mob, rm,i)) {
+		rm = real_roomp(rm)->dir_option[i]->to_room;
+		r++;
+		CHAR_IN_LIST(spud, real_roomp(rm)->people)
+		    if(CAN_SEE(mob, spud) &&
+		       !IS_MOB(spud) &&
+		       !IS_GOD(spud) &&
+		       (!IS_SET(mob->mob_act, ACT_STAY_ZONE) ||
+			real_roomp(rm)->zone == 
+			real_roomp(mob->in_room)->zone))
+			{
+			    *tdr = i; 
+			    if (cnd==0) return spud;
+			}
+		END;
+	    } else {
+		r = range + 1;
+	    }
+	}
+    }
+    return NULL;
 }
 
-int mobile_guardian(struct char_data *ch)
+int mobile_guardian(char_data *ch)
 {
-    struct char_data *targ = 0;
+    char_data *targ = 0;
     int i;
   
     if (ch->in_room > -1) {
@@ -114,12 +112,12 @@ int mobile_guardian(struct char_data *ch)
     return FALSE;
 }
 
-int mobile_wander(struct char_data *ch)
+int mobile_wander(char_data *ch)
 {
     int	door = 0;
-    struct room_direction_data	*exitp = 0;
-    struct room_data*	rp = 0;
-    struct room_data*	dst;
+    room_direction_data	*exitp = 0;
+    room_data*	rp = 0;
+    room_data*	dst;
   
     if(GET_POS(ch) != POSITION_STANDING ||
        (door = number(0, 15)) > 5 ||
@@ -145,7 +143,7 @@ int mobile_wander(struct char_data *ch)
     return FALSE;
 }
 
-void FoundHated (struct char_data *ch, struct char_data *targ)
+void FoundHated (char_data *ch, char_data *targ)
 {
   if (check_peaceful(ch, "This room is too peaceful to fight in.\n\r")) {
     return;
@@ -164,10 +162,10 @@ void FoundHated (struct char_data *ch, struct char_data *targ)
   hit (ch, targ, 0);
 }
 
-int MobHunt(struct char_data *ch)
+int MobHunt(char_data *ch)
 {
   int res, dest;
-  struct char_data* vict;
+  char_data* vict;
   
   if(IS_PC(ch))
       return 0;
@@ -206,35 +204,36 @@ int MobHunt(struct char_data *ch)
   return 0;
 }
 
-int MobScavenge(struct char_data *ch)
+int MobScavenge(char_data *ch)
 {
-  struct obj_data *best_obj=0, *obj=0;
-  int max;
-  
-  if ((real_roomp(ch->in_room))->contents && !number(0,5)) {
-    for (max = 1,best_obj = 0,obj = (real_roomp(ch->in_room))->contents;
-	 obj; obj = obj->next_content) {
-      if (CAN_GET_OBJ(ch, obj)) {
-	if (obj->cost > max) {
-	  best_obj = obj;
-	  max = obj->cost;
-	}
-      }
-    } /* for */
+    room_data* rp = real_roomp(ch->in_room);
+
+    if(!rp->contents.empty() && !number(0,5)) {
+	int max = 1;
+	obj_data *best_obj = 0, *obj;
+	
+	OBJ_IN_LIST(obj, rp->contents)
+	    if (CAN_GET_OBJ(ch, obj)) {
+		if (obj->cost > max) {
+		    best_obj = obj;
+		    max = best_obj->cost;
+		}
+	    }
+	END;
     
-    if (best_obj) {
-      if (CheckForAnyTrap(ch, best_obj))
-	return TRUE;
+	if (best_obj) {
+	    if (CheckForAnyTrap(ch, best_obj))
+		return TRUE;
       
-      obj_from_room(best_obj);
-      obj_to_char(best_obj, ch);
-      act("$n gets $p.",FALSE,ch,best_obj,0,TO_ROOM);
-      if((!CAN_WEAR(best_obj, WEAR_ONHAND)) && (can_wear_test(ch,best_obj))) 
-	do_wear(ch,fname(OBJ_NAME(best_obj)),0); /*** wear item ***/
-      return TRUE;
+	    obj_from_room(best_obj);
+	    obj_to_char(best_obj, ch);
+	    act("$n gets $p.",FALSE,ch,best_obj,0,TO_ROOM);
+	    if((!CAN_WEAR(best_obj, WEAR_ONHAND)) && (can_wear_test(ch,best_obj))) 
+		do_wear(ch,fname(OBJ_NAME(best_obj)),0); /*** wear item ***/
+	    return TRUE;
+	}
     }
-  }
-  return FALSE;
+    return FALSE;
 }
 
 void do_attack(char_data* ch, char_data* vict)
@@ -243,9 +242,9 @@ void do_attack(char_data* ch, char_data* vict)
 	hit(ch, vict, 0);
 }
 
-void mobile_activity(struct char_data *ch)
+void mobile_activity(char_data *ch)
 {
-    struct char_data *tmp_ch = 0;
+    char_data *tmp_ch = 0;
  
     /* polies don't do auto actions */
     if(IS_SET(ch->mob_act, ACT_POLYSELF))
@@ -382,7 +381,7 @@ void mobile_activity(struct char_data *ch)
   
   
   
-int SameRace( struct char_data *ch1, struct char_data *ch2)
+int SameRace( char_data *ch1, char_data *ch2)
 {    
     if ((!ch1) || (!ch2))
       return(FALSE);
@@ -403,10 +402,10 @@ int SameRace( struct char_data *ch1, struct char_data *ch2)
     return(FALSE);
 }
   
-int AssistFriend( struct char_data *ch)
+int AssistFriend( char_data *ch)
 {
-    struct char_data *damsel, *targ, *tmp_ch;
-    struct room_data* rp;
+    char_data *damsel, *targ, *tmp_ch;
+    room_data* rp;
     
     damsel = 0;
     targ = 0;
@@ -436,8 +435,7 @@ int AssistFriend( struct char_data *ch)
        find the people who are fighting
        */
   
-    for(tmp_ch = rp->people ; tmp_ch ; tmp_ch = tmp_ch->next_in_room)
-    {
+    CHAR_IN_LIST(tmp_ch, rp->people)
 	char_data*	race = 0;
 	
 	if(tmp_ch->fighting && CAN_SEE(ch, tmp_ch))
@@ -453,7 +451,7 @@ int AssistFriend( struct char_data *ch)
 
 	if(!damsel)
 	    damsel = race;
-    }
+    END;
   
     if (damsel) 
     {
@@ -473,83 +471,86 @@ int AssistFriend( struct char_data *ch)
     return FALSE;
 }
   
-void FindABetterWeapon(struct char_data *mob)
+obj_data* FindABetterWeapon(char_data *mob, obj_data* best, obj_data* obj)
 {
-  struct obj_data *o, *best;
-  /*
-    pick up and wield weapons
-    Similar code for armor, etc.
+    if(!best || !IS_WEAPON(best))
+	return obj;
+
+    if(!obj || !IS_WEAPON(obj))
+	return best;
+
+    return GetDamage(best, mob) >= GetDamage(obj, mob) ? best : obj;
+}
+    
+obj_data* FindABetterWeapon(char_data *mob, obj_data* best, obj_list& list)
+{
+    obj_data*	obj;
+    int		dam = best ? GetDamage(best, mob) : 0;
+
+    OBJ_IN_LIST(obj, list)
+	if(IS_WEAPON(obj))
+	{
+	    int		t = GetDamage(obj, mob);
+
+	    if(!best || (t > dam))
+	    {
+		best = obj;
+		dam = t;
+	    }
+	}
+    END;
+
+    return best;
+}
+
+void FindABetterWeapon(char_data *mob)
+{
+    obj_data *o, *best;
+    /*
+      pick up and wield weapons
+      Similar code for armor, etc.
     */
   
-  /* check whether this mob can wield */
-  if (!HasHands(mob)) return;
+    /* check whether this mob can wield */
+    if (!HasHands(mob)) return;
   
-  if (!real_roomp(mob->in_room)) return;
+    if (!real_roomp(mob->in_room)) return;
   
-  /* check room */
-  best = 0;
-  for (o = real_roomp(mob->in_room)->contents; o; o = o->next_content) {
-    if (best && IS_WEAPON(o)) {
-      if (GetDamage(o,mob) > GetDamage(best,mob)) {
-	best = o;
-      }
-    } else {
-      if (IS_WEAPON(o)) {
-	best = o;
-      }
-    }
-  }
-  /* check inv */
-  for (o = mob->carrying; o; o=o->next_content) {
-    if (best && IS_WEAPON(o)) {
-      if (GetDamage(o,mob) > GetDamage(best,mob)) {
-	best = o;
-      }
-    } else {
-      if (IS_WEAPON(o)) {
-	best = o;
-      }
-    }
-  }
-  
-  if (mob->equipment[WEAR_ONHAND]) {
-    if (best) {
-       if (GetDamage(mob->equipment[WEAR_ONHAND],mob) >= GetDamage(best,mob)) {
-          best = mob->equipment[WEAR_ONHAND];
-       }
-    } else {
-      best = mob->equipment[WEAR_ONHAND];
-    }
-  }
+    /* check room */
+    best = FindABetterWeapon(mob, NULL, real_roomp(mob->in_room)->contents);
 
-  if (best) {
-     if (GetHandDamage(mob) > GetDamage(best, mob)) {
-        best = 0;
-     }
-  } else {
-    return;  /* nothing to choose from */
-  }
+    /* check inv */
+    best = FindABetterWeapon(mob, best, mob->carrying);
 
-  if (best) {
-      /*
-	out with the old, in with the new
-      */
-      if (best->carried_by == mob) {
-	 if (mob->equipment[WEAR_ONHAND]) {
-            do_remove(mob, OBJ_NAME(mob->equipment[WEAR_ONHAND]), 0);
-	 }
-         do_wield(mob, OBJ_NAME(best), 0);
-      } else if (best->equipped_by == mob) {
-	/* do nothing */
-	  return;
-      } else {
-         do_get(mob, OBJ_NAME(best), 0);
-      }      
-  } else {
-    if (mob->equipment[WEAR_ONHAND]) {
-      do_remove(mob, OBJ_NAME(mob->equipment[WEAR_ONHAND]), 0);
+    /* check current weapon */
+    best = FindABetterWeapon(mob, best, mob->equipment[WEAR_ONHAND]);
+
+    if(!best)
+	return;
+
+    if (GetHandDamage(mob) > GetDamage(best, mob))
+    {
+	if (mob->equipment[WEAR_ONHAND]) {
+	    do_remove(mob, OBJ_NAME(mob->equipment[WEAR_ONHAND]), 0);
+	}
     }
-  }
+    else
+    {
+	/*
+	  out with the old, in with the new
+	*/
+	if (best->carried_by == mob) {
+	    if (mob->equipment[WEAR_ONHAND]) {
+		do_remove(mob, OBJ_NAME(mob->equipment[WEAR_ONHAND]), 0);
+	    }
+	    do_wield(mob, OBJ_NAME(best), 0);
+	} else if (best->equipped_by == mob) {
+	    /* do nothing */
+	    return;
+	} else {
+	    do_get(mob, OBJ_NAME(best), 0);
+	}      
+    }
 }
       
 /*
@@ -558,7 +559,7 @@ void FindABetterWeapon(struct char_data *mob)
 */
 
 
-int MobFriend( struct char_data *ch, struct char_data *f)
+int MobFriend( char_data *ch, char_data *f)
 {
     if(ch->master == f)	
 	return TRUE;
@@ -572,7 +573,7 @@ int MobFriend( struct char_data *ch, struct char_data *f)
     return(FALSE);
 }
 
-int mobile_sounds(struct char_data* ch)
+int mobile_sounds(char_data* ch)
 {
     char buf[256];
     
@@ -609,10 +610,10 @@ int mobile_sounds(struct char_data* ch)
     return 0;
 }
 
-int go_direction(struct char_data *ch, int dir, int tracking)
+int go_direction(char_data *ch, int dir, int tracking)
 {
-    struct room_data *rp = real_roomp(ch->in_room);
-    struct room_data *new_room;
+    room_data *rp = real_roomp(ch->in_room);
+    room_data *new_room;
     
     if (ch->fighting)
 	return 0;

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/23 23:02:25 $
-*  $Revision: 1.28 $
+*  $Date: 1998/08/24 00:23:26 $
+*  $Revision: 1.29 $
 */
 #include "config.h"
 
@@ -886,10 +886,8 @@ char_data*	RandomOpponent(char_data* ch, char_data* cont)
     if(!rp)
 	return NULL;
 
-    for(points = 0, victim = rp->people ;
-	victim ; 
-	victim = victim->next_in_room)
-    {
+    points = 0;
+    CHAR_IN_LIST(victim, rp->people)
 	if(!can_attack(ch, victim) ||
 	   victim == cont ||
 	   in_group(victim, cont))
@@ -905,13 +903,10 @@ char_data*	RandomOpponent(char_data* ch, char_data* cont)
 	// this guy's not paying attention
 	if(!AWAKE(victim))
 	    points++;
-    }
+    END;
 
     points = number(0, points);
-    for(victim = rp->people ;
-	victim ; 
-	victim = victim->next_in_room)
-    {
+    CHAR_IN_LIST(victim, rp->people)
 	if(!can_attack(ch, victim) ||
 	   victim == cont ||
 	   in_group(victim, cont))
@@ -930,7 +925,7 @@ char_data*	RandomOpponent(char_data* ch, char_data* cont)
 
 	if(points <= 0)
 	    return victim;
-    }
+    END;
 
     return NULL;
 }

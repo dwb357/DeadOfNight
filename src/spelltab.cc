@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:42 $
-*  $Revision: 1.45 $
+*  $Date: 1998/08/04 05:07:18 $
+*  $Revision: 1.46 $
  */
 
 #include "config.h"
@@ -259,7 +259,6 @@ bool spell_info::CanLearn(char_data* ch)
 void spell_info::do_area_attack(byte level, char_data* ch, int type)
 {
     struct char_data* victim;
-    struct char_data* next;
     struct room_data* roomp;
 
     if(!(roomp = real_roomp(ch->in_room)))
@@ -268,18 +267,15 @@ void spell_info::do_area_attack(byte level, char_data* ch, int type)
 		GET_NAME(ch), ch->in_room);
     }
     
-    for (victim = roomp->people ; victim ; victim = next)
-    {
-	next = victim->next_in_room;
+    CHAR_IN_LIST(victim, roomp->people)
 	if (!IS_IMMORTAL(victim) && !in_group(ch, victim))
 	    spell(level, ch, type, victim, 0);
-    }
+    END;
 }
 
 void spell_info::do_area_spell(byte level, struct char_data* ch, int type)
 {
     struct char_data* victim;
-    struct char_data* next;
     struct room_data* roomp;
 
     if(!(roomp = real_roomp(ch->in_room)))
@@ -288,11 +284,9 @@ void spell_info::do_area_spell(byte level, struct char_data* ch, int type)
 		GET_NAME(ch), ch->in_room);
     }
     
-    for (victim = roomp->people ; victim ; victim = next)
-    {
-	next = victim->next_in_room;
+    CHAR_IN_LIST(victim, roomp->people)
 	if(in_group(ch, victim))
 	    spell(level, ch, type, victim, 0);
-    }
+    END;
 }
 

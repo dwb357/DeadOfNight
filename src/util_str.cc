@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/10/16 17:06:50 $						  *
-*  $Revision: 1.25 $							  *
+*  $Date: 1998/10/16 19:10:58 $						  *
+*  $Revision: 1.26 $							  *
 */
 
 #include "config.h"
@@ -46,22 +46,16 @@ int scan_number(const char *text, int *rval)
 int get_number(char **name)
 {
     int i;
-    char *ppos;
-    char number[MAX_INPUT_LENGTH] = "";
-  
-    if ((ppos = strchr(*name, '.')) && ppos[1]) {
-	*ppos++ = '\0';
-	strcpy(number,*name);
-	strcpy(*name, ppos);
-    
-	for(i=0; *(number+i); i++)
-	    if (!isdigit(*(number+i)))
-		return(0);
-    
-	return(atoi(number));
+    char* ptr;
+
+    i = strtol(*name, &ptr, 10);
+    if(*ptr == '.')
+    {
+	*name = ptr + 1;
+	return i;
     }
-  
-    return(1);
+
+    return 1;
 }
 
 /* returns: 0 if equal, 1 if arg1 > arg2, -1 if arg1 < arg2  */

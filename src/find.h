@@ -1,12 +1,12 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/06/13 20:17:00 $
-*  $Revision: 1.4 $
+*  $Author: dwb $
+*  $Date: 1998/06/11 06:59:34 $
+*  $Revision: 1.5 $
 */
 
 /* objects */
-obj_data *get_obj_in_list(char *name, obj_data *list);
-obj_data *get_obj_in_list_num(int num, obj_data *list);
+obj_data *get_obj_in_list(char *name, obj_list& list);
+obj_data *get_obj_in_list_num(int num, obj_list& list);
 obj_data *get_obj(char *name);
 obj_data *get_obj_by_room(room_data *room, char *name);
 obj_data *get_obj_by_obj(obj_data *obj, char *name);
@@ -25,7 +25,7 @@ char_data *get_char_by_obj(obj_data *obj, char *name);
 char_data *get_char_room_vis(char_data *ch, char *name);
 char_data *get_char_vis_world(char_data *ch, char *name, int *count);
 char_data *get_char_vis(char_data *ch, char *name);
-obj_data *get_obj_in_list_vis(char_data *ch, char *name, obj_data *list);
+obj_data *get_obj_in_list_vis(char_data *ch, char *name, obj_list& list);
 obj_data *get_obj_vis(char_data *ch, char *name);
 obj_data *get_obj_vis_world(char_data *ch, char *name, int *count);
 obj_data *get_obj_in_equip_vis(char_data* ch, char* name);

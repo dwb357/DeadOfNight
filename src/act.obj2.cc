@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/18 05:03:03 $
-*  $Revision: 1.35 $
+*  $Date: 1998/08/02 21:12:18 $
+*  $Revision: 1.36 $
 ************************************************************************* */
 
 #include "config.h"
@@ -931,9 +931,7 @@ void do_wear(struct char_data *ch, char *argument, int cmd)
 	send_to_char("Wear what?\n\r", ch);
     else if (!strcmp(arg1,"all"))
     {
-	for (obj_object = ch->carrying; obj_object; obj_object = next_obj)
-	{
-	    next_obj = obj_object->next_content;
+	OBJ_IN_LIST(obj_object, ch->carrying)
 	    keyword = -2;
 	
 	    if (CAN_WEAR(obj_object,ITEM_WEAR_FINGER)) keyword = WEAR_FINGER_R;
@@ -959,7 +957,7 @@ void do_wear(struct char_data *ch, char *argument, int cmd)
 		print_ch(ch,"%s :", OBJ_SHORT(obj_object));
 		wear(ch, obj_object, keyword);
 	    }
-	}
+	END;
     }
     else if((obj_object = get_obj_in_list_vis(ch, arg1, ch->carrying)) == NULL)
     {
@@ -1097,7 +1095,7 @@ void do_remove(struct char_data *ch, char *argument, int cmd)
   
   if (!strcmp(arg1,"all"))
   {
-    for (j=0;j<MAX_WEAR;j++)
+    for (j=1;j<MAX_WEAR;j++)
       if(ch->equipment[j])
 	remove_equip(ch, j, FALSE);
     act("$n stops using $s equipment.",TRUE,ch,NULL,0,TO_ROOM);
@@ -1116,7 +1114,7 @@ void do_remove(struct char_data *ch, char *argument, int cmd)
 	P = T + strlen(T);
 
       j = atoi(T);
-      if(j<0 || j>=MAX_WEAR || !ch->equipment[j])
+      if(j<1 || j>=MAX_WEAR || !ch->equipment[j])
       {
 	print_ch(ch, "You aren't wearing %s\n\r", T);
       }
