@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/27 22:24:18 $
-*  $Revision: 1.3 $
+*  $Date: 1998/12/28 05:26:39 $
+*  $Revision: 1.4 $
 */
 #include "config.h"
 
@@ -125,6 +125,17 @@ void do_bleed(char_data *ch, char* args, int cmdNo)
 
 	// learn a little
 	LearnFromMistake(ch, SKILL_BLEED, FALSE);
+    }
+    else if(IsUndead(vict) && !IsVampire(vict))
+    {
+	act("You remember that undead have no blood.",
+	    FALSE, ch, NULL, NULL, TO_CHAR);
+	act("$n nibbles daintily on $N's neck.",
+	    FALSE, ch, NULL, vict, TO_ROOM);
+	act("$n nibbles daintily on your neck.",
+	    FALSE, ch, NULL, vict, TO_VICT);
+
+	aggr = TRUE;
     }
     else			// success
     {
