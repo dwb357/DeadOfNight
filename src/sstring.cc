@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:40 $
-*  $Revision: 1.3 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:26 $
+*  $Revision: 1.4 $
  */
 
 #include "config.h"
@@ -251,6 +251,9 @@ int ss_match(sstring_t* a, sstring_t* b, int ignore_case)
     if(a == b)
 	return 1;
 
+    if(!a || !b)
+	return 0;
+    
     if(ignore_case)
 	return str_cmp(ss_data(a), ss_data(b)) == 0;
     else
