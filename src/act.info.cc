@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/01 02:23:58 $
-*  $Revision: 1.54 $
+*  $Date: 1996/04/01 09:29:04 $
+*  $Revision: 1.55 $
  ***************************************************************************/
 
 #include "config.h"
@@ -3009,7 +3009,28 @@ void do_diagnose(struct char_data *ch, char *argument, int)
       send_to_char("Who would you like to diagnose?\n\r", ch);
 }
 
-void delete_player(const char* name, struct char_data* ch);
+void delete_player(const char* name, struct char_data* ch)
+{
+    char	path[256];
+    char*	n = lower(name);
+    
+    sprintf(path, "players.d/%c/%s", *n, n);
+    if(unlink(path) && (errno != ENOENT))
+    {
+	print_log("%s: %s", path, strerror[errno]);
+    }
+
+    print_log("%s has been deleted", path);
+    print_log("%s has been deleted", name);
+
+    remove_char_from_hero_list(ch);
+
+    if(ch)
+    {
+	send_to_char("You have been deleted.\n\r", ch);
+	extract_char(ch);
+    }
+}
 
 void do_delete(struct char_data* ch, char* arg, int cmd)
 {
@@ -3034,26 +3055,5 @@ void do_delete(struct char_data* ch, char* arg, int cmd)
 	delete_player(arg, target);
     else
 	delete_player(arg, NULL);
-}
-
-void delete_player(const char* name, struct char_data* ch)
-{
-    char	path[256];
-    char*	n = lower(name);
-    
-    sprintf(path, "players.d/%c/%s", *n, n);
-    if(unlink(path) && (errno != ENOENT))
-    {
-	print_log("%s: %s", path, strerror[errno]);
-    }
-
-    print_log("%s has been deleted", path);
-    print_log("%s has been deleted", name);
-
-    if(ch)
-    {
-	send_to_char("You have been deleted.\n\r", ch);
-	extract_char(ch);
-    }
 }
     
