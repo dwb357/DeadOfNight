@@ -1011,3 +1011,58 @@ S
 15648 1 1100 1500 1800 2600
 15649 1 900 1500 1600 2600
 ~
+#SHOPS
+#15600
+15600
+15601
+15602
+0
+0
+0.8
+1.4
+2
+10
+3
+0
+0
+%s You do not seem to have that.~
+%s I'm afraid I do not have that item in stock.~
+%s My apologies; I do not carry that item.~
+%s I cannot afford to buy that.~
+%s It seems you cannot afford that.~
+%s I will part with it for %d gold.~
+%s Here is %d gold for this item.~
+1
+0
+15600
+0
+15628
+6
+12
+13
+20
+#ZONE
+#15600
+Gan Garee~
+15699 30 2
+* AUTHOR: Tamrissa
+*                      mobs
+M 0     15600     1     15628    shopkeeper
+G 1     15600     30          waterbreath potion
+G 2     15601     30          fly potion
+G 3     15602     30          recall scroll
+M 0     15601     12     15658    haunt
+M 0     15601     12     15661    haunt
+M 0     15601     12     15665    haunt
+M 0     15601     12     15666    haunt
+M 0     15601     12     15666    haunt
+M 0     15601     12     15668    haunt
+*                      doors
+D 0     15685     5     1    upper door
+D 0     15684     4     1    upper door
+D 0     15684     5     1    lower door
+D 0     15674     4     1    lower door
+*                      objects
+X 0     15603     15668          rem fountain (stylish!)
+O 0     15603     99     15668    Fountain
+S
