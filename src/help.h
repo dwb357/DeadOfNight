@@ -45,9 +45,11 @@ public:
 
     int minTrust(void) const;
 
+    static void InitHelp2(void);
     static void InitHelp(void);
     static void Kill(void);
     static void AddHelp(help_data* hd);
+    static void ParseXMLhelp_entry(DOMNode*,help_data*);
 
     void addSeealso(const sstring_t&);
     void addDescription(const sstring_t&, int = 0);
@@ -214,5 +216,18 @@ inline const sstring_t& help_data::getDamage(void) const
 {
     return damage;
 }
+
+#define ELEMENT_KEYWORD 0
+#define ELEMENT_SYNTAX 1
+#define ELEMENT_LEVEL 2
+#define ELEMENT_MANA 3
+#define ELEMENT_MOVE 4
+#define ELEMENT_RACE 5
+#define ELEMENT_TYPE 6
+#define ELEMENT_DURATION 7
+#define ELEMENT_DAMAGE 8
+#define ELEMENT_HELPDESC 9
+#define ELEMENT_SEEALSO 10
+#define MAX_ELEMENT_TYPE 11
 
 #endif

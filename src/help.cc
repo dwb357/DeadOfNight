@@ -17,6 +17,22 @@
 #include "XMLTranscode.h"
 #include "XMLUtils.h"
 
+const char* help_element_types[] = {
+    "keyword",
+    "syntax",
+    "level",
+    "mana",
+    "move",
+    "race",
+    "type",
+    "duration",
+    "damage",
+    "helpdesc",
+    "seealso",
+    "\n"
+};
+
+
 void help_data::addSeealso(const sstring_t& sa)
 {
     sas.push_back(sa);;
@@ -128,16 +144,149 @@ int help_hash(char data)
     }
 }
 
+void help_data::InitHelp2(void)
+{
+  Kill();
+
+  helpParseTable = MakeParseTable(help_hash(0),help_hash);
+  XMLFile parser;
+  DOMDocument *doc = parser.parse(HELP_XML_FILE,"helptable");
+
+  if( NULL == doc ) {
+    print_log("InitHelp::%s", parser.GetError().c_str());
+  }
+
+  DOMElement *list = doc->getDocumentElement();
+  DOMNamedNodeMap *attribs = list->getAttributes();
+  for ( unsigned int i = 0 ; i < attribs->getLength() ; ++i ) {
+    DOMNode *attr = attribs->item(i);
+    XMLTranscode name(attr->getNodeName());
+    XMLTranscode value(attr->getNodeValue());
+    if( 0 == XMLString::compareString(name, "helpmaster")) {
+      hTableMaster = value.c_str();
+    } else {
+      print_log("%s: helptable : illegal attribute: %s",
+                HELP_XML_FILE, name.c_str());
+    }
+  }
+
+/* 
+ * we want to start at the top, and make our way down
+ * we should be certain that the tree will look something like
+ *  <helptable>
+ *  |- <help_entry>
+ *  |  |- <keyword/>					1..*
+ *  |  |- <syntax minTrust=[0..9]/>			0..*
+ *  |  |- <level class=[0..MAX_CLASS lev=[1..127]/>	0..MAX_CLASS
+ *  |  |- <mana/>					0..*
+ *  |  |- <move/>					0..*
+ *  |  |- <race/>					0..*
+ *  |  |- <type/>					0..1
+ *  |  |- <duration/>					0..1
+ *  |  |- <damage/>					0..1
+ *  |  |- <helpdesc minTrust=[0..9]/>			1..*
+ *  |  |- <seealso/>					0..*
+ *  |  </help_entry>
+ *  |- <help_entry>
+ *  |  |- ...
+ *  |  </helentry>
+ *  |- ...
+ *  </helptable>
+ */
+
+ // since we know helptable to be the root, we can be lazyish
+  DOMNode *help_entryX = list->getFirstChild();
+  if( 0 == help_entryX ) {
+    print_log("InitHelp()::Empty helptable...");
+    return;
+  }
+  while(1) {
+    help_data *help_entry = new help_data();
+    help_data::ParseXMLhelp_entry(help_entryX, help_entry);
+    AddHelp(help_entry);    
+    if( NULL == (help_entryX = help_entryX->getNextSibling()) ) {
+      /* if there are no more siblings, it must be the end *couHACKgh* */
+      return;
+    }
+  }
+}
+
+void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entry ) {
+/*
+ * We get a 'help_entry' node here.  we want to go through each child, figure out
+ * what it is, and add it to help_entry
+ */
+  DOMNode *entryChild = helpEntryNode->getFirstChild();
+  if( 0 == entryChild ) {
+    print_log("InitHelp()::Empty help_entry");
+  }
+  while(1) {
+    // get name of node
+    // determine which node type this corresponds to, for switch
+    int elementType = 0;
+    for( elementType = 0 ; elementType < MAX_ELEMENT_TYPE ; elementType++ ) {
+      XMLTranscode name(entryChild->getNodeName());
+      if( 0 == XMLString::compareString(name,help_element_types[elementType]) ) {
+        break;
+      }
+    }
+    DOMNode *node = entryChild->getFirstChild();
+    switch( elementType ) {
+      case ELEMENT_KEYWORD:
+      {
+        sstring_t keyword = "";
+        if(node->getNodeType() == DOMNode::TEXT_NODE) {
+          DOMText*    text = (DOMText*) node;
+          keyword += XMLTranscode(text->getNodeValue());
+        }
+        for (unsigned int index = 0;
+          string::npos != (index = keyword.find('\n', index));
+          ++index) {
+          keyword.replace(index, 1, "\n\r");
+        }
+        help_entry->addKeyword(keyword);
+        break;
+      }
+      case ELEMENT_SYNTAX:
+        break;
+      case ELEMENT_LEVEL:
+        break;
+      case ELEMENT_MANA:
+        break;
+      case ELEMENT_MOVE:
+        break;
+      case ELEMENT_RACE:
+        break;
+      case ELEMENT_TYPE:
+        break;
+      case ELEMENT_DURATION:
+        break;
+      case ELEMENT_DAMAGE:
+        break;
+      case ELEMENT_HELPDESC:
+        break;
+      case ELEMENT_SEEALSO:
+        break;
+      default:
+        break;
+    }
+    if( NULL == (entryChild = entryChild->getNextSibling()) ) {
+      /* if there are no more siblings, it must be the end of this help_entry */
+      return;
+    }
+  }
+}
+
 void help_data::InitHelp(void)
 {
     int keywordCounter=0;
     Kill();
 
     helpParseTable = MakeParseTable(help_hash(0), help_hash);
-
+    print_log("InitHelp()::parser.parse()");
     XMLFile parser;
     DOMDocument *doc = parser.parse(HELP_XML_FILE, "helptable");
-
+    print_log("InitHelp()::parser.parse() complete");
     if (NULL == doc) {
 	print_log("InitHelp::%s", parser.GetError().c_str());
     }
