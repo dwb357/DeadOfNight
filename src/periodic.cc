@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/29 17:14:59 $
-*  $Revision: 1.38.2.3 $
+*  $Date: 1997/09/30 01:34:03 $
+*  $Revision: 1.40 $
 */
 
 #include "config.h"
@@ -330,6 +330,11 @@ public:
 
 	if (GET_TRUST(ch) < TRUST_DEMIGOD)
 	    check_idling(ch);
+
+	// check and see if we idled into oblivion, if so just exit
+	// up the call chain
+	if(!(ch = FindChar(m_player)))
+	    return;
 
 	// end of out of place code, this is what we're really here for
 	if((rp = real_roomp(ch->in_room)) != NULL)
