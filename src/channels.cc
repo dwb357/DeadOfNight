@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/06/22 15:26:46 $
-*  $Revision: 1.45 $
+*  $Date: 2002/06/23 02:13:51 $
+*  $Revision: 1.46 $
 */
 
 #include "system.h"
@@ -504,6 +504,7 @@ void Channel::Emote(char_data* ch, char_data* vict, char* tokens[], game_data* o
     }
 
     sb.append(tokens[i]);
+    sb.truncate(180);
     sb.append("\n\r");
     sb.page_string(vict);
 }

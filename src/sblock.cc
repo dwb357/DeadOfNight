@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:27 $
-*  $Revision: 1.23.2.1 $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.24 $
 */
 
 #include "system.h"
@@ -137,6 +137,13 @@ void string_block::truncate(const char* chars) {
         cur--;
 
     data[cur] = 0;
+}
+
+void string_block::truncate(int newlength) {
+    if (cur <newlength) {
+        cur=newlength;
+        data[cur] = 0;
+    }
 }
 
 sstring_t string_block::make_string(void) {
