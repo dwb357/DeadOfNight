@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/10 02:51:37 $
-*  $Revision: 1.129 $
+*  $Date: 1998/02/16 00:05:41 $
+*  $Revision: 1.130 $
 */
 
 #include "config.h"
@@ -1611,7 +1611,7 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
 	    dam = 0;
 	}
 	else if(number(1, 6) == 1)
-	    LearnFromMistake(v, SKILL_PARRY, 0);
+	    LearnFromMistake(v, SKILL_PARRY, 1);
 
 	v->parry = pulse + ParryLag;
     }
