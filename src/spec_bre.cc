@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:28 $
-*  $Revision: 1.16.2.1 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:21 $
+*  $Revision: 1.16.2.2 $
 */
 #include "system.h"
 
@@ -64,7 +64,7 @@ void breath_weapon(char_data *ch, int mana_cost, int numb) {
 
 int BreathWeapon(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    if(type != occurCombat || type != occurFume)
+    if(type != occurCombat && type != occurFume)
         return FALSE;
 
     if (AWAKE(targ) && !cmd && targ->fighting)
