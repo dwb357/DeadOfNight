@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:38 $
-*  $Revision: 1.293 $
+*  $Author: dwb $
+*  $Date: 2002/11/13 06:15:33 $
+*  $Revision: 1.293.2.1 $
 */
 
 #include "system.h"
@@ -1178,14 +1178,14 @@ void group_gain(char_data *ch, char_data *victim) {
     share /= 2.;
 
     if(IS_AFFECTED(k, AFF_GROUP) && (k->in_room == ch->in_room)) {
-	double exp = (double) exp_level(k, false) * share;
+	double exp = max((double) exp_level(k, false) * share, 1.0);
         gain_exp(k, (experience_t) exp, false);
         change_alignment(k, victim);
     }
 
     EACH_FOLLOWER(k, f) {
 	if(IS_AFFECTED(f, AFF_GROUP) && (f->in_room == ch->in_room)) {
-	    double exp = (double) exp_level(f, false) * share;
+	    double exp = max((double) exp_level(f, false) * share, 1.0);
 	    gain_exp(f, (experience_t) exp, false);
 	    change_alignment(f, victim);
 	}
@@ -2000,7 +2000,7 @@ void death_exp(char_data* ch, char_data* victim) {
     } else {
 	// award exp to a single person, divide it by two because half
 	// was already awarded for the combat itself
-        gain_exp(ch, GET_EXP(victim) / 2, false);
+        gain_exp(ch, max(GET_EXP(victim) / 2, 1), false);
         change_alignment(ch, victim);
     }
 }
