@@ -1,3 +1,827 @@
+#ROOMS
+#1205
+Sylune's quarters -- Lower Cleric Guildmaster~
+  This is the inner sanctum where all low level clerics come to learn
+the prayers and blessing of their gods. 
+~
+19 524908 0
+D1
+You see the bar.
+~
+~
+0 -1 1206
+S
+#1206
+Cleric's Bar~
+  The bar is one of the finest in the land, lucky it is members
+only. Fine furniture is set all around the room.  A small sign is
+hanging on the wall. 
+~
+19 524908 0
+D2
+You see the entrance.
+~
+~
+0 -1 1207
+D3
+You see the inner sanctum.
+~
+~
+0 -1 1205
+E
+sign~
+The sign reads:
+Free instructions provided by the waiter:
+
+   Buy  - Buy something (drinkable) from the waiter.
+   List - The waiter will show you all the different drinks and
+             specialties, and tell the price of each.
+~
+S
+#1207
+Entrance to Cleric's Guild~
+  The entrance hall is a small modest room, reflecting the true
+nature of the Cleric's.  The exit leads east to fountain square.
+An entrance to the bar is north. 
+~
+19 524908 0
+D0
+~
+~
+0 -1 1206
+D1
+~
+~
+0 -1 1208
+S
+#1208
+Fountain Square~
+  You are standing on the temple square.  Huge marble steps lead up
+to the entrance to the paladin guild.  The entrance to the Cleric's
+Guild is to the west, and the druid guild to the east.  Stairs lead
+down to the rangers guild.  Just south of here you see the market
+square, the center of Midgaard.  A large fountain bubble and froths
+here, producing thirst quenching liquid for the entire town. 
+~
+19 524300 1
+D0
+Guild square is this way.
+~
+~
+0 -1 1187
+D1
+Druid's guild is this way.
+~
+~
+0 -1 1182
+D2
+Market square is this way.
+~
+~
+0 -1 1217
+D3
+Cleric's guild is this way.
+~
+~
+0 -1 1207
+D4
+Paladin's guild is this way.
+~
+~
+0 -1 1178
+D5
+Ranger's guild is this way.
+~
+~
+0 -1 1180
+S
+#1209
+Entrance to the Grunting Boar Inn~
+  You are standing in the entrance hall of the Grunting Boar Inn.
+The hall has been wisely decorated with simple but functional
+furniture. A small staircase leads up to the reception and the bar
+is to the east. 
+~
+19 524300 0
+D1
+~
+~
+0 -1 1210
+D4
+~
+~
+0 -1 1211
+D5
+~
+~
+0 -1 1188
+S
+#1210
+The Grunting Boar~
+  You are standing in the bar.  The bar is set against the northern
+wall, old archaic writing, carvings and symbols cover its top.
+A fireplace is built into the eastern wall, and through the
+southeastern windows you can see the town far below.  This place
+makes you feel at home.  A small sign with big letters is fastened
+to the bar. 
+~
+19 524908 0
+D3
+~
+~
+0 -1 1209
+E
+writing carving carvings symbols symbol~
+Although it is very hard to understand, you think it looks a lot like beer,
+poems about beer, and small beer-mugs.
+~
+E
+sign~
+The sign reads:
+Free instructions provided by the Grunting Boar Inn.
+
+   Buy  - Buy something (drinkable) from the bartender.
+   List - The bartender will show you all the different drinks and
+             specialties, and tell the price of each.
+~
+S
+#1211
+Midgaard Inn and Reception~
+  You are standing at the reception desk.  The staircase leads down to
+the entrance hall.  There is a small sign on the counter. You notice the
+faint outline of a hatch in the ceiling.
+~
+19 524924 0
+D5
+~
+~
+0 -1 1209
+E
+sign~
+Rooms are expensive but good!  You may:
+
+                 Offer - get an offer on a room - Time is in real life days.
+                Rent  -  rent a room (saves your stuff, and quits the game),
+~
+S
+#1212
+The Bakery~
+  You are standing inside the bakery.  A sweet scent of Danish and
+fine bread fills the room.  The bread and Danish are arranged in order
+on the shelves, and seem to be of the finest quality.  There is a
+small sign on the counter.
+~
+19 524924 0
+D2
+~
+~
+0 -1 1189
+E
+sign~
+Free instructions provided by the store:
+        Buy  - Will buy you some bread or pastry.
+        List - The baker will kindly tell you the price and sort of the bread.
+~
+S
+#1213
+The General Store~
+  You are inside the general store.  All sorts of items are stacked
+on shelves behind the counter, safely out of your reach.  A small
+sign hangs on the wall. 
+~
+19 524312 0
+D0
+~
+~
+0 -1 1189
+E
+sign~
+The sign reads:
+
+  List  - Show which various items are in the store.
+  Buy   - Buy an item.
+  Value -The shopkeeper will tell how much he will pay for the item.
+  Sell  - Sell an item.
+~
+S
+#1214
+The Weapon Shop~
+  You are inside the weapon shop.  There is a small note on the
+counter. 
+~
+19 524924 0
+D1
+~
+~
+0 -1 1189
+E
+note~
+The note reads:
+  List   -Show which various items are in the store.
+  Buy    -Buy an item.
+  Value -The shopkeeper will (free of charge) tell how much he will
+              pay for your item.
+  Sell  -Sell an item.
+~
+S
+#1215
+Main Street~
+  You are at the end of the main street of Midgaard.  The street
+continues east towards the market square.  To the west is the city
+gate. 
+~
+19 524296 1
+D1
+~
+~
+0 -1 1216
+D3
+~
+~
+0 -1 1236
+S
+#1216
+Main Street~
+  You are on the main street passing through the City of Midgaard.
+East of here is the market square. 
+~
+19 524296 1
+D1
+~
+~
+0 -1 1217
+D3
+~
+~
+0 -1 1215
+S
+#1217
+Market Square~
+  You are standing on the market square, the famous Square of
+Midgaard. Roads lead in every direction, north to fountain square,
+south to tower keep square and east and westbound on the main street. 
+~
+19 524296 1
+D0
+~
+~
+0 -1 1208
+D1
+~
+~
+0 -1 1218
+D2
+~
+~
+0 -1 1228
+D3
+~
+~
+0 -1 1216
+S
+#1218
+The Main Street~
+  You are on main street crossing E/W through town.  The main street
+continues east.  To the west you see and hear the market place. 
+~
+19 524296 1
+D1
+~
+~
+0 -1 1219
+D3
+~
+~
+0 -1 1217
+S
+#1219
+The Main Street~
+  Main street is busy here, with the bustle of traffic coming into
+town.  To the east is the city gate, heading towards the Inland
+Sea Road.  Further to the west is market square.
+~
+19 524296 1
+D1
+~
+~
+0 -1 1237
+D3
+~
+~
+0 -1 1218
+S
+#1220
+Entrance to Mage's Guild~
+  The entrance hall is a small, poorly lit room. 
+~
+19 524908 0
+D0
+~
+~
+0 -1 1221
+D3
+~
+~
+0 -1 1187
+S
+#1221
+Mage's Bar~
+  The bar is one of the weirdest in the land.  Mystical images float
+around the air.  Illusions of fine furniture appear all around the
+room. 
+~
+19 524908 0
+D1
+~
+~
+0 -1 1222
+D2
+~
+~
+0 -1 1220
+S
+#1222
+Nymara's quarters -- Lower Mage Guildmaster~
+  This is the Magical Experiments Laboratory.  Dark smoke-stained
+stones arch over numerous huge oaken tables, most of these cluttered
+with strange looking pipes and flasks.  The floor is covered with
+half-erased pentagrams and even weirder symbols, and a blackboard in
+a dark corner has only been partially cleaned, some painful-looking
+letters faintly visible.  A well in the middle of the floor leads
+down into darkness. 
+~
+19 524908 0
+D3
+~
+~
+0 -1 1221
+S
+#1223
+The Armory~
+  The armory with all kinds of armors on the walls and in the
+window. You see helmets, shields and chain mails.  To the north is
+the main street.  On the wall is a small NOTE. 
+~
+19 524924 0
+D3
+~
+~
+0 -1 1189
+E
+note~
+  You can use these commands for trading:
+  value     To get the price of an item in your possession.
+  sell       To sell something.
+  buy        To buy something (provided that the shop has it in store).
+  list       Gives you a listing of the shop's inventory.
+~
+S
+#1224
+Entrance Hall to the Warrior's Guild~
+  The entrance hall to the Guild of Swordspeople.  A place where one
+has to be careful not to say something wrong (or right).  To the east
+is the Temple Square and to the north is the main street. 
+~
+19 524908 0
+D0
+~
+~
+0 -1 1225
+D1
+~
+~
+0 -1 1187
+S
+#1225
+The Warrior's Bar~
+  The bar of swordspeople, once upon a time beautifully furnished.
+But now the furniture is all around you in small pieces.  To the
+south is the yard, and to the west is the entrance hall. 
+~
+19 524908 0
+D2
+~
+~
+0 -1 1224
+D3
+~
+~
+0 -1 1226
+S
+#1226
+Wulfgar's quarters -- Lower Warrior Guildmaster~
+  The practice yard of the fighters.  Hulking men and women are here
+wrestling and fighting with each other.  In the center of the fray is
+the most enormous man you have ever seen.  He must be Wulfgar!! 
+~
+19 524908 0
+D1
+~
+~
+0 -1 1225
+S
+#1227
+Eastern End of Poor Alley~
+  You are at the poor alley.  The alley continues E/W. 
+~
+19 524296 1
+D1
+~
+~
+0 -1 1228
+D3
+~
+~
+0 -1 1240
+S
+#1228
+The Tower Square~
+  This is the base to the Midgaard Tower Keep.  All your needs may
+be met in this tower To the west is the poor alley and to the east
+is the dark alley.  To the north is connected the market square. 
+~
+19 524296 1
+D0
+~
+~
+0 -1 1217
+D1
+~
+~
+0 -1 1229
+D3
+~
+~
+0 -1 1227
+D4
+~
+~
+0 -1 1188
+D5
+~
+~
+0 -1 1189
+S
+#1229
+The Dark Alley~
+  The dark alley, to the west is the tower square.  The alley continues
+E/W. 
+~
+19 524288 1
+D1
+~
+~
+0 -1 1241
+D3
+~
+~
+0 -1 1228
+S
+#1230
+Entrance Hall to the Guild of Thieves~
+  The entrance hall to the thieves guild.  A place where you can lose
+both your life and your money, if you're not careful.  To the east
+is the thieves bar. 
+~
+19 524908 0
+D1
+~
+~
+0 -1 1231
+D4
+~
+~
+0 -1 1187
+S
+#1231
+The Thieves Bar~
+  Once upon a time this place must have been beautifully furnished, but
+now it seems almost empty.  To the south is the yard, and to the west is
+the entrance hall. 
+~
+19 524908 0
+D2
+~
+~
+0 -1 1232
+D3
+~
+~
+0 -1 1230
+D5
+~
+~
+11 0 10550
+S
+#1232
+Maaril's quarters -- Lower Thief Guildmaster~
+  This is the secret practice yard of thieves.  To the north is the
+bar. The guildmaster may lurking about here somewhere. 
+~
+19 524908 0
+D0
+~
+~
+0 -1 1231
+S
+#1233
+The Dump of Midgaard~
+  The dump, where the people from the city drop their garbage.
+~
+19 524292 5
+D4
+~
+~
+0 -1 1189
+P
+dump
+S
+#1234
+The Magic Shop~
+  Behind the counter you see various items, neatly placed in racks,
+presumably most of them are magic. 
+~
+19 524924 0
+D2
+~
+~
+0 -1 1188
+S
+#1235
+Archery Supplies~
+  As you enter this quaint little shop, you notice the fine bows and
+arrows mounted on the hollow wooden walls.  Although the selection
+is limited, you are still quite impressed with the fine workmanship
+of these weapons.  The only exit is to the south. 
+~
+19 524924 0
+D4
+~
+~
+0 -1 1181
+S
+#1236
+Inside the West Gate of Midgaard~
+  You are by two small towers that have been built into the city wall and
+connected with a footbridge across the heavy wooden gate. Main Street
+leads east and Wall Road leads south from here. 
+~
+19 524296 1
+D1
+~
+~
+0 -1 1215
+D2
+~
+~
+0 -1 1238
+D3
+~
+~
+65 -1 1248
+S
+#1237
+Inside the East Gate of Midgaard~
+  You are by two small towers that have been built into the city wall and
+connected with a footbridge across the heavy wooden gate. Main Street
+leads west from here.
+~
+19 524296 1
+D1
+~
+~
+65 -1 1249
+D3
+~
+~
+0 -1 1219
+S
+#1238
+Wall Road~
+  You are walking next to the western city wall.  The road continues
+further south and the city gate is just north. 
+~
+19 524288 1
+D0
+~
+~
+0 -1 1236
+D2
+~
+~
+0 -1 1239
+S
+#1239
+Wall Road~
+  You are walking next to the western city wall.  Wall Road continues
+further north and south.  A small, poor alley leads east.
+~
+19 524292 1
+D0
+~
+~
+0 -1 1238
+D1
+~
+~
+0 -1 1240
+D2
+~
+~
+0 -1 1243
+S
+#1240
+Poor Alley~
+  You are in the poor alley, which continues further east.  You see the
+city wall to the west.
+~
+19 524296 1
+D1
+~
+~
+0 -1 1227
+D3
+~
+~
+0 -1 1239
+S
+#1241
+Alley at Levee~
+  You are standing in the alley which continues east and west.
+South of here you see the levee. 
+~
+19 524288 1
+D1
+~
+~
+0 -1 1242
+D2
+~
+~
+0 -1 1245
+D3
+~
+~
+0 -1 1229
+S
+#1242
+Eastern end of Alley~
+  You are standing at the eastern end of the alley, the city wall
+is just east, blocking any further movement.  A small warehouse is
+directly south of here. 
+~
+19 524288 1
+D2
+~
+~
+0 -1 1246
+D3
+~
+~
+0 -1 1241
+S
+#1243
+Wall Road~
+  You are standing on the road next to the western city wall, which
+continues north.  South of here is a bridge across the river. 
+~
+19 0 1
+D0
+~
+~
+0 -1 1239
+D2
+~
+~
+0 -1 1247
+S
+#1244
+Grubby Inn~
+  You are inside the old Grubby Inn.  This place has not been cleaned
+for several decades, the vile smells make you dizzy. 
+~
+19 524296 0
+D1
+~
+~
+0 -1 1285
+S
+#1245
+Levee~
+  You are at the levee.  South of here you see the river gently
+flowing west.  The river bank is very low making it possible to enter
+the river. 
+~
+19 524304 1
+D0
+~
+~
+0 -1 1241
+D2
+~
+~
+0 -1 31020
+S
+#1246
+Warehouse~
+  You are inside the warehouse.  The room is decorated with various old
+items from ships.
+~
+19 524296 0
+D0
+~
+~
+0 -1 1242
+S
+#1247
+On the Bridge~
+  You are standing a stone bridge which crosses the river.  The bridge
+is built out from the western city wall and the river flows west
+through an opening in the wall ten feet below the bridge. 
+~
+19 0 1
+D0
+~
+~
+0 -1 1243
+D2
+~
+~
+0 -1 1285
+S
+#1248
+Outside the West Gate of Midgaard~
+  You are by two small towers that have been built into the city wall and
+connected with a footbridge across the heavy wooden gate.  To the west
+you can see the edge of a big forest.
+~
+19 0 1
+D1
+~
+~
+65 -1 1236
+D3
+~
+~
+0 -1 31001
+S
+#1249
+Outside the East Gate of Midgaard~
+  You are by two small towers that have been built into the city wall and
+connected with a footbridge across the heavy wooden gate. To the east the
+plains stretch out in the distance.  A small path leads west.
+~
+19 0 1
+D1
+~
+~
+0 -1 31011
+D3
+~
+~
+65 -1 1237
+S
+#1250
+By the Temple Altar~
+  You are by the temple altar in the northern end of the Temple of
+Midgaard.  A huge altar made from white polished marble is standing
+in front of you and behind it is a ten foot tall sitting statue of
+Odin, the King of the Gods. 
+~
+19 525336 0
+D2
+~
+~
+0 -1 1187
+S
+#1251
+Odin's Store~
+  This is the small dark room in which Odin keeps the player items
+that he takes care of.  IT IS VITAL that this room's virtual number
+is exactly one larger than the room by the temple altar. 
+~
+19 535116 0
+D5
+~
+~
+0 0 1208
+S
+#1252
+Gravel Path~
+  The zoo, to the south, has been furnished for the use and abuse of the
+more bloodthirsty citizens of Pangaea.  You can see the zoo path to the
+south and the Pangaean Park is just to the north.
+~
+19 4 1
+D0
+~
+~
+0 -1 3773
+D2
+~
+~
+0 -1 1254
+S
 #MOBILES
 #1204
 rigile pancea herald~
@@ -213,7 +1037,7 @@ clothing, and she is surrounded by a blue shimmering aura.
 3 8 1000 A 2
 22 -1 -1 22d8+299 3d8+9
 4400 65000
--1 -1 2
+-1 -1 5 0 1051648 0
 P
 mage_guildmasters
 P
@@ -235,7 +1059,7 @@ Sylune has a peaceful loving look, and is surrounded by a white aura.
 3 0 1000 A 2
 22 -1 -1 22d8+299 3d8+9
 4400 65000
--1 -1 1
+-1 -1 4 0 1051648 0
 P
 cleric_guildmasters
 P
@@ -258,7 +1082,7 @@ clothing, giving the appearance of a dirty beggar.
 3 0 1000 A 2
 22 -1 -1 22d8+299 3d8+9
 4400 65000
--1 -1 2
+-1 -1 5 0 1051648 0
 P
 thief_guildmasters
 P
@@ -281,7 +1105,7 @@ leads.
 3 0 1000 A 2
 22 -1 -1 22d8+299 3d8+9
 4400 65000
--1 -1 1
+-1 -1 4 0 1051648 0
 P
 warrior_guildmasters
 P
@@ -1225,829 +2049,119 @@ E
 grand plan book binder~
   Funny, all the pages seem blank.
 ~
-#ROOMS
-#1205
-Sylune's quarters -- Lower Cleric Guildmaster~
-  This is the inner sanctum where all low level clerics come to learn
-the prayers and blessing of their gods. 
-~
-19 524908 0
-D1
-You see the bar.
-~
-~
-0 -1 1206
-S
-#1206
-Cleric's Bar~
-  The bar is one of the finest in the land, lucky it is members
-only. Fine furniture is set all around the room.  A small sign is
-hanging on the wall. 
-~
-19 524908 0
-D2
-You see the entrance.
-~
-~
-0 -1 1207
-D3
-You see the inner sanctum.
-~
-~
-0 -1 1205
-E
-sign~
-The sign reads:
-Free instructions provided by the waiter:
-
-   Buy  - Buy something (drinkable) from the waiter.
-   List - The waiter will show you all the different drinks and
-             specialties, and tell the price of each.
-~
-S
-#1207
-Entrance to Cleric's Guild~
-  The entrance hall is a small modest room, reflecting the true
-nature of the Cleric's.  The exit leads east to fountain square.
-An entrance to the bar is north. 
-~
-19 524908 0
-D0
-~
-~
-0 -1 1206
-D1
-~
-~
-0 -1 1208
-S
-#1208
-Fountain Square~
-  You are standing on the temple square.  Huge marble steps lead up
-to the entrance to the paladin guild.  The entrance to the Cleric's
-Guild is to the west, and the druid guild to the east.  Stairs lead
-down to the rangers guild.  Just south of here you see the market
-square, the center of Midgaard.  A large fountain bubble and froths
-here, producing thirst quenching liquid for the entire town. 
-~
-19 524300 1
-D0
-Guild square is this way.
-~
-~
-0 -1 1187
-D1
-Druid's guild is this way.
-~
-~
-0 -1 1182
-D2
-Market square is this way.
-~
-~
-0 -1 1217
-D3
-Cleric's guild is this way.
-~
-~
-0 -1 1207
-D4
-Paladin's guild is this way.
-~
-~
-0 -1 1178
-D5
-Ranger's guild is this way.
-~
-~
-0 -1 1180
-S
-#1209
-Entrance to the Grunting Boar Inn~
-  You are standing in the entrance hall of the Grunting Boar Inn.
-The hall has been wisely decorated with simple but functional
-furniture. A small staircase leads up to the reception and the bar
-is to the east. 
-~
-19 524300 0
-D1
-~
-~
-0 -1 1210
-D4
-~
-~
-0 -1 1211
-D5
-~
-~
-0 -1 1188
-S
-#1210
-The Grunting Boar~
-  You are standing in the bar.  The bar is set against the northern
-wall, old archaic writing, carvings and symbols cover its top.
-A fireplace is built into the eastern wall, and through the
-southeastern windows you can see the town far below.  This place
-makes you feel at home.  A small sign with big letters is fastened
-to the bar. 
-~
-19 524908 0
-D3
-~
-~
-0 -1 1209
-E
-writing carving carvings symbols symbol~
-Although it is very hard to understand, you think it looks a lot like beer,
-poems about beer, and small beer-mugs.
-~
-E
-sign~
-The sign reads:
-Free instructions provided by the Grunting Boar Inn.
-
-   Buy  - Buy something (drinkable) from the bartender.
-   List - The bartender will show you all the different drinks and
-             specialties, and tell the price of each.
-~
-S
-#1211
-Midgaard Inn and Reception~
-  You are standing at the reception desk.  The staircase leads down to
-the entrance hall.  There is a small sign on the counter. You notice the
-faint outline of a hatch in the ceiling.
-~
-19 524924 0
-D5
-~
-~
-0 -1 1209
-E
-sign~
-Rooms are expensive but good!  You may:
-
-                 Offer - get an offer on a room - Time is in real life days.
-                Rent  -  rent a room (saves your stuff, and quits the game),
-~
-S
-#1212
-The Bakery~
-  You are standing inside the bakery.  A sweet scent of Danish and
-fine bread fills the room.  The bread and Danish are arranged in order
-on the shelves, and seem to be of the finest quality.  There is a
-small sign on the counter.
-~
-19 524924 0
-D2
-~
-~
-0 -1 1189
-E
-sign~
-Free instructions provided by the store:
-        Buy  - Will buy you some bread or pastry.
-        List - The baker will kindly tell you the price and sort of the bread.
-~
-S
-#1213
-The General Store~
-  You are inside the general store.  All sorts of items are stacked
-on shelves behind the counter, safely out of your reach.  A small
-sign hangs on the wall. 
-~
-19 524312 0
-D0
-~
-~
-0 -1 1189
-E
-sign~
-The sign reads:
-
-  List  - Show which various items are in the store.
-  Buy   - Buy an item.
-  Value -The shopkeeper will tell how much he will pay for the item.
-  Sell  - Sell an item.
-~
-S
-#1214
-The Weapon Shop~
-  You are inside the weapon shop.  There is a small note on the
-counter. 
-~
-19 524924 0
-D1
-~
-~
-0 -1 1189
-E
-note~
-The note reads:
-  List   -Show which various items are in the store.
-  Buy    -Buy an item.
-  Value -The shopkeeper will (free of charge) tell how much he will
-              pay for your item.
-  Sell  -Sell an item.
-~
-S
-#1215
-Main Street~
-  You are at the end of the main street of Midgaard.  The street
-continues east towards the market square.  To the west is the city
-gate. 
-~
-19 524296 1
-D1
-~
-~
-0 -1 1216
-D3
-~
-~
-0 -1 1236
-S
-#1216
-Main Street~
-  You are on the main street passing through the City of Midgaard.
-East of here is the market square. 
-~
-19 524296 1
-D1
-~
-~
-0 -1 1217
-D3
-~
-~
-0 -1 1215
-S
-#1217
-Market Square~
-  You are standing on the market square, the famous Square of
-Midgaard. Roads lead in every direction, north to fountain square,
-south to tower keep square and east and westbound on the main street. 
-~
-19 524296 1
-D0
-~
-~
-0 -1 1208
-D1
-~
-~
-0 -1 1218
-D2
-~
-~
-0 -1 1228
-D3
-~
-~
-0 -1 1216
-S
-#1218
-The Main Street~
-  You are on main street crossing E/W through town.  The main street
-continues east.  To the west you see and hear the market place. 
-~
-19 524296 1
-D1
-~
-~
-0 -1 1219
-D3
-~
-~
-0 -1 1217
-S
-#1219
-The Main Street~
-  Main street is busy here, with the bustle of traffic coming into
-town.  To the east is the city gate, heading towards the Inland
-Sea Road.  Further to the west is market square.
-~
-19 524296 1
-D1
-~
-~
-0 -1 1237
-D3
-~
-~
-0 -1 1218
-S
-#1220
-Entrance to Mage's Guild~
-  The entrance hall is a small, poorly lit room. 
-~
-19 524908 0
-D0
-~
-~
-0 -1 1221
-D3
-~
-~
-0 -1 1187
-S
-#1221
-Mage's Bar~
-  The bar is one of the weirdest in the land.  Mystical images float
-around the air.  Illusions of fine furniture appear all around the
-room. 
-~
-19 524908 0
-D1
-~
-~
-0 -1 1222
-D2
-~
-~
-0 -1 1220
-S
-#1222
-Nymara's quarters -- Lower Mage Guildmaster~
-  This is the Magical Experiments Laboratory.  Dark smoke-stained
-stones arch over numerous huge oaken tables, most of these cluttered
-with strange looking pipes and flasks.  The floor is covered with
-half-erased pentagrams and even weirder symbols, and a blackboard in
-a dark corner has only been partially cleaned, some painful-looking
-letters faintly visible.  A well in the middle of the floor leads
-down into darkness. 
-~
-19 524908 0
-D3
-~
-~
-0 -1 1221
-S
-#1223
-The Armory~
-  The armory with all kinds of armors on the walls and in the
-window. You see helmets, shields and chain mails.  To the north is
-the main street.  On the wall is a small NOTE. 
-~
-19 524924 0
-D3
-~
-~
-0 -1 1189
-E
-note~
-  You can use these commands for trading:
-  value     To get the price of an item in your possession.
-  sell       To sell something.
-  buy        To buy something (provided that the shop has it in store).
-  list       Gives you a listing of the shop's inventory.
-~
-S
-#1224
-Entrance Hall to the Warrior's Guild~
-  The entrance hall to the Guild of Swordspeople.  A place where one
-has to be careful not to say something wrong (or right).  To the east
-is the Temple Square and to the north is the main street. 
-~
-19 524908 0
-D0
-~
-~
-0 -1 1225
-D1
-~
-~
-0 -1 1187
-S
-#1225
-The Warrior's Bar~
-  The bar of swordspeople, once upon a time beautifully furnished.
-But now the furniture is all around you in small pieces.  To the
-south is the yard, and to the west is the entrance hall. 
-~
-19 524908 0
-D2
-~
-~
-0 -1 1224
-D3
-~
-~
-0 -1 1226
-S
-#1226
-Wulfgar's quarters -- Lower Warrior Guildmaster~
-  The practice yard of the fighters.  Hulking men and women are here
-wrestling and fighting with each other.  In the center of the fray is
-the most enormous man you have ever seen.  He must be Wulfgar!! 
-~
-19 524908 0
-D1
-~
-~
-0 -1 1225
-S
-#1227
-Eastern End of Poor Alley~
-  You are at the poor alley.  The alley continues E/W. 
-~
-19 524296 1
-D1
-~
-~
-0 -1 1228
-D3
-~
-~
-0 -1 1240
-S
-#1228
-The Tower Square~
-  This is the base to the Midgaard Tower Keep.  All your needs may
-be met in this tower To the west is the poor alley and to the east
-is the dark alley.  To the north is connected the market square. 
-~
-19 524296 1
-D0
-~
-~
-0 -1 1217
-D1
-~
-~
-0 -1 1229
-D3
-~
-~
-0 -1 1227
-D4
-~
-~
-0 -1 1188
-D5
-~
-~
-0 -1 1189
-S
-#1229
-The Dark Alley~
-  The dark alley, to the west is the tower square.  The alley continues
-E/W. 
-~
-19 524288 1
-D1
-~
-~
-0 -1 1241
-D3
-~
-~
-0 -1 1228
-S
-#1230
-Entrance Hall to the Guild of Thieves~
-  The entrance hall to the thieves guild.  A place where you can lose
-both your life and your money, if you're not careful.  To the east
-is the thieves bar. 
-~
-19 524908 0
-D1
-~
-~
-0 -1 1231
-D4
-~
-~
-0 -1 1187
-S
-#1231
-The Thieves Bar~
-  Once upon a time this place must have been beautifully furnished, but
-now it seems almost empty.  To the south is the yard, and to the west is
-the entrance hall. 
-~
-19 524908 0
-D2
-~
-~
-0 -1 1232
-D3
-~
-~
-0 -1 1230
-D5
-~
-~
-11 0 10550
-S
-#1232
-Maaril's quarters -- Lower Thief Guildmaster~
-  This is the secret practice yard of thieves.  To the north is the
-bar. The guildmaster may lurking about here somewhere. 
-~
-19 524908 0
-D0
-~
-~
-0 -1 1231
-S
-#1233
-The Dump of Midgaard~
-  The dump, where the people from the city drop their garbage.
-~
-19 524292 5
-D4
-~
-~
-0 -1 1189
-P
-dump
-S
-#1234
-The Magic Shop~
-  Behind the counter you see various items, neatly placed in racks,
-presumably most of them are magic. 
-~
-19 524924 0
-D2
-~
-~
-0 -1 1188
-S
-#1235
-Archery Supplies~
-  As you enter this quaint little shop, you notice the fine bows and
-arrows mounted on the hollow wooden walls.  Although the selection
-is limited, you are still quite impressed with the fine workmanship
-of these weapons.  The only exit is to the south. 
-~
-19 524924 0
-D4
-~
-~
-0 -1 1181
-S
-#1236
-Inside the West Gate of Midgaard~
-  You are by two small towers that have been built into the city wall and
-connected with a footbridge across the heavy wooden gate. Main Street
-leads east and Wall Road leads south from here. 
-~
-19 524296 1
-D1
-~
-~
-0 -1 1215
-D2
-~
-~
-0 -1 1238
-D3
-~
-~
-65 -1 1248
-S
-#1237
-Inside the East Gate of Midgaard~
-  You are by two small towers that have been built into the city wall and
-connected with a footbridge across the heavy wooden gate. Main Street
-leads west from here.
-~
-19 524296 1
-D1
-~
-~
-65 -1 1249
-D3
-~
-~
-0 -1 1219
-S
-#1238
-Wall Road~
-  You are walking next to the western city wall.  The road continues
-further south and the city gate is just north. 
-~
-19 524288 1
-D0
-~
-~
-0 -1 1236
-D2
-~
-~
-0 -1 1239
-S
-#1239
-Wall Road~
-  You are walking next to the western city wall.  Wall Road continues
-further north and south.  A small, poor alley leads east.
-~
-19 524292 1
-D0
-~
-~
-0 -1 1238
-D1
-~
-~
-0 -1 1240
-D2
-~
-~
-0 -1 1243
-S
-#1240
-Poor Alley~
-  You are in the poor alley, which continues further east.  You see the
-city wall to the west.
-~
-19 524296 1
-D1
-~
-~
-0 -1 1227
-D3
-~
-~
-0 -1 1239
-S
-#1241
-Alley at Levee~
-  You are standing in the alley which continues east and west.
-South of here you see the levee. 
-~
-19 524288 1
-D1
-~
-~
-0 -1 1242
-D2
-~
-~
-0 -1 1245
-D3
-~
-~
-0 -1 1229
-S
-#1242
-Eastern end of Alley~
-  You are standing at the eastern end of the alley, the city wall
-is just east, blocking any further movement.  A small warehouse is
-directly south of here. 
-~
-19 524288 1
-D2
-~
-~
-0 -1 1246
-D3
-~
-~
-0 -1 1241
-S
-#1243
-Wall Road~
-  You are standing on the road next to the western city wall, which
-continues north.  South of here is a bridge across the river. 
-~
-19 0 1
-D0
-~
-~
-0 -1 1239
-D2
-~
-~
-0 -1 1247
-S
-#1244
-Grubby Inn~
-  You are inside the old Grubby Inn.  This place has not been cleaned
-for several decades, the vile smells make you dizzy. 
-~
-19 524296 0
-D1
-~
-~
-0 -1 1285
-S
-#1245
-Levee~
-  You are at the levee.  South of here you see the river gently
-flowing west.  The river bank is very low making it possible to enter
-the river. 
-~
-19 524304 1
-D0
-~
-~
-0 -1 1241
-D2
-~
-~
-0 -1 31020
-S
-#1246
-Warehouse~
-  You are inside the warehouse.  The room is decorated with various old
-items from ships.
-~
-19 524296 0
-D0
-~
-~
-0 -1 1242
-S
-#1247
-On the Bridge~
-  You are standing a stone bridge which crosses the river.  The bridge
-is built out from the western city wall and the river flows west
-through an opening in the wall ten feet below the bridge. 
-~
-19 0 1
-D0
-~
-~
-0 -1 1243
-D2
-~
-~
-0 -1 1285
-S
-#1248
-Outside the West Gate of Midgaard~
-  You are by two small towers that have been built into the city wall and
-connected with a footbridge across the heavy wooden gate.  To the west
-you can see the edge of a big forest.
-~
-19 0 1
-D1
-~
-~
-65 -1 1236
-D3
-~
-~
-0 -1 31001
-S
-#1249
-Outside the East Gate of Midgaard~
-  You are by two small towers that have been built into the city wall and
-connected with a footbridge across the heavy wooden gate. To the east the
-plains stretch out in the distance.  A small path leads west.
-~
-19 0 1
-D1
-~
-~
-0 -1 31011
-D3
-~
-~
-65 -1 1237
-S
-#1250
-By the Temple Altar~
-  You are by the temple altar in the northern end of the Temple of
-Midgaard.  A huge altar made from white polished marble is standing
-in front of you and behind it is a ten foot tall sitting statue of
-Odin, the King of the Gods. 
-~
-19 525336 0
-D2
-~
-~
-0 -1 1187
-S
-#1251
-Odin's Store~
-  This is the small dark room in which Odin keeps the player items
-that he takes care of.  IT IS VITAL that this room's virtual number
-is exactly one larger than the room by the temple altar. 
-~
-19 535116 0
-D5
-~
-~
-0 0 1208
-S
-#1252
-Gravel Path~
-  The zoo, to the south, has been furnished for the use and abuse of the
-more bloodthirsty citizens of Pangaea.  You can see the zoo path to the
-south and the Pangaean Park is just to the north.
-~
-19 4 1
-D0
-~
-~
-0 -1 3773
-D2
-~
-~
-0 -1 1254
+#ZONE
+#600
+Midgaard Proper~
+1252 40 2
+M 0     1206     1     1217    Town crooner
+M 0     1205     1     1208    Mulac
+E 1     1249     0     17    Grand Plan
+M 0     1236     4     1208    Honor Ft sq
+O 0     1209     1     1208    Fountain at Temple Square
+M 0     1236     4     1236    Honor west gate
+M 0     1236     4     1237    Honor east gate
+M 0     1237     1     1217    Honor Mk sq
+M 0     1235     5     1239    Guard Royale  Wall
+M 0     1235     5     1242    Guard Royale  Alley
+M 0     1235     5     1217    Guard Royale  Mk sq
+M 0     1235     5     1217    Guard Royale  Mk sq
+M 0     1235     5     1228    Guard Royale  Tw sq
+M 0     1204     1     1228    Rigile
+M 0     1218     1     1220    Akash - mage guildguard
+M 0     1219     1     1207    Templar - cleric guildguard
+M 0     1220     1     1230    Slythe - thief guildguard
+M 0     1221     1     1224    Alavar - warrior guildguard
+M 0     1214     1     1222    Nymara - mage guildmaster
+M 0     1215     1     1205    Sylune - cleric guildmaster
+M 0     1216     1     1232    Maaril - thief guildmaster
+M 0     1217     1     1226    Wulfgar - warrior guildmaster
+M 0     1207     1     1234    The Wizard Shop Keeper
+G 1     1229     999          Give scroll identify
+G 2     1230     999          Give potion of see invisible.
+G 3     1231     999          Give ...scroll recall
+G 4     1232     999          Give ...staff sleep
+G 5     1233     999          Give ...potion remove poison
+G 6     1234     999          give ...potion healing (cure critic)
+M 0     1210     1     1214    The weaponsmith
+G 1     1216     9999          dagger
+G 2     1217     9999          small
+G 3     1218     9999          long
+G 4     1219     9999          club
+G 5     1220     9999          hammer
+M 0     1211     1     1223    The armourer
+G 1     1224     9999          breast plate
+G 2     1225     9999          chain mail shirt
+G 3     1226     9999          studded leather
+G 4     1227     9999          scale mail
+G 5     1228     9999          bronze plate
+G 6     1237     9999          bronze gauntlets
+G 7     1238     9999          chain gauntlets
+G 8     1239     9999          plate gauntlets
+G 9     1240     9999          bronze helm
+G 10     1241     9999          steel helm
+G 11     1242     9999          chain helm
+G 12     1243     9999          bronze leggings
+G 13     1244     9999          plate
+G 14     1245     9999          chain
+G 15     1246     9999          bronze sleeves
+G 16     1247     9999          plate
+G 17     1248     9999          chain
+M 0     1209     1     1213    The grocer
+G 1     1221     9999
+G 2     1222     9999
+G 3     1223     9999
+M 0     1208     1     1212    The baker
+G 1     1214     9999
+G 2     1215     9999
+M 0     1222     1     1235    The archery store
+G 1     1204     9999
+G 2     1205     9999
+G 3     1206     9999
+G 4     1207     9999
+G 5     1208     9999
+M 0     1212     1     1211    The receptionist
+*                      D 0     1211     4     2    Mortals clan hall, up from receptionist
+M 0     1213     1     1245    A Captain (selling boats) at Levee
+G 1     1235     9999          Give a raft to the captain
+G 2     1236     9999          Give canoe to Captain
+M 0     1223     1     1210    The bartender
+G 1     1210     9999
+G 2     1211     9999
+M 0     1225     1     1206    The Clerics waiter.
+M 0     1224     1     1221    The Magic Users Waiter
+M 0     1227     1     1225    The Fighters Waiter
+M 0     1226     1     1231    The Thieves Waiter
+M 0     1228     1     1244    Filthy (bartender) in Grubby Inn
+G 1     1212     9999
+G 2     1213     9999
+M 0     1229     12     1207    CityGuard 1
+M 0     1229     12     1217    CityGuard 2
+M 0     1229     12     1220    CityGuard 3
+M 0     1229     12     1224    CityGuard 4
+M 0     1229     12     1230    CityGuard 5
+M 0     1234     12     1237    CityGuard at east gate
+M 0     1234     12     1237    CityGuard at east gate
+M 0     1234     12     1236    CotyGuard at west gate
+M 0     1234     12     1236    CityGuard at west gate
+M 0     1231     9     1229    A Mercenary (at Dark Alley)
+M 0     1231     9     1210    A Mercenary (at Dark Alley)
+M 0     1232     3     1210    A Happy Drunk (at Inn)
+M 0     1233     2     1240    A Beggar in poor alley
+M 0     1233     2     1244    A Beggar in Grubby Inn
+M 0     1230     10     1228    The Janitor
+M 0     446     3     1228    bounty 10
+M 0     447     3     1228    bounty 20
+M 0     448     3     1228    bounty 30
+M 0     449     3     1228    bounty 40
+M 0     450     3     1228    bounty 50
+M 0     451     3     1228    bounty 60
+M 0     452     3     1228    bounty 70
+M 0     453     3     1228    bounty 80
+M 0     454     3     1228    bounty 90
+M 0     455     3     1228    bounty 100
+M 0     456     3     1228    bounty 100
+M 0     457     3     1228    bounty 100
+M 0     458     3     1228    bounty 100
 S
 #SHOPS
 #1207
@@ -2427,117 +2541,3 @@ S
 28
 0
 0
-#ZONE
-#600
-Midgaard Proper~
-1252 40 2
-M 0     1206     1     1217    Town crooner
-M 0     1205     1     1208    Mulac
-E 1     1249     0     17    Grand Plan
-M 0     1236     4     1208    Honor Ft sq
-O 0     1209     1     1208    Fountain at Temple Square
-M 0     1236     4     1236    Honor west gate
-M 0     1236     4     1237    Honor east gate
-M 0     1237     1     1217    Honor Mk sq
-M 0     1235     5     1239    Guard Royale  Wall
-M 0     1235     5     1242    Guard Royale  Alley
-M 0     1235     5     1217    Guard Royale  Mk sq
-M 0     1235     5     1217    Guard Royale  Mk sq
-M 0     1235     5     1228    Guard Royale  Tw sq
-M 0     1204     1     1228    Rigile
-M 0     1218     1     1220    Akash - mage guildguard
-M 0     1219     1     1207    Templar - cleric guildguard
-M 0     1220     1     1230    Slythe - thief guildguard
-M 0     1221     1     1224    Alavar - warrior guildguard
-M 0     1214     1     1222    Nymara - mage guildmaster
-M 0     1215     1     1205    Sylune - cleric guildmaster
-M 0     1216     1     1232    Maaril - thief guildmaster
-M 0     1217     1     1226    Wulfgar - warrior guildmaster
-M 0     1207     1     1234    The Wizard Shop Keeper
-G 1     1229     999          Give scroll identify
-G 2     1230     999          Give potion of see invisible.
-G 3     1231     999          Give ...scroll recall
-G 4     1232     999          Give ...staff sleep
-G 5     1233     999          Give ...potion remove poison
-G 6     1234     999          give ...potion healing (cure critic)
-M 0     1210     1     1214    The weaponsmith
-G 1     1216     9999          dagger
-G 2     1217     9999          small
-G 3     1218     9999          long
-G 4     1219     9999          club
-G 5     1220     9999          hammer
-M 0     1211     1     1223    The armourer
-G 1     1224     9999          breast plate
-G 2     1225     9999          chain mail shirt
-G 3     1226     9999          studded leather
-G 4     1227     9999          scale mail
-G 5     1228     9999          bronze plate
-G 6     1237     9999          bronze gauntlets
-G 7     1238     9999          chain gauntlets
-G 8     1239     9999          plate gauntlets
-G 9     1240     9999          bronze helm
-G 10     1241     9999          steel helm
-G 11     1242     9999          chain helm
-G 12     1243     9999          bronze leggings
-G 13     1244     9999          plate
-G 14     1245     9999          chain
-G 15     1246     9999          bronze sleeves
-G 16     1247     9999          plate
-G 17     1248     9999          chain
-M 0     1209     1     1213    The grocer
-G 1     1221     9999
-G 2     1222     9999
-G 3     1223     9999
-M 0     1208     1     1212    The baker
-G 1     1214     9999
-G 2     1215     9999
-M 0     1222     1     1235    The archery store
-G 1     1204     9999
-G 2     1205     9999
-G 3     1206     9999
-G 4     1207     9999
-G 5     1208     9999
-M 0     1212     1     1211    The receptionist
-*                      D 0     1211     4     2    Mortals clan hall, up from receptionist
-M 0     1213     1     1245    A Captain (selling boats) at Levee
-G 1     1235     9999          Give a raft to the captain
-G 2     1236     9999          Give canoe to Captain
-M 0     1223     1     1210    The bartender
-G 1     1210     9999
-G 2     1211     9999
-M 0     1225     1     1206    The Clerics waiter.
-M 0     1224     1     1221    The Magic Users Waiter
-M 0     1227     1     1225    The Fighters Waiter
-M 0     1226     1     1231    The Thieves Waiter
-M 0     1228     1     1244    Filthy (bartender) in Grubby Inn
-G 1     1212     9999
-G 2     1213     9999
-M 0     1229     12     1207    CityGuard 1
-M 0     1229     12     1217    CityGuard 2
-M 0     1229     12     1220    CityGuard 3
-M 0     1229     12     1224    CityGuard 4
-M 0     1229     12     1230    CityGuard 5
-M 0     1234     12     1237    CityGuard at east gate
-M 0     1234     12     1237    CityGuard at east gate
-M 0     1234     12     1236    CotyGuard at west gate
-M 0     1234     12     1236    CityGuard at west gate
-M 0     1231     9     1229    A Mercenary (at Dark Alley)
-M 0     1231     9     1210    A Mercenary (at Dark Alley)
-M 0     1232     3     1210    A Happy Drunk (at Inn)
-M 0     1233     2     1240    A Beggar in poor alley
-M 0     1233     2     1244    A Beggar in Grubby Inn
-M 0     1230     10     1228    The Janitor
-M 0     446     3     1228    bounty 10
-M 0     447     3     1228    bounty 20
-M 0     448     3     1228    bounty 30
-M 0     449     3     1228    bounty 40
-M 0     450     3     1228    bounty 50
-M 0     451     3     1228    bounty 60
-M 0     452     3     1228    bounty 70
-M 0     453     3     1228    bounty 80
-M 0     454     3     1228    bounty 90
-M 0     455     3     1228    bounty 100
-M 0     456     3     1228    bounty 100
-M 0     457     3     1228    bounty 100
-M 0     458     3     1228    bounty 100
-S

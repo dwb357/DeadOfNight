@@ -1,202 +1,3 @@
-#MOBILES
-#2171
-tzanis high thief guildmaster~
-Tzanis the thief~
-Tzanis, the thief guildmaster, was just here a second ago?!?
-~
-You realize that whenever Tzanis moves, you fail to notice it until it's
-already happened... the way of the true thief.  She is dressed in poor
-clothing, giving the appearance of a dirty beggar.
-~
-3 0 0 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 2
-P
-thief_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
-#2172
-dragon brass~
-the brass dragon~
-A very large brass dragon steps out of the darkness and says "Hello".
-~
-This is a very large lizard like creature.  Its burnished brass scales
-gleam in the light from your torch.
-~
-4194306 32768 450 A 2
-25 -4 -4 25d8+396 3d8+12
--1 25000 80000 24
--1 -1 2
-P
-BreathWeapon
-S
-
-~
-F
-
-~
-#2173
-thief guardian slippe~
-Slippe the thief guardian~
-A powerful looking figure is standing guard.
-~
-He looks quite adept.
-~
-3 0 500 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#2174
-guildguard high level thief kwicke~
-Kwicke~
-Kwicke, the thief guildguard, practices his disguises at a mirrored desk.
-~
-He is a tall man, his features hidden beneath the fabric of his hooded
-cloak. Though you see no weapon in sight, he is likely concealing one
-beneath his clothing.
-~
-3 0 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 1
-P
-blocker guild down thief
-P
-generic_thief
-S
-
-~
-F
-
-~
-#OBJECTS
-#2171
-potion healing golden~
-a golden potion~
-A small golden potion rests here.
-~
-~
-10 64 16385 0
-12 15 -1 -1
-1 5500 950
-#2172
-treasure coins~
-a great pile of treasure~
-A great, gleaming pile of treasure lies at your feet.
-~
-~
--1 0 1 0
-6270 0 0 0
-0 0 0
-#2173
-scroll encrypted~
-an encrypted scroll~
-An encrypted scroll lies at your feet.
-~
-~
-2 0 1 0
-22 14 35 43
-1 3500 1040
-#2174
-chest~
-an iron bound chest~
-An iron bound chest with a shiny lock sits here.
-~
-~
-15 0 0 0
-200 13 2175 0
-30 1000 100
-#2175
-key golden~
-a golden key~
-A shiny golden key lies here.
-~
-~
-18 0 1 0
-10 0 0 0
-1 150 -1
-#2176
-gem ruby~
-a large ruby~
-A large ruby lies on the ground collecting dust.
-~
-~
-8 192 1 0
-20 0 0 0
-1 4000 -1
-#2177
-gem diamond~
-a glittering diamond~
-A glittering diamond lies at your feet.
-~
-~
-8 64 1 0
-21 0 0 0
-1 9500 950
-#2178
-gem sapphire~
-a brilliant sapphire~
-A brilliant sapphire lies here twinkling.
-~
-~
-8 64 1 0
-22 0 0 0
-1 3500 350
-#2179
-gem lapis blue lazuli~
-a deep blue lapis lazuli~
-A deep blue lapis lazuli gem lies here.
-~
-~
-8 64 1 0
-24 0 0 0
-1 8500 850
-#2180
-jewel tiger~
-the Tiger Jewel~
-The Tiger Jewel lies here blazing.
-~
-~
-8 256 16385 0
-0 0 0 0
-1 5000 2500
-A
-2 1
-#2181
-jewel red-eyed~
-the red-eyed jewel~
-The red-eyed jewel glares at you greedily.
-~
-~
-8 128 16385 0
-0 0 0 0
-1 5000 100
-A
-3 -2
-#2182
-gem emerald~
-a fiery green emerald~
-A fiery green emerald sits here.
-~
-~
-8 64 1 0
-23 0 0 0
-1 5500 550
 #ROOMS
 #2171
 The rickety rope bridge.~
@@ -396,6 +197,205 @@ D4
 ~
 0 -1 2182
 S
+#MOBILES
+#2171
+tzanis high thief guildmaster~
+Tzanis the thief~
+Tzanis, the thief guildmaster, was just here a second ago?!?
+~
+You realize that whenever Tzanis moves, you fail to notice it until it's
+already happened... the way of the true thief.  She is dressed in poor
+clothing, giving the appearance of a dirty beggar.
+~
+3 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 5 0 1051648 0
+P
+thief_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#2172
+dragon brass~
+the brass dragon~
+A very large brass dragon steps out of the darkness and says "Hello".
+~
+This is a very large lizard like creature.  Its burnished brass scales
+gleam in the light from your torch.
+~
+4194306 32768 450 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 25000 80000 24
+-1 -1 2
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#2173
+thief guardian slippe~
+Slippe the thief guardian~
+A powerful looking figure is standing guard.
+~
+He looks quite adept.
+~
+3 0 500 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#2174
+guildguard high level thief kwicke~
+Kwicke~
+Kwicke, the thief guildguard, practices his disguises at a mirrored desk.
+~
+He is a tall man, his features hidden beneath the fabric of his hooded
+cloak. Though you see no weapon in sight, he is likely concealing one
+beneath his clothing.
+~
+3 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 1
+P
+blocker guild down thief
+P
+generic_thief
+S
+
+~
+F
+
+~
+#OBJECTS
+#2171
+potion healing golden~
+a golden potion~
+A small golden potion rests here.
+~
+~
+10 64 16385 0
+12 15 -1 -1
+1 5500 950
+#2172
+treasure coins~
+a great pile of treasure~
+A great, gleaming pile of treasure lies at your feet.
+~
+~
+-1 0 1 0
+6270 0 0 0
+0 0 0
+#2173
+scroll encrypted~
+an encrypted scroll~
+An encrypted scroll lies at your feet.
+~
+~
+2 0 1 0
+22 14 35 43
+1 3500 1040
+#2174
+chest~
+an iron bound chest~
+An iron bound chest with a shiny lock sits here.
+~
+~
+15 0 0 0
+200 13 2175 0
+30 1000 100
+#2175
+key golden~
+a golden key~
+A shiny golden key lies here.
+~
+~
+18 0 1 0
+10 0 0 0
+1 150 -1
+#2176
+gem ruby~
+a large ruby~
+A large ruby lies on the ground collecting dust.
+~
+~
+8 192 1 0
+20 0 0 0
+1 4000 -1
+#2177
+gem diamond~
+a glittering diamond~
+A glittering diamond lies at your feet.
+~
+~
+8 64 1 0
+21 0 0 0
+1 9500 950
+#2178
+gem sapphire~
+a brilliant sapphire~
+A brilliant sapphire lies here twinkling.
+~
+~
+8 64 1 0
+22 0 0 0
+1 3500 350
+#2179
+gem lapis blue lazuli~
+a deep blue lapis lazuli~
+A deep blue lapis lazuli gem lies here.
+~
+~
+8 64 1 0
+24 0 0 0
+1 8500 850
+#2180
+jewel tiger~
+the Tiger Jewel~
+The Tiger Jewel lies here blazing.
+~
+~
+8 256 16385 0
+0 0 0 0
+1 5000 2500
+A
+2 1
+#2181
+jewel red-eyed~
+the red-eyed jewel~
+The red-eyed jewel glares at you greedily.
+~
+~
+8 128 16385 0
+0 0 0 0
+1 5000 100
+A
+3 -2
+#2182
+gem emerald~
+a fiery green emerald~
+A fiery green emerald sits here.
+~
+~
+8 64 1 0
+23 0 0 0
+1 5500 550
 #ZONE
 #865
 Desert Caverns~
@@ -420,3 +420,4 @@ M 0     2171     1     2183    Tzanis - thief guildmaster
 M 0     2174     1     2182    Kwicke - thief guildguard
 M 0     2173     1     2181    Slippe - guardian rogue
 S
+#SHOPS

@@ -1,184 +1,3 @@
-#MOBILES
-#3850
-otho high cleric guildmaster~
-Otho the cleric~
-Otho, the cleric guildmaster, stands here preaching the word.
-~
-You have no doubt that this guildmaster is truly close to your god. Otho
-has a peaceful loving look, and is surrounded by a white aura.
-~
-3 0 0 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 1
-P
-cleric_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
-#3851
-cleric guardian alaron~
-Alaron the cleric guardian~
-A powerful looking figure is standing guard.
-~
-He looks quite adept.
-~
-3 0 500 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 1
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#3852
-grand knight paladin~
-the grand knight of paladins~
-The grand knight is standing here, waiting for someone to help.
-~
-The knight is standing here, smiling at you. He is dressed all in white,
-blue and silver.  He looks VERY strong, as he stands here, ready to help
-the innocent.
-~
-3 128 1000 A 2
-26 -5 -5 26d8+432 3d8+13
-5200 85000
--1 -1 1
-P
-generic_paladin
-S
-
-~
-F
-
-~
-#3853
-guildguard high level cleric whinfed~
-Whinfed~
-Whinfed, the cleric guildguard, roams here polishing silver candlesticks.
-~
-This portly young man looks as if he has enjoyed many a fine feast in
-celebration of his deity.  The gleam in his coal black eyes suggest his
-appearance is not a reflection on his church standing.  He is sure to
-wield some of the most awesome spells available to his class.
-~
-3 33554432 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 1
-P
-blocker guild up cleric
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#OBJECTS
-#3850
-sword bastard~
-a huge bastard sword~
-There is a huge bastard sword here.
-~
-~
-5 69 8193 1610612843
-0 2 8 3
-18 7000 2000
-A
-40 2
-#3851
-plate breast~
-a silvery breast plate~
-There is a silvery breast plate on the floor.
-~
-~
-9 325 9 1610612843
-15 15 0 0
-25 48000 48000
-A
-17 -20
-A
-25 -4
-#3852
-plates leg~
-some leg plates~
-On the floor you see some leg plates.
-~
-~
-9 325 33 1610612843
-15 15 0 0
-10 12500 5000
-#3853
-gloves paladin~
-a pair of gloves~
-You can see a pair of gloves on the floor.
-~
-~
-9 325 129 1610612843
-15 15 0 0
-8 4000 1000
-A
-18 1
-#3854
-helmet silver~
-a silvery helmet~
-The silvery helmet lies here.
-~
-~
-9 320 17 1610612809
-15 15 0 0
-5 9000 6000
-#3855
-shield rose~
-the shield of the rose~
-The shield of the rose rests on the floor.
-~
-~
-9 320 513 1610612809
-20 20 0 0
-10 15000 1000
-A
-25 -1
-#3856
-boots plated~
-a pair of heavy plated boots~
-A pair of heavy plated boots stand on the floor.
-~
-~
-9 320 65 1610612809
-15 15 0 0
-10 6000 4000
-#3857
-plates arm~
-some arm plates~
-On the floor you see some arm plates.
-~
-~
-9 320 257 1610612809
-15 15 0 0
-10 12500 7000
-#3858
-key copper~
-a copper key~
-A copper key has been left on the floor.
-~
-~
-18 0 1 0
-2 0 0 0
-2 0 -1
-L
-20
 #ROOMS
 #3850
 Outside Redferne's residence~
@@ -580,6 +399,208 @@ D5
 ~
 0 -1 3871
 S
+#MOBILES
+#3850
+otho high cleric guildmaster~
+Otho the cleric~
+Otho, the cleric guildmaster, stands here preaching the word.
+~
+You have no doubt that this guildmaster is truly close to your god. Otho
+has a peaceful loving look, and is surrounded by a white aura.
+~
+3 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 4 0 1051648 0
+P
+cleric_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#3851
+cleric guardian alaron~
+Alaron the cleric guardian~
+A powerful looking figure is standing guard.
+~
+He looks quite adept.
+~
+3 0 500 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#3852
+grand knight paladin~
+the grand knight of paladins~
+The grand knight is standing here, waiting for someone to help.
+~
+The knight is standing here, smiling at you. He is dressed all in white,
+blue and silver.  He looks VERY strong, as he stands here, ready to help
+the innocent.
+~
+3 128 1000 A 2
+26 -5 -5 26d8+432 3d8+13
+5200 85000
+-1 -1 1
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#3853
+guildguard high level cleric whinfed~
+Whinfed~
+Whinfed, the cleric guildguard, roams here polishing silver candlesticks.
+~
+This portly young man looks as if he has enjoyed many a fine feast in
+celebration of his deity.  The gleam in his coal black eyes suggest his
+appearance is not a reflection on his church standing.  He is sure to
+wield some of the most awesome spells available to his class.
+~
+3 33554432 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 1
+P
+blocker guild up cleric
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#OBJECTS
+#3850
+sword bastard~
+a huge bastard sword~
+There is a huge bastard sword here.
+~
+~
+5 69 8193 1610612843
+0 2 8 3
+18 7000 2000
+A
+40 2
+#3851
+plate breast~
+a silvery breast plate~
+There is a silvery breast plate on the floor.
+~
+~
+9 325 9 1610612843
+15 15 0 0
+25 48000 48000
+A
+17 -20
+A
+25 -4
+#3852
+plates leg~
+some leg plates~
+On the floor you see some leg plates.
+~
+~
+9 325 33 1610612843
+15 15 0 0
+10 12500 5000
+#3853
+gloves paladin~
+a pair of gloves~
+You can see a pair of gloves on the floor.
+~
+~
+9 325 129 1610612843
+15 15 0 0
+8 4000 1000
+A
+18 1
+#3854
+helmet silver~
+a silvery helmet~
+The silvery helmet lies here.
+~
+~
+9 320 17 1610612809
+15 15 0 0
+5 9000 6000
+#3855
+shield rose~
+the shield of the rose~
+The shield of the rose rests on the floor.
+~
+~
+9 320 513 1610612809
+20 20 0 0
+10 15000 1000
+A
+25 -1
+#3856
+boots plated~
+a pair of heavy plated boots~
+A pair of heavy plated boots stand on the floor.
+~
+~
+9 320 65 1610612809
+15 15 0 0
+10 6000 4000
+#3857
+plates arm~
+some arm plates~
+On the floor you see some arm plates.
+~
+~
+9 320 257 1610612809
+15 15 0 0
+10 12500 7000
+#3858
+key copper~
+a copper key~
+A copper key has been left on the floor.
+~
+~
+18 0 1 0
+2 0 0 0
+2 0 -1
+L
+20
+#ZONE
+#1400
+Redferne's Residence~
+3899 30 2
+D 0     3850     0     2
+D 0     3851     2     2
+M 0     3852     1     3850    Grand Knight of Paladins
+G 1     3858     1
+E 2     3850     0     16    good aligned bastard sword
+E 3     3851     0     5    silvery plate armor
+E 4     3852     0     7    good aligned leg plates
+E 5     3853     0     9    good aligned gloves
+E 6     3854     0     6    good aligned helmet
+E 7     3855     0     11    shield of the rose
+E 8     3857     0     10    good aligned arm plates
+E 9     3856     0     8    good aligned boots
+M 0     3850     1     3872    - cleric guildmaster
+M 0     3853     1     3871    - cleric guildguard
+M 0     3851     1     3870    - guardian cleric
+S
+#SHOPS
 #LAYOUT
 3850 1 900 400 950 450
 3851 1 700 400 750 450
@@ -605,23 +626,3 @@ S
 3871 1 300 800 350 850
 3872 1 200 900 250 950
 ~
-#ZONE
-#1400
-Redferne's Residence~
-3899 30 2
-D 0     3850     0     2
-D 0     3851     2     2
-M 0     3852     1     3850    Grand Knight of Paladins
-G 1     3858     1
-E 2     3850     0     16    good aligned bastard sword
-E 3     3851     0     5    silvery plate armor
-E 4     3852     0     7    good aligned leg plates
-E 5     3853     0     9    good aligned gloves
-E 6     3854     0     6    good aligned helmet
-E 7     3855     0     11    shield of the rose
-E 8     3857     0     10    good aligned arm plates
-E 9     3856     0     8    good aligned boots
-M 0     3850     1     3872    - cleric guildmaster
-M 0     3853     1     3871    - cleric guildguard
-M 0     3851     1     3870    - guardian cleric
-S

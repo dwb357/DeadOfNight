@@ -1,304 +1,3 @@
-#MOBILES
-#1174
-namarra low druid guildmaster~
-Namarra the druid~
-Namarra, the druid guildmaster, is here tending the grove.
-~
-Namarra stands here shrouded in mystical robes, his skin is old and
-leathery from many long days in the hot sun.  Do not let his looks
-deceive, for he has centuries of wisdom to share.
-~
-3 0 0 A 2
-22 -1 -1 22d8+299 3d8+9
-4400 65000
--1 -1 1
-P
-druid_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
-#1175
-syrar low paladin guildmaster~
-Syrar the paladin~
-Syrar, the paladin guildmaster, is here instructing novices.
-~
-Pure of heart and noble in cause are the simple edicts to which Syrar has
-devoted much of his life.  He now trains many new followers of the
-paladin faith with vigor and devotion.
-~
-3 0 1000 A 2
-22 -1 -1 22d8+299 3d8+9
-4400 65000
--1 -1 1
-P
-paladin_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
-#1176
-taragarth low psionist guildmaster~
-Taragarth the psionist~
-Taragarth, the psionist guildmaster, sits surrounded by young pupils.
-~
-The mental capacity of Taragarth extends far beyond those of the average
-man.  He has spent a lifetime training and developing the powers of his
-mind.  In battle he needs not a sword, for his psionic powers are far
-more devastating.
-~
-3 0 0 A 2
-22 -1 -1 22d8+299 3d8+9
-4400 65000
--1 -1 1
-P
-psi_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
-#1177
-albruin low ranger guildmaster~
-Albruin the ranger~
-Albruin, the ranger guildmaster, sits here resting on a stool.
-~
-A master of tracking and of the hunt, Albruin bears these titles with
-pride.  His home is the wilds of nature and rarely will he venture into
-towns, for all he needs he can find in these woods.  He is a valiant
-fighter and has devoted his life to the protection of the forest.
-~
-3 0 0 A 2
-22 -1 -1 22d8+299 3d8+9
-4400 65000
--1 -1 1
-P
-ranger_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
-#1178
-pet shop owner~
-the pet shop owner~
-The pet shop owner stands here, waiting for you to buy one of her pets.
-~
-The pet shop owner is old and grey.  Her last resort for income was to
-open this pet shop.  She smiles at you, hoping that you will relieve her
-of one of her many pets for sale.
-~
-2 0 900 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 2
-S
-
-~
-F
-
-~
-#1179
-nimhoik low paladin guildguard~
-Nimhoik the paladin guildguard~
-Nimhoik, the paladin guildguard, stands on duty here.
-~
-He is an experienced paladin, and will guard the paladin's guild with his
-life.  His superior knowledge of combat make him a deadly opponent.
-~
-3 0 800 A 2
-22 -1 -1 22d8+299 3d8+9
-4400 65000
--1 -1 1
-P
-blocker guild up paladin
-P
-generic_paladin
-S
-
-~
-F
-
-~
-#1180
-lhethlos low ranger guildguard~
-Lhethlos the ranger guildguard~
-Lhethlos, the ranger guildguard, stands here quietly.
-~
-He is an experienced ranger, knowledgeable in the aspects of battle.  He
-will guard the ranger's guild with all his strength, do not misjudge him.
-~
-3 0 800 A 2
-22 -1 -1 22d8+299 3d8+9
-4400 65000
--1 -1 1
-P
-blocker guild north ranger
-P
-generic_ranger
-S
-
-~
-F
-
-~
-#1181
-narm low druid guildguard~
-Narm the druid guildguard~
-Narm, the druid guildguard, gives you a thorough look.
-~
-He is a druid who has specialized in the offensive skills of his order.
-Narm will guard the druid's guild from intrusion by outsiders with all
-his powers.
-~
-3 0 800 A 2
-22 -1 -1 22d8+299 3d8+9
-4400 65000
--1 -1 1
-P
-blocker guild up druid
-P
-generic_druid
-S
-
-~
-F
-
-~
-#1182
-tranc low psionist guildguard~
-Tranc the psionist guildguard~
-Tranc, the psionist guildguard, levitates here.
-~
-He has trained his mind for much of his life and is dedicated to keeping
-the psionist's guild free from the uninitiated.  His mental powers are
-formidable, so do not anger him.
-~
-3 0 800 A 2
-22 -1 -1 22d8+299 3d8+9
-4400 65000
--1 -1 1
-P
-blocker guild up psi
-P
-generic_psi
-S
-
-~
-F
-
-~
-#1183
-honor guard midgaard gate~
-an honor guard~
-An honor guard stands here keeping a wary on the gate.
-~
-This guard takes his job seriously.  He has been chosen from the elite
-guard barracks to serve and protect the citizens of Midgaard. He knows
-what it takes to get the job done and will not hesitate to lay his life
-on the line.
-~
-3 128 1000 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
--1 -1 1
-P
-generic_paladin
-S
-
-~
-F
-
-~
-#1184
-beagle~
-a beagle~
-A small, quick, loyal beagle is here.
-~
-The beagle looks like a fierce little fighter.
-~
-2 0 400 A 0
-1 20 20 1d4 1d3
--1 0 100 13
--1 -1 1
-S
-
-~
-F
-
-~
-#1185
-rottweiler~
-a rottweiler~
-A large, loyal rottweiler is here.
-~
-The rottweiler looks like a strong, fierce fighter.
-~
-2 0 400 A 0
-3 18 18 3d6 1d6
--1 0 300 13
--1 -1 1
-S
-
-~
-F
-
-~
-#1186
-wolf~
-a wolf~
-A large, trained wolf is here.
-~
-The wolf looks like a strong, fearless fighter.
-~
-2 0 0 A 0
-5 16 16 20 1d8+1
--1 0 500 13
--1 -1 1
-S
-
-~
-F
-
-~
-#1187
-agara low shifter guildmaster~
-Agara~
-Agara, the shifter guildmaster, is sitting here playing chess.
-~
-Your guildmaster looks remarkably normal, though you know this plain
-exterior hides a master of the art of skin change. He is wearing a woven
-tunic made of fine animal hair, and you notice a subtle altering of his
-features as he turns to face you.
-~
-3 0 1000 A 2
-22 -1 -1 22d8+299 3d8+9
--1 4400 65000 5
--1 -1 1
-P
-shifter_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
 #ROOMS
 #1174
 Entrance to Shapeshifter Guild.~
@@ -656,6 +355,308 @@ sign~
 P
 bank
 S
+#MOBILES
+#1174
+namarra low druid guildmaster~
+Namarra the druid~
+Namarra, the druid guildmaster, is here tending the grove.
+~
+Namarra stands here shrouded in mystical robes, his skin is old and
+leathery from many long days in the hot sun.  Do not let his looks
+deceive, for he has centuries of wisdom to share.
+~
+3 0 0 A 2
+22 -1 -1 22d8+299 3d8+9
+4400 65000
+-1 -1 4 0 1051648 0
+P
+druid_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1175
+syrar low paladin guildmaster~
+Syrar the paladin~
+Syrar, the paladin guildmaster, is here instructing novices.
+~
+Pure of heart and noble in cause are the simple edicts to which Syrar has
+devoted much of his life.  He now trains many new followers of the
+paladin faith with vigor and devotion.
+~
+3 0 1000 A 2
+22 -1 -1 22d8+299 3d8+9
+4400 65000
+-1 -1 4 0 1051648 0
+P
+paladin_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1176
+taragarth low psionist guildmaster~
+Taragarth the psionist~
+Taragarth, the psionist guildmaster, sits surrounded by young pupils.
+~
+The mental capacity of Taragarth extends far beyond those of the average
+man.  He has spent a lifetime training and developing the powers of his
+mind.  In battle he needs not a sword, for his psionic powers are far
+more devastating.
+~
+3 0 0 A 2
+22 -1 -1 22d8+299 3d8+9
+4400 65000
+-1 -1 4 0 1051648 0
+P
+psi_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1177
+albruin low ranger guildmaster~
+Albruin the ranger~
+Albruin, the ranger guildmaster, sits here resting on a stool.
+~
+A master of tracking and of the hunt, Albruin bears these titles with
+pride.  His home is the wilds of nature and rarely will he venture into
+towns, for all he needs he can find in these woods.  He is a valiant
+fighter and has devoted his life to the protection of the forest.
+~
+3 0 0 A 2
+22 -1 -1 22d8+299 3d8+9
+4400 65000
+-1 -1 4 0 1051648 0
+P
+ranger_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1178
+pet shop owner~
+the pet shop owner~
+The pet shop owner stands here, waiting for you to buy one of her pets.
+~
+The pet shop owner is old and grey.  Her last resort for income was to
+open this pet shop.  She smiles at you, hoping that you will relieve her
+of one of her many pets for sale.
+~
+2 0 900 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 2
+S
+
+~
+F
+
+~
+#1179
+nimhoik low paladin guildguard~
+Nimhoik the paladin guildguard~
+Nimhoik, the paladin guildguard, stands on duty here.
+~
+He is an experienced paladin, and will guard the paladin's guild with his
+life.  His superior knowledge of combat make him a deadly opponent.
+~
+3 0 800 A 2
+22 -1 -1 22d8+299 3d8+9
+4400 65000
+-1 -1 1
+P
+blocker guild up paladin
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#1180
+lhethlos low ranger guildguard~
+Lhethlos the ranger guildguard~
+Lhethlos, the ranger guildguard, stands here quietly.
+~
+He is an experienced ranger, knowledgeable in the aspects of battle.  He
+will guard the ranger's guild with all his strength, do not misjudge him.
+~
+3 0 800 A 2
+22 -1 -1 22d8+299 3d8+9
+4400 65000
+-1 -1 1
+P
+blocker guild north ranger
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#1181
+narm low druid guildguard~
+Narm the druid guildguard~
+Narm, the druid guildguard, gives you a thorough look.
+~
+He is a druid who has specialized in the offensive skills of his order.
+Narm will guard the druid's guild from intrusion by outsiders with all
+his powers.
+~
+3 0 800 A 2
+22 -1 -1 22d8+299 3d8+9
+4400 65000
+-1 -1 1
+P
+blocker guild up druid
+P
+generic_druid
+S
+
+~
+F
+
+~
+#1182
+tranc low psionist guildguard~
+Tranc the psionist guildguard~
+Tranc, the psionist guildguard, levitates here.
+~
+He has trained his mind for much of his life and is dedicated to keeping
+the psionist's guild free from the uninitiated.  His mental powers are
+formidable, so do not anger him.
+~
+3 0 800 A 2
+22 -1 -1 22d8+299 3d8+9
+4400 65000
+-1 -1 1
+P
+blocker guild up psi
+P
+generic_psi
+S
+
+~
+F
+
+~
+#1183
+honor guard midgaard gate~
+an honor guard~
+An honor guard stands here keeping a wary on the gate.
+~
+This guard takes his job seriously.  He has been chosen from the elite
+guard barracks to serve and protect the citizens of Midgaard. He knows
+what it takes to get the job done and will not hesitate to lay his life
+on the line.
+~
+3 128 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 1
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#1184
+beagle~
+a beagle~
+A small, quick, loyal beagle is here.
+~
+The beagle looks like a fierce little fighter.
+~
+2 0 400 A 0
+1 20 20 1d4 1d3
+-1 0 100 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1185
+rottweiler~
+a rottweiler~
+A large, loyal rottweiler is here.
+~
+The rottweiler looks like a strong, fierce fighter.
+~
+2 0 400 A 0
+3 18 18 3d6 1d6
+-1 0 300 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1186
+wolf~
+a wolf~
+A large, trained wolf is here.
+~
+The wolf looks like a strong, fearless fighter.
+~
+2 0 0 A 0
+5 16 16 20 1d8+1
+-1 0 500 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1187
+agara low shifter guildmaster~
+Agara~
+Agara, the shifter guildmaster, is sitting here playing chess.
+~
+Your guildmaster looks remarkably normal, though you know this plain
+exterior hides a master of the art of skin change. He is wearing a woven
+tunic made of fine animal hair, and you notice a subtle altering of his
+features as he turns to face you.
+~
+3 0 1000 A 2
+22 -1 -1 22d8+299 3d8+9
+-1 4400 65000 5
+-1 -1 4 0 1051648 0
+P
+shifter_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#OBJECTS
 #ZONE
 #692
 Midgaard New~
@@ -675,3 +676,4 @@ M 0     1186     1     1193
 M 0     1187     1     1175    Agara - shifter guildmaster
 M 0     1183     4     1188    Honor Tw sq
 S
+#SHOPS

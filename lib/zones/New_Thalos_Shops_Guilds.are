@@ -2958,7 +2958,7 @@ An old man peering through ancient tomes rests here.
 3 8 1000 A 0
 22 2 3 388 3d3+14
 4400 65000
--1 -1 1
+-1 -1 4 0 1051648 0
 P
 mage_guildmasters
 P
@@ -2979,7 +2979,7 @@ An older man wrapped in purple, long-flowing robes meditates here.
 3 0 1000 A 0
 22 2 3 388 3d3+14
 4400 65000
--1 -1 1
+-1 -1 4 0 1051648 0
 P
 cleric_guildmasters
 P
@@ -3001,7 +3001,7 @@ you.
 3 0 1000 A 1
 22 2 3 388 3d3+14
 4400 65000
--1 -1 1
+-1 -1 4 0 1051648 0
 P
 warrior_guildmasters
 P
@@ -3024,7 +3024,7 @@ left ear.  "We will now begin", is all he says.
 3 0 1000 A 1
 22 2 3 388 3d3+14
 -1 4400 65000 3
--1 -1 1
+-1 -1 4 0 1051648 0
 P
 thief_guildmasters
 P
