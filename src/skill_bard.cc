@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:49:40 $
-*  $Revision: 1.50 $
+*  $Date: 2000/01/20 19:22:10 $
+*  $Revision: 1.51 $
 */
 #include "config.h"
 
@@ -1817,6 +1817,13 @@ void do_swindle(COMMAND_ARGS)
     if(check_peaceful(ch, NULL))
     {
 	MakeSwindler(ch, victim);
+	return;
+    }
+
+    // if they aren't awake, they can't be swindled
+    if(GET_POS(victim) <= POSITION_SLEEPING)
+    {
+	send_to_char("They aren't paying enough attention.\n\r", ch);
 	return;
     }
 
