@@ -1389,15 +1389,21 @@ S
 The Top of the Tree!~
   You are at the top and completely exhausted from the climb.  At this
 high up you can't see the ground because it is obscured by clouds. You
-feel very light headed and it is extremely hard to get a good breath
-of air.  You are frightened to death and your smartest move would to
-climb down as soon as possible. 
+feel very light headed and it is extremely hard to get a good breath of
+air.  You are frightened to death and your smartest move would to climb
+down as soon as possible or, if you choose, you can hop to that nearby
+cloud. It does look like an easy jump up for you.
+ 
 ~
 49 512 2
 D5
 ~
 ~
 0 -1 6474
+D4
+~
+~
+0 0 11427
 S
 #6476
 Blackened Field~
