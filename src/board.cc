@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2003/04/14 11:03:40 $
-*  $Revision: 1.52 $
+*  $Date: 2003/04/14 11:41:58 $
+*  $Revision: 1.53 $
 */
 
 #include "system.h"
@@ -296,8 +296,8 @@ bool Board::look(obj_data* obj, char_data* ch, const char* arg)
         sb.printf("There are %d messages on the board.\n\r",
 		  static_cast<int>(mMessages.size()));
 	for(size_t i = 0 ; i < mMessages.size() ; ++i)
-            sb.printf("%-2lu : %s\n\r",
-		      i + 1, mMessages[i].Index().c_str());
+            sb.printf("%-2d : %s\n\r",
+		      static_cast<int>(i + 1), mMessages[i].Index().c_str());
     }
 
     sb.page_string(ch);
