@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: egreen $
-*  $Date: 1996/07/20 00:41:45 $
-*  $Revision: 1.24 $
+*  $Date: 1996/07/23 02:08:12 $
+*  $Revision: 1.25 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1166,8 +1166,8 @@ void sub_write_to_char(char_data *ch, char *tokens[],
 
 void sub_write(char *arg, char_data *ch, byte find_invis, byte targets)
 {
-    char buf[MAX_STRING_LENGTH], str[MAX_INPUT_LENGTH * 2];
-    char type[MAX_INPUT_LENGTH], name[MAX_STRING_LENGTH];
+    char str[MAX_INPUT_LENGTH * 2];
+    char type[MAX_INPUT_LENGTH], name[MAX_INPUT_LENGTH];
     char *tokens[MAX_INPUT_LENGTH], *s, *p;
     game_data *otokens[MAX_INPUT_LENGTH];
     obj_data *obj;
@@ -1176,32 +1176,32 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets)
     if (!arg)
 	return;
     
-    strcpy(str, arg);
     tokens[0] = str;
     
-    for (i = 0, s = str; *s;)
+    for (i = 0, p = arg, s = str; *p;)
     {
-	switch (*s) {
+	switch (*p)
+	{
 	case '~':
 	case '@':
 	case '^':
 	case '&':
 	case '*':
 	    /* get char_data, move to next token */
-	    type[i] = *s;
+	    type[i] = *p;
 	    *s = '\0';
-	    s = any_one_name(++s, name);
+	    p = any_one_name(++p, name);
 	    otokens[i] =
 		find_invis ? get_char_not_wizinvis(name) :
 		  get_char_room_vis(ch, name);
-	    tokens[++i] = s;
+	    tokens[++i] = ++s;
 	    break;
 	    
 	case '`':
 	    /* get obj_data, move to next token */
-	    type[i] = *s;
+	    type[i] = *p;
 	    *s = '\0';
-	    s = any_one_name(++s, name);
+	    p = any_one_name(++p, name);
 	    otokens[i] =
 		find_invis ? (obj = get_obj(name)) :
 		    ((obj = get_obj_in_list_vis(ch, name,
@@ -1211,18 +1211,20 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets)
 		     obj :
 		     (obj = get_obj_in_list_vis(ch, name, ch->carrying)));
 	    otokens[i] = obj;
-	    tokens[++i] = s;
+	    tokens[++i] = ++s;
 	    break;
 
 	case '\\':
-	    s += 2;
+	    p++;
+	    *s++ = *p++;
 	    break;
 	    
 	default:
-	    s++;
+	    *s++ = *p++;
 	}
     }
 
+    *s = '\0';
     tokens[++i] = NULL;
     
     if (IS_SET(targets, TO_CHAR) && SEND_OKAY(ch))
