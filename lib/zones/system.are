@@ -1128,7 +1128,7 @@ Small mouse-like critter with leathery wings, what did you expect?
 0 33556480 0 A 0
 1 20 20 1d4 1d3
 -1 0 0 13
-7 7 4 2048 8192 0
+7 7 4 2048 0 0
 S
 
 ~
@@ -1145,7 +1145,7 @@ A jet black wolf paces soundlessly.
 0 301989888 0 A 0
 1 20 20 1d4 1d3
 -1 0 0 13
-7 7 4 2048 8192 0
+7 7 4 2048 0 0
 S
 
 ~
@@ -1162,7 +1162,7 @@ A fine mist fills the room.
 526336 33556480 0 A 0
 1 20 20 1d4 1d3
 -1 0 0 51
-7 7 4 2048 8192 0
+7 7 4 2048 0 0
 P
 vampire_mist
 S
