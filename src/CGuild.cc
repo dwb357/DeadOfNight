@@ -62,6 +62,7 @@ CGuild::CGuild(void)
     level = 5;
     enlist = 5;
     eject = 5;
+    entry = 15;
 }
     
 CGuild::~CGuild(void)
@@ -87,6 +88,7 @@ int CGuild::SetField(const string& iName, CTaggedFile* iFile)
     else if(iName == "level")	level = iFile->ReadNumber();
     else if(iName == "enlist")	enlist = iFile->ReadNumber();
     else if(iName == "eject")	eject = iFile->ReadNumber();
+    else if(iName == "entry")	entry = iFile->ReadNumber();
     else if(iName == "name")	name = ss_make(iFile->ReadString().c_str());
     else if(iName == "master")	master = ss_make(iFile->ReadString().c_str());
     else			return 0;
@@ -119,6 +121,8 @@ void CGuild::DoEnlist(char_data* ch, char* argument)
 	send_to_char("You can't find them\n\r", ch);
     else if(vict->guild)
 	send_to_char("They're already in one\n\r", ch);
+    else if(GET_MAX_LEVEL(vict) < entry)
+	send_to_char("They're aren't experienced enough\n\r", ch);
     else
     {
 	print_log("%s enlists %s in %s",

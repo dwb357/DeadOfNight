@@ -7,4 +7,5 @@ create CGuild
 	number	2
 	name	"Chaos Order"
 	master	"Kewl"
+	entry	15
 end
