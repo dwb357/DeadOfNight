@@ -1,0 +1,6746 @@
+#MOBILES
+#10845
+lord foss man~
+the Lord~
+A short, but stately man stands here.
+~
+For some odd reason, you thought he'd be taller.  However, he is stately
+enough with his iron grey hair and penetrating blue eyes.
+~
+66 262144 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+7500 0
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#10846
+lady foss woman~
+the Lady~
+A stately middle aged lady stands here.
+~
+She has several of the things that make a human beautiful.  Artfully dyed
+and coifed hair, carefully powdered and blushed cheeks, large blue eyes
+made to look even larger with cosmetics.  Altogether an artificial
+beauty.
+~
+66 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+5000 0
+7 7 2
+P
+generic_thief
+S
+
+~
+F
+
+~
+#10847
+head cook woman~
+the cook~
+A cook stands here with a very tall hat.
+~
+Her hat is indeed tall and white.  Her apron is well floured and her
+hands well calloused.
+~
+66 262144 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+1500 0
+7 7 0
+S
+
+~
+F
+
+~
+#10848
+castellan man~
+the castellan~
+A portly, officious, servant stands here.
+~
+It looks like he has a very good idea of his importance.  Of course, one
+can only hope his master agrees!
+~
+66 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+2000 0
+7 7 1
+S
+
+~
+F
+
+~
+#10849
+head butler man~
+the butler~
+A tall, thin butler looks down his nose.
+~
+Tall and thin, he looks like a human penguin that was stretched far too
+long on a rack.
+~
+64 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+1500 0
+7 7 1
+S
+
+~
+F
+
+~
+#10850
+maid woman~
+the maid~
+A young woman stands here, dressed as a maid.
+~
+She has a short dress, black fishnet stockings, a white apron, and a cute
+little hat perched atop her cute little head.
+~
+68 262144 0 A 3
+35 -14 -14 35d8+816 4d8+17
+1000 0
+7 7 2
+S
+
+~
+F
+
+~
+#10851
+maid woman~
+the maid~
+A young woman in a gray uniform stands here.
+~
+Her short dress is all in dove gray, with a white apron over it.  She is
+most respectable, with her hair in a tight bun topped with a small white
+hat.
+~
+64 262144 0 A 3
+35 -14 -14 35d8+816 4d8+17
+1000 0
+7 7 2
+S
+
+~
+F
+
+~
+#10852
+cook woman~
+the cook~
+A short, plump woman stands here.
+~
+Her face is sweaty and red from the heat in the kitchen.  She has thick
+calluses and sweat on her brow, a working woman to be sure.
+~
+66 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+2000 0
+7 7 2
+S
+
+~
+F
+
+~
+#10853
+servant boy~
+the servant~
+A young man looks around for something to do.
+~
+Well, perhaps with the way his eyes keep darting around and looking
+quickly at the small messes, he is actually looking for something to NOT
+do...
+~
+68 262144 0 A 3
+35 -14 -14 35d8+816 4d8+17
+500 0
+7 7 1
+S
+
+~
+F
+
+~
+#10854
+server girl~
+the server~
+A small girl stands here, tray in hand.
+~
+She looks around, desperately trying to keep from meeting anyone's eyes,
+while still keeping her tray balanced.  The tray is currently for all the
+empty wine glasses and other rubbish the courtiers might not want to
+carry around.
+~
+68 262144 0 A 3
+35 -14 -14 35d8+816 4d8+17
+500 0
+7 7 2
+S
+
+~
+F
+
+~
+#10855
+librarian man~
+the librarian~
+A bookish looking old man stands here.
+~
+This man seems to have weak eyes, as he squints constantly.  However, he
+does seem to know how all the different volumes are arranged in the
+library.
+~
+66 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+4000 0
+7 7 1
+S
+
+~
+F
+
+~
+#10856
+footman man~
+the footman~
+A young man with a staff stands here, eyeing the guests nervously.
+~
+He has been given the unenviable job of getting people to enter the house
+with their 'best foot forward'.  This poor young man is supposed to
+strike the left leg if the person entering the house should start forward
+with that foot.
+~
+66 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+500 0
+7 7 1
+S
+
+~
+F
+
+~
+#10857
+page boy~
+the page~
+A young boy stands here in house livery.
+~
+The red and gold sea bass of the Foss household is emblazoned upon his
+tunic.  He looks a bit scared and out of place here.
+~
+64 262144 0 A 3
+35 -14 -14 35d8+816 4d8+17
+500 0
+7 7 1
+S
+
+~
+F
+
+~
+#10858
+messenger~
+the messenger~
+A person all in blue stands here, fidgeting.
+~
+Well this person has its hair up under a blue cap, a loose blue jacket,
+and is nicely androgynous.  It seems to be in a hurry to do something and
+go somewhere, but what and where is a mystery.
+~
+64 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+3000 0
+7 7 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#10859
+vivian lady woman~
+Lady Vivian~
+A woman in red stands here.
+~
+Her pale complexion is made to look even paler by the deep red clothing
+(trimmed with black) that she wears.  Her eyes are deep pools that seem
+bottomless.
+~
+66 33816576 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 51
+7 7 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#10860
+handmaiden woman~
+the handmaiden~
+A young woman stands here, in not so fine finery.
+~
+Her dress is out of fashion by a generation or more, but looks to be in
+good repair.  She shyly looks down whenever anyone attempts to address
+her.
+~
+64 262144 0 A 3
+35 -14 -14 35d8+816 4d8+17
+1500 0
+7 7 2
+S
+
+~
+F
+
+~
+#10861
+plumber man~
+the plumber~
+A man in overalls works here.
+~
+This poor guy.  It looks like he's lost and wet and miserable.  He looks
+around the room as if seeking the answer to all his prayers.
+~
+64 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+2000 0
+7 7 1
+S
+
+~
+F
+
+~
+#10862
+torvish kapaw bird~
+Kapaw~
+A youthful Torvish looks about curiously.
+~
+He looks happy and up to any fun that comes his way.  His eyes are lit
+with an inner joy at just being here.  Like all his race he looks like a
+very tall puffin with hands at the ends of his wings.
+~
+64 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 5000 0 10
+7 7 1
+S
+
+~
+F
+
+~
+#10863
+dancer man~
+the dancer~
+A young man dances around.
+~
+He is dressed in the highest of fashion; long gray jacket over a frothy
+white silk shirt, trousers matching the jacket.  He smiles to himself as
+he sways across the floor, lost in the music.
+~
+64 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+3000 0
+7 7 1
+S
+
+~
+F
+
+~
+#10864
+dancer woman~
+the dancer~
+A young woman dances here.
+~
+This young woman is dressed in the height of fashion.  Several yards of
+material must have gone into the skirt of the dress alone!  Its somewhat
+amazing she can stand (much less dance) with that much clothing hindering
+her.
+~
+64 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+3000 0
+7 7 2
+S
+
+~
+F
+
+~
+#10865
+courtier man~
+the courtier~
+A young man stands here, sniffing in disapproval.
+~
+My but he looks uppity.  His title must have convinced him of his
+importance.  Bet he has at least ten names...
+~
+64 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+4000 0
+7 7 1
+S
+
+~
+F
+
+~
+#10866
+courtier woman lady~
+the courtier~
+A courtly young woman stands here, ignoring you and the other peasants.
+~
+She is (of course) far above all that are here, even those that are
+dressed similar to her.  She looks like she would drown if it rained,
+with her head tilted that far up.
+~
+64 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+4000 0
+7 7 2
+S
+
+~
+F
+
+~
+#10867
+bather man~
+the bather~
+A man in a bathing suit lounges here.
+~
+He looks nice and relaxed, perhaps the bath has done that for him... or
+perhaps he is just a relaxed kind of guy.
+~
+66 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+0 0
+5 5 1
+S
+
+~
+F
+
+~
+#10868
+bather woman~
+the bather~
+A woman relaxes here in a bathing suit.
+~
+She looks truly relaxed.  Any more relaxation we might need to call it a
+coma.
+~
+66 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+0 0
+5 5 2
+S
+
+~
+F
+
+~
+#10869
+washwoman woman~
+the woman~
+A woman with large red hands stands here.
+~
+Her hands are red from the exposure to lye and bleach and the constant
+immersion in water.  She looks sad and shrunken, even though her age
+could not be that advanced.
+~
+66 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+250 0
+7 7 0
+S
+
+~
+F
+
+~
+#10870
+gardener~
+the gardener~
+A man kneels here, looking at the plants.
+~
+He seems to be very absorbed by what he is doing, hardly paying any
+attention to the world at large.
+~
+64 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+2000 0
+7 7 1
+S
+
+~
+F
+
+~
+#10871
+noble traveler guest man~
+the guest~
+A tired looking man stands here.
+~
+This man looks as if he has traveled a thousand miles, and slept very
+little of the distance.  He could surely use a good rest.
+~
+64 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+3000 0
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#10872
+noble traveler guest woman~
+the guest~
+A woman stands here, her finery rumpled by travel.
+~
+This traveler looks to have gone far too long without the finer things in
+life.  Her hair is coming undone from her bun, the clothes she wears are
+rumpled and travel stained.
+~
+64 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+4000 0
+7 7 2
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#10873
+jester clown man~
+the jester~
+A man in funny clothing stands here.
+~
+Well, it could be hoped that more than his clothing was funny but his sad
+little smile tells you this is unlikely.  The jester's hat and motley fit
+him well.
+~
+64 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+2000 0
+7 7 1
+S
+
+~
+F
+
+~
+#10874
+magician mage woman~
+the magician~
+A woman in mage's robes stands here.
+~
+The stars, moon, and other symbols adorn her robe and identify her
+profession.  She attempts to look wise as she gazes around her.
+~
+64 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+4000 0
+7 7 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#10875
+lady maid servant woman~
+the woman~
+A lady in waiting waits here.
+~
+This woman look patient, as if she is very used to waiting.  Her clothes
+are well out of date, but still in good condition.
+~
+66 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+2000 0
+7 7 2
+S
+
+~
+F
+
+~
+#10876
+manservant servant man~
+the manservant~
+A manservant serves here.
+~
+He looks a bit bored, but at least he appears to be working diligently at
+something.
+~
+64 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+3000 0
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#10877
+huntsman man~
+the huntsman~
+A man stands here dressed in furs.
+~
+A big bear of a man, he looks like he knows where the best game is to be
+found.
+~
+64 262144 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+3000 0
+7 7 1
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#10878
+sheep~
+the sheep~
+A sheep bleats here.
+~
+Big, wooly, fat, lazy, all apply to this animal.  It appears to be very
+busy... eating the grass and whatever else it can find.
+~
+64 262400 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#10879
+shepherd boy~
+the shepherd~
+A shepherd looks for his flock.
+~
+Well he looks like he might be missing a sheep or two; he keeps scanning
+the horizon while looking concerned.
+~
+64 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+500 0
+7 7 1
+S
+
+~
+F
+
+~
+#10880
+boy servant~
+the boy~
+A boy kneels here, looking for rubbish.
+~
+He seems to be looking for things to put in his sack; disgusting, nasty
+things.  Better in his sack than on a lady's slipper!
+~
+68 262144 0 A 3
+35 -14 -14 35d8+816 4d8+17
+500 0
+7 7 1
+S
+
+~
+F
+
+~
+#10881
+lady whitte~
+Lady Whitte~
+A lady all in soft green and yellow stands here.
+~
+She has an odd scent, like that of growing things, hanging about her. 
+Her gowns are done in pastel green and yellow, with just a hint of red
+and brown edging them.
+~
+64 262144 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+2000 0
+7 7 2
+P
+generic_druid
+S
+
+~
+F
+
+~
+#10882
+guardsman man guard~
+the guard~
+A guardsman stands here, guarding.
+~
+He has orders to attack first and ask questions later if anyone without
+the proper authorization attempts to enter the grounds.
+~
+98 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+3000 0
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#10883
+porter man~
+the porter~
+A portly porter porters here.
+~
+This elderly gentleman looks too fragile to help anyone with their
+luggage.
+~
+66 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+2000 0
+7 7 1
+S
+
+~
+F
+
+~
+#10884
+groundskeeper man~
+the groundskeeper~
+A man with dirty hands stands here.
+~
+He seems very distracted and keeps looking at the greenery around him.
+~
+64 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+3000 0
+7 7 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#10845
+key metal~
+a metal key~
+A small metal key lays here.
+~
+use~
+18 4 1 0
+0 0 0 0
+0 0 -1
+L
+50
+#10846
+key silver~
+a silver key~
+A small silver key lays here.
+~
+use~
+18 4 1 0
+0 0 0 0
+0 0 -1
+L
+45
+#10847
+key brass~
+a brass key~
+A small brass key lays here.
+~
+use~
+18 4 1 0
+0 0 0 0
+0 0 -1
+L
+35
+#10848
+lemonade bowl~
+the punch bowl~
+A huge ornate crystal punch bowl sits here.
+~
+use~
+17 8 0 0
+500 500 6 0
+250 150 -1
+L
+35
+#10849
+sack small canvas~
+a small sack~
+A small canvas sack lays here, discarded.
+~
+use~
+15 16 16385 0
+20 0 0 0
+5 5 5
+L
+35
+#10850
+small shovel~
+a shovel~
+A miniature shovel rests here on the ground.
+~
+use~
+5 4 24577 0
+0 1 2 7
+5 5 5
+L
+35
+#10851
+monkey brains~
+a dish of chilled monkey brains~
+A nice dish of chilled monkey brains sits here.
+~
+use~
+19 16 1 0
+2 0 0 0
+2 150 150
+L
+35
+#10852
+jellied peacock~
+a dish of jellied peacock~
+A small dish of jellied peacock sits here.
+~
+use~
+19 16 1 0
+3 0 0 0
+2 500 500
+L
+35
+#10853
+sword long longsword~
+a longsword~
+A longsword lays here, collecting dust.
+~
+use~
+5 33554436 8193 841
+0 6 6 3
+15 10000 100000
+A
+40 3
+A
+2 1
+L
+45
+#10854
+breastplate plate metal~
+a large metal breastplate~
+A large metal breastplate lays here.
+~
+use~
+9 4 9 873
+45 45 0 0
+15 10000 50000
+L
+45
+#10855
+message scroll~
+a message scroll~
+A small scroll lays here, forgotten.
+~
+use~
+2 16 1 0
+0 0 0 0
+0 100 100
+E
+scroll message~
+  There is a message on the scroll.  It says,
+'Lord Varys requests you to withdraw your
+henchmen at once!  If you do not, the hostages
+will suffer!'
+~
+#10856
+gown dress~
+a silk and velvet gown~
+A huge pile of silk and velvet lays here.
+~
+use~
+11 16 9 4194304
+0 0 0 0
+15 30000 30000
+L
+35
+#10857
+tuxedo~
+a fine tuxedo~
+A tuxedo lays here, like a deflated penguin.
+~
+use~
+11 16 9 8388608
+0 0 0 0
+10 15000 15000
+L
+35
+#10858
+ballgown gown dress~
+a sparkling ballgown~
+A lovely ball gown with lots of sparkles and lace lays here.
+~
+use~
+11 16 9 4194304
+0 0 0 0
+15 25000 25000
+E
+ballgown gown dress~
+  The gown is lovely and of rainbow hues.  It sparkles
+under most lighting conditions.
+~
+L
+35
+#10859
+bathing suit~
+a man's bathing suit~
+A man's bathing suit lays here, all striped and ready.
+~
+use~
+11 16 9 8388608
+0 0 0 0
+5 5000 5000
+L
+35
+#10860
+bathing suit~
+a woman's bathing suit~
+A woman's bathing suit lays here, frilling.
+~
+use~
+3 16 9 4194304
+0 0 0 0
+7 9000 9000
+L
+35
+#10861
+red silk dress~
+a red silk dress~
+A red silk dress lays here.
+~
+use~
+11 16 9 4194304
+0 0 0 0
+15 50000 50000
+L
+45
+#10862
+treasure~
+the treasure~
+A small treasure is tucked away, nearly out of sight.
+~
+use~
+8 36 1 0
+0 0 0 0
+10 50000 50000
+#ROOMS
+#10845
+Mansion Entrance~
+  You stand on a path that ends in greensward before a palatial mansion. 
+You can either go west back into the city proper, or east to get closer
+to the mansion.
+~
+0 524292 1
+D1
+An opening in a 'fence' made of hedges.
+~
+opening~
+0 0 10849
+D3
+
+~
+~
+0 0 12048
+S
+#10846
+Mansion Entrance~
+  You stand on a path that ends in greensward before a palatial mansion. 
+You can either go west back into the city proper, or east to get closer
+to the mansion.
+~
+0 524292 1
+D1
+An opening in a 'fence' of hedges.~
+opening~
+0 0 10853
+D3
+
+~
+~
+0 0 12047
+S
+#10847
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  You can go
+east or south; the hedge fence keeps you from going in any other
+direction.
+~
+0 524288 2
+D2
+The lawn continues.~
+greensward~
+0 0 10848
+D1
+The lawn continues.~
+greensward~
+0 0 10858
+S
+#10848
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  You can go in
+any direction save west; the hedge fence prevents movement in that
+direction.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10847
+D2
+The lawn continues.~
+greensward~
+0 0 10849
+D1
+The lawn continues.~
+greensward~
+0 0 10859
+S
+#10849
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  You can go in
+any direction from here.  West will head you back into the city, while
+east of you are the steps to the large porch of the mansion.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10848
+D2
+The lawn continues.~
+greensward~
+0 0 10850
+D3
+An opening in the hedge fence.~
+opening~
+0 0 10845
+D1
+Stairs up to the porch.~
+stairs~
+0 0 10860
+S
+#10850
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The lawn
+continues to the north and south.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10849
+D2
+The lawn continues.~
+greensward~
+0 0 10851
+S
+#10851
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The lawn
+continues to the north and south.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10850
+D2
+The lawn continues.~
+greensward~
+0 0 10852
+S
+#10852
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The lawn
+continues to the north and south.  A hedge fence prevents movement to the
+west, while a high porch is to the east.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10851
+D2
+The lawn continues.~
+greensward~
+0 0 10853
+S
+#10853
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The lawn
+continues to the north and south.  There is also an opening in the hedge
+fence to the west, permitting you access to the city, or you can go east
+up the stairs onto the porch of the mansion.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10852
+D2
+The lawn continues.~
+greensward~
+0 0 10854
+D3
+An opening in the hedge fence.~
+opening~
+0 0 10846
+S
+#10854
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The lawn
+continues north and south.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10853
+D2
+The lawn continues.~
+greensward~
+0 0 10855
+S
+#10855
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The lawn
+continues north and south.  You are at the southern most edge of the
+porch, but cannot climb up as there are no stairs here.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10854
+D2
+The lawn continues.~
+greensward~
+0 0 10856
+S
+#10856
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The lawn
+continues to the north and south, as well as to the east, where it wraps
+around the mansion.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10855
+D2
+The lawn continues.~
+greensward~
+0 0 10857
+D1
+The lawn continues.~
+greensward~
+0 0 10867
+S
+#10857
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  You are at
+the southern most edge of the greensward.  The hedge fence prevents
+movement to the south and to the west.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10856
+D1
+The lawn continues.~
+greensward~
+0 0 10868
+S
+#10858
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  You can
+continue in any direction save north.
+~
+0 524288 2
+D3
+The lawn continues.~
+greensward~
+0 0 10847
+D1
+The lawn continues.~
+greensward~
+0 0 10869
+D2
+The lawn continues.~
+greensward~
+0 0 10859
+S
+#10859
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.
+~
+0 524288 2
+D0
+~
+greensward~
+0 0 10858
+D3
+~
+greensward~
+0 0 10848
+D1
+~
+greensward~
+0 0 10870
+S
+#10860
+Porch~
+  You are standing high above the ground on a large porch before the
+mansion.  Huge white marble columns keep the roof of the porch up where
+it belongs.  You stand at the northern most edge of the porch; some
+stairs let on to the lawn to the west.
+~
+0 524292 0
+D2
+The porch continues.~
+porch~
+0 0 10861
+D3
+Stairs go down to the lawn.~
+stairs~
+0 0 10849
+S
+#10861
+Porch~
+  You are standing high above the ground on a large porch before the
+mansion.  Huge white marble columns keep the roof of the porch up where
+it belongs.  The porch continues to the north and south.
+~
+0 524288 0
+D0
+The porch continues.~
+porch~
+0 0 10860
+D2
+The porch continues.~
+porch~
+0 0 10862
+S
+#10862
+Porch~
+  You are standing high above the ground on a large porch before the
+mansion.  Huge white marble columns keep the roof of the porch up where
+it belongs.  The porch continues to the north and south.
+~
+0 524288 0
+D0
+The porch continues.~
+porch~
+0 0 10861
+D2
+The porch continues.~
+porch~
+0 0 10863
+S
+#10863
+Porch~
+  You are standing high above the ground on a large porch before the
+mansion.  Huge white marble columns keep the roof of the porch up where
+it belongs.  Large double doors lead into the mansion to the east.  The
+porch continues to the north and south.
+~
+0 524292 0
+D0
+The porch continues.~
+porch~
+0 0 10862
+D2
+The porch continues.~
+porch~
+0 0 10864
+D1
+Ornate double doors made of solid oak.
+~
+double doors~
+3 0 10874
+S
+#10864
+Porch~
+  You are standing high above the ground on a large porch before the
+mansion.  Huge white marble columns keep the roof of the porch up where
+it belongs.  To the west, stairs lead off to the lawn.  The porch
+continues to the north and south.
+~
+0 524292 0
+D0
+The porch continues.~
+porch~
+0 0 10863
+D2
+The porch continues.~
+porch~
+0 0 10865
+D3
+Stairs lead down to the lawn.~
+stairs~
+0 0 10853
+S
+#10865
+Porch~
+  You are standing high above the ground on a large porch before the
+mansion.  Huge white marble columns keep the roof of the porch up where
+it belongs.  The porch continues to the north and south.
+~
+0 524288 0
+D0
+The porch continues.~
+porch~
+0 0 10864
+D2
+The porch continues.~
+porch~
+0 0 10866
+S
+#10866
+Porch~
+  You are standing high above the ground on a large porch before the
+mansion.  Huge white marble columns keep the roof of the porch up where
+it belongs.  The stairs at the southern most end of the porch lead down
+to the lawn.
+~
+0 524292 0
+D0
+The porch continues.~
+porch~
+0 0 10865
+D2
+Stairs lead down to the lawn.~
+stairs~
+0 0 10867
+S
+#10867
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  Some stairs
+to the north lead up to the porch.  The lawn surrounds you in all other
+directions.
+~
+0 524288 2
+D0
+Stairs lead up to the porch.~
+porch~
+0 0 10866
+D2
+The lawn continues.~
+greensward~
+0 0 10868
+D3
+The lawn continues.~
+greensward~
+0 0 10856
+S
+#10868
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  You can move
+in any direction save south, where the hedge fence blocks further
+progress.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10867
+D3
+The lawn continues.~
+greensward~
+0 0 10857
+D1
+The lawn continues.~
+greensward~
+0 0 10879
+S
+#10869
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  You can move
+in any direction save north, where the hedge fence impedes further
+progress.
+~
+0 524288 2
+D3
+The lawn continues.~
+greensward~
+0 0 10858
+D1
+The lawn continues.~
+greensward~
+0 0 10880
+D2
+The lawn continues.~
+greensward~
+0 0 10870
+S
+#10870
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The lawn
+surrounds you on all sides, except to the south, where you can see the
+side of the mansion.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10869
+D3
+The lawn continues.~
+greensward~
+0 0 10859
+D1
+The lawn continues.~
+greensward~
+0 0 10881
+S
+#10871
+Small Dining Room~
+  You are in a (relatively) small dining room.  This room has two tables
+in evidence.  To the north is a larger table that would seat a mere fifty
+or so guests.  The table here in the southern most portion of the room is
+even smaller, seating only twelve to fourteen people.
+~
+0 524296 0
+D1
+The dining room continues.~
+small dining room~
+0 0 10882
+S
+#10872
+Banquet Hall~
+  This large banquet hall has several large tables, enough to seat a
+couple hundred guests.  The scent of cooked food pervades the room, a
+remnant of all the feasts that have been served here.  You are at the
+northwestern corner of this vast dinning room.
+~
+0 524296 0
+D2
+The banquet hall continues.~
+banquet hall~
+0 0 10873
+D1
+The banquet hall continues.~
+banquet hall~
+0 0 10883
+S
+#10873
+Banquet Hall~
+  This large banquet hall has several large tables, enough to seat a
+couple hundred guests.  The scent of cooked food pervades the room, a
+remnant of all the feasts that have been served here.  You are at the
+south west corner of this vast dinning room.
+~
+0 524296 0
+D0
+The banquet hall continues.~
+banquet hall~
+0 0 10872
+D1
+The banquet hall continues.~
+banquet hall~
+0 0 10884
+S
+#10874
+Receiving Hall~
+  You are in the receiving room for the mansion.  Chairs and tables line
+the walls for the weary to rest upon.  A coat rack takes up much of the
+southern wall.  A stairwell to the north leads to the upper and lower
+floors of this palatial mansion.  A hallway continues off to the east,
+while a set of double doors are to the west.
+~
+0 524296 0
+D4
+Stairs lead up up up!~
+stairs~
+0 0 10958
+D5
+Stairs lead down down down!~
+stairs~
+0 0 11039
+D3
+Ornate and heavy solid oak double doors.~
+double doors~
+3 0 10863
+D1
+A hallway leads off.~
+hall~
+0 0 10885
+S
+#10875
+Servant's Dining Room~
+  A very small dining area indeed, at least compared to the banquet hall.
+A few worn tables are scattered about the room with benches for seating.
+A large fireplace dominates the southern wall.  Right beside the
+fireplace, you can see an opening into the kitchen.
+~
+0 524296 0
+D2
+An opening into the kitchen.~
+opening~
+0 0 10876
+S
+#10876
+Kitchen~
+  This spacious room is obviously a kitchen.  Fire pits, ovens, stoves,
+sinks, and lots of cabinets and shelves are taking up space.  To the
+north you can see an opening leading off into the servants' dining room. 
+A small and narrow staircase leads down into the basement.
+~
+0 524296 0
+D0
+An opening leads into the servant's dining room.~
+opening~
+0 0 10875
+D2
+The kitchen continues.~
+kitchen~
+0 0 10877
+D1
+The kitchen continues.~
+kitchen~
+0 0 10887
+D5
+Stairs lead down down down!~
+stairs~
+0 0 11042
+S
+#10877
+Kitchen~
+  This spacious room is obviously a kitchen.  Fire pits, ovens, stoves,
+sinks, and lots of cabinets and shelves are taking up space.  A
+particularly large fire pit takes up the majority of this section of the
+kitchen.  The kitchen continues to the north and east.
+~
+0 524296 0
+D0
+The kitchen continues.~
+kitchen~
+0 0 10876
+D1
+The kitchen continues.~
+kitchen~
+0 0 10888
+S
+#10878
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  To the north
+is the mansion, the lawn continues on all other sides.
+~
+0 524288 2
+D3
+The lawn continues.~
+greensward~
+0 0 10867
+D1
+The lawn continues.~
+greensward~
+0 0 10889
+D2
+The lawn continues.~
+greensward~
+0 0 10879
+S
+#10879
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  A thick and
+thorny hedge forms a fence to the south; the lawn continues in all other
+directions.
+~
+0 524288 2
+D3
+The lawn continues.~
+greensward~
+0 0 10868
+D1
+The lawn continues.~
+greensward~
+0 0 10890
+D0
+The lawn continues.~
+greensward~
+0 0 10878
+S
+#10880
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  A thick hedge
+fence prevents movement to the north; the lawn continues in all other
+directions.
+~
+0 524288 2
+D3
+The lawn continues.~
+greensward~
+0 0 10869
+D1
+The lawn continues.~
+greensward~
+0 0 10892
+D2
+The lawn continues.~
+greensward~
+0 0 10881
+S
+#10881
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The mansion
+is directly to the south, the lawn surrounds you on all other sides.
+~
+0 524288 0
+D0
+The lawn continues.~
+greensward~
+0 0 10880
+D3
+The lawn continues.~
+greensward~
+0 0 10870
+D1
+The lawn continues.~
+greensward~
+0 0 10893
+S
+#10882
+Small Dining Room~
+  You are in a (relatively) small dining room.  This room has two tables
+in evidence.  Here, in the northern most end of the room, is the large
+table, capable of seating about fifty people.  To the south is a very
+small table that would only seat between twelve and fourteen people. 
+There is a door to the south.
+~
+0 524296 0
+D3
+The dining room continues.~
+small dining room~
+0 0 10871
+D2
+A small door stands here.~
+single door~
+3 0 10883
+S
+#10883
+Banquet Hall~
+  This large banquet hall has several large tables, enough to seat a
+couple hundred guests.  The scent of cooked food pervades the room, a
+remnant of all the feasts that have been served here.  A small door leads
+off to the north.  The hall continues in all other directions.
+~
+0 524296 0
+D0
+A single door leads off to the north.~
+single door~
+3 0 10882
+D3
+The hall continues.~
+banquet hall~
+0 0 10872
+D1
+The hall continues.~
+banquet hall~
+0 0 10899
+D2
+The hall continues.~
+banquet hall~
+0 0 10884
+S
+#10884
+Banquet Hall~
+  This large banquet hall has several large tables, enough to seat a
+couple hundred guests.  The scent of cooked food pervades the room, a
+remnant of all the feasts that have been served here.  To the north you
+can see a door leading out of this hall.
+~
+0 524296 0
+D0
+The hall continues.~
+banquet hall~
+0 0 10883
+D3
+The hall continues.~
+banquet hall~
+0 0 10873
+D1
+The hall continues.~
+banquet hall~
+0 0 10900
+S
+#10885
+Hall~
+  You are in a hallway.  Small tables and chairs line the walls, in case
+one gets weary before reaching their destination.  A large double door is
+to the north while a smaller, less ornate, single door is to the south.
+~
+0 524296 0
+D0
+Large ornate double doors.~
+double doors~
+3 0 10900
+D2
+Small single door.~
+single door~
+3 0 10886
+D3
+A receiving room.~
+receiving hall~
+0 0 10874
+D1
+The hall continues.~
+hall~
+0 0 10916
+S
+#10886
+Receiving Room~
+  This small room has a most welcoming air about it.  A fire burns
+merrily in the large fire place to the south, keeping off the damp that
+seems to collect in large stone buildings.  A couple of chairs and a
+small table are placed in front of the fireplace.  The room continues to
+the east.
+~
+0 524296 0
+D0
+A single door.~
+single door~
+3 0 10885
+D1
+The receiving room continues.~
+receiving room~
+0 0 10901
+S
+#10887
+Kitchen~
+  This spacious room is obviously a kitchen.  Fire pits, ovens, stoves,
+sinks, and lots of cabinets and shelves are taking up space.  A large
+fireplace that is being used as a stove lays against the north wall.
+~
+0 524296 0
+D3
+The kitchen continues.~
+kitchen~
+0 0 10876
+D1
+The kitchen continues.~
+kitchen~
+0 0 10902
+D2
+The kitchen continues.~
+kitchen~
+0 0 10888
+S
+#10888
+Kitchen~
+  This spacious room is obviously a kitchen.  Fire pits, ovens, stoves,
+sinks, and lots of cabinets and shelves are taking up space.  Against the
+south wall is what looks like it might be a chute leading downstairs. 
+There isn't an opening on this side of the wall, it looks as if it is
+accessed from the outside.
+~
+0 524296 0
+D0
+The kitchen continues.~
+kitchen~
+0 0 10887
+D3
+The kitchen continues.~
+kitchen~
+0 0 10877
+D1
+The kitchen continues.~
+kitchen~
+0 0 10903
+S
+#10889
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  A large chute
+is in evidence to the north, against the wall of the mansion.  It looks
+as if several wagons have backed up to the cellar access.
+~
+0 524288 2
+D3
+The lawn continues.~
+greensward~
+0 0 10878
+D1
+The lawn continues.~
+greensward~
+0 0 10904
+D2
+The lawn continues.~
+greensward~
+0 0 10890
+S
+#10890
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  There is an
+opening in the hedge to the south, allowing access through it.  The lawn
+continues in all other directions.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10889
+D3
+The lawn continues.~
+greensward~
+0 0 10879
+D1
+The lawn continues.~
+greensward~
+0 0 10905
+D2
+An opening in the hedge.~
+opening~
+0 0 10891
+S
+#10891
+Path~
+  You are on a path that leads north to the mansion, or south to the
+stables and family temple that is maintained upon the grounds.  The path
+beneath your feet has been pounded out by many animals and people passing
+through this way.
+~
+0 524288 1
+D0
+An opening in the hedge.~
+opening~
+0 0 10890
+S
+#10892
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  There is a
+tall thorny hedge fence to the north; the lawn spreads out in all other
+directions.
+~
+0 524288 2
+D3
+The lawn continues.~
+greensward~
+0 0 10880
+D1
+The lawn continues.~
+greensward~
+0 0 10906
+D2
+The lawn continues.~
+greensward~
+0 0 10893
+S
+#10893
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The lawn
+continues in all directions except south, where the mansion wall
+interrupts it.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10892
+D3
+The lawn continues.~
+greensward~
+0 0 10881
+D1
+The lawn continues.~
+greensward~
+0 0 10907
+S
+#10894
+Alcove~
+  You are in a curtained alcove.  A lover's bench is placed discretely at
+the back of the alcove.  The curtains do not give complete privacy, but
+at least it gives the illusion of it to the dancers that come here to
+rest.  You can leave by going through the curtains to the south.
+~
+0 524296 0
+D2
+A heavy curtain must be pushed out of the way.~
+curtain~
+3 0 10897
+S
+#10895
+Alcove~
+  You are in a curtained alcove.  A lover's bench is placed discretely at
+the back of the alcove.  The curtains do not give complete privacy, but
+at least it gives the illusion of it to the dancers that come here to
+rest.  A heavy curtain is to the east.
+~
+0 524296 0
+D1
+Heavy curtains must be pushed out of the way.~
+curtains~
+3 0 10897
+S
+#10896
+Alcove~
+  You are in a curtained alcove.  A lover's bench is placed discretely at
+the back of the alcove.  The curtains do not give complete privacy, but
+at least it gives the illusion of it to the dancers that come here to
+rest.  A heavy curtain separates you from the rest of the room to the
+east.
+~
+0 524296 0
+D1
+Heavy curtains must be pushed out of the way.~
+curtains~
+3 0 10898
+S
+#10897
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  You can see curtained alcoves to the north and
+west.  The ballroom continues to the south and east.
+~
+0 589832 0
+D0
+Heavy curtains.~
+curtains~
+3 0 10894
+D3
+Heavy curtains.~
+curtains~
+3 0 10895
+D2
+The ballroom continues.~
+ballroom~
+0 0 10898
+D1
+The ballroom continues.~
+ballroom~
+0 0 10909
+S
+#10898
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  A heavy curtain hangs to the west, the ballroom
+continues to the north and east.
+~
+0 589832 0
+D0
+The ballroom continues.~
+ballroom~
+0 0 10897
+D3
+Heavy curtains.~
+curtains~
+3 0 10896
+D1
+The ballroom continues.~
+ballroom~
+0 0 10909
+S
+#10899
+Banquet Hall~
+  This large banquet hall has several large tables, enough to seat a
+couple hundred guests.  The scent of cooked food pervades the room, a
+remnant of all the feasts that have been served here.  The hall continues
+to the south and west.
+~
+0 524296 0
+D3
+The banquet hall continues.~
+banquet hall~
+0 0 10883
+D2
+The banquet hall continues.~
+banquet hall~
+0 0 10900
+S
+#10900
+Banquet Hall~
+  This large banquet hall has several large tables, enough to seat a
+couple hundred guests.  The scent of cooked food pervades the room, a
+remnant of all the feasts that have been served here.  You can see a set
+of ornate double doors to the south.  The hall continues to the north and
+west.
+~
+0 524296 0
+D0
+The banquet hall continues.~
+banquet hall~
+0 0 10899
+D3
+The banquet hall continues.~
+banquet hall~
+2 0 10884
+D2
+Ornate double doors.~
+double doors~
+3 0 10885
+D1
+A single unpretentious door.~
+single door~
+3 0 10911
+S
+#10901
+Meeting Room~
+  This portion of the receiving room is dominated by a large table.  The
+table is surrounded by chairs, although the chairs are not nearly so
+comfortable looking as the ones in front of the fireplace to the
+southwest.  A map of 'Thee Knowne Realmes' is drawn upon the table. 
+There is a door to the south.
+~
+0 524296 0
+D3
+The room continues.~
+receiving room~
+0 0 10886
+D2
+A single unadorned door.~
+single door~
+3 0 10902
+D1
+A large single door.~
+single door~
+3 0 10918
+E
+table map~
+  The map is largely fanciful.  The scale is off by a considerable
+amount, and there are large places where the only notation is 'Here be
+dragones!'.
+~
+S
+#10902
+Kitchen~
+  This spacious room is obviously a kitchen.  Fire pits, ovens, stoves,
+sinks, and lots of cabinets and shelves are taking up space.  A huge
+fireplace that doubles as an oven takes up a goodly amount of wall space
+to the east.  A single door is to the north.  The kitchen continues to
+the south and west.
+~
+0 524296 0
+D0
+A single unadorned door.~
+single door~
+3 0 10901
+D2
+The kitchen continues.~
+kitchen~
+0 0 10903
+D3
+The kitchen continues.~
+kitchen~
+0 0 10887
+S
+#10903
+Kitchen~
+  This spacious room is obviously a kitchen.  Fire pits, ovens, stoves,
+sinks, and lots of cabinets and shelves are taking up space.  There are
+large double doors to the south.  The kitchen continues to the north and
+west.
+~
+0 524300 0
+D0
+The kitchen continues~
+kitchen~
+0 0 10902
+D3
+The kitchen continues.~
+kitchen~
+0 0 10888
+D2
+Unadorned double doors.~
+double doors~
+3 0 10904
+S
+#10904
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The mansion
+is directly to the north, and you can see some unadorned double doors in
+that direction.  The lawn continues in all other directions.
+~
+0 524288 2
+D0
+Unadorned double doors.~
+double doors~
+3 0 10903
+D2
+The lawn continues.~
+greensward~
+0 0 10905
+D3
+The lawn continues.~
+greensward~
+0 0 10889
+D1
+The greensward continues.~
+greensward~
+0 0 10921
+S
+#10905
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The lawn
+continues in all directions save south, where a tall hedge fence prevents
+movement in that direction.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10904
+D3
+The lawn continues.~
+greensward~
+0 0 10890
+D1
+The lawn continues.~
+greensward~
+0 0 10922
+S
+#10906
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  A tall and
+thorny hedge fences the lawn in to the north.  The lawn continues in all
+other directions.
+~
+0 524288 2
+D3
+The lawn continues.~
+greensward~
+0 0 10892
+D1
+The lawn continues.~
+greensward~
+0 0 10923
+D2
+The lawn continues.~
+greensward~
+0 0 10907
+S
+#10907
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The mansion
+lays directly to the south; the greensward continues in all other
+directions.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10906
+D3
+The lawn continues.~
+greensward~
+0 0 10893
+D1
+The lawn continues.~
+greensward~
+0 0 10924
+S
+#10908
+Alcove~
+  You are in a curtained alcove.  A lover's bench is placed discretely at
+the back of the alcove.  The curtains do not give complete privacy, but
+at least it gives the illusion of it to the dancers that come here to
+rest.  You can leave through the curtains to the south.
+~
+0 524296 0
+D2
+Heavy curtains.~
+curtains~
+3 0 10909
+S
+#10909
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  There is a heavy curtain to the north.  The
+ballroom continues to the west and east.
+~
+0 589832 0
+D0
+Heavy curtains.~
+curtains~
+3 0 10908
+D3
+The ballroom continues.~
+ballroom~
+0 0 10897
+D1
+The ballroom continues.~
+ballroom~
+0 0 10913
+S
+#10910
+Garderobe~
+  Several stalls are curtained off for those too shy to use the more
+public facilities to the south.  The air is heavily perfumed to hide the
+odors that such a place would naturally produce.
+~
+0 524296 0
+D2
+The garderobe continues.~
+garderobe~
+0 0 10911
+S
+#10911
+Garderobe~
+  This section of the garderobe is for those that are not modest.  Holes
+have been cut in the floor and seats mounted over them for the use of the
+gentlefolk that may visit the mansion.  A heavy perfume lingers here, an
+attempt to mask the odors that are naturally produced in such a room.
+~
+0 524296 0
+D0
+The garderobe continues.~
+garderobe~
+0 0 10910
+D3
+A single unpretentious door.~
+single door~
+3 0 10900
+D1
+A single unpretentious door.~
+single door~
+3 0 10915
+S
+#10912
+Alcove~
+  You are in a curtained alcove.  A lover's bench is placed discretely at
+the back of the alcove.  The curtains do not give complete privacy, but
+at least it gives the illusion of it to the dancers that come here to
+rest.  The curtain is to the south.
+~
+0 524296 0
+D2
+Heavy curtains.~
+curtain~
+3 0 10913
+S
+#10913
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  From here you can see the room is actually
+L-shaped; you are at the bend.  The room continues for a short distance
+to the west, and much further to the southeast.
+~
+0 589832 0
+D0
+Heavy curtains.~
+curtains~
+3 0 10912
+D3
+The ballroom continues.~
+ballroom~
+0 0 10909
+D1
+The ballroom continues.~
+ballroom~
+0 0 10926
+D2
+The ballroom continues.~
+ballroom~
+0 0 10914
+S
+#10914
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  The floor is well maintained, without any scuffs
+or dents showing in it.  The room continues to the north, south, and
+east.
+~
+0 589832 0
+D0
+The ballroom continues.~
+ballroom~
+0 0 10913
+D2
+The ballroom continues.~
+ballroom~
+0 0 10915
+D1
+The ballroom continues.~
+ballroom~
+0 0 10927
+S
+#10915
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  A small door is set in the western wall.  Large,
+ornate double doors are to the south.  The ballroom continues to the
+north and east.
+~
+0 589836 0
+D0
+The ballroom continues.~
+ballroom~
+0 0 10914
+D1
+The ballroom continues.~
+ballroom~
+0 0 10928
+D3
+A single unpretentious door.~
+single door~
+3 0 10911
+D2
+Large, ornate double doors.~
+double doors~
+3 0 10933
+S
+#10916
+Hall~
+  You are in a long hallway.  Small tables and single chairs have been
+placed at short intervals along the walls.  The hallway continues in a
+straight line west and east.
+~
+0 524296 0
+D3
+The hall continues.~
+hall~
+0 0 10885
+D1
+The hall continues.~
+hall~
+0 0 10933
+S
+#10917
+Library~
+  You are in a library.  This is pretty obvious as there are books.  Lots
+of books.  Shelves and shelves and shelves of books.  Floor to ceiling. 
+The musty smell of old tomes combines with the newer scent of leather and
+ink.  Several tables and chairs take up the floor space for those who
+like to peruse the books while in the library.  There are floor to
+ceiling shelves to the north and the west.
+~
+0 524296 0
+D2
+The library continues.~
+library~
+0 0 10918
+D1
+The library continues.~
+library~
+0 0 10934
+S
+#10918
+Library~
+  You are in a library.  This is pretty obvious as there are books.  Lots
+of books.  Shelves and shelves and shelves of books.  Floor to ceiling. 
+The musty smell of old tomes combines with the newer scent of leather and
+ink.  Several tables and chairs take up the floor space for those who
+like to peruse the books while in the library.  A large door is on the
+western wall.
+~
+0 524300 0
+D0
+The library continues.~
+library~
+0 0 10917
+D2
+The library continues.~
+library~
+0 0 10919
+D3
+A large single door.~
+single door~
+3 0 10901
+S
+#10919
+Library~
+  You are in a library.  This is pretty obvious as there are books.  Lots
+of books.  Shelves and shelves and shelves of books.  Floor to ceiling. 
+The musty smell of old tomes combines with the newer scent of leather and
+ink.  Several tables and chairs take up the floor space for those who
+like to peruse the books while in the library.  The library continues
+north and south.
+~
+0 524296 0
+D0
+The library continues.~
+library~
+0 0 10918
+D2
+The library continues.~
+library~
+0 0 10920
+S
+#10920
+Library~
+  You are in a library.  This is pretty obvious as there are books.  Lots
+of books.  Shelves and shelves and shelves of books.  Floor to ceiling. 
+The musty smell of old tomes combines with the newer scent of leather and
+ink.  Several tables and chairs take up the floor space for those who
+like to peruse the books while in the library.  The only direction open
+to you seems north.
+~
+0 524296 0
+D0
+The library continues.~
+library~
+0 0 10919
+S
+#10921
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The mansion
+is directly north; the lawn continues in all other directions.
+~
+0 524288 2
+D3
+The lawn continues.~
+greensward~
+0 0 10904
+D1
+The lawn continues.~
+greensward~
+0 0 10938
+D2
+The lawn continues.~
+greensward~
+0 0 10922
+S
+#10922
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  A thick hedge
+fence prevents movement to the south.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10921
+D3
+The lawn continues.~
+greensward~
+0 0 10905
+D1
+The lawn continues.~
+greensward~
+0 0 10939
+S
+#10923
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  A thick hedge
+prevents you from going any further north.
+~
+0 524288 2
+D3
+The lawn continues.~
+greensward~
+0 0 10906
+D1
+The lawn continues.~
+greensward~
+0 0 10940
+D2
+The lawn continues.~
+greensward~
+0 0 10924
+S
+#10924
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  You can go in
+any direction, save south (where the mansion is).
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10923
+D3
+The lawn continues.~
+greensward~
+0 0 10907
+D1
+The lawn continues.~
+greensward~
+0 0 10941
+S
+#10925
+Alcove~
+  You are in a curtained alcove.  A lover's bench is placed discretely at
+the back of the alcove.  The curtains do not give complete privacy, but
+at least it gives the illusion of it to the dancers that come here to
+rest.
+~
+0 524296 0
+D2
+Heavy curtains.~
+curtains~
+3 0 10926
+S
+#10926
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  Some heavy curtains hang against the north wall. 
+The entire wall seems to be covered in this slightly tacky red and gold
+curtains.
+~
+0 589832 0
+D0
+Heavy curtains.~
+curtains~
+3 0 10925
+D2
+The ballroom continues.~
+ballroom~
+0 0 10927
+D3
+The ballroom continues.~
+ballroom~
+0 0 10913
+D1
+The ballroom continues.~
+ballroom~
+0 0 10930
+S
+#10927
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  You are in the middle of the floor with lots of
+room to dance!
+~
+0 589832 0
+D0
+The ballroom continues.~
+ballroom~
+0 0 10926
+D2
+The ballroom continues.~
+ballroom~
+0 0 10928
+D3
+The ballroom continues.~
+ballroom~
+0 0 10914
+D1
+The ballroom continues.~
+ballroom~
+0 0 10931
+S
+#10928
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  You are near the south wall, and you can see
+some refreshment tables lining the wall here.  The tables have been
+picked over pretty well, but if you look closely perhaps you can find a
+morsel or two.
+~
+0 589832 0
+D3
+The ballroom continues.~
+ballroom~
+0 0 10915
+D0
+The ballroom continues.~
+ballroom~
+0 0 10927
+D1
+The ballroom continues.~
+ballroom~
+0 0 10932
+S
+#10929
+Alcove~
+  You are in a curtained alcove.  A lover's bench is placed discretely at
+the back of the alcove.  The curtains do not give complete privacy, but
+at least it gives the illusion of it to the dancers that come here to
+rest.
+~
+0 524296 0
+D2
+Heavy curtains.~
+curtains~
+2 0 10930
+S
+#10930
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  A tack heavy red and gold curtain hangs directly
+north of here.  It seems to take up the entire northern wall of the
+ballroom.
+~
+0 589832 0
+D0
+Heavy curtains.~
+curtains~
+2 0 10929
+D2
+The ballroom continues.~
+ballroom~
+0 0 10931
+D3
+The ballroom continues.~
+ballroom~
+0 0 10926
+D1
+The ballroom continues.~
+ballroom~
+0 0 10943
+S
+#10931
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  There is lots of room to dance, here in the
+middle of the ballroom.
+~
+0 589832 0
+D0
+The ballroom continues.~
+ballroom~
+0 0 10930
+D2
+The ballroom continues.~
+ballroom~
+0 0 10932
+D3
+The ballroom continues.~
+ballroom~
+0 0 10927
+D1
+The ballroom continues.~
+ballroom~
+0 0 10944
+S
+#10932
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  You are near the south wall, and you can see
+some refreshment tables lining the wall here.  The tables have been
+picked over pretty well, but if you look closely, perhaps you can find a
+morsel or two.
+~
+0 589832 0
+D0
+The ballroom continues.~
+ballroom~
+0 0 10931
+D3
+The ballroom continues.~
+ballroom~
+0 0 10928
+D1
+The ballroom continues.~
+ballroom~
+0 0 10945
+S
+#10933
+Hall~
+  You are in a long hallway.  There is an ornate set of double doors to
+the north and a single door is to the south.  Small tables and a few
+chairs line the hallway.
+~
+0 524296 0
+D0
+Ornate double doors.~
+double door~
+3 0 10915
+D2
+A single door.~
+single door~
+3 0 10934
+D3
+The hall continues.~
+hall~
+0 0 10916
+D1
+The hall continues.~
+hall~
+0 0 10946
+S
+#10934
+Library~
+  You are in a library.  This is pretty obvious as there are books.  Lots
+of books.  Shelves and shelves and shelves of books.  Floor to ceiling. 
+The musty smell of old tomes combines with the newer scent of leather and
+ink.  Several tables and chairs take up the floor space for those who
+like to peruse the books while in the library.
+~
+0 524300 0
+D0
+A single door.~
+single door~
+3 0 10933
+D2
+The library continues.~
+library~
+0 0 10935
+D3
+The library continues.~
+library~
+0 0 10917
+D1
+The library continues.~
+library~
+0 0 10947
+S
+#10935
+Library~
+  You are in a library.  This is pretty obvious as there are books.  Lots
+of books.  Shelves and shelves and shelves of books.  Floor to ceiling. 
+The musty smell of old tomes combines with the newer scent of leather and
+ink.  Several tables and chairs take up the floor space for those who
+like to peruse the books while in the library.
+~
+0 524296 0
+D0
+The library continues.~
+library~
+0 0 10934
+D2
+The library continues.~
+library~
+0 0 10936
+D1
+The library continues.~
+library~
+0 0 10948
+S
+#10936
+Library~
+  You are in a library.  This is pretty obvious as there are books.  Lots
+of books.  Shelves and shelves and shelves of books.  Floor to ceiling. 
+The musty smell of old tomes combines with the newer scent of leather and
+ink.  Several tables and chairs take up the floor space for those who
+like to peruse the books while in the library.
+~
+0 524296 0
+D0
+The library continues.~
+library~
+0 0 10935
+D2
+The library continues.~
+library~
+0 0 10937
+S
+#10937
+Library~
+  You are in a library.  This is pretty obvious as there are books.  Lots
+of books.  Shelves and shelves and shelves of books.  Floor to ceiling. 
+The musty smell of old tomes combines with the newer scent of leather and
+ink.  Several tables and chairs take up the floor space for those who
+like to peruse the books while in the library.
+~
+0 524296 0
+D0
+The library continues.~
+library~
+0 0 10936
+D1
+The library continues.~
+library~
+0 0 10950
+S
+#10938
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The mansion
+itself is just north of here.
+~
+0 524288 2
+D3
+The lawn continues.~
+greensward~
+0 0 10921
+D1
+The lawn continues.~
+greensward~
+0 0 10951
+D2
+The lawn continues.~
+greensward~
+0 0 10939
+S
+#10939
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  A thick hedge
+is just to the south.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10938
+D3
+The lawn continues.~
+greensward~
+0 0 10922
+D1
+The lawn continues.~
+greensward~
+0 0 10952
+S
+#10940
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  A thick hedge
+curves around the lawn here, blocking access to the north and the east.
+~
+0 524288 0
+D3
+The lawn continues.~
+greensward~
+0 0 10923
+D2
+The lawn continues.~
+greensward~
+0 0 10941
+S
+#10941
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  A thick hedge
+is directly east of here, but there appears to be an opening in it large
+enough for a person to slip through.
+~
+0 524288 2
+D0
+The lawn continues.~
+greensward~
+0 0 10940
+D3
+The lawn continues.~
+greensward~
+0 0 10924
+S
+#10942
+Alcove~
+  You are in a curtained alcove.  A lover's bench is placed discretely at
+the back of the alcove.  The curtains do not give complete privacy, but
+at least it gives the illusion of it to the dancers that come here to
+rest.
+~
+0 524296 0
+D2
+Heavy curtains.~
+curtains~
+3 0 10943
+S
+#10943
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  A heavy curtain drapes the northern wall.  It is
+worked in red and gold threads.
+~
+0 589832 0
+D0
+Heavy curtains.~
+curtains~
+3 0 10942
+D3
+The ballroom continues.~
+ballroom~
+0 0 10930
+D2
+The ballroom continues.~
+ballroom~
+0 0 10944
+S
+#10944
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  Here, against the eastern wall, is where the
+musicians set up to play for the dances.  A few chairs and benches are
+here for their use.
+~
+0 589832 0
+D0
+The ballroom continues.~
+ballroom~
+0 0 10943
+D2
+The ballroom continues.~
+ballroom~
+0 0 10945
+D3
+The ballroom continues.~
+ballroom~
+0 0 10931
+S
+#10945
+Ballroom~
+  You are in a large ballroom.  Polished and waxed wood shines with an
+inner glow beneath you.  Here, against the eastern wall, is where the
+musicians set up to play for the dances.  A few chairs and benches are
+here for their use.
+~
+0 589832 0
+D0
+The ballroom continues.~
+ballroom~
+0 0 10944
+D3
+The ballroom continues.~
+ballroom~
+0 0 10932
+S
+#10946
+Hall~
+  You are at the eastern end of a long hallway.  Tables and chairs line
+the hall.  You can see several doors along its length.  There is a single
+door directly to the east.
+~
+0 524296 0
+D3
+The hall continues.~
+hall~
+0 0 10933
+D1
+A single door.~
+single door~
+3 0 11114
+S
+#10947
+Library~
+  You are in a library.  This is pretty obvious as there are books.  Lots
+of books.  Shelves and shelves and shelves of books.  Floor to ceiling. 
+The musty smell of old tomes combines with the newer scent of leather and
+ink.  Several tables and chairs take up the floor space for those who
+like to peruse the books while in the library.
+~
+0 524296 0
+D3
+The library continues.
+~
+library~
+0 0 10934
+S
+#10948
+Library~
+  You are in a library.  This is pretty obvious as there are books.  Lots
+of books.  Shelves and shelves and shelves of books.  Floor to ceiling. 
+The musty smell of old tomes combines with the newer scent of leather and
+ink.  Several tables and chairs take up the floor space for those who
+like to peruse the books while in the library.
+~
+0 524296 0
+D3
+The library continues.~
+library~
+0 0 10935
+S
+#10949
+Library~
+  You are in a library.  This is pretty obvious as there are books.  Lots
+of books.  Shelves and shelves and shelves of books.  Floor to ceiling. 
+The musty smell of old tomes combines with the newer scent of leather and
+ink.  Several tables and chairs take up the floor space for those who
+like to peruse the books while in the library.
+~
+0 524296 0
+D2
+The library continues.~
+library~
+0 0 10950
+S
+#10950
+Library~
+  You are in a library.  This is pretty obvious as there are books.  Lots
+of books.  Shelves and shelves and shelves of books.  Floor to ceiling. 
+The musty smell of old tomes combines with the newer scent of leather and
+ink.  Several tables and chairs take up the floor space for those who
+like to peruse the books while in the library.
+~
+0 524296 0
+D0
+The library continues.~
+library~
+0 0 10949
+D3
+The library continues.~
+library~
+0 0 10937
+S
+#10951
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The mansion
+is directly north, and a thick hedge blocks your way to the east.
+~
+0 524288 2
+D3
+The lawn continues.~
+greensward~
+0 0 10938
+D2
+The lawn continues.~
+greensward~
+0 0 10952
+S
+#10952
+Greensward~
+  The grass here is a lovely blue-green variety which is most probably
+imported, considering the grass that is found just outside the city
+gates.  It covers this very large yard around the mansion.  The hedge
+curves here, blocking your movement to the south and the east.
+~
+0 524288 0
+D3
+The lawn continues.~
+greensward~
+0 0 10939
+D0
+The lawn continues.~
+greensward~
+0 0 10951
+S
+#10953
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 10966
+S
+#10954
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 10967
+S
+#10955
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 10968
+S
+#10956
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 10969
+S
+#10957
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 10970
+S
+#10958
+Stairwell~
+  You are in a wide hallway; small tables and chairs litter the sides of
+the hall.  Magical lights in high sconces along the wall keep the place
+well lit.  The hall stretches out to the east of you.  A wide stairwell
+leads down to the main floor.
+~
+0 524300 0
+D1
+The hall continues.~
+hall~
+0 0 10971
+D5
+Stairs lead down.~
+stairs~
+0 0 10874
+S
+#10959
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 10972
+S
+#10960
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 10973
+S
+#10961
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 10974
+S
+#10962
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 10975
+S
+#10963
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 10976
+S
+#10964
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 10977
+S
+#10965
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 10978
+S
+#10966
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  There are
+doors to the west and east.  The hall continues to the south.
+~
+0 524296 0
+D2
+The hall continues.~
+hall~
+0 0 10967
+D1
+A single door.~
+single door~
+3 0 10979
+D3
+A single door.~
+single door~
+3 0 10953
+S
+#10967
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  There are
+doors to the west and east.  The hall continues north and south.
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 10954
+D1
+A single door.~
+single door~
+3 0 10980
+D0
+The hall continues.~
+hall~
+0 0 10966
+D2
+The hall continues.~
+hall~
+0 0 10968
+S
+#10968
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  There are
+doors to the east and west.  The hall continues to the north and south.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 10967
+D2
+The hall continues.~
+hall~
+0 0 10969
+D3
+A single door.~
+single door~
+3 0 10955
+D1
+A single door.~
+single door~
+3 0 10981
+S
+#10969
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  There are
+doors to the east and west.  The hall continues to the north and south.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 10968
+D2
+The hall continues.~
+hall~
+0 0 10970
+D3
+A single door.~
+single door~
+3 0 10956
+D1
+A single door.~
+single door~
+3 0 10982
+S
+#10970
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  There are
+doors to the east and the west.  The hall continues to the north, while
+to the south you can see a cross intersection.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 10969
+D3
+A single door.~
+single door~
+3 0 10957
+D1
+A single door.~
+single door~
+3 0 10983
+D2
+A cross intersection.
+~
+hall~
+0 0 10971
+S
+#10971
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  The hallways
+continue in all cardinal directions from here.  You can see doors lining
+the walls of the hall to the north and south.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 10970
+D2
+The hall continues.~
+hall~
+0 0 10972
+D3
+The hall continues.~
+hall~
+0 0 10958
+D1
+The hall continues.~
+hall~
+0 0 10984
+S
+#10972
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  A small
+single door is to the west, while a double door is to the east.  The hall
+continues to the north and south.
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 10959
+D0
+The hall continues.~
+hall~
+0 0 10971
+D2
+The hall continues.~
+hall~
+0 0 10973
+D1
+Large double doors.~
+double doors~
+3 0 10985
+S
+#10973
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  There is a
+small single door to the west.  The hall continues to the north and
+south.
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 10960
+D0
+The hall continues.~
+hall~
+0 0 10972
+D2
+The hall continues.~
+hall~
+0 0 10974
+S
+#10974
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  There is a
+single door to the west.  The hall continues to the north and south.
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 10961
+D0
+The hall continues.~
+hall~
+0 0 10973
+D2
+The hall continues.~
+hall~
+0 0 10975
+S
+#10975
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  There is a
+single door to the west.  The hall continues to the north and south.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 10974
+D2
+The hall continues.~
+hall~
+0 0 10976
+D3
+A single door.~
+single door~
+3 0 10962
+S
+#10976
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  There are
+doors to the east and west.  The hall continues to the north and south.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 10975
+D2
+The hall continues.~
+hall~
+0 0 10977
+D1
+A single door.~
+single door~
+3 0 10987
+D3
+A single door.~
+single door~
+3 0 10963
+S
+#10977
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  There is a
+single door to the west.  The hall continues to the north and south.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 10976
+D2
+The hall continues.~
+hall~
+0 0 10978
+D3
+A single door.~
+single door~
+3 0 10964
+S
+#10978
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  You are at
+the southern most end of this hall.  There is a door to the west.
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 10965
+D0
+The hall continues.~
+hall~
+0 0 10977
+S
+#10979
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 10966
+S
+#10980
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 10967
+S
+#10981
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.  Gee.  Doesn't look much like the
+master of the house cares that much for his guests... what with there
+being so many identical bedrooms!
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 10968
+S
+#10982
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 10969
+S
+#10983
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 10970
+S
+#10984
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  The hall
+continues to the west and the east.
+~
+0 524296 0
+D3
+The hall continues.~
+hall~
+0 0 10971
+D1
+The hall continues.~
+hall~
+0 0 10995
+S
+#10985
+Receiving Room~
+  This spacious room is decorated all in blue.  Blue paint and paper on
+the walls, blue velvet chairs, blue tapestries, blue wall hangings, blue
+everywhere you look!  Perhaps that is why this is referred to as the blue
+suite.  Well at least it's a good guess.
+~
+0 589832 0
+D3
+Large double doors.~
+double doors~
+3 0 10972
+D1
+A single door.~
+single door~
+3 0 10996
+S
+#10986
+Bath~
+  From the powder blue porcelain tub to the thick blue towels hanging
+upon the dark blue towel stand, you can see the theme of this room.  Blue
+bath.  Small toiletry essentials are arranged artfully upon a cabinet
+beside the bath.
+~
+0 524296 0
+D1
+Through the opening, you can see a dressing chamber.~
+dressing room~
+0 0 10997
+S
+#10987
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 10976
+S
+#10988
+Dressing Room~
+  This room, like the rest of this suite, is done up in greens.  It
+resembles the inside of a very large wardrobe.  Shelves, drawers, and
+hanging racks line the walls.  A couple of floor to ceiling mirrors allow
+the dresser to see that their clothing is properly donned.  You can see a
+bathing room to the south.
+~
+0 524296 0
+D2
+A green bathing room.~
+bath~
+0 0 10989
+S
+#10989
+Bath~
+  A green bath.  What more could a person want?  Well maybe more variety
+in the color scheme.  The walls are tiled in light green.  The towels are
+thick, and pea green.  The tub has been enameled a deep emerald color. 
+Even the niceties lined up on a table beside the tub are fashioned from
+green glass.
+~
+0 524296 0
+D0
+~
+dressing room~
+0 0 10988
+D1
+~
+bedroom~
+0 0 11000
+S
+#10990
+Bedroom~
+  This small bedroom is exactly like all the others, it is obvious the
+owner of this house cares not for those that stay in these rooms.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 11001
+S
+#10991
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 11002
+S
+#10992
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 11003
+S
+#10993
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 11004
+S
+#10994
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 11005
+S
+#10995
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  The hall
+continues to the west and the east.
+~
+0 524296 0
+D3
+The hall continues.~
+hall~
+0 0 10984
+D1
+The hall continues.~
+hall~
+0 0 11006
+S
+#10996
+Bedroom~
+  A blue bedroom!  The blue canopy hangs over blue satin sheets.  Thick
+blue carpeting keeps the toes of the visitor from getting cold when they
+leave the warmth of their bed.  There is a single door to the west and an
+opening to the south.
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 10985
+D2
+~
+dressing room~
+0 0 10997
+S
+#10997
+Dressing Room~
+  For a moment, it looks as if you slipped into a large blue wardrobe. 
+The walls are lined with hanging racks, shelves, and drawers.  A couple
+of floor to ceiling mirrors allow the dresser to see if his or her
+clothing is properly fitted.
+~
+0 524296 0
+D0
+~
+bed room~
+0 0 10996
+D3
+~
+bath room~
+0 0 10986
+S
+#10998
+Bedroom~
+  This small bedroom has all the necessities a not so important visitor
+may wish.  A bed stands against one wall, a chest for clothes at its
+foot.  A small nightstand is beside the bed with a basin and pitcher on
+top of it.  A very small wardrobe where one might hang a few important
+clothes stands to the bed's left.
+~
+0 524296 0
+D1
+A single door.~
+single door~
+3 0 11009
+S
+#10999
+Receiving Room~
+  A lovely green room.  Chairs upholstered in pastel green cluster around
+a medium green table.  The floor is lushly carpeted in jungle green.  The
+tapestries and wall hangings are in various shades of green.  A double
+door leads off to the east, while a smaller, less presumptuous single
+door is to the south.
+~
+0 524296 0
+D2
+A single door.
+~
+single door~
+3 0 11000
+D1
+Large double doors.
+~
+double doors~
+7 10845 11010
+S
+#11000
+Bedroom~
+  The deep green canopy over the medium green bed, combine with the green
+tapestries and wall hangings to give this room a jungle look.  The light
+in this room appears to be green, as it bounces off the green walls,
+ceiling, and floor.  A large bay window to the south looks out over the
+grounds.
+~
+0 524296 0
+D0
+A single door.~
+single door~
+3 0 10999
+D3
+~
+bath~
+0 0 10989
+E
+bay window~
+  This window looks out over the greensward.  From this
+exalted height you can see the stables and small family
+temple of the Foss to the south of the thorn hedge.
+~
+S
+#11001
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  There is a
+door to the west.  The hall continues to the south.
+~
+0 524296 0
+D2
+The hall continues.~
+hall~
+0 0 11002
+D3
+A single door.~
+single door~
+3 0 10990
+S
+#11002
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  Large ornate
+double doors lay to the east, while a single door is to the west.  The
+hall continues to the north and south.
+~
+0 524296 0
+D0
+The hall continues.
+~
+hall~
+0 0 11001
+D2
+The hall continues.
+~
+hall~
+0 0 11003
+D3
+A single door.
+~
+single door~
+3 0 10991
+D1
+Large double doors.
+~
+double doors~
+7 10846 11012
+S
+#11003
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  A door is to
+the west.  The hall continues to the north and south.
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 10992
+D0
+The hall continues.~
+hall~
+0 0 11002
+D2
+The hall continues.~
+hall~
+0 0 11004
+S
+#11004
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  There is a
+single unadorned door to the west.  The hall continues to the north and
+south.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11003
+D2
+The hall continues.~
+hall~
+0 0 11005
+D3
+A single door.~
+single door~
+3 0 10993
+S
+#11005
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  A door is to
+the west.  You can see an intersection in the hallway to the south.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11004
+D2
+The hall continues.~
+hall~
+0 0 11006
+D3
+A single door.~
+single door~
+3 0 10994
+S
+#11006
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  The hall
+comes to a cross intersection here.  You can go in any cardinal
+direction.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11005
+D2
+The hall continues.~
+hall~
+0 0 11007
+D3
+The hall continues.~
+hall~
+0 0 10995
+D1
+The hall continues.~
+hall~
+0 0 11015
+S
+#11007
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  Large,
+ornate double doors are to the east.  The hall continues to the north and
+south.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11006
+D2
+The hall continues.~
+hall~
+0 0 11008
+D1
+Large double doors.~
+double doors~
+3 0 11017
+S
+#11008
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  Large,
+ornate double doors stand to the east.  The hall continues to the north
+and south.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11007
+D2
+The hall continues.~
+hall~
+0 0 11009
+D1
+Large double doors.~
+double doors~
+3 0 11018
+S
+#11009
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  A door is to
+the west, while the hall continues to the north and the south.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11008
+D2
+The hall continues.~
+hall~
+0 0 11010
+D3
+A single door.~
+single door~
+3 0 10998
+S
+#11010
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  Large double
+doors lead off to the west and to the east.  The hall continues to the
+north and south.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11009
+D2
+The hall continues.~
+hall~
+0 0 11011
+D3
+Large double doors.
+~
+double doors~
+7 10845 10999
+D1
+Large double doors.~
+double doors~
+3 0 11019
+S
+#11011
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  You are at
+the southern most end of the hall.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11010
+S
+#11012
+Receiving Room~
+  Silver seems to be the unifying color theme in this room.  There are
+many tapestries and wall hangings, all edged with silver, or tasseled
+with silver, or embossed with silver.  The carpeting is a gray color that
+aspires to be silver.  The linens on the table and are edged in silver
+embroidery.  There is a single door to the east and a double door to the
+west.
+~
+0 524296 0
+D3
+Large double doors.
+~
+double doors~
+7 10846 11002
+D1
+A single door.~
+single door~
+3 0 11020
+S
+#11013
+Linen Room~
+  The shelves that line the walls here are filled with freshly cleaned
+and ironed linens.  Most of the sheets are white, the few colored items
+are stacked neatly on a shelf that they have all to themselves.  A chute
+is set against the back wall.
+~
+0 524296 0
+D2
+~
+linen room~
+0 0 11014
+S
+#11014
+Linen Room~
+  Shelves line the walls of this room.  The shelves are nearly
+overflowing with clean and ironed towels, doilies, table cloths, and
+sheets.  The majority of these items are bleached an almost shockingly
+pristine white.  A few of the colored items are on a shelf carefully
+separated from the white items.  An opening to the north leads to more
+linen storage.  A small single door is to the south.
+~
+0 524296 0
+D0
+~
+linen room~
+0 0 11013
+D2
+A single door.~
+single door~
+3 0 11015
+S
+#11015
+Hall~
+  You are in a long hallway.  Small tables and chairs line the corridor. 
+Perhaps some of the guests get tired just going to and from their rooms? 
+The floor is thickly carpeted in a nice neutral light gray.  There is a
+large double door to the east.  Smaller single doors head off to the
+north and south.
+~
+0 524296 0
+D0
+A single door.~
+single door~
+3 0 11014
+D2
+A single door.~
+single door~
+3 0 11016
+D3
+The hall continues.~
+hall~
+0 0 11006
+D1
+Large double doors.~
+double doors~
+3 0 11021
+S
+#11016
+Linen Room~
+  You are in a room filled with cleaning paraphernalia.  On the shelves
+that line the walls you can see mops, buckets, brooms, dusting cloths
+(mostly stained bed sheets that have been torn up for this purpose), and
+all kinds of herbal cleaners.  A chute against the back wall of this room
+seems to have been used for garbage (at least that's what your sense of
+smell tells you if you lean close enough to the entrance to the chute).
+~
+0 524296 0
+D0
+A single door.~
+single door~
+3 0 11015
+S
+#11017
+Receiving Room~
+  This room is all done in yellows, not at all a soothing room to rest
+in.  The lemon tapestries and wall hangings clash wonderfully with the
+pastel yellow carpeting, which in turn works against the brown-yellow of
+the wood in the table and chairs set in here.  The doilies and tablecloth
+at least are white (although they are embroidered in yellow).
+~
+0 524296 0
+D3
+Large double doors.~
+double doors~
+3 0 11007
+D1
+A single door.~
+single door~
+3 0 11024
+S
+#11018
+Receiving Room~
+  A study in red.  This room would please most vampires.  The plush ruby
+carpet, crimson wall hangings and tapestries, and cherry wood furnishings
+all combine in a unifying theme of red.  There is a large double door to
+the west and a smaller single door to the east.
+~
+0 524296 0
+D3
+Large double doors.~
+double doors~
+3 0 11008
+D1
+A single door.~
+single door~
+3 0 11026
+S
+#11019
+Receiving Room~
+  This is referred to as the black suite.  The reasoning is plain. 
+Everything in here seems to be painted or fashioned of white material. 
+There's bright white carpeting, soft white walls, dull white ceiling,
+even the furnishings are painted white.  There are a few things trimmed
+in black.
+~
+0 524296 0
+D3
+Large double doors.~
+double doors~
+3 0 11010
+D1
+A single door.~
+single door~
+3 0 11027
+S
+#11020
+Bedroom~
+  The soft silver and powder blue that dominates here lends the room an
+elegant air.  The canopy drapes are sheerest soft blue silk, trimmed in
+silver thread.  The bedding matches the canopy perfectly, it's obviously
+been specifically dyed to match.  The carpeting is very thick in this
+room.
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 11012
+D1
+~
+dressing room~
+0 0 11029
+D2
+~
+bath room~
+0 0 11030
+S
+#11021
+Receiving Room~
+  You walk into a pink dream.  The walls, carpeting, doilies, tablecloth
+are all in delicate pink hues.  The main table in this room seems very
+fragile with its spindly carved legs and small round top.  The chairs in
+here match the main table in their fragile look.  One might hesitate to
+trust their full weight to these skimpy little furnishings.
+~
+0 524296 0
+D3
+Large double doors.~
+double doors~
+3 0 11015
+D2
+A single door.~
+bedroom~
+3 0 11022
+S
+#11022
+Bed Room~
+  A pink bedroom.  If it wasn't all standard adult size, you might be
+inclined to think this room was for a young girl.  Frilly pink lace
+abounds.  Even the canopy and drapes over the bed have an excess of pink
+ribbons and lace.  There is a single door to the north.
+~
+0 524296 0
+D0
+A single door.~
+single door~
+3 0 11021
+D1
+~
+dressing room~
+0 0 11032
+S
+#11023
+Dressing Room~
+  There are racks on the north wall holding a huge assortment of courier
+clothing.  Most of the clothes are in shades of yellow and gold, but
+there is some variety if you look long enough.  The shelves and cabinets
+along the other walls hold the necessary small clothes to wear under the
+clothing.
+~
+0 524296 0
+D2
+~
+bed room~
+0 0 11024
+S
+#11024
+Bedroom~
+  The large bed has a buttercup colored canopy and drapes.  The bed
+sheets and blankets are of a similar, but slightly darker, shade.  The
+yellow carpet is perhaps a bit too bright for a bed chamber.  There is a
+single door to the west.
+~
+0 524296 0
+D0
+~
+dressing room~
+0 0 11023
+D3
+A single door.~
+single door~
+3 0 11017
+D1
+~
+bath~
+0 0 11033
+S
+#11025
+Dressing Room~
+  Racks upon racks of red costumes (often trimmed with gold) line the
+northern wall.  The shelves and cabinets along the other walls hold small
+clothes to wear under the red finery.
+~
+0 524296 0
+D2
+~
+bed room~
+0 0 11026
+S
+#11026
+Bed Room~
+  This bed chamber is done in deep reds.  The dark red canopy, drapes,
+and bedding are trimmed with black.  The bed itself seems to be fashioned
+from dark red mahogany.  The dark red and black lend a gloomy air to this
+room.
+~
+0 524296 0
+D0
+~
+dressing room~
+0 0 11025
+D3
+A single door.~
+single door~
+3 0 11018
+D1
+~
+bath~
+0 0 11034
+S
+#11027
+Bedroom~
+  A harlequin encounter!  The room is done in white with black trims. 
+The bed and bedding, small nightstand with pitcher and basin, even the
+two conversational chairs in the corner are white... with black trimming. 
+A door leads off to the west.
+~
+0 524296 0
+D3
+A single door.~
+single door~
+3 0 11019
+D2
+~
+dressing room~
+0 0 11028
+S
+#11028
+Dressing Room~
+  This room is filled with mirrors and clothing.  Bright white costumes
+compete with black satins and silks for your attention.  The small
+clothes are stored in cabinets and shelves along the west wall.  A couple
+of floor to ceiling mirrors are set beside the opening leading off to the
+bath to the east.
+~
+0 524296 0
+D0
+~
+bed room~
+0 0 11027
+D1
+~
+bath~
+0 0 11035
+S
+#11029
+Dressing Room~
+  This elegant dressing chamber has several chairs lining the wall,
+interspersed with the floor to ceiling mirrors.  A rack for clothes to
+hang takes up the entire eastern wall.  A delicate hint of perfume
+pervades the air.
+~
+0 524296 0
+D3
+~
+bed room~
+0 0 11020
+S
+#11030
+Bath~
+  The tub in here is enameled white and trimmed with silver.  There is a
+matching basin with a small face mirror over it, beside the tub.  On the
+other side of the tub is a low table filled with silver vials and jars. 
+The air is scented with roses and gardenias.
+~
+0 524296 0
+D0
+~
+bedroom~
+0 0 11020
+S
+#11031
+Bath~
+  A pink bathing room!  There are lacy frills all over everything, even
+the pink enameled tub has a flounce going around the top edge.  The
+towels are bedecked with ribbons and lace.  Small delicate jars and vials
+sit on a fragile looking table beside the tub.
+~
+0 524296 0
+D2
+~
+dressing room~
+0 0 11032
+S
+#11032
+Dressing Room~
+  This room resembles the insides of a very large wardrobe.  At least, it
+would if anyone painted the interiors of wardrobes pink on pink.  A
+couple of mirrors stand against the western wall for the dressers to
+admire themselves.  A shelf devoted entirely to tall hats is against the
+southern wall.  Under the hat shelf is a long double line of fancy shoes.
+~
+0 524296 0
+D0
+~
+bath~
+0 0 11031
+D3
+~
+bed room~
+0 0 11022
+S
+#11033
+Bath~
+  What a cheerful bathing room!  Yellow and spring green complement each
+other in this room.  The tub is careful not to clash with its white
+enameled surface.  Several yellow and green plants hang from the ceiling
+and sit in the corners.
+~
+0 524296 0
+D3
+~
+bed room~
+0 0 11024
+S
+#11034
+Bath~
+  This room is also done in red.  The tub has been enameled in red, the
+basin beside it matching it.  If someone were to put a shade upon the
+lights, it might even look as if the bather were bathing in blood.  Oh,
+there are red translucent shades near the sconces on the walls.
+~
+0 524296 0
+D3
+~
+bed room~
+0 0 11026
+S
+#11035
+Bath~
+  This room is done in pristine white.  A few black trims and edging
+break the monotony.  The lights in this room are dimmed and softened
+somewhat with shades upon the sconces.  There is an opening to the west.
+~
+0 524296 0
+D3
+~
+dressing room~
+0 0 11028
+S
+#11036
+General Bath~
+  You are at the northwest corner of this large bath.  The steam from the
+pool is designed to gently cleanse the visitors that come here.  The soft
+scent of flower petals fills the room.  A small lip runs around the edge
+of the bath to allow bathers to keep some items out of the water, but
+still near them.
+~
+0 589832 0
+D2
+~
+general bath~
+0 0 11037
+D1
+~
+general bath~
+0 0 11046
+S
+#11037
+General Bath~
+  The steam from the pool is designed to gently cleanse the visitors that
+come here.  The soft scent of flower petals fills the room.  A small lip
+runs around the edge of the bath to allow bathers to keep some items out
+of the water, but still near them.  You can wade to the north, south, or
+east.
+~
+0 589832 0
+D0
+~
+general bath~
+0 0 11036
+D2
+~
+general bath~
+0 0 11038
+D1
+~
+general bath~
+0 0 11047
+S
+#11038
+General Bath~
+  You are in the southwest corner of the bath.  The steam from the pool
+is designed to gently cleanse the visitors that come here.  The soft
+scent of flower petals fills the room.  A small lip runs around the edge
+of the bath to allow bathers to keep some items out of the water, but
+still near them.
+~
+0 589832 0
+D0
+~
+general bath~
+0 0 11037
+D1
+~
+general bath~
+0 0 11048
+S
+#11039
+Stairwell~
+  A wide spiral of stairs lead up to the main floor.  You can also go
+east, further into the basement.  The moisture in the air is almost
+visible here and you can smell crushed flowers.
+~
+0 524300 0
+D4
+~
+stairs~
+0 0 10874
+D1
+~
+hall~
+0 0 11052
+S
+#11040
+Spice Cabinet~
+  Tins and bottle.  Jars and canisters.  Small containers of every
+description and type line the cabinet shelves, exotic teas in one
+section, pepper in another.  Fancy labels in many tongues are on these
+containers.  Some you might be able to read, others are beyond your
+comprehension.  Although, one might wonder what earthly good 'eel
+tongues' and 'frog ears' and the like are.
+~
+0 524296 0
+D2
+A single door.
+~
+single door~
+7 10847 11041
+S
+#11041
+Pantry~
+  Large barrels sit on the floor.  Tons of cheap wine and juices are
+lined against the walls.  Shelves line the walls above the barrels,
+holding bags of provisions.  A huge amount of variety is here, enough to
+feed the huge number of guests that commonly stay at the mansion.  Large
+bags of beans are heaped in front of the shelves.
+~
+0 589832 0
+D0
+A single door.
+~
+single door~
+7 10847 11040
+D2
+The pantry continues.~
+pantry~
+0 0 11042
+D1
+The pantry continues.~
+pantry~
+0 0 11053
+S
+#11042
+Pantry~
+  Large barrels sit on the floor.  Tons of cheap wine and juices are
+lined against the walls.  Shelves line the walls above the barrels,
+holding bags of provisions.  A huge amount of variety is here, enough to
+feed the huge number of guests that commonly stay at the mansion. 
+Bottles and jars of fruits and vegetables line the shelves.
+~
+0 589832 0
+D0
+The pantry continues.~
+pantry~
+0 0 11041
+D2
+The pantry continues.~
+pantry~
+0 0 11043
+D1
+The pantry continues.~
+pantry~
+0 0 11054
+D4
+Up up up!~
+stairs~
+0 0 10876
+S
+#11043
+Pantry~
+  Large barrels sit on the floor.  Tons of cheap wine and juices are
+lined against the walls.  Shelves line the walls above the barrels,
+holding bags of provisions.  A huge amount of variety is here, enough to
+feed the huge number of guests that commonly stay at the mansion.  Small
+sacks and tins of tea, coffee, and other such beverages line the shelves.
+~
+0 589832 0
+D0
+The pantry continues.~
+pantry~
+0 0 11042
+D2
+The pantry continues.~
+pantry~
+0 0 11044
+D1
+The pantry continues.~
+pantry~
+0 0 11055
+S
+#11044
+Pantry~
+  Large barrels sit on the floor.  Tons of cheap wine and juices are
+lined against the walls.  Shelves line the walls above the barrels,
+holding bags of provisions.  A huge amount of variety is here, enough to
+feed the huge number of guests that commonly stay at the mansion.  Many
+bags of potatoes sit on the floor in front of the shelves.
+~
+0 589832 0
+D0
+The pantry continues.
+~
+pantry~
+0 0 11043
+D2
+A single door.
+~
+single door~
+7 10847 11045
+D1
+The pantry continues.~
+pantry~
+0 0 11056
+S
+#11045
+Wine Cellar~
+  Racks of dusty bottles line the walls.  Each bottle has been placed in
+perfect order.  What that order is, you are not privileged enough to
+know; but it is still perfectly ordered.  The dust is very thick in here,
+cobwebs adorn the corners.
+~
+0 524296 0
+D0
+A single door.
+~
+single door~
+7 10847 11044
+S
+#11046
+General Bath~
+  The steam from the pool is designed to gently cleanse the visitors that
+come here.  The soft scent of flower petals fills the room.  A small lip
+runs around the edge of the bath to allow bathers to keep some items out
+of the water, but still near them.  There is a changing room directly to
+the east.
+~
+0 589832 0
+D3
+The bath continues.~
+general bath~
+0 0 11036
+D2
+The bath continues.~
+general bath~
+0 0 11047
+D1
+~
+changing room~
+0 0 11049
+S
+#11047
+General Bath~
+  The steam from the pool is designed to gently cleanse the visitors that
+come here.  The soft scent of flower petals fills the room.  A small lip
+runs around the edge of the bath to allow bathers to keep some items out
+of the water, but still near them.  There is a changing room directly to
+the east.  The pool continues in all other directions.
+~
+0 589832 0
+D0
+The bath continues.~
+general bath~
+0 0 11046
+D2
+The bath continues.~
+general bath~
+0 0 11048
+D3
+The bath continues.~
+general bath~
+0 0 11037
+D1
+~
+changing room~
+0 0 11050
+S
+#11048
+General Bath~
+  The steam from the pool is designed to gently cleanse the visitors that
+come here.  The soft scent of flower petals fills the room.  A small lip
+runs around the edge of the bath to allow bathers to keep some items out
+of the water, but still near them.  There is a changing room to the east.
+~
+0 589832 0
+D0
+The bath continues.~
+general bath~
+0 0 11047
+D3
+~
+general bath~
+0 0 11038
+D1
+~
+towel room~
+0 0 11051
+S
+#11049
+Changing Room~
+  A bench runs the length of this room, allowing people to sit down to
+remove or don their clothing, rather than making them hop foot to foot. 
+Several large soft towels are hanging here, along with a great deal of
+discarded clothing.
+~
+0 524296 0
+D3
+~
+general bath~
+0 0 11046
+S
+#11050
+Changing Room~
+  A bench runs the length of this room, allowing people to sit down to
+remove or don their clothing, rather than making them hop foot to foot. 
+Several large soft towels are hanging here, along with a great deal of
+discarded clothing.
+~
+0 524296 0
+D3
+~
+general bath~
+0 0 11047
+S
+#11051
+Towel Room~
+  Large fluffy towels are neatly folded on the shelves against the north
+wall.  There is a hamper on the east wall that most people do not seem to
+know how to use!  Towels lay about in disarray.  Servants hustle in from
+time to time to clean up the area.
+~
+0 524300 0
+D3
+~
+general bath~
+0 0 11048
+D2
+~
+hall~
+0 0 11052
+S
+#11052
+Hall~
+  You are in a long and wide hallway.  The humidity in here seems to be
+doing odd things to the two chairs you see on the south side of the hall. 
+Small splotches of green cover the backs and the tapestry seats are
+moldy.  And as for the carpeting... well let's just say they might have
+been better off with hardwood flooring or perhaps even just stonework.
+~
+0 524296 0
+D0
+~
+towel room~
+0 0 11051
+D3
+~
+stairwell~
+0 0 11039
+D1
+~
+hall~
+0 0 11063
+S
+#11053
+Pantry~
+  Large barrels sit on the floor.  Tons of cheap wine and juices are
+lined against the walls.  Shelves line the walls above the barrels,
+holding bags of provisions.  A huge amount of variety is here, enough to
+feed the huge number of guests that commonly stay at the mansion.  The
+barrels nearest you seem to be full of sardines, at least that's what the
+picture on the label is indicating.
+~
+0 589832 0
+D3
+The pantry continues.~
+pantry~
+0 0 11041
+D2
+The pantry continues.~
+pantry~
+0 0 11054
+S
+#11054
+Pantry~
+  Large barrels sit on the floor.  Tons of cheap wine and juices are
+lined against the walls.  Shelves line the walls above the barrels,
+holding bags of provisions.  A huge amount of variety is here, enough to
+feed the huge number of guests that commonly stay at the mansion.  This
+seems to be the flour and sugar portion of the pantry.  White dust is
+everywhere, despite the best efforts of the maids.
+~
+0 589832 0
+D0
+The pantry continues.~
+pantry~
+0 0 11053
+D2
+The pantry continues.~
+pantry~
+0 0 11055
+D3
+The pantry continues.~
+pantry~
+0 0 11042
+S
+#11055
+Pantry~
+  Large barrels sit on the floor.  Tons of cheap wine and juices are
+lined against the walls.  Shelves line the walls above the barrels,
+holding bags of provisions.  A huge amount of variety is here, enough to
+feed the huge number of guests that commonly stay at the mansion.  The
+salt and jerky is here.  Long strips of drying meat hang from the
+ceiling.
+~
+0 589832 0
+D0
+The pantry continues.~
+pantry~
+0 0 11054
+D2
+The pantry continues.~
+pantry~
+0 0 11056
+D3
+The pantry continues.~
+pantry~
+0 0 11043
+S
+#11056
+Pantry~
+  Large barrels sit on the floor.  Tons of cheap wine and juices are
+lined against the walls.  Shelves line the walls above the barrels,
+holding bags of provisions.  A huge amount of variety is here, enough to
+feed the huge number of guests that commonly stay at the mansion. 
+Sausage is the theme for this part of the pantry.  It hangs off of hooks
+drying slowly (very slowly) in the somewhat humid atmosphere.
+~
+0 589832 0
+D0
+The pantry continues.~
+pantry~
+0 0 11055
+D3
+The pantry continues.~
+pantry~
+0 0 11044
+S
+#11057
+General Bath~
+  The steam from the pool is designed to gently cleanse the visitors that
+come here.  A soft but masculine musk fills the room.  A small lip runs
+around the edge of the bath to allow bathers to keep some items out of
+the water, but still near them.
+~
+0 589832 0
+D2
+The bath continues.~
+general bath~
+0 0 11058
+D1
+~
+changing room~
+0 0 11060
+S
+#11058
+General Bath~
+  The steam from the pool is designed to gently cleanse the visitors that
+come here.  A soft but masculine musk fills the room.  A small lip runs
+around the edge of the bath to allow bathers to keep some items out of
+the water, but still near them.
+~
+0 589832 0
+D0
+The bath continues.~
+general bath~
+0 0 11057
+D2
+The bath continues.~
+general bath~
+0 0 11059
+D1
+~
+changing room~
+0 0 11061
+S
+#11059
+General Bath~
+  The steam from the pool is designed to gently cleanse the visitors that
+come here.  A soft but masculine musk fills the room.  A small lip runs
+around the edge of the bath to allow bathers to keep some items out of
+the water, but still near them.
+~
+0 589832 0
+D0
+The bath continues.~
+general bath~
+0 0 11058
+D1
+~
+towel room~
+0 0 11062
+S
+#11060
+Changing Room~
+  A long bench runs the length of this room.  It is completely covered
+(one might even say buried) under piles of discarded towels and clothing. 
+A few rumpled swim suits hang at the back, wrinkling even more in the
+humidity.
+~
+0 524296 0
+D3
+~
+general bath~
+0 0 11057
+S
+#11061
+Changing Room~
+  A long bench runs the length of this room.  It is completely covered
+(one might even say buried) under piles of discarded towels and clothing. 
+A few rumpled swim suits hang at the back, wrinkling even more in the
+humidity.
+~
+0 524296 0
+D3
+~
+general bath~
+0 0 11058
+S
+#11062
+Towel Room~
+  There is a shelf that completely takes up the eastern wall.  It is
+filled with stacks and stacks of neatly folded, cleaned and pressed
+fluffy towels.  A few pieces of clothing hang from the many hooks on the
+northern wall.  If the reasoning behind the hooks is to have a place to
+keep your clothing dry... well it's not working very well in the steamy
+room.
+~
+0 524300 0
+D3
+~
+general bath~
+0 0 11059
+D2
+~
+hall~
+0 0 11063
+S
+#11063
+Hall~
+  You are in a long and wide hallway.  The humidity in here seems to be
+doing odd things to the two chairs you see on the south side of the hall. 
+Small splotches of green cover the backs and the tapestry seats are
+moldy.  The carpeting looks to have seen better days as well.
+~
+0 524296 0
+D3
+The hall continues.~
+hall~
+0 0 11052
+D0
+~
+towel room~
+0 0 11062
+D2
+The hall continues.~
+hall~
+0 0 11064
+D1
+The hall continues.~
+hall~
+0 0 11081
+S
+#11064
+Hall~
+  This narrow hallway is only dimly lit.  No tapestries or wall hangings
+decorate these walls.  Nor are there the gracious tables and chairs that
+can be found elsewhere in the manor, lining other hallways.  Even the
+carpeting looks worn and frayed here, in the less public portion of the
+house.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11063
+D2
+The hall continues.~
+hall~
+0 0 11065
+D1
+~
+servant's quarters~
+0 0 11071
+S
+#11065
+Hall~
+  This narrow hallway is only dimly lit.  No tapestries or wall hangings
+decorate these walls.  Nor are there the gracious tables and chairs that
+can be found elsewhere in the manor, lining other hallways.  Even the
+carpeting looks worn and frayed here, in the less public portion of the
+house.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11064
+D2
+The hall continues.~
+hall~
+0 0 11066
+D1
+~
+servant's quarters~
+0 0 11072
+S
+#11066
+Hall~
+  This narrow hallway is only dimly lit.  No tapestries or wall hangings
+decorate these walls.  Nor are there the gracious tables and chairs that
+can be found elsewhere in the manor, lining other hallways.  Even the
+carpeting looks worn and frayed here, in the less public portion of the
+house.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11065
+D2
+The hall continues.~
+hall~
+0 0 11067
+D1
+~
+servant's quarters~
+0 0 11073
+S
+#11067
+Hall~
+  This narrow hallway is only dimly lit.  No tapestries or wall hangings
+decorate these walls.  Nor are there the gracious tables and chairs that
+can be found elsewhere in the manor, lining other hallways.  Even the
+carpeting looks worn and frayed here, in the less public portion of the
+house.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11066
+D2
+The hall continues.~
+hall~
+0 0 11068
+D1
+~
+servant's quarters~
+0 0 11074
+S
+#11068
+Hall~
+  This narrow hallway is only dimly lit.  No tapestries or wall hangings
+decorate these walls.  Nor are there the gracious tables and chairs that
+can be found elsewhere in the manor, lining other hallways.  Even the
+carpeting looks worn and frayed here, in the less public portion of the
+house.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11067
+D2
+The hall continues.~
+hall~
+0 0 11069
+D1
+~
+servant's quarters~
+0 0 11075
+S
+#11069
+Hall~
+  This narrow hallway is only dimly lit.  No tapestries or wall hangings
+decorate these walls.  Nor are there the gracious tables and chairs that
+can be found elsewhere in the manor, lining other hallways.  Even the
+carpeting looks worn and frayed here, in the less public portion of the
+house.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11068
+D2
+The hall continues.~
+hall~
+0 0 11070
+D1
+~
+servant's quarters~
+0 0 11076
+S
+#11070
+Hall~
+  This narrow hallway is only dimly lit.  No tapestries or wall hangings
+decorate these walls.  Nor are there the gracious tables and chairs that
+can be found elsewhere in the manor, lining other hallways.  Even the
+carpeting looks worn and frayed here, in the less public portion of the
+house.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11069
+D1
+~
+servant's quarters~
+0 0 11077
+S
+#11071
+Servants' Quarters~
+  This tiny bedroom holds very little.  There is a small bed, a press at
+the foot of the bed, and a small nightstand.  The room is plain and
+completely unadorned.  Anyone could live here, although it is a sign of
+high rank for a servant to get one of these rooms.
+~
+0 524296 0
+D3
+~
+hall~
+0 0 11064
+S
+#11072
+Servants' Quarters~
+  This tiny bedroom holds very little.  There is a small bed, a press at
+the foot of the bed, and a small nightstand.  The room is plain and
+completely unadorned.  Anyone could live here, although it is a sign of
+high rank for a servant to get one of these rooms.
+~
+0 524296 0
+D3
+~
+hall~
+0 0 11065
+S
+#11073
+Servants' Quarters~
+  This tiny bedroom holds very little.  There is a small bed, a press at
+the foot of the bed, and a small nightstand.  The room is plain and
+completely unadorned.  Anyone could live here, although it is a sign of
+high rank for a servant to get one of these rooms.
+~
+0 524296 0
+D3
+~
+hall~
+0 0 11066
+S
+#11074
+Servants' Quarters~
+  This tiny bedroom holds very little.  There is a small bed, a press at
+the foot of the bed, and a small nightstand.  The room is plain and
+completely unadorned.  Anyone could live here, although it is a sign of
+high rank for a servant to get one of these rooms.
+~
+0 524296 0
+D3
+~
+hall~
+0 0 11067
+S
+#11075
+Servants' Quarters~
+  This tiny bedroom holds very little.  There is a small bed, a press at
+the foot of the bed, and a small nightstand.  The room is plain and
+completely unadorned.  Anyone could live here, although it is a sign of
+high rank for a servant to get one of these rooms.
+~
+0 524296 0
+D3
+~
+hall~
+0 0 11068
+S
+#11076
+Servants' Quarters~
+  This tiny bedroom holds very little.  There is a small bed, a press at
+the foot of the bed, and a small nightstand.  The room is plain and
+completely unadorned.  Anyone could live here, although it is a sign of
+high rank for a servant to get one of these rooms.
+~
+0 524296 0
+D3
+~
+hall~
+0 0 11069
+S
+#11077
+Servants' Quarters~
+  This tiny bedroom holds very little.  There is a small bed, a press at
+the foot of the bed, and a small nightstand.  The room is plain and
+completely unadorned.  Anyone could live here, although it is a sign of
+high rank for a servant to get one of these rooms.
+~
+0 524296 0
+D3
+~
+hall~
+0 0 11070
+S
+#11078
+Servants' Bath~
+  Several large tubs take up the floor space in the middle of this room. 
+The water in the tubs are a bit murky, with a thin layer of soap scum on
+the top.  Towels are neatly hung on the drying racks against each wall. 
+You are at the southern most end of this bath.
+~
+0 589832 0
+D2
+The bath continues.~
+servant's bath~
+0 0 11079
+S
+#11079
+Servants' Bath~
+  Several large tubs take up the floor space in the middle of this room. 
+The water in the tubs are a bit murky, with a thin layer of soap scum on
+the top.  Towels are neatly hung on the drying racks against each wall. 
+Some hooks for clothing are situated against the eastern wall.
+~
+0 589832 0
+D0
+The bath continues.~
+servant's bath~
+0 0 11078
+D2
+The bath continues.~
+servant's bath~
+0 0 11080
+S
+#11080
+Servants' Bath~
+  Several large tubs take up the floor space in the middle of this room. 
+The water in the tubs are a bit murky, with a thin layer of soap scum on
+the top.  Towels are neatly hung on the drying racks against each wall. 
+A small shelf with clean, dry, and somewhat stained towels, rests against
+the eastern wall.
+~
+0 589832 0
+D0
+The bath continues.~
+servant's bath~
+0 0 11079
+D2
+~
+hall~
+0 0 11081
+S
+#11081
+Hall~
+  You are in a long and wide hallway.  The air is hot and steamy and
+smells faintly of lye and bleach.  All things considered, carpeting may
+not have been the best floor covering for this hall.
+~
+0 524296 0
+D0
+~
+servant's bath~
+0 0 11080
+D2
+The hall continues.~
+hall~
+0 0 11089
+D3
+The hall continues.~
+hall~
+0 0 11063
+D1
+~
+wash room~
+0 0 11098
+S
+#11082
+Servants' Quarters~
+  This tiny bedroom holds very little.  There is a small bed, a press at
+the foot of the bed, and a small nightstand.  The room is plain and
+completely unadorned.  Anyone could live here, although it is a sign of
+high rank for a servant to get one of these rooms.
+~
+0 524296 0
+D1
+~
+hall~
+0 0 11089
+S
+#11083
+Servants' Quarters~
+  This tiny bedroom holds very little.  There is a small bed, a press at
+the foot of the bed, and a small nightstand.  The room is plain and
+completely unadorned.  Anyone could live here, although it is a sign of
+high rank for a servant to get one of these rooms.
+~
+0 524296 0
+D1
+~
+hall~
+0 0 11090
+S
+#11084
+Servants' Quarters~
+  This tiny bedroom holds very little.  There is a small bed, a press at
+the foot of the bed, and a small nightstand.  The room is plain and
+completely unadorned.  Anyone could live here, although it is a sign of
+high rank for a servant to get one of these rooms.
+~
+0 524296 0
+D1
+~
+hall~
+0 0 11091
+S
+#11085
+Servants' Quarters~
+  This tiny bedroom holds very little.  There is a small bed, a press at
+the foot of the bed, and a small nightstand.  The room is plain and
+completely unadorned.  Anyone could live here, although it is a sign of
+high rank for a servant to get one of these rooms.
+~
+0 524296 0
+D1
+~
+hall~
+0 0 11092
+S
+#11086
+Servants' Quarters~
+  This tiny bedroom holds very little.  There is a small bed, a press at
+the foot of the bed, and a small nightstand.  The room is plain and
+completely unadorned.  Anyone could live here, although it is a sign of
+high rank for a servant to get one of these rooms.
+~
+0 524296 0
+D1
+~
+hall~
+0 0 11093
+S
+#11087
+Servants' Quarters~
+  This tiny bedroom holds very little.  There is a small bed, a press at
+the foot of the bed, and a small nightstand.  The room is plain and
+completely unadorned.  Anyone could live here, although it is a sign of
+high rank for a servant to get one of these rooms.
+~
+0 524296 0
+D1
+~
+hall~
+0 0 11094
+S
+#11088
+Servants' Quarters~
+  This tiny bedroom holds very little.  There is a small bed, a press at
+the foot of the bed, and a small nightstand.  The room is plain and
+completely unadorned.  Anyone could live here, although it is a sign of
+high rank for a servant to get one of these rooms.
+~
+0 524296 0
+D1
+~
+hall~
+0 0 11095
+S
+#11089
+Hall~
+  This narrow hallway is only dimly lit.  No tapestries or wall hangings
+decorate these walls.  Nor are there the gracious tables and chairs that
+can be found elsewhere in the manor, lining other hallways.  Even the
+carpeting looks worn and frayed here, in the less public portion of the
+house.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11081
+D2
+The hall continues.~
+hall~
+0 0 11090
+D3
+~
+servant's quarters~
+0 0 11082
+S
+#11090
+Hall~
+  This narrow hallway is only dimly lit.  No tapestries or wall hangings
+decorate these walls.  Nor are there the gracious tables and chairs that
+can be found elsewhere in the manor, lining other hallways.  Even the
+carpeting looks worn and frayed here, in the less public portion of the
+house.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11089
+D2
+The hall continues.~
+hall~
+0 0 11091
+D3
+~
+servant's quarters~
+0 0 11083
+S
+#11091
+Hall~
+  This narrow hallway is only dimly lit.  No tapestries or wall hangings
+decorate these walls.  Nor are there the gracious tables and chairs that
+can be found elsewhere in the manor, lining other hallways.  Even the
+carpeting looks worn and frayed here, in the less public portion of the
+house.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11090
+D2
+The hall continues.~
+hall~
+0 0 11092
+D3
+~
+servant's quarters~
+0 0 11084
+S
+#11092
+Hall~
+  This narrow hallway is only dimly lit.  No tapestries or wall hangings
+decorate these walls.  Nor are there the gracious tables and chairs that
+can be found elsewhere in the manor, lining other hallways.  Even the
+carpeting looks worn and frayed here, in the less public portion of the
+house.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11091
+D2
+The hall continues.~
+hall~
+0 0 11093
+D3
+~
+servant's quarters~
+0 0 11085
+D1
+~
+servant's quarters~
+0 0 11101
+S
+#11093
+Hall~
+  This narrow hallway is only dimly lit.  No tapestries or wall hangings
+decorate these walls.  Nor are there the gracious tables and chairs that
+can be found elsewhere in the manor, lining other hallways.  Even the
+carpeting looks worn and frayed here, in the less public portion of the
+house.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11092
+D2
+The hall continues.~
+hall~
+0 0 11094
+D3
+~
+servant's quarters~
+0 0 11086
+S
+#11094
+Hall~
+  This narrow hallway is only dimly lit.  No tapestries or wall hangings
+decorate these walls.  Nor are there the gracious tables and chairs that
+can be found elsewhere in the manor, lining other hallways.  Even the
+carpeting looks worn and frayed here, in the less public portion of the
+house.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11093
+D2
+The hall continues.~
+hall~
+0 0 11095
+D3
+~
+servant's quarters~
+0 0 11087
+S
+#11095
+Hall~
+  This narrow hallway is only dimly lit.  No tapestries or wall hangings
+decorate these walls.  Nor are there the gracious tables and chairs that
+can be found elsewhere in the manor, lining other hallways.  Even the
+carpeting looks worn and frayed here, in the less public portion of the
+house.
+~
+0 524296 0
+D0
+The hall continues.~
+hall~
+0 0 11094
+D3
+~
+servant's quarters~
+0 0 11088
+D1
+~
+servant's quarters~
+0 0 11104
+S
+#11096
+Wash Room~
+  This huge room is taken up by large tubs of water and various types of
+detergents.  The air smells strongly of lye and bleach.  Huge racks of
+drying laundry line the eastern wall, beside some vents that angle up to
+the outside.  It is very humid in here.  A particularly large tub sits
+near the northern wall, it seems to be full of lace and bleach.
+~
+0 589832 0
+D2
+The wash room continues.~
+wash room~
+0 0 11097
+D1
+The wash room continues.~
+wash room~
+0 0 11105
+S
+#11097
+Wash Room~
+  This huge room is taken up by large tubs of water and various types of
+detergents.  The air smells strongly of lye and bleach.  Huge racks of
+drying laundry line the eastern wall, beside some vents that angle up to
+the outside.  It is very humid in here.  The steam from the irons against
+the western wall hinders visibility.
+~
+0 589832 0
+D0
+The wash room continues.~
+wash room~
+0 0 11096
+D2
+The wash room continues.~
+wash room~
+0 0 11098
+D1
+The wash room continues.~
+wash room~
+0 0 11106
+S
+#11098
+Wash Room~
+  This huge room is taken up by large tubs of water and various types of
+detergents.  The air smells strongly of lye and bleach.  Huge racks of
+drying laundry line the eastern wall, beside some vents that angle up to
+the outside.  It is very humid in here.
+~
+0 589836 0
+D0
+The wash room continues.~
+wash room~
+0 0 11097
+D3
+~
+hall~
+0 0 11081
+D1
+The wash room continues.~
+wash room~
+0 0 11107
+S
+#11099
+Servant's Quarters~
+  This huge room is filled with beds.  Each bed has a small press at the
+foot to hold the owner's clothes.  The beds are in neat, orderly rows,
+allowing the maximum use of space.  You are at the northwestern corner of
+the room.
+~
+0 589832 0
+D2
+The room continues.~
+servant's quarters~
+0 0 11100
+D1
+The room continues.~
+servant's quarters~
+0 0 11108
+S
+#11100
+Servant's Quarters~
+  This huge room is filled with beds.  Each bed has a small press at the
+foot to hold the owner's clothes.  The beds are in neat, orderly rows,
+allowing the maximum use of space.  You are in the middle of the room.
+~
+0 589832 0
+D0
+The room continues.~
+servant's quarters~
+0 0 11099
+D2
+The room continues.~
+servant's quarters~
+0 0 11101
+D1
+The room continues.~
+servant's quarters~
+0 0 11109
+S
+#11101
+Servant's Quarters~
+  This huge room is filled with beds.  Each bed has a small press at the
+foot to hold the owner's clothes.  The beds are in neat, orderly rows,
+allowing the maximum use of space.  There is a single, unadorned door to
+the west.
+~
+0 589832 0
+D0
+The room continues.~
+servant's quarters~
+0 0 11100
+D3
+~
+hall~
+0 0 11092
+D1
+The room continues.~
+servant's quarters~
+0 0 11110
+S
+#11102
+Servant's Quarters~
+  This huge room is filled with beds.  Each bed has a small press at the
+foot to hold the owner's clothes.  The beds are in neat, orderly rows,
+allowing the maximum use of space.  The room continues to the south and
+east.
+~
+0 589832 0
+D2
+The room continues.~
+servant's quarters~
+0 0 11103
+D1
+The room continues.~
+servant's quarters~
+0 0 11111
+S
+#11103
+Servant's Quarters~
+  This huge room is filled with beds.  Each bed has a small press at the
+foot to hold the owner's clothes.  The beds are in neat, orderly rows,
+allowing the maximum use of space.  You are in the middle of the room.
+~
+0 589832 0
+D0
+The room continues.~
+servant's quarters~
+0 0 11102
+D2
+The room continues.~
+servant's quarters~
+0 0 11104
+D1
+The room continues.~
+servant's quarters~
+0 0 11112
+S
+#11104
+Servant's Quarters~
+  This huge room is filled with beds.  Each bed has a small press at the
+foot to hold the owner's clothes.  The beds are in neat, orderly rows,
+allowing the maximum use of space.  A door to the west allows entrance
+and egress.
+~
+0 589832 0
+D0
+The room continues.~
+servant's quarters~
+0 0 11103
+D1
+The room continues.
+~
+servant's quarters~
+0 0 11113
+D3
+
+~
+hall~
+0 0 11095
+S
+#11105
+Wash Room~
+  This huge room is taken up by large tubs of water and various types of
+detergents.  The air smells strongly of lye and bleach.  You wander among
+huge racks of drying laundry.  It is very humid in here.  The cloth over
+your head drips down on you, and you can see some vents in the floor
+under your feet for drainage.
+~
+0 524296 0
+D2
+The wash room continues.~
+wash room~
+0 0 11106
+D3
+The wash room continues.~
+wash room~
+0 0 11096
+S
+#11106
+Wash Room~
+  This huge room is taken up by large tubs of water and various types of
+detergents.  The air smells strongly of lye and bleach.  You wander among
+huge racks of drying laundry.  It is very humid in here.  The water has
+pooled slightly under your feet.  The small drainage slits in the floor
+seem to be backed up here.
+~
+0 524296 0
+D0
+The wash room continues.~
+wash room~
+0 0 11105
+D2
+The wash room continues.~
+wash room~
+0 0 11107
+D3
+The wash room continues.~
+wash room~
+0 0 11097
+S
+#11107
+Wash Room~
+  This huge room is taken up by large tubs of water and various types of
+detergents.  The air smells strongly of lye and bleach.  You wander among
+huge racks of drying laundry.  It is very humid in here.  You are in the
+north west corner of the room.
+~
+0 524296 0
+D0
+The wash room continues.~
+wash room~
+0 0 11106
+D3
+The wash room continues.~
+wash room~
+0 0 11098
+S
+#11108
+Servant's Quarters~
+  This huge room is filled with beds.  Each bed has a small press at the
+foot to hold the owner's clothes.  The beds are in neat, orderly rows,
+allowing the maximum use of space.  You can go west or south.
+~
+0 589832 0
+D2
+The room continues.~
+servant's quarters~
+0 0 11109
+D3
+The room continues.~
+servant's quarters~
+0 0 11099
+S
+#11109
+Servant's Quarters~
+  This huge room is filled with beds.  Each bed has a small press at the
+foot to hold the owner's clothes.  The beds are in neat, orderly rows,
+allowing the maximum use of space.  The eastern wall is cold to the touch
+and has some beads of moisture condensing on it.
+~
+0 589832 0
+D0
+The room continues.~
+servant's quarters~
+0 0 11108
+D2
+The room continues.~
+servant's quarters~
+0 0 11110
+D3
+The room continues.~
+servant's quarters~
+0 0 11100
+S
+#11110
+Servant's Quarters~
+  This huge room is filled with beds.  Each bed has a small press at the
+foot to hold the owner's clothes.  The beds are in neat, orderly rows,
+allowing the maximum use of space.  You can see a door to the west.
+~
+0 589832 0
+D0
+The room continues.~
+servant's quarters~
+0 0 11109
+D3
+The room continues.~
+servant's quarters~
+0 0 11101
+S
+#11111
+Servant's Quarters~
+  This huge room is filled with beds.  Each bed has a small press at the
+foot to hold the owner's clothes.  The beds are in neat, orderly rows,
+allowing the maximum use of space.  The room continues to the south and
+the west.
+~
+0 589832 0
+D2
+The room continues.~
+servant's quarters~
+0 0 11112
+D3
+The room continues.~
+servant's quarters~
+0 0 11102
+S
+#11112
+Servant's Quarters~
+  This huge room is filled with beds.  Each bed has a small press at the
+foot to hold the owner's clothes.  The beds are in neat, orderly rows,
+allowing the maximum use of space.  The eastern wall is cold and damp to
+the touch.
+~
+0 589832 0
+D0
+The room continues.~
+servant's quarters~
+0 0 11111
+D2
+The room continues.~
+servant's quarters~
+0 0 11113
+D3
+The room continues.~
+servant's quarters~
+0 0 11103
+S
+#11113
+Servant's Quarters~
+  This huge room is filled with beds.  Each bed has a small press at the
+foot to hold the owner's clothes.  The beds are in neat, orderly rows,
+allowing the maximum use of space.  You can go north or west from here.
+~
+0 589832 0
+D0
+The room continues.~
+servant's quarters~
+0 0 11112
+D3
+The room continues.~
+servant's quarters~
+0 0 11104
+S
+#11114
+Garden~
+  Just outside the hallway and the mansion you can see a small garden
+spot.  Roses and gardenias predominate the planted area.  A couple of
+small benches allow the guests a place to rest and admire the gardeners'
+handiwork.  It looks as if the hedge here has been grown to form a maze. 
+If you go to the east you can enter it.  To the west is the back entrance
+to the mansion.
+~
+0 524292 1
+D3
+A single door.~
+single door~
+3 0 10946
+S
+#LAYOUT
+10845 1 1144 100 1194 150
+10846 1 1525 112 1575 162
+10847 1 951 170 1001 220
+10848 1 1016 170 1066 220
+10849 1 1144 169 1194 219
+10850 1 1267 172 1317 222
+10851 1 1333 173 1383 223
+10852 1 1397 173 1447 223
+10853 1 1525 178 1575 228
+10854 1 1609 170 1659 220
+10855 1 1682 168 1732 218
+10856 1 1754 165 1804 215
+10857 1 1821 167 1871 217
+10858 1 951 233 1001 283
+10859 1 1016 233 1066 283
+10860 1 1145 241 1195 291
+10861 1 1270 242 1320 292
+10862 1 1334 239 1384 289
+10863 1 1396 239 1446 289
+10864 1 1527 243 1577 293
+10865 1 1610 242 1660 292
+10866 1 1685 242 1735 292
+10867 1 1755 241 1805 291
+10868 1 1823 241 1873 291
+10869 1 948 299 998 349
+10870 1 1016 300 1066 350
+10871 1 1142 303 1192 353
+10872 1 1271 309 1321 359
+10873 1 1336 310 1386 360
+10874 1 1396 309 1446 359
+10875 1 1527 314 1577 364
+10876 1 1611 311 1661 361
+10877 1 1689 312 1739 362
+10878 1 1754 319 1804 369
+10879 1 1821 320 1871 370
+10880 1 948 389 998 439
+10881 1 1017 387 1067 437
+10882 1 1142 383 1192 433
+10883 1 1271 380 1321 430
+10884 1 1335 382 1385 432
+10885 1 1397 550 1447 600
+10886 1 1528 553 1578 603
+10887 1 1612 550 1662 600
+10888 1 1689 553 1739 603
+10889 1 1757 555 1807 605
+10890 1 1823 553 1873 603
+10891 1 1889 551 1939 601
+10892 1 952 547 1002 597
+10893 1 1018 546 1068 596
+10894 1 1079 549 1129 599
+10895 1 1145 479 1195 529
+10896 1 1212 480 1262 530
+10897 1 1143 548 1193 598
+10898 1 1215 546 1265 596
+10899 1 1272 549 1322 599
+10900 1 1334 552 1384 602
+10901 1 1528 634 1578 684
+10902 1 1612 635 1662 685
+10903 1 1689 637 1739 687
+10904 1 1754 637 1804 687
+10905 1 1822 638 1872 688
+10906 1 952 629 1002 679
+10907 1 1014 629 1064 679
+10908 1 1079 629 1129 679
+10909 1 1165 632 1215 682
+10910 1 1267 628 1317 678
+10911 1 1335 627 1385 677
+10912 1 1069 794 1119 844
+10913 1 1140 797 1190 847
+10914 1 1268 798 1318 848
+10915 1 1333 803 1383 853
+10916 1 1398 631 1448 681
+10917 1 1462 708 1512 758
+10918 1 1527 709 1577 759
+10919 1 1613 710 1663 760
+10920 1 1689 707 1739 757
+10921 1 1753 707 1803 757
+10922 1 1821 708 1871 758
+10923 1 949 879 999 929
+10924 1 1012 881 1062 931
+10925 1 1074 886 1124 936
+10926 1 1140 888 1190 938
+10927 1 1266 888 1316 938
+10928 1 1334 885 1384 935
+10929 1 1072 969 1122 1019
+10930 1 1139 969 1189 1019
+10931 1 1267 967 1317 1017
+10932 1 1333 967 1383 1017
+10933 1 1396 806 1446 856
+10934 1 1462 809 1512 859
+10935 1 1529 808 1579 858
+10936 1 1611 810 1661 860
+10937 1 1685 808 1735 858
+10938 1 1751 806 1801 856
+10939 1 1822 807 1872 857
+10940 1 949 1041 999 1091
+10941 1 1009 1041 1059 1091
+10942 1 1072 1041 1122 1091
+10943 1 1140 1043 1190 1093
+10944 1 1268 1042 1318 1092
+10945 1 1329 1042 1379 1092
+10946 1 1392 1047 1442 1097
+10947 1 1459 1043 1509 1093
+10948 1 1529 1042 1579 1092
+10949 1 1610 1043 1660 1093
+10950 1 1687 1044 1737 1094
+10951 1 1755 1046 1805 1096
+10952 1 1820 1046 1870 1096
+10953 1 2081 183 2131 233
+10954 1 2142 184 2192 234
+10955 1 2205 185 2255 235
+10956 1 2268 186 2318 236
+10957 1 2329 186 2379 236
+10958 2 2386 185 2436 235
+10959 1 2448 186 2498 236
+10960 1 2507 185 2557 235
+10961 1 2569 189 2619 239
+10962 1 2632 189 2682 239
+10963 1 2756 185 2806 235
+10964 1 2814 187 2864 237
+10965 1 2874 188 2924 238
+10966 1 2081 247 2131 297
+10967 1 2143 248 2193 298
+10968 1 2204 249 2254 299
+10969 1 2268 248 2318 298
+10970 1 2328 246 2378 296
+10971 1 2387 245 2437 295
+10972 1 2447 248 2497 298
+10973 1 2507 248 2557 298
+10974 1 2569 250 2619 300
+10975 1 2633 251 2683 301
+10976 1 2756 250 2806 300
+10977 1 2815 249 2865 299
+10978 1 2873 250 2923 300
+10979 1 2080 311 2130 361
+10980 1 2143 311 2193 361
+10981 1 2204 311 2254 361
+10982 1 2269 313 2319 363
+10983 1 2327 313 2377 363
+10984 1 2386 314 2436 364
+10985 1 2446 314 2496 364
+10986 1 2511 316 2561 366
+10987 1 2756 312 2806 362
+10988 1 2814 313 2864 363
+10989 1 2874 313 2924 363
+10990 1 2080 370 2130 420
+10991 1 2144 370 2194 420
+10992 1 2205 374 2255 424
+10993 1 2268 375 2318 425
+10994 1 2327 376 2377 426
+10995 1 2388 380 2438 430
+10996 1 2446 378 2496 428
+10997 1 2511 378 2561 428
+10998 1 2757 377 2807 427
+10999 1 2815 377 2865 427
+11000 1 2874 377 2924 427
+11001 1 2080 436 2130 486
+11002 1 2142 436 2192 486
+11003 1 2206 440 2256 490
+11004 1 2268 439 2318 489
+11005 1 2326 441 2376 491
+11006 1 2386 444 2436 494
+11007 1 2569 447 2619 497
+11008 1 2698 445 2748 495
+11009 1 2759 446 2809 496
+11010 1 2816 440 2866 490
+11011 1 2875 443 2925 493
+11012 1 2141 504 2191 554
+11013 1 2266 506 2316 556
+11014 1 2326 507 2376 557
+11015 1 2386 513 2436 563
+11016 1 2448 511 2498 561
+11017 1 2568 509 2618 559
+11018 1 2698 514 2748 564
+11019 1 2815 510 2865 560
+11020 1 2138 567 2188 617
+11021 1 2385 578 2435 628
+11022 1 2448 578 2498 628
+11023 1 2510 579 2560 629
+11024 1 2569 581 2619 631
+11025 1 2627 582 2677 632
+11026 1 2695 581 2745 631
+11027 1 2814 576 2864 626
+11028 1 2878 578 2928 628
+11029 1 2140 637 2190 687
+11030 1 2205 569 2255 619
+11031 1 2384 640 2434 690
+11032 1 2447 641 2497 691
+11033 1 2569 644 2619 694
+11034 1 2696 649 2746 699
+11035 1 2876 653 2926 703
+11036 1 100 178 150 228
+11037 1 164 177 214 227
+11038 1 228 175 278 225
+11039 1 288 176 338 226
+11040 1 346 176 396 226
+11041 1 406 174 456 224
+11042 1 490 174 540 224
+11043 1 574 172 624 222
+11044 1 654 171 704 221
+11045 1 730 173 780 223
+11046 1 101 244 151 294
+11047 1 167 245 217 295
+11048 1 230 246 280 296
+11049 1 101 317 151 367
+11050 1 168 317 218 367
+11051 1 229 316 279 366
+11052 1 290 314 340 364
+11053 1 408 244 458 294
+11054 1 491 248 541 298
+11055 1 576 250 626 300
+11056 1 654 252 704 302
+11057 1 102 394 152 444
+11058 1 169 391 219 441
+11059 1 231 390 281 440
+11060 1 104 459 154 509
+11061 1 168 459 218 509
+11062 1 231 457 281 507
+11063 1 288 426 338 476
+11064 1 349 389 399 439
+11065 1 407 388 457 438
+11066 1 466 390 516 440
+11067 1 528 392 578 442
+11068 1 597 389 647 439
+11069 1 661 392 711 442
+11070 1 727 391 777 441
+11071 1 350 451 400 501
+11072 1 407 453 457 503
+11073 1 468 452 518 502
+11074 1 529 454 579 504
+11075 1 596 451 646 501
+11076 1 662 451 712 501
+11077 1 727 453 777 503
+11078 1 104 591 154 641
+11079 1 168 591 218 641
+11080 1 230 592 280 642
+11081 1 288 593 338 643
+11082 1 352 516 402 566
+11083 1 408 518 458 568
+11084 1 469 520 519 570
+11085 1 531 521 581 571
+11086 1 594 517 644 567
+11087 1 661 519 711 569
+11088 1 726 517 776 567
+11089 1 353 592 403 642
+11090 1 409 590 459 640
+11091 1 468 591 518 641
+11092 1 531 591 581 641
+11093 1 595 591 645 641
+11094 1 662 592 712 642
+11095 1 724 592 774 642
+11096 1 168 654 218 704
+11097 1 231 654 281 704
+11098 1 290 655 340 705
+11099 1 407 657 457 707
+11100 1 470 657 520 707
+11101 1 530 659 580 709
+11102 1 595 661 645 711
+11103 1 662 658 712 708
+11104 1 723 660 773 710
+11105 1 167 721 217 771
+11106 1 231 721 281 771
+11107 1 290 720 340 770
+11108 1 407 719 457 769
+11109 1 470 721 520 771
+11110 1 530 721 580 771
+11111 1 594 726 644 776
+11112 1 659 727 709 777
+11113 1 721 727 771 777
+11114 1 1392 1112 1442 1162
+~
+#ZONE
+#10845
+Foss Mansion~
+11114 30 2
+* AUTHOR: Stormy aka Sandy Spitz mayhym@ida.net
+*                      This is part of Seaside, it is on the north eastern edge of the city.
+*                      First the doors.  Many are closed, 4 locked.
+*                      Main Floor
+D 0     10863     1     1    Front Porch to Receiving Hall
+D 0     10874     3     1    Receiving Hall to Front Porch
+D 0     10882     2     1    Small Dining Room to Banquet Hall
+D 0     10883     0     1    Banquet Hall to Small Dining Room
+D 0     10885     2     1    Hall to Receiving Room
+D 0     10886     0     1    Receiving Room to Hall
+D 0     10885     0     1    Hall to Banquet Hall
+D 0     10900     2     1    Banquet Hall to Hall
+D 0     10894     2     1    Alcove to Ballroom
+D 0     10897     0     1    Ballroom to Alcove
+D 0     10895     1     1    Alcove to Ballroom
+D 0     10897     3     1    Ballroom to Alcove
+D 0     10896     1     1    Alcove to Ballroom
+D 0     10898     3     1    Ballroom to Alcove
+D 0     10900     3     1    Banquet Hall to Garderobe
+D 0     10911     1     1    Garderobe to Banquet Hall
+D 0     10901     2     1    Meeting Room to Kitchen
+D 0     10902     0     1    Kitchen to Meeting Room
+D 0     10901     1     1    Meeting Room to Library
+D 0     10918     3     1    Library to Meeting Room
+D 0     10903     2     1    Kitchen to Greensward
+D 0     10904     0     1    Greensward to Kitchen
+D 0     10908     2     1    Alcove to Ballroom
+D 0     10909     0     1    Ballroom to Alcove
+D 0     10911     1     1    Garderobe to Ballroom
+D 0     10915     3     1    Ballroom to Garderobe
+D 0     10912     2     1    Alcove to Ballroom
+D 0     10913     0     1    Ballroom to Alcove
+D 0     10915     2     1    Ballroom to Hall
+D 0     10933     0     1    Hall to Ballroom
+D 0     10925     2     1    Alcove to Ballroom
+D 0     10926     0     1    Ballroom to Alcove
+D 0     10929     2     1    Alcove to Ballroom
+D 0     10930     0     1    Ballroom to Alcove
+D 0     10933     2     1    Hall to Library
+D 0     10934     0     1    Library to Hall
+D 0     10942     2     1    Alcove to Ballroom
+D 0     10943     0     1    Ballroom to Alcove
+D 0     10946     1     1    Hall to Garden
+D 0     11114     3     1    Garden to Hall
+*                      Upstairs now
+D 0     10953     1     1    Bedroom to Hall
+D 0     10966     3     1    Hall to Bedroom
+D 0     10954     1     1    Bedroom to Hall
+D 0     10967     3     1    Hall to Bedroom
+D 0     10955     1     1    Bedroom to Hall
+D 0     10968     3     1    Hall to Bedroom
+D 0     10956     1     1    Bedroom to Hall
+D 0     10969     3     1    Hall to Bedroom
+D 0     10957     1     1    Bedroom to Hall
+D 0     10970     3     1    Hall to Bedroom
+D 0     10959     1     1    Bedroom to Hall
+D 0     10972     3     1    Hall to Bedroom
+D 0     10960     1     1    Bedroom to Hall
+D 0     10973     3     1    Hall to Bedroom
+D 0     10961     1     1    Bedroom to Hall
+D 0     10974     3     1    Hall to Bedroom
+D 0     10962     1     1    Bedroom to Hall
+D 0     10975     3     1    Hall to Bedroom
+D 0     10963     1     1    Bedroom to Hall
+D 0     10976     3     1    Hall to Bedroom
+D 0     10964     1     1    Bedroom to Hall
+D 0     10977     3     1    Hall to Bedroom
+D 0     10965     1     1    Bedroom to Hall
+D 0     10978     3     1    Hall to Bedroom
+D 0     10966     1     1    Hall to Bedroom
+D 0     10979     3     1    Bedroom to Hall
+D 0     10967     1     1    Hall to Bedroom
+D 0     10980     3     1    Bedroom to Hall
+D 0     10968     1     1    Hall to Bedroom
+D 0     10981     3     1    Bedroom to Hall
+D 0     10969     1     1    Hall to Bedroom
+D 0     10982     3     1    Bedroom to Hall
+D 0     10970     1     1    Hall to Bedroom
+D 0     10983     3     1    Bedroom to Hall
+D 0     10972     1     1    Hall to Receiving Room
+D 0     10985     3     1    Receiving Room to Hall
+D 0     10976     1     1    Hall to Bedroom
+D 0     10987     3     1    Bedroom to Hall
+D 0     10985     1     1    Receiving Room to Bedroom
+D 0     10996     3     1    Bedroom to Receiving Room
+D 0     10990     1     1    Bedroom to Hall
+D 0     11001     3     1    Hall to Bedroom
+D 0     10991     1     1    Bedroom to Hall
+D 0     11002     3     1    Hall to Bedroom
+D 0     10992     1     1    Bedroom to Hall
+D 0     11003     3     1    Hall to Bedroom
+D 0     10993     1     1    Bedroom to Hall
+D 0     11004     3     1    Hall to Bedroom
+D 0     10994     1     1    Bedroom to Hall
+D 0     11005     3     1    Hall to Bedroom
+D 0     10998     1     1    Bedroom to Hall
+D 0     11009     3     1    Hall to Bedroom
+D 0     10999     1     2    Receiving Room to Hall
+D 0     11010     3     2    Hall to Receiving Room
+D 0     10999     2     1    Receiving Room to Bedroom
+D 0     11000     0     1    Bedroom to Receiving Room
+D 0     11002     1     2    Hall to Receiving Room
+D 0     11012     3     2    Receiving Room to Hall
+D 0     11007     1     1    Hall to Receiving Room
+D 0     11017     3     1    Receiving Room to Hall
+D 0     11008     1     1    Hall to Receiving Room
+D 0     11018     3     1    Receiving Room to Hall
+D 0     11010     1     1    Hall to Receiving Room
+D 0     11019     3     1    Receiving Room to Hall
+D 0     11012     1     1    Hall to Receiving Room
+D 0     11020     3     1    Receiving Room to Hall
+D 0     11014     2     1    Linen Room to Hall
+D 0     11015     0     1    Hall to Linen Room
+D 0     11015     2     1    Hall to Linen Room
+D 0     11016     0     1    Linen Room to Hall
+D 0     11015     1     1    Hall to Receiving Room
+D 0     11021     3     1    Receiving Room to Hall
+D 0     11017     1     1    Receiving Room to Bedroom
+D 0     11024     3     1    Bedroom to Receiving Room
+D 0     11018     1     1    Receiving Room to Bedroom
+D 0     11026     3     1    Bedroom to Receiving Room
+D 0     11019     1     1    Receiving Room to Bedroom
+D 0     11027     3     1    Bedroom to Receiving Room
+D 0     11021     2     1    Receiving Room to Bedroom
+D 0     11022     0     1    Bedroom to Receiving Room
+*                      Basement
+D 0     11040     2     2    Spice Cabinet to Pantry
+D 0     11041     0     2    Pantry to Spice Cabinet
+D 0     11044     2     2    Pantry to Wine Cellar
+D 0     11045     0     2    Wine Cellar to Pantry
+*                      On to the Mobiles
+*                      Mansion Entrance-1
+M 0     10882     5     10845    Guardsman
+E 1     10853     5     16    Sword
+E 2     10854     60     5    Breast Plate
+M 0     10882     5     10845    Guardsman
+E 1     10853     5     16    Sword
+E 2     10854     60     5    Breast Plate
+*                      Mansion Entrance-2
+M 0     10882     5     10846    Guardsman
+E 1     10853     5     16    Sword
+E 2     10854     60     5    Breast Plate
+M 0     10882     5     10846    Guardsman
+E 1     10853     5     16    Sword
+E 2     10854     60     5    Breast Plate
+*                      Greensward
+M 0     10858     12     10847    Messenger
+G 1     10855     99          Message Scroll
+M 0     10880     10     10849    Boy w/Sack
+G 1     10849     99          Sack
+M 0     10865     20     10851    Male Courtier
+E 1     10857     99     5    Tuxedo
+M 0     10866     20     10851    Female Courtier
+E 1     10856     99     5    Gown
+M 0     10876     9     10852    Manservant
+M 0     10875     12     10853    Lady in Waiting
+M 0     10880     10     10854    Boy w/Sack
+G 1     10849     99          Sack
+M 0     10870     8     10855    Gardener
+E 1     10850     99     16    Small Shovel
+M 0     10879     8     10856    Shepherd
+C 1     10878     16     0    Sheep
+C 2     10878     16     0    Sheep
+M 0     10880     10     10859    Boy w/Sack
+G 1     10849     99          Sack
+M 0     10879     8     10867    Shepherd
+C 1     10878     16     0    Sheep
+C 2     10878     16     0    Sheep
+M 0     10870     8     10868    Gardener
+E 1     10850     99     16    Small Shovel
+M 0     10870     8     10869    Gardener
+E 1     10850     99     16    Small Shovel
+M 0     10880     10     10870    Boy w/Sack
+G 1     10849     99          Sack
+M 0     10865     20     10878    Male Courtier
+E 1     10857     99     5    Tuxedo
+M 0     10865     20     10878    Male Courtier
+E 1     10857     99     5    Tuxedo
+M 0     10866     20     10880    Female Courtier
+E 1     10856     99     5    Gown
+M 0     10866     20     10880    Female Courtier
+E 1     10856     99     5    Gown
+M 0     10880     10     10889    Boy w/Sack
+G 1     10849     99          Sack
+M 0     10866     20     10892    Female Courtier
+E 1     10856     99     5    Gown
+M 0     10860     8     10892    Hand Maid
+M 0     10865     20     10893    Male Courtier
+E 1     10857     99     5    Tuxedo
+M 0     10879     8     10867    Shepherd
+C 1     10878     16     0    Sheep
+C 2     10878     16     0    Sheep
+M 0     10879     8     10867    Shepherd
+C 1     10878     16     0    Sheep
+C 2     10878     16     0    Sheep
+M 0     10884     1     10939    Groundskeeper
+M 0     10870     8     10938    Gardener
+E 1     10850     99     16    Small Shovel
+M 0     10881     1     10940    Lady Whitte
+M 0     10870     8     10941    Gardener
+E 1     10850     99     16    Small Shovel
+M 0     10879     8     10867    Shepherd
+C 1     10878     16     0    Sheep
+C 2     10878     16     0    Sheep
+*                      On the Porch
+M 0     10862     1     10860    Torvish Kapaw
+M 0     10877     1     10862    Huntsman
+M 0     10856     4     10863    Footman
+M 0     10856     4     10863    Footman
+M 0     10883     8     10865    Porter
+M 0     10875     12     10866    Lady in Waiting
+M 0     10858     12     10847    Messenger
+G 1     10855     99          Message Scroll
+*                      Small Dining Room
+M 0     10854     8     10871    Server
+*                      Banquet Hall
+M 0     10871     12     10872    Noble Guest, Man
+M 0     10854     8     10873    Server
+M 0     10872     12     10873    Noble Guest, Woman
+M 0     10871     12     10883    Noble Guest, Man
+M 0     10872     12     10883    Noble Guest, Woman
+*                      Receiving Hall
+M 0     10849     1     10874    Head Butler
+*                      Servant Dining Room
+M 0     10873     8     10875    Jester
+*                      Kitchen
+M 0     10847     1     10876    Head Cook
+G 1     10847     1          pantry and wine cellar key
+M 0     10852     8     10877    Cook
+M 0     10852     8     10877    Cook
+M 0     10853     6     10887    Kitchen Servant
+M 0     10853     6     10888    Kitchen Servant
+*                      Hall
+M 0     10857     12     10885    Page
+M 0     10883     8     10933    Porter
+M 0     10883     8     10933    Porter
+M 0     10851     8     10946    Downstairs Maid
+M 0     10851     8     10946    Downstairs Maid
+*                      Ballroom And Alcoves
+M 0     10866     20     10895    Female Courtier
+E 1     10856     99     5    Gown
+M 0     10865     20     10895    Male Courtier
+E 1     10857     99     5    Tuxedo
+M 0     10865     20     10896    Male Courtier
+E 1     10857     99     5    Tuxedo
+M 0     10866     20     10896    Female Courtier
+E 1     10856     99     5    Gown
+M 0     10863     12     10897    Male Dancer
+E 1     10857     99     5    Tuxedo
+M 0     10864     12     10897    Female Dancer
+E 1     10858     99     5    Ballgown
+M 0     10863     12     10909    Male Dancer
+E 1     10857     99     5    Tuxedo
+M 0     10864     12     10909    Female Dancer
+E 1     10858     99     5    Ballgown
+M 0     10863     12     10914    Male Dancer
+E 1     10857     99     5    Tuxedo
+M 0     10864     12     10914    Female Dancer
+E 1     10858     99     5    Ballgown
+M 0     10873     8     10926    Jester
+M 0     10858     12     10927    Messenger
+M 0     10864     12     10928    Female Dancer
+E 1     10858     99     5    Ballgown
+M 0     10864     12     10928    Female Dancer
+E 1     10858     99     5    Ballgown
+X 0     10848     10928          Remove Lemonade Bowl
+O 0     10848     1     10928    Lemonade Bowl
+X 0     10851     10928          Remove Chilled Monkey Brains
+X 0     10851     10928          Remove Chilled Monkey Brains
+X 0     10851     10928          Remove Chilled Monkey Brains
+O 0     10851     99     10928    Chilled Monkey Brains
+O 0     10851     99     10928    Chilled Monkey Brains
+O 0     10851     99     10928    Chilled Monkey Brains
+X 0     10852     10928          Remove Jellied Peacock
+X 0     10852     10928          Remove Jellied Peacock
+X 0     10852     10928          Remove Jellied Peacock
+O 0     10852     99     10928    Jellied Peacock
+O 0     10852     99     10928    Jellied Peacock
+O 0     10852     99     10928    Jellied Peacock
+M 0     10863     12     10931    Male Dancer
+E 1     10857     99     5    Tuxedo
+M 0     10863     12     10931    Male Dancer
+E 1     10857     99     5    Tuxedo
+M 0     10864     12     10932    Female Dancer
+E 1     10858     99     5    Ballgown
+M 0     10864     12     10932    Female Dancer
+E 1     10858     99     5    Ballgown
+M 0     10875     12     10942    Lady in Waiting
+M 0     10876     9     10942    Manservant
+M 0     10863     12     10944    Male Dancer
+E 1     10857     99     5    Tuxedo
+M 0     10864     12     10944    Female Dancer
+E 1     10858     99     5    Ballgown
+M 0     10874     8     10945    Magician
+*                      Library
+M 0     10857     12     10935    Page
+M 0     10855     1     10936    Librarian
+M 0     10851     8     10937    Downstairs Maid
+M 0     10845     1     10947    Lord Foss
+G 1     10845     1          Key
+G 2     10846     1          key
+M 0     10874     8     10948    Magician
+M 0     10857     12     10949    Page
+M 0     10858     12     10950    Messenger
+G 1     10855     99          Message Scroll
+*                      Upstairs
+*                      Bedrooms, individual
+M 0     10865     20     10954    Male Courtier
+E 1     10857     99     5    Tuxedo
+M 0     10871     12     10955    Noble Guest, Man
+M 0     10866     20     10956    Female Courtier
+E 1     10856     99     5    Gown
+M 0     10872     12     10959    Noble Guest, Woman
+M 0     10865     20     10960    Male Courtier
+E 1     10857     99     5    Tuxedo
+M 0     10871     12     10962    Noble Guest, Man
+M 0     10866     20     10963    Female Courtier
+E 1     10856     99     5    Gown
+M 0     10872     12     10965    Noble Guest, Woman
+M 0     10871     12     10980    Noble Guest, Man
+M 0     10872     12     10981    Noble Guest, Woman
+M 0     10865     20     10982    Male Courtier
+E 1     10857     99     5    Tuxedo
+M 0     10871     12     10983    Noble Guest, Man
+M 0     10850     14     10987    Upstairs Maid
+M 0     10876     9     10987    Manservant
+M 0     10872     12     10990    Noble Guest, Woman
+M 0     10873     8     10991    Jester
+M 0     10866     20     10992    Female Courtier
+E 1     10856     99     5    Gown
+M 0     10874     8     10993    Magician
+M 0     10865     20     10994    Male Courtier
+E 1     10857     99     5    Tuxedo
+M 0     10866     20     10994    Female Courtier
+E 1     10856     99     5    Gown
+M 0     10871     12     10998    Noble Guest, Man
+M 0     10872     12     10998    Noble Guest, Woman
+*                      Hallways
+M 0     10848     1     10958    Castellan
+M 0     10850     14     10967    Upstairs Maid
+M 0     10850     14     10970    Upstairs Maid
+M 0     10875     12     10972    Lady in Waiting
+M 0     10876     9     10973    Manservant
+M 0     10850     14     10974    Upstairs Maid
+M 0     10860     8     10976    Hand Maiden
+M 0     10850     14     10978    Upstairs Maid
+M 0     10850     14     10995    Upstairs Maid
+M 0     10850     14     11001    Upstairs Maid
+M 0     10857     12     11002    Page
+M 0     10858     12     11005    Messenger
+M 0     10865     20     11006    Male Courtier
+E 1     10857     99     5    Tuxedo
+M 0     10850     14     11007    Upstairs Maid
+M 0     10861     4     11008    Plumber
+M 0     10857     12     11009    Page
+M 0     10866     20     11011    Female Courtier
+E 1     10856     99     5    Gown
+*                      Linen Rooms
+M 0     10850     14     11013    Upstairs Maid
+M 0     10850     14     11016    Upstairs Maid
+*                      Suites
+M 0     10875     12     10985    Lady in Waiting
+M 0     10860     8     10985    Hand Maiden
+M 0     10871     12     11000    Noble Guest, Man
+M 0     10872     12     11000    Noble Guest, Woman
+M 0     10860     8     11017    Hand Maiden
+M 0     10875     12     11018    Lady in Waiting
+M 0     10860     8     11019    Hand Maiden
+O 0     10862     1     11020    Treasure under the bed
+M 0     10875     12     11021    Lady in Waiting
+M 0     10859     1     11026    Vivian
+E 1     10861     99     5    Red Dress
+M 0     10871     12     11027    Noble Guest, Man
+M 0     10872     12     11027    Noble Guest, Woman
+*                      Downstairs
+*                      General Baths
+M 0     10868     6     11036    Woman Bather
+E 1     10860     99     5    Bathing Suit
+M 0     10868     6     11038    Woman Bather
+E 1     10860     99     5    Bathing Suit
+M 0     10868     6     11047    Woman Bather
+E 1     10860     99     5    Bathing Suit
+M 0     10868     6     11049    Woman Bather
+E 1     10860     99     5    Bathing Suit
+M 0     10854     8     11050    Server
+M 0     10867     6     11057    Man Bather
+E 1     10859     99     5    Bathing Suit
+M 0     10867     6     11058    Man Bather
+E 1     10859     99     5    Bathing Suit
+M 0     10854     8     11059    Server
+M 0     10867     6     11060    Man Bather
+E 1     10859     99     5    Bathing Suit
+*                      Pantry
+M 0     10852     8     11042    Cook
+M 0     10853     6     11043    Kitchen Servant
+M 0     10853     6     11054    Kitchen Servant
+M 0     10852     8     11055    Cook
+M 0     10852     8     11056    Cook
+*                      Halls
+M 0     10851     8     11063    Downstairs Maid
+M 0     10851     8     11066    Downstairs Maid
+M 0     10858     12     11068    Messenger
+M 0     10861     4     11070    Plumber
+M 0     10865     20     11081    Male Courtier
+E 1     10857     99     5    Tuxedo
+M 0     10866     20     11081    Female Courtier
+E 1     10856     99     5    Gown
+M 0     10876     9     11089    Manservant
+M 0     10865     20     11090    Male Courtier
+E 1     10857     99     5    Tuxedo
+M 0     10874     8     11091    Magician
+M 0     10876     9     11093    Manservant
+M 0     10875     12     11094    Lady in Waiting
+M 0     10866     20     11095    Female Courtier
+E 1     10856     99     5    Gown
+*                      Servant's Quarters
+M 0     10873     8     11071    Jester
+M 0     10851     8     11073    Downstairs Maid
+M 0     10874     8     11074    Magician
+M 0     10857     12     11075    Page
+M 0     10873     8     11077    Jester
+M 0     10883     8     11082    Porter
+M 0     10883     8     11084    Porter
+M 0     10873     8     11085    Jester
+M 0     10883     8     11087    Porter
+M 0     10858     12     11100    Messenger
+M 0     10857     12     11101    Page
+M 0     10857     12     11103    Page
+M 0     10857     12     11109    Page
+M 0     10858     12     11111    Messenger
+M 0     10854     8     11112    Server
+*                      Wash Room
+M 0     10869     8     11096    Wash Woman
+M 0     10869     8     11097    Wash Woman
+M 0     10861     4     11105    Plumber
+M 0     10861     4     11105    Plumber
+M 0     10869     8     11106    Wash Woman
+M 0     10869     8     11107    Wash Woman
+S
