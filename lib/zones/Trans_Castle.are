@@ -1067,7 +1067,7 @@ gate dracula key~
 a gatekey~
 A large metal key with the emblem of the Count Dracula is hidden away here.
 ~
-use~
+~
 18 70 1 0
 0 0 0 0
 2 0 -1
@@ -1078,7 +1078,7 @@ dracula leather boots~
 some smooth leather boots~
 A pair of leather boots,  well and recently made, are left on the ground.
 ~
-use~
+~
 9 144 65 2097300
 20 30 0 0
 5 10000 75000
@@ -1087,13 +1087,13 @@ A
 A
 40 3
 L
-40
+50
 #11695
 polished sword~
 a shiny sword~
 A sword so well polished that you just have to pick it up.
 ~
-use~
+~
 5 4 8193 619
 0 3 8 3
 14 9000 10000
@@ -1104,20 +1104,20 @@ soft leather jacket~
 a leather jacket~
 A well weathered but soft leather jacket has been left here by it's owner.
 ~
-use~
+~
 9 16 9 67
 30 40 0 0
 12 0 5000
 A
 1 2
 L
-35
+20
 #11697
 black dracula sword~
 a black sword~
 A pitch black sword has bloody streaks going down it's razor sharp blade.
 ~
-use~
+~
 5 33554502 8193 99
 0 5 8 3
 18 20000 70000
@@ -1132,33 +1132,33 @@ moon earring~
 a moon shaped earring~
 A moon shaped earring reflects the light of the sun.
 ~
-use~
+~
 11 1 262145 0
 0 0 0 0
 0 30000 90000
 A
 9 -5
 L
-45
+10
 #11699
 mage hat~
 a mage's hat~
 A hat of incredible magic abilities has been ripped off it's dead owner.
 ~
-use~
+~
 11 75 17 2097219
 0 0 0 0
 5 15000 50000
 A
 12 10
 L
-45
+10
 #11700
 stone arm plates~
 some arm plates~
 A set of black stone armplates, here to be taken.
 ~
-use~
+~
 9 33554504 257 2097556
 40 40 0 0
 13 25000 150000
@@ -1167,13 +1167,13 @@ A
 A
 40 5
 L
-50
+70
 #11701
 dracula cape~
 a horrific cape~
 You can feel the evil coming out of this red and black cape.
 ~
-use~
+~
 11 33554434 1025 2097556
 0 0 0 0
 5 12000 90000
@@ -1190,7 +1190,7 @@ forsaken dagger~
 a long dagger~
 A dagger of the traitor, stolen from it's owner.
 ~
-use~
+~
 5 33554438 16385 2098076
 0 8 4 11
 7 4 80000
@@ -1203,7 +1203,7 @@ reptile large scale~
 a large reptilan scale~
 A reptilian scale, taken in a forgotten time.
 ~
-use~
+~
 11 16 16385 3758096384
 0 0 0 0
 18 0 20
@@ -1216,7 +1216,7 @@ rotting leggings~
 a rotted pair of leggings~
 Some moldy old leggings are rotting here.
 ~
-use~
+~
 11 65536 33 1073741824
 0 0 0 0
 3 0 50
@@ -1227,7 +1227,7 @@ captains jacket~
 a jacket~
 A jacket with many many pockets.
 ~
-use~
+~
 15 33554432 1033 2097156
 250 0 0 0
 0 20000 90000
