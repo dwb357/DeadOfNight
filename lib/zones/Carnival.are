@@ -1,3 +1,556 @@
+#MOBILES
+#7500
+carnival worker~
+a carnival worker~
+A carnival worker stands here, looking rather bored.
+~
+The carnival worker looks like he has travelled many roads.  He looks
+as if he hasn't had a bath in quite awhile.  You spot flies buzzing
+around his head.
+~
+64 0 100 A 0
+8 13 13 8d8+19 1d8+4
+1000 500
+7 7 1
+#7501
+carnival visitor~
+a carnival visitor~
+A carnival visitor is here excitedly eyeing the sights.
+~
+This person is very excited that the carnival has finally arrived.  The
+gleam in his eye shows you that he is having a good time.
+~
+192 0 100 A 0
+3 17 18 8 1d1+2
+600 300
+7 7 1
+#7502
+kid child carnival~
+an excited child~
+A child is running around looking very excited.
+~
+This child looks the most excited of any that the carnival has finally
+arrived.  So excited that you noticed the wet spot in his pants.
+~
+192 0 200 A 0
+1 19 20 1 1d1+1
+10 100
+7 7 1
+#7503
+jorge musician carnival~
+Jorge the musician~
+Jorge the musician is rocking the house on his mandolin.
+~
+Jorge the Musician is legendary for his music abilities.  With hair
+flowing in the wind and women pulling uncontrollably at his body, he
+looks like the ultimate musician.
+~
+2 0 0 L 1
+10 12 12 80 2d2+6
+2000 5000
+7 7 1
+Jorge the musician sings "Old McDonald had a farm!"
+~
+You hear singing nearby that sounds familiar.
+~
+S
+Jorge the musician sings "Old McDonald had a farm!"
+~
+F
+You hear singing nearby that sounds familiar.
+~
+#7504
+fan carnival chick~
+a music fan~
+A fan of Jorge's stands here, excitedly awaiting an autograph.
+~
+This fan is so overwhelmed by Jorge's presence, you can tell that she
+would do anything for an autograph.  She's banging her head to the music!
+~
+130 0 100 L 1
+3 17 18 8 1d1+2
+600 300
+7 7 2
+Jorge's fan sings "E-I E-I OOOOOOO!"
+~
+You hear crowds cheering and singing nearby.
+~
+S
+Jorge's fan sings "E-I E-I OOOOOOO!"
+~
+F
+You hear crowds cheering and singing nearby.
+~
+#7505
+hungry slob carnival~
+a hungry slob~
+A hungry slob stands here with food running down his chin.
+~
+This hungry slob is ravenously eating all the carnival food he can get
+his grubby hands on.  He's spending his money like there's no tomorrow!
+~
+130 0 50 A 0
+5 16 16 20 1d1+3
+1000 500
+7 7 1
+#7506
+willy cook chef carnival~
+Willy the cook~
+Willy the cook is sweating profusely as he cooks his greasy foods.
+~
+Willy the cook is slapping together an unknown substance.  You notice
+him drop a meat patty on the ground.  He dusts it off, throws it on the
+grill, coughs up a lung, and starts cooking furiously.
+~
+2 0 0 L 1
+8 13 14 52 1d1+5
+1600 3000
+7 7 1
+Willy the cook says "Feed it to you! Feed it to you! YUM! YUM!"
+~
+You hear the sound of grease frying nearby.
+~
+S
+Willy the cook says "Feed it to you! Feed it to you! YUM! YUM!"
+~
+F
+You hear the sound of grease frying nearby.
+~
+#7507
+reflection you carnival~
+a reflection of you~
+A reflection sneers at you from inside the mirror.
+~
+It looks just like YOU!  Damn, you're ugly!
+~
+2 0 -100 A 0
+6 15 16 29 1d1+4
+-1 0 1000 18
+7 7 1
+#7508
+bertha fat lady carnival~
+Bertha the fat lady~
+Bertha the fat lady stands here with boards creaking beneath her.
+~
+You are astounded by the weight of Bertha.  The carnival must spend a
+large share of it's profits just to keep her fed!
+~
+130 0 500 L 1
+6 15 16 29 1d1+4
+1200 1000
+7 7 2
+Bertha the fat lady says "Did you bring me a hot dog, big boy?!"
+~
+The earth trembles beneath your feet!  There must be someone huge nearby.
+~
+S
+Bertha the fat lady says "Did you bring me a hot dog, big boy?!"
+~
+F
+The earth trembles beneath your feet!  There must be someone huge nearby.
+~
+#7509
+fat man billy carnival~
+Billy the fat man~
+Billy the fat man stands here causing a shift in the gravitational pull.
+~
+Holy Crap!  Billy is even fatter than his wife Bertha!  He is hoping that
+if you give him some food Bertha won't notice!
+~
+130 0 100 L 1
+7 14 15 40 1d1+5
+1400 2000
+7 7 1
+Billy the fat man says "I'll trade Bertha for a heroes feast!"
+~
+The earth trembles beneath your feet!  There must be someone huge nearby.
+~
+S
+Billy the fat man says "I'll trade Bertha for a heroes feast!"
+~
+F
+The earth trembles beneath your feet!  There must be someone huge nearby.
+~
+#7510
+deformed dwarf carnival~
+the deformed dwarf~
+A deformed dwarf hides his head in shame.
+~
+This a severely deformed dwarf.  You start to feel sorry for him, but
+then you notice his third arm and realize that it could be very handy
+in combat!
+~
+194 32768 0 A 2
+6 15 16 29 1d1+4
+-1 1200 1000 2
+7 7 1
+#7511
+odd goat unicorn carnival~
+the fake unicorn~
+A unicorn is here, but it resembles a goat with a horn tied to its head.
+~
+It's supposed to be a unicorn, or at least that's what the carnival
+worker told you.
+~
+130 0 100 A 0
+3 17 18 8 1d1+2
+-1 0 300 14
+7 7 1
+#7512
+odd animal carnival~
+the odd animal~
+An odd animal is crawling around here.
+~
+It looks like a piece of meat crawling around in the dirt.  You have no
+idea what kind of animal this is.  You probably shouldn't even ask!
+~
+130 0 0 A 0
+3 17 18 8 1d1+2
+-1 0 300 13
+7 7 0
+#7513
+half breed freak carnival~
+the half-breed~
+The half-breed stands here, half something or other.
+~
+This is one of the famous half-breeds of the carnival.  It looks like it
+could be the offspring of one of the carnival workers.
+~
+130 0 -100 A 0
+5 16 16 20 1d1+3
+-1 1000 500 44
+7 7 0
+#7514
+jester carnival~
+the carnival jester~
+The jester is here telling jokes.
+~
+The jester is here, think he is very humorous.  But many people in the
+audience don't feel the same.
+~
+130 0 100 L 1
+5 16 16 20 1d1+3
+1000 500
+7 7 1
+The jester tells a stupid joke and falls to the floor laughing.
+~
+You hear laughter nearby.
+~
+S
+The jester tells a stupid joke and falls to the floor laughing.
+~
+F
+You hear laughter nearby.
+~
+#7515
+clown carnival~
+the carnival clown~
+The clown stands here telling jokes and smoking on a cigarette.
+~
+This clown looks like your typical Bozo.
+~
+130 0 100 L 1
+5 16 16 20 1d1+3
+1000 500
+7 7 1
+The clown hits himself in the face with a pie and falls down laughing.
+~
+You hear the faint sound of a SPLAT!
+~
+S
+The clown hits himself in the face with a pie and falls down laughing.
+~
+F
+You hear the faint sound of a SPLAT!
+~
+#7516
+knight carnival~
+the knight~
+A knight rides on a horse, sneering at you.
+~
+This knight looks rather valiant.  He is here to test his strength
+against the other competitors.
+~
+194 0 -300 L 1
+15 6 6 15d8+123 2d8+6
+1400 15000
+7 7 1
+The knight sneers at you and says "You call yourself competition?
+~
+You hear the sounds of lances clashing together.
+~
+S
+The knight sneers at you and says "You call yourself competition?
+~
+F
+You hear the sounds of lances clashing together.
+~
+#7517
+spectator carnival~
+a spectator~
+A spectator is here cheering loudly.
+~
+The spectator cheers at the top of his lungs sounding very blood-thirsty.
+~
+130 0 100 L 1
+4 16 17 13 1d1+3
+800 400
+7 7 1
+The spectator cheers at the sight of blood!
+~
+You hear cheering nearby.
+~
+S
+The spectator cheers at the sight of blood!
+~
+F
+You hear cheering nearby.
+~
+#7518
+presto copperfield magician carnival~
+Presto Copperfield the magician~
+Presto Copperfield the magician urges you to join him on stage.
+~
+This is Presto Copperfield the magician legendary for his magical feats.
+He once even made the Temple of Midgaard disappear!  All of his relatives
+are talented in the field of magic.
+~
+2 0 300 L 1
+10 12 12 80 2d2+6
+2000 5000
+7 7 1
+Presto says "Step right up on stage, I won't hurt you!"
+~
+You hear someone say "Presto Chango Abra Kazulu" nearby.
+~
+S
+Presto says "Step right up on stage, I won't hurt you!"
+~
+F
+You hear someone say "Presto Chango Abra Kazulu" nearby.
+~
+#7519
+assistant carnival~
+the voluptuous assistant~
+Presto's beautiful assistant stands here, assisting.
+~
+As you look at Presto's gorgeous assistant, you notice a rise in your
+armor.  Her deep blue eyes captivate you.
+~
+130 0 100 L 1
+4 16 17 13 1d1+3
+800 400
+7 7 2
+The assistant looks at you and says "Hey, you're kind of cute!"
+~
+You hear giggling nearby.
+~
+S
+The assistant looks at you and says "Hey, you're kind of cute!"
+~
+F
+You hear giggling nearby.
+~
+#7520
+strong man carnival~
+the strong man~
+The strong man stands here lifting heavy objects.
+~
+This guy is obviously a distant relative to Hercules.  His muscles bulge
+in anticipation of lifting another heavy object and you hope he doesn't
+want to lift you!
+~
+64 0 0 L 1
+10 12 12 80 2d2+6
+2000 5000
+7 7 1
+The strong man looks at you and says "I'm here to pump... YOU UP!"
+~
+You hear the sound of weights crashing to the ground nearby.
+~
+S
+The strong man looks at you and says "I'm here to pump... YOU UP!"
+~
+F
+You hear the sound of weights crashing to the ground nearby.
+~
+#7521
+fan two carnival chick~
+a music fan~
+A fan of Jorge's stands here, excitedly awaiting an autograph.
+~
+This fan is so overwhelmed by Jorge's presence, you can tell that she
+would do anything for an autograph.  She's banging her head to the music!
+~
+2 0 0 L 1
+3 17 18 8 1d1+2
+600 300
+7 7 2
+Jorge's fan sings "And on his farm he had a pig!  E-I E-I OOOOO!"
+~
+You hear crowds cheering and singing nearby.
+~
+S
+Jorge's fan sings "And on his farm he had a pig!  E-I E-I OOOOO!"
+~
+F
+You hear crowds cheering and singing nearby.
+~
+#7522
+dwarf cleric~
+a dwarven cleric~
+A dwarven cleric stands here.
+~
+He looks like someone has been using him for target practice.  Like a
+swiss cheese...
+~
+5 32768 0 A 0
+7 14 15 40 1d1+5
+-1 1400 2000 2
+7 7 1
+P
+generic_cleric
+#7523
+minotaur~
+a minotaur~
+A minotaur stands here, snorting.
+~
+A large man with the head of a bull.  Not the type you want to mess with.
+~
+37 32768 -200 A 0
+5 16 16 20 1d1+3
+-1 1000 500 32
+7 7 1
+P
+generic_warrior
+#7524
+child toddler carnival~
+a toddler~
+A young toddler is crawling around here, looking for something to chew on.
+~
+This kid is drooling as he crawls around
+~
+174 32768 -375 A 0
+8 13 14 52 1d1+5
+60 3000
+7 7 1
+#7525
+horse carnival~
+a horse~
+A horse stands here quietly.
+~
+The horse doesn't look very lively.
+~
+2097344 0 -200 A 0
+4 16 17 13 1d1+3
+-1 40 400 14
+7 7 0
+#7526
+kid thief carnival
+~
+a skinny kid~
+A skinny kid wanders around.
+~
+This small child sees you looking at him and quickly looks away.
+~
+197 0 100 A 0
+5 16 16 20 1d1+3
+1000 500
+7 7 1
+P
+generic_thief
+#7527
+stallion horse carnival~
+a large stallion~
+A large stallion runs freely in the tall grass.
+~
+It is a magnificent beast. It would make a fine steed, if you could only ride.
+~
+2097154 0 0 A 0
+9 12 13 65 1d1+6
+-1 0 4000 14
+7 7 1
+#7528
+lost kid carnival~
+a crying child~
+A child is here, crying for his mommy.
+~
+A small child; he is holding a pudding pop, but is lost.  Can you help him
+find his mommy?
+~
+64 0 155 A 0
+1 19 20 1 1d1+1
+200 100
+7 7 1
+#7529
+fire eater carnival man~
+a fire eater~
+A strange man stands here holding a torch.
+~
+You see a man with a strange clint in his eye.  He appears to be a bit
+mentally unstable.  And the fact that he eats fire seems to confirm that.
+~
+2 0 0 A 1
+10 12 12 80 2D2+4
+1204 12000
+7 7 4 1 0 0
+#7530
+knife thrower carnival man~
+a man holding a thin knife~
+A man stands here tossing a knife at a board.
+~
+You see a thin man with bulging arms.  He looks at you as you enter the
+tent and asks you if you trust him with your life?
+~
+2 0 0 A 1
+12 20 20 85 2d2+4
+1432 15000
+7 7 1
+#7531
+knife target carnival girl woman~
+the knife throwers target~
+A young woman stands against a board.
+~
+You look at a young woman.  She looks vaguely like the knife throwere and
+you wonder if she's his daughter.
+~
+2 0 0 A 2
+7 10 10 55 2d2
+400 5000
+7 7 2
+#7532
+merchant carnival man~
+a scruffy looking merchant~
+A scruffy looking merchant trys to hawk you his wares.
+~
+You look at a short stocky man.  He's carrying around a box of junk
+trying to sell some of it.
+~
+68 0 0 A 1
+10 10 10 80 2d3
+1569 10000
+7 7 1
+#OBJECTS
+#7500
+mandolin~
+a mandolin~
+A well made mandolin lies here
+~
+~
+25 16 16385 0
+2 0 0 0
+7 100 0
+#7501
+dagger throw~
+a dagger of throwing~
+A small dagger lays almost hidden on the ground.
+~
+~
+5 0 49153 0
+0 3 9 1
+5 9000 6000
+L
+10
 #ROOMS
 #7500
 In Front of a Medieval Carnival~
@@ -879,712 +1432,158 @@ D3
 ~
 0 -1 7505
 S
-#MOBILES
-#7500
-carnival worker~
-a carnival worker~
-A carnival worker stands here, looking rather bored.
-~
-The carnival worker looks like he has travelled many roads.  He looks
-as if he hasn't had a bath in quite awhile.  You spot flies buzzing
-around his head.
-~
-64 0 100 A 0
-8 13 13 8d8+19 1d8+4
-1000 500
-7 7 1
-#7501
-carnival visitor~
-a carnival visitor~
-A carnival visitor is here excitedly eyeing the sights.
-~
-This person is very excited that the carnival has finally arrived.  The
-gleam in his eye shows you that he is having a good time.
-~
-192 0 100 A 0
-3 17 18 8 1d1+2
-600 300
-7 7 1
-#7502
-kid child carnival~
-an excited child~
-A child is running around looking very excited.
-~
-This child looks the most excited of any that the carnival has finally
-arrived.  So excited that you noticed the wet spot in his pants.
-~
-192 0 200 A 0
-1 19 20 1 1d1+1
-10 100
-7 7 1
-#7503
-jorge musician carnival~
-Jorge the musician~
-Jorge the musician is rocking the house on his mandolin.
-~
-Jorge the Musician is legendary for his music abilities.  With hair
-flowing in the wind and women pulling uncontrollably at his body, he
-looks like the ultimate musician.
-~
-2 0 0 L 1
-10 12 12 80 2d2+6
-2000 5000
-7 7 1
-Jorge the musician sings "Old McDonald had a farm!"
-~
-You hear singing nearby that sounds familiar.
-~
-S
-Jorge the musician sings "Old McDonald had a farm!"
-~
-F
-You hear singing nearby that sounds familiar.
-~
-#7504
-fan carnival chick~
-a music fan~
-A fan of Jorge's stands here, excitedly awaiting an autograph.
-~
-This fan is so overwhelmed by Jorge's presence, you can tell that she
-would do anything for an autograph.  She's banging her head to the music!
-~
-130 0 100 L 1
-3 17 18 8 1d1+2
-600 300
-7 7 2
-Jorge's fan sings "E-I E-I OOOOOOO!"
-~
-You hear crowds cheering and singing nearby.
-~
-S
-Jorge's fan sings "E-I E-I OOOOOOO!"
-~
-F
-You hear crowds cheering and singing nearby.
-~
-#7505
-hungry slob carnival~
-a hungry slob~
-A hungry slob stands here with food running down his chin.
-~
-This hungry slob is ravenously eating all the carnival food he can get
-his grubby hands on.  He's spending his money like there's no tomorrow!
-~
-130 0 50 A 0
-5 16 16 20 1d1+3
-1000 500
-7 7 1
-#7506
-willy cook chef carnival~
-Willy the cook~
-Willy the cook is sweating profusely as he cooks his greasy foods.
-~
-Willy the cook is slapping together an unknown substance.  You notice
-him drop a meat patty on the ground.  He dusts it off, throws it on the
-grill, coughs up a lung, and starts cooking furiously.
-~
-2 0 0 L 1
-8 13 14 52 1d1+5
-1600 3000
-7 7 1
-Willy the cook says "Feed it to you! Feed it to you! YUM! YUM!"
-~
-You hear the sound of grease frying nearby.
-~
-S
-Willy the cook says "Feed it to you! Feed it to you! YUM! YUM!"
-~
-F
-You hear the sound of grease frying nearby.
-~
-#7507
-reflection you carnival~
-a reflection of you~
-A reflection sneers at you from inside the mirror.
-~
-It looks just like YOU!  Damn, you're ugly!
-~
-2 0 -100 A 0
-6 15 16 29 1d1+4
--1 0 1000 18
-7 7 1
-#7508
-bertha fat lady carnival~
-Bertha the fat lady~
-Bertha the fat lady stands here with boards creaking beneath her.
-~
-You are astounded by the weight of Bertha.  The carnival must spend a
-large share of it's profits just to keep her fed!
-~
-130 0 500 L 1
-6 15 16 29 1d1+4
-1200 1000
-7 7 2
-Bertha the fat lady says "Did you bring me a hot dog, big boy?!"
-~
-The earth trembles beneath your feet!  There must be someone huge nearby.
-~
-S
-Bertha the fat lady says "Did you bring me a hot dog, big boy?!"
-~
-F
-The earth trembles beneath your feet!  There must be someone huge nearby.
-~
-#7509
-fat man billy carnival~
-Billy the fat man~
-Billy the fat man stands here causing a shift in the gravitational pull.
-~
-Holy Crap!  Billy is even fatter than his wife Bertha!  He is hoping that
-if you give him some food Bertha won't notice!
-~
-130 0 100 L 1
-7 14 15 40 1d1+5
-1400 2000
-7 7 1
-Billy the fat man says "I'll trade Bertha for a heroes feast!"
-~
-The earth trembles beneath your feet!  There must be someone huge nearby.
-~
-S
-Billy the fat man says "I'll trade Bertha for a heroes feast!"
-~
-F
-The earth trembles beneath your feet!  There must be someone huge nearby.
-~
-#7510
-deformed dwarf carnival~
-the deformed dwarf~
-A deformed dwarf hides his head in shame.
-~
-This a severely deformed dwarf.  You start to feel sorry for him, but
-then you notice his third arm and realize that it could be very handy
-in combat!
-~
-194 32768 0 A 2
-6 15 16 29 1d1+4
--1 1200 1000 2
-7 7 1
-#7511
-odd goat unicorn carnival~
-the fake unicorn~
-A unicorn is here, but it resembles a goat with a horn tied to its head.
-~
-It's supposed to be a unicorn, or at least that's what the carnival
-worker told you.
-~
-130 0 100 A 0
-3 17 18 8 1d1+2
--1 0 300 14
-7 7 1
-#7512
-odd animal carnival~
-the odd animal~
-An odd animal is crawling around here.
-~
-It looks like a piece of meat crawling around in the dirt.  You have no
-idea what kind of animal this is.  You probably shouldn't even ask!
-~
-130 0 0 A 0
-3 17 18 8 1d1+2
--1 0 300 13
-7 7 0
-#7513
-half breed freak carnival~
-the half-breed~
-The half-breed stands here, half something or other.
-~
-This is one of the famous half-breeds of the carnival.  It looks like it
-could be the offspring of one of the carnival workers.
-~
-130 0 -100 A 0
-5 16 16 20 1d1+3
--1 1000 500 44
-7 7 0
-#7514
-jester carnival~
-the carnival jester~
-The jester is here telling jokes.
-~
-The jester is here, think he is very humorous.  But many people in the
-audience don't feel the same.
-~
-130 0 100 L 1
-5 16 16 20 1d1+3
-1000 500
-7 7 1
-The jester tells a stupid joke and falls to the floor laughing.
-~
-You hear laughter nearby.
-~
-S
-The jester tells a stupid joke and falls to the floor laughing.
-~
-F
-You hear laughter nearby.
-~
-#7515
-clown carnival~
-the carnival clown~
-The clown stands here telling jokes and smoking on a cigarette.
-~
-This clown looks like your typical Bozo.
-~
-130 0 100 L 1
-5 16 16 20 1d1+3
-1000 500
-7 7 1
-The clown hits himself in the face with a pie and falls down laughing.
-~
-You hear the faint sound of a SPLAT!
-~
-S
-The clown hits himself in the face with a pie and falls down laughing.
-~
-F
-You hear the faint sound of a SPLAT!
-~
-#7516
-knight carnival~
-the knight~
-A knight rides on a horse, sneering at you.
-~
-This knight looks rather valiant.  He is here to test his strength
-against the other competitors.
-~
-194 0 -300 L 1
-15 6 6 15d8+123 2d8+6
-1400 15000
-7 7 1
-The knight sneers at you and says "You call yourself competition?
-~
-You hear the sounds of lances clashing together.
-~
-S
-The knight sneers at you and says "You call yourself competition?
-~
-F
-You hear the sounds of lances clashing together.
-~
-#7517
-spectator carnival~
-a spectator~
-A spectator is here cheering loudly.
-~
-The spectator cheers at the top of his lungs sounding very blood-thirsty.
-~
-130 0 100 L 1
-4 16 17 13 1d1+3
-800 400
-7 7 1
-The spectator cheers at the sight of blood!
-~
-You hear cheering nearby.
-~
-S
-The spectator cheers at the sight of blood!
-~
-F
-You hear cheering nearby.
-~
-#7518
-presto copperfield magician carnival~
-Presto Copperfield the magician~
-Presto Copperfield the magician urges you to join him on stage.
-~
-This is Presto Copperfield the magician legendary for his magical feats.
-He once even made the Temple of Midgaard disappear!  All of his relatives
-are talented in the field of magic.
-~
-2 0 300 L 1
-10 12 12 80 2d2+6
-2000 5000
-7 7 1
-Presto says "Step right up on stage, I won't hurt you!"
-~
-You hear someone say "Presto Chango Abra Kazulu" nearby.
-~
-S
-Presto says "Step right up on stage, I won't hurt you!"
-~
-F
-You hear someone say "Presto Chango Abra Kazulu" nearby.
-~
-#7519
-assistant carnival~
-the voluptuous assistant~
-Presto's beautiful assistant stands here, assisting.
-~
-As you look at Presto's gorgeous assistant, you notice a rise in your
-armor.  Her deep blue eyes captivate you.
-~
-130 0 100 L 1
-4 16 17 13 1d1+3
-800 400
-7 7 2
-The assistant looks at you and says "Hey, you're kind of cute!"
-~
-You hear giggling nearby.
-~
-S
-The assistant looks at you and says "Hey, you're kind of cute!"
-~
-F
-You hear giggling nearby.
-~
-#7520
-strong man carnival~
-the strong man~
-The strong man stands here lifting heavy objects.
-~
-This guy is obviously a distant relative to Hercules.  His muscles bulge
-in anticipation of lifting another heavy object and you hope he doesn't
-want to lift you!
-~
-64 0 0 L 1
-10 12 12 80 2d2+6
-2000 5000
-7 7 1
-The strong man looks at you and says "I'm here to pump... YOU UP!"
-~
-You hear the sound of weights crashing to the ground nearby.
-~
-S
-The strong man looks at you and says "I'm here to pump... YOU UP!"
-~
-F
-You hear the sound of weights crashing to the ground nearby.
-~
-#7521
-fan two carnival chick~
-a music fan~
-A fan of Jorge's stands here, excitedly awaiting an autograph.
-~
-This fan is so overwhelmed by Jorge's presence, you can tell that she
-would do anything for an autograph.  She's banging her head to the music!
-~
-2 0 0 L 1
-3 17 18 8 1d1+2
-600 300
-7 7 2
-Jorge's fan sings "And on his farm he had a pig!  E-I E-I OOOOO!"
-~
-You hear crowds cheering and singing nearby.
-~
-S
-Jorge's fan sings "And on his farm he had a pig!  E-I E-I OOOOO!"
-~
-F
-You hear crowds cheering and singing nearby.
-~
-#7522
-dwarf cleric~
-a dwarven cleric~
-A dwarven cleric stands here.
-~
-He looks like someone has been using him for target practice.  Like a
-swiss cheese...
-~
-5 32768 0 A 0
-7 14 15 40 1d1+5
--1 1400 2000 2
-7 7 1
-P
-generic_cleric
-#7523
-minotaur~
-a minotaur~
-A minotaur stands here, snorting.
-~
-A large man with the head of a bull.  Not the type you want to mess with.
-~
-37 32768 -200 A 0
-5 16 16 20 1d1+3
--1 1000 500 32
-7 7 1
-P
-generic_warrior
-#7524
-child toddler carnival~
-a toddler~
-A young toddler is crawling around here, looking for something to chew on.
-~
-This kid is drooling as he crawls around
-~
-174 32768 -375 A 0
-8 13 14 52 1d1+5
-60 3000
-7 7 1
-#7525
-horse carnival~
-a horse~
-A horse stands here quietly.
-~
-The horse doesn't look very lively.
-~
-2097344 0 -200 A 0
-4 16 17 13 1d1+3
--1 40 400 14
-7 7 0
-#7526
-kid thief carnival
-~
-a skinny kid~
-A skinny kid wanders around.
-~
-This small child sees you looking at him and quickly looks away.
-~
-197 0 100 A 0
-5 16 16 20 1d1+3
-1000 500
-7 7 1
-P
-generic_thief
-#7527
-stallion horse carnival~
-a large stallion~
-A large stallion runs freely in the tall grass.
-~
-It is a magnificent beast. It would make a fine steed, if you could only ride.
-~
-2097154 0 0 A 0
-9 12 13 65 1d1+6
--1 0 4000 14
-7 7 1
-#7528
-lost kid carnival~
-a crying child~
-A child is here, crying for his mommy.
-~
-A small child; he is holding a pudding pop, but is lost.  Can you help him
-find his mommy?
-~
-64 0 155 A 0
-1 19 20 1 1d1+1
-200 100
-7 7 1
-#7529
-fire eater carnival man~
-a fire eater~
-A strange man stands here holding a torch.
-~
-You see a man with a strange clint in his eye.  He appears to be a bit
-mentally unstable.  And the fact that he eats fire seems to confirm that.
-~
-2 0 0 A 1
-10 12 12 80 2D2+4
-1204 12000
-7 7 4 1 0 0
-#7530
-knife thrower carnival man~
-a man holding a thin knife~
-A man stands here tossing a knife at a board.
-~
-You see a thin man with bulging arms.  He looks at you as you enter the
-tent and asks you if you trust him with your life?
-~
-2 0 0 A 1
-12 20 20 85 2d2+4
-1432 15000
-7 7 1
-#7531
-knife target carnival girl woman~
-the knife throwers target~
-A young woman stands against a board.
-~
-You look at a young woman.  She looks vaguely like the knife throwere and
-you wonder if she's his daughter.
-~
-2 0 0 A 2
-7 10 10 55 2d2
-400 5000
-7 7 2
-#7532
-merchant carnival man~
-a scruffy looking merchant~
-A scruffy looking merchant trys to hawk you his wares.
-~
-You look at a short stocky man.  He's carrying around a box of junk
-trying to sell some of it.
-~
-68 0 0 A 1
-10 10 10 80 2d3
-1569 10000
-7 7 1
-#OBJECTS
-#7500
-mandolin~
-a mandolin~
-A well made mandolin lies here
-~
-~
-25 16 16385 0
-2 0 0 0
-7 100 0
-#7501
-dagger throw~
-a dagger of throwing~
-A small dagger lays almost hidden on the ground.
-~
-~
-5 0 49153 0
-0 2 9 1
-5 9000 6000
-L
-10
 #ZONE
 #50
 Carnival~
 7549 30 2
-M 0 7502 20 7500           ;An excited child
-M 0 7501 35 7500           ;A carnival visitor
-M 0 7500 15 7500           ; A carnival worker
-M 0 7502 20 7500           ; An excited child
-M 0 7501 35 7501           ; A carnival visitor
-M 0 7501 35 7501           ; A carnival visitor
-M 0 7500 15 7501           ; A carnival worker
-M 0 7524 9 7501           ; A toddler
-M 0 7501 35 7502           ; A carnival visitor
-M 0 7528 3 7502          ; A crying child
-M 0 7502 20 7502           ; An excited child
-M 0 7501 35 7502           ; A carnival visitor
-M 0 7504 2 7502            ; The music fan
-M 0 7521 2 7502            ; The music fan
-M 0 7503 1 7502            ; Jorge the Musician
-E 1 7500 99 17	           ; a mandolin
-M 0 7501 35 7503           ; A carnival visitor
-M 0 7500 15 7503           ; A carnival worker
-M 0 7502 20 7503           ; An excited child
-M 0 7505 3 7503            ; A hungry slob
-M 0 7505 3 7503            ; A hungry slob
-M 0 7505 3 7503            ; A hungry slob
-M 0 7506 1 7503            ; Willy the Cook
-M 0 7522 2 7504            ; A dwarves cleric
-M 0 7502 20 7504           ; An excited child
-M 0 7500 15 7504           ; A carnival worker
-M 0 7526 4 7504           ; the skinny kid
-M 0 7524 9 7504           ; a toddler
-M 0 7524 9 7504           ; a toddler
-M 0 7501 35 7505          ; A carnival visitor
-M 0 7500 15 7505          ; A carnival worker
-M 0 7502 20 7505          ; An excited child
-M 0 7501 35 7506          ; A carnival visitor
-M 0 7523 3 7506           ; A minotaur
-M 0 7500 15 7506          ; A carnival worker
-M 0 7507 20 7506          ; A reflection of you
-M 0 7507 20 7506          ; A reflection of you
-M 0 7502 20 7507          ; An excited child
-M 0 7500 15 7507          ; A carnival worker
-M 0 7507 20 7507          ; A reflection of you
-M 0 7507 20 7507          ; A reflection of you
-M 0 7500 15 7508          ; A carnival worker
-M 0 7500 3 7531          ; A carnival worker
-M 0 7500 3 7532           ; A carnival worker
-M 0 7507 30 7531          ; A reflection of you
-M 0 7507 30 7531          ; A reflection of you
-M 0 7507 30 7531          ; A reflection of you
-M 0 7507 30 7532          ; A reflection of you
-M 0 7507 30 7532          ; A reflection of you
-M 0 7507 30 7533          ; A reflection of you
-M 0 7507 30 7533          ; A reflection of you
-M 0 7507 30 7534          ; A reflection of you
-M 0 7507 30 7534          ; A reflection of you
-M 0 7507 30 7508          ; A reflection of you
-M 0 7507 30 7508          ; A reflection of you
-M 0 7507 30 7538          ; A reflection of you
-M 0 7507 30 7538          ; A reflection of you
-M 0 7507 30 7539          ; A reflection of you
-M 0 7507 30 7539          ; A reflection of you
-M 0 7507 30 7540          ; A reflection of you
-M 0 7507 30 7540          ; A reflection of you
-M 0 7507 30 7541          ; A reflection of you
-M 0 7507 30 7541          ; A reflection of you
-M 0 7507 30 7542          ; A reflection of you
-M 0 7507 30 7542          ; A reflection of you
-M 0 7507 30 7543          ; A reflection of you
-M 0 7507 30 7543          ; A reflection of you
-M 0 7507 30 7544          ; A reflection of you
-M 0 7507 30 7544          ; A reflection of you
-M 0 7507 30 7545          ; A reflection of you
-M 0 7507 30 7545          ; A reflection of you
-M 0 7520 1 7509           ; The strong man
-M 0 7502 20 7509          ; An excited child
-M 0 7500 15 7510          ; A carnival worker
-M 0 7502 20 7510          ; An excited child
-M 0 7500 15 7511          ; A carnival worker
-M 0 7501 35 7511          ; A carnival visitor
-M 0 7508 1 7511           ; Berth the Fat Lady
-M 0 7509 1 7511           ; Billy the Fat Man
-M 0 7510 3 7512           ; The deformed dwarf
-M 0 7510 3 7512           ; The deformed dwarf
-M 0 7502 20 7513          ; An excited child
-M 0 7512 3 7513           ; The odd animal
-M 0 7512 3 7513           ; The odd animal
-M 0 7511 2 7513           ; The fake unicorn
-M 0 7511 2 7513           ; The fake unicorn
-M 0 7513 4 7514           ; The half-breed
-M 0 7513 4 7514           ; The half-breed
-M 0 7513 4 7514           ; The half-breed
-M 0 7502 20 7515          ; An excited child
-M 0 7501 35 7515          ; A carnival visitor
-M 0 7516 15 7517          ; The knight
-M 0 7516 15 7517          ; The knight
-M 0 7501 35 7518          ; A carnival visitor
-M 0 7525 7 7518           ; a horse
-M 0 7516 15 7518          ; The knight
-M 0 7516 15 7518          ; The knight
-M 0 7516 15 7519          ; The knight
-M 0 7516 15 7519          ; The knight
-M 0 7502 20 7520          ; An excited child
-M 0 7501 35 7520          ; A carnival visitor
-M 0 7500 15 7520          ; A carnival worker
-M 0 7517 30 7520          ; The spectator
-M 0 7517 30 7520          ; The spectator
-M 0 7517 30 7520          ; The spectator
-M 0 7500 15 7521          ; A carnival worker
-M 0 7501 35 7521          ; A carnival visitor
-M 0 7517 30 7521          ; The spectator
-M 0 7517 30 7521          ; The spectator
-M 0 7517 30 7521          ; The spectator
-M 0 7516 15 7522          ; The knight
-M 0 7516 15 7522          ; The knight
-M 0 7516 15 7522          ; The knight
-M 0 7501 35 7523          ; A carnival visitor
-M 0 7527 2 7523           ; a large stallion
-M 0 7516 15 7523          ; The knight
-M 0 7525 7 7523           ; a horse
-M 0 7525 7 7523           ; a horse
-M 0 7528 3 7524           ; A crying child
-M 0 7501 35 7524          ; A carnival visitor
-M 0 7500 15 7524          ; A carnival worker
-M 0 7514 3 7525           ; The carnival jester
-M 0 7514 3 7525           ; The carnival jester
-M 0 7501 35 7526          ; A carnival visitor
-M 0 7502 20 7526          ; An excited child
-M 0 7501 35 7526          ; A carnival visitor
-M 0 7515 3 7526           ; The clown carnival
-M 0 7515 3 7526           ; The clown carnival
-M 0 7501 35 7527          ; A carnival visitor
-M 0 7502 20 7527          ; An excited child
-M 0 7518 1 7527           ; Presto Copperfield the Magician
-M 0 7501 35 7528          ; A carnival visitor
-M 0 7519 2 7529           ; The voluptuous assistant
-M 0 7519 2 7529           ; The voluptuous assistant
-M 0 7500 15 7530          ; A carnival worker
-M 0 7501 35 7530          ; A carnival visitor
-M 0 7529 1 7536           ; a fireeater
-M 0 7500 35 7536          ; a worker
-M 0 7501 40 7536          ; a visitor
-M 0 7517 40 7536          ; a spectator
-M 0 7517 40 7536          ; a spectator
-M 0 7530 1 7537           ; a knife thrower
-E 1 7501 100 16		  ; wield the throwing knife
-M 0 7531 5 7537           ; a knife throwers' target
-M 0 7531 5 7537           ; a knife thrower's target
-M 0 7532 10 7535          ; a merchant
-M 0 7532 10 7500          ; a merchant
-M 0 7532 10 7543          ; a merchant
-M 0 7532 10 7531          ; a merchant
-M 0 7532 10 7524          ; a merchant
+M 0     7502     20     7500    ;An excited child
+M 0     7501     35     7500    ;A carnival visitor
+M 0     7500     15     7500    ; A carnival worker
+M 0     7502     20     7500    ; An excited child
+M 0     7501     35     7501    ; A carnival visitor
+M 0     7501     35     7501    ; A carnival visitor
+M 0     7500     15     7501    ; A carnival worker
+M 0     7524     9     7501    ; A toddler
+M 0     7501     35     7502    ; A carnival visitor
+M 0     7528     3     7502    ; A crying child
+M 0     7502     20     7502    ; An excited child
+M 0     7501     35     7502    ; A carnival visitor
+M 0     7504     2     7502    ; The music fan
+M 0     7521     2     7502    ; The music fan
+M 0     7503     1     7502    ; Jorge the Musician
+E 1     7500     99     17    ; a mandolin
+M 0     7501     35     7503    ; A carnival visitor
+M 0     7500     15     7503    ; A carnival worker
+M 0     7502     20     7503    ; An excited child
+M 0     7505     3     7503    ; A hungry slob
+M 0     7505     3     7503    ; A hungry slob
+M 0     7505     3     7503    ; A hungry slob
+M 0     7506     1     7503    ; Willy the Cook
+M 0     7522     2     7504    ; A dwarves cleric
+M 0     7502     20     7504    ; An excited child
+M 0     7500     15     7504    ; A carnival worker
+M 0     7526     4     7504    ; the skinny kid
+M 0     7524     9     7504    ; a toddler
+M 0     7524     9     7504    ; a toddler
+M 0     7501     35     7505    ; A carnival visitor
+M 0     7500     15     7505    ; A carnival worker
+M 0     7502     20     7505    ; An excited child
+M 0     7501     35     7506    ; A carnival visitor
+M 0     7523     3     7506    ; A minotaur
+M 0     7500     15     7506    ; A carnival worker
+M 0     7507     20     7506    ; A reflection of you
+M 0     7507     20     7506    ; A reflection of you
+M 0     7502     20     7507    ; An excited child
+M 0     7500     15     7507    ; A carnival worker
+M 0     7507     20     7507    ; A reflection of you
+M 0     7507     20     7507    ; A reflection of you
+M 0     7500     15     7508    ; A carnival worker
+M 0     7500     3     7531    ; A carnival worker
+M 0     7500     3     7532    ; A carnival worker
+M 0     7507     30     7531    ; A reflection of you
+M 0     7507     30     7531    ; A reflection of you
+M 0     7507     30     7531    ; A reflection of you
+M 0     7507     30     7532    ; A reflection of you
+M 0     7507     30     7532    ; A reflection of you
+M 0     7507     30     7533    ; A reflection of you
+M 0     7507     30     7533    ; A reflection of you
+M 0     7507     30     7534    ; A reflection of you
+M 0     7507     30     7534    ; A reflection of you
+M 0     7507     30     7508    ; A reflection of you
+M 0     7507     30     7508    ; A reflection of you
+M 0     7507     30     7538    ; A reflection of you
+M 0     7507     30     7538    ; A reflection of you
+M 0     7507     30     7539    ; A reflection of you
+M 0     7507     30     7539    ; A reflection of you
+M 0     7507     30     7540    ; A reflection of you
+M 0     7507     30     7540    ; A reflection of you
+M 0     7507     30     7541    ; A reflection of you
+M 0     7507     30     7541    ; A reflection of you
+M 0     7507     30     7542    ; A reflection of you
+M 0     7507     30     7542    ; A reflection of you
+M 0     7507     30     7543    ; A reflection of you
+M 0     7507     30     7543    ; A reflection of you
+M 0     7507     30     7544    ; A reflection of you
+M 0     7507     30     7544    ; A reflection of you
+M 0     7507     30     7545    ; A reflection of you
+M 0     7507     30     7545    ; A reflection of you
+M 0     7520     1     7509    ; The strong man
+M 0     7502     20     7509    ; An excited child
+M 0     7500     15     7510    ; A carnival worker
+M 0     7502     20     7510    ; An excited child
+M 0     7500     15     7511    ; A carnival worker
+M 0     7501     35     7511    ; A carnival visitor
+M 0     7508     1     7511    ; Berth the Fat Lady
+M 0     7509     1     7511    ; Billy the Fat Man
+M 0     7510     3     7512    ; The deformed dwarf
+M 0     7510     3     7512    ; The deformed dwarf
+M 0     7502     20     7513    ; An excited child
+M 0     7512     3     7513    ; The odd animal
+M 0     7512     3     7513    ; The odd animal
+M 0     7511     2     7513    ; The fake unicorn
+M 0     7511     2     7513    ; The fake unicorn
+M 0     7513     4     7514    ; The half-breed
+M 0     7513     4     7514    ; The half-breed
+M 0     7513     4     7514    ; The half-breed
+M 0     7502     20     7515    ; An excited child
+M 0     7501     35     7515    ; A carnival visitor
+M 0     7516     15     7517    ; The knight
+M 0     7516     15     7517    ; The knight
+M 0     7501     35     7518    ; A carnival visitor
+M 0     7525     7     7518    ; a horse
+M 0     7516     15     7518    ; The knight
+M 0     7516     15     7518    ; The knight
+M 0     7516     15     7519    ; The knight
+M 0     7516     15     7519    ; The knight
+M 0     7502     20     7520    ; An excited child
+M 0     7501     35     7520    ; A carnival visitor
+M 0     7500     15     7520    ; A carnival worker
+M 0     7517     30     7520    ; The spectator
+M 0     7517     30     7520    ; The spectator
+M 0     7517     30     7520    ; The spectator
+M 0     7500     15     7521    ; A carnival worker
+M 0     7501     35     7521    ; A carnival visitor
+M 0     7517     30     7521    ; The spectator
+M 0     7517     30     7521    ; The spectator
+M 0     7517     30     7521    ; The spectator
+M 0     7516     15     7522    ; The knight
+M 0     7516     15     7522    ; The knight
+M 0     7516     15     7522    ; The knight
+M 0     7501     35     7523    ; A carnival visitor
+M 0     7527     2     7523    ; a large stallion
+M 0     7516     15     7523    ; The knight
+M 0     7525     7     7523    ; a horse
+M 0     7525     7     7523    ; a horse
+M 0     7528     3     7524    ; A crying child
+M 0     7501     35     7524    ; A carnival visitor
+M 0     7500     15     7524    ; A carnival worker
+M 0     7514     3     7525    ; The carnival jester
+M 0     7514     3     7525    ; The carnival jester
+M 0     7501     35     7526    ; A carnival visitor
+M 0     7502     20     7526    ; An excited child
+M 0     7501     35     7526    ; A carnival visitor
+M 0     7515     3     7526    ; The clown carnival
+M 0     7515     3     7526    ; The clown carnival
+M 0     7501     35     7527    ; A carnival visitor
+M 0     7502     20     7527    ; An excited child
+M 0     7518     1     7527    ; Presto Copperfield the Magician
+M 0     7501     35     7528    ; A carnival visitor
+M 0     7519     2     7529    ; The voluptuous assistant
+M 0     7519     2     7529    ; The voluptuous assistant
+M 0     7500     15     7530    ; A carnival worker
+M 0     7501     35     7530    ; A carnival visitor
+M 0     7529     1     7536    ; a fireeater
+M 0     7500     35     7536    ; a worker
+M 0     7501     40     7536    ; a visitor
+M 0     7517     40     7536    ; a spectator
+M 0     7517     40     7536    ; a spectator
+M 0     7530     1     7537    ; a knife thrower
+E 1     7501     100     16    ; wield the throwing knife
+M 0     7531     5     7537    ; a knife throwers' target
+M 0     7531     5     7537    ; a knife thrower's target
+M 0     7532     10     7535    ; a merchant
+M 0     7532     10     7500    ; a merchant
+M 0     7532     10     7543    ; a merchant
+M 0     7532     10     7531    ; a merchant
+M 0     7532     10     7524    ; a merchant
 S
-#SHOPS

@@ -1,3 +1,197 @@
+#MOBILES
+#2100
+nomad leader~
+the nomad leader~
+The nomad leader sits silently in prayer.
+~
+He is clad in silk robes lined with gold thread.  At his side is a large,
+engraved cutlass. He has an especially haughty air about him.
+~
+130 0 950 A 0
+15 8 8 180 2d2+9
+3000 30000
+6 6 1
+#2101
+nomad commander~
+the nomad commander~
+The nomad commander stands here staring suspiciously at you.
+~
+This is the nomad leader's second in command. His clothes are richly
+woven of silk and gold thread. A nasty cutlass hangs at his side.
+~
+3 0 900 A 0
+15 8 8 180 2d2+9
+3000 30000
+8 8 1
+P
+generic_warrior
+#2102
+nomad warrior~
+the nomad warrior~
+A proud nomad warrior stands here.
+~
+He looks quite strong and able.
+~
+3 0 700 A 0
+10 12 12 80 2d2+6
+2000 5000
+8 8 1
+P
+generic_warrior
+#2103
+slave young~
+the slave~
+A young slave sits here staring at you with pleading eyes.
+~
+He looks quite pathetic.
+~
+130 0 1000 A 0
+5 16 16 20 1d1+3
+10 500
+5 5 1
+#2104
+camel rabid~
+the rabid camel~
+A very dangerous rabid camel snorts at you.
+~
+Don't mess with this animal.
+~
+34 0 0 A 0
+5 16 16 20 1d1+3
+-1 0 500 14
+8 8 1
+#OBJECTS
+#2100
+banded mail suit~
+a glowing suit of banded mail~
+A glowing suit of banded mail lies on the ground.
+~
+~
+9 65 9 73
+6 6 0 0
+0 30000 20001
+A
+17 -30
+A
+24 -2
+#2101
+halberd~
+the halberd~
+A mighty halberd lies against the wall.
+~
+slash~
+5 320 8193 0
+0 1 12 3
+15 9000 5600
+A
+40 3
+#2102
+basket~
+a small wicker basket~
+A small wicker basket sits on the ground.
+~
+~
+15 0 1 0
+100 5 -1 0
+50 5000 500
+#2103
+basket~
+a small wicker basket~
+A small wicker basket sits on the ground.
+~
+~
+15 0 1 0
+100 5 -1 0
+5 500 50
+#2104
+basket~
+a small wicker basket~
+A small wicker basket sits on the ground.
+~
+~
+15 0 1 0
+100 5 -1 0
+5 500 50
+#2105
+basket~
+a small wicker basket~
+A small wicker basket sits on the ground.
+~
+~
+15 0 0 0
+100 5 -1 0
+5 500 50
+#2106
+rope~
+a coil of rope~
+A long coil of rope lies on the ground.
+~
+~
+12 0 1 0
+0 0 0 0
+12 150 45
+#2107
+stakes~
+a bunch of stakes~
+A small bundle of stakes lies here.
+~
+~
+12 0 1 0
+0 0 0 0
+6 250 30
+#2108
+map~
+an old, tattered map~
+An old, tattered, and much faded map lies here.
+~
+~
+12 0 1 0
+0 0 0 0
+1 100 20
+#2109
+turban~
+a thick padded turban~
+A thick, padded turban lies here.
+~
+~
+9 192 17 0
+5 5 0 0
+15 400 120
+#2110
+sabre~
+a long, curved sabre~
+A long, curved sabre stands upright in the ground.
+~
+slash~
+5 0 8193 536870912
+0 1 8 3
+7 4000 2300
+A
+18 2
+A
+19 2
+#2111
+scimitar~
+a curved scimitar~
+A curved scimitar lies at your feet.
+~
+slash~
+5 0 8193 536870912
+0 1 7 3
+6 2000 500
+A
+18 1
+A
+19 1
+#2112
+cutlass~
+a long, pointed cutlass~
+A long, pointed cutlass lies here.
+~
+slash~
+5 0 8193 536870912
+0 1 7 3
+5 200 30
 #ROOMS
 #2165
 A nomad camp~
@@ -101,225 +295,30 @@ You see the entrance to this tent.~
 ~
 0 0 2169
 S
-#MOBILES
-#2100
-nomad leader~
-the nomad leader~
-The nomad leader sits silently in prayer.
-~
-He is clad in silk robes lined with gold thread.  At his side is a large,
-engraved cutlass. He has an especially haughty air about him.
-~
-130 0 950 A 0
-15 8 8 180 2d2+9
-3000 30000
-6 6 1
-#2101
-nomad commander~
-the nomad commander~
-The nomad commander stands here staring suspiciously at you.
-~
-This is the nomad leader's second in command. His clothes are richly
-woven of silk and gold thread. A nasty cutlass hangs at his side.
-~
-3 0 900 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-P
-generic_warrior
-#2102
-nomad warrior~
-the nomad warrior~
-A proud nomad warrior stands here.
-~
-He looks quite strong and able.
-~
-3 0 700 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-P
-generic_warrior
-#2103
-slave young~
-the slave~
-A young slave sits here staring at you with pleading eyes.
-~
-He looks quite pathetic.
-~
-130 0 1000 A 0
-5 16 16 20 1d1+3
-10 500
-5 5 1
-#2104
-camel rabid~
-the rabid camel~
-A very dangerous rabid camel snorts at you.
-~
-Don't mess with this animal.
-~
-34 0 0 A 0
-5 16 16 20 1d1+3
--1 0 500 14
-8 8 1
-#OBJECTS
-#2100
-banded mail~
-a glowing suit of banded mail~
-A glowing suit of banded mail lies on the ground.
-~
-~
-9 65 9 73
-6 6 0 0
-0 30000 20001
-A
-17 -30
-A
-24 -2
-#2101
-halberd~
-the halberd~
-A mighty halberd lies against the wall.
-~
-slash~
-5 320 8193 0
-0 1 12 3
-15 9000 3000
-A
-40 3
-#2102
-basket~
-a small wicker basket~
-A small wicker basket sits on the ground.
-~
-~
-15 0 1 0
-100 5 -1 0
-50 5000 500
-#2103
-basket~
-a small wicker basket~
-A small wicker basket sits on the ground.
-~
-~
-15 0 1 0
-100 5 -1 0
-5 500 50
-#2104
-basket~
-a small wicker basket~
-A small wicker basket sits on the ground.
-~
-~
-15 0 1 0
-100 5 -1 0
-5 500 50
-#2105
-basket~
-a small wicker basket~
-A small wicker basket sits on the ground.
-~
-~
-15 0 0 0
-100 5 -1 0
-5 500 50
-#2106
-rope~
-a coil of rope~
-A long coil of rope lies on the ground.
-~
-~
-12 0 1 0
-0 0 0 0
-12 150 45
-#2107
-stakes~
-a bunch of stakes~
-A small bundle of stakes lies here.
-~
-~
-12 0 1 0
-0 0 0 0
-6 250 30
-#2108
-map~
-an old, tattered map~
-An old, tattered, and much faded map lies here.
-~
-~
-12 0 1 0
-0 0 0 0
-1 100 20
-#2109
-turban~
-a thick padded turban~
-A thick, padded turban lies here.
-~
-~
-9 192 17 0
-5 5 0 0
-15 400 120
-#2110
-sabre~
-a long, curved sabre~
-A long, curved sabre stands upright in the ground.
-~
-slash~
-5 0 8193 536870912
-0 1 8 3
-7 4000 1000
-A
-18 2
-A
-19 2
-#2111
-scimitar~
-a curved scimitar~
-A curved scimitar lies at your feet.
-~
-slash~
-5 0 8193 536870912
-0 1 7 3
-6 2000 500
-A
-18 1
-A
-19 1
-#2112
-cutlass~
-a long, pointed cutlass~
-A long, pointed cutlass lies here.
-~
-slash~
-5 0 8193 536870912
-0 1 7 3
-5 200 30
 #ZONE
 #855
 Desert Nomad Camp~
 2170 30 2
-M 0 2104 1 2167          Rabid Camel
-M 0 2100 1 2170          Nomad leader
-E 1 2110 0 16		(sabre)
-M 0 2101 1 2169          Nomad Comm.
-E 1 2111 0 16		(scimitar)
-M 0 2102 5 2168          Nomad Warriors
-E 1 2112 0 16		(cutlass)
-M 0 2103 10 2166         Slaves
-E 1 2100 0 5		(Bandedmail)
-E 2 2101 0 16		(Halberd)
-X 0 2102 2169
-O 0 2102 9 2169		basket in commanders tent
-P 1 2107 0 2102		stakes
-P 2 2106 0 2102		coil o' rope
-X 0 2103 2170
-O 0 2103 9 2170		1st basket leaders tent
-P 1 2109 0 2103		turban
-X 0 2104 2170
-O 0 2104 9 2170		2nd basket leaders tent
-X 0 2105 2170 
-O 0 2105 9 2170		3rd basket leaders tent
-P 1 2108 0 2105		tattered map
+M 0     2104     1     2167    Rabid Camel
+M 0     2100     1     2170    Nomad leader
+E 1     2110     0     16    (sabre)
+M 0     2101     1     2169    Nomad Comm.
+E 1     2111     0     16    (scimitar)
+M 0     2102     5     2168    Nomad Warriors
+E 1     2112     0     16    (cutlass)
+M 0     2103     10     2166    Slaves
+E 1     2100     0     5    (Bandedmail)
+E 2     2101     0     16    (Halberd)
+X 0     2102     2169
+O 0     2102     9     2169    basket in commanders tent
+P 1     2107     0     2102    stakes
+P 2     2106     0     2102    coil o' rope
+X 0     2103     2170
+O 0     2103     9     2170    1st basket leaders tent
+P 1     2109     0     2103    turban
+X 0     2104     2170
+O 0     2104     9     2170    2nd basket leaders tent
+X 0     2105     2170
+O 0     2105     9     2170    3rd basket leaders tent
+P 1     2108     0     2105    tattered map
 S
-#SHOPS

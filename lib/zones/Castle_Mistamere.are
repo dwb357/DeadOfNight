@@ -1,3 +1,251 @@
+#MOBILES
+#3450
+goblin humanoid~
+a goblin~
+A goblin is here, arguing over a few coins on the floor.
+~
+He looks scrawny, hungry perhaps?
+~
+38 32768 -500 A 0
+1 19 20 1 1d1+1
+-1 200 100 23
+8 8 1
+#3451
+trader man~
+a trader~
+You see a man lying on a bed peacefully.
+~
+Not much to look at really.
+~
+2 0 -100 A 0
+3 17 18 8 1d1+2
+-1 600 300 1
+4 5 1
+#3452
+stirge~
+a stirge~
+A stirge flies towards you at great speed and attacks!
+~
+It does NOT look happy about you being here.
+~
+34 2048 -700 A 0
+3 17 18 8 1d1+2
+-1 0 300 10
+8 8 1
+#3453
+kobold~
+a large kobold~
+A large, rust-brown kobold stands here, eyeing you suspiciously.
+~
+He doesn't know whether to trust you or not.
+~
+34 32768 -200 A 0
+5 16 16 20 1d1+3
+-1 1000 500 45
+8 8 1
+#3454
+wolf white~
+a huge white wolf~
+A huge white wolf jumps up and pounces on you!
+~
+It's drooling at you.. better not let it get what it wants, would ruin your
+whole day.
+~
+96 0 -1000 A 0
+4 16 17 13 1d1+3
+-1 0 400 13
+8 8 1
+#3455
+cleric evil priestess~
+the evil priestess~
+A priestess of Set kneels at the altar here.
+~
+She looks at you through blackened eyes.. you can tell she's been through
+a lot in her life.
+~
+35 0 -1000 A 0
+9 12 13 65 1d1+6
+1800 4000
+6 6 2
+P
+generic_cleric
+#3456
+beetle fire~
+the fire beetle~
+A huge beetle sits on a dusty carpet here.
+~
+Funny, he seems to be glowing.
+~
+34 0 -200 A 0
+1 19 20 1 1d1+1
+-1 0 100 9
+8 8 4 0 1 0
+#3457
+cobra spitting snake~
+a spitting cobra~
+A spitting cobra slithers out of a sack on the floor and attacks!
+~
+It's one nasty looking snake.
+~
+34 0 -200 A 0
+3 17 18 8 1d1+2
+-1 0 300 8
+8 8 1
+P
+snake
+#3458
+bandit man~
+the bandit~
+A bandit is here, eyeing you suspiciously.
+~
+He has obviously made this room a hideout, and doesn't like you intruding.
+~
+39 0 -750 A 0
+5 16 16 20 1d1+3
+1000 500
+8 8 1
+P
+generic_thief
+#3459
+bandit leader man~
+the bandit leader~
+The bandit leader is here, giving you an icy glare.
+~
+He has the bandits under his control and will do anything to get you out
+of here.
+~
+7 0 -750 A 0
+8 13 14 52 1d1+5
+1600 3000
+8 8 1
+P
+generic_thief
+#3460
+goblin~
+a wandering goblin~
+A goblin is here, wandering through the hallways.
+~
+Your typical smelly goblin.
+~
+64 32768 -500 A 0
+3 17 18 8 1d1+2
+-1 600 300 23
+8 8 1
+#OBJECTS
+#3450
+sword short~
+a short sword~
+There lies a short sword.
+~
+~
+5 0 8193 0
+0 1 6 11
+4 2432 1065
+A
+40 1
+#3451
+statue shepherd~
+the statue of a shepherd~
+A huge statue of a shepherd stands in the middle of the room.
+~
+~
+12 1 0 0
+0 0 0 0
+500 0 0
+E
+STATUE SHEPHERD~
+The statue of a shepherd says 'Beware of the trapdoor in the locked room...'
+~
+#3452
+a glowing gland~
+a glowing gland~
+There is something half covered in dirt here, its giving off light..
+~
+~
+1 0 81921 0
+0 0 168 0
+2 50 100
+#3453
+axe large~
+a large axe~
+A large axe lies on the ground here.
+~
+~
+5 64 8193 0
+0 1 10 3
+20 3000 3300
+A
+18 1
+A
+19 1
+#3454
+gem moonstone~
+a small moonstone~
+A moonstone lies at your feet, its white with a pale blue aura..
+~
+~
+8 0 1 0
+0 0 0 0
+1 500 500
+#3455
+gem jasper~
+a small jasper stone~
+A small stone has been set here, its pitch black with streaks of dark
+blue..
+~
+~
+8 0 1 0
+0 0 0 0
+1 1000 1000
+#3456
+altar large~
+a large altar of Set~
+An altar is here, above it on the wall is an invocation to Set
+~
+~
+15 0 0 0
+400 5 -1 0
+500 0 0
+#3457
+potion cure critic black~
+a small black vial~
+A small black vial stands here at your feet.
+~
+~
+10 0 1 0
+10 15 1 -1
+2 1362 900
+#3458
+sword short~
+a short sword~
+There is a short sword here.
+~
+~
+5 64 8193 0
+0 2 4 11
+15 1200 3000
+A
+18 -1
+A
+19 -1
+#3459
+spear long~
+a long spear~
+A spear lies thrown on the ground here..
+~
+~
+5 0 8193 0
+0 2 5 11
+10 300 980
+#3460
+key large rusted~
+a large rusted key~
+a rusted key is lying on the ground..
+~
+~
+18 0 16385 0
+0 0 0 0
+1 0 -1
 #ROOMS
 #3450
 The rolling hills~
@@ -1030,324 +1278,75 @@ The hallway lies south..
 door oak heavy~
 0 -1 3468
 S
-#MOBILES
-#3450
-goblin humanoid~
-a goblin~
-A goblin is here, arguing over a few coins on the floor.
-~
-He looks scrawny, hungry perhaps?
-~
-38 32768 -500 A 0
-1 19 20 1 1d1+1
--1 200 100 23
-8 8 1
-#3451
-trader man~
-a trader~
-You see a man lying on a bed peacefully.
-~
-Not much to look at really.
-~
-2 0 -100 A 0
-3 17 18 8 1d1+2
--1 600 300 1
-4 5 1
-#3452
-stirge~
-a stirge~
-A stirge flies towards you at great speed and attacks!
-~
-It does NOT look happy about you being here.
-~
-34 2048 -700 A 0
-3 17 18 8 1d1+2
--1 0 300 10
-8 8 1
-#3453
-kobold~
-a large kobold~
-A large, rust-brown kobold stands here, eyeing you suspiciously.
-~
-He doesn't know whether to trust you or not.
-~
-34 32768 -200 A 0
-5 16 16 20 1d1+3
--1 1000 500 45
-8 8 1
-#3454
-wolf white~
-a huge white wolf~
-A huge white wolf jumps up and pounces on you!
-~
-It's drooling at you.. better not let it get what it wants, would ruin your
-whole day.
-~
-96 0 -1000 A 0
-4 16 17 13 1d1+3
--1 0 400 13
-8 8 1
-#3455
-cleric evil priestess~
-the evil priestess~
-A priestess of Set kneels at the altar here.
-~
-She looks at you through blackened eyes.. you can tell she's been through
-a lot in her life.
-~
-35 0 -1000 A 0
-9 12 13 65 1d1+6
-1800 4000
-6 6 2
-P
-generic_cleric
-#3456
-beetle fire~
-the fire beetle~
-A huge beetle sits on a dusty carpet here.
-~
-Funny, he seems to be glowing.
-~
-34 0 -200 A 0
-1 19 20 1 1d1+1
--1 0 100 9
-8 8 4 0 1 0
-#3457
-cobra spitting snake~
-a spitting cobra~
-A spitting cobra slithers out of a sack on the floor and attacks!
-~
-It's one nasty looking snake.
-~
-34 0 -200 A 0
-3 17 18 8 1d1+2
--1 0 300 8
-8 8 1
-P
-snake
-#3458
-bandit man~
-the bandit~
-A bandit is here, eyeing you suspiciously.
-~
-He has obviously made this room a hideout, and doesn't like you intruding.
-~
-39 0 -750 A 0
-5 16 16 20 1d1+3
-1000 500
-8 8 1
-P
-generic_thief
-#3459
-bandit leader man~
-the bandit leader~
-The bandit leader is here, giving you an icy glare.
-~
-He has the bandits under his control and will do anything to get you out
-of here.
-~
-7 0 -750 A 0
-8 13 14 52 1d1+5
-1600 3000
-8 8 1
-P
-generic_thief
-#3460
-goblin~
-a wandering goblin~
-A goblin is here, wandering through the hallways.
-~
-Your typical smelly goblin.
-~
-64 32768 -500 A 0
-3 17 18 8 1d1+2
--1 600 300 23
-8 8 1
-#OBJECTS
-#3450
-sword short~
-a short sword~
-There lies a short sword.
-~
-~
-5 0 8193 0
-0 1 6 11
-4 80 10
-A
-40 1
-#3451
-statue shepherd~
-the statue of a shepherd~
-A huge statue of a shepherd stands in the middle of the room.
-~
-~
-12 1 0 0
-0 0 0 0
-500 0 0
-E
-STATUE SHEPHERD~
-The statue of a shepherd says 'Beware of the trapdoor in the locked room...'
-~
-#3452
-a glowing gland~
-a glowing gland~
-There is something half covered in dirt here, its giving off light..
-~
-~
-1 0 81921 0
-0 0 168 0
-2 50 100
-#3453
-axe large~
-a large axe~
-A large axe lies on the ground here.
-~
-~
-5 64 8193 0
-0 1 10 3
-20 3000 3300
-A
-18 1
-A
-19 1
-#3454
-gem moonstone~
-a small moonstone~
-A moonstone lies at your feet, its white with a pale blue aura..
-~
-~
-8 0 1 0
-0 0 0 0
-1 500 500
-#3455
-gem jasper~
-a small jasper stone~
-A small stone has been set here, its pitch black with streaks of dark
-blue..
-~
-~
-8 0 1 0
-0 0 0 0
-1 1000 1000
-#3456
-altar large~
-a large altar of Set~
-An altar is here, above it on the wall is an invocation to Set
-~
-~
-15 0 0 0
-400 5 -1 0
-500 0 0
-#3457
-potion cure critic black~
-a small black vial~
-A small black vial stands here at your feet.
-~
-~
-10 0 1 0
-10 15 1 -1
-2 1362 900
-#3458
-sword short~
-a short sword~
-There is a short sword here.
-~
-~
-5 64 8193 0
-0 2 4 11
-15 1200 3000
-A
-18 -1
-A
-19 -1
-#3459
-spear long~
-a long spear~
-A spear lies thrown on the ground here..
-~
-~
-5 0 8193 0
-0 2 5 11
-10 300 980
-#3460
-key large rusted~
-a large rusted key~
-a rusted key is lying on the ground..
-~
-~
-18 0 16385 0
-0 0 0 0
-1 0 -1
 #ZONE
 #192
 Castle Mistamere~
 3549 30 2
-D 0 3497 1 2
-D 0 3498 3 2
-M 0 3450 4 3456
-E 1 3450 0 16
-M 0 3450 4 3456
-E 1 3450 0 16
-M 0 3450 4 3456
-E 1 3450 0 16
-M 0 3450 4 3456
-E 1 3450 0 16
-M 0 3451 3 3470
-E 1 3450 0 16
-M 0 3451 3 3459
-E 1 3453 0 16
-G 2 3454 2
-M 0 3451 3 3469
-E 1 3450 0 16
-X 0 3451 3475
-O 0 3451 99 3475
-M 0 3452 3 3481
-M 0 3452 3 3481
-M 0 3452 3 3481
-X 1 3455 3481 
-O 2 3455 2 3481
-X 3 3455 3481
-O 4 3455 2 3481
-M 0 3455 1 3483
-E 1 3459 0 16
-X 0 3456 3483
-O 0 3456 99 3483
-P 1 3457 2 3456
-P 2 3457 2 3456
-M 0 3457 1 3487
-M 0 3458 3 3503
-E 1 3450 0 16
-M 0 3458 3 3503
-E 1 3450 0 16
-M 0 3458 3 3503
-E 1 3450 0 16
-M 0 3459 1 3503
-E 1 3458 0 16
-G 2 3455 3
-G 3 3454 2
-M 0 3453 4 3467
-E 1 3459 0 16
-M 0 3453 4 3467
-E 1 3459 0 16
-M 0 3453 4 3467
-E 1 3459 0 16
-M 0 3453 4 3467
-E 1 3459 0 16
-M 0 3456 2 3494
-G 1 3452 2
-M 0 3456 2 3494
-G 1 3452 2
-M 0 3454 4 3465
-M 0 3454 4 3465
-M 0 3454 4 3466
-M 0 3454 4 3466
-M 0 3460 8 3457
-M 0 3460 8 3462
-M 0 3460 8 3495
-M 0 3460 8 3499
-M 0 3460 8 3486
-M 0 3460 8 3480
-M 0 3460 8 3476
-M 0 3460 8 3461
+D 0     3497     1     2
+D 0     3498     3     2
+M 0     3450     4     3456
+E 1     3450     0     16
+M 0     3450     4     3456
+E 1     3450     0     16
+M 0     3450     4     3456
+E 1     3450     0     16
+M 0     3450     4     3456
+E 1     3450     0     16
+M 0     3451     3     3470
+E 1     3450     0     16
+M 0     3451     3     3459
+E 1     3453     0     16
+G 2     3454     2
+M 0     3451     3     3469
+E 1     3450     0     16
+X 0     3451     3475
+O 0     3451     99     3475
+M 0     3452     3     3481
+M 0     3452     3     3481
+M 0     3452     3     3481
+X 1     3455     3481
+O 2     3455     2     3481
+X 3     3455     3481
+O 4     3455     2     3481
+M 0     3455     1     3483
+E 1     3459     0     16
+X 0     3456     3483
+O 0     3456     99     3483
+P 1     3457     2     3456
+P 2     3457     2     3456
+M 0     3457     1     3487
+M 0     3458     3     3503
+E 1     3450     0     16
+M 0     3458     3     3503
+E 1     3450     0     16
+M 0     3458     3     3503
+E 1     3450     0     16
+M 0     3459     1     3503
+E 1     3458     0     16
+G 2     3455     3
+G 3     3454     2
+M 0     3453     4     3467
+E 1     3459     0     16
+M 0     3453     4     3467
+E 1     3459     0     16
+M 0     3453     4     3467
+E 1     3459     0     16
+M 0     3453     4     3467
+E 1     3459     0     16
+M 0     3456     2     3494
+G 1     3452     2
+M 0     3456     2     3494
+G 1     3452     2
+M 0     3454     4     3465
+M 0     3454     4     3465
+M 0     3454     4     3466
+M 0     3454     4     3466
+M 0     3460     8     3457
+M 0     3460     8     3462
+M 0     3460     8     3495
+M 0     3460     8     3499
+M 0     3460     8     3486
+M 0     3460     8     3480
+M 0     3460     8     3476
+M 0     3460     8     3461
 S
-#SHOPS

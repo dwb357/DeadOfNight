@@ -1,3 +1,611 @@
+#MOBILES
+#7350
+pool special milky white sauria wander~
+a milky white color pool~
+A milky white color pool is here!
+~
+A strange pool of liquid.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7351
+pool special ebony black abyss wander~
+an ebony black color pool~
+An ebony black color pool is here!
+~
+A strange pool of liquid.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7352
+pool special electric blue tower sorcery wander~
+an electric blue color pool~
+An electric blue color pool is here!
+~
+A strange pool of liquid.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7353
+pool special pale green cthulhu wander~
+a pale green color pool~
+A pale green color pool is here!
+~
+A liquid color pool.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7354
+pool special fiery red hades wander~
+a fiery red color pool~
+A fiery red color pool is here!
+~
+A pool of liquid is here.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7355
+pool special silvery troy sentinel~
+a color pool~
+A very still pool is here, looking almost like a mirror.
+~
+A pool of liquid is here.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7356
+pool special silvery tyrsis sentinel~
+a color pool~
+A very still pool is here, looking almost like a mirror.
+~
+A pool of liquid is here.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7357
+pool special silvery mongols sentinel~
+a color pool~
+A very still pool is here, looking almost like a mirror.
+~
+A pool of liquid is here.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7358
+pool special silvery drow city sentinel~
+a color pool~
+A very still pool is here, looking almost like a mirror.
+~
+A pool of liquid is here.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7359
+pool special silvery camelot sentinel~
+a color pool~
+A very still pool is here, looking almost like a mirror.
+~
+A pool of liquid is here.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7360
+pool special silvery hill giant sentinel~
+a color pool~
+A very still pool is here, looking almost like a mirror.
+~
+A pool of liquid is here.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7361
+pool special silvery constellations sentinel~
+a color pool~
+A very still pool is here, looking almost like a mirror.
+~
+A pool of liquid is here.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7362
+pool silvery special undercavesI sentinel~
+a color pool~
+A very still pool is here, looking almost like a mirror.
+~
+A pool of liquid is here.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7363
+pool silvery special castle mistamere sentinel~
+a color pool~
+A very still pool is here, looking almost like a mirror.
+~
+A pool of liquid is here.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7364
+pool silvery orshingal special sentinel~
+a color pool~
+A very still pool is here, looking almost like a mirror.
+~
+A pool of liquid is here.
+~
+526336 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 18
+8 8 0
+P
+astral_pool
+#7365
+githyanki mage~
+a githyanki mage~
+A robed githyanki is here, chanting a strange mantra.
+~
+The githyanki mage looks nasty.
+~
+3 8 -1000 A 0
+50 -20 -20 2000 6d6+30
+-1 10000 500000 47
+8 8 1
+P
+generic_mage
+#7366
+githyanki cleric~
+a githyanki cleric~
+A robed githyanki is here.
+~
+The githyanki cleric looks nasty.
+~
+3 0 -1000 A 3
+50 -20 -20 2000 6d6+30
+-1 10000 500000 47
+8 8 1
+P
+generic_cleric
+#7367
+githyanki captain~
+a githyanki captain~
+A githyanki clad in splint mail is scanning the surroundings.
+~
+The githyanki captain looks nasty.
+~
+69 0 -1000 A 3
+50 -20 -20 2000 6d6+30
+-1 10000 500000 47
+8 8 1
+P
+generic_ranger
+#7368
+githyanki dark knight~
+a githyanki dark knight~
+A githyanki dark knight stands here, stoically.
+~
+The githyanki dark knight looks nasty.
+~
+7 0 -1000 A 3
+50 -20 -20 2000 6d6+30
+-1 10000 500000 47
+8 8 1
+P
+generic_warrior
+#7369
+githezai spy thief~
+a githezai~
+A githezai spy is here, guarding his base headquarters.
+~
+The githezai looks nasty.
+~
+7 1048576 -1000 A 1
+50 -20 -20 2000 6d6+30
+-1 10000 500000 47
+8 8 1
+P
+generic_thief
+#7370
+slaad blue cleric~
+a blue slaad~
+A blue skinned slaad wanders about here.
+~
+The slaad is about 6 feet tall, weighing 300 lbs!  I wouldn't mess with
+this creature.
+~
+3 33554432 -1000 A 0
+30 -4 -4 720 4d4+18
+-1 6000 110000 18
+8 8 1
+P
+generic_cleric
+#7371
+slaad green psionist~
+a green slaad~
+A green slaad surveys the landscape looking for quarry.
+~
+The green slaad has a strange mystical glow to his aura.
+~
+3 1073741824 -1000 A 0
+30 -4 -4 720 4d4+18
+-1 6000 110000 18
+8 8 1
+P
+generic_psi
+#7372
+slaad grey mage~
+a grey slaad~
+An executioner slaad rests here.
+~
+You can tell by his appearance, this creature is feared among his kind!
+His talons look like razor sharp daggers, ready to rend limb from bone.
+~
+65 8 -1000 A 0
+30 -4 -4 720 4d4+18
+-1 6000 110000 18
+8 8 1
+P
+generic_mage
+#7373
+slug astral~
+an astral slug~
+An astral slug floats here in the nether.
+~
+This worm-like creature is 3 feet in length and very slimy.
+~
+65 0 -1000 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 18
+8 8 1
+P
+fido
+#7374
+grub astral~
+an astral grub~
+An astral grub inches it ways through the nothingness at your feet.
+~
+This larva-like creature is 5 feet long and extremely putrid smelling.
+~
+65 0 -1000 A 0
+15 8 8 180 2d2+9
+-1 0 30000 18
+8 8 1
+P
+fido
+#7375
+floater astral~
+an astral floater~
+An astral floater materializes before your very eyes.
+~
+This blob of protoplasmic goo has a yellowish color to it.
+~
+65 2048 -1000 A 0
+20 4 4 320 3d3+12
+-1 0 55000 18
+8 8 1
+P
+fido
+#7376
+vrock type I mage demon~
+a vrock~
+A type I demon is counting his spoils.
+~
+This demonic creature stands 8 feet tall.
+~
+7 8 -1000 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 26
+8 8 1
+P
+generic_mage
+#7377
+marilith type V ranger demon~
+a marilith~
+A type V demon scans her surroundings.
+~
+This snake-like creature has the torso of a nubile woman.  Each of
+her arms holds a different weapon.  Four weapons!  She wields them
+with exceptional skill.
+~
+7 0 -1000 A 2
+40 -12 -12 1280 5d5+24
+-1 8000 220000 26
+8 8 2
+P
+generic_ranger
+#7378
+hezrou type II cleric demon~
+a hezrou~
+A type II demon is here.
+~
+This demonic creature breathes rather raspy.
+~
+3 33554432 -1000 A 0
+25 0 0 500 3d3+15
+-1 5000 80000 26
+8 8 1
+P
+generic_cleric
+#OBJECTS
+#7350
+robe shimmering rainbow cloak~
+a shimmering cloak~
+A cloak lies here.  It shimmers like a rainbow.
+~
+~
+9 33554497 1037 67108868
+25 25 0 0
+6 122500 51250
+A
+12 50
+A
+17 -25
+A
+9 15
+#7351
+staff ebony crystal~
+an ebony staff~
+An ebony black staff lies here.
+~
+~
+9 33554497 16385 134217728
+10 10 0 0
+7 54750 23375
+A
+13 50
+A
+40 3
+#7352
+jewelled mace~
+a jewelled mace~
+A jewelled mace lies here.
+~
+~
+5 64 8193 134218237
+0 4 10 7
+15 200000 50000
+A
+40 5
+A
+30 58
+#7353
+shield transparent~
+a transparent shield~
+A clear shield lies here.
+~
+~
+9 67108864 513 134217728
+35 35 0 0
+7 118500 19250
+A
+17 -50
+A
+13 15
+A
+12 15
+#7354
+splint mail jewelled~
+some jewelled splint mail~
+A suit of splint mail lies here.
+~
+~
+9 0 9 16777343
+20 20 0 0
+10 34532 30000
+A
+5 2
+A
+40 4
+A
+13 20
+#7355
+sword silver broad~
+a silver broad sword~
+A glowing sword lies here.
+~
+~
+5 134217792 8193 33554432
+0 8 8 3
+8 46500 23250
+A
+40 3
+A
+14 20
+#7356
+armor banded plate green~
+a suit of banded plate~
+A fine suit of green armor lies here.
+~
+~
+9 134217728 9 33554432
+20 20 0 0
+10 19500 9750
+A
+26 1
+#7357
+dagger emerald~
+an emerald dagger~
+A green dagger lies here.
+~
+~
+5 268435520 24577 33554432
+0 5 5 11
+3 30500 15250
+A
+1 2
+A
+40 2
+#7358
+armor leather cured~
+some cured leather armor~
+A suit of leather armor lies here.
+~
+~
+9 268435456 9 67108864
+20 20 0 0
+10 40000 20000
+A
+36 35
+A
+40 2
+A
+1 2
+#7359
+bracelet stone demon~
+a stone bracelet~
+A stone bracelet lies here.
+~
+~
+9 0 4097 16777216
+15 15 0 0
+3 22750 9375
+A
+40 1
+A
+13 10
+A
+17 -5
+#7360
+scimitar gold~
+a golden scimitar~
+A glowing scimitar lies here.
+~
+~
+5 64 8193 134218175
+0 4 10 5
+15 200000 50000
+A
+40 5
+A
+30 25
+#7361
+robe tattered demon~
+a tattered robe~
+A worn robe lies here.
+~
+~
+9 0 1025 2701131793
+20 20 0 0
+5 35000 65000
+A
+40 1
+A
+26 512
+#7362
+ring steel~
+a steel ring~
+A finger size band of steel lies here.
+~
+~
+9 256 3 509
+15 15 0 0
+2 40000 20000
+A
+17 -25
+A
+40 2
+#7363
+dragon whip~
+a dragontail whip~
+A long piece of animal hide lies here.
+~
+~
+5 64 8193 134218207
+0 3 10 2
+10 200000 50000
+A
+40 5
+A
+30 26
+#7364
+staff mithril~
+a mithril staff~
+A staff lies here.
+~
+~
+4 64 16385 509
+50 25 25 72
+5 75000 37500
+#7365
+longsword sword silver~
+a Silver Longsword~
+You see a finely crafted silver longsword lying here.
+~
+~
+5 33554432 8193 107
+0 3 5 3
+20 230000 100000
+A
+40 2
+A
+30 64
+#7366
+longsword sword silver~
+a Silver Longsword~
+You see a finely crafted silver longsword lying here.
+~
+~
+5 33554432 8193 107
+0 3 5 3
+20 230000 100000
+A
+40 2
+A
+30 60
 #ROOMS
 #7350
 Astral Plane~
@@ -2917,692 +3525,77 @@ D5
 ~
 0 0 7435
 S
-#MOBILES
-#7350
-pool special milky white sauria wander~
-a milky white color pool~
-A milky white color pool is here!
-~
-A strange pool of liquid.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7351
-pool special ebony black abyss wander~
-an ebony black color pool~
-An ebony black color pool is here!
-~
-A strange pool of liquid.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7352
-pool special electric blue tower sorcery wander~
-an electric blue color pool~
-An electric blue color pool is here!
-~
-A strange pool of liquid.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7353
-pool special pale green cthulhu wander~
-a pale green color pool~
-A pale green color pool is here!
-~
-A liquid color pool.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7354
-pool special fiery red hades wander~
-a fiery red color pool~
-A fiery red color pool is here!
-~
-A pool of liquid is here.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7355
-pool special silvery troy sentinel~
-a color pool~
-A very still pool is here, looking almost like a mirror.
-~
-A pool of liquid is here.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7356
-pool special silvery tyrsis sentinel~
-a color pool~
-A very still pool is here, looking almost like a mirror.
-~
-A pool of liquid is here.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7357
-pool special silvery mongols sentinel~
-a color pool~
-A very still pool is here, looking almost like a mirror.
-~
-A pool of liquid is here.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7358
-pool special silvery drow city sentinel~
-a color pool~
-A very still pool is here, looking almost like a mirror.
-~
-A pool of liquid is here.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7359
-pool special silvery camelot sentinel~
-a color pool~
-A very still pool is here, looking almost like a mirror.
-~
-A pool of liquid is here.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7360
-pool special silvery hill giant sentinel~
-a color pool~
-A very still pool is here, looking almost like a mirror.
-~
-A pool of liquid is here.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7361
-pool special silvery constellations sentinel~
-a color pool~
-A very still pool is here, looking almost like a mirror.
-~
-A pool of liquid is here.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7362
-pool silvery special undercavesI sentinel~
-a color pool~
-A very still pool is here, looking almost like a mirror.
-~
-A pool of liquid is here.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7363
-pool silvery special castle mistamere sentinel~
-a color pool~
-A very still pool is here, looking almost like a mirror.
-~
-A pool of liquid is here.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7364
-pool silvery orshingal special sentinel~
-a color pool~
-A very still pool is here, looking almost like a mirror.
-~
-A pool of liquid is here.
-~
-526336 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 18
-8 8 0
-P
-astral_pool
-#7365
-githyanki mage~
-a githyanki mage~
-A robed githyanki is here, chanting a strange mantra.
-~
-The githyanki mage looks nasty.
-~
-3 8 -1000 A 0
-50 -20 -20 2000 6d6+30
--1 10000 500000 47
-8 8 1
-P
-generic_mage
-#7366
-githyanki cleric~
-a githyanki cleric~
-A robed githyanki is here.
-~
-The githyanki cleric looks nasty.
-~
-3 0 -1000 A 3
-50 -20 -20 2000 6d6+30
--1 10000 500000 47
-8 8 1
-P
-generic_cleric
-#7367
-githyanki captain~
-a githyanki captain~
-A githyanki clad in splint mail is scanning the surroundings.
-~
-The githyanki captain looks nasty.
-~
-69 0 -1000 A 3
-50 -20 -20 2000 6d6+30
--1 10000 500000 47
-8 8 1
-P
-generic_ranger
-#7368
-githyanki dark knight~
-a githyanki dark knight~
-A githyanki dark knight stands here, stoically.
-~
-The githyanki dark knight looks nasty.
-~
-7 0 -1000 A 3
-50 -20 -20 2000 6d6+30
--1 10000 500000 47
-8 8 1
-P
-generic_warrior
-#7369
-githezai spy thief~
-a githezai~
-A githezai spy is here, guarding his base headquarters.
-~
-The githezai looks nasty.
-~
-7 1048576 -1000 A 1
-50 -20 -20 2000 6d6+30
--1 10000 500000 47
-8 8 1
-P
-generic_thief
-#7370
-slaad blue cleric~
-a blue slaad~
-A blue skinned slaad wanders about here.
-~
-The slaad is about 6 feet tall, weighing 300 lbs!  I wouldn't mess with
-this creature.
-~
-3 33554432 -1000 A 0
-30 -4 -4 720 4d4+18
--1 6000 110000 18
-8 8 1
-P
-generic_cleric
-#7371
-slaad green psionist~
-a green slaad~
-A green slaad surveys the landscape looking for quarry.
-~
-The green slaad has a strange mystical glow to his aura.
-~
-3 1073741824 -1000 A 0
-30 -4 -4 720 4d4+18
--1 6000 110000 18
-8 8 1
-P
-generic_psi
-#7372
-slaad grey mage~
-a grey slaad~
-An executioner slaad rests here.
-~
-You can tell by his appearance, this creature is feared among his kind!
-His talons look like razor sharp daggers, ready to rend limb from bone.
-~
-65 8 -1000 A 0
-30 -4 -4 720 4d4+18
--1 6000 110000 18
-8 8 1
-P
-generic_mage
-#7373
-slug astral~
-an astral slug~
-An astral slug floats here in the nether.
-~
-This worm-like creature is 3 feet in length and very slimy.
-~
-65 0 -1000 A 0
-15 8 8 180 2d2+9
--1 3000 30000 18
-8 8 1
-P
-fido
-#7374
-grub astral~
-an astral grub~
-An astral grub inches it ways through the nothingness at your feet.
-~
-This larva-like creature is 5 feet long and extremely putrid smelling.
-~
-65 0 -1000 A 0
-15 8 8 180 2d2+9
--1 0 30000 18
-8 8 1
-P
-fido
-#7375
-floater astral~
-an astral floater~
-An astral floater materializes before your very eyes.
-~
-This blob of protoplasmic goo has a yellowish color to it.
-~
-65 2048 -1000 A 0
-20 4 4 320 3d3+12
--1 0 55000 18
-8 8 1
-P
-fido
-#7376
-vrock type I mage demon~
-a vrock~
-A type I demon is counting his spoils.
-~
-This demonic creature stands 8 feet tall.
-~
-7 8 -1000 A 1
-20 4 4 320 3d3+12
--1 4000 55000 26
-8 8 1
-P
-generic_mage
-#7377
-marilith type V ranger demon~
-a marilith~
-A type V demon scans her surroundings.
-~
-This snake-like creature has the torso of a nubile woman.  Each of
-her arms holds a different weapon.  Four weapons!  She wields them
-with exceptional skill.
-~
-7 0 -1000 A 2
-40 -12 -12 1280 5d5+24
--1 8000 220000 26
-8 8 2
-P
-generic_ranger
-#7378
-hezrou type II cleric demon~
-a hezrou~
-A type II demon is here.
-~
-This demonic creature breathes rather raspy.
-~
-3 33554432 -1000 A 0
-25 0 0 500 3d3+15
--1 5000 80000 26
-8 8 1
-P
-generic_cleric
-#OBJECTS
-#7350
-robe shimmering rainbow cloak~
-a shimmering cloak~
-A cloak lies here.  It shimmers like a rainbow.
-~
-~
-9 33554497 1037 67108864
-25 25 0 0
-6 42500 21250
-A
-12 50
-A
-17 -25
-A
-9 15
-#7351
-staff ebony crystal~
-an ebony staff~
-An ebony black staff lies here.
-~
-~
-9 33554497 16385 134217728
-10 10 0 0
-7 14750 7375
-A
-13 50
-A
-40 3
-#7352
-jewelled mace~
-a jewelled mace~
-A jewelled mace lies here.
-~
-~
-5 64 8193 134218237
-0 4 10 7
-15 200000 50000
-A
-40 5
-A
-30 58
-#7353
-shield transparent~
-a transparent shield~
-A clear shield lies here.
-~
-~
-9 67108864 513 134217728
-35 35 0 0
-7 18500 9250
-A
-17 -50
-A
-13 15
-A
-12 15
-#7354
-splint mail jewelled~
-some jewelled splint mail~
-A suit of splint mail lies here.
-~
-~
-9 0 9 16777343
-20 20 0 0
-10 20000 10000
-A
-5 2
-A
-40 4
-A
-13 20
-#7355
-sword silver broad~
-a silver broad sword~
-A glowing sword lies here.
-~
-~
-5 134217792 8193 33554432
-0 8 8 3
-8 46500 23250
-A
-40 3
-A
-14 20
-#7356
-armor banded plate green~
-a suit of banded plate~
-A fine suit of green armor lies here.
-~
-~
-9 134217728 9 33554432
-20 20 0 0
-10 19500 9750
-A
-3 3
-A
-26 1
-#7357
-dagger emerald~
-an emerald dagger~
-A green dagger lies here.
-~
-~
-5 268435520 24577 33554432
-0 5 5 11
-3 30500 15250
-A
-14 25
-A
-1 2
-A
-40 2
-#7358
-armor leather cured~
-some cured leather armor~
-A suit of leather armor lies here.
-~
-~
-9 268435456 9 67108864
-20 20 0 0
-10 40000 20000
-A
-36 35
-A
-40 2
-A
-1 2
-#7359
-bracelet stone demon~
-a stone bracelet~
-A stone bracelet lies here.
-~
-~
-9 0 4097 16777216
-15 15 0 0
-3 2750 1375
-A
-40 1
-A
-13 10
-A
-17 -5
-#7360
-scimitar gold~
-a golden scimitar~
-A glowing scimitar lies here.
-~
-~
-5 64 8193 134218175
-0 4 10 5
-15 200000 50000
-A
-40 5
-A
-30 25
-#7361
-robe tattered demon~
-a tattered robe~
-A worn robe lies here.
-~
-~
-9 0 1025 2701131793
-20 20 0 0
-5 35000 15000
-A
-40 1
-A
-26 512
-#7362
-ring steel~
-a steel ring~
-A finger size band of steel lies here.
-~
-~
-9 256 3 509
-15 15 0 0
-2 40000 20000
-A
-1 2
-A
-17 -25
-A
-40 2
-#7363
-dragon whip~
-a dragontail whip~
-A long piece of animal hide lies here.
-~
-~
-5 64 8193 134218207
-0 3 10 2
-10 200000 50000
-A
-40 5
-A
-30 26
-#7364
-staff mithril~
-a mithril staff~
-A staff lies here.
-~
-~
-4 64 16385 509
-50 25 25 72
-5 75000 37500
-#7365
-longsword sword silver~
-a Silver Longsword~
-You see a finely crafted silver longsword lying here.
-~
-~
-5 33554432 8193 107
-0 3 5 3
-20 30000 100000
-A
-40 2
-A
-30 64
-#7366
-longsword sword silver~
-a Silver Longsword~
-You see a finely crafted silver longsword lying here.
-~
-~
-5 33554432 8193 107
-0 3 5 3
-20 30000 100000
-A
-40 2
-A
-30 60
 #ZONE
 #349
 Astral Plane~
-7449  60 2
-*M 0 7350 2 7355
-M 0 7351 2 7388
-M 0 7353 2 7379
-M 0 7354 2 7373
-M 0 7355 1 7406
-M 0 7356 1 7409
-M 0 7357 1 7413
-M 0 7358 1 7415
-M 0 7359 1 7420
-M 0 7360 1 7425
-M 0 7361 1 7427
-M 0 7362 1 7429
-M 0 7363 1 7434
-M 0 7364 1 7437
-M 0 7367 1 7359
-E 1 7354 0 5
-E 2 7355 0 16
-C 3 7368 2 65536 
-E 1 7356 0 5
-E 2 7365 0 16
-C 6 7368 2 65536 
-E 1 7356 0 5
-E 2 7366 0 16
-C 9 7366 1 65536 
-E 1 7352 10 16
-E 2 7353 0 11
-C 12 7365 1 65536 
-E 1 7350 0 12
-E 2 7351 0 17
-L 0 7352 10      LIMIT ON MACE BEST
-L 0 7365 25
-L 0 7366 25
-M 0 7369 1 7403
-E 1 7357 0 16
-E 2 7358 0 5
-L 0 7360 10      LIMIT ON SCIMITAR BEST
-M 0 7377 1 7378
-E 1 7360 10 16
-C 2 7376 1 65536 
-E 1 7359 0 14
-C 4 7376 1 65536 
-E 1 7359 0 14
-C 6 7378 1 65536 
-E 1 7361 0 12
-C 8 7378 1 65536 
-E 1 7361 0 12
-M 0 7372 1 7365
-E 1 7364 0 17
-C 2 7370 1 65536 
-E 1 7362 0 1
-C 4 7371 1 65536 
-E 1 7363 10 16
-L 0 7363 10     LIMIT ON DRAGONTAIL WHIP BEST
-M 0 7373 5 7353
-M 0 7375 5 7353
-M 0 7374 5 7353
-M 0 7373 5 7385
-M 0 7374 5 7385
-M 0 7375 5 7385
-M 0 7373 5 7402
-M 0 7374 5 7402
-M 0 7375 5 7402
-M 0 7373 5 7370
-M 0 7374 5 7370
-M 0 7375 5 7370
-M 0 7373 5 7387
-M 0 7374 5 7387
-M 0 7375 5 7387
-M 0 7352 2 7384
+7449 60 2
+*                      M 0 7350 2 7355
+M 0     7351     2     7388
+M 0     7353     2     7379
+M 0     7354     2     7373
+M 0     7355     1     7406
+M 0     7356     1     7409
+M 0     7357     1     7413
+M 0     7358     1     7415
+M 0     7359     1     7420
+M 0     7360     1     7425
+M 0     7361     1     7427
+M 0     7362     1     7429
+M 0     7363     1     7434
+M 0     7364     1     7437
+M 0     7367     1     7359
+E 1     7354     0     5
+E 2     7355     0     16
+C 3     7368     2     65536
+E 1     7356     0     5
+E 2     7365     0     16
+C 6     7368     2     65536
+E 1     7356     0     5
+E 2     7366     0     16
+C 9     7366     1     65536
+E 1     7352     10     16
+E 2     7353     0     11
+C 12     7365     1     65536
+E 1     7350     0     12
+E 2     7351     0     17
+L 0     7352     10          LIMIT ON MACE BEST
+L 0     7365     25
+L 0     7366     25
+M 0     7369     1     7403
+E 1     7357     0     16
+E 2     7358     0     5
+L 0     7360     10          LIMIT ON SCIMITAR BEST
+M 0     7377     1     7378
+E 1     7360     10     16
+C 2     7376     1     65536
+E 1     7359     0     14
+C 4     7376     1     65536
+E 1     7359     0     14
+C 6     7378     1     65536
+E 1     7361     0     12
+C 8     7378     1     65536
+E 1     7361     0     12
+M 0     7372     1     7365
+E 1     7364     0     17
+C 2     7370     1     65536
+E 1     7362     0     1
+C 4     7371     1     65536
+E 1     7363     10     16
+L 0     7363     10          LIMIT ON DRAGONTAIL WHIP BEST
+M 0     7373     5     7353
+M 0     7375     5     7353
+M 0     7374     5     7353
+M 0     7373     5     7385
+M 0     7374     5     7385
+M 0     7375     5     7385
+M 0     7373     5     7402
+M 0     7374     5     7402
+M 0     7375     5     7402
+M 0     7373     5     7370
+M 0     7374     5     7370
+M 0     7375     5     7370
+M 0     7373     5     7387
+M 0     7374     5     7387
+M 0     7375     5     7387
+M 0     7352     2     7384
 S
-#SHOPS

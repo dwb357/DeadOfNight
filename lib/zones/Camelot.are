@@ -207,8 +207,6 @@ A gleaming sword, unblemished by the passage of time lies here.
 22 50000 50000
 A
 40 3
-A
-17 -30
 #6651
 golden armor~
 a suit of golden armor~
@@ -218,6 +216,8 @@ A suit of armor made all of gold lies unclaimed on the floor.
 9 64 9 2684354633
 16 16 0 0
 8 20000 7000
+A
+17 -20
 #6652
 shield pendragon~
 the Shield of the Pendragon~
@@ -230,7 +230,7 @@ A glorious shield, emblazoned with a golden dragon rampant sits here.
 A
 13 10
 A
-40 3
+25 -1
 #6653
 mithril battle girth~
 a Mithril Battle Girth~
@@ -252,7 +252,7 @@ A war helm of pure mithril has been carelessly dropped here.
 ~
 9 33554432 17 107
 20 20 0 0
-4 30000 48000
+4 60000 48000
 A
 40 2
 A
@@ -264,8 +264,8 @@ There appears to be a hole in the ground here.
 ~
 ~
 15 128 16385 0
-250 0 -1 0
-1 15000 5000
+350 0 -1 0
+1 15000 10000
 #6656
 treasure coins~
 a fabulous treasure~
@@ -283,7 +283,7 @@ A sword of incredible quality lies here.
 ~
 5 64 8193 1744830959
 0 4 10 3
-20 200000 50000
+20 200000 70000
 A
 40 5
 A

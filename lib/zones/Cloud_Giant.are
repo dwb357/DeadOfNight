@@ -1,3 +1,492 @@
+#MOBILES
+#4850
+body builder str dm~
+a body builder~
+A body builder is here, ready to to pump you up.
+~
+This guy looks strong enough to wrestle with dragons.  Perhaps he will
+share the secrets of his strength with you... for the right price of
+course.
+~
+2049 0 0 A 3
+50 -20 -20 2000 6d6+30
+10000 500000
+8 8 1
+P
+dungeon_master
+#4851
+balrog~
+the Balrog~
+The Balrog stands here, ready to clean his claws on your corpse!
+~
+He is a huge, bat-like creature with fire in his eyes, and a nasty looking
+blade in his hand.  Black from head to toe, he stands about 20 feet tall.
+~
+32806 134217728 -1000 A 3
+50 -20 -20 2000 6d6+30
+-1 10000 500000 26
+8 8 4 0 1 0
+P
+firecaster
+#4852
+cloud giant citizen~
+a cloud giant citizen~
+A cloud giant citizen stands here, enjoying the weather.
+~
+He is 20 feet tall and wearing only a giant toga and sandals for clothing.
+He probably could crush you with his bare hands.
+~
+196 0 -500 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 20
+8 8 4 0 4 0
+#4853
+cloud giantess~
+a cloud giantess~
+A cloud giantess is standing here, looking like a whole lot of woman.
+~
+She is built like a cross between a centerfold model and a mountain.
+~
+196 0 -500 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 20
+8 8 5 0 4 0
+#4854
+giant cloud guard~
+the cloud giant guard~
+The cloud giant guard stands here, defending his city.
+~
+More muscular than your average giant, this one looks like he could snap
+your spine with one massive hand.
+~
+39 0 -500 A 1
+18 5 6 260 2d2+11
+-1 3600 45000 20
+8 8 4 0 4 0
+P
+generic_warrior
+#4855
+cloud giant guard~
+the cloud giant guard~
+The cloud giant guard watches for trouble as he patrols the city.
+~
+More muscular than your average giant, this one looks like he could snap
+your spine with one massive hand.
+~
+101 0 -500 A 1
+18 5 6 260 2d2+11
+-1 3600 45000 20
+8 8 4 0 4 0
+P
+generic_warrior
+#4856
+cloud giant guard commander~
+the cloud giant guard commander~
+The cloud giant guard commander stands here, confidant in his guards.
+~
+Time and battle have left their marks on this impressive figure, but a
+sense of health and fitness seeps through the surface appearance of age
+and wear.
+~
+39 0 -500 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 20
+8 8 4 0 4 0
+P
+generic_warrior
+#4857
+elmorn cloud mage~
+Elmorn the cloud mage~
+Elmorn, ancient arch mage of the sky, stands here chanting something.
+~
+He looks older than time itself, and has had countless opportunities to
+strengthen himself magically.
+~
+39 8 -1000 A 0
+25 0 0 500 3d3+15
+-1 5000 80000 20
+8 8 4 0 4 0
+P
+generic_mage
+#4858
+cloud giant shaman~
+the cloud giant shaman~
+The cloud giant shaman stands here, counting today's donations.
+~
+He knows looks more like a con artist than a priest, but the giants seem
+to be buying his act.
+~
+39 33554432 -750 A 0
+25 0 0 500 3d3+15
+-1 5000 80000 20
+8 8 4 0 4 0
+P
+generic_cleric
+#4859
+butcher cloud giant~
+the cloud giant butcher~
+Your eyes take in the biggest butcher they have ever seen.
+~
+He is covered with blood and doesn't seem to care if he has to add a little
+of yours right on top.
+~
+6 0 -500 A 1
+18 5 6 260 2d2+11
+-1 3600 45000 20
+8 8 1
+#4860
+hurk giant cloud~
+Hurk~
+Hurk the cloud giant wonders what you think of his cafe.
+~
+He is about 19 feet tall, and he is wearing an apron that says "Ask me
+about our stewed elf specialty".
+~
+6 0 -500 A 1
+18 5 6 260 2d2+11
+-1 3600 45000 20
+8 8 1
+#4861
+warehouse worker cloud giant~
+a cloud giant warehouse worker~
+A cloud giant is here, working hard in the warehouse and earning a living.
+~
+He is well muscled from his physical labors, and sweat covers his brow.
+~
+6 0 -500 A 1
+18 5 6 260 2d2+11
+-1 3600 45000 20
+8 8 1
+#4862
+iktham cloud giant~
+Iktham~
+Iktham the cloud giant worries that his delivery service is too slow.
+~
+He is about 19 feet tall, with a pencil behind one ear.  Tape, paper and
+other packing materials spill out of his pockets.
+~
+6 0 -500 A 1
+18 5 6 260 2d2+11
+-1 3600 45000 20
+8 8 4 0 4 0
+#4863
+smarl cloud giant~
+Smarl~
+Smarl the cloud giant is here, hawking his wares.
+~
+He is well dressed and well groomed, and you didn't think they even made
+shirts in XXXXXXXXXXXXL sizes!  He is considerably larger than some of the
+other cloud giants, leading you to suspect that he might have just a smidgen
+of royal blood.
+~
+6 0 -700 A 1
+18 5 6 260 2d2+11
+-1 3600 45000 20
+8 8 4 0 4 0
+#4864
+hound giant~
+a giant hound~
+A giant hound roams about, looking for its master.
+~
+8 feet high at the shoulder, this monstrous beast could probably tear out
+your throat as easily as a fox does a chicken's.  He most likely would make
+a great guard dog.
+~
+224 0 -350 A 0
+10 12 12 80 2d2+6
+-1 0 5000 13
+8 8 1
+#4865
+kronos titan~
+Kronos the titan~
+Kronos the titan is sitting here, thinking how puny cloud giants seem.
+~
+In all of your life, you never dreamed that a man could be so huge!!  Kronos
+is 30 feet tall if he is an inch, and his physique is the picture of muscular
+perfection.  His eyes are a cold gray, and give you the shivers.
+~
+39 0 -500 A 2
+30 -4 -4 720 4d4+18
+-1 6000 110000 43
+6 6 1
+P
+generic_warrior
+#4866
+gorn giant cloud king~
+Gorn the cloud giant King~
+Gorn, King of the cloud giants, sits comfortably on his throne.
+~
+Gorn is larger than many of his subjects.  On his throne as much because
+of his might as because of his heritage, Gorn commands the respect of all
+cloud giants.
+~
+39 0 -500 A 1
+25 0 0 500 3d3+15
+-1 5000 80000 20
+6 6 4 0 4 0
+P
+generic_warrior
+#4867
+flash storm giant~
+Flash the storm giant~
+Flash the storm giant stands around here, flexing his muscles. 
+~
+His skin has a greenish cast, and his eyes are lavender in hue.  Well over
+25 feet tall, Flash stands easily head and shoulders over the biggest of the
+cloud giant populace.
+~
+39 0 0 A 2
+30 -4 -4 720 4d4+18
+-1 6000 110000 20
+8 8 4 0 4 0
+P
+generic_warrior
+P
+StormGiant
+#4868
+wyvern~
+the wyvern~
+A wyvern is here, flapping about.
+~
+About the size of a small elephant, with black and leathery skin, the wyvern
+as just as deadly as its breathing cousins, the dragons.
+~
+35 2048 -400 A 1
+20 4 4 320 3d3+12
+-1 0 55000 24
+8 8 1
+P
+snake
+#4869
+master garuk wyvernmaster cloud giant~
+WyvernMaster Garuk~
+WyvernMaster Garuk lies here, dreaming of his charges.
+~
+Garuk has many scars from his dealings with the deadly wyverns.  For some
+reason, their deadly poison does not seem to have caught up with him yet.
+Maybe he has some natural immunity.
+~
+39 0 -500 A 1
+25 0 0 500 3d3+15
+-1 5000 80000 20
+4 4 4 0 260 0
+P
+generic_warrior
+#4870
+arishh djinn lord~
+Arishh, Lord of the Djinn~
+A strong wind whips about the room.
+~
+He is wind personified.
+~
+38 264192 -1000 A 2
+30 -4 -4 720 4d4+18
+-1 6000 110000 17
+8 8 4 32 0 0
+P
+air_elemental
+#4871
+alecto tisiphone megarea furies fury~
+Alecto, Tisiphone, and Megarea~
+Alecto, Tisiphone, and Megarea are here and they are furious!
+~
+They look like bitches from hell!
+~
+32806 2176 -1000 A 1
+25 0 0 500 3d3+15
+-1 5000 80000 18
+8 8 2
+#4872
+fortress guard cloud giant~
+the cloud giant fortress guard~
+A massive cloud giant stands here, guarding the fortress.
+~
+He is much bigger and stronger than his cousins, and the look of grim 
+determination on his face tells you that there is nothing he would not do
+to defend his king.
+~
+101 0 -750 A 1
+23 1 2 424 3d3+14
+-1 4600 70000 20
+8 8 4 0 4 0
+P
+generic_warrior
+#4873
+orc slave~
+an orc slave~
+An orc slave stands here in misery and in chains.
+~
+He looks rather pathetic, and lacks the energy to attack you.
+~
+2 32768 0 A 0
+10 12 12 80 2d2+6
+-1 0 5000 22
+8 8 1
+#OBJECTS
+#4850
+light black orb~
+the Black Light~
+A black orb lies on the floor giving off a strange glow.
+~
+~
+1 128 65537 0
+0 0 999 0
+3 1 1
+A
+1 -1
+A
+3 -1
+#4851
+demon blade~
+the Demon Blade~
+You see a blade with demons dancing around it lying in front of you!
+~
+~
+5 33554466 8193 2684354560
+0 2 9 11
+8 200000 48000
+A
+40 2
+A
+32 5
+#4852
+orb stone ages~
+the Orb of Ages~
+A glittering stone has been dropped here.
+~
+~
+9 32 16385 0
+2 2 0 0
+2 10000 10000
+A
+9 10
+A
+4 1
+#4853
+hammer giant~
+a giant hammer~
+A giant hammer lies here.
+~
+~
+5 0 8193 0
+0 3 6 7
+17 3000 3000
+#4854
+giant letter opener~
+a giant letter opener~
+A giant letter opener sits here.
+~
+~
+5 0 8193 0
+0 4 2 11
+14 2000 1000
+A
+40 1
+#4855
+cleaver giant meat~
+a giant meat cleaver~
+A giant, bloody meat cleaver is stuck in the wall.
+~
+~
+5 64 8193 536871019
+0 4 7 5
+19 59000 32000
+A
+19 4
+A
+28 512
+#4856
+giant shield~
+a giant shield~
+A giant shield lies here.
+~
+~
+9 0 513 0
+12 12 0 0
+10 10 0
+#4857
+gauntlets precision~
+the Gauntlets of Precision~
+A pair of finely crafted gauntlets lies here.
+~
+~
+9 2 129 0
+10 10 0 0
+2 20000 17000
+A
+2 2
+A
+18 2
+#4858
+skyblade sky blade~
+the Skyblade~
+Skyblade has been abandoned here.
+~
+~
+5 65 8193 536870912
+0 3 10 3
+20 20000 18000
+A
+19 3
+A
+13 -25
+#4859
+soul slasher evil blade~
+the Soul-Slasher~
+An evil-looking blade dares you to try to wield and use it.
+~
+~
+5 64 8193 1073741824
+0 4 8 3
+17 20000 60000
+A
+40 3
+A
+30 25
+#4860
+wyvern hide skirt~
+a skirt of wyvern hide~
+A pile of well-cured hide.
+~
+~
+9 0 33 0
+12 12 0 0
+8 20000 15000
+A
+2 1
+A
+9 3
+#4861
+key chaotic~
+a chaotic key~
+A chaotic key lies here.
+~
+~
+18 0 1 0
+3660 0 0 0
+1 1 -1
+#4862
+key giant~
+a giant key~
+A giant key lies here
+~
+~
+18 0 1 0
+3661 0 0 0
+3 0 -1
+#4863
+confusion sword~
+the Sword of Confusion~
+A sword lies here confusing you.
+~
+~
+5 33554432 8193 3758096384
+0 6 6 3
+20 50000 50000
+A
+40 5
+A
+30 28
 #ROOMS
 #4850
 A Giant Stairway~
@@ -1604,567 +2093,77 @@ D1
 ~
 0 -1 4935
 S
-#MOBILES
-#4850
-body builder str dm~
-a body builder~
-A body builder is here, ready to to pump you up.
-~
-This guy looks strong enough to wrestle with dragons.  Perhaps he will
-share the secrets of his strength with you... for the right price of
-course.
-~
-2049 0 0 A 3
-50 -20 -20 2000 6d6+30
-10000 500000
-8 8 1
-P
-dungeon_master
-#4851
-balrog~
-the Balrog~
-The Balrog stands here, ready to clean his claws on your corpse!
-~
-He is a huge, bat-like creature with fire in his eyes, and a nasty looking
-blade in his hand.  Black from head to toe, he stands about 20 feet tall.
-~
-32806 134217728 -1000 A 3
-50 -20 -20 2000 6d6+30
--1 10000 500000 26
-8 8 4 0 1 0
-P
-firecaster
-#4852
-cloud giant citizen~
-a cloud giant citizen~
-A cloud giant citizen stands here, enjoying the weather.
-~
-He is 20 feet tall and wearing only a giant toga and sandals for clothing.
-He probably could crush you with his bare hands.
-~
-196 0 -500 A 0
-15 8 8 180 2d2+9
--1 3000 30000 20
-8 8 4 0 4 0
-#4853
-cloud giantess~
-a cloud giantess~
-A cloud giantess is standing here, looking like a whole lot of woman.
-~
-She is built like a cross between a centerfold model and a mountain.
-~
-196 0 -500 A 0
-15 8 8 180 2d2+9
--1 3000 30000 20
-8 8 5 0 4 0
-#4854
-giant cloud guard~
-the cloud giant guard~
-The cloud giant guard stands here, defending his city.
-~
-More muscular than your average giant, this one looks like he could snap
-your spine with one massive hand.
-~
-39 0 -500 A 1
-18 5 6 260 2d2+11
--1 3600 45000 20
-8 8 4 0 4 0
-P
-generic_warrior
-#4855
-cloud giant guard~
-the cloud giant guard~
-The cloud giant guard watches for trouble as he patrols the city.
-~
-More muscular than your average giant, this one looks like he could snap
-your spine with one massive hand.
-~
-101 0 -500 A 1
-18 5 6 260 2d2+11
--1 3600 45000 20
-8 8 4 0 4 0
-P
-generic_warrior
-#4856
-cloud giant guard commander~
-the cloud giant guard commander~
-The cloud giant guard commander stands here, confidant in his guards.
-~
-Time and battle have left their marks on this impressive figure, but a
-sense of health and fitness seeps through the surface appearance of age
-and wear.
-~
-39 0 -500 A 1
-20 4 4 320 3d3+12
--1 4000 55000 20
-8 8 4 0 4 0
-P
-generic_warrior
-#4857
-elmorn cloud mage~
-Elmorn the cloud mage~
-Elmorn, ancient arch mage of the sky, stands here chanting something.
-~
-He looks older than time itself, and has had countless opportunities to
-strengthen himself magically.
-~
-39 8 -1000 A 0
-25 0 0 500 3d3+15
--1 5000 80000 20
-8 8 4 0 4 0
-P
-generic_mage
-#4858
-cloud giant shaman~
-the cloud giant shaman~
-The cloud giant shaman stands here, counting today's donations.
-~
-He knows looks more like a con artist than a priest, but the giants seem
-to be buying his act.
-~
-39 33554432 -750 A 0
-25 0 0 500 3d3+15
--1 5000 80000 20
-8 8 4 0 4 0
-P
-generic_cleric
-#4859
-butcher cloud giant~
-the cloud giant butcher~
-Your eyes take in the biggest butcher they have ever seen.
-~
-He is covered with blood and doesn't seem to care if he has to add a little
-of yours right on top.
-~
-6 0 -500 A 1
-18 5 6 260 2d2+11
--1 3600 45000 20
-8 8 1
-#4860
-hurk giant cloud~
-Hurk~
-Hurk the cloud giant wonders what you think of his cafe.
-~
-He is about 19 feet tall, and he is wearing an apron that says "Ask me
-about our stewed elf specialty".
-~
-6 0 -500 A 1
-18 5 6 260 2d2+11
--1 3600 45000 20
-8 8 1
-#4861
-warehouse worker cloud giant~
-a cloud giant warehouse worker~
-A cloud giant is here, working hard in the warehouse and earning a living.
-~
-He is well muscled from his physical labors, and sweat covers his brow.
-~
-6 0 -500 A 1
-18 5 6 260 2d2+11
--1 3600 45000 20
-8 8 1
-#4862
-iktham cloud giant~
-Iktham~
-Iktham the cloud giant worries that his delivery service is too slow.
-~
-He is about 19 feet tall, with a pencil behind one ear.  Tape, paper and
-other packing materials spill out of his pockets.
-~
-6 0 -500 A 1
-18 5 6 260 2d2+11
--1 3600 45000 20
-8 8 4 0 4 0
-#4863
-smarl cloud giant~
-Smarl~
-Smarl the cloud giant is here, hawking his wares.
-~
-He is well dressed and well groomed, and you didn't think they even made
-shirts in XXXXXXXXXXXXL sizes!  He is considerably larger than some of the
-other cloud giants, leading you to suspect that he might have just a smidgen
-of royal blood.
-~
-6 0 -700 A 1
-18 5 6 260 2d2+11
--1 3600 45000 20
-8 8 4 0 4 0
-#4864
-hound giant~
-a giant hound~
-A giant hound roams about, looking for its master.
-~
-8 feet high at the shoulder, this monstrous beast could probably tear out
-your throat as easily as a fox does a chicken's.  He most likely would make
-a great guard dog.
-~
-224 0 -350 A 0
-10 12 12 80 2d2+6
--1 0 5000 13
-8 8 1
-#4865
-kronos titan~
-Kronos the titan~
-Kronos the titan is sitting here, thinking how puny cloud giants seem.
-~
-In all of your life, you never dreamed that a man could be so huge!!  Kronos
-is 30 feet tall if he is an inch, and his physique is the picture of muscular
-perfection.  His eyes are a cold gray, and give you the shivers.
-~
-39 0 -500 A 2
-30 -4 -4 720 4d4+18
--1 6000 110000 43
-6 6 1
-P
-generic_warrior
-#4866
-gorn giant cloud king~
-Gorn the cloud giant King~
-Gorn, King of the cloud giants, sits comfortably on his throne.
-~
-Gorn is larger than many of his subjects.  On his throne as much because
-of his might as because of his heritage, Gorn commands the respect of all
-cloud giants.
-~
-39 0 -500 A 1
-25 0 0 500 3d3+15
--1 5000 80000 20
-6 6 4 0 4 0
-P
-generic_warrior
-#4867
-flash storm giant~
-Flash the storm giant~
-Flash the storm giant stands around here, flexing his muscles. 
-~
-His skin has a greenish cast, and his eyes are lavender in hue.  Well over
-25 feet tall, Flash stands easily head and shoulders over the biggest of the
-cloud giant populace.
-~
-39 0 0 A 2
-30 -4 -4 720 4d4+18
--1 6000 110000 20
-8 8 4 0 4 0
-P
-generic_warrior
-P
-StormGiant
-#4868
-wyvern~
-the wyvern~
-A wyvern is here, flapping about.
-~
-About the size of a small elephant, with black and leathery skin, the wyvern
-as just as deadly as its breathing cousins, the dragons.
-~
-35 2048 -400 A 1
-20 4 4 320 3d3+12
--1 0 55000 24
-8 8 1
-P
-snake
-#4869
-master garuk wyvernmaster cloud giant~
-WyvernMaster Garuk~
-WyvernMaster Garuk lies here, dreaming of his charges.
-~
-Garuk has many scars from his dealings with the deadly wyverns.  For some
-reason, their deadly poison does not seem to have caught up with him yet.
-Maybe he has some natural immunity.
-~
-39 0 -500 A 1
-25 0 0 500 3d3+15
--1 5000 80000 20
-4 4 4 0 260 0
-P
-generic_warrior
-#4870
-arishh djinn lord~
-Arishh, Lord of the Djinn~
-A strong wind whips about the room.
-~
-He is wind personified.
-~
-38 264192 -1000 A 2
-30 -4 -4 720 4d4+18
--1 6000 110000 17
-8 8 4 32 0 0
-P
-air_elemental
-#4871
-alecto tisiphone megarea furies fury~
-Alecto, Tisiphone, and Megarea~
-Alecto, Tisiphone, and Megarea are here and they are furious!
-~
-They look like bitches from hell!
-~
-32806 2176 -1000 A 1
-25 0 0 500 3d3+15
--1 5000 80000 18
-8 8 2
-#4872
-fortress guard cloud giant~
-the cloud giant fortress guard~
-A massive cloud giant stands here, guarding the fortress.
-~
-He is much bigger and stronger than his cousins, and the look of grim 
-determination on his face tells you that there is nothing he would not do
-to defend his king.
-~
-101 0 -750 A 1
-23 1 2 424 3d3+14
--1 4600 70000 20
-8 8 4 0 4 0
-P
-generic_warrior
-#4873
-orc slave~
-an orc slave~
-An orc slave stands here in misery and in chains.
-~
-He looks rather pathetic, and lacks the energy to attack you.
-~
-2 32768 0 A 0
-10 12 12 80 2d2+6
--1 0 5000 22
-8 8 1
-#OBJECTS
-#4850
-light black orb~
-the Black Light~
-A black orb lies on the floor giving off a strange glow.
-~
-~
-1 128 65537 0
-0 0 999 0
-3 1 1
-A
-1 -1
-A
-3 -1
-#4851
-demon blade~
-the Demon Blade~
-You see a blade with demons dancing around it lying in front of you!
-~
-~
-5 33554466 8193 2684354560
-0 2 9 11
-8 20000 48000
-A
-40 2
-A
-32 5
-#4852
-orb stone ages~
-the Orb of Ages~
-A glittering stone has been dropped here.
-~
-~
-9 32 16385 0
-2 2 0 0
-2 10000 10000
-A
-9 10
-A
-4 1
-#4853
-hammer giant~
-a giant hammer~
-A giant hammer lies here.
-~
-~
-5 0 8193 0
-0 3 6 7
-17 3000 3000
-#4854
-giant letter opener~
-a giant letter opener~
-A giant letter opener sits here.
-~
-~
-5 0 8193 0
-0 4 2 11
-14 2000 1000
-A
-40 1
-#4855
-cleaver giant meat~
-a giant meat cleaver~
-A giant, bloody meat cleaver is stuck in the wall.
-~
-~
-5 64 8193 536871019
-0 4 7 5
-19 19000 19000
-A
-19 4
-A
-28 512
-#4856
-giant shield~
-a giant shield~
-A giant shield lies here.
-~
-~
-9 0 513 0
-12 12 0 0
-10 10 0
-#4857
-Gauntlets precision~
-the Gauntlets of Precision~
-A pair of finely crafted gauntlets lies here.
-~
-~
-9 2 129 0
-10 10 0 0
-2 20000 17000
-A
-2 2
-A
-18 2
-#4858
-skyblade sky blade~
-the Skyblade~
-Skyblade has been abandoned here.
-~
-~
-5 65 8193 536870912
-0 3 10 3
-20 20000 18000
-A
-19 3
-A
-13 -25
-#4859
-soul slasher evil blade~
-the Soul-Slasher~
-An evil-looking blade dares you to try to wield and use it.
-~
-~
-5 64 8193 1073741824
-0 4 8 3
-17 20000 20000
-A
-40 3
-A
-30 25
-#4860
-wyvern hide skirt~
-a skirt of wyvern hide~
-A pile of well-cured hide.
-~
-~
-9 0 33 0
-12 12 0 0
-8 20000 15000
-A
-2 1
-A
-9 3
-#4861
-key chaotic~
-a chaotic key~
-A chaotic key lies here.
-~
-~
-18 0 1 0
-3660 0 0 0
-1 1 -1
-#4862
-key giant~
-a giant key~
-A giant key lies here
-~
-~
-18 0 1 0
-3661 0 0 0
-3 0 -1
-#4863
-confusion sword~
-the Sword of Confusion~
-A sword lies here confusing you.
-~
-~
-5 33554432 8193 3758096384
-0 6 6 3
-20 50000 50000
-A
-40 5
-A
-30 28
 #ZONE
-#660
-Cloud Giant City~
-4904 30 2
-M 0 4851 1 4856
-E 1 4850 9 0
-E 2 4851 7 16
-M 0 4852 5 4900
-M 0 4852 5 4902
-M 0 4852 5 4870
-M 0 4852 5 4887
-M 0 4852 5 4886
-M 0 4853 5 4888
-M 0 4853 5 4899
-M 0 4853 5 4890
-M 0 4853 5 4887
-M 0 4853 5 4871
-M 0 4854 2 4867
-E 1 4853 9 16
-E 2 4856 9 11
-M 0 4854 2 4867
-E 1 4853 9 16
-E 2 4856 9 11
-M 0 4855 3 4904
-E 1 4853 9 16
-E 2 4856 9 11
-M 0 4855 3 4904
-E 1 4853 9 16
-E 2 4856 9 11
-M 0 4855 3 4870
-E 1 4853 9 16
-E 2 4856 9 11
-M 0 4856 1 4904
-M 0 4857 1 4866
-E 1 4852 2 17
-M 0 4858 1 4884
-M 0 4859 1 4892
-E 1 4855 5 16
-M 0 4860 1 4890
-M 0 4861 2 4893
-M 0 4861 2 4893
-M 0 4862 1 4894
-E 1 4854 5 16
-M 0 4863 1 4897
-S
 #650
 Cloud Giant Fortress~
 4949 45 2
-D 0 4933 2 2
-M 0 4864 2 4915
-M 0 4865 1 4931
-G 1 4863 5 
-E 2 4858 0 16
-M 0 4866 1 4936
-E 1 4862 1 17
-M 0 4867 1 4929
-E 1 4857 0 9
-M 0 4868 2 4917
-M 0 4868 2 4917
-M 0 4869 1 4917
-E 1 4860 0 13
-M 0 4870 1 4930
-G 1 4859 5 
-M 0 4871 1 4933
-E 1 4861 1 17
-M 0 4872 4 4913
-M 0 4872 4 4922
-M 0 4872 4 4919
-M 0 4872 4 4936
-M 0 4873 4 4924
-M 0 4873 4 4924
-M 0 4873 4 4925
-M 0 4873 4 4925
+D 0     4933     2     2
+M 0     4864     2     4915
+M 0     4865     1     4931
+G 1     4863     5
+E 2     4858     0     16
+M 0     4866     1     4936
+E 1     4862     1     17
+M 0     4867     1     4929
+E 1     4857     0     9
+M 0     4868     2     4917
+M 0     4868     2     4917
+M 0     4869     1     4917
+E 1     4860     0     13
+M 0     4870     1     4930
+G 1     4859     5
+M 0     4871     1     4933
+E 1     4861     1     17
+M 0     4872     4     4913
+M 0     4872     4     4922
+M 0     4872     4     4919
+M 0     4872     4     4936
+M 0     4873     4     4924
+M 0     4873     4     4924
+M 0     4873     4     4925
+M 0     4873     4     4925
 S
-#SHOPS
+#660
+Cloud Giant City~
+4904 30 2
+M 0     4851     1     4856
+E 1     4850     9     0
+E 2     4851     7     16
+M 0     4852     5     4900
+M 0     4852     5     4902
+M 0     4852     5     4870
+M 0     4852     5     4887
+M 0     4852     5     4886
+M 0     4853     5     4888
+M 0     4853     5     4899
+M 0     4853     5     4890
+M 0     4853     5     4887
+M 0     4853     5     4871
+M 0     4854     2     4867
+E 1     4853     9     16
+E 2     4856     9     11
+M 0     4854     2     4867
+E 1     4853     9     16
+E 2     4856     9     11
+M 0     4855     3     4904
+E 1     4853     9     16
+E 2     4856     9     11
+M 0     4855     3     4904
+E 1     4853     9     16
+E 2     4856     9     11
+M 0     4855     3     4870
+E 1     4853     9     16
+E 2     4856     9     11
+M 0     4856     1     4904
+M 0     4857     1     4866
+E 1     4852     2     17
+M 0     4858     1     4884
+M 0     4859     1     4892
+E 1     4855     5     16
+M 0     4860     1     4890
+M 0     4861     2     4893
+M 0     4861     2     4893
+M 0     4862     1     4894
+E 1     4854     5     16
+M 0     4863     1     4897
+S

@@ -1,3 +1,613 @@
+#MOBILES
+#5500
+demi lich~
+the demi-lich~
+The demi-lich leaps from his throne as you enter the room, his evil
+eyes fixed dead upon you!
+~
+The demi-lich is, perhaps, the single most powerful undead creature known
+to exist.  Greatly resembling a wight or mummy, and being gaunt and skeletal
+in form. It is, nevertheless a being of foreboding might. Its eye sockets
+are black and empty, save for the fierce pinpoints of light which serve as
+eyes. An aura of cold and darkness radiates from it, which makes it an 
+ominous and fearsome sight. Despite the wasted, rotten flesh it is garbed
+in the rich clothes of nobility.
+~
+32803 136 -1000 A 3
+50 -20 -20 2000 6d6+30
+-1 10000 500000 25
+8 8 1
+P
+generic_mage
+#5501
+keftab~
+Keftab, the ancient one~
+Keftab, the ancient one stands here, calmly searching ceaselessly.
+~
+A writhing, quivering mass of horrific, unspeakable flesh-like material, this
+ancient one stares coldly about through its many multifaceted eyes. Vicious,
+vile smelling liquid seeps through its flesh in many places, originating from
+the ghastly, crater like pores which pepper his body. Disgustingly, large
+portions of its flesh seem to bubble with an alien life of their own. The
+surface of its body, where not oozing, is covered with mottled, grey, mossy
+protrusions, like some strange malignant blemishes. It emits low, guttural
+mewling from its fanged, quivering orifice.
+~
+65 0 -1000 A 3
+45 -16 -16 1620 5d5+27
+-1 9000 330000 28
+8 8 1
+P
+generic_warrior
+#5502
+death crimson~
+a crimson death~
+A crimson death materializes from a dense patch of red mist.
+~
+Its skeletal form is garbed in a robe of crimson, the blood of its many
+victims stain the robe. Its skeletal figure resembles that of the angel of
+death. Its eyes glow with a furious fire to kill.
+~
+34 0 -1000 A 0
+40 -12 -12 1280 5d5+24
+-1 8000 220000 25
+8 8 4 0 1 0
+P
+firecaster
+#5503
+mist daemon~
+a mist daemon~
+A mist daemon stands here, in a cloud of grey mist.
+~
+A large demon like creature hovers above you, in a cloud of grey mist.
+Its winged form stares down at you in utter hatred.
+~
+34 0 -1000 A 2
+40 -12 -12 1280 5d5+24
+-1 8000 220000 26
+8 8 1
+#5504
+black slayer~
+a black slayer~
+A huge, shadowy figure materializes from the shadows around you.
+~
+The black slayer is a shadowy figure, about 7 feet in height. Garbed in
+a heavy, black cloak, in his right hand, he wields a wicked dagger.
+~
+39 1048576 -1000 A 1
+30 -4 -4 720 4d4+18
+-1 6000 110000 26
+8 8 1
+P
+generic_warrior
+#5505
+lost soul~
+a lost soul~
+A ghostly apparition floats here, staring at you in utter hatred.
+~
+The lost soul is a ghostly apparition, seeking revenge on the living.
+~
+34 34818 -1000 A 1
+15 8 8 180 2d2+9
+-1 3000 30000 28
+8 8 1
+#5506
+storm giant~
+a storm giant~
+A storm giant stands here, angered by your presence.
+~
+This huge creature is approximately 8 feet tall, He grasps a huge bolt
+of lightning it his right hand.... He doesn't look happy to see you.
+~
+34 0 -1000 A 0
+30 -4 -4 720 4d4+18
+-1 6000 110000 20
+8 8 4 0 4 0
+P
+generic_warrior
+P
+StormGiant
+#5507
+white gold manticore~
+a white gold manticore~
+A statuesque manticore stands here, crafted entirely of white gold.
+~
+The statue is beautifully crafted, the whole statue is formed entirely
+of white gold. Its eyes seem to watch your every move... they almost
+appear is if they were alive.
+~
+34 0 0 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 30
+8 8 0
+#5508
+flaming efreet~
+an efreet~
+A huge flaming figure stands here, with a glint of evil in his eyes.
+~
+The creature is formed entirely of flames. The creature gives off an
+intense heat.
+~
+32806 134217728 -1000 A 0
+25 0 0 500 3d3+15
+-1 5000 80000 26
+8 8 4 0 1 0
+P
+firecaster
+#5509
+hydra~
+the hydra~
+A huge eight headed hydra is sleeping here
+~
+The huge, scaled creature  has eight heads... each capable of breathing
+a dangerous stream of fire.
+~
+4194339 0 -1000 A 2
+30 -4 -4 720 4d4+18
+-1 30000 110000 24
+4 4 2
+P
+BreathWeapon
+#5510
+kraken~
+the kraken~
+A large squid-like creature erupts from the waters beneath you!
+~
+This large creature is a close relative of the squid but a much larger
+size. its huge tentacles grasp something... though you can not make out
+what the object is.
+~
+34 0 -1000 A 2
+35 -8 -8 980 4d4+21
+-1 7000 160000 11
+8 8 1
+#5511
+treant tree~
+the treant~
+A large tree-like creature reaches out for you with its many limbs.
+~
+It is a rather large creature resembling a tree. At the base of the trunk
+is a large opening that looks very much like a mouth.
+~
+4194339 33554432 -1000 A 2
+35 -8 -8 980 4d4+21
+-1 7000 160000 48
+8 8 1
+P
+generic_druid
+#5512
+githyanki~
+a githyanki~
+A disgusting creature of ethereal nature stands here, its body completely
+wrapped in bandages.
+~
+This man sized creature has bandages wrapped all about its body. Its eyes
+glow with a brilliant red fire, in its right hand he grasps a an extremely
+sharp blade of magical nature.
+~
+96 0 -1000 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 47
+8 8 1
+#5513
+kalas~
+kalas~
+Kalas, the guardian and knight of the castle stands here preparing himself
+for battle.
+~
+He is a large, muscular man of undead nature. He is clad in rather magical
+looking suit of armor, his sword burning fiercly.
+~
+35 33554560 -1000 A 3
+45 -16 -16 1620 5d5+27
+-1 9000 330000 25
+8 8 1
+P
+generic_warrior
+#5514
+death knight~
+the death knight~
+The death knight stands here, preparing to do you in.
+~
+This creature is the result of a powerful mage animating the dead remains
+of a once mighty warrior. Its eyes are fixed coldly upon you, unsheathing
+its sword, he charges for battle.
+~
+35 0 -1000 A 3
+50 -20 -20 2000 6d6+30
+-1 10000 500000 25
+8 8 1
+P
+generic_warrior
+#5515
+shadow daemon~
+a shadow daemon~
+A shadowy figure stands here, looking you over with greed.
+~
+This creature has almost no form, it looks like some sort of shadow with
+wings.
+~
+96 0 -1000 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 26
+8 8 1
+#5516
+gatekeeper gate keeper~
+the gatekeeper~
+A huge warrior stands here guarding the portal beyond.
+~
+He is a huge man, his strong, muscular body stands about 8 feet tall.
+He guards the portal beyond him angrily.
+~
+35 0 -1000 A 1
+25 0 0 500 3d3+15
+5000 80000
+8 8 1
+P
+blocker abyss north 5507
+P
+blocker abyss down 5500
+P
+generic_warrior
+#5517
+Gornn high shifter guildmaster~
+Gornn~
+Gornn, the shifter guildmaster, stands here continually changing form.
+~
+Your guildmaster looks remarkably normal, though you know this plain
+exterior hides a master of the art of skin change. He is wearing a woven
+tunic made of fine animal hair, and you notice a subtle altering of his
+features as he turns to face you.
+~
+3 0 1000 A 1
+50 -20 -20 2000 6d6+30
+-1 10000 500000 5
+8 8 2
+P
+shifter_guildmasters
+P
+death_knell
+#OBJECTS
+#5500
+bag~
+a bag~
+A small bag.
+~
+~
+15 0 16385 0
+50 0 0 0
+2 2 1
+#5501
+ancients sword~
+the sword of the Ancients~
+The Sword of the Ancients rests here
+~
+~
+5 33554433 8193 536871203
+0 5 5 3
+10 80000 50000
+A
+40 2
+A
+26 2
+#5502
+cloak dark blue pile silk~
+a pile of blue silk~
+A pile of dark blue silk lies here, rustling slightly.
+~
+~
+9 1 5 0
+10 10 0 0
+5 35000 20000
+A
+26 4
+#5503
+silver sleeves~
+a pair of silver sleeves~
+A pair of silver sleeves lies at your feet.
+~
+~
+9 1 257 73
+15 15 0 0
+7 35000 20000
+A
+1 1
+A
+26 8
+#5504
+rune covered belt~
+a Rune Covered Belt~
+An ornate looking belt lies here.
+~
+~
+9 1 2049 73
+12 12 0 0
+5 120000 50000
+A
+25 -5
+#5505
+helm dragons~
+the helm of the dragons~
+A strange helm lies here.
+~
+~
+9 33554433 17 73
+15 15 0 0
+7 800000 52000
+A
+40 1
+A
+18 1
+#5506
+rune breast plate~
+a rune covered breast plate~
+A rune covered breast plate lies here in the dirt
+~
+~
+9 33554433 9 73
+20 20 0 0
+13 175000 85000
+A
+26 1
+#5507
+silver shield~
+a silver shield~
+A Sturdy looking shield of silver rests against a nearby wall, gleaming
+brightly.
+~
+~
+9 33554432 513 73
+15 15 0 0
+7 125000 60000
+A
+26 4
+#5508
+black silver cloak~
+a black and silver cloak~
+A Black and silver Cloak lies crumpled in a corner.
+~
+~
+9 33554432 5 0
+15 15 0 0
+5 154000 52000
+A
+40 -2
+#5509
+metallic leg plates~
+a pair of metallic leg plates~
+A pair of leg plates formed of some metallic substance lie in pile.
+~
+~
+9 0 33 73
+20 20 0 0
+8 48000 28000
+A
+1 1
+A
+14 15
+#5510
+pair jeweled gauntlets~
+a pair of jeweled gauntlets~
+A pair of jewel encrusted gauntlets lie here.
+~
+~
+9 33554432 129 73
+13 13 0 0
+5 50000 60000
+A
+1 2
+A
+40 1
+#5511
+pitch black cloak~
+a pitch black cloak~
+A dark black cloak lies here in the dirt.
+~
+~
+9 33554496 1025 0
+15 15 0 0
+6 50000 40000
+A
+2 -2
+A
+5 3
+#5512
+flaming bracelet~
+a flaming bracelet~
+A diamond studded bracelet lies here, burning fiercely.
+~
+~
+9 33554432 4097 73
+6 6 0 0
+2 205000 80000
+A
+40 2
+A
+25 -3
+#5513
+black onyx ring~
+a black onyx ring~
+A black onyx ring lies here, just barely visible.
+~
+~
+9 33554432 3 0
+12 12 0 0
+1 150000 80000
+A
+18 3
+A
+19 2
+#5514
+shadowshiv shiv~
+the Shadowshiv~
+A small, wicked looking dagger lies here, its blade as black as night.
+~
+~
+5 33554432 24577 2147484086
+0 7 7 11
+7 150000 85000
+A
+40 1
+A
+32 5
+#5515
+two handed sword flaming~
+a flaming two handed sword~
+An finely crafted two handed sword lies here engulfed in flamed.
+~
+~
+5 33554432 8193 0
+0 4 5 3
+20 110000 67000
+A
+40 2
+A
+30 4
+#5516
+silver trident~
+a silver trident~
+A trident crafted from fine silver has been placed here.
+~
+~
+5 33554464 8193 0
+0 3 6 11
+10 85000 69032
+A
+40 1
+A
+32 3
+#5517
+sword sharpness~
+the sword of sharpness~
+A sword with a razor sharp blade lies here.
+~
+~
+5 64 8193 0
+0 3 4 3
+7 30000 20000
+A
+40 1
+#5518
+crystal ring~
+a crystal ring~
+A small crystal ring lies here.
+~
+~
+9 0 16387 0
+5 5 0 0
+1 14000 10000
+A
+3 -1
+A
+40 1
+#5519
+jewelled dagger~
+a jewelled dagger~
+A small dagger, encrusted with jewels lies here.
+~
+~
+5 64 24577 67109012
+0 3 8 11
+5 100000 25000
+A
+40 3
+#5520
+small medallion~
+a small medallion~
+A small medallion lies here among the dirt.
+~
+~
+9 0 5 0
+10 10 0 0
+5 30000 24000
+A
+3 4
+A
+4 -2
+#5521
+ivory bracelet~
+an ivory bracelet~
+A bracelet made of the finest ivory rests here.
+~
+~
+9 128 4097 0
+1 1 0 0
+1 10000 10000
+A
+1 -4
+A
+40 -4
+#5522
+fire blade~
+the fire blade~
+A large sword lies here, smoldering in flames.
+~
+~
+5 128 8193 0
+0 2 10 3
+10 25000 20000
+A
+40 -8
+A
+36 -9
+#5523
+soul amulet~
+the Soul Amulet~
+A magical looking amulet lies here, gleaming.
+~
+~
+9 128 5 0
+1 1 0 0
+1 5000 20000
+A
+1 -5
+A
+5 -5
+#5524
+runed key~
+a runed key~
+A small rune covered key lies here in the dirt.
+~
+~
+18 0 16385 0
+2 0 0 0
+1 1 -1
+#5525
+runed key~
+a runed key~
+A small rune covered key lies here in the dirt.~
+~
+18 0 16385 0
+5525 0 0 0
+1 0 -1
+E
+runed key~
+You see nothing special.
+~
+#5526
+runed key~
+a runed key~
+A small runed key lies here in the dirt.~
+~
+18 0 16385 0
+5526 0 0 0
+1 0 -1
+E
+runed key~
+You see nothing special.
+~
+#5527
+runed key~
+a runed key~
+A rune covered key lies here in the dirt.~
+~
+18 0 16385 0
+5527 0 0 0
+1 0 -1
+E
+runed key~
+You see nothing special.
+~
 #ROOMS
 #5500
 Gateway to the Abyss~
@@ -1542,769 +2152,150 @@ D4
 ~
 0 -1 5560
 S
-#MOBILES
-#5500
-demi lich~
-the demi-lich~
-The demi-lich leaps from his throne as you enter the room, his evil
-eyes fixed dead upon you!
-~
-The demi-lich is, perhaps, the single most powerful undead creature known
-to exist.  Greatly resembling a wight or mummy, and being gaunt and skeletal
-in form. It is, nevertheless a being of foreboding might. Its eye sockets
-are black and empty, save for the fierce pinpoints of light which serve as
-eyes. An aura of cold and darkness radiates from it, which makes it an 
-ominous and fearsome sight. Despite the wasted, rotten flesh it is garbed
-in the rich clothes of nobility.
-~
-32803 136 -1000 A 3
-50 -20 -20 2000 6d6+30
--1 10000 500000 25
-8 8 1
-P
-generic_mage
-#5501
-keftab~
-Keftab, the ancient one~
-Keftab, the ancient one stands here, calmly searching ceaselessly.
-~
-A writhing, quivering mass of horrific, unspeakable flesh-like material, this
-ancient one stares coldly about through its many multifaceted eyes. Vicious,
-vile smelling liquid seeps through its flesh in many places, originating from
-the ghastly, crater like pores which pepper his body. Disgustingly, large
-portions of its flesh seem to bubble with an alien life of their own. The
-surface of its body, where not oozing, is covered with mottled, grey, mossy
-protrusions, like some strange malignant blemishes. It emits low, guttural
-mewling from its fanged, quivering orifice.
-~
-65 0 -1000 A 3
-45 -16 -16 1620 5d5+27
--1 9000 330000 28
-8 8 1
-P
-generic_warrior
-#5502
-death crimson~
-a crimson death~
-A crimson death materializes from a dense patch of red mist.
-~
-Its skeletal form is garbed in a robe of crimson, the blood of its many
-victims stain the robe. Its skeletal figure resembles that of the angel of
-death. Its eyes glow with a furious fire to kill.
-~
-34 0 -1000 A 0
-40 -12 -12 1280 5d5+24
--1 8000 220000 25
-8 8 4 0 1 0
-P
-firecaster
-#5503
-mist daemon~
-a mist daemon~
-A mist daemon stands here, in a cloud of grey mist.
-~
-A large demon like creature hovers above you, in a cloud of grey mist.
-Its winged form stares down at you in utter hatred.
-~
-34 0 -1000 A 2
-40 -12 -12 1280 5d5+24
--1 8000 220000 26
-8 8 1
-#5504
-black slayer~
-a black slayer~
-A huge, shadowy figure materializes from the shadows around you.
-~
-The black slayer is a shadowy figure, about 7 feet in height. Garbed in
-a heavy, black cloak, in his right hand, he wields a wicked dagger.
-~
-39 1048576 -1000 A 1
-30 -4 -4 720 4d4+18
--1 6000 110000 26
-8 8 1
-P
-generic_warrior
-#5505
-lost soul~
-a lost soul~
-A ghostly apparition floats here, staring at you in utter hatred.
-~
-The lost soul is a ghostly apparition, seeking revenge on the living.
-~
-34 34818 -1000 A 1
-15 8 8 180 2d2+9
--1 3000 30000 28
-8 8 1
-#5506
-storm giant~
-a storm giant~
-A storm giant stands here, angered by your presence.
-~
-This huge creature is approximately 8 feet tall, He grasps a huge bolt
-of lightning it his right hand.... He doesn't look happy to see you.
-~
-34 0 -1000 A 0
-30 -4 -4 720 4d4+18
--1 6000 110000 20
-8 8 4 0 4 0
-P
-generic_warrior
-P
-StormGiant
-#5507
-white gold manticore~
-a white gold manticore~
-A statuesque manticore stands here, crafted entirely of white gold.
-~
-The statue is beautifully crafted, the whole statue is formed entirely
-of white gold. Its eyes seem to watch your every move... they almost
-appear is if they were alive.
-~
-34 0 0 A 1
-20 4 4 320 3d3+12
--1 4000 55000 30
-8 8 0
-#5508
-flaming efreet~
-an efreet~
-A huge flaming figure stands here, with a glint of evil in his eyes.
-~
-The creature is formed entirely of flames. The creature gives off an
-intense heat.
-~
-32806 134217728 -1000 A 0
-25 0 0 500 3d3+15
--1 5000 80000 26
-8 8 4 0 1 0
-P
-firecaster
-#5509
-hydra~
-the hydra~
-A huge eight headed hydra is sleeping here
-~
-The huge, scaled creature  has eight heads... each capable of breathing
-a dangerous stream of fire.
-~
-4194339 0 -1000 A 2
-30 -4 -4 720 4d4+18
--1 30000 110000 24
-4 4 2
-P
-BreathWeapon
-#5510
-kraken~
-the kraken~
-A large squid-like creature erupts from the waters beneath you!
-~
-This large creature is a close relative of the squid but a much larger
-size. its huge tentacles grasp something... though you can not make out
-what the object is.
-~
-34 0 -1000 A 2
-35 -8 -8 980 4d4+21
--1 7000 160000 11
-8 8 1
-#5511
-treant tree~
-the treant~
-A large tree-like creature reaches out for you with its many limbs.
-~
-It is a rather large creature resembling a tree. At the base of the trunk
-is a large opening that looks very much like a mouth.
-~
-4194339 33554432 -1000 A 2
-35 -8 -8 980 4d4+21
--1 7000 160000 48
-8 8 1
-P
-generic_druid
-#5512
-githyanki~
-a githyanki~
-A disgusting creature of ethereal nature stands here, its body completely
-wrapped in bandages.
-~
-This man sized creature has bandages wrapped all about its body. Its eyes
-glow with a brilliant red fire, in its right hand he grasps a an extremely
-sharp blade of magical nature.
-~
-96 0 -1000 A 1
-20 4 4 320 3d3+12
--1 4000 55000 47
-8 8 1
-#5513
-kalas~
-kalas~
-Kalas, the guardian and knight of the castle stands here preparing himself
-for battle.
-~
-He is a large, muscular man of undead nature. He is clad in rather magical
-looking suit of armor, his sword burning fiercly.
-~
-35 33554560 -1000 A 3
-45 -16 -16 1620 5d5+27
--1 9000 330000 25
-8 8 1
-P
-generic_warrior
-#5514
-death knight~
-the death knight~
-The death knight stands here, preparing to do you in.
-~
-This creature is the result of a powerful mage animating the dead remains
-of a once mighty warrior. Its eyes are fixed coldly upon you, unsheathing
-its sword, he charges for battle.
-~
-35 0 -1000 A 3
-50 -20 -20 2000 6d6+30
--1 10000 500000 25
-8 8 1
-P
-generic_warrior
-#5515
-shadow daemon~
-a shadow daemon~
-A shadowy figure stands here, looking you over with greed.
-~
-This creature has almost no form, it looks like some sort of shadow with
-wings.
-~
-96 0 -1000 A 1
-20 4 4 320 3d3+12
--1 4000 55000 26
-8 8 1
-#5516
-gatekeeper gate keeper~
-the gatekeeper~
-A huge warrior stands here guarding the portal beyond.
-~
-He is a huge man, his strong, muscular body stands about 8 feet tall.
-He guards the portal beyond him angrily.
-~
-35 0 -1000 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-P
-blocker abyss north 5507
-P
-blocker abyss down 5500
-P
-generic_warrior
-#5517
-Gornn high shifter guildmaster~
-Gornn~
-Gornn, the shifter guildmaster, stands here continually changing form.
-~
-Your guildmaster looks remarkably normal, though you know this plain
-exterior hides a master of the art of skin change. He is wearing a woven
-tunic made of fine animal hair, and you notice a subtle altering of his
-features as he turns to face you.
-~
-3 0 1000 A 1
-50 -20 -20 2000 6d6+30
--1 10000 500000 5
-8 8 2
-P
-shifter_guildmasters
-P
-death_knell
-#OBJECTS
-#5500
-bag~
-a bag~
-A small bag.
-~
-~
-15 0 16385 0
-50 0 0 0
-2 2 1
-#5501
-ancients sword~
-the sword of the Ancients~
-The Sword of the Ancients rests here
-~
-~
-5 33554433 8193 536871203
-0 5 5 3
-10 80000 50000
-A
-40 2
-A
-26 2
-#5502
-cloak dark blue pile silk~
-a pile of blue silk~
-A pile of dark blue silk lies here, rustling slightly.
-~
-~
-9 1 5 0
-10 10 0 0
-5 35000 20000
-A
-40 2
-A
-26 4
-#5503
-silver sleeves~
-a pair of silver sleeves~
-A pair of silver sleeves lies at your feet.
-~
-~
-9 1 257 73
-15 15 0 0
-7 35000 20000
-A
-1 1
-A
-26 8
-#5504
-rune covered belt~
-a Rune Covered Belt~
-An ornate looking belt lies here.
-~
-~
-9 1 2049 73
-12 12 0 0
-5 30000 15000
-A
-25 -5
-#5505
-helm dragons~
-the helm of the dragons~
-A strange helm lies here.
-~
-~
-9 33554433 17 73
-15 15 0 0
-7 50000 32000
-A
-40 1
-A
-1 1
-#5506
-rune breast plate~
-a rune covered breast plate~
-A rune covered breast plate lies here in the dirt
-~
-~
-9 33554433 9 73
-20 20 0 0
-13 75000 85000
-A
-3 1
-A
-26 1
-#5507
-silver shield~
-a silver shield~
-A Sturdy looking shield of silver rests against a nearby wall, gleaming
-brightly.
-~
-~
-9 33554432 513 73
-15 15 0 0
-7 75000 60000
-A
-26 4
-#5508
-black silver cloak~
-a black and silver cloak~
-A Black and silver Cloak lies crumpled in a corner.
-~
-~
-9 33554432 5 0
-15 15 0 0
-5 64000 32000
-A
-40 -2
-A
-3 3
-#5509
-metallic leg plates~
-a pair of metallic leg plates~
-A pair of leg plates formed of some metallic substance lie in pile.
-~
-~
-9 0 33 73
-20 20 0 0
-8 48000 28000
-A
-1 -1
-A
-4 1
-#5510
-pair jeweled gauntlets~
-a pair of jeweled gauntlets~
-A pair of jewel encrusted gauntlets lie here.
-~
-~
-9 33554432 129 73
-13 13 0 0
-5 50000 60000
-A
-1 2
-A
-40 1
-#5511
-pitch black cloak~
-a pitch black cloak~
-A dark black cloak lies here in the dirt.
-~
-~
-9 33554496 1025 0
-15 15 0 0
-6 50000 40000
-A
-2 -2
-A
-5 3
-#5512
-flaming bracelet~
-a flaming bracelet~
-A diamond studded bracelet lies here, burning fiercely.
-~
-~
-9 33554432 4097 73
-6 6 0 0
-2 25000 30000
-A
-40 2
-A
-25 -3
-#5513
-black onyx ring~
-a black onyx ring~
-A black onyx ring lies here, just barely visible.
-~
-~
-9 33554432 3 0
-12 12 0 0
-1 50000 50000
-A
-18 3
-A
-19 2
-#5514
-shadowshiv shiv~
-the Shadowshiv~
-A small, wicked looking dagger lies here, its blade as black as night.
-~
-~
-5 33554432 24577 2147484086
-0 7 7 11
-7 100000 65000
-A
-40 1
-A
-32 5
-#5515
-two handed sword flaming~
-a flaming two handed sword~
-An finely crafted two handed sword lies here engulfed in flamed.
-~
-~
-5 33554432 8193 0
-0 4 5 3
-20 50000 40000
-A
-40 2
-A
-30 4
-#5516
-silver trident~
-a silver trident~
-A trident crafted from fine silver has been placed here.
-~
-~
-5 33554464 8193 0
-0 3 6 11
-10 55000 42000
-A
-40 1
-A
-32 3
-#5517
-sword sharpness~
-the sword of sharpness~
-A sword with a razor sharp blade lies here.
-~
-~
-5 64 8193 0
-0 3 4 3
-7 30000 20000
-A
-40 1
-A
-17 3
-#5518
-crystal ring~
-a crystal ring~
-A small crystal ring lies here.
-~
-~
-9 0 16387 0
-5 5 0 0
-1 14000 10000
-A
-3 -1
-A
-40 1
-#5519
-jewelled dagger~
-a jewelled dagger~
-A small dagger, encrusted with jewels lies here.
-~
-~
-5 64 24577 67109012
-0 3 8 11
-5 100000 25000
-A
-40 3
-#5520
-small medallion~
-a small medallion~
-A small medallion lies here among the dirt.
-~
-~
-9 0 5 0
-10 10 0 0
-5 30000 24000
-A
-3 4
-A
-4 -2
-#5521
-ivory bracelet~
-an ivory bracelet~
-A bracelet made of the finest ivory rests here.
-~
-~
-9 128 4097 0
-1 1 0 0
-1 10000 10000
-A
-1 -4
-A
-40 -4
-#5522
-fire blade~
-the fire blade~
-A large sword lies here, smoldering in flames.
-~
-~
-5 128 8193 0
-0 2 10 3
-10 25000 20000
-A
-40 -8
-A
-36 -9
-#5523
-soul amulet~
-the Soul Amulet~
-A magical looking amulet lies here, gleaming.
-~
-~
-9 128 5 0
-1 1 0 0
-1 5000 20000
-A
-1 -5
-A
-5 -5
-#5524
-runed key~
-a runed key~
-A small rune covered key lies here in the dirt.
-~
-~
-18 0 16385 0
-2 0 0 0
-1 1 -1
-#5525
-runed key~
-a runed key~
-A small rune covered key lies here in the dirt.~
-~
-18 0 16385 0
-5525 0 0 0
-1 0 -1
-E
-runed key~
-You see nothing special.
-~
-#5526
-runed key~
-a runed key~
-A small runed key lies here in the dirt.~
-~
-18 0 16385 0
-5526 0 0 0
-1 0 -1
-E
-runed key~
-You see nothing special.
-~
-#5527
-runed key~
-a runed key~
-A rune covered key lies here in the dirt.~
-~
-18 0 16385 0
-5527 0 0 0
-1 0 -1
-E
-runed key~
-You see nothing special.
-~
 #ZONE
 #2650
 The Abyss~
 5599 30 1
-M 0 5517 1 5555              Shifter guildmaster
-M 0 5516 4 5500                       ; the Gatekeeper
-E 1 5517 0 16		; Sword of Sharpness
-M 0 5516 4 5500                      ; the Gatekeeper
-E 1 5517 0 16		; Sword of Sharpness
-M 0 5505 11 5502                    ; a Lost Soul
-M 0 5505 11 5502                    ; a Lost Soul
-M 0 5505 11 5503                    ; a Lost Soul
-D 0 5506 3 0                              ; Western End of the Misty Cavern
-M 0 5516 4 5507                      ; the Gatekeeper
-M 0 5516 4 5507                      ; the Gatekeeper
-M 0 5514 1 5508                    ; the Death knight
-E 1 5518 0 17		; A Crystal Ring
-M 0 5505 11 5509                    ; a Lost Soul
-M 0 5505 11 5510                    ; a Lost Soul
-M 0 5515 5 5511                      ; a Shadow Daemon
-M 0 5515 5 5511                      ; a Shadow Daemon
-M 0 5515 5 5511                      ; a Shadow Daemon
-M 0 5515 5 5511                      ; a Shadow Daemon
-M 0 5515 5 5511                      ; a Shadow Daemon
-M 0 5512 10 5511                    ; a Githyanki
-M 0 5512 10 5511                    ; a Githyanki
-M 0 5512 10 5511                    ; a Githyanki
-M 0 5512 10 5511                    ; a Githyanki
-M 0 5512 10 5511                    ; a Githyanki
-M 0 5512 10 5511                    ; a Githyanki
-M 0 5512 10 5511                    ; a Githyanki
-M 0 5510 1 5511                      ; the kraken
-E 1 5500 0 17		; a bag
-P 1 5516 0 5500		; a Silver Trident
-M 0 5511 1 5516                     ; the Treant
-E 1 5500 0 17		; a bag
-P 1 5520 0 5500		; A Small Medallion
-M 0 5515 9 5523                     ; a Shadow Daemon
-M 0 5515 9 5523                     ; a Shadow Daemon
-M 0 5505 11 5523                   ; a Lost Soul
-M 0 5512 10 5524                   ; a Githyanki
-M 0 5512 10 5524                   ; a Githyanki
-M 0 5505 11 5524                   ; a Lost Soul
-M 0 5505 11 5524                   ; a Lost Soul
-M 0 5512 10 5525                   ; a Githyanki
-M 0 5508 15 5526                   ; an Efreet
-E 1 5500 0 17		; a bag
-P 1 5503 0 5500		; A pair of silver sleeves
-M 0 5508 15 5526                   ; an Efreet
-M 0 5508 15 5526                   ; an Efreet
-D 0 5529 3 0                             ; Western End of the Courtyard
-D 0 5530 1 0                             ; Inside a Small Stone Building
-D 0 5535 5 0                             ; A Large Room
-M 0 5507 12 5537                     ; a White Gold Manticore
-E 1 5518 0 17		; A Crystal Ring
-M 0 5507 4 5537                    ; a White Gold Manticore
-M 0 5507 4 5537                    ; a White Gold Manticore
-M 0 5507 4 5537                    ; a White Gold Manticore
-M 0 5507 4 5537                    ; a White Gold Manticore
-M 0 5509 1 5542                      ; the Hydra
-G 1 5522 0 		; The fire blade
-G 2 5523 0 		; the Soul Amulet
-G 3 5521 0 		; An Ivory Bracelet
-M 0 5500 1 5546                    ; The Demi-Lich
-E 1 5513 0 1		; A Black Onyx Ring
-E 2 5513 0 2		; A Black Onyx Ring
-E 3 5506 0 5		; A Rune Covered Breast Plate
-E 4 5505 0 6		; The Helm of the Dragons
-E 5 5504 0 13		; A Rune Covered Belt
-D 0 5546 2 0                           ; Castle Throne Room
-M 0 5508 15 5547                 ; an Efreet
-M 0 5508 15 5547                 ; an Efreet
-M 0 5508 15 5547                 ; an Efreet
-D 0 5547 0 0                           ; The Vault
-M 0 5506 16 5550                 ; a Storm Giant
-M 0 5506 16 5550                 ; a Storm Giant
-M 0 5506 16 5550                 ; a Storm Giant
-E 1 5502 0 3		; A pile of blue silk
-E 2 5524 1 17		; A Runed Key
-M 0 5506 16 5550                ; a Storm Giant
-D 0 5550 1 1                          ; End of the Grand Hallway
-D 0 5551 3 1                          ; A Large Room
-D 0 5553 2 0                          ; The Castle Store Room
-M 0 5506 16 5554               ; a Storm Giant
-E 1 5502 0 3		; A pile of blue silk
-M 0 5506 16 5554               ; a Storm Giant
-D 0 5554 0 0                        ; Castle Barracks
-D 0 5554 2 0                        ; Castle Barracks
-D 0 5555 1 0                        ; Guest Room
-M 0 5508 15 5565             ; an Efreet
-M 0 5508 15 5565            ; an Efreet
-M 0 5508 15 5565		; an Efreet
-D 0 5566 3 0                      ; Beneath the Sacraficial Pit
-D 0 5567 1 0                      ; Entrance to the Sanctuary
-D 0 5568 0 0                      ; The Sanctuary
-D 0 5568 3 0                      ; The Sanctuary
-D 0 5569 1 0                      ; The Sanctuary
-D 0 5569 3 0                      ; The Sanctuary
-M 0 5502 1 5570              ; A Crimson Death
-E 1 5512 0 15		; A Flaming Bracelet
-E 2 5512 0 14		; A Flaming Bracelet
-E 3 5515 0 16		; A Flaming Two-Handed Sword
-D 0 5570 1 0                      ; Crimson's Death Room
-M 0 5504 8 5571            ; a Black Slayer
-M 0 5504 8 5571            ; a Black Slayer
-M 0 5504 8 5571            ; a Black Slayer
-M 0 5504 8 5571            ; a Black Slayer
-M 0 5504 8 5571            ; a Black Slayer
-E 1 5500 0 17		; a bag
-P 1 5514 10 5500		; the Shadowshiv
-M 0 5504 8 5571            ; a Black Slayer
-M 0 5504 8 5571            ; a Black Slayer
-M 0 5504 8 5571            ; a Black Slayer
-D 0 5571 2 0                      ; The Sanctuary
-D 0 5571 3 0                     ; The Sanctuary
-D 0 5572 1 0                     ; The Sanctuary
-M 0 5506 16 5573           ; a Storm Giant
-M 0 5506 16 5573           ; a Storm Giant
-D 0 5573 2 0                     ; Sanctuary Guard Post
-M 0 5513 1 5574             ; Kalas
-E 1 5513 0 2		; A Black Onyx Ring
-E 2 5502 0 8		; A Pair of Silver Boots
-E 3 5510 0 9		; A Pair of Jeweled Gauntlets
-E 4 5511 0 12		; A Pitch-Black Cloak
-E 5 5512 0 15		; A Flaming Bracelet
-E 6 5518 0 17		; A Crystal Ring
-E 7 5519 10 16         ; A jewelled dagger
-L 0 5519 10     LIMIT ON DAGGER BEST
-D 0 5574 0 0                    ; Chamber of Kalas
-D 0 5577 3 0                    ; End of a Narrow Passage
-M 0 5503 4 5578            ; A Mist Daemon
-M 0 5503 4 5578            ; A Mist Daemon
-M 0 5503 4 5578            ; A Mist Daemon
-E 1 5500 0 17		; a bag
-P 1 5507 0 5500		; Silver Shield
-P 2 5509 0 5500		; A Pair of Metallic Leg Plates
-P 3 5508 0 5500		; A Black and Silver Cloak
-D 0 5578 1 0                   ; The Mist
-D 0 5580 3 0                   ; The Castle Dungeon
-D 0 5581 1 0                   ; Secret Passage
-D 0 5581 2 0                   ; Secret Passage
-M 0 5501 1 5582           ; Keftab, the Ancient One
-E 1 5501 0 16		; The Sword of the Ancients
-D 0 5582 0 0                   ; Hall of Ancients
-D 0 5583 1 0                   ; A Small Alcove
-D 0 5584 1 0                   ; A Narrow Tunnel
+M 0     5517     1     5555    Shifter guildmaster
+M 0     5516     4     5500    ; the Gatekeeper
+E 1     5517     0     16    ; Sword of Sharpness
+M 0     5516     4     5500    ; the Gatekeeper
+E 1     5517     0     16    ; Sword of Sharpness
+M 0     5505     11     5502    ; a Lost Soul
+M 0     5505     11     5502    ; a Lost Soul
+M 0     5505     11     5503    ; a Lost Soul
+D 0     5506     3     0    ; Western End of the Misty Cavern
+M 0     5516     4     5507    ; the Gatekeeper
+M 0     5516     4     5507    ; the Gatekeeper
+M 0     5514     1     5508    ; the Death knight
+E 1     5518     0     17    ; A Crystal Ring
+M 0     5505     11     5509    ; a Lost Soul
+M 0     5505     11     5510    ; a Lost Soul
+M 0     5515     5     5511    ; a Shadow Daemon
+M 0     5515     5     5511    ; a Shadow Daemon
+M 0     5515     5     5511    ; a Shadow Daemon
+M 0     5515     5     5511    ; a Shadow Daemon
+M 0     5515     5     5511    ; a Shadow Daemon
+M 0     5512     10     5511    ; a Githyanki
+M 0     5512     10     5511    ; a Githyanki
+M 0     5512     10     5511    ; a Githyanki
+M 0     5512     10     5511    ; a Githyanki
+M 0     5512     10     5511    ; a Githyanki
+M 0     5512     10     5511    ; a Githyanki
+M 0     5512     10     5511    ; a Githyanki
+M 0     5510     1     5511    ; the kraken
+E 1     5500     0     17    ; a bag
+P 1     5516     0     5500    ; a Silver Trident
+M 0     5511     1     5516    ; the Treant
+E 1     5500     0     17    ; a bag
+P 1     5520     0     5500    ; A Small Medallion
+M 0     5515     9     5523    ; a Shadow Daemon
+M 0     5515     9     5523    ; a Shadow Daemon
+M 0     5505     11     5523    ; a Lost Soul
+M 0     5512     10     5524    ; a Githyanki
+M 0     5512     10     5524    ; a Githyanki
+M 0     5505     11     5524    ; a Lost Soul
+M 0     5505     11     5524    ; a Lost Soul
+M 0     5512     10     5525    ; a Githyanki
+M 0     5508     15     5526    ; an Efreet
+E 1     5500     0     17    ; a bag
+P 1     5503     0     5500    ; A pair of silver sleeves
+M 0     5508     15     5526    ; an Efreet
+M 0     5508     15     5526    ; an Efreet
+D 0     5529     3     0    ; Western End of the Courtyard
+D 0     5530     1     0    ; Inside a Small Stone Building
+D 0     5535     5     0    ; A Large Room
+M 0     5507     12     5537    ; a White Gold Manticore
+E 1     5518     0     17    ; A Crystal Ring
+M 0     5507     4     5537    ; a White Gold Manticore
+M 0     5507     4     5537    ; a White Gold Manticore
+M 0     5507     4     5537    ; a White Gold Manticore
+M 0     5507     4     5537    ; a White Gold Manticore
+M 0     5509     1     5542    ; the Hydra
+G 1     5522     0          ; The fire blade
+G 2     5523     0          ; the Soul Amulet
+G 3     5521     0          ; An Ivory Bracelet
+M 0     5500     1     5546    ; The Demi-Lich
+E 1     5513     0     1    ; A Black Onyx Ring
+E 2     5513     0     2    ; A Black Onyx Ring
+E 3     5506     0     5    ; A Rune Covered Breast Plate
+E 4     5505     0     6    ; The Helm of the Dragons
+E 5     5504     0     13    ; A Rune Covered Belt
+D 0     5546     2     0    ; Castle Throne Room
+M 0     5508     15     5547    ; an Efreet
+M 0     5508     15     5547    ; an Efreet
+M 0     5508     15     5547    ; an Efreet
+D 0     5547     0     0    ; The Vault
+M 0     5506     16     5550    ; a Storm Giant
+M 0     5506     16     5550    ; a Storm Giant
+M 0     5506     16     5550    ; a Storm Giant
+E 1     5502     0     3    ; A pile of blue silk
+E 2     5524     1     17    ; A Runed Key
+M 0     5506     16     5550    ; a Storm Giant
+D 0     5550     1     1    ; End of the Grand Hallway
+D 0     5551     3     1    ; A Large Room
+D 0     5553     2     0    ; The Castle Store Room
+M 0     5506     16     5554    ; a Storm Giant
+E 1     5502     0     3    ; A pile of blue silk
+M 0     5506     16     5554    ; a Storm Giant
+D 0     5554     0     0    ; Castle Barracks
+D 0     5554     2     0    ; Castle Barracks
+D 0     5555     1     0    ; Guest Room
+M 0     5508     15     5565    ; an Efreet
+M 0     5508     15     5565    ; an Efreet
+M 0     5508     15     5565    ; an Efreet
+D 0     5566     3     0    ; Beneath the Sacraficial Pit
+D 0     5567     1     0    ; Entrance to the Sanctuary
+D 0     5568     0     0    ; The Sanctuary
+D 0     5568     3     0    ; The Sanctuary
+D 0     5569     1     0    ; The Sanctuary
+D 0     5569     3     0    ; The Sanctuary
+M 0     5502     1     5570    ; A Crimson Death
+E 1     5512     0     15    ; A Flaming Bracelet
+E 2     5512     0     14    ; A Flaming Bracelet
+E 3     5515     0     16    ; A Flaming Two-Handed Sword
+D 0     5570     1     0    ; Crimson's Death Room
+M 0     5504     8     5571    ; a Black Slayer
+M 0     5504     8     5571    ; a Black Slayer
+M 0     5504     8     5571    ; a Black Slayer
+M 0     5504     8     5571    ; a Black Slayer
+M 0     5504     8     5571    ; a Black Slayer
+E 1     5500     0     17    ; a bag
+P 1     5514     10     5500    ; the Shadowshiv
+M 0     5504     8     5571    ; a Black Slayer
+M 0     5504     8     5571    ; a Black Slayer
+M 0     5504     8     5571    ; a Black Slayer
+D 0     5571     2     0    ; The Sanctuary
+D 0     5571     3     0    ; The Sanctuary
+D 0     5572     1     0    ; The Sanctuary
+M 0     5506     16     5573    ; a Storm Giant
+M 0     5506     16     5573    ; a Storm Giant
+D 0     5573     2     0    ; Sanctuary Guard Post
+M 0     5513     1     5574    ; Kalas
+E 1     5513     0     2    ; A Black Onyx Ring
+E 2     5502     0     8    ; A Pair of Silver Boots
+E 3     5510     0     9    ; A Pair of Jeweled Gauntlets
+E 4     5511     0     12    ; A Pitch-Black Cloak
+E 5     5512     0     15    ; A Flaming Bracelet
+E 6     5518     0     17    ; A Crystal Ring
+E 7     5519     10     16    ; A jewelled dagger
+L 0     5519     10          LIMIT ON DAGGER BEST
+D 0     5574     0     0    ; Chamber of Kalas
+D 0     5577     3     0    ; End of a Narrow Passage
+M 0     5503     4     5578    ; A Mist Daemon
+M 0     5503     4     5578    ; A Mist Daemon
+M 0     5503     4     5578    ; A Mist Daemon
+E 1     5500     0     17    ; a bag
+P 1     5507     0     5500    ; Silver Shield
+P 2     5509     0     5500    ; A Pair of Metallic Leg Plates
+P 3     5508     0     5500    ; A Black and Silver Cloak
+D 0     5578     1     0    ; The Mist
+D 0     5580     3     0    ; The Castle Dungeon
+D 0     5581     1     0    ; Secret Passage
+D 0     5581     2     0    ; Secret Passage
+M 0     5501     1     5582    ; Keftab, the Ancient One
+E 1     5501     0     16    ; The Sword of the Ancients
+D 0     5582     0     0    ; Hall of Ancients
+D 0     5583     1     0    ; A Small Alcove
+D 0     5584     1     0    ; A Narrow Tunnel
 S
-#SHOPS

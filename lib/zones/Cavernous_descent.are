@@ -1,3 +1,788 @@
+#MOBILES
+#5350
+grognitz chief bugbear~
+Grognitz~
+Grognitz, chief of the bugbears, sits here on his throne.
+~
+Grognitz is the size of a large stone giant, and you wonder if he isn't
+100% bugbear.  He looks down disdainfully at you from atop his huge throne.
+~
+35 0 -600 L 3
+30 -4 -4 720 4d5+18
+-1 6000 110000 45
+6 6 1
+Grognitz sneers at your puny attempts to subdue him!
+~
+Someone bellows, "Bring me MORE fresh KILLS! NOW!"
+~
+P
+generic_warrior
+S
+Grognitz sneers at your puny attempts to subdue him!
+~
+F
+Someone bellows, "Bring me MORE fresh KILLS! NOW!"
+~
+#5351
+xorn master huge~
+the master xorn~
+A huge xorn phases in through the wall and attacks!
+~
+This creature is from the elemental plane of earth, and is a relative of
+the earth elementals.  It has three arms, and its mouth is set squarely on
+top of its head.  This xorn in particular is of extraordinary size, and it
+dominates the lesser xorn in the area.
+~
+34 0 -800 A 2
+35 -8 -8 980 4d4+21
+-1 7000 160000 17
+8 8 4 16 0 0
+P
+earth_elemental
+#5352
+otyugh greater~
+a greater otyugh~
+An extremely large otyugh is here, wallowing in the filth.
+~
+This creature is a bloated mass of god knows what.  You are thoroughly
+disgusted with its presence, and decide to do away with it.  Unfortunately,
+it has the same ideas about you!
+~
+34 0 0 A 1
+18 5 6 260 2d2+11
+-1 0 45000 13
+8 8 1
+#5353
+living mold~
+a living mold~
+A patch of living mold shambles toward you.
+~
+This is a large patch of glowing purple mold, somehow imbued with a grim
+semblance of life.  It shambles toward you slowly, but surely.
+~
+34 0 0 A 1
+20 4 4 320 3d3+12
+-1 0 55000 16
+8 8 0
+#5354
+mushroom giant~
+a giant mushroom~
+A giant mushroom towers over you.
+~
+This is A 05 foot tall mushroom.  It looks like it would defend itself
+if provoked.  Better not mess with it.
+~
+2 0 0 A 1
+25 0 0 500 3d3+15
+-1 0 80000 16
+6 6 0
+#5355
+margoyle king~
+the margoyle King~
+The King of all margoyles stands here, eyeing you hungrily.
+~
+This margoyle is three times the size of his subjects, and you wonder
+how he got this big.  He looks like a formidable opponent.
+~
+35 128 -1000 A 2
+35 -8 -8 980 4d4+21
+-1 7000 160000 35
+8 8 1
+P
+generic_warrior
+#5356
+bugbear guard large~
+a large bugbear guard~
+A large bugbear guard stands here, alertly at watch for intruders.
+~
+This bugbear is basically a larger version of the male bugbear.  He carries
+a wickedly sharp stone headed spear.
+~
+34 0 -400 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 45
+8 8 1
+#5357
+bugbear guard elite~
+an elite bugbear guard~
+A fierce elite bugbear guard stands here, guarding his chief.
+~
+This guard almost rivals the chief in size.  He carries a sharp stone sword.
+He looks ready to fight.
+~
+35 0 -400 A 1
+25 0 0 500 3d3+15
+-1 5000 8000 45
+8 8 1
+P
+generic_warrior
+#5358
+bugbear infant~
+a bugbear infant~
+A bugbear infant is here, looking rather cute.
+~
+This little fuzz-ball is as cute as can be.  It is curled up into a little
+ball, sleeping.
+~
+2 0 0 A 0
+5 16 16 20 1d1+3
+-1 1000 500 45
+4 4 0
+#5359
+bugbear child~
+a bugbear child~
+A bratty looking bugbear child is here, grinning evilly.
+~
+This kid is 5 feet tall, and carries a wicked-looking slingshot.  Better
+not leave yourself vulnerable in his presence.
+~
+2 0 -375 A 0
+8 13 14 52 1d1+5
+-1 1600 3000 45
+8 8 1
+#5360
+bugbear female~
+a bugbear female~
+A bugbear female is here, looking buff.
+~
+This is one BIG mama!  She is what the male Bugbears live for!
+~
+2 0 -200 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 45
+8 8 2
+#5361
+bugbear common male~
+a bugbear male~
+A male bugbear commoner is here, socializing.
+~
+This is a normal bugbear male.  He looks at you, and realizes that you
+should not be here!
+~
+2 0 -300 A 1
+18 5 6 260 2d4+11
+-1 3600 45000 45
+8 8 1
+#5362
+margoyle~
+a margoyle~
+A stone margoyle is here, standing very still.
+~
+A margoyle is a relative of the gargoyle, but is built more like a dwarf.
+It has wickedly sharp claws, and granite hard skin.  This mother is TOUGH!
+~
+34 0 -750 A 1
+25 0 0 500 3d3+15
+-1 5000 80000 35
+8 8 1
+#5363
+xorn lesser~
+a lesser xorn~
+A xorn is here, feeding on the crystals.
+~
+A xorn is a creature from the elemental plane of earth.  It has three
+arms, and a gaping maw in the top of its head.
+~
+34 0 -500 A 2
+30 -4 -4 720 4d4+18
+-1 6000 110000 17
+8 8 4 16 0 0
+P
+earth_elemental
+#5364
+slime red~
+a red slime~
+A red colored slime is here, looking wet and sticky.
+~
+It looks like a puddle of blood on the floor at first, until it moves.  It
+quivers and shakes like a huge jello mold, as it slowly creeps toward you.
+~
+34 0 0 A 0
+12 10 11 116 2d2+8
+-1 0 15000 39
+8 8 0
+#5365
+cave thing~
+a cave thing~
+A slavering cave thing stands here.
+~
+This thing looks like a cross between a grue and an alien straight out of
+Alien 3, with the most fearsome aspects of both.  It is a carnivore, living
+off the flesh of stupid adventurers.
+~
+96 0 0 A 2
+40 -12 -12 1280 5d5+24
+-1 8000 220000 13
+8 8 0
+#5366
+rok man~
+a rok man~
+A rok man blends in with the cave wall here.
+~
+This is a larger version of the earth elemental, with the form of a large
+man or giant.  It has limited intelligence, though.  It looks powerful.
+~
+64 0 0 A 4
+50 -29 -29 50d8+1721 5d8+28
+-1 3402 160000 17
+8 8 4 16 0 8192
+P
+earth_elemental
+#5367
+hero~
+a great hero~
+A hero of the land stands here, looking brave.
+~
+He is adorned with many medals of honor and his sword and armor are polished
+to a glossy sheen.  He has the scars of many battles on his powerful body.
+~
+69 128 800 A 2
+40 -12 -12 1280 5d5+24
+8000 220000
+8 8 1
+P
+generic_paladin
+#5368
+salamander frost~
+a frost salamander~
+A long white salamander is here, emanating searing cold.
+~
+A frost salamander looks like a giant lizard with six legs.  It is covered
+with bluish white scales, and is 20 feet long.
+~
+96 0 -500 A 0
+30 -4 -4 720 4d4+18
+-1 0 110000 12
+8 8 4 0 2 1
+P
+coldcaster
+#5369
+flame salamander~
+a flame salamander~
+A flaming salamander looks at you with red eyes.
+~
+A flame salamander is a form of free-willed fire elemental that looks like
+a giant snake (12' to 16' long) with the head and limbs of a lizard.  It has
+scales of bright orange-yellow and orange-red.
+~
+96 134217728 -500 A 0
+30 -4 -4 720 4d4+18
+-1 0 110000 12
+8 8 5 0 1 2
+P
+firecaster
+#5370
+purple worm~
+a purple worm~
+A 100 foot long dark purple worm is here.
+~
+Purple worms are huge, slime-covered creatures over 100 feet long and 8 to
+10 feet in diameter.  These monsters tunnel through the earth, burrowing
+up from the ground to feed on surface-dwelling creatures.
+~
+4194369 0 0 A 0
+50 -20 -20 2000 6d6+30
+-1 0 500000 8
+8 8 4 16 0 0
+P
+fido
+#5371
+caecilia~
+a caecilia~
+A cave dwelling caecilia looks at you with pale, unblinking eyes.
+~
+These giant grey wormlike creatures are about 30 feet long.  They attack
+with their cavernous mouths and sharp teeth.  It looks hungry.
+~
+96 0 -200 A 2
+35 -8 -8 980 4d4+21
+-1 0 160000 8
+8 8 2
+#5372
+black pudding~
+a black pudding~
+A quivering black pudding oozes along the floor.
+~
+A black pudding is a black amorphous blob 5-30 feet in diameter.  It is
+non-intelligent and constantly hungry.
+~
+96 0 0 A 2
+30 -4 -4 720 4d4+18
+-1 0 110000 39
+8 8 0
+#5373
+gelatinous cube~
+a gelatinous cube~
+A clear quivering cube scours the cavern.
+~
+A gelatinous cube is a scavenger of the area, it is acid based, and it
+feeds off the refuse the others leave behind.  You see some coins inside
+its body, obviously indigestible.
+~
+96 0 0 A 1
+20 4 4 320 3d3+12
+-1 0 55000 39
+8 8 3 0 128 0
+P
+RustMonster
+#OBJECTS
+#5350
+symbol holy dwarven silver~
+a dwarven holy symbol~
+A silver holy symbol lies here on the ground
+~
+~
+4 0 16385 0
+45 10 10 23
+1 0 5
+#5351
+staff red oak~
+a red oak staff~
+A staff has carelessly been left here.
+~
+~
+4 64 16385 12
+12 10 10 5
+5 8000 4000
+#5352
+cloak minor distortion~
+a cloak of minor distortion~
+A cloak of distortion shimmers in front of you.
+~
+~
+9 0 5 76
+7 7 0 0
+2 48500 34200
+A
+17 -30
+#5353
+mithril axe~
+a mithril axe~
+A mithril axe lies here.
+~
+~
+5 1 8193 507
+0 5 5 5
+12 23000 11500
+A
+40 2
+#5354
+potion healing golden~
+a golden potion~
+A small golden potion rests here.
+~
+~
+10 64 16385 0
+12 15 -1 -1
+1 5500 950
+#5355
+plate leggings~
+a pair of plate leggings~
+A pair of plate leggings is lying here on the ground.
+~
+~
+9 0 33 73
+7 7 0 0
+8 500 70
+#5356
+potion fly crystal clear~
+a crystal clear potion~
+a crystal clear potion lies here.
+~
+~
+10 64 16385 0
+10 69 -1 -1
+1 3000 950
+#5357
+bone leg~
+a large leg bone~
+A large leg bone rests on the ground.
+~
+crush~
+5 0 8193 0
+0 1 4 7
+5 150 60
+#5358
+wand lightning blue silver~
+a silvery blue wand~
+A silvery blue wand has been dropped in the dirt
+~
+~
+3 33554497 16385 14
+6 10 10 25
+1 80000 40000
+#5359
+arm rotted~
+a rotten arm~
+A rotted arm floats lazily by your feet.
+~
+~
+19 0 1 0
+50 0 0 1
+20 0 0
+#5360
+potion blue~
+a blue potion~
+A blue potion has been left here.
+~
+~
+10 64 1 0
+15 28 -1 -1
+1 1000 300
+#5361
+shield large~
+a large round shield~
+A large round shield has been left here.
+~
+~
+9 0 513 73
+15 15 0 0
+10 100 8
+#5362
+skull white~
+a strange white skull~
+A strange white skull lies on the floor looking at you.
+~
+~
+9 192 17 0
+1 1 0 0
+30 5000 2500
+A
+2 -4
+#5363
+bone glass~
+a bone~
+There is a glass-like bone lying here.
+~
+~
+5 0 24577 0
+0 1 4 7
+5 2 300
+#5364
+body half eaten half-eaten~
+a half-eaten body~
+A half-eaten body is here, looking very messy.
+~
+~
+15 0 1 0
+100 0 -1 0
+50 0 100
+#5365
+gem pulsing~
+a pulsing gem~
+A gem pulsing with power lies here.
+~
+~
+1 67 81921 536870912
+0 0 -1 0
+1 8000 500
+#5366
+spear stone~
+a stone spear~
+A spear with a stone head lies here.
+~
+~
+5 0 8193 99
+0 1 12 1
+18 1000 500
+A
+19 2
+A
+18 1
+#5367
+stone sword~
+a stone sword~
+A sword crafted of stone lies here.
+~
+~
+5 0 8193 107
+0 2 8 3
+20 2500 2000
+A
+1 1
+A
+19 2
+A
+18 -3
+#5368
+crystal blade~
+the Crystal Blade~
+A blade made from sharp crystal lies here, unclaimed.
+~
+~
+5 66 8193 2147483755
+0 3 6 3
+24 10000 19000
+A
+40 2
+A
+1 2
+A
+13 15
+#5369
+skull helm~
+the Skull Helm~
+A helmet fashioned from a human skull lies here.
+~
+~
+9 64 17 2684354633
+6 6 0 0
+2 12000 15000
+A
+40 1
+A
+5 2
+A
+3 -4
+#5370
+ring rusty~
+a rusty ring~
+An old rusty ring lies here in the dirt.
+~
+~
+9 64 3 0
+5 5 0 0
+1 10 10000
+A
+26 128
+#5371
+potion red slimy~
+a red slimy potion~
+a vial of red slime rests on the ground here.
+~
+~
+10 0 16385 0
+15 83 85 -1
+1 2500 1000
+#5372
+mold dust~
+mold dust~
+A small pile of mold dust sits here, waiting to be collected.
+~
+~
+4 32 16385 0
+20 1 1 38
+1 1000 1000
+#5373
+claws margoyle~
+the Margoyle claws~
+A pair of sharp Margoyle claws is here, looking deadly.
+~
+~
+9 0 129 99
+2 2 0 0
+5 5000 15000
+A
+32 2
+A
+40 1
+#5374
+potion shield stone skin smokey~
+a smokey potion~
+A smoky potion sits here.
+~
+~
+10 64 16385 0
+40 1 73 92
+1 20000 5000
+#5375
+pain wand~
+the wand of pain~
+A wand engraved with runes of pain lies here.
+~
+~
+3 66 16385 2147483660
+40 20 20 67
+1 40000 19000
+#5376
+potion sanc heal glowing~
+a glowing potion~
+A glowing potion rests here.
+~
+~
+10 65601 16385 0
+20 36 28 -1
+1 25000 6000
+#5377
+armband mystic~
+the Mystic Armband~
+A glowing armband lies here, why not take it?
+~
+~
+9 33554887 4097 0
+15 15 0 0
+2 40000 40000
+A
+9 10
+A
+40 3
+#5378
+staff gnarled~
+a gnarled staff~
+An old, gnarled staff sits here.
+~
+~
+4 82 16385 536870926
+40 3 3 94
+1 20000 10000
+#5379
+potion fireshield blistering red~
+a blistering red hot potion~
+A vial of blistering red hot liquid lies here, abandoned.
+~
+~
+10 33554496 1 0
+30 81 -1 -1
+1 40000 40000
+#5380
+ice pike~
+an ice pike~
+A sharpened pike made from ice lies here defrosting.
+~
+~
+5 0 8193 0
+0 2 4 11
+8 3000 350
+A
+26 1
+#5381
+skull~
+a skull~
+A skull lies on the ground here
+~
+~
+12 0 16385 0
+0 0 0 0
+5 0 0
+#5382
+drow long sword longsword~
+a drow longsword~
+A drow longsword lies here
+~
+~
+5 64 8193 0
+0 1 8 3
+5 10000 5000
+A
+40 4
+#5383
+drow chain shirt~
+a drow chain shirt~
+A drow chain shirt lies here
+~
+~
+9 64 9 0
+8 8 0 0
+5 8000 2000
+A
+17 -10
+#5384
+drow gauntlets~
+a pair of drow chain gauntlets~
+A pair of drow chain gauntlets lies here
+~
+~
+9 64 129 0
+8 8 0 0
+5 6000 1500
+#5385
+crystal sword~
+the Crystal Sword~
+A transparent crystalline sword floats here.
+~
+~
+5 67 8193 3221225472
+0 7 2 3
+10 20000 5000
+A
+18 -2
+A
+19 2
+#5386
+flesh food~
+human flesh~
+Some bits of human flesh are rotting on the floor here.
+~
+~
+19 0 1 0
+3 0 0 0
+1 0 0
+#5387
+bone sword~
+a bone sword~
+A two handed bone sword is lying on the ground.
+~
+~
+5 0 8193 0
+0 2 5 7
+17 4560 2355
+#5388
+helm metal~
+a metal helm~
+A metal helm is lying here on the ground.
+~
+~
+9 0 17 73
+7 7 0 0
+8 500 70
+#5389
+ring opal~
+an Opal Ring~
+A ring with a stone that blends into the dirt has been left here.
+~
+~
+9 1 3 0
+5 5 0 0
+1 30000 25000
+A
+40 2
+#5390
+elf corpse~
+the corpse of an elven adventurer~
+An elven adventurer's corpse, covered with bite marks, is here.  It has
+been slightly drained of blood.  Apparently the cave spiders didn't like
+the taste of elven blood very much.  It is fully equipped.
+~
+~
+15 0 1 0
+200 0 -1 0
+100 23222 1565
+#5391
+skeleton troglodyte~
+the troglodyte skeleton~
+A troglodyte skeleton.
+~
+~
+15 0 1 0
+60 0 0 0
+10 1 1
+#5392
+bones broken pile~
+a pile of broken bones~
+A collection of broken bones from past meals lies here.
+~
+~
+15 0 0 0
+50 0 0 0
+20 1 1
+#5393
+potion cure critic chartreuse~
+a chartreuse potion~
+A chartreuse potion is sitting here.
+~
+~
+10 64 16385 0
+15 15 3 1
+2 7900 1000
+#5394
+corpses pile~
+a pile of corpses~
+A pile of bloody mutilated corpses lay here rotting.
+~
+~
+12 0 0 0
+0 0 0 0
+100 1 -1
 #ROOMS
 #5350
 Cavern Mouth~
@@ -2065,993 +2850,205 @@ D1
 ~
 0 -1 5467
 S
-#MOBILES
-#5350
-grognitz chief bugbear~
-Grognitz~
-Grognitz, chief of the bugbears, sits here on his throne.
-~
-Grognitz is the size of a large stone giant, and you wonder if he isn't
-100% bugbear.  He looks down disdainfully at you from atop his huge throne.
-~
-35 0 -600 L 3
-30 -4 -4 720 4d5+18
--1 6000 110000 45
-6 6 1
-Grognitz sneers at your puny attempts to subdue him!
-~
-Someone bellows, "Bring me MORE fresh KILLS! NOW!"
-~
-P
-generic_warrior
-S
-Grognitz sneers at your puny attempts to subdue him!
-~
-F
-Someone bellows, "Bring me MORE fresh KILLS! NOW!"
-~
-#5351
-xorn master huge~
-the master xorn~
-A huge xorn phases in through the wall and attacks!
-~
-This creature is from the elemental plane of earth, and is a relative of
-the earth elementals.  It has three arms, and its mouth is set squarely on
-top of its head.  This xorn in particular is of extraordinary size, and it
-dominates the lesser xorn in the area.
-~
-34 0 -800 A 2
-35 -8 -8 980 4d4+21
--1 7000 160000 17
-8 8 4 16 0 0
-P
-earth_elemental
-#5352
-otyugh greater~
-a greater otyugh~
-An extremely large otyugh is here, wallowing in the filth.
-~
-This creature is a bloated mass of god knows what.  You are thoroughly
-disgusted with its presence, and decide to do away with it.  Unfortunately,
-it has the same ideas about you!
-~
-34 0 0 A 1
-18 5 6 260 2d2+11
--1 0 45000 13
-8 8 1
-#5353
-living mold~
-a living mold~
-A patch of living mold shambles toward you.
-~
-This is a large patch of glowing purple mold, somehow imbued with a grim
-semblance of life.  It shambles toward you slowly, but surely.
-~
-34 0 0 A 1
-20 4 4 320 3d3+12
--1 0 55000 16
-8 8 0
-#5354
-mushroom giant~
-a giant mushroom~
-A giant mushroom towers over you.
-~
-This is A 05 foot tall mushroom.  It looks like it would defend itself
-if provoked.  Better not mess with it.
-~
-2 0 0 A 1
-25 0 0 500 3d3+15
--1 0 80000 16
-6 6 0
-#5355
-margoyle king~
-the margoyle King~
-The King of all margoyles stands here, eyeing you hungrily.
-~
-This margoyle is three times the size of his subjects, and you wonder
-how he got this big.  He looks like a formidable opponent.
-~
-35 128 -1000 A 2
-35 -8 -8 980 4d4+21
--1 7000 160000 35
-8 8 1
-P
-generic_warrior
-#5356
-bugbear guard large~
-a large bugbear guard~
-A large bugbear guard stands here, alertly at watch for intruders.
-~
-This bugbear is basically a larger version of the male bugbear.  He carries
-a wickedly sharp stone headed spear.
-~
-34 0 -400 A 1
-20 4 4 320 3d3+12
--1 4000 55000 45
-8 8 1
-#5357
-bugbear guard elite~
-an elite bugbear guard~
-A fierce elite bugbear guard stands here, guarding his chief.
-~
-This guard almost rivals the chief in size.  He carries a sharp stone sword.
-He looks ready to fight.
-~
-35 0 -400 A 1
-25 0 0 500 3d3+15
--1 5000 8000 45
-8 8 1
-P
-generic_warrior
-#5358
-bugbear infant~
-a bugbear infant~
-A bugbear infant is here, looking rather cute.
-~
-This little fuzz-ball is as cute as can be.  It is curled up into a little
-ball, sleeping.
-~
-2 0 0 A 0
-5 16 16 20 1d1+3
--1 1000 500 45
-4 4 0
-#5359
-bugbear child~
-a bugbear child~
-A bratty looking bugbear child is here, grinning evilly.
-~
-This kid is 5 feet tall, and carries a wicked-looking slingshot.  Better
-not leave yourself vulnerable in his presence.
-~
-2 0 -375 A 0
-8 13 14 52 1d1+5
--1 1600 3000 45
-8 8 1
-#5360
-bugbear female~
-a bugbear female~
-A bugbear female is here, looking buff.
-~
-This is one BIG mama!  She is what the male Bugbears live for!
-~
-2 0 -200 A 0
-15 8 8 180 2d2+9
--1 3000 30000 45
-8 8 2
-#5361
-bugbear common male~
-a bugbear male~
-A male bugbear commoner is here, socializing.
-~
-This is a normal bugbear male.  He looks at you, and realizes that you
-should not be here!
-~
-2 0 -300 A 1
-18 5 6 260 2d4+11
--1 3600 45000 45
-8 8 1
-#5362
-margoyle~
-a margoyle~
-A stone margoyle is here, standing very still.
-~
-A margoyle is a relative of the gargoyle, but is built more like a dwarf.
-It has wickedly sharp claws, and granite hard skin.  This mother is TOUGH!
-~
-34 0 -750 A 1
-25 0 0 500 3d3+15
--1 5000 80000 35
-8 8 1
-#5363
-xorn lesser~
-a lesser xorn~
-A xorn is here, feeding on the crystals.
-~
-A xorn is a creature from the elemental plane of earth.  It has three
-arms, and a gaping maw in the top of its head.
-~
-34 0 -500 A 2
-30 -4 -4 720 4d4+18
--1 6000 110000 17
-8 8 4 16 0 0
-P
-earth_elemental
-#5364
-slime red~
-a red slime~
-A red colored slime is here, looking wet and sticky.
-~
-It looks like a puddle of blood on the floor at first, until it moves.  It
-quivers and shakes like a huge jello mold, as it slowly creeps toward you.
-~
-34 0 0 A 0
-12 10 11 116 2d2+8
--1 0 15000 39
-8 8 0
-#5365
-cave thing~
-a cave thing~
-A slavering cave thing stands here.
-~
-This thing looks like a cross between a grue and an alien straight out of
-Alien 3, with the most fearsome aspects of both.  It is a carnivore, living
-off the flesh of stupid adventurers.
-~
-96 0 0 A 2
-40 -12 -12 1280 5d5+24
--1 8000 220000 13
-8 8 0
-#5366
-rok man~
-a rok man~
-A rok man blends in with the cave wall here.
-~
-This is a larger version of the earth elemental, with the form of a large
-man or giant.  It has limited intelligence, though.  It looks powerful.
-~
-64 0 0 A 4
-50 -29 -29 50d8+1721 5d8+28
--1 3402 160000 17
-8 8 4 16 0 8192
-P
-earth_elemental
-#5367
-hero~
-a great hero~
-A hero of the land stands here, looking brave.
-~
-He is adorned with many medals of honor and his sword and armor are polished
-to a glossy sheen.  He has the scars of many battles on his powerful body.
-~
-69 128 800 A 2
-40 -12 -12 1280 5d5+24
-8000 220000
-8 8 1
-P
-generic_paladin
-#5368
-salamander frost~
-a frost salamander~
-A long white salamander is here, emanating searing cold.
-~
-A frost salamander looks like a giant lizard with six legs.  It is covered
-with bluish white scales, and is 20 feet long.
-~
-96 0 -500 A 0
-30 -4 -4 720 4d4+18
--1 0 110000 12
-8 8 4 0 2 1
-P
-coldcaster
-#5369
-flame salamander~
-a flame salamander~
-A flaming salamander looks at you with red eyes.
-~
-A flame salamander is a form of free-willed fire elemental that looks like
-a giant snake (12' to 16' long) with the head and limbs of a lizard.  It has
-scales of bright orange-yellow and orange-red.
-~
-96 134217728 -500 A 0
-30 -4 -4 720 4d4+18
--1 0 110000 12
-8 8 5 0 1 2
-P
-firecaster
-#5370
-purple worm~
-a purple worm~
-A 100 foot long dark purple worm is here.
-~
-Purple worms are huge, slime-covered creatures over 100 feet long and 8 to
-10 feet in diameter.  These monsters tunnel through the earth, burrowing
-up from the ground to feed on surface-dwelling creatures.
-~
-4194369 0 0 A 0
-50 -20 -20 2000 6d6+30
--1 0 500000 8
-8 8 4 16 0 0
-P
-fido
-#5371
-caecilia~
-a caecilia~
-A cave dwelling caecilia looks at you with pale, unblinking eyes.
-~
-These giant grey wormlike creatures are about 30 feet long.  They attack
-with their cavernous mouths and sharp teeth.  It looks hungry.
-~
-96 0 -200 A 2
-35 -8 -8 980 4d4+21
--1 0 160000 8
-8 8 2
-#5372
-black pudding~
-a black pudding~
-A quivering black pudding oozes along the floor.
-~
-A black pudding is a black amorphous blob 5-30 feet in diameter.  It is
-non-intelligent and constantly hungry.
-~
-96 0 0 A 2
-30 -4 -4 720 4d4+18
--1 0 110000 39
-8 8 0
-#5373
-gelatinous cube~
-a gelatinous cube~
-A clear quivering cube scours the cavern.
-~
-A gelatinous cube is a scavenger of the area, it is acid based, and it
-feeds off the refuse the others leave behind.  You see some coins inside
-its body, obviously indigestible.
-~
-96 0 0 A 1
-20 4 4 320 3d3+12
--1 0 55000 39
-8 8 3 0 128 0
-P
-RustMonster
-#OBJECTS
-#5350
-symbol holy dwarven silver~
-a dwarven holy symbol~
-A silver holy symbol lies here on the ground
-~
-~
-4 0 16385 0
-45 10 10 23
-1 0 5
-#5351
-staff red oak~
-a red oak staff~
-A staff has carelessly been left here.
-~
-~
-4 64 16385 12
-12 10 10 5
-5 8000 4000
-#5352
-cloak minor distortion~
-a cloak of minor distortion~
-A cloak of distortion shimmers in front of you.
-~
-~
-9 0 5 76
-7 7 0 0
-2 8500 6200
-A
-17 -30
-#5353
-mithril axe~
-a mithril axe~
-A mithril axe lies here.
-~
-~
-5 1 8193 507
-0 5 5 5
-12 23000 11500
-A
-40 2
-#5354
-potion healing golden~
-a golden potion~
-A small golden potion rests here.
-~
-~
-10 64 16385 0
-12 15 -1 -1
-1 5500 950
-#5355
-plate leggings~
-a pair of plate leggings~
-A pair of plate leggings is lying here on the ground.
-~
-~
-9 0 33 73
-7 7 0 0
-8 500 70
-#5356
-potion fly crystal clear~
-a crystal clear potion~
-a crystal clear potion lies here.
-~
-~
-10 64 16385 0
-10 69 -1 -1
-1 3000 950
-#5357
-bone~
-a large leg bone~
-A large leg bone rests on the ground.
-~
-crush~
-5 0 8193 0
-0 1 4 7
-5 150 60
-#5358
-wand lightning blue silver~
-a silvery blue wand~
-A silvery blue wand has been dropped in the dirt
-~
-~
-3 33554497 16385 14
-6 10 10 25
-1 80000 40000
-#5359
-arm rotted~
-a rotten arm~
-A rotted arm floats lazily by your feet.
-~
-~
-19 0 1 0
-50 0 0 1
-20 0 0
-#5360
-potion blue~
-a blue potion~
-A blue potion has been left here.
-~
-~
-10 64 1 0
-15 28 -1 -1
-1 1000 300
-#5361
-shield large~
-a large round shield~
-A large round shield has been left here.
-~
-~
-9 0 513 73
-15 15 0 0
-10 100 8
-#5362
-skull white~
-a strange white skull~
-A strange white skull lies on the floor looking at you.
-~
-~
-9 192 17 0
-1 1 0 0
-30 0 2500
-A
-2 -4
-#5363
-bone glass~
-a bone~
-There is a glass-like bone lying here.
-~
-~
-5 0 24577 0
-0 1 4 7
-5 2 300
-#5364
-body half eaten half-eaten~
-a half-eaten body~
-A half-eaten body is here, looking very messy.
-~
-~
-15 0 1 0
-100 0 -1 0
-50 0 100
-#5365
-gem pulsing~
-a pulsing gem~
-A gem pulsing with power lies here.
-~
-~
-1 67 81921 536870912
-0 0 -1 0
-1 8000 19500
-A
-40 2
-#5366
-spear stone~
-a stone spear~
-A spear with a stone head lies here.
-~
-~
-5 0 8193 99
-0 1 12 1
-18 1000 500
-A
-3 -1
-A
-19 2
-#5367
-stone sword~
-a stone sword~
-A sword crafted of stone lies here.
-~
-~
-5 0 8193 107
-0 2 8 3
-20 2500 2000
-A
-1 1
-A
-19 2
-A
-18 -3
-#5368
-crystal blade~
-the Crystal Blade~
-A blade made from sharp crystal lies here, unclaimed.
-~
-~
-5 66 8193 2147483755
-0 3 6 3
-24 10000 19000
-A
-40 2
-A
-1 2
-A
-13 15
-#5369
-skull helm~
-the Skull Helm~
-A helmet fashioned from a human skull lies here.
-~
-~
-9 64 17 2684354633
-6 6 0 0
-2 12000 15000
-A
-40 1
-A
-5 2
-A
-3 -4
-#5370
-ring rusty~
-a rusty ring~
-An old rusty ring lies here in the dirt.
-~
-~
-9 64 3 0
-5 5 0 0
-1 10 10000
-A
-26 128
-#5371
-potion red slimy~
-a red slimy potion~
-a vial of red slime rests on the ground here.
-~
-~
-10 0 16385 0
-15 83 85 -1
-1 2500 1000
-#5372
-mold dust~
-mold dust~
-A small pile of mold dust sits here, waiting to be collected.
-~
-~
-4 32 16385 0
-20 1 1 38
-1 1000 1000
-#5373
-claws margoyle~
-the Margoyle claws~
-A pair of sharp Margoyle claws is here, looking deadly.
-~
-~
-9 0 129 99
-2 2 0 0
-5 5000 15000
-A
-32 2
-A
-40 1
-#5374
-potion shield stone skin smokey~
-a smokey potion~
-A smoky potion sits here.
-~
-~
-10 64 16385 0
-40 1 73 92
-1 20000 5000
-#5375
-pain wand~
-the wand of pain~
-A wand engraved with runes of pain lies here.
-~
-~
-3 66 16385 2147483660
-40 20 20 67
-1 40000 19000
-#5376
-potion sanc heal glowing~
-a glowing potion~
-A glowing potion rests here.
-~
-~
-10 65601 16385 0
-20 36 28 -1
-1 25000 6000
-#5377
-armband mystic~
-the Mystic Armband~
-A glowing armband lies here, why not take it?
-~
-~
-9 33554887 4097 0
-15 15 0 0
-2 40000 40000
-A
-9 10
-A
-40 3
-#5378
-staff gnarled~
-a gnarled staff~
-An old, gnarled staff sits here.
-~
-~
-4 82 16385 536870926
-40 3 3 94
-1 20000 10000
-#5379
-potion fireshield blistering red~
-a blistering red hot potion~
-A vial of blistering red hot liquid lies here, abandoned.
-~
-~
-10 33554496 1 0
-30 81 -1 -1
-1 40000 40000
-#5380
-ice pike~
-an ice pike~
-A sharpened pike made from ice lies here defrosting.
-~
-~
-5 0 8193 0
-0 2 4 11
-8 3000 350
-A
-26 1
-#5381
-skull~
-a skull~
-A skull lies on the ground here
-~
-~
-12 0 16385 0
-0 0 0 0
-5 0 0
-#5382
-drow long sword longsword~
-a drow longsword~
-A drow longsword lies here
-~
-~
-5 64 8193 0
-0 1 8 3
-5 10000 5000
-A
-40 4
-#5383
-drow chain shirt~
-a drow chain shirt~
-A drow chain shirt lies here
-~
-~
-9 64 9 0
-8 8 0 0
-5 8000 2000
-A
-17 -10
-#5384
-drow gauntlets~
-a pair of drow chain gauntlets~
-A pair of drow chain gauntlets lies here
-~
-~
-9 64 129 0
-8 8 0 0
-5 6000 1500
-#5385
-Crystal Sword~
-the Crystal Sword~
-A transparent crystalline sword floats here.
-~
-~
-5 67 8193 3221225472
-0 7 2 3
-10 20000 5000
-A
-18 -2
-A
-19 2
-#5386
-flesh food~
-human flesh~
-Some bits of human flesh are rotting on the floor here.
-~
-~
-19 0 1 0
-3 0 0 0
-1 0 0
-#5387
-bone sword~
-a bone sword~
-A two handed bone sword is lying on the ground.
-~
-~
-5 0 8193 0
-0 2 5 7
-17 4560 2355
-#5388
-helm metal~
-a metal helm~
-A metal helm is lying here on the ground.
-~
-~
-9 0 17 73
-7 7 0 0
-8 500 70
-#5389
-ring opal~
-an Opal Ring~
-A ring with a stone that blends into the dirt has been left here.
-~
-~
-9 1 3 0
-5 5 0 0
-1 30000 25000
-A
-40 2
-#5390
-elf corpse~
-the corpse of an elven adventurer~
-An elven adventurer's corpse, covered with bite marks, is here.  It has
-been slightly drained of blood.  Apparently the cave spiders didn't like
-the taste of elven blood very much.  It is fully equipped.
-~
-~
-15 0 1 0
-200 0 -1 0
-100 1 1
-#5391
-skeleton troglodyte~
-the troglodyte skeleton~
-A troglodyte skeleton.
-~
-~
-15 0 1 0
-60 0 0 0
-10 1 1
-#5392
-bones broken pile~
-a pile of broken bones~
-A collection of broken bones from past meals lies here.
-~
-~
-15 0 0 0
-50 0 0 0
-20 1 1
-#5393
-potion cure critic chartreuse~
-a chartreuse potion~
-A chartreuse potion is sitting here.
-~
-~
-10 64 16385 0
-15 15 3 1
-2 7900 1000
-#5394
-corpses pile~
-a pile of corpses~
-A pile of bloody mutilated corpses lay here rotting.
-~
-~
-12 0 0 0
-0 0 0 0
-100 1 -1
 #ZONE
 #1650
 Cavernous descent~
-5499  60 2
-M 0 5353 1 5353   ; Living Mold
-G 1 5372 0 		; mold dust
-M 0 5354 1 5354   ; A Giant Mushroom
-M 0 5364 3 5357   ; A Red Slime
-G 1 5371 3 		; a red slimy potion
-M 0 5364 3 5359   ; A Red Slime
-G 1 5371 3 		; a red slimy potion
-M 0 5364 3 5362   ; A Red Slime
-G 1 5371 3 		; a red slimy potion
-M 0 5356 4 5367   ; A Large Bugbear Guard
-M 0 5356 4 5367   ; A Large Bugbear Guard
-E 1 5366 2 16		; A stone spear
-M 0 5352 1 5369   ; Greater Otyugh
-G 1 5370 0 		; A rusty ring
-M 0 5357 6 5370   ; An Elite Bugbear Guard
-M 0 5357 6 5370   ; An Elite Bugbear Guard
-M 0 5357 6 5371   ; An Elite Bugbear Guard
-M 0 5357 6 5371   ; An Elite Bugbear Guard
-M 0 5357 6 5371   ; An Elite Bugbear Guard
-E 1 5367 0 16		; A stone sword
-M 0 5357 6 5371   ; An Elite Bugbear Guard
-M 0 5350 1 5371   ; Grognitz
-E 1 5368 0 16		; The Crystal Blade
-M 0 5356 4 5373   ; A Large Bugbear Guard
-E 1 5366 2 16		; A stone spear
-M 0 5356 4 5373   ; A Large Bugbear Guard
-M 0 5358 5 5374   ; A Bugbear Infant
-M 0 5358 5 5374   ; A Bugbear Infant
-M 0 5358 5 5374   ; A Bugbear Infant
-M 0 5358 5 5374   ; A Bugbear Infant
-M 0 5358 5 5374   ; A Bugbear Infant
-M 0 5360 10 5374   ; A Bugbear Female
-M 0 5360 10 5374   ; A Bugbear Female
-M 0 5360 10 5374   ; A Bugbear Female
-M 0 5360 10 5374   ; A Bugbear Female
-M 0 5360 10 5375   ; A Bugbear Female
-M 0 5360 10 5375   ; A Bugbear Female
-M 0 5360 10 5375   ; A Bugbear Female
-M 0 5361 8 5375   ; A Bugbear Male
-M 0 5361 8 5375   ; A Bugbear Male
-M 0 5361 8 5375   ; A Bugbear Male
-M 0 5359 4 5375   ; A Bugbear Child
-M 0 5359 4 5375   ; A Bugbear Child
-M 0 5360 10 5376   ; A Bugbear Female
-M 0 5361 8 5376   ; A Bugbear Male
-M 0 5361 8 5376   ; A Bugbear Male
-M 0 5359 4 5377   ; A Bugbear Child
-M 0 5359 4 5377   ; A Bugbear Child
-M 0 5360 10 5377   ; A Bugbear Female
-M 0 5360 10 5377   ; A Bugbear Female
-M 0 5361 8 5377   ; A Bugbear Male
-M 0 5361 8 5377   ; A Bugbear Male
-M 0 5361 8 5377   ; A Bugbear Male
-M 0 5362 7 5385   ; A Margoyle
-M 0 5362 7 5385   ; A Margoyle
-M 0 5355 1 5386   ; The Margoyle King
-E 1 5369 0 6		; The Skull Helm
-M 0 5362 7 5386   ; A Margoyle
-M 0 5362 7 5386   ; A Margoyle
-M 0 5362 7 5386   ; A Margoyle
-E 1 5373 0 16		; Margoyle claws
-M 0 5362 7 5386   ; A Margoyle
-M 0 5362 7 5386   ; A Margoyle
-M 0 5363 9 5393   ; A Lesser Xorn
-M 0 5363 9 5394   ; A Lesser Xorn
-M 0 5363 9 5394   ; A Lesser Xorn
-M 0 5351 1 5395   ; The Master Xorn
-G 1 5365 0 		; a pulsing gem
-M 0 5363 9 5395   ; A Lesser Xorn
-M 0 5363 9 5395   ; A Lesser Xorn
-M 0 5363 9 5395   ; A Lesser Xorn
-M 0 5363 9 5395   ; A Lesser Xorn
-M 0 5363 9 5395   ; A Lesser Xorn
-M 0 5363 9 5396   ; A Lesser Xorn
-M 0 5365 9 5402   ; A cave thing
-G 1 5351 5 		; a red oak staff
-G 2 5386 9 		; human flesh
-M 0 5365 9 5404   ; A cave thing
-G 1 5381 21 		; A skull
-G 2 5386 9 		; human flesh
-M 0 5366 6 5405   ; A Rok Man
-G 1 5374 5 		; a smoky potion
-M 0 5367 4 5406   ; A Great Hero
-G 1 5378 2 		; A gnarled staff
-G 2 5376 7 		; a glowing potion
-M 0 5369 7 5409   ; A flame salamander
-G 1 5376 7 		; a glowing potion
-M 0 5372 4 5410   ; A black pudding
-M 0 5373 5 5412   ; A gelatainous cube
-G 1 5357 5 		; A large leg bone
-G 2 5362 4 		; a strange white skull
-M 0 5371 5 5413   ; A Caecilia
-G 1 5389 3 		; an opal ring
-G 2 5355 45 		; a pair of plate leggings
-G 3 5390 3 		; The corpse of an elven adventurer
-M 0 5366 6 5414   ; A Rok Man
-G 1 5367 2 		; A stone sword
-M 0 5365 9 5422   ; A cave thing
-M 0 5370 4 5423   ; A purple worm
-G 1 5375 0 		; The wand of pain
-M 0 5365 9 5424   ; A cave thing
-G 1 5359 13 		; A rotten arm
-G 2 5386 9 		; human flesh
-M 0 5372 4 5425   ; A black pudding
-G 1 5353 0 		; a mithril axe
-O 0 5363 0 5429		; a bone
-M 0 5369 7 5430   ; A flame salamander
-G 1 5379 15 		; a blistering red hot potion
-M 0 5368 5 5432   ; A frost salamander
-O 0 5394 6 5432		; A pile of corpses
-M 0 5367 4 5433   ; A Great Hero
-G 1 5374 5 		; a smoky potion
-M 0 5368 5 5433   ; A frost salamander
-G 1 5371 5 		; a red slimy potion
-M 0 5365 9 5434   ; A cave thing
-G 1 5384 0 		; a pair of drow chain gauntlets
-G 2 5364 5 		; a half-eaten body
-G 3 5386 9 		; human flesh
-O 0 5392 2 5434		; a pile of broken bones
-M 0 5369 7 5435   ; A flame salamander
-G 1 5379 15 		; a blistering red hot potion
-M 0 5367 4 5436   ; A Great Hero
-G 1 5376 7 		; a glowing potion
-M 0 5371 5 5437   ; A Caecilia
-G 1 5393 2 		; A chartreuse potion
-M 0 5369 7 5439   ; A flame salamander
-M 0 5365 9 5440   ; A cave thing
-G 1 5357 5 		; A large leg bone
-G 2 5386 9 		; human flesh
-M 0 5363 11 5441   ; A Lesser Xorn
-G 1 5356 2 		; a crystal clear potion
-M 0 5363 11 5441   ; A Lesser Xorn
-M 0 5366 6 5442   ; A Rok Man
-M 0 5373 5 5444   ; A gelatainous cube
-G 1 5381 21 		; A skull
-M 0 5372 4 5445   ; A black pudding
-G 1 5381 21 		; A skull
-G 2 5382 0 		; A drow longsword
-M 0 5369 7 5446   ; A flame salamander
-G 1 5376 7 		; a glowing potion
-M 0 5369 7 5446   ; A flame salamander
-M 0 5365 9 5447   ; A cave thing
-M 0 5371 5 5448   ; A Caecilia
-G 1 5360 3 		; a blue potion
-M 0 5371 5 5450   ; A Caecilia
-G 1 5364 5 		; a half-eaten body
-M 0 5366 6 5451   ; A Rok Man
-G 1 5374 5 		; a smoky potion
-M 0 5368 5 5453   ; A frost salamander
-M 0 5370 4 5454   ; A purple worm
-G 1 5377 0 		; The Mystic Armband
-M 0 5369 7 5455   ; A flame salamander
-M 0 5370 4 5456   ; A purple worm
-G 1 5376 7 		; a glowing potion
-M 0 5365 9 5457   ; A cave thing
-G 1 5364 5 		; a half-eaten body
-G 2 5350 5 		; A dwarven holy symbol
-G 3 5358 16 		; A silvery blue wand
-M 0 5370 4 5460   ; A purple worm
-G 1 5364 5 		; a half-eaten body
-G 2 5383 2 		; A drow chain shirt
-G 3 5352 3 		; a cloak of minor distortion
-G 4 5374 5 		; a smoky potion
-M 0 5365 9 5460   ; A cave thing
-G 1 5386 9 		; human flesh
-M 0 5373 5 5461   ; A gelatainous cube
-G 1 5357 5 		; A large leg bone
-G 2 5359 13 		; A rotten arm
-G 3 5388 28 		; a metal helm
-M 0 5373 5 5461   ; A gelatainous cube
-G 1 5381 21 		; A skull
-G 2 5361 59 		; a large round shield
-M 0 5368 5 5462   ; A frost salamander
-G 1 5376 7 		; a glowing potion
-M 0 5364 8 5464   ; A Red Slime
-M 0 5372 4 5465   ; A black pudding
-G 1 5391 2 		; the troglodyte skeleton
-M 0 5373 5 5465   ; A gelatainous cube
-G 1 5370 2 		; A rusty ring
-M 0 5367 4 5467   ; A Great Hero
-G 1 5385 2 		; The Crystal Sword
-G 2 5376 7 		; a glowing potion
-M 0 5368 5 5468   ; A frost salamander
-G 1 5380 0 		; an ice pike
-M 0 5364 8 5470   ; A Red Slime
-M 0 5366 6 5470   ; A Rok Man
-G 1 5378 2 		; A gnarled staff
-M 0 5364 8 5471   ; A Red Slime
-M 0 5364 8 5471   ; A Red Slime
-M 0 5364 8 5471   ; A Red Slime
-M 0 5366 6 5472   ; A Rok Man
-G 1 5371 5 		; a red slimy potion
-G 2 5374 5 		; a smoky potion
-M 0 5371 5 5474   ; A Caecilia
-G 1 5354 53 		; a golden potion
-G 2 5357 5 		; A large leg bone
-G 3 5387 2 		; a bone sword
+5499 60 2
+M 0     5353     1     5353    ; Living Mold
+G 1     5372     0          ; mold dust
+M 0     5354     1     5354    ; A Giant Mushroom
+M 0     5364     3     5357    ; A Red Slime
+G 1     5371     3          ; a red slimy potion
+M 0     5364     3     5359    ; A Red Slime
+G 1     5371     3          ; a red slimy potion
+M 0     5364     3     5362    ; A Red Slime
+G 1     5371     3          ; a red slimy potion
+M 0     5356     4     5367    ; A Large Bugbear Guard
+M 0     5356     4     5367    ; A Large Bugbear Guard
+E 1     5366     2     16    ; A stone spear
+M 0     5352     1     5369    ; Greater Otyugh
+G 1     5370     0          ; A rusty ring
+M 0     5357     6     5370    ; An Elite Bugbear Guard
+M 0     5357     6     5370    ; An Elite Bugbear Guard
+M 0     5357     6     5371    ; An Elite Bugbear Guard
+M 0     5357     6     5371    ; An Elite Bugbear Guard
+M 0     5357     6     5371    ; An Elite Bugbear Guard
+E 1     5367     0     16    ; A stone sword
+M 0     5357     6     5371    ; An Elite Bugbear Guard
+M 0     5350     1     5371    ; Grognitz
+E 1     5368     0     16    ; The Crystal Blade
+M 0     5356     4     5373    ; A Large Bugbear Guard
+E 1     5366     2     16    ; A stone spear
+M 0     5356     4     5373    ; A Large Bugbear Guard
+M 0     5358     5     5374    ; A Bugbear Infant
+M 0     5358     5     5374    ; A Bugbear Infant
+M 0     5358     5     5374    ; A Bugbear Infant
+M 0     5358     5     5374    ; A Bugbear Infant
+M 0     5358     5     5374    ; A Bugbear Infant
+M 0     5360     10     5374    ; A Bugbear Female
+M 0     5360     10     5374    ; A Bugbear Female
+M 0     5360     10     5374    ; A Bugbear Female
+M 0     5360     10     5374    ; A Bugbear Female
+M 0     5360     10     5375    ; A Bugbear Female
+M 0     5360     10     5375    ; A Bugbear Female
+M 0     5360     10     5375    ; A Bugbear Female
+M 0     5361     8     5375    ; A Bugbear Male
+M 0     5361     8     5375    ; A Bugbear Male
+M 0     5361     8     5375    ; A Bugbear Male
+M 0     5359     4     5375    ; A Bugbear Child
+M 0     5359     4     5375    ; A Bugbear Child
+M 0     5360     10     5376    ; A Bugbear Female
+M 0     5361     8     5376    ; A Bugbear Male
+M 0     5361     8     5376    ; A Bugbear Male
+M 0     5359     4     5377    ; A Bugbear Child
+M 0     5359     4     5377    ; A Bugbear Child
+M 0     5360     10     5377    ; A Bugbear Female
+M 0     5360     10     5377    ; A Bugbear Female
+M 0     5361     8     5377    ; A Bugbear Male
+M 0     5361     8     5377    ; A Bugbear Male
+M 0     5361     8     5377    ; A Bugbear Male
+M 0     5362     7     5385    ; A Margoyle
+M 0     5362     7     5385    ; A Margoyle
+M 0     5355     1     5386    ; The Margoyle King
+E 1     5369     0     6    ; The Skull Helm
+M 0     5362     7     5386    ; A Margoyle
+M 0     5362     7     5386    ; A Margoyle
+M 0     5362     7     5386    ; A Margoyle
+E 1     5373     0     16    ; Margoyle claws
+M 0     5362     7     5386    ; A Margoyle
+M 0     5362     7     5386    ; A Margoyle
+M 0     5363     9     5393    ; A Lesser Xorn
+M 0     5363     9     5394    ; A Lesser Xorn
+M 0     5363     9     5394    ; A Lesser Xorn
+M 0     5351     1     5395    ; The Master Xorn
+G 1     5365     0          ; a pulsing gem
+M 0     5363     9     5395    ; A Lesser Xorn
+M 0     5363     9     5395    ; A Lesser Xorn
+M 0     5363     9     5395    ; A Lesser Xorn
+M 0     5363     9     5395    ; A Lesser Xorn
+M 0     5363     9     5395    ; A Lesser Xorn
+M 0     5363     9     5396    ; A Lesser Xorn
+M 0     5365     9     5402    ; A cave thing
+G 1     5351     5          ; a red oak staff
+G 2     5386     9          ; human flesh
+M 0     5365     9     5404    ; A cave thing
+G 1     5381     21          ; A skull
+G 2     5386     9          ; human flesh
+M 0     5366     6     5405    ; A Rok Man
+G 1     5374     5          ; a smoky potion
+M 0     5367     4     5406    ; A Great Hero
+G 1     5378     2          ; A gnarled staff
+G 2     5376     7          ; a glowing potion
+M 0     5369     7     5409    ; A flame salamander
+G 1     5376     7          ; a glowing potion
+M 0     5372     4     5410    ; A black pudding
+M 0     5373     5     5412    ; A gelatainous cube
+G 1     5357     5          ; A large leg bone
+G 2     5362     4          ; a strange white skull
+M 0     5371     5     5413    ; A Caecilia
+G 1     5389     3          ; an opal ring
+G 2     5355     45          ; a pair of plate leggings
+G 3     5390     3          ; The corpse of an elven adventurer
+M 0     5366     6     5414    ; A Rok Man
+G 1     5367     2          ; A stone sword
+M 0     5365     9     5422    ; A cave thing
+M 0     5370     4     5423    ; A purple worm
+G 1     5375     0          ; The wand of pain
+M 0     5365     9     5424    ; A cave thing
+G 1     5359     13          ; A rotten arm
+G 2     5386     9          ; human flesh
+M 0     5372     4     5425    ; A black pudding
+G 1     5353     0          ; a mithril axe
+O 0     5363     0     5429    ; a bone
+M 0     5369     7     5430    ; A flame salamander
+G 1     5379     15          ; a blistering red hot potion
+M 0     5368     5     5432    ; A frost salamander
+O 0     5394     6     5432    ; A pile of corpses
+M 0     5367     4     5433    ; A Great Hero
+G 1     5374     5          ; a smoky potion
+M 0     5368     5     5433    ; A frost salamander
+G 1     5371     5          ; a red slimy potion
+M 0     5365     9     5434    ; A cave thing
+G 1     5384     0          ; a pair of drow chain gauntlets
+G 2     5364     5          ; a half-eaten body
+G 3     5386     9          ; human flesh
+O 0     5392     2     5434    ; a pile of broken bones
+M 0     5369     7     5435    ; A flame salamander
+G 1     5379     15          ; a blistering red hot potion
+M 0     5367     4     5436    ; A Great Hero
+G 1     5376     7          ; a glowing potion
+M 0     5371     5     5437    ; A Caecilia
+G 1     5393     2          ; A chartreuse potion
+M 0     5369     7     5439    ; A flame salamander
+M 0     5365     9     5440    ; A cave thing
+G 1     5357     5          ; A large leg bone
+G 2     5386     9          ; human flesh
+M 0     5363     11     5441    ; A Lesser Xorn
+G 1     5356     2          ; a crystal clear potion
+M 0     5363     11     5441    ; A Lesser Xorn
+M 0     5366     6     5442    ; A Rok Man
+M 0     5373     5     5444    ; A gelatainous cube
+G 1     5381     21          ; A skull
+M 0     5372     4     5445    ; A black pudding
+G 1     5381     21          ; A skull
+G 2     5382     0          ; A drow longsword
+M 0     5369     7     5446    ; A flame salamander
+G 1     5376     7          ; a glowing potion
+M 0     5369     7     5446    ; A flame salamander
+M 0     5365     9     5447    ; A cave thing
+M 0     5371     5     5448    ; A Caecilia
+G 1     5360     3          ; a blue potion
+M 0     5371     5     5450    ; A Caecilia
+G 1     5364     5          ; a half-eaten body
+M 0     5366     6     5451    ; A Rok Man
+G 1     5374     5          ; a smoky potion
+M 0     5368     5     5453    ; A frost salamander
+M 0     5370     4     5454    ; A purple worm
+G 1     5377     0          ; The Mystic Armband
+M 0     5369     7     5455    ; A flame salamander
+M 0     5370     4     5456    ; A purple worm
+G 1     5376     7          ; a glowing potion
+M 0     5365     9     5457    ; A cave thing
+G 1     5364     5          ; a half-eaten body
+G 2     5350     5          ; A dwarven holy symbol
+G 3     5358     16          ; A silvery blue wand
+M 0     5370     4     5460    ; A purple worm
+G 1     5364     5          ; a half-eaten body
+G 2     5383     2          ; A drow chain shirt
+G 3     5352     3          ; a cloak of minor distortion
+G 4     5374     5          ; a smoky potion
+M 0     5365     9     5460    ; A cave thing
+G 1     5386     9          ; human flesh
+M 0     5373     5     5461    ; A gelatainous cube
+G 1     5357     5          ; A large leg bone
+G 2     5359     13          ; A rotten arm
+G 3     5388     28          ; a metal helm
+M 0     5373     5     5461    ; A gelatainous cube
+G 1     5381     21          ; A skull
+G 2     5361     59          ; a large round shield
+M 0     5368     5     5462    ; A frost salamander
+G 1     5376     7          ; a glowing potion
+M 0     5364     8     5464    ; A Red Slime
+M 0     5372     4     5465    ; A black pudding
+G 1     5391     2          ; the troglodyte skeleton
+M 0     5373     5     5465    ; A gelatainous cube
+G 1     5370     2          ; A rusty ring
+M 0     5367     4     5467    ; A Great Hero
+G 1     5385     2          ; The Crystal Sword
+G 2     5376     7          ; a glowing potion
+M 0     5368     5     5468    ; A frost salamander
+G 1     5380     0          ; an ice pike
+M 0     5364     8     5470    ; A Red Slime
+M 0     5366     6     5470    ; A Rok Man
+G 1     5378     2          ; A gnarled staff
+M 0     5364     8     5471    ; A Red Slime
+M 0     5364     8     5471    ; A Red Slime
+M 0     5364     8     5471    ; A Red Slime
+M 0     5366     6     5472    ; A Rok Man
+G 1     5371     5          ; a red slimy potion
+G 2     5374     5          ; a smoky potion
+M 0     5371     5     5474    ; A Caecilia
+G 1     5354     53          ; a golden potion
+G 2     5357     5          ; A large leg bone
+G 3     5387     2          ; a bone sword
 S
-#SHOPS
