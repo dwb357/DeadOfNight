@@ -922,7 +922,7 @@ retreating.  This is where Akiro, the wizard of the Mounds, meditates.  A
 rowboat waits along the north end of the beach to take you back to
 Shaddath. 
 ~
-0 20 2
+0 4 2
 D1
 ~
 ~
@@ -1612,7 +1612,7 @@ the thundering voice of Thulsa Doom shouting, "Who among you still fears
 death!?  Who will not face emptiness!?"  Though he stands high above you,
 it looks as though he is staring directly at you!
 ~
-0 786448 -1 50 15405 2 50 2
+0 786432 -1 50 15405 2 50 2
 D0
 ~
 ~
