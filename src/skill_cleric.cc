@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/27 01:45:09 $
-*  $Revision: 1.26 $
+*  $Date: 1999/01/30 23:42:04 $
+*  $Revision: 1.27 $
 */
 #include "config.h"
 
@@ -97,7 +97,7 @@ void do_prayer (struct char_data *ch, char *argument, int command)
 static craft_stage consecrate_stages[] =
 {
     {
-	PULSE_VIOLENCE,		SKILL_CONSECRATE,	10,
+	PULSE_VIOLENCE,		SKILL_CONSECRATE,	100,
 	
 	"You light some sweet incense and move about the room.\n\r",
 	"$n lights some sweet incense and moves about the room.",
@@ -109,7 +109,7 @@ static craft_stage consecrate_stages[] =
 	},
     
     {
-	PULSE_VIOLENCE,		SKILL_CONSECRATE,	10,
+	PULSE_VIOLENCE,		SKILL_CONSECRATE,	100,
 	
 	"You settle into deep prayer.\n\r",
 	"$n settles into deep prayer.",
@@ -121,7 +121,7 @@ static craft_stage consecrate_stages[] =
 	},
 
     {
-	PULSE_VIOLENCE,		SKILL_CONSECRATE,	10,
+	PULSE_VIOLENCE,		SKILL_CONSECRATE,	100,
 	
 	"You begin to dance around the room.\n\r",
 	"$n begins to dance around the room.",
@@ -143,7 +143,7 @@ static craft_stage consecrate_stages[] =
 static craft_stage desecrate_stages[] = 
 {
     {
-	PULSE_VIOLENCE,		SKILL_CONSECRATE,	10,
+	PULSE_VIOLENCE,		0,			10,
 
 	"You spread foul incense around the room.\n\r",
 	"$n begins to spread foul incense around the room.",
@@ -155,7 +155,7 @@ static craft_stage desecrate_stages[] =
 	},
     
     {
-	PULSE_VIOLENCE,		SKILL_CONSECRATE,	10,
+	PULSE_VIOLENCE,		0,			10,
 
 	"You defecate on everything in sight.\n\r",
 	"$n defecates on everything in sight.",
@@ -225,7 +225,7 @@ public:
 	    }
 	    equip_align_update(ch);
 	}
-	else
+	else if(!m_reverse)
 	    LearnFromMistake(ch, SKILL_CONSECRATE, 1);
     }
 
@@ -272,8 +272,6 @@ void do_desecrate(char_data* ch, char* args, int cmd)
     {
 	send_to_char("This is not holy ground.\n\r", ch);
     }
-    else if(!can_do(ch, SKILL_CONSECRATE, false))
-	;
     else
     {
 	print_log("%s desecrating %s (%ld)",
