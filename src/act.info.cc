@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:43 $
-*  $Revision: 1.123 $
+*  $Date: 1998/12/15 22:13:41 $
+*  $Revision: 1.124 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2290,11 +2290,11 @@ void do_where(char_data *ch, char *argument, int cmd)
     {
 	vnum = count = number = 0;
     
+	nameonly = name;
 	if (isdigit(*name))
 	{
 	    if(strchr(name, '.'))
 	    {
-		nameonly = name;
 		count = number = get_number(&nameonly);
 	    }
 	    else
@@ -2305,7 +2305,7 @@ void do_where(char_data *ch, char *argument, int cmd)
 	{
 	    EACH_CHARACTER(i)
 	    {
-		if (isname(name, GET_IDENT(i)) && CAN_SEE(ch, i))
+		if (isname(nameonly, GET_IDENT(i)) && CAN_SEE(ch, i))
 		{
 		    if ((i->in_room != NOWHERE) &&
 			(IS_GOD(ch) ||
@@ -2331,7 +2331,7 @@ void do_where(char_data *ch, char *argument, int cmd)
 	    {
 		EACH_OBJECT(k)
 		{
-		    if (isname(name, OBJ_NAME(k)) && CAN_SEE_OBJ(ch, k))
+		    if (isname(nameonly, OBJ_NAME(k)) && CAN_SEE_OBJ(ch, k))
 		    {
 			if (number==0 || (--count)==0) {
 			    if (number==0)
