@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/24 04:40:59 $
-*  $Revision: 1.40 $
+*  $Date: 1996/05/28 03:20:34 $
+*  $Revision: 1.41 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -175,7 +175,7 @@ struct mob_death
 };
 
 /* ========================= Structure for room ========================== */
-class room_data
+class room_data : public game_data
 {
 public:
     room_data(void);
