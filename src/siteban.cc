@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 23:16:51 $
-*  $Revision: 1.24 $
+*  $Date: 2000/10/20 17:02:50 $
+*  $Revision: 1.25 $
 ************************************************************************* */
 
 #include "config.h"
@@ -472,6 +472,7 @@ void do_siteban(COMMAND_ARGS)
 	    }
 	    else if(isalpha(*argument))
 	    {
+		argument = one_argument( argument, com );
 		strncpy(name, com, sizeof(name));
 	    }
 	    else
