@@ -1,0 +1,2691 @@
+#MOBILES
+#9065
+mother mermaid woman~
+the mother mermaid~
+A woman who is half human and half fish sets the table.
+~
+Her dark brown hair is laced with silver and is pulled into a knot at the
+back of her neck.  From the waist up, she looks like any human woman, but
+from the waist down, she has the tail of a pink fish.  
+~
+65730 67584 750 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 1000 0 44
+7 7 2
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9066
+father merman man farmer~
+the father merman~
+A bearded merman sits at the table looking hungry.
+~
+This must be the farmer.  He has a bit of dirt under his fingernails and
+is heavily muscled from field work.  His hair is long and graying like
+his beard.  His tail is a light blue, and he seems to be losing his
+patience.
+~
+65602 67584 700 A 5
+54 -20 -20 54d8+2017 6d8+27
+-1 2000 0 44
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9067
+young mermaid woman~
+the young mermaid~
+A young female mermaid appears as if she'd rather be somewhere else.
+~
+The young brunette is quite beautiful.  Her tail is a pale purple and her
+skin a perfect white.  Startled brown eyes gaze at you from under her
+loose, flowing hair.
+~
+65602 67584 700 A 5
+52 -20 -20 52d8+1866 6d8+25
+-1 1000 0 44
+7 7 2
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#9068
+shopkeeper phaedra~
+Phaedra~
+Phaedra glances up from studying a fish skin and patiently awaits your order.
+~
+Phaedra has an exotic look to her, as mermaids go.  Her silver-blue hair
+trails down her back to the top of her shimmering indigo fish tail.  Not
+much serves to temper the vibrant color she displays... save her eyes,
+which are a very light grey.
+~
+2 67584 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 44
+7 7 2
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#9069
+shopkeeper cael~
+Cael~
+Cael wanders from table to table, offering refreshments to his patrons.
+~
+Cael is a merman with a portly stature and thinning white hair.  His
+bright blue eyes have a sense of kindness to them, and the wrinkles on
+his face indicate that he's given many smiles to those who might cross
+his path.
+~
+2 67584 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 44
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#9070
+shopkeeper latimer~
+Latimer~
+Latimer the merman stands here, keeping a close eye on his merchandise.
+~
+Latimer's long black hair is pulled back into a ponytail.  His scales are
+also of a black color, but each scale looks to have a silvery sheen upon
+its surface.  He is slender in stature, but the end of his black tail
+fans out broadly.
+~
+2 67584 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 44
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#9071
+shopkeeper ghita~
+Ghita~
+Ghita swims around the shop, making sure that her items are neatly in order.
+~
+Ghita is obviously a proponent of all that she sells.  She wears ribbons
+in her hair, jewelry about her neck... she even has a tiny green
+heart-shaped gem on her left cheek!  Her hair is golden and falls to just
+beneath her shoulders.  Her tail, teal in color, deepens to a shade of
+midnight blue near the end.
+~
+2 67584 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 44
+7 7 2
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#9072
+guard mermaid~
+an Atlantean guard~
+An Atlantean guard swims her paces here, keeping a close watch over her post.
+~
+The way this mermaid eyes you closely and doesn't say a word gives you
+the impression that she takes her job quite seriously.  It might be a
+wise idea to stay on her good side.
+~
+2 330240 680 A 5
+54 -20 -20 54d8+2017 6d8+27
+-1 8400 0 44
+7 7 2
+S
+
+~
+F
+
+~
+#9073
+citizen mermaid female~
+a female citizen~
+A young mermaid is here with her coin purse tucked neatly beneath her arm.
+~
+This mermaid's big blue eyes dart about as they actively search for
+nearby shopping destinations.  Her light blue tail shimmers as she moves
+it back and forth for balance.
+~
+2 67584 580 A 4
+48 -20 -20 48d8+1581 5d8+26
+-1 6700 0 44
+7 7 2
+S
+
+~
+F
+
+~
+#9074
+citizen merman~
+a male citizen~
+A dapper merman stands here, tugging on his neatly trimmed beard.
+~
+This gentleman seems to be the type who would greet even a deformed
+ankheg with a dashing smile and a matching 'How do you do?'.  His dark
+shiny tail serves as the perfect compliment for his warm brown eyes.
+~
+2 67584 520 A 4
+46 -20 -20 46d8+1447 5d8+24
+-1 5500 0 44
+7 7 1
+S
+
+~
+F
+
+~
+#9075
+worker merman~
+a male worker~
+A merman carries an armful of glowing orbs to an unknown destination.
+~
+The well defined muscles on the arms of this merman give you the
+impression that he works at this job quite often.
+~
+2 67584 380 A 4
+44 -20 -20 44d8+1319 5d8+22
+-1 1900 0 44
+7 7 1
+S
+
+~
+F
+
+~
+#9076
+worker mermaid~
+a female worker~
+A mermaid brushes her hand across her forehead with an exhausted sigh.
+~
+>From her grimace to her tired eyes, everything about this mermaid leaves
+you hoping that her shift will be over soon.
+~
+2 67584 360 A 4
+44 -20 -20 44d8+1319 5d8+22
+-1 1400 0 44
+7 7 2
+S
+
+~
+F
+
+~
+#9077
+nurse mermaid~
+a nurse~
+This mermaid bears the mark of Atlantean medicine on her right arm.
+~
+This young mermaid has a scholarly look about her, and she proudly bears
+a tattoo signifying her medicinal studies on her right arm.
+~
+2 67584 490 A 4
+48 -20 -20 48d8+1581 5d8+26
+-1 3800 0 44
+7 7 2
+S
+
+~
+F
+
+~
+#9078
+doctor merman~
+the doctor~
+An elderly merman looks around for those who might be injured.
+~
+Grey eyes that would normally seem cold have a shine of intelligence in
+the case of this old doctor.  He carries a copper fishskin in his hand. 
+You guess that it is most likely a scroll of healing. 
+~
+2 67584 540 A 5
+52 -20 -20 52d8+1866 6d8+25
+-1 10200 0 44
+7 7 4 0 256 0
+S
+
+~
+F
+
+~
+#9079
+citizen youth male~
+a young merman~
+A young merman with dark hair keeps a close eye on his surroundings.
+~
+This boy's soft black hair casts shadows over his eyes of an icy blue
+color.  He is sinewy in build, and his tail is the color of a faded red
+rose.
+~
+2 67584 420 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 750 0 44
+7 7 1
+S
+
+~
+F
+
+~
+#9080
+citizen youth female~
+a young mermaid~
+A young mermaid straightens the flower tucked into her red hair.
+~
+As mermaids go, this young female seems especially slender.  Her red hair
+is very long and cascades to nearly halfway down her ruby colored tail.
+~
+2 67584 480 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 700 0 44
+7 7 2
+S
+
+~
+F
+
+~
+#9081
+lord feylin merman~
+Lord Feylin~
+Lord Feylin gives a nod of greeting as he catches your eye.
+~
+This merman is ragged in appearance for one who is lord of his manor, but
+even still his graceful gestures and expressions betray his position.
+~
+2 330240 780 A 5
+58 -20 -20 58d8+2338 6d8+31
+-1 12600 0 44
+7 7 1
+S
+
+~
+F
+
+~
+#9082
+lady feylin mermaid~
+Lady Feylin~
+Lady Feylin floats here with a playful glimmer in her green eyes.
+~
+Lady Feylin's golden hair falls loosely over her shoulders, adding to the
+easygoing nature that her posture suggests.  She has a brilliant sapphire
+tail that fans out widely at the end.
+~
+2 330240 695 A 5
+54 -20 -20 54d8+2017 6d8+27
+-1 9700 0 44
+7 7 2
+S
+
+~
+F
+
+~
+#9083
+lord bluthe merman~
+Lord Bluthe~
+Lord Bluthe purses his lips in a prim and proper manner.
+~
+Well, the famed and wealthy Lord Bluthe stands right here before your
+eyes.  In a sense he is all one would expect him to be - perfectly
+groomed, especially plump, and above all very dull. 
+~
+2 330240 780 A 5
+58 -20 -20 58d8+2338 6d8+31
+-1 12600 0 44
+7 7 1
+S
+
+~
+F
+
+~
+#9084
+lady bluthe mermaid~
+Lady Bluthe~
+The beautiful Lady Bluthe flutters her tailfin daintily as she floats about.
+~
+This mermaid is absolutely stunning in appearance, causing you to wonder
+what she is doing with the less than attractive lord of Bluthe manor.  A
+quick glance at the black pearl necklace she wears is all it takes to
+help you understand.
+~
+2 330240 695 A 5
+54 -20 -20 54d8+2017 6d8+27
+-1 9700 0 44
+7 7 2
+S
+
+~
+F
+
+~
+#OBJECTS
+#9065
+seashells pink~
+a pair of seashells~
+A couple of large, pink scallop shells are here with a bit of sand on them.
+~
+use~
+11 100663305 9 6292467
+0 0 0 0
+3 50000 40000
+A
+51 2
+A
+12 15
+A
+17 -30
+L
+55
+#9066
+watch golden~
+a wristwatch~
+A piece of golden jewelry sits here making an odd noise.
+~
+use~
+11 33554442 4097 536871554
+0 0 0 0
+1 50000 45000
+A
+9 -10
+L
+55
+#9067
+shell necklace~
+a shell necklace~
+Tiny and pink, a spiral shell is in danger of being trampled.
+~
+use~
+11 33554440 5 156
+0 0 0 0
+1 30000 25000
+A
+41 4
+L
+45
+#9068
+silver fish skin blank~
+a silver fish skin~
+The silver scales of a fish rest here, glowing with a soft luster.
+~
+use~
+16 65552 1 0
+0 0 0 0
+1 200 0
+L
+1
+#9069
+golden fish skin recall~
+a golden fish skin~
+The golden scales of a fish rest here, glowing with a soft luster.
+~
+use~
+2 65552 1 0
+50 42 0 0
+1 4000 0
+L
+1
+#9070
+copper fish skin heal~
+a copper fish skin~
+The copper scales of a fish rest here, glowing with a soft luster.
+~
+use~
+2 65552 1 0
+40 28 0 0
+1 6000 1500
+L
+25
+#9071
+scarlet fish skin waterbreath~
+a scarlet fish skin~
+The scarlet scales of a fish rest here, glowing with a soft luster.
+~
+use~
+2 65552 1 0
+40 68 0 0
+1 8000 2000
+L
+25
+#9072
+coral fountain pen~
+a coral fountain pen~
+A long piece of orange coral with a black tip rests here.
+~
+use~
+21 65552 1 0
+0 0 0 0
+1 250 0
+L
+1
+#9073
+kelp wafer~
+a kelp wafer~
+A thin circular wafer with a shiny green tint lies here.
+~
+use~
+19 65552 1 0
+1 0 0 0
+1 100 0
+E
+kelp wafer~
+  The wafer is a tiny mosaic of green and brown bits of plant matter. 
+What could possibly be more appetizing than this?
+~
+L
+40
+#9074
+tulime fruit~
+a tulime~
+A spherical yellow fruit rests near your feet.
+~
+use~
+19 16 1 0
+2 0 0 0
+3 2500 0
+E
+tulime fruit~
+  This fruit is rather plump, almost to the point of looking swollen.
+~
+L
+40
+#9075
+bottle sea foam fly~
+a bottle of sea foam~
+This tiny red bottle is filled with sea foam.
+~
+use~
+10 2 1 0
+30 69 0 0
+2 5000 1000
+E
+bottle sea foam~
+  Effervescent bubbles pop and fizz within this little red colored
+bottle.
+~
+L
+45
+#9076
+bottle tulime wine~
+a bottle of tulime wine~
+A bottle of tulime wine rests here.
+~
+use~
+17 16 1 0
+2 2 2 0
+2 8000 0
+E
+bottle tulime wine~
+  Creation of the Atlantean Vineyards, vintage 257.
+~
+L
+50
+#9077
+bottle saltwater cherry~
+a bottle of cherry flavored saltwater~
+A bottle of cherry flavored saltwater lies here.
+~
+use~
+17 0 1 0
+2 1 14 0
+2 900 0
+L
+30
+#9078
+invitation blank~
+an invitation~
+An invitation sits here, inviting you to pick it up.
+~
+use~
+16 65552 1 0
+0 0 0 0
+1 700 0
+L
+1
+#9079
+birthday card blank~
+a birthday card~
+A card bearing a picture of a birthday cake lies on the floor.
+~
+use~
+16 65552 1 0
+0 0 0 0
+1 3900 750
+L
+1
+#9080
+thankyou card blank~
+a thank you card~
+A blue card lies here, with the words 'Thank you!' scrawled across its cover.
+~
+use~
+16 65552 1 0
+0 0 0 0
+1 1900 500
+L
+1
+#9081
+crystalline dolphin figurine~
+a crystalline figurine of a dolphin~
+This translucent crystal has been carved into the shape of a dolphin.
+~
+use~
+8 65 16385 0
+0 0 0 0
+4 25000 15000
+E
+crystalline dolphin figurine~
+  The features of this dolphin have been carved with a crisp clarity.  It
+has been infused with a silvery light, and it is flawlessly smooth to the
+touch.
+~
+L
+25
+#9082
+crystalline seahorse figurine~
+a crystalline figurine of a seahorse~
+This translucent crystal has been carved into the shape of a seahorse.
+~
+use~
+8 65 16385 0
+0 0 0 0
+4 25000 15000
+E
+crystalline seahorse figurine~
+  The features of this seahorse have been carved with a crisp clarity. 
+It has been infused with a golden light, and it is flawlessly smooth to
+the touch.
+~
+L
+25
+#9083
+pearl white comb~
+a pearly white comb~
+A delicate comb of white pearl lies on the floor.
+~
+use~
+8 65544 1 0
+0 0 0 0
+2 5000 1000
+E
+pearl white comb~
+  Its handle is accentuated by a thin coating of gold leaf.  The teeth of
+the comb are finely formed, and look as though they could easily be
+broken if the comb is not handled properly.
+~
+L
+30
+#9084
+string black pearl~
+a string of black pearls~
+A necklace with beads of black pearl is here.
+~
+use~
+11 67108872 5 0
+0 0 0 0
+2 7500 450
+A
+3 2
+L
+45
+#9085
+glowing body paint~
+glowing body paint~
+A tiny canister filled with strangely glowing paint sits on the floor.
+~
+use~
+11 65 659949 0
+0 0 0 0
+3 14000 3500
+E
+glowing body paint~
+  An orange label is attached to the canister.  Upon the label written in
+glowing letters are the words, "Manufactured by the Atlantean Light
+Company".
+~
+L
+50
+#9086
+indigo hair ribbon~
+an indigo hair ribbon~
+A ribbon of deep blue with silver embroidering is crumpled up near your feet.
+~
+use~
+11 0 17 4194304
+0 0 0 0
+1 4000 0
+E
+indigo hair ribbon~
+  The deep blue color of this ribbon seems to drink in the light.  In
+contrast, stars embroidered onto the ribbon with silver thread sparkle
+faintly.
+~
+L
+40
+#9087
+scabbard black leather~
+a silver-tooled black leather scabbard~
+A black leather scabbard with silver tooling catches your eye.
+~
+use~
+15 67108864 2049 0
+1 0 0 0
+5 20000 10000
+A
+5 1
+E
+scabbard black leather~
+  Upon closer examination, the silver detailing on this scabbard has an
+impressive intricacy.  The silver seems to swirl brightly towards the
+center, while near the edges it fades into the soft black leather.
+~
+L
+50
+#9088
+golden trident~
+a golden trident~
+A gold plated weapon with three sharp prongs lies here.
+~
+use~
+5 4 8193 0
+0 3 2 13
+14 14000 8000
+L
+40
+#9089
+black pearl necklace~
+a black pearl necklace~
+A string of black pearls is here on the ground.
+~
+use~
+11 100663305 5 2097763
+0 0 0 0
+1 35000 20000
+A
+12 20
+A
+18 2
+L
+40
+#ROOMS
+#9065
+Sinking Down~
+  The surface of the water is now far above you, and though you are no
+longer falling into the water, an unknown force pulls you deeper.
+~
+0 580 7 14 5
+D5
+~
+~
+0 0 9066
+S
+#9066
+Nearing the Floor~
+  Light grows more and more scarce as you are pulled further and further
+into the water.  As you sink, you pass confused-looking fish, and the
+cliff off of which you fell flies by on your left.
+~
+0 576 7 14 5
+D5
+~
+~
+0 0 9067
+S
+#9067
+On the Ocean Floor~
+  The current that dragged you downward suddenly disappears, leaving you
+to drift to the sandy floor of the sea.  As your feet search for
+traction, you regain your balance and look around you to see some large
+rock formations, lots of dirt, and some dark shifting shapes that you
+hope are plants.
+~
+0 576 9 0 0
+D1
+~
+~
+0 0 9068
+S
+#9068
+At the Base of the Cliff~
+  You stand at the base of a cliff that you know extends high above sea
+level.  From somewhere far over your head, the sound of the Gan Garee
+river tumbling into the ocean reaches your ears.  Though near-darkness
+surrounds you, a faint glow comes from the south.
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 9069
+S
+#9069
+Along the Cliff~
+  The cliff to the east is by no means smooth, as large slabs and shelves
+jut out towards you.  The shadows beneath the protrusions of stone are
+deep and threatening and you are urged to the south by that warm glow.
+~
+0 0 9 0 0
+D0
+~
+~
+0 0 9068
+D2
+~
+~
+0 0 9070
+S
+#9070
+At a Cave~
+  A hole opens in the cliff wall here.  Its bottom is a few feet off the
+sea floor and it opens into a tunnel that is large enough for you to walk
+through.  From it comes a faint, blue-green glow that brightens the dark
+water just a bit.  You peer into the tunnel, but a thick and constant
+wall of bubbles obscures the tunnel a little ways in.
+~
+0 0 9 0 0
+D0
+~
+~
+0 0 9069
+D1
+~
+~
+0 0 9071
+S
+#9071
+Inside the Cave~
+  You stand in the entrance to a large tunnel into the cliff.  To the
+west, the tunnel opens into the sea, and to the east is a very dense
+cloud of bubbles that doesn't seem to be dissipating.  The stone around
+you is a dark, flat grey.
+~
+0 8 9 0 0
+D3
+~
+~
+0 0 9070
+D1
+~
+~
+0 0 9072
+S
+#9072
+In the Wall of Bubbles~
+  The floor beneath you must be made of very porous rock because you
+stand on firm stone, and yet the bubbles are rising from the floor. 
+Great whooshes of bubbles fizz up from under your feet, tickling and
+caressing you as they pass.  You can't see more than a few inches in
+front of your face.
+~
+0 8 9 0 0
+D3
+~
+~
+0 0 9071
+D1
+~
+~
+0 0 9073
+S
+#9073
+In the Tunnel~
+  The green-blue glow that you noticed from outside the tunnel is
+brighter here, but still dim.  A wall of bubbles fills the passage to
+your west, and to the east, the light is a bit stronger.
+~
+0 8 9 0 0
+D3
+~
+~
+0 0 9072
+D1
+~
+~
+0 0 9074
+S
+#9074
+The Tunnel Bends~
+  The tunnel bends ninety degrees downwards so that you swim over what
+seems like a large pit in the floor.  Above you, a very narrow opening in
+the rock allows a very strong current to flow downwards...
+~
+0 8 -1 4 9075 3 8 9 0 0
+D3
+~
+~
+0 0 9073
+S
+#9075
+Whoosh!~
+  That current was a lot stronger than you thought!  Pushed quickly down
+through the large tunnel, you realize that you are coming closer to the
+glow.  Though the passage is wide and smooth-walled, you are careful to
+stay in the middle of it to avoid being scraped on the stone.
+~
+0 8 -1 4 9076 3 8 9 0 0
+S
+#9076
+The Floor~
+  As you reach the floor of the tunnel, you take a few steps to your left
+and feel the pressure of the current disappear.  A few feet away, the
+stone beneath you gives way to a rich dark soil.  You look up and around
+and find yourself in the southeastern corner of a huge underwater cavern. 
+The ceiling to the north rises away beyond sight, and you cannot see what
+lies on the floor because of kelp that rises well above your head.
+~
+0 8 9 0 0
+D3
+~
+~
+0 0 9077
+S
+#9077
+In the Kelp~
+  The glow that you saw from outside the tunnel is very bright here in
+the cavern.  Clearly it originates here, though you cannot see the
+source.  You can sense that it is nearby.  A very faint path seems to be
+worn into the ground.
+~
+0 0 9 0 0
+D1
+~
+~
+0 0 9076
+D3
+~
+~
+0 0 9078
+S
+#9078
+In the Kelp~
+  All around you, tall, slippery leaves sway in the gentle motion of the
+water.  They make a soft whispering noise above which you can hear very
+soft and peaceful music that sounds sort of flutish.  As you try to find
+the source of the music, you see flashes of bright colors around you,
+though it might only be reflections off the shiny kelp.
+~
+0 0 9 0 0
+D1
+~
+~
+0 0 9077
+D0
+~
+~
+0 0 9079
+S
+#9079
+In the Kelp~
+  The light grows brighter, the music grows louder, and you can
+definitely see some glints of gold through the swaying kelp. 
+Unfortunately, straying from the path in this strange place could get you
+very lost, so you aren't able to walk directly through the plants.
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 9078
+D1
+~
+~
+0 0 9080
+S
+#9080
+In the Kelp~
+  You are surrounded once more by a deep solid green and the swaying
+leaves.  Vexed, you peer intently all around.  The blue-green glow is as
+strong as daylight here, and the music is clear and beautiful, yet you
+can see no end to the forest.  Suddenly, the leaves before you part...
+~
+0 0 -1 2 9081 3 12 9 0 0
+D3
+~
+~
+0 0 9079
+S
+#9081
+The View~
+  Before you lies the great city of Atlantis, lost for centuries beneath
+the sea.  The city itself emits the vivid glow and the heavenly tones
+that permeate water and stone, and it seems to throb with a life of its
+own.  The city has no walls, and most of the buildings are a pearly
+white.  To the far north, you see the wall of the cavern, and against
+that wall lies a glistening golden palace with towering spires, some of
+which disappear into the miasma that obscures the ceiling of the cavern. 
+Perhaps it has no ceiling.
+~
+0 0 -1 2 9082 3 16 9 0 0
+S
+#9082
+On a Hill~
+  The kelp forest lies to the south of you, but the path has been closed
+by the swaying plants.  When looking north, you find that you stand at
+the top of a very steep slope at the bottom of which lies the city.  A
+paved road leads directly there.
+~
+0 0 9 0 0
+D0
+~
+~
+0 0 9083
+S
+#9083
+On the Road~
+  The road is paved with smooth and snugly-fitting slabs of mother of
+pearl that nearly dazzle you with their shifting pinks, blues, and
+greens.  To either side of the road, you see expansive fields of strange,
+fruit-bearing plants that stand as high as your waist.  The fruits are
+yellowish in color and appear ready for harvesting.
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 9082
+D0
+~
+~
+0 0 9084
+S
+#9084
+On the Road~
+  As you approach the city, you notice that some of these crops have been
+harvested already.  Strangely, there is no one visible in the fields. 
+Maybe it's a holiday.
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 9083
+D0
+~
+~
+0 0 9085
+S
+#9085
+At a Farmhouse~
+  Alongside the road lies a small farmhouse.  It looks as if it were made
+of broken seashells cemented together, and a light comes from the inside. 
+All the fields surrounding this house have been harvested, so perhaps
+this family's work is done.
+~
+0 0 9 0 0
+D2
+
+~
+~
+0 0 9084
+D3
+
+~
+~
+3 0 9086
+D0
+
+~
+~
+0 0 9087
+S
+#9086
+Inside the Farmhouse~
+  A small, white, glowing orb is suspended from the ceiling on a string
+and lights the room.  Along one wall are two wooden beds with straw
+pallets, while the middle of the room is dominated by a table and chairs. 
+The western wall holds what seems to be some sort of fireplace.  In place
+of a fire, there is a large, glowing brick that seems to be made of the
+same material as the orb.  It emits a steady warmth.
+~
+0 8 9 0 0
+D1
+
+~
+~
+3 0 9085
+S
+#9087
+On the Road~
+  The fields surrounding this part of the road so close to the city are
+being prepared for replanting.  Apparently, the aquatic seasons allow the
+farmers of this realm to cultivate different crops all year round.  The
+outskirts of the city begin to the north.
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 9085
+D0
+~
+~
+0 0 9088
+S
+#9088
+The Outskirts of the City~
+  On your left and right are white houses made of the same material as
+the road.  For landwalkers such as yourself, a house made of
+mother-of-pearl would be terribly expensive, but for these people, it's
+just like wood.  To the north you see the first intersection.
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 9087
+D0
+~
+~
+0 0 9089
+S
+#9089
+Intersection of Main and Trout~
+  A sign stands before you, and it tells you that the street through the
+fields is Main Street and that the residential street that crosses it
+east-west at this point is called Trout Boulevard.  At one corner of the
+intersection stands a sand well.  The inhabitants draw sand from below
+ground level to wash dishes, clothing, and bodies.  
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 9088
+D3
+~
+~
+0 0 9090
+D0
+~
+~
+0 0 9104
+D1
+~
+~
+0 0 9109
+S
+#9090
+West Trout~
+  The street here is narrow, pretty and quiet in the middle class
+neighborhood at the edges of the farmland.  Small clean houses line the
+paved street, and a few inhabitants of Atlantis swim past you trying not
+to stare at your legs.
+~
+0 0 9 0 0
+D1
+~
+~
+0 0 9089
+D0
+~
+~
+0 0 9091
+D2
+~
+~
+0 0 9092
+D3
+~
+~
+0 0 9094
+S
+#9091
+Inside a House~
+  This house is much smaller than it appeared from the outside.  It is
+sparsely decorated as if the owners only just moved in.  Out the back
+window, you see a large coral that is shaped like a tree.  A stove of
+sorts is in the corner next to the front door, and a bed is against the
+right wall.
+~
+0 8 9 0 0
+D2
+~
+~
+0 0 9090
+D0
+~
+~
+0 0 9093
+S
+#9092
+Inside a House~
+  This is the home of some very untidy mer-people!  The floor and table
+are littered with bits of fruit, fish skins with writing on them, and a
+number of items you cannot even begin to identify.  For that matter, you
+cannot even see a bed!  A window to the south shows a view of the farms.
+~
+0 8 9 0 0
+D0
+~
+~
+0 0 9090
+S
+#9093
+The Backyard~
+  This tiny yard is nearly filled by what looks like a big, orange,
+leafless tree.  In actuality, it is a very old coral formation and it is
+swarming with tiny fish and crabs.  Covering most of the ground is a
+soft, blackish, mossy plant.
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 9091
+S
+#9094
+West Trout~
+  The boulevard continues here with houses to the north and south.  A bit
+to the east, Trout crosses Main Street, which leads deeper into the city
+and towards the palace.  Large anemones have been planted to both sides
+of the pavement.  They're very pretty, but have been fenced in to keep
+people from being stung accidentally.
+~
+0 0 9 0 0
+D1
+~
+~
+0 0 9090
+D0
+~
+~
+0 0 9095
+D2
+~
+~
+0 0 9096
+D3
+~
+~
+0 0 9099
+S
+#9095
+Inside a House~
+  Filling every nook, cranny, and flat surface in this house are books of
+every size, shape, and color.  The walls are all lined with bookshelves,
+despite the fact that there must have been a window at some time.  An orb
+suspended from the ceiling makes a very good reading light.
+~
+0 8 9 0 0
+D2
+
+~
+~
+0 0 9094
+S
+#9096
+Inside a House~
+  This house seems to be owned by a moderately wealthy mer-person.  It is
+elegantly furnished with a multi-orb light fixture and a delicately
+carved coral table.  It is bright and 'airy,' if you could call it that,
+because of the many large windows in the walls.  To the south, a large
+glass door opens into a vegetable garden.
+~
+0 8 9 0 0
+D0
+~
+~
+0 0 9094
+D2
+
+~
+~
+3 0 9097
+S
+#9097
+In the Garden~
+  All kinds of beautiful and bizarre plants thrive in this walled garden. 
+This section is full of fruits and vegetables in varieties that you have
+never seen.  Some of them appear to be little more than kelp, while other
+yield blue melons the size of your head.  To the east, you see a flower
+garden.
+~
+0 0 9 0 0
+D0
+
+~
+~
+3 0 9096
+D1
+~
+~
+0 0 9098
+S
+#9098
+The Flower Garden~
+  This garden is filled with flowers of every shade of pink and yellow
+you have ever imagined.  Some are as big as carriage wheels and some are
+the size of your fingernail, but all are beautiful.  Some even resemble
+the roses that you are so familiar with on land.  A small stone
+arrangement in the corner spews bubbles and makes a sort of air fountain.
+~
+0 0 9 0 0
+D3
+~
+~
+0 0 9097
+S
+#9099
+West Trout~
+  The buildings here grow a bit taller as Trout Boulevard ends and the
+industrial section of town begins.  Houses lie to the west and south,
+Trout goes off to the east, and an alley to the north opens up on
+Workman's Lane.
+~
+0 0 9 0 0
+D1
+~
+~
+0 0 9094
+D2
+~
+~
+0 0 9100
+D3
+~
+~
+0 0 9101
+D0
+~
+~
+0 0 9102
+S
+#9100
+Inside a House~
+  This is a rather nondescript little white house.  It is well ordered
+and a picture hangs on the eastern wall.  A window in the southern wall
+gives a view of the open and now bare fields which must be very pretty
+when snow covers... oh wait, you're underwater.
+~
+0 8 9 0 0
+D0
+~
+~
+0 0 9099
+S
+#9101
+Inside a House~
+  This little cottage must be some cutesy couple's love nest.  The
+curtains are drawn shut, while the bed is a tangled mess, and pictures of
+a mermaid and merman cover shelves and tables.  It must be difficult for
+them to get any privacy when none of these houses have doors.
+~
+0 8 9 0 0
+D1
+~
+~
+0 0 9099
+S
+#9102
+An Alley~
+  This long passage lies between two tall white buildings that have
+almost no windows.  They're probably some sort of factory.  To the north
+lies Workman's Lane and the industrial area, while to the south is Trout
+Boulevard and the middle class residences.  Going east on either road
+will bring you to Main Street.  
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 9099
+D0
+~
+~
+0 0 9103
+D3
+
+~
+~
+0 0 9132
+S
+#9103
+Western Workman's Lane~
+  The glow of the palace is nearly blocked out here by the tall buildings
+to the north and south of the lane.  The walls of the buildings are,
+however, periodically hung with glowing orbs that keep the roadway safely
+lit.  There is a clear lack of landscaping in this part of town, and the
+buildings are blank and mostly windowless.
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 9102
+D1
+~
+~
+0 0 9108
+D0
+
+~
+~
+0 0 9135
+S
+#9104
+Main Street~
+  Main Street leads north-south through the city and up toward the main
+palace gates.  To get to the palace, you must first go through the middle
+class neighborhood at the far south, then the factories and poor
+neighborhoods in the west or the shops and upper class neighborhoods in
+the east.
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 9089
+D0
+~
+~
+0 0 9105
+S
+#9105
+Main Street~
+  You find yourself near the heart of the city, neatly between the
+residential boulevard to the south and Workman's Lane just to your north. 
+The slabs that form the street here are smooth and flat.  Perhaps the
+smoothness is a result of the current so often generated by the many
+Atlantean citizens who swim along this very route.
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 9104
+D0
+~
+~
+0 0 9106
+S
+#9106
+Intersection of Main and Workman's Lane~
+  The best and the worst of the area come together in a mesh of
+conditions, meeting at this intersection.  Workman's Lane crosses Main
+here and leads to the east and west.  Westward, Workman's Lane stretches
+into the heart of the lower class area and the factory district, while to
+your east are shops and the homes of the more notable citizens of
+Atlantis.  Main Street, on the other hand, leads south toward Trout and
+north toward the great golden palace of Atlantis.
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 9105
+D3
+~
+~
+0 0 9107
+D1
+
+~
+~
+0 0 9112
+D0
+
+~
+~
+0 0 9150
+S
+#9107
+Western Workman's Lane~
+  Western Workman's Lane runs parallel to the northern edge of the city,
+leading westward from Main Street through the factory district.  This
+area of town is relatively drab and colorless; tall buildings darken the
+street, and what you guess to be houses lie to your north.  The only
+cheerful points along this street seem to be the backyard to your south,
+and Main Street to your east.
+~
+0 0 9 0 0
+D1
+~
+~
+0 0 9106
+D3
+~
+~
+0 0 9108
+D0
+
+~
+~
+0 0 9138
+S
+#9108
+Western Workman's Lane~
+  You are now in the heart of the factory district.  Just west of here,
+the lane comes to an end as it meets a narrow alley leading south through
+some of the tall buildings in the area.  Glowing orbs hang from the
+building to the south, illuminating the street just enough to reveal a
+tiny home to the north.
+~
+0 0 9 0 0
+D1
+~
+~
+0 0 9107
+D3
+~
+~
+0 0 9103
+D2
+
+~
+~
+0 0 9134
+D0
+
+~
+~
+0 0 9137
+S
+#9109
+East Trout~
+  This paved residential street travels between the well-kept houses to
+your north and south.  All is rather quiet around here, save the sounds
+of mer-children playing nearby.  The spotless condition of the street and
+landscape gives you a sense of the pride these people feel for the homes
+in which they live and grow.
+~
+0 0 9 0 0
+D3
+~
+~
+0 0 9089
+D1
+~
+~
+0 0 9110
+D0
+
+~
+~
+0 0 9126
+D2
+
+~
+~
+0 0 9127
+S
+#9110
+East Trout~
+  Two mer-children float in the middle of the street, playing a game with
+tiny stones of various colors.  One of them uses her tail to flip a blue
+stone toward the center of a circle drawn on the pavement, laughing
+merrily as the stone hits its mark.  You notice a larger building
+standing at the eastern end of the street, and a glance westward brings
+the city's main street into view. 
+~
+0 0 9 0 0
+D3
+~
+~
+0 0 9109
+D1
+~
+~
+0 0 9111
+D0
+
+~
+~
+0 0 9128
+D2
+
+~
+~
+0 0 9129
+S
+#9111
+East Trout~
+  Here East Trout comes to an end, halting just before a large building
+with walls made entirely of mother-of-pearl.  Just before the building, a
+sign is attached to a coral post.  A house stands to your north, while a
+gate on the south end of the street marks the entrance to a colorful
+playground.  The gate looks to be fashioned of black pearl.
+~
+0 0 9 0 0
+D3
+
+~
+~
+0 0 9110
+D2
+The material and ornate design of this gate make it quite pleasing to the
+eye.
+~
+black pearl gate~
+67 0 9115
+D1
+
+~
+~
+0 0 9116
+D0
+
+~
+~
+0 0 9131
+E
+sign coral~
+  Hospital of Atlantis
+~
+S
+#9112
+Eastern Workman's Lane~
+  Eastern Workman's Lane is fondly called 'Heaven Under Water' by the
+mermaids who dwell here.  To everyone else, the area is more commonly
+known as the shopping district.  The mother-of-pearl beneath your feet is
+kept immaculate, and its glowing allure contributes to the enchanted
+nature of your surroundings.  Coral lined walkways lead into shops at
+your north and south. 
+~
+0 0 9 0 0
+D3
+
+~
+~
+0 0 9106
+D0
+
+~
+~
+0 0 9139
+D1
+
+~
+~
+0 0 9113
+D2
+
+~
+~
+0 0 9140
+S
+#9113
+Eastern Workman's Lane~
+  You arrive at the eastern edge of the shopping district.  Just east of
+here, two stately houses make their stand in a place all their own.  The
+owners of the houses must be very important to deserve a place in this
+area!  Two attractive little stores border the northern and southern
+sides of the street.  Looking westward, you can see Main Street in the
+distance.
+~
+0 0 9 0 0
+D3
+
+~
+~
+0 0 9112
+D1
+
+~
+~
+0 0 9114
+D0
+
+~
+~
+0 0 9141
+D2
+
+~
+~
+0 0 9142
+S
+#9114
+Eastern Workman's Lane~
+  The mother-of-pearl forming this lane becomes more scattered here,
+forming a mosaic with bits of black pearl.  Two large houses dominate
+your view, one to your east and the other to your south.  This part of
+the street is silent; the owners of these houses must hold a strong
+appreciation for peace and quiet.  Eastern Workman's Lane also leads away
+from these houses toward the shopping district and Main Street to your
+west. 
+~
+0 0 9 0 0
+D3
+
+~
+~
+0 0 9113
+D1
+
+~
+~
+0 0 9143
+D2
+
+~
+~
+0 0 9146
+S
+#9115
+A Playground~
+  The colors of the playthings in this area make you wonder if a child
+had a hand in designing it.  There are bright yellow and red statues
+sculpted into the likeness of seahorses, of the perfect height for
+climbing upon!  Of even more significance is a tall spiraling slide to
+your south, fashioned from some sort of clear crystalline material.  Tall
+pieces of faint pink coral encircle the area and meet at the black pearl
+gate to your north.
+~
+0 0 9 0 0
+D0
+The material and ornate design of this gate make it quite pleasing to the
+eye.
+~
+black pearl gate~
+67 0 9111
+D2
+
+~
+~
+0 0 9119
+E
+statue seahorses~
+  These statues have a regal appearance to them.  Each seahorse has a
+noble crest upon its head, and the color of both fades into a peach color
+near their tails.
+~
+S
+#9116
+Waiting Room ~
+  It's easy to tell that this room was designed by one who holds comfort
+to be of utmost importance.  Soft air-filled fabric cushions rest against
+the walls, dyed in hues ranging from the warmest reds to the deepest
+blues.  Round windows on each wall serve to lighten the room, though they
+do not serve their purpose quite as well as the large glowing orb that
+hangs from the ceiling.
+~
+0 8 9 0 0
+D3
+
+~
+~
+0 0 9111
+D0
+
+~
+~
+0 0 9117
+S
+#9117
+Treatment Area~
+  Two cots are in this room, and shelves containing yellow colored
+crystals line the walls.  Upon one of the cots, another crystal emits a
+golden glow.  It has been said that crystals were used for many purposes
+in Atlantis, even as an aid in the area of medicine.  Perhaps the stories
+were true, after all.
+~
+0 8 9 0 0
+D2
+
+~
+~
+0 0 9116
+D1
+
+~
+~
+0 0 9118
+S
+#9118
+Surgical Area~
+  This room is empty - and mostly bare, aside from one cot and a metal
+table near the corner.  A glowing object catches your eye as you glance
+at the table.  Upon the tabletop is a metal stand containing a larger
+crystal, formed into the shape of an inverted pyramid.  Many shades of
+pink and red are contained within the crystal, and you wonder what it
+possibly could be used for.
+~
+0 8 9 0 0
+D3
+
+~
+~
+0 0 9117
+S
+#9119
+Base of the Crystalline Ladder~
+  The ladder to the tall spiraling slide rises before you.  You glance
+around and notice no mer-children nearby.  Here's your chance, you
+wouldn't even have to wait in line!  Looking north, you see the rest of
+the playground and catch a glimpse of East Trout in the distance.
+~
+0 0 9 0 0
+D0
+
+~
+~
+0 0 9115
+D4
+
+~
+~
+0 0 9120
+S
+#9120
+The Crystalline Ladder~
+  You're very thankful for the silver railings the builder of this slide
+provided you, as the clear rungs of this ladder are even harder to climb
+than you thought they would be!  If only there was another way... oh
+wait, why not swim?  Of course.
+~
+0 0 9 0 0
+D5
+
+~
+~
+0 0 9119
+D4
+
+~
+~
+0 0 9121
+S
+#9121
+Top of the Crystalline Ladder~
+  From here you glance down the length of the ladder.  The multitude of
+clear rungs make you very dizzy, and you instinctively reach out,
+clutching onto the silver railings once more.  It looks as though the
+only reasonable direction to take from here would be to climb onto the
+platform just above you.
+~
+0 0 9 0 0
+D4
+
+~
+~
+0 0 9122
+S
+#9122
+A Small Platform~
+  As you gain your footing and glance around you, you are astounded by
+the amazing view that unfolds.  You can see everything from here:
+farmhouses and fields to your southwest, the city to your northwest, and
+above all the amazing golden palace shining in the distance.  However,
+you are not able to enjoy the view for long, as your feet begin to
+slip...
+~
+0 0 -1 2 9123 3 8 9 0 0
+S
+#9123
+Spiraling Downward!~
+  You begin to pick up speed as you fall downwards, guided in a dizzying
+pattern by the clear material of the slide's chute.  Reaching up, your
+fingers touch more of the strange material, making you realize that the
+chute you are in is a more like a tunnel of sorts, embracing you on all
+sides. 
+~
+0 0 -1 2 9124 3 8 9 0 0
+S
+#9124
+Spiraling Downward!~
+  Encouraged by the tunnel that encloses you, your confidence grows
+greatly.  The smooth walls allow you to turn over onto your stomach and
+look down at the ground that rushes towards you.  Everything beneath you
+spins in a rapid circle, invigorating you and making you feel dizzy all
+at the same time.
+~
+0 0 -1 2 9125 3 8 9 0 0
+S
+#9125
+Nearing the Bottom~
+  You see the ground grow uncomfortably close, and realize that your fun
+is going to come to an end soon.  You turn onto your back once more,
+putting your feet before you in preparation for the fall.  Looking ahead,
+you see the seahorses of the playground rush at you with great speed...
+Then the slide dumps you unceremoniously to the ground.
+~
+0 0 -1 2 9115 3 8 9 0 0
+S
+#9126
+Inside a House~
+  This house looks simplistic in its design, almost to the point of
+appearing barren.  A round rug covers the floor, and a chair and bed
+serve as the only furnishings.  Hanging from the far wall, an oval frame
+houses a picture of an elderly merman.  A window on the western wall
+looks out upon Main Street, giving you a view of the citizens and
+explorers who travel it.
+~
+0 8 9 0 0
+D2
+
+~
+~
+0 0 9109
+E
+picture oval frame~
+  He has silver hair to match his silver beard, and he seems to smile
+back at you with his kind blue eyes.
+~
+S
+#9127
+Inside a House~
+  The walls and furnishings in this house are decorated in warm hues,
+lending to a small but cozy atmosphere.  A simple round table stands in
+the southeast corner of the house.  Upon the table is a thick book with
+pages of fish skins.  Just beyond the table is a lamp with one of those
+glowing orbs atop an orange coral post.
+~
+0 8 9 0 0
+D0
+
+~
+~
+0 0 9109
+S
+#9128
+Inside a House~
+  There are no glowing orbs or lamps to be found in this house.  As a
+matter of fact, the only light to see with comes from the door to the
+south, as there are no windows in the walls either.  A tall air-bed with
+a deep green canopy of fabric stands against the eastern wall of the
+home, and a scarlet rug upon the stone floor serves to make the place
+slightly more comfortable.
+~
+0 9 9 0 0
+D2
+
+~
+~
+0 0 9110
+S
+#9129
+Inside a House~
+  Though small, the design of this house makes it appear quite spacious. 
+The walls are painted a beautiful sky blue color and are decorated with
+clouds of light silver.  The blue deepens in tone toward the south end of
+the home, so that the south wall is a midnight blue in color.  In the
+center of the south wall, a black door marked by a single silver star
+nearly escapes your notice.
+~
+0 8 9 0 0
+D0
+
+~
+~
+0 0 9110
+D2
+This door is entirely black in color, except for a small silver star
+painted just above the doorknob.
+~
+black door~
+3 0 9130
+S
+#9130
+The Planetarium~
+  This room is strangely shaped; the walls seem to form a semi-circle
+toward the south.  Air cushions of a midnight blue color cover the floor
+in such volume that the marble floor is only visible in the area just
+before the entrance.  Looking up, you see a domed ceiling painted black. 
+Amazingly, there are stars upon the ceiling that seem to glow of their
+own accord.  They are aligned into the shape of familiar constellations,
+reminding you of nights spent stargazing back at home.
+~
+0 9 9 0 0
+D0
+This door is entirely black in color, except for a small silver star
+painted just above the doorknob.
+~
+black door~
+3 0 9129
+E
+stars ceiling~
+  Looking at these stars makes you wonder how these people have created a
+paint that glows with its own inner light.  You study the pattern the
+stars form, and soon the image of Orion and his hunting dogs is twinkling
+back at you.
+~
+S
+#9131
+Inside a House~
+  This home is lit by torches hung in each of its corners.  These aren't
+normal torches, however; their handles are made from a silvery metal and
+upon each handle sits a small glowing orb.  Windows are on the east and
+west walls, and a mirror spans the northern wall, making the home look
+much bigger.  Two cushioned cots stand in the northern corners.
+~
+0 8 9 0 0
+D2
+
+~
+~
+0 0 9111
+E
+mirror north~
+  As you look in the mirror, you note that your skin has a strange blue
+tint to it...  You aren't sick are you?  Oh, that's right, you're
+underwater.
+~
+S
+#9132
+The Atlantean Light Factory~
+  At first, the brightness of this room comes as a shock considering the
+lack of windows on the walls.  But as you take in your surroundings, the
+light nature of the area becomes quite understandable.  This room looks
+to be a packaging area for the factory's merchandise.  A plethora of
+glowing objects litters the room: posts, orbs, bricks, pyramids... every
+shape imaginable.  Next to each glowing object is a silver box with an
+orange label, the signature package designating The Atlantean Light
+Factory.  A spiraling metal ramp leads up toward the top floor of the
+building.
+~
+0 8 9 0 0
+D1
+
+~
+~
+0 0 9102
+D4
+
+~
+~
+0 0 9133
+S
+#9133
+The Atlantean Light Factory~
+  This room is rather simple in design, allowing room for the massive
+transparent crystal that stands in the center.  The crystal is shaped
+like an inverted pyramid, with a glowing orb just above it.  The light
+from the orb enters the crystal and becomes immensely magnified, nearly
+blinding you with its intensity.  The crystal's energy, now focused at
+the bottom point of the pyramid, enters a brick shaped object resting in
+the center of the floor.  The crystal fades momentarily but the brick is
+now illuminated with the same glow as the orb that hangs above it.  A
+spiraling metal ramp leads downward to the entrance and packaging area.
+~
+0 8 9 0 0
+D5
+
+~
+~
+0 0 9132
+S
+#9134
+Publishing Headquarters of Atlantis~
+  This building is fairly small in size, but crammed full with materials
+and merchandise.  Fish skins of many colors are scattered about, some of
+them bound together between covers made from mother-of-pearl.  While some
+of the fish skins appear to be blank, the vast majority are covered by
+stories or drawings.  A bowl of indigo ink and fountain pens designed
+from bits of coral are stacked upon a shelf lining the eastern wall.
+~
+0 8 9 0 0
+D0
+
+~
+~
+0 0 9108
+S
+#9135
+Fabrics and Furnishings of Atlantis~
+  This area must be the showroom of the factory.  The walls, although
+lacking in windows, are painted a cheery pastel yellow.  Beds, cushions,
+chairs and even footrests allure your eye with their tasteful coloring
+and design.  A platform attached to four thick ropes delivers the
+furnishings from the top floor to the showroom, and a simplistic rope
+ladder is here to deliver you from the showroom to the top floor.
+~
+0 8 9 0 0
+D2
+
+~
+~
+0 0 9103
+D4
+
+~
+~
+0 0 9136
+S
+#9136
+Fabrics and Furnishings of Atlantis~
+  Here is where this factory's creations are born.  First the fabric is
+cut and embroidered, then sewn together to form pouches of all sizes.  A
+metal pipe comes from the floor, and large bubbles of air spew forth from
+its top.  The pipe must be used to fill the pouches and give them their
+shape.  
+~
+0 8 9 0 0
+D5
+
+~
+~
+0 0 9135
+S
+#9137
+A Small Hovel~
+  This one room hovel is bare of furnishings, save a tattered straw
+pallet in the middle of the stone floor.  Crumbs of kelp wafers litter
+the room, and the solitary window on the northern wall is dingy and
+cracked.
+~
+0 8 9 0 0
+D2
+
+~
+~
+0 0 9108
+S
+#9138
+A Metal Shed~
+  The lack of windows lends to a heavy sense of darkness here, and your
+eyes are slow to adjust.  Three wide shelves jut out from each wall, and
+atop each shelf are bits of straw and strips of torn fabric.  You wonder
+what they could be for, as they are the only features in the room. 
+Considering the area of town you are in, you wouldn't be too surprised to
+find that they are the beds.
+~
+0 9 9 0 0
+D2
+
+~
+~
+0 0 9107
+S
+#9139
+The Eloquent Fish~
+  A teal colored crystalline counter spans the length of this store, and
+the entire countertop is covered by a myriad of fish skins.  Blue light
+filters in through the many windows that decorate the walls.  Around each
+window, draping fabrics with a silver sheen to them provide the store
+with an eccentric but serene atmosphere.   
+~
+0 24 9 0 0
+D2
+
+~
+~
+0 0 9112
+S
+#9140
+Deepsea Delicacies~
+  This is more than just a store, for the many tables about the room
+offer you a peaceful place to enjoy your purchases.  Each table is
+decorated with a peach and white checkered tablecloth, and vases
+containing bright green lengths of seaweed serve both to brighten the
+room and to hold the tablecloths in place.
+~
+0 24 9 0 0
+D0
+
+~
+~
+0 0 9112
+S
+#9141
+Watermark Cards and Gifts~
+  Display cases are positioned tastefully about the store, presenting
+beautiful figurines sculpted to resemble creatures of the ocean.  There
+are also pieces of stationery and cards made from fish skins, with
+colorful artwork painted onto their covers.  The floor is covered in a
+moss colored turf-like material. 
+~
+0 24 9 0 0
+D2
+
+~
+~
+0 0 9113
+S
+#9142
+Atlantean Accessories~
+  Mirrors alternate with windows along the walls of this shop, and in the
+center of the room is an abstract sculpture made entirely from glowing
+orbs and bricks.  Most of the items sold here can be found upon copper
+hooks that hang from the ceiling.  Those items that cannot be hung -
+namely the smaller, more delicate items - are contained within a large
+display case.
+~
+0 24 9 0 0
+D0
+
+~
+~
+0 0 9113
+S
+#9143
+The Foyer~
+  This family wanted to provide their guests with a grandiose
+entranceway, this much is for certain.  Miniature glowing orbs hang from
+the vaulted ceilings, providing a dim yet warm light for the area.  A
+large deep green tapestry drapes down along the length of the wall, and a
+scrawling script has been embroidered into it with golden thread.
+~
+0 8 9 0 0
+D3
+
+~
+~
+0 0 9114
+D0
+
+~
+~
+0 0 9144
+E
+green tapestry~
+"Welcome to Feylin Manor"
+~
+S
+#9144
+Dining Room~
+  Many chairs stand about a table that dominates nearly all of the room. 
+The Feylin family must host some large parties!  A tablecloth made from a
+thick blue fabric adorns the table, and it sways slowly in the gentle
+current.  Brightly colored sea anemones are housed within a crystalline
+globe atop the long table, making for a stunning centerpiece.  You note a
+set of pearl colored double doors along the western wall.
+~
+0 8 9 0 0
+D2
+
+~
+~
+0 0 9143
+D3
+The translucent nature of these doors makes them a bit more challenging
+to open.
+~
+pearl double~
+3 0 9145
+S
+#9145
+Master Bedroom~
+  Crystalline beads and thin silver strings form a shimmering canopy over
+the large dark blue bed in the center of this room.  A bassinet fashioned
+from baby blue coral and mother-of-pearl stands just to the left of the
+bed.  A soft thin cushion of air stands at the foot of the door, creating
+a doormat that your feet find to be quite pleasing.
+~
+0 8 9 0 0
+D1
+The translucent nature of these doors makes them a bit more challenging
+to open.
+~
+pearl double~
+3 0 9144
+S
+#9146
+The Parlor~
+  Plush air-filled chairs surround a small metal basin in the center of
+the marble floor.  Within the basin are numerous glowing red orbs that
+project a subtle comforting heat throughout the room.  Just beyond the
+chairs to the south, a scarlet tapestry hangs from the ceiling. 
+Something is embroidered into the tapestry with silver thread.  More of
+the same scarlet fabric drapes over the doorway to your east.
+~
+0 8 9 0 0
+D0
+
+~
+~
+0 0 9114
+D1
+
+~
+~
+0 0 9147
+E
+scarlet tapestry~
+"Welcome to Bluthe Manor"
+~
+S
+#9147
+The Ballroom~
+  The floor is made solely from two slabs of mother-of-pearl.  The larger
+of the two forms the dance floor, while the smaller is raised slightly
+above floor level to form a stage for the musicians that might play here. 
+Curtains of midnight blue cascade down from the ceiling just beyond the
+stage, and scarlet benches with air filled cushions stand against the
+walls.  The benches are just big enough to fit two snugly, offering
+dancers a place to rest and get acquainted with each other.  An
+unassuming grey door leads eastward.
+~
+0 8 9 0 0
+D3
+
+~
+~
+0 0 9146
+D1
+This door is a drab grey, perhaps the intention was for it to remain
+unnoticed.
+~
+grey door~
+3 0 9148
+S
+#9148
+Master Suite~
+  A large air-filled hammock hangs from the ceiling, covered by green and
+blue fabrics.  It is incredibly large, two or perhaps even three could
+sleep there comfortably.  A silver basin stands in the corner, and many
+narrow tubes rise up from the floor, feeding into the tub's walls.  Tiny
+bubbles of air rush out from the tubes to fill the tub, and they are
+contained within by a paper-thin layer of dense fluid that covers the
+top.  Bubble bath, anyone?  The room stands open to a lovely gazebo just
+north of here.
+~
+0 8 9 0 0
+D3
+This door is a drab grey, perhaps the intention was for it to remain
+unnoticed.
+~
+grey door~
+3 0 9147
+D0
+
+~
+~
+0 0 9149
+S
+#9149
+Coral Gazebo~
+  Tall faint pink posts of coral rise around you on all sides, curling
+inward overhead to meet each other in a majestic display.  Silver
+figurines of seahorses are at the base of each piece of coral, and air
+bubbles periodically rise from the top of the silvery statues.  Each
+bubble travels along the length of its coral post, never bursting until
+it reaches the top of the gazebo.  Long delicate strands of black pearl
+hang down from the uppermost points of the coral.  Swaying slowly in the
+gentle current, they seem like ethereal raindrops amidst the deep blue
+oceanic sky.
+~
+0 8 9 0 0
+D2
+
+~
+~
+0 0 9148
+S
+#9150
+Main Street~
+  Things are still and quiet here at the edge of the city.  If it is
+activity you seek, Workman's Lane just to your south offers a broad
+picture of life in Atlantis.  A glance northward, however, reveals the
+golden palace of Atlantis that reaches up through the depths.  Its golden
+spires eventually disappear from view as they enter a misty haze many
+leagues above where you currently stand.  Tall gates formed from black
+pearl stand a ways to your north.
+~
+0 0 9 0 0
+D2
+
+~
+~
+0 0 9106
+D0
+
+~
+~
+0 0 9151
+S
+#9151
+Before the Palace Gates~
+  The massive golden palace of Atlantis looks even more impressive from
+here.  The street widens slightly as it leads toward the gates of the
+palace that stand directly to the north.  To the south, the busy nature
+of Main street is apparent.  Gold has been poured into the cracks between
+the mother-of-pearl slabs on the street here, lending to an extravagant
+appearance and almost making you feel guilty for covering parts of it
+with your feet.
+~
+0 0 9 0 0
+D2
+
+~
+~
+0 0 9150
+D0
+
+~
+~
+0 0 9165
+S
+#LAYOUT
+9065 1 783 100 833 150
+9066 0 858 100 908 150
+9067 -1 934 100 984 150
+9068 -1 934 175 984 225
+9069 -1 1009 175 1059 225
+9070 -1 1084 175 1134 225
+9071 -1 1084 250 1134 300
+9072 -1 1084 325 1134 375
+9073 -1 1084 400 1134 450
+9074 -1 1084 475 1134 525
+9075 1 1011 475 1061 525
+9076 1 1011 400 1061 450
+9077 1 1011 325 1061 375
+9078 1 1011 250 1061 300
+9079 1 936 250 986 300
+9080 1 936 325 986 375
+9081 1 936 400 986 450
+9082 1 936 475 986 525
+9083 1 861 475 911 525
+9084 1 786 475 836 525
+9085 1 711 475 761 525
+9086 1 711 400 761 450
+9087 1 636 475 686 525
+9088 1 561 475 611 525
+9089 1 486 475 536 525
+9090 1 486 400 536 450
+9091 1 411 400 461 450
+9092 1 561 400 611 450
+9093 1 336 400 386 450
+9094 1 486 325 536 375
+9095 1 411 325 461 375
+9096 1 561 325 611 375
+9097 1 636 325 686 375
+9098 1 636 400 686 450
+9099 1 486 250 536 300
+9100 1 561 250 611 300
+9101 1 486 175 536 225
+9102 1 373 250 423 300
+9103 1 261 250 311 300
+9104 1 411 475 461 525
+9105 1 336 475 386 525
+9106 1 261 475 311 525
+9107 1 261 400 311 450
+9108 1 261 325 311 375
+9109 1 486 550 536 600
+9110 1 486 625 536 675
+9111 1 486 700 536 750
+9112 1 261 547 311 597
+9113 1 261 624 311 674
+9114 1 261 701 311 751
+9115 1 563 700 613 750
+9116 1 486 770 536 820
+9117 1 411 770 461 820
+9118 1 411 843 461 893
+9119 1 635 700 685 750
+9120 1 635 769 685 819
+9121 1 634 842 684 892
+9122 1 634 914 684 964
+9123 1 563 914 613 964
+9124 1 563 842 613 892
+9125 1 563 770 613 820
+9126 1 411 550 461 600
+9127 1 562 550 612 600
+9128 1 412 625 462 675
+9129 1 563 625 613 675
+9130 1 634 625 684 675
+9131 1 412 700 462 750
+9132 1 373 172 423 222
+9133 1 261 172 311 222
+9134 1 337 325 387 375
+9135 1 178 250 228 300
+9136 1 100 248 150 298
+9137 1 179 325 229 375
+9138 1 179 400 229 450
+9139 1 181 547 231 597
+9140 1 337 547 387 597
+9141 1 181 624 231 674
+9142 1 336 624 386 674
+9143 1 261 770 311 820
+9144 1 180 770 230 820
+9145 1 180 700 230 750
+9146 1 335 701 385 751
+9147 1 335 771 385 821
+9148 1 335 844 385 894
+9149 1 261 844 311 894
+9150 1 181 475 231 525
+9151 1 103 475 153 525
+~
+#SHOPS
+#9068
+9068
+9069
+9070
+9071
+9072
+1.5
+0.6
+2
+16
+0
+0
+0
+%s Being underwater must soften the minds of you two-legged folk.~
+%s Perhaps you should try the shop next door.~
+%s ...And what am I supposed to do with that??~
+%s As nice as your offer might be, it's a bit out of my price range.~
+%s You might be better off in the western part of town.~
+%s As valuable as this is, since it's you I'll charge only %d gold.~
+%s I'd be happy to take that off your hands for %d gold.~
+0
+0
+9068
+0
+9139
+8
+20
+0
+0
+#9069
+9073
+9074
+9075
+9076
+9077
+1.5
+0.6
+19
+10
+17
+0
+0
+%s Being underwater must soften the minds of you two-legged folk.~
+%s Perhaps you should try the shop next door.~
+%s ...And what am I supposed to do with that??~
+%s As nice as your offer might be, it's a bit out of my price range.~
+%s You might be better off in the western part of town.~
+%s As valuable as this is, since it's you I'll charge only %d gold.~
+%s I'd be happy to take that off your hands for %d gold.~
+0
+0
+9069
+0
+9140
+8
+20
+0
+0
+#9070
+9078
+9079
+9080
+9081
+9082
+1.5
+0.6
+16
+8
+0
+0
+0
+%s Being underwater must soften the minds of you two-legged folk.~
+%s Perhaps you should try the shop next door.~
+%s ...And what am I supposed to do with that??~
+%s As nice as your offer might be, it's a bit out of my price range.~
+%s You might be better off in the western part of town.~
+%s As valuable as this is, since it's you I'll charge only %d gold.~
+%s I'd be happy to take that off your hands for %d gold.~
+0
+0
+9070
+0
+9141
+8
+20
+0
+0
+#9071
+9083
+9084
+9085
+9086
+9087
+1.5
+0.6
+8
+11
+15
+0
+0
+%s Being underwater must soften the minds of you two-legged folk.~
+%s Perhaps you should try the shop next door.~
+%s ...And what am I supposed to do with that??~
+%s As nice as your offer might be, it's a bit out of my price range.~
+%s You might be better off in the western part of town.~
+%s As valuable as this is, since it's you I'll charge only %d gold.~
+%s I'd be happy to take that off your hands for %d gold.~
+0
+0
+9071
+0
+9142
+8
+20
+0
+0
+#ZONE
+#9065
+Atlantis~
+9164 45 2
+* AUTHOR: Tamrissa & Epona
+*                      Doors
+D 0     9096     2     1    entrance to garden
+D 0     9097     0     1    exit from garden
+D 0     9085     3     1    entrance to farmhouse
+D 0     9086     1     1    exit to farmhouse
+D 0     9111     2     1    entrance to playground
+D 0     9115     0     1    exit from playground
+D 0     9129     2     1    entrance to planetarium
+D 0     9130     0     1    exit from planetarium
+D 0     9144     3     1    entrance to master bedroom
+D 0     9145     1     1    exit from master bedroom
+D 0     9147     1     1    entrance to master suite
+D 0     9148     3     1    exit from master suite
+*                      Mobiles
+M 0     9065     1     9086    farmhouse mother
+E 1     9067     5     3    shell necklace
+M 0     9066     1     9086    farmer
+E 1     9066     18     14    golden watch
+M 0     9067     1     9086    young farmhouse mermaid
+E 1     9065     12     5    pink seashells
+M 0     9072     14     9089    guard mermaid
+E 1     9088     99     16    golden trident
+M 0     9074     7     9091    merman citizen
+M 0     9074     7     9095    merman citizen
+M 0     9072     14     9104    guard mermaid
+E 1     9088     99     16    golden trident
+M 0     9073     7     9104    mermaid citizen
+M 0     9073     7     9105    mermaid citizen
+M 0     9074     7     9105    merman citizen
+M 0     9072     14     9106    guard mermaid
+E 1     9088     99     16    golden trident
+M 0     9073     7     9106    mermaid citizen
+M 0     9074     7     9106    merman citizen
+M 0     9072     14     9108    guard mermaid
+E 1     9088     99     16    golden trident
+M 0     9080     4     9109    youth female mermaid
+M 0     9079     4     9109    youth male merman
+M 0     9074     7     9112    merman citizen
+M 0     9073     7     9112    mermaid citizen
+M 0     9073     7     9112    mermaid citizen
+M 0     9074     7     9113    merman citizen
+M 0     9073     7     9113    mermaid citizen
+M 0     9073     7     9113    mermaid citizen
+M 0     9072     14     9114    guard mermaid
+E 1     9088     99     16    golden trident
+M 0     9080     4     9115    youth female mermaid
+M 0     9080     4     9115    youth female mermaid
+M 0     9079     4     9115    youth male merman
+M 0     9079     4     9115    youth male merman
+M 0     9080     4     9116    youth female mermaid
+M 0     9079     4     9116    youth male merman
+M 0     9077     2     9116    mermaid nurse
+M 0     9078     1     9117    doctor merman
+G 1     9070     999          copper fish skin heal
+M 0     9074     7     9128    merman citizen
+M 0     9075     8     9132    merman worker
+M 0     9076     8     9132    mermaid worker
+M 0     9075     8     9134    merman worker
+M 0     9076     8     9134    mermaid worker
+M 0     9075     8     9135    merman worker
+M 0     9076     8     9135    mermaid worker
+M 0     9075     8     9136    merman worker
+M 0     9076     8     9136    mermaid worker
+M 0     9068     1     9139    shopkeeper phaedra
+G 1     9068     999          blank scroll (silver)
+G 2     9069     999          recall scroll (golden)
+G 3     9070     999          heal scroll (copper)
+G 4     9071     999          waterbreath scroll (scarlet)
+G 5     9072     999          coral fountain pen
+M 0     9069     1     9140    shopkeeper cael
+G 1     9073     999          kelp wafer
+G 2     9074     999          tulime fuit
+G 3     9075     999          bottle sea foam fly
+G 4     9076     999          bottle tulime wine
+G 5     9077     999          bottle saltwater cherry
+M 0     9070     1     9141    shopkeeper latimer
+G 1     9078     999          invitation
+G 2     9079     999          birthday card
+G 3     9080     999          thank you card
+G 4     9081     150          dolphin figurine
+G 5     9082     150          seahorse figurine
+M 0     9071     1     9142    shopkeeper ghita
+G 1     9083     250          pearl comb
+G 2     9084     250          black pearl necklace
+G 3     9085     250          glowing body paint
+G 4     9086     250          indigo hair ribbon
+G 5     9087     250          black leather scabbard
+M 0     9082     1     9145    lady feylin
+M 0     9081     1     9145    lord feylin
+M 0     9084     1     9148    lady bluthe
+E 1     9089     12     3    black pearl necklace
+M 0     9083     1     9148    lord bluthe
+M 0     9072     14     9150    guard mermaid
+E 1     9088     99     16    golden trident
+M 0     9072     14     9151    guard mermaid
+E 1     9088     99     16    golden trident
+S

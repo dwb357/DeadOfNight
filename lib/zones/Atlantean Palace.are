@@ -1,0 +1,1015 @@
+#MOBILES
+#9165
+atlantean guard~
+an Atlantean guard~
+An Atlantean guard swims his paces here, keeping a close watch over his post.
+~
+The way this merman eyes you closely and doesn't say a word gives you the
+impression that he takes his job quite seriously.  It might be a wise
+idea to stay on his good side.
+~
+2 330240 680 A 4
+50 -20 -20 45d8+1383 5d8+23
+-1 9500 0 44
+7 7 1
+S
+
+~
+F
+
+~
+#9166
+atlantean servant female~
+a servant~
+A servant swims in circles, assuring that everything is in its proper place.
+~
+This servant's light blue tail swishes as she makes her rounds, and her
+grey eyes give the room a meticulous twice over.
+~
+2 67584 450 A 4
+40 -20 -20 45d8+1383 5d8+23
+-1 5500 0 44
+7 7 2
+S
+
+~
+F
+
+~
+#9167
+atlantean servant male~
+a servant~
+An off-duty servant lounges around the room he calls home.
+~
+>From his tousled hair to the way his tail swishes lackadaisically,
+everything about this merman suggests that he's not in the mood to work.
+~
+2 67584 450 A 4
+40 -20 -20 45d8+1383 5d8+23
+-1 4500 0 44
+7 7 1
+S
+
+~
+F
+
+~
+#9168
+atlantean cook~
+a cook~
+The palace cook munches on a bit of leftover tulime.
+~
+His cheeks are puffed out from the bits of food he has just stuffed into
+his mouth.  Perhaps it would be better to hold a conversation with him at
+another time.  His orange tail tapers greatly from his round belly
+downward.
+~
+2 67584 650 A 4
+44 -20 -20 44d8+1319 5d8+22
+-1 5200 0 44
+7 7 1
+S
+
+~
+F
+
+~
+#9169
+atlantean king damascus~
+Damascus~
+Damascus, the king of Atlantis, studies a map of his lands.
+~
+His strength in stature and broad golden tail is of foremost notice; it's
+easy to see why this Merman was chosen as king!  He has hazel eyes and a
+thick golden beard that trails all the way down to his stomach.
+~
+2 330240 900 A 5
+58 -20 -20 58d8+2338 6d8+31
+-1 16400 0 44
+7 7 4 0 1048576 0
+S
+
+~
+F
+
+~
+#9170
+atlantean queen cayce~
+Cayce~
+Cayce, the Queen of Atlantis, patiently untangles her hair with a pearl comb.
+~
+Cayce's fiery red hair adorns a pale face with delicate features.  Her
+tail is pure white and shines with a dull glow, almost like pearl.  She
+has sapphire eyes that seem to actively take in every little thing that
+happens around her.
+~
+2 329728 825 A 5
+54 -20 -20 54d8+2017 6d8+27
+-1 12800 0 44
+7 7 5 0 1048576 0
+S
+
+~
+F
+
+~
+#9171
+atlantean prince mirkin~
+Mirkin~
+Prince Mirkin gazes off into space with a wistful look in his eyes.
+~
+His soft ebony hair falls over light blue eyes that seem focused on
+nothing in particular.  He looks to be in deep thought about something -
+or someone - else.
+~
+2 330240 750 A 5
+56 -20 -20 56d8+2175 6d8+29
+-1 10300 0 44
+7 7 4 0 1048576 0
+S
+
+~
+F
+
+~
+#9172
+atlantean princess sura~
+Sura~
+Sura wanders about her surroundings, humming to herself.
+~
+There is one thing noticeably unusual about this princess - she has two
+legs!  Although she obviously did not come from here, she looks to be
+very happy in her new home.  Her brown hair falls in soft ringlets, and a
+crystalline tiara rests upon her head.
+~
+2 327808 700 A 5
+54 -20 -20 54d8+2017 6d8+27
+8900 0
+7 7 5 0 1048576 0
+S
+
+~
+F
+
+~
+#9173
+atlantean songstress~
+the songstress~
+A songstress of the palace performs here, her melodies filling the area.
+~
+Cheerful notes float from the lips of this young mermaid, and her tail
+beats lightly in time with the beat of her song.
+~
+2 67584 470 A 4
+42 -20 -20 42d8+1197 5d8+20
+-1 3600 0 44
+7 7 2
+S
+
+~
+F
+
+~
+#9174
+atlantean dancer male~
+the dancer~
+A merman dances here, his movements fluid and graceful.
+~
+With neatly combed hair and a dapper smile upon his face, he looks to be
+perfectly comfortable with his dancing skill.  Such men do exist after
+all!
+~
+2 67584 470 A 4
+42 -20 -20 42d8+1197 5d8+20
+-1 4100 0 44
+7 7 1
+S
+
+~
+F
+
+~
+#9175
+atlantean dancer female~
+the dancer~
+A mermaid twirls through the current, her motions executed in perfect rhythm.
+~
+Her hair is pulled into coils atop her head, with white and blue flowers
+placed throughout.
+~
+2 67584 470 A 4
+42 -20 -20 42d8+1197 5d8+20
+-1 3200 0 44
+7 7 2
+S
+
+~
+F
+
+~
+#OBJECTS
+#9165
+crystalline tiara~
+a crystalline tiara~
+A sapphire studded crystalline tiara sparkles from its place upon the ground.
+~
+use~
+11 33554505 17 4194309
+0 0 0 0
+3 80000 72000
+A
+29 67584
+A
+12 25
+E
+crystalline tiara~
+  Blue gems sparkle along the length of this tiara, growing larger in
+size and finally culminating with a beautiful diamond cut sapphire at the
+center.
+~
+L
+55
+#9166
+golden trident~
+a golden trident~
+A gold plated weapon with three sharp prongs lies here.
+~
+use~
+5 4 8193 0
+0 3 2 13
+14 14000 8000
+L
+40
+#9167
+tourmaline starburst~
+a tourmaline starburst~
+A blue-green gem cut into the shape of a star rests here.
+~
+use~
+8 8 16385 0
+0 0 0 0
+3 35000 20000
+L
+50
+#9168
+pearl white comb~
+a pearly white comb~
+A delicate comb of white pearl lies on the floor.
+~
+use~
+8 65544 16385 0
+0 0 0 0
+2 5000 1000
+E
+pearl white comb~
+  Its handle is accentuated by a thin coating of gold leaf.  The teeth of
+the comb are finely formed, and look as though they could easily be
+broken if the comb is not handled properly.
+~
+L
+30
+#9169
+tialep wand waterbreath~
+a tialep~
+This lovely flower has white petals with blue pointed tips.
+~
+use~
+3 65552 16385 0
+40 8 6 68
+3 8700 4000
+E
+waterbreath tialep wand~
+  Tialeps are rather exotic in appearance as flowers come, and rightly
+so.  They are native to the underwater city of Atlantis, and cannot even
+be grown on dry land.
+~
+L
+45
+#ROOMS
+#9165
+Gates of the Atlantean Palace~
+  Towering far above your head, these black pearl gates create a
+massively imposing display.  An impenetrable wall of thick coral spans
+out from either side of the gate, its myriad of color lending a festive
+air to the golden palace just beyond it.  The faintest hints of song
+travel upon the water from the north and mingle with the sounds of the
+city to the south.
+~
+0 0 9 0 0
+D0
+The posts on either side of the gates are sculpted into statues of silver
+seahorses - cataleptic creatures that barely seem to judge you worthy of
+passing through.
+~
+palace gate~
+1 0 9166
+D2
+
+~
+~
+0 0 9151
+S
+#9166
+The Golden Path~
+  A beautiful shine is emitted from the path beneath your feet, and it's
+no wonder - this path looks to be made from solid gold!  Archways of
+coral reach up from either side of the path, meeting high overhead.  They
+form a progression in color and height, ranging from shorter arches of
+deep red coral to your south and leading to huge majestic arches of
+purple coral to the north.
+~
+0 0 9 0 0
+D2
+The posts on either side of the gates are sculpted into statues of silver
+seahorses - cataleptic creatures that barely seem to judge you worthy of
+passing through.
+~
+palace gate~
+1 0 9165
+D0
+
+~
+~
+0 0 9167
+S
+#9167
+The Drawbridge~
+  A hollow ringing sounds as your feet cross the path here, and a look
+down reveals that you are now standing upon a golden drawbridge.  Just
+beneath the bridge, air bubbles rush rapidly through a transparent
+cylindrical chute.  After all, what sort of magnificent castle would be
+without a moat?  Luckily, the Atlantean people are of a welcoming sort
+and rarely close the palace entrance.  This much can be evidenced by the
+glowing algae that grows upon the chains supporting the drawbridge.
+~
+0 0 9 0 0
+D2
+
+~
+~
+0 0 9166
+D0
+
+~
+~
+0 0 9168
+S
+#9168
+Entrance Hall~
+  Vaulted ceilings, glowing chandeliers, luxurious tapestries... this
+palace is indeed every bit as glorious as the stories depict it to be. 
+The entrance hall is left open to the golden drawbridge at your south,
+and to the north you see a large room built around two pearly thrones
+decorated with gold leafing.  Sounds of music and festive activities waft
+in from somewhere to your northeast, and black and white pearl stairways
+spiral upwards to the west and east respectively.
+~
+0 8 9 0 0
+D2
+
+~
+~
+0 0 9167
+D0
+
+~
+~
+0 0 9169
+D1
+
+~
+~
+0 0 9170
+D3
+
+~
+~
+0 0 9174
+S
+#9169
+Throne Room~
+  Thick columns of white pearl stand at each corner, serving as the only
+divisions between this room and the rest of the palace.  In the center of
+the room are two thrones built from mother-of-pearl.  The throne on the
+left bears a shooting star designed from gold and copper leafing, while
+the throne on the right bears a conch shell created from gold and silver
+leafing.  No other furnishings stand in the room, leaving the area open
+for those who wish to ask questions of their king and queen.  A staircase
+is just beyond the thrones to your north.  Song and laughter drifts in
+from the west, and the scent of cooked tulime reaches your nose from the
+east.
+~
+0 8 9 0 0
+D2
+
+~
+~
+0 0 9168
+D3
+
+~
+~
+0 0 9178
+D1
+
+~
+~
+0 0 9179
+D0
+
+~
+~
+0 0 9183
+S
+#9170
+Base of the Eastern Spire~
+  Steps of white pearl and a banister of faint pink coral characterize
+the stairway that spirals upward just before you.  Thankfully the edge of
+each step is marked by a distinct line of gold leaf, otherwise the steps
+would be quite hard to distinguish.  Just beyond the entrance hall to
+your west stands another spiral staircase, but it resembles this one in
+structure alone.   
+~
+0 8 9 0 0
+D3
+
+~
+~
+0 0 9168
+D4
+
+~
+~
+0 0 9171
+S
+#9171
+White Spiral Stairway~
+  White pearl steps spiral along the perimeter of this narrow golden
+spire.  Everything looks to be sized just perfectly, as the pink coral
+banister stands only a couple inches away from the cylindrical walls that
+surround you.  Sounds of palace festivities carry on the current,
+floating up from the steps below you.  The light above you seems to dim
+slightly, but it still has a warm inviting glow.
+~
+0 8 9 0 0
+D5
+
+~
+~
+0 0 9170
+D4
+
+~
+~
+0 0 9172
+S
+#9172
+White Spiral Stairway~
+  Golden hooks are positioned periodically along the spiraling length of
+the stairway, blending in with the spire that encircles you.  They would
+probably miss your notice if it were not for the dimly lit orbs that hang
+from each of them.  Each orb's light reflects upon the golden wall behind
+it, lending to a warm glow that radiates outward and consumes the
+entirety of the Eastern Spire.
+~
+0 8 9 0 0
+D5
+
+~
+~
+0 0 9171
+D4
+
+~
+~
+0 0 9173
+S
+#9173
+Top of the Eastern Spire~
+  Far from the busy nature of the palace below, this bedroom must have
+been chosen by one who values the beauty of silence.  The bed is simple
+and small, covered by soft fabrics of a light peach color.  A table
+stands beside the bed, and upon it is a vase containing a rose that
+shines as brightly as any of the glowing orbs you've seen.  A large
+diamond shaped window faces south, offering an panoramic view of the
+entire city of Atlantis.  
+~
+0 8 9 0 0
+D5
+
+~
+~
+0 0 9172
+S
+#9174
+Base of the Western Spire~
+  Accentuated by a deep blue coral banister, the black pearl steps of
+this stairway glisten with a dark allure.  Each step is edged with
+polished silver, and the lines come together to form a shining starburst
+when you look upward.  Just beyond the entrance hall to your east stands
+another spiral staircase, but it seems to resemble this one in structure
+alone.   
+~
+0 8 9 0 0
+D1
+
+~
+~
+0 0 9168
+D4
+
+~
+~
+0 0 9175
+S
+#9175
+Black Spiral Stairway~
+  The golden walls of this spire act as a steady guide for the staircase
+as it spirals along its way.  The only light provided here is that light
+which filters in from the base of the spire.  It looks even darker above
+you, and would probably be pitch dark if it were not for the faint
+twinkles of light that shine in scattered points along the perimeter.
+~
+0 8 9 0 0
+D5
+
+~
+~
+0 0 9174
+D4
+
+~
+~
+0 0 9176
+S
+#9176
+Black Spiral Stairway~
+  This part of the staircase is lacking in light - luckily the edges of
+the stairs are painted with a paint that seems to glow luminously on its
+own.  The same paint has been used to create glowing stars that are
+positioned randomly upon the periphery of the spire.  You even note one
+falling star amongst the cylindrical heavens.  The stairway looks to be
+better lit beneath you, and an inviting blue glow comes from above.
+~
+0 8 9 0 0
+D5
+
+~
+~
+0 0 9175
+D4
+
+~
+~
+0 0 9177
+S
+#9177
+Top of the Western Spire~
+  The light filtering in through the window here is greatly overpowered
+by the luminous blue orb that hangs from the ceiling.  A plush bed with
+royal blue fabrics and four golden posts stands just beneath the orb.  A
+heart-shaped locket hangs from one of the posts, and a beaded canopy
+focuses a fraction of the blue light into a burst of tiny beams that
+scatter about the room, covering the floor and walls.
+~
+0 8 9 0 0
+D5
+
+~
+~
+0 0 9176
+E
+heart locket~
+  The locket hangs open, and within there is a picture of a girl with
+brown ringlets that cascade over her shoulders.  A crystalline crown
+studded with sapphires rests upon her head.
+~
+S
+#9178
+Cayce's Theatre~
+  After feasting in the dining hall, this is where guests of the palace
+are entertained in the grand Atlantean tradition of song and dance.  The
+floor is smooth to the touch, and it looks to be made of royal blue
+marble.  Thick garlands of an emerald green color entangle themselves
+around the white pearl posts at each corner, and within the garlands you
+see tiny white flowers.  They have delicately pointed petals, which
+deepen to a royal blue color at the tips. 
+~
+0 8 9 0 0
+D1
+
+~
+~
+0 0 9169
+S
+#9179
+Dining Hall~
+  Just moments too late - its a pity you didn't find this place earlier,
+or perhaps you might have been invited to dinner!  Twinkling crystalline
+goblets stand on the table, a few of them still partly filled with tulime
+wine.  The plates look to be designed from mother-of-pearl, and the
+silverware is made of silver.  Well, at least one aspect of this dining
+table reminds you of home.
+~
+0 8 9 0 0
+D3
+
+~
+~
+0 0 9169
+D0
+
+~
+~
+1 0 9180
+S
+#9180
+The Kitchen~
+  The perimeter of the room is lined by a wide mother-of-pearl counter. 
+At one point the counter is cut away to make room for a metal basin.  The
+basin dips below the surface of the counter, and steam rises violently
+from the area; steam so hot that it warms up the entire kitchen. 
+Cabinets are stationed at each corner of the room - some look as though
+they are used to store dining ware, while others serve as pantries.  A
+simple stairwell leads downward just to your east.
+~
+0 8 9 0 0
+D2
+
+~
+~
+1 0 9179
+D1
+
+~
+~
+0 0 9181
+S
+#9181
+Servants' Stairwell~
+  Even this simple stone stairway has an elegance to it.  The steps are
+bleached white, and a wrought iron banister borders each side.  The steps
+lead down to the servants' quarters, while your nose reminds you that the
+kitchen is just to the west of here.
+~
+0 8 9 0 0
+D3
+
+~
+~
+0 0 9180
+D5
+
+~
+~
+0 0 9182
+S
+#9182
+Servants' Quarters~
+  Bunk beds covered in beige fabrics stand against each of the four
+walls, and a soft rug of light grey covers the white marble floor.  A
+round table stands in the center of the room, and a vase of flowers with
+scarlet petals makes the area a little brighter.  Also making the room
+brighter are the glowing orbs that rest atop each bedpost.
+~
+0 8 9 0 0
+D4
+
+~
+~
+0 0 9181
+S
+#9183
+Foot of the Grand Staircase~
+  This staircase is made from pure gold, and strings of miniature glowing
+lights dance in and out as they wrap around the banister.  The stairway
+does not lead upward for long before splitting at a small landing.  From
+there, the staircase forms two arms that reach out toward the western and
+eastern wings of the palace.  A lovely little chapel is just west of the
+staircase.
+~
+0 8 9 0 0
+D2
+
+~
+~
+0 0 9169
+D4
+
+~
+~
+0 0 9184
+D3
+
+~
+~
+0 0 9190
+S
+#9184
+The Landing~
+  The staircase stops here, and the two arms leading from above meet with
+the main stairway leading downward.  To your west the stairs progress
+from the golden color of the landing to the black pearl steps above you. 
+The stairs to the east, on the other hand, look to become white pearl as
+they proceed upward.
+~
+0 8 9 0 0
+D5
+
+~
+~
+0 0 9183
+D3
+
+~
+~
+0 0 9185
+D1
+~
+~
+0 0 9188
+S
+#9185
+Western Landing~
+  You stand at the foot of the stairway leading to the west wing.  The
+landing forms a narrow balcony, and looking south allows you an overhead
+view of the throne room and the theatre.  A string of tiny glowing orbs
+weaves in and out around the railing, and you catch the faint scent of
+flowers drifting in upon a current from the east.  
+~
+0 8 9 0 0
+D1
+
+~
+~
+0 0 9184
+D4
+
+~
+~
+0 0 9186
+S
+#9186
+The King's Quarters~
+  Two features dominate this room - a large tapestry on the eastern wall,
+and a glowing chandelier that hangs from the ceiling.  The furnishings
+are made from mother-of-pearl and blue fabrics, and each piece is marked
+with a gold leaf image of a shooting star.  A black pearl stairway leads
+down to the landing of the golden staircase.
+~
+0 8 9 0 0
+D5
+
+~
+~
+0 0 9185
+D1
+
+~
+~
+11 0 9187
+E
+chandelier ceiling~
+  A large diamond shaped object glows fiercely, surrounded by smaller
+glowing spheres.  Together the shapes combine to cast beams of light upon
+each of the four walls.
+~
+E
+tapestry east~
+  This tapestry is actually a map of Atlantis.  Beams of light from the
+chandelier shine upon the upper edge of the tapestry, revealing the faint
+lines of what looks to be a hidden doorway!
+~
+S
+#9187
+The King's Treasury~
+  Walls, floor, ceiling... this entire room is golden, making for a
+somewhat disorienting effect.  Some of the king's personal prizes are
+strewn about the room, along with other artifacts that would probably
+fetch a very nice price!
+~
+0 8 9 0 0
+D3
+
+~
+~
+3 0 9186
+S
+#9188
+Eastern Landing~
+  The scent of flowers is strong here; it seems to be floating in on a
+current from above you.  Perhaps its origin can be found at the top of
+the stairway.  The eastern landing is just wide enough to be a balcony,
+and if you look south over the banister, you can get a view of the throne
+room and the dining hall just below you.  The stairway widens just west
+of here, trailing down to the main floor of the palace.
+~
+0 8 9 0 0
+D3
+
+~
+~
+0 0 9184
+D4
+
+~
+~
+0 0 9189
+S
+#9189
+The Queen's Quarters~
+  From the location of this room, one would guess that this wing is
+devoted to the accommodation of royalty.  However, the simple nature of
+this room suggests otherwise.  A mosaic of blue, white, and green forms a
+canopy over the raspberry colored bed standing here.  A closer look at
+the canopy reveals that it is made entirely from a blanket of tiny white
+flowers with blue points.
+~
+0 8 9 0 0
+D5
+
+~
+~
+0 0 9188
+S
+#9190
+An Underwater Chapel~
+  A raised slab of mother-of-pearl stands in the center of the room, its
+edges smoothed into a perfect circle.  Upon the slab is an altar that
+shines with a silvery glow.  The altar is supported by pedestals of
+marbled white and black pearl, around which are entwined deep green
+garlands with fragrant white flowers.  A blue coral archway marks the
+entrance into a courtyard to the north.
+~
+0 8 9 0 0
+D1
+
+~
+~
+0 0 9183
+D0
+
+~
+~
+0 0 9191
+S
+#9191
+The Courtyard~
+  The stony walls of a huge cavern tower over the northern side of the
+palace, creating a a grey sky for this underwater environment.  A blue
+coral archway marks the entrance into the palace's chapel just to the
+south, while the rest of the courtyard is open to the elements - however
+limited those elements might be here.  An air fountain bubbles cheerfully
+in the center of the courtyard, and a silver ladder leads up to a
+crystalline platform that stands just beyond the fountain.
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 9190
+D4
+~
+~
+0 0 9192
+S
+#9192
+The Crystalline Platform~
+  If you're looking for a peaceful place of meditation, this platform
+looks to be just perfect!  The raised crystalline structure offers a
+bird's eye view of the lovely air fountain just below you.  Bubbles form
+in the fountain and meander slowly upward.  One rises just before your
+eyes, and another playfully tickles your ear as it passes by.  Yet
+another grows rather large as it rises toward you, and before long, it
+encloses you entirely within its translucent walls...  Wait a minute,
+this might be a problem! 
+~
+0 0 -1 12 9193 3 8 9 0 0
+D5
+~
+~
+0 0 9191
+S
+#9193
+Floating above the Platform~
+  The bubble continues to float upward, and it carries you along with it! 
+As the bubble rises more, the crystalline platform slowly begins to fade
+from your view.  The whole of Atlantis soon unfolds beneath you, with its
+golden palace appearing to keep watch over the rest of the city.
+~
+0 0 -1 4 9194 3 8 9 0 0
+S
+#9194
+Nearing the Ceiling of the Cavern~
+  Now even the town begins to fade from view, and you can see the ceiling
+of the cavern descending slowly from above you.  This bubble seems to be
+heading right for it, giving you a sense of dread for what lies in your
+future.
+~
+0 0 -1 4 9195 3 8 9 0 0
+S
+#9195
+A Strong Current~
+  Luckily the bubble catches a strong current, and begins to rush quickly
+toward the huge mouth of the cavern.  The ceiling is still nearing
+dangerously, however - will the current be enough?
+~
+0 0 -1 4 9196 3 8 9 0 0
+S
+#9196
+Just in Time!~
+  You are overcome with relief as the bubble narrowly misses the mouth of
+the cavern.  Hopefully no other dangers lie before you!  The bubble
+continues to meander through the open sea, and the blue water that
+surrounds you seems to be getting lighter in color...
+~
+0 0 -1 8 9197 3 8 9 0 0
+S
+#9197
+Nearing the Surface~
+  Finally!  You can see the translucent surface of the sea directly above
+you; thankfully this bubble will not have you trapped forever.  You might
+have had no worries at all now, if only you knew where this bubble was
+going to release you.
+~
+0 0 9 0 0
+S
+#LAYOUT
+9165 1 738 264 788 314
+9166 1 659 264 709 314
+9167 1 581 264 631 314
+9168 1 500 264 550 314
+9169 1 420 264 470 314
+9170 1 500 346 550 396
+9171 1 499 427 549 477
+9172 1 499 506 549 556
+9173 1 499 585 549 635
+9174 1 500 183 550 233
+9175 1 420 101 470 151
+9176 1 343 101 393 151
+9177 1 262 102 312 152
+9178 1 420 183 470 233
+9179 1 420 346 470 396
+9180 1 342 346 392 396
+9181 1 342 427 392 477
+9182 1 420 428 470 478
+9183 1 342 264 392 314
+9184 1 260 346 310 396
+9185 1 260 264 310 314
+9186 1 177 264 227 314
+9187 1 177 347 227 397
+9188 1 260 429 310 479
+9189 1 176 429 226 479
+9190 1 342 184 392 234
+9191 1 261 184 311 234
+9192 1 177 183 227 233
+9193 1 177 101 227 151
+9194 1 100 100 150 150
+9195 1 100 184 150 234
+9196 1 100 265 150 315
+9197 1 100 349 150 399
+~
+#ZONE
+#9165
+Atlantean Palace~
+9249 45 2
+* AUTHOR: Epona; foxsara1@msu.edu
+*                      doors
+D 0     9165     0     0    entrance to palace
+D 0     9166     2     0    exit from palace
+D 0     9179     0     0    entrance to kitchen
+D 0     9180     2     0    exit from kitchen
+D 0     9186     1     1    entrance to treasury (hidden)
+D 0     9187     3     1    exit from treasury
+*                      object
+O 0     9167     25     9187    tourmaline starbursts
+*                      mobiles with items - ordered by room vnum
+M 0     9165     12     9165    atlantean guard
+E 1     9166     99     16    golden trident
+M 0     9165     12     9165    atlantean guard
+E 1     9166     99     16    golden trident
+M 0     9165     12     9167    atlantean guard
+E 1     9166     99     16    golden trident
+M 0     9165     12     9167    atlantean guard
+E 1     9166     99     16    golden trident
+M 0     9165     12     9169    atlantean guard
+E 1     9166     99     16    golden trident
+M 0     9172     1     9173    atlantean princess sura
+E 1     9165     15     6    crystalline tiara
+M 0     9165     12     9184    atlantean guard
+E 1     9166     99     16    golden trident
+M 0     9170     1     9189    atlantean queen cayce
+G 1     9168     99          pearl white comb
+G 2     9169     25          tialep wand waterbreath
+*                      mobiles without items - ordered by room vnum
+M 0     9171     1     9177    atlantean prince mirkin
+M 0     9173     2     9178    atlantean songstress
+M 0     9174     2     9178    atlantean dancer male
+M 0     9175     2     9178    atlantean dancer female
+M 0     9166     4     9179    atlantean servant female
+M 0     9166     4     9180    atlantean servant female
+M 0     9168     1     9180    atlantean cook
+M 0     9167     4     9182    atlantean servant male
+M 0     9167     4     9182    atlantean servant male
+M 0     9169     1     9186    atlantean king damascus
+S

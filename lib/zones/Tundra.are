@@ -1,0 +1,2963 @@
+#MOBILES
+#12700
+baby caribou tundra~
+a baby caribou~
+A small, stout, deer-like creature stands here, munching on some dead grass.
+~
+This small, vaguely deer-like creature ignores you while dining on the
+finest dead grass the arctic has to offer.
+~
+64 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#12701
+female caribou tundra~
+a female caribou~
+A fairly large, deer-like creature stands here, munching on some dead grass.
+~
+This medium-sized, vaguely deer-like creature ignores you while dining on
+the finest dead grass the arctic has to offer.
+~
+64 0 0 A 2
+30 -4 -4 25d8+396 3d8+12
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#12702
+male caribou tundra~
+a male caribou~
+A large, deer-like creature stands here, munching on some dead grass.
+~
+This large, vaguely deer-like creature ignores you while dining on the
+finest dead grass the arctic has to offer.
+~
+64 0 0 A 2
+35 -9 -9 30d8+588 3d8+17
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#12703
+arctic fox tundra~
+a small white fox~
+A small, white fox sneaks around, looking for prey.
+~
+This is a small fox whose silver-tipped white coat blends in with the
+snow and ice around him, making him virtually invisible to both his prey
+and those creatures that would prey upon him.
+~
+64 524288 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 13
+7 7 1
+S
+
+~
+F
+
+~
+#12704
+woolly mammoth tundra~
+A large hairy elephant~
+A large hairy elephant paws at the ground, looking for tasty bits to eat.
+~
+This is a large, hairy elephant, with long, heavy tusks and a terrible
+smell.  His coat is shaggy and has probably never been brushed.
+~
+4194368 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#12705
+woolly rhinoceros rhino tundra~
+A large hairy rhino~
+A large hairy rhinoceros digs at the ground with his horn.
+~
+This is a large, hairy rhino, with a thick, stout horn and a terrible
+smell.  His coat is shaggy and has probably never been brushed.  He looks
+just a bit irritated.
+~
+4194368 512 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#12706
+lemming rodent tundra~
+A funny, round little lemming~
+An odd, extremely chubby rodent of some sort sits here looking nervous.
+~
+This is a funny little rodent.  He is extremely rotund and rather
+jolly-looking.
+~
+64 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#12707
+polar bear tundra~
+A huge white bear~
+A massive pure white bear stands up on his hind legs and roars and roars!
+~
+This is a very large, very hungry-looking white bear.  He stands proudly
+at the top of the food chain, looking down at YOU!
+~
+64 512 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 13
+7 7 1
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#12708
+white dragon tundra~
+A large, scaly white lizard~
+A large white dragon growls angrily at you.
+~
+This is a large white dragon, similar in many respects to his cousins
+around the world.  His scales appear to be made of pure ice.  This
+creature is not entirely natural!
+~
+68 262272 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 10000 0 24
+7 7 4 18 2048 5
+P
+coldcaster
+S
+
+~
+F
+
+~
+#ROOMS
+#12700
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions save
+for the south where a slope leads up into a cave in an icy cliff.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little white wildflowers
+sprout up out of the bare patches of earth, almost invisible against the
+still, white snowy background of the tundra.  There are occasional drifts
+of snow that rise as high as 15 feet above the surrounding landscape.
+~
+0 0 2
+D0
+~
+~
+0 0 12701
+D1
+~
+~
+0 0 12710
+D4
+
+~
+~
+0 0 2456
+S
+#12701
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little pink wildflowers
+sprout up out of the bare patches of earth, both out of place in the snow
+yet somehow very much at home.  There are occasional drifts of snow that
+rise as high as 15 feet above the surrounding landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12700
+D0
+~
+~
+0 0 12702
+D1
+~
+~
+0 0 12711
+S
+#12702
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little red wildflowers
+sprout up out of the exposed patches of earth like miniature crimson
+torches.  There are occasional drifts of snow that rise as high as 15
+feet above the surrounding landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12701
+D0
+~
+~
+0 0 12703
+D1
+~
+~
+0 0 12712
+S
+#12703
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little yellow wildflowers
+sprout up out of the bare patches of earth, defying the bone-chilling
+arctic wind with their bright blooms.  There are occasional drifts of
+snow that rise as high as 15 feet above the surrounding landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12702
+D0
+~
+~
+0 0 12704
+D1
+~
+~
+0 0 12713
+S
+#12704
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  There are occasional drifts of snow that rise as high as 15 feet
+above the surrounding landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12703
+D0
+~
+~
+0 0 12705
+D1
+~
+~
+0 0 12714
+S
+#12705
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  There are occasional drifts of snow that rise as high as 15 feet
+above the surrounding landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12704
+D1
+~
+~
+0 0 12715
+D0
+~
+~
+0 0 12706
+S
+#12706
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  There are occasional drifts of snow that rise as high as 15 feet
+above the surrounding landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12705
+D0
+~
+~
+0 0 12707
+D1
+~
+~
+0 0 12716
+S
+#12707
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green lichens grow up
+out of the rocks, braving the elements.  There are occasional drifts of
+snow that rise as high as 15 feet above the surrounding landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12706
+D0
+~
+~
+0 0 12708
+D1
+~
+~
+0 0 12717
+S
+#12708
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow lichens grow up
+out of the rocks, braving the elements.  There are occasional drifts of
+snow that rise as high as 15 feet above the surrounding landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12707
+D0
+~
+~
+0 0 12709
+D1
+~
+~
+0 0 12718
+S
+#12709
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red lichens grow up out
+of the rocks, braving the elements.  There are occasional drifts of snow
+that rise as high as 15 feet above the surrounding landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12708
+D1
+~
+~
+0 0 12719
+S
+#12710
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions save
+for the south where an icy cliff rises.  A bitter-cold, icy wind blows
+constantly.  There are a few bare patches where the wind has blown the
+snow away, exposing a few struggling blades of grass and odd, miniature
+willow trees.  Tiny little white wildflowers sprout up out of the bare
+patches of earth, almost invisible against the still, white snowy
+background of the tundra.  The wind has blown some of the snow into odd,
+sparkling, bell-shaped piles.
+~
+0 0 2
+D0
+~
+~
+0 0 12711
+D3
+~
+~
+0 0 12700
+D1
+~
+~
+0 0 12720
+S
+#12711
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little pink wildflowers
+sprout up out of the bare patches of earth, both out of place in the snow
+yet somehow very much at home.  The wind has blown some of the snow into
+odd, sparkling, bell-shaped piles.
+~
+0 0 2
+D2
+~
+~
+0 0 12710
+D0
+~
+~
+0 0 12712
+D3
+~
+~
+0 0 12701
+D1
+~
+~
+0 0 12721
+S
+#12712
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little red wildflowers
+sprout up out of the exposed patches of earth like miniature crimson
+torches.  The wind has blown some of the snow into odd, sparkling,
+bell-shaped piles.
+~
+0 0 2
+D2
+~
+~
+0 0 12711
+D0
+~
+~
+0 0 12713
+D3
+~
+~
+0 0 12702
+D1
+~
+~
+0 0 12722
+S
+#12713
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little yellow wildflowers
+sprout up out of the bare patches of earth, defying the bone-chilling
+arctic wind with their bright blooms.  The wind has blown some of the
+snow into odd, sparkling, bell-shaped piles.
+~
+0 0 2
+D2
+~
+~
+0 0 12712
+D0
+~
+~
+0 0 12714
+D3
+~
+~
+0 0 12703
+D1
+~
+~
+0 0 12723
+S
+#12714
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  The wind has blown some of the snow into odd, sparkling,
+bell-shaped piles.
+~
+0 0 2
+D2
+~
+~
+0 0 12713
+D0
+~
+~
+0 0 12715
+D3
+~
+~
+0 0 12704
+D1
+~
+~
+0 0 12724
+S
+#12715
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  The wind has blown some of the snow into odd, sparkling,
+bell-shaped piles.
+~
+0 0 2
+D2
+~
+~
+0 0 12714
+D3
+~
+~
+0 0 12705
+D1
+~
+~
+0 0 12725
+D0
+~
+~
+0 0 12716
+S
+#12716
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  The wind has blown some of the snow into odd, sparkling,
+bell-shaped piles.
+~
+0 0 2
+D2
+~
+~
+0 0 12715
+D0
+~
+~
+0 0 12717
+D3
+~
+~
+0 0 12706
+D1
+~
+~
+0 0 12726
+S
+#12717
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green lichens grow up
+out of the rocks, braving the elements.  The wind has blown some of the
+snow into odd, sparkling, bell-shaped piles.
+~
+0 0 2
+D2
+~
+~
+0 0 12716
+D0
+~
+~
+0 0 12718
+D3
+~
+~
+0 0 12707
+D1
+~
+~
+0 0 12727
+S
+#12718
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow lichens grow up
+out of the rocks, braving the elements.  The wind has blown some of the
+snow into odd, sparkling, bell-shaped piles.
+~
+0 0 2
+D2
+~
+~
+0 0 12717
+D0
+~
+~
+0 0 12719
+D3
+~
+~
+0 0 12708
+D1
+~
+~
+0 0 12728
+S
+#12719
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red lichens grow up out
+of the rocks, braving the elements.  The wind has blown some of the snow
+into odd, sparkling, bell-shaped piles.
+~
+0 0 2
+D2
+~
+~
+0 0 12718
+D3
+~
+~
+0 0 12709
+D1
+~
+~
+0 0 12729
+S
+#12720
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions save
+for the south where an icy cliff rises.  A bitter-cold, icy wind blows
+constantly.  There are a few bare patches where the wind has blown the
+snow away, exposing a few struggling blades of grass and odd, miniature
+willow trees.  A thin layer of fine powdery snow covers almost
+everything.  Tiny little white wildflowers sprout up out of the bare
+patches of earth, almost invisible against the still, white snowy
+background of the tundra.
+~
+0 0 2
+D0
+~
+~
+0 0 12721
+D3
+~
+~
+0 0 12710
+D1
+~
+~
+0 0 12730
+S
+#12721
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  A thin layer of fine powdery
+snow covers almost everything.  Tiny little pink wildflowers sprout up
+out of the bare patches of earth, both out of place in the snow yet
+somehow very much at home.
+~
+0 0 2
+D2
+~
+~
+0 0 12720
+D0
+~
+~
+0 0 12722
+D3
+~
+~
+0 0 12711
+D1
+~
+~
+0 0 12731
+S
+#12722
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  A thin layer of fine powdery
+snow covers almost everything.  Tiny little red wildflowers sprout up out
+of the exposed patches of earth like miniature crimson torches.
+~
+0 0 2
+D2
+~
+~
+0 0 12721
+D0
+~
+~
+0 0 12723
+D3
+~
+~
+0 0 12712
+D1
+~
+~
+0 0 12732
+S
+#12723
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  A thin layer of fine powdery
+snow covers almost everything.  Tiny little yellow wildflowers sprout up
+out of the bare patches of earth, defying the bone-chilling arctic wind
+with their bright blooms.
+~
+0 0 2
+D2
+~
+~
+0 0 12722
+D0
+~
+~
+0 0 12724
+D3
+~
+~
+0 0 12713
+D1
+~
+~
+0 0 12733
+S
+#12724
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  A thin layer of fine powdery
+snow covers almost everything.  Little green mosses sprout up between the
+rocks, hiding from the cold arctic winds that howl across the tundra.
+~
+0 0 2
+D2
+~
+~
+0 0 12723
+D0
+~
+~
+0 0 12725
+D3
+~
+~
+0 0 12714
+D1
+~
+~
+0 0 12734
+S
+#12725
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  A thin layer of fine powdery
+snow covers almost everything.  Little yellow mosses sprout up between
+the rocks, hiding from the cold arctic winds that howl across the tundra.
+~
+0 0 2
+D2
+~
+~
+0 0 12724
+D3
+~
+~
+0 0 12715
+D1
+~
+~
+0 0 12735
+D0
+~
+~
+0 0 12726
+S
+#12726
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  A thin layer of fine powdery
+snow covers almost everything.  Little red mosses sprout up between the
+rocks, hiding from the cold arctic winds that howl across the tundra.
+~
+0 0 2
+D2
+~
+~
+0 0 12725
+D0
+~
+~
+0 0 12727
+D3
+~
+~
+0 0 12716
+D1
+~
+~
+0 0 12736
+S
+#12727
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  A thin layer of fine powdery
+snow covers almost everything.  Little green lichens grow up out of the
+rocks, braving the elements.
+~
+0 0 2
+D2
+~
+~
+0 0 12726
+D0
+~
+~
+0 0 12728
+D3
+~
+~
+0 0 12717
+D1
+~
+~
+0 0 12737
+S
+#12728
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  A thin layer of fine powdery
+snow covers almost everything.  Little yellow lichens grow up out of the
+rocks, braving the elements.
+~
+0 0 2
+D2
+~
+~
+0 0 12727
+D0
+~
+~
+0 0 12729
+D3
+~
+~
+0 0 12718
+D1
+~
+~
+0 0 12738
+S
+#12729
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  A thin layer of fine powdery
+snow covers almost everything.  Little red lichens grow up out of the
+rocks, braving the elements.
+~
+0 0 2
+D2
+~
+~
+0 0 12728
+D3
+~
+~
+0 0 12719
+D1
+~
+~
+0 0 12739
+S
+#12730
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions save
+for the south where an icy cliff rises.  A bitter-cold, icy wind blows
+constantly.  There are a few bare patches where the wind has blown the
+snow away, exposing a few struggling blades of grass and odd, miniature
+willow trees.  The wind has blown some of the snow into large, thick
+blocks.  Tiny little white wildflowers sprout up out of the bare patches
+of earth, almost invisible against the still, white snowy background of
+the tundra.
+~
+0 0 2
+D0
+~
+~
+0 0 12731
+D3
+~
+~
+0 0 12720
+D1
+~
+~
+0 0 12740
+S
+#12731
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  The wind has blown some of the
+snow into large, thick blocks.  Tiny little pink wildflowers sprout up
+out of the bare patches of earth, both out of place in the snow yet
+somehow very much at home.
+~
+0 0 2
+D2
+~
+~
+0 0 12730
+D0
+~
+~
+0 0 12732
+D3
+~
+~
+0 0 12721
+D1
+~
+~
+0 0 12741
+S
+#12732
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  The wind has blown some of the
+snow into large, thick blocks.  Tiny little red wildflowers sprout up out
+of the exposed patches of earth like miniature crimson torches.
+~
+0 0 2
+D2
+~
+~
+0 0 12731
+D0
+~
+~
+0 0 12733
+D3
+~
+~
+0 0 12722
+D1
+~
+~
+0 0 12742
+S
+#12733
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  The wind has blown some of the
+snow into large, thick blocks.  Tiny little yellow wildflowers sprout up
+out of the bare patches of earth, defying the bone-chilling arctic wind
+with their bright blooms.
+~
+0 0 2
+D2
+~
+~
+0 0 12732
+D0
+~
+~
+0 0 12734
+D3
+~
+~
+0 0 12723
+D1
+~
+~
+0 0 12743
+S
+#12734
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  The wind has blown some of the
+snow into large, thick blocks.  Little green mosses sprout up between the
+rocks, hiding from the cold arctic winds that howl across the tundra.
+~
+0 0 2
+D2
+~
+~
+0 0 12733
+D0
+~
+~
+0 0 12735
+D3
+~
+~
+0 0 12724
+D1
+~
+~
+0 0 12744
+S
+#12735
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  The wind has blown some of the
+snow into large, thick blocks.  Little yellow mosses sprout up between
+the rocks, hiding from the cold arctic winds that howl across the tundra.
+~
+0 0 2
+D2
+~
+~
+0 0 12734
+D3
+~
+~
+0 0 12725
+D1
+~
+~
+0 0 12745
+D0
+~
+~
+0 0 12736
+S
+#12736
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  The wind has blown some of the
+snow into large, thick blocks.  Little red mosses sprout up between the
+rocks, hiding from the cold arctic winds that howl across the tundra.
+~
+0 0 2
+D2
+~
+~
+0 0 12735
+D0
+~
+~
+0 0 12737
+D3
+~
+~
+0 0 12726
+D1
+~
+~
+0 0 12746
+S
+#12737
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  The wind has blown some of the
+snow into large, thick blocks.  Little green lichens grow up out of the
+rocks, braving the elements.
+~
+0 0 2
+D2
+~
+~
+0 0 12736
+D0
+~
+~
+0 0 12738
+D3
+~
+~
+0 0 12727
+D1
+~
+~
+0 0 12747
+S
+#12738
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  The wind has blown some of the
+snow into large, thick blocks.  Little yellow lichens grow up out of the
+rocks, braving the elements.
+~
+0 0 2
+D2
+~
+~
+0 0 12737
+D0
+~
+~
+0 0 12739
+D3
+~
+~
+0 0 12728
+D1
+~
+~
+0 0 12748
+S
+#12739
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  The wind has blown some of the
+snow into large, thick blocks.  Little red lichens grow up out of the
+rocks, braving the elements.
+~
+0 0 2
+D2
+~
+~
+0 0 12738
+D3
+~
+~
+0 0 12729
+D1
+~
+~
+0 0 12749
+S
+#12740
+The Tundra~
+  A bitter-cold, icy wind blows constantly whipping down from the icy
+cliffs to the south.  There are a few bare patches where the wind has
+blown the snow away, exposing a few struggling blades of grass and odd,
+miniature willow trees.  Tiny little white wildflowers sprout up out of
+the bare patches of earth, almost invisible against the still, white
+snowy background of the tundra.  Huge granite boulders dot the landscape.
+~
+0 0 2
+D0
+~
+~
+0 0 12741
+D3
+~
+~
+0 0 12730
+D1
+~
+~
+0 0 12750
+S
+#12741
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little pink wildflowers
+sprout up out of the bare patches of earth, both out of place in the snow
+yet somehow very much at home.  Huge granite boulders dot the landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12740
+D0
+~
+~
+0 0 12742
+D3
+~
+~
+0 0 12731
+D1
+~
+~
+0 0 12751
+S
+#12742
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little red wildflowers
+sprout up out of the exposed patches of earth like miniature crimson
+torches.  Huge granite boulders dot the landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12741
+D0
+~
+~
+0 0 12743
+D3
+~
+~
+0 0 12732
+D1
+~
+~
+0 0 12752
+S
+#12743
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little yellow wildflowers
+sprout up out of the bare patches of earth, defying the bone-chilling
+arctic wind with their bright blooms.  Huge granite boulders dot the
+landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12742
+D0
+~
+~
+0 0 12744
+D3
+~
+~
+0 0 12733
+D1
+~
+~
+0 0 12753
+S
+#12744
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  Huge granite boulders dot the landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12743
+D0
+~
+~
+0 0 12745
+D3
+~
+~
+0 0 12734
+D1
+~
+~
+0 0 12754
+S
+#12745
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  Huge granite boulders dot the landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12744
+D3
+~
+~
+0 0 12735
+D0
+~
+~
+0 0 12746
+D1
+~
+~
+0 0 12755
+S
+#12746
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  Huge granite boulders dot the landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12745
+D0
+~
+~
+0 0 12747
+D3
+~
+~
+0 0 12736
+D1
+~
+~
+0 0 12756
+S
+#12747
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green lichens grow up
+out of the rocks, braving the elements.  Huge granite boulders dot the
+landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12746
+D0
+~
+~
+0 0 12748
+D3
+~
+~
+0 0 12737
+D1
+~
+~
+0 0 12757
+S
+#12748
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow lichens grow up
+out of the rocks, braving the elements.  Huge granite boulders dot the
+landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12747
+D0
+~
+~
+0 0 12749
+D3
+~
+~
+0 0 12738
+D1
+~
+~
+0 0 12758
+S
+#12749
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red lichens grow up out
+of the rocks, braving the elements.  Huge granite boulders dot the
+landscape.
+~
+0 0 2
+D2
+~
+~
+0 0 12748
+D3
+~
+~
+0 0 12739
+D1
+~
+~
+0 0 12759
+S
+#12750
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions save
+for the south where an icy cliff rises.  A bitter-cold, icy wind blows
+constantly.  There are a few bare patches where the wind has blown the
+snow away, exposing a few struggling blades of grass and odd, miniature
+willow trees.  Tiny little white wildflowers sprout up out of the bare
+patches of earth, almost invisible against the still, white snowy
+background of the tundra.  The wind and ice have pulverized many of the
+largest rocks into rough, angular chunks of gravel.
+~
+0 0 2
+D3
+~
+~
+0 0 12740
+D1
+~
+~
+0 0 12760
+D0
+~
+~
+0 0 12751
+S
+#12751
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little pink wildflowers
+sprout up out of the bare patches of earth, both out of place in the snow
+yet somehow very much at home.  The wind and ice have pulverized many of
+the largest rocks into rough, angular chunks of gravel.
+~
+0 0 2
+D3
+~
+~
+0 0 12741
+D1
+~
+~
+0 0 12761
+D2
+~
+~
+0 0 12750
+D0
+~
+~
+0 0 12752
+S
+#12752
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little red wildflowers
+sprout up out of the exposed patches of earth like miniature crimson
+torches.  The wind and ice have pulverized many of the largest rocks into
+rough, angular chunks of gravel.
+~
+0 0 2
+D3
+~
+~
+0 0 12742
+D1
+~
+~
+0 0 12762
+D2
+~
+~
+0 0 12751
+D0
+~
+~
+0 0 12753
+S
+#12753
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little yellow wildflowers
+sprout up out of the bare patches of earth, defying the bone-chilling
+arctic wind with their bright blooms.  The wind and ice have pulverized
+many of the largest rocks into rough, angular chunks of gravel.
+~
+0 0 2
+D3
+~
+~
+0 0 12743
+D1
+~
+~
+0 0 12763
+D2
+~
+~
+0 0 12752
+D0
+~
+~
+0 0 12754
+S
+#12754
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  The wind and ice have pulverized many of the largest rocks into
+rough, angular chunks of gravel.
+~
+0 0 2
+D3
+~
+~
+0 0 12744
+D1
+~
+~
+0 0 12764
+D2
+~
+~
+0 0 12753
+D0
+~
+~
+0 0 12755
+S
+#12755
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  The wind and ice have pulverized many of the largest rocks into
+rough, angular chunks of gravel.
+~
+0 0 2
+D3
+~
+~
+0 0 12745
+D1
+~
+~
+0 0 12765
+D2
+~
+~
+0 0 12754
+D0
+~
+~
+0 0 12756
+S
+#12756
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  The wind and ice have pulverized many of the largest rocks into
+rough, angular chunks of gravel.
+~
+0 0 2
+D2
+~
+~
+0 0 12755
+D0
+~
+~
+0 0 12757
+D3
+~
+~
+0 0 12746
+D1
+~
+~
+0 0 12766
+S
+#12757
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green lichens grow up
+out of the rocks, braving the elements.  The wind and ice have pulverized
+many of the largest rocks into rough, angular chunks of gravel.
+~
+0 0 2
+D0
+~
+~
+0 0 12758
+D2
+~
+~
+0 0 12756
+D3
+~
+~
+0 0 12747
+D1
+~
+~
+0 0 12767
+S
+#12758
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow lichens grow up
+out of the rocks, braving the elements.  The wind and ice have pulverized
+many of the largest rocks into rough, angular chunks of gravel.
+~
+0 0 2
+D0
+~
+~
+0 0 12759
+D2
+~
+~
+0 0 12757
+D3
+~
+~
+0 0 12748
+D1
+~
+~
+0 0 12768
+S
+#12759
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red lichens grow up out
+of the rocks, braving the elements.  The wind and ice have pulverized
+many of the largest rocks into rough, angular chunks of gravel.
+~
+0 0 2
+D2
+~
+~
+0 0 12758
+D3
+~
+~
+0 0 12749
+D1
+~
+~
+0 0 12769
+S
+#12760
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions save
+for the south where an icy cliff rises.  A bitter-cold, icy wind blows
+constantly.  There are a few bare patches where the wind has blown the
+snow away, exposing a few struggling blades of grass and odd, miniature
+willow trees.  Tiny little white wildflowers sprout up out of the bare
+patches of earth, almost invisible against the still, white snowy
+background of the tundra.  The harsh arctic wind and the cycle of
+freezing and brief thawing have pulverized many of the largest rocks into
+fist-sized blocks.
+~
+0 0 2
+D3
+~
+~
+0 0 12750
+D1
+~
+~
+0 0 12770
+D0
+~
+~
+0 0 12761
+S
+#12761
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little pink wildflowers
+sprout up out of the bare patches of earth, both out of place in the snow
+yet somehow very much at home.  The harsh arctic wind and the cycle of
+freezing and brief thawing have pulverized many of the largest rocks into
+fist-sized blocks.
+~
+0 0 2
+D3
+~
+~
+0 0 12751
+D1
+~
+~
+0 0 12771
+D2
+~
+~
+0 0 12760
+D0
+~
+~
+0 0 12762
+S
+#12762
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little red wildflowers
+sprout up out of the exposed patches of earth like miniature crimson
+torches.  The harsh arctic wind and the cycle of freezing and brief
+thawing have pulverized many of the largest rocks into fist-sized blocks.
+~
+0 0 2
+D3
+~
+~
+0 0 12752
+D1
+~
+~
+0 0 12772
+D2
+~
+~
+0 0 12761
+D0
+~
+~
+0 0 12763
+S
+#12763
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little yellow wildflowers
+sprout up out of the bare patches of earth, defying the bone-chilling
+arctic wind with their bright blooms.  The harsh arctic wind and the
+cycle of freezing and brief thawing have pulverized many of the largest
+rocks into fist-sized blocks.
+~
+0 0 2
+D1
+~
+~
+0 0 12773
+D2
+~
+~
+0 0 12762
+D0
+~
+~
+0 0 12764
+S
+#12764
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  The harsh arctic wind and the cycle of freezing and brief
+thawing have pulverized many of the largest rocks into fist-sized blocks.
+~
+0 0 2
+D3
+~
+~
+0 0 12754
+D1
+~
+~
+0 0 12774
+D2
+~
+~
+0 0 12763
+D0
+~
+~
+0 0 12765
+S
+#12765
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  The harsh arctic wind and the cycle of freezing and brief
+thawing have pulverized many of the largest rocks into fist-sized blocks.
+~
+0 0 2
+D3
+~
+~
+0 0 12755
+D1
+~
+~
+0 0 12775
+D2
+~
+~
+0 0 12764
+D0
+~
+~
+0 0 12766
+S
+#12766
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  The harsh arctic wind and the cycle of freezing and brief
+thawing have pulverized many of the largest rocks into fist-sized blocks.
+~
+0 0 2
+D2
+~
+~
+0 0 12765
+D0
+~
+~
+0 0 12767
+D3
+~
+~
+0 0 12756
+D1
+~
+~
+0 0 12776
+S
+#12767
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green lichens grow up
+out of the rocks, braving the elements.  The harsh arctic wind and the
+cycle of freezing and brief thawing have pulverized many of the largest
+rocks into fist-sized blocks.
+~
+0 0 2
+D0
+~
+~
+0 0 12768
+D2
+~
+~
+0 0 12766
+D3
+~
+~
+0 0 12757
+D1
+~
+~
+0 0 12777
+S
+#12768
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow lichens grow up
+out of the rocks, braving the elements.  The harsh arctic wind and the
+cycle of freezing and brief thawing have pulverized many of the largest
+rocks into fist-sized blocks.
+~
+0 0 2
+D0
+~
+~
+0 0 12769
+D2
+~
+~
+0 0 12767
+D3
+~
+~
+0 0 12758
+D1
+~
+~
+0 0 12778
+S
+#12769
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red lichens grow up out
+of the rocks, braving the elements.  The harsh arctic wind and the cycle
+of freezing and brief thawing have pulverized many of the largest rocks
+into fist-sized blocks.
+~
+0 0 2
+D2
+~
+~
+0 0 12768
+D3
+~
+~
+0 0 12759
+D1
+~
+~
+0 0 12779
+S
+#12770
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions save
+for the south where an icy cliff rises.  A bitter-cold, icy wind blows
+constantly.  There are a few bare patches where the wind has blown the
+snow away, exposing a few struggling blades of grass and odd, miniature
+willow trees.  Tiny little white wildflowers sprout up out of the bare
+patches of earth, almost invisible against the still, white snowy
+background of the tundra.  The gale-force arctic winds have carved
+strange pillars out of the ice.
+~
+0 0 2
+D3
+~
+~
+0 0 12760
+D1
+~
+~
+0 0 12780
+D0
+~
+~
+0 0 12771
+S
+#12771
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little pink wildflowers
+sprout up out of the bare patches of earth, both out of place in the snow
+yet somehow very much at home.  The gale-force arctic winds have carved
+strange pillars out of the ice.
+~
+0 0 2
+D3
+~
+~
+0 0 12761
+D1
+~
+~
+0 0 12781
+D2
+~
+~
+0 0 12770
+D0
+~
+~
+0 0 12772
+S
+#12772
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little red wildflowers
+sprout up out of the exposed patches of earth like miniature crimson
+torches.  The gale-force arctic winds have carved strange pillars out of
+the ice.
+~
+0 0 2
+D3
+~
+~
+0 0 12762
+D1
+~
+~
+0 0 12782
+D2
+~
+~
+0 0 12771
+D0
+~
+~
+0 0 12773
+S
+#12773
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little yellow wildflowers
+sprout up out of the bare patches of earth, defying the bone-chilling
+arctic wind with their bright blooms.  The gale-force arctic winds have
+carved strange pillars out of the ice.
+~
+0 0 2
+D3
+~
+~
+0 0 12763
+D1
+~
+~
+0 0 12783
+D2
+~
+~
+0 0 12772
+D0
+~
+~
+0 0 12774
+S
+#12774
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  The gale-force arctic winds have carved strange pillars out of
+the ice.
+~
+0 0 2
+D3
+~
+~
+0 0 12764
+D1
+~
+~
+0 0 12784
+D2
+~
+~
+0 0 12773
+D0
+~
+~
+0 0 12775
+S
+#12775
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  The gale-force arctic winds have carved strange pillars out of
+the ice.
+~
+0 0 2
+D3
+~
+~
+0 0 12765
+D1
+~
+~
+0 0 12785
+D2
+~
+~
+0 0 12774
+D0
+~
+~
+0 0 12776
+S
+#12776
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  The gale-force arctic winds have carved strange pillars out of
+the ice.
+~
+0 0 2
+D2
+~
+~
+0 0 12775
+D0
+~
+~
+0 0 12777
+D3
+~
+~
+0 0 12766
+D1
+~
+~
+0 0 12786
+S
+#12777
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green lichens grow up
+out of the rocks, braving the elements.  The gale-force arctic winds have
+carved strange pillars out of the ice.
+~
+0 0 2
+D0
+~
+~
+0 0 12778
+D2
+~
+~
+0 0 12776
+D3
+~
+~
+0 0 12767
+D1
+~
+~
+0 0 12787
+S
+#12778
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow lichens grow up
+out of the rocks, braving the elements.  The gale-force arctic winds have
+carved strange pillars out of the ice.
+~
+0 0 2
+D0
+~
+~
+0 0 12779
+D2
+~
+~
+0 0 12777
+D3
+~
+~
+0 0 12768
+D1
+~
+~
+0 0 12788
+S
+#12779
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red lichens grow up out
+of the rocks, braving the elements.  The gale-force arctic winds have
+carved strange pillars out of the ice.
+~
+0 0 2
+D2
+~
+~
+0 0 12778
+D3
+~
+~
+0 0 12769
+D1
+~
+~
+0 0 12789
+S
+#12780
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little white wildflowers
+sprout up out of the bare patches of earth, almost invisible against the
+still, white snowy background of the tundra.  Strange, translucent
+arches, carved by the fantastically cold arctic wind, stand like eerie
+sentinels in the blinding white snow.
+~
+0 0 2
+D3
+~
+~
+0 0 12770
+D1
+~
+~
+0 0 12790
+D0
+~
+~
+0 0 12781
+S
+#12781
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little pink wildflowers
+sprout up out of the bare patches of earth, both out of place in the snow
+yet somehow very much at home.  Strange, translucent arches, carved by
+the fantastically cold arctic wind, stand like eerie sentinels in the
+blinding white snow.
+~
+0 0 2
+D3
+~
+~
+0 0 12771
+D1
+~
+~
+0 0 12791
+D2
+~
+~
+0 0 12780
+D0
+~
+~
+0 0 12782
+S
+#12782
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little red wildflowers
+sprout up out of the exposed patches of earth like miniature crimson
+torches.  Strange, translucent arches, carved by the fantastically cold
+arctic wind, stand like eerie sentinels in the blinding white snow.
+~
+0 0 2
+D3
+~
+~
+0 0 12772
+D1
+~
+~
+0 0 12792
+D2
+~
+~
+0 0 12781
+D0
+~
+~
+0 0 12783
+S
+#12783
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little yellow wildflowers
+sprout up out of the bare patches of earth, defying the bone-chilling
+arctic wind with their bright blooms.  Strange, translucent arches,
+carved by the fantastically cold arctic wind, stand like eerie sentinels
+in the blinding white snow.
+~
+0 0 2
+D3
+~
+~
+0 0 12773
+D1
+~
+~
+0 0 12793
+D2
+~
+~
+0 0 12782
+D0
+~
+~
+0 0 12784
+S
+#12784
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  Strange, translucent arches, carved by the fantastically cold
+arctic wind, stand like eerie sentinels in the blinding white snow.
+~
+0 0 2
+D3
+~
+~
+0 0 12774
+D1
+~
+~
+0 0 12794
+D2
+~
+~
+0 0 12783
+D0
+~
+~
+0 0 12785
+S
+#12785
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  Strange, translucent arches, carved by the fantastically cold
+arctic wind, stand like eerie sentinels in the blinding white snow.
+~
+0 0 2
+D3
+~
+~
+0 0 12775
+D1
+~
+~
+0 0 12795
+D2
+~
+~
+0 0 12784
+D0
+~
+~
+0 0 12786
+S
+#12786
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  Strange, translucent arches, carved by the fantastically cold
+arctic wind, stand like eerie sentinels in the blinding white snow.
+~
+0 0 2
+D2
+~
+~
+0 0 12785
+D0
+~
+~
+0 0 12787
+D3
+~
+~
+0 0 12776
+D1
+~
+~
+0 0 12796
+S
+#12787
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green lichens grow up
+out of the rocks, braving the elements.  Strange, translucent arches,
+carved by the fantastically cold arctic wind, stand like eerie sentinels
+in the blinding white snow.
+~
+0 0 2
+D0
+~
+~
+0 0 12788
+D2
+~
+~
+0 0 12786
+D3
+~
+~
+0 0 12777
+D1
+~
+~
+0 0 12797
+S
+#12788
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow lichens grow up
+out of the rocks, braving the elements.  Strange, translucent arches,
+carved by the fantastically cold arctic wind, stand like eerie sentinels
+in the blinding white snow.
+~
+0 0 2
+D0
+~
+~
+0 0 12789
+D2
+~
+~
+0 0 12787
+D3
+~
+~
+0 0 12778
+D1
+~
+~
+0 0 12798
+S
+#12789
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red lichens grow up out
+of the rocks, braving the elements.  Strange, translucent arches, carved
+by the fantastically cold arctic wind, stand like eerie sentinels in the
+blinding white snow.
+~
+0 0 2
+D2
+~
+~
+0 0 12788
+D3
+~
+~
+0 0 12779
+D1
+~
+~
+0 0 12799
+S
+#12790
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions save
+for the south where an icy cliff rises.  A bitter-cold, icy wind blows
+constantly.  There are a few bare patches where the wind has blown the
+snow away, exposing a few struggling blades of grass and odd, miniature
+willow trees.  Tiny little white wildflowers sprout up out of the bare
+patches of earth, almost invisible against the still, white snowy
+background of the tundra.  Wierd, sharp, twisted ice sculptures, carved
+by nature herself, warn all that the arctic winds that carved this ice
+will freeze the unprepared adventurer in minutes.
+~
+0 0 2
+D3
+~
+~
+0 0 12780
+D0
+~
+~
+0 0 12791
+S
+#12791
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little pink wildflowers
+sprout up out of the bare patches of earth, both out of place in the snow
+yet somehow very much at home.  Wierd, sharp, twisted ice sculptures,
+carved by nature herself, warn all that the arctic winds that carved this
+ice will freeze the unprepared adventurer in minutes.
+~
+0 0 2
+D3
+~
+~
+0 0 12781
+D2
+~
+~
+0 0 12790
+D0
+~
+~
+0 0 12792
+S
+#12792
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little red wildflowers
+sprout up out of the exposed patches of earth like miniature crimson
+torches.  Weird, sharp, twisted ice sculptures, carved by nature herself,
+warn all that the arctic winds that carved this ice will freeze the
+unprepared adventurer in minutes.
+~
+0 0 2
+D3
+~
+~
+0 0 12782
+D2
+~
+~
+0 0 12791
+D0
+~
+~
+0 0 12793
+S
+#12793
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Tiny little yellow wildflowers
+sprout up out of the bare patches of earth, defying the bone-chilling
+arctic wind with their bright blooms.  Weird, sharp, twisted ice
+sculptures, carved by nature herself, warn all that the arctic winds that
+carved this ice will freeze the unprepared adventurer in minutes.
+~
+0 0 2
+D3
+~
+~
+0 0 12783
+D2
+~
+~
+0 0 12792
+D0
+~
+~
+0 0 12794
+S
+#12794
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  Weird, sharp, twisted ice sculptures, carved by nature herself,
+warn all that the arctic winds that carved this ice will freeze the
+unprepared adventurer in minutes.
+~
+0 0 2
+D3
+~
+~
+0 0 12784
+D2
+~
+~
+0 0 12793
+D0
+~
+~
+0 0 12795
+S
+#12795
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  Weird, sharp, twisted ice sculptures, carved by nature herself,
+warn all that the arctic winds that carved this ice will freeze the
+unprepared adventurer in minutes.
+~
+0 0 2
+D3
+~
+~
+0 0 12785
+D2
+~
+~
+0 0 12794
+D0
+~
+~
+0 0 12796
+S
+#12796
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red mosses sprout up
+between the rocks, hiding from the cold arctic winds that howl across the
+tundra.  Weird, sharp, twisted ice sculptures, carved by nature herself,
+warn all that the arctic winds that carved this ice will freeze the
+unprepared adventurer in minutes.
+~
+0 0 2
+D2
+~
+~
+0 0 12795
+D0
+~
+~
+0 0 12797
+D3
+~
+~
+0 0 12786
+S
+#12797
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little green lichens grow up
+out of the rocks, braving the elements.  Weird, sharp, twisted ice
+sculptures, carved by nature herself, warn all that the arctic winds that
+carved this ice will freeze the unprepared adventurer in minutes.
+~
+0 0 2
+D0
+~
+~
+0 0 12798
+D2
+~
+~
+0 0 12796
+D3
+~
+~
+0 0 12787
+S
+#12798
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little yellow lichens grow up
+out of the rocks, braving the elements.  Weird, sharp, twisted ice
+sculptures, carved by nature herself, warn all that the arctic winds that
+carved this ice will freeze the unprepared adventurer in minutes.
+~
+0 0 2
+D0
+~
+~
+0 0 12799
+D2
+~
+~
+0 0 12797
+D3
+~
+~
+0 0 12788
+S
+#12799
+The Tundra~
+  A huge expanse of mostly ice and snow extends in all directions.  A
+bitter-cold, icy wind blows constantly.  There are a few bare patches
+where the wind has blown the snow away, exposing a few struggling blades
+of grass and odd, miniature willow trees.  Little red lichens grow up out
+of the rocks, braving the elements.  Weird, sharp, twisted ice
+sculptures, carved by nature herself, warn all that the arctic winds that
+carved this ice will freeze the unprepared adventurer in minutes.
+~
+0 0 2
+D2
+~
+~
+0 0 12798
+D3
+~
+~
+0 0 12789
+S
+#LAYOUT
+12700 1 1900 100 1950 150
+12701 1 1700 100 1750 150
+12702 1 1500 100 1550 150
+12703 1 1300 100 1350 150
+12704 1 1100 100 1150 150
+12705 1 900 100 950 150
+12706 1 700 100 750 150
+12707 1 500 100 550 150
+12708 1 300 100 350 150
+12709 1 100 100 150 150
+12710 1 1900 300 1950 350
+12711 1 1700 300 1750 350
+12712 1 1500 300 1550 350
+12713 1 1300 300 1350 350
+12714 1 1100 300 1150 350
+12715 1 900 300 950 350
+12716 1 700 300 750 350
+12717 1 500 300 550 350
+12718 1 300 300 350 350
+12719 1 100 300 150 350
+12720 1 1900 500 1950 550
+12721 1 1700 500 1750 550
+12722 1 1500 500 1550 550
+12723 1 1300 500 1350 550
+12724 1 1100 500 1150 550
+12725 1 900 500 950 550
+12726 1 700 500 750 550
+12727 1 500 500 550 550
+12728 1 300 500 350 550
+12729 1 100 500 150 550
+12730 1 1900 700 1950 750
+12731 1 1700 700 1750 750
+12732 1 1500 700 1550 750
+12733 1 1300 700 1350 750
+12734 1 1100 700 1150 750
+12735 1 900 700 950 750
+12736 1 700 700 750 750
+12737 1 500 700 550 750
+12738 1 300 700 350 750
+12739 1 100 700 150 750
+12740 1 1900 900 1950 950
+12741 1 1700 900 1750 950
+12742 1 1500 900 1550 950
+12743 1 1300 900 1350 950
+12744 1 1100 900 1150 950
+12745 1 900 900 950 950
+12746 1 700 900 750 950
+12747 1 500 900 550 950
+12748 1 300 900 350 950
+12749 1 100 900 150 950
+12750 1 1900 1100 1950 1150
+12751 1 1700 1100 1750 1150
+12752 1 1500 1100 1550 1150
+12753 1 1300 1100 1350 1150
+12754 1 1100 1100 1150 1150
+12755 1 900 1100 950 1150
+12756 1 700 1100 750 1150
+12757 1 500 1100 550 1150
+12758 1 300 1100 350 1150
+12759 1 100 1100 150 1150
+12760 1 1900 1300 1950 1350
+12761 1 1700 1300 1750 1350
+12762 1 1500 1300 1550 1350
+12763 1 1300 1300 1350 1350
+12764 1 1100 1300 1150 1350
+12765 1 900 1300 950 1350
+12766 1 700 1300 750 1350
+12767 1 500 1300 550 1350
+12768 1 300 1300 350 1350
+12769 1 100 1300 150 1350
+12770 1 1900 1500 1950 1550
+12771 1 1700 1500 1750 1550
+12772 1 1500 1500 1550 1550
+12773 1 1300 1500 1350 1550
+12774 1 1100 1500 1150 1550
+12775 1 900 1500 950 1550
+12776 1 700 1500 750 1550
+12777 1 500 1500 550 1550
+12778 1 300 1500 350 1550
+12779 1 100 1500 150 1550
+12780 1 1900 1700 1950 1750
+12781 1 1700 1700 1750 1750
+12782 1 1500 1700 1550 1750
+12783 1 1300 1700 1350 1750
+12784 1 1100 1700 1150 1750
+12785 1 900 1700 950 1750
+12786 1 700 1700 750 1750
+12787 1 500 1700 550 1750
+12788 1 300 1700 350 1750
+12789 1 100 1700 150 1750
+12790 1 1900 1900 1950 1950
+12791 1 1700 1900 1750 1950
+12792 1 1500 1900 1550 1950
+12793 1 1300 1900 1350 1950
+12794 1 1100 1900 1150 1950
+12795 1 900 1900 950 1950
+12796 1 700 1900 750 1950
+12797 1 500 1900 550 1950
+12798 1 300 1900 350 1950
+12799 1 100 1900 150 1950
+~
+#ZONE
+#12700
+Tundra~
+12825 30 2
+* AUTHOR: Odo, HierophantOdo@afreeinternet.com
+*                      Baby Caribou
+M 0     12700     15     12700    Baby Caribou
+M 0     12700     15     12710    Baby Caribou
+M 0     12700     15     12720    Baby Caribou
+M 0     12700     15     12730    Baby Caribou
+M 0     12700     15     12740    Baby Caribou
+*                      Female Caribou
+M 0     12701     15     12750
+M 0     12701     15     12760
+M 0     12701     15     12770
+M 0     12701     15     12780
+M 0     12701     15     12790
+*                      Male Caribou
+M 0     12702     15     12702
+M 0     12702     15     12712
+M 0     12702     15     12722
+M 0     12702     15     12732
+M 0     12702     15     12742
+*                      Arctic Fox
+M 0     12703     15     12752
+M 0     12703     15     12762
+M 0     12703     15     12772
+M 0     12703     15     12782
+M 0     12703     15     12792
+*                      Woolly Mammoth
+M 0     12704     15     12706
+M 0     12704     15     12716
+M 0     12704     15     12726
+M 0     12704     15     12736
+M 0     12704     15     12746
+*                      Woolly Rhino
+M 0     12705     15     12756
+M 0     12705     15     12766
+M 0     12705     15     12776
+M 0     12705     15     12786
+M 0     12705     15     12796
+*                      Lemming
+M 0     12706     20     12700
+M 0     12706     20     12711
+M 0     12706     20     12722
+M 0     12706     20     12733
+M 0     12706     20     12744
+M 0     12706     20     12755
+M 0     12706     20     12766
+M 0     12706     20     12777
+M 0     12706     20     12788
+M 0     12706     20     12799
+*                      Polar Bear
+M 0     12707     15     12709
+M 0     12707     15     12729
+M 0     12707     15     12749
+M 0     12707     15     12769
+M 0     12707     15     12789
+*                      White Dragon
+M 0     12708     10     12754
+M 0     12708     10     12755
+M 0     12708     10     12756
+S
