@@ -3,9 +3,9 @@
 *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:39 $
-*  $Revision: 1.46 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 11:02:00 $
+*  $Revision: 1.47 $
 */
 
 #include "system.h"
@@ -149,6 +149,9 @@ void SwitchStuff( char_data *giver, char_data *taker) {
     // save home room
     if(IS_NPC(taker))
 	taker->hometown = giver->hometown;
+
+    // copy the password as well so they can log in over the poly
+    taker->password = giver->password;
 }
 
 
