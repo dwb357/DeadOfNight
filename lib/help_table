@@ -2903,12 +2903,14 @@ channels, more may be coming later:
    think     God channel we use to talk about you mere mortals behind
              your back.
    log       God channel for special messages from the system.
-   shout     If you want to send a message (in character)
+   rumor     If you want to send a message (in character)
              to everyone in the game.
    auction   If you've got something for sale, use this channel.
    ooc       If you want to shoot the bull, (out of character) this 
              is where to do it.
    clan      Private to your clan if you're in one.
+   shout     This channel is only here so that true newbies can
+	     'shout help' and have it do something productive.
 
 See also: DEAFEN
 #
