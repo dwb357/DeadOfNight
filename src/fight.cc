@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/27 05:15:21 $
-*  $Revision: 1.182 $
+*  $Date: 1999/02/07 23:57:04 $
+*  $Revision: 1.183 $
 */
 
 #include "config.h"
@@ -1625,8 +1625,10 @@ int DamageTrivia(char_data *ch, char_data *v,
 	
 	if(!NewSkillSave(v, ch, SKILL_PARRY, mod, 0))
 	{
-	    send_to_char("You parry the attack.\n\r", v);
-	    dam = 0;
+	    act("You parry $N's attack.", FALSE, v, NULL, ch, TO_CHAR);
+	    act("$n parries your attack.", FALSE, v, NULL, ch, TO_VICT);
+	    act("$n parries $N's attack.", FALSE, v, NULL, ch, TO_ROOM);
+	    return 0;
 	}
 	else if(number(1, 6) == 1)
 	    LearnFromMistake(v, SKILL_PARRY, 1);
