@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/13 22:58:30 $
-*  $Revision: 1.45 $
+*  $Date: 2000/01/17 19:59:57 $
+*  $Revision: 1.46 $
 */
 
 void slog(const char* str);
@@ -198,5 +198,7 @@ void	CreateUndead(int room, int vnum);
 void	RaiseUndead(void);
 void	SettleUndead(void);
 void	count_spirit(obj_data* obj);
+
+bool	IsPhysicalDamage(int type);
 
 #endif
