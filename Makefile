@@ -2,12 +2,13 @@ ifndef gcc3
 gcc3=true
 endif
 
-DIRS = src utils lib dbedit
+DIRS = src utils lib
+TARGDIR = bin log
 
 install:
-	install -d bin log
-	make -C src install
-	make -C utils install
-	make -C lib install
-#	make -C dbedit install
-	
+	for dir in $(TARGDIR) ; do \
+		test -d $$dir || install -d $$dir ; \
+	done
+	for dir in $(DIRS) ; do \
+		make -C $$dir install ; \
+	done
