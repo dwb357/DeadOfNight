@@ -568,7 +568,7 @@ celtic sword~
 a fine sword~
 A sword with celtic knotwork engraved in the blade is here.
 ~
-use~
+~
 5 33554501 8193 268435723
 0 8 8 3
 25 90000 90000
@@ -585,7 +585,7 @@ celtic body armor~
 some silver armor~
 Some silver armor with celtic knotwork engraved on it is here.
 ~
-use~
+~
 9 33554437 9 265
 3 5 0 0
 8 120000 120000
@@ -600,7 +600,7 @@ celtic staff celts~
 the staff of the celts~
 A large staff topped with a celtic cross is on the ground.
 ~
-use~
+~
 1 37 16385 268436476
 0 0 0 0
 3 60932 60932
@@ -613,7 +613,7 @@ old potato~
 an old potato~
 A potato lies half buried in dirt.
 ~
-use~
+~
 19 0 1 0
 1 0 0 1
 1 0 0
@@ -624,16 +624,18 @@ old bag~
 an old bag~
 An old ratty bag lies in a crumple.
 ~
-use~
+~
 15 16 1 0
 40 0 0 0
 1 0 0
+L
+1
 #10019
 celtic light ball~
 a bright ball of light~
 A ball of light hovers here.
 ~
-use~
+~
 1 33554433 1064961 67108864
 0 0 -1 0
 0 40983 6092
