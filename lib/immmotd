@@ -7,5 +7,7 @@
 2.  wizlock has been split into 2 separate commands wizlock which sets
     the trust necessary to enter the game (wizlock #, wizlock on,
     wizlock off)  Site bans are now maintained by the siteban command.
+    And sitebans for specific sites (those without a * in them) should
+    be working now.
 
 
