@@ -3,9 +3,9 @@
 *  Usage: Run-time modification (by users) of game variables              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/28 03:20:33 $
-*  $Revision: 1.9 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:12 $
+*  $Revision: 1.10 $
 ************************************************************************ */
 
 #include "config.h"
@@ -156,7 +156,7 @@ void string_add(struct descriptor_data *d, char *str)
     if(d->str)
 	olen = *d->str ? strlen(*d->str) : 0;
     else
-	olen = *d->sstr ? ss_length(*d->sstr) : 0;
+	olen = *d->sstr ? ss_length(*d->sstr) - 1 : 0;
     
     if ((len + olen) > d->max_str)
     {
