@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/01/16 04:20:47 $
-*  $Revision: 1.87 $
+*  $Date: 1997/02/18 06:04:17 $
+*  $Revision: 1.88 $
 */
 
 #include "config.h"
@@ -88,6 +88,8 @@ int get_speed(struct char_data* ch);
 void deal_bound(struct char_data* attacker);
 void deal_binding(struct char_data* attacker);
 void set_charging(struct char_data* ch, struct char_data* targ, int dir);
+void player_attack(char_data* ch, char_data* vict);
+void player_kill(char_data* vict, char_data* killer);
     
 /* Structures */
 typedef int (*damage_func)(struct char_data *ch, struct char_data *v,
@@ -520,12 +522,8 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
     
     ch->fighting = vict->myIdent;
 
-    if(IS_PC(ch) && IS_PC(vict) &&
-       (rp = real_roomp(ch->in_room)) &&
-       !IS_SET(rp->room_flags, CIVILIZED) &&
-       !IS_SET(vict->mob_act, ACT_PATTACK))
-	SET_BIT(ch->mob_act, ACT_PATTACK);
-
+    player_attack(ch, vict);
+    
     if(!ch->timers[COMBAT_TIMER])
     {
 	CREATE(event, CombatEvent, 1);
@@ -1443,20 +1441,24 @@ int DamDetailsOk( struct char_data *ch, struct char_data *v, int dam, int type)
 
 int SetCharFighting(struct char_data *ch, struct char_data *v)
 {
-  if (GET_POS(ch) > POSITION_STUNNED) {	
-    if (!(ch->fighting)) {
-       set_fighting(ch, v);
-    } else {
-       return(FALSE);
+    player_attack(ch, v);
+    
+    if (GET_POS(ch) > POSITION_STUNNED) 
+    {	
+	if (!(ch->fighting)) 
+	    set_fighting(ch, v);
+	else
+	    return(FALSE);
     }
-  }
-  return(TRUE);
+    return(TRUE);
 
 }
 
 
 int SetVictFighting(struct char_data *ch, struct char_data *v)
 {
+    player_attack(ch, v);
+
     if (v == ch || 
 	GET_POS(v) <= POSITION_STUNNED || 
 	v->fighting ||
@@ -1464,9 +1466,6 @@ int SetVictFighting(struct char_data *ch, struct char_data *v)
 	ch->in_room != v->in_room)
 	return FALSE;
     
-    if(!IS_SET(v->mob_act, ACT_PATTACK))
-	SET_BIT(ch->mob_act, ACT_PATTACK);
-
     set_fighting(v, ch);
 
     return(TRUE);
@@ -1900,7 +1899,6 @@ void death_cries(struct char_data* ch, struct char_data* victim)
     char* where = room ? room->name : "nowhere";
     char* vict, victbuf[256];
     struct descriptor_data* i;
-    int agg;
     
     static char* death_messages[] = 
     {
@@ -1910,17 +1908,13 @@ void death_cries(struct char_data* ch, struct char_data* victim)
 	"### %s was just massacred to death by %s.\n\r",
 	"### %s just became vitality impaired.\n\r"
 	};
-
-    agg = IS_SET(victim->mob_act, ACT_PATTACK) ? 0 : 1;
     
+    player_kill(victim, ch);
+	
     if(ch != victim && IS_PC(ch))
     {
 	pkill = " -- <Player kill>";
-	if(agg &&
-	   !IS_SET(victim->flags, PLR_PKILLER) &&
-	   !IS_SET(victim->flags, PLR_LOSER) &&
-	   !IS_SET(victim->flags, PLR_THIEF))
-	    SET_BIT(ch->flags, PLR_PKILLER);
+	
 	if(IS_NPC(ch))
 	    sprintf(name = namebuf, "%s (%s)",
 		    GET_NAME(ch), GET_NAME(real_character(ch)));
@@ -3577,5 +3571,38 @@ struct char_data *FindAnAttacker(struct char_data *ch)
     }
 
     return(vict);
+}
+
+void player_attack(char_data* ch, char_data* vict)
+{
+    if(IS_PC(vict) && !IS_SET(vict->mob_act, ACT_PATTACK))
+    {
+	if(IS_PC(ch))
+	    SET_BIT(ch->mob_act, ACT_PATTACK);
+	else if(ch->master && IS_PC(ch->master))
+	    SET_BIT(ch->master->mob_act, ACT_PATTACK);
+    }
+}
+
+void player_kill(char_data* vict, char_data* killer)
+{
+    room_data*	rp = real_roomp(vict->in_room);
+    
+    // who cares if the room isn't civilized
+    if(!IS_SET(rp->room_flags, CIVILIZED))
+	return;
+    
+    // criminals don't got no rights
+    if(vict->flags & (PLR_PKILLER | PLR_LOSER | PLR_THIEF))
+	return;
+    
+    // victim started it?
+    if(IS_SET(vict->mob_act, ACT_PATTACK))
+	return;
+    
+    if(IS_PC(killer))
+	SET_BIT(killer->flags, PLR_PKILLER);
+    else if(killer->master && IS_PC(killer->master))
+	SET_BIT(killer->master->flags, PLR_PKILLER);
 }
 
