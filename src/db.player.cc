@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/04/01 01:16:24 $
-*  $Revision: 1.38 $
+*  $Date: 1996/04/07 08:53:16 $
+*  $Revision: 1.39 $
  */
 
 
@@ -471,6 +471,8 @@ int getsstring(sstring_t** string, FILE* fp)
     
     if(fread(ss_data(str), 1, len, fp) != len)
 	return 1;
+
+    *string = str;
     
     return 0;
 }
