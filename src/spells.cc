@@ -6,8 +6,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.51 $
+*  $Date: 2002/01/18 15:54:52 $
+*  $Revision: 1.52 $
 ************************************************************************* */
 
 #include "config.h"
@@ -510,10 +510,10 @@ static SPELL_CLASS(summoning) ansum_register(
 class SPELL_CLASS(conjure_elemental) : public SPELL_CLASS(summoning) {
     static byte levels[NCLASS];
 
-public:
+ public:
     SPELL_CLASS(conjure_elemental)(void)
-            : SPELL_CLASS(summoning)("conjure elemental", 93, 12, 20,
-                             WHILE_STANDING, TAR_IGNORE, levels, NULL) {}
+	: SPELL_CLASS(summoning)("conjure elemental", 93, 12, 20,
+				 WHILE_STANDING, TAR_IGNORE, levels, NULL) {}
 
     void cast(byte level, struct char_data *ch, const char *arg,
               int type, struct char_data *tar_ch,
@@ -541,34 +541,23 @@ public:
             return;
         }
 
-        if (!ch->equipment[WEAR_OFFHAND]) {
-            send_to_char("You must be holding the correct elemental stone.\n\r",ch);
+	if(0 == (sac = HasObject(ch, obj)))
+	{
+            send_to_char("You must have the correct elemental stone.\n\r",ch);
             return;
         }
 
-        sac = unequip_char(ch, WEAR_OFFHAND);
-        if (sac) {
-            obj_to_char(sac, ch);
-            if (ObjVnum(sac) != obj) {
-                send_to_char("You must have the correct elemental stone to do this.\n\r",ch);
-                return;
-            }
+	extract_obj(sac);
 
-            extract_obj(sac);
-
-            char_data* victim = summon(GET_MAX_LEVEL(ch), ch, type, mob);
-            if(victim) {
-                victim->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
-                SET_MAX_LEVEL(victim);
-                SET_MOB_LEVEL(victim);
-                SetRacialAttribs(victim);
-                victim->max_hit = victim->hit = dice(GET_MAX_LEVEL(ch), 20);
-                victim->exp = 0;
-            }
-        } else {
-            send_to_char("You must be holding the correct elemental stone..\n\r",ch);
-            return;
-        }
+	char_data* victim = summon(GET_MAX_LEVEL(ch), ch, type, mob);
+	if(victim) {
+	    victim->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
+	    SET_MAX_LEVEL(victim);
+	    SET_MOB_LEVEL(victim);
+	    SetRacialAttribs(victim);
+	    victim->max_hit = victim->hit = dice(GET_MAX_LEVEL(ch), 20);
+	    victim->exp = 0;
+	}
     }
 };
 REGISTER_SPELL(conjure_elemental, 12, 0, 0, 0, 0, 24, 0, 0, 0, 0);
