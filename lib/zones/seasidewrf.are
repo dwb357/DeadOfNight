@@ -2,7 +2,7 @@
 #12100
 raft woman rafter~
 the rafter~
-An aged woman sits her, calmly chewing on a bit of dried fish skin.
+An aged woman sits here, calmly chewing on a bit of dried fish skin.
 ~
 On closer inspection, you realize she is not that old, but she has been
 weathered by the wind and the waves.
@@ -354,7 +354,7 @@ S
 #12105
 Wharves~
   The scent of chemicals begin to make themselves known over the stench
-of fish, fresh and otherwise. If you really take a good wiff (not
+of fish, fresh and otherwise.  If you really take a good wiff (not
 advised) you may just catch a hint of the nearby slaughterhouse as well. 
 The road beneath your feet shows a goodly amount of emergency repair as
 the city inhabitants make an attempt to keep the sea at bay (or in it). 
@@ -826,7 +826,7 @@ an iceberg, much of the support is below.~
 S
 #12125
 Raft Village~
-  The village opens up here and you see the ocean to the north and south. 
+  The village opens up here and you see the ocean to the north and south.
 It looks like the rafters are working to enclose an area to the south to
 make a kind of open ocean bath or swimming pool.  The raft extends to the
 west and east.
@@ -915,7 +915,7 @@ Raft Village~
   This portion of the raft has been modified somewhat to allow for
 cooking and heating of water.  You see  large flat pieces of metal on the
 floor of the raft.  On top of these sheets of metal coals are heaped up
-and iron pots are strung.  Yummy, smells like fish...again.
+and iron pots are strung.  Yummy, smells like fish... again.
 ~
 0 524288 1
 D3
@@ -1155,8 +1155,8 @@ S
 #12141
 Boat~
   This small boat looks nearly ready to set sail.  You hear the sailors
-grumble something about 'Pangea' and lack of profit.  It looks like there
-is room for a passenger or two here.
+grumble something about 'Pangaea' and lack of profit.  It looks like
+there is room for a passenger or two here.
 ~
 0 524288 -1 20 12143 3 20 1
 D1
@@ -1276,8 +1276,8 @@ S
 The Seaside Docks~
   The boat pulls alonside an empty dock, and the crewmen grab you and
 toss you off onto the wooden planks before the boat has even completely
-stopped!  "Good riddance!" they shout.  "Don't ever step foot on my boat
-again!"  the angry captain commands.  Seeing how the crew acts, who would
+stopped!  'Good riddance!' they shout.  'Don't ever step foot on my boat
+again!' the angry captain commands.  Seeing how the crew acts, who would
 want to anyway?
 ~
 0 524288 -1 32 12142 3 32 0
@@ -1300,7 +1300,7 @@ avoid you like the plague and eye you suspiciously.  You hear the captain
 mutter to his first mate to ensure that you aren't allowed back on board
 on the trip back, or it's his neck.  The fallen sailor has picked himself
 up and begins to gather the spilled goods.  If you offer assistance, he
-glares at you and says, "We've all seen what kind of help you can be!"
+glares at you and says, 'We've all seen what kind of help you can be!'
 ~
 0 524288 -1 32 12156 3 32 0
 S
@@ -1310,8 +1310,8 @@ The Boat to Seaside~
 the trip over with.  Hardly a glance passes your way, until one of the
 hands trips over your foot and plunges face first onto the deck!  The
 crate he was carrying is sent sailing across the wooden planks and
-crashes apart when it lands, spilling contents everywhere.  "Watch where
-you're going, you fool!" shouts the embarassed sailor, and the crew turns
+crashes apart when it lands, spilling contents everywhere.  'Watch where
+you're going, you fool!' shouts the embarassed sailor, and the crew turns
 and looks at you with disdain.
 ~
 0 524288 -1 32 12157 3 32 0
@@ -1319,7 +1319,7 @@ S
 #12159
 The Boat to Seaside~
   This small boat is preparing for the short voyage around the
-southwestern tip of Pangea to the port of Seaside.  A last call is made
+southwestern tip of Pangaea to the port of Seaside.  A last call is made
 for any who wish to make the trip, as the boat pulls in its ropes from
 the dock and begins to float away!
 ~
