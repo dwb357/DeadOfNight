@@ -204,7 +204,7 @@ terms for each class you have beyond 1 your max skill will drop by
 of gaining levels as well.  At this point there is no such penalty.
 
   The amount of hit points gained with each increase in skill is now
-more accurately prorated so that over the long your hitpoints should
+more accurately prorated so that over the long run your hitpoints should
 work out to about the average hit points for your various classes.
 #
 "RACE" "RACES"
@@ -448,7 +448,7 @@ Dark Society             Mordilnia               Toy House
 Drow City                New Shire               Troglodyte Caves
 Fisben's Manor           New Thalos              Twilight Forest
 Gnome Caves              Oasis                   Undercaves
-Gypsy Village            Orshingal               Viking Hamlet
+Gypsy Village            Orshingal               Viking Homlet
 The Hidden Valley        Pangaea
 
   Mid-Level Zones (approx. levels 30-60):
@@ -488,7 +488,7 @@ Glyneth's Raceway        Mother's Grove
 #
 "SPELLS"
 
-  All help files for each spell in this game contain the pertinent
+   All help files for each spell in this game contain the pertinent
 information needed to understand the spell and its usage.  If you
 would like a global overview of all spells and the classes that may
 cast them, type "all" or "allspell".  This will give you a complete
@@ -521,10 +521,9 @@ See Also: REDIT, ROOMTELEPORT, ROOMFLAGS, RSAVE, RLOAD, INSTAZONE
 "HUMAN"
 Type:   RACIAL INFORMATION
    
-  This race of people are by far the most common on the continent.
-They tend to be extraordinarily average and are best focused into one
-discipline.  Because of this, they do not lean towards any particular
-class.
+  This race is by far the most common on the continent. They tend to be
+extraordinarily average and are best focused into one discipline. 
+Because of this, they do not lean towards any particular class.
 
 See Also: RACES, ATTRIBUTE
           ELF, DWARF, GNOME, HOBBIT, HALFELF, HALFORC, LYCANTHROPE
@@ -582,7 +581,7 @@ See Also: RACES, ATTRIBUTE
 Type:   RACIAL INFORMATION
     
   These small people are quite literally tiny humans.  They are very
-nimble, but tend to be weaker then their larger brethren.  Their hardy
+nimble, but tend to be weaker than their larger brethren.  Their hardy
 constitutions have allowed them to be resistant to most poisons and
 their sneaky lives have given them the ability to see others at night.
 They are exceptional thieves and thus are capable of maneuvers other
@@ -591,8 +590,8 @@ and master this art faster than many others.  They are well liked by
 some races, considered to be an annoyance by others and disliked by very
 few.  Because of their 'handling' nature, hobbits love the utility of a
 good knife or dagger and thus are especially skilled in their use.  They
-are reasonably skilled clerics and love the whimsical forest but are
-their physical stature has rendered them poor warriors.
+are reasonably skilled clerics and love the whimsical forest but their
+physical stature has rendered them poor warriors.
 
 See Also: RACES, ATTRIBUTE
           HUMAN, ELF, DWARF, GNOME, HALFELF, HALFORC
@@ -693,9 +692,9 @@ Type:   RACIAL INFORMATION
 
   This stocky, powerful race is a crossbreed of the orcish and human
 races.  They are exceptionally brutal, violent, sneaky creatures and
-thus make excellent assassins.  They are stronger and healthier then
+thus make excellent assassins.  They are stronger and healthier than
 most races, but their reliance on physical prowess has rendered them
-less intellectual.  They retain many of the innate hunting abilities of
+less intellectual.  They retain many of the innate hunting abilitis of
 their orcish ancestors and thus have the ability to see others at night. 
 Few races trust halforcs, viewing them as brutish and crude.  They are
 exceptionally powerful warriors and have a strong faith in their pagan
@@ -1093,10 +1092,10 @@ Example:
   cast 'burning hands' <victim>
 
 *Note*  The name of the spell must be enclosed by "'"s if it is more
-        then one word.
+        than one word.
 
   When a spell has a target, in many but not all cases, the target may
-be omited.  If the target is omited then for offensive spells it will
+be omited.  If the target is omited than for offensive spells it will
 target the person/mob that you are fighting.  For other spells it will
 target yourself.
 
@@ -1189,8 +1188,8 @@ Syntax: read <message num>|<scroll>
         read <book> [<chapter num>]
 
   Use this command when you want to read something.  This is mostly used
-at message boards.  To read a message look at the board and find the
-number of the message you are interested in then type read # of message.
+at message boards.  To read a message, look at the board and find the
+number of the message you are interested in, then type read # of message.
 #
 "REMOVE"
 Syntax: remove <item>|<eq pos number>
@@ -1285,10 +1284,10 @@ Type: CLASS INFORMATION
   Thieves are known to have very special qualities that no other class
 offers.  Many of these qualities can come in handy in many situations,
 such as picking locks.  They are not very combat-oriented, however, so
-do not expect to be able to kill many things by yourself. The useful
+do not expect to be able to kill many things by yourself.  The useful
 aspect of thieves involves their ability to scout ahead, avoiding
 monsters, detecting and removing traps and selling and buying items at
-the black market.  You can improve you skills by using the practice
+the black market.  You can improve your skills by using the practice
 command.
 
 See Also: HIDE, STEAL, PICK, BACKSTAB, DODGE, TRIP, SNEAK,
@@ -1391,7 +1390,7 @@ Syntax: bug|typo|idea <message>
 
   These commands are for making useful suggestions to the maintainers of
 the game.  They all take note of which room you are currently in so that
-the problem maybe easily fixed.  Therefore if submitting a typo/bug it
+the problem may be easily fixed.  Therefore if submitting a typo/bug it
 is best to be in the appropriate room.
 
 Example: 
@@ -1655,7 +1654,7 @@ See Also: SET NAME, SET TITLE, SET DELAY, SET BRIEF, SET CONTINUOUS,
 "SET BRIEF" "BRIEF"
 Syntax: set brief [<on | off>]
 
-  Toggle "brief mode".  When in brief mode, you do not see the
+  Toggles "brief mode".  When in brief mode, you do not see the
 descriptions of the room you are in; only the name of the room and
 the people and objects in there.  Unless you are very familiar with the
 area in which you travel, however, it is not advisable to use this
@@ -1694,12 +1693,12 @@ See Also: GROUP, RESTRICTIONS, LEVELS
 Syntax: group [<player>|all]
 Syntax: ungroup <player>|all
 
-  If you are a group member, then you will share experience points for
-killing monsters among the group.  Experience points will only
-be shared among group members that are in the same location at the
-time of the killing blow.  Sharing is regardless of whether the group
-members have been participating in the fight.  The precise split of
-exp depends on the relative levels of those involved.
+  If you are a group member, you will share experience points for
+killing monsters among the group.  Experience points will only be shared
+among group members that are in the same location at the time of the
+killing blow.  Sharing is regardless of whether the group members have
+been participating in the fight.  The precise split of exp depends on
+the relative levels of those involved.
 
   Group with no argument show a list of people with whom you are
 grouped.
@@ -2835,7 +2834,7 @@ Syntax: ggate <target>
 
   Similar to lesser gateways, greater gateways are more stable in that
 they allow multiple usage and only collapse after a small period of
-time.  This characteristic allows more then one creature/player to
+time.  This characteristic allows more than one creature/player to
 utilize the gateway.
 
 *Warning*  We are not responsible for death or mishap due to gateways.
@@ -3160,7 +3159,7 @@ See Also: ATTRIBUTE, WIELD
 "RESISTANCES"
 
   Players can develop resistances to forms of attacks through spells and
-equipment.  A player who is resistance to a form of attack will only
+equipment.  A player who is resistant to a form of attack will only
 receive HALF the damage normally done back that attack,
 
 *Note*  Some creatures are naturally resistant to certain attacks
@@ -3307,7 +3306,7 @@ these are as follows.
    These are listed as a set of classes which may not use the item -
    i.e., if you have any class not listed you can use it.  An exception
    takes place if the item is labeled ONLY-CLASS.  In this special case
-   you will be unable to use the item if you have any classes other then
+   you will be unable to use the item if you have any classes other than
    those listed.  For example, an item that is restricted as !mage
    !cleric !druid ONLY could not be used by a mage/thief but could be   
    used by a mage or mage/cleric.
@@ -5266,7 +5265,7 @@ foliage, able to move undetected.  If the user enters a non-wilderness
 area, however, his camouflage will be lost.  As any experienced woodsman
 can tell you, it is very hard to be stealthy when you have loud and
 noticeable equipment, although given the amount of noise in the forest,
-humming objects have less effect on this ability then do glowing ones.
+humming objects have less effect on this ability than do glowing ones.
 
 *Note*  This skill may only be performed in wilderness areas.
 
@@ -5433,7 +5432,7 @@ Syntax:
 Killer and nokiller change the PKILL flag.  Loser and noloser affect
 the open season flag.  Thief and nothief change the thief flag.
 Innocent will clear all the p-aggression flags and no parameter other
-then name will give you the targets current status.  
+than name will give you the targets current status.  
 
 #
 "TERRAIN"
@@ -5959,8 +5958,8 @@ you must select a class.  Your class is chosen from:
         warrior, paladin, ranger, mage, druid, cleric, thief,
         shapeshifter (shifter), bard or psionist (psi)
 
-  Each class has its special abilities, which define what you will
-become.  You may choose multiple classes by specifying more then one,
+  Each class has its special abilities which define what you will
+become.  You may choose multiple classes by specifying more than one,
 but you should be aware of the associated implications.
 
 See Also: WARRIOR, PALADIN, RANGER, MAGE, DRUID, CLERIC, THIEF
@@ -6623,7 +6622,7 @@ other skills or spells which make you invisible to others.
 "KINDRES" "KIN"
 
   In the year 26 when Old Thalos was still in the makings, a plague
-spread death across lands, killing millions.  The world smelled of
+spread death across the lands, killing millions.  The world smelled of
 rotted flesh, as the evil hordes came to fight over the few remaining
 cities.  From this evil turmoil arose a new species, unlike any other to
 have walked the lands: the vampire.  They multiplied quickly and soon
@@ -6632,7 +6631,7 @@ with vampires, and the ones that did were made into slaves.
 
   The gods were not blind to this new race of vampires.  In fact,
 Alstran, Ruler of the Heavens was infuriated.  He was disgusted at the
-boastful egos and demonic ways of the vampires and cast a curse upon
+boastful egos and demonic ways of the vampires and cast a curse upon the
 entire race.  From that day forward all vampires faced certain death
 when caught in the rays of the sun.  Vampires across the lands were
 devastated; their ashes decorated the landscape.  Many took to caves and
@@ -6739,12 +6738,12 @@ time the lodge grew and became known by outsiders as Haven - a place
 where any, no matter their race, intelligence, size, or religion may
 come to learn and share what they knew to willing listeners.
 
-  Over time the three realized that they could help others to learn 
-and teach these ideals they now lived by.  The three then charged one of
+  Over time the three realized that they could help others to learn and
+teach these ideals they now lived by.  The three then charged one of
 their first visitors, a young elf who had joined many clans in a vain
-attempt to find his place in life, to care for Haven and it's many
+attempt to find his place in life, to care for Haven and its many
 inhabitants, fore he understood the values of might, brains and wisdom
-well.  He understood and lived by the ideals the three had started.  
+well.  He understood and lived by the ideals the three had started. 
 With the elf in place overseeing their creation, the three set out to
 different corners of Pancea to spread their wisdom to the world.
 
