@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/01/14 18:49:59 $
-*  $Revision: 1.47 $
+*  $Author: smith $
+*  $Date: 2001/04/22 08:07:57 $
+*  $Revision: 1.48 $
 ************************************************************************* */
 
 #include "config.h"
@@ -275,8 +275,9 @@ public:
 	/*
 	 *  set savings throws, etc, if going into a mob
 	 */
-	mob->damnodice=1;
-	mob->damsizedice=2;
+// saving damnodice and damsize dice -> negative BHD when you return
+//	mob->damnodice=1;
+//	mob->damsizedice=2;
 	mob->armor=default_ac(mob);
 	mob->hitroll=mob->damroll=0;
 	mob->apply_saving_throw[0]=0;
