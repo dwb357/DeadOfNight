@@ -1,18 +1,110 @@
+#MOBILES
+#30400
+shop keep~
+Handy~
+There is a gnarly looking dwarf sitting behind a counter.
+~
+Here stand a filthy looking dwarf with an inordinant amound of scars all
+over his face. He snarls at you and asks if you plan on buying anything.
+~
+66 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 2
+7 7 4 0 1051648 0
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#OBJECTS
+#30400
+black hand charter~
+a charter~
+A black book with a hand insignia lies here.
+~
+use~
+12 0 0 0
+0 0 0 0
+5 1 1
+P
+book
+#30401
+board bh~
+a bulletin board~
+Several notes are pinned on to the wall here.
+~
+use~
+24 512 1 0
+0 0 0 0
+9 0 0
+P
+board
+P
+board -guild=7 -remove=6 -read=1 -write=1
+#30402
+money keeper~
+ATM machine~
+A money keeper stands behind some stone devices with the label, ATM.
+~
+use~
+0 512 1 0
+0 0 0 0
+900000 0 0
+P
+atm_machine
+#30403
+earring bh~
+an earring~
+A black skeletal hand earring.
+~
+use~
+11 0 262144 0
+0 0 0 0
+1 10000 10000
+E
+black hand earring~
+~
+L
+15
+#30404
+card black hand~
+a card~
+A card with a wrinkled black hand on it lies here.
+~
+use~
+12 268435456 0 0
+0 0 0 0
+1 6000 6000
+#30405
+scroll recall~
+A scroll of recall~
+A scroll of recall lies on the ground.
+~
+use~
+2 0 0 0
+20 42 0 0
+1 3000 0
+L
+1
 #ROOMS
 #30400
 A small alcove~
-You emerge from the water and surface in a small underground pond. As you
-step out of the water and take a look around you see that you are in a
-small alcove with a strange glow that lights the room just barely enough
-to make your way around. You notice a small pile of rocks in the corner,
-but other then that the room is pretty empty and apparently the only way
-out of here is through the water.
+There are pallets with boxes on them all over this room.  Some people
+slip into the shadows behind them.  It would seem that most of the items
+in this room aren't here legally.
 ~
 0 520 0
 D5
 ~
+black door~
+11 0 30401
+D4
 ~
-11 1 30401
+~
+0 0 1841
 S
 #30401
 A small passageway~
@@ -27,8 +119,8 @@ D1
 0 0 30402
 D4
 ~
-~
-0 0 30400
+black door~
+11 0 30400
 S
 #30402
 A small passageway~
@@ -257,113 +349,35 @@ D4
 ~
 0 0 30413
 S
-#MOBILES
-#30400
-the box-man~
-Handy~
-There is a gnarly looking dwarf sitting behind a counter.
+#LAYOUT
+30400 1 100 100 167 165
+30401 1 254 112 325 190
+30402 1 252 313 327 396
+30403 1 258 510 321 578
+30404 1 258 654 321 719
+30405 1 386 652 436 718
+30406 1 495 422 560 488
+30407 1 372 409 445 487
+30408 1 376 282 448 361
+30409 1 493 287 561 371
+30410 1 265 757 315 807
+30411 1 398 773 448 823
+30412 1 135 756 185 806
+30413 1 267 908 317 958
+30414 1 367 923 417 973
 ~
-Here stand a filthy looking dwarf with an inordinant amound of scars all
-over his face. He snarls at you and asks if you plan on buying anything.
-~
-66 0 0 A 4
-50 -29 -29 50d8+1721 5d8+28
--1 0 0 2
-7 7 4 0 1051648 0
-P
-shop_keeper
-S
-
-~
-F
-
-~
-#OBJECTS
-#30400
-charter black hand faq~
-the charter of the Black Hand~
-A scroll bound with a thick black ribbon is here.
-~
-a charter of the Black Hand~
-12 0 1 0
-0 0 0 0
-5 1 1
-P
-book
-#30401
-scroll recall~
-A scroll of recall~
-A scroll of recall lies on the ground.
-~
-a scroll of recall~
-2 0 1 0
-20 42 0 0
-1 3000 0
-L
-1
-#30402
-board bh~
-a bulletin board~
-Several notes are pinned on to the wall here.
-~
-use~
-24 512 0 0
-0 0 0 0
-1000 0 0
-P
-board
-P
-board -guild=7 -remove=6 -read=1 -write=1
-#30403
-earring bh~
-an earring~
-An earring with a wrinkled hand lies here.
-~
-use~
-11 0 262145 0
-0 0 0 0
-1 10000 10000
-E
-black hand earring~
-~
-L
-15
-#30404
-atm bh~
-A piggy bank~
-A piggy bank lies here on the ground.
-~
-use~
-0 0 0 0
-0 0 0 0
-10000 0 0
-P
-atm_machine
-#ZONE
-#1000
-Black Hand Hall~
-30499 30 2
-* AUTHOR: Dalamar
-M 0 30400 1 30409    the box-man (shop keeper)
-G 1 30401 999           Scroll of Recall
-G 2 30403 999           black hand earring
-X 0	30402	 30405	       remove board
-O 0 30402 10 30405    The board
-O 0 30404 1 30407    ATM
-L 0 30403 999           black hand earring limit
-S
 #SHOPS
 #30400
-999
-999
+100
+100
+100
 0
 0
-0
-1
-1
+1.5
+0.4
 2
 11
-0
+12
 0
 0
 %s You can't sell what you ain't got.~
@@ -379,23 +393,28 @@ S
 0
 30409
 8
-20
+8
 0
 0
-#LAYOUT
-1000 1 100 100 167 165
-1001 1 254 112 325 190
-1002 1 252 313 327 396
-1003 1 258 510 321 578
-1004 1 258 654 321 719
-1005 1 386 652 436 718
-1006 1 495 422 560 488
-1007 1 372 409 445 487
-1008 1 376 282 448 361
-1009 1 493 287 561 371
-1010 1 265 757 315 807
-1011 1 398 773 448 823
-1012 1 135 756 185 806
-1013 1 267 908 317 958
-1014 1 367 923 417 973
-~
+#ZONE
+#30400
+Clan_Black_Hand~
+30499 30 2
+* AUTHOR: Dalamar
+M 0     30400     1     30409    shop keeper
+G 1     30405     100          Scroll of Recall
+G 2     30403     100          black hand earring
+G 3     30404     100          Black hand calling card
+X 0     30400     30400          remove charter
+D 0     30401     5     1    close door up
+D 0     30400     6     4    door secret down
+D 0     30400     6     1    close door down
+D 0     30401     5     4    door secret up
+X 0     30401     30405          remove board
+O 0     30401     1     30405    The board
+L 0     30401     1          board load limit
+O 0     30402     1     30407    ATM
+L 0     30403     999          black hand earring limit
+L 0     30404     100          calling card limit
+L 0     30405     100          Scroll Load Limit
+S
