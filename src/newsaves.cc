@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/07/16 00:43:11 $
-*  $Revision: 1.13 $
+*  $Date: 1998/07/16 01:33:08 $
+*  $Revision: 1.14 $
  */
 
 #include "config.h"
@@ -41,7 +41,8 @@ int NewSkillSave(struct char_data* ch, struct char_data* vic,
 	chance += 5. * (GET_MAX_LEVEL(ch) - GET_MAX_LEVEL(vic));
 
     if(skillNo)
-	chance = chance * ch->skills[skillNo].learned / 100.;
+	chance = chance * (double) ch->skills[skillNo].learned / 100.;
+
     chance = bound(1., 100. - chance, 90.);
     
     tries = 1;

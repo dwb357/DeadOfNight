@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/16 03:32:21 $
-*  $Revision: 1.95 $
+*  $Date: 1998/07/17 00:29:00 $
+*  $Revision: 1.96 $
 ************************************************************************* */
 
 #include "config.h"
@@ -777,7 +777,7 @@ void spell_identify(byte level, struct char_data *ch, int type,
 	break;
 
     case ITEM_WEAPON :
-	print_ch(ch, "Damage: %s for %ldd%ld ", 
+	print_ch(ch, "Damage: %s for %ldd%ld\n\r", 
 		 attack_hit_text[obj->value[3]].plural,
 		 obj->value[1], obj->value[2]);
 	break;

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/16 05:38:54 $
-*  $Revision: 1.23 $
+*  $Date: 1998/07/17 00:29:03 $
+*  $Revision: 1.24 $
 */
 #include "config.h"
 
@@ -603,21 +603,25 @@ void do_disarm(struct char_data *ch, char *argument, int cmd)
     WAIT_STATE(ch, 4);
 }
 
-void do_joust(struct char_data *ch, char *argument, int cmd)
+void do_charge(char_data *ch, char *argument, int cmd)
 {
     int range, dir;
     char_data* targ;
+    obj_data* wielded;
+    int w_type;
 
-    if(!can_do(ch, SKILL_JOUST, false))
+    if(!can_do(ch, SKILL_CHARGE, false))
 	return;
 
     if(!MOUNTED(ch))
     {
-	send_to_char("You must be mounted to joust.\n\r", ch);
+	send_to_char("You must be mounted to charge.\n\r", ch);
 	return;
     }
 
-    if(Getw_type(ch->equipment[WEAR_ONHAND]) != WEAPON_SPEAR)
+    wielded = ch->equipment[WEAR_ONHAND];
+    w_type = Getw_type(wielded);
+    if(w_type != TYPE_SPEAR)
     {
 	send_to_char("You need a spear or lance for this.\n\r", ch);
 	return;
@@ -635,6 +639,133 @@ void do_joust(struct char_data *ch, char *argument, int cmd)
 	return;
     }
 
+    if(check_peaceful(targ, ""))
+    {
+	send_to_char("It's too peaceful and serene there.\n\r", ch);
+	return;
+    }
 
+    if(targ->attackers > 0)
+    {
+	send_to_char("There's not enough room around them.\n\r", ch);
+	return;
+    }
+
+    WAIT_STATE(ch, 4);
+
+    // move into the target room
+    {
+	int was_in = ch->in_room;
+
+	if(!RawMove(ch, dir))
+	    return;
+
+	int now_in = ch->in_room;
+
+	char_from_room(ch);
+	char_to_room(ch, was_in);
+
+	act("$n charges $T.", 
+	    TRUE, ch, NULL, (void*) dirs[dir], TO_ROOM);
+	print_ch(ch, "You charge %s.\n", dirs[dir]);
+
+	char_from_room(ch);
+	char_to_room(ch, now_in);
+
+	do_look(ch, "", 0);
+
+	char buf[80];
+	sprintf(buf, "$n charges $N from the %s.", dirs[rev_dir[dir]]);
+	act(buf, TRUE, ch, NULL, targ, TO_ROOM);
+
+	sprintf(buf, "$n charges you from the %s.", dirs[rev_dir[dir]]);
+	act(buf, TRUE, ch, NULL, targ, TO_VICT);
+    }
+
+    // see if they manage to make the charge and stay on the horse
+    {
+	int chance = max(ch->skills[SKILL_RIDE].learned *
+			 ch->skills[SKILL_CHARGE].learned, 9500);
+
+	if(number(1, 10000) >= chance)
+	{
+	    act("$n is thrown from their mount.",
+		TRUE, ch, NULL, NULL, TO_ROOM);
+	    send_to_char("You are dismounted in your charge.\n\r", ch);
+
+	    Dismount(ch, ch->mounted_on, POSITION_SITTING);
+	    WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+	    return;
+	}
+    }
+
+    bool hit = false;
+    CHARACTER tid = targ->Ident();
+
+    // see if they hit the target...
+    {
+	int thaco = CalcThaco(ch, wielded);
+
+	StartFight(ch, targ, 0, false);
+	
+	if(HitOrMiss(ch, targ, thaco) > 1)
+	{
+	    int dam = GetWeaponDam(ch, targ, wielded, w_type);
+	    if(dam >= 0)
+	    {
+		int mult = (GET_LEVEL(ch, WARRIOR_LEVEL_IND) - 20) / 10;
+		dam *= mult;
+
+		HitVictim(ch, targ, dam, SKILL_CHARGE, w_type, wielded);
+
+		hit = true;
+	    }
+	}
+    }
+
+    // deal with a miss
+    if(!hit)
+    {
+	int was_in = ch->in_room;
+
+	MissVictim(ch, targ, SKILL_CHARGE, w_type, wielded);
+
+	if(RawMove(ch, dir))	// move to next room if possible
+	{
+	    int now_in = ch->in_room;
+
+	    char_from_room(ch);
+	    char_to_room(ch, was_in);
+
+	    act("$n charges $T.", 
+		TRUE, ch, NULL, (void*) dirs[dir], TO_ROOM);
+	    print_ch(ch, "Your momentum carries you %s.\n", dirs[dir]);
+
+	    char_from_room(ch);
+	    char_to_room(ch, now_in);
+
+	    do_look(ch, "", 0);
+
+	    act("$n charges in from the $T.",
+		TRUE, ch, NULL, (void*) dirs[rev_dir[dir]], TO_ROOM);
+
+	    set_charging(targ, ch, dir);
+	    WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+	}
+
+	WAIT_STATE(ch, PULSE_VIOLENCE * 1);
+    }
+
+    // or a hit
+    else if(targ && GET_POS(targ) > POSITION_STUNNED)
+    {
+	act("$n is knocked off their feet.",
+	    TRUE, targ, NULL, NULL, TO_ROOM);
+	send_to_char("You are knocked on your keister.\n\r", targ);
+
+	targ->position = POSITION_SITTING;
+	WAIT_STATE(targ, PULSE_VIOLENCE);
+    }
 }
+
 

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/16 03:32:20 $
-*  $Revision: 1.140 $
+*  $Date: 1998/07/17 00:28:58 $
+*  $Revision: 1.141 $
 */
 
 #include "config.h"
@@ -1449,7 +1449,7 @@ void dam_message(int dam, struct char_data *ch, struct char_data *victim,
     };	
     struct dam_weapon_type *ptr;
 
-    w_type -= TYPE_HIT;		/* Change to base of table with text */
+    w_type -= FIRST_WEAPON_DAMAGE; /* Change to base of table with text */
     wield = ch->equipment[WEAR_ONHAND];
 
     if(dam == 0)
@@ -1772,7 +1772,8 @@ void DamageMessages( struct char_data *ch, struct char_data *v, int dam,
     if(attacktype == 0)
 	attacktype = TYPE_HIT;
     
-    if ((attacktype >= TYPE_HIT) && (attacktype <= TYPE_RANGEWEAPON)) 
+    if ((attacktype >= FIRST_WEAPON_DAMAGE) &&
+	(attacktype <= LAST_WEAPON_DAMAGE)) 
     {
 	dam_message(dam, ch, v, attacktype);
 	if (ch->equipment[WEAR_ONHAND])

@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/06/20 02:23:39 $
-*  $Revision: 1.61 $
+*  $Date: 1998/07/17 00:28:54 $
+*  $Revision: 1.62 $
  */
 
 #include "config.h"
@@ -261,7 +261,7 @@ struct command_info cmd_list[] = {
   { "reply", 189, WHILE_RESTING | whMounted | whFighting, do_tell, 0, 0 },
   { "snarl", 190, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "prank", 191, WHILE_RESTING | whMounted, do_action, 0, 0 },
-  { "joust", 192, whMounted, do_joust, 0, 0 },
+  { "charge", 192, whStanding | whMounted, do_charge, 0, 0 },
   { "set", 193, WHILE_DEAD, do_mortal_set, 0, 0 },
   { "oset", 194, WHILE_DEAD, do_mortal_set, 1, GCMD_OSET },
   { "think", 195, WHILE_DEAD, do_comm, 1, GCMD_BASIC },
@@ -464,7 +464,7 @@ struct command_info cmd_list[] = {
   { "bless", 392, WHILE_STANDING | whMounted, do_blessing, 1, 0 },
   { "hrescue", 393, WHILE_STANDING | whFighting, do_heroic_rescue, 1, 0 },
   { "mount", 394, WHILE_STANDING, do_mount, 1, 0 },
-  { "dismount", 395, WHILE_STANDING | whMounted, do_mount, 1, 0 },
+  { "dismount", 395, WHILE_STANDING | whMounted | whFighting, do_mount, 1, 0 },
   { "ride", 396, WHILE_STANDING, do_mount, 1, 0 },
   { "doorbash", 397, WHILE_STANDING, do_doorbash, 1, 0 },
   { "auth", 398, WHILE_DEAD, do_auth, 1, GCMD_BASIC },

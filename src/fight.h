@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/16 03:32:20 $
-*  $Revision: 1.10 $
+*  $Date: 1998/07/17 00:28:59 $
+*  $Revision: 1.11 $
 */
 
 int MissileDamage(struct char_data *ch, struct char_data *victim,
@@ -59,6 +59,15 @@ bool IsPiercing(struct obj_data* weapon);
 bool IsPiercing(int dam_type);
 
 extern char PeacefulFlag;
+
+int HitOrMiss(struct char_data *ch, struct char_data *victim, int calc_thaco);
+int CalcThaco(struct char_data *ch, struct obj_data* wpn);
+int GetWeaponDam(struct char_data *ch, struct char_data *v, 
+		 struct obj_data *wielded, int w_type);
+void HitVictim(struct char_data *ch, struct char_data *v, int dam, 
+	       int type, int w_type, struct obj_data* w);
+void MissVictim(struct char_data *ch, struct char_data *v, int type,
+	       int w_type, struct obj_data* w);
 
 #endif
 

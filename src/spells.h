@@ -3,8 +3,8 @@
 *  Usage : Spells                                                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/16 06:40:48 $
-*  $Revision: 1.16 $
+*  $Date: 1998/07/17 00:29:03 $
+*  $Revision: 1.17 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -239,7 +239,7 @@
 // warrior skills added 7/16/98
 #define SKILL_FORGE		     206
 #define SKILL_REPAIR		     207
-#define SKILL_JOUST		     208
+#define SKILL_CHARGE		     208
 
 #define MAX_SKILLS		     300
 
@@ -256,24 +256,25 @@
 
 
 #define FIRST_WEAPON_DAMAGE	     330
-#define TYPE_HIT                     (FIRST_WEAPON_DAMAGE + 0)
-#define TYPE_BLUDGEON                (FIRST_WEAPON_DAMAGE + 1)
-#define TYPE_PIERCE                  (FIRST_WEAPON_DAMAGE + 2)
+#define TYPE_SMITE                   (FIRST_WEAPON_DAMAGE + 0)
+#define TYPE_STAB                    (FIRST_WEAPON_DAMAGE + 1)
+#define TYPE_WHIP                    (FIRST_WEAPON_DAMAGE + 2)
 #define TYPE_SLASH                   (FIRST_WEAPON_DAMAGE + 3)
-#define TYPE_WHIP                    (FIRST_WEAPON_DAMAGE + 4)
-#define TYPE_CLAW                    (FIRST_WEAPON_DAMAGE + 5)
-#define TYPE_BITE                    (FIRST_WEAPON_DAMAGE + 6)
-#define TYPE_STING                   (FIRST_WEAPON_DAMAGE + 7)
-#define TYPE_CRUSH                   (FIRST_WEAPON_DAMAGE + 8)
-#define TYPE_CLEAVE                  (FIRST_WEAPON_DAMAGE + 9)
-#define TYPE_STAB                    (FIRST_WEAPON_DAMAGE + 10)
-#define TYPE_SMASH                   (FIRST_WEAPON_DAMAGE + 11)
-#define TYPE_SMITE                   (FIRST_WEAPON_DAMAGE + 12)
-#define TYPE_RANGEWEAPON             (FIRST_WEAPON_DAMAGE + 13)
-#define TYPE_SPEAR		     (FIRST_WEAPON_DAMAGE + 14)
-#define TYPE_SUFFERING               (FIRST_WEAPON_DAMAGE + 15)
-#define TYPE_MELEE		     (FIRST_WEAPON_DAMAGE + 16)
-#define LAST_WEAPON_DAMAGE	     (TYPE_MELEE)
+#define TYPE_SMASH                   (FIRST_WEAPON_DAMAGE + 4)
+#define TYPE_CLEAVE                  (FIRST_WEAPON_DAMAGE + 5)
+#define TYPE_CRUSH                   (FIRST_WEAPON_DAMAGE + 6)
+#define TYPE_BLUDGEON                (FIRST_WEAPON_DAMAGE + 7)
+#define TYPE_CLAW                    (FIRST_WEAPON_DAMAGE + 8)
+#define TYPE_BITE                    (FIRST_WEAPON_DAMAGE + 9)
+#define TYPE_STING                   (FIRST_WEAPON_DAMAGE + 10)
+#define TYPE_PIERCE                  (FIRST_WEAPON_DAMAGE + 11)
+#define TYPE_RANGEWEAPON             (FIRST_WEAPON_DAMAGE + 12)
+#define TYPE_SPEAR		     (FIRST_WEAPON_DAMAGE + 13)
+#define TYPE_HIT                     (FIRST_WEAPON_DAMAGE + 14)
+#define LAST_WEAPON_DAMAGE	     (TYPE_HIT)
+
+#define TYPE_SUFFERING               350
+#define TYPE_MELEE		     351
 
 /* More anything but spells and weapontypes can be insterted here! */
 

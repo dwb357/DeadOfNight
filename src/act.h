@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/20 02:23:38 $
-*  $Revision: 1.28 $
+*  $Date: 1998/07/17 00:28:51 $
+*  $Revision: 1.29 $
 */
 
 int shifter_form_test(int position);
@@ -50,6 +50,7 @@ ADD_COMMAND(camouflage);
 ADD_COMMAND(canibalize);
 ADD_COMMAND(cast);
 ADD_COMMAND(chameleon);
+ADD_COMMAND(charge);
 ADD_COMMAND(circle);
 ADD_COMMAND(clan);
 ADD_COMMAND(clans);
@@ -137,7 +138,6 @@ ADD_COMMAND(inventory);
 ADD_COMMAND(invis);
 ADD_COMMAND(invisibility);
 ADD_COMMAND(invoke);
-ADD_COMMAND(joust);
 ADD_COMMAND(judge);
 ADD_COMMAND(junk);
 ADD_COMMAND(kick);
@@ -323,6 +323,7 @@ void name_to_drinkcon(struct obj_data* obj);
 void weight_change_object(struct obj_data* obj, int weight);
 
 int ValidMove( struct char_data *ch, int cmd);
+int RawMove(struct char_data *ch, int dir);
 void throw_weapon(struct obj_data *o, int dir, struct char_data *targ, 
                   struct char_data *ch, int att_type);
 void list_char_in_room(struct char_data *list, struct char_data *ch);

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/02 03:33:10 $
-*  $Revision: 1.26 $
+*  $Date: 1998/03/03 23:59:10 $
+*  $Revision: 1.27 $
 */
 
 #include "config.h"
@@ -579,4 +579,7 @@ void game_loop(int s)
     }
     ring_log(0, "bottom of loop\n");
 }
+
+
+
 
