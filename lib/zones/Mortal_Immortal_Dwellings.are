@@ -22,14 +22,14 @@ F
 #365
 sady cat~
 Sady~
-Sady lays here, purring contentedly.
+Sady lies here, purring contentedly.
 ~
 Through partially open eyes Sady gazes at you intently, trying to figure
-out whether your friend or foe.  If your her friend and she likes you,
-she will rub against you and purr happily.  Lets hope she likes you.  If
+out whether your friend or foe.  If you’re her friend and she likes you,
+she will rub against you and purr happily.  Let’s hope she likes you.  If
 not... oh boy, I think you might be feeling a bit of pain soon...  You
 glance down at her very small paws with the sharpened claws hidden within
-and shiver nervously...  Guess its her choice though.  Let's hope she
+and shiver nervously...  Guess it’s her choice though.  Let's hope she
 likes you! 
 ~
 66 0 0 A 0
@@ -84,9 +84,9 @@ F
 #368
 song bird~
 a song bird~
-A beautifully colored song bird flys around here.
+A beautifully colored song bird flies around here.
 ~
-Beautfiully colored and with a gorgeous singing voice, this little bird
+Beautifully colored and with a gorgeous singing voice, this little bird
 sings with all its heart.
 ~
 2 2048 0 A 4
@@ -116,6 +116,44 @@ P
 snake
 P
 generic_warrior
+S
+
+~
+F
+
+~
+#390
+spaht gargoyle~
+Spaht~
+A small, red-colored stone gargoyle fans its stone wings by the fire.
+~
+This tiny gargoyle has a short, cobby body and a flat face, and its stone
+body is carved to resemble long fur.  In fact, it looks a little like a
+Persian cat, except for the wings.
+~
+2 1074594338 0 A 9
+100 -20 -20 127d8+11550 13d8+69
+-1 0 0 35
+7 7 4 0 278008 0
+S
+
+~
+F
+
+~
+#391
+luhsi gargoyle~
+Luhsi~
+A small, sand-and-black colored stone gargoyle chews on a piece of wood.
+~
+This tiny gargoyle is made of sand colored stone, except for its squashed
+face, ears and wings which are black as onyx.  Except for the wings, it
+sort of resembles a pug dog.
+~
+2 1074596352 0 A 9
+110 -20 -20 127d8+11550 13d8+69
+-1 0 0 35
+7 7 5 0 16248 0
 S
 
 ~
@@ -177,7 +215,7 @@ board
 #370
 rose flower~
 a red rose~
-A red rose with a lovely fragrence grows here.
+A red rose with a lovely fragrance grows here.
 ~
 use~
 12 16 16385 0
@@ -227,7 +265,7 @@ S
 #358
 The Pangaea Construction Company~
   You walk into a hectic room with builders and builder apprentices
-scurrying hither and tither.  They are busy building new areas for the
+scurrying hither and thither.  They are busy building new areas for the
 world.  Off to one corner you see piles and piles of blueprints and maps.
 ~
 0 2812 0
@@ -273,7 +311,7 @@ S
 #363
 The Lounge~
   You've entered a cozy lounge with a nice leather sofa and matching
-recliners.  There's a solid  oak coffee table to put your feet up on and
+recliners.  There's a solid oak coffee table to put your feet up on and
 a large message board labeled "For Builder Exchange".
 ~
 0 524924 0
@@ -287,9 +325,9 @@ Lord Calibos and Lady Katelynn's Office~
   You enter the office of Lord Calibos and Lady Katelynn.  It's a place
 of comfortable elegance.  A colorful prayer rug has been placed in front
 of a mahogany desk that is shared by them.  On both sides of the desk are
-comfortable  dark green leather chairs.  On the top of the desk is a 
+comfortable dark green leather chairs.  On the top of the desk is a 
 picture of Calibos and Kate smiling happily at each other.  There is a
-bobby pin, gold letter opener and miscellaneous  papers they have been
+bobby pin, gold letter opener and miscellaneous papers they have been
 working on in a neat stack on the corner of the desk.  Also on the desk
 is a bright red heart from Calibos to Kate with a simple inscription on
 it "To the light of my life, I love you."  In a corner is a bird cage
@@ -348,7 +386,7 @@ of glass.  The room is white with a wood parquet floor.  There are
 several comfortable wicker chairs scattered around the room, most of
 which are in a semi-circle facing the doors.  The room has a small
 chandelier, but it is seldom used as sunlight floods in through the doors
-and lights it with a cheerful glow.  There are some rubber plant between
+and lights it with a cheerful glow.  There are some rubber plants between
 the two doors, their broad leaves creating interesting interplays of
 shadows on the floor.  The large window opposite the door to the office
 is framed in a climbing rose bush.  The roses are a delicate shell pink
@@ -370,10 +408,10 @@ Sensi's Room~
 pungent odor of sulfur and brimstone.  Your ears ring with the anguished
 cries of the eternally damned.  Approaching closer to his desk, you see
 it is the source of the cries.  Its very substance is made up of the
-howling  and tortured  souls of the lost.  Your eyes scan across the
+howling and tortured souls of the lost.  Your eyes scan across the
 walls and see blood-caked weapons, implements of pain and torture, and
 ancient tomes of the darkest of magic.  Against one wall a trophy cabinet
-is filled with various shriveled and decaying  mortal heads.  You gasp in
+is filled with various shriveled and decaying mortal heads.  You gasp in
 astonishment and wonder if that one could be yours........
 ~
 0 545360 0
@@ -443,7 +481,7 @@ exhalations are the first this room has seen in far too long.  Peering
 through the dust cloud you have created, you realize the dim shapes could
 be people.  Coming closer to the forms you see that these have been made
 to wait for a bit too long.  Mummified corpses stare emptily across the
-room.  You follow the gaze of the empty eyesockets and see a desk well
+room.  You follow the gaze of the empty eye sockets and see a desk well
 hidden from casual view by the dust and cobwebs.
 ~
 0 1624 0
@@ -588,9 +626,9 @@ await your challenge.
 S
 #386
 Banzai's Cloud Seven~
-  Six portals line a transluscent dome, faintly tinted green, that floats
+  Six portals line a translucent dome, faintly tinted green, which floats
 high in the upper atmosphere of Pancea.  You feel a deep sense of
-whatever it is you were already feeling.  Don't make me spoonfeed you.
+whatever it is you were already feeling.  Don't make me spoon-feed you.
 ~
 0 82508 0
 D0
@@ -659,9 +697,9 @@ S
 #389
 Under an Open Pavilion~
   Yards of fuscia silk stretch above you, shielding this area from sun
-and rain while jem-colored ribbons flutter at the four support poles. 
+and rain while gem-colored ribbons flutter at the four support poles. 
 Beneath your feet lie mats of fresh, bright straw, but most of the floor
-is covered with cushions... cusions of every shape, every size, and every
+is covered with cushions... cushions of every shape, every size, and every
 shade of pink, purple, blue, orange, and yellow visible to the mortal
 eye.  In the far corner of the tent stand a small desk and chair, both
 with delicate, spindly legs, and near you is a stone basin filled with
@@ -698,39 +736,171 @@ D5
 ~
 0 0 3815
 S
+#391
+Kyara's Library~
+  You find yourself in a dark room, richly furnished.  The only lighting
+is from a large fireplace in the center of the southern wall, which casts
+flickering light throughout the room.  A beautifully patterned oriental
+rug covers most of the hardwood floor, leading up to a carved mahogany
+desk behind which rests the only chair in the room.  By the side of the
+desk on the western wall is a door, standing open.  Bookshelves, filled
+with ancient volumes, line most of the remining walls, save one corner
+where a large, black marble scrying pool rests on a wrought-iron stand. 
+Above the fireplace a blackened steel greatsword is hung, and on the
+mantle rests a strange helm.
+~
+0 1084012 0
+D2
+
+~
+~
+8 0 29000
+D5
+
+~
+~
+8 0 3814
+E
+bookshelves shelf shelves volumes~
+  The bookshelves are filled with books, tomes, journals, scrolls and
+various pieces of loose paper and parchment.
+~
+E
+paper papers~
+  You glance at one of the papers and see it is a map of Pangaea, drawn
+in more detail than any map you have before seen.  Notes in red ink - or
+could it be blood? - are scribbled into various parts of the margins.
+~
+E
+scroll scrolls~
+  You look at one of the scrolls, which is rolled and bound with a black
+silken thread.  The only word visible on it is 'Clans'.
+~
+E
+journal journals~
+  One of the jornals bears the title, "Pangaea and its Inhabitants", and
+is signed by Mairi of Whitecrest.
+~
+E
+tome tomes~
+  This tome is ancient and nearly falling apart from overuse, but you can
+make out the title - "Thee Booke of Wordes", by N. Webster.
+~
+E
+book books ~
+  There are so many different books that it seems impossible that anyone
+could have read them all.  One large tome seems extremely well-used
+though.
+~
+E
+stand iron wrought~
+  The wrought-iron stand is molded into the shape of three caryatid,
+whose hands reach upward to hold the black marble bowl of the scrying
+pool.
+~
+E
+caryatid caryatids~
+  These caryatids are statues of women whose task is balancing the marble
+pool on the tips of their outstretched fingers.  As you examine the three
+caryatids more closely, you notice they seem to be the same woman...
+except for one has the pointed ears of an elf, and the second the sharp
+fangs of a vampire.  The third caryatid appears to be human.
+~
+E
+fireplace~
+  The mantle around the fireplaces seems to have been carved from a solid
+piece of ebony.  It is tall as a man, and half again that in width, and
+the depth of the mantle is an arms-length at the least.  There is a helm
+resting on the top of the mantle, and a raging fire burning within the
+fireplace.
+~
+E
+helm skull~
+  The helm appears to have been made from the skull of a demon, its horns
+curling up and inward in a way that would obscure most of the wearer's
+face.
+~
+E
+mantle~
+  On the mantle there is a helm of some sort - or perhaps it is a skull? 
+It is certainly unlike most armor available in the lands.
+~
+E
+rug oriental carpet~
+  The rug is woven with an intricate pattern, in rich shades of blue,
+green, red, gold and white.  It is so immaculate that one might guess it
+had recently been replaced.
+~
+E
+desk~
+  The desk is a work of art, its top resting upon the backs of two carved
+mahogany lions that make up the feet and sides.  Its highly polished
+surface is bare save for a silver goblet, a single blank piece of paper,
+a fountain pen and an inkwell.
+~
+E
+inkwell ink~
+  The inkwell contains some sort of dark red liquid.  Hopefully it is
+ink.
+~
+E
+pen fountain~
+  The nib of the fountain pen is stained dark red with what is hopefully
+ink.  It looks well-used.
+~
+E
+pool scrying~
+  The pool is filled with black water, and a fine mist covers its
+surface.  As you continue to watch, the mist clears and within the water
+words begin to form.
+~
+E
+words word~
+  "This pool is for the use of Kyara e'Leonis.  You are not her.  Go
+away!"
+~
+E
+lion lions~
+  As you look at the lion, its eyes narrow and it bares its teeth
+menacingly at you.
+~
+E
+chair leather~
+  The chair behind the desk is covered in soft, brown leather and looks
+extremely comfortable.  Too bad it isn't for you!
+~
+E
+goblet silver~
+  The goblet is wrought of beaten silver, and engraved upon it is the
+stylized letter K.
+~
+S
 #LAYOUT
-357 1 250 500 300 550
-358 1 300 500 350 550
-359 1 100 500 150 550
-360 1 500 500 550 550
-361 1 550 500 600 550
-363 1 500 700 550 750
-364 1 600 500 650 550
-365 1 650 500 700 550
-366 1 850 500 900 550
-367 1 650 300 700 350
-368 1 900 300 950 350
-369 1 900 100 950 150
-370 1 950 100 1000 150
-371 1 1000 100 1050 150
-372 1 1050 100 1100 150
-373 1 1050 300 1100 350
-374 1 1100 100 1150 150
-375 1 1350 100 1400 150
-376 1 1400 100 1450 150
-377 1 1600 100 1650 150
-378 1 1650 100 1700 150
-379 1 1300 100 1350 150
-380 1 1100 300 1150 350
-381 1 900 100 950 150
-382 1 1700 100 1750 150
-383 1 1700 300 1750 350
-384 1 1500 100 1550 150
-385 1 1750 100 1800 150
-386 1 1800 100 1850 150
-387 1 1850 100 1900 150
-388 1 1900 100 1950 150
-389 1 1950 100 2000 150
+357 1 250 300 300 350
+358 1 300 300 350 350
+359 1 100 300 150 350
+360 1 500 300 550 350
+363 1 500 500 550 550
+365 1 550 300 600 350
+366 1 750 300 800 350
+367 1 550 100 600 150
+370 1 800 100 850 150
+372 1 850 100 900 150
+373 1 850 300 900 350
+375 1 900 100 950 150
+376 1 950 100 1000 150
+377 1 1150 100 1200 150
+378 1 1200 100 1250 150
+382 1 1250 100 1300 150
+383 1 1250 300 1300 350
+384 1 1050 100 1100 150
+385 1 1300 100 1350 150
+386 1 1350 100 1400 150
+387 1 1400 100 1450 150
+388 1 1450 100 1500 150
+389 1 1500 100 1550 150
+390 1 1550 100 1600 150
+391 1 1600 100 1650 150
 ~
 #ZONE
 #200
@@ -762,4 +932,7 @@ O 0     371     20     382    notes board
 L 0     366     999          Candy cane
 L 0     361     99          god's rose
 M 0     389     1     389    pet snake Penthesilea
+M 0     390     1     391    pet gargoyle Spaht
+M 0     391     1     391    pet gargoyle Luhsi
 S
+

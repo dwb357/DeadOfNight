@@ -26,8 +26,8 @@ Aphrodite~
 Aphrodite, the goddess of love, is standing here.
 ~
 This is the most beautiful woman you have ever seen.  She is wearing a
-very close fitting dress, as as you look into her eyes you fill like
-melting like a lump of butter.
+very close fitting dress, as you look into her eyes you feel like melting
+like a lump of butter.
 ~
 2 33554560 1000 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -45,7 +45,7 @@ Hera~
 Hera, the wife of Zeus, is standing here.
 ~
 This is one mean woman.  You better hope that she is not in a bad mood,
-otherwise she could really do some damage.  She his lines in her face
+otherwise she could really do some damage.  She his lines on her face
 that remind you of the stress Zeus places on her.
 ~
 34 33554560 0 A 2
@@ -65,7 +65,7 @@ Apollo, god of the sun, is standing here.
 ~
 Apollo is wearing only a pair of white shorts.  He wears a crown made on
 fire and he is holding a whistle in his left hand.  His eyes glow fiery
-red and and you can see flames coming from his mouth.
+red and you can see flames coming from his mouth.
 ~
 2 33554560 0 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -251,7 +251,7 @@ A
 #6606
 key god~
 a key~
-The Key of the Gods is here.
+The key of the gods is here.
 ~
 ~
 18 0 1 0
@@ -275,12 +275,12 @@ L
 #ROOMS
 #6600
 Ascent to Mt Olympus~
-  The rocky path slowly disappears from sigh at you enter a huge bank
-of fog.  You stop for a minute and peer down the huge mountain in
-which you have been climbing.  The fog bank which you ignored, seems
-to be the clouds over Graecia.  What a sight!  You can see the entire
-lands of Graecia at your feet.  The trail continues to spiral upwards
-to a massive gate, and the trail disappears into the clouds below. 
+  The rocky path slowly disappears from sight as you enter a huge bank of
+fog.  Looking down the huge mountain, you see a bank of fog bank beneath
+you, which seems to be the clouds over Graecia.  What a sight!  You can
+see the entire lands of Graecia at your feet.  The trail continues to
+spiral upwards to a massive gate, and the trail disappears into the
+clouds below.
 ~
 13780 0 4
 D4
@@ -293,12 +293,12 @@ D5
 0 -1 6312
 S
 #6601
-Gateway of the gods~
+Gateway of the Gods~
   You have arrived at the summit of Mount Olympus.  You are standing
-outside of the gates to the home of the Graecian gods.  A huge
-glowing gate has been left open, tempting you to enter the home of
-the gods. You can see a courtyard beyond the gates, and a small path
-descends Mount Olympus to the lands of Graecia. 
+outside of the gates to the home of the Graecian gods.  A huge, glowing
+gate has been left open, tempting you to enter the home of the gods.  You
+can see a courtyard beyond the gates, and a small path descends Mount
+Olympus to the lands of Graecia.
 ~
 13780 0 4
 D1
@@ -311,14 +311,14 @@ D5
 0 -1 6600
 S
 #6602
-Courtyard of the gods~
-  You are on a crystal path leading through the garden of the gods.
-The temperature is comfortable, and the plants are the most exotic
-you have ever seen.  There are various flowers growing gems of all
-sorts.  The air is fresh and has the scent of spring.  There is also
-wildlife of all kinds here, enjoying the weather and beautiful garden.
-The crystal path continues to the north and south.  There is a small
-chamber to the east, and the gateway to the gods is to the west. 
+Courtyard of the Gods~
+  You are on a crystal path leading through the garden of the gods.  The
+temperature is comfortable, and the plants are the most exotic you have
+ever seen.  There are various flowers growing gems of all sorts.  The air
+is fresh and has the scent of spring.  There is also wildlife of all
+kinds here, enjoying the weather and beautiful garden. The crystal path
+continues to the north and south.  There is a small chamber to the east,
+and the gateway to the gods is to the west.
 ~
 13780 8 0
 D0
@@ -339,14 +339,14 @@ D3
 0 -1 6601
 S
 #6603
-Courtyard of the gods~
-  You are on a crystal path leading through the garden of the gods.
-The temperature is comfortable, and the plants are the most exotic
-you have ever seen.  There are various flowers growing gems of all
-sorts.  The air is fresh and has the scent of spring.  There is also
-wildlife of all kinds here, enjoying the weather and beautiful garden.
-The crystal path continues to the east, west, and south.  There is
-a small chamber to the north. 
+Courtyard of the Gods~
+  You are on a crystal path leading through the garden of the gods.  The
+temperature is comfortable, and the plants are the most exotic you have
+ever seen.  There are various flowers growing gems of all sorts.  The air
+is fresh and has the scent of spring.  There is also wildlife of all
+kinds here, enjoying the weather and beautiful garden.  The crystal path
+continues to the east, west, and south.  There is a small chamber to the
+north.
 ~
 13780 8 0
 D0
@@ -368,14 +368,14 @@ D3
 S
 #6604
 Zeus' Throne Room~
-  You have entered the home of Zeus, ruler of all the gods in
-Graecia. The room is comfortable, but not extravagant.  The walls are
-constructed of solid electricity, and they radiate an aura of power.
-There is no ceiling and the roof opens to a cloudy sky filled with
-all the constellations.  The most interesting part of his room is
-the huge table in the center of the room.  The table is a huge mirror
-which displays the lands of Graecia.  You can see everything happening
-in Graecia with a passing glance. 
+  You have entered the home of Zeus, ruler of all the gods in Graecia.
+The room is comfortable, but not extravagant.  The walls are constructed
+of solid electricity, and they radiate an aura of power.  There is no
+ceiling and the roof opens to a cloudy sky filled with all the
+constellations.  The most interesting part of his room is the huge table
+in its center.  The table is a huge mirror which displays the lands of
+Graecia.  You can see everything happening in Graecia with a passing
+glance.
 ~
 13780 8 0
 D0
@@ -401,13 +401,12 @@ secret~
 S
 #6605
 Aphrodite's Pleasure Room~
-  This is the chamber of Aphrodite, the Graecian goddess of love
-and beauty.  Her room is furnished with mirror-like walls, ceiling,
-and floor.  There are hundreds, perhaps thousands, of flowers here,
-one of each type has taken root in the mirror floor.  There are also
-urns neatly stacked along the northern wall.  An erotic aroma issues
-from tiny holes holes in the urns, and your body tingles as the aroma
-penetrates your senses. 
+  This is the chamber of Aphrodite, the Graecian goddess of love and
+beauty.  Her room is furnished with mirror-like walls, ceiling, and
+floor.  There are hundreds, perhaps thousands, of flowers here - one of
+each type has taken root in the mirror floor.  There are also urns neatly
+stacked along the northern wall.  An erotic aroma issues from tiny holes
+in the urns, and your body tingles as the aroma penetrates your senses.
 ~
 13780 8 0
 D2
@@ -416,14 +415,14 @@ D2
 0 -1 6603
 S
 #6606
-Courtyard of the gods~
-  You are on a crystal path leading through the garden of the gods.
-The temperature is comfortable, and the plants are the most exotic
-you have ever seen.  There are various flowers growing gems of all
-sorts.  The air is fresh and has the scent of spring.  There is also
-wildlife of all kinds here, enjoying the weather and beautiful garden.
-The crystal path continues to the east and west.  There are small
-chambers to the north and south. 
+Courtyard of the Gods~
+  You are on a crystal path leading through the garden of the gods.  The
+temperature is comfortable, and the plants are the most exotic you have
+ever seen.  There are various flowers growing gems of all sorts.  The air
+is fresh and has the scent of spring.  There is also wildlife of all
+kinds here, enjoying the weather and beautiful garden.  The crystal path
+continues to the east and west.  There are small chambers to the north
+and south.
 ~
 13780 8 0
 D0
@@ -445,15 +444,12 @@ D3
 S
 #6607
 Hera's Vengeance Room~
-  This is the room of Hera, wife of Zeus.  There seem to be no walls
-in this room, only open scenes of several events.  All of them are
-focussed on beautiful women.  In each of the scenes, the woman is being
-carefully trailed and watched by a shadowy figure.  Another scene
-catches your eye and it suddenly glows red.  Hera immediately looks
-at the scene and begins to tremble with anger.  The scene depicts Zeus
-and a young woman talking by a beautiful pond.  Suddenly Hera screams,
-turns towards you and looks as if she is going to take vengeance on
-YOU! 
+  This is the room of Hera, wife of Zeus.  There seem to be no walls in
+this room, only open scenes of several events.  All of them are focused
+on beautiful women.  In each of the scenes, the woman is being carefully
+trailed and watched by a shadowy figure.  Another scene catches your eye
+and it suddenly glows red.  The scene depicts Zeus and a young woman
+talking by a beautiful pond.
 ~
 13780 8 0
 D2
@@ -462,14 +458,14 @@ D2
 0 -1 6606
 S
 #6608
-Courtyard of the gods~
-  You are on a crystal path leading through the garden of the gods.
-The temperature is comfortable, and the plants are the most exotic
-you have ever seen.  There are various flowers growing gems of all
-sorts.  The air is fresh and has the scent of spring.  There is also
-wildlife of all kinds here, enjoying the weather and beautiful garden.
-The crystal path continues to the north, south and west.  There is
-a small room to the east. 
+Courtyard of the Gods~
+  You are on a crystal path leading through the garden of the gods.  The
+temperature is comfortable, and the plants are the most exotic you have
+ever seen.  There are various flowers growing gems of all sorts.  The air
+is fresh and has the scent of spring.  There is also wildlife of all
+kinds here, enjoying the weather and beautiful garden. The crystal path
+continues to the north, south and west.  There is a small room to the
+east.
 ~
 13780 8 0
 D0
@@ -491,12 +487,12 @@ D3
 S
 #6609
 The Sun Room~
-  This room is as bright as the sun on a clear day.  Heat radiates
-from the fiery hot walls and ceiling.  The walls are glowing bright
-and occasionally you can see flames burst from the walls.  There is
-a fiery hot chariot here.  The wheels are made from fire and the seat
-looks hotter than flaming coals.  The horses are made form pure fire,
-and are awaiting the orders of their master, Apollo the Sun god. 
+  This room is as bright as the sun on a clear day.  Heat radiates from
+the fiery hot walls and ceiling.  The walls are glowing bright and
+occasionally you can see flames burst from them.  There is a fiery hot
+chariot here.  The wheels are made from fire and the seat looks hotter
+than flaming coals.  The horses are formed from pure fire, and are
+awaiting the orders of their master, Apollo the sun god.
 ~
 13780 8 0
 D3
@@ -505,14 +501,14 @@ D3
 0 -1 6608
 S
 #6610
-Courtyard of the gods~
-  You are on a crystal path leading through the garden of the gods.
-The temperature is comfortable, and the plants are the most exotic
-you have ever seen.  There are various flowers growing gems of all
-sorts.  The air is fresh and has the scent of spring.  There is also
-wildlife of all kinds here, enjoying the weather and beautiful garden.
-The crystal path continues to the north and south.  There are small
-chambers to the east and west. 
+Courtyard of the Gods~
+  You are on a crystal path leading through the garden of the gods.  The
+temperature is comfortable, and the plants are the most exotic you have
+ever seen.  There are various flowers growing gems of all sorts.  The air
+is fresh and has the scent of spring.  There is also wildlife of all
+kinds here, enjoying the weather and beautiful garden. The crystal path
+continues to the north and south.  There are small chambers to the east
+and west.
 ~
 13780 8 0
 D0
@@ -533,15 +529,13 @@ D3
 0 -1 6604
 S
 #6611
-Dionysus's Vinyards~
-  You have entered a huge clearing in a massive vineyard.  There must
-by thousands of grape trees here, in perfect form.  There is a
-huge grape press that is carefully monitored by a group of slaves.
-To your right you hear singing, and you see nymphs crushing grapes
-and making wine. The wine is then poured in huge kegs which flow into
-a huge basin in the middle of the chamber.  Sitting on the edge of
-the basin is Dionysus the Graecian god of wine.  He nods and gets
-another glass from the basin. 
+Dionysus's Vineyards~
+  You have entered a huge clearing in a massive vineyard.  There must be
+thousands of grape trees here, in perfect form.  There is a huge grape
+press that is carefully monitored by a group of slaves.  To your right
+you hear singing, and you see nymphs crushing grapes and making wine.
+The wine is then poured in huge kegs that flow into a huge basin in the
+middle of the chamber.
 ~
 13780 8 0
 D3
@@ -550,14 +544,14 @@ D3
 0 -1 6610
 S
 #6612
-Courtyard of the gods~
-  You are on a crystal path leading through the garden of the gods.
-The temperature is comfortable, and the plants are the most exotic
-you have ever seen.  There are various flowers growing gems of all
-sorts.  The air is fresh and has the scent of spring.  There is also
-wildlife of all kinds here, enjoying the weather and beautiful garden.
-The crystal path continues to the north east, and west.  There is a
-small chamber to the south. 
+Courtyard of the Gods~
+  You are on a crystal path leading through the garden of the gods.  The
+temperature is comfortable, and the plants are the most exotic you have
+ever seen.  There are various flowers growing gems of all sorts.  The air
+is fresh and has the scent of spring.  There is also wildlife of all
+kinds here, enjoying the weather and beautiful garden. The crystal path
+continues to the northeast, and west.  There is a small chamber to the
+south.
 ~
 13780 8 0
 D0
@@ -580,12 +574,12 @@ S
 #6613
 Ares' Battlefield~
   You have arrived at the scene of a huge battle.  There are four
-different armies, one on each side, battling here.  The Graecian
-army is slowly creating havoc on the battlefield under the careful
-guidance of Ares.  There are thousands of corpses here, and the
-trumpets from all four armies are sounding.  You can see hundreds of
-tattered banners scattered throughout the battlefield.  They remind
-you of the thousands that have died here. 
+different armies, one on each side, battling here.  The Graecian army is
+slowly creating havoc on the battlefield under the careful guidance of
+Ares.  There are thousands of corpses here, and the trumpets from all
+four armies are sounding.  You can see hundreds of tattered banners
+scattered throughout the battlefield.  They remind you of the thousands
+that have died here.
 ~
 13780 8 0
 D0
@@ -594,14 +588,14 @@ D0
 0 -1 6612
 S
 #6614
-Courtyard of the gods~
-  You are on a crystal path leading through the garden of the gods.
-The temperature is comfortable, and the plants are the most exotic
-you have ever seen.  There are various flowers growing gems of all
-sorts.  The air is fresh and has the scent of spring.  There is also
-wildlife of all kinds here, enjoying the weather and beautiful garden.
-The crystal path continues to the east and west.  There are small
-chambers to the north and south. 
+Courtyard of the Gods~
+  You are on a crystal path leading through the garden of the gods.  The
+temperature is comfortable, and the plants are the most exotic you have
+ever seen.  There are various flowers growing gems of all sorts.  The air
+is fresh and has the scent of spring.  There is also wildlife of all
+kinds here, enjoying the weather and beautiful garden. The crystal path
+continues to the east and west.  There are small chambers to the north
+and south.
 ~
 13780 8 0
 D0
@@ -623,11 +617,11 @@ D3
 S
 #6615
 Athena's Shrine~
-  You have entered the humble shrine of Athena, goddess of wisdom.
-The room is completely bare except for a stone altar in the middle
-of the room.  The walls are made of stone as well as the ceiling and
-floor.  On the altar rests a laurel wreath woven from living leaves.
-The wreath begins to glow as you enter the room. 
+  You have entered the humble shrine of Athena, goddess of wisdom.  The
+room is completely bare except for a stone altar in the middle of the
+room.  The walls are made of stone as well as the ceiling and floor.  On
+the altar rests a laurel wreath woven from living leaves.  The wreath
+begins to glow as you enter the room.
 ~
 13780 8 0
 D0
@@ -636,14 +630,14 @@ D0
 0 -1 6614
 S
 #6616
-Courtyard of the gods~
-  You are on a crystal path leading through the garden of the gods.
-The temperature is comfortable, and the plants are the most exotic
-you have ever seen.  There are various flowers growing gems of all
-sorts.  The air is fresh and has the scent of spring.  There is also
-wildlife of all kinds here, enjoying the weather and beautiful garden.
-The crystal path continues to the north, south, and east.  There is
-a small chamber to the west. 
+Courtyard of the Gods~
+  You are on a crystal path leading through the garden of the gods.  The
+temperature is comfortable, and the plants are the most exotic you have
+ever seen.  There are various flowers growing gems of all sorts.  The air
+is fresh and has the scent of spring.  There is also wildlife of all
+kinds here, enjoying the weather and beautiful garden. The crystal path
+continues to the north, south, and east.  There is a small chamber to the
+west.
 ~
 13780 8 0
 D0
@@ -665,13 +659,11 @@ D3
 S
 #6617
 Hermes' Casino~
-  You have entered a dark and mysterious room.  There are several
-figures crowded around hundreds of tables.  You can barely see the
-tables, by the constant sound of jingling coins reminds you that
-large transactions are present.  Occasionally, you hear a shout and
-see a shadowy figure leave a table in a hurry.  You also see a blur
-in the room, moving quickly towards you.  The blur transforms into
-a teenager which you recognize as Hermes, the god of gamblers. 
+  You have entered a dark and mysterious room.  There are several figures
+crowded around hundreds of tables.  You can barely see the tables, but
+the constant sound of jingling coins reminds you that large transactions
+are present.  Occasionally, you hear a shout and see a shadowy figure
+leave a table in a hurry.
 ~
 13780 8 0
 D1
@@ -682,9 +674,9 @@ S
 #6618
 Treasure Room~
   You have entered the treasure room of the Graecian gods.  There are
-many items scattered throughout the room, but you have the feeling
-that you are being watched.  You decide that is would be a good idea
-if you left in a hurry. 
+many items scattered throughout the room, but you have the feeling that
+you are being watched.  Perhaps it would be a good idea if you left - in
+a hurry!
 ~
 13780 8 0
 D4
@@ -736,3 +728,7 @@ E 1     6607     0     8
 D 0     6604     5     2
 D 0     6618     4     2
 S
+
+
+
+
