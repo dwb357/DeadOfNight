@@ -9,43 +9,6 @@ Changes as of 6/05/97
 2)  New guilds, BlOoDMaGeS, T.H.U.G.S.
 3)  Expanded the Carnival.
 
-Changes as of 5/13/97
-1)  Changes to remove curse
-2)  Changes to order command
-3)  Stones are universally wearable.
-4)  New guilds ZHA, Natural Order, and Diablos.
-
-Changes as of 5/8/97
-1)  Put a bank in pangaea.
-
-Changes as of 5/1/97
-1)  Split group into group and ungroup.  Added group all, ungroup all.
-2)  Several bugs with druid "tree" fixed.
-3)  Made all daggers and knives "hold"able.
-
-Changes as of 1/1/97
-1)  create water can now be cast to fill an existing drink container.
-2)  The web pages have been massively revamped.  Take a look at them
-    and give me any appropriate feedback.  http://dead.greenwing.com.
-3)  Clans are in.  Check the news for more info.  Currently there 3
-    paths, Chaos Order, Mystics, and Solarians.
-4)  Rent is back on limited items.
-
-Changes as of 11/20/96
-1)  Clan system is in now.  Help "clan" or "aclan" for an idea
-    of what that involves from our end.  From your end... define
-    your clan as you will, then talk to Thrytis or I about making
-    it real.  Currently there are 2 paths, Chaos Order and Solarians.
-2)  "self" and "me" work in place of your name in many commands
-3)  Temple square has been embued with special healing powers.
-4)  How light and darkness are dealt with has been massively changed.
-    Glowing items can now light up a room.
-5)  You can now only hold one item in each of your hands.  This means
-    you can't hold weapons, shields, lights, and helt object all at
-    the same time.
-6)  shifters are now variants of warriors instead of mages.  Makes
-    more sense given their lack of spells...
-
 New Commands:
 aclan      - adminster clan
 clan       - clan channel
@@ -53,10 +16,6 @@ chpwd      - change password
 describe   - change your description
 diagnose   - check your opponents condition
 reply      - tell to the last person to tell to you
-
-New Skills:
-consecrate - ban undead from a room
-lastrite   - properly lay a soul to rest
 
 Mailing List:
 Dead of Night has a mailing list for people with input into our future
