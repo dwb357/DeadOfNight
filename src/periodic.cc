@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:10 $
-*  $Revision: 1.58 $
+*  $Date: 1999/06/06 23:14:55 $
+*  $Revision: 1.59 $
 */
 
 #include "config.h"
@@ -114,24 +114,22 @@ int hit_gain(struct char_data *ch)
     int sender=0;
     struct room_data* rp;
   
-    if(IS_NPC(ch) && !IS_SET(ch->mob_act, ACT_SHIFTER)) {
+    if(FIGHTING(ch))
+	return 0;
+
+    if(IS_NPC(ch))
+    {
 	/* based on mob levels now bh */
-	if (IS_AFFECTED(ch, AFF_CHARM))
-	    gain = number(3,6);	/* mobs dont super heal while charmed */
-	else if (IS_SET(ch->mob_act, ACT_POLYSELF))
-	    gain = number(3,6);
-	else
-	{
-	    gain = GET_MAX_LEVEL(ch) / 10;
-	    gain = 2 * gain * gain;
-	}
-    } else {
-    
-	if(FIGHTING(ch)) {
-	    gain = 0;
-	} else {
-	    gain = graf(age(ch).year, 2,5,10,18,6,4,2);
-	}
+	gain = GET_MAX_LEVEL(ch) / 10;
+
+	/* non-charmed, non-polies heal FAST */
+	if(!IS_AFFECTED(ch, AFF_CHARM) &&
+	   !IS_SET(ch->mob_act, ACT_POLYSELF))
+	    gain *= 2 * gain;
+    }
+    else
+    {
+	gain = graf(age(ch).year, 2,5,10,18,6,4,2);
     
 	/* Class/Level calculations */
     
@@ -168,6 +166,7 @@ int hit_gain(struct char_data *ch)
 
     if((rp = real_roomp(ch->in_room)) && IS_SET(rp->room_flags, HOSPITAL))
 	gain *= 4;
+
     if (wilderness(ch)) {
 	if(HasClass(ch,CLASS_DRUID)) {
 	    gain = gain * 3 / 2;
@@ -184,7 +183,7 @@ int hit_gain(struct char_data *ch)
 
     if(IS_AFFECTED(ch, AFF_REGENERATE))
     {
-	if(IS_NPC(ch))
+	if(!IS_PC(ch))
 	    gain *= max(2, GET_CON(ch) / 4);
 	else
 	    gain *= 2;
