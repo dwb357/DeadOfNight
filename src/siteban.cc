@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:49:39 $
-*  $Revision: 1.22 $
+*  $Date: 2000/10/18 04:18:56 $
+*  $Revision: 1.22.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -483,3 +483,15 @@ bool BanCheck(struct descriptor_data* desc, CheckBans check)
 
     return !SiteBan::allow(check, site, desc->character);
 }
+
+void add_ban(bool allow, const char* site, const char* name, int trust, const char* comment)
+{
+    // skip over the name portion if specified
+    const char* ptr = strchr(site, '@');
+    if(0 != ptr)
+	site = ptr + 1;
+
+    SiteBan::add(new SiteBan(allow, site, name, trust, comment));
+    SiteBan::write();
+}
+	
