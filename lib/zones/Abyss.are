@@ -290,6 +290,8 @@ A
 40 2
 A
 26 2
+L
+40
 #5502
 cloak dark blue pile silk~
 a pile of blue silk~
@@ -301,6 +303,8 @@ A pile of dark blue silk lies here, rustling slightly.
 5 35000 20000
 A
 26 4
+L
+30
 #5503
 silver sleeves~
 a pair of silver sleeves~
@@ -314,17 +318,21 @@ A
 1 1
 A
 26 8
+L
+42
 #5504
 rune covered belt~
 a Rune Covered Belt~
 An ornate looking belt lies here.
 ~
 ~
-9 1 2049 73
+9 33554433 2049 73
 12 12 0 0
 5 120000 50000
 A
 25 -5
+L
+50
 #5505
 helm dragons~
 the helm of the dragons~
@@ -333,11 +341,13 @@ A strange helm lies here.
 ~
 9 33554433 17 73
 15 15 0 0
-7 800000 52000
+7 80000 52000
 A
 40 1
 A
 18 1
+L
+30
 #5506
 rune breast plate~
 a rune covered breast plate~
@@ -352,8 +362,7 @@ A
 #5507
 silver shield~
 a silver shield~
-A Sturdy looking shield of silver rests against a nearby wall, gleaming
-brightly.
+A Sturdy looking shield of silver rests against a nearby wall.
 ~
 ~
 9 33554432 513 73
@@ -367,7 +376,7 @@ a black and silver cloak~
 A Black and silver Cloak lies crumpled in a corner.
 ~
 ~
-9 33554432 5 0
+9 33554560 5 0
 15 15 0 0
 5 154000 52000
 A
@@ -378,7 +387,7 @@ a pair of metallic leg plates~
 A pair of leg plates formed of some metallic substance lie in pile.
 ~
 ~
-9 0 33 73
+9 33554432 33 73
 20 20 0 0
 8 48000 28000
 A
@@ -456,7 +465,7 @@ a flaming two handed sword~
 An finely crafted two handed sword lies here engulfed in flamed.
 ~
 ~
-5 33554432 8193 0
+5 570425344 8193 0
 0 4 5 3
 20 110000 67000
 A
@@ -506,7 +515,7 @@ a jewelled dagger~
 A small dagger, encrusted with jewels lies here.
 ~
 ~
-5 64 24577 67109012
+5 33554496 24577 67109012
 0 3 8 11
 5 100000 25000
 A
@@ -517,7 +526,7 @@ a small medallion~
 A small medallion lies here among the dirt.
 ~
 ~
-9 0 5 0
+9 33554432 5 0
 10 10 0 0
 5 30000 24000
 A

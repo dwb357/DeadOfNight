@@ -389,7 +389,7 @@ a comet's tail~
 A long, slender whip lies here.
 ~
 ~
-5 33554499 8193 67108864
+5 67 8193 67108864
 0 3 4 2
 9 90000 20000
 A
@@ -480,7 +480,7 @@ the mask of Gemini~
 A sinister mask woven of shadow is barely visible.
 ~
 ~
-9 65 17 2214592950
+9 33554497 17 2214592950
 10 10 0 0
 3 10000 5000
 A
@@ -622,7 +622,7 @@ some leggings from Pisces~
 Leggings flayed from the corpse of Pisces lie here, unworn.
 ~
 ~
-9 81 33 16777216
+9 33554513 33 16777216
 4 4 0 0
 10 10000 5000
 A
@@ -633,7 +633,7 @@ an inscribed copper ring~
 a ring of copper has been left on the floor.
 ~
 ~
-9 71 3 1090519424
+9 33554503 3 1090519424
 25 25 0 0
 3 20000 50000
 A
@@ -652,7 +652,7 @@ cepheus's sceptre of might~
 A sceptre lies here.
 ~
 ~
-1 99 81921 67108864
+1 33554531 81921 67108864
 0 0 -1 0
 4 20000 10000
 A

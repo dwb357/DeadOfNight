@@ -98,14 +98,14 @@ willy cook chef carnival~
 Willy the cook~
 Willy the cook is sweating profusely as he cooks his greasy foods.
 ~
-Willy the cook is slapping together an unknown substance.  You notice
-him drop a meat patty on the ground.  He dusts it off, throws it on the
+Willy the cook is slapping together an unknown substance.  You notice him
+drop a meat patty on the ground.  He dusts it off, throws it on the
 grill, coughs up a lung, and starts cooking furiously.
 ~
 2 0 0 L 1
 8 13 14 52 1d1+5
 1600 3000
-7 7 1
+7 7 4 16 0 0
 Willy the cook says "Feed it to you! Feed it to you! YUM! YUM!"
 ~
 You hear the sound of grease frying nearby.
@@ -446,8 +446,7 @@ The horse doesn't look very lively.
 -1 40 400 14
 7 7 0
 #7526
-kid thief carnival
-~
+kid thief carnival~
 a skinny kid~
 A skinny kid wanders around.
 ~
@@ -459,6 +458,12 @@ This small child sees you looking at him and quickly looks away.
 7 7 1
 P
 generic_thief
+S
+
+~
+F
+
+~
 #7527
 stallion horse carnival~
 a large stallion~
@@ -505,7 +510,13 @@ tent and asks you if you trust him with your life?
 2 0 0 A 1
 12 20 20 85 2d2+4
 1432 15000
-7 7 1
+7 7 4 32 0 2
+S
+
+~
+F
+
+~
 #7531
 knife target carnival girl woman~
 the knife throwers target~
@@ -517,7 +528,13 @@ you wonder if she's his daughter.
 2 0 0 A 2
 7 10 10 55 2d2
 400 5000
-7 7 2
+7 7 5 32 0 0
+S
+
+~
+F
+
+~
 #7532
 merchant carnival man~
 a scruffy looking merchant~

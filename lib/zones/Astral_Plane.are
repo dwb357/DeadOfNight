@@ -428,9 +428,9 @@ a transparent shield~
 A clear shield lies here.
 ~
 ~
-9 67108864 513 134217728
+9 100663296 513 134217728
 35 35 0 0
-7 118500 19250
+7 118500 49250
 A
 17 -50
 A
@@ -443,7 +443,7 @@ some jewelled splint mail~
 A suit of splint mail lies here.
 ~
 ~
-9 0 9 16777343
+9 33554432 9 16777343
 20 20 0 0
 10 34532 30000
 A
@@ -463,8 +463,6 @@ A glowing sword lies here.
 8 46500 23250
 A
 40 3
-A
-14 20
 #7356
 armor banded plate green~
 a suit of banded plate~
@@ -485,8 +483,6 @@ A green dagger lies here.
 5 268435520 24577 33554432
 0 5 5 11
 3 30500 15250
-A
-1 2
 A
 40 2
 #7358
@@ -510,7 +506,7 @@ a stone bracelet~
 A stone bracelet lies here.
 ~
 ~
-9 0 4097 16777216
+9 33554432 4097 16777216
 15 15 0 0
 3 22750 9375
 A
@@ -564,7 +560,7 @@ a dragontail whip~
 A long piece of animal hide lies here.
 ~
 ~
-5 64 8193 134218207
+5 33554496 8193 134218207
 0 3 10 2
 10 200000 50000
 A

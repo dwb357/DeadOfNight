@@ -301,6 +301,8 @@ A
 2 2
 A
 18 3
+A
+34 2
 #4055
 hat wizard~
 a wizard's hat~
@@ -313,7 +315,7 @@ A blue wizard's hat lies here.
 A
 3 3
 A
-17 -2
+12 20
 #4056
 headdress pontiff~
 a pontiff's headdress~
@@ -337,9 +339,9 @@ A black visor sits here.
 10 10 0 0
 5 20000 40000
 A
-1 1
+18 1
 A
-5 2
+19 2
 #4058
 ring blue electric~
 a blue ring~
@@ -363,7 +365,8 @@ A bit of spider-web lies here
 #4060
 sceptre iron~
 an iron sceptre~
-An iron sceptre lies on the ground.~
+An iron sceptre lies on the ground.
+~
 ~
 1 64 81921 0
 0 0 -1 0
