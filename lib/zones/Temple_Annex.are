@@ -1647,10 +1647,6 @@ Cellar~
 ladder going up, and doors to the east, and west. 
 ~
 1 9 0
-D3
-~
-~
-0 -1 170
 D4
 ~
 ~
@@ -1662,18 +1658,10 @@ Cellar~
 ladder going up, and passages to the east and west. 
 ~
 1 9 0
-D0
-~
-~
-0 -1 743
 D1
 ~
 ~
 0 -1 1348
-D3
-~
-~
-0 -1 164
 D4
 ~
 ~
@@ -1685,11 +1673,6 @@ The Secret Passageway of the High Priest~
 stairway going up, and the passage continues to the north. 
 ~
 1 9 0
-D0
-You see a long, dark passageway
-~
-~
-0 -1 163
 D4
 ~
 ~
