@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwbx $
-*  $Date: 1998/06/23 02:30:51 $
-*  $Revision: 1.17 $
+*  $Author: dwb $
+*  $Date: 1999/03/05 06:56:14 $
+*  $Revision: 1.18 $
 */
 #include "config.h"
 
@@ -455,7 +455,7 @@ int gate_proc(struct char_data* targ, struct char_data *ch,
     switch(type)
     {
     case occurIdle:
-	if(!targ->other_gate || targ->fighting)
+	if(!FindChar(targ->other_gate) || targ->fighting)
 	    destroy_gate(targ);
 	return (TRUE);
 
@@ -470,8 +470,8 @@ int gate_proc(struct char_data* targ, struct char_data *ch,
 	if (targ != get_char_room_vis(ch, buf))
 	    return (FALSE);
 
-	old_room=ch->in_room;
-	tar_room=0;
+	old_room = ch->in_room;
+	tar_room = ch->in_room;
 
 	if((other = FindChar(targ->other_gate)) != NULL &&
 	   real_roomp(other->in_room))
