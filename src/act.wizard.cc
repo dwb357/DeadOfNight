@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/10 05:39:54 $
-*  $Revision: 1.113 $
+*  $Date: 1998/01/11 00:28:31 $
+*  $Revision: 1.114 $
 ************************************************************************* */
 
 #include "config.h"
@@ -168,33 +168,6 @@ void give_reimb_items(struct char_data* ch, int level)
     for(reimb = reimbs ; reimb->level > -1 && reimb->level <= level ; reimb++)
 	if((obj = make_object(reimb->item, VIRTUAL)) != 0)
 	    obj_to_char(obj, ch);
-}
-
-void do_dir(struct char_data *ch, char *argument, int cmd)
-{
-	FILE *fp;
-	char buf[2400], tmp[1000];
-	char command[] = "ls -C ~rob/brian/lib/world";
-
-	if (!(fp = popen(command, "r"))) {
-                printf("Error with popen\n");
-                exit(3);
-        }
-	strcpy(buf, "");
-
-        do {
-                fgets(tmp, 999, fp);
-                if(!feof(fp)) {
-                        strcat(buf, tmp);
-                }
-	/* send_to_char(tmp, ch); */
-        } while (!feof(fp));
-
-	page_string(ch->desc, buf, 1);
-
-	pclose(fp);
-
-	/* send_to_char("This command isn't implemented yet\n\r", ch); */
 }
 
 void do_auth(struct char_data *ch, char *argument, int cmd)
@@ -1729,11 +1702,13 @@ void do_viewfile(struct char_data *ch, char *argument, int cmd)
       file_to_string(IDEA_FILE,bigbuf, sizeof(bigbuf));
     else if(!strcmp(namefile,"typo"))
       file_to_string(TYPO_FILE,bigbuf, sizeof(bigbuf));
-    else if(!strcmp(namefile,"motd")) {
+    else if(!strcmp(namefile,"motd")) 
+    {
       page_string(ch->desc,motd,0);
       return;
     }
-    else {
+    else 
+    {
       send_to_char("Usage:  viewfile [bug | typo | idea | motd].\n\r", ch);
       return;
     }

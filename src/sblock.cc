@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:44 $
-*  $Revision: 1.6 $
+*  $Date: 1997/09/30 01:34:04 $
+*  $Revision: 1.8 $
 */
 
 #include "config.h"
@@ -81,6 +81,12 @@ int string_block::printf(const char* fmt, ...)
 int string_block::is_empty(void)
 {
     return !cur;
+}
+
+void string_block::truncate(const char* chars)
+{
+    while(!is_empty() && strchr(chars, data[cur]))
+	cur--;
 }
 
 sstring_t* string_block::make_string(void)

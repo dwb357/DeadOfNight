@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/12/10 00:45:25 $
-*  $Revision: 1.100 $
+*  $Date: 1998/01/10 05:36:42 $
+*  $Revision: 1.101 $
  ***************************************************************************/
 
 #include "config.h"
@@ -232,131 +232,125 @@ char *find_ex_description(char *word, struct extra_descr_data *list)
 
 void show_obj_to_char(struct obj_data *object, struct char_data *ch, int mode)
 {
-    char buffer[MAX_STRING_LENGTH] = "\0";
+    string_block	sb;
   
     if ((mode == 0) && OBJ_DESC(object))
-	strcpy(buffer, OBJ_DESC(object));
+	sb.append(OBJ_DESC(object));
     else if (OBJ_SHORT(object) && ((mode == 1) || (mode == 2) ||
 				   (mode==3) || (mode == 4))) 
-	strcpy(buffer,OBJ_SHORT(object));
+	sb.append(OBJ_SHORT(object));
     else if (mode == 5) {
 	if (object->type_flag == ITEM_NOTE)  	{
 	    if (*OBJ_ACTION(object))
 	    {
-		strcpy(buffer, "There is something written upon it:\n\r\n\r");
-		strcat(buffer, OBJ_ACTION(object));
+		sb.append("There is something written upon it:\n\r\n\r");
+		sb.append(OBJ_ACTION(object));
 	    }  else {
-		strcpy(buffer, "It's blank.");
+		sb.append("It's blank.");
 	    }
 	} else if((object->type_flag != ITEM_DRINKCON)) {
-	    strcpy(buffer,"You see nothing special..");
+	    sb.append("You see nothing special..");
 	}  else  {		/* ITEM_TYPE == ITEM_DRINKCON */
-	    strcpy(buffer, "It looks like a drink container.");
+	    sb.append("It looks like a drink container.");
 	}
     }
 
-    for(char* end = buffer + strlen(buffer) - 1 ;
-	*end == '\n' || *end == '\r' ;
-	*end-- = 0)
-	;
+    sb.truncate("\n\r");
 
     if (mode != 3) { 
 	if (IS_OBJ_STAT(object,ITEM_INVISIBLE))
-	    strcat(buffer," (invisible)");
+	    sb.append(" (invisible)");
 	if(IS_AFFECTED(ch, AFF_SENSE_AURA))
 	{
 	    if (IS_SET(object->rest_flags, REST_ANTI_GOOD))
-		strcat(buffer," (dark aura)");
+		sb.append(" (dark aura)");
 	    if (IS_SET(object->rest_flags, REST_ANTI_EVIL))
-		strcat(buffer," (light aura)");
+		sb.append(" (light aura)");
 	    if (IS_OBJ_STAT(object,ITEM_MAGIC))
-		strcat(buffer," (blue aura)");
+		sb.append(" (blue aura)");
 	}
 	if (IS_OBJ_STAT(object,ITEM_GLOW))
-	    strcat(buffer," (glowing)");
+	    sb.append(" (glowing)");
 	if (IS_OBJ_STAT(object,ITEM_HUM))
-	    strcat(buffer," (humming)");
+	    sb.append(" (humming)");
 	if (object->type_flag == ITEM_ARMOR) {
 	    if (object->value[0] <
 		(object->value[1] / 4)) {
-		strcat(buffer, " (falling apart)");
+		sb.append( " (falling apart)");
 	    } else if (object->value[0] < 
 		       (object->value[1] / 3)) {
-		strcat(buffer, " (much repair)");
+		sb.append( " (much repair)");
 	    } else if (object->value[0] < 
 		       (object->value[1] / 2)) {
-		strcat(buffer, " (fair condition)");
+		sb.append( " (fair condition)");
 	    } else if  (object->value[0] < 
 			object->value[1]) {
-		strcat(buffer, " (good condition)");
+		sb.append( " (good condition)");
 	    } else {
-		strcat(buffer, " (excellent condition)");
+		sb.append( " (excellent condition)");
 	    }
 	}
     }
   
-    strcat(buffer, "\n\r");
-    page_string(ch->desc, buffer, 1);
+    sb.append( "\n\r");
+    sb.page_string(ch);
 }
 
 void show_mult_obj_to_char(struct obj_data *object, struct char_data *ch,
 			   int mode, int num)
 {
-    char buffer[MAX_STRING_LENGTH] = "\0";
-    char tmp[10] = "\0";
+    string_block	sb;
   
     if ((mode == 0) && OBJ_DESC(object))
-	strcpy(buffer,OBJ_DESC(object));
+	sb.append(OBJ_DESC(object));
     else if (OBJ_SHORT(object) && ((mode == 1) || (mode == 2) ||
 				   (mode==3) || (mode == 4))) 
-	strcpy(buffer,OBJ_SHORT(object));
+	sb.append(OBJ_SHORT(object));
     else if (mode == 5) {
 	if (object->type_flag == ITEM_NOTE)
 	{
 	    if (*OBJ_ACTION(object))
 	    {
-		strcpy(buffer, "There is something written upon it:\n\r\n\r");
-		strcat(buffer, OBJ_ACTION(object));
-		page_string(ch->desc, buffer, 1);
+		sb.append( "There is something written upon it:\n\r\n\r");
+		sb.append( OBJ_ACTION(object));
+		sb.page_string(ch);
+		sb.empty();
 	    }  else
 		act("It's blank.", FALSE, ch,0,0,TO_CHAR);
 	    return;
 	} else if((object->type_flag != ITEM_DRINKCON)) {
-	    strcpy(buffer,"You see nothing special..");
+	    sb.append("You see nothing special..");
 	}  else  {		/* ITEM_TYPE == ITEM_DRINKCON */
-	    strcpy(buffer, "It looks like a drink container.");
+	    sb.append( "It looks like a drink container.");
 	}
     }
   
-    for(char* end = buffer + strlen(buffer) - 1 ;
-	*end == '\n' || *end == '\r' ;
-	*end-- = 0)
-	;
+    sb.truncate("\n\r");
 
-    if (mode != 3) { 
+    if (mode != 3) 
+    { 
 	if (IS_OBJ_STAT(object,ITEM_INVISIBLE))
-	    strcat(buffer," (invisible)");
+	    sb.append(" (invisible)");
 	if(IS_AFFECTED(ch, AFF_SENSE_AURA))
 	{
 	    if (IS_SET(object->rest_flags, REST_ANTI_GOOD))
-		strcat(buffer," (dark aura)");
+		sb.append(" (dark aura)");
 	    if (IS_SET(object->rest_flags, REST_ANTI_EVIL))
-		strcat(buffer," (light aura)");
+		sb.append(" (light aura)");
 	    if (IS_OBJ_STAT(object,ITEM_MAGIC))
-		strcat(buffer," (blue aura)");
+		sb.append(" (blue aura)");
 	}
 	if (IS_OBJ_STAT(object,ITEM_GLOW))
-	    strcat(buffer," (glowing)");
+	    sb.append(" (glowing)");
 	if (IS_OBJ_STAT(object,ITEM_HUM))
-	    strcat(buffer," (humming)");
+	    sb.append(" (humming)");
     }
   
-    if (num>1) {
-	sprintf(tmp,"[%d]", num);
-	strcat(buffer, tmp);
-    }
-    strcat(buffer, "\n\r");
-    page_string(ch->desc, buffer, 1);
+    if (num>1)
+	sb.printf("[%d]", num);
+
+    sb.append("\n\r");
+    sb.page_string(ch);
 }
 
 void list_obj_in_room(struct obj_data *list, struct char_data *ch)
@@ -1746,7 +1740,7 @@ void do_help(struct char_data *ch, char* argument, int)
 
 void do_wizhelp(struct char_data *ch, char *argument, int cmd)
 {
-    char buf[MAX_STRING_LENGTH];
+    string_block sb;
     int no;
     struct command_info* c;
     struct char_data *vict;
@@ -1774,18 +1768,18 @@ void do_wizhelp(struct char_data *ch, char *argument, int cmd)
     else
 	vict = ch;
 
-    sprintf(buf, "The following privileged commands are available to %s:\n\r",
-	    (ch == vict) ? "you" : GET_IDENT(vict));
+    sb.printf("The following privileged commands are available to %s:\n\r",
+	      (ch == vict) ? "you" : GET_IDENT(vict));
     
     for(no = 1, c = cmd_list ; c->name ; c++)
 	if (c->godcmd && IS_SET(vict->god_cmds, c->godcmd))
 	{
-	    sprintf(buf + strlen(buf), "%-10s", c->name);
+	    sb.printf("%-10s", c->name);
 	    if (!(no++ % 7))
-		strcat(buf, "\n\r");
+		sb.append("\n\r");
 	}
-    strcat(buf, "\n\r");
-    page_string(ch->desc, buf, 1);
+    sb.append("\n\r");
+    sb.page_string(ch);
 }
 
 
@@ -1805,7 +1799,7 @@ int name_match(char *match,char *name)
  * same arguments for gods */
 void do_who(struct char_data *ch, char *argument, int cmd)
 {
-    char buf[MAX_STRING_LENGTH], bigbuf[8096];
+    string_block sb;
     int count, gods, idle, mort, levels, title, hits;
     int stats, dead, classes, zone, lcount, listed, live;
     int rname, flags, wanted;
@@ -1916,13 +1910,12 @@ void do_who(struct char_data *ch, char *argument, int cmd)
 	zone = -1;
     
     if(godwho)
-	strcpy(bigbuf, "Players [God Version -? for help]\n\r---------\n\r");
+	sb.append("Players [God Version -? for help]\n\r---------\n\r");
     else if(cmd == 234)
-	strcpy(bigbuf, "Players\n\r---------\n\r");
+	sb.append("Players\n\r---------\n\r");
     else
-	strcpy(bigbuf, 
-	       "Clan       Players\n\r"
-	       "------     ---------\n\r");
+	sb.append("Clan       Players\n\r"
+		  "------     ---------\n\r");
 
     EACH_CHARACTER(iter, person)
     {
@@ -1989,19 +1982,19 @@ void do_who(struct char_data *ch, char *argument, int cmd)
 	    
 	    roomp = real_roomp(person->in_room);
 	    if(IS_GOD(ch))
-		sprintf(buf, "%-32s - %s [%ld]\n\r",
-			name,
-			roomp ? roomp->name : "god only knows",
-			person->in_room);
+		sb.printf("%-32s - %s [%ld]\n\r",
+			  name,
+			  roomp ? roomp->name : "god only knows",
+			  person->in_room);
 	    else
-		sprintf(buf, "%-40s - %s\n\r",
-			name,
-			roomp ? roomp->name : "god only knows");
-	    strcat(bigbuf, buf);
+		sb.printf("%-40s - %s\n\r",
+			  name,
+			  roomp ? roomp->name : "god only knows");
 	}
 	else if(!godwho)
 	{
-	    char *ptr = buf;
+	    char buf[MAX_STRING_LENGTH];
+
 	    CGuild* guild = CGuild::FindGuild(player);
 	    
 	    sprintf(buf, "%-10.10s %s %s",
@@ -2009,9 +2002,8 @@ void do_who(struct char_data *ch, char *argument, int cmd)
 		    GET_NAME(player),
 		    ss_data(player->title));
 
-	    if(strlen(buf) > 70) {
+	    if(strlen(buf) > 70)
 		strcpy(buf + 67, "...");
-	    }
 
 	    if(IS_GOD(ch) && person->invis_level > 0)
 	    {
@@ -2041,98 +2033,73 @@ void do_who(struct char_data *ch, char *argument, int cmd)
 		buf[76] = 0;
 
             strcat(buf, "\n\r");     
-	    strcat(bigbuf, buf);
+	    sb.append(buf);
 	}
 	else
 	{
 	    if(rname)
-	    {
-		sprintf(buf, "%-14s ", GET_REAL_NAME(person));
-		strcat(bigbuf, buf);
-	    }
+		sb.printf("%-14s ", GET_REAL_NAME(person));
 	    else
-	    {
-		sprintf(buf, "%-14s ", GET_NAME(player));
-		strcat(bigbuf, buf);
-	    }
+		sb.printf("%-14s ", GET_NAME(player));
 	    
 	    if(idle)
-	    {
-		sprintf(buf, "Idle: %3d ", person->timer);
-		strcat(bigbuf, buf);
-	    }
+		sb.printf("Idle: %3d ", person->timer);
+
 	    if(levels)
-	    {
-		sprintf(buf,"Level:[%2d/%2d/%2d/%2d/%2d/%2d/%2d/%2d/%2d] ",
-			person->level[0],person->level[1],
-			person->level[2],person->level[3],
-			person->level[4],person->level[5],
-			person->level[6],person->level[7],
-                        person->level[8]);
-		strcat(bigbuf, buf);
-	    }
+		sb.printf("Level:[%2d/%2d/%2d/%2d/%2d/%2d/%2d/%2d/%2d] ",
+			  person->level[0],person->level[1],
+			  person->level[2],person->level[3],
+			  person->level[4],person->level[5],
+			  person->level[6],person->level[7],
+			  person->level[8]);
+
 	    if(hits)
-	    {
-		sprintf(buf,"Hit:[%3d] Mana:[%3d] Move:[%3d] ",
-			GET_HIT(person),GET_MANA(person),GET_MOVE(person));
-		strcat(bigbuf, buf);
-	    }
+		sb.printf("Hit:[%3d] Mana:[%3d] Move:[%3d] ",
+			  GET_HIT(person),GET_MANA(person),GET_MOVE(person));
+
 	    if(stats)
-	    {
-		sprintf(buf,"[S:%2d I:%2d W:%2d C:%2d D:%2d] ",
-			GET_STR(person),GET_INT(person),GET_WIS(person),
-			GET_CON(person),GET_DEX(person));
-		strcat(bigbuf, buf);
-	    }
+		sb.printf("[S:%2d I:%2d W:%2d C:%2d D:%2d] ",
+			  GET_STR(person),GET_INT(person),GET_WIS(person),
+			  GET_CON(person),GET_DEX(person));
+
 	    if(title)
-	    {
-		sprintf(buf," %s",ss_data(player->title));
-		strcat(bigbuf, buf);
-	    }
+		sb.printf(" %s",ss_data(player->title));
+
 	    if(flags)
 	    {
 		if(player->invis_level > 0)
-		{
-		    sprintf(buf,"(I: %d) ", player->invis_level);
-		    strcat(bigbuf, buf);
-		}
+		    sb.printf("(I: %d) ", player->invis_level);
+
 		if(IS_AFK(player))
-		    strcat(bigbuf, "(AFK) ");
+		    sb.append("(AFK) ");
 		if(IS_WRITING(player))
-		    strcat(bigbuf, "(WRITING) ");
+		    sb.append("(WRITING) ");
 	    }
-	    strcat(bigbuf, "\n\r");
+
+	    sb.append("\n\r");
 	}
     }
     END_AITER(iter);
     
     if(!godwho)
-    {
-	sprintf(buf, "\n\rTotal visible %s: %d\n\r\n\r",
-		mort ? "players" : "heroes", listed);
-	strcat(bigbuf, buf);
-    }
+	sb.printf("\n\rTotal visible %s: %d\n\r\n\r",
+		  mort ? "players" : "heroes", listed);
     else if(listed == 0)
-    {
-	sprintf(buf, "\n\rTotal players / Link dead [%d/%d] (%2.0f%%)\n\r",
-		count,lcount,
-		count ? ((double)lcount / (double)count) * 100. : 0.);
-	strcat(bigbuf, buf);
-    }
+	sb.printf("\n\rTotal players / Link dead [%d/%d] (%2.0f%%)\n\r",
+		  count,lcount,
+		  count ? ((double)lcount / (double)count) * 100. : 0.);
     else
-    {
-	sprintf(buf, "\n\rTotal players / Link dead [%d/%d] (%2.0f%%) Number Listed: %d\n\r",
-		count,lcount,
-		count ? ((double)lcount / (double)count) * 100. : 0.,listed);
-	strcat(bigbuf, buf);
-    }
+	sb.printf("\n\rTotal players / Link dead [%d/%d] (%2.0f%%) Number Listed: %d\n\r",
+		  count,lcount,
+		  count ? ((double)lcount / (double)count) * 100. : 0.,listed);
 
-    page_string(ch->desc, bigbuf, 1);
+    sb.page_string(ch);
 }
 
 struct user_info
 {
     int		socket;
+    int		connected;
     char*	name;
     char*	host;
 };
@@ -2176,7 +2143,8 @@ void do_users(struct char_data *ch, char *argument, int)
     EACH_DESCRIPTOR(d_iter, d)
     {
 	info->socket = d->descriptor;
-	
+	info->connected = d->connected;
+
 	if (d->character && GET_REAL_NAME(d->character)){
 	    name = GET_REAL_NAME(d->character);
       
@@ -2206,14 +2174,13 @@ void do_users(struct char_data *ch, char *argument, int)
 
     info->name = NULL;
 
-    for(info = infos, line = buf + strlen(buf) ; info->name ; info++)
-    {
-	sprintf(line, "[%2d] %-16s : %s\n\r",
-		info->socket, info->name, info->host);
-	line += strlen(line);
-    }
+    string_block	sb;
+
+    for(info = infos ; info->name ; info++)
+	sb.printf("[%2d] %2d %-16s : %s\n\r",
+		  info->socket, info->connected, info->name, info->host);
     
-    page_string(ch->desc,buf,1);
+    sb.page_string(ch);
 }
 
 

@@ -548,6 +548,7 @@
 #define	CON_AUTH	4
 #define	CON_MOTD	5
 #define	CON_IMOTD	6
+#define CON_IDENTD	7
 
 /* god commands */  
 #define GCMD_CMDSET 	((uqword) 1 << 1)

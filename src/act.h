@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/01 06:40:51 $
-*  $Revision: 1.20 $
+*  $Date: 1997/05/01 22:42:03 $
+*  $Revision: 1.21 $
 */
 
 int shifter_form_test(int position);
@@ -68,7 +68,6 @@ void do_delete(struct char_data* ch, char* arg, int cmd);
 void do_describe(struct char_data* ch, char* arg, int cmd);
 void do_desecrate(struct char_data* ch, char* arg, int cmd);
 void do_diagnose(struct char_data* ch, char *arg, int cmd);
-void do_dir(struct char_data *ch, char *argument, int cmd);
 void do_disarm(struct char_data* ch, char* argument, int cmd);
 void do_dispel(struct char_data* ch, char* arg, int cmd);
 void do_display(struct char_data *ch, char *arg, int cmd);

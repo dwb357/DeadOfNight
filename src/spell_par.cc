@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:02:44 $
-*  $Revision: 1.33 $
+*  $Date: 1998/01/11 00:32:12 $
+*  $Revision: 1.34 $
  ************************************************************************* */
 
 #include "config.h"
@@ -38,6 +38,7 @@
 #include "util_mem.h"
 #include "cmdtab.h"
 #include "spell_util.h"
+#include "sblock.h"
 
 #define MANA_MU 1
 #define MANA_CL 1
@@ -520,44 +521,37 @@ char *skip_spaces(char *string)
 
 void do_myspells(struct char_data *ch, char *argument, int cmd)
 {
-    char buf[16384], temp[256];
+    string_block sb;
     struct spell_info* spell;
   
-    if (!IS_PC(ch))    {
+    if (!IS_PC(ch))    
+    {
 	send_to_char("You ain't nothin' but a hound-dog.\n\r", ch);
 	return;
     }
 
-    if (!IS_GOD(ch)) {
-	if (BestMagicClass(ch) == WARRIOR_LEVEL_IND) {
+    if (!IS_GOD(ch)) 
+    {
+	if (BestMagicClass(ch) == WARRIOR_LEVEL_IND) 
+	{
 	    send_to_char("Think you had better stick to fighting...\n\r", ch);
 	    return;
-	} else if (BestMagicClass(ch) == THIEF_LEVEL_IND) {
+	}
+	else if (BestMagicClass(ch) == THIEF_LEVEL_IND) 
+	{
 	    send_to_char("Think you should stick to robbing and killing...\n\r", ch);
 	    return;
 	}
     }
   
-    *buf=0;
-
     for (spell = spell_list ; spell->name ; spell++)
-    {
 	if (CanLearn(ch, spell) && (ch->skills[spell->number].learned > 0))
-	{
-	    sprintf(temp, "%-20s  Mana: %3d,%s\n\r",
-		    spell->name, USE_MANA(ch, spell), 
-		    how_good(ch->skills[spell->number].learned));
-	    if((strlen(temp) + strlen(buf) + 1) > sizeof(buf))
-	    {
-		send_to_char("You just know too many spells...\n\r", ch);
-		break;
-	    }
-	    strcat(buf, temp);
-	}
-    }
+	    sb.printf("%-20s  Mana: %3d,%s\n\r",
+		      spell->name, USE_MANA(ch, spell), 
+		      how_good(ch->skills[spell->number].learned));
   
-    strcat(buf, "\n\r");
-    page_string(ch->desc, buf, 1);
+    sb.append("\n\r");
+    sb.page_string(ch);
 }
 
 int CanLearn(struct char_data* ch, struct spell_info* spell)

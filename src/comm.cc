@@ -7,7 +7,7 @@
 *  violating our copyright.                                               *
 *
 *  $Author: dwb $
-*  $Date: 1997/12/11 04:06:36 $
+*  $Date: 1997/12/12 03:26:14 $
 *  $Revision: 1.31 $
 ************************************************************************* */
 
@@ -640,7 +640,7 @@ void close_socket(struct descriptor_data *d)
 	
 	    if(d->character->in_room == ROOM_WOMB)
 	    {
-		d->character->desc = 0;
+		set_descriptor(d->character, 0);
 		extract_char(d->character);
 	    }
 	    else
@@ -657,13 +657,16 @@ void close_socket(struct descriptor_data *d)
 		if(d->character->board)
 		    d->character->board->done();
 	    }
-	} else {
+	}
+	else
+	{
 	    sprintf(buf, "Losing player: %s",
 		    d->character->name ?
 		    GET_REAL_NAME(d->character) : "unnamed");
 	    slog(buf);
 	    WriteToImmort(buf, d->character->invis_level);
-	    delete d->character;
+	    set_descriptor(d->character, 0);
+	    extract_char(d->character);
 	}
     }
   

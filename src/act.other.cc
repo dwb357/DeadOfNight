@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/04 19:36:45 $
-*  $Revision: 1.47 $
+*  $Date: 1998/01/22 03:31:07 $
+*  $Revision: 1.48 $
 ************************************************************************* */
 
 #include "config.h"
@@ -584,36 +584,28 @@ void do_report(struct char_data *ch, char *argument, int cmd)
 */
 void do_commands(struct char_data *ch, char *arg, int cmd)
 {
-  char	buf[16384], tmp[32];
-  int no, i;
-  struct command_info* c;
+    string_block sb;
+    int no;
+    struct command_info* c;
 
-  if (IS_NPC(ch))
-    return;
+    if (IS_NPC(ch))
+	return;
 
-  send_to_char("The following commands are available:\n\r\n\r", ch);
-  *buf = '\0';
+    send_to_char("The following commands are available:\n\r\n\r", ch);
 
-  for(i = 0, no = 1, c = cmd_list ; c->name ; c++)
-  {
-    if ((GET_MAX_LEVEL(ch) >= c->minimum_level) && !c->godcmd) {
-      i++;
-      sprintf(tmp, "%-13s", c->name);
-      if((strlen(tmp) + strlen(buf) + 2) > sizeof(buf))
-      {
-	send_to_char("Command list to long, truncated list follows\n\r", ch);
-	break;
-      }
-      strcat(buf, tmp);
-      if (!(no % 6))
-	strcat(buf, "\n\r");
-      no++;
+    for(no = 0, c = cmd_list ; c->name ; c++)
+    {
+	if ((GET_MAX_LEVEL(ch) >= c->minimum_level) && !c->godcmd) 
+	{
+	    sb.printf("%-13s", c->name);
+	    if (!(++no % 6))
+		sb.append("\n\r");
+	}
     }
-  }
 
-  strcat(buf, "\n\r");
-  sprintf(buf + strlen(buf), "Total number of commands on system: %d\n\r", i);
-  page_string(ch->desc, buf, 1);
+    sb.append("\n\r");
+    sb.printf("Total number of commands on system: %d\n\r", no);
+    sb.page_string(ch);
 }
 
 void add_group(char_data* leader, char_data* follower)

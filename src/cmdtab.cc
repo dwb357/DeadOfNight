@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 23:25:48 $
-*  $Revision: 1.52 $
+*  $Date: 1998/01/11 23:30:50 $
+*  $Revision: 1.53 $
  */
 
 #include "config.h"
@@ -476,7 +476,7 @@ struct command_info cmd_list[] = {
   { "stats", 405, WHILE_DEAD, do_stats, 1, GCMD_DEBUG },
   { "policy", 406, WHILE_DEAD, do_policy, 0, 0 },
   { "reimb", 407, WHILE_STANDING | whMounted, do_reimburse, 1, GCMD_REIMB },
-  { "dir", 408, WHILE_DEAD, do_dir, 1, GCMD_DIR },
+/* gap */
   { "events", 409, WHILE_DEAD, do_events, 1, GCMD_DEBUG },
   { "salute", 410, WHILE_STANDING | whMounted, do_action, 0, 0 },
   { "heiney", 411, WHILE_STANDING | whMounted, do_action, 0, 0 },

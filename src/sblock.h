@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/17 03:02:19 $
-*  $Revision: 1.4 $
+*  $Date: 1997/03/26 22:13:00 $
+*  $Revision: 1.5 $
 */
 
 /* string blocks */
@@ -22,6 +22,8 @@ public:
 
     sstring_t* make_string(void);
     void empty(void);
+
+    void truncate(const char* str);
 
 private:
     int			size;
