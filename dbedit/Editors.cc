@@ -20,8 +20,6 @@ Editor::~Editor(void)
 
 int Editor::Edit(void)
 {
-    changed = 0;
-    
     cbreak();
     noecho();
 
