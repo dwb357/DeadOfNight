@@ -1908,11 +1908,15 @@ See also: TASTE, EAT
 2) Stealing from players is frowned upon.
 3) Looting Player corpses is frowned upon.
 4) Using followers to kill players will be treated the same as 1).
-5) Excessive shouting or cursing is frowned upon.
+   You are responsible for your followers, and their actions.
+5) Excessive shouting is frowned upon.
 6) Summoning aggressive mobs into town or the vicinity is frown upon.
 7) Area affect spells in town are prohibited
 8) Only one character per player logged on at one time 
    regardless of the number of other players logged on.
+9) Cursing is frowned upon.
+10) You are responsible for reading the Imm-PC noard north of the
+   Temple Antechamber in Pangaea.
 
   Punishment can be very harsh from, keeping you in hell to banning
 your site to enter the game.
@@ -2878,15 +2882,17 @@ See also: SET
 
   Most mass communications are now done by way of channels.  What this
 means to you the player is that you have more say in what
-communications you'll hear from other players.  At present there are 5
+communications you'll hear from other players.  At present there are 6
 implemented channels, more may be coming later:
 
    think     God channel we use to talk about you mere mortals behind
              your back.
    log       God channel for special messages from the system.
-   shout     You know what this is.
+   shout     If you want to send a message (in character)
+             to everyone in the game.
    auction   If you've got something for sale, use this channel.
-   rumor     If you want to shoot the bull, this is where to do it.
+   rumor     If you want to shoot the bull, (out of character) this 
+             is where to do it.
    clan      Private to your clan if you're in one.
 
 - To toggle whether or not you hear a channel just type the name of
