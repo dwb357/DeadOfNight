@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/12/10 21:04:20 $
-*  $Revision: 1.72 $
+*  $Date: 2002/12/12 13:30:47 $
+*  $Revision: 1.73 $
 */
 #include "system.h"
 
@@ -27,7 +27,6 @@
 #include "constants.h"
 #include "multiclass.h"
 #include "skills.h"
-#include "parse.h"
 #include "spell_util.h"
 #include "act.h"
 #include "magicutils.h"

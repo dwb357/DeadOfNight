@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 07:00:14 $
-*  $Revision: 1.66 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:43 $
+*  $Revision: 1.67 $
  */
 
 #include "system.h"
@@ -17,7 +17,6 @@
 #include "structs.h"
 #include "config.h"
 #include "spells.h"
-#include "parse.h"
 #include "spelltab.h"
 #include "spell_proc.h"
 #include "eng_procs.h"
