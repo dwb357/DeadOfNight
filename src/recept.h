@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1995/10/08 06:10:00 $
-*  $Revision: 1.3 $
+*  $Date: 1997/09/29 16:22:55 $
+*  $Revision: 1.3.8.1 $
 */
 
 #ifndef DB_H

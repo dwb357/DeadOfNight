@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/08/13 03:00:54 $
-*  $Revision: 1.17 $
+*  $Date: 1997/09/29 16:22:56 $
+*  $Revision: 1.13.4.3 $
 */
 #include "config.h"
 
@@ -108,15 +108,11 @@ void do_form(struct char_data *ch, char *argument, int cmd)
       obj_to_char(unequip_char(ch, i), ch);
   }
 
-  MakeAffect(ch, ch, SPELL_TYPE_SPELL,
-    SKILL_FORM, MAX(1, GET_MAX_LEVEL(ch)/10), APPLY_BHD, 0,
-    0, 2, FALSE, FALSE, FALSE, do_form, NULL);
-  MakeAffect(ch, ch, SPELL_TYPE_SPELL,
-    SKILL_FORM, MAX(1, GET_MAX_LEVEL(ch)/10), APPLY_HITNDAM, 0,
-    0, 2, TRUE, FALSE, FALSE, do_form, NULL);
-  MakeAffect(ch, ch, SPELL_TYPE_SPELL,
-    SKILL_FORM, ptr->att_type, APPLY_ATTACK_TYPE, 0,
-    0, 1, TRUE, FALSE, FALSE, do_form, NULL);
+  MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_FORM, 0, 5,
+	     APPLY_BHD, MAX(1, GET_MAX_LEVEL(ch)/10), 0,
+	     APPLY_HITNDAM, MAX(1, GET_MAX_LEVEL(ch)/10), 0,
+	     APPLY_ATTACK_TYPE, ptr->att_type, 0,
+	     APPLY_LAST);
 
   print_ch(ch, "Your arms and hands melt and shift, reforming as deadly %s!\n\r", ptr->name);
   act("$n's arms and hands melt and shift, reforming as deadly $T!",
@@ -170,9 +166,9 @@ void do_chameleon(struct char_data *ch, char *argument, int cmd)
     act("$n's skin suddenly changes colors and they fade into the walls.",
 	TRUE,ch,0,0,TO_ROOM);
 
-    MakeAffect(ch, ch, SPELL_TYPE_SPELL,
-	       SKILL_CHAMELEON, 0, 0, AFF_HIDE,
-	       0, 5, FALSE, FALSE, FALSE, do_chameleon, NULL);
+    MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_CHAMELEON, 0, 5,
+	       APPLY_NONE, 0, AFF_HIDE,
+	       APPLY_LAST);
 
     WAIT_STATE(ch, PULSE_VIOLENCE*2);
 }
@@ -511,6 +507,28 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
     return mob;
 }
 
+class shift_event : public affected_type
+{
+public:
+    shift_event(char_data* holder, char_data* caster,
+		int spell_type, word aff_type,
+		word duration, int mana_cost)
+	: affected_type(holder, caster, 
+			spell_type, aff_type,
+			duration, mana_cost,
+			APPLY_NONE, 0, 0, APPLY_LAST)
+    {
+    }
+
+    void expire(void)
+    {
+	char_data*	h = holder();
+
+	delete this;
+	do_return(h, "", 0);
+    }
+};
+
 void do_shift(struct char_data *ch, char *argument, int cmd)
 {
     struct obj_data  *corpse;
@@ -601,9 +619,10 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
     if(target)
 	ShifterTargetReaction (mob, target);
 
-    MakeAffect(mob, mob, SPELL_TYPE_SPELL,
-	       SKILL_SHIFT, 0, 0, 0,
-	       0, 10, FALSE, FALSE, FALSE, do_return, NULL);
+    shift_event* evt = new shift_event(mob, mob, 
+				       SPELL_TYPE_SPELL, SKILL_SHIFT,
+				       0, 10);
+    evt->requeue();
 
     WAIT_STATE(mob, PULSE_VIOLENCE * 3);
 }
@@ -723,9 +742,9 @@ void do_plate(struct char_data *ch, char *arg, int cmd)
       obj_to_char(unequip_char(ch, i), ch);
   }
 
-  MakeAffect(ch, ch, SPELL_TYPE_SPELL,
-    SKILL_PLATE, -25*MAX(1, (GET_MAX_LEVEL(ch)/10)), APPLY_AC, 0,
-    0, 5, FALSE, FALSE, FALSE, do_plate, NULL);
+  MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_PLATE, 0, 5,
+	     APPLY_AC, -25*MAX(1, (GET_MAX_LEVEL(ch)/10)), 0,
+	     APPLY_LAST);
 
   send_to_char("You form your skin into defensive armor plating.\n\r", ch);
   act("$n forms $s skin into defensive armor plating.",TRUE,ch,0,0,TO_ROOM);
@@ -760,9 +779,9 @@ void do_wings(struct char_data *ch, char *argument, int cmd)
   send_to_char("You form a pair of great wings and take to the air.\n\r",ch);
   act("$n forms a pair of great wings and takes to the air.",TRUE,ch,0,0,TO_ROOM);
 
-  MakeAffect(ch, ch, SPELL_TYPE_SPELL,
-    SKILL_WINGS, 0, 0, AFF_FLYING,
-    0, 2, FALSE, FALSE, FALSE, do_wings, NULL);
+  MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_WINGS, 0, 2,
+	     APPLY_NONE, 0, AFF_FLYING,
+	     APPLY_LAST);
 
   WAIT_STATE(ch, PULSE_VIOLENCE*2);
 }
@@ -792,9 +811,9 @@ void do_gills(struct char_data *ch, char *argument, int cmd)
   send_to_char("You concentrate for a moment and form gills.\n\r",ch);
   act("$n concentrates for a moment and suddenly $e forms gills.",TRUE,ch,0,0,TO_ROOM);
 
-  MakeAffect(ch, ch, SPELL_TYPE_SPELL,
-    SKILL_GILLS, 0, 0, AFF_WATERBREATH,
-    0, 2, FALSE, FALSE, FALSE, do_gills, NULL);
+  MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_GILLS, 0, 2,
+	     APPLY_NONE, 0, AFF_WATERBREATH,
+	     APPLY_LAST);
 
   WAIT_STATE(ch, PULSE_VIOLENCE*2);
 }

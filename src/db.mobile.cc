@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/08/22 06:36:36 $
-*  $Revision: 1.48 $
+*  $Date: 1997/09/29 17:14:55 $
+*  $Revision: 1.46.2.4 $
  */
 
 #include "config.h"
@@ -67,7 +67,6 @@ int mob_tick_count=0;
 /* forward declarations */
 struct char_data* read_mobile(int nr);
 struct char_data* parse_mobile(FILE* fp, int nr);
-struct char_data* clone_mobile(struct char_data* mob);
 struct char_data* create_mobile(void);
 void clone_opinion(Opinion* op);
 
@@ -483,7 +482,9 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 	 *   read in the sound string for a mobile
 	 */
 	if (letter == 'L') {
+	    ss_free(mob->sounds);
 	    mob->sounds = ss_fread(mob_f);
+	    ss_free(mob->distant_snds);
 	    mob->distant_snds = ss_fread(mob_f);
 	} else {
 	    mob->sounds = 0;
@@ -520,7 +521,7 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
     
 	GETN(cnt);
 	GETN(size);
-	mob->max_hit = number(cnt, size);
+	mob->max_hit = dice(cnt, size);
 	mob->hit = mob->max_hit;
     
 	GETN(mob->armor);
@@ -649,10 +650,12 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 	    break;
 
 	case 'S':
+	    ss_free(mob->sounds);
 	    mob->sounds = ss_fread(mob_f);
 	    break;
 	    
 	case 'F':
+	    ss_free(mob->distant_snds);
 	    mob->distant_snds = ss_fread(mob_f);
 	    break;
 	    
@@ -1063,9 +1066,8 @@ void char_data::CopyFields(char_data* ch)
     
     god_cmds = ch->god_cmds;
     
-    affected_by = ch->affected_by & ~AFF_CHARM;
-    master = 0;
-
+    affected_by = ch->affected_by;
+    
     mob_act = ch->mob_act;
     flags = ch->flags;
 
@@ -1157,7 +1159,7 @@ char_data::~char_data(void)
 	    extract_obj(obj);
 
     while((aff = affected) != 0)
-	affect_remove(this, aff);
+	delete aff;
 
     /* kill the tracking information */
     if(hunt_info)	path_kill(hunt_info);
@@ -1170,7 +1172,7 @@ char_data::~char_data(void)
     for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i)
 	if(timers[i])
 	{
-	    event_cancel(timers[i], 1);
+	    delete timers[i];
 	    timers[i] = 0;
 	}
     

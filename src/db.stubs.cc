@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/01/02 02:44:36 $
-*  $Revision: 1.15 $
+*  $Date: 1997/05/30 05:10:39 $
+*  $Revision: 1.16 $
 */
 
 #include "config.h"
@@ -210,20 +210,6 @@ char* spell_name(int spellno)
 int next_pulse(int wait)
 {
     return 0;
-}
-
-void event_cancel(event_t*, int)
-{
-}
-
-event_t* event_queue_pulse(event_t* theEvent, long pulse,
-			   event_func proc, char* tag)
-{
-    return theEvent;
-}
-
-void event_free(event_t*)
-{
 }
 
 int AddMobProc(char_data*, char const*)

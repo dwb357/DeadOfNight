@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/15 08:00:28 $
-*  $Revision: 1.12 $
+*  $Date: 1997/06/03 00:10:10 $
+*  $Revision: 1.13 $
 */
 
 #include "config.h"
@@ -63,18 +63,20 @@ struct index_data *generate_indices(FILE *fl, int *top, const char* type)
     return(index);
 }
 
-void kill_index(struct index_data* index, int top)
+void kill_index(struct index_data* the_index, int top)
 {
     struct index_data*	idx;
     int			i;
     
-    for(i = 0, idx = index ; i <= top ; ++i, ++idx)
+    for(i = 0, idx = the_index ; i <= top ; ++i, ++idx)
     {
 	if(idx->name)
 	    ss_free(idx->name);
+	if(idx->proto)
+	    delete idx->proto;
     }
 
-    FREE(index);
+    FREE(the_index);
 }
 
 /* read and allocate space for a '~'-terminated string from a given file */

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/16 07:15:31 $
-*  $Revision: 1.14 $
+*  $Date: 1997/08/24 04:04:50 $
+*  $Revision: 1.16.2.1 $
 ***************************************************************************/
 
 #include "config.h"
@@ -80,7 +80,7 @@ void boot_db(void)
 {
     int i;
     
-    event_init();
+    event_t::init();
 
     log("Boot db -- BEGIN.");
 
@@ -190,12 +190,20 @@ void close_world(void)
     purge_rooms();
     log("kill help index");
     delete_help_index();
+    log("kill scripts");
+    kill_scripts();
     log("kill objects");
     purge_objects();
     log("kill mobiles");
     purge_mobiles();
     log("kill events");
-    event_kill();
+    event_t::kill();
+    log("kill guilds");
+    CGuild::Kill();
+    log("kill songs");
+    unload_songs();
+    log("kill bans");
+    kill_bans();
 }
 
 /* reset the time in the game from file */

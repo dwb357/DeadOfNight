@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/18 23:18:41 $
-*  $Revision: 1.5 $
+*  $Date: 1997/08/24 04:04:52 $
+*  $Revision: 1.5.4.1 $
 */
 
 int MissileDamage(struct char_data *ch, struct char_data *victim,

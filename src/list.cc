@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/10/08 06:10:00 $
-*  $Revision: 1.3 $
+*  $Date: 1997/06/03 00:10:11 $
+*  $Revision: 1.4 $
 */
 
 #include "config.h"
@@ -185,15 +185,15 @@ list_iterator* __iter_new(list_head* list, char* file, int line)
 {
     list_iterator*	iter;
 
-    CREATE(iter, list_iterator, 1);
+    iter = (list_iterator*) __debug_calloc(sizeof(list_iterator), 1,
+					   file, line);
 
     iter->file = file;
     iter->line = line;
     
     if(!list->iters)
     {
-	list->iters = (list_head*) __debug_calloc(sizeof(list_head), 1,
-						  file, line);
+	CREATE(list->iters, list_head, 1);
 	list_init(list->iters, 0);
     }
     

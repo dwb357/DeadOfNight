@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:21:57 $
-*  $Revision: 1.21 $
+*  $Date: 1997/09/29 16:22:53 $
+*  $Revision: 1.20.2.1 $
 */
 
 #include "config.h"
@@ -552,7 +552,8 @@ void game_loop(int s)
 
 	ring_log(0, "event_pulse\n");
 	tr_start(busy_times + 3);
-	event_process(pulse);
+	event_t::process_all(pulse, TRUE);
+	event_t::process_all(time(0), FALSE);
 	tr_end(busy_times + 3);
 	
 	ring_log(0, "zone_update\n");

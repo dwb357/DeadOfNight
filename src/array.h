@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1995/10/08 06:10:00 $
-*  $Revision: 1.3 $
+*  $Date: 1997/08/24 04:04:49 $
+*  $Revision: 1.3.8.1 $
  */
 
 #ifndef __ARRAY__

@@ -4,8 +4,8 @@
 *  Usage: contains functions ns lookup and ident
 *
 *  $Author: dwb $
-*  $Date: 1997/06/26 04:34:05 $
-*  $Revision: 1.13 $
+*  $Date: 1997/08/24 04:04:54 $
+*  $Revision: 1.12.4.1 $
 **************************************************************************/
 
 #include "config.h"

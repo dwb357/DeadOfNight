@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:22:06 $
-*  $Revision: 1.29 $
+*  $Date: 1997/08/24 04:05:00 $
+*  $Revision: 1.28.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -71,7 +71,6 @@ void do_spell(byte level, struct char_data* ch,
     case SPELL_TYPE_SPELL :	/* affect the target */
     case SPELL_TYPE_SCROLL:	/* or */
     case SPELL_TYPE_WAND  :	/* affect caster if no target */
-    case SPELL_TYPE_PAYSPELL:
 	if (victim || obj)
 	    ;
 	else if(!obj)
@@ -196,7 +195,6 @@ void cast_knock(byte level, struct char_data *ch, char *arg, int type,
     
     switch(type) {
     case SPELL_TYPE_SPELL:
-    case SPELL_TYPE_PAYSPELL:
     case SPELL_TYPE_SCROLL:
     case SPELL_TYPE_WAND: {
 
@@ -1215,7 +1213,6 @@ void cast_control_weather(byte level,struct char_data *ch, char *arg, int type,
 
     switch (type) {
     case SPELL_TYPE_SPELL:
-    case SPELL_TYPE_PAYSPELL:
 
         one_argument(arg,buffer);
 

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/25 03:55:28 $
-*  $Revision: 1.35.2.2 $
+*  $Date: 1997/06/28 06:24:58 $
+*  $Revision: 1.38.2.1 $
 */
 
 #include "config.h"
@@ -56,7 +56,6 @@ FILE* obj_f;			/* obj prototypes                  */
 /* forward declarations */
 struct obj_data* read_object(int nr);
 struct obj_data* parse_object(FILE* obj_f, int nr);
-int obj_sound_timer(object_event* event, int now);
 
 #define ITEM_WEAR_SHIELD     512
 #define ITEM_WEAR_LIGHT	     65536
@@ -760,8 +759,10 @@ obj_data::~obj_data(void)
     ss_free(char_name);
 
     /* make sure no dangling event pointers */
-    event_cancel(sound_timer, 1);
-    event_cancel(corpse_timer, 1);
+    if(sound_timer)
+	delete sound_timer;
+    if(corpse_timer)
+	delete corpse_timer;
 
     /* free the special proc structures */
     while(SpecialProc* proc = specials)
@@ -907,4 +908,49 @@ void obj_data::WriteFields(CTaggedFile& oFile)
 	oFile << "\nspecial " << proc->name;
     
     oFile << '\n';
+}
+
+corpse_timer::corpse_timer(obj_data* object)
+    : object_event(object, "corpse")
+{
+    object->corpse_timer = this;
+}
+
+corpse_timer::~corpse_timer(void)
+{
+    obj_data* c = obj();
+
+    if(c)
+	c->corpse_timer = 0;
+}
+
+void corpse_timer::requeue(void)
+{
+    queue(next_pulse(PULSE_PER_MUD_HOUR), TRUE);
+}
+
+void corpse_timer::process(int)
+{
+    struct obj_data* j = obj();
+
+    if(--j->timer <= 0)
+    {
+	if (j->carried_by)
+	    act("$p dissolves.", 
+		FALSE, j->carried_by, j, 0, TO_CHAR);
+	else if ((j->in_room != NOWHERE) && 
+		 (real_roomp(j->in_room)->people))
+	{
+	    act("$p dissolves.",
+		TRUE, real_roomp(j->in_room)->people, j, 0, TO_ROOM);
+	    act("$p dissolves.",
+		TRUE, real_roomp(j->in_room)->people, j, 0, TO_CHAR);
+	}
+	delete this;
+	ObjFromCorpse(j);
+    }
+    else
+    {
+	requeue();
+    }
 }

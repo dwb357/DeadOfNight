@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1997/07/09 22:26:32 $						  *
-*  $Revision: 1.79 $							  *
+*  $Date: 1997/09/29 17:15:03 $						  *
+*  $Revision: 1.76.2.4 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2326,13 +2326,11 @@ void WAIT_STATE(struct char_data* ch, int cycle)
 	    ch->desc->wait = next;
 	    
 	// if queued already, unqueue it
-	if(ch->timers[COMBAT_TIMER]->list.list)
-	    event_cancel(ch->timers[COMBAT_TIMER], 0);
+	if(ch->timers[COMBAT_TIMER]->queued())
+	    ch->timers[COMBAT_TIMER]->cancel();
 	
 	// requeue it at an appropriate time
-	event_queue_pulse(ch->timers[COMBAT_TIMER], 
-			  next_pulse(next),
-			  ch->timers[COMBAT_TIMER]->proc, NULL);
+	ch->timers[COMBAT_TIMER]->queue(next_pulse(next));
     }
 }
 

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/07/21 06:15:17 $
-*  $Revision: 1.29 $
+*  $Date: 1997/08/24 04:05:00 $
+*  $Revision: 1.27.2.2 $
  ************************************************************************* */
 
 #include "config.h"
@@ -320,8 +320,6 @@ void die_follower(struct char_data *ch)
 /* will arise. CH will follow leader                               */
 void add_follower(struct char_data *ch, struct char_data *leader)
 {
-    struct follow_type *k;
-
     assert(!ch->master);
 
     ch->master = leader;
@@ -331,8 +329,6 @@ void add_follower(struct char_data *ch, struct char_data *leader)
     array_insert(leader->followers, ch);
 
     act("You now follow $N.", FALSE, ch, 0, leader, TO_CHAR);
-
-    /* remove group flag !  7-16-92 mb */
 
     if(IS_AFFECTED(ch, AFF_GROUP))
 	REMOVE_BIT(ch->affected_by, AFF_GROUP);
@@ -592,6 +588,12 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
     char	buffer[256];
     char	*ptr;
   
+    if (IS_NPC(ch) && (!IS_SET(ch->mob_act, ACT_POLYSELF)))
+    {
+	send_to_char("You're not even a monkey!\n\r", ch);
+	return;
+    }
+
     if (!IsHumanoid(ch) && !IS_IMMORTAL(ch) &&
 	!(GET_RACE(ch) == RACE_TREANT && IS_SET(ch->mob_act, ACT_POLYSELF)))
     {
@@ -724,9 +726,8 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
 
 	if(!check_nomagic(ch))
 	{
-	    int type = cmd == 0 ? SPELL_TYPE_PAYSPELL : SPELL_TYPE_SPELL;
 	    (*spell->spell_pointer)(GET_LEVEL(ch, BestMagicClass(ch)), ch,
-				    argument, type, tar_char, tar_obj);
+				    argument, SPELL_TYPE_SPELL, tar_char, tar_obj);
 	}
     
 	use_mana(ch, USE_MANA(ch, spell));
@@ -879,73 +880,69 @@ bool spell_target(struct char_data* ch,
 
 void do_dispel(struct char_data* ch, char* argument, int cmd)
 {
-  char		targ[MAX_INPUT_LENGTH];
-  char		spell[MAX_INPUT_LENGTH];
-  struct char_data*	tar;
-  struct spell_info*	si;
-  struct affected_type*	aff;
-  int			snum, count, type;
+    char		targ[MAX_INPUT_LENGTH];
+    char		spell[MAX_INPUT_LENGTH];
+    struct char_data*	tar;
+    struct spell_info*	si;
+    struct affected_type*	aff;
+    int			snum, count, type;
     
-  argument = one_argument(argument, targ);
-  only_argument(argument, spell);
+    argument = one_argument(argument, targ);
+    only_argument(argument, spell);
 
-  snum = -1;
-  if(*targ)
-  {
-    tar = get_char_room_vis(ch, targ);
-    if(!tar)
+    snum = -1;
+    if(*targ)
     {
-      count = 1;
-      tar = get_char_vis_world(ch, targ, &count);
-      if(!tar)
-      {
-	send_to_char("You can't find that person.\n\r", ch);
-	return;
-      }
+	tar = get_char_room_vis(ch, targ);
+	if(!tar)
+	{
+	    count = 1;
+	    tar = get_char_vis_world(ch, targ, &count);
+	    if(!tar)
+	    {
+		send_to_char("You can't find that person.\n\r", ch);
+		return;
+	    }
+	}
+
+	if(*spell)
+	{
+	    si = locate_spell(spell, 0);
+
+	    if(!si)
+	    {
+		send_to_char("You don't know of that spell.\n\r", ch);
+		return;
+	    }
+
+	    snum = si->number;
+	}
     }
+    else
+	tar = ch;
 
-    if(*spell)
+    type = 0;
+    for(aff = tar->affected ; aff ; aff = aff->next())
     {
-      si = locate_spell(spell, 0);
-
-      if(!si)
-      {
-	send_to_char("You don't know of that spell.\n\r", ch);
-	return;
-      }
-
-      snum = si->number;
-    }
-  }
-  else
-    tar = ch;
-
-  type = 0;
-  for(aff = tar->affected ; aff ; aff = aff->next)
-  {
-    if((aff->caster == ch->myIdent) && aff->mana_cost &&
-       ((snum == -1) || (snum == aff->type)))
-    {
-      char buf[256];
+	if((aff->caster_id() == ch->myIdent) && aff->mana_cost() &&
+	   ((snum == -1) || (snum == aff->type())))
+	{
+	    char buf[256];
 	    
-      aff->caster = 0;
-      if(type != aff->type)
-      {
-	if(ch == tar)
-	{
-	  print_ch(ch, "You stop paying for your %s\n\r",
-		   spell_name(aff->type));
+	    aff->abandon();
+	    if(ch == tar)
+	    {
+		print_ch(ch, "You stop paying for your %s\n\r",
+			 spell_name(aff->type()));
+	    }
+	    else
+	    {
+		sprintf(buf, "You stop paying for $S %s",
+			spell_name(aff->type()));
+		act(buf, TRUE, ch, NULL, tar, TO_CHAR);
+	    }
 	}
-	else
-	{
-	  sprintf(buf, "You stop paying for $S %s",
-		  spell_name(aff->type));
-	  act(buf, TRUE, ch, NULL, tar, TO_CHAR);
-	}
-      }
     }
-    type = aff->type;
-  }
 }
 
 void show_ongoing(struct char_data* ch, struct char_data* vict,
@@ -953,41 +950,23 @@ void show_ongoing(struct char_data* ch, struct char_data* vict,
 
 void do_ongoing_mana(struct char_data* ch, char* argument, int cmd)
 {
-  int			total, type, mana;
-  struct affected_type*	aff;
-  struct char_data*	targ;
+    int				total = 0;
+    struct affected_type*	aff;
+    struct char_data*		targ;
     
-  total = 0;
-    
-  EACH_CHARACTER(c_iter, targ)
-  {
-    type = 0;
-    mana = 0;
-    for(aff = targ->affected ; aff ; aff = aff->next)
-    {
-      if(aff->caster != ch->myIdent)
-      {
-	show_ongoing(ch, targ, type, mana);
-	type = mana = 0;
-	continue;
-      }
-
-      if(aff->type != type)
-      {
-	show_ongoing(ch, targ, type, mana);
-	type = mana = 0;
-      }
-
-      type = aff->type;
-      mana += aff->mana_cost;
-      total += aff->mana_cost;
+    EACH_CHARACTER(c_iter, targ) {
+	for(aff = targ->affected ; aff ; aff = aff->next())
+	{
+	    if(ch->myIdent == aff->caster_id())
+	    {
+		show_ongoing(ch, aff->holder(), aff->type(), aff->mana_cost());
+		total += aff->mana_cost();
+	    }
+	}
     }
+    END_AITER(c_iter);
 
-    show_ongoing(ch, targ, type, mana);
-  }
-  END_AITER(c_iter);
-
-  print_ch(ch, "%-20s %3d\n\r", "Total:", total);
+    print_ch(ch, "%-20s %3d\n\r", "Total:", total);
 }
 
 void show_ongoing(struct char_data* ch, struct char_data* vict,

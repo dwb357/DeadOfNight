@@ -4,8 +4,8 @@
 *  Usage: contains all the trigger functions for scripts.                 *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:27 $
-*  $Revision: 1.7 $
+*  $Date: 1997/06/03 00:10:12 $
+*  $Revision: 1.8 $
 **************************************************************************/
 
 #include "config.h"
@@ -109,7 +109,7 @@ int script_special(game_data *targ, char_data *ch, OccurType type,
     if (type == occurDelete)
     {
 	/* delete itself */
-	free_script(script);
+	delete script;
 	return 1;
     }
 

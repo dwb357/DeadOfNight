@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/09 23:24:12 $
-*  $Revision: 1.29.2.1 $
+*  $Date: 1997/06/09 23:27:06 $
+*  $Revision: 1.30 $
 */
 
 #include "config.h"

@@ -3,9 +3,9 @@
 *  Usage: header file for script structures and contstants, and           *
 *         function prototypes for scripts.c                               *
 *                                                                         *
-*  $Author: egreen $
-*  $Date: 1996/07/14 02:15:06 $
-*  $Revision: 1.5 $
+*  $Author: dwb $
+*  $Date: 1997/06/03 00:10:12 $
+*  $Revision: 1.6 $
 **************************************************************************/
 
 
@@ -45,10 +45,18 @@ struct trigger_data {
 
 
 /* a complete script (composed of several triggers) */
-struct script_data {
+class script_data : public game_data {
+public:
+    script_data(void);
+    script_data(script_data* src);
+    ~script_data(void);
+
+    byte type(void) { return DATATYPE_SCRIPT; }
+    char* GetName(void) { return ss_data(name); }
+
     sstring_t *name;			/* Name of script           */
     word nr;				/* rnum of script	    */
-    byte type;				/* type of script (m/o/w)   */
+    byte stype;				/* type of script (m/o/w)   */
     long interest;			/* bitvector of script ints */
     struct trigger_data *trig_list;	/* list of triggers         */
     struct trig_var_data *global_vars;	/* list of global variables */

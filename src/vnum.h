@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/25 05:53:21 $
-*  $Revision: 1.20.2.1 $
+*  $Date: 1997/06/28 06:25:04 $
+*  $Revision: 1.20.4.1 $
 */
 
 #ifndef VNUM_H

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/08/22 06:36:35 $
-*  $Revision: 1.42 $
+*  $Date: 1997/08/25 01:15:46 $
+*  $Revision: 1.37.2.2 $
 ************************************************************************* */
 
 #include "config.h"
