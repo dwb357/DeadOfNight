@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/16 06:35:02 $
-*  $Revision: 1.25 $
+*  $Date: 1998/06/16 21:19:24 $
+*  $Revision: 1.26 $
 */
 
 int shifter_form_test(int position);
@@ -236,7 +236,6 @@ ADD_COMMAND(songs);
 ADD_COMMAND(spell_shield);
 ADD_COMMAND(spells);
 ADD_COMMAND(split);
-ADD_COMMAND(spy);
 ADD_COMMAND(sstat);
 ADD_COMMAND(stand);
 ADD_COMMAND(stat);
