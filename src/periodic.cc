@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/03/15 07:58:43 $
-*  $Revision: 1.32 $
+*  $Date: 1997/04/24 05:00:13 $
+*  $Revision: 1.33 $
 */
 
 #include "config.h"
@@ -65,24 +65,30 @@ int mana_gain(struct char_data *ch)
 	    break;
 	}
 
-	if (HasClass(ch, CLASS_MAGIC_USER) ||
-	    HasClass(ch, CLASS_CLERIC)     ||
-	    HasClass(ch, CLASS_DRUID)      ||
-            HasClass(ch, CLASS_SHIFTER)    ||
-	    HasClass(ch, CLASS_PSI))
+	if(HasClass(ch, CLASS_CLERIC)     ||
+	   HasClass(ch, CLASS_DRUID)      ||
+	   HasClass(ch, CLASS_SHIFTER)    ||
+	   HasClass(ch, CLASS_PSI))
 	    gain *= 2;
+
+	if(HasClass(ch, CLASS_MAGIC_USER))
+	    gain *= 4;
     }
   
+    /* poison is killer to regen */
     if (IS_AFFECTED(ch,AFF_POISON))
 	gain /= 8;
   
-    if((GET_COND(ch,FULL)==0) ||
-       (GET_COND(ch,THIRST)==0) ||
+    /* if PC is either hungry, thirsty, or IT, shorten regen */
+    if((!IS_NPC(ch) && (GET_COND(ch,FULL) == 0 || GET_COND(ch,THIRST) == 0)) ||
        (IS_SET(ch->mob_act,ACT_IT) && IS_PC(ch)))
 	gain /= 4;
 
+    /* hospitals are kewl to regen in */
     if((rp = real_roomp(ch->in_room)) && IS_SET(rp->room_flags, HOSPITAL))
 	gain *= 4;
+
+    /* rangers and druids do well in the wilderness */
     else if(wilderness(ch))
     {
 	if(HasClass(ch,CLASS_DRUID))
@@ -91,10 +97,8 @@ int mana_gain(struct char_data *ch)
 	    gain = gain * 5 / 4;
     }
 
+    /* give 'em a month a year of really cool regen */
     if (time_info.month == 15)
-	gain *= 2;
-
-    if (HasClass(ch, CLASS_MAGIC_USER))
 	gain *= 2;
 
     gain += CheckMeditating(ch);
@@ -157,9 +161,9 @@ int hit_gain(struct char_data *ch)
 	gain /= 4;
     }
   
-    if(IS_PC(ch) && (GET_COND(ch,FULL) == 0 ||
-		     GET_COND(ch,THIRST) == 0 ||
-		     IS_SET(ch->mob_act, ACT_IT)))
+    /* if PC is either hungry, thirsty, or IT, shorten regen */
+    if((!IS_NPC(ch) && (GET_COND(ch,FULL) == 0 || GET_COND(ch,THIRST) == 0)) ||
+       (IS_SET(ch->mob_act,ACT_IT) && IS_PC(ch)))
 	gain /= 4;
 
     if((rp = real_roomp(ch->in_room)) && IS_SET(rp->room_flags, HOSPITAL))
@@ -234,9 +238,8 @@ int move_gain(struct char_data *ch)
     if (IS_AFFECTED(ch,AFF_POISON))
 	gain /= 4;
   
-    if((GET_COND(ch,FULL)==0) ||
-       (GET_COND(ch,THIRST)==0) ||
-       (IS_SET(ch->mob_act,ACT_IT) && !IS_PC(ch)))
+    if((!IS_NPC(ch) && (GET_COND(ch,FULL) == 0 || GET_COND(ch,THIRST) == 0)) ||
+       (IS_SET(ch->mob_act,ACT_IT) && IS_PC(ch)))
 	gain /= 4;
     
     if((rp = real_roomp(ch->in_room)) && IS_SET(rp->room_flags, HOSPITAL))
