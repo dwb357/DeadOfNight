@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:10 $
+*  $Revision: 1.89 $
 */
 
 #include "system.h"
@@ -841,6 +841,17 @@ obj_data::obj_data(DOMElement* node)
     }
     else
     {
+        // preserve a couple of player modifiable flags.
+        if(IS_SET(extra, ITEM_NODROP))
+        {
+	    extra_flags |= ITEM_NODROP;
+        }
+        if(IS_SET(extra, ITEM_GLOW))
+        {
+	    extra_flags |= ITEM_GLOW;
+        }
+        // add invis here?
+
 	switch(type_flag)
 	{
 	case ITEM_WEAPON:

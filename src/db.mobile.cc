@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/02/26 12:57:19 $
-*  $Revision: 1.108 $
+*  $Author: smith $
+*  $Date: 2003/03/02 09:01:19 $
+*  $Revision: 1.109 $
  */
 
 #include "system.h"
@@ -1213,11 +1213,11 @@ char_data::char_data(DOMElement* node)
 	}
     }
 
-    SetClassAttribs(this);
-    SetRacialAttribs(this);
-
     SET_MAX_LEVEL(this);
     SET_MOB_LEVEL(this);
+
+    SetClassAttribs(this);
+    SetRacialAttribs(this);
 
     update_speed(this);
 }
