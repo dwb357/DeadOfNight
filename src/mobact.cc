@@ -3,9 +3,9 @@
  *  usage: procedures generating 'intelligent' behavior in the mobiles.    *
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:33 $
-*  $Revision: 1.20 $
+*  $Author: dwb $
+*  $Date: 1996/11/19 23:13:20 $
+*  $Revision: 1.21 $
  ************************************************************************* */
 
 #include "config.h"
@@ -436,13 +436,21 @@ int AssistFriend( struct char_data *ch)
   
     for(tmp_ch = rp->people ; tmp_ch ; tmp_ch = tmp_ch->next_in_room)
     {
-	if(tmp_ch->fighting &&
-	   MobFriend(ch, tmp_ch) &&
-	   CAN_SEE(ch, tmp_ch))
+	char_data*	race = 0;
+	
+	if(tmp_ch->fighting && CAN_SEE(ch, tmp_ch))
 	{
-	    damsel = tmp_ch;
-	    break;
+	    if(tmp_ch->nr == ch->nr)
+	    {
+		damsel = tmp_ch;
+		break;
+	    }
+	    else if(MobFriend(tmp_ch, ch))
+		race = tmp_ch;
 	}
+
+	if(!damsel)
+	    damsel = race;
     }
   
     if (damsel) 
@@ -620,11 +628,7 @@ int MobFriend( struct char_data *ch, struct char_data *f)
     
     if (SameRace(ch, f)) {
 	if (IS_GOOD(ch)) {
-	    if (IS_GOOD(f)) {
-		return(TRUE);
-	    } else {
-		return(FALSE);
-	    }
+	    return IS_GOOD(f);
 	} else if (IS_NPC(f))
 	    return(TRUE);
     }
