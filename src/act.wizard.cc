@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/12/09 17:14:25 $
-*  $Revision: 1.238 $
+*  $Date: 2002/12/09 19:01:46 $
+*  $Revision: 1.239 $
 ************************************************************************* */
 
 #include "system.h"
@@ -2897,13 +2897,14 @@ void do_make(COMMAND_ARGS) {
 
 	if(!*num) {
 	    print_ch(ch, "Usage: load file <filename>\n\r"
-		     "  where <filename> is one of these: actions, motd, help, "
-		     "helptable, info,\n\r  credits, message, news, policy, "
-		     "greeting, or poses\n\r");
+		     "  where <filename> is one of these: actions, socials, motd, imotd, help,"
+		     "\n\r  helptable, info, credits, message, news, policy, "
+		     "greeting, guilds or poses\n\r");
 	    return;
 	}
 
 	if(is_abbrev(num, "actions") || is_abbrev(num, "socials")) {
+	    kill_social_messages();
 	    boot_social_messages();
 	    send_to_char("Actions/Socials re-loaded.\n\r", ch);
 	} else if(is_abbrev(num, "motd")) {
@@ -2937,6 +2938,7 @@ void do_make(COMMAND_ARGS) {
 	    policy.load(POLICY_FILE);
 	    send_to_char("Policy re-loaded.\n\r", ch);
 	} else if(is_abbrev(num, "poses")) {
+	    kill_pose_messages();
 	    boot_pose_messages();
 	    send_to_char("Poses re-loaded.\n\r", ch);
 	} else if(is_abbrev(num, "greeting")) {
