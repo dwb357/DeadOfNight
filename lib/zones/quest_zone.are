@@ -1,0 +1,222 @@
+#MOBILES
+#29000
+alien crab snark~
+a small Snark~
+a small, crablike creatures scuttles towards you and growls slightly.
+~
+Six spindly legs support this creature's small round body. On it's
+underside are a set of sharp teeth surrounding a small mouth. It's body
+is a slightly sick looking green-yellow color.
+~
+96 262184 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 0 9
+7 7 3 7168 1310976 0
+S
+
+~
+F
+
+~
+#29001
+alien voarg~
+a Voarg~
+an alien looking creature with glowing skin stands here.
+~
+The Voarg looks like something out of your worst nightmares. Four arms, 8
+eyes and slightly glowing skin make it looks massively dangerous, at
+least until electricity begins to glow around it's arms.
+~
+96 33816608 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 9
+7 7 3 7168 1310980 0
+P
+eleccaster
+S
+
+~
+F
+
+~
+#29002
+alien behemoth~
+a huge Behemoth~
+A huge hulking monsters stands here looking hungry.
+~
+Roughly 20 feet tall and built of solid muscle, the Behemoth looks as
+dangerous as almost anything else you've seen. The spark of intelligence
+you can see in it's beedy eyes doesn't make the situation any better.
+~
+96 33816736 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 0 9
+7 7 3 7200 1310976 0
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#29003
+alien guard~
+an Alien Guard~
+a large, tough looking alien stands here seemingly protecting something.
+~
+Roughly ten feet tall, this Alien Guard has four hugely muscled arms,
+eight eyes and a fang filled mouth. As you look at it, it's hands begin
+to glow omminously.
+~
+96 33824932 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 9
+7 7 3 7173 1319168 0
+P
+generic_mage
+S
+
+~
+F
+
+~
+#29004
+alien assassin~
+an Alien Assassin~
+a human sized alien monster stands here, melding with the shadows.
+~
+With eight eyes and four arms, this beast looks fearsome enough, but it's
+dark scales make it even more dangerous as they appear to shift color and
+shape as you watch. The fact that some sort of liquid is dripping from
+it's talons as it stands there doesn't help either.
+~
+96 34341024 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 9
+7 7 3 7168 1310976 0
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#OBJECTS
+#29000
+quest gem 1~
+a glowing green gem~
+a small gem, shaped like a heart, lies here glowing a faint green color
+~
+use~
+12 134217800 16385 0
+0 0 0 0
+0 0 0
+E
+gem~
+As you look at the gem, the light it emits seems to pulse slightly
+every second or so. Exactly like a heart beat.
+~
+#29001
+quest gem 2~
+a glowing yellow gem~
+a small gem, shaped like a heart, lies here glowing a faint yellow color
+~
+use~
+12 134217800 16385 0
+0 0 0 0
+0 0 0
+E
+gem~
+As you look at the gem, the light it emits seems to pulse slightly
+every second or so. Exactly like a heart beat.
+~
+#29002
+quest gem 5~
+a glowing blue gem~
+a small gem, shaped like a heart, lies here glowing a faint blue color
+~
+use~
+12 134217800 16385 0
+0 0 0 0
+0 0 0
+E
+gem~
+As you look at the gem, the light it emits seems to pulse slightly
+every second or so. Exactly like a heart beat.
+~
+#29003
+quest gem 10~
+a glowing red gem~
+a small gem, shaped like a heart, lies here glowing a faint red color
+~
+use~
+12 134217800 16385 0
+0 0 0 0
+0 0 0
+E
+gem~
+As you look at the gem, the light it emits seems to pulse slightly
+every second or so. Exactly like a heart beat.
+~
+#29004
+quest gem 15~
+a glowing purple gem~
+a small gem, shaped like a heart, lies here glowing a faint purple color
+~
+use~
+12 134217800 16385 0
+0 0 0 0
+0 0 0
+E
+gem~
+As you look at the gem, the light it emits seems to pulse slightly
+every second or so. Exactly like a heart beat.
+~
+#29005
+quest gem 20~
+a glowing orange gem~
+a small gem, shaped like a heart, lies here glowing a faint orange color
+~
+use~
+12 134217800 16385 0
+0 0 0 0
+0 0 0
+E
+gem~
+As you look at the gem, the light it emits seems to pulse slightly
+every second or so. Exactly like a heart beat.
+~
+#29006
+quest gem 50~
+a glowing white gem~
+a small gem, shaped like a heart, lies here glowing brightly
+~
+use~
+12 134217800 16385 0
+0 0 0 0
+0 0 0
+E
+gem~
+As you look at the gem, the light it emits seems to pulse slightly
+every second or so. Exactly like a heart beat.
+~
+#ZONE
+#290
+quest mobs and items~
+1 15 2
+* AUTHOR: Alicia
+*      This Zone has been made primarily to define the mobiles and
+*      items that were needed for my big Halloween quest but also
+*      for expansion at a later date to include other specially designed
+*      mobiles or items that may be needed for quests, Tournement
+*      prizes etc etc
+L 0 29000 9999          quest gem 1
+L 0 29001 9999          quest gem 2
+L 0 29002 9999          quest gem 5
+L 0 29003 9999          quest gem 10
+L 0 29004 9999          point gem 15
+L 0 29005 9999          quest gem 20
+L 0 29006 9999          quest gem 50
+S
