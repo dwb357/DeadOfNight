@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/12 19:00:37 $
-*  $Revision: 1.76 $
+*  $Date: 1996/04/18 23:18:41 $
+*  $Revision: 1.77 $
 */
 
 #include "config.h"
@@ -419,7 +419,8 @@ int StartFight(struct char_data* ch, struct char_data* opp, int verbose)
 	return 0;
     }
     
-    set_fighting(ch, opp);
+    if(!ch->fighting)
+	set_fighting(ch, opp);
     
     if(!opp->fighting)
 	set_fighting(opp, ch);

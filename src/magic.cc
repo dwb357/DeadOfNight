@@ -2,9 +2,9 @@
 *  file: newmagic.c , Implementation of spells.           Forbidden Lands *
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
-*  $Author: egreen $
-*  $Date: 1996/04/17 00:28:30 $
-*  $Revision: 1.35 $
+*  $Author: dwb $
+*  $Date: 1996/04/18 23:18:42 $
+*  $Revision: 1.36 $
 ************************************************************************* */
 
 #include "config.h"
@@ -108,6 +108,9 @@ void MakeCharmed(struct char_data* caster, struct char_data* victim,
     /* make sure the charmee doesn't still hate the charmer */
     if(!IS_PC(victim))
       RemHated(victim, caster);
+
+    if(victim->fighting == caster->myIdent)
+	stop_fighting(victim);
 }
 
 int wilderness(struct char_data *ch) 
@@ -2600,7 +2603,9 @@ void spell_charm(byte level, struct char_data *ch, int type,
   if(!CountFollowers(ch, victim))
     return;
 
-
+  if(check_peaceful(ch, "It's way to serene here for that.\n\r"))
+      return;
+  
   if(NewSkillSave(ch, victim, SPELL_CHARM, 0, IMM_CHARM))
   {
     if(!NewSkillSave(victim, ch, 0, 0, 0)) {

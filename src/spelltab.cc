@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/03/31 21:12:03 $
-*  $Revision: 1.16 $
+*  $Date: 1996/04/18 23:18:47 $
+*  $Revision: 1.17 $
  */
 
 #include "config.h"
@@ -175,7 +175,7 @@ struct spell_info spell_list[] =
 	  { 0, 4, 0, 0, 0, 0, 0, 0, 0 }},
     { "charm", SPELL_CHARM, 12, WHILE_STANDING, 15,
 	  cast_charm, 0, 0,
-	  TAR_CHAR_ROOM | TAR_SELF_NONO | TAR_VIOLENT,
+	  TAR_CHAR_ROOM | TAR_SELF_NONO,
 	  {  5, 0, 0, 0, 0, 0, 0, 0, 0 }},
     { "clone", SPELL_CLONE, 12, WHILE_STANDING, 20,
 	  cast_clone, 0,0,
@@ -765,7 +765,7 @@ struct spell_info spell_list[] =
 	  { 0, 0, 0, 0, 0, 0, 0, 2, 0 }},
     { "befriend", 153, 5, WHILE_STANDING, 15, 0,
 	  0,0,
-	  TAR_SKILL | TAR_CHAR_ROOM | TAR_VIOLENT | TAR_SELF_NONO,
+	  TAR_SKILL | TAR_CHAR_ROOM | TAR_SELF_NONO,
 	  { 0, 0, 0, 0, 0, 2, 0, 3, 0 }},
     { "stun", 154, 5, WHILE_STANDING, 0, 0,
 	  logic_stun, pre_stun,

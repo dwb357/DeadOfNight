@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/03/26 05:10:23 $
-*  $Revision: 1.8 $
+*  $Author: dwb $
+*  $Date: 1996/04/18 23:18:43 $
+*  $Revision: 1.9 $
 */
 #include "config.h"
 
@@ -59,6 +59,9 @@ void do_hypnosis (struct char_data *ch, char *argument, int command)
     if(!CountFollowers(ch, victim))
 	return;
  
+    if(check_peaceful(ch, "It's way to serene here for that.\n\r"))
+	return;
+  
     if(NewSkillSave(ch, victim, SKILL_HYPNOSIS, 0, IMM_CHARM | IMM_PSIONIC))
     {
 	charge_mana(ch, SKILL_HYPNOSIS, TRUE);
@@ -72,17 +75,18 @@ void do_hypnosis (struct char_data *ch, char *argument, int command)
 		 TRUE,ch,0,victim,TO_CHAR);
 	    AddHated(victim, ch);
 	    if (!victim->fighting)
-	    {
-		SetCharFighting(ch, victim);
-		SetVictFighting(ch, victim);
-	    }
-	} else {
+		StartFight(ch, victim, 0);
+	}
+	else 
+	{
 	    act("You fail to hypnotize $N.",FALSE,ch,0,victim,TO_CHAR);
 	    act("$n attempts to hypnotize you.",TRUE,ch,0,victim,TO_VICT);
 	    act("$n fails to hypnotize $N.",TRUE,ch,0,victim,TO_ROOM);
 	}
 	LearnFromMistake(ch, SKILL_HYPNOSIS, 0);
-    } else {
+    } 
+    else
+    {
 	act ("$n hypnotizes $N.",TRUE,ch,0,victim,TO_ROOM);
 	act ("You are hypnotized by $n.",TRUE,ch,0,victim,TO_VICT);
 	act ("You hypnotize $N.",TRUE,ch,0,victim,TO_CHAR);

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/02 22:52:49 $
-*  $Revision: 1.16 $
+*  $Date: 1996/04/18 23:18:43 $
+*  $Revision: 1.17 $
 */
 #include "config.h"
 
@@ -784,6 +784,9 @@ void do_animal_friendship(struct char_data *ch, char *argument,int command)
     return;
   }
 
+  if(check_peaceful(ch, "It's way to serene here for that.\n\r"))
+      return;
+  
   if (IS_AFFECTED(target,AFF_CHARM)) {
     send_to_char ("That creature is already someone's friend!\n\r",ch);
     return;
@@ -794,17 +797,17 @@ void do_animal_friendship(struct char_data *ch, char *argument,int command)
     charge_mana(ch, SKILL_ANIMAL_FRIENDSHIP, FALSE);
     if(!NewSkillSave(target, ch, 0, 0, 0))
     {
-      act ("You try to make friends with $N but get attacked for your efforts!",TRUE,ch,0,target,TO_CHAR);
-      act ("$n puts out $s hands to make friends with $N but gets attacked!",TRUE,ch,0,target,TO_ROOM);
+      act("You try to make friends with $N but get attacked for your efforts!",
+	   TRUE,ch,0,target,TO_CHAR);
+      act("$n puts out $s hands to make friends with $N but gets attacked!",
+	  TRUE,ch,0,target,TO_ROOM);
       AddHated(target, ch);
-      if (!target->fighting)
-      {
-	  SetCharFighting(ch, target);
-	  SetVictFighting(ch, target);
-      }
+      StartFight(ch, target, 0);
     } else {
-      act ("You try to make friends with $N but are unsuccesful.",TRUE,ch,0,target,TO_CHAR);
-      act ("$n puts out $s hands to make friends with $N but is unsuccesful.",TRUE,ch,0,target,TO_ROOM);
+      act ("You try to make friends with $N but are unsuccessful.",
+	   TRUE,ch,0,target,TO_CHAR);
+      act ("$n puts out $s hands to make friends with $N but is unsuccessful.",
+	   TRUE,ch,0,target,TO_ROOM);
     }
     LearnFromMistake(ch, SKILL_ANIMAL_FRIENDSHIP, 0); /* No pain...heh */
     WAIT_STATE(ch, PULSE_VIOLENCE*2);
