@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:29 $
-*  $Revision: 1.26.2.1 $
+*  $Date: 1999/12/08 08:57:13 $
+*  $Revision: 1.27 $
 */
 
 #include "config.h"
@@ -127,6 +127,15 @@ bool Board::Command(obj_data* obj, char_data* ch,
 		    int cmd, const void* arg,
 		    SpecialProc* sp)
 {
+    if(!IS_PC(ch))
+    {
+	send_to_char("Bah, you can't even read or write.\n\r", ch);
+	return FALSE;
+    }
+
+    if(NULL == ch->desc)
+	return FALSE;
+
     switch(cmd)
     {
     case 15:	return look(obj, ch, (const char*) arg, sp);
