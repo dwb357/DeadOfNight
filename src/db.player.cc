@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/05/24 04:40:56 $
-*  $Revision: 1.46 $
+*  $Author: dwb $
+*  $Date: 1996/06/02 03:04:10 $
+*  $Revision: 1.47 $
  */
 
 
@@ -40,7 +40,7 @@
 #include "timers.h"
 #include "periodic.h"
 
-#define PLAYER_VERSION		6
+#define PLAYER_VERSION		7
 #define TANNED_GEAR_WEAPON      6648
 #define BOWYERY_WEAPON          6657
 #define FLETCHERY_ARROW         6659
@@ -631,7 +631,8 @@ int putobject(struct obj_data* obj, int pos, int own,
 	   putsstring(obj->action_description, fp) ||
 	   putword(pos, fp) ||
 	   putword(own, fp) ||
-	   putword(me, fp))
+	   putword(me, fp) ||
+	   putsstring(obj->loader, fp))
 	    return 1;
 
 	for(i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
@@ -691,7 +692,8 @@ int getobject(struct obj_data** objP, struct obj_data* cont,
        getsstring(&tmpl.action_description, fp) ||
        getword(&pos, fp) ||
        getword(&own, fp) ||
-       getword(&me, fp))
+       getword(&me, fp) ||
+       (file_version >= 7 && getsstring(&tmpl.loader, fp)))
 	return 1;
 
     if(file_version < 2)
@@ -711,6 +713,8 @@ int getobject(struct obj_data** objP, struct obj_data* cont,
     if(!tmpl.description)
 	tmpl.description =
 	    ss_make("If a god sees this, confiscate it immediately\n");
+    if(!tmpl.loader)
+	tmpl.loader = ss_make("pre-dawn");
 
     obj = object_from_data(ch, &tmpl);
     
@@ -1563,7 +1567,8 @@ struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl)
   UPDATE_STRING(obj->description, tmpl->description);
   UPDATE_STRING(obj->short_description, tmpl->short_description);
   UPDATE_STRING(obj->action_description, tmpl->action_description);
-
+  UPDATE_STRING(obj->loader, tmpl->loader);
+  
   /* if the old one and the new one aren't the same type, punt it all */
   if(tmpl->type_flag != obj->type_flag)
   {

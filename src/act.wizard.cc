@@ -3,9 +3,9 @@
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/06/09 07:44:26 $
-*  $Revision: 1.78 $
+*  $Author: dwb $
+*  $Date: 1996/06/12 02:11:30 $
+*  $Revision: 1.79 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1474,6 +1474,9 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		  (OBJ_SHORT(j) ? OBJ_SHORT(j) : "None"),
 		  (OBJ_DESC(j) ? OBJ_DESC(j) : "None") );
 
+	if(GET_TRUST(ch) >= TRUST_IMP)
+	    sb.printf("Loader: %s\n\r", ss_data(j->loader));
+	
 	if(j->ex_description)
 	{
 	    sb.append("Extra description keyword(s):\n\r----------\n\r");

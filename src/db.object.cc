@@ -1,7 +1,7 @@
 /*
 *  $Author: egreen $
-*  $Date: 1996/05/28 03:20:33 $
-*  $Revision: 1.28 $
+*  $Date: 1996/06/10 03:50:55 $
+*  $Revision: 1.29 $
 */
 
 #include "config.h"
@@ -349,6 +349,7 @@ struct obj_data* parse_object(FILE* obj_f, int nr)
     obj->contains = 0;
     obj->item_number = nr;	
     obj->cont_weight = 0;
+    obj->loader = 0;
 
     if(obj->type_flag == ITEM_LIGHT && obj->value[3] == 0)
 	obj->value[3] = 100;
@@ -603,6 +604,7 @@ void obj_data::clear(void)
     short_description = NULL;
     action_description = NULL;
     ex_description = NULL;
+    loader = NULL;
     carried_by = NULL;
     equipped_by = NULL;
     
@@ -655,7 +657,8 @@ obj_data::obj_data(obj_data *obj)
     description = ss_share(obj->description);
     short_description = ss_share(obj->short_description);
     action_description = ss_share(obj->action_description);
-
+    loader = ss_share(obj->loader);
+    
     /* fix extra descriptions, if any */
     for(descr = obj->ex_description ; descr ; descr = descr->next)
     {
@@ -696,7 +699,8 @@ obj_data::~obj_data(void)
     ss_free(description);
     ss_free(short_description);
     ss_free(action_description);
-
+    ss_free(loader);
+    
     for(ptr = ex_description ; ptr ; ptr = next_one)
     {
 	next_one = ptr->next;

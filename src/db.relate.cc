@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/06/03 04:41:27 $
-*  $Revision: 1.21 $
+*  $Author: dwb $
+*  $Date: 1996/06/04 06:56:17 $
+*  $Revision: 1.22 $
  */
 
 #include "config.h"
@@ -52,6 +52,9 @@ void obj_to_obj(struct obj_data *obj, struct obj_data *obj_to)
 	if(tmp_obj->carried_by)
 	    IS_CARRYING_W(tmp_obj->carried_by) += GET_OBJ_WEIGHT(obj);
     }
+
+    if(!obj->loader)
+	obj->loader = ss_share(obj_to->loader);
 }
 
 
@@ -214,6 +217,9 @@ void raw_equip(struct char_data* ch, struct obj_data* obj, int pos)
 	if(GET_ITEM_TYPE(obj) == ITEM_LIGHT)
 	    rp->light += obj->value[3];
     }
+
+    if(!obj->loader)
+	obj->loader = ss_share(real_character(ch)->name);
 }    
 
 struct obj_data *unequip_char(struct char_data *ch, int pos)
@@ -659,6 +665,9 @@ void obj_to_char(struct obj_data *object, struct char_data *ch)
     object->in_obj = 0;
     IS_CARRYING_W(ch) += GET_OBJ_WEIGHT(object);
     IS_CARRYING_N(ch)++;
+
+    if(!object->loader)
+	object->loader = ss_share(real_character(ch)->name);
 }
 
 

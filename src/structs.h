@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: egreen $
-*  $Date: 1996/06/08 22:42:02 $
-*  $Revision: 1.46 $
+*  $Date: 1996/06/10 03:51:01 $
+*  $Revision: 1.47 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -146,6 +146,7 @@ public:
     sstring_t* description ;	/* When in room                     */
     sstring_t* short_description; /* when worn/carry/in cont.         */
     sstring_t* action_description; /* What to write when used          */
+    sstring_t* loader;		   // who originally loaded this object
     struct extra_descr_data *ex_description; /* extra descriptions     */
     char_data *carried_by;	/* Carried by :NULL in room/conta   */
     char_data *equipped_by;     /* equipped by :NULL in room/conta  */
