@@ -87,10 +87,10 @@ L
 1
 #ROOMS
 #30600
-A secret passage~
-The panel opens revealing a secret passage.  It's a tight squeeze but it
-seems to widen to the north.  The air is thick with a musky smell and the
-walls are covered with cobwebs.  If anything was living in here, it's
+A Secret Passage~
+  The panel opens revealing a secret passage.  It's a tight squeeze but
+it seems to widen to the north.  The air is thick with a musky smell and
+the walls are covered with cobwebs.  If anything was living in here, it's
 dead now.
 ~
 0 513 0
@@ -105,7 +105,7 @@ panel~
 S
 #30601
 Catacombs~
-The dim passage widens out to reveal an underground graveyard of sorts.
+  The dim passage widens out to reveal an underground graveyard of sorts.
 The walls are lined with cubby-holes containing the remains of those less
 fortunate.  You hear small rodents squeaking in the shadows as you
 continue northward.  A peculiar odor fills the air, what could it
@@ -124,12 +124,12 @@ D2
 S
 #30602
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 -1 50 30604 3 50 0
 D0
@@ -159,9 +159,9 @@ D5
 S
 #30604
 The Kindred's Underground Fortress~
-The floor beneath you collapses and you fall into a huge chamber.   You
-have landed in lost fortress of The Kindred.  Relics from centuries past
-lay scattered about, huge marble statues line the walls.  Pillars of
+  The floor beneath you collapses and you fall into a huge chamber.  You
+have landed in the lost fortress of The Kindred.  Relics from centuries
+past lay scattered about, huge marble statues line the walls.  Pillars of
 ivory hold up the ceiling.  As you look up, you see the small opening
 where you fell from.  You suddenly realize that you are lost and that
 you're not alone.
@@ -178,8 +178,8 @@ D4
 S
 #30605
 Southern Wall~
-The southern wall of the fortress is covered with ornate tapestries.
-Huge marble stautes great warriors stand in front of the tapestries.
+  The southern wall of the fortress is covered with ornate tapestries.
+Huge marble stautes of great warriors stand in front of the tapestries.
 Beneath each statue is a plaque telling the names and dates the warriors
 lived.
 ~
@@ -195,10 +195,10 @@ statue~
 S
 #30606
 Stairs~
-Underneath the statue is a cascading spiral-staircase leading down into
-darkness.  There are no walls or guard-rails on the side of the stairs.
+  Underneath the statue is a cascading spiral staircase leading down into
+darkness.  There are no walls or guardrails on the side of the stairs.
 You kick a small peeble off the stairs as you climb down into the
-darkness.....you never hear it hit the bottom.
+darkness... you never hear it hit the bottom.
 ~
 0 513 0
 D4
@@ -211,9 +211,9 @@ D5
 0 0 30607
 S
 #30607
-Spiral-Staircase~
-Every step echos through the darkness as you continue down the staircase.
-The shrill of bats are heard echoing from all sides.
+Spiral Staircase~
+  Every step echos through the darkness as you continue down the
+staircase.  The shrill call of bats are heard echoing from all sides.
 ~
 0 513 0
 D4
@@ -226,9 +226,9 @@ D5
 0 0 30608
 S
 #30608
-Spiral-Staircase~
-Every step echos through the darkness as you continue down the staircase.
-The shrill of bats are heard echoing from all sides.
+Spiral Staircase~
+  Every step echos through the darkness as you continue down the
+staircase.  The shrill call of bats are heard echoing from all sides.
 ~
 0 513 0
 D4
@@ -242,8 +242,8 @@ D5
 S
 #30609
 Message Room~
-The staircase ends in a large room with a bulletin board in it.  Several
-chairs are scattered about tables around the room.
+  The staircase ends in a large room with a bulletin board in it. 
+Several chairs are scattered about tables around the room.
 ~
 0 521 0
 D0
@@ -265,7 +265,7 @@ D4
 S
 #30610
 Kindred's Bank~
-A rather empty room with a small Vault in the corner.
+  A rather empty room with a small vault in the corner.
 ~
 0 521 0
 D1
@@ -277,10 +277,10 @@ bank
 S
 #30611
 Hot Springs~
-Ah yes, Kick back and relax.  A large pool of hot water steams violently
-as a small waterfall pours cool water into it on the other side of the
-room.  What more could you desire and cool shower and a hot bath all in
-one.  As you step inside the pool you feel refreshed.
+  Ah yes, kick back and relax.  A large pool of hot water steams
+violently as a small waterfall pours cool water into it on the other side
+of the room.  What more could you desire, a cool shower and a hot bath
+all in one.  As you step inside the pool you feel refreshed.
 ~
 0 33289 0
 D2
@@ -290,8 +290,8 @@ D2
 S
 #30613
 Black Sabbath Inn~
-Welcome to Black Sabbath Inn.  We have all the finest coffins, caves, and
-beds for your sleeping pleasure.  Please step inside and have a rest.
+  Welcome to Black Sabbath Inn.  We have all the finest coffins, caves,
+and beds for your sleeping pleasure.  Please step inside and have a rest.
 ~
 0 133689 0
 D0
@@ -301,12 +301,12 @@ D0
 S
 #30617
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -336,12 +336,12 @@ D5
 S
 #30618
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -371,12 +371,12 @@ D5
 S
 #30619
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -406,12 +406,12 @@ D5
 S
 #30620
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
-sense of reality. The corpses lining the walls seem to be moving towards
+  The oppresive gasses cause you to lose your sense of direction and your
+sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -441,12 +441,12 @@ D5
 S
 #30621
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -476,12 +476,12 @@ D5
 S
 #30622
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -507,12 +507,12 @@ D4
 S
 #30623
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -542,12 +542,12 @@ D5
 S
 #30624
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -577,12 +577,12 @@ D5
 S
 #30625
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -612,12 +612,12 @@ D5
 S
 #30626
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -647,12 +647,12 @@ D5
 S
 #30627
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -682,12 +682,12 @@ D5
 S
 #30628
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -717,12 +717,12 @@ D5
 S
 #30629
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -752,12 +752,12 @@ D5
 S
 #30630
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -787,12 +787,12 @@ D5
 S
 #30631
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -822,12 +822,12 @@ D5
 S
 #30632
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -857,12 +857,12 @@ D5
 S
 #30633
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -888,12 +888,12 @@ D4
 S
 #30634
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -923,12 +923,12 @@ D5
 S
 #30635
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -950,12 +950,12 @@ D4
 S
 #30636
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -985,12 +985,12 @@ D5
 S
 #30637
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -1020,12 +1020,12 @@ D5
 S
 #30638
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -1055,12 +1055,12 @@ D5
 S
 #30639
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -1090,12 +1090,12 @@ D5
 S
 #30640
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -1125,12 +1125,12 @@ D5
 S
 #30641
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -1160,12 +1160,12 @@ D5
 S
 #30642
 Lost in the Catacombs~
-The oppresive gasses cause you to lose your sense of direction and your
+  The oppresive gasses cause you to lose your sense of direction and your
 sense of reality.  The corpses lining the walls seem to be moving towards
 you.  The floor seems to move with every step you take.  The small red
-eyes of rodents glare at you from every direction. There are exits in all
-directions and a ladder in the middle of the room.  Better decide which
-way to go quickly before  you suffocate.
+eyes of rodents glare at you from every direction.  There are exits in
+all directions and a ladder in the middle of the room.  Better decide
+which way to go quickly before you suffocate.
 ~
 0 521 0
 D0
@@ -1197,7 +1197,7 @@ S
 Intersection in Sewers of Tyrsis~
   This is the sewer system of Tyrsis.  From history you know that the
 sewer is an intricate construction that was used both as a sewer system,
-an underground fortification, and a last ditch escape route. It doesn't
+an underground fortification, and a last ditch escape route.  It doesn't
 look like it has been used in ages though.  The torches which line the
 tunnels are all but burned away and some are quite moldy.  You hear the
 sounds of rats, bugs and other creepy crawly things scurrying about just
