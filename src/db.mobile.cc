@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/10/16 04:55:04 $
-*  $Revision: 1.64 $
+*  $Date: 1998/11/05 01:33:24 $
+*  $Revision: 1.65 $
  */
 
 #include "config.h"
@@ -61,7 +61,6 @@ int top_of_mobt = 10000;	/* top of mobile index table       */
 /*
 **  distributed monster stuff
 */
-int mob_tick_count=0;
 
 /* forward declarations */
 struct char_data* read_mobile(int nr);
@@ -622,13 +621,6 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
     /* make sure max level is recorded correctly */
     SET_MAX_LEVEL(mob);
 
-    /* set up distributed movement system */
-
-    mob->tick = mob_tick_count++;
-
-    if (mob_tick_count == TICK_WRAP_COUNT)
-	mob_tick_count=0;
-  
 #if BYTE_COUNT
     fprintf(stderr,"Mobile [%d]: byte count: %d\n", mob_index[nr].virt, bc);
 #endif
@@ -865,7 +857,6 @@ void char_data::clear(void)
     bankgold = 0;
     exp = 0;
     
-    tick = 0;
     position = POSITION_STANDING;
     default_pos = POSITION_STANDING;
     spells_to_learn = 0;

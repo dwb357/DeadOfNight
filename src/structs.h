@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:44 $
-*  $Revision: 1.66 $
+*  $Date: 1998/11/05 01:33:46 $
+*  $Revision: 1.67 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -395,7 +395,6 @@ public:
     dword bankgold;		/* gold in the bank.                       */
     dword exp;			/* The experience of the player            */
     
-    byte tick;			/* the tick that the mob/player is on  */
     byte position;		/* Standing or ...                         */
     byte default_pos;		/* Default position for NPC                */
     ubyte spells_to_learn;	/* How many can you learn yet this level   */

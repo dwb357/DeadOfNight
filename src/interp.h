@@ -5,9 +5,9 @@
 *  file: Interpreter.h , Command interpreter module.      Part of DIKUMUD *
 *  Usage: Procedures interpreting user command                            *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:33 $
-*  $Revision: 1.8 $
+*  $Author: dwb $
+*  $Date: 1998/03/02 03:33:10 $
+*  $Revision: 1.9 $
 ************************************************************************* */
 
 void command_interpreter(struct char_data *ch, char *argument, int expand);
@@ -18,7 +18,6 @@ int special(struct char_data *ch, int cmd, char *arg);
 int parse_name(const char* arg, char* name);
 
 extern int WizLock;
-extern int plr_tick_count;
 extern int MAX_EXP_REIMB;
 extern int CHAOS;
 extern int CASINO_BANK;

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:31 $
-*  $Revision: 1.77 $
+*  $Date: 1998/11/05 22:19:04 $
+*  $Revision: 1.78 $
 */
 
 #include "config.h"
@@ -906,10 +906,6 @@ void enter_game(descriptor_data* d, int to_room)
 	to_room = IS_GOD(ch) ? ROOM_IMMORT_HOME : ROOM_RECALL;
     
     char_to_room(ch, to_room);
-    
-    ch->tick = plr_tick_count++;
-    if (plr_tick_count == PLR_TICK_WRAP)
-	plr_tick_count=0;
     
     if(GET_HIT(ch) < 1)
     {

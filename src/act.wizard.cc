@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:21 $
-*  $Revision: 1.141 $
+*  $Date: 1998/11/09 02:51:58 $
+*  $Revision: 1.142 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2800,10 +2800,6 @@ void do_make(char_data *ch, char *argument, int cmd)
 	char_to_world(victim);
 	
 	char_to_room(victim, ch->in_room);
-
-	victim->tick = plr_tick_count++;
-	if(plr_tick_count >= PLR_TICK_WRAP)
-	    plr_tick_count = 0;
 
 	act("You wave your hands and out of the smoke steps $N!",
 	    TRUE, ch, 0, victim, TO_CHAR);

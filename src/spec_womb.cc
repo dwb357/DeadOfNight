@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/11/18 04:27:58 $
-*  $Revision: 1.22 $
+*  $Date: 1998/11/20 01:53:17 $
+*  $Revision: 1.23 $
 */
 #include "config.h"
 
@@ -475,10 +475,6 @@ void womb_done(womb_state* state, char_data* ch, const char* cmd)
 
 	char_to_world(ch);
 	char_to_room(ch, ROOM_PORTAL);
-
-	ch->tick = plr_tick_count++;
-	if (plr_tick_count == PLR_TICK_WRAP)
-	    plr_tick_count=0;
 
 	do_read_motd(ch, "", 0);
 	
