@@ -591,6 +591,17 @@ This captain has eaten more sharks than you have killed peas.
 8 8 1
 P
 shop_keeper
+#3745
+builders guard~
+a huge man~
+A large man stands here blocking the stairs.~
+You see a large man wearing a leather tunic.~
+2054 1107296312 0 A 0
+100 20 20 1d4 1d3
+1235 0
+7 7 1
+P
+blocker clan up builders
 #OBJECTS
 #3700
 potion invis clear~
@@ -3305,6 +3316,10 @@ D1
 ~
 ~
 0 0 3748
+D3
+~
+~
+0 0 3821
 S
 #3816
 Warrior Training Ground~
@@ -3390,6 +3405,37 @@ D3
 ~
 ~
 0 0 3708
+S
+#3821
+Behind the Inn~
+You've stepped into a small alley behind the inn.  It has a cobblestone pavement and is 
+very well kept.  To the west you see a small shop.
+~
+0 524308 1
+D1
+~
+~
+0 0 3815
+D3
+~
+~
+0 0 3822
+S
+#3822
+The Pangaea Construction Company~
+There's a energy about this place as builders and apprentices hustle and bustle about the place.  
+This is the foyer to what looks like a very large company.  You see an ornate oak staircase 
+leading to the second floor.
+~
+0 1575676 0
+D1
+~
+~
+0 0 3821
+D4
+You see a large stairwell with dragons carved into the oak banisters.~
+stairs~
+0 0 358
 S
 #SHOPS
 #3719
@@ -3793,4 +3839,6 @@ M 0     452     3     3707    Hunter
 M 0     453     3     3707    Hunter
 M 0     454     3     3707    Hunter
 M 0     455     3     3707    Hunter
+M 0     3745     2     3822    Builder Guard
+M 0     3745     2     3822    Builder Guard
 S

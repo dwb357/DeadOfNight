@@ -29,7 +29,7 @@ D2
 D5
 ~
 ~
-0 0 3703
+0 0 3822
 S
 #359
 The Company Library~
@@ -44,14 +44,18 @@ D2
 S
 #360
 The Board Room~
-You've entered a room with a large bulletin board on the wall.  There are
-messages posted about building new areas on the board.
+You've entered a room with a large bulletin board on the wall.  There are messages from 
+the boss posted on the board.
 ~
 0 20220 0
 D0
 ~
 ~
 0 0 358
+D1
+~
+~
+0 0 363
 S
 #361
 Mbuna's Office~
@@ -93,6 +97,18 @@ D3
 ~
 0 0 3703
 S
+#363
+The Lounge~
+You've entered a cozy lounge with a nice leather sofa and matching
+recliners.  There's a solid  oak coffee table to put your feet up on and
+a large message board labelled "For Builder Exchange".
+~
+0 524348 0
+D3
+~
+~
+0 0 360
+S
 #MOBILES
 #358
 The Burly Construction Worker's Receptionist~
@@ -107,15 +123,15 @@ of silver.
 0 0
 7 7 2
 P
-receptionist -limited 40
+receptionist -limited 20
 #OBJECTS
 #360
 board bulletin builders~
 a board~
-A board labelled "Builders Issues" is on the wall.
+A board labelled "Imm/Builders" is on the wall.
 ~
 ~
-24 0 1 0
+-1 0 1 0
 0 0 0 0
 1000 0 0
 P
@@ -196,17 +212,28 @@ use~
 19 16 1 0
 1 1 0 0
 0 0 0
+#367
+board bulletin builders~
+a board~
+A board labelled "Builders Exchange" is on the wall.
+~
+~
+-1 0 1 0
+0 0 0 0
+1000 0 0
+P
+board
 #ZONE
 #200
 Mortal/Immortal Dwellings~
 999 120 2
-L 0 400 20		; pc board
-L 0 401 20		; quest board
-L 0 402 20		; wiz board
-L 0 403 20		; pc-imm board
-L 0 404 20		; fledit board
-O 0 360 1 360		; builders board
-L 0 360 20 		; builders board
-M 0 358 1 358		; builders receptionist
+L 0     400     20          ; pc board
+L 0     401     20          ; quest board
+L 0     402     20          ; wiz board
+L 0     403     20          ; pc-imm board
+L 0     404     20          ; fledit board
+O 0     360     1     360   ; builders board
+L 0     360     20          ; builders board
+M 0     358     1     358   ; builders receptionist
 S
 #SHOPS
