@@ -31,7 +31,7 @@ this simple home.
 D2
 ~
 ~
-0 -1 3709
+0 -1 3820
 S
 #3703
 Temple Antechamber~
@@ -139,7 +139,7 @@ D0
 D1
 ~
 ~
-0 -1 3709
+0 -1 3820
 D3
 ~
 ~
@@ -148,15 +148,16 @@ S
 #3709
 Intersection of Brock and Cartier~
   You have arrived at the intersection of Brock Street and Cartier
-Boulevard.  Continuing west will bring you to the town's city hall.  A
-residential area lies to the north.  The south strikes you as being less
-clearly defined as you watch Cartier bend and twist towards the harbor.
+Boulevard.  Continuing west will bring you to the town's city hall.  The
+south strikes you as being less clearly defined as you watch Cartier bend
+and twist towards the harbor.  To the north is a small stable where you
+may board your pets.
 ~
 100 524288 1
 D0
 ~
 ~
-0 -1 3702
+0 -1 3819
 D1
 ~
 ~
@@ -168,7 +169,7 @@ D2
 D3
 ~
 ~
-0 -1 3708
+0 -1 3820
 S
 #3710
 Before the Holy Temple of Pangaea~
@@ -303,10 +304,6 @@ on its way for a quick dip in the pond and you are suddenly overcome by
 the sweet aroma of fresh Lilac and Cherry blossoms that hangs in the air.
 ~
 100 524288 3
-D0
-~
-~
-0 0 3819
 D1
 ~
 ~
@@ -2399,7 +2396,60 @@ D0
 D2
 ~
 ~
-0 0 3715
+0 0 3709
+S
+#3820
+Brock Street~
+Brock street continues east and west of here.  To the north you see a
+small house typical of Pangaean style homes.  To the south is a grand
+stadium large enough to hold the most entertaining games.
+~
+0 524288 1
+D0
+~
+~
+0 0 3702
+D1
+~
+~
+0 0 3709
+D2
+~
+~
+0 0 3821
+D3
+~
+~
+0 0 3708
+S
+#3821
+The Pangaean Stadium~
+You enter the large stadium.  This appears to be the walkway into the
+stadium itself.  Ahead of you are the rows and rows of seats for the
+spectators of the events.
+~
+0 720896 1
+D0
+~
+~
+0 0 3820
+D2
+~
+~
+0 0 3822
+S
+#3822
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 1
+D0
+~
+~
+0 0 3821
 S
 #MOBILES
 #3700
