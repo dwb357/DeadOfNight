@@ -112,7 +112,7 @@ use~
 2000 0 0
 E
 tree magical magic giant shade~
-This tree is quite quite tall, but more importantly, it has a very thick trunk.  You see, near eye level, a deep black hole, and you have a feeling that you could safely store gold in there.  It sparkles with some kind of magic.~
+This tree is quite tall, but more importantly, it has a very thick trunk.  You see, near eye level, a deep black hole, and you have a feeling that you could safely store gold in there.  It sparkles with some kind of magic.~
 P
 atm_machine
 #ROOMS
@@ -152,7 +152,7 @@ D5
 S
 #30402
 Junction in Bridges~
-Some pontoon bridges interesect here, there are many running in all
+Some pontoon bridges intersect here, there are many running in all
 directions.  Some long, some short.  The forest looks the same in all
 directions and the sun barely peeks through the thick trees.  Some small
 bridges lead to crude looking but sturdy huts where the ancient
@@ -218,7 +218,7 @@ D3
 S
 #30405
 Junction in Bridges~
-Some pontoon bridges interesect here, there are many running in all
+Some pontoon bridges intersect here, there are many running in all
 directions.  Some long some short.  The forest looks the same in all
 directions and the sun barely peeks through the thick trees.  Some small
 bridges lead to crude looking but sturdy huts where the ancient
@@ -310,7 +310,7 @@ D1
 S
 #30409
 Junction in Bridges~
-Some pontoon bridges interesect here, there are many running in all
+Some pontoon bridges intersect here, there are many running in all
 directions.  Some long some short.  The forest looks the same in all
 directions and the sun barely peeks through the thick trees.  Some small
 bridges lead to crude looking but sturdy huts where the ancient
@@ -376,7 +376,7 @@ D0
 S
 #30412
 Junction in Bridges~
-Some pontoon bridges interesect here, there are many running in all
+Some pontoon bridges intersect here, there are many running in all
 directions.  Some long some short.  The forest looks the same in all
 directions and the sun barely peeks through the thick trees.  Some small
 bridges lead to crude looking but sturdy huts where the ancient
@@ -424,7 +424,7 @@ D0
 S
 #30414
 Junction in Bridges~
-Some pontoon bridges interesect here, there are many running in all
+Some pontoon bridges intersect here, there are many running in all
 directions.  Some long some short.  The forest looks the same in all
 directions and the sun barely peeks through the thick trees.  Some small
 bridges lead to crude looking but sturdy huts where the ancient
@@ -484,7 +484,7 @@ D3
 S
 #30418
 Junction in Bridges~
-Some pontoon bridges interesect here, there are many running in all
+Some pontoon bridges intersect here, there are many running in all
 directions.  Some long some short.  The forest looks the same in all
 directions and the sun barely peeks through the thick trees.  Some small
 bridges lead to crude looking but sturdy huts where the ancient
@@ -583,7 +583,7 @@ S
 The Dense Forest~
 You are suddenly back in a dense forest but can't remember how you got
 here.  Things are strangely silent , as if the forest animals feel the
-presence of of a predator.  You, too, sense something out there.  The
+presence of a predator.  You, too, sense something out there.  The
 hairs on the back of your neck stand on end as you stand, afraid to move,
 waiting for something to pounce...
 ~
@@ -637,7 +637,7 @@ its bounds are marked by smooth white stones the size of a woman's fist.
 There are some scuff marks in the grass here that show you that someone
 was fighting here.  There are benches at opposite edges of the circle
 which are probably for combatants to sit on and rest.  There are also
-ashes on the ground which tell you that this might be the site of Amazon
+ashes on the ground, which tell you that this might be the site of Amazon
 ceremonies.   All around you is the training ground for young warriors.
 ~
 0 131840 2 2
@@ -704,7 +704,7 @@ S
 #30429
 Eastern Training Area~
 This is the eastern section of the main field.  From here you can see the
-stone circle to the west and a strange thatched pavillion to the east.  A
+stone circle to the west and a strange thatched pavilion to the east.  A
 very pregnant woman sits here mending armor, while other women work on
 preparing the next meal.  This seems to be the dining area.  
 ~
@@ -728,7 +728,7 @@ D0
 E
 woman pregnant~
 When you see this woman, you can tell that she is due soon.  As a
-matter of fact, there seem to be a lot of children around.  And yet
+matter of fact, there seems to be a lot of children around.  And yet
 you haven't seen a single man.  Hmmm...
 ~
 S
@@ -738,7 +738,7 @@ Here is where the Amazons' small children are cared for.  The babies seem
 happy chewing on their toes, while the toddlers hold little battles with 
 their dolls.  The women of the tribe take turns caring for the children.  
 Each girl bonds closely with her mother, but also with the other women
-and  girls of the tribe.  
+and girls of the tribe.  
 ~
 0 520 0
 D3
@@ -767,7 +767,7 @@ Western Training Area~
 The sparring ring is to the east of here and you see a large hut to the
 southwest.  In this area of the field, girls of about seven or eight
 years of age are fletching arrows with amazing efficiency.  The girls
-chatter excitedly about their first archery lesson which will take place
+chatter excitedly about their first archery lesson, which will take place
 later today.  
 ~
 0 512 2
@@ -822,13 +822,13 @@ bits~
 This used to be a room full of masks and costumes for the amazons rituals.  What happened here is that a wild boar got into the village and laid waste to this room before it was killed.  Since then, they Amazons have put random stuff in here.~
 E
 sign~
-Please don't use this donation room to store items. A strange tear in the fabric of the Realms is present here..
+Please don't use this donation room to store items. A strange tear in the fabric of the Realms is present here and will be fixed soon..
 Alicia~
 S
 #30435
 Northwestern Training Area~
 In the northwestern part of the training ground, young women are being
-trained in spearfighting.  Each one is paired with an experienced
+trained in spear fighting.  Each one is paired with an experienced
 warrior, and they have practice battles.  The grunts of effort are
 occasionally punctuated by an exclamation as someone is cut with an
 unblunted edge. 
@@ -856,7 +856,7 @@ Northern Training Area~
 You have reached the Northernmost part of the field.  The girls here are
 around eleven or twelve.  This particular group is hearing a storytelling
 that teaches them why men are not to be trusted.  They listen intently as
-the storyteller weaves a special innate magick.  To the girls, her word
+the storyteller weaves a special innate magic.  To the girls, her word
 is truth as sure as there are stars in the sky.
 ~
 0 512 2
@@ -878,7 +878,7 @@ D0
 0 0 30443
 E
 storyteller~
-She wears colored robes with tiny charms hung off it that chime against each other when she moves.  Her hair is pulled back into warriors' braids and it looks like this middle aged woman could still pose a challenge to you.  ~
+She wears colored robes with tiny charms hung off it that chime against each other when she moves.  Her hair is pulled back into warriors' braids and it looks like this middle-aged woman could still pose a challenge to you.  ~
 S
 #30437
 Northeastern Training Area~
@@ -951,13 +951,13 @@ D2
 ~
 3 0 30435
 P
-House -limited=25 epona
+House -limited=25 atalanta
 S
 #30441
 Queen's Quarters~
 This is, without a doubt, very mundane for royalty.  The Queen sleeps on
-a large straw pallet which has been wrapped in linen.  Her blankets are
-of plain cotten but are not really necessary in this part of the forest. 
+a large straw pallet, which has been wrapped in linen.  Her blankets are
+of plain cotton but are not really necessary in this part of the forest. 
 The packed dirt floor is swept clean and the walls of the hut are thick
 and strong.  There are two luxuries afforded the Queen.  She keeps an oil
 lamp, but even better, a bamboo pipe comes through her wall at about
@@ -985,7 +985,7 @@ forms.  Walled in by thorny hedges, the garden consists of a tiny spring,
 and many colors of flowers on the garden's trellises.  The spring holds
 barely a double handful of water and is sometimes still enough to be used
 as a magic mirror.  All around are the golds, pinks, and peaches of
-climbing viny flowers.  
+climbing vine flowers.  
 ~
 0 528 3
 D1
@@ -998,7 +998,7 @@ You gaze into its clear waters and suddenly the bottom seems fathoms away.  Befo
 S
 #30443
 An Ivied Archway~
-Here you find what seems to be an entrace of some sort.  There is an arch
+Here you find what seems to be an entrance of some sort.  There is an arch
 made completely of ivy that shades this area from the burning sun.  There
 must be a trellis under there somewhere but if there is, it's been
 covered for years.  Benches have been placed inside either end of the
@@ -1019,7 +1019,7 @@ S
 Up a small hill~
 Your feet take to the gentle slope here, and your breath in the fragrance
 of the scented grasses that you tread on.  It's an all around beautiful
-day and you can't help but enjoy the fresh air and light excercise.  Some
+day and you can't help but enjoy the fresh air and light exercise.  Some
 insect-eating birds dart overhead chasing things that you cannot see.  To
 the east the ground gets a bit steeper, and back to the west you see a
 large tree.  
@@ -1039,8 +1039,8 @@ The ground gets steeper~
 You're definitely going up a really big hill now.  The terrain gets
 rockier and most of the plants you see are flowering weeds that grow in
 rock crevices.  To the north, the going gets a little more challenging,
-but certianly isn't impossible, while to the east you can head back to
-the vaillage.
+but certainly isn't impossible, while to the east you can head back to
+the village.
 ~
 0 512 4
 D3
@@ -1073,7 +1073,7 @@ S
 #30447
 A Dry Cave~
 Even your magic sight can't penetrate the deepest parts of this cavern
-and you wonder what wildlife make their home here.  The cave is
+and you wonder what wildlife makes their home here.  The cave is
 surprisingly dry.  To the north you see light.  
 ~
 0 513 0
@@ -1091,7 +1091,7 @@ A Great View~
 You stand on a breezy cliff that faces south.  It is more than wide
 enough to make you feel safe, and you can see all of the reserve and the
 village from here.  Far to the south you can just make out a semicircle
-of huts, while closer  is the wooded part of the reserve.  Just below you
+of huts, while closer is the wooded part of the reserve.  Just below you
 spreads a small field of wildflowers, and there is a steep trail that you
 should be able to travel safely.  
 ~
@@ -1271,9 +1271,9 @@ A Small Shrine~
 This is a small decorated hut dedicated to the worship of the Amazons'
 goddess, Alicia.  There is a small icon of her on an altar and there are
 fresh flowers strewn about the floor.  A fountain of rose water burbles
-softly by the altar and a light amber inscense fills the room.  The straw
+softly by the altar and a light amber incense fills the room.  The straw
 walls are laced here and there with a token of victory.  The ring of a
-slain ememy is pinned into the wall, here.  You kneel to pay your
+slain enemy is pinned into the wall, here.  You kneel to pay your
 respects to the Goddess.  
 ~
 0 262656 0
@@ -1349,72 +1349,72 @@ WHOOPS!.... You make a wrong turn and fall off the bridge.  You plummet
 through the forest, branches scraping you all the way down.  My the
 ground is approaching awful fast, time to break out the old recall?
 ~
-0 576 -1 0 30415 2 50 3
+0 576 -1 20 30415 2 50 3
 S
 #LAYOUT
-30400 1 100 100 1383 654
-30401 1 1232 269 1282 319
-30402 1 1156 269 1206 319
-30403 1 1156 345 1206 395
-30404 1 1156 194 1206 244
-30405 1 1156 419 1206 469
-30406 1 1231 419 1281 469
-30407 1 1231 495 1281 545
-30408 1 1081 269 1131 319
-30409 1 1231 570 1281 620
-30410 1 1006 269 1056 319
-30411 1 1005 344 1055 394
-30412 1 1006 419 1056 469
-30413 1 1006 495 1056 545
-30414 1 1157 495 1207 545
-30415 1 870 420 920 470
-30416 1 1063 193 1113 243
-30417 1 931 495 981 545
-30418 1 1232 345 1282 395
-30419 1 1307 345 1357 395
-30420 0 854 341 904 391
-30421 1 352 341 402 391
-30422 0 777 338 827 388
-30423 0 704 340 754 390
-30424 0 629 341 679 391
-30425 0 784 224 834 274
-30426 0 560 341 610 391
-30427 0 629 416 679 466
-30428 0 629 266 679 316
-30429 0 561 416 611 466
-30430 0 629 491 679 541
-30431 0 561 491 611 541
-30432 0 561 266 611 316
-30433 0 629 191 679 241
-30434 0 561 191 611 241
-30435 0 486 266 536 316
-30436 0 486 341 536 391
-30437 0 486 416 536 466
-30438 0 486 491 536 541
-30439 0 411 415 461 465
-30440 0 410 264 460 314
-30441 0 485 190 535 240
-30442 0 486 116 536 166
-30443 0 411 341 461 391
-30444 0 349 416 399 466
-30445 0 349 491 399 541
-30446 0 274 491 324 541
-30447 0 199 491 249 541
-30448 0 121 416 171 466
-30449 0 124 491 174 541
-30450 -1 178 416 228 466
-30451 -2 234 416 284 466
-30452 -2 291 416 341 466
-30453 -2 234 341 284 391
-30454 -2 234 266 284 316
-30455 -2 295 266 345 316
-30456 -1 293 339 343 389
-30457 -2 234 190 284 240
-30458 -2 159 190 209 240
-30459 -2 293 190 343 240
-30460 -2 353 191 403 241
-30461 -2 353 266 403 316
-30462 1 937 344 987 394
+30400 1 119 610 1402 1164
+30401 1 1211 253 1261 303
+30402 1 1135 253 1185 303
+30403 1 1135 329 1185 379
+30404 1 1135 178 1185 228
+30405 1 1135 403 1185 453
+30406 1 1210 403 1260 453
+30407 1 1210 479 1260 529
+30408 1 1060 253 1110 303
+30409 1 1210 554 1260 604
+30410 1 985 253 1035 303
+30411 1 984 328 1034 378
+30412 1 985 403 1035 453
+30413 1 985 479 1035 529
+30414 1 1136 479 1186 529
+30415 1 849 404 899 454
+30416 1 1042 177 1092 227
+30417 1 910 479 960 529
+30418 1 1211 329 1261 379
+30419 1 1286 329 1336 379
+30420 0 833 325 883 375
+30421 1 331 325 381 375
+30422 0 756 322 806 372
+30423 0 679 325 729 375
+30424 0 608 325 658 375
+30425 0 763 208 813 258
+30426 0 539 325 589 375
+30427 0 608 400 658 450
+30428 0 608 250 658 300
+30429 0 540 400 590 450
+30430 0 608 475 658 525
+30431 0 540 475 590 525
+30432 0 540 250 590 300
+30433 0 608 175 658 225
+30434 0 540 175 590 225
+30435 0 465 250 515 300
+30436 0 465 325 515 375
+30437 0 465 400 515 450
+30438 0 465 475 515 525
+30439 0 390 399 440 449
+30440 0 389 248 439 298
+30441 0 464 174 514 224
+30442 0 465 100 515 150
+30443 0 390 325 440 375
+30444 0 328 400 378 450
+30445 0 328 475 378 525
+30446 0 253 475 303 525
+30447 0 178 475 228 525
+30448 0 100 400 150 450
+30449 0 103 475 153 525
+30450 -1 157 400 207 450
+30451 -2 213 400 263 450
+30452 -2 270 400 320 450
+30453 -2 213 325 263 375
+30454 -2 213 250 263 300
+30455 -2 274 250 324 300
+30456 -1 272 323 322 373
+30457 -2 213 174 263 224
+30458 -2 138 174 188 224
+30459 -2 272 174 322 224
+30460 -2 332 175 382 225
+30461 -2 332 250 382 300
+30462 1 916 328 966 378
 ~
 #ZONE
 #30400
