@@ -436,7 +436,7 @@ A worn and tattered scroll has been left here.
 ~
 2 64 1 0
 24 24 -1 -1
-15 1100 400
+1 1100 400
 #2253
 scroll bound~
 a bound scroll~
@@ -445,7 +445,7 @@ A bound scroll of detection lies at your feet.
 ~
 2 64 1 0
 15 19 19 19
-15 2200 1100
+1 2200 1100
 #2254
 flute silver~
 a silver flute~
