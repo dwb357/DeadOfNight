@@ -161,7 +161,8 @@ Arena_of_Crom                   16750-16774
 Free_Space1			16775-16849
 Savanna				16850-17024
 Plane_of_earth			17025-17149
-Unallocated			17150-28999
+Monastery                       17150-17199
+Unallocated			17200-28999
 quest_zone			29000-29999
 Clan_30000			30000-30099
 Clan_Rebels			30100-30199
