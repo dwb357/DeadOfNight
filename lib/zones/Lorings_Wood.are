@@ -204,7 +204,7 @@ Inside a mountain cave~
   As you enter the cave the roar becomes louder.  The cave is too dark
 for you to see where it is coming from.  While you search the cave
 you hear the serpentine voice of the black dragon that resides here.
-"Leave my lair, ants, or suffer the consequences!  " 
+"Leave my lair, ants, or suffer the consequences!" 
 ~
 14 521 4
 D1
@@ -426,7 +426,7 @@ with a bemused expression on its stone lips, it speaks.  "You have
 done well to make it this far.  I have but three simple questions to
 ask, and if all are answered correctly, you will be allowed to enter
 Loring's Manor. There is but one problem, if your answer is incorrect
-you will be sent back to the Creek Crossing.  " 
+you will be sent back to the Creek Crossing." 
 ~
 14 8 -1 60 2373 1 0
 D3
@@ -436,9 +436,9 @@ door portal~
 S
 #2373
 The First Riddle~
-  "What is deaf, dumb and blind and always tells the truth?  " If you
-  answer "nothing" go north.  If you answer "Puff" go east.  If you
-  answer "a mirror" go south. 
+  "What is deaf, dumb and blind and always tells the truth?" If you
+answer "nothing" go north.  If you answer "Puff" go east.  If you
+answer "a mirror" go south. 
 ~
 14 8 0
 D0
@@ -456,27 +456,27 @@ D2
 S
 #2374
 Nothing~
-  "That is an incorrect answer.  " 
+  "That is an incorrect answer." 
 ~
 14 12 -1 30 2352 1 0
 S
 #2375
 Puff~
-  "That is an incorrect answer.  " 
+  "That is an incorrect answer." 
 ~
 14 12 -1 30 2352 1 0
 S
 #2376
 A mirror~
-  "That is a correct answer.  And now the second riddle.  " 
+  "That is a correct answer.  And now the second riddle." 
 ~
 14 12 -1 40 2377 1 0
 S
 #2377
 The Second Riddle~
-  "What is always in front of you but cannot be seen?  " If you answer
-  "nothing" go west.  If you answer "your shadow" go south.  If you
-  answer "the future" go east. 
+  "What is always in front of you but cannot be seen?" If you answer
+"nothing" go west.  If you answer "your shadow" go south.  If you
+answer "the future" go east. 
 ~
 14 8 0
 D1
@@ -494,30 +494,29 @@ D3
 S
 #2378
 Nothing~
-  "That is an incorrect answer.  " 
+  "That is an incorrect answer." 
 ~
 14 12 -1 30 2352 1 0
 S
 #2379
 Your shadow~
-  "That is an incorrect answer.  " 
+  "That is an incorrect answer." 
 ~
 14 12 -1 30 2352 1 0
 S
 #2380
 The future~
-  "That is a correct answer.  And now the third riddle.  " 
+  "That is a correct answer.  And now the third riddle." 
 ~
 14 12 -1 40 2381 1 0
 S
 #2381
 The Third Riddle~
   "What does man love more than life, hate more than death or mortal
-  strife; that which contented men desire, the poor have, the rich
-  require; the miser spends, the spendthrift saves, and all men
-carry to
-  their graves?  " If you answer "nothing" go west.  If you answer
-  "money" go south.  If you answer "love" go east. 
+strife; that which contented men desire, the poor have, the rich
+require; the miser spends, the spendthrift saves, and all men
+carry to their graves?" If you answer "nothing" go west.  If you answer
+"money" go south.  If you answer "love" go east. 
 ~
 14 8 0
 D1
@@ -536,20 +535,19 @@ S
 #2382
 Nothing~
   "That is a correct answer.  I have enjoyed your company immensely,
-and
-  wish you godspeed on your journey.  " 
+and wish you godspeed on your journey." 
 ~
 14 12 -1 40 2385 1 0
 S
 #2383
 Money~
-  "That is an incorrect answer.  " 
+  "That is an incorrect answer." 
 ~
 14 12 -1 30 2352 1 0
 S
 #2384
 Love~
-  "That is an incorrect answer.  " 
+  "That is an incorrect answer." 
 ~
 14 12 -1 30 2352 1 0
 S
