@@ -1,9 +1,16 @@
 			 ** IMMORTAL MOTD **
-			     17 Oct 2000
+			     18 Oct 2000
 				   
 	      ** ALL PAGES MUST BE ANSWERED PROMPTLY **
 
-  siteban has undergone some changes.  You can now (in fact SHOULD)
+  Bad password attempt tracking has been implemented.  This could
+result in automatic site bans being created.  It is important to note
+that an automatic siteban is not proof of a cracking attempt, rather
+it is proof that the site has repeatedly entered an incorrect
+password.  Still, all such bans should be considered carefull and
+please not on the board when you remove such a ban.
+
+  Siteban has undergone some changes.  You can now (in fact SHOULD)
 comment your bans with the syntax:
 	site deny <site> "<comment>"
 	site allow <site> "<comment>"
