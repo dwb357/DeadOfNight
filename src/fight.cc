@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/19 03:40:20 $
-*  $Revision: 1.78 $
+*  $Date: 1996/04/19 04:03:25 $
+*  $Revision: 1.79 $
 */
 
 #include "config.h"
@@ -1048,7 +1048,7 @@ void raw_kill(struct char_data *ch)
     /*
       remove the problem with poison, and other spells
       */
-    RemAllAffects(ch);
+    affect_remove_all(ch);
 
     if(CHAOS==1)
     {

@@ -3,9 +3,9 @@
 *  Usage: Utility procedures                                              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 1996/04/18 23:18:47 $						  *
-*  $Revision: 1.57 $							  *
+*  $Author: egreen $							  *
+*  $Date: 1996/04/19 08:44:25 $						  *
+*  $Revision: 1.58 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1684,22 +1684,6 @@ void RestoreChar(struct char_data *ch)
     GET_COND(ch,THIRST) = -1;
     GET_COND(ch,FULL) = -1;
   }
-
-}
-
-
-void RemAllAffects(struct char_data *ch)
-{
-    cast_dispel_magic(LEVEL_RESERVED, ch, 0, SPELL_TYPE_SPELL, ch, 0);
-
-    if (affected_by_spell(ch,SPELL_POISON))
-      affect_from_char(ch,SPELL_POISON);
-
-    if (affected_by_spell(ch,SPELL_PARALYSIS))
-      affect_from_char(ch,SPELL_PARALYSIS);
-
-    if (affected_by_spell(ch,SPELL_CHARM))
-      affect_from_char(ch,SPELL_CHARM);
 
 }
 

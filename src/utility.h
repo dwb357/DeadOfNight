@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/07 23:28:20 $
-*  $Revision: 1.10 $
+*  $Date: 1996/04/18 23:18:49 $
+*  $Revision: 1.11 $
 */
 
 void slog(const char* str);
@@ -65,7 +65,6 @@ void do_area_spell(int level, struct char_data* ch,
 				struct obj_data* obj), int type);
 int NoSummon(struct char_data* ch);
 void RestoreChar(struct char_data* ch);
-void RemAllAffects(struct char_data* ch);
 int HasObject(struct char_data* ch, int ob_num);
 void CallForGuard(struct char_data* ch, struct char_data* vict,
 		  int lev, int area);
