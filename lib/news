@@ -1,27 +1,27 @@
 			  Dead of Night News
-			   Updated: 4/15/96
+			   Updated: 11/16/96
 
-Changes as of 5/18/96
-We had a major disk crash late last week.  Unfortunately we were not
-able to restore current backups.  See an immortal for a reimb if you
-think it's necessary.
+Changes as of 11/16/96
+1)  Clan system is in now.  Help "clan" or "aclan" for an idea
+    of what that involves from our end.  From your end... define
+    your clan as you will, then talk to Thrytis or I about making
+    it real.
 
-Changes as of 4/15/96
-1)  We're officially open now.
-2)  The world as you know it has been completey changed.  Thanx to
-    Tanis for his help in the matter.
-3)  Levels are now open ended, no more dead-end 50's.
-4)  "self" and "me" work in place of your name in many commands
-5)  Temple square has been embued with special healing powers.
-6)  How light and darkness are dealt with has been massively changed.
+Older Changes:
+1)  Levels are now open ended, no more dead-end 50's.
+2)  "self" and "me" work in place of your name in many commands
+3)  Temple square has been embued with special healing powers.
+4)  How light and darkness are dealt with has been massively changed.
     Glowing items can now light up a room.
-7)  You can now only hold one item in each of your hands.  This means
+5)  You can now only hold one item in each of your hands.  This means
     you can't hold weapons, shields, lights, and helt object all at
     the same time.
-8)  shifters are now variants of warriors instead of mages.  Makes
+6)  shifters are now variants of warriors instead of mages.  Makes
     more sense given their lack of spells...
 
 New Commands:
+aclan      - adminster clan
+clan       - clan channel
 chpwd      - change password
 describe   - change your description
 diagnose   - check your opponents condition
