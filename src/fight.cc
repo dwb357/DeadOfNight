@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:49:29 $
-*  $Revision: 1.216 $
+*  $Date: 2000/02/29 00:08:32 $
+*  $Revision: 1.217 $
 */
 
 #include "config.h"
@@ -3472,10 +3472,33 @@ int WeaponSpell(char_data *c, char_data *v,
     if((c->in_room != v->in_room) ||
 	(GET_POS(v) == POSITION_DEAD) ||
 	!w ||
-	(type < TYPE_BLUDGEON) ||
-	(type > TYPE_RANGEWEAPON))
+       check_nomagic(c, false))
 	return FALSE;
     
+    switch(type)
+    {
+    case TYPE_SMITE:
+    case TYPE_STAB:
+    case TYPE_WHIP:
+    case TYPE_SLASH:
+    case TYPE_SMASH:
+    case TYPE_CLEAVE:
+    case TYPE_CRUSH:
+    case TYPE_BLUDGEON:
+//    case TYPE_CLAW:
+//    case TYPE_BITE:
+//    case TYPE_STING:
+    case TYPE_PIERCE:
+    case TYPE_RANGEWEAPON:
+    case TYPE_SPEAR:
+//    case TYPE_HIT:
+	break;
+
+    default:
+	return false;
+    }
+
+
     for(j=0; j<MAX_OBJ_AFFECT ; j++) {
 	if(w->affected[j].location == APPLY_WEAPON_SPELL) {
 	    spell_info* spell;
@@ -3488,9 +3511,6 @@ int WeaponSpell(char_data *c, char_data *v,
 			  num, OBJ_NAME(w));
 		continue;
 	    }
-
-	    if(check_nomagic(c))
-		continue;
 
 	    if(number(0, 100) < PercentWeaponSpell)
 	    {
