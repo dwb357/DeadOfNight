@@ -640,7 +640,7 @@ You look at a black owl.  His eyes glow yellow in the dark.
 ~
 72 33554432 -1000 A 1
 15 6 6 15d8+123 2d8+6
--1 243 132990 10
+-1 0 132990 10
 7 7 0
 #1001
 Dark bear~
@@ -649,9 +649,9 @@ A huge black bear growls at you.
 ~
 You see a 6 foot tall black bear and boy does he look mad.
 ~
-64 2097152 -1000 A 2
+96 2097152 -1000 A 2
 22 -1 -1 22d8+299 3d8+9
--1 324 209021 13
+-1 0 209021 13
 7 7 0
 #1002
 Dark badger~
@@ -662,7 +662,7 @@ It looks like a badger, only meaner.
 ~
 72 0 -1000 A 1
 15 6 6 15d8+123 2d8+6
--1 23 65004 15
+-1 0 65004 15
 7 7 0
 #1003
 Dark bear~
@@ -672,9 +672,9 @@ A large black bear rears up at you.
 You look at a huge black bear.  He looks very mad and is weaving his head
 back and forth as he growls.
 ~
-72 0 -1000 A 2
+104 0 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
--1 2341 324212 13
+-1 0 324212 13
 7 7 0
 #1004
 Dark deer buck~
@@ -686,7 +686,7 @@ spikes on them.  He grunts at you when he sees you.
 ~
 72 0 -1000 A 1
 17 4 4 17d8+166 2d8+8
--1 235 254902 14
+-1 0 254902 14
 7 7 0
 #1005
 Dark bat~
@@ -698,7 +698,7 @@ you can really see are a bunch of teeth.
 ~
 72 0 -1000 A 1
 15 6 6 15d8+123 2d8+6
--1 123 154094 13
+-1 0 154094 13
 7 7 0
 #1006
 Dark snake~
@@ -710,7 +710,7 @@ the tree branches.
 ~
 72 524288 -1000 A 1
 20 1 1 20d8+241 2d8+11
--1 1545 321349 13
+-1 0 321349 13
 7 7 0
 #1007
 Dark fox~
@@ -722,7 +722,7 @@ woods.
 ~
 72 0 -1000 A 1
 20 1 1 20d8+241 2d8+11
--1 653 346432 13
+-1 0 346432 13
 7 7 0
 #1008
 Dark aardvark~
@@ -733,7 +733,7 @@ You see a small critter with lots of scales.
 ~
 72 0 -1000 A 1
 18 3 3 18d8+190 2d8+9
--1 498 256783 13
+-1 0 256783 13
 7 7 0
 #1009
 Dark eagle~
@@ -742,9 +742,9 @@ A gigantic eagle is roosting here.~
 You look at a huge eagle.  His beak and claws look as though they could
 rip you in two.
 ~
-10 0 -1000 A 2
+42 0 -1000 A 2
 24 -3 -3 24d8+363 3d8+11
--1 342 450909 10
+-1 0 450909 10
 7 7 0
 #1010
 dark mouse~
@@ -755,7 +755,7 @@ You look at a nice little mouse.  He looks so cute!
 ~
 72 0 -1000 A 1
 18 3 3 18d8+190 2d8+9
--1 329 345673 15
+-1 0 345673 15
 7 7 0
 #1011
 dark mother fox~
@@ -767,7 +767,7 @@ Boy does she look pissed.
 ~
 34 0 -1000 A 2
 21 0 0 21d8+270 3d8+8
--1 6983 0 13
+-1 0 0 13
 6 6 2
 #OBJECTS
 #ZONE
