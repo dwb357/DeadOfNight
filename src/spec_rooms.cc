@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/01 10:31:03 $
-*  $Revision: 1.69 $
+*  $Author: smith $
+*  $Date: 2002/05/06 03:44:34 $
+*  $Revision: 1.70 $
 */
 #include "config.h"
 
@@ -724,7 +724,7 @@ public:
                      SpecialProc* sp) {
         if (mClass==0)
             return false;
-        if (GET_CLASS(ch)&mClass==0)
+        if ((GET_CLASS(ch)&mClass)==0)
             return false;
         // do it!
         action(ch);
