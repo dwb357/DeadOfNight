@@ -100,7 +100,7 @@ use~
 0 0 0 0
 20 0 0
 P
-board
+board -guild=7 -remove=5 -read=1 -write=1
 #30403
 amazons tree atm shade~
 the magical tree~
