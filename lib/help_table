@@ -4476,7 +4476,7 @@ See also: RULES
 Type:   cleric
 Level:  21
 Mana;   30
-Syntax: cas 'res' <corpse name>
+Syntax: cas 'resur' <corpse name>
 
   This spell may be used on a player or monster. When the recipient of
 the spell drops to a CON of 3 they may be resurrected no more.  It is
