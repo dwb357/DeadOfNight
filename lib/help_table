@@ -5472,9 +5472,9 @@ Level:  10
 Syntax: automatic
 
   From their years of training in arms and armor, the warrior has
-learned to use their two-hand or offhand weapon, or shield to deflect
-some blows in combat.  The effectiveness of this skill is related to the
-dexterity of the warrior.
+learned to use their two-hand weapon, offhand weapon, or shield to
+deflect some blows in combat.  The effectiveness of this skill is
+related to the dexterity of the warrior.
 #
 "BOWYERY"
 Type:   skill
