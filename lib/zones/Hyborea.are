@@ -878,6 +878,8 @@ use~
 1 1000 1000
 A
 55 20
+L
+1
 #15395
 aquilonian platemail~
 the Aquilonian platemail~
@@ -912,11 +914,11 @@ L
 #15375
 The Wizard's Beach~
   The sand before you stretches out for miles along the coast of a
-bordering ocean. It is a darker tan color as opposed to the whiter sand
-at other beaches. The ocean is a bright green-aqua that grows to a deep,
-rich blue as it stretches toward the horizon. Gentle waves roll toward
+bordering ocean.  It is a darker tan color as opposed to the whiter sand
+at other beaches.  The ocean is a bright green-aqua that grows to a deep,
+rich blue as it stretches toward the horizon.  Gentle waves roll toward
 you and break, sending a sheet of water that hugs your toes before
-retreating.  This is where Akiro, the wizard of the Mounds, meditates. A
+retreating.  This is where Akiro, the wizard of the Mounds, meditates.  A
 rowboat waits along the north end of the beach to take you back to
 Shaddath. 
 ~
@@ -953,7 +955,7 @@ S
 #15376
 Ritual Place~
   This is the south end of the beach, where, according to Akiro, Valeria
-bartered her soul away to save her lover from the clutches of death!
+bartered her soul away to save her lover from the clutches of death! 
 Akiro considers this spot a sacred place, where his arcane magic works
 best, and where the gods give a listening ear to mortals... occasionally!
 ~
@@ -969,19 +971,19 @@ D1
 S
 #15377
 WRONG!~
-  Your answer, clever as it was, is false! You are told that you
+  Your answer, clever as it was, is false!  You are told that you
 obviously rely on your own version of wisdom, which in reality is merely
-your own opinion! The War Masters are insulted, and would just as soon
-rid the earth of your presence! Dishonor is placed upon your name...
+your own opinion!  The War Masters are insulted, and would just as soon
+rid the earth of your presence!  Dishonor is placed upon your name...
 ~
 0 802828 -1 50 15467 2 50 0
 S
 #15378
 Parched Tundra~
-  The soft grasslands are slowly giving way to a bare, patchy flatland.
-Often disregarded, the terrain here  is somewhat a symbol of all of
-life's struggles and the difficulty of change. Even in nature, change
-seems unwelcome and ill taken...
+  The soft grasslands are slowly giving way to a bare, patchy flatland. 
+Often disregarded, the terrain here is somewhat a symbol of all of life's
+struggles and the difficulty of change.  Even in nature, change seems
+unwelcome and ill taken...
 ~
 0 0 2
 D2
@@ -995,10 +997,10 @@ D3
 S
 #15379
 Parched Tundra~
-  The soft grasslands are slowly giving way to a bare, patchy flatland.
-Often disregarded, the terrain here  is somewhat a symbol of all of
-life's struggles and the difficulty of change. Even in nature, change
-seems unwelcome and ill taken...
+  The soft grasslands are slowly giving way to a bare, patchy flatland. 
+Often disregarded, the terrain here is somewhat a symbol of all of life's
+struggles and the difficulty of change.  Even in nature, change seems
+unwelcome and ill taken...
 ~
 0 0 2
 D3
@@ -1012,9 +1014,9 @@ D0
 S
 #15380
 Rapids~
-  The water upstream is running too strongly to continue further. As you
-fight the current, you tire out and  realize your exercise in futility.
-The cliffy banks are much too high to exit the river by. There is no
+  The water upstream is running too strongly to continue further.  As you
+fight the current, you tire out and realize your exercise in futility. 
+The cliffy banks are much too high to exit the river by.  There is no
 choice but to return to the bridge downstream.
 ~
 0 0 6
@@ -1025,7 +1027,7 @@ D1
 S
 #15381
 Stygian Wasteland~
-  There is nothing particularly interesting out here. The horizon seems
+  There is nothing particularly interesting out here.  The horizon seems
 to be far beyond any traveller's reach, and there isn't much to speak of
 except the occasional shrub or pile of bones; some human, some animal,
 and some unidentifiable!
@@ -1042,7 +1044,7 @@ D1
 S
 #15382
 Stygian Wasteland~
-  There is nothing particularly interesting out here. The horizon seems
+  There is nothing particularly interesting out here.  The horizon seems
 to be far beyond any traveller's reach, and there isn't much to speak of
 except the occasional shrub or pile of bones; some human, some animal,
 and some unidentifiable!
@@ -1059,7 +1061,7 @@ D1
 S
 #15383
 Stygian Wasteland~
-  There is nothing particularly interesting out here. The horizon seems
+  There is nothing particularly interesting out here.  The horizon seems
 to be far beyond any traveller's reach, and there isn't much to speak of
 except the occasional shrub or pile of bones; some human, some animal,
 and some unidentifiable!
@@ -1084,7 +1086,7 @@ D3
 S
 #15384
 Stygian Wasteland~
-  There is nothing particularly interesting out here. The horizon seems
+  There is nothing particularly interesting out here.  The horizon seems
 to be far beyond any traveller's reach, and there isn't much to speak of
 except the occasional shrub or pile of bones; some human, some animal,
 and some unidentifiable!
@@ -1109,7 +1111,7 @@ D3
 S
 #15385
 Stygian Wasteland~
-  There is nothing particularly interesting out here. The horizon seems
+  There is nothing particularly interesting out here.  The horizon seems
 to be far beyond any traveller's reach, and there isn't much to speak of
 except the occasional shrub or pile of bones; some human, some animal,
 and some unidentifiable!
@@ -1130,7 +1132,7 @@ D3
 S
 #15386
 Stygian Wasteland~
-  There is nothing particularly interesting out here. The horizon seems
+  There is nothing particularly interesting out here.  The horizon seems
 to be far beyond any traveller's reach, and there isn't much to speak of
 except the occasional shrub or pile of bones; some human, some animal,
 and some unidentifiable!
@@ -1155,7 +1157,7 @@ D3
 S
 #15387
 Stygian Wasteland~
-  There is nothing particularly interesting out here. The horizon seems
+  There is nothing particularly interesting out here.  The horizon seems
 to be far beyond any traveller's reach, and there isn't much to speak of
 except the occasional shrub or pile of bones; some human, some animal,
 and some unidentifiable!
@@ -1172,8 +1174,9 @@ D1
 S
 #15388
 Trail Through the Woods~
-  A narrow trail takes you out of the village farther to the north. There
-must be something of interest to the Cimmerians at the other end. 
+  A narrow trail takes you out of the village and farther to the
+northwest.  There must be something of interest to the Cimmerians at the
+other end. 
 ~
 0 0 3
 D2
@@ -1187,8 +1190,9 @@ D3
 S
 #15389
 Trail Through the Woods~
-  A narrow trail takes you out of the village farther to the north. There
-must be something of interest to the Cimmerians at the other end. 
+  A narrow trail takes you out of the village and farther to the
+northwest.  There must be something of interest to the Cimmerians at the
+other end. 
 ~
 0 0 3
 D0
@@ -1202,12 +1206,12 @@ D3
 S
 #15390
 Village Churn~
-  Sitting out in the open is a large churn being turned by two men. This
+  Sitting out in the open is a large churn being turned by two men.  This
 seems to be pretty much the center of the village, or at least the center
-of its activity. Many of the people come and go through here, trading for
-or borrowing just what they need. It is quickly obvious that they look
-out for one another, and are more concerned with the survival of their
-clan as a whole rather than individual gain.
+of its activity.  Many of the people come and go through here, trading
+for or borrowing just what they need.  It is quickly obvious that they
+look out for one another, and are more concerned with the survival of
+their clan as a whole rather than individual gain.
 ~
 0 524288 3
 D1
@@ -1226,10 +1230,10 @@ S
 #15391
 The Cimmerian Village~
   The forest opens up into a clearing and signs of some sort of
-civilization. Bearded men wearing heavy fur work on various things like
-cutting wood and tending animals, while the women mend and cook. All of
+civilization.  Bearded men wearing heavy fur work on various things like
+cutting wood and tending animals, while the women mend and cook.  All of
 them look at you with curious suspicion, but soon lose interest and
-return to whatever it was they were doing. This particular clan is the
+return to whatever it was they were doing.  This particular clan is the
 Canach, a strong clan with a strong chief.
 ~
 0 524288 3
@@ -1246,7 +1250,7 @@ S
 Trail to the North~
   This road is not a major way of travel for most, but it is a vital
 route for merchants who wish to trade with the peoples who dwell in the
-north, the Cimmerians. Since the Cimmerian people are known to stay
+north, the Cimmerians.  Since the Cimmerian people are known to stay
 within their territory (with one exception), the road is sometimes called
 a "one way path".
 ~
@@ -1266,7 +1270,7 @@ Trail to the North~
 route for merchants who wish to trade with the peoples who dwell in the
 north, the Cimmerians. Since the Cimmerian people are known to stay
 within their territory (with one exception), the road is sometimes called
-a "one way path". There is a stone with writing on it next to the road.
+a "one way path".  There is a stone with writing on it next to the road.
 ~
 0 0 3
 D1
@@ -1289,7 +1293,7 @@ S
 Trail to the North~
   This road is not a major way of travel for most, but it is a vital
 route for merchants who wish to trade with the peoples who dwell in the
-north, the Cimmerians. Since the Cimmerian people are known to stay
+north, the Cimmerians.  Since the Cimmerian people are known to stay
 within their territory (with one exception), the road is sometimes called
 a "one way path".
 ~
@@ -1306,10 +1310,10 @@ S
 #15395
 Open Flatlands~
   Vast fields of tall, amber grass stretch out to the west before giving
-way to forest. Out here you feel the wind rushing past you, as if to lull
-you into a relaxing sleep. Those who worship the four winds say that a
-place like this is a good place to slow down and gather your thoughts.
-Wait! What was that!? Sounds like a wolf howling nearby!
+way to forest.  Out here you feel the wind rushing past you, as if to
+lull you into a relaxing sleep.  Those who worship the four winds say
+that a place like this is a good place to slow down and gather your
+thoughts.  Wait!  What was that!? Sounds like a wolf howling nearby!
 ~
 0 0 2
 D2
@@ -1324,10 +1328,10 @@ S
 #15396
 Open Flatlands~
   Vast fields of tall, amber grass stretch out to the west before giving
-way to forest. Out here you feel the wind rushing past you, as if to lull
-you into a relaxing sleep. Those who worship the four winds say that a
-place like this is a good place to slow down and gather your thoughts.
-Wait! What was that!? Sounds like a wolf howling nearby!
+way to forest.  Out here you feel the wind rushing past you, as if to
+lull you into a relaxing sleep.  Those who worship the four winds say
+that a place like this is a good place to slow down and gather your
+thoughts.  Wait!  What was that!? Sounds like a wolf howling nearby!
 ~
 0 0 2
 D0
@@ -1342,10 +1346,10 @@ S
 #15397
 Open Flatlands~
   Vast fields of tall, amber grass stretch out to the west before giving
-way to forest. Out here you feel the wind rushing past you, as if to lull
-you into a relaxing sleep. Those who worship the four winds say that a
-place like this is a good place to slow down and gather your thoughts.
-Wait! What was that!? Sounds like a wolf howling nearby!
+way to forest.  Out here you feel the wind rushing past you, as if to
+lull you into a relaxing sleep.  Those who worship the four winds say
+that a place like this is a good place to slow down and gather your
+thoughts.  Wait!  What was that!? Sounds like a wolf howling nearby!
 ~
 0 0 2
 D0
@@ -1361,7 +1365,7 @@ S
 Trail to the North~
   This road is not a major way of travel for most, but it is a vital
 route for merchants who wish to trade with the peoples who dwell in the
-north, the Cimmerians. Since the Cimmerian people are known to stay
+north, the Cimmerians.  Since the Cimmerian people are known to stay
 within their territory (with one exception), the road is sometimes called
 a "one way path".
 ~
@@ -1379,8 +1383,8 @@ S
 Akiro's Stilt Hut~
   A small, ragged hut stands on stilts about 10 feet above the sand.
 Silhouetted against the Mounds to the east, the hut seems oddly
-misplaced. A small fire flickers in front of the hut next to a tattered
-cloth sitting rug. This is the simple home of the wizardly sage known as
+misplaced.  A small fire flickers in front of the hut next to a tattered
+cloth sitting rug.  This is the simple home of the wizardly sage known as
 Akiro!
 ~
 0 262144 2
@@ -1398,11 +1402,11 @@ Barely functional, it has a rickety ladder that looks as if it could support no 
 S
 #15400
 Rough Trail~
-  This is a seldom used trail from the beach to the tundra. It has long
+  This is a seldom used trail from the beach to the tundra.  It has long
 been believed that criminals on the run and bandits use this trail to go
-to the tundra and hide out. Others say it was the main road to the south,
-before the snake cult arrived. In either case, the trail is now grown up
-in some places and not pleasant to travel upon.
+to the tundra and hide out.  Others say it was the main road to the
+south, before the snake cult arrived.  In either case, the trail is now
+grown up in some places and not pleasant to travel upon.
 ~
 0 0 2
 D2
@@ -1416,11 +1420,11 @@ D3
 S
 #15401
 Rough Trail~
-  This is a seldom used trail from the beach to the tundra. It has long
+  This is a seldom used trail from the beach to the tundra.  It has long
 been believed that criminals on the run and bandits use this trail to go
-to the tundra and hide out. Others say it was the main road to the south,
-before the snake cult arrived. In either case, the trail is now grown up
-in some places and not pleasant to travel upon.
+to the tundra and hide out.  Others say it was the main road to the
+south, before the snake cult arrived.  In either case, the trail is now
+grown up in some places and not pleasant to travel upon.
 ~
 0 0 2
 D0
@@ -1434,10 +1438,10 @@ D1
 S
 #15402
 Parched Tundra~
-  The soft grasslands are slowly giving way to a bare, patchy flatland.
-Often disregarded, the terrain here  is somewhat a symbol of all of
-life's struggles and the difficulty of change. Even in nature, change
-seems unwelcome and ill taken...
+  The soft grasslands are slowly giving way to a bare, patchy flatland. 
+Often disregarded, the terrain here is somewhat a symbol of all of life's
+struggles and the difficulty of change.  Even in nature, change seems
+unwelcome and ill taken...
 ~
 0 0 2
 D1
@@ -1451,10 +1455,10 @@ D2
 S
 #15403
 Parched Tundra~
-  The soft grasslands are slowly giving way to a bare, patchy flatland.
-Often disregarded, the terrain here  is somewhat a symbol of all of
-life's struggles and the difficulty of change. Even in nature, change
-seems unwelcome and ill taken...
+  The soft grasslands are slowly giving way to a bare, patchy flatland. 
+Often disregarded, the terrain here is somewhat a symbol of all of life's
+struggles and the difficulty of change.  Even in nature, change seems
+unwelcome and ill taken...
 ~
 0 0 2
 D3
@@ -1473,8 +1477,8 @@ S
 #15404
 Treading the Styx~
   The water is too deep for you to touch bottom, but calm enough for you
-to tread easily without being taken downriver by the current. The trading
-boats try as hard as possible to avoid you.
+to tread easily without being taken downriver by the current.  The
+trading boats try as hard as possible to avoid you.
 ~
 0 0 6
 D1
@@ -1489,19 +1493,19 @@ S
 #15405
 The Tree of Woe~
   You have been apprehended by Doom's guards and ordered put to death!
-You are taken to the dreaded Tree of Woe. It is a short, fat, dead old
+You are taken to the dreaded Tree of Woe.  It is a short, fat, dead old
 tree with a set of shackles fastened to it from which Thulsa Doom
-crucifies those who would oppose him. Vultures sit crouched on the thick
+crucifies those who would oppose him.  Vultures sit crouched on the thick
 branches awaiting your slow death, so that they may dine savagely upon
-your corpse. On the ground you see the remains of one of the vultures,
+your corpse.  On the ground you see the remains of one of the vultures,
 its neck bitten in two, but it is hardly a comfort as you are left to dry
-out in the hot sun. It seems only a miracle can save you now...
+out in the hot sun.  It seems only a miracle can save you now...
 ~
 0 576 2
 S
 #15406
 Stygian Wasteland~
-  There is nothing particularly interesting out here. The horizon seems
+  There is nothing particularly interesting out here.  The horizon seems
 to be far beyond any traveller's reach, and there isn't much to speak of
 except the occasional shrub or pile of bones; some human, some animal,
 and some unidentifiable!
@@ -1518,7 +1522,7 @@ D3
 S
 #15407
 Stygian Wasteland~
-  There is nothing particularly interesting out here. The horizon seems
+  There is nothing particularly interesting out here.  The horizon seems
 to be far beyond any traveller's reach, and there isn't much to speak of
 except the occasional shrub or pile of bones; some human, some animal,
 and some unidentifiable!
@@ -1543,7 +1547,7 @@ D2
 S
 #15408
 Stygian Wasteland~
-  There is nothing particularly interesting out here. The horizon seems
+  There is nothing particularly interesting out here.  The horizon seems
 to be far beyond any traveller's reach, and there isn't much to speak of
 except the occasional shrub or pile of bones; some human, some animal,
 and some unidentifiable!
@@ -1568,12 +1572,12 @@ D3
 S
 #15409
 Pilgrim Camp~
-  There are a few tents here, large and small. Initiates of the cult
+  There are a few tents here, large and small.  Initiates of the cult
 wander about, eagerly awaiting their chance to throw themselves at the
-mercy of Thulsa Doom. Priests are on hand to show the new ones how to
+mercy of Thulsa Doom.  Priests are on hand to show the new ones how to
 pray to their new god, while others are throwing out new robes for these
 virtual zombies of Set, who scramble, although peacefully, to get hold of
-one. To the south you hear them chanting, "Doom!" 
+one.  To the south you hear them chanting, "Doom!" 
 ~
 0 524288 2
 D0
@@ -1598,14 +1602,14 @@ They wear white robes like everyone else, except that they're embroidered along 
 S
 #15410
 Courtyard of Set~
-  This is a large gathering place for Thulsa Doom's followers. A small
-pool sits in the center, where the coverts come to throw their flowers.
+  This is a large gathering place for Thulsa Doom's followers.  A small
+pool sits in the center, where the converts come to throw their flowers. 
 To the east you see the intimidating Mountain of Power and the high
-stairway that leads to its center. To the north is the pilgrim's camp.
+stairway that leads to its center.  To the north is the pilgrim's camp. 
 The crowd here is beginning to get rather annoying, and the guards are
-beginning to notice you! From the balcony on the mountain, you can hear
+beginning to notice you!  From the balcony on the mountain, you can hear
 the thundering voice of Thulsa Doom shouting, "Who among you still fears
-death!? Who will not face emptiness!?" Though he stands high above you,
+death!?  Who will not face emptiness!?"  Though he stands high above you,
 it looks as though he is staring directly at you!
 ~
 0 786448 -1 50 15405 2 50 2
@@ -1623,7 +1627,7 @@ As you stare into the dark, murky water in the pool, a priestess sits down next 
 S
 #15411
 Stygian Wasteland~
-  There is nothing particularly interesting out here. The horizon seems
+  There is nothing particularly interesting out here.  The horizon seems
 to be far beyond any traveller's reach, and there isn't much to speak of
 except the occasional shrub or pile of bones; some human, some animal,
 and some unidentifiable!
@@ -1644,13 +1648,13 @@ D3
 S
 #15412
 The Chief's Hut~
-  This is the abode of the village leader and blacksmith. He is the
+  This is the abode of the village leader and blacksmith.  He is the
 wisest and most skilled man among these Cimmerians, as well as the most
-seasoned warrior. He hammers away at a strip of steel, slowly fashioning
-it into a blade. His wife, perhaps the most beautiful woman you've seen
+seasoned warrior.  He hammers away at a strip of steel, slowly fashioning
+it into a blade.  His wife, perhaps the most beautiful woman you've seen
 in the village, stands nearby and watches, waiting to put the finishing
-touches on the new sword. If it turns out to be anything like the one she
-carries at her side, it will definitely be a strong and true weapon!
+touches on the new sword.  If it turns out to be anything like the one
+she carries at her side, it will definitely be a strong and true weapon!
 ~
 0 524296 0
 D2
@@ -1660,9 +1664,9 @@ D2
 S
 #15413
 Path Through the Village~
-  This is the only visible walkway through the snow- covered village.
-Everywhere else the footprints in the snow are scattered and random. It
-is evident how these so- called "savages" live their lives. They are more
+  This is the only visible walkway through the snow-covered village. 
+Everywhere else the footprints in the snow are scattered and random.  It
+is evident how these so-called "savages" live their lives.  They are more
 complex than stories give them credit for, and yet they remain basic in
 their way of living. 
 ~
@@ -1682,9 +1686,9 @@ D2
 S
 #15414
 Path Through the Village~
-  This is the only visible walkway through the snow- covered village.
-Everywhere else the footprints in the snow are scattered and random. It
-is evident how these so- called "savages" live their lives. They are more
+  This is the only visible walkway through the snow-covered village. 
+Everywhere else the footprints in the snow are scattered and random.  It
+is evident how these so-called "savages" live their lives.  They are more
 complex than stories give them credit for, and yet they remain basic in
 their way of living. 
 ~
@@ -1708,9 +1712,9 @@ D1
 S
 #15415
 Path Through the Village~
-  This is the only visible walkway through the snow- covered village.
-Everywhere else the footprints in the snow are scattered and random. It
-is evident how these so- called "savages" live their lives. They are more
+  This is the only visible walkway through the snow-covered village. 
+Everywhere else the footprints in the snow are scattered and random.  It
+is evident how these so-called "savages" live their lives.  They are more
 complex than stories give them credit for, and yet they remain basic in
 their way of living. 
 ~
@@ -1728,7 +1732,7 @@ S
 Trail to the North~
   This road is not a major way of travel for most, but it is a vital
 route for merchants who wish to trade with the peoples who dwell in the
-north, the Cimmerians. Since the Cimmerian people are known to stay
+north, the Cimmerians.  Since the Cimmerian people are known to stay
 within their territory (with one exception), the road is sometimes called
 a "one way path".
 ~
@@ -1746,7 +1750,7 @@ S
 Trail to the North~
   This road is not a major way of travel for most, but it is a vital
 route for merchants who wish to trade with the peoples who dwell in the
-north, the Cimmerians. Since the Cimmerian people are known to stay
+north, the Cimmerians.  Since the Cimmerian people are known to stay
 within their territory (with one exception), the road is sometimes called
 a "one way path".
 ~
@@ -1763,10 +1767,10 @@ S
 #15418
 Open Flatlands~
   Vast fields of tall, amber grass stretch out to the west before giving
-way to forest. Out here you feel the wind rushing past you, as if to lull
-you into a relaxing sleep. Those who worship the four winds say that a
-place like this is a good place to slow down and gather your thoughts.
-Wait! What was that!? Sounds like a wolf howling nearby!
+way to forest.  Out here you feel the wind rushing past you, as if to
+lull you into a relaxing sleep.  Those who worship the four winds say
+that a place like this is a good place to slow down and gather your
+thoughts.  Wait!  What was that!? Sounds like a wolf howling nearby!
 ~
 0 0 2
 D2
@@ -1780,10 +1784,10 @@ D1
 S
 #15419
 The Wolf Witch's Hut~
-  This small dwelling is far from any other out here. Whoever lives here
-definitely enjoys their solitude- or has something to hide! There are
+  This small dwelling is far from any other out here.  Whoever lives here
+definitely enjoys their solitude--or has something to hide!  There are
 faint noises all about, but there is no sign of any living thing in the
-room with you. None that you can see, that is!
+room with you.  None that you can see, that is!
 ~
 0 131080 0
 D0
@@ -1806,9 +1810,9 @@ S
 #15420
 Behind the Witch's Hut~
   There is a strong stench of wolf dung here which you confirm by the
-piles of it scattered about the ground. There are also bones laying about
-which bear gnaw marks made by the wolves. This must be where they come to
-feed and lounge. Personal pets of the witch, no doubt.
+piles of it scattered about the ground.  There are also bones laying
+about which bear gnaw marks made by the wolves.  This must be where they
+come to feed and lounge.  Personal pets of the witch, no doubt.
 ~
 0 0 0
 D0
@@ -1823,10 +1827,10 @@ S
 #15421
 Open Flatlands~
   Vast fields of tall, amber grass stretch out to the west before giving
-way to forest. Out here you feel the wind rushing past you, as if to lull
-you into a relaxing sleep. Those who worship the four winds say that a
-place like this is a good place to slow down and gather your thoughts.
-Wait! What was that!? Sounds like a wolf howling nearby!
+way to forest.  Out here you feel the wind rushing past you, as if to
+lull you into a relaxing sleep.  Those who worship the four winds say
+that a place like this is a good place to slow down and gather your
+thoughts.  Wait!  What was that!? Sounds like a wolf howling nearby!
 ~
 0 0 2
 D1
@@ -1842,7 +1846,7 @@ S
 Trail to the North~
   This road is not a major way of travel for most, but it is a vital
 route for merchants who wish to trade with the peoples who dwell in the
-north, the Cimmerians. Since the Cimmerian people are known to stay
+north, the Cimmerians.  Since the Cimmerian people are known to stay
 within their territory (with one exception), the road is sometimes called
 a "one way path".
 ~
@@ -1859,9 +1863,9 @@ S
 #15423
 Funeral Pyre~
   A smooth, vertical stone slab rests atop a small rise overlooking the
-Mounds. There are faint traces of a fire that once burned here. Akiro
+Mounds.  There are faint traces of a fire that once burned here.  Akiro
 claims that fire won't burn up here, but that once it did, when Valeria,
-the queen of thieves, was cremated here. He says the fire was allowed to
+the queen of thieves, was cremated here.  He says the fire was allowed to
 burn because Valeria had made a pact with the gods to give up her soul to
 save her lover!
 ~
@@ -1930,10 +1934,10 @@ It looks the same now as when you first saw it...~
 S
 #15426
 Parched Tundra~
-  The soft grasslands are slowly giving way to a bare, patchy flatland.
-Often disregarded, the terrain here  is somewhat a symbol of all of
-life's struggles and the difficulty of change. Even in nature, change can
-seem unwelcome and ill taken...
+  The soft grasslands are slowly giving way to a bare, patchy flatland. 
+Often disregarded, the terrain here is somewhat a symbol of all of life's
+struggles and the difficulty of change. Even in nature, change can seem
+unwelcome and ill taken...
 ~
 0 0 2
 D0
@@ -2757,10 +2761,6 @@ D3
 ~
 ~
 0 0 15442
-D1
-~
-~
-0 0 15492
 S
 #15468
 Open Flatlands~
@@ -4011,11 +4011,15 @@ D2
 ~
 ~
 0 0 15548
+D1
+~
+~
+0 0 16751
 S
 #15539
 Dark Alley~
   This part of the city is dirtier and darker, obviously leading to the
-lower- class section. The rats are more visible here, the four AND two
+lower-class section.  The rats are more visible here, the four AND two
 legged variety...
 ~
 0 524817 0
@@ -5359,9 +5363,9 @@ G 1     15377     999          wolf cloak
 M 0     15400     1     15412    chief's wife
 M 0     15399     1     15412    canach chief
 M 0     15398     1     15579    john
-X 0	15375	15514		; remove item first, so there will be only 1
+X 0     15375     15514          ; remove item first, so there will be only 1
 O 0     15375     0     15514    atlantean sword
-X 0	15376	15555		; remove item first, so there will be only 1
+X 0     15376     15555          ; remove item first, so there will be only 1
 O 0     15376     0     15555    war master's falchion
 M 0     15401     1     15553    king osric
 G 1     15393     0          fangs 
