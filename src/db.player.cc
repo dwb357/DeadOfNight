@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/08/12 12:48:05 $
-*  $Revision: 1.131 $
+*  $Date: 2002/08/12 13:36:25 $
+*  $Revision: 1.132 $
  */
 
 
@@ -106,7 +106,6 @@ void reset_char(char_data *ch) {
     SetRacialAttribs(ch);    /* This sets intrinsic attributes - Rob */
 
 #if defined(MAX_LEVEL) && (MAX_LEVEL < 127)
-
     for (i=0;i<=MAX_CLASS;i++) {
         if (GET_LEVEL(ch, i) > MAX_LEVEL) {
             GET_LEVEL(ch,i) = MAX_LEVEL;
@@ -803,6 +802,13 @@ int write_player(char_data* ch, FILE* fp) {
     /* subtract effect of the spell or the effect will be doubled */
     enable_affects(ch, false);
 
+    // minor diagnostics
+    if(ch->armor != default_ac(ch))
+    {
+	    print_log("%s: ac not reset to default %d != %d",
+		      GET_NAME(ch), ch->armor, default_ac(ch));
+    }
+
     status = 0;
 
     if(putdword(PLAYER_MAGIC, fp) ||
@@ -1061,15 +1067,11 @@ int read_player(char_data* ch, FILE* fp, int flags) {
         {
             int armor = default_ac(ch);
 
-            if(ch->armor != armor) {
-                if(file_version > 13)
-                    print_see_log(ch, "%s has invalid ac %d should be %d",
-                                  GET_IDENT(ch), ch->armor, armor);
-                else {
-                    print_see_log(ch, "%s has invalid ac %d should be %d (fixed)",
-                                  GET_IDENT(ch), ch->armor, armor);
-                    ch->armor = armor;
-                }
+            if(ch->armor != armor) 
+	    {
+                print_see_log(ch, "%s has invalid ac %d should be %d (fixed)",
+                              GET_IDENT(ch), ch->armor, armor);
+                ch->armor = armor;
             }
         }
     }
