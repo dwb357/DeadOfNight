@@ -4,7 +4,7 @@ lord python~
 Lord Python of castle Python~
 Lord Python is resting on his great throne.
 ~
-  Lord Python sits here contemplating higher realities and bad sketches. 
+Lord Python sits here contemplating higher realities and bad sketches. 
 However, Python has killed more people on the battlefield than you have
 ever seen.
 ~
@@ -296,14 +296,15 @@ You see a small archway leading to the ballroom.
 0 -1 3651
 E
 throne~
-Actually, the throne isn't that big, it's just that the room is small.
+  Actually, the throne isn't that big, it's just that the room is small.
 ~
 S
 #3651
 Southern Ball Room~
- The south end of a large ballroom.  There are no furnishings here except
-for some chairs along the walls.  There are several murals painted on the
-walls here.  The ballroom continues to the north, and an exit leads west.
+  The south end of a large ballroom.  There are no furnishings here
+except for some chairs along the walls.  There are several murals painted
+on the walls here.  The ballroom continues to the north, and an exit
+leads west.
 ~
 59 8 0
 D0
@@ -318,7 +319,8 @@ An archway with a sign proclaiming 'Throne Room' leads somewhere...
 0 -1 3650
 E
 mural wall~
-  The pictures are of people in various strange uniforms engaged in strange and strenuous activities.  The only constant is that the
+  The pictures are of people in various strange uniforms engaged in
+strange and strenuous activities.  The only constant is that the
 activities all involve some sort of ball.
 ~
 S
@@ -342,12 +344,13 @@ The archway leads to the main hallway.
 0 -1 3653
 E
 mural wall~
-  The pictures are of people in various strange uniforms engaged in various strange and strenuous activities.  The only constant is that
-the activities all involve some sort of ball.
+  The pictures are of people in various strange uniforms engaged in
+various strange and strenuous activities.  The only constant is that the
+activities all involve some sort of ball.
 ~
 E
 ball~
-The ball is bright red.  It is also over ten feet high.
+  The ball is bright red.  It is also over ten feet high.
 ~
 S
 #3653
@@ -382,7 +385,8 @@ In the distance you can make out a small room.
 0 -1 3654
 E
 wall mural fixture gold~
-  No matter how you move, you can't get close to anything of interest.  You also notice that the hall has a tendency to flicker at the edge of
+  No matter how you move, you can't get close to anything of interest. 
+You also notice that the hall has a tendency to flicker at the edge of
 your vision.
 ~
 S
@@ -405,11 +409,11 @@ There appears to be an awful mess to the south.
 0 -1 3655
 E
 floor carpet weights~
-A heavy crop of weights appears to have grown in the carpet.
+  A heavy crop of weights appears to have grown in the carpet.
 ~
 E
 furniture sofa chair~
-Several heavy weights are scattered about the furniture.
+  Several heavy weights are scattered about the furniture.
 ~
 S
 #3655
@@ -431,7 +435,8 @@ You see the kitchen.
 0 -1 3656
 E
 food mess~
-  This room is an awful mess.  You do NOT want to investigate this mess further.
+  This room is an awful mess.  You do NOT want to investigate this mess
+further.
 ~
 S
 #3656
@@ -450,7 +455,7 @@ S
 Second Gate House~
   This is the entrance to the lord's castle.  The large gate to the north
 has rusted open due to disuse.  To the west is the castle armory, and a
-small guardhouse lies to the east.   A large hall extends to the south.
+small guardhouse lies to the east.  A large hall extends to the south.
 ~
 59 8 0
 D0
@@ -475,8 +480,8 @@ The castle armorer works there.
 0 -1 3660
 E
 large rusty gate~
-  The large castle gate has rusted open. Obviously the residents believe they have little to fear. (At least from things that use the
-front door.)
+  The large castle gate has rusted open.  Obviously the residents believe
+they have little to fear. (At least from things that use the front door.)
 ~
 S
 #3658
@@ -502,7 +507,8 @@ You see the entrance to the inner castle.
 0 -1 3657
 E
 cask ale~
-  Several casks of good ale line the wall.  From the way the guards eye you, you would guess that it's safer to attack the lord of the castle
+  Several casks of good ale line the wall.  From the way the guards eye
+you, you would guess that it's safer to attack the lord of the castle
 than to stand too close to the ale.
 ~
 S
@@ -615,12 +621,13 @@ You see more courtyard.
 0 -1 3664
 E
 fish gold coins~
-Lightning piranha guard the coins left in the water.
+  Lightning piranha guard the coins left in the water.
 ~
 E
 water fountain~
-  The water fountain is beautifully sculptured in white marble.  The sculpture features a large python.  You can see several fish swimming
-in the water.  The fish share the water with several gold coins.
+  The water fountain is beautifully sculptured in white marble.  The
+sculpture features a large python.  You can see several fish swimming in
+the water.  The fish share the water with several gold coins.
 ~
 S
 #3664
@@ -647,7 +654,8 @@ The castle barracks lie ahead.
 0 -1 3673
 E
 sign inn~
-  The sign identifies the inn as The Flying Circus Inn.  It also has strange artwork including a large foot at the top.
+  The sign identifies the inn as The Flying Circus Inn.  It also has
+strange artwork including a large foot at the top.
 ~
 S
 #3665
@@ -729,11 +737,12 @@ The courtyard can be seen past the entrance.
 0 -1 3661
 E
 landscaping tree trees~
-The landscaping was done by a true artist.
+  The landscaping was done by a true artist.
 ~
 E
 chair chairs~
-The chairs are extremely comfortable. You could easily fall asleep in one.
+  The chairs are extremely comfortable.  You could easily fall asleep in
+one.
 ~
 S
 #3670
@@ -810,9 +819,9 @@ Outside you see the courtyard.
 S
 #3674
 Cheese Shop~
-  This is a the best cheese shop in the castle.  It is considered the
-best on account of it's the cleanest cheese shop.  At least it is
-certainly uncontaminated with cheese.
+  This is the best cheese shop in the castle.  It is considered the best
+on account of it's the cleanest cheese shop.  At least it is certainly
+uncontaminated with cheese.
 ~
 59 8 0
 D5

@@ -106,7 +106,7 @@ A huge moat dragon swims towards you furiously.
 ~
 The mother of all dragons swims towards you.  Its teeth are as large as
 small houses.  This mother looks mean with an unholy gleam of
-intelligence in its' eyes.  It also looks hungry...  As its green slimy
+intelligence in its eyes.  It also looks hungry...  As its green slimy
 skin engulfs your sight your life flashes longingly before your eyes.
 ~
 34 1073807364 -500 A 3
@@ -127,7 +127,7 @@ a guard~
 A guard stands here.
 ~
 Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he doesn't
-think much of you either!  Check that out, don’t ANY of these guys know
+think much of you either!  Check that out, don't ANY of these guys know
 their breath is lethal?  With all of them breathing in here, it's enough
 to make you gag.
 ~
@@ -214,7 +214,7 @@ fisherman~
 a fisherman~
 A fisherman stands here cackling gleefully.
 ~
-A sleepy looking ogre looks like he just can't quit laughing at you.
+A sleepy looking ogre looks like he just can't quit laughing at you. 
 Makes you want to knock that smirk right off his face... if you dare.
 ~
 66 0 240 A 2
@@ -1410,7 +1410,7 @@ L
 #9008
 gertrudes dragon wand~
 Gertrude's wand~
-A dragon's eye with a "G" as its iris lies here.  It is Gertrude’s wand.
+A dragon's eye with a "G" as its iris lies here.  It is Gertrude's wand.
 ~
 ~
 3 64 16385 33554940
@@ -1419,7 +1419,7 @@ A dragon's eye with a "G" as its iris lies here.  It is Gertrude’s wand.
 E
 a wand~
   Gertrude's wand.  Made under a cloudless sky at midnight with the power
-of dragon captured in its slim form.
+of a dragon captured in its slim form.
 ~
 L
 20
@@ -2019,7 +2019,7 @@ D0
 The moat
 ~
 ~
-1 0 9039
+3 0 9039
 D1
 The bank of the river is slippery from the mud but its like heaven
 to you.  You climb out trying to wipe the mud from your eyes in a
@@ -2034,7 +2034,7 @@ D2
 The moat
 ~
 door~
-1 0 9053
+3 0 9053
 D4
 Realizing what a bad idea this was you search in a panic for a way
 out.  Grabbing a handful of ivy you pull yourself up to the relative
@@ -2059,7 +2059,7 @@ D3
 Cedar door trimmed in hardwood.
 ~
 door~
-3 0 9011
+1 0 9011
 D4
 Stone steps in utter darkness meet your eyes.  You just cannot penetrate
 the gloom of this tower.  It's an obvious watch-tower, the question is
@@ -2086,7 +2086,7 @@ The doorway to the Throne Room.  Please show the proper respect when
 entering this hallowed doorway.
 ~
 door~
-3 0 9012
+1 0 9012
 D4
 A darkened set of stone stairs going into utter blackness. If you look
 closely at the bottom stair you see evidence of the last person to
@@ -2191,7 +2191,7 @@ D3
 Treasure Room
 ~
 door~
-11 9034 9013
+15 9034 9013
 S
 #9013
 Treasure Room~
@@ -2276,12 +2276,12 @@ D1
 A corridor leading to small lighted room.
 ~
 door~
-1 0 9018
+3 0 9018
 D3
 A corridor leading a small lighted room.
 ~
 door~
-1 0 9019
+3 0 9019
 D4
 The way back is up the stairs.  The cool breeze and bubbling
 fountain are at the end of the light above.
@@ -2312,7 +2312,7 @@ D3
 The corridor to the stairwell, use it.
 ~
 door~
-1 0 9017
+3 0 9017
 S
 #9019
 West Guard Room~
@@ -2332,7 +2332,7 @@ D1
 A corridor leading to the stairwell home.  Use it.
 ~
 door~
-1 0 9017
+3 0 9017
 D2
 A large iron door with a small barred window.
 ~
@@ -2342,7 +2342,7 @@ D5
 The way down is NOT a good idea.  But if you like pain...
 ~
 door~
-9 0 9016
+11 0 9016
 S
 #9020
 Northeast Cell~
@@ -2567,7 +2567,7 @@ The arched doorway to the landing.  Don't you WISH they would build
 a door?
 ~
 door~
-1 0 9029
+3 0 9029
 D2
 The doorway to the pantry.
 ~
@@ -2641,7 +2641,7 @@ D0
 A laundry chute.  Laundry for very large individuals drops down there.
 ~
 door~
-1 0 9026
+3 0 9026
 D2
 If ya gotta go, ya gotta go, It's a bathroom, please use it.
 ~
@@ -2827,10 +2827,10 @@ door~
 S
 #9049
 The Geyser~
-  Standing here you are in the midst of small pool of water.  The ground
-trembles and a down draft of pressure almost pulls you under yet again.
-Then from the depths of the earth a mighty shaking is felt.  You are
-again thrown without mercy into the depths of the mighty waters, this
+  Standing here you are in the midst of a small pool of water.  The
+ground trembles and a down draft of pressure almost pulls you under yet
+again. Then from the depths of the earth a mighty shaking is felt.  You
+are again thrown without mercy into the depths of the mighty waters, this
 time the spiral gushes up.
 ~
 0 1 -1 30 9051 1 6
@@ -2851,7 +2851,7 @@ S
 #9051
 The Mountain~
   You awake after a nearly disastrous trip through the geyser.  Having
-been thrown like a doll from it's depths you have been tossed into a
+been thrown like a doll from its depths you have been tossed into a
 natural fissure.  The rock ceiling has done all but crack your head.  
 There is a tunnel leading east and west, but the east exit has been caved
 in.  You could go back into the gaping hole of the geyser where some of
@@ -3070,8 +3070,8 @@ S
 Underwater~
   The sluice gate is sometimes opened to let in fresh water.  It is
 closed now.  Over the years a small channel has been cut into the base of
-the moat.  It has washed out in a ramp like fashion this direction.  Some
-creatures find this natural shelf a wonderful place to nap.  
+the moat.  It has washed out in a ramp like fashion in this direction. 
+Some creatures find this natural shelf a wonderful place to nap.  
 ~
 0 1 9 0 0
 D1

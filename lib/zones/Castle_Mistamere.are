@@ -223,7 +223,8 @@ A huge statue of a shepherd stands in the middle of the room.
 500 0 0
 E
 statue shepherd~
-  The statue of a shepherd says 'Beware of the trapdoor in the locked room...'
+  The statue of a shepherd says 'Beware of the trapdoor in the locked
+room...'
 ~
 #3452
 a glowing gland~
@@ -363,6 +364,7 @@ doors.
 ~
 192 0 4
 D0
+
 ~
 ~
 0 -1 3453
@@ -380,6 +382,7 @@ can't comprehend.
 ~
 192 0 1
 D0
+
 ~
 doors double door~
 0 -1 3454
@@ -402,6 +405,7 @@ D0
 ~
 0 -1 3457
 D1
+
 ~
 door heavy oak~
 0 -1 3456
@@ -667,9 +671,9 @@ S
 #3467
 A Bedroom~
   You have entered a small bedroom that appears to be providing sanctuary
-a few rather dirty creatures by the looks of the beds and cloth thrown
-about the room.  There are doors on the north and south walls.  The south
-door is flanked by two windows. 
+for a few rather dirty creatures by the looks of the beds and cloth
+thrown about the room.  There are doors on the north and south walls. 
+The south door is flanked by two windows. 
 ~
 192 8 0
 D0
@@ -1212,10 +1216,11 @@ D1
 The hallway lies east..
 ~
 door oak heavy~
-2 3460 3498
+6 3460 3498
 E
 trapdoor~
-  It looks like it is nailed shut.~
+  It looks like it is nailed shut.
+~
 S
 #3498
 The Hallway~
@@ -1239,7 +1244,7 @@ D3
 You see a heavy oaken door..
 ~
 door oak oaken heavy~
-3 3460 3497
+7 3460 3497
 S
 #3499
 The Hallway~
@@ -1282,8 +1287,8 @@ The hallway lies south..
 0 -1 3499
 E
 skeleton~
-  It has been there for many years.  It was once a defender of this castle.
-
+  It has been there for many years.  It was once a defender of this
+castle. 
 ~
 S
 #3501

@@ -275,7 +275,7 @@ Wulfgar the warrior~
 Wulfgar, the warrior guildmaster,  stands here sharpening a sword.
 ~
 This is the great Wulfgar, huge and strong, and bulging with muscle.
-Several scars across his body attest to the might warrior life Wulfgar
+Several scars across his body attest to the mighty warrior life Wulfgar
 leads.
 ~
 3 0 1000 A 2
@@ -1288,7 +1288,7 @@ Fountain Square~
 the entrance to the paladin guild.  The entrance to the Clerics' Guild is
 to the west, and the Druids' Guild to the east.  Stairs lead down to the
 Rangers' Guild.  Just south of here you see the market square, the center
-of Midgaard.  A large fountain bubble and froths here, producing thirst
+of Midgaard.  A large fountain bubbles and froths here, producing thirst
 quenching liquid for the entire town. 
 ~
 19 524300 1
@@ -1405,7 +1405,8 @@ E
 sign~
 Free instructions provided by the store:
         Buy  - Will buy you some bread or pastry.
-        List - The baker will kindly tell you the price and sort of the bread.
+        List - The baker will kindly tell you the price and sort of the
+bread.
 ~
 S
 #1213
