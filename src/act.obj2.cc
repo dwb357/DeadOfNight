@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:27 $
-*  $Revision: 1.48.2.1 $
+*  $Date: 1999/12/08 08:57:12 $
+*  $Revision: 1.49 $
 ************************************************************************* */
 
 #include "config.h"
@@ -670,7 +670,16 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
 	    return;
 	}
     }
-  
+
+    // check alignment restrictions
+    if((IS_SET(obj_object->rest_flags, REST_ANTI_EVIL) && IS_EVIL(ch)) ||
+       (IS_SET(obj_object->rest_flags, REST_ANTI_NEUTRAL) && IS_NEUTRAL(ch)) ||
+       (IS_SET(obj_object->rest_flags, REST_ANTI_GOOD) && IS_GOOD(ch)))
+    {
+	send_to_char("Your morality won't let you use that.\n\r", ch);
+	return;
+    }
+
     if (!IsHumanoid(ch) && !IS_IMMORTAL(ch))
     {
 	if (!HasHands(ch) && (keyword != WEAR_HOVER))
