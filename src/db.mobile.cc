@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:17 $
-*  $Revision: 1.52 $
+*  $Date: 1998/01/11 00:28:51 $
+*  $Revision: 1.53 $
  */
 
 #include "config.h"
@@ -1100,6 +1100,9 @@ void char_data::CopyFields(char_data* ch)
 	
 	*dest = n;
 	dest = &n->next;
+
+	if(n->interest & interestClone)
+	    ((MobOccurHandler) n->proc)(this, NULL, occurClone, 0, 0, n);
     }
     *dest = 0;
 }
@@ -1175,6 +1178,10 @@ char_data::~char_data(void)
 	    timers[i] = 0;
 	}
     
+    /* free up memory */
+    if(specials)
+	OccurToMob(this, NULL, occurFree, 0, NULL);
+
     /* free the special proc structures */
     while(SpecialProc* proc = specials)
     {

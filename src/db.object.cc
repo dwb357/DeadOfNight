@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:18 $
-*  $Revision: 1.41 $
+*  $Date: 1997/12/10 04:11:27 $
+*  $Revision: 1.42 $
 */
 
 #include "config.h"
@@ -732,6 +732,9 @@ void obj_data::CopyFields(obj_data* obj)
 	
 	*dest = n;
 	dest = &n->next;
+
+	if(n->interest & interestClone)
+	    ((ObjOccurHandler) n->proc)(this, NULL, occurClone, 0, 0, n);
     }
     *dest = 0;
 }
@@ -762,6 +765,10 @@ obj_data::~obj_data(void)
 	delete sound_timer;
     if(corpse_timer)
 	delete corpse_timer;
+
+    /* free up memory */
+    if(specials)
+	OccurToObj(this, NULL, occurFree, 0, NULL);
 
     /* free the special proc structures */
     while(SpecialProc* proc = specials)

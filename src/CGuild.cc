@@ -15,10 +15,8 @@
 #define Allocator debug_allocator
 #include <vector>
 
-typedef vector<CGuild*>		GuildList;
-typedef GuildList::iterator	GuildListIterator;
-
-GuildList	gGuilds;
+static vector<CGuild*>			gGuilds;
+typedef vector<CGuild*>::iterator	GuildListIterator;
 
 DEFINE_CLASS(CGuild);
 
@@ -75,13 +73,10 @@ void CGuild::InitGuilds(void)
 
 void CGuild::Kill(void)
 {
-    while(!gGuilds.empty())
-    {
-	CGuild* guild = *gGuilds.begin();
+    GuildListIterator i;
 
-	gGuilds.erase(gGuilds.begin());
-	delete guild;
-    }
+    while((i = gGuilds.begin()) != gGuilds.end())
+	delete *i;
 }
 
 
@@ -103,6 +98,10 @@ CGuild::~CGuild(void)
 {
     ss_free(name);
     ss_free(master);
+
+    for(GuildListIterator it = gGuilds.begin() ; it < gGuilds.end() ; it++)
+	if(*it == this)
+	    gGuilds.erase(it);
 }
 
 int CGuild::IsMember(char_data* ch)

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/12/19 20:46:54 $
-*  $Revision: 1.52 $
+*  $Date: 1998/01/02 05:52:33 $
+*  $Revision: 1.53 $
 **************************************************************************/
 
 #include "config.h"
@@ -184,7 +184,7 @@ struct room_proc_assoc
 room_proc_associations[] =
 {
     MAKE_PROC(Donation, interestCommand),
-    MAKE_PROC(House, interestCommand | interestInit | interestDelete),
+    MAKE_PROC(House, interestCommand | interestInit | interestFree),
     MAKE_PROC(bank, interestCommand),
     MAKE_PROC(diablo_gate, interestHuh),
     MAKE_PROC(dump, interestCommand | interestLeft),

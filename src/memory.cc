@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/02 05:52:31 $
-*  $Revision: 1.14 $
+*  $Date: 1998/01/10 04:58:47 $
+*  $Revision: 1.15 $
 */
 
 #include <stdio.h>
@@ -428,4 +428,16 @@ void mem_debug::operator delete(void *p, size_t size)
     FREE(p);
 }
 
+
+const char* __mm_file(void* ptr)
+{
+    mem_head* head = ((mem_head*) ptr) - 1;
+    return head->file;
+}
+
+int __mm_line(void* ptr)
+{
+    mem_head* head = ((mem_head*) ptr) - 1;
+    return head->line;
+}
 

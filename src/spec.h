@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/19 20:46:53 $
-*  $Revision: 1.33 $
+*  $Date: 1998/01/02 05:52:32 $
+*  $Revision: 1.34 $
 */
 
 /*  structures */
@@ -272,11 +272,13 @@ template <class T> class special_procedure
 {
 protected:
     T*		mData;
+    int		mCount;
 
 public:
     special_procedure(T* data)
     {
 	mData = data;
+	mCount = 1;
     }
 
     virtual ~special_procedure(void)
@@ -301,6 +303,17 @@ public:
     {
 	return false;
     }
+
+    virtual void ref(void)
+    {
+	mCount++;
+    }
+
+    virtual void deref(void)
+    {
+	if(--mCount <= 0)
+	    delete this;
+    }
 };
 
 template <class T, class N>
@@ -310,18 +323,26 @@ int special_glue(T* targ, char_data* ch,
 		 N* dummy)
 {
     N* obj = (N*) sp->extra;
+    char* args = (char*) arg;
 
-    if(type == occurInit)
+    switch(type)
     {
-	char* args = (char*) arg;
+    case occurInit:
 	sp->extra = (dword) new N(targ, args);
+	break;
+
+    case occurFree:
+	obj->deref();
+	break;
+
+    case occurClone:
+	obj->ref();
+	break;
+
+    default:
+	if(obj)
+	    return obj->handle_occur(targ, ch, type, cmd, arg, sp);
     }
-    else if(type == occurDelete)
-    {
-	delete obj;
-    }
-    else if(obj)
-	return obj->handle_occur(targ, ch, type, cmd, arg, sp);
 
     return false;
 }

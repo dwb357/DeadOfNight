@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/12/10 04:11:28 $
-*  $Revision: 1.38 $
+*  $Date: 1998/01/09 22:56:06 $
+*  $Revision: 1.39 $
  */
 
 #include "config.h"
@@ -1200,6 +1200,10 @@ room_data::~room_data(void)
     /* and lurkers */
     while(char_data* ch = lurkers)
 	extract_char(ch);
+
+    /* free up memory */
+    if(specials)
+	OccurToRoom(this, NULL, occurFree, 0, NULL);
 
     /* free the special proc structures */
     while(SpecialProc* proc = specials)

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Date: 1998/01/09 03:23:46 $
+*  $Revision: 1.3 $
 */
 
 #ifndef __UTIL_MEM
@@ -12,6 +12,10 @@ void* __debug_realloc(void*, size_t, int, const char*, int);
 void __debug_free(void*, const char* file, int);
 void check_allocs(void);
 void __debug_check(void* ptr, const char* file, int line);
+
+const char* __mm_file(void* ptr);
+int __mm_line(void* ptr);
+
 void __mm_perm(void* ptr, char perm, const char* file, int line);
 void __malloc_debug(int level, const char*, int);
 void dump_allocs(FILE* fp);

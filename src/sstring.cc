@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:26 $
-*  $Revision: 1.4 $
+*  $Date: 1996/12/16 05:55:58 $
+*  $Revision: 1.5 $
  */
 
 #include "config.h"
@@ -240,8 +240,9 @@ void ss_audit(FILE* fp)
     {
 	for(str = ss_hash_table[i] ; str ; str = str->next)
 	{
-	    fprintf(fp, "S: %2d \"%s\"\n",
-		    str->ref_count, ss_data(str));
+	    fprintf(fp, "S: %2d \"%s\" %s:%d\n",
+		    str->ref_count, ss_data(str),
+		    __mm_file(str), __mm_line(str));
 	}
     }
 }

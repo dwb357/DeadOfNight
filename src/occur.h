@@ -14,6 +14,8 @@ enum OccurType
     occurDelete,		// deleted
     occurHuh,			// undefined command
     occurInit,			// one-time initialization
+    occurFree,			// released from memory
+    occurClone,			// copied
 
 /* room specific selectors */
     occurEnter,			// somebody entered the room
@@ -46,6 +48,8 @@ enum InterestType
     interestDelete = 1 << occurDelete,
     interestHuh = 1 << occurHuh,
     interestInit = 1 << occurInit,
+    interestFree = 1 << occurFree,
+    interestClone = 1 << occurClone,
 
 /* room specific selectors */
     interestEnter = 1 << occurEnter,
