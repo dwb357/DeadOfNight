@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/01/10 09:16:19 $
-*  $Revision: 1.25 $
+*  $Date: 1997/03/25 00:18:09 $
+*  $Revision: 1.26 $
 */
 
 #include "config.h"
@@ -79,7 +79,7 @@ Variable Variables[] =
 	-1, 12
     },
     {	"home",		"initial room on log in",
-	vtDWord,	CHAROFF(hometown),	0,	0
+	vtDWord,	CHAROFF(hometown),	0,	1
     },
     {	"brief",	"display brief room descriptions",
 	vtFlag,		CHAROFF(flags),		0,	0,	NULL,
