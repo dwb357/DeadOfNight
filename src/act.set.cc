@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:15 $
-*  $Revision: 1.51.2.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:10 $
+*  $Revision: 1.52 $
 */
 
 #include "system.h"
@@ -31,6 +31,7 @@
 #include "db.h"
 #include "legend.h"
 #include "hero.h"
+#include "CGuild.h"
 #define MAX_NAME_LEN	20
 
 enum VariableType
@@ -80,6 +81,12 @@ static int var_home(char_data* ch,
                     char_data* vict,
                     Variable* var, const char* arg);
 static int var_legend(char_data* ch,
+                      char_data* vict,
+                      Variable* var, const char* arg);
+static int var_guild(char_data* ch,
+                      char_data* vict,
+                      Variable* var, const char* arg);
+static int var_glevel(char_data* ch,
                       char_data* vict,
                       Variable* var, const char* arg);
 
@@ -189,10 +196,10 @@ Variable Variables[] =
           0,	0,	MAX_TRUST
         },
         {	"guild",	"",
-          vtWord,		CHAROFF(guild),	0,	TRUST_LORD,	NULL
+          vtWord,		CHAROFF(guild),	0,	1,	var_guild
         },
         {	"glevel",	"",
-          vtWord,		CHAROFF(guild_level),0,	TRUST_LORD,	NULL
+          vtWord,		CHAROFF(guild_level),0,	1,	var_glevel
         },
         // *FIXME* min imm level to toggle legend status - Smith.
         {	"legend",	"make target a legend",
@@ -558,6 +565,40 @@ static int var_trust(char_data* ch,
         trust = MAX_TRUST;
 
     vict->trust = trust;
+
+    return 1;
+}
+
+static int var_guild(char_data* ch,
+                     char_data* vict,
+                     Variable* var, const char* arg) {
+    int		guild = atoi(arg);
+
+    CGuild* tclan = CGuild::FindGuild("Clans");
+    sstring_t clans_leader = "";
+    if(tclan)
+        clans_leader = tclan->Master();
+    if((ch->trust < TRUST_LORD) && (ch->name != clans_leader))
+        send_to_char("Only the clan imm and those of high trust can do this.\n\r", ch);
+    else
+        vict->guild = guild;
+
+    return 1;
+}
+
+static int var_glevel(char_data* ch,
+                     char_data* vict,
+                     Variable* var, const char* arg) {
+    int		guild_level = atoi(arg);
+
+    CGuild* tclan = CGuild::FindGuild("Clans");
+    sstring_t clans_leader = "";
+    if(tclan)
+        clans_leader = tclan->Master();
+    if((ch->trust < TRUST_LORD) && (ch->name != clans_leader))
+        send_to_char("Only the clan imm and those of high trust can do this.\n\r", ch);
+    else
+        vict->guild_level = guild_level;
 
     return 1;
 }
