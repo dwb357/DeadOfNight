@@ -132,7 +132,7 @@ L
 #12252
 junk armlets~
 the junk armlets~
-view
+There are armlets made of junk lying here.
 ~
 use~
 9 4 257 134217833
@@ -200,8 +200,8 @@ L
 50
 #ROOMS
 #12250
-Downwards into the rat hole~
-  The sound of soft music and rats running around can be heard from here. 
+Downwards Into the Rat Hole~
+  The sound of soft music and rats running around can be heard from here.
 There is a small path downwards that the noise seems to be coming from. 
 Back up is the sewers.
 ~
@@ -216,7 +216,7 @@ D5
 0 0 12251
 S
 #12251
-Down below the sewers~
+Down Below the Sewers~
   Below the sewers is very dank and musty.  There is pitter patter of
 little feet all around.  There are also bones lying around that look to
 be from past adventurers.
@@ -232,7 +232,7 @@ D4
 0 0 12250
 S
 #12252
-Going down the basement hallway~
+Going Down the Basement Hallway~
   Down the pathway there are more pathways on both sides.  The hallway
 dims as the forks in the path draw near.  There is low music playing in
 the distance.  Its melody is hypnotic.  What an odd place for music, it
@@ -250,7 +250,7 @@ D0
 0 0 12253
 S
 #12253
-The intersection~
+The Intersection~
   The intersection leads downwards to the east, and upwards to the west. 
 Farther to the north is a giant door.
 ~
@@ -273,7 +273,7 @@ D0
 0 0 12258
 S
 #12254
-Going up the hill~
+Going Up the Hill~
   The hill goes higher and higher.  One would think that soon there would
 be a break through to the ground above!  Still the path leads east and
 west, however, remaining underground.
@@ -289,7 +289,7 @@ D1
 0 0 12255
 S
 #12255
-The giant cavern~
+The Giant Cavern~
   Finally there appears to be a light at the end of the tunnel, where
 there is a giant cavern.  Before you unfolds a wonder of nature.  The
 stone on the cavern ceiling is luminous.  It provides enough light to
@@ -304,7 +304,7 @@ D3
 0 0 12254
 S
 #12256
-Going down the hill~
+Going Down the Hill~
   This hill is descending quickly.  It seems to be getting steeper by the
 moment.  You can feel a buzzing in your head.  The farther down the hall
 you move, the stronger it gets.
@@ -320,9 +320,9 @@ D3
 0 0 12257
 S
 #12257
-At the giant cavern~
+At the Giant Cavern~
   The downward slope opens up to a medium sized cavern that is lighted by
-a giant glowing ball of light. There appears to be a fortress in the
+a giant glowing ball of light.  There appears to be a fortress in the
 middle with guards standing all around.  
 ~
 0 0 0
@@ -347,7 +347,7 @@ D0
 0 0 12259
 S
 #12259
-In the long winding tunnel~
+In the Long Winding Tunnel~
   This tunnel splits to the west and the east.  You are able to hear the
 patter of many small feet all around, though unable to tell if they are
 heading toward you or running away.  The sound of them reverberates
@@ -373,7 +373,7 @@ hidden door~
 11 0 12278
 S
 #12260
-A turn in the tunnel~
+A Turn in the Tunnel~
   The tunnel turns to the north once again.  The music seems to be
 getting louder, and much more hypnotic.  There is no apparent reason for
 the music, but it does seem to impose itself over all other sounds, as if
@@ -390,7 +390,7 @@ D0
 0 0 12262
 S
 #12261
-A bend in the pathway~
+A Bend in the Pathway~
   The path turns north here.  The music pulsates with a hypnotic rhythm,
 and you are barely able to hear the patter of many feet keeping time to
 it, as if dancing.  Oddly enough, the music has no apparent source or
@@ -408,7 +408,7 @@ D0
 0 0 12263
 S
 #12262
-Rounding the turn~
+Rounding the Turn~
   The patter of dancing feet stops abruptly as you round the turn, as if
 many eyes are watching you and react in turn.  The walls, floor, and
 ceiling themselves seem to move, though in the dim light it is difficult
@@ -425,7 +425,7 @@ D3
 0 0 12264
 S
 #12263
-Music to your ears~
+Music to Your Ears~
   The hallway is completely dark, save small red dots that surround you
 in every direction but provide no light to your path.  A hypnotic melody
 drones on in the distance, and the small red lights sway in rhythmic
@@ -442,7 +442,7 @@ D1
 0 0 12264
 S
 #12264
-The paths meet~
+The Paths Meet~
   The paths meet here, leading east, west, and north.  The tunnels in
 each direction are barely large enough to creep through, obviously not
 built for someone of your stature.  In fact, not an overall friendly
@@ -463,7 +463,7 @@ D0
 0 0 12265
 S
 #12265
-At the door~
+At the Door~
   The door here is large and wooden.  It is heavy, and possesses a large
 lock that would be enough to intimidate the best of set of picks! 
 Obviously intended to heavily guard whatever lies beyond it.
@@ -479,7 +479,7 @@ The large wooden door with iron hinges.~
 39 100 12266
 S
 #12266
-The throne room~
+The Throne Room~
   The throne room is huge.  The throne is to the north a little ways, and
 the walls are covered with paintings that have seen their better days. 
 The room appears to be very large, and the ceilings very high.  There is
@@ -504,7 +504,7 @@ D3
 0 0 12271
 S
 #12267
-Southeast corner of the throne room~
+Southeast Corner of the Throne Room~
   The remains of some creature lie here, rotting away seemingly
 unnoticed.  The flesh stinks badly, and there are a few small rats still
 feasting here.  Junk lies all around, of no specific type or source.
@@ -520,7 +520,7 @@ D0
 0 0 12268
 S
 #12268
-Eastern side of the throne room~
+Eastern Side of the Throne Room~
   The throne is to the west and to the south is some rotting flesh.  To
 the north is the largest junk pile yet.  There is no apparent reason for
 the junkpile, other than that the inhabitants of this room just plain
@@ -541,7 +541,7 @@ D0
 0 0 12274
 S
 #12269
-The throne~
+The Throne~
   This is where the throne is.  It looks to be the size of a normal man,
 and looks to be easily moveable if one so desired.  It is not very
 elaborate, however, and in fact looks quite junky!  Whomever occupies its
@@ -566,7 +566,7 @@ D2
 0 0 12266
 S
 #12270
-West side of the throne~
+West Side of the Throne~
   From here you can see quite a few rats running around.  There seems to
 be a waterfall to the north and east from here.  Directly to the east is
 the throne of who or whatever lives here.  And to the south is a big pit.  
@@ -586,9 +586,9 @@ D0
 0 0 12272
 S
 #12271
-The giant pit~
- There is a giant pit here.  The ledge doesn't seem to secure.  Maybe you
-shouldn't stand here to long!
+The Giant Pit~
+  There is a giant pit here.  The ledge doesn't seem to secure.  Maybe
+you shouldn't stand here to long!
 ~
 0 5 -1 24 12276 3 24 0
 D1
@@ -601,7 +601,7 @@ D0
 0 0 12270
 S
 #12272
-Nearing the waterfall~
+Nearing the Waterfall~
   The mist from the waterfall is settling on your face, feeling very
 refreshing.  It appears to just fall out of a portal in the sky.  It
 drops into a small pool.  
@@ -617,7 +617,7 @@ D1
 0 0 12273
 S
 #12273
-The pool~
+The Pool~
   The pool is crystal clear and goes down nearly thirty feet.  Something
 is rising from the bottom at a fast pace!
 ~
@@ -636,9 +636,9 @@ D1
 0 0 12274
 S
 #12274
-The giant pile of junk~
+The Giant Pile of Junk~
   What a pile of junk!  No useful objects to be seen, perhaps you'd care
-to poke around and see what might be found? There is something in the
+to poke around and see what might be found?  There is something in the
 junk.  It is shiny and looks as though it has some purpose. 
 Unfortunately, there is also a couple of giant rats running around.
 ~
@@ -653,7 +653,7 @@ D2
 0 0 12268
 S
 #12275
-The pool~
+The Pool~
   The pool is crystal clear and goes down nearly thirty feet.  Something
 is rising from the bottom at a fast pace!
 ~
@@ -672,19 +672,19 @@ D2
 0 0 12269
 S
 #12276
-Bottomless pit~
+Bottomless Pit~
   You just keep falling and falling and falling and falling...
 ~
 0 5 -1 24 12277 3 24 0
 S
 #12277
-Bottomless pit~
+Bottomless Pit~
   You just keep falling and falling and falling and falling...
 ~
 0 5 -1 24 12276 3 24 0
 S
 #12278
-The Rat Kings room~
+The Rat King's Room~
   This is apparently the lair of the Rat King himself.  It looks like the
 room of a deranged being -- junk scattered about, with meaningless
 trinkets displayed in the oddest collections.  Nothing makes sense, the
