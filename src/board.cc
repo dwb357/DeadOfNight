@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/12 03:26:13 $
-*  $Revision: 1.10 $
+*  $Date: 1997/12/12 21:03:15 $
+*  $Revision: 1.11 $
 */
 
 #include "config.h"
@@ -162,7 +162,8 @@ bool Board::read(obj_data* obj, char_data* ch,
 	return(1);
     }
   
-    sprintf(buf, "$n reads message %d titled : %s.", msg, mHead[msg - 1]);
+    snprintf(buf, sizeof(buf), "$n reads message %d titled : %s.",
+	     msg, mHead[msg - 1]);
     act(buf, TRUE, ch, 0, 0, TO_ROOM); 
   
     string_block	sb;
