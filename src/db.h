@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1996/02/07 04:30:04 $
-*  $Revision: 1.8 $
+*  $Date: 1996/02/24 08:44:43 $
+*  $Revision: 1.9 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -350,6 +350,8 @@ int	AddRoomProc(struct room_data* room, const char* name);
 int	MobHasProc(struct char_data* mob, void* proc);
 int	ObjHasProc(struct obj_data* obj, void* proc);
 int	RoomHasProc(struct room_data* room, void* proc);
+
+SpecialProc*	ProcInList(SpecialProc* head, void* proc);
 
 #endif
 
