@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwbx $
-*  $Date: 1998/06/23 02:17:04 $
-*  $Revision: 1.39 $
+*  $Date: 1998/06/23 03:02:42 $
+*  $Revision: 1.40 $
  */
 
 #include "config.h"
@@ -958,22 +958,22 @@ struct spell_info spell_list[] =
 	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
 
     { "climb", SKILL_CLIMB, 24, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          NULL, NULL, NULL, TAR_SKILL,
           { 0, 0, 0, 3, 0, 0, 0, 0, 0 }},
     { "dirt throw", SKILL_DIRT_THROW, 1, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH | TAR_VIOLENT,
+          NULL, NULL, NULL, TAR_SKILL | TAR_VIOLENT,
           { 0, 0, 0, 4, 0, 0, 0, 0, 0 }},
     { "appraise", SKILL_APPRAISE, 12, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          NULL, NULL, NULL, TAR_SKILL,
           { 0, 0, 0, 6, 0, 0, 0, 0, 0 }},
     { "sleight", SKILL_SLEIGHT, 3, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          NULL, NULL, NULL, TAR_SKILL,
           { 0, 0, 0, 8, 0, 0, 0, 0, 0 }},
     { "spy", SKILL_SPY, 3, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          NULL, NULL, NULL, TAR_SKILL,
           { 0, 0, 0, 10, 0, 0, 0, 0, 0 }},
     { "trail", SKILL_TRAIL, 3, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          NULL, NULL, NULL, TAR_SKILL,
           { 0, 0, 0, 20, 0, 0, 0, 0, 0 }},
 
     { NULL }
