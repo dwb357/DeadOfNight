@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/16 05:38:54 $
-*  $Revision: 1.30 $
+*  $Date: 1998/07/23 04:24:46 $
+*  $Revision: 1.31 $
 */
 #include "config.h"
 
@@ -486,7 +486,9 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
     }
 
     if(IS_SET(mob->M_immune, IMM_SHIFT) ||
-       (number(1, 100) > ch->skills[SKILL_SHIFT].learned))
+       (number(1, 100) > (IS_SET(mob->immune, IMM_SHIFT) ?
+			  ch->skills[SKILL_SHIFT].learned / 2 :
+			  ch->skills[SKILL_SHIFT].learned)))
     {
 	send_to_char("You attempt to shift but lose your concentration.\n\r", 
 		     ch);

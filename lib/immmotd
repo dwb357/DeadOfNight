@@ -1,15 +1,16 @@
 			 ** IMMORTAL MOTD **
-			      6 Jul 1998
+			     22 Jul 1998
 
 1.  Reminder, if you're seeing this it's changed, so READ it.
 
-2.  All weapon damage types (value 3) should be checked against the
+2.  IMM_SHIFT has been added to dbedit and to the mud.  I'll be adding
+    it to deadedit soon.
+
+3.  All weapon damage types (value 3) should be checked against the
     following:
        0 smite         1 stab          2 whip          3 slash
        4 smash         5 cleave        6 crush         7 pound
        8 claw          9 bite         10 sting        11 pierce
       13 spear (new)  14 punch
 
-3.  New special proc password for diablo kneel and lunatics jump ship
-
-4.  Argument passing for special procs reworked.
+4.  New special proc password for diablo kneel and lunatics jump ship

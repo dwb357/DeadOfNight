@@ -280,7 +280,8 @@ const char *immunity_names[] =
     "+3",
     "+4",
     "FEAR",
-    "PSIONICS"
+    "PSIONICS",
+    "SHIFT"
     };
 TABLE_SIZE(immunity_names);
 
