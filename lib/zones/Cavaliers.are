@@ -1,100 +1,3 @@
-#MOBILES
-#30575
-cavaliers guard~
-a Cavalier guard~
-The gruff figure of a Cavalier stoically stands guard.
-~
-He quickly appraises your abilities.  You better have a good reason to be
-here.
-~
-65606 0 0 A 7
-100 -20 -20 100d8+7115 10d8+55
-0 0
-7 7 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#30576
-cavaliers receptionist penny~
-Penny~
-Penny Pretty watches over the portal.
-~
-She is a fairly attractive young woman.  Her duties include the careful
-inspection of your material possesions.
-~
-0 0 0 A 0
-1 20 20 1d4 1d3
-0 0
-7 7 2
-P
-receptionist -limited=25
-S
-
-~
-F
-
-~
-#OBJECTS
-#30575
-cavaliers guards vest~
-An odd vest~
-A odd vest lays here, waiting for someone to use it.
-~
-use~
-11 0 1033 0
-0 0 0 0
-8 20000 5000
-L
-50
-#30576
-cavaliers board parchment~
-cavalier board~
-An enormous, glimmering sheet of parchment hovers here.
-~
-use~
-24 3 0 0
-0 0 0 0
-300 1 -1
-P
-board -guild=24 -remove=7 -write=1 -read=1
-#30577
-cavaliers atm~
-cavaliers atm~
-A magical money-changer is affixed to the wall.
-~
-use~
-12 7 0 0
-0 0 0 0
-300 0 0
-P
-atm_machine
-#30578
-cavaliers fountain cooler~
-a water cooler~
-A water cooler rests here, full of rejuvinating mineral water.
-~
-use~
-17 0 0 0
-0 0 0 0
-300 1 -1
-P
-Fountain
-#30579
-cavaliers vault key~
-the Cavaliers key~
-A bright, shiny key lies here with an inscription:  reward for return.
-~
-use~
-18 103 16384 0
-0 0 0 0
-1 1 1
-L
-50
 #ROOMS
 #30575
 In the Thick of It~
@@ -535,6 +438,105 @@ D3
 west~
 3 0 30579
 S
+#MOBILES
+#30575
+cavaliers guard~
+a Cavalier guard~
+The gruff figure of a Cavalier stoically stands guard.
+~
+He quickly appraises your abilities.  You better have a good reason to be
+here.
+~
+65606 0 0 A 7
+100 -20 -20 100d8+7115 10d8+55
+0 0
+7 7 1
+P
+generic_warrior
+P
+blocker clan north cavaliers
+S
+
+~
+F
+
+~
+#30576
+cavaliers receptionist penny~
+Penny~
+Penny Pretty watches over the portal.
+~
+She is a fairly attractive young woman.  Her duties include the careful
+inspection of your material possesions.
+~
+2 0 0 A 0
+1 20 20 1d4 1d3
+0 0
+7 7 2
+P
+receptionist -limited=25
+S
+
+~
+F
+
+~
+#OBJECTS
+#30575
+cavaliers guards vest~
+An odd vest~
+A odd vest lays here, waiting for someone to use it.
+~
+use~
+11 0 1033 0
+0 0 0 0
+8 20000 5000
+L
+50
+#30576
+cavaliers board parchment~
+cavalier board~
+An enormous, glimmering sheet of parchment hovers here.
+~
+use~
+24 3 0 0
+0 0 0 0
+300 1 -1
+P
+board -guild=24 -remove=7 -write=1 -read=1
+#30577
+cavaliers atm~
+cavaliers atm~
+A magical money-changer is affixed to the wall.
+~
+use~
+12 7 0 0
+0 0 0 0
+300 0 0
+P
+atm_machine
+#30578
+cavaliers fountain cooler~
+a water cooler~
+A water cooler rests here, full of rejuvinating mineral water.
+~
+use~
+17 0 0 0
+0 0 0 0
+300 1 -1
+P
+Fountain
+#30579
+cavaliers vault key~
+the Cavaliers key~
+A bright, shiny key lies here with an inscription:  reward for return.
+~
+use~
+18 103 16384 0
+0 0 0 0
+1 1 1
+L
+50
 #ZONE
 #30575
 Hall of Cavaliers~
@@ -549,3 +551,4 @@ E 1     30575     100     5    equip guard vest
 M 0     30575     2     30577    load guard
 E 1     30575     100     5    equip guard vest
 S
+#SHOPS
