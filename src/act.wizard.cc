@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/22 15:01:56 $
-*  $Revision: 1.207 $
+*  $Author: dwb $
+*  $Date: 2002/10/22 22:24:28 $
+*  $Revision: 1.208 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1143,7 +1143,7 @@ void do_stat(COMMAND_ARGS) {
 
         sb.printf(" %s - Name: '%s' [R-Number%d], In room [%ld]",
                   (!IS_NPC(k) ? "PC" : (!IS_MOB(k) ? "NPC" : "MOB")),
-                  GET_NAME(k).c_str(), k->nr, k->in_room);
+		  k->name.c_str(), k->nr, k->in_room);
 
         if(IS_SET(k->delete_flag, DELETE))
             sb.append(" DELETE");
