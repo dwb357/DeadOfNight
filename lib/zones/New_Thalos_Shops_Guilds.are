@@ -412,9 +412,9 @@ F
 
 ~
 #1714
-jailer~
+jailor~
 the new Thalos jailor~
-The Jailer sleeps here, snoring loudly.
+The Jailor sleeps here, snoring loudly.
 ~
 You see a pathetic soul lying here. Some ex-nobleman that has fallen out
 of grace with the Sultan.
@@ -3417,7 +3417,7 @@ D2
 0 -1 1898
 S
 #1900
-Jailer's Room~
+Jailor's Room~
   Climbing down the old wooden ladder you enter a small cave like
 room. There is a small bench with some old magazines and a low burning
 candle sitting off to one side.  A door is set into the stone on the
@@ -5439,8 +5439,8 @@ D 0     1898     1     0    ; Throne Room
 D 0     1898     2     0    ; Throne Room
 M 0     1714     1     1900    ; the jailor
 G 1     1768     1          ; the jail key
-D 0     1900     1     1    ; Jailer's Room
-D 0     1900     4     1    ; Jailer's Room
+D 0     1900     1     1    ; Jailor's Room
+D 0     1900     4     1    ; Jailor's Room
 D 0     1901     0     2    ; Tunnel in the Dungeon
 D 0     1901     2     2    ; Tunnel in the Dungeon
 D 0     1901     3     1    ; Tunnel in the Dungeon

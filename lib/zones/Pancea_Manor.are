@@ -127,9 +127,9 @@ F
 Someone nearby is complaining about something.
 ~
 #1406
-king jailer~
-the jailer~
-A large jailer is here humming softly.
+king jailor~
+the jailor~
+A large jailor is here humming softly.
 ~
 This man is responsible for the King's entertainment.  You wouldn't want
 to ruin his majesty's fun now would you?
@@ -948,7 +948,7 @@ M 0     1404     6     1419    ;servant
 M 0     1404     6     1421    ;servant
 M 0     1404     6     1428    ;servant
 M 0     1404     6     1430    ;servant
-M 0     1406     1     1407    ; Jailer
+M 0     1406     1     1407    ; Jailor
 E 1     1400     1     17    ;silver glowing key
 M 0     1403     4     1429    ;King guard wandering
 M 0     1403     4     1407    ;King guard wandering

@@ -18,11 +18,11 @@ F
 
 ~
 #5201
-skull bearer jailer~
-the skull bearer jailer~
-The jailer of the skull bearers stands here abusing his prisoners.
+skull bearer jailor~
+the skull bearer jailor~
+The jailor of the skull bearers stands here abusing his prisoners.
 ~
-The jailer has had a horrible life. The only way he can make his life
+The jailor has had a horrible life. The only way he can make his life
 look good is to make others miserable. This is a creature who really
 enjoys his job...
 ~
@@ -30,12 +30,12 @@ enjoys his job...
 30 -9 -9 30d8+588 3d8+17
 -1 6000 110000 25
 -1 -1 1
-The jailer cracks his whip across the back of a prisoner. OUCH!!!
+The jailor cracks his whip across the back of a prisoner. OUCH!!!
 ~
 You hear the crack of a whip followed by a scream of pain.
 ~
 S
-The jailer cracks his whip across the back of a prisoner. OUCH!!!
+The jailor cracks his whip across the back of a prisoner. OUCH!!!
 ~
 F
 You hear the crack of a whip followed by a scream of pain.
@@ -327,7 +327,7 @@ A
 A
 4 1
 #5212
-jailers whip bull~
+jailors whip bull~
 a black bull whip~
 A black coil of leather has been left behind
 ~
@@ -1357,7 +1357,7 @@ M 0     5202     1     5228    ; A Skull Bearer
 E 1     5206     0     6    ; A Skull Bearer's helm
 E 2     5205     0     12    ; a cloak of The Skull Bearers
 E 3     5204     0     16    ; A sword of the Skull Bearers
-M 0     5201     1     5229    ; The Skull Bearer Jailer
+M 0     5201     1     5229    ; The Skull Bearer Jailor
 E 1     5206     0     6    ; A Skull Bearer's helm
 E 2     5205     0     12    ; a cloak of The Skull Bearers
 E 3     5212     0     16    ; A black bull whip

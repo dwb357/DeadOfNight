@@ -22,9 +22,9 @@ F
 
 ~
 #5151
-jailer~
-the evil jailer~
-The horrible jailer of Genghis Khan is here.
+jailor~
+the evil jailor~
+The horrible jailor of Genghis Khan is here.
 ~
 He is very large and mean.  His eyes glow with a fiery red light.
 ~
@@ -840,7 +840,7 @@ The Cell Block~
   This dark hallway is where the prisoners of Genghis Khan are stored
 until he finds time enough to kill them.  The floor is wet with blood
 and the air smells of death and blood.  Suddenly all the screams stop
-and everything is quiet.  You wonder if the evil jailer has run out
+and everything is quiet.  You wonder if the evil jailor has run out
 of victims for his torture sessions. 
 ~
 29 585 0
@@ -889,7 +889,7 @@ D0
 S
 #5178
 The Cell Block~
-  This is another room where the Jailer holds his torture
+  This is another room where the Jailor holds his torture
 sessions. Blunt instruments of torture lie on a table nearby.
 The silence is suddenly broken by a horrible scream and a dull thud
 to the south.  You know something terrible is there and you don't
@@ -939,11 +939,11 @@ the wall.
 S
 #5181
 The Cell Block~
-  This intersection serves as the Jailer's fun room.  One of
+  This intersection serves as the Jailor's fun room.  One of
 the prisoners is tied to the ceiling and was used as a punching
-bag. Another was used to test the sharpness of the Jailer's blade.
+bag. Another was used to test the sharpness of the Jailor's blade.
 You sense that more blood has been spilled in this one room than in
-most wars. The Jailer's private chamber is to the east and cells are
+most wars. The Jailor's private chamber is to the east and cells are
 to the North and South. 
 ~
 29 584 0
@@ -989,13 +989,13 @@ D0
 0 0 5181
 S
 #5184
-The Jailer's Room~
+The Jailor's Room~
   you have never seen a more terrifying place than this.  Fires burn
 in braziers in the four corners of the room shedding an evil light
 all over the room.  A water clock filled with blood drips evilly on
 the south wall.  After two to three drops you already fell agitated
 and very nervous.  In the center of the room sittin on a chair made
-of human bones sits the Mongol Jailer.  He glows with an eerie light.
+of human bones sits the Mongol Jailor.  He glows with an eerie light.
 He throws back his head and cackles with glee as you enter.  Suddenly,
 he gets up, drawing a great sword in one fluid motion, and leaps to
 the ATTACK!! 
@@ -1294,7 +1294,7 @@ M 0     5156     19     5173    ; A Mongolian Guard
 M 0     5158     15     5184    ; an Efreet
 M 0     5158     15     5184    ; an Efreet
 M 0     5158     15     5184    ; an Efreet
-M 0     5151     1     5184    ; The Evil Jailer
+M 0     5151     1     5184    ; The Evil Jailor
 E 1     5153     0     16    ; A Skullblade
 M 0     5156     19     5185    ; A Mongolian Guard
 M 0     5156     19     5185    ; A Mongolian Guard

@@ -280,21 +280,22 @@ D5
 0 0 9258
 E
 public~
-The three main public channels are segmented.  Each has its own use,
-please use these channels appropriately. 'Rumor' -- This channel is
-intended for all public 'in character'
-           messages. 'Shout' -- This channel is intended for all public
-'out of character'
-           messages.  This includes contacting immortals. 'Auction' --
-This channel is intended for publicly auctioning off items.
-             Please use this only for advertising, or bidding on items.
+  The three main public channels are segmented.  Each has its own use,
+please use these channels appropriately.
+  'Rumor' -- This channel is intended for all public 'in character'
+          messages.
+  'Shout' -- This channel is intended for all public 'out of
+          character' messages.  This includes contacting immortals.
+  'Auction' -- This channel is intended for publicly auctioning off
+          items.  Please use this only for advertising, or bidding on
+          items.
 ~
 E
 immortal~
-There are two methods of contacting immortals.  The best way to catch the
-attention of the immortal staff is 'page'.  Help is available with the
-command 'help page'.  The alternate method is through the 'shout'
-channel.
+  There are two methods of contacting immortals.  The best way to
+catch the attention of the immortal staff is 'page'.  Help is
+available with the command 'help page'.  The alternate method is
+through the 'shout' channel.
 ~
 S
 #9265
