@@ -1229,7 +1229,7 @@ a jacket~
 A jacket with many many pockets.
 ~
 use~
-15 0 131073 2097156
+15 0 1033 2097156
 250 0 0 0
 0 20000 50000
 A
@@ -1267,8 +1267,8 @@ M 0     11698     3     11701    load dracula maid
 M 0     11698     3     11701    load dracula maid
 M 0     11699     1     11706    load new vampire
 M 0     11700     1     11706    load dracula moon mage
-E 1     11698     1     19    load earring
-E 2     11699     1     6    load hat
+E 1     11698     0     19    load earring
+E 2     11699     0     6    load hat
 M 0     11701     2     11708    load gargoyle guard
 E 1     11700     0     10    load arm plates
 M 0     11701     2     11708    load gargoyle guard
@@ -1287,13 +1287,13 @@ M 0     11708     1     11700    load bartender
 M 0     11694     8     11705    load guard vampire
 M 0     11694     8     11705    load guard vampire
 M 0     11694     8     11720    load vampire guard
-E 1     11694     1     8    load leather boots
+E 1     11694     20     8    load leather boots
 M 0     11694     8     11720    load vampire guard
 M 0     11694     8     11723    load vampire guard
 M 0     11694     8     11723    load vampire guard
 M 0     11694     8     11716    load vampire guard
 M 0     11709     1     11723    load vampire captain
-E 1     11705     3     11    load stripes
+E 1     11705     5     11    load stripes
 D 0     11693     0     2    close door north
 D 0     11708     5     1    close door down
 D 0     11708     3     1    close door west
