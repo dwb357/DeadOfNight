@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/25 07:15:52 $
-*  $Revision: 1.99 $
+*  $Date: 1997/04/28 23:23:24 $
+*  $Revision: 1.100 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1460,10 +1460,10 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		}
 		if(aff->mana_cost)
 		{
+		    struct char_data* caster = FindChar(aff->caster);
 		    sb.printf("     Mana: %d  Caster: %s\n\r",
 			      aff->mana_cost,
-			      aff->caster ? GET_NAME(FindChar(aff->caster))
-			      : "disconnected...");
+			      caster ? GET_NAME(caster) : "disconnected...");
 		}
 		if(aff->duration)
 		{
