@@ -5992,6 +5992,19 @@ Inst:    percussion
 stop whatever they are doing and dance.  The dance is so vigorous that
 any victims will quickly tire.  
 #
+"DANCE OF THE WITCH" "WITCH"
+Type:    song
+Class:   bard
+Level:   75
+Syntax:  sing witches
+Inst:    percussion
+
+  This song has been described by one faithful as a Grateful Dead
+concert.  To quote, "You eat something weird, dance alot, get tired,
+but feel real magical."  The something wierd is a sprig of mistletoe.
+The really magical is a restoration of mana.  Dancing alot and getting
+tired you can hopefully figure out on your own.
+#
 "RIDDLE"
 Type:    riddle
 Class:   bard
