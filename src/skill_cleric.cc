@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/16 06:11:19 $
-*  $Revision: 1.20 $
+*  $Date: 1998/12/27 09:02:30 $
+*  $Revision: 1.21 $
 */
 #include "config.h"
 
@@ -200,13 +200,23 @@ public:
 		    update_pos(ch);
 		    DamageEpilog(NULL, ch);
 		}
+		else if(IS_SET(rp->room_flags, CIVILIZED))
+		    send_to_char("Nothing happens.\n\r", ch);
 		else
+		{
+		    ch->alignment = max(-1000, ch->alignment - 50);
 		    REMOVE_BIT(rp->room_flags, SACRED);
+		}
 	    }
 	    else
 	    {
-		ch->alignment = min(1000, ch->alignment + 50);
-		SET_BIT(rp->room_flags, SACRED);
+		if(IS_SET(rp->room_flags, CIVILIZED))
+		    send_to_char("Nothing happens.\n\r", ch);
+		else
+		{
+		    ch->alignment = min(1000, ch->alignment + 50);
+		    SET_BIT(rp->room_flags, SACRED);
+		}
 
 		StartVampire(rp);
 	    }
