@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:36:25 $
-*  $Revision: 1.103 $
+*  $Date: 1998/03/02 03:31:53 $
+*  $Revision: 1.104 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1645,99 +1645,6 @@ void do_weather(struct char_data *ch, char *argument, int)
 }
 
 
-void do_helptopics(struct char_data *ch, char *, int)
-{
-  int 	i;
-  string_block sb;
-    
-  if (IS_NPC(ch))
-    return;
-
-  sb.append("The following help topics are available to you:\n\r\n\r");
-
-  for (i = 0; i<top_of_helpt; i++)
-    sb.printf("%-25s%s", help_index[i].keyword,
-	      (i%3) == 2 ? "\n\r" : "");
-
-  sb.printf("\n\rTotal number of help topics on system: %d\n\r", i);
-
-  sb.page_string(ch);
-}
-
-static int exact_match(const char* a, help_index_element* el)
-{
-    return strcmp(a, el->keyword);
-}
-
-static int start_match(const char* a, help_index_element* el)
-{
-    static const char* key = 0;
-    static int len;
-
-    if(!key || key != a)
-    {
-	if(a)
-	    len = strlen(a);
-	key = a;
-    }
-
-    if(!a)
-	return 0;
-
-    return strncmp(a, el->keyword, len);
-}
-
-void do_help(struct char_data *ch, char* argument, int)
-{
-    char buf[MAX_STRING_LENGTH];
-    help_index_element* it;
-
-    if (!ch->desc)
-	return;
-  
-    if (!help_index) 
-    {
-	send_to_char("The help table is currently not available.", ch);
-	return;
-    }
- 
-    for(;isspace(*argument); argument++)  ;
-  
-    if (!*argument)
-	argument = "help";
-  
-    start_match(0, 0);
-
-    if((it = (help_index_element*) bsearch(argument, help_index, 
-					   top_of_helpt + 1,
-					   sizeof(*help_index), 
-					   exact_match)) == 0)
-	it = (help_index_element*) bsearch(argument, help_index, 
-					   top_of_helpt + 1,
-					   sizeof(*help_index), 
-					   start_match);
-
-    if(it)
-    {
-	string_block sb;
-
-	fseek(help_fl, it->pos, 0);
-	for (;;)
-	{
-	    fgets(buf, 80, help_fl);
-	    if (*buf == '#')
-		break;
-	    sb.append(buf);
-	    sb.append("\r");
-	}
-	sb.page_string(ch);
-    }
-    else
-    {
-	send_to_char("There is no help on that topic.\n\r",ch);
-    }
-}
-
 void do_wizhelp(struct char_data *ch, char *argument, int cmd)
 {
     string_block sb;
@@ -2195,35 +2102,6 @@ void do_equipment(struct char_data *ch, char *argument, int cmd)
 {
   send_to_char("You are using:\n\r", ch);
   show_equiped(ch, ch);
-}
-
-
-void do_policy(struct char_data *ch, char *argument, int cmd)
-{
-    policy.page_string(ch);
-}
-
-void do_credits(struct char_data *ch, char *argument, int cmd)
-{
-    credits.page_string(ch);
-}
-
-
-void do_news(struct char_data *ch, char *argument, int cmd)
-{
-    news.page_string(ch);
-}
-
-
-void do_info(struct char_data *ch, char *argument, int cmd)
-{
-    info.page_string(ch);
-}
-
-
-void do_wizlist(struct char_data *ch, char *argument, int cmd)
-{
-    wizlist.page_string(ch);
 }
 
 
@@ -2905,12 +2783,6 @@ void do_last(struct char_data *ch, char *argument, int cmd)
 	if(loaded)
 	    delete target;
     }
-}
-
-void do_read_motd(struct char_data* ch, char* argument, int cmd)
-{
-    motd.page_string(ch);
-    ch->motd = motd_time;
 }
 
 void do_terrain (struct char_data *ch, char *argument, int cmd)

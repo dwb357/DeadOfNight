@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/24 00:08:50 $
-*  $Revision: 1.25 $
+*  $Date: 1998/03/02 03:33:10 $
+*  $Revision: 1.26 $
 */
 
 #include "config.h"
@@ -401,6 +401,7 @@ void game_loop(int s)
 		{
 		    FD_CLR(point->descriptor, &output_set);
 		    if(point->output.head)
+		    {
 			if (process_output(point) < 0)
 			{
 			    FD_CLR(point->descriptor, &exc_set);
@@ -410,6 +411,7 @@ void game_loop(int s)
 			else if(point->character)
 			    point->prompt_timer =
 				point->character->prompt_delay;
+		    }
 		    else if(point->connected == CON_DISCONNECT)
 			close_socket(point);
 		}

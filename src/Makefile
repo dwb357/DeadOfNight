@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/01/29 00:56:32 $
-#  $Revision: 1.56 $
+#  $Date: 1998/03/03 03:16:10 $
+#  $Revision: 1.57 $
 #
 
 #
@@ -164,6 +164,7 @@ FILES_c =  \
 	spelltab.cc \
 	stats.cc \
 	strstr.cc \
+	textfiles.cc \
 	track.cc \
 	triggers.cc \
 	util_time.cc \
@@ -232,6 +233,7 @@ FILES_h = \
 	sstring.h \
 	stats.h \
 	structs.h \
+	textfiles.h \
 	timers.h \
 	track.h \
 	trap.h \

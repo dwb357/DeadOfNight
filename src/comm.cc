@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/24 00:08:49 $
-*  $Revision: 1.33 $
+*  $Date: 1998/03/02 03:31:58 $
+*  $Revision: 1.34 $
 ************************************************************************* */
 
 #include "config.h"
@@ -69,6 +69,7 @@
 #include "vnum.h"
 #include "find.h"
 #include "sblock.h"
+#include "textfiles.h"
 
 #define MAX_NAME_LENGTH 15
 #define MAX_HOSTNAME   256
@@ -433,11 +434,6 @@ int new_descriptor(int s)
     /* prepend to list */
     list_push(&descriptor_list, &newd->link);
 
-    greeting.send(newd);
-
-    SEND_TO_Q("By what name do you wish to be known? ", newd);
-    newd->input_fun = NULL;
-  
     return(0);
 }
 

@@ -550,6 +550,7 @@
 #define	CON_IMOTD	6
 #define CON_IDENTD	7
 #define CON_RECONNECT	8	// really this one's fake...
+#define CON_GREETING	9
 
 /* god commands */  
 #define GCMD_CMDSET 	((uqword) 1 << 1)
@@ -603,5 +604,34 @@
 
 #define TRUE  1
 #define FALSE 0
+
+/* data files used by the game system */
+#define WORLD_FILE        "tinyworld.wld" /* room definitions           */
+#define MOB_FILE          "tinyworld.mob" /* monster prototypes         */
+#define OBJ_FILE          "tinyworld.obj" /* object prototypes          */
+#define ZONE_FILE         "tinyworld.zon" /* zone defs & command tables */
+#define SCRIPT_FILE	  "tinyworld.scr" /* script prototypes		*/
+#define CREDITS_FILE      "credits"       /* for the 'credits' command  */
+#define NEWS_FILE         "news"          /* for the 'news' command     */
+#define POLICY_FILE	  "policy"	  /* for the 'policy' command   */
+#define MOTD_FILE         "motd"          /* messages of today          */
+#define IMOTD_FILE        "immmotd"	  /* messages of today          */
+#define PLAYER_DIR	  "players.d"	  /* directory of saved players */
+#define PLAYER_FILE       "players"       /* the player database        */
+#define TIME_FILE         "time"          /* game calendar information  */
+#define IDEA_FILE         "ideas"         /* for the 'idea'-command     */
+#define TYPO_FILE         "typos"         /*         'typo'             */
+#define BUG_FILE          "bugs"          /*         'bug'              */
+#define MESS_FILE         "messages"      /* damage message             */
+#define SOCMESS_FILE      "actions"       /* messgs for social acts     */
+#define HELP_KWRD_FILE    "help_table"    /* for HELP <keywrd>          */
+#define HELP_PAGE_FILE    "help"          /* for HELP <CR>              */
+#define INFO_FILE         "info"          /* for INFO                   */
+#define WIZLIST_FILE      "wizlist"       /* for WIZLIST                */
+#define POSEMESS_FILE     "poses"         /* for 'pose'-command         */
+#define BAN_FILE          "ban.list"      /* to save wizlock list       */
+#define GREETING	  "greeting"	  /* connection banner		*/
+#define	SONG_FILE	  "songs"	  /* bardic songs and lyrics    */
+#define CLAN_FILE	  "clan"	  /* clan definitions		*/
 
 #endif

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/22 04:30:52 $
-*  $Revision: 1.11 $
+*  $Date: 1997/05/09 23:10:43 $
+*  $Revision: 1.12 $
 ************************************************************************ */
 
 #include "config.h"
@@ -818,122 +818,6 @@ void do_setskill(struct char_data *ch, char *arg, int cmd)
 
 /* One_Word is like one_argument, execpt that words in quotes "" are */
 /* regarded as ONE word                                              */
-
-char *one_word(char *argument, char *first_arg )
-{
-	int found, begin, look_at;
-
-	found = begin = 0;
-
-	do
-	{
-		for ( ;isspace(*(argument + begin)); begin++);
-
-		if (*(argument+begin) == '\"') {  /* is it a quote */
-
-			begin++;
-
-			for (look_at=0; (*(argument+begin+look_at) >= ' ') && 
-			    (*(argument+begin+look_at) != '\"') ; look_at++)
-				*(first_arg + look_at) = LOWER(*(argument + begin + look_at));
-
-			if (*(argument+begin+look_at) == '\"')
-				begin++;
-
-		} else {
-
-			for (look_at=0; *(argument+begin+look_at) > ' ' ; look_at++)
-				*(first_arg + look_at) = LOWER(*(argument + begin + look_at));
-
-		}
-
-		*(first_arg + look_at) = '\0';
-		begin += look_at;
-	}
-	while (fill_word(first_arg));
-
-	return(argument+begin);
-}
-
-
-int help_compare(const void* a, const void* b)
-{
-    return strcmp(((struct help_index_element*) a)->keyword,
-		  ((struct help_index_element*) b)->keyword);
-}
-
-void build_help_index(void)
-{
-    struct help_index_element *list = 0;
-    char buf[81], tmp[81], *scan;
-    long pos;
-    int nr = 0, max = 0;
-
-    if(!(help_fl = fopen(HELP_KWRD_FILE, "r")))
-    {
-	log("  Could not open help file.");
-	return;
-    }
-    
-    for (;;)
-    {
-	pos = ftell(help_fl);
-	fgets(buf, 81, help_fl);
-	*(buf + strlen(buf) - 1) = '\0';
-	scan = buf;
-	for (;;)
-	{
-	    /* extract the keywords */
-	    scan = one_word(scan, tmp);
-
-	    if (!*tmp)
-		break;
-
-	    if(nr >= max)
-	    {
-		max += 16;
-		if (!list) {
-		    CREATE(list, struct help_index_element, max);
-		} else  {
-		    RECREATE(list, struct help_index_element, max);
-		}
-	    }
-
-	    list[nr].pos = pos;
-	    list[nr].keyword = str_dup(tmp);
-
-	    nr++;
-	}
-	/* skip the text */
-	do
-	    fgets(buf, 81, help_fl);
-	while (*buf != '#');
-	if ((*(buf + 1) == '~') || feof(help_fl))
-	    break;
-    }
-
-    /* we might as well sort the stuff */
-    qsort(list, nr, sizeof(*list), help_compare);
-
-    help_index = list;
-    top_of_helpt = nr - 1;
-}
-
-void delete_help_index(void)
-{
-    int i;
-
-    for(i = 0 ; i <= top_of_helpt ; ++i)
-	if(help_index[i].keyword)
-	    FREE(help_index[i].keyword);
-    FREE(help_index);
-
-    help_index = 0;
-    top_of_helpt = 0;
-
-    fclose(help_fl);
-    help_fl = 0;
-}
 
 void page_string(struct descriptor_data *d, const char *str, int keep_internal)
 {

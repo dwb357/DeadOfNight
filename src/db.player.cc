@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/03/02 03:32:00 $
-*  $Revision: 1.77 $
+*  $Date: 1998/03/03 03:16:16 $
+*  $Revision: 1.78 $
  */
 
 
@@ -39,14 +39,14 @@
 #include "timers.h"
 #include "periodic.h"
 #include "CAliases.h"
+#include "sblock.h"
 
-#define PLAYER_VERSION		16
+const int PLAYER_VERSION	= 16;
+
 #define TANNED_GEAR_WEAPON      6648
 
-static long file_version;
+long file_version;
 int player_count = 0;
-
-string_block wizlist;
 
 /* forward declarations */
 DIR* open_sub_dir(char* path, char sub);
@@ -1131,117 +1131,6 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
   update_speed(ch);
   
   return status;
-}
-
-	 /* generate index table for the player file */
-#define GODS_PER_LEVEL 5
-static struct wiz_info
-{
-    char* title;
-    int number;
-    char* members[GODS_PER_LEVEL];
-}
-wizards[] = 
-{
-    {	"Immortal" 	},
-    {	"Creator" 	},
-    {	"Saint" 	},
-    {	"Demi-God" 	},
-    {	"Lesser God" 	},
-    {	"God" 		},
-    {	"Greater God" 	},
-    {	"Lord" 		},
-    {	"Implementor" 	},
-    {	"Supreme Taco" 	},
-    {	0		}
-};
-
-void boot_players(const char* dir)
-{
-    struct char_data* ch;
-    PlayerDir* pd;
-    struct wiz_info* ptr;
-    char buf[256];
-    char* p;
-    int i, max;
-    int count_by_version[PLAYER_VERSION + 1];
-    
-    for(i = 0 ; i <= PLAYER_VERSION ; ++i)
-	count_by_version[i] = 0;
-    
-    if(!(pd = OpenPlayers(dir)))
-    {
-	perror(dir);
-	exit(1);
-    }
-
-    while((ch = ReadPlayer(pd, READ_ALL | READ_DO_COUNT)) != 0)
-    {
-	BEGIN_ACTOR(ch)
-	{
-	    player_count++;
-	    count_by_version[file_version]++;
-	
-	    if(IS_GOD(ch))
-	    {
-		ptr = wizards + GET_TRUST(ch);
-
-		if(ptr->number >= GODS_PER_LEVEL)
-		    print_log("Too many gods at level %d\n", GET_TRUST(ch));
-		else
-		{
-		    char* line;
-		    CREATE(line, char, 
-			   strlen(GET_NAME(ch)) +
-			   strlen(GET_TITLE(ch)) + 4);
-		    mm_perm(line, 1);
-		    sprintf(line, "%s %s\n\r", GET_NAME(ch), GET_TITLE(ch));
-		    ptr->members[ptr->number++] = line;
-		}
-	    }
-	    else
-		add_char_to_hero_list(ch);
-
-	    extract_char(ch);
-	}
-	END_ACTOR;
-    }
-    
-    ClosePlayers(pd);
-
-    for(i = 0 ; i < PLAYER_VERSION + 1 ; ++i)
-	if(count_by_version[i])
-	{
-	    print_log("Version %d player files: %d",
-		      i, count_by_version[i]);
-	}
-    
-    for(ptr = &wizards[MAX_TRUST] ; ptr >= wizards ; ptr--)
-    {
-	if(ptr->number > 0)
-	{
-	    wizlist.append("\n\r");
-
-	    sprintf(buf, "%s%s (%d) [%d]\n\r",
-		    ptr->title, (ptr->number > 1) ? "s" : "",
-		    (ptr - wizards), ptr->number);
-	    wizlist.center(buf, 78);
-
-	    for(i = 0 ; i < ptr->number ; ++i)
-		wizlist.center(ptr->members[i], 78);
-	}
-    }
-
-    wizlist.append("\n\r");
-    
-    max = 0;
-    for(i = 0; i <= 9; i++)
-	max += wizards[i].number;
-
-    sprintf(buf, "Total Immortals: %d\n\r", max);
-    wizlist.center(buf, 78);
-
-    wizlist.append("\n\r");
 }
 
 PlayerDir* OpenPlayers(const char* dirName)

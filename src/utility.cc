@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/02/06 02:37:32 $						  *
-*  $Revision: 1.90 $							  *
+*  $Date: 1998/02/08 22:30:38 $						  *
+*  $Revision: 1.91 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -48,6 +48,8 @@
 #include "timers.h"
 #include "periodic.h"
 #include "weather.h"
+#include "actor.h"
+#include "sblock.h"
 
 /* forward declarations */
 int RecCompObjNum(struct obj_data* o, int obj_num);
@@ -2428,5 +2430,118 @@ void ClearHunt (struct char_data *ch)
 	path_kill(ch->hunt_info);
 	ch->hunt_info = 0;
     }
+}
+
+string_block wizlist;
+
+void boot_players(const char* dir)
+{
+    /* generate index table for the player file */
+#define GODS_PER_LEVEL 5
+    static struct wiz_info
+    {
+	char* title;
+	int number;
+	char* members[GODS_PER_LEVEL];
+    }
+    wizards[] = 
+    {
+	{	"Immortal" 	},
+	{	"Creator" 	},
+	{	"Saint" 	},
+	{	"Demi-God" 	},
+	{	"Lesser God" 	},
+	{	"God" 		},
+	{	"Greater God" 	},
+	{	"Lord" 		},
+	{	"Implementor" 	},
+	{	"Supreme Taco" 	},
+	{	0		}
+    };
+    struct char_data* ch;
+    PlayerDir* pd;
+    struct wiz_info* ptr;
+    char buf[256];
+    char* p;
+    int i, max;
+    int count_by_version[PLAYER_VERSION + 1];
+    extern long file_version;
+
+    for(i = 0 ; i <= PLAYER_VERSION ; ++i)
+	count_by_version[i] = 0;
+    
+    if(!(pd = OpenPlayers(dir)))
+    {
+	perror(dir);
+	exit(1);
+    }
+
+    while((ch = ReadPlayer(pd, READ_ALL | READ_DO_COUNT)) != 0)
+    {
+	BEGIN_ACTOR(ch)
+	    {
+		player_count++;
+		count_by_version[file_version]++;
+	
+		if(IS_GOD(ch))
+		{
+		    ptr = wizards + GET_TRUST(ch);
+
+		    if(ptr->number >= GODS_PER_LEVEL)
+			print_log("Too many gods at level %d\n", GET_TRUST(ch));
+		    else
+		    {
+			char* line;
+			CREATE(line, char, 
+			       strlen(GET_NAME(ch)) +
+			       strlen(GET_TITLE(ch)) + 4);
+			mm_perm(line, 1);
+			sprintf(line, "%s %s\n\r", GET_NAME(ch), GET_TITLE(ch));
+			ptr->members[ptr->number++] = line;
+		    }
+		}
+		else
+		    add_char_to_hero_list(ch);
+
+		extract_char(ch);
+	    }
+	END_ACTOR;
+    }
+    
+    ClosePlayers(pd);
+
+    for(i = 0 ; i < PLAYER_VERSION + 1 ; ++i)
+	if(count_by_version[i])
+	{
+	    print_log("Version %d player files: %d",
+		      i, count_by_version[i]);
+	}
+    
+    for(ptr = &wizards[MAX_TRUST] ; ptr >= wizards ; ptr--)
+    {
+	if(ptr->number > 0)
+	{
+	    wizlist.append("\n\r");
+
+	    sprintf(buf, "%s%s (%d) [%d]\n\r",
+		    ptr->title, (ptr->number > 1) ? "s" : "",
+		    (ptr - wizards), ptr->number);
+	    wizlist.center(buf, 78);
+
+	    for(i = 0 ; i < ptr->number ; ++i)
+		wizlist.center(ptr->members[i], 78);
+	}
+    }
+
+    wizlist.append("\n\r");
+    
+    max = 0;
+    for(i = 0; i <= 9; i++)
+	max += wizards[i].number;
+
+    sprintf(buf, "Total Immortals: %d\n\r", max);
+    wizlist.center(buf, 78);
+
+    wizlist.append("\n\r");
 }
 

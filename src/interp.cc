@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/02 03:33:09 $
-*  $Revision: 1.66 $
+*  $Date: 1998/03/03 03:16:18 $
+*  $Revision: 1.67 $
 */
 
 #include "config.h"
@@ -41,6 +41,7 @@
 #include "vnum.h"
 #include "timers.h"
 #include "CAliases.h"
+#include "textfiles.h"
 
 inline int STATE(descriptor_data* d)
 {
@@ -421,13 +422,21 @@ con_states[] =
     { 1, AUTH_MESSAGE },			// CON_AUTH
     { 1, "Type Enter to Continue:"},		// CON_MOTD
     { 1, "Type Enter to Continue:"},		// CON_IMOTD
-    { 1, "Site Authorization, please wait:" }	// CON_IDENTD
+    { 1, "Site Authorization, please wait:" },	// CON_IDENTD
+    { 1, NULL },				// CON_RECONNECT
+    { 1, NULL }					// CON_GREETING
 };
 
 void set_connected(descriptor_data* d, int state)
 {
-    if(state == CON_AUTH)
+    switch(state)
     {
+    case CON_GREETING:
+	greeting.send(d);
+	state = CON_NAME;
+	break;
+
+    case CON_AUTH:
 	if(AUTH_PLAYER == 0 || player_count <= 0)
 	{
 	    create_player(d->character);
@@ -437,15 +446,18 @@ void set_connected(descriptor_data* d, int state)
 	d->auth_state = NEWBIE_CHANCES;
 
 	request_auth(d);
+	break;
+
+    case CON_MOTD:
+	if((state = show_motd(d)) != CON_IMOTD)
+	    break;
+
+    case CON_IMOTD:
+	state = show_imotd(d);
+	break;
     }
 
-    if(state == CON_MOTD)
-	state = show_motd(d);
-    
-    if(state == CON_IMOTD)
-	state = show_imotd(d);
-
-    if(state >= 0 && state <= CON_IDENTD)
+    if(state >= 0 && state <= CON_GREETING)
     {
 	con_state*	s = con_states + state;
 

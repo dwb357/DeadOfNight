@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/02 03:31:58 $
-*  $Revision: 1.22 $
+*  $Date: 1998/03/03 03:16:15 $
+*  $Revision: 1.23 $
 ***************************************************************************/
 
 #include "config.h"
@@ -46,31 +46,13 @@
 #include "siteban.h"
 #include "scripts.h"
 #include "CGuild.h"
+#include "textfiles.h"
 
 /**************************************************************************
 *  declarations of most of the 'global' variables                         *
 ************************************************************************ */
 
 struct message_list fight_messages[MAX_MESSAGES]; /* fighting messages   */
-
-string_block policy;
-string_block credits;
-string_block news;
-string_block help;
-string_block info;
-string_block greeting;
-
-string_block motd;
-time_t motd_time;
-
-string_block imotd;
-time_t imotd_time;
-
-FILE     *help_fl;                   /* file for help texts (HELP <kwd>)*/
-
-struct help_index_element *help_index = 0;
-
-int top_of_helpt;                     /* top of help index table         */
 
 int db_stubs = 0;
 
@@ -91,17 +73,8 @@ void boot_db(void)
     log("Resetting the game time:");
     reset_time();
 
-    log("Reading news, credits, help, info, policy and motd.");
-    news.load(NEWS_FILE);
-    policy.load(POLICY_FILE);
-    credits.load(CREDITS_FILE);
-    motd.load(MOTD_FILE);
-    motd_time = file_mtime(MOTD_FILE);
-    imotd.load(IMOTD_FILE);
-    imotd_time = file_mtime(IMOTD_FILE);
-    help.load(HELP_PAGE_FILE);
-    info.load(INFO_FILE);
-    greeting.load(GREETING);
+    log("Reading info files:");
+    boot_text_files();
 
     log("Booting Mobiles.");
     boot_mobiles(MOB_FILE);
@@ -215,6 +188,8 @@ void close_world(void)
     unload_songs();
     log("kill bans");
     kill_bans();
+    log("kill text files");
+    kill_text_files();
 }
 
 /* reset the time in the game from file */

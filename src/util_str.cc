@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/01/09 03:21:37 $						  *
-*  $Revision: 1.17 $							  *
+*  $Date: 1998/01/28 03:27:47 $						  *
+*  $Revision: 1.18 $							  *
 */
 
 #include "config.h"
@@ -624,14 +624,16 @@ extern "C" char* strdup(const char* src)
 
 char* get_quoted(char* src, char* dst)
 {
+    char	quote = 0;
+
     while(isspace(*src))
 	src++;
     
-    if(*src == '\'')
+    if(*src == '\'' || *src == '"')
     {
-	src++;
+	quote = *src++;
 
-	while(*src && *src != '\'')
+	while(*src && *src != quote)
 	    *dst++ = *src++;
 	
 	if(*src)
@@ -647,3 +649,4 @@ char* get_quoted(char* src, char* dst)
     
     return src;
 }
+

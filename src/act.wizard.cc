@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/02 03:31:56 $
-*  $Revision: 1.117 $
+*  $Date: 1998/03/03 03:16:12 $
+*  $Revision: 1.118 $
 ************************************************************************* */
 
 #include "config.h"
@@ -57,6 +57,7 @@
 #include "actor.h"
 #include "shop.h"
 #include "find.h"
+#include "textfiles.h"
 
 #ifdef __cplusplus
 extern "C"
@@ -4150,9 +4151,4 @@ void do_wizlock(struct char_data *ch, char *argument, int cmd)
 	send_to_char("Usage: wizlock <level>|on|off\n\r", ch);
 }
 
-void do_imotd(struct char_data* ch, char* argument, int cmd)
-{
-    imotd.page_string(ch);
-    ch->imotd = imotd_time;
-}
 

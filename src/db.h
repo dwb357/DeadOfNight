@@ -6,44 +6,13 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/02 03:31:59 $
-*  $Revision: 1.35 $
+*  $Date: 1998/03/03 03:16:15 $
+*  $Revision: 1.36 $
 ************************************************************************* */
 
 #include "structs.h"
 #include "array.h"
 #include "utils.h"
-#include "sblock.h"
-
-/* data files used by the game system */
-
-#define WORLD_FILE        "tinyworld.wld" /* room definitions           */
-#define MOB_FILE          "tinyworld.mob" /* monster prototypes         */
-#define OBJ_FILE          "tinyworld.obj" /* object prototypes          */
-#define ZONE_FILE         "tinyworld.zon" /* zone defs & command tables */
-#define SCRIPT_FILE	  "tinyworld.scr" /* script prototypes		*/
-#define CREDITS_FILE      "credits"       /* for the 'credits' command  */
-#define NEWS_FILE         "news"          /* for the 'news' command     */
-#define POLICY_FILE	  "policy"	  /* for the 'policy' command   */
-#define MOTD_FILE         "motd"          /* messages of today          */
-#define IMOTD_FILE        "immmotd"	  /* messages of today          */
-#define PLAYER_DIR	  "players.d"	  /* directory of saved players */
-#define PLAYER_FILE       "players"       /* the player database        */
-#define TIME_FILE         "time"          /* game calendar information  */
-#define IDEA_FILE         "ideas"         /* for the 'idea'-command     */
-#define TYPO_FILE         "typos"         /*         'typo'             */
-#define BUG_FILE          "bugs"          /*         'bug'              */
-#define MESS_FILE         "messages"      /* damage message             */
-#define SOCMESS_FILE      "actions"       /* messgs for social acts     */
-#define HELP_KWRD_FILE    "help_table"    /* for HELP <keywrd>          */
-#define HELP_PAGE_FILE    "help"          /* for HELP <CR>              */
-#define INFO_FILE         "info"          /* for INFO                   */
-#define WIZLIST_FILE      "wizlist"       /* for WIZLIST                */
-#define POSEMESS_FILE     "poses"         /* for 'pose'-command         */
-#define BAN_FILE          "ban.list"      /* to save wizlock list       */
-#define GREETING	  "greeting"	  /* connection banner		*/
-#define	SONG_FILE	  "songs"	  /* bardic songs and lyrics    */
-#define CLAN_FILE	  "clan"	  /* clan definitions		*/
 
 #define WORLD_SIZE 50000
 
@@ -180,12 +149,6 @@ struct index_data
 	game_data* proto;
 };
 
-struct help_index_element
-{
-	char *keyword;
-	long pos;
-};
-
 void update_time(void);
 int parse_dice(const char* file, int ident,
 	       const char** ptr,
@@ -254,27 +217,8 @@ int RacialLearnModifier(struct char_data *ch, int skillno);
 bool IsRacialWeapon(struct char_data *ch, struct obj_data *weapon);
 int RacialAttackType ( struct char_data *ch);
 
-/* global variables */
-extern string_block policy;
-extern string_block credits;
-extern string_block news;
-
-extern time_t motd_time;
-extern string_block motd;
-extern time_t imotd_time;
-extern string_block imotd;
-
-extern string_block help;
-extern string_block info;
-extern string_block wizlist;
-extern string_block greeting;
-
 extern struct time_info_data time_info;
 extern struct weather_data weather_info;
-
-extern int top_of_helpt;
-extern struct help_index_element* help_index;
-extern FILE* help_fl;
 
 extern array_t		character_list;
 
@@ -381,6 +325,8 @@ SpecialProc*	ProcInList(SpecialProc* head, void* proc);
 
 int getstring(char** string, FILE* fp);
 int putstring(const char* string, FILE* fp);
+
+extern const int PLAYER_VERSION;
 
 #endif
 
