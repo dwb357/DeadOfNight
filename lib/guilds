@@ -21,9 +21,6 @@ create CGuild
 	name		"Mystic"
 	master		"Taim"
 	entry		15
-	max		7
-	enlist		5
-	eject		5
 end
 create CGuild
 	number		5
