@@ -191,7 +191,7 @@ a small ruby ring~
 A small ruby ring lies in the dirt
 ~
 ~
-9 33554496 3 134217868
+9 33554496 3 134218380
 50 50 0 0
 1 11250 75000
 A
@@ -201,7 +201,7 @@ A
 A
 17 -40
 L
-45
+55
 #6401
 castle key~
 the key to Castle Roogna~
@@ -211,6 +211,8 @@ A key that extends 20 feet in length is laying here.
 18 0 16385 0
 3160 0 0 0
 1 44440 -1
+L
+1
 #6402
 duritium blade fighter~
 a duritium blade~
@@ -238,10 +240,10 @@ A
 A
 9 5
 L
-40
+30
 #6404
 dragon scales~
-some Dragon Scales~
+some dragon scales~
 Some dragon scale armor lies at your feet, reflecting the sunlight.
 ~
 ~
@@ -254,7 +256,7 @@ L
 30
 #6405
 crown ogre~
-the Crown of the Ogre~
+the crown of the ogre~
 A faded gold crown lies half covered in mud.
 ~
 ~
@@ -269,7 +271,7 @@ L
 30
 #6406
 horn plenty~
-a Horn of Plenty~
+a horn of plenty~
 A horn bountiful of fine foods lies neatly on the ground.
 ~
 ~
@@ -312,7 +314,7 @@ a Skexie Ankh~
 A feathered robe lies here.
 ~
 ~
-9 33554625 1029 12
+9 33554625 1029 924
 10 10 0 0
 1 60000 30000
 A
@@ -353,11 +355,11 @@ L
 70
 #6412
 melted crown~
-a Melted Crown~
+a melted crown~
 A crown lies here, it looks as if it is melted.
 ~
 ~
-9 68 17 536870985
+9 68 17 536871497
 20 20 0 0
 5 35000 10000
 A
@@ -368,11 +370,11 @@ L
 25
 #6413
 titan plate~
-some Titan Plate~
+some titan plate~
 A titan breastplate lies here.
 ~
 ~
-9 0 9 107
+9 0 9 619
 22 22 0 0
 7 35000 20000
 A
@@ -391,7 +393,7 @@ A strange wand lies here glowing.
 21 3 3 109
 4 5000 5000
 L
-21
+15
 #ROOMS
 #6400
 Climbing into Darkness~

@@ -1365,7 +1365,7 @@ a silver ring~
 inscription reads: "My love gives you strength".
 ~
 L
-30
+50
 #9006
 royal cloak~
 Gertrude's royal cloak~
@@ -1417,7 +1417,7 @@ Gertrude's wand~
 A dragon's eye with a "G" as its iris lies here.  It is Gertrude's wand.
 ~
 ~
-3 64 16385 33554940
+3 64 16385 33555452
 10 106 5 5
 5 3000 1500
 E
@@ -1433,7 +1433,7 @@ some ringmail~
 Interwoven links of chain lie here.
 ~
 ~
-9 4 9 43
+9 4 9 555
 5 5 0 0
 40 1000 500
 A
@@ -1451,7 +1451,7 @@ a greatsword~
 A two-handed greatsword with the letter "A" embossed in the pommel.
 ~
 ~
-5 536870916 8193 513
+5 536870916 8193 577
 0 2 6 0
 15 2000 0
 L
@@ -1531,6 +1531,8 @@ What is it used for?  If you must know, it is to wipe your delicate areas
 after you have relieved yourself.  Any other questions?  Oh, and please
 don't litter!
 ~
+L
+1
 #9015
 sword~
 the Sword of Stench~
@@ -1567,6 +1569,8 @@ scroll~
   A scroll badly written in ogre script.  You can't read it, can't use
 it, basically you should just leave it alone for the chef.
 ~
+L
+1
 #9017
 cell key~
 a cell key~
@@ -1627,6 +1631,8 @@ moat sign~
 the moat and is calling from the grave to warn you.  Maybe you should
 listen!
 ~
+L
+1
 #9021
 whip~
 a whip~
@@ -1788,6 +1794,8 @@ E
 waterskin~
   A waterskin made from animal bladder distinctly the size of yours!
 ~
+L
+1
 #9032
 pincers~
 the pincers~
@@ -1819,6 +1827,8 @@ chest~
   A chest washed up to shore and buried under years of silt.  Only the
 lid is visible as you brush some of the dirt from it
 ~
+L
+1
 #9034
 prybar~
 a prybar~
@@ -1833,6 +1843,8 @@ prybar~
   A prybar - rusted and pitted from it's time underwater.  This is the
 glint that you saw.  That's rather disappointing, isn't it?
 ~
+L
+1
 #9035
 dragon blood~
 dragons blood~
@@ -1857,6 +1869,8 @@ Dottie's Special Brew lays here.
 17 0 16385 0
 3 3 3 0
 4 10 0
+L
+1
 #9037
 dotties ale~
 a bottle of Dottie's Ale~
@@ -1866,6 +1880,8 @@ A bottle of Dottie's Ale lays here.
 17 0 16385 0
 2 2 5 0
 3 10 0
+L
+1
 #9038
 dotties soup~
 a bowl of Dottie's Soup~
@@ -1875,6 +1891,8 @@ A bowl of Dottie's Soup lays here.
 19 0 16385 0
 8 0 0 0
 1 15 0
+L
+1
 #9039
 dotties stew~
 a bowl of Dottie's Stew~
@@ -1884,6 +1902,8 @@ A bowl of Dottie's Stew lays here.
 19 0 16385 0
 8 0 0 0
 1 5 0
+L
+1
 #ROOMS
 #9000
 Royal Bedroom~
@@ -3460,8 +3480,6 @@ O 0     9034     1     9055    prybar
 X 0     9033     9050
 O 0     9033     99     9050
 *
-X 0     9016     9013          scroll
-X 0     9016     9013          scroll
 X 0     9015     9013          sword
 X 0     9014     9013          toilet paper
 X 0     2298     9013          treasure gold
@@ -3469,8 +3487,6 @@ X 0     9014     9013          toilet paper
 X 0     9014     9013          toilet paper
 X 0     9014     9013          toilet paper
 X 0     9031     9013          waterskin
-O 0     9016     99     9013    scroll
-O 0     9016     99     9013    scroll
 O 0     9015     25     9013    sword
 O 0     9014     99     9013    toilet paper
 O 0     9014     99     9013    toilet paper

@@ -359,23 +359,27 @@ F
 ~
 #OBJECTS
 #6209
-breast plate~
+breast plate breastplate~
 a breastplate~
 A breastplate is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 7 7 0 0
 32 2000 250
+L
+1
 #6210
 sleeves plate~
 a pair of plate sleeves~
 a pair of plate sleeves is lying here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 7 7 0 0
 8 500 70
+L
+1
 #6211
 two two-handed sword~
 a two-handed sword~
@@ -385,6 +389,8 @@ A two-handed sword lies here.
 5 536870912 8193 65
 0 3 5 3
 30 850 150
+L
+5
 #6212
 girdle jeweled~
 a jeweled girdle~
@@ -398,6 +404,8 @@ A
 1 2
 A
 17 -10
+L
+23
 #6213
 skin lion~
 a lion skin~
@@ -411,21 +419,23 @@ A
 17 -10
 A
 25 -1
+L
+16
 #6214
 green cloak scaly~
 a green cloak~
 The scaly green dragon cloak is lying here.
 ~
 ~
-9 3 1025 2097160
+9 3 1025 1015
 20 20 0 0
 10 5000 5000
 A
-35 30
+35 15
 A
-34 30
+34 15
 L
-40
+30
 #6215
 ring scaly~
 a scaly ring~
@@ -437,6 +447,8 @@ A strange ring is lying here.
 1 5000 5000
 A
 17 -20
+L
+15
 #6216
 club hercules~
 a giant club~
@@ -446,6 +458,8 @@ A giant two-headed club lies here.
 5 570425344 8193 0
 0 3 9 7
 18 20000 30000
+L
+17
 #6238
 boat~
 a boat~
@@ -1660,7 +1674,7 @@ M 0     6226     1     6283    Gerygon
 M 0     6227     1     6283    Giant
 M 0     6228     1     6283    Dog
 M 0     6229     1     6286    Dragon
-E 1     6214     2     12
+E 1     6214     0     12
 E 2     6215     2     1
 M 0     6230     2     6287    Giant
 E 1     6216     0     16

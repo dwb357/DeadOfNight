@@ -142,7 +142,7 @@ A gleaming black shield marked with a heart has been dropped here.
 here.
 ~
 ~
-9 64 513 2684354633
+9 64 513 2684355145
 18 18 0 0
 5 20000 20000
 A
@@ -155,7 +155,7 @@ the black boots~
 A pair of boots fashioned of human skin and dyed black sit here.
 ~
 ~
-9 64 65 2684354633
+9 64 65 2684355145
 10 10 0 0
 10 20000 20000
 A
@@ -163,7 +163,7 @@ A
 A
 19 3
 L
-20
+10
 #5303
 amulet black medallion~
 the amulet of the Black Heart~
@@ -185,7 +185,7 @@ the antipaladin longsword~
 A monstrous blade covered with dried blood is at your feet.
 ~
 ~
-5 0 8193 2684354667
+5 0 8193 2684355179
 0 3 9 0
 22 15000 15000
 A
@@ -195,14 +195,14 @@ A
 A
 57 29
 L
-11
+20
 #5305
 black leg plates~
 some black leg plates~
 A pair of black leg plates lies here.
 ~
 ~
-9 64 33 2684354633
+9 64 33 2684355145
 16 16 0 0
 10 5000 5000
 A
@@ -215,7 +215,7 @@ a black breastplate~
 A black breastplate has been dropped here.
 ~
 ~
-9 64 9 2684354633
+9 64 9 2684355145
 16 16 0 0
 15 15000 15000
 L
@@ -226,7 +226,7 @@ a pair of black arm plates~
 A pair of black arm plates lies here.
 ~
 ~
-9 64 257 2684354633
+9 64 257 2684355145
 16 16 0 0
 10 8000 8000
 A
@@ -239,7 +239,7 @@ a pair of black gauntlets~
 A pair of black gauntlets lies here.
 ~
 ~
-9 64 129 2684354633
+9 64 129 2684355145
 5 5 0 0
 5 10000 10000
 A
@@ -254,7 +254,7 @@ a black helm~
 A black helm lies here.
 ~
 ~
-9 192 17 2684354633
+9 192 17 2684355145
 5 5 0 0
 1 1 1
 A
@@ -269,7 +269,7 @@ a large black cloak~
 A heap of black fabric lies here.
 ~
 ~
-9 64 1025 2684354633
+9 64 1025 2684355145
 5 5 0 0
 3 10000 10000
 A
@@ -287,6 +287,8 @@ A fabulous treasure lies on the floor!
 20 0 1 0
 50000 0 0 0
 1 0 0
+L
+1
 #5312
 key dark~
 a dark key~
@@ -296,6 +298,8 @@ A dark key has been dropped here.
 18 0 1 0
 6618 0 0 0
 1 10 -1
+L
+1
 #5313
 bracelet black onyx~
 a black onyx bracelet~

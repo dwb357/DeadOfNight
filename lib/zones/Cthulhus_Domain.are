@@ -227,7 +227,7 @@ the wriggling tentacle of Cthulhu~
 One of Cthulhu's deadly tentacles lies here, approach with caution!
 ~
 ~
-5 570425411 8193 2684354568
+5 570425411 8193 2684355080
 0 6 5 4
 25 80000 60000
 A
@@ -255,13 +255,15 @@ A
 3 -1
 A
 5 -1
+L
+10
 #5952
 amulet dagon~
 the Amulet of Dagon~
 A black amulet lies here, you hear the ocean crashing within it.
 ~
 ~
-9 33554497 5 2147483660
+9 33554497 5 2147484572
 3 3 0 0
 2 20000 17800
 A
@@ -275,14 +277,14 @@ A
 A
 29 65536
 L
-43
+28
 #5953
 amulet hydra~
 the amulet of Mother Hydra~
 An amulet lies here, it is glowing with a sinister green light.
 ~
 ~
-9 33554497 5 2147483660
+9 33554497 5 2147484572
 3 3 0 0
 2 8000 10000
 A
@@ -292,14 +294,14 @@ A
 A
 18 1
 L
-20
+10
 #5954
 figurine deep one~
 a Figurine of the Deep Ones~
 A figurine of the deep ones is lying on the ground.
 ~
 ~
-1 33554497 81921 2147483652
+1 33554497 81921 2147484052
 0 0 -1 0
 1 50000 40000
 A
@@ -311,16 +313,18 @@ A
 A
 4 1
 L
-45
+28
 #5955
-glob goo~
+glob goo heal poison~
 a glob of sticky goo~
 A glob of sticky goo is sticking to the floor.
 ~
 ~
-10 1 16385 2147483650
+10 1 16385 2147483682
 20 28 33 -1
 1 1200 400
+L
+10
 #ROOMS
 #6002
 The Twilight Road~

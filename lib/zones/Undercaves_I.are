@@ -364,18 +364,22 @@ a chain mail shirt~
 A chain mail shirt is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 5 5 0 0
 16 450 60
+L
+1
 #4451
 bronze breast plate~
 a bronze breast plate~
 A bronze breast plate is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 6 6 0 0
 29 550 75
+L
+1
 #4452
 raft~
 a raft~
@@ -385,6 +389,8 @@ A raft has been left here.
 22 0 1 0
 0 0 0 0
 100 400 50
+L
+1
 #4453
 gloves leather~
 a pair of leather gloves~
@@ -394,15 +400,19 @@ A pair of leather gloves is lying on the ground.
 9 0 129 65
 1 1 0 0
 2 5 1
+L
+1
 #4454
 gauntlets chain~
 a pair of chain gauntlets~
 A pair of chain gauntlets is lying on the ground.
 ~
 ~
-9 0 129 73
+9 0 129 585
 5 5 0 0
 3 100 15
+L
+1
 #4455
 gloves studded leather~
 a pair of studded leather gloves~
@@ -412,6 +422,8 @@ A pair of studded leather gloves is lying on the ground.
 9 0 129 65
 3 3 0 0
 3 50 8
+L
+1
 #4456
 cap leather~
 a leather cap~
@@ -421,6 +433,8 @@ A leather cap is lying on the ground.
 9 0 17 65
 1 1 0 0
 2 5 1
+L
+1
 #4457
 pants leather~
 a pair of leather pants~
@@ -430,6 +444,8 @@ A pair of leather pants is lying on the ground.
 9 0 33 0
 1 1 0 0
 2 5 1
+L
+1
 #4458
 sleeves leather~
 a pair of leather sleeves~
@@ -439,6 +455,8 @@ A pair of leather sleeves is lying on the ground.
 9 0 257 65
 1 1 0 0
 2 5 1
+L
+1
 #4459
 longsword noble~
 a noble's longsword~
@@ -454,6 +472,8 @@ A
 57 1
 A
 57 29
+L
+12
 #4460
 scroll tattered~
 a tattered scroll~
@@ -463,15 +483,19 @@ A worn and tattered scroll has been left here.
 2 64 1 0
 24 24 -1 -1
 1 1100 400
+L
+10
 #4461
 giant club~
-the Giant Club~
+the giant club~
 A giant's club lies here.
 ~
 ~
 5 0 8193 0
 0 2 6 7
 30 800 200
+L
+7
 #4462
 drow short sword~
 a drow short sword~
@@ -483,6 +507,8 @@ A short sword of drowan origin lies here.
 3 1200 600
 A
 40 2
+L
+13
 #4463
 drow ginsu knife~
 a drow ginsu knife~
@@ -498,6 +524,8 @@ A
 19 3
 A
 57 3
+L
+15
 #4464
 drow broad sword~
 a drow broad sword~
@@ -509,6 +537,8 @@ An adamantine broadsword lies here.
 5 400 100
 A
 40 2
+L
+13
 #4465
 drow chain shirt~
 a drow chain shirt~
@@ -518,6 +548,8 @@ A drow chain shirt lies here.
 9 64 9 2684354625
 7 7 0 0
 5 8000 1000
+L
+1
 #4466
 drow chain leggings~
 a pair of drow chain leggings~
@@ -527,6 +559,8 @@ A pair of drow chain leggings lies here.
 9 64 33 2684354625
 7 7 0 0
 5 70 18
+L
+1
 #4467
 drow boots chain~
 a pair of drow-chain boots~
@@ -536,6 +570,8 @@ A pair of drow-chain boots lies here.
 9 64 65 2684354625
 7 7 0 0
 5 70 400
+L
+1
 #4468
 large spear~
 a large spear~
@@ -547,6 +583,8 @@ A very large spear lies here, with a gleaming metal tip.
 8 1500 750
 A
 40 1
+L
+10
 #4469
 long leather whip~
 a long leather whip~
@@ -558,6 +596,8 @@ A long leather whip lies in coils on the ground.
 8 1000 500
 A
 18 1
+L
+4
 #ROOMS
 #4450
 A Large Cave~

@@ -258,7 +258,7 @@ A
 A
 18 1
 L
-19
+15
 #6202
 key fleece~
 a key~
@@ -268,6 +268,8 @@ A fleece key has been discarded here.
 18 0 16385 0
 0 0 0 0
 1 0 -1
+L
+1
 #6203
 fleece cloak golden~
 some golden fleece~
@@ -312,7 +314,7 @@ A
 A
 9 2
 L
-32
+12
 #6206
 shield buckler pirate~
 a buckler~
@@ -327,7 +329,7 @@ A
 A
 5 1
 L
-19
+12
 #6207
 bracelet minotaur~
 a bracelet~
@@ -342,7 +344,7 @@ A
 A
 1 1
 L
-21
+18
 #ROOMS
 #6200
 Graecian Bay~

@@ -621,33 +621,39 @@ some leg plates~
 A pair of bronze leg plates lie on the ground.
 ~
 ~
-9 256 33 169
+9 256 33 681
 7 7 0 0
 1 400 120
+L
+1
 #6218
 clipeus shield~
 a clipeus~
 A clipeus has been left here.
 ~
 ~
-9 256 513 0
+9 256 16897 0
 12 12 0 0
 1 200 60
 A
 17 -15
+L
+5
 #6219
 scutum shield~
 an oblong scutum~
 A large oblong shield shines brightly here.
 ~
 ~
-9 0 513 1073741832
+9 0 16897 1073742344
 15 15 0 0
 1 1000 1000
 A
 17 -7
 A
-35 20
+35 15
+L
+10
 #6220
 chiton tunic~
 a chiton tunic~
@@ -659,6 +665,8 @@ A chiton lies here on the ground.
 1 400 200
 A
 17 -10
+L
+15
 #6221
 sandals trojan~
 a pair of sandals~
@@ -672,6 +680,8 @@ A
 14 20
 A
 17 -10
+L
+15
 #6222
 cape flowing~
 a cape~
@@ -685,6 +695,8 @@ A
 17 -20
 A
 29 34816
+L
+35
 #6223
 chlamys cape~
 a chlamys~
@@ -696,6 +708,8 @@ A small cape is lying on the ground.
 1 2000 1500
 A
 29 2048
+L
+30
 #6224
 corselet body~
 a corselet~
@@ -707,6 +721,8 @@ A body corselet lies here.
 3 30000 300
 A
 17 -10
+L
+10
 #6225
 javelin troy~
 a javelin~
@@ -726,13 +742,15 @@ E
 javelin shaft~
 Of course it's two handed, you fool.  You can't effectively use a javelin in
 ~
+L
+10
 #6226
 helmet crested trojan~
 a crested helmet~
 The helmet of a Trojan warrior sits here.
 ~
 ~
-9 33554433 17 73
+9 33554433 17 585
 1 1 0 0
 7 60000 60000
 A
@@ -743,6 +761,8 @@ A
 4 1
 A
 17 -25
+L
+35
 #6227
 grapes bunch food~
 a bunch of grapes~
@@ -754,6 +774,8 @@ A bunch of juicy grapes sit here.
 1 100 500
 A
 31 15
+L
+10
 #6228
 fig green food~
 a fig~
@@ -765,6 +787,8 @@ A single green fig is here.
 1 100 250
 A
 31 83
+L
+10
 #6229
 apple red food~
 an apple~
@@ -776,6 +800,8 @@ A shiny red apple, waiting to be eaten, is sitting here.
 1 3000 1500
 A
 31 16
+L
+10
 #6230
 trident poseidon~
 Poseidon's trident~
@@ -789,6 +815,8 @@ A
 40 3
 A
 29 4096
+L
+10
 #6231
 achilles spear~
 Achilles' spear~
@@ -802,6 +830,8 @@ A
 40 5
 A
 30 27
+L
+35
 #6232
 waybread bread food~
 a piece of waybread~
@@ -811,6 +841,8 @@ A piece of bread is on the floor.
 19 65536 1 0
 10 0 0 0
 1 12 12
+L
+1
 #6233
 mace disruption~
 a mace of disruption~
@@ -824,6 +856,8 @@ A
 30 87
 A
 40 3
+L
+20
 #6234
 greaves golden~
 a pair of golden greaves~
@@ -835,6 +869,8 @@ A pair of golden greaves lie here.
 1 23500 11750
 A
 40 3
+L
+30
 #6235
 armlets golden~
 a pair of golden armlets~
@@ -846,15 +882,19 @@ Some golden armlets have been left here.
 4 23200 11600
 A
 40 3
+L
+30
 #6236
 rod holy~
 the rod of the holy~
 A finely crafted rod with holy symbols lies on the ground.
 ~
 ~
-4 33554753 16385 536871389
+4 33554753 16385 536871901
 17 20 20 28
 5 112000 64000
+L
+10
 #6237
 sword small~
 a small sword~
@@ -864,6 +904,8 @@ A small sword lies here.
 5 0 8193 0
 0 1 6 1
 4 80 10
+L
+1
 #ROOMS
 #6314
 The Beach~
