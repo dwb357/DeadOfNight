@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:08:47 $
-*  $Revision: 1.19 $
+*  $Date: 1998/06/18 20:15:13 $
+*  $Revision: 1.20 $
  ************************************************************************* */
 
 #include "config.h"
@@ -406,41 +406,4 @@ bool use_breath(struct char_data* ch, char* argument, int cmd)
     }
 
     return FALSE;
-}
-
-void do_shoot(struct char_data *ch, char *argument, int cmd)
-{
-  char arg[MAX_INPUT_LENGTH];
-  struct char_data *victim;
-  
-  if (check_peaceful(ch,"You feel too peaceful to contemplate violence.\n\r"))
-    return;
-
-  only_argument(argument, arg);
-  
-  if (*arg) {
-    victim = get_char_room_vis(ch, arg);
-    if (victim) {
-      if (victim == ch) {
-	send_to_char("You can't shoot things at yourself!", ch);
-	return;
-      } else {
-	if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master == victim)) {
-	  act("$N is just such a good friend, you simply can't shoot at $M.",
-	      FALSE, ch,0,victim,TO_CHAR);
-	  return;
-	}
-	if (ch->fighting) {
-	  send_to_char("You're at too close range to fire a weapon!\n\r", ch);
-	  return;
-	}
-	shoot(ch, victim);
-	WAIT_STATE(ch, PULSE_VIOLENCE);
-      }
-    } else {
-      send_to_char("They aren't here.\n\r", ch);
-    }
-  } else {
-    send_to_char("Shoot who?\n\r", ch);
-  }
 }
