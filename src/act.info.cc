@@ -1,12 +1,12 @@
-./*************************************************************************
+/*************************************************************************
  *  file: act.informative.c , Implementation of commands.  Part of DIKUMUD *
  *  Usage : Informative commands.                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:56:17 $
-*  $Revision: 1.142 $
+*  $Date: 1999/12/13 22:06:23 $
+*  $Revision: 1.143 $
  ***************************************************************************/
 
 #include "config.h"
@@ -279,7 +279,7 @@ void show_mult_obj_to_char(obj_data *object, char_data *ch,
     else if (mode == 5) {
 	if (object->type_flag == ITEM_NOTE)
 	{
-	    if (*OBJ_ACTION(object))
+	    if (OBJ_ACTION(object))
 	    {
 		sb.append( "There is something written upon it:\n\r\n\r");
 		sb.append( OBJ_ACTION(object));
