@@ -13,7 +13,7 @@ fine addition to the tribe.
 -1 0 0 1
 7 7 2
 P
-receptionist -limited=25
+receptionist -limited=25 -guild=7
 S
 
 ~
@@ -36,7 +36,7 @@ man with a knife...She and her twin sister bear small matching scars.
 P
 generic_warrior
 P
-blocker clan north 0
+blocker clan north 7
 S
 
 ~
@@ -60,7 +60,7 @@ her head.
 P
 generic_warrior
 P
-blocker clan north 0
+blocker clan north 7
 S
 
 ~
