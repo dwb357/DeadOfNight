@@ -10,8 +10,6 @@ class CTaggedFile;
 class CGuild : public MTaggedObject
 {
 private:
-    static CGuild*	gGuildList;
-    
     int		number;
     int		level;
     int		enlist;
@@ -34,7 +32,6 @@ public:
     static CGuild*	FindGuild(const char* name);
     static CGuild*	FindGuild(int num);
     static void		InitGuilds(void);
-    static CGuild*	FirstGuild(void)	{ return gGuildList; }
 
     // accessors
     int			Number(void)		{ return number; }

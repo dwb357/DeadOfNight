@@ -11,75 +11,77 @@
 #include "utils.h"
 #include "stdlib.h"
 
-CGuild* CGuild::gGuildList;
+#include "util_mem.h"
+#define Allocator debug_allocator
+#include <vector>
+
+typedef vector<CGuild*>		GuildList;
+typedef GuildList::iterator	GuildListIterator;
+
+GuildList	gGuilds;
 
 DEFINE_CLASS(CGuild);
 
 void CGuild::AddGuild(CGuild* iGuild)
 {
-    iGuild->next = gGuildList;
-    gGuildList = iGuild;
+    gGuilds.push_back(iGuild);
 }
 
 CGuild* CGuild::FindGuild(char_data* ch)
 {
-    CGuild*	guild;
-    
-    for(guild = gGuildList ; 
-	guild && !guild->IsMember(ch) ; 
-	guild = guild->next)
-	;
-    
-    return guild;
+    for(GuildListIterator it = gGuilds.begin() ; it != gGuilds.end() ; it++)
+	if((*it)->IsMember(ch))
+	    return *it;
+
+    return NULL;
 }
 
 CGuild* CGuild::FindGuild(const char* name)
 {
-    CGuild*	guild;
-    
     if(isdigit(*name))
 	return FindGuild(atoi(name));
 
-    for(guild = gGuildList ; 
-	guild && !is_abbrev(name, ss_data(guild->name)) ;
-	guild = guild->next)
-	;
+    for(GuildListIterator it = gGuilds.begin() ; it != gGuilds.end() ; it++)
+	if(is_abbrev(name, ss_data((*it)->name)))
+	    return *it;
     
-    return guild;
+    return NULL;
 }
 
 CGuild* CGuild::FindGuild(int num)
 {
-    CGuild*	guild;
-    
-    for(guild = gGuildList ; 
-	guild && guild->number == num ;
-	guild = guild->next)
-	;
-    
-    return guild;
+    for(GuildListIterator it = gGuilds.begin() ; it != gGuilds.end() ; it++)
+	if((*it)->number == num)
+	    return *it;
+
+    return NULL;
 }
 
 void CGuild::InitGuilds(void)
 {
     fstream		stream("guilds", ios::in);
     CTaggedFile		file(&stream, CTaggedFactory::gFactory);
-    MTaggedObject*	obj;
+    CGuild*		obj;
     
-    while((obj = file.ReadObject()) != NULL)
+    while((obj = (CGuild*) file.ReadObject()) != NULL)
     {
 	if(obj->GetClass() != "CGuild")
 	    print_log("Guild File: Bad object class: %s", 
 		      obj->GetClass().c_str());
 	else
-	    CGuild::AddGuild((CGuild*) obj->GetBase());
+	    CGuild::AddGuild(obj);
     }
 }
 
 void CGuild::Kill(void)
 {
-    while(gGuildList)
-	delete gGuildList;
+    while(!gGuilds.empty())
+    {
+	CGuild* guild = *gGuilds.begin();
+
+	gGuilds.erase(gGuilds.begin());
+	delete guild;
+    }
 }
 
 
@@ -99,13 +101,6 @@ CGuild::CGuild(CTaggedFile*)
     
 CGuild::~CGuild(void)
 {
-    for(CGuild** ptr = &gGuildList ; *ptr ; ptr = &(*ptr)->next)
-	if(*ptr == this)
-	{
-	    *ptr = next;
-	    break;
-	}
-
     ss_free(name);
     ss_free(master);
 }
@@ -293,13 +288,11 @@ void do_clan(struct char_data* ch, char* arg, int cmd)
 
 void do_clans(struct char_data* ch, char* arg, int cmd)
 {
-    CGuild*	guild;
-    
-    for(guild = CGuild::FirstGuild() ; guild ; guild = guild->Next())
+    for(GuildListIterator it = gGuilds.begin() ; it != gGuilds.end() ; it++)
     {
 	print_ch(ch, "%4d %-20.20s %s\n\r",
-		 guild->Number(),
-		 ss_data(guild->Master()),
-		 ss_data(guild->Name()));
+		 (*it)->Number(),
+		 ss_data((*it)->Master()),
+		 ss_data((*it)->Name()));
     }
 }    
