@@ -99,6 +99,8 @@ D0
 0 0 7052
 P
 donation
+P
+room_saver
 S
 #7056
 Vault~
@@ -110,6 +112,8 @@ D1
 ~
 ~
 33 7050 7054
+P
+room_saver
 S
 #7057
 Rose Garden~
