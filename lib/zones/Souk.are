@@ -3084,4 +3084,5 @@ D 0     6829     3     2    ; Vault
 D 0     6830     2     2    ; Palace Entryway
 D 0     6809     2     1    ; just close secret door
 D 0     6791     2     1    ; close the other side as well
+D 0     6781     4     1    LCN Hall entrance closed
 S
