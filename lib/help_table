@@ -5847,6 +5847,7 @@ Type:    song
 Class:   bard
 Level:   27
 Syntax:  sing masq
+Inst:    woodwind
 
   This disguise song allows a neutral bard and party members to travel
 unmolested through the lands.
