@@ -2872,7 +2872,7 @@ X 0 6753 6841
 O 0 6753 0 6841		; the halberd
 X 0 6780 6841
 O 0 6780 0 6841		; a large, blue-tinted iron shield
-X 0 6758 0 6841
+X 0 6758 6841
 O 0 6758 0 6841		; iron kris
 X 0 6752 6841
 O 0 6752 0 6841		; a suit of field plate
