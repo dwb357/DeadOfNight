@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/28 00:52:59 $
-*  $Revision: 1.149 $
+*  $Date: 2002/10/28 02:26:25 $
+*  $Revision: 1.150 $
  */
 
 
@@ -688,7 +688,7 @@ int getobject(obj_data** objP, obj_data* cont,
     }
 
     if(tmpl.level)
-	tmpl.level = min(1, tmpl.level);
+	tmpl.level = max(1, tmpl.level);
 
     if(tmpl.name.length() == 0)
         tmpl.name = "Miscellaneous trash";
