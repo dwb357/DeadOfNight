@@ -2559,8 +2559,8 @@ A man dressed in forest green garbs gazes over you, judging you.  He
 looks to have been well trained in the ways of war.
 ~
 33619978 8650752 350 A 5
-70 -49 -49 70d8+3439 7d8+39
-22500 6000000
+100 -79 -79 100d8+7115 10d8+55
+22500 0
 7 7 1
 P
 generic_ranger
@@ -2603,6 +2603,22 @@ P
 caster_for_hire
 P
 generic_cleric
+#7632
+natural order no guard druid~
+a Guardian of the Natural Order~
+A man stands here, melded with his surroundings.
+~
+A man dressed in forest green garbs gazes over you, judging you.  He
+looks to have been well trained in the ways of war.
+~
+33619978 42205184 350 A 5
+100 -79 -79 100d8+7115 10d8+55
+22500 0
+7 7 1
+P
+generic_druid
+P
+blocker clan north 20
 #7661
 black hand thief guard~
 A Thief Guard~
@@ -3365,7 +3381,7 @@ A board hangs here on the wall.
 0 0 0 0
 1 1 1
 P
-board -guild 6 -remove 6 -read 1 -write 1
+board -guild 20 -remove 6 -read 1 -write 1
 #7665
 lunarians glasses dark tinted~
 A pair of dark tinted glasses~
@@ -3545,6 +3561,7 @@ O 0 7601 4 7665		; load fountain
 D 0 7667 5 1            ; from hall closed
 M 0 7662 1 7673		; ewok cleric caster 
 M 0 7629 1 7667		; guard ranger
+M 0 7632 1 7667		; guard druid
 O 0 7664 1 7668		; board
 * Lunarians
 D 0 7675 4 1		; close palm tree
