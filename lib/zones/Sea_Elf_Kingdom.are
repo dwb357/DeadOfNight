@@ -1428,7 +1428,7 @@ D1
 D3
 ~
 secret~
-37 6081 6079
+39 6081 6079
 D4
 ~
 ~
@@ -1443,7 +1443,7 @@ chambers!
 D1
 ~
 secret~
-37 6081 6078
+39 6081 6078
 S
 #6080
 Ruined Hallway~
@@ -1475,7 +1475,7 @@ thoroughly you notice warding glyphs of a clerical nature.
 D0
 ~
 door~
-1 0 6082
+3 0 6082
 D2
 ~
 ~
@@ -1500,11 +1500,11 @@ sort.
 D2
 ~
 door~
-1 0 6081
+3 0 6081
 D3
 ~
 portal~
-1 0 6083
+3 0 6083
 D4
 ~
 ~
@@ -1520,7 +1520,7 @@ your blood and soul!
 D1
 ~
 ~
-1 0 6082
+3 0 6082
 S
 #6084
 Crumbling Hallway~
@@ -1611,7 +1611,7 @@ elf palace awaits you!
 D0
 ~
 gate~
-1 0 6091
+3 0 6091
 D2
 ~
 ~
@@ -1636,11 +1636,11 @@ east~
 D2
 ~
 gate~
-1 0 6090
+3 0 6090
 D3
 ~
 west~
-1 0 6093
+3 0 6093
 S
 #6092
 The Black Marble Corridor~
@@ -1657,7 +1657,7 @@ D1
 D3
 ~
 door west pearl~
-1 0 6091
+3 0 6091
 S
 #6093
 The Black Marble Corridor~
@@ -1670,7 +1670,7 @@ if the quicksilver is actually moving!
 D1
 ~
 door east pearl~
-1 0 6091
+3 0 6091
 D3
 ~
 ~
@@ -1686,7 +1686,7 @@ can see a shrine of some sorts.
 D0
 ~
 gate~
-1 0 6128
+3 0 6128
 D2
 ~
 ~
@@ -1881,7 +1881,7 @@ D0
 D1
 ~
 door east~
-1 0 6116
+3 0 6116
 D2
 ~
 ~
@@ -1901,7 +1901,7 @@ D0
 D1
 ~
 door east~
-1 0 6109
+3 0 6109
 D2
 ~
 ~
@@ -1916,7 +1916,7 @@ of this great palace.
 D3
 ~
 door~
-1 0 6108
+3 0 6108
 S
 #6110
 Pale Hallway~
@@ -1932,7 +1932,7 @@ D0
 D1
 ~
 door east~
-1 0 6112
+3 0 6112
 D2
 ~
 ~
@@ -1952,7 +1952,7 @@ D0
 D1
 ~
 door east~
-1 0 6113
+3 0 6113
 D2
 ~
 ~
@@ -1967,7 +1967,7 @@ of this great palace.
 D3
 ~
 door~
-1 0 6110
+3 0 6110
 S
 #6113
 Sleeping Chamber~
@@ -1978,7 +1978,7 @@ of this great palace.
 D3
 ~
 door~
-1 0 6111
+3 0 6111
 S
 #6114
 Entrance to the Ready Room~
@@ -1990,7 +1990,7 @@ the palace.  ----> The Ready Room <---- can be considered to be the
 D0
 ~
 door north~
-1 0 6115
+3 0 6115
 D2
 ~
 ~
@@ -2010,7 +2010,7 @@ future.
 D2
 ~
 door~
-1 0 6114
+3 0 6114
 S
 #6116
 Sleeping Chamber~
@@ -2021,7 +2021,7 @@ of this great palace.
 D3
 ~
 door~
-1 0 6107
+3 0 6107
 S
 #6117
 Pale Hallway~
@@ -2041,7 +2041,7 @@ D2
 D3
 ~
 door west~
-1 0 6118
+3 0 6118
 S
 #6118
 Sleeping Chamber~
@@ -2052,7 +2052,7 @@ of this great palace.
 D1
 ~
 door~
-1 0 6117
+3 0 6117
 S
 #6119
 Pale Hallway~
@@ -2072,7 +2072,7 @@ D2
 D3
 ~
 door west~
-1 0 6120
+3 0 6120
 S
 #6120
 Sleeping Chamber~
@@ -2083,7 +2083,7 @@ of this great palace.
 D1
 ~
 door west~
-1 0 6119
+3 0 6119
 S
 #6121
 Pale Hallway~
@@ -2103,7 +2103,7 @@ D2
 D3
 ~
 door west~
-1 0 6122
+3 0 6122
 S
 #6122
 Sleeping Chamber~
@@ -2114,7 +2114,7 @@ of this great palace.
 D1
 ~
 door~
-1 0 6121
+3 0 6121
 S
 #6123
 Entrance to the Armory~
@@ -2132,7 +2132,7 @@ D2
 D3
 ~
 door~
-1 0 6124
+3 0 6124
 S
 #6124
 The Sea Elves' Armory~
@@ -2149,7 +2149,7 @@ D0
 D1
 ~
 door~
-1 0 6123
+3 0 6123
 D2
 ~
 ~
@@ -2215,7 +2215,7 @@ D1
 D2
 ~
 gate~
-1 0 6094
+3 0 6094
 S
 #6129
 Umbrelee's Shrine~
@@ -2247,7 +2247,7 @@ D3
 D4
 ~
 storm illusion~
-37 6080 6142
+39 6080 6142
 S
 #6130
 Southeastern Corner~
@@ -2387,7 +2387,7 @@ rush you!
 D0
 ~
 gate~
-1 0 6138
+3 0 6138
 D2
 ~
 ~
@@ -2406,7 +2406,7 @@ D0
 D2
 ~
 gate~
-1 0 6137
+3 0 6137
 S
 #6139
 Pearly White Hallway~
@@ -2433,7 +2433,7 @@ that stands in your way - oh and a few palace guards of course!
 D0
 ~
 door~
-1 0 6141
+3 0 6141
 D2
 ~
 ~
@@ -2451,11 +2451,11 @@ saughin and make the undersea kingdom one of peace!
 D2
 ~
 door~
-1 0 6140
+3 0 6140
 D5
 ~
 throne~
-37 6082 6143
+39 6082 6143
 S
 #6142
 Inside the Storm~
@@ -2474,7 +2474,7 @@ Treasury~
 D4
 ~
 door throne~
-37 6082 6141
+39 6082 6141
 S
 #6144
 Battered Trees~
@@ -2838,9 +2838,10 @@ M 0     6053     13     6090    ; The Sea Elf Guard
 M 0     6053     13     6090    ; The Sea Elf Guard
 D 0     6090     0     1    ; Sea Elves' Palace Entry Gate
 D 0     6091     1     0    ; Frescoe Hall
-D 0     6091     2     1    ; Frescoe Hall
+D 0     6091     1     1    ; Frescoe Hall
 D 0     6091     3     1    ; Frescoe Hall
 D 0     6092     3     1    ; The Black Marble Corridor
+D 0     6093     1     1    The Black Marble Corridor
 M 0     6053     13     6093    ; The Sea Elf Guard
 M 0     6053     13     6093    ; The Sea Elf Guard
 D 0     6093     1     1    ; The Black Marble Corridor
