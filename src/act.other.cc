@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 01:31:40 $
-*  $Revision: 1.45 $
+*  $Date: 1997/10/03 03:40:12 $
+*  $Revision: 1.46 $
 ************************************************************************* */
 
 #include "config.h"
@@ -620,8 +620,8 @@ void add_group(char_data* leader, char_data* follower)
 {
     if (IS_GOD(follower))
     {
-	act("You really don't want $n in your group.",
-	    TRUE, follower, 0, 0, TO_CHAR);
+	act("You really don't want $N in your group.",
+	    TRUE, leader, 0, follower, TO_CHAR);
     }
     else if (IS_GOD(leader))
     {
