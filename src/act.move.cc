@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:43 $
-*  $Revision: 1.35 $
+*  $Date: 1997/10/01 04:31:59 $
+*  $Revision: 1.36 $
  ************************************************************************* */
 
 #include "config.h"
@@ -1221,7 +1221,7 @@ void do_sit(struct char_data *ch, char *argument, int cmd)
     GET_POS(ch) = POSITION_SITTING;
   } break;
   case POSITION_SITTING	: {
-    send_to_char("You'r sitting already.\n\r", ch);
+    send_to_char("You're sitting already.\n\r", ch);
   } break;
   case POSITION_RESTING	: {
     act("You sit up.", FALSE, ch,0,0,TO_CHAR);

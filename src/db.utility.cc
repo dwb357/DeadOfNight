@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:54 $
-*  $Revision: 1.15 $
+*  $Date: 1998/01/02 02:00:33 $
+*  $Revision: 1.16 $
 */
 
 #include "config.h"
@@ -225,7 +225,7 @@ int IsLevelOk(struct char_data* ch, struct obj_data* obj)
     
     if(GET_MAX_LEVEL(ch) < minlev)
     {
-      act("You feel far to puny to use $p.", FALSE, ch, obj, 0, TO_CHAR);
+      act("You feel far too puny to use $p.", FALSE, ch, obj, 0, TO_CHAR);
       return 0;
     }
 

@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:25 $
-*  $Revision: 1.76 $
+*  $Date: 1997/12/19 20:50:32 $
+*  $Revision: 1.77 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1625,6 +1625,8 @@ void spell_mount(byte level, struct char_data *ch, int type,
 
     MOUNTED(ch) = m;
     RIDDEN(m)   = ch;
+
+    m->exp = 0;
 }
 
 /*******************/
