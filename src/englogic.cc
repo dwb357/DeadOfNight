@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/06/02 03:48:22 $
-*  $Revision: 1.15 $
+*  $Author: egreen $
+*  $Date: 1997/03/08 09:08:03 $
+*  $Revision: 1.16 $
 */
 
 #include "config.h"
@@ -141,7 +141,7 @@ int logic_shocking_grasp (struct char_data *ch, struct char_data *vict)
 
 int logic_earthquake (struct char_data *ch, struct char_data *vict)
 {
-   if (!OUTSIDE(ch) || ch->attackers<2)
+   if (ch->attackers<2)
       return(0);
    return(2);
 }
@@ -170,7 +170,7 @@ int logic_fireball (struct char_data *ch, struct char_data *vict)
 
 int logic_call_lightning (struct char_data *ch, struct char_data *vict)
 {
-   if (OUTSIDE(ch) && weather_info.sky>=SKY_RAINING)
+   if (weather_info.sky>=SKY_RAINING)
       return (logic_damage(vict,IMM_ELEC));
    return (0);
 }
@@ -370,9 +370,9 @@ int logic_decay (struct char_data *ch, struct char_data *vict)
 
 int logic_wind_storm (struct char_data *ch, struct char_data *vict)
 {
-   if (ch->attackers<2 || !OUTSIDE(ch))
+   if (ch->attackers<2)
       return(0);
-   return (2);
+   return (1);
 }
 
 int logic_ice_storm (struct char_data *ch, struct char_data *vict)
@@ -611,7 +611,7 @@ int logic_camouflage (struct char_data *ch, struct char_data *vict)
 
 int logic_geyser (struct char_data *ch, struct char_data *vict)
 {
-   if (!OUTSIDE(ch) || ch->attackers<2)
+   if (ch->attackers<2)
       return(0);
    return(2);
 }
