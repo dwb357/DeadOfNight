@@ -281,10 +281,19 @@ void char_to_world(struct char_data* ch)
 	mob_count++;
     }
 
+    // if we're adding a pc, stick it at the front of the list
     if(IS_PC(ch))
 	character_list.push_front(ch);
     else
-	character_list.push_back(ch);
+    {
+	// adding a non pc, stick it before the first NPC
+	char_list::iterator it;
+	for(it = character_list.begin() ; it != character_list.end() ; it++)
+	    if(!IS_PC(*it))
+		break;
+
+	character_list.insert(it, ch);
+    }
 
     mob_hash[ch->Ident()] = ch;
 
