@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:03:59 $
-*  $Revision: 1.83 $
+*  $Date: 2002/10/22 02:00:18 $
+*  $Revision: 1.84 $
 */
 
 #include "system.h"
@@ -415,10 +415,10 @@ public:
         if((ch = FindChar(m_player)) != NULL) {
             switch(m_which) {
             case HP_TIMER:
-                    if(++ch->hit >= GET_MAX_HIT(ch))
-                        ch->hit = GET_MAX_HIT(ch);
-                    else
-                        redo = true;
+		if(++ch->hit >= GET_MAX_HIT(ch))
+		    ch->hit = GET_MAX_HIT(ch);
+		else
+		    redo = true;
                 update_pos(ch);
                 break;
 
@@ -458,11 +458,13 @@ protected:
 };
 
 void update_one_regen(char_data* ch, int index,
-                      word gain, word& cur, word max) {
+                      int gain, word& cur, word max) {
     assert(gain >= 0);
 
-    if(gain == 0 || cur >= max) {				// fully healed, cancel any events
-        if(ch->timers[index]) {
+    if(gain == 0 || cur >= max)	// fully healed, cancel any events
+    {
+        if(ch->timers[index]) 
+	{
             event_t* temp;
             FindTypedEvent(ch->timers[index], temp);
             if (temp)
@@ -472,20 +474,24 @@ void update_one_regen(char_data* ch, int index,
 
         if(cur > max)
             cur = max;
-    } else {				// need healing
+    }
+    else
+    {				// need healing
         regen_event*	event;
-        if(gain) {
-            gain=(PULSE_PER_MUD_HOUR + (gain/2)) * PULSE_PER_MUD_HOUR / gain;
-            gain = bound((word) PULSE_PER_MUD_HOUR,
-			 gain,
-			 (word) (PULSE_PER_MUD_HOUR*PULSE_PER_MUD_HOUR));
-        } else
-            gain = PULSE_PER_MUD_HOUR;
+	gain = (PULSE_PER_MUD_HOUR + (gain/2)) * PULSE_PER_MUD_HOUR / gain;
+	gain = bound(PULSE_PER_MUD_HOUR,
+		     gain,
+		     (PULSE_PER_MUD_HOUR*PULSE_PER_MUD_HOUR));
         
-        if(!(event = FindTypedEvent(ch->timers[index], event))) {			// not yet healing, queue new event
+        if(!(event = FindTypedEvent(ch->timers[index], event))) 
+	{ 
+	    // not yet healing, queue new event
             event = new regen_event(ch, index, gain);
             event->queue(next_pulse(gain/PULSE_PER_MUD_HOUR), TRUE);
-        } else if(event->rate() != gain) {			// already healing, update when
+        }
+	else if(event->rate() != gain)
+	{
+	    // already healing, update when
             int next = (gain - event->rate())/PULSE_PER_MUD_HOUR - (pulse - event->when());
 
             next = bound(1, next, gain/PULSE_PER_MUD_HOUR);
