@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1995/12/15 16:46:59 $
-#  $Revision: 1.20 $
+#  $Date: 1996/01/05 01:15:18 $
+#  $Revision: 1.21 $
 #
 
 C = cc
@@ -292,7 +292,7 @@ system.h :  $(SYS_HEADER)
 	co $@
 
 
-depends:$(HDRS) $(SRCS) Makefile
+Depends:
 	gcc -M $(CXXFLAGS) $(SRCS) > Depends
 
 TAGS:	$(SRCS) $(HDRS) system.h
