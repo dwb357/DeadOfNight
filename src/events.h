@@ -66,7 +66,7 @@ public:
 
     // generic accessors
     const char*	tag(void) const            {
-        return m_tag;
+        return m_tag.c_str();
     }
     void	tag(const char* fmt, va_list args);
     void	tag(const char* tag, ...);

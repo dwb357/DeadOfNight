@@ -107,10 +107,6 @@ void another_hour(int mode) {
                             use_hp(mob, number(10, 45));
                             update_pos(mob);
                             if(GET_POS(mob)==POSITION_DEAD) {
-                                /* Colorizes earthquake death messages - Sadis 9/25/01 */
-                                //				act( ACT_RED "### $N was just killed in the earthquake!\n\r" ACT_NORMAL, FALSE, mob, NULL, mob, TO_WORLD | ACT_TO_ROOM );
-                                /* Spits earthquake deaths to log */
-                                //				print_log( "%s (%s) killed by earthquake at %s(%d).", GET_NAME( mob ), GET_NAME( real_character(mob) ), real_roomp( mob->in_room)->name.data(), mob->in_room );
                                 DamageEpilog(NULL, mob, DEATH_EARTHQUAKE);
                             }
                         }

@@ -1,9 +1,9 @@
 /*
  * Copr. 2000 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:27 $
-*  $Revision: 1.6.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -31,8 +31,8 @@ bool track_bad_password(descriptor_data* d, const char* guess) {
     // this just goes to the log-file and NOT to all logged in immortals...
     char_data* tmp_char = FindChar(d->character);
     print_slog("Bad Password Attempt: site=%s, name=%s, password=%s",
-               d->hostname.data(),
-               tmp_char? GET_REAL_NAME(tmp_char) : "<NULL>",
+               d->hostname.c_str(),
+               tmp_char? GET_REAL_NAME(tmp_char).c_str() : "<NULL>",
                guess);
 
     // give them 3 shots to get the right password
@@ -43,8 +43,8 @@ bool track_bad_password(descriptor_data* d, const char* guess) {
 
     // let immortals know what's happening
     print_log("Excessive Password Failures: site=%s, name=%s",
-              d->hostname.data(),
-              tmp_char?GET_REAL_NAME(tmp_char):"<NULL>");
+              d->hostname.c_str(),
+              tmp_char?GET_REAL_NAME(tmp_char).c_str():"<NULL>");
 
     // drop them for excessive failures
     set_connected(d, CON_DISCONNECT);
@@ -58,7 +58,7 @@ bool track_bad_password(descriptor_data* d, const char* guess) {
                                0);
 
     // search for an existing entry
-    GDBM_Datum	key(d->hostname.data());
+    GDBM_Datum	key(d->hostname.c_str());
     GDBM_Datum	content(gdbm_fetch(file, key));
     int		attempts = content;
 
@@ -79,7 +79,7 @@ bool track_bad_password(descriptor_data* d, const char* guess) {
 
         // let imms know what's up
         print_log("Site banned for excessive bad passwords:  site=%s",
-                  d->hostname.data());
+                  d->hostname.c_str());
     }
 #endif
 

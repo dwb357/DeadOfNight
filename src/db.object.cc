@@ -1,5 +1,5 @@
 /*
- * Copr. 1994-9 David W. Berry -- All Rights Reserved
+ * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author$
 *  $Date$
@@ -314,7 +314,7 @@ obj_data* parse_object(FILE* obj_f, int nr) {
     obj->in_obj = 0;
     obj->item_number = nr;
     obj->cont_weight = 0;
-    obj->loader = 0;
+    obj->loader = "";
 
     if(obj->type_flag == ITEM_LIGHT && obj->value[3] == 0)
         obj->value[3] = 100;
@@ -371,7 +371,7 @@ int ObjVnum(obj_data *o) {
 /* Extract an object from the world */
 void extract_obj(obj_data *obj) {
     if(obj!=FindObject(obj->Ident())) {
-        print_log("%s is not in world, but is being extracted, bringing into world temporarily",OBJ_NAME(obj));
+        print_log("%s is not in world, but is being extracted, bringing into world temporarily",OBJ_NAME(obj).c_str());
         obj_to_world(obj);
     }
     count_spirit(obj);
@@ -391,8 +391,8 @@ void extract_obj(obj_data *obj) {
 
         } else {
             log("Extract on equipped item in slot -1 on:");
-            log(GET_NAME(carrier));
-            log(OBJ_NAME(obj));
+            log(GET_NAME(carrier).c_str());
+            log(OBJ_NAME(obj).c_str());
             return;
         }
     } else if((container = FindObject(obj->in_obj)))	{
@@ -512,17 +512,17 @@ void obj_data::clear(void) {
     in_room = NOWHERE;
     memset(affected, 0, sizeof(obj_affected_type) * MAX_OBJ_AFFECT);
 
-    name = NULL;
-    description = NULL;
-    short_description = NULL;
-    action_description = NULL;
-    loader = NULL;
+    name = "";
+    description = "";
+    short_description = "";
+    action_description = "";
+    loader = "";
     carried_by = 0;
     equipped_by = 0;
 
     in_obj = 0;
 
-    char_name = NULL;
+    char_name = "";
     corpse_timer = 0;
     sound_timer = 0;
 
@@ -631,7 +631,7 @@ int obj_data::SetField(const string& iField, CTaggedFile* iFile) {
     if(iField == "type") {
         int		type = iFile->ReadNumber();
         if(type != type_flag) {
-            print_log("Object %s changed type", name.data());
+            print_log("Object %s changed type", name.c_str());
         }
         type_flag = type;
     } else if(iField == "name")
@@ -765,7 +765,7 @@ void weight_change_object(obj_data *obj, int weight)
 	if(IS_CARRYING_W(tmp_ch) < 0)
 	{
 	    print_log("Bad weight change on character %s.", 
-		       GET_REAL_NAME(tmp_ch));
+		       GET_REAL_NAME(tmp_ch).c_str());
 	    IS_CARRYING_W(tmp_ch) = 0;
 	}
     }
@@ -792,7 +792,7 @@ void contweight_change_object(obj_data *obj, int weight)
 	if(IS_CARRYING_W(tmp_ch) < 0)
 	{
 	    print_log("Bad contweight change on character %s.", 
-		       GET_REAL_NAME(tmp_ch));
+		       GET_REAL_NAME(tmp_ch).c_str());
 	    IS_CARRYING_W(tmp_ch) = 0;
 	}
     }

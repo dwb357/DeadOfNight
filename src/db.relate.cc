@@ -1,9 +1,9 @@
 /*
- * Copr. 1994-8 David W. Berry -- All Rights Reserved
+ * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/09/28 19:45:23 $
-*  $Revision: 1.62 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -164,13 +164,14 @@ void obj_from_room(obj_data *object) {
 }
 
 
-void raw_equip(char_data* ch, obj_data* obj, int pos) {
+void raw_equip(char_data* ch, obj_data* obj, int pos) 
+{
     int j;
     room_data* rp;
 
     if (pos != LOADED && !can_wear_pos(obj,pos))
         print_log("%s is somehow wearing %s in illegal slot %d.",
-		  GET_NAME(ch),OBJ_NAME(obj),pos);
+		  GET_NAME(ch).c_str(),OBJ_NAME(obj).c_str(),pos);
 
     ch->equipment[pos] = obj->Ident();
     obj->equipped_by = ch->Ident();
@@ -179,19 +180,13 @@ void raw_equip(char_data* ch, obj_data* obj, int pos) {
     ch->armor -= apply_ac(obj);
 
     for(j=0; j<MAX_OBJ_AFFECT; j++)
-        ch->affect_modify(obj->affected[j].location,
-                      obj->affected[j].modifier, 0, TRUE);
+	ch->affect_modify(obj->affected[j].location,
+			  obj->affected[j].modifier, 0, TRUE);
 
-    if (GET_ITEM_TYPE(obj) == ITEM_WEAPON) {
-        if (IsRacialWeapon(ch, obj) &&
-                (pos == WEAR_ONHAND || pos == WEAR_OFFHAND)) {
-            ch->damroll += 2;
-            GET_HITROLL(ch) += 2;
-        }
-        /* some nifty manuevering for strength */
-        if (IS_NPC(ch) && !IS_SET(ch->mob_act, ACT_POLYSELF))
+    if (GET_ITEM_TYPE(obj) == ITEM_WEAPON &&
+        IS_NPC(ch) &&
+	!IS_SET(ch->mob_act, ACT_POLYSELF))
             GiveMinStrToWield(obj, ch);
-    }
 
     if((rp = real_roomp(ch->in_room))) {
         if(IS_SET(obj->extra_flags, ITEM_GLOW))
@@ -200,42 +195,36 @@ void raw_equip(char_data* ch, obj_data* obj, int pos) {
             rp->light += obj->value[3];
     }
 
-    if(obj->loader.length() == 0)
+    if(!obj->loader)
         obj->loader = real_character(ch)->name;
 }
 
-obj_data *unequip_char(char_data *ch, int pos) {
-    int j;
+obj_data *unequip_char(char_data *ch, int pos) 
+{
     obj_data *obj;
     room_data* rp;
 
     assert(pos>0 && pos<MAX_WEAR);
-    /* assert(ch->equipment[pos]); */
-    if(!(obj=FindObject(ch->equipment[pos]))) {
-        print_log("Trying to unequip something that does not exist from %s position: %d",GET_NAME(ch),pos);
+
+    if(NULL == (obj = FindObject(ch->equipment[pos])))
+    {
+        print_log("Trying to unequip non-existent obj from %s position: %d",
+		  GET_NAME(ch).c_str(),pos);
         return NULL;
     }
 
+    enable_affects(ch, false);
 
     assert(!obj->in_obj && obj->in_room == NOWHERE && !obj->carried_by);
-
-    ch->armor += apply_ac(obj);
-
-    if (GET_ITEM_TYPE(obj) == ITEM_WEAPON && IsRacialWeapon(ch, obj)) {
-        ch->damroll -= 2;
-        GET_HITROLL(ch) -= 2;
-    }
 
     ch->equipment[pos] = 0;
     obj->equipped_by = 0;
     obj->eq_pos = -1;
 
-    for(j=0; j<MAX_OBJ_AFFECT; j++)
-        ch->affect_modify(obj->affected[j].location,
-                      obj->affected[j].modifier, 0, FALSE);
+    enable_affects(ch, true);
 
-
-    if((rp = real_roomp(ch->in_room))) {
+    if((rp = real_roomp(ch->in_room))) 
+    {
         if(IS_SET(obj->extra_flags, ITEM_GLOW))
             rp->light -= glow_brightness;
         if(GET_ITEM_TYPE(obj) == ITEM_LIGHT)
@@ -262,7 +251,7 @@ void char_from_room(char_data *ch) {
     rp = real_roomp(ch->in_room);
     if (rp==NULL) {
         print_log("ERROR: char_from_room: %s was not in a valid room (%ld)",
-                  GET_NAME(ch), ch->in_room);
+                  GET_NAME(ch).c_str(), ch->in_room);
         return;
     }
 
@@ -273,7 +262,7 @@ void char_from_room(char_data *ch) {
 
     if((it = find(i->begin(), i->end(), ch->Ident())) == i->end()) {
         print_log("char_from_room: char (%s) not in room #%d",
-                  GET_NAME(ch), ch->in_room);
+                  GET_NAME(ch).c_str(), ch->in_room);
         return;
     }
 
@@ -367,7 +356,7 @@ void char_to_room(char_data *ch, int room) {
 
     if(ch->in_room != NOWHERE)
         print_log("moving %s from %d to %d (this is bad :)",
-                  GET_NAME(ch), ch->in_room, room);
+                  GET_NAME(ch).c_str(), ch->in_room, room);
 
     rp = real_roomp(room);
     if (!rp) {
@@ -463,7 +452,7 @@ void obj_from_char(obj_data *object) {
     char_data* carrier = FindChar(object->carried_by);
 
     if (!carrier) {
-        print_log("%s object is not carried by anyone",OBJ_NAME(object));
+        print_log("%s object is not carried by anyone",OBJ_NAME(object).c_str());
         abort();
     }
 

@@ -1,9 +1,9 @@
 /*
- * Copr. 1994-2000 David W. Berry -- All Rights Reserved
+ * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:50 $
-*  $Revision: 1.110 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -220,10 +220,10 @@ void command_interpreter(char_data *ch, char *argument, int expand) {
         *ptr = 0;
     }
 
-    ring_log(0, "%s: %s\n", GET_NAME(ch), argument);
+    ring_log(0, "%s: %s\n", GET_NAME(ch).c_str(), argument);
 
     snprintf(died, sizeof(died), "actor: %s: died in action: %s\n",
-             GET_NAME(ch), input);
+             GET_NAME(ch).c_str(), input);
 
     BEGIN_ACTOR(ch) {
         if((cmd = lookup_command(command, 0)) == 0) {
@@ -291,11 +291,11 @@ void command_interpreter(char_data *ch, char *argument, int expand) {
             if(cmd->index > 6 && cmd->index != 247) {
                 if (IS_SET(ch->flags, PLR_LOGALL)) {
                     print_slog("%s:%s %s (logall)",
-                               GET_REAL_NAME(ch), command, arg);
+                               GET_REAL_NAME(ch).c_str(), command, arg);
                 } else if(IS_GOD(ch) && (GET_TRUST(ch)>=LOW_LOG_ALL)&&
                           (GET_TRUST(ch)<=HIGH_LOG_ALL)) {
                     print_slog("%s:%s %s (std log)",
-                               GET_REAL_NAME(ch), command, arg);
+                               GET_REAL_NAME(ch).c_str(), command, arg);
                 }
             }
 
@@ -387,7 +387,7 @@ int parse_name(const char *arg, char *name) {
 class con_state {
 public:
     int echo;
-    sstring_t mesg;
+    const char* mesg;
 }
 con_states[] =
     {
@@ -475,7 +475,7 @@ void set_connected(descriptor_data* d, int state) {
 void nanny(descriptor_data *d, const char *arg) {
     char_data* tmp_char = FindChar(d->character);
     ring_log(0, "nanny: name=%s: state=%d: %s\n",
-             tmp_char ? GET_NAME(tmp_char) : "unnamed",
+             tmp_char ? GET_NAME(tmp_char).c_str() : "unnamed",
              STATE(d), STATE(d) == CON_PASSWORD ? ">>SECRET<<" : arg);
 
     switch (STATE(d)) {
@@ -607,7 +607,7 @@ void request_auth(descriptor_data* d) {
 
     char_data* tmp_char = FindChar(d->character);
     snprintf(buf, sizeof(buf),
-             "[%s awaits authorization]\n\r", tmp_char ? GET_NAME(tmp_char): "<NULL>");
+             "[%s awaits authorization]\n\r", tmp_char ? GET_NAME(tmp_char).c_str(): "<NULL>");
     WriteToImmort(buf, 0);
 }
 
@@ -675,7 +675,7 @@ void reconnect(descriptor_data* d, char_data* ch) {
 
     snprintf(buf, sizeof(buf),
              "%s(%s) has reconnected.",
-             GET_REAL_NAME(ch), d->hostname.data());
+             GET_REAL_NAME(ch).c_str(), d->hostname.c_str());
     slog(buf);
     WriteToImmort(buf, ch->invis_level);
 
@@ -735,7 +735,7 @@ void create_player(char_data* ch) {
     END;
 
     print_log("%s(%s) New Character",
-              GET_IDENT(ch), tmp_desc->hostname.data());
+              GET_IDENT(ch).c_str(), tmp_desc->hostname.c_str());
 
     ch->password = pwd;
 
@@ -775,8 +775,8 @@ void enter_game(descriptor_data* d, int to_room) {
     int time_off;
     char_data* ch = FindChar(d->character);
 
-    print_see_log(ch, "%s(%s) connected", GET_IDENT(ch), d->hostname.data());
-    print_see_log(ch, "Loading %s's equipment", GET_IDENT(ch));
+    print_see_log(ch, "%s(%s) connected", GET_IDENT(ch).c_str(), d->hostname.c_str());
+    print_see_log(ch, "Loading %s's equipment", GET_IDENT(ch).c_str());
 
     connected++;
 
@@ -786,7 +786,7 @@ void enter_game(descriptor_data* d, int to_room) {
 
     if(ch->guild>0 && !CGuild::FindGuild(ch->guild))
         print_see_log(ch, "%s has illegal guild: %d",
-                      GET_IDENT(ch), ch->guild);
+                      GET_IDENT(ch).c_str(), ch->guild);
 
     if(ChargeRent(ch))
         /* if they run out of rent, just load the aliases */

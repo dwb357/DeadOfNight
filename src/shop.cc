@@ -46,24 +46,95 @@ void show_bought(char_data* who, obj_data* what,
 
 class shop_data {
 public:
-    int producing[MAX_PROD];/* Which item to produce (virtual)      */
-    double profit_buy;       /* Factor to multiply cost with.        */
-    double profit_sell;      /* Factor to multiply cost with.        */
-    byte type[MAX_TRADE];   /* Which item to trade.                 */
-    sstring_t no_such_item1;    /* Message if keeper hasn't got an item */
+    int producing[MAX_PROD];	/* Which item to produce (virtual)      */
+    double profit_buy;		/* Factor to multiply cost with.        */
+    double profit_sell;		/* Factor to multiply cost with.        */
+    byte type[MAX_TRADE];	/* Which item to trade.                 */
+    sstring_t no_such_item1;	/* Message if keeper hasn't got an item */
     sstring_t no_such_item2;    /* Message if player hasn't got an item */
     sstring_t missing_cash1;    /* Message if keeper hasn't got cash    */
     sstring_t missing_cash2;    /* Message if player hasn't got cash    */
-    sstring_t do_not_buy;			/* If keeper dosn't buy such things. 	*/
+    sstring_t do_not_buy;	/* If keeper dosn't buy such things. 	*/
     sstring_t message_buy;      /* Message when player buys item        */
     sstring_t message_sell;     /* Message when player sells item       */
     int temper1;           	/* How does keeper react if no money    */
     int temper2;           	/* How does keeper react when attacked  */
-    int keeper;             /* The mobil who owns the shop (virtual)*/
+    int keeper;			/* The mobil who owns the shop (virtual)*/
     int with_who;		/* Who does the shop trade with?	*/
     int in_room;		/* Where is the shop?			*/
-    int open1,open2;	/* When does the shop open?		*/
-    int close1,close2;	/* When does the shop close?		*/
+    int open1,close1;		/* "morning" hours */
+    int open2,close2;		/* "afternoon" hours */
+
+    shop_data(void) :
+	profit_buy(1.),
+	profit_sell(1.),
+	temper1(0),
+	temper2(0),
+	keeper(0),
+	with_who(0),
+	in_room(0),
+	open1(8), close1(12),
+	open2(13), close2(20)
+    {
+	for(int i = 0 ; i < MAX_PROD ; ++i)
+	    producing[i] = 0;
+	for(int i = 0 ; i < MAX_TRADE ; ++i)
+	    type[i] = 0;
+    }
+
+    shop_data(const shop_data& src) :
+	profit_buy(src.profit_buy),
+	profit_sell(src.profit_sell),
+	no_such_item1(src.no_such_item1),
+	no_such_item2(src.no_such_item2),
+	missing_cash1(src.missing_cash1),
+	missing_cash2(src.missing_cash2),
+	do_not_buy(src.do_not_buy),
+	message_buy(src.message_buy),
+	message_sell(src.message_sell),
+	temper1(src.temper1),
+	temper2(src.temper2),
+	keeper(src.keeper),
+	with_who(src.with_who),
+	in_room(src.in_room),
+	open1(src.open1),
+	close1(src.close1),
+	open2(src.open2),
+	close2(src.close2)
+    {
+	for(int i = 0 ; i < MAX_PROD ; ++i)
+	    producing[i] = src.producing[i];
+	for(int i = 0 ; i < MAX_TRADE ; ++i)
+	    type[i] = src.type[i];
+    }
+
+    shop_data& operator=(const shop_data& src)
+    {
+	profit_buy = src.profit_buy;
+	profit_sell = src.profit_sell;
+	no_such_item1 = src.no_such_item1;
+	no_such_item2 = src.no_such_item2;
+	missing_cash1 = src.missing_cash1;
+	missing_cash2 = src.missing_cash2;
+	do_not_buy = src.do_not_buy;
+	message_buy = src.message_buy;
+	message_sell = src.message_sell;
+	temper1 = src.temper1;
+	temper2 = src.temper2;
+	keeper = src.keeper;
+	with_who = src.with_who;
+	in_room = src.in_room;
+	open1 = src.open1;
+	close1 = src.close1;
+	open2 = src.open2;
+	close2 = src.close2;
+	for(int i = 0 ; i < MAX_PROD ; ++i)
+	    producing[i] = src.producing[i];
+	for(int i = 0 ; i < MAX_TRADE ; ++i)
+	    type[i] = src.type[i];
+
+	return *this;
+    }
 };
 
 vector<shop_data, collectable>	shop_index;
@@ -154,7 +225,7 @@ void shopping_buy( char *arg, char_data *ch,
 
     only_argument(arg, argm);
     if(!(*argm)) {
-        snprintf(buf, sizeof(buf),  "%s what do you want to buy??", GET_REAL_NAME(ch));
+        snprintf(buf, sizeof(buf),  "%s what do you want to buy??", GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf,19);
         return;
     };
@@ -165,7 +236,7 @@ void shopping_buy( char *arg, char_data *ch,
         num = 1;
 
     if(!(temp1 = get_obj_in_list_vis(ch,argm,keeper->carrying))) {
-        snprintf(buf, sizeof(buf),  shop->no_such_item1, GET_REAL_NAME(ch));
+        snprintf(buf, sizeof(buf),  shop->no_such_item1, GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf,19);
         return;
     }
@@ -206,7 +277,7 @@ void shopping_buy( char *arg, char_data *ch,
                 && GET_TRUST(ch) < TRUST_DEMIGOD) {
             snprintf(buf, sizeof(buf),
                      shop->missing_cash2,
-                     GET_REAL_NAME(ch));
+                     GET_REAL_NAME(ch).c_str());
             do_tell(keeper,buf,19);
 
             switch(shop->temper1)	{
@@ -243,7 +314,7 @@ void shopping_buy( char *arg, char_data *ch,
         show_bought(ch, last, "buy", bought);
 
     if(total) {
-        snprintf(buf, sizeof(buf),  shop->message_buy, GET_REAL_NAME(ch), total);
+        snprintf(buf, sizeof(buf),  shop->message_buy, GET_REAL_NAME(ch).c_str(), total);
         do_tell(keeper,buf,19);
     }
 
@@ -263,14 +334,14 @@ void shopping_sell( char *arg, char_data *ch,
     only_argument(arg, argm);
 
     if(!(*argm))	{
-        snprintf(buf, sizeof(buf),  "%s What do you want to sell??"
-                 ,GET_REAL_NAME(ch));
+        snprintf(buf, sizeof(buf),  "%s What do you want to sell??",
+                 GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf,19);
         return;
     }
 
     if (!( temp1 = get_obj_in_list_vis(ch,argm,ch->carrying))) {
-        snprintf(buf, sizeof(buf),  shop->no_such_item2,GET_REAL_NAME(ch));
+        snprintf(buf, sizeof(buf),  shop->no_such_item2,GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf,19);
         return;
     }
@@ -283,7 +354,7 @@ void shopping_sell( char *arg, char_data *ch,
 
     if (!(trade_with(temp1,shop))||(temp1->cost<1)) {
         snprintf(buf, sizeof(buf), shop->do_not_buy,
-                 GET_REAL_NAME(ch));
+                 GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf,19);
         return;
     }
@@ -291,7 +362,7 @@ void shopping_sell( char *arg, char_data *ch,
     if (GET_GOLD(keeper)<(int) (temp1->cost*
                                 shop->profit_sell)) {
         snprintf(buf, sizeof(buf), shop->missing_cash1
-                 ,GET_REAL_NAME(ch));
+                 ,GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf,19);
         return;
     }
@@ -326,16 +397,16 @@ void shopping_sell( char *arg, char_data *ch,
     act("$n sells $p.", FALSE, ch, temp1, 0, TO_ROOM);
 
     snprintf(buf, sizeof(buf), shop->message_sell,
-             GET_REAL_NAME(ch), cost);
+             GET_REAL_NAME(ch).c_str(), cost);
 
     do_tell(keeper,buf,19);
 
-    print_ch(ch,"The shopkeeper now has %s.\n\r", OBJ_SHORT(temp1));
+    print_ch(ch,"The shopkeeper now has %s.\n\r", OBJ_SHORT(temp1).c_str());
 
     if (GET_GOLD(keeper)<(int) (temp1->cost*
                                 shop->profit_sell)) {
         snprintf(buf, sizeof(buf), shop->missing_cash1
-                 ,GET_REAL_NAME(ch));
+                 ,GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf,19);
         return;
     }
@@ -368,26 +439,26 @@ void shopping_value( char *arg, char_data *ch,
 
     if(!(*argm)) {
         snprintf(buf, sizeof(buf), "%s What do you want me to valuate??",
-                 GET_REAL_NAME(ch));
+                 GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf,19);
         return;
     }
 
     if(!( temp1 = get_obj_in_list_vis(ch,argm,ch->carrying))) {
         snprintf(buf, sizeof(buf), shop->no_such_item2,
-                 GET_REAL_NAME(ch));
+                 GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf,19);
         return;
     }
 
     if(!(trade_with(temp1,shop))) {
-        snprintf(buf, sizeof(buf),  shop->do_not_buy, GET_REAL_NAME(ch));
+        snprintf(buf, sizeof(buf),  shop->do_not_buy, GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf,19);
         return;
     }
 
     snprintf(buf, sizeof(buf), "%s I'll give you %d gold coins for that!",
-             GET_REAL_NAME(ch),(int) (temp1->cost * shop->profit_sell));
+             GET_REAL_NAME(ch).c_str(),(int) (temp1->cost * shop->profit_sell));
     do_tell(keeper,buf,19);
 }
 
@@ -410,7 +481,7 @@ void shopping_list( char *arg, char_data *ch,
         int cost = int(double(temp1->cost) * shop->profit_buy);
 
         print_ch(ch, "%3d %5d %s\n\r",
-                 temp1->level, cost, OBJ_SHORT(temp1));
+                 temp1->level, cost, OBJ_SHORT(temp1).c_str());
     }
     END;
 
@@ -425,13 +496,13 @@ void shopping_kill( char *arg, char_data *ch,
     switch(shop->temper2) {
     case 0:
         snprintf(buf, sizeof(buf), "%s Don't ever try that again!",
-                 GET_REAL_NAME(ch));
+                 GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf,19);
         return;
 
     case 1:
         snprintf(buf, sizeof(buf), "%s Scram - midget!",
-                 GET_REAL_NAME(ch));
+                 GET_REAL_NAME(ch).c_str());
         do_tell(keeper,buf,19);
         return;
 
@@ -543,8 +614,6 @@ void boot_the_shops(void) {
         if(*buf == '#')		/* a new shop */
         {
             shop_data	shop;
-
-            memset(&shop, 0, sizeof(shop));
 
             for(count=0;count<MAX_PROD;count++) {
                 fscanf(shop_f,"%d \n", &temp);

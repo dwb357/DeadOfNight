@@ -22,8 +22,10 @@ public:
     void load(const char* filename);
     void append(const char* str);
     void append(const sstring_t& str) {
-        append(str.data());
+        append(str.c_str());
     }
+    void append(char c);
+
     void center(const char* str, int width);
     int printf(const char* fmt, ...);
 

@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
+*  $Author$
 */
 #include "system.h"
 
@@ -122,7 +122,7 @@ void do_ration(COMMAND_ARGS) {
             return;
         }
 
-        snprintf(buffer,sizeof(buffer),"Ration%s",OBJ_SHORT(corpse)+10);
+        snprintf(buffer,sizeof(buffer),"Ration%s",OBJ_SHORT(corpse).c_str()+10);
         food->short_description = buffer;
         food->action_description = buffer;
         snprintf(arg2,sizeof(arg2),"A %s is lying on the ground.\n\r",buffer);
@@ -683,7 +683,7 @@ void do_track(COMMAND_ARGS) {
 }
 
 #define	TRACK_CHECK(ch) \
-	ring_log(NULL, "Track(%s): Line %d\n", GET_NAME(ch), __LINE__)
+	ring_log(NULL, "Track(%s): Line %d\n", GET_NAME(ch).c_str(), __LINE__)
 	
 #define TRACK_SUCCESS(ch)	{\
 	send_to_char("##You have found your target!\n\r", ch); \

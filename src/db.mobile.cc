@@ -1,9 +1,9 @@
 /*
- * Copr. 1994-9 David W. Berry -- All Rights Reserved
+ * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:49 $
-*  $Revision: 1.89 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -169,7 +169,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
     mob->short_descr.fread(mob_f);
     mob->long_descr.fread(mob_f);
     mob->description.fread(mob_f);
-    mob->title = 0;
+    mob->title = "";
 
     /* *** Numeric data *** */
 
@@ -185,6 +185,8 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
     SET_BIT(mob->mob_act, ACT_ISNPC);
 
     GETN(mob->affected_by);
+    mob->i_affected_by = mob->affected_by;
+
     GETN(mob->alignment);
 
     mob->clss = CLASS_WARRIOR;
@@ -259,6 +261,9 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
             mob->immune = 0;
             mob->susc = 0;
         }
+	mob->i_resist = mob->resist;
+	mob->i_immune = mob->immune;
+	mob->i_susc = mob->susc;
 
         mob->clss = 0;
 
@@ -408,6 +413,10 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
             mob->susc = 0;
         }
 
+	mob->i_resist = mob->resist;
+	mob->i_immune = mob->immune;
+	mob->i_susc = mob->susc;
+
 #if 0
         if (!IS_SET(mob->mob_act, ACT_HUGE) && IsGiantish(mob))
             SET_BIT(mob->mob_act, ACT_HUGE);
@@ -533,7 +542,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
     /* insert in list */
 
     if (mob->gold > GET_LEVEL(mob, WARRIOR_LEVEL_IND)*1500) {
-        print_log("%s has gold > level * 1500 (%ld)", GET_NAME(mob),
+        print_log("%s has gold > level * 1500 (%ld)", GET_NAME(mob).c_str(),
                   mob->gold);
     }
 
@@ -657,6 +666,10 @@ void char_data::clear(void) {
     immune = 0;
     susc = 0;
 
+    i_resist = 0;
+    i_immune = 0;
+    i_susc = 0;
+
     nr = -1;
     mult_att = 0;
 
@@ -665,21 +678,18 @@ void char_data::clear(void) {
     hatefield = 0;
     fearfield = 0;
 
-    memset(&hates, 0, sizeof(Opinion));
-    memset(&fears, 0, sizeof(Opinion));
-
     persist = 0;
     old_room = NOWHERE;
 
-    name = NULL;
-    short_descr = NULL;
-    long_descr = NULL;
-    description = NULL;
-    title = NULL;
-    sounds = NULL;
-    distant_snds = NULL;
-    password = NULL;
-    hostname = NULL;
+    name = "";
+    short_descr = "";
+    long_descr = "";
+    description = "";
+    title = "";
+    sounds = "";
+    distant_snds = "";
+    password = "";
+    hostname = "";
 
     for(i = 0; i < MAX_CLASS; i++)
         level[i] = 0;
@@ -762,6 +772,7 @@ void char_data::clear(void) {
     god_cmds = 0;
 
     affected_by = 0;
+    i_affected_by = 0;
 
     mob_act = 0;
     flags = 0;
@@ -770,9 +781,9 @@ void char_data::clear(void) {
         apply_saving_throw[i] = 0;
 
     prompt_delay = PROMPT_DELAY;
-    prompt = NULL;
+    prompt = "";
 
-    hostname = NULL;
+    hostname = "";
 
     for(i = 0; i < MAX_WEAR; i++)
         equipment[i] = 0;
@@ -838,15 +849,17 @@ MTaggedObject("char_data", this) {
 
 void char_data::CopyFields(char_data* ch) {
     int i;
-    obj_data* char_eq[MAX_WEAR];
 
     // undo the affects of any spells the holder has
     enable_affects(ch, false);
-    disable_equipment(ch, char_eq);
 
     resist = ch->resist;
     immune = ch->immune;
     susc = ch->susc;
+
+    i_resist = ch->i_resist;
+    i_immune = ch->i_immune;
+    i_susc = ch->i_susc;
 
     nr = ch->nr;
     mult_att = ch->mult_att;
@@ -939,6 +952,7 @@ void char_data::CopyFields(char_data* ch) {
     god_cmds = ch->god_cmds;
 
     affected_by = ch->affected_by;
+    i_affected_by = ch->i_affected_by;
 
     mob_act = ch->mob_act;
     flags = ch->flags;
@@ -967,7 +981,6 @@ void char_data::CopyFields(char_data* ch) {
             ((MobOccurHandler) n->proc)(this, NULL, occurClone, 0, 0, n);
     }
 
-    enable_equipment(ch, char_eq);
     enable_affects(ch, true);
 }
 

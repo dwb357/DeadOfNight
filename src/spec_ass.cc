@@ -41,7 +41,7 @@ ObjOccurHandler		ObjProcByName(const char* name);
 
 class proc_assoc {
 public:
-    sstring_t		name;
+    const char*		name;
     void*		proc;
     unsigned long	interest;
 };
@@ -56,7 +56,7 @@ enum
 
 class mob_proc_assoc {
 public:
-    sstring_t		name;
+    const char*		name;
     MobOccurHandler	proc;
     unsigned long	interest;
 }
@@ -174,7 +174,7 @@ const int	mob_proc_count = (sizeof(mob_proc_associations) /
 
 class obj_proc_assoc {
 public:
-    sstring_t		name;
+    const char*		name;
     ObjOccurHandler	proc;
     unsigned long	interest;
 }
@@ -199,7 +199,7 @@ const int	obj_proc_count = (sizeof(obj_proc_associations) /
 
 class room_proc_assoc {
 public:
-    sstring_t		name;
+    const char*		name;
     RoomOccurHandler	proc;
     unsigned long	interest;
 }

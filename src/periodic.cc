@@ -292,7 +292,7 @@ void gain_condition(char_data *ch,int condition,int value) {
 class food_event : public event_t {
 public:
     food_event(char_data* player)
-            : event_t("food: %s", GET_NAME(player)) {
+            : event_t("food: %s", GET_NAME(player).c_str()) {
         m_player = player->Ident();
         player->timers[FOOD_TIMER] = this->EventIdent();
     }
@@ -368,7 +368,7 @@ public:
             : event_t("%s: %s",
                   which == MANA_TIMER ? "mana" :
                   (which == MOVE_TIMER ? "move" : "heal"),
-              GET_REAL_NAME(player)) {
+              GET_REAL_NAME(player).c_str()) {
         m_player = player->Ident();
         m_which = which;
         m_rate = rate/PULSE_PER_MUD_HOUR;

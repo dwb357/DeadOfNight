@@ -96,7 +96,7 @@ private:
     static void MakeList(void);
 
 public:
-    sstring_t	name;
+    const char*	name;
     short	skill;
     byte	beats;
     dword	minimum_position;

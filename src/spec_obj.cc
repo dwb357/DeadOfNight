@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:18 $
-*  $Revision: 1.40 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -187,7 +187,7 @@ int nodrop(obj_data* targ, char_data *ch,
             act("$n drops $p, and it shatters!", FALSE, ch, obj, 0, TO_ROOM);
             i = make_object(OBJ_SCRAPS, VIRTUAL);
             snprintf(buf, sizeof(buf),  "Scraps from %s lie in a pile here.",
-                     OBJ_SHORT(obj));
+                     OBJ_SHORT(obj).c_str());
             i->description = buf;
             obj_to_room(i, ch->in_room);
             obj_from_char(obj);
@@ -348,7 +348,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
             act("$n drops $p, and it shatters!", FALSE, ch, obj, 0, TO_ROOM);
             i = make_object(OBJ_SCRAPS, VIRTUAL);
             snprintf(buf, sizeof(buf),  "Scraps from %s lie in a pile here.",
-                     OBJ_SHORT(obj));
+                     OBJ_SHORT(obj).c_str());
             i->description = buf;
             obj_to_room(i, ch->in_room);
             obj_from_char(obj);
@@ -741,7 +741,7 @@ public:
     virtual void usage(obj_data* obj) {
         print_log("range_gate(%s): usage "
                   "\"range_gate [-in] [-peace] <room>|<room>-<room> ...\"",
-                  OBJ_NAME(obj));
+                  OBJ_NAME(obj).c_str());
     }
 
     virtual bool Command(obj_data* obj, char_data* ch,
@@ -764,7 +764,7 @@ public:
         // make sure there's somewhere to go
         if(mTargets.size() == 0) {
             print_log("range_gate (%s) has no targets",
-                      OBJ_NAME(obj));
+                      OBJ_NAME(obj).c_str());
             return true;
         }
 
@@ -774,7 +774,7 @@ public:
 
         if(!rp) {
             print_log("range_gate (%s) has invalid target: %d",
-                      OBJ_NAME(obj), vnum);
+                      OBJ_NAME(obj).c_str(), vnum);
             return true;
         }
 
@@ -804,19 +804,19 @@ public:
         if(!rp) {
             if(iVerbose)
                 print_log("range_gate: %s: non-existent room: %d",
-                          OBJ_NAME(mData), iRoom);
+                          OBJ_NAME(mData).c_str(), iRoom);
         } else if(!mIn && IS_SET(rp->room_flags, NO_TRAVEL_IN)) {
             if(iVerbose)
                 print_log("range_gate: %s: !IN: %d",
-                          OBJ_NAME(mData), iRoom);
+                          OBJ_NAME(mData).c_str(), iRoom);
         } else if(IS_SET(rp->room_flags, GOD_RM | IMMORT_RM)) {
             if(iVerbose)
                 print_log("range_gate: %s: restricted room: %d",
-                          OBJ_NAME(mData), iRoom);
+                          OBJ_NAME(mData).c_str(), iRoom);
         } else if(!mPeace && IS_SET(rp->room_flags, PEACEFUL)) {
             if(iVerbose)
                 print_log("range_gate: %s: PEACEFUL: %d",
-                          OBJ_NAME(mData), iRoom);
+                          OBJ_NAME(mData).c_str(), iRoom);
         } else
             mTargets.push_back(iRoom);
     }

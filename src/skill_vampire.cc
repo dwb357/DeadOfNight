@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.36 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -228,11 +228,8 @@ void do_shapeshift(COMMAND_ARGS) {
 
     start_eating(mob);
 
-    {
-        char buf[256];
-        snprintf(buf, sizeof(buf),  "%s %s", GET_IDENT(mob), GET_IDENT(ch));
-        mob->name = buf;
-    }
+    mob->name += ' ';
+    mob->name += GET_IDENT(ch);
 
     SetAttributes(mob);
 
@@ -331,7 +328,7 @@ int vampire_mist(char_data* targ, char_data* ch,
 class vampire_timer : public event_t {
 public:
     vampire_timer(char_data* player)
-            : event_t("vampire: %s", GET_REAL_NAME(player))	{
+            : event_t("vampire: %s", GET_REAL_NAME(player).c_str())	{
         m_player = player->Ident();
         player->timers[VAMPIRE_TIMER] = this->EventIdent();
         requeue();
@@ -372,7 +369,7 @@ public:
             what = "a SACRED room";
             snprintf(buf, sizeof(buf),
                      "### %s was just burned to death by holy power.",
-                     GET_NAME(ch));
+                     GET_NAME(ch).c_str());
             death_type = DEATH_SACRED;
             redo = true;
         }
@@ -388,7 +385,7 @@ public:
                 what = "the sun";
                 snprintf(buf, sizeof(buf),
                          "### %s was just burned to a crisp by the sun.",
-                         GET_NAME(ch));
+                         GET_NAME(ch).c_str());
                 death_type = DEATH_SUN;
             }
 
@@ -397,7 +394,7 @@ public:
 
         if(what && DamageEpilog(NULL, ch, death_type)) {
             /*	    print_log("%s killed by %s at %s",
-            		      GET_REAL_NAME(ch), what, rp->name.data());
+            		      GET_REAL_NAME(ch), what, rp->name.c_str());
              
             	    EACH_DESCRIPTOR(i) {
             		if(i->character != ch &&

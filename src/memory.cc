@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:50 $
-*  $Revision: 1.39 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -58,7 +58,7 @@ void __debug_check(void* ptr, const char* file, int line)
 #endif
 
 #ifndef USING_VG
-#define DEBUG 4
+#define DEBUG 2
 #endif
 
 static int		mem_debug_level = 0;

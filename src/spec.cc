@@ -72,7 +72,7 @@ void base_special_procedure::set_defaults(option_list* options) {
             if(o->mDef.mStr)
                 this->*o->mVar.mSStr = o->mDef.mStr;
             else
-                this->*o->mVar.mSStr = 0;
+                this->*o->mVar.mSStr = "";
             break;
         }
     }

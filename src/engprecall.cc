@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/07 22:01:49 $
-*  $Revision: 1.23.2.3 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -314,9 +314,10 @@ void pre_faerie_fire (char_data *ch, char_data *vict) {
 }
 
 void pre_astral_walk(char_data* ch, char_data* vict) {
-    char buf[256];
+    sstring_t buf(GET_NAME(vict));
 
-    snprintf(buf, sizeof(buf), "%s, YOU are history!", GET_NAME(vict));
+    buf += ", YOU are history!";
+
     do_comm(ch, buf, 416);
 
     spell_astral_walk(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict);
@@ -324,26 +325,30 @@ void pre_astral_walk(char_data* ch, char_data* vict) {
     StartFight(ch, vict, true, true);
 }
 
-void pre_nature_walk(char_data* ch, char_data* vict) {
-    char buf[256];
+void pre_nature_walk(char_data* ch, char_data* vict)
+{
+    sstring_t buf(GET_NAME(vict));
+    buf +=  "%s, you shall return the dirt!";
 
-    snprintf(buf, sizeof(buf), "%s, you shall return the dirt!",
-             GET_NAME(vict));
     do_comm(ch, buf, 416);
 
     spell_nature_walk(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict);
     StartFight(ch, vict, true, true);
 }
 
-void pre_lesser_gate(char_data* ch, char_data* vict) {
-    char buf[256];
+void pre_lesser_gate(char_data* ch, char_data* vict) 
+{
+    {
+	sstring_t buf(GET_NAME(vict));
+	buf += "%s, prepare to meet your maker!";
+	do_comm(ch, buf, 416);
+    }
 
-    snprintf(buf, sizeof(buf), "%s, prepare to meet your maker!",
-             GET_NAME(vict));
-    do_comm(ch, buf, 416);
-
-    snprintf(buf, sizeof(buf), " #c%ld", vict->Ident());
-    do_gateway(ch, buf, 383);
+    {
+	char buf[32];
+	snprintf(buf, sizeof(buf), " #c%ld", vict->Ident());
+	do_gateway(ch, buf, 383);
+    }
 
     command_interpreter(ch, "enter gate", false);
 

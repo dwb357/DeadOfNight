@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.35 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -46,10 +46,10 @@ public:
     }
     SiteBan(void) {
         mAllow = false;
-        mSite = 0;
-        mName = 0;
+        mSite = "";
+        mName = "";
         mTrust = 0;
-        mComment = 0;
+        mComment = "";
 
     }
     SiteBan(const SiteBan& src) {

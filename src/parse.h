@@ -16,7 +16,7 @@ class parse_table;
 class parse_entry {
 public:
     int			same_len;
-    sstring_t 		key;
+    const char*		key;
     void*		data;
     parse_table* 	next;
 };

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.24 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -32,14 +32,13 @@
 /*** druid skills ***/
 
 void do_brew(COMMAND_ARGS) {
-booted=false;
     static class brew_stuff {
     public:
-        sstring_t name;
+        const char* name;
         int index;
         int reagent;
         int level;
-        sstring_t desc;
+        const char* desc;
     }
     brews[] =
         {
@@ -53,7 +52,6 @@ booted=false;
             { "refresh",  OBJ_POTION_REFR, OBJ_REAGENT_REFR, 19, "refresh" },
             { (const char*) 0,	    0,	0,	0,      (const char*) 0 }
         };
-booted=true;
 
     int compnum;
     obj_data *obj, *reagent;
@@ -143,7 +141,7 @@ void do_tan(COMMAND_ARGS) {
     int level;
     class tan_type_t {
     public:
-        sstring_t	name;
+        const char*	name;
         int		vnum;
     };
 
@@ -193,9 +191,9 @@ void do_tan(COMMAND_ARGS) {
         return;
     }
 
-    snprintf(buffer, sizeof(buffer), "a %s made out of %s hide", (const char*) type->name, OBJ_SHORT(corpse)+14);
+    snprintf(buffer, sizeof(buffer), "a %s made out of %s hide", (const char*) type->name, OBJ_SHORT(corpse).c_str()+14);
     snprintf(buffer2, sizeof(buffer2), "A %s made of %s hide is lying on the ground.\n\r",
-             (const char*) type->name, OBJ_SHORT(corpse)+14);
+             (const char*) type->name, OBJ_SHORT(corpse).c_str()+14);
 
     ObjFromCorpse(corpse);	/* loot the corpse 920306 - DWB */
 

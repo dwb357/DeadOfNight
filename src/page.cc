@@ -131,9 +131,9 @@ static int show_a_page(char_data* ch, page_t* page, sstring_t& name, int found) 
     if(!page->pagee || !name || page->pagee == name) {
         print_ch(ch, "%2d %-20s %s\n\r",
                  found,
-                 page->pager.data(),
-                 page->pagee ? page->pagee.data() : "any");
-        print_ch(ch, "%s\n\r", page->message.data());
+                 page->pager.c_str(),
+                 page->pagee ? page->pagee.c_str() : "any");
+        print_ch(ch, "%s\n\r", page->message.c_str());
         return 1;
     }
 
@@ -197,7 +197,7 @@ void add_page(char_data* from, const char* to, const char* message) {
     }
 
     if(!tok) {
-        snprintf(msg, sizeof(msg), "Page: %s any %s", sender.data(), message);
+        snprintf(msg, sizeof(msg), "Page: %s any %s", sender.c_str(), message);
         WriteToImmort(msg, 0);
     } else {
         /* check for an active player first */
@@ -216,7 +216,7 @@ void add_page(char_data* from, const char* to, const char* message) {
                 return;
             } else {
                 print_ch(play, "[Page: %s %s %s]\n\r",
-                         sender.data(), tok.data(), message);
+                         sender.c_str(), tok.c_str(), message);
             }
         } else if((tmp_ch = LoadChar(0, to, READ_PLAYER)) != 0) {
             found = IS_GOD(tmp_ch);

@@ -335,7 +335,7 @@ void do_path(char_data* ch, const char* arg, int cmd) {
         print_ch(ch, "path count:     %d\n\r", path->count);
         print_ch(ch, "rooms searched: %d\n\r", path->search);
         char_data* tmp_ch = FindChar(path->victim);
-        print_ch(ch, "shortest route to %s\n\r", tmp_ch ? GET_NAME(tmp_ch):"unknown");
+        print_ch(ch, "shortest route to %s\n\r", tmp_ch ? GET_NAME(tmp_ch).c_str():"unknown");
         send_to_char(directs, ch);
     }
 

@@ -5,9 +5,9 @@
 *
 *  Usage: contains functions ns lookup and ident
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.26.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 **************************************************************************/
 
 #include "system.h"
@@ -91,9 +91,9 @@ bool	start_name_server(
                                   &name_server_error,
                                   IDENT,
                                   "ident",
-                                  localHost.data(),
+                                  localHost.c_str(),
                                   myPort,
-                                  desc->hostname.data(),
+                                  desc->hostname.c_str(),
                                   hisPort,
                                   NULL)) == NULL) {
         log("Couldn't launch name server");

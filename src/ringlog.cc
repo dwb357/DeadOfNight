@@ -1,5 +1,5 @@
 /*
- * Copyright 1998 - David W. Berry - All Rights Reserved
+ * Copyright 1998-2002 - David W. Berry - All Rights Reserved
  *
 *  $Author$
 *  $Date$

@@ -1,9 +1,9 @@
 /*
- * Copyright 1998-9 - David W. Berry - All Rights Reserved
+ * Copyright 1998-2002 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.69 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -39,10 +39,9 @@
 /*** shapeshifter skills ***/
 
 void do_form(COMMAND_ARGS) {
-booted=false;
     static class form_stuff {
     public:
-        sstring_t name;
+        const char* name;
         int att_type;
     }
     forms[] =
@@ -55,7 +54,6 @@ booted=false;
             { "whips",   TYPE_WHIP },
             { (const char*) 0,         0 }
         };
-booted=true;
 
     int i;
     char name[MAX_INPUT_LENGTH];
@@ -184,7 +182,6 @@ void do_chameleon(COMMAND_ARGS) {
 void do_melt(COMMAND_ARGS) {
     char_data *mob, *temp_ch;
     obj_data* obj;
-    char buf[256];
     int room = ch->in_room;
     bool dropped_stuff=false;
 
@@ -221,7 +218,7 @@ void do_melt(COMMAND_ARGS) {
     if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
         temp_ch=FindChar(ch->orig);
         if (!temp_ch) {
-            print_log("BAD!! Melt skill called on %s with invalid original char",GET_NAME(ch));
+            print_log("BAD!! Melt skill called on %s with invalid original char",GET_NAME(ch).c_str());
             abort();
         }
         do_return(ch, "", -1);  /* cmd=-1 indicates no messages from do_return */
@@ -262,8 +259,8 @@ void do_melt(COMMAND_ARGS) {
     push_character(ch, mob);
 
     /* combine names of pool and player */
-    snprintf(buf, sizeof(buf), "%s %s", GET_IDENT(mob), GET_IDENT(ch));
-    mob->name = buf;
+    mob->name += ' ';
+    mob->name += GET_IDENT(ch);
 
     /* set the polymorphed flag on the player */
     SET_BIT(mob->mob_act, ACT_POLYSELF);
@@ -303,7 +300,6 @@ void do_melt(COMMAND_ARGS) {
 
 void do_cocoon(COMMAND_ARGS) {
     char_data *mob, *temp_ch;
-    char buf[256];
     int room = ch->in_room;
 
     if (!IS_PC(ch))
@@ -339,7 +335,7 @@ void do_cocoon(COMMAND_ARGS) {
     if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
         temp_ch=FindChar(ch->orig);
         if (!temp_ch) {
-            print_log("BAD!! Cocoon called on %s with invalid original character",GET_NAME(ch));
+            print_log("BAD!! Cocoon called on %s with invalid original character",GET_NAME(ch).c_str());
             abort();
         }
         do_return(ch, "", -1);
@@ -370,8 +366,8 @@ void do_cocoon(COMMAND_ARGS) {
     push_character(ch, mob);
 
     /* combine names of pool and player */
-    snprintf(buf, sizeof(buf), "%s %s", GET_IDENT(mob), GET_IDENT(ch));
-    mob->name = buf;
+    mob->name += ' ';
+    mob->name += GET_IDENT(ch);
 
     /* set the polymorphed flag on the player */
     SET_BIT(mob->mob_act, ACT_POLYSELF);
@@ -566,10 +562,7 @@ void do_shift(COMMAND_ARGS) {
     char_data *mob, *target;
     int room = ch->in_room;
 
-    ring_log(NULL, "do_shift: %s: \"%s\"\n", GET_NAME(ch), argument);
-
-    // save away characters immunities
-    dword ch_immune = ch->immune;
+    ring_log(NULL, "do_shift: %s: \"%s\"\n", GET_NAME(ch).c_str(), argument);
 
     if (!IS_PC(ch)) {
         ring_log(NULL, "do_shift: not a pc\n");
@@ -606,7 +599,7 @@ void do_shift(COMMAND_ARGS) {
                  ch, &target, &corpse);
 
     if (corpse) {
-        ring_log(NULL, "do_shift: corpse %s", OBJ_NAME(corpse));
+        ring_log(NULL, "do_shift: corpse %s", OBJ_NAME(corpse).c_str());
         mob = shift_corpse(ch, corpse);
     } else if(!target) {
         ring_log(NULL, "do_shift: no target\n");
@@ -617,7 +610,7 @@ void do_shift(COMMAND_ARGS) {
         send_to_char("Leave the gods alone\n\r", ch);
         return;
     } else {
-        ring_log(NULL, "do_shift: mob %s", GET_NAME(target));
+        ring_log(NULL, "do_shift: mob %s", GET_NAME(target).c_str());
         mob = shift_mob(ch, target);
     }
 
@@ -627,7 +620,7 @@ void do_shift(COMMAND_ARGS) {
     } else
         WAIT_STATE(mob, PULSE_VIOLENCE * 2);
 
-    ring_log(NULL, "do_shift: %s becoming %s\n", GET_NAME(ch), GET_NAME(mob));
+    ring_log(NULL, "do_shift: %s becoming %s\n", GET_NAME(ch).c_str(), GET_NAME(mob).c_str());
 
     charge_mana(ch, SKILL_SHIFT, TRUE);
 
@@ -636,9 +629,6 @@ void do_shift(COMMAND_ARGS) {
     }
 
     stop_all_followers(ch);
-
-    // SwitchStuff copies immunities, so save mob's immunities away
-    dword mob_immune = mob->immune;
 
     SwitchStuff(ch, mob);
 
@@ -651,11 +641,8 @@ void do_shift(COMMAND_ARGS) {
     start_eating(mob);
 
     /* combine names, etc... */
-    {
-        char buf[256];
-        snprintf(buf, sizeof(buf), "%s %s", GET_IDENT(mob), GET_IDENT(ch));
-        mob->name = buf;
-    }
+    mob->name += ' ';
+    mob->name += GET_IDENT(ch);
 
     /* set the polymorphed flag on the player */
     mob->mob_act=0;
@@ -675,12 +662,25 @@ void do_shift(COMMAND_ARGS) {
     mob->max_move = ch->max_move;
     mob->move = ch->move;
 
-    // they get to keep any immunites they had before they shifted
-    mob->immune = ch_immune;
+    // turn off any spells on the mob
+    enable_affects(mob, false);
 
-    // they get resistances for any immunities the target has that the
-    // shifter didn't originally have
-    mob->resist |= mob_immune & ~ch_immune;
+    // they inherit inherent resists from both original and shift and
+    // inherent immunities as resists
+    mob->i_resist |= mob->i_immune | ch->i_resist;
+    mob->resist = mob->i_resist;
+
+    // they inherit inherent immunities from the original only
+    mob->i_immune = ch->i_immune;
+    mob->immune = mob->i_immune;
+
+    // and they keep inherent susc from both the original and the shift
+    mob->i_susc |= ch->i_susc;
+    mob->susc = mob->i_susc;
+
+    // turn the spells back on now that we done mucking with resists
+    // and such
+    enable_affects(mob, true);
 
     SET_POS(mob, POSITION_STANDING);
 
@@ -711,7 +711,7 @@ void do_bind (COMMAND_ARGS) {
             act("$n releases $N from $s binding grip!",TRUE,ch,0,victim,TO_ROOM);
             victim->binded_by=0;
         } else
-            print_log("%s releasing bind on non-existant character.",GET_NAME(ch));
+            print_log("%s releasing bind on non-existant character.",GET_NAME(ch).c_str());
         ch->binding=0;
         return;
     }
@@ -766,7 +766,7 @@ void do_contract (COMMAND_ARGS) {
     }
 
     if (!(victim=FindChar(ch->binding))) {
-        print_log("%s trying to contract on non-existant character.",GET_NAME(ch));
+        print_log("%s trying to contract on non-existant character.",GET_NAME(ch).c_str());
         ch->binding=0;
         return;
     }

@@ -164,14 +164,14 @@ void do_legendlist(COMMAND_ARGS) {
 
             immlegendlist.printf("[%3i days]  %s the %s %s\n\r",
                                  days_off,
-                                 info.name.data(),
-                                 info.race.data(),
-                                 info.titles.data());
+                                 info.name.c_str(),
+                                 info.race.c_str(),
+                                 info.titles.c_str());
 
             legendlist.printf("%s the %s %s\n\r",
-                              info.name.data(),
-                              info.race.data(),
-                              info.titles.data());
+                              info.name.c_str(),
+                              info.race.c_str(),
+                              info.titles.c_str());
         }
 
         immlegendlist.center("***** *****  ***** *****\n\r", 78);

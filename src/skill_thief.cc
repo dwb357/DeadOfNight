@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/13 01:09:22 $
-*  $Revision: 1.59 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -510,8 +510,14 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
     }
 
     // don't flag 'em a thief unless they actually get caught
-    if(IS_PC(ch) && IS_PC(victim) && IsCivilized(ch->in_room))
+    if(IS_PC(ch) && IS_PC(victim) && IsCivilized(ch->in_room)) {
         SET_BIT(ch->flags, PLR_THIEF);
+        room_data* room = real_roomp(victim->in_room);
+        const char* where = room ? room->name.c_str() : "nowhere";
+        print_log("%s noticed %s's attempted steal in room %s(%d) - flagged THIEF.",
+                  GET_NAME(victim).c_str(), GET_NAME(ch).c_str(), 
+                  where, victim->in_room);
+    }
 
     act(mOthers, FALSE, ch, 0, victim, TO_NOTVICT);
 
@@ -523,11 +529,11 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
 
             if(GET_NAME(o) && IS_PC(victim))
                 print_ch(victim,"You recognize that mobile as %s!\n\r",
-                         GET_NAME(o));
+                         GET_NAME(o).c_str());
         }
         if (IS_SET(victim->mob_act, ACT_NICE_THIEF)) {
             char buf[256];
-            snprintf(buf, sizeof(buf),  "%s is a bloody thief.", GET_NAME(ch));
+            snprintf(buf, sizeof(buf),  "%s is a bloody thief.", GET_NAME(ch).c_str());
             do_shout(victim, buf, 0);
             send_to_char("Don't you ever do that again!\n\r", ch);
         } else if(!IS_PC(victim)) {
@@ -669,7 +675,8 @@ void do_hide(COMMAND_ARGS) {
 
 
     if (IS_AFFECTED(ch, AFF_HIDE)) {
-        REMOVE_BIT(ch->affected_by, AFF_HIDE);
+        REMOVE_BIT(ch->i_affected_by, AFF_HIDE);
+	bit_affect_from_char(ch, AFF_HIDE);
         act("You quietly step out the shadows.",TRUE,ch,0,0,TO_CHAR);
         act("$n quietly steps out the shadows.",TRUE,ch,0,0,TO_ROOM);
         return;
@@ -702,6 +709,7 @@ void do_sneak(COMMAND_ARGS) {
 
     if (IS_AFFECTED(ch, AFF_SNEAK)) {
         REMOVE_BIT(ch->affected_by, AFF_SNEAK);
+        REMOVE_BIT(ch->i_affected_by, AFF_SNEAK);
         act("Your nerves calm a bit as you stop sneaking about.",TRUE,ch,0,0,TO_CHAR);
         return;
     }
@@ -904,7 +912,7 @@ void do_climb(COMMAND_ARGS) {
     } else if(!(dest = real_roomp(exit->to_room))) {
         send_to_char("Internal Error\n\r", ch);
         print_log("%s in room#%d with bad exits",
-                  GET_REAL_NAME(ch), ch->in_room);
+                  GET_REAL_NAME(ch).c_str(), ch->in_room);
     } else {
         const char* desc;
         char buf[256];
@@ -1043,7 +1051,7 @@ void do_palm(COMMAND_ARGS) {
         }
 
         if(!(targ = get_obj_in_list_vis(ch, arg1, cont->contains))) {
-            print_ch(ch, "The %s isn't in %s\n\r", arg1, OBJ_NAME(cont));
+            print_ch(ch, "The %s isn't in %s\n\r", arg1, OBJ_NAME(cont).c_str());
             return;
         }
     } else if(!(targ = get_obj_in_list_vis(ch, arg1,

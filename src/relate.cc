@@ -1,9 +1,9 @@
 /*
- * Copr. 1996 David W. Berry -- All Rights Reserved
+ * Copr. 1996-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.50 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -94,7 +94,7 @@ public:
                      * snore 
                      */
                     snprintf(buffer, sizeof(buffer),
-                             "%s snores loudly.\n\r", GET_NAME(ch));
+                             "%s snores loudly.\n\r", GET_NAME(ch).c_str());
                     MakeNoise(ch->in_room, buffer,
                               "You hear a loud snore nearby.\n\r");
                 }
@@ -287,7 +287,7 @@ void purge_objects(void) {
     obj_data*	obj;
 
     EACH_OBJECT(obj) {
-        fprintf(stderr, "Undeleted object: %s\n", OBJ_NAME(obj));
+        fprintf(stderr, "Undeleted object: %s\n", OBJ_NAME(obj).c_str());
         extract_obj(obj);
     }
     END;
@@ -793,10 +793,12 @@ void affected_type::remove(void) {
     for(ptr = ch->affected.begin() ; ptr != ch->affected.end() && *ptr != this ; ptr++)
         ;
 
-    if(*ptr == this) {
-        unaffect();
+    enable_affects(ch, false);
+
+    if(*ptr == this) 
         ch->affected.erase(ptr);
-    }
+
+    enable_affects(ch, true);
 
     m_holder = 0;
 }

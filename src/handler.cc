@@ -2,11 +2,11 @@
  *  file: handler.c , Handler module.                      Part of DIKUMUD *
  *  Usage: Various routines for moving about objects/players               *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
- * Copyright 1998-9 - David W. Berry - All Rights Reserved
+ * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/20 02:17:41 $
-*  $Revision: 1.77 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -51,34 +51,47 @@ void game_data::affect_modify(byte loc, long mod, long bitv, bool add) {
 }
 
 void char_data::affect_modify(byte loc, long mod,
-                   long bitv, bool add) {
+                   long bitv, bool add)
+{
     switch(loc) {
     case APPLY_RESIST:
 	if (add)
 	    SET_BIT(resist, mod);
 	else
+	{
 	    REMOVE_BIT(resist, mod);
+	    resist |= i_resist;
+	}
 	break;
 
     case APPLY_SUSC:
 	if (add)
 	    SET_BIT(susc, mod);
 	else
+	{
 	    REMOVE_BIT(susc, mod);
+	    susc |= i_susc;
+	}
 	break;
 
     case APPLY_IMMUNE:
 	if (add)
 	    SET_BIT(immune, mod);
 	else
+	{
 	    REMOVE_BIT(immune, mod);
+	    immune |= i_immune;
+	}
 	break;
 
     case APPLY_SPELL:
 	if (add)
 	    SET_BIT(affected_by, mod);
 	else
+	{
 	    REMOVE_BIT(affected_by, mod);
+	    affected_by |= i_affected_by;
+	}
 	break;
 
     case APPLY_SEX:
@@ -103,12 +116,21 @@ void char_data::affect_modify(byte loc, long mod,
     }
 	break;
 
-    default:
-	if (add) {
-	    SET_BIT(affected_by, bitv);
+    case APPLY_RACIAL_WEAPON:
+	if(race == mod)
+	{
+	    damroll += add ? 2 : -2;
+	    hitroll += add ? 2 : -2;
 	}
-	else {
+	break;
+
+    default:
+	if (add)
+	    SET_BIT(affected_by, bitv);
+	else
+	{
 	    REMOVE_BIT(affected_by, bitv);
+	    affected_by |= i_affected_by;
 	    mod = -mod;
 	}
 
@@ -318,7 +340,7 @@ void char_data::affect_modify(byte loc, long mod,
 	    break;
 
 	default: {
-	    print_log("bad apply: %s: %d", GET_NAME(this), loc);
+	    print_log("bad apply: %s: %d", GET_NAME(this).c_str(), loc);
 	}
 	    break;
 	} /* switch */
@@ -383,6 +405,7 @@ void bit_affect_from_char(char_data* ch, long bits) {
     }
 
     REMOVE_BIT(ch->affected_by, bits);
+    ch->affected_by |= ch->i_affected_by;
 }
 
 void bit_affect_from_room(room_data* ch, long bits) {
@@ -413,14 +436,41 @@ bool affected_by_spell(game_data *ch, short skill ) {
     return FALSE;
 }
 
-void enable_affects(game_data* ch, bool enable) {
-    list<affected_type*>::iterator aff;
+void enable_affects(game_data* data, bool enable) 
+{
+    {
+	list<affected_type*>::iterator aff;
+	for(aff = data->affected.begin() ; aff != data->affected.end(); aff++)
+	    if(enable)
+		(*aff)->affect();
+	    else
+		(*aff)->unaffect();
+    }
 
-    for(aff = ch->affected.begin() ; aff != ch->affected.end(); aff++)
-        if(enable)
-            (*aff)->affect();
-        else
-            (*aff)->unaffect();
+    char_data*	ch = dynamic_cast<char_data*>(data);
+
+    if(0 != ch)
+    {
+	for(int i = 1 ; i < MAX_WEAR ; i++)
+	{
+	    obj_data*	obj = FindObject(ch->equipment[i]);
+
+	    if(0 != obj)
+	    {
+		ch->armor += enable ? -apply_ac(obj) : apply_ac(obj);
+
+		for(int j = 0 ; j < MAX_OBJ_AFFECT ; j++)
+		    ch->affect_modify(obj->affected[j].location,
+				      obj->affected[j].modifier, 0, enable);
+	    }
+	}
+
+	// make sure they still have innate affects
+	ch->immune |= ch->i_immune;
+	ch->resist |= ch->i_resist;
+	ch->susc |= ch->i_susc;
+	ch->affected_by |= ch->i_affected_by;
+    }
 }
 
 void affect_remove_all(game_data* ch) {
@@ -532,8 +582,8 @@ void extract_char(char_data *ch) {
     int was_in, j;
 
     if(ch!=FindChar(ch->Ident())) {
-        print_log("Extracting %s not in world!",GET_NAME(ch));
-        print_log("Bringing %s to world temporarily",GET_NAME(ch));
+        print_log("Extracting %s not in world!",GET_NAME(ch).c_str());
+        print_log("Bringing %s to world temporarily",GET_NAME(ch).c_str());
         char_to_world(ch);
     }
 
@@ -669,21 +719,6 @@ void update_speed(char_data* ch) {
             }
         }
     }
-}
-
-void disable_equipment(char_data* ch, obj_data** char_eq) {
-    for(int i = 1 ; i < MAX_WEAR ; i++) {
-        if (ch->equipment[i])
-            char_eq[i] = unequip_char(ch, i);
-        else
-            char_eq[i] = 0;
-    }
-}
-
-void enable_equipment(char_data* ch, obj_data** char_eq) {
-    for(int i = 1 ; i < MAX_WEAR ; i++)
-        if(char_eq[i])
-            raw_equip(ch, char_eq[i], i);
 }
 
 affected_type* find_affect(game_data* ch, short skill) {

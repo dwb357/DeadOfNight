@@ -2,17 +2,17 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:19 $
-*  $Revision: 1.17.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 /*
 **  Levels:  int levels[8]
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:19 $
-*  $Revision: 1.17.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 /*
@@ -105,7 +105,7 @@ int BestFightingClass(char_data *ch) {
         return(DRUID_LEVEL_IND);
 
     print_log("Massive error.. character has no recognized class: %s",
-              GET_NAME(ch));
+              GET_NAME(ch).c_str());
 
     return(1);
 }
@@ -134,7 +134,7 @@ int BestMagicClass(char_data *ch) {
         return(WARRIOR_LEVEL_IND);
 
     print_log("Massive error.. character has no recognized class: %s",
-              GET_NAME(ch));
+              GET_NAME(ch).c_str());
 
     return(1);
 }
