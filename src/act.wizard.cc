@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/01 08:32:15 $
-*  $Revision: 1.66 $
+*  $Date: 1996/04/02 01:58:34 $
+*  $Revision: 1.67 $
 ************************************************************************* */
 
 #include "config.h"
@@ -165,10 +165,10 @@ void give_reimb_items(struct char_data* ch, int level)
 	{ OBJ_REIMB_BRACELET, 	40 },	/* bracelet */
 	{ OBJ_REIMB_THROW,	40 },	/* throw dagger */
 	{ OBJ_REIMB_CRYSTAL,	40 },	/* crystal */
-	{ -1,	61 }	/* end of list marker */
+	{ -1,	-1 }	/* end of list marker */
     };
 
-    for(reimb = reimbs ; reimb->level <= level ; reimb++)
+    for(reimb = reimbs ; reimb->level > -1 && reimb->level <= level ; reimb++)
 	if((obj = make_object(reimb->item, VIRTUAL)) != 0)
 	    obj_to_char(obj, ch);
 }
@@ -1917,8 +1917,8 @@ void do_set(struct char_data *ch, char *argument, int cmd)
 	    GET_LEVEL(mob, parm2) = parm;
 	    return;
 	}
-	if(parm>60)
-	    parm=60;
+	if(parm>MAX_LEVEL)
+	    parm=MAX_LEVEL;
 	if(parm2 == -1) {
 	    for (parm2 = 0; parm2 <= MAX_LEVEL_IND; parm2++)
 		GET_LEVEL(mob, parm2) = parm;

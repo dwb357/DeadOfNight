@@ -2,9 +2,9 @@
 *  file: utils.h, Utility module.                         Part of DIKUMUD *
 *  Usage: Utility macros                                                  *
 *
-*  $Author: egreen $
-*  $Date: 1996/03/26 05:10:29 $
-*  $Revision: 1.13 $
+*  $Author: dwb $
+*  $Date: 1996/04/01 01:16:27 $
+*  $Revision: 1.14 $
 ************************************************************************* */
 
 int CAN_SEE(struct char_data *s, struct char_data *o);
@@ -106,15 +106,15 @@ bool is_light(struct room_data* rp);
 	MAX(race_info[GET_RACE(ch)].stat_min.st,			\
 	    MIN(race_info[GET_RACE(ch)].stat_max.st, (ch)->abilities.st))
 
-#define GET_STR(ch)     (GET_MAX_LEVEL(ch) <= 50 ? STAT_BOUND(ch, str) : 30)
+#define GET_STR(ch)     (IS_GOD(ch) ? 30 : STAT_BOUND(ch, str))
 
-#define GET_DEX(ch)     (GET_MAX_LEVEL(ch) <= 50 ? STAT_BOUND(ch, dex) : 30)
+#define GET_DEX(ch)     (IS_GOD(ch) ? 30 : STAT_BOUND(ch, dex))
 
-#define GET_INT(ch)     (GET_MAX_LEVEL(ch) <= 50 ? STAT_BOUND(ch, intel) : 30)
+#define GET_INT(ch)     (IS_GOD(ch) ? 30 : STAT_BOUND(ch, intel))
 
-#define GET_WIS(ch)     (GET_MAX_LEVEL(ch) <= 50 ? STAT_BOUND(ch, wis) : 30)
+#define GET_WIS(ch)     (IS_GOD(ch) ? 30 : STAT_BOUND(ch, wis))
 
-#define GET_CON(ch)     (GET_MAX_LEVEL(ch) <= 50 ? STAT_BOUND(ch, con) : 30)
+#define GET_CON(ch)     (IS_GOD(ch) ? 30 : STAT_BOUND(ch, con))
 
 #define GET_AC(ch)      ((ch)->armor)
 
