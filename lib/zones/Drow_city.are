@@ -259,6 +259,10 @@ A
 18 1
 A
 19 1
+A
+57 1
+A
+57 29
 #2191
 longsword noble~
 a noble's longsword~
@@ -270,6 +274,10 @@ slash~
 2 7000 3500
 A
 40 2
+A
+57 1
+A
+57 29
 #2192
 whip snake two-headed~
 a snake headed whip~
@@ -283,6 +291,8 @@ A
 18 1
 A
 19 1
+A
+57 29
 #2193
 whip snake three-headed~
 a snake headed whip~
@@ -294,6 +304,8 @@ slash~
 26 3000 1500
 A
 40 2
+A
+57 29
 #2194
 whip snake four-headed~
 a snake headed whip~
@@ -305,6 +317,8 @@ slash~
 28 10250 6400
 A
 40 2
+A
+57 29
 #2195
 longsword black~
 a black longsword~
@@ -316,6 +330,10 @@ slash~
 5 10250 5400
 A
 40 3
+A
+57 29
+A
+57 1
 #2196
 whip snake five-headed~
 a snake headed whip~
@@ -329,6 +347,8 @@ A
 1 -1
 A
 3 -1
+A
+57 29
 #2197
 whip snake six-headed~
 a snake headed whip~
@@ -342,6 +362,8 @@ A
 1 -2
 A
 3 -2
+A
+57 29
 #2198
 bracers iron~
 a pair of bracers~

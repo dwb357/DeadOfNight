@@ -1271,6 +1271,8 @@ A dagger with a long thin blade is here.
 5 0 24577 0
 0 1 4 1
 1 0 10
+A
+57 3
 E
 dagger~
 A rusty inscription reads 'This trusty little dagger will serve you well'
@@ -1360,7 +1362,7 @@ You see a bright ball of light
 1 40 10
 #416
 scrap scraps pile~
-A pile of scraps~
+a pile of scraps~
 There is a bunch of scraps here, piled up into a very very very small
 heap.
 ~
@@ -1401,6 +1403,8 @@ A REIMB dagger is here!!
 1 1250 250
 A
 40 2
+A
+57 3
 #420
 reimb light ball~
 a REIMB light ball~
@@ -1526,6 +1530,8 @@ A REIMB missile weapon is here!!
 5 67 32769 134217728
 0 6 6 1
 5 15000 5000
+A
+57 3
 L
 40
 #431
@@ -1925,6 +1931,10 @@ A long sword has been left here.
 5 0 8193 0
 0 1 8 3
 6 0 35
+A
+57 29
+A
+57 1
 #474
 club newbie wooden system~
 a wooden club~
@@ -2003,7 +2013,7 @@ A
 17 -100
 #482
 dancing sword~
-The Dancing Sword~
+the Dancing Sword~
 A sword is quivering here on the ground.
 ~
 ~
@@ -2050,6 +2060,10 @@ A long sword has been left here.
 5 0 8193 0
 0 1 8 3
 6 250 35
+A
+57 29
+A
+57 1
 #487
 shield wooden~
 a shield~
@@ -2073,15 +2087,17 @@ L
 #489
 bottle vodka~
 a bottle of Absolut vodka~
-a bottle of Absolut vodka is here begging to be drank.~
+a bottle of Absolut vodka is here begging to be drank.
+~
 ~
 17 0 16385 0
 25 25 16 0
 26 1 1
 #490
 pizza slice~
-A slice of pizza~
-A slice of pizza is here looking very tasty.~
+a slice of pizza~
+A slice of pizza is here looking very tasty.
+~
 ~
 19 0 1 0
 15 0 0 0
@@ -2089,7 +2105,8 @@ A slice of pizza is here looking very tasty.~
 #491
 clue~
 a very obvious clue~
-You see a small piece of paper that looks important.~
+You see a small piece of paper that looks important.
+~
 ~
 12 65 16385 0
 0 0 0 0
@@ -2109,7 +2126,8 @@ A powdered donut is here, waiting for a cityguard.
 #493
 life~
 an insignificant life~
-You see an insignificant detail on the ground.  Perhaps it's a life?~
+You see an insignificant detail on the ground.  Perhaps it's a life?
+~
 ~
 8 65 1 0
 0 0 0 0
@@ -2159,6 +2177,8 @@ A handsome dagger awaits a worthy soul.
 5 0 0
 A
 40 1
+A
+57 3
 #499
 mace warrior~
 a mace~
@@ -2203,6 +2223,8 @@ A great muckin' axe awaits a worthy soul.
 20 0 0
 A
 40 1
+A
+57 2
 #503
 ball dark~
 a ball of darkness~
