@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2003/01/20 12:19:26 $
-*  $Revision: 1.299 $
+*  $Date: 2003/01/24 02:50:29 $
+*  $Revision: 1.300 $
 */
 
 #include "system.h"
@@ -1132,6 +1132,10 @@ void die(char_data *ch) {
 
     act("$n is dead! R.I.P.", true, ch, 0, 0, TO_ROOM);
     act("You are dead!  Sorry...", false, ch, 0, 0, TO_CHAR);
+
+
+    // prevent removing -HP EQ from killing them again and again...
+    ch->hit = 1;
 
     // pull off the eq first - save dieing again in switchstuff.
     for (int ind=0;ind<MAX_WEAR;ind++) 
