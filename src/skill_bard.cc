@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/09/30 22:25:37 $
-*  $Revision: 1.57 $
+*  $Author: smith $
+*  $Date: 2001/09/30 23:50:05 $
+*  $Revision: 1.58 $
 */
 #include "config.h"
 
@@ -2028,10 +2028,7 @@ void do_riddle(COMMAND_ARGS)
 	send_to_char("You ask yourself a riddle, how amusing.\n\r", ch);
     else if(IsUndead(victim) ||
 	    NewSkillSave(ch, victim, SKILL_RIDDLE, 
-			 GET_INT(victim) - GET_INT(ch), IMM_SONIC) ||
-/* Immortals should laugh at riddlers too (temporary fix riddle imms 
-crashing mud) */
-	    IS_IMMORTAL( victim ) )
+			 GET_INT(victim) - GET_INT(ch), IMM_SONIC) )
     {
 	act("$E laughs at your feeble riddle.",
 	    FALSE, ch, NULL, victim, TO_CHAR);
