@@ -74,7 +74,7 @@ end
 create CGuild
 	number		17
 	name		"Watchers"
-	master		"Omega"
+	master		"Tivao"
 	entry		15
 end
 create CGuild
