@@ -189,7 +189,7 @@ An old well draws your attention.
 ~
 15 0 0 0
 100 0 -1 0
-10000 0 0
+10000 0 -1
 L
 1
 #7453
@@ -220,7 +220,7 @@ This wooden bench is under a shade branch.
 ~
 13 0 0 0
 0 0 0 0
-10000 0 0
+10000 0 -1
 L
 1
 #7456
@@ -711,7 +711,7 @@ S
 ~
 #ZONE
 #7450
-0rchard~
+Orchard~
 7499 10 2
 *
 M 0     7450     1     7457    GARDENER
