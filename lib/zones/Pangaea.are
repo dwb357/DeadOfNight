@@ -3350,11 +3350,11 @@ A map of Pangaea is curled up here on the floor.
                         The City of Pangaea
 
 
-        C       H       T       E       M   M   M     RAMBLERS
+        C       F       T       E       M   M   M     RAMBLERS
         |       |       |       |       |   |   |      HAVEN
       B-+-------+-------+ BROCK +-------+---+---+--+----+--+--+
-                C       |       |       |       B  |    |     |
-        H    G1-A-G2    |   S1  |   S2  |   S3  A  |    |     |
+           |    C       |       |       |       B  |    |     |
+        H  S G1-A-G2    |   S1  |   S2  |   S3  A  |    |     |
         |       R       |   |   |   |   |   |   R  |    |     |
       H-+-------T---+-- HOPEWELL ---+---+---+---N  +-G3 +--+  +
         F       I   |   |       |   |   C   |   A  |       |  |
@@ -3363,8 +3363,8 @@ A map of Pangaea is curled up here on the floor.
         R       |   G6  R       U   |   R   S6  O  +--+-+  +  +
         I       |   |   A       N   |   L   |   |  |    |  |  |
       I-E---+- ROTH +---N---+---D---+---O---+---+--+----+--+--+
-        R       |       Y       S   |   T                     |
-        |       |       |       E   S7  T                     Z
+        R       |       Y       S   |   T   |                 |
+        |       |       |       E   S7  T   S9                Z
         |       |       |       N       E
     W   |   W   |   S8  |   W   |   W   |   W                 
     |   |   |   |   |   |   |   |   |   |   |
@@ -3383,8 +3383,10 @@ S5--Leather     G5--Warrior                     W Warehouse
 S6--Grocer      G6--Thief                       D Dock
 S7--Pet Store   G7--Paladin (in temple)         E Gate
 S8--Boat Maker  G8--Cleric (in temple)          Z Zoo
-                G9--Shifter (in ivory tower)    B City Hall
-                                                X Dump      
+S9--Bank        G9--Shifter (in ivory tower)    B City Hall
+                                                F Stable
+						S Stadium
+						X Dump      
                                                 Q Market Square
 ~
 16 0 1 0
