@@ -51,3 +51,5 @@ not that anyone plays paladins :P
 - fix mist - is_god or something checks trust if PC instead of checking
 IMMORTAL tag... 
 
+- save causes shifters to get their mobs racial attribs back. including
+racial immunities.
