@@ -3357,7 +3357,7 @@ Level:  Immortal Only!
 Syntax: show zones
         show mob|obj|rooms <zone number>
         show mob|obj <keyword> 
-        show rooms <death|nomagic>
+        show rooms <flagname>
 	show errors
 	show exits <room number>
 	show key <key number>
