@@ -152,8 +152,11 @@ int ItemEditor::DoCommand(int cmd)
 	break;
     case cSELECT:
     case cTOGGLE:
-	UseItem(curItem);
-	DrawItem(curItem, 1);
+	if(curItem < items)
+	{
+	    UseItem(curItem);
+	    DrawItem(curItem, 1);
+	}
 	break;
 
     default:

@@ -193,7 +193,7 @@ template <class T> const char* ListEditor<T>::FileType(void) const
 
 template <class T> void ListEditor<T>::EditItem(int item)
 {
-    if(list[item]->Edit())
+    if((item < items) && list[item]->Edit())
 	SetChanged(1);
 }
 
