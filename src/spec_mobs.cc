@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/06 01:47:35 $
-*  $Revision: 1.71 $
+*  $Date: 1998/02/16 00:05:52 $
+*  $Revision: 1.72 $
 */
 
 #include "config.h"
@@ -4028,7 +4028,7 @@ int SpellCost(struct char_data* ch, spell_info* spell)
 	    cost = spell->min_level[i];
 	}
 
-    return cost * 1000;
+    return cost * cost * 500;
 }
 
 int caster_for_hire(struct char_data* targ, struct char_data *ch,
