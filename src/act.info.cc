@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/09 05:07:59 $
-*  $Revision: 1.77 $
+*  $Date: 1997/04/24 03:48:59 $
+*  $Revision: 1.78 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1992,17 +1992,11 @@ void do_who(struct char_data *ch, char *argument, int cmd)
 	    if(IS_GOD(ch))
 	    {
 		if(person->invis_level > 0)
-		    sprintf(invis, " (I: %d)", person->invis_level);
+		    sprintf(invis, " (I:%d)", person->invis_level);
 		strcat(buf, invis);
-		
-		if(IS_SET(person->flags, PLR_LOSER))
-		    strcat(buf, " (OPEN)");
-		if(IS_SET(person->flags, PLR_PKILLER))
-		    strcat(buf, " (PKILLER)");
-		if(IS_SET(person->flags, PLR_THIEF))
-		    strcat(buf, " (THIEF)");
 	    }
-	    else if(wanted)
+
+	    if(IS_GOD(ch) || wanted)
 	    {
 		if(IS_SET(person->flags, PLR_LOSER))
 		    strcat(buf, " (OPEN)");
@@ -2016,6 +2010,9 @@ void do_who(struct char_data *ch, char *argument, int cmd)
                 strcat(buf, " (AFK)");
             if(IS_WRITING(player))
                 strcat(buf, " (WRITING)");
+	    if(IS_SET(player->mob_act, ACT_IT))
+		strcat(buf, " (IT)");
+
             strcat(buf, "\n\r");     
 	    strcat(bigbuf, buf);
 	}
