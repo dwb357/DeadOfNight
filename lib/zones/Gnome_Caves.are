@@ -2458,7 +2458,7 @@ Excavator~
 A giant warhammer lays here with stone dust all around it.
 ~
 ~
-5 33554499 8193 33554432
+5 33554499 8193 33554505
 0 6 8 6
 18 40000 500000
 A
@@ -2469,7 +2469,7 @@ Mining pick~
 A silver mining pick lays here on the ground.
 ~
 ~
-5 3 8193 0
+5 3 8193 65
 0 2 4 11
 12 2000 2000
 A
