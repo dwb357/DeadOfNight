@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/04/20 19:02:45 $
-*  $Revision: 1.59 $
+*  $Date: 1998/06/18 20:15:17 $
+*  $Revision: 1.60 $
  */
 
 #include "config.h"
@@ -248,6 +248,14 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 	    mob->abilities.wis  = number(20,30);
 	    mob->abilities.dex  = number(20,30);
 	    mob->abilities.con  = number(20,30);
+	}
+	else
+	{
+	    mob->abilities.str    = 30;
+	    mob->abilities.intel  = 30;
+	    mob->abilities.wis  = 30;
+	    mob->abilities.dex  = 30;
+	    mob->abilities.con  = 30;
 	}
  
 	GETN(mob->hitroll);
@@ -887,6 +895,7 @@ void char_data::clear(void)
     c_alignment = 0;
     
     fighting = 0;
+    was_fighting = 0;
     hunting = 0;
     
     binding = NULL;
