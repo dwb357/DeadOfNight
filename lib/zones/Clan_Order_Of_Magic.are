@@ -416,6 +416,61 @@ use~
 0 0 0
 P
 book
+#30516
+research board magi ~
+the research board~
+A board stand here, fastened to the wall.
+~
+use~
+24 0 0 0
+0 0 0 0
+1000 0 0
+P
+board -guild=12 -write=1 -read=1 -remove=5
+#30517
+combat board magi~
+the combat board.~
+A board stands here, fastened to the wall.
+~
+use~
+24 0 0 0
+0 0 0 0
+1000 0 0
+P
+board -guild=12 -write=1 -read=1 -remove=5
+#30518
+exploration board magi~
+an exploration board~
+A board stands here, fastened to the wall
+~
+use~
+24 0 0 0
+0 0 0 0
+1100 0 0
+P
+board -guild=12 -write=1 -read=1 -remove=5
+#30519
+arcane magic board magi~
+an arcane magic board~
+A board stands here, fastened to the wall.
+~
+use~
+24 0 0 0
+0 0 0 0
+1000 0 0
+P
+board -guild=12 -write=1 -read=1 -remove=5
+#30520
+elder board magi~
+a board~
+A board stands here, fastened to the wall
+~
+use~
+24 0 0 0
+0 0 0 0
+1100 0 0
+P
+board -guild=12 -write=5 -read=5 -remove=5
 #ROOMS
 #30500
 Atop the Tower~
@@ -573,7 +628,7 @@ D1
 
 ~
 ~
-0 0 30508
+1 0 30508
 D2
 
 ~
@@ -623,7 +678,7 @@ D3
 
 ~
 ~
-0 0 30506
+1 0 30506
 P
 House -limited=25 juke
 S
@@ -661,7 +716,7 @@ D1
 
 ~
 ~
-0 0 30506
+1 0 30506
 P
 House -limited=25 kelyn
 S
@@ -2221,11 +2276,11 @@ to collect your things once you are but a skeleton.'
 ~
 S
 #30581
-At the Bottom of the Dragon Sea~
-  Under the water, the Dragon Sea is rather deep.  The bottom of the sea
-is covered in a forest of seaweed.  The seaweed is many different colors
-including red, green, black and orange.  There is a very tall structure
-up ahead, shrouded at its base in seaweed.
+On the Sea Bed~
+  Under the water, the sea is rather deep.  The bottom is covered in a
+forest of seaweed.  The seaweed is many different colors including red,
+green, black and orange.  There is a very tall structure up ahead,
+shrouded at its base in seaweed.
 ~
 0 512 9 0 0
 D0
@@ -2783,5 +2838,19 @@ D 0     30505     1     1
 D 0     30501     2     1
 D 0     30504     0     1
 D 0     30581     4     1    Secret door up to 31312 .. intra-zone doors are bad
+D 0     30506     1     1    door to Juke's room, closed
+D 0     30508     3     1    other side of door to Juke's room.  10 million charge retroactive
+D 0     30510     1     1    door to Kelyn's room, closed
+D 0     30506     3     1    door to Kelyn's room, closed.  10 million charge retroactively.
 L 0     30515     9999
+X 0     30516     30510
+O 0     30516     1     30510    research board to item research room
+X 0     30517     30500
+O 0     30517     1     30500    combat board to arena
+X 0     30518     30508
+O 0     30518     1     30508    exploration board to exploration room
+X 0     30519     30507
+O 0     30519     1     30507    arcane magic board to arcane magic room
+X 0     30520     30502
+O 0     30520     1     30502    elder board to leader's room
 S
