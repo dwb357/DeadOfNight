@@ -19,8 +19,8 @@ end
 create CGuild
 	number		4
 	name		"Mystic"
-	master		"Taim"
-	entry		15
+	master		"Torich"
+	entry		16
 end
 create CGuild
 	number		5
@@ -68,4 +68,11 @@ create CGuild
 	number 	12
 	name	"Builders"
 	master	"Mbuna"
+end
+create CGuild
+	number	13
+	name	"Black Hand"
+	master	"Thief"
+	max	7
+	entry	20
 end
