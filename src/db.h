@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:55 $
-*  $Revision: 1.45 $
+*  $Date: 1999/03/05 06:56:05 $
+*  $Revision: 1.46 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -46,44 +46,45 @@ void unload_songs(void);
 int create_entry(char *name);
 void zone_update(void);
 void renum_zone_table(void);
-void clear_aliases(struct char_data *ch);
-void reset_char(struct char_data *ch);
+void clear_aliases(char_data *ch);
+void reset_char(char_data *ch);
 #define fread_string(fl)	__fread_string(fl, __FILE__, __LINE__)
 char *__fread_string(FILE *fl, char* file, int line);
-void completely_cleanout_room(struct room_data* rp);
-void cleanout_room(struct room_data* rp);
-void set_title(struct char_data* ch);
+void completely_cleanout_room(room_data* rp);
+void cleanout_room(room_data* rp);
+void set_title(char_data* ch);
 void reset_zone(int zone, int init);
-int load_one_room(FILE* fl, struct room_data* p);
+int load_one_room(FILE* fl, room_data* p);
 int UnderLimit(int rnum, int most, int init);
-void extract_obj(struct obj_data *obj);
-struct obj_data *get_obj_num(int nr);
+void extract_obj(obj_data *obj);
+obj_data *get_obj_num(int nr);
 
 #define REAL 0
 #define VIRTUAL 1
 
-struct obj_data *create_money( int amount );
-struct obj_data* make_object(int nr, int type);
+obj_data *create_money( int amount );
+obj_data* make_object(int nr, int type);
+char_data* make_mobile(int nr, int type);
 
-void obj_to_room(struct obj_data *object, int room);
-void obj_from_room(struct obj_data *object);
-void obj_to_obj(struct obj_data *obj, struct obj_data *obj_to);
-void obj_from_obj(struct obj_data *obj);
-void obj_to_char(struct obj_data *object, struct char_data *ch);
-void obj_from_char(struct obj_data *object);
-void char_from_room(struct char_data *ch);
-void char_to_room(struct char_data *ch, int room);
-void char_lurk_room(struct char_data* ch, int room);
+void obj_to_room(obj_data *object, int room);
+void obj_from_room(obj_data *object);
+void obj_to_obj(obj_data *obj, obj_data *obj_to);
+void obj_from_obj(obj_data *obj);
+void obj_to_char(obj_data *object, char_data *ch);
+void obj_from_char(obj_data *object);
+void char_from_room(char_data *ch);
+void char_to_room(char_data *ch, int room);
+void char_lurk_room(char_data* ch, int room);
 
-void raw_equip(struct char_data *ch, struct obj_data *obj, int pos);
-struct obj_data *unequip_char(struct char_data *ch, int pos);
+void raw_equip(char_data *ch, obj_data *obj, int pos);
+obj_data *unequip_char(char_data *ch, int pos);
 
-void advance_level(struct char_data* ch, int clss);
+void advance_level(char_data* ch, int clss);
 
-struct char_data* make_mobile(int nr, int type);
+char_data* make_mobile(int nr, int type);
 
-int write_player(struct char_data* ch, FILE* fp);
-int read_player(struct char_data* ch, FILE* fp, int parts);
+int write_player(char_data* ch, FILE* fp);
+int read_player(char_data* ch, FILE* fp, int parts);
 
 /* structure for the reset commands */
 struct reset_com
@@ -193,15 +194,15 @@ typedef struct
 } PlayerDir;
 
 PlayerDir*		OpenPlayers(const char* dirName);
-struct char_data*	ReadPlayer(PlayerDir* desc, int flags);
+char_data*	ReadPlayer(PlayerDir* desc, int flags);
 void			ClosePlayers(PlayerDir* desc);
-void SpaceForSkills(struct char_data* ch);
-int DetermineExp(struct char_data* mob, int exp_flags);
-FILE* MakeZoneFile(struct char_data* ch);
-int MobVnum(struct char_data* ch);
+void SpaceForSkills(char_data* ch);
+int DetermineExp(char_data* mob, int exp_flags);
+FILE* MakeZoneFile(char_data* ch);
+int MobVnum(char_data* ch);
 void Zwrite(FILE* fp, char chmd, int tf, int a1, int a2, int a3,
 	    const char* desc);
-void RecZwriteObj(FILE* fp, struct obj_data* o);
+void RecZwriteObj(FILE* fp, obj_data* o);
 void RoomLoad(char_data* ch, int start, int end, const char* fname);
 void RoomSave(char_data* ch, int start, int end, const char* fname);
 
@@ -210,13 +211,13 @@ int virt_script(int real);
 
 int real_object(int virt);
 int virt_object(int real);
-int ObjVnum(struct obj_data *o);
+int ObjVnum(obj_data *o);
 typedef void (*obj_iterate_func)(int index, obj_data* obj, void *c_data);
 void object_iterate(obj_iterate_func func, void *cdata);
 
 int real_mobile(int virt);
 int virt_mobile(int real);
-int MobVnum(struct char_data *m);
+int MobVnum(char_data *m);
 
 void init_world(void);
 void close_world(void);
@@ -229,19 +230,19 @@ typedef void (*room_iterate_func)(int index, room_data* rd, void* c_data);
 void room_iterate(room_iterate_func func, void *cdata);
 int same_zone(char_data* ch, char_data* vict);
 int room_of_object(obj_data* obj);
-void free_dir(struct room_direction_data *dir);
-void free_extra_descr(struct extra_descr_data *extra);
+void free_dir(room_direction_data *dir);
+void free_extra_descr(extra_descr_data *extra);
 
-int getFreeAffSlot(struct obj_data* obj);
+int getFreeAffSlot(obj_data* obj);
 
-void SetClassAttribs(struct char_data* ch);
-void SetRacialAttribs(struct char_data *ch);
-int LearnModifier(struct char_data *ch, int skillno);
-bool IsRacialWeapon(struct char_data *ch, struct obj_data *weapon);
-int RacialAttackType ( struct char_data *ch);
+void SetClassAttribs(char_data* ch);
+void SetRacialAttribs(char_data *ch);
+int LearnModifier(char_data *ch, int skillno);
+bool IsRacialWeapon(char_data *ch, obj_data *weapon);
+int RacialAttackType ( char_data *ch);
 
-extern struct time_info_data time_info;
-extern struct weather_data weather_info;
+extern time_info_data time_info;
+extern weather_data weather_info;
 
 extern char_list character_list;
 
@@ -249,13 +250,13 @@ extern char_list character_list;
 
 #define	CHAR_IN_ZONE(_start, _v)					\
     {									\
-	struct room_data*	_rp = real_roomp(_start);		\
-	struct zone_data*	_zp = &zone_table[_rp->zone];		\
+	room_data*	_rp = real_roomp(_start);		\
+	zone_data*	_zp = &zone_table[_rp->zone];		\
 	int			_room;					\
 									\
 	for(_room = _zp[-1].top + 1 ; _room < _zp[0].top ; _room++)	\
 	{								\
-	    struct char_data*	_nch;					\
+	    char_data*	_nch;					\
 									\
 	    if((_rp = real_roomp(_room)) != NULL)			\
 	    {								\
@@ -287,9 +288,9 @@ extern long obj_count;
 extern long unique_obj;
 
 #if HASH
-extern struct hash_header room_db;
+extern hash_header room_db;
 #else
-extern struct room_data *room_db[];
+extern room_data *room_db[];
 #endif
 extern int top_of_world;
 extern long room_count;
@@ -298,13 +299,13 @@ extern vector<zone_data, collectable> zone_table;
 
 extern int player_count;
 
-extern struct message_list fight_messages[];
+extern message_list fight_messages[];
 
 /* if true, object counting should be done by extract_obj and
    make_object */
 extern int count_objects;
 
-struct time_info_data age(struct char_data *ch);
+time_info_data age(char_data *ch);
 
 void purge_rooms(void);
 void purge_objects(void);
@@ -312,17 +313,17 @@ void purge_mobiles(void);
 
 void purge_deleted(void);
 
-void char_to_world(struct char_data* ch);
-void char_from_world(struct char_data* ch);
+void char_to_world(char_data* ch);
+void char_from_world(char_data* ch);
 
-struct char_data*	FindChar(CHARACTER id);
-struct obj_data*	FindObject(OBJECT id);
+char_data*	FindChar(CHARACTER id);
+obj_data*	FindObject(OBJECT id);
 
-void obj_to_world(struct obj_data* obj);
-void obj_from_world(struct obj_data* obj);
+void obj_to_world(obj_data* obj);
+void obj_from_world(obj_data* obj);
 
-void queue_mobile_activity(struct char_data* mob);
-void cancel_mobile_activity(struct char_data* mobile);
+void queue_mobile_activity(char_data* mob);
+void cancel_mobile_activity(char_data* mobile);
 
 void queue_teleports(room_data* rp, char_data* ch);
 
