@@ -3316,7 +3316,7 @@ mobs or players in the same room on emote or local channels.  Immortal
 global channels have access to all mobs/players.
   If you wish to have one of the targeters in the emote message 
 explicitly, you can escape it using \.  To show the \ symbol 
-itselef write \\ in the message.
+itself write \\ in the message.
 
 Example:     emote glances at ~koya, silently going through ^koya
              pockets while &koya isn't looking.

@@ -1,7 +1,8 @@
-DEAD OF NIGHT NEWS                               Updated:  23 June 2002
+DEAD OF NIGHT NEWS                               Updated:  28 June 2002
 
 			    ** Changes **
 
++  Fireshield now scraps like it was supposed to.
 +  Channel emotes are now targetable, as per normal emotes.  See help 
    emote for details.
 +  Talk in the pubs is dominated by excited tales of a wizards escape 
@@ -15,7 +16,6 @@ DEAD OF NIGHT NEWS                               Updated:  23 June 2002
 +  The duration of Consecrate is now limited.
 +  Corpses now behaving badly, like they should.
 +  Sneak now allows you a chance of hiding as you travel.
-+  Conjure elemental no longer requires the stone to be held.
 +  Remember, balance changes are constant.  Be careful out there.
 +  Read help rules.
 
