@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:28 $
-*  $Revision: 1.9 $
+*  $Author: dwb $
+*  $Date: 1996/11/16 07:15:31 $
+*  $Revision: 1.10 $
 */
 
 #include "config.h"
@@ -129,55 +129,57 @@ int flt_clan (struct char_data *ch, struct char_data *vict)
 
 void do_comm(struct char_data *ch, char *argument, int cmd)
 {
-  channel_info *channel;
+    channel_info *channel;
     
-  if (ch->master && IS_AFFECTED(ch, AFF_CHARM))
-  {
-    send_to_char("You are charmed!", ch);
-    return;
-  }
-
-  if(IS_SET(ch->flags, PLR_NOSHOUT))
-  {
-    send_to_char("You've been noshouted, remember?", ch);
-    return;
-  }
-    
-  channel = find_channel(cmd);
-
-  if(!channel)
-  {
-    print_log("illegal cmd (%d) calling comm function", cmd);
-    send_to_char("Channels are experiencing technical difficulty.", ch);
-    return;
-  }
-
-  for (; *argument==' '; argument++);
-
-  if(IS_SET(ch->channels, channel->flag))
-  {
-    REMOVE_BIT(ch->channels, channel->flag);
-    print_ch(ch, "You will now hear the %s channel.\n\r",
-	    channel->channel_name);
-  }
-  else if (!*argument)
-  {
-    if(!IS_SET(ch->channels, channel->flag))
+    if (ch->master && IS_AFFECTED(ch, AFF_CHARM))
     {
-      SET_BIT(ch->channels, channel->flag);
-      print_ch(ch, "You will not hear the %s channel anymore.\n\r",
-	       channel->channel_name);
+	send_to_char("You are charmed!", ch);
+	return;
     }
-  }
 
-  if(!strcmp(argument, "who"))
-  {
-    who_channel(ch, channel);
-  }
-  else if(*argument)
-  {
-    tell_channel(ch, channel, argument);
-  }
+    channel = find_channel(cmd);
+
+    if(!channel)
+    {
+	print_log("illegal cmd (%d) calling comm function", cmd);
+	send_to_char("Channels are experiencing technical difficulty.", ch);
+	return;
+    }
+
+    for (; *argument==' '; argument++);
+
+    if(IS_SET(ch->channels, channel->flag))
+    {
+	REMOVE_BIT(ch->channels, channel->flag);
+	print_ch(ch, "You will now hear the %s channel.\n\r",
+		 channel->channel_name);
+    }
+    else if (!*argument)
+    {
+	if(!IS_SET(ch->channels, channel->flag))
+	{
+	    SET_BIT(ch->channels, channel->flag);
+	    print_ch(ch, "You will not hear the %s channel anymore.\n\r",
+		     channel->channel_name);
+	}
+
+	return;
+    }
+
+    if(!strcmp(argument, "who"))
+    {
+	who_channel(ch, channel);
+    }
+    else if(*argument)
+    {
+	if(IS_SET(ch->flags, PLR_NOSHOUT))
+	{
+	    send_to_char("You've been noshouted, remember?", ch);
+	    return;
+	}
+    
+	tell_channel(ch, channel, argument);
+    }
 }
 
 static void tell_channel(struct char_data* ch,
