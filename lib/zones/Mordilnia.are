@@ -1338,14 +1338,13 @@ D2
 S
 #1462
 Temple Road~
-  As you walk the long, seemingly endless variety of cobblestones
-which make up this road, you notice a great vision of greenery to
-the east. Turning to look, you see a majestic, gargantuan tree...
-certainly the largest oak you've ever seen in a largely populated area.
-It's singularity seems to make it some sort of symbolic presence,
-like a talisman of ultimate nature grasped cruelly in the stony talons
-of society.  The road continues from here, both to the north and the
-south. 
+  As you walk the long, seemingly endless variety of cobblestones which
+make up this road, you notice a great vision of greenery to the east.
+Turning to look, you see a majestic, gargantuan tree... certainly the
+largest oak you've ever seen in a largely populated area. It's
+singularity seems to make it some sort of symbolic presence, like a
+talisman of ultimate nature grasped cruelly in the stony talons of
+society.  The road continues from here, both to the north and the south. 
 ~
 71 524288 1
 D0
@@ -1360,6 +1359,10 @@ D2
 ~
 ~
 0 -1 1461
+D3
+~
+~
+0 0 9004
 S
 #1463
 Temple Road~
@@ -1484,10 +1487,10 @@ S
 Belmirek's Fine Jewelry~
   You stand in the typical shop of a jeweler; expensive carpeting,
 drapes, crystalline display cases displaying the wares, and a sense of
-monetary loss, even if nothing is bought or sold by you.  The thick
-scent of incense floats lazily about the room, calming the mind and
-relaxing the muscles.  It, and the glittering gemstones, are the only
-things of serenity in the room. 
+monetary loss, even if nothing is bought or sold by you.  The thick scent
+of incense floats lazily about the room, calming the mind and relaxing
+the muscles.  It, and the glittering gemstones, are the only things of
+serenity in the room. 
 ~
 71 524296 0
 D5
