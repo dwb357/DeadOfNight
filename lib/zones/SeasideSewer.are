@@ -284,8 +284,8 @@ A thin skeletal man stands here.
 On closer examination, you see that his black clothes are really folds of
 skin and his eyes glow a deep red.
 ~
-98 262144 0 A 0
-45 20 20 1d4 1d3
+98 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
 -1 0 0 13
 7 7 0
 P
