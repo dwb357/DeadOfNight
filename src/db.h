@@ -337,6 +337,7 @@ void char_to_world(char_data* ch);
 void char_from_world(char_data* ch);
 
 char_data*	FindChar(GAMEDATA id);
+char_data*      FindLiveChar(GAMEDATA id);
 obj_data*	FindObject(GAMEDATA id);
 room_data*	FindRoom(GAMEDATA id);
 

@@ -43,7 +43,7 @@ void game_data::kill(void) {
 }
 
 const sstring_t& game_data::StrIdent(void) const {
-    if(mStrIdent == "")
+    if(mStrIdent == ""|| mStrIdent_Ident!=Ident())
     {
 	char		buf[32];
 

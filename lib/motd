@@ -1,22 +1,24 @@
-DEAD OF NIGHT NEWS                               Updated:  10 Dec 2002
+DEAD OF NIGHT NEWS                               Updated:  9 Feb 2003
 
-                    ** Changes 27 Dec 2002 **
+                    ** Changes 9 Feb 2003 **
 
-  Several creatures stoped breathing.
+  Legends tell of a foul race of creatures in distant caverns; their
+hatred for all living things... and the treasure they hoard.
 
-                    ** Changes 25 Dec 2002 **
+                    ** Changes 1 Feb 2003 **
 
-  The rate of regain of mystical powers has been fiddled with for some.
-  Some sea caverns have been discovered just offshore.
-  Within lies another.
+  Possibly fixed some arena oddness, possibly broke it too.
+  Fixed 'help, i'm stuck in the portal' bug.
+  Off a great river, a flight of fantasy awaits.
 
-		    ** Changes 10 Dec 2002 **
+                    ** Changes 30 Jan 2003 **
 
-  The influence of the wild has crept further into civilization.  Be wary!
-  Bleed has been tweaked slightly.  Critters that ought not to have blood 
-to bleed no longer have blood to bleed.  Critters that have something else 
-flowing through them probably won't have quite the same old effect either.  
-Finally, ingesting badness will probably have a bad effect.
+  A lair of creatures old and long forgotten once again threaten
+travelers from Pangaea.
+
+                    ** Changes 23 Jan 2003 **
+
+  Fixed bugs with dieing multiple times due to -hp equipment.
 
 "Nothing's ever new in muds."
         -- Min (4 Mar 95)

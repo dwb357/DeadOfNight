@@ -351,6 +351,10 @@ bool ObjectIterator::iterate(void)
 
 
 bool UnderLimit(int rnum, int most) {
+    if (rnum<0 || rnum>=(int)obj_index.size()) {
+        print_log("UnderLimit called with invalid rnum.");
+        return false;
+    }
     if(most == ONCE_PER_REBOOT) {
         if(obj_index[rnum].limit == ONCE_PER_REBOOT)
             return (number(0, 100) >= RANDOM_LOAD_PERCENT) ? false : true;

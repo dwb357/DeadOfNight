@@ -2114,7 +2114,7 @@ void do_set(COMMAND_ARGS) {
         update_pos(mob);
         update_regens(mob, updateHP);
     } else if (is_abbrev(field, "tohit")) {
-        mob->damroll=atoi(parmstr);
+        mob->hitroll=atoi(parmstr);
     } else if (is_abbrev(field, "todam")) {
         mob->damroll=atoi(parmstr);
     } else if (is_abbrev(field, "armorclass")) {

@@ -106,6 +106,7 @@ protected:
         currentMax++;
         mLive = true;
         mStack = iStack;
+        mStrIdent_Ident=0;
     };
 
 
@@ -130,6 +131,13 @@ public:
     GAMEDATA Ident() const{
         return mIdent;
     }
+
+    void NewIdentity() {
+        game_hash.erase(mIdent);
+        game_hash.insert(pair<long,game_data*>(currentMax,this));
+        mIdent=currentMax;
+        currentMax++;
+    }
     const sstring_t&	StrIdent(void) const;
 
     virtual void affect_modify(byte loc, long mod, long bitv, bool add);
@@ -150,6 +158,7 @@ private:
     bool	mLive;
     bool	mStack;
     sstring_t	mStrIdent;
+    GAMEDATA	mStrIdent_Ident;
 };
 
 class obj_data;

@@ -126,20 +126,31 @@ bool base_special_procedure::parse_bool(const char* option, const char* arg, opt
 }
 
 bool base_special_procedure::parse_int(const char* option, const char* arg, option_list* options) {
-    this->*options->mVar.mInt = atoi(arg);
+    if (arg) {
+        this->*options->mVar.mInt = atoi(arg);
+    } else {
+        return false;
+    }
 
     return true;
 }
 
 bool base_special_procedure::parse_str(const char* option, const char* arg, option_list* o) {
-    this->*o->mVar.mStr = new char[strlen(arg) + 1];
-    strncpy(this->*o->mVar.mStr, arg, strlen(arg) + 1);
+    if (arg) {
+        this->*o->mVar.mStr = new char[strlen(arg) + 1];
+        strncpy(this->*o->mVar.mStr, arg, strlen(arg) + 1);
+    } else {
+        return false;
+    }
 
     return true;
 }
 bool base_special_procedure::parse_sstr(const char* option, const char* arg, option_list* o) {
-    this->*o->mVar.mSStr = arg;
-
+    if (arg) {
+        this->*o->mVar.mSStr = arg;
+    } else {
+        return false;
+    }
     return true;
 }
 

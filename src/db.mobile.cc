@@ -77,6 +77,13 @@ char_data*      FindChar(GAMEDATA id) {
     return dynamic_cast<char_data*>(game_data::FindGame(id));
 }
 
+char_data*      FindLiveChar(GAMEDATA id) {
+    char_data* tmp_ch = FindChar(id);
+    if (tmp_ch && tmp_ch->live()) 
+         return tmp_ch;
+    return NULL;
+}
+
 void boot_mobiles(const char* file) {
     if (!(mob_f = fopen(file, "r"))) {
         perror(file);

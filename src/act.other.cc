@@ -676,6 +676,8 @@ void do_split(COMMAND_ARGS) {
                 can_carry_gold(dude, ch, split, true)) {
             GET_GOLD(dude) += split;
             GET_GOLD(ch) -= split;
+            if(ch != dude)
+                send_to_char(buf, dude);
         }
     } END;
 }

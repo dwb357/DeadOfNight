@@ -20,7 +20,7 @@ F
 ~
 #30601
 scribe~
-The Kindred's scribe~
+the Kindred's scribe~
 The Kindred's scribe is here, carefully copying scrolls.
 ~
 
@@ -1281,9 +1281,9 @@ S
 0
 30610
 16
+24
+0
 10
-0
-0
 #ZONE
 #30600
 Kindred Clan Hall~
@@ -1296,12 +1296,12 @@ D 0     30643     0     1    N. Door; Clan hall entrance; Closed; Hidden; Cost 2
 D 0     30605     5     1    Inner Statue door; Down; Closed; Hidden; Cost 25mil
 D 0     30606     4     1    Inner Statue door, Up; Closed
 X 0     30601     30609
-D 0     30604     4     2    back of hidden.secret door
-D 0     30602     5     2    teleport changed to hidden door down
+D 0     30604     4     1    back of hidden.secret door
+D 0     30602     5     1    teleport changed to hidden door down
 O 0     30601     99     30609    Kindred clan board;Cost 1Mil
 L 0     30600     999
 *                      Total cost: 76 mil at present time.
 M 0     30601     1     30610    Load Kindred scoll dude
-G 1     30603     0          load scroll on scroll guy!
+G 1     30603     999          load scroll on scroll guy!
 *                      changes 12/7/2 - Kyara.  Made shop work, corrected typos.  Changed shop open times to 5pm to 9am .
 S

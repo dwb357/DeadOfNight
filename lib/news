@@ -1,5 +1,20 @@
 			  Dead of Night News
-			 Updated: 12/25/2002
+			 Updated: 2/9/2003
+
+Chanes as of 2/9/03
+1)  New zone - TrollCaves.
+
+Changes as of 2/1/03
+1)  Fix bug with death during song/craft/forge/desec/consecrate.
+2)  Actual new zone - Phantasia.
+
+Changes as of 1/30/03
+1)  New old zone (figure that one out!) - Malvaria and Goblin Lair.
+
+Changes as of 1/23/03
+1)  Fixed long standing (but until recently hidden) bug with -hp
+    equipment and polymorph during death.
+2)  Fixed resultant bug from fixing that one.
 
 Changes as of 12/27/02
 1)  A few races stoped breathing, allowing underwater trips.

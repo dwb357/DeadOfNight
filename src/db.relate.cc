@@ -456,7 +456,13 @@ void obj_from_char(obj_data *object) {
 
     if (!carrier) {
         print_log("%s object is not carried by anyone",OBJ_NAME(object).c_str());
-        abort();
+        object->carried_by = 0;
+        object->equipped_by = 0;	/* should be unnecessary, but, why risk it */
+        object->in_obj = 0;
+        object->in_room = NOWHERE;
+        // Aborting is pretty evil - lets be nicer.
+        print_log("Attempting to continue.");
+        return;
     }
 
     carrier->carrying.erase(object->Ident());

@@ -3,9 +3,9 @@
 
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
-*  $Author: smith $
-*  $Date: 2002/11/08 14:38:19 $
-*  $Revision: 1.28 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "structs.h"
 
@@ -22,7 +22,6 @@ void range_hit(char_data *ch, char_data *targ, obj_data
                *missile, int dir, int range);
 bool check_peaceful(char_data* ch, const char* msg);
 void hit(char_data* ch, char_data* victim, int type);
-void raw_kill(char_data* ch);
 bool damage(char_data* ch, char_data* vict,
            int dam, int attacktype, obj_data* wpn);
 bool DamageOneItem(char_data* ch, int dam_type, obj_data* obj);
@@ -40,7 +39,7 @@ void kill_messages(void);
 char_data* FindAnAttacker(char_data* ch);
 char_data* FindVictim(char_data* ch, bool metaAgg = false);
 void RemAllAffects(char_data* ch);
-void die(char_data* ch);
+void die(char_data* ch, bool loselevel = true);
 void make_corpse(char_data* ch);
 void MakeScrap(char_data* ch, obj_data* obj, int dam_type);
 void DamageStuff(char_data* v, int type, int dam);

@@ -1085,7 +1085,32 @@ void raw_kill(char_data *ch) {
         if(GET_COND(ch,FULL) != -1)
             SET_COND(ch,FULL,12);
 
+//FIXME: DO BETTER! 
+// currently approx some stuff from extract char first 
+// - switchstuff after.
+        if (!ch->followers.empty() || ch->master)
+            die_follower(ch);
+
         char_from_room(ch);
+        stop_fighting(ch);  // shouldnt need it - but hey 
+        stop_charging(ch);  // ditto
+        if (MOUNTED(ch))
+            Dismount(ch, GET_POS(ch));  //ditto?
+        if (RIDDEN(ch))
+            ThrowRider(ch, POSITION_STANDING);  //ditto?
+        char_from_world(ch);
+
+        ch->NewIdentity();
+
+
+        descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+        if(tmp_desc) {
+            tmp_desc->character = ch->Ident();
+        }
+
+        char_to_world(ch);
+        start_eating(ch);        
+
         char_to_room(ch, ROOM_PORTAL);
         act("$n appears in a puff of greasy smoke.", true, ch, 0, 0, TO_ROOM);
         send_to_char("Your soul is wrenched away as reality shifts.\n\r", ch);
@@ -1098,7 +1123,7 @@ void raw_kill(char_data *ch) {
         extract_char(ch);
 }
 
-void die(char_data *ch) {
+void die(char_data *ch, bool loselevel) {
     char_data *pers;
     int i, clss;
 
@@ -1107,6 +1132,15 @@ void die(char_data *ch) {
 
     act("$n is dead! R.I.P.", true, ch, 0, 0, TO_ROOM);
     act("You are dead!  Sorry...", false, ch, 0, 0, TO_CHAR);
+
+
+    // prevent removing -HP EQ from killing them again and again...
+    ch->hit = 1;
+
+    // pull off the eq first - save dieing again in switchstuff.
+    for (int ind=0;ind<MAX_WEAR;ind++) 
+        if (ch->equipment[ind])
+            obj_to_char(unequip_char(ch, ind), ch);
 
     if((pers = pop_character(ch)) != 0) {
         if(IS_SET(ch->mob_act, ACT_POLYSELF)) {
@@ -1118,7 +1152,7 @@ void die(char_data *ch) {
         }
     }
 
-    if(IS_PC(ch) && (GET_MAX_LEVEL(ch) >= 5) && !IS_IMMORTAL(ch)) {
+    if(loselevel && IS_PC(ch) && (GET_MAX_LEVEL(ch) >= 5) && !IS_IMMORTAL(ch)) {
         int lev;
 
         for(i = 0, clss = -1, lev = 0 ; i <= MAX_LEVEL_IND ; ++i) {
@@ -1620,8 +1654,8 @@ int DamageTrivia(char_data *ch, char_data *v,
         parried=true;
     }
 
-    ch = FindChar(ch_id);
-    v = FindChar(v_id);
+    ch = FindLiveChar(ch_id);
+    v = FindLiveChar(v_id);
 
     if (v ==NULL || ch == NULL || (ch->in_room != v->in_room && parried)) {
         return -1; // lets point out that reality isnt good!
@@ -1963,10 +1997,12 @@ bool DamageEpilog(char_data *ch, char_data *victim, int death_type) {
             stop_fighting(victim);
 
     if(GET_POS(victim) == POSITION_DEAD)
-        LifeSavers(victim);
+        if(LifeSavers(victim))
+            return true;
 
     if(ch && GET_POS(ch) == POSITION_DEAD)
-        LifeSavers(ch);
+        if(LifeSavers(ch))
+            return true;
 
     if(ch && (ch != victim) && victim) {
         if(GET_POS(victim) == POSITION_DEAD) {
@@ -2139,7 +2175,7 @@ bool damage(char_data *ch, char_data *victim,
     dam = DamageTrivia(ch, victim, dam, attacktype, wpn);
 
     if (dam==-1)
-        return FindChar(ch_id)==NULL;  //not perfect - but anyway.
+        return FindLiveChar(ch_id)==NULL;
 
     DoDamage(ch, victim, dam, attacktype);
 
@@ -3518,7 +3554,7 @@ bool WeaponSpell(char_data *c, char_data *v,
 
                 spell->cast(level, c, "", SPELL_TYPE_WAND, v);
 
-                if(!FindChar(id))		// if they aren't around
+                if(FindLiveChar(id)==NULL)	 // if they aren't around
                     return true;		// they must be dead
             }
         }

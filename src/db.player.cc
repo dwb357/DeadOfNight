@@ -358,7 +358,7 @@ int getskills(char_data* ch, FILE* fp) {
             if((info = spell_by_number(i)) != 0) {
                 int max = SkillCap(ch, i);
 
-                if(GET_SKILL(ch, i) > max) {
+                if(GET_SKILL(ch, i) > max && !IS_SET(info->targets, TAR_NOCAP)) {
                     print_see_log(ch, "%s illegal value: %s (%d>%d)",
                                   GET_IDENT(ch).c_str(),
 				  info->name, GET_SKILL(ch, i), max);
@@ -1162,7 +1162,17 @@ int RacialAttackType (const char_data *ch) {
     }
 }
 
+inline void SetMinSkill(char_data* ch, int skill_no, int value)
+{
+    if(GET_SKILL(ch, skill_no) < value)
+	SET_SKILL(ch, skill_no, value);
+}
+
+
 void SetClassAttribs(char_data* ch) {
+    if (HasClass(ch, CLASS_WARRIOR))
+        SetMinSkill(ch, SKILL_COMPARE, 100);
+
     if (HasClass(ch, CLASS_PALADIN) && GET_MAX_LEVEL(ch) > 20)
         if (!IS_AFFECTED(ch, AFF_SENSE_AURA))
 	{
@@ -1216,11 +1226,6 @@ void AddWeaponsImmunities(char_data* ch, long bits) {
     }
 }
 
-inline void SetMinSkill(char_data* ch, int skill_no, int value)
-{
-    if(GET_SKILL(ch, skill_no) < value)
-	SET_SKILL(ch, skill_no, value);
-}
 
 inline void SetImmunity(char_data* ch, int value) {
     if(IS_SET(ch->mob_act, ACT_SHIFTER))

@@ -41,6 +41,7 @@
 #include "utils.h"
 #include "occur.h"
 #include "periodic.h"
+#include "ringlog.h"
 #include <cstdarg>
 
 void game_data::affect_modify(byte loc, long mod, long bitv, bool add) {
@@ -580,14 +581,18 @@ void extract_char(char_data *ch) {
     char_data *k;
     int was_in, j;
 
+    ring_log(NULL,"Extract: start\n");
+
     if(ch!=FindChar(ch->Ident())) {
         print_log("Extracting %s not in world!",GET_NAME(ch).c_str());
         print_log("Bringing %s to world temporarily",GET_NAME(ch).c_str());
         char_to_world(ch);
     }
 
+    ring_log(NULL,"Extract: after Sillyness check\n");
     if (!ch->followers.empty() || ch->master)
         die_follower(ch);
+    ring_log(NULL,"Extract: post die follower\n");
 
     /* eliminate the character and all of it's polies... */
     while((k = pop_character(ch)) != 0) {
@@ -595,6 +600,8 @@ void extract_char(char_data *ch) {
             extract_char(ch);
         ch = k;
     }
+
+    ring_log(NULL,"Extract: post shift kill\n");
 
     descriptor_data* tmp_desc;
     descriptor_data* tmp_desc2;
@@ -614,11 +621,13 @@ void extract_char(char_data *ch) {
         tmp_desc->snoop.snooping = tmp_desc->snoop.snoop_by = 0;
     }
 
+    ring_log(NULL,"Extract: post snoop kill\n");
     /* Must remove from room before removing the equipment! */
     was_in = ch->in_room;
     if(real_roomp(was_in))
         char_from_room(ch);
 
+    ring_log(NULL,"Extract: post char_from_room\n");
     if(IS_PC(ch))
         count_objects = false;
 
@@ -632,6 +641,7 @@ void extract_char(char_data *ch) {
             ch->carrying.pop_back();
         }
 
+    ring_log(NULL,"Extract: post inventory purge\n");
     /*
       equipment too
       */
@@ -640,27 +650,34 @@ void extract_char(char_data *ch) {
         if ((ch->equipment[j]))
             extract_obj(unequip_char(ch, j));
 
+    ring_log(NULL,"Extract: post equipment purge\n");
     /* and affects */
     affect_remove_all(ch);
+    ring_log(NULL,"Extract: post affect purge\n");
 
     if(IS_PC(ch))
         count_objects = true;
 
     stop_fighting(ch);
     stop_charging(ch);
+    ring_log(NULL,"Extract: post fight/charge purge\n");
 
     // we dont really want to change the position of the character
     // at this time.
     if (MOUNTED(ch))
         Dismount(ch, GET_POS(ch));
+    ring_log(NULL,"Extract: post dismount\n");
 
     if (RIDDEN(ch))
         ThrowRider(ch, POSITION_STANDING);
+    ring_log(NULL,"Extract: post throwrider\n");
 
     /* pull the char from the list */
     char_from_world(ch);
+    ring_log(NULL,"Extract: post world purge\n");
 
     affect_remove_all(ch);
+    ring_log(NULL,"Extract: post second affect purge?\n");
 
     /* make sure we don't leave events dangling around */
     for(j = 0 ; j < MAX_CHAR_TIMERS ; ++j)
@@ -670,11 +687,13 @@ void extract_char(char_data *ch) {
                 delete temp;
             ch->timers[j] = 0;
         }
+    ring_log(NULL,"Extract: post timer purge\n");
 
     if (!IS_PC(ch) || !(tmp_desc=FindDescriptor(ch->desc)))
         ch->kill();
     else
         tmp_desc->connected = CON_DISCONNECT;
+    ring_log(NULL,"Extract: end\n");
 
 }
 

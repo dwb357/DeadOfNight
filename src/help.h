@@ -8,6 +8,8 @@
 #include "system.h"
 #include "sstring.h"
 #include "values.h"
+#include "parse.h"
+#include "sblock.h"
 
 #include <vector>
 
@@ -40,14 +42,22 @@ private:
 class help_data {
 public:
     help_data(void);
-    help_data(DOMNode* aNode );
     ~help_data(void) {}
 
     int minTrust(void) const;
 
+    void FindHelpEntry( const char*,
+                        help_data*&,
+                        vector <help_data*>&);
+
+    void RetrievePartials( vector <help_data*>&,
+                           parse_table*);
+
+
     static void InitHelp(void);
     static void Kill(void);
     static void AddHelp(help_data* hd);
+    static void ParseXMLhelp_entry(DOMNode*,help_data*);
 
     void addSeealso(const sstring_t&);
     void addDescription(const sstring_t&, int = 0);
@@ -85,6 +95,8 @@ public:
     const sstring_t& getDuration(void) const;
 
     const sstring_t& getDamage(void) const;
+
+    void display_help( char_data* );
 
 private:
     vector<sstring_t> kwords;
@@ -214,5 +226,44 @@ inline const sstring_t& help_data::getDamage(void) const
 {
     return damage;
 }
+
+inline int help_data::minTrust(void) const
+{
+  int _syntax = 0;
+  int _desc = 0;
+
+  for( int _minTrustSyntax = 0 ;
+       _minTrustSyntax < syntaxCount() ;
+       _minTrustSyntax++ )
+    if( _syntax < getSyntaxItem(_minTrustSyntax).getMinTrust() )
+      _syntax = getSyntaxItem(_minTrustSyntax).getMinTrust();
+
+  for( int _minTrustDesc = 0 ;
+       _minTrustDesc < descCount();
+       _minTrustDesc++ )
+    if( _desc < getTrustDesc(_minTrustDesc).getMinTrust() )
+      _desc = getTrustDesc(_minTrustDesc).getMinTrust();
+
+  if( syntaxCount() == 0 ) _syntax = MAX_TRUST;
+  if( descCount() == 0 ) _desc = MAX_TRUST;
+
+  if( _desc <= _syntax )
+    return _desc;
+  else
+    return _syntax;
+}
+
+#define ELEMENT_KEYWORD 0
+#define ELEMENT_SYNTAX 1
+#define ELEMENT_LEVEL 2
+#define ELEMENT_MANA 3
+#define ELEMENT_MOVE 4
+#define ELEMENT_RACE 5
+#define ELEMENT_TYPE 6
+#define ELEMENT_DURATION 7
+#define ELEMENT_DAMAGE 8
+#define ELEMENT_HELPDESC 9
+#define ELEMENT_SEEALSO 10
+#define MAX_ELEMENT_TYPE 11
 
 #endif

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2002/11/21 02:42:22 $
-*  $Revision: 1.72 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -42,7 +42,8 @@ enum VariableType
     vtDWord,
     vtFlag,
     vtByte,
-    vtAbil
+    vtAbil,
+    vtWordArray // ONLY works for word[n] does not work for word*
 }			type;
 
 class Variable;
@@ -62,6 +63,7 @@ typedef  union
     sstring_t   char_data::*mSStr;
     char_ability_data   char_data::*mAbil;
     FLAGS	char_data::*mFlags;
+    word       (char_data::*mWordArray)[];
 }charVar;
 
 
@@ -284,6 +286,11 @@ Variable Variables[] =
 	    CAST(char_data::flags),     0,      0, NULL,
 	    PLR_DEFAULT_ISAY
         },
+        {   "savings_all",       "set all saving_throw applies to value",
+             vtWordArray,
+             CAST(char_data::apply_saving_throw),     0,     TRUST_LORD, NULL,
+             5 //array size
+        },
         {	(const char*) NULL   }
     };
 
@@ -338,6 +345,29 @@ static void set_variable(char_data* ch,
 	}
 
 	*ptr = val;
+    }
+        break;
+
+    case vtWordArray: {
+	word	val = atoi(arg);
+	word	(*ptr)[0] = &(vict->*var->offset.mWordArray);
+
+	if((var->max && val > var->max) ||
+	   (var->min && val < var->min)) {
+	    if(var->max && var->min)
+		print_ch(ch, "%s must be between %ld and %ld inclusive.\n\r",
+			 (const char*) var->name, var->min, var->max);
+	    else if(var->max)
+		print_ch(ch, "%s must be less than %ld.\n\r",
+			 (const char*) var->name, var->max);
+	    else
+		print_ch(ch, "%s must be greater than %ld.\n\r",
+			 (const char*) var->name, var->max);
+	    return;
+	}
+
+        for (int i=0;i<var->extra;i++)
+	    (*ptr)[i] = val;
     }
         break;
 
@@ -470,6 +500,17 @@ static int show_variable(char_data* ch,
     case vtWord: {
             word*	ptr = &(vict->*var->offset.mWord);
             len = print_ch(ch, "%-12.12s %d", (const char*) var->name, *ptr);
+        }
+        break;
+
+    case vtWordArray: {
+            word	(*ptr)[0] = &(vict->*var->offset.mWordArray);
+            char temp[MAX_STRING_LENGTH];
+            *temp='\0';
+            snprintf(temp, sizeof(temp), "%d",(*ptr)[0]);
+            for (int i=1;i<var->extra;i++)
+                snprintf(temp, sizeof(temp),"%s %d", temp, (*ptr)[i]);
+            len = print_ch(ch, "%-12.12s %s", (const char*) var->name, temp);
         }
         break;
 

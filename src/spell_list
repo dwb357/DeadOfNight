@@ -809,3 +809,7 @@
 	0, 0,
 	TAR_SKILL,
 	{ 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}},
+    { "compare", SKILL_COMPARE, 3, WHILE_SITTING | whMounted | whBusy, 0, 0,
+	  0, 0,
+	  TAR_SKILL | TAR_NOTEACH | TAR_NOCAP,
+	  { 0, 0, 1, 0, 0, 0, 0, 0, 0, 0 }},

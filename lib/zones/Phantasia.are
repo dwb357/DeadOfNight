@@ -1,0 +1,1265 @@
+#MOBILES
+#9400
+dragonfly bug~
+a dragonfly~
+A black and blue dragonfly rests here.
+~
+Shimmering blues outlined in black make up the colors of this beautiful
+creature.  It looks harmless enough, but a sting on the end of its tail
+may signify otherwise.
+~
+0 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 9
+7 7 0
+S
+
+~
+F
+
+~
+#9401
+cat~
+a cat~
+A blue cat with yellow stripes sits here, licking its paw.
+~
+A deep, almost metallic-blue cat with pink wings sits here grooming
+itself.  It has odd bright yellow stripes contrasting against its blue
+body.
+~
+0 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#9402
+dragonfly bug~
+a dragonfly~
+A green and red dragonfly rests here.
+~
+Shimmering forest green and red make up the colors of this beautiful
+creature.  It looks harmless enough, but a sting on the end of its tail
+may signify otherwise.
+~
+0 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 9
+7 7 0
+S
+
+~
+F
+
+~
+#9403
+dragonfly bug~
+a dragonfly~
+A purple and yellow dragonfly rests here.
+~
+Shimmering yellow outlined in purple make up the colors of this beautiful
+creature.  It looks harmless enough, but a sting on the end of its tail
+may signify otherwise.
+~
+0 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 9
+7 7 0
+S
+
+~
+F
+
+~
+#9404
+kitten cat~
+a kitten~
+A playful little kitten with wings chases after a fly.
+~
+This cute little ball of fur has orange wings and a green body.  It also
+has spots of ivory upon its fur.
+~
+0 0 0 A 1
+19 2 2 19d8+215 2d8+10
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#9405
+beetle bug~
+a beetle~
+A pink and green polka-dot beetle crawls here.
+~
+An odd pink colored beetle with green blotches on its shell lazily crawls
+across the dirt.
+~
+0 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 9
+7 7 0
+S
+
+~
+F
+
+~
+#9406
+stinkbug bug~
+a stinkbug~
+A green and blue stinkbug flits its wings here.
+~
+Glistening green with blue markings upon its shell, this stinkbug
+actually does not smell bad.
+~
+0 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 9
+7 7 0
+S
+
+~
+F
+
+~
+#9407
+centipede bug~
+a centipede~
+A centipede hurries across the ground.
+~
+Lots of little legs and a pink and yellow striped body make this creature
+odd indeed.
+~
+0 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 9
+7 7 0
+S
+
+~
+F
+
+~
+#9408
+centaur~
+a centaur~
+A centaur stands gallantly here.
+~
+This noble creature has the body of a horse and upper arms and head of a
+human.
+~
+0 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#9409
+centaur baby~
+a baby centaur~
+A baby centaur prances about.
+~
+Even gallant-looking when young, this centaur baby is quite a spectacular
+sight.
+~
+0 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 2000 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#ROOMS
+#9400
+T Crossing~
+  Blue, red, orange, and purple grasses grow here, dancing in the breeze. 
+To the south lies the dragonfly field, while to the north is the valley
+of centaurs.  The magical portal out of Phantasia can be seen to the
+west.
+~
+0 4 0
+D3
+~
+~
+0 0 9407
+D2
+~
+~
+0 0 9403
+D0
+~
+~
+0 0 9413
+S
+#9401
+Field of Dragonflies~
+  A beautifully colored light rose sky looms overhead; the clouds are a
+light green and formed into several different recognizable shapes.  A
+faint scent of something odd, but nice, floats on the breeze.
+~
+0 0 2
+D1
+~
+~
+0 0 9402
+D2
+~
+~
+0 0 9405
+S
+#9402
+Field of Dragonflies~
+  Rolling hills of an odd assortment of different colored grasses grow
+here.  Most of the trees have a blue colored bark while their leaves are
+a deep purple.  Many of the trees have grown into odd shapes, often
+resembling other creatures.
+~
+0 0 2
+D3
+~
+~
+0 0 9401
+D2
+~
+~
+0 0 9406
+S
+#9403
+Field of Dragonflies~
+  Rolling hills of an odd assortment of different colored grasses grow
+here.  Most of the trees have a blue colored bark while their leaves are
+a deep purple.  Many of the trees have grown into odd shapes, often
+resembling other creatures.
+~
+0 0 2
+D0
+~
+~
+0 0 9400
+D2
+~
+~
+0 0 9408
+S
+#9404
+Field of Dragonflies~
+  A beautifully colored light rose sky looms overhead; the clouds are a
+light green and formed into several different recognizable shapes.  A
+faint scent of something odd, but nice, floats on the breeze.
+~
+0 0 2
+D2
+~
+~
+0 0 9409
+D1
+~
+~
+0 0 9405
+S
+#9405
+Field of Dragonflies~
+  Rolling hills of an odd assortment of different colored grasses grow
+here.  Most of the trees have a blue colored bark while their leaves are
+a deep purple.  Many of the trees have grown into odd shapes, often
+resembling other creatures.
+~
+0 0 2
+D0
+~
+~
+0 0 9401
+D2
+~
+~
+0 0 9410
+D3
+~
+~
+0 0 9404
+S
+#9406
+Field of Dragonflies~
+  A beautifully colored light rose sky looms overhead; the clouds are a
+light green and formed into several different recognizable shapes.  A
+faint scent of something odd, but nice, floats on the breeze.
+~
+0 0 2
+D0
+~
+~
+0 0 9402
+D2
+~
+~
+0 0 9411
+S
+#9407
+Phantasia~
+  The normal green grasses suddenly start changing to an odd assortment
+of blues, reds, oranges, and even purple colors.  They grow about three
+feet tall; several odd looking bugs take a break from their journey upon
+them.  Stairs with a wide array of colors leads up to the clouds; to the
+east is a few fields, while to the west is the magical portal from
+Phantasia.
+~
+0 4 0
+D3
+~
+~
+0 0 9412
+D1
+~
+~
+0 0 9400
+D4
+~
+~
+0 0 9428
+S
+#9408
+Field of Dragonflies~
+  A beautifully colored light rose sky looms overhead; the clouds are a
+light green and formed into several different recognizable shapes.  A
+faint scent of something odd, but nice, floats on the breeze.
+~
+0 0 2
+D0
+~
+~
+0 0 9403
+D1
+~
+~
+0 0 9409
+S
+#9409
+Field of Dragonflies~
+  Rolling hills of an odd assortment of different colored grasses grow
+here.  Most of the trees have a blue colored bark while their leaves are
+a deep purple.  Many of the trees have grown into odd shapes, often
+resembling other creatures.
+~
+0 0 2
+D0
+~
+~
+0 0 9404
+D3
+~
+~
+0 0 9408
+D1
+~
+~
+0 0 9410
+S
+#9410
+Field of Dragonflies~
+  A beautifully colored light rose sky looms overhead; the clouds are a
+light green and formed into several different recognizable shapes.  A
+faint scent of something odd, but nice, floats on the breeze.
+~
+0 0 2
+D0
+~
+~
+0 0 9405
+D3
+~
+~
+0 0 9409
+D1
+~
+~
+0 0 9411
+S
+#9411
+Field of Dragonflies~
+  A beautifully colored light rose sky looms overhead; the clouds are a
+light green and formed into several different recognizable shapes.  A
+faint scent of something odd, but nice, floats on the breeze.
+~
+0 0 2
+D0
+~
+~
+0 0 9406
+D3
+~
+~
+0 0 9410
+S
+#9412
+Gateway to Phantasia~
+  A magical barrier lies here to the east.  A large arch with a stone
+tower on either side encloses the ever-changing colored portal.  Rumors
+have been told of a mystical land filled with odd creatures that lies on
+the other side of this portal. 
+~
+0 0 0
+D1
+~
+~
+0 0 9407
+D3
+~
+~
+0 0 9451
+S
+#9413
+Centaur Valley~
+  This valley is filled with purple grasses, the centaurs of Phantasia's
+favorite type of forage.  The sky here is a soft purple with yellow
+clouds in various shapes and sizes.
+~
+0 0 2
+D2
+~
+~
+0 0 9400
+D1
+~
+~
+0 0 9414
+D0
+~
+~
+0 0 9417
+S
+#9414
+Centaur Valley~
+  The purple grasses of the valley are splotched with teal colored
+flowers that have black stems.  Black and white striped ferns outline the
+edge of the valley. 
+~
+0 0 2
+D3
+~
+~
+0 0 9413
+D1
+~
+~
+0 0 9415
+S
+#9415
+Centaur Valley~
+  This valley is filled with purple grasses, the centaurs of Phantasia's
+favorite type of forage.  The sky here is a soft purple with yellow
+clouds in various shapes and sizes.
+~
+0 0 2
+D3
+~
+~
+0 0 9414
+D1
+~
+~
+0 0 9416
+S
+#9416
+Centaur Valley~
+  The purple grasses of the valley are splotched with teal colored
+flowers that have black stems.  Black and white striped ferns outline the
+edge of the valley. 
+~
+0 0 2
+D3
+~
+~
+0 0 9415
+D0
+~
+~
+0 0 9418
+S
+#9417
+Centaur Valley~
+  The purple grasses of the valley are splotched with teal colored
+flowers that have black stems.  Black and white striped ferns outline the
+edge of the valley.  There seems to be a small hole in the ground here.  
+~
+0 0 2
+D0
+~
+~
+0 0 9419
+D2
+~
+~
+0 0 9413
+D5
+
+~
+~
+0 0 9440
+S
+#9418
+Centaur Valley~
+  This valley is filled with purple grasses, the centaurs of Phantasia's
+favorite type of forage.  The sky here is a soft purple with yellow
+clouds in various shapes and sizes.
+~
+0 0 2
+D2
+~
+~
+0 0 9416
+D0
+~
+~
+0 0 9420
+S
+#9419
+Centaur Valley~
+  This valley is filled with purple grasses, the centaurs of Phantasia's
+favorite type of forage.  The sky here is a soft purple with yellow
+clouds in various shapes and sizes.
+~
+0 0 2
+D0
+~
+~
+0 0 9421
+D2
+~
+~
+0 0 9417
+D1
+~
+~
+0 0 9427
+S
+#9420
+Centaur Valley~
+  The purple grasses of the valley are splotched with teal colored
+flowers that have black stems.  Black and white striped ferns outline the
+edge of the valley. 
+~
+0 0 2
+D2
+~
+~
+0 0 9418
+D0
+~
+~
+0 0 9423
+D3
+~
+~
+0 0 9427
+S
+#9421
+Centaur Valley~
+  The purple grasses of the valley are splotched with teal colored
+flowers that have black stems.  Black and white striped ferns outline the
+edge of the valley. 
+~
+0 0 2
+D0
+~
+~
+0 0 9422
+D2
+~
+~
+0 0 9419
+S
+#9422
+Centaur Valley~
+  This valley is filled with purple grasses, the centaurs of Phantasia's
+favorite type of forage.  The sky here is a soft purple with yellow
+clouds in various shapes and sizes.
+~
+0 0 2
+D2
+~
+~
+0 0 9421
+D1
+~
+~
+0 0 9425
+S
+#9423
+Centaur Valley~
+  This valley is filled with purple grasses, the centaurs of Phantasia's
+favorite type of forage.  The sky here is a soft purple with yellow
+clouds in various shapes and sizes.
+~
+0 0 2
+D2
+~
+~
+0 0 9420
+D0
+~
+~
+0 0 9424
+S
+#9424
+Centaur Valley~
+  The purple grasses of the valley are splotched with teal colored
+flowers that have black stems.  Black and white striped ferns outline the
+edge of the valley. 
+~
+0 0 2
+D2
+~
+~
+0 0 9423
+D3
+~
+~
+0 0 9426
+S
+#9425
+Centaur Valley~
+  The purple grasses of the valley are splotched with teal colored
+flowers that have black stems.  Black and white striped ferns outline the
+edge of the valley. 
+~
+0 0 2
+D1
+~
+~
+0 0 9426
+D3
+~
+~
+0 0 9422
+S
+#9426
+Centaur Valley~
+  This valley is filled with purple grasses, the centaurs of Phantasia's
+favorite type of forage.  The sky here is a soft purple with yellow
+clouds in various shapes and sizes.
+~
+0 0 2
+D1
+~
+~
+0 0 9424
+D3
+~
+~
+0 0 9425
+S
+#9427
+Centaur Valley~
+  A large tree looms here, its shape forming a rearing centaur.  Broad
+silver leaves stand out against an aqua colored trunk.  This is the
+middle of the valley where many centaurs come to give thanks to their
+god.
+~
+0 0 2
+D3
+~
+~
+0 0 9419
+D1
+~
+~
+0 0 9420
+S
+#9428
+Cloud Landing~
+  Stairs with a wide array of colors lead down from here, while to the
+west is seen the next cloud.  The clouds are so tightly packed that one
+only need to take a large step to get to the next one.
+~
+0 0 0
+D5
+~
+~
+0 0 9407
+D3
+~
+~
+0 0 9429
+S
+#9429
+Green Cloud~
+  The clouds move down slightly when stepped upon, but they quickly
+regain their height.  They are very soft to the touch and seem almost as
+if they were actually alive.
+~
+0 0 0
+D1
+~
+~
+0 0 9428
+D2
+~
+~
+0 0 9430
+S
+#9430
+Purple Cloud~
+  Clouds of an assortment of colors linger here in the pale pink sky. 
+The clouds are so tightly packed that they form an almost complete floor
+to walk upon without the aide of flight.
+~
+0 0 0
+D0
+~
+~
+0 0 9429
+D1
+~
+~
+0 0 9432
+D3
+~
+~
+0 0 9431
+S
+#9431
+Yellow Cloud~
+  The clouds move down slightly when stepped upon, but they quickly
+regain their height.  They are very soft to the touch and seem almost as
+if they were actually alive.
+~
+0 0 0
+D1
+~
+~
+0 0 9430
+D3
+~
+~
+0 0 9433
+S
+#9432
+Teal Cloud~
+  The clouds move down slightly when stepped upon, but they quickly
+regain their height.  They are very soft to the touch and seem almost as
+if they were actually alive.
+~
+0 0 0
+D3
+~
+~
+0 0 9430
+D2
+~
+~
+0 0 9439
+S
+#9433
+Aqua Cloud~
+  Clouds of an assortment of colors linger here in the pale pink sky. 
+The clouds are so tightly packed that they form an almost complete floor
+to walk upon without the aide of flying.
+~
+0 0 0
+D1
+~
+~
+0 0 9431
+D2
+~
+~
+0 0 9434
+S
+#9434
+Orange Cloud~
+  The clouds move down slightly when stepped upon, but they quickly
+regain their height.  They are very soft to the touch and seem almost as
+if they were actually alive.
+~
+0 0 0
+D0
+~
+~
+0 0 9433
+D2
+~
+~
+0 0 9435
+S
+#9435
+Black Cloud~
+  Clouds of an assortment of colors linger here in the pale pink sky. 
+The clouds are so tightly packed that they form an almost complete floor
+to walk upon without the aide of flight.
+~
+0 0 0
+D0
+~
+~
+0 0 9434
+D1
+~
+~
+0 0 9436
+S
+#9436
+Red Cloud~
+  The clouds move down slightly when stepped upon, but they quickly
+regain their height.  They are very soft to the touch and seem almost as
+if they were actually alive.
+~
+0 0 0
+D3
+~
+~
+0 0 9435
+D1
+~
+~
+0 0 9437
+S
+#9437
+Brown Cloud~
+  Clouds of an assortment of colors linger here in the pale pink sky. 
+The clouds are so tightly packed that they form an almost complete floor
+to walk upon without the aide of flight.
+~
+0 0 0
+D3
+~
+~
+0 0 9436
+D1
+~
+~
+0 0 9438
+S
+#9438
+Pink Cloud~
+  The clouds move down slightly when stepped upon, but they quickly
+regain their height.  They are very soft to the touch and seem almost as
+if they were actually alive.
+~
+0 0 0
+D3
+~
+~
+0 0 9437
+D0
+~
+~
+0 0 9439
+S
+#9439
+Grey Cloud~
+  Clouds of an assortment of colors linger here in the pale pink sky. 
+The clouds are so tightly packed that they form an almost complete floor
+to walk upon without the aide of flight.
+~
+0 0 0
+D2
+~
+~
+0 0 9438
+D0
+~
+~
+0 0 9432
+S
+#9440
+Bug Haven~
+  Red dirt lines the walls of this tunnel; different colored stones
+embedded in the dirt glistens when light is shone upon them.  The walls
+sometimes seem to crawl, taking on a life of their own.
+~
+0 12 0
+D4
+
+~
+~
+0 0 9417
+D3
+~
+~
+0 0 9441
+S
+#9441
+Bug Haven~
+  A nice smelling breeze blows through the tunnels.  The bugs will
+sometimes float lazily upon it in the middle of the area.  The air is
+warm and muggy, making one often feel sleepy.
+~
+0 8 0
+D1
+~
+~
+0 0 9440
+D3
+~
+~
+0 0 9445
+D0
+~
+~
+0 0 9442
+S
+#9442
+Bug Haven~
+  Red dirt lines the walls of this tunnel; different colored stones
+embedded in the dirt glistens when light is shone upon them.  The walls
+sometimes seem to crawl, taking on a life of their own.
+~
+0 8 0
+D0
+~
+~
+0 0 9443
+D2
+~
+~
+0 0 9441
+S
+#9443
+Bug Haven~
+  A nice-smelling breeze blows through the tunnels.  The bugs will
+sometimes float lazily upon it in the middle of the area.  The air is
+warm and muggy, making one often feel sleepy.
+~
+0 8 0
+D0
+~
+~
+0 0 9444
+D2
+~
+~
+0 0 9442
+S
+#9444
+Bug Haven~
+  Red dirt lines the walls of this tunnel; different colored stones
+embedded in the dirt glistens when light is shone upon them.  The walls
+sometimes seem to crawl, taking on a life of their own.
+~
+0 8 0
+D3
+~
+~
+0 0 9450
+D2
+~
+~
+0 0 9443
+S
+#9445
+Bug Haven~
+  Red dirt lines the walls of this tunnel; different colored stones
+embedded in the dirt glistens when light is shone upon them.  The walls
+sometimes seem to crawl, taking on a life of their own.
+~
+0 8 0
+D1
+~
+~
+0 0 9441
+D3
+~
+~
+0 0 9446
+S
+#9446
+Bug Haven~
+  A nice smelling breeze blows through the tunnels.  The bugs will
+sometimes float lazily upon it in the middle of the area.  The air is
+warm and muggy, making one often feel sleepy.
+~
+0 8 0
+D1
+~
+~
+0 0 9445
+D0
+~
+~
+0 0 9447
+S
+#9447
+Bug Haven~
+  Red dirt lines the walls of this tunnel; different colored stones
+embedded in the dirt glistens when light is shone upon them.  The walls
+sometimes seem to crawl, taking on a life of their own.
+~
+0 8 0
+D2
+~
+~
+0 0 9446
+D0
+~
+~
+0 0 9448
+S
+#9448
+Bug Haven~
+  A nice smelling breeze blows through the tunnels.  The bugs will
+sometimes float lazily upon it in the middle of the area.  The air is
+warm and muggy, making one often feel sleepy.
+~
+0 8 0
+D2
+~
+~
+0 0 9447
+D0
+~
+~
+0 0 9449
+S
+#9449
+Bug Haven~
+  Red dirt lines the walls of this tunnel; different colored stones
+embedded in the dirt glistens when light is shone upon them.  The walls
+sometimes seem to crawl, taking on a life of their own.
+~
+0 8 0
+D2
+~
+~
+0 0 9448
+D1
+~
+~
+0 0 9450
+S
+#9450
+Bug Haven~
+  A nice smelling breeze blows through the tunnels.  The bugs will
+sometimes float lazily upon it in the middle of the area.  The air is
+warm and muggy, making one often feel sleepy.
+~
+0 8 0
+D3
+~
+~
+0 0 9449
+D1
+~
+~
+0 0 9444
+S
+#9451
+A Faint Trail~
+  Barely visible, a trail leads off through the forest.  Birdsong and the
+buzzes of insects fill the sweet-smelling air, and occasionally a
+squirrel can be heard frantically scolding someone or something for who
+who knows what.  To the east a glimmer of magical light scatters
+multi-colored rays as if from a prism.
+~
+0 0 0
+D0
+~
+~
+0 0 9452
+D1
+~
+~
+0 0 9412
+S
+#9452
+A Faint Trail~
+  A faint path meanders through the forest, turning this way and that in
+the midst of the vast forest.  Birds chatter angrily at you as you
+intrude on their territory, then go back to their songs almost the moment
+after you pass through.  Though small, the path is well kept, with no
+deadfalls or thorns to bar your progress.
+~
+0 0 0
+D3
+~
+~
+0 0 9453
+D2
+~
+~
+0 0 9451
+S
+#9453
+A Faint Trail~
+  A faint path, hardly bigger than a deer-trail, for the moment heads
+east and west through the underbrush.  The path is remarkably free of
+vines and deadfalls - though small, it seems almost too well-taken-care
+of to have come about naturally.
+~
+0 0 0
+D3
+~
+~
+0 0 9454
+D1
+~
+~
+0 0 9452
+S
+#9454
+A Faint Trail~
+  A faint path, hardly bigger than a deer-trail, meanders this way and
+that through the vast expanse of forestland.  The air is sweet and fresh
+with the scent of trees and flowers, and birds, insects and animals go
+about their day with hardly more than a glance of curiosity for your
+intrusion into their kingdom.
+~
+0 0 0
+D2
+~
+~
+0 0 9455
+D1
+~
+~
+0 0 9453
+S
+#9455
+A Faint Trail~
+  Barely visible, a trail leads off through the forest.  Birdsong and the
+buzzes of insects fill the sweet-smelling air, and occasionally a
+squirrel can be heard frantically scolding someone or something for who
+who knows what.  To the south glistens the slow-moving water of the Big
+River as it flows around the city of Mordilnia on its way to the sea.
+~
+0 0 0
+D0
+~
+~
+0 0 9454
+D2
+
+~
+~
+0 0 31044
+S
+#LAYOUT
+9400 1 1100 902 1150 952
+9401 1 1100 1302 1150 1352
+9402 1 1100 1502 1150 1552
+9403 1 1300 902 1350 952
+9404 1 1300 1102 1350 1152
+9405 1 1300 1302 1350 1352
+9406 1 1300 1502 1350 1552
+9407 1 1100 702 1150 752
+9408 1 1500 902 1550 952
+9409 1 1500 1102 1550 1152
+9410 1 1500 1302 1550 1352
+9411 1 1500 1502 1550 1552
+9412 1 1100 502 1150 552
+9413 1 900 902 950 952
+9414 1 900 1102 950 1152
+9415 1 900 1102 950 1152
+9416 1 900 1302 950 1352
+9417 1 700 902 750 952
+9418 1 700 1302 750 1352
+9419 1 500 902 550 952
+9420 1 500 1302 550 1352
+9421 1 300 902 350 952
+9422 1 100 702 150 752
+9423 1 300 1302 350 1352
+9424 1 100 1302 150 1352
+9425 1 100 902 150 952
+9426 1 100 1102 150 1152
+9427 1 500 1102 550 1152
+9428 2 1000 802 1050 852
+9429 2 1000 602 1050 652
+9430 2 1200 602 1250 652
+9431 2 1200 402 1250 452
+9432 2 1200 802 1250 852
+9433 2 1200 202 1250 252
+9434 2 1400 202 1450 252
+9435 2 1600 202 1650 252
+9436 2 1600 402 1650 452
+9437 2 1600 613 1650 663
+9438 2 1600 802 1650 852
+9439 2 1400 802 1450 852
+9440 0 800 802 850 852
+9441 0 800 602 850 652
+9442 0 600 602 650 652
+9443 0 400 602 450 652
+9444 0 200 602 250 652
+9445 0 800 402 850 452
+9446 0 800 202 850 252
+9447 0 600 202 650 252
+9448 0 400 202 450 252
+9449 0 200 202 250 252
+9450 0 200 402 250 452
+9451 1 1100 366 1150 416
+9452 1 1000 366 1050 416
+9453 1 1000 244 1050 294
+9454 1 1000 100 1050 150
+9455 1 1104 100 1154 150
+~
+#ZONE
+#9400
+Phantasia~
+9450 30 2
+* AUTHOR: Alexis  rachelschoen@hotmail.com
+M 0     9400     7     9403    loads blue dragonfly
+M 0     9400     7     9409    loads blue dragonfly
+M 0     9402     8     9408    loads green dragonfly
+M 0     9403     7     9411    loads purple dragonfly
+M 0     9403     7     9406    loads purple dragonfly
+M 0     9403     7     9402    loads purple dragonfly
+M 0     9403     7     9405    loads purple dragonfly
+M 0     9403     7     9404    loads purple dragonfly
+M 0     9402     8     9401    loads green dragonfly
+M 0     9402     8     9411    loads green dragonfly
+M 0     9402     8     9410    loads green dragonfly
+M 0     9400     7     9404    loads blue dragonfly
+M 0     9400     7     9406    loads blue dragonfly
+M 0     9400     7     9402    loads blue dragonfly
+M 0     9401     7     9430    loads cat
+M 0     9401     7     9433    loads cat
+M 0     9401     7     9435    loads cat
+M 0     9401     7     9437    loads cat
+M 0     9401     7     9439    loads cat
+M 0     9404     10     9429    loads kitten
+M 0     9404     10     9431    loads kitten
+M 0     9404     10     9434    loads kitten
+M 0     9404     10     9436    loads kitten
+M 0     9404     10     9438    loads kitten
+M 0     9404     10     9432    loads kitten
+M 0     9408     15     9413    loads centaur
+M 0     9408     15     9415    loads centaur
+M 0     9408     15     9418    loads centaur
+M 0     9408     15     9423    loads centaur
+M 0     9408     15     9426    loads centaur
+M 0     9408     15     9422    loads centaur
+M 0     9408     15     9419    loads centaur
+M 0     9408     15     9427    loads centaur
+M 0     9408     15     9425    loads centaur
+M 0     9409     7     9414    loads centaur baby
+M 0     9409     7     9416    loads centaur baby
+M 0     9409     7     9420    loads centaur baby
+M 0     9409     7     9424    loads centaur baby
+M 0     9409     7     9425    loads centaur baby
+M 0     9409     7     9421    loads centaur baby
+M 0     9409     7     9417    loads centaur baby
+M 0     9405     8     9441    loads beetle
+M 0     9406     8     9445    loads stinkbug
+M 0     9407     8     9449    loads centipede
+M 0     9407     8     9449    loads centipede
+M 0     9407     8     9442    loads centipede
+M 0     9407     8     9443    loads centipede
+M 0     9406     8     9447    loads stinkbug
+M 0     9406     8     9444    loads stinkbug
+M 0     9406     8     9442    loads stinkbug
+M 0     9405     8     9446    loads beetle
+M 0     9405     8     9448    loads beetle
+M 0     9405     8     9450    loads beetle
+S

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:40 $
-*  $Revision: 1.81 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -1923,7 +1923,7 @@ void do_swindle(COMMAND_ARGS) {
 
     // can't swindle pc's
     if(IS_PC(victim)) {
-        act("$e looks much to smart to fall for your stupid tricks.\n\r",
+        act("$E looks much to smart to fall for your stupid tricks.\n\r",
             false, ch, NULL, victim, TO_CHAR);
         return;
     }
