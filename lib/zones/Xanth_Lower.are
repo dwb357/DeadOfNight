@@ -33,7 +33,7 @@ the cloud's lightning strikes all around you.  Your heart is racing
 as you brace for the impact but you cannot see the ground anywhere
 in sight. 
 ~
-50 4 -1 1 6403 1 0
+50 580 -1 1 6403 1 0
 S
 #6403
 FREEFALLING!~
@@ -60,7 +60,7 @@ to your death.  You look around and a cool breeze hits your face, you
 think where can I be now?  Am I dead?  You yourself will have to find
 the answers to these questions on your own. 
 ~
-50 4 -1 10 6406 1 0
+50 580 -1 10 6406 1 0
 S
 #6406
 Deserted Field~
@@ -69,7 +69,7 @@ above you and can't believe you survived the fall.  The clouds swirl
 above you into the vastness.  You are very lost and shaken up at
 the point.  You see a castle in the distance. 
 ~
-50 513 2
+50 577 2
 D2
 ~
 ~
@@ -86,7 +86,7 @@ you. The wind blows dirt in lonely circles on the ground.  You are
 feeling very scared about what is to come of you, and try to muster
 up what courage you have left to move on. 
 ~
-50 516 2
+50 580 2
 D0
 ~
 ~
@@ -394,7 +394,7 @@ skin. A castle lies in ruins to your east, strange shadows swirl about
 its once mighty keep.  You see ripples in the water like something
 is disturbing the water depths. 
 ~
-50 4 0
+50 516 0
 D1
 ~
 ~
