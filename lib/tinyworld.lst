@@ -118,14 +118,19 @@ Hell_limbo                      11374-11391
 Sherwood_Ferry                  11392-11414
 The_Pit                         11415-11426
 Nameless_Castle                 11427-11508
-Unallocated			11509-29999
+Balls_The_Return                11509-11545
+#Farmers_Market                 11546-11577
+#The_Crypt                      11578-11636
+#Baskerville                    11637-11653
+#Forgotten_Lake                 11654-11692
+Unallocated			11693-29999
 #Clan Halls			30000-30999
 Inner_Sanctum			30625-30649
 Black_Furies			30650-30699
-#ZHA                             30700-30724
+#ZHA                            30700-30724
 Watchers                        30725-30749
 Wanderers                       30750-30774
-#THUGS                           30775-30799
+#THUGS                          30775-30799
 Solarian                        30800-30849
 Sherwood                        30850-30899
 Natural_Order                   30900-30924
