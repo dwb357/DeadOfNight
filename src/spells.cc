@@ -2,9 +2,9 @@
 *  file: newspells.c , Implementation of spells.          Forbidden Lands *
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
-*  $Author: dwb $
-*  $Date: 1996/03/09 04:13:26 $
-*  $Revision: 1.11 $
+*  $Author: egreen $
+*  $Date: 1996/04/03 07:24:01 $
+*  $Revision: 1.12 $
 ************************************************************************* */
 
 #include "config.h"
@@ -550,7 +550,6 @@ void cast_poly_self(byte level, struct char_data *ch, char *arg, int type,
   spell_poly_self(level, ch, type, mob, 0, SPELL_POLY_SELF);
 }
 
-#define DRUID_TREE 29606
 void cast_tree(byte level, struct char_data *ch, char *arg, int type,
                struct char_data *tar_ch, struct obj_data *tar_obj)
 {
@@ -571,7 +570,7 @@ void cast_tree(byte level, struct char_data *ch, char *arg, int type,
     return;
   }
 
-  if (!(mob=make_mobile(DRUID_TREE, VIRTUAL))) {
+  if (!(mob=make_mobile(MOB_TREE_POLY, VIRTUAL))) {
     log ("screwup in tree spell.");
     send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
     return;

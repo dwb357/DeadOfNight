@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/03/26 08:13:46 $
-*  $Revision: 1.12 $
+*  $Author: dwb $
+*  $Date: 1996/04/01 08:33:55 $
+*  $Revision: 1.13 $
 */
 
 #ifndef VNUM_H
@@ -130,6 +130,8 @@
 #define GATE_MOB 		441
 #define	MOB_MELT		442
 #define	MOB_COCOON		443
+
+#define MOB_TREE_POLY		433
 
 #define	MOB_FIRST_POLY		404
 #define	MOB_FIRST_MONSUM	416
