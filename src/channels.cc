@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/12/12 13:30:41 $
-*  $Revision: 1.62 $
+*  $Date: 2002/12/17 07:20:42 $
+*  $Revision: 1.63 $
 */
 
 #include "system.h"
@@ -700,6 +700,8 @@ public:
             return false;
         if (ch==NULL)
             return (GET_POS(vict) >= POSITION_RESTING);
+        if (apply_soundproof(ch))
+            return false;
         return (GET_POS(vict) >= POSITION_RESTING) && (vict->in_room == ch->in_room);
     }
    
