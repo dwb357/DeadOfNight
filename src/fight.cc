@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/01/08 05:31:55 $
-*  $Revision: 1.215.2.4 $
+*  $Date: 2000/01/14 18:49:29 $
+*  $Revision: 1.216 $
 */
 
 #include "config.h"
@@ -547,7 +547,6 @@ int StartFight(char_data* ch, char_data* opp,
 {
     room_data*	rp = real_roomp(ch->in_room);
 
-
     if(!rp || IS_SET(rp->room_flags, PEACEFUL))
     {
 	if(verbose)
@@ -605,6 +604,9 @@ void set_fighting(char_data *ch, char_data *vict)
     if(ch->in_room != vict->in_room)
 	return;
     
+    if(GET_POS(ch) <= POSITION_STUNNED)
+	return;
+
     if(affected_by_spell(ch, SKILL_CHAMELEON)) {
       affect_from_char(ch, SKILL_CHAMELEON);
       send_to_char("You reveal yourself...\n\r", ch);
@@ -2685,6 +2687,12 @@ void hit(char_data *ch, char_data *victim, int type)
 {
     int w_type, thaco = 0, dam;
     obj_data *wielded;	/* this is rather important. */
+
+    if(GET_POS(ch) <= POSITION_STUNNED)
+    {
+	print_log("hit: attacker (%s) is stunned\n", GET_NAME(ch));
+	return;
+    }
 
     ring_log(NULL, "hit: %s->%s (%d)\n", GET_NAME(ch), GET_NAME(victim), type);
 
