@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/12 08:21:24 $
-*  $Revision: 1.39 $
+*  $Date: 1999/06/28 19:37:41 $
+*  $Revision: 1.40 $
 */
 
 void slog(const char* str);
@@ -20,8 +20,6 @@ void RiverPulseStuff(int pulse);
 void TeleportPulseStuff(int pulse);
 void WriteToImmort(const char* mesg, int invis_level);
 int CheckColor(char_data* s);
-int number(int from, int to);
-int dice(int number, int size);
 int apply_soundproof(char_data* ch);
 int check_soundproof(char_data* ch);
 int check_nomagic(char_data* ch, int noisy = 1);
