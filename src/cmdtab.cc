@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/10 02:22:55 $
-*  $Revision: 1.105 $
+*  $Date: 2002/11/11 13:25:13 $
+*  $Revision: 1.106 $
  */
 
 #include "system.h"
@@ -435,7 +435,7 @@ command_info cmd_list[] = {
     { "stun", 363, WHILE_STANDING | whFighting, do_stun, 1, 0 },
     { "befriend", 364, WHILE_STANDING | whMounted, do_animal_friendship, 1, 0 },
     { "shield", 365, WHILE_STANDING, do_spell_shield, 1, 0 },
-    { "great sight", 366, WHILE_STANDING | whMounted, do_great_sight, 1, 0 },
+    { "greatsight", 366, WHILE_STANDING | whMounted, do_great_sight, 1, 0 },
     { "retreat", 367, WHILE_STANDING | whFighting, do_retreat, 1, 0 },
     { "phantkiller", 368, WHILE_STANDING | whMounted | whFighting, do_phantasmal_killer, 1, 0 },
     { "adrenalize", 369, WHILE_STANDING | whMounted, do_adrenalize, 1, 0 },
@@ -534,7 +534,6 @@ command_info cmd_list[] = {
     { "lore", 455, WHILE_SITTING, do_lore, 1, 0 },
     { "builder", 456, WHILE_DEAD, do_comm, 1, 0 },
     { "tune", 457, WHILE_SITTING, do_tune, 1, 0 },
-    { "swindle", 457, WHILE_SITTING, do_swindle, 1, 0 },
     { "sing", 458, WHILE_RESTING | whMounted | whFighting, do_sing, 0, 0 },
     { "taunt", 459, WHILE_RESTING | whMounted | whFighting, do_taunt, 0, 0 },
     { "riddle", 460, WHILE_RESTING | whMounted, do_riddle, 0, 0 },
@@ -542,6 +541,7 @@ command_info cmd_list[] = {
     { "isay", 462, WHILE_RESTING | whMounted | whFighting | whBusy , do_comm, 2, 0 },
     { "osay", 463, WHILE_RESTING | whMounted | whFighting | whBusy , do_comm, 2, 0 },
     { "secho", 464, WHILE_DEAD, do_echo, 1, GCMD_BASIC2 },
+    { "swindle", 465, WHILE_SITTING, do_swindle, 1, 0 },
 
     { (const char*) 0 }
 };
