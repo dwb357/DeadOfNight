@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/24 21:08:03 $
-*  $Revision: 1.13 $
+*  $Date: 1998/03/22 00:03:23 $
+*  $Revision: 1.14 $
 */
 
 #include "config.h"
@@ -230,8 +230,18 @@ void Channel::TellAll(char_data* ch, const char* mesg)
 {
     struct descriptor_data* i;
     char_data* vict = 0;
+    room_data* rp = 0;
     int	god_flag = IS_GOD(ch);
   
+    if(!IS_IMMORTAL(ch) && 
+       (!(rp = real_roomp(ch->in_room)) ||
+	IS_SET(rp->room_flags, SILENCE) ||
+	IS_AFFECTED(ch, AFF_SILENCE)))
+    {
+	send_to_char("You can't make a sound.\n\r", ch);
+	return;
+    }
+
     if (IS_SET(ch->flags, PLR_ECHO))
 	print_ch(ch, "You %s '%s'\n\r", mName, mesg);
 
@@ -239,6 +249,7 @@ void Channel::TellAll(char_data* ch, const char* mesg)
 	{
 	    if (i->connected == CON_PLAYING &&
 		(vict = i->character) &&
+		(vict != ch) &&
 		!Blocking(vict) &&
 		Filter(ch, vict, mesg))
 	    {
@@ -255,7 +266,22 @@ void Channel::TellAll(char_data* ch, const char* mesg)
 //
 bool Channel::Filter(char_data* ch, char_data* vict, const char* mesg) const
 {
-    if(mNoisy && ch && !IS_IMMORTAL(ch) && apply_soundproof(ch))
+    room_data* rp;
+
+    // immortals hear all
+    if(IS_IMMORTAL(vict))
+	return true;
+
+    // not noisy, silence don't matter
+    if(!mNoisy)
+	return true;
+
+    // if in the void (not in a room) or a SILENCE room they can't hear
+    if(!(rp = real_roomp(vict->in_room)) || IS_SET(rp->room_flags, SILENCE))
+	return false;
+
+    // if they're silenced they can't hear
+    if(IS_AFFECTED(vict, AFF_SILENCE))
 	return false;
 
     return true;
