@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:59:12 $
-*  $Revision: 1.64 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:40 $
+*  $Revision: 1.65 $
 */
 #include "system.h"
 
@@ -130,23 +130,36 @@ void do_retreat(COMMAND_ARGS) {
         return;
     }
 
-    WAIT_STATE(ch, PULSE_VIOLENCE);
-
-    if (number(1, 101) > ch->skills[SKILL_RETREAT].learned) {
-        LearnFromMistake(ch, SKILL_RETREAT, 1);
-        act("You try to make a hasty retreat but $N cuts you off!",false,ch,0,fighting,TO_CHAR);
-        act("$n tries to make a hasty retreat but you cut $m off!",false,ch,0,fighting,TO_VICT);
-        act("$n tries to make a hasty retreat but $N cuts $m off!",true,ch,0,fighting,TO_ROOM);
-        return;
-    }
-
     if((dir = search_block(direction, dirs, 0)) == -1) {
         send_to_char("Retreat yes, but which way?\n\r", ch);
         return;
     }
 
-    if (!ValidMove(ch, dir))
+    WAIT_STATE(ch, PULSE_VIOLENCE);
+
+    if (!ValidMove(ch, dir)) {
+        send_to_char("You try to retreat, but theres no way out!!\n\r",ch);
         return;
+    }
+
+    if (GET_POS(fighting)<POSITION_STANDING) {
+        if (number(1, 101) > min(100,ch->skills[SKILL_RETREAT].learned+10)) {
+            LearnFromMistake(ch, SKILL_RETREAT, 1);;
+            act("You try to make a hasty retreat but trip over $N!",false,ch,0,fighting,TO_CHAR);
+            act("$n tries to make a hasty retreat but $e trips over you!",false,ch,0,fighting,TO_VICT);
+            act("$n tries to make a hasty retreat but $e trips over $N!",true,ch,0,fighting,TO_ROOM);
+            return;
+        }            
+    } else {
+        if (number(1, 101) > min(100,ch->skills[SKILL_RETREAT].learned)) {
+            LearnFromMistake(ch, SKILL_RETREAT, 1);
+            act("You try to make a hasty retreat but $N cuts you off!",false,ch,0,fighting,TO_CHAR);
+            act("$n tries to make a hasty retreat but you cut $m off!",false,ch,0,fighting,TO_VICT);
+            act("$n tries to make a hasty retreat but $N cuts $m off!",true,ch,0,fighting,TO_ROOM);
+            return;
+        }
+    }
+
 
     act("You make a strategic retreat...",false,ch,0,0,TO_CHAR);
     act("$n makes a strategic retreat...",true,ch,0,0,TO_ROOM);
