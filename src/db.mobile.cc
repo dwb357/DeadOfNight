@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/29 18:32:13 $
-*  $Revision: 1.102.2.7 $
+*  $Date: 2002/11/29 19:36:12 $
+*  $Revision: 1.102.2.8 $
  */
 
 #include "system.h"
@@ -69,7 +69,6 @@ FILE *mob_f;			/* file containing mob prototypes  */
 /* forward declarations */
 char_data* read_mobile(int nr);
 char_data* parse_mobile(FILE* fp, int nr);
-char_data* create_mobile(void);
 void clone_opinion(Opinion* op);
 
 int next_mobile_activity(char_data* mob);
