@@ -20,7 +20,8 @@ BINS =	\
 	list \
 	mapwld \
 	purge \
-	syntax
+	syntax \
+	help2xml
 SCRS =	\
 	autorun \
 	backup_lib \
@@ -59,7 +60,8 @@ C_SRCS =badpass.cc \
 	misc.cc \
 	ident.cc \
 	renum.cc \
-	sign.c
+	sign.c \
+	help2xml.cc
 SRCS =	$(C_SRCS) \
 	backup_lib.sh \
 	backup_wld.sh \
@@ -106,6 +108,7 @@ $(OBJDIR)syntax:	$(OBJDIR)syntax.o $(LIB_DB)
 $(OBJDIR)ident:		$(OBJDIR)ident.o
 $(OBJDIR)freerent:	$(OBJDIR)freerent.o
 $(OBJDIR)mapwld:	$(OBJDIR)mapwld.o
+$(OBJDIR)help2xml:	$(OBJDIR)help2xml.o $(LIB_DB)
 
 include ../make.rules
 
