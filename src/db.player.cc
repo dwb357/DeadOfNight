@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/08/31 06:24:06 $
-*  $Revision: 1.134 $
+*  $Date: 2002/09/19 04:20:57 $
+*  $Revision: 1.135 $
  */
 
 
@@ -555,7 +555,6 @@ int putobject(GDLIST& list, int own, object_map* map, FILE* fp) {
 int putobject(obj_data* obj, int pos, int own,
               object_map* map, FILE* fp) {
     int i;
-    int weight;
     int me;
 
     if(obj->cost_per_day >= 0) {
