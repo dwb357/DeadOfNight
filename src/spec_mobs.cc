@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/03/28 23:34:27 $
-*  $Revision: 1.38 $
+*  $Date: 1996/04/11 02:15:44 $
+*  $Revision: 1.39 $
 */
 
 #include "config.h"
@@ -3132,6 +3132,9 @@ int wild_undead(struct char_data* targ, struct char_data *ch,
 	break;
     }
 
+    if(GET_MAX_LEVEL(targ) < 15)
+	return FALSE;
+    
     if(!AWAKE(targ) || check_peaceful(targ, "") || !vict)
 	return FALSE;
     
@@ -3146,7 +3149,7 @@ int wild_undead(struct char_data* targ, struct char_data *ch,
 
     act ("$n laughs insanely and reaches out with a clawed black hand!",
         TRUE, targ, 0, 0, TO_ROOM);
-    cast_vampyric_touch (GET_MAX_LEVEL(targ) * 2, targ, "", 
+    cast_vampyric_touch(GET_MAX_LEVEL(targ), targ, "", 
 			 SPELL_TYPE_SPELL, vict, 0);
 
     return (TRUE);
