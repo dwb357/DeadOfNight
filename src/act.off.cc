@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:13 $
-*  $Revision: 1.20 $
+*  $Date: 1998/07/06 20:16:29 $
+*  $Revision: 1.21 $
  ************************************************************************* */
 
 #include "config.h"
@@ -72,7 +72,7 @@ void do_hit(struct char_data *ch, char *argument, int cmd)
     else
     {
 	hit(ch, victim, TYPE_UNDEFINED);
-	WAIT_STATE(ch, PULSE_VIOLENCE);
+	WAIT_STATE(ch, 3);
     }
 }
 
@@ -350,7 +350,7 @@ void do_assist(struct char_data *ch, char *argument, int cmd)
   
   hit(ch, tmp_ch, TYPE_UNDEFINED);
   
-  WAIT_STATE(victim, PULSE_VIOLENCE+2); /* same as hit */
+  WAIT_STATE(victim, 3); /* same as hit */
 }
 
 void do_wimp(struct char_data *ch, char *argument, int cmd)

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/05/10 01:34:54 $
-*  $Revision: 1.28 $
+*  $Date: 1998/07/16 03:32:23 $
+*  $Revision: 1.29 $
 */
 #include "config.h"
 
@@ -154,6 +154,8 @@ void do_chameleon(struct char_data *ch, char *argument, int cmd)
 
     send_to_char("You attempt to take on the properties of your surroundings...\n\r",ch);
 
+    WAIT_STATE(ch, PULSE_VIOLENCE*2);
+
     if(number(1,101) > (ch->skills[SKILL_CHAMELEON].learned - gmod - hmod)) 
     {
 	act("$n's skin changes colors as they attempt to fade into the walls.",
@@ -169,8 +171,6 @@ void do_chameleon(struct char_data *ch, char *argument, int cmd)
     MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_CHAMELEON, 0, 5,
 	       APPLY_NONE, 0, AFF_HIDE,
 	       APPLY_LAST);
-
-    WAIT_STATE(ch, PULSE_VIOLENCE*2);
 }
 
 void do_melt(struct char_data *ch, char *arg, int cmd)
@@ -197,6 +197,7 @@ void do_melt(struct char_data *ch, char *arg, int cmd)
     charge_mana(ch, SKILL_MELT, FALSE);
     if(IS_PC(ch))
     LearnFromMistake(ch, SKILL_MELT, 0);
+    WAIT_STATE(ch, PULSE_VIOLENCE*2);
     return;
   }
 
@@ -301,6 +302,7 @@ void do_cocoon(struct char_data *ch, char *arg, int cmd)
     if(IS_PC(ch))
     LearnFromMistake(ch, SKILL_REGEN, 0);
     charge_mana(ch, SKILL_REGEN, FALSE);
+    WAIT_STATE(ch, PULSE_VIOLENCE);
     return;
   }
 
@@ -403,8 +405,6 @@ char_data* shift_mob(char_data* ch, char_data* target)
 	return NULL;
     }
 
-    WAIT_STATE(ch, PULSE_VIOLENCE * 3);
-
     if(IS_SET(target->affected_by, AFF_FIRESHIELD))
     {
 	act("You plunge your hand through $N's wall of flame...",
@@ -469,8 +469,6 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 	send_to_char("That's not a shiftable corpse.\n\r", ch);
 	return NULL;
     }
-
-    WAIT_STATE(ch, PULSE_VIOLENCE*2);
 
     if (number(1, 100)>ch->skills[SKILL_SHIFT].learned) 
     {
@@ -574,6 +572,8 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
 	WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 	return;
     }
+    else
+	WAIT_STATE(mob, PULSE_VIOLENCE * 2);
 
     charge_mana(ch, SKILL_SHIFT, TRUE);
 
@@ -636,8 +636,6 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
 				       SPELL_TYPE_SPELL, SKILL_SHIFT,
 				       0, 10);
     evt->requeue();
-
-    WAIT_STATE(mob, PULSE_VIOLENCE * 2);
 }
 
 void do_bind (struct char_data *ch, char *arg, int cmd)
@@ -673,6 +671,7 @@ void do_bind (struct char_data *ch, char *arg, int cmd)
       return;
 
   charge_mana(ch, SKILL_BIND, TRUE);
+  WAIT_STATE(ch, 4);
 
   if (number(1, 101) > ch->skills[SKILL_BIND].learned && IS_PC(ch))
       LearnFromMistake(ch, SKILL_BIND, 1);
@@ -708,6 +707,7 @@ void do_contract (struct char_data *ch, char *arg, int cmd)
   victim=ch->binding;
 
   charge_mana(ch, SKILL_CONTRACT, TRUE);
+  WAIT_STATE(ch, 4);
 
   dam=dice(GET_MAX_LEVEL(ch), 10);
 
@@ -739,6 +739,8 @@ void do_plate(struct char_data *ch, char *arg, int cmd)
   if (!can_do(ch, SKILL_PLATE, FALSE))
     return;
 
+  WAIT_STATE(ch, PULSE_VIOLENCE*2);
+
   if (number(1,101)>ch->skills[SKILL_PLATE].learned) {
     send_to_char("You try to form your skin into armor plating but lose your concentration.\n\r",ch);
     act("$n tries to form $s skin into armor plating but $s loses concentration.",TRUE,ch,0,0,TO_ROOM);
@@ -761,8 +763,6 @@ void do_plate(struct char_data *ch, char *arg, int cmd)
 
   send_to_char("You form your skin into defensive armor plating.\n\r", ch);
   act("$n forms $s skin into defensive armor plating.",TRUE,ch,0,0,TO_ROOM);
-
-  WAIT_STATE(ch, PULSE_VIOLENCE*2);
 }
 
 
@@ -777,6 +777,8 @@ void do_wings(struct char_data *ch, char *argument, int cmd)
 
   if (!can_do(ch, SKILL_WINGS, FALSE))
     return;
+
+  WAIT_STATE(ch, PULSE_VIOLENCE*2);
 
   if (number(1,101)>ch->skills[SKILL_WINGS].learned) {
     send_to_char("You try to form wings but fail.\n\r",ch);
@@ -795,8 +797,6 @@ void do_wings(struct char_data *ch, char *argument, int cmd)
   MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_WINGS, 0, 2,
 	     APPLY_NONE, 0, AFF_FLYING,
 	     APPLY_LAST);
-
-  WAIT_STATE(ch, PULSE_VIOLENCE*2);
 }
 
 void do_gills(struct char_data *ch, char *argument, int cmd)
@@ -810,6 +810,8 @@ void do_gills(struct char_data *ch, char *argument, int cmd)
 
   if (!can_do(ch, SKILL_GILLS, FALSE))
     return;
+
+  WAIT_STATE(ch, PULSE_VIOLENCE*2);
 
   if (number(1,101)>ch->skills[SKILL_GILLS].learned) {
     send_to_char("You try to form gills but the ability escapes you.\n\r",ch);
@@ -827,7 +829,4 @@ void do_gills(struct char_data *ch, char *argument, int cmd)
   MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_GILLS, 0, 2,
 	     APPLY_NONE, 0, AFF_WATERBREATH,
 	     APPLY_LAST);
-
-  WAIT_STATE(ch, PULSE_VIOLENCE*2);
 }
-

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:09:01 $
-*  $Revision: 1.8 $
+*  $Date: 1998/07/16 03:32:22 $
+*  $Revision: 1.9 $
 */
 #include "config.h"
 
@@ -45,6 +45,8 @@ void do_heroic_rescue(struct char_data *ch, char *arguement, int command)
       return;
     }
  
+    WAIT_STATE(ch, 4);
+
     if (ch->skills[SKILL_HEROIC_RESCUE].learned<number(1,101)) {
 	use_move(ch, 5);
 	send_to_char ("You try to plow your way to the front of the battle but fall flat on your ass.\n\r",ch);

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwbx $
-*  $Date: 1998/07/16 05:16:39 $
-*  $Revision: 1.10 $
+*  $Date: 1998/07/16 05:17:08 $
+*  $Revision: 1.11 $
 */
 #include "config.h"
 
@@ -110,9 +110,9 @@ void do_brew (struct char_data *ch, char *argument, int cmd)
 		TRUE,ch,0,0,TO_ROOM);
 	    use_hp(ch, dice(1, GET_MAX_LEVEL(ch)));
 	    update_pos(ch);
-	    if(ch->position>POSITION_STUNNED)
-		ch->position=POSITION_STUNNED;
-	    if(ch->postion == POSITION_DEAD)
+	    if(GET_POS(ch)>POSITION_STUNNED)
+		ch->position = POSITION_STUNNED;
+	    if(GET_POS(ch) == POSITION_DEAD)
 		die(ch);
 	}
 	return;

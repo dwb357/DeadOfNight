@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1998/07/16 03:32:22 $
-*  $Revision: 1.48 $
+*  $Author: dwbx $
+*  $Date: 1998/07/16 05:09:30 $
+*  $Revision: 1.49 $
 */
 #include "config.h"
 
@@ -146,6 +146,8 @@ void do_thrust (struct char_data *ch, char *argument, int command)
 	return;
     }
   
+    WAIT_STATE(ch, 4);
+
     if(NewSkillSave(ch, target, SKILL_THRUST, 0, 0))
     {
 	send_to_char ("You've botched the thrust, watch out!\n\r",ch);
@@ -453,6 +455,8 @@ void do_camouflage(struct char_data *ch, char *argument, int cmd)
 
   MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_CAMOUFLAGE, 0, 4,
 	     APPLY_NONE, 0, AFF_HIDE, APPLY_LAST);
+
+  WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
 void do_stun(struct char_data *ch, char *argument, int command)
@@ -477,7 +481,7 @@ void do_stun(struct char_data *ch, char *argument, int command)
     }
 
     use_move(ch, MOVE_STUN);
-    WAIT_STATE(ch, 5);
+    WAIT_STATE(ch, 4);
 
     if(NewSkillSave(ch, target, SKILL_STUN, 0, IMM_HOLD))
     {

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/13 21:40:07 $
-*  $Revision: 1.77 $
+*  $Date: 1998/07/16 03:32:25 $
+*  $Revision: 1.78 $
 */
 
 #include "config.h"
@@ -3792,9 +3792,7 @@ int lag_monster(struct char_data* targ, struct char_data *ch,
 {
 
     if(type == occurCommand && !IS_IMMORTAL(ch))
-    {
 	WAIT_STATE(ch, 2 * PULSE_VIOLENCE);
-    }
     
     return(FALSE);
 }

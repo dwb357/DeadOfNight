@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:33 $
-*  $Revision: 1.21 $
+*  $Date: 1998/07/16 03:32:24 $
+*  $Revision: 1.22 $
 */
 #include "config.h"
 
@@ -76,6 +76,8 @@ void do_rescue(struct char_data *ch, char *argument, int cmd)
     return;
   }
 
+  WAIT_STATE(victim, 6);
+
   if (number(1, 101) > ch->skills[SKILL_RESCUE].learned) {
       use_move(ch, 5);
     act("You try to rescue $N but fail utterly.",FALSE,ch,0,victim,TO_CHAR);
@@ -100,8 +102,6 @@ void do_rescue(struct char_data *ch, char *argument, int cmd)
 
   set_fighting(ch, tmp_ch);
   set_fighting(tmp_ch, ch);
-
-  WAIT_STATE(victim, 6);
 }
 
 void do_kick(struct char_data *ch, char *argument, int cmd)
@@ -139,6 +139,8 @@ ff their mount?\n\r", ch);
   }
 
   percent = (20-(GET_AC(victim)/10)) + number(1,101);
+
+  WAIT_STATE(ch, 4);
 
   if (percent > ch->skills[SKILL_KICK].learned) {
       use_move(ch, 5);
@@ -240,6 +242,8 @@ void do_push(struct char_data *ch, char *argument, int cmd)
 
   use_move(ch, 10);
 
+  WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+
   if (!IS_PC(victim)) {
     if (GET_MAX_LEVEL(victim)>GET_MAX_LEVEL(ch) ||
        number(1,101)>ch->skills[SKILL_PUSH].learned) {
@@ -274,8 +278,6 @@ void do_push(struct char_data *ch, char *argument, int cmd)
   }
 
   push_message(ch,victim,dr,FALSE);
-
-  WAIT_STATE(ch, PULSE_VIOLENCE*2);
 }
 
 void do_berserk(struct char_data *ch, char *argument, int cmd)
@@ -310,6 +312,8 @@ void do_berserk(struct char_data *ch, char *argument, int cmd)
 	send_to_char("You are too low on movement to berserk.\n\r", ch);
 	return;
     }
+
+    WAIT_STATE(ch, 4);
 
     if (number(1, 101) > ch->skills[SKILL_BERSERK].learned) {
 	act("$n tries to go berserk but only succeeds in tiring $mself.",TRUE,ch,0,0,TO_ROOM);
@@ -445,6 +449,8 @@ void do_doorbash( struct char_data *ch, char *arg, int cmd)
   act("$n charges $Twards.", FALSE, ch, 0, (void*) dirs[dir], TO_ROOM);
   print_ch(ch, "You charge %swards.\n\r", dirs[dir]);
 
+    WAIT_STATE(ch, PULSE_VIOLENCE*3);
+
   if (!IS_SET(exitp->exit_info, EX_CLOSED)) {
     was_in = ch->in_room;
     char_from_room(ch);
@@ -457,7 +463,6 @@ void do_doorbash( struct char_data *ch, char *arg, int cmd)
       do_death_trap(ch);
       return;
     }
-    WAIT_STATE(ch, PULSE_VIOLENCE*3);
     use_move(ch, 10);
     return;
   }
@@ -507,11 +512,9 @@ void do_doorbash( struct char_data *ch, char *arg, int cmd)
 	    do_death_trap(ch);
 	    return;
 	  }
-	  WAIT_STATE(ch, PULSE_VIOLENCE*3);
 	  use_move(ch, 10);
 	  return;	  
 	} else {
-	  WAIT_STATE(ch, PULSE_VIOLENCE*1);
 	  use_move(ch, 5);
 	  return;
 	}
@@ -596,5 +599,7 @@ void do_disarm(struct char_data *ch, char *argument, int cmd)
 
     if (GET_POS(victim) > POSITION_SLEEPING && !victim->fighting)
 	set_fighting(victim, ch);
+
+    WAIT_STATE(ch, 4);
 }
 

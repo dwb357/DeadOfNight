@@ -67,7 +67,7 @@ void do_bash(struct char_data *ch, char *argument, int cmd)
 
     SetVictFighting(ch, victim);
     SetCharFighting(ch, victim);
-
+    
     mods = dex_app[GET_DEX(victim)].reaction - dex_app[GET_DEX(ch)].reaction;
     mods += (GET_STR(victim) - GET_STR(ch));
     if (IS_IMMORTAL(victim) || NewSkillSave(ch, victim, skill, mods, 0)) {
@@ -87,6 +87,8 @@ void do_bash(struct char_data *ch, char *argument, int cmd)
             WAIT_STATE(victim, PULSE_VIOLENCE / 2);
         }
     }
+
+    WAIT_STATE(ch, 4);
 }
 
 void do_retreat(struct char_data *ch, char *argument, int cmd)
@@ -122,12 +124,13 @@ void do_retreat(struct char_data *ch, char *argument, int cmd)
 	return;
     }
 
+    WAIT_STATE(ch, PULSE_VIOLENCE);
+
     if (number(1, 101) > ch->skills[SKILL_RETREAT].learned) {
 	LearnFromMistake(ch, SKILL_RETREAT, 1);
 	act("You try to make a hasty retreat but $N cuts you off!",FALSE,ch,0,fighting,TO_CHAR);
 	act("$n tries to make a hasty retreat but you cut $m off!",FALSE,ch,0,fighting,TO_VICT);
 	act("$n tries to make a hasty retreat but $N cuts $m off!",TRUE,ch,0,fighting,TO_ROOM);
-	WAIT_STATE(ch, PULSE_VIOLENCE);
 	return;
     }
 
@@ -155,8 +158,6 @@ void do_retreat(struct char_data *ch, char *argument, int cmd)
 	stop_opponents(ch, was_room);
 	stop_fighting(ch);
     }
-
-    WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
 /*** thief skills ***/
@@ -484,6 +485,8 @@ void do_pick(struct char_data *ch, char *argument, int cmd)
 	print_ch(ch, "Ack!  error here\n\r");
 	print_log("find_container returned unexpected success");
     }
+
+    WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
 bool IsCivilized(int room)
@@ -703,15 +706,10 @@ void do_hide(struct char_data *ch, char *argument, int cmd)
     return;
   }
         
-  act("You try to conceal yourself as best as possible...",TRUE,ch,0,0,TO_CHAR);
-  if (number(1,101) > (ch->skills[SKILL_HIDE].learned - mod)) {
-    WAIT_STATE(ch, PULSE_VIOLENCE*2);
-    return; 
-  }
-
-  SET_BIT(ch->affected_by, AFF_HIDE);
-
   WAIT_STATE(ch, PULSE_VIOLENCE*2);
+  act("You try to conceal yourself as best as possible...",TRUE,ch,0,0,TO_CHAR);
+  if (number(1,101) <= (ch->skills[SKILL_HIDE].learned - mod))
+      SET_BIT(ch->affected_by, AFF_HIDE);
 }
 
 void do_sneak(struct char_data *ch, char *arg, int cmd)
@@ -738,15 +736,11 @@ void do_sneak(struct char_data *ch, char *arg, int cmd)
     return;
   }
 
-  act("You try to move as silently as possible...",TRUE,ch,0,0,TO_CHAR);
-  if (number(1,101) > (ch->skills[SKILL_SNEAK].learned - mod)) {
     WAIT_STATE(ch, PULSE_VIOLENCE*2);
-    return;
-   } 
 
-  SET_BIT(ch->affected_by, AFF_SNEAK);
-
-  WAIT_STATE(ch, PULSE_VIOLENCE*2);
+  act("You try to move as silently as possible...",TRUE,ch,0,0,TO_CHAR);
+  if (number(1,101) <= (ch->skills[SKILL_SNEAK].learned - mod))
+      SET_BIT(ch->affected_by, AFF_SNEAK);
 }
 
 int search_object(struct char_data* ch, struct obj_data* obj, int chance);
@@ -928,6 +922,8 @@ void do_appraise(struct char_data* ch, char* arg, int cmd)
 	print_ch(ch, "You'd guess it's value at %d coins.\n\r",
 		 it->cost * 100 / (100 - diff + number(1, -2 * diff)));
     }
+
+    WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
 
@@ -1003,7 +999,7 @@ void do_climb(struct char_data* ch, char* arg, int cmd)
 	do_look(ch, "", 0);
     }
 
-    WAIT_STATE(ch, 12);
+    WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
 class blinded_by_dirt : public affected_type
@@ -1080,7 +1076,7 @@ void do_dirt_throw(struct char_data* ch, char* arg, int cmd)
 	damage(ch, opp, 0, 0, NULL);
     }
 
-    WAIT_STATE(ch, 3);
+    WAIT_STATE(ch, 4);
 }
 
 void do_palm(struct char_data* ch, char* arg, int cmd)
@@ -1128,7 +1124,7 @@ void do_palm(struct char_data* ch, char* arg, int cmd)
 
     get_object(ch, targ, cont, succ);
 
-    WAIT_STATE(ch, 12);
+    WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
 void do_place(struct char_data* ch, char* arg, int cmd)
@@ -1197,4 +1193,6 @@ void do_place(struct char_data* ch, char* arg, int cmd)
 
     if(!succ)
 	LearnFromMistake(ch, SKILL_SLEIGHT, true);
+
+    WAIT_STATE(ch, PULSE_VIOLENCE);
 }

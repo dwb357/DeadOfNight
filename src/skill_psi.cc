@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/26 04:34:04 $
-*  $Revision: 1.24 $
+*  $Date: 1998/07/16 03:32:22 $
+*  $Revision: 1.25 $
 */
 #include "config.h"
 
@@ -501,6 +501,8 @@ void do_drain_mana(struct char_data *ch, char *argument, int command)
     do_action(target,"",32);
     use_mana(ch, -mana_diff / 2);
   }
+
+  WAIT_STATE(ch, 4);
 }
 
 void do_great_sight(struct char_data *ch, char *argument, int command)
@@ -721,6 +723,8 @@ void do_psi_attack (struct char_data *ch, char *arg, int cmd)
   if(DoPsiSaveCheck(victim))
     dam /= 2;
 
+  WAIT_STATE(ch, 4);
+
   if (!damage(ch, victim, dam, skill, NULL) && dam)
   {
     if (skill==SKILL_THOUGHT_THROW && number(1, 101) < ((GET_MAX_LEVEL(ch) - GET_MAX_LEVEL(victim))/2 + 10) && !IS_IMMORTAL(victim) )
@@ -817,5 +821,7 @@ void do_brainstorm (struct char_data *ch, char *arg, int cmd)
 
     act("Your head reels as intense pain shoots through your mind!",
 	FALSE,ch,0,0,ACT_TO_ZONE);
+
+    WAIT_STATE(ch, 12);
 }
 
