@@ -4063,17 +4063,6 @@ Invisible persons are also considered to be hidden.
 See Also: HIDE
           DETECT INVISIBILITY, TRUE SIGHT, FAERIE FOG
 #
-"IDENTIFY"
-
-  Identify scrolls are extremely useful for discovering the properties
-of an object by typing "recite identify <object>". You can find out
-all the information on the item in question, including damage, tohit,
-value, ac, etc... The Migaard magic shop sells these scrolls or you
-may seek out a mage to aid you.
-
-See Also: RECITE, SCROLLS, SHOPS, INVENTORY
-          KNOWLEDGE
-#
 "INFRAVISION"
 Type:     mage/druid/ranger
 Level:    1/1/1
@@ -5959,6 +5948,17 @@ Syntax:  sing bring
 
   This song immediately takes the bard and those grouped him to the
 bard's recall point.
+#
+"SONG OF LIFE"
+Type:    song
+Class:   bard
+Level:   18
+Syntax:  sing life
+
+  This song allows the bard to notice the presence of all life forms
+around him.
+
+See Also:  SENSE LIFE
 #
 "ABORT"
 Type:    command

@@ -1,24 +1,63 @@
 
 
-			   BARD (12/10/99)
+			   BARD (12/14/99)
 
 
 				 TBD
-1.   Place guildmasters.
-2.   Make sure all instruments are available somewhere OR keep the
-     craft instrument at level 2 instead of level 15.  The level 2
-     song "Off We Go To War" requires a drum.
+
+1.   Place guildmasters (Alicia)
+2.   Make sure all instruments are available somewhere (Alicia)
 3.   juggle
 4.   riddle
-5.   read lips (eliminated)
-6.   harmony (probably eliminated)
-7.   return
-8.   song of life
-9.   gift of the bard
-10.  dancing song
+5.   dancing song
+6.   Go through db and mark appropriate items !BARD.
+
+
+
+			  SKILL PROGRESSION
+
+[ 1]   off to war		buff (AC, HND)
+[ 1]   play			basic skill
+[ 1]   sing			basic skill
+[ 1]   tune			basic skill
+[ 3]   sugar plum		utility
+[ 5]   wail of the banshee	fear
+[ 7]   wabbit			damage (Ld7)
+[ 9]   sandman			sleep
+[11]   steal			income
+[13]   angel			healing
+[15]   dodge			combat
+[17]   hi ho			refresh
+[19]   instrument		basic skill
+[21]  *juggle			income
+[23]  *riddle			stun
+[25]   gift of the bard		buff
+[27]   masquerade		invisibility
+[29]   erik the awful		buff (berserk)
+[31]   acappella		basic skill
+[33]   pick lock		utility
+[35]   swindle			income
+[37]   lore			utility
+[39]  *dancing			stun (w/MOVE drain)
+[41]   search			utility
+[43]   track			utility
+[45]   lumberjack		debuff (-dex, -speed)
+[47]   throw			combat
+[49]   judas			charm
+[51]   life			buff (sense life)
+[53]   taunt			rescue
+[55]   trip			combat
+[57]   dance			combat
+[59]   home			recall
+[61]   silence			debuff (no casting)
+[63]   disarm			combat
+[65]   drink			heroes feast
+[67]   brain damage		damage (Ld15)
+
 
 
 			      STATISTICS
+
   In order of priority, these are: INT, DEX, WIS, CON, STR.
   Bards have attacks similar to to clerics, ranging from 1 to 3
 attacks per round.
@@ -26,21 +65,15 @@ attacks per round.
   Bards mana will advance as per clerics.
 
 
+
                                COMMANDS
+
 Abort
-Ends any currently running song
+  Ends any currently running song
 
 
 
 				SKILLS
-
-
-  Bards have the following existing skills:
-        Throw    11
-        Track
-        Disarm   22
-        Dodge    10
-
 
 Sing
 Level 1
@@ -297,9 +330,9 @@ Syntax: sing erik
 cost for the group members. Bard does not berserk.
 
 
-Song of Life -- TBD
-Level 9
-Cost: 10 mana
+Song of Life
+Level 18
+Cost: 20 mana
 Duration: Level hours
 Syntax: Sing life
 

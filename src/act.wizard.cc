@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:56:18 $
-*  $Revision: 1.164 $
+*  $Date: 1999/12/13 23:59:41 $
+*  $Revision: 1.165.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1423,10 +1423,17 @@ void do_stat(COMMAND_ARGS)
 		}
 		if(aff->duration())
 		{
-		    sb.printf("     Expires in %ld %s\n\r", 
-			      aff->duration(),
-			      ((spell && spell->type() == SPELL_TYPE_SONG)
-			       ? "pulses" : "hours"));
+		    if(spell && spell->type() == SPELL_TYPE_SONG)
+		    {
+			sb.printf("     Expires in %ld pulses\n\r", 
+				  aff->when() - pulse);
+		    }
+		    else
+		    {
+			sb.printf("     Expires in %ld hours\n\r", 
+				  aff->duration());
+		    }
+
 		}
 		for(i = 0 ; i < aff->count() ; ++i)
 		{

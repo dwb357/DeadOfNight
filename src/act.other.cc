@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:56:18 $
-*  $Revision: 1.70 $
+*  $Date: 1999/12/17 02:25:17 $
+*  $Revision: 1.71.2.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -938,15 +938,23 @@ void do_recite(COMMAND_ARGS)
 	return;
     }
   
-    if (!HasClass(ch, (CLASS_MAGIC_USER |
+    if(!HasClass(ch, (CLASS_MAGIC_USER |
 		       CLASS_CLERIC |
 		       CLASS_DRUID |
 		       CLASS_PALADIN |
 		       CLASS_PSI |
-		       CLASS_RANGER |
-		       CLASS_SHIFTER)))
+		       CLASS_RANGER)))
     {
-	if (scroll->value[1] != SPELL_WORD_OF_RECALL) {
+	switch(scroll->value[1])
+	{
+	case SPELL_WORD_OF_RECALL:
+	    break;
+
+	case SPELL_IDENTIFY:
+	    if(HasClass(ch, CLASS_BARD))
+		break;
+
+	default:
 	    send_to_char("You can't understand this...\n\r",ch);
 	    return;
 	}

@@ -5,8 +5,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:30 $
-*  $Revision: 1.77.2.1 $
+*  $Date: 1999/12/13 23:58:35 $
+*  $Revision: 1.78.4.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -242,7 +242,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "DANCE",
     "RETURN",						// 220
     "WABBIT",
-    "LIFE",
+    "You feel less observant.",
     "HIHO",
     "SANDMAN",
     "ERIK",						// 225

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/11 20:12:16 $
-*  $Revision: 1.45 $
+*  $Date: 1999/12/15 04:30:38 $
+*  $Revision: 1.46.2.4 $
 */
 #include "config.h"
 
@@ -53,18 +53,18 @@
 #define BARD_SKILL(name, skill, targets, level) \
 REGISTER_SKILL(name, skill, targets, 0, 0, 0, 0, 0, 0, 0, 0, 0, level)
 BARD_SKILL(sing, SKILL_SING, 0, 1);
-BARD_SKILL(play, SKILL_PLAY, 0, 2);
-BARD_SKILL(tune, SKILL_TUNE, 0, 2);
-// BARD_SKILL(juggle, SKILL_JUGGLE, 0, 5);
-BARD_SKILL(swindle, SKILL_SWINDLE, 0, 6);
-// BARD_SKILL(riddle, SKILL_RIDDLE, 0, 12);
-BARD_SKILL(lore, SKILL_LORE, 0, 15);
-BARD_SKILL(instrument, SKILL_INSTRUMENT, 0, 15);
-BARD_SKILL(taunt, SKILL_TAUNT, 0, 18);
+BARD_SKILL(play, SKILL_PLAY, 0, 1);
+BARD_SKILL(tune, SKILL_TUNE, 0, 1);
+// BARD_SKILL(juggle, SKILL_JUGGLE, 0, 23);
+BARD_SKILL(swindle, SKILL_SWINDLE, 0, 35);
+// BARD_SKILL(riddle, SKILL_RIDDLE, 0, 25);
+BARD_SKILL(lore, SKILL_LORE, 0, 37);
+BARD_SKILL(instrument, SKILL_INSTRUMENT, 0, 19);
+BARD_SKILL(taunt, SKILL_TAUNT, 0, 53);
 // BARD_SKILL(harmony, SKILL_HARMONY, 0, 19);
-BARD_SKILL(dance, SKILL_DANCE, 0, 20);
-BARD_SKILL(return, SKILL_RETURN, 0, 25);
-BARD_SKILL(acappella, SKILL_ACAPPELLA, 0, 30);
+BARD_SKILL(dance, SKILL_DANCE, 0, 57);
+//BARD_SKILL(return, SKILL_RETURN, 0, 25);
+BARD_SKILL(acappella, SKILL_ACAPPELLA, 0, 31);
 
 
 // prototypes
@@ -714,7 +714,7 @@ class SPELL_CLASS(sugar_plum) : public SongInfo
 	mob->exp = 0;
     }
 };
-REGISTER_SONG(sugar_plum, 10);
+REGISTER_SONG(sugar_plum, 3);
 
 
 class SPELL_CLASS(lumberjack) : public SongInfo
@@ -736,7 +736,7 @@ class SPELL_CLASS(lumberjack) : public SongInfo
 			APPLY_LAST);
     }
 };
-REGISTER_SONG(lumberjack, 11);
+REGISTER_SONG(lumberjack, 45);
 
 
 class SPELL_CLASS(hiho) : public SongInfo
@@ -765,7 +765,7 @@ class SPELL_CLASS(hiho) : public SongInfo
 	}
     }
 };
-REGISTER_SONG(hiho, 23);
+REGISTER_SONG(hiho, 17);
 
 
 class SPELL_CLASS(sandman) : public SongInfo
@@ -797,7 +797,7 @@ class SPELL_CLASS(sandman) : public SongInfo
 	victim->position=POSITION_SLEEPING;
     }
 };
-REGISTER_SONG(sandman, 5);
+REGISTER_SONG(sandman, 9);
 
 
 class SPELL_CLASS(brain_damage) : public SongInfo
@@ -833,7 +833,7 @@ class SPELL_CLASS(brain_damage) : public SongInfo
 	}
     }
 };
-REGISTER_SONG(brain_damage, 40);
+REGISTER_SONG(brain_damage, 67);
 
 bool can_attack(char_data* ch, char_data* victim)
 {
@@ -941,7 +941,7 @@ class SPELL_CLASS(erik_the_awful) : public SongInfo
 	}
     }
 };
-REGISTER_SONG(erik_the_awful, 8);
+REGISTER_SONG(erik_the_awful, 29);
 
 class judas_affect : public song_affect
 {
@@ -1003,7 +1003,7 @@ class SPELL_CLASS(judas) : public SongInfo
 	StartFight(victim, opp, false, false);
     }
 };
-REGISTER_SONG(judas, 14);
+REGISTER_SONG(judas, 49);
 
 class SPELL_CLASS(drink) : public SongInfo
 {
@@ -1049,7 +1049,7 @@ class SPELL_CLASS(drink) : public SongInfo
 	}
     }
 };
-REGISTER_SONG(drink, 29);
+REGISTER_SONG(drink, 65);
 
 
 class SPELL_CLASS(home) : public SongInfo
@@ -1114,7 +1114,7 @@ class SPELL_CLASS(home) : public SongInfo
 	do_look(victim, "",15);
     }
 };
-REGISTER_SONG(home, 40);
+REGISTER_SONG(home, 59);
 
 
 class SPELL_CLASS(masquerade) : public SongInfo
@@ -1135,7 +1135,7 @@ class SPELL_CLASS(masquerade) : public SongInfo
 			    APPLY_LAST);
     }
 };
-REGISTER_SONG(masquerade, 7);
+REGISTER_SONG(masquerade, 27);
 
 class SPELL_CLASS(angel) : public SongInfo
 {
@@ -1199,7 +1199,7 @@ class SPELL_CLASS(silence) : public SongInfo
 	StartFight(victim, ch, false, false);
     }
 };
-REGISTER_SONG(silence, 21);
+REGISTER_SONG(silence, 61);
 
 
 class SPELL_CLASS(wabbit) : public SongInfo
@@ -1215,10 +1215,10 @@ class SPELL_CLASS(wabbit) : public SongInfo
     virtual void spell(byte level, char_data *ch,
 		       int type, char_data *victim,
 		       obj_data *tar_obj) {
-	damage(ch, victim, dice(level, 3), SONG_BRAIN_DAMAGE, NULL);
+	damage(ch, victim, dice(level, 7), SONG_BRAIN_DAMAGE, NULL);
     }
 };
-REGISTER_SONG(wabbit, 1);
+REGISTER_SONG(wabbit, 7);
 
 
 class SPELL_CLASS(off_to_war) : public SongInfo
@@ -1242,7 +1242,7 @@ class SPELL_CLASS(off_to_war) : public SongInfo
 			APPLY_LAST);
     }
 };
-REGISTER_SONG(off_to_war, 2);
+REGISTER_SONG(off_to_war, 1);
 
 
 class SPELL_CLASS(banshee) : public SongInfo
@@ -1261,7 +1261,52 @@ class SPELL_CLASS(banshee) : public SongInfo
 	spell_fear(level, ch, type, victim, tar_obj);
     }
 };
-REGISTER_SONG(banshee, 4);
+REGISTER_SONG(banshee, 5);
+
+
+class SPELL_CLASS(life) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(life)(void)
+	: SongInfo("life", SONG_LIFE, 20, 
+		   TAR_SELF_ONLY | TAR_DEFAULT_SELF, levels) {
+    }
+
+    virtual void spell(byte level, char_data* ch,
+		       int type, char_data* victim,
+		       obj_data* tar_obj) {
+	add_song_affect(ch,
+			victim,
+			PULSE_PER_MUD_HOUR * (GET_MAX_LEVEL(ch) + 4) / 5,
+			skill,
+			APPLY_NONE, 0, AFF_SENSE_LIFE,
+			APPLY_LAST);
+    }
+};
+REGISTER_SONG(life, 51);
+
+
+class SPELL_CLASS(bless) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(bless)(void)
+	: SongInfo("bless", SONG_BLESS, 30, TAR_AREA, levels) {
+    }
+
+    virtual void spell(byte level, char_data* ch, int type,
+		       char_data* victim, obj_data* tar_obj) {
+	add_song_affect(ch, victim,
+			PULSE_PER_MUD_HOUR * (GET_MAX_LEVEL(ch) + 4) / 5,
+			skill,
+			APPLY_SAVING_SPELL, -(max(1, level/10)), 0,
+			APPLY_LAST);
+    }
+};
+REGISTER_SONG(bless, 25);
 
 
 class instrument : public craft_event
@@ -1359,7 +1404,7 @@ void do_sing(COMMAND_ARGS)
     SongInfo*		song;
     
     // can they actually sing?
-    if(!ch->skills || !ch->skills[SKILL_SING].learned)
+    if(!ch->skills || !ch->skills[SKILL_SING].learned || !IsHumanoid(ch))
     {
 	// if not fall back to the old emote
 	do_action(ch, argument, 129);
