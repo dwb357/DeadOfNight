@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:44 $
-*  $Revision: 1.67 $
+*  $Date: 1998/12/30 00:37:38 $
+*  $Revision: 1.68 $
  */
 
 #include "config.h"
@@ -202,55 +202,7 @@ char_data* parse_mobile(FILE* mob_f, int nr)
 	GETN(lev);
 	GET_LEVEL(mob, WARRIOR_LEVEL_IND) = lev;
 
-	/* lets give these guys some random stats to make things interesting */
-	if(lev<10) 
-	{
-	    mob->abilities.str  = number(9,13);
-	    mob->abilities.intel  = number(9,13);
-	    mob->abilities.wis  = number(9,13);
-	    mob->abilities.dex  = number(9,13);
-	    mob->abilities.con  = number(9,13);
-	}
-	else if(lev<20)
-	{
-	    mob->abilities.str  = number(11,15);
-	    mob->abilities.intel  = number(11,15);
-	    mob->abilities.wis  = number(11,15);
-	    mob->abilities.dex  = number(11,15);
-	    mob->abilities.con  = number(11,15);
-	}
-	else if(lev<30)
-	{
-	    mob->abilities.str  = number(11,21);
-	    mob->abilities.intel  = number(11,21);
-	    mob->abilities.wis  = number(11,21);
-	    mob->abilities.dex  = number(11,21);
-	    mob->abilities.con  = number(11,21);
-	}
-	else if(lev<40)
-	{
-	    mob->abilities.str  = number(11,23);
-	    mob->abilities.intel  = number(11,23);
-	    mob->abilities.wis  = number(11,23);
-	    mob->abilities.dex  = number(11,23);
-	    mob->abilities.con  = number(11,23);
-	}
-	else if(lev<100) 
-	{
-	    mob->abilities.str    = number(20,30);
-	    mob->abilities.intel  = number(20,30);
-	    mob->abilities.wis  = number(20,30);
-	    mob->abilities.dex  = number(20,30);
-	    mob->abilities.con  = number(20,30);
-	}
-	else
-	{
-	    mob->abilities.str    = 30;
-	    mob->abilities.intel  = 30;
-	    mob->abilities.wis  = 30;
-	    mob->abilities.dex  = 30;
-	    mob->abilities.con  = 30;
-	}
+	SetAttributes(mob);
  
 	GETN(mob->hitroll);
 	mob->hitroll = 20 - mob->hitroll;
@@ -1174,6 +1126,61 @@ void char_data::WriteExtra(CTaggedFile& oFile)
 
 void char_data::WriteFields(CTaggedFile& oFile)
 {
+}
+
+void SetAttributes(char_data* mob)
+{
+    int lev = GetMaxLevel(mob);
+
+    /* lets give these guys some random stats to make things interesting */
+    if(lev<10) 
+    {
+	mob->abilities.str  = number(9,13);
+	mob->abilities.intel  = number(9,13);
+	mob->abilities.wis  = number(9,13);
+	mob->abilities.dex  = number(9,13);
+	mob->abilities.con  = number(9,13);
+    }
+    else if(lev<20)
+    {
+	mob->abilities.str  = number(11,15);
+	mob->abilities.intel  = number(11,15);
+	mob->abilities.wis  = number(11,15);
+	mob->abilities.dex  = number(11,15);
+	mob->abilities.con  = number(11,15);
+    }
+    else if(lev<30)
+    {
+	mob->abilities.str  = number(11,21);
+	mob->abilities.intel  = number(11,21);
+	mob->abilities.wis  = number(11,21);
+	mob->abilities.dex  = number(11,21);
+	mob->abilities.con  = number(11,21);
+    }
+    else if(lev<40)
+    {
+	mob->abilities.str  = number(11,23);
+	mob->abilities.intel  = number(11,23);
+	mob->abilities.wis  = number(11,23);
+	mob->abilities.dex  = number(11,23);
+	mob->abilities.con  = number(11,23);
+    }
+    else if(lev<100) 
+    {
+	mob->abilities.str    = number(20,30);
+	mob->abilities.intel  = number(20,30);
+	mob->abilities.wis  = number(20,30);
+	mob->abilities.dex  = number(20,30);
+	mob->abilities.con  = number(20,30);
+    }
+    else
+    {
+	mob->abilities.str    = 30;
+	mob->abilities.intel  = 30;
+	mob->abilities.wis  = 30;
+	mob->abilities.dex  = 30;
+	mob->abilities.con  = 30;
+    }
 }
 
 /*

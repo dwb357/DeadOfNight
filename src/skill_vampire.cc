@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/31 04:38:32 $
-*  $Revision: 1.11 $
+*  $Date: 1999/01/10 03:32:27 $
+*  $Revision: 1.12 $
 */
 #include "config.h"
 
@@ -245,6 +245,8 @@ void do_shapeshift(char_data *ch, char* args, int cmdNo)
 	ss_free(mob->name);
 	mob->name = ss_make(buf);
     }
+
+    SetAttributes(mob);
 
     SET_BIT(mob->mob_act, ACT_ISNPC | ACT_POLYSELF);
 
