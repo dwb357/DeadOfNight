@@ -58,6 +58,21 @@ void eatSpace( const char* src, char* dest ) {
 
 }
 
+DOMElement*	AddTextElement(DOMDocument* document,
+			       DOMNode* parent,
+			       const XMLCh* elementType,
+			       const char* elementText)
+{
+    DOMElement*	element = document->createElement(elementType);
+    DOMText* text = document->createTextNode(XMLTranscode(elementText));
+
+    element->appendChild(text);
+    parent->appendChild(element);
+    parent->appendChild(document->createTextNode(gLF));
+
+    return element;
+}
+
 void SplitKeyWords(DOMElement* entry, 
 		   char* buffer, 
 		   DOMDocument* document)
@@ -86,17 +101,13 @@ void SplitKeyWords(DOMElement* entry,
 	}
 
 	if(*key)
-	{
-	    DOMElement*	keyword = document->createElement(gKeywordElement);
-	    keyword->appendChild(document->createTextNode(XMLTranscode(key)));
-
-	    entry->appendChild(keyword);
-	    entry->appendChild(document->createTextNode(gLF));
-	}
+	    AddTextElement(document, entry, gKeywordElement, key);
     }
 }
 
-void SplitSeeAlso(DOMElement* entry, const std::string& text, DOMDocument* doc)
+void SplitSeeAlso(DOMElement* entry,
+		  const std::string& text,
+		  DOMDocument* document)
 {
     std::string::size_type	begin = 0;
 
@@ -114,13 +125,7 @@ void SplitSeeAlso(DOMElement* entry, const std::string& text, DOMDocument* doc)
 	    word.replace(trunc + 1, std::string::npos, "");
 
 	if(word.size())
-	{
-	    DOMElement*	desc = doc->createElement(gSeeAlsoElement);
-	    desc->appendChild(doc->createTextNode(XMLTranscode(word.c_str())));
-
-	    entry->appendChild(desc);
-	    entry->appendChild(doc->createTextNode(gLF));
-	}
+	    AddTextElement(document, entry, gSeeAlsoElement, word.c_str());
 
 	if(end != std::string::npos)
 	    begin = end + 1;
@@ -154,8 +159,6 @@ DOMElement*	BuildDOMEntry(FILE* fp, DOMDocument* document)
 	std::string	text = "";
 	std::string	see_also = "";
 	std::string     syntax = "";
-
-	std::string     tbuf = "";
 	char sbuf[512];
 	int inSyntax=0;
 	unsigned int i,t;
@@ -168,75 +171,39 @@ DOMElement*	BuildDOMEntry(FILE* fp, DOMDocument* document)
 	    if(!strncmp(buffer, "Syntax:", 7 )) {
 	      inSyntax=1;
 	      eatSpace(buffer+7,sbuf);
-	      tbuf = sbuf;
-	      DOMElement*	tgSE = document->createElement(gSyntaxElement);
-	      tgSE->appendChild(document->createTextNode(XMLTranscode(tbuf)));
-	      entry->appendChild(tgSE);
-	      entry->appendChild(document->createTextNode(gLF));
+	      AddTextElement(document, entry, gSyntaxElement, sbuf);
 	    } else if(!strncmp(buffer,"Mana:",5)){
 	      inSyntax=0;
 	      eatSpace(buffer+5,sbuf);
-	      tbuf = sbuf;
-	      DOMElement*	tgME = document->createElement(gManaElement);
-	      tgME->appendChild(document->createTextNode(XMLTranscode(tbuf)));
-	      entry->appendChild(tgME);
-	      entry->appendChild(document->createTextNode(gLF));
+	      AddTextElement(document, entry, gManaElement, sbuf);
 	    } else if(!strncmp(buffer,"Move:",5)){
 	      inSyntax=0;
 	      eatSpace(buffer+5,sbuf);
-	      tbuf = sbuf;
-	      DOMElement*	tgMoE = document->createElement(gMoveElement);
-	      tgMoE->appendChild(document->createTextNode(XMLTranscode(tbuf)));
-	      entry->appendChild(tgMoE);
-	      entry->appendChild(document->createTextNode(gLF));
+	      AddTextElement(document, entry, gMoveElement, sbuf);
 	    } else if(!strncmp(buffer,"Race:",5)){
 	      inSyntax=0;
 	      eatSpace(buffer+5,sbuf);
-	      tbuf = sbuf;
-	      DOMElement*	tgRE = document->createElement(gRaceElement);
-	      tgRE->appendChild(document->createTextNode(XMLTranscode(tbuf)));
-	      entry->appendChild(tgRE);
-	      entry->appendChild(document->createTextNode(gLF));
+	      AddTextElement(document, entry, gRaceElement, sbuf);
 	    } else if(!strncmp(buffer,"Type:",5)){
 	      inSyntax=0;
 	      eatSpace(buffer+5,sbuf);
-	      tbuf = sbuf;
-	      DOMElement*	tgTE = document->createElement(gTypeElement);
-	      tgTE->appendChild(document->createTextNode(XMLTranscode(tbuf)));
-	      entry->appendChild(tgTE);
-	      entry->appendChild(document->createTextNode(gLF));
+	      AddTextElement(document, entry, gTypeElement, sbuf);
 	    } else if(!strncmp(buffer,"Duration:",9 )) {
 	      inSyntax=0;
 	      eatSpace(buffer+9,sbuf);
-	      tbuf = sbuf;
-	      DOMElement*	tgDuE = document->createElement(gDurationElement);
-	      tgDuE->appendChild(document->createTextNode(XMLTranscode(tbuf)));
-	      entry->appendChild(tgDuE);
-	      entry->appendChild(document->createTextNode(gLF));
+	      AddTextElement(document, entry, gDurationElement, sbuf);
 	    } else if(!strncmp(buffer,"Damage:",7)) {
 	      inSyntax=0;
 	      eatSpace(buffer+7,sbuf);
-	      tbuf = sbuf;
-	      DOMElement*	tgDaE = document->createElement(gDamageElement);
-	      tgDaE->appendChild(document->createTextNode(XMLTranscode(tbuf)));
-	      entry->appendChild(tgDaE);
-	      entry->appendChild(document->createTextNode(gLF));
+	      AddTextElement(document, entry, gDamageElement, sbuf);
 	    } else if(!strncmp(buffer,"Level:",6)) {
 	      inSyntax=0;
 	      eatSpace(buffer+6,sbuf);
-	      tbuf = sbuf;
-	      DOMElement*	tgLE = document->createElement(gLvlElement);
-	      tgLE->appendChild(document->createTextNode(XMLTranscode(tbuf)));
-	      entry->appendChild(tgLE);
-	      entry->appendChild(document->createTextNode(gLF));
+	      AddTextElement(document, entry, gLvlElement, sbuf);
 	    } else if(!strncmp(buffer,"Class:",6)) {
 	      inSyntax=0;
 	      eatSpace(buffer+6,sbuf);
-	      tbuf = sbuf;
-	      DOMElement*	tgCE = document->createElement(gClssElement);
-	      tgCE->appendChild(document->createTextNode(XMLTranscode(tbuf)));
-	      entry->appendChild(tgCE);
-	      entry->appendChild(document->createTextNode(gLF));
+	      AddTextElement(document, entry, gClssElement, sbuf);
 	    } else if(!strncmp(buffer, "See Also:", 9)) {
 	      inSyntax=0;
 	      if( see_also.size() )
@@ -254,11 +221,7 @@ DOMElement*	BuildDOMEntry(FILE* fp, DOMDocument* document)
 		text += buffer;
 	      } else {
 		eatSpace(buffer,sbuf);
-		tbuf = sbuf;
-		DOMElement*	tgSE = document->createElement(gSyntaxElement);
-		tgSE->appendChild(document->createTextNode(XMLTranscode(tbuf)));
-		entry->appendChild(tgSE);
-		entry->appendChild(document->createTextNode(gLF));
+		AddTextElement(document, entry, gSyntaxElement, sbuf);
 	      }
 	    } else if(see_also.size()) {
 		see_also += ',';
@@ -267,13 +230,7 @@ DOMElement*	BuildDOMEntry(FILE* fp, DOMDocument* document)
 		text += buffer;
 	}
 
-	{
-	    DOMElement*	desc = document->createElement(gDescElement);
-	    desc->appendChild(document->createTextNode(XMLTranscode(text)));
-
-	    entry->appendChild(desc);
-	    entry->appendChild(document->createTextNode(gLF));
-	}
+	AddTextElement(document, entry, gDescElement, text.c_str());
 
 	if(see_also.size())
 	    SplitSeeAlso(entry, see_also, document);
