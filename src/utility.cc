@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1997/12/19 20:50:36 $						  *
-*  $Revision: 1.83 $							  *
+*  $Date: 1998/01/10 06:06:38 $						  *
+*  $Revision: 1.84 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2406,9 +2406,3 @@ int underwater(struct char_data *ch)
 	return (FALSE);
     }
 }
-
-int default_ac(char_data* ch)
-{
-    return 200 + dex_app[GET_DEX(ch)].defensive;
-}
-

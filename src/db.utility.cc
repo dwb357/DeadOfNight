@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/02 02:00:33 $
-*  $Revision: 1.16 $
+*  $Date: 1998/01/07 04:40:41 $
+*  $Revision: 1.17 $
 */
 
 #include "config.h"
@@ -19,6 +19,7 @@
 #include "multiclass.h"
 #include "util_mem.h"
 #include "utils.h"
+#include "constants.h"
 
 /* generate index table for object or monster file */
 struct index_data *generate_indices(FILE *fl, int *top, const char* type)
@@ -232,3 +233,7 @@ int IsLevelOk(struct char_data* ch, struct obj_data* obj)
     return 1;
 }  
 
+int default_ac(char_data* ch)
+{
+    return 200 + dex_app[GET_DEX(ch)].defensive;
+}

@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:51 $
-*  $Revision: 1.31 $
+*  $Date: 1997/12/10 04:11:27 $
+*  $Revision: 1.32 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -367,6 +367,8 @@ void cancel_mobile_activity(struct char_data* mobile);
 void queue_teleports(room_data* rp, char_data* ch);
 
 int is_empty(int zone_nr);
+
+int default_ac(char_data* ch);
 
 SpecialProc*	ProcInList(SpecialProc* head, void* proc);
 
