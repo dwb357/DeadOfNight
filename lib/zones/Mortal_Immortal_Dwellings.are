@@ -581,7 +581,7 @@ a board~
 A board labeled "Imm/Builders" is on the wall.
 ~
 ~
--1 0 1 0
+24 0 1 0
 0 0 0 0
 1000 0 0
 P
@@ -670,7 +670,7 @@ a board~
 A board labeled "Builders Exchange" is on the wall.
 ~
 ~
--1 0 1 0
+24 0 1 0
 0 0 0 0
 1000 0 0
 P
@@ -701,7 +701,7 @@ a immortal questing board~
 A board labeled "Imm Quest" is on the wall.
 ~
 ~
--1 0 1 0
+24 0 1 0
 0 0 0 0
 1000 0 0
 P
