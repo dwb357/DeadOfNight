@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:48 $
-*  $Revision: 1.25 $
+*  $Date: 1997/12/09 04:20:51 $
+*  $Revision: 1.26 $
  */
 
 #include "system.h"
@@ -140,7 +140,7 @@ int lawful		= 0;
 /*
  * check for memory leaks when we shut it all down
  */
-int CHECK_MEMORY_LEAKS	= 0;
+int CHECK_MEMORY_LEAKS	= 1;
 
 /*
  * maximum objects to allow in save file

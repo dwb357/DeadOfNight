@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/12/11 04:06:40 $
-*  $Revision: 1.51 $
+*  $Date: 1997/12/19 20:46:54 $
+*  $Revision: 1.52 $
 **************************************************************************/
 
 #include "config.h"
@@ -67,7 +67,7 @@ mob_proc_associations[] =
     MAKE_PROC(cleric_guildmasters, interestGM),
     MAKE_PROC(cocoon_proc, interestCommand | interestIdle),
     MAKE_PROC(coldcaster, interestCombat),
-    MAKE_PROC(death_knell, interestInit | interestDeath),
+    MAKE_PROC(death_knell, interestInit | interestDeath | interestDelete),
     MAKE_PROC(delivery_beast, interestIdle),
     MAKE_PROC(delivery_elf, interestIdle),
     MAKE_PROC(druid_guildmasters, interestGM),
@@ -184,7 +184,7 @@ struct room_proc_assoc
 room_proc_associations[] =
 {
     MAKE_PROC(Donation, interestCommand),
-    MAKE_PROC(House, interestCommand | interestInit),
+    MAKE_PROC(House, interestCommand | interestInit | interestDelete),
     MAKE_PROC(bank, interestCommand),
     MAKE_PROC(diablo_gate, interestHuh),
     MAKE_PROC(dump, interestCommand | interestLeft),

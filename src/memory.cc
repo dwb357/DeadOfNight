@@ -1,12 +1,13 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:02 $
-*  $Revision: 1.12 $
+*  $Date: 1998/01/02 02:15:25 $
+*  $Revision: 1.13 $
 */
 
 #include <stdio.h>
 #include <malloc.h>
 #include <stdlib.h>
+#include <features.h>
 
 #include "config.h"
 #include "structs.h"

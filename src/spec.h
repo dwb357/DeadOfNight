@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/11 04:06:39 $
-*  $Revision: 1.32 $
+*  $Date: 1997/12/19 20:46:53 $
+*  $Revision: 1.33 $
 */
 
 /*  structures */
@@ -311,13 +311,17 @@ int special_glue(T* targ, char_data* ch,
 {
     N* obj = (N*) sp->extra;
 
-    if(obj)
-	return obj->handle_occur(targ, ch, type, cmd, arg, sp);
-    else if(type == occurInit)
+    if(type == occurInit)
     {
 	char* args = (char*) arg;
 	sp->extra = (dword) new N(targ, args);
     }
+    else if(type == occurDelete)
+    {
+	delete obj;
+    }
+    else if(obj)
+	return obj->handle_occur(targ, ch, type, cmd, arg, sp);
 
     return false;
 }

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/03 00:10:11 $
-*  $Revision: 1.4 $
+*  $Date: 1997/09/30 01:34:00 $
+*  $Revision: 1.6 $
 */
 
 #include "config.h"
@@ -205,10 +205,14 @@ list_iterator* __iter_new(list_head* list, char* file, int line)
 
 void iter_kill(list_iterator* iter)
 {
-    list_head*	iters = iter->list->iters;
+    list_head*	list = iter->list;
+    list_head*	iters = list->iters;
     
     list_delete(iters, &iter->link);
     FREE(iter);
+
+    if(!iters->first)
+	FREE(list->iters);
 }
 
 list_element* iter_first(list_iterator* iter)

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/12 21:03:15 $
-*  $Revision: 1.11 $
+*  $Date: 1997/12/27 23:31:41 $
+*  $Revision: 1.12 $
 */
 
 #include "config.h"
@@ -109,10 +109,11 @@ Board::~Board(void)
 	FREE(mMsgs[i]);
 	FREE(mHead[i]);
     }
-    FREE(mMsgs);
-    FREE(mHead);
 
-    FREE(mFilename);
+    if(mMsgs)		FREE(mMsgs);
+    if(mHead)		FREE(mHead);
+
+    if(mFilename)	FREE(mFilename);
 
     for(board_iter i = gBoardList.begin() ; i < gBoardList.end() ; ++i)
     {
@@ -485,4 +486,8 @@ void InitBoards(void)
 
 void kill_boards(void)
 {
+    board_iter i;
+
+    while((i = gBoardList.begin()) != gBoardList.end())
+	delete *i;
 }
