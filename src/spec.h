@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/02 05:52:32 $
-*  $Revision: 1.34 $
+*  $Date: 1998/01/21 05:48:40 $
+*  $Revision: 1.35 $
 */
 
 /*  structures */
@@ -292,6 +292,7 @@ public:
 	switch(type)
 	{
 	case occurCommand:	return command(targ, ch, cmd, arg, sp);
+	case occurEnter:	return enter(targ, ch, cmd, arg, sp);
 	}
 
 	return false;
@@ -300,6 +301,13 @@ public:
     virtual bool command(T* targ, char_data* ch,
 			 int cmd, const void* arg,
 			 SpecialProc* sp)
+    {
+	return false;
+    }
+
+    virtual bool enter(T* targ, char_data* ch,
+		       int cmd, const void* arg,
+		       SpecialProc* sp)
     {
 	return false;
     }
