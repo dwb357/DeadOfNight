@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/25 06:54:56 $
-*  $Revision: 1.92 $
+*  $Date: 1998/11/05 01:33:43 $
+*  $Revision: 1.93 $
 */
 
 #include "config.h"
@@ -1003,17 +1003,19 @@ int banana(char_data* targ, char_data *ch,
 {
     if ((cmd >= 1) && (cmd <= 6) &&
 	(GET_POS(ch) == POSITION_STANDING) &&
-	(IS_PC(ch))) {
-	if (!saves_spell(ch, SAVING_PARA, IMM_HOLD)) {
-	    act("$N tries to leave, but slips on a banana and falls.",
-		TRUE, ch, 0, ch, TO_NOTVICT);
-	    act("As you try to leave, you slip on a banana.",
-		TRUE, ch, 0, ch, TO_VICT);
-	    GET_POS(ch) = POSITION_SITTING;
-	    return(TRUE); /* stuck */
-	}
-	return(FALSE);	/* he got away */
+	IS_PC(ch) &&
+	!MOUNTED(ch) &&
+	!saves_spell(ch, SAVING_PARA, IMM_HOLD)) 
+    {
+	act("$N tries to leave, but slips on a banana and falls.",
+	    TRUE, ch, 0, ch, TO_NOTVICT);
+	act("As you try to leave, you slip on a banana.",
+	    TRUE, ch, 0, ch, TO_VICT);
+	GET_POS(ch) = POSITION_SITTING;
+
+	return(TRUE); /* stuck */
     }
+
     return(FALSE);
 }
 
