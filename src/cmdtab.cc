@@ -1,9 +1,9 @@
 /*
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/07/14 02:15:00 $
-*  $Revision: 1.39 $
+*  $Author: dwb $
+*  $Date: 1996/11/16 07:15:31 $
+*  $Revision: 1.40 $
  */
 
 #include "config.h"
@@ -452,7 +452,7 @@ struct command_info cmd_list[] = {
   { "cocoon", 380, WHILE_STANDING, do_cocoon, 1, 0 },
   { "shift", 381, WHILE_STANDING, do_shift, 1, 0 },
   { "drain", 382, WHILE_STANDING | whFighting, do_drain_mana, 1, 0 },
-  { "lgate", 383, WHILE_STANDING | whMounted, do_gateway, 1, 0 },
+  { "lgate", 383, WHILE_STANDING | whMounted, do_gateway, 15, 0 },
   { "hypnotize", 384, WHILE_STANDING | whMounted, do_hypnosis, 1, 0 },
   { "meditate", 385, WHILE_STANDING, do_meditation, 1, 0 },
   { "scry", 386, WHILE_STANDING | whMounted, do_scry, 1, 0 },
