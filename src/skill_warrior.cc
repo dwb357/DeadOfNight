@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/17 07:35:36 $
-*  $Revision: 1.25 $
+*  $Date: 1998/07/19 03:41:04 $
+*  $Revision: 1.26 $
 */
 #include "config.h"
 
@@ -1018,9 +1018,117 @@ void christen_weapon(struct char_data *ch, char* args)
     act("You christen it '$p'.", TRUE, ch, weapon, NULL, TO_CHAR);
 }
 
-void repair_weapon(struct char_data *ch, char* args)
+void repair_weapon(char_data* ch, obj_data* obj)
 {
-    send_to_char("repair don't work yet.\n\r", ch);
+    if(IS_SET(obj->extra_flags, ITEM_PLAYER_MADE))
+    {
+	send_to_char("That can't be repaired.\n\r", ch);
+	return;
+    }
+
+    obj_data* nw = make_object(obj->item_number, REAL);
+    if(!nw)
+    {
+	send_to_char("You've never seen one before.\n\r", ch);
+	return;
+    }
+
+    if(nw->value[2] <= obj->value[2])
+    {
+	send_to_char("It looks fine to you.\n\r", ch);
+	obj->value[2] = nw->value[2];
+	goto done;
+    }
+
+    {
+	int cost = (SCALE_WEAPON_COST(obj->cost) * 2 * 
+		    (nw->value[2] - obj->value[2]) / nw->value[2]);
+	if(cost > GET_GOLD(ch))
+	{
+	    print_ch(ch, "You can't afford %d for materials.\n\r", cost);
+	    goto done;
+	}
+
+	GET_GOLD(ch) -= cost;
+	print_ch(ch, "You pay %d gold for materials.\n\r", cost);
+    }
+
+    act("$N fiddles with $p.", TRUE, ch, obj, NULL, TO_ROOM);
+
+    if(number(1, 100) < ch->skills[SKILL_REPAIR].learned)
+    {
+	act("You fix $p.", TRUE, ch, obj, NULL, TO_CHAR);
+	obj->value[2] = nw->value[2];
+    }
+    else
+    {
+	act("You damage $p.", TRUE, ch, obj, NULL, TO_CHAR);
+	obj->value[2] = number(1, min(nw->value[2] / 2, 1));
+    }
+
+ done:
+    if(nw)
+	extract_obj(nw);
+}
+
+void repair_armor(char_data* ch, obj_data* obj)
+{
+    if(obj->value[1] >= obj->value[0])
+    {
+	send_to_char("It looks just fine to you.\n\r", ch);
+	return;
+    }
+
+    int cost = 2 * obj->cost * (obj->value[1] - obj->value[0]) / obj->value[1];
+    
+    if(cost > GET_GOLD(ch))
+    {
+	print_ch(ch,"You can't afford the %d gold for materials.\n\r", cost);
+	return;
+    }
+
+    GET_GOLD(ch) -= cost;
+
+    print_ch(ch, "You spend %d gold on materials.\n\r", ch);
+
+    act("$N fiddles with $p.", TRUE, ch, obj, NULL, TO_ROOM);
+
+    if(number(1, 100) < ch->skills[SKILL_REPAIR].learned)
+    {
+	act("You fix $p.", TRUE, ch, obj, NULL, TO_CHAR);
+	obj->value[0] = obj->value[1];
+    }
+    else
+    {
+	act("You damage $p.", TRUE, ch, obj, NULL, TO_CHAR);
+	obj->value[0] = number(1, min(obj->value[1] / 2, 1));
+    }
+}
+ 
+void warrior_repair(struct char_data *ch, char* args)
+{
+    char buf[MAX_INPUT_LENGTH];
+    args = one_argument(args, buf);
+    if(!*buf)
+    {
+	send_to_char("Repair what?\n\r", ch);
+	return;
+    }
+
+    obj_data* obj = get_obj_vis_accessible(ch, buf);
+    if(!obj)
+    {
+	send_to_char("You can't find anything like that.\n\r", ch);
+	return;
+    }
+    
+    switch(obj->type_flag)
+    {
+    case ITEM_WEAPON:	repair_weapon(ch, obj);		break;
+    case ITEM_ARMOR:	repair_armor(ch, obj);		break;
+    default:
+	send_to_char("You haven't a clue how to fix it.\n\r", ch);
+    }
 }
 
 int forge(struct room_data* rp, struct char_data *ch,
@@ -1039,7 +1147,7 @@ int forge(struct room_data* rp, struct char_data *ch,
     else if(!strcmp(buf, "christen"))
 	christen_weapon(ch, args);
     else if(!strcmp(buf, "repair"))
-	repair_weapon(ch, args);
+	warrior_repair(ch, args);
     else
 	return false;
 
