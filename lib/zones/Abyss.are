@@ -2267,7 +2267,7 @@ M 0 5504 8 5571            ; a Black Slayer
 M 0 5504 8 5571            ; a Black Slayer
 M 0 5504 8 5571            ; a Black Slayer
 E 1 5500 0 17		; a bag
-P 1 5514 0 5500		; the Shadowshiv
+P 1 5514 10 5500		; the Shadowshiv
 M 0 5504 8 5571            ; a Black Slayer
 M 0 5504 8 5571            ; a Black Slayer
 M 0 5504 8 5571            ; a Black Slayer

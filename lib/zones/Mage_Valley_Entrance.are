@@ -2449,7 +2449,7 @@ M 0 2070 3 2106    ; the cave fisher
 M 0 2070 3 2106    ; the cave fisher
 X 0 2070 2106
 O 0 2070 0 2106		; fist
-P 1 2071 0 2070		; sapphire ring
+P 1 2071 30 2070	; sapphire ring
 M 0 2078 7 2107    ; cave troll
 M 0 2073 1 2110    ; the cave wight
 M 0 2078 7 2130    ; cave troll
