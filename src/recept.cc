@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/05/20 19:22:34 $
-*  $Revision: 1.61 $
+*  $Date: 2001/05/21 06:38:37 $
+*  $Revision: 1.62 $
 */
 
 #include "config.h"
@@ -762,7 +762,8 @@ public:
 	    if(!IS_SET(ch->delete_flag, HOUSED))
 		SET_BIT(ch->delete_flag, HOUSED);
 
-	    ch->hometown = ch->in_room;
+	    if(!IS_GOD(ch))
+		ch->hometown = ch->in_room;
 		
 	    if(SaveChar(targ, ch, ch->in_room, FALSE))
 		return TRUE;
