@@ -1,9 +1,9 @@
 /*
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/04/25 18:53:43 $
-*  $Revision: 1.38 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.39 $
  */
 
 #include "config.h"
@@ -595,7 +595,7 @@ public:
 		   IS_AFFECTED(ch, AFF_FLYING)) /* flyers don't drift */
 		    continue;
 
-	    for(c = ch ; c ; c = RIDDEN(c))
+	    for(c = ch ; c ; c = FindChar(RIDDEN(c)))
 	    {
 		if(c->fighting) /* stop combat */
 		    stop_fighting(c);

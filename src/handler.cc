@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/10/07 08:59:59 $
-*  $Revision: 1.66 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.67 $
  ************************************************************************* */
 
 #include "config.h"
@@ -567,10 +567,10 @@ void extract_char(struct char_data *ch)
     stop_charging(ch);
     
     if (MOUNTED(ch))
-	Dismount(ch, MOUNTED(ch), POSITION_STANDING);    
+	Dismount(ch, POSITION_STANDING);    
 
     if (RIDDEN(ch))
-	Dismount(RIDDEN(ch), ch, POSITION_STANDING);
+	ThrowRider(ch, POSITION_STANDING);
 
     /* pull the char from the list */
     char_from_world(ch);

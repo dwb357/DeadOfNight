@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/10/01 10:46:58 $
-*  $Revision: 1.52 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.53 $
 */
 #include "config.h"
 
@@ -690,7 +690,7 @@ void do_charge(COMMAND_ARGS)
 		TRUE, ch, NULL, NULL, TO_ROOM);
 	    send_to_char("You are dismounted in your charge.\n\r", ch);
 
-	    Dismount(ch, ch->mounted_on, POSITION_SITTING);
+	    Dismount(ch, POSITION_SITTING);
 	    WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 	    return;
 	}

@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.81 $
+*  $Date: 2001/12/10 06:28:09 $
+*  $Revision: 1.82 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -483,8 +483,8 @@ public:
 
     CHARACTER	binding;	/* binding shapeshifter */
     CHARACTER	binded_by;	/* bound */
-    char_data*	ridden_by;
-    char_data*	mounted_on;
+    CHARACTER	ridden_by;
+    CHARACTER	mounted_on;
 
     uqword god_cmds;		/* Bitvector of god commands               */
     

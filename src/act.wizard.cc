@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.179 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/12 01:25:57 $
+*  $Revision: 1.180 $
 ************************************************************************* */
 
 #include "config.h"
@@ -956,10 +956,10 @@ void do_goto(COMMAND_ARGS)
 	stop_fighting(ch);
 
     if(MOUNTED(ch))
-	Dismount(ch, MOUNTED(ch), POSITION_STANDING);
+	Dismount(ch, POSITION_STANDING);
 
     if(RIDDEN(ch))
-	Dismount(RIDDEN(ch), ch, POSITION_STANDING);
+	ThrowRider(ch, POSITION_STANDING);
     
     char_from_room(ch);
     char_to_room(ch, location);

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2001/12/03 20:42:58 $						  *
-*  $Revision: 1.163 $							  *
+*  $Author: smith $							  *
+*  $Date: 2001/12/09 14:23:28 $						  *
+*  $Revision: 1.164 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -861,7 +861,7 @@ char in_group (char_data *ch1, char_data *ch2)
 	&& (ch1->master == ch2->master))
 	return(1);
   
-    if (MOUNTED(ch1) == ch2 || RIDDEN(ch1) == ch2)
+    if (MOUNTED(ch1) == ch2->Ident() || RIDDEN(ch1) == ch2->Ident())
 	return(1);
 
     return(0);

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.68 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:23 $
+*  $Revision: 1.69 $
  ************************************************************************* */
 
 #include "config.h"
@@ -66,14 +66,14 @@ int ValidMove(char_data *ch, int cmd)
 	    send_to_char("You pull free from the sticky webbing!\n\r", ch);
 	}
     }
-
-    if (MOUNTED(ch)) {
-	if (GET_POS(MOUNTED(ch)) < POSITION_STANDING) {
+    char_data* horse;
+    if ( (horse = FindChar(MOUNTED(ch)))) {
+	if (GET_POS(horse) < POSITION_STANDING) {
 	    send_to_char("Your mount must be standing.\n\r", ch);
 	    return(FALSE);
 	}
-	if (ch->in_room != MOUNTED(ch)->in_room) {
-	    Dismount(ch, MOUNTED(ch), POSITION_STANDING);
+	if (ch->in_room != horse->in_room) {
+	    Dismount(ch, POSITION_STANDING);
 	}
     }
 
@@ -223,7 +223,7 @@ int RawMove(char_data *ch, int dir)
 	if((from_here->sector_type == SECT_WATER_NOSWIM) || 
 	   (to_here->sector_type == SECT_WATER_NOSWIM))
 	{
-	    if((mount = MOUNTED(ch)) != 0)
+	    if((mount = FindChar(MOUNTED(ch))) != 0)
 	    {
 		if(!IS_AFFECTED(mount, AFF_FLYING))
 		{
@@ -268,7 +268,7 @@ int RawMove(char_data *ch, int dir)
 	*/
 	if ((from_here->sector_type == SECT_AIR) || 
 	    (to_here->sector_type == SECT_AIR)) {
-	    if((mount = MOUNTED(ch)) != 0)
+	    if((mount = FindChar(MOUNTED(ch))) != 0)
 	    {
 		if(!IS_AFFECTED(mount, AFF_FLYING))
 		{
@@ -296,7 +296,7 @@ int RawMove(char_data *ch, int dir)
 		return(FALSE);
 	    }
 
-	    if ((mount = MOUNTED(ch)) &&
+	    if ((mount = FindChar(MOUNTED(ch))) &&
 		!IS_AFFECTED(mount, AFF_WATERBREATH))
 	    {
 		send_to_char("Your mount would need gills to go there!\n\r",
@@ -328,21 +328,22 @@ int RawMove(char_data *ch, int dir)
     if (IS_SET(ch->mob_act, ACT_LIQUID))
         need_movement*=15; /* very expensive to move in this form */
 
-    if (!MOUNTED(ch)) {
+    mount = FindChar(MOUNTED(ch));
+    if (!mount) {
 	if (GET_MOVE(ch)<need_movement) {
 	    send_to_char("You are too exhausted.\n\r",ch);
 	    return(FALSE);
 	}
     } else {
-	if (GET_MOVE(MOUNTED(ch))<need_movement) {
+	if (GET_MOVE(mount)<need_movement) {
 	    send_to_char("Your mount is too exhausted.\n\r", ch);
 	    return(FALSE);
 	}
     }
  
     if (!IS_IMMORTAL(ch)) {
-	if (MOUNTED(ch)) {
-	    use_move(MOUNTED(ch), need_movement);
+	if ((mount)) {
+	    use_move(mount, need_movement);
 	} else {
 	    use_move(ch, need_movement);
 	}
@@ -351,11 +352,11 @@ int RawMove(char_data *ch, int dir)
     /*
      *  nail the unlucky with traps.
      */
-    if (!MOUNTED(ch)) {
+    if (!mount) {
 	if (CheckForMoveTrap(ch, dir))
 	    return(FALSE);
     } else {
-	if (CheckForMoveTrap(MOUNTED(ch), dir))
+	if (CheckForMoveTrap(mount, dir))
 	    return(FALSE);
     }
 
@@ -364,11 +365,11 @@ int RawMove(char_data *ch, int dir)
         send_to_char("You seep through the cracks and crevices...\n\r", ch);
     }
 
-    if (MOUNTED(ch)) {  
+    if ((mount)) {  
 	char_from_room(ch);
 	char_to_room(ch, new_r);
-	char_from_room(MOUNTED(ch));
-	char_to_room(MOUNTED(ch), new_r);
+	char_from_room(mount);
+	char_to_room(mount, new_r);
     } else {
 	char_from_room(ch);
 	char_to_room(ch, new_r);
@@ -507,14 +508,14 @@ void DisplayGroupMove(char_data *ch, int dir, int was_in, int total)
 
 void do_move(COMMAND_ARGS)
 {
-  
-  if (RIDDEN(ch)) {
-    if (RideCheck(RIDDEN(ch), 0)) {
-      do_move(RIDDEN(ch), argument, cmd);
+  char_data* tmp;
+  if ((tmp = FindChar(RIDDEN(ch)))) {
+    if (RideCheck(tmp, 0)) {
+      do_move(tmp, argument, cmd);
       return;
     } else {
-      FallOffMount(RIDDEN(ch), ch);
-      Dismount(RIDDEN(ch), ch, POSITION_SITTING);
+      FallOffMount(tmp, ch);
+      ThrowRider(ch, POSITION_SITTING);
     }
   }
   
@@ -589,7 +590,7 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total)
 	return;
     }
 
-    if((mount = MOUNTED(ch)) != NULL)
+    if((mount = FindChar(MOUNTED(ch))) != NULL)
     {
 	snprintf(buf[0], sizeof(buf[0]), "Someone leaves %s, riding on someone.\n\r", 
 		dirs[dir]);
@@ -623,7 +624,7 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total)
 	}
     END;
   
-    if((mount = MOUNTED(ch)) != NULL)
+    if((mount = FindChar(MOUNTED(ch))) != NULL)
     {
 	snprintf(buf[0], sizeof(buf[0]), "Someone arrives %s, riding on someone.\n\r", 
 		dir_from[dir]);

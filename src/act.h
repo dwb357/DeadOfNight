@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/09/07 11:51:56 $
-*  $Revision: 1.48 $
+*  $Date: 2001/11/25 07:06:22 $
+*  $Revision: 1.49 $
 */
 
 #include "structs.h"
@@ -308,7 +308,8 @@ ADD_COMMAND(zreset);
 
 
 int clearpath(char_data* ch, int room, int direc);
-void Dismount(char_data* ch, char_data* h, int pos);
+void Dismount(char_data* rider, int pos);
+void ThrowRider(char_data* horse, int pos);
 
 void DisplayOneMove(char_data* ch, int dir, int was_in);
 void DisplayGroupMove(char_data* ch, int dir, int was_in, int total);

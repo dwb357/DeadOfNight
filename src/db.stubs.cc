@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/11/24 15:55:32 $
-*  $Revision: 1.41 $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.42 $
 */
 
 #include "config.h"
@@ -160,11 +160,12 @@ void die_follower(struct char_data* ch)
 {
 }
 
-void Dismount(struct char_data* ch, struct char_data*h, int pos)
+void Dismount(struct char_data* ch, int pos)
 {
-    MOUNTED(ch) = 0;
-    RIDDEN(h) = 0;
-    SET_POS(ch, pos);
+}    
+
+void ThrowRider(struct char_data* ch, int pos)
+{
 }    
 
 struct char_data* pop_character(struct char_data* ch)

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/11/24 07:01:07 $
-*  $Revision: 1.95 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.96 $
 */
 
 #include "config.h"
@@ -166,11 +166,11 @@ void command_interpreter(char_data *ch, char *argument, int expand)
 	send_to_char("You can't do anything, you are frozen from head to toe!\n\r",ch);
 	return;
     }
- 
-    if (MOUNTED(ch)) 
+    char_data* mount;
+    if ((mount = FindChar(MOUNTED(ch)))) 
     {
-	if (ch->in_room != MOUNTED(ch)->in_room)
-	    Dismount(ch, MOUNTED(ch), POSITION_STANDING);
+	if (ch->in_room != mount->in_room)
+	    Dismount(ch, POSITION_STANDING);
     }
 
     /* Find first non blank */

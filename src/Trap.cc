@@ -2,9 +2,9 @@
   Various utilities for handling traps
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/01/14 18:49:09 $
-*  $Revision: 1.19 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:23 $
+*  $Revision: 1.20 $
 */
 
 #include "config.h"
@@ -329,13 +329,13 @@ void do_death_trap(char_data* v)
 
     print_log("%s hit a death trap: %ld", GET_NAME(v), v->in_room);
 
-    if((tmp = v->mounted_on) != 0)
+    if((tmp = FindChar(v->mounted_on)) != 0)
     {
 	v->mounted_on = 0;
 	tmp->ridden_by = 0;
 	do_death_trap(tmp);
     }
-    if((tmp = v->ridden_by) != 0)
+    if((tmp = FindChar(v->ridden_by)) != 0)
     {
 	v->ridden_by = 0;
 	tmp->mounted_on = 0;

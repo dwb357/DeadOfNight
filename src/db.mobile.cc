@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.79 $
+*  $Date: 2001/12/10 06:28:09 $
+*  $Revision: 1.80 $
  */
 
 #include "config.h"
@@ -797,8 +797,8 @@ void char_data::clear(void)
     
     binding = 0;
     binded_by = 0;
-    ridden_by = NULL;
-    mounted_on = NULL;
+    ridden_by = 0;
+    mounted_on = 0;
 
     god_cmds = 0;
     

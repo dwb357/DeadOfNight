@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/11/24 06:52:50 $
-*  $Revision: 1.48 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.49 $
 */
 #include "config.h"
 
@@ -155,9 +155,9 @@ void do_retreat(COMMAND_ARGS)
     act("$n makes a strategic retreat...",TRUE,ch,0,0,TO_ROOM);
 
     was_room = ch->in_room;
-  
-    if (RIDDEN(ch))
-	did = MoveOne(RIDDEN(ch), dir);
+    char_data* rider;
+    if ((rider = FindChar(RIDDEN(ch))))
+	did = MoveOne(rider, dir);
     else
 	did = MoveOne(ch, dir);
 

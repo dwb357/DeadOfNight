@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.77 $
+*  $Date: 2001/12/10 07:09:46 $
+*  $Revision: 1.78 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1082,11 +1082,30 @@ void do_use(COMMAND_ARGS)
     send_to_char("Use is normally only for wand's and staff's.\n\r", ch);
 }
 
-void Dismount(char_data *ch, char_data *h, int pos)
+void Dismount(char_data *rider, int pos)
 {
-    MOUNTED(ch) = 0;
-    RIDDEN(h) = 0;
-    SET_POS(ch, pos);
+    char_data* horse = FindChar(MOUNTED(rider));
+    if (!horse) {
+        print_log("Dismount called on %s, with no valid mount",GET_NAME(rider));
+        MOUNTED(rider) = 0;
+        return;
+    }
+    MOUNTED(rider) = 0;
+    RIDDEN(horse) = 0;
+    SET_POS(rider, pos);
+}
+
+void ThrowRider(char_data *horse, int pos)
+{
+    char_data* rider = FindChar(RIDDEN(horse));
+    if (!rider) {
+        print_log("ThrowRider called on %s, with no valid rider",GET_NAME(horse));
+        RIDDEN(horse) = 0;
+        return;
+    }
+    MOUNTED(rider) = 0;
+    RIDDEN(horse) = 0;
+    SET_POS(rider, pos);
 }
 
 void do_mount(COMMAND_ARGS)
@@ -1148,8 +1167,8 @@ void do_mount(COMMAND_ARGS)
 		act("You hop on $N's back.", FALSE, ch, 0, horse, TO_CHAR);
 		act("$n hops on $N's back.", FALSE, ch, 0, horse, TO_NOTVICT);
 		act("$n hops on your back!", FALSE, ch, 0, horse, TO_VICT);
-		MOUNTED(ch) = horse;
-		RIDDEN(horse) = ch;
+		MOUNTED(ch) = horse->Ident();
+		RIDDEN(horse) = ch->Ident();
 		REMOVE_BIT(ch->affected_by, AFF_SNEAK);
 	    } else {
 		act("You try to ride $N, but fall on your butt.", 
@@ -1166,7 +1185,7 @@ void do_mount(COMMAND_ARGS)
 	    return;
 	}
     }
-    else if(!(horse = MOUNTED(ch)))
+    else if(!(horse = FindChar(MOUNTED(ch))))
     {
 	send_to_char("You hop off your hobbyhorse with remarkable agility.\n\r",
 		     ch);
@@ -1176,7 +1195,7 @@ void do_mount(COMMAND_ARGS)
 	act("You dismount from $N.", FALSE, ch, 0, horse, TO_CHAR);
 	act("$n dismounts from $N.", FALSE, ch, 0, horse, TO_NOTVICT);
 	act("$n dismounts from you", FALSE, ch, 0, horse, TO_VICT);
-	Dismount(ch, horse, POSITION_STANDING);
+	Dismount(ch, POSITION_STANDING);
 	return;
     }
 }

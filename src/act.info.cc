@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/12/02 10:28:17 $
-*  $Revision: 1.158 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:23 $
+*  $Revision: 1.159 $
  ***************************************************************************/
 
 #include "config.h"
@@ -634,17 +634,17 @@ void show_char_to_char(char_data *i,
 	    act("You see nothing special about $m.", FALSE, i, 0, ch, TO_VICT);
 	}
 
-	if (MOUNTED(i)) 
+        char_data* tmp;
+	if ((tmp = FindChar(MOUNTED(i)))) 
 	{
 	    snprintf(buffer,sizeof(buffer),
-		     "$n is mounted on %s.", PERS(MOUNTED(i), ch));
+		     "$n is mounted on %s.", PERS(tmp, ch));
 	    act(buffer, FALSE, i, 0, ch, TO_VICT);
 	}
-    
-	if (RIDDEN(i)) 
+	if ((tmp = FindChar(RIDDEN(i)))) 
 	{
 	    snprintf(buffer,sizeof(buffer),
-		     "$n is ridden by %s.", PERS(RIDDEN(i), ch));
+		     "$n is ridden by %s.", PERS(tmp, ch));
 	    act(buffer, FALSE, i, 0, ch, TO_VICT);
 	}
 

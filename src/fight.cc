@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/12/10 06:28:09 $
-*  $Revision: 1.253 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/12 01:25:56 $
+*  $Revision: 1.254 $
 */
 
 #include "config.h"
@@ -1552,9 +1552,9 @@ int DamDetailsOk(char_data *ch, char_data *v, int dam, int type)
       return(FALSE);
 
   if(MOUNTED(ch)) {
-    if(MOUNTED(ch) == v) {
+    if(MOUNTED(ch) == v->Ident()) {
       FallOffMount(ch, v);
-      Dismount(ch, MOUNTED(ch), POSITION_SITTING);
+      Dismount(ch, POSITION_SITTING);
     }
   }
 
@@ -1816,18 +1816,18 @@ int DamageTrivia(char_data *ch, char_data *v,
     DamageStuff(v, type, dam);
   
     dam = max(dam,0);
-  
-    if(MOUNTED(v)) {
+    char_data* tmp;
+    if((tmp = FindChar(MOUNTED(v)))) {
 	if(!RideCheck(v, -(dam/2))) {
-	    FallOffMount(v, MOUNTED(v));
+	    FallOffMount(v, tmp);
 	    WAIT_STATE(v, PULSE_VIOLENCE*2);
-	    Dismount(v, MOUNTED(v), POSITION_SITTING);
+	    Dismount(v, POSITION_SITTING);
 	}
-    } else if(RIDDEN(v)) {
-	if(!RideCheck(RIDDEN(v), -dam)) {
-	    FallOffMount(RIDDEN(v), v);
-	    WAIT_STATE(RIDDEN(v), PULSE_VIOLENCE*2);
-	    Dismount(RIDDEN(v), v, POSITION_SITTING);
+    } else if((tmp = FindChar(RIDDEN(v)))) {
+	if(!RideCheck(tmp, -dam)) {
+	    FallOffMount(tmp, v);
+	    WAIT_STATE(tmp, PULSE_VIOLENCE*2);
+	    ThrowRider(v, POSITION_SITTING);
 	}
     }
 
@@ -2054,9 +2054,10 @@ void DamageMessages(char_data *ch, char_data *v, int dam,
 	    /* chance they fall off */
 	    RideCheck(v, -dam/2);
 	}
-	if(RIDDEN(v)) {
+        char_data* rider;
+	if((rider = FindChar(RIDDEN(v)))) {
 	    /* chance the rider falls off */
-	    RideCheck(RIDDEN(v), -dam);
+	    RideCheck(rider, -dam);
 	}
 	break;
     }
@@ -2455,18 +2456,18 @@ int HitCheckDeny(char_data *ch, char_data *victim, int type)
     if(GET_POS(victim) == POSITION_DEAD)
 	return(TRUE);
 #endif
-
-    if(MOUNTED(ch)) {
+    char_data* tmp;
+    if((tmp = FindChar(MOUNTED(ch)))) {
 	if(!RideCheck(ch, -5)) {
-	    FallOffMount(ch, MOUNTED(ch));
-	    Dismount(ch, MOUNTED(ch), POSITION_SITTING);
+	    FallOffMount(ch, tmp);
+	    Dismount(ch, POSITION_SITTING);
 	    return(TRUE);
 	}
     } else {
-	if(RIDDEN(ch)) {
-	    if(!RideCheck(RIDDEN(ch),-10)) {
-		FallOffMount(RIDDEN(ch), ch);
-		Dismount(RIDDEN(ch), ch, POSITION_SITTING);
+	if((tmp = FindChar(RIDDEN(ch)))) {
+	    if(!RideCheck(tmp,-10)) {
+		FallOffMount(tmp, ch);
+		ThrowRider(ch, POSITION_SITTING);
 		return(TRUE);
 	    }
 	}

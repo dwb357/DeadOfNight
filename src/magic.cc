@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/10/07 08:40:45 $
-*  $Revision: 1.151 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.152 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1608,8 +1608,8 @@ void spell_mount(byte level, char_data *ch, int type,
     {
 	send_to_char("You hop on your mount's back.\n\r", ch);
 
-	MOUNTED(ch) = m;
-	RIDDEN(m)   = ch;
+	MOUNTED(ch) = m->Ident();
+	RIDDEN(m)   = ch->Ident();
     }
 
     m->exp = 0;
