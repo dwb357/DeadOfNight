@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:06 $
-*  $Revision: 1.26 $
+*  $Date: 1999/09/25 03:02:25 $
+*  $Revision: 1.27 $
 */
 
 #include "config.h"
@@ -689,6 +689,14 @@ int logic_drain_mana(char_data* ch, char_data* vict)
 			CLASS_RANGER |
 			CLASS_SHIFTER)))
 	need /= 2.;
+
+    // more important if they LIVE on mana...
+    if(HasClass(vict, (CLASS_MAGIC_USER |
+		       CLASS_CLERIC |
+		       CLASS_DRUID  |
+		       CLASS_PSI |
+		       CLASS_SHIFTER)))
+	need *= 2.;
 
     // don't bother if they don't have mana
     if(GET_MANA(vict) < 50)
