@@ -2508,7 +2508,7 @@ G 3     1206     9999
 G 4     1207     9999
 G 5     1208     9999
 M 0     1212     1     1211    The receptionist
-D 0     1211     4     2    Mortals clan hall, up from receptionist
+*D 0     1211     4     2    Mortals clan hall, up from receptionist
 M 0     1213     1     1245    A Captain (selling boats) at Levee
 G 1     1235     9999          Give a raft to the captain
 G 2     1236     9999          Give canoe to Captain
