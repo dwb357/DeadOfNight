@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/07/05 04:29:04 $
-*  $Revision: 1.92 $
+*  $Date: 1997/07/05 04:31:15 $
+*  $Revision: 1.93 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2541,12 +2541,15 @@ void do_levels(struct char_data *ch, char *argument, int cmd)
 	start = GET_MAX_LEVEL(ch);
 	end = start + 20;
     }
-
+    
     if(start < 0 || end < 0)
     {
 	send_to_char("level start end\n\r", ch);
 	return;
     }
+
+    if(start > 200)	start = 200;
+    if(end > 200)	end = 200;
 
     scale = GET_TRUST(ch) ? 1 : MultiScale(ch);
     

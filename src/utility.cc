@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1997/06/25 06:22:07 $						  *
-*  $Revision: 1.77 $							  *
+*  $Date: 1997/06/28 02:01:37 $						  *
+*  $Revision: 1.78 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2184,6 +2184,10 @@ int EXP_TO_LEVEL(struct char_data* ch, int level)
     static int*	cache = 0;
     static int	max_cache = 0;
     
+    if(level > 100)
+	return (max_cache * max_cache * 
+		(-75 + max_cache * (100 + max_cache))) * MultiScale(ch);
+
     if(level >= max_cache)
     {
 	int	max = level + 5;
