@@ -2262,10 +2262,10 @@ S
 #12047
 Foss Path~
   This section of the path is hemmed in on the south by Royal Way and the
-north by Ropemaker's Street.  To the east, you can peer through the
-wrought iron fence and see a lovely landscaped yard in front of a huge
-mansion.  To the west, you can see a wide avenue allowing larger traffic
-more room to turn around.
+north by Ropemaker's Street.  To the east, you can peer through a wrought
+iron gate and see a lovely landscaped yard in front of a huge mansion. 
+To the west, you can see a wide avenue allowing larger traffic more room
+to turn around.
 ~
 0 524288 1
 D3
@@ -2280,6 +2280,11 @@ D0
 ~
 ropemaker's street~
 0 0 12048
+D1
+
+~
+~
+0 0 10846
 S
 #12048
 Ropemaker's Street~
@@ -2296,6 +2301,11 @@ D3
 ~
 ropemaker's street~
 0 0 12037
+D1
+
+~
+~
+0 0 10845
 S
 #12049
 Ginger's House~
@@ -2925,24 +2935,24 @@ S
 12033 1 900 1100 950 1150
 12034 1 700 1100 750 1150
 12035 1 700 1100 750 1150
-12036 1 500 1100 550 1150
-12037 1 500 1300 550 1350
+12036 1 568 1102 618 1152
+12037 1 579 1300 629 1350
 12038 1 700 1300 750 1350
-12039 1 900 1300 950 1350
-12040 1 900 1300 950 1350
+12039 1 885 1297 935 1347
+12040 1 950 1301 1000 1351
 12041 1 1100 1300 1150 1350
 12042 1 1300 1300 1350 1350
-12043 1 1300 1500 1350 1550
-12044 1 1100 1500 1150 1550
-12045 1 1100 1500 1150 1550
-12046 1 900 1500 950 1550
+12043 1 1362 1503 1412 1553
+12044 1 1171 1514 1221 1564
+12045 1 1053 1509 1103 1559
+12046 1 900 1501 950 1551
 12047 1 700 1500 750 1550
-12048 1 500 1500 550 1550
+12048 1 580 1495 630 1545
 12049 1 700 700 750 750
 12050 1 700 900 750 950
-12051 1 1100 1700 1150 1750
+12051 1 1158 1700 1208 1750
 12052 1 1300 1700 1350 1750
-12053 1 1300 1500 1350 1550
+12053 1 1318 1615 1368 1665
 12054 1 1100 1900 1150 1950
 12055 2 1000 2000 1050 2050
 12056 1 500 1300 550 1350

@@ -108,6 +108,28 @@ An eerie chuckle comes from somewhere in the shadows.
 F
 
 ~
+#30905
+maxwell shopkeeper~
+Maxwell~
+A grubby looking individual stands here.
+~
+The shopkeeper looks a bit grubby and constantly has an expression on his
+face that makes you think he is figuring out exactly how much he could
+buy you and your possessions for..... and then how much he could sell
+them on for.
+~
+2 0 -500 A 0
+1 20 20 1d4 1d3
+12000 0
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
 #OBJECTS
 #30900
 board book clan cosa nostra~
@@ -146,6 +168,52 @@ P
 book
 L
 40
+#30903
+scroll recall thin~
+a recall scroll~
+a thin parchment scroll lies here with a small black seal.
+~
+use~
+2 80 1 0
+50 42 0 0
+1 3200 3200
+L
+1
+#30904
+potion heal lcn black~
+a small black potion~
+A small black potion bottle sits here.
+~
+use~
+10 64 1 0
+50 28 0 0
+1 8000 500
+L
+1
+#30905
+potion grey refresh lcn~
+a small grey potion~
+A small grey potion bottle sits here.
+~
+use~
+10 64 1 0
+50 85 0 0
+1 5000 500
+L
+1
+#30906
+fountain bowl lcn~
+a drinking fountain~
+A drinking fountain stands here.
+~
+use~
+12 8 0 0
+0 0 0 0
+0 0 0
+P
+Fountain
+L
+1
 #ROOMS
 #30900
 Above the Assassin's Guild~
@@ -350,8 +418,8 @@ S
 #30912
 The Order of the Cosa Nostra~
 Your own footsteps echo around this large room. To the north lies the
-clan vault, while to the south you smell the familiar scent of money. A
-small note is posted on the eastern wall.
+clan vault, while to the south you smell the familiar scent of money. Off
+to the east, you can see a small counter with someone standing behind it.
 ~
 0 66056 0
 D3
@@ -366,9 +434,10 @@ D2
 ~
 ~
 0 0 30915
-E
-note wall east~
-Rooms east of here are reserved for expansion of the current hall.~
+D1
+~
+~
+0 0 30935
 S
 #30913
 Meeting Room~
@@ -377,7 +446,8 @@ hall. You take your seat at the large table in the center of the room.
 Here, clan business can be discussed in privacy, allowing you to feel
 very relaxed. In fact, you feel more relaxed here than in any other part
 of the hall. However, a large black door lies in the ceiling, and it's
-best not to know what lies on the other side.
+best not to know what lies on the other side.  Off to the south, there is
+a small alcove and the faint sound of running water.
 ~
 0 33288 0
 D0
@@ -392,6 +462,10 @@ D1
 ~
 ~
 3 0 30917
+D2
+~
+~
+0 0 30936
 S
 #30914
 Vault~
@@ -845,6 +919,35 @@ D3
 ~
 0 0 30920
 S
+#30935
+La Cosa Nostra Provisions Store~
+  This small alcove of the hall is blocked off by a large solid wooden
+counter, behind which stands a small grubby looking person. behind him,
+filling multiple shelves and boxes, are a bewildering array of potions,
+scrolls and other trinkets and provisions.
+~
+0 536 0
+D3
+~
+~
+0 0 30912
+S
+#30936
+a Small Water Fountain~
+  This small alcove contains a constantly trickling stream of water that
+flows into a large bowl before draining away.  A small cup hangs from a
+chain for your use if you want something to drink.
+~
+0 520 0
+D0
+~
+~
+0 0 30913
+E
+cup~
+This small tin cup is quite battered but has no holes.
+~
+S
 #LAYOUT
 30900 1 2509 1401 2559 1451
 30901 1 2309 1401 2359 1451
@@ -881,7 +984,39 @@ S
 30932 2 1409 1501 1459 1551
 30933 2 1327 1134 1377 1184
 30934 2 1409 1501 1459 1551
+30935 1 1705 1896 1755 1946
+30936 1 2050 1597 2100 1647
 ~
+#SHOPS
+#30900
+30903
+30904
+30905
+0
+0
+1.4
+0.6
+2
+10
+0
+0
+0
+%s You can't sell what you ain't got.~
+%s I just ain't got it. Come back later.~
+%s Try somebody who cares.~
+%s Sorry, but I jain't got the cash at the moment.~
+%s No cash, no sale. This isn't a bank, you know.~
+%s That'll be %d gold. Payment in full in front~
+%s I suppose I owe you %d gold, then.~
+0
+0
+30905
+0
+30935
+1
+23
+0
+0
 #ZONE
 #30900
 Cosa Nostra~
@@ -910,4 +1045,11 @@ D 0     30909     1     1
 D 0     30910     3     1
 D 0     30913     1     1
 D 0     30917     3     1
+*                      seperator for additional items/mobs added by laerel
+X 0     30906     30936          removes old fountain
+O 0     30906     99     30936    Fountain
+M 0     30905     1     30935    Shop keeper - Maxwell
+G 1     30903     999          recall scroll
+G 2     30904     999          heal potion
+G 3     30905     999          refresh potion
 S
