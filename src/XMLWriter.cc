@@ -7,7 +7,7 @@
 #include <xercesc/framework/StdOutFormatTarget.hpp>
 #include <xercesc/sax/SAXException.hpp>
 #include <xercesc/util/XMLUniDefs.hpp>
-
+#include <unistd.h>
 #include <iostream>
 
 XMLWriter::XMLWriter(void)

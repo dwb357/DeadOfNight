@@ -4,6 +4,7 @@
 #include <xercesc/dom/DOM.hpp>
 #include <xercesc/sax/SAXException.hpp>
 #include <iostream>
+#include <unistd.h>
 
 #include "XMLTranscode.h"
 
