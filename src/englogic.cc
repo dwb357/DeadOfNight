@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/10 05:50:13 $
-*  $Revision: 1.21 $
+*  $Date: 1998/12/20 04:10:39 $
+*  $Revision: 1.22 $
 */
 
 #include "config.h"
@@ -424,6 +424,15 @@ int logic_faerie_fire(char_data *ch, char_data *vict)
    return (logic_saves(vict, SAVING_SPELL, 0));
 }
 
+bool travel_logic(char_data* ch, char_data* vict)
+{
+    room_data* rp = 0;
+
+    return (travel_check(ch, vict) &&
+	    (rp = real_roomp(vict->in_room)) &&
+	    !(IS_SET(rp->room_flags, PEACEFUL)));
+}
+
 int logic_astral_walk(char_data* ch, char_data* vict)
 {
     if(!(ch->hatefield & HATE_CHAR))
@@ -435,7 +444,7 @@ int logic_astral_walk(char_data* ch, char_data* vict)
     {
 	char_data*	targ = FindChar(*it);
 
-	if(targ && travel_check(ch, targ))
+	if(targ && travel_logic(ch, targ))
 	    return 3;
     }
 
@@ -453,8 +462,9 @@ int logic_nature_walk(char_data* ch, char_data* vict)
     {
 	char_data*	targ = FindChar(*it);
 
-	if(targ && travel_check(ch, targ) && 
-	   wilderness(ch) && wilderness(targ))
+	if(targ && travel_logic(ch, targ) &&
+	   wilderness(ch) &&
+	   wilderness(targ))
 	    return 3;
     }
 
@@ -472,7 +482,7 @@ int logic_lesser_gate(char_data* ch, char_data* vict)
     {
 	char_data*	targ = FindChar(*it);
 
-	if(targ && travel_check(ch, targ))
+	if(targ && travel_logic(ch, targ))
 	    return 3;
     }
 
