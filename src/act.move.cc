@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:00:10 $
-*  $Revision: 1.38 $
+*  $Date: 1998/01/11 00:26:49 $
+*  $Revision: 1.39 $
  ************************************************************************* */
 
 #include "config.h"
@@ -699,71 +699,71 @@ void open_door(struct char_data *ch, int dir)
 
 void do_run(struct char_data *ch, char *argument, int cmd)
 {
-  char buf[MAX_STRING_LENGTH];
-  int keyno;
-  struct room_direction_data *exitdata;
-  struct room_data* rp;
+    char buf[MAX_STRING_LENGTH];
+    int keyno;
+    struct room_direction_data *exitdata;
+    struct room_data* rp;
   
-  only_argument(argument, buf);
+    only_argument(argument, buf);
 
-  if (!*buf) {
-    send_to_char("The proper format for this command is RUN <DIRECTION>.\n\r", ch);
-    return;
-  }
+    if (!*buf) {
+	send_to_char("The proper format for this command is RUN <DIRECTION>.\n\r", ch);
+	return;
+    }
 
-  keyno = search_block(buf, dirs, FALSE);
+    keyno = search_block(buf, dirs, FALSE);
 
-  if (keyno == -1) {
-    send_to_char("Sorry, but that isn't a valid direction to run in.\n\r", ch);
-    return;
-  }
+    if (keyno == -1) {
+	send_to_char("Sorry, but that isn't a valid direction to run in.\n\r", ch);
+	return;
+    }
 
-  if (GET_MOVE(ch) <= 20) {
-    send_to_char("You feel too tired to run at this moment.\n\r", ch);
-    return;
-  }
+    if (GET_MOVE(ch) <= 20) {
+	send_to_char("You feel too tired to run at this moment.\n\r", ch);
+	return;
+    }
   
-  if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master) && 
-      (ch->in_room == ch->master->in_room)) {
-    act("$n bursts into tears.", FALSE, ch, 0, 0, TO_ROOM);
-    act("You burst into tears at the thought of running away from $N",
-	FALSE, ch, 0, ch->master, TO_CHAR);
-    return;
-  }
+    if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master) && 
+	(ch->in_room == ch->master->in_room)) {
+	act("$n bursts into tears.", FALSE, ch, 0, 0, TO_ROOM);
+	act("You burst into tears at the thought of running away from $N",
+	    FALSE, ch, 0, ch->master, TO_CHAR);
+	return;
+    }
 
-  rp = real_roomp(ch->in_room);
-  
-  if (!CAN_GO(rp, keyno)) {
-    send_to_char("Do you like to run into things doofus?  Please pick an open direction!", ch);
-    return;
-  }
-  if (!clearpath(ch,ch->in_room,keyno)) {
-    send_to_char("To run in that direction seems futile.\n\r", ch);
-    return;
-  }
-  exitdata = rp->dir_option[keyno];
-  if((exitdata->to_room)==(ch->in_room)) {
-    send_to_char("To run in that direction seems futile.\n\r", ch);
-    return;
-  }
- 
-  send_to_char("You take off, running as fast as you can!\n\r", ch);
-  act("$n suddenly takes off, running as fast as they can!",
-      FALSE,ch,0,0,TO_ROOM);
-  while ((CAN_GO(rp, keyno)) && (GET_MOVE(ch) > 20) && (RawMove(ch, keyno))) {
-    DisplayOneMove(ch, keyno, rp->number);
-    use_move(ch, 1);
     rp = real_roomp(ch->in_room);
-  }
+  
+    if (!CAN_GO(rp, keyno)) {
+	send_to_char("Do you like to run into things doofus?  Please pick an open direction!", ch);
+	return;
+    }
+    if (!clearpath(ch,ch->in_room,keyno)) {
+	send_to_char("To run in that direction seems futile.\n\r", ch);
+	return;
+    }
+    exitdata = rp->dir_option[keyno];
+    if((exitdata->to_room)==(ch->in_room)) {
+	send_to_char("To run in that direction seems futile.\n\r", ch);
+	return;
+    }
+ 
+    send_to_char("You take off, running as fast as you can!\n\r", ch);
+    act("$n suddenly takes off, running as fast as they can!",
+	TRUE,ch,0,0,TO_ROOM);
+    while ((CAN_GO(rp, keyno)) && (GET_MOVE(ch) > 20) && (RawMove(ch, keyno))) {
+	DisplayOneMove(ch, keyno, rp->number);
+	use_move(ch, 1);
+	rp = real_roomp(ch->in_room);
+    }
 
-  if (GET_MOVE(ch) > 25) {
-    act("$n slows down to a screeching halt, exhausted from their run.",
-        FALSE,ch,0,0,TO_ROOM);
-    send_to_char("Sorry, but you can not run in this direction any further.\n\r", ch);
-  } else {
-      act("$n slows down to a screeching halt, panting heavily from their run.",
-          FALSE,ch,0,0,TO_ROOM);
-      send_to_char("You feel too tired to run any further.\n\r", ch);
+    if (GET_MOVE(ch) > 25) {
+	act("$n slows down to a screeching halt, exhausted from their run.",
+	    TRUE,ch,0,0,TO_ROOM);
+	send_to_char("Sorry, but you can not run in this direction any further.\n\r", ch);
+    } else {
+	act("$n slows down to a screeching halt, panting heavily from their run.",
+	    TRUE,ch,0,0,TO_ROOM);
+	send_to_char("You feel too tired to run any further.\n\r", ch);
     }
 
 }
