@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:00:31 $
-*  $Revision: 1.89 $
+*  $Date: 2002/10/22 12:18:27 $
+*  $Revision: 1.90 $
 ************************************************************************* */
 
 #include "system.h"
@@ -191,11 +191,6 @@ void do_kil(COMMAND_ARGS) {
 void do_hi(COMMAND_ARGS) {
     send_to_char("You have to type hit - no less, to hit!\n\r", ch);
     return;
-}
-
-void do_title(COMMAND_ARGS) {
-    send_to_char("The title command has been replaced with \"set title\"\n\r",
-                 ch);
 }
 
 void do_quit(COMMAND_ARGS) {

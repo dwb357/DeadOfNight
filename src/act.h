@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/06/12 08:32:09 $
-*  $Revision: 1.52 $
+*  $Date: 2002/10/22 12:18:26 $
+*  $Revision: 1.53 $
 */
 
 #include "structs.h"
@@ -169,10 +169,7 @@ ADD_COMMAND(mortal_set);
 ADD_COMMAND(mount);
 ADD_COMMAND(move);
 ADD_COMMAND(myspells);
-ADD_COMMAND(name);
 ADD_COMMAND(news);
-ADD_COMMAND(nohassle);
-ADD_COMMAND(noshout);
 ADD_COMMAND(not_here);
 ADD_COMMAND(notes);
 ADD_COMMAND(offer);
@@ -252,13 +249,11 @@ ADD_COMMAND(stand);
 ADD_COMMAND(stat);
 ADD_COMMAND(stats);
 ADD_COMMAND(steal);
-ADD_COMMAND(stealth);
 ADD_COMMAND(string);
 ADD_COMMAND(stun);
 ADD_COMMAND(sunray);
 ADD_COMMAND(swindle);
-ADD_COMMAND(switch)
-;
+ADD_COMMAND(switch);
 ADD_COMMAND(system);
 ADD_COMMAND(tag);
 ADD_COMMAND(tan);
@@ -272,7 +267,6 @@ ADD_COMMAND(thought_fortress);
 ADD_COMMAND(throw);
 ADD_COMMAND(thrust);
 ADD_COMMAND(time);
-ADD_COMMAND(title);
 ADD_COMMAND(track);
 ADD_COMMAND(trans);
 ADD_COMMAND(trip);

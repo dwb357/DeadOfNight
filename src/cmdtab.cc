@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:00:51 $
-*  $Revision: 1.99 $
+*  $Date: 2002/10/22 12:18:27 $
+*  $Revision: 1.100 $
  */
 
 #include "system.h"
@@ -281,7 +281,7 @@ command_info cmd_list[] = {
     { "recite", 207, WHILE_STANDING | whMounted | whBusy, do_recite, 1, 0 },
     { "users", 208, WHILE_DEAD, do_users, 1, GCMD_BASIC },
     { "pose", 209, WHILE_STANDING | whMounted | whBusy, do_pose, 0, 0 },
-    { "noshout", 210, WHILE_DEAD, do_noshout, 1, GCMD_BASIC },
+    // GAP
     { "wizhelp", 211, WHILE_DEAD, do_wizhelp, 1, GCMD_BASIC },
     { "credits", 212, WHILE_DEAD, do_credits, 0, 0 },
     /* HOLE */
@@ -293,10 +293,10 @@ command_info cmd_list[] = {
     { "deposit", 219, WHILE_RESTING | whMounted | whBusy, do_not_here, 1, 0 },
     { "withdraw", 220, WHILE_RESTING | whMounted | whBusy, do_not_here, 1, 0 },
     { "balance", 221, WHILE_RESTING | whMounted | whBusy, do_not_here, 1, 0 },
-    { "nohassle", 222, WHILE_DEAD, do_nohassle, 1, GCMD_BASIC },
+    // gap
     { "system", 223, WHILE_DEAD, do_system, 1, GCMD_SYSTEM },
     { "pull", 224, WHILE_STANDING | whBusy, do_not_here, 1, 0 },
-    { "stealth", 225, WHILE_DEAD, do_stealth, 1, GCMD_BASIC },
+    // gap
     { "edit", 226, WHILE_DEAD, do_edit, 1, GCMD_EDIT },
     { "@set", 227, WHILE_DEAD, do_set, 1, GCMD_SET },
     { "rsave", 228, WHILE_DEAD, do_rsave, 1, GCMD_RSAVE },
@@ -304,7 +304,7 @@ command_info cmd_list[] = {
     { "track", 230, WHILE_DEAD, do_track, 1, 0 },
     { "wizlock", 231, WHILE_DEAD, do_wizlock, 1, GCMD_WIZLOCK },
     { "highfive", 232, WHILE_DEAD, do_highfive, 1, 0 },
-    { "title", 233, WHILE_DEAD, do_title, 21, 0 },
+    // GAP
     { "whozone", 234, WHILE_DEAD, do_who, 1, 0 },
     { "assist", 235, WHILE_STANDING | whFighting | whBusy, do_assist, 1, 0 },
     { "attribute", 236, WHILE_DEAD, do_attribute, 1, 0 },
@@ -483,7 +483,7 @@ command_info cmd_list[] = {
     { "heiney", 411, WHILE_STANDING | whMounted | whBusy, do_action, 0, 0 },
     { "counsel", 412, WHILE_SITTING | whBusy, do_action, 0, 0 },
     { "yabba", 413, WHILE_SITTING | whBusy, do_action, 0, 0 },
-    { "name", 414, WHILE_DEAD, do_name, 21, 0 },
+    // GAP
     { "auction", 415, WHILE_RESTING | whMounted | whBusy, do_comm, 2, 0 },
     { "rumor", 416, WHILE_RESTING | whMounted | whFighting | whBusy, do_comm, 2, 0 },
     { "channels", 417, WHILE_DEAD, do_channels, 1, 0 },

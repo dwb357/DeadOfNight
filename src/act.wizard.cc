@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 06:04:10 $
-*  $Revision: 1.209 $
+*  $Date: 2002/10/23 10:49:49 $
+*  $Revision: 1.210 $
 ************************************************************************* */
 
 #include "system.h"
@@ -599,22 +599,19 @@ void do_emote(COMMAND_ARGS) {
 
 
 
-void do_echo(COMMAND_ARGS) {
+void do_echo(COMMAND_ARGS) 
+{
     char buf[MAX_INPUT_LENGTH + 3];
 
     while(isspace(*argument))
         argument++;
 
-    if(!*argument || !IS_GOD(ch)) {
-        send_to_char("use \"set echo\" instead\n\r", ch);
-    } else {
-        snprintf(buf,sizeof(buf),"%s\n\r", argument);
-        if(!IS_SET(ch->flags, PLR_ECHO))
-            send_to_room_except(buf, ch->in_room, ch);
-        else
-            send_to_room(buf,ch->in_room);
-        send_to_char("Ok.\n\r", ch);
-    }
+    snprintf(buf,sizeof(buf),"%s\n\r", argument);
+    if(!IS_SET(ch->flags, PLR_ECHO))
+	send_to_room_except(buf, ch->in_room, ch);
+    else
+	send_to_room(buf,ch->in_room);
+    send_to_char("Ok.\n\r", ch);
 }
 
 void do_system(COMMAND_ARGS) {
@@ -3245,18 +3242,6 @@ void do_restore(COMMAND_ARGS) {
         send_to_char("No-one by that name in the world.\n\r",ch);
     else
         restore_one(victim, ch);
-}
-
-void do_noshout(COMMAND_ARGS) {
-    send_to_char("use \"set noshout\" instead\n\r", ch);
-}
-
-void do_nohassle(COMMAND_ARGS) {
-    send_to_char("use \"set nohassle\" instead\n\r", ch);
-}
-
-void do_stealth(COMMAND_ARGS) {
-    send_to_char("use \"set stealth\" instead\n\r", ch);
 }
 
 static void print_room(int rnum, room_data *rp, string_block *sb) {

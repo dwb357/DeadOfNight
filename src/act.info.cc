@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 21:59:48 $
-*  $Revision: 1.175 $
+*  $Date: 2002/10/22 02:48:59 $
+*  $Revision: 1.176 $
  ***************************************************************************/
 
 #include "system.h"
@@ -2627,13 +2627,6 @@ void do_attribute(COMMAND_ARGS) {
     snprintbit(ch->susc, immunity_names, buf,sizeof(buf));
     strncat(buf,".\n\r",sizeof(buf));
     send_to_char(buf,ch);
-}
-
-/* change a character's "short name"  the one that appears
-   whenever they do anything */
-void do_name(COMMAND_ARGS) {
-    send_to_char("The name command has been replaced by \"set name\"\n\r",
-                 ch);
 }
 
 void do_last(COMMAND_ARGS) {
