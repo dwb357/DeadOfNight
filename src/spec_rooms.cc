@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/12/31 22:52:34 $
-*  $Revision: 1.51 $
+*  $Date: 1999/01/23 23:16:47 $
+*  $Revision: 1.52 $
 */
 #include "config.h"
 
@@ -122,7 +122,6 @@ int pet_shops(room_data* targ, char_data *ch,
 	}
     
 	char_to_room(pet, ch->in_room);
-	add_follower(pet, ch, false);
     
 	IS_CARRYING_W(pet) = 0;
 	IS_CARRYING_N(pet) = 0;
