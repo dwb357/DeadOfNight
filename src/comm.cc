@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:11 $
-*  $Revision: 1.67 $
+*  $Author: smith $
+*  $Date: 2002/07/28 02:01:35 $
+*  $Revision: 1.68 $
 ************************************************************************* */
 
 #include "system.h"
@@ -247,7 +247,7 @@ int init_socket(int port) {
     hostent *hp;
     int last_port = port + 10;
 
-    bzero(&sa, sizeof(sockaddr_in));
+    bzero((char*)&sa, sizeof(sockaddr_in));
     gethostname(hostname, MAX_HOSTNAME);
     if(!(hp = gethostbyname(hostname))) {
         perror("gethostbyname");

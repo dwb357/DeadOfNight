@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/09/05 20:15:32 $
-*  $Revision: 1.66 $
+*  $Date: 2002/09/06 02:38:06 $
+*  $Revision: 1.67 $
 ************************************************************************* */
 
 #include "system.h"
@@ -150,7 +150,7 @@ void do_drink(COMMAND_ARGS) {
                 send_to_char("You are full.\n\r", ch);
 
             /* The shit was poisoned ! */
-            if(IS_SET(temp->value[3],DRINK_POISON)) {
+            if(IS_SET(temp->value[3],DRINK_POISON) && !IS_AFFECTED(ch,AFF_POISON)) { 
                 act("Oops, it tasted rather strange ?!!?",FALSE,ch,0,0,TO_CHAR);
                 act("$n chokes and utters some strange sounds.",
                     TRUE,ch,0,0,TO_ROOM);
@@ -283,6 +283,11 @@ void do_pour(COMMAND_ARGS) {
     }
 
     if(!str_cmp(arg2,"out")) {
+        if (IS_SET(from_obj->value[3], DRINK_PERM)) {
+            act("$n makes a small flood using $p.", TRUE, ch,from_obj,0,TO_ROOM);
+            act("You try to empty $p, but just make a big puddle.", FALSE,ch,from_obj,0,TO_CHAR);
+            return;
+        }
         act("$n empties $p", TRUE, ch,from_obj,0,TO_ROOM);
         act("You empty $p.", FALSE, ch,from_obj,0,TO_CHAR);
 
@@ -315,6 +320,11 @@ void do_pour(COMMAND_ARGS) {
         send_to_char("There is no room for more.\n\r", ch);
         return;
     }
+    
+    if (IS_SET(to_obj->value[3], DRINK_PERM)) {
+        send_to_char("No way your going to fill that.\n\r", ch);
+        return;
+    }
 
     if(to_obj == from_obj) {
         send_to_char("You juggle it a bit.\n\r", ch);
@@ -335,22 +345,22 @@ void do_pour(COMMAND_ARGS) {
     to_obj->value[2]=from_obj->value[2];
 
     /*
-      the new, improved way of doing this...
+      the newer, improveder way of doing this...
       */
-    temp = from_obj->value[1];
-    from_obj->value[1] = 0;
-    to_obj->value[1] += temp;
-    temp = to_obj->value[1] - to_obj->value[0];
-
-    if (temp>0) {
-        from_obj->value[1] = temp;
+    if (IS_SET(from_obj->value[3], DRINK_PERM)) {
+        weight_change_object(to_obj, to_obj->value[0] - to_obj->value[1]);
+        to_obj->value[1]=to_obj->value[0];
+    } else {
+        temp = to_obj->value[0] - to_obj->value[1];
+        temp = min(temp,from_obj->value[1]);
+        weight_change_object(to_obj, temp);
+        weight_change_object(from_obj, -temp);
+        from_obj->value[1]-=temp;
+        to_obj->value[1]+=temp;
     }
 
-    if (from_obj->value[1] > from_obj->value[0])
-        from_obj->value[1] = from_obj->value[0];
-
-    /* Then the poison boogie */
-    to_obj->value[3]= to_obj->value[3] || from_obj->value[3];
+    if (IS_SET(from_obj->value[3], DRINK_POISON))
+        SET_BIT(to_obj->value[3], DRINK_POISON);
 
     return;
 }
@@ -393,11 +403,9 @@ void do_sip(COMMAND_ARGS) {
         gain_condition(ch,FULL,(int)(drink_aff[temp->value[2]][FULL]/4));
 
     if (GET_COND(ch,THIRST) != -1)
-        gain_condition(ch,THIRST,(int)(drink_aff[temp->value[2]][THIRST]/4)
-                      );
+        gain_condition(ch,THIRST,(int)(drink_aff[temp->value[2]][THIRST]/4));
 
-    if(!IS_SET(temp->value[3],DRINK_PERM) ||
-            (temp->value[0] > 19))
+    if(!IS_SET(temp->value[3],DRINK_PERM))
         weight_change_object(temp, -1);  /* Subtract one unit, unless permanent */
 
     if(GET_COND(ch,DRUNK)>10)
@@ -1147,6 +1155,11 @@ void do_empty(COMMAND_ARGS) {
     if(!(container = get_obj_vis_accessible(ch, buf))) {
         send_to_char("You can't find it anywhere.\n\r", ch);
     } else if(container->type_flag == ITEM_DRINKCON) {
+        if (IS_SET(container->value[3], DRINK_PERM)) {
+            act("$n makes a small flood using $p.", TRUE, ch,container,0,TO_ROOM);
+            act("You try to empty $p, but just make a big puddle.", FALSE,ch,container,0,TO_CHAR);
+            return;
+        }        
         act("$n empties $p", TRUE, ch, container, 0, TO_ROOM);
         act("You empty $p.", FALSE, ch, container, 0, TO_CHAR);
 

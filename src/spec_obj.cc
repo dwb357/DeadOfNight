@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:28 $
-*  $Revision: 1.39.2.1 $
+*  $Date: 2002/06/12 08:32:18 $
+*  $Revision: 1.40 $
 */
 #include "system.h"
 
@@ -459,23 +459,28 @@ int Fountain(obj_data* targ, char_data *ch,
                             FIND_OBJ_EQUIP, ch, &tmp_char, &obj);
 
         if (!bits)
-            return(FALSE);
+            return FALSE;
 
         if (ITEM_TYPE(obj) !=ITEM_DRINKCON) {
             send_to_char("Thats not a drink container!\n\r", ch);
-            return(TRUE);
+            return TRUE;
         }
 
+        if (IS_SET(obj->value[3], DRINK_PERM)) {
+            send_to_char("No way you can fill that bottomless thing.\n\r", ch);
+            return TRUE;
+        }
         /* Calculate water it can contain */
         water = obj->value[0]-obj->value[1];
 
         if (water > 0) {
-            if ((obj->value[2] != LIQ_WATER) && (obj->value[1] != 0)) {
+        /* this code is useless as is so commented out */
+/*            if ((obj->value[2] != LIQ_WATER) && (obj->value[1] != 0)) {
                 name_from_drinkcon(obj);
                 obj->value[2] = LIQ_SLIME;
                 name_to_drinkcon(obj);
             }
-
+*/
             name_from_drinkcon(obj);
             obj->value[2] = LIQ_WATER;
             obj->value[1] += water;
