@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:29 $
-*  $Revision: 1.12 $
+*  $Date: 2002/01/18 15:54:47 $
+*  $Revision: 1.13 $
 */
 
 #include "config.h"
@@ -231,16 +231,18 @@ void editor_list_lines(struct descriptor_data* d,
         ptr = buf;
         bufsize = sizeof(buf);
     }
+    char tempbuf[bufsize];
 
 
     for(look_at = lineNo1 ; look_at <= lineNo2 ; ++look_at) {
         if(withNumbers)
-            snprintf(ptr, bufsize, "%s%2d] %s\n\r", ptr, look_at + 1, lines[look_at]);
+            snprintf(tempbuf, sizeof(tempbuf), "%2d] %s\n\r", look_at + 1, lines[look_at]);
         else
-            snprintf(ptr, bufsize, "%s%s\n\r", ptr, lines[look_at]);
+            snprintf(tempbuf, sizeof(tempbuf), "%s\n\r", lines[look_at]);
+        strncat(ptr,tempbuf,bufsize);
 
-    if(withPause) {}
-        else if(d_char) {
+        if(withPause) {
+        } else if(d_char) {
             send_to_char(ptr, d_char);
             ptr='\0';
         }

@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:29 $
-*  $Revision: 1.57 $
+*  $Date: 2002/01/18 15:54:46 $
+*  $Revision: 1.58 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1107,28 +1107,31 @@ void immortal_prompt(descriptor_data* point) {
     }
     room_data* rm = real_roomp(ch->in_room);
     char promptbuf[80];
+    char tempbuf[80];
 
     promptbuf[0]='\0';
 
     if(GET_HIT(ch) < GET_MAX_HIT(ch)) {
         if (CheckColor(ch))
-            snprintf(promptbuf, sizeof(promptbuf), "%s%sH:%d%s ",promptbuf,
+            snprintf(tempbuf, sizeof(tempbuf), "%sH:%d%s ",
                      ANSI_RED, GET_HIT(ch), ANSI_NORMAL);
         else
-            snprintf(promptbuf, sizeof(promptbuf), "%sH:%d ", promptbuf, GET_HIT(ch));
+            snprintf(tempbuf, sizeof(tempbuf), "H:%d ", GET_HIT(ch));
+        strncat(promptbuf,tempbuf,sizeof(promptbuf));
     }
 
     if (CheckColor(ch)) {
-        snprintf(promptbuf, sizeof(promptbuf), "%s%sR:%ld%s I:%d %c> ",promptbuf,
+        snprintf(tempbuf, sizeof(tempbuf), "%sR:%ld%s I:%d %c> ",
                  ANSI_BLUE, rm->number, ANSI_NORMAL,
                  ch->invis_level,
                  IS_SET(ch->flags, PLR_STEALTH) ? 'S' : 's');
     } else {
-        snprintf(promptbuf, sizeof(promptbuf), "%sR:%ld I:%d %c> ",promptbuf,
+        snprintf(tempbuf, sizeof(tempbuf), "R:%ld I:%d %c> ",
                  rm->number,
                  ch->invis_level,
                  IS_SET(ch->flags, PLR_STEALTH) ? 'S' : 's');
     }
+    strncat(promptbuf,tempbuf,sizeof(promptbuf));
 
     write_to_descriptor(point->descriptor, promptbuf);
 }
@@ -1140,6 +1143,7 @@ void mortal_prompt(descriptor_data* point) {
         return; // probably should abort, this is seriously stuffed;
     }
     char promptbuf[80];
+    char tempbuf[80];
     int display;
 
     display = IS_SET(ch->flags, PLR_DISPLAY);
@@ -1148,24 +1152,27 @@ void mortal_prompt(descriptor_data* point) {
 
     if(display || (GET_HIT(ch) < GET_MAX_HIT(ch))) {
         if(CheckColor(ch))
-            snprintf(promptbuf, sizeof(promptbuf),"%s%sH:%d%s ", promptbuf, ANSI_RED, GET_HIT(ch), ANSI_NORMAL);
+            snprintf(tempbuf, sizeof(tempbuf),"%sH:%d%s ", ANSI_RED, GET_HIT(ch), ANSI_NORMAL);
         else
-            snprintf(promptbuf, sizeof(promptbuf),"%sH:%d ", promptbuf, GET_HIT(ch));
+            snprintf(tempbuf, sizeof(tempbuf),"H:%d ", GET_HIT(ch));
+        strncat(promptbuf,tempbuf,sizeof(promptbuf));
     }
 
     if(display || (GET_MANA(ch) < GET_MAX_MANA(ch))) {
         if(CheckColor(ch))
-            snprintf(promptbuf, sizeof(promptbuf), "%s%sM:%d%s ", promptbuf,
+            snprintf(tempbuf, sizeof(tempbuf), "%sM:%d%s ",
                      ANSI_VIOLET, GET_MANA(ch), ANSI_NORMAL);
         else
-            snprintf(promptbuf, sizeof(promptbuf), "%sM:%d ", promptbuf, GET_MANA(ch));
+            snprintf(tempbuf, sizeof(tempbuf), "M:%d ", GET_MANA(ch));
+        strncat(promptbuf,tempbuf,sizeof(promptbuf));
     }
 
     if(display || (GET_MOVE(ch) < GET_MAX_MOVE(ch))) {
         if(CheckColor(ch))
-            snprintf(promptbuf, sizeof(promptbuf), "%s%sV:%d%s ", promptbuf, ANSI_CYAN, GET_MOVE(ch), ANSI_NORMAL);
+            snprintf(tempbuf, sizeof(tempbuf), "%sV:%d%s ", ANSI_CYAN, GET_MOVE(ch), ANSI_NORMAL);
         else
-            snprintf(promptbuf, sizeof(promptbuf), "%sV:%d ", promptbuf, GET_MOVE(ch));
+            snprintf(tempbuf, sizeof(tempbuf), "V:%d ", GET_MOVE(ch));
+        strncat(promptbuf,tempbuf,sizeof(promptbuf));
     }
 
     strncat(promptbuf, "> ",sizeof(promptbuf));
