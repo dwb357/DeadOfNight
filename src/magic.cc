@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/18 04:26:10 $
-*  $Revision: 1.108 $
+*  $Date: 1998/11/18 04:33:37 $
+*  $Revision: 1.109 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1416,7 +1416,8 @@ void spell_resurrection(byte level, char_data *ch, int type,
 
 	    if(in_game &&
 	       tmp_ch->desc &&
-	       tmp_ch->desc->connected == CON_PLAYING)
+	       tmp_ch->desc->connected == CON_PLAYING &&
+	       tmp_ch != ch)
 	    {
 		char_from_room(tmp_ch);
 		char_to_room(tmp_ch, ch->in_room);
