@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:32 $
-*  $Revision: 1.206 $
+*  $Date: 1999/11/24 21:08:33 $
+*  $Revision: 1.207 $
 */
 
 #include "config.h"
@@ -930,31 +930,43 @@ void make_corpse(char_data *ch)
     corpse->in_room = NOWHERE;
   
     if(IsUndead(ch)) {
-	corpse->name = "dust pile";
-	corpse->description = "A pile of dust is here.";
-	corpse->short_description = "a pile of dust";	   
+	ss_free(corpse->name);
+	ss_free(corpse->description);
+	ss_free(corpse->short_description);
+      
+	corpse->name = ss_make("dust pile");
+	corpse->description = ss_make("A pile of dust is here.");
+	corpse->short_description = ss_make("a pile of dust");	   
 	corpse->weight = 1;
     } else if(IsOoze(ch)) {
-	corpse->name = "slime slimey ooze";
-	corpse->description = "A strange slimey ooze covers the ground.";
-	corpse->short_description = "a pile of goopy ooze";
+	ss_free(corpse->name);
+	ss_free(corpse->description);
+	ss_free(corpse->short_description);
+      
+	corpse->name = ss_make("slime slimey ooze");
+	corpse->description = ss_make("A strange slimey ooze covers the ground.");
+	corpse->short_description = ss_make("a pile of goopy ooze");
 
 	corpse->weight = 1;
     }
     else
     {
+	ss_free(corpse->name);
+	ss_free(corpse->description);
+	ss_free(corpse->short_description);
+      
 	snprintf(buf, sizeof(buf), "corpse %s",GET_REAL_NAME(ch));
-	corpse->name = buf;
+	corpse->name = ss_make(buf);
     
 	snprintf(buf, sizeof(buf), "The corpse of %s is lying here.", GET_NAME(ch));
-	corpse->description = buf;
+	corpse->description = ss_make(buf);
     
 	snprintf(buf, sizeof(buf), "the corpse of %s", GET_NAME(ch));
-	corpse->short_description = buf;
+	corpse->short_description = ss_make(buf);
     
 	corpse->weight = GET_WEIGHT(ch);
 
-	corpse->char_name = ch->name;
+	corpse->char_name = ss_share(ch->name);
     }
   
     if(GET_GOLD(ch)>0 &&
@@ -1008,11 +1020,15 @@ void make_head(char_data* ch)
     if((o = make_object(OBJ_HEAD,VIRTUAL)) != NULL)
     {
 	snprintf(buf,sizeof(buf),"the bloody head of %s",GET_NAME(ch));
-	o->short_description = buf;
-	o->action_description = buf;
+	ss_free(o->short_description);
+	o->short_description = ss_make(buf);
+
+	ss_free(o->action_description);
+	o->action_description = ss_make(buf);
 
 	strn_cat(buf, " is lying on the ground.", sizeof(buf));
-	o->description = buf;
+	ss_free(o->description);
+	o->description = ss_make(buf);
 
 	o->value[0] = 0;
 	o->value[3] = 1;
@@ -1209,7 +1225,7 @@ void raw_kill(char_data *ch)
 void die(char_data *ch)
 {
     char_data *pers;
-    int i, clss, lev = 0;
+    int i, clss, lev;
 
     REMOVE_BIT(ch->flags, PLR_PKILLER);
     REMOVE_BIT(ch->flags, PLR_THIEF);
@@ -1229,17 +1245,17 @@ void die(char_data *ch)
 	}
     }
     
+    for(i = 0, clss = -1, lev = 0 ; i <= MAX_LEVEL_IND ; ++i)
+    {
+	if(GET_LEVEL(ch, i) > lev)
+	{
+	    clss = i;
+	    lev = GET_LEVEL(ch, i);
+	}
+    }
+
     if(IS_PC(ch) && (lev > 1) && !IS_IMMORTAL(ch))
     {
-	for(i = 0, clss = -1, lev = 0 ; i <= MAX_LEVEL_IND ; ++i)
-	{
-	    if(GET_LEVEL(ch, i) > lev)
-	    {
-		clss = i;
-		lev = GET_LEVEL(ch, i);
-	    }
-	}
-
 	/* store away info for a res */
 	ch->res_info.valid = 1;
 	ch->res_info.clss = clss;
@@ -2088,12 +2104,10 @@ void death_exp(char_data* ch, char_data* victim)
 void death_cries(char_data* ch, char_data* victim)
 {
     room_data* room = real_roomp(victim->in_room);
-    const char* name;
-    char namebuf[256], buf[256];
+    char* name, namebuf[256], buf[256];
     char* pkill;
-    const char* where = room ? room->name.data() : "nowhere";
-    const char* vict;
-    char victbuf[256];
+    char* where = room ? room->name : "nowhere";
+    char* vict, victbuf[256];
     descriptor_data* i;
     
     static char* death_messages[] = 
@@ -2112,11 +2126,8 @@ void death_cries(char_data* ch, char_data* victim)
 	pkill = " -- <Player kill>";
 	
 	if(IS_NPC(ch))
-	{
-	    snprintf(namebuf, sizeof(namebuf), "%s (%s)",
+	    sprintf(name = namebuf, "%s (%s)",
 		    GET_NAME(ch), GET_NAME(real_character(ch)));
-	    name = namebuf;
-	}
 	else
 	    name = GET_NAME(ch);
     }
@@ -2130,21 +2141,18 @@ void death_cries(char_data* ch, char_data* victim)
     REMOVE_BIT(victim->flags, PLR_THIEF);
 	    
     if(IS_NPC(victim))
-    {
-	snprintf(victbuf, sizeof(victbuf), "%s (%s)",
+	sprintf(vict = victbuf, "%s (%s)",
 		GET_NAME(victim),
 		GET_NAME(real_character(victim)));
-	vict = victbuf;
-    }
     else
 	vict = GET_NAME(victim);
       
     print_log("%s killed by %s at %s%s", vict, name, where, pkill);
 
     if(ch == victim)
-	snprintf(buf, sizeof(buf), "### %s passed away in their sleep", vict);
+	sprintf(buf, "### %s passed away in their sleep", vict);
     else
-	snprintf(buf, sizeof(buf), death_messages[number(0, sizeof(death_messages) /
+	sprintf(buf, death_messages[number(0, sizeof(death_messages) /
 					   sizeof(*death_messages) - 1)],
 		vict, name);
 
@@ -2691,9 +2699,9 @@ void range_hit(char_data *ch, char_data *targ,
      obj_to_room(missile, targ->in_room);
      act("You missed $N!", TRUE,ch,0,targ,TO_CHAR);
      act("$n narrowly misses $N!", TRUE,ch,0,targ,TO_ROOM);
-     snprintf(buf,sizeof(buf),"$p from %s narrowly misses you!\n\r",dir_from[dir]);
+     sprintf(buf,"$p from %s narrowly misses you!\n\r",dir_from[dir]);
      act(buf, TRUE,targ,missile,0,TO_CHAR);
-     snprintf(buf,sizeof(buf),"$p from %s narrowly misses $n!",dir_from[dir]);
+     sprintf(buf,"$p from %s narrowly misses $n!",dir_from[dir]);
      act(buf, TRUE,targ,missile,0,TO_ROOM);
 
      if(!IS_PC(targ)) {
@@ -2710,11 +2718,11 @@ void range_hit(char_data *ch, char_data *targ,
 
    obj_to_char(missile, targ);
    dam = dice(missile->value[1],missile->value[2]);
-   snprintf(buf,sizeof(buf),"$p %s hits you!\n\r",dir_from[dir]);
+   sprintf(buf,"$p %s hits you!\n\r",dir_from[dir]);
    act(buf, TRUE,targ,missile,0,TO_CHAR);
-   snprintf(buf,sizeof(buf),"$p %s hits $n!",dir_from[dir]);
+   sprintf(buf,"$p %s hits $n!",dir_from[dir]);
    act(buf, TRUE,targ,missile,0,TO_ROOM);
-   snprintf(buf, sizeof(buf), "%s is dead! R.I.P.\n\r", GET_NAME(targ));
+   sprintf(buf,"%s is dead! R.I.P.\n\r", GET_NAME(targ));
 
    if(!damage(ch, targ, dam, TYPE_RANGEWEAPON, missile)) {
      if(!IS_PC(targ)) {
@@ -3112,8 +3120,9 @@ void MakeScrap(char_data *ch, obj_data *obj, int dam_type)
     if(!(t = make_object(OBJ_SCRAPS, VIRTUAL)))
 	return;
   
-    snprintf(buf, sizeof(buf), "%s scraps lie here.", OBJ_SHORT(obj));
-    t->description = buf;
+    ss_free(t->description);
+    sprintf(buf, "%s scraps lie here.", OBJ_SHORT(obj));
+    t->description = ss_make(buf);
 
     obj_to_room(t, ch->in_room);
 }
