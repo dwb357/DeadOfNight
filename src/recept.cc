@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/09 07:30:42 $
-*  $Revision: 1.23 $
+*  $Date: 1996/12/12 00:38:34 $
+*  $Revision: 1.24 $
 */
 
 #include "config.h"
@@ -604,7 +604,7 @@ int ChargeRent(struct char_data* ch)
     strcat(buf, "\n\r");
     send_to_char(buf, ch);
 
-    gold = GET_GOLD(ch) + PLUNDER_BANK ? GET_BANK(ch) : 0;
+    gold = GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0);
 
     if((GET_GOLD(ch) + GET_BANK(ch)) > 10000000)
     {
