@@ -586,7 +586,7 @@ A wicked looking kris lies here writhing on the ground.
 A
 40 3
 A
-32 35
+32 15
 A
 17 -15
 L
@@ -599,7 +599,7 @@ A pair of bizarre Drow-skin boots are lying here.
 ~
 9 33554528 65 2181038183
 25 25 0 0
-1 350000 350000
+1 200000 200000
 A
 2 4
 A
@@ -607,9 +607,9 @@ A
 A
 40 3
 A
-34 25
+34 10
 A
-35 35
+35 15
 E
 boots~
   They are made of soft, supple leather and feel as if they'd let you
@@ -657,7 +657,7 @@ A
 A
 40 2
 A
-13 45
+13 25
 L
 40
 #6967
@@ -672,11 +672,11 @@ A dagger with a long, thin gleaming blade is lying here.
 A
 40 4
 A
-32 35
+32 10
 A
-37 25
+37 5
 A
-38 25
+38 5
 A
 57 3
 L

@@ -1,0 +1,2190 @@
+#MOBILES
+#13500
+garden gnome baby~
+the baby~
+A tiny garden gnome lays here cooing.
+~
+So cute, with its little fangs nearly hidden by its tiny red lips.  It
+looks so peaceful with its little blue eyes and soft round body.
+~
+98 0 -500 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 0 0 4
+7 7 0
+S
+
+~
+F
+
+~
+#13501
+garden gnome male~
+the garden gnome~
+A male garden gnome stands here, peering around suspiciously.
+~
+The little red hat and green coat should make him look rather jolly, but
+somehow, he does not look a bit jolly.
+~
+100 0 -1000 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 3000 0 4
+7 7 1
+S
+
+~
+F
+
+~
+#13502
+garden gnome female~
+the garden gnome~
+A female garden gnome growls incessantly.
+~
+She looks rather feral.  Not at all tame or domestic, despite the little
+blue dress and peaked green hat she's wearing.
+~
+100 0 -1000 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 3000 0 4
+7 7 2
+S
+
+~
+F
+
+~
+#13503
+garden gnome slave child~
+the slave~
+A pitiful little creature stands here weeping.
+~
+It looks dreadfully thin and mistreated.  Bruises cover its little body. 
+It looks like it has been weeping for quite some time.
+~
+100 0 -750 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 1000 0 4
+7 7 0
+S
+
+~
+F
+
+~
+#13504
+thorn bush plant~
+the thorn bush~
+A rather large thorn bush sways in a nonexistent breeze.
+~
+This thorn bush is incredibly overgrown.  The thorns on it are six to
+eight inches long, and there are hundreds of them per branch.
+~
+98 0 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 16
+7 7 0
+S
+
+~
+F
+
+~
+#13505
+fly trap plant~
+the plant~
+A giant venus fly trap waves some tendrils.
+~
+This plant looks big enough to swallow... well if not a horse, at least a
+very good sized humanoid!
+~
+32866 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 16
+7 7 0
+S
+
+~
+F
+
+~
+#13506
+shrubbery plant~
+the shrubbery~
+A small shrubbery shrubbers here.
+~
+This little shrub wiggles slowly along, looking for a better place to
+grow.
+~
+192 0 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 0 0 16
+7 7 0
+S
+
+~
+F
+
+~
+#13507
+topiary plant~
+the topiary~
+A small half pruned shrub stands here.
+~
+It looks like someone stopped in the middle of shaping it.  Was it
+supposed to be a horse?  Or maybe a swan?  The world may never know...
+~
+96 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 16
+7 7 0
+S
+
+~
+F
+
+~
+#13508
+lost man~
+the lost man~
+A man stands here in torn clothing, wearing a bewildered look.
+~
+Poor fellow, looks sober enough now.  But from the stink of him, he was
+not very sober a few hours ago.  I wonder if he's regretting that now?
+~
+192 0 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+5000 0
+7 7 1
+S
+
+~
+F
+
+~
+#13509
+sentinel statue~
+the statue~
+A statue stands here, guarding against the advance of time.
+~
+This stone statue was carved of granite by the looks of it.  The armor
+and weapons that are carved on it look incredibly realistic...
+~
+66 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 30
+7 7 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#13500
+green ooze~
+the green ooze~
+A glop of green ooze glimmers here.
+~
+use~
+13 17 16385 0
+0 0 0 0
+1 0 0
+#13501
+sword ancient runed~
+the ancient sword~
+An ancient sword lays here, its intricate runes gleaming faintly.
+~
+use~
+5 33554692 8193 1610612843
+0 6 8 3
+10 75000 100000
+A
+40 3
+A
+46 1
+A
+1 1
+L
+60
+#13502
+silver visor~
+the silver visor~
+A silver visor lays here, tarnishing in the dust.
+~
+use~
+9 33554500 524289 1610612736
+0 0 0 0
+5 60000 60000
+A
+29 33554432
+A
+18 2
+A
+50 1
+L
+40
+#13503
+dagger ancient runed~
+the ancient dagger~
+A very old dagger lays here, its runes faintly glowing.
+~
+use~
+5 33554692 49153 1610612736
+0 4 8 11
+5 50000 50000
+A
+40 3
+A
+30 20
+A
+57 3
+L
+50
+#13504
+thorn whip~
+the thorn whip~
+A long vine lays here, studded with thorns.
+~
+use~
+5 16 8193 0
+0 2 6 2
+5 500 500
+L
+50
+#ROOMS
+#13500
+Hedge Maze~
+  You are in a hedge maze, but not a very tame one.  The hedges have not
+been pruned in far too long and have taken over the place.  At some spots
+you have to break some of the foliage to pass through.  Several thorns
+poke out from the hedges, trying to snag on you and your clothing.  A
+strange, too sweet smell hangs in the air.
+~
+0 0 3
+D2
+
+~
+~
+0 0 13501
+D3
+
+~
+~
+0 0 13502
+D0
+
+~
+~
+0 0 13583
+S
+#13501
+Hedge Maze~
+  You are in a hedge maze, but not a very tame one.  The hedges have not
+been pruned in far too long and have taken over the place.  At some spots
+you have to break some of the foliage to pass through.  Several thorns
+poke out from the hedges, trying to snag on you and your clothing.  A
+strange, too sweet smell hangs in the air.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13500
+D3
+
+~
+~
+0 0 13542
+D2
+
+~
+~
+0 0 13584
+S
+#13502
+Maze~
+  You are in a maze, but not a very tame one.  The hedges have not been
+pruned in far too long and have taken over the place.  At some spots you
+have to break some of the foliage to pass through.  Several thorns poke
+out from the hedges, trying to snag on you and your clothing.  A strange,
+too sweet smell hangs in the air.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13500
+D2
+
+~
+~
+0 0 13503
+S
+#13503
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13502
+D2
+
+~
+~
+0 0 13504
+D3
+
+~
+~
+0 0 13507
+S
+#13504
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13505
+D0
+
+~
+~
+0 0 13503
+S
+#13505
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13504
+D2
+
+~
+~
+0 0 13506
+S
+#13506
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13505
+D3
+
+~
+~
+0 0 13509
+S
+#13507
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13503
+D3
+
+~
+~
+0 0 13508
+S
+#13508
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13507
+D0
+
+~
+~
+0 0 13512
+S
+#13509
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13506
+D2
+
+~
+~
+0 0 13510
+D0
+
+~
+~
+0 0 13511
+D3
+
+~
+~
+0 0 13528
+S
+#13510
+Maze~
+  The foliage grows so thick here, that you can no longer push through in
+any direction save north.  Yes, you have reached a Dead End.  Let's hope
+it is not an indication of things to come.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13509
+S
+#13511
+Maze~
+  The foliage grows so thick here, that you can no longer push through in
+any direction save south.  Yes, you have reached a Dead End.  Let's hope
+it is not an indication of things to come.
+~
+0 0 3
+D2
+
+~
+~
+0 0 13509
+S
+#13512
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D2
+
+~
+~
+0 0 13508
+D3
+
+~
+~
+0 0 13513
+S
+#13513
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13512
+D3
+
+~
+~
+0 0 13514
+D0
+
+~
+~
+0 0 13517
+S
+#13514
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13513
+D2
+
+~
+~
+0 0 13515
+S
+#13515
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13514
+D3
+
+~
+~
+0 0 13523
+S
+#13516
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13522
+D1
+
+~
+~
+0 0 13517
+S
+#13517
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D2
+
+~
+~
+0 0 13513
+D3
+
+~
+~
+0 0 13516
+D0
+
+~
+~
+0 0 13518
+S
+#13518
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D2
+
+~
+~
+0 0 13517
+D1
+
+~
+~
+0 0 13519
+S
+#13519
+Maze~
+  The foliage grows so thick here, that you can no longer push through in
+any direction save west.  Yes, you have reached a Dead End.  Let's hope
+it is not an indication of things to come.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13518
+S
+#13520
+Maze~
+  The foliage grows so thick here, that you can no longer push through in
+any direction save west.  Yes, you have reached a Dead End.  Let's hope
+it is not an indication of things to come.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13521
+S
+#13521
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D2
+
+~
+~
+0 0 13522
+D1
+
+~
+~
+0 0 13520
+S
+#13522
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13521
+D1
+
+~
+~
+0 0 13516
+S
+#13523
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13534
+D1
+
+~
+~
+0 0 13515
+S
+#13524
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D2
+
+~
+~
+0 0 13527
+D3
+
+~
+~
+0 0 13533
+D1
+
+~
+~
+0 0 13525
+S
+#13525
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13524
+S
+#13526
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13528
+D3
+
+~
+~
+0 0 13527
+S
+#13527
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13526
+D0
+
+~
+~
+0 0 13524
+S
+#13528
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13509
+D3
+
+~
+~
+0 0 13526
+S
+#13529
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13533
+D3
+
+~
+~
+0 0 13530
+S
+#13530
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13529
+D2
+
+~
+~
+0 0 13532
+D3
+
+~
+~
+0 0 13540
+S
+#13531
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13537
+D0
+
+~
+~
+0 0 13535
+S
+#13532
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13530
+D3
+
+~
+~
+0 0 13541
+S
+#13533
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13524
+D2
+
+~
+~
+0 0 13529
+D0
+
+~
+~
+0 0 13534
+S
+#13534
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D2
+
+~
+~
+0 0 13533
+D1
+
+~
+~
+0 0 13523
+S
+#13535
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D2
+
+~
+~
+0 0 13531
+D3
+
+~
+~
+0 0 13536
+S
+#13536
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13535
+D0
+
+~
+~
+0 0 13538
+S
+#13537
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13539
+D1
+
+~
+~
+0 0 13531
+S
+#13538
+Maze~
+  The foliage grows so thick here, that you can no longer push through in
+any direction save south.  Yes, you have reached a Dead End.  Let's hope
+it is not an indication of things to come.
+~
+0 0 3
+D2
+
+~
+~
+0 0 13536
+S
+#13539
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D2
+
+~
+~
+0 0 13540
+D1
+
+~
+~
+0 0 13537
+S
+#13540
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D2
+
+~
+~
+0 0 13541
+D0
+
+~
+~
+0 0 13539
+D1
+
+~
+~
+0 0 13530
+S
+#13541
+Maze~
+  You push through the foliage, passing through the narrow spaces between
+the thorn bushes and other plants, only by dint of much effort.  The
+thorns on some of the bushes are oozing a strange green fluid.  Other
+plants sport large fleshy, poisonous looking leaves.  A strange, sweet
+odor lingers in the air.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13532
+D0
+
+~
+~
+0 0 13540
+S
+#13542
+Maze~
+  You are in a corridor of greenery.  The thorny bushes that surround you
+ooze a vile green fluid that smells strongly of rotting meat.  Small bits
+of white can be seen protruding from the ground.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13501
+D2
+
+~
+~
+0 0 13543
+E
+white bits ground~
+  Oh, look, it's bone fragments.  Wonder where the rest of the creature
+they came from is?
+~
+S
+#13543
+Maze~
+  You are in a corridor of greenery.  The thorny bushes that surround you
+are very close together and as you push your way through, the thorns tear
+at you and deposit vile green ooze on you.  The smell of decay and rot
+hangs in the air.  The bushes are too close together and too tall for any
+breeze to clear the scent away.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13542
+D2
+
+~
+~
+0 0 13544
+S
+#13544
+Maze~
+  Tall thorny bushes and plants surround you, you can see some with
+red-green leaves that look positively poisonous.  The thorny bushes that
+surround you ooze a vile green fluid that smells strongly of rotting
+meat.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13543
+D3
+
+~
+~
+0 0 13545
+S
+#13545
+Maze~
+  You are in a corridor of greenery.  The thorny bushes that surround you
+ooze a vile green fluid that smells strongly of rotting meat.  Small bits
+of white can be seen protruding from the ground.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13546
+D1
+
+~
+~
+0 0 13544
+E
+white bits ground~
+  Oh, look, it's bone fragments.  Wonder where the rest of the creature
+they came from is?
+~
+S
+#13546
+Maze~
+  You are in a corridor of greenery.  The thorny bushes that surround you
+ooze a vile green fluid that smells strongly of rotting meat.  Little
+plants with small white spots dot the ground.  A strange, sickly sweet
+odor lingers here.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13547
+D1
+
+~
+~
+0 0 13545
+E
+white spots plants ground~
+  Oh aren't they so ornamental?  Those white spots are so... oh, they are
+oozing a white fluid, that's what the spots are.  I do hope you are
+wearing shoes with STURDY soles.
+~
+S
+#13547
+Maze~
+  You are in a corridor of greenery.  The thorny bushes that surround you
+ooze a vile green fluid that smells strongly of rotting meat.  Bits and
+pieces of fur and bone fragments litter the ground.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13548
+D1
+
+~
+~
+0 0 13546
+S
+#13548
+Maze~
+  Green growing things surround you.  You can barely make out the trail
+you are on, or is it a trail?  Are you just fooling yourself into
+thinking you are on a trail?  Thorny bushes, plants with big leaves the
+color of raw meat, and other less then decorative plants thrive here.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13549
+D1
+
+~
+~
+0 0 13547
+S
+#13549
+Maze~
+  You are in a corridor of lush greenery.  The thorny bushes that
+surround you ooze a vile green fluid that smells strongly of rotting
+meat, while the plants with the big red leaves pulse slightly.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13550
+D2
+
+~
+~
+0 0 13548
+S
+#13550
+Maze~
+  You are in a corridor of greenery.  The thorny bushes that surround you
+ooze a vile green fluid that smells strongly of rotting meat.  Small bits
+of white can be seen protruding from the ground.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13551
+D2
+
+~
+~
+0 0 13549
+E
+white bits ground~
+  Oh, look, it's bone fragments.  Wonder where the rest of the creature
+they came from is?
+~
+S
+#13551
+Maze~
+  Growing things surround you, somehow menacing you.  The path is very
+hard to see here.  Could you have strayed from it somehow?  Thorny bushes
+seem to reach out to snare you in their branches.  The smell of decay and
+rot is heavy in the air.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13552
+D2
+
+~
+~
+0 0 13550
+S
+#13552
+Maze~
+  You are in the middle of a jungle of growing thorn bushes and poisonous
+plants.  It is very difficult to see a way forward, or back.  Could you
+have strayed from the path?  Is there a path at all?  The smell of dead
+and dying things fill the air.
+~
+0 0 3
+D2
+
+~
+~
+0 0 13551
+D1
+
+~
+~
+0 0 13553
+S
+#13553
+Maze~
+  There no longer seems to be much of a path, just places where the
+bushes and plants do not grow as closely together.  Large bushes with big
+red leaves predominate.  Bushes with thorns as long as the span of a
+man's hand try to tear at you.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13554
+D3
+
+~
+~
+0 0 13552
+S
+#13554
+Maze~
+  The ground here is uneven and broken by roots, littered with plant
+debris.  The plants that surround you, forcing you to pick your way with
+care.  They are almost too healthy - whatever they have been feeding on
+must be rich fertilizer indeed.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13553
+D1
+
+~
+~
+0 0 13555
+S
+#13555
+Maze~
+  The thorny bushes that surround you ooze a vile green fluid that smells
+strongly of rotting meat.  While larger plants with big leaves the color
+of raw meat rustle in a nonexistent breeze.  The smell of rot and decay
+is very strong here.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13554
+D1
+
+~
+~
+0 0 13556
+S
+#13556
+Maze~
+  The plants that surround you seem to lean in, making it even harder to
+see the track you are trying to follow.  The path you are on is more a
+wide space between some of the plants then an actual trail.  The thorn
+bushes you are pushing through have very large and nasty thorns.  Perhaps
+more alarming is the vile green fluid they are oozing.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13555
+D2
+
+~
+~
+0 0 13557
+S
+#13557
+Maze~
+  Green, red, brown, black, white, all natural colors, it is true. 
+However, these colors on the plants that surround you seem surreal in
+their hue.  The plants themselves sway around you, dancing in a
+nonexistent breeze.  The scent of death is strong in the air.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13556
+D3
+
+~
+~
+0 0 13558
+S
+#13558
+Maze~
+  There isn't much of a path, just places where the bushes and plants
+aren't growing as closely together.  Large bushes with big red leaves
+predominate.  Bushes with thorns as long as the span of a man's hand try
+to tear at you.
+~
+0 0 3
+D1
+
+~
+~
+0 0 13557
+D2
+
+~
+~
+0 0 13559
+S
+#13559
+Maze~
+  The thorny bushes that surround you ooze a vile green fluid that smells
+strongly of rotting meat.  While larger plants with big leaves the color
+of raw meat rustle in a nonexistent breeze.  The smell of rot and decay
+is very strong here.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13558
+D2
+
+~
+~
+0 0 13560
+S
+#13560
+Maze~
+  There isn't much of a path, just places where the bushes and plants
+aren't growing as closely together.  Large bushes with big red leaves
+predominate.  Bushes with thorns as long as the span of a man's hand try
+to tear at you.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13559
+D3
+
+~
+~
+0 0 13561
+S
+#13561
+Maze~
+  The thorny bushes that surround you ooze a vile green fluid that smells
+strongly of rotting meat.  While larger plants with big leaves the color
+of raw meat rustle in a nonexistent breeze.  The smell of rot and decay
+is very strong here.
+~
+0 0 3
+D3
+
+~
+~
+0 0 13562
+D1
+
+~
+~
+0 0 13560
+S
+#13562
+Maze~
+  You are in the middle of a jungle of growing thorn bushes and poisonous
+plants.  It is very difficult to see a way forward, or back.  Could you
+have strayed from the path?  Is there a path at all?  The smell of dead
+and dying things fill the air.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13563
+D1
+
+~
+~
+0 0 13561
+S
+#13563
+Maze~
+  The thorny bushes that surround you ooze a vile green fluid that smells
+strongly of rotting meat.  While larger plants with big leaves the color
+of raw meat rustle in a nonexistent breeze.  The smell of rot and decay
+is very strong here.
+~
+0 0 3
+D0
+
+~
+~
+0 0 13564
+D2
+
+~
+~
+0 0 13562
+S
+#13564
+Maze~
+  You are in the middle of a jungle of growing thorn bushes and poisonous
+plants.  It is very difficult to see a way forward, or back.  Could you
+have strayed from the path?  Is there a path at all?  The smell of dead
+and dying things fill the air.
+~
+0 0 3
+D2
+
+~
+~
+0 0 13563
+D1
+
+~
+~
+0 0 13565
+S
+#13565
+Maze~
+  The jungle is more open here.  You can see a clearing just to the
+south.  The smell of death is very strong here.  Bits of fur and
+fragments of bone litter the ground.
+~
+0 4 3
+D3
+
+~
+~
+0 0 13564
+D2
+
+~
+~
+0 0 13566
+S
+#13566
+Maze~
+  You are in a small clearing.  Dominating this clearing is a small
+wooden altar, upon which bits of fur, skin, bone, and other less
+identifiable bits of animals lay.  A shallow trough has been scooped out
+in front of the altar.  The smell of decay and rot is overwhelming.
+~
+0 13 0
+D0
+
+~
+~
+0 0 13565
+D5
+
+~
+trapdoor~
+9 0 13567
+S
+#13567
+Tunnel~
+  You are in a dirt tunnel.  The walls have small scratch marks all over
+them, as if they were dug out using fingernails.  The floor has been
+packed down by many feet.  Small roots grow through the ceiling to hang
+in natural curtains, brushing your head and face.  A damp, slightly musty
+smell pervades through the tunnel.  A little wooden ladder leans against
+the south wall, leading to a trapdoor.
+~
+0 9 0
+D4
+
+~
+trapdoor~
+1 0 13566
+D0
+
+~
+~
+0 0 13568
+S
+#13568
+Tunnel~
+  You are in a dirt tunnel.  The walls have small scratch marks all over
+them, as if they were dug out using fingernails.  The floor has been
+packed down by many feet.  Small roots grow through the ceiling to hang
+in natural curtains, brushing your head and face.  A damp, slightly musty
+smell pervades through the tunnel.
+~
+0 9 0
+D2
+
+~
+~
+0 0 13567
+D0
+
+~
+~
+0 0 13569
+D3
+
+~
+single door~
+9 0 13581
+S
+#13569
+Tunnel~
+  You are in a dirt tunnel.  The walls have small scratch marks all over
+them, as if they were dug out using fingernails.  The floor has been
+packed down by many feet.  Small roots grow through the ceiling to hang
+in natural curtains, brushing your head and face.  A damp, slightly musty
+smell pervades through the tunnel.
+~
+0 9 0
+D2
+
+~
+~
+0 0 13568
+D0
+
+~
+~
+0 0 13570
+S
+#13570
+Tunnel~
+  You are in a dirt tunnel.  The walls have small scratch marks all over
+them, as if they were dug out using fingernails.  The floor has been
+packed down by many feet.  Small roots grow through the ceiling to hang
+in natural curtains, brushing your head and face.
+~
+0 9 0
+D2
+
+~
+~
+0 0 13569
+D0
+
+~
+~
+0 0 13571
+S
+#13571
+Tunnel~
+  You are in a dirt tunnel.  The walls have small scratch marks all over
+them, as if they were dug out using fingernails.  The floor has been
+packed down by many feet.  Small roots grow through the ceiling to hang
+in natural curtains, brushing your head and face.
+~
+0 9 0
+D0
+
+~
+~
+0 0 13572
+D2
+
+~
+~
+0 0 13570
+S
+#13572
+Tunnel~
+  You are in a dirt tunnel.  The walls have small scratch marks all over
+them, as if they were dug out using fingernails.  The floor has been
+packed down by many feet.  Small roots grow through the ceiling to hang
+in natural curtains, brushing your head and face.  Small squeaks and
+chirps can be heard nearby.
+~
+0 9 0
+D2
+
+~
+~
+0 0 13571
+D0
+
+~
+~
+0 0 13573
+D3
+
+~
+~
+0 0 13574
+S
+#13573
+Alcove~
+  You are in a small alcove.  The walls have small scratch marks all over
+them, as if they were dug out using fingernails.  The scratching looks
+fresh, as if this area has been dug out recently.  A damp, musty scent
+lingers here.
+~
+0 9 0
+D2
+
+~
+~
+0 0 13572
+S
+#13574
+Tunnel~
+  You are in a dirt tunnel.  The walls have small scratch marks all over
+them, as if they were dug out using fingernails.  The floor has been
+packed down by many feet.  Small roots grow through the ceiling to hang
+in natural curtains, brushing your head and face.
+~
+0 9 0
+D1
+
+~
+~
+0 0 13572
+D2
+
+~
+~
+0 0 13575
+D3
+
+~
+~
+0 0 13577
+S
+#13575
+Burrow~
+  You are in a large hole in the wall.  Small scratch marks all over the
+walls show how the hole was dug out.  Bits of dead greenery line the
+floor and half way up the walls.  Sharp white things poke up through the
+dead foliage.
+~
+0 9 0
+D0
+
+~
+~
+0 0 13574
+E
+sharp white things floor~
+  Oh look, bone fragments.  How jolly to sleep on.  What tough skins
+those who lair here must have.
+~
+S
+#13576
+Burrow~
+  You are in a large hole in the wall.  Small scratch marks all over the
+walls show how the hole was dug out.  Bits of dead greenery line the
+floor and half way up the walls.  Sharp white things poke up through the
+dead foliage.
+~
+0 9 0
+D0
+
+~
+~
+0 0 13577
+E
+sharp white things floor~
+  Oh look, bone fragments.  How jolly to sleep on.  What tough skins
+those who lair here must have.
+~
+S
+#13577
+Tunnel~
+  You are in a dirt tunnel.  The walls have small scratch marks all over
+them, as if they were dug out using fingernails.  The floor has been
+packed down by many feet.  Small roots grow through the ceiling to hang
+in natural curtains, brushing your head and face.
+~
+0 9 0
+D2
+
+~
+~
+0 0 13576
+D0
+
+~
+~
+0 0 13578
+D3
+
+~
+~
+0 0 13580
+S
+#13578
+Burrow~
+  You are in a large hole in the wall.  Small scratch marks all over the
+walls show how the hole was dug out.  Bits of dead greenery line the
+floor and half way up the walls.  Sharp white things poke up through the
+dead foliage.
+~
+0 9 0
+D2
+
+~
+~
+0 0 13577
+D3
+
+~
+~
+0 0 13579
+E
+sharp white things floor~
+  Oh look, bone fragments.  How jolly to sleep on.  What tough skins
+those who lair here must have.
+~
+S
+#13579
+Creche~
+  You are in a large room.  The ceiling is low, but the room is wide and
+deep.  Dead leaves, bits of fur, pieces of down, feathers, cloth, and
+less identifiable things line the floor and half way up the walls.  This
+'nest' looks all nice and soft and comfy.  However, there is a rank,
+unpleasant odor in here.
+~
+0 8 0
+D1
+
+~
+~
+0 0 13578
+S
+#13580
+Burrow~
+  You are in a large hole in the wall.  Small scratch marks all over 
+the walls show how the hole was dug out.  Bits of dead greenery line the 
+floor and half way up the walls.  Sharp white things poke up through the
+dead foliage.
+~
+0 9 0
+D1
+
+~
+~
+0 0 13577
+E
+sharp white things floor~
+  Oh look, bone fragments.  How jolly to sleep on.  What tough skins
+those who lair here must have.
+~
+S
+#13581
+Secret Tunnel~
+  You are in a stone tunnel.  The stones have been carefully placed one
+atop the other and set into the walls of the tunnel, no mortar appears to
+have been used, only precision cutting and placement.  Rusting, cast iron
+wall brackets hold the remains of burnt out wooden torches.  The torches
+were used so long ago that not even the odor of charred wood remains.
+~
+0 13 0
+D1
+
+~
+single door~
+1 0 13568
+D3
+
+~
+~
+0 0 13582
+S
+#13582
+Secret Tunnel~
+  You are in a stone tunnel.  The stones have been carefully placed one
+atop the other and set into the walls of the tunnel, no mortar appears to
+have been used, only precision cutting and placement.  Rusting, cast iron
+wall brackets hold the remains of burnt out wooden torches.  The torches
+were used so long ago that not even the odor of charred wood remains.
+~
+0 9 0
+D1
+
+~
+~
+0 0 13581
+D0
+
+~
+~
+0 0 13585
+S
+#13583
+Hedge Maze~
+  You are in a hedge maze, but not a very tame one.  The hedges have not
+been pruned in far too long and have taken over the place.  At some spots
+you have to break some of the foliage to pass through.  A few thorns poke
+out from the hedges, trying to snag on you and your clothing.  A strange,
+too sweet smell hangs in the air.
+~
+0 4 3
+D2
+
+~
+~
+0 0 13500
+D0
+
+~
+~
+9 0 9903
+S
+#13584
+Hedge Maze~
+  You are in a hedge maze, but not a very tame one.  The hedges have not
+been pruned in far too long and have taken over the place.  At some spots
+you have to break some of the foliage to pass through.  A few thorns poke
+out from the hedges, trying to snag on you and your clothing.  A strange,
+too sweet smell hangs in the air.
+~
+0 4 3
+D0
+
+~
+~
+0 0 13501
+D2
+
+~
+~
+9 0 9906
+S
+#13585
+Secret Tunnel~
+  You are in a stone tunnel.  The stones have been carefully placed one
+atop the other and set into the walls of the tunnel, no mortar appears to
+have been used, only precision cutting and placement.  Rusting, cast iron
+wall brackets hold the remains of burnt out wooden torches.  The torches
+were used so long ago that not even the odor of charred wood remains. 
+Some stone steps lead upward.
+~
+0 13 0
+D2
+
+~
+~
+0 0 13582
+S
+#LAYOUT
+13500 1 419 1269 469 1319
+13501 1 945 1274 995 1324
+13502 1 419 1198 469 1248
+13503 1 489 1201 539 1251
+13504 1 557 1201 607 1251
+13505 1 556 1139 606 1189
+13506 1 620 1142 670 1192
+13507 1 490 1137 540 1187
+13508 1 488 1073 538 1123
+13509 1 619 1076 669 1126
+13510 1 683 1083 733 1133
+13511 1 554 1072 604 1122
+13512 1 425 1074 475 1124
+13513 1 425 1012 475 1062
+13514 1 425 948 475 998
+13515 1 490 946 540 996
+13516 1 359 945 409 995
+13517 1 357 1009 407 1059
+13518 1 295 1009 345 1059
+13519 1 294 1072 344 1122
+13520 1 292 948 342 998
+13521 1 292 883 342 933
+13522 1 360 880 410 930
+13523 1 491 878 541 928
+13524 1 552 876 602 926
+13525 1 552 951 602 1001
+13526 1 618 951 668 1001
+13527 1 619 881 669 931
+13528 1 618 1016 668 1066
+13529 1 620 815 670 865
+13530 1 620 750 670 800
+13531 1 553 751 603 801
+13532 1 683 748 733 798
+13533 1 555 817 605 867
+13534 1 491 813 541 863
+13535 1 488 752 538 802
+13536 1 488 691 538 741
+13537 1 548 692 598 742
+13538 1 421 688 471 738
+13539 1 547 628 597 678
+13540 1 611 631 661 681
+13541 1 680 634 730 684
+13542 1 949 1210 999 1260
+13543 1 1023 1207 1073 1257
+13544 1 1111 1205 1161 1255
+13545 1 1111 1139 1161 1189
+13546 1 1113 1069 1163 1119
+13547 1 1113 999 1163 1049
+13548 1 1115 926 1165 976
+13549 1 1031 926 1081 976
+13550 1 950 930 1000 980
+13551 1 883 923 933 973
+13552 1 813 926 863 976
+13553 1 814 999 864 1049
+13554 1 814 1067 864 1117
+13555 1 813 1138 863 1188
+13556 1 813 1204 863 1254
+13557 1 879 1208 929 1258
+13558 1 878 1134 928 1184
+13559 1 948 1131 998 1181
+13560 1 1024 1134 1074 1184
+13561 1 1027 1065 1077 1115
+13562 1 1026 998 1076 1048
+13563 1 952 999 1002 1049
+13564 1 883 1000 933 1050
+13565 1 883 1062 933 1112
+13566 1 951 1061 1001 1111
+13567 1 833 453 883 503
+13568 1 728 447 778 497
+13569 1 634 450 684 500
+13570 1 498 452 548 502
+13571 1 366 457 416 507
+13572 1 215 461 265 511
+13573 1 100 467 150 517
+13574 1 215 384 265 434
+13575 1 287 384 337 434
+13576 1 285 312 335 362
+13577 1 213 310 263 360
+13578 1 133 306 183 356
+13579 1 132 236 182 286
+13580 1 211 232 261 282
+13581 1 729 254 779 304
+13582 1 733 105 783 155
+13583 1 193 1272 243 1322
+13584 1 1193 1282 1243 1332
+13585 1 560 100 610 150
+~
+#ZONE
+#13500
+Garden Gnome Home~
+13585 30 2
+* AUTHOR: Stormy
+*                      room #1083 connects north to  hedge maze room #9908
+*                      hedge maze room #9908 connects south to room #1083
+*                      room #1084 connects south to hedge maze room #9906
+*                      hedge maze room #9906 connects north to room #1084
+*                      Connects ONLY to Hedge Maze with those two connection
+*                      points.
+*                      Will connect to 'Cemetary' as soon as that zone is finished...
+*                      Yup, that's what that secret tunnel is all about.
+*                      Speaking of which, you never thought you'd see doors in
+*                      plant maze, did you?
+D 0     13566     5     1    secret trapdoor goes down to 1067
+D 0     13567     4     1    trapdoor goes up to 1066
+D 0     13568     3     1    secret door goes west to 1081 secret tunnel
+D 0     13581     1     1    Door goes east to 1068 to gnome tunnels
+D 0     13584     2     1    secret door to hedge maze
+D 0     13583     0     1    secret door to hedge maze
+*                      Guess we better have some mobs.
+*                      And since nothing loads on the ground, it'll load on the mobs.
+M 0     13504     20     13502    Thorn Bush
+G 1     13500     99          Green ooze yummy!
+M 0     13506     20     13503    Shrubbery
+M 0     13503     20     13504    Gnome child in maze
+M 0     13502     18     13505    Gnome female in maze
+E 1     13504     99     16    wield whip
+M 0     13506     20     13506    Shrubbery
+M 0     13504     20     13507    Thorn Bush
+G 1     13500     99          Green ooze yummy!
+M 0     13501     18     13508    Gnome male in maze
+M 0     13507     20     13509    Topiary
+M 0     13503     20     13510    Gnome child in maze
+M 0     13506     20     13511    Shrubbery
+M 0     13502     18     13512    Gnome female in maze
+E 1     13504     99     16    wield whip
+M 0     13507     20     13513    Topiary
+M 0     13504     20     13514    Thorn Bush
+G 1     13500     99          Green ooze yummy!
+M 0     13507     20     13515    Topiary
+M 0     13508     12     13516    Lost Guest
+M 0     13504     20     13517    Thorn Bush
+G 1     13500     99          Green ooze yummy!
+M 0     13503     20     13518    Gnome child in maze
+M 0     13507     20     13519    Topiary
+M 0     13508     12     13520    Lost Guest
+M 0     13506     20     13521    Shrubbery
+M 0     13508     12     13522    Lost Guest
+M 0     13504     20     13524    Thorn Bush
+G 1     13500     99          Green ooze yummy!
+M 0     13507     20     13525    Topiary
+M 0     13506     20     13526    Shrubbery
+M 0     13507     20     13527    Topiary
+M 0     13501     18     13528    Gnome male in maze
+M 0     13503     20     13529    Gnome child in maze
+M 0     13502     18     13530    Gnome female in maze
+E 1     13504     99     16    wield whip
+M 0     13507     20     13531    Topiary
+M 0     13506     20     13532    Shrubbery
+M 0     13504     20     13533    Thorn Bush
+G 1     13500     99          Green ooze yummy!
+M 0     13507     20     13534    Topiary
+M 0     13501     18     13536    Gnome male in maze
+M 0     13507     20     13537    Topiary
+M 0     13503     20     13538    Gnome child in maze
+M 0     13502     18     13539    Gnome female in maze
+E 1     13504     99     16    wield whip
+M 0     13508     12     13540    Lost Guest
+M 0     13506     20     13541    Shrubbery
+M 0     13501     18     13542    Gnome male in maze
+M 0     13507     20     13543    Topiary
+M 0     13504     20     13544    Thorn Bush
+G 1     13500     99          Green ooze yummy!
+M 0     13503     20     13546    Gnome child in maze
+M 0     13506     20     13547    Shrubbery
+M 0     13502     18     13548    Gnome female in maze
+E 1     13504     99     16    wield a thorn whip!
+M 0     13507     20     13549    Topiary
+M 0     13508     12     13550    Lost Guest
+M 0     13504     20     13551    Thorn Bush
+G 1     13500     99          Green ooze yummy!
+M 0     13506     20     13552    Shrubbery
+M 0     13501     18     13553    Gnome male in maze
+M 0     13504     20     13554    Thorn Bush
+G 1     13500     99          Green ooze yummy!
+M 0     13503     20     13556    Gnome child in maze
+M 0     13506     20     13557    Shrubbery
+M 0     13502     18     13558    Gnome female in maze
+E 1     13504     99     16    Wield whip
+M 0     13508     12     13559    Lost Guest
+M 0     13504     20     13560    Thorn Bush
+G 1     13500     99          Green ooze yummy!
+M 0     13501     18     13562    Gnome male in maze
+M 0     13503     20     13564    Gnome child in maze
+M 0     13505     1     13566    Giant Venus Fly Trap in center of maze
+M 0     13502     18     13573    Gnome female in alcove
+M 0     13501     18     13574    Gnome male in tunnel
+M 0     13503     20     13575    Gnome child in burrow
+M 0     13502     18     13576    Gnome female in burrow
+M 0     13501     18     13576    Gnome male in burrow
+M 0     13501     18     13578    Gnome male in burrow
+M 0     13503     20     13579    Gnome child in Creche
+M 0     13500     10     13579    Baby loads in Creche
+M 0     13500     10     13579    Baby loads in Creche
+M 0     13500     10     13579    Baby loads in Creche
+M 0     13500     10     13579    Baby loads in Creche
+M 0     13502     18     13580    Gnome female in burrow
+M 0     13509     2     13582    Statue in the Secret Tunnel
+E 1     13501     30     16    Wield sword
+E 2     13503     30     17    Hold dagger
+E 3     13502     30     21    Visor over eyes
+M 0     13509     2     13582    Statue in the Secret Tunnel
+E 1     13501     30     16    Wield sword
+E 2     13503     30     17    Hold dagger
+E 3     13502     30     21    Visor over eyes
+S

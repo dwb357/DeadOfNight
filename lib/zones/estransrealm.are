@@ -284,13 +284,13 @@ a lion helm~
 The golden head of a lion, mouth open in a perpetual roar, lies here.
 ~
 use~
-9 100663621 17 1610613743
+9 33554757 17 1610613743
 10 10 0 0
 10 100000 200000
 A
 17 -15
 A
-45 9699363
+45 9699343
 E
 lion helm~
   This exquisitely crafted helm looks like a majestic lion, its jaws
@@ -304,13 +304,13 @@ an eagle helm~
 A silvery eagle's head lies here.
 ~
 use~
-9 100663364 17 1610613355
+9 33554500 17 1610613355
 5 5 0 0
 1 50000 200000
 A
 17 -25
 A
-39 25
+39 15
 E
 eagle helm~
   This helm is crafted from the lightest and hardest of mithrils.  It
@@ -324,7 +324,7 @@ an owl helm~
 A helm resembling the head of an owl lies here.
 ~
 use~
-9 100663364 17 1610613148
+9 33554500 17 1610613148
 5 5 0 0
 10 100000 200000
 A
@@ -352,14 +352,14 @@ use~
 A
 40 5
 L
-60
+45
 #12904
 shield striking~
 a shield of striking~
 A small shield lies here glowing with a holy light.
 ~
 use~
-5 167772487 24577 1610613739
+5 33554759 24577 1610613739
 0 8 8 14
 12 50000 200000
 A
@@ -516,7 +516,7 @@ A soul gem lies here looking valuable beyond comprehension.
 use~
 14 9 1064961 0
 6 2 100 10
-2 10000 5000
+2 50000 5000
 L
 30
 #12914
@@ -583,19 +583,6 @@ A
 18 3
 L
 65
-#12918
-orange domino mask~
-an orange domino mask~
-An orange rag lies on the floor.
-~
-use~
-13 134217728 524289 14680068
-0 0 0 0
-0 1000 100
-A
-46 4
-L
-50
 #12919
 blue red tights~
 some blue and red tights~
@@ -625,7 +612,7 @@ use~
 0 6 6 11
 5 50000 75000
 A
-32 20
+32 15
 A
 40 2
 E

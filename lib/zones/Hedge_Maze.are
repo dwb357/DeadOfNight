@@ -473,6 +473,11 @@ D3
 ~
 ~
 0 0 9912
+D0
+
+~
+~
+9 0 13584
 S
 #9907
 Hedge Maze~
@@ -513,6 +518,11 @@ D3
 ~
 ~
 0 0 9909
+D2
+
+~
+~
+9 0 13583
 S
 #9909
 Hedge Maze~
@@ -1173,6 +1183,11 @@ D3
 ~
 ~
 0 0 9929
+D1
+
+~
+~
+0 0 13600
 E
 grating ground~
   The ground has been excavated, then small planks have been placed
@@ -1332,4 +1347,6 @@ M 0     9910     4     9934    A Topiary Swan
 *                      Objects
 X 0     9905     9928          removing fountain
 O 0     9905     1     9928    perfume fountain
+D 0     9906     0     1    secret door north to garden gnomes
+D 0     9908     2     1    secret door south to garden gnomes
 S
