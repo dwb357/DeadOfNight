@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/04/18 20:24:43 $
-*  $Revision: 1.17 $
+*  $Date: 1996/04/22 00:29:05 $
+*  $Revision: 1.18 $
  */
 
 #include "config.h"
@@ -742,5 +742,17 @@ int room_of_object(struct obj_data *obj)
 	return room_of_object(obj->in_obj);
     else
 	return NOWHERE;
+}
+
+/* Search a given list for an object number, and return a ptr to that obj */
+struct obj_data *get_obj_in_list_num(int num, struct obj_data *list)
+{
+    struct obj_data *i;
+  
+    for (i = list; i; i = i->next_content)
+	if (i->item_number == num) 
+	    return(i);
+  
+    return(0);
 }
 

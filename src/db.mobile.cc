@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/04/06 22:27:46 $
-*  $Revision: 1.32 $
+*  $Date: 1996/04/18 23:18:40 $
+*  $Revision: 1.33 $
  */
 
 #include "config.h"
@@ -39,12 +39,8 @@
 #include "multiclass.h"
 #include "constants.h"
 #include "board.h"
-#include "sound.h"
-#include "actor.h"
 #include "util_mem.h"
 #include "utils.h"
-#include "mobact.h"
-#include "ringlog.h"
 #include "timers.h"
 #include "util_str.h"
 
@@ -54,18 +50,6 @@ long unique_mob = 0;
 FILE *mob_f;			/* file containing mob prototypes  */
 struct index_data *mob_index;	/* index table for mobile file     */
 int top_of_mobt = 10000;	/* top of mobile index table       */
-array_t character_list;		/* global l-list of chars          */
-
-static CHARACTER	next_id = 1;
-
-#define	CHAR_HASH	16383
-hash_header		mob_hash;
-
-typedef struct 
-{
-    event_t		event;
-    struct char_data*	mob;
-} mob_event_t;
 
 /*
 **  distributed monster stuff
@@ -79,7 +63,6 @@ struct char_data* clone_mobile(struct char_data* mob);
 struct char_data* create_mobile(void);
 void clone_opinion(Opinion* op);
 
-int mob_proc(mob_event_t* event, long when);
 void cancel_mobile_activity(struct char_data* mobile);
 void queue_mobile_activity(struct char_data* mob);
 int next_mobile_activity(struct char_data* mob);
@@ -88,10 +71,6 @@ void ComputeExp(struct char_data* mob);
 
 void boot_mobiles(const char* file)
 {
-    array_init(&character_list, 8196, 1024);
-
-    init_hash_table(&mob_hash, 0, CHAR_HASH);
-    
     if (!(mob_f = fopen(file, "r"))) {
 	perror(file);
 	exit(0);
@@ -133,10 +112,7 @@ struct char_data* make_mobile(int nr, int type)
 #endif
     
     if(mob)
-    {
 	char_to_world(mob);
-    }
-    
 	
     return mob;
 }
@@ -715,256 +691,6 @@ int MobVnum( struct char_data *c)
   }
   return(0);
 }
-
-int mob_sound_proc(mob_event_t* event, long)
-{
-    char buffer[256];
-    struct char_data* ch = event->mob;
-    
-    if(!number(0, 5))
-    {
-	if (ch->default_pos > POSITION_SLEEPING)
-	{
-	    if (GET_POS(ch) > POSITION_SLEEPING)
-	    {
-		/*
-		 *  Make the sound;
-		 */
-		MakeNoise(ch->in_room,
-			  ss_data(ch->sounds),
-			  ss_data(ch->distant_snds));
-	    }
-	    else if (GET_POS(ch) == POSITION_SLEEPING)
-	    {
-		/*
-		 * snore 
-		 */	 
-		sprintf(buffer, "%s snores loudly.\n\r", GET_NAME(ch));
-		MakeNoise(ch->in_room, buffer, "You hear a loud snore nearby.\n\r");
-	    }
-	}
-	else if (GET_POS(ch) == ch->default_pos)
-	{
-	    /*
-	     * Make the sound
-	     */       
-	    MakeNoise(ch->in_room,
-		      ss_data(ch->sounds),
-		      ss_data(ch->distant_snds));
-	}
-    }
-
-    event_queue_pulse((event_t*) event,
-		      next_pulse(PULSE_SOUND),
-		      (event_func) mob_sound_proc,
-		      NULL);
-
-    return 1;
-}
-
-void purge_mobiles(void)
-{
-    struct char_data*	ch;
-    
-    EACH_CHARACTER(iter, ch)
-    {
-	BEGIN_ACTOR(ch)
-	{
-	    fprintf(stderr, "Undeleted character: %s\n", GET_IDENT(ch));
-	    extract_char(ch);
-	}
-	END_ACTOR;
-    }
-    END_AITER(iter);
-
-    kill_index(mob_index, top_of_mobt);
-
-    array_kill(&character_list);
-
-    destroy_hash_table(&mob_hash, NULL);
-}
-
-void char_to_world(struct char_data* ch)
-{
-    if(ch->nr >= 0)
-    {
-	mob_index[ch->nr].number++;
-	mob_count++;
-    }
-
-    array_insert(&character_list, ch);
-
-    ch->myIdent = next_id++;
-
-    hash_enter(&mob_hash, ch->myIdent, ch);
-
-    queue_mobile_activity(ch);
-
-    OccurToMob(ch, 0, occurCreate, 0, NULL);
-}
-
-void char_from_world(struct char_data* ch)
-{
-    OccurToMob(ch, 0, occurDelete, 0, NULL);
-    
-    if(ch->nr >= 0)
-    {
-	mob_index[ch->nr].number--;
-	mob_count--;
-    }
-    
-    cancel_mobile_activity(ch);
-
-    hash_remove(&mob_hash, ch->myIdent);
-
-    array_delete(&character_list, ch);
-}
-
-struct char_data*	FindChar(CHARACTER id)
-{
-    return id ? (struct char_data*) hash_find(&mob_hash, id) : 0;
-}
-
-void queue_mobile_activity(struct char_data* mob)
-{
-    long       	when;
-    char*	mesg = NULL;
-    char	buf[256];
-    
-    /* if time isn't needed, or is no longer needed, cancel
-       any pending activity */
-    if((when = next_mobile_activity(mob)) < 0)
-    {
-	if(mob->timers[ACTIVITY_TIMER])
-	{
-	    ring_log(0, "discard mobact(%lx) for %s\n",
-		     mob->timers[ACTIVITY_TIMER], GET_NAME(mob));
-	    cancel_mobile_activity(mob);
-	}
-	return;
-    }
-    
-    if(!mob->timers[ACTIVITY_TIMER])
-    {
-	mob_event_t*	event;
-
-	CREATE(event, mob_event_t, 1);
-	event->mob = mob;
-	mob->timers[ACTIVITY_TIMER] = (event_t*) event;
-
-	sprintf(buf, "mobact %s", GET_NAME(mob));
-	mesg = buf;
-
-	when = number(1, when + 1);
-	
-	ring_log(0, "create mobact(%lx) for %s\n",
-		 mob->timers[ACTIVITY_TIMER], GET_NAME(mob));
-    }	    
-
-    /* if we're not queued, go ahead and queue it */
-    if(!mob->timers[ACTIVITY_TIMER]->list.list)
-    {
-	ring_log(0, "queue mobact(%lx) for %s\n",
-		 mob->timers[ACTIVITY_TIMER], GET_NAME(mob));
-	event_queue_pulse(mob->timers[ACTIVITY_TIMER], next_pulse(when),
-			  (event_func) mob_proc, mesg);
-    }
-}
-
-void cancel_mobile_activity(struct char_data* mobile)
-{
-    if(mobile->timers[ACTIVITY_TIMER])
-    {
-	ring_log(0, "cancel mobact(%lx) for %s\n",
-		 mobile->timers[ACTIVITY_TIMER], GET_NAME(mobile));
-	event_cancel(mobile->timers[ACTIVITY_TIMER], 1);
-	mobile->timers[ACTIVITY_TIMER] = 0;
-    }
-}
-
-int mob_proc(mob_event_t* event, long)
-{
-    struct char_data*	mob = event->mob;
-    char		died[256];
-    
-    strcpy(died, GET_NAME(mob));
-    
-    BEGIN_ACTOR(mob)
-    {
-	mobile_activity(mob);
-    }
-    ACTOR_FAILED
-    {
-	ring_log(0, "%s: died in mobact\n", died);
-	mob = NULL;
-    }
-    END_ACTOR;
-
-    if(mob)
-	queue_mobile_activity(mob);
-
-    return 1;
-}
-
-#define MOBILE_TIME	(PULSE_MOBILE * TICK_WRAP_COUNT)
-
-int next_mobile_activity(struct char_data* mob)
-{
-    struct room_data*	rp;
-    long		flags = 0;
-    
-    /* if we're hunting, make it quicker... */
-    if(mob->hunt_info)
-	return PULSE_MOBILE;
-    
-    if(IS_PC(mob))
-	return -1;
-
-    /* if there's a special proc and it gets idles */
-    if(IS_SET(mob->mob_act, ACT_IDLE) && mob->specials)
-	return MOBILE_TIME;
-    
-    /* stuff that always get's time */
-    if(IS_SET(mob->mob_act, ACT_SCAVENGER))
-	return MOBILE_TIME;
-
-    /* find out where we are */
-    rp = real_roomp(mob->in_room);
-
-    /* these require somebody in the room */
-    if(rp && (flags = (mob->mob_act & 
-		       (ACT_AFRAID | ACT_HATEFUL | ACT_GUARDIAN |
-			ACT_META_AGG | ACT_AGGRESSIVE))))
-    {
-	struct char_data*	targ;
-	
-	/* if we're just AGG then we gotta have a pc in the
-	   room, otherwise anybody will do, AFRAID, HATEFUL,
-	   and GUARDIAN should really check for an appropriate
-	   target, but... */
-	flags = flags != ACT_AGGRESSIVE;
-
-	for(targ = rp->people ; targ ; targ = targ->next_in_room)
-	{
-	    if((targ != mob) && (flags || IS_PC(targ)))
-		return MOBILE_TIME;
-	}
-    }
-    
-    /* wandering mobs always get pulses, this should probably
-       be optimized later so that STAY_ZONE wanders only wander
-       when the zone is occupied, but that would require us to
-       reactivate all mobs in a zone whenever a player changes
-       zones */
-    if(!IS_SET(mob->mob_act, ACT_SENTINEL))
-       return MOBILE_TIME;
-    
-    if(mob->fighting && mob->specials)
-	return MOBILE_TIME;
-    
-    return -1;
-}
-
 
 struct char_data* clone_mobile(struct char_data* mob)
 {

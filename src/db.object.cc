@@ -1,7 +1,7 @@
 /*
 *  $Author: egreen $
-*  $Date: 1996/05/03 03:21:25 $
-*  $Revision: 1.27 $
+*  $Date: 1996/05/17 20:34:30 $
+*  $Revision: 1.25 $
 */
 
 #include "config.h"
@@ -42,7 +42,6 @@
 #include "utils.h"
 
 /* globals */
-array_t object_list;
 struct index_data *obj_index;	/* index table for object file     */
 long obj_count=0;
 long unique_obj=0;
@@ -59,17 +58,8 @@ int obj_sound_timer(object_event* event, int now);
 #define ITEM_WEAR_SHIELD     512
 #define ITEM_WEAR_LIGHT	     65536
 
-static OBJECT		next_id = 1;
-
-#define MOB_HASH	16383
-hash_header		obj_hash;
-
 void boot_objects(const char* file)
 {
-    array_init(&object_list, 8196, 1024);
-    
-    init_hash_table(&obj_hash, 0, MOB_HASH);
-    
     if (!(obj_f = fopen(file, "r")))	{
 	perror(file);
 	exit(0);
@@ -701,37 +691,6 @@ struct obj_data *create_money( int amount )
     return(obj);
 }
 
-int obj_sound_timer(object_event* event, int)
-{
-    struct obj_data* j = event->object;
-    int room;
-    
-    if(!number(0,5))
-    {
-	if (j->carried_by)
-	    room = j->carried_by->in_room;
-	else if (j->equipped_by)
-	    room = j->equipped_by->in_room;
-	else if (j->in_room != NOWHERE)
-	    room = j->in_room;
-	else
-	    room = room_of_object(j);
-	/*
-	 *  broadcast to room
-	 */
-	  
-	if (OBJ_ACTION(j))
-	    MakeNoise(room, OBJ_ACTION(j), OBJ_ACTION(j));
-    }
-
-    event_queue_pulse((event_t*) event,
-		      next_pulse(j->value[0]),
-		      (event_func) obj_sound_timer,
-		      NULL);
-    
-    return 1;
-}
-
 int getFreeAffSlot( struct obj_data *obj)
 {
   int i;
@@ -743,104 +702,4 @@ int getFreeAffSlot( struct obj_data *obj)
   slog("Error in getFreeAffSlot");
   return(-1); /* do a check for -1 when returning from the call */
   /* abort(); */
-}
-
-void purge_objects(void)
-{
-    int			i;
-    struct obj_data*	obj;
-    
-    EACH_OBJECT(iter, obj)
-    {
-	fprintf(stderr, "Undeleted object: %s\n", OBJ_NAME(obj));
-	extract_obj(obj);
-    }
-    END_AITER(iter);
-
-    for(i = 0 ; i <= top_of_objt ; ++i)
-    {
-	if(obj_index[i].proto)
-	    free_obj((struct obj_data*) obj_index[i].proto);
-    }
-    
-    kill_index(obj_index, top_of_objt);
-
-    array_kill(&object_list);
-}
-
-struct obj_data*	FindObject(OBJECT id)
-{
-    return id ? (struct obj_data*) hash_find(&obj_hash, id) : 0;
-}
-
-
-void obj_to_world(struct obj_data* obj)
-{
-    char		buf[256];
-
-    array_insert(&object_list, obj);
-
-    obj->myIdent = next_id++;
-    hash_enter(&obj_hash, obj->myIdent, obj);
-	
-    if((ITEM_TYPE(obj) == ITEM_AUDIO) && obj->value[0])
-    {
-	object_event*	event;
-	int			when = next_pulse(number(1, obj->value[0]));
-	    
-	CREATE(event, object_event, 1);
-	event->object = obj;
-
-	sprintf(buf, "object sound %s", OBJ_NAME(obj));
-	obj->sound_timer = event_queue_pulse((event_t*) event,
-					     when,
-					     (event_func) obj_sound_timer,
-					     buf);
-    }
-
-    if(ITEM_TYPE(obj) == ITEM_CONTAINER && obj->value[0] == 1)
-    {
-	object_event*	event;
-	extern int corpse_timer(object_event* event, long now);
-	    
-	CREATE(event, object_event, 1);
-	event->object = obj;
-
-	if(strncmp(ss_data(obj->name), "corpse ", 7))
-	    sprintf(buf, "head %s", OBJ_NAME(obj));
-	else
-	    sprintf(buf, "corpse %s", OBJ_NAME(obj));
-	obj->corpse_timer = event_queue_pulse((event_t*) event,
-					      next_pulse(PULSE_PER_MUD_HOUR),
-					      (event_func) corpse_timer,
-					      buf);
-    }
-	   
-    if(obj->item_number > 0)
-    {
-	if(count_objects)
-	    obj_index[obj->item_number].number++;
-    }
-
-    OccurToObj(obj, 0, occurCreate, 0, NULL);
-}
-
-void obj_from_world(struct obj_data* obj)
-{
-    OccurToObj(obj, 0, occurDelete, 0, NULL);
-    
-    array_delete(&object_list, obj);
-
-    hash_remove(&obj_hash, obj->myIdent);
-    
-    if(obj->corpse_timer)
-	event_cancel(obj->corpse_timer, 1);
-    obj->corpse_timer = 0;
-    
-    if(obj->sound_timer)
-	event_cancel(obj->sound_timer, 1);
-    obj->sound_timer = 0;
-    
-    if(count_objects && (obj->item_number > 0))
-	obj_index[obj->item_number].number--;
 }

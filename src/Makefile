@@ -1,8 +1,8 @@
 #
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
-#  $Author: dwb $
-#  $Date: 1996/05/09 08:09:05 $
+#  $Author: egreen $
+#  $Date: 1996/05/17 20:34:23 $
 #  $Revision: 1.33 $
 #
 
@@ -116,6 +116,7 @@ DMS_C =  \
 	periodic.$C \
 	process.$C \
 	recept.$C \
+	relate.$C \
 	sblock.$C \
 	scripts.$C \
 	shop.$C \
@@ -248,7 +249,7 @@ ALL_FILES = $(HDRS) $(SYS_HDRS) $(SRCS) $(OTHER_FILES)
 
 TAR_FILE = ../src.tar.z
 
-all : dmserver
+all : dmserver db.a
 
 install: $(PROGS)
 	install $(PROGS) ../bin

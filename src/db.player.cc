@@ -2,7 +2,7 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: egreen $
-*  $Date: 1996/05/05 02:16:05 $
+*  $Date: 1996/05/17 20:34:30 $
 *  $Revision: 1.41 $
  */
 
@@ -1300,8 +1300,6 @@ void boot_players(const char* dir)
 		add_char_to_hero_list(ch);
 
 	    extract_char(ch);
-
-	    array_collapse(&object_list);
 	}
 	END_ACTOR;
     }
@@ -1660,7 +1658,7 @@ struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl)
   {
     obj = clone_object(tmpl);
     obj->item_number = -1;
-    array_insert(&object_list, obj);
+    obj_to_world(obj);
     print_log("%s: Made %s from whole cloth!",
 	    GET_IDENT(ch), OBJ_NAME(obj));
   }

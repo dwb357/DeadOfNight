@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/04/27 23:27:43 $
-*  $Revision: 1.13 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:31 $
+*  $Revision: 1.12 $
 */
 
 #include "config.h"
@@ -176,10 +176,6 @@ int total_exp(int level)
 }
 #endif
 
-void add_char_to_hero_list(struct char_data *ch)
-{
-}
-
 int NewSkillSave(struct char_data* ch, struct char_data* vict,
 		 int skillNo, int extraMods, long immunes)
 {
@@ -191,10 +187,6 @@ void do_look(struct char_data* ch, char* arg, int cmd)
 }
 
 void do_death_trap(struct char_data* v)
-{
-}
-
-void MakeNoise(int room, char* local_snd, char* distant_snd)
 {
 }
 
@@ -215,14 +207,6 @@ char* spell_name(int spellno)
     return "no named spells";
 }
 
-void stop_charging(struct char_data* ch)
-{
-}
-
-void mobile_activity(struct char_data* ch)
-{
-}
-
 int next_pulse(int wait)
 {
     return 0;
@@ -239,17 +223,6 @@ event_t* event_queue_pulse(event_t* theEvent, long pulse,
 }
 
 void event_free(event_t*)
-{
-}
-
-struct object_event;
-
-int corpse_timer(object_event* event, long now)
-{
-    return 0;
-}
-
-void update_regens(struct char_data* ch, int which)
 {
 }
 
@@ -281,6 +254,48 @@ bool OccurToRoom(room_data*, char_data*, OccurType, long, const char*)
 }
 
 int EXP_TO_LEVEL(struct char_data* ch, int level)
+{
+    return 0;
+}
+
+void add_char_to_hero_list(struct char_data *ch)
+{
+}
+
+void char_to_world(struct char_data* ch)
+{
+}
+
+void char_from_world(struct char_data* ch)
+{
+}
+
+void obj_to_world(struct obj_data* ch)
+{
+}
+
+void obj_from_world(struct obj_data* ch)
+{
+}
+
+void update_regens(struct char_data* ch, int flags)
+{
+}
+
+void stop_charging(struct char_data* ch)
+{
+}
+
+void queue_mobile_activity(struct char_data* ch)
+{
+}
+
+struct char_data* FindChar(CHARACTER id)
+{
+    return 0;
+}
+
+struct obj_data* get_obj_num(int id)
 {
     return 0;
 }

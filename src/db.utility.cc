@@ -1,6 +1,6 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/03/31 03:39:09 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:31 $
 *  $Revision: 1.9 $
 */
 
@@ -201,21 +201,6 @@ int parse_dice(const char* file, int ident,
 	return 0;
 
     return 1;
-}
-
-/*search the entire world for an object number, and return a pointer  */
-struct obj_data *get_obj_num(int nr)
-{
-    struct obj_data *i;
-
-    EACH_OBJECT(iter, i)
-    {
-	if (i->item_number == nr) 
-	    break;
-    }
-    END_AITER(iter);
-    
-    return i;
 }
 
 int IsLevelOk(struct char_data* ch, struct obj_data* obj)
