@@ -5,8 +5,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:38 $
-*  $Revision: 1.24 $
+*  $Date: 2002/11/10 01:29:57 $
+*  $Revision: 1.25 $
  */
 
 #include "util_mem.h"
@@ -68,7 +68,7 @@ public:
     const char*	tag(void) const            {
         return m_tag.c_str();
     }
-    void	tag(const char* fmt, va_list args);
+    void	tag(const char* fmt, va_list args) __attribute__((format (printf,2,0)));
     void	tag(const char* tag, ...) __attribute__((format (printf,2,3)));
     long	when(void) const	   {
         return m_when;

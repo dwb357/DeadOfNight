@@ -57,7 +57,7 @@ DOMAttr* setAttribute(DOMDocument* document,
     char		valStr[32];
     snprintf(valStr, sizeof(valStr), "%lu", value);
 
-    return setAttribute(document, element, name, (const char*) valStr);
+    return setAttribute(document, element, name, valStr);
 }
 
 DOMAttr* setAttribute(DOMDocument* document,
@@ -249,7 +249,8 @@ void XMLDump(const DOMNode* node, int indent, bool recurse, ostream& str)
     {
     case DOMNode::DOCUMENT_TYPE_NODE:
 	{
-	    DOMDocumentType* dt = (DOMDocumentType*)(node);
+	    const DOMDocumentType* dt =
+		dynamic_cast<const DOMDocumentType*>(node);
 
 	    if(dt->getPublicId())
 	    {

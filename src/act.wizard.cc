@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/03/05 06:03:26 $
-*  $Revision: 1.248 $
+*  $Author: sedmonds $
+*  $Date: 2003/03/10 02:25:15 $
+*  $Revision: 1.249 $
 ************************************************************************* */
 
 #include "system.h"
@@ -68,7 +68,9 @@
 extern "C" {
 #endif
 
+#ifndef HAVE_UNISTD_H
     char* crypt(const char*, const char*);
+#endif
 
 #ifdef AUX
     FILE* popen(const char*, const char*);
@@ -381,7 +383,7 @@ void do_instazone(COMMAND_ARGS) {
         return;
     }
 
-    fp = (FILE *)MakeZoneFile(ch);
+    fp = MakeZoneFile(ch);
 
     if (!fp) {
         send_to_char("Couldn't make file.. try again later\n\r", ch);
@@ -1194,7 +1196,7 @@ void affects_stat(game_data* k, string_block& sb) {
                     case APPLY_IMMUNE:
                         snprintbit((*aff)->modifier(i), immunity_names, buf2,sizeof(buf2));
                         sb.printf("     %s to %s\n\r",
-                                  (const char*) apply_types[(int) (*aff)->location(i)], buf2);
+                                  apply_types[(*aff)->location(i)], buf2);
                         break;
 
 		    case APPLY_RACIAL_WEAPON:
@@ -1249,7 +1251,7 @@ void do_stat(COMMAND_ARGS) {
     } else if (!str_cmp("zone", arg1)) {
         rm = real_roomp(ch->in_room);
         zone_data* zone;
-        if (rm->zone<0||rm->zone>=(int) zone_table.size()) {
+        if (rm->zone<0||rm->zone>=static_cast<int>(zone_table.size())) {
             sb.append("You're somewhere funky, here is a less interesting place.\n\r");
             zone=&zone_table[0];
         } else
@@ -1281,7 +1283,7 @@ void do_stat(COMMAND_ARGS) {
             sb.append("\n\rNo Special Proc");
 
         sb.append("\n\rRoom flags: ");
-        snprintbit((unsigned long) rm->room_flags,room_bits,buf,sizeof(buf));
+        snprintbit(rm->room_flags,room_bits,buf,sizeof(buf));
         sb.append(buf);
         sb.printf("  light: %ld", rm->light);
         if(!IS_SET(rm->room_flags, INDOORS))
@@ -1381,7 +1383,7 @@ void do_stat(COMMAND_ARGS) {
                     sb.append(rm->dir_option[i]->general_description);
                 else
                     sb.append("UNDEFINED\n\r");
-                snprintbit((unsigned long) rm->dir_option[i]->exit_info,
+                snprintbit(rm->dir_option[i]->exit_info,
                           exit_bits,buf2,sizeof(buf2));
                 sb.printf(
                     "Exit flag: %s \n\rKey no: %ld\n\rTo room (R-Number): %ld\n\r",
@@ -1573,7 +1575,7 @@ void do_stat(COMMAND_ARGS) {
             if((eq = FindObject(k->equipment[WEAR_ONHAND])) != NULL &&
                     eq->type_flag == ITEM_WEAPON) {
                 sb.printf("  Weapon: %s for %ldd%ld ",
-                          (const char*) attack_hit_text[eq->value[3]].plural,
+                          attack_hit_text[eq->value[3]].plural,
                           eq->value[1], eq->value[2]);
             }
 
@@ -1581,7 +1583,7 @@ void do_stat(COMMAND_ARGS) {
                     eq->type_flag == ITEM_WEAPON &&
                     GET_SKILL(k, SKILL_DUAL_WIELD) > 0) {
                 sb.printf("  Offhand: %s for %ldd%ld ",
-                          (const char*) attack_hit_text[eq->value[3]].plural,
+                          attack_hit_text[eq->value[3]].plural,
                           eq->value[1], eq->value[2]);
             }
         }
@@ -1592,7 +1594,8 @@ void do_stat(COMMAND_ARGS) {
                   IS_CARRYING_W(k),
                   IS_CARRYING_N(k) );
 
-        sb.printf("Items in inventory: %d  ", (int) k->carrying.size());
+        sb.printf("Items in inventory: %d  ", 
+		  static_cast<int>(k->carrying.size()));
 
 	{
 	    int count2 = 0;
@@ -1927,7 +1930,9 @@ void do_stat(COMMAND_ARGS) {
                 case APPLY_SKILL: {
                         applyspell=spell_by_number((at->modifier>>16) & 0xffff);
                         if (applyspell)
-                            sb.printf("    Affects: %s %s By %ld\n\r", buf2, (const char*) applyspell->name, at->modifier & 0xffff );
+                            sb.printf("    Affects: %s %s By %ld\n\r", buf2, 
+				      applyspell->name,
+				      at->modifier & 0xffff );
                         else
                             sb.printf("    Affects: %s no. %ld By %ld\n\r", buf2, (at->modifier>>16) & 0xffff, at->modifier & 0xffff );
                     }
@@ -2282,7 +2287,7 @@ public:
         if (delta <= 0) {
             descriptor_data *d;
 
-            print_log("shutdown occuring: %s", ctime((time_t*) &now));
+            print_log("shutdown occuring: %s", ctime(reinterpret_cast<time_t*>(&now)));
 
             EACH_DESCRIPTOR(d) {
                 char_data* tmp_char = FindChar(d->character);
@@ -2758,9 +2763,9 @@ void do_zreset(COMMAND_ARGS) {
     z = atoi(argument);
 
     if (z == -1)
-	for (i = 0; i < (int) zone_table.size() ; i++)
+	for (i = 0; i < static_cast<int>(zone_table.size()) ; i++)
 	    reset_zone(i);
-    else if (z >= 0 && z < (int) zone_table.size())
+    else if (z >= 0 && z < static_cast<int>(zone_table.size()))
 	reset_zone(z);
     else {
 	send_to_char("That's not a real zone.\n\r", ch);
@@ -3789,22 +3794,22 @@ void do_show(COMMAND_ARGS) {
                 break;
             }
             sb.printf("%4d %-32s %4dm %4dm %6d-%-6d %-8.8s %d\n\r",
-                      zone, (const char*) (*zd).name, (*zd).lifespan,
+                      zone, (*zd).name.c_str(), (*zd).lifespan,
                       (*zd).age, bottom, (*zd).top,
                       mode, (*zd).pcs_in_zone);
             bottom = (*zd).top+1;
         }
     } else if(is_abbrev(buf, "objects")) {
-        which_i = (index_table<game_data*>*) &obj_index;
+        which_i = reinterpret_cast<index_table<game_data*>*>(&obj_index);
         goto do_list;
     } else if(is_abbrev(buf, "mobiles")) {
-        which_i = (index_table<game_data*>*) &mob_index;
+        which_i = reinterpret_cast<index_table<game_data*>*>(&mob_index);
 
     do_list:
         only_argument(argument, zonenum);
         zone = -1;
         if (1==sscanf(zonenum,"%d", &zone) &&
-	    ( zone<0 || zone > (int) zone_table.size()))
+	    ( zone<0 || zone > static_cast<int>(zone_table.size())))
             sb.append("That is not a valid zone_number\n\r");
 
         else {
@@ -3838,7 +3843,7 @@ void do_show(COMMAND_ARGS) {
 	{
 	    FLAGS	flags = getbit(zonenum, room_bits);
 
-	    if((FLAGS) -1 == flags)
+	    if(static_cast<FLAGS>(-1) == flags)
 		print_ch(ch, "Unknown flags: %s\n", zonenum);
 	    else
 	    {
@@ -3846,7 +3851,7 @@ void do_show(COMMAND_ARGS) {
 		iter.iterate();
 	    }
 	}
-	else if(zone < 0 || zone >= (int) zone_table.size())
+	else if(zone < 0 || zone >= static_cast<int>(zone_table.size()))
 	{
 	    sb.printf("Illegal zone #%d\n\r", zone);
         }
@@ -3944,7 +3949,7 @@ public:
                 m_pulse += PULSE_PER_MUD_HOUR;
             print_ch(ch, "Tick Time:  %5ld\n\r", m_pulse);
 
-            elapsed = elapsed / (double) m_pulse;
+            elapsed = elapsed / static_cast<double>(m_pulse);
             print_ch(ch, "Avg. Time:  %12.6f\n\r", elapsed);
 
             tr_dump_char(ch, busy_times, busy_count);
@@ -4148,7 +4153,7 @@ void do_judge(COMMAND_ARGS) {
 	{ "nothief",	PLR_THIEF,	0,		"not a thief" },
 	{ "innocent",	PLR_THIEF | PLR_PKILLER | PLR_LOSER,
 	  0,		"innocent" },
-	{ (const char*) NULL }
+	{ NULL }
     };
     flag_table	*the_flag;
     int	tflag;
@@ -4202,14 +4207,14 @@ void do_judge(COMMAND_ARGS) {
         victim->flags |= the_flag->bits_on;
 
         if(ch != victim) {
-            snprintf(buf, sizeof(buf), "You judge $N %s", (const char*) the_flag->mesg);
+            snprintf(buf, sizeof(buf), "You judge $N %s", the_flag->mesg);
             act(buf, false, ch, NULL, victim, TO_CHAR);
-            snprintf(buf, sizeof(buf), "$n has judged you %s", (const char*) the_flag->mesg);
+            snprintf(buf, sizeof(buf), "$n has judged you %s",  the_flag->mesg);
             act(buf, false, ch, NULL, victim, TO_VICT);
         } else {
-            print_ch(ch, "You judge yourself %s\n\r", (const char*) the_flag->mesg);
+            print_ch(ch, "You judge yourself %s\n\r",  the_flag->mesg);
         }
-        snprintf(buf, sizeof(buf), "$n has judged $N %s", (const char*) the_flag->mesg);
+        snprintf(buf, sizeof(buf), "$n has judged $N %s",  the_flag->mesg);
         act(buf, false, ch, NULL, victim, TO_WORLD_NOTVICT);
 
         if( (IS_SET( tflag, PLR_PKILLER) || IS_SET( tflag, PLR_LOSER) ||
@@ -4230,7 +4235,7 @@ void do_judge(COMMAND_ARGS) {
 void finger_input(process_t* proc, char* line, int len) {
     char_data*	ch;
 
-    if((ch = FindChar((GAMEDATA) proc->refcon)) != NULL)
+    if((ch = FindChar(reinterpret_cast<GAMEDATA>(proc->refcon))) != NULL)
         send_to_char(line, ch);
 
 }
@@ -4262,7 +4267,7 @@ void do_finger(COMMAND_ARGS) {
         targ = buf;
     }
 
-    if(!(process_create((void*) ch->Ident(),
+    if(!(process_create(reinterpret_cast<void*>(ch->Ident()),
                         NULL, finger_input, finger_input,
                         "/usr/bin/finger", "finger", targ, NULL)))
         send_to_char("Can't launch finger.\n\r", ch);
@@ -4307,7 +4312,7 @@ void do_skills(COMMAND_ARGS) {
                 sb.printf("%3d%c%-19s%s",
 			  (*it),
                           CanLearn(victim, skill2) ? ' ' : '*',
-                          (const char*) skill2->name,
+                           skill2->name,
                           ((col++ % 3) == 2) ? "\n\r" : "   ");
             }
         }
@@ -4329,7 +4334,7 @@ void do_skills(COMMAND_ARGS) {
 	SET_SKILL(victim, sinfo->skill, atoi(value));
 
     print_ch(ch, "%19s %3d%c\n\r",
-             (const char*) sinfo->name,
+	     sinfo->name,
 	     GET_SKILL(victim, sinfo->skill),
              CanLearn(victim, sinfo) ? ' ' : '*');
 }

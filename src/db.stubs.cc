@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:11 $
+*  $Revision: 1.63 $
 */
 
 #include "system.h"
@@ -112,10 +112,10 @@ bool CAN_SEE(const char_data* ch, const char_data* vict) {
 
 /* Calculate the MUD time passed over the last t2-t1 centuries (secs) */
 time_info_data mud_time_passed(time_t t2, time_t t1) {
-    long secs;
+    time_t secs;
     time_info_data now;
 
-    secs = (long) (t2 - t1);
+    secs = (t2 - t1);
 
     now.hours = (secs/SECS_PER_MUD_HOUR) % 24; /* 0..23 hours */
     secs -= SECS_PER_MUD_HOUR*now.hours;

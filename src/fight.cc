@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:12 $
+*  $Revision: 1.304 $
 */
 
 #include "system.h"
@@ -277,7 +277,7 @@ public:
                 true,charger,0,victim,TO_VICT);
             hit(charger, victim, TYPE_MELEE);
         } else if(clearpath(charger, charger->in_room, m_dir)) {
-            do_move(charger, "\0", (CmdType) (m_dir + 1));
+            do_move(charger, "\0", static_cast<CmdType>(m_dir + 1));
         } else {
             stop_charging(charger);
             act("$n growls and starts searching for $N.",
@@ -1241,7 +1241,8 @@ void group_gain(char_data *ch, char_data *victim) {
 
     if(no_members >= 1)
 	// calculate how much exp each level involved is worth
-        share = (double) GET_EXP(victim) / (double) no_members;
+        share = (static_cast<double>(GET_EXP(victim)) /
+		 static_cast<double>(no_members));
     else
         share = 0.;
 
@@ -1250,15 +1251,22 @@ void group_gain(char_data *ch, char_data *victim) {
     share /= 2.;
 
     if(IS_AFFECTED(k, AFF_GROUP) && (k->in_room == ch->in_room)) {
-	double exp = max((double) exp_level(k, false) * share, 1.0);
-        gain_exp(k, (experience_t) exp, false);
+	experience_t exp = static_cast<experience_t>(static_cast<double>(exp_level(k, false)) * share);
+
+	if(exp < 1)
+	    exp = 1;
+
+        gain_exp(k, exp, false);
         change_alignment(k, victim);
     }
 
     EACH_FOLLOWER(k, f) {
 	if(IS_AFFECTED(f, AFF_GROUP) && (f->in_room == ch->in_room)) {
-	    double exp = max((double) exp_level(f, false) * share, 1.0);
-	    gain_exp(f, (experience_t) exp, false);
+	    experience_t exp = static_cast<experience_t>(static_cast<double>(exp_level(f, false)) * share);
+
+	    if(exp < 1)
+		exp = 1;
+	    gain_exp(f, exp, false);
 	    change_alignment(f, victim);
 	}
     } END;
@@ -1684,10 +1692,10 @@ int DamageTrivia(char_data *ch, char_data *v,
     };
 
     if(IS_AFFECTED(v, AFF_SANCTUARY))
-        dam = max((int)(dam/2), 0); /* sanc = 1/2 damage */
+        dam = max(dam/2, 0); /* sanc = 1/2 damage */
 
     if(IsWeaponTooHeavy(ch, wpn))
-        dam = max((int)(dam * 2 / 3), 0);
+        dam = max(dam * 2 / 3, 0);
 
     if(GET_MOVE(ch)<(GET_MAX_MOVE(ch)*15/100)) {
         dam = dam * 2 / 3;	/* low mv = 2/3's normal damage */
@@ -1757,10 +1765,13 @@ void DoDamage(char_data *ch, char_data *v, int dam, int type) {
         dam *= 2;
 
     if(ch && IS_PC(ch) && GET_MAX_HIT(v) && !IS_PC(v)) {
-        double exp = min((double) GET_EXP(v) * (double) dam /
-                         2. / (double) GET_MAX_HIT(v),
-                         10000.);
-        gain_exp(ch, (experience_t) exp, true);
+	double exp = (static_cast<double>(GET_EXP(v) / 2) *
+		      static_cast<double>(dam) /
+		      static_cast<double>(GET_MAX_HIT(v)));
+	if(exp > 10000.)
+	    exp = 10000.;
+
+        gain_exp(ch, static_cast<experience_t>(exp), true);
     }
 
     use_hp(v, dam);
@@ -1843,7 +1854,7 @@ void FireShieldCheck(char_data* ch, char_data* v,
 
 void DamageMessages(char_data *ch, char_data *v, int dam,
                     int attacktype) {
-    int nr, max_hit, i;
+    int max_hit, i;
     message_type *messages;
 
     if(attacktype == 0)
@@ -1862,9 +1873,9 @@ void DamageMessages(char_data *ch, char_data *v, int dam,
         if(i < MAX_MESSAGES) {
             obj_data* weapon = FindObject(ch->equipment[WEAR_ONHAND]);
 
-            nr = number(0, fight_messages[i].number_of_attacks - 1);
+            size_t nr = number(0, fight_messages[i].number_of_attacks - 1);
 
-            if (nr<(int)fight_messages[i].msg.size())
+            if (nr<fight_messages[i].msg.size())
                 messages=&fight_messages[i].msg[nr];
             else
                 messages=&fight_messages[i].msg.back();
@@ -2500,11 +2511,11 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco) {
 
         // npcs that have AFF_DODGE automatically get some skill
         if(!IS_PC(victim) && IS_AFFECTED(victim, AFF_DODGE))
-            dodge = (double) MaxSkill / 100.;
+            dodge = static_cast<double>(MaxSkill) / 100.;
 
         // if they have skills, use their dodge skill
         else if(!victim->skills.empty())
-	    dodge = (double) GET_SKILL(victim, SKILL_DODGE) / 100.;
+	    dodge = static_cast<double>(GET_SKILL(victim, SKILL_DODGE)) / 100.;
 
         // if they have no dodge skill, they get hit
 	if(.01 > dodge)
@@ -2514,9 +2525,9 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco) {
         if(victim->binded_by || GET_POS(victim) <= POSITION_SITTING)
             return 2;
 
-        dodge = (double)(GET_DEX(victim)-GET_DEX(ch)+15) * dodge;
+        dodge = static_cast<double>(GET_DEX(victim)-GET_DEX(ch)+15) * dodge;
 
-        if(number(1, 40) < (int)(dodge)) {
+        if(number(1, 40) < dodge) {
             act("$n dodges $N's blow.", false, victim, 0, ch, TO_NOTVICT);
             act("You dodge $N's blow.", false, victim, 0, ch, TO_CHAR);
             act("$n dodges your blow.", false, victim, 0, ch, TO_VICT);
@@ -2747,9 +2758,11 @@ void range_hit(char_data *ch, char_data *targ,
         obj_to_room(missile, targ->in_room);
         act("You missed $N!", true,ch,0,targ,TO_CHAR);
         act("$n narrowly misses $N!", true,ch,0,targ,TO_ROOM);
-        snprintf(buf,sizeof(buf),"$p from %s narrowly misses you!\n\r", (const char*) dir_from[dir]);
+        snprintf(buf,sizeof(buf),"$p from %s narrowly misses you!\n\r", 
+		 dir_from[dir]);
         act(buf, true,targ,missile,0,TO_CHAR);
-        snprintf(buf,sizeof(buf),"$p from %s narrowly misses $n!", (const char*) dir_from[dir]);
+        snprintf(buf,sizeof(buf),"$p from %s narrowly misses $n!", 
+		 dir_from[dir]);
         act(buf, true,targ,missile,0,TO_ROOM);
 
         if(!IS_PC(targ)) {
@@ -2766,9 +2779,9 @@ void range_hit(char_data *ch, char_data *targ,
 
     obj_to_char(missile, targ);
     dam = dice(missile->value[1],missile->value[2]);
-    snprintf(buf,sizeof(buf),"$p %s hits you!\n\r", (const char*)dir_from[dir]);
+    snprintf(buf,sizeof(buf),"$p %s hits you!\n\r", dir_from[dir]);
     act(buf, true,targ,missile,0,TO_CHAR);
-    snprintf(buf,sizeof(buf),"$p %s hits $n!", (const char*) dir_from[dir]);
+    snprintf(buf,sizeof(buf),"$p %s hits $n!", dir_from[dir]);
     act(buf, true,targ,missile,0,TO_ROOM);
     snprintf(buf, sizeof(buf), "%s is dead! R.I.P.\n\r", GET_NAME(targ).c_str());
 
@@ -2808,7 +2821,7 @@ void stop_charging(char_data* charger) {
 
 bool is_charging(char_data* charger, char_data* chargee) {
     return (charger->timers[CHARGE_TIMER] &&
-            ((ChargeEvent*) charger->timers[CHARGE_TIMER])->charging(chargee));
+            reinterpret_cast<ChargeEvent*>(charger->timers[CHARGE_TIMER])->charging(chargee));
 }
 
 /* control the fights going on */
@@ -3269,7 +3282,7 @@ bool ItemSave(char_data* ch, obj_data *i, int dam_type) {
         if(num >= 20)
             return true;
 
-        if(num >= ItemSaveThrows[(int)GET_ITEM_TYPE(i)-1][dam_type-1])
+        if(num >= ItemSaveThrows[GET_ITEM_TYPE(i)-1][dam_type-1])
             return true;
     }
 

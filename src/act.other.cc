@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/02/25 06:34:09 $
-*  $Revision: 1.100 $
+*  $Date: 2003/02/26 12:57:17 $
+*  $Revision: 1.101 $
 ************************************************************************* */
 
 #include "system.h"
@@ -16,6 +16,12 @@
 #include <csignal>
 #ifdef HAVE_STDLIB_H
 #include <cstdlib>
+#endif
+#include <vector>
+#include <stack>
+#include <typeinfo>
+#ifdef HAVE_UNISTD_H
+#include <unistd.h>
 #endif
 
 #include "structs.h"
@@ -40,16 +46,10 @@
 #include "race.h"
 #include "util_mem.h"
 #include "utils.h"
-#ifdef HAVE_UNISTD_H
-#include <unistd.h>
-#endif
 #include "sblock.h"
 #include "shop.h"
 #include "util_num.h"
 #include "vnum.h"
-
-#include <vector>
-#include <stack>
 
 /* forward declarations */
 void FailSteal(char_data* ch, char_data* victim, int percent,
@@ -461,7 +461,7 @@ void do_commands(COMMAND_ARGS) {
 
     for(no = 0, c = cmd_list ; c->name ; c++) {
         if ((GET_MAX_LEVEL(ch) >= c->minimum_level) && !c->godcmd) {
-            sb.printf("%-13s", (const char*) c->name);
+            sb.printf("%-13s", c->name);
             if (!(++no % 6))
                 sb.append("\n\r");
         }
@@ -836,7 +836,7 @@ void do_recite(COMMAND_ARGS) {
                     if(IS_SET(spell->targets, TAR_VIOLENT) &&
                             check_peaceful(ch, "Impolite magic is banned here.\n\r"))
                         continue;
-                    spell->cast((byte) scroll->value[0],
+                    spell->cast(scroll->value[0],
                                 ch, "", SPELL_TYPE_SCROLL, target);
                 }
             }
@@ -888,7 +888,7 @@ void do_use(COMMAND_ARGS) {
         if(check_nomagic(ch))
             return;
 
-        spell->cast((byte) stick->value[0],
+        spell->cast(stick->value[0],
                     ch, "", SPELL_TYPE_STAFF, 0);
 
         stick->value[2]--;
@@ -939,7 +939,7 @@ void do_use(COMMAND_ARGS) {
         stick->value[2]--;
 	ch->set_modified();
 
-        spell->cast((byte) stick->value[0],
+        spell->cast(stick->value[0],
                     ch, argument, SPELL_TYPE_WAND,
                     tmp_target);
     } else

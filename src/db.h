@@ -8,9 +8,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:10 $
+*  $Revision: 1.72 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -357,11 +357,6 @@ bool is_empty(int zone_nr);
 
 int default_ac(const char_data* ch);
 
-SpecialProc*	ProcInList(vector<SpecialProc>& head, void* proc);
-
-int getsstring(sstring_t& string, FILE* fp);
-int getstring(char** string, FILE* fp);
-
 void ComputeExp(char_data* mob);
 
 extern const int PLAYER_VERSION;
@@ -411,7 +406,9 @@ void index_table<T>::kill(void) {
 
 template <class T>
 dword index_table<T>::vtor(dword virt) {
-    if(virt < 0 || virt >= (dword) size() || !(*this)[virt].name)
+    if(virt < 0 ||
+       virt >= static_cast<dword>(size()) ||
+       !(*this)[virt].name)
         return -1;
     else
         return virt;
@@ -419,7 +416,9 @@ dword index_table<T>::vtor(dword virt) {
 
 template <class T>
 dword index_table<T>::rtov(dword real) {
-    if(real < 0 || real >= (dword) size() || !(*this)[real].name)
+    if(real < 0 ||
+       real >= static_cast<dword>(size()) ||
+       !(*this)[real].name)
         return -1;
     else
         return real;

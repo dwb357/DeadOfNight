@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2003/03/02 11:11:20 $
-*  $Revision: 1.111 $
+*  $Date: 2003/03/02 20:46:30 $
+*  $Revision: 1.112 $
  */
 
 #include "system.h"
@@ -106,7 +106,7 @@ char_data* make_mobile(int nr, int type) {
     } else
         rl = nr;
 
-    if((rl < 0) || (rl >= (int) mob_index.size()))
+    if((rl < 0) || (rl >= static_cast<int>(mob_index.size())))
         return NULL;
 
     if(!mob_index[rl].proto)
@@ -134,7 +134,7 @@ char_data *read_mobile(int nr) {
 #define GETN(fld) \
 { \
     long tmp; \
-    if(!parse_number("mob file", #fld, virt, (const char**) &ptr, &tmp)) \
+    if(!parse_number("mob file", #fld, virt, &ptr, &tmp)) \
 	return 0; \
     fld = tmp; \
 }
@@ -142,7 +142,7 @@ char_data *read_mobile(int nr) {
 #define GETDICE(cnt, size, mod) \
 { \
     long tmp, tmp2, tmp3; \
-    if(!parse_dice("mob file", virt, (const char**) &ptr, \
+    if(!parse_dice("mob file", virt, const_cast<const char**>(&ptr), \
 		   &tmp, &tmp2, &tmp3)) \
         return 0; \
     cnt = tmp; \
@@ -155,7 +155,7 @@ char_data* parse_mobile(FILE* mob_f_in, int nr) {
     int i;
     char_data *mob;
     char buf[256];
-    char* ptr;
+    const char* ptr;
     char letter;
     int lev;
     int cnt, size, mod;
@@ -573,7 +573,7 @@ char_data* parse_mobile(FILE* mob_f_in, int nr) {
         case 'P':
             fgets(buf, sizeof(buf), mob_f_in);
             if((ptr = strrchr(buf, '\n')) != 0)
-                *ptr = 0;
+                * const_cast<char*>(ptr) = 0;
             if(!AddMobProc(mob, buf))
                 print_log("mob %d has unknown proc: %s", virt, buf);
             break;
@@ -630,7 +630,7 @@ int CountBitsSet(unsigned long val) {
 }
 
 void ComputeExp(char_data* mob) {
-    double		base = (double) EXP_TO_LEVEL(NULL, GET_MAX_LEVEL(mob));
+    double		base = EXP_TO_LEVEL(NULL, GET_MAX_LEVEL(mob));
     int			bonus;
 
     // base exp is 5% of exp for level
@@ -641,10 +641,10 @@ void ComputeExp(char_data* mob) {
     bonus = (CountBitsSet(mob->resist) +
              2 * CountBitsSet(mob->immune) -
              CountBitsSet(mob->susc));
-    base *= (1.0 + (double) bonus * .02);
+    base *= (1.0 + static_cast<double>(bonus) * .02);
 
     // set mob exp to appropriate value
-    GET_EXP(mob) = (experience_t) base;
+    GET_EXP(mob) = static_cast<experience_t>(base);
 }
 
 
@@ -947,13 +947,16 @@ void char_data::CopyFields(char_data* ch)
 
     res_info = ch->res_info;
 
-    for(unsigned int i2=0;i2< ch->specials.size();++i2) {
-        specials.push_back(SpecialProc(ch->specials[i2]));
+    std::vector<SpecialProc<char_data> >::const_iterator it;
 
-        SpecialProc* n=&specials.back();
+    for(it = ch->specials.begin() ; it != ch->specials.end() ; ++it)
+    {
+	specials.push_back(*it);
+	
+	SpecialProc<char_data>* n = &specials.back();
 
-        if(n->interest & interestClone)
-            ((MobOccurHandler) n->proc)(this, NULL, occurClone, cmd_fake, NULL, n);
+	if(n->interest & interestClone)
+            (n->proc)(this, NULL, occurClone, cmd_fake, NULL, n);
     }
 
     enable_affects(ch, true);
@@ -1174,7 +1177,7 @@ char_data::char_data(DOMElement* node)
 
 	    if(i > 0 && l > 0)
 	    {
-		if(i >= (int) skills.size())
+		if(i >= static_cast<int>(skills.size()))
 		    skills.resize(i + 1);
 		skills[i] = l;
 	    }

@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:09 $
+*  $Revision: 1.17 $
 ************************************************************************* */
 
 #include "system.h"
@@ -19,6 +19,7 @@
 #include "util_str.h"
 #include "comm.h"
 #include "act.h"
+#include "fileutil.h"
 
 #include <xercesc/dom/DOM.hpp>
 #include <xercesc/util/XMLUniDefs.hpp>
@@ -51,7 +52,7 @@ char* CAliases::Expand(const char* pattern, char* dest, int max) const {
     const_iterator	it = mAliases.find(pat);
 
     if(it != mAliases.end()) {
-        snprintf(dest, max, "%s%s", (const char*) (*it).second, arg);
+        snprintf(dest, max, "%s%s", (*it).second.c_str(), arg);
         return dest;
     } else
         return const_cast<char*>(pattern);
@@ -80,7 +81,7 @@ bool CAliases::Aliased(const char* pattern) const {
 
 void CAliases::List(char_data* ch) const {
     for(const_iterator it = mAliases.begin() ; it != mAliases.end() ; it++)
-        print_ch(ch, "%s: %s\n\r", (const char*) (*it).first, (const char*) (*it).second);
+        print_ch(ch, "%s: %s\n\r", (*it).first.c_str(), (*it).second.c_str());
 }
 
 int CAliases::Size() const {

@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2003/03/03 18:15:44 $
-*  $Revision: 1.92 $
+*  $Date: 2003/04/04 00:01:24 $
+*  $Revision: 1.93 $
 */
 
 #include "system.h"
@@ -87,7 +87,7 @@ obj_data* make_object(int nr, int type) {
     } else
         rl = nr;
 
-    if((rl < 0) || (rl >= (int) obj_index.size()))
+    if((rl < 0) || (rl >= static_cast<int>(obj_index.size())))
         return NULL;
 
     if(!obj_index[rl].proto) {
@@ -115,7 +115,7 @@ obj_data *read_object(int nr) {
 #define GETN(fld) \
 { \
     long tmp; \
-    if(!parse_number("obj file", #fld, virt, (const char**) &ptr, &tmp)) \
+    if(!parse_number("obj file", #fld, virt, &ptr, &tmp)) \
 	return 0; \
     fld = tmp; \
 }
@@ -216,7 +216,7 @@ dword kludge_rest_flags(dword r) {
 obj_data* parse_object(FILE* obj_f_in, int nr) {
     obj_data *obj;
     char buf[256];
-    char* ptr;
+    const char* ptr;
     extra_descr_data new_descr;
     int virt;
 
@@ -289,7 +289,7 @@ obj_data* parse_object(FILE* obj_f_in, int nr) {
         case 'P':		// assign special proc
             fgets(buf, sizeof(buf), obj_f_in);
             if((ptr = strrchr(buf, '\n')) != 0)
-                *ptr = 0;
+                *const_cast<char*>(ptr) = 0;
             if(!AddObjProc(obj, buf))
                 print_log("obj %d has unknown proc: %s", virt, buf);
             break;
@@ -353,7 +353,7 @@ bool ObjectIterator::iterate(void)
 
 
 bool UnderLimit(int rnum, int most) {
-    if (rnum<0 || rnum>=(int)obj_index.size()) {
+    if (rnum<0 || rnum>=static_cast<int>(obj_index.size())) {
         print_log("UnderLimit called with invalid rnum.");
         return false;
     }
@@ -557,13 +557,16 @@ void obj_data::CopyFields(obj_data* obj) {
     // copy extra descriptions
     ex_descriptions = obj->ex_descriptions;
 
-    for(unsigned int i=0;i< obj->specials.size();++i) {
-        specials.push_back(SpecialProc(obj->specials[i]));
+    std::vector<SpecialProc<obj_data> >::const_iterator it;
 
-        SpecialProc* n=&specials.back();
+    for(it = obj->specials.begin() ; it != obj->specials.end() ; ++it)
+    {
+	specials.push_back(*it);
+	
+	SpecialProc<obj_data>* n = &specials.back();
 
-        if(n->interest & interestClone)
-            ((ObjOccurHandler) n->proc)(this, NULL, occurClone, cmd_fake, NULL, n);
+	if(n->interest & interestClone)
+            (n->proc)(this, NULL, occurClone, cmd_fake, NULL, n);
     }
 }
 
@@ -646,7 +649,7 @@ void contweight_change_object(obj_data *obj, int weight)
 
 obj_data* GetPrototypeObject(const obj_data* obj)
 {
-    if(obj->item_number >= 0 && obj->item_number < (int) obj_index.size())
+    if(obj->item_number >= 0 && obj->item_number < static_cast<int>(obj_index.size()))
 	return dynamic_cast<obj_data*>(obj_index[obj->item_number].proto);
     else
 	return NULL;
@@ -1030,7 +1033,7 @@ extra_descr_data::extra_descr_data(DOMElement* element)
     {
 	if(node->getNodeType() == DOMNode::TEXT_NODE)
 	{
-	    DOMText*	text = (DOMText*) node;
+	    DOMText*	text = reinterpret_cast<DOMText*>(node);
 	    description += XMLTranscode(text->getNodeValue());
 	}
     }

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:11 $
+*  $Revision: 1.18 $
 */
 
 #include "system.h"
@@ -112,7 +112,9 @@ int main (int argc, char **argv) {
 
     if(rl.rlim_cur < MAX_OPEN_FILES) {
         print_log("Setting file-limit from %d to %d (%d).",
-                  (int) rl.rlim_cur, MAX_OPEN_FILES, (int) rl.rlim_max);
+                  static_cast<int>(rl.rlim_cur), 
+		  MAX_OPEN_FILES,
+		  static_cast<int>(rl.rlim_max));
 
         rl.rlim_cur = MAX_OPEN_FILES;
         res = setrlimit(RLIMIT_NOFILE, &rl);
@@ -300,7 +302,7 @@ void game_loop(int s) {
     opt_time.tv_usec = OPT_USEC; /* Init time values */
     opt_time.tv_sec = 0;
 
-    gettimeofday(&now, (struct timezone *) 0);
+    gettimeofday(&now, 0);
     next_time = timeadd(now, opt_time);
 
     tr_reset(busy_times + 0, "Commands:");
@@ -332,7 +334,7 @@ void game_loop(int s) {
                 FD_SET(point->descriptor, &output_set);
 	} END;
 
-        gettimeofday(&now, (struct timezone *) 0);
+        gettimeofday(&now, 0);
 
         /* don't wait beyond next pulse time */
         timeout = timediff(next_time, now);
@@ -342,7 +344,8 @@ void game_loop(int s) {
 	whod_loop();
 
         ring_log(0, "select timeout = %d.%06d\n",
-                 (int) timeout.tv_sec, (int) timeout.tv_usec);
+                 reinterpret_cast<int>(timeout.tv_sec),
+		 reinterpret_cast<int>(timeout.tv_usec));
         cnt = select(maxdesc + 1, &input_set, &output_set, &exc_set, &timeout);
         ring_log(0, "select found %d\n", cnt);
 

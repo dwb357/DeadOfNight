@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:54 $
-*  $Revision: 1.42 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:38 $
+*  $Revision: 1.43 $
  */
 
 #include "system.h"
@@ -189,7 +189,8 @@ void event_t::cancel(void) {
 
 void event_t::describe(char* buf, int max) const {
     snprintf(buf, max, "%08lx %10.10ld %s",
-             (long) this, m_when, m_tag ? (const char*) m_tag : "no tag");
+             reinterpret_cast<long>(this), m_when,
+	     m_tag ? m_tag.c_str() : "no tag");
 }
 
 void event_t::tag(const char* fmt, ...) {
@@ -204,7 +205,6 @@ void event_t::tag(const char* fmt, va_list args) {
     char	buf[128];
 
     vsnprintf(buf, sizeof(buf), fmt, args);
-
 
     m_tag = buf;
 }

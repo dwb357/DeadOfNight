@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/12/12 08:52:36 $
-*  $Revision: 1.49 $
+*  $Author: smith $
+*  $Date: 2002/12/12 13:30:41 $
+*  $Revision: 1.50 $
 */
 
 #include "system.h"
@@ -45,7 +45,7 @@
 #define MAX_MESSAGE_LENGTH 2048 // that should be enough
 
 bool board(SPEC_OBJ_ARGS) {
-    return special_glue(targ, ch, type, cmd, arg, sp, (Board*) 0);
+    return special_glue(targ, ch, type, cmd, arg, sp, static_cast<Board*>(0));
 }
 
 static vector<Board*, collectable> gBoardList;
@@ -76,11 +76,11 @@ Board::Board(obj_data* obj, const char*& options)
         usage(obj);
 
     if(mGuildName) {
-        CGuild*	guild = CGuild::FindGuild((const char*)mGuildName);
+        CGuild*	guild = CGuild::FindGuild(mGuildName.c_str());
 
         if(!guild)
             print_log("board(%d): invalid guild: %s",
-                      ObjVnum(obj), (const char*) mGuildName);
+                      ObjVnum(obj), mGuildName.c_str());
         else
             mGuild = guild->Number();
     } else
@@ -115,13 +115,13 @@ bool Board::Command(SPEC_CLASS_OBJ_ARGS) {
 
     switch(cmd) {
     case cmdLook:
-        return look(targ, ch, (const char*) arg, sp);
+        return look(targ, ch, reinterpret_cast<const char*>(arg), sp);
     case cmdRead:
-        return read(targ, ch, (const char*) arg, sp);
+        return read(targ, ch, reinterpret_cast<const char*>(arg), sp);
     case cmdWrite:
-        return write(targ, ch, (const char*) arg, sp);
+        return write(targ, ch, reinterpret_cast<const char*>(arg), sp);
     case cmdRemove:
-        return remove(targ, ch, (const char*) arg, sp);
+        return remove(targ, ch, reinterpret_cast<const char*>(arg), sp);
     default:
         break;
     }
@@ -130,7 +130,7 @@ bool Board::Command(SPEC_CLASS_OBJ_ARGS) {
 }
 
 bool Board::read(obj_data* obj, char_data* ch,
-                 const char* arg, SpecialProc* sp) {
+                 const char* arg, SpecialProc<obj_data>* sp) {
     char buf[MAX_INPUT_LENGTH];
     int msg;
 
@@ -167,21 +167,20 @@ bool Board::read(obj_data* obj, char_data* ch,
     }
 
     snprintf(buf, sizeof(buf), "$n reads message %d titled : %s.",
-             msg, (const char*) mHead[msg - 1]);
+             msg, mHead[msg - 1].c_str());
     ring_log(NULL, "board %d: %s\n", ObjVnum(obj), buf);
     act(buf, true, ch, 0, 0, TO_ROOM);
 
     string_block	sb;
 
     ring_log(NULL, "board %d: header\n", ObjVnum(obj));
-    sb.printf("Message %d : %s\n\r\n\r", msg, (const char*) mHead[msg -
-1]);
+    sb.printf("Message %d : %s\n\r\n\r", msg, mHead[msg -1].c_str());
 
     ring_log(NULL, "board %d: body ptr = 0x%p\n",
              ObjVnum(obj), mMsgs[msg - 1].c_str());
     if(mMsgs[msg - 1]) {
         ring_log(NULL, "board %d: body len = %d\n",
-                 ObjVnum(obj), (int) strlen(mMsgs[msg- 1]));
+                 ObjVnum(obj), static_cast<int>(mMsgs[msg- 1].size()));
         sb.append(mMsgs[msg - 1]);
     }
 
@@ -193,7 +192,7 @@ bool Board::read(obj_data* obj, char_data* ch,
 }
 
 bool Board::write(obj_data* obj, char_data* ch,
-                  const char* arg, SpecialProc* sp) {
+                  const char* arg, SpecialProc<obj_data>* sp) {
     time_t ct;
     char *tmstr;
 
@@ -258,7 +257,7 @@ bool Board::write(obj_data* obj, char_data* ch,
 }
 
 bool Board::look(obj_data* obj, char_data* ch,
-                 const char* arg, SpecialProc* sp) {
+                 const char* arg, SpecialProc<obj_data>* sp) {
     char tmp[MAX_INPUT_LENGTH];
 
     load();
@@ -288,7 +287,7 @@ bool Board::look(obj_data* obj, char_data* ch,
     } else {
         sb.printf("There are %d messages on the board.\n\r", mCount);
         for(int i = 0; i < mCount ; i++)
-            sb.printf("%-2d : %s\n\r", i + 1, (const char*) mHead[i]);
+            sb.printf("%-2d : %s\n\r", i + 1, mHead[i].c_str());
     }
 
     sb.page_string(ch);
@@ -297,7 +296,7 @@ bool Board::look(obj_data* obj, char_data* ch,
 }
 
 bool Board::remove(obj_data* obj, char_data* ch,
-                   const char* arg, SpecialProc* sp) {
+                   const char* arg, SpecialProc<obj_data>* sp) {
     int ind, msg;
     char buf[MAX_INPUT_LENGTH];
 
@@ -359,14 +358,14 @@ void Board::load(void) {
 
     name_file();
 
-    ring_log(NULL, "board %d: loading %s\n", ObjVnum(mData), (const char*) mFilename);
+    ring_log(NULL, "board %d: loading %s\n", ObjVnum(mData), mFilename.c_str());
 
     if((fp = fopen(mFilename, "r")) != NULL) {
         ring_log(NULL, "board %d: opened\n", ObjVnum(mData));
         if(fread(&ind, sizeof(int), 1, fp) != 1 || ind < 0 || ind > mMax || feof(fp)) {
             ring_log(NULL, "board %d: corrupt\n", ObjVnum(mData));
             print_log("Board-message file %s corrupt or nonexistent",
-                      (const char*) mFilename);
+                      mFilename.c_str());
         } else {
             mCount = ind;
 
@@ -396,7 +395,7 @@ void Board::load(void) {
         fclose(fp);
     } else {
         ring_log(NULL, "board %d: missing\n", ObjVnum(mData));
-        print_log("Board: Can't load %s: %s", (const char*) mFilename, strerror(errno));
+        print_log("Board: Can't load %s: %s", mFilename.c_str(), strerror(errno));
     }
 
     mFlags |= loaded;
@@ -411,7 +410,7 @@ void Board::save(void) {
     name_file();
 
     if((fp = fopen(mFilename, "w")) == NULL) {
-        print_log("Board: Can't save %s: %s", (const char*)mFilename, strerror(errno));
+        print_log("Board: Can't save %s: %s", mFilename.c_str(), strerror(errno));
         return;
     }
 

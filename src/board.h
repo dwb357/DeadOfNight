@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:36 $
-*  $Revision: 1.17 $
+*  $Date: 2002/12/12 13:30:41 $
+*  $Revision: 1.18 $
 */
 
 #ifndef OCCUR_H
@@ -51,10 +51,10 @@ public:
     void usage(obj_data* obj);
 
     // the 3 commands we actually implement
-    bool read(obj_data* obj, char_data* ch, const char* arg, SpecialProc* sp);
-    bool write(obj_data* obj, char_data* ch, const char* arg, SpecialProc* sp);
-    bool look(obj_data* obj, char_data* ch, const char* arg, SpecialProc* sp);
-    bool remove(obj_data* obj, char_data* ch, const char* arg, SpecialProc* sp);
+    bool read(obj_data* obj, char_data* ch, const char* arg, SpecialProc<obj_data>* sp);
+    bool write(obj_data* obj, char_data* ch, const char* arg, SpecialProc<obj_data>* sp);
+    bool look(obj_data* obj, char_data* ch, const char* arg, SpecialProc<obj_data>* sp);
+    bool remove(obj_data* obj, char_data* ch, const char* arg, SpecialProc<obj_data>* sp);
 
     // let command interpreter tell us when yo-yo's through writing
     void done();

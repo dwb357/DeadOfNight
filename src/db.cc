@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2003/03/05 04:46:55 $
-*  $Revision: 1.55 $
+*  $Author: smith $
+*  $Date: 2003/03/05 06:03:26 $
+*  $Revision: 1.56 $
 ***************************************************************************/
 
 #include "system.h"
@@ -68,8 +68,6 @@ weather_data weather_info;	/* the infomation about the weather */
 void reset_time(void);
 void write_spell_list(void);
 void boot_db(void) {
-    int i;
-
     event_t::init();
 
     log("Boot db -- BEGIN.");
@@ -131,7 +129,7 @@ void boot_db(void) {
     log("Loading songs.");
     boot_songs(SONG_FILE);
 
-    for (i = 0; i < (int) zone_table.size(); i++) {
+    for (size_t i = 0; i < zone_table.size(); i++) {
         const char	*s;
         int	d,e;
         s = zone_table[i].name;

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/03/05 16:07:08 $
-*  $Revision: 1.165 $
+*  $Author: dwb $
+*  $Date: 2003/03/18 08:12:49 $
+*  $Revision: 1.166 $
  */
 
 
@@ -64,8 +64,6 @@ int player_count = 0;
 /* forward declarations */
 DIR* open_sub_dir(const char* path, char sub);
 obj_data* object_from_data(char_data* ch, obj_data* tmpl);
-
-int getint(uqword* number, int bytes, FILE* fp);
 
 /* object mapping stuff */
 typedef map<int,obj_data*,less<int>,collectable>	object_map;
@@ -860,10 +858,11 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl) {
         if(!IS_SET(obj->extra_flags, ITEM_MAGIC) &&
 	   IS_SET(tmpl->extra_flags, ITEM_MAGIC))
 	{
-            for(int i = (int) tmpl->affected.size() - 1 ; i >= 0 ; --i)
-                if(tmpl->affected[i].location == APPLY_HITNDAM)
+	    std::vector<obj_affected_type>::iterator it;
+	    for(it = tmpl->affected.begin() ; it != tmpl->affected.end() ; ++it)
+                if((*it).location == APPLY_HITNDAM)
 		{
-		    obj->affected.push_back(tmpl->affected[i]);
+		    obj->affected.push_back(*it);
 
                     /* also copy over the magic, and any gained
                        alignment flags */

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/12/12 13:30:43 $
-*  $Revision: 1.85 $
+*  $Date: 2003/02/07 20:13:44 $
+*  $Revision: 1.86 $
  */
 
 #include "system.h"
@@ -129,20 +129,19 @@ void completely_cleanout_room(room_data *rp) {
     cleanout_room(rp);
 }
 
-#define GETN(fld) \
-{ \
-    long __tmp; \
-	  if(!parse_number("room file", #fld, \
-			   rp->number, (const char**) &ptr, &__tmp)) \
-			       return false; \
-				   fld = __tmp; \
-				   }
+#define GETN(fld)							\
+{									\
+    long __tmp;								\
+    if(!parse_number("room file", #fld,  rp->number, &ptr, &__tmp))	\
+	return false;							\
+    fld = __tmp;							\
+}
 
 bool load_one_room(FILE *fl, room_data *rp) {
     int dir;
     int	tmp;
     char buf[256];
-    char* ptr;
+    const char* ptr;
 
     extra_descr_data new_descr;
 
@@ -236,7 +235,7 @@ bool load_one_room(FILE *fl, room_data *rp) {
         case 'P':		// assign special proc
             fgets(buf, sizeof(buf), fl);
             if((ptr = strrchr(buf, '\n')) != 0)
-                *ptr = 0;
+                * const_cast<char*>(ptr) = 0;
             if(!AddRoomProc(rp, buf))
                 print_log("Room %ld has unknown proc: %s", rp->number, buf);
             break;
@@ -260,7 +259,8 @@ void boot_world(const char* file) {
     FILE *fl;
     long virtual_nr;
     room_data	*rp;
-    char* ptr, buf[256];
+    const char* ptr;
+    char buf[256];
 
     ring_log(NULL, "init_world\n");
     init_world();
@@ -278,7 +278,7 @@ void boot_world(const char* file) {
         if(*ptr == '#') {
             ptr++;
             if(!parse_number("room file", "vnum", virtual_nr,
-                             (const char**) &ptr, &virtual_nr)) {
+                             &ptr, &virtual_nr)) {
                 log("while looking for next room");
                 continue;
             }
@@ -291,7 +291,7 @@ void boot_world(const char* file) {
             break;
         else {
             if((ptr = strchr(buf, '\n')) != 0)
-                *ptr = 0;
+                *const_cast<char*>(ptr) = 0;
             print_log("after #%ld, skipping: \"%s\"", virtual_nr, buf);
         }
     }
@@ -301,7 +301,7 @@ void boot_world(const char* file) {
 
 /* read direction data */
 bool setup_dir(FILE *fl, room_data* rp, int dir) {
-    char* ptr;
+    const char* ptr;
     char buf[256];
     room_direction_data* exit;
 
@@ -328,7 +328,7 @@ bool setup_dir(FILE *fl, room_data* rp, int dir) {
 #define LOG_ZONE_ERROR(type, zone, cmd)					 \
 	print_log(							 \
 		"error resolving %s number: zone %s: cmd (%c %d %d %d)", \
-		type, (const char*) (*zone).name,			 \
+		type, (*zone).name.c_str(),				 \
 		(*cmd).command, (*cmd).arg1, (*cmd).arg2, (*cmd).arg3)
 
 void renum_zone_table(void) {
@@ -447,7 +447,7 @@ void renum_zone_table(void) {
 #define GETN(fld) \
 { \
     long tmp; \
-    if(!parse_number("zone file", #fld, zon, (const char**) &ptr, &tmp)) \
+    if(!parse_number("zone file", #fld, zon, &ptr, &tmp)) \
 	break; \
     fld = tmp; \
 }
@@ -456,7 +456,8 @@ void boot_zones(const char* file) {
     FILE *fl;
     int zon, zc;
     int cmd_no, cc, ignored;
-    char *ptr, buf[256];
+    const char *ptr;
+    char buf[256];
 
     if (!(fl = fopen(file, "r")))	{
         perror(file);
@@ -563,8 +564,8 @@ void reset_zone(int zone) {
         if((*cmd).if_flag && !cmd[-(*cmd).if_flag].succ)
             continue;
 
-        ring_log(NULL,"Reset command begins; zone %d cmd %ld.\n",
-                      zone, (long) (cmd - z->cmd.begin()));
+        ring_log(NULL,"Reset command begins; zone %d cmd %d.\n",
+                      zone, (cmd - z->cmd.begin()));
         ring_log(NULL,"Command; %c Args: %d %d %d %d.\n",
                       (*cmd).command, (*cmd).if_flag, 
                       (*cmd).arg1, (*cmd).arg2, (*cmd).arg3);
@@ -800,8 +801,8 @@ void reset_zone(int zone) {
             break;
 
         default:
-            print_log("Undefd cmd in reset table; zone %d cmd %ld.",
-                      zone, (long) (cmd - z->cmd.begin()));
+            print_log("Undefd cmd in reset table; zone %d cmd %d.",
+                      zone, (cmd - z->cmd.begin()));
             break;
         }
     }

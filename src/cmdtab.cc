@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2003/03/05 04:46:55 $
-*  $Revision: 1.110 $
+*  $Date: 2003/03/10 02:25:16 $
+*  $Revision: 1.111 $
  */
 
 #include "system.h"
@@ -36,11 +36,11 @@ void assign_command_pointers(void) {
     parse_commands = MakeParseTable(command_hash(0), command_hash);
 
     for(ptr = cmd_list ; ptr->name ; ptr++)
-        AddParseEntry(parse_commands, ptr->name, (void*) ptr);
+        AddParseEntry(parse_commands, ptr->name, ptr);
 }
 
 command_info* lookup_command(const char* command, int exact) {
-    return (command_info*) FindParseEntry(parse_commands, command, exact);
+    return reinterpret_cast<command_info*>(FindParseEntry(parse_commands, command, exact));
 }
 
 int command_hash(char data) {
@@ -524,5 +524,5 @@ command_info cmd_list[] = {
     { "osay", cmdOsay, WHILE_RESTING | whMounted | whFighting | whBusy , do_comm, 2, 0 },
     { "secho", cmdSecho, WHILE_DEAD, do_echo, 1, GCMD_BASIC2 },
     { "swindle", cmdSwindle, WHILE_SITTING, do_swindle, 1, 0 },
-    { (const char*) 0 }
+    { 0 }
 };

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:19 $
-*  $Revision: 1.40 $
+*  $Date: 2002/11/09 05:14:55 $
+*  $Revision: 1.41 $
 */
 
 #include "system.h"
@@ -662,8 +662,8 @@ int logic_geyser(char_data *ch, char_data *vict) {
 }
 
 int logic_drain_mana(char_data* ch, char_data* vict) {
-    double	need = (((double) (GET_MAX_MANA(ch) - GET_MANA(ch))) /
-                   (double) GET_MAX_MANA(ch));
+    double	need = (static_cast<double>(GET_MAX_MANA(ch) - GET_MANA(ch)) /
+			static_cast<double>(GET_MAX_MANA(ch)));
 
     // less important if they don't use mana
     if(!HasClass(vict, (CLASS_MAGIC_USER |
@@ -691,11 +691,11 @@ int logic_drain_mana(char_data* ch, char_data* vict) {
     if(IsImmune(vict, IMM_PSIONIC))
         return 0;
     else if(IsResist(vict, IMM_PSIONIC))
-        return (int) (2. * need);
+        return static_cast<int>(2. * need);
     else if(IsSusc(vict, IMM_PSIONIC))
-        return (int) (8. * need);
+        return static_cast<int>(8. * need);
 
-    return (int) (4. * need);
+    return static_cast<int>(4. * need);
 }
 
 int logic_vanish(char_data *ch, char_data *vict) {

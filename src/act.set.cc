@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:10 $
+*  $Revision: 1.77 $
 */
 
 #include "system.h"
@@ -118,7 +118,7 @@ static bool var_anon(char_data* ch,
 #define	ADDR_OF(ptr, off, type)	((type) ((long) (ptr) + off))
 #define CHAROFF(field)		OFFSET_OF(field, char_data)
 
-#define CAST(blah) {(dword char_data::*) & blah}
+#define CAST(blah) {reinterpret_cast<dword char_data::*>(&blah)}
 
 Variable Variables[] =
     {
@@ -292,7 +292,7 @@ Variable Variables[] =
              CAST(char_data::apply_saving_throw),     0,     TRUST_LORD, NULL,
              5 //array size
         },
-        {	(const char*) NULL   }
+        {    NULL   }
     };
 
 static Variable* find_variable(const char* name) {
@@ -335,13 +335,13 @@ static void set_variable(char_data* ch,
 	   (var->min && val < var->min)) {
 	    if(var->max && var->min)
 		print_ch(ch, "%s must be between %ld and %ld inclusive.\n\r",
-			 (const char*) var->name, var->min, var->max);
+			 var->name, var->min, var->max);
 	    else if(var->max)
 		print_ch(ch, "%s must be less than %ld.\n\r",
-			 (const char*) var->name, var->max);
+			 var->name, var->max);
 	    else
 		print_ch(ch, "%s must be greater than %ld.\n\r",
-			 (const char*) var->name, var->max);
+			 var->name, var->max);
 	    return;
 	}
 
@@ -357,13 +357,13 @@ static void set_variable(char_data* ch,
 	   (var->min && val < var->min)) {
 	    if(var->max && var->min)
 		print_ch(ch, "%s must be between %ld and %ld inclusive.\n\r",
-			 (const char*) var->name, var->min, var->max);
+			 var->name, var->min, var->max);
 	    else if(var->max)
 		print_ch(ch, "%s must be less than %ld.\n\r",
-			 (const char*) var->name, var->max);
+			 var->name, var->max);
 	    else
 		print_ch(ch, "%s must be greater than %ld.\n\r",
-			 (const char*) var->name, var->max);
+			 var->name, var->max);
 	    return;
 	}
 
@@ -380,13 +380,13 @@ static void set_variable(char_data* ch,
 	   (var->min && val < var->min)) {
 	    if(var->max && var->min)
 		print_ch(ch, "%s must be between %ld and %ld inclusive.\n\r",
-			 (const char*) var->name, var->min, var->max);
+			 var->name, var->min, var->max);
 	    else if(var->max)
 		print_ch(ch, "%s must be less than %ld.\n\r",
-			 (const char*) var->name, var->max);
+			 var->name, var->max);
 	    else
 		print_ch(ch, "%s must be greater than %ld.\n\r",
-			 (const char*) var->name, var->max);
+			 var->name, var->max);
 	    return;
 	}
 
@@ -414,13 +414,13 @@ static void set_variable(char_data* ch,
 	   (var->min && val < var->min)) {
 	    if(var->max && var->min)
 		print_ch(ch, "%s must be between %ld and %ld inclusive.\n\r",
-			 (const char*) var->name, var->min, var->max);
+			 var->name, var->min, var->max);
 	    else if(var->max)
 		print_ch(ch, "%s must be less than %ld.\n\r",
-			 (const char*) var->name, var->max);
+			 var->name, var->max);
 	    else
 		print_ch(ch, "%s must be greater than %ld.\n\r",
-			 (const char*) var->name, var->max);
+			 var->name, var->max);
 	    return;
 	}
 
@@ -463,13 +463,13 @@ static void set_variable(char_data* ch,
 	   (var->min && val < var->min)) {
 	    if(var->max && var->min)
 		print_ch(ch, "%s must be between %ld and %ld inclusive.\n\r",
-			 (const char*) var->name, var->min, var->max);
+			 var->name, var->min, var->max);
 	    else if(var->max)
 		print_ch(ch, "%s must be less than %ld.\n\r",
-			 (const char*) var->name, var->max);
+			 var->name, var->max);
 	    else
 		print_ch(ch, "%s must be greater than %ld.\n\r",
-			 (const char*) var->name, var->max);
+			 var->name, var->max);
 	    return;
 	}
 
@@ -488,19 +488,19 @@ static int show_variable(char_data* ch,
     switch(var->type) {
     case vtString: {
             char**	ptr = &(vict->*var->offset.mStr);
-            len = print_ch(ch, "%-12.12s \"%s\"", (const char*)var->name, *ptr);
+            len = print_ch(ch, "%-12.12s \"%s\"", var->name, *ptr);
         }
         break;
 
     case vtSString: {
             sstring_t* ptr = &(vict->*var->offset.mSStr);
-            len = print_ch(ch, "%-12.12s \"%s\"", (const char*)var->name, ptr->c_str());
+            len = print_ch(ch, "%-12.12s \"%s\"", var->name, ptr->c_str());
         }
         break;
 
     case vtWord: {
             word*	ptr = &(vict->*var->offset.mWord);
-            len = print_ch(ch, "%-12.12s %d", (const char*) var->name, *ptr);
+            len = print_ch(ch, "%-12.12s %d", var->name, *ptr);
         }
         break;
 
@@ -511,26 +511,26 @@ static int show_variable(char_data* ch,
             snprintf(temp, sizeof(temp), "%d",(*ptr)[0]);
             for (int i=1;i<var->extra;i++)
                 snprintf(temp, sizeof(temp),"%s %d", temp, (*ptr)[i]);
-            len = print_ch(ch, "%-12.12s %s", (const char*) var->name, temp);
+            len = print_ch(ch, "%-12.12s %s", var->name, temp);
         }
         break;
 
     case vtDWord: {
             dword*	ptr = &(vict->*var->offset.mDWord);
-            len = print_ch(ch, "%-12.12s %ld", (const char*) var->name, *ptr);
+            len = print_ch(ch, "%-12.12s %ld", var->name, *ptr);
         }
         break;
 
     case vtFlag: {
             FLAGS*	ptr = &(vict->*var->offset.mFlags);
-            len = print_ch(ch, "%-12.12s %s", (const char*) var->name,
+            len = print_ch(ch, "%-12.12s %s", var->name,
                            (*ptr & var->extra) ? "on" : "off");
         }
         break;
 
     case vtByte: {
             byte*	ptr = &(vict->*var->offset.mByte);
-            len = print_ch(ch, "%-12.12s %d", (const char*) var->name, *ptr);
+            len = print_ch(ch, "%-12.12s %d", var->name, *ptr);
         }
         break;
    
@@ -562,7 +562,7 @@ static int show_variable(char_data* ch,
                     return print_log("Invalid ability field accessed.");
                 }
             }
-            len = print_ch(ch, "%-12.12s %d", (const char*) var->name, *ptr);
+            len = print_ch(ch, "%-12.12s %d", var->name, *ptr);
         }
         break;
     }
@@ -576,7 +576,7 @@ static void show_variables(char_data* ch) {
     for(var = Variables ; var->name ; var++) {
         if(var->level && (GET_MAX_LEVEL(ch) >= var->level) ||
                 (IS_GOD(ch) && (GET_TRUST(ch) >= var->trust))) {
-            print_ch(ch, "  %-12.12s %s\n\r", (const char*) var->name, (const char*) var->desc);
+            print_ch(ch, "  %-12.12s %s\n\r", var->name, var->desc);
         }
     }
 }

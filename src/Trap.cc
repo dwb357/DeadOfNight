@@ -2,9 +2,9 @@
   Various utilities for handling traps
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:09 $
+*  $Revision: 1.34 $
 */
 
 #include "system.h"
@@ -153,12 +153,12 @@ void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t) {
         print_log("Trap firing in civilised room %ld.",v->in_room);
 
     if (IS_AFFECTED(v, AFF_SANCTUARY))
-        amnt = max((int)(amnt/2), 0); /* Max 1/2 damage when sanct'd */
+	amnt = max(static_cast<int>(amnt / 2), 0);	/* Max 1/2 damage */
 
     amnt = PreProcDam(v, damtype, amnt);
 
     if (saves_spell(v, SAVING_PETRI, 0))
-        amnt = max((int)(amnt/2),0);
+	amnt = max(static_cast<int>(amnt / 2), 0);	/* Max 1/2 damage */
 
     DamageStuff(v, damtype, amnt);
 

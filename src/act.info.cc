@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:09 $
+*  $Revision: 1.191 $
  ***************************************************************************/
 
 #include "system.h"
@@ -98,7 +98,7 @@ bool shifter_plate_test(int position) {
 }
 
 void show_form(char_data *looker, char_data *lookee) {
-    print_ch(looker, "[%2d] %s", WEAR_ONHAND, (const char*) where[WEAR_ONHAND]);
+    print_ch(looker, "[%2d] %s", WEAR_ONHAND, where[WEAR_ONHAND]);
     switch(lookee->attack_type) {
     case TYPE_PIERCE:
         send_to_char("two huge formed lances\n\r", looker);
@@ -243,7 +243,7 @@ void show_obj_to_char(obj_data *object, char_data *ch, int mode) {
             int rl = object->item_number;
             // assume its already loaded, if not assume we dont want to
             // know - Smith
-            if((rl >=0) && (rl < (int) obj_index.size()) &&
+            if((rl >=0) && (rl < static_cast<int>(obj_index.size())) &&
                     obj_index[rl].proto) {
                 int oldvalue = obj_index[rl].proto->value[2];
                 if (object->value[2] < (oldvalue / 4))
@@ -999,7 +999,8 @@ void do_look(COMMAND_ARGS) {
                             } else {
                                 temp=max(min(((tmp_object->value[1]*3)/tmp_object->value[0]),3),0);
                                 print_ch(ch,"It's %sfull of a %s liquid.\n\r",
-                                         (const char*) fullness[temp], (const char*) color_liquid[tmp_object->value[2]]);
+                                         fullness[temp],
+					 color_liquid[tmp_object->value[2]]);
                             }
                         } else if (GET_ITEM_TYPE(tmp_object) == ITEM_CONTAINER) {
                             if (!IS_SET(tmp_object->value[1],CONT_CLOSED)) {
@@ -1158,7 +1159,7 @@ void do_look(COMMAND_ARGS) {
                 send_to_char(rp->name, ch);
                 if (IS_IMMORTAL(ch)) {
                     print_ch(ch, " [%ld] ", rp->number); /* rm #'s */
-                    snprintbit((long) rp->room_flags, room_bits, buf,sizeof(buf));
+                    snprintbit(rp->room_flags, room_bits, buf, sizeof(buf));
                     send_to_char(buf, ch);
                 }
                 send_to_char("\n\r", ch);
@@ -1181,9 +1182,9 @@ void look_room(char_data* ch, room_data* rp) {
     send_to_char(rp->name, ch);
     if (IS_IMMORTAL(ch)) {
         print_ch(ch, " [%ld]\n\r", rp->number); /* rm #'s */
-        print_ch(ch, "Sector: %s\n\r", (const char*) sector_types[rp->sector_type]);
+        print_ch(ch, "Sector: %s\n\r", sector_types[rp->sector_type]);
         send_to_char("Roomflags: ",ch);
-        snprintbit((long) rp->room_flags, room_bits, buf, sizeof(buf));
+        snprintbit(rp->room_flags, room_bits, buf, sizeof(buf));
         send_to_char(buf, ch);
     }
     send_to_char("\n\r", ch);
@@ -1202,7 +1203,7 @@ void look_room(char_data* ch, room_data* rp) {
                         print_ch(ch, "%sExits:", UseColor(ch, ANSI_ORANGE));
 
                     print_ch(ch, "  %s%s",
-                             (const char*) dirs[door],
+                             dirs[door],
                              IS_SET(exitdata->exit_info, EX_CLOSED)
                              ? " (closed)" : "");
                 }
@@ -1307,7 +1308,7 @@ void do_exits(COMMAND_ARGS) {
                     int len = strlen(buf);
                     snprintf(buf + len, sizeof(buf) - len,
                              "%s - swirling chaos of #%ld\n\r",
-                             (const char*) dirs[door], exitdata->to_room);
+                             dirs[door], exitdata->to_room);
                 }
             } else if (exitdata->to_room != NOWHERE) {
                 if (!IS_IMMORTAL(ch)) {
@@ -1317,17 +1318,17 @@ void do_exits(COMMAND_ARGS) {
                         if (IS_SET(exitdata->exit_info, EX_CLOSED)) {
                             int len = strlen(buf);
                             snprintf(buf + len, sizeof(buf) - len,
-                                     "%s - A closed door", (const char*) dirs[door]);
+                                     "%s - A closed door", dirs[door]);
                         } else {
                             int len = strlen(buf);
                             if (IS_DARK(exitdata->to_room) &&
                                     !IS_AFFECTED(ch, AFF_GREAT_SIGHT) &&
                                     !IS_AFFECTED(ch, AFF_TRUE_SIGHT))
                                 snprintf(buf + len, sizeof(buf) - len,
-                                         "%s - Too dark to tell", (const char*) dirs[door]);
+                                         "%s - Too dark to tell", dirs[door]);
                             else
                                 snprintf(buf + len, sizeof(buf) - len,
-                                         "%s - %s", (const char*) dirs[door],
+                                         "%s - %s", dirs[door],
                                          to->name.c_str());
                             if(IS_SET(exitdata->exit_info, EX_ISDOOR))
                                 strncat(buf, " (door)",sizeof(buf));
@@ -1337,7 +1338,7 @@ void do_exits(COMMAND_ARGS) {
                 } else if (IS_IMMORTAL(ch)) {
                     int len = strlen(buf);
                     snprintf(buf + len, sizeof(buf) - len,
-                             "%s - %s [%ld]", (const char*) dirs[door],
+                             "%s - %s [%ld]", dirs[door],
                              to->name.c_str(), exitdata->to_room);
                     if (IS_SET(exitdata->exit_info, EX_CLOSED))
                         strncat(buf, " (closed)",sizeof(buf));
@@ -1396,7 +1397,7 @@ void do_score(COMMAND_ARGS) {
 
     if(!IS_NPC(ch) || !IS_SET(ch->mob_act, ACT_POLYSELF)) {
         print_ch(ch, "You are a member of the %s race.\n\r",
-                 (const char*) race_info[GET_RACE(ch)].name);
+                 race_info[GET_RACE(ch)].name);
     }
 
     send_to_char("Levels:  ", ch);
@@ -1526,7 +1527,7 @@ void do_time(COMMAND_ARGS) {
     print_ch(ch, "It is %d o'clock %s, on %s\n\r",
              ((time_info.hours % 12 == 0) ? 12 : ((time_info.hours) % 12)),
              ((time_info.hours >= 12) ? "pm" : "am"),
-             (const char*) weekdays[weekday]);
+             weekdays[weekday]);
 
     day = time_info.day + 1;	/* day in [1..35] */
 
@@ -1548,13 +1549,13 @@ void do_time(COMMAND_ARGS) {
         suf = "th";
 
     print_ch(ch, "The %d%s Day of the %s, Year %d.\n\r",
-             day, suf, (const char*) month_name[time_info.month], time_info.year);
+             day, suf, month_name[time_info.month], time_info.year);
 
     if(IS_IMMORTAL(ch))
         print_ch(ch, "Tonight should show %s (%d)\n\r",
-                 (const char*) moon_stages[moontype], moontype);
+                 moon_stages[moontype], moontype);
     else
-        print_ch(ch, "Tonight should show %s\n\r", (const char*) moon_stages[moontype]);
+        print_ch(ch, "Tonight should show %s\n\r", moon_stages[moontype]);
 }
 
 
@@ -1611,7 +1612,7 @@ void do_wizhelp(COMMAND_ARGS) {
 
     for(no = 1, c = cmd_list ; c->name ; c++)
         if (c->godcmd && IS_SET(vict->god_cmds, c->godcmd)) {
-            sb.printf("%-10s", (const char*) c->name);
+            sb.printf("%-10s", c->name);
             if (!(no++ % 7))
                 sb.append("\n\r");
         }
@@ -1927,11 +1928,14 @@ void do_who(COMMAND_ARGS) {
     else if(listed == 0)
         sb.printf("\n\rTotal players / Link dead [%d/%d] (%2.0f%%)\n\r",
                   count,lcount,
-                  count ? ((double)lcount / (double)count) * 100. : 0.);
+                  count ? (static_cast<double>(lcount) /
+			   static_cast<double>(count)) * 100. : 0.);
     else
         sb.printf("\n\rTotal players / Link dead [%d/%d] (%2.0f%%) Number Listed: %d\n\r",
                   count,lcount,
-                  count ? ((double)lcount / (double)count) * 100. : 0.,listed);
+                  count ? (static_cast<double>(lcount) /
+			   static_cast<double>(count)) * 100. : 0.,
+		  listed);
 
     sb.page_string(ch);
 }
@@ -1945,7 +1949,8 @@ public:
 };
 
 int users_by_host(const void* a, const void* b) {
-    return ((const user_info*) a)->host.compare(((const user_info*) b)->host);
+    return reinterpret_cast<const user_info*>(a)->host.compare(
+           reinterpret_cast<const user_info*>(b)->host);
 }
 
 int users_by_socket(user_info* a, user_info* b) {
@@ -2424,7 +2429,7 @@ void write_spell_list(void) {
         if(spell)
             fprintf(fp,
                     "%-2.2s %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d %2d\n",
-                    spell->stype(), spell->skill, (const char*) spell->name,
+                    spell->stype(), spell->skill, spell->name,
                     spell->min_level[MAGE_LEVEL_IND],
                     spell->min_level[CLERIC_LEVEL_IND],
                     spell->min_level[WARRIOR_LEVEL_IND],
@@ -2452,7 +2457,7 @@ void do_spells(COMMAND_ARGS) {
         if(spell)
             sb.printf(
                 "%-2.2s %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
-                spell->stype(), spell->skill, (const char*) spell->name,
+                spell->stype(), spell->skill, spell->name,
                 spell->min_level[MAGE_LEVEL_IND],
                 spell->min_level[CLERIC_LEVEL_IND],
                 spell->min_level[WARRIOR_LEVEL_IND],
@@ -2500,7 +2505,7 @@ void do_world(COMMAND_ARGS) {
 #endif
 
     print_ch(ch, "Total number of zones in world: %d\n\r\n\r",
-             (int) zone_table.size());
+             static_cast<int>(zone_table.size()));
     print_ch(ch, "Total number of distinct mobiles in world: %ld\n\r",
              unique_mob);
     print_ch(ch, "Total number of distinct objects in world: %ld\n\r",

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/03/05 10:09:29 $
-*  $Revision: 1.81 $
+*  $Author: sedmonds $
+*  $Date: 2003/04/05 18:01:10 $
+*  $Revision: 1.82 $
 ************************************************************************* */
 
 #include "system.h"
@@ -119,12 +119,12 @@ bool get_from_q(txt_q *queue, char *dest, int max) {
     tmp = queue->front();
     len=0;
     if (tmp->text) {
-        if((len = strlen(((const char*)tmp->text) + tmp->start)) > (max - 1)) {
+        if((len = (tmp->text.size() - tmp->start)) > (max - 1)) {
             len = max - 1;
             all = false;
         }
 
-        strncpy(dest, ((const char*) tmp->text) + tmp->start, len);
+        strncpy(dest, tmp->text.c_str() + tmp->start, len);
     }
     dest[len] = 0;
 
@@ -148,7 +148,7 @@ void write_to_q(const char *txt, txt_q *queue) {
 
     if(!txt)
         return;
-    if (queue->size()>(unsigned long)MAX_QUEUE_LENGTH) {
+    if (queue->size()>static_cast<unsigned long>(MAX_QUEUE_LENGTH)) {
         fprintf(stderr, "Queue length exceeded, dropping txt_blocks\n");
         if (txt)
             fprintf(stderr, "%s\n",txt);
@@ -233,7 +233,7 @@ int init_socket(int port) {
     hostent *hp;
     int last_port = port + 10;
 
-    bzero((char*)&sa, sizeof(sockaddr_in));
+    bzero(&sa, sizeof(sockaddr_in));
     gethostname(hostname, MAX_HOSTNAME);
     if(!(hp = gethostbyname(hostname))) {
         perror("gethostbyname");
@@ -258,7 +258,7 @@ int init_socket(int port) {
 
 #if defined(SO_REUSEADDR)
     opt = 1;
-    if (setsockopt(s, SOL_SOCKET, SO_REUSEADDR, (char *) &opt, sizeof(opt)) < 0) {
+    if (setsockopt(s, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
         perror("setsockopt REUSEADDR");
         exit(1);
     }
@@ -266,8 +266,7 @@ int init_socket(int port) {
 
 #if defined(SO_REUSEPORT)
     opt = 1;
-    if(setsockopt(s, SOL_SOCKET, SO_REUSEPORT,
-                  (char *) &opt, sizeof(opt)) < 0) {
+    if(setsockopt(s, SOL_SOCKET, SO_REUSEPORT, &opt, sizeof(opt)) < 0) {
         perror("setsockopt REUSEPORT");
         exit(1);
     }
@@ -279,7 +278,7 @@ int init_socket(int port) {
 
         ld.l_onoff = 0;
         ld.l_linger = 0;
-        if (setsockopt(s, SOL_SOCKET, SO_LINGER, (char*)&ld, sizeof(ld)) < 0) {
+        if (setsockopt(s, SOL_SOCKET, SO_LINGER, &ld, sizeof(ld)) < 0) {
             perror("setsockopt LINGER");
             exit(1);
         }
@@ -289,7 +288,7 @@ int init_socket(int port) {
     for(last_port = port + 10 ; port < last_port ; ++port) {
         sa.sin_port = htons(port);
         for(attempts = 2 ; attempts >= 0 ; --attempts) {
-            if (bind(s, (sockaddr*) &sa, sizeof(sa)) == 0) {
+            if (bind(s, reinterpret_cast<sockaddr*>(&sa), sizeof(sa)) == 0) {
                 print_log("Using Port: %d", port);
 
                 listen(s, 5);
@@ -319,9 +318,9 @@ int new_connection(int s) {
     int t;
 
     i = sizeof(isa);
-    getsockname(s, (sockaddr*) &isa, &i);
+    getsockname(s, reinterpret_cast<sockaddr*>(&isa), &i);
 
-    if ((t = accept(s, (sockaddr*) &isa, &i)) < 0) {
+    if ((t = accept(s, reinterpret_cast<sockaddr*>(&isa), &i)) < 0) {
         perror("Accept");
         return -1;
     }
@@ -362,7 +361,7 @@ int new_descriptor(int s) {
 
     /* find info */
     size = sizeof(remote);
-    if (getpeername(desc, (sockaddr *) &remote, &size) < 0) {
+    if (getpeername(desc, reinterpret_cast<sockaddr *>(&remote), &size) < 0) {
         perror("getpeername");
         write_to_descriptor(desc, "Sorry.. I can't tell where you are...\n\r");
         close(desc);
@@ -370,7 +369,7 @@ int new_descriptor(int s) {
     }
 
     size = sizeof(local);
-    if (getsockname(desc, (sockaddr *) &local, &size) < 0) {
+    if (getsockname(desc, reinterpret_cast<sockaddr *>(&local), &size) < 0) {
         perror("getsockname");
         write_to_descriptor(desc, "Sorry.. I can't tell where you are...\n\r");
         close(desc);
@@ -767,8 +766,8 @@ void expand_act(const char_data* to, const char* str,
     const char* strp;
     char* point;
     const char* i;
-    const char_data* vict = (const char_data*) vict_obj;
-    const obj_data* obj2 = (const obj_data*) vict_obj;
+    const char_data* vict = reinterpret_cast<const char_data*>(vict_obj);
+    const obj_data* obj2 = reinterpret_cast<const obj_data*>(vict_obj);
     int index;
     char color_buf[8];
 
@@ -818,10 +817,10 @@ void expand_act(const char_data* to, const char* str,
                 i = obj2 ? SANA(obj2) : "<VOID>";
                 break;
             case 'T':
-                i = vict_obj ? (const char *) vict_obj : "<VOID>";
+                i = vict_obj ? reinterpret_cast<const char *>(vict_obj) : "<VOID>";
                 break;
             case 'F':
-                i = vict_obj ? fname((const char *) vict_obj) : "<VOID>";
+                i = vict_obj ? fname(reinterpret_cast<const char *>(vict_obj)) : "<VOID>";
                 break;
             case '$':
                 i = "$";
@@ -885,7 +884,7 @@ void act(const char *str, bool hide_invisible, char_data *ch,
     if(!str || !*str)
         return;
 
-    if(ch == (const char_data*) vict_obj) {
+    if(ch == reinterpret_cast<const char_data*>(vict_obj)) {
         if(type & (ACT_TO_CHAR|ACT_TO_VICT))
             act_to_char(ch, str, hide_invisible, ch, obj, vict_obj);
     } else {
@@ -893,7 +892,7 @@ void act(const char *str, bool hide_invisible, char_data *ch,
             act_to_char(ch, str, hide_invisible, ch, obj, vict_obj);
 
         if(type & ACT_TO_VICT)
-            act_to_char((const char_data*) vict_obj, str, hide_invisible,
+            act_to_char(reinterpret_cast<const char_data*>(vict_obj), str, hide_invisible,
                         ch, obj, vict_obj);
     }
 
@@ -904,7 +903,7 @@ void act(const char *str, bool hide_invisible, char_data *ch,
             return;
         }
         CHAR_IN_GDLIST(to2, rp->people) {
-            if((to2 != ch) && (to2 != (const char_data*) vict_obj))
+            if((to2 != ch) && (to2 != vict_obj))
                 act_to_char(to2, str, hide_invisible, ch, obj, vict_obj);
         } END;
     }
@@ -919,7 +918,7 @@ void act(const char *str, bool hide_invisible, char_data *ch,
             CHAR_IN_ZONE(ch->in_room, to2) {
                 if(to2->in_room != ch->in_room &&
                         to2 != ch &&
-                        to2 != (const char_data*) vict_obj)
+                        to2 != vict_obj)
                     act_to_char(to2, str, hide_invisible, ch, obj, vict_obj);
             } END_CIZ;
         } else {
@@ -928,7 +927,7 @@ void act(const char *str, bool hide_invisible, char_data *ch,
                 if(type & (ACT_TO_WORLD|ACT_TO_ZONE)) {
                     /* exclude char and victim, they've already seen it if
                        appropriate */
-                    if((to == ch) || (to == (const char_data*) vict_obj))
+                    if((to == ch) || (to == vict_obj))
                         continue;
 
                     /* exclude room, it's already been done if appropriate */
@@ -974,7 +973,7 @@ void sub_write_to_char(char_data *ch, char *tokens[],
             else if (otokens[i] == ch)
                 sb.append("you");
             else
-                sb.append(PERS((char_data *) otokens[i], ch));
+                sb.append(PERS(dynamic_cast<char_data*>(otokens[i]), ch));
             break;
 
         case '@':
@@ -983,43 +982,46 @@ void sub_write_to_char(char_data *ch, char *tokens[],
             else if (otokens[i] == ch)
                 sb.append("your");
             else {
-                sb.append(PERS((char_data *) otokens[i], ch));
+                sb.append(PERS(dynamic_cast<char_data*>(otokens[i]), ch));
                 sb.append("'s");
             }
             break;
 
         case '^':
-            if (!otokens[i] || !CAN_SEE(ch, (char_data *) otokens[i]))
+            if (!otokens[i] ||
+		!CAN_SEE(ch, dynamic_cast<char_data*>(otokens[i])))
                 sb.append("its");
             else if (otokens[i] == ch)
                 sb.append("your");
             else
-                sb.append(HSHR((char_data *) otokens[i]));
+                sb.append(HSHR(dynamic_cast<char_data*>(otokens[i])));
             break;
 
         case '&':
-            if (!otokens[i] || !CAN_SEE(ch, (char_data *) otokens[i]))
+            if (!otokens[i] ||
+		!CAN_SEE(ch, dynamic_cast<char_data*>(otokens[i])))
                 sb.append("it");
             else if (otokens[i] == ch)
                 sb.append("you");
             else
-                sb.append(HSSH((char_data *) otokens[i]));
+                sb.append(HSSH(dynamic_cast<char_data*>(otokens[i])));
             break;
 
         case '*':
-            if (!otokens[i] || !CAN_SEE(ch, (char_data *) otokens[i]))
+            if (!otokens[i] ||
+		!CAN_SEE(ch, dynamic_cast<char_data*>(otokens[i])))
                 sb.append("it");
             else if (otokens[i] == ch)
                 sb.append("you");
             else
-                sb.append(HMHR((char_data *) otokens[i]));
+                sb.append(HMHR(dynamic_cast<char_data*>(otokens[i])));
             break;
 
         case '`':
             if (!otokens[i])
                 sb.append("something");
             else
-                sb.append(OBJS(((obj_data *) otokens[i]), ch));
+                sb.append(OBJS((dynamic_cast<obj_data *>(otokens[i])), ch));
             break;
         }
     }

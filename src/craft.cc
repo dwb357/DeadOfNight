@@ -3,8 +3,8 @@
  *
 *
 *  $Author: sedmonds $
-*  $Date: 2003/04/05 17:09:31 $
-*  $Revision: 1.37 $
+*  $Date: 2003/04/06 01:33:06 $
+*  $Revision: 1.38 $
 ************************************************************************* */
 
 #include "system.h"
@@ -139,7 +139,7 @@ void do_craft(COMMAND_ARGS)
 	{ "pipes",	craft_instrument,	OBJ_PIPES	},
 	{ "harp",	craft_instrument,	OBJ_HARP	},
 	{ "drum",	craft_instrument,	OBJ_DRUM	},
-	{ (const char*) NULL,		NULL }
+	{ NULL,		NULL }
     };
 
     craft_types_t*	type;
@@ -160,6 +160,6 @@ void do_craft(COMMAND_ARGS)
 
     send_to_char("You can craft one of:\n\r", ch);
     for(type = craft_types ; type->name ; type++)
-        print_ch(ch, "\t%s\n\r", (const char*) type->name);
+        print_ch(ch, "\t%s\n\r", type->name);
 }
 

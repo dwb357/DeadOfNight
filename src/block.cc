@@ -2,8 +2,8 @@
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:35 $
-*  $Revision: 1.46 $
+*  $Date: 2002/12/12 13:30:41 $
+*  $Revision: 1.47 $
 */
 #include "system.h"
 
@@ -194,7 +194,7 @@ public:
             args++;
 
         m_relate = *args++;
-        char*& argsnc= (char*&) args;
+        char*& argsnc= const_cast<char*&>(args);
         m_align = strtol(argsnc, &argsnc, 10);
     }
 
@@ -223,7 +223,7 @@ public:
             args++;
 
         m_relate = *args++;
-        char*& argsnc= (char*&) args;
+        char*& argsnc= const_cast<char*&>(args);
         m_level = strtol(argsnc, &argsnc, 10);
     }
 
@@ -293,34 +293,34 @@ public:
 };
 
 bool blocker(SPEC_MOB_ARGS) {
-    block_proc*	proc = (block_proc*) sp->extra;
+    block_proc*	proc = reinterpret_cast<block_proc*>(sp->extra);
 
     if(proc)
         return special_glue(targ, ch, type, cmd, arg, sp, proc);
     else if(type == occurInit) {
-        const char* args = (const char*) arg;
+        const char* args = static_cast<const char*>(arg);
         char name[80];
 
         args = one_argument(args, name);
 
         if(!strcmp(name, "guild"))
-            sp->extra = (dword) new guild_blocker(targ, args);
+            sp->extra = reinterpret_cast<dword>(new guild_blocker(targ, args));
         else if(!strcmp(name, "clan"))
-            sp->extra = (dword) new clan_blocker(targ, args);
+            sp->extra = reinterpret_cast<dword>(new clan_blocker(targ, args));
         else if(!strcmp(name, "level"))
-            sp->extra = (dword) new level_blocker(targ, args);
+            sp->extra = reinterpret_cast<dword>(new level_blocker(targ, args));
         else if(!strcmp(name, "sisyphus"))
-            sp->extra = (dword) new sisyphus_blocker(targ, args);
+            sp->extra = reinterpret_cast<dword>(new sisyphus_blocker(targ, args));
         else if(!strcmp(name, "abyss"))
-            sp->extra = (dword) new abyss_blocker(targ, args);
+            sp->extra = reinterpret_cast<dword>(new abyss_blocker(targ, args));
         else if(!strcmp(name, "blackknight"))
-            sp->extra = (dword) new camelot_blocker(targ, args);
+            sp->extra = reinterpret_cast<dword>(new camelot_blocker(targ, args));
         else if(!strcmp(name, "builder"))
-            sp->extra = (dword) new builder_blocker(targ, args);
+            sp->extra = reinterpret_cast<dword>(new builder_blocker(targ, args));
         else if(!strcmp(name, "alignment"))
-            sp->extra = (dword) new alignment_blocker(targ, args);
+            sp->extra = reinterpret_cast<dword>(new alignment_blocker(targ, args));
         else if(!strcmp(name, "all"))
-            sp->extra = (dword) new block_proc(targ, args);
+            sp->extra = reinterpret_cast<dword>(new block_proc(targ, args));
         else
             print_log("blocker: unknown type: %s", name);
     }

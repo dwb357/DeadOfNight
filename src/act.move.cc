@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/12/12 13:30:39 $
-*  $Revision: 1.84 $
+*  $Date: 2002/12/28 09:45:49 $
+*  $Revision: 1.85 $
  ************************************************************************* */
 
 #include "system.h"
@@ -100,7 +100,7 @@ bool ValidMove(char_data *ch, int dir) {
 
     if(!rp) {
         print_log("bogus exit %s from %ld to %ld",
-                  (const char*) dirs[dir], ch->in_room, exitp->to_room);
+                  dirs[dir], ch->in_room, exitp->to_room);
         return false;
     }
 
@@ -159,9 +159,12 @@ bool RawMove(char_data *ch, int dir)
     }
 
     ring_log(NULL, "special(%s, %d)\n", GET_NAME(ch).c_str(), dir + 1);
-    if (special(ch,(CmdType) (dir+1), ""))	/* Check for special routines(North is 1)*/
+
+    /* Check for special routines(North is 1)*/
+    if (special(ch, static_cast<CmdType>(dir+1), ""))
     {
-	ring_log(NULL, "~RawMove(%s, %d): special\n", GET_NAME(ch).c_str(), dir);
+	ring_log(NULL, "~RawMove(%s, %d): special\n",
+		 GET_NAME(ch).c_str(), dir);
         return false;
     }
 
@@ -678,18 +681,18 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total) {
 
     if((mount = FindChar(MOUNTED(ch))) != NULL) {
         snprintf(buf[0], sizeof(buf[0]), "Someone leaves %s, riding on someone.\n\r",
-                 (const char*) dirs[dir]);
+                 dirs[dir]);
         snprintf(buf[1], sizeof(buf[1]), "%s leaves %s, riding on someone.\n\r",
-                 capitalize(ch->short_descr.c_str()), (const char*) dirs[dir]);
+                 capitalize(ch->short_descr.c_str()), dirs[dir]);
         snprintf(buf[2], sizeof(buf[2]), "Someone leaves %s, riding on %s.\n\r",
-                 (const char*) dirs[dir], mount->short_descr.c_str());
+                 dirs[dir], mount->short_descr.c_str());
         snprintf(buf[3], sizeof(buf[3]), "%s leaves %s, riding on %s.\n\r",
-                 capitalize(ch->short_descr.c_str()), (const char*) dirs[dir],
+                 capitalize(ch->short_descr.c_str()), dirs[dir],
                  mount->short_descr.c_str());
     } else {
-        snprintf(buf[0], sizeof(buf[0]), "Someone leaves %s.\n\r", (const char*) dirs[dir]);
+        snprintf(buf[0], sizeof(buf[0]), "Someone leaves %s.\n\r", dirs[dir]);
         snprintf(buf[1], sizeof(buf[1]), "%s leaves %s.\n\r",
-                 capitalize(ch->short_descr.c_str()), (const char*) dirs[dir]);
+                 capitalize(ch->short_descr.c_str()), dirs[dir]);
     }
 
     CHAR_IN_GDLIST(tmp_ch, real_roomp(was_in)->people) {
@@ -708,18 +711,18 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total) {
 
     if((mount = FindChar(MOUNTED(ch))) != NULL) {
         snprintf(buf[0], sizeof(buf[0]), "Someone arrives %s, riding on someone.\n\r",
-                 (const char*) dir_from[dir]);
+                 dir_from[dir]);
         snprintf(buf[1], sizeof(buf[1]), "%s arrives %s, riding on someone.\n\r",
-                 capitalize(ch->short_descr.c_str()), (const char*) dir_from[dir]);
+                 capitalize(ch->short_descr.c_str()), dir_from[dir]);
         snprintf(buf[2], sizeof(buf[2]), "Someone arrives %s, riding on %s.\n\r",
-                 (const char*) dir_from[dir], mount->short_descr.c_str());
+                 dir_from[dir], mount->short_descr.c_str());
         snprintf(buf[3], sizeof(buf[3]), "%s arrives %s, riding on %s.\n\r",
-                 capitalize(ch->short_descr.c_str()), (const char*) dir_from[dir],
+                 capitalize(ch->short_descr.c_str()), dir_from[dir],
                  mount->short_descr.c_str());
     } else {
-        snprintf(buf[0], sizeof(buf[0]), "Someone arrives %s.\n\r", (const char*) dir_from[dir]);
+        snprintf(buf[0], sizeof(buf[0]), "Someone arrives %s.\n\r", dir_from[dir]);
         snprintf(buf[1], sizeof(buf[1]), "%s arrives %s.\n\r",
-                 capitalize(ch->short_descr.c_str()), (const char*) dir_from[dir]);
+                 capitalize(ch->short_descr.c_str()), dir_from[dir]);
     }
 
     CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people) {
@@ -1191,7 +1194,7 @@ void do_enter(COMMAND_ARGS) {
         for (door = 0; door <= 5; door++)
             if (exit_ok(exitp=EXIT(rp, door), NULL) && exitp->keyword &&
                     0==str_cmp(exitp->keyword, buf)) {
-                do_move(ch, "", (CmdType) ++door);
+                do_move(ch, "", static_cast<CmdType>(++door));
                 return;
             }
         print_ch(ch, "There is no %s here.\n\r", buf);
@@ -1203,7 +1206,7 @@ void do_enter(COMMAND_ARGS) {
             if (exit_ok(exitp=EXIT(rp, door), &to) &&
                     !IS_SET(exitp->exit_info, EX_CLOSED) &&
                     IS_SET(to->room_flags, INDOORS)) {
-                do_move(ch, "", (CmdType) ++door);
+                do_move(ch, "", static_cast<CmdType>(++door));
                 return;
             }
         send_to_char("You can't seem to find anything to enter.\n\r", ch);
@@ -1226,7 +1229,7 @@ void do_leave(COMMAND_ARGS) {
             if (exit_ok(exitp=EXIT(rp, door), &to) &&
                     !IS_SET(exitp->exit_info, EX_CLOSED) &&
                     !IS_SET(to->room_flags, INDOORS)) {
-                do_move(ch, "", (CmdType) ++door);
+                do_move(ch, "", static_cast<CmdType>(++door));
                 return;
             }
         send_to_char("I see no obvious exits to the outside.\n\r", ch);

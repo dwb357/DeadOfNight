@@ -70,24 +70,24 @@ int getdword(dword* ptr, FILE* fp)
 
 int getdword(udword* ptr, FILE* fp)
 {
-    return getdword((dword*) ptr, fp);
+    return getdword(reinterpret_cast<dword*>(ptr), fp);
 }
 
 #ifdef TIME_T_ISNT_DWORD
 int getdword(time_t* ptr, FILE* fp) 
 {
-    return getdword((dword*) ptr, fp);
+    return getdword(reinterpret_cast<dword*>(ptr), fp);
 }
 #endif
 
 int getqword(qword* ptr, FILE* fp)
 {
-    return getint((uqword*) ptr, sizeof(qword), fp);
+    return getint(reinterpret_cast<uqword*>(ptr), sizeof(qword), fp);
 }
 
 int getqword(uqword* ptr, FILE* fp) 
 {
-    return getqword((qword*) ptr, fp);
+    return getqword(reinterpret_cast<qword*>(ptr), fp);
 }
 
 int getint(uqword* word, int bytes, FILE* fp) 
@@ -101,7 +101,7 @@ int getint(uqword* word, int bytes, FILE* fp)
 
         if((error = getbyte(&byte, fp)) != 0)
             return error;
-        *word |= (uqword) byte << (8 * bytes);
+        *word |= static_cast<uqword>(byte) << (8 * bytes);
     }
 
     return 0;
@@ -138,7 +138,7 @@ int getstring(char** string, FILE* fp)
 
 int getsstring(sstring_t& string, FILE* fp)
 {
-    word len;
+    uword len;
     unsigned char data;
 
     if(getbyte(&data, fp))
@@ -161,7 +161,7 @@ int getsstring(sstring_t& string, FILE* fp)
     char	buf[len+1];
     buf[len]=0;
 
-    if(fread(buf, 1, len, fp) != (unsigned) len)
+    if(fread(buf, 1, len, fp) != len)
         return 3;
 
     string = buf;

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:09 $
+*  $Revision: 1.58 $
 ************************************************************************* */
 
 #include "system.h"
@@ -286,7 +286,7 @@ void do_get(COMMAND_ARGS) {
     case 4: {
             found = false;
             fail = false;
-            sub = (obj_data *) get_obj_vis_accessible(ch, arg2);
+            sub = reinterpret_cast<obj_data *>(get_obj_vis_accessible(ch, arg2));
             if (sub) {
                 if (GET_ITEM_TYPE(sub)==ITEM_CONTAINER) {
                     if (IS_SET(sub->value[1], CONT_CLOSED)) {
@@ -329,8 +329,8 @@ void do_get(COMMAND_ARGS) {
     case 6: {
             found = false;
             fail	= false;
-            sub = (obj_data *)
-                  get_obj_vis_accessible(ch, arg2);
+            sub = reinterpret_cast<obj_data *>(
+                  get_obj_vis_accessible(ch, arg2));
             if (sub) {
                 if (GET_ITEM_TYPE(sub) == ITEM_CONTAINER) {
                     if (IS_SET(sub->value[1], CONT_CLOSED)) {
@@ -769,7 +769,8 @@ bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide) {
     }
     act("You give $p to $N", 0, ch, obj, vict, TO_CHAR);
 
-    OccurToMob(vict, ch, occurReceive, cmd_fake, (const char*) obj);
+    OccurToMob(vict, ch, occurReceive, cmd_fake, 
+	       reinterpret_cast<const char*>(obj));
 
     if(ScanAffects(vict,obj))
         send_to_char("Your stealth is disrupted by your newfound item...\n\r", vict);
@@ -836,7 +837,8 @@ void do_give(COMMAND_ARGS) {
                 GET_GOLD(ch)-=amount;
             GET_GOLD(vict)+=amount;
 
-            OccurToMob(vict, ch, occurPay, cmd_fake, (const char*) amount);
+            OccurToMob(vict, ch, occurPay, cmd_fake, 
+		       reinterpret_cast<const char*>(amount));
 
 	    ch->set_modified();
 	    vict->set_modified();

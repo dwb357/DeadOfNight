@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/04/06 05:58:18 $
-*  $Revision: 1.87 $
+*  $Author: sedmonds $
+*  $Date: 2003/04/06 06:11:04 $
+*  $Revision: 1.88 $
 ************************************************************************* */
 
 #include "system.h"
@@ -113,8 +113,9 @@ void do_drink(COMMAND_ARGS) {
         if (temp->value[1]>0)  /* Not empty */
         {
             act("$n drinks $T from $p.",
-                true, ch, temp, (const void*) drinknames[temp->value[2]], TO_ROOM);
-            print_ch(ch,"You drink the %s.\n\r", (const char*) drinknames[temp->value[2]]);
+                true, ch, temp,
+		drinknames[temp->value[2]], TO_ROOM);
+            print_ch(ch,"You drink the %s.\n\r", drinknames[temp->value[2]]);
 
             if (drink_aff[temp->value[2]][DRUNK] > 0 )
                 amount = (25-GET_COND(ch,THIRST))/
@@ -130,18 +131,17 @@ void do_drink(COMMAND_ARGS) {
                 temp->value[1]-= amount;
             }
 
-            gain_condition(ch,DRUNK,(int)((int)drink_aff
-                                          [temp->value[2]][DRUNK]*amount)/4
-                          );
+            gain_condition(ch, DRUNK,
+			   drink_aff[temp->value[2]][DRUNK]*amount/4
+			   );
 
             if(GET_COND(ch, FULL) != -1 && !IsVampire(ch))
-                gain_condition(ch,FULL,(int)((int)drink_aff
-                                             [temp->value[2]][FULL]*amount)/4);
+                gain_condition(ch, FULL,
+			       drink_aff[temp->value[2]][FULL]*amount/4);
 
             if(GET_COND(ch, THIRST) != -1 && !IsVampire(ch))
-                gain_condition(ch,THIRST,(int)((int)drink_aff
-                                               [temp->value[2]][THIRST]*amount)
-                               /4);
+                gain_condition(ch, THIRST,
+			       drink_aff[temp->value[2]][THIRST]*amount/4);
 
             if(GET_COND(ch,DRUNK)>10)
                 send_to_char("You feel drunk.\n\r", ch);
@@ -336,7 +336,7 @@ void do_pour(COMMAND_ARGS) {
     }
 
     print_ch(ch,"You pour the %s into the %s.\n\r",
-             (const char*) drinknames[from_obj->value[2]],arg2);
+             drinknames[from_obj->value[2]],arg2);
 
     /* New alias */
     if (to_obj->value[1]==0) {
@@ -399,15 +399,16 @@ void do_sip(COMMAND_ARGS) {
     }
 
     act("$n sips from the $o",true,ch,temp,0,TO_ROOM);
-    print_ch(ch,"It tastes like %s.\n\r", (const char*) drinknames[temp->value[2]]);
+    print_ch(ch,"It tastes like %s.\n\r", drinknames[temp->value[2]]);
 
-    gain_condition(ch,DRUNK,(int)(drink_aff[temp->value[2]][DRUNK]/4));
+    gain_condition(ch, DRUNK,
+	drink_aff[temp->value[2]][DRUNK]/4);
 
     if (GET_COND(ch,FULL) != -1)
-        gain_condition(ch,FULL,(int)(drink_aff[temp->value[2]][FULL]/4));
+        gain_condition(ch, FULL, drink_aff[temp->value[2]][FULL]/4);
 
     if (GET_COND(ch,THIRST) != -1)
-        gain_condition(ch,THIRST,(int)(drink_aff[temp->value[2]][THIRST]/4));
+        gain_condition(ch, THIRST, drink_aff[temp->value[2]][THIRST]/4);
 
     if(!IS_SET(temp->value[3],DRINK_PERM))
         weight_change_object(temp, -1);  /* Subtract one unit, unless permanent */

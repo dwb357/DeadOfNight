@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/12/12 13:30:40 $
-*  $Revision: 1.44 $
+*  $Date: 2003/02/10 08:56:44 $
+*  $Revision: 1.45 $
  ************************************************************************* */
 
 #include "system.h"
@@ -243,8 +243,8 @@ void do_flee(COMMAND_ARGS) {
                         if (!IS_SET(ch->mob_act, ACT_AGGRESSIVE)) {
                             AddFeared(ch, opp);
                         } else {
-                            percent=(int)(100. * (double) GET_HIT(opp) /
-                                          (double) GET_MAX_HIT(opp));
+                            percent = static_cast<int>((100. * static_cast<double>(GET_HIT(opp)) /
+							static_cast<double>(GET_MAX_HIT(opp))));
                             if (number(1,101) < percent) {
                                 if ((Hates(opp, ch)) ||
                                         (IS_GOOD(ch) && (IS_EVIL(opp))) ||

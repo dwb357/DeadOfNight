@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2003/01/06 12:05:31 $
-*  $Revision: 1.64 $
+*  $Date: 2003/01/06 12:10:14 $
+*  $Revision: 1.65 $
 */
 
 #include "system.h"
@@ -206,10 +206,10 @@ void Channel::Use(COMMAND_ARGS) {
 void Channel::Toggle(char_data* ch) {
     if(IS_SET(ch->channels, mFlag)) {
         REMOVE_BIT(ch->channels, mFlag);
-        print_ch(ch, "You will now hear the %s channel.\n\r", (const char*) mName);
+        print_ch(ch, "You will now hear the %s channel.\n\r", mName.c_str());
     } else {
         SET_BIT(ch->channels, mFlag);
-        print_ch(ch, "You will not hear the %s channel anymore.\n\r", (const char*) mName);
+        print_ch(ch, "You will not hear the %s channel anymore.\n\r", mName.c_str());
     }
 }
 
@@ -275,7 +275,7 @@ void Channel::EmoteAll(char_data* ch, const char* mesg) {
     while(isspace(*mesg))
         mesg++;
 
-    for (i = 0, p = (const char*) mesg, s = str; *p;) {
+    for (i = 0, p = mesg, s = str; *p;) {
         switch (*p) {
         case '~':
         case '@':
@@ -343,7 +343,7 @@ void Channel::ActionAll(char_data* ch, const char* mesg) {
     if(action->char_found) {
         only_argument(mesg, buf);
         if((targ = ActionTarget(ch, buf)) == NULL && !action->others_no_arg) {
-            print_ch(ch, "%s\n\r", (const char*) action->not_found);
+            print_ch(ch, "%s\n\r", action->not_found.c_str());
             return;
         }
     } else
@@ -454,61 +454,64 @@ void Channel::Emote(char_data* ch, char_data* vict, char* tokens[], game_data* o
     sb.append(' ');
 
     for (i = 0; tokens[i + 1]; i++) {
+	char_data*	ctoken = dynamic_cast<char_data*>(otokens[i]);
+	obj_data*	otoken = dynamic_cast<obj_data*>(otokens[i]);
+
         sb.append(tokens[i]);
 
         switch (type[i]) {
         case '~':
-            if (!otokens[i])
+            if (!ctoken)
                 sb.append("someone");
-            else if (otokens[i] == vict)
+            else if (ctoken == vict)
                 sb.append("you");
             else
-                sb.append(PERS((char_data *) otokens[i], vict));
+                sb.append(PERS(ctoken, vict));
             break;
 
         case '@':
-            if (!otokens[i])
+            if (!ctoken)
                 sb.append("someone's");
-            else if (otokens[i] == vict)
+            else if(ctoken == vict)
                 sb.append("your");
             else {
-                sb.append(PERS((char_data *) otokens[i], vict));
+                sb.append(PERS(ctoken, vict));
                 sb.append("'s");
             }
             break;
 
         case '^':
-            if (!otokens[i] || !CAN_SEE(vict, (char_data *) otokens[i]))
+            if (!ctoken || !CAN_SEE(vict, ctoken))
                 sb.append("its");
-            else if (otokens[i] == vict)
+            else if (ctoken == vict)
                 sb.append("your");
             else
-                sb.append(HSHR((char_data *) otokens[i]));
+                sb.append(HSHR(ctoken));
             break;
 
         case '&':
-            if (!otokens[i] || !CAN_SEE(vict, (char_data *) otokens[i]))
+            if (!ctoken || !CAN_SEE(vict, ctoken))
                 sb.append("it");
-            else if (otokens[i] == vict)
+            else if (ctoken == vict)
                 sb.append("you");
             else
-                sb.append(HSSH((char_data *) otokens[i]));
+                sb.append(HSSH(ctoken));
             break;
 
         case '*':
-            if (!otokens[i] || !CAN_SEE(vict, (char_data *) otokens[i]))
+            if (!ctoken || !CAN_SEE(vict, ctoken))
                 sb.append("it");
-            else if (otokens[i] == vict)
+            else if (ctoken == vict)
                 sb.append("you");
             else
-                sb.append(HMHR((char_data *) otokens[i]));
+                sb.append(HMHR(ctoken));
             break;
 
         case '`':
-            if (!otokens[i])
+            if (!otoken)
                 sb.append("something");
             else
-                sb.append(OBJS(((obj_data *) otokens[i]), vict));
+                sb.append(OBJS(otoken, vict));
             break;
         }
     }
@@ -549,7 +552,7 @@ void Channel::Action(char_data* ch, char_data* vict,
     expand_act(vict, format, buf, sizeof(buf), ch, NULL, target);
 
     if (!mNoTag)
-        print_ch(vict, "[%s] %s\n\r", (const char*) mName, buf);
+        print_ch(vict, "[%s] %s\n\r", mName.c_str(), buf);
     else
         print_ch(vict, "%s\n\r", buf);
 }

@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2003/03/02 08:08:49 $
-*  $Revision: 1.75 $
+*  $Date: 2003/03/02 09:12:23 $
+*  $Revision: 1.76 $
  */
 
 #include "system.h"
@@ -111,17 +111,17 @@ void obj_to_room(obj_data *object, int room) {
         object->loader = "system";
 
     // notify the room
-    OccurToRoom(roomp, NULL, occurDropped, cmd_fake, (char*) object);
+    OccurToRoom(roomp, NULL, occurDropped, cmd_fake, reinterpret_cast<char*>(object));
 
     // notify the room occupants
     // start up any mobs in the room
     CHAR_IN_GDLIST(mob, roomp->people) {
-        OccurToMob(mob, NULL, occurDropped, cmd_fake, (char*) object);
+        OccurToMob(mob, NULL, occurDropped, cmd_fake, reinterpret_cast<char*>(object));
     } END;
 
     // notify any objects in the room
     OBJ_IN_GDLIST(obj, roomp->contents) {
-        OccurToObj(obj, NULL, occurDropped, cmd_fake, (char*) object);
+        OccurToObj(obj, NULL, occurDropped, cmd_fake, reinterpret_cast<char*>(object));
     } END;
 
     queue_teleports(roomp, object);
@@ -155,17 +155,17 @@ void obj_from_room(obj_data *object) {
     }
 
     // notify the room
-    OccurToRoom(rp, NULL, occurPicked, cmd_fake, (char*) object);
+    OccurToRoom(rp, NULL, occurPicked, cmd_fake, reinterpret_cast<char*>(object));
 
     // notify the room occupants
     // start up any mobs in the room
     CHAR_IN_GDLIST(mob, rp->people) {
-        OccurToMob(mob, NULL, occurPicked, cmd_fake, (char*) object);
+        OccurToMob(mob, NULL, occurPicked, cmd_fake, reinterpret_cast<char*>(object));
     } END;
 
     // notify any objects in the room
     OBJ_IN_GDLIST(obj, rp->contents) {
-        OccurToObj(obj, NULL, occurPicked, cmd_fake, (char*) object);
+        OccurToObj(obj, NULL, occurPicked, cmd_fake, reinterpret_cast<char*>(object));
     } END;
 }
 
@@ -288,7 +288,7 @@ void char_from_room(char_data *ch) {
 
     if(!IS_SET(ch->mob_act, ACT_LURKER)) {
         if(IS_PC(ch)) {
-            if(rp->zone < (int) zone_table.size())
+            if(rp->zone < static_cast<int>(zone_table.size()))
                 zone_table[rp->zone].pcs_in_zone--;
             rp->pcs_in_room--;
         }
@@ -388,7 +388,7 @@ void char_to_room(char_data *ch, int room) {
     ch->in_room = room;
 
     if(IS_PC(ch)) {
-        if(rp->zone < (int) zone_table.size())
+        if(rp->zone < static_cast<int>(zone_table.size()))
             zone_table[rp->zone].pcs_in_zone++;
         rp->pcs_in_room++;
     }

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/02/25 06:34:12 $
-*  $Revision: 1.93 $
+*  $Author: sedmonds $
+*  $Date: 2003/03/27 23:11:31 $
+*  $Revision: 1.94 $
  ************************************************************************* */
 
 #include "system.h"
@@ -290,13 +290,13 @@ void char_data::affect_modify(byte loc, long mod,
 
 	case APPLY_SIZE_DICE:
 	    if(add)
-		damsizedice = max(damsizedice, (byte) mod);
+		damsizedice = max(damsizedice, static_cast<byte>(mod));
 	    break;
 
 	case APPLY_BHD:
 	    damnodice += mod;
 	    if(add)
-		damsizedice = max(damsizedice, (byte) mod);
+		damsizedice = max(damsizedice, static_cast<byte>(mod));
 	    break;
 
 	case APPLY_SPEED:
