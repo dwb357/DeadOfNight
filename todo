@@ -44,6 +44,9 @@ single paged lot, would make better sense to page seperately if possible.
 - forge giving void messages?
 
 -songs continue going into silence rooms?
+-songs continue with bad position changes
+-aggressive songs continue in peace rooms
+-- commited 9/26/2001
 
 -mobs fleeing while berserked. (wimpy mobs)
 -mobs fleeing while bashed/tripped
