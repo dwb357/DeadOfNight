@@ -1,0 +1,340 @@
+#ROOMS
+#16400
+Away from the Woods~
+As you look to the south, you see that the path slopes gradually downhill
+as it winds its way through the forest.  A crisp wind blows about you and
+you smell something strange in the air.  To the north is the path that
+leads up into the hills and the mountains.
+~
+0 0 2
+D0
+~
+~
+0 0 16401
+D2
+~
+~
+0 0 16407
+S
+#16401
+A Sign on the Trail~
+As the trail twists northward to what looks like a chain of mountains,
+you notice a sign made of unweathered wood at the side of the trail.  It
+reads "Before you lie the Dragon Spine mountains.  Beware for they and
+their inhabitants are enchanted."  Hmm.  Nah.  Fairy tales are for
+children.
+~
+0 0 4
+D2
+~
+~
+0 0 16400
+D0
+~
+~
+0 0 16402
+S
+#16402
+The Twisted Trail~
+You walk the foothills of the Dragon Spine mountains for what seems like
+ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 4
+D2
+~
+~
+0 0 16401
+D1
+~
+~
+0 0 16403
+S
+#16403
+The Twisted Trail~
+You walk the foothills of the Dragon Spine mountains for what seems like
+ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 4
+D3
+~
+~
+0 0 16402
+D2
+~
+~
+0 0 16404
+S
+#16404
+The Twisted Trail~
+You walk the foothills of the Dragon Spine mountains for what seems like
+ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 4
+D0
+~
+~
+0 0 16403
+D3
+~
+~
+0 0 16405
+S
+#16405
+The Twisted Trail~
+You walk the foothills of the Dragon Spine mountains for what seems like
+ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 4
+D1
+~
+~
+0 0 16404
+D0
+~
+~
+0 0 16406
+S
+#16406
+The Twisted Trail~
+You walk the foothills of the Dragon Spine mountains for what seems like
+ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 4
+D2
+~
+~
+0 0 16405
+D1
+~
+~
+0 0 16407
+S
+#16407
+The Twisted Trail~
+You walk the foothills of the Dragon Spine mountains for what seems like
+ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 4
+D3
+~
+~
+0 0 16406
+D2
+~
+~
+0 0 16408
+S
+#16408
+The Twisted Trail~
+You walk the foothills of the Dragon Spine mountains for what seems like
+ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 4
+D0
+~
+~
+0 0 16407
+D3
+~
+~
+0 0 16409
+S
+#16409
+The Twisted Trail~
+You walk the foothills of the Dragon Spine mountains for what seems like
+ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 4
+D1
+~
+~
+0 0 16408
+D0
+~
+~
+0 0 16410
+S
+#16410
+The Twisted Trail~
+You walk the foothills of the Dragon Spine mountains for what seems like
+ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 4
+D2
+~
+~
+0 0 16409
+D1
+~
+~
+0 0 16411
+S
+#16411
+The Twisted Trail~
+You walk the foothills of the Dragon Spine mountains for what seems like
+ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 4
+D3
+~
+~
+0 0 16410
+D2
+~
+~
+0 0 16412
+S
+#16412
+The Twisted Trail~
+You walk the foothills of the Dragon Spine mountains for what seems like
+ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 4
+D0
+~
+~
+0 0 16411
+D3
+~
+~
+0 0 16413
+S
+#16413
+The Twisted Trail~
+You walk the foothills of the Dragon Spine mountains for what seems like
+ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 4
+D1
+~
+~
+0 0 16412
+D0
+~
+~
+0 0 16414
+S
+#16414
+The Twisted Trail~
+You walk the foothills of the Dragon Spine mountains for what seems like
+ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 4
+D2
+~
+~
+0 0 16413
+D3
+~
+~
+0 0 16415
+S
+#16415
+The Twisted Trail~
+You walk the foothills of the Dragon Spine mountains for what seems like
+ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 4
+D1
+~
+~
+0 0 16414
+D2
+~
+~
+0 0 16401
+D0
+~
+~
+0 0 16416
+S
+#16416
+Another Sign~
+You've finally reached the base of the mountains.  High, high above you
+towers a purple-gray monster of a peak that seems to glimmer metallically
+in the light.  Another sign of new wood has been staked into the ground
+here.  It reads "Warning!  Enchanted beasts ahead! (Not a good idea to
+keep going!)"  Then, in smaller letters, it says "Hey, it's your call."
+~
+0 0 4
+D2
+~
+~
+0 0 16415
+D0
+~
+~
+0 0 16417
+S
+#16417
+The Path up the Mountain~
+You're on your way up the side of this strangely colored topographical
+feature.  Now that you've reached slightly higher ground, you see that
+this mountain range isn't made up of separate mountains, but rather of
+one very very long mountain that has many separate peaks.  That must be
+why they're named the Dragon Spine mountains.  
+~
+0 0 5
+D2
+~
+~
+0 0 16416
+D0
+~
+~
+0 0 16425
+S
+#LAYOUT
+16400 1 789 101 839 151
+16401 1 716 100 766 150
+16402 1 644 100 694 150
+16403 1 644 271 694 321
+16404 1 717 271 767 321
+16405 1 717 185 767 235
+16406 1 498 185 548 235
+16407 1 498 356 548 406
+16408 1 571 356 621 406
+16409 1 571 271 621 321
+16410 1 347 271 397 321
+16411 1 347 436 397 486
+16412 1 423 436 473 486
+16413 1 423 356 473 406
+16414 1 272 356 322 406
+16415 1 272 271 322 321
+16416 1 185 271 235 321
+16417 1 100 271 150 321
+~
+#ZONE
+#16400
+Path from woods to mountain~
+16424 30 2
+* AUTHOR: Tamrissa
+S

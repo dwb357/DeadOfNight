@@ -1,0 +1,1045 @@
+#MOBILES
+#12300
+giant baby eagle~
+A giant baby eagle~
+A gigantic five-foot baby eagle is perched here.
+~
+Covered in down, clumsily walking about, this baby could almost be cute
+if it wasn't approximately your size!  At least five feet tall, and very
+muscular, this baby eagle is not an animal to be trifled with.
+~
+66 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 10
+7 7 1
+S
+
+~
+F
+
+~
+#12301
+giant baby eagle~
+A giant baby eagle~
+A gigantic five-foot baby eagle is perched here.
+~
+Covered in down, clumsily walking about, this baby could almost be cute
+if it wasn't approximately your size!  At least five feet tall, and very
+muscular, this baby eagle is not an animal to be trifled with.
+~
+64 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 10
+7 7 1
+S
+
+~
+F
+
+~
+#12302
+giant mother eagle~
+A giant mother eagle~
+A powerfully-built mother eagle stands guard over her brood.
+~
+This eagle is a beautiful, seven-foot bird of prey.  Her claws are sharp
+and her beak is long.  Her feathers are thick, forming a coat of mail
+that protects her from your pitiful weapons.
+~
+64 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 10
+7 7 5 64 0 0
+S
+
+~
+F
+
+~
+#12303
+giant male eagle~
+A giant male eagle~
+A huge, nine-foot eagle looks down at you and glares.
+~
+A massive nine-goot eagle glares at you hungrily.  This gigantic
+carnivore has claws the size of large daggers, and a beak that is as long
+as your arm.  Its feathers form a massive, thick coat of mail that looks
+like it could turn any sword blade.
+~
+64 0 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 10
+7 7 4 64 0 0
+S
+
+~
+F
+
+~
+#12304
+frost eagle~
+A frost eagle~
+An incredibly white eagle glares at you with blood-red eyes.
+~
+An incredibly white eagle stands proud and tall, at least six feet tall. 
+It radiates cold.  Just being near this creature makes you shiver almost
+uncontrollably.
+~
+64 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 10
+7 7 1
+P
+coldcaster
+S
+
+~
+F
+
+~
+#ROOMS
+#12300
+The Base of a Huge Mountain~
+  You stand at the base of a huge mountain.  Thick clouds obscure the top
+of the peak, making it impossible to see more than halfway up the
+mountain.  A few stunted, twisted pines painfully eke out an life on the
+boulder-strewn face of the mountain, but otherwise it looks lifeless.  A
+path leads up the mountain.
+~
+0 0 5
+D4
+~
+~
+0 0 12301
+D5
+~
+~
+0 0 2503
+S
+#12301
+A Narrow, Twisting Mountain Path~
+  This narrow, twisted path winds its way up the mountain as far as you
+can see, until it disappears into the mist.  A few twisted, wind-battered
+trees sprout right out of the rocks, and a few tiny lichens cling to the
+sunny side of some large boulders, but other than that, there's no life
+here.
+~
+0 0 5
+D5
+~
+~
+0 0 12300
+D4
+~
+~
+0 0 12302
+S
+#12302
+A Narrow, Twisting Mountain Path~
+  This narrow, twisted path continues to wind its way up the mountain as
+far as you can see, until it disappears into the mist. More twisted,
+wind-battered trees sprout right out of the rocks.  They seem to wonder
+why on earth anything would ever come here of its own free will.
+~
+0 0 5
+D5
+~
+~
+0 0 12301
+D4
+~
+~
+0 0 12303
+S
+#12303
+A Narrow, Twisting Mountain Path~
+  The path is almost gone, you can just barely make out what you think
+might be a trail.  The wind blows, cold, hard, and fast, forcing you to
+pull your cloak even more tightly about you.  The path disappears into
+the mist just ahead of you.
+~
+0 0 5
+D5
+~
+~
+0 0 12302
+D4
+~
+~
+0 0 12304
+S
+#12304
+The Mist~
+  You have just entered a cold, dark fog.  You can only see about five
+feet in front of you, making it very difficult to travel.   
+~
+0 1 5
+D4
+~
+~
+0 0 12305
+D5
+~
+~
+0 0 12303
+S
+#12305
+The Mist~
+  You stumble blindly about in the fog.   You can still only see about
+five feet in front of you, making it very difficult to travel.   It's
+cold and wet and dark.  Too bad you aren't home asleep in your warm bed
+with a nice stout supper in your stomach.  
+~
+0 1 5
+D4
+~
+~
+0 0 12306
+D5
+~
+~
+0 0 12304
+S
+#12306
+A Large Rocky Outcrop~
+  You stumble out of the fog to find a large outcrop of massive,
+heavily-weathered, greyish granite rock.  You can see several huge piles
+of dead trees that must have been blown from somewhere by the perpetual,
+freezing-cold wind.   To the north and west stand some of these huge
+piles of dead trees.  
+~
+0 0 5
+D5
+~
+~
+0 0 12305
+D3
+~
+~
+0 0 12307
+D4
+~
+~
+0 0 12317
+D0
+~
+~
+0 0 12329
+S
+#12307
+The West Path~
+  This path leads west along the outcrop to a huge pile of dead trees. 
+It's cold and miserable all the time here.
+~
+0 0 5
+D1
+~
+~
+0 0 12306
+D3
+~
+~
+0 0 12308
+S
+#12308
+The West Path~
+  This path leads west along the outcrop to a huge pile of dead trees. 
+It's cold and miserable all the time here.
+~
+0 0 5
+D1
+~
+~
+0 0 12307
+D3
+~
+~
+0 0 12309
+S
+#12309
+The West Path~
+  This path leads west along the outcrop to a huge pile of dead trees. 
+It's cold and miserable all the time here.
+~
+0 0 5
+D1
+~
+~
+0 0 12308
+D3
+~
+~
+0 0 12310
+S
+#12310
+The West Path~
+  This path leads west along the outcrop to a huge pile of dead trees. 
+It's cold and miserable all the time here.
+~
+0 0 5
+D1
+~
+~
+0 0 12309
+D3
+~
+~
+0 0 12311
+S
+#12311
+The West Path~
+  This path leads west along the outcrop to a huge pile of dead trees. 
+It's cold and miserable all the time here.
+~
+0 0 5
+D1
+~
+~
+0 0 12310
+D3
+~
+~
+0 0 12312
+S
+#12312
+A HUGE Pile of Dead Trees~
+  A massive pile of trees, it must be at least 40 feet high and you can't
+tell how big around, juts up out of the cold grey granite.  You can climb
+over the pile with some difficulty.
+~
+0 0 5
+D1
+~
+~
+0 0 12311
+D4
+~
+~
+0 0 12313
+S
+#12313
+A HUGE Pile of Dead Trees~
+  A massive pile of trees, it must be at least 40 feet high and you can't
+tell how big around, juts up out of the cold grey granite.  You can climb
+up to the top of the pile, into the nest, or back down.
+~
+0 0 5
+D5
+~
+~
+0 0 12312
+D4
+~
+~
+0 0 12314
+S
+#12314
+Inside the Nest~
+  You climb over the fallen trees and realize that this isn't just a pile
+of dead wood, this is a nest!  Soft, dry grass is spread out over the
+inside, and you can look up and see the sky more clearly now.  An
+ominous, low-pitched chirping sound is coming from the north.
+~
+0 0 5
+D5
+~
+~
+0 0 12313
+D0
+~
+~
+0 0 12315
+S
+#12315
+Inside the Eagles' Nest~
+  Inside the nest, you discover that this is apparently the home of a
+large number of very big baby eagles! The shell remains alone indicate
+that the babies are a good 5 feet tall at least.  Wonder what babies of
+that size would possibly eat?  You may stick around to find out if you'd
+like... 
+~
+0 0 5
+D2
+~
+~
+0 0 12314
+D0
+~
+~
+0 0 12316
+S
+#12316
+Inside the  Eagles' Nest~
+  Faced with the ominous prospect of possibly encountering the little
+brutes or their mother, you are presented with only a few options.  You
+may jump off the edge of the outcrop to the north and plummet to your
+death, go south or west deeper into the nest, or hang around and see who
+shows up. 
+~
+0 0 5
+D2
+~
+~
+0 0 12315
+D0
+~
+~
+0 0 12317
+D3
+~
+~
+0 0 12341
+S
+#12317
+The Air Above the Outcrop~
+  You are in the air, about one hundred feet above a huge outcrop of
+granite.  Occasionally you can see large birds of prey flying by.  The
+view is actually pretty dull. 
+~
+0 0 8
+D5
+~
+~
+0 0 12306
+D3
+~
+~
+0 0 12318
+D4
+~
+~
+0 0 12323
+S
+#12318
+The Air Above the Outcrop~
+  You are in the air, about one hundred feet above a huge outcrop of
+granite.  Occasionally you can see large birds of prey flying by.  The
+view is actually pretty dull. 
+~
+0 0 8
+D5
+~
+~
+0 0 12307
+D3
+~
+~
+0 0 12319
+D4
+~
+~
+0 0 12324
+S
+#12319
+The Air Above the Outcrop~
+  You are in the air, about one hundred feet above a huge outcrop of
+granite.  Occasionally you can see large birds of prey flying by.  The
+view is actually pretty dull. 
+~
+0 0 8
+D5
+~
+~
+0 0 12308
+D3
+~
+~
+0 0 12320
+D4
+~
+~
+0 0 12325
+S
+#12320
+The Air Above the Outcrop~
+  You are in the air, about one hundred feet above a huge outcrop of
+granite.  Occasionally you can see large birds of prey flying by.  The
+view is actually pretty dull. 
+~
+0 0 8
+D5
+~
+~
+0 0 12309
+D3
+~
+~
+0 0 12321
+D4
+~
+~
+0 0 12326
+S
+#12321
+The Air Above the Outcrop~
+  You are in the air, about one hundred feet above a huge outcrop of
+granite.  Occasionally you can see large birds of prey flying by.  The
+view is actually pretty dull.  You can see a large nest to the west.
+~
+0 0 8
+D5
+~
+~
+0 0 12310
+D3
+~
+~
+0 0 12322
+D4
+~
+~
+0 0 12327
+S
+#12322
+The Air Above the Outcrop~
+  You are in the air,  about one hundred feet above a huge outcrop of
+granite.  Occasionally you can see large birds of prey flying by.  The
+view is actually pretty dull.  You can see a large nest to the west.
+~
+0 0 8
+D5
+~
+~
+0 0 12311
+D3
+~
+~
+0 0 12323
+D4
+~
+~
+0 0 12328
+S
+#12323
+High Above the Path~
+  Several hundred feet above the ground, the wind blows fiercely.  It
+chills you to the bone.  You can look down and just barely see the path
+below you, on the otherwise featureless granite outcrop.  It's hard to
+fly this high, you feel quite dizzy and need to return to a lower
+altitude.
+~
+0 0 8
+D5
+~
+~
+0 0 12317
+S
+#12324
+High Above the Path~
+  Several hundred feet above the ground, the wind blows fiercely.  It
+chills you to the bone.  You can look down and just barely see the path
+below you, on the otherwise featureless granite outcrop.  It's hard to
+fly this high, you feel quite dizzy and need to return to a lower
+altitude.
+~
+0 0 8
+D5
+~
+~
+0 0 12318
+S
+#12325
+High Above the Path~
+  Several hundred feet above the ground, the wind blows fiercely.  It
+chills you to the bone.  You can look down and just barely see the path
+below you, on the otherwise featureless granite outcrop.  It's hard to
+fly this high, you feel quite dizzy and need to return to a lower
+altitude.
+~
+0 0 8
+D5
+~
+~
+0 0 12319
+S
+#12326
+High Above the Path~
+  Several hundred feet above the ground, the wind blows fiercely.  It
+chills you to the bone.  You can look down and just barely see the path
+below you, on the otherwise featureless granite outcrop.  It's hard to
+fly this high, you feel quite dizzy and need to return to a lower
+altitude.
+~
+0 0 8
+D5
+~
+~
+0 0 12320
+S
+#12327
+High Above the Path~
+  Several hundred feet above the ground, the wind blows fiercely.  It
+chills you to the bone.  You can look down and just barely see the path
+below you, on the otherwise featureless granite outcrop.  It's hard to
+fly this high, you feel quite dizzy and need to return to a lower
+altitude.
+~
+0 0 8
+D5
+~
+~
+0 0 12321
+S
+#12328
+High Above the Path~
+  Several hundred feet above the ground, the wind blows fiercely.  It
+chills you to the bone.  You can look down and just barely see the path
+below you, on the otherwise featureless granite outcrop.  It's hard to
+fly this high, you feel quite dizzy and need to return to a lower
+altitude.
+~
+0 0 8
+D5
+~
+~
+0 0 12322
+S
+#12329
+A Worn North-South Trail~
+  This path takes you north and south over the dull grey granite.  Far to
+the north you can see a huge pile of dead trees leaning up against the
+face of the mountain.
+~
+0 0 5
+D2
+~
+~
+0 0 12306
+D0
+~
+~
+0 0 12330
+S
+#12330
+A Worn North-South Trail~
+  This path takes you north and south over the dull grey granite.  Far to
+the north you can see a huge pile of dead trees leaning up against the
+face of the mountain.  The pile still seems very far away.
+~
+0 0 5
+D2
+~
+~
+0 0 12329
+D0
+~
+~
+0 0 12331
+S
+#12331
+A Worn North-South Trail~
+  You continue northward along the trail.  The pile is closer now, and
+you can tell that it is probably a nest for some type of large bird.  A
+very large bird, probably at least as big as you or bigger.
+~
+0 0 5
+D2
+~
+~
+0 0 12330
+D0
+~
+~
+0 0 12332
+S
+#12332
+Approaching the Nest~
+  The nest is quite close, only a little bit further to the north.  It's
+still cold, but the mountain seems to be blocking some of the wind.  You
+can hear an eerie screech that would chill one to the bone.
+~
+0 0 5
+D2
+~
+~
+0 0 12331
+D0
+~
+~
+0 0 12333
+S
+#12333
+Near the Nest~
+  The nest is directly to the north.  You can just catch a glimpse of a
+beautiful, huge white eagle as it flies back to this nest.  
+~
+0 0 5
+D2
+~
+~
+0 0 12332
+D0
+~
+~
+0 0 12334
+S
+#12334
+A Huge, Frost-Covered Nest~
+  You have arrived at the nest.  It is covered with a thick layer of ice
+that glistens in the sun.  Those bone-chilling cries are much louder now. 
+It looks like you can crawl through a hole in the nest to the north.
+~
+0 0 5
+D2
+~
+~
+0 0 12333
+D0
+~
+~
+0 0 12335
+S
+#12335
+Inside a Huge, Frost-Covered Nest~
+  This nest is huge, and partly protects you from the wind, even though
+it's not covered.  However, it feels colder inside the nest, even though
+there is no wind.  Horrid, mind-numbing, bone-chilling shrieks come from
+the north.  
+~
+0 0 5
+D2
+~
+~
+0 0 12334
+D0
+~
+~
+0 0 12336
+S
+#12336
+Deep Inside a Huge, Frost-Covered Nest~
+  Horrid, mind-numbing, bone-chilling shrieks come from the north. 
+Unless you are feeling incredibly brave, it would probably be a good idea
+to turn around now.  
+~
+0 0 5
+D2
+~
+~
+0 0 12335
+D0
+~
+~
+0 0 12337
+S
+#12337
+Deep Inside a Huge, Frost-Covered Nest~
+  Horrid, mind-numbing, bone-chilling shrieks continue to assult your
+ears.  Even if you turned around and fled now, you would still have tales
+to tell at the pub.
+~
+0 0 5
+D2
+~
+~
+0 0 12336
+D0
+~
+~
+0 0 12338
+S
+#12338
+The Frost Eagles~
+  You have entered the part of the nest most commonly occupied by the
+beautiful, huge white eagles.  Large white feathers, the size of a man,
+have been shed all about and now provide a cozy lining for the huge
+beasts and their young.
+~
+0 0 5
+D2
+~
+~
+0 0 12337
+D1
+~
+~
+0 0 12339
+S
+#12339
+The Frost Eagles~
+  You have entered the part of the nest most commonly occupied by the
+beautiful, huge white eagles.  Large white feathers, the size of a man,
+have been shed all about and now provide a cozy lining for the huge
+beasts and their young.
+~
+0 0 5
+D3
+~
+~
+0 0 12338
+D1
+~
+~
+0 0 12340
+S
+#12340
+A Pile of Rubble~
+  This is a large pile of rubble that the frost eagles have accumulated
+over the years.  Bits of worthless, rusted armor lie scattered about,
+along with bone fragments and scraps of wood. 
+~
+0 4 5
+D3
+~
+~
+0 0 12339
+S
+#12341
+A Huge Nest~
+  You are moving deeper and deeper into the nest.  The loud cries of the
+giant eagles fill the air.  The air is clearer up this high, and very
+cold and fresh.  
+~
+0 0 0
+D1
+~
+~
+0 0 12316
+D2
+~
+~
+0 0 12342
+S
+#12342
+A Huge Nest~
+  You are moving deeper and deeper into the nest.  The loud cries of the
+giant eagles fill the air.  The air is clearer up this high, and very
+cold and fresh.  
+~
+0 0 0
+D0
+~
+~
+0 0 12341
+D2
+~
+~
+0 0 12343
+S
+#12343
+A Huge Nest~
+  You are moving deeper and deeper into the nest.  The loud cries of the
+giant eagles fill the air.  The air is clearer up this high, and very
+cold and fresh.  
+~
+0 0 0
+D0
+~
+~
+0 0 12342
+D1
+~
+~
+0 0 12344
+S
+#12344
+A Huge Nest~
+  You are moving deeper and deeper into the nest.  The loud cries of the
+giant eagles fill the air.  The air is clearer up this high, and very
+cold and fresh.  
+~
+0 0 0
+D3
+~
+~
+0 0 12343
+D1
+~
+~
+0 0 12345
+S
+#12345
+A Huge Nest~
+  You are moving deeper and deeper into the nest.  The loud cries of the
+giant eagles fill the air.  The air is clearer up this high, and very
+cold and fresh.  
+~
+0 0 0
+D3
+~
+~
+0 0 12344
+D1
+~
+~
+0 0 12346
+S
+#12346
+A Huge Nest~
+  You are moving deeper and deeper into the nest.  The loud cries of the
+giant eagles fill the air.  The air is clearer up this high, and very
+cold and fresh.  
+~
+0 0 0
+D3
+~
+~
+0 0 12345
+D1
+~
+~
+0 0 12347
+S
+#12347
+A Huge Nest~
+  You are moving deeper and deeper into the nest.  The loud cries of the
+giant eagles fill the air.  The air is clearer up this high, and very
+cold and fresh.  
+~
+0 0 0
+D3
+~
+~
+0 0 12346
+D1
+~
+~
+0 0 12348
+S
+#12348
+A Huge Nest~
+  You are moving deeper and deeper into the nest.  The loud cries of the
+giant eagles fill the air.  The air is clearer up this high, and very
+cold and fresh.  
+~
+0 0 0
+D3
+~
+~
+0 0 12347
+D5
+~
+~
+0 0 12349
+S
+#12349
+An Ice Slide~
+  You trip and fall onto a surface of sheer ice that coats part of the
+nest.  You slide wildly out of control, skidding down, down, down...
+~
+0 16964 0
+D5
+~
+~
+0 0 12350
+S
+#12350
+The Ice Slide Continues~
+  You continue to slide wildly out of control, frantically grabbing onto
+anything and everything in reach.  Unfortunately, everything is coated
+with ice.  No matter what you try, you continue to slide helplessly out
+of control.
+~
+0 16964 0
+D5
+~
+~
+0 0 12351
+S
+#12351
+The Ice Slide Abruptly Stops~
+  You come to an abrupt, painful stop, as the ice slide empties you onto
+a relatively soft surface of dried grass, probably carried here from the
+valley far below by the eagles.  It looks like you can crawl through a
+small opening back into the nest
+~
+0 0 0
+D3
+~
+~
+0 0 12314
+S
+#LAYOUT
+12300 1 1769 475 1819 525
+12301 1 1669 575 1719 625
+12302 1 1569 675 1619 725
+12303 1 1469 775 1519 825
+12304 1 1369 875 1419 925
+12305 1 1269 975 1319 1025
+12306 1 1169 1075 1219 1125
+12307 1 1169 942 1219 992
+12308 1 1169 805 1219 855
+12309 1 1169 668 1219 718
+12310 1 1169 518 1219 568
+12311 1 1169 369 1219 419
+12312 1 1169 208 1219 258
+12313 1 1076 274 1126 324
+12314 1 935 362 985 412
+12315 1 857 371 907 421
+12316 1 774 374 824 424
+12317 1 1094 1157 1144 1207
+12318 1 1094 1007 1144 1057
+12319 1 1094 870 1144 920
+12320 1 1094 743 1144 793
+12321 1 1094 586 1144 636
+12322 1 1094 463 1144 513
+12323 1 1031 1229 1081 1279
+12324 1 1014 1086 1064 1136
+12325 1 1021 938 1071 988
+12326 1 1017 811 1067 861
+12327 1 1024 650 1074 700
+12328 1 1025 531 1075 581
+12329 1 922 1076 972 1126
+12330 1 842 1076 892 1126
+12331 1 756 1076 806 1126
+12332 1 649 1076 699 1126
+12333 1 555 1076 605 1126
+12334 1 461 1076 511 1126
+12335 1 365 1076 415 1126
+12336 1 276 1076 326 1126
+12337 1 189 1076 239 1126
+12338 1 100 1076 150 1126
+12339 1 100 1167 150 1217
+12340 1 100 1256 150 1306
+12341 1 829 100 879 150
+12342 1 921 100 971 150
+12343 1 1005 100 1055 150
+12344 1 1005 179 1055 229
+12345 1 1005 262 1055 312
+12346 1 1005 360 1055 410
+12347 1 1005 441 1055 491
+12348 1 734 650 784 700
+12349 1 801 577 851 627
+12350 1 871 506 921 556
+12351 1 935 431 985 481
+~
+#ZONE
+#12300
+frost mountain~
+12374 60 2
+M 0     12300     4     12315    baby eagle sentinel
+M 0     12301     8     12315    baby eagle
+M 0     12301     8     12315    baby eagle
+*
+M 0     12300     4     12316    baby eagle sentinel
+M 0     12300     8     12316    baby eagle
+M 0     12300     8     12316    baby eagle
+*
+M 0     12304     9     12338    frost eagle
+*
+M 0     12304     9     12339    frost eagle
+*
+M 0     12304     9     12340    frost eagle
+*
+M 0     12302     8     12341    huge female eagle
+M 0     12302     8     12341    huge female eagle
+M 0     12303     12     12341    huge male eagle
+*
+M 0     12302     8     12342    huge female eagle
+M 0     12303     12     12342    huge male eagle
+M 0     12303     12     12342    huge male eagle
+*
+M 0     12302     8     12343    huge female eagle
+M 0     12303     12     12343    huge male eagle
+M 0     12303     12     12343    huge male eagle
+*
+M 0     12302     8     12344    huge female eagle
+M 0     12302     8     12344    huge female eagle
+M 0     12303     12     12344    huge male eagle
+*
+M 0     12302     8     12345    huge female eagle
+M 0     12303     12     12345    huge male eagle
+*
+M 0     12302     8     12346    huge female eagle
+M 0     12303     12     12346    huge male eagle
+S

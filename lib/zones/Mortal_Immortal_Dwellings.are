@@ -1,3 +1,15 @@
+#OBJECTS
+#386
+banzai key~
+A skeleton key~
+A large key made of bone.
+~
+use~
+18 268435456 16385 0
+0 0 0 0
+1 0 0
+L
+122
 #MOBILES
 #358
 The Burly Construction Worker's Receptionist~
@@ -739,6 +751,38 @@ await your challenge
 ~
 0 197224 0
 S
+#386
+Banzai's Cloud Seven~
+   Six portals line a transluscent dome, faintly tinted green, that
+floats high in the upper atmosphere of Pancea.  You feel a deep sense of
+whatever it is you were already feeling.  Don't make me spoonfeed you.
+~
+0 82508 0
+D0
+~
+~
+0 0 31017
+D1
+~
+~
+0 0 30353
+D2
+~
+~
+0 0 7154
+D3
+~
+~
+0 0 15921
+D4
+~
+~
+0 0 100
+D5
+~
+~
+0 0 5
+S
 #LAYOUT
 357 1 250 450 300 500
 358 1 300 450 350 500
@@ -780,15 +824,15 @@ L 0     402     20          ; wiz board
 L 0     100     20          ; pc-imm board
 L 0     404     20          ; fledit board
 X 0     360     360
-O 0     360     20     360    ; builders board
+O 0     360     20    360    ; builders board
 L 0     360     20          ; builders board
 X 0     381     370
-O 0     381     20     370    ; imm quest board
+O 0     381     20    370    ; imm quest board
 M 0     358     1     358    ; builders receptionist
 O 0     367     1     363    ;builders forum board
 M 0     359     1     361    Putting Snuffleupagus in Mbuna's Office
 X 0     369     365          remove board
-O 0     369     20     365    calibos and katelynns dry-erase board
+O 0     369     20    365    calibos and katelynns dry-erase board
 M 0     365     1     367    Sady 
 M 0     366     1     365    Nemo
 M 0     367     1     383    tigger
@@ -797,4 +841,6 @@ X 0     370     384          rose
 O 0     370     5     384    rose
 X 0     371     382          notes board
 O 0     371     1     382    notes board
+X 0     386     386          nuke banzai's key
+O 0     386     1     386    load banzai's key
 S

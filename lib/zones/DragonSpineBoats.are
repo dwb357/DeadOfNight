@@ -1,0 +1,139 @@
+#ROOMS
+#16325
+The Gangplank~
+You stand on a plank that stretches from the dock of the small fishing
+vessel to the beach of this strange island.  The plank creaks and bends
+under your weight, but the fall to the shallow water and the ground isn't
+very far.  To the south is the boat and to the north is the Seaside dock.
+~
+0 4 1
+D2
+~
+~
+0 0 16326
+D0
+~
+~
+0 0 12121
+S
+#16326
+On a Small Fishing Boat~
+You are back on the small craft that brought you to the island.  The
+leaks in its hull appear to have been repaired with some sticky
+substance, and the nets have been cleaned, untangled, and folded since
+you got off the boat.  Everything appears to be in good order.
+~
+0 0 -1 36 16327 3 36 1
+D0
+~
+~
+0 0 16325
+S
+#16327
+Picking Up Speed~
+Fortunately, there is a strong wind filling the small sail and you are
+making good time back to the main continent.  You sit with your head in
+your hands and your elbows on the side of the boat and daydream of home.
+~
+0 0 -1 36 16328 3 36 1
+S
+#16328
+Loud Sailors~
+The few sailors that man this little boat begin to sing songs to pass the
+time.  Their songs are so amazingly offensive that you think even the
+most seasoned tavern wench would blush at hearing them.
+~
+0 0 -1 36 16329 3 36 1
+S
+#16329
+A Big Haul~
+The big brawny fishermen pull in a huge net full of...stuff.  There are
+lots of fish in there, plus some squid, a turtle, and a small mantaray. 
+Not to mention some boots, and an old wheel.  You make a mental note to
+always wash your fish well before you cook it.
+~
+0 0 -1 36 16330 3 36 1
+S
+#16330
+Nearing Shore~
+While you were watching the fishermen, the coastline seems to have crept
+up on the boat.  In just a few more minutes, you should be able to
+continue your adventures.
+~
+0 0 -1 30 16331 3 30 1
+S
+#16331
+A Ship at Dock~
+You stand on the deck of a small fishing boat that is headed out to sea. 
+It appears weathered, but in fair condition.  If you aren't in a fishing
+mood, you'd best get off before it sets sail.
+~
+0 0 -1 40 16332 3 40 1
+D0
+~
+~
+0 0 16340
+S
+#16332
+Setting Sail~
+The boat pulls out of the docks slowly.  The pilot maneuvers around the
+other ships with such ease that you are completely comfortable putting
+your safety in the hands of this crew.  After all, it was very nice of
+them to take you fishing.
+~
+0 0 -1 36 16333 3 36 1
+S
+#16333
+The Open Sea~
+You are out of sight of the harbor, now.  A few of the crew get nets off
+of some shelves and cast them into the sea.  With steady hands, they grip
+the net as it pulls through the water catching fish.  All of the
+sudden...
+~
+0 0 -1 36 16334 3 36 1
+S
+#16334
+A Big Fish~
+The men holding the net grunt and set their feet against the deck as they
+pull against a great force.  They are doing such a good job that the boat
+tilts a bit.  You run over to the edge of the boat and look down into the
+nets.
+~
+0 0 -1 36 16335 3 36 1
+S
+#16335
+A Shark!~
+A giant shark is bucking in the now tangled nets.  You begin to panic and
+then notice a small spray of water on the other side of the boat.  A
+leak!  Oh no!
+~
+0 0 -1 32 16336 3 32 1
+S
+#16336
+Whew~
+The shark breaks free of the nets, ripping them in the process.  The boat
+returns to an upright position, but begins to leak a bit more
+enthusiastically.  Fortunately, you are nearing the beach of an island.
+~
+0 0 -1 32 16325 3 32 1
+S
+#LAYOUT
+16325 1 100 100 150 150
+16326 1 171 178 221 228
+16327 1 171 251 221 301
+16328 1 171 326 221 376
+16329 1 171 397 221 447
+16330 1 171 469 221 519
+16331 1 131 543 181 593
+16332 1 100 469 150 519
+16333 1 100 397 150 447
+16334 1 100 325 150 375
+16335 1 100 251 150 301
+16336 1 100 177 150 227
+~
+#ZONE
+#16325
+Boats to Dragon Island~
+16349 30 2
+* AUTHOR: Tamrissa
+S
