@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/03/21 07:09:01 $
-*  $Revision: 1.8 $
+*  $Author: dwb $
+*  $Date: 1997/02/06 08:16:46 $
+*  $Revision: 1.9 $
 */
 #include "config.h"
 #include "structs.h"
@@ -222,7 +222,8 @@ int generic_cleric(struct char_data *targ, struct char_data *ch,
     static int peace[][MAX_SET_SIZE] = {
 	{SPELL_SANCTUARY, 0},
 	{SPELL_REMOVE_POISON, SPELL_CURE_LIGHT, SPELL_CURE_SERIOUS,
-	 SPELL_CURE_CRITIC, SPELL_HEAL, SPELL_REMOVE_CURSE, 0},
+	 SPELL_CURE_CRITIC, SPELL_HEAL, SPELL_REMOVE_CURSE,
+	 SPELL_TRUE_SIGHT, 0},
 	{0}
     };
 
@@ -272,7 +273,7 @@ int generic_paladin(struct char_data *targ, struct char_data *ch,
     };
     static int peace[][MAX_SET_SIZE] = {
 	{SPELL_REMOVE_POISON, SPELL_CURE_LIGHT, SPELL_CURE_SERIOUS,
-	 SPELL_CURE_CRITIC, SKILL_LAY_ON_HANDS, 0}, 
+	 SPELL_CURE_CRITIC, SKILL_LAY_ON_HANDS, SPELL_TRUE_SIGHT, 0}, 
 	{0}
     };
 
@@ -290,7 +291,7 @@ int generic_druid(struct char_data *targ, struct char_data *ch,
 	{0}
     };
     static int peace[][MAX_SET_SIZE] = {
-	{SKILL_CAMOUFLAGE, 0},
+	{SKILL_CAMOUFLAGE, SPELL_TRUE_SIGHT, 0},
 	{0}
     };
 
