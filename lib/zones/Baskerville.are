@@ -1,7 +1,7 @@
 #MOBILES
 #11637
 hairy guard dog~
-the dog~
+a dog~
 A dog leaps at you with its jaws gaping!
 ~
 This is a large hairy dog.
@@ -19,9 +19,9 @@ F
 #11638
 big hound dog~
 a hound~
-A hound is hugely impressive.
+This hound is very impressive.
 ~
-A BIG hound.
+This is a BIG hound.
 ~
 64 262144 0 A 6
 65 -20 -20 65d8+2954 7d8+34
@@ -35,8 +35,8 @@ You hear a howling in the distance.
 ~
 #11639
 guy guard~
-the guard~
-A guard is guarding.
+a guard~
+A guard is on guard here.
 ~
 A nice guy when off duty.
 ~
@@ -54,8 +54,8 @@ F
 ~
 #11640
 baskerville man~
-Baskerville glares at you.~
-Baskerville stands angrily.
+Baskerville glares at you~
+Baskerville stands  here angrily glaring at you.
 ~
 He is a tall gaunt man.  A whistle hangs around his neck.
 ~
@@ -76,8 +76,8 @@ F
 #OBJECTS
 #11637
 studded collar~
-a studly collar~
-A studly collar
+a studded collar~
+A studded collar lays here.
 ~
 use~
 9 33554432 4101 268436459
@@ -94,33 +94,33 @@ L
 #11638
 razor~
 a large razor~
-A large razor.
+A large razor lays here.
 ~
 use~
-20 33554432 24577 268436475
+5 33554432 8193 268436475
 0 7 10 3
 2 35000 20000
 A
 40 4
 A
-51 4
+51 2
+A
+46 1
 L
 70
 #11639
 leggings studded~
-a pair of studly leggings~
-Some studly leggings are here.
+a pair of studded leggings~
+Some studded leggings are here.
 ~
 use~
-9 33554432 33 268436459
+9 33554435 33 268436459
 10 10 0 0
 4 35000 17500
 A
 2 3
 A
 40 3
-P
-glow hum
 L
 70
 #11640
@@ -173,9 +173,9 @@ S
 #11640
 Kennel Exit~
 This is the exit to the kennel.  The door is closed, but not locked. 
-Once past this door, the hounds will not pursue you.
+Once past this door the hounds will not pursue you.
 ~
-0 1 3
+0 1 0
 D0
 ~
 ~
@@ -191,7 +191,7 @@ You stand in the middle of Baskerville's kennel.  This is where he keeps
 his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
-0 1 3
+0 1 0
 D0
 ~
 ~
@@ -215,7 +215,7 @@ You stand in the middle of Baskerville's kennel.  This is where he keeps
 his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
-0 1 3
+0 1 0
 D0
 ~
 ~
@@ -239,7 +239,7 @@ You stand in the middle of Baskerville's kennel.  This is where he keeps
 his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
-0 1 3
+0 1 0
 D0
 ~
 ~
@@ -263,7 +263,7 @@ You stand in the middle of Baskerville's kennel.  This is where he keeps
 his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
-0 1 3
+0 1 0
 D0
 ~
 ~
@@ -287,7 +287,7 @@ You stand in the middle of Baskerville's kennel.  This is where he keeps
 his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
-0 1 3
+0 1 0
 D0
 ~
 ~
@@ -299,7 +299,7 @@ You stand in the middle of Baskerville's kennel.  This is where he keeps
 his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
-0 1 3
+0 1 0
 D0
 ~
 ~
@@ -323,7 +323,7 @@ You stand in the middle of Baskerville's kennel.  This is where he keeps
 his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
-0 1 3
+0 1 0
 D3
 ~
 ~
@@ -339,7 +339,7 @@ You stand in the middle of Baskerville's kennel.  This is where he keeps
 his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
-0 1 3
+0 1 0
 D0
 ~
 ~
@@ -359,7 +359,7 @@ You stand in the middle of Baskerville's kennel.  This is where he keeps
 his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
-0 1 3
+0 1 0
 D2
 ~
 ~
@@ -441,8 +441,12 @@ Baskerville~
 11653 30 2
 *                      Author:  Death
 M 0     11637     8     11639    Load guard dogs
+M 0     11637     8     11639    Load guard dogs
 M 0     11640     1     11637    Load Baskerville
 G 1     11640     25          Give whistle to baskerville
+M 0     11639     9     11639    Load Baskerville's guards
+E 1     11638     25     16    razor
+E 2     11639     25     7    Leggings
 M 0     11639     9     11639    Load Baskerville's guards
 E 1     11638     25     16    razor
 E 2     11639     25     7    Leggings
@@ -450,14 +454,27 @@ M 0     11639     9     11651    Load Kennel Guards
 E 1     11639     25     7    Leggings
 E 2     11638     25     16    razor
 M 0     11637     8     11651    Load guard dogs for kennel
+M 0     11637     8     11651    Load guard dogs for kennel
 M 0     11638     20     11641    Let loose the hounds of war!
-M 0     11638     20     11642    Let loose the hounds of war!
-M 0     11638     20     11643    Let loose the hounds of war!
+M 0     11638     20     11641    Let loose the hounds of war!
+M 0     11638     20     11641    Let loose the hounds of war!
 M 0     11638     20     11644    Let loose the hounds of war!
 M 0     11638     20     11645    Let loose the hounds of war!
-G 1     11637     20          Collar the dogs
-M 0     11638     20     11646    Let loose the hounds of war!
-M 0     11638     20     11647    Let loose the hounds of war!
+G 1     11637     30          Collar the dogs
+M 0     11638     20     11645    Let loose the hounds of war!
+G 1     11637     30          Collar the dogs
+M 0     11638     20     11645    Let loose the hounds of war!
+G 1     11637     30          Collar the dogs
+M 0     11638     20     11645    Let loose the hounds of war!
+G 1     11637     30          Collar the dogs
+M 0     11638     20     11645    Let loose the hounds of war!
+G 1     11637     30          Collar the dogs
+M 0     11638     20     11645    Let loose the hounds of war!
+G 1     11637     30          Collar the dogs
+M 0     11638     20     11645    Let loose the hounds of war!
+G 1     11637     30          Collar the dogs
+M 0     11638     20     11645    Let loose the hounds of war!
+G 1     11637     30          Collar the dogs
 M 0     11638     20     11648    Let loose the hounds of war!
 M 0     11638     20     11649    Let loose the hounds of war!
 D 0     11653     1     1    set wall door closed

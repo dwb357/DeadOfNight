@@ -19,7 +19,7 @@ F
 
 ~
 #11547
-punch~
+punch puppet~
 a large puppet~
 A puppet of a rather ugly man dangles here.
 ~
@@ -36,7 +36,7 @@ F
 
 ~
 #11548
-judy~
+judy puppet~
 a large puppet~
 A puppet of a dragon dangles here.
 ~
@@ -53,7 +53,7 @@ F
 
 ~
 #11549
-horse~
+horse grey~
 an ugly nag~
 An ugly grey horse loafs here.
 ~
@@ -106,7 +106,7 @@ F
 ~
 #11552
 war horse charger~
-the charger~
+a charger~
 A large horse stands before you.
 ~
 You think for a moment this horse is merely a plow horse, then you notice
@@ -124,7 +124,7 @@ F
 ~
 #11553
 donkey~
-the donkey~
+a donkey~
 A small grey donkey stands here.
 ~
 This hardy beast looks ready if not willing to carry you anywhere.
@@ -141,7 +141,7 @@ F
 ~
 #11554
 dwarf dwarven baker~
-the dwarven baker~
+a dwarven baker~
 A dour looking dwarf eyes you suspiciously.
 ~
 This dwarf's beard is braided and carefully wound around his neck.  He is
@@ -159,7 +159,7 @@ F
 ~
 #11555
 dwarf dwarven barkeep~
-the barkeep~
+a barkeep~
 A dwarven barkeeper stands here, polishing glasses.
 ~
 A tall dwarf eyes you suspiciously as he wipes the counter with a damp
@@ -177,7 +177,7 @@ F
 ~
 #11556
 dwarf dwarven merchant~
-the merchant~
+a merchant~
 A dwarven merchant stands here, counting his gold.
 ~
 He eyes you with suspicion and holds his money pouch closer to his body.
@@ -194,7 +194,7 @@ F
 ~
 #11557
 dwarf dwarven bouncer~
-the large dwarf~
+a large dwarf~
 An extremely large dwarf looms here.
 ~
 He's big.  He's ugly.  You wonder if this is what an orc and dwarf would
@@ -233,7 +233,7 @@ F
 ~
 #11559
 merchant farmer woman~
-the merchant~
+a merchant~
 A woman farmer sits here, gossiping with her friends.
 ~
 She seems more interested in what her friend's children are doing then in
@@ -254,7 +254,7 @@ slave~
 a slave~
 The slave stands here dejectedly.
 ~
-This poor creature is waiting to see what it's fate holds.
+This poor creature is waiting to see what its fate holds.
 ~
 2 0 -500 A 0
 6 15 15 6d8+2 1d8+2
@@ -268,7 +268,7 @@ F
 ~
 #11561
 slave~
-the slave~
+a slave~
 A scantily dressed slave awaits your pleasure.
 ~
 This shapely and scantily clad creature has been commanded to serve you
@@ -286,7 +286,7 @@ F
 ~
 #11562
 blacksmith man~
-the large man~
+a large man~
 A large muscular man works here.
 ~
 A leather apron covers and protects him from the sparks of working heated
@@ -304,7 +304,7 @@ F
 ~
 #11563
 apprentice boy~
-the boy~
+a boy~
 A gangling youth pumps the bellows.
 ~
 The boy is trying very hard to do just as his master instructs him.  His
@@ -321,8 +321,8 @@ F
 
 ~
 #11564
-seeress~
-the clairvoyant~
+seeress clairvoyant woman~
+a clairvoyant~
 A woman dressed in mystical robes sits here.
 ~
 With the large earrings and the numerous rings on her fingers, you would
@@ -343,7 +343,7 @@ F
 ~
 #11565
 barber man~
-the small man~
+a small man~
 A small nervous man stands here.
 ~
 He restlessly strops his razor as his eyes dart about the room.
@@ -361,8 +361,8 @@ F
 
 ~
 #11566
-seamstress woman~
-the girl~
+seamstress woman girl~
+a girl~
 A slight young woman sits here, intent on her mending.
 ~
 She's rather pretty in a plain way.  Her hair is swept up in a bun
@@ -381,8 +381,8 @@ F
 ~
 #11567
 ox~
-the ox~
-A large Ox grazes here.
+an ox~
+A large ox grazes here.
 ~
 Large, white and muscular, this ox looks calmly at you as he chews his
 cud.
@@ -399,7 +399,7 @@ F
 ~
 #11568
 kid brat child~
-the kid~
+a kid~
 A child looks around for trouble to get into.
 ~
 This kid has something sticky all around it's mouth.  It has dirt and
@@ -453,7 +453,7 @@ F
 ~
 #11571
 tinkerer man~
-the man~
+a man~
 A man covered in pots stands here.
 ~
 This man has pots of every type and description tied to his body.  He
@@ -471,7 +471,7 @@ F
 ~
 #11572
 dwarf~
-the dwarf~
+a dwarf~
 A dwarf looks around dourly.
 ~
 This fellow looks at you and scowls, "What you think you're looking at?"
@@ -490,7 +490,7 @@ F
 ~
 #11573
 farmer man~
-the farmer~
+a farmer~
 A farmer enjoys the market.
 ~
 In his cleanest, best clothes, he is still obviously a farmer.  The
@@ -508,7 +508,7 @@ F
 ~
 #11574
 farmer's woman wife~
-the woman~
+a woman~
 A farmer's wife strolls the market.
 ~
 She is obviously in her best clothes by the way she is acting, smiling
@@ -528,7 +528,7 @@ F
 #OBJECTS
 #11546
 sausage on a bun~
-the sausage~
+a sausage on a bun~
 A sausage in a grease soaked bun lays here uneaten.
 ~
 use~
@@ -537,7 +537,7 @@ use~
 1 25 25
 #11547
 rat on a stick~
-the rat~
+a rat on a stick~
 A rat that's been skewered on a stick and dipped in ketchup lays here.
 ~
 use~
@@ -546,18 +546,18 @@ use~
 1 25 25
 #11548
 small wooden club~
-the club~
+a club~
 A small wooden club has been carelessly discarded here.
 ~
 use~
 5 16 8193 0
 0 1 1 4
-5 150 150
+5 500 500
 A
 19 1
 #11549
 dwarven bread~
-the bread~
+a bread~
 A loaf of something that was meant to resemble bread sits on the floor.
 ~
 use~
@@ -570,53 +570,53 @@ A
 19 1
 #11550
 leather apron~
-the apron~
+an apron~
 A pile of leather lays on the floor.
 ~
 use~
 9 16 1033 0
 0 0 0 0
-40 1500 1500
+40 750 750
 A
 17 10
 #11551
 razor~
-the razor~
+a razor~
 A straight razor glints evilly at you from the floor.
 ~
 use~
 5 4 24577 2684354560
 0 1 3 3
-10 500 500
+10 1000 1000
 A
 19 1
 L
 10
 #11552
 rock boulder~
-the boulder~
+a boulder~
 A really big rock sits here.
 ~
 use~
 8 8 1 0
 0 0 0 0
-250 5 500
+250 5 5
 #11553
 gem stone rock~
-the shiny rock~
+a shiny rock~
 A shiny gem glints at you from the floor.
 ~
 use~
 8 8 1 0
 0 0 0 0
-25 250 500
+25 250 250
 #11554
 display case~
-the case~
+a case~
 A display case for gemstones sits here.
 ~
 use~
-13 4 0 0
+13 4 1 0
 0 0 0 0
 750 0 0
 #ROOMS
@@ -690,7 +690,7 @@ S
 #11550
 Midway~
   The road of trampled grass continues to the north and south through the
-Market.  There is a large, drab, grey tent to the east, corrals of horses
+Market.  There is a large, drab, grey tent to the east; corrals of horses
 to the west.
 ~
 0 0 2
@@ -798,7 +798,7 @@ S
 #11556
 Bar~
   This is where the music was coming from.  Now that you are inside, you
-can make out the lyrics that are being sang with incredible enthusiasm by
+can make out the lyrics that are being sung with incredible enthusiasm by
 many of the patrons.  The song seems to go something like, 'Gold, gold,
 gold, gold, gold...'.
 ~
@@ -893,7 +893,7 @@ S
 #11562
 Vegetable Stall~
   The walls of this stall are lined with crates filled with all kinds of
-vegetables.  The sellers here are mostly women, they seem more interested
+vegetables.  The sellers here are mostly women. They seem more interested
 in their gossip then any buyer.
 ~
 0 0 2
@@ -967,9 +967,9 @@ S
 #11567
 Midway~
   As you continue your stroll, you notice the heat rising.  The
-blacksmith's stall to the east is the source of the heat, the huge fire
-being worked by a system of bellows and pulleys large enough to be seen
-clearly from the Midway.
+blacksmith's stall to the east is the source of the heat. The huge fire
+is being worked by a system of bellows and pulleys large enough to be
+seen clearly from the Midway.
 ~
 0 0 2
 D0
@@ -1117,8 +1117,8 @@ midway~
 S
 #11576
 Seamstress Stall~
-  There are several lengths of cloth, and skeins of thread and yarn here. 
-A loom takes up most of the space in the middle of the stall, with chairs
+  There are several lengths of cloth,  skeins of thread and yarn here.  A
+loom takes up most of the space in the middle of the stall, with chairs
 arrayed around it.
 ~
 0 0 2

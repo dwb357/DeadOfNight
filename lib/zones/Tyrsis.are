@@ -1221,12 +1221,12 @@ The vault can clearly be seen to the east.
 S
 #4669
 Central People's Park~
-  You are in the People's park.  The Bridge of Sendic lifts high
-overhead stretching east over a wide ravine and to the Palace of the
-Kings of Tyrsis.  The park is a carefully trimmed stretch of lawn with
-broad-leafed trees that spread away towards a low wall to the east and
-a cluster of buildings.  Beyond that a forest threatens to rise up out
-of the ravine and beyond that lies the Palace of the Kings of Tyrsis.
+  You are in the People's park.  The Bridge of Sendic lifts high overhead
+stretching east over a wide ravine and to the Palace of the Kings of
+Tyrsis.  The park is a carefully trimmed stretch of lawn with
+broad-leafed trees that spread away towards a low wall to the east and a
+cluster of buildings.  Beyond that a forest threatens to rise up out of
+the ravine and beyond that lies the Palace of the Kings of Tyrsis.
 ~
 16 0 2
 D0
@@ -1268,13 +1268,13 @@ stonework. Even the Sword of Shannarra disappeared from here ages ago.
 S
 #4670
 Eastern People's Park~
-  You are in the People's park.  The Bridge of Sendic lifts high
-overhead stretching east over a wide ravine and to the Palace of the
-Kings of Tyrsis.  The park is a carefully trimmed stretch of lawn with
-broad-leafed trees that spread away towards a low wall to the east and
-a cluster of buildings.  Immediately to the east is a that a forest
-threatens to rise up out of the ravine and beyond that lies the Palace
-of the Kings of Tyrsis.  A guard tower looms above you to the south.
+  You are in the People's park.  The Bridge of Sendic lifts high overhead
+stretching east over a wide ravine and to the Palace of the Kings of
+Tyrsis.  The park is a carefully trimmed stretch of lawn with
+broad-leafed trees that spread away towards a low wall to the east and a
+cluster of buildings.  Far to the east, a forest threatens to rise up out
+of a ravine and beyond that lies the Palace of the Kings of Tyrsis.  A
+guard tower looms above you to the south.
 ~
 16 0 2
 D0
@@ -1289,6 +1289,10 @@ D3
 ~
 gate~
 0 -1 4669
+D1
+~
+~
+0 0 11653
 E
 park people people's~
   The People's Park was built long ago before the Federation came.  It
@@ -1336,11 +1340,11 @@ what they use it for.
 S
 #4671
 Guard House~
-  You are in a guard house.  Naturally several federation guards
-are here doing what they do best...  nothing.  Outside there is a
-training field where lots a veritable federation army is training
-under the watchful eye of several sergeants and seekers.  There is
-a stairway leading to the tower and the city walls. 
+  You are in a guard house.  Naturally several federation guards are here
+doing what they do best...  nothing.  Outside there is a training field
+where lots a veritable federation army is training under the watchful eye
+of several sergeants and seekers.  There is a stairway leading to the
+tower and the city walls. 
 ~
 16 0 0
 D0
@@ -1361,11 +1365,11 @@ You see a guard tower.
 S
 #4672
 Guard House~
-  You are in a guard house.  Naturally several federation guards
-are here doing what they do best...  nothing.  Outside there is a
-training field where lots a veritable federation army is training
-under the watchful eye of several sergeants and seekers.  There is
-a stairway leading to the tower and the city walls. 
+  You are in a guard house.  Naturally several federation guards are here
+doing what they do best...  nothing.  Outside there is a training field
+where lots a veritable federation army is training under the watchful eye
+of several sergeants and seekers.  There is a stairway leading to the
+tower and the city walls. 
 ~
 16 8 0
 D0
@@ -1388,8 +1392,7 @@ S
 Training Grounds~
   You are standing on one of the Federation army's training grounds.
   There are a lot of soldiers here training under the close supervision
-of their sergeants and a few Seekers.  A guard house is south of
-here. 
+of their sergeants and a few Seekers.  A guard house is south of here. 
 ~
 16 0 2
 D2
@@ -1402,8 +1405,7 @@ S
 Training Grounds~
   You are standing on one of the Federation army's training grounds.
   There are a lot of soldiers here training under the close supervision
-of their sergeants and a few Seekers.  A guard house is north of
-here. 
+of their sergeants and a few Seekers.  A guard house is north of here. 
 ~
 16 0 2
 D0
@@ -1414,9 +1416,9 @@ You see a guard house.
 S
 #4675
 Side Street~
-  You are on a side street.  Lots of commoners milling about going
-here and there.  Mostly residential homes here.  To the south is the
-Tyrsian Way. 
+  You are on a side street.  Lots of commoners milling about going here
+and there.  Mostly residential homes here.  To the south is the Tyrsian
+Way. 
 ~
 16 0 1
 D0
@@ -1437,9 +1439,9 @@ want to rob some poor guys home do you?!?
 S
 #4676
 Side Street~
-  You are on a side street.  Lots of commoners milling about going
-here and there.  Mostly residential homes here.  To the north is the
-Tyrsian Way. 
+  You are on a side street.  Lots of commoners milling about going here
+and there.  Mostly residential homes here.  To the north is the Tyrsian
+Way. 
 ~
 16 0 1
 D0
@@ -1459,9 +1461,9 @@ want to rob some poor guys home do you?!?
 S
 #4677
 Side Street~
-  You are on a side street.  Lots of commoners milling about going
-here and there.  Mostly residential homes here.  To the north is the
-Tyrsian Way. 
+  You are on a side street.  Lots of commoners milling about going here
+and there.  Mostly residential homes here.  To the north is the Tyrsian
+Way. 
 ~
 16 0 1
 D0
@@ -1481,9 +1483,9 @@ want to rob some poor guys home do you?!?
 S
 #4678
 Side Street~
-  You are on a side street.  Lots of commoners milling about going
-here and there.  Mostly residential homes here.  To the north is the
-Tyrsian Way. 
+  You are on a side street.  Lots of commoners milling about going here
+and there.  Mostly residential homes here.  To the north is the Tyrsian
+Way. 
 ~
 16 0 1
 D0
@@ -1503,9 +1505,9 @@ want to rob some poor guys home do you?!?
 S
 #4679
 Northwestern Courtyard~
-  You are in a Courtyard.  Merchants, and entertainers usually come
-here to ply their trade and today is no exception.  There are a few
-Federation guards here to ensure safety and order. 
+  You are in a Courtyard.  Merchants, and entertainers usually come here
+to ply their trade and today is no exception.  There are a few Federation
+guards here to ensure safety and order. 
 ~
 16 0 1
 D1
@@ -1519,9 +1521,9 @@ D2
 S
 #4680
 Northern Courtyard~
-  You are in a Courtyard.  Merchants, and entertainers usually come
-here to ply their trade and today is no exception.  There are a few
-Federation guards here to ensure safety and order. 
+  You are in a Courtyard.  Merchants, and entertainers usually come here
+to ply their trade and today is no exception.  There are a few Federation
+guards here to ensure safety and order. 
 ~
 16 0 1
 D1
@@ -1539,9 +1541,9 @@ D3
 S
 #4681
 Northeastern Courtyard~
-  You are in a Courtyard.  Merchants, and entertainers usually come
-here to ply their trade and today is no exception.  There are a few
-Federation guards here to ensure safety and order. 
+  You are in a Courtyard.  Merchants, and entertainers usually come here
+to ply their trade and today is no exception.  There are a few Federation
+guards here to ensure safety and order. 
 ~
 16 0 1
 D2
@@ -1555,9 +1557,9 @@ D3
 S
 #4682
 Southwestern Courtyard~
-  You are in a Courtyard.  Merchants, and entertainers usually come
-here to ply their trade and today is no exception.  There are a few
-Federation guards here to ensure safety and order. 
+  You are in a Courtyard.  Merchants, and entertainers usually come here
+to ply their trade and today is no exception.  There are a few Federation
+guards here to ensure safety and order. 
 ~
 16 0 1
 D0
@@ -1571,9 +1573,9 @@ D1
 S
 #4683
 Southern Courtyard~
-  You are in a Courtyard.  Merchants, and entertainers usually come
-here to ply their trade and today is no exception.  There are a few
-Federation guards here to ensure safety and order. 
+  You are in a Courtyard.  Merchants, and entertainers usually come here
+to ply their trade and today is no exception.  There are a few Federation
+guards here to ensure safety and order. 
 ~
 16 0 1
 D0
@@ -1591,9 +1593,9 @@ D3
 S
 #4684
 Southeastern Courtyard~
-  You are in a Courtyard.  Merchants, and entertainers usually come
-here to ply their trade and today is no exception.  There are a few
-Federation guards here to ensure safety and order. 
+  You are in a Courtyard.  Merchants, and entertainers usually come here
+to ply their trade and today is no exception.  There are a few Federation
+guards here to ensure safety and order. 
 ~
 16 0 1
 D0
@@ -1607,8 +1609,8 @@ D3
 S
 #4685
 Guard Tower~
-  You are in a Guard tower which overlooks the outer walls.  There are
-a few Federation guards here.  A door to the east leads to the parapet
+  You are in a Guard tower which overlooks the outer walls.  There are a
+few Federation guards here.  A door to the east leads to the parapet
 above and a catwalk leads south to the adjacent guard tower. 
 ~
 16 0 0
@@ -1630,8 +1632,8 @@ You see a guard house.
 S
 #4686
 Guard Tower~
-  You are in a Guard tower which overlooks the outer walls.  There are
-a few Federation guards here.  A door to the west leads to the parapet
+  You are in a Guard tower which overlooks the outer walls.  There are a
+few Federation guards here.  A door to the west leads to the parapet
 above and a catwalk leads north to the adjacent guard tower. 
 ~
 16 8 0
@@ -1653,8 +1655,8 @@ You see a guard house.
 S
 #4687
 Catwalk~
-  You are on the catwalk connecting the two guard towers.  Below you
-can see the city gate and the city walls clearly. 
+  You are on the catwalk connecting the two guard towers.  Below you can
+see the city gate and the city walls clearly. 
 ~
 16 0 1
 D0
@@ -1685,8 +1687,8 @@ S
 #4688
 Parapet~
   You are standing on top of the outer wall which extends to the north
-and south.  Directly below you are the city gates.  Federation guards
-are placed along the wall.  Usually only they are allowed up here. 
+and south.  Directly below you are the city gates.  Federation guards are
+placed along the wall.  Usually only they are allowed up here. 
 ~
 16 0 1
 D0
@@ -1717,8 +1719,8 @@ S
 #4689
 Parapet~
   You are standing on top of the outer wall which extends to the north
-and south.  Directly below you are the city gates.  Federation guards
-are placed along the wall.  Usually only they are allowed up here. 
+and south.  Directly below you are the city gates.  Federation guards are
+placed along the wall.  Usually only they are allowed up here. 
 ~
 16 0 1
 D1
@@ -1749,9 +1751,9 @@ S
 #4690
 Parapet~
   You are standing on top of the outer wall which extends to the north
-and south.  Directly below you are the city gates.  Federation guards
-are placed along the wall.  Usually only they are allowed up here.
-You are directly above the city gates now. 
+and south.  Directly below you are the city gates.  Federation guards are
+placed along the wall.  Usually only they are allowed up here. You are
+directly above the city gates now. 
 ~
 16 64 1
 D0
@@ -1781,8 +1783,8 @@ armies of the Warlock Lord in ages past.
 S
 #4691
 A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -1808,8 +1810,8 @@ You see a maze of side streets.
 S
 #4692
 A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
