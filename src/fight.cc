@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/08/22 06:36:37 $
-*  $Revision: 1.105 $
+*  $Date: 1997/08/25 00:08:13 $
+*  $Revision: 1.106 $
 */
 
 #include "config.h"
@@ -1957,7 +1957,8 @@ void death_cries(struct char_data* ch, struct char_data* victim)
     else
 	vict = GET_NAME(victim);
       
-    print_log("%s killed by %s at %s%s", vict, name, where, pkill);
+    print_log("%s killed by %s at %s%s (%d)", 
+	      vict, name, where, victim->inroom, pkill);
 
     if(ch == victim)
 	sprintf(buf, "### %s passed away in their sleep", vict);
