@@ -30,7 +30,7 @@ single paged lot, would make better sense to page seperately if possible.
 
 -battle damage of items - change dependence to be not equal for all slots.
 
--Stonefist to count as magicalweapon
+-Stonefist to count as magicalweapon?
 
 -Form does it count as magical weapon?
 
@@ -39,10 +39,15 @@ without stuffing up how it was just fixed.
 
 - Fix bard track.
 
-- Fix checkin charge - to scale upwards from 1times to 3 times over
-time. And not let you checkin if you dont have enough to cover it maybe?
-
 - travel_check utility.cc - add check to see if character can see
 victim.  Otherwise modify something so that smart_mobs dont try to
 astral/gate/whatever to people they cant see, which just spams shout for
 no reason.
+
+- consider calling set racial attribs on item removal.  Would fix some
+of the affect removal annoyances.  consider set class attribs as well -
+not that anyone plays paladins :P
+
+- fix mist - is_god or something checks trust if PC instead of checking
+IMMORTAL tag... 
+
