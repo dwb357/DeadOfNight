@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 19:25:01 $
-*  $Revision: 1.21 $
+*  $Date: 1998/08/15 22:17:16 $
+*  $Revision: 1.22 $
 */
 #include "config.h"
 
@@ -39,7 +39,8 @@
 #include "sblock.h"
 #include "fight.h"
 #include "skill_sorter.h"
-
+#include "opinion.h"
+#include "newsaves.h"
 
 // all the meaningless empty skills of bards.  Songs come later, but
 // this gets the various skills into the registry so they can be
@@ -154,16 +155,14 @@ public:
     // all the normal initialization fun and games
     song_affect(char_data* bard, char_data* victim,
 		      int duration, int skill, va_list args);
+    song_affect(char_data* bard, char_data* victim,
+		      int duration, int skill, ...);
 
     // oops, it timed out so we gotta nuke the affect
     virtual void	process(int now);
 
     // refresh by requeueing us an appropriate period of time later
     virtual void	requeue(void);
-
-    // put a bardic affect onto a character.  It'll need to be
-    // periodically refreshed or it will expire.
-    static void		add(char_data* victim);
 };
 
 
@@ -534,6 +533,17 @@ void bardic_event_t::process(int now)
 
 
 song_affect::song_affect(struct char_data* bard, struct char_data* victim,
+			 int duration, int skill, ...)
+    : affected_type(victim, bard, SPELL_TYPE_SONG, skill,
+		    duration, 0, APPLY_LAST)
+{
+    va_list	args;
+    va_start(args, skill);
+    set_affects(args);
+    va_end(args);
+}
+
+song_affect::song_affect(struct char_data* bard, struct char_data* victim,
 			 int duration, int skill, va_list args)
     : affected_type(victim, bard, SPELL_TYPE_SONG, skill,
 		    duration, 0, args) 
@@ -561,7 +571,7 @@ void song_affect::requeue(void)
 // affecting the victim we just refresh it, otherwise we create a new
 // one and add it on.
 void add_song_affect(char_data* bard, char_data* victim,
-		      int duration, int song, ...)
+		     int duration, int song, ...)
 {
     struct affected_type*	afp;
     va_list			args;
@@ -572,13 +582,14 @@ void add_song_affect(char_data* bard, char_data* victim,
  	{
  	    // that's it, just reschedule expiration
  	    afp->requeue();
+
  	    return;
  	}
-  
+
     va_start(args, song);
     song_affect* e = new song_affect(bard, victim, duration, song, args);
     va_end(args);
- 
+
     e->requeue();
 }
 
@@ -690,7 +701,7 @@ class SPELL_CLASS(valor) : public SongInfo
 
     void spell(byte level, struct char_data* ch, int type,
 	       struct char_data* victim, obj_data* obj)	{
-	song_affect::add(ch, victim, duration, skill,
+	add_song_affect(ch, victim, duration, skill,
 			APPLY_HITNDAM, (level + 9) / 10, 0,
 			APPLY_LAST);
     }
@@ -860,3 +871,179 @@ class SPELL_CLASS(brain_damage) : public SongInfo
     }
 };
 REGISTER_SONG(brain_damage, 40);
+
+bool can_attack(char_data* ch, char_data* victim)
+{
+    return ((victim != ch) &&
+	    (victim->master != ch) &&
+	    !IS_SET(victim->flags, PLR_NOHASSLE) &&
+	    !IS_SET(victim->mob_act, ACT_LIQUID) &&
+	    !sneak_test(ch, victim) &&
+	    !in_group(ch, victim) &&
+	    CAN_SEE(ch, victim));
+}
+
+char_data*	RandomOpponent(char_data* ch, char_data* cont)
+{
+    char_data*	victim;
+    int		points;
+    room_data*	rp = real_roomp(ch->in_room);
+
+    if(FIGHTING(ch))
+	return FindChar(FIGHTING(ch));
+
+    if(!rp)
+	return NULL;
+
+    for(points = 0, victim = rp->people ;
+	victim ; 
+	victim = victim->next_in_room)
+    {
+	if(!can_attack(ch, victim) ||
+	   victim == cont ||
+	   in_group(victim, cont))
+	    continue;
+
+	// this guy would work
+	points++;
+	
+	// this guy's annoying he gets an extra chance
+	if(IS_SET(victim->mob_act, ACT_ANNOYING))
+	    points++;
+
+	// this guy's not paying attention
+	if(!AWAKE(victim))
+	    points++;
+    }
+
+    points = number(0, points);
+    for(victim = rp->people ;
+	victim ; 
+	victim = victim->next_in_room)
+    {
+	if(!can_attack(ch, victim) ||
+	   victim == cont ||
+	   in_group(victim, cont))
+	    continue;
+
+	// this guy would work
+	points--;
+	
+	// this guy's annoying he gets an extra chance
+	if(IS_SET(victim->mob_act, ACT_ANNOYING))
+	    points--;
+
+	// this guy's not paying attention
+	if(!AWAKE(victim))
+	    points--;
+
+	if(points <= 0)
+	    return victim;
+    }
+
+    return NULL;
+}
+
+class SPELL_CLASS(erik_the_awful) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(erik_the_awful)(void)
+	: SongInfo("erik the awful",  SONG_ERIK, 50, TAR_AREA, levels) {
+    }
+
+    virtual void spell(byte level, char_data *ch,
+		       int type, char_data *victim,
+		       obj_data *tar_obj) {
+	char_data*	opp;
+
+	if(ch == victim || IS_AFFECTED(ch, AFF_BERSERK))
+	    return;
+	
+	if(GET_MOVE(victim) < 10)
+	{
+	    send_to_char("You're just too beat.\n\r", victim);
+	    return;
+	}
+
+	use_move(victim, 10);
+	SET_BIT(victim->affected_by, AFF_BERSERK);
+
+	if(!FIGHTING(victim) && (opp = RandomOpponent(victim, ch)))
+	{
+	    act("Suddenly enraged you pounce on $N.",
+		FALSE, victim, NULL, opp, TO_CHAR);
+	    act("$N's eyes fill with rage as they attack you.",
+		FALSE, opp, NULL, victim, TO_CHAR);
+	    act("$n's eyes fill with rage as they attack $N.",
+		FALSE, victim, NULL, opp, TO_ROOM);
+
+	    StartFight(victim, opp, FALSE, TRUE);
+	}
+    }
+};
+REGISTER_SONG(erik_the_awful, 8);
+
+class judas_affect : public song_affect
+{
+public:
+    judas_affect(char_data* bard, char_data* victim, int duration) :
+	song_affect(bard, victim, duration, SONG_JUDAS, APPLY_LAST) {
+    }
+
+    virtual void do_expire(void) {
+	char_data*	victim = holder();
+	char_data*	bard = caster();
+
+	stop_fighting(victim);
+
+	if(victim->in_room == bard->in_room)
+	{
+	    do_say(victim, "You foul, lying scum!  You'll die for that!", 0);
+	    StartFight(victim, caster(), true, true);
+	}
+	else
+	{
+	    do_say(victim, "I'll kill that lying scum!", 0);
+	    AddHated(victim, bard);
+	}
+    }
+};
+
+class SPELL_CLASS(judas) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(judas)(void)
+	: SongInfo("judas",  SONG_JUDAS, 10, TAR_AREA | TAR_VIOLENT, levels) {
+    }
+
+    virtual void spell(byte level, char_data *ch,
+		       int type, char_data *victim,
+		       obj_data *tar_obj) {
+	char_data* opp;
+
+	// give mob a saving throw
+	if(NewSkillSave(ch, victim, SONG_JUDAS, 0, IMM_SONIC))
+	    return;
+
+	// remove any old judas affects
+	affect_from_char(victim, SONG_JUDAS);
+
+	// give them a judas affect, net result is this thing could
+	// wear off and get the bard killed
+	(new judas_affect(ch, victim, duration))->requeue();
+
+	// if they're already fighting or can't find anybody else to
+	// harass just ignore it
+	if(FIGHTING(victim) || ((opp = RandomOpponent(victim, ch))) == NULL)
+	    return;
+
+	// start the fight immediately
+	StartFight(victim, opp, false, true);
+    }
+};
+REGISTER_SONG(judas, 14);
+
