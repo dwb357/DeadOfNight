@@ -3,9 +3,9 @@
 
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
-*  $Author: smith $
-*  $Date: 2002/01/14 06:20:35 $
-*  $Revision: 1.24 $
+*  $Author: dwb $
+*  $Date: 2002/06/07 22:01:49 $
+*  $Revision: 1.25.4.2 $
 */
 #include "structs.h"
 

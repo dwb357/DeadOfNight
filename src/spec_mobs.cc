@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.132 $
+*  $Date: 2002/06/07 22:01:49 $
+*  $Revision: 1.133.2.3 $
 */
 
 #include "system.h"
@@ -410,7 +410,7 @@ int geyser(char_data* targ, char_data *ch,
     if(type == occurIdle && AWAKE(targ) && number(0,3) == 0) {
         act("You erupt.", 1, targ, 0, 0, TO_CHAR);
         cast_spell(SPELL_GEYSER, GET_MAX_LEVEL(targ), targ,
-                   "", SPELL_TYPE_SPELL, 0, 0);
+                   "", SPELL_TYPE_SPELL, 0);
 
         return(TRUE);
     }
@@ -422,12 +422,12 @@ int green_slime(char_data* targ, char_data *ch,
     int found = FALSE;
 
     if(type == occurIdle && AWAKE(targ)) {
-        CHAR_IN_CHARLIST(cons, real_roomp(targ->in_room)->people)
+        CHAR_IN_GDLIST(cons, real_roomp(targ->in_room)->people)
         if((!IS_NPC(cons)) && !IS_IMMORTAL(cons)) {
             send_to_char(
                 "A mass of slime erupts, covering your body!", cons);
             cast_spell(SPELL_ACID_BLAST, GET_MAX_LEVEL(targ), targ,
-                       "", SPELL_TYPE_SPELL, cons, 0);
+                       "", SPELL_TYPE_SPELL, cons);
             found = TRUE;
         }
         END;
@@ -439,7 +439,7 @@ int green_slime(char_data* targ, char_data *ch,
 int thief(char_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if(type == occurIdle && AWAKE(targ) && GET_POS(targ) == POSITION_STANDING) {
-        CHAR_IN_CHARLIST(cons, real_roomp(targ->in_room)->people)
+        CHAR_IN_GDLIST(cons, real_roomp(targ->in_room)->people)
         if(!IS_NPC(cons) &&
                 !IS_IMMORTAL(cons) &&
                 (number(1,5)<=2) && CAN_SEE(targ, cons)) {
@@ -454,7 +454,7 @@ int thief(char_data* targ, char_data *ch,
 
 int Summoner(char_data* targ, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    vector<CHARACTER, ptrfree>::iterator i;
+    vector<GAMEDATA, ptrfree>::iterator i;
     char_data* vict = 0;
 
     if(type != occurIdle ||
@@ -477,7 +477,7 @@ int Summoner(char_data* targ, char_data *ch,
         return FALSE;
 
     act("$n utters the words 'Your history!'.", 1, targ, 0, 0, TO_ROOM);
-    spell_summon(GET_MAX_LEVEL(targ), targ, SPELL_TYPE_SPELL, vict, 0);
+    spell_summon(GET_MAX_LEVEL(targ), targ, SPELL_TYPE_SPELL, vict);
 
     if (targ->in_room == vict->in_room)
         hit(targ, ch, 0);
@@ -523,7 +523,7 @@ int fido(char_data* targ, char_data *ch,
             (rp = real_roomp(targ->in_room)) == 0)
         return FALSE;
 
-    OBJ_IN_OBJLIST(i, rp->contents)
+    OBJ_IN_GDLIST(i, rp->contents)
     if (GET_ITEM_TYPE(i)==ITEM_CONTAINER && i->value[3]) {
         obj_data* temp;
 
@@ -557,7 +557,7 @@ int janitor(char_data* targ, char_data *ch,
         return(FALSE);
 
     rp = real_roomp(targ->in_room);
-    OBJ_IN_OBJLIST(i, rp->contents)
+    OBJ_IN_GDLIST(i, rp->contents)
     if (IS_SET(i->wear_flags, ITEM_TAKE) &&
             ((i->type_flag == ITEM_DRINKCON) ||
              (i->cost <= 10))) {
@@ -685,14 +685,14 @@ int temple_labrynth_sentry(char_data* targ, char_data *ch,
 
     /* Find a dude to do very evil things upon ! */
 
-    CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
     if( GET_MAX_LEVEL(tch)>10 && CAN_SEE(targ, tch)) {
         act("The sentry snaps out of his trance and ...",
             1, targ, 0, 0, TO_ROOM);
         do_say(targ, "You will die for your insolence, pig-dog!", 0);
         if ( GET_POS(tch) > POSITION_SITTING)
             cast_spell(SPELL_FIREBALL, 15, targ, "", SPELL_TYPE_SPELL,
-                       tch, 0);
+                       tch);
         return TRUE;
     } else {
         act("The sentry looks concerned and continues to push you away",
@@ -855,7 +855,7 @@ int cityguard(char_data* targ, char_data *ch,
         evil = 0;
 
         if (!check_peaceful(targ, "")) {
-            CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
+            CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
             if (!IS_PC(tch) &&
                     IsUndead(tch) &&
                     CAN_SEE(targ, tch) &&
@@ -974,7 +974,7 @@ int jugglernaut(char_data* targ, char_data *ch,
             return FALSE;
 
         i = number(0,IS_CARRYING_N(targ));
-        OBJ_IN_OBJLIST(obj, targ->carrying)
+        OBJ_IN_GDLIST(obj, targ->carrying)
         if(--i <= 0) {
             tmp_obj=obj;
             break;
@@ -1182,8 +1182,9 @@ int Keftab(char_data* targ, char_data *ch,
         for(targ_item = SWORD_ANCIENTS ;
                 !found && (targ_item <= SWORD_ANCIENTS + 20);
                 targ_item++) {
-            if ((0 != HasObject(targ->hunt_info->victim, targ_item))
-                    &&(GET_MAX_LEVEL(targ->hunt_info->victim) < 30))
+            char_data* tmp_ch = FindChar(targ->hunt_info->victim);
+            if (tmp_ch && (0 != HasObject(tmp_ch, targ_item))
+                    && (GET_MAX_LEVEL(tmp_ch) < 30))
                 found = TRUE;
         }
         if(!found)
@@ -1210,7 +1211,7 @@ int StormGiant(char_data* targ, char_data *ch,
         act("$n creates a crackling ball of electricity!",
             TRUE, targ, 0, 0,TO_ROOM);
         cast_spell(SPELL_ELECTROCUTE, GET_MAX_LEVEL(targ), targ, "",
-                   SPELL_TYPE_SPELL, ch, 0);
+                   SPELL_TYPE_SPELL, ch);
         return (TRUE);
     }
 
@@ -1427,7 +1428,7 @@ int SultanGuard(char_data* targ, char_data *ch,
         if (check_peaceful(targ, ""))
             return FALSE;
 
-        CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
+        CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
         if(IS_SET(tch->flags, PLR_PKILLER)) {
             if(!check_soundproof(targ))
                 act("$n screams 'MURDERER!!!'",
@@ -1489,7 +1490,7 @@ int MordGuard(char_data* targ, char_data *ch,
         if (check_peaceful(targ, ""))
             break;
 
-        CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
+        CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
         if(IS_SET(tch->flags, PLR_PKILLER)) {
             if(!check_soundproof(targ))
                 act("$n screams 'MURDERER!!!'",
@@ -2020,7 +2021,7 @@ int trapper(char_data* targ, char_data *ch,
     switch(type) {
     case occurIdle:
         // attack anybody walking on us
-        CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
+        CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
         if(targ != tch && !IS_IMMORTAL(tch) &&
                 !IS_AFFECTED(tch,AFF_FLYING)) {
             set_fighting(targ,tch);
@@ -2082,7 +2083,7 @@ int trogcook(char_data* targ, char_data *ch,
     if(type != occurIdle)
         return FALSE;
 
-    CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
     if(IS_NPC(tch) && IsAnimal(tch) && CAN_SEE(targ, tch)) {
         if (!check_soundproof(targ))
             act("$n cackles 'Something else for the pot!'",
@@ -2200,7 +2201,7 @@ int troguard(char_data* targ, char_data *ch,
         max_good = -1001;
         good = 0;
 
-        CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
+        CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
         if ((GET_ALIGNMENT(tch) > max_good) && !IS_IMMORTAL(tch) &&
                 (!IS_NPC(tch) || (IS_NPC(tch) && (GET_RACE(tch) != RACE_TROGLODYTE)))) {
             max_good = GET_ALIGNMENT(tch);
@@ -2353,13 +2354,13 @@ int lone_troll (char_data* targ, char_data *ch,
 
     /*** go through contents of room ***/
     rp = real_roomp(targ->in_room);
-    OBJ_IN_OBJLIST(i, rp->contents)
+    OBJ_IN_GDLIST(i, rp->contents)
     /*** check for a corpse ***/
     if (GET_ITEM_TYPE(i)==ITEM_CONTAINER && i->value[3]) {
         act("$n plunders a corpse and then hungrily devours it!",
             FALSE, targ, 0, 0, TO_ROOM);
 
-        OBJ_IN_OBJLIST(temp, i->contains)
+        OBJ_IN_GDLIST(temp, i->contains)
         /*** take item from corpse if possible ***/
         if (IS_SET(temp->wear_flags, ITEM_TAKE)) {
             obj_from_obj(temp);
@@ -2420,7 +2421,7 @@ int snake(char_data* targ, char_data *ch,
     act("$n strikes at $N!", TRUE, targ, 0, vict, TO_NOTVICT);
     act("$n strikes at you!", TRUE, targ, 0, vict, TO_VICT);
     cast_spell(SPELL_POISON, GET_MAX_LEVEL(targ), targ, "",
-               SPELL_TYPE_SPELL, vict, 0);
+               SPELL_TYPE_SPELL, vict);
     return (TRUE);
 }
 
@@ -2508,7 +2509,7 @@ int blink(char_data* targ,  char_data *ch,
     if (GET_HIT(targ) < GET_MAX_HIT(targ)/3) {
         act("$n blinks!",TRUE,targ,0,0,TO_ROOM);
         cast_spell(SPELL_TELEPORT, GET_MAX_LEVEL(targ), targ,
-                   "", SPELL_TYPE_SPELL, targ, 0);
+                   "", SPELL_TYPE_SPELL, targ);
         return(TRUE);
     }
 
@@ -2538,7 +2539,7 @@ int ghoul(char_data* targ, char_data *ch,
         act("$n touches $N!", TRUE, targ, 0, vict, TO_NOTVICT);
         act("$n touches you!", TRUE, targ, 0, vict, TO_VICT);
         cast_spell(SPELL_PARALYSIS, GET_MAX_LEVEL(targ), targ, "",
-                   SPELL_TYPE_SPELL, vict, 0);
+                   SPELL_TYPE_SPELL, vict);
         return (TRUE);
     } else
         return FALSE;
@@ -2567,7 +2568,7 @@ int CarrionCrawler(char_data* targ, char_data *ch,
         act("$n touches $N!", TRUE, targ, 0, vict, TO_NOTVICT);
         act("$n touches you!", TRUE, targ, 0, vict, TO_VICT);
         cast_spell(SPELL_PARALYSIS, GET_MAX_LEVEL(targ), targ, "",
-                   SPELL_TYPE_SPELL, vict, 0);
+                   SPELL_TYPE_SPELL, vict);
         return (TRUE);
     } else
         return FALSE;
@@ -2594,7 +2595,7 @@ int vampire(char_data* targ, char_data *ch,
     act("$n grasps $N!", TRUE, targ, 0, vict, TO_NOTVICT);
     act("$n grasps you!", TRUE, targ, 0, vict, TO_VICT);
     cast_spell(SPELL_VAMPYRIC_TOUCH, GET_MAX_LEVEL(targ), targ,
-               "", SPELL_TYPE_SPELL, vict, 0);
+               "", SPELL_TYPE_SPELL, vict);
 
     return (TRUE);
 }
@@ -2620,7 +2621,7 @@ int wraith(char_data* targ, char_data *ch,
     act("$n touches $N!", TRUE, targ, 0, vict, TO_NOTVICT);
     act("$n touches you!", TRUE, targ, 0, vict, TO_VICT);
     cast_spell(SPELL_ENERGY_DRAIN, GET_MAX_LEVEL(targ), targ,
-               "", SPELL_TYPE_SPELL, vict, 0);
+               "", SPELL_TYPE_SPELL, vict);
 
     return (TRUE);
 }
@@ -2641,7 +2642,7 @@ int shadow(char_data* targ, char_data *ch,
     act("$n touches $N!", TRUE, targ, 0, ch, TO_NOTVICT);
     act("$n touches you!", TRUE, targ, 0, ch, TO_VICT);
     cast_spell(SPELL_CHILL_TOUCH, GET_MAX_LEVEL(targ), targ, "",
-               SPELL_TYPE_SPELL, ch, 0);
+               SPELL_TYPE_SPELL, ch);
 
     return (TRUE);
 }
@@ -2708,7 +2709,7 @@ int web_slinger(char_data* targ, char_data *ch,
     act("$n throws sticky webs at $N!", TRUE, targ, 0, vict, TO_NOTVICT);
     act("$n throws sticky webs at you!", TRUE, targ, 0, 0, TO_VICT);
     cast_spell(SPELL_WEB, GET_MAX_LEVEL(targ), targ,
-               "", SPELL_TYPE_SPELL, vict, 0);
+               "", SPELL_TYPE_SPELL, vict);
 
     return (TRUE);
 }
@@ -2767,7 +2768,7 @@ int attack_evil (char_data* targ, char_data *ch,
 
     /*** find the most evil pc or npc in the room (except for gods :) ***/
     evilch=NULL;
-    CHAR_IN_CHARLIST(tempch, real_roomp(targ->in_room)->people)
+    CHAR_IN_GDLIST(tempch, real_roomp(targ->in_room)->people)
     if(IS_SET(tempch->flags, PLR_PKILLER)) {
         if(!check_soundproof(targ))
             act ("$n screams 'Thou art a murderer and must be DESTROYED!'",
@@ -2825,7 +2826,7 @@ int possession_mob (char_data* targ, char_data *ch,
     case occurIdle:
         // possession zombies can't abide the presence of other
         //  undead, rather jealous chaps you might say...
-        CHAR_IN_CHARLIST(tempch, real_roomp(targ->in_room)->people)
+        CHAR_IN_GDLIST(tempch, real_roomp(targ->in_room)->people)
         if(targ != tempch &&
                 tempch->race == RACE_UNDEAD &&
                 !IS_IMMORTAL(tempch) &&
@@ -2855,7 +2856,7 @@ int possession_mob (char_data* targ, char_data *ch,
     act ("$n laughs insanely and reaches out with a clawed black hand!",
          TRUE, targ, 0, 0, TO_ROOM);
     cast_spell(SPELL_VAMPYRIC_TOUCH, GET_MAX_LEVEL(targ), targ, "",
-               SPELL_TYPE_SPELL, vict, 0);
+               SPELL_TYPE_SPELL, vict);
 
     return (TRUE);
 }
@@ -2871,7 +2872,7 @@ int wild_undead(char_data* targ, char_data *ch,
         // search the room for both the highest level
         //  similar undead in the room and the first
         //  player.
-        CHAR_IN_CHARLIST(tempch, real_roomp(targ->in_room)->people)
+        CHAR_IN_GDLIST(tempch, real_roomp(targ->in_room)->people)
         if(CAN_SEE(targ, tempch) &&
                 !IS_SET(tempch->flags, PLR_NOHASSLE)) {
             if(targ->nr == tempch->nr) {
@@ -2928,7 +2929,7 @@ int wild_undead(char_data* targ, char_data *ch,
     act ("$n laughs insanely and reaches out with a clawed black hand!",
          TRUE, targ, 0, 0, TO_ROOM);
     cast_spell(SPELL_VAMPYRIC_TOUCH, GET_MOB_LEVEL(targ), targ, "",
-               SPELL_TYPE_SPELL, vict, 0);
+               SPELL_TYPE_SPELL, vict);
 
     return (TRUE);
 }
@@ -2949,7 +2950,7 @@ int fire_elemental(char_data* targ, char_data *ch,
     if(!IS_PC(targ) && !IS_AFFECTED(targ, AFF_CHARM))
         level += 20;
     cast_spell(SPELL_LAVA_STORM, level, targ, "", SPELL_TYPE_SPELL,
-               FindChar(targ->fighting), 0);
+               FindChar(targ->fighting));
 
     return (TRUE);
 }
@@ -2970,7 +2971,7 @@ int water_elemental(char_data* targ, char_data *ch,
     if(!IS_PC(targ) && !IS_AFFECTED(targ, AFF_CHARM))
         level += 20;
     cast_spell(SPELL_GEYSER, level, targ, "", SPELL_TYPE_SPELL,
-               FindChar(targ->fighting), 0);
+               FindChar(targ->fighting));
 
     return (TRUE);
 }
@@ -2991,7 +2992,7 @@ int air_elemental(char_data* targ, char_data *ch,
     if(!IS_PC(targ) && !IS_AFFECTED(targ, AFF_CHARM))
         level += 20;
     cast_spell(SPELL_WIND_STORM, level, targ, "", SPELL_TYPE_SPELL,
-               FindChar(targ->fighting), 0);
+               FindChar(targ->fighting));
 
     return (TRUE);
 }
@@ -3013,7 +3014,7 @@ int earth_elemental(char_data* targ, char_data *ch,
     if(!IS_PC(targ) && !IS_AFFECTED(targ, AFF_CHARM))
         level += 20;
     cast_spell(SPELL_EARTHQUAKE, level, targ, "", SPELL_TYPE_SPELL,
-               FindChar(targ->fighting), 0);
+               FindChar(targ->fighting));
 
     return (TRUE);
 }
@@ -3043,7 +3044,7 @@ int bounty_hunter(char_data* targ, char_data* ch,
             char_data*	ch = NULL;
 
             if(i->connected == CON_PLAYING &&
-                    (ch = i->character) &&
+                    (ch = FindChar(i->character)) &&
                     IS_PC(ch) &&
                     (ch->flags & (PLR_PKILLER | PLR_THIEF)) &&
                     (GET_MAX_LEVEL(ch) <= my_lev)) {
@@ -3069,10 +3070,11 @@ int bounty_hunter(char_data* targ, char_data* ch,
             return TRUE;
     } else {
         /* check to make sure that the victim still has a pkill bit */
-        if(!IS_SET(targ->hunt_info->victim->flags, PLR_PKILLER) &&
-                !IS_SET(targ->hunt_info->victim->flags, PLR_THIEF)) {
+        char_data* tmp_ch = FindChar(targ->hunt_info->victim);
+        if(tmp_ch && !IS_SET(tmp_ch->flags, PLR_PKILLER) &&
+                !IS_SET(tmp_ch->flags, PLR_THIEF)) {
             act("You sense $N has changed their evil ways",
-                TRUE, targ, NULL, targ->hunt_info->victim, TO_CHAR);
+                TRUE, targ, NULL, tmp_ch, TO_CHAR);
             act("$n spits in disgust.",
                 TRUE, targ, NULL, NULL, TO_ROOM);
             ClearHunt(targ);
@@ -3825,7 +3827,7 @@ protected:
 
 protected:
     dword	trackedRNum;
-    OBJECT	trackedId;
+    GAMEDATA	trackedId;
     dword	homeRoom;
     int		chances;
 };

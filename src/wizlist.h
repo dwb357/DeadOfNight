@@ -4,9 +4,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.6 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:24 $
+*  $Revision: 1.7.4.1 $
 ************************************************************************* */
 
 struct wiznest {
@@ -15,12 +15,12 @@ struct wiznest {
 };
 
 struct wiznode {
-    struct wiznest stuff[150];
+    wiznest stuff[150];
 };
 
 struct wizlistgen {
     int number[10];
-    struct wiznode lookup[10];
+    wiznode lookup[10];
 };
 
 #endif /* WIZLIST_H */

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.23 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:21 $
+*  $Revision: 1.24.2.2 $
 */
 #include "system.h"
 
@@ -48,7 +48,7 @@ char *how_good(int percent) {
         return "Superb";
 }
 
-void npc_steal(struct char_data *ch,struct char_data *victim) {
+void npc_steal(char_data *ch,char_data *victim) {
     int gold;
 
     if(IS_NPC(victim))
@@ -76,7 +76,7 @@ void npc_steal(struct char_data *ch,struct char_data *victim) {
 /*************************************************************************/
 
 int bestlevel(int spellno);
-int choose_best(struct char_data *ch, const int* spell_list) {
+int choose_best(char_data *ch, const int* spell_list) {
     int best_spell = 0, best_rate = 0;
     spell_info* info = 0;
     char_data* victim = FindChar(ch->fighting);
@@ -95,10 +95,10 @@ int choose_best(struct char_data *ch, const int* spell_list) {
     return best_spell;
 }
 
-int typecaster(struct char_data *ch, int area_affect, int spell_list[],
+int typecaster(char_data *ch, int area_affect, int spell_list[],
                char *buf, int cmd) {
-    struct char_data *vict;
-    struct spell_info *ability = 0;
+    char_data *vict;
+    spell_info *ability = 0;
     int choice;
 
     if (cmd || !AWAKE(ch))
@@ -128,7 +128,7 @@ int typecaster(struct char_data *ch, int area_affect, int spell_list[],
 
     if(ability) {
         act(buf, TRUE, ch, 0, 0, TO_ROOM);
-        ability->cast(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
+        ability->cast(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict);
         return TRUE;
     }
 
@@ -137,13 +137,13 @@ int typecaster(struct char_data *ch, int area_affect, int spell_list[],
 
 
 
-int attack_convict(struct char_data* ch) {
-    struct room_data* rp;
+int attack_convict(char_data* ch) {
+    room_data* rp;
 
     if((rp = real_roomp(ch->in_room)) == NULL)
         return 0;
 
-    CHAR_IN_CHARLIST(targ, rp->people)
+    CHAR_IN_GDLIST(targ, rp->people)
     char*	why = 0;
 
     if(IS_SET(targ->flags, PLR_LOSER)) {

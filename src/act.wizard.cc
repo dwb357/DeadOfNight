@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.188 $
+*  $Date: 2002/06/07 22:01:48 $
+*  $Revision: 1.189.2.4 $
 ************************************************************************* */
 
 #include "system.h"
@@ -95,14 +95,13 @@ void stop_all_followers(char_data *ch) {
 }
 
 void trans_affects(char_data *from, char_data *to) {
-    affected_type *af;
 
-    while((af = from->affected) != NULL) {
+    while(!from->affected.empty()) {
         // form and stone fist should not persist across poly/tree/shift etc.
         //	if( af->type() == SKILL_FORM || af->type() == SPELL_STONE_FIST )
         //	  af->expire();
         //	else
-        af->transfer(to, from);
+        from->affected.front()->transfer(to, from);
     }
 }
 
@@ -235,31 +234,32 @@ void do_auth(COMMAND_ARGS) {
     done = 0;
 
     EACH_DESCRIPTOR(d) {
-        if((d->character) && d->character->name &&
+        char_data* tmp_char = FindChar(d->character);
+        if((tmp_char) && tmp_char->name &&
                 d->connected == CON_AUTH) {
-            if(!name[0] || !str_cmp(GET_IDENT(d->character), name)) {
+            if(!name[0] || !str_cmp(GET_IDENT(tmp_char), name)) {
                 done++;
 
                 if(flag == -2) {
                     print_ch(ch, "%-20s: %s\n\r",
-                             GET_REAL_NAME(d->character),
+                             GET_REAL_NAME(tmp_char),
                              d->hostname.data());
                 } else if(flag == -1) {
                     SEND_TO_Q(argument, d);
                     SEND_TO_Q("\n\r", d);
                     snprintf(buf, sizeof(buf), "do_auth: $n sent $N '%s'",
                              argument);
-                    act(buf, TRUE, ch, 0, d->character, TO_LOG);
+                    act(buf, TRUE, ch, 0, tmp_char, TO_LOG);
                 } else if(flag == NEWBIE_START) {
                     d->auth_state = NEWBIE_START;
                     SEND_TO_Q("You have been accepted.  Press enter\n\r", d);
                     act("do_auth: $n allowed $N",
-                        TRUE, ch, 0, d->character, TO_LOG);
+                        TRUE, ch, 0, tmp_char, TO_LOG);
                 } else if(flag == NEWBIE_AXE) {
                     SEND_TO_Q("You have been denied.  Press enter\n\r", d);
                     d->auth_state = NEWBIE_AXE;
                     act("do_auth: $n denied $N",
-                        TRUE, ch, 0, d->character, TO_LOG);
+                        TRUE, ch, 0, tmp_char, TO_LOG);
                 }
 
                 if(name[0])
@@ -397,7 +397,7 @@ void do_instazone(COMMAND_ARGS) {
             /*
              *  first write out monsters
              */
-            CHAR_IN_CHARLIST(p, room->people)
+            CHAR_IN_GDLIST(p, room->people)
             if (IS_NPC(p)) {
                 com = 'M';
                 arg1 = MobVnum(p);
@@ -419,7 +419,7 @@ void do_instazone(COMMAND_ARGS) {
                         }
                     }
                 }
-                OBJ_IN_OBJLIST(o, p->carrying)
+                OBJ_IN_GDLIST(o, p->carrying)
                 if (o->item_number >= 0) {
                     com = 'G';
                     arg1 = ObjVnum(o);
@@ -435,7 +435,7 @@ void do_instazone(COMMAND_ARGS) {
             /*
              *  write out objects in rooms
              */
-            OBJ_IN_OBJLIST(o, room->contents)
+            OBJ_IN_GDLIST(o, room->contents)
             if (o->item_number >= 0) {
                 com = 'O';
                 arg1 = ObjVnum(o);
@@ -667,8 +667,9 @@ void do_trans(COMMAND_ARGS) {
         }
     } else			/* Trans All */ {
         EACH_DESCRIPTOR(i) {
-            if (i->character != ch && i->connected == CON_PLAYING) {
-                victim = i->character;
+            char_data* tmp_char = FindChar(i->character);
+            if (tmp_char && tmp_char != ch && i->connected == CON_PLAYING) {
+                victim = tmp_char;
                 act("$n disappears with a loud bang!", FALSE, victim, 0, 0, TO_ROOM);
                 target = ch->in_room;
                 char_from_room(victim);
@@ -751,7 +752,7 @@ void do_at(COMMAND_ARGS) {
     command_interpreter(ch, command, 0);
 
     /* check if the guy's still there */
-    CHAR_IN_CHARLIST(target_mob, real_roomp(location)->people)
+    CHAR_IN_GDLIST(target_mob, real_roomp(location)->people)
     if (ch == target_mob) {
         char_from_room(ch);
         char_to_room(ch, original_loc);
@@ -855,7 +856,7 @@ void do_goto(COMMAND_ARGS) {
     }
 
     if(IS_SET(ch->flags, PLR_STEALTH)) {
-        CHAR_IN_CHARLIST(v, real_roomp(ch->in_room)->people)
+        CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
         if((ch != v) && !is_stealthy(v, ch)) {
             act("$n steps into the shadows.", FALSE, ch, 0, v, TO_VICT);
         }
@@ -877,7 +878,7 @@ void do_goto(COMMAND_ARGS) {
     char_to_room(ch, location);
 
     if(IS_SET(ch->flags, PLR_STEALTH)) {
-        CHAR_IN_CHARLIST(v, real_roomp(ch->in_room)->people)
+        CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
         if((ch != v) && !is_stealthy(v, ch)) {
             act("$n slowly fades into existence.", TRUE, ch, 0,v,TO_VICT);
         }
@@ -889,10 +890,76 @@ void do_goto(COMMAND_ARGS) {
     do_look(ch, "",15);
 }
 
+void affects_stat(game_data* k, string_block& sb) {
+    char buf[MAX_STRING_LENGTH];
+    char buf2[MAX_STRING_LENGTH];
+        /* Routine to show what spells a char is affected by */
+        if (!k->affected.empty()) {
+            sb.append(
+                "\n\rAffecting Spells/Skills:\n\r------------------------\n\r");
+            list<affected_type*>::iterator aff;
+            for(aff = k->affected.begin(); aff != k->affected.end(); aff++) {
+                spell_info*	spell = spell_by_number((*aff)->type());
 
+                sb.printf("%5.5s: '%s'\n\r",
+                          spell ? spell->stype() : "spell?",
+                          spell_name((*aff)->type()));
+
+                if((*aff)->mana_cost()) {
+                    game_data* caster = (*aff)->caster();
+                    sb.printf("     Mana: %d  Caster: %s\n\r",
+                              (*aff)->mana_cost(),
+                              caster ? caster->GetName() : "not here...");
+                } else if((*aff)->caster()) {
+                    game_data* caster = (*aff)->caster();
+                    sb.printf("     Caster: %s\n\r",
+                              caster ? caster->GetName() : "not here...");
+                }
+                if((*aff)->duration()) {
+                    if(spell && spell->type() == SPELL_TYPE_SONG) {
+                        sb.printf("     Expires in %ld pulses\n\r",
+                                  (*aff)->when() - pulse);
+                    } else {
+                        sb.printf("     Expires in %ld hours\n\r",
+                                  (*aff)->duration());
+                    }
+
+                }
+                for(int i = 0 ; i < (*aff)->count() ; ++i) {
+                    switch((*aff)->location(i)) {
+                    case APPLY_NONE:
+                        break;
+
+                    case APPLY_RESIST:
+                    case APPLY_SUSC:
+                    case APPLY_IMMUNE:
+                        snprintbit((*aff)->modifier(i), immunity_names, buf2,sizeof(buf2));
+                        sb.printf("     %s to %s\n\r",
+                                  apply_types[(int) (*aff)->location(i)], buf2);
+                        break;
+
+                    default:
+                        sb.printf("     Modifies %s by %ld points\n\r",
+                                  apply_types[(*aff)->location(i)], (*aff)->modifier(i));
+                        break;
+                    }
+                    if((*aff)->bitvector(i)) {
+                        sb.append("     Bits Set: ");
+                        if (typeid(*k)==typeid(char_data))
+                            snprintbit((*aff)->bitvector(i), affected_bits, buf, sizeof(buf));
+                        else if (typeid(*k)==typeid(room_data))
+                            snprintbit((*aff)->bitvector(i), room_bits, buf, sizeof(buf));
+                        else 
+                            snprintf(buf, sizeof(buf), "Shouldn't be happening.");
+                        sb.append(buf);
+                        sb.append("\n\r");
+                    }
+                }
+            }
+        }
+}
 
 void do_stat(COMMAND_ARGS) {
-    affected_type *aff;
     obj_affected_type *at;
     char arg1[MAX_STRING_LENGTH];
     char buf[MAX_STRING_LENGTH];
@@ -987,7 +1054,7 @@ void do_stat(COMMAND_ARGS) {
         }
 
         sb.append("\n\r------- Chars present -------\n\r");
-        CHAR_IN_CHARLIST(k, rm->people)
+        CHAR_IN_GDLIST(k, rm->people)
         if(CAN_SEE(ch, k)) {
             sb.append(GET_NAME(k));
             if(IS_NPC(k)) {
@@ -1003,7 +1070,7 @@ void do_stat(COMMAND_ARGS) {
 
         if(!rm->lurkers.empty()) {
             sb.append("\n\r------- Lurkers present -------\n\r");
-            CHAR_IN_CHARLIST(k, rm->lurkers)
+            CHAR_IN_GDLIST(k, rm->lurkers)
             sb.append(GET_NAME(k));
             if(IS_NPC(k)) {
                 if(IS_SET(k->mob_act, ACT_POLYSELF))
@@ -1028,7 +1095,7 @@ void do_stat(COMMAND_ARGS) {
         }
 
         sb.append("\n\r--------- Contents ----------\n\r");
-        OBJ_IN_OBJLIST(j, rm->contents)
+        OBJ_IN_GDLIST(j, rm->contents)
         sb.append(OBJ_NAME(j));
         sb.append("\n\r");
         END;
@@ -1056,6 +1123,7 @@ void do_stat(COMMAND_ARGS) {
                     rm->dir_option[i]->to_room);
             }
         }
+        affects_stat(rm, sb);
     } else if ((k = get_char_vis_world(ch, arg1, &count)) != 0) {
         /* mobile in world */
         snprinttype(k->sex, sex_types, buf,sizeof(buf));
@@ -1189,16 +1257,16 @@ void do_stat(COMMAND_ARGS) {
         else
             sb.append(GET_NAME(tch));
         sb.append("\n\r");
-
-        if (k->desc) {
+        descriptor_data* tmp_desc = FindDescriptor(k->desc);
+        if (tmp_desc) {
             sb.append("Connected: ");
-            snprinttype(k->desc->connected,connected_types,buf2,sizeof(buf2));
+            snprinttype(tmp_desc->connected,connected_types,buf2,sizeof(buf2));
             sb.append(buf2);
 
             sb.append("  From: ");
             sb.append("Connected from: ");
-            if(k->desc->hostname)
-                sb.append(k->desc->hostname);
+            if(tmp_desc->hostname)
+                sb.append(tmp_desc->hostname);
             else
                 sb.append("nowhere!!");
             sb.append("\n\r");
@@ -1313,65 +1381,8 @@ void do_stat(COMMAND_ARGS) {
         snprintbit(k->affected_by,affected_bits,buf,sizeof(buf));
         sb.append(buf);
         sb.append("\n\r");
+        affects_stat(k,sb);
 
-        /* Routine to show what spells a char is affected by */
-        if (k->affected) {
-            sb.append(
-                "\n\rAffecting Spells/Skills:\n\r------------------------\n\r");
-            for(aff = k->affected; aff; aff = aff->next()) {
-                spell_info*	spell = spell_by_number(aff->type());
-
-                sb.printf("%5.5s: '%s'\n\r",
-                          spell ? spell->stype() : "spell?",
-                          spell_name(aff->type()));
-
-                if(aff->mana_cost()) {
-                    char_data* caster = aff->caster();
-                    sb.printf("     Mana: %d  Caster: %s\n\r",
-                              aff->mana_cost(),
-                              caster ? GET_NAME(caster) : "disconnected...");
-                } else if(aff->caster()) {
-                    char_data* caster = aff->caster();
-                    sb.printf("     Caster: %s\n\r",
-                              caster ? GET_NAME(caster) : "disconnected...");
-                }
-                if(aff->duration()) {
-                    if(spell && spell->type() == SPELL_TYPE_SONG) {
-                        sb.printf("     Expires in %ld pulses\n\r",
-                                  aff->when() - pulse);
-                    } else {
-                        sb.printf("     Expires in %ld hours\n\r",
-                                  aff->duration());
-                    }
-
-                }
-                for(i = 0 ; i < aff->count() ; ++i) {
-                    switch(aff->location(i)) {
-                    case APPLY_NONE:
-                        break;
-
-                    case APPLY_RESIST:
-                    case APPLY_SUSC:
-                    case APPLY_IMMUNE:
-                        snprintbit(aff->modifier(i), immunity_names, buf2,sizeof(buf2));
-                        sb.printf("     %s to %s\n\r",
-                                  apply_types[(int) aff->location(i)], buf2);
-                        break;
-
-                    default:
-                        sb.printf("     Modifies %s by %ld points\n\r",
-                                  apply_types[aff->location(i)], aff->modifier(i));
-                        break;
-                    }
-                    if(aff->bitvector(i)) {
-                        sb.append("     Bits Set: ");
-                        snprintbit(aff->bitvector(i),affected_bits,buf,sizeof(buf));
-                        sb.append(buf);
-                        sb.append("\n\r");
-                    }
-                }
-            }
-        }
     } else if ((j = get_obj_vis_world(ch, arg1, &count)) != 0) {
         virt = ObjVnum(j);
         sb.printf(
@@ -1560,7 +1571,7 @@ void do_stat(COMMAND_ARGS) {
         if(!j->contains.empty()) {
 
             sb.append("Contains :\n\r");
-            OBJ_IN_OBJLIST(obj, j->contains) {
+            OBJ_IN_GDLIST(obj, j->contains) {
                 sb.append(fname(OBJ_NAME(obj)));
                 sb.append("\n\r");
             }
@@ -1605,6 +1616,7 @@ void do_stat(COMMAND_ARGS) {
                 }
             }
         }
+        affects_stat(j,sb);
     } else {
         sb.append("No mobile or object by that name in the world\n\r");
     }
@@ -1628,8 +1640,11 @@ void do_viewfile(COMMAND_ARGS) {
         send_to_char("Usage:  viewfile [bug | typo | idea].\n\r", ch);
         return;
     }
-
-    page_string(ch->desc,bigbuf,1);
+    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+    if (tmp_desc) 
+        page_string(tmp_desc,bigbuf,1);
+    else
+        print_log("dodgy stuff going on in do_viewfile");
 }
 
 
@@ -1946,19 +1961,20 @@ public:
             print_log("shutdown occuring: %s", ctime((time_t*) &now));
 
             EACH_DESCRIPTOR(d) {
-                if (!d->connected && (d->character)) {
+                char_data* tmp_char = FindChar(d->character);
+                if (!d->connected && (tmp_char)) {
                     send_to_char("The demi-lich has forced you to 'wake'.\n\r",
-                                 d->character);
-                    do_wake(d->character, "", 46);
+                                 tmp_char);
+                    do_wake(tmp_char, "", 46);
                     send_to_char("The tangle tree has forced you to 'stand'.\n\r",
-                                 d->character);
-                    do_stand(d->character, "", 42);
+                                 tmp_char);
+                    do_stand(tmp_char, "", 42);
                     send_to_char("The avatar of Lue Chi Woe has forced you to 'return'.\n\r",
-                                 d->character);
-                    do_return(d->character, "", 204);
+                                 tmp_char);
+                    do_return(tmp_char, "", 204);
                     send_to_char("The Purple Spotted Snorklewacker has forced you to 'save'.\n\r",
-                                 d->character);
-                    do_save(d->character, "", 69);
+                                 tmp_char);
+                    do_save(tmp_char, "", 69);
                 }
             }
             END;
@@ -2086,7 +2102,8 @@ void do_snoop(COMMAND_ARGS) {
 
     if(!*targ) {
         char_data* snoop_targ;
-        if(ch->desc && (snoop_targ = FindChar(ch->desc->snoop.snooping))) {
+        descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+        if(tmp_desc && (snoop_targ = FindChar(tmp_desc->snoop.snooping))) {
             print_ch(ch, "You are snooping: %s\n\r",
                      GET_NAME(snoop_targ));
         } else
@@ -2103,21 +2120,23 @@ void do_snoop(COMMAND_ARGS) {
         send_to_char("There's no link.. nothing to snoop.\n\r",ch);
         return;
     }
+    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
     if(victim == ch)	{
         send_to_char("Ok, you just snoop yourself.\n\r",ch);
-        if((snoop_targ=FindChar(ch->desc->snoop.snooping))) {
-            if (snoop_targ->desc)
-                snoop_targ->desc->snoop.snoop_by = 0;
+        if(tmp_desc && (snoop_targ=FindChar(tmp_desc->snoop.snooping))) {
+            descriptor_data* tmp_desc2 = FindDescriptor(snoop_targ->desc);
+            if (tmp_desc2)
+                tmp_desc2->snoop.snoop_by = 0;
             else {
                 print_see_log(ch, "caught %s snooping %s with no descriptor!",
                               GET_REAL_NAME(ch), GET_NAME(snoop_targ));
             }
-            ch->desc->snoop.snooping = 0;
+            tmp_desc->snoop.snooping = 0;
         }
         return;
     }
-
-    if(victim->desc->snoop.snoop_by) {
+    descriptor_data* tmp_desc3 = FindDescriptor(victim->desc);
+    if(tmp_desc3->snoop.snoop_by) {
         send_to_char("Busy already. \n\r",ch);
         return;
     }
@@ -2129,12 +2148,14 @@ void do_snoop(COMMAND_ARGS) {
 
     send_to_char("Ok. \n\r",ch);
 
-    if((snoop_targ=FindChar(ch->desc->snoop.snooping)))
-        if (snoop_targ->desc)
-            snoop_targ->desc->snoop.snoop_by = 0;
+    if((snoop_targ=FindChar(tmp_desc->snoop.snooping))) {
+        descriptor_data* tmp_char4 = FindDescriptor(snoop_targ->desc);
+        if (tmp_char4)
+            tmp_char4->snoop.snoop_by = 0;
+    }
 
-    ch->desc->snoop.snooping = victim->Ident();
-    victim->desc->snoop.snoop_by = ch->Ident();
+    tmp_desc->snoop.snooping = victim->Ident();
+    tmp_desc3->snoop.snoop_by = ch->Ident();
     return;
 }
 
@@ -2151,16 +2172,16 @@ void do_switch(COMMAND_ARGS) {
         return;
 
     only_argument(argument, targ);
-
+    descriptor_data* tmp_desc;
     if (!*targ)
         send_to_char("Switch with who?\n\r", ch);
     else if (!(victim = get_char_vis(ch, targ)))
         send_to_char("They aren't here.\n\r", ch);
     else if (ch == victim)
         send_to_char("He he he... We are jolly funny today, eh?\n\r", ch);
-    else if (!ch->desc ||
-             ch->desc->snoop.snoop_by ||
-             ch->desc->snoop.snooping ||
+    else if (!(tmp_desc=FindDescriptor(ch->desc)) ||
+             tmp_desc->snoop.snoop_by ||
+             tmp_desc->snoop.snooping ||
              (GET_TRUST(victim) > GET_TRUST(ch)))
         /* Mixing snoop & switch is bad for your health. */
         send_to_char("Switch has been temporarily disabled.\n\r", ch);
@@ -2256,8 +2277,9 @@ void do_force(COMMAND_ARGS) {
     else if (!str_cmp("all", name))	// force all
     {
 	EACH_DESCRIPTOR(i) {
-	    if (i->character != ch && i->connected == CON_PLAYING) {
-		vict = i->character;
+	    char_data* tmp_char = FindChar(i->character);
+	    if (tmp_char != ch && i->connected == CON_PLAYING) {
+		vict = tmp_char;
 		if ((GET_TRUST(ch) > GET_TRUST(vict))) {
 		    act(buf, FALSE, ch, 0, vict, TO_VICT);
 		    command_interpreter(vict, to_force, 1);
@@ -2275,7 +2297,7 @@ void do_force(COMMAND_ARGS) {
 	    return;
 	}
 
-	CHAR_IN_CHARLIST(vict, rp->people)
+	CHAR_IN_GDLIST(vict, rp->people)
 	    if(IS_PC(vict) && GET_TRUST(ch) > GET_TRUST(vict)) {
 		act(buf, FALSE, ch, 0, vict, TO_VICT);
 		command_interpreter(vict, to_force, 1);
@@ -2362,7 +2384,8 @@ void do_csocket(COMMAND_ARGS) {
     else {
 	EACH_DESCRIPTOR(d) {
 	    if (d->descriptor == i) {
-		if((d->character) && GET_TRUST(ch) < GET_TRUST(d->character))
+	        char_data* tmp_char= FindChar(d->character);
+		if((tmp_char) && GET_TRUST(ch) < GET_TRUST(tmp_char))
 		    send_to_char("No, that's violent.\n\r", ch);
 		else {
 		    print_see_log(ch, "CSOCKET: %s.", GET_NAME(ch));
@@ -2766,12 +2789,12 @@ void do_purge(COMMAND_ARGS) {
             act("$n purges the room.\n\r",
                 FALSE, ch, 0, 0, TO_ROOM);
 
-        CHAR_IN_CHARLIST(vict, real_roomp(ch->in_room)->people)
+        CHAR_IN_GDLIST(vict, real_roomp(ch->in_room)->people)
 	    if(!IS_PC(vict))
 		purge_char(vict);
         END;
 
-        OBJ_IN_OBJLIST(obj, real_roomp(ch->in_room)->contents)
+        OBJ_IN_GDLIST(obj, real_roomp(ch->in_room)->contents)
 	    if(!IS_OBJ_STAT(obj, ITEM_NOPURGE) || all)
 		extract_obj(obj);
         END;
@@ -2791,13 +2814,14 @@ void purge_char(char_data* vict) {
 }
 
 /* Give pointers to the five abilities */
-struct class_info {
+struct class_info_struct {
     uword			clss;
-    struct char_ability_data	prio; // stat rankings
+    char_ability_data	prio; // stat rankings
 }
 ;
 
-const class_info class_info[] = {				// str int wis dex con
+const class_info_struct class_info[] = {			
+                                // str int wis dex con
     {
 	CLASS_MAGIC_USER,	{   5,	1,  3,  2,  4	}
     },
@@ -2819,8 +2843,8 @@ const class_info class_info[] = {				// str int wis dex con
 void roll_abilities(char_data *ch) {
     int			i, j;
     ubyte		rolls[5];
-    const struct class_info*		ci;
-    const struct race_info*		ri;
+    const class_info_struct*		ci;
+    const race_info_struct*		ri;
 
     for(i = 0 ; i < 5 ; ++i)
         rolls[i] = 6 + roll_drop(3, 6, 1);
@@ -2894,7 +2918,7 @@ void equip_newbie(char_data* ch) {
 
 void do_start(char_data *ch) {
     int i;
-    const size_info *si;
+    const size_info_struct *si;
 
     send_to_char("Welcome to the MUD.  Enjoy the game...\n\r",ch);
 
@@ -3158,7 +3182,7 @@ void do_restore(COMMAND_ARGS) {
             return;
         }
 
-        CHAR_IN_CHARLIST(victim, rp->people)
+        CHAR_IN_GDLIST(victim, rp->people)
 	    if(IS_PC(victim))
 		restore_one(victim, ch);
         END;
@@ -3498,9 +3522,9 @@ public:
     }
 
 private:
-    struct timeval	m_start;
+    timeval		m_start;
     long		m_pulse;
-    CHARACTER		m_who;
+    GAMEDATA		m_who;
 };
 
 void do_debug(COMMAND_ARGS) {
@@ -3780,7 +3804,7 @@ void do_judge(COMMAND_ARGS) {
 int finger_input(process_t* proc, char* line, int len) {
     char_data*	ch;
 
-    if((ch = FindChar((CHARACTER) proc->refcon)) != NULL)
+    if((ch = FindChar((GAMEDATA) proc->refcon)) != NULL)
         send_to_char(line, ch);
 
     return 0;

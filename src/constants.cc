@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/16 00:53:20 $
-*  $Revision: 1.88 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:17 $
+*  $Revision: 1.89.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -922,7 +922,7 @@ const char *connected_types[]	= {
 
 
 /* [ch] strength apply (all) */
-const struct str_app_type str_app[MAX_STAT + 1] = {
+const str_app_type str_app[MAX_STAT + 1] = {
     {-5,  0,   0,  0 },		/* 0  */
     {-5,  0,   5,  1 },		/* 1  */
     {-5,  0,  10,  2 },
@@ -957,7 +957,7 @@ const struct str_app_type str_app[MAX_STAT + 1] = {
 };
 
 /* [dex] skillapply (thieves only) */
-const struct dex_skill_type dex_app_skill[MAX_STAT + 1] = {
+const dex_skill_type dex_app_skill[MAX_STAT + 1] = {
     {-99,-99,-90,-99,-60},	/* 0 */
     {-90,-90,-60,-90,-50},	/* 1 */
     {-80,-80,-40,-80,-45},
@@ -994,7 +994,7 @@ const struct dex_skill_type dex_app_skill[MAX_STAT + 1] = {
 
 
 /* [dex] apply (all) */
-const struct dex_app_type dex_app[MAX_STAT + 1] = {
+const dex_app_type dex_app[MAX_STAT + 1] = {
     {-7,-7, 60},		/* 0 */
     {-6,-6, 50},		/* 1 */
     {-4,-4, 50},
@@ -1029,7 +1029,7 @@ const struct dex_app_type dex_app[MAX_STAT + 1] = {
 };
 
 /* [con] apply (all) */
-const struct con_app_type con_app[MAX_STAT + 1] = {
+const con_app_type con_app[MAX_STAT + 1] = {
     {-10,20},			/* 0 */
     {-9,25},			/* 1 */
     {-8,30},
@@ -1064,7 +1064,7 @@ const struct con_app_type con_app[MAX_STAT + 1] = {
 };
 
 /* [int] apply (all) */
-const struct int_app_type int_app[MAX_STAT + 1] = {
+const int_app_type int_app[MAX_STAT + 1] = {
     { 1 },
     { 2 },				/* 1 */
     { 3 },
@@ -1099,7 +1099,7 @@ const struct int_app_type int_app[MAX_STAT + 1] = {
 };
 
 /* [wis] apply (all) */
-const struct wis_app_type wis_app[MAX_STAT + 1] = {
+const wis_app_type wis_app[MAX_STAT + 1] = {
     { 0 },				/* 0 */
     { 0 },				/* 1 */
     { 0 },
@@ -1133,7 +1133,7 @@ const struct wis_app_type wis_app[MAX_STAT + 1] = {
     { 8 }				/* 30 */
 };
 
-const struct race_info race_info[] = {
+const race_info_struct race_info[] = {
     //			 str int wis dex con
     {	"human",
 	{ 22, 22, 22, 22, 22  },
@@ -1372,7 +1372,7 @@ const long damage_immunities[] = {
 };
 
 /* Weapon attack texts */
-const struct attack_hit_type attack_hit_text[] = {
+const attack_hit_type attack_hit_text[] = {
     {"smite",  "smites" },	// TYPE_SMITE
     {"stab",   "stabs" },	// TYPE_STAB
     {"whip",   "whips" },	/* TYPE_WHIP     */

@@ -2,8 +2,8 @@
  * Copr. 2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.5 $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.6.2.1 $
 */
 
 #include "system.h"
@@ -29,9 +29,10 @@ bool track_bad_password(descriptor_data* d, const char* guess) {
     // log all bad attempts to detect patterns, probably shouldn't log
     // the attempts to protect from legitimate mistakes.  At least
     // this just goes to the log-file and NOT to all logged in immortals...
+    char_data* tmp_char = FindChar(d->character);
     print_slog("Bad Password Attempt: site=%s, name=%s, password=%s",
                d->hostname.data(),
-               GET_REAL_NAME(d->character),
+               tmp_char? GET_REAL_NAME(tmp_char) : "<NULL>",
                guess);
 
     // give them 3 shots to get the right password
@@ -43,7 +44,7 @@ bool track_bad_password(descriptor_data* d, const char* guess) {
     // let immortals know what's happening
     print_log("Excessive Password Failures: site=%s, name=%s",
               d->hostname.data(),
-              GET_REAL_NAME(d->character));
+              tmp_char?GET_REAL_NAME(tmp_char):"<NULL>");
 
     // drop them for excessive failures
     set_connected(d, CON_DISCONNECT);

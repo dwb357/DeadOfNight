@@ -1,9 +1,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.18 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:17 $
+*  $Revision: 1.19.2.2 $
 */
 
 #include "system.h"
@@ -26,31 +26,26 @@
 #include "util_mem.h"
 
 /* forward declaration */
-void editor_list_lines(struct descriptor_data* d,
+void editor_list_lines(descriptor_data* d,
                        int lineNo1, int lineNo2,
                        int withNumbers, int withPause);
-void editor_replace_lines(struct descriptor_data* d,
+void editor_replace_lines(descriptor_data* d,
                           int lineNo1, int lineNo2, char* repl);
-void editor_insert_line(struct descriptor_data* d, int lineNo1, char* text);
-int merge_lines(struct descriptor_data* d, char* lines[], int line_cnt);
-int split_lines(struct descriptor_data* d, char* lines[], int max_lines);
+void editor_insert_line(descriptor_data* d, int lineNo1, char* text);
+int merge_lines(descriptor_data* d, char* lines[], int line_cnt);
+int split_lines(descriptor_data* d, char* lines[], int max_lines);
 void kill_lines(char* lines[]);
 void bound_check(int max, int* lineNo1, int* lineNo2, int defAll);
 void editor_get_arguments(char *linePtr, int *lineNo1,
                           int *lineNo2, char **text);
 
-void editor_prompt(struct descriptor_data* point) {
+void editor_prompt(descriptor_data* point) {
     if(LINE_EDITOR) {
         char promptbuf[80];
         const char* editorStrPtr;
         int editor_line_count = 1;
 
-        if(point->str) {
-            if(*point->str)	/* there is a string! */
-                for(editorStrPtr=*point->str;*editorStrPtr;editorStrPtr++)
-                    if(*editorStrPtr == '\n')
-                        editor_line_count++;
-        } else if(point->sstr) {
+        if(point->sstr) {
             if(*point->sstr)
                 for(editorStrPtr = *point->sstr ;*editorStrPtr;editorStrPtr++)
                     if(*editorStrPtr == '\n')
@@ -80,7 +75,7 @@ void editor_prompt(struct descriptor_data* point) {
  *
  *                                                             -jwoodall
  */
-int editor_parser(struct descriptor_data *d, char *str) {
+int editor_parser(descriptor_data *d, char *str) {
     /* obtain help screen on editor. */
     /* If the name changes in        */
     /* 'help_table', it must be also */
@@ -88,7 +83,7 @@ int editor_parser(struct descriptor_data *d, char *str) {
     char *linePtr = str;
     char *text, command;
     int lineNo1, lineNo2, look_at;
-    char_data* d_char = d->character;
+    char_data* d_char = FindChar(d->character);
     if (!d_char) {
         print_log("editor_parser - called with no valid character associated to descriptor!!");
         return 0; // this is bad - bad bad bad;
@@ -122,10 +117,7 @@ int editor_parser(struct descriptor_data *d, char *str) {
 
     case 'm':			/* memory display */
         {
-            if(d->str)
-                look_at = (*d->str) ? strlen(*d->str) : 0;
-            else
-                look_at = d->sstr->length();
+            look_at = d->sstr->length();
 
             print_ch(d_char,
                      "\n\rMemory Available: [%d]  Used: [%d]  Remaining: [%d]\n\r\n\r",
@@ -208,14 +200,14 @@ void editor_get_arguments(char *linePtr, int *lineNo1,
 
 }
 
-void editor_list_lines(struct descriptor_data* d,
+void editor_list_lines(descriptor_data* d,
                        int lineNo1, int lineNo2,
                        int withNumbers, int withPause) {
     char bigbuf[8192];
     char buf[256], *ptr;
     int line_count, look_at;
     char *lines[512];
-    char_data* d_char = d->character;
+    char_data* d_char = FindChar(d->character);
     int bufsize;
 
     line_count = split_lines(d, lines, sizeof(lines) / sizeof(*lines));
@@ -256,7 +248,7 @@ void editor_list_lines(struct descriptor_data* d,
     kill_lines(lines);
 }
 
-void editor_insert_line(struct descriptor_data* d, int lineNo1, char* text) {
+void editor_insert_line(descriptor_data* d, int lineNo1, char* text) {
     int line_count, src, dst;
     char* lines[512];
 
@@ -275,12 +267,12 @@ void editor_insert_line(struct descriptor_data* d, int lineNo1, char* text) {
 
     merge_lines(d, lines, line_count);
 
-    char_data* d_char = d->character;
+    char_data* d_char = FindChar(d->character);
     if (d_char)
         send_to_char("\n\rLine inserted...\n\r", d_char);
 }
 
-void editor_replace_lines(struct descriptor_data* d,
+void editor_replace_lines(descriptor_data* d,
                           int lineNo1, int lineNo2, char* repl) {
     int line_count, src, dst;
     char* lines[512];
@@ -308,20 +300,18 @@ void editor_replace_lines(struct descriptor_data* d,
 
     merge_lines(d, lines, line_count);
 
-    char_data* d_char=d->character;
+    char_data* d_char = FindChar(d->character);
     if (d_char)
         print_ch(d_char, "\n\r%d line(s) %s.\n\r",
                  lineNo2 - lineNo1 + 1, repl ? "replaced" : "deleted");
 }
 
-int split_lines(struct descriptor_data* d, char* lines[], int max_lines) {
+int split_lines(descriptor_data* d, char* lines[], int max_lines) {
     const char* ptr;
     const char* end;
     int endLineNo = 0;
 
-    if(d->str)
-        end = *d->str;
-    else if(d->sstr)
+    if(d->sstr)
         end = *d->sstr;
     else
         return 0;
@@ -353,7 +343,7 @@ int split_lines(struct descriptor_data* d, char* lines[], int max_lines) {
     return endLineNo;
 }
 
-int merge_lines(struct descriptor_data* d, char** lines, int line_cnt) {
+int merge_lines(descriptor_data* d, char** lines, int line_cnt) {
     int size;
     int	i;
     char* ptr = 0;
@@ -363,12 +353,7 @@ int merge_lines(struct descriptor_data* d, char** lines, int line_cnt) {
         if(lines[i])
             size += strlen(lines[i]) + 2;
 
-    if(d->str) {
-        CREATE(ptr, char, size + 1);
-        if(*d->str)
-            FREE(*d->str);
-        *d->str = ptr;
-    } else if(d->sstr)
+    if(d->sstr)
         ptr = buf = new char[size + 1];
     else
         return 0;

@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/05/29 06:41:21 $
-*  $Revision: 1.161 $
+*  $Date: 2002/05/29 08:06:20 $
+*  $Revision: 1.162 $
 ************************************************************************* */
 
 #include "system.h"
@@ -56,8 +56,8 @@
 void fix_mob_bits(char_data *mob);
 int fire_affect(char_data *ch, char_data *target, int dam);
 
-affected_type* MakeAffect(char_data* caster,
-			  char_data* target,
+affected_type* MakeAffect(game_data* caster,
+			  game_data* target,
 			  int spell_type,
 			  int aff_type,
 			  int duration,
@@ -76,8 +76,8 @@ affected_type* MakeAffect(char_data* caster,
     return aff;
 }
 
-affected_type* MakeAffect(char_data* caster,
-                          char_data* target,
+affected_type* MakeAffect(game_data* caster,
+                          game_data* target,
                           int spell_type,
 			  int aff_type,
                           int duration,
@@ -123,8 +123,8 @@ public:
            we start getting saves, we should probably find a better
            way of dealing with this, but for now it works */
         if(m_duration == 0 && m_type != SONG_SUGAR_PLUM) {
-            char_data*	h = holder();
-            char_data*	c = caster();
+            char_data*	h = dynamic_cast<char_data*>(holder());
+            char_data*	c = dynamic_cast<char_data*>(caster());
 
             // if the mob is immune charm we don't want to bother with
             // the saving throw, apparently we're not supposed to
@@ -144,7 +144,7 @@ public:
     }
 
     void	do_expire(void) {
-        char_data* h = holder();
+        char_data* h = dynamic_cast<char_data*>(holder());
 
         if(h) {
             stop_follower(h, true);
@@ -268,15 +268,15 @@ void area_affect(int level, int dam, char_data *ch,
                  char mes1[MAX_STRING_LENGTH], char mes2[MAX_STRING_LENGTH]) {
     char_data* vict;
     room_data* rp;
-    vector<CHARACTER> targets;
-    vector<CHARACTER>::iterator	it;
+    vector<GAMEDATA> targets;
+    vector<GAMEDATA>::iterator	it;
 
     act(mes1, FALSE, ch, 0, 0, TO_CHAR);
     act(mes1, TRUE, ch, 0, 0, TO_ROOM);
 
     rp = real_roomp(ch->in_room);
 
-    CHAR_IN_CHARLIST(vict, rp->people)
+    CHAR_IN_GDLIST(vict, rp->people)
     if(ch != vict && !in_group(ch, vict))
         targets.push_back(vict->Ident());
     END;
@@ -317,13 +317,13 @@ void area_affect(int level, int dam, char_data *ch,
 /*** create spells ***/
 /*********************/
 
-void spell_light (byte level, char_data *ch, int type,
-                  char_data *victim,  obj_data *obj) {
+void spell_light (SPELL_ARGS) {
     obj_data *tmp_obj;
 
     assert(ch);
 
-    if(obj) {
+    if(target && typeid(*target) == typeid(obj_data)) {
+        obj_data* obj = (obj_data*) target;
         if(IS_SET(obj->extra_flags, ITEM_GLOW) ||
                 IS_SET(obj->extra_flags, ITEM_MAGIC)) {
             act("$n waves their hands over $p.",
@@ -338,6 +338,13 @@ void spell_light (byte level, char_data *ch, int type,
             act("You wave your hands and $p begins to glow.",
                 FALSE,ch,obj,0,TO_CHAR);
         }
+    } else if (target && typeid(*target)==typeid(room_data)){
+        room_data* rp = (room_data*) target;
+        if (affected_by_spell(target, SPELL_LIGHT)) {
+            send_to_char("This room is already brightened.",ch);
+            return;
+        }
+        MakeAffect(ch, rp, SPELL_TYPE_SPELL, SPELL_LIGHT, 0, 5, APPLY_LIGHT, 100, 0, APPLY_LAST);
     } else {
         if (!(tmp_obj = make_object(BALL_OF_LIGHT, VIRTUAL))) {
             log ("screwup in create light spell.");
@@ -355,13 +362,13 @@ void spell_light (byte level, char_data *ch, int type,
     }
 }
 
-void spell_darkness (byte level, char_data *ch, int type,
-                     char_data *victim,  obj_data *obj) {
+void spell_darkness (SPELL_ARGS) {
     obj_data *tmp_obj;
 
     assert(ch);
 
-    if(obj) {
+    if(target && typeid(*target)==typeid(obj_data)) {
+        obj_data* obj = (obj_data*) target;
         if(!IS_SET(obj->extra_flags, ITEM_GLOW) ||
                 IS_SET(obj->extra_flags, ITEM_MAGIC)) {
             act("$n waves their hands over $p.",
@@ -376,6 +383,13 @@ void spell_darkness (byte level, char_data *ch, int type,
             act("You wave your hands and $p stops glowing.",
                 FALSE,ch,obj,0,TO_CHAR);
         }
+    } else if (target && typeid(*target)==typeid(room_data)){
+        room_data* rp = (room_data*) target;
+        if (affected_by_spell(target, SPELL_DARKNESS)) {
+            send_to_char("This room is already darkened.",ch);
+            return;
+        }
+        MakeAffect(ch, rp, SPELL_TYPE_SPELL, SPELL_DARKNESS, 0, 5, APPLY_LIGHT, -100, 0, APPLY_LAST);
     } else {
         if (!(tmp_obj = make_object(BALL_OF_DARK, VIRTUAL))) {
             log ("screwup in create light spell.");
@@ -393,8 +407,7 @@ void spell_darkness (byte level, char_data *ch, int type,
     }
 }
 
-void spell_moonbeam(byte level, char_data *ch, int type,
-                    char_data *victim,  obj_data *obj) {
+void spell_moonbeam(SPELL_ARGS) {
     obj_data *tmp_obj;
 
     assert(ch);
@@ -422,8 +435,7 @@ void spell_moonbeam(byte level, char_data *ch, int type,
     act("$n creates a lantern from beams of moonlight.",TRUE,ch,0,0,TO_ROOM);
 }
 
-void spell_create_food(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_create_food(SPELL_ARGS) {
     obj_data *tmp_obj;
 
     assert(ch);
@@ -443,8 +455,7 @@ void spell_create_food(byte level, char_data *ch, int type,
     act("You wave your hands and $p suddenly appears.",FALSE,ch,tmp_obj,0,TO_CHAR);
 }
 
-void spell_goodberry(byte level, char_data *ch, int type,
-                     char_data *victim, obj_data *obj) {
+void spell_goodberry(SPELL_ARGS) {
     obj_data *tmp_obj;
 
     assert(ch);
@@ -469,15 +480,15 @@ void spell_goodberry(byte level, char_data *ch, int type,
     act("$n waves $s hands and a fruit bearing plant offers a special berry.",TRUE,ch,0,0,TO_ROOM);
 }
 
-void spell_create_water(byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *obj) {
+void spell_create_water(SPELL_ARGS) {
     obj_data *tmp_obj = 0;
     int		room;
 
     assert(ch);
     assert(level >= 0);
 
-    if(obj) {
+    if(target && typeid(*target)==typeid(obj_data)) {
+        obj_data* obj = (obj_data*) target;
         if(obj->type_flag != ITEM_DRINKCON) {
             send_to_char("You can't put water in that.\n\r", ch);
             return;
@@ -516,8 +527,7 @@ void spell_create_water(byte level, char_data *ch, int type,
     tmp_obj->value[1] += level;
 }
 
-void spell_succor(byte level, char_data *ch, int type,
-                  char_data *victim, obj_data *obj) {
+void spell_succor(SPELL_ARGS) {
     obj_data *tmp_obj;
 
     assert(ch);
@@ -534,8 +544,7 @@ void spell_succor(byte level, char_data *ch, int type,
     act("You wave your hands and $p suddenly appears.",FALSE,ch,tmp_obj,0,TO_CHAR);
 }
 
-void spell_knowledge(byte level, char_data *ch, int type,
-                     char_data *victim, obj_data *obj) {
+void spell_knowledge(SPELL_ARGS) {
     obj_data *tmp_obj;
 
     assert(ch);
@@ -552,17 +561,17 @@ void spell_knowledge(byte level, char_data *ch, int type,
     act("You wave your hands and $p suddenly appears.",FALSE,ch,tmp_obj,0,TO_CHAR);
 }
 
-void spell_clone(byte level, char_data *ch, int type,
-                 char_data *vict, obj_data *obj) {
+void spell_clone(SPELL_ARGS) {
     static FILE* clone_log = 0;
     int success, limit, count;
 
-    assert(ch && (vict || obj));
+    assert(ch && target);
     assert(level >= 0);
 
-    if (obj) {
+    if (typeid(*target)==typeid(obj_data)) {
 
         obj_data* clone;
+        obj_data* obj=(obj_data*)target;
 
         if(IS_SET(ch->mob_act, ACT_POLYSELF)) {
             send_to_char("This spell can't be cast while polied.\n\r", ch);
@@ -574,7 +583,7 @@ void spell_clone(byte level, char_data *ch, int type,
             return;
         }
 
-        if(GET_CON(ch) <= 3) {
+        if(get_raw_con(ch) <= 3) {
             send_to_char("You aren't healthy enough for this spell.\n\r", ch);
             return;
         }
@@ -629,16 +638,16 @@ void spell_clone(byte level, char_data *ch, int type,
             obj_to_char(clone, ch);
         }
 
-    } else if (vict) {
+    } else if (typeid(*target)==typeid(char_data)) {
+        char_data* vict = (char_data*) target;
 
         print_log("%s tried to clone %s", GET_NAME(ch), GET_NAME(vict));
         send_to_char("Sorry, can't clone people yet.\n\r", ch);
     }
 }
 
-void spell_creation(byte level, char_data *ch, int type,
-                    char_data *victim, obj_data *obj) {
-    assert(ch && obj);
+void spell_creation(SPELL_ARGS) {
+    assert(ch);
 
 }
 
@@ -646,8 +655,9 @@ void spell_creation(byte level, char_data *ch, int type,
 /*** vision, detect, and associated spells ***/
 /*********************************************/
 
-void spell_infravision(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_infravision(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch && victim);
     assert(level >= 0);
 
@@ -663,12 +673,13 @@ void spell_infravision(byte level, char_data *ch, int type,
     act("$n's eyes glow red.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_invisibility(byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *obj) {
-    assert((ch && obj) || victim);
+void spell_invisibility(SPELL_ARGS) {
+
+    assert(ch && target);
     assert(level >= 0);
 
-    if (obj) {
+    if (typeid(*target)==typeid(obj_data)) {
+        obj_data* obj = (obj_data*) target;
         if ( !IS_SET(obj->extra_flags, ITEM_INVISIBLE) ) {
             act("$p turns invisible.",FALSE,ch,obj,0,TO_CHAR);
             act("$p turns invisible.",TRUE,ch,obj,0,TO_ROOM);
@@ -676,7 +687,8 @@ void spell_invisibility(byte level, char_data *ch, int type,
         }
         return;
     }
-
+    assert(typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     if (IS_AFFECTED(victim, AFF_INVISIBLE)) {
         send_to_char("Nothing seems to happen.\n\r", ch);
         return;
@@ -689,9 +701,11 @@ void spell_invisibility(byte level, char_data *ch, int type,
                APPLY_NONE, 0, AFF_INVISIBLE, APPLY_LAST);
 }
 
-void spell_holy_veil(byte level, char_data *ch, int type,
-                     char_data *victim, obj_data *obj) {
-    assert((ch && obj) || victim);
+void spell_holy_veil(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
+    
+    assert(ch && victim);
     assert(level >= 0);
 
     if (IS_AFFECTED(victim, AFF_HOLY_VEIL)) {
@@ -706,8 +720,10 @@ void spell_holy_veil(byte level, char_data *ch, int type,
                APPLY_NONE, 0, AFF_HOLY_VEIL, APPLY_LAST);
 }
 
-void spell_detect_invisibility(byte level, char_data *ch, int type,
-                               char_data *victim, obj_data *obj) {
+void spell_detect_invisibility(SPELL_ARGS) {
+    assert(target&& typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
+
     assert(ch && victim);
     assert(level >= 0);
 
@@ -723,12 +739,13 @@ void spell_detect_invisibility(byte level, char_data *ch, int type,
                APPLY_NONE, 0, AFF_DETECT_INVISIBLE, APPLY_LAST);
 }
 
-void spell_sense_life(byte level, char_data *ch, int type,
-                      char_data *victim, obj_data *obj) {
+void spell_sense_life(SPELL_ARGS) {
+    assert(target&& typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch);
     assert(level >= 0);
 
-    if (IS_AFFECTED(ch, AFF_SENSE_LIFE)) {
+    if (IS_AFFECTED(victim, AFF_SENSE_LIFE)) {
         act("Nothing seems to happen.", FALSE, ch,0,0,TO_CHAR);
         return;
     }
@@ -736,12 +753,13 @@ void spell_sense_life(byte level, char_data *ch, int type,
     MakeAffect(ch, victim, type, SPELL_SENSE_LIFE, level / 2, 1,
                APPLY_NONE, 0, AFF_SENSE_LIFE, APPLY_LAST);
 
-    send_to_char("You feel your awareness improve.\n\r", ch);
+    send_to_char("You feel your awareness improve.\n\r", victim);
     act("$n seems to be more aware.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_true_seeing(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_true_seeing(SPELL_ARGS) {
+    assert(target&& typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch && victim);
     assert(level >= 0);
 
@@ -757,8 +775,10 @@ void spell_true_seeing(byte level, char_data *ch, int type,
     act("$n's eyes glow silver.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_sense_aura(byte level, char_data *ch, int type,
-                      char_data *victim, obj_data *obj) {
+void spell_sense_aura(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
+
     assert(ch && victim);
     assert(level >= 0);
 
@@ -774,11 +794,11 @@ void spell_sense_aura(byte level, char_data *ch, int type,
     act("$n's eyes blur and then refocus.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_detect_poison(byte level, char_data *ch, int type,
-                         char_data *victim, obj_data *obj) {
-    assert(ch && (victim || obj));
+void spell_detect_poison(SPELL_ARGS) {
+    assert(ch && target);
 
-    if (victim) {
+    if (typeid(*target)==typeid(char_data)) {
+        char_data* victim=(char_data*) target;
         if (victim == ch)
             if (IS_AFFECTED(victim, AFF_POISON))
                 send_to_char("You can sense poison in your blood!\n\r", ch);
@@ -792,6 +812,9 @@ void spell_detect_poison(byte level, char_data *ch, int type,
             }
         return;
     }
+    assert(typeid(*target)==typeid(obj_data));
+    obj_data* obj = (obj_data*) target;
+    
 
     if ((obj->type_flag == ITEM_DRINKCON) ||
             (obj->type_flag == ITEM_FOOD)) {
@@ -806,8 +829,9 @@ void spell_detect_poison(byte level, char_data *ch, int type,
 /*** non-castable spells ***/
 /***************************/
 
-void spell_identify(byte level, char_data *ch, int type,
-                    char_data *victim, obj_data *obj) {
+void spell_identify(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(obj_data));
+    obj_data* obj = (obj_data*) target;
     assert(ch);
 
     if (!obj) {
@@ -818,8 +842,7 @@ void spell_identify(byte level, char_data *ch, int type,
     identify(ch, obj);
 }
 
-void spell_mana(byte level, char_data *ch, int type,
-                char_data *victim, obj_data *obj) {
+void spell_mana(SPELL_ARGS) {
     assert(ch);
 
     use_mana(ch, -100);
@@ -829,8 +852,9 @@ void spell_mana(byte level, char_data *ch, int type,
 /*** misc defensive spells ***/
 /*****************************/
 
-void spell_armor(byte level, char_data *ch, int type,
-                 char_data *victim, obj_data *obj) {
+void spell_armor(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
     assert(level >= 0);
 
@@ -846,8 +870,9 @@ void spell_armor(byte level, char_data *ch, int type,
     act("$n is less vulnerable now.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_fireshield(byte level, char_data *ch, int type,
-                      char_data *victim, obj_data *obj) {
+void spell_fireshield(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
     assert(level >= 0);
 
@@ -861,8 +886,9 @@ void spell_fireshield(byte level, char_data *ch, int type,
                APPLY_NONE, 0, AFF_FIRESHIELD, APPLY_LAST);
 }
 
-void spell_sanctuary(byte level, char_data *ch, int type,
-                     char_data *victim, obj_data *obj) {
+void spell_sanctuary(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
     assert(level >= 0);
 
@@ -876,8 +902,9 @@ void spell_sanctuary(byte level, char_data *ch, int type,
                APPLY_NONE, 0, AFF_SANCTUARY, APPLY_LAST);
 }
 
-void spell_stone_skin(byte level, char_data *ch, int type,
-                      char_data *victim, obj_data *obj) {
+void spell_stone_skin(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
     assert(level >= 0);
 
@@ -893,12 +920,13 @@ void spell_stone_skin(byte level, char_data *ch, int type,
     act("$n's skin hardens into a stone like substance.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_petrify(byte level, char_data *ch, int type,
-                   char_data *victim, obj_data *obj) {
+void spell_petrify(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch);
     assert(level >= 0);
 
-    if (affected_by_spell(ch, SPELL_PETRIFY))
+    if (affected_by_spell(victim, SPELL_PETRIFY))
         return;
 
     MakeAffect(ch, victim, type, SPELL_PETRIFY, 6, 4,
@@ -906,12 +934,13 @@ void spell_petrify(byte level, char_data *ch, int type,
                APPLY_RESIST, IMM_PIERCE, 0,	// resist pierce
                APPLY_LAST);
 
-    send_to_char("Your skin becomes very hard and petrifies.\n\r",ch);
-    act("$n's skin becomes very hard and petrifies.", TRUE, ch, 0, 0, TO_ROOM);
+    send_to_char("Your skin becomes very hard and petrifies.\n\r",victim);
+    act("$n's skin becomes very hard and petrifies.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_shield(byte level, char_data *ch, int type,
-                  char_data *victim, obj_data *obj) {
+void spell_shield(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim && ch);
     assert(level >= 0);
 
@@ -925,10 +954,10 @@ void spell_shield(byte level, char_data *ch, int type,
     act("$n is surrounded by a force shield.",TRUE,victim,0,0,TO_ROOM);
 }
 
-void spell_fear(byte level, char_data *ch, int type,
-                char_data *victim, obj_data *obj) {
+void spell_fear(SPELL_ARGS) {
     int i, diff;
-
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch && victim);
     assert(level >= 0);
 
@@ -952,8 +981,9 @@ void spell_fear(byte level, char_data *ch, int type,
     }
 }
 
-void spell_turn(byte level, char_data *ch, int type,
-                char_data *victim, obj_data *obj) {
+void spell_turn(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     int i, diff;
 
     assert(ch && victim);
@@ -978,8 +1008,9 @@ void spell_turn(byte level, char_data *ch, int type,
 /*** misc helpful spells ***/
 /***************************/
 
-void spell_flying(byte level, char_data *ch, int type,
-                  char_data *victim, obj_data *obj) {
+void spell_flying(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch && victim);
     assert(level >= 0);
 
@@ -993,31 +1024,33 @@ void spell_flying(byte level, char_data *ch, int type,
     act("$n's feet rise off the ground.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_windwalk(byte level, char_data *ch, int type,
-                    char_data *victim, obj_data *obj) {
+void spell_windwalk(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch);
     assert(level >= 0);
 
-    if (!OUTSIDE(ch)) {
+    if (!OUTSIDE(victim)) {
         send_to_char("You must be outdoors to call upon the winds.\n\r",ch);
         return;
     }
 
-    send_to_char("You call upon the winds for assistance!\n\r",ch);
-    act("$n calls upon the winds for assistance!",TRUE,ch,0,0,TO_ROOM);
+    send_to_char("You call upon the winds for assistance!\n\r",victim);
+    act("$n calls upon the winds for assistance!",TRUE,victim,0,0,TO_ROOM);
 
-    if(IS_AFFECTED(ch, AFF_FLYING))
+    if(IS_AFFECTED(victim, AFF_FLYING))
         return;
 
-    MakeAffect(ch, ch, type, SPELL_WINDWALK, level, 2,
+    MakeAffect(ch, victim, type, SPELL_WINDWALK, level, 2,
                APPLY_NONE, 0, AFF_FLYING, APPLY_LAST);
 
-    send_to_char("You rise up off the ground.\n\r", ch);
-    act("$n rises off the ground.", TRUE, ch, 0, 0, TO_ROOM);
+    send_to_char("You rise up off the ground.\n\r", victim);
+    act("$n rises off the ground.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_water_breath(byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *obj) {
+void spell_water_breath(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch && victim);
     assert(level >= 0);
 
@@ -1031,8 +1064,9 @@ void spell_water_breath(byte level, char_data *ch, int type,
     act("$n makes a face like a fish.",TRUE,victim,0,0,TO_ROOM);
 }
 
-void spell_bless(byte level, char_data *ch, int type,
-                 char_data *victim, obj_data *obj) {
+void spell_bless(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(level >= 0);
 
     if (victim->fighting || 
@@ -1047,8 +1081,9 @@ void spell_bless(byte level, char_data *ch, int type,
     act("$n is truly blessed.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_strength(byte level, char_data *ch, int type,
-                    char_data *victim, obj_data *obj) {
+void spell_strength(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     int mod;
 
     assert(victim);
@@ -1075,8 +1110,9 @@ void spell_strength(byte level, char_data *ch, int type,
     act("$n seems stronger.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_cure_blind(byte level, char_data *ch, int type,
-                      char_data *victim, obj_data *obj) {
+void spell_cure_blind(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
     assert(level >= 0);
 
@@ -1089,11 +1125,11 @@ void spell_cure_blind(byte level, char_data *ch, int type,
     act("$n's clarity of vision returns.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_remove_curse(byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *obj) {
-    assert(ch && (victim || obj));
+void spell_remove_curse(SPELL_ARGS) {
+    assert(ch && target);
 
-    if(obj) {
+    if(typeid(*target)==typeid(obj_data)) {
+        obj_data* obj=(obj_data*) target;
         if(IS_SET(obj->extra_flags, ITEM_NODROP)) {
             REMOVE_BIT(obj->extra_flags, ITEM_NODROP);
             act("$p briefly glows blue for a moment.",
@@ -1104,6 +1140,9 @@ void spell_remove_curse(byte level, char_data *ch, int type,
             act("$p is not cursed!", FALSE, ch, obj, 0, TO_CHAR);
         return;
     } else {
+        assert(typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
+    
         int cursed = 0;
         obj_data* eq;
 
@@ -1128,7 +1167,7 @@ void spell_remove_curse(byte level, char_data *ch, int type,
                 }
             }
 
-            OBJ_IN_OBJLIST(eq, victim->carrying)
+            OBJ_IN_GDLIST(eq, victim->carrying)
             if(IS_SET(eq->extra_flags, ITEM_NODROP)) {
                 act("$p glows with a pink light and $n throws it down.",
                     TRUE, victim, eq, 0, TO_ROOM);
@@ -1151,11 +1190,11 @@ void spell_remove_curse(byte level, char_data *ch, int type,
     }
 }
 
-void spell_remove_poison(byte level, char_data *ch, int type,
-                         char_data *victim, obj_data *obj) {
-    assert(ch && (victim || obj));
+void spell_remove_poison(SPELL_ARGS) {
+    assert(ch && target);
 
-    if (obj) {
+    if (typeid(*target)==typeid(obj_data)) {
+        obj_data* obj = (obj_data*) target;
         if ((obj->type_flag == ITEM_DRINKCON) ||
                 (obj->type_flag == ITEM_FOOD)) {
             obj->value[3] = 0;
@@ -1164,6 +1203,8 @@ void spell_remove_poison(byte level, char_data *ch, int type,
         }
         return;
     }
+    assert(typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     if(IS_AFFECTED(victim,AFF_POISON)) {
         affect_from_char(victim,SPELL_POISON);
@@ -1179,8 +1220,9 @@ void spell_remove_poison(byte level, char_data *ch, int type,
     }
 }
 
-void spell_remove_paralysis(byte level, char_data *ch, int type,
-                            char_data *victim, obj_data *obj) {
+void spell_remove_paralysis(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch && victim);
 
     if (!IS_AFFECTED(victim, AFF_PARALYSIS))
@@ -1198,10 +1240,12 @@ void spell_remove_paralysis(byte level, char_data *ch, int type,
  **   caster is knocked down to 1 hp, 1 mp, 1 mana, and sits for a LONG
  **   time (if a pc)
  */
-void spell_resurrection(byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *obj) {
-    obj_data *obj_object;
+void spell_resurrection(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(obj_data));
+    obj_data* obj = (obj_data*) target;
+    obj_data* obj_object;
     char_data* tmp_ch;
+    char_data* victim;
 
     if (!obj)
         return;
@@ -1345,10 +1389,10 @@ void spell_resurrection(byte level, char_data *ch, int type,
                 TRUE, ch, obj, 0, TO_ROOM);
 
             ObjFromCorpse(obj);
-
+            descriptor_data* tmp_desc;
             if(in_game &&
-                    tmp_ch->desc &&
-                    tmp_ch->desc->connected == CON_PLAYING &&
+                    (tmp_desc = FindDescriptor(tmp_ch->desc)) &&
+                    tmp_desc->connected == CON_PLAYING &&
                     tmp_ch != ch) {
                 char_from_room(tmp_ch);
                 char_to_room(tmp_ch, ch->in_room);
@@ -1364,9 +1408,10 @@ done:
     }
 }
 
-void spell_refresh(byte level, char_data *ch, int type,
-                   char_data *victim, obj_data *obj) {
+void spell_refresh(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -1388,8 +1433,9 @@ public:
                         WHILE_STANDING, TAR_SELF_ONLY | TAR_DEFAULT_SELF,
                 levels) {}
 
-    void spell(byte level, char_data *ch, int type,
-               char_data *victim, obj_data* obj) {
+    void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
         assert(ch && victim);
         assert(level >= 0);
 
@@ -1427,9 +1473,10 @@ major_track_register("major track", SPELL_MAJOR_TRACK, 4, major_levels);
 
 
 /* really only practical for a poly to cast, but oh well */
-void spell_calm(byte level, char_data *ch, int type,
-                char_data *victim, obj_data *obj) {
+void spell_calm(SPELL_ARGS) {
     int i, diff;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -1461,13 +1508,15 @@ void spell_calm(byte level, char_data *ch, int type,
 
 }
 
-void give_feast(byte level, char_data *ch, int type, char_data *victim) {
+void give_feast(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     send_to_char("You partake of a magnificent feast!\n\r", victim);
 
     if (GET_HIT(victim) < GET_MAX_HIT(victim))
-        spell_cure_light(level, ch, type, victim, NULL);
+        spell_cure_light(level, ch, type, victim);
     if (GET_MOVE(victim) < GET_MAX_MOVE(victim))
-        spell_refresh(level, ch, type, victim, NULL);
+        spell_refresh(level, ch, type, victim);
 
     if(IsVampire(victim))
         return;
@@ -1478,8 +1527,9 @@ void give_feast(byte level, char_data *ch, int type, char_data *victim) {
         gain_condition(victim,THIRST,24);
 }
 
-void spell_heroes_feast(byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *obj) {
+void spell_heroes_feast(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch);
     assert(level >= 0);
 
@@ -1487,16 +1537,15 @@ void spell_heroes_feast(byte level, char_data *ch, int type,
         if (!real_roomp(ch->in_room))
             return;
 
-        CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
+        CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
         if ((in_group(tch, ch)) && (GET_POS(ch) > POSITION_SLEEPING))
-            give_feast(level, ch, type, tch);
+            give_feast(level, ch, type, target);
         END;
     } else
-        give_feast(level, ch, type, victim);
+        give_feast(level, ch, type, target);
 }
 
-void spell_mount(byte level, char_data *ch, int type,
-                 char_data *victim, obj_data *obj) {
+void spell_mount(SPELL_ARGS) {
     int mount=MOUNT_ONE;
     char_data *m;
 
@@ -1570,12 +1619,13 @@ private:
 public:
     SPELL_CLASS(locate_object)(void)
             : SpellInfo("locate object", SPELL_LOCATE_OBJECT, 12, 20,
-                WHILE_STANDING, TAR_NAME, levels) {}
+                WHILE_STANDING, TAR_IGNORE, levels) {}
 
-    void cast(byte level, char_data *ch, const char* name, int type,
-              char_data *victim, obj_data* obj) {
+    void cast(SPELL_CLASS_CAST_ARGS) {
         obj_data *i;
         int j;
+        char name[MAX_INPUT_LENGTH];
+        arg = one_argument(arg, name);
 
         assert(ch);
 
@@ -1620,9 +1670,10 @@ public:
 };
 REGISTER_SPELL(locate_object,  0, 36, 0, 0, 0, 0, 0, 0, 0, 0);
 
-void spell_enchant_weapon(byte level, char_data *ch, int type,
-                          char_data *victim, obj_data *obj) {
+void spell_enchant_weapon(SPELL_ARGS) {
     int i;
+    assert(target && typeid(*target)==typeid(obj_data));
+    obj_data* obj = (obj_data*) target;
 
     assert(ch && obj);
     assert(MAX_OBJ_AFFECT >= 1);
@@ -1675,8 +1726,9 @@ void spell_enchant_weapon(byte level, char_data *ch, int type,
 /*** misc offensive spells ***/
 /*****************************/
 
-void spell_blindness(byte level, char_data *ch, int type,
-                     char_data *victim, obj_data *obj) {
+void blindness_stuff(SPELL_ARGS, int spellNo) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch && victim);
     assert(level >= 0);
 
@@ -1686,16 +1738,21 @@ void spell_blindness(byte level, char_data *ch, int type,
     if (saves_spell(victim,SAVING_SPELL,0))
         return;
 
-    MakeAffect(ch, victim, type, SPELL_BLINDNESS, 10, 1,
+    MakeAffect(ch, victim, type, spellNo, 10, 1,
                APPLY_HITROLL, -max(level/10, 1), AFF_BLIND, APPLY_LAST);
 
     send_to_char("You have been blinded!\n\r", victim);
     act("$n seems to be blinded!", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_sunray(byte level, char_data *ch, int type,
-                  char_data *victim, obj_data *obj) {
+void spell_blindness(SPELL_ARGS) {
+    blindness_stuff(level, ch, type, target, SPELL_BLINDNESS);
+}
+
+void spell_sunray(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -1720,7 +1777,7 @@ void spell_sunray(byte level, char_data *ch, int type,
     send_to_char("You call upon the sun for assistance!\n\r",ch);
     act("$n calls upon the sun for assistance!",TRUE,ch,0,0,TO_ROOM);
 
-    spell_blindness(level, ch, type, victim, obj);
+    blindness_stuff(level, ch, type, target, SPELL_SUNRAY);
 
     if(IsUndead(victim)) {
         dam = level * 4;
@@ -1728,8 +1785,9 @@ void spell_sunray(byte level, char_data *ch, int type,
     }
 }
 
-void spell_paralyze(byte level, char_data *ch, int type,
-                    char_data *victim, obj_data *obj) {
+void spell_paralyze(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
 
     if (IS_AFFECTED(victim, AFF_PARALYSIS))
@@ -1747,17 +1805,19 @@ void spell_paralyze(byte level, char_data *ch, int type,
     stun_opponent(ch, victim, SPELL_PARALYSIS, 0, 0);
 }
 
-void spell_curse(byte level, char_data *ch, int type,
-                 char_data *victim, obj_data *obj) {
-    assert(ch && (victim || obj));
+void spell_curse(SPELL_ARGS) {
+    assert(ch && target);
     assert(level >= 0);
 
-    if (obj) {
+    if (typeid(*target)==typeid(obj_data)) {
+        obj_data* obj = (obj_data*) target;
         SET_BIT(obj->extra_flags, ITEM_NODROP);
         act("$p briefly glows with a red aura.", FALSE, ch, obj, 0, TO_CHAR);
         act("$p briefly glows with a red aura.", TRUE, ch, obj, 0, TO_ROOM);
         return;
     }
+    assert(typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     if (affected_by_spell(victim, SPELL_CURSE))
         return;
@@ -1772,8 +1832,9 @@ void spell_curse(byte level, char_data *ch, int type,
     act("$n is cursed!", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_faerie_fire (byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *obj) {
+void spell_faerie_fire (SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch && victim);
     assert(level >= 0);
 
@@ -1790,8 +1851,7 @@ void spell_faerie_fire (byte level, char_data *ch, int type,
     act("$n is briefly surrounded by a redish glow!",TRUE,victim,0,0,TO_ROOM);
 }
 
-void spell_faerie_fog (byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_faerie_fog (SPELL_ARGS) {
     int found;
 
     assert(ch);
@@ -1803,7 +1863,7 @@ void spell_faerie_fog (byte level, char_data *ch, int type,
     send_to_char("A redish glowing fog envelops the area.\n\r",ch);
     act("A redish glowing fog envelops the area.",FALSE,ch,0,0,TO_ROOM);
 
-    CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
     if (!in_group(tch, ch) && !IS_IMMORTAL(tch)) {
         found=FALSE;
         if (affected_by_spell(tch,SPELL_INVISIBLE)) {
@@ -1841,8 +1901,9 @@ void spell_faerie_fog (byte level, char_data *ch, int type,
     END;
 }
 
-void spell_weakness(byte level, char_data *ch, int type,
-                    char_data *victim, obj_data *obj) {
+void spell_weakness(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch && victim);
     assert(level >= 0);
 
@@ -1859,10 +1920,11 @@ void spell_weakness(byte level, char_data *ch, int type,
     act("$n is weakened!",TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_web(byte level, char_data *ch, int type,
-               char_data *victim, obj_data *obj) {
+void spell_web(SPELL_ARGS) {
     int dam;
-    affected_type* aff;
+    list<affected_type*>::iterator aff;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -1874,9 +1936,9 @@ void spell_web(byte level, char_data *ch, int type,
 
     if(affected_by_spell(victim, SPELL_WEB)) {
         dam /= 2;
-        for(aff = victim->affected; aff; aff = aff->next())
-            if(aff->type() == SPELL_WEB)
-                aff->modifier(0, aff->modifier(0) - dam / 2);
+        for(aff = victim->affected.begin(); aff != victim->affected.end(); aff++)
+            if((*aff)->type() == SPELL_WEB)
+                (*aff)->modifier(0, (*aff)->modifier(0) - dam / 2);
     } else
         MakeAffect(ch, victim, type, SPELL_WEB, level, 2,
                    APPLY_MOVE, -dam / 2, 0,
@@ -1902,16 +1964,16 @@ public:
                 levels
     ) {}
 
-    void do_spell(byte level, char_data* ch, int type,
-                  char_data* victim, obj_data* obj) {
+    void do_spell(SPELL_ARGS) {
         if(type == SPELL_TYPE_SONG || type == SPELL_TYPE_STAFF)
             do_area_attack(level, ch, type);
         else
-            SpellInfo::do_spell(level, ch, type, victim, obj);
+            SpellInfo::do_spell(level, ch, type, target);
     }
 
-    void spell(byte level, char_data *ch, int type,
-               char_data *victim, obj_data *obj) {
+    void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
         assert(ch && victim);
         assert(level >= 0);
 
@@ -1945,7 +2007,7 @@ public:
     void pre_call(char_data *ch, char_data *vict) {
         act("With a soothing and relaxed voice, $n utters the word 'sleep'.",
             TRUE, ch, 0, 0, TO_ROOM);
-        spell(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict, 0);
+        spell(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict);
     }
 };
 REGISTER_SPELL(sleep, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0);
@@ -1954,9 +2016,10 @@ REGISTER_SPELL(sleep, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0);
 /*** healing spells ***/
 /**********************/
 
-void spell_cure_light(byte level, char_data *ch, int type,
-                      char_data *victim, obj_data *obj) {
+void spell_cure_light(SPELL_ARGS) {
     int healpoints;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(victim);
     assert(level >= 0);
@@ -1974,8 +2037,9 @@ void spell_cure_light(byte level, char_data *ch, int type,
     act("$n feels a little better.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_cure_serious(byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *obj) {
+void spell_cure_serious(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
     assert(level >= 0);
 
@@ -1990,8 +2054,9 @@ void spell_cure_serious(byte level, char_data *ch, int type,
     act("$n feels better.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_cure_critic(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_cure_critic(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
     assert(level >= 0);
 
@@ -2006,12 +2071,13 @@ void spell_cure_critic(byte level, char_data *ch, int type,
     act("$n feels much better.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_heal(byte level, char_data *ch, int type,
-                char_data *victim, obj_data *obj) {
+void spell_heal(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
 
-    spell_cure_blind(level, ch, type, victim, obj);
-    spell_remove_poison(level, ch, type, victim, obj);
+    spell_cure_blind(level, ch, type, target);
+    spell_remove_poison(level, ch, type, target);
 
     if(IsUndead(victim))
         use_hp(victim, -50);
@@ -2024,8 +2090,9 @@ void spell_heal(byte level, char_data *ch, int type,
     act("$n is healed.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_regen(byte level, char_data *ch, int type,
-                 char_data *victim, obj_data *obj) {
+void spell_regen(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
     assert(level >= 0);
 
@@ -2041,9 +2108,10 @@ void spell_regen(byte level, char_data *ch, int type,
     update_regens(victim, updateAll);
 }
 
-void spell_empathic_heal(byte level, char_data *ch, int type,
-                         char_data *victim, obj_data *obj) {
+void spell_empathic_heal(SPELL_ARGS) {
     int max_heal, reqd_heal, will_heal;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2075,8 +2143,8 @@ void spell_empathic_heal(byte level, char_data *ch, int type,
     else
         use_hp(victim, -will_heal);
 
-    spell_cure_blind(level, ch, type, victim, obj);
-    spell_remove_poison(level, ch, type, victim, obj);
+    spell_cure_blind(level, ch, type, victim);
+    spell_remove_poison(level, ch, type, victim);
     update_pos(victim);
 
     if (!IS_IMMORTAL(ch)) {
@@ -2107,8 +2175,9 @@ void spell_empathic_heal(byte level, char_data *ch, int type,
 /****************************************/
 
 
-void spell_astral_walk(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_astral_walk(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch && victim);
 
     if(ch == victim) {
@@ -2128,19 +2197,20 @@ void spell_astral_walk(byte level, char_data *ch, int type,
     do_look(ch, "",15);
 }
 
-void spell_word_of_recall(byte level, char_data *ch, int type,
-                          char_data *victim, obj_data *obj) {
+void spell_word_of_recall(SPELL_ARGS) {
     int location;
     room_data* rp;
 
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch);
 
-    if (!IS_PC(ch)) {
-        send_to_char("Monsters cannot recall!\n\r", ch);
+    if (!IS_PC(victim)) {
+        send_to_char("Monsters cannot recall!\n\r", victim);
         return;
     }
 
-    if(!(location = GET_HOME(ch)) || !real_roomp(location))
+    if(!(location = GET_HOME(victim)) || !real_roomp(location))
         location = ROOM_RECALL;
 
     if ((rp = real_roomp(location)) == NULL) {
@@ -2150,35 +2220,36 @@ void spell_word_of_recall(byte level, char_data *ch, int type,
 
     if((IS_SET(rp->room_flags, IMMORT_RM) && !IS_GOD(ch)) ||
             (IS_SET(rp->room_flags, GOD_RM) && GET_TRUST(ch) < TRUST_LORD)) {
-        send_to_char("An unknown force keeps you where you are.\n\r", ch);
+        send_to_char("An unknown force keeps you where you are.\n\r", victim);
         return;
     }
 
-    if(!(rp = real_roomp(ch->in_room)) || IS_SET(rp->room_flags, NO_RECALL)) {
-        send_to_char("An unknown force keeps you here.\n\r", ch);
+    if(!(rp = real_roomp(victim->in_room)) || IS_SET(rp->room_flags, NO_RECALL)) {
+        send_to_char("An unknown force keeps you here.\n\r", victim);
         return;
     }
 
-    if(MOUNTED(ch)) {
-        send_to_char("Better get off this beast first.\n\r", ch);
+    if(MOUNTED(victim)) {
+        send_to_char("Better get off this beast first.\n\r", victim);
         return;
     }
 
-    if(RIDDEN(ch)) {
-        send_to_char("Better lose the deadweight first.\n\r", ch);
+    if(RIDDEN(victim)) {
+        send_to_char("Better lose the deadweight first.\n\r", victim);
         return;
     }
 
-    act("$n disappears in a puff of smoke!", TRUE, ch, 0, 0, TO_ROOM);
-    char_from_room(ch);
-    char_to_room(ch, location);
-    act("$n suddenly appears in a puff of smoke!", TRUE, ch, 0, 0, TO_ROOM);
-    do_look(ch, "",15);
+    act("$n disappears in a puff of smoke!", TRUE, victim, 0, 0, TO_ROOM);
+    char_from_room(victim);
+    char_to_room(victim, location);
+    act("$n suddenly appears in a puff of smoke!", TRUE, victim, 0, 0, TO_ROOM);
+    do_look(victim, "",15);
 }
 
-void spell_nature_walk(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_nature_walk(SPELL_ARGS) {
     room_data *rp;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
 
@@ -2212,10 +2283,11 @@ void spell_nature_walk(byte level, char_data *ch, int type,
     do_look(ch, "",15);
 }
 
-void spell_teleport(byte level, char_data *ch, int type,
-                    char_data *victim, obj_data *obj) {
+void spell_teleport(SPELL_ARGS) {
     int to_room;
     room_data *room;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
 
@@ -2252,8 +2324,9 @@ void spell_teleport(byte level, char_data *ch, int type,
         do_death_trap(victim);
 }
 
-void spell_summon(byte level, char_data *ch, int type,
-                  char_data *victim, obj_data *obj) {
+void spell_summon(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch && victim);
 
     if (victim->in_room == NOWHERE) {
@@ -2297,7 +2370,7 @@ void RawSummon(char_data *victim, char_data *ch) {
                 }
             }
 
-            OBJ_IN_OBJLIST(obj, victim->carrying)
+            OBJ_IN_GDLIST(obj, victim->carrying)
             obj_from_char(obj);
             extract_obj(obj);
             END;
@@ -2345,8 +2418,9 @@ void fix_mob_bits(char_data *mob) {
         SET_BIT(mob->mob_act, ACT_SENTINEL);
 }
 
-void spell_animate_dead(byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *corpse) {
+void spell_animate_dead(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(obj_data));
+    obj_data* corpse = (obj_data*) target;
     char_data *mob;
     obj_data *obj_object;
     char buf[MAX_STRING_LENGTH];
@@ -2423,8 +2497,9 @@ void spell_animate_dead(byte level, char_data *ch, int type,
     extract_obj(corpse);
 }
 
-void spell_possession(byte level, char_data *ch, int type,
-                      char_data *victim, obj_data *corpse) {
+void spell_possession(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(obj_data));
+    obj_data* corpse = (obj_data*) target;
     char_data *mob;
     obj_data *obj_object;
     char buf[256];
@@ -2505,8 +2580,7 @@ void spell_possession(byte level, char_data *ch, int type,
     extract_obj(corpse);
 }
 
-void spell_golem(byte level, char_data *ch, int type,
-                 char_data *victim, obj_data *obj) {
+void spell_golem(SPELL_ARGS) {
     char_data *gol;
     obj_data *helm, *jacket, *leggings, *sleeves, *gloves, *boots;
 
@@ -2521,7 +2595,7 @@ void spell_golem(byte level, char_data *ch, int type,
     helm=jacket=leggings=sleeves=gloves=boots=0;
     rp=real_roomp(ch->in_room);
 
-    OBJ_IN_OBJLIST(o, rp->contents)
+    OBJ_IN_GDLIST(o, rp->contents)
     if (ITEM_TYPE(o) == ITEM_ARMOR) {
         if (IS_SET(o->wear_flags, ITEM_WEAR_HEAD)) {
             if (!helm) {
@@ -2619,8 +2693,9 @@ void spell_golem(byte level, char_data *ch, int type,
     MakeCharmed(ch, gol, level, SPELL_GOLEM, -4, TRUE);
 }
 
-void spell_charm(byte level, char_data *ch, int type,
-                 char_data *victim, obj_data *obj) {
+void spell_charm(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch && victim);
 
     if (victim == ch) {
@@ -2674,9 +2749,10 @@ void spell_charm(byte level, char_data *ch, int type,
 /*** electricity spells ***/
 /**************************/
 
-void spell_shocking_grasp(byte level, char_data *ch, int type,
-                          char_data *victim, obj_data *obj) {
+void spell_shocking_grasp(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2687,9 +2763,10 @@ void spell_shocking_grasp(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_SHOCKING_GRASP, NULL);
 }
 
-void spell_electrocute(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_electrocute(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2700,9 +2777,10 @@ void spell_electrocute(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_ELECTROCUTE, NULL);
 }
 
-void spell_electric_fire(byte level, char_data *ch, int type,
-                         char_data *victim, obj_data *obj) {
+void spell_electric_fire(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2713,8 +2791,7 @@ void spell_electric_fire(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_ELECTRIC_FIRE, NULL);
 }
 
-void spell_chain_electrocution(byte level, char_data *ch, int type,
-                               char_data *victim, obj_data *obj) {
+void spell_chain_electrocution(SPELL_ARGS) {
     int dam;
 
     assert(ch);
@@ -2747,9 +2824,10 @@ int fire_affect(char_data *ch, char_data *target, int dam) {
     return dam;
 }
 
-void spell_burning_hands(byte level, char_data *ch, int type,
-                         char_data *victim, obj_data *obj) {
+void spell_burning_hands(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2760,9 +2838,10 @@ void spell_burning_hands(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_BURNING_HANDS, NULL);
 }
 
-void spell_fire_wind(byte level, char_data *ch, int type,
-                     char_data *victim, obj_data *obj) {
+void spell_fire_wind(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2772,9 +2851,10 @@ void spell_fire_wind(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_FIRE_WIND, NULL);
 }
 
-void spell_flamestrike(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_flamestrike(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2784,9 +2864,10 @@ void spell_flamestrike(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_FLAMESTRIKE, NULL);
 }
 
-void spell_fireball(byte level, char_data *ch, int type,
-                    char_data *victim, obj_data *obj) {
+void spell_fireball(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2796,8 +2877,7 @@ void spell_fireball(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_FIREBALL, NULL);
 }
 
-void spell_lava_storm(byte level, char_data *ch, int type,
-                      char_data *victim, obj_data *obj) {
+void spell_lava_storm(SPELL_ARGS) {
     int dam;
 
     assert(ch);
@@ -2813,9 +2893,10 @@ void spell_lava_storm(byte level, char_data *ch, int type,
 /*** cold spells ***/
 /*******************/
 
-void spell_chill_touch(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_chill_touch(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2825,9 +2906,10 @@ void spell_chill_touch(byte level, char_data *ch, int type,
         cold_effect (level, victim);
 }
 
-void spell_frost_cloud(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_frost_cloud(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(victim && ch);
     assert(level >= 0);
@@ -2837,8 +2919,7 @@ void spell_frost_cloud(byte level, char_data *ch, int type,
         cold_effect (level, victim);
 }
 
-void spell_ice_storm(byte level, char_data *ch, int type,
-                     char_data *victim, obj_data *obj) {
+void spell_ice_storm(SPELL_ARGS) {
     int dam;
 
     assert(ch);
@@ -2854,9 +2935,10 @@ void spell_ice_storm(byte level, char_data *ch, int type,
 /*** energy spells ***/
 /*********************/
 
-void spell_harmful_touch(byte level, char_data *ch, int type,
-                         char_data *victim, obj_data *obj) {
+void spell_harmful_touch(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2865,10 +2947,11 @@ void spell_harmful_touch(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_HARMFUL_TOUCH, NULL);
 }
 
-void spell_decay(byte level, char_data *ch, int type,
-                 char_data *victim, obj_data *obj) {
+void spell_decay(SPELL_ARGS) {
     int dam;
 
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch && victim);
     assert(level >= 0);
 
@@ -2876,9 +2959,10 @@ void spell_decay(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_WITHER, NULL);
 }
 
-void spell_rupture(byte level, char_data *ch, int type,
-                   char_data *victim, obj_data *obj) {
+void spell_rupture(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2887,10 +2971,11 @@ void spell_rupture(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_RUPTURE, NULL);
 }
 
-void spell_implode(byte level, char_data *ch, int type,
-                   char_data *victim, obj_data *obj) {
+void spell_implode(SPELL_ARGS) {
     int dam;
 
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(ch && victim);
     assert(level >= 0);
 
@@ -2898,9 +2983,11 @@ void spell_implode(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_IMPLODE, NULL);
 }
 
-void spell_disintegrate(byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *obj) {
+void spell_disintegrate(SPELL_ARGS) {
     int dam;
+    
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(ch);
     assert(level >= 0);
@@ -2913,10 +3000,11 @@ void spell_disintegrate(byte level, char_data *ch, int type,
 /*** acid spells ***/
 /*******************/
 
-void spell_acid_blast(byte level, char_data *ch, int type,
-                      char_data *victim, obj_data *obj) {
+void spell_acid_blast(SPELL_ARGS) {
     int dam;
 
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim && ch);
     assert(level >= 0);
 
@@ -2924,8 +3012,7 @@ void spell_acid_blast(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_ACID_BLAST, NULL);
 }
 
-void spell_acid_rain(byte level, char_data *ch, int type,
-                     char_data *victim, obj_data *obj) {
+void spell_acid_rain(SPELL_ARGS) {
     int dam;
 
     assert(ch);
@@ -2941,10 +3028,11 @@ void spell_acid_rain(byte level, char_data *ch, int type,
 /*** drain spells ***/
 /********************/
 
-void spell_energy_drain(byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *obj) {
+void spell_energy_drain(SPELL_ARGS) {
     int dam;
 
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim && ch);
     assert(level >= 0);
 
@@ -2966,10 +3054,11 @@ void spell_energy_drain(byte level, char_data *ch, int type,
 }
 
 /*** drains hp from the victim and adds them to the caster ***/
-void spell_vampyric_touch(byte level, char_data *ch, int type,
-                          char_data *victim, obj_data *obj) {
+void spell_vampyric_touch(SPELL_ARGS) {
     int dam, hp_before, hp_after, hp_gain;
 
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim && ch);
     assert(level >= 0);
 
@@ -2994,12 +3083,12 @@ void spell_vampyric_touch(byte level, char_data *ch, int type,
 /*** poison spells ***/
 /*********************/
 
-void spell_poison(byte level, char_data *ch, int type,
-                  char_data *victim, obj_data *obj) {
-    assert(victim || obj);
+void spell_poison(SPELL_ARGS) {
+    assert(target);
     assert(level >= 0);
 
-    if (obj) { /* object */
+    if (typeid(*target)==typeid(obj_data)) { /* object */
+        obj_data* obj=(obj_data*) target;
         if ((obj->type_flag == ITEM_DRINKCON) ||
                 (obj->type_flag == ITEM_FOOD)) {
             send_to_char("You poison it!\n\r",ch);
@@ -3009,14 +3098,14 @@ void spell_poison(byte level, char_data *ch, int type,
         }
         return;
     }
-
+    assert(typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     poison_effect (level, ch, victim);
 }
 
 /*** new spell ***/
 /*** poison gas is an area affect poison spell ***/
-void spell_poison_gas(byte level, char_data *ch, int type,
-                      char_data *victim, obj_data *obj) {
+void spell_poison_gas(SPELL_ARGS) {
     assert(ch);
     assert(level >= 0);
 
@@ -3025,7 +3114,7 @@ void spell_poison_gas(byte level, char_data *ch, int type,
     act("A billowing green cloud of poison gas envelops the area!",
         TRUE, ch, 0, 0, TO_ROOM);
 
-    CHAR_IN_CHARLIST(vict, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(vict, real_roomp(ch->in_room)->people)
     if (ch!=vict && !in_group(ch,vict)) {
         if(!CanHurt(ch, vict))
             send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
@@ -3047,8 +3136,7 @@ void spell_poison_gas(byte level, char_data *ch, int type,
 /*** nature spells ***/
 /*********************/
 
-void spell_wind_storm(byte level, char_data *ch, int type,
-                      char_data *victim, obj_data *obj) {
+void spell_wind_storm(SPELL_ARGS) {
     int dam;
 
     assert(ch);
@@ -3061,8 +3149,7 @@ void spell_wind_storm(byte level, char_data *ch, int type,
                  "You feel a sudden blast of wind!");
 }
 
-void spell_geyser(byte level, char_data *ch, int type,
-                  char_data *victim, obj_data *obj) {
+void spell_geyser(SPELL_ARGS) {
     int dam;
 
     assert(ch);
@@ -3078,8 +3165,7 @@ void spell_geyser(byte level, char_data *ch, int type,
                  "You feel a blast of hot humid air!");
 }
 
-void spell_earthquake(byte level, char_data *ch, int type,
-                      char_data *victim, obj_data *obj) {
+void spell_earthquake(SPELL_ARGS) {
     int dam;
 
     assert(ch);
@@ -3095,9 +3181,10 @@ void spell_earthquake(byte level, char_data *ch, int type,
                  "You almost lose your balance as violent tremors rock you!");
 }
 
-void spell_call_lightning(byte level, char_data *ch, int type,
-                          char_data *victim, obj_data *obj) {
+void spell_call_lightning(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(victim && ch);
     assert(level >= 0);
@@ -3117,9 +3204,10 @@ void spell_call_lightning(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_CALL_LIGHTNING, NULL);
 }
 
-void spell_thorn(byte level, char_data *ch, int type,
-                 char_data *victim, obj_data *obj) {
+void spell_thorn(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(victim && ch);
     assert(level >= 0);
@@ -3136,9 +3224,10 @@ void spell_thorn(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_THORN, NULL);
 }
 
-void spell_vine(byte level, char_data *ch, int type,
-                char_data *victim, obj_data *obj) {
+void spell_vine(SPELL_ARGS) {
     int dam;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(victim && ch);
     assert(level >= 0);
@@ -3160,8 +3249,7 @@ void spell_vine(byte level, char_data *ch, int type,
     damage(ch, victim, dam, SPELL_VINE, NULL);
 }
 
-void spell_creep(byte level, char_data *ch, int type,
-                 char_data *victim, obj_data *obj) {
+void spell_creep(SPELL_ARGS) {
     int dam;
 
     assert(ch);
@@ -3181,8 +3269,7 @@ void spell_creep(byte level, char_data *ch, int type,
                  "You hear the buzzing of millions of insects nearby!");
 }
 
-void spell_control_weather(byte level, char_data *ch, int type,
-                           char_data *victim, obj_data *obj) {
+void spell_control_weather(SPELL_ARGS) {
     /* bummer! we're not set up to pass "better" or "worse" */
     /* to spell routines. the spell is defined in spells.c  */
 }
@@ -3191,106 +3278,98 @@ void spell_control_weather(byte level, char_data *ch, int type,
 /*** group spells ***/
 /********************/
 
-void spell_fly_group(byte level, char_data *ch, int type,
-                     char_data *victim, obj_data *obj) {
+void spell_fly_group(SPELL_ARGS) {
     assert(ch);
 
     if (!real_roomp(ch->in_room))
         return;
 
-    CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
-        spell_flying(level, ch, type, tch, obj);
+        spell_flying(level, ch, type, tch);
     }
     END;
 }
 
-void spell_armor_group(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_armor_group(SPELL_ARGS) {
     assert(ch);
 
     if (!real_roomp(ch->in_room))
         return;
 
-    CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
-        spell_armor (level, ch, type, tch, obj);
+        spell_armor (level, ch, type, tch);
     }
     END;
 }
 
-void spell_invis_group(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_invis_group(SPELL_ARGS) {
     assert(ch);
 
     if (!real_roomp(ch->in_room))
         return;
 
-    CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
-        spell_invisibility (level, ch, type, tch, obj);
+        spell_invisibility (level, ch, type, tch);
     }
     END;
 }
 
-void spell_dinvis_group(byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *obj) {
+void spell_dinvis_group(SPELL_ARGS) {
     assert(ch);
 
     if (!real_roomp(ch->in_room))
         return;
 
-    CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
-        spell_detect_invisibility (level, ch, type, tch, obj);
+        spell_detect_invisibility (level, ch, type, tch);
     }
     END;
 }
 
-void spell_true_seeing_group(byte level, char_data *ch, int type,
-                             char_data *victim, obj_data *obj) {
+void spell_true_seeing_group(SPELL_ARGS) {
     assert(ch);
 
     if (!real_roomp(ch->in_room))
         return;
 
-    CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
-        spell_true_seeing(level, ch, type, tch, obj);
+        spell_true_seeing(level, ch, type, tch);
     }
     END;
 }
 
-void spell_cure_light_group(byte level, char_data *ch, int type,
-                            char_data *victim, obj_data *obj) {
+void spell_cure_light_group(SPELL_ARGS) {
     assert(ch);
 
     if (!real_roomp(ch->in_room))
         return;
 
-    CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
-        spell_cure_light (level, ch, type, tch, obj);
+        spell_cure_light (level, ch, type, tch);
     }
     END;
 }
 
-void spell_waterbreath_group(byte level, char_data *ch, int type,
-                             char_data *victim, obj_data *obj) {
+void spell_waterbreath_group(SPELL_ARGS) {
     assert(ch);
 
     if (!real_roomp(ch->in_room))
         return;
 
-    CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
-        spell_water_breath (level, ch, type, tch, obj);
+        spell_water_breath (level, ch, type, tch);
     }
     END;
 }
 
-void spell_recall_group(byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *obj) {
+void spell_recall_group(SPELL_ARGS) {
     int location;
     room_data* rp = NULL;
     room_data* tp = NULL;
@@ -3313,7 +3392,7 @@ void spell_recall_group(byte level, char_data *ch, int type,
         return;
     }
 
-    CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
     if (ch!=tch && in_group(ch, tch)) {
         if(!tch->fighting) {
             act("$n disappears in a puff of smoke!",
@@ -3341,7 +3420,7 @@ void spell_recall_group(byte level, char_data *ch, int type,
 /*** breath spells ***/
 /*********************/
 
-int breath_damage (byte level, char_data *ch, obj_data *obj) {
+int breath_damage (byte level, char_data *ch) {
     int dam;
 
     dam=GET_HIT(ch);
@@ -3352,64 +3431,59 @@ int breath_damage (byte level, char_data *ch, obj_data *obj) {
     return dam;
 }
 
-void spell_fire_breath(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_fire_breath(SPELL_ARGS) {
     int dam;
 
     assert(ch);
     assert(level >= 0);
 
-    dam = breath_damage (level, ch, obj);
+    dam = breath_damage (level, ch);
 
     area_affect (level, dam, ch, SPELL_FIRE_BREATH, IMM_FIRE,
                  "Searing flames scorch everyone and everything!",
                  "You feel a blast of hot air as the temperature rises dramatically!");
 }
 
-void spell_frost_breath(byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *obj) {
+void spell_frost_breath(SPELL_ARGS) {
     int dam;
 
     assert(ch);
     assert(level >= 0);
 
-    dam = breath_damage (level, ch, obj);
+    dam = breath_damage (level, ch);
 
     area_affect (level, dam, ch, SPELL_FROST_BREATH, IMM_COLD,
                  "Numbing frost blasts everyone and everything!",
                  "You feel a blast of cold air as the temperature drops dramatically!");
 }
 
-void spell_acid_breath(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_acid_breath(SPELL_ARGS) {
     int dam;
 
     assert(ch);
     assert(level >= 0);
 
-    dam = breath_damage (level, ch, obj);
+    dam = breath_damage (level, ch);
 
     area_affect (level, dam, ch, SPELL_ACID_BREATH, IMM_ACID,
                  "Scorching acid burns everyone and everything!",
                  "You are nearly overwhelmed by the pungent stench of acid nearby!");
 }
 
-void spell_poison_gas_breath(byte level, char_data *ch, int type,
-                             char_data *victim, obj_data *obj) {
+void spell_poison_gas_breath(SPELL_ARGS) {
     assert(ch);
     assert(level >= 0);
 
-    spell_poison_gas(level, ch, type, NULL, obj);
+    spell_poison_gas(level, ch, type, NULL);
 }
 
-void spell_lightning_breath(byte level, char_data *ch, int type,
-                            char_data *victim, obj_data *obj) {
+void spell_lightning_breath(SPELL_ARGS) {
     int dam;
 
     assert(ch);
     assert(level >= 0);
 
-    dam = breath_damage (level, ch, obj);
+    dam = breath_damage (level, ch);
 
     area_affect (level, dam, ch, SPELL_LIGHTNING_BREATH, IMM_ELEC,
                  "Blinding bursts of electricity hit everyone and everything!",
@@ -3418,8 +3492,7 @@ void spell_lightning_breath(byte level, char_data *ch, int type,
 
 /************/
 
-void spell_dispel_magic(byte level, char_data *ch, int type,
-                        char_data *victim, obj_data *obj) {
+void spell_dispel_magic(SPELL_ARGS) {
     int remove[] = {
                        SPELL_ARMOR, SPELL_BLESS, SPELL_SENSE_AURA, SPELL_INVISIBLE,
                        SPELL_SANCTUARY, SPELL_STRENGTH, SPELL_SENSE_LIFE,
@@ -3432,8 +3505,10 @@ void spell_dispel_magic(byte level, char_data *ch, int type,
                        SPELL_REGEN, SPELL_STONE_FIST,
                        SPELL_HASTE, SPELL_SLOW,
                        0};
-    affected_type *af, *naf;
+    list<affected_type*>::iterator af, naf;
     int i, flag, agg;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(victim);
 
@@ -3450,21 +3525,22 @@ void spell_dispel_magic(byte level, char_data *ch, int type,
 
     flag = GET_MAX_LEVEL(victim) <= level;
 
-    for (af=victim->affected; af; af=naf) {
-        naf = af->next();
+    for (af=victim->affected.begin(); af != victim->affected.end(); af=naf) {
+        naf = af;
+        naf++;
 
         if(GET_TRUST(victim) < TRUST_LORD) {
             for(i = 0 ; remove[i] ; ++i)
-                if (af->type()==remove[i])
+                if ((*af)->type()==remove[i])
                     break;
             if(!remove[i])
                 continue;
-            if(af->type()==SPELL_SANCTUARY || af->type()==SPELL_FIRESHIELD)
+            if((*af)->type()==SPELL_SANCTUARY || (*af)->type()==SPELL_FIRESHIELD)
                 agg = TRUE;
         }
 
         if (flag || !saves_spell(victim, SAVING_SPELL, 0))
-            af->expire();
+            (*af)->expire();
     }
 
     if (IS_AFFECTED(victim, AFF_SANCTUARY)) {
@@ -3511,8 +3587,9 @@ static void ward(char_data* ch, char_data* victim,
     MakeAffect(ch, victim, type, spell, 3, leech, apply, bits, 0, APPLY_LAST);
 }
 
-void spell_ward_fire(byte level, char_data *ch, int type,
-                     char_data *victim, obj_data *obj) {
+void spell_ward_fire(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
     assert(level >= 0);
 
@@ -3525,8 +3602,9 @@ void spell_ward_fire(byte level, char_data *ch, int type,
     act("$n is protected by a fire ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_ward_cold(byte level, char_data *ch, int type,
-                     char_data *victim, obj_data *obj) {
+void spell_ward_cold(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
     assert(level >= 0);
 
@@ -3539,8 +3617,9 @@ void spell_ward_cold(byte level, char_data *ch, int type,
     act("$n is protected by a cold ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_ward_elec(byte level, char_data *ch, int type,
-                     char_data *victim, obj_data *obj) {
+void spell_ward_elec(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
     assert(level >= 0);
 
@@ -3553,8 +3632,9 @@ void spell_ward_elec(byte level, char_data *ch, int type,
     act("$n is protected by an electric ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_ward_energy(byte level, char_data *ch, int type,
-                       char_data *victim, obj_data *obj) {
+void spell_ward_energy(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
     assert(level >= 0);
 
@@ -3567,8 +3647,9 @@ void spell_ward_energy(byte level, char_data *ch, int type,
     act("$n is protected by an energy ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_ward_acid(byte level, char_data *ch, int type,
-                     char_data *victim, obj_data *obj) {
+void spell_ward_acid(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     assert(victim);
     assert(level >= 0);
 
@@ -3581,9 +3662,10 @@ void spell_ward_acid(byte level, char_data *ch, int type,
     act("$n is protected by an acid ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_stone_fist(byte level, char_data *ch, int type,
-                      char_data *victim, obj_data *obj) {
+void spell_stone_fist(SPELL_ARGS) {
     int mod_amt =0;
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
 
     assert(victim);
     assert(level >= 0);
@@ -3610,8 +3692,9 @@ void spell_stone_fist(byte level, char_data *ch, int type,
     act("$n's fists become lethally hard and stone like.",TRUE,victim,0,0,TO_ROOM);
 }
 
-void spell_haste(byte level, char_data *ch, int type,
-                 char_data *victim, obj_data *obj) {
+void spell_haste(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     if(affected_by_spell(victim, SPELL_HASTE))
         return;
 
@@ -3624,8 +3707,9 @@ void spell_haste(byte level, char_data *ch, int type,
         TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_slow(byte level, char_data *ch, int type,
-                char_data *victim, obj_data *obj) {
+void spell_slow(SPELL_ARGS) {
+    assert(target && typeid(*target)==typeid(char_data));
+    char_data* victim = (char_data*) target;
     if(affected_by_spell(victim, SPELL_SLOW))
         return;
 

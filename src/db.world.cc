@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.64 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:17 $
+*  $Revision: 1.65.2.2 $
  */
 
 #include "system.h"
@@ -35,9 +35,9 @@
 
 int top_of_world = 0;                 /* ref to the top element of world */
 #if HASH
-struct hash_header	room_db;
+hash_header	room_db;
 #else
-struct room_data        *room_db[WORLD_SIZE];
+room_data        *room_db[WORLD_SIZE];
 #endif
 
 vector<zone_data, collectable>	zone_table;
@@ -53,9 +53,16 @@ struct zone_flag {
     FLAGS	add_flags;	// flags to add
     FLAGS	del_flags;	// flags to remove
     word	zone;		// zone to operate
-}
-;
+};
 void zone_room_flags(int rnum, room_data *rp, void *data);
+
+
+room_data*      FindRoom(GAMEDATA id) {
+    game_data* temp = game_data::FindGame(id);
+    if (temp && typeid(*temp)==typeid(room_data))
+        return (room_data*) temp;
+    return NULL;
+}
 
 void cleanout_room(room_data *rp) {
     int	i;
@@ -785,7 +792,7 @@ void Zwrite (FILE *fp, char cmd, int tf, int arg1, int arg2, int arg3,
 void RecZwriteObj(FILE *fp, obj_data *o) {
     if (ITEM_TYPE(o) == ITEM_CONTAINER) {
 
-        OBJ_IN_OBJLIST(obj, o->contains)
+        OBJ_IN_GDLIST(obj, o->contains)
         Zwrite(fp, 'P', 1,
                ObjVnum(obj),
                obj_index[obj->item_number].number,
@@ -811,6 +818,9 @@ FILE *MakeZoneFile( char_data *c) {
 void init_world(void) {
 #if HASH
     init_hash_table(&room_db, sizeof(int), 2047);
+#else
+    for (int i=0;i<WORLD_SIZE;i++)
+         room_db[i]=NULL;
 #endif
 }
 
@@ -948,6 +958,7 @@ void purge_rooms(void) {
                     print_log("Bad stuff happening with room contents in purge_rooms");
                     rp->contents.pop_back();
                 }
+            affect_remove_all(rp);
 
             rp->kill();
 

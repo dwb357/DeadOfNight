@@ -4,16 +4,18 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.12 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:21 $
+*  $Revision: 1.13.10.2 $
 */
 
 #include "structs.h"
 
 #define MAKE_SPELL(name) \
-void spell_##name(byte level, struct char_data* ch, int type, \
-		  struct char_data* vict, struct obj_data* obj);
+void spell_##name(byte level, char_data* ch, int type, \
+		  game_data* target);
+#define SPELL_ARGS byte level, char_data* ch, int type, \
+		  game_data* target
 
 MAKE_SPELL(acid_blast)
 MAKE_SPELL(acid_breath)
@@ -145,11 +147,11 @@ MAKE_SPELL(wind_storm)
 MAKE_SPELL(windwalk)
 MAKE_SPELL(word_of_recall)
 
-void cast_minor_track(byte level, struct char_data *ch, char *arg, int type,
-                      struct char_data *tar_ch, struct obj_data *tar_obj);
-void cast_major_track(byte level, struct char_data *ch, char *arg, int type,
-                      struct char_data *tar_ch, struct obj_data *tar_obj);
-void spell_track(byte level, struct char_data *ch, int type,
-                 struct char_data *victim, int major);
+void cast_minor_track(byte level, char_data *ch, char *arg, int type,
+                      char_data *tar_ch, obj_data *tar_obj);
+void cast_major_track(byte level, char_data *ch, char *arg, int type,
+                      char_data *tar_ch, obj_data *tar_obj);
+void spell_track(byte level, char_data *ch, int type,
+                 char_data *victim, int major);
 
 #endif

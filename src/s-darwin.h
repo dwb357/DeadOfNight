@@ -2,8 +2,8 @@
  * Copr. 1994-7 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/21 16:21:34 $
-*  $Revision: 1.3 $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.4.4.1 $
  */
 
 //
@@ -33,6 +33,7 @@
 #define HAVE_srand		1
 #define HAVE_getdtablesize	1
 #undef HAVE_sbrk		1
+#undef HAVE_end			1
 
 //
 // define existence of some fields

@@ -1,9 +1,9 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.7 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:21 $
+*  $Revision: 1.8.2.2 $
  */
 
 #include "system.h"
@@ -22,11 +22,9 @@
 #include "eng_procs.h"
 #include "multiclass.h"
 
-typedef  void (*spell_proc)(byte level, struct char_data *ch,
-                            int type, struct char_data *tar_ch,
-                            struct obj_data *tar_obj);
-typedef int  (*logic_proc)(struct char_data *ch, struct char_data *vict);
-typedef void (*pre_call_proc)(struct char_data *ch, struct char_data *vict);
+typedef  void (*spell_proc)(SPELL_ARGS);
+typedef int  (*logic_proc)(char_data *ch, char_data *vict);
+typedef void (*pre_call_proc)(char_data *ch, char_data *vict);
 
 class GlueSpell_t : public spell_info {
 public:
@@ -47,13 +45,11 @@ public:
         mPreCall = iPreCall;
     }
 
-    void spell(byte level, char_data *ch,
-               int type, char_data *tar_ch,
-               obj_data *tar_obj) {
+    void spell(SPELL_ARGS) {
         if(mSpell)
-            (*mSpell)(level, ch, type, tar_ch, tar_obj);
+            (*mSpell)(level, ch, type, target);
         else
-            spell_info::spell(level, ch, type, tar_ch, tar_obj);
+            spell_info::spell(level, ch, type, target);
     }
 
     int logic(char_data *ch, char_data *vict) {

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:44 $
-*  $Revision: 1.71 $
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:24 $
+*  $Revision: 1.72.2.1 $
  ************************************************************************* */
 
 #include "system.h"
@@ -228,7 +228,7 @@ int RawMove(char_data *ch, int dir) {
                 has_boat = FALSE;
                 /* See if char is carrying a boat */
 
-                OBJ_IN_OBJLIST(obj, ch->carrying)
+                OBJ_IN_GDLIST(obj, ch->carrying)
                 if (obj->type_flag == ITEM_BOAT)
                     has_boat = TRUE;
                 END;
@@ -287,14 +287,6 @@ int RawMove(char_data *ch, int dir) {
     } else if(IS_AFFECTED(ch, AFF_FREEACTION))
         need_movement = 0;
 
-    if(IsRacialEnviro(ch,from_here,to_here,SECT_HILLS)    ||
-            IsRacialEnviro(ch,from_here,to_here,SECT_MOUNTAIN) ||
-            IsRacialEnviro(ch,from_here,to_here,SECT_FOREST)) {
-        need_movement/=2; /* some races move better in their innate enviro */
-        if (number(1, 10) > 7)
-            send_to_char("You take a deep breath and revel in your native surroundings.\n\r", ch);
-    }
-
     if (IS_SET(ch->mob_act, ACT_LIQUID))
         need_movement*=15; /* very expensive to move in this form */
 
@@ -317,6 +309,23 @@ int RawMove(char_data *ch, int dir) {
         } else {
             use_move(ch, need_movement);
         }
+    }
+
+    // if they're sneaking and hiding, see if they were successful
+    if(IS_AFFECTED(ch, AFF_SNEAK) && IS_AFFECTED(ch, AFF_HIDE))
+    {
+	if(IS_PC(ch)		// mobs always succeed
+	   && !IS_IMMORTAL(ch)	// immortals always succeed
+	   && (number(1, 101) > ch->skills[SKILL_SNEAK].learned))
+	    unhide(ch);
+    }
+
+    if(IsRacialEnviro(ch,from_here,to_here,SECT_HILLS)    ||
+            IsRacialEnviro(ch,from_here,to_here,SECT_MOUNTAIN) ||
+            IsRacialEnviro(ch,from_here,to_here,SECT_FOREST)) {
+        need_movement/=2; /* some races move better in their innate enviro */
+        if (number(1, 10) > 7)
+            send_to_char("You take a deep breath and revel in your native surroundings.\n\r", ch);
     }
 
     /*
@@ -408,7 +417,6 @@ void MoveGroup(char_data *ch, int dir) {
                     GET_POS(dude) >= POSITION_STANDING &&
                     !dude->fighting &&
                     !IS_SET(dude->mob_act, ACT_TRAILING)) {
-                hide_test(dude, 0);
                 act("You follow $N.", FALSE, dude, 0, ch, TO_CHAR);
 
                 if (!dude->followers.empty()) {
@@ -499,7 +507,7 @@ void liquid_move(char_data *ch, int was_in, int dir) {
     else
         flag=FALSE;
 
-    CHAR_IN_CHARLIST(tmp_ch, real_roomp(was_in)->people)
+    CHAR_IN_GDLIST(tmp_ch, real_roomp(was_in)->people)
     if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
         if (flag)
             print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
@@ -515,7 +523,7 @@ void liquid_move(char_data *ch, int was_in, int dir) {
     }
     END;
 
-    CHAR_IN_CHARLIST(tmp_ch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
     if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
         if (flag)
             print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
@@ -562,7 +570,7 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total) {
                  capitalize(ch->short_descr.data()), dirs[dir]);
     }
 
-    CHAR_IN_CHARLIST(tmp_ch, real_roomp(was_in)->people)
+    CHAR_IN_GDLIST(tmp_ch, real_roomp(was_in)->people)
     if (ch!=tmp_ch && AWAKE(tmp_ch) &&
             (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
             (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
@@ -592,7 +600,7 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total) {
                  capitalize(ch->short_descr.data()), dir_from[dir]);
     }
 
-    CHAR_IN_CHARLIST(tmp_ch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
     if (ch!=tmp_ch && AWAKE(tmp_ch) &&
             (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
             (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
@@ -912,7 +920,7 @@ void do_close(COMMAND_ARGS) {
 int has_key(char_data *ch, int key) {
     obj_data* obj;
 
-    OBJ_IN_OBJLIST(obj, ch->carrying)
+    OBJ_IN_GDLIST(obj, ch->carrying)
     if(ObjVnum(obj) == key)
         return 1;
     END;

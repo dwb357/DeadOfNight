@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:15 $
-*  $Revision: 1.84 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:15 $
+*  $Revision: 1.85.2.2 $
 ************************************************************************* */
 
 #include "system.h"
@@ -391,7 +391,7 @@ void do_afk(COMMAND_ARGS) {
         strncpy(message, "$n returns to the keyboard.", sizeof(message));
     }
 
-    CHAR_IN_CHARLIST(v, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
     if(ch == v)
         continue;
     else if(!is_stealthy(v, ch))
@@ -500,7 +500,7 @@ void do_report(COMMAND_ARGS) {
 void do_commands(COMMAND_ARGS) {
     string_block sb;
     int no;
-    struct command_info* c;
+    command_info* c;
 
     if (IS_NPC(ch))
         return;
@@ -785,14 +785,14 @@ void do_quaff(COMMAND_ARGS) {
 
     for (i=1; i<4; i++)
         if (temp->value[i] >= 1) {
-            struct spell_info* spell;
+            spell_info* spell;
             if(!(spell = spell_by_number(temp->value[i]))) {
                 print_log("Illegal Potion Spell: %ld on %s",
                           temp->value[i], OBJ_NAME(temp));
             } else if(!IS_SET(temp->extra_flags, ITEM_MAGIC) ||
                       !check_nomagic(ch)) {
                 spell->cast(temp->value[0], ch,
-                            "", SPELL_TYPE_POTION, ch, temp);
+                            "", SPELL_TYPE_POTION, ch);
             }
         }
 
@@ -805,14 +805,13 @@ void do_quaff(COMMAND_ARGS) {
 
 void do_recite(COMMAND_ARGS) {
     char buf[MAX_INPUT_LENGTH];
-    obj_data *scroll, *obj;
-    char_data *victim;
+    obj_data *scroll;
+    game_data *target;
     int i, bits, equipped;
-    struct spell_info* spell;
+    spell_info* spell;
 
     equipped = FALSE;
-    obj = 0;
-    victim = 0;
+    target = 0;
 
     if (!ch->skills)
         return;
@@ -868,7 +867,7 @@ void do_recite(COMMAND_ARGS) {
             bits &= spell->targets;
     }
 
-    if(!spell_target(ch, bits, argument, &victim, &obj))
+    if(!spell_target(ch, bits, argument, &target))
         return;
 
     act("$n recites $p.", TRUE, ch, scroll, 0, TO_ROOM);
@@ -877,13 +876,13 @@ void do_recite(COMMAND_ARGS) {
     if(!check_nomagic(ch)) {
         for (i=1; i<4; i++)
             if (scroll->value[i] >= 1) {
-                struct spell_info* spell;
+                spell_info* spell;
                 if((spell = spell_by_number(scroll->value[i]))) {
                     if(IS_SET(spell->targets, TAR_VIOLENT) &&
                             check_peaceful(ch, "Impolite magic is banned here.\n\r"))
                         continue;
                     spell->cast((byte) scroll->value[0],
-                                ch, "", SPELL_TYPE_SCROLL, victim, obj);
+                                ch, "", SPELL_TYPE_SCROLL, target);
                 }
             }
     }
@@ -895,9 +894,9 @@ void do_recite(COMMAND_ARGS) {
 
 void do_use(COMMAND_ARGS) {
     char buf[MAX_INPUT_LENGTH];
-    char_data *tmp_char;
-    obj_data *tmp_object, *stick;
-    struct spell_info* spell;
+    game_data* tmp_target;
+    obj_data* stick;
+    spell_info* spell;
 
     argument = one_argument(argument,buf);
 
@@ -935,7 +934,7 @@ void do_use(COMMAND_ARGS) {
             return;
 
         spell->cast((byte) stick->value[0],
-                    ch, "", SPELL_TYPE_STAFF, 0, 0);
+                    ch, "", SPELL_TYPE_STAFF, 0);
 
         stick->value[2]--;
     } else if (stick->type_flag == ITEM_WAND) {
@@ -945,16 +944,16 @@ void do_use(COMMAND_ARGS) {
         }
 
         if(!spell_target(ch, spell->targets, argument,
-                         &tmp_char, &tmp_object))
+                         &tmp_target))
             return;
 
-        if (tmp_char) {
-            act("$n points $p at $N.", TRUE, ch, stick, tmp_char, TO_ROOM);
-            act("You point $p at $N.",FALSE,ch, stick, tmp_char, TO_CHAR);
-            act("$n points $p at you.",TRUE, ch, stick, tmp_char, TO_VICT);
-        } else if(tmp_object) {
-            act("$n points $p at $P.", TRUE, ch, stick, tmp_object, TO_ROOM);
-            act("You point $p at $P.",FALSE,ch, stick, tmp_object, TO_CHAR);
+        if (typeid(*tmp_target)==typeid(char_data)) {
+            act("$n points $p at $N.", TRUE, ch, stick, tmp_target, TO_ROOM);
+            act("You point $p at $N.",FALSE,ch, stick, tmp_target, TO_CHAR);
+            act("$n points $p at you.",TRUE, ch, stick, tmp_target, TO_VICT);
+        } else if(typeid(*tmp_target)==typeid(obj_data)) {
+            act("$n points $p at $P.", TRUE, ch, stick, tmp_target, TO_ROOM);
+            act("You point $p at $P.",FALSE,ch, stick, tmp_target, TO_CHAR);
         }
 
         if (IS_SET(spell->targets, TAR_VIOLENT) &&
@@ -974,7 +973,7 @@ void do_use(COMMAND_ARGS) {
 
         spell->cast((byte) stick->value[0],
                     ch, argument, SPELL_TYPE_WAND,
-                    tmp_char, tmp_object);
+                    tmp_target);
     } else
         send_to_char("Use is normally only for wand's and staff's.\n\r", ch);
 }

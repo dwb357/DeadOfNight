@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.33 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:18 $
+*  $Revision: 1.34.2.1 $
  */
 
 #include "system.h"
@@ -226,7 +226,7 @@ void do_events(COMMAND_ARGS) {
 
         sb.page_string(ch);
     } else if(is_abbrev(type, "mob")) {
-        struct char_data*	mob;
+        char_data*	mob;
 
         if((mob = get_char_vis(ch, mask)) == NULL) {
             send_to_char("can't find 'em\n\r", ch);

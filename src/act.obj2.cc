@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:15 $
-*  $Revision: 1.62 $
+*  $Date: 2002/06/07 22:01:48 $
+*  $Revision: 1.63.2.3 $
 ************************************************************************* */
 
 #include "system.h"
@@ -248,7 +248,7 @@ void do_eat(COMMAND_ARGS) {
                           temp->affected[j].modifier, OBJ_NAME(temp));
             } else {
                 /* hit 'em with the spell */
-                spell->cast(6, ch, "", SPELL_TYPE_POTION, ch, 0);
+                spell->cast(6, ch, "", SPELL_TYPE_POTION, ch);
             }
         }
 
@@ -909,7 +909,7 @@ void do_wear(COMMAND_ARGS) {
     if (!*arg1)
         send_to_char("Wear what?\n\r", ch);
     else if (!strcmp(arg1,"all")) {
-        OBJ_IN_OBJLIST(obj_object, ch->carrying)
+        OBJ_IN_GDLIST(obj_object, ch->carrying)
         keyword = -2;
 
         if (CAN_WEAR(obj_object,ITEM_WEAR_FINGER))

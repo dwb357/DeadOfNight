@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:15 $
-*  $Revision: 1.50 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:15 $
+*  $Revision: 1.51.2.1 $
 */
 
 #include "system.h"
@@ -33,13 +33,6 @@
 #include "hero.h"
 #define MAX_NAME_LEN	20
 
-typedef struct Variable	Variable;
-
-typedef int	(*VariableProc)(struct char_data* ch,
-                            struct char_data* vict,
-                            Variable* var,
-                            const char* arg);
-
 enum VariableType
 {
     vtString,
@@ -49,6 +42,14 @@ enum VariableType
     vtFlag,
     vtByte
 }			type;
+
+struct Variable;
+
+typedef int	(*VariableProc)(char_data* ch,
+                            char_data* vict,
+                            Variable* var,
+                            const char* arg);
+
 
 struct Variable {
     char*		name;
@@ -62,28 +63,29 @@ struct Variable {
     dword		min, max;
 };
 
-static int var_name(struct char_data* ch,
-                    struct char_data* vict,
+
+static int var_name(char_data* ch,
+                    char_data* vict,
                     Variable* var, const char* arg);
-static int var_invis(struct char_data* ch,
-                     struct char_data* vict,
+static int var_invis(char_data* ch,
+                     char_data* vict,
                      Variable* var, const char* arg);
-static int var_trust(struct char_data* ch,
-                     struct char_data* vict,
+static int var_trust(char_data* ch,
+                     char_data* vict,
                      Variable* var, const char* arg);
-static int var_flee(struct char_data* ch,
-                    struct char_data* vict,
+static int var_flee(char_data* ch,
+                    char_data* vict,
                     Variable* var, const char* arg);
-static int var_home(struct char_data* ch,
-                    struct char_data* vict,
+static int var_home(char_data* ch,
+                    char_data* vict,
                     Variable* var, const char* arg);
-static int var_legend(struct char_data* ch,
-                      struct char_data* vict,
+static int var_legend(char_data* ch,
+                      char_data* vict,
                       Variable* var, const char* arg);
 
 #define	OFFSET_OF(field, type)	((long) &((type*) 0)->field)
 #define	ADDR_OF(ptr, off, type)	((type) ((long) (ptr) + off))
-#define CHAROFF(field)		OFFSET_OF(field, struct char_data)
+#define CHAROFF(field)		OFFSET_OF(field, char_data)
 
 Variable Variables[] =
     {
@@ -219,8 +221,8 @@ static Variable* find_variable(const char* name) {
     return NULL;
 }
 
-static void set_variable(struct char_data* ch,
-                         struct char_data* vict,
+static void set_variable(char_data* ch,
+                         char_data* vict,
                          Variable* var, const char* arg) {
     if(var->proc && (var->proc)(ch, vict, var, arg))
         return;
@@ -326,8 +328,8 @@ static void set_variable(struct char_data* ch,
     }
 }
 
-static int show_variable(struct char_data* ch,
-                         struct char_data* vict,
+static int show_variable(char_data* ch,
+                         char_data* vict,
                          Variable* var) {
     int		len = 0;
 
@@ -373,7 +375,7 @@ static int show_variable(struct char_data* ch,
     return len;
 }
 
-static void show_variables(struct char_data* ch) {
+static void show_variables(char_data* ch) {
     Variable*	var;
 
     for(var = Variables ; var->name ; var++) {
@@ -384,8 +386,8 @@ static void show_variables(struct char_data* ch) {
     }
 }
 
-static void show_all_variables(struct char_data* ch,
-                               struct char_data* vict) {
+static void show_all_variables(char_data* ch,
+                               char_data* vict) {
     Variable*	var;
     int width = 0;
 
@@ -408,7 +410,7 @@ static void show_all_variables(struct char_data* ch,
         send_to_char("\n\r", ch);
 }
 
-static void set_usage(struct char_data* ch, int cmd) {
+static void set_usage(char_data* ch, int cmd) {
     if(cmd == 194)
         send_to_char("usage: oset <char> <variable> [<value>]\n\r", ch);
     else
@@ -421,7 +423,7 @@ static void set_usage(struct char_data* ch, int cmd) {
 void do_mortal_set(COMMAND_ARGS) {
     char		name[256];
     Variable*		var;
-    struct char_data*	vict;
+    char_data*	vict;
 
     if(cmd == 194) {
         argument = one_argument(argument, name);
@@ -466,8 +468,8 @@ void do_mortal_set(COMMAND_ARGS) {
     }
 }
 
-static int var_name(struct char_data* ch,
-                    struct char_data* vict,
+static int var_name(char_data* ch,
+                    char_data* vict,
                     Variable* var, const char* arg) {
     char*	repl;
     char	buf[256];
@@ -524,8 +526,8 @@ static int var_name(struct char_data* ch,
     return 1;
 }
 
-static int var_invis(struct char_data* ch,
-                     struct char_data* vict,
+static int var_invis(char_data* ch,
+                     char_data* vict,
                      Variable* var, const char* arg) {
     int		invis = 0;
 
@@ -542,8 +544,8 @@ static int var_invis(struct char_data* ch,
     return 1;
 }
 
-static int var_trust(struct char_data* ch,
-                     struct char_data* vict,
+static int var_trust(char_data* ch,
+                     char_data* vict,
                      Variable* var, const char* arg) {
     int		trust = atoi(arg);
 
@@ -560,8 +562,8 @@ static int var_trust(struct char_data* ch,
     return 1;
 }
 
-static int var_home(struct char_data* ch,
-                    struct char_data* vict,
+static int var_home(char_data* ch,
+                    char_data* vict,
                     Variable* var, const char* arg) {
     int home = strcmp(".", arg) ? atoi(arg) : ch->in_room;
 
@@ -573,8 +575,8 @@ static int var_home(struct char_data* ch,
     return 1;
 }
 
-static int var_flee(struct char_data* ch,
-                    struct char_data* vict,
+static int var_flee(char_data* ch,
+                    char_data* vict,
                     Variable* var, const char* arg) {
     int         flee = atoi(arg);
     int         hp = GET_MAX_HIT(vict) / 3;
@@ -591,8 +593,8 @@ static int var_flee(struct char_data* ch,
     return 1;
 }
 
-static int var_legend(struct char_data* ch,
-                      struct char_data* vict,
+static int var_legend(char_data* ch,
+                      char_data* vict,
                       Variable* var, const char* arg) {
     dword*	ptr = ADDR_OF(vict, var->offset, dword*);
 

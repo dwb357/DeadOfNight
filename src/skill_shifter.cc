@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.66 $
+*  $Date: 2002/06/07 22:01:49 $
+*  $Revision: 1.67.2.3 $
 */
 #include "system.h"
 
@@ -547,10 +547,11 @@ public:
                     APPLY_NONE, 0, 0, APPLY_LAST) {}
 
     void expire(void) {
-        char_data*	h = holder();
+        char_data*	h = dynamic_cast<char_data*>(holder());
 
         delete this;
-        do_return(h, "", 0);
+        if (h) 
+            do_return(h, "", 0);
     }
 };
 

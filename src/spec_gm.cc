@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
  *  $Author: smith $
- *  $Date: 2002/01/18 15:54:51 $
- *  $Revision: 1.42 $
+ *  $Date: 2002/05/24 14:58:21 $
+ *  $Revision: 1.43.2.1 $
  */
 
 #include "system.h"
@@ -31,15 +31,15 @@
 #include "sblock.h"
 #include "skill_sorter.h"
 
-void ShowPracs(struct char_data* ch, int max, int clss);
-void PracSpell(struct char_data* ch, int max, int clss, char* arg);
-int GainLevel(struct char_data *ch, int clss, struct char_data* mast);
+void ShowPracs(char_data* ch, int max, int clss);
+void PracSpell(char_data* ch, int max, int clss, char* arg);
+int GainLevel(char_data *ch, int clss, char_data* mast);
 
 /*************************/
 /*** Guildmaster procs ***/
 /*************************/
 
-int GuildMaster(struct char_data* mast, struct char_data* ch,
+int GuildMaster(char_data* mast, char_data* ch,
                 OccurType type, int cmd, char* arg, int clss,
                 int fight[][MAX_SET_SIZE], int peace[][MAX_SET_SIZE]) {
     switch(type) {
@@ -105,7 +105,7 @@ int GuildMaster(struct char_data* mast, struct char_data* ch,
     return FALSE;
 }
 
-int GainLevel(struct char_data *ch, int clss, struct char_data* mast) {
+int GainLevel(char_data *ch, int clss, char_data* mast) {
     if (IS_NPC(ch)) {
         send_to_char(
             "Perhaps you should return to your original form first.\n\r", ch);
@@ -143,7 +143,7 @@ int GainLevel(struct char_data *ch, int clss, struct char_data* mast) {
     return TRUE;
 }
 
-void ShowPracs(struct char_data* ch, int max, int clss) {
+void ShowPracs(char_data* ch, int max, int clss) {
     int level = GET_LEVEL(ch, clss);
 
     if(level < max)
@@ -172,8 +172,8 @@ void ShowPracs(struct char_data* ch, int max, int clss) {
     }
 }
 
-void PracSpell(struct char_data* ch, int max, int clss, char* arg) {
-    struct spell_info* spell;
+void PracSpell(char_data* ch, int max, int clss, char* arg) {
+    spell_info* spell;
     int percent, number;
 
     if(IS_NPC(ch)) {
@@ -221,7 +221,7 @@ void PracSpell(struct char_data* ch, int max, int clss, char* arg) {
 
 /*** smart procs for guildmasters ***/
 
-int mage_guildmasters(struct char_data *targ, struct char_data *ch,
+int mage_guildmasters(char_data *targ, char_data *ch,
                       OccurType type, int cmd, const void *arg,
                       SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -244,7 +244,7 @@ int mage_guildmasters(struct char_data *targ, struct char_data *ch,
                        MAGE_LEVEL_IND, fight, peace);
 }
 
-int cleric_guildmasters(struct char_data *targ, struct char_data *ch,
+int cleric_guildmasters(char_data *targ, char_data *ch,
                         OccurType type, int cmd, const void *arg,
                         SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -267,7 +267,7 @@ int cleric_guildmasters(struct char_data *targ, struct char_data *ch,
                        CLERIC_LEVEL_IND, fight, peace);
 }
 
-int thief_guildmasters (struct char_data *targ, struct char_data *ch,
+int thief_guildmasters (char_data *targ, char_data *ch,
                         OccurType type, int cmd, const void *arg,
                         SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -284,7 +284,7 @@ int thief_guildmasters (struct char_data *targ, struct char_data *ch,
                        THIEF_LEVEL_IND, fight, peace);
 }
 
-int warrior_guildmasters (struct char_data *targ, struct char_data *ch,
+int warrior_guildmasters (char_data *targ, char_data *ch,
                           OccurType type, int cmd, const void *arg,
                           SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -300,7 +300,7 @@ int warrior_guildmasters (struct char_data *targ, struct char_data *ch,
                        WARRIOR_LEVEL_IND, fight, peace);
 }
 
-int paladin_guildmasters(struct char_data *targ, struct char_data *ch,
+int paladin_guildmasters(char_data *targ, char_data *ch,
                          OccurType type, int cmd, const void *arg,
                          SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -319,7 +319,7 @@ int paladin_guildmasters(struct char_data *targ, struct char_data *ch,
                        PALADIN_LEVEL_IND, fight, peace);
 }
 
-int druid_guildmasters (struct char_data *targ, struct char_data *ch,
+int druid_guildmasters (char_data *targ, char_data *ch,
                         OccurType type, int cmd, const void *arg,
                         SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -338,7 +338,7 @@ int druid_guildmasters (struct char_data *targ, struct char_data *ch,
                        DRUID_LEVEL_IND, fight, peace);
 }
 
-int psi_guildmasters (struct char_data *targ, struct char_data *ch,
+int psi_guildmasters (char_data *targ, char_data *ch,
                       OccurType type, int cmd, const void *arg,
                       SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -356,7 +356,7 @@ int psi_guildmasters (struct char_data *targ, struct char_data *ch,
                        PSI_LEVEL_IND, fight, peace);
 }
 
-int ranger_guildmasters (struct char_data *targ, struct char_data *ch,
+int ranger_guildmasters (char_data *targ, char_data *ch,
                          OccurType type, int cmd, const void *arg,
                          SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -372,14 +372,14 @@ int ranger_guildmasters (struct char_data *targ, struct char_data *ch,
                        RANGER_LEVEL_IND, fight, peace);
 }
 
-int shifter_guildmasters (struct char_data *targ, struct char_data *ch,
+int shifter_guildmasters (char_data *targ, char_data *ch,
                           OccurType type, int cmd, const void *arg,
                           SpecialProc *sp) {
     return GuildMaster(targ, ch, type, cmd, (char *) arg,
                        SHIFTER_LEVEL_IND, NULL, NULL);
 }
 
-int bard_guildmasters (struct char_data *targ, struct char_data *ch,
+int bard_guildmasters (char_data *targ, char_data *ch,
                        OccurType type, int cmd, const void *arg,
                        SpecialProc *sp) {
     return GuildMaster(targ, ch, type, cmd, (char *) arg,

@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.93 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:16 $
+*  $Revision: 1.94.2.1 $
  */
 
 #include "system.h"
@@ -22,7 +22,7 @@
 #include "whod.h"
 
 /* forward declarations */
-extern struct command_info cmd_list[];
+extern command_info cmd_list[];
 static parse_table* parse_commands;
 
 
@@ -31,7 +31,7 @@ void kill_command_pointers(void) {
 }
 
 void assign_command_pointers(void) {
-    struct command_info*	ptr;
+    command_info*	ptr;
 
     parse_commands = MakeParseTable(command_hash(0), command_hash);
 
@@ -39,8 +39,8 @@ void assign_command_pointers(void) {
         AddParseEntry(parse_commands, ptr->name, (void*) ptr);
 }
 
-struct command_info* lookup_command(const char* command, int exact) {
-    return (struct command_info*) FindParseEntry(parse_commands, command, exact);
+command_info* lookup_command(const char* command, int exact) {
+    return (command_info*) FindParseEntry(parse_commands, command, exact);
 }
 
 int command_hash(char data) {
@@ -69,7 +69,7 @@ int command_hash(char data) {
     }
 }
 
-struct command_info cmd_list[] = {
+command_info cmd_list[] = {
                                      { "north", 1, WHILE_STANDING | whMounted | whBusy, do_move, 0, 0
                                      },
                                      { "east", 2, WHILE_STANDING | whMounted | whBusy, do_move, 0, 0 },

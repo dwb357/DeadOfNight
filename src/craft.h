@@ -4,9 +4,9 @@
 /*
  * Copr. 1997-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.12 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:17 $
+*  $Revision: 1.13.4.2 $
  */
 
 #include "db.h"
@@ -39,16 +39,16 @@ public:
     }
 
 protected:
-    CHARACTER		m_player;
+    GAMEDATA		m_player;
     craft_stage*	m_stage;
 };
 
 void start_craft(craft_event*	event,
-                 struct char_data* ch,
+                 char_data* ch,
                  craft_stage* stage,
                  void (*proc)(craft_event* event, int success),
                  void* extra);
-void abort_craft(struct char_data* ch);
+void abort_craft(char_data* ch);
 
 // things that can be created with the "craft" command
 struct craft_types_t {

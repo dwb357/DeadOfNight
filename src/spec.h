@@ -9,8 +9,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:51 $
-*  $Revision: 1.52 $
+*  $Date: 2002/05/24 14:58:20 $
+*  $Revision: 1.53.2.1 $
 */
 
 /*  structures */
@@ -23,173 +23,173 @@ struct memory {
 };
 
 char* how_good(int percent);
-int affect_status(struct memory *mem, struct char_data* ch,
-                  struct char_data* t, int aff_status);
-int GuildMaster(struct char_data* ch, int cmd, char* arg,
-                int clss, struct char_data* mast);
+int affect_status(memory *mem, char_data* ch,
+                  char_data* t, int aff_status);
+int GuildMaster(char_data* ch, int cmd, char* arg,
+                int clss, char_data* mast);
 
 /* mob special procs */
-int banana(struct char_data* targ, struct char_data *ch,
+int banana(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int blocker(struct char_data* targ, struct char_data *ch,
+int blocker(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int liquid_proc(struct char_data* targ, struct char_data *ch,
+int liquid_proc(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int cocoon_proc(struct char_data* targ, struct char_data *ch,
+int cocoon_proc(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int bounty_hunter(struct char_data* targ, struct char_data *ch,
+int bounty_hunter(char_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int fire_elemental(struct char_data* targ, struct char_data *ch,
+int fire_elemental(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int water_elemental(struct char_data* targ, struct char_data *ch,
+int water_elemental(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int earth_elemental(struct char_data* targ, struct char_data *ch,
+int earth_elemental(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int air_elemental(struct char_data* targ, struct char_data *ch,
+int air_elemental(char_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int cityguard(struct char_data* targ, struct char_data *ch,
+int cityguard(char_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int SultanGuard(struct char_data* targ, struct char_data *ch,
+int SultanGuard(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int NewThalosMayor(struct char_data* targ, struct char_data *ch,
+int NewThalosMayor(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int MordGuard(struct char_data* targ, struct char_data *ch,
+int MordGuard(char_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int StatTeller(struct char_data* targ, struct char_data *ch,
+int StatTeller(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int ThrowerMob(struct char_data* targ, struct char_data *ch,
+int ThrowerMob(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int temple_labrynth_liar(struct char_data* targ, struct char_data *ch,
+int temple_labrynth_liar(char_data* targ, char_data *ch,
                          OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int temple_labrynth_sentry(struct char_data* targ, struct char_data *ch,
+int temple_labrynth_sentry(char_data* targ, char_data *ch,
                            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int NudgeNudge(struct char_data* targ, struct char_data *ch,
+int NudgeNudge(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int RustMonster(struct char_data* targ, struct char_data *ch,
+int RustMonster(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int tormentor(struct char_data* targ, struct char_data *ch,
+int tormentor(char_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int receptionist(struct char_data* targ, struct char_data *ch,
+int receptionist(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int fido(struct char_data* targ, struct char_data *ch,
+int fido(char_data* targ, char_data *ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int janitor(struct char_data* targ, struct char_data *ch,
+int janitor(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int mayor(struct char_data* targ, struct char_data *ch,
+int mayor(char_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int snake(struct char_data* targ, struct char_data *ch,
+int snake(char_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int constrictor_snake( struct char_data* targ, struct char_data *ch,
+int constrictor_snake( char_data* targ, char_data *ch,
                        OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int thief(struct char_data* targ, struct char_data *ch,
+int thief(char_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int magic_user(struct char_data* targ, struct char_data *ch,
+int magic_user(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int magic_user2(struct char_data* targ, struct char_data *ch,
+int magic_user2(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int cleric(struct char_data* targ, struct char_data *ch,
+int cleric(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int ghoul(struct char_data* targ, struct char_data *ch,
+int ghoul(char_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int vampire(struct char_data* targ, struct char_data *ch,
+int vampire(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int wraith(struct char_data* targ, struct char_data *ch,
+int wraith(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int shadow(struct char_data* targ, struct char_data *ch,
+int shadow(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int geyser(struct char_data* targ, struct char_data *ch,
+int geyser(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
-int green_slime(struct char_data* targ, struct char_data *ch,
+int green_slime(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int BreathWeapon(struct char_data* targ, struct char_data *ch,
+int BreathWeapon(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int MidgaardCitizen(struct char_data* targ, struct char_data *ch,
+int MidgaardCitizen(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int NewThalosMayor(struct char_data* targ, struct char_data *ch,
+int NewThalosMayor(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int citizen(struct char_data* targ, struct char_data *ch,
+int citizen(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int SultanGuard(struct char_data* targ, struct char_data *ch,
+int SultanGuard(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int replicant(struct char_data* targ,  struct char_data *ch,
+int replicant(char_data* targ,  char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int blink(struct char_data* targ,  struct char_data *ch,
+int blink(char_data* targ,  char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int RepairGuy(struct char_data* targ,  struct char_data *ch,
+int RepairGuy(char_data* targ,  char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int WeaponGuy(struct char_data* targ,  struct char_data *ch,
+int WeaponGuy(char_data* targ,  char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int Ringwraith(struct char_data* targ,  struct char_data *ch,
+int Ringwraith(char_data* targ,  char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int jabberwocky(struct char_data* targ,  struct char_data *ch,
+int jabberwocky(char_data* targ,  char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int flame(struct char_data* targ,  struct char_data *ch,
+int flame(char_data* targ,  char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int jugglernaut(struct char_data* targ,  struct char_data *ch,
+int jugglernaut(char_data* targ,  char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int delivery_elf(struct char_data* targ,  struct char_data *ch,
+int delivery_elf(char_data* targ,  char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int delivery_beast(struct char_data* targ,  struct char_data *ch,
+int delivery_beast(char_data* targ,  char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int Keftab(struct char_data* targ,  struct char_data *ch,
+int Keftab(char_data* targ,  char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int StormGiant(struct char_data* targ,  struct char_data *ch,
+int StormGiant(char_data* targ,  char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int CarrionCrawler(struct char_data* targ, struct char_data *ch,
+int CarrionCrawler(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
-int lattimore(struct char_data* targ, struct char_data *ch,
+int lattimore(char_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int coldcaster(struct char_data* targ, struct char_data *ch,
+int coldcaster(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int trapper(struct char_data* targ, struct char_data *ch,
+int trapper(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int keystone(struct char_data* targ, struct char_data *ch,
+int keystone(char_data* targ, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int ghostsoldier(struct char_data* targ, struct char_data *ch,
+int ghostsoldier(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int troguard(struct char_data* targ, struct char_data *ch,
+int troguard(char_data* targ, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int shaman(struct char_data* targ, struct char_data *ch,
+int shaman(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int golgar(struct char_data* targ, struct char_data *ch,
+int golgar(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int trogcook(struct char_data* targ, struct char_data *ch,
+int trogcook(char_data* targ, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int web_slinger(struct char_data* targ, struct char_data *ch,
+int web_slinger(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int lone_troll(struct char_data* targ, struct char_data *ch,
+int lone_troll(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int attack_evil(struct char_data* targ, struct char_data *ch,
+int attack_evil(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int astral_pool(struct char_data* targ, struct char_data *ch,
+int astral_pool(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int tyrsis_magician(struct char_data* targ, struct char_data *ch,
+int tyrsis_magician(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int mindflayer(struct char_data* targ, struct char_data *ch,
+int mindflayer(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int firecaster(struct char_data* targ, struct char_data *ch,
+int firecaster(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int eleccaster(struct char_data* targ, struct char_data *ch,
+int eleccaster(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
-int mob_hero_ring(struct char_data* targ, struct char_data *ch,
+int mob_hero_ring(char_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int herohunter(struct char_data* targ, struct char_data *ch,
+int herohunter(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
-int possession_mob(struct char_data* targ, struct char_data *ch,
+int possession_mob(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int wild_undead(struct char_data* targ, struct char_data *ch,
+int wild_undead(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int dungeon_master(struct char_data* targ, struct char_data *ch,
+int dungeon_master(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int lag_monster(struct char_data* targ, struct char_data *ch,
+int lag_monster(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int sugar_plum(struct char_data* targ, struct char_data *ch,
+int sugar_plum(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int punching_bag(struct char_data* targ, struct char_data *ch,
+int punching_bag(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int pawn_owner (char_data* owner, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
@@ -198,83 +198,83 @@ int caster_for_hire (char_data* owner, char_data *ch,
 
 
 /* generic smart mobs */
-int generic_mage(struct char_data* targ, struct char_data* ch,
+int generic_mage(char_data* targ, char_data* ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_cleric(struct char_data* targ, struct char_data* ch,
+int generic_cleric(char_data* targ, char_data* ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_thief(struct char_data* targ, struct char_data* ch,
+int generic_thief(char_data* targ, char_data* ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_warrior(struct char_data* targ, struct char_data* ch,
+int generic_warrior(char_data* targ, char_data* ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_paladin(struct char_data* targ, struct char_data* ch,
+int generic_paladin(char_data* targ, char_data* ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_druid(struct char_data* targ, struct char_data* ch,
+int generic_druid(char_data* targ, char_data* ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_psi(struct char_data* targ, struct char_data* ch,
+int generic_psi(char_data* targ, char_data* ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_ranger(struct char_data* targ, struct char_data* ch,
+int generic_ranger(char_data* targ, char_data* ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 
-int gate_proc(struct char_data* targ, struct char_data *ch,
+int gate_proc(char_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int mana_regen(struct char_data* targ, struct char_data *ch,
+int mana_regen(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int death_knell(struct char_data* targ, struct char_data *ch,
+int death_knell(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int vampire_mist(struct char_data* targ, struct char_data *ch,
+int vampire_mist(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int retarded_bard(struct char_data* targ, struct char_data *ch,
+int retarded_bard(char_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* objects */
-int nodrop(struct obj_data* targ, struct char_data *ch,
+int nodrop(obj_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int soap(struct obj_data* targ, struct char_data *ch,
+int soap(obj_data* targ, char_data *ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int astral_berry(struct obj_data* targ, struct char_data *ch,
+int astral_berry(obj_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int obj_hero_ring(struct obj_data* targ, struct char_data *ch,
+int obj_hero_ring(obj_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int Fountain(struct obj_data* targ,  struct char_data *ch,
+int Fountain(obj_data* targ,  char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int atm_machine(struct obj_data* targ,  struct char_data *ch,
+int atm_machine(obj_data* targ,  char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int book(struct obj_data* targ,  struct char_data *ch,
+int book(obj_data* targ,  char_data *ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int range_gate(struct obj_data* targ,  struct char_data *ch,
+int range_gate(obj_data* targ,  char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* rooms */
-int dump(struct room_data* targ, struct char_data *ch,
+int dump(room_data* targ, char_data *ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int forge(struct room_data* targ, struct char_data *ch,
+int forge(room_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int god_protected(struct room_data* targ, struct char_data *ch,
+int god_protected(room_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int kings_hall(struct room_data* targ, struct char_data *ch,
+int kings_hall(room_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int pet_shops(struct room_data* targ, struct char_data *ch,
+int pet_shops(room_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int pray_for_items(struct room_data* targ, struct char_data *ch,
+int pray_for_items(room_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int bank (struct room_data* targ, struct char_data *ch,
+int bank (room_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int House(struct room_data* targ,  struct char_data *ch,
+int House(room_data* targ,  char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int Donation(struct room_data* targ,  struct char_data *ch,
+int Donation(room_data* targ,  char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int pawnshop(struct room_data* targ,  struct char_data* ch,
+int pawnshop(room_data* targ,  char_data* ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int womb(struct room_data* targ,  struct char_data* ch,
+int womb(room_data* targ,  char_data* ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int room_saver(struct room_data* targ,  struct char_data* ch,
+int room_saver(room_data* targ,  char_data* ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int kill_shift(struct room_data* rp, struct char_data *ch,
+int kill_shift(room_data* rp, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int password(struct room_data* rp, struct char_data *ch,
+int password(room_data* rp, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int magic_path(struct room_data* rp, struct char_data *ch,
+int magic_path(room_data* rp, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* for scripts */
@@ -282,8 +282,8 @@ int script_special(game_data *targ, char_data *ch, OccurType type,
                    int cmd, const void *arg, SpecialProc *spec);
 
 /* utilities */
-void give_reimb_items(struct char_data* ch, int level);
-void npc_steal(struct char_data *ch,struct char_data *victim);
+void give_reimb_items(char_data* ch, int level);
+void npc_steal(char_data *ch,char_data *victim);
 
 class base_special_procedure {
 protected:

@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/20 22:20:26 $
-*  $Revision: 1.45 $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.46.2.1 $
  */
 
 #include "system.h"
@@ -60,10 +60,8 @@ public:
     }
 };
 
-game_map<obj_data*>	obj_hash;
 obj_list		object_list;
 
-game_map<char_data*>	mob_hash;
 char_list		character_list;
 
 #define ZO_DEAD  999
@@ -196,8 +194,6 @@ public:
 void obj_to_world(obj_data* obj) {
     object_list.push_front(obj);
 
-    obj_hash[obj->Ident()] = obj;
-
     if((ITEM_TYPE(obj) == ITEM_AUDIO) && obj->value[0])
         (new obj_sound_event(obj))->requeue();
 
@@ -214,8 +210,6 @@ void obj_from_world(obj_data* obj) {
 
     object_list.erase(obj);
 
-    obj_hash.erase(obj->Ident());
-
     if(obj->corpse_timer)
         delete obj->corpse_timer;
 
@@ -224,10 +218,6 @@ void obj_from_world(obj_data* obj) {
 
     if(count_objects && (obj->item_number > 0))
         obj_index[obj->item_number].number--;
-}
-
-char_data*	FindChar(CHARACTER id) {
-    return mob_hash.find(id);
 }
 
 void purge_mobiles(void) {
@@ -265,8 +255,6 @@ void char_to_world(char_data* ch) {
         character_list.insert(it, ch);
     }
 
-    mob_hash[ch->Ident()] = ch;
-
     queue_mobile_activity(ch);
 
     OccurToMob(ch, 0, occurCreate, 0, NULL);
@@ -287,8 +275,6 @@ void char_from_world(char_data* ch) {
             delete ch->timers[i];
             ch->timers[i] = 0;
         }
-
-    mob_hash.erase(ch->Ident());
 
     character_list.erase(ch);
 }
@@ -319,9 +305,6 @@ obj_data *get_obj_num(int nr) {
     return 0;
 }
 
-obj_data*	FindObject(OBJECT id) {
-    return obj_hash.find(id);
-}
 
 #define MOBILE_TIME	(PULSE_MOBILE * TICK_WRAP_COUNT)
 
@@ -357,7 +340,7 @@ int next_mobile_activity(char_data* mob) {
            target, but... */
         flags = flags != ACT_AGGRESSIVE;
 
-        CHAR_IN_CHARLIST(targ, rp->people)
+        CHAR_IN_GDLIST(targ, rp->people)
         if((targ != mob) && (flags || IS_PC(targ)))
             return MOBILE_TIME;
         END;
@@ -539,7 +522,7 @@ clear_river:
 
             snprintf(buf, sizeof(buf),  "You drift %s\n\r", dirs[rd]);
 
-            CHAR_IN_CHARLIST(ch, rp->people)
+            CHAR_IN_GDLIST(ch, rp->people)
             if(MOUNTED(ch) ||	/* wait for mount */
                     IS_AFFECTED(ch, AFF_FLYING)) /* flyers don't drift */
                 continue;
@@ -675,12 +658,12 @@ void zone_update(void) {
 }
 
 affected_type::affected_type(
-    char_data* holder, char_data* caster,
+    game_data* holder, game_data* caster,
     int spell_type, word aff_type,
     dword duration, int mana_cost,
     ...	// byte location, dword modifier, FLAGS bitvector,
-) : event_t("affect: ch(%s) skill(%s)",
-            GET_NAME(holder), spell_name(aff_type)) {
+) : event_t("affect: targ(%s) skill(%s)",
+            holder->GetName(), spell_name(aff_type)) {
     va_list	args;
 
     init(holder, caster, spell_type, aff_type, duration, mana_cost);
@@ -693,12 +676,12 @@ affected_type::affected_type(
 }
 
 affected_type::affected_type(
-    char_data* holder, char_data* caster,
+    game_data* holder, game_data* caster,
     int spell_type, word aff_type,
     dword duration, int mana_cost,
     va_list args
-) : event_t("affect: ch(%s) skill(%s)",
-            GET_NAME(holder), spell_name(aff_type)) {
+) : event_t("affect: targ(%s) skill(%s)",
+            holder->GetName(), spell_name(aff_type)) {
     init(holder, caster, spell_type, aff_type, duration, mana_cost);
 
     set_affects(args);
@@ -707,12 +690,12 @@ affected_type::affected_type(
 }
 
 affected_type::affected_type(
-    char_data* holder, char_data* caster,
+    game_data* holder, game_data* caster,
     int spell_type, word aff_type,
     dword duration, int mana_cost,
     int count, raw_affect* affs
-) : event_t("affect: ch(%s) skill(%s)",
-            GET_NAME(holder), spell_name(aff_type)) {
+) : event_t("affect: targ(%s) skill(%s)",
+            holder->GetName(), spell_name(aff_type)) {
     init(holder, caster, spell_type, aff_type, duration, mana_cost);
 
     set_affects(count, affs);
@@ -725,20 +708,18 @@ affected_type::~affected_type(void) {
 }
 
 void affected_type::init(
-    char_data* holder, char_data* caster,
+    game_data* holder, game_data* caster,
     int spell_type, word aff_type,
     dword duration, int mana_cost
 ) {
     assert(holder);
 
     m_holder = 0;
-    m_caster = caster ? caster->Ident() : 0;
+    m_caster = caster ? caster->GlobalIdent() : 0;
     m_type = aff_type;
-    m_next = 0;
 
     if(mana_cost &&
-            (spell_type == SPELL_TYPE_SPELL) &&
-            (IS_PC(caster) || (holder == caster))) {
+            (spell_type == SPELL_TYPE_SPELL)) {
         m_duration = 0;
         m_mana_cost = mana_cost;
     } else {
@@ -764,7 +745,7 @@ void affected_type::set_affects(va_list args) {
     for(ptr = args, aff = m_affs ;
             (location = va_arg(ptr, int)) != APPLY_LAST ;
             count++, aff++) {
-        assert(location >= APPLY_NONE && location <= APPLY_DRUNK);
+        assert(location >= APPLY_NONE && location <= APPLY_BIGGEST);
         aff->m_location = location;
         aff->m_modifier = va_arg(ptr, dword);
         aff->m_bitvector = va_arg(ptr, FLAGS);
@@ -781,39 +762,38 @@ void affected_type::set_affects(int count, raw_affect* affs) {
         *ptr = *affs;
 }
 
-void affected_type::apply(char_data* ch) {
-    m_next = ch->affected;
-    ch->affected = this;
+void affected_type::apply(game_data* ch) {
+    ch->affected.push_front(this);
 
-    m_holder = ch;
+    m_holder = ch->GlobalIdent();
 
     affect();
 }
 
 void affected_type::remove(void) {
-    char_data*		ch = holder();
-    affected_type**	ptr;
+    game_data*		ch = holder();
+    list<affected_type*>::iterator	ptr;
 
     if(!ch)
         return;
 
-    assert(ch->affected);
+    assert(!ch->affected.empty());
 
-    for(ptr = &ch->affected ; *ptr && *ptr != this ; ptr = &(*ptr)->m_next)
+    for(ptr = ch->affected.begin() ; ptr != ch->affected.end() && *ptr != this ; ptr++)
         ;
 
     if(*ptr == this) {
         unaffect();
-        *ptr = (*ptr)->m_next;
+        ch->affected.erase(ptr);
     }
 
-    m_holder = NULL;
+    m_holder = 0;
 }
 
-void affected_type::transfer(char_data* to, char_data* from) {
+void affected_type::transfer(game_data* to, game_data* from) {
     // move the caster if need be
-    if(from && m_caster == from->Ident())
-        m_caster = to->Ident();
+    if(from && m_caster == from->GlobalIdent())
+        m_caster = to->GlobalIdent();
 
     // unaffect the old char
     remove();
@@ -824,13 +804,13 @@ void affected_type::transfer(char_data* to, char_data* from) {
 
 void affected_type::affect(void) {
     for(int i = 0 ; i < m_count ; ++i)
-        affect_modify(holder(), m_affs[i].m_location, m_affs[i].m_modifier,
+        holder()->affect_modify(m_affs[i].m_location, m_affs[i].m_modifier,
                       m_affs[i].m_bitvector, TRUE);
 }
 
 void affected_type::unaffect(void) {
     for(int i = 0 ; i < m_count ; ++i)
-        affect_modify(holder(), m_affs[i].m_location, m_affs[i].m_modifier,
+        holder()->affect_modify(m_affs[i].m_location, m_affs[i].m_modifier,
                       m_affs[i].m_bitvector, FALSE);
 }
 
@@ -860,12 +840,11 @@ void affected_type::expire(void) {
 }
 
 void affected_type::show_expire(void) {
-    char_data* h = holder();
+    char_data* h = dynamic_cast<char_data*>(holder());
 
     if(h &&
             (m_type > 0) &&
             (m_type <= MAX_SKILLS) &&
-            (!m_next || (m_next->m_type != m_type)) &&
             (*spell_wear_off_msg[m_type]))
         print_ch(h, "%s\n\r", spell_wear_off_msg[m_type]);
 }
@@ -876,15 +855,80 @@ void affected_type::requeue(void) {
     queue(next_pulse(PULSE_PER_MUD_HOUR), TRUE);
 }
 
-void affected_type::pay_costs(void) {
-    char_data*	c = caster();
-    char_data*	h = holder();
+/* some ultra nifty stuff here */
 
+char_data* choosePayer(game_data* in) {
+    if (in && typeid(*in)==typeid(char_data))
+        return (char_data*) in;
+
+// some code which might be useful for subclasses of affect, but not
+// needd here.
+#if 0
+    obj_data* objin = dynamic_cast<obj_data*>(in);
+    if (objin) {
+        charin=FindChar(objin->equipped_by);
+        if (charin)
+            return charin;
+        charin=FindChar(objin->carried_by);
+        if (charin)
+            return charin;
+        return NULL;
+    }
+    room_data* roomin = dynamic_cast<room_data*>(in);
+    if (roomin) {
+        charin=NULL;
+        CHAR_IN_GDLIST(tempchar, roomin->people) 
+            if (charin&&(charin->mana + IS_PC(charin)?200:0< tempchar->mana + IS_PC(tempchar)?200:0)) 
+                charin=tempchar;
+            else if(!charin)
+                charin=tempchar;
+        END;
+        return charin;
+    }
+#endif
+
+    return NULL;
+}
+
+bool same_zone_game(game_data* g, char_data* c) {
+    char_data* gc = dynamic_cast<char_data*>(g);
+    if (gc) 
+        return same_zone(gc,c);
+    room_data* gr = dynamic_cast<room_data*>(g);
+    room_data* cr = real_roomp(c->in_room);
+    if (gr) {
+        return cr && (cr->zone == gr->zone);
+    }
+    obj_data* go = dynamic_cast<obj_data*>(g);
+    while (go && go->in_obj) go = FindObject(go->in_obj);
+    if (go) {
+        char_data* charin;
+        charin=FindChar(go->equipped_by);
+        if (charin) {
+            room_data* gor = real_roomp(charin->in_room);
+            return cr && gor && (cr->zone == gor->zone);
+        }
+        charin=FindChar(go->carried_by);
+        if (charin) {
+            room_data* gor = real_roomp(charin->in_room);
+            return cr && gor && (cr->zone == gor->zone);
+        }
+        room_data* gor2 = real_roomp(go->in_room);
+        return cr && gor2 && (cr->zone == gor2->zone);
+        
+    }
+    return false;
+}
+
+void affected_type::pay_costs(void) {
+    game_data*	c2 = caster();
+    game_data*	h = holder();
+    char_data* c = choosePayer(c2);
     if(m_mana_cost) {
         if(m_duration > 0)
             m_duration--;
 
-        if(!c || (GET_MANA(c) < m_mana_cost) || !same_zone(h, c))
+        if(!c || (GET_MANA(c) < m_mana_cost) || !same_zone_game(h, c))
             m_duration = -1;
         else {
             use_mana(c, m_mana_cost);

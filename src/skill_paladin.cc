@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.23 $
+*  $Date: 2002/06/07 22:01:49 $
+*  $Revision: 1.24.2.3 $
 */
 #include "system.h"
 
@@ -40,7 +40,7 @@ void do_heroic_rescue(COMMAND_ARGS) {
         return;
 
     enemy = 0;
-    CHAR_IN_CHARLIST(dude, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(dude, real_roomp(ch->in_room)->people)
     if(dude->fighting && dude->fighting != ch->Ident()) {
         enemy = dude;
         break;
@@ -68,7 +68,7 @@ void do_heroic_rescue(COMMAND_ARGS) {
         act("$n leaps heroically to the front of the battle!",FALSE,ch,0,0,TO_ROOM);
         send_to_char("You heroically leap to the front of the battle!\n\r", ch);
 
-        CHAR_IN_CHARLIST(enemy, real_roomp(ch->in_room)->people)
+        CHAR_IN_GDLIST(enemy, real_roomp(ch->in_room)->people)
         if(enemy != ch && 			/* if it isn't me */
                 (dude = FindChar(enemy->fighting)) &&	/* is fighting */
                 (dude != ch) &&			/* isn't fighting me */
@@ -150,14 +150,14 @@ void do_blessing(COMMAND_ARGS)
     use_mana(ch, mana);
 
     if (rating>=10)
-	spell_refresh(level,ch,SPELL_TYPE_SPELL, dude,0);
+	spell_refresh(level,ch,SPELL_TYPE_SPELL, dude);
 
     if (rating>=40 && ch == dude && GET_HIT(ch) < GET_MAX_HIT(ch) / 2)
-	spell_cure_critic(level,ch,SPELL_TYPE_SPELL,dude,0);
+	spell_cure_critic(level,ch,SPELL_TYPE_SPELL,dude);
 
     if (rating>=50)
 	if (ch == dude && GET_HIT(ch) < GET_MAX_HIT(ch)/5)
-	    spell_heal(level,ch,SPELL_TYPE_SPELL,dude,0);
+	    spell_heal(level,ch,SPELL_TYPE_SPELL,dude);
 
     if(!affected_by_spell(dude, SKILL_BLESSING))
     {

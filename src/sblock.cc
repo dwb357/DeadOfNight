@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.22 $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.23.2.1 $
 */
 
 #include "system.h"
@@ -73,8 +73,10 @@ void string_block::center(const char* str, int width) {
 }
 
 void string_block::page_string(char_data *ch) {
-    if(data)
-        ::page_string(ch->desc, data, 1);
+    if(data) {
+        descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+        ::page_string(tmp_desc, data, 1);
+    }
 }
 
 void string_block::send(descriptor_data* d) {

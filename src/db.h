@@ -9,11 +9,13 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/20 22:20:22 $
-*  $Revision: 1.55 $
+*  $Date: 2002/05/22 06:23:24 $
+*  $Revision: 1.56.2.1 $
 ************************************************************************* */
 
 #include "structs.h"
+// move this up here - either that or move IS_WRITING into here.
+descriptor_data*	FindDescriptor(GAMEDATA id);
 #include "utils.h"
 
 #define WORLD_SIZE 50000
@@ -258,7 +260,7 @@ extern char_list character_list;
 	{								\
 	    if((_rp = real_roomp(_room)) != NULL)			\
 	    {								\
-                CHAR_IN_CHARLIST(_v, _rp->people)
+                CHAR_IN_GDLIST(_v, _rp->people)
 
 
 #define END_CIZ								\
@@ -314,8 +316,9 @@ void purge_deleted(void);
 void char_to_world(char_data* ch);
 void char_from_world(char_data* ch);
 
-char_data*	FindChar(CHARACTER id);
-obj_data*	FindObject(OBJECT id);
+char_data*	FindChar(GAMEDATA id);
+obj_data*	FindObject(GAMEDATA id);
+room_data*	FindRoom(GAMEDATA id);
 
 void obj_to_world(obj_data* obj);
 void obj_from_world(obj_data* obj);

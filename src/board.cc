@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/20 23:45:42 $
-*  $Revision: 1.35 $
+*  $Date: 2002/05/22 06:23:24 $
+*  $Revision: 1.36.2.1 $
 */
 
 #include "system.h"
@@ -89,7 +89,7 @@ Board::Board(obj_data* obj, const char*& options)
     } else
         mGuild = 0;
 
-    CREATE(mMsgs, char*, mMax);
+    mMsgs = new sstring_t[mMax];
     CREATE(mHead, char*, mMax);
 
     gBoardList.push_back(this);
@@ -103,12 +103,11 @@ void Board::usage(obj_data* obj) {
 
 Board::~Board(void) {
     for(int i = 0 ; i < mCount ; ++i) {
-        FREE(mMsgs[i]);
         FREE(mHead[i]);
     }
 
     if(mMsgs)
-        FREE(mMsgs);
+        delete[] mMsgs;
     if(mHead)
         FREE(mHead);
 
@@ -129,7 +128,7 @@ bool Board::Command(obj_data* obj, char_data* ch,
         return FALSE;
     }
 
-    if(NULL == ch->desc)
+    if(!ch->desc)
         return FALSE;
 
     switch(cmd) {
@@ -194,7 +193,7 @@ bool Board::read(obj_data* obj, char_data* ch,
     sb.printf("Message %d : %s\n\r\n\r", msg, mHead[msg - 1]);
 
     ring_log(NULL, "board %d: body ptr = 0x%x\n",
-             ObjVnum(obj), mMsgs[msg - 1]);
+             ObjVnum(obj), mMsgs[msg - 1].data());
     if(mMsgs[msg - 1]) {
         ring_log(NULL, "board %d: body len = %d\n",
                  ObjVnum(obj), strlen(mMsgs[msg- 1]));
@@ -239,7 +238,7 @@ bool Board::write(obj_data* obj, char_data* ch,
         return 1;
     }
 
-    mWriter = ch;
+    mWriter = ch->Ident();
     ch->board = this;
 
     ct = time(0);
@@ -256,9 +255,12 @@ bool Board::write(obj_data* obj, char_data* ch,
     mMsgs[mCount] = NULL;
 
     act("$n starts to write a message.", TRUE, ch, 0, 0, TO_ROOM);
-
-    ch->desc->str = &mMsgs[mCount];
-    ch->desc->max_str = MAX_MESSAGE_LENGTH;
+    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+    if (tmp_desc) {
+        tmp_desc->sstr = &mMsgs[mCount];
+        tmp_desc->max_str = MAX_MESSAGE_LENGTH;
+    } else 
+        print_log("bad stuff happenin in boards writing");
 
     mCount++;
 
@@ -334,8 +336,6 @@ bool Board::remove(obj_data* obj, char_data* ch,
     ind = msg - 1;
 
     FREE(mHead[ind]);
-    if (mMsgs[ind] && *mMsgs[ind])
-        FREE(mMsgs[ind]);
 
     for ( ; ind < mCount - 1 ; ind++) {
         mHead[ind] = mHead[ind + 1];
@@ -359,8 +359,9 @@ bool Board::remove(obj_data* obj, char_data* ch,
 
 void Board::done() {
     save();
-
-    mWriter->board = 0;
+    char_data* tmp_ch = FindChar(mWriter);
+    if (tmp_ch)
+        tmp_ch->board = 0;
     mWriter = 0;
 }
 
@@ -398,10 +399,11 @@ void Board::load(void) {
                 fread(mHead[ind], sizeof(char), len, fp);
 
                 fread(&len, sizeof(int), 1, fp);
-                CREATE(mMsgs[ind], char, len);
                 ring_log(NULL, "board %d: reading body: %d bytes\n",
                          ObjVnum(mData), len);
-                fread(mMsgs[ind], sizeof(char), len, fp);
+                char buf[len];
+                fread(buf, sizeof(char), len, fp);
+                mMsgs[ind] = buf;
             }
         }
 

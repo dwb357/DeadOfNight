@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/20 22:20:27 $
-*  $Revision: 1.38 $
+*  $Date: 2002/05/22 06:23:28 $
+*  $Revision: 1.39.2.1 $
 */
 #include "system.h"
 
@@ -122,7 +122,7 @@ int nodrop(obj_data* targ, char_data *ch,
     if(cmd == 10) {
         room_data* rp = real_roomp(ch->in_room);
         j = 1;
-        OBJ_IN_OBJLIST(i, rp->contents)
+        OBJ_IN_GDLIST(i, rp->contents)
         if (i->item_number>=0)
             if (do_all || isname(name, OBJ_NAME(i)))
                 if(do_all || j == num) {
@@ -141,7 +141,7 @@ int nodrop(obj_data* targ, char_data *ch,
         if(cmd == 10)
             return(FALSE);
 
-    OBJ_IN_OBJLIST(i, ch->carrying)
+    OBJ_IN_GDLIST(i, ch->carrying)
     if (i->item_number>=0)
         if (do_all || isname(name, OBJ_NAME(i)))
             if(do_all || j == num) {
@@ -282,7 +282,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
         room_data* rp = real_roomp(ch->in_room);
 
         j = 1;
-        OBJ_IN_OBJLIST(i, rp->contents)
+        OBJ_IN_GDLIST(i, rp->contents)
         if (i->item_number>=0)
             if (do_all || isname(name, OBJ_NAME(i)))
                 if(do_all || j == num) {
@@ -302,7 +302,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
             return(FALSE);
 
     j = 1;
-    OBJ_IN_OBJLIST(i, ch->carrying)
+    OBJ_IN_GDLIST(i, ch->carrying)
     if (i->item_number>=0)
         if (do_all || isname(name, OBJ_NAME(i)))
             if(do_all || j == num) {

@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/15 22:47:26 $
-*  $Revision: 1.55 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:22 $
+*  $Revision: 1.56.2.1 $
 */
 
 #include "structs.h"
@@ -26,7 +26,7 @@ int CheckColor(char_data* s);
 int apply_soundproof(char_data* ch);
 int check_soundproof(char_data* ch);
 int check_nomagic(char_data* ch, int noisy = 1);
-struct time_info_data age(char_data* ch);
+time_info_data age(char_data* ch);
 
 inline int MobCountInRoom(room_data* rp) {
     return rp->people.size();
@@ -77,7 +77,7 @@ int CheckForBlockedMove(char_data* ch, int cmd,
                         char* arg, int room, int dir, int clss);
 char_data* char_holding(obj_data* obj);
 void FighterMove(char_data* ch);
-struct time_info_data mud_time_passed(time_t t2, time_t t1);
+time_info_data mud_time_passed(time_t t2, time_t t1);
 int can_wear_test(char_data *ch, obj_data *obj);
 int can_wear_pos(obj_data *obj, int pos);
 void ObjFromCorpse(obj_data* c);
@@ -103,7 +103,7 @@ void set_descriptor(char_data* ch, descriptor_data* desc);
 int check_convict(char_data* ch, char_data* keeper);
 void launch_hunter(int level);
 
-struct time_info_data real_time_passed(time_t t2, time_t t1);
+time_info_data real_time_passed(time_t t2, time_t t1);
 
 experience_t total_exp(int level);
 

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.35 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:17 $
+*  $Revision: 1.36.2.1 $
 */
 
 #include "system.h"
@@ -149,7 +149,7 @@ int parse_dice(const char* file, int ident,
     return 1;
 }
 
-int IsLevelOk(struct char_data* ch, struct obj_data* obj, bool quiet) {
+int IsLevelOk(char_data* ch, obj_data* obj, bool quiet) {
     int		minlev;
 
     if(IS_SET(obj->rest_flags, REST_GREATER50))

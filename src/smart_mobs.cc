@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2002/05/15 23:25:56 $
-*  $Revision: 1.21 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:20 $
+*  $Revision: 1.22.2.1 $
 */
 
 #include "system.h"
@@ -21,7 +21,7 @@
 #include "vnum.h"
 /*** smart procs for rivendell mobs ***/
 
-int rivendell_guard (struct char_data *targ, struct char_data *ch,
+int rivendell_guard (char_data *targ, char_data *ch,
                      OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BASH, SKILL_KICK, SKILL_HOLY_WARCRY, SKILL_DISARM, 0},
@@ -53,7 +53,7 @@ int rivendell_guard (struct char_data *targ, struct char_data *ch,
     return FALSE;
 }
 
-int rivendell_gandalf(struct char_data *targ, struct char_data *ch,
+int rivendell_gandalf(char_data *targ, char_data *ch,
                       OccurType type, int cmd, const void *arg,
                       SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -88,7 +88,7 @@ int rivendell_gandalf(struct char_data *targ, struct char_data *ch,
     return FALSE;
 }
 
-int weaponsmaster(struct char_data *targ, struct char_data *ch,
+int weaponsmaster(char_data *targ, char_data *ch,
                   OccurType type, int cmd, const void *arg,
                   SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -120,7 +120,7 @@ int weaponsmaster(struct char_data *targ, struct char_data *ch,
     return FALSE;
 }
 
-int nightmare (struct char_data *targ, struct char_data *ch,
+int nightmare (char_data *targ, char_data *ch,
                OccurType type, int cmd, const void *arg,
                SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -161,7 +161,7 @@ int nightmare (struct char_data *targ, struct char_data *ch,
 }
 
 /*** generic procs for use with standard single class mobs ***/
-int generic_smart_mob(struct char_data* targ, struct char_data* opp,
+int generic_smart_mob(char_data* targ, char_data* opp,
                       OccurType type, int clss,
                       int fight[][MAX_SET_SIZE], int peace[][MAX_SET_SIZE]) {
     switch(type) {
@@ -182,7 +182,7 @@ int generic_smart_mob(struct char_data* targ, struct char_data* opp,
     return FALSE;
 }
 
-int generic_mage(struct char_data *targ, struct char_data *ch,
+int generic_mage(char_data *targ, char_data *ch,
                  OccurType type, int cmd, const void *arg,
                  SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -205,7 +205,7 @@ int generic_mage(struct char_data *targ, struct char_data *ch,
     return generic_smart_mob(targ, ch, type, MAGE_LEVEL_IND, fight, peace);
 }
 
-int generic_cleric(struct char_data *targ, struct char_data *ch,
+int generic_cleric(char_data *targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_POISON_GAS, 0},
@@ -226,7 +226,7 @@ int generic_cleric(struct char_data *targ, struct char_data *ch,
     return generic_smart_mob(targ, ch, type, CLERIC_LEVEL_IND, fight, peace);
 }
 
-int generic_thief(struct char_data *targ, struct char_data *ch,
+int generic_thief(char_data *targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BACKSTAB, SKILL_CIRCLE, SKILL_DIRT_THROW, 0},
@@ -242,7 +242,7 @@ int generic_thief(struct char_data *targ, struct char_data *ch,
     return generic_smart_mob(targ, ch, type, THIEF_LEVEL_IND, fight, peace);
 }
 
-int generic_warrior(struct char_data *targ, struct char_data *ch,
+int generic_warrior(char_data *targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BERSERK, 0},
@@ -256,7 +256,7 @@ int generic_warrior(struct char_data *targ, struct char_data *ch,
     return generic_smart_mob(targ, ch, type, WARRIOR_LEVEL_IND, fight, peace);
 }
 
-int generic_paladin(struct char_data *targ, struct char_data *ch,
+int generic_paladin(char_data *targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BASH, SKILL_KICK, SKILL_HOLY_WARCRY, SKILL_DISARM, 0},
@@ -273,7 +273,7 @@ int generic_paladin(struct char_data *targ, struct char_data *ch,
     return generic_smart_mob(targ, ch, type, PALADIN_LEVEL_IND, fight, peace);
 }
 
-int generic_druid(struct char_data *targ, struct char_data *ch,
+int generic_druid(char_data *targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_CREEPING_DOOM, SPELL_GEYSER, SPELL_EARTHQUAKE,
@@ -291,7 +291,7 @@ int generic_druid(struct char_data *targ, struct char_data *ch,
     return generic_smart_mob(targ, ch, type, DRUID_LEVEL_IND, fight, peace);
 }
 
-int generic_psi(struct char_data *targ, struct char_data *ch,
+int generic_psi(char_data *targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_DRAIN_MANA, 0},
@@ -309,7 +309,7 @@ int generic_psi(struct char_data *targ, struct char_data *ch,
 }
 
 
-int generic_ranger(struct char_data *targ, struct char_data *ch,
+int generic_ranger(char_data *targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_STUN, 0},
@@ -324,7 +324,7 @@ int generic_ranger(struct char_data *targ, struct char_data *ch,
     return generic_smart_mob(targ, ch, type, RANGER_LEVEL_IND, fight, peace);
 }
 
-int retarded_bard(struct char_data *targ, struct char_data *ch,
+int retarded_bard(char_data *targ, char_data *ch,
                  OccurType type, int cmd, const void *arg,
                  SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -342,7 +342,7 @@ int retarded_bard(struct char_data *targ, struct char_data *ch,
 
 /* slightly smarter bard */
 
-int generic_bard(struct char_data *targ, struct char_data *ch,
+int generic_bard(char_data *targ, char_data *ch,
                   OccurType type, int cmd, const void *arg,
                   SpecialProc *sp) {
     room_data* rp = 0;

@@ -5,8 +5,8 @@
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/25 02:23:50 $
-*  $Revision: 1.10 $
+*  $Date: 2002/05/24 14:58:15 $
+*  $Revision: 1.11.4.1 $
  */
 
 #include "util_mem.h"
@@ -14,7 +14,7 @@
 
 #include <cstdio>
 
-struct char_data;
+class char_data;
 
 class CAliases {
 public:

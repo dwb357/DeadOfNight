@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:51 $
-*  $Revision: 1.17 $
+*  $Date: 2002/05/24 14:58:21 $
+*  $Revision: 1.18.2.1 $
  */
 
 #include "system.h"
@@ -147,30 +147,30 @@ static int dm_mult[DM_MAX_TYPE][MAX_LEVEL_IND + 1] = {
             { 2, 2, 2, 2, 2, 2, 2, 2, 2 }	/* dm_imm_thirst */
         };
 
-static void dm_do_change(struct char_data* ch, dm_info* info, int rnum);
-static int dm_do_idle(struct char_data* dm, SpecialProc *sp);
-static int dm_do_give(struct char_data* dm,
-                      struct char_data* ch,
-                      struct obj_data* obj,
+static void dm_do_change(char_data* ch, dm_info* info, int rnum);
+static int dm_do_idle(char_data* dm, SpecialProc *sp);
+static int dm_do_give(char_data* dm,
+                      char_data* ch,
+                      obj_data* obj,
                       SpecialProc *sp);
-static int dm_do_list(struct char_data* dm, struct char_data* ch,
+static int dm_do_list(char_data* dm, char_data* ch,
                       SpecialProc *sp);
-static int dm_scale_buy(struct char_data* ch, dm_info* info,
+static int dm_scale_buy(char_data* ch, dm_info* info,
                         int rnum, int value);
 static void dm_setup_items(dm_info* info);
 static int dm_add_item(dm_info* info, int rnum, int mod);
 static int dm_pick_item(dm_info* info);
 
-static dm_info* find_dm(struct char_data* ch);
+static dm_info* find_dm(char_data* ch);
 
-int dungeon_master(struct char_data* targ, struct char_data *ch,
+int dungeon_master(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if(FIGHTING(targ) || GET_POS(targ) < POSITION_RESTING)
         return FALSE;
 
     switch(type) {
     case occurReceive:
-        return dm_do_give(targ, ch, (struct obj_data*) arg, sp);
+        return dm_do_give(targ, ch, (obj_data*) arg, sp);
 
     case occurCommand:
         if(cmd == 59)
@@ -184,7 +184,7 @@ int dungeon_master(struct char_data* targ, struct char_data *ch,
     return FALSE;
 }
 
-static dm_info* find_dm(struct char_data* ch) {
+static dm_info* find_dm(char_data* ch) {
     int			vnum;
     dm_info*		info;
 
@@ -203,7 +203,7 @@ static dm_info* find_dm(struct char_data* ch) {
     return NULL;
 }
 
-static int dm_do_list(struct char_data* dm, struct char_data* ch,
+static int dm_do_list(char_data* dm, char_data* ch,
                       SpecialProc *sp) {
     dm_info*		info;
     char		buf2[256];
@@ -226,21 +226,21 @@ static int dm_do_list(struct char_data* dm, struct char_data* ch,
     send_to_char("Idx   Mod  VNum Cnt Lim Name\n\r", ch);
 
     for(i = 0 ; i < info->obj_count ; ++i) {
-        struct dm_obj_info* obj = &info->obj_info[i];
-        struct index_data* idx = &obj_index[obj->rnum];
+        dm_obj_info* obj = &info->obj_info[i];
+        index_data* idx = &obj_index[obj->rnum];
 
         print_ch(ch, "%2d %c %4d %5d %3d %3d %s\n\r",
                  i, obj->rnum == sp->extra ? '*' : ' ',
                  obj->mod, obj->rnum, idx->number, idx->limit,
-                 OBJ_NAME((struct obj_data*) idx->proto));
+                 OBJ_NAME((obj_data*) idx->proto));
     }
 
     return TRUE;
 }
 
-static int dm_do_give(struct char_data* dm,
-                      struct char_data* ch,
-                      struct obj_data* obj,
+static int dm_do_give(char_data* dm,
+                      char_data* ch,
+                      obj_data* obj,
                       SpecialProc *sp) {
     dm_info*		info;
 
@@ -299,7 +299,7 @@ toss:
     return TRUE;
 }
 
-static int dm_do_idle(struct char_data* dm, SpecialProc *sp) {
+static int dm_do_idle(char_data* dm, SpecialProc *sp) {
     dm_info*	info;
 
     if(!(info = find_dm(dm)))
@@ -314,7 +314,7 @@ static int dm_do_idle(struct char_data* dm, SpecialProc *sp) {
     if(sp->extra <= 0) {
         do_say(dm, "I can't help you right now.", 0);
     } else {
-        struct obj_data* obj = (struct obj_data*) obj_index[sp->extra].proto;
+        obj_data* obj = (obj_data*) obj_index[sp->extra].proto;
 
         act(info->demand, FALSE, dm, obj, NULL, TO_ROOM);
         act(info->demand, FALSE, dm, obj, NULL, TO_CHAR);
@@ -325,7 +325,7 @@ static int dm_do_idle(struct char_data* dm, SpecialProc *sp) {
 
 #define INC_STAT(stat, amt)	(stat = min(MAX_STAT, stat + amt))
 
-static void dm_do_change(struct char_data* ch, dm_info* info, int rnum) {
+static void dm_do_change(char_data* ch, dm_info* info, int rnum) {
     int k;
 
     switch(info->type) {
@@ -372,7 +372,7 @@ static void dm_do_change(struct char_data* ch, dm_info* info, int rnum) {
     }
 }
 
-static int dm_scale_buy(struct char_data* ch, dm_info* info,
+static int dm_scale_buy(char_data* ch, dm_info* info,
                         int rnum, int buy) {
     int	mult, idx, bit;
 
@@ -406,9 +406,9 @@ static int dm_scale_buy(struct char_data* ch, dm_info* info,
 
 static void dm_setup_items(dm_info* info) {
     int			rnum, afc;
-    struct index_data*	obj;
-    struct obj_affected_type* aff;
-    struct obj_data*	o;
+    index_data*	obj;
+    obj_affected_type* aff;
+    obj_data*	o;
 
     if(info->obj_count)
         return;
@@ -423,7 +423,7 @@ static void dm_setup_items(dm_info* info) {
         } else if(obj->limit < 5)
             continue;
 
-        o = (struct obj_data*) obj->proto;
+        o = (obj_data*) obj->proto;
 
         if(info->affect == APPLY_DOES_SPELL) {
             switch(o->type_flag) {
@@ -468,7 +468,7 @@ static int dm_add_item(dm_info* info, int rnum, int mod) {
 static int dm_pick_item(dm_info* info) {
     long*		map;
     int			rnum, start, idx;
-    struct obj_data*	obj;
+    obj_data*	obj;
 
     if(info->obj_count < 0)
         return -1;

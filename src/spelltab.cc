@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.60 $
+*  $Date: 2002/06/07 22:01:50 $
+*  $Revision: 1.61.2.3 $
  */
 
 #include "system.h"
@@ -165,36 +165,32 @@ const char* spell_info::SpellName(int iNumber) {
     return buf;
 }
 
-void spell_info::cast(byte level, char_data *ch, const char *arg,
-                      int type, char_data *tar_ch,
-                      obj_data *tar_obj) {
-    do_spell(level, ch, type, tar_ch, tar_obj);
+void spell_info::cast(SPELL_CLASS_CAST_ARGS) {
+    do_spell(level, ch, type, target);
 }
 
-void spell_info::do_spell(byte level, struct char_data* ch, int type,
-                          struct char_data *victim, struct obj_data *obj) {
+void spell_info::do_spell(SPELL_ARGS) {
     switch(type) {
 
     case SPELL_TYPE_SPELL :	/* affect the target */
     case SPELL_TYPE_SCROLL:	/* or */
     case SPELL_TYPE_WAND  :	/* affect caster if no target */
-        if (victim || obj)
+        if (target)
             ;
-        else if(!obj)
-            victim = ch;
+        else
+            target = ch;
         break;
 
     case SPELL_TYPE_POTION:	/* affect the quaffer */
-        victim = ch;
-        obj = 0;
+        target = ch;
         break;
 
     case SPELL_TYPE_STAFF:	/* area affect */
 staff:
         if(IS_SET(targets, TAR_AREA))
-            spell(level, ch, type, victim, obj);
+            spell(level, ch, type, target);
         else if(IS_SET(targets, TAR_SELF_ONLY))
-            spell(level, ch, type, ch, NULL);
+            spell(level, ch, type, ch);
         else if(IS_SET(targets, TAR_VIOLENT))
             do_area_attack(level, ch, type);
         else
@@ -205,7 +201,7 @@ staff:
         if(!IS_SET(targets, TAR_SONG))
             goto staff;
         if(!IS_SET(targets, TAR_AREA))
-            spell(level, ch, type, ch, obj);
+            spell(level, ch, type, ch);
         else if(IS_SET(targets, TAR_VIOLENT))
             do_area_attack(level, ch, type);
         else
@@ -216,7 +212,9 @@ staff:
         print_log("Screw-up in do_spell : spell=%d, type=%d", number, type);
         return;
     }
-
+    char_data* victim=NULL;
+    if (target && typeid(*target)==typeid(char_data))
+        victim=(char_data*) target;
     if(IS_SET(targets, TAR_VIOLENT) &&
             !IS_SET(targets, TAR_AREA) &&
             (ch != victim) &&
@@ -224,12 +222,10 @@ staff:
             !StartFight(ch, victim, 1, false))
         return;
 
-    spell(level, ch, type, victim, obj);
+    spell(level, ch, type, target);
 }
 
-void spell_info::spell(byte level, char_data *ch,
-                       int type, char_data *tar_ch,
-                       obj_data *tar_obj) {
+void spell_info::spell(SPELL_ARGS) {
     print_log("invalid spell invoked: %s by %s", name, GET_REAL_NAME(ch));
 }
 
@@ -269,9 +265,9 @@ void spell_info::do_area_attack(byte level, char_data* ch, int type) {
                   GET_NAME(ch), ch->in_room);
     }
 
-    CHAR_IN_CHARLIST(victim, roomp->people)
+    CHAR_IN_GDLIST(victim, roomp->people)
     if (CanHurt(ch, victim) && !in_group(ch, victim))
-        spell(level, ch, type, victim, 0);
+        spell(level, ch, type, victim);
     END;
 }
 
@@ -283,9 +279,9 @@ void spell_info::do_area_spell(byte level, char_data* ch, int type) {
                   GET_NAME(ch), ch->in_room);
     }
 
-    CHAR_IN_CHARLIST(victim, roomp->people)
+    CHAR_IN_GDLIST(victim, roomp->people)
     if(in_group(ch, victim))
-        spell(level, ch, type, victim, 0);
+        spell(level, ch, type, victim);
     END;
 }
 

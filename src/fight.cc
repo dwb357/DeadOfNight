@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/20 22:20:25 $
-*  $Revision: 1.262 $
+*  $Author: smith $
+*  $Date: 2002/05/28 12:08:28 $
+*  $Revision: 1.263 $
 */
 
 #include "system.h"
@@ -252,9 +252,9 @@ public:
         /* if we're still alive and kicking, schedule us to come back soon */
         if(attacker && attacker->timers[COMBAT_TIMER]) {
             int		  next = next_combat(attacker);
-
-            if(attacker->desc)
-                attacker->desc->wait = next;
+            descriptor_data* tmp_desc = FindDescriptor(attacker->desc);
+            if(tmp_desc)
+                tmp_desc->wait = next;
             
             /* really annoying that we need to do this but - theres no 
                guarantee that this is actually the attackers timer anymore */
@@ -264,7 +264,7 @@ public:
     }
 
 protected:
-    CHARACTER		m_char;
+    GAMEDATA		m_char;
 };
 
 class ChargeEvent : public event_t {
@@ -324,8 +324,8 @@ public:
 
 
 protected:
-    CHARACTER		m_charger;
-    CHARACTER		m_chargee;
+    GAMEDATA		m_charger;
+    GAMEDATA		m_chargee;
     int			m_dir;
 };
 
@@ -360,7 +360,7 @@ public:
     }
 
 protected:
-    CHARACTER		m_target;
+    GAMEDATA		m_target;
 };
 
 void update_pos(char_data *victim ) {
@@ -416,9 +416,9 @@ int first_combat(char_data* ch) {
 
     if(delay > PULSE_VIOLENCE)
         delay = PULSE_VIOLENCE;
-
-    if(ch->desc && delay < ch->desc->wait)
-        delay = ch->desc->wait;
+    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+    if(tmp_desc && delay < tmp_desc->wait)
+        delay = tmp_desc->wait;
 
     return delay;
 }
@@ -448,9 +448,9 @@ int next_combat(char_data* ch) {
     delay = delays[speed][delay];
 
     assert(delay > 0);
-
-    if(ch->desc && delay < ch->desc->wait)
-        delay = ch->desc->wait;
+    descriptor_data* tmp_desc = FindDescriptor(ch->desc);    
+    if(tmp_desc && delay < tmp_desc->wait)
+        delay = tmp_desc->wait;
 
     return delay;
 }
@@ -644,9 +644,9 @@ void set_fighting(char_data *ch, char_data *vict) {
 
     if(!ch->timers[COMBAT_TIMER]->queued()) {
         int wait = first_combat(ch);
-
-        if(ch->desc)
-            ch->desc->wait = wait;
+        descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+        if(tmp_desc)
+            tmp_desc->wait = wait;
 
         ch->timers[COMBAT_TIMER]->queue(next_pulse(wait), TRUE);
     }
@@ -716,7 +716,7 @@ void stop_opponents(char_data* ch, int was_room) {
     if(!(rp = real_roomp(was_room)))
         return;
 
-    CHAR_IN_CHARLIST(pers, rp->people)
+    CHAR_IN_GDLIST(pers, rp->people)
     if(pers->fighting == ch->Ident())
         stop_fighting(pers);
     END;
@@ -772,8 +772,9 @@ void stop_fighting(char_data *ch) {
         ch->timers[COMBAT_TIMER] = 0;
     }
 
-    if(ch->desc)
-        ch->desc->wait = 0;
+    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+    if(tmp_desc)
+        tmp_desc->wait = 0;
 
     if(GET_POS(ch) == POSITION_SITTING)
         SET_POS(ch, POSITION_STANDING);
@@ -1349,7 +1350,7 @@ void dam_message(int dam, char_data *ch, char_data *victim,
                             "The last thing you see is $n deliver a horrific #w to your head.."}
 
                     };
-    struct dam_weapon_type misses[] = {
+    dam_weapon_type misses[] = {
                                           {
                                               0,
                                               "$n misses $N.",
@@ -1934,7 +1935,6 @@ int LifeSavers(char_data* ch) {
         if(!IS_PC(ch))
             extract_char(ch);
         else {
-            affected_type* aff;
 
             // force poly/shift to return
             if(IS_NPC(ch)) {
@@ -1946,8 +1946,7 @@ int LifeSavers(char_data* ch) {
             }
 
             // get rid of all affects and spells on 'em
-            while((aff = ch->affected) != 0)
-                delete aff;
+            affect_remove_all(ch);
 
             char_from_room(ch);
             char_to_room(ch, location);
@@ -2471,7 +2470,7 @@ void MissVictim(char_data *ch, char_data *v, int type,
 
 int GetWeaponDam(char_data *ch, char_data *v,
                  obj_data *wielded, int w_type) {
-    affected_type *aff;
+    list<affected_type*>::iterator aff;
     int dam, typemod;
     obj_data *obj;
 
@@ -2484,9 +2483,9 @@ int GetWeaponDam(char_data *ch, char_data *v,
                  w_type == TYPE_PIERCE || w_type == TYPE_CLEAVE ||
                  w_type == TYPE_STAB || w_type == TYPE_WHIP ||
                  w_type == TYPE_SLASH)  ) {
-            for(aff = ch->affected; aff; aff = aff->next())
-                if(aff->type() == SPELL_STONE_FIST)
-                    typemod = aff->modifier(0);
+            for(aff = ch->affected.begin(); aff != ch->affected.end(); aff++)
+                if((*aff)->type() == SPELL_STONE_FIST)
+                    typemod = (*aff)->modifier(0);
         }
     }
 
@@ -3035,7 +3034,7 @@ void MakeScrap(char_data *ch, obj_data *obj, int dam_type) {
             act("The contents of $p spill out.",TRUE,ch,obj,0,TO_CHAR);
             act("The contents of $p spill out.",TRUE,ch,obj,0,TO_ROOM);
 
-            OBJ_IN_OBJLIST(obj2, obj->contains)
+            OBJ_IN_GDLIST(obj2, obj->contains)
             if(DamageOneItem(ch, dam_type, obj2))
                 MakeScrap(ch, obj2, dam_type);
             else {
@@ -3099,7 +3098,7 @@ void DamageAllStuff(char_data *ch, int dam_type) {
     }
 
     /* inventory */
-    OBJ_IN_OBJLIST(obj, ch->carrying)
+    OBJ_IN_GDLIST(obj, ch->carrying)
     if(obj->item_number >= 0) {
         if(DamageOneItem(ch, dam_type, obj)) {
             MakeScrap(ch, obj, dam_type);
@@ -3476,9 +3475,9 @@ int WeaponSpell(char_data *c, char_data *v,
             }
 
             if(number(0, 100) < PercentWeaponSpell) {
-                CHARACTER	id = v->Ident();
+                GAMEDATA	id = v->Ident();
 
-                spell->cast(6, c, "", SPELL_TYPE_WAND, v, 0);
+                spell->cast(6, c, "", SPELL_TYPE_WAND, v);
 
                 if(!FindChar(id))		// if they aren't around
                     return TRUE;		// they must be dead
@@ -3572,7 +3571,7 @@ char_data *FindVictim(char_data *ch, bool metaAgg) {
     }
 
     // loop over everybody in the room and pick a likely suspect
-    CHAR_IN_CHARLIST(tmp_ch, rp->people) {
+    CHAR_IN_GDLIST(tmp_ch, rp->people) {
         // skip if it's ourselves or in our group
         if(tmp_ch == ch || in_group(ch, tmp_ch))
             continue;
@@ -3701,7 +3700,7 @@ char_data *FindAnAttacker(char_data *ch) {
     }
 
     /* loop through those in the room */
-    CHAR_IN_CHARLIST(tmp_ch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
     if(tmp_ch->fighting==ch->Ident() && tmp_ch!=ch) {
 
         /* priority to those with aggressive set */
@@ -3764,15 +3763,15 @@ void player_kill(char_data* vict, char_data* killer) {
 
     // who cares if the room isn't civilized
     if(!IS_SET(rp->room_flags, CIVILIZED))
-        return;
+            return;
 
     // criminals don't got no rights
     if(vict->flags & (PLR_PKILLER | PLR_LOSER | PLR_THIEF))
-        return;
+            return;
 
     // victim started it?
     if(IS_SET(vict->mob_act, ACT_PATTACK))
-        return;
+            return;
 
     char_data* master;
 

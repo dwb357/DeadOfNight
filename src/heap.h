@@ -6,9 +6,9 @@
 *
 * Copyright 1995 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:16 $
-*  $Revision: 1.4 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:19 $
+*  $Revision: 1.5.4.1 $
 */
 
 struct StrHeapList {
@@ -18,12 +18,12 @@ struct StrHeapList {
 
 struct StrHeap {
     int uniq;   /* number of uniq items in list */
-    struct StrHeapList *str;   /* the list of strings and totals */
+    StrHeapList *str;   /* the list of strings and totals */
 };
 
-struct StrHeap* InitHeap(void);
-void StringHeap(const char* string, struct StrHeap* heap);
-void DisplayStringHeap(struct StrHeap* Heap, struct char_data* ch,
+StrHeap* InitHeap(void);
+void StringHeap(const char* string, StrHeap* heap);
+void DisplayStringHeap(StrHeap* Heap, char_data* ch,
                        int type, int destroy);
 
 #endif

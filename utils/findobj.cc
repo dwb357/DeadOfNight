@@ -8,6 +8,9 @@
 #ifdef HAVE_GETOPT_H
 #include <getopt.h>
 #endif
+#ifdef HAVE_UNISTD_H
+#include <unistd.h>
+#endif
 #include <ctype.h>
 #include <stdlib.h>
 
@@ -23,7 +26,7 @@ int	rnum;
 char*	name;
 
 void WhereDirectory(void);
-void search_object(char_data* ch, const OBJLIST& obj);
+void search_object(char_data* ch, const GDLIST& obj);
 void search_object(char_data* ch, const obj_data* obj);
 void search_player(char_data* ch);
 void Usage(const char* name);
@@ -31,7 +34,6 @@ void Usage(const char* name);
 int main(int argc, char** argv)
 {
     int opt;
-    extern int optind;
 
     while((opt = getopt(argc, argv, "d:o:l:")) != EOF)
     {
@@ -100,9 +102,9 @@ void search_player(char_data* ch)
     }
 }
 
-void search_object(char_data* ch, const OBJLIST& obj)
+void search_object(char_data* ch, const GDLIST& obj)
 {
-    OBJLIST::const_iterator	it;
+    GDLIST::const_iterator	it;
 
     for(it = obj.begin() ; it != obj.end() ; ++it)
 	search_object(ch, FindObject(*it));

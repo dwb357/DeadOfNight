@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:49 $
-*  $Revision: 1.26 $
+*  $Date: 2002/05/24 14:58:19 $
+*  $Revision: 1.27.2.1 $
  */
 
 #include "system.h"
@@ -22,7 +22,7 @@
 /* positive extraMods makes the save easier, decreasing
    the chance of successful skill usage */
 
-int NewSkillSave(struct char_data* ch, struct char_data* vic,
+int NewSkillSave(char_data* ch, char_data* vic,
                  int skillNo, int extraMods, long immunes) {
     double skill = 100.;	// default to a scaling factor of 1.0
     double chance;		// chance of NOT saving, ie., chance

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.33 $
+*  $Date: 2002/06/07 22:01:49 $
+*  $Revision: 1.34.2.3 $
 */
 #include "system.h"
 
@@ -430,7 +430,7 @@ public:
     }
 
 private:
-    CHARACTER	m_player;
+    GAMEDATA	m_player;
 };
 
 
@@ -438,7 +438,7 @@ void StartVampire(room_data* rp) {
     if(!rp)
         return;
 
-    CHAR_IN_CHARLIST(ch, rp->people) {
+    CHAR_IN_GDLIST(ch, rp->people) {
         StartVampire(ch);
     }
     END;

@@ -5,26 +5,26 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:46 $
-*  $Revision: 1.25 $
+*  $Date: 2002/05/24 14:58:17 $
+*  $Revision: 1.26.2.1 $
 */
 
 #include "structs.h"
 #include "race.h"
 
-struct size_info {
+struct size_info_struct {
     uword			min_ht;
     uword			max_ht;
     uword			min_wt;
     uword			max_wt;
 };
 
-struct race_info {
+struct race_info_struct {
     char*			name;
-    struct char_ability_data	stat_max;
-    struct char_ability_data	stat_min;
-    struct char_ability_data	stat_adjust;
-    struct size_info		size_info[3];
+    char_ability_data	stat_max;
+    char_ability_data	stat_min;
+    char_ability_data	stat_adjust;
+    size_info_struct		size_info[3];
     char			class_mod[NCLASS];
     bool			pc;		// a pc can have this race
 }
@@ -78,7 +78,7 @@ extern const char* action_bits[];
 extern const char* player_bits[];
 extern const char* position_types[];
 extern const char* connected_types[];
-extern const race_info race_info[];
+extern const race_info_struct race_info[];
 extern const str_app_type str_app[];
 extern const dex_skill_type dex_app_skill[];
 extern const dex_app_type dex_app[];
@@ -93,6 +93,6 @@ extern const char *contain_bits[];
 extern const char* moon_stages[];
 extern const char* instrument_types[];
 extern const long damage_immunities[];
-extern const struct attack_hit_type attack_hit_text[];
+extern const attack_hit_type attack_hit_text[];
 
 #endif

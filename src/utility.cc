@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/05/20 22:20:31 $						  *
-*  $Revision: 1.173 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/05/29 06:41:21 $						  *
+*  $Revision: 1.174 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -169,7 +169,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
 void CountInvBits(char_data *ch, int flag, int fail, int *count) {
     *count = 0;
 
-    OBJ_IN_OBJLIST(o, ch->carrying)
+    OBJ_IN_GDLIST(o, ch->carrying)
     if(IS_SET(o->extra_flags, flag))
         *count += 1;
     END;
@@ -612,9 +612,10 @@ void WriteToImmort(const char *str, int level) {
     if (str)
         snprintf(buf, sizeof(buf), "[%s]\n\r",str);
     EACH_DESCRIPTOR(i) {
-        if ((i->connected == CON_PLAYING) && (IS_GOD(i->character)) &&
-                (GET_TRUST(i->character) >= level) &&
-                (!IS_SET(i->character->channels, COM_LOG)))
+        char_data* tmp_char = FindChar(i->character);
+        if ((i->connected == CON_PLAYING) && tmp_char && (IS_GOD(tmp_char)) &&
+                (GET_TRUST(tmp_char) >= level) &&
+                (!IS_SET(tmp_char->channels, COM_LOG)))
             write_to_q(buf, &i->output);
     }
     END;
@@ -699,9 +700,11 @@ void log(const char *str) {
         snprintf(buf, sizeof(buf), "[%s]\n\r",str);
 
         EACH_DESCRIPTOR(i) {
+            char_data* tmp_char = FindChar(i->character);
             if (i->connected == CON_PLAYING &&
-                    IS_GOD(i->character) &&
-                    (!IS_SET(i->character->channels, COM_LOG)))
+                    tmp_char &&
+                    IS_GOD(tmp_char) &&
+                    (!IS_SET(tmp_char->channels, COM_LOG)))
                 write_to_q(buf, &i->output);
         }
         END;
@@ -1497,7 +1500,7 @@ obj_data* HasObject(char_data *ch, int obj_num)
 	    return obj;
 
     /* carrying */
-    OBJ_IN_OBJLIST(i, ch->carrying)
+    OBJ_IN_GDLIST(i, ch->carrying)
 	if(0 != (obj = ObjectInTree(i, obj_num)))
 	    break;
     END;
@@ -1517,7 +1520,7 @@ obj_data* ObjectInTree(obj_data* parent, int obj_vnum)
 
     if(ITEM_TYPE(parent) == ITEM_CONTAINER)
     {
-	OBJ_IN_OBJLIST(it, parent->contains)
+	OBJ_IN_GDLIST(it, parent->contains)
 	    if(0 != (obj = ObjectInTree(it, obj_vnum)))
 		break;
 	END;
@@ -1758,15 +1761,15 @@ int can_wear_pos(obj_data* obj,int pos) {
 
 void push_character(char_data* ch, char_data* new_ch) {
     char_data* god;
+    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+    if(tmp_desc) {
+        tmp_desc->character = new_ch->Ident();
+        descriptor_data* god_desc;    
+        if((god = FindChar(tmp_desc->snoop.snoop_by)) != 0 && (god_desc = FindDescriptor(god->desc)))
+            god_desc->snoop.snooping = new_ch->Ident();
 
-    if(ch->desc) {
-        ch->desc->character = new_ch;
-
-        if((god = FindChar(ch->desc->snoop.snoop_by)) != 0)
-            god->desc->snoop.snooping = new_ch->Ident();
-
-        if(ch->desc->snoop.snooping)
-            ch->desc->snoop.snooping = new_ch->Ident();
+        if(tmp_desc->snoop.snooping)
+            tmp_desc->snoop.snooping = new_ch->Ident();
     }
 
     new_ch->desc = ch->desc;
@@ -1786,14 +1789,16 @@ char_data* pop_character(char_data* ch) {
     char_data* god;
 
     if((new_ch = FindChar(ch->orig)) != 0) {
-        if(ch->desc) {
-            if((god = FindChar(ch->desc->snoop.snoop_by)) != 0)
-                god->desc->snoop.snooping = new_ch->Ident();
+        descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+        if(tmp_desc) {
+            descriptor_data* god_desc;
+            if((god = FindChar(tmp_desc->snoop.snoop_by)) != 0 && (god_desc = FindDescriptor(god->desc)))
+                god_desc->snoop.snooping = new_ch->Ident();
 
-            if(ch->desc->snoop.snooping)
-                ch->desc->snoop.snooping = new_ch->Ident();
+            if(tmp_desc->snoop.snooping)
+                tmp_desc->snoop.snooping = new_ch->Ident();
 
-            ch->desc->character = new_ch;
+            tmp_desc->character = new_ch->Ident();
         }
 
         new_ch->desc = ch->desc;
@@ -2145,7 +2150,7 @@ int track_to_room(char_data* ch, int room_nr,
 int track_to_char(char_data* ch, char_data* vict,
                   int depth, int flags) {
     if(ch->hunt_info) {
-        if(ch->hunt_info->victim == vict)
+        if(ch->hunt_info->victim == vict->Ident())
             return 0;
         path_kill(ch->hunt_info);
     }
@@ -2196,11 +2201,12 @@ void WAIT_STATE(char_data* ch, int cycle) {
 
     // if we're connected, don't decrease wait state, make
     //	sure we move it further out if anything
-    if(ch->desc) {
-        if(cycle < ch->desc->wait)
-            cycle = ch->desc->wait;
+    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+    if(tmp_desc) {
+        if(cycle < tmp_desc->wait)
+            cycle = tmp_desc->wait;
         else
-            ch->desc->wait = cycle;
+            tmp_desc->wait = cycle;
     }
 
     // if we're in combat, just reschedule the combat proc at
@@ -2214,8 +2220,8 @@ void WAIT_STATE(char_data* ch, int cycle) {
 
         // fix up the command wait state if combat will happen
         //  later than command
-        else if(ch->desc && next > cycle)
-            ch->desc->wait = next;
+        else if(tmp_desc && next > cycle)
+            tmp_desc->wait = next;
 
         // if queued already, unqueue it
         if(ch->timers[COMBAT_TIMER]->queued())
@@ -2239,18 +2245,19 @@ int IS_POLICE(char_data* ch) {
 
 void update_hostname(descriptor_data* desc) {
     char_data*	ch;
-
-    if(!(ch = real_character(desc->character)))
+    char_data* tmp_ch = FindChar(desc->character);
+    if(!tmp_ch || !(ch = real_character(tmp_ch)))
         return;
 
     ch->hostname = desc->hostname;
 }
 
 void check_hostname(descriptor_data* d) {
-    if(d->character->hostname != d->hostname) {
-        if(d->character->hostname)
-            print_ch(d->character, "\n\rLast connected from: %s\n\r",
-                     d->character->hostname.data());
+    char_data* tmp_ch = FindChar(d->character);
+    if(tmp_ch && tmp_ch->hostname != d->hostname) {
+        if(tmp_ch->hostname)
+            print_ch(tmp_ch, "\n\rLast connected from: %s\n\r",
+                     tmp_ch->hostname.data());
 
         update_hostname(d);
     }
@@ -2558,7 +2565,7 @@ char_data* FindAnnoy(char_data* ch) {
 
     /* count possibilities */
     count = 0;
-    CHAR_IN_CHARLIST(tar, rp->people)
+    CHAR_IN_GDLIST(tar, rp->people)
     if(ch != tar && CAN_SEE(ch, tar) && !IS_NPC(tar) && !IS_IMMORTAL(tar))
         count++;
     END;
@@ -2570,7 +2577,7 @@ char_data* FindAnnoy(char_data* ch) {
     // pick a random target
     count = number(1, count);
 
-    CHAR_IN_CHARLIST(tmp, rp->people)
+    CHAR_IN_GDLIST(tmp, rp->people)
     if(ch != tmp && CAN_SEE(ch, tmp) && !IS_NPC(tmp) && !IS_IMMORTAL(tmp)) {
         tar=tmp;
         if(count-- >= 0)
@@ -2888,7 +2895,7 @@ void advance_level(char_data *ch, int clss) {
     update_speed(ch);
 }
 
-void StartLevels(struct char_data *ch) {
+void StartLevels(char_data *ch) {
     int i;
 
     for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
@@ -2938,14 +2945,14 @@ void count_spirit(obj_data* obj) {
 
 void	CreateUndead(int room, int vnum) {
     char		buf[256];
-    struct char_data*	mob = make_mobile(vnum, VIRTUAL);
+    char_data*	mob = make_mobile(vnum, VIRTUAL);
 
     if(!mob) {
         print_log("Problem creating mob vnum %d for CreateUndead", vnum);
         return;
     }
 
-    struct char_data*	zombie = make_mobile(MOB_UNDEAD, VIRTUAL);
+    char_data*	zombie = make_mobile(MOB_UNDEAD, VIRTUAL);
     if(!zombie) {
         print_log("Can't make zombies!");
         extract_char(mob);
@@ -3016,7 +3023,7 @@ void	RaiseUndead(void) {
     print_log("Creating undead in %d rooms", death_rooms.size());
 
     for(rn = death_rooms.begin() ; rn != death_rooms.end() ; rn++) {
-        struct room_data*	rp = real_roomp(*rn);
+        room_data*	rp = real_roomp(*rn);
 
         if(rp) {
             if(!IS_SET(rp->room_flags, SACRED) &&

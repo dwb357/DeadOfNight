@@ -5,12 +5,12 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:20 $
+*  $Revision: 1.10.10.1 $
 ************************************************************************* */
 
-void do_siteban(struct char_data *ch, const char *argument, int cmd);
+void do_siteban(char_data *ch, const char *argument, int cmd);
 void add_ban(bool allow, const char* site, const char* name, int trust, const char* comment);
 
 void boot_bans(void);
@@ -22,6 +22,6 @@ enum CheckBans {
     checkLogin			// can site login old chars
 };
 
-bool BanCheck(struct descriptor_data* data, CheckBans check);
+bool BanCheck(descriptor_data* data, CheckBans check);
 
 #endif

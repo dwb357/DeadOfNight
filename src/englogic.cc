@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:47 $
-*  $Revision: 1.34 $
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:24 $
+*  $Revision: 1.35.2.1 $
 */
 
 #include "system.h"
@@ -388,7 +388,7 @@ int logic_astral_walk(char_data* ch, char_data* vict) {
     if(!(ch->hatefield & HATE_CHAR))
         return 0;
 
-    vector<CHARACTER, ptrfree>::iterator	it;
+    vector<GAMEDATA, ptrfree>::iterator	it;
 
     for(it = ch->hates.clist.begin() ; it != ch->hates.clist.end() ; ++it) {
         char_data*	targ = FindChar(*it);
@@ -404,7 +404,7 @@ int logic_nature_walk(char_data* ch, char_data* vict) {
     if(!(ch->hatefield & HATE_CHAR))
         return 0;
 
-    vector<CHARACTER, ptrfree>::iterator	it;
+    vector<GAMEDATA, ptrfree>::iterator	it;
 
     for(it = ch->hates.clist.begin() ; it != ch->hates.clist.end() ; ++it) {
         char_data*	targ = FindChar(*it);
@@ -422,7 +422,7 @@ int logic_lesser_gate(char_data* ch, char_data* vict) {
     if(!(ch->hatefield & HATE_CHAR))
         return 0;
 
-    vector<CHARACTER, ptrfree>::iterator	it;
+    vector<GAMEDATA, ptrfree>::iterator	it;
 
     for(it = ch->hates.clist.begin() ; it != ch->hates.clist.end() ; ++it) {
         char_data*	targ = FindChar(*it);

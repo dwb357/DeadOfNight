@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.57 $
+*  $Date: 2002/06/07 22:01:49 $
+*  $Revision: 1.58.2.3 $
 */
 #include "system.h"
 
@@ -595,7 +595,7 @@ public:
     }
 
 private:
-    CHARACTER		m_gate1, m_gate2;
+    GAMEDATA		m_gate1, m_gate2;
 };
 
 void do_gateway(COMMAND_ARGS) {
@@ -783,7 +783,7 @@ void do_brainstorm (COMMAND_ARGS) {
         TRUE,ch,0,0,TO_ROOM);
 
     rp = real_roomp(ch->in_room);
-    CHAR_IN_CHARLIST(vict, rp->people)
+    CHAR_IN_GDLIST(vict, rp->people)
     if(ch!=vict && !in_group(ch,vict)) {
         if(!CanHurt(ch, vict))
             send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);

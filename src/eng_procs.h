@@ -4,14 +4,14 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:18 $
+*  $Revision: 1.10.10.1 $
 */
 
 #define MAKE_ENG_PROC(name) \
-    int logic_##name(struct char_data* ch, struct char_data* vict); \
-    void pre_##name(struct char_data* ch, struct char_data* vict);
+    int logic_##name(char_data* ch, char_data* vict); \
+    void pre_##name(char_data* ch, char_data* vict);
 
 /* spells */
 MAKE_ENG_PROC(acid_blast)

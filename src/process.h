@@ -5,16 +5,12 @@
 *  Usage: Contains protos and structs used in handling separate processes *
 * Copyright 1996 - David W. Berry - All Rights Reserved
 *                                                                         *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.6 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:20 $
+*  $Revision: 1.7.4.1 $
 ************************************************************************ */
 
 #include <sys/types.h>
-
-#ifndef __cplusplus
-typedef struct process_t	process_t;
-#endif
 
 struct process_t {
     int		fds[3];		/* fd to read, write, error */

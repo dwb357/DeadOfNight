@@ -3,8 +3,8 @@
   * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:15 $
-*  $Revision: 1.17 $
+*  $Date: 2002/05/22 06:23:23 $
+*  $Revision: 1.18.2.1 $
 */
 
 #include "system.h"
@@ -42,7 +42,7 @@ void FreeFears(char_data *ch) {
 
 int RemHated(char_data *ch, char_data *pud) {
     if (pud) {
-        vector<CHARACTER, ptrfree>::iterator	it = find(ch->hates.clist.begin(),
+        vector<GAMEDATA, ptrfree>::iterator	it = find(ch->hates.clist.begin(),
                 ch->hates.clist.end(),
                 pud->Ident());
 
@@ -61,7 +61,7 @@ int RemHated(char_data *ch, char_data *pud) {
 
 int RemFeared(char_data *ch, char_data *pud) {
     if (pud) {
-        vector<CHARACTER, ptrfree>::iterator	it = find(ch->fears.clist.begin(),
+        vector<GAMEDATA, ptrfree>::iterator	it = find(ch->fears.clist.begin(),
                 ch->fears.clist.end(),
                 pud->Ident());
 
@@ -264,7 +264,7 @@ char_data *FindAHatee(char_data *ch) {
     if (ch->in_room < 0)
         return 0;
 
-    CHAR_IN_CHARLIST(tmp_ch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
     if (Hates(ch, tmp_ch) && CAN_SEE(ch, tmp_ch))
         return(tmp_ch);
     END;
@@ -276,7 +276,7 @@ char_data *FindAFearee(char_data *ch) {
     if (ch->in_room < 0)
         return 0;
 
-    CHAR_IN_CHARLIST(tmp_ch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
     if (Fears(ch, tmp_ch) && (CAN_SEE(ch, tmp_ch))) {
         return(tmp_ch);
     }

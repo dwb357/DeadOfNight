@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/20 22:20:22 $
-*  $Revision: 1.65 $
+*  $Date: 2002/05/22 06:23:24 $
+*  $Revision: 1.66.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -413,9 +413,10 @@ int process_output(descriptor_data *t) {
     /* Cycle thru output queue */
     while (get_from_q(&t->output, i, sizeof(i)))	{
         char_data* snooper;
-        if ((snooper=FindChar(t->snoop.snoop_by)) && (snooper->desc)) {
-            write_to_q("% ",&snooper->desc->output);
-            write_to_q(i,&snooper->desc->output);
+        descriptor_data* tmp_desc;
+        if ((snooper=FindChar(t->snoop.snoop_by)) && (tmp_desc = FindDescriptor(snooper->desc))) {
+            write_to_q("% ",&tmp_desc->output);
+            write_to_q(i,&tmp_desc->output);
         }
         if (write_to_descriptor(t->descriptor, i))
             return(-1);
@@ -501,10 +502,11 @@ int process_input(descriptor_data *t) {
 
             write_to_q(tmp, &t->input);
             char_data* snooper;
-            if((snooper=FindChar(t->snoop.snoop_by))) {
-                write_to_q("% ",&snooper->desc->output);
-                write_to_q(tmp,&snooper->desc->output);
-                write_to_q("\n\r",&snooper->desc->output);
+            descriptor_data* tmp_desc;
+            if((snooper=FindChar(t->snoop.snoop_by)) && (tmp_desc = FindDescriptor(snooper->desc))) {
+                write_to_q("% ",&tmp_desc->output);
+                write_to_q(tmp,&tmp_desc->output);
+                write_to_q("\n\r",&tmp_desc->output);
             }
             if (flag) {
                 snprintf(buffer, sizeof(buffer),
@@ -557,7 +559,7 @@ void close_socket(descriptor_data *d) {
 
     /* remove from the list early so we don't put stuff in our queue
      * if we wind up calling "log" */
-    d->Ident(-1);
+    d->kill();
 
     close(d->descriptor);
     flush_queues(d);
@@ -566,43 +568,44 @@ void close_socket(descriptor_data *d) {
 
     /* Forget snooping */
     char_data* snoop_targ;
-    if ((snoop_targ=FindChar(d->snoop.snooping)))
-        snoop_targ->desc->snoop.snoop_by = 0;
+    descriptor_data* tmp_desc;
+    if ((snoop_targ=FindChar(d->snoop.snooping)) && (tmp_desc=FindDescriptor(snoop_targ->desc)))
+        tmp_desc->snoop.snoop_by = 0;
 
-    if ((snoop_targ=FindChar(d->snoop.snoop_by))) {
+    if ((snoop_targ=FindChar(d->snoop.snoop_by)) && (tmp_desc=FindDescriptor(snoop_targ->desc))) {
         send_to_char("Your victim is no longer among us.\n\r",
                      snoop_targ);
-        snoop_targ->desc->snoop.snooping = 0;
+        tmp_desc->snoop.snooping = 0;
     }
-
-    if ((d->character)) {
+    char_data* tmp_char;
+    if ((tmp_char=FindChar(d->character))) {
         if (d->connected == CON_PLAYING) {
             connected--;
 
-            if(d->character->in_room == ROOM_WOMB) {
-                set_descriptor(d->character, 0);
-                extract_char(d->character);
+            if(tmp_char->in_room == ROOM_WOMB) {
+                set_descriptor(tmp_char, 0);
+                extract_char(tmp_char);
             } else {
-                act("$n has lost $s link.", TRUE, d->character, 0, 0, TO_ROOM);
-                print_see_log(d->character, "Closing link to: %s.",
-                              GET_REAL_NAME(d->character));
-                if (IS_GOD(d->character))
-                    d->character->invis_level = GET_TRUST(d->character);
+                act("$n has lost $s link.", TRUE, tmp_char, 0, 0, TO_ROOM);
+                print_see_log(tmp_char, "Closing link to: %s.",
+                              GET_REAL_NAME(tmp_char));
+                if (IS_GOD(tmp_char))
+                    tmp_char->invis_level = GET_TRUST(tmp_char);
                 else
-                    d->character->invis_level = 1;
-                do_save(d->character, "", 0);
-                set_descriptor(d->character, 0);
-                if(d->character->board)
-                    d->character->board->done();
+                    tmp_char->invis_level = 1;
+                do_save(tmp_char, "", 0);
+                set_descriptor(tmp_char, 0);
+                if(tmp_char->board)
+                    tmp_char->board->done();
             }
         } else {
             snprintf(buf, sizeof(buf), "Losing player: %s",
-                     d->character->name ?
-                     GET_REAL_NAME(d->character) : "unnamed");
+                     tmp_char->name ?
+                     GET_REAL_NAME(tmp_char) : "unnamed");
             slog(buf);
-            WriteToImmort(buf, d->character->invis_level);
-            set_descriptor(d->character, 0);
-            extract_char(d->character);
+            WriteToImmort(buf, tmp_char->invis_level);
+            set_descriptor(tmp_char, 0);
+            extract_char(tmp_char);
         }
     }
 
@@ -635,9 +638,11 @@ void nonblock(int s) {
 
 
 void send_to_char(const char *messg, char_data *ch) {
-    if (ch)
-        if (ch->desc && messg)
-            write_to_q(messg, &ch->desc->output);
+    if (ch) {
+        descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+        if (tmp_desc && messg)
+            write_to_q(messg, &tmp_desc->output);
+    }
 }
 
 
@@ -645,8 +650,9 @@ void save_all(void) {
     descriptor_data *i;
 
     EACH_DESCRIPTOR(i) {
-        if ((i->character)) {
-            SaveChar(NULL, i->character, AUTO_RENT, TRUE);
+        char_data* tmp_char = FindChar(i->character);
+        if ((tmp_char)) {
+            SaveChar(NULL, tmp_char, AUTO_RENT, TRUE);
         }
     }
     END;
@@ -669,8 +675,9 @@ void send_to_all(const char *messg) {
 
     if (messg) {
         EACH_DESCRIPTOR(i) {
-            if (i->character && i->connected == CON_PLAYING)
-                if(!IS_WRITING(i->character))
+            char_data* tmp_char = FindChar(i->character);
+            if (tmp_char && i->connected == CON_PLAYING)
+                if(!IS_WRITING(tmp_char))
                     write_to_q(messg, &i->output);
         }
         END;
@@ -683,8 +690,9 @@ void send_to_indoor(const char *messg) {
 
     if (messg) {
         EACH_DESCRIPTOR(i) {
-            if (i->character && i->connected == CON_PLAYING)
-                if (!OUTSIDE(i->character) && !IS_WRITING(i->character))
+            char_data* tmp_char = FindChar(i->character);
+            if (tmp_char && i->connected == CON_PLAYING)
+                if (!OUTSIDE(tmp_char) && !IS_WRITING(tmp_char))
                     write_to_q(messg, &i->output);
         }
         END;
@@ -696,8 +704,9 @@ void send_to_outdoor(const char *messg) {
 
     if (messg) {
         EACH_DESCRIPTOR(i) {
-            if (i->character && i->connected == CON_PLAYING)
-                if (OUTSIDE(i->character) && !IS_WRITING(i->character))
+            char_data* tmp_char = FindChar(i->character);
+            if (tmp_char && i->connected == CON_PLAYING)
+                if (OUTSIDE(tmp_char) && !IS_WRITING(tmp_char))
                     write_to_q(messg, &i->output);
         }
         END;
@@ -710,8 +719,10 @@ void send_to_except(const char *messg, char_data *ch) {
 
     if (messg) {
         EACH_DESCRIPTOR(i) {
-            if (i->character && ch->desc != i && i->connected == CON_PLAYING
-                    && !IS_WRITING(i->character))
+            char_data* tmp_char = FindChar(i->character);
+            descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+            if (tmp_char && tmp_desc != i && i->connected == CON_PLAYING
+                    && !IS_WRITING(tmp_char))
                 write_to_q(messg, &i->output);
         }
         END;
@@ -722,10 +733,11 @@ void send_to_except(const char *messg, char_data *ch) {
 
 void send_to_room(const char *messg, int room) {
     if (messg)
-        CHAR_IN_CHARLIST(i, real_roomp(room)->people)
-        if (i->desc && !IS_WRITING(i))
-            write_to_q(messg, &i->desc->output);
-    END;
+        CHAR_IN_GDLIST(i, real_roomp(room)->people)
+            descriptor_data* tmp_desc = FindDescriptor(i->desc);
+            if (tmp_desc && !IS_WRITING(i))
+                write_to_q(messg, &tmp_desc->output);
+        END;
 }
 
 
@@ -733,19 +745,21 @@ void send_to_room(const char *messg, int room) {
 
 void send_to_room_except(const char *messg, int room, char_data *ch) {
     if (messg)
-        CHAR_IN_CHARLIST(i, real_roomp(room)->people)
-        if (i != ch && i->desc && !IS_WRITING(i))
-            write_to_q(messg, &i->desc->output);
-    END;
+        CHAR_IN_GDLIST(i, real_roomp(room)->people)
+            descriptor_data* tmp_desc = FindDescriptor(i->desc);
+            if (i != ch && tmp_desc && !IS_WRITING(i))
+                write_to_q(messg, &tmp_desc->output);
+        END;
 }
 
 void send_to_room_except_two(const char *messg, int room,
                              char_data *ch1, char_data *ch2) {
     if (messg)
-        CHAR_IN_CHARLIST(i, real_roomp(room)->people)
-        if (i != ch1 && i != ch2 && i->desc && !IS_WRITING(i))
-            write_to_q(messg, &i->desc->output);
-    END;
+        CHAR_IN_GDLIST(i, real_roomp(room)->people)
+            descriptor_data* tmp_desc = FindDescriptor(i->desc);
+            if (i != ch1 && i != ch2 && tmp_desc && !IS_WRITING(i))
+                write_to_q(messg, &tmp_desc->output);
+        END;
 }
 
 
@@ -781,7 +795,7 @@ void expand_act(char_data* to, const char* str,
                 i = ch ? (ch == to ? "your" : HSHR(ch)) : "<VOID>";
                 break;
             case 'S':
-                i = vict ? (vict == to ? "your" : HSHR(vict)) : "<VOID>";
+                i = vict_obj ? (vict ? (vict == to ? "your" : HSHR(vict)) : "its") : "<VOID>";
                 break;
             case 'e':
                 i = ch ? (ch == to ? "you" : HSSH(ch)) : "<VOID>";
@@ -893,7 +907,7 @@ void act(const char *str, int hide_invisible, char_data *ch,
                       GET_NAME(ch), ch->in_room);
             return;
         }
-        CHAR_IN_CHARLIST(to, rp->people)
+        CHAR_IN_GDLIST(to, rp->people)
         if((to != ch) && (to != (char_data*) vict_obj))
             act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
         END;
@@ -1090,14 +1104,14 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets) {
         sub_write_to_char(ch, tokens, otokens, type);
 
     if (IS_SET(targets, TO_ROOM))
-        CHAR_IN_CHARLIST(to, real_roomp(ch->in_room)->people)
+        CHAR_IN_GDLIST(to, real_roomp(ch->in_room)->people)
         if (to != ch && SEND_OKAY(to))
             sub_write_to_char(to, tokens, otokens, type);
     END;
 }
 
 void immortal_prompt(descriptor_data* point) {
-    char_data* ch = point->character;
+    char_data* ch = FindChar(point->character);
     if (!ch) {
         print_log("Immortal_prompt - invalid character associated with descriptor!!");
         return;  // probably should abort even, this would be rather serious.
@@ -1134,7 +1148,7 @@ void immortal_prompt(descriptor_data* point) {
 }
 
 void mortal_prompt(descriptor_data* point) {
-    char_data* ch = point->character;
+    char_data* ch = FindChar(point->character);
     if (!ch) {
         print_log("Mortal_prompt - invalid character associated with descriptor");
         return; // probably should abort, this is seriously stuffed;
@@ -1178,7 +1192,7 @@ void mortal_prompt(descriptor_data* point) {
 }
 
 void mobile_prompt(descriptor_data* point) {
-    char_data* ch = point->character;
+    char_data* ch = FindChar(point->character);
     if (!ch) {
         print_log("mobile_prompt - invalid character associated with descriptor!!");
         return; // probably should abort - this is serious stuff.
@@ -1193,7 +1207,7 @@ void mobile_prompt(descriptor_data* point) {
 }
 
 void player_prompt(descriptor_data* point) {
-    char_data* ch = point->character;
+    char_data* ch = FindChar(point->character);
     if (!ch) {
         print_log("player_prompt - invalid character associated with descriptor!!");
         return; // probably should abort, this is serious stuff!
@@ -1239,7 +1253,7 @@ void check_idling(char_data *ch) {
 
             drop_unrented(ch);
 
-            d = ch->desc;
+            d = FindDescriptor(ch->desc);
 
             extract_char(ch);
 
@@ -1272,7 +1286,6 @@ descriptor_data::descriptor_data(bool stack)
     wait = 1;
     prompt_timer = 0;
     *buf = '\0';
-    str = 0;
     sstr = NULL;
     input_fun = NULL;
     showstr_head = 0;
@@ -1286,3 +1299,6 @@ descriptor_data::descriptor_data(bool stack)
 }
 
 descriptor_data::~descriptor_data(void) {}
+
+
+

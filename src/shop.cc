@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.42 $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.43.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -399,7 +399,7 @@ void shopping_list( char *arg, char_data *ch,
 
     send_to_char("You can buy:\n\r", ch);
 
-    OBJ_IN_OBJLIST(temp1, keeper->carrying)
+    OBJ_IN_GDLIST(temp1, keeper->carrying)
     if((CAN_SEE_OBJ(ch,temp1)) && (temp1->cost>0)) {
         if(!found_obj)
             print_ch(ch, "Lev  Gold Item\n\r");
@@ -658,7 +658,7 @@ void check_shops(char_data* ch) {
                     if(shop->producing[i] > 0) {
                         bool found = false;
 
-                        OBJ_IN_OBJLIST(obj, mob->carrying)
+                        OBJ_IN_GDLIST(obj, mob->carrying)
                         if(obj->item_number == shop->producing[i]) {
                             found = true;
                             break;

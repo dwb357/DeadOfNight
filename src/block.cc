@@ -1,9 +1,9 @@
 /*
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.40 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:16 $
+*  $Revision: 1.41.2.1 $
 */
 #include "system.h"
 
@@ -63,7 +63,7 @@ public:
         m_inroom = 0;
     };
 
-    virtual bool handle_occur(struct char_data *targ, struct char_data* ch,
+    virtual bool handle_occur(char_data *targ, char_data* ch,
                               OccurType type, int cmd, const void *arg,
                               SpecialProc *sp) {
         switch(type) {
@@ -76,7 +76,7 @@ public:
         return false;
     }
 
-    virtual bool do_command(struct char_data *targ, struct char_data* ch,
+    virtual bool do_command(char_data *targ, char_data* ch,
                             OccurType type, int cmd, const void *arg,
                             SpecialProc *sp) {
         /* this is an intercepted command,
@@ -153,7 +153,7 @@ public:
         }
     }
 
-    bool test(struct char_data *c, struct char_data *v) {
+    bool test(char_data *c, char_data *v) {
         return !HasClass(v, m_class);
     }
 
@@ -169,7 +169,7 @@ public:
                          "$n says '$N, you're not on the guest list.'",
                  "You check and $N isn't on your guest list.") {}
 
-    bool test(struct char_data *c, struct char_data *v) {
+    bool test(char_data *c, char_data *v) {
         return !IS_SET(v->flags, PLR_BUILDER);
     }
 
@@ -308,7 +308,7 @@ public:
 }
 ;
 
-int blocker(struct char_data *targ, struct char_data* ch,
+int blocker(char_data *targ, char_data* ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     block_proc*	proc = (block_proc*) sp->extra;
 

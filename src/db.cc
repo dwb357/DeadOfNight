@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/20 22:20:22 $
-*  $Revision: 1.45 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:17 $
+*  $Revision: 1.45.2.2 $
 ***************************************************************************/
 
 #include "system.h"
@@ -57,12 +57,12 @@
 *  declarations of most of the 'global' variables                         *
 ************************************************************************ */
 
-struct message_list fight_messages[MAX_MESSAGES]; /* fighting messages   */
+message_list fight_messages[MAX_MESSAGES]; /* fighting messages   */
 
 int db_stubs = 0;
 
-struct time_info_data time_info;	/* the infomation about the time   */
-struct weather_data weather_info;	/* the infomation about the weather */
+time_info_data time_info;	/* the infomation about the time   */
+weather_data weather_info;	/* the infomation about the weather */
 
 /* local procedures */
 void reset_time(void);
@@ -178,6 +178,7 @@ void close_world(void) {
     purge_mobiles();
 
     // kill everything in the delete list
+    log("kill deleted");
     purge_deleted();
 
     log("kill events");

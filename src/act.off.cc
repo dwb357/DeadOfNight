@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:45 $
-*  $Revision: 1.35 $
+*  $Date: 2002/05/24 14:58:15 $
+*  $Revision: 1.36.2.1 $
  ************************************************************************* */
 
 #include "system.h"
@@ -38,7 +38,7 @@
 
 void do_hit(COMMAND_ARGS) {
     char arg[MAX_INPUT_LENGTH];
-    struct char_data *victim;
+    char_data *victim;
 
     if (check_peaceful(ch,
                        "You feel too peaceful to contemplate violence.\n\r"))
@@ -70,7 +70,7 @@ void do_hit(COMMAND_ARGS) {
 
 void do_kill(COMMAND_ARGS) {
     char arg[MAX_INPUT_LENGTH];
-    struct char_data *victim;
+    char_data *victim;
 
     if ((GET_TRUST(ch) < TRUST_LRGOD) || IS_NPC(ch)) {
         do_hit(ch, argument, 0);
@@ -96,8 +96,8 @@ void do_kill(COMMAND_ARGS) {
     }
 }
 
-static void order_follower(struct char_data* ch,
-                           struct char_data* victim,
+static void order_follower(char_data* ch,
+                           char_data* victim,
                            char* command) {
     char buf[MAX_STRING_LENGTH];
 
@@ -178,7 +178,7 @@ void do_order(COMMAND_ARGS) {
 
 void do_flee(COMMAND_ARGS) {
     int i, attempt, die, percent, was_room;
-    struct room_data*	rp;
+    room_data*	rp;
 
     if (!ch->fighting) {
         send_to_char("You're not fighting, why flee?\n\r", ch);
@@ -232,7 +232,7 @@ void do_flee(COMMAND_ARGS) {
                 die = MoveOne(ch, attempt);
             }
             if (die == 1) {
-                struct char_data*	opp = FindChar(ch->fighting);
+                char_data*	opp = FindChar(ch->fighting);
 
                 /* The escape has succeded. We'll be nice. */
                 if(opp) {
@@ -271,7 +271,7 @@ void do_flee(COMMAND_ARGS) {
 }
 
 void do_assist(COMMAND_ARGS) {
-    struct char_data *victim, *tmp_ch;
+    char_data *victim, *tmp_ch;
     char victim_name[MAX_INPUT_LENGTH];
 
     if (check_peaceful(ch,"No one should need assistance here.\n\r"))

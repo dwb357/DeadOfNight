@@ -8,18 +8,18 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/20 22:20:31 $
-*  $Revision: 1.88 $
+*  $Date: 2002/06/07 22:01:50 $
+*  $Revision: 1.89.2.4 $
  ************************************************************************* */
 
 #include <sys/types.h>
+#include <typeinfo>
 
 #if !defined(__GNUC__) || __GNUC__ < 2 || (__GNUC_MINOR__ < 6 && __GNUC__ == 2)
 typedef ubyte bool;
 #endif
 
-typedef	long	CHARACTER;
-typedef long	OBJECT;
+typedef long	GAMEDATA;
 typedef dword	experience_t;
 
 #include <cstdio>
@@ -33,6 +33,7 @@ typedef dword	experience_t;
 #include <algorithm>
 #include <list>
 #include <deque>
+#include <map>
 
 #define MAX_STRING_LENGTH   4096
 #define MAX_INPUT_LENGTH     160
@@ -53,7 +54,7 @@ struct time_info_data {
  * memory stuff 
  */
 typedef struct {
-    vector<CHARACTER, ptrfree>	clist;
+    vector<GAMEDATA, ptrfree>	clist;
     int    		sex;	/*number 1=male,2=female,3=both,
     				  4=neut,5=m&n,6=f&n,7=all*/
     int    		race;	/*number */
@@ -83,18 +84,23 @@ struct SpecialProc {
     }
     ~SpecialProc(void) {}
 
-    struct SpecialProc*	next;
+    SpecialProc*	next;
     sstring_t		name;
     void*		proc;	// type checked BEFORE we create
     dword		interest;
     dword		extra;
 };
 
+class affected_type;
+
 /* ======================================================================= */
 /* class game_data: the base class for room_data, obj_data, and char_data  */
 class game_data {
 protected:
     game_data(bool iStack = false) {
+        game_hash.insert(pair<long,game_data*>(currentMax,this));
+        mGlobalIdent=currentMax;
+        currentMax++;
         mLive = true;
         mStack = iStack;
     };
@@ -118,8 +124,23 @@ public:
     bool	stack(void) {
         return mStack;
     }
+    GAMEDATA GlobalIdent() const{
+        return mGlobalIdent;
+    }
+    virtual void affect_modify(byte loc, long mod, long bitv, bool add) = 0;
+    static long currentMax;
+    static map<GAMEDATA, game_data*> game_hash; 
+    static game_data* FindGame(GAMEDATA in) {
+         map<GAMEDATA, game_data*>::iterator temp = game_hash.find(in);
+         if (temp!=game_hash.end())
+             return (*temp).second;
+         else
+             return NULL;
+    }
+    list<affected_type*> affected;
 
 private:
+    GAMEDATA	mGlobalIdent;
     bool	mLive;
     bool	mStack;
 };
@@ -147,45 +168,27 @@ public:
     }
 };
 
-class OBJLIST : public list<OBJECT> {
+class GDLIST : public list<GAMEDATA> {
 public:
-//    typedef list<OBJECT>::iterator iterator;
+    typedef list<GAMEDATA>::iterator iterator;
 
     void erase(iterator it) {
-        list<OBJECT>::erase(it);
+        list<GAMEDATA>::erase(it);
     }
-    void erase(OBJECT targ) {
+    void erase(GAMEDATA targ) {
         iterator	it;
 
         if((it = find(begin(), end(), targ)) != end())
             erase(it);
     }
-    void push_front(OBJECT targ) {
-        list<OBJECT>::insert(begin(), targ);
-    }
-};
-
-class CHARLIST : public list<CHARACTER> {
-public:
-//    typedef list<CHARACTER>::iterator iterator;
-
-    void erase(iterator it) {
-        list<CHARACTER>::erase(it);
-    }
-    void erase(CHARACTER targ) {
-        iterator	it;
-
-        if((it = find(begin(), end(), targ)) != end())
-            erase(it);
-    }
-    void push_front(CHARACTER targ) {
-        list<CHARACTER>::insert(begin(), targ);
+    void push_front(GAMEDATA targ) {
+        list<GAMEDATA>::insert(begin(), targ);
     }
 };
 
 typedef game_list<obj_data*>	obj_list;
 typedef game_list<char_data*>	char_list;
-typedef std::vector<CHARACTER>	CHARACTERS;
+typedef std::vector<GAMEDATA>	GAMEDATAS;
 
 #define LIVE_IN_LIST(type, obj, list)					\
 {									\
@@ -204,27 +207,27 @@ typedef std::vector<CHARACTER>	CHARACTERS;
 
 #define EACH_FOLLOWER(ch, follower)					\
 {									\
-    CHARACTERS	__list = ch->followers;					\
-    CHARACTER __tempIdent = ch->Ident();				\
-    for(CHARACTERS::iterator __it = __list.begin() ; __it != __list.end() ; ++__it) \
+    GAMEDATAS	__list = ch->followers;					\
+    GAMEDATA __tempIdent = ch->Ident();				\
+    for(GAMEDATAS::iterator __it = __list.begin() ; __it != __list.end() ; ++__it) \
     {									\
 	char_data* follower = FindChar(*__it);				\
 	if (follower==NULL || follower->master!=__tempIdent)		\
 	    continue;							\
 
-#define CHAR_IN_CHARLIST(ch, list)					\
+#define CHAR_IN_GDLIST(ch, list)					\
 {									\
-    CHARLIST	__list = list;					\
-    for(CHARLIST::iterator __it = __list.begin() ; __it != __list.end() ; ++__it) \
+    GDLIST	__list = list;					\
+    for(GDLIST::iterator __it = __list.begin() ; __it != __list.end() ; ++__it) \
     {									\
 	char_data* ch = FindChar(*__it);				\
 	if (ch==NULL || !ch->live())					\
 	    continue;							\
 
-#define OBJ_IN_OBJLIST(obj, list)					\
+#define OBJ_IN_GDLIST(obj, list)					\
 {									\
-    OBJLIST	__list = list;					\
-    for(OBJLIST::iterator __it = __list.begin() ; __it != __list.end() ; ++__it) \
+    GDLIST	__list = list;					\
+    for(GDLIST::iterator __it = __list.begin() ; __it != __list.end() ; ++__it) \
     {									\
 	obj_data* obj = FindObject(*__it);				\
 	if (obj==NULL || !obj->live())					\
@@ -273,6 +276,7 @@ public:
     const char*		GetName(void)		{
         return name;
     };
+    void affect_modify(byte loc, long mod, long bitv, bool add);
 
     void		WriteExtra(CTaggedFile& oFile);
     void		WriteFields(CTaggedFile& oFile);
@@ -295,7 +299,7 @@ public:
     FLAGS rest_flags;		// restrictions
 
     int in_room;		/* In what room -1 when conta/carr  */
-    struct obj_affected_type
+    obj_affected_type
                 affected[MAX_OBJ_AFFECT]; /* Which abilities in PC to change  */
 
     sstring_t name;		/* Title of object :get etc.        */
@@ -304,11 +308,11 @@ public:
     sstring_t action_description; /* What to write when used          */
     sstring_t loader;		   // who originally loaded this object
     vector<extra_descr_data>	ex_descriptions;
-    CHARACTER carried_by;	/* Carried by :0 in room/conta   */
-    CHARACTER equipped_by;     /* equipped by :0 in room/conta  */
+    GAMEDATA carried_by;	/* Carried by :0 in room/conta   */
+    GAMEDATA equipped_by;     /* equipped by :0 in room/conta  */
 
-    OBJECT in_obj;		/* In what object NULL when none    */
-    OBJLIST contains;		/* Contains objects                 */
+    GAMEDATA in_obj;		/* In what object NULL when none    */
+    GDLIST contains;		/* Contains objects                 */
 
     sstring_t char_name;
     event_t*   corpse_timer;
@@ -316,11 +320,9 @@ public:
 
     SpecialProc*	specials;
 
-    OBJECT		Ident(void);
-    void		Ident(OBJECT id);
+    GAMEDATA		Ident(void);
 
 private:
-    OBJECT myIdent;		// unique identifier
     void clear(void);
 };
 
@@ -356,6 +358,10 @@ public:
     const char *GetName(void) {
         return name;
     };
+    GAMEDATA Ident() {
+        return GlobalIdent();
+    };
+    void affect_modify(byte loc, long mod, long bitv, bool add);
 
     dword number;               /* Rooms number                       */
     word zone;			/* Room zone (for resetting)          */
@@ -379,18 +385,18 @@ public:
     sstring_t name;		/* Rooms name 'You are ...'           */
     sstring_t description;	/* Shown when entered                 */
     vector<extra_descr_data>	ex_descriptions;
-    struct room_direction_data *dir_option[6]; /* Directions           */
+    room_direction_data *dir_option[6]; /* Directions           */
     FLAGS room_flags;		/* DEATH,DARK ... etc                 */
 
     SpecialProc* specials;	// special proc list
 
-    OBJLIST contents;		/* List of items in room              */
-    CHARLIST people;		/* List of NPC / PC in room           */
+    GDLIST contents;		/* List of items in room              */
+    GDLIST people;		/* List of NPC / PC in room           */
 
     int mob_count;		/* how many in room		       */
     int pcs_in_room;
 
-    CHARLIST lurkers;		// list of mobs that will be back in the
+    GDLIST lurkers;		// list of mobs that will be back in the
     // room come nightfall
 
     vector<mob_death> deaths;	// record of who's died here lately
@@ -420,8 +426,9 @@ bool recognize :
 };
 
 /* ================== Structure for player/non-player ===================== */
-class affected_type;
 class CAliases;
+class Board;
+struct track_path;
 
 class char_data : public game_data, virtual public MTaggedObject {
 public:
@@ -436,6 +443,7 @@ public:
     const char *GetName(void) {
         return name;
     };
+    void affect_modify(byte loc, long mod, long bitv, bool add);
 
     void		WriteExtra(CTaggedFile& oFile);
     void		WriteFields(CTaggedFile& oFile);
@@ -445,7 +453,7 @@ public:
     sstring_t	password;
 
     dword in_room;		/* Location                    */
-    struct Board* board;
+    Board* board;
 
     FLAGS resist;		/* Resistances                  */
     FLAGS immune;		/* Meta Immunities             */
@@ -496,7 +504,7 @@ public:
     time_t motd;		/* PC last time we saw the motd		*/
     time_t imotd;		/* PC last time we saw the imotd	*/
 
-    struct char_ability_data abilities;	/* Abilities                  */
+    char_ability_data abilities;	/* Abilities                  */
 
     word flee;			// hp flee threshold
 
@@ -539,14 +547,14 @@ public:
     word alignment;		/* +-1000 for alignments                  */
     word c_alignment;           /* +-1000 for chosen alignments -Bel     */
 
-    CHARACTER	fighting;	/* Opponent                             */
-    CHARACTER	hunting;	/* Hunting person..                     */
-    CHARACTER	was_fighting;	// who was beating on us when we lost link
+    GAMEDATA	fighting;	/* Opponent                             */
+    GAMEDATA	hunting;	/* Hunting person..                     */
+    GAMEDATA	was_fighting;	// who was beating on us when we lost link
 
-    CHARACTER	binding;	/* binding shapeshifter */
-    CHARACTER	binded_by;	/* bound */
-    CHARACTER	ridden_by;
-    CHARACTER	mounted_on;
+    GAMEDATA	binding;	/* binding shapeshifter */
+    GAMEDATA	binded_by;	/* bound */
+    GAMEDATA	ridden_by;
+    GAMEDATA	mounted_on;
 
     uqword god_cmds;		/* Bitvector of god commands               */
 
@@ -561,19 +569,18 @@ public:
     sstring_t	prompt;
     sstring_t	hostname;
 
-    struct char_skill_data *skills; /* Skills                     */
+    char_skill_data *skills; /* Skills                     */
 
-    affected_type *affected; /* affected by what spells    */
-    OBJECT equipment[MAX_WEAR]; /* Equipment array            */
+    GAMEDATA equipment[MAX_WEAR]; /* Equipment array            */
 
-    OBJLIST carrying;
+    GDLIST carrying;
 
-    struct descriptor_data *desc; /* NULL for mobiles           */
-    CHARACTER orig;		/* Special for polymorph      */
-    CHARACTER curr;
+    GAMEDATA desc; /* NULL for mobiles           */
+    GAMEDATA orig;		/* Special for polymorph      */
+    GAMEDATA curr;
 
-    CHARACTER master;		// Who is char following?
-    CHARACTERS followers;	// who's following us
+    GAMEDATA master;		// Who is char following?
+    GAMEDATAS followers;	// who's following us
 
     dword rent_cost;		/* cost of last offer... */
 
@@ -596,19 +603,17 @@ public:
 
     event_t*			timers[MAX_CHAR_TIMERS];
 
-    struct track_path*		hunt_info;
+    track_path*		hunt_info;
 
-    CHARACTER			other_gate;
+    GAMEDATA			other_gate;
 
-    CHARACTER			reply_to;
+    GAMEDATA			reply_to;
 
     SpecialProc*		specials;
 
-    CHARACTER			Ident(void);
-    void			Ident(CHARACTER);
+    GAMEDATA			Ident(void);
 
 private:
-    CHARACTER		myIdent;
     void clear(void);
 };
 
@@ -644,9 +649,9 @@ struct txt_block {
 typedef deque<txt_block*> txt_q;
 
 struct snoop_data {
-    CHARACTER snooping;
+    GAMEDATA snooping;
     /* Who is this char snooping */
-    CHARACTER snoop_by;
+    GAMEDATA snoop_by;
     /* And who is snooping on this char */
 };
 
@@ -663,6 +668,7 @@ public:
     const char*		GetName(void)		{
         return hostname;
     };
+    void affect_modify(byte loc, long mod, long bitv, bool add);
 
     int descriptor;		/* file descriptor for socket */
     sstring_t	hostname;
@@ -670,10 +676,9 @@ public:
     int wait;			/* wait for how many loops    */
     char *showstr_head;		/* for paging through texts   */
     char *showstr_point;	/*       -                    */
-    char **str;			/* for the modify-str system  */
     int max_str;		/* -                          */
     sstring_t* sstr;		/* alternate form...		*/
-    void (*input_fun)(struct char_data *, char *);
+    void (*input_fun)(char_data *, char *);
     /* for editors etc.           */
     short prompt_timer;	/* control of prompt-printing */
     char buf[MAX_STRING_LENGTH]; /* buffer for raw input       */
@@ -681,24 +686,17 @@ public:
     txt_q output;	       /* q of strings to send       */
     txt_q input;		       /* q of unprocessed input     */
 
-    // Cant change this to CHARACTER - because it is needed during the
-    // connection process, before char_to_world occurs!
-    // there is a 1-1 relationship anyway, so not so important.
-    char_data* character;       /* linked to char             */
+    GAMEDATA character;       /* linked to char             */
 
-    struct snoop_data snoop;	       /* to snoop people.	    */
+    snoop_data snoop;	       /* to snoop people.	    */
     int pwd_attempt;
     int auth_state;		// how authorized are they
     process_t*	ns_proc;
 
     int Ident(void) const {
-        return myIdent;
-    }
-    void Ident(int id) {
-        myIdent = id;
+        return GlobalIdent();
     }
 
-    int myIdent;
 };
 
 struct msg_type {
@@ -708,18 +706,18 @@ struct msg_type {
 };
 
 struct message_type {
-    struct msg_type die_msg;	/* messages when death            */
-    struct msg_type miss_msg;	/* messages when miss             */
-    struct msg_type hit_msg;	/* messages when hit              */
-    struct msg_type sanctuary_msg; /* messages when hit on sanctuary */
-    struct msg_type god_msg;	   /* messages when hit on god       */
-    struct message_type *next;	   /* to next messages of this kind.*/
+    msg_type die_msg;	/* messages when death            */
+    msg_type miss_msg;	/* messages when miss             */
+    msg_type hit_msg;	/* messages when hit              */
+    msg_type sanctuary_msg; /* messages when hit on sanctuary */
+    msg_type god_msg;	   /* messages when hit on god       */
+    message_type *next;	   /* to next messages of this kind.*/
 };
 
 struct message_list {
     int a_type;			/* Attack type */
     int number_of_attacks;	/* How many attack messages to chose from. */
-    struct message_type *msg;	/* List of messages. */
+    message_type *msg;	/* List of messages. */
 };
 
 struct dex_skill_type {

@@ -8,90 +8,90 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:18 $
-*  $Revision: 1.7 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:20 $
+*  $Revision: 1.8.4.1 $
 */
 
-int rivendell_guard (struct char_data* targ, struct char_data *ch,
+int rivendell_guard (char_data* targ, char_data *ch,
                      OccurType type, int cmd, const void *arg,
                      SpecialProc *sp);
-int rivendell_gandalf (struct char_data* targ, struct char_data* ch,
+int rivendell_gandalf (char_data* targ, char_data* ch,
                        OccurType type, int cmd, const void *arg,
                        SpecialProc *sp);
 
-int weaponsmaster (struct char_data* targ, struct char_data* ch,
+int weaponsmaster (char_data* targ, char_data* ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
-int nightmare (struct char_data* targ, struct char_data* ch,
+int nightmare (char_data* targ, char_data* ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
-int astral_cleric (struct char_data* targ, struct char_data* ch,
+int astral_cleric (char_data* targ, char_data* ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int astral_ranger (struct char_data* targ, struct char_data* ch,
+int astral_ranger (char_data* targ, char_data* ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int astral_psionist (struct char_data* targ, struct char_data* ch,
+int astral_psionist (char_data* targ, char_data* ch,
                      OccurType type, int cmd, const void *arg,
                      SpecialProc *sp);
-int astral_beholder (struct char_data* targ, struct char_data* ch,
+int astral_beholder (char_data* targ, char_data* ch,
                      OccurType type, int cmd, const void *arg,
                      SpecialProc *sp);
-int astral_spy (struct char_data* targ, struct char_data* ch,
+int astral_spy (char_data* targ, char_data* ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int githyanki_knight (struct char_data* targ, struct char_data* ch,
+int githyanki_knight (char_data* targ, char_data* ch,
                       OccurType type, int cmd, const void *arg,
                       SpecialProc *sp);
-int githyanki_mage (struct char_data* targ, struct char_data* ch,
+int githyanki_mage (char_data* targ, char_data* ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
-int mage_guildmasters (struct char_data* targ, struct char_data *ch,
+int mage_guildmasters (char_data* targ, char_data *ch,
                        OccurType type, int cmd, const void *arg,
                        SpecialProc *sp);
-int cleric_guildmasters (struct char_data* targ, struct char_data *ch,
+int cleric_guildmasters (char_data* targ, char_data *ch,
                          OccurType type, int cmd, const void *arg,
                          SpecialProc *sp);
-int thief_guildmasters (struct char_data* targ, struct char_data *ch,
+int thief_guildmasters (char_data* targ, char_data *ch,
                         OccurType type, int cmd, const void *arg,
                         SpecialProc *sp);
-int warrior_guildmasters (struct char_data* targ, struct char_data *ch,
+int warrior_guildmasters (char_data* targ, char_data *ch,
                           OccurType type, int cmd, const void *arg,
                           SpecialProc *sp);
-int paladin_guildmasters (struct char_data* targ, struct char_data *ch,
+int paladin_guildmasters (char_data* targ, char_data *ch,
                           OccurType type, int cmd, const void *arg,
                           SpecialProc *sp);
-int druid_guildmasters (struct char_data* targ, struct char_data *ch,
+int druid_guildmasters (char_data* targ, char_data *ch,
                         OccurType type, int cmd, const void *arg,
                         SpecialProc *sp);
-int psi_guildmasters (struct char_data* targ, struct char_data *ch,
+int psi_guildmasters (char_data* targ, char_data *ch,
                       OccurType type, int cmd, const void *arg,
                       SpecialProc *sp);
-int ranger_guildmasters (struct char_data* targ, struct char_data *ch,
+int ranger_guildmasters (char_data* targ, char_data *ch,
                          OccurType type, int cmd, const void *arg,
                          SpecialProc *sp);
-int shifter_guildmasters (struct char_data* targ, struct char_data *ch,
+int shifter_guildmasters (char_data* targ, char_data *ch,
                           OccurType type, int cmd, const void *arg,
                           SpecialProc *sp);
-int bard_guildmasters (struct char_data* targ, struct char_data *ch,
+int bard_guildmasters (char_data* targ, char_data *ch,
                        OccurType type, int cmd, const void *arg,
                        SpecialProc *sp);
 
-int generic_mage(struct char_data* targ, struct char_data *ch,
+int generic_mage(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_cleric(struct char_data* targ, struct char_data *ch,
+int generic_cleric(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_warrior(struct char_data* targ, struct char_data *ch,
+int generic_warrior(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_thief(struct char_data* targ, struct char_data *ch,
+int generic_thief(char_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_paladin(struct char_data* targ, struct char_data *ch,
+int generic_paladin(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_druid(struct char_data* targ, struct char_data *ch,
+int generic_druid(char_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_psi(struct char_data* targ, struct char_data *ch,
+int generic_psi(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_ranger(struct char_data* targ, struct char_data *ch,
+int generic_ranger(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_bard(struct char_data* targ, struct char_data *ch,
+int generic_bard(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 #endif

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/20 23:45:42 $
-*  $Revision: 1.46 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:17 $
+*  $Revision: 1.1.4.2 $
 */
 
 #include "system.h"
@@ -57,6 +57,7 @@
 #include "util_str.h"
 #include "ringlog.h"
 #include "process.h"
+#include "state.h"
 
 static void game_loop(int s);
 static int run_the_game(int port);
@@ -72,7 +73,7 @@ extern "C" {
     to be anywhere I can find */
 #ifndef HPUX
     int select(int width, fd_set* readfds, fd_set* writefds,
-               fd_set* exceptfds, struct timeval* timeout);
+               fd_set* exceptfds, timeval* timeout);
 #endif
 #ifdef __cplusplus
 };
@@ -83,11 +84,8 @@ extern int maxdesc, avail_descs;
 int port;
 
 #define MAX_BUSY	6
-struct time_record	busy_times[MAX_BUSY];
+time_record	busy_times[MAX_BUSY];
 int			busy_count = MAX_BUSY;
-
-#define STATE_NAME(p)	(((p)->character && (p)->character->name) \
-			 ? GET_IDENT(p->character) : "unnamed")
 
 /* *********************************************************************
 *  main game loop and related stuff				       *
@@ -100,7 +98,7 @@ int main (int argc, char **argv) {
     char *dir;
 #ifdef RLIMIT_NOFILE
 
-    struct rlimit rl;
+    rlimit rl;
     int res;
 #endif
 
@@ -260,7 +258,6 @@ int run_the_game(int port) {
         close_whod();
 
 #ifndef USE_GC
-
     if(CHECK_MEMORY_LEAKS) {
         log("kill descriptors");
         while(!descriptor_list.empty()) {
@@ -281,10 +278,8 @@ int run_the_game(int port) {
         dump_allocs(stderr);
 
 #ifdef JAVA
-
         kill_java();
 #endif
-
     }
 #endif
 
@@ -301,11 +296,11 @@ int run_the_game(int port) {
 
 void game_loop(int s) {
     fd_set input_set, output_set, exc_set;
-    struct timeval next_time, now, timeout, opt_time;
+    timeval next_time, now, timeout, opt_time;
     char comm[MAX_INPUT_LENGTH];
     int mask;
-    void (*f)(struct char_data *, char *);
-    struct descriptor_data* point;
+    void (*f)(char_data *, char *);
+    descriptor_data* point;
     int cnt;
 
     opt_time.tv_usec = OPT_USEC; /* Init time values */
@@ -410,13 +405,14 @@ void game_loop(int s) {
                 if (FD_ISSET(point->descriptor, &output_set)) {
                     FD_CLR(point->descriptor, &output_set);
                     if(!point->output.empty()) {
+                        char_data* tmp_char;
                         if (process_output(point) < 0) {
                             FD_CLR(point->descriptor, &exc_set);
                             FD_CLR(point->descriptor, &input_set);
                             close_socket(point);
-                        } else if(point->character)
+                        } else if((tmp_char=FindChar(point->character)))
                             point->prompt_timer =
-                                point->character->prompt_delay;
+                                tmp_char->prompt_delay;
                     } else if(point->connected == CON_DISCONNECT)
                         close_socket(point);
                 }
@@ -465,37 +461,38 @@ void game_loop(int s) {
             if(((--point->wait <= 0) &&
                     get_from_q(&point->input, comm, sizeof(comm))) ||
                     (point->connected < 0)) {
-                if (point->character && point->connected == CON_PLAYING &&
-                        point->character->was_in_room != NOWHERE) {
+                char_data* tmp_char = FindChar(point->character);
+                if (tmp_char && point->connected == CON_PLAYING &&
+                        tmp_char->was_in_room != NOWHERE) {
 
-                    if (point->character->in_room != NOWHERE)
-                        char_from_room(point->character);
-                    char_to_room(point->character, point->character->was_in_room);
-                    point->character->was_in_room = NOWHERE;
-                    act("$n has returned.", TRUE, point->character, 0, 0, TO_ROOM);
+                    if (tmp_char->in_room != NOWHERE)
+                        char_from_room(tmp_char);
+                    char_to_room(tmp_char, tmp_char->was_in_room);
+                    tmp_char->was_in_room = NOWHERE;
+                    act("$n has returned.", TRUE, tmp_char, 0, 0, TO_ROOM);
                 }
 
                 point->wait = 1;
-                if (point->character) {
-                    point->character->timer = 0;
-                    point->prompt_timer = point->character->prompt_delay;
+                if (tmp_char) {
+                    tmp_char->timer = 0;
+                    point->prompt_timer = tmp_char->prompt_delay;
                 } else
                     point->prompt_timer = 3;
 
-                if (point->str || point->sstr) {
+                if (point->sstr) {
                     ring_log(0, "add input: %s: \"%s\"\n", STATE_NAME(point), comm);
                     string_add(point, comm);
                 } else if (point->connected == CON_PLAYING) {
                     if (point->showstr_point) {
                         ring_log(0, "show_string: %s: %s\n", STATE_NAME(point), comm);
                         show_string(point, comm);
-                    } else if((f = point->input_fun) != 0) {
+                    } else if(tmp_char&&(f = point->input_fun) != 0) {
                         ring_log(0, "input func: %s: %s\n", STATE_NAME(point), comm);
                         point->input_fun = NULL;
-                        f(point->character, comm);
-                    } else {
+                        f(tmp_char, comm);
+                    } else if (tmp_char){
                         ring_log(0, "do command: %s: %s\n", STATE_NAME(point), comm);
-                        command_interpreter(point->character, comm, 1);
+                        command_interpreter(tmp_char, comm, 1);
                     }
                 } else {
                     ring_log(0, "nanny(%d): %s: %s\n", point->connected,
@@ -514,7 +511,7 @@ void game_loop(int s) {
             if(point->prompt_timer < 0)
                 continue;
             if(point->prompt_timer-- == 0) {
-                if ((point->str || point->sstr) && !point->showstr_point)
+                if ((point->sstr) && !point->showstr_point)
                     editor_prompt(point);
                 else if (point->connected == CON_PLAYING) {
                     if (point->showstr_point)

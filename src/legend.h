@@ -4,20 +4,20 @@
 /* ************************************************************************
 *  Based on hero.h - Gareth Pearce
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:16 $
-*  $Revision: 1.6 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:19 $
+*  $Revision: 1.1.12.1 $
 ************************************************************************* */
 
 #include "structs.h"
 #include "vnum.h"
 
 /**  Used to create AND to update the legend list. **/
-void add_char_to_legend_list(struct char_data *ch);
-void remove_char_from_legend_list(struct char_data *ch);
+void add_char_to_legend_list(char_data *ch);
+void remove_char_from_legend_list(char_data *ch);
 void kill_legend_list(void);
 
 /*  Test if character is a legend */
-bool is_legend(struct char_data *ch);
+bool is_legend(char_data *ch);
 
 #endif

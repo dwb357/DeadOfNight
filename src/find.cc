@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.24 $
+*  $Date: 2002/05/22 06:23:25 $
+*  $Revision: 1.25.2.1 $
 */
 
 #include "system.h"
@@ -72,13 +72,13 @@ char_data* get_player_vis(char_data* ch, const char* name) {
 
 
 /* Search a given list for an object, and return a pointer to that object */
-obj_data *get_obj_in_list(const char *name, OBJLIST& list) {
+obj_data *get_obj_in_list(const char *name, GDLIST& list) {
     int j, number;
 
     if (IS_UID_OBJ(name)) {
-        OBJECT id = atoi(name + 2);
+        GAMEDATA id = atoi(name + 2);
 
-        OBJ_IN_OBJLIST(obj, list)
+        OBJ_IN_GDLIST(obj, list)
         if (obj->Ident() == id)
             return obj;
         END;
@@ -90,7 +90,7 @@ obj_data *get_obj_in_list(const char *name, OBJLIST& list) {
         return 0;
 
     j = 1;
-    OBJ_IN_OBJLIST(obj, list)
+    OBJ_IN_GDLIST(obj, list)
     if (isname(name, OBJ_NAME(obj))) {
         if (j == number)
             return obj;
@@ -138,9 +138,9 @@ char_data *get_char_room(const char *name, int room) {
     int j, number;
 
     if (IS_UID_CHAR(name)) {
-        CHARACTER id = atoi(name + 2);
+        GAMEDATA id = atoi(name + 2);
 
-        CHAR_IN_CHARLIST(i, real_roomp(room)->people)
+        CHAR_IN_GDLIST(i, real_roomp(room)->people)
         if (i->Ident() == id)
             return i;
         END;
@@ -152,7 +152,7 @@ char_data *get_char_room(const char *name, int room) {
         return 0;
 
     j = 1;
-    CHAR_IN_CHARLIST(i, real_roomp(room)->people)
+    CHAR_IN_GDLIST(i, real_roomp(room)->people)
     if (isname(name, GET_REAL_NAME(i))) {
         if (j == number)
             return i;
@@ -248,7 +248,7 @@ char_data *get_char_room_not_wizinvis(const char *name, int room) {
         return 0;
 
     j = 1;
-    CHAR_IN_CHARLIST(i, real_roomp(room)->people)
+    CHAR_IN_GDLIST(i, real_roomp(room)->people)
     if (isname(name, GET_REAL_NAME(i)) && !GET_INVIS_LEV(i)) {
         if (j == number)
             return i;
@@ -322,12 +322,12 @@ char_data *get_char_by_obj(obj_data *obj, char *name) {
 }
 
 /* finds an object in the equipment of ch */
-obj_data *get_obj_equip(char_data *ch, const char *name) {
+obj_data *get_obj_equip(char_data *ch, const char *name, game_test_func test) {
     obj_data *obj;
     int i, j, number;
 
     if (IS_UID_OBJ(name)) {
-        if ((obj = FindObject(atoi(name + 2))) && obj->equipped_by == ch->Ident())
+        if ((obj = FindObject(atoi(name + 2))) && obj->equipped_by == ch->Ident() && (*test)(ch, obj))
             return obj;
         return NULL;
     }
@@ -337,7 +337,7 @@ obj_data *get_obj_equip(char_data *ch, const char *name) {
 
     for(i=1, j = 1; i < MAX_WEAR && (j <= number); i++)
         if ((obj=FindObject(ch->equipment[i])) && !str_cmp(name, OBJ_NAME(obj)) &&
-                (j++ == number))
+                (j++ == number) && (*test)(ch, obj))
             return obj;
 
     return NULL;
@@ -347,13 +347,13 @@ obj_data *get_obj_equip(char_data *ch, const char *name) {
    Here follows high-level versions of some earlier routines, ie functionst
    which incorporate the actual player-data.
    *********************************************************************** */
-char_data *get_char_room_vis(char_data *ch, const char *name) {
+char_data *get_char_room_vis(char_data *ch, const char *name, game_test_func test) {
     char_data *i;
     int j, number;
 
     if (IS_UID_CHAR(name)) {
         if ((i = FindChar(atoi(name + 2))) && i->in_room == ch->in_room &&
-                CAN_SEE(ch, i))
+                CAN_SEE(ch, i) && (*test)(ch, i))
             return i;
         return NULL;
     }
@@ -365,9 +365,9 @@ char_data *get_char_room_vis(char_data *ch, const char *name) {
         return 0;
 
     j = 1;
-    CHAR_IN_CHARLIST(i, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(i, real_roomp(ch->in_room)->people)
     if (isname(name, GET_IDENT(i)))
-        if (CAN_SEE(ch, i))	{
+        if (CAN_SEE(ch, i) && (*test)(ch, i))	{
             if (j == number)
                 return i;
             j++;
@@ -379,12 +379,12 @@ char_data *get_char_room_vis(char_data *ch, const char *name) {
 
 /* get a character from anywhere in the world, doesn't care much about
    being in the same room... */
-char_data *get_char_vis_world(char_data *ch, const char *name, int *count) {
+char_data *get_char_vis_world(char_data *ch, const char *name, int *count, game_test_func test) {
     char_data *i = 0;
     int j, number;
 
     if (IS_UID_CHAR(name)) {
-        if ((i = FindChar(atoi(name + 2))) && CAN_SEE(ch, i))
+        if ((i = FindChar(atoi(name + 2))) && CAN_SEE(ch, i) && (*test)(ch, i))
             return i;
         return NULL;
     }
@@ -396,7 +396,7 @@ char_data *get_char_vis_world(char_data *ch, const char *name, int *count) {
     number = get_number(&name);
 
     EACH_CHARACTER(i) {
-        if (isname(name, GET_IDENT(i)) && CAN_SEE(ch, i))
+        if (isname(name, GET_IDENT(i)) && CAN_SEE(ch, i) && (*test)(ch, i))
             if(++j == number)
                 return i;
     }
@@ -408,24 +408,24 @@ char_data *get_char_vis_world(char_data *ch, const char *name, int *count) {
     return NULL;
 }
 
-char_data *get_char_vis(char_data *ch, const char *name) {
+char_data *get_char_vis(char_data *ch, const char *name, game_test_func test) {
     char_data *i;
 
     /* check location */
-    if ((i = get_char_room_vis(ch, name)) != 0)
+    if ((i = get_char_room_vis(ch, name, test)) != 0)
         return(i);
 
-    return get_char_vis_world(ch,name, NULL);
+    return get_char_vis_world(ch,name, NULL, test);
 }
 
-obj_data *get_obj_in_list_vis(char_data *ch, const char *name, OBJLIST& list) {
+obj_data *get_obj_in_list_vis(char_data *ch, const char *name, GDLIST& list, game_test_func test) {
     int j, number;
 
     if (IS_UID_OBJ(name)) {
-        OBJECT id = atoi(name + 2);
+        GAMEDATA id = atoi(name + 2);
 
-        OBJ_IN_OBJLIST(obj, list)
-        if(obj->Ident() == id && CAN_SEE_OBJ(ch, obj))
+        OBJ_IN_GDLIST(obj, list)
+        if(obj->Ident() == id && CAN_SEE_OBJ(ch, obj) && (*test)(ch, obj))
             return obj;
         END;
 
@@ -436,8 +436,8 @@ obj_data *get_obj_in_list_vis(char_data *ch, const char *name, OBJLIST& list) {
         return 0;
 
     j = 1;
-    OBJ_IN_OBJLIST(obj, list)
-    if(isname(name, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj)) {
+    OBJ_IN_GDLIST(obj, list)
+    if(isname(name, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj) && (*test)(ch, obj)) {
         if (j == number)
             return obj;
         j++;
@@ -447,12 +447,12 @@ obj_data *get_obj_in_list_vis(char_data *ch, const char *name, OBJLIST& list) {
     return 0;
 }
 
-obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count) {
+obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count, game_test_func test) {
     obj_data *i = 0;
     int j, number;
 
     if (IS_UID_OBJ(name)) {
-        if ((i = FindObject(atoi(name + 2))) && CAN_SEE_OBJ(ch, i))
+        if ((i = FindObject(atoi(name + 2))) && CAN_SEE_OBJ(ch, i) && (*test)(ch, i))
             return i;
         return NULL;
     }
@@ -462,7 +462,7 @@ obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count) {
 
     /* ok.. no luck yet. scan the entire obj list   */
     EACH_OBJECT(i) {
-        if(CAN_SEE_OBJ(ch, i) && isname(name, OBJ_NAME(i)))
+        if(CAN_SEE_OBJ(ch, i) && isname(name, OBJ_NAME(i)) && (*test)(ch, i))
             if(++j == number)
                 return i;
     }
@@ -474,31 +474,75 @@ obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count) {
     return NULL;
 }
 
+struct search_data {
+    int j;
+    int number;
+    bool done;
+    const char* name;
+    char_data* ch;
+    game_test_func func;
+    room_data* answer;
+};
+
+void room_name_search(int num,room_data* room, void* data) {
+    search_data* blah=(search_data*)data;
+    if (!blah->done) 
+        if (!str_cmp(blah->name, room->name) && (*(blah->func))(blah->ch, room))
+            if (++(blah->j)==blah->number) {
+                blah->done=true;
+                blah->answer=room;
+                return;
+            }
+}
+
+room_data *get_room_vis_world(char_data *ch, const char *name, int *count, game_test_func test) {
+    int j, number;
+
+    number = get_number(&name);
+    j = count ? *count : 0;
+    search_data data;
+    data.j=j;
+    data.number=number;
+    data.name=name;
+    data.done=false;
+    data.answer=NULL;
+    data.func=test;
+    data.ch=ch;
+
+    room_iterate(room_name_search,&data);
+    if (data.done)
+        return data.answer;
+    if (count)
+        *count = data.j;
+
+    return NULL;
+}
+
 /*search the entire world for an object, and return a pointer  */
-obj_data *get_obj_vis(char_data *ch, const char *name) {
+obj_data *get_obj_vis(char_data *ch, const char *name, game_test_func test) {
     obj_data *i;
 
     /* scan items carried */
-    if ((i = get_obj_in_list_vis(ch, name, ch->carrying)) != 0)
+    if ((i = get_obj_in_list_vis(ch, name, ch->carrying, test)) != 0)
         return(i);
 
     /* scan room */
-    if((i = get_obj_in_list_vis(ch, name, real_roomp(ch->in_room)->contents)))
+    if((i = get_obj_in_list_vis(ch, name, real_roomp(ch->in_room)->contents, test)))
         return(i);
 
-    return get_obj_vis_world(ch, name, NULL);
+    return get_obj_vis_world(ch, name, NULL, test);
 }
 
-obj_data *get_obj_in_equip_vis(char_data* ch, const char* name) {
+obj_data *get_obj_in_equip_vis(char_data* ch, const char* name, game_test_func test) {
     int i;
     obj_data* obj;
 
     if (IS_UID_OBJ(name)) {
-        OBJECT id = atoi(name + 2);
+        GAMEDATA id = atoi(name + 2);
 
         for(i = 1 ; i < MAX_WEAR ; ++i) {
             if((obj = FindObject(ch->equipment[i])) && obj->Ident() == id &&
-                    CAN_SEE_OBJ(ch, obj))
+                    CAN_SEE_OBJ(ch, obj) && (*test)(ch, obj))
                 return obj;
         }
 
@@ -508,28 +552,28 @@ obj_data *get_obj_in_equip_vis(char_data* ch, const char* name) {
     for(i = 1 ; i < MAX_WEAR ; ++i) {
         if((obj = FindObject(ch->equipment[i])) &&
                 isname(name, OBJ_NAME(obj)) &&
-                CAN_SEE_OBJ(ch, obj))
+                CAN_SEE_OBJ(ch, obj) && (*test)(ch, obj))
             return obj;
     }
 
     return NULL;
 }
 
-obj_data *get_obj_vis_accessible(char_data *ch, const char *name) {
+obj_data *get_obj_vis_accessible(char_data *ch, const char *name, game_test_func test) {
     int j, number;
     room_data* rp = real_roomp(ch->in_room);
 
     if (IS_UID_OBJ(name)) {
-        OBJECT id = atoi(name + 2);
+        GAMEDATA id = atoi(name + 2);
 
         /* scan items carried */
-        OBJ_IN_OBJLIST(obj, ch->carrying)
-        if (obj->Ident() == id && CAN_SEE_OBJ(ch, obj))
+        OBJ_IN_GDLIST(obj, ch->carrying)
+        if (obj->Ident() == id && CAN_SEE_OBJ(ch, obj) && (*test)(ch, obj))
             return obj;
         END;
 
-        OBJ_IN_OBJLIST(obj, rp->contents)
-        if (obj->Ident() == id && CAN_SEE_OBJ(ch, obj))
+        OBJ_IN_GDLIST(obj, rp->contents)
+        if (obj->Ident() == id && CAN_SEE_OBJ(ch, obj) && (*test)(ch, obj))
             return obj;
         END;
 
@@ -541,8 +585,8 @@ obj_data *get_obj_vis_accessible(char_data *ch, const char *name) {
 
     /* scan items carried */
     j = 1;
-    OBJ_IN_OBJLIST(obj, ch->carrying)
-    if (isname(name, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj)) {
+    OBJ_IN_GDLIST(obj, ch->carrying)
+    if (isname(name, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj) && (*test)(ch, obj)) {
         if (j == number)
             return obj;
         else
@@ -550,8 +594,8 @@ obj_data *get_obj_vis_accessible(char_data *ch, const char *name) {
     }
     END;
 
-    OBJ_IN_OBJLIST(obj, rp->contents)
-    if (isname(name, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj)) {
+    OBJ_IN_GDLIST(obj, rp->contents)
+    if (isname(name, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj) && (*test)(ch, obj)) {
         if (j == number)
             return obj;
         else

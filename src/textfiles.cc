@@ -1,9 +1,9 @@
 /*************************************************************************
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.10 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:21 $
+*  $Revision: 1.11.2.1 $
  ************************************************************************* */
 
 #include "system.h"
@@ -47,7 +47,7 @@ string_block imotd;
 time_t imotd_time;
 
 FILE     *help_fl;		/* file for help texts (HELP <kwd>)*/
-struct help_index_element *help_index = 0;
+help_index_element *help_index = 0;
 int top_of_helpt;		/* top of help index table         */
 
 void boot_text_files(void) {
@@ -75,12 +75,12 @@ void kill_text_files(void) {
 }
 
 int help_compare(const void* a, const void* b) {
-    return strcasecmp(((struct help_index_element*) a)->keyword,
-                      ((struct help_index_element*) b)->keyword);
+    return strcasecmp(((help_index_element*) a)->keyword,
+                      ((help_index_element*) b)->keyword);
 }
 
 void build_help_index(void) {
-    struct help_index_element *list = 0;
+    help_index_element *list = 0;
     char buf[81], tmp[81];
     const char *scan;
     long pos;
@@ -106,9 +106,9 @@ void build_help_index(void) {
             if(nr >= max) {
                 max += 16;
                 if (!list) {
-                    CREATE(list, struct help_index_element, max);
+                    CREATE(list, help_index_element, max);
                 } else  {
-                    RECREATE(list, struct help_index_element, max);
+                    RECREATE(list, help_index_element, max);
                 }
             }
 

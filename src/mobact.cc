@@ -4,9 +4,9 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:49 $
-*  $Revision: 1.46 $
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.47.2.1 $
  ************************************************************************* */
 
 #include "system.h"
@@ -56,7 +56,7 @@ char_data *aggro_scan(char_data *mob, int range, int cnd, int *tdr) {
             if (clearpath(mob, rm,i)) {
                 rm = real_roomp(rm)->dir_option[i]->to_room;
                 r++;
-                CHAR_IN_CHARLIST(spud, real_roomp(rm)->people)
+                CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
                 if(CAN_SEE(mob, spud) &&
                         !IS_MOB(spud) &&
                         !IS_GOD(spud) &&
@@ -176,7 +176,7 @@ int MobHunt(char_data *ch) {
     }
 
     ch->persist -= 1;
-    vict = ch->hunt_info->victim;
+    vict = FindChar(ch->hunt_info->victim);
     dest = ch->hunt_info->dest;
 
     if((res = track(ch)) != -1) {
@@ -202,7 +202,7 @@ int MobScavenge(char_data *ch) {
         int max = 1;
         obj_data *best_obj = 0;
 
-        OBJ_IN_OBJLIST(obj, rp->contents)
+        OBJ_IN_GDLIST(obj, rp->contents)
         if (CAN_GET_OBJ(ch, obj)) {
             if (obj->cost > max) {
                 best_obj = obj;
@@ -393,7 +393,7 @@ int AssistFriend( char_data *ch) {
        find the people who are fighting
        */
 
-    CHAR_IN_CHARLIST(tmp_ch, rp->people)
+    CHAR_IN_GDLIST(tmp_ch, rp->people)
     char_data*	race = 0;
 
     if(tmp_ch->fighting && CAN_SEE(ch, tmp_ch)) {
@@ -433,10 +433,10 @@ obj_data* FindABetterWeapon(char_data *mob, obj_data* best, obj_data* obj) {
     return GetDamage(best, mob) >= GetDamage(obj, mob) ? best : obj;
 }
 
-obj_data* FindABetterWeapon(char_data *mob, obj_data* best, OBJLIST& list) {
+obj_data* FindABetterWeapon(char_data *mob, obj_data* best, GDLIST& list) {
     int		dam = best ? GetDamage(best, mob) : 0;
 
-    OBJ_IN_OBJLIST(obj, list)
+    OBJ_IN_GDLIST(obj, list)
     if(IS_WEAPON(obj)) {
         int		t = GetDamage(obj, mob);
 
