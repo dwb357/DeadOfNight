@@ -3,9 +3,9 @@
 *  Usage : Commands mainly moving around objects.                         *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1997/02/13 07:37:03 $
-*  $Revision: 1.15 $
+*  $Author: dwb $
+*  $Date: 1997/03/28 17:14:03 $
+*  $Revision: 1.16 $
 ************************************************************************* */
 
 #include "config.h"
@@ -83,7 +83,10 @@ int get(struct char_data *ch, struct obj_data *obj_object,
      (obj_object->value[0]>=1))
   {
     obj_from_char(obj_object);
-    print_ch(ch,"There was %ld coins.\n\r", obj_object->value[0]);
+    if(obj_object->value[0] == 1)
+	print_ch(ch, "There was a single lousy coin.\n\r");
+    else
+	print_ch(ch, "There were %d coins.\n\r", obj_object->value[0]);
     GET_GOLD(ch) += obj_object->value[0];
     if (GET_GOLD(ch) > 500000 && obj_object->value[0] > 100000 &&
 	(GET_TRUST(ch) < TRUST_IMP)) {
