@@ -1432,7 +1432,7 @@ D2
 S
 #3703
 Temple Antechamber~
-  This sanctuary is filled with an aura of peace and serenity; here you
+  This sanctuary is filled with an aura of peace and serenity.  Here you
 can rest and compose your thoughts as to your next course of action.  The
 healer glances towards you with concern and murmurs a prayer of
 restoration and healing on your behalf.  You can hear the echo of your
@@ -2903,7 +2903,8 @@ Rambler's Haven~
 rest your weary bones on an old log if you so choose.  Many wild herbs
 and flowers are known to grow in this region which would add welcome
 additions to an herbalist's medicinal bag.  Lavender, echinacea,
-eucalyptus, sage and rosemary are all within a hands grasp, growing wild.
+eucalyptus, sage and rosemary are all within a hand's grasp, growing
+wild.
 ~
 100 524288 3
 D0
@@ -3688,7 +3689,7 @@ S
 A Room in the Inn~
   The innkeeper sets your bags down inside this most comfortable room.  A
 toasty fire crackles happily in the hearth, and the luxury of laying your
-weary bones against the plush down comforter that cover the Inn's lovely
+weary bones against the plush down comforters that cover the Inn's lovely
 beds will be heaven itself.  Here you can forget your mission, relax into
 the warmth and softness, and drift off into peaceful slumber.
 ~
@@ -3916,9 +3917,9 @@ D0
 0 0 3826
 E
 sign~
-List shows you what I have in stock
-Buy obviously buys something
-and I wonder if you can figure out what sell does?
+  List shows you what I have in stock
+  Buy obviously buys something
+  and I wonder if you can figure out what sell does?
 - Bronwin
 ~
 S

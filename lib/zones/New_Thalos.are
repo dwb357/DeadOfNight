@@ -715,9 +715,9 @@ A salted herring lies here.
 L
 5
 #1558
-muscle~
-a muscle~
-A muscle lies here.
+mussel~
+a mussel~
+A mussel lies here.
 ~
 ~
 19 0 1 0
@@ -1026,10 +1026,10 @@ D3
 S
 #1608
 The Southwestern Market Square~
-  This area of the market seems relatively quiet, save the high pitch
+  This area of the market seems relatively quiet, save the high pitched
 banter of the shopkeepers attempting to lure you into their stores. 
 South you see the bread stand and west is the entrance to the general
-store. The market's sprawl continues east and north of here. 
+store.  The market's sprawl continues east and north of here. 
 ~
 26 524288 1
 D0
@@ -2684,8 +2684,8 @@ D3
 0 -1 1682
 E
 cloud~
-Peering into the misty cloud the form a huge conch shell seems to fade
-in and out. Perhaps this is somehow the entrance to the next challenge
+  Peering into the misty cloud the form a huge conch shell seems to fade
+in and out.  Perhaps this is somehow the entrance to the next challenge.
 ~
 S
 #1693

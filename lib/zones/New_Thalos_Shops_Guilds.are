@@ -236,7 +236,7 @@ abdul armorer~
 Abdul the armorer~
 Abdul stands here, waiting to help you.
 ~
-Abdul returns your gaze with a steady eye. You quickly glance away under
+Abdul returns your gaze with a steady eye.  You quickly glance away under
 his cold stare and place your order.
 ~
 3 0 0 A 1
@@ -380,7 +380,7 @@ a harem girl~
 A lovely, veiled harem girl stands here.
 ~
 You see a dark skinned beauty, wearing almost transparent silks and 
-light blue veil. Her loyalty to the sultan is unwavering.
+light blue veil.  Her loyalty to the sultan is unwavering.
 ~
 130 0 0 A 0
 5 16 16 20 1d1+3
@@ -397,7 +397,7 @@ jailor~
 the New Thalos jailor~
 The Jailor sleeps here, snoring loudly.
 ~
-You see a pathetic soul lying here. Some ex-nobleman that has fallen out
+You see a pathetic soul lying here.  Some ex-nobleman that has fallen out
 of grace with the Sultan.
 ~
 130 0 -100 A 0
@@ -801,7 +801,7 @@ giant hornet~
 the giant hornet~
 The giant hornet hovers here.
 ~
-The giant hornet hits you very hard! That REALLY hurt! You wish you
+The giant hornet hits you very hard!  That REALLY hurt!  You wish you
 wounds would stop BLEEDING so much!
 ~
 96 0 0 A 0
@@ -943,7 +943,7 @@ gardener~
 the gardener~
 A small elf stands here tending the garden.
 ~
-A young elf stands here in dirt covered overalls. He seems to be weeding
+A young elf stands here in dirt covered overalls.  He seems to be weeding
 his garden.
 ~
 3 0 0 A 0
@@ -963,7 +963,7 @@ nightmare demon horse~
 the nightmare~
 A large horse, black as night, stands here.
 ~
-You see the largest horse you have ever seen before. Standing 10' at the
+You see the largest horse you have ever seen before.  Standing 10' at the
 shoulder he breathes flame from his nostrils and leaps to protect his
 love.
 ~
@@ -1053,7 +1053,7 @@ flaming efreet~
 an efreet~
 A huge flaming figure stands here, with a glint of evil in his eyes.
 ~
-The creature is formed entirely of flames. The creature gives off an
+The creature is formed entirely of flames.  The creature gives off an
 intense heat.
 ~
 32806 167772160 -1000 A 2
@@ -1964,8 +1964,8 @@ D2
 0 -1 1818
 E
 statue~
-Looking up the huge statue you see Loki calmly gazing out across
-his lands, he seems pleased.
+  Looking up the huge statue you see Loki calmly gazing out across his
+lands.  He seems pleased.
 ~
 S
 #1815
@@ -2261,7 +2261,7 @@ D3
 0 -1 1616
 E
 vat~
-You think you hear noises from the vat... nah.
+  You think you hear noises from the vat... nah.
 ~
 S
 #1832
@@ -2469,7 +2469,7 @@ Igor's Implements of Destruction~
 weapons.  Huge swords and wicked looking axes hang on pegs around the
 room.  A dwarf sits at a bench in the back hammering away on his latest
 creation.  It is here you can buy rare and exotic items not found in
-other parts of the world.  A note catches your eye. 
+other parts of the world.
 ~
 61 526440 0
 D0
@@ -2664,7 +2664,7 @@ S
 The Hay Loft~
   Not as big as the ones you see on farms in the country, this hay loft
 serves as a storage area for the horses in the stables.  The young boy
-you saw with the shovel seems to have takes up residence on the second
+you saw with the shovel seems to have taken up residence on the second
 story. 
 ~
 61 524296 0
@@ -2810,7 +2810,7 @@ gate~
 33 1551 1859
 S
 #1868
-North-West Tower~
+Northwest Tower~
   You stand on one of the four towers guarding the city.  The view from
 here is great!  To the west you see the tall mountains that make up the
 divide between here an Midgaard.  The Ishtar River slowly flows from that
@@ -2827,7 +2827,7 @@ S
 Guard House~
   You stand inside the northern of the two main guard houses.  Strong
 guards are seated here, playing cards.  The stone interior is clean but
-bare walled save the weapons and armor mounted in the walls. The only
+bare walled save the weapons and armor mounted in the walls.  The only
 exit is south. 
 ~
 61 524296 0
@@ -2856,7 +2856,7 @@ D3
 0 -1 1880
 S
 #1871
-North-East Tower~
+Northeast Tower~
   You stand on one of the four towers guarding the city.  To the north
 you see the wide plains and then the forest.  South of here you see the
 city and the great eastern desert beyond. 
@@ -3300,7 +3300,7 @@ D2
 0 -1 1895
 S
 #1897
-Small room~
+Small Room~
   This is secret chamber allowing the Sultan direct access to his harem
 at any time he chooses. 
 ~

@@ -117,8 +117,8 @@ nimhoik low paladin guildguard~
 Nimhoik the paladin guildguard~
 Nimhoik, the paladin guildguard, stands on duty here.
 ~
-He is an experienced paladin, and will guard the paladin's guild with his
-life.  His superior knowledge of combat make him a deadly opponent.
+He is an experienced paladin and will guard the paladin's guild with his
+life.  His superior knowledge of combat makes him a deadly opponent.
 ~
 3 0 800 A 2
 22 -1 -1 22d8+299 3d8+9
@@ -512,7 +512,7 @@ The thieves' guild is this way
 0 -1 1230
 S
 #1188
-Midgaard Tower -- Upper level~
+Midgaard Tower - Upper Level~
   This is the upper level of Midgaard's tower keep.  You see shops off in
 all directions.  You hear music and smell liquor wafting down from above.
 The staircase up must lead to the local INN and TAVERN!
@@ -544,7 +544,7 @@ D5
 0 -1 1228
 S
 #1189
-Midgaard Tower -- Lower level~
+Midgaard Tower - Lower Level~
   This is the lower level of Midgaard's tower keep.  You see shops off in
 all directions.  A putrid odor rises through a grating in the floor.  The
 town DUMP must be below! 

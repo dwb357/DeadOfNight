@@ -69,7 +69,7 @@ F
 ~
 #1331
 saber tiger~
-the saber tooth Tiger~
+the saber tooth tiger~
 A huge saber tooth tiger is here, growling angrily.
 ~
 His fangs are enormous and he is nearly 6' at the shoulder!
@@ -121,7 +121,7 @@ A small silver vial rests here.
 12 83 -1 -1
 1 3300 500
 #1329
-potion sanc purple~
+potion sanc purple sanctuary~
 a purple potion~
 A purple potion is here.
 ~
@@ -159,12 +159,12 @@ A small fuzzy dart is lying here, with a glint of green at the tip.
 #ROOMS
 #1327
 Deadly Creatures Exhibit~
-  This is the entrance room to the dangerous creatures exhibit.
-They've done a wonderful job of modeling a cave, this room is full
-of stalactites and stalagmites, and deep shadows lurk behind every
-one. There is a sign against the north wall and a iron door to the
-east. There is also a plaque on the west wall.  A small note flutters
-on the floor. 
+  This is the entrance room to the dangerous creatures exhibit.  They've
+done a wonderful job of modeling a cave - this room is full of
+stalactites and stalagmites, and deep shadows lurk behind every one. 
+There is a sign against the north wall and an iron door to the east. 
+There is also a plaque on the west wall.  A small note flutters on the
+floor. 
 ~
 55 0 0
 D0
@@ -179,13 +179,13 @@ door iron~
 1 1255 1282
 E
 note small~
-   The note reads : Hey Bob, do you think we could get some cages for the
-animals anytime soon?  I'm really tired of herding the alligators
-out of the polar bear exhibit
+  The note reads: Hey Bob, do you think we could get some cages for the
+animals any time soon?  I'm really tired of herding the alligators out of
+the polar bear exhibit.
 ~
 E
 plaque~
-   'The Hell Hound is a vicious and nasty canine.  They can be found in
+  'The Hell Hound is a vicious and nasty canine.  They can be found in
 warm climates, and in dungeons and zoos everywhere.'
 ~
 E
@@ -193,17 +193,16 @@ sign~
 The sign reads:
     CAUTION:  This is a one way trip.  Do not stray from the path!
     Follow the Signs.  It is strongly suggested that you do not enter
-    the creature's burrows.  Management is not responsible for any death,
-    dismemberment, or digestion.  Have a pleasant day.
+    the creature's burrows.  Management is not responsible for any death,    
+dismemberment, or digestion.  Have a pleasant day.
 ~
 S
 #1328
 Cavern~
-  As you enter this room, the passage slides shut behind you.
-This place has a high vaulted ceiling, and huge boulders are strewn
-about. There are small caves in all directions but west, and to the
-west there is a large glowing sign that reads 'EXIT'.  There is also
-a plaque on the east wall. 
+  As you enter this room, the passage slides shut behind you.  This place
+has a high vaulted ceiling and huge boulders are strewn about.  There are
+small caves in all directions but west, and to the west there is a large
+glowing sign that reads 'EXIT'.  There is also a plaque on the east wall. 
 ~
 55 0 0
 D0
@@ -228,15 +227,15 @@ You see a desert scene
 0 -1 1332
 E
 plaque~
-   'The Belgian Slasher monkey is a fierce warrior, with EXTREMELY sharp
-fangs.   It is always docile, except when intruders enter its lair,
-like you have.'
+  'The Belgian Slasher monkey is a fierce warrior, with EXTREMELY sharp
+fangs.  It is always docile, except when intruders enter its lair... like
+you have.'
 ~
 S
 #1329
 Cramped Cave~
-  This cave is tiny, and there is barely enough room for you here.
-The place reeks of droppings and rotting meat. 
+  This cave is tiny, and there is barely enough room for you here.  The
+place reeks of droppings and rotting meat. 
 ~
 55 0 0
 D2
@@ -247,8 +246,8 @@ You see the main cavern
 S
 #1330
 Cramped Cave~
-  This cave is tiny, and there is barely enough room for you here.
-The place reeks of droppings and rotting meat. 
+  This cave is tiny, and there is barely enough room for you here.  The
+place reeks of droppings and rotting meat. 
 ~
 55 0 0
 D3
@@ -259,8 +258,8 @@ You see the main cavern
 S
 #1331
 Cramped Cave~
-  This cave is tiny, and there is barely enough room for you here.
-The place reeks of droppings and rotting meat. 
+  This cave is tiny, and there is barely enough room for you here.  The
+place reeks of droppings and rotting meat. 
 ~
 55 0 0
 D0
@@ -271,12 +270,11 @@ You see the main cavern
 S
 #1332
 Desert Scene~
-  The passageway from the cavern section slides closed behind
-you... Before you a vast desert seems to stretch, but it is all
-an illusion. Dunes and cacti make perfect hiding places for deadly
-creatures.  There is a sign that reads 'EXIT' to the south.  You can
-see burrows in all other directions.  There is a plaque against the
-eastern wall 
+  The passageway from the cavern section slides closed behind you... 
+Before you a vast desert seems to stretch, but it is all an illusion. 
+Dunes and cacti make perfect hiding places for deadly creatures.  There
+is a sign that reads 'EXIT' to the south.  You can see burrows in all
+other directions.  There is a plaque against the eastern wall 
 ~
 55 0 0
 D0
@@ -301,9 +299,9 @@ You see the burrow of some large carnivore
 0 -1 1335
 E
 plaque~
-   'The giant cocorada bug is native to the rain forests of south America.
-Noted for its incredible ability to adapt to any environment (even that of
-suburban north America), we have placed it here, in the desert, in
+  'The giant cocorada bug is native to the rain forests of south America. 
+Noted for its incredible ability to adapt to any environment (even that
+of suburban north America), we have placed it here, in the desert, in
 order to impress you.  Beware, Cocorada are very fast, and very
 dangerous.'
 ~
@@ -344,9 +342,8 @@ S
 #1336
 Arctic Scene~
   The passageway slides shut behind you...  You see a huge glacial ice
-plain, Brrrrrrrrrr!  Ice caverns face in all directions but south.
-To the south you see a sign marked 'EXIT'.  To the east you see a
-plaque. 
+plain - brrrrrrrrrr!  Ice caverns face in all directions but south.  To
+the south you see a sign marked 'EXIT'.  To the east you see a plaque. 
 ~
 55 0 0
 D0
@@ -371,18 +368,18 @@ You see a frigid ice cave
 0 -1 1339
 E
 plaque~
-   'The polar bear is the largest and most powerful of all the bears.  These
-have been taken from the wild, starved and beaten, so they are exceptionally
-angry and hungry.  (Just kidding.  We didn't beat them or starve
-them.  They are just really aggressive).'
+  'The polar bear is the largest and most powerful of all the bears. 
+These have been taken from the wild, starved and beaten, so they are
+exceptionally angry and hungry.  (Just kidding.  We didn't beat them or
+starve them.  They are just really aggressive).'
 ~
 S
 #1337
-Ice cave~
-  There is only enough room for one in here, you and some
-creature... You can see bits of frozen flesh here and there. 
+Ice Cave~
+  There is only enough room for two in here, you and some creature... 
+You can see bits of frozen flesh here and there. 
 ~
-55 0 0
+55 256 0 2
 D2
 You can see the Arctic Exhibit
 ~
@@ -390,11 +387,11 @@ You can see the Arctic Exhibit
 0 -1 1336
 S
 #1338
-Ice cave~
-  There is only enough room for one in here, you and some
-creature... You can see bits of frozen flesh here and there. 
+Ice Cave~
+  There is only enough room for two in here, you and some creature... 
+You can see bits of frozen flesh here and there. 
 ~
-55 0 0
+55 256 0 2
 D3
 You can see the Arctic Exhibit
 ~
@@ -402,11 +399,11 @@ You can see the Arctic Exhibit
 0 -1 1336
 S
 #1339
-Ice cave~
-  There is only enough room for one in here, you and some
-creature... You can see bits of frozen flesh here and there. 
+Ice Cave~
+  There is only enough room for two in here, you and some creature... 
+You can see bits of frozen flesh here and there. 
 ~
-55 0 0
+55 256 0 2
 D1
 You can see the Arctic Exhibit
 ~
@@ -415,10 +412,10 @@ You can see the Arctic Exhibit
 S
 #1340
 Jungle Scene~
-  As the passageway shuts behind you, you enter a humid, tropical
-jungle, with giant trees and large creatures.  There is a dark cave
-in each directions save east, and that way has a large sign marked
-'EXIT'. There is a plaque on the western wall 
+  As the passageway shuts behind you, you enter a humid, tropical jungle,
+with giant trees and large creatures.  There is a dark cave in each
+directions save east, and that way has a large sign marked 'EXIT'.  There
+is a plaque on the western wall 
 ~
 55 0 0
 D0
@@ -443,12 +440,12 @@ You can see a stone cave.
 0 -1 1343
 E
 plaque~
-   'The jungle is the home of the giant jungle alligator, noted for its
+  'The jungle is the home of the giant jungle alligator, noted for its
 ability to not live in the swamps.  Very mean, and very dangerous.'
 ~
 S
 #1341
-Stone cave~
+Stone Cave~
   The place reeks of rotting flesh.  The inhabitants must be truly
 brutal.  There is a large pile of bones in the corner. 
 ~
@@ -460,12 +457,12 @@ You see the jungle scene
 0 -1 1340
 E
 bones pile~
-You are getting ill just looking at the gobbets of meat and blood
-still clinging to the fresh bones.
+  You are getting ill just looking at the gobbets of meat and blood still
+clinging to the fresh bones.
 ~
 S
 #1342
-Stone cave~
+Stone Cave~
   The place reeks of rotting flesh.  The inhabitants must be truly
 brutal.  There is a large pile of bones in the corner. 
 ~
@@ -477,12 +474,12 @@ You see the jungle scene
 0 -1 1340
 E
 bones pile~
-You are getting ill just looking at the gobbets of meat and blood
-still clinging to the fresh bones.
+  You are getting ill just looking at the gobbets of meat and blood still
+clinging to the fresh bones.
 ~
 S
 #1343
-Stone cave~
+Stone Cave~
   The place reeks of rotting flesh.  The inhabitants must be truly
 brutal.  There is a large pile of bones in the corner. 
 ~
@@ -494,16 +491,16 @@ You see the jungle scene
 0 -1 1340
 E
 bones pile~
-You are getting ill just looking at the gobbets of meat and blood
-still clinging to the fresh bones.
+  You are getting ill just looking at the gobbets of meat and blood still
+clinging to the fresh bones.
 ~
 S
 #1344
 Plains Exhibit~
-  The exit slides shut behind you....  The tall grass hides the
-movement of the creatures that live here.  It is impossible to tell
-how many deadly creatures live here.  There is a plaque on the wall,
-and to the north is a sign reading 'EXIT' 
+  The exit slides shut behind you...  The tall grass hides the movement
+of the creatures that live here.  It is impossible to tell how many
+deadly creatures live here.  There is a plaque on the wall, and to the
+north is a sign reading 'EXIT' 
 ~
 55 0 0
 D0
@@ -529,14 +526,15 @@ You can see a large cave
 E
 plaque~
   'The saber-toothed tiger is the most dangerous of all the great cats.
-Standing as high as 5' at the shoulder, and possessing huge fangs, these
-creatures are deadly in the extreme, a fitting final exhibit for our Zoo.'
+Standing as high as 5' at the shoulder and possessing huge fangs, these
+creatures are deadly in the extreme, a fitting final exhibit for our
+Zoo.'
 ~
 S
 #1345
 Large Cave~
-  This is yet another animal den.  More bones are scattered about.
-And yes, it smells awful. 
+  This is yet another animal den.  More bones are scattered about.  And
+yes, it smells awful. 
 ~
 55 0 0
 D3
@@ -547,8 +545,8 @@ You can see the Plains exhibit
 S
 #1346
 Large Cave~
-  This is yet another animal den.  More bones are scattered about.
-And yes, it smells awful. 
+  This is yet another animal den.  More bones are scattered about.  And
+yes, it smells awful. 
 ~
 55 0 0
 D0
@@ -559,8 +557,8 @@ You can see the Plains exhibit
 S
 #1347
 Large Cave~
-  This is yet another animal den.  More bones are scattered about.
-And yes, it smells awful. 
+  This is yet another animal den.  More bones are scattered about.  And
+yes, it smells awful. 
 ~
 55 0 0
 D1
@@ -569,6 +567,29 @@ You can see the Plains exhibit
 ~
 0 -1 1344
 S
+#LAYOUT
+1327 1 500 500 550 550
+1328 1 300 500 350 550
+1329 1 100 500 150 550
+1330 1 300 700 350 750
+1331 1 500 500 550 550
+1332 1 300 300 350 350
+1333 1 100 300 150 350
+1334 1 300 500 350 550
+1335 1 300 100 350 150
+1336 1 500 300 550 350
+1337 1 300 300 350 350
+1338 1 500 500 550 550
+1339 1 500 100 550 150
+1340 1 700 300 750 350
+1341 1 500 300 550 350
+1342 1 900 300 950 350
+1343 1 700 100 750 150
+1344 1 700 500 750 550
+1345 1 700 700 750 750
+1346 1 900 500 950 550
+1347 1 700 300 750 350
+~
 #ZONE
 #1550
 Deadly Creatures Exhibit~
