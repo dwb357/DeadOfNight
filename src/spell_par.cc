@@ -5,8 +5,8 @@
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2001/10/29 04:04:38 $
-*  $Revision: 1.57.2.1 $
+*  $Date: 2001/10/29 06:55:18 $
+*  $Revision: 1.57.2.2 $
  ************************************************************************* */
 
 #include "config.h"
@@ -278,7 +278,6 @@ void stop_follower(char_data *ch, bool expire)
     if (!master) return;
 
     act("You stop following $N.", FALSE, ch, 0, master, TO_CHAR);
-
     if (IS_AFFECTED(ch, AFF_CHARM)) 
     {
 	act("$n no longer follows $N!",
@@ -317,12 +316,14 @@ void stop_follower(char_data *ch, bool expire)
 /* Called when a character that follows/is followed dies */
 void die_follower(char_data *ch)
 {
-    if (ch->master)
+    if (ch->master) {
 	stop_follower(ch, false);
+	}
 
-    EACH_FOLLOWER(ch, dude)
-	stop_follower(dude, false);
-    END;
+// EACH_CHARACTER is the devil if you remove something mid-iteration
+	for (;ch->followers.size()>=1;) {
+	  stop_follower( FindChar( ch->followers.back() ), false );
+	}
 }
 
 
