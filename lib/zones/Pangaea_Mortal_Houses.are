@@ -54,7 +54,7 @@ use~
 0 0 0 0
 1 200000 1
 #7956
-mortal key 2149~
+bourbaki mortal key 2149~
 a Pangaean key~
 A key of Pangaean make lies here.
 ~
@@ -943,6 +943,8 @@ D2
 ~
 ~
 3 0 7960
+P
+house -limited=45 bourbaki
 S
 #7987
 A bedroom~
