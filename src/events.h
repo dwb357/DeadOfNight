@@ -2,13 +2,15 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:40 $
-*  $Revision: 1.4 $
+*  $Date: 1997/09/30 01:33:56 $
+*  $Revision: 1.6 $
  */
 
 #ifndef __EVENTS__
 #define __EVENTS__
 
+#include "util_mem.h"
+#define Allocator debug_allocator
 #include <deque>
 #include <stdarg.h>
 
