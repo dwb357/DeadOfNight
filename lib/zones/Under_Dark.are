@@ -805,6 +805,6 @@ E 1     10578     1     16    load staff on cleric
 M 0     10581     5     10607    load mermaids
 M 0     10581     5     10608    load mermaids
 *
-D 0     1010     1     1    close door east in room 1010
-D 0     1007     1     1    secret door closed
+D 0     10585     1     1    close door east in room 1010
+D 0     10582     1     1    secret door closed
 S
