@@ -1,26 +1,15 @@
 
-FILE.lst =	tinyworld.lst
-ZONES = 	$(shell sed -e 's/[ 	].*//g' $(FILE.lst) | sed -e '/^\#/d')
-FILES.are =	$(addsuffix .are, $(ZONES))
 FILES.null =	ban.list
 SUBS =		books rooms
 FILES.dtd =	$(addsuffix /DeadOfNight.dtd, $(SUBS))
 
-install:	$(SUBS) tinyworld.zon $(FILES.null) $(FILES.dtd) players.d help_table.xml
+install:	$(SUBS) $(FILES.null) $(FILES.dtd) players.d help_table.xml
 
 distclean:	clean
 
 clean:
-	rm -rf tinyworld.zon
-	rm -rf tinyworld.mob
-	rm -rf tinyworld.obj
-	rm -rf tinyworld.wld
-	rm -rf tinyworld.shp
 
 include ../make.config
-
-tinyworld.zon: $(FILE.lst) $(FILES.are)
-	$(PERL) ../bin/maketiny $(FILE.lst)
 
 $(FILES.null):
 	cp /dev/null $@
@@ -37,6 +26,3 @@ players.d:	DeadOfNight.dtd
 		install -m2770 -d players.d/$$i ; \
 		ln -sf ../../DeadOfNight.dtd players.d/$$i ; \
 	done
-
-vpath %.are zones
-
