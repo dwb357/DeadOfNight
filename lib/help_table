@@ -757,20 +757,25 @@ his/her/its skills, strength, mana, hitpoints etc. In addition, 'stat
 room' will give you useful information about the room you are in.
 #
 "ORDER"
+Syntax: order <mob> <command>
 
   Order allows you to command your followers to do things.  ie: order
-giant hit Sisyphus
+giant hit Sisyphus.  As a special form <mob> could be one of
+"followers", "follower", or "all" which will order each of your
+followrs in the same room.  Another special form is all.<mob> which
+would issue the order to each mob with that name.
 
   However, if the subject is not under your control (ie: your charm
 over them has worn off), they will give you an indifferent look :)
-
-  To have all your followers do something type: order followers
-<action>
 
 *note* Most of the followers which you are likely to aquire are not
        equiped to see in the dark. If you give them an order at night
        make sure they either have a light to see by or are bespelled
        to see at night.
+
+Examples: order all bounce
+          order all.monkey climb tree
+          order malice at zifnab slay zifnab
 
 See also: GROUP
           TRUE SIGHT, INFRAVISION, DETECT INVISIBLE
@@ -823,7 +828,7 @@ Commands mainly for social interaction:
  ack        | curtsey   | groan    | pant    | sing     | twiddle   
  apologize  | dance     | grope    | pat     | slap     | wave  
  applaud    | daydream  | grovel   | peer    | smirk    | whine  
- beep       | die       | growl    | peer    | smile    | whistle  
+ beep       | die       | growl    | cheer   | smile    | whistle  
  beg        | disagree  | grumble  | point   | snap     | wiggle  
  bite       | duck      | grunt    | poke r  | snarl    | wink  
  bleed      | duh       | guffaw   | ponder  | sneeze   | worship  
@@ -843,9 +848,8 @@ Commands mainly for social interaction:
  crumple    | grin      | mock     | shiver  | tap      | nuzzle
  cry        | grimace   | nod      | shrug   | tackle   | sad
  cuddle     | bum       | nudge    | sigh    | taunt    | sit
- accuse     | tickle    | whistle  | wonder  | compose  | pose
- curse      | glare     | thank    | flirt   | comb     | yodel
- cheer      | rock      | massage
+ accuse     | tickle    | whistle  | flirt   | compose  | pose
+ curse      | glare     | massage  | rock    | comb     | yodel
 
   All of these social commands DO work, if you notice any typo's or
 errors please notify your nearest God ASAP!
