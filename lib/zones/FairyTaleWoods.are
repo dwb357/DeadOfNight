@@ -871,6 +871,6 @@ E 1     16352     17     8    golden slippers
 M 0     16354     1     16358    witch
 E 1     16350     25     17    curse staff
 M 0     16358     1     16366    jack
-C 1     16359     1          milky white
+C 1     16359     1     65536    milky white
 G 2     16353     20          magic bean
 S
