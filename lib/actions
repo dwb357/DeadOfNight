@@ -42,7 +42,7 @@ $n throws back $s head and cackles with insane glee!!
 27 0 0
 You fall on the ground laughing. 
 $n falls on the floor laughing hysterically!
-You laugh at $M
+You laugh at $M.
 $n laughs in $N's face!
 $n laughs in your face!
 Laugh at who?!
@@ -233,7 +233,12 @@ $n coughs loudly.
 110 0 0
 You curtsey to your audience.
 $n curtseys gracefully.
-#
+You curtsey before $M.
+$n curtseys before $N.
+$n curtseys before you.
+Who's that?
+You atempt to curtsey before yourself, lucky you have a mirror.
+$n curtseys before $mself in a mirror, looks rather self important.
 
 111 0 0
 Where are your manners?
@@ -409,7 +414,7 @@ $n snores loudly.
 You spit over your left shoulder.
 $n spits over $s left shoulder.
 You spit on $M.
-$n spits in the face of $N.
+$n spits in $N's face.
 $n spits in your face.
 Can you spit that far?
 You spit all over yourself.
@@ -568,8 +573,8 @@ $n performs some strange yoga-exercises and mumbles a prayer to $mself.
 You beg the gods for mercy. (No way you're gonna get it! :->)
 The gods fall down laughing at $n's request for mercy.
 You desperately try to squeeze a few coins from $M.
-$n begs you for money. You gratiously let $m peep at your fortune.
-$n begs $N for a dime or two - or twenty !
+$n begs you for money. You graciously let $m peep at your fortune.
+$n begs $N for a dime or two - or twenty!
 Your money-lender seems to be out for the moment.
 How? - begging yourself for money doesn't help.
 #
@@ -602,7 +607,7 @@ $n clenches $s fists and stomps $s feet, fuming with anger.
 183 1 0
 You grovel in the dirt.
 $n grovels in the dirt.
-You grovel before $M
+You grovel before $M.
 $n grovels in the dirt before $N.
 $n grovels in the dirt before you.
 Who?
@@ -698,7 +703,7 @@ $n flexes $s puny muscles.
 You give everyone the finger... TAKE THAT!
 $n gives you all the finger!
 You give $M the finger!
-$n shoots the finger at $N 
+$n shoots the finger at $N.
 $n gives you the finger!
 Flipoff who?
 You give yourself the finger, you're so bad!
@@ -857,8 +862,8 @@ $n tongues $s cheek.
 292 0 0
 You spank the air!
 $n spanks the air!
-You spank $M till their bottom is rosey!
-$n spanks $N's bottom till it is nice and rosey!
+You spank $M till $S bottom is rosy!
+$n spanks $N's bottom till it is nice and rosy!
 $n spanks your bottom very hard!
 No one here by that name to spank!
 You spank yourself! You are SO BAD!
@@ -948,7 +953,7 @@ $n ponders the situation.
 You bleed a little.
 $n bleeds all over the floor.
 You bleed all over $M.
-$n bleeds on $N clothes.
+$n bleeds on $N's clothes.
 $n gets blood all over your clothes.
 Not here to bleed on.
 You bleed all over yourself.
@@ -967,7 +972,7 @@ $n beeps $mself on the nose.
 309 0 0
 You apologize.
 $n apologizes.
-You apologize to $M
+You apologize to $M.
 $n apologizes to $N.
 $n apologizes to you.
 Apologize to who?
@@ -985,11 +990,11 @@ $n goes ACK!Pffhhhtt!!
 #
 
 312 0 0
-You bite the air <SNAP!>
-$n bites the air <SNAP!>
+You bite the air. <SNAP!>
+$n bites the air. <SNAP!>
 You bite $M on the leg!
 $n bites $N on the leg!!
-$n bites you on the leg (OUCH!)
+$n bites you on the leg. (OUCH!)
 Not here to be bitten, try the Bakery if you are hungry!
 You bite yourself! (OUCH!!)
 $n bites $mself - what a masochist!!
@@ -1019,7 +1024,7 @@ You caress nothing!
 #
 You caress $M gently.
 $n caresses $N gently.
-$n caresses your body, running their hands up and down.
+$n caresses your body, running $s hands up and down.
 Not here to be touched. Too bad =(
 You caress your body. Getting turned on, eh?
 $n caresses $s body looking frisky.
@@ -1077,7 +1082,7 @@ $n strips off $s clothes and does laundry, what a stinky butt! (o|o)
 359 0 0
 You act very sad =(
 $n looks very sad =(
-You express your feeling that $M is oh so sad.
+You express your feeling that $E is oh so sad.
 $n expresses $s feelings that $N is oh so sad.
 $n expresses $s feelings that you are oh so sad.
 Cheer up!
