@@ -1,7 +1,9 @@
 			 ** IMMORTAL MOTD **
-			      6 June 1999
+			      14 Sept 1999
 
 Reminder, if you're seeing this it's changed, so READ it.
+
+The bug with siteban causing crashes is fixed.
 
 Many code changes, including the following:
   +  Maximum speed of players is 5.
@@ -14,18 +16,4 @@ Many code changes, including the following:
   +  Hypnotize and illusionary shroud now charge mana correctly.
   +  Disarm will no longer work on those wielding a cursed weapon.
   +  Berserk now uses correct gender.
-
-Give it up for Malice going on a mad fixing spree!
-
-1.  DeadEdit 0.23 is now available.  Fixes some drawing problems with map mode.
-
-2.  4 new potions for quest prizes/token exchange.  Mana, heal, refresh,
-    sanctuary.  Read the board before using.
-
-2.  A new deadedit (.22) is now available in the usual place.  New map
-    mode, READ THE README.TXT.
-
-3.  New imm command "blacklist"  Help blacklist for details.  If nothing else
-    it explains how the auto-blacklist works.
-
 
