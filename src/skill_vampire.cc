@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/12/09 09:04:16 $
-*  $Revision: 1.25 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.26 $
 */
 #include "config.h"
 
@@ -371,6 +371,7 @@ public:
 	const char*	what = NULL;
 	char		buf[MAX_STRING_LENGTH];
 	bool		redo = false;
+	int		death_type;
 
 	if((ch = FindChar(m_player)) == NULL)
 	{
@@ -396,7 +397,6 @@ public:
 	    snprintf(buf, sizeof(buf),
 		     "### %s was just burned to death by holy power.",
 		     GET_NAME(ch));
-            death_cries(ch,ch,DEATH_SACRED);
 
 	    redo = true;
 	}
@@ -415,7 +415,6 @@ public:
 		snprintf(buf, sizeof(buf),
 			 "### %s was just burned to a crisp by the sun.",
 			 GET_NAME(ch));
-		death_cries(ch,ch,DEATH_SUN);
 	    }
 
 	    redo = true;
@@ -423,8 +422,20 @@ public:
 
 	if(what && DamageEpilog(NULL, ch))
 	{
-/*	    descriptor_data* i;
+	    descriptor_data* i;
 
+	    switch( death_type ) {
+		case DEATH_SUN:
+		  death_cries(ch, ch, DEATH_SUN );
+		  break;
+		case DEATH_SACRED:
+		  death_cries(ch, ch, DEATH_SACRED );
+		  break;
+		default:
+		  print_log( "Vampire dying in an undefined way." );
+		  break;
+	    }
+/*
 	    print_log("%s killed by %s at %s",
 		      GET_REAL_NAME(ch), what, rp->name.data());
 
