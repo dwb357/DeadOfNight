@@ -56,9 +56,9 @@ S
 #11376
 Looking Down~
   You realize you are sinking down a chasm, the walls occasionally coming
-within reach.  You grab at one and your hand passes through it.  You
-scream in sudden agony as a pain shoots through you.  A voice in your
-head says, "The damned have no hope!"
+within reach.  You grab at one and your hand passes through it, a sudden
+agonizing pain shooting through you.  A voice in your head says, "The
+damned have no hope!"
 ~
 0 16960 -1 70 11377 1 0
 S
@@ -145,7 +145,7 @@ S
 #11383
 The Lost Souls~
   This is where the lost souls are kept.  These souls have willingly
-traded themselves to eternal damnation.  Their torment is worse for they
+traded themselves to eternal damnation.  Their torment is worse, for they
 must live the torments they visited on others until they repent.  They
 are guarded by a huge demon with a burning whip.
 ~
@@ -381,24 +381,24 @@ then becomes more solid.  You have been transported, but to WHERE?
 0 16964 -1 75 11411 1 0
 S
 #LAYOUT
-11374 1 100 500 150 550
-11375 1 150 500 200 550
-11376 1 200 500 250 550
-11377 1 250 500 300 550
-11378 1 300 500 350 550
-11379 1 350 500 400 550
-11380 1 400 500 450 550
-11381 1 200 500 250 550
-11382 1 200 700 250 750
-11383 1 200 300 250 350
-11384 1 450 300 500 350
-11385 1 250 300 300 350
-11386 1 650 300 700 350
-11387 1 450 100 500 150
-11388 1 450 500 500 550
-11389 2 350 400 400 450
-11390 0 550 200 600 250
-11391 1 700 100 750 150
+11374 1 0 0 0 0
+11375 1 0 0 0 0
+11376 1 0 0 0 0
+11377 1 0 0 0 0
+11378 1 0 0 0 0
+11379 1 0 0 0 0
+11380 1 0 0 0 0
+11381 1 0 0 0 0
+11382 1 0 0 0 0
+11383 1 0 0 0 0
+11384 1 0 0 0 0
+11385 1 0 0 0 0
+11386 1 0 0 0 0
+11387 1 0 0 0 0
+11388 1 0 0 0 0
+11389 2 0 0 0 0
+11390 0 0 0 0 0
+11391 1 0 0 0 0
 ~
 #ZONE
 #0

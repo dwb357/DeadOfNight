@@ -1,6 +1,6 @@
 #MOBILES
 #11546
-cmod dib~
+cmod dib man seller~
 a greasy man~
 The sausage seller stands here.
 ~
@@ -40,7 +40,7 @@ judy puppet~
 a large puppet~
 A puppet of a dragon dangles here.
 ~
-A crude representation of a dragon, felt flames shoot out of it's mouth.
+A crude representation of a dragon, felt flames shoot out of its mouth.
 ~
 2 0 0 A 0
 6 15 15 6d8+2 1d8+2
@@ -72,7 +72,7 @@ F
 #11550
 pony~
 a small pony~
-A cute little pony knickers up at you.
+A cute little pony nickers up at you.
 ~
 Oh, how cute!  This fat little pony is just waiting for someone to come
 and buy her.
@@ -109,8 +109,8 @@ war horse charger~
 a charger~
 A large horse stands before you.
 ~
-You think for a moment this horse is merely a plow horse, then you notice
-the fire in the eyes and the hooves shod with heavy iron.
+You think for a moment this horse is merely a plow horse... then you
+notice the fire in the eyes and the hooves shod with heavy iron.
 ~
 2097154 262912 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -290,7 +290,7 @@ a large man~
 A large muscular man works here.
 ~
 A leather apron covers and protects him from the sparks of working heated
-metal.  His arms and legs are incredibly well muscled.
+metal.  His arms and legs are incredibly well-muscled.
 ~
 2 768 500 A 1
 20 1 1 20d8+241 2d8+11
@@ -402,8 +402,8 @@ kid brat child~
 a kid~
 A child looks around for trouble to get into.
 ~
-This kid has something sticky all around it's mouth.  It has dirt and
-grass stains on the knees and elbows of it's clothing.
+This kid has something sticky all around its mouth.  It has dirt and
+grass stains on the knees and elbows of its clothing.
 ~
 448 0 -500 A 0
 3 18 18 3d6 1d6
@@ -421,7 +421,7 @@ a toddler~
 A toddler plays in the dirt here.
 ~
 This tyke is dirty from head to toe.  It seems intent upon digging to the
-other side of the Realms using only a twig.
+other side of the realms using only a twig.
 ~
 68 0 0 A 0
 3 18 18 3d6 1d6
@@ -571,7 +571,7 @@ A
 #11550
 leather apron~
 an apron~
-A pile of leather lays on the floor.
+A pile of leather lies on the floor.
 ~
 ~
 9 16 1033 0
@@ -639,7 +639,7 @@ S
 #11547
 Midway~
   The field has been trampled by many feet here.  To the south you can
-see the main highway, to the north the Market continues.  There are
+see the main highway, to the north the market continues.  There are
 stalls to the east and the west.
 ~
 0 0 2
@@ -690,7 +690,7 @@ S
 #11550
 Midway~
   The road of trampled grass continues to the north and south through the
-Market.  There is a large, drab, grey tent to the east; corrals of horses
+market.  There is a large, drab, grey tent to the east; corrals of horses
 to the west.
 ~
 0 0 2
@@ -773,7 +773,7 @@ stalls~
 S
 #11555
 Grey Tent~
-  There seem to be more dwarves then any other race inside this tent. 
+  There seem to be more dwarves than any other race inside this tent. 
 You can see exits heading off in all directions.  The sound of a low 
 music can be heard coming from the eastern exit.
 ~
@@ -800,7 +800,7 @@ Bar~
   This is where the music was coming from.  Now that you are inside, you
 can make out the lyrics that are being sung with incredible enthusiasm by
 many of the patrons.  The song seems to go something like, 'Gold, gold,
-gold, gold, gold...'.
+gold, gold, gold...'
 ~
 0 0 0
 D3
@@ -823,10 +823,10 @@ grey tent~
 S
 #11558
 Heavy Metals~
-  At first you think that maybe the people in charge of clearing the
-space to put up this tent were not paying attention to their job.  Then
-you realize that the rocks in here are here by design, they are the
-merchandise being sold in this tent!
+  At first you might think that maybe the people in charge of clearing
+the space to put up this tent were not paying attention to their job. 
+Then it becomes obvious that the rocks in here are here by design, they
+are the merchandise being sold in this tent!
 ~
 0 0 0
 D0
@@ -840,7 +840,7 @@ gem tent~
 S
 #11559
 Gem Tent~
-  In here the more rare of the ores sparkle as they catch the lantern
+  In here the rarer of the ores sparkle as they catch the lantern
 light.  Most of the offerings are unworked stone, but a small display
 holds finished gems, ready for mounting.
 ~
@@ -852,7 +852,7 @@ heavy metals~
 S
 #11560
 Midway~
-  As you continue down the middle of the Market, you are assaulted by the
+  As you continue down the middle of the market, you are assaulted by the
 noise and smell of a livestock market to the east.  A much quieter stall
 selling produce is to the west.
 ~
@@ -893,8 +893,8 @@ S
 #11562
 Vegetable Stall~
   The walls of this stall are lined with crates filled with all kinds of
-vegetables.  The sellers here are mostly women. They seem more interested
-in their gossip then any buyer.
+vegetables.  The sellers here are mostly women.  They seem more
+interested in their gossip than any buyer.
 ~
 0 0 2
 D0
@@ -923,7 +923,7 @@ Livestock Auction~
   This ring of the auction is devoted to the larger farm animals.  You
 see cows, oxen, sheep, and mules picketed to the side, waiting their turn
 at the block.  To the north you see an elaborate tent constructed of silk
-and fringe.
+with heavy fringes.
 ~
 0 0 2
 D2
@@ -955,7 +955,7 @@ S
 #11566
 Backstage~
   This area is noticeably less posh then the front.  Trays of foods and
-drinks sit in racks waiting distribution. Servants and slaves scurry
+drinks sit in racks waiting distribution.  Servants and slaves scurry
 around, trying to be sure that all the buyers are kept happy.
 ~
 0 0 0
@@ -967,9 +967,9 @@ S
 #11567
 Midway~
   As you continue your stroll, you notice the heat rising.  The
-blacksmith's stall to the east is the source of the heat. The huge fire
+blacksmith's stall to the east is the source of the heat.  The huge fire
 is being worked by a system of bellows and pulleys large enough to be
-seen clearly from the Midway.
+seen clearly from the midway.
 ~
 0 0 2
 D0
@@ -1117,7 +1117,7 @@ midway~
 S
 #11576
 Seamstress Stall~
-  There are several lengths of cloth,  skeins of thread and yarn here.  A
+  There are several lengths of cloth, skeins of thread and yarn here.  A
 loom takes up most of the space in the middle of the stall, with chairs
 arrayed around it.
 ~

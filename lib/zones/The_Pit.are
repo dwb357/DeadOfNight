@@ -4,8 +4,8 @@ pit gargoyle~
 a pit gargoyle~
 A small, horned creature of stone sits crouched under a ledge.
 ~
-The skin of this winged horror is rough and gritty. Its wings resembling
-those of a bat or dragon. Only its horn is smooth and polished.
+The skin of this winged horror is rough and gritty, its wings resembling
+those of a bat or dragon.  Only its horn is smooth and polished.
 ~
 100 1574912 -650 A 0
 6 15 15 6d8+2 1d8+2
@@ -22,8 +22,8 @@ pit gargoyle~
 a pit gargoyle~
 A small, horned creature sits crouched under a ledge.
 ~
-The skin of this winged horror is rough and gritty. Its wings resembling
-those of a bat or dragon. Only its horn is smooth and polished.
+The skin of this winged horror is rough and gritty, its wings resembling
+those of a bat or dragon.  Only its horn is smooth and polished.
 ~
 100 1574912 -650 A 0
 6 15 15 6d8+2 1d8+2
@@ -40,8 +40,8 @@ pit gargoyle~
 a pit gargoyle~
 A small, horned creature sits crouched under a ledge.
 ~
-The skin of this winged horror is rough and gritty. Its wings resembling
-those of a bat or dragon. Only its horn is smooth and polished.
+The skin of this winged horror is rough and gritty, its wings resembling
+those of a bat or dragon.  Only its horn is smooth and polished.
 ~
 100 1574912 -650 A 0
 6 15 15 6d8+2 1d8+2
@@ -58,8 +58,8 @@ pit margoyle~
 a pit margoyle~
 A sneering, horrid gargoyle seeks to torment you!
 ~
-A more menacing form of gargoyle. This one is uglier and meaner. He must
-be their leader!
+A more menacing form of gargoyle.  This one is uglier and meaner.  He
+must be their leader!
 ~
 34 1574912 -700 A 1
 12 9 9 12d8+70 2d8+3
@@ -166,7 +166,7 @@ exiled pit fiend~
 a pit fiend~
 A very large, nasty-looking beast looks very displeased with you!
 ~
-A giant, winged humanoid creature from hell with, wings that wrap around
+A giant, winged humanoid creature from hell with wings that wrap around
 its body and fangs that channel his green drool down his chin.
 ~
 546 2103296 -800 A 1
@@ -181,8 +181,8 @@ F
 ~
 #OBJECTS
 #11415
-steel- toe boots~
-steel- toe boots~
+steel toe boots~
+steel-toe boots~
 A pair of boots with reinforced toes lay here waiting to be worn.
 ~
 ~
@@ -202,19 +202,16 @@ A small pile of blood-splattered coins lay here!
 20 0 1 0
 5000 0 0 0
 5 0 -1
-A
-15 5000
 #ROOMS
 #11415
 The Pit~
-  The hole in the ground you have crawled into has led to this
-underground cavern. The musty odor of age-old earth makes you gasp for a
-fresh breath of air. The only distinct part of this room are the assorted
-pale-yellow bones strewn about the floor. Suddenly a corpse is flung into
-the room and lands at your feet with a dull KA-THUMP! Whoever it was,
-they will now join the rest of the litter before you. You can make out
-the entrance to a cave tunnel across the room as you contemplate
-returning to the surface.
+  A hole in the ceiling above provides entry from the outside to this
+underground cavern.  The musty odor of age-old earth makes it difficult
+to breathe.  The only distinguishable things in this room are the
+assorted pale-yellow bones strewn about the floor.  Suddenly a corpse is
+flung into the room and lands at your feet with a dull KA-THUMP!  Whoever
+it was, they will now join the rest of the litter before you.  You can
+make out the entrance to a cave tunnel across the room.
 ~
 0 13 -1 0 1 0 0
 D3
@@ -227,15 +224,17 @@ D4
 0 0 10391
 E
 bones~
-Assorted in size, color, and condition, these are the broken and dismembered remnants of former explorers of the caves below...~
+  Assorted in size, color, and condition, these are the broken and
+dismembered remnants of former explorers of the caves below...
+~
 S
 #11416
 Wide Cavern~
   The cave opens up into a wide cavern lined with beautiful rock
-formations left behind by time and the elements. Some of them hold shapes
-that resemble objects familiar to you; a potato; a steak on a plate; a
-curtain; even Mother Theresa's head! Actually, there appears to be many
-faces in the formations.
+formations left behind by time and the elements.  Some of them hold
+shapes that resemble objects familiar to you; a potato; a steak on a
+plate; a curtain; even Mother Theresa's head!  Actually, there appear to
+be many faces in the formations.
 ~
 0 65545 0
 D1
@@ -248,26 +247,31 @@ D2
 0 0 11417
 E
 potato~
-A smooth lump of stone on flat surface next to a stone "steak" that resembles a potato!~
+  A smooth lump of stone on flat surface next to a stone "steak" that
+resembles a potato!
+~
 E
 steak~
-A juicy sirloin made of stone- talk about well done!~
+  A juicy sirloin made of stone - talk about well done!
+~
 E
 curtain~
-A series of thin stalactites clustered together look like crumpled drapes hanging from the ceiling.~
+  A series of thin stalactites clustered together look like crumpled
+drapes hanging from the ceiling.
+~
 E
 mother~
-You wonder to yourself, "Haven't I seen this face before?"~
+  You wonder to yourself, "Haven't I seen this face before?"
+~
 S
 #11417
-Narrow cave passage~
+Narrow Cave Passage~
   Winding slightly downward through this underground pit is a narrow path
-that seems less trodden as you advance further into the darkness. You
-cannot seem to stifle your shivers each time the air changes from
-slightly cool to slightly warm. You're no expert, but you are certain
-that the flux in the air temperature isn't quite the norm for a cave like
-this. The question of why it's happening may have to wait, you're more
-concerned with what may be lurking just ahead!
+that seems less trodden as you advance further into the darkness.  As you
+move throughout the passage, the air changes from slightly cool to
+slightly warm.  The flux in the air temperature doesn't seem to be quite
+the norm for a cave like this.  The question of why it's happening may
+have to wait, for who knows what may be lurking just ahead!
 ~
 0 65549 0
 D0
@@ -280,11 +284,11 @@ D1
 0 0 11418
 S
 #11418
-Small lair~
-  You hear water dripping into small pools all around you. The air is
-very moist, yet more refreshing than any you've taken into your lungs
-since crawling down here. You notice what appears to be claw marks on the
-walls of this cave. A large rock leans against the wall to the east.
+Small Lair~
+  You hear water dripping into small pools all around you.  The air is
+very moist, yet more refreshing than any you've taken into your lungs 
+down here.  You notice what appear to be claw marks on the walls of this
+cave.  A large rock leans against the wall to the east.
 ~
 0 66057 0
 D3
@@ -296,20 +300,24 @@ D5
 ~
 0 0 11419
 D1
-This rock has been rolled over to this position purposely.~
+This rock has been rolled over to this position on purpose.
+~
 ~
 3 0 11426
 E
 claw marks~
-Scratches across the wall in random fashion indicate that there must have been some sort of struggle here.~
+  Scratches across the wall in random fashion indicate that there must
+have been some sort of struggle here.
+~
 E
 rock~
-The rock has obviously been placed there to cover something.~
+  The rock has obviously been placed there to cover something.
+~
 S
 #11419
 Deeper into the Pit~
-  The air is slightly warmer down here. A misty fog floats slowly in,
-swirling about the cave. Trickling water slides down the wall in cracks
+  The air is slightly warmer down here.  A misty fog floats slowly in,
+swirling about the cave.  Trickling water slides down the wall in cracks
 and corners creating a soothing sound, enough to ease your tense nerves
 for a second or two!
 ~
@@ -324,15 +332,16 @@ D3
 0 0 11420
 E
 water~
-Crystal clear water, probably from an underground natural spring.~
+  Crystal clear water, probably from an underground natural spring.
+~
 S
 #11420
 Large Underground Pool~
-  It appears that you have found the destination of the trickling water
-you saw earlier, a  large, subterranean pool. It's still, glassy surface
-seems to invite you for a cool dip. As soon as you talk yourself out of
-it, you realize that you have no choice but to wade across to continue on
-or else go back the way you came.
+  It appears that you have found the destination of a small trickle of
+water coming from uphill... a large, subterranean pool.  Its still,
+glassy surface seems to invite you for a cool dip.  Besides, if you want
+to continue westward you have no choice but to wade across.  A relatively
+dry passage leads upward to the east.
 ~
 0 9 0
 D1
@@ -340,18 +349,21 @@ D1
 ~
 0 0 11419
 D3
+
 ~
 ~
 0 0 11421
 E
 pool~
-The water is murky and dark. Not exactly what you'd consider thirst- quenching!~
+  The water is murky and dark.  Not exactly what you'd consider thirst-
+quenching!
+~
 S
 #11421
-Wading Across the Pool~
-  The water is surprisingly warm and nearly waist-high. It seems to
-resist stirring much as you lurch onward through it. You suddenly jump
-back as you feel something brush across your leg under the water!
+Wading across the Pool~
+  The water is surprisingly warm and nearly waist-high.  It seems to
+resist stirring much as you lurch onward through it.  Suddenly you feel
+something brush across your leg under the water!
 ~
 0 9 6
 D1
@@ -364,11 +376,10 @@ D3
 0 0 11422
 S
 #11422
-Far side of the Pool~
-  You have managed to get across the pool to another cave path that goes
-downward. The water that seemingly followed you to the pool continues
-alongside this path as well. Apparently the pool was only a "pit stop".
-The path and the tiny stream continue into darkness.
+Far Side of the Pool~
+  On this side of the pool there is a cave path that heads downward.  The
+water continues alongside this path as well.  Apparently the pool was
+only a "pit stop".  The path and the tiny stream continue into darkness.
 ~
 0 9 0
 D1
@@ -383,9 +394,9 @@ S
 #11423
 Tomb~
   This large, open cavern bears obvious signs of the presence of
-civilization. The path ends in a small stairway carved into the stone
+civilization.  The path ends in a small stairway carved into the stone
 floor while the hexagon-shaped room is lined with ancient epitaph
-markings over what appears to be vault doors evenly spaced apart. This
+markings over what appears to be vault doors evenly spaced apart.  This
 is, or was, some sort of tomb!
 ~
 0 819229 0
@@ -398,22 +409,22 @@ D2
 ~
 0 0 11424
 E
-vault, door~
-It appears to be sealed tight by tedious work and time. You're not so sure you want to see what's inside anyway!~
+vault door~
+  It appears to be sealed tight by tedious work and time.  You're not so
+sure you want to see what's inside anyway!
+~
 E
-epitaph, markings~
-The markings are that of an ancient language that you do not recognize. Weird!~
+epitaph markings~
+  The markings are that of an ancient language that you do not recognize.
+Weird!
+~
 S
 #11424
 Behind the Tomb~
   The opening to this room was obviously dug many years after the tomb
-was built, and the room itself looks fairly recently dug out. There is an
-unusual amount of heat in this room, and it's source becomes apparent all
-to soon! Across the room is a large, gargoyle-like creature with huge
-wings and red, scaly skin that emits flames upon your arrival! A nasty,
-gooey substance drips from his fangs as he snarls at you. His crossed
-arms open up as if to invite you to a friendly hug. Only he doesn't look
-so friendly!
+was built, and the room itself looks fairly recently dug out.  There is
+an unusual amount of heat in this room, and it's source becomes apparent
+all to soon!  
 ~
 0 9 0
 D0
@@ -428,7 +439,7 @@ S
 #11425
 Bottom of the Pit~
   This is the most recently excavated part of the entire cave and looks
-rather unfinished. Perhaps the horrible pit fiend was constructing this
+rather unfinished.  Perhaps the horrible pit fiend was constructing this
 cave for some unimaginable reason...
 ~
 0 77 0
@@ -477,8 +488,8 @@ M 0     11421     1     11421    killer frog 3
 M 0     11422     1     11421    killer frog 4
 M 0     11423     1     11421    killer frog 5
 M 0     11424     1     11424    pit fiend
-O 0     11415     1     11425    steel- toe boots
-O 0     11416     1     11426    stash of cash!
+O 0     11415     5     11425    steel-toe boots
+O 0     11416     3     11426    stash of cash!
 D 0     11418     1     1    door to margoyle's stash
 D 0     11426     3     1    door from margoyles stash
 S
