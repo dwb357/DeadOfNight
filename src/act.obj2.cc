@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:26 $
-*  $Revision: 1.40 $
+*  $Date: 1998/12/27 22:09:49 $
+*  $Revision: 1.41 $
 ************************************************************************* */
 
 #include "config.h"
@@ -37,14 +37,14 @@
 #include "fight.h"
 
 /* forward declarations */
-int remove_equip(struct char_data* ch, int index, int verbose);
-int wear_object(struct char_data* ch, struct obj_data* obj, int pos);
+int remove_equip(char_data* ch, int index, int verbose);
+int wear_object(char_data* ch, obj_data* obj, int pos);
 
 
-void weight_change_object(struct obj_data *obj, int weight)
+void weight_change_object(obj_data *obj, int weight)
 {
-    struct obj_data *tmp_obj;
-    struct char_data *tmp_ch;
+    obj_data *tmp_obj;
+    char_data *tmp_ch;
 
     if((obj->weight + weight) < 1) 
     {
@@ -63,7 +63,7 @@ void weight_change_object(struct obj_data *obj, int weight)
 
 
 
-void name_from_drinkcon(struct obj_data *obj)
+void name_from_drinkcon(obj_data *obj)
 {
     char*	name = OBJ_NAME(obj);
     char*	ptr;
@@ -90,7 +90,7 @@ void name_from_drinkcon(struct obj_data *obj)
 
 
 
-void name_to_drinkcon(struct obj_data *obj)
+void name_to_drinkcon(obj_data *obj)
 {
     char buf[256];
   
@@ -101,10 +101,10 @@ void name_to_drinkcon(struct obj_data *obj)
 
 
 
-void do_drink(struct char_data *ch, char *argument, int cmd)
+void do_drink(char_data *ch, char *argument, int cmd)
 {
   char buf[MAX_INPUT_LENGTH];
-  struct obj_data *temp;
+  obj_data *temp;
   dword amount;
   
   
@@ -214,10 +214,10 @@ void do_drink(struct char_data *ch, char *argument, int cmd)
 
 
 
-void do_eat(struct char_data *ch, char *argument, int cmd)
+void do_eat(char_data *ch, char *argument, int cmd)
 {
     int j;
-    struct obj_data *temp;
+    obj_data *temp;
     char buf[MAX_STRING_LENGTH];
     
     one_argument(argument,buf);
@@ -249,7 +249,7 @@ void do_eat(struct char_data *ch, char *argument, int cmd)
 
     for(j=0; j<MAX_OBJ_AFFECT; j++)
 	if (temp->affected[j].location == APPLY_EAT_SPELL) {
-	    struct spell_info *spell;
+	    spell_info *spell;
 
 	    if(!(spell = spell_by_number(temp->affected[j].modifier)))
 	    {
@@ -279,12 +279,12 @@ void do_eat(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_pour(struct char_data *ch, char *argument, int cmd)
+void do_pour(char_data *ch, char *argument, int cmd)
 {
     char arg1[MAX_INPUT_LENGTH];
     char arg2[MAX_INPUT_LENGTH];
-    struct obj_data *from_obj;
-    struct obj_data *to_obj;
+    obj_data *from_obj;
+    obj_data *to_obj;
     int temp;
   
     argument_interpreter(argument, arg1, arg2);
@@ -316,7 +316,7 @@ void do_pour(struct char_data *ch, char *argument, int cmd)
   
     if(!str_cmp(arg2,"out")) {
 	act("$n empties $p", TRUE, ch,from_obj,0,TO_ROOM);
-	act("You empty the $p.", FALSE, ch,from_obj,0,TO_CHAR);
+	act("You empty $p.", FALSE, ch,from_obj,0,TO_CHAR);
     
 	weight_change_object(from_obj, -from_obj->value[1]);
     
@@ -389,10 +389,10 @@ void do_pour(struct char_data *ch, char *argument, int cmd)
     return;
 }
 
-void do_sip(struct char_data *ch, char *argument, int cmd)
+void do_sip(char_data *ch, char *argument, int cmd)
 {
   char arg[MAX_STRING_LENGTH];
-  struct obj_data *temp;
+  obj_data *temp;
   
   one_argument(argument,arg);
   
@@ -471,10 +471,10 @@ void do_sip(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_taste(struct char_data *ch, char *argument, int cmd)
+void do_taste(char_data *ch, char *argument, int cmd)
 {
     char arg[MAX_INPUT_LENGTH];
-    struct obj_data *temp;
+    obj_data *temp;
   
     one_argument(argument,arg);
   
@@ -529,7 +529,7 @@ void do_taste(struct char_data *ch, char *argument, int cmd)
 
 /* functions related to wear */
 
-void perform_wear(struct char_data *ch, struct obj_data *obj_object, 
+void perform_wear(char_data *ch, obj_data *obj_object, 
 		  int keyword)
 {
     switch(keyword) 
@@ -634,7 +634,7 @@ int IsRestricted(int Mask, int Class)
     return !(((Mask & Class) ^ Class) & CLASS_MASK);
 }
 
-int StrCanWield(struct obj_data* obj, struct char_data* ch, bool onhand)
+int StrCanWield(obj_data* obj, char_data* ch, bool onhand)
 {
     int weight = GET_OBJ_WEIGHT(obj);
     
@@ -644,7 +644,7 @@ int StrCanWield(struct obj_data* obj, struct char_data* ch, bool onhand)
     return weight <= str_app[GET_STR(ch)].wield_w;
 }
 
-void wear(struct char_data *ch, struct obj_data *obj_object, int keyword)
+void wear(char_data *ch, obj_data *obj_object, int keyword)
 {
     int BitMask;
   
@@ -904,12 +904,12 @@ void wear(struct char_data *ch, struct obj_data *obj_object, int keyword)
 }
 
 
-void do_wear(struct char_data *ch, char *argument, int cmd) 
+void do_wear(char_data *ch, char *argument, int cmd) 
 {
     char arg1[MAX_INPUT_LENGTH];
     char arg2[MAX_INPUT_LENGTH];
     char buf[256];
-    struct obj_data *obj_object, *next_obj;
+    obj_data *obj_object, *next_obj;
     int keyword;
     static const char *keywords[] = {
 	"light",
@@ -1013,10 +1013,10 @@ void do_wear(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_wield(struct char_data *ch, char *argument, int cmd) 
+void do_wield(char_data *ch, char *argument, int cmd) 
 {
     char arg1[MAX_INPUT_LENGTH];
-    struct obj_data *obj_object = 0;
+    obj_data *obj_object = 0;
   
     only_argument(argument, arg1);
 
@@ -1029,10 +1029,10 @@ void do_wield(struct char_data *ch, char *argument, int cmd)
     WAIT_STATE(ch, 12);
 }
 
-void do_quick_draw(struct char_data* ch, char* argument, int cmd)
+void do_quick_draw(char_data* ch, char* argument, int cmd)
 {
     char arg1[MAX_INPUT_LENGTH];
-    struct obj_data* obj;
+    obj_data* obj;
     
     one_argument(argument, arg1);
 
@@ -1069,10 +1069,10 @@ void do_quick_draw(struct char_data* ch, char* argument, int cmd)
     }
 }
     
-void do_grab(struct char_data *ch, char *argument, int cmd)
+void do_grab(char_data *ch, char *argument, int cmd)
 {
     char arg1[MAX_INPUT_LENGTH];
-    struct obj_data *obj_object;
+    obj_data *obj_object;
   
     only_argument(argument, arg1);
     if (*arg1)
@@ -1088,7 +1088,7 @@ void do_grab(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_remove(struct char_data *ch, char *argument, int cmd)
+void do_remove(char_data *ch, char *argument, int cmd)
 {
   char arg1[MAX_INPUT_LENGTH],*T,*P;
   int j;
@@ -1142,10 +1142,10 @@ void do_remove(struct char_data *ch, char *argument, int cmd)
   }
 }
 
-int remove_equip(struct char_data* ch, int index, int verbose)
+int remove_equip(char_data* ch, int index, int verbose)
 {
-    struct obj_data* obj_object;
-    struct obj_data* missile;
+    obj_data* obj_object;
+    obj_data* missile;
 
     missile = (index == WEAR_ONHAND) ? ch->equipment[LOADED] : 0;
   
@@ -1184,7 +1184,7 @@ int remove_equip(struct char_data* ch, int index, int verbose)
     return 1;
 }
 
-int wear_object(struct char_data* ch, struct obj_data* obj, int pos)
+int wear_object(char_data* ch, obj_data* obj, int pos)
 {	
     if(ch->equipment[pos])
 	return 0;
@@ -1196,4 +1196,43 @@ int wear_object(struct char_data* ch, struct obj_data* obj, int pos)
     equip_char(ch, obj, pos);
 
     return 1;
+}
+
+void do_empty(char_data *ch, char *argument, int cmd)
+{
+    char	buf[MAX_INPUT_LENGTH];
+    obj_data*	container;
+
+    only_argument(argument, buf);
+  
+    if(!(container = get_obj_vis_accessible(ch, buf)))
+    {
+	send_to_char("You can't find it anywhere.\n\r", ch);
+    }
+    else if(container->type_flag == ITEM_DRINKCON)
+    {
+	act("$n empties $p", TRUE, ch, container, 0, TO_ROOM);
+	act("You empty $p.", FALSE, ch, container, 0, TO_CHAR);
+    
+	weight_change_object(container, -container->value[1]);
+    
+	container->value[1] = 0;
+	container->value[2] = 0;
+	container->value[3] = 0;
+    }
+    else if(container->type_flag == ITEM_CONTAINER)
+    {
+	act("$n empties $p", TRUE, ch, container, 0, TO_ROOM);
+	act("You empty $p.", FALSE, ch, container, 0, TO_CHAR);
+
+	while(!container->contains.empty())
+	{
+	    obj_data*	item = container->contains.front();
+
+	    obj_from_obj(item);
+	    obj_to_room(item, ch->in_room);
+	}
+    }
+    else
+	send_to_char("You can't figure out how to empty that.\n\r", ch);
 }

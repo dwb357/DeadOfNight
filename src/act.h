@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/30 08:00:36 $
-*  $Revision: 1.36 $
+*  $Date: 1999/01/27 01:21:39 $
+*  $Revision: 1.37 $
 */
 
 int shifter_form_test(int position);
@@ -90,6 +90,7 @@ ADD_COMMAND(drop);
 ADD_COMMAND(eat);
 ADD_COMMAND(echo);
 ADD_COMMAND(edit);
+ADD_COMMAND(empty);
 ADD_COMMAND(emote);
 ADD_COMMAND(enter);
 ADD_COMMAND(equipment);
