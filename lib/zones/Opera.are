@@ -84,7 +84,7 @@ guildmaster bard high gregor~
 Gregor~
 Gregor, the Master Bard stands here.
 ~
-Holding a small golden harp, as if it were weightless, Gregor seems
+Holding a small golden harp as if it were weightless, Gregor seems
 totally at ease as he walks towards you wondering if you are ready to
 learn.
 ~
@@ -148,11 +148,11 @@ F
 ~
 #16207
 musician~
-a member of the ochestra~
+a member of the orchestra~
 A member of the orchestra sits here, playing away.
 ~
 Dressed in dark colors so as to not be noticed by the audience, the
-musician pays to the best of his ability.
+musician plays to the best of his ability.
 ~
 2 262144 0 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -237,12 +237,12 @@ L
 1
 #ROOMS
 #16200
-The Royal Opera House.~
+The Royal Opera House~
   Off to the north lies the fabulous Royal Opera House, home of fine arts
 and legendarily the current workplace of some of the most talented bards
-in the Realms. The amazing architecture looms out of the surrounding city
-like some giant bird had landed and spread its wings in triumph and then
-been frozen in place by collossal magic.
+in the Realms.  The amazing architecture looms out of the surrounding
+city like some giant bird had landed and spread its wings in triumph and
+then been frozen in place by colossal magic.
 ~
 0 524288 1
 D0
@@ -255,11 +255,11 @@ D2
 0 0 15893
 S
 #16201
-Entrance hall~
-  Hordes of people team around in this gigantic entrance hall, and the
+Entrance Hall~
+  Hordes of people teem around in this gigantic entrance hall, and the
 air is filled with the sounds of talking mixed with the faint strains of
-an orchestra tuning up somewhere nearby. It sounds as if a performance is
-about to start.
+an orchestra tuning up somewhere nearby.  It sounds as if a performance
+is about to start.
 ~
 0 524296 0
 D2
@@ -276,9 +276,9 @@ D1
 0 0 16203
 S
 #16202
-Stairs to the balcony~
+Stairs to the Balcony~
   A vast staircase winds upwards towards the first balconies and the
-private boxes of the Opera House. Fewer people seem to be heading up the
+private boxes of the Opera House.  Fewer people seem to be heading up the
 stairs here, perhaps because of the cost of the tickets for these seats.
 ~
 0 524296 0
@@ -292,9 +292,9 @@ D4
 0 0 16209
 S
 #16203
-Entrance to the stalls~
+Entrance to the Stalls~
   The vast majority of the patrons of the Opera House seem to be heading
-this way towards the stalls. These, although still giving an excellent
+this way towards the stalls.  These, although still giving an excellent
 view of the performances, are significantly cheaper to purchase than
 those in the balconies.
 ~
@@ -309,9 +309,9 @@ D0
 0 0 16204
 S
 #16204
-Ticket collectors~
-  Large men stand here at the doors to the main Concert hall, collecting
-people's tickets and seating them appropriately. As you wait your turn,
+Ticket Collectors~
+  Large men stand here at the doors to the main concert hall, collecting
+people's tickets and seating them appropriately.  As you wait your turn,
 you see a couple of richly dressed young men push past the queue, nod at
 the doormen, and pass through without any trouble or ticket.
 ~
@@ -330,7 +330,7 @@ D3
 0 0 16206
 S
 #16205
-Backstage access~
+Backstage Access~
   Away from the crowds outside, the Opera House sounds peaceful, mainly
 due to the faint strains of beautiful music wafting in your direction
 from along this corridor.
@@ -347,9 +347,9 @@ D0
 S
 #16206
 The Stalls~
-  A teeming hoard of people sit in rows of seats here, chattering to
+  A teeming horde of people sit in rows of seats here, chattering to
 themselves, whilst to the north an orchestra tunes up their instruments
-in front of a huge stage. As you stand, the lights fade in the concert
+in front of a huge stage.  As you stand, the lights fade in the concert
 hall and the first singers appear on stage and begin their performance.
 ~
 0 524296 0
@@ -363,8 +363,8 @@ D0
 0 0 16207
 S
 #16207
-The ochestra pit~
-  Slightly indented into the floor lies this small area. The orchestra
+The Orchestra Pit~
+  Slightly indented into the floor lies this small area.  The orchestra
 sits here, aiding the performance by weaving accompaniment in and out of
 the singers' songs.
 ~
@@ -381,8 +381,8 @@ S
 #16208
 On Stage~
   A vast wooden stage, with various lights, props and backdrops around
-the sides. Blinking into the lights, you can barely make out the forms of
-the people in the audience.
+the sides.  Blinking into the lights, you can barely make out the forms
+of the people in the audience.
 ~
 0 524296 0
 D5
@@ -412,7 +412,7 @@ S
 #16210
 The Balcony~
   As you enter the balcony, the lights go down, and the performance below
-starts. Beautiful music and song wafts up towards you, and from your
+starts.  Beautiful music and song wafts up towards you, and from your
 seats, you have a wonderful view of the dancing and actors on the stage
 below.
 ~
@@ -423,7 +423,7 @@ D2
 0 0 16209
 S
 #16211
-A private box~
+A Private Box~
   This highly expensive set of seats overlooks the west edge of the
 stage, and gives an unrivaled view of the opera below.
 ~
@@ -434,8 +434,8 @@ D1
 0 0 16209
 S
 #16212
-A backstage passage~
-  Faint sounds of harp music float from down this passageway. Its sound
+A Backstage Passage~
+  Faint sounds of harp music float from down this passageway.  Its sound
 stirs your soul and makes you wonder where it is coming from.
 ~
 0 524296 0
@@ -453,7 +453,7 @@ S
   WOW!!!  Its dark.  You know the high level bard guildmaster is around
 here somewhere, but where?  This room looks simple enough... WAIT... what
 was that...
-  ...  CLICK CLICK ...  WHOOSH!!! 
+  ... CLICK CLICK ...  WHOOSH!!! 
 ~
 0 524873 -1 16 16200 3 16 0
 D3
@@ -466,10 +466,10 @@ D0
 0 0 16214
 S
 #16214
-A long corridor~
+A Long Corridor~
   Lining the walls of this huge corridor are examples of every type of
-instrument you could possibly imagine. Drums, cymbals, flutes, harps,
-lutes, and several that you have no idea of the name for. Off to the
+instrument you could possibly imagine.  Drums, cymbals, flutes, harps,
+lutes, and several that you have no idea of the name for.  Off to the
 north, you can hear the sounds of harp music.
 ~
 0 524872 0
@@ -485,7 +485,7 @@ S
 #16215
 Entrance to the Bard Guild~
   Music fills the air, lifting your spirits, making you alternatively
-weep and smile with joy. Several pictures of famous bards line the walls
+weep and smile with joy.  Several pictures of famous bards line the walls
 of this room, and a small woman stands in front of a door to the south.
 ~
 0 524872 0
@@ -501,11 +501,11 @@ S
 #16216
 The Pancaea Halls of Music~
   A vast, acoustically designed chamber greets you as you open its door,
-and at the exact center, you see a young man playing a harp. As you walk
-towards him, he stops playing and smiles at you. He opens his mouth and
-speaks to you in the most melodious voice you have ever heard. "You wish
-to learn about to song of your own soul, yes? Then sit and we shall
-begin."  With that, he picks up his harp and gestures for you to follow
+and at the exact center, you see a young man playing a harp.  As you walk
+towards him, he stops playing and smiles at you.  He opens his mouth and
+speaks to you in the most melodious voice you have ever heard.  'You wish
+to learn about to song of your own soul, yes?  Then sit and we shall
+begin.'  With that, he picks up his harp and gestures for you to follow
 his song.
 ~
 0 524888 0

@@ -4,8 +4,8 @@ king amil cyclops~
 King Amil~
 The largest ugliest man you've ever seen looks menacingly at you.
 ~
-  Amil is the largest,ugliest man you've ever seen.  His one eye blinks
-in astonishment at your interruption then turns deep red in anger as he
+Amil is the largest, ugliest man you've ever seen.  His one eye blinks in
+astonishment at your interruption then turns deep red in anger as he
 attacks!
 ~
 34 33816580 -200 A 2
@@ -25,9 +25,9 @@ queen gertrude giant cyclops~
 Queen Gertrude~
 A female one-eyed giant starts at your appearance. 
 ~
-  Gertrude blushes, then turns a deeper red in anger. As her husband
-jumps off the bed, she takes her time to gather a few helpful tools
-which should discourage you from further annoying her.
+Gertrude blushes, then turns a deeper red in anger.  As her husband jumps
+off the bed, she takes her time to gather a few helpful tools which
+should discourage you from further annoying her.
 ~
 65602 268 200 A 3
 29 -9 -9 30d8+588 3d8+17
@@ -46,7 +46,7 @@ librarian~
 a librarian~
 The librarian stands here muttering softly to himself.
 ~
-  A large brute, but definitely more intelligent than the rest in this
+A large brute, but definitely more intelligent than the rest in this
 castle, who became the keeper of the books.  Mostly he spends his time
 tormenting the small faerie in the jar and muttering to himself.
 ~
@@ -65,12 +65,11 @@ wounded adventurer~
 a wounded adventurer~
 A wounded adventurer rests here with an insane glazed look in his eyes.
 ~
-  A wounded adventurer chuckles with madness when you enter the
-courtyard.  He mutters something about don't go down, turn around. His
-clothes are tattered, blood is oozing from a number of wounds, and
-there are burns on the bottom of his feet as if he walked through hot
-coals. All in all his condition should be a warning to turn back now
-before it too late.
+A wounded adventurer chuckles with madness when you enter the courtyard. 
+He mutters something about don't go down, turn around.  His clothes are
+tattered, blood is oozing from a number of wounds, and there are burns on
+the bottom of his feet as if he walked through hot coals.  All in all his
+condition should be a warning to turn back now before it too late.
 ~
 2 0 0 A 2
 12 9 9 12d8+70 2d8+3
@@ -87,8 +86,8 @@ golem~
 a golem~
 A golem stands here not letting anyone past.
 ~
-  This sentinel gives you a mute plea to leave as he holds his hands
-out in a sign to stay back.
+This sentinel gives you a mute plea to leave as he holds his hands out in
+a sign to stay back.
 ~
 2 0 500 A 2
 20 1 1 20d8+241 2d8+11
@@ -105,11 +104,10 @@ moat dragon~
 a moat dragon~
 A huge moat dragon swims towards you furiously.
 ~
-  The mother of all dragons swims towards you.  Its teeth are as large
-as small houses.  This mother looks mean with an unholy gleam of
-intelligence in its' eyes.  It also looks hungry....  As its green
-slimy skin engulfs your sight your life flashes longingly before your
-eyes.
+The mother of all dragons swims towards you.  Its teeth are as large as
+small houses.  This mother looks mean with an unholy gleam of
+intelligence in its' eyes.  It also looks hungry...  As its green slimy
+skin engulfs your sight your life flashes longingly before your eyes.
 ~
 34 1073807364 -500 A 3
 26 -2 -2 23d8+330 3d8+10
@@ -128,10 +126,10 @@ guard~
 a guard~
 A guard stands here.
 ~
-  Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he
-doesn't think much of you either!  Check that out, doesn't ANY of
-these guys know their breathe is lethal? With all of them breathing in
-here, it's enough to make you gag.
+Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he doesn't
+think much of you either!  Check that out, doesn't ANY of these guys know
+their breathe is lethal?  With all of them breathing in here, it's enough
+to make you gag.
 ~
 2 0 0 A 2
 20 1 1 20d8+241 2d8+11
@@ -150,10 +148,10 @@ guard~
 a guard~
 A guard stands here.
 ~
-  Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he
-doesn't think much of you either!  Check that out, don't ANY of these
-guys know their breathe is lethal?  With all of them breathing in
-here, it's enough to make you gag.
+Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he doesn't
+think much of you either!  Check that out, don't ANY of these guys know
+their breathe is lethal?  With all of them breathing in here, it's enough
+to make you gag.
 ~
 2 0 0 A 2
 20 1 1 20d8+241 2d8+11
@@ -172,10 +170,10 @@ northeast tower guard~
 a tower guard~
 The northeast tower guard stands here and glares at you with anger. 
 ~
-  Wow twins...  or maybe it's just that titans all look alike when
-your so much smaller.  Each guard is much alike, 7' tall with
-mustaches closely trimmed.  Their most distinctive feature is an extra
-toe on each foot...  Oh, and they don't like intruders.
+Wow twins... or maybe it's just that titans all look alike when your so
+much smaller.  Each guard is much alike, 7' tall with mustaches closely
+trimmed.  Their most distinctive feature is an extra toe on each foot... 
+Oh, and they don't like intruders.
 ~
 98 768 0 A 2
 15 6 6 15d8+123 2d8+6
@@ -194,10 +192,10 @@ southeast tower guard~
 a tower guard~
 The southeast tower guard stands here and glares angrily at you.
 ~
-  Wow twins, or maybe it's just that titans all look alike when your
-so much smaller.  Each guard is much alike, 7' tall with mustaches
-closely trimmed.  Their most distinctive feature is an extra toe on
-each foot.  Oh, and they don't like intruders.
+Wow twins, or maybe it's just that titans all look alike when your so
+much smaller.  Each guard is much alike, 7' tall with mustaches closely
+trimmed.  Their most distinctive feature is an extra toe on each foot. 
+Oh, and they don't like intruders.
 ~
 98 768 0 A 2
 15 6 6 15d8+123 2d8+6
@@ -216,8 +214,8 @@ fisherman~
 a fisherman~
 A fisherman stands here cackling gleefully.
 ~
-  A sleepy looking ogre looks like he just can't quit laughing at you.
-Makes you want to knock that smirk right off his face... If you dared.
+A sleepy looking ogre looks like he just can't quit laughing at you.
+Makes you want to knock that smirk right off his face...  If you dared.
 ~
 66 0 240 A 2
 17 4 4 17d8+166 2d8+8
@@ -234,11 +232,11 @@ sergeant guard~
 a sergeant of the guard~
 The sergeant of the guard stands here.
 ~
-  It appears you have found the Sergeant of the guard.  He had heard
-the King was going to visit his trophy room, and that's reason enough
-to get busy cleaning.  The only obvious sign of rank is that this
-brute seems to like to collect scalps and has a number of them hanging
-from his belt in various stages of decomposition.
+It appears you have found the Sergeant of the guard.  He had heard the
+King was going to visit his trophy room, and that's reason enough to get
+busy cleaning.  The only obvious sign of rank is that this brute seems to
+like to collect scalps and has a number of them hanging from his belt in
+various stages of decomposition.
 ~
 32774 262656 -300 A 3
 23 -2 -2 23d8+330 3d8+10
@@ -257,12 +255,12 @@ lena~
 Lena~
 Lena sits regally on the, umm, throne. 
 ~
-  Well, as the first real female occupant of this castle you see she
-is just about what you expect.  She is big, bad, and definitely not
-happy to have you come rushing in as she is on the umm throne.  She is
-in fact the handmaiden, if one can use that delicate of terms, to
-Queen Gertrude and wears that title with pride, if not with
-cleanliness.  She really could use a bath!
+Well, as the first real female occupant of this castle you see she is
+just about what you expect.  She is big, bad, and definitely not happy to
+have you come rushing in as she is on the umm throne.  She is in fact the
+handmaiden, if one can use that delicate of terms, to Queen Gertrude and
+wears that title with pride, if not with cleanliness.  She really could
+use a bath!
 ~
 32771 1073750016 350 A 3
 22 -1 -1 22d8+299 3d8+9
@@ -281,10 +279,10 @@ gargoyle~
 a gargoyle~
 A gargoyle waits here in stony silence.
 ~
-  These stone figures sit in eternal silent vigil.  Their weathered
-stone faces give a mute reminder of their many years in slumber. Their
-names are Moe, Larry, and Curly Joe though why they were named that is
-lost in antiquity.
+These stone figures sit in eternal silent vigil.  Their weathered stone
+faces give a mute reminder of their many years in slumber.  Their names
+are Moe, Larry, and Curly Joe though why they were named that is lost in
+antiquity.
 ~
 2 768 600 A 3
 22 -1 -1 22d8+299 3d8+9
@@ -303,8 +301,8 @@ brazier demon~
 a brazier demon~
 A brazier demon wildly dances a jig as he nastily smiles at you.
 ~
-  A black-skinned demon dances a jig on the hot burning coals. His
-face breaks into a horrible smile as you enter his play-pen. Those very
+A black-skinned demon dances a jig on the hot burning coals.  His face
+breaks into a horrible smile as you enter his play-pen.  Those very
 sharp, white fangs stand out in contrast to his burnished skin.
 ~
 98 168034304 -900 A 3
@@ -324,12 +322,12 @@ torturer~
 a torturer~
 A torturer stands here holding a whip that he enjoys using in a devilish way.
 ~
-  This man seems impervious to the heat the giant brazier is putting
-out.  He is happily setting up some objects in the fire, others he
-lovingly cleans.  The pulleys and ropes on the room devices are
-lovingly cared for.  Still, his apron is a great leather thing stained
-crimson from blood. His eyes are bloodshot, and that whip he picked up
-can give you a world of hurt.  You're sure you want to try him?
+This man seems impervious to the heat the giant brazier is putting out.
+He is happily setting up some objects in the fire, others he lovingly
+cleans.  The pulleys and ropes on the room devices are lovingly cared
+for.  Still, his apron is a great leather thing stained crimson from
+blood.  His eyes are bloodshot, and that whip he picked up can give you a
+world of hurt.  You're sure you want to try him?
 ~
 2 1073742340 -500 A 3
 25 -4 -4 25d8+396 3d8+12
@@ -348,8 +346,8 @@ captain guard~
 a captain of the guard~
 The captain of the guard stands here.
 ~
-  The Captain of the Guard is about as slovenly as the rest, but he is
-more skilled in combat.
+The Captain of the Guard is about as slovenly as the rest, but he is more
+skilled in combat.
 ~
 98 0 0 A 2
 20 1 1 20d8+241 2d8+11
@@ -368,7 +366,7 @@ prison guard~
 a prison guard~
 A prison guard stands here.
 ~
-  The dregs of Amil's service.  They are unwashed, slovenly, lazy and
+The dregs of Amil's service.  They are unwashed, slovenly, lazy and
 generally moronic.  Still, they can be dangerous if annoyed.
 ~
 2 0 0 A 2
@@ -388,9 +386,9 @@ prisoner~
 a prisoner~
 A prisoner is here waiting for death.
 ~
-  One of the original occupants of the castle.  Now you get an idea
-how the beauty of this castle came to be.  Too bad they failed. Now he
-sits in his filth just begging for death.
+One of the original occupants of the castle.  Now you get an idea how the
+beauty of this castle came to be.  Too bad they failed.  Now he sits in
+his filth just begging for death.
 ~
 2 0 400 A 2
 16 5 5 16d8+144 2d8+7
@@ -409,9 +407,9 @@ prisoner~
 a prisoner~
 A prisoner rests here waiting for death.
 ~
-  One of the original occupants of the castle.  Now you get an idea
-how the beauty of this castle came to be.  Too bad they failed. Now he
-sits in his filth just begging for death.
+One of the original occupants of the castle.  Now you get an idea how the
+beauty of this castle came to be.  Too bad they failed.  Now he sits in
+his filth just begging for death.
 ~
 2 0 400 A 2
 16 5 5 16d8+144 2d8+7
@@ -428,9 +426,9 @@ prisoner~
 a prisoner~
 A prisoner rests here waiting for death.
 ~
-  One of the original occupants of the castle.  Now you get an idea
-how the beauty of this castle came to be.  Too bad they failed. Now he
-sits in his filth just begging for death.
+One of the original occupants of the castle.  Now you get an idea how the
+beauty of this castle came to be.  Too bad they failed.  Now he sits in
+his filth just begging for death.
 ~
 2 0 450 A 2
 16 5 5 16d8+144 2d8+7
@@ -447,8 +445,8 @@ rat~
 a rat~
 A rat scavenges here.
 ~
-  A GIANT RAT, just another scavenger, stops gnawing at the prisoner
-to see if more tender meat has arrived.  Evidentially he decided yes.
+A GIANT RAT, just another scavenger, stops gnawing at the prisoner to see
+if more tender meat has arrived.  Evidentially he decided yes.
 ~
 64 0 -100 A 2
 16 5 5 16d8+144 2d8+7
@@ -465,11 +463,11 @@ butler~
 a butler~
 The butler stands here fooling with his bowtie.
 ~
-  Dorkk the Butler.  The picture of a self-impressed enfan.  It
-appears inbreeding was hard at work here.  He has very little sense of
-what a butler does, but he sure loves his bowtie!  Now if he could
-figure out the difference between a bowtie and a cumberbun he would
-really look sharp!
+Dorkk the Butler.  The picture of a self-impressed enfan.  It appears
+inbreeding was hard at work here.  He has very little sense of what a
+butler does, but he sure loves his bowtie!  Now if he could figure out
+the difference between a bowtie and a cumberbun he would really look
+sharp!
 ~
 68 0 220 A 2
 16 5 5 16d8+144 2d8+7
@@ -486,8 +484,8 @@ necromancer~
 a necromancer~
 A necromancer rests here. 
 ~
-  I don't know his name.  He is just called the Necromancer.  The art
-of death, giving and reviving is his business, and he is good at it.
+I don't know his name.  He is just called the Necromancer.  The art of
+death, giving and reviving is his business, and he is good at it.
 ~
 34 1073741952 -800 A 3
 28 -7 -7 28d8+507 3d8+15
@@ -508,9 +506,8 @@ cook~
 a cook~
 The cook stands here polishing his cleaver.
 ~
-  He's the cook.  I use to wonder if they ever cleaned stuff and
-obviously not the apron he is wearing, but that cleaver sure shines in
-his hand.
+He's the cook.  I use to wonder if they ever cleaned stuff and obviously
+not the apron he is wearing, but that cleaver sure shines in his hand.
 ~
 578 0 0 A 2
 20 3 2 20d8+241 2d8+11
@@ -544,10 +541,9 @@ tara~
 Tara~
 Tara is sleeping here.
 ~
-  The guest of this room is Tara.  And really, don't wake her.  She
-has had a very tough time getting here and is really tired.  She is
-very large, very strong, rather non-descript, but then I'm not partial
-to Tytons.
+The guest of this room is Tara.  And really, don't wake her.  She has had
+a very tough time getting here and is really tired.  She is very large,
+very strong, rather non-descript, but then I'm not partial to Tytons.
 ~
 2 2097152 400 A 3
 24 -3 -3 24d8+363 3d8+11
@@ -564,9 +560,9 @@ slave~
 a slave~
 A slave stands here with a downcast look in his eyes. 
 ~
-  A furtive downcast look at you is all that this wretch can spare.
-He needs to fill the bath as he does not want to annoy these guests.
-He is in rags, emaciated, a heart wrenching example of barbarism.
+A furtive downcast look at you is all that this wretch can spare.  He
+needs to fill the bath as he does not want to annoy these guests.  He is
+in rags, emaciated, a heart wrenching example of barbarism.
 ~
 64 0 0 A 2
 17 4 4 17d8+166 2d8+8
@@ -583,7 +579,7 @@ gord~
 Gord~
 Gord awaits to take your order.
 ~
-  A shifty-eyed fellow with a dirty apron.  He doesn't seem overly
+A shifty-eyed fellow with a dirty apron.  He doesn't seem overly
 interested in serving you.
 ~
 2 0 120 A 1
@@ -603,9 +599,9 @@ dottie~
 Dottie~
 Dottie stands here waiting to help you. 
 ~
-  She's big, she's brass, she's ugly, she's TOPLESS, she likes this
-place, she is the one and only, the great and wonderful DOTTIE the
-Barkeeper, sole proprietor of Dottie's Body Shop.
+She's big, she's brass, she's ugly, she's TOPLESS, she likes this place,
+she is the one and only, the great and wonderful DOTTIE the Barkeeper,
+sole proprietor of Dottie's Body Shop.
 ~
 6 0 0 A 3
 28 -7 -7 28d8+507 3d8+15
@@ -624,9 +620,9 @@ giant squid~
 a giant squid~
 A giant squid swims here waving its tentacles furiously at you.
 ~
-  A giant squid has pulled you under.  At least it's not a giant
-octopus.  On the other hand I would try to do something with all these
-tentacles before they made lunch of me.
+A giant squid has pulled you under.  At least it's not a giant octopus. 
+On the other hand I would try to do something with all these tentacles
+before they made lunch of me.
 ~
 35 65536 -50 A 2
 19 3 3 19d8+215 2d8+10
@@ -645,8 +641,8 @@ jellyfish~
 a jellyfish~
 A jellyfish undulates it tentacles as it glides swiftly along.
 ~
-  A jellyfish.  Translucent, transcendent, zipping over the surface of
-the water invisibly oblivious to your presence.
+A jellyfish.  Translucent, transcendent, zipping over the surface of the
+water invisibly oblivious to your presence.
 ~
 96 65538 0 A 1
 9 12 12 9d8+29 1d8+5
@@ -663,8 +659,8 @@ alligator~
 an alligator~
 An alligator gazes around warily as it swims along.
 ~
-  A large scaly alligator, distinguished by its albino appearance from
-it's evolution underground.
+A large scaly alligator, distinguished by its albino appearance from it's
+evolution underground.
 ~
 65570 65536 200 A 2
 14 7 7 14d8+104 2d8+5
@@ -681,11 +677,11 @@ cave wight~
 a cave wight~
 A cave wight guards the catacombs with diligence.
 ~
-  The cave wight is the ancient undead guardian of these catacombs.
-The caves he guards once functioned as the resting place for the
-original inhabitants of the castle, though their names are lost in
-antiquity.  The wight has stood for centuries with a single minded
-purpose - to keep you out.
+The cave wight is the ancient undead guardian of these catacombs.  The
+caves he guards once functioned as the resting place for the original
+inhabitants of the castle, though their names are lost in antiquity.  The
+wight has stood for centuries with a single minded purpose - to keep you
+out.
 ~
 3 32 0 A 3
 23 -2 -2 23d8+330 3d8+10
@@ -704,8 +700,7 @@ hydra~
 a hydra~
 A hydra swims here, hissing in anger. 
 ~
-  The three headed hydra hisses in anger.  In a spray of water he
-attacks!
+The three headed hydra hisses in anger.  In a spray of water he attacks!
 ~
 98 65540 0 A 2
 19 8 8 13d8+86 2d8+4
@@ -724,8 +719,8 @@ eel~
 an eel~
 An eel swims here.
 ~
-  Slimy, icky, nasty eels.  Me thinks we know what our friendly
-fisherman is seeking.
+Slimy, icky, nasty eels.  Me thinks we know what our friendly fisherman
+is seeking.
 ~
 2 327684 0 A 2
 11 10 10 11d8+55 2d8+2
@@ -742,8 +737,7 @@ piranha~
 a piranha~
 A piranha swims here.
 ~
-  Hungry vicious little predators.  Not much to see but a lot of
-teeth.
+Hungry vicious little predators.  Not much to see but a lot of teeth.
 ~
 96 65536 -100 A 1
 9 12 12 9d8+29 1d8+5
@@ -760,8 +754,8 @@ snake~
 a snake~
 A snake undulates here in a hypnotic fashion.
 ~
-  The underwater serpent is the scourge of the depths.  His coils
-undulate in hypnotic fashion as the fanged teeth descend...
+The underwater serpent is the scourge of the depths.  His coils undulate
+in hypnotic fashion as the fanged teeth descend...
 ~
 32 65536 -200 A 2
 14 7 7 14d8+104 2d8+5
@@ -778,10 +772,10 @@ maid~
 a maid~
 A maid cleans here.
 ~
-  Murtle, the maid.  She scutters about in total futility trying to
-clean up after the biggest slobs in the world.  She wears a scarf over
-her brow and rags for clothes, but does her best with the dignity of
-the very poor.
+Murtle, the maid.  She scutters about in total futility trying to clean
+up after the biggest slobs in the world.  She wears a scarf over her brow
+and rags for clothes, but does her best with the dignity of the very
+poor.
 ~
 68 524288 600 A 2
 12 9 9 12d8+70 2d8+3
@@ -798,10 +792,10 @@ guard~
 a guard~
 A guard stands here.
 ~
-  Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he
-doesn't think much of you either!  Check that out, doesn't ANY of
-these guys know their breathe is lethal? With all of them breathing in
-here, it's enough to make you gag.
+Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he doesn't
+think much of you either!  Check that out, doesn't ANY of these guys know
+their breathe is lethal? With all of them breathing in here, it's enough
+to make you gag.
 ~
 2 0 0 A 2
 20 1 1 20d8+241 2d8+11
@@ -820,10 +814,10 @@ guard~
 a guard~
 A guard stands here.
 ~
-  Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he
-doesn't think much of you either!  Check that out, doesn't ANY of
-these guys know their breathe is lethal? With all of them breathing in
-here, it's enough to make you gag.
+Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he doesn't
+think much of you either!  Check that out, doesn't ANY of these guys know
+their breathe is lethal? With all of them breathing in here, it's enough
+to make you gag.
 ~
 2 0 0 A 2
 20 1 1 20d8+241 2d8+11
@@ -842,10 +836,10 @@ guard~
 a guard~
 A guard stands here.
 ~
-  Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he
-doesn't think much of you either!  Check that out, don't ANY of these
-guys know their breathe is lethal?  With all of them breathing in
-here, it's enough to make you gag.
+Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he doesn't
+think much of you either!  Check that out, don't ANY of these guys know
+their breathe is lethal?  With all of them breathing in here, it's enough
+to make you gag.
 ~
 2 0 0 A 2
 20 1 1 20d8+241 2d8+11
@@ -864,10 +858,10 @@ guard~
 a guard~
 A guard stands here.
 ~
-  Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he
-doesn't think much of you either!  Check that out, don't ANY of these
-guys know their breathe is lethal?  With all of them breathing in
-here, it's enough to make you gag.
+Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he doesn't
+think much of you either!  Check that out, don't ANY of these guys know
+their breathe is lethal?  With all of them breathing in here, it's enough
+to make you gag.
 ~
 2 0 0 A 2
 20 1 1 20d8+241 2d8+11
@@ -886,10 +880,10 @@ guard~
 a guard~
 A guard stands here.
 ~
-  Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he
-doesn't think much of you either!  Check that out, don't ANY of these
-guys know their breathe is lethal?  With all of them breathing in
-here, it's enough to make you gag.
+Hmm... big, ugly, hairy, smells bad.  Yeah it's a guard.  Oh, he doesn't
+think much of you either!  Check that out, don't ANY of these guys know
+their breathe is lethal?  With all of them breathing in here, it's enough
+to make you gag.
 ~
 2 0 0 A 2
 20 1 1 20d8+241 2d8+11
@@ -908,10 +902,10 @@ northeast tower guard~
 a tower guard~
 The northeast tower guard stands here and glares at you with anger. 
 ~
-  Wow twins...  or maybe it's just that titans all look alike when
-your so much smaller.  Each guard is much alike, 7' tall with
-mustaches closely trimmed.  Their most distinctive feature is an extra
-toe on each foot...  Oh, and they don't like intruders.
+Wow twins...  or maybe it's just that titans all look alike when your so
+much smaller.  Each guard is much alike, 7' tall with mustaches closely
+trimmed.  Their most distinctive feature is an extra toe on each foot... 
+Oh, and they don't like intruders.
 ~
 98 768 0 A 2
 15 6 6 15d8+123 2d8+6
@@ -930,10 +924,10 @@ northeast tower guard~
 a tower guard~
 The northeast tower guard stands here and glares at you with anger. 
 ~
-  Wow twins...  or maybe it's just that titans all look alike when
-your so much smaller.  Each guard is much alike, 7' tall with
-mustaches closely trimmed.  Their most distinctive feature is an extra
-toe on each foot...  Oh, and they don't like intruders.
+Wow twins...  or maybe it's just that titans all look alike when your so
+much smaller.  Each guard is much alike, 7' tall with mustaches closely
+trimmed.  Their most distinctive feature is an extra toe on each foot... 
+Oh, and they don't like intruders.
 ~
 98 768 0 A 2
 15 6 6 15d8+123 2d8+6
@@ -952,10 +946,10 @@ northeast tower guard~
 a tower guard~
 The northeast tower guard stands here and glares at you with anger. 
 ~
-  Wow twins...  or maybe it's just that titans all look alike when
-your so much smaller.  Each guard is much alike, 7' tall with
-mustaches closely trimmed.  Their most distinctive feature is an extra
-toe on each foot...  Oh, and they don't like intruders.
+Wow twins...  or maybe it's just that titans all look alike when your so
+much smaller.  Each guard is much alike, 7' tall with mustaches closely
+trimmed.  Their most distinctive feature is an extra toe on each foot... 
+Oh, and they don't like intruders.
 ~
 98 768 0 A 2
 15 6 6 15d8+123 2d8+6
@@ -974,10 +968,10 @@ southeast tower guard~
 a tower guard~
 The southeast tower guard stands here and glares angrily at you.
 ~
-  Wow twins, or maybe it's just that titans all look alike when your
-so much smaller.  Each guard is much alike, 7' tall with mustaches
-closely trimmed.  Their most distinctive feature is an extra toe on
-each foot.  Oh, and they don't like intruders.
+Wow twins, or maybe it's just that titans all look alike when your so
+much smaller.  Each guard is much alike, 7' tall with mustaches closely
+trimmed.  Their most distinctive feature is an extra toe on each foot. 
+Oh, and they don't like intruders.
 ~
 98 768 0 A 2
 15 6 6 15d8+123 2d8+6
@@ -996,10 +990,10 @@ southeast tower guard~
 a tower guard~
 The southeast tower guard stands here and glares angrily at you.
 ~
-  Wow twins, or maybe it's just that titans all look alike when your
-so much smaller.  Each guard is much alike, 7' tall with mustaches
-closely trimmed.  Their most distinctive feature is an extra toe on
-each foot.  Oh, and they don't like intruders.
+Wow twins, or maybe it's just that titans all look alike when your so
+much smaller.  Each guard is much alike, 7' tall with mustaches closely
+trimmed.  Their most distinctive feature is an extra toe on each foot. 
+Oh, and they don't like intruders.
 ~
 98 768 0 A 2
 15 6 6 15d8+123 2d8+6
@@ -1018,10 +1012,10 @@ southeast tower guard~
 a tower guard~
 The southeast tower guard stands here and glares angrily at you.
 ~
-  Wow twins, or maybe it's just that titans all look alike when your
-so much smaller.  Each guard is much alike, 7' tall with mustaches
-closely trimmed.  Their most distinctive feature is an extra toe on
-each foot.  Oh, and they don't like intruders.
+Wow twins, or maybe it's just that titans all look alike when your so
+much smaller.  Each guard is much alike, 7' tall with mustaches closely
+trimmed.  Their most distinctive feature is an extra toe on each foot. 
+Oh, and they don't like intruders.
 ~
 98 768 0 A 2
 15 6 6 15d8+123 2d8+6
@@ -1040,7 +1034,7 @@ prison guard~
 a prison guard~
 A prison guard stands here.
 ~
-  The dregs of Amil's service.  They are unwashed, slovenly, lazy and
+The dregs of Amil's service.  They are unwashed, slovenly, lazy and
 generally moronic.  Still, they can be dangerous if annoyed.
 ~
 2 0 0 A 2
@@ -1060,7 +1054,7 @@ prison guard~
 a prison guard~
 A prison guard stands here.
 ~
-  The dregs of Amil's service.  They are unwashed, slovenly, lazy and
+The dregs of Amil's service.  They are unwashed, slovenly, lazy and
 generally moronic.  Still, they can be dangerous if annoyed.
 ~
 2 0 0 A 2
@@ -1080,7 +1074,7 @@ prison guard~
 a prison guard~
 A prison guard stands here.
 ~
-  The dregs of Amil's service.  They are unwashed, slovenly, lazy and
+The dregs of Amil's service.  They are unwashed, slovenly, lazy and
 generally moronic.  Still, they can be dangerous if annoyed.
 ~
 2 0 0 A 2
@@ -1100,7 +1094,7 @@ prison guard~
 a prison guard~
 A prison guard stands here.
 ~
-  The dregs of Amil's service.  They are unwashed, slovenly, lazy and
+The dregs of Amil's service.  They are unwashed, slovenly, lazy and
 generally moronic.  Still, they can be dangerous if annoyed.
 ~
 2 0 0 A 2
@@ -1343,7 +1337,8 @@ A
 E
 a dagger~
 Amil's dagger.  A brutish serrated blade almost as long as a small sword
-and twice as deadly.  It seems to hunger to taste your blood.~
+and twice as deadly.  It seems to hunger to taste your blood.
+~
 L
 25
 #9005
@@ -1384,8 +1379,9 @@ A
 E
 a cloak~
 Gertrude's cloak.  A royal blue cloak with the letter "G" boldly
-embroidered on the mantle.  The edges are of fine gold with silver
-stars across the hem.~
+embroidered on the mantle.  The edges are of fine gold with silver stars
+across the hem.
+~
 L
 25
 #9007
@@ -1413,7 +1409,7 @@ L
 #9008
 gertrudes dragon wand~
 Gertrude's Wand~
-A dragon's eye with a "G" as its iris lies here. It is Gertrudes' wand.
+A dragon's eye with a "G" as its iris lies here.  It is Gertrudes' wand.
 ~
 ~
 3 64 16385 33554940
@@ -1502,17 +1498,16 @@ A
 E
 notched longsword~
 The notched longsword has seen much disuse.  Some dim-wit had gotten the
-idea that you could notch the blade each time a foe was killed.   It
-seems to have been a functional weapon though its questionable how much
-stress it can take.
+idea that you could notch the blade each time a foe was killed.  It seems
+to have been a functional weapon though its questionable how much stress
+it can take.
 ~
 L
 5
 #9014
 toilet paper~
-the toilet paper
-~
-A rolled up roll of paper lays crumpled here. 
+the toilet paper~
+A rolled up roll of paper lays crumpled here.
 ~
 ~
 8 128 16385 0
@@ -1604,7 +1599,7 @@ L
 #9020
 moat sign~
 a sign~
-A moat sign is stuck in the ground here. There are words written on it.
+A moat sign is stuck in the ground here.  There are words written on it.
 ~
 ~
 16 0 0 0
@@ -1641,7 +1636,7 @@ L
 #9022
 eyepatch~
 the eyepatch~
-a black eyepatch
+A black eyepatch.
 ~
 ~
 11 33554432 524289 0
@@ -1649,14 +1644,14 @@ a black eyepatch
 1 15000 7500
 E
 eyepatch~
-You wear it on your eye, its an eyepatch
+You wear it on your eye, its an eyepatch.
 ~
 L
 20
 #9023
 necklace~
 a necklace~
-the necklace of teeth
+The necklace of teeth.
 ~
 ~
 9 33554465 5 0
@@ -1666,14 +1661,14 @@ E
 necklace~
 A necklace made from the unfortunate victims of the Necromancer.  Each
 tooth lovingly pulled before the victims perished to preserve the living
-tissue of the teeth
+tissue of the teeth.
 ~
 L
 50
 #9024
 necromancers staff~
 the necromancers staff~
-The necromancers staff lies here. It hisses as you touch it.
+The necromancers staff lies here.  It hisses as you touch it.
 ~
 ~
 3 33554432 16385 2147484156
@@ -1690,7 +1685,7 @@ L
 #9025
 cleaver~
 a cleaver~
-a large cleaver lays here.
+A large cleaver lays here.
 ~
 ~
 5 536870912 40961 0
@@ -1698,7 +1693,7 @@ a large cleaver lays here.
 30 1000 500
 E
 cleaver~
-Ye old kitchen cleaver.  Very well taken care of. Very clean.  Very
+Ye old kitchen cleaver.  Very well taken care of.  Very clean.  Very
 sharp.  VERY large.
 ~
 L
@@ -1714,7 +1709,7 @@ A clear solve with an "A" on it lays here.
 2 2000 1000
 E
 clear salve~
-A clear salve that  you can rub in your eyes.  Go ahead - try it! he he
+A clear salve that you can rub in your eyes.  Go ahead - try it!  hehe
 ~
 L
 10
@@ -1805,8 +1800,8 @@ A buried chest is here.
 10000 0 0
 E
 chest~
-A chest washed up to shore and buried under years of silt.  
-Only the lid is visible as you brush some of the dirt from it
+A chest washed up to shore and buried under years of silt.  Only the lid
+is visible as you brush some of the dirt from it
 ~
 #9034
 prybar~
@@ -1916,13 +1911,12 @@ door~
 S
 #9002
 Great Hall~
-  A spacious Great Hall opens before you.  Twin banisters made of
-solid mahogany twist up the grand stairway.  Beige carpet adorns the
-steps.  Oversized sconces are continuously kept lighted with incensed
-candles giving the hall both an abundance of light and a distinctive
-fragrance.  Great cedar beams set the cathedral hall, while close
-fitting granite blocks, polished to mirrored perfection, echo your
-footsteps.
+  A spacious Great Hall opens before you.  Twin banisters made of solid
+mahogany twist up the grand stairway.  Beige carpet adorns the steps. 
+Oversized sconces are continuously kept lighted with incensed candles
+giving the hall both an abundance of light and a distinctive fragrance. 
+Great cedar beams set the cathedral hall, while close fitting granite
+blocks, polished to mirrored perfection, echo your footsteps.
 ~
 0 8 0
 D1
@@ -2000,10 +1994,9 @@ monster will kill you and laugh while it eats lunch. Nuff said.
 S
 #9005
 Moat~
-  Diving into the moat you come face to face with your worse
-nightmare.  Meet the monster!  You might climb out if you're fast
-enough. Or, what the heck take a swim.  It's refreshing in an
-unhealthy sort of way.
+  Diving into the moat you come face to face with your worst nightmare. 
+Meet the monster!  You might climb out if you're fast enough.  Or, what
+the heck take a swim.  It's refreshing in an unhealthy sort of way.
 ~
 0 16385 6
 D0
@@ -2036,7 +2029,7 @@ S
 NE Barracks~
   This is the barracks.  You see why you came this far unmolested.  It
 seems the vice of choice is gambling.  These guards are busy in various
-activities some playing cards, some dice.... It all stops when you enter.
+activities some playing cards, some dice...  It all stops when you enter.
 ~
 0 9 0
 D2
@@ -2061,7 +2054,7 @@ SE Barracks~
   These barracks open before you and you see the guards sleeping like
 babies.  It's probably as well their captain isn't around to see this.
 Four cots setup as two bunk beds sit against the wall.  A darkened
-stairwell leads up to the watch-tower which you saw  from the bridge. 
+stairwell leads up to the watch-tower which you saw from the bridge. 
 ~
 0 8 0
 D0
@@ -2153,16 +2146,16 @@ door~
 3 0 9006
 S
 #9012
-Throne room~
+Throne Room~
   Twin majestic doors open and you see the heart of this castle.  YES,
 you have discovered the great "throne room" of King Amil. Two carefully
 dug latrines meet your gaze, most lovingly constructed.  A rack of
-scrolls sit in a scroll case for Amil's amusement. The, umm, thrones are
-set up high with two steps to each one. The smell alone should kill you,
+scrolls sit in a scroll case for Amil's amusement.  The, umm, thrones are
+set up high with two steps to each one.  The smell alone should kill you,
 but as you aren't dead, maybe the flies will?  Each throne has its own
 door for that kingly privacy.  Oh, and that purple carpet going to the
-thrones really is out of place here, but you go try to tell that to Amil. 
-Did we mention one door being closed...and oops, it opened. Oh well. 
+thrones really is out of place here, but you go try to tell that to Amil.
+Did we mention one door being closed... and oops, it opened.  Oh well. 
 ~
 0 13 0
 D1
@@ -2179,19 +2172,19 @@ door~
 S
 #9013
 Treasure Room~
-  Yes, the great treasures of King Amil! You find four rolls of toilet
+  Yes, the great treasures of King Amil!  You find four rolls of toilet
 paper, each parchment carefully embossed with his letter "A"; two
 scrolls, the basic contents being the proper cooking ingredients for
-humans.   Oh, some coins certainly, and a sword if you can believe it. It
-must have some value to be left in here.  OH, and there isn't a way out . 
-Details:  for a tyton he just bashes his way out, but what you will do I
-have no idea. 
+humans.   Oh, some coins certainly, and a sword if you can believe it. 
+It must have some value to be left in here.  OH, and there isn't a way
+out.  Details: for a tyton he just bashes his way out, but what you will
+do I have no idea. 
 ~
 0 89 0
 S
 #9014
 Portcullis~
-  Between the watch-towers a portcullis is raised.  Residing upon the 
+  Between the watch-towers a portcullis is raised.  Residing upon the
 imposing iron spikes a trio of gargoyles sit.  They keep their watchful
 vigil in mute silence as their twisted stony features give mute testament
 to the horrors they have observed.
@@ -2221,7 +2214,7 @@ S
 Torture Room~
   You've found the source of the terrible heat.  A huge brazier sits in
 the middle of the room.  It's at least 12' around and seems to be fed
-continuously with large trees and a few body parts best left unmentioned. 
+continuously with large trees and a few body parts best left unmentioned.
 The caretaker of the room is in.  Around the walls stand instruments of
 pain.  It sort of makes you wonder which one he will choose for you.  A
 small door in the brazier feeds the "coals". 
@@ -2250,10 +2243,10 @@ door~
 S
 #9017
 Stairwell~
-  The stairwell is much warmer than you might expect.  Sweat begins
-to appear on your brow from the unnatural darkness, the unnatural
-heat, and also from the moans you hear from others in pain.  The
-corridor leads east or west.
+  The stairwell is much warmer than you might expect.  Sweat begins to
+appear on your brow from the unnatural darkness, the unnatural heat, and
+also from the moans you hear from others in pain.  The corridor leads
+east or west.
 ~
 0 13 0
 D1
@@ -2274,7 +2267,7 @@ door~
 1 0 9002
 S
 #9018
-E Guard room~
+E Guard Room~
   Three guards look sullenly at you as enter.  The room is a functional
 small guard room.  It has block walls with iron doors attached.  One
 small table sits in the middle of the floor with a single candle lit. 
@@ -2299,7 +2292,7 @@ door~
 1 0 9017
 S
 #9019
-W Guard room~
+W Guard Room~
   Three guards look sullenly at you as enter.  The room is a functional
 small guard room.  It has block walls with iron doors attached.  One
 small table sits in the middle of the floor with a single candle lit. 
@@ -2434,9 +2427,9 @@ door~
 S
 #9026
 Laundry Chute~
-  The tight fit of the stones hurts you on the way down. The heat builds
+  The tight fit of the stones hurts you on the way down.  The heat builds
 up which should make you wonder what you are going to land in.  Oh I did
-warn you,  it's too dark to see anything but it feels like a long way
+warn you, it's too dark to see anything but it feels like a long way
 down. 
 ~
 0 16397 -1 30 9027 1 0
@@ -2445,17 +2438,17 @@ S
 Laundry Bottom~
   You hit the bottom of the chute with a thud.  After you regain
 consciousness you thank your stars that last turn broke your fall
-somewhat before hitting the stone floors. Unfortunately what you see is
+somewhat before hitting the stone floors.  Unfortunately what you see is
 not encouraging.  It seems they don't bother to do much with laundry. 
 When they have to put on some less filthy clothing they just drop the old
-stuff in the moat. Here's hoping you swim! 
+stuff in the moat.  Here's hoping you swim! 
 ~
 0 16397 -1 30 9005 1 0
 S
 #9028
 Grand Stairway~
   The stairway lives up to it's name.  Plush carpet winds up the twisting
-stairs as the velvet cased hand rails stand majestically to each side. A
+stairs as the velvet cased hand rails stand majestically to each side.  A
 mighty chandelier rises above you, again it makes one wonder how these
 great beauties came to be. 
 ~
@@ -2473,7 +2466,7 @@ The way back to the Greathall.
 S
 #9029
 Landing~
-  The top floor of the keep is a truly beautiful structure. The carpet 
+  The top floor of the keep is a truly beautiful structure.  The carpet 
 continues to the north where it appears a great table sits.  Guest rooms
 are to the south and east, while the smell tells you either a rat died en
 masse or there is a kitchen to the west. 
@@ -2529,7 +2522,7 @@ S
 Necromancer's Room~
   One of the keys to Amil's successful takeover of this castle was the
 fine work of the Necromancer.  His room is dark, with great shades over
-the windows.  With squinting, the little that you see is not encouraging. 
+the windows.  With squinting, the little that you see is not encouraging.
 It appears Necromancers use spare parts in repairing the dead, and he has
 a use for more.  Cabinets and shelves line the room with various spare
 parts, and a necklace of teeth adorn this mage. 
@@ -2543,7 +2536,7 @@ door~
 S
 #9032
 Kitchen~
-  Pots, pans, road kill.....big guys with cleavers, yep it's a kitchen!  
+  Pots, pans, road kill... big guys with cleavers, yep it's a kitchen!  
 ~
 0 8 0
 D1
@@ -2593,9 +2586,9 @@ door~
 S
 #9035
 Bathroom~
-  A functional working bathroom. Who would have figured?  The water for a
-bath basin is kept filled, a drinking pitcher fills itself (to those who
-see slaves carrying buckets on their backs as invisible ), and the
+  A functional working bathroom.  Who would have figured?  The water for
+a bath basin is kept filled, a drinking pitcher fills itself (to those
+who see slaves carrying buckets on their backs as invisible), and the
 toiletry system empties itself to the outside of the castle and we do NOT
 want to know where.
 ~
@@ -2618,7 +2611,7 @@ Guestroom~
   A guest room.  The bed is serviceable.  The room is actually sporting a
 bookcase and a table.  There is dust on the bookcase, apparently this
 castle does not attract the headiest guests.  Please DO NOT enter that
-chute. It's fair warning.
+chute.  It's fair warning.
 ~
 0 8 0
 D0
@@ -2640,9 +2633,8 @@ S
 #9037
 Gord's Potion Shop~
     Well Gord doesn't look overly happy to see you, is not much on
-service, but he makes some mean potions. The room is a shop with
-simple shelves, way too hot, and Gord picks his nose while tasting his
-potions.
+service, but he makes some mean potions. The room is a shop with simple
+shelves, way too hot, and Gord picks his nose while tasting his potions.
 ~
 0 2104 0
 D2
@@ -2655,10 +2647,9 @@ S
 #9038
 Dottie's Body Shop~
   She loves the sounds of screams, loves the leers that only an ogre
-could give her, and has some food and drink you probably wouldn't
-like, but go ahead buy the. Just watch her hands might
-wander.. Dottie's loves to pinch an inch, and ain't too picky if
-its male or female.
+could give her, and has some food and drink you probably wouldn't like,
+but go ahead buy the stuff.  Just watch her hands might wander... Dottie
+loves to pinch an inch, and ain't too picky if its male or female.
 ~
 0 526392 0
 D0
@@ -2707,9 +2698,9 @@ door~
 1 0 9042
 S
 #9041
-The moat bottom~
-  Ack...You're yanked underwater......It's dark... Bones crunch under you
-as you hit the bottom.... It's so cold.
+The Moat Bottom~
+  Ack...  You're yanked underwater...  It's dark...  Bones crunch under
+you as you hit the bottom... It's so cold.
 ~
 0 5 6
 D4
@@ -2718,10 +2709,10 @@ door~
 1 0 9042
 S
 #9042
-The moat~
+The Moat~
   Breaking the surface you start to realize what a bad idea this moat
-swim can be. The water is no less cold and putrid, but it feels wonderful
-after your close escape.
+swim can be.  The water is no less cold and putrid, but it feels
+wonderful after your close escape.
 ~
 0 0 -1 15 9041 1 6
 D1
@@ -2754,7 +2745,7 @@ door~
 S
 #9044
 The Moat~
-  The current changes and suddenly starts to move. In a stagnant moat
+  The current changes and suddenly starts to move.  In a stagnant moat
 this has to be a threat. 
 ~
 0 0 6
@@ -2770,22 +2761,22 @@ S
 #9045
 The Moat~
   The water takes an eerie swirl and you realize you are caught up in a
-whirlpool. This is not what you wanted to find yourself going through.
+whirlpool.  This is not what you wanted to find yourself going through.
 It's dizzying going this fast, and you begin to scream as the water
 closes over you.
 ~
 0 1 -1 15 9046 1 6
 S
 #9046
-The whirlpool~
+The Whirlpool~
   Mercifully as you swirl faster you pass out... 
 ~
 0 1 -1 15 9047 1 6
 S
 #9047
-The bottom~
+The Bottom~
   The whirlpool ends underground in a river that rushes past the shores
-in increasing speed..
+in increasing speed...
 ~
 0 1 6
 D0
@@ -2796,11 +2787,11 @@ S
 #9048
 The Pool~
   A gush of water and you shoot into an underground pool.  As you gaze in
-wonder you realize, first, you managed to stay alive. A splash of water
+wonder you realize, first, you managed to stay alive.  A splash of water
 is heard coming from the east shore.  To the north a wonderful sight is
 seen.  A geyser shoots in intervals into the skies.  Warm super-heated
 water from the earth's gasses power this spectacle.  A small clearing is
-to the East. 
+to the east. 
 ~
 0 1 6
 D0
@@ -2813,7 +2804,7 @@ door~
 1 0 9050
 S
 #9049
-The geyser~
+The Geyser~
   Standing here you are in the midst of small pool of water.  The ground
 trembles and a down draft of pressure almost pulls you under yet again.
 Then from the depths of the Earth a mighty shaking is felt.  You are
@@ -2836,16 +2827,16 @@ door~
 1 0 9048
 S
 #9051
-The mountain~
+The Mountain~
   You awake after a nearly disastrous trip through the geyser.  Having
 been thrown like a doll from it's depths you have been tossed into a
-natural fissure.   The rock ceiling has done all but crack your head.  
+natural fissure.  The rock ceiling has done all but crack your head.  
 There is a tunnel leading east and west, but the east exit has been caved
 in.  You could go back into the gaping hole of the geyser where some of
 the dampness on the stones you are on is even now slowly draining back
 in, but in one glance at its awesome depths you realize this is instant
-death. It seems you have but one exit,  and it's past this caves' natural
-occupant. 
+death.  It seems you have but one exit,  and it's past this cave's
+natural occupant. 
 ~
 0 257 4 10
 D3
@@ -2854,10 +2845,10 @@ The tunnel~
 0 0 9052
 S
 #9052
-The cavern~
-  The end, a light in the tunnel.  You have passed the guardian. All that
-is left is that final step into the light. Moving the bushes apart
-covering this natural cavern you find......
+The Cavern~
+  The end, a light in the tunnel.  You have passed the guardian.  All
+that is left is that final step into the light.  Moving the bushes apart
+covering this natural cavern you find...
 ~
 0 9 0
 D1
@@ -2890,7 +2881,7 @@ door~
 S
 #9054
 Moat~
-  The sluice gate to the south is closed. The moat winds around the
+  The sluice gate to the south is closed.  The moat winds around the
 castle in its eternal vigil. 
 ~
 0 0 6
@@ -2908,7 +2899,7 @@ door~
 9 0 9055
 S
 #9055
-The gate~
+The Gate~
   The sluice gate is sometimes opened to let in fresh water.  Over the
 years a small channel has cut into the base of the moat.  A glint of
 metal shines on the moat bottom.  It has probably found this home after
@@ -3057,7 +3048,7 @@ S
 Underwater~
   The sluice gate is sometimes opened to let in fresh water.  It is
 closed now.  Over the years a small channel has been cut into the base of
-the moat. It has washed out in a ramp like fashion this direction.  Some
+the moat.  It has washed out in a ramp like fashion this direction.  Some
 creatures find this natural shelf a wonderful place to nap.  
 ~
 0 1 9 0 0

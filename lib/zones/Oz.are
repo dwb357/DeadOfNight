@@ -242,8 +242,8 @@ yellow warg~
 a large yellow wolf~
 A large yellow wolf paces here, eyeing you hungrily.
 ~
-This large wolf, or warg as some call them, has long yellow fur. Even the
-eyes of this majestic beast are yellow.
+This large wolf, or warg as some call them, has long yellow fur.  Even
+the eyes of this majestic beast are yellow.
 ~
 102 32808 0 A 3
 56 -20 -20 56d8+2175 6d8+29
@@ -480,7 +480,7 @@ assassin~
 The Assassin~
 There is someone here dressed in dark flowing clothing.
 ~
-From what you can tell,  this person looks very limber and agile.  Dark
+From what you can tell, this person looks very limber and agile.  Dark
 flowing clothing hides most of the bodily features.
 ~
 100 35389440 -1000 A 3
@@ -659,7 +659,8 @@ use~
 1 30 0
 E
 cornbread~
-This yellow bread looks like it would just melt in your mouth.~
+This yellow bread looks like it would just melt in your mouth.
+~
 L
 1
 #11777
@@ -677,7 +678,9 @@ A
 17 -20
 E
 blue helmet~
-This blue helmet rises to a small point at the top, with little bells around the brim.~
+This blue helmet rises to a small point at the top, with little bells
+around the brim.
+~
 L
 40
 #11778
@@ -730,7 +733,8 @@ A
 30 59
 E
 great oak staff~
-This great oaken staff is shod in silver.~
+This great oaken staff is shod in silver.
+~
 L
 60
 #11782
@@ -744,7 +748,9 @@ use~
 0 1 -1
 E
 glass key~
-Looking at this key, you can see items through it, although they are a bit distorted.~
+Looking at this key, you can see items through it, although they are a
+bit distorted.
+~
 #11783
 dog key~
 A dog key~
@@ -785,8 +791,10 @@ use~
 15 10000 0
 E
 fragment~
-This fragment of the armor of a Wurm is two handwidths large, and fairly heavy for it's
-size.  It glows faintly in the light, and has an almost oily texture.~
+This fragment of the armor of a Wurm is two handwidths large, and fairly
+heavy for it's size.  It glows faintly in the light, and has an almost
+oily texture.
+~
 L
 30
 #11787
@@ -800,8 +808,9 @@ use~
 10000 1 0
 E
 pantry~
-This pantry is essentially a large cabinet made for holding food.  It is made out of wood, 
-has door, and a number of shelves inside.~
+This pantry is essentially a large cabinet made for holding food.  It is
+made out of wood,  has door, and a number of shelves inside.
+~
 #11788
 banana~
 A banana~
@@ -813,7 +822,8 @@ use~
 1 5 0
 E
 banana~
-The banana is definately ripe enough to eat.~
+The banana is definately ripe enough to eat.
+~
 #11789
 orange~
 An orange~
@@ -845,8 +855,9 @@ use~
 7 150000 20000
 E
 bottle green~
-The green bottle is fairly large, and is closed with a stopper sealed with wax.  Looking
-closely, you think you can see movement inside of it.~
+The green bottle is fairly large, and is closed with a stopper sealed
+with wax.  Looking closely, you think you can see movement inside of it.
+~
 #11792
 black leather armor~
 some black leather armor~
@@ -886,7 +897,8 @@ A
 30 33
 E
 monkey claw dagger~
-This long evil looking dagger has a monkey claw etched into the blade.~
+This long evil looking dagger has a monkey claw etched into the blade.
+~
 L
 50
 #11795
@@ -986,7 +998,9 @@ use~
 2 50 0
 E
 basket~
-This is a simple basket woven from long thin leaves.  It's good for holding fruit.~
+This is a simple basket woven from long thin leaves.  It's good for
+holding fruit.
+~
 #11802
 dwikaa fruit~
 The dwikaa fruit~
@@ -998,8 +1012,9 @@ use~
 5 50 0
 E
 dwikaa fruit~
-This large, juicy friut has a farily tough outer shell.  Once you break them open, the
-delicious red meat inside makes a decent meal.~
+This large, juicy friut has a farily tough outer shell.  Once you break
+them open, the delicious red meat inside makes a decent meal.
+~
 L
 10
 #11803
@@ -1022,8 +1037,9 @@ use~
 7 50000 0
 E
 necronomocon~
-The Necronomocon is bound in human flesh, and inked in blood.  While looking at it,
-you get a whiff of something that reminds you of death.~
+The Necronomocon is bound in human flesh, and inked in blood.  While
+looking at it, you get a whiff of something that reminds you of death.
+~
 L
 25
 #11805
@@ -1059,7 +1075,9 @@ use~
 10000 1 0
 E
 cabinet~
-This cabinet of rich dark wood has a door which is closed.  You can see a small keyhole in the door.~
+This cabinet of rich dark wood has a door which is closed.  You can see a
+small keyhole in the door.
+~
 #11808
 bone potion~
 a bone colored potion~
@@ -1071,7 +1089,8 @@ use~
 3 10000 0
 E
 bone~
-A bone colored potion.  Bleached white.~
+A bone colored potion.  Bleached white.
+~
 L
 35
 #11809
@@ -1096,7 +1115,8 @@ use~
 5 12500 0
 E
 sweet sweetwater~
-The sweetwater potion is filled with a clear, slightly syrupy liquid.~
+The sweetwater potion is filled with a clear, slightly syrupy liquid.
+~
 L
 40
 #ROOMS
@@ -1300,7 +1320,7 @@ West Avenue~
 the Square and the fountain if you look to the east.  Families hustle and
 bustle there, going about some undecided business.  A bird sings
 cheerfully nearby, and the tempting smells of something savory cooking
-makes the atmosphere  positively charged with life.
+makes the atmosphere positively charged with life.
 ~
 0 576 1
 D0
@@ -1394,7 +1414,7 @@ Main Street~
 S
 #11788
 Main Street~
-  This bright and cheerful place is near the southern end of the Village. 
+  This bright and cheerful place is near the southern end of the Village.
 Looking south, you can see the Southern Gate.  Looking north, you can see
 the Main Square and the fountain.  East and west are quieter parts of
 town, taking you to the village edges.
@@ -1790,7 +1810,7 @@ S
 Yellow Brick Road~
   This wide and shiny road of yellow brick stretches north and south as
 far as the eye can see.  Wildflowers adorn each side of the road, with
-beautiful butterflies competing with them for your attention. To the
+beautiful butterflies competing with them for your attention.  To the
 east, a path of some sort leads to a hidden destination, but it doesn't
 appear to be very inviting.
 ~
@@ -2029,10 +2049,10 @@ Black Castle~
 S
 #11819
 Tower~
-  This small chamber at the top of the tower is well furnished.   A
-comfortable bed, a large table, and a few nice chairs are here.   A
-number of books rest inside a locked glass case.  There is a faint dusty
-smell here, like an old library.
+  This small chamber at the top of the tower is well furnished.  A
+comfortable bed, a large table, and a few nice chairs are here.  A number
+of books rest inside a locked glass case.  There is a faint dusty smell
+here, like an old library.
 ~
 0 584 0
 D5
@@ -2075,9 +2095,9 @@ S
 #11822
 Poppy Field~
   Rolling hills are covered with bright flowers as far as the eye can
-see. The landscape before you seems almost out of a dream! In fact,
+see.  The landscape before you seems almost out of a dream!  In fact,
 something about the smell of the flowers, the peaceful clam, and the
-beauty of it all brings a lull to your senses. Somehow lying down to
+beauty of it all brings a lull to your senses.  Somehow lying down to
 dream sounds like a fine idea right about now!
 ~
 0 66240 4
@@ -2796,7 +2816,7 @@ S
 Fourty East Avenue~
   Although this one-room home is small, it's well decorated in bright
 colors. Walls are painted a cheerful melon, adorned with yellow and
-orange decorations.  The furninshings are as modest as the rest of the
+orange decorations.  The furnishings are as modest as the rest of the
 village, but it seems that the Munchkins are quite satisfied with their
 happy home.  
 ~
@@ -2913,7 +2933,7 @@ S
 Catacombs~
   This strange tunnel looks like it was made by running water.  There are
 faint footprints in the thin layer of sand on the floor of this cavern,
-but the scarce light makes it impossible to tell what may have made them. 
+but the scarce light makes it impossible to tell what may have made them.
 Faint splashing sounds fill your ears from the distance, but your sense
 of direction is quickly lost in these twisting underground tunnels.
 ~
@@ -3076,7 +3096,7 @@ Evil Storage~
 S
 #11875
 Field of Daisies~
-You stand in the midst of a field of daisies.  Their mild, sweet scent
+  You stand in the midst of a field of daisies.  Their mild, sweet scent
 fills your nostrils, and butterflies gently grace them with their
 presence.  Far to the south appears to be a small, brightly colored
 village.
@@ -3093,8 +3113,8 @@ D3
 S
 #11876
 Trail of Daisies~
-This trail leads east toward a field of daisies.  You see a grove of
-trees to the northwest, and feel an odd stiff breeze from that direction. 
+  This trail leads east toward a field of daisies.  You see a grove of
+trees to the northwest, and feel an odd stiff breeze from that direction.
 The daisies give the air a fresh, clean scent, and the distant chirping
 of birds completes the serene atmosphere.
 ~
@@ -3110,8 +3130,8 @@ D3
 S
 #11877
 A Trail~
-A small trail leads east and slightly northwest from here.  To the
-northwest stands a small grove of trees. A stiff breeze comes from that
+  A small trail leads east and slightly northwest from here.  To the
+northwest stands a small grove of trees.  A stiff breeze comes from that
 direction, but seems to originate from nowhere, as the trees themselves
 do not rustle in the wind.  Far to the east is a field of daisies, with a
 daisy-lined path leading the way. 
