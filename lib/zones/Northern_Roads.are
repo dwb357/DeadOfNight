@@ -147,7 +147,8 @@ D3
 S
 #31010
 Plains Road~
-To the west you see what looks like the beginnings of a sea port.
+To the west you see what looks like the beginnings of a sea port.  A small
+dock lies directly northward.
 ~
 0 0 1
 D0
@@ -158,6 +159,10 @@ D1
 ~
 ~
 0 0 31009
+D3
+~
+~
+0 0 12082
 S
 #31011
 Inland Sea Road East of Midgaard~

@@ -2126,9 +2126,6 @@ M 0     11915     4     11931    torturer
 M 0     11915     4     11933    torturer
 M 0     11915     4     11934    torturer
 M 0     11916     1     11905    guardian of pool/hidden world
-L 0     1     1          key secret door
-L 0     2     1          key treasury
-L 0     9     1          key shelob secret
 O 0     11916     0     11921    50k coins
 O 0     11915     0     11959    25k
 M 0     11917     1     11969    shelob
