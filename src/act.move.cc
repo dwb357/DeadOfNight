@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:48 $
-*  $Revision: 1.33.4.1 $
+*  $Date: 1997/09/30 01:33:43 $
+*  $Revision: 1.35 $
  ************************************************************************* */
 
 #include "config.h"
@@ -1173,41 +1173,42 @@ void do_leave(struct char_data *ch, char *argument, int cmd)
 
 void do_stand(struct char_data *ch, char *argument, int cmd)
 {
-  switch(GET_POS(ch)) {
-  case POSITION_STANDING : { 
-    act("You are already standing.",FALSE, ch,0,0,TO_CHAR);
-  } break;
-  case POSITION_SITTING	: { 
-    if(IS_AFFECTED(ch,AFF_MEDITATE)) {
-	bit_affect_from_char(ch, AFF_MEDITATE);
-      REMOVE_BIT(ch->affected_by, AFF_MEDITATE);
-      send_to_char("You enter a more conscious state...\n\r", ch);
-    }
-    act("You stand up.", FALSE, ch,0,0,TO_CHAR);
-    act("$n clambers on $s feet.",TRUE, ch, 0, 0, TO_ROOM);
-    GET_POS(ch) = POSITION_STANDING;
-  } break;
-  case POSITION_RESTING	: { 
-    if(IS_AFFECTED(ch,AFF_MEDITATE)) {
-	bit_affect_from_char(ch, AFF_MEDITATE);
-      REMOVE_BIT(ch->affected_by, AFF_MEDITATE);
-      send_to_char("You enter a more conscious state...\n\r", ch);
-    }
-    act("You stand up.", FALSE, ch,0,0,TO_CHAR);
-    act("$n clambers on $s feet.", TRUE, ch, 0, 0, TO_ROOM);
-    GET_POS(ch) = POSITION_STANDING;
-  } break;
-  case POSITION_SLEEPING : { 
-    act("You have to wake up first!", FALSE, ch, 0,0,TO_CHAR);
-  } break;
-    default : { 
-      act("You stop floating around, and put your feet on the ground.",
-	  FALSE, ch, 0, 0, TO_CHAR);
-      act("$n stops floating around, and puts $s feet on the ground.",
-	  TRUE, ch, 0, 0, TO_ROOM);
+    switch(GET_POS(ch)) {
+    case POSITION_STANDING : { 
+	act("You are already standing.",FALSE, ch,0,0,TO_CHAR);
     } break;
-  }
-  update_regens(ch, updateAll);
+    case POSITION_SITTING	: { 
+	if(IS_AFFECTED(ch,AFF_MEDITATE))
+	{
+	    bit_affect_from_char(ch, AFF_MEDITATE);
+	    REMOVE_BIT(ch->affected_by, AFF_MEDITATE);
+	    send_to_char("You enter a more conscious state...\n\r", ch);
+	}
+	act("You stand up.", FALSE, ch,0,0,TO_CHAR);
+	act("$n clambers on $s feet.",TRUE, ch, 0, 0, TO_ROOM);
+	GET_POS(ch) = POSITION_STANDING;
+    } break;
+    case POSITION_RESTING	: { 
+	if(IS_AFFECTED(ch,AFF_MEDITATE)) {
+	    bit_affect_from_char(ch, AFF_MEDITATE);
+	    REMOVE_BIT(ch->affected_by, AFF_MEDITATE);
+	    send_to_char("You enter a more conscious state...\n\r", ch);
+	}
+	act("You stand up.", FALSE, ch,0,0,TO_CHAR);
+	act("$n clambers on $s feet.", TRUE, ch, 0, 0, TO_ROOM);
+	GET_POS(ch) = POSITION_STANDING;
+    } break;
+    case POSITION_SLEEPING : { 
+	act("You have to wake up first!", FALSE, ch, 0,0,TO_CHAR);
+    } break;
+    default : { 
+	act("You stop floating around, and put your feet on the ground.",
+	    FALSE, ch, 0, 0, TO_CHAR);
+	act("$n stops floating around, and puts $s feet on the ground.",
+	    TRUE, ch, 0, 0, TO_ROOM);
+    } break;
+    }
+    update_regens(ch, updateAll);
 }
 
 

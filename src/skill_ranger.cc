@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 03:56:43 $
-*  $Revision: 1.36 $
+*  $Date: 1997/10/01 01:53:16 $
+*  $Revision: 1.37 $
 */
 #include "config.h"
 
@@ -332,16 +332,19 @@ public:
 	char_data*	stunee = holder();
 	char_data*	opp;
 
-	send_to_char("You shake off your inaction.\n\r", stunee);
-	act("$n shakes $s head and looks around furiously.",
-	    TRUE, stunee, NULL, NULL, TO_ROOM);
+	if(stunee)
+	{
+	    send_to_char("You shake off your inaction.\n\r", stunee);
+	    act("$n shakes $s head and looks around furiously.",
+		TRUE, stunee, NULL, NULL, TO_ROOM);
 
-	if(stuner->in_room == stunee->in_room)
-	    set_fighting(stunee, stuner);
-	else if ((opp = FindAnAttacker(stunee)) != 0)
-	    set_fighting(stunee, opp);
+	    if(stuner && (stuner->in_room == stunee->in_room))
+		set_fighting(stunee, stuner);
+	    else if ((opp = FindAnAttacker(stunee)) != 0)
+		set_fighting(stunee, opp);
 
-	update_pos(stunee);
+	    update_pos(stunee);
+	}
     }
 
 private:

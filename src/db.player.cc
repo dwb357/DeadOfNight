@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:51 $
-*  $Revision: 1.60.2.1 $
+*  $Date: 1997/09/30 01:33:52 $
+*  $Revision: 1.63 $
  */
 
 
@@ -39,7 +39,7 @@
 #include "timers.h"
 #include "periodic.h"
 
-#define PLAYER_VERSION		9
+#define PLAYER_VERSION		10
 #define TANNED_GEAR_WEAPON      6648
 
 static long file_version;
@@ -555,6 +555,7 @@ int getskills(struct char_data* ch, FILE* fp)
 
 int putaffects(affected_type *aff, FILE* fp)
 {
+#if 0
     for(; aff ; aff = aff->next())
     {
 	if(aff->mana_cost())		/* don't save mana costing spells */
@@ -574,12 +575,13 @@ int putaffects(affected_type *aff, FILE* fp)
 		return 1;
 	}
     }
+#endif
     return putbyte(0, fp);
 }
 
 int getaffects(struct char_data* ch, FILE* fp)
 {
-    affected_type::raw_affect	*affs, *aff;
+    affected_type::raw_affect	*affs = 0, *aff;
     ubyte valid;
     word type;
     word duration;
@@ -614,9 +616,11 @@ int getaffects(struct char_data* ch, FILE* fp)
 		return 1;
 	    }
 
+#if 0
 	new affected_type(ch, NULL, SPELL_TYPE_SPELL,
 			  type, duration, 0,
 			  count, affs);
+#endif
 
 	delete[] affs;
     }

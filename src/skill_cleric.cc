@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:54 $
-*  $Revision: 1.11.2.1 $
+*  $Date: 1997/09/30 01:34:06 $
+*  $Revision: 1.14 $
 */
 #include "config.h"
 
@@ -31,7 +31,8 @@ class prayer_event : public affected_type
 public:
     prayer_event(char_data* ch)
 	: affected_type(ch, ch, SPELL_TYPE_SPELL, SKILL_PRAYER, 0, 0,
-			APPLY_NONE, 0, AFF_MEDITATE, APPLY_LAST)
+			APPLY_NONE, 0, AFF_MEDITATE,
+			APPLY_LAST)
     {
     }
 
@@ -42,13 +43,12 @@ public:
 
 	if(ch->fighting || GET_POS(ch)!=POSITION_RESTING ||
 	   !IS_AFFECTED(ch, AFF_MEDITATE))
-	    flag = 1;
-
-	delete this;
-
-	if(!flag)
+	{
 	    send_to_char("Your god is pleased and rewards your devotion.\n\r", 
 			 ch);
+	}
+
+	delete this;
     }
 };
 
