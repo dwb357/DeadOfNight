@@ -1,0 +1,618 @@
+#MOBILES
+#30550
+gaias path abby receptionist~
+receptionist~
+Abby the satyr receptionist is here, to escort you to your room.
+~
+What do you expect? She's, cute, playfull and has hooved furry legs.
+~
+0 0 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 42
+7 7 2
+P
+receptionist -limited=25
+S
+
+~
+F
+
+~
+#30551
+gaias path bastion~
+an animated tree~
+Bastion stand here, waiting to help you.
+~
+It's an animated tree with lovely roots and branches.
+~
+0 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+0 0
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#OBJECTS
+#30550
+potion green cure critic Gaias path~
+Gaias Potion of Minor Healing~
+A green potion filled with the life of Gaia is here
+~
+~
+10 1 16385 0
+12 15 0 0
+1 5500 0
+L
+1
+#30551
+potion heal blue Gaias path~
+Gaia's Potion of Major Healing~
+A blue potion filled with Gaia's life energy is here
+~
+use~
+10 65600 16385 0
+15 68 0 0
+2 0 0
+L
+15
+#30552
+scroll recall return Gaias path~
+Gaia's Scroll of Return~
+Gaia has a scroll to take you home and it's lying here
+~
+~
+2 65616 1 0
+50 42 0 0
+1 3200 0
+L
+1
+#30553
+scroll identify Gaias path ~
+a scroll of knowlege~
+A scroll of knowlege lies on the ground here
+~
+~
+2 65616 1 0
+50 53 0 0
+1 2000 0
+L
+1
+#30554
+Gaias path herbie bank robot~
+Herbie Gaia's Bank Robot~
+Herrbie is here.  He will help you with all your banking needs.
+~
+use~
+0 323 0 0
+0 0 0 0
+10000 0 0
+P
+atm_machine
+#30555
+gaias path spring water fountain~
+the spring~
+A spring filled with water bubbles here
+~
+~
+17 283 0 0
+24 24 0 2
+10000 0 0
+P
+Fountain
+L
+1
+#30556
+gaias path clan board~
+clan board~
+A board is here with messages about Gaia on it.
+~
+use~
+24 0 0 0
+0 0 0 0
+10000 0 0
+E
+board clan Gaia~
+~
+P
+board -guild=26 -remove=6 -write=1 -read=1
+#30557
+gaias path council board~
+council board~
+The council board is here with very important messages on it
+~
+use~
+24 0 0 0
+0 0 0 0
+10000 0 0
+E
+board clan Gaia council~
+~
+P
+board -guild=26 -remove=6 -write=4 -read=4
+#ROOMS
+#30550
+Pool of Water~
+In front of you, is a large pool of water.  You can either go back, or
+you can enter the pool.  But you have no idea what might live in the
+pool, or how safe it is.  Thick trees are to the west and east, and you
+can feel some overwhelming force asking you to make a decision.
+~
+0 576 6
+D5
+~
+pool of water~
+11 0 30552
+S
+#30551
+Pool of Water~
+As you swim through the water, you find that the only exit is up.
+~
+0 576 9 0 0
+D4
+~
+~
+3 0 30553
+D2
+~
+~
+0 0 30553
+S
+#30552
+Pool of Water~
+As you enter underwater, you wonder where exactly this leads.  You can
+feel a presence gently guiding you, and helping you along.  You look
+around, and can see fish darting back and forth, and some of the
+creatures in this pool seem to be a little aggressive, but for some
+reason, they are leaving you alone.
+~
+0 576 9 0 0
+D0
+~
+~
+11 0 30553
+D4
+~
+~
+0 0 30550
+S
+#30553
+Pool of Water~
+You look around, and can see only water.  The only exit appears to be
+back up, and to the north.
+~
+0 576 -1 0 30553 0 9 0 0
+D2
+~
+~
+3 0 30552
+D4
+~
+~
+0 0 30554
+S
+#30554
+Fountain Room~
+In this room, there is a large spring in the middle of it.  When you look
+into the spring, you are surprised to see the water is really clear.  You
+somehow know that the reason behnd the spring's purity is because of
+Gaia, and the peaceful, helpful powers that she controls.  To the north,
+you can see the inn to the east and a shop to the west.
+~
+0 576 3
+D0
+~
+hallway~
+0 0 30555
+D5
+~
+~
+0 0 30553
+D3
+~
+~
+0 0 30573
+S
+#30555
+Hallway~
+To the east you can see the clan's inn, with the satyr receptionist,
+Abby.  To the west you can the shop maintained by the friendly animated
+tree, Bastion.  The walls and ceiling are covered in branches, and here
+and there you can see a random bird's nest, filled with proudly chirping
+birds.  As you go further down the hallway, you can feel Gaia's presence
+becoming stronger and stronger.
+~
+0 576 3
+D2
+~
+fountain room~
+0 0 30554
+D1
+~
+clan inn~
+0 0 30556
+D3
+~
+bastion's store~
+0 0 30557
+D0
+~
+hallway~
+0 0 30558
+S
+#30556
+Clan Inn~
+You have entered the Clan Inn, where friendly Abby is happy to help you. 
+The inn seems to be underground, as the walls are covered with dirt, with
+small roots poking in and out.  This is a room where you feel really
+close to Gaia, and you know that there is no harm that can come to you in
+here.
+~
+0 728 0
+D3
+~
+hallway~
+0 0 30555
+S
+#30557
+Bastion's Shop~
+You see the friendly animated tree, Bastion, here, selling his helpful
+healing items of healing, and a few needful scrolls.  Green intertwining
+vines cover the walls, and the only person in here seems to be Bastion. 
+You can still sense Gaia, no matter where you go.
+~
+0 576 3
+D1
+~
+hallway~
+0 0 30555
+S
+#30558
+Hallway~
+You continue along the hallway, wondering if this hallway has any end to
+it.  You can feel that you are getting closer to something that is really
+important to Gaia, and you wonder what and where it is...
+~
+0 584 0
+D2
+~
+hallway~
+0 0 30555
+D1
+~
+hidden room~
+3 0 30559
+D4
+~
+~
+0 0 30560
+S
+#30559
+You are walking down a tangled root~
+This is a place where you can leave charity items to other members of the
+clan. Trees and vines grow about the the treasures creating a wonderfull
+pitcure. You still can't tell if you want to take or drop items. Maybe do
+a bit of both
+~
+0 576 3
+D3
+~
+hallway~
+3 0 30558
+D4
+~
+storage room~
+11 0 30574
+S
+#30560
+Secret Hallway~
+You have entered a secret hallway, that runs above the hallway below. 
+You can sense that this is where Gaia's presence is more connected with
+you.  To the south, you can see the clan board rooms.
+~
+0 576 3
+D5
+~
+hallway~
+0 0 30558
+D2
+~
+hallway~
+0 0 30561
+S
+#30561
+Hallway~
+To the east, you can see the council board room.  You wonder what is on
+the council's minds recently, and you think it might be a good idea to
+check it out.  However, you can see the clan's party room to the west,
+and that could contain any sort of fun things.
+~
+0 576 3
+D0
+~
+hallway~
+0 0 30560
+D1
+~
+council board room~
+0 0 30562
+D3
+~
+clan board room~
+0 0 30563
+D2
+~
+hallway~
+0 0 30564
+S
+#30562
+council board room~
+As you walk in, the first thing that you notice is the council board,
+which seems to have a few messages on it. You have the urge to look but
+if your not on the council thats not a good idea. As you look up, you can
+see that you are at the top of the tree, and that you can see the sky
+overhead.
+~
+0 16920 0
+D3
+~
+hallway~
+0 0 30561
+S
+#30563
+Clan Party Room~
+This room has all sorts of things in it. Tree's, chairs, natures
+creatures, the joy of Gaia can really be felt here and you know this is
+where all the fun stuff in the clan go's down,
+~
+0 576 3
+D1
+~
+hallway~
+0 0 30561
+S
+#30564
+Hallway~
+You seem to be along another long hallway, and you can only see one exit
+as you go down the hall, leading down.
+~
+0 576 3
+D1
+~
+office one~
+11 0 30565
+D3
+~
+office two~
+11 0 30566
+D0
+~
+hallway~
+0 0 30561
+D2
+~
+hallway~
+0 0 30567
+S
+#30565
+Dave's Office~
+This is the office for a clan elder if your in here you must have
+important bussiness to discuss.It's rather empty and you see that the
+elder needs to decorate.
+~
+0 576 3
+D3
+~
+hallway~
+11 0 30564
+S
+#30566
+Dangergirls Office~
+You see a stack of papers in the middle of the forest as well as a nice
+chair. Still needs a bit of decorating.
+~
+0 576 3
+D1
+~
+hallway~
+11 0 30564
+S
+#30567
+A hallway~
+You continue along the hallway, and in two rooms to the south, you can
+see that exit going down. The Trees almost seem to smile at you and you
+know what Gaia is watching,
+~
+0 576 3
+D2
+~
+hallway~
+0 0 30570
+D1
+~
+office three~
+11 0 30568
+D3
+~
+office four~
+11 0 30569
+D0
+~
+hallway~
+0 0 30564
+S
+#30568
+Regnaltus's Office~
+A Large desk is filled with papers and all sorts of bussiness is going on
+here. Still it need's a personel touch.
+~
+0 584 0
+D3
+~
+hallway~
+11 0 30567
+S
+#30569
+Seth's Office~
+This is where the leader of Gaia's Path has his meetings and spends there
+time. You see a painting on the Wall of the grand meeting at the black
+moon temple. The other wall has a painting of Regnaltus  and Seth the
+founders of this clan.
+~
+0 576 3
+D1
+~
+hallway~
+11 0 30567
+S
+#30570
+Hallway~
+You have entered the second to the last room in the hallway.  It is here
+that you can feel some important decisions are being made, and you wonder
+if it is possible that Gaia could actually be in this very room, filling
+it with her peaceful presence.
+~
+0 584 0
+D0
+~
+hallway~
+0 0 30567
+D1
+~
+council room~
+11 0 30571
+D2
+~
+hallway~
+0 0 30572
+S
+#30571
+The Grand Council Room~
+This is the very heart of the hall. There are nine tree-stumps in a
+circle here. A large statue of Gaia is in the center of the circle and
+the sight of this almost makes you want to weep. If you did not belive
+before, after entering this room you are. 
+~
+0 576 3
+D3
+~
+hallway~
+11 0 30570
+S
+#30572
+Gaia's Bank~
+A small counter is here and herbie Gaia's robot is sitting behind it. He
+asks you " Would you like to DEPOSIT money ? or WITHDRAWL ? or maybe just
+check your BALANCE. You look past the counter and see bags of money
+labeled names like " Dave, Nighthawk, and Akira " and then you see your
+bag of money and smile as you deposit or take away the money you need.
+~
+0 576 3
+D5
+~
+healing room~
+0 0 30573
+D0
+~
+hallway~
+0 0 30570
+S
+#30573
+Room of Gaia's Touch~
+As you enter this room your wounds seem to slip away. You decide to sit
+and rest for a while. Woodland creatures come up to you and get you to
+pet them. Gaia's love is all about the room. You see a board here covered
+in leaves. You decide maybe it would be fun to drop a line.
+~
+0 34392 0
+D4
+~
+hallway~
+0 0 30572
+D1
+~
+entrance~
+0 0 30554
+S
+#30574
+Walking up a tangled root~
+When the world falls apart much of it is lost. This room is one of those
+rooms that is not lost when the world falls apart. You see many items
+littering the floor. Hmmm ? To take or not to take ? 
+~
+0 576 3
+D5
+~
+donation room~
+11 0 30559
+P
+room_saver
+S
+#SHOPS
+#30551
+30552
+30553
+30550
+30551
+0
+1.2
+0.5
+2
+2
+10
+10
+0
+%s Check the price list bud.~
+%s Hmm... I'm thinking, but it's not in stock.~
+%s I'm afraid I don't deal in that.~
+%s What do you think I am?  Rich?~
+%s This is a business, you pay me, I sell to you.~
+%s It's been a pleasure dealing with you.~
+%s Here's %d gold, always a pleasure doing business with you.~
+1
+1
+30551
+0
+30557
+0
+24
+0
+0
+#ZONE
+#30550
+Gaia's Path clan hall~
+30574 5 2
+* AUTHOR: Paul Sinnott aka Elminister, Shortie, Beryl, Longfoot, Palin with Dynes Help
+M 0     30550     1     30556    receptionist
+M 0     30551     1     30557    Bastion, storekeeper
+G 1     30550     1000          * cure critic potion
+G 2     30551     25          * heal potion
+G 3     30552     1000          * scroll recall
+G 4     30553     1000          * scroll identify
+O 0     30555     1     30554    fountain
+O 0     30554     1     30572    atm-machine
+O 0     30556     1     30573    clan board
+O 0     30557     1     30562    council board
+D 0     30550     5     1
+D 0     30551     4     1
+D 0     30552     0     1
+D 0     30553     2     1
+D 0     30558     1     1
+D 0     30559     3     1
+D 0     30559     4     1
+D 0     30564     1     1
+D 0     30564     3     1
+D 0     30565     3     1
+D 0     30566     1     1
+D 0     30567     1     1
+D 0     30567     3     1
+D 0     30568     3     1
+D 0     30569     1     1
+D 0     30570     1     1
+D 0     30571     3     1
+D 0     30574     5     1
+S

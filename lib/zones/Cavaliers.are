@@ -435,7 +435,7 @@ south~
 D5
 ~
 down~
-7 1010 30594
+7 30579 30594
 S
 #30594
 A Large Pit~
@@ -448,7 +448,7 @@ hope the walls around you are sturdy and sound.
 D4
 ~
 up~
-7 1010 30593
+7 30579 30593
 P
 room_saver
 S
@@ -491,7 +491,7 @@ before your aching lungs burst.
 D4
 ~
 up~
-0 0 9998
+0 0 30596
 S
 #30598
 In the Pillar of Stone~
