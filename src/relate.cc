@@ -256,7 +256,7 @@ struct char_data*	FindChar(CHARACTER id)
 
 void purge_mobiles(void)
 {
-    struct char_data*	ch;
+    struct char_data*	ch = 0;
     
     EACH_CHARACTER(ch)
     {
