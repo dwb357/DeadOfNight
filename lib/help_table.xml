@@ -814,7 +814,6 @@ experience.
 <level class="ranger" lev="1">1</level>
 <level class="shifter" lev="1">1</level>
 <level class="bard" lev="1">1</level>
-<type>Skill</type>
 <helpdesc>
   The only way a vampire can gain sustenance is by drinking blood;
 preferably from a live victim, but young vampires have been known to
@@ -840,7 +839,6 @@ provides a bit of sustenance as well as rejuvenating the vampire a bit.
 <level class="ranger" lev="1">1</level>
 <level class="shifter" lev="1">1</level>
 <level class="bard" lev="1">1</level>
-<type>Skill</type>
 <helpdesc>
   A vampire has the natural ability to change his form into that of
 various creatures of the night.  Each form yields some advantage to
@@ -905,7 +903,6 @@ state can cause you to suddenly become far more noticeable.
 </helpentry>
 <helpentry>
 <keyword>SNEAK</keyword>
-<type>skill</type>
 <syntax>sneak</syntax>
 <duration>type "sneak" again to stop sneaking</duration>
 <level class="thief" lev="12">12</level>
@@ -926,7 +923,6 @@ are trying to sneak, otherwise it will be very difficult to succeed!
 </helpentry>
 <helpentry>
 <keyword>HIDE</keyword>
-<type>skill</type>
 <syntax>hide</syntax>
 <level class="thief" lev="1">1</level>
 <type>Skill</type>
@@ -1017,10 +1013,6 @@ Examples:
 <syntax>eat|taste &lt;food></syntax>
 <syntax>drink|sip &lt;drink>|&lt;liquid container></syntax>
 <syntax>Use these commands if you are hungry or thirsty.</syntax>
-<level class="bard" lev="65">65</level>
-<type>Song</type>
-<type>Song</type>
-<type>Song</type>
 <type>Song</type>
 <helpdesc>
 Examples:
@@ -1264,7 +1256,6 @@ and start a fight.
 </helpentry>
 <helpentry>
 <keyword>KICK</keyword>
-<type>skill</type>
 <syntax>kick [&lt;victim>]</syntax>
 <move>10</move>
 <level class="warrior" lev="1">1</level>
@@ -1277,7 +1268,6 @@ higher level you reach, the harder you kick.
 </helpentry>
 <helpentry>
 <keyword>BASH</keyword>
-<type>skill</type>
 <syntax>bash [&lt;victim>]</syntax>
 <move>10</move>
 <level class="warrior" lev="2">2</level>
@@ -1295,7 +1285,6 @@ See Also : TRIP
 </helpentry>
 <helpentry>
 <keyword>RESCUE</keyword>
-<type>skill</type>
 <move>10</move>
 <syntax>rescue &lt;victim></syntax>
 <level class="warrior" lev="8">8</level>
@@ -1310,7 +1299,6 @@ is highly useful when playing in groups.
 </helpentry>
 <helpentry>
 <keyword>STEAL</keyword>
-<type>skill</type>
 <move>10</move>
 <syntax>steal gold &lt;victim>, steal &lt;item> &lt;victim></syntax>
 <level class="thief" lev="2">2</level>
@@ -1352,9 +1340,7 @@ no more details should be revealed.
 <helpentry>
 <keyword>PICK</keyword>
 <keyword>PICK LOCK</keyword>
-<type>skill</type>
 <syntax>pick &lt;object|direction></syntax>
-<type>Skill</type>
 <type>Skill</type>
 <helpdesc>
   Picking locks enables a thief to open objects or doors without the
@@ -1366,7 +1352,6 @@ necessary key.
 </helpentry>
 <helpentry>
 <keyword>BACKSTAB</keyword>
-<type>skill</type>
 <move>10</move>
 <syntax>ba &lt;victim></syntax>
 <level class="thief" lev="11">11</level>
@@ -1532,8 +1517,6 @@ number of the message you are interested in, then type read # of message.
 <syntax>remove &lt;board post num></syntax>
 <syntax>Use this command if you tire of wearing some armor or wielding a</syntax>
 <syntax>weapon.</syntax>
-<type>Spell</type>
-<type>Spell</type>
 <type>Spell</type>
 <helpdesc>
 Example: 
@@ -2203,22 +2186,6 @@ get you any experience.
 <keyword>UNGROUP</keyword>
 <syntax>group [&lt;player>|all]</syntax>
 <syntax>ungroup &lt;player>|all</syntax>
-<type>Spell</type>
-<type>Spell</type>
-<type>Spell</type>
-<type>Spell</type>
-<type>Spell</type>
-<type>Spell</type>
-<type>Spell</type>
-<type>Spell</type>
-<type>Spell</type>
-<type>Spell</type>
-<type>Spell</type>
-<type>Spell</type>
-<type>Spell</type>
-<type>Spell</type>
-<type>Spell</type>
-<type>Spell</type>
 <helpdesc>
   If you are a group member, you will share experience points for
 killing monsters among the group.  Experience points will only be shared
@@ -2817,7 +2784,6 @@ skills may also change your alignment - sometimes quite a lot.
 </helpentry>
 <helpentry>
 <keyword>DODGE</keyword>
-<type>skill</type>
 <syntax>automatic</syntax>
 <level class="warrior" lev="4">4</level>
 <level class="thief" lev="7">7</level>
@@ -2836,7 +2802,6 @@ dexterity and how well you have practiced dodge.
 </helpentry>
 <helpentry>
 <keyword>BERSERK</keyword>
-<type>skill</type>
 <mana>10</mana>
 <move>10</move>
 <syntax>berserk</syntax>
@@ -2909,7 +2874,6 @@ more.
 </helpentry>
 <helpentry>
 <keyword>PUSH</keyword>
-<type>skill</type>
 <move>10</move>
 <syntax>push &lt;victim> &lt;direction></syntax>
 <level class="warrior" lev="5">5</level>
@@ -2955,7 +2919,6 @@ example: Stone, bag, tulip and other small items you can wear.
 </helpentry>
 <helpentry>
 <keyword>DISARM</keyword>
-<type>skill</type>
 <move>10</move>
 <syntax>disarm [&lt;victim>]</syntax>
 <level class="warrior" lev="10">10</level>
@@ -2975,7 +2938,6 @@ level, and your dexterity.
 </helpentry>
 <helpentry>
 <keyword>TRACK</keyword>
-<type>skill</type>
 <syntax>track &lt;target></syntax>
 <level class="warrior" lev="15">15</level>
 <level class="thief" lev="10">10</level>
@@ -3047,7 +3009,6 @@ level 21 or greater.
 </helpentry>
 <helpentry>
 <keyword>MANA</keyword>
-<type>Spell</type>
 <helpdesc>
   Mana is used in spell casting and some skills.  Each skill/spell
 requires a certain amount of mana.  When your mana is low you can
@@ -3181,7 +3142,6 @@ order to use this command.
 </helpentry>
 <helpentry>
 <keyword>THROW</keyword>
-<type>skill</type>
 <syntax>throw &lt;object> &lt;target></syntax>
 <level class="thief" lev="9">9</level>
 <level class="bard" lev="47">47</level>
@@ -3413,7 +3373,6 @@ magic.
 </helpentry>
 <helpentry>
 <keyword>SHIFT</keyword>
-<type>skill</type>
 <mana>20+10/hr</mana>
 <syntax>shift &lt;corpse | target></syntax>
 <duration>type "return" to return to normal state</duration>
@@ -3459,7 +3418,6 @@ class selection.
 </helpentry>
 <helpentry>
 <keyword>BRAINSTORM</keyword>
-<type>skill</type>
 <mana>50</mana>
 <syntax>brainstorm</syntax>
 <damage>levelD9</damage>
@@ -3480,12 +3438,10 @@ the psionist.
 <helpentry>
 <keyword>BLAST</keyword>
 <keyword>MINDBLAST</keyword>
-<type>skill</type>
 <mana>25</mana>
 <syntax>blast [&lt;victim>]</syntax>
 <damage>levelD9</damage>
 <level class="psionist" lev="30">30</level>
-<type>Skill</type>
 <type>Skill</type>
 <helpdesc>
   Mindblast is the strongest offensive skill of the psionist.  His
@@ -3538,7 +3494,6 @@ wall or some other obstruction in the room.
 </helpentry>
 <helpentry>
 <keyword>CONSTRICT</keyword>
-<type>skill</type>
 <mana>10</mana>
 <syntax>constrict [&lt;victim>]</syntax>
 <damage>levelD3</damage>
@@ -3567,7 +3522,6 @@ based on his level and the level of the victim.
 </helpentry>
 <helpentry>
 <keyword>HYPNOSIS</keyword>
-<type>skill</type>
 <mana>25</mana>
 <syntax>hypno &lt;victim></syntax>
 <level class="psionist" lev="5">5</level>
@@ -3587,7 +3541,6 @@ to be hypnotized.
 </helpentry>
 <helpentry>
 <keyword>LEVITATE</keyword>
-<type>skill</type>
 <mana>5+1/hr</mana>
 <syntax>levi [&lt;target>]</syntax>
 <level class="psionist" lev="6">6</level>
@@ -3602,11 +3555,9 @@ levitate himself and others above the ground.
 <helpentry>
 <keyword>MEDITATE</keyword>
 <keyword>MEDITATION</keyword>
-<type>skill</type>
 <mana>0</mana>
 <syntax>med</syntax>
 <level class="psionist" lev="9">9</level>
-<type>Skill</type>
 <type>Skill</type>
 <helpdesc>
   Clearing of mind allows a person to get more in harmony with the world
@@ -3616,7 +3567,6 @@ his powers back more quickly.
 </helpentry>
 <helpentry>
 <keyword>SCRY</keyword>
-<type>skill</type>
 <mana>20</mana>
 <syntax>scry &lt;victim></syntax>
 <level class="psionist" lev="7">7</level>
@@ -3629,7 +3579,6 @@ were there himself.
 </helpentry>
 <helpentry>
 <keyword>ADRENALIZE</keyword>
-<type>skill</type>
 <mana>15+4/hr</mana>
 <syntax>adren [&lt;target>]</syntax>
 <level class="psionist" lev="22">22</level>
@@ -3686,7 +3635,6 @@ utilize the gateway.
 </helpentry>
 <helpentry>
 <keyword>VANISH</keyword>
-<type>skill</type>
 <mana>5+1/hr</mana>
 <syntax>vanish</syntax>
 <level class="psionist" lev="1">1</level>
@@ -3701,7 +3649,6 @@ him, causing the psionist to vanish from sight.
 </helpentry>
 <helpentry>
 <keyword>CANIBALIZE</keyword>
-<type>skill</type>
 <mana>0</mana>
 <syntax>can &lt;hp to take></syntax>
 <level class="psionist" lev="17">17</level>
@@ -3759,7 +3706,6 @@ shield is lost if the psionist moves.
 </helpentry>
 <helpentry>
 <keyword>HRESCUE</keyword>
-<type>skill</type>
 <move>10</move>
 <syntax>hrescue</syntax>
 <level class="paladin" lev="8">8</level>
@@ -3777,7 +3723,6 @@ he valiantly takes on all of the foes that were fighting his allies.
 </helpentry>
 <helpentry>
 <keyword>BLESSING</keyword>
-<type>skill</type>
 <syntax>bless [&lt;target>]</syntax>
 <level class="paladin" lev="30">30</level>
 <type>Skill</type>
@@ -3810,7 +3755,6 @@ the Paladin, and cannot be used upon creatures evil in nature.
 </helpentry>
 <helpentry>
 <keyword>WARCRY</keyword>
-<type>skill</type>
 <mana>5</mana>
 <damage>varies according to level and alignment</damage>
 <syntax>war [&lt;victim>]</syntax>
@@ -3862,7 +3806,6 @@ natural environment - the wilderness.
 </helpentry>
 <helpentry>
 <keyword>RATION</keyword>
-<type>skill</type>
 <mana>10</mana>
 <syntax>ration &lt;corpse></syntax>
 <level class="ranger" lev="2">2</level>
@@ -3880,7 +3823,6 @@ best intentions, this food will occasionally spoil.
 </helpentry>
 <helpentry>
 <keyword>ARCHERY</keyword>
-<type>skill</type>
 <syntax>fire &lt;victim></syntax>
 <level class="ranger" lev="10">10</level>
 <type>Skill</type>
@@ -3896,7 +3838,6 @@ enjoys being showered with lethal missiles and will charge the source.
 </helpentry>
 <helpentry>
 <keyword>BEFRIEND</keyword>
-<type>skill</type>
 <mana>15</mana>
 <syntax>bef &lt;target></syntax>
 <level class="druid" lev="2">2</level>
@@ -3913,7 +3854,6 @@ bite if provoked.
 </helpentry>
 <helpentry>
 <keyword>THRUST</keyword>
-<type>skill</type>
 <syntax>thrust [&lt;victim>]</syntax>
 <level class="ranger" lev="1">1</level>
 <type>Skill</type>
@@ -3928,7 +3868,6 @@ attack.
 </helpentry>
 <helpentry>
 <keyword>BREW</keyword>
-<type>skill</type>
 <mana>15</mana>
 <syntax>brew &lt;type>|help</syntax>
 <level class="druid" lev="12">12</level>
@@ -3973,7 +3912,6 @@ The Unknown Reagents:
 </helpentry>
 <helpentry>
 <keyword>TAN</keyword>
-<type>skill</type>
 <mana>15</mana>
 <syntax>tan &lt;article of armor desired></syntax>
 <level class="druid" lev="21">21</level>
@@ -4235,7 +4173,6 @@ highly discouraged in pc populated areas such as Pangaea.
 </helpentry>
 <helpentry>
 <keyword>DOORBASH</keyword>
-<type>skill</type>
 <move>10</move>
 <syntax>doorb &lt;direction | door name></syntax>
 <level class="warrior" lev="8">8</level>
@@ -4641,7 +4578,6 @@ victim in searing fire.
 </helpentry>
 <helpentry>
 <keyword>FLAMESTRIKE</keyword>
-<type>spell</type>
 <mana>15</mana>
 <syntax>cas 'flame' [&lt;victim>]</syntax>
 <damage>levelD12</damage>
@@ -4659,7 +4595,6 @@ flames.
 </helpentry>
 <helpentry>
 <keyword>FIREBALL</keyword>
-<type>spell</type>
 <mana>15</mana>
 <syntax>cas 'fireb' [&lt;victim>]</syntax>
 <damage>levelD15</damage>
@@ -4709,7 +4644,6 @@ an electrical shock to the victim.
 </helpentry>
 <helpentry>
 <keyword>ELECTROCUTE</keyword>
-<type>spell</type>
 <mana>15</mana>
 <syntax>cas 'electro' [&lt;victim>]</syntax>
 <damage>levelD6</damage>
@@ -4880,13 +4814,10 @@ their energy away and transferring a portion of it to the caster.
 </helpentry>
 <helpentry>
 <keyword>POISON</keyword>
-<type>spell</type>
 <mana>15</mana>
 <syntax>cas 'poison' [&lt;victim>]|&lt;object></syntax>
 <duration>level hours (permanent on food or drink items)</duration>
 <level class="cleric" lev="9">9</level>
-<type>Spell</type>
-<type>Spell</type>
 <type>Spell</type>
 <helpdesc>
    A victim who is poisoned suffers from very slow hp recovery and
@@ -4944,7 +4875,6 @@ having dire consequences on it.
 </helpentry>
 <helpentry>
 <keyword>WITHER</keyword>
-<type>spell</type>
 <mana>20</mana>
 <syntax>cas 'wither' [&lt;victim>]</syntax>
 <damage>levelD5</damage>
@@ -4962,7 +4892,6 @@ victim's body, which can result in an agonizing death.
 </helpentry>
 <helpentry>
 <keyword>RUPTURE</keyword>
-<type>spell</type>
 <mana>30</mana>
 <syntax>cas 'rupt' [&lt;victim>]</syntax>
 <damage>levelD7</damage>
@@ -4980,7 +4909,6 @@ them to literally explode.
 </helpentry>
 <helpentry>
 <keyword>IMPLODE</keyword>
-<type>spell</type>
 <mana>40</mana>
 <syntax>cas 'imp' [&lt;victim>]</syntax>
 <damage>levelD9</damage>
@@ -4998,7 +4926,6 @@ crush the life out of the victim.
 </helpentry>
 <helpentry>
 <keyword>DISINTEGRATE</keyword>
-<type>spell</type>
 <mana>50</mana>
 <syntax>cas 'disint' [&lt;victim>]</syntax>
 <damage>levelD11</damage>
@@ -5033,7 +4960,6 @@ winds to unleash their fury against the enemies of the druid.
 </helpentry>
 <helpentry>
 <keyword>GEYSER</keyword>
-<type>spell</type>
 <mana>30</mana>
 <syntax>cas 'gey'</syntax>
 <damage>levelD6 indoors, levelD8 outdoors</damage>
@@ -5053,7 +4979,6 @@ the caster.
 </helpentry>
 <helpentry>
 <keyword>EARTHQUAKE</keyword>
-<type>spell</type>
 <mana>30</mana>
 <syntax>cas 'earth'</syntax>
 <damage>levelD9 indoors, (level+5)D9 outdoors</damage>
@@ -5116,7 +5041,6 @@ forces, directing all its fury at a single victim.
 </helpentry>
 <helpentry>
 <keyword>ARMOR</keyword>
-<type>spell</type>
 <mana>2+2/hr</mana>
 <syntax>cast 'armor' [&lt;target>]</syntax>
 <duration>level hours (min of 10)</duration>
@@ -5149,7 +5073,6 @@ grouped with the caster.
 </helpentry>
 <helpentry>
 <keyword>TELEPORT</keyword>
-<type>spell</type>
 <type>mage</type>
 <mana>15</mana>
 <syntax>cast 'teleport' [&lt;target>]</syntax>
@@ -5166,7 +5089,6 @@ that you wish to teleport yourself.
 </helpentry>
 <helpentry>
 <keyword>BLESS</keyword>
-<type>spell</type>
 <mana>2+1/hr</mana>
 <syntax>cast 'bless' [&lt;target>]</syntax>
 <duration>level hours (min of 10)</duration>
@@ -5183,7 +5105,6 @@ amount proportional to the level of the caster.
 </helpentry>
 <helpentry>
 <keyword>BLINDNESS</keyword>
-<type>spell</type>
 <mana>10+1/hr</mana>
 <syntax>cast 'blind' [&lt;victim>]</syntax>
 <duration>level hours (min of 10)</duration>
@@ -5200,7 +5121,6 @@ to the level of the caster.
 </helpentry>
 <helpentry>
 <keyword>CHARM</keyword>
-<type>spell</type>
 <mana>15+(1/10 lvls of victim)/hr</mana>
 <syntax>cas 'charm' &lt;victim></syntax>
 <level class="mage" lev="5">5</level>
@@ -5219,7 +5139,6 @@ can pay the mana.
 </helpentry>
 <helpentry>
 <keyword>CLONE</keyword>
-<type>spell</type>
 <mana>20</mana>
 <syntax>cas 'clone' &lt;object></syntax>
 <level class="mage" lev="35">35</level>
@@ -5361,7 +5280,6 @@ everyone in the room who is grouped with the caster.
 </helpentry>
 <helpentry>
 <keyword>CURSE</keyword>
-<type>spell</type>
 <mana>10+1/hr</mana>
 <syntax>cas 'curse' [&lt;victim>] | &lt;object></syntax>
 <duration>level hours (min of 10)</duration>
@@ -5478,7 +5396,6 @@ The enchantment will modify the weapon as:
 </helpentry>
 <helpentry>
 <keyword>HEAL</keyword>
-<type>spell</type>
 <mana>50</mana>
 <syntax>cas 'heal' [&lt;target>]</syntax>
 <level class="cleric" lev="30">30</level>
@@ -5501,7 +5418,6 @@ the target.
 </helpentry>
 <helpentry>
 <keyword>REGENERATE</keyword>
-<type>spell</type>
 <mana>50+15/hr</mana>
 <syntax>cas 'regen' [&lt;target>]</syntax>
 <level class="cleric" lev="25">25</level>
@@ -5546,7 +5462,6 @@ and blindness from the target.
 </helpentry>
 <helpentry>
 <keyword>INVISIBILITY</keyword>
-<type>spell</type>
 <mana>3+1/hr</mana>
 <syntax>cas 'inv' [&lt;target>] | &lt;object></syntax>
 <level class="mage" lev="6">6</level>
@@ -5605,7 +5520,6 @@ level.
 </helpentry>
 <helpentry>
 <keyword>SANCTUARY</keyword>
-<type>spell</type>
 <mana>30+10/hr</mana>
 <syntax>cas 'sanc' [&lt;target>]</syntax>
 <duration>3 hours</duration>
@@ -5623,7 +5537,6 @@ equipment.
 </helpentry>
 <helpentry>
 <keyword>FIRESHIELD</keyword>
-<type>spell</type>
 <mana>20+10/hr</mana>
 <syntax>cas 'firesh'</syntax>
 <level class="mage" lev="35">35</level>
@@ -5643,14 +5556,11 @@ items it comes in contact with.
 <keyword>SLEEP</keyword>
 <keyword>SPELL SLEEP</keyword>
 <keyword>SLEEP SPELL</keyword>
-<type>spell</type>
 <mana>15</mana>
 <syntax>cas 'sleep' &lt;victim></syntax>
 <duration>5 hours</duration>
 <level class="mage" lev="4">4</level>
 <level class="psionist" lev="4">4</level>
-<type>Spell</type>
-<type>Spell</type>
 <type>Spell</type>
 <helpdesc>
   If failing saving throw versus spell, the victim will fall asleep.
@@ -5733,7 +5643,6 @@ Invisible persons are also considered to be hidden.
 </helpentry>
 <helpentry>
 <keyword>INFRAVISION</keyword>
-<type>spell</type>
 <mana>3+1/hr</mana>
 <syntax>cas 'infra' [&lt;target>]</syntax>
 <level class="mage" lev="1">1</level>
@@ -5751,7 +5660,6 @@ conditions.
 </helpentry>
 <helpentry>
 <keyword>WEAKNESS</keyword>
-<type>spell</type>
 <mana>10+1/hr</mana>
 <syntax>cas 'weak' [&lt;victim>]</syntax>
 <duration>level hours</duration>
@@ -5782,7 +5690,6 @@ the same affects.
 </helpentry>
 <helpentry>
 <keyword>KNOCK</keyword>
-<type>spell</type>
 <mana>10</mana>
 <syntax>cas 'knock' &lt;object></syntax>
 <level class="mage" lev="22">22</level>
@@ -5826,7 +5733,6 @@ to serve as a follower.
 </helpentry>
 <helpentry>
 <keyword>POSSESSION</keyword>
-<type>spell</type>
 <mana>40</mana>
 <syntax>cas 'possess' &lt;corpse name></syntax>
 <level class="cleric" lev="31">31</level>
@@ -5847,7 +5753,6 @@ same room, to serve as a follower.
 </helpentry>
 <helpentry>
 <keyword>PARALYZE</keyword>
-<type>spell</type>
 <mana>15</mana>
 <syntax>cast 'para' [&lt;victim>]</syntax>
 <duration>variable</duration>
@@ -5875,7 +5780,6 @@ or is the target of a 'remove paralysis' spell.
 </helpentry>
 <helpentry>
 <keyword>FEAR</keyword>
-<type>spell</type>
 <mana>15</mana>
 <syntax>cas 'fear' [&lt;victim>]</syntax>
 <level class="mage" lev="5">5</level>
@@ -5892,7 +5796,6 @@ afraid of you and flee from the area.
 </helpentry>
 <helpentry>
 <keyword>TURN</keyword>
-<type>spell</type>
 <mana>15</mana>
 <syntax>cas 'turn' [&lt;victim>]</syntax>
 <level class="cleric" lev="11">11</level>
@@ -5908,7 +5811,6 @@ from the area.
 </helpentry>
 <helpentry>
 <keyword>WATERBREATH</keyword>
-<type>spell</type>
 <mana>3+1/hr</mana>
 <syntax>cas 'water' [&lt;target>]</syntax>
 <level class="mage" lev="23">23</level>
@@ -5937,7 +5839,6 @@ who is grouped with the caster.
 </helpentry>
 <helpentry>
 <keyword>FLY</keyword>
-<type>spell</type>
 <mana>3+2/hr</mana>
 <syntax>cas 'fly' [&lt;target>]</syntax>
 <level class="mage" lev="7">7</level>
@@ -5967,7 +5868,6 @@ everyone in the room who is grouped with the caster.
 </helpentry>
 <helpentry>
 <keyword>SHIELD</keyword>
-<type>spell</type>
 <mana>3+1/hr</mana>
 <syntax>cas 'shield' [&lt;target>]</syntax>
 <level class="mage" lev="2">2</level>
@@ -5983,7 +5883,6 @@ caster.
 </helpentry>
 <helpentry>
 <keyword>MONSUM</keyword>
-<type>spell</type>
 <mana>20</mana>
 <syntax>cas 'monsum' [&lt;name>]</syntax>
 <level class="mage" lev="5">5</level>
@@ -6011,7 +5910,6 @@ maintains charm.
 </helpentry>
 <helpentry>
 <keyword>ANSUM</keyword>
-<type>spell</type>
 <mana>25</mana>
 <syntax>cas 'ansum' [&lt;name>]</syntax>
 <level class="druid" lev="5">5</level>
@@ -6038,7 +5936,6 @@ maintains charm.
 </helpentry>
 <helpentry>
 <keyword>REFRESH</keyword>
-<type>spell</type>
 <mana>10</mana>
 <syntax>cas 'refresh' [&lt;victim>]</syntax>
 <level class="cleric" lev="19">19</level>
@@ -6053,7 +5950,6 @@ the caster.
 </helpentry>
 <helpentry>
 <keyword>SUCCOR</keyword>
-<type>spell</type>
 <mana>20</mana>
 <syntax>cas 'succor'</syntax>
 <level class="cleric" lev="29">29</level>
@@ -6100,7 +5996,6 @@ ongoing mana cost.
 </helpentry>
 <helpentry>
 <keyword>CALM</keyword>
-<type>spell</type>
 <mana>15</mana>
 <syntax>cas 'calm' &lt;victim></syntax>
 <level class="druid" lev="1">1</level>
@@ -6130,7 +6025,6 @@ pierce attacks.
 </helpentry>
 <helpentry>
 <keyword>PETRIFY</keyword>
-<type>spell</type>
 <mana>10+4/hr</mana>
 <syntax>cas 'petrify'</syntax>
 <duration>level (min 10 hours)</duration>
@@ -6258,7 +6152,6 @@ them.  Invisible creatures are also considered hidden.
 </helpentry>
 <helpentry>
 <keyword>POLYMORPH</keyword>
-<type>spell</type>
 <mana>30</mana>
 <syntax>cas 'poly' [&lt;poly name>]</syntax>
 <duration>type "return" to unpolymorph</duration>
@@ -6295,7 +6188,6 @@ true when you return from poly shape.
 </helpentry>
 <helpentry>
 <keyword>TREE</keyword>
-<type>spell</type>
 <mana>30</mana>
 <syntax>cas 'tree'</syntax>
 <duration>type "return" to untree</duration>
@@ -6346,7 +6238,6 @@ as long as both you and they are in a natural environment.
 </helpentry>
 <helpentry>
 <keyword>RESURRECTION</keyword>
-<type>spell</type>
 <syntax>cas 'resur' &lt;corpse name></syntax>
 <level class="cleric" lev="21">21</level>
 <type>Spell</type>
@@ -6387,7 +6278,6 @@ also the benefits of refreshment and curing of light wounds.
 </helpentry>
 <helpentry>
 <keyword>WEB</keyword>
-<type>spell</type>
 <mana>15</mana>
 <syntax>cas 'web' [&lt;victim>]</syntax>
 <duration>level hours</duration>
@@ -6405,7 +6295,6 @@ immobilizing the victim.
 </helpentry>
 <helpentry>
 <keyword>KNOWLEDGE</keyword>
-<type>spell</type>
 <mana>30</mana>
 <syntax>cas 'know'</syntax>
 <level class="mage" lev="38">38</level>
@@ -6419,7 +6308,6 @@ properties of objects.
 </helpentry>
 <helpentry>
 <keyword>GOLEM</keyword>
-<type>spell</type>
 <mana>30</mana>
 <syntax>cas 'golem'</syntax>
 <level class="druid" lev="17">17</level>
@@ -6442,7 +6330,6 @@ power of creation must be called upon and used.
 </helpentry>
 <helpentry>
 <keyword>RIDE</keyword>
-<type>skill</type>
 <syntax>mount &lt;steed name> or dismount &lt;steed name></syntax>
 <level class="mage" lev="5">5</level>
 <level class="cleric" lev="5">5</level>
@@ -6467,7 +6354,6 @@ traps.
 </helpentry>
 <helpentry>
 <keyword>MOUNT</keyword>
-<type>spell</type>
 <mana>25</mana>
 <syntax>cas 'mount'</syntax>
 <level class="druid" lev="9">9</level>
@@ -6482,7 +6368,6 @@ alignment.  You will automatically be saddled in.
 </helpentry>
 <helpentry>
 <keyword>SUNRAY</keyword>
-<type>spell</type>
 <mana>15</mana>
 <damage>blindness, level*4 if victim is undead</damage>
 <syntax>cas "sun" &lt;victim></syntax>
@@ -6502,7 +6387,6 @@ enemies.
 </helpentry>
 <helpentry>
 <keyword>WINDWALK</keyword>
-<type>spell</type>
 <mana>10</mana>
 <syntax>cas "windwalk"</syntax>
 <level class="druid" lev="7">7</level>
@@ -6518,7 +6402,6 @@ certain time.
 </helpentry>
 <helpentry>
 <keyword>MOONBEAM</keyword>
-<type>spell</type>
 <mana>5</mana>
 <syntax>cast "moon"</syntax>
 <level class="druid" lev="6">6</level>
@@ -6534,7 +6417,6 @@ lantern.  Since it requires moonlight, this can only be done at night.
 </helpentry>
 <helpentry>
 <keyword>GOODBERRY</keyword>
-<type>spell</type>
 <mana>5</mana>
 <syntax>cas "good"</syntax>
 <level class="druid" lev="5">5</level>
@@ -6551,7 +6433,6 @@ offer their best berries.
 </helpentry>
 <helpentry>
 <keyword>THORN</keyword>
-<type>spell</type>
 <mana>15</mana>
 <syntax>cas "thorn" [&lt;victim>]</syntax>
 <damage>levelD6</damage>
@@ -6571,7 +6452,6 @@ outside.
 </helpentry>
 <helpentry>
 <keyword>VINE</keyword>
-<type>spell</type>
 <mana>15</mana>
 <syntax>cas 'vine' [&lt;victim>]</syntax>
 <damage>levelD9 + movement penalty</damage>
@@ -6590,7 +6470,6 @@ opponent's ability to fight well by constraining their movements.
 </helpentry>
 <helpentry>
 <keyword>CAMOUFLAGE</keyword>
-<type>spell</type>
 <mana>10+4/hr</mana>
 <syntax>camouflage</syntax>
 <duration>type "camouflage" again to return to normal</duration>
@@ -6656,7 +6535,6 @@ can be used to determine what your current charges are.
 </helpentry>
 <helpentry>
 <keyword>CIRCLE</keyword>
-<type>skill</type>
 <move>10</move>
 <syntax>circle [&lt;target>]</syntax>
 <level class="thief" lev="26">26</level>
@@ -6699,7 +6577,6 @@ hold or wear it.
 </helpentry>
 <helpentry>
 <keyword>TRIP</keyword>
-<type>skill</type>
 <move>10</move>
 <syntax>trip [&lt;victim>]</syntax>
 <level class="thief" lev="9">9</level>
@@ -6728,7 +6605,6 @@ combat.
 </helpentry>
 <helpentry>
 <keyword>SEARCH</keyword>
-<type>skill</type>
 <mana>10</mana>
 <syntax>search [&lt;direction | object>]</syntax>
 <level class="thief" lev="22">22</level>
@@ -6762,7 +6638,6 @@ the unix usage of the caret.
 </helpentry>
 <helpentry>
 <keyword>RETREAT</keyword>
-<type>skill</type>
 <move>as per move</move>
 <syntax>retreat &lt;direction></syntax>
 <level class="warrior" lev="3">3</level>
@@ -6937,7 +6812,6 @@ on the caster.
 </helpentry>
 <helpentry>
 <keyword>FORM</keyword>
-<type>skill</type>
 <mana>5+5/hr</mana>
 <syntax>form [hammers | blades | lances | claws | axes | whips]</syntax>
 <duration>type "form" with no arguments to unform</duration>
@@ -6958,7 +6832,6 @@ shown as bare hand damage.
 </helpentry>
 <helpentry>
 <keyword>CHAMELEON SKIN</keyword>
-<type>skill</type>
 <mana>5+5/hr</mana>
 <syntax>cham</syntax>
 <duration>type "cham" to return to normal</duration>
@@ -6974,7 +6847,6 @@ inventory is particularly noticeable or loud.
 </helpentry>
 <helpentry>
 <keyword>MELT</keyword>
-<type>skill</type>
 <mana>10</mana>
 <syntax>melt</syntax>
 <duration>type "return" to return to normal state</duration>
@@ -6993,7 +6865,6 @@ of doors and emerge on the other side.
 </helpentry>
 <helpentry>
 <keyword>COCOON</keyword>
-<type>skill</type>
 <mana>0</mana>
 <syntax>cocoon</syntax>
 <duration>type "return" to return to normal state</duration>
@@ -7042,7 +6913,6 @@ regular basis by using the following criteria:
 </helpentry>
 <helpentry>
 <keyword>BIND</keyword>
-<type>skill</type>
 <mana>5</mana>
 <syntax>bind [&lt;victim>]</syntax>
 <duration>type "bind" again to release</duration>
@@ -7062,7 +6932,6 @@ attacks.
 </helpentry>
 <helpentry>
 <keyword>CONTRACT</keyword>
-<type>skill</type>
 <mana>5</mana>
 <damage>levelD10</damage>
 <syntax>contract</syntax>
@@ -7078,7 +6947,6 @@ constriction method employed by certain reptilian hunters in the wild.
 </helpentry>
 <helpentry>
 <keyword>PLATE</keyword>
-<type>skill</type>
 <mana>5+5/hr</mana>
 <syntax>plate</syntax>
 <duration>type "plate" again to return to normal</duration>
@@ -7120,7 +6988,6 @@ legends are made, obviously.
 </helpentry>
 <helpentry>
 <keyword>WINGS</keyword>
-<type>skill</type>
 <mana>5+2/hr</mana>
 <syntax>wings</syntax>
 <duration>type "wings" again to return to normal</duration>
@@ -7135,7 +7002,6 @@ wings out of their backs.
 </helpentry>
 <helpentry>
 <keyword>GILLS</keyword>
-<type>skill</type>
 <mana>5+2/hr</mana>
 <syntax>gills</syntax>
 <duration>type "gills" again to return to normal</duration>
@@ -7150,7 +7016,6 @@ gills in the sides of their neck.
 </helpentry>
 <helpentry>
 <keyword>PRAYER</keyword>
-<type>skill</type>
 <mana>0</mana>
 <syntax>praye</syntax>
 <level class="cleric" lev="1">1</level>
@@ -7217,7 +7082,6 @@ immunity.
 </helpentry>
 <helpentry>
 <keyword>PARRY</keyword>
-<type>skill</type>
 <syntax>automatic</syntax>
 <level class="warrior" lev="10">10</level>
 <type>Skill</type>
@@ -7230,7 +7094,6 @@ related to the dexterity of the warrior.
 </helpentry>
 <helpentry>
 <keyword>BOWYERY</keyword>
-<type>skill</type>
 <syntax>craft bow</syntax>
 <level class="ranger" lev="26">26</level>
 <type>Skill</type>
@@ -7251,7 +7114,6 @@ level of the ranger, as well as their strength.
 </helpentry>
 <helpentry>
 <keyword>FLETCHERY</keyword>
-<type>skill</type>
 <syntax>craft arrow</syntax>
 <level class="ranger" lev="16">16</level>
 <type>Skill</type>
@@ -7302,7 +7164,6 @@ character to desecrate holy ground.
 </helpentry>
 <helpentry>
 <keyword>CONSECRATE</keyword>
-<type>skill</type>
 <mana>300</mana>
 <syntax>consecrate</syntax>
 <duration>2*level hours</duration>
@@ -7461,7 +7322,6 @@ even see them.
 </helpentry>
 <helpentry>
 <keyword>STUN</keyword>
-<type>skill</type>
 <move>10</move>
 <syntax>stun &lt;victim></syntax>
 <level class="ranger" lev="5">5</level>
@@ -7478,7 +7338,6 @@ is slim.
 </helpentry>
 <helpentry>
 <keyword>HASTE</keyword>
-<type>spell</type>
 <mana>20+10/hr</mana>
 <syntax>cast 'haste' [&lt;target>]</syntax>
 <level class="cleric" lev="10">10</level>
@@ -7511,7 +7370,6 @@ advised, as these are the easiest to 'hack'.
 </helpentry>
 <helpentry>
 <keyword>SLOW</keyword>
-<type>spell</type>
 <mana>20+10/hr</mana>
 <syntax>cast 'slow' [&lt;target>]</syntax>
 <level class="cleric" lev="20">20</level>
@@ -7577,7 +7435,6 @@ can set:
 </helpentry>
 <helpentry>
 <keyword>CLIMB</keyword>
-<type>skill</type>
 <syntax>climb &lt;door></syntax>
 <level class="thief" lev="3">3</level>
 <type>Skill</type>
@@ -7594,9 +7451,7 @@ those that would be considered gates.
 <helpentry>
 <keyword>DIRT THROW</keyword>
 <keyword>DIRT</keyword>
-<type>skill</type>
 <syntax>dirt [&lt;opponent>]</syntax>
-<type>Skill</type>
 <type>Skill</type>
 <helpdesc>
   The thief picks up a handful of dirt and debris and attempts to blind
@@ -7605,7 +7460,6 @@ his opponent.
 </helpentry>
 <helpentry>
 <keyword>APPRAISE</keyword>
-<type>skill</type>
 <syntax>appraise &lt;item></syntax>
 <level class="thief" lev="6">6</level>
 <type>Skill</type>
@@ -7617,7 +7471,6 @@ since they each have private profit margins.
 </helpentry>
 <helpentry>
 <keyword>SLEIGHT</keyword>
-<type>skill</type>
 <syntax>see place/palm</syntax>
 <level class="thief" lev="8">8</level>
 <type>Skill</type>
@@ -7664,7 +7517,6 @@ into another container, or onto another's person.
 </helpentry>
 <helpentry>
 <keyword>SPY</keyword>
-<type>skill</type>
 <syntax>spy &lt;person></syntax>
 <level class="thief" lev="10">10</level>
 <type>Skill</type>
@@ -7677,7 +7529,6 @@ future attention.  In other words, what's the mark got on him?
 </helpentry>
 <helpentry>
 <keyword>TRAIL</keyword>
-<type>skill</type>
 <syntax>trail &lt;person></syntax>
 <level class="thief" lev="20">20</level>
 <type>Skill</type>
@@ -7691,7 +7542,6 @@ distance behind his victim.
 </helpentry>
 <helpentry>
 <keyword>FORGE</keyword>
-<type>skill</type>
 <mana>50</mana>
 <syntax>forge dagger|sword|mace|spear|axe</syntax>
 <level class="warrior" lev="50">50</level>
@@ -7732,7 +7582,6 @@ and pieces of armor.
 </helpentry>
 <helpentry>
 <keyword>CHARGE</keyword>
-<type>skill</type>
 <move>20</move>
 <syntax>charge &lt;target></syntax>
 <level class="warrior" lev="30">30</level>
@@ -7749,7 +7598,6 @@ afoot.
 </helpentry>
 <helpentry>
 <keyword>REPAIR</keyword>
-<type>skill</type>
 <syntax>repair &lt;weapon|armor></syntax>
 <level class="warrior" lev="60">60</level>
 <type>Skill</type>
@@ -7796,7 +7644,6 @@ default blacklist duration of 30 days to be applied.
 </helpentry>
 <helpentry>
 <keyword>SING</keyword>
-<type>skill</type>
 <syntax>sing &lt;song name></syntax>
 <level class="bard" lev="1">1</level>
 <type>Skill</type>
@@ -7810,7 +7657,6 @@ players can track you by the sound of your voice.
 </helpentry>
 <helpentry>
 <keyword>PLAY</keyword>
-<type>skill</type>
 <level class="bard" lev="1">1</level>
 <type>Skill</type>
 <helpdesc>
@@ -7824,7 +7670,6 @@ type of instrument or even a specific instrument.
 </helpentry>
 <helpentry>
 <keyword>INSTRUMENT</keyword>
-<type>skill</type>
 <syntax>craft &lt;instrument></syntax>
 <level class="bard" lev="19">19</level>
 <type>Skill</type>
@@ -7838,7 +7683,6 @@ violin, lute, flute, pipes, harp, or drum.
 </helpentry>
 <helpentry>
 <keyword>TUNE</keyword>
-<type>skill</type>
 <syntax>tune &lt;instrument></syntax>
 <level class="bard" lev="1">1</level>
 <type>Skill</type>
@@ -7854,7 +7698,6 @@ the instrument becoming permanently damaged.
 </helpentry>
 <helpentry>
 <keyword>SWINDLE</keyword>
-<type>skill</type>
 <syntax>swindle &lt;object> &lt;name> [&lt;amount>]</syntax>
 <level class="bard" lev="35">35</level>
 <type>Skill</type>
@@ -7871,7 +7714,6 @@ attempt to sell the item for its full face value.
 </helpentry>
 <helpentry>
 <keyword>LORE</keyword>
-<type>skill</type>
 <syntax>lore &lt;item></syntax>
 <level class="bard" lev="37">37</level>
 <type>Skill</type>
@@ -7885,7 +7727,6 @@ capabilities of an item.
 </helpentry>
 <helpentry>
 <keyword>ACAPPELLA</keyword>
-<type>skill</type>
 <syntax>automatic</syntax>
 <level class="bard" lev="31">31</level>
 <type>Skill</type>
@@ -7900,11 +7741,9 @@ is greatly reduced when sung acappella.
 <helpentry>
 <keyword>KILL THE WABBIT</keyword>
 <keyword>WABBIT</keyword>
-<type>song</type>
 <syntax>sing wabbit</syntax>
-<syntax>Inst:    any</syntax>
+<inst>any</inst>
 <level class="bard" lev="7">7</level>
-<type>Song</type>
 <type>Song</type>
 <helpdesc>
   This obnoxious little ditty harms the ears of all those not grouped
@@ -7915,11 +7754,8 @@ with the bard.
 <keyword>OFF WE GO TO WAR</keyword>
 <keyword>OFF</keyword>
 <keyword>WAR</keyword>
-<type>song</type>
 <syntax>sing off</syntax>
-<syntax>Inst:    percussion</syntax>
-<type>Song</type>
-<type>Song</type>
+<inst>percussion</inst>
 <type>Song</type>
 <helpdesc>
   This song is the bard's basic war chant and provides a short-term
@@ -7931,11 +7767,8 @@ bonus is provided to all those grouped with the bard.
 <keyword>WAIL OF THE BANSHEE</keyword>
 <keyword>WAIL</keyword>
 <keyword>BANSHEE</keyword>
-<type>song</type>
 <syntax>sing wail</syntax>
-<syntax>Inst:    none</syntax>
-<type>Song</type>
-<type>Song</type>
+<inst>none</inst>
 <type>Song</type>
 <helpdesc>
   The sheer horror of this song causes all those within hearing to
@@ -7945,11 +7778,9 @@ flee from the bard.
 <helpentry>
 <keyword>ENTER SANDMAN</keyword>
 <keyword>SANDMAN</keyword>
-<type>song</type>
 <syntax>sing sandman</syntax>
-<syntax>Inst:    string</syntax>
+<inst>string</inst>
 <level class="bard" lev="9">9</level>
-<type>Song</type>
 <type>Song</type>
 <helpdesc>
   This quiet lullaby entices all those within hearing into a deep
@@ -7958,9 +7789,8 @@ slumber.
 </helpentry>
 <helpentry>
 <keyword>MASQUERADE</keyword>
-<type>song</type>
 <syntax>sing masq</syntax>
-<syntax>Inst:    woodwind</syntax>
+<inst>woodwind</inst>
 <level class="bard" lev="27">27</level>
 <type>Song</type>
 <helpdesc>
@@ -7971,10 +7801,8 @@ unmolested through the lands.
 <helpentry>
 <keyword>ERIK THE AWFUL</keyword>
 <keyword>ERIK</keyword>
-<type>song</type>
 <syntax>sing erik</syntax>
-<syntax>Inst:    none</syntax>
-<type>Song</type>
+<inst>none</inst>
 <type>Song</type>
 <helpdesc>
   Those grouped with the bard are driven into a frenzy, attacking all
@@ -7984,10 +7812,8 @@ those around them with astonishing ferocity.
 <helpentry>
 <keyword>SUGAR PLUM</keyword>
 <keyword>SUGAR</keyword>
-<type>song</type>
 <syntax>sing sug</syntax>
-<syntax>Inst:    any</syntax>
-<type>Song</type>
+<inst>any</inst>
 <type>Song</type>
 <helpdesc>
   With this song, the bard summons a small sprite to light his path.
@@ -7995,9 +7821,8 @@ those around them with astonishing ferocity.
 </helpentry>
 <helpentry>
 <keyword>LUMBERJACK</keyword>
-<type>song</type>
 <syntax>sing lum</syntax>
-<syntax>Inst:    none</syntax>
+<inst>none</inst>
 <level class="bard" lev="45">45</level>
 <type>Song</type>
 <helpdesc>
@@ -8011,11 +7836,9 @@ be used to terminate it.
 <helpentry>
 <keyword>ANGEL OF MUSIC</keyword>
 <keyword>ANGEL</keyword>
-<type>song</type>
 <syntax>sing ang</syntax>
-<syntax>Inst:    any</syntax>
+<inst>any</inst>
 <level class="bard" lev="13">13</level>
-<type>Song</type>
 <type>Song</type>
 <helpdesc>
   This song slowly heals all those grouped with the bard.
@@ -8023,9 +7846,8 @@ be used to terminate it.
 </helpentry>
 <helpentry>
 <keyword>JUDAS</keyword>
-<type>song</type>
 <syntax>sing jud</syntax>
-<syntax>Inst:    any</syntax>
+<inst>any</inst>
 <level class="bard" lev="49">49</level>
 <type>Song</type>
 <helpdesc>
@@ -8037,11 +7859,9 @@ immune to this powerful affect.
 <helpentry>
 <keyword>KEEP HIM TALKING</keyword>
 <keyword>SILENCE</keyword>
-<type>song</type>
 <syntax>sing silence</syntax>
-<syntax>Inst:    any</syntax>
+<inst>any</inst>
 <level class="bard" lev="61">61</level>
-<type>Song</type>
 <type>Song</type>
 <helpdesc>
   This song throws a pall of silence upon those around the bard.
@@ -8053,7 +7873,7 @@ affect dissipates.
 <keyword>HI HO</keyword>
 <type>song</type>
 <syntax>sing 'hi ho'</syntax>
-<syntax>Inst:    any</syntax>
+<inst>any</inst>
 <helpdesc>
   This song provides a refreshing interlude to all those grouped with
 the bard.  This is a continuous song and hence must be stopped with
@@ -8066,7 +7886,8 @@ abort.
 <keyword>DRINK WITH ME</keyword>
 <type>song</type>
 <syntax>sing drink</syntax>
-<syntax>Inst:    any</syntax>
+<inst>any</inst>
+<level class="bard" lev="65">65</level>
 <helpdesc>
   This song provides a rousing good party for all those grouped with
 the bard.  The party comes complete with food, beverages, and alcohol.
@@ -8077,9 +7898,7 @@ the bard.  The party comes complete with food, beverages, and alcohol.
 <keyword>BRAIN</keyword>
 <type>song</type>
 <syntax>sing 'brain d'</syntax>
-<syntax>Inst:    brass</syntax>
-<type>Song</type>
-<type>Song</type>
+<inst>brass</inst>
 <helpdesc>
   This attack song causes intense pain and agony to those surrounding
 the bard.  The blinding headache suffered by the survivors severely
@@ -8089,11 +7908,9 @@ impedes their thought processes.
 <helpentry>
 <keyword>BRING HIM HOME</keyword>
 <keyword>HOME</keyword>
-<type>song</type>
 <syntax>sing home</syntax>
-<syntax>Inst:    any</syntax>
+<inst>any</inst>
 <level class="bard" lev="59">59</level>
-<type>Song</type>
 <type>Song</type>
 <helpdesc>
   This song immediately takes the bard and those grouped him to the
@@ -8103,11 +7920,9 @@ bard's recall point.
 <helpentry>
 <keyword>SONG OF LIFE</keyword>
 <keyword>LIFE</keyword>
-<type>song</type>
 <syntax>sing life</syntax>
-<syntax>Inst:    none</syntax>
+<inst>none</inst>
 <level class="bard" lev="51">51</level>
-<type>Song</type>
 <type>Song</type>
 <helpdesc>
   This song allows the bard to notice the presence of all life forms
@@ -8119,11 +7934,9 @@ around him.
 <helpentry>
 <keyword>GIFT OF THE BARD</keyword>
 <keyword>GIFT</keyword>
-<type>song</type>
 <syntax>sing gift</syntax>
-<syntax>Inst:    string</syntax>
+<inst>string</inst>
 <level class="bard" lev="25">25</level>
-<type>Song</type>
 <type>Song</type>
 <helpdesc>
   This song substantially increases the bard's ability to resist magic
@@ -8133,11 +7946,9 @@ and other harmful effects.
 <helpentry>
 <keyword>DANCE ALL NIGHT</keyword>
 <keyword>DANCING</keyword>
-<type>song</type>
 <syntax>sing dancing</syntax>
-<syntax>Inst:    percussion</syntax>
+<inst>percussion</inst>
 <level class="bard" lev="39">39</level>
-<type>Song</type>
 <type>Song</type>
 <helpdesc>
   This song makes the mobs or characters not grouped with the bard
@@ -8148,11 +7959,9 @@ any victims will quickly tire.
 <helpentry>
 <keyword>DANCE OF THE WITCH</keyword>
 <keyword>WITCH</keyword>
-<type>song</type>
 <syntax>sing witches</syntax>
-<syntax>Inst:    percussion</syntax>
+<inst>percussion</inst>
 <level class="bard" lev="75">75</level>
-<type>Song</type>
 <type>Song</type>
 <helpdesc>
   This song has been described by one faithful as a Grateful Dead
@@ -8164,7 +7973,6 @@ tired you can hopefully figure out on your own.
 </helpentry>
 <helpentry>
 <keyword>RIDDLE</keyword>
-<type>skill</type>
 <syntax>riddle &lt;victim></syntax>
 <level class="bard" lev="23">23</level>
 <type>Skill</type>
@@ -8184,7 +7992,6 @@ as a song which plays continuously.
 </helpentry>
 <helpentry>
 <keyword>TAUNT</keyword>
-<type>skill</type>
 <syntax>taunt &lt;target></syntax>
 <level class="bard" lev="53">53</level>
 <type>Skill</type>
@@ -8196,7 +8003,6 @@ reason.
 </helpentry>
 <helpentry>
 <keyword>DANCE</keyword>
-<type>skill</type>
 <syntax>automatic</syntax>
 <level class="bard" lev="57">57</level>
 <type>Skill</type>

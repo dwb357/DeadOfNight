@@ -32,6 +32,7 @@ const char* help_element_types[] = {
     "damage",
     "helpdesc",
     "seealso",
+    "inst",
     "\n"
 };
 
@@ -97,6 +98,11 @@ void help_data::setMana(const sstring_t& man)
 void help_data::setType(const sstring_t& typ)
 {
     type = typ;
+}
+
+void help_data::setInst(const sstring_t& ins )
+{
+    inst = ins;
 }
 
 void help_data::setGcmd( uqword i )
@@ -273,15 +279,15 @@ void do_help(COMMAND_ARGS) {
 		 (trusted.size() == 2)?"is":"are",
 		 (int) trusted.size()-1,argument);
 	sb.center(buf, 70);
-	sb.append("\n\r          ");
+	sb.append("\n\r");
 
 	unsigned int tsize = trusted.size();
 	for( unsigned int i = 1 ; i < tsize ; i++ ) {
 	    helpMatch* helm = trusted[i];
 	    sstring_t keyw = helm->getKeyword();
-	    sb.printf("%-25s", keyw.c_str());
+	    sb.printf("%10s%-25s","", keyw.c_str());
 	    if(!(i % 2))
-		sb.append("\n\r          ");
+		sb.append("\n\r");
 	}
 	sb.append("\n\r");
     }
@@ -314,6 +320,15 @@ string_block help_data::display_help( char_data *ch ) {
   }
   sb.append(line.c_str());
   sb.append("\n\r");
+
+/*
+ * Type
+ */
+  if( strlen( getType().c_str() ) != 0 ) {
+    sb.append("Type:       ");
+    sb.append(getType().c_str() );
+    sb.append("\n\r");
+  }
 
 /*
  * Syntaxes
@@ -353,6 +368,16 @@ string_block help_data::display_help( char_data *ch ) {
       sb.printf("(%d)%s\n\r",minLevel[counter],pc_class_types[counter]);
     }
   }
+
+/*
+ * Instrument
+ */
+  if( strlen( getInst().c_str() ) != 0 ) {
+    sb.append("Instrument: ");
+    sb.append(getInst().c_str() );
+    sb.append("\n\r");
+  }
+
 /*
  * Race
  */
@@ -418,13 +443,14 @@ string_block help_data::display_help( char_data *ch ) {
   if( seeAlsoCount() > 0 )
   {
       sb.center("<-------------  See Also ------------->", 70);
-      sb.append("\n\r          ");
+      sb.append("\n\r");
 
       for( int i = 0 ; i < seeAlsoCount() ; i++ ) {
-	  sb.printf("%-25s", getSeealso(i).c_str());
+	  sb.printf("%10s%-25s","", getSeealso(i).c_str());
 	  if( (i%2) )
-	      sb.append("\n\r          ");
+	      sb.append("\n\r");
       }
+      sb.append("\n\r");
   }
   sb.append("\n\r");
 
@@ -662,6 +688,20 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
                ++index )
             damage.replace(index,1,"\n\r");
           help_entry->setDamage(damage);
+        }
+        break;
+      }
+      case ELEMENT_INST:
+      {
+        sstring_t inst = "";
+        if(node->getNodeType() == DOMNode::TEXT_NODE) {
+          DOMText *text = (DOMText *) node;
+          inst += XMLTranscode(text->getNodeValue());
+          for( unsigned int index = 0;
+               string::npos != (index = inst.find('\n',index));
+               ++index )
+            inst.replace(index,1,"\n\r");
+          help_entry->setInst(inst);
         }
         break;
       }

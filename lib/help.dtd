@@ -11,7 +11,7 @@
 
 <!ELEMENT	helpentry	(
 	keyword+,
-	(syntax|level|mana|move|race|type|duration|damage)*,
+	(syntax|level|mana|move|race|type|duration|damage|inst)*,
 	helpdesc+,
 	seealso*
 )>
@@ -45,3 +45,4 @@
 <!ELEMENT	type		(#PCDATA)>
 <!ELEMENT	duration	(#PCDATA)>
 <!ELEMENT	damage		(#PCDATA)>
+<!ELEMENT	inst		(#PCDATA)>

@@ -63,6 +63,7 @@ public:
     void setDamage( const sstring_t& );
     void setDuration( const sstring_t& );
     void addRace(const sstring_t& );
+    void setInst( const sstring_t& );
 
     void setGcmd( uqword );
     uqword getGcmd();
@@ -94,6 +95,8 @@ public:
 
     const sstring_t& getDamage(void) const;
 
+    const sstring_t& getInst(void) const;
+
     string_block display_help( char_data* );
 
 private:
@@ -108,6 +111,7 @@ private:
     sstring_t type;
     sstring_t duration;
     sstring_t damage;
+    sstring_t inst;
     int entryMinTrust;
     uqword gcmd;
 };
@@ -245,6 +249,11 @@ inline const sstring_t& help_data::getDamage(void) const
     return damage;
 }
 
+inline const sstring_t& help_data::getInst(void) const
+{
+    return inst;
+}
+
 inline uqword help_data::getGcmd(void)
 {
     return gcmd;
@@ -292,6 +301,7 @@ inline int help_data::minTrust(void) const
 #define ELEMENT_DAMAGE 8
 #define ELEMENT_HELPDESC 9
 #define ELEMENT_SEEALSO 10
-#define MAX_ELEMENT_TYPE 11
+#define ELEMENT_INST 11
+#define MAX_ELEMENT_TYPE 12
 
 #endif
