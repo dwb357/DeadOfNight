@@ -200,7 +200,7 @@ S
 Intersection of Brock and Amundsen~
   You have arrived at the corners of Brock and Amunsden.  North from here
 you catch a glimpse of the magnificent entry gates that beckon travellers
-to explore Pangaea.  Amunsden trails south towards Fisherman's Warf.  You
+to explore Pangaea.  Amunsden trails south towards Fisherman's Wharf.  You
 press on anxious to learn the secrets of this town.
 ~
 100 524288 1
@@ -494,7 +494,6 @@ kinds hang from the walls and are shown off in the various display cases
 around the room.  You know instinctively that this man could pummel you
 with one blow, so you decide to purchase what you came for quickly and
 continue on your way.
-
 ~
 100 524440 0
 D2
@@ -699,7 +698,6 @@ painstakingly dyed by hand.  You bend to run your fingers along the
 varried ridges and bumps of color that make up the rugs and are struck by
 how soft they are beneath your fingers.  You wish now that you had a home
 to use such a lovely item.
-
 ~
 100 524288 1
 D0
@@ -917,9 +915,7 @@ D0
 0 -1 3735
 S
 #3745
-Mariah's House
-
-~
+Mariah's House~
   You are instantly struck by the number of cats that seem to inhabit the
 grounds of this home.  You look up and catch sight of Mariah at the
 window with a feline perched precariously on her shoulder.  She is known
@@ -968,7 +964,6 @@ have never gone without however, Mrs. Patterson has seen to that.  Always
 clothed in homemade designs of the finest quality and sent off to school
 with a proper meal, the Patterson children were somewhat of an enigma in
 this section of town.
-
 ~
 100 524296 0
 D3
@@ -978,12 +973,12 @@ D3
 S
 #3748
 Stornaway Inn~
-  You open the door to your room and are greeted by the most comforting
-atmosphere.  A toasty fire crackles happily in the hearth as you allow
-yourself the luxury of laying your weary bones onto the plush down
-comforter that covers the tall canopy bed.  Your mission forgotten, you
-find yourself entrapped in the arms of such warmth, as you slowly drift
-into a deep slumber.
+  Huge maple trees surround this charming stone Inn.  You feel tired and
+in need of a good night's sleep and this seems to be the perfect spot to
+stop your travels for the time being.  You see a few travellers rocking
+on the porch with a light drink in their hands and think how lovely it
+would be to just sit and relax for a little while.  You enter and have a
+word with the Innkeeper about his rates for the evening.
 ~
 100 526584 0
 D0
@@ -1182,7 +1177,7 @@ Looking around you think to yourself perhaps coming here was not such a
 good idea. Seedy characters sit in smokey alcoves engrossed in seemingly
 suspicious conversation. Empty bottles and full ashtrays clutter the
 tables. You try to blend into the woodwork but it is a vain attempt at
-best.  The bartender spots you and slams down a whisky.......it would
+best.  The bartender spots you and slams down a whiskey... it would
 seem choice is not an option here.
 ~
 100 524296 0
@@ -1211,9 +1206,14 @@ D2
 0 -1 3768
 S
 #3759
-Intersection~
-  This description is yet unfinished...
-To the west of here lies the ivory tower
+Intersection of Roth and Farrier's Lane~
+  Glancing to the east you see Roth street extend out before you, winding
+it's way through a nasty section of town to the southern Market area. 
+The west proves to lead to the famous Ivory Tower as it stands proud in
+its solitude.  This region is not safe to remain in one spot for very
+elxtended periods of time. The dreggs of society have long since made
+this area their own and they protect it with a vigor that is unparalelled
+.
 ~
 100 524292 1
 D0
@@ -1234,8 +1234,13 @@ D3
 0 0 1173
 S
 #3760
-Street~
-This description is yet unfinished...
+Roth Street~
+  From the corner of your eye you notice a gang of thugs carefully
+watching your every move.  You look around, hoping to spot a policeman or
+some form of help, but alas there isnt anyone around to offer you
+assistance.  You pick up the pace anxiously trying to avoid a
+confrontation, making note of the run down old shacks that are home to
+many in this area.
 ~
 100 524288 1
 D1
@@ -1248,8 +1253,11 @@ D3
 0 -1 3759
 S
 #3761
-Intersection~
-This description is yet unfinished...
+Intersection of Roth and Cartier~
+  Dust whirls up into your face as you stand at this cross roads trying
+to make a choice for your continued journey.  To the north flows Cartier,
+leading you off into a nicer section of town.  The south beckons you on
+towards the dockyards and Fisherman's Wharf.
 ~
 100 524288 1
 D0
@@ -1270,8 +1278,14 @@ D3
 0 -1 3760
 S
 #3762
-Street~
-This description is yet unfinished...
+Roth Street~
+  A smelly drunk practically knocks you over with his breath as he
+emerges from the Heart and Crown to the north. Shadey characters perched
+on the side of Roth street, begging for change for yet another shot of
+whiskey.  Stray dogs and cats poke through the garbage in the hopes of
+finding some dinner, while all around you people eye each other
+skeptically curiously, as if vying for some kind of social position in
+this run down old area.
 ~
 100 524288 1
 D0
@@ -1288,9 +1302,13 @@ D3
 0 -1 3761
 S
 #3763
-Intersection~
-This description is yet unfinished...
-~
+Intersection of Roth and Tyrany~
+  Tyrany extends to the north, leading you out of this dirty, dismal
+setting to much brighter places. Your good sense tells you to follow that
+road but your curiosity makes you wonder what lies further down Roth
+Street.  You have heard the tales of the squatters paradise that lurks in
+this area but are skeptical to go see for yourself.
+  ~
 100 524288 1
 D0
 ~
@@ -1310,8 +1328,13 @@ D3
 0 -1 3762
 S
 #3764
-Street~
-This description is yet unfinished...
+Roth Street~
+   The smells of raw sewage waft into your nostrils, piercing your senses
+with a sickening intensity.  You peer at the run down old homes that seem
+to have overtaken this area and think to yourself how lucky you are to
+not have to live in one of them.  Brokken glass and garbage lay strewn at
+your feet, as you crunch over top of it to explore this region more
+fully.
 ~
 100 524288 1
 D1
@@ -1325,7 +1348,11 @@ D3
 S
 #3765
 SW Market Sq~
-This description is yet unfinished...
+  Makeshift laundry lines hang loosely from the balconies, allowing a few
+meager belongings to dry in the soft breeze.  Dirty faced children run up
+and down the street,  their bare feet grazing over pieces of glass and
+muck that has been gathering here over time. The atmosphere is stagnant
+and depressing to think that people live in this type of squallor.
 ~
 100 524288 1
 D0
@@ -1374,7 +1401,11 @@ D3
 S
 #3767
 SE Market Sq~
-This description is yet unfinished...
+ You stand at the edge of the local Market district.  You can see and
+hear the general excitement in the air as people bring their wares to
+town to sell.  This area is filled with all kinds of shops and
+interesting people so you decide to go and get a better feel for the folk
+that inhabit the city of Pangaea.
 ~
 100 524288 1
 D0
@@ -1395,8 +1426,13 @@ D3
 0 -1 3766
 S
 #3768
-Street~
-This description is yet unfinished...
+Roth Street~
+  To the north you spot the local grocery store.  This area seems to bit
+a bit brighter than some further to the west.  The people walking past
+seem somewhat more at ease with thier surroundings as they all offer a
+nod or smile in their effort to be friendly towards a stranger. 
+Everything seems alive here, the trees in full bloom, the hustle and
+bustle of activity, it all makes you want to poke about a bit more.
 ~
 100 524288 1
 D0
@@ -1413,8 +1449,11 @@ D3
 0 -1 3767
 S
 #3769
-Intersection~
-This description is yet unfinished...
+Intersection of Roth and Barnardo~
+  To the east you see the magestic Rambler's Haven and wonder if you have
+time for a stroll through the wooded sections you've heard so much about. 
+The west draws you into the general shopping and market districts, but as
+you pat your pockets you arent too sure how good an idea that would be.
 ~
 100 524288 1
 D0
@@ -1525,8 +1564,14 @@ D3
 0 -1 3772
 S
 #3774
-Warehouse~
-This description is yet unfinished...
+An Abandonned Warehouse~
+  You carefully creep along the exterior of this crumbling, rundown
+building.  There is a haunting prescence here that is hard to pinpoint,
+but being the curious sort that you are you decide to investigate
+further.  All around you is a stark grey, from the stone work of the
+building to the dust on the road beneath your feet.  You notice a series
+of crates leaning against the wall, and are stunned to discover an arm
+poking out from one of them.  Quietly you retreat to continue on your way
 ~
 100 524296 0
 D2
@@ -1535,8 +1580,14 @@ D2
 0 -1 3781
 S
 #3775
-Warehouse~
-This description is yet unfinished...
+The Fisherman's Warehouse~
+  Balancing on several crates you peer through the grimey windows of the
+local fish plant, carefully making note of the frenzied activity going on
+within.  Tired looking old women, expertly clean and manipulate the fish
+for their best appearance for market.  Flies buzz by your face in search
+of the food treasures that fall to the floor of this huge building and 
+you feel sickened by the sight, as the entrails that lie on the floor
+have been there for more than just a few days.
 ~
 100 524296 0
 D2
@@ -1546,7 +1597,13 @@ D2
 S
 #3776
 Boat Maker~
-This description is yet unfinished...
+  Retired Captain Harrison sits on a stool in the corner of this dimly
+lit shop diligently stitching a patch onto a massive sail.  It seems you
+may require a boat for your journey and this is the best shop in town to
+find one.  Old fishing nets and lobster traps line the walls and bring
+with them each a story of the one that got away.  Harrison pops the pipe
+into his mouth and begins to regale you with stories of enormous, three
+clawed lobsters.
 ~
 100 524296 0
 D2
@@ -1555,8 +1612,12 @@ D2
 0 -1 3785
 S
 #3777
-Warehouse~
-This description is yet unfinished...
+An Old Warehouse~
+  From your vantage point you are able to watch massive dockworkers roll
+huge barrells of rum and port into this old rundown building for storage. 
+The cool stone makes this building a wonderful place to keep vast
+quantities of the liquid gold and amber temperate for resale to local
+pubs and taverns.
 ~
 100 524296 0
 D2
@@ -1565,8 +1626,14 @@ D2
 0 -1 3787
 S
 #3778
-Warehouse~
-This description is yet unfinished...
+The Whorehouse~
+  You hear the sounds of loud moaning and laughter echoing from within
+the walls of the local Whorehouse.  This is not a place you want your
+loved ones to discover you've been visiting regularily.  You peer in the
+window of one of the rooms as the voyeur in you decides to take over. 
+You stand jaw agape at the sight that greets your eyes and you vascillate
+between wanting to participate and wanting to run.
+
 ~
 100 524296 0
 D2
@@ -1575,8 +1642,14 @@ D2
 0 -1 3789
 S
 #3779
-Warehouse~
-This description is yet unfinished...
+A Suspicious Warehouse~
+  You creep through the entry way into this deserted looking building in
+the hopes of discovering the secrets that lie within it's walls.  Voices
+speaking a strange tongue drift up from the lower depths of the building. 
+You are struck by a dense smoke that rises up from the bowels in an
+enticing fashion, seductively it reaches for you, urging you forward to
+inhale it's intoxicating fragrance.  For a moment you are lost in the
+blinding images the smoke creates for your mind.
 ~
 100 524296 0
 D2
@@ -1607,7 +1680,7 @@ P
 dump
 S
 #3781
-Fisherman's Warf~
+Fisherman's Wharf~
   You feel the tension begin to rise as you walk quickly down this
 cluttered road.  Old crates stacked high against the warehouse to the
 north make a perfect shelter for the derelicts of society in need of a
@@ -1635,8 +1708,7 @@ D3
 0 0 3780
 S
 #3782
-Intersection of Fisherman's Warf & Farrier's Lane
-~
+Intersection of Fisherman's Wharf & Farrier's Lane~
   To the north lies Farrier's Lane, as it winds it's way through some of
 the nastier areas of town.  You peer around you, feeling as if you are
 being followed.  The wind howls in your ears in agony as it gusts from
@@ -1659,10 +1731,12 @@ D3
 0 -1 3781
 S
 #3783
-Fisherman's Warf~
+Fisherman's Wharf~
   To the south you catch a glimpse of the weathered fishermen as they
 unload there day's catch.  Glancing around you are struck by the amount
-of activity for such a desolate area.  ~
+of activity for such a desolate area.  Huge men wander by to various
+docks and the ships that lay in rest there.
+~
 100 524288 1
 D0
 ~
@@ -1682,8 +1756,14 @@ D3
 0 -1 3782
 S
 #3784
-Intersection~
-This description is yet unfinished...
+Intersection of Fisherman's Wharf and Cartier~
+  You peer around yourself wondering where you are realizing that this
+would not be the best neighbourhood to get lost in.  It feels like a long
+time since you've seen the green of grass and trees, for all that is down
+here is emersed in a grey of dust and grime.  Shadey looking characters
+seem to meet you at every turn.  You try to be as inconspicuous as
+possible as you pick your way down the wharf, carefully avoiding eye
+contact with those that roam this region.
 ~
 100 524288 1
 D0
@@ -1700,8 +1780,11 @@ D3
 0 -1 3783
 S
 #3785
-Street~
-This description is yet unfinished...
+Fisherman's Warf~
+  To the north you spot the local boat shop.  The Warf continues to the
+east and west winding its way through the various warehouses and
+buildings that make up this region.  The wind gusts from the south,
+bringing with it the salty smells from the sea.
 ~
 100 524288 1
 D0
@@ -1722,8 +1805,14 @@ D3
 0 -1 3784
 S
 #3786
-Intersection~
-This description is yet unfinished...
+Intersection of Fisherman's Warf and Tyrany ~
+  You spot a dirty, old man passed out drunk in the middle of the
+intersection.  Passers by seem oblivious to his condition, they each have
+troubles of their own to attend to.  There is an air of complete
+depression in this area of town, the feeling that residents barely manage
+to keep thier head's above water.  You shake the feeling as it tries to
+pull you under and continue your jaunt.
+
 ~
 100 524288 1
 D0
@@ -1740,8 +1829,12 @@ D3
 0 -1 3785
 S
 #3787
-Street~
-This description is yet unfinished...
+Fisherman's Warf~
+  You are nearly knocked down by the burly dockworkers as they roll their
+massive barrells from the dock to the warehouse for storage.  You smell
+fine rum on the breath of one of them and your craving develops. 
+Glancing around you spot the warehouse to the north and wonder if they
+are handing out some free samples today.
 ~
 100 524288 1
 D0
@@ -1762,8 +1855,12 @@ D3
 0 -1 3786
 S
 #3788
-Intersection~
-This description is yet unfinished...
+Intersection of Fisherman's Warf and Amunsden~
+  To the north flows Amunsden, the main tributary for the market area of
+Pangaea.  Most of the goods stored in the warehouses along Fisherman's
+Warf will use this road to transport their goods come market day.  It
+winds through some rough neighbourhoods so one must be wary to protect
+themselves from bandits and thieves in this region.
 ~
 100 524288 1
 D0
@@ -1780,8 +1877,10 @@ D3
 0 -1 3787
 S
 #3789
-Street~
-This description is yet unfinished...
+Fisherman's Warf ~
+  You aimlessly wander trying to discover the secrets that lurk within
+this  turbulent area.  You hear the sound of voices yelling from the
+dockyards, shouting out various orders to one anohter.
 ~
 100 524288 1
 D0
@@ -1802,8 +1901,13 @@ D3
 0 -1 3788
 S
 #3790
-Intersection~
-This description is yet unfinished...
+Intersection of Fisherman's Warf and Charlotte~
+  Huge run down old buildings rise up out of the sea of grey that
+surrounds you.  Glazed, empty eyes of the almost dead stare back at you
+in pain, alive in their turmoil of having to exsist in this barren
+sector.  No money, no food, each day becomes a chore in mere survival. 
+There are no rules down here...it is simply survival of the fittest, each
+soul is left to fend for themselves.
 ~
 100 524288 1
 D0
@@ -1820,8 +1924,12 @@ D3
 0 -1 3789
 S
 #3791
-Street~
-This description is yet unfinished...
+Fisherman's Warf~
+  Your eyes scan the area resting for a moment on a curious looking
+warehouse that lies to the north.  From all appearances it is deserted,
+but you notice several shadey characters appearing from winthin side. 
+Glancing to the south, you spot an unstable looking vessle tied to the
+dock and you wonder if it is worth investigating or not.
 ~
 100 524288 1
 D0
@@ -1942,8 +2050,12 @@ D2
 0 0 31084
 S
 #3797
-Dock~
-This description is yet unfinished...
+The Dockyard~
+  An enormous man looks at you inquisitively from his vantage point on
+the rickety old vessel he seems to be a part of.  He nervously tosses out
+several crates to his fellow crew member that waits below on the dock.
+You arent sure what they are up to, but feel given their numbers and size
+it is best not to pry.
 ~
 100 524288 1
 D0
@@ -1970,6 +2082,12 @@ donation
 S
 #3799
 Altar Room~
+  Deep in the heart of the Temple you stumble into the Altar room.  A
+quiet like you have never experienced before shrouds this sactuary in a
+holy warmth.  You bend your knees in prayer as you ask the Gods to
+restore you to your former health.  The walls bounce the reflecting
+shadows of candlelight back and forth before your eyes, having an almost
+hypnotic affect on you as you sit here quietly gathering your thoughts.
 ~
 0 265980 0
 D1
@@ -2033,13 +2151,20 @@ pet_shops
 S
 #3803
 Pet Shop Storeroom~
-  Any critters in here can be bought as pets.
+  You explore the contents of the Storeroom and wonder what creature
+would best suit your purposes.  Steely eyes peer at you as you look from
+one to another, trying to make up your mind.  The odour is positively
+acrid here, as your eyes begin to water and you begin to gag back against
+the smell, you find the one pet you'd been looking for and make your
+escape to fresh air.
 ~
 0 156 0
 S
 #3804
 Psionist Library~
-description
+  You open your mind to the thoughts of your trainer.  He is here to pass
+along the wisdom he has gathered through the tests of time.  Perhaps one
+day you will find yourself in his position.
 ~
 0 524344 0
 D3
@@ -2049,7 +2174,9 @@ D3
 S
 #3805
 Mage Library~
-description
+  You bow to your trainer, allowing your mind to clear for the benefits
+of his wisdom.  With solid practice you may one day be in his position to
+train those around you.
 ~
 0 524296 0
 D1
@@ -2059,7 +2186,12 @@ D1
 S
 #3806
 Cleric Guildhall~
-description
+  You sense the peaceful aura of this place.  Clerics roam in and out
+from the training room that lies beyond, each attempting to better
+themselves in the search for true curative powers.  You notice huge,
+leatherbound, books lying on one of the tables near by.  Spells of every
+kind imagainable are written here ans you wonder to yourself which yu
+should focus your attention on for your training session.
 ~
 0 786440 0
 D0
@@ -2073,7 +2205,9 @@ D3
 S
 #3807
 Inner Sanctum~
-description
+ You are instantly met by the most awesome force that appears to eminate
+from your trainer.  A feeling of harmony and peace overtakes yu as you
+turn your mind to the practicing of your various skills and spells.
 ~
 0 786440 0
 D2
@@ -2083,7 +2217,11 @@ D2
 S
 #3808
 Paladin Guildhall~
-description
+  A gathering of Paladin warriors are here to seek the knowledge of thier
+mighty master.  They are a reserved group, happy to lend a hand to one
+another should the need arise.  On the walls are portraits of highly
+reveered Paladins, you reach out to touch them one by one in awe as you
+recollect tales of their accomplishments.
 ~
 0 786440 0
 D0
@@ -2097,7 +2235,10 @@ D1
 S
 #3809
 Paladin Training Grounds~
-description
+  Your trainer eyes you happily as he realizes just how much progress yu
+have made since the last time you were here.  You bow before him,
+encouraged by his praise, as you set your mind to the training session at
+hand.
 ~
 0 786440 0
 D2
@@ -2107,7 +2248,13 @@ D2
 S
 #3810
 Secret Back Room~
-description
+  You creep through the door to this secret room, careful to be very
+quiet not to disturb anyone who might be here.  You hear a soft moan echo
+from the far end of the room and your eyes focus on a pair deeply
+engrossed in passionate love making.  They are oblivious to your
+presence, continuing to bite and claw at one another in an animalstic
+frenzy of excitement.  You turn to head out, glancing back at them for
+one last wistful peek.
 ~
 0 524296 0
 D2
@@ -2117,7 +2264,9 @@ D2
 S
 #3811
 Sheltered Cove~
-description
+  A wisened Druid master sits in lotus position deep in meditation.  You
+bow before him and wait for his wisdom to help you in your training
+efforts.
 ~
 0 524288 3
 D3
@@ -2127,7 +2276,9 @@ D3
 S
 #3812
 Hidden Cove~
-description
+  Your eyes rest upon the Trainer for the Rangers and you know  it is
+your duty to listen to what he teaches in the hopes that you can better
+serve those around you.
 ~
 0 524288 3
 D2
@@ -2136,7 +2287,13 @@ D2
 0 0 3738
 S
 #3813
-Common Room~
+The Parlor at the Stornaway Inn~
+  Your eyes rest upon a soft chair perched next to the fireplace in this
+common room for the inn. Several travellers are here gathered in small
+groups as they each pass along tales of their own personal journeys
+through Pangaea.  There is much to be learned from those who have
+explored the area more fully, so you pull up a chair and involve yourself
+in pleasant conversation.
 ~
 0 527548 0
 D2
@@ -2160,8 +2317,13 @@ D0
 0 0 3748
 S
 #3815
-Rooms~
-  Put receptionist here
+A room in the Inn~
+  The Innkeeper sets your bags down inside this most comfortable room.  A
+toasty fire crackles happily in the hearth as you allow yourself the
+luxury of laying your weary bones against the plush down comforter that
+covers the lovely bed.  Your mission long forgotten, you find yourself
+entrapped in the arms of such warmth, as you slowly drift off into a deep
+slumber.
 ~
 0 805628 0
 D1
@@ -2171,7 +2333,8 @@ D1
 S
 #3816
 Warrior Training Ground~
-description
+  It is here that a warrior's patience and perseverence will begin to pay
+off.  You bow to your trainer and follow his instructions carefully.
 ~
 0 524296 0
 D0
@@ -3028,10 +3191,10 @@ A beautiful fountain splashes away here.
 17 283 0 0
 24 24 0 2
 10000 0 0
-L
-1
 P
 Fountain
+L
+1
 #3725
 whiskey shot~
 A shot~
