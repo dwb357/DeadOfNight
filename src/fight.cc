@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2003/01/20 01:54:22 $
-*  $Revision: 1.298 $
+*  $Date: 2003/01/20 12:19:26 $
+*  $Revision: 1.299 $
 */
 
 #include "system.h"
@@ -1132,6 +1132,11 @@ void die(char_data *ch) {
 
     act("$n is dead! R.I.P.", true, ch, 0, 0, TO_ROOM);
     act("You are dead!  Sorry...", false, ch, 0, 0, TO_CHAR);
+
+    // pull off the eq first - save dieing again in switchstuff.
+    for (int ind=0;ind<MAX_WEAR;ind++) 
+        if (ch->equipment[ind])
+            obj_to_char(unequip_char(ch, ind), ch);
 
     if((pers = pop_character(ch)) != 0) {
         if(IS_SET(ch->mob_act, ACT_POLYSELF)) {
