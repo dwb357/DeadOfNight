@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/03/18 03:53:39 $
-*  $Revision: 1.56 $
+*  $Date: 1997/03/29 02:16:29 $
+*  $Revision: 1.57 $
  */
 
 
@@ -41,8 +41,6 @@
 
 #define PLAYER_VERSION		8
 #define TANNED_GEAR_WEAPON      6648
-#define BOWYERY_WEAPON          6657
-#define FLETCHERY_ARROW         6659
 
 static long file_version;
 int player_count = 0;
@@ -1642,8 +1640,8 @@ struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl)
     
   case ITEM_MISSILE:
   case ITEM_FIREWEAPON:
-    if (ObjVnum(obj) == BOWYERY_WEAPON  ||
-        ObjVnum(obj) == FLETCHERY_ARROW) {
+    if (ObjVnum(obj) == OBJ_BOW ||
+        ObjVnum(obj) == OBJ_ARROW) {
       obj->value[0] = tmpl->value[0];
       obj->value[1] = tmpl->value[1];
       obj->value[2] = tmpl->value[2];
