@@ -1,4 +1,39 @@
 #ROOMS
+#7946
+The Kitchen~
+You can't help but smell and want all the sweet cakes,
+pies, jams, candies, cookies, and chocolates. That Lovely
+Lady Lavendar has cooked for quen to eat and enjoy. You
+peek in the pantry's and see all your favorite foods.
+Lavendar see's you and say's. "Oh please go ahead and
+have some." She hands you a plate and some silver wear
+and you sit down to eat.
+~
+0 524872 0
+D0
+~
+~
+0 0 7947
+D1
+~
+~
+0 0 7977
+S
+#7947
+The Garden~
+You walk outside and see a beautiful garden. Here lies's
+Lavendar's favorite part of the house. She takes joy in
+tending to her garden. You see the most beautiful roses
+in your life. There are also some daisy's, tulips, and
+Lily's. You hear a small stream of water that leads to a
+pond, with the most exotic fish you've ever seen.
+~
+0 524872 0
+D2
+~
+~
+0 0 7977
+S
 #7948
 A bedroom~
 This bedroom is rather drab.  An old straw cot lies against the north
@@ -646,27 +681,31 @@ D3
 0 0 7973
 S
 #7977
-2159 Vilas Road~
-This meager home contains few accessories.  There is a small kitchen,
-equiped with a small iron pot-belly stove.  A small window reveals the
-pleasant scene of Vilas Road, and the house across the street.  The
-living area contains only a few wooden chairs, all looking rather old,
-and none too safe.  Beside each chair is a rickety table, which looks as
-though it barely holds itself up.  To the south, an oaken door glows with
-a dim light.  The northern wall has an oak door, which leads to the
-single bedroom of the abode.
- ~
+The Luxurious Livingroom~
+You have entered the House of Lovely Lady Lavendar
+and Sir Quen. You look around and stop right at a
+beautiful picture of Lavendar and Quen on there
+wedding day. You then notice a glamorous fireplace,
+and furniture fit for a king. You can't help but to
+sit down.
+~
 0 524872 0
 D0
 ~
 ~
-3 0 7996
+0 0 7947
+D1
+~
+~
+0 0 7996
 D2
 ~
 ~
 55 7966 7976
-P
-House
+D3
+~
+~
+0 0 7946
 S
 #7978
 2160 Vilas Road~
@@ -956,18 +995,22 @@ P
 House
 S
 #7996
-A bedroom~
-This bedroom is rather drab.  An old straw cot lies against the north
-wall, with a small chest at its foot.  A window above the bed displays
-the rather small backyard.
+The Bedroom~
+You step in the room and automatically see a Huge window
+you look out it and see a beautiful view of the sun set.
+Then you turn and see a elegant bed, dresser, and a
+vanity set with a huge mirror, on it lays lavendar's
+perfume, makeup, and jewelry.
 ~
 0 524872 0
-D2
+D3
 ~
 ~
-3 0 7977
+0 0 7977
 P
-House
+house -50,18 lavendar
+P
+house -50,18 quen
 S
 #7997
 A bedroom~
@@ -1273,7 +1316,7 @@ D 0 7988 2 1
 D 0 7990 2 1
 D 0 7992 2 1
 D 0 7994 2 1
-D 0 7996 2 1
+*D 0 7996 2 1
 D 0 7998 2 1
 D 0 7965 0 1
 D 0 7983 0 1
@@ -1283,7 +1326,7 @@ D 0 7989 0 1
 D 0 7991 0 1
 D 0 7993 0 1
 D 0 7995 0 1
-D 0 7997 0 1
+*D 0 7997 0 1
 D 0 7999 0 1
 *All done, All through
 S
