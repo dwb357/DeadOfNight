@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/30 18:10:13 $
-*  $Revision: 1.111.2.1 $
+*  $Date: 2000/01/14 18:49:48 $
+*  $Revision: 1.112 $
 */
 
 #include "config.h"
@@ -2897,7 +2897,11 @@ int shadow(char_data* targ, char_data *ch,
 int coldcaster(char_data* targ, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    int spell_list[]={SPELL_CHILL_TOUCH, SPELL_FROST_CLOUD, 0};
+    int spell_list[]={
+	SPELL_CHILL_TOUCH,
+	SPELL_FROST_CLOUD,
+	SPELL_ICE_STORM,
+	0};
 
     if(type == occurCombat)
 	return typecaster(targ, SPELL_ICE_STORM, spell_list,
