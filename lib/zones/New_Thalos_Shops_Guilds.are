@@ -1,1957 +1,3 @@
-#MOBILES
-#1694
-guard bodyguard~
-a bodyguard~
-A bodyguard stands here.
-~
-A big, strong, helpful, trustworthy guard.
-~
-0 0 1000 A 0
-10 11 11 10d8+41 1d8+6
-2000 5000
--1 -1 1
-S
-
-~
-F
-
-~
-#1695
-repair guy~
-a repair guy~
-A repair guy stands here.
-~
-You see nothing special...
-~
-1 0 1000 A 1
-20 4 4 320 3d3+12
-4000 55000
--1 -1 1
-P
-RepairGuy
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#1696
-mage guildmaster~
-the retired mage guildmaster~
-The retired mage guildmaster stands here.
-~
-An old man peering through ancient tomes rests here.
-~
-3 8 1000 A 0
-22 2 3 388 3d3+14
-4400 65000
--1 -1 1
-P
-mage_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
-#1697
-cleric guildmaster~
-the retired cleric guildmaster~
-The retired cleric guildmaster stands here.
-~
-An older man wrapped in purple, long-flowing robes meditates here.
-~
-3 0 1000 A 0
-22 2 3 388 3d3+14
-4400 65000
--1 -1 1
-P
-cleric_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
-#1698
-warrior guildmaster~
-the retired warrior guildmaster~
-The retired warrior guildmaster stands here.
-~
-A smaller man dressed in nothing but a tunic stands here waiting to train
-you.
-~
-3 0 1000 A 1
-22 2 3 388 3d3+14
-4400 65000
--1 -1 1
-P
-warrior_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
-#1699
-thief guildmaster~
-the retired thief guildmaster~
-The retired thief guildmaster stands here.
-~
-A small hobbit dressed in black rests in the corner. As you enter he
-grabs a knife and throws it at you.  It sticks in the wall next to your
-left ear.  "We will now begin", is all he says.
-~
-3 0 1000 A 1
-22 2 3 388 3d3+14
--1 4400 65000 3
--1 -1 1
-P
-thief_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
-#1700
-thalos baker~
-the new Thalos baker~
-The baker stands here playing solitaire.
-~
-You see a large man in a white apron covered in flour from head to toe.
-~
-3 0 100 A 1
-25 0 0 500 3d3+15
-5000 80000
--1 -1 4 0 2048 0
-P
-shop_keeper
-P
-citizen
-S
-
-~
-F
-
-~
-#1701
-shopkeeper~
-the new Thalos shopkeeper~
-The shopkeeper stands here.
-~
-You see a half-elf sitting on a stool behind his counter.
-~
-3 0 100 A 1
-25 0 0 500 3d3+15
--1 5000 80000 1
--1 -1 4 0 2048 0
-P
-shop_keeper
-P
-citizen
-S
-
-~
-F
-
-~
-#1702
-ahkeem tailor~
-Ahkeem the tailor~
-Ahkeem the tailor welcomes you to his store.
-~
-This middle-aged man looks over you with disdain and quickly suggests a
-new wardrobe.
-~
-3 0 0 A 1
-25 0 0 500 3d3+15
-5000 80000
--1 -1 4 0 2048 0
-P
-shop_keeper
-P
-citizen
-S
-
-~
-F
-
-~
-#1703
-vera~
-Vera the veggie lady~
-Vera the veggie lady beams as you look over her stand.
-~
-A tall slender elf stands before you smiling broadly.
-~
-3 0 0 A 1
-25 0 0 500 3d3+15
--1 5000 80000 1
--1 -1 5 0 2048 0
-P
-shop_keeper
-P
-citizen
-S
-
-~
-F
-
-~
-#1704
-butch~
-Butch the meat cutter~
-Butch the meat cutter stands here in his bloodied apron.
-~
-This stocky dwarf has a mad glint in his eye as he twirls his clever
-carelessly into the air.
-~
-3 32768 0 A 1
-25 0 0 500 3d3+15
--1 5000 80000 2
--1 -1 4 0 2048 0
-P
-shop_keeper
-P
-citizen
-S
-
-~
-F
-
-~
-#1705
-abdul armorer~
-Abdul the armorer~
-Abdul stands here, waiting to help you.
-~
-Abdul returns your gaze with a steady eye. You quickly glance away under
-his cold stare and place your order.
-~
-3 0 0 A 1
-25 0 0 500 3d3+15
-5000 80000
--1 -1 4 0 2048 0
-P
-shop_keeper
-P
-citizen
-S
-
-~
-F
-
-~
-#1706
-igor weaponsmith~
-Igor the weaponsmith~
-Igor stands here doing... something.
-~
-You see a small dwarf with a large hump on his left shoulder.
-~
-3 32768 0 A 1
-25 0 0 500 3d3+15
--1 5000 80000 2
--1 -1 4 0 2048 0
-P
-shop_keeper
-P
-citizen
-S
-
-~
-F
-
-~
-#1707
-nomad merchant~
-a nomad merchant~
-A nomad merchant looks you over.
-~
-This robust fellow returns your gaze with a smile, but something inside
-tells you not to trust him very far.
-~
-196 0 -100 A 0
-15 8 8 180 2d2+9
-3000 30000
--1 -1 1
-S
-
-~
-F
-
-~
-#1708
-raistlin~
-Raistlin~
-Raistlin the arch magi stands here.
-~
-You see nothing special.
-~
-69 8 200 A 0
-15 8 8 180 2d2+9
-3000 30000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#1709
-man wandering prophet~
-the wandering prophet~
-A small grey-haired man walks around spouting gospel.
-~
-This sad case may have been an evangelist in another lifetime.  He is
-known to stand on corners and accost passers-by with his doomsday
-preaching.
-~
-192 0 0 L 1
-10 12 12 80 2d2+6
-2000 5000
--1 -1 1
-The wandering prophet bellows "REPENT! The world is coming to an end!".
-~
-You hear some preaching nearby.
-~
-S
-The wandering prophet bellows "REPENT! The world is coming to an end!".
-~
-F
-You hear some preaching nearby.
-~
-#1710
-alley cat~
-an alley cat~
-A small harmless feline searches for food.
-~
-You see a small starved cat.
-~
-192 32768 -10 L 1
-1 19 20 1 1d1+1
--1 0 100 13
--1 -1 1
-A cat hisses as you walk near.
-~
-You hear the hissing of a cat nearby.
-~
-S
-A cat hisses as you walk near.
-~
-F
-You hear the hissing of a cat nearby.
-~
-#1711
-vulture~
-a vulture~
-A vulture circles above you.
-~
-As you look up at this bird, you see the only thing it wants is a corpse.
-~
-193 2048 -200 A 0
-2 18 19 4 1d1+2
--1 0 200 10
--1 -1 1
-P
-fido
-S
-
-~
-F
-
-~
-#1712
-sultan~
-the new Thalos Sultan~
-The Sultan rests here on his throne.
-~
-You see a large wealthy man in red robes smiling at you.
-~
-3 0 200 A 2
-30 -4 -4 720 4d4+18
-6000 110000
-5 5 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#1713
-harem girl~
-a harem girl~
-A lovely, veiled harem girl stands here.
-~
-You see a dark skinned beauty, wearing almost transparent silks and 
-light blue veil. Her loyalty to the sultan is unwavering.
-~
-130 0 0 A 0
-5 16 16 20 1d1+3
-1000 500
--1 -1 2
-S
-
-~
-F
-
-~
-#1714
-jailor~
-the new Thalos jailor~
-The Jailor sleeps here, snoring loudly.
-~
-You see a pathetic soul lying here. Some ex-nobleman that has fallen out
-of grace with the Sultan.
-~
-130 0 -100 A 0
-15 8 8 180 2d2+9
-3000 30000
-4 4 1
-S
-
-~
-F
-
-~
-#1715
-eunich~
-a eunich~
-A eunich stands here watching over the girls.
-~
-You see a large man whose only duty is to protect the harem.  He has been
-castrated for the ladies safety.
-~
-35 0 0 A 0
-15 8 8 180 2d2+9
-3000 30000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#1716
-sultans favorite girl nichole~
-Nichole, the sultan's favorite~
-Nichole, the sultan's favorite girl rests on a mound of pillows.
-~
-You see the most beautiful arabian girl that has ever meet your eyes. 
-Too bad she's about to kill you.
-~
-162 0 100 A 0
-15 8 8 180 2d2+9
-3000 30000
-5 5 2
-S
-
-~
-F
-
-~
-#1717
-allah~
-Allah~
-Allah is here.
-~
-You see the all-knowing Allah.
-~
-3 128 1000 L 4
-50 -20 -20 2000 6d6+30
--1 10000 500000 28
--1 -1 1
-Allah says "Praise be to me".
-~
-You hear Allah nearby.
-~
-P
-generic_mage
-S
-Allah says "Praise be to me".
-~
-F
-You hear Allah nearby.
-~
-#1718
-mage guildguard~
-the mage guildguard~
-The guard for the guild of mage's stand here.
-~
-This man looks like a strong mage, I wouldn't mess with him.
-~
-3 8 0 A 1
-20 4 4 320 3d3+12
-4000 55000
--1 -1 1
-P
-blocker guild north mage
-P
-generic_mage
-S
-
-~
-F
-
-~
-#1719
-cleric guildguard~
-the cleric guildguard~
-The guard for the guild of cleric's stands here.
-~
-This man looks like a strong cleric, I wouldn't mess with him.
-~
-3 0 0 A 1
-20 4 4 320 3d3+12
-4000 55000
--1 -1 1
-P
-blocker guild south cleric
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#1720
-warrior guildguard~
-the warrior guildguard~
-The guard for the guild of warrior's stands here.
-~
-The man looks like Conan's cousin, I wouldn't mess with him.
-~
-3 0 0 A 1
-20 4 4 320 3d3+12
-4000 55000
--1 -1 1
-P
-blocker guild south warrior
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#1721
-thief guildguard~
-the thief guildguard~
-The guard for the guild of thieves stands here.
-~
-You see a thief dressed all in black, he quickly stands as you enter and
-steps to bar your way.  You notice his hands resting on two sheaths.
-~
-3 0 -100 A 1
-20 4 4 320 3d3+12
-4000 55000
--1 -1 1
-P
-blocker guild south thief
-P
-generic_thief
-S
-
-~
-F
-
-~
-#1722
-servant boy~
-a servant boy~
-A servant boy is here running errands.
-~
-You see a small boy running around the halls of the palace.
-~
-192 0 0 A 0
-5 16 16 20 1d1+3
-1000 500
--1 -1 1
-S
-
-~
-F
-
-~
-#1723
-sultans guard~
-the sultans guard~
-The guard stands here, protecting the innocent.
-~
-You see a trained fighter, ready to help those in need.
-~
-65 0 1000 A 1
-20 4 4 320 3d3+12
-4000 55000
--1 -1 1
-P
-SultanGuard
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#1724
-mercenary~
-a mercenary~
-A mercenary stands here waiting for a job.
-~
-You see an assassin down on his luck looking to be freelanced out.
-~
-6 0 0 A 0
-15 8 8 180 2d2+9
-3000 30000
--1 -1 1
-S
-
-~
-F
-
-~
-#1725
-shipwright captain~
-the shipwright~
-An old captain rests here carving on a stick.
-~
-You see the shipwright of New Thalos, waiting to make someone a boat.  He
-beams a smile at you through his beard as you walk in.
-~
-3 0 0 A 1
-25 0 0 500 3d3+15
-5000 80000
--1 -1 4 0 2048 0
-P
-shop_keeper
-P
-citizen
-S
-
-~
-F
-
-~
-#1726
-blacksmith~
-the new Thalos blacksmith~
-The blacksmith stands here pumping air into his fire.
-~
-You see a large human, dripping in sweat, standing before you.  He takes
-a break from his sweltering work to bid you welcome.
-~
-3 0 0 A 1
-25 0 0 500 3d3+15
-5000 80000
--1 -1 4 0 2048 0
-P
-shop_keeper
-P
-citizen
-S
-
-~
-F
-
-~
-#1727
-horse~
-a horse~
-A horse stands here.
-~
-You see one of the fine arabian beasts known about the land.
-~
-2097282 0 0 A 0
-10 11 11 10d8+41 1d8+6
--1 0 5000 14
--1 -1 1
-S
-
-~
-F
-
-~
-#1728
-cryohydra~
-the cryohydra~
-The cryohydra stands here.
-~
-A grey-brown reptilian creature with amber eyes stands before you.
-~
-96 32768 0 A 1
-20 4 4 320 3d3+12
--1 20000 55000 24
--1 -1 1
-P
-BreathWeapon
-S
-
-~
-F
-
-~
-#1729
-giant minotaur lizard~
-the minotaur lizard~
-The minotaur lizard stands here.
-~
-A huge lizard like reptile with horns like a minotaur.
-~
-96 0 0 A 0
-15 8 8 180 2d2+9
--1 0 30000 8
--1 -1 1
-S
-
-~
-F
-
-~
-#1730
-dog death~
-the death dog~
-The death dog stands here.
-~
-A large two-headed hound barks at you viciously.
-~
-96 0 0 A 0
-15 8 8 180 2d2+9
--1 0 30000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#1731
-lion spotted~
-the spotted lion~
-The spotted lion stands here.
-~
-A large fierce dapple skinned lion glares at you.
-~
-96 0 0 A 0
-15 8 8 180 2d2+9
--1 0 30000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#1732
-behir~
-the behir~
-A behir slithers on the ground.
-~
-You see a large snake like reptile with more than a dozen legs.
-~
-34 0 -300 A 0
-15 8 8 180 2d2+9
--1 0 30000 8
--1 -1 1
-S
-
-~
-F
-
-~
-#1733
-chimera~
-the chimera~
-A creature with three heads: lion, goat, and dragon stands here.
-~
-The chimera is still a mystery, better left unexplored.  This creature
-has the hindquarters of a goat, the forepaws of a lion and the body of a
-red dragon.
-~
-34 32768 -500 A 1
-20 4 4 320 3d3+12
--1 4000 55000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#1734
-couatl~
-the couatl~
-A couatl hovers here.
-~
-A beautiful creature with the body of a serpent and feathered wings the
-color of the rainbow.
-~
-34 2048 300 A 0
-15 8 8 180 2d2+9
--1 0 30000 8
--1 -1 1
-S
-
-~
-F
-
-~
-#1735
-giant hornet~
-the giant hornet~
-The giant hornet hovers here.
-~
-The giant hornet hits you very hard! That REALLY hurt! You wish you
-wounds would stop BLEEDING so much!
-~
-96 0 0 A 0
-10 12 12 80 2d2+6
--1 0 5000 9
--1 -1 1
-S
-
-~
-F
-
-~
-#1736
-pegasus~
-the pegasus~
-The pegasus stands here, flexing its wings.
-~
-A magnificent winged steed, this horse looks much like the arabian
-thoroughbreds you've seen in the stables.
-~
-2 2048 1000 A 0
-10 12 12 80 2d2+6
--1 0 5000 14
--1 -1 2
-S
-
-~
-F
-
-~
-#1737
-elvira~
-Elvira~
-Elvira stands here mixing a love potion.
-~
-You see a very healthy female dressed in black, with long flowing hair to
-match her outfit.
-~
-3 0 0 A 1
-25 0 0 500 3d3+15
-5000 80000
--1 -1 5 0 2048 0
-P
-shop_keeper
-P
-generic_mage
-S
-
-~
-F
-
-~
-#1738
-braheem~
-Braheem~
-Braheem stands here talking to the walls.
-~
-You see a powerful but slightly insane mage.
-~
-3 0 0 A 1
-20 4 4 320 3d3+12
-4000 55000
--1 -1 4 0 2048 0
-P
-shop_keeper
-P
-generic_mage
-S
-
-~
-F
-
-~
-#1739
-high priest~
-the high priest~
-The high priest rests here meditating, well he WAS meditating.
-~
-He does NOT look real happy that you have disturbed him.
-~
-35 0 1000 A 1
-20 4 4 320 3d3+12
-4000 55000
--1 -1 1
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#1740
-patch bartender~
-Patch the bartender~
-A large half-orc with a patch over one eye pours beer behind the counter.
-~
-You see a really big guy here who seems to have lost an eye in one manner
-or another.
-~
-3 0 -500 A 1
-25 0 0 500 3d3+15
-5000 80000
--1 -1 4 0 2048 0
-P
-shop_keeper
-P
-citizen
-S
-
-~
-F
-
-~
-#1741
-stitch~
-Stitch, the leather dude.~
-Stitch, the leather dude reclines in his chair.
-~
-You see a small hobbit with his feet kicked up on his desk waiting for
-some sucker, um, customer to walk in his store.
-~
-3 0 -500 A 1
-25 0 0 500 3d3+15
-5000 80000
--1 -1 4 0 2048 0
-P
-shop_keeper
-P
-citizen
-S
-
-~
-F
-
-~
-#1742
-gardener~
-the gardener~
-A small elf stands here tending the garden.
-~
-A young elf stands here in dirt covered overalls. He seems to be weeding
-his garden.
-~
-3 0 0 A 0
-15 8 8 180 2d2+9
--1 3000 30000 1
--1 -1 1
-P
-generic_druid
-S
-
-~
-F
-
-~
-#1743
-nightmare demon horse~
-the nightmare~
-A large horse, black as night, stands here.
-~
-You see the largest horse you have ever seen before. Standing 10' at the
-shoulder he breathes flame from his nostrils and leaps to protect his
-love.
-~
-34 1048576 1000 A 1
-20 4 4 320 3d3+12
--1 0 55000 14
--1 -1 1
-S
-
-~
-F
-
-~
-#1744
-wolverine~
-the wolverine~
-A large wolf like creature leaps out from the darkness.
-~
-You see a half wolf - half human beast wearing a glove with long thin
-blades on it.
-~
-34 0 0 A 0
-15 8 8 180 2d2+9
--1 3000 30000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#1745
-mimic painting~
-the mimic~
-You see an incredibly life-like painting of the Sultan's mother.
-~
-Boy is she ugly.
-~
-2 0 0 A 0
-10 12 12 80 2d2+6
--1 2000 5000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#1746
-mayor~
-the new Thalos mayor~
-The Mayor of New Thalos stands here.
-~
-You see a chubby hobbit dressed in his best suit.
-~
-65 0 1000 A 1
-20 4 4 320 3d3+12
--1 4000 55000 3
--1 -1 1
-P
-NewThalosMayor
-S
-
-~
-F
-
-~
-#1747
-chef~
-the chef~
-The chef stands here making dinner.
-~
-You see a very large human who seems to taste everything he makes.
-~
-2 0 400 A 1
-20 4 4 320 3d3+12
-4000 55000
--1 -1 1
-S
-
-~
-F
-
-~
-#1748
-ixitxachitl~
-the Ixitxachitl~
-A very large ray with a wicked looking tail swims here.
-~
-You see a large ray with sharp fangs and a barbed tail.
-~
-34 65536 -500 A 1
-25 0 0 500 3d3+15
--1 0 80000 11
--1 -1 1
-S
-
-~
-F
-
-~
-#1749
-flaming efreet~
-an efreet~
-A huge flaming figure stands here, with a glint of evil in his eyes.
-~
-The creature is formed entirely of flames. The creature gives off an
-intense heat.
-~
-32806 167772160 -1000 A 2
-30 -9 -9 30d8+588 3d8+17
--1 5000 80000 26
--1 -1 4 1048576 1 16
-P
-firecaster
-S
-
-~
-F
-
-~
-#OBJECTS
-#1694
-berry fruit travel astral food~
-a travel berry~
-A strangely glowing piece of fruit lies here.
-~
-~
-19 33554432 1 0
-24 0 0 0
-1 2000 200000
-P
-astral_berry
-L
-30
-#1695
-bread~
-a load of bread~
-A loaf of bread has been left here.
-~
-~
-19 0 1 0
-12 0 0 0
-1 10 5
-#1696
-bag~
-a bag~
-A small bag.
-~
-~
-15 0 16385 0
-50 0 0 0
-2 2 1
-L
-1
-#1697
-raft~
-a raft~
-A raft has been left here.
-~
-~
-22 0 1 0
-0 0 0 0
-100 400 50
-L
-1
-#1698
-canoe~
-a canoe~
-A canoe has been left here.
-~
-~
-22 0 1 0
-0 0 0 0
-32 1000 125
-L
-1
-#1700
-water cup~
-a cup~
-A cup has been set here.
-~
-~
-17 0 1 0
-16 16 0 0
-1 2 1
-#1701
-city key~
-the key to the City of New Thalos~
-The heavy city key lies here in the dust
-~
-~
-18 0 13685 0
-1 0 0 0
-5 100 -1
-#1702
-morning star morningstar~
-a morningstar~
-A small spiked metal ball connected to a rod by links of chain lies
-here.
-~
-~
-5 0 8193 73
-0 2 6 6
-5 200 50
-L
-10
-#1703
-awl pike awl-pike~
-an awl-pike~
-An awl pike lies here.
-~
-~
-5 0 8193 107
-0 1 12 1
-3 500 100
-L
-10
-#1704
-bardiche~
-a bardiche~
-A bardiche lies here.
-~
-~
-5 0 8193 107
-0 2 6 1
-4 600 110
-L
-10
-#1705
-bec corbin~
-a bec de corbine~
-A bec de corbine lies here.
-~
-~
-5 0 8193 73
-0 1 8 1
-3 160 50
-L
-10
-#1706
-bill guisarme~
-a bill-guisarme~
-A bill-guisarme lies here.
-~
-~
-5 0 8193 73
-0 1 10 1
-3 140 50
-L
-10
-#1707
-fauchard~
-a fauchard~
-A fauchard lies here.
-~
-~
-5 0 8193 73
-0 1 8 1
-3 100 20
-L
-10
-#1708
-glaive~
-a glaive~
-A glaive lies here.
-~
-~
-5 0 8193 73
-0 1 10 5
-3 120 20
-L
-10
-#1709
-guisarme~
-a guisarme~
-A guisarme lies here.
-~
-~
-5 0 8193 73
-0 2 4 4
-4 100 20
-L
-10
-#1710
-sickle~
-a sickle~
-A sickle lies here.
-~
-~
-5 0 8193 351
-0 1 4 3
-1 50 10
-L
-10
-#1711
-bastard two sword~
-a two-handed bastard sword~
-A two handed bastard sword lies here.
-~
-~
-5 536870912 8193 107
-0 2 8 0
-18 1000 400
-L
-10
-#1712
-scimitar~
-a scimitar~
-a scimitar lies here.
-~
-~
-5 0 8193 107
-0 1 9 3
-10 500 150
-L
-10
-#1713
-rapier~
-a rapier~
-A rapier lies here.
-~
-~
-5 0 8193 34
-0 2 7 3
-10 1000 300
-L
-10
-#1714
-banded mail~
-a suit of banded mail~
-A suit of banded mail lies here.
-~
-~
-9 0 9 73
-8 8 0 0
-25 4000 800
-L
-10
-#1715
-brigandine~
-a suit of brigandine~
-A suit of brigandine lies here.
-~
-~
-9 0 9 73
-7 7 0 0
-20 2400 420
-L
-10
-#1716
-field plate~
-a suit of field plate~
-A suit of field plate lies here.
-~
-~
-9 0 9 73
-12 12 0 0
-28 8000 1000
-L
-10
-#1717
-ringmail ring mail~
-a suit of ringmail~
-A suit of ringmail lies here.
-~
-~
-9 0 9 65
-5 5 0 0
-6 200 100
-A
-34 -20
-A
-35 -20
-L
-10
-#1718
-splintmail splint mail~
-a suit of splintmail~
-A suit of splintmail armor lies here.
-~
-~
-9 0 9 65
-4 4 0 0
-5 400 100
-A
-34 -10
-A
-35 -10
-L
-10
-#1719
-wooden shield~
-a wooden shield~
-A wooden shield lies here
-~
-~
-9 0 513 0
-1 1 0 0
-1 10 1
-L
-10
-#1720
-splinted shield~
-a splinted shield~
-A splinted shield lies here.
-~
-~
-9 0 513 0
-10 10 0 0
-8 75 17
-L
-10
-#1721
-buckler shield~
-a buckler~
-A buckler lies here.
-~
-~
-9 0 513 0
-10 10 0 0
-6 1000 500
-A
-17 -10
-L
-1
-#1722
-jacket leather~
-a leather jacket~
-A leather jacket lies here.
-~
-~
-9 0 9 0
-2 2 0 0
-6 30 5
-L
-1
-#1723
-sleeves leather~
-a pair of leather sleeves~
-A pair of leather sleeves lies here.
-~
-~
-9 0 257 0
-1 1 0 0
-2 5 1
-L
-1
-#1724
-cap leather~
-a leather cap~
-A leather cap lies here
-~
-~
-9 0 17 0
-1 1 0 0
-2 5 1
-L
-1
-#1725
-leather pants~
-a pair of leather pants~
-A pair of leather pants lies here.
-~
-~
-9 0 33 0
-1 1 0 0
-2 5 1
-L
-1
-#1726
-leather gloves~
-a pair of leather gloves~
-A pair of leather gloves lies here.
-~
-~
-9 0 129 0
-1 1 0 0
-2 5 1
-L
-1
-#1727
-padded leather boots~
-a pair of padded leather boots~
-A pair of padded leather boots lies here.
-~
-~
-9 0 65 0
-12 12 0 0
-2 10 2
-L
-1
-#1728
-studded leather jacket~
-a studded leather jacket~
-A studded leather jacket lies here.
-~
-~
-9 0 9 65
-3 3 0 0
-10 150 20
-L
-1
-#1729
-studded leather sleeves~
-a pair of studded leather sleeves~
-A pair of studded leather sleeves lies here.
-~
-~
-9 0 257 65
-4 4 0 0
-3 50 8
-L
-1
-#1730
-studded leather pants~
-a pair of studded leather pants~
-A pair of studded leather pants lies here.
-~
-~
-9 0 33 65
-4 4 0 0
-3 50 8
-L
-1
-#1731
-studded leather gloves~
-a pair of studded leather gloves~
-A pair of studded leather gloves lies here.
-~
-~
-9 0 129 65
-4 4 0 0
-3 50 8
-L
-1
-#1732
-leather shield~
-a leather shield~
-A leather shield lies here.
-~
-~
-9 0 513 0
-6 6 0 0
-3 50 10
-L
-1
-#1733
-sack~
-a sack~
-A sack lies here
-~
-~
-15 0 16385 0
-50 0 0 0
-1 20 2
-L
-1
-#1734
-oil lamp oillamp~
-an oil lamp~
-An oil lamp lies here
-~
-~
-1 0 65537 0
-0 0 48 0
-1 100 2
-L
-1
-#1735
-backpack back pack~
-a backpack~
-A backpack lies here
-~
-~
-15 0 131073 0
-75 1 -1 0
-8 2 1
-L
-1
-#1736
-basket~
-a basket~
-A basket lies here.
-~
-~
-15 0 1 0
-50 0 0 0
-4 250 50
-L
-1
-#1737
-belt pouch~
-a belt pouch~
-A belt pouch lies here
-~
-~
-15 0 2049 0
-25 0 0 0
-3 300 20
-L
-1
-#1738
-candle~
-a candle~
-A candle lies here
-~
-~
-1 0 81921 0
-0 0 50 0
-1 35 10
-L
-1
-#1739
-cheese~
-a hunk of cheese~
-A hunk of cheese lies here.
-~
-~
-19 0 1 0
-5 0 0 0
-1 5 1
-L
-1
-#1740
-bread~
-a bread~
-A bread lies here.
-~
-~
-19 0 1 0
-3 0 0 0
-1 3 1
-L
-1
-#1741
-dry rations~
-some dry rations~
-Some dry rations lie here.
-~
-~
-19 0 1 0
-20 0 0 0
-2 20 3
-L
-1
-#1742
-iron rations~
-some iron rations~
-A tin of iron rations lies here.
-~
-~
-19 0 1 0
-25 0 0 0
-3 25 5
-L
-1
-#1743
-nuts~
-some nuts~
-Some nuts lies scatterd on the ground.
-~
-~
-19 0 1 0
-1 0 0 0
-1 1 1
-L
-1
-#1744
-belt~
-a belt~
-A nicely made belt lies here.
-~
-~
-11 0 2049 0
-0 0 0 0
-2 2 1
-L
-1
-#1745
-hiking boots~
-a pair of hiking boots~
-A nicely made pair of boots lies here.
-~
-~
-11 0 65 0
-0 0 0 0
-3 3 1
-L
-1
-#1746
-carrot~
-a carrot~
-a carrot lies here.
-~
-~
-19 0 1 0
-3 0 0 0
-1 4 1
-L
-1
-#1747
-tomato~
-a tomatoe~
-a tomato lies here.
-~
-~
-19 0 1 0
-2 0 0 0
-1 8 1
-L
-1
-#1748
-fig~
-a fig~
-a fig lies here.
-~
-~
-19 0 1 0
-1 0 0 0
-1 2 1
-L
-1
-#1749
-dates~
-some dates~
-a bunch of dates lies here.
-~
-~
-19 0 1 0
-2 0 0 0
-1 4 1
-L
-1
-#1750
-leg lamb~
-a leg of lamb~
-a leg of lamb lies here.
-~
-~
-19 0 1 0
-10 0 0 0
-2 10 2
-L
-1
-#1751
-side beef~
-a side of beef~
-a side of beef lies here.
-~
-~
-19 0 1 0
-15 0 0 0
-5 20 5
-L
-1
-#1752
-whole chicken~
-a whole chicken~
-a whole skinned chicken lies here.
-~
-~
-19 0 1 0
-12 0 0 0
-3 12 3
-L
-1
-#1753
-potion heal glowing blue~
-a glowing blue potion~
-A glowing blue potion lies here.
-~
-~
-10 65 16385 0
-12 28 -1 -1
-1 8000 950
-L
-20
-#1754
-potion refresh deep green~
-a deep-green potion~
-a deep-green potion lies here.
-~
-~
-10 64 16385 0
-10 85 -1 -1
-1 5000 950
-L
-20
-#1755
-potion waterbreath dark blue~
-a dark blue potion~
-A dark blue potion lies here.
-~
-~
-10 0 16385 0
-10 68 -1 -1
-1 4000 950
-L
-20
-#1756
-beer bottle scorpion flaming~
-a flaming scorpion~
-A bottle of strong beer lies here.
-~
-~
-17 0 1 0
-5 5 1 0
-1 10 1
-L
-5
-#1757
-barrel beer~
-a barrel of beer~
-A barrel of beer lies here.
-~
-~
-17 0 1 0
-10 10 1 0
-5 50 5
-L
-5
-#1758
-whiskey shot~
-a shot of whiskey~
-A shot of strong liquor lies here.
-~
-~
-17 0 1 0
-1 1 5 0
-1 5 1
-L
-5
-#1759
-scroll recall~
-a scroll of recall~
-A scroll of recall lies here.
-~
-~
-2 64 16385 0
-12 42 -1 -1
-1 3200 1600
-L
-1
-#1760
-wand call lightning~
-a grey-silver wand~
-A grey-silver wand lies here.
-~
-~
-3 1 16385 477
-15 10 10 6
-1 16000 20000
-L
-20
-#1761
-wand detect invis~
-a wand of glinting yellow~
-A wand of glinting yellow lies here.
-~
-~
-3 64 16385 0
-1 15 15 1
-1 5000 1500
-L
-10
-#1762
-wand knock~
-a wand of oak~
-A wand of oak lies here.
-~
-~
-3 64 16385 0
-5 10 10 61
-1 5000 1500
-L
-10
-#1763
-wand faerie fire~
-a pink wand~
-A pink wand lies here
-~
-~
-3 64 16385 0
-3 10 10 96
-1 5000 1500
-L
-10
-#1764
-meat cleaver~
-a meat cleaver~
-A meat cleaver lies here.
-~
-~
-5 0 8193 1610612736
-0 1 5 0
-5 100 10
-#1765
-horse shoe~
-a horse shoe~
-a horse shoe lies here.
-~
-~
-9 66 16389 0
-1 1 0 0
-2 500 200
-L
-1
-#1766
-saddle~
-a saddle~
-a saddle lies here.
-~
-~
-12 0 1 0
-0 0 0 0
-4 300 50
-L
-1
-#1767
-crop riding~
-a riding crop~
-a riding crop lies here.
-~
-~
-5 0 8193 0
-0 1 4 2
-1 50 10
-L
-1
-#1768
-key~
-the jail key~
-the key to the jail lies here.
-~
-~
-18 0 16385 0
-2 0 0 0
-1 1 -1
-#1769
-daemon claw~
-the Daemon Claw~
-A glove with blades mounted on it lies here
-~
-~
-5 33554434 8193 2684354560
-0 3 10 8
-2 30000 50000
-A
-9 33
-A
-18 -4
-#1770
-sceptre iron~
-an iron sceptre~
-An iron sceptre lies on the ground.
-~
-~
-1 64 81921 0
-0 0 -1 0
-10 500 150
-#1771
-sesame seed~
-a sesame seed~
-a sesame seed lies here.~
-~
-18 0 1 0
-0 0 0 0
-1 10 -1
 #ROOMS
 #1812
 Cleric's Sanctum~
@@ -4863,180 +2909,2223 @@ D0
 ~
 0 0 10250
 S
-#LAYOUT
-1812 1 800 3200 850 3250
-1813 1 100 3300 150 3350
-1814 1 100 3500 150 3550
-1815 1 1350 2500 1400 2550
-1816 1 1350 2500 1400 2550
-1817 1 300 3300 350 3350
-1818 1 300 3500 350 3550
-1819 1 300 3700 350 3750
-1820 1 1350 2500 1400 2550
-1821 1 500 3300 550 3350
-1822 1 500 3500 550 3550
-1823 1 1350 2500 1400 2550
-1824 1 1350 2500 1400 2550
-1825 1 1550 2500 1600 2550
-1826 1 1350 2500 1400 2550
-1827 1 1350 2700 1400 2750
-1828 1 700 3300 750 3350
-1829 1 700 3500 750 3550
-1830 1 1350 2500 1400 2550
-1831 1 1350 2500 1400 2550
-1832 1 1350 2500 1400 2550
-1833 1 1550 2500 1600 2550
-1834 1 1550 2700 1600 2750
-1835 1 1350 2500 1400 2550
-1836 1 1350 2500 1400 2550
-1837 1 1350 2500 1400 2550
-1838 1 1350 2500 1400 2550
-1839 1 1350 2500 1400 2550
-1840 1 1350 2500 1400 2550
-1841 1 1350 2700 1400 2750
-1842 1 1550 2500 1600 2550
-1843 1 1550 2700 1600 2750
-1844 1 1350 2500 1400 2550
-1845 1 1350 2500 1400 2550
-1846 1 1350 2500 1400 2550
-1847 1 1350 2500 1400 2550
-1848 1 1550 2700 1600 2750
-1849 1 1350 2500 1400 2550
-1850 1 1350 2700 1400 2750
-1851 1 1350 2500 1400 2550
-1852 1 1350 2700 1400 2750
-1853 1 1350 2500 1400 2550
-1854 1 1350 2500 1400 2550
-1855 1 1650 2600 1700 2650
-1856 1 1350 2500 1400 2550
-1857 1 1250 2600 1300 2650
-1858 1 1350 2700 1400 2750
-1859 1 1350 2500 1400 2550
-1860 1 1350 2500 1400 2550
-1861 1 1350 2500 1400 2550
-1862 1 1350 2500 1400 2550
-1863 1 1350 2500 1400 2550
-1864 1 1350 2500 1400 2550
-1865 1 1350 2500 1400 2550
-1866 1 1550 2500 1600 2550
-1867 1 1350 2700 1400 2750
-1868 1 1350 2500 1400 2550
-1869 1 1150 2500 1200 2550
-1870 1 1750 2300 1800 2350
-1871 1 1350 2500 1400 2550
-1872 1 1550 2300 1600 2350
-1873 1 1350 2500 1400 2550
-1874 1 1150 2300 1200 2350
-1875 1 950 2300 1000 2350
-1876 1 1350 2500 1400 2550
-1877 1 1350 2500 1400 2550
-1878 1 1550 2500 1600 2550
-1879 1 1550 2500 1600 2550
-1880 1 1750 2100 1800 2150
-1881 1 1550 2100 1600 2150
-1882 1 1350 2100 1400 2150
-1883 1 1150 2100 1200 2150
-1884 1 950 2100 1000 2150
-1885 1 1750 1900 1800 1950
-1886 1 1550 1900 1600 1950
-1887 1 1350 1900 1400 1950
-1888 1 1150 1900 1200 1950
-1889 1 950 1900 1000 1950
-1890 1 1750 1700 1800 1750
-1891 1 1550 1700 1600 1750
-1892 1 1350 1700 1400 1750
-1893 1 1150 1700 1200 1750
-1894 1 950 1700 1000 1750
-1895 1 1750 1500 1800 1550
-1896 1 1550 1500 1600 1550
-1897 1 1350 1500 1400 1550
-1898 1 1150 1500 1200 1550
-1899 1 950 1500 1000 1550
-1900 1 1050 2000 1100 2050
-1901 1 1050 2200 1100 2250
-1902 1 1050 2400 1100 2450
-1903 1 1050 2600 1100 2650
-1904 1 1050 2800 1100 2850
-1905 1 1050 3000 1100 3050
-1906 1 850 2200 900 2250
-1907 1 850 2400 900 2450
-1908 1 850 2600 900 2650
-1909 1 850 2800 900 2850
-1910 1 1250 2200 1300 2250
-1911 1 1250 2400 1300 2450
-1912 1 1250 2600 1300 2650
-1913 1 1250 2800 1300 2850
-1914 1 1350 2300 1400 2350
-1928 1 1550 2500 1600 2550
-1929 1 2750 2700 2800 2750
-1930 1 2750 2900 2800 2950
-1931 1 2750 3100 2800 3150
-1932 1 2750 4500 2800 4550
-1933 1 1750 2700 1800 2750
-1934 1 1750 2900 1800 2950
-1935 1 1750 3100 1800 3150
-1943 1 1750 2500 1800 2550
-1944 1 1950 2500 2000 2550
-1945 1 2150 2500 2200 2550
-1946 1 2350 2500 2400 2550
-1947 1 2550 2500 2600 2550
-1948 1 2750 2500 2800 2550
-1949 1 2950 2500 3000 2550
-1950 1 3150 2500 3200 2550
-1951 1 3350 2500 3400 2550
-1952 1 3550 2500 3600 2550
-1953 1 2750 3300 2800 3350
-1954 1 2750 3500 2800 3550
-1955 1 2750 3700 2800 3750
-1956 1 2750 3900 2800 3950
-1957 1 2750 4100 2800 4150
-1958 1 2750 4300 2800 4350
-1959 1 1450 2400 1500 2450
-1960 1 2750 2100 2800 2150
-1961 1 2750 2300 2800 2350
-1962 1 2750 2300 2800 2350
-1963 1 2550 2300 2600 2350
-1964 1 2550 2300 2600 2350
-1965 1 2950 2300 3000 2350
-1966 1 2750 2100 2800 2150
-1967 1 2750 2300 2800 2350
-1968 1 2950 2300 3000 2350
-1969 1 2550 2100 2600 2150
-1970 1 2550 1900 2600 1950
-1971 1 2550 1700 2600 1750
-1972 1 2550 1500 2600 1550
-1973 1 2550 1300 2600 1350
-1974 1 2550 1100 2600 1150
-1975 1 2750 1100 2800 1150
-1976 1 2750 900 2800 950
-1977 1 2750 700 2800 750
-1978 1 2750 500 2800 550
-1979 1 2750 300 2800 350
-1980 1 2750 100 2800 150
-1981 1 2150 2500 2200 2550
-1982 1 2150 2300 2200 2350
-1983 1 2150 2100 2200 2150
-1984 1 2150 1900 2200 1950
-1990 1 1150 2500 1200 2550
-1991 1 950 2500 1000 2550
-1992 1 750 2500 800 2550
-1993 1 1750 3300 1800 3350
-1994 1 1750 3500 1800 3550
-1995 1 1750 3700 1800 3750
-1996 1 1550 3700 1600 3750
-1997 1 1150 3700 1200 3750
-1998 1 1350 3900 1400 3950
-1999 1 1350 2700 1400 2750
-2000 1 1350 2900 1400 2950
-2001 1 1350 3100 1400 3150
-2002 1 1350 3300 1400 3350
-2003 1 1350 3500 1400 3550
-2004 1 1350 3700 1400 3750
-2005 1 1550 3900 1600 3950
-2006 1 1150 3900 1200 3950
-2007 1 1450 3800 1500 3850
-2008 1 1450 3600 1500 3650
+#MOBILES
+#1694
+guard bodyguard~
+a bodyguard~
+A bodyguard stands here.
 ~
+A big, strong, helpful, trustworthy guard.
+~
+0 0 1000 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 1
+S
+
+~
+F
+
+~
+#1695
+repair guy~
+a repair guy~
+A repair guy stands here.
+~
+You see nothing special...
+~
+1 0 1000 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+RepairGuy
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1696
+mage guildmaster~
+the retired mage guildmaster~
+The retired mage guildmaster stands here.
+~
+An old man peering through ancient tomes rests here.
+~
+3 8 1000 A 0
+22 2 3 388 3d3+14
+4400 65000
+-1 -1 1
+P
+mage_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1697
+cleric guildmaster~
+the retired cleric guildmaster~
+The retired cleric guildmaster stands here.
+~
+An older man wrapped in purple, long-flowing robes meditates here.
+~
+3 0 1000 A 0
+22 2 3 388 3d3+14
+4400 65000
+-1 -1 1
+P
+cleric_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1698
+warrior guildmaster~
+the retired warrior guildmaster~
+The retired warrior guildmaster stands here.
+~
+A smaller man dressed in nothing but a tunic stands here waiting to train
+you.
+~
+3 0 1000 A 1
+22 2 3 388 3d3+14
+4400 65000
+-1 -1 1
+P
+warrior_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1699
+thief guildmaster~
+the retired thief guildmaster~
+The retired thief guildmaster stands here.
+~
+A small hobbit dressed in black rests in the corner. As you enter he
+grabs a knife and throws it at you.  It sticks in the wall next to your
+left ear.  "We will now begin", is all he says.
+~
+3 0 1000 A 1
+22 2 3 388 3d3+14
+-1 4400 65000 3
+-1 -1 1
+P
+thief_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#1700
+thalos baker~
+the new Thalos baker~
+The baker stands here playing solitaire.
+~
+You see a large man in a white apron covered in flour from head to toe.
+~
+3 0 100 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 4 0 2048 0
+P
+shop_keeper
+P
+citizen
+S
+
+~
+F
+
+~
+#1701
+shopkeeper~
+the new Thalos shopkeeper~
+The shopkeeper stands here.
+~
+You see a half-elf sitting on a stool behind his counter.
+~
+3 0 100 A 1
+25 0 0 500 3d3+15
+-1 5000 80000 1
+-1 -1 4 0 2048 0
+P
+shop_keeper
+P
+citizen
+S
+
+~
+F
+
+~
+#1702
+ahkeem tailor~
+Ahkeem the tailor~
+Ahkeem the tailor welcomes you to his store.
+~
+This middle-aged man looks over you with disdain and quickly suggests a
+new wardrobe.
+~
+3 0 0 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 4 0 2048 0
+P
+shop_keeper
+P
+citizen
+S
+
+~
+F
+
+~
+#1703
+vera~
+Vera the veggie lady~
+Vera the veggie lady beams as you look over her stand.
+~
+A tall slender elf stands before you smiling broadly.
+~
+3 0 0 A 1
+25 0 0 500 3d3+15
+-1 5000 80000 1
+-1 -1 5 0 2048 0
+P
+shop_keeper
+P
+citizen
+S
+
+~
+F
+
+~
+#1704
+butch~
+Butch the meat cutter~
+Butch the meat cutter stands here in his bloodied apron.
+~
+This stocky dwarf has a mad glint in his eye as he twirls his clever
+carelessly into the air.
+~
+3 32768 0 A 1
+25 0 0 500 3d3+15
+-1 5000 80000 2
+-1 -1 4 0 2048 0
+P
+shop_keeper
+P
+citizen
+S
+
+~
+F
+
+~
+#1705
+abdul armorer~
+Abdul the armorer~
+Abdul stands here, waiting to help you.
+~
+Abdul returns your gaze with a steady eye. You quickly glance away under
+his cold stare and place your order.
+~
+3 0 0 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 4 0 2048 0
+P
+shop_keeper
+P
+citizen
+S
+
+~
+F
+
+~
+#1706
+igor weaponsmith~
+Igor the weaponsmith~
+Igor stands here doing... something.
+~
+You see a small dwarf with a large hump on his left shoulder.
+~
+3 32768 0 A 1
+25 0 0 500 3d3+15
+-1 5000 80000 2
+-1 -1 4 0 2048 0
+P
+shop_keeper
+P
+citizen
+S
+
+~
+F
+
+~
+#1707
+nomad merchant~
+a nomad merchant~
+A nomad merchant looks you over.
+~
+This robust fellow returns your gaze with a smile, but something inside
+tells you not to trust him very far.
+~
+196 0 -100 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#1708
+raistlin~
+Raistlin~
+Raistlin the arch magi stands here.
+~
+You see nothing special.
+~
+69 8 200 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#1709
+man wandering prophet~
+the wandering prophet~
+A small grey-haired man walks around spouting gospel.
+~
+This sad case may have been an evangelist in another lifetime.  He is
+known to stand on corners and accost passers-by with his doomsday
+preaching.
+~
+192 0 0 L 1
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+The wandering prophet bellows "REPENT! The world is coming to an end!".
+~
+You hear some preaching nearby.
+~
+S
+The wandering prophet bellows "REPENT! The world is coming to an end!".
+~
+F
+You hear some preaching nearby.
+~
+#1710
+alley cat~
+an alley cat~
+A small harmless feline searches for food.
+~
+You see a small starved cat.
+~
+192 32768 -10 L 1
+1 19 20 1 1d1+1
+-1 0 100 13
+-1 -1 1
+A cat hisses as you walk near.
+~
+You hear the hissing of a cat nearby.
+~
+S
+A cat hisses as you walk near.
+~
+F
+You hear the hissing of a cat nearby.
+~
+#1711
+vulture~
+a vulture~
+A vulture circles above you.
+~
+As you look up at this bird, you see the only thing it wants is a corpse.
+~
+193 2048 -200 A 0
+2 18 19 4 1d1+2
+-1 0 200 10
+-1 -1 1
+P
+fido
+S
+
+~
+F
+
+~
+#1712
+sultan~
+the new Thalos Sultan~
+The Sultan rests here on his throne.
+~
+You see a large wealthy man in red robes smiling at you.
+~
+3 0 200 A 2
+30 -4 -4 720 4d4+18
+6000 110000
+5 5 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1713
+harem girl~
+a harem girl~
+A lovely, veiled harem girl stands here.
+~
+You see a dark skinned beauty, wearing almost transparent silks and 
+light blue veil. Her loyalty to the sultan is unwavering.
+~
+130 0 0 A 0
+5 16 16 20 1d1+3
+1000 500
+-1 -1 2
+S
+
+~
+F
+
+~
+#1714
+jailor~
+the new Thalos jailor~
+The Jailor sleeps here, snoring loudly.
+~
+You see a pathetic soul lying here. Some ex-nobleman that has fallen out
+of grace with the Sultan.
+~
+130 0 -100 A 0
+15 8 8 180 2d2+9
+3000 30000
+4 4 1
+S
+
+~
+F
+
+~
+#1715
+eunich~
+a eunich~
+A eunich stands here watching over the girls.
+~
+You see a large man whose only duty is to protect the harem.  He has been
+castrated for the ladies safety.
+~
+35 0 0 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1716
+sultans favorite girl nichole~
+Nichole, the sultan's favorite~
+Nichole, the sultan's favorite girl rests on a mound of pillows.
+~
+You see the most beautiful arabian girl that has ever meet your eyes. 
+Too bad she's about to kill you.
+~
+162 0 100 A 0
+15 8 8 180 2d2+9
+3000 30000
+5 5 2
+S
+
+~
+F
+
+~
+#1717
+allah~
+Allah~
+Allah is here.
+~
+You see the all-knowing Allah.
+~
+3 128 1000 L 4
+50 -20 -20 2000 6d6+30
+-1 10000 500000 28
+-1 -1 1
+Allah says "Praise be to me".
+~
+You hear Allah nearby.
+~
+P
+generic_mage
+S
+Allah says "Praise be to me".
+~
+F
+You hear Allah nearby.
+~
+#1718
+mage guildguard~
+the mage guildguard~
+The guard for the guild of mage's stand here.
+~
+This man looks like a strong mage, I wouldn't mess with him.
+~
+3 8 0 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+blocker guild north mage
+P
+generic_mage
+S
+
+~
+F
+
+~
+#1719
+cleric guildguard~
+the cleric guildguard~
+The guard for the guild of cleric's stands here.
+~
+This man looks like a strong cleric, I wouldn't mess with him.
+~
+3 0 0 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+blocker guild south cleric
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#1720
+warrior guildguard~
+the warrior guildguard~
+The guard for the guild of warrior's stands here.
+~
+The man looks like Conan's cousin, I wouldn't mess with him.
+~
+3 0 0 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+blocker guild south warrior
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1721
+thief guildguard~
+the thief guildguard~
+The guard for the guild of thieves stands here.
+~
+You see a thief dressed all in black, he quickly stands as you enter and
+steps to bar your way.  You notice his hands resting on two sheaths.
+~
+3 0 -100 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+blocker guild south thief
+P
+generic_thief
+S
+
+~
+F
+
+~
+#1722
+servant boy~
+a servant boy~
+A servant boy is here running errands.
+~
+You see a small boy running around the halls of the palace.
+~
+192 0 0 A 0
+5 16 16 20 1d1+3
+1000 500
+-1 -1 1
+S
+
+~
+F
+
+~
+#1723
+sultans guard~
+the sultans guard~
+The guard stands here, protecting the innocent.
+~
+You see a trained fighter, ready to help those in need.
+~
+65 0 1000 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+SultanGuard
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#1724
+mercenary~
+a mercenary~
+A mercenary stands here waiting for a job.
+~
+You see an assassin down on his luck looking to be freelanced out.
+~
+6 0 0 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#1725
+shipwright captain~
+the shipwright~
+An old captain rests here carving on a stick.
+~
+You see the shipwright of New Thalos, waiting to make someone a boat.  He
+beams a smile at you through his beard as you walk in.
+~
+3 0 0 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 4 0 2048 0
+P
+shop_keeper
+P
+citizen
+S
+
+~
+F
+
+~
+#1726
+blacksmith~
+the new Thalos blacksmith~
+The blacksmith stands here pumping air into his fire.
+~
+You see a large human, dripping in sweat, standing before you.  He takes
+a break from his sweltering work to bid you welcome.
+~
+3 0 0 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 4 0 2048 0
+P
+shop_keeper
+P
+citizen
+S
+
+~
+F
+
+~
+#1727
+horse~
+a horse~
+A horse stands here.
+~
+You see one of the fine arabian beasts known about the land.
+~
+2097282 0 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 5000 14
+-1 -1 1
+S
+
+~
+F
+
+~
+#1728
+cryohydra~
+the cryohydra~
+The cryohydra stands here.
+~
+A grey-brown reptilian creature with amber eyes stands before you.
+~
+96 32768 0 A 1
+20 4 4 320 3d3+12
+-1 20000 55000 24
+-1 -1 1
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#1729
+giant minotaur lizard~
+the minotaur lizard~
+The minotaur lizard stands here.
+~
+A huge lizard like reptile with horns like a minotaur.
+~
+96 0 0 A 0
+15 8 8 180 2d2+9
+-1 0 30000 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#1730
+dog death~
+the death dog~
+The death dog stands here.
+~
+A large two-headed hound barks at you viciously.
+~
+96 0 0 A 0
+15 8 8 180 2d2+9
+-1 0 30000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1731
+lion spotted~
+the spotted lion~
+The spotted lion stands here.
+~
+A large fierce dapple skinned lion glares at you.
+~
+96 0 0 A 0
+15 8 8 180 2d2+9
+-1 0 30000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1732
+behir~
+the behir~
+A behir slithers on the ground.
+~
+You see a large snake like reptile with more than a dozen legs.
+~
+34 0 -300 A 0
+15 8 8 180 2d2+9
+-1 0 30000 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#1733
+chimera~
+the chimera~
+A creature with three heads: lion, goat, and dragon stands here.
+~
+The chimera is still a mystery, better left unexplored.  This creature
+has the hindquarters of a goat, the forepaws of a lion and the body of a
+red dragon.
+~
+34 32768 -500 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1734
+couatl~
+the couatl~
+A couatl hovers here.
+~
+A beautiful creature with the body of a serpent and feathered wings the
+color of the rainbow.
+~
+34 2048 300 A 0
+15 8 8 180 2d2+9
+-1 0 30000 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#1735
+giant hornet~
+the giant hornet~
+The giant hornet hovers here.
+~
+The giant hornet hits you very hard! That REALLY hurt! You wish you
+wounds would stop BLEEDING so much!
+~
+96 0 0 A 0
+10 12 12 80 2d2+6
+-1 0 5000 9
+-1 -1 1
+S
+
+~
+F
+
+~
+#1736
+pegasus~
+the pegasus~
+The pegasus stands here, flexing its wings.
+~
+A magnificent winged steed, this horse looks much like the arabian
+thoroughbreds you've seen in the stables.
+~
+2 2048 1000 A 0
+10 12 12 80 2d2+6
+-1 0 5000 14
+-1 -1 2
+S
+
+~
+F
+
+~
+#1737
+elvira~
+Elvira~
+Elvira stands here mixing a love potion.
+~
+You see a very healthy female dressed in black, with long flowing hair to
+match her outfit.
+~
+3 0 0 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 5 0 2048 0
+P
+shop_keeper
+P
+generic_mage
+S
+
+~
+F
+
+~
+#1738
+braheem~
+Braheem~
+Braheem stands here talking to the walls.
+~
+You see a powerful but slightly insane mage.
+~
+3 0 0 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 4 0 2048 0
+P
+shop_keeper
+P
+generic_mage
+S
+
+~
+F
+
+~
+#1739
+high priest~
+the high priest~
+The high priest rests here meditating, well he WAS meditating.
+~
+He does NOT look real happy that you have disturbed him.
+~
+35 0 1000 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#1740
+patch bartender~
+Patch the bartender~
+A large half-orc with a patch over one eye pours beer behind the counter.
+~
+You see a really big guy here who seems to have lost an eye in one manner
+or another.
+~
+3 0 -500 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 4 0 2048 0
+P
+shop_keeper
+P
+citizen
+S
+
+~
+F
+
+~
+#1741
+stitch~
+Stitch, the leather dude.~
+Stitch, the leather dude reclines in his chair.
+~
+You see a small hobbit with his feet kicked up on his desk waiting for
+some sucker, um, customer to walk in his store.
+~
+3 0 -500 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 4 0 2048 0
+P
+shop_keeper
+P
+citizen
+S
+
+~
+F
+
+~
+#1742
+gardener~
+the gardener~
+A small elf stands here tending the garden.
+~
+A young elf stands here in dirt covered overalls. He seems to be weeding
+his garden.
+~
+3 0 0 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 1
+-1 -1 1
+P
+generic_druid
+S
+
+~
+F
+
+~
+#1743
+nightmare demon horse~
+the nightmare~
+A large horse, black as night, stands here.
+~
+You see the largest horse you have ever seen before. Standing 10' at the
+shoulder he breathes flame from his nostrils and leaps to protect his
+love.
+~
+34 1048576 1000 A 1
+20 4 4 320 3d3+12
+-1 0 55000 14
+-1 -1 1
+S
+
+~
+F
+
+~
+#1744
+wolverine~
+the wolverine~
+A large wolf like creature leaps out from the darkness.
+~
+You see a half wolf - half human beast wearing a glove with long thin
+blades on it.
+~
+34 0 0 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#1745
+mimic painting~
+the mimic~
+You see an incredibly life-like painting of the Sultan's mother.
+~
+Boy is she ugly.
+~
+2 0 0 A 0
+10 12 12 80 2d2+6
+-1 2000 5000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#1746
+mayor~
+the new Thalos mayor~
+The Mayor of New Thalos stands here.
+~
+You see a chubby hobbit dressed in his best suit.
+~
+65 0 1000 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 3
+-1 -1 1
+P
+NewThalosMayor
+S
+
+~
+F
+
+~
+#1747
+chef~
+the chef~
+The chef stands here making dinner.
+~
+You see a very large human who seems to taste everything he makes.
+~
+2 0 400 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+S
+
+~
+F
+
+~
+#1748
+ixitxachitl~
+the Ixitxachitl~
+A very large ray with a wicked looking tail swims here.
+~
+You see a large ray with sharp fangs and a barbed tail.
+~
+34 65536 -500 A 1
+25 0 0 500 3d3+15
+-1 0 80000 11
+-1 -1 1
+S
+
+~
+F
+
+~
+#1749
+flaming efreet~
+an efreet~
+A huge flaming figure stands here, with a glint of evil in his eyes.
+~
+The creature is formed entirely of flames. The creature gives off an
+intense heat.
+~
+32806 167772160 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 5000 80000 26
+-1 -1 4 0 1048577 16
+P
+firecaster
+S
+
+~
+F
+
+~
+#OBJECTS
+#1694
+berry fruit travel astral food~
+a travel berry~
+A strangely glowing piece of fruit lies here.
+~
+~
+19 33554432 1 0
+24 0 0 0
+1 2000 200000
+P
+astral_berry
+L
+30
+#1695
+bread~
+a load of bread~
+A loaf of bread has been left here.
+~
+~
+19 0 1 0
+12 0 0 0
+1 10 5
+#1696
+bag~
+a bag~
+A small bag.
+~
+~
+15 0 16385 0
+50 0 0 0
+2 2 1
+L
+1
+#1697
+raft~
+a raft~
+A raft has been left here.
+~
+~
+22 0 1 0
+0 0 0 0
+100 400 50
+L
+1
+#1698
+canoe~
+a canoe~
+A canoe has been left here.
+~
+~
+22 0 1 0
+0 0 0 0
+32 1000 125
+L
+1
+#1700
+water cup~
+a cup~
+A cup has been set here.
+~
+~
+17 0 1 0
+16 16 0 0
+1 2 1
+#1701
+city key~
+the key to the City of New Thalos~
+The heavy city key lies here in the dust
+~
+~
+18 0 13685 0
+1 0 0 0
+5 100 -1
+#1702
+morning star morningstar~
+a morningstar~
+A small spiked metal ball connected to a rod by links of chain lies
+here.
+~
+~
+5 0 8193 73
+0 2 6 6
+5 200 50
+L
+10
+#1703
+awl pike awl-pike~
+an awl-pike~
+An awl pike lies here.
+~
+~
+5 0 8193 107
+0 1 12 1
+3 500 100
+L
+10
+#1704
+bardiche~
+a bardiche~
+A bardiche lies here.
+~
+~
+5 0 8193 107
+0 2 6 1
+4 600 110
+L
+10
+#1705
+bec corbin~
+a bec de corbine~
+A bec de corbine lies here.
+~
+~
+5 0 8193 73
+0 1 8 1
+3 160 50
+L
+10
+#1706
+bill guisarme~
+a bill-guisarme~
+A bill-guisarme lies here.
+~
+~
+5 0 8193 73
+0 1 10 1
+3 140 50
+L
+10
+#1707
+fauchard~
+a fauchard~
+A fauchard lies here.
+~
+~
+5 0 8193 73
+0 1 8 1
+3 100 20
+L
+10
+#1708
+glaive~
+a glaive~
+A glaive lies here.
+~
+~
+5 0 8193 73
+0 1 10 5
+3 120 20
+L
+10
+#1709
+guisarme~
+a guisarme~
+A guisarme lies here.
+~
+~
+5 0 8193 73
+0 2 4 4
+4 100 20
+L
+10
+#1710
+sickle~
+a sickle~
+A sickle lies here.
+~
+~
+5 0 8193 351
+0 1 4 3
+1 50 10
+L
+10
+#1711
+bastard two sword~
+a two-handed bastard sword~
+A two handed bastard sword lies here.
+~
+~
+5 536870912 8193 107
+0 2 8 0
+18 1000 400
+L
+10
+#1712
+scimitar~
+a scimitar~
+a scimitar lies here.
+~
+~
+5 0 8193 107
+0 1 9 3
+10 500 150
+L
+10
+#1713
+rapier~
+a rapier~
+A rapier lies here.
+~
+~
+5 0 8193 34
+0 2 7 3
+10 1000 300
+L
+10
+#1714
+banded mail~
+a suit of banded mail~
+A suit of banded mail lies here.
+~
+~
+9 0 9 73
+8 8 0 0
+25 4000 800
+L
+10
+#1715
+brigandine~
+a suit of brigandine~
+A suit of brigandine lies here.
+~
+~
+9 0 9 73
+7 7 0 0
+20 2400 420
+L
+10
+#1716
+field plate~
+a suit of field plate~
+A suit of field plate lies here.
+~
+~
+9 0 9 73
+12 12 0 0
+28 8000 1000
+L
+10
+#1717
+ringmail ring mail~
+a suit of ringmail~
+A suit of ringmail lies here.
+~
+~
+9 0 9 65
+5 5 0 0
+6 200 100
+A
+34 -20
+A
+35 -20
+L
+10
+#1718
+splintmail splint mail~
+a suit of splintmail~
+A suit of splintmail armor lies here.
+~
+~
+9 0 9 65
+4 4 0 0
+5 400 100
+A
+34 -10
+A
+35 -10
+L
+10
+#1719
+wooden shield~
+a wooden shield~
+A wooden shield lies here
+~
+~
+9 0 513 0
+1 1 0 0
+1 10 1
+L
+10
+#1720
+splinted shield~
+a splinted shield~
+A splinted shield lies here.
+~
+~
+9 0 513 0
+10 10 0 0
+8 75 17
+L
+10
+#1721
+buckler shield~
+a buckler~
+A buckler lies here.
+~
+~
+9 0 513 0
+10 10 0 0
+6 1000 500
+A
+17 -10
+L
+1
+#1722
+jacket leather~
+a leather jacket~
+A leather jacket lies here.
+~
+~
+9 0 9 0
+2 2 0 0
+6 30 5
+L
+1
+#1723
+sleeves leather~
+a pair of leather sleeves~
+A pair of leather sleeves lies here.
+~
+~
+9 0 257 0
+1 1 0 0
+2 5 1
+L
+1
+#1724
+cap leather~
+a leather cap~
+A leather cap lies here
+~
+~
+9 0 17 0
+1 1 0 0
+2 5 1
+L
+1
+#1725
+leather pants~
+a pair of leather pants~
+A pair of leather pants lies here.
+~
+~
+9 0 33 0
+1 1 0 0
+2 5 1
+L
+1
+#1726
+leather gloves~
+a pair of leather gloves~
+A pair of leather gloves lies here.
+~
+~
+9 0 129 0
+1 1 0 0
+2 5 1
+L
+1
+#1727
+padded leather boots~
+a pair of padded leather boots~
+A pair of padded leather boots lies here.
+~
+~
+9 0 65 0
+12 12 0 0
+2 10 2
+L
+1
+#1728
+studded leather jacket~
+a studded leather jacket~
+A studded leather jacket lies here.
+~
+~
+9 0 9 65
+3 3 0 0
+10 150 20
+L
+1
+#1729
+studded leather sleeves~
+a pair of studded leather sleeves~
+A pair of studded leather sleeves lies here.
+~
+~
+9 0 257 65
+4 4 0 0
+3 50 8
+L
+1
+#1730
+studded leather pants~
+a pair of studded leather pants~
+A pair of studded leather pants lies here.
+~
+~
+9 0 33 65
+4 4 0 0
+3 50 8
+L
+1
+#1731
+studded leather gloves~
+a pair of studded leather gloves~
+A pair of studded leather gloves lies here.
+~
+~
+9 0 129 65
+4 4 0 0
+3 50 8
+L
+1
+#1732
+leather shield~
+a leather shield~
+A leather shield lies here.
+~
+~
+9 0 513 0
+6 6 0 0
+3 50 10
+L
+1
+#1733
+sack~
+a sack~
+A sack lies here
+~
+~
+15 0 16385 0
+50 0 0 0
+1 20 2
+L
+1
+#1734
+oil lamp oillamp~
+an oil lamp~
+An oil lamp lies here
+~
+~
+1 0 65537 0
+0 0 48 0
+1 100 2
+L
+1
+#1735
+backpack back pack~
+a backpack~
+A backpack lies here
+~
+~
+15 0 131073 0
+75 1 -1 0
+8 2 1
+L
+1
+#1736
+basket~
+a basket~
+A basket lies here.
+~
+~
+15 0 1 0
+50 0 0 0
+4 250 50
+L
+1
+#1737
+belt pouch~
+a belt pouch~
+A belt pouch lies here
+~
+~
+15 0 2049 0
+25 0 0 0
+3 300 20
+L
+1
+#1738
+candle~
+a candle~
+A candle lies here
+~
+~
+1 0 81921 0
+0 0 50 0
+1 35 10
+L
+1
+#1739
+cheese~
+a hunk of cheese~
+A hunk of cheese lies here.
+~
+~
+19 0 1 0
+5 0 0 0
+1 5 1
+L
+1
+#1740
+bread~
+a bread~
+A bread lies here.
+~
+~
+19 0 1 0
+3 0 0 0
+1 3 1
+L
+1
+#1741
+dry rations~
+some dry rations~
+Some dry rations lie here.
+~
+~
+19 0 1 0
+20 0 0 0
+2 20 3
+L
+1
+#1742
+iron rations~
+some iron rations~
+A tin of iron rations lies here.
+~
+~
+19 0 1 0
+25 0 0 0
+3 25 5
+L
+1
+#1743
+nuts~
+some nuts~
+Some nuts lies scatterd on the ground.
+~
+~
+19 0 1 0
+1 0 0 0
+1 1 1
+L
+1
+#1744
+belt~
+a belt~
+A nicely made belt lies here.
+~
+~
+11 0 2049 0
+0 0 0 0
+2 2 1
+L
+1
+#1745
+hiking boots~
+a pair of hiking boots~
+A nicely made pair of boots lies here.
+~
+~
+11 0 65 0
+0 0 0 0
+3 3 1
+L
+1
+#1746
+carrot~
+a carrot~
+a carrot lies here.
+~
+~
+19 0 1 0
+3 0 0 0
+1 4 1
+L
+1
+#1747
+tomato~
+a tomatoe~
+a tomato lies here.
+~
+~
+19 0 1 0
+2 0 0 0
+1 8 1
+L
+1
+#1748
+fig~
+a fig~
+a fig lies here.
+~
+~
+19 0 1 0
+1 0 0 0
+1 2 1
+L
+1
+#1749
+dates~
+some dates~
+a bunch of dates lies here.
+~
+~
+19 0 1 0
+2 0 0 0
+1 4 1
+L
+1
+#1750
+leg lamb~
+a leg of lamb~
+a leg of lamb lies here.
+~
+~
+19 0 1 0
+10 0 0 0
+2 10 2
+L
+1
+#1751
+side beef~
+a side of beef~
+a side of beef lies here.
+~
+~
+19 0 1 0
+15 0 0 0
+5 20 5
+L
+1
+#1752
+whole chicken~
+a whole chicken~
+a whole skinned chicken lies here.
+~
+~
+19 0 1 0
+12 0 0 0
+3 12 3
+L
+1
+#1753
+potion heal glowing blue~
+a glowing blue potion~
+A glowing blue potion lies here.
+~
+~
+10 65 16385 0
+12 28 -1 -1
+1 8000 950
+L
+20
+#1754
+potion refresh deep green~
+a deep-green potion~
+a deep-green potion lies here.
+~
+~
+10 64 16385 0
+10 85 -1 -1
+1 5000 950
+L
+20
+#1755
+potion waterbreath dark blue~
+a dark blue potion~
+A dark blue potion lies here.
+~
+~
+10 0 16385 0
+10 68 -1 -1
+1 4000 950
+L
+20
+#1756
+beer bottle scorpion flaming~
+a flaming scorpion~
+A bottle of strong beer lies here.
+~
+~
+17 0 1 0
+5 5 1 0
+1 10 1
+L
+5
+#1757
+barrel beer~
+a barrel of beer~
+A barrel of beer lies here.
+~
+~
+17 0 1 0
+10 10 1 0
+5 50 5
+L
+5
+#1758
+whiskey shot~
+a shot of whiskey~
+A shot of strong liquor lies here.
+~
+~
+17 0 1 0
+1 1 5 0
+1 5 1
+L
+5
+#1759
+scroll recall~
+a scroll of recall~
+A scroll of recall lies here.
+~
+~
+2 64 16385 0
+12 42 -1 -1
+1 3200 1600
+L
+1
+#1760
+wand call lightning~
+a grey-silver wand~
+A grey-silver wand lies here.
+~
+~
+3 1 16385 477
+15 10 10 6
+1 16000 20000
+L
+20
+#1761
+wand detect invis~
+a wand of glinting yellow~
+A wand of glinting yellow lies here.
+~
+~
+3 64 16385 0
+1 15 15 1
+1 5000 1500
+L
+10
+#1762
+wand knock~
+a wand of oak~
+A wand of oak lies here.
+~
+~
+3 64 16385 0
+5 10 10 61
+1 5000 1500
+L
+10
+#1763
+wand faerie fire~
+a pink wand~
+A pink wand lies here
+~
+~
+3 64 16385 0
+3 10 10 96
+1 5000 1500
+L
+10
+#1764
+meat cleaver~
+a meat cleaver~
+A meat cleaver lies here.
+~
+~
+5 0 8193 1610612736
+0 1 5 0
+5 100 10
+#1765
+horse shoe~
+a horse shoe~
+a horse shoe lies here.
+~
+~
+9 66 16389 0
+1 1 0 0
+2 500 200
+L
+1
+#1766
+saddle~
+a saddle~
+a saddle lies here.
+~
+~
+12 0 1 0
+0 0 0 0
+4 300 50
+L
+1
+#1767
+crop riding~
+a riding crop~
+a riding crop lies here.
+~
+~
+5 0 8193 0
+0 1 4 2
+1 50 10
+L
+1
+#1768
+key~
+the jail key~
+the key to the jail lies here.
+~
+~
+18 0 16385 0
+2 0 0 0
+1 1 -1
+#1769
+daemon claw~
+the Daemon Claw~
+A glove with blades mounted on it lies here
+~
+~
+5 33554434 8193 2684354560
+0 3 10 8
+2 30000 50000
+A
+9 33
+A
+18 -4
+#1770
+sceptre iron~
+an iron sceptre~
+An iron sceptre lies on the ground.
+~
+~
+1 64 81921 0
+0 0 -1 0
+10 500 150
+#1771
+sesame seed~
+a sesame seed~
+a sesame seed lies here.~
+~
+18 0 1 0
+0 0 0 0
+1 10 -1
+#ZONE
+#1900
+New Thalos Shops/Guilds~
+2008 80 2
+M 0     1697     1     1812    ; the guildmaster
+D 0     1812     1     1    ; Celric's Sanctum
+M 0     1739     1     1813    ; the high priest
+X 0     404     1814
+O 0     404     4     1814    ; mortal board at altar
+M 0     1711     27     1816    ; the vulture
+M 0     1709     21     1817    ; the wandering prophet
+M 0     1709     21     1818    ; the wandering prophet
+M 0     1694     14     1820    ; the bodyguard
+M 0     1707     12     1821    ; A nomad merchant
+M 0     1719     1     1821    ; the guildguard
+M 0     1709     21     1822    ; the wandering prophet
+M 0     1694     14     1822    ; the bodyguard
+M 0     1709     21     1822    ; the wandering prophet
+M 0     1710     14     1823    ; the alley cat
+M 0     1709     21     1823    ; the wandering prophet
+M 0     1702     1     1823    ; Ahkeem the tailor
+G 1     1745     999          ; a pair of hiking boots
+G 2     1744     999          ; a belt
+M 0     1694     14     1824    ; the bodyguard
+M 0     1703     1     1824    ; Vera the veggie lady
+G 1     1749     999          ; some dates
+G 2     1748     999          ; a fig
+G 3     1747     999          ; a tomatoe
+G 4     1746     999          ; a carrot
+D 0     1826     2     1    ; Base of the Tower
+M 0     1711     27     1831    ; the vulture
+M 0     1704     1     1831    ; Butch the meatcutter
+E 1     1764     999     16    ; a meat cleaver
+G 2     1752     999          ; a whole chicken
+G 3     1751     999          ; a side of beef
+G 4     1750     999          ; a leg of lamb
+M 0     1711     27     1832    ; the vulture
+M 0     1737     1     1832    ; Elvira
+G 1     1694     100          ; Travel berry
+G 2     1755     100          ; a dark blue potion
+G 3     1754     100          ; a deep-green potion
+G 4     1753     100          ; a glowing blue vial
+L 0     1754     100          ; hard limit on deep-green potions
+M 0     1711     27     1833    ; the vulture
+M 0     1694     14     1833    ; the bodyguard
+M 0     1738     1     1833    ; Braheem
+G 1     1763     999          ; a pink wand
+G 2     1762     999          ; a wand of oak
+G 3     1761     2          ; a wand of glinting yellow
+G 4     1760     3          ; a grey-silver wand
+G 5     1759     999          ; a scroll of recall
+M 0     1718     1     1834    ; the guildguard
+M 0     1707     12     1835    ; A nomad merchant
+M 0     1720     1     1835    ; the guildguard Warrior
+M 0     1695     2     1836    ; The Repair Guy
+M 0     1701     1     1837    ; the shopkeeper
+G 1     1737     999          ; a belt pouch
+G 2     1738     999          ; a candle
+G 3     1736     999          ; a basket
+G 4     1735     999          ; a backpack
+G 5     1734     999          ; an oil lamp
+G 6     1733     999          ; a sack
+M 0     1705     1     1838    ; Abdul the armorer
+G 1     1720     14          ; a splinted shield
+G 2     1719     999          ; a wooden shield
+G 3     1718     999          ; a suit of splintmail
+G 4     1717     999          ; a suit of ringmail
+G 5     1716     22          ; a suit of field plate
+G 6     1715     999          ; a suit of brigandine
+G 7     1714     2          ; a suit of banded mail
+D 0     1839     1     1    ; The Mercenary's Guild
+M 0     1724     1     1840    ; the mercenary
+M 0     1711     27     1841    ; the vulture
+M 0     1721     1     1841    ; the guildguard
+D 0     1841     3     0    ; Entrance to the Thief's Guild
+M 0     1698     1     1843    ; the guildmaster
+D 0     1843     1     1    ; Tournament and Practice Yard
+M 0     1700     1     1844    ; the baker
+G 1     1743     999          ; some nuts
+G 2     1742     999          ; some iron rations
+G 3     1741     999          ; some dry rations
+G 4     1740     999          ; a bread
+G 5     1739     999          ; a hunk of cheese
+M 0     1707     12     1845    ; A nomad merchant
+M 0     1706     1     1845    ; Igor the weaponsmith
+E 1     1771     1     17    ; a sesame seed
+G 2     1713     999          ; a rapier
+G 3     1712     999          ; a scimitar
+G 4     1711     999          ; a two-handed bastard sword
+G 5     1710     0          ; a sickle
+G 6     1709     0          ; a guisarme
+G 7     1708     0          ; a glaive
+G 8     1707     0          ; a fauchard
+G 9     1706     0          ; a bill-guisarme
+G 10     1705     0          ; a bec de corbine
+G 11     1704     0          ; a bardiche
+G 12     1703     999          ; an awl-pike
+G 13     1702     999          ; a morningstar
+D 0     1845     5     2    ; Igor's Implements of Destruction
+M 0     1741     1     1846    ; Stitch, the leather dude.
+G 1     1732     999          ; a leather shield
+G 2     1731     999          ; a pair of studded leather gloves
+G 3     1730     999          ; a pair of studded leather pants
+G 4     1729     999          ; a pair of studded leather sleeves
+G 5     1728     999          ; a studded leather jacket
+G 6     1727     999          ; a pair of padded leather boots
+G 7     1726     999          ; a pair of leather gloves
+G 8     1725     999          ; a pair of leather pants
+G 9     1724     999          ; a leather cap
+G 10     1723     999          ; a pair of leather sleeves
+G 11     1722     999          ; a leather jacket
+G 12     1721     999          ; a buckler
+M 0     1740     1     1847    ; Patch the bartender
+G 1     1758     999          ; a shot of whisky
+G 2     1757     999          ; a barrel of beer
+G 3     1756     999          ; a flaming scorpion
+M 0     1725     1     1851    ; the shipwright
+G 1     1698     2          ; a canoe
+G 2     1697     3          ; a raft
+M 0     1726     1     1853    ; the blacksmith
+G 1     1767     999          ; a riding crop
+G 2     1766     999          ; a saddle
+G 3     1765     999          ; a horse shoe
+M 0     1727     6     1854    ; a horse
+M 0     1727     6     1854    ; a horse
+M 0     1727     6     1854    ; a horse
+M 0     1727     6     1854    ; a horse
+M 0     1727     6     1854    ; a horse
+M 0     1727     6     1854    ; a horse
+M 0     1699     1     1855    ; the guildmaster
+D 0     1855     2     1    ; The Secret Yard
+M 0     1696     1     1857    ; the guildmaster
+M 0     1711     27     1858    ; the vulture
+D 0     1859     1     0    ; The Grand Entrance
+D 0     1862     0     0    ; Jail
+M 0     1746     1     1863    ; the mayor
+G 1     1701     1          ; The Key to the City of New Thalos
+M 0     1711     27     1864    ; the vulture
+D 0     1867     3     0    ; The Palace Gate
+M 0     1722     2     1870    ; a servant boy
+M 0     1722     2     1870    ; a servant boy
+M 0     1747     1     1870    ; the chef
+D 0     1870     0     1    ; Kitchen
+D 0     1872     2     1    ; Hall
+D 0     1874     0     0    ; Hall
+M 0     1717     1     1875    ; Allah
+D 0     1875     2     0    ; Shrine of Allah
+M 0     1711     27     1876    ; the vulture
+M 0     1711     27     1877    ; the vulture
+M 0     1694     14     1877    ; the bodyguard
+M 0     1710     14     1878    ; the alley cat
+D 0     1878     1     0    ; Outside the West Gate of New Thalos
+M 0     1723     32     1881    ; the sultans guard
+M 0     1707     12     1881    ; A nomad merchant
+D 0     1881     2     0    ; Hall
+D 0     1883     0     0    ; Hall
+D 0     1884     2     0    ; Entrance to the Dungeon
+D 0     1884     5     1    ; Entrance to the Dungeon
+D 0     1886     2     0    ; Hall
+M 0     1742     1     1887    ; the gardener
+D 0     1888     0     0    ; Hall
+M 0     1745     1     1889    ; the mimic
+D 0     1889     2     0    ; Art Exhibit
+M 0     1723     32     1890    ; the sultans guard
+M 0     1723     32     1891    ; the sultans guard
+D 0     1891     2     0    ; Hall
+D 0     1891     3     0    ; Hall
+M 0     1743     1     1892    ; the nightmare
+M 0     1736     1     1892    ; the pegasus
+D 0     1893     0     0    ; Hall
+D 0     1893     3     0    ; Hall
+D 0     1894     2     0    ; Guard Room
+M 0     1715     4     1896    ; a eunich
+M 0     1715     4     1896    ; a eunich
+M 0     1715     4     1896    ; a eunich
+M 0     1715     4     1896    ; a eunich
+M 0     1716     1     1896    ; Nichole, the sultan's favorite
+M 0     1713     8     1896    ; a harem girl
+M 0     1713     8     1896    ; a harem girl
+M 0     1713     8     1896    ; a harem girl
+M 0     1713     8     1896    ; a harem girl
+M 0     1713     8     1896    ; a harem girl
+M 0     1713     8     1896    ; a harem girl
+M 0     1713     8     1896    ; a harem girl
+M 0     1713     8     1896    ; a harem girl
+D 0     1896     0     0    ; Harem
+M 0     1723     32     1897    ; the sultans guard
+M 0     1712     1     1898    ; The Sultan
+D 0     1898     0     0    ; Throne Room
+D 0     1898     1     0    ; Throne Room
+D 0     1898     2     0    ; Throne Room
+M 0     1714     1     1900    ; the jailor
+G 1     1768     1          ; the jail key
+D 0     1900     1     1    ; Jailor's Room
+D 0     1900     4     1    ; Jailor's Room
+D 0     1901     0     2    ; Tunnel in the Dungeon
+D 0     1901     2     2    ; Tunnel in the Dungeon
+D 0     1901     3     1    ; Tunnel in the Dungeon
+D 0     1902     0     2    ; Tunnel in the Dungeon
+D 0     1902     2     2    ; Tunnel in the Dungeon
+D 0     1903     0     2    ; Tunnel in the Dungeon
+D 0     1903     2     2    ; Tunnel in the Dungeon
+D 0     1904     0     2    ; Tunnel in the Dungeon
+D 0     1904     1     1    ; Tunnel in the Dungeon
+D 0     1904     2     2    ; Tunnel in the Dungeon
+M 0     1744     1     1905    ; the wolverine
+D 0     1905     3     1    ; Secret Cell
+M 0     1733     1     1906    ; the chimera
+D 0     1906     2     2    ; Cell
+M 0     1732     1     1907    ; the behir
+D 0     1907     2     2    ; Cell
+M 0     1730     5     1908    ; the death dog
+M 0     1730     5     1908    ; the death dog
+M 0     1730     5     1908    ; the death dog
+M 0     1730     5     1908    ; the death dog
+M 0     1730     5     1908    ; the death dog
+D 0     1908     2     2    ; Cell
+M 0     1728     1     1909    ; the cryohydra
+D 0     1909     2     2    ; Cell
+M 0     1735     1     1910    ; the giant hornet
+D 0     1910     0     2    ; Cell
+M 0     1734     1     1911    ; the couatl
+D 0     1911     0     2    ; Cell
+M 0     1731     1     1912    ; the spotted lion
+D 0     1912     0     2    ; Cell
+M 0     1729     1     1913    ; the minotaur lizard
+D 0     1913     0     2    ; Cell
+M 0     1749     5     1959    ; an Efreet
+M 0     1749     5     1959    ; an Efreet
+M 0     1749     5     1959    ; an Efreet
+R 0     100     10
+X 1     1769     1959
+O 2     1769     7     1959    ; The Daemon Claw
+D 0     1959     4     2    ; Igor's Secret Chamber
+X 1     1696     1960
+O 0     1696     0     1960    ; a bag
+X 0     1700     1961
+O 0     1700     175     1961    ; a cup
+X 0     1700     1961
+O 0     1700     175     1961    ; a cup
+X 0     1700     1961
+O 0     1700     175     1961    ; a cup
+X 0     1695     1962
+O 0     1695     62     1962    ; a bread
+X 0     1695     1962
+O 0     1695     62     1962    ; a bread
+D 0     1962     1     0    ; In the mountains
+X 0     1700     1963
+O 0     1700     175     1963    ; a cup
+X 0     1770     1964
+O 0     1770     6     1964    ; an iron sceptre
+X 0     1695     1965
+O 0     1695     62     1965    ; a bread
+X 0     1700     1968
+O 0     1700     175     1968    ; a cup
+X 0     1700     1968
+O 0     1700     175     1968    ; a cup
+M 0     1711     27     2001    ; the vulture
+M 0     1708     1     2004    ; Raistlin
+D 0     2007     3     0    ; Under the dock
+M 0     1748     1     2008    ; the Ixitxachitl
+D 0     2008     1     0    ; Lair of the Ixitxachitl
+S
 #SHOPS
 #1700
 1743
@@ -5415,266 +5504,177 @@ S
 28
 0
 0
-#ZONE
-#1900
-New Thalos Shops/Guilds~
-2008 80 2
-M 0     1697     1     1812    ; the guildmaster
-D 0     1812     1     1    ; Celric's Sanctum
-M 0     1739     1     1813    ; the high priest
-X 0     404     1814
-O 0     404     4     1814    ; mortal board at altar
-M 0     1711     27     1816    ; the vulture
-M 0     1709     21     1817    ; the wandering prophet
-M 0     1709     21     1818    ; the wandering prophet
-M 0     1694     14     1820    ; the bodyguard
-M 0     1707     12     1821    ; A nomad merchant
-M 0     1719     1     1821    ; the guildguard
-M 0     1709     21     1822    ; the wandering prophet
-M 0     1694     14     1822    ; the bodyguard
-M 0     1709     21     1822    ; the wandering prophet
-M 0     1710     14     1823    ; the alley cat
-M 0     1709     21     1823    ; the wandering prophet
-M 0     1702     1     1823    ; Ahkeem the tailor
-G 1     1745     999          ; a pair of hiking boots
-G 2     1744     999          ; a belt
-M 0     1694     14     1824    ; the bodyguard
-M 0     1703     1     1824    ; Vera the veggie lady
-G 1     1749     999          ; some dates
-G 2     1748     999          ; a fig
-G 3     1747     999          ; a tomatoe
-G 4     1746     999          ; a carrot
-D 0     1826     2     1    ; Base of the Tower
-M 0     1711     27     1831    ; the vulture
-M 0     1704     1     1831    ; Butch the meatcutter
-E 1     1764     999     16    ; a meat cleaver
-G 2     1752     999          ; a whole chicken
-G 3     1751     999          ; a side of beef
-G 4     1750     999          ; a leg of lamb
-M 0     1711     27     1832    ; the vulture
-M 0     1737     1     1832    ; Elvira
-G 1     1694     100          ; Travel berry
-G 2     1755     100          ; a dark blue potion
-G 3     1754     100          ; a deep-green potion
-G 4     1753     100          ; a glowing blue vial
-L 0     1754     100          ; hard limit on deep-green potions
-M 0     1711     27     1833    ; the vulture
-M 0     1694     14     1833    ; the bodyguard
-M 0     1738     1     1833    ; Braheem
-G 1     1763     999          ; a pink wand
-G 2     1762     999          ; a wand of oak
-G 3     1761     2          ; a wand of glinting yellow
-G 4     1760     3          ; a grey-silver wand
-G 5     1759     999          ; a scroll of recall
-M 0     1718     1     1834    ; the guildguard
-M 0     1707     12     1835    ; A nomad merchant
-M 0     1720     1     1835    ; the guildguard Warrior
-M 0     1695     2     1836    ; The Repair Guy
-M 0     1701     1     1837    ; the shopkeeper
-G 1     1737     999          ; a belt pouch
-G 2     1738     999          ; a candle
-G 3     1736     999          ; a basket
-G 4     1735     999          ; a backpack
-G 5     1734     999          ; an oil lamp
-G 6     1733     999          ; a sack
-M 0     1705     1     1838    ; Abdul the armorer
-G 1     1720     14          ; a splinted shield
-G 2     1719     999          ; a wooden shield
-G 3     1718     999          ; a suit of splintmail
-G 4     1717     999          ; a suit of ringmail
-G 5     1716     22          ; a suit of field plate
-G 6     1715     999          ; a suit of brigandine
-G 7     1714     2          ; a suit of banded mail
-D 0     1839     1     1    ; The Mercenary's Guild
-M 0     1724     1     1840    ; the mercenary
-M 0     1711     27     1841    ; the vulture
-M 0     1721     1     1841    ; the guildguard
-D 0     1841     3     0    ; Entrance to the Thief's Guild
-M 0     1698     1     1843    ; the guildmaster
-D 0     1843     1     1    ; Tournament and Practice Yard
-M 0     1700     1     1844    ; the baker
-G 1     1743     999          ; some nuts
-G 2     1742     999          ; some iron rations
-G 3     1741     999          ; some dry rations
-G 4     1740     999          ; a bread
-G 5     1739     999          ; a hunk of cheese
-M 0     1707     12     1845    ; A nomad merchant
-M 0     1706     1     1845    ; Igor the weaponsmith
-E 1     1771     1     17    ; a sesame seed
-G 2     1713     999          ; a rapier
-G 3     1712     999          ; a scimitar
-G 4     1711     999          ; a two-handed bastard sword
-G 5     1710     0          ; a sickle
-G 6     1709     0          ; a guisarme
-G 7     1708     0          ; a glaive
-G 8     1707     0          ; a fauchard
-G 9     1706     0          ; a bill-guisarme
-G 10     1705     0          ; a bec de corbine
-G 11     1704     0          ; a bardiche
-G 12     1703     999          ; an awl-pike
-G 13     1702     999          ; a morningstar
-D 0     1845     5     2    ; Igor's Implements of Destruction
-M 0     1741     1     1846    ; Stitch, the leather dude.
-G 1     1732     999          ; a leather shield
-G 2     1731     999          ; a pair of studded leather gloves
-G 3     1730     999          ; a pair of studded leather pants
-G 4     1729     999          ; a pair of studded leather sleeves
-G 5     1728     999          ; a studded leather jacket
-G 6     1727     999          ; a pair of padded leather boots
-G 7     1726     999          ; a pair of leather gloves
-G 8     1725     999          ; a pair of leather pants
-G 9     1724     999          ; a leather cap
-G 10     1723     999          ; a pair of leather sleeves
-G 11     1722     999          ; a leather jacket
-G 12     1721     999          ; a buckler
-M 0     1740     1     1847    ; Patch the bartender
-G 1     1758     999          ; a shot of whisky
-G 2     1757     999          ; a barrel of beer
-G 3     1756     999          ; a flaming scorpion
-M 0     1725     1     1851    ; the shipwright
-G 1     1698     2          ; a canoe
-G 2     1697     3          ; a raft
-M 0     1726     1     1853    ; the blacksmith
-G 1     1767     999          ; a riding crop
-G 2     1766     999          ; a saddle
-G 3     1765     999          ; a horse shoe
-M 0     1727     6     1854    ; a horse
-M 0     1727     6     1854    ; a horse
-M 0     1727     6     1854    ; a horse
-M 0     1727     6     1854    ; a horse
-M 0     1727     6     1854    ; a horse
-M 0     1727     6     1854    ; a horse
-M 0     1699     1     1855    ; the guildmaster
-D 0     1855     2     1    ; The Secret Yard
-M 0     1696     1     1857    ; the guildmaster
-M 0     1711     27     1858    ; the vulture
-D 0     1859     1     0    ; The Grand Entrance
-D 0     1862     0     0    ; Jail
-M 0     1746     1     1863    ; the mayor
-G 1     1701     1          ; The Key to the City of New Thalos
-M 0     1711     27     1864    ; the vulture
-D 0     1867     3     0    ; The Palace Gate
-M 0     1722     2     1870    ; a servant boy
-M 0     1722     2     1870    ; a servant boy
-M 0     1747     1     1870    ; the chef
-D 0     1870     0     1    ; Kitchen
-D 0     1872     2     1    ; Hall
-D 0     1874     0     0    ; Hall
-M 0     1717     1     1875    ; Allah
-D 0     1875     2     0    ; Shrine of Allah
-M 0     1711     27     1876    ; the vulture
-M 0     1711     27     1877    ; the vulture
-M 0     1694     14     1877    ; the bodyguard
-M 0     1710     14     1878    ; the alley cat
-D 0     1878     1     0    ; Outside the West Gate of New Thalos
-M 0     1723     32     1881    ; the sultans guard
-M 0     1707     12     1881    ; A nomad merchant
-D 0     1881     2     0    ; Hall
-D 0     1883     0     0    ; Hall
-D 0     1884     2     0    ; Entrance to the Dungeon
-D 0     1884     5     1    ; Entrance to the Dungeon
-D 0     1886     2     0    ; Hall
-M 0     1742     1     1887    ; the gardener
-D 0     1888     0     0    ; Hall
-M 0     1745     1     1889    ; the mimic
-D 0     1889     2     0    ; Art Exhibit
-M 0     1723     32     1890    ; the sultans guard
-M 0     1723     32     1891    ; the sultans guard
-D 0     1891     2     0    ; Hall
-D 0     1891     3     0    ; Hall
-M 0     1743     1     1892    ; the nightmare
-M 0     1736     1     1892    ; the pegasus
-D 0     1893     0     0    ; Hall
-D 0     1893     3     0    ; Hall
-D 0     1894     2     0    ; Guard Room
-M 0     1715     4     1896    ; a eunich
-M 0     1715     4     1896    ; a eunich
-M 0     1715     4     1896    ; a eunich
-M 0     1715     4     1896    ; a eunich
-M 0     1716     1     1896    ; Nichole, the sultan's favorite
-M 0     1713     8     1896    ; a harem girl
-M 0     1713     8     1896    ; a harem girl
-M 0     1713     8     1896    ; a harem girl
-M 0     1713     8     1896    ; a harem girl
-M 0     1713     8     1896    ; a harem girl
-M 0     1713     8     1896    ; a harem girl
-M 0     1713     8     1896    ; a harem girl
-M 0     1713     8     1896    ; a harem girl
-D 0     1896     0     0    ; Harem
-M 0     1723     32     1897    ; the sultans guard
-M 0     1712     1     1898    ; The Sultan
-D 0     1898     0     0    ; Throne Room
-D 0     1898     1     0    ; Throne Room
-D 0     1898     2     0    ; Throne Room
-M 0     1714     1     1900    ; the jailor
-G 1     1768     1          ; the jail key
-D 0     1900     1     1    ; Jailor's Room
-D 0     1900     4     1    ; Jailor's Room
-D 0     1901     0     2    ; Tunnel in the Dungeon
-D 0     1901     2     2    ; Tunnel in the Dungeon
-D 0     1901     3     1    ; Tunnel in the Dungeon
-D 0     1902     0     2    ; Tunnel in the Dungeon
-D 0     1902     2     2    ; Tunnel in the Dungeon
-D 0     1903     0     2    ; Tunnel in the Dungeon
-D 0     1903     2     2    ; Tunnel in the Dungeon
-D 0     1904     0     2    ; Tunnel in the Dungeon
-D 0     1904     1     1    ; Tunnel in the Dungeon
-D 0     1904     2     2    ; Tunnel in the Dungeon
-M 0     1744     1     1905    ; the wolverine
-D 0     1905     3     1    ; Secret Cell
-M 0     1733     1     1906    ; the chimera
-D 0     1906     2     2    ; Cell
-M 0     1732     1     1907    ; the behir
-D 0     1907     2     2    ; Cell
-M 0     1730     5     1908    ; the death dog
-M 0     1730     5     1908    ; the death dog
-M 0     1730     5     1908    ; the death dog
-M 0     1730     5     1908    ; the death dog
-M 0     1730     5     1908    ; the death dog
-D 0     1908     2     2    ; Cell
-M 0     1728     1     1909    ; the cryohydra
-D 0     1909     2     2    ; Cell
-M 0     1735     1     1910    ; the giant hornet
-D 0     1910     0     2    ; Cell
-M 0     1734     1     1911    ; the couatl
-D 0     1911     0     2    ; Cell
-M 0     1731     1     1912    ; the spotted lion
-D 0     1912     0     2    ; Cell
-M 0     1729     1     1913    ; the minotaur lizard
-D 0     1913     0     2    ; Cell
-M 0     1749     5     1959    ; an Efreet
-M 0     1749     5     1959    ; an Efreet
-M 0     1749     5     1959    ; an Efreet
-R 0     100     10
-X 1     1769     1959
-O 2     1769     7     1959    ; The Daemon Claw
-D 0     1959     4     2    ; Igor's Secret Chamber
-X 1     1696     1960
-O 0     1696     0     1960    ; a bag
-X 0     1700     1961
-O 0     1700     175     1961    ; a cup
-X 0     1700     1961
-O 0     1700     175     1961    ; a cup
-X 0     1700     1961
-O 0     1700     175     1961    ; a cup
-X 0     1695     1962
-O 0     1695     62     1962    ; a bread
-X 0     1695     1962
-O 0     1695     62     1962    ; a bread
-D 0     1962     1     0    ; In the mountains
-X 0     1700     1963
-O 0     1700     175     1963    ; a cup
-X 0     1770     1964
-O 0     1770     6     1964    ; an iron sceptre
-X 0     1695     1965
-O 0     1695     62     1965    ; a bread
-X 0     1700     1968
-O 0     1700     175     1968    ; a cup
-X 0     1700     1968
-O 0     1700     175     1968    ; a cup
-M 0     1711     27     2001    ; the vulture
-M 0     1708     1     2004    ; Raistlin
-D 0     2007     3     0    ; Under the dock
-M 0     1748     1     2008    ; the Ixitxachitl
-D 0     2008     1     0    ; Lair of the Ixitxachitl
-S
+#LAYOUT
+1812 1 800 3200 850 3250
+1813 1 100 3300 150 3350
+1814 1 100 3500 150 3550
+1815 1 1350 2500 1400 2550
+1816 1 1350 2500 1400 2550
+1817 1 300 3300 350 3350
+1818 1 300 3500 350 3550
+1819 1 300 3700 350 3750
+1820 1 1350 2500 1400 2550
+1821 1 500 3300 550 3350
+1822 1 500 3500 550 3550
+1823 1 1350 2500 1400 2550
+1824 1 1350 2500 1400 2550
+1825 1 1550 2500 1600 2550
+1826 1 1350 2500 1400 2550
+1827 1 1350 2700 1400 2750
+1828 1 700 3300 750 3350
+1829 1 700 3500 750 3550
+1830 1 1350 2500 1400 2550
+1831 1 1350 2500 1400 2550
+1832 1 1350 2500 1400 2550
+1833 1 1550 2500 1600 2550
+1834 1 1550 2700 1600 2750
+1835 1 1350 2500 1400 2550
+1836 1 1350 2500 1400 2550
+1837 1 1350 2500 1400 2550
+1838 1 1350 2500 1400 2550
+1839 1 1350 2500 1400 2550
+1840 1 1350 2500 1400 2550
+1841 1 1350 2700 1400 2750
+1842 1 1550 2500 1600 2550
+1843 1 1550 2700 1600 2750
+1844 1 1350 2500 1400 2550
+1845 1 1350 2500 1400 2550
+1846 1 1350 2500 1400 2550
+1847 1 1350 2500 1400 2550
+1848 1 1550 2700 1600 2750
+1849 1 1350 2500 1400 2550
+1850 1 1350 2700 1400 2750
+1851 1 1350 2500 1400 2550
+1852 1 1350 2700 1400 2750
+1853 1 1350 2500 1400 2550
+1854 1 1350 2500 1400 2550
+1855 1 1650 2600 1700 2650
+1856 1 1350 2500 1400 2550
+1857 1 1250 2600 1300 2650
+1858 1 1350 2700 1400 2750
+1859 1 1350 2500 1400 2550
+1860 1 1350 2500 1400 2550
+1861 1 1350 2500 1400 2550
+1862 1 1350 2500 1400 2550
+1863 1 1350 2500 1400 2550
+1864 1 1350 2500 1400 2550
+1865 1 1350 2500 1400 2550
+1866 1 1550 2500 1600 2550
+1867 1 1350 2700 1400 2750
+1868 1 1350 2500 1400 2550
+1869 1 1150 2500 1200 2550
+1870 1 1750 2300 1800 2350
+1871 1 1350 2500 1400 2550
+1872 1 1550 2300 1600 2350
+1873 1 1350 2500 1400 2550
+1874 1 1150 2300 1200 2350
+1875 1 950 2300 1000 2350
+1876 1 1350 2500 1400 2550
+1877 1 1350 2500 1400 2550
+1878 1 1550 2500 1600 2550
+1879 1 1550 2500 1600 2550
+1880 1 1750 2100 1800 2150
+1881 1 1550 2100 1600 2150
+1882 1 1350 2100 1400 2150
+1883 1 1150 2100 1200 2150
+1884 1 950 2100 1000 2150
+1885 1 1750 1900 1800 1950
+1886 1 1550 1900 1600 1950
+1887 1 1350 1900 1400 1950
+1888 1 1150 1900 1200 1950
+1889 1 950 1900 1000 1950
+1890 1 1750 1700 1800 1750
+1891 1 1550 1700 1600 1750
+1892 1 1350 1700 1400 1750
+1893 1 1150 1700 1200 1750
+1894 1 950 1700 1000 1750
+1895 1 1750 1500 1800 1550
+1896 1 1550 1500 1600 1550
+1897 1 1350 1500 1400 1550
+1898 1 1150 1500 1200 1550
+1899 1 950 1500 1000 1550
+1900 1 1050 2000 1100 2050
+1901 1 1050 2200 1100 2250
+1902 1 1050 2400 1100 2450
+1903 1 1050 2600 1100 2650
+1904 1 1050 2800 1100 2850
+1905 1 1050 3000 1100 3050
+1906 1 850 2200 900 2250
+1907 1 850 2400 900 2450
+1908 1 850 2600 900 2650
+1909 1 850 2800 900 2850
+1910 1 1250 2200 1300 2250
+1911 1 1250 2400 1300 2450
+1912 1 1250 2600 1300 2650
+1913 1 1250 2800 1300 2850
+1914 1 1350 2300 1400 2350
+1928 1 1550 2500 1600 2550
+1929 1 2750 2700 2800 2750
+1930 1 2750 2900 2800 2950
+1931 1 2750 3100 2800 3150
+1932 1 2750 4500 2800 4550
+1933 1 1750 2700 1800 2750
+1934 1 1750 2900 1800 2950
+1935 1 1750 3100 1800 3150
+1943 1 1750 2500 1800 2550
+1944 1 1950 2500 2000 2550
+1945 1 2150 2500 2200 2550
+1946 1 2350 2500 2400 2550
+1947 1 2550 2500 2600 2550
+1948 1 2750 2500 2800 2550
+1949 1 2950 2500 3000 2550
+1950 1 3150 2500 3200 2550
+1951 1 3350 2500 3400 2550
+1952 1 3550 2500 3600 2550
+1953 1 2750 3300 2800 3350
+1954 1 2750 3500 2800 3550
+1955 1 2750 3700 2800 3750
+1956 1 2750 3900 2800 3950
+1957 1 2750 4100 2800 4150
+1958 1 2750 4300 2800 4350
+1959 1 1450 2400 1500 2450
+1960 1 2750 2100 2800 2150
+1961 1 2750 2300 2800 2350
+1962 1 2750 2300 2800 2350
+1963 1 2550 2300 2600 2350
+1964 1 2550 2300 2600 2350
+1965 1 2950 2300 3000 2350
+1966 1 2750 2100 2800 2150
+1967 1 2750 2300 2800 2350
+1968 1 2950 2300 3000 2350
+1969 1 2550 2100 2600 2150
+1970 1 2550 1900 2600 1950
+1971 1 2550 1700 2600 1750
+1972 1 2550 1500 2600 1550
+1973 1 2550 1300 2600 1350
+1974 1 2550 1100 2600 1150
+1975 1 2750 1100 2800 1150
+1976 1 2750 900 2800 950
+1977 1 2750 700 2800 750
+1978 1 2750 500 2800 550
+1979 1 2750 300 2800 350
+1980 1 2750 100 2800 150
+1981 1 2150 2500 2200 2550
+1982 1 2150 2300 2200 2350
+1983 1 2150 2100 2200 2150
+1984 1 2150 1900 2200 1950
+1990 1 1150 2500 1200 2550
+1991 1 950 2500 1000 2550
+1992 1 750 2500 800 2550
+1993 1 1750 3300 1800 3350
+1994 1 1750 3500 1800 3550
+1995 1 1750 3700 1800 3750
+1996 1 1550 3700 1600 3750
+1997 1 1150 3700 1200 3750
+1998 1 1350 3900 1400 3950
+1999 1 1350 2700 1400 2750
+2000 1 1350 2900 1400 2950
+2001 1 1350 3100 1400 3150
+2002 1 1350 3300 1400 3350
+2003 1 1350 3500 1400 3550
+2004 1 1350 3700 1400 3750
+2005 1 1550 3900 1600 3950
+2006 1 1150 3900 1200 3950
+2007 1 1450 3800 1500 3850
+2008 1 1450 3600 1500 3650
+~
