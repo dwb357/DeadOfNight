@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:09 $
+*  $Revision: 1.100 $
 ************************************************************************* */
 
 #include "system.h"
@@ -244,10 +244,7 @@ void do_save(COMMAND_ARGS) {
     equip_align_update(ch);
 
     if(!ch->is_modified())
-    {
-	send_to_char("Don't be annoying.\n\r", ch);
 	return;
-    }
 
     if(cmd != cmd_fake)
         send_to_char("Saving.\n\r", ch);

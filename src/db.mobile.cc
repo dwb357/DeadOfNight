@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/02/25 06:34:10 $
-*  $Revision: 1.106 $
+*  $Author: dead $
+*  $Date: 2003/02/26 12:10:12 $
+*  $Revision: 1.107 $
  */
 
 #include "system.h"
@@ -1399,7 +1399,7 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 }
 
 #define kMaxSave	1
-#define kSaveDelay	(PULSE_PER_REAL_SEC * 60)
+#define kSaveDelay	(5 * PULSE_PER_REAL_SEC * 60)
 
 class SaveRequest
 {
