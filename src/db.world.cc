@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/04/10 10:59:57 $
-*  $Revision: 1.87 $
+*  $Author: smith $
+*  $Date: 2003/04/21 17:13:43 $
+*  $Revision: 1.88 $
  */
 
 #include "system.h"
@@ -823,7 +823,8 @@ void reset_zone(int zone) {
                               virt_object((*cmd).arg1));
                 } else {
                     if (obj->cost_per_day!=-1&&obj_index[(*cmd).arg1].limit==1)
-                        print_log("Item %s, has load limit 1 and is rentable",OBJ_NAME(obj).c_str());
+                        print_log("Item %d, has load limit 1 and is rentable",
+				  ObjVnum(obj));
                     obj_to_room(obj, (*cmd).arg3);
                     (*cmd).succ = 1;
                 }
