@@ -43,7 +43,8 @@ This bird is the size of a crane.  Its beak, claws, and wings are made of metal.
 #10390
 metal beak~
 a metal beak~
-There is a metal beak here slowly rusting.~
+There is a metal beak here slowly rusting.
+~
 use~
 5 0 24577 0
 2 3 2 0
@@ -285,13 +286,13 @@ S
 ruined_temple~
 10402 20 2
 M 0     10391     2     10398    scylla
-G 0     10391     1          amulet
+G 1     10391     1          amulet
 M 0     10393     3     10393    stymphallian bird
-G 0     10390     1          metal beak
+G 1     10390     1          metal beak
 M 0     10393     2     10399    stymphallian bird
-G 0     10392     1          gold feather
+G 1     10392     1          gold feather
 M 0     10393     3     10396    stymphallian bird
-G 0     10392     1          gold feather
+G 1     10392     1          gold feather
 M 0     10392     3     10399    aleoid
 M 0     10392     1     10400    aloeid
 M 0     10390     5     10394    orthrus
