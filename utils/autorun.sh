@@ -37,6 +37,9 @@ while (1)
     gzip                  log/syslog.6
   endif
 
+  # back up player files
+  tar czf lib/players/`date '+%Y%m%d.%H%M'`.tgz -C lib players.d
+
   echo "autoscript starting game `date`" >& syslog
 
   # make sure tinyworld.* files are up to date   
