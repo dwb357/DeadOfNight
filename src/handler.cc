@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 20:35:01 $
-*  $Revision: 1.46 $
+*  $Date: 1998/01/21 22:36:14 $
+*  $Revision: 1.47 $
  ************************************************************************* */
 
 #include "config.h"
@@ -477,7 +477,6 @@ void extract_char(struct char_data *ch)
     struct affected_type *af;
     struct obj_data *i;
     struct char_data *k;
-    struct descriptor_data *t_desc;
     int was_in, j;
   
     if (ch->followers || ch->master)
@@ -549,8 +548,6 @@ void extract_char(struct char_data *ch)
     /* pull the char from the list */
     char_from_world(ch);
     
-    t_desc = ch->desc;
-
     affect_remove_all(ch);
     
     /* make sure we don't leave events dangling around */
@@ -561,13 +558,13 @@ void extract_char(struct char_data *ch)
 	    ch->timers[j] = 0;
 	}
     
-    if (!IS_PC(ch) || !t_desc)
+    if (!IS_PC(ch) || !ch->desc)
     {
 	delete ch;
     }
     else
     {
-	t_desc->connected = CON_DISCONNECT;
+	ch->desc->connected = CON_DISCONNECT;
     }
     
     actor_died(ch);		/* if we were the currently acting */
