@@ -6,7 +6,7 @@ surroundings.  The forest seems to be the very image that comes to your
 mind when you think of a forest.  A small path has been worn in the
 ground, winding between the trees in a roughly north-south direction.
 ~
-0 0 3
+0 4 3
 D0
 ~
 ~
@@ -783,7 +783,7 @@ A large ferocious bear is here, ready to attack!~
 This large bear stands 8' tall when on all fours.  It's huge paws look to
 be forbidable, and quite lethal.  Blood drips from its huge teeth.
 ~
-294952 33817088 -1000 A 5
+295016 33817088 -1000 A 5
 75 -54 -54 75d8+3960 8d8+39
 -1 0 0 13
 7 7 3 57458 0 128
@@ -807,7 +807,7 @@ A skeletal looking giant rabbit stands here, ready to attack!~
 This rabbit is absolutley huge.  Standing nearly 15' tall, it looks as
 though this would be indeed a fierce foe.
 ~
-294952 262656 -1000 A 5
+295016 262656 -1000 A 5
 65 -44 -44 65d8+2954 7d8+34
 -1 0 0 14
 7 7 3 27656 2 128
@@ -819,7 +819,7 @@ A skeletal fox is here, ready to kill!
 This fox is enormous.  He looks fierce and may well shred you to ribbons
 if he so wishes.
 ~
-294952 262656 -1000 A 5
+295016 262656 -1000 A 5
 70 -49 -49 70d8+3439 7d8+39
 -1 0 0 13
 7 7 0
@@ -831,7 +831,7 @@ A skeletal wolf stands here waiting to kill.
 This wolf is huge, towering over you.  You think maybe you should leave
 it alone for your own safety.
 ~
-294952 262656 -1000 A 5
+295016 262656 -1000 A 5
 75 -54 -54 75d8+3960 8d8+39
 -1 0 0 13
 7 7 3 229408 27650 128
