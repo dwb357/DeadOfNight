@@ -27,8 +27,6 @@ Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 // because curses.h defines a clear macro that conflicts with iostream. Sigh.
 #include "CursesW.h"
 
-#if _G_HAVE_CURSES
-
 #ifndef OK
 #define OK (1)
 #endif
@@ -253,5 +251,3 @@ CursesWindow::~CursesWindow()
     (*lib_error_handler)("CursesWindow", "Too many windows destroyed");
   }
 }
-
-#endif /* _G_HAVE_CURSES */

@@ -1,7 +1,5 @@
 #include "misc.h"
 
-#include <stdlib.h>
-
 // parse a aDy+z expression, if average is true return average expression
 // value, otherwise generate a random value based on the expression
 

@@ -1,5 +1,6 @@
 #pragma implementation "ListEditor.h"
 
+#include "CursesW.h"
 #include "Object.h"
 #include "Room.h"
 #include "Mobile.h"
@@ -13,10 +14,11 @@
 #include <fstream.h>
 #include <unistd.h>
 #include <linux/termios.h>
+#include <errno.h>
 
 extern "C" 
 {
-#include <curses.h>
+#include <ncurses.h>
 #include <signal.h>
 };
 
@@ -104,8 +106,9 @@ int CheckCreate(const char* name);
 
 inline void catch_signal(int signo, __sighandler_t handler)
 {
-    struct sigaction	action = { handler, 0, 0, 0 };
+    struct sigaction	action = { handler, { }, 0, 0 };
     
+    sigemptyset(&action.sa_mask);
     sigaction(signo, &action, NULL);
 }
 

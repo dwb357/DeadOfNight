@@ -9,7 +9,8 @@ SRCS =	main.cc ListEditor.cc 				\
 	Editors.cc Flags.cc Select.cc			\
 	Simulator.cc					\
 	YNDialog.cc					\
-	diku.cc constants.cc CursesW.cc misc.cc
+	diku.cc constants.cc misc.cc			\
+	CursesW.cc
 
 HDRS =	edit.h			\
 	diku.h			\
@@ -27,7 +28,6 @@ HDRS =	edit.h			\
 	Simulator.h		\
 	YNDialog.h		\
 	constants.h 		\
-	CursesW.h		\
 	misc.h
 	
 OBJS =	$(SRCS:.cc=.o)
@@ -44,7 +44,7 @@ clean:
 	-rm -f edit *.o Depends *~
 
 Depends:$(SRCS) $(HDRS)
-	g++ -M $(CXXFLAGS) $(SRCS) > Depends
+	-g++ -M $(SRCS) > Depends >& /dev/null
 
 TAGS:	$(SRCS) $(HDRS)
 	etags $(SRCS) $(HDRS)

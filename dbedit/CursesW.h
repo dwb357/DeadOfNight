@@ -23,8 +23,6 @@ Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 #endif
 #define _CursesWindow_h
 
-#include   <_G_config.h>
-
 #if defined(__bsdi__) || defined(__NetBSD__) || defined(__FreeBSD__)
 #define _begx begx
 #define _begy begy
@@ -32,7 +30,6 @@ Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 #define _maxy maxy
 #endif
 
-#if _G_HAVE_CURSES
 // Even many system which mostly have C++-ready header files,
 // do not have C++-ready curses.h.
 extern "C" {
@@ -60,8 +57,6 @@ inline int (clear)()  { return clear(); }
 #ifdef clearok
 inline int (clearok)(WINDOW* win, int bf)  { return clearok(win, bf); }
 #undef clearok
-#else
-extern "C" int clearok(WINDOW*, bool);
 #endif
 #ifdef clrtobot
 inline int (clrtobot)()  { return clrtobot(); }
@@ -116,8 +111,6 @@ inline int (insertln)()  { return insertln(); }
 #ifdef leaveok
 inline int (leaveok)(WINDOW* win, int bf)  { return leaveok(win, bf); }
 #undef leaveok
-#else
-extern "C" int leaveok(WINDOW* win, bool bf);
 #endif
 #ifdef move
 inline int (move)(int x, int y)  { return move(x, y); }
@@ -130,12 +123,6 @@ inline int (rfresh)()  { return refresh(); }
 #ifdef scrollok
 inline int (scrollok)(WINDOW* win, int bf)  { return scrollok(win, bf); }
 #undef scrollok
-#else
-#ifndef hpux
-extern "C" int scrollok(WINDOW*, bool);
-#else
-extern "C" int scrollok(WINDOW*, char);
-#endif
 #endif
 #ifdef standend
 inline int (standend)()  { return standend(); }
@@ -332,7 +319,7 @@ public:
 // erasure
   int            erase();
   int            clear();
-  int            clearok(bool bf);
+  int            clearok(int bf);
   int            clrtobot();
   int            clrtoeol();
   int            delch();
@@ -537,7 +524,7 @@ inline int CursesWindow::refresh()
   return ::wrefresh(w); 
 }
 
-inline int CursesWindow::clearok(bool bf)             
+inline int CursesWindow::clearok(int bf)             
 {
   return ::clearok(w,bf); 
 }
@@ -599,5 +586,4 @@ inline CursesWindow* CursesWindow::sibling()
   return sib;
 }
 
-#endif /* _G_HAVE_CURSES */
 #endif

@@ -1,7 +1,9 @@
 #ifndef EDIT_H
 #define EDIT_H
 
+#if 0
 #include <sys/types.h>
+#endif
 
 #if !defined(__GNUC__) || __GNUC__ < 2 || __GNUC_MINOR__ < 6
 typedef ubyte		bool;

@@ -6,7 +6,6 @@
 #include "diku.h"
 #include "constants.h"
 
-#include <stdlib.h>
 #include <string.h>
 
 #define	EDIT_COLS	78

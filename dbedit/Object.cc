@@ -6,7 +6,6 @@
 #include <linux/termios.h>
 #include "CursesW.h"
 #include <string.h>
-#include <stdlib.h>
 
 #include "Editors.h"
 #include "diku.h"

@@ -7,7 +7,6 @@
 #include "Editors.h"
 
 #include <string.h>
-#include <stdlib.h>
 #include <ctype.h>
 
 #define	EDIT_COLS	78
