@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:05:17 $
+*  $Revision: 1.38 $
 */
 #include "system.h"
 
@@ -39,6 +39,7 @@
 #include "vnum.h"
 #include "channels.h"
 #include "util_num.h"
+#include "spell_util.h"
 
 void do_bleed(COMMAND_ARGS) {
     // use the social if they don't have the skill
@@ -241,7 +242,10 @@ void do_shapeshift(COMMAND_ARGS) {
     mob->mana = ch->mana;
     mob->max_move = ch->max_move;
     mob->move = ch->move;
-
+    if (ch->master) {
+        stop_follower(ch, false);
+    }
+   stop_all_followers(ch);
     char_to_room(mob, room);
 
     if(vnum == VAMPIRE_MIST) {
