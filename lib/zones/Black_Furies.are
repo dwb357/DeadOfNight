@@ -965,7 +965,7 @@ S
 0
 30652
 0
-30678
+30671
 8
 20
 0
@@ -994,7 +994,7 @@ S
 0
 30654
 0
-30651
+30653
 8
 20
 0
@@ -1011,7 +1011,7 @@ M 0     30652     1     30678    Cook shopkeeper athor kitchen
 G 1     30651     25          Black Berry
 G 2     30652     25          Clear Blue Potion
 M 0     30653     1     30651    Healer blackfuries, level 30 cleric healer name diana
-M 0     30654     1     30653    Queen mab Shopkeeper lava chamber
+M 0     30654     1     30651    Queen mab Shopkeeper lava chamber
 G 1     30650     500          Black Rose
 O 0     30654     1     30651    Fountain lavachamber
 O 0     30655     1     30651    blackfuries board prattle lava chambre
