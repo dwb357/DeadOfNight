@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/28 08:01:20 $
-*  $Revision: 1.47 $
+*  $Date: 1998/12/30 00:37:40 $
+*  $Revision: 1.48 $
  ************************************************************************* */
 
 #include "config.h"
@@ -702,9 +702,13 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
 
 	if (!success)
 	{			/* 101% is failure */
+	    room_data*	rp = real_roomp(ch->in_room);
+
 	    send_to_char("You lost your concentration!\n\r", ch);
 	    use_mana(ch, USE_MANA(ch, spell) / 2);
-	    LearnFromMistake(ch, spell->skill, 0);
+	    
+	    if(rp && !IS_SET(rp->room_flags, NO_MAGIC))
+		LearnFromMistake(ch, spell->skill, 0);
 	}
 	else if(!check_nomagic(ch))
 	{
