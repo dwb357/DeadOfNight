@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/20 21:46:33 $
+*  $Revision: 1.14 $
 ************************************************************************* */
 
 #include "system.h"
@@ -43,7 +43,7 @@ void game_data::kill(void) {
 }
 
 const sstring_t& game_data::StrIdent(void) const {
-    if(mStrIdent == "")
+    if(mStrIdent == ""|| mStrIdent_Ident!=Ident())
     {
 	char		buf[32];
 

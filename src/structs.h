@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/12/12 08:52:42 $
-*  $Revision: 1.105 $
+*  $Author: smith $
+*  $Date: 2003/01/20 01:54:23 $
+*  $Revision: 1.106 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -106,6 +106,7 @@ protected:
         currentMax++;
         mLive = true;
         mStack = iStack;
+        mStrIdent_Ident=0;
     };
 
 
@@ -157,6 +158,7 @@ private:
     bool	mLive;
     bool	mStack;
     sstring_t	mStrIdent;
+    GAMEDATA	mStrIdent_Ident;
 };
 
 class obj_data;
