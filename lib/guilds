@@ -14,7 +14,7 @@ end
 create CGuild
 	number	4
 	name	"Kindred"
-	master	"Dracula"
+	master	"Onigami"
 	sponsor	"Kajl"
 	entry	30
 	enlist	3
