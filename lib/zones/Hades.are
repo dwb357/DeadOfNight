@@ -40,7 +40,7 @@ F
 #5702
 guardian warrior skeletal~
 a skeletal warrior~
-A skeletal warrior guards the way back to Graecia
+A skeletal warrior guards the way back to Graecia.
 ~
 This creature was once a powerful warrior in his mortal days, but now his
 only care is that you don't leave the underworld.
@@ -373,7 +373,7 @@ D1
 ~
 gate
 ~
-3 5700 5702
+7 5700 5702
 D3
 ~
 ~
@@ -384,7 +384,7 @@ Junction in Hades~
   You are standing in the middle of a fiery hot trail that goes in all
 directions.  To the south you can hear screams of anguish and suffering.
 The path seems brighter and you hear soothing music to the north.  To the
-west is a pitch-black gate blocking your passage.  And to the east is a
+west is a pitch-black gate blocking your passage, and to the east is a
 shining path that leads into a large cave. 
 ~
 46 9 0
@@ -404,7 +404,7 @@ D3
 ~
 gate
 ~
-3 5700 5701
+7 5700 5701
 S
 #5703
 A Golden Field~
@@ -464,7 +464,7 @@ D3
 D4
 A huge gate carved from white obsidian block your passage~
 gate~
-3 5701 6312
+7 5701 6312
 S
 #5706
 Pleasure Room~
@@ -525,7 +525,7 @@ D3
 S
 #5709
 The Amputation Room~
-  You see various limbs, and other body parts scattered throughout this
+  You see various limbs and other body parts scattered throughout this
 room.  There are more implements of torture here, but you notice the
 variety of chopping devices and sharp swords.  There is also a huge
 guillotine in the center of the room, and standing behind it is a man
@@ -681,7 +681,7 @@ collection bowl.  To the north is a huge black door.
 D0
 This is a huge black door set into the northern wall.~
 door black~
-3 5705 5718
+7 5705 5718
 D1
 ~
 ~

@@ -93,7 +93,7 @@ It appears to be formed of fire and diamonds, and it loves to kill!
 34 0 -1000 A 2
 30 -9 -9 30d8+588 3d8+17
 -1 6000 110000 26
--1 -1 1
+-1 -1 0
 P
 generic_thief
 S
@@ -138,7 +138,7 @@ L
 #5301
 shield black~
 the shield of the Black Heart~
-A gleaming black shield marked in relief with a heart has been dropped
+A gleaming black shield marked with a heart has been dropped here.
 here.
 ~
 ~
@@ -286,7 +286,7 @@ A fabulous treasure lies on the floor!
 #5312
 key dark~
 a dark key~
-A dark key has been dropped here
+A dark key has been dropped here.
 ~
 ~
 18 0 1 0
@@ -472,7 +472,7 @@ D4
 D5
 ~
 secret~
-37 5312 5313
+39 5312 5313
 S
 #5309
 Room of Evil Recreation~

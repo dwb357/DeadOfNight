@@ -6,7 +6,7 @@ Dundred Kalos, the shop's owner, is here organizing his shelves.
 ~
 As one might expect from someone brave enough to live on the savage
 frontier, Dundred Kalos is a very large man.  He stands seventy four
-inches tall, with muscles bulging apparent underneath his simple tunic.
+inches tall, with muscles bulging apparent underneath his simple tunic. 
 In contrast to his rugged nature, Dundred always is seen with a bright
 smile and welcomes the chance to talk to customers.
 ~
@@ -77,13 +77,12 @@ A well is in the middle of the compound.
 ~
 17 0 0 0
 1000 1000 0 0
-1000 0 -1
+1000 0 0
 E
 well~
-A ring of stones are set around the edge of this well.  A bucket tied to
+  A ring of stones is set around the edge of this well.  A bucket tied to
 a rock by a long rope sits next to the well.  Peering into the well you
 can see a pool of water not very far down.
-
 ~
 P
 Fountain
@@ -98,7 +97,7 @@ A strip of dried meat lies here.
 1 25 5
 E
 jerky venison meat~
-This strip of dried deer meat makes your mouth water.
+  This strip of dried deer meat makes your mouth water.
 ~
 L
 1
@@ -113,7 +112,7 @@ A shiny canteen is here.
 2 20 4
 E
 canteen~
-A tin canteen provides about a day's worth of drink.
+  A tin canteen provides about a day's worth of drink.
 ~
 L
 1
@@ -130,7 +129,7 @@ A
 14 10
 E
 boots leather~
-This is a pair of durable leather boots, excellent for protecting your
+  This is a pair of durable leather boots, excellent for protecting your
 feet from the stones and swamps which abound in this region.
 ~
 L
@@ -146,7 +145,7 @@ A leather backpack has been dropped here.
 4 50 10
 E
 backpack leather~
-The sturdy leather pack provides plenty of space for supplies.
+  The sturdy leather pack provides plenty of space for supplies.
 ~
 L
 1
@@ -161,7 +160,7 @@ A breast plate of hardened leather has been dropped here.
 20 500 100
 E
 armor hardened leather breast~
-This breast plate of cured leather provides a fair amount of protection
+  This breast plate of cured leather provides a fair amount of protection
 at a reasonable cost.
 ~
 L
@@ -177,7 +176,7 @@ A long bladed hunting knife lies here in the dirt.
 4 100 20
 E
 knife hunting~
-This knife has a long blade with a simple wooden handle.
+  This knife has a long blade with a simple wooden handle.
 ~
 L
 1
@@ -192,7 +191,7 @@ A small flask was dropped here.
 1 5000 1000
 E
 elixir herbal flask healing~
-A pungent odor emanates from this ceramic vial.  Its contents are
+  A pungent odor emanates from this ceramic vial.  Its contents are
 contained by a small plug of soft wood.
 ~
 L
@@ -292,8 +291,8 @@ vegetables make a colorful sight, with the bright yellows of the squash,
 the oranges of the pumpkins, the reds of the tomatoes, and the almost
 glowing violet of the eggplants mixing with the various shades of greens
 of the foliage.  The walls of the fort protect the north and west sides
-of the garden. To the west is the side of Kalos' shop, and the road is to
-the south.
+of the garden.  To the west is the side of Kalos' shop, and the road is
+to the south.
 ~
 0 524288 2
 D2
@@ -305,7 +304,7 @@ S
 #7154
 The Black Moon Tavern~
   The room is mostly filled with several wooden tables surrounded with
-crude chairs.  A polished bar sits near the western wall of this room.
+crude chairs.  A polished bar sits near the western wall of this room. 
 The pleasant smell of a home cooked meal drifts through the kitchen
 entrance behind the bar.  The north wall is taken up by a flight of
 stairs leading up to the receptionist and private rooms.  A curtained
@@ -331,11 +330,11 @@ stair staircase~
 S
 #7155
 The Common Room~
-  A low fire burns in the large fireplace is set in the southern wall of
-the room.  Several chairs are gathered around the hearth, and wide
-benches line the walls.  Several tired travelers occupy some of the
-seats, talking quietly among a small group or lying on a bench attempting
-to catch a short nap.
+  A low fire burns in the large fireplace set in the southern wall of the
+room.  Several chairs are gathered around the hearth, and wide benches
+line the walls.  Several tired travelers occupy some of the seats,
+talking quietly among a small group or lying on a bench attempting to
+catch a short nap.
 ~
 0 524316 0
 D1
@@ -403,7 +402,7 @@ S
 #7159
 A Small Altar~
   A small altar has been erected here, used in the worship of the gods.
-You get a sense of peace, and serenity here.  A bulletin board sits
+You get a sense of peace and serenity here.  A bulletin board sits
 against the wall.
 ~
 0 1311932 0

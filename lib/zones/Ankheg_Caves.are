@@ -96,7 +96,7 @@ F
 #10660
 corpse traveler~
 a slain traveler~
-A poor helpless fool seems to have fallen victim to the ankhegs
+A poor helpless fool seems to have fallen victim to the ankhegs.
 ~
 The corpse looks as if it has been dead for quite some time.  It has been
 half eaten and torn apart.
@@ -183,7 +183,7 @@ A
 14 -30
 E
 shell shield~
-aaIt would prove to be a very protective shield.
+  It would prove to be a very protective shield.
 ~
 L
 40
@@ -284,7 +284,7 @@ S
 #10656
 A Dark Tunnel~
   Climbing down from what you can tell was about twenty feet, you have
-found that it is even darker here than what you had originally thought.
+found that it is even darker here than what you had originally thought. 
 By using what's left of the light outside, you are able to tell that this
 tunnel extends very far and is very narrow.  Just as you take a step
 forward, you swear that you hear some type of clicking sound.  You decide
@@ -413,7 +413,7 @@ The Wide Tunnel Continues~
   The wide tunnel continues for some time.  You catch a glimpse of more
 of those strange creatures that you had seen before.  Yet every time you
 see one of them it seems to be larger and larger.  You wonder if it's the
-same one you keep seeing over and over again, or many different ones.
+same one you keep seeing over and over again, or many different ones. 
 Something makes you hope it's just one.
 ~
 0 1 0
@@ -595,7 +595,7 @@ S
 Dirt Passage~
   The ground is covered in very fine sand.  You now must crouch to
 proceed through this small passage.  You twitch as you recognize the
-clicking sound which you have learned to loath.  Almost at a crawl, you
+clicking sound which you have learned to loathe.  Almost at a crawl, you
 proceed.
 ~
 0 257 0 4
@@ -913,8 +913,8 @@ S
 Ankheg Resting Ground~
   Many ankhegs lay about feeding on various carcasses.  The horrible
 smell of digestive juices and rotten flesh hangs in the air.  As you walk
-by you are almost hit by a dismembered arm thrown by an ankheg.  He seems
-to be done with it, or so it seems.
+by you are almost hit by a dismembered arm thrown by an ankheg.  He is
+done with it, or so it seems.
 ~
 0 1 0
 D3
@@ -1028,8 +1028,8 @@ S
 Northwest Ankheg Lair~
   Many ankhegs stand here.  They look like they would enjoy devouring
 you!  As you pass, they emit a sharp clicking noise.  If you hadn't
-passed a pile of putrid flesh, covering your scent, they might decide to
-chase you!
+passed a pile of putrid flesh, covering your scent, they might have
+decided to chase you!
 ~
 0 1 0
 D1
@@ -1095,8 +1095,8 @@ D1
 S
 #10701
 A Large Hole~
-  You see a large hole leading straight down.  These tunnels never seem
-to never end!  You feel a tremor in the ground from a passing ankheg,
+  You see a large hole leading straight down.  These tunnels seem to
+never end!  You feel a tremor in the ground from a passing ankheg,
 searching for someone new and interesting to feed on.  Be careful!
 ~
 0 1 0
@@ -1252,8 +1252,8 @@ S
 #10710
 Fresh Ankheg Lair~
   As you walk through the passage you enter into a rather large ankheg
-lair.  It seems the tunnel are in was just their new nest and, to your
-misfortune, could also be your death!
+lair.  It seems the tunnel you are in was just their new nest and, to
+your misfortune, could also be your death!
 ~
 0 1 0
 D0
@@ -1278,7 +1278,7 @@ D3
 S
 #10712
 A Cave Tunnel~
-  This tunnel is almost cave-like, suggesting that it was dug years ago.
+  This tunnel is almost cave-like, suggesting that it was dug years ago. 
 A horrid clicking sound can be heard, but only occasionally and very
 faintly, as if from a long distance away.
 ~
@@ -1294,7 +1294,7 @@ D0
 S
 #10713
 A Cave-like Tunnel~
-  This tunnel is all rock.  You see many rocks and boulders lying about.
+  This tunnel is all rock.  You see many rocks and boulders lying about. 
 There must have been some type of avalanche here, but the avalanche could
 have been years ago from what you can tell.  The sound of the ankhegs can
 be heard from afar.
@@ -1686,7 +1686,7 @@ D1
 0 0 10740
 S
 #10735
-Off-Turn of Southern Cave~
+Off-turn of Southern Cave~
   Here the cave is still rock, yet some part of it is dirt.  This fact
 leads you to believe that you may be going into another freshly dug
 tunnel.
@@ -1702,7 +1702,7 @@ D3
 0 0 10736
 S
 #10736
-Off-Turn of Southern Cave~
+Off-turn of Southern Cave~
   Here the cave is still rock, yet some part of it is dirt.  This fact
 leads you to believe that you may be going into another freshly dug
 tunnel.  
@@ -1718,7 +1718,7 @@ D2
 0 0 10737
 S
 #10737
-Off-Turn of Southern Cave~
+Off-turn of Southern Cave~
   Here the cave is still rock, yet some part of it is dirt.  This fact
 leads you to believe that you may be going into another freshly dug
 tunnel. 
@@ -1734,7 +1734,7 @@ D2
 0 0 10738
 S
 #10738
-Off-Turn of Southern Cave~
+Off-turn of Southern Cave~
   Here the cave is still rock, yet some part of it is dirt.  This fact
 leads you to believe that you may be going into another freshly dug
 tunnel. 
@@ -1750,7 +1750,7 @@ D1
 0 0 10739
 S
 #10739
-Off-Turn of Southern Cave~
+Off-turn of Southern Cave~
   Here the cave is still rock, yet some part of it is dirt.  This fact
 leads you to believe that you may be going into another freshly dug
 tunnel.
