@@ -197,6 +197,61 @@ A golden scroll of knowledge lies here.
 0 0 0
 P
 book
+#30211
+haven quill~
+a quill~
+An elegant feathered pen seems to have lost its owner.
+~
+use~
+21 16 1 0
+0 0 0 0
+1 50 0
+L
+1
+#30212
+haven blank scroll~
+an embossed scroll bearing the official seal of Haven~
+This ivory scroll has been decorated with the official seal of Haven.
+~
+use~
+16 16 1 0
+0 0 0 0
+1 200 0
+L
+1
+#30213
+haven flame board~
+the order of the flame board~
+A ball of flame hovers here, projecting runes upon the northern wall.
+~
+use~
+24 0 0 0
+0 0 0 0
+10000 0 -1
+P
+board -guild=10 -write=1 -read=1 -remove=6
+#30214
+haven shield board~
+the order of the shield board~
+A large elaborately carved shield hovers here.
+~
+use~
+24 0 0 0
+0 0 0 0
+10000 0 -1
+P
+board -guild=10 -write=1 -read=1 -remove=6
+#30215
+haven wisdom board~
+the order of wisdom board~
+A huge, elaborately embossed book leans against the southern wall.
+~
+use~
+24 0 0 0
+0 0 0 0
+10000 0 -1
+P
+board -guild=10 -write=1 -read=1 -remove=6
 #ROOMS
 #30200
 Floating in the Water~
@@ -549,6 +604,7 @@ lodge.
 ~
 0 520 0
 D2
+
 ~
 ~
 0 0 30212
@@ -1168,15 +1224,15 @@ S
 30203
 30204
 30205
-0
-0
+30211
+30212
 1.5
 0.5
 15
 1
 19
-0
-0
+2
+16
 %s I just ain't got it.~
 %s You can't sell what you ain't got.~
 %s Try somebody who cares.~
@@ -1229,6 +1285,12 @@ Haven~
 * AUTHOR: Bhaaaaaaaaaaaaaal
 X 0     30200     30212          Remove Board
 O 0     30200     99     30212    Clan Board
+X 0     30213     30218          Remove flame board (addition 3-9-03, Epona)
+O 0     30213     99     30218    flame board (addition 3-9-03, Epona)
+X 0     30214     30214          Remove shield board (addition 3-9-03, Epona)
+O 0     30214     99     30214    shield board (addition 3-9-03, Epona)
+X 0     30215     30216          Remove wisdom board (addition 3-9-03, Epona)
+O 0     30215     99     30216    wisdom board (addition 3-9-03, Epona)
 X 0     30201     30227          Remove Fountain
 O 0     30201     99     30227    Fountain
 X 0     30202     30227          Remove ATM
@@ -1238,6 +1300,8 @@ M 0     30201     1     30229    Clark (General Storekeeper, level 10)
 G 1     30203     99          Backpack
 G 2     30204     99          Lantern
 G 3     30205     999          Oreo Cookies
+G 4     30211     99          quill pen (addition 3-9-03, Epona)
+G 5     30212     99          Haven blank scroll (addition 3-9-03, Epona)
 M 0     30202     1     30228    Toto (Potion Storekeeper, level 75)
 G 1     30206     999          Blue Potion (heal)
 G 2     30207     999          Translucent Potion (refresh)

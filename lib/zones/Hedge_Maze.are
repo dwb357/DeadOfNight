@@ -1,0 +1,1335 @@
+#MOBILES
+#9900
+gardener man~
+the head gardener~
+A man with grubby hands kneels here.
+~
+He looks studiously at the dirt, as if it might tell him something very
+interesting.
+~
+64 262144 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+3000 0
+6 6 1
+S
+
+~
+F
+
+~
+#9901
+pruner man~
+the pruner~
+A man stands here with an intent look on his face.
+~
+He seems to be deciding just what bit to lop off... hopefully he'll lop
+off a bit of greenery and not a limb or two of a person!
+~
+192 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+1000 0
+7 7 1
+S
+
+~
+F
+
+~
+#9902
+courtier man~
+the courtier~
+A dandy of a dandy chases around.
+~
+This young man has rosy red cheeks (from running so much) and clothes
+that are much too finely made to be used while he plays like this!
+~
+192 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+5000 0
+7 7 1
+S
+
+~
+F
+
+~
+#9903
+courtier woman~
+the courtier~
+A lovely young woman runs around, in slight disarray.
+~
+Her hair was pinned up (there are a few pins still in it!), her dress is
+much too nice to be worn while she plays like this.
+~
+192 262144 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+5000 0
+7 7 2
+S
+
+~
+F
+
+~
+#9904
+child noble girl~
+the girl~
+A thoughtful looking little girl stands here.
+~
+She is in very fine clothing and she looks like she is rather bored.
+~
+192 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+500 0
+7 7 2
+S
+
+~
+F
+
+~
+#9905
+boy noble child~
+the boy~
+A little boy stands here, wearing a grin and little else.
+~
+Someone tried to make him look like a proper young gentleman, but he's
+shed his trousers, his shoes, one sock, and his shirt.  He is still
+wearing a jacket, underclothes, and one sock...
+~
+68 262656 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+500 0
+7 7 1
+S
+
+~
+F
+
+~
+#9906
+servant child~
+the child~
+A grubby little child works diligently here.
+~
+Poor thing, looks like he (or is it a she?) hasn't had a decent meal in a
+while...
+~
+196 262144 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+2 0
+7 7 0
+S
+
+~
+F
+
+~
+#9907
+garden gnome male~
+the garden gnome~
+A strange statue of a gnome trundling a wheelbarrow walks by.
+~
+Oh, wait, it's not a statue.  But the chalky texture of the skin sure
+makes it look like one!
+~
+68 0 -500 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 1500 0 4
+7 7 1
+P
+generic_druid
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9908
+garden gnome female~
+the garden gnome~
+A statue of a gnome with a hoe walks by.
+~
+Oh, it's not a statue after all.  But the skin has an odd chalky texture
+that sure makes it look like plaster.
+~
+68 0 -500 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 1500 0 4
+7 7 2
+P
+generic_druid
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#9909
+topiary goose shrub~
+the shrub~
+A shrub cut to look like a goose stands here.
+~
+The pruning was so cunningly done, that it almost looks like it is alive! 
+I do hope it does not... goose... you.
+~
+322 0 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 0 0 16
+7 7 3 34 1575936 193
+S
+
+~
+F
+
+~
+#9910
+topiary swan shrub~
+the shrub~
+A cunningly wrought topiary of a swan stands here, wings upraised.
+~
+What a thrilling sight.  The swan almost looks as if it might take flight
+at any moment.  But of course it is just a shrub, right?
+~
+66 0 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 0 0 16
+7 7 3 34 1575936 193
+S
+
+~
+F
+
+~
+#9911
+rustle~
+a rustle in the bushes~
+You hear a rustle in the bushes.
+~
+Yup, there's Rustle all right.  Darn it, why is he always in the bushes
+anyway?
+~
+64 0 -500 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 500 0 18
+7 7 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#OBJECTS
+#9900
+pruning shears~
+the pruning shears~
+A pair of very large scissors lay here.
+~
+use~
+5 4 16385 0
+0 4 4 0
+10 1000 1000
+A
+2 -2
+E
+pruning shears~
+  Oh boy, hope no one runs with these things.  Instead of just poking an
+eye out, they could lop off their head!
+~
+L
+20
+#9901
+wheelbarrow~
+the wheelbarrow~
+A small wooden wheelbarrow stands here.
+~
+use~
+15 536870928 24577 0
+8 0 0 0
+12 500 500
+A
+14 25
+A
+2 -1
+L
+15
+#9902
+hoe~
+the hoe~
+A hoe lays here, waiting to be tripped upon.
+~
+use~
+5 16 24577 0
+0 1 6 0
+10 500 500
+#9903
+sock~
+a sock~
+A sock lays here, carelessly discarded.
+~
+use~
+11 16 65 0
+0 0 0 0
+1 5 5
+A
+17 -5
+L
+5
+#9904
+hair ribbon~
+a red hair ribbon~
+A red ribbon lays here, looking rather bedraggled.
+~
+use~
+11 33554515 16401 0
+0 0 0 0
+0 50000 50000
+A
+9 -15
+L
+15
+#9905
+fountain perfume water~
+the fountain~
+A huge marble fountain shoots rainbow colored water into the air.
+~
+use~
+17 8 0 0
+24 24 0 1
+1000 0 -1
+E
+fountain perfume water~
+  Yes indeed, that is a really TACKY looking fish!  Do you really think
+that water would be fit to drink?  Most drinkable water does not come in
+so many different colors.
+~
+P
+Fountain
+#ROOMS
+#9900
+Hedge Maze~
+  You are surrounded!  Well at least there does seem to be a large amount
+of foliage here.  Evergreen hedges hem you in on all sides.  The laughter
+of the other maze-goers echoes in the air.  The hedges permit you to go
+east or south.  You can also see an open archway leading out onto a
+greensward to the west.
+~
+0 0 2
+D2
+
+~
+~
+0 0 9910
+D1
+
+~
+~
+0 0 9907
+D3
+
+~
+~
+0 0 9938
+S
+#9901
+Hedge Maze~
+  Evergreen hedges have been carefully pruned and nurtured until they
+formed a solid wall.  Some tendrils have been encouraged to grow
+overhead, somewhat shading you from the weather, but not much.  You can
+continue to the north and the south.  You hear the sounds of laughter to
+the east.  The hedge wall looks a bit odd in that direction.
+~
+0 0 -1 8 9910 2 2 2
+D0
+
+~
+~
+0 0 9900
+D2
+
+~
+~
+0 0 9902
+E
+east wall hedge evergreen~
+  As you peer closer at the east wall of the hedge, you can see that the
+hedge has been artfully pruned to look solid, but in fact is not.  A
+small gap would allow you to go east.
+~
+S
+#9902
+Hedge Maze~
+  Evergreen hedges surround you.  The scent of fresh greenery perfumes
+the air, almost hiding the excessive floral scent that many of the
+hedge-goers wear.  Perhaps they are hoping that if they get lost, they
+can be found from their scent alone!  You can go north or south from
+here.  An entryway leads into a garden to the west.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9901
+D2
+
+~
+~
+0 0 9903
+D3
+
+~
+~
+0 0 9937
+S
+#9903
+Hedge Maze~
+  Evergreen hedges have been carefully pruned and nurtured until they
+formed a solid wall.  Some tendrils have been encouraged to grow
+overhead, somewhat shading you from the weather, but not much.  You can
+continue to the north and the south.  You hear the sounds of laughter to
+the east.  The hedge wall looks a bit odd in that direction.
+~
+0 0 -1 8 9911 2 2 2
+D0
+
+~
+~
+0 0 9902
+D2
+
+~
+~
+0 0 9904
+E
+east evergreen hedge wall~
+  As you peer closer at the east wall of the hedge, you can see that the
+hedge has been artfully pruned to look solid, but in fact is not.  A
+small gap would allow you to go east.
+~
+S
+#9904
+Hedge Maze~
+  You are at a corner in this evergreen hedge maze.  The scent of fresh
+growing things fills the air with its promise of life.  It looks as
+though you can only go north or east from here.  Every hour on the hour
+you can hear the muffled tolling of a small church bell somewhere to the
+west.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9911
+D1
+
+~
+~
+0 0 9905
+S
+#9905
+Hedge Maze~
+  Evergreen hedges have been carefully pruned and nurtured until they
+formed a solid wall.  Some tendrils have been encouraged to grow
+overhead, somewhat shading you from the weather, but not much.  You can
+continue to the east and the west.  You hear the sounds of laughter to
+the north.  The hedge wall looks a bit odd in that direction.
+~
+0 0 -1 8 9912 2 2 2
+D1
+
+~
+~
+0 0 9906
+D3
+
+~
+~
+0 0 9904
+E
+hedge wall evergreen north~
+  As you peer closer at the north wall of the hedge, you can see that the
+hedge has been artfully pruned to look solid, but in fact is not.  A
+small gap would allow you to go north.
+~
+S
+#9906
+Hedge Maze~
+  It looks as if the hedge maze is supposed to end here.  There appears
+to be only one sanctioned exit from this area and that is to the west. 
+Oddly, you can hear some small voices arguing to the north, through the
+hedge...
+~
+0 4 2
+D3
+
+~
+~
+0 0 9912
+S
+#9907
+Hedge Maze~
+  Evergreen hedges have been carefully pruned and nurtured until they
+formed a solid wall.  Some tendrils have been encouraged to grow
+overhead, somewhat shading you from the weather, but not much.  You can
+continue to the west and the east.  You hear the sounds of laughter to
+the south.  The hedge wall looks a bit odd in that direction.
+~
+0 0 -1 8 9909 2 2 2
+D1
+
+~
+~
+0 0 9908
+D3
+
+~
+~
+0 0 9900
+E
+evergreen hedge wall south~
+  As you peer closer at the south wall of the hedge, you can see that the
+hedge has been artfully pruned to look solid, but in fact is not.  A
+small gap would allow you to go south.
+~
+S
+#9908
+Hedge Maze~
+  It looks as if the hedge maze is supposed to end here.  There appears
+to be only one sanctioned exit from this area and that is to the west. 
+Oddly, you can hear some small voices arguing to the south, through the
+hedge...
+~
+0 4 2
+D3
+
+~
+~
+0 0 9909
+S
+#9909
+Hedge Maze~
+  Evergreen hedges have been carefully pruned and nurtured until they
+formed a solid wall.  Some tendrils have been encouraged to grow
+overhead, somewhat shading you from the weather, but not much.  You can
+continue to the west and the east.  You hear the sounds of laughter to
+the south and see a gap in the hedge large enough for a lady with a full
+skirt to navigate.
+~
+0 0 2
+D1
+
+~
+~
+0 0 9908
+D3
+
+~
+~
+0 0 9900
+D2
+
+~
+~
+0 0 9914
+S
+#9910
+Hedge Maze~
+  Evergreen hedges have been carefully pruned and nurtured until they
+formed a solid wall.  Some tendrils have been encouraged to grow
+overhead, somewhat shading you from the weather, but not much.  You can
+continue to the north and the south.  You hear the sounds of laughter to
+the east and there is a gap in the foliage large enough to admit a
+mounted person...
+~
+0 0 2
+D0
+
+~
+~
+0 0 9900
+D2
+
+~
+~
+0 0 9902
+D1
+
+~
+~
+0 0 9913
+S
+#9911
+Hedge Maze~
+  Evergreen hedges have been carefully pruned and nurtured until they
+formed a solid wall.  Some tendrils have been encouraged to grow
+overhead, somewhat shading you from the weather, but not much.  You can
+continue to the north and the south.  You hear the sounds of laughter to
+the east and you can see a gap large enough for a small hill giant to go
+through.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9902
+D2
+
+~
+~
+0 0 9904
+D1
+
+~
+~
+0 0 9920
+S
+#9912
+Hedge Maze~
+  Evergreen hedges have been carefully pruned and nurtured until they
+formed a solid wall.  Some tendrils have been encouraged to grow
+overhead, somewhat shading you from the weather, but not much.  You can
+continue to the east and the west.  You hear the sounds of laughter to
+the north and see a gap in the hedge big enough to let in a very small
+dragon.
+~
+0 0 2
+D3
+
+~
+~
+0 0 9904
+D1
+
+~
+~
+0 0 9906
+D0
+
+~
+~
+0 0 9921
+S
+#9913
+Hedge Maze~
+  Tall evergreen hedges surround you.  They go up much higher than you
+can see, keeping you in suspense about what may be around the next
+corner!  Laughter echoes through the thick walls of foliage.  The scent
+of green and growing things mingles with a resinous pine scent.  You can
+go west or south from here.
+~
+0 0 2
+D3
+
+~
+~
+0 0 9910
+D2
+
+~
+~
+0 0 9915
+S
+#9914
+Hedge Maze~
+  Tall evergreen hedges surround you.  They go up much higher than you
+can see, keeping you in suspense about what may be around the next
+corner!  Laughter echoes through the thick walls of foliage.  The scent
+of green and growing things mingles with a resinous pine scent.  This bit
+of hedge maze is a nice, fairly straight looking corridor.  You can go
+north or south from here.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9909
+D2
+
+~
+~
+0 0 9916
+S
+#9915
+Hedge Maze~
+  Tall evergreen hedges surround you.  They go up much higher than you
+can see, keeping you in suspense about what may be around the next
+corner!  Laughter echoes through the thick walls of foliage.  The scent
+of green and growing things mingles with a resinous pine scent.  You can
+go north or east from here.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9913
+D1
+
+~
+~
+0 0 9916
+S
+#9916
+Hedge Maze~
+  Tall evergreen hedges surround you.  They go up much higher than you
+can see, keeping you in suspense about what may be around the next
+corner!  Laughter echoes through the thick walls of foliage.  The scent
+of green and growing things mingles with a resinous pine scent.  This bit
+of hedge maze is a nice, fairly straight-looking corridor.  You can go
+north or south from here.  A small gap leads off to the west.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9914
+D2
+
+~
+~
+0 0 9917
+D3
+
+~
+~
+0 0 9915
+S
+#9917
+Hedge Maze~
+  Tall evergreen hedges surround you.  They go up much higher than you
+can see, keeping you in suspense about what may be around the next
+corner!  Laughter echoes through the thick walls of foliage.  The scent
+of green and growing things mingles with a resinous pine scent.  This bit
+of hedge maze is a nice, fairly straight-looking corridor.  You can go
+north or south from here.  A small gap leads off to the east.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9916
+D2
+
+~
+~
+0 0 9919
+D1
+
+~
+~
+0 0 9928
+S
+#9918
+Hedge Maze~
+  Tall evergreen hedges surround you.  They go up much higher than you
+can see, keeping you in suspense about what may be around the next
+corner!  Laughter echoes through the thick walls of foliage.  The scent
+of green and growing things mingles with a resinous pine scent.  You can
+go south or east from here.
+~
+0 0 2
+D1
+
+~
+~
+0 0 9919
+D2
+
+~
+~
+0 0 9920
+S
+#9919
+Hedge Maze~
+  Tall evergreen hedges surround you.  They go up much higher than you
+can see, keeping you in suspense about what may be around the next
+corner!  Laughter echoes through the thick walls of foliage.  The scent
+of green and growing things mingles with a resinous pine scent.  This bit
+of hedge maze is a nice, fairly straight looking corridor.  You can go
+north or south from here.  A small gap leads off to the west.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9917
+D2
+
+~
+~
+0 0 9921
+D3
+
+~
+~
+0 0 9918
+S
+#9920
+Hedge Maze~
+  Tall evergreen hedges surround you.  They go up much higher than you
+can see, keeping you in suspense about what may be around the next
+corner!  Laughter echoes through the thick walls of foliage.  The scent
+of green and growing things mingles with a resinous pine scent.  You can
+go north or west from here.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9918
+D3
+
+~
+~
+0 0 9911
+S
+#9921
+Hedge Maze~
+  Tall evergreen hedges surround you.  They go up much higher than you
+can see, keeping you in suspense about what may be around the next
+corner!  Laughter echoes through the thick walls of foliage.  The scent
+of green and growing things mingles with a resinous pine scent.  This bit
+of hedge maze is a nice, fairly straight looking corridor.  You can go
+north or south from here.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9919
+D2
+
+~
+~
+0 0 9912
+S
+#9922
+Hedge Maze~
+  This little corner of the evergreen hedge maze has been 'improved' with
+several varieties of flower.  Climbing yellow roses use the hedge as an
+arbor and fill the air with their heady perfume; violets, daffodils, and
+baby's breath cling to the ground by the hedge, giving a bit of color and
+scent to compete with the tea roses.  A small bench has been set in a
+pruned alcove, giving a small amount of privacy to those wishing for it.
+~
+0 0 2
+D2
+
+~
+~
+0 0 9925
+D1
+
+~
+~
+0 0 9923
+S
+#9923
+Hedge Maze~
+  The hedges here form fantastic archways and stylistic architectures. 
+How anyone could make a hedge grow in such torturous ways would be a
+study in itself.  The scent of flowers and perfume hangs heavy in the
+air, masking the lighter scent of green growing things.  There are little
+alcoves to the east and the west, and a broad archway covers an
+entranceway to the south.
+~
+0 0 2
+D3
+
+~
+~
+0 0 9922
+D1
+
+~
+~
+0 0 9924
+D2
+
+~
+~
+0 0 9926
+S
+#9924
+Hedge Maze~
+  This little corner of the evergreen hedge maze has been 'improved' with
+several varieties of flower.  Climbing yellow roses use the hedge as an
+arbor and fill the air with their heady perfume; violets, daffodils, and
+baby's breath cling to the ground by the hedge, giving a bit of color and
+scent to compete with the tea roses.  A small bench has been set in a
+pruned alcove, giving a small amount of privacy to those wishing for it.
+~
+0 0 2
+D3
+
+~
+~
+0 0 9923
+D2
+
+~
+~
+0 0 9927
+S
+#9925
+Hedge Maze~
+  You are in a fairly open area.  Tall evergreen hedges surround the open
+area.  A large stone fountain sprays colored, perfumed water into the
+air.  Strangely, with all the greenery around, the grass near the
+fountain has become withered and brown.  A gap in the hedge leads off to
+the north.  You can see some steps to the south giving access to the
+fountain.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9922
+D2
+
+~
+~
+0 0 9928
+D1
+
+~
+~
+0 0 9926
+S
+#9926
+Hedge Maze~
+  You are in a fairly open area.  Tall evergreen hedges surround the open
+area.  A large stone fountain sprays colored, perfumed water into the
+air.  Strangely, with all the greenery around, the grass near the
+fountain has become withered and brown.  A large fanciful archway shaped
+by the hedge leads off to the north.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9923
+D3
+
+~
+~
+0 0 9925
+D1
+
+~
+~
+0 0 9927
+S
+#9927
+Hedge Maze~
+  You are in a fairly open area.  Tall evergreen hedges surround the open
+area.  A large stone fountain sprays colored, perfumed water into the
+air.  Strangely, with all the greenery around, the grass near the
+fountain has become withered and brown.  A small gap in the hedge leads
+to an alcove to the north.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9924
+D2
+
+~
+~
+0 0 9929
+D3
+
+~
+~
+0 0 9926
+S
+#9928
+Hedge Maze~
+  You see before you a really big, really ostentatious, solid marble
+fountain.  A stylized fish sits on its tail in the middle of the colored
+and perfumed water, spitting the water up into the air.  The stench of
+too many different floral fragrances is incredible this close to the
+fountain.  The stairs leading up to the fountain are right in front of
+you if you feel the need to admire this monstrosity from a closer vantage
+point.  Or else you can escape to the west into the hedge maze, or the
+north or south into an open area that surrounds the fountain.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9925
+D2
+
+~
+~
+0 0 9930
+D3
+
+~
+~
+0 0 9917
+S
+#9929
+Hedge Maze~
+  You see to your west a really big, really ostentatious, solid marble
+fountain.  A stylized fish sits on its tail in the middle of the colored
+and perfumed water, spitting the water up into the air.  The stench of
+too many different floral fragrances is incredible this close to the
+fountain.  You can go north or south to walk around the open area around
+the fountain, or you can go east, through an opening in the hedge.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9927
+D2
+
+~
+~
+0 0 9932
+D1
+
+~
+~
+0 0 9936
+S
+#9930
+Hedge Maze~
+  You are in a fairly open area.  Tall evergreen hedges surround the open
+area.  A large stone fountain sprays colored, perfumed water into the
+air.  Strangely, with all the greenery around, the grass near the
+fountain has become withered and brown.  There is a gap in the hedge to
+the south, leading to a little alcove.  You can see some steps to the
+north leading up to the fountain itself.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9928
+D2
+
+~
+~
+0 0 9933
+D1
+
+~
+~
+0 0 9931
+S
+#9931
+Hedge Maze~
+  You are in a fairly open area.  Tall evergreen hedges surround the open
+area.  A large stone fountain sprays colored, perfumed water into the
+air.  Strangely, with all the greenery around, the grass near the
+fountain has become withered and brown.  A large, fanciful archway shaped
+by the hedge leads off to the south.
+~
+0 0 2
+D3
+
+~
+~
+0 0 9930
+D1
+
+~
+~
+0 0 9932
+D2
+
+~
+~
+0 0 9934
+S
+#9932
+Hedge Maze~
+  You are in a fairly open area.  Tall evergreen hedges surround the open
+area.  A large stone fountain sprays colored, perfumed water into the
+air.  Strangely, with all the greenery around, the grass near the
+fountain has become withered and brown.  A gap in the hedge leads to an
+alcove to the south.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9929
+D2
+
+~
+~
+0 0 9935
+D3
+
+~
+~
+0 0 9931
+S
+#9933
+Hedge Maze~
+  This little corner of the evergreen hedge maze has been 'improved' with
+several varieties of flower.  Climbing yellow roses use the hedge as an
+arbor and fill the air with their heady perfume; violets, daffodils, and
+baby's breath cling to the ground by the hedge, giving a bit of color and
+scent to compete with the tea roses.  A small bench has been set in a
+pruned alcove, giving a small amount of privacy to those wishing for it.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9930
+D1
+
+~
+~
+0 0 9934
+S
+#9934
+Hedge Maze~
+  The hedges here form fantastic archways and stylistic architectures. 
+How anyone could make a hedge grow in such torturous ways would be a
+study in itself.  The scent of flowers and perfume hangs heavy in the
+air, masking the lighter scent of green growing things.  There are little
+alcoves to the east and the west, and a broad archway covers an
+entranceway to the north.
+~
+0 0 2
+D3
+
+~
+~
+0 0 9933
+D0
+
+~
+~
+0 0 9931
+D1
+
+~
+~
+0 0 9935
+S
+#9935
+Hedge Maze~
+  This little corner of the evergreen hedge maze has been 'improved' with
+several varieties of flower.  Climbing yellow roses use the hedge as an
+arbor and fill the air with their heady perfume; violets, daffodils, and
+baby's breath cling to the ground by the hedge, giving a bit of color and
+scent to compete with the tea roses.  A small bench has been set in a
+pruned alcove, giving a small amount of privacy to those wishing for it.
+~
+0 0 2
+D0
+
+~
+~
+0 0 9932
+D3
+
+~
+~
+0 0 9934
+S
+#9936
+Hedge Maze~
+  You stand between two walls of an evergreen hedge maze.  A strong
+floral scent is coming from the west.  To the east you can see a large
+open field with a pond in the middle of it.  Trees and bushes dot the
+field.  A strange grating has been placed on the ground here.
+~
+0 4 2
+D3
+
+~
+~
+0 0 9929
+E
+grating ground~
+  The ground has been excavated, then small planks have been placed
+across the resulting hole.  While it isn't too much trouble for a person
+to walk over, many creatures may find it unnerving or perhaps even
+impossible.
+~
+S
+#9937
+Hedge Maze~
+  You stand near a large, ornate archway, crafted from the evergreen
+hedges themselves.  Many slipper-covered and shod feet have treaded the
+path before you, yet the short grass is still green, the blades still
+erect.  The scent of floral perfume nearly overwhelms the more subtle
+perfume of the flowers in the garden to the west.  The hedge maze
+continues to the east.
+~
+0 4 2
+D1
+
+~
+~
+0 0 9902
+D3
+
+~
+~
+0 0 11114
+S
+#9938
+Hedge Maze~
+  You are in the entrance to an evergreen hedge maze.  The hedge arcs
+above you, skillfully worked to form an elaborate archway overhead. 
+Small flowers have been encouraged to grow on the hedge itself, giving
+the dark green foliage pinpoints of red, yellow, and blue.  You can go
+west to a garden or east into the hedge maze.
+~
+0 4 2
+D1
+
+~
+~
+0 0 9900
+D3
+
+~
+~
+0 0 10941
+S
+#LAYOUT
+9900 1 111 173 161 223
+9901 1 319 175 369 225
+9902 1 477 177 527 227
+9903 1 667 177 717 227
+9904 1 828 179 878 229
+9905 1 827 439 877 489
+9906 1 823 657 873 707
+9907 1 105 424 155 474
+9908 1 100 641 150 691
+9909 1 178 427 228 477
+9910 1 318 249 368 299
+9911 1 667 248 717 298
+9912 1 760 439 810 489
+9913 1 316 331 366 381
+9914 1 314 427 364 477
+9915 1 402 336 452 386
+9916 1 401 431 451 481
+9917 1 476 431 526 481
+9918 1 582 340 632 390
+9919 1 582 437 632 487
+9920 1 663 341 713 391
+9921 1 663 438 713 488
+9922 1 311 560 361 610
+9923 1 309 656 359 706
+9924 1 308 737 358 787
+9925 1 403 563 453 613
+9926 1 399 660 449 710
+9927 1 394 743 444 793
+9928 1 474 565 524 615
+9929 1 472 746 522 796
+9930 1 575 567 625 617
+9931 1 573 661 623 711
+9932 1 572 746 622 796
+9933 1 662 567 712 617
+9934 1 660 660 710 710
+9935 1 658 746 708 796
+9936 1 470 827 520 877
+9937 1 479 104 529 154
+9938 1 111 100 161 150
+~
+#ZONE
+#9900
+Hedge Maze~
+9949 30 2
+* AUTHOR: Stormy
+*                      Connect room #1038 west to existing room #10941
+*                      Connect existing room #10941 east to room #1038
+*                      Connect room #1037 west to existing room #11114
+*                      Connect existing room #11114 east to room #1037
+*                      Here come the mobs... bring in the mobs...
+M 0     9902     8     9901    Courtier Man
+M 0     9908     10     9902    Garden Gnome Female
+E 1     9902     99     16    Hoe for the Garden Gnome
+M 0     9903     8     9903    Courtier Woman
+M 0     9908     10     9904    Garden Gnome Female
+E 1     9902     99     16    Hoe for the Garden Gnome
+M 0     9905     6     9905    Noble Boy
+G 1     9903     99          One sock on, one sock off...
+M 0     9905     6     9907    Noble Boy
+G 1     9903     99          One sock on, one sock off...
+M 0     9907     10     9909    Garden Gnome Male
+G 1     9901     5          Give him a wheelbarrow
+M 0     9900     1     9910    Head Gardener
+M 0     9908     10     9911    Garden Gnome Female
+E 1     9902     99     16    Hoe for the Garden Gnome
+M 0     9902     8     9912    Courtier Man
+M 0     9911     1     9913    A Rustle in the Bushes
+M 0     9906     8     9913    Servant Child
+M 0     9903     8     9914    Courtier Woman
+M 0     9901     8     9915    Pruner
+G 1     9900     99          Pruning Shears
+M 0     9909     4     9915    A Topiary Goose
+M 0     9904     6     9916    Noble Girl
+E 1     9904     20     6    Pretty Hair Ribbon for the *cough* young lass
+M 0     9908     10     9917    Garden Gnome Female
+E 1     9902     99     16    Hoe for Garden Gnome
+M 0     9907     10     9917    Garden Gnome Male
+G 1     9901     5          Give him a wheelbarrow
+M 0     9904     6     9918    Noble Girl
+M 0     9906     8     9919    Servant Child
+M 0     9902     8     9920    Courtier Man
+M 0     9901     8     9921    Pruner
+G 1     9900     99          Pruning Shears
+M 0     9909     4     9921    A Topiary Goose
+M 0     9903     8     9922    Courtier Woman
+M 0     9906     8     9923    Servant Child
+M 0     9904     6     9924    Noble Girl
+M 0     9907     10     9925    Garden Gnome Male
+G 1     9901     5          Give him a wheelbarrow
+M 0     9901     8     9926    Pruner
+G 1     9900     99          Pruning Shears
+M 0     9910     4     9926    A Topiary Swan
+M 0     9906     8     9927    Servant Child
+M 0     9903     8     9928    Courtier Woman
+M 0     9902     8     9929    Courtier Man
+M 0     9907     10     9930    Garden Gnome Male
+G 1     9901     5          Give him a wheelbarrow
+M 0     9905     6     9931    Noble Boy
+G 1     9903     99          One sock on, one sock off...
+M 0     9907     10     9932    Garden Gnome Male
+G 1     9901     5          Give him a wheelbarrow
+M 0     9908     10     9933    Garden Gnome Female
+E 1     9902     99     16    Hoe for Garden Gnome
+M 0     9901     8     9934    Pruner
+G 1     9900     99          Pruning Shears
+M 0     9910     4     9934    A Topiary Swan
+*                      Objects
+X 0     9905     9928          removing fountain
+O 0     9905     1     9928    perfume fountain
+S

@@ -2935,15 +2935,18 @@ enough for a person to slip through.
 ~
 0 0 2
 D0
-The lawn continues.
-~
+The lawn continues.~
 greensward~
 0 0 10940
 D3
-The lawn continues.
-~
+The lawn continues.~
 greensward~
 0 0 10924
+D1
+
+~
+~
+0 0 9938
 S
 #10942
 Alcove~
@@ -6066,6 +6069,11 @@ D3
 A single door.~
 single door~
 3 0 10946
+D1
+
+~
+~
+0 0 9937
 S
 #LAYOUT
 10845 1 1144 100 1194 150

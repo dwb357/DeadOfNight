@@ -1071,7 +1071,7 @@ S
 #SHOPS
 #9853
 9856
-9858
+0
 0
 0
 0
@@ -1129,7 +1129,7 @@ S
 0
 #ZONE
 #9850
-New Orc~
+New Orc City~
 9899 30 2
 * AUTHOR: Scialania             Scialania@hotmail.com
 *                      This is meant to be a no hunting zone.
@@ -1160,8 +1160,8 @@ M 0     9854     3     9854    Female Citizen
 M 0     9854     3     9854    Female Citizen
 M 0     9856     3     9853    Male Citizen
 M 0     9856     3     9853    Male Citizen
-M 0     9857     2     9860    orc worker
-M 0     9858     2     9860    orc worker
+M 0     9857     2     9882    orc worker
+M 0     9882     2     9860    orc worker
 M 0     9859     5     9883    Killer Sheep
 M 0     9859     5     9883    Killer Sheep
 M 0     9859     5     9883    Killer Sheep
