@@ -1,8 +1,8 @@
 /*
 *  Legend.cc - based off hero.cc - Gareth Pearce
 *  $Author: smith $
-*  $Date: 2001/07/07 14:53:13 $
-*  $Revision: 1.17 $
+*  $Date: 2001/09/07 11:52:32 $
+*  $Revision: 1.1 $
 */
 #include "config.h"
 
@@ -30,10 +30,6 @@
 #include "sblock.h"
 #include "act.h"
 
-// Notes - should use one from hero.cc since its same *FIXME*
-// either that or make it 'legendary style'
-char *ClassNames2( char_data *ch, char* buf);
-
 bool is_legend( char_data *ch) {
     
     char_data* rch;
@@ -54,7 +50,7 @@ public:
 	name = ch->name;
 	clss = GET_CLASS(ch);
 	race = race_info[ch->race].name;
-	titles = ClassNames2(ch, buf);
+	titles = ClassNames(ch, buf);
 	logon = ch->logon;
     }
 
@@ -191,26 +187,3 @@ void do_legendlist(COMMAND_ARGS)
     else
 	legendlist.page_string(ch);
 }
-
-char *ClassNames2( char_data *ch, char* buf)
-{
-    int i;
-    char*	dst = buf;
-    const char*	src;
-    
-    for(i = 0; i <= MAX_LEVEL_IND; i++) 
-    {
-	if(GET_LEVEL(ch, i)) 
-	{
-	    if(dst != buf)
-		*dst++ = '/';
-	    for(src = pc_class_types[i] ; *src ; src++)
-		*dst++ = *src;
-	}
-    }
-
-    *dst = 0;
-    
-    return(buf);
-}
-

@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/07/07 14:53:13 $
-*  $Revision: 1.17 $
+*  $Date: 2001/09/07 11:51:57 $
+*  $Revision: 1.18 $
 */
 #include "config.h"
 
@@ -33,8 +33,6 @@
 #include "legend.h"
 
 #define MAX_HEROES 20
-
-char *ClassNames( char_data *ch, char* buf);
 
 struct hero_info {
 public:
@@ -254,26 +252,3 @@ void do_herolist(COMMAND_ARGS)
     else
 	herolist.page_string(ch);
 }
-
-char *ClassNames( char_data *ch, char* buf)
-{
-    int i;
-    char*	dst = buf;
-    const char*	src;
-    
-    for(i = 0; i <= MAX_LEVEL_IND; i++) 
-    {
-	if(GET_LEVEL(ch, i)) 
-	{
-	    if(dst != buf)
-		*dst++ = '/';
-	    for(src = pc_class_types[i] ; *src ; src++)
-		*dst++ = *src;
-	}
-    }
-
-    *dst = 0;
-    
-    return(buf);
-}
-

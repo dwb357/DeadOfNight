@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2001/07/07 14:37:31 $						  *
-*  $Revision: 1.153 $							  *
+*  $Date: 2001/09/07 11:51:57 $						  *
+*  $Revision: 1.154 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -3310,3 +3310,24 @@ bool IsPhysicalDamage(int type)
 	);
 }
 
+char *ClassNames( char_data *ch, char* buf)
+{
+    int i;
+    char*	dst = buf;
+    const char*	src;
+    
+    for(i = 0; i <= MAX_LEVEL_IND; i++) 
+    {
+	if(GET_LEVEL(ch, i)) 
+	{
+	    if(dst != buf)
+		*dst++ = '/';
+	    for(src = pc_class_types[i] ; *src ; src++)
+		*dst++ = *src;
+	}
+    }
+
+    *dst = 0;
+    
+    return(buf);
+}

@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/04/22 20:31:25 $
-*  $Revision: 1.48 $
+*  $Author: smith $
+*  $Date: 2001/04/23 01:31:28 $
+*  $Revision: 1.49 $
 */
 
 void slog(const char* str);
@@ -198,5 +198,7 @@ void	SettleUndead(void);
 void	count_spirit(obj_data* obj);
 
 bool	IsPhysicalDamage(int type);
+
+char*	ClassNames( char_data *ch, char* buf);
 
 #endif
