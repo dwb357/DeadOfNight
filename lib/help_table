@@ -5120,4 +5120,14 @@ access to and may have other importance based on the clan itself.
 Night.  In modern times their primary purpose is the destruction of
 the scourge of wild zombies plaguing the realms.
   Anybody with the proper fortitude of soul can join the Solarians.
+#
+"HOLY VEIL"
+Type:   cleric
+Level:  7
+Mana:   10+1/hr
+Syntax: cas 'holy veil'
+
+  This spell imbues the caster with the very essence of her diety.
+The result is that undead can not concentrate on the caster enough to
+even see them.
 #~
