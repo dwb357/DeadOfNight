@@ -1,8 +1,8 @@
 /*
 *  Legend.cc - based off hero.cc - Gareth Pearce
-*  $Author: smith $
-*  $Date: 2001/09/07 11:52:32 $
-*  $Revision: 1.1 $
+*  $Author: dwb $
+*  $Date: 2001/09/24 20:22:16 $
+*  $Revision: 1.2 $
 */
 #include "config.h"
 
@@ -165,14 +165,13 @@ void do_legendlist(COMMAND_ARGS)
 
 	    days_off=(time(0) - info.logon) / (60*60*24);
 
-	    immlegendlist.printf("%2i [%3i days]  %s the %s %s\n\r",
-			       i, days_off,
+	    immlegendlist.printf("[%3i days]  %s the %s %s\n\r",
+			       days_off,
 			       info.name.data(),
 			       info.race.data(),
 			       info.titles.data());
 
-	    legendlist.printf("%2i  %s the %s %s\n\r",
-			    i, 
+	    legendlist.printf("%s the %s %s\n\r",
 			    info.name.data(),
 			    info.race.data(),
 			    info.titles.data());
