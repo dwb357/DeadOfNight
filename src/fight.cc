@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/02 20:53:22 $
-*  $Revision: 1.164 $
+*  $Date: 1998/12/26 04:54:04 $
+*  $Revision: 1.165 $
 */
 
 #include "config.h"
@@ -3387,7 +3387,7 @@ char_data *FindVictim(char_data *ch)
 	fjump=1; cjump=5; tjump=1; mjump=5;
     }
     
-    CHAR_IN_LIST(tmp_ch, rp->people)
+    CHAR_IN_LIST(tmp_ch, rp->people) {
 	if(tmp_ch == ch ||
 	   ch->master == tmp_ch ||
 	   IS_SET(tmp_ch->flags, PLR_NOHASSLE) ||
@@ -3398,6 +3398,10 @@ char_data *FindVictim(char_data *ch)
 	   )
 	    continue;
 	
+	// undead won't attack vamps
+	if(IsVampire(tmp_ch) && IsUndead(ch))
+	    continue;
+
 	/* beat on the annoying guy first */
 	if(IS_SET(tmp_ch->mob_act, ACT_ANNOYING))
 	    return (tmp_ch);
@@ -3453,7 +3457,7 @@ char_data *FindVictim(char_data *ch)
 	    total=tmp_total;
 	    vict=tmp_ch;
 	}
-    END;
+    } END;
 
     return IS_SET(ch->mob_act, ACT_WIMPY) ? 0 : vict;
 }
@@ -3495,6 +3499,10 @@ char_data *FindMetaVictim(char_data *ch)
 	    !sneak_test(ch, tmp_ch) &&
 	    !IS_SET(tmp_ch->mob_act, ACT_LIQUID)) {
     
+	    // undead won't attack vamps
+	    if(IsVampire(tmp_ch) && IsUndead(ch))
+		continue;
+
 	    /* pick the easy fight */
 	    if(IS_SET(ch->mob_act, ACT_WIMPY) && !AWAKE(tmp_ch))
 		return (tmp_ch);
