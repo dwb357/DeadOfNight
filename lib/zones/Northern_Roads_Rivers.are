@@ -1444,6 +1444,11 @@ D1
 ~
 ~
 0 0 31326
+D0
+
+~
+~
+11 0 30248
 S
 #LAYOUT
 31250 1 700 4900 750 4950
@@ -1527,7 +1532,7 @@ S
 ~
 #ZONE
 #31250
-New Thalos Shops/Guilds~
+Northern Roads-Rivers~
 31350 80 2
 O 0     31251     0     31274    ; a bag
 X 0     31252     31275
@@ -1555,4 +1560,5 @@ M 0     31250     1     31310    ; Raistlin
 D 0     31313     3     0    ; Under the dock
 M 0     31251     1     31314    ; the Ixitxachitl
 D 0     31314     1     0    ; Lair of the Ixitxachitl
+D 0     31327     0     1    Haven Clan Hall Entrance
 S
