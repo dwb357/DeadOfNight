@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/23 07:34:31 $
-*  $Revision: 1.134 $
+*  $Date: 1998/08/02 21:12:21 $
+*  $Revision: 1.135 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3010,7 +3010,7 @@ class_info[] =
     {	CLASS_DRUID,		{   4,	2,  1,  5,  3	}},
     {	CLASS_SHIFTER,		{   2,	5,  4,  3,  1	}},
 
-    {	CLASS_BARD,		{   4,	2,  5,  1,  3	}},
+    {	CLASS_BARD,		{   5,	1,  3,  2,  4	}},
 
     {	0,			{   1,	2,  3,  4,  5	}}
 };
