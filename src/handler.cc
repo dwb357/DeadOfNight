@@ -5,8 +5,8 @@
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/10 09:59:30 $
-*  $Revision: 1.90 $
+*  $Date: 2003/01/20 11:15:41 $
+*  $Revision: 1.91 $
  ************************************************************************* */
 
 #include "system.h"
@@ -41,6 +41,7 @@
 #include "utils.h"
 #include "occur.h"
 #include "periodic.h"
+#include "ringlog.h"
 #include <cstdarg>
 
 void game_data::affect_modify(byte loc, long mod, long bitv, bool add) {
