@@ -704,7 +704,6 @@ M 0     10630     1     10644    crystal burger
 M 0     10631     1     10648    crystal merchant
 *                      LOAD OBJS  
 O 0     10626     1     10638    Load pool
-L 1     1001     1          MAx of 1 pool
 *
 *                      Room #1001 in this area should connect to room #1019 in underdrk.are
 S
