@@ -2,7 +2,7 @@
 #10843
 spunky~
 spunky~
-Spunky the Leah's energetic pup.
+Spunky, the Leah's energetic pup.
 ~
 An absolutely adorable little pup fidgets here, tail wagging vigorously! 
 He looks up at you with these sweet puppy eyes and whines trying to get
@@ -44,8 +44,8 @@ kazul~
 Kazul~
 A seagull looks intently your way.
 ~
-A rather large seagull looks you over.  his eyes gleam with intelligence,
-he's looking for Lavendar this is her seagull.  Since the Leah's moved
+A rather large seagull looks you over.  His eyes gleam with intelligence,
+he's looking for Lavendar.  This is her seagull.  Since the Leah's moved
 into the house here he's never been far away, and visits Lav every chance
 he gets.  He has become thought of as another member of the family.
 ~
@@ -484,7 +484,7 @@ to it, as you glance around trying to find the source you notice a large
 patch of flowers to the east, just to the north stands a massive house. 
 A little east of the house stands a large beautiful gazebo.
 ~
-0 262660 2
+0 516 2
 D0
 ~
 before the porch~
@@ -496,7 +496,7 @@ lavendar's garden~
 D2
 ~
 ~
-65 10856 10844
+67 10856 10844
 S
 #10846
 Lavendar's garden~
@@ -508,7 +508,7 @@ small part in it, he brings her home new and rare flowers all the time.
 His favorite part of the garden is Lavendar's smile every time she sees
 it.
 ~
-0 330420 2
+0 66048 2
 D3
 ~
 ~
@@ -561,7 +561,7 @@ you has a serene tranquility.  There's a grill here for cookouts.  A few
 pine trees have been planted about the gazebo and birds perch in them
 chirping happily.
 ~
-0 330256 2
+0 66048 2
 D3
 ~
 ~
@@ -579,11 +579,11 @@ upward most of the ceiling is made of glass and has ornate patterns and
 white roses frosted into the glass.  A cool gentle breeze passes through
 making the cut glass chandelier throw small rainbows about the room.
 ~
-0 789016 0
+0 262152 0
 D5
 ~
 ~
-39 513 10865
+9 0 10865
 D1
 ~
 ~
@@ -645,11 +645,11 @@ are a pair of doors with crystal-glass windows engraved with roses and  M
 around the outside of the home. Standing from here you can see the path
 leading back to the gates, and the beautiful Gazebo. 
 ~
-0 262656 0
+0 512 0
 D0
 Leads to: The Foyer~
 north~
-39 10856 10857
+3 0 10857
 D2
 Leads to: in front of the porch~
 south~
@@ -665,7 +665,7 @@ polishes, and other odds and ends of hers and Menion's. The walls are
 covered with a floral print wallpaper. And the floor has a soft purple
 rug covering it.
 ~
-0 262664 0
+0 520 0
 D1
 Leads to: The master bedroom~
 east~
@@ -684,7 +684,7 @@ soft-purple night gown. Through the window you see the night sky glitters
 with stars. The moonlight reflects off the ocean as the waves splash
 calmly. You silently make a wish on a shooting star...
 ~
-0 262664 0
+0 520 0
 D1
 Leads to: The foyer~
 east~
@@ -700,11 +700,11 @@ You enter a large foyer with glass tiles covering the floor. There is a
 spacious ceiling and a crystal chandelier above you. There are entrance
 hallways with beautiful interior arches and architecture.
 ~
-0 328200 0
+0 66056 0
 D2
 Leads to: The porch~
 south~
-39 513 10854
+3 0 10854
 D0
 Leads to: The Ballroom~
 north~
@@ -716,7 +716,7 @@ east~
 D3
 Leads to: The Master Bedroom~
 west~
-39 0 10856
+39 10856 10856
 S
 #10858
 The Lounge~
@@ -728,7 +728,7 @@ vase, filled with fresh cut flowers. Looking out the Windows you stare at
 the green pastures and can barley make out a small stable off in the
 distance. 
 ~
-0 294936 0
+0 8 0
 D0
 Leads to: The Banquet Room~
 north~
@@ -749,7 +749,7 @@ heels, dresses, jewelry, and hats. Packed with boxes and all sorts of
 odds and inns. While the other half is cleaner with mans apparel. You
 notice a small calendar circled on, Aug 1st. 
 ~
-0 328200 0
+0 66056 0
 D2
 Leads to: the bathroom~
 south~
@@ -764,7 +764,7 @@ gigantic  windows, looking out you have a splendid view of the area. A
 band starts to play a soft love song and you decide to dance for the
 evening...
 ~
-0 328200 0
+0 66056 0
 D1
 leads to: the banquet room~
 east~
@@ -781,7 +781,7 @@ scent of delicious foods. You estimate there are at least twenty circular
 tables with six chairs next to them. On each table sits a vase full of
 flowers, The decor is extravagant.
 ~
-0 328200 0
+0 66056 0
 D1
 Leads to: The Kitchen~
 east~
@@ -805,7 +805,7 @@ steel. A shelf of Rare Cookbooks catches your eye. This is definitely a
 first class gourmet kitchen. You smell something tasty. Mmmm. Lavendar
 loves preparing Menion's meals in here. 
 ~
-0 262664 0
+0 520 0
 D3
 Leads to: the banquet room~
 west~
@@ -822,7 +822,7 @@ The  wind gently blows your hair, and flowers trees, shrubs, hedges, and
 topirays fill the landscape. A white fence surrounds the area and off the
 in the distance you see a brick red stable. 
 ~
-0 328192 0
+0 66048 0
 D0
 leads to: the kitchen~
 north~
@@ -845,7 +845,7 @@ deep black horse stands next to her. You try to saddle them, one after
 the other, but they both refuse to let anyone ride them but Lavendar and
 Menion.
 ~
-0 328192 0
+0 66048 0
 D0
 leads to: near the stables~
 north~
@@ -856,11 +856,11 @@ Under the gazebo~
 You're in what seems to be a small underground storage room, it's
 reasonably clean here despite the musty smell.
 ~
-0 262656 0
+0 512 0
 D4
 ~
 inside the gazebo~
-39 513 10850
+9 0 10850
 S
 #SHOPS
 #10848
@@ -898,27 +898,33 @@ Leah house~
 10865 20 2
 * AUTHOR: Menion and Lavendar Leah
 M 0     10844     10     10853    sea gulls:)
+X 0     10847     10865
 O 0     10847     1     10865    chest
+P 1     10850     4     10847    goggles
+O 0     10852     1     10854    cage
 O 0     10851     1     10854    swing
 O 0     10861     1     10855    perfume
 O 0     10858     10     10862    brownies
+X 0     10857     10862
 O 0     10857     1     10862    cookie jar!!
-P 0     10860     15     10857    cookies!
+P 1     10860     15     10857    cookies!
+P 2     10860     15     10857    cookies!
+P 3     10860     15     10857    cookies!
 O 0     10854     2     10856    rose
 O 0     10853     1     10856    journal
-O 0     10852     1     10854    cage
-P 0     10850     4     10847    goggles
 O 0     10849     1     10844    mailbox
+X 0     10848     10865
 O 0     10848     1     10865    cabinet
-P 0     10855     8     10848    wine
+P 1     10855     8     10848    wine
 O 0     10846     1     10849    grill
 M 0     10843     1     10848    spunky
 E 1     10843     25     3    spunky's collar
 O 0     0     1     10844    mailbox
 M 0     10846     1     10849    caretaker
 M 0     10845     1     10853    kazul
+X 0     10844     10851
 O 0     10844     1     10851    bird feeder
-P 0     10845     50     10844    bird seed
+P 1     10845     50     10844    bird seed
 M 0     10848     1     10862    jacque
 M 0     10849     1     10862    housekeeper
 M 0     10850     1     10854    mary
@@ -926,6 +932,6 @@ M 0     10851     1     10854    al
 M 0     10852     1     10864    buttercup
 M 0     10853     1     10864    bud
 M 0     10847     1     10861    oreo!:)
-D 0     10844     1     1    Lock the gate
-D 0     10845     2     1    Lock the gate
+D 0     10844     1     1    Close the gate
+D 0     10845     2     1    Close the gate
 S
