@@ -4,23 +4,25 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:33 $
-*  $Revision: 1.20.2.1 $
+*  $Date: 1999/12/08 08:57:16 $
+*  $Revision: 1.21 $
 ************************************************************************* */
 
 #include "events.h"
 #include "db.h"
 
 /* handling the affected-structures */
-void AddAffects(struct char_data* ch, struct obj_data* o);
+void AddAffects(char_data* ch, obj_data* o);
 
-void affect_modify(struct char_data *ch, byte loc, long mod, long bitv, bool add);
-void affect_from_char( struct char_data *ch, short skill);
+void affect_modify(char_data *ch, byte loc, long mod, long bitv, bool add);
+void affect_from_char( char_data *ch, short skill);
 
-void bit_affect_from_char(struct char_data* ch, long bits);
-bool affected_by_spell( struct char_data *ch, short skill );
-void affect_remove_all(struct char_data* ch);
-void enable_affects(struct char_data* ch, bool enable);
+void bit_affect_from_char(char_data* ch, long bits);
+bool affected_by_spell( char_data *ch, short skill );
+void affect_remove_all(char_data* ch);
+void enable_affects(char_data* ch, bool enable);
+
+affected_type* find_affect(char_data* ch, short skill);
 
 class affected_type : public event_t
 {
@@ -111,15 +113,15 @@ protected:
 
 /* ******** objects *********** */
 
-void equip_char(struct char_data *ch, struct obj_data *obj, int pos);
+void equip_char(char_data *ch, obj_data *obj, int pos);
 
-void extract_char(struct char_data *ch);
+void extract_char(char_data *ch);
 
-int GiveMinStrToWield(struct obj_data* obj, struct char_data*ch);
+int GiveMinStrToWield(obj_data* obj, char_data*ch);
 int apply_ac(obj_data* obj);
-void equip_align_update(struct char_data *ch);
-int equip_align_fail(struct char_data *ch, struct obj_data *obj);
-void update_speed(struct char_data* ch);
+void equip_align_update(char_data *ch);
+int equip_align_fail(char_data *ch, obj_data *obj);
+void update_speed(char_data* ch);
 
 void disable_equipment(char_data* ch, obj_data** objects);
 void enable_equipment(char_data* ch, obj_data** objects);

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/04/15 12:57:56 $
-*  $Revision: 1.64 $
+*  $Author: dwb $
+*  $Date: 2001/05/26 03:01:30 $
+*  $Revision: 1.65 $
  ************************************************************************* */
 
 #include "config.h"
@@ -658,3 +658,15 @@ void enable_equipment(char_data* ch, obj_data** char_eq)
 	if(char_eq[i])
 	    raw_equip(ch, char_eq[i], i);
 }
+
+affected_type* find_affect(char_data* ch, short skill)
+{
+    affected_type *hjp;
+  
+    for (hjp = ch->affected; hjp; hjp = hjp->next())
+	if ( hjp->type() == skill )
+	    return hjp;
+  
+    return NULL;
+}
+    
