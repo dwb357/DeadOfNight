@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/10/25 15:06:03 $
-*  $Revision: 1.136 $
+*  $Date: 1999/11/24 21:06:34 $
+*  $Revision: 1.137.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1333,12 +1333,12 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	    descriptor_data* desc;
 
 	    /* find them already playing */
-	    if((tmp_ch = get_player(NULL, ss_data(obj->char_name))) != 0)
+	    if((tmp_ch = get_player(NULL, obj->char_name)) != 0)
 		in_game = 1;
-	    else if(!(tmp_ch = LoadChar(0, ss_data(obj->char_name), READ_ALL)))
+	    else if(!(tmp_ch = LoadChar(0, obj->char_name, READ_ALL)))
 	    {
 		print_log("Ressing non existent char: %s",
-			  ss_data(obj->char_name));
+			  obj->char_name.data());
 		send_to_char("That's doesn't appear to be a real pc.\n\r", ch);
 		return;
 	    }
@@ -1616,7 +1616,7 @@ public:
 	{
 	}
 
-    void cast(byte level, char_data *ch, char* name, int type,
+    void cast(byte level, char_data *ch, const char* name, int type,
 	      char_data *victim, obj_data* obj) {
 	obj_data *i;
 	int j;
@@ -1652,7 +1652,7 @@ public:
 		    print_ch(ch,"%s in %s.\n\r",OBJ_SHORT(i),
 			     (i->in_room == NOWHERE ?
 			      "use but uncertain." :
-			      real_roomp(i->in_room)->name));
+			      real_roomp(i->in_room)->name.data()));
 		}      
 		if(--j <= 0)
 		    break;
@@ -2491,9 +2491,9 @@ void spell_animate_dead(byte level, char_data *ch, int type,
 
     char_to_room(mob, ch->in_room);
 
-    sprintf(buf,"%s is here, slowly animating\n\r",OBJ_SHORT(corpse));
-    ss_free(mob->long_descr);
-    mob->long_descr = ss_make(buf);
+    snprintf(buf, sizeof(buf), 
+	     "%s is here, slowly animating\n\r",OBJ_SHORT(corpse));
+    mob->long_descr = buf;
 
     mob->max_hit = dice((level+1),8);
     mob->hit = (int)(mob->max_hit/2);
@@ -2565,9 +2565,9 @@ void spell_possession(byte level, char_data *ch, int type,
 
     char_to_room(mob, ch->in_room);
 
-    sprintf(buf,"%s is here, grinning evilly\n\r",OBJ_SHORT(corpse));
-    ss_free(mob->long_descr);
-    mob->long_descr = ss_make(buf);
+    snprintf(buf, sizeof(buf), 
+	     "%s is here, grinning evilly\n\r",OBJ_SHORT(corpse));
+    mob->long_descr = buf;
 
     mob->alignment = min(mob->alignment, -750);
     mob->max_hit = dice((level+1),16);

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:06 $
-*  $Revision: 1.27 $
+*  $Date: 1999/11/24 21:06:31 $
+*  $Revision: 1.28.2.1 $
 */
 
 #include "config.h"
@@ -85,7 +85,7 @@ void log_syntax(const char* file, int ident,
     char* ptr;
     
     print_log("Syntax Error at Identifier: %d in File: %s", ident, file);
-    if((ptr = strchr((char*) found, '\n')) != 0)
+    if((ptr = strchr(found, '\n')) != 0)
 	*ptr = 0;
     print_log("%s: at text \"%s\"", message, found);
 }
@@ -96,7 +96,7 @@ void log_expect(const char* file, int ident,
 {
     char buf[512];
     
-    sprintf(buf, "Expected %s", expect);
+    snprintf(buf, sizeof(buf), "Expected %s", expect);
     log_syntax(file, ident, buf, found);
 }
 

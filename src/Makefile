@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/06/28 20:17:28 $
-#  $Revision: 1.91 $
+#  $Date: 1999/11/30 02:44:03 $
+#  $Revision: 1.92.2.2 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -347,7 +347,7 @@ system.h :  $(SYS_HEADER)
 spell_glue.inc: MakeSpellGlue spell_list
 	./MakeSpellGlue spell_list > spell_glue.inc
 
-spell_glue.o: spell_glue.cc spell_glue.inc
+$(OBJDIR)/spell_glue.o: spell_glue.cc spell_glue.inc
 
 vpath %.o	$(OBJDIR)
 vpath %		$(OBJDIR)

@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/07 06:43:46 $
-*  $Revision: 1.39 $
+*  $Date: 1999/11/24 21:06:31 $
+*  $Revision: 1.40.2.1 $
  */
 
 #include "config.h"
@@ -53,8 +53,8 @@ void obj_to_obj(obj_data *obj, obj_data *obj_to)
 	    IS_CARRYING_W(tmp_obj->carried_by) += GET_OBJ_WEIGHT(obj);
     }
 
-    if(!obj->loader)
-	obj->loader = ss_share(obj_to->loader);
+    if(obj->loader.length() == 0)
+	obj->loader = obj_to->loader;
 }
 
 
@@ -116,8 +116,8 @@ void obj_to_room(obj_data *object, int room)
     if(GET_ITEM_TYPE(object) == ITEM_LIGHT)
 	roomp->light += object->value[3];
 
-    if(!object->loader)
-	object->loader = ss_make("system");
+    if(object->loader.length() == 0)
+	object->loader = "system";
 
     // notify the room
     OccurToRoom(roomp, NULL, occurDropped, 0, (char*) object);
@@ -218,8 +218,8 @@ void raw_equip(char_data* ch, obj_data* obj, int pos)
 	    rp->light += obj->value[3];
     }
 
-    if(!obj->loader)
-	obj->loader = ss_share(real_character(ch)->name);
+    if(obj->loader.length() == 0)
+	obj->loader = real_character(ch)->name;
 }    
 
 obj_data *unequip_char(char_data *ch, int pos)
@@ -467,8 +467,8 @@ void obj_to_char(obj_data *object, char_data *ch)
     IS_CARRYING_W(ch) += GET_OBJ_WEIGHT(object);
     IS_CARRYING_N(ch)++;
 
-    if(!object->loader)
-	object->loader = ss_share(real_character(ch)->name);
+    if(object->loader.length() == 0)
+	object->loader = real_character(ch)->name;
 }
 
 

@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/29 20:43:09 $
-*  $Revision: 1.33 $
+*  $Date: 1999/11/24 21:06:36 $
+*  $Revision: 1.34.2.1 $
  */
 
 #include "config.h"
@@ -95,16 +95,15 @@ public:
 		    /*
 		     *  Make the sound;
 		     */
-		    MakeNoise(ch->in_room,
-			      ss_data(ch->sounds),
-			      ss_data(ch->distant_snds));
+		    MakeNoise(ch->in_room, ch->sounds, ch->distant_snds);
 		}
 		else if (GET_POS(ch) == POSITION_SLEEPING)
 		{
 		    /*
 		     * snore 
 		     */	 
-		    sprintf(buffer, "%s snores loudly.\n\r", GET_NAME(ch));
+		    snprintf(buffer, sizeof(buffer),
+			     "%s snores loudly.\n\r", GET_NAME(ch));
 		    MakeNoise(ch->in_room, buffer, 
 			      "You hear a loud snore nearby.\n\r");
 		}
@@ -114,9 +113,7 @@ public:
 		/*
 		 * Make the sound
 		 */       
-		MakeNoise(ch->in_room,
-			  ss_data(ch->sounds),
-			  ss_data(ch->distant_snds));
+		MakeNoise(ch->in_room, ch->sounds, ch->distant_snds);
 	    }
 	}
 
@@ -592,7 +589,7 @@ public:
 	    obj_to_room(obj, targ);
 	}
 
-	sprintf(buf, "You drift %s\n\r", dirs[rd]);
+	snprintf(buf, sizeof(buf),  "You drift %s\n\r", dirs[rd]);
     
 	CHAR_IN_LIST(ch, rp->people)
 	    if(MOUNTED(ch) ||	/* wait for mount */

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/22 22:36:26 $
-*  $Revision: 1.41 $
+*  $Date: 1999/12/02 16:53:11 $
+*  $Revision: 1.42.2.4 $
 */
 #include "config.h"
 
@@ -53,18 +53,18 @@
 #define BARD_SKILL(name, skill, targets, level) \
 REGISTER_SKILL(name, skill, targets, 0, 0, 0, 0, 0, 0, 0, 0, 0, level)
 BARD_SKILL(sing, SKILL_SING, 0, 1);
-BARD_SKILL(play, SKILL_PLAY, 0, 1);
+BARD_SKILL(play, SKILL_PLAY, 0, 2);
+BARD_SKILL(tune, SKILL_TUNE, 0, 2);
 // BARD_SKILL(juggle, SKILL_JUGGLE, 0, 5);
-// BARD_SKILL(swindle, SKILL_SWINDLE, 0, 6);
+BARD_SKILL(swindle, SKILL_SWINDLE, 0, 6);
 // BARD_SKILL(riddle, SKILL_RIDDLE, 0, 12);
-BARD_SKILL(tune, SKILL_TUNE, 0, 15);
-BARD_SKILL(instrument, SKILL_INSTRUMENT, 0, 15);
 BARD_SKILL(lore, SKILL_LORE, 0, 15);
-// BARD_SKILL(taunt, SKILL_TAUNT, 0, 18);
+BARD_SKILL(instrument, SKILL_INSTRUMENT, 0, 15);
+BARD_SKILL(taunt, SKILL_TAUNT, 0, 18);
 // BARD_SKILL(harmony, SKILL_HARMONY, 0, 19);
 BARD_SKILL(acappella, SKILL_ACAPPELLA, 0, 30);
-// BARD_SKILL(dance, SKILL_DANCE, 0, 20);
-// BARD_SKILL(return, SKILL_RETURN, 0, 25);
+BARD_SKILL(dance, SKILL_DANCE, 0, 20);
+BARD_SKILL(return, SKILL_RETURN, 0, 25);
 
 
 // prototypes
@@ -96,7 +96,7 @@ public:
     // basic interface for the sing command.  Once we've found the
     // song we wind up in sing(...) for further processing.  This
     // allows individual songs to add conditions.
-    virtual void sing(char_data* bard, char* args);
+    virtual void sing(char_data* bard, const char* args);
 
     // we've reached a point in the song where the song should
     // actually take affect, see if we've done it right and take
@@ -255,7 +255,7 @@ void SongInfo::boot(const char* file)
     }
 }
 
-void SongInfo::sing(char_data* ch, char* args) 
+void SongInfo::sing(char_data* ch, const char* args) 
 {
     // can't sing in silence
     if(apply_soundproof(ch))
@@ -369,8 +369,8 @@ bool SongInfo::affect(char_data* ch)
 	// ability modified by singing and instrument
 	chance = (ch->skills[SKILL_SING].learned *
 		  ch->skills[skill].learned *
-		  ch->skills[SKILL_INSTRUMENT].learned);
-	alt = SKILL_INSTRUMENT;
+		  ch->skills[SKILL_PLAY].learned);
+	alt = SKILL_PLAY;
     }
     else if(can_do(ch, SKILL_ACAPPELLA, true))
     {
@@ -396,8 +396,10 @@ bool SongInfo::affect(char_data* ch)
 
 	// give them a chance to improve one of the skills, but
 	// they can't improve both from one attempt
-	if(!alt || !LearnFromMistake(ch, alt, false))
-	    LearnFromMistake(ch, SKILL_SING, false);
+	LearnFromMistake(ch, SKILL_SING, false) ||
+	    LearnFromMistake(ch, skill, false) ||
+	    !alt ||
+	    LearnFromMistake(ch, alt, false);
 
 	return false;
     }
@@ -461,6 +463,7 @@ bardic_event_t::~bardic_event_t(void)
     {
 	REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
 	REMOVE_BIT(ch->mob_act, ACT_INTER);
+	REMOVE_BIT(ch->mob_act, ACT_CONCEN);
 	ch->timers[SING_TIMER] = 0;
     }
 }
@@ -615,7 +618,7 @@ void add_song_affect(char_data* bard, char_data* victim,
 
 
 // user interface to the "sing <song>" command
-void do_sing(char_data *ch, char *argument, int cmd)
+void do_sing(COMMAND_ARGS)
 {
     char		title[MAX_STRING_LENGTH];
     SongInfo*		song;
@@ -652,7 +655,7 @@ void do_sing(char_data *ch, char *argument, int cmd)
 
 // list out the songs known to the system, probably should skip the
 // ones that haven't been initialized, but we don't for now
-void do_songs(char_data *ch, char *argument, int cmd)
+void do_songs(COMMAND_ARGS)
 {
     string_block sb;
     sorted_skills	skills(BARD_LEVEL_IND,
@@ -719,7 +722,7 @@ class SPELL_CLASS(sugar_plum) : public SongInfo
 	: SongInfo("sugar plum",  SONG_SUGAR_PLUM, 20, TAR_SONG, levels) {
     }
 
-    virtual void cast(byte level, char_data *ch, char *arg,
+    virtual void cast(byte level, char_data *ch, const char *arg,
 		      int type, char_data *tar_ch, obj_data *tar_obj) {
 	char_data* mob;
     
@@ -1042,7 +1045,7 @@ class SPELL_CLASS(drink) : public SongInfo
 	: SongInfo("drink",  SONG_DRINK, 40, TAR_AREA, levels) {
     }
 
-    virtual void cast(byte level, char_data *ch, char *arg,
+    virtual void cast(byte level, char_data *ch, const char *arg,
 		      int type, char_data *tar_ch, obj_data *tar_obj) {
 	act("$n passes out food and wine and there's a party!",
 	    TRUE, ch, NULL, NULL, TO_ROOM);
@@ -1089,7 +1092,7 @@ class SPELL_CLASS(home) : public SongInfo
 	: SongInfo("home",  SONG_HOME, 40, TAR_AREA, levels) {
     }
 
-    void sing(char_data* ch, char* args) {
+    void sing(char_data* ch, const char* args) {
 	if(real_roomp(GET_HOME(ch)) == NULL)
 	    GET_HOME(ch) = ROOM_RECALL;
 
@@ -1178,7 +1181,7 @@ class SPELL_CLASS(angel) : public SongInfo
 	return min(GET_LEVEL(ch, BARD_LEVEL_IND), 50);
     }
 
-    virtual void cast(byte level, char_data *ch, char *arg,
+    virtual void cast(byte level, char_data *ch, const char *arg,
 		      int type, char_data *tar_ch, obj_data *tar_obj) {
 	act("The soothing tunes of $n seem to be healing wounds.",
 	    FALSE, ch, NULL, NULL, TO_ROOM);
@@ -1246,7 +1249,7 @@ class SPELL_CLASS(wabbit) : public SongInfo
 	damage(ch, victim, dice(level, 3), SONG_BRAIN_DAMAGE, NULL);
     }
 };
-REGISTER_SONG(wabbit, 5);
+REGISTER_SONG(wabbit, 1);
 
 
 class SPELL_CLASS(off_to_war) : public SongInfo
@@ -1303,7 +1306,7 @@ public:
 	    obj_to_char(obj, ch);
 	}
 	else
-	    LearnFromMistake(ch, SKILL_INSTRUMENT, 1);
+	    LearnFromMistake(ch, SKILL_INSTRUMENT, false);
     }
 
 private:
@@ -1361,7 +1364,7 @@ void craft_instrument(char_data *ch, const craft_types_t* details)
     (new instrument(ch, details->object))->process(0);
 }
 
-void do_lore(char_data* ch, char* argument, int cmd)
+void do_lore(COMMAND_ARGS)
 {
     obj_data*	obj;
 

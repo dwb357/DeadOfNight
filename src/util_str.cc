@@ -2,8 +2,8 @@
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/03/05 06:56:18 $						  *
-*  $Revision: 1.30 $							  *
+*  $Date: 1999/11/24 21:06:41 $						  *
+*  $Revision: 1.31.2.1 $							  *
 */
 
 #include "config.h"
@@ -52,7 +52,7 @@ int scan_number(const char *text, int *rval)
     return next != text;
 }
 
-int get_number(char **name)
+int get_number(const char **name)
 {
     int i;
     char* ptr;
@@ -142,26 +142,30 @@ char *str_str(char *cs, char *ct)
 
 void sprintbit(unsigned long vektor, const char *names[], char *result)
 {
-  long nr;
+    long nr;
   
-  *result = '\0';
+    *result = '\0';
   
-  for(nr=0; vektor; vektor>>=1)
+    for(nr=0; vektor; vektor>>=1)
     {
-      if (IS_SET(1, vektor))
-	if (*names[nr] != '\n') {
-	  strcat(result,names[nr]);
-	  strcat(result," ");
-	} else {
-	  strcat(result,"UNDEFINED");
-	  strcat(result," ");
+	if (IS_SET(1, vektor))
+	{
+	    if(*result)
+		strcat(result, " ");
+
+	    if (*names[nr] != '\n') {
+		strcat(result,names[nr]);
+	    } else {
+		strcat(result,"UNDEFINED");
+	    }
 	}
-      if (*names[nr] != '\n')
-	nr++;
+
+	if (*names[nr] != '\n')
+	    nr++;
     }
   
-  if (!*result)
-    strcat(result, "NONE"); /* used to be "NOBITS" */
+    if (!*result)
+	strcat(result, "NONE"); /* used to be "NOBITS" */
 }
 
 
@@ -194,7 +198,7 @@ bool getall(const char *name, char *newname)
 }
 
 
-int getabunch(char *name, char  *newname)
+int getabunch(const char *name, char  *newname)
 {
     int num=0;
 
@@ -337,11 +341,11 @@ int isname(const char *str, const char *namelist)
   return 1;
 }
 
-char *fname(char *namelist)
+char *fname(const char *namelist)
 {
     static char holder[30];
     register char *point;
-    register char* ptr = namelist;
+    register const char* ptr = namelist;
     
     if(!namelist)
 	return 0;
@@ -620,7 +624,7 @@ int wildcmp(const char *s1, const char *s2)
 				   the same time */
 } /* end wildcmp */
 
-char* get_quoted(char* src, char* dst)
+const char* get_quoted(const char* src, char* dst)
 {
     char	quote = 0;
 
@@ -677,4 +681,11 @@ int matchlen(const char* a, const char* b)
 	len++;
 
     return len;
+}
+
+const char *skip_spaces(const char *string)
+{
+	for(;*string && (*string)==' ';string++);
+
+	return(string);
 }

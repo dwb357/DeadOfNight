@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:02 $
-*  $Revision: 1.38 $
+*  $Date: 1999/11/24 21:06:27 $
+*  $Revision: 1.39.2.1 $
 */
 
 #include "config.h"
@@ -24,6 +24,7 @@
 #include "utility.h"
 #include "find.h"
 #include "util_mem.h"
+#include "act.h"
 
 #define MAX_NAME_LEN	20
 
@@ -32,7 +33,7 @@ typedef struct Variable	Variable;
 typedef int	(*VariableProc)(struct char_data* ch,
 				struct char_data* vict,
 				Variable* var,
-				char* arg);
+				const char* arg);
     
 enum VariableType
 {
@@ -59,16 +60,16 @@ struct Variable
 
 static int var_name(struct char_data* ch,
 		    struct char_data* vict,
-		    Variable* var, char* arg);
+		    Variable* var, const char* arg);
 static int var_invis(struct char_data* ch,
 		     struct char_data* vict,
-		     Variable* var, char* arg);
+		     Variable* var, const char* arg);
 static int var_trust(struct char_data* ch,
 		     struct char_data* vict,
-		     Variable* var, char* arg);
+		     Variable* var, const char* arg);
 static int var_flee(struct char_data* ch,
 		    struct char_data* vict,
-		    Variable* var, char* arg);
+		    Variable* var, const char* arg);
 
 #define	OFFSET_OF(field, type)	((long) &((type*) 0)->field)
 #define	ADDR_OF(ptr, off, type)	((type) ((long) (ptr) + off))
@@ -199,7 +200,7 @@ static Variable* find_variable(const char* name)
 
 static void set_variable(struct char_data* ch,
 			 struct char_data* vict,
-			 Variable* var, char* arg)
+			 Variable* var, const char* arg)
 {
     if(var->proc && (var->proc)(ch, vict, var, arg))
 	return;
@@ -216,9 +217,8 @@ static void set_variable(struct char_data* ch,
 
     case vtSString:
 	{
-	    sstring_t** ptr = ADDR_OF(vict, var->offset, sstring_t**);
-	    if(*ptr)	ss_free(*ptr);
-	    *ptr = ss_make(arg);
+	    sstring_t* ptr = ADDR_OF(vict, var->offset, sstring_t*);
+	    *ptr = arg;
 	}
 	break;
 
@@ -327,8 +327,8 @@ static int show_variable(struct char_data* ch,
 
     case vtSString:
 	{
-	    sstring_t** ptr = ADDR_OF(vict, var->offset, sstring_t**);
-	    len = print_ch(ch, "%-12.12s \"%s\"", var->name, ss_data(*ptr));
+	    sstring_t* ptr = ADDR_OF(vict, var->offset, sstring_t*);
+	    len = print_ch(ch, "%-12.12s \"%s\"", var->name, ptr->data());
 	}
 	break;
 
@@ -421,7 +421,7 @@ static void set_usage(struct char_data* ch, int cmd)
     send_to_char("  omit <value> to display the current value\n\r", ch);
 }
 
-void do_mortal_set(struct char_data *ch, char *argument, int cmd)
+void do_mortal_set(COMMAND_ARGS)
 {
     char		name[256];
     Variable*		var;
@@ -486,7 +486,7 @@ void do_mortal_set(struct char_data *ch, char *argument, int cmd)
 
 static int var_name(struct char_data* ch,
 		    struct char_data* vict,
-		    Variable* var, char* arg)
+		    Variable* var, const char* arg)
 {
     char*	repl;
     char	buf[256];
@@ -540,17 +540,18 @@ static int var_name(struct char_data* ch,
 	}
     }
 
-    if(vict->short_descr)	ss_free(vict->short_descr);
-    vict->short_descr = ss_make(buf);
+    vict->short_descr = buf;
 
     return 1;
 }
 
 static int var_invis(struct char_data* ch,
 		    struct char_data* vict,
-		    Variable* var, char* arg)
+		    Variable* var, const char* arg)
 {
-    int		invis = atoi(arg);
+    int		invis = 0;
+
+    invis = atoi(arg);
 
     if(GET_TRUST(ch) > 5)
     {
@@ -567,7 +568,7 @@ static int var_invis(struct char_data* ch,
 
 static int var_trust(struct char_data* ch,
 		     struct char_data* vict,
-		     Variable* var, char* arg)
+		     Variable* var, const char* arg)
 {
     int		trust = atoi(arg);
 
@@ -588,7 +589,7 @@ static int var_trust(struct char_data* ch,
 
 static int var_flee(struct char_data* ch,
 		     struct char_data* vict,
-		     Variable* var, char* arg)
+		     Variable* var, const char* arg)
 {
     int		flee = atoi(arg);
     int		hp = GET_MAX_HIT(vict) / 3;

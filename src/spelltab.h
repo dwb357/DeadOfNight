@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/12/30 00:37:40 $
-*  $Revision: 1.12 $
+*  $Date: 1999/11/24 21:06:40 $
+*  $Revision: 1.13.2.1 $
 */
 
 #include <map>
@@ -51,7 +51,7 @@ public:
     virtual void do_spell(byte level, struct char_data* ch, int type,
 			  struct char_data *victim, struct obj_data *obj);
 
-    virtual void cast(byte level, char_data *ch, char *arg,
+    virtual void cast(byte level, char_data *ch, const char *arg,
 		      int type, char_data *tar_ch,
 		      obj_data *tar_obj);
     virtual void spell(byte level, char_data *ch,
@@ -116,7 +116,7 @@ inline const char* spell_name(int no)
 }
 
 bool spell_target(char_data* ch,
-		  int bits, char* args,
+		  int bits, const char* args,
 		  char_data** tar_char, 
 		  obj_data** tar_obj);
 

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/29 20:43:07 $
-*  $Revision: 1.139 $
+*  $Date: 1999/12/01 18:20:40 $
+*  $Revision: 1.140.2.3 $
  ***************************************************************************/
 
 #include "config.h"
@@ -176,35 +176,6 @@ void show_equiped(char_data *looker, char_data *lookee)
     send_to_char("Nothing\n\r", looker);
 }
 
-/* Procedures related to 'look' */
-void argument_split_2(char *argument, char *first_arg, char *second_arg)
-{
-  int look_at, found, begin;
-  found = begin = 0;
-  
-  /* Find first non blank */
-  for ( ;*(argument + begin ) == ' ' ; begin++);
-  
-  /* Find length of first word */
-  for (look_at=0; *(argument+begin+look_at) > ' ' ; look_at++)
-    
-    /* Make all letters lower case, AND copy them to first_arg */
-    *(first_arg + look_at) = LOWER(*(argument + begin + look_at));
-  *(first_arg + look_at) = '\0';
-  begin += look_at;
-  
-  /* Find first non blank */
-  for ( ;*(argument + begin ) == ' ' ; begin++);
-  
-  /* Find length of second word */
-  for ( look_at=0; *(argument+begin+look_at)> ' ' ; look_at++)
-    
-    /* Make all letters lower case, AND copy them to second_arg */
-    *(second_arg + look_at) = LOWER(*(argument + begin + look_at));
-  *(second_arg + look_at)='\0';
-  begin += look_at;
-}
-
 obj_data *get_object_in_equip_vis(char_data *ch,
        		 const char *arg, obj_data *equipment[], int *j)
 {
@@ -217,15 +188,15 @@ obj_data *get_object_in_equip_vis(char_data *ch,
   return (0);
 }
 
-char *find_ex_description(char *word, extra_descr_data *list)
+sstring_t find_ex_description(char* word, const vector<extra_descr_data>& list)
 {
-    extra_descr_data *i;
+    vector<extra_descr_data>::const_iterator it;
+
+    for(it = list.begin() ; it != list.end() ; ++it)
+	if (isname(word, (*it).keyword))
+	    return (*it).description;
   
-    for (i = list; i; i = i->next)
-	if (isname(word, ss_data(i->keyword)))
-	    return ss_data(i->description);
-  
-    return(0);
+    return gEmptyString;
 }
 
 
@@ -545,7 +516,7 @@ void show_char_to_char(char_data *i,
 	    {
 		char	tmp[32];
 		
-		sprintf(tmp, " [%d]", num);
+		snprintf(tmp, sizeof(tmp), " [%d]", num);
 		strcat(buffer, tmp);
 	    }
 	}
@@ -553,7 +524,7 @@ void show_char_to_char(char_data *i,
 	{			/* npc with long */
 	    char*	ptr;
 	    
-	    strcpy(buffer, ss_data(i->long_descr));
+	    strcpy(buffer, i->long_descr);
 
 	    for(ptr = buffer + strlen(buffer) - 1 ; ptr > buffer ; --ptr)
 		if(*ptr != '\r' && *ptr != '\n' && *ptr != ' ')
@@ -561,9 +532,7 @@ void show_char_to_char(char_data *i,
 	    *++ptr = 0;
 	    
 	    if(num > 1)
-	    {
 		sprintf(ptr, " [%d]", num);
-	    }
 	}
     
 	if(IS_AFFECTED(ch, AFF_SENSE_AURA))
@@ -620,20 +589,22 @@ void show_char_to_char(char_data *i,
 	}
 
 	if (i->description)
-	    send_to_char(ss_data(i->description), ch);
+	    send_to_char(i->description, ch);
 	else {
 	    act("You see nothing special about $m.", FALSE, i, 0, ch, TO_VICT);
 	}
 
 	if (MOUNTED(i)) 
 	{
-	    sprintf(buffer,"$n is mounted on %s.", PERS(MOUNTED(i), ch));
+	    snprintf(buffer,sizeof(buffer),
+		     "$n is mounted on %s.", PERS(MOUNTED(i), ch));
 	    act(buffer, FALSE, i, 0, ch, TO_VICT);
 	}
     
 	if (RIDDEN(i)) 
 	{
-	    sprintf(buffer,"$n is ridden by %s.", PERS(RIDDEN(i), ch));
+	    snprintf(buffer,sizeof(buffer),
+		     "$n is ridden by %s.", PERS(RIDDEN(i), ch));
 	    act(buffer, FALSE, i, 0, ch, TO_VICT);
 	}
 
@@ -794,18 +765,15 @@ char_data *get_char_linear(char_data *ch, const char *arg,
 {
    int i, rm, max_range = 6, range = 0, n, n_sofar = 0;
    char_data *spud;
-   char *tmp, tmpname[MAX_STRING_LENGTH];
  
-   strcpy(tmpname, arg);
-   tmp = tmpname; 
-   if (!(n = get_number(&tmp))) return NULL;
+   if (!(n = get_number(&arg))) return NULL;
 
    /* This routine counts folks in your room */
    rm = ch->in_room;
    i = 0;
    range = 0;
    CHAR_IN_LIST(spud, real_roomp(rm)->people)
-      if ((isname(tmp, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
+      if ((isname(arg, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
          n_sofar++;
          if (n_sofar==n) {
             *rf = range;
@@ -823,7 +791,7 @@ char_data *get_char_linear(char_data *ch, const char *arg,
          if (clearpath(ch, rm,i)) {
             rm = real_roomp(rm)->dir_option[i]->to_room; 
 	    CHAR_IN_LIST(spud, real_roomp(rm)->people)
-               if ((isname(tmp, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
+               if ((isname(arg, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
                   n_sofar++;
                   if (n_sofar==n) {
                      *rf = range;
@@ -840,7 +808,7 @@ char_data *get_char_linear(char_data *ch, const char *arg,
    return NULL;
 }
 		
-void do_scan(char_data *ch, char *argument, int)
+void do_scan(COMMAND_ARGS)
 {
     char *rng_desc[] = {
 	"right here",
@@ -856,7 +824,7 @@ void do_scan(char_data *ch, char *argument, int)
     int sd, smin, smax, swt, i, max_range = 6, range, rm, nfnd;
     char_data *spud;
 
-    argument_split_2(argument,arg1,arg2);
+    argument_interpreter(argument,arg1,arg2);
     sd = search_block(arg1, dirs, FALSE);
     if (sd==-1) {
 	smin = 0;
@@ -905,7 +873,7 @@ void do_scan(char_data *ch, char *argument, int)
     WAIT_STATE(ch,swt);
 }
 
-void do_farlook(char_data *ch, char *argument, int)
+void do_farlook(COMMAND_ARGS)
 {
    char_data *targ;
    char arg1[MAX_STRING_LENGTH];
@@ -932,7 +900,7 @@ void do_farlook(char_data *ch, char *argument, int)
 		rng_desc[rng],dir_desc[dr],GET_NAME(targ));
 }
 
-void do_look(char_data *ch, char *argument, int cmd)
+void do_look(COMMAND_ARGS)
 {
     char buffer[MAX_STRING_LENGTH];
     char arg1[MAX_STRING_LENGTH];
@@ -944,7 +912,7 @@ void do_look(char_data *ch, char *argument, int cmd)
     obj_data *tmp_object, *found_object;
     char_data *tmp_char;
     room_direction_data	*exitdata;
-    char *desc;
+    sstring_t desc;
 
     if (!ch->desc)
 	return;
@@ -991,7 +959,6 @@ void do_look(char_data *ch, char *argument, int cmd)
     
 	tmp_object = 0;
 	tmp_char	 = 0;
-	desc	 = 0;
     
 	switch(keyword_no) {
 	case 0:			/* look <exit> */
@@ -1033,12 +1000,12 @@ void do_look(char_data *ch, char *argument, int cmd)
 		{
 		    if (!IS_SET(exitdata->exit_info, EX_SECRET)) 
 			print_ch(ch, "The %s is closed.\n\r", 
-				 exitdata->keyword);
+				 exitdata->keyword.data());
 		} 
 		else if(IS_SET(exitdata->exit_info, EX_ISDOOR) &&
 		    exitdata->keyword) 
 		    print_ch(ch, "The %s is open.\n\r",
-			     exitdata->keyword);
+			     exitdata->keyword.data());
 	    }
 	    else
 		send_to_char("You see nothing special.\n\r", ch);
@@ -1128,9 +1095,8 @@ void do_look(char_data *ch, char *argument, int cmd)
 		*/
 	
 		/* Extra description in room?? */
-		desc = find_ex_description(arg2, 
-					       rp->ex_description);
-		if (desc) {
+		desc = find_ex_description(arg2, rp->ex_descriptions);
+		if (desc != gEmptyString) {
 		    page_string(ch->desc, desc, 1);
 		    return; 
 		}
@@ -1141,8 +1107,8 @@ void do_look(char_data *ch, char *argument, int cmd)
 		for (j = 1; j< MAX_WEAR ; j++) {
 		    if (ch->equipment[j] && CAN_SEE_OBJ(ch,ch->equipment[j])) {
 			desc = find_ex_description(arg2, 
-						   ch->equipment[j]->ex_description);
-			if (desc) {
+						   ch->equipment[j]->ex_descriptions);
+			if (desc != gEmptyString) {
 			    page_string(ch->desc, desc, 1);
 			    return;
 			}
@@ -1160,8 +1126,8 @@ void do_look(char_data *ch, char *argument, int cmd)
 			obj = *it;
 			if (CAN_SEE_OBJ(ch, obj)) {
 			    desc = find_ex_description(arg2, 
-						       obj->ex_description);
-			    if (desc) {
+						       obj->ex_descriptions);
+			    if (desc != gEmptyString) {
 				page_string(ch->desc, desc, 1);
 				return;
 			    }
@@ -1180,8 +1146,8 @@ void do_look(char_data *ch, char *argument, int cmd)
 			obj = *it;
 			if (CAN_SEE_OBJ(ch, obj)) {
 			    desc = find_ex_description(arg2, 
-						       obj->ex_description);
-			    if (desc) {
+						       obj->ex_descriptions);
+			    if (desc != gEmptyString) {
 				page_string(ch->desc, desc, 1);
 				return;
 			    }
@@ -1298,18 +1264,18 @@ void look_room(char_data* ch, room_data* rp)
 
 
 
-void do_read(char_data *ch, char *argument, int)
+void do_read(COMMAND_ARGS)
 {
   char buf[MAX_INPUT_LENGTH];
   
   /* This is just for now - To be changed later.! */
-  sprintf(buf,"at %s",argument);
+  snprintf(buf,sizeof(buf),"at %s",argument);
   do_look(ch,buf,15);
 }
 
 
 
-void do_examine(char_data *ch, char *argument, int)
+void do_examine(COMMAND_ARGS)
 {
   char name[MAX_INPUT_LENGTH], buf[MAX_INPUT_LENGTH];
   int bits;
@@ -1325,7 +1291,7 @@ void do_examine(char_data *ch, char *argument, int)
       return;
   }
 
-  sprintf(buf,"at %s",argument);
+  snprintf(buf,sizeof(buf),"at %s",argument);
   do_look(ch,buf,15);
   
   one_argument(argument, name);
@@ -1343,7 +1309,7 @@ void do_examine(char_data *ch, char *argument, int)
     if ((GET_ITEM_TYPE(tmp_object)==ITEM_DRINKCON) ||
 	(GET_ITEM_TYPE(tmp_object)==ITEM_CONTAINER)) {
       send_to_char("When you look inside, you see:\n\r", ch);
-      sprintf(buf,"in %s",argument);
+      snprintf(buf,sizeof(buf),"in %s",argument);
       do_look(ch,buf,15);
     }
   }
@@ -1351,7 +1317,7 @@ void do_examine(char_data *ch, char *argument, int)
 
 
 
-void do_exits(char_data *ch, char *argument, int)
+void do_exits(COMMAND_ARGS)
 {
     int door;
     char buf[1000];
@@ -1379,8 +1345,10 @@ void do_exits(char_data *ch, char *argument, int)
 			  ch->in_room);
 		/* don't print unless immortal */
 		if (IS_GOD(ch)) {
-		    sprintf(buf + strlen(buf), "%s - swirling chaos of #%ld\n\r",
-			    dirs[door], exitdata->to_room);
+		    int len = strlen(buf);
+		    snprintf(buf + len, sizeof(buf) - len, 
+			     "%s - swirling chaos of #%ld\n\r",
+			     dirs[door], exitdata->to_room);
 		}
 	    }
 	    else if (exitdata->to_room != NOWHERE)
@@ -1392,19 +1360,23 @@ void do_exits(char_data *ch, char *argument, int)
 			!IS_SET(exitdata->exit_info, EX_SECRET))
 		    {
 			if (IS_SET(exitdata->exit_info, EX_CLOSED))
-			    sprintf(buf + strlen(buf), "%s - A closed door", 
-				    dirs[door]);
+			{
+			    int len = strlen(buf);
+			    snprintf(buf + len, sizeof(buf) - len,
+				    "%s - A closed door", dirs[door]);
+			}
 			else
 			{
+			    int len = strlen(buf);
 			    if (IS_DARK(exitdata->to_room) &&
 				!IS_AFFECTED(ch, AFF_GREAT_SIGHT) &&
 				!IS_AFFECTED(ch, AFF_TRUE_SIGHT))
-				sprintf(buf + strlen(buf),
+				snprintf(buf + len, sizeof(buf) - len,
 					"%s - Too dark to tell", dirs[door]);
 			    else
-				sprintf(buf + strlen(buf),
+				snprintf(buf + len, sizeof(buf) - len,
 					"%s - %s", dirs[door],
-					to->name);
+					to->name.data());
 			    if(IS_SET(exitdata->exit_info, EX_ISDOOR))
 				strcat(buf, " (door)");
 			}
@@ -1413,8 +1385,10 @@ void do_exits(char_data *ch, char *argument, int)
 		}
 		else if (IS_IMMORTAL(ch))
 		{ 
-		    sprintf(buf + strlen(buf), "%s - %s [%ld]", dirs[door],
-			    to->name, exitdata->to_room);   
+		    int len = strlen(buf);
+		    snprintf(buf + len, sizeof(buf) - len,
+			    "%s - %s [%ld]", dirs[door],
+			    to->name.data(), exitdata->to_room);   
 		    if (IS_SET(exitdata->exit_info, EX_CLOSED))
 			strcat(buf, " (closed)");
 		    if (IS_SET(exitdata->exit_info, EX_SECRET))
@@ -1434,7 +1408,7 @@ void do_exits(char_data *ch, char *argument, int)
 }
 
 
-void do_score(char_data *ch, char *argument, int)
+void do_score(COMMAND_ARGS)
 {
     int i;
     bool show;
@@ -1586,7 +1560,7 @@ void do_score(char_data *ch, char *argument, int)
 }
 
 
-void do_time(char_data *ch, char *argument, int)
+void do_time(COMMAND_ARGS)
 {
     char *suf;
     int weekday, day;
@@ -1628,7 +1602,7 @@ void do_time(char_data *ch, char *argument, int)
 }
 
 
-void do_weather(char_data *ch, char *argument, int)
+void do_weather(COMMAND_ARGS)
 {
     static char *sky_look[4]= {
 	"cloudless",
@@ -1653,13 +1627,13 @@ void do_weather(char_data *ch, char *argument, int)
 }
 
 
-void do_wizhelp(char_data *ch, char *argument, int cmd)
+void do_wizhelp(COMMAND_ARGS)
 {
     string_block sb;
     int no;
     command_info* c;
     char_data *vict;
-    char *name;
+    const char *name = NULL;
   
     if (IS_NPC(ch))
 	return;
@@ -1698,7 +1672,7 @@ void do_wizhelp(char_data *ch, char *argument, int cmd)
 }
 
 
-int name_match(char *match,char *name)
+int name_match(const char *match, const char *name)
 {
     size_t i;
     for(i=0;i<strlen(match);i++) 
@@ -1712,7 +1686,7 @@ int name_match(char *match,char *name)
  * this is now used for who, whozone, and immwho,
  * means immwho is really obsolete now, because who takes all the
  * same arguments for gods */
-void do_who(char_data *ch, char *argument, int cmd)
+void do_who(COMMAND_ARGS)
 {
     string_block sb;
     int count, gods, idle, mort, levels, title, hits;
@@ -1888,10 +1862,15 @@ void do_who(char_data *ch, char *argument, int cmd)
 	/* gonna display them, figure out how */
 	if(cmd == 234)
 	{
-	    char* name, namebuf[256];
+	    const char* name;
+	    char namebuf[256];
+
 	    if(IS_NPC(person))
-		sprintf(name = namebuf, "%s (%s)",
+	    {
+		snprintf(namebuf, sizeof(namebuf), "%s (%s)",
 			GET_NAME(person), GET_NAME(player));
+		name = namebuf;
+	    }
 	    else
 		name = GET_NAME(person);
 	    
@@ -1899,12 +1878,12 @@ void do_who(char_data *ch, char *argument, int cmd)
 	    if(IS_GOD(ch))
 		sb.printf("%-32s - %s [%ld]\n\r",
 			  name,
-			  roomp ? roomp->name : "god only knows",
+			  roomp ? roomp->name.data() : "god only knows",
 			  person->in_room);
 	    else
 		sb.printf("%-40s - %s\n\r",
 			  name,
-			  roomp ? roomp->name : "god only knows");
+			  roomp ? roomp->name.data() : "god only knows");
 	}
 	else if(!godwho)
 	{
@@ -1912,19 +1891,19 @@ void do_who(char_data *ch, char *argument, int cmd)
 
 	    CGuild* guild = CGuild::FindGuild(player);
 	    
-	    sprintf(buf, "%-4.4s %s %s",
+	    snprintf(buf, sizeof(buf), "%-4.4s %s %s",
 		    IS_GOD(player) ? "IMM" : (
-			guild ? ss_data(guild->Abbrev()) : ""
+			guild ? guild->Abbrev().data() : ""
 			),
 		    GET_NAME(player),
-		    ss_data(player->title));
+		    player->title.data());
 
 	    if(strlen(buf) > 70)
 		strcpy(buf + 67, "...");
 
 	    if(IS_GOD(ch) && person->invis_level > 0)
 	    {
-		char invis[16];
+		char invis[32];
 		sprintf(invis, " (I:%d)", person->invis_level);
 		strcat(buf, invis);
 	    }
@@ -1963,12 +1942,12 @@ void do_who(char_data *ch, char *argument, int cmd)
 		sb.printf("Idle: %3d ", person->timer);
 
 	    if(levels)
-		sb.printf("Level:[%2d/%2d/%2d/%2d/%2d/%2d/%2d/%2d/%2d] ",
+		sb.printf("Level:[%3d/%3d/%3d/%3d/%3d/%3d/%3d/%3d/%3d/%3d] ",
 			  person->level[0],person->level[1],
 			  person->level[2],person->level[3],
 			  person->level[4],person->level[5],
 			  person->level[6],person->level[7],
-			  person->level[8]);
+			  person->level[8],person->level[9]);
 
 	    if(hits)
 		sb.printf("Hit:[%3d] Mana:[%3d] Move:[%3d] ",
@@ -1980,7 +1959,7 @@ void do_who(char_data *ch, char *argument, int cmd)
 			  GET_CON(person),GET_DEX(person));
 
 	    if(title)
-		sb.printf(" %s",ss_data(player->title));
+		sb.printf(" %s", player->title.data());
 
 	    if(flags)
 	    {
@@ -2017,14 +1996,13 @@ struct user_info
 {
     int		socket;
     int		connected;
-    char*	name;
-    char*	host;
+    sstring_t	name;
+    sstring_t	host;
 };
 
 int users_by_host(const void* a, const void* b)
 {
-    return strcmp(((const user_info*) a)->host,
-		  ((const user_info*) b)->host);
+    return ((const user_info*) a)->host.compare(((const user_info*) b)->host);
 }
 
 int users_by_socket(user_info* a, user_info* b)
@@ -2037,10 +2015,10 @@ int users_by_name(user_info* a, user_info* b)
     return str_cmp(a->name, b->name);
 }
 
-void do_users(char_data *ch, char *argument, int)
+void do_users(COMMAND_ARGS)
 {
     char buf[MAX_STRING_LENGTH], *line;
-    char* name;
+    const char* name;
     int arg_len;
     descriptor_data *d;
     user_info	infos[256];
@@ -2079,7 +2057,7 @@ void do_users(char_data *ch, char *argument, int)
 	    info->name = "[UNKNOWN]";
 	
 	if (d->hostname)
-	    info->host = ss_data(d->hostname);
+	    info->host = d->hostname;
 	else
 	    info->host = "[UNKNOWN]";
 
@@ -2095,74 +2073,30 @@ void do_users(char_data *ch, char *argument, int)
 
     for(info = infos ; info->name ; info++)
 	sb.printf("[%2d] %2d %-16s : %s\n\r",
-		  info->socket, info->connected, info->name, info->host);
+		  info->socket, info->connected,
+		  info->name.data(), info->host.data());
     
     sb.page_string(ch);
 }
 
 
 
-void do_inventory(char_data *ch, char *argument, int cmd)
+void do_inventory(COMMAND_ARGS)
 { 
   send_to_char("You are carrying:\n\r", ch);
   list_obj_in_heap(ch->carrying, ch);
 }
 
-void do_equipment(char_data *ch, char *argument, int cmd)
+void do_equipment(COMMAND_ARGS)
 {
   send_to_char("You are using:\n\r", ch);
   show_equiped(ch, ch);
 }
 
-
-void do_herolist(char_data *ch, char *argument, int cmd)
-{
-  int i;
-  char buf[MAX_STRING_LENGTH];
-  static string_block herolist;
-  static string_block immherolist;
-  hero_info *info;
-  int days_off;
-
-  if(herolist_changed)
-  {
-    herolist_changed=0;
-
-    herolist.empty();
-    immherolist.empty();
-
-    immherolist.center("*** HEROES OF PANCEA ***\n\r", 41);
-    herolist.center("*** HEROES OF PANCEA ***\n\r", 41);
-        
-    for(i = 1, info = heroes ; info->name && i <= MAX_HEROES ; info++, i++)
-    {
-      days_off=(time(0) - info->logon) / (60*60*24);
-
-      immherolist.printf("%2i [%2i days] %3i %5.1f mil  %s the %s %s\n\r",
-			   i, days_off, info->level, info->exp / 1000000.,
-			   ss_data(info->name),info->race,info->titles);
-
-      herolist.printf("%2i %3i %5.1f mil  %s the %s %s\n\r",
-	      i, info->level, info->exp / 1000000.,
-	      ss_data(info->name),
-	      info->race,info->titles);
-    }
-
-    immherolist.center("***** *****  ***** *****\n\r", 78);
-    herolist.center("***** *****  ***** *****\n\r", 78);
-  }
-
-  if (IS_GOD(ch))
-    immherolist.page_string(ch);
-  else
-    herolist.page_string(ch);
-}
-
-
 static int which_number_mobile(char_data *ch, char_data *mob)
 {
     char_data	*i = 0;
-    char *name;
+    const char *name;
     int	number = 0;
   
     name = GET_REAL_NAME(mob);
@@ -2182,10 +2116,11 @@ static int which_number_mobile(char_data *ch, char_data *mob)
 
 char *numbered_person(char_data *ch, 
 		      char_data *person,
-		      char* buf)
+		      char* buf,
+		      int max)
 {
     if (IS_NPC(person) && IS_GOD(ch)) {
-	sprintf(buf, "%d.%s", which_number_mobile(ch, person),
+	snprintf(buf, max, "%d.%s", which_number_mobile(ch, person),
 		GET_REAL_NAME(person));
     } else {
 	strcpy(buf, PERS(person, ch));
@@ -2196,7 +2131,7 @@ char *numbered_person(char_data *ch,
 static void do_where_person(char_data *ch, char_data *person, string_block *sb)
 {
     sb->printf("%-30s- %s ", PERS(person, ch),
-       (person->in_room > -1 ? real_roomp(person->in_room)->name : "Nowhere"));
+       (person->in_room > -1 ? real_roomp(person->in_room)->name.data() : "Nowhere"));
   
     if (IS_GOD(ch))
 	sb->printf("[%ld]", person->in_room);
@@ -2212,16 +2147,16 @@ static void do_where_object(char_data *ch, obj_data *obj, int recurse,
   if (obj->in_room != NOWHERE) { /* object in a room */
       sb->printf("%-30s- %s [%d]\n\r",
 		 OBJ_SHORT(obj),
-		 real_roomp(obj->in_room)->name,
+		 real_roomp(obj->in_room)->name.data(),
 		 obj->in_room);
   } else if (obj->carried_by != NULL) { /* object carried by monster */
       sb->printf("%-30s- carried by %s\n\r",
 		 OBJ_SHORT(obj),
-		 numbered_person(ch, obj->carried_by, buf));
+		 numbered_person(ch, obj->carried_by, buf, sizeof(buf)));
   } else if (obj->equipped_by != NULL) { /* object equipped by monster */
       sb->printf("%-30s- equipped by %s\n\r",
 		 OBJ_SHORT(obj),
-		 numbered_person(ch, obj->equipped_by, buf));
+		 numbered_person(ch, obj->equipped_by, buf, sizeof(buf)));
   } else if (obj->in_obj) { /* object in object */
       sb->printf("%-30s- in %s\n\r",
 		 OBJ_SHORT(obj),
@@ -2242,10 +2177,10 @@ static void do_where_object(char_data *ch, obj_data *obj, int recurse,
   }
 }
 
-void do_where(char_data *ch, char *argument, int cmd)
+void do_where(COMMAND_ARGS)
 {
     char name[MAX_STRING_LENGTH];
-    char	*nameonly;
+    const char *nameonly;
     register char_data *i;
     register obj_data *k;
     descriptor_data *d;
@@ -2267,14 +2202,14 @@ void do_where(char_data *ch, char *argument, int cmd)
 		    if (d->character->orig) /* If switched */
 			sb.printf("%-20s - %s [%ld] In body of %s\n\r",
 				  GET_REAL_NAME(d->character),
-				  real_roomp(d->character->in_room)->name,
+				  real_roomp(d->character->in_room)->name.data(),
 				  d->character->in_room,
 				  GET_IDENT(d->character));
 
 		    else if (GET_TRUST(ch) >= d->character->invis_level)
 			sb.printf("%-20s - %s [%ld]\n\r",
 				  GET_REAL_NAME(d->character),
-				  real_roomp(d->character->in_room)->name,
+				  real_roomp(d->character->in_room)->name.data(),
 				  d->character->in_room);
 
 		}
@@ -2365,7 +2300,7 @@ void do_where(char_data *ch, char *argument, int cmd)
 
 
 
-void do_levels(char_data *ch, char *argument, int cmd)
+void do_levels(COMMAND_ARGS)
 {
     char 		buf[200];
     string_block	sb;
@@ -2425,7 +2360,7 @@ void do_levels(char_data *ch, char *argument, int cmd)
 
 
 
-void do_consider(char_data *ch, char *argument, int cmd)
+void do_consider(COMMAND_ARGS)
 {
   char_data *victim;
   char name[MAX_STRING_LENGTH];
@@ -2553,7 +2488,7 @@ void do_consider(char_data *ch, char *argument, int cmd)
 
 }
 
-void do_spells(char_data *ch, char *argument, int cmd)
+void do_spells(COMMAND_ARGS)
 {
     int i;
     string_block sb;
@@ -2583,7 +2518,7 @@ void do_spells(char_data *ch, char *argument, int cmd)
     sb.page_string(ch);
 }
 
-void do_world(char_data *ch, char *argument, int cmd)
+void do_world(COMMAND_ARGS)
 {
   long ct, ot;
   char *tmstr, *otmstr;
@@ -2643,7 +2578,7 @@ void do_world(char_data *ch, char *argument, int cmd)
   }
 }
 
-void do_attribute(char_data *ch, char *argument, int cmd)
+void do_attribute(COMMAND_ARGS)
 {
     char buf[MAX_STRING_LENGTH];
     affected_type *aff;
@@ -2741,13 +2676,13 @@ void do_attribute(char_data *ch, char *argument, int cmd)
 
 /* change a character's "short name"  the one that appears
    whenever they do anything */
-void do_name(char_data* ch, char* argument, int cmd)
+void do_name(COMMAND_ARGS)
 {
     send_to_char("The name command has been replaced by \"set name\"\n\r",
 		 ch);
 }
 
-void do_last(char_data *ch, char *argument, int cmd)
+void do_last(COMMAND_ARGS)
 {
     char name[MAX_INPUT_LENGTH];
     char_data* target;
@@ -2790,7 +2725,7 @@ void do_last(char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_terrain (char_data *ch, char *argument, int cmd)
+void do_terrain (COMMAND_ARGS)
 {
     char buf[MAX_STRING_LENGTH];
 
@@ -2844,7 +2779,7 @@ void do_terrain (char_data *ch, char *argument, int cmd)
 }
 
 
-void do_diagnose(char_data *ch, char *argument, int)
+void do_diagnose(COMMAND_ARGS)
 {
     char_data *vict;
     char buffer[150];
@@ -2896,7 +2831,7 @@ void delete_player(const char* name, char_data* ch)
     char	path[256];
     char*	n = lower(name);
     
-    sprintf(path, "players.d/%c/%s", *n, n);
+    snprintf(path, sizeof(path), "players.d/%c/%s", *n, n);
     if(unlink(path) && (errno != ENOENT))
     {
 	print_log("%s: %s", path, sys_errlist[errno]);
@@ -2919,7 +2854,7 @@ void delete_player(const char* name, char_data* ch)
     }
 }
 
-void do_delete(char_data* ch, char* arg, int cmd)
+void do_delete(COMMAND_ARGS)
 {
     char_data*	target;
 
@@ -2931,15 +2866,15 @@ void do_delete(char_data* ch, char* arg, int cmd)
 	return;
     }
     
-    while(isspace(*arg))
-	arg++;
+    while(isspace(*argument))
+	argument++;
     
-    if(!*arg)
+    if(!*argument)
     {
 	send_to_char("To delete yourself you must use \"delete yes\"\n\r", ch);
 	return;
     }
-    else if(!strcmp(arg, "yes")) 
+    else if(!strcmp(argument, "yes")) 
     {
 	if(IS_AFFECTED(ch, AFF_CHARM))
 	    send_to_char("Suicide is no way to live.\n\r", ch);
@@ -2951,13 +2886,13 @@ void do_delete(char_data* ch, char* arg, int cmd)
 	send_to_char("To delete yourself you must use \"delete yes\"\n\r", ch);
 	return;
     }
-    else if((target = get_player(ch, arg)) != 0)
-	delete_player(arg, target);
+    else if((target = get_player(ch, argument)) != 0)
+	delete_player(argument, target);
     else
-	delete_player(arg, NULL);
+	delete_player(argument, NULL);
 }
     
-void do_keywords(char_data* ch, char* arg, int cmd)
+void do_keywords(COMMAND_ARGS)
 {
     room_data*	rp = real_roomp(ch->in_room);
 

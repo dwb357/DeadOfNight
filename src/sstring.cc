@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:48 $
-*  $Revision: 1.7 $
+*  $Date: 1999/12/01 18:20:42 $
+*  $Revision: 1.8.2.2 $
  */
 
 #include "config.h"
@@ -15,108 +15,222 @@
 #include "structs.h"
 #include "util_str.h"
 #include "util_mem.h"
+#include "utils.h"
+#include "utility.h"
+#include <list>
+#include <algorithm>
 
 #define SS_HASH		8197
 
-#ifdef USE_GC
-#include "gc.h"
-#endif
+static void munge_file(FILE* fp, char* buf, int max);
 
-sstring_t*	ss_hash_table[SS_HASH];
+sstring_t gEmptyString;
 
-void ss_insert_hash(sstring_t* string);
-void ss_delete_hash(sstring_t* string);
-int ss_hash(const char* string);
-sstring_t* ss_find_hash(const char* string);
-
-sstring_t* __ss_make(const char* text, char* file, int line)
+class sstring_ref
 {
-    int 	len = text ? (strlen(text) + 1) : 0;
-    sstring_t*	ss;
+public:
+    sstring_ref(const char* src);
+    sstring_ref(const sstring_ref& src);
+    ~sstring_ref(void);
 
-    if((ss = ss_find_hash(text)) != 0)
-	return ss_share(ss);
-
-    ss = __ss_empty(len, file, line);
-    
-    if(text && ss && len)
-    {
-	strcpy(ss_data(ss), text);
-	ss_insert_hash(ss);
+    int length(void) const {
+	return mLength;
     }
-    
-    return ss;
-}
 
-sstring_t* __ss_empty(int len, char* file, int line)
-{
-    sstring_t*	ss;
-    
-    CREATE(ss, sstring_t, 1);
-#ifdef USE_GC
-    ss->data = (char*) GC_debug_malloc_atomic(len, __FILE__, __LINE__);
-#else
-    CREATE(ss->data, char, len);
-#endif
-    
-    ss->byte_count = len;
-    ss->ref_count = 1;
-    ss->is_hashed = 0;
-    
-    return ss;
-}
-
-sstring_t* ss_share(sstring_t* ss)
-{
-    if(!ss)
-	return NULL;
-    
-    if(++ss->ref_count > SS_MAX_COUNT)
-	return ss_split(ss);
-
-    return ss;
-}
-
-sstring_t* ss_split(sstring_t* ss)
-{
-    sstring_t* new_ss;
-    int		len;
-    
-    if(ss->ref_count <= 1)
-	return ss;
-
-    len = ss_length(ss);
-    
-    new_ss = ss_empty(len);
-    strcpy(ss_data(new_ss), ss_data(ss));
-
-    ss_insert_hash(new_ss);
-    
-    ss_free(ss);
-
-    return new_ss;
-}
-
-void ss_free(sstring_t* ss)
-{
-    if(ss && (--ss->ref_count <= 0))
-    {
-	if(ss->is_hashed)
-	    ss_delete_hash(ss);
-
-	FREE(ss->data);
-	FREE(ss);
+    const char* data(void) const {
+	return mData;
     }
+
+    int links(void) const {
+	return mLinks;
+    }
+
+    sstring_ref* ref(void);
+    void unref(void);
+
+    int hash(void) const;
+
+    static sstring_ref*		findOrCreate(const char* src);
+    static sstring_ref*		findOrCreate(FILE* src);
+
+    static int			hash(const char* string);
+
+    void			unshare(void);
+    void			share(void);
+
+    bool operator==(const char* src) const;
+
+
+private:
+    int		mLength;
+    char*	mData;
+    int		mLinks;
+};
+
+sstring_t::sstring_t(const char* src)
+{
+    mData = sstring_ref::findOrCreate(src)->ref();
 }
 
-sstring_t* ss_fread(FILE* fp)
+sstring_t::sstring_t(const sstring_t& src)
 {
+    if(src.mData)
+	mData = src.mData->ref();
+    else
+	mData = NULL;
+}
+
+sstring_t::sstring_t(FILE* fp)
+{
+    mData = sstring_ref::findOrCreate(fp)->ref();
+}
+
+sstring_t::~sstring_t(void)
+{
+    if(mData)
+	mData->unref();
+}
+
+sstring_t& sstring_t::operator=(const char* src)
+{
+    if(mData)	mData->unref();
+
+    if(src)
+	mData = sstring_ref::findOrCreate(src)->ref();
+    else
+	mData = NULL;
+
+    return *this;
+}
+
+sstring_t& sstring_t::operator=(const sstring_t& src)
+{
+    if(mData)	mData->unref();
+
+    if(src.mData)
+	mData = src.mData->ref();
+    else
+	mData = NULL;
+
+    return *this;
+}
+
+int sstring_t::compare(const char* src) const
+{
+    if(NULL == data())
+	return src == NULL ? 0 : -1;
+
+    if(src == NULL)
+	return 1;
+
+    return str_cmp(this->data(), src);
+}
+
+int sstring_t::compare(const sstring_t& src) const
+{
+    if(src.mData == mData)
+	return 0;
+
+    if(NULL == data())
+	return -1;
+
+    if(NULL == src.data())
+	return 1;
+
+    return str_cmp(this->data(), src.data());
+}
+
+int sstring_t::length(void) const
+{
+    return mData ? mData->length() : 0;
+}
+
+const char* sstring_t::data(void) const
+{
+    return mData ? mData->data() : 0;
+}
+
+void sstring_t::fread(FILE* fp)
+{
+    if(mData)	mData->unref();
+
     char	buf[16384];
+    munge_file(fp, buf, sizeof(buf));
+
+    mData = (new sstring_ref(buf))->ref();
+}
+
+list<sstring_ref*>	ss_hash_table[SS_HASH];
+
+sstring_ref::sstring_ref(const char* src)
+{
+    mLength = strlen(src) + 1;
+    mData = new char[mLength];
+    strcpy(mData, src);
+    mLinks = 0;
+}
+
+sstring_ref::sstring_ref(const sstring_ref& src)
+{
+    mLength = src.mLength;
+    mData = new char[mLength];
+    strcpy(mData, src.mData);
+    mLinks = 0;
+}
+
+sstring_ref::~sstring_ref(void)
+{
+    unshare();
+
+    if(mData)
+	delete[] mData;
+}
+
+sstring_ref* sstring_ref::ref(void)
+{
+    if(mLinks + 1 > 0)
+    {
+	mLinks++;
+	return this;
+    }
+    else
+    {
+	print_log("Splitting stringref: count = %d\n", mLinks);
+	return (new sstring_ref(*this))->ref();
+    }
+}
+    
+void sstring_ref::unref(void)
+{
+    if(--mLinks <= 0)
+	delete this;
+}
+
+static list<sstring_ref*>	gStringCache[SS_HASH];
+
+sstring_ref* sstring_ref::findOrCreate(const char* src)
+{
+    list<sstring_ref*>&			bucket = gStringCache[hash(src)];
+    list<sstring_ref*>::iterator	it;
+
+    for(it = bucket.begin() ; it != bucket.end() ; it++)
+	if(!strcmp((*it)->data(), src))
+	    return *it;
+
+    sstring_ref*			ref = new sstring_ref(src);
+
+    bucket.push_back(ref);
+
+    return ref;
+}
+
+static void munge_file(FILE* fp, char* buf, int max)
+{
     int		off;
     char*	ptr;
     int		len;
     
-    for(off = 0 ; (ptr = fgets(buf + off, 16384 - off, fp)) != 0 ; off += len)
+    for(off = 0 ; (ptr = fgets(buf + off, max - off, fp)) != 0 ; off += len)
     {
 	len = strlen(ptr);
 	while((len > 0) && (ptr[--len] == '\n'))
@@ -132,122 +246,107 @@ sstring_t* ss_fread(FILE* fp)
 	ptr[++len] = '\r';
 	ptr[++len] = 0;
     }
-
-    return ss_make(buf);
 }
 
-void ss_insert_hash(sstring_t* string)
+sstring_ref* sstring_ref::findOrCreate(FILE* fp)
 {
-    sstring_t**		ptr;
-    char*		data = ss_data(string);
-    int			hash;
+    char	buf[16384];
 
-    hash = ss_hash(data);
-    
-    for(ptr = &ss_hash_table[hash] ; *ptr ; ptr = &(*ptr)->next)
-	if(strcmp(ss_data(*ptr), data) > 0)
-	    break;
+    munge_file(fp, buf, sizeof(buf));
 
-    string->next = *ptr;
-    *ptr = string;
-
-    string->is_hashed = 1;
+    return findOrCreate(buf);
 }
 
-    
-void ss_delete_hash(sstring_t* ss)
+int sstring_ref::hash(void) const
 {
-    sstring_t**		ptr;
-    int			hash;
-    
-    hash = ss_hash(ss_data(ss));
-
-    for(ptr = &ss_hash_table[hash] ; *ptr ; ptr = &(*ptr)->next)
-	if(ss == *ptr)
-	{
-	    *ptr = ss->next;
-	    break;
-	}
+    return hash(data());
 }
 
-int ss_hash(const char* string)
+bool sstring_ref::operator==(const char* string) const
 {
-    int hash;
-    
+    if(!string)
+	return length() == 0;
+
+    return str_cmp(data(), string) == 0;
+}
+
+int sstring_ref::hash(const char* string)
+{
+    unsigned long hash = 0;
+
     if(!string)
 	return 0;
     
-    for(hash = 0 ; *string ; string++)
-	hash = (hash << 1) ^ *string;
+    for( ; *string ; string++)
+	hash = (hash << 4) ^ *string ^ (hash >> 28);
 
     return (hash & 0x7fffffff) % SS_HASH;
 }
 
-sstring_t* ss_find_hash(const char* string)
+void sstring_ref::share(void)
 {
-    sstring_t*		ptr;
-    int			hash, comp;
+    list<sstring_ref*>&		bucket = gStringCache[hash()];
 
-    hash = ss_hash(string);
-    for(ptr = ss_hash_table[hash] ; ptr ; ptr = ptr->next)
-    {
-	if((comp = strcmp(ss_data(ptr), string)) == 0)
-	    return ptr;
-	else if(comp > 0)
-	    break;
-    }
+    if(find(bucket.begin(), bucket.end(), this) != bucket.end())
+	return;
 
-    return NULL;
+    bucket.push_back(this);
 }
 
-void hash_check(void)
+void sstring_ref::unshare(void)
 {
-  int		i;
+    list<sstring_ref*>&			bucket = gStringCache[hash()];
+    list<sstring_ref*>::iterator	it;
 
-  for(i = 0 ; i < SS_HASH ; ++i)
-  {
-    sstring_t*	ptr = ss_hash_table[i];
-
-    while(ptr)
-    {
-      debug_check(ptr);
-
-      if(ss_hash(ss_data(ptr)) != i)
-	fprintf(stderr, "string has bad hash value for list\n");
-	
-      ptr = ptr->next;
-    }
-  }
+    if((it = find(bucket.begin(), bucket.end(), this)) != bucket.end())
+	bucket.erase(it);
 }
 
-#ifndef USE_GC
 void ss_audit(FILE* fp)
 {
-    int		i;
-    sstring_t*	str;
-    
-    for(i = 0 ; i < SS_HASH ; ++i)
+    list<sstring_ref*>*	ptr;
+    int			i;
+
+    for(ptr = gStringCache, i = 0 ; i < SS_HASH ; ++i, ++ptr)
     {
-	for(str = ss_hash_table[i] ; str ; str = str->next)
-	{
-	    fprintf(fp, "S: %2d \"%s\" %s:%d\n",
-		    str->ref_count, ss_data(str),
-		    __mm_file(str), __mm_line(str));
-	}
+	list<sstring_ref*>::iterator it;
+
+	for(it = ptr->begin() ; it != ptr->end() ; ++it)
+	    fprintf(fp, "%4d: \"%s\"\n",
+		    (*it)->links(),
+		    (*it)->data());
     }
 }
-#endif
 
-int ss_match(sstring_t* a, sstring_t* b, int ignore_case)
+void ss_stats(FILE* fp)
 {
-    if(a == b)
-	return 1;
+    list<sstring_ref*>*	ptr;
+    int			i;
+    size_t		strings = 0, low = 0x7fffffff, high = 0;
+    int			share = 0, slow = 0x7fffffff, shigh = 0;
 
-    if(!a || !b)
-	return 0;
-    
-    if(ignore_case)
-	return str_cmp(ss_data(a), ss_data(b)) == 0;
-    else
-	return strcmp(ss_data(a), ss_data(b)) == 0;
+    for(ptr = gStringCache, i = 0 ; i < SS_HASH ; ++i, ++ptr)
+    {
+	strings += ptr->size();
+	low = min(low, ptr->size());
+	high = max(high, ptr->size());
+
+	list<sstring_ref*>::iterator	it;
+
+	for(it = ptr->begin() ; it != ptr->end() ; ++it)
+	{
+	    share += (*it)->links();
+	    slow = min(slow, (*it)->links());
+	    shigh = max(shigh, (*it)->links());
+	}
+    }
+
+    fprintf(fp, "buckets = %d\n", SS_HASH);
+    fprintf(fp, "strings = %d\n", strings);
+    fprintf(fp, "average = %d\n", strings / SS_HASH);
+    fprintf(fp, "low     = %d\n", low);
+    fprintf(fp, "high    = %d\n", high);
+    fprintf(fp, "s.ave   = %d\n", share / strings);
+    fprintf(fp, "s.low   = %d\n", slow);
+    fprintf(fp, "s.high  = %d\n", shigh);
 }

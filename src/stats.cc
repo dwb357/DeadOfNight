@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $							  *
-*  $Date: 1999/03/05 06:56:17 $						  *
-*  $Revision: 1.4 $							  *
+*  $Date: 1999/11/24 21:06:40 $						  *
+*  $Revision: 1.5.2.1 $							  *
 */
 #include "config.h"
 #include "structs.h"
@@ -15,6 +15,7 @@
 #include "interp.h"
 #include "utils.h"
 #include "utility.h"
+#include "act.h"
 
 #include <signal.h>
 
@@ -37,12 +38,12 @@ extern "C"
 };
 #endif
 
-void do_stats(struct char_data* ch, char* args, int cmd)
+void do_stats(COMMAND_ARGS)
 {
     long		uptime;
     char		buf[256];
     
-    args = one_argument(args, buf);
+    argument = one_argument(argument, buf);
 
     if(!buf[0])
     {
@@ -84,7 +85,7 @@ void do_stats(struct char_data* ch, char* args, int cmd)
 	    return;
 	}
 	
-	args = one_argument(args, buf);
+	argument = one_argument(argument, buf);
 	interval = buf[0] ? atoi(buf) : 300;
 
 	start_stats(interval);

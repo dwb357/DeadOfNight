@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:02 $
-*  $Revision: 1.27 $
+*  $Date: 1999/11/24 21:06:27 $
+*  $Revision: 1.28.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -35,7 +35,7 @@
 #include "actor.h"
 #include "util_num.h"
 
-void do_hit(struct char_data *ch, char *argument, int cmd)
+void do_hit(COMMAND_ARGS)
 {
     char arg[MAX_INPUT_LENGTH];
     struct char_data *victim;
@@ -82,7 +82,7 @@ void do_hit(struct char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_kill(struct char_data *ch, char *argument, int cmd)
+void do_kill(COMMAND_ARGS)
 {
     char arg[MAX_INPUT_LENGTH];
     struct char_data *victim;
@@ -125,7 +125,7 @@ static void order_follower(struct char_data* ch,
 	act("$n has an indifferent look.", FALSE, victim, 0, 0, TO_ROOM);
     else
     {
-	sprintf(buf, "$N orders you to '%s'", command);
+	snprintf(buf, sizeof(buf), "$N orders you to '%s'", command);
 	act(buf, FALSE, victim, 0, ch, TO_CHAR);
 	BEGIN_ACTOR(victim) {
 	    command_interpreter(victim, command, 1);
@@ -134,7 +134,7 @@ static void order_follower(struct char_data* ch,
     }
 }
 
-void do_order(struct char_data *ch, char *argument, int cmd)
+void do_order(COMMAND_ARGS)
 {
     char namebuf[MAX_INPUT_LENGTH];
     char message[MAX_INPUT_LENGTH];
@@ -169,7 +169,7 @@ void do_order(struct char_data *ch, char *argument, int cmd)
 	else
 	    name = 0;
 
-	sprintf(buf, "$n issues the order '%s'.", message);
+	snprintf(buf, sizeof(buf), "$n issues the order '%s'.", message);
 	act(buf, FALSE, ch, 0, victim, TO_ROOM);
       
 	org_room = ch->in_room;
@@ -204,7 +204,7 @@ void do_order(struct char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_flee(struct char_data *ch, char *argument, int cmd)
+void do_flee(COMMAND_ARGS)
 {
   int i, attempt, die, percent, was_room;
   dword loose;
@@ -310,7 +310,7 @@ void do_flee(struct char_data *ch, char *argument, int cmd)
   send_to_char("PANIC! You couldn't escape!\n\r", ch);
 }
 
-void do_assist(struct char_data *ch, char *argument, int cmd)
+void do_assist(COMMAND_ARGS)
 {
   struct char_data *victim, *tmp_ch;
   char victim_name[MAX_INPUT_LENGTH];
@@ -357,7 +357,7 @@ void do_assist(struct char_data *ch, char *argument, int cmd)
   WAIT_STATE(victim, 3); /* same as hit */
 }
 
-void do_wimp(struct char_data *ch, char *argument, int cmd)
+void do_wimp(COMMAND_ARGS)
 {
     send_to_char("use \"set wimpy\" instead\n\r", ch);
 }

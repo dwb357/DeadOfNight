@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/02/19 22:52:57 $
-*  $Revision: 1.30 $
+*  $Date: 1999/11/24 21:06:36 $
+*  $Revision: 1.31.2.1 $
 */
 #include "config.h"
 
@@ -30,6 +30,7 @@
 #include "occur.h"
 #include "fight.h"
 #include "spec.h"
+#include "act.h"
 
 class prayer_event : public affected_type
 {
@@ -57,7 +58,7 @@ public:
     }
 };
 
-void do_prayer (struct char_data *ch, char *argument, int command)
+void do_prayer (COMMAND_ARGS)
 {
     struct affected_type *aff;
 
@@ -237,7 +238,7 @@ private:
     bool m_reverse;
 };
 
-void do_consecrate(char_data* ch, char* args, int cmd)
+void do_consecrate(COMMAND_ARGS)
 {
     struct room_data*	rp = real_roomp(ch->in_room);
     
@@ -256,13 +257,13 @@ void do_consecrate(char_data* ch, char* args, int cmd)
     else
     {
 	print_log("%s consecrating %s (%ld)",
-		  GET_NAME(ch), rp->name, rp->number);
+		  GET_NAME(ch), rp->name.data(), rp->number);
 	consecrate*	e = new consecrate(ch, false);
 	e->process(0);
     }
 }
 
-void do_desecrate(char_data* ch, char* args, int cmd)
+void do_desecrate(COMMAND_ARGS)
 {
     struct room_data*	rp = real_roomp(ch->in_room);
     
@@ -279,7 +280,7 @@ void do_desecrate(char_data* ch, char* args, int cmd)
     else
     {
 	print_log("%s desecrating %s (%ld)",
-		  GET_NAME(ch), rp->name, rp->number);
+		  GET_NAME(ch), rp->name.data(), rp->number);
 	consecrate*	e = new consecrate(ch, true);
 	e->process(0);
     }
@@ -340,7 +341,7 @@ private:
     OBJECT	m_corpse;
 };
 
-void do_last_rite(char_data* ch, char* args, int cmd)
+void do_last_rite(COMMAND_ARGS)
 {
     struct obj_data*	corpse;
     struct room_data*	rp = real_roomp(ch->in_room);
@@ -353,11 +354,11 @@ void do_last_rite(char_data* ch, char* args, int cmd)
     }
     else if(!can_do(ch, SKILL_LAST_RITE, false))
 	;
-    else if((corpse = get_obj_in_list_vis(ch, args, rp->contents)) == NULL)
+    else if((corpse = get_obj_in_list_vis(ch, argument, rp->contents)) == NULL)
 	send_to_char("You can't seem to find it.\n\r", ch);
     else if(corpse->type_flag != ITEM_CONTAINER ||
 	    corpse->value[3] == 0 ||
-	    strncmp(ss_data(corpse->name), "corpse ", 7))
+	    strncmp(corpse->name, "corpse ", 7))
 	send_to_char("You can only give last rites to corpses.\n", ch);
     else
     {

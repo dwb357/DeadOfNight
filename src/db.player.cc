@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/28 19:36:08 $
-*  $Revision: 1.108 $
+*  $Date: 1999/12/01 18:20:41 $
+*  $Revision: 1.109.2.2 $
  */
 
 
@@ -42,7 +42,7 @@
 #include "sblock.h"
 #include "comm.h"
 
-const int PLAYER_VERSION	= 19;
+const int PLAYER_VERSION	= 20;
 
 #define TANNED_GEAR_WEAPON      6648
 
@@ -51,7 +51,7 @@ int player_count = 0;
 
 /* forward declarations */
 DIR* open_sub_dir(char* path, char sub);
-char *ClassTitles(char_data *ch, char* buf);
+char *ClassTitles(char_data *ch, char* buf, int max);
 obj_data* object_from_data(char_data* ch, obj_data* tmpl);
 
 int putint(uqword number, int bytes, FILE* fp);
@@ -312,56 +312,52 @@ int getint(uqword* word, int bytes, FILE* fp)
     return 0;
 }
 
-int putsstring(const sstring_t* string, FILE* fp)
+int putsstring(const sstring_t& string, FILE* fp)
 {
     size_t len;
     
     if(!string)
 	return putbyte(0, fp);
 
-    len = ss_length(string);
+    len = string.length();
 
     if(len > 254)
 	return (putbyte(255, fp) ||
 		putword(len, fp) ||
-		fwrite(ss_data(string), sizeof(char), len, fp) != len);
+		fwrite(string.data(), sizeof(char), len, fp) != len);
     else
 	return (putbyte(len, fp) ||
-		(fwrite(ss_data(string), sizeof(char), len, fp) != len));
+		(fwrite(string.data(), sizeof(char), len, fp) != len));
 }
 
-int getsstring(sstring_t** string, FILE* fp)
+int getsstring(sstring_t& string, FILE* fp)
 {
-    uword	len;
+    word len;
     unsigned char data;
-    sstring_t*	str;
 
-    if(*string)
-	ss_free(*string);
-    
     if(getbyte(&data, fp))
 	return 1;
 
     if (data == 0)
     {
-	*string = NULL;
+	string = "";
 	return 0;
     }
     
     if(file_version > 5 && data == 255)
     {
 	if(getword(&len, fp))
-	    return 1;
+	    return 2;
     }
     else
 	len = data;
-    
-    str = ss_empty(len);
-    
-    if(fread(ss_data(str), 1, len, fp) != len)
-	return 1;
 
-    *string = str;
+    char	buf[len];
+
+    if(fread(buf, 1, len, fp) != (unsigned) len)
+	return 3;
+
+    string = buf;
     
     return 0;
 }
@@ -642,7 +638,19 @@ int putobject(obj_data* obj, int pos, int own,
 	       putdword(obj->affected[i].modifier, fp))
 		return 1;
 	}
-	
+
+	// save the extra descriptions
+	if(putword(obj->ex_descriptions.size(), fp))
+	    return 1;
+
+	vector<extra_descr_data>::iterator	it;
+	for(it = obj->ex_descriptions.begin() ;
+	    it != obj->ex_descriptions.end() ;
+	    ++it)
+	    if(putsstring((*it).keyword, fp) ||
+	       putsstring((*it).description, fp))
+		return 1;
+
 	if(putobject(obj->contains, me, map, fp))
 	    return 1;
     }
@@ -683,14 +691,14 @@ int getobject(obj_data** objP, obj_data* cont,
        getdword(&weight, fp) ||
        getdword(&tmpl.timer, fp) ||
        getdword(&tmpl.cost_per_day, fp) ||
-       getsstring(&tmpl.name, fp) ||
-       getsstring(&tmpl.short_description, fp) ||
-       getsstring(&tmpl.description, fp) ||
-       getsstring(&tmpl.action_description, fp) ||
+       getsstring(tmpl.name, fp) ||
+       getsstring(tmpl.short_description, fp) ||
+       getsstring(tmpl.description, fp) ||
+       getsstring(tmpl.action_description, fp) ||
        getword(&pos, fp) ||
        getword(&own, fp) ||
        getword(&me, fp) ||
-       (file_version >= 7 && getsstring(&tmpl.loader, fp)))
+       (file_version >= 7 && getsstring(tmpl.loader, fp)))
 	return 1;
 
     if(file_version < 2)
@@ -703,15 +711,33 @@ int getobject(obj_data** objP, obj_data* cont,
 	    return 1;
     }
 
-    if(!tmpl.name)
-	tmpl.name = ss_make("Miscellaneous trash");
-    if(!tmpl.short_description)
-	tmpl.short_description = ss_make("Some trash that should be pitched");
-    if(!tmpl.description)
+    if(file_version >= 20)
+    {
+	word	count;
+
+	if(getword(&count, fp))
+	    return 1;
+
+	while(count-- > 0)
+	{
+	    extra_descr_data	tmp;
+	    if(getsstring(tmp.keyword, fp) ||
+	       getsstring(tmp.description, fp))
+		return 1;
+
+	    tmpl.ex_descriptions.push_back(tmp);
+	}
+    }
+
+    if(tmpl.name.length() == 0)
+	tmpl.name = "Miscellaneous trash";
+    if(tmpl.short_description.length() == 0)
+	tmpl.short_description = "Some trash that should be pitched";
+    if(tmpl.description.length() == 0)
 	tmpl.description =
-	    ss_make("If a god sees this, confiscate it immediately\n");
-    if(!tmpl.loader)
-	tmpl.loader = ss_make("pre-dawn");
+	    "If a god sees this, confiscate it immediately\n";
+    if(tmpl.loader.length() == 0)
+	tmpl.loader = "pre-dawn";
 
     obj = object_from_data(ch, &tmpl);
     
@@ -982,12 +1008,12 @@ int read_player(char_data* ch, FILE* fp, int flags)
     ch->in_room = 0;
 
     if(getdword(&ch->rent_cost, fp) || /* important to leave this first */
-       getsstring(&ch->name, fp) ||
-       getsstring(&ch->short_descr, fp) ||
-       getsstring(&ch->description, fp) ||
-       getsstring(&ch->title, fp) ||
+       getsstring(ch->name, fp) ||
+       getsstring(ch->short_descr, fp) ||
+       getsstring(ch->description, fp) ||
+       getsstring(ch->title, fp) ||
        getbytearray(ch->talks, MAX_TONGUE, fp) ||
-       getsstring(&ch->password, fp) ||
+       getsstring(ch->password, fp) ||
        getdword(&ch->birth, fp) ||
        getdword(&ch->played, fp) ||
        getdword(&ch->logon, fp) ||
@@ -1027,9 +1053,9 @@ int read_player(char_data* ch, FILE* fp, int flags)
        getbytearray(ch->conditions, 3, fp) ||
        getaffects(ch, fp) ||
        getword(&ch->delete_flag, fp) ||
-       getsstring(&ch->prompt, fp) ||
+       getsstring(ch->prompt, fp) ||
        getdword(&ch->channels, fp) ||
-       getsstring(&ch->hostname, fp) ||
+       getsstring(ch->hostname, fp) ||
        getbyte(&ch->res_info.valid, fp) ||
        (ch->res_info.valid &&
 	(getbyte(&ch->res_info.clss, fp) ||
@@ -1213,7 +1239,7 @@ char_data* ReadPlayer(PlayerDir* pd, int flags)
 	if((p = strrchr(dir->d_name, '.')) && !strcmp(p, ".bak"))
 	    continue;
 	
-	sprintf(buf, "%s/%c/%s", pd->dirName, pd->subdir, dir->d_name);
+	snprintf(buf, sizeof(buf), "%s/%c/%s", pd->dirName, pd->subdir, dir->d_name);
 	
 	if(!(fp = fopen(buf, "r")))
 	{
@@ -1261,7 +1287,7 @@ DIR* open_sub_dir(char* path, char sub)
     char		buf[256];
     DIR*		dd;
     
-    sprintf(buf, "%s/%c", path, sub);
+    snprintf(buf, sizeof(buf), "%s/%c", path, sub);
     if(!(dd = opendir(buf)))
 	perror(buf);
     return dd;
@@ -1283,28 +1309,32 @@ void set_title(char_data *ch)
 {
     char buf[256], buf2[256];
   
-    sprintf(buf, "the %s %s", GET_RACE_NAME(ch), ClassTitles(ch, buf2));
+    snprintf(buf, sizeof(buf),
+	     "the %s %s", GET_RACE_NAME(ch), ClassTitles(ch, buf2, sizeof(buf2)));
   
-    ss_free(ch->title);
-    ch->title = ss_make(buf);
+    ch->title = buf;
 }
 
-char *ClassTitles(char_data *ch, char* buf)
+char *ClassTitles(char_data *ch, char* buf, int max)
 {
-    int i, count=0;
+    int i;
+    char* ptr;
 
     buf[0] = 0;
     
-    for (i = 0; i <= MAX_LEVEL_IND; i++) {
-	if (GET_LEVEL(ch, i)) {
-	    count++;
-	    if (count > 1) {
-		sprintf(buf + strlen(buf), "/%s", pc_class_types[i]);
-	    } else {
-		strcpy(buf, pc_class_types[i]);
-	    }
+    for(i = 0, ptr = buf ; i <= MAX_LEVEL_IND ; i++) 
+    {
+	if (GET_LEVEL(ch, i)) 
+	{
+	    if(buf[0])
+		snprintf(ptr, max, "/%s", pc_class_types[i]);
+	    else
+		strncpy(ptr, pc_class_types[i], max);
+	    while(*ptr++)
+		max--;
 	}
     }
+
     return(buf);
 }
 
@@ -1342,13 +1372,6 @@ obj_data* map_map_ident(object_map* map, int index)
 	return NULL;
 }
 
-#define UPDATE_STRING(sa, sb)	\
-if(!ss_match(sa, sb, 1))	\
-{				\
-    ss_free(sa);		\
-    sa = ss_share(sb);		\
-}
-   
 obj_data* object_from_data(char_data* ch, obj_data* tmpl)
 {
     obj_data* obj = 0;
@@ -1372,12 +1395,15 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl)
 	return obj;
     }
 
-    UPDATE_STRING(obj->name, tmpl->name);
-    UPDATE_STRING(obj->description, tmpl->description);
-    UPDATE_STRING(obj->short_description, tmpl->short_description);
-    UPDATE_STRING(obj->action_description, tmpl->action_description);
-    UPDATE_STRING(obj->loader, tmpl->loader);
+    obj->name = tmpl->name;
+    obj->description = tmpl->description;
+    obj->short_description = tmpl->short_description;
+    obj->action_description = tmpl->action_description;
+    obj->loader = tmpl->loader;
   
+    // extra descriptions
+    obj->ex_descriptions = tmpl->ex_descriptions;
+
     /* if the old one and the new one aren't the same type, punt it all */
     if(tmpl->type_flag != obj->type_flag)
     {
@@ -1447,7 +1473,7 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl)
 	}
 	else
 	{
-	    obj->value[0] = min(obj->value[0], tmpl->value[0]);
+	    obj->value[0] = min(obj->value[1], tmpl->value[0]);
 	    obj->value[1] = min(obj->value[1], tmpl->value[1]);
 	}
 	break;

@@ -6,8 +6,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/07/20 05:59:42 $						  *
-*  $Revision: 1.20 $							  *
+*  $Date: 1999/11/24 21:06:42 $						  *
+*  $Revision: 1.21.2.1 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -190,7 +190,7 @@ void another_hour(int mode)
 			    use_hp(mob, number(10, 45));
 			    update_pos(mob);
 			    if(GET_POS(mob)==POSITION_DEAD) {
-				sprintf(buf,"### %s was just killed in the earthquake!\n\r", GET_NAME(mob));
+				snprintf(buf, sizeof(buf), "### %s was just killed in the earthquake!\n\r", GET_NAME(mob));
 				DamageEpilog(NULL, mob);
 				send_to_all(buf);
 			    }
@@ -288,7 +288,7 @@ void another_hour(int mode)
 	    } else {
 		strcpy(moon, "new");
 	    }
-	    sprintf(buf,"The %s moon rises in the eastern horizon.\n\r",moon);
+	    snprintf(buf, sizeof(buf), "The %s moon rises in the eastern horizon.\n\r",moon);
 	    send_to_outdoor(buf);
 	    switch_light(MOON_RISE);
 	    break;

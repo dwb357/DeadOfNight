@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 19:35:52 $
-*  $Revision: 1.55 $
+*  $Date: 1999/11/24 21:06:36 $
+*  $Revision: 1.56.2.1 $
 */
 
 #include "config.h"
@@ -106,9 +106,9 @@ int SaveChar(char_data* recep, char_data* ch,
     }
     
     name = lower(GET_IDENT(rch));
-    sprintf(file, "players.d/%c/%s", *name, name);
-    sprintf(new_file, "players.d/%c/%s.tmp", *name, name);
-    sprintf(bak_file, "players.d/%c/%s.bak", *name, name);
+    snprintf(file, sizeof(file), "players.d/%c/%s", *name, name);
+    snprintf(new_file, sizeof(new_file), "players.d/%c/%s.tmp", *name, name);
+    snprintf(bak_file, sizeof(bak_file), "players.d/%c/%s.bak", *name, name);
     
     errno = 0;
     
@@ -190,7 +190,7 @@ char_data* LoadChar(char_data* ch, const char* name, int parts)
     char*	ln;
     
     ln = lower(name);
-    sprintf(file, "players.d/%c/%s", *ln, ln);
+    snprintf(file, sizeof(file), "players.d/%c/%s", *ln, ln);
     
     if(!(fp = fopen(file, "r")))
 	return NULL;
@@ -317,9 +317,10 @@ int OfferChar(char_data* recep, char_data* ch,
     
     if(recep)
     {
-	sprintf(buf, "$n tells you 'Rent is now at %d%% for regular items, %d%% for limited items!'", ri->normal, ri->limited);
+	snprintf(buf, sizeof(buf),
+		 "$n tells you 'Rent is now at %d%% for regular items, %d%% for limited items!'", ri->normal, ri->limited);
 	act(buf, FALSE, recep, 0, ch, TO_VICT);
-	sprintf(buf,
+	snprintf(buf, sizeof(buf), 
 		"$n tells you 'It will cost you %d coins per day'\n\r"
 		"$n tells you 'or %d to checkin for long-term storage'",
 		cost->total_cost, cost->total_cost * LONG_TERM_MULT);
@@ -340,7 +341,7 @@ int OfferChar(char_data* recep, char_data* ch,
 class player_house : public special_procedure<room_data>
 {
 protected:
-    sstring_t*	mOwner;
+    sstring_t	mOwner;
     bool	mNoRent;
     int		mNormal;
     int		mLimited;
@@ -351,7 +352,7 @@ protected:
     static base_special_procedure::option_list	mOptions[];
     
 public:
-    player_house(room_data* rp, char*& options)
+    player_house(room_data* rp, const char*& options)
 	: special_procedure<room_data>(rp)
     {
 	mOwner = NULL;
@@ -363,20 +364,18 @@ public:
 	}
 
 	if(*options)
-	    mOwner = ss_make(options);
+	    mOwner = options;
 	else
 	{
 	    char	arg[80];
 	    
 	    one_argument(rp->name, arg);
-	    mOwner = ss_make(arg);
+	    mOwner = arg;
 	}
     }
 
     virtual ~player_house(void)
     {
-	if(mOwner)
-	    ss_free(mOwner);
     }
 
     virtual bool Command(room_data *targ, 
@@ -399,7 +398,7 @@ public:
 	}
 
 	// verify the owner
-	if(!ss_match(mOwner, ch->name, 1))
+	if(mOwner != ch->name)
 	{
 	    send_to_char("Sorry, you'll have to find your own house.\n\r",ch);
 	    return(FALSE);
@@ -561,7 +560,7 @@ protected:
     static base_special_procedure::option_list	mOptions[];
     
 public:
-    receptionist_object(char_data* rp, char*& options);
+    receptionist_object(char_data* rp, const char*& options);
     ~receptionist_object(void) {
 	kill_options(mOptions);
     }
@@ -680,7 +679,7 @@ public:
 	    if (cost.no_carried > mLimit)
 	    {
 		char buf[256];
-		sprintf(buf,
+		snprintf(buf, sizeof(buf), 
 			"$n tells you 'Sorry, but I can't store more than %d items.  You have %d items.",
 			mLimit, cost.no_carried);
 		act(buf,FALSE,targ,0,ch,TO_VICT);
@@ -722,7 +721,7 @@ public:
 	    if (cost.no_carried > mLimit)
 	    {
 		char buf[256];
-		sprintf(buf,
+		snprintf(buf, sizeof(buf), 
 			"$n tells you 'Sorry, but I can't store more than %d items.  You have %d items.",
 			mLimit, cost.no_carried);
 		act(buf,FALSE,targ,0,ch,TO_VICT);
@@ -795,7 +794,7 @@ base_special_procedure::option_list	receptionist_object::mOptions[] = {
     { NULL }
 };
 
-receptionist_object::receptionist_object(char_data* rp, char*& options)
+receptionist_object::receptionist_object(char_data* rp, const char*& options)
 : special_procedure<char_data>(rp)
 {
     if(!parse_options(options, mOptions))
@@ -885,7 +884,7 @@ int ChargeRent(char_data* ch)
 	double hours_off = ((double) time_off) / (60. * 60.);
 	double days_off = hours_off / 24.;
 	total_rent = (long) ((double) ch->rent_cost * days_off);
-	sprintf(buf, "%sRent %ld for %.1f hours",
+	snprintf(buf, sizeof(buf),  "%sRent %ld for %.1f hours",
 		ch->in_room == AUTO_RENT ? "Auto-" : "", 
 		total_rent, hours_off);
     }
@@ -899,7 +898,7 @@ int ChargeRent(char_data* ch)
 
     if((GET_GOLD(ch) + GET_BANK(ch)) > 10000000)
     {
-	sprintf(buf, "Char has more than 10 mil coins (%ld)",
+	snprintf(buf, sizeof(buf),  "Char has more than 10 mil coins (%ld)",
 		GET_GOLD(ch) + GET_BANK(ch));
         slog(buf);
 	WriteToImmort(buf, ch->invis_level);

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/12/26 06:30:24 $
-*  $Revision: 1.13 $
+*  $Date: 1999/11/24 21:06:37 $
+*  $Revision: 1.14.2.1 $
 */
 #include "config.h"
 
@@ -26,10 +26,11 @@
 #include "utility.h"
 #include "fight.h"
 #include "vnum.h"
+#include "act.h"
 
 /*** druid skills ***/
 
-void do_brew(char_data *ch, char *argument, int cmd)
+void do_brew(COMMAND_ARGS)
 {
     static struct brew_stuff
     {
@@ -138,7 +139,7 @@ void do_brew(char_data *ch, char *argument, int cmd)
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
 
-void do_tan(char_data *ch, char *argument, int cmd) 
+void do_tan(COMMAND_ARGS)
 {
     obj_data *obj, *corpse;
     char name[MAX_INPUT_LENGTH];
@@ -197,8 +198,8 @@ void do_tan(char_data *ch, char *argument, int cmd)
 	return;
     }
   
-    sprintf(buffer, "a %s made out of %s hide", type->name, OBJ_SHORT(corpse)+14);
-    sprintf(buffer2, "A %s made of %s hide is lying on the ground.", 
+    snprintf(buffer, sizeof(buffer), "a %s made out of %s hide", type->name, OBJ_SHORT(corpse)+14);
+    snprintf(buffer2, sizeof(buffer2), "A %s made of %s hide is lying on the ground.", 
 	    type->name, OBJ_SHORT(corpse)+14);
   
     ObjFromCorpse(corpse);	/* loot the corpse 920306 - DWB */
@@ -237,12 +238,9 @@ void do_tan(char_data *ch, char *argument, int cmd)
 	    break;
 	}
     
-	ss_free(obj->short_description);
-	obj->short_description=ss_make(buffer);
-	ss_free(obj->action_description);
-	obj->action_description=ss_make(buffer);
-	ss_free(obj->description);
-	obj->description=ss_make(buffer2);
+	obj->short_description = buffer;
+	obj->action_description = buffer;
+	obj->description = buffer2;
 	obj->level = GET_MAX_LEVEL(ch) - 10;
 	if(obj->level <= 0)
 	    obj->level = 1;

@@ -6,8 +6,8 @@
 *  Usage: contains functions ns lookup and ident
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:35 $
-*  $Revision: 1.19 $
+*  $Date: 1999/11/24 21:06:35 $
+*  $Revision: 1.20.2.1 $
 **************************************************************************/
 
 #include "config.h"
@@ -73,17 +73,17 @@ bool start_name_server(struct descriptor_data* desc, struct sockaddr_in* peer)
     char	hisPort[32];
     process_t*	ns_proc;
 
-    sprintf(myPort, "%d", port);
-    sprintf(hisPort, "%d", ntohs(peer->sin_port));
+    snprintf(myPort, sizeof(myPort),  "%d", port);
+    snprintf(hisPort, sizeof(hisPort),  "%d", ntohs(peer->sin_port));
     
-    desc->hostname = ss_make(inet_ntoa(peer->sin_addr));
+    desc->hostname = inet_ntoa(peer->sin_addr);
     
     if ((ns_proc = process_create(NULL,
 				  &name_server_died,
 				  &name_server_input,
 				  &name_server_error,
 				  IDENT, "ident",
-				  myPort, ss_data(desc->hostname), 
+				  myPort, desc->hostname.data(), 
 				  hisPort, NULL)) == NULL)
     {
 	log("Couldn't launch name server");
@@ -125,8 +125,7 @@ int name_server_input(process_t* proc, char* buf, int len)
 	
     if((d = find_ns_desc(proc)) != NULL)
     {
-	ss_free(d->hostname);
-	d->hostname = ss_make(buf);
+	d->hostname = buf;
 
 	finish_name_server(d);
     }

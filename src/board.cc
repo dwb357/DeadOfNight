@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 21:00:33 $
-*  $Revision: 1.25 $
+*  $Date: 1999/11/24 21:06:29 $
+*  $Revision: 1.26.2.1 $
 */
 
 #include "config.h"
@@ -61,7 +61,7 @@ base_special_procedure::option_list	Board::mOptions[] = {
     { NULL }
 };
 
-Board::Board(obj_data* obj, char*& options)
+Board::Board(obj_data* obj, const char*& options)
     : special_procedure<obj_data>(obj)
 {
     // set up default values
@@ -247,11 +247,10 @@ bool Board::write(obj_data* obj, char_data* ch,
     tmstr[12] = 0;
 
     /* +7 is for a space and '()' around the character name and the " > ". */
-    CREATE(mHead[mCount], char,
-	   strlen(arg) + strlen(GET_REAL_NAME(ch)) + strlen(tmstr) + 8);
-  
-  
-    sprintf(mHead[mCount], "/%s - %s/  %s",tmstr,GET_REAL_NAME(ch),arg);
+    int len = strlen(arg) + strlen(GET_REAL_NAME(ch)) + strlen(tmstr) + 8;
+    CREATE(mHead[mCount], char, len);
+	   
+    snprintf(mHead[mCount], len, "/%s - %s/  %s",tmstr,GET_REAL_NAME(ch),arg);
 
     mMsgs[mCount] = NULL;
   
@@ -357,7 +356,7 @@ bool Board::remove(obj_data* obj, char_data* ch,
 
     send_to_char("Message removed.\n\r", ch);
 
-    sprintf(buf, "$n just removed message %d.", msg);
+    snprintf(buf, sizeof(buf), "$n just removed message %d.", msg);
     act(buf, FALSE, ch, 0, 0, TO_ROOM);
 
     save();
@@ -480,7 +479,7 @@ void Board::name_file(void)
     if(!mFilename)
     {
 	char	buf[256];
-	sprintf(buf, "board/%d", ObjVnum(mData));
+	snprintf(buf, sizeof(buf), "board/%d", ObjVnum(mData));
 	mFilename = str_dup(buf);
     }
 }

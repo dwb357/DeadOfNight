@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:15 $
-*  $Revision: 1.57 $
+*  $Date: 1999/12/01 18:20:42 $
+*  $Revision: 1.58.2.2 $
 */
 #include "config.h"
 
@@ -114,19 +114,17 @@ int pet_shops(room_data* targ, char_data *ch,
 	if (*pet_name) 
 	{
 	    snprintf(buf, sizeof(buf),"%s %s", GET_IDENT(pet), pet_name);
-	    ss_free(pet->name);
-	    pet->name = ss_make(buf);
+	    pet->name = buf;
       
 	    snprintf(buf, sizeof(buf),
 "%s"
 "A small sign on a chain around the neck says:\n\r"
 "  My Name is %s\n\r"
 "  I belong to %s\n\r",
-		    ss_data(pet->description), 
+		    pet->description.data(), 
 		    pet_name,
 		    GET_REAL_NAME(ch));
-	    ss_free(pet->description);
-	    pet->description = ss_make(buf);
+	    pet->description = buf;
 	}
 	else
 	{
@@ -134,10 +132,9 @@ int pet_shops(room_data* targ, char_data *ch,
 "%s"
 "A small sign on a chain around the neck says:\n\r"
 "  I belong to %s\n\r",
-		    ss_data(pet->description), 
+		     pet->description.data(), 
 		    GET_REAL_NAME(ch));
-	    ss_free(pet->description);
-	    pet->description = ss_make(buf);
+	    pet->description = buf;
 	}
     
 	MakeCharmed(ch, pet, FALSE);
@@ -301,7 +298,7 @@ int pray_for_items(room_data* rp, char_data *ch,
     int key_room, gold;
     bool found;
     obj_data *tmp_obj, *obj;
-    extra_descr_data *ext;
+    vector<extra_descr_data>::iterator ext;
 
     if (type != occurCommand || cmd != 176) /* pray to get the stuff */
 	return FALSE;
@@ -316,9 +313,13 @@ int pray_for_items(room_data* rp, char_data *ch,
   
     rp = real_roomp(key_room);
     OBJ_IN_LIST(tmp_obj, rp->contents)
-	for(ext = tmp_obj->ex_description; ext; ext = ext->next)
-	    if (str_cmp(buf, ss_data(ext->keyword)) == 0) {
-		if (gold == 0) {
+	for(ext = tmp_obj->ex_descriptions.begin() ;
+	    ext != tmp_obj->ex_descriptions.end() ;
+	    ext++)
+	    if (isname(buf, (*ext).keyword)) 
+	    {
+		if (gold == 0) 
+		{
 		    gold = 1;
 		    act("$n kneels and at the altar and chants a prayer to Odin.",
 			FALSE, ch, 0, 0, TO_ROOM);
@@ -560,7 +561,7 @@ void SaveRoomObjects(room_data* rp)
     CBitMap	map(mob_index.size());
     obj_data*	obj;
 
-    sprintf(buf, "rooms/%ld", rp->number);
+    snprintf(buf, sizeof(buf),  "rooms/%ld", rp->number);
     
     CTaggedFile	file(buf, ios::out);
     if(!file.is_open())
@@ -587,7 +588,7 @@ void LoadRoomObjects(room_data* rp)
     char	buf[256];
     MTaggedObject*	tag;
     
-    sprintf(buf, "rooms/%ld", rp->number);
+    snprintf(buf, sizeof(buf),  "rooms/%ld", rp->number);
     
     CTaggedFile	file(buf, ios::in, CTaggedFactory::gFactory);
     if(!file.is_open())
@@ -718,7 +719,8 @@ public:
 	{
 	    char			mesg[256];
 
-	    sprintf(mesg, "The %s closes.\n\r", exit->keyword);
+	    snprintf(mesg, sizeof(mesg), 
+		     "The %s closes.\n\r", exit->keyword.data());
 	    SET_BIT(exit->exit_info, EX_CLOSED);
 	    send_to_room(mesg, rp->number);
 
@@ -754,7 +756,7 @@ private:
     static base_special_procedure::option_list	mOptions[];
     
 public:
-    password_room(room_data* rp, char*& options);
+    password_room(room_data* rp, const char*& options);
     ~password_room(void) {
 	kill_options(mOptions);
 
@@ -851,7 +853,8 @@ public:
 	    room_data*		r = 0;
 	    char		mesg[256];
 
-	    sprintf(mesg, "The %s opens.\n\r", exit->keyword);
+	    snprintf(mesg, sizeof(mesg),
+		     "The %s opens.\n\r", exit->keyword.data());
 	    REMOVE_BIT(exit->exit_info, EX_CLOSED);
 	    send_to_room(mesg, mRoom->number);
 
@@ -889,7 +892,7 @@ base_special_procedure::option_list	password_room::mOptions[] = {
     { NULL }
 };
 	
-password_room::password_room(room_data* rp, char*& options) 
+password_room::password_room(room_data* rp, const char*& options) 
 : special_procedure<room_data>(rp) 
 {
     mKeyword = 0;

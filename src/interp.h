@@ -8,12 +8,12 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/02 03:34:00 $
-*  $Revision: 1.10 $
+*  $Date: 1999/11/24 21:06:33 $
+*  $Revision: 1.11.2.1 $
 ************************************************************************* */
 
 void command_interpreter(struct char_data *ch, char *argument, int expand);
-void argument_interpreter(char *argument, char *first_arg, char *second_arg);
+void argument_interpreter(const char *argument, char *first_arg, char *second_arg);
 void set_connected(descriptor_data* d, int state);
 void nanny(struct descriptor_data *d, const char *arg);
 int special(struct char_data *ch, int cmd, char *arg);

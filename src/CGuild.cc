@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 1999/06/11 17:59:13 $
-*  $Revision: 1.25 $
+*  $Author: dwb $
+*  $Date: 1999/11/24 21:06:25 $
+*  $Revision: 1.26.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -18,6 +18,7 @@
 #include "util_str.h"
 #include "find.h"
 #include "stdlib.h"
+#include "act.h"
 
 #include "util_mem.h"
 #include <vector>
@@ -33,13 +34,13 @@ void CGuild::AddGuild(CGuild* iGuild)
     {
 	char	buf[4];
 	char*	dst = buf;
-	char*	src = ss_data(iGuild->Name());
+	const char*	src = iGuild->Name();
 
 	*dst++ = *src++;
 
 	if((src = strchr(src, ' ')) == NULL)
 	{
-	    strncpy(buf, ss_data(iGuild->Name()), sizeof(buf));
+	    strncpy(buf, iGuild->Name(), sizeof(buf));
 	    buf[sizeof(buf) - 1] = 0;
 	}
 	else
@@ -55,10 +56,18 @@ void CGuild::AddGuild(CGuild* iGuild)
 	    *dst++ = 0;
 	}
 
-	iGuild->abbrev = ss_make(buf);
+	iGuild->abbrev = buf;
     }
 
     gGuilds.push_back(iGuild);
+}
+
+void CGuild::RemoveGuild(CGuild* iGuild)
+{
+    GuildListIterator	it = find(gGuilds.begin(), gGuilds.end(), iGuild);
+
+    if(it != gGuilds.end())
+	gGuilds.erase(it);
 }
 
 CGuild* CGuild::FindGuild(char_data* ch)
@@ -72,7 +81,7 @@ CGuild* CGuild::FindGuild(const char* name)
 	return FindGuild(atoi(name));
 
     for(GuildListIterator it = gGuilds.begin() ; it != gGuilds.end() ; it++)
-	if(is_abbrev(name, ss_data((*it)->name)))
+	if(is_abbrev(name, (*it)->name))
 	    return *it;
     
     return NULL;
@@ -93,7 +102,7 @@ CGuild* CGuild::SponsoredBy(char_data* ch)
 	return NULL;
 
     for(GuildListIterator it = gGuilds.begin() ; it != gGuilds.end() ; it++)
-	if(ss_match((*it)->sponsor, ch->name, TRUE))
+	if((*it)->sponsor == ch->name)
 	    return *it;
 
     return NULL;
@@ -130,7 +139,7 @@ CGuild::CGuild(CTaggedFile*)
 : MTaggedObject("CGuild", this) 
 {
     number = 0;
-    name = ss_make("unnamed guild");
+    name = "unnamed guild";
     abbrev = NULL;
     master = 0;
     sponsor = 0;
@@ -143,20 +152,13 @@ CGuild::CGuild(CTaggedFile*)
     
 CGuild::~CGuild(void)
 {
-    ss_free(name);
-    ss_free(master);
-    ss_free(abbrev);
-    ss_free(sponsor);
-
-    for(GuildListIterator it = gGuilds.begin() ; it < gGuilds.end() ; it++)
-	if(*it == this)
-	    gGuilds.erase(it);
+    RemoveGuild(this);
 }
 
 int CGuild::IsMember(char_data* ch)
 {
     return ((ch->guild == number) ||
-	    (IS_IMMORTAL(ch) && ss_match(Sponsor(), ch->name, TRUE)));
+	    (IS_IMMORTAL(ch) && Sponsor() == ch->name));
 }
 
 int CGuild::Join(char_data* ch)
@@ -170,7 +172,7 @@ int CGuild::Level(char_data* ch)
     if(ch->guild == number)
 	return ch->guild_level;
 
-    if(IS_IMMORTAL(ch) && ss_match(Sponsor(), ch->name, TRUE))
+    if(IS_IMMORTAL(ch) && Sponsor() == ch->name)
 	return maxlevel + 1;
 
     return 0;
@@ -184,25 +186,13 @@ int CGuild::SetField(const string& iName, CTaggedFile* iFile)
     else if(iName == "eject")	eject = iFile->ReadNumber();
     else if(iName == "entry")	entry = iFile->ReadNumber();
     else if(iName == "name")
-    {
-	ss_free(name);
-	name = ss_make(iFile->ReadString().c_str());
-    }
+	name = iFile->ReadString().c_str();
     else if(iName == "master")	
-    {
-	ss_free(master);
-	master = ss_make(iFile->ReadString().c_str());
-    }
+	master = iFile->ReadString().c_str();
     else if(iName == "abbrev")
-    {
-	ss_free(abbrev);
-	abbrev = ss_make(iFile->ReadString().c_str());
-    }
+	abbrev = iFile->ReadString().c_str();
     else if(iName == "sponsor")
-    {
-	ss_free(sponsor);
-	sponsor = ss_make(iFile->ReadString().c_str());
-    }
+	sponsor = iFile->ReadString().c_str();
     else if(iName == "max")	maxlevel = iFile->ReadNumber();
     else			return 0;
     return 1;
@@ -211,17 +201,17 @@ int CGuild::SetField(const string& iName, CTaggedFile* iFile)
 void CGuild::WriteFields(CTaggedFile& oFile)
 {
     oFile << "number " << number << endl;
-    oFile << "master \"" << ss_data(master) << "\"" << endl;
-    oFile << "sponsor \"" << ss_data(sponsor) << "\"" << endl;
-    oFile << "abbrev \"" << ss_data(abbrev) << "\"" << endl;
+    oFile << "master \"" << master << "\"" << endl;
+    oFile << "sponsor \"" << sponsor << "\"" << endl;
+    oFile << "abbrev \"" << abbrev << "\"" << endl;
     oFile << "level " << level << endl;
     oFile << "enlist " << enlist << endl;
     oFile << "eject " << eject << endl;
-    oFile << "name \"" << ss_data(name) << "\"" << endl;
+    oFile << "name \"" << name << "\"" << endl;
     oFile << "max " << maxlevel << endl;
 }
 
-int CGuild::DoCommand(char_data* ch, char* argument, int cmd)
+int CGuild::DoCommand(char_data* ch, const char* argument, int cmd)
 {
     char		buf[MAX_STRING_LENGTH];
     
@@ -237,7 +227,7 @@ int CGuild::DoCommand(char_data* ch, char* argument, int cmd)
     return 0;
 }
 
-void CGuild::DoEnlist(char_data* ch, char* argument)
+void CGuild::DoEnlist(char_data* ch, const char* argument)
 {
     char_data*	vict = get_char_room(argument, ch->in_room);
 
@@ -256,17 +246,17 @@ void CGuild::DoEnlist(char_data* ch, char* argument)
 	print_log("%s enlists %s in %s",
 		  GET_IDENT(ch),
 		  GET_IDENT(vict),
-		  ss_data(Name()));
+		  Name().data());
 	print_ch(ch, "You enlist %s\n\r", GET_IDENT(vict));
 	print_ch(vict, "%s enlists you in %s\n\r",
-		 GET_IDENT(ch), ss_data(Name()));
+		 GET_IDENT(ch), Name().data());
 	
 	vict->guild = Number();
 	vict->guild_level = 1;
     }
 }
 
-void CGuild::DoEject(char_data* ch, char* argument)
+void CGuild::DoEject(char_data* ch, const char* argument)
 {
     char_data*	vict = get_char_room(argument, ch->in_room);
     
@@ -283,17 +273,17 @@ void CGuild::DoEject(char_data* ch, char* argument)
 	print_log("%s ejects %s from %s",
 		  GET_IDENT(ch),
 		  GET_IDENT(vict),
-		  ss_data(Name()));
+		  Name().data);
 	print_ch(ch, "You ejects %s\n\r", GET_IDENT(vict));
 	print_ch(vict, "%s ejects you from %s\n\r",
-		 GET_IDENT(ch), ss_data(Name()));
+		 GET_IDENT(ch), Name().data());
 	
 	vict->guild = 0;
 	vict->guild_level = 0;
     }
 }
 
-void CGuild::DoLevel(char_data* ch, char* argument)
+void CGuild::DoLevel(char_data* ch, const char* argument)
 {
     char	buf[256];
     char_data*	vict;
@@ -335,17 +325,17 @@ void CGuild::DoLevel(char_data* ch, char* argument)
     }
 }
 
-void CGuild::DoResign(char_data* ch, char* argument)
+void CGuild::DoResign(char_data* ch, const char* argument)
 {
-    print_log("%s has resigned from %s", GET_IDENT(ch), ss_data(Name()));
+    print_log("%s has resigned from %s", GET_IDENT(ch), Name().data());
 
-    print_ch(ch, "You resign from %s\n\r", ss_data(Name()));
+    print_ch(ch, "You resign from %s\n\r", Name().data());
     
     ch->guild = 0;
     ch->guild_level = 0;
 }
 
-void do_clan(struct char_data* ch, char* arg, int cmd)
+void do_clan(COMMAND_ARGS)
 {
     CGuild*	guild = IS_IMMORTAL(ch) ? CGuild::SponsoredBy(ch) 
 					: CGuild::FindGuild(ch);
@@ -356,18 +346,18 @@ void do_clan(struct char_data* ch, char* arg, int cmd)
 	return;
     }
 
-    guild->DoCommand(ch, arg, cmd);
+    guild->DoCommand(ch, argument, cmd);
 }
 
-void do_clans(struct char_data* ch, char* arg, int cmd)
+void do_clans(COMMAND_ARGS)
 {
     for(GuildListIterator it = gGuilds.begin() ; it != gGuilds.end() ; it++)
     {
 	print_ch(ch, "%4d %-4s %-20.20s %-20.20s %s\n\r",
 		 (*it)->Number(),
-		 ss_data((*it)->Abbrev()),
-		 ss_data((*it)->Name()),
-		 ss_data((*it)->Master()),
-		 ss_data((*it)->Sponsor()));
+		 (*it)->Abbrev().data(),
+		 (*it)->Name().data(),
+		 (*it)->Master().data(),
+		 (*it)->Sponsor().data());
     }
 }    

@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:44 $
-*  $Revision: 1.14 $
+*  $Date: 1999/12/01 18:20:41 $
+*  $Revision: 1.15.2.2 $
 ************************************************************************ */
 
 #include "config.h"
@@ -121,7 +121,7 @@ int max_value[] =
 void string_add(struct descriptor_data *d, char *str)
 {
     int terminator = 0, len;
-    int olen;
+    int olen = 0;
     char buf[256];
     
     if(LINE_EDITOR)
@@ -157,7 +157,7 @@ void string_add(struct descriptor_data *d, char *str)
     if(d->str)
 	olen = *d->str ? strlen(*d->str) : 0;
     else
-	olen = *d->sstr ? ss_length(*d->sstr) - 1 : 0;
+	olen = *d->sstr ? d->sstr->length() - 1 : 0;
     
     if ((len + olen) > d->max_str)
     {
@@ -181,17 +181,15 @@ void string_add(struct descriptor_data *d, char *str)
     else if(d->sstr)
     {
 	if(!(*d->sstr))
-	    *d->sstr = ss_make(buf);
+	    *d->sstr = buf;
 	else
 	{
-	    sstring_t* new_ss;
+	    char temp[olen + len + 1];
 
-	    new_ss = ss_empty(olen + len + 1);
-	    strcpy(ss_data(new_ss), ss_data(*d->sstr));
-	    strcpy(ss_data(new_ss) + olen, buf);
-	    ss_free(*d->sstr);
-	    *d->sstr = new_ss;
-	    ss_insert_hash(new_ss);
+	    strcpy(temp, *d->sstr);
+	    strcpy(temp + olen, buf);
+
+	    *d->sstr = temp;
 	}
     }
 
@@ -206,37 +204,39 @@ void string_add(struct descriptor_data *d, char *str)
 #undef MAX_STR
 
 /* interpret an argument for do_string */
-void quad_arg(char *arg, int *type, char *name, int *field, char *string)
+void quad_arg(const char *arg, int *type, char *name, int *field, char *string)
 {
-	char buf[MAX_STRING_LENGTH];
+    char buf[MAX_STRING_LENGTH];
+    char* ptr;
 
-	/* determine type */
-	arg = one_argument(arg, buf);
-	if (is_abbrev(buf, "char"))
-	   *type = TP_MOB;
-	else if (is_abbrev(buf, "obj"))
-	   *type = TP_OBJ;
-	else {
-		*type = TP_ERROR;
-		return;
-	}
-
-	/* find name */
-	arg = one_argument(arg, name);
-	/* field name and number */
-	arg = one_argument(arg, buf);
-	if (!(*field = old_search_block(buf, 0, strlen(buf), string_fields, 0)))
-	   return;
-
-	/* string */
-	for (; isspace(*arg); arg++);
-	for (; (*string = *arg) != 0 ; arg++, string++);
-
+    /* determine type */
+    arg = one_argument(arg, buf);
+    if (is_abbrev(buf, "char"))
+	*type = TP_MOB;
+    else if (is_abbrev(buf, "obj"))
+	*type = TP_OBJ;
+    else {
+	*type = TP_ERROR;
 	return;
+    }
+
+    /* find name */
+    arg = one_argument(arg, name);
+    /* field name and number */
+    arg = one_argument(arg, buf);
+    if (!(*field = old_search_block(buf, 0, strlen(buf), string_fields, 0)))
+	return;
+
+    /* string */
+    for(; isspace(*arg); arg++);		// skip spaces
+    for(ptr = string ; (*ptr = *arg) != 0 ; arg++, ptr++)
+	;
+    while(ptr > string && ptr[-1] == ' ')	// strip trailing spaces
+	*--ptr = 0;
 }
 	
 	 
-void do_describe(struct char_data* ch, char* arg, int cmd)
+void do_describe(COMMAND_ARGS)
 {
     if(IS_NPC(ch))
     {
@@ -244,28 +244,80 @@ void do_describe(struct char_data* ch, char* arg, int cmd)
 	return;
     }
     send_to_char("Enter description, terminate with @\n\r", ch);
-    if(ch->description)
-    {
-	ss_free(ch->description);
-	ch->description = 0;
-    }
+    ch->description = "";
     ch->desc->sstr = &ch->description;
     ch->desc->max_str = 256;
 }
 
 
+void edit_string(
+    char_data* ch, char** target, char* source, unsigned int maxlen
+    )
+{
+    if(*target)
+	FREE(*target);
+
+    if(*source)
+    {
+	if(strlen(source) > maxlen)
+	{
+	    send_to_char("String too long: truncated\n\r", ch);
+	    source[maxlen - 1] = 0;
+	}
+	
+	CREATE(*target, char, strlen(source) + 1);
+	strcpy(*target, source);
+
+	send_to_char("Ok.\n\r", ch);
+    }
+    else
+    {
+	ch->desc->str = target;
+	ch->desc->max_str = maxlen;
+
+	send_to_char("Enter string. terminate with '@'.\n\r", ch);
+    }
+}
+
+void edit_string(
+    char_data* ch, sstring_t* target, char* source, unsigned int maxlen
+    )
+{
+    if(*source)
+    {
+	if(strlen(source) > maxlen)
+	{
+	    send_to_char("String too long: truncated\n\r", ch);
+	    source[maxlen - 1] = 0;
+	}
+	
+	*target = source;
+
+	send_to_char("Ok.\n\r", ch);
+    }
+    else
+    {
+	*target = "";
+
+	ch->desc->sstr = target;
+	ch->desc->max_str = maxlen;
+
+	send_to_char("Enter string. terminate with '@'.\n\r", ch);
+    }
+}
+
 /* modification of malloc'ed strings in chars/objects */
-void do_string(struct char_data *ch, char *arg, int cmd)
+void do_string(COMMAND_ARGS)
 {
     char name[MAX_STRING_LENGTH], string[MAX_STRING_LENGTH];
-    struct extra_descr_data *ed, *tmp;
+    vector<extra_descr_data>::iterator	ed;
     int field, type;
     struct char_data *mob;
     struct obj_data *obj;
     if (IS_NPC(ch))
 	return;
   
-    quad_arg(arg, &type, name, &field, string);
+    quad_arg(argument, &type, name, &field, string);
   
     if (type == TP_ERROR)
     {
@@ -275,22 +327,26 @@ void do_string(struct char_data *ch, char *arg, int cmd)
 	return;
     }
   
-    if (!field)	{
-	send_to_char("No field by that name. Try 'help god: string'.\n\r",
-		     ch);
+    if (!field)	
+    {
+	send_to_char("No field by that name. Try 'help string'.\n\r", ch);
 	return;
     }
   
-    if (type == TP_MOB)	{
+    if (type == TP_MOB)	
+    {
 	/* locate the beast */
-	if (!(mob = get_char_vis(ch, name))) {
+	if (!(mob = get_char_vis(ch, name))) 
+	{
 	    send_to_char("I don't know anyone by that name...\n\r", ch);
 	    return;
 	}
     
-	switch(field)	{
+	switch(field)	
+	{
 	case 1:
-	    if (!*string) {
+	    if (!*string) 
+	    {
 		send_to_char("You have to supply a name!\n\r", ch);
 		return;
 	    }
@@ -322,202 +378,181 @@ void do_string(struct char_data *ch, char *arg, int cmd)
 		    send_to_char("That's not a legal character name!", ch);
 		    return;
 		}
-		ss_free(mob->name);
-		ss_free(mob->short_descr);
-		mob->name = ss_make(string);
-		mob->short_descr = ss_share(mob->name);
+		mob->name = string;
+		mob->short_descr = mob->name;
 		do_save(mob, "", 69);
-send_to_char("WARNING: You have changed the name of a \n\r", ch);
-		return;
+		send_to_char(
+"WARNING: You have changed the name of a player!\n\r", ch);
 	    }
-	    ch->desc->sstr = &mob->name;
+	    else
+		edit_string(ch, &mob->name, string, length[field - 1]);
 	    break;
+
 	case 2:
-	    if (!IS_NPC(mob) && (GET_TRUST(ch) < TRUST_LORD)){
+	    if (!IS_NPC(mob) && (GET_TRUST(ch) < TRUST_LORD))
+	    {
 		send_to_char("That field is for monsters only.\n\r", ch);
 		return;
 	    }
-	    if (!*string) {
+
+	    if (!*string) 
+	    {
 		send_to_char("You have to supply a description!\n\r", ch);
 		return;
 	    }
-	    ch->desc->sstr = &mob->short_descr;
+	    edit_string(ch, &mob->short_descr, string, length[field - 1]);
 	    break;
+
 	case 3:
-	    if (!IS_NPC(mob)) {
+	    if (!IS_NPC(mob)) 
+	    {
 		send_to_char("That field is for monsters only.\n\r", ch);
 		return;
 	    }
-	    ch->desc->sstr = &mob->long_descr;
+	    edit_string(ch, &mob->long_descr, string, length[field - 1]);
 	    break;
+
 	case 4:
-	    ch->desc->sstr = &mob->description;
+	    edit_string(ch, &mob->description, string, length[field - 1]);
 	    break;
+
 	case 5:
-	    if (IS_NPC(mob))  {
+	    if (IS_NPC(mob))  
+	    {
 		send_to_char("Monsters have no titles.\n\r",ch);
 		return;
 	    }
-	    if ((GET_TRUST(ch) >= GET_TRUST(mob)) && (ch != mob)) 
-		ch->desc->sstr = &mob->title;
-	    else {
-		send_to_char("Sorry, can't set the title of someone of higher level.\n\r", ch);
+
+	    if ((GET_TRUST(ch) > GET_TRUST(mob)) && (ch != mob)) 
+		edit_string(ch, &mob->title, string, length[field - 1]);
+	    else 
+	    {
+		send_to_char(
+"Sorry, can't set the title of someone of higher level.\n\r", ch);
 		return;
 	    }
 	    break;
+
 	case 7:
-            if(IS_PC(mob)) {
-              send_to_char("You can't make people make noise! Use force you dolt!\n\r",ch);
+            if(IS_PC(mob)) 
+	    {
+              send_to_char(
+"You can't make people make noise! Use force you dolt!\n\r",ch);
               return;
             }
-            ch->desc->sstr = &mob->sounds;
+	    edit_string(ch, &mob->sounds, string, length[field - 1]);
             break;
+
 	case 8:
-            if(IS_PC(mob)) {
-              send_to_char("You can't make people make noise! Use force you dolt!\n\r",ch);
-              return;
+            if(IS_PC(mob)) 
+	    {
+		send_to_char(
+"You can't make people make noise! Use force you dolt!\n\r",ch);
+		return;
             }
-            ch->desc->sstr = &mob->distant_snds;
+	    edit_string(ch, &mob->distant_snds, string, length[field - 1]);
             break;
+
 	default:
 	    send_to_char("That field is undefined for monsters.\n\r", ch);
 	    return;
 	    break;
 	}
-    } else {			/* type == TP_OBJ */
+    } 
+    else
+    {			/* type == TP_OBJ */
 	/* locate the object */
-	if (!(obj = get_obj_vis(ch, name)))    	{
+	if (!(obj = get_obj_vis(ch, name)))    	
+	{
 	    send_to_char("Can't find such a thing here..\n\r", ch);
 	    return;
 	}
     
 	switch(field)  	{
-      
 	case 1: 
-	    if (!*string) {
+	    if (!*string) 
+	    {
 		send_to_char("You have to supply a keyword.\n\r", ch);
 		return;
-	    } else {
-		ch->desc->sstr = &obj->name;
-		break;
 	    }
+	    edit_string(ch, &obj->name, string, length[field - 1]);
 	    break;
+
 	case 2: 
-	    if (!*string) {
-		send_to_char("You have to supply a keyword.\n\r", ch);
-		return;
-	    } else {
-		ch->desc->sstr = &obj->short_description; 
-		break;
-	    }
-	case 3: ch->desc->sstr = &obj->description; break;
-	case 4:
-	    if (!*string)  	{
+	    if (!*string) 
+	    {
 		send_to_char("You have to supply a keyword.\n\r", ch);
 		return;
 	    }
-	    /* try to locate extra description */
-	    for (ed = obj->ex_description; ; ed = ed->next)
-		if (!ed) {
-		    CREATE(ed , struct extra_descr_data, 1);
-		    ed->next = obj->ex_description;
-		    obj->ex_description = ed;
-		    ed->keyword = ss_make(string);
-		    ed->description = NULL;
-		    ch->desc->sstr = &ed->description;
-		    send_to_char("New field.\n\r", ch);
-		    break;
-		}
-		else if (!str_cmp(ss_data(ed->keyword), string)) /* the field exists */
-		{
-		    ch->desc->sstr = &ed->description;
-		    send_to_char("Modifying description.\n\r", ch);
-		    break;
-		}
-	    ch->desc->max_str = MAX_STRING_LENGTH;
-	    return;		/* the stndrd (see below) procedure does not apply here */
+	    edit_string(ch, &obj->short_description, 
+			string, length[field - 1]);
 	    break;
+
+	case 3:
+	    edit_string(ch, &obj->description, string, length[field - 1]);
+	    break;
+
+	case 4:
+	    if (!*string)  	
+	    {
+		send_to_char("You have to supply a keyword.\n\r", ch);
+		return;
+	    }
+
+	    /* try to locate extra description */
+	    for(ed = obj->ex_descriptions.begin() ;
+		ed != obj->ex_descriptions.end() ;
+		ed++)
+		if(!str_cmp(string, (*ed).keyword))
+		    break;
+
+	    if(ed == obj->ex_descriptions.end())
+	    {
+		send_to_char("New field.\n\r", ch);
+		extra_descr_data	tmp(string, "");
+		obj->ex_descriptions.push_back(tmp);
+		ed = &obj->ex_descriptions[obj->ex_descriptions.size() - 1];
+	    }
+	    else
+		send_to_char("Modifying description.\n\r", ch);
+
+	    edit_string(ch, &(*ed).description, "", length[field - 1]);
+	    break;
+
 	case 6:			/* deletion */
-	    if (!*string)  	{
+	    if (!*string)  	
+	    {
 		send_to_char("You must supply a field name.\n\r", ch);
 		return;
 	    }
-	    /* try to locate field */
-	    for (ed = obj->ex_description; ; ed = ed->next)
-		if (!ed) {
-		    send_to_char("No field with that keyword.\n\r", ch);
-		    return;
-		} else if (!str_cmp(ss_data(ed->keyword), string)) {
-		    ss_free(ed->keyword);
-		    if (ed->description)
-			ss_free(ed->description);
-	  
-		    /* delete the entry in the desr list */						
-		    if (ed == obj->ex_description)
-			obj->ex_description = ed->next;
-		    else {
-			for(tmp = obj->ex_description; tmp->next != ed; 
-			    tmp = tmp->next);
-			tmp->next = ed->next;
-		    }
-		    FREE(ed);
-	  
-		    send_to_char("Field deleted.\n\r", ch);
-		    return;
-		}
-	    break;				
+
+	    /* try to locate extra description */
+	    for(ed = obj->ex_descriptions.begin() ;
+		ed != obj->ex_descriptions.end() ;
+		ed++)
+		if(!str_cmp(string, (*ed).keyword))
+		    break;
+
+	    if(ed == obj->ex_descriptions.end())
+		send_to_char("No Field with that name.\n\r", ch);
+	    else
+	    {
+		send_to_char("Deleting description.\n\r", ch);
+		obj->ex_descriptions.erase(ed);
+	    }
+	    break;
+
 	default:
-	    send_to_char(
-			 "That field is undefined for objects.\n\r", ch);
-	    return;
+	    send_to_char("That field is undefined for objects.\n\r", ch);
 	    break;
 	}
     }
-  
-    if(ch->desc->str)
-    {
-	if (*ch->desc->str)
-	    FREE(*ch->desc->str);
-    
-	if (*string) {		/* there was a string in the argument array */ 
-	    if (strlen(string) > length[field - 1])	{
-		send_to_char("String too long - truncated.\n\r", ch);
-		*(string + length[field - 1]) = '\0';
-	    }
-	    CREATE(*ch->desc->str, char, strlen(string) + 1);
-	    strcpy(*ch->desc->str, string);
-	    ch->desc->str = 0;
-	    send_to_char("Ok.\n\r", ch);
-	} else {		/* there was no string. enter string mode */
-	    send_to_char("Enter string. terminate with '@'.\n\r", ch);
-	    *ch->desc->str = 0;
-	    ch->desc->max_str = length[field - 1];
-	}
-    }
-    else if(ch->desc->sstr)
-    {
-	ss_free(*ch->desc->sstr);
-	
-	if (*string) {		/* there was a string in the argument array */ 
-	    if (strlen(string) > length[field - 1])	{
-		send_to_char("String too long - truncated.\n\r", ch);
-		*(string + length[field - 1]) = '\0';
-	    }
-	    *ch->desc->sstr = ss_make(string);
-	    ch->desc->sstr = 0;
-	    send_to_char("Ok.\n\r", ch);
-	} else {		/* there was no string. enter string mode */
-	    send_to_char("Enter string. terminate with '@'.\n\r", ch);
-	    *ch->desc->sstr = 0;
-	    ch->desc->max_str = length[field - 1];
-	}
-    }	
 }
 
 
 
 
-void bisect_arg(char *arg, int *field, char *string)
+void bisect_arg(const char *arg, int *field, char *string)
 {
     char buf[MAX_INPUT_LENGTH];
   
@@ -534,285 +569,254 @@ void bisect_arg(char *arg, int *field, char *string)
 }
 
 
-void do_edit(struct char_data *ch, char *arg, int cmd)
+void do_edit(COMMAND_ARGS)
 {
-  int field, dflags, dir, exroom, dkey, rspeed, rdir,
-  tele_room, tele_time, tele_mask, moblim, tele_cnt;
-  dword r_flags;
-  int s_type;
-  char string[512], dirstr[MAX_INPUT_LENGTH];
-  struct extra_descr_data *ed, *tmp;
-  struct room_data *rp;
+    int field, dflags, dir, exroom, dkey, rspeed, rdir,
+	tele_room, tele_time, tele_mask, moblim, tele_cnt;
+    dword r_flags;
+    int s_type;
+    char string[512], dirstr[MAX_INPUT_LENGTH];
+    struct extra_descr_data *ed, *tmp;
+    struct room_data *rp;
   
-  rp = real_roomp(ch->in_room);
+    rp = real_roomp(ch->in_room);
   
-  if ((IS_NPC(ch)) || !IS_GOD(ch))
-    return;
-
-  if (!ch->desc)		/* someone is forced to do something. can be bad! */
-    return;			/* the ch->desc->str field will cause problems... */
-
-  
-  bisect_arg(arg, &field, string);
-  
-  if (!field)	{
-    send_to_char("No field by that name. Try 'help redit'.\n\r", ch);
-    return;
-  }
-  
-  r_flags = -1;
-  s_type = -1;
-  
-  switch(field) {
-    
-  case 1: ch->desc->str = &rp->name; break;
-  case 2: ch->desc->str = &rp->description; break;
-  case 3: sscanf(string,"%ld %d ",&r_flags,&s_type);
-    if ((r_flags < 0)  || (s_type < 0) || (s_type > 10)) {
-      send_to_char("Flags must be 0 or positive, sectors must be from 0 to 10\n\r",ch);
-      send_to_char("Usage: edit fs <flags> <sector_type>\n\r",ch);
-      return;
-    }
-    rp->room_flags = r_flags;
-    rp->sector_type = s_type;
-    
-    if (rp->sector_type == SECT_WATER_NOSWIM) {
-      send_to_char("You need to do speed and flow for this river.\n\r",ch);
-      send_to_char("(Set to 0 by default)\n\r",ch);
-      rp->river_speed = 0;
-      rp->river_dir = 0;
-      return;
-    }
-    return;
-    break;
-    
-  case 4:
-    strcpy(dirstr, "");
-    dflags = 0;
-    dkey = 0;
-    exroom = -1;
-    sscanf(string,"%s %d %d %d ", dirstr, &exroom, &dflags, &dkey);
-    /* check if the exit exists */
-      
-    if((dir = search_block(dirstr, dirs, 0)) == -1)
-    {
-      send_to_char("Usage: edit exit <dir> <to_room> <doorflags> <key>\n\r",
-		   ch);
-      send_to_char("Where dir is one of these: n e s w u d\n\r", ch);
-      return;
-    }
-    
-    if (rp->dir_option[dir]) {
-      send_to_char("Modifying exit.\n\r",ch);
-      rp->dir_option[dir]->exit_info = dflags;
-      rp->dir_option[dir]->key = dkey;
-      if (real_roomp(exroom) != NULL) {
-	rp->dir_option[dir]->to_room = exroom;
-      } else {
-	send_to_char("Deleting exit.\n\r",ch);
-	free_dir(rp->dir_option[dir]);
-	rp->dir_option[dir] = 0;
+    if ((IS_NPC(ch)) || !IS_GOD(ch))
 	return;
-      }
-    } else if (real_roomp(exroom)==NULL) {
-      send_to_char("That target room doesn't seem to exist.\n\r", ch);
-      return;
-    } else {
-      send_to_char("New exit.\n\r",ch);
-      CREATE(rp->dir_option[dir], struct room_direction_data, 1);
-      rp->dir_option[dir]->exit_info = dflags;
-      rp->dir_option[dir]->key = dkey;
-      rp->dir_option[dir]->to_room = exroom;
-    }
-    
-    if (rp->dir_option[dir]->exit_info>0) {
-      string[0] = 0;
-      send_to_char("Enter keywords.  Use only 1 line.\n\r",ch);
-      send_to_char("Terminate with an @ on the same line.\n\r",ch);
-      ch->desc->str = &rp->dir_option[dir]->keyword; 
-      break;
-    } else {
-      return;
-    }   
-    
-  case 5: dir = -1; strcpy(dirstr,"");
-    sscanf(string,"%s", dirstr);
-    if((dir = search_block(dirstr, dirs, 0)) == -1)
-    {
-      send_to_char("Usage: edit exdsc <dir>\n\r", ch);
-      send_to_char("Where dir is one of these: n e s w u d\n\r", ch);
-      send_to_char("You will be prompted for text.\n\r", ch);
-      return;
-    }
-    send_to_char("Enter text, terminate with '@' on a blank line\n\r",ch);
-    string[0] = 0;
-    if (rp->dir_option[dir]) {
-      ch->desc->str = &rp->dir_option[dir]->general_description;
-    } else {
-      CREATE(rp->dir_option[dir], struct room_direction_data, 1);
-      ch->desc->str = &rp->dir_option[dir]->general_description;
-    }
-    break;
-  case 6: 
-    /* 
-       extra descriptions 
-       */
-    if (!*string) {
-      send_to_char("Usage: edit extra <keyword>\n\r", ch);
-      return;
-    }
-    /* try to locate extra description */
-    for (ed = rp->ex_description; ; ed = ed->next)
-      if (!ed) {
-	CREATE(ed , struct extra_descr_data, 1);
-	ed->next = rp->ex_description;
-	rp->ex_description = ed;
-	ed->keyword = ss_make(string);
-	ed->description = NULL;
-	ch->desc->sstr = &ed->description;
-	send_to_char("New field.\n\r", ch);
-	break;
-      }  else if (!str_cmp(ss_data(ed->keyword), string)) {
-	/* the field exists */
-	ch->desc->sstr = &ed->description;
-	send_to_char("Modifying description.\n\r", ch);
-	break;
-      }
-    ch->desc->max_str = MAX_STRING_LENGTH;
-    return; 
-    break;
-    
-  case 7: strcpy(dirstr, ""); rspeed = -1; rdir = -1;
-    sscanf(string,"%s %d", dirstr, &rspeed);
-    if((rdir = search_block(dirstr, dirs, 0)) == -1)
-    {
-      send_to_char("Usage: edit river <dir> <speed>\n\r", ch);
-      send_to_char("Where dir is one of these: n e s w u d\n\r", ch);
-      return;
-    }
-    rp->river_speed = rspeed;
-    rp->river_dir = rdir;
-    return;
 
-  case 8:
-    tele_room = -1; tele_time = -1; tele_mask = -1;
-    sscanf(string,"%d %d %d", &tele_time, &tele_room, &tele_mask);
-    if (tele_room < 0 || tele_time < 0 || tele_mask < 0) {
-      send_to_char("Usage: edit tele <time> <room_nr> <tele-flags>\n\r", ch);
-      return;
-      break;
-    } else {
-      if (IS_SET(TELE_COUNT, tele_mask)) {
+    if (!ch->desc)		/* someone is forced to do something. can be bad! */
+	return;			/* the ch->desc->str field will cause problems... */
+
+  
+    bisect_arg(argument, &field, string);
+  
+    if (!field)	
+    {
+	send_to_char("No field by that name. Try 'help redit'.\n\r", ch);
+	return;
+    }
+  
+    r_flags = -1;
+    s_type = -1;
+  
+    switch(field) 
+    {
+    case 1: 
+	edit_string(ch, &rp->name, string, room_length[field - 1]);
+	break;
+
+    case 2: 
+	edit_string(ch, &rp->description, string, room_length[field - 1]);
+	break;
+
+    case 3:
+	sscanf(string,"%ld %d ",&r_flags,&s_type);
+	if ((r_flags < 0)  || (s_type < 0) || (s_type > 10)) 
+	{
+	    send_to_char("Flags must be 0 or positive, sectors must be from 0 to 10\n\r",ch);
+	    send_to_char("Usage: edit fs <flags> <sector_type>\n\r",ch);
+	    return;
+	}
+	rp->room_flags = r_flags;
+	rp->sector_type = s_type;
+    
+	if (rp->sector_type == SECT_WATER_NOSWIM) 
+	{
+	    send_to_char(
+"You need to do speed and flow for this river.\n\r",ch);
+	    send_to_char("(Set to 0 by default)\n\r",ch);
+	    rp->river_speed = 0;
+	    rp->river_dir = 0;
+	    return;
+	}
+	break;
+    
+    case 4:
+	strcpy(dirstr, "");
+	dflags = 0;
+	dkey = 0;
+	exroom = -1;
+	sscanf(string,"%s %d %d %d ", dirstr, &exroom, &dflags, &dkey);
+
+	/* check if the exit exists */
+	if((dir = search_block(dirstr, dirs, 0)) == -1)
+	{
+	    send_to_char(
+"Usage: edit exit <dir> <to_room> <doorflags> <key>\n\r", ch);
+	    send_to_char("Where dir is one of these: n e s w u d\n\r", ch);
+	    return;
+	}
+    
+	if (rp->dir_option[dir]) 
+	{
+	    send_to_char("Modifying exit.\n\r",ch);
+	    rp->dir_option[dir]->exit_info = dflags;
+	    rp->dir_option[dir]->key = dkey;
+	    if (real_roomp(exroom) != NULL) 
+		rp->dir_option[dir]->to_room = exroom;
+	    else
+	    {
+		send_to_char("Deleting exit.\n\r",ch);
+		delete rp->dir_option[dir];
+		rp->dir_option[dir] = 0;
+	    }
+	}
+	else if (real_roomp(exroom)==NULL) 
+	{
+	    send_to_char("That target room doesn't seem to exist.\n\r", ch);
+	    return;
+	}
+	else
+	{
+	    send_to_char("New exit.\n\r",ch);
+	    CREATE(rp->dir_option[dir], struct room_direction_data, 1);
+	    rp->dir_option[dir]->exit_info = dflags;
+	    rp->dir_option[dir]->key = dkey;
+	    rp->dir_option[dir]->to_room = exroom;
+	}
+    
+	if (rp->dir_option[dir]->exit_info != 0) 
+	{
+	    string[0] = 0;
+	    send_to_char("Enter keywords.  Use only 1 line.\n\r",ch);
+	    edit_string(ch, &rp->dir_option[dir]->keyword,
+			string, room_length[field - 1]);
+	}
+	break;
+    
+    case 5:
+	dir = -1;
+	strcpy(dirstr,"");
+	sscanf(string,"%s", dirstr);
+	if((dir = search_block(dirstr, dirs, 0)) == -1)
+	{
+	    send_to_char("Usage: edit exdsc <dir>\n\r", ch);
+	    send_to_char("Where dir is one of these: n e s w u d\n\r", ch);
+	    send_to_char("You will be prompted for text.\n\r", ch);
+	    return;
+	}
+	string[0] = 0;
+	if (!rp->dir_option[dir])
+	    CREATE(rp->dir_option[dir], struct room_direction_data, 1);
+
+	edit_string(ch, &rp->dir_option[dir]->general_description,
+		    string, room_length[field - 1]);
+	break;
+
+    case 6: 
+	/* 
+	   extra descriptions 
+	*/
+	if (!*string) 
+	{
+	    send_to_char("Usage: edit extra <keyword>\n\r", ch);
+	    return;
+	}
+
+	/* try to locate extra description */
+	for(ed = rp->ex_descriptions.begin() ;
+	    ed != rp->ex_descriptions.end() ;
+	    ed++)
+	    if(!str_cmp(string, (*ed).keyword))
+		break;
+
+	if(ed == rp->ex_descriptions.end())
+	{
+	    send_to_char("New field.\n\r", ch);
+	    extra_descr_data	tmp(string, "");
+	    rp->ex_descriptions.push_back(tmp);
+	    ed = &rp->ex_descriptions[rp->ex_descriptions.size() - 1];
+	}
+	else
+	    send_to_char("Modifying description.\n\r", ch);
+
+	edit_string(ch, &(*ed).description, "", room_length[field - 1]);
+	break;
+
+    case 7:
+	strcpy(dirstr, ""); rspeed = -1; rdir = -1;
+	sscanf(string,"%s %d", dirstr, &rspeed);
+	if((rdir = search_block(dirstr, dirs, 0)) == -1)
+	{
+	    send_to_char("Usage: edit river <dir> <speed>\n\r", ch);
+	    send_to_char("Where dir is one of these: n e s w u d\n\r", ch);
+	    return;
+	}
+	rp->river_speed = rspeed;
+	rp->river_dir = rdir;
+	return;
+
+    case 8:
+	tele_room = -1; tele_time = -1; tele_mask = -1, tele_cnt = 0;
 	sscanf(string,"%d %d %d %d", 
 	       &tele_time, &tele_room, &tele_mask, &tele_cnt);
-	if (tele_cnt < 0) {
-	  send_to_char("Usage: edit tele <time> <room_nr> <tele-flags> [tele-count]\n\r", ch);
-	  return;
-	} else {
-	  real_roomp(ch->in_room)->tele_time = tele_time;
-	  real_roomp(ch->in_room)->tele_targ = tele_room;
-	  real_roomp(ch->in_room)->tele_mask = tele_mask;
-	  real_roomp(ch->in_room)->tele_cnt  = tele_cnt;
+
+	if (tele_room < 0 || tele_time < 0 || tele_mask < 0) 
+	{
+	    send_to_char(
+"Usage: edit tele <time> <room_nr> <tele-flags>\n\r", ch);
+	    return;
+	} 
+	else 
+	{
+	    if (IS_SET(TELE_COUNT, tele_mask)) 
+	    {
+		if (tele_cnt < 0) 
+		{
+		    send_to_char(
+"Usage: edit tele <time> <room_nr> <tele-flags> [tele-count]\n\r", ch);
+		    return;
+		}
+	    }
+	    else
+		tele_cnt = 0;
+
+	    
+	    rp->tele_time = tele_time;
+	    rp->tele_targ = tele_room;
+	    rp->tele_mask = tele_mask;
+	    rp->tele_cnt  = tele_cnt;
 	}
-      } else {
-	real_roomp(ch->in_room)->tele_time = tele_time;
-	real_roomp(ch->in_room)->tele_targ = tele_room;
-	real_roomp(ch->in_room)->tele_mask = tele_mask;
-	real_roomp(ch->in_room)->tele_cnt  = 0;
-	return;
-      }
-    }
-    
-    return;
-  case 9:
-    if (sscanf(string, "%d", &moblim) < 1) {
-      send_to_char("Usage: edit tunnel <mob_limit>\n\r", ch);
-      return;
-      break;
-    } else {
-      real_roomp(ch->in_room)->moblim = moblim;
-      if (!IS_SET(real_roomp(ch->in_room)->room_flags, TUNNEL))
-	SET_BIT(real_roomp(ch->in_room)->room_flags, TUNNEL);
-      return;
-      break;
-    }
-  case 20: 
-    /* deletion */
-    if (!*string)  	{
-      send_to_char("You must supply a field name.\n\r", ch);
-      return;
-    }
-    /* try to locate field */
-    for (ed = rp->ex_description; ; ed = ed->next)
-      if (!ed) {
-	send_to_char("No field with that keyword.\n\r", ch);
-	return;
-      } else if (!str_cmp(ss_data(ed->keyword), string)) {
-	FREE(ed->keyword);
-	if (ed->description)
-	  FREE(ed->description);
-	  
-	/* delete the entry in the desr list */						
-	if (ed == rp->ex_description)
-	  rp->ex_description = ed->next;
-	else {
-	  for(tmp = rp->ex_description; tmp->next != ed; 
-	      tmp = tmp->next);
-	  tmp->next = ed->next;
+	break;
+
+    case 9:
+	if (sscanf(string, "%d", &moblim) < 1) 
+	{
+	    send_to_char("Usage: edit tunnel <mob_limit>\n\r", ch);
+	    return;
 	}
-	FREE(ed);
-	  
-	send_to_char("Field deleted.\n\r", ch);
-	return;
-      }
-    break;				
+	rp->moblim = moblim;
+	if(!IS_SET(rp->room_flags, TUNNEL))
+	    SET_BIT(rp->room_flags, TUNNEL);
+	break;
+
+    case 20: 
+	if (!*string)  	
+	{
+	    send_to_char("You must supply a field name.\n\r", ch);
+	    return;
+	}
+
+	/* try to locate extra description */
+	for(ed = rp->ex_descriptions.begin() ;
+	    ed != rp->ex_descriptions.end() ;
+	    ed++)
+	    if(!str_cmp(string, (*ed).keyword))
+		break;
+
+	if(ed == rp->ex_descriptions.end())
+	    send_to_char("No Field with that name.\n\r", ch);
+	else
+	{
+	    send_to_char("Deleting description.\n\r", ch);
+	    rp->ex_descriptions.erase(ed);
+	}
+	break;				
     
-  default:
-    send_to_char("I'm so confused :-)\n\r",ch);
-    return;
-    break;
-  }
-  
-  if (*ch->desc->str)	{
-    FREE(*ch->desc->str);
-  }
-  
-  if (*string) {		/* there was a string in the argument array */ 
-    if (strlen(string) > room_length[field - 1])	{
-      send_to_char("String too long - truncated.\n\r", ch);
-      *(string + length[field - 1]) = '\0';
+    default:
+	send_to_char("I'm so confused :-)\n\r",ch);
     }
-    CREATE(*ch->desc->str, char, strlen(string) + 1);
-    strcpy(*ch->desc->str, string);
-    ch->desc->str = 0;
-    send_to_char("Ok.\n\r", ch);
-  } else {			/* there was no string. enter string mode */
-    send_to_char("Enter string. terminate with '@'.\n\r", ch);
-    *ch->desc->str = 0;
-    ch->desc->max_str = room_length[field - 1];
-  }
-  
 }
-
-
-/* **********************************************************************
-*  Modification of character skills                                     *
-********************************************************************** */
-
-
-void do_setskill(struct char_data *ch, char *arg, int cmd)
-{
-	send_to_char("This routine is disabled until it fits\n\r", ch);
-	send_to_char("The new structures (sorry Quinn) ....Bombman\n\r", ch);
-	return;
-}
-
-
-
-
-
-
-
 
 /* db stuff *********************************************** */
 

@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/06/29 20:43:11 $						  *
-*  $Revision: 1.135 $							  *
+*  $Date: 1999/12/01 18:20:43 $						  *
+*  $Revision: 1.136.2.2 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -52,6 +52,7 @@
 #include "actor.h"
 #include "sblock.h"
 #include "util_num.h"
+#include "act.h"
 
 /* forward declarations */
 int RecCompObjNum(obj_data* o, int obj_num);
@@ -67,7 +68,7 @@ int SecurityCheck(char *arg, char *site)
     char buf[MAX_STRING_LENGTH], buf2[MAX_STRING_LENGTH];
     FILE *f1;
 
-    sprintf(buf, "security/%s", arg);
+    snprintf(buf, sizeof(buf),  "security/%s", arg);
     if(!(f1 = fopen(buf, "rt"))) {
 	print_log("Unable to open security file for: %s",arg);
       return(-1);
@@ -683,7 +684,7 @@ void WriteToImmort(const char *str, int level)
     descriptor_data *i;
 
     if (str)
-	sprintf(buf,"[%s]\n\r",str);
+	snprintf(buf, sizeof(buf), "[%s]\n\r",str);
     EACH_DESCRIPTOR(i)
     {
 	if ((i->connected == CON_PLAYING) && (IS_GOD(i->character)) &&
@@ -777,7 +778,7 @@ void log(const char *str)
     
     if(!descriptor_list.empty())
     {
-	sprintf(buf,"[%s]\n\r",str);
+	snprintf(buf, sizeof(buf), "[%s]\n\r",str);
 
 	EACH_DESCRIPTOR(i)
 	{
@@ -918,12 +919,12 @@ void RoomSave(char_data *ch, int start, int end, const char *fname)
     char temp[2048], buf[80];
     int rstart, rend, i, j, x;
     size_t k;
-    extra_descr_data *exptr;
+    vector<extra_descr_data>::iterator exptr;
     FILE *fp;
     room_data	*rp;
     room_direction_data	*rdd;
 
-    sprintf(buf, "world/%s", fname ? fname : GET_IDENT(ch));
+    snprintf(buf, sizeof(buf),  "world/%s", fname ? fname : GET_IDENT(ch));
    
     if ((fp = fopen(buf,"w")) == NULL)
     {
@@ -965,7 +966,7 @@ void RoomSave(char_data *ch, int start, int end, const char *fname)
 	}
 	temp[x] = '\0';
 
-	fprintf(fp,"#%ld\n%s~\n%s~\n",rp->number,rp->name,temp);
+	fprintf(fp,"#%ld\n%s~\n%s~\n",rp->number,rp->name.data(),temp);
 
 	if (!rp->tele_targ)
 	{
@@ -1027,7 +1028,7 @@ void RoomSave(char_data *ch, int start, int end, const char *fname)
 		if (rdd->keyword)
 		{
 		    if (strlen(rdd->keyword)>0)
-			fprintf(fp, "%s~\n",rdd->keyword);
+			fprintf(fp, "%s~\n",rdd->keyword.data());
 		}
 		else
 		{ 
@@ -1043,20 +1044,19 @@ void RoomSave(char_data *ch, int start, int end, const char *fname)
 	   extra descriptions..
 	   */
 
-	for (exptr = rp->ex_description; exptr; exptr = exptr->next)
+	for (exptr = rp->ex_descriptions.begin() ;
+	     exptr != rp->ex_descriptions.end() ; 
+	     exptr++)
 	{
-	    char*	desc;
+	    const char*	desc = 0;
 	    x = 0;
 
-	    if (exptr->description)
-	    {
-		for(desc = ss_data(exptr->description) ; *desc ; desc++)
-		    if(*desc != '\r')
-			temp[x++] = *desc;
-	    }
+	    for(desc = (*exptr).description.data() ; *desc ; desc++)
+		if(*desc != '\r')
+		    temp[x++] = *desc;
 	    temp[x] = '\0';
 
-	    fprintf(fp,"E\n%s~\n%s~\n", ss_data(exptr->keyword), temp);
+	    fprintf(fp,"E\n%s~\n%s~\n", (*exptr).keyword.data(), temp);
 	}
 
 	fprintf(fp,"S\n");
@@ -1075,7 +1075,7 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname)
     char buf[256], *ptr;
     room_data *rp, *dummy;
   
-    sprintf(buf, "world/%s", fname ? fname : GET_IDENT(ch));
+    snprintf(buf, sizeof(buf),  "world/%s", fname ? fname : GET_IDENT(ch));
     
     if ((fp = fopen(buf,"r")) == NULL)
     {
@@ -1494,7 +1494,7 @@ void SetHunting(char_data *ch, char_data *tch)
   {
       print_ch(tch, ">>%s is hunting you from %s\n\r", 
 	    GET_NAME(ch), 
-	    (real_roomp(ch->in_room))->name);
+	    real_roomp(ch->in_room)->name.data());
   }
 
   queue_mobile_activity(ch);
@@ -1590,7 +1590,7 @@ void FighterMove(char_data *ch)
   if (num == 2) {
       if (!ch->skills[SKILL_BASH].learned)
          ch->skills[SKILL_BASH].learned = 10 + GET_MAX_LEVEL(ch)*4;
-      do_bash(ch, GET_NAME(vict), 0);
+      do_bash(ch, (char*) GET_NAME(vict), 0);
     } else if (num == 1) {
       if ((!IS_SET(ch->mob_act,ACT_WIMPY)) ||
           (number(1,15)==5)) {
@@ -2413,17 +2413,16 @@ void update_hostname(descriptor_data* desc)
     if(!(ch = real_character(desc->character)))
 	return;
     
-    ss_free(ch->hostname);
-    ch->hostname = ss_share(desc->hostname);
+    ch->hostname = desc->hostname;
 }
 
 void check_hostname(descriptor_data* d)
 {
-    if(!ss_match(d->character->hostname, d->hostname, false))
+    if(d->character->hostname != d->hostname)
     {
 	if(d->character->hostname)
 	    print_ch(d->character, "\n\rLast connected from: %s\n\r", 
-		     ss_data(d->character->hostname));
+		     d->character->hostname.data());
 
 	update_hostname(d);
     }
@@ -2531,13 +2530,13 @@ void boot_players(const char* dir)
 		else
 		{
 		    char* line;
-		    CREATE(line, char, 
-			   strlen(GET_NAME(ch)) +
-			   strlen(GET_TITLE(ch)) + 4);
+		    int len = strlen(GET_NAME(ch)) + strlen(GET_TITLE(ch)) + 4;
+
+		    CREATE(line, char, len);
 #ifndef USE_GC
 		    mm_perm(line, 1);
 #endif
-		    sprintf(line, "%s %s\n\r", GET_NAME(ch), GET_TITLE(ch));
+		    snprintf(line, len, "%s %s\n\r", GET_NAME(ch), GET_TITLE(ch));
 		    ptr->members[ptr->number++] = line;
 		}
 	    }
@@ -2565,7 +2564,7 @@ void boot_players(const char* dir)
 	{
 	    wizlist.append("\n\r");
 
-	    sprintf(buf, "%s%s (%d) [%d]\n\r",
+	    snprintf(buf, sizeof(buf),  "%s%s (%d) [%d]\n\r",
 		    ptr->title, (ptr->number > 1) ? "s" : "",
 		    (ptr - wizards), ptr->number);
 	    wizlist.center(buf, 78);
@@ -2581,7 +2580,7 @@ void boot_players(const char* dir)
     for(i = 0; i <= 9; i++)
 	max += wizards[i].number;
 
-    sprintf(buf, "Total Immortals: %d\n\r", max);
+    snprintf(buf, sizeof(buf),  "Total Immortals: %d\n\r", max);
     wizlist.center(buf, 78);
 
     wizlist.append("\n\r");
@@ -2924,11 +2923,11 @@ void blacklist_t::Erase(void)
     }
 }
 
-void do_blacklist(char_data* ch, char* args, int cmd)
+void do_blacklist(COMMAND_ARGS)
 {
     char	com[MAX_STRING_LENGTH];
 
-    args = one_argument(args, com);
+    argument = one_argument(argument, com);
     if(!*com)
     {
 	string_block	sb;
@@ -2969,7 +2968,7 @@ void do_blacklist(char_data* ch, char* args, int cmd)
 	char	buf[MAX_STRING_LENGTH];
 	int	duration = DEFAULT_BLACKLIST;
 
-	one_argument(args, buf);
+	one_argument(argument, buf);
 	if(*buf)
 	    duration = atoi(buf);
 

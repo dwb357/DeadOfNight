@@ -6,8 +6,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:15 $
-*  $Revision: 1.43 $
+*  $Date: 1999/11/24 21:06:40 $
+*  $Revision: 1.44.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -49,7 +49,7 @@ class SPELL_CLASS(knock) : public SpellInfo
 	{
 	}
 
-    void cast(byte level, struct char_data *ch, char *arg, int type,
+    void cast(byte level, struct char_data *ch, const char *arg, int type,
 	      struct char_data *tar_ch, struct obj_data *tar_obj) {
 	int door, other_room;
 	struct room_direction_data *back;
@@ -132,7 +132,7 @@ class SPELL_CLASS(creation) : public SpellInfo
 	{
 	}
     
-    void cast(byte level, struct char_data *ch, char *arg, int type,
+    void cast(byte level, struct char_data *ch, const char *arg, int type,
 	      struct char_data *tar_ch, struct obj_data *tar_obj) {
 	char buffer[MAX_STRING_LENGTH];
 	int obj;
@@ -219,7 +219,7 @@ public:
 	mChoices = iChoices;
     }
 
-    void cast(byte level, struct char_data *ch, char *arg, int type,
+    void cast(byte level, struct char_data *ch, const char *arg, int type,
 	      struct char_data *tar_ch, struct obj_data *tar_obj) {
 	char buffer[40];
 	int vnum;
@@ -289,9 +289,8 @@ public:
 	start_eating(mob);
 
 	/* combine names of poly and player */
-	sprintf(buf, "%s %s", GET_IDENT(mob), GET_IDENT(ch));
-	ss_free(mob->name);
-	mob->name = ss_make(buf);
+	snprintf(buf, sizeof(buf), "%s %s", GET_IDENT(mob), GET_IDENT(ch));
+	mob->name = buf;
 
 	/* set the polymorphed flag on the player */
 	mob->mob_act=0;
@@ -359,7 +358,7 @@ class SPELL_CLASS(tree) : public SPELL_CLASS(poly_self)
 				 WHILE_STANDING, TAR_IGNORE, levels, NULL) {
     }
 
-    void cast(byte level, struct char_data *ch, char *arg, int type,
+    void cast(byte level, struct char_data *ch, const char *arg, int type,
 	      struct char_data *tar_ch, struct obj_data *tar_obj) {
 	struct char_data *mob;
 	int i, hits;
@@ -426,7 +425,7 @@ class SPELL_CLASS(summoning) : public SpellInfo
 	mChoices = iChoices;
     }
 
-    void cast(byte level, struct char_data *ch, char *arg, int type,
+    void cast(byte level, struct char_data *ch, const char *arg, int type,
 	      struct char_data *tar_ch, struct obj_data *tar_obj) {
 	struct char_data *mob;
 	int vnum;
@@ -543,7 +542,7 @@ class SPELL_CLASS(conjure_elemental) : public SPELL_CLASS(summoning)
 				WHILE_STANDING, TAR_IGNORE, levels, NULL) {
     }
 
-    void cast(byte level, struct char_data *ch, char *arg,
+    void cast(byte level, struct char_data *ch, const char *arg,
 	      int type, struct char_data *tar_ch,
 	      struct obj_data *tar_obj)	{
 	char buffer[40];
@@ -624,7 +623,7 @@ class SPELL_CLASS(control_weather) : public SpellInfo
 		    24, 20, WHILE_STANDING, TAR_IGNORE, levels) {
     }
 
-    void cast(byte level,struct char_data *ch, char *arg, int type,
+    void cast(byte level,struct char_data *ch, const char *arg, int type,
 	      struct char_data *tar_ch, struct obj_data *tar_obj) {
 	char buffer[MAX_STRING_LENGTH];
 

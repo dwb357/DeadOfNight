@@ -5,10 +5,10 @@
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Date: 1999/11/24 21:06:37 $
+*  $Revision: 1.3.2.1 $
 */
 
-void MakeNoise(int room, char* local_snd, char* distant_snd);
+void MakeNoise(int room, const char* local_snd, const char* distant_snd);
 
 #endif

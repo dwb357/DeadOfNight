@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/12 09:17:06 $
-*  $Revision: 1.53 $
+*  $Date: 1999/11/30 02:47:29 $
+*  $Revision: 1.54.2.2 $
  */
 
 #include "config.h"
@@ -173,17 +173,17 @@ spell_info* spell_info::SpellByName(const char* name, bool* oAmbig)
 const char* spell_info::SpellName(int iNumber)
 {
     spell_info* spell = 0;
-    static char buf[32];
+    static char buf[64];
   
     if((spell = SpellByNumber(iNumber)) != 0)
 	return spell->name;
 
-    sprintf(buf, "Illegal Spell #%d", iNumber);
+    snprintf(buf, sizeof(buf),  "Illegal Spell #%d", iNumber);
 
     return buf;
 }
 
-void spell_info::cast(byte level, char_data *ch, char *arg,
+void spell_info::cast(byte level, char_data *ch, const char *arg,
 		       int type, char_data *tar_ch,
 		       obj_data *tar_obj)
 {
@@ -298,7 +298,7 @@ void spell_info::do_area_attack(byte level, char_data* ch, int type)
     }
     
     CHAR_IN_LIST(victim, roomp->people)
-	if (!CanHurt(ch, victim) && !in_group(ch, victim))
+	if (CanHurt(ch, victim) && !in_group(ch, victim))
 	    spell(level, ch, type, victim, 0);
     END;
 }

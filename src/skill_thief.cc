@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/18 13:10:00 $
-*  $Revision: 1.37 $
+*  $Date: 1999/11/24 21:06:37 $
+*  $Revision: 1.38.2.1 $
 */
 #include "config.h"
 
@@ -33,7 +33,7 @@
 #include "occur.h"
 #include "util_num.h"
  
-void do_bash(char_data *ch, char *argument, int cmd)
+void do_bash(COMMAND_ARGS)
 {
     char_data *victim;
     int mods;
@@ -99,7 +99,7 @@ void do_bash(char_data *ch, char *argument, int cmd)
     WAIT_STATE(ch, 4);
 }
 
-void do_retreat(char_data *ch, char *argument, int cmd)
+void do_retreat(COMMAND_ARGS)
 {
     char_data *fighting;
     char direction[MAX_INPUT_LENGTH];
@@ -170,7 +170,7 @@ void do_retreat(char_data *ch, char *argument, int cmd)
 
 /*** thief skills ***/
 
-void do_backstab(char_data *ch, char *argument, int cmd)
+void do_backstab(COMMAND_ARGS)
 {
     char_data *victim;
     int mods;
@@ -352,7 +352,7 @@ void do_backstab(char_data *ch, char *argument, int cmd)
     WAIT_STATE(ch, PULSE_VIOLENCE);
 }
   
-void do_throw(char_data *ch, char *argument, int cmd)
+void do_throw(COMMAND_ARGS)
 {
   obj_data *obj;
   char arg1[MAX_INPUT_LENGTH],arg2[MAX_INPUT_LENGTH];
@@ -409,7 +409,7 @@ void do_throw(char_data *ch, char *argument, int cmd)
   WAIT_STATE(ch,PULSE_VIOLENCE);
 }
 
-void do_pick(char_data *ch, char *argument, int cmd)
+void do_pick(COMMAND_ARGS)
 {
     int percent;
     int door;
@@ -571,7 +571,7 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
         if (IS_SET(victim->mob_act, ACT_NICE_THIEF)) 
 	{
             char buf[256];
-            sprintf(buf, "%s is a bloody thief.", GET_NAME(ch));
+            snprintf(buf, sizeof(buf),  "%s is a bloody thief.", GET_NAME(ch));
             do_shout(victim, buf, 0);
             send_to_char("Don't you ever do that again!\n\r", ch);
         }
@@ -582,7 +582,7 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
     }
 }
 
-void do_steal(char_data *ch, char *argument, int cmd)
+void do_steal(COMMAND_ARGS)
 {
     char_data *victim;
     obj_data *obj = 0;
@@ -715,7 +715,7 @@ void do_steal(char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_hide(char_data *ch, char *argument, int cmd)
+void do_hide(COMMAND_ARGS)
 {
   int mod;
 
@@ -744,7 +744,7 @@ void do_hide(char_data *ch, char *argument, int cmd)
       SET_BIT(ch->affected_by, AFF_HIDE);
 }
 
-void do_sneak(char_data *ch, char *arg, int cmd)
+void do_sneak(COMMAND_ARGS)
 {
   
   int mod;
@@ -780,7 +780,7 @@ void search_room(char_data* ch, int chance);
 int search_exit(char_data* ch, room_data* rp,
                 int dir, int chance);
 
-void do_search(char_data *ch, char *arg, int cmd)
+void do_search(COMMAND_ARGS)
 {
     char                item[MAX_INPUT_LENGTH];
     obj_data*    obj;
@@ -791,7 +791,7 @@ void do_search(char_data *ch, char *arg, int cmd)
     if (!can_do(ch, SKILL_SEARCH, FALSE))
       return;
 
-    only_argument(arg, item);
+    only_argument(argument, item);
 
     if(IS_IMMORTAL(ch))
         chance = 200;
@@ -929,7 +929,7 @@ int search_exit(char_data* ch, room_data* rp,
     return found;
 }
 
-void do_appraise(char_data* ch, char* arg, int cmd)
+void do_appraise(COMMAND_ARGS)
 {
     char item[MAX_INPUT_LENGTH];
     obj_data* it;
@@ -938,7 +938,7 @@ void do_appraise(char_data* ch, char* arg, int cmd)
     if(!can_do(ch, SKILL_APPRAISE, false))
 	return;
 
-    arg = get_quoted(arg, item);
+    argument = get_quoted(argument, item);
 
     if(!*item)
 	send_to_char("Appraise what?\n\r", ch);
@@ -960,7 +960,7 @@ void do_appraise(char_data* ch, char* arg, int cmd)
 }
 
 
-void do_climb(char_data* ch, char* arg, int cmd)
+void do_climb(COMMAND_ARGS)
 {
     char name[MAX_INPUT_LENGTH];
     int dir;
@@ -970,7 +970,7 @@ void do_climb(char_data* ch, char* arg, int cmd)
     if(!can_do(ch, SKILL_CLIMB, false))
 	return;
 
-    arg = get_quoted(arg, name);
+    argument = get_quoted(argument, name);
 
     if(!*name)
 	send_to_char("Climb what?\n\r", ch);
@@ -996,7 +996,7 @@ void do_climb(char_data* ch, char* arg, int cmd)
     }
     else
     {
-	char* desc;
+	const char* desc;
 	char buf[256];
 
 	if(exit->keyword)
@@ -1068,7 +1068,7 @@ public:
     }
 };
 
-void do_dirt_throw(char_data* ch, char* arg, int cmd)
+void do_dirt_throw(COMMAND_ARGS)
 {
     char name[MAX_INPUT_LENGTH];
     char_data* opp;
@@ -1076,7 +1076,7 @@ void do_dirt_throw(char_data* ch, char* arg, int cmd)
     if(!can_do(ch, SKILL_DIRT_THROW, false))
 	return;
 
-    arg = get_quoted(arg, name);
+    argument = get_quoted(argument, name);
 
     if(*name && !(opp = get_char_room_vis(ch, name)))
 	send_to_char("You don't see them anywhere.\n\r", ch);
@@ -1113,7 +1113,7 @@ void do_dirt_throw(char_data* ch, char* arg, int cmd)
     WAIT_STATE(ch, 4);
 }
 
-void do_palm(char_data* ch, char* arg, int cmd)
+void do_palm(COMMAND_ARGS)
 {
     char	arg1[MAX_INPUT_LENGTH];
     char	arg2[MAX_INPUT_LENGTH];
@@ -1124,7 +1124,7 @@ void do_palm(char_data* ch, char* arg, int cmd)
     if(!can_do(ch, SKILL_SLEIGHT, false))
 	return;
 
-    argument_interpreter(arg, arg1, arg2);
+    argument_interpreter(argument, arg1, arg2);
 
     if(!*arg1)
     {
@@ -1161,7 +1161,7 @@ void do_palm(char_data* ch, char* arg, int cmd)
     WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
-void do_place(char_data* ch, char* arg, int cmd)
+void do_place(COMMAND_ARGS)
 {
     char	arg1[MAX_INPUT_LENGTH];
     char	arg2[MAX_INPUT_LENGTH];
@@ -1173,7 +1173,7 @@ void do_place(char_data* ch, char* arg, int cmd)
     if(!can_do(ch, SKILL_SLEIGHT, false))
 	return;
 
-    argument_interpreter(arg, arg1, arg2);
+    argument_interpreter(argument, arg1, arg2);
 
     if(!*arg1)
     {

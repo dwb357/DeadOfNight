@@ -2,8 +2,8 @@
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Date: 1999/11/24 21:06:25 $
+*  $Revision: 1.16.2.1 $
  */
 #ifndef __CGuild_H
 #define __CGuild_H
@@ -23,10 +23,10 @@ private:
     int		eject;
     int		entry;
     int		maxlevel;
-    sstring_t*	name;
-    sstring_t*	master;
-    sstring_t*	sponsor;
-    sstring_t*	abbrev;
+    sstring_t	name;
+    sstring_t	master;
+    sstring_t	sponsor;
+    sstring_t	abbrev;
 
 public:
     // constructor/destructor
@@ -36,6 +36,7 @@ public:
     // guild list management
     static void		Kill(void);
     static void		AddGuild(CGuild* iGuild);
+    static void		RemoveGuild(CGuild* iGuild);
     static CGuild*	FindGuild(char_data* ch);
     static CGuild*	SponsoredBy(char_data* ch);
     static CGuild*	FindGuild(const char* name);
@@ -44,10 +45,10 @@ public:
 
     // accessors
     int			Number(void)		{ return number; }
-    sstring_t*		Abbrev(void)		{ return abbrev; }
-    sstring_t*		Name(void)		{ return name; }
-    sstring_t*		Master(void)		{ return master; }
-    sstring_t*		Sponsor(void)		{ return sponsor; }
+    sstring_t		Abbrev(void)		{ return abbrev; }
+    sstring_t		Name(void)		{ return name; }
+    sstring_t		Master(void)		{ return master; }
+    sstring_t		Sponsor(void)		{ return sponsor; }
 
     // guild membership management
     int			IsMember(char_data* ch);
@@ -57,11 +58,11 @@ public:
     int			Level(char_data* ch);
 
     // execute the "clan" command
-    int			DoCommand(char_data* ch, char* argument, int cmd);
-    void		DoEnlist(char_data* ch, char* argument);
-    void		DoEject(char_data* ch, char* argument);
-    void		DoResign(char_data* ch, char* argument);
-    void		DoLevel(char_data* ch, char* argument);
+    int			DoCommand(char_data* ch, const char* argument, int cmd);
+    void		DoEnlist(char_data* ch, const char* argument);
+    void		DoEject(char_data* ch, const char* argument);
+    void		DoResign(char_data* ch, const char* argument);
+    void		DoLevel(char_data* ch, const char* argument);
     
     // MTaggedObject methods
     int			SetField(const string& iName, CTaggedFile* iFile);

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:07 $
-*  $Revision: 1.16 $
+*  $Date: 1999/11/24 21:06:33 $
+*  $Revision: 1.17.2.1 $
 */
 
 #include "config.h"
@@ -75,11 +75,9 @@ char_data* get_player_vis(char_data* ch, const char* name)
 
 
 /* Search a given list for an object, and return a pointer to that object */
-obj_data *get_obj_in_list(char *name, obj_list& list)
+obj_data *get_obj_in_list(const char *name, obj_list& list)
 {
     int j, number;
-    char tmpname[MAX_INPUT_LENGTH];
-    char *tmp;
     obj_data* obj;
 
     if (IS_UID_OBJ(name))
@@ -94,15 +92,12 @@ obj_data *get_obj_in_list(char *name, obj_list& list)
 	return NULL;	
     }
 
-    strcpy(tmpname,name);
-    tmp = tmpname;
-  
-    if (!(number = get_number(&tmp)))
+    if (!(number = get_number(&name)))
 	return(0);
   
     j = 1;
     OBJ_IN_LIST(obj, list)
-	if (isname(tmp, OBJ_NAME(obj)))
+	if (isname(name, OBJ_NAME(obj)))
 	{
 	    if (j == number) 
 		return obj;
@@ -114,24 +109,20 @@ obj_data *get_obj_in_list(char *name, obj_list& list)
 }
 
 /*search the entire world for an object, and return a pointer  */
-obj_data *get_obj(char *name)
+obj_data *get_obj(const char *name)
 {
     obj_data *i = 0;
     int j = 0, number;
-    char tmpname[MAX_INPUT_LENGTH];
-    char *tmp;
 
     if (IS_UID_OBJ(name))
 	return FindObject(atoi(name + 2));
     
-    strcpy(tmpname,name);
-    tmp = tmpname;
-    if(!(number = get_number(&tmp)))
+    if(!(number = get_number(&name)))
 	return(0);
 
     EACH_OBJECT(i)
     {
-	if (isname(tmp, OBJ_NAME(i)))
+	if (isname(name, OBJ_NAME(i)))
 	{
 	    if (++j == number)
 		break;
@@ -154,12 +145,10 @@ obj_data  *get_obj_by_room(room_data *room, char *name)
 }
 
 /* search a room for a char, and return a pointer if found..  */
-char_data *get_char_room(char *name, int room)
+char_data *get_char_room(const char *name, int room)
 {
     char_data *i;
     int j, number;
-    char tmpname[MAX_STRING_LENGTH];
-    char *tmp;
 
     if (IS_UID_CHAR(name))
     {
@@ -173,14 +162,12 @@ char_data *get_char_room(char *name, int room)
 	return NULL;
     }
     
-    strcpy(tmpname,name);
-    tmp = tmpname;
-    if(!(number = get_number(&tmp)))
+    if(!(number = get_number(&name)))
 	return(0);
   
     j = 1;
     CHAR_IN_LIST(i, real_roomp(room)->people)
-	if (isname(tmp, GET_REAL_NAME(i))) {
+	if (isname(name, GET_REAL_NAME(i))) {
 	    if (j == number)
 		return(i);
 	    j++;
@@ -191,24 +178,20 @@ char_data *get_char_room(char *name, int room)
 }
 
 /* search all over the world for a char, and return a pointer if found */
-char_data *get_char(char *name)
+char_data *get_char(const char *name)
 {
     char_data *i = 0;
     int j = 0, number;
-    char tmpname[MAX_INPUT_LENGTH];
-    char *tmp;
 
     if (IS_UID_CHAR(name))
 	return FindChar(atoi(name + 2));
     
-    strcpy(tmpname,name);
-    tmp = tmpname;
-    if(!(number = get_number(&tmp)))
+    if(!(number = get_number(&name)))
 	return(0);
   
     EACH_CHARACTER(i)
     {
-	if (isname(tmp, GET_IDENT(i)))
+	if (isname(name, GET_IDENT(i)))
 	{
 	    if (++j == number)
 		break;
@@ -246,12 +229,12 @@ room_data *get_room(char *name)
 }
 
 /* search all over the world for a char, not wizinvis */
-char_data *get_char_not_wizinvis(char *name)
+char_data *get_char_not_wizinvis(const char *name)
 {
     char_data *i = 0;
     int j = 0, number;
     char tmpname[MAX_INPUT_LENGTH];
-    char *tmp;
+    const char *tmp;
 
     if (IS_UID_CHAR(name))
     {
@@ -260,15 +243,13 @@ char_data *get_char_not_wizinvis(char *name)
 	return NULL;
     }
     
-    strcpy(tmpname,name);
-    tmp = tmpname;
-    if(!(number = get_number(&tmp)))
+    if(!(number = get_number(&name)))
 	return(0);
   
     j = 1;
     EACH_CHARACTER(i)
     {
-	if (isname(tmp, GET_IDENT(i)) && !GET_INVIS_LEV(i))
+	if (isname(name, GET_IDENT(i)) && !GET_INVIS_LEV(i))
 	{
 	    if (++j == number)
 		break;
@@ -280,12 +261,10 @@ char_data *get_char_not_wizinvis(char *name)
 }
 
 /* search a room for a char, and return a pointer if found..  */
-char_data *get_char_room_not_wizinvis(char *name, int room)
+char_data *get_char_room_not_wizinvis(const char *name, int room)
 {
     char_data *i;
     int j, number;
-    char tmpname[MAX_STRING_LENGTH];
-    char *tmp;
 
     if (IS_UID_CHAR(name))
     {
@@ -295,14 +274,12 @@ char_data *get_char_room_not_wizinvis(char *name, int room)
 	return NULL;
     }
     
-    strcpy(tmpname,name);
-    tmp = tmpname;
-    if(!(number = get_number(&tmp)))
+    if(!(number = get_number(&name)))
 	return(0);
   
     j = 1;
     CHAR_IN_LIST(i, real_roomp(room)->people)
-	if (isname(tmp, GET_REAL_NAME(i)) && !GET_INVIS_LEV(i)) {
+	if (isname(name, GET_REAL_NAME(i)) && !GET_INVIS_LEV(i)) {
 	    if (j == number)
 		return(i);
 	    j++;
@@ -377,12 +354,10 @@ char_data *get_char_by_obj(obj_data *obj, char *name)
 }
 
 /* finds an object in the equipment of ch */
-obj_data *get_obj_equip(char_data *ch, char *name)
+obj_data *get_obj_equip(char_data *ch, const char *name)
 {
     obj_data *obj;
     int i, j, number;
-    char tmpname[MAX_STRING_LENGTH];
-    char *tmp;
     
     if (IS_UID_OBJ(name))
     {
@@ -391,9 +366,7 @@ obj_data *get_obj_equip(char_data *ch, char *name)
 	return NULL;
     }
 
-    strcpy(tmpname, name);
-    tmp = tmpname;
-    if(!(number = get_number(&tmp)))
+    if(!(number = get_number(&name)))
 	return(0);
   
     for(i=1, j = 1; i < MAX_WEAR && (j <= number); i++)
@@ -408,12 +381,10 @@ obj_data *get_obj_equip(char_data *ch, char *name)
    Here follows high-level versions of some earlier routines, ie functionst
    which incorporate the actual player-data.
    *********************************************************************** */
-char_data *get_char_room_vis(char_data *ch, char *name)
+char_data *get_char_room_vis(char_data *ch, const char *name)
 {
     char_data *i;
     int j, number;
-    char tmpname[MAX_INPUT_LENGTH];
-    char *tmp;
 
     if (IS_UID_CHAR(name))
     {
@@ -426,14 +397,12 @@ char_data *get_char_room_vis(char_data *ch, char *name)
     if (!str_cmp(name, "self") || !str_cmp(name, "me"))
       return ch;
 
-    strcpy(tmpname,name);
-    tmp = tmpname;
-    if(!(number = get_number(&tmp)))
+    if(!(number = get_number(&name)))
 	return(0);
   
     j = 1;
     CHAR_IN_LIST(i, real_roomp(ch->in_room)->people)
-	if (isname(tmp, GET_IDENT(i)))
+	if (isname(name, GET_IDENT(i)))
 	    if (CAN_SEE(ch, i))	{
 		if (j == number) 
 		    return(i);
@@ -446,7 +415,7 @@ char_data *get_char_room_vis(char_data *ch, char *name)
 
 /* get a character from anywhere in the world, doesn't care much about
    being in the same room... */
-char_data *get_char_vis_world(char_data *ch, char *name, int *count)
+char_data *get_char_vis_world(char_data *ch, const char *name, int *count)
 {
     char_data *i = 0;
     int j, number;
@@ -478,7 +447,7 @@ char_data *get_char_vis_world(char_data *ch, char *name, int *count)
     return NULL;
 }
 
-char_data *get_char_vis(char_data *ch, char *name)
+char_data *get_char_vis(char_data *ch, const char *name)
 {
     char_data *i;
   
@@ -489,11 +458,9 @@ char_data *get_char_vis(char_data *ch, char *name)
     return get_char_vis_world(ch,name, NULL);
 }
 
-obj_data *get_obj_in_list_vis(char_data *ch, char *name, obj_list& list)
+obj_data *get_obj_in_list_vis(char_data *ch, const char *name, obj_list& list)
 {
     int j, number;
-    char tmpname[MAX_STRING_LENGTH];
-    char *tmp;
     obj_data* obj;
 
     if (IS_UID_OBJ(name))
@@ -508,14 +475,12 @@ obj_data *get_obj_in_list_vis(char_data *ch, char *name, obj_list& list)
 	return NULL;
     }
     
-    strcpy(tmpname,name);
-    tmp = tmpname;
-    if(!(number = get_number(&tmp)))
+    if(!(number = get_number(&name)))
 	return(0);
   
     j = 1;
     OBJ_IN_LIST(obj, list)
-	if(isname(tmp, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj))
+	if(isname(name, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj))
 	{
 	    if (j == number)
 		return obj;
@@ -526,7 +491,7 @@ obj_data *get_obj_in_list_vis(char_data *ch, char *name, obj_list& list)
     return 0;
 }
 
-obj_data *get_obj_vis_world(char_data *ch, char *name, int *count)
+obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count)
 {
     obj_data *i = 0;
     int j, number;
@@ -557,7 +522,7 @@ obj_data *get_obj_vis_world(char_data *ch, char *name, int *count)
 }
 
 /*search the entire world for an object, and return a pointer  */
-obj_data *get_obj_vis(char_data *ch, char *name)
+obj_data *get_obj_vis(char_data *ch, const char *name)
 {
     obj_data *i;
   
@@ -572,7 +537,7 @@ obj_data *get_obj_vis(char_data *ch, char *name)
     return get_obj_vis_world(ch, name, NULL);
 }
 
-obj_data *get_obj_in_equip_vis(char_data* ch, char* name)
+obj_data *get_obj_in_equip_vis(char_data* ch, const char* name)
 {
     int i, j;
     obj_data* obj;
@@ -602,12 +567,10 @@ obj_data *get_obj_in_equip_vis(char_data* ch, char* name)
     return NULL;
 }
 
-obj_data *get_obj_vis_accessible(char_data *ch, char *name)
+obj_data *get_obj_vis_accessible(char_data *ch, const char *name)
 {
     obj_data* obj;
     int j, number;
-    char tmpname[MAX_INPUT_LENGTH];
-    char *tmp;
     room_data* rp = real_roomp(ch->in_room);
 
     if (IS_UID_OBJ(name))
@@ -628,15 +591,13 @@ obj_data *get_obj_vis_accessible(char_data *ch, char *name)
 	return NULL;
     }
     
-    strcpy(tmpname,name);
-    tmp = tmpname;
-    if(!(number = get_number(&tmp)))
+    if(!(number = get_number(&name)))
 	return(0);
   
     /* scan items carried */
     j = 1;
     OBJ_IN_LIST(obj, ch->carrying)
-	if (isname(tmp, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj))
+	if (isname(name, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj))
 	{
 	    if (j == number)
 		return obj;
@@ -646,7 +607,7 @@ obj_data *get_obj_vis_accessible(char_data *ch, char *name)
     END;
 
     OBJ_IN_LIST(obj, rp->contents)
-	if (isname(tmp, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj))
+	if (isname(name, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj))
 	{
 	    if (j == number)
 		return obj;
@@ -675,7 +636,7 @@ obj_data *get_obj_vis_accessible(char_data *ch, char *name)
 /* The routine returns a pointer to the next word in *arg (just like the  */
 /* one_argument routine).                                                 */
 
-int generic_find(char *arg, int bitvector, char_data *ch,
+int generic_find(const char *arg, int bitvector, char_data *ch,
 		 char_data **tar_ch, obj_data **tar_obj)
 {
     static const char *ignore[] = {
@@ -756,7 +717,7 @@ int generic_find(char *arg, int bitvector, char_data *ch,
     return(0);
 }
 
-int find_exit(char_data* ch, char* arg)
+int find_exit(char_data* ch, const char* arg)
 {
     room_data* rp = real_roomp(ch->in_room);
     room_direction_data* exit;

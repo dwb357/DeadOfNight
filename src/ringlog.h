@@ -2,8 +2,8 @@
  * Copr 1994-5 David W. Berry, All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1995/10/08 06:10:00 $
-*  $Revision: 1.3 $
+*  $Date: 1999/11/24 21:06:36 $
+*  $Revision: 1.4.2.1 $
  */
 #ifndef __RINGLOG__
 #define __RINGLOG__

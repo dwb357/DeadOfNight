@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:05 $
-*  $Revision: 1.46 $
+*  $Date: 1999/11/24 21:06:31 $
+*  $Revision: 1.47.2.1 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -146,15 +146,18 @@ template <class T> struct index_entry
     long pos;		/* file position of this field              */
     int number;		/* number of existing units of this mob/obj */
     int limit;		/* maximum to load */
-    sstring_t *name;
+    sstring_t name;
     T proto;
 
     index_entry(void) {
 	pos = 0;
 	number = 0;
 	limit = 0;
-	name = 0;
 	proto = 0;
+    }
+    ~index_entry(void) {
+	if(proto)
+	    delete proto;
     }
 };
 
@@ -230,8 +233,6 @@ typedef void (*room_iterate_func)(int index, room_data* rd, void* c_data);
 void room_iterate(room_iterate_func func, void *cdata);
 int same_zone(char_data* ch, char_data* vict);
 int room_of_object(obj_data* obj);
-void free_dir(room_direction_data *dir);
-void free_extra_descr(extra_descr_data *extra);
 
 int getFreeAffSlot(obj_data* obj);
 
@@ -367,7 +368,7 @@ int index_table<T>::generate(FILE *fl, const char* type)
 	    {
 		(*this)[virt].pos = ftell(fl);
 		(*this)[virt].limit = -1;
-		(*this)[virt].name = ss_fread(fl);
+		(*this)[virt].name.fread(fl);
 	    }
 	}
     }
@@ -384,14 +385,6 @@ int index_table<T>::generate(FILE *fl, const char* type)
 template <class T>
 void index_table<T>::kill(void)
 {
-    for(iterator it = begin() ; it != end() ; ++it)
-    {
-	if((*it).name)
-	    ss_free((*it).name);
-	if((*it).proto)
-	    (*it).proto->kill();
-    }
-
     erase(begin(), end());
 }
 
@@ -419,7 +412,7 @@ dword index_table<T>::lookup(const char* name)
     iterator	it;
 
     for(it = begin() ; it != end() ; ++it)
-	if((*it).name && isname(name, ss_data((*it).name)))
+	if((*it).name && isname(name, (*it).name))
 	   return it - begin();
 
     return -1;

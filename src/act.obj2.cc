@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/11 22:28:03 $
-*  $Revision: 1.47 $
+*  $Date: 1999/11/24 21:06:27 $
+*  $Revision: 1.48.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -67,13 +67,12 @@ void weight_change_object(obj_data *obj, int weight)
 
 void name_from_drinkcon(obj_data *obj)
 {
-    char*	name = OBJ_NAME(obj);
+    const char*	name = OBJ_NAME(obj);
     char*	ptr;
     
     if((ptr = strstr(name, drinknames[obj->value[2]])) != NULL)
     {
 	char		buf[256];
-	sstring_t*	temp;
 	
 	strncpy(buf, name, ptr - name);
 	buf[ptr - name] = 0;
@@ -84,9 +83,7 @@ void name_from_drinkcon(obj_data *obj)
 
 	strcat(buf, ptr);
 	
-	temp = ss_make(buf);
-	ss_free(obj->name);
-	obj->name = temp;
+	obj->name = buf;
     }
 }
 
@@ -96,14 +93,13 @@ void name_to_drinkcon(obj_data *obj)
 {
     char buf[256];
   
-    sprintf(buf, "%s %s", drinknames[obj->value[2]], OBJ_NAME(obj));
-    ss_free(obj->name);
-    obj->name = ss_make(buf);
+    snprintf(buf, sizeof(buf), "%s %s", drinknames[obj->value[2]], OBJ_NAME(obj));
+    obj->name = buf;
 }
 
 
 
-void do_drink(char_data *ch, char *argument, int cmd)
+void do_drink(COMMAND_ARGS)
 {
   char buf[MAX_INPUT_LENGTH];
   obj_data *temp;
@@ -216,7 +212,7 @@ void do_drink(char_data *ch, char *argument, int cmd)
 
 
 
-void do_eat(char_data *ch, char *argument, int cmd)
+void do_eat(COMMAND_ARGS)
 {
     int j;
     obj_data *temp;
@@ -281,7 +277,7 @@ void do_eat(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_pour(char_data *ch, char *argument, int cmd)
+void do_pour(COMMAND_ARGS)
 {
     char arg1[MAX_INPUT_LENGTH];
     char arg2[MAX_INPUT_LENGTH];
@@ -391,14 +387,14 @@ void do_pour(char_data *ch, char *argument, int cmd)
     return;
 }
 
-void do_sip(char_data *ch, char *argument, int cmd)
+void do_sip(COMMAND_ARGS)
 {
-  char arg[MAX_STRING_LENGTH];
+  char targ[MAX_STRING_LENGTH];
   obj_data *temp;
   
-  one_argument(argument,arg);
+  one_argument(argument,targ);
   
-  if(!(temp = get_obj_in_list_vis(ch,arg,ch->carrying)))
+  if(!(temp = get_obj_in_list_vis(ch,targ,ch->carrying)))
     {
       act("You can't find it!",FALSE,ch,0,0,TO_CHAR);
       return;
@@ -473,14 +469,14 @@ void do_sip(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_taste(char_data *ch, char *argument, int cmd)
+void do_taste(COMMAND_ARGS)
 {
-    char arg[MAX_INPUT_LENGTH];
+    char targ[MAX_INPUT_LENGTH];
     obj_data *temp;
   
-    one_argument(argument,arg);
+    one_argument(argument,targ);
   
-    if(!(temp = get_obj_in_list_vis(ch,arg,ch->carrying)))
+    if(!(temp = get_obj_in_list_vis(ch,targ,ch->carrying)))
     {
 	act("You can't find it!",FALSE,ch,0,0,TO_CHAR);
 	return;
@@ -909,7 +905,7 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
 }
 
 
-void do_wear(char_data *ch, char *argument, int cmd) 
+void do_wear(COMMAND_ARGS)
 {
     char arg1[MAX_INPUT_LENGTH];
     char arg2[MAX_INPUT_LENGTH];
@@ -1010,15 +1006,14 @@ void do_wear(char_data *ch, char *argument, int cmd)
 	if (CAN_WEAR(obj_object,ITEM_WEAR_EYE)) keyword = WEAR_EYES;
 	if (CAN_WEAR(obj_object,ITEM_WEAR_HOVER)) keyword = WEAR_HOVER;
 	  
-	sprintf(buf,"%s :", OBJ_SHORT(obj_object));
-	send_to_char(buf,ch);
+	print_ch(ch,"%s :", OBJ_SHORT(obj_object));
 	wear(ch, obj_object, keyword);
     }
     WAIT_STATE(ch, 12);
 }
 
 
-void do_wield(char_data *ch, char *argument, int cmd) 
+void do_wield(COMMAND_ARGS)
 {
     char arg1[MAX_INPUT_LENGTH];
     obj_data *obj_object = 0;
@@ -1034,7 +1029,7 @@ void do_wield(char_data *ch, char *argument, int cmd)
     WAIT_STATE(ch, 12);
 }
 
-void do_quick_draw(char_data* ch, char* argument, int cmd)
+void do_quick_draw(COMMAND_ARGS)
 {
     char arg1[MAX_INPUT_LENGTH];
     obj_data* obj;
@@ -1074,7 +1069,7 @@ void do_quick_draw(char_data* ch, char* argument, int cmd)
     }
 }
     
-void do_grab(char_data *ch, char *argument, int cmd)
+void do_grab(COMMAND_ARGS)
 {
     char arg1[MAX_INPUT_LENGTH];
     obj_data *obj_object;
@@ -1093,7 +1088,7 @@ void do_grab(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_remove(char_data *ch, char *argument, int cmd)
+void do_remove(COMMAND_ARGS)
 {
   char arg1[MAX_INPUT_LENGTH],*T,*P;
   int j;
@@ -1204,7 +1199,7 @@ int wear_object(char_data* ch, obj_data* obj, int pos)
     return 1;
 }
 
-void do_empty(char_data *ch, char *argument, int cmd)
+void do_empty(COMMAND_ARGS)
 {
     char	buf[MAX_INPUT_LENGTH];
     obj_data*	container;

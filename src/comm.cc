@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/23 23:14:19 $
-*  $Revision: 1.45 $
+*  $Date: 1999/11/24 21:06:29 $
+*  $Revision: 1.46.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -370,7 +370,7 @@ char* inet_ntoa(in_addr addr)
 {
     static char buf[64];
     
-    sprintf(buf,"%d.%d.%d.%d",
+    snprintf(buf,sizeof(buf),"%d.%d.%d.%d",
 	    addr.S_un.S_un_b.s_b1,
 	    addr.S_un.S_un_b.s_b2,
 	    addr.S_un.S_un_b.s_b3,
@@ -545,7 +545,7 @@ int process_input(descriptor_data *t)
 	    }
 	    if (flag)
 	    {
-		sprintf(buffer,
+		snprintf(buffer, sizeof(buffer),
 			"Line too long. Truncated to:\n\r%s\n\r", tmp);
 		if (write_to_descriptor(t->descriptor, buffer) < 0)
 		    return(-1);
@@ -641,7 +641,7 @@ void close_socket(descriptor_data *d)
 	}
 	else
 	{
-	    sprintf(buf, "Losing player: %s",
+	    snprintf(buf, sizeof(buf), "Losing player: %s",
 		    d->character->name ?
 		    GET_REAL_NAME(d->character) : "unnamed");
 	    slog(buf);
@@ -827,11 +827,11 @@ void send_to_room_except_two(const char *messg, int room,
 
 /* higher-level communication */
 void expand_act(char_data* to, const char* str, char* buf,
-		char_data* ch, obj_data* obj, void* vict_obj)
+		char_data* ch, obj_data* obj, const void* vict_obj)
 {
     const char* strp;
     char* point;
-    char* i;
+    const char* i;
     char_data* vict = (char_data*) vict_obj;
     obj_data* obj2 = (obj_data*) vict_obj;
     
@@ -914,7 +914,7 @@ void expand_act(char_data* to, const char* str, char* buf,
 }
 
 void act_to_char(char_data* to, const char* str, int hide_invisible,
-		 char_data* ch, obj_data* obj, void* vict_obj)
+		 char_data* ch, obj_data* obj, const void* vict_obj)
 {
     char buf[256];
 
@@ -931,7 +931,7 @@ void act_to_char(char_data* to, const char* str, int hide_invisible,
 }
 
 void act(const char *str, int hide_invisible, char_data *ch,
-	 obj_data *obj, void *vict_obj, int type)
+	 obj_data *obj, const void *vict_obj, int type)
 {
     room_data* rp = 0;
     char_data* to;
@@ -1408,9 +1408,4 @@ descriptor_data::descriptor_data(bool stack)
 
 descriptor_data::~descriptor_data(void)
 {
-    if(hostname)
-    {
-	ss_free(hostname);
-	hostname = 0;
-    }
 }

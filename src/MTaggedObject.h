@@ -2,8 +2,8 @@
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Date: 1999/11/24 21:06:26 $
+*  $Revision: 1.6.2.1 $
  */
 
 #ifndef __MTaggedObject_H

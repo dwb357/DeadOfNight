@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/08/23 22:28:25 $
-*  $Revision: 1.5 $
+*  $Date: 1999/11/24 21:06:37 $
+*  $Revision: 1.6.2.1 $
 */
 #include "config.h"
 
@@ -111,7 +111,7 @@ int can_do(struct char_data *ch, int skill, bool quiet)
     return(TRUE);
 }
 
-struct char_data *set_target(struct char_data *ch, char *arg, int skill)
+struct char_data *set_target(struct char_data *ch, const char *arg, int skill)
 {
   struct char_data *victim;
   struct obj_data *obj;

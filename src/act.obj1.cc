@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:02 $
-*  $Revision: 1.30 $
+*  $Date: 1999/11/24 21:06:27 $
+*  $Revision: 1.31.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -184,7 +184,7 @@ bool get_object(char_data* ch,
     return get(ch, obj, sub_object, hide_from_others);
 }
 
-void do_get(char_data *ch, char *argument, int cmd)
+void do_get(COMMAND_ARGS)
 {
     char arg1[MAX_STRING_LENGTH];
     char arg2[MAX_STRING_LENGTH];
@@ -428,20 +428,20 @@ void do_get(char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_donate(char_data *ch, char *argument, int cmd) 
+void do_donate(COMMAND_ARGS)
 {
-    char arg[MAX_INPUT_LENGTH];
+    char buf[MAX_INPUT_LENGTH];
     obj_data *object;
     int room;
   
-    only_argument(argument, arg);
+    only_argument(argument, buf);
 
-    if (!*arg) {
+    if (!*buf) {
 	send_to_char("What do you wish to donate?\n\r", ch);
 	return;
     }
   
-    if (!(object=get_obj_in_list_vis(ch, arg, ch->carrying))) {
+    if (!(object=get_obj_in_list_vis(ch, buf, ch->carrying))) {
 	send_to_char("You can't donate what you don't have.\n\r", ch);
 	return;
     }
@@ -500,21 +500,21 @@ bool drop_object(char_data* ch, obj_data* obj, bool hide_from_others)
     return true;
 }
 
-void do_drop(char_data *ch, char *argument, int cmd) 
+void do_drop(COMMAND_ARGS)
 {
-    char arg[MAX_INPUT_LENGTH];
+    char targ[MAX_INPUT_LENGTH];
     int amount;
     obj_data *tmp;
     obj_data *next_obj;
     bool test = FALSE;
     char newarg[MAX_INPUT_LENGTH];
-    int num, p;
+    int num, p = 0;
   
-    argument = one_argument(argument, arg);
+    argument = one_argument(argument, targ);
     argument = one_argument(argument, newarg);
 
     if(!str_cmp("coins", newarg) || !str_cmp("coin", newarg)) {
-	amount = atoi(arg);
+	amount = atoi(targ);
     
 	if(amount<0)  	{
 	    send_to_char("Sorry, you can't do that!\n\r",ch);
@@ -535,8 +535,8 @@ void do_drop(char_data *ch, char *argument, int cmd)
 	return;
     }
   
-    if (*arg) {
-	if (!str_cmp(arg,"all")) {
+    if (*targ) {
+	if (!str_cmp(targ,"all")) {
 	    if (ch->carrying.empty()) {
 		send_to_char("You do not seem to have anything.\n\r", ch);
 	    } else {
@@ -549,18 +549,18 @@ void do_drop(char_data *ch, char *argument, int cmd)
 	    }
 	} else {
 	    /* &&&&&& */
-	    if (getall(arg,newarg)) {
+	    if (getall(targ, newarg)) {
 		num = -1;
-		strcpy(arg,newarg);
-	    } else if ((p = getabunch(arg,newarg)) != 0) {
+		strcpy(targ, newarg);
+	    } else if ((p = getabunch(argument,newarg)) != 0) {
 		num = p;                     
-		strcpy(arg,newarg);
+		strcpy(targ,newarg);
 	    } else {
 		num = 1;  
 	    }
       
 	    while (num != 0) {
-		tmp = get_obj_in_list_vis(ch, arg, ch->carrying);
+		tmp = get_obj_in_list_vis(ch, targ, ch->carrying);
 		if (tmp) {
 		    if(!drop_object(ch, tmp, false))
 			num = 0;
@@ -629,7 +629,7 @@ bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide)
     return true;
 }
 
-void do_put(char_data *ch, char *argument, int cmd)
+void do_put(COMMAND_ARGS)
 {
     char arg1[MAX_INPUT_LENGTH];
     char arg2[MAX_INPUT_LENGTH];
@@ -741,7 +741,7 @@ void throw_weapon(obj_data *o, int dir, char_data *targ,
     range_hit(ch, targ, o, dir, range);
 }
 
-void do_load(char_data *ch, char *argument, int cmd)
+void do_load(COMMAND_ARGS)
 {
    obj_data *fw, *ms;
    char arg1[MAX_INPUT_LENGTH], arg2[MAX_INPUT_LENGTH];
@@ -862,10 +862,10 @@ bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide)
     return true;
 }
 
-void do_give(char_data *ch, char *argument, int cmd)
+void do_give(COMMAND_ARGS)
 {
     char obj_name[MAX_INPUT_LENGTH], vict_name[MAX_INPUT_LENGTH];
-    char arg[MAX_INPUT_LENGTH], newarg[MAX_STRING_LENGTH];
+    char targ[MAX_INPUT_LENGTH], newarg[MAX_STRING_LENGTH];
     int amount, num, p;
     char_data *vict;
     obj_data *obj;
@@ -876,8 +876,8 @@ void do_give(char_data *ch, char *argument, int cmd)
         if(newstrlen(obj_name) >= 10)
           obj_name[10] = '\0';
 	amount = atoi(obj_name);
-	argument=one_argument(argument, arg);
-	if (str_cmp("coins",arg) && str_cmp("coin",arg))
+	argument=one_argument(argument, targ);
+	if (str_cmp("coins",targ) && str_cmp("coin",targ))
 	{
 	    send_to_char("Sorry, you can't do that (yet)...\n\r",ch);
 	    return;

@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1996/02/07 14:41:57 $
-*  $Revision: 1.5 $
+*  $Date: 1999/11/24 21:06:36 $
+*  $Revision: 1.6.2.1 $
 */
 
 int mana_gain(struct char_data* ch);

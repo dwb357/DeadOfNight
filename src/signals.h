@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:47 $
-*  $Revision: 1.4 $
+*  $Date: 1999/11/24 21:06:36 $
+*  $Revision: 1.5.2.1 $
 */
 
 typedef void Sigfunc(int);

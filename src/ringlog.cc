@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/06/22 18:06:50 $
-*  $Revision: 1.13 $
+*  $Date: 1999/11/24 21:06:36 $
+*  $Revision: 1.14.2.1 $
 */
 
 #include "config.h"

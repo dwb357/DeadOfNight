@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/07 06:57:20 $
-*  $Revision: 1.28 $
+*  $Date: 1999/11/24 21:06:36 $
+*  $Revision: 1.29.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -150,7 +150,7 @@ void shopping_buy( char *arg, char_data *ch,
     only_argument(arg, argm);
     if(!(*argm))
     {
-	sprintf(buf, "%s what do you want to buy??", GET_REAL_NAME(ch));
+	snprintf(buf, sizeof(buf),  "%s what do you want to buy??", GET_REAL_NAME(ch));
 	do_tell(keeper,buf,19);
 	return;
     };
@@ -161,7 +161,7 @@ void shopping_buy( char *arg, char_data *ch,
   
     if(!(temp1 = get_obj_in_list_vis(ch,argm,keeper->carrying)))
     {
-	sprintf(buf, the_shop->no_such_item1, GET_REAL_NAME(ch));
+	snprintf(buf, sizeof(buf),  the_shop->no_such_item1, GET_REAL_NAME(ch));
 	do_tell(keeper,buf,19);
 	return;
     }
@@ -179,7 +179,7 @@ void shopping_buy( char *arg, char_data *ch,
 	
 	if(!it)
 	{
-	    sprintf(buf, "I seem to have run out of those!\n\r");
+	    snprintf(buf, sizeof(buf),  "I seem to have run out of those!\n\r");
 	    do_tell(keeper, buf, 19);
 	    break;
 	}
@@ -207,7 +207,7 @@ void shopping_buy( char *arg, char_data *ch,
 	   (total + (int) (it->cost * the_shop->profit_buy))
 	   && GET_TRUST(ch) < TRUST_DEMIGOD)
 	{
-	    sprintf(buf,
+	    snprintf(buf, sizeof(buf), 
 		    the_shop->missing_cash2,
 		    GET_REAL_NAME(ch));
 	    do_tell(keeper,buf,19);
@@ -250,7 +250,7 @@ void shopping_buy( char *arg, char_data *ch,
     
     if(total)
     {
-	sprintf(buf, the_shop->message_buy, GET_REAL_NAME(ch), total);
+	snprintf(buf, sizeof(buf),  the_shop->message_buy, GET_REAL_NAME(ch), total);
 	do_tell(keeper,buf,19);
     }
 
@@ -272,14 +272,14 @@ void shopping_sell( char *arg, char_data *ch,
   only_argument(arg, argm);
   
   if(!(*argm))	{
-    sprintf(buf, "%s What do you want to sell??"
+      snprintf(buf, sizeof(buf),  "%s What do you want to sell??"
 	    ,GET_REAL_NAME(ch));
     do_tell(keeper,buf,19);
     return;
   }
   
   if (!( temp1 = get_obj_in_list_vis(ch,argm,ch->carrying))) {
-    sprintf(buf, shop->no_such_item2,GET_REAL_NAME(ch));
+      snprintf(buf, sizeof(buf),  shop->no_such_item2,GET_REAL_NAME(ch));
     do_tell(keeper,buf,19);
     return;
   }
@@ -291,7 +291,7 @@ void shopping_sell( char *arg, char_data *ch,
   }
 
   if (!(trade_with(temp1,shop_nr))||(temp1->cost<1)) {
-    sprintf(buf,shop->do_not_buy,
+      snprintf(buf, sizeof(buf), shop->do_not_buy,
 	    GET_REAL_NAME(ch));
     do_tell(keeper,buf,19);
     return;
@@ -299,7 +299,7 @@ void shopping_sell( char *arg, char_data *ch,
   
   if (GET_GOLD(keeper)<(int) (temp1->cost*
 			      shop->profit_sell)) {
-    sprintf(buf,shop->missing_cash1
+      snprintf(buf, sizeof(buf), shop->missing_cash1
 	    ,GET_REAL_NAME(ch));
     do_tell(keeper,buf,19);
     return;
@@ -335,7 +335,7 @@ void shopping_sell( char *arg, char_data *ch,
   
   act("$n sells $p.", FALSE, ch, temp1, 0, TO_ROOM);
   
-  sprintf(buf,shop->message_sell,
+  snprintf(buf, sizeof(buf), shop->message_sell,
 	  GET_REAL_NAME(ch),(int) (temp1->cost*
 			      shop->profit_sell));
   
@@ -345,7 +345,7 @@ void shopping_sell( char *arg, char_data *ch,
   
   if (GET_GOLD(keeper)<(int) (temp1->cost*
 			      shop->profit_sell)) {
-    sprintf(buf,shop->missing_cash1
+      snprintf(buf, sizeof(buf), shop->missing_cash1
 	    ,GET_REAL_NAME(ch));
     do_tell(keeper,buf,19);
     return;
@@ -383,7 +383,7 @@ void shopping_value( char *arg, char_data *ch,
   
     if(!(*argm))
     {
-	sprintf(buf,"%s What do you want me to valuate??",
+	snprintf(buf, sizeof(buf), "%s What do you want me to valuate??",
 		GET_REAL_NAME(ch));
 	do_tell(keeper,buf,19);
 	return;
@@ -391,7 +391,7 @@ void shopping_value( char *arg, char_data *ch,
   
     if(!( temp1 = get_obj_in_list_vis(ch,argm,ch->carrying)))
     {
-	sprintf(buf,shop->no_such_item2,
+	snprintf(buf, sizeof(buf), shop->no_such_item2,
 		GET_REAL_NAME(ch));
 	do_tell(keeper,buf,19);
 	return;
@@ -399,12 +399,12 @@ void shopping_value( char *arg, char_data *ch,
   
     if(!(trade_with(temp1,shop_nr)))
     {
-	sprintf(buf, shop->do_not_buy, GET_REAL_NAME(ch));
+	snprintf(buf, sizeof(buf),  shop->do_not_buy, GET_REAL_NAME(ch));
 	do_tell(keeper,buf,19);
 	return;
     }
   
-    sprintf(buf,"%s I'll give you %d gold coins for that!",
+    snprintf(buf, sizeof(buf), "%s I'll give you %d gold coins for that!",
 	    GET_REAL_NAME(ch),(int) (temp1->cost * shop->profit_sell));
     do_tell(keeper,buf,19);
 }
@@ -460,13 +460,13 @@ void shopping_kill( char *arg, char_data *ch,
   switch(shop_index[shop_nr].temper2)
     {
     case 0:
-      sprintf(buf,"%s Don't ever try that again!",
+	snprintf(buf, sizeof(buf), "%s Don't ever try that again!",
 	      GET_REAL_NAME(ch));
       do_tell(keeper,buf,19);
       return;
       
     case 1:
-      sprintf(buf,"%s Scram - midget!",
+	snprintf(buf, sizeof(buf), "%s Scram - midget!",
 	      GET_REAL_NAME(ch));
       do_tell(keeper,buf,19);
       return;
@@ -669,14 +669,14 @@ void show_bought(char_data* who, obj_data* what,
 
     if(howmany == 1)
     {
-	sprintf(buf, "$n %ss $p.", how);
+	snprintf(buf, sizeof(buf),  "$n %ss $p.", how);
 	act(buf, FALSE, who, what, NULL, TO_ROOM);
-	sprintf(buf, "You %s $p.", how);
+	snprintf(buf, sizeof(buf),  "You %s $p.", how);
 	act(buf, FALSE, who, what, NULL, TO_CHAR);
     }
     else if(howmany > 1)
     {
-	sprintf(buf, "$n %ss $p (%d).", how, howmany);
+	snprintf(buf, sizeof(buf),  "$n %ss $p (%d).", how, howmany);
 	act(buf, FALSE, who, what, NULL, TO_ROOM);
 	sprintf(buf, "You %s $p (%d).", how, howmany);
 	act(buf, FALSE, who, what, NULL, TO_CHAR);

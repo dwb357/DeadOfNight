@@ -3,8 +3,8 @@
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:01 $
-*  $Revision: 1.16 $
+*  $Date: 1999/11/24 21:06:27 $
+*  $Revision: 1.17.2.1 $
 */
 
 #include "config.h"
@@ -175,7 +175,7 @@ void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t)
 	    if (real_roomp(v->in_room)->name)
 		print_log("%s killed by a trap at %s",
 			  GET_NAME(v),
-			  real_roomp(v->in_room)->name);
+			  real_roomp(v->in_room)->name.data());
 	}
 
 	die(v);
@@ -225,14 +225,14 @@ void TrapDam(char_data *v, int damtype, int amnt, obj_data *t)
     if ((damtype != TRAP_DAM_TELEPORT)   &&
 	(damtype != TRAP_DAM_SLEEP)) {
 	if (amnt > 0) {
-	    sprintf(buf, "$n is %s by $p!", desc);
+	    snprintf(buf, sizeof(buf), "$n is %s by $p!", desc);
 	    act(buf,TRUE,v,t,0,TO_ROOM);
-	    sprintf(buf, "You are %s by $p!", desc);
+	    snprintf(buf, sizeof(buf), "You are %s by $p!", desc);
 	    act(buf,TRUE,v,t,0,TO_CHAR);
 	} else {
-	    sprintf(buf, "$n is almost %s by $p!", desc);
+	    snprintf(buf, sizeof(buf), "$n is almost %s by $p!", desc);
 	    act(buf,TRUE,v,t,0,TO_ROOM);
-	    sprintf(buf, "You are almost %s by $p!", desc);
+	    snprintf(buf, sizeof(buf), "You are almost %s by $p!", desc);
 	    act(buf,TRUE,v,t,0,TO_CHAR);
 	}
     }

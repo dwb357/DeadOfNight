@@ -7,8 +7,8 @@
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1997/12/10 00:45:32 $						  *
-*  $Revision: 1.8 $							  *
+*  $Date: 1999/11/24 21:06:42 $						  *
+*  $Revision: 1.9.2.2 $							  *
 \************************************************************************/
 
 #include "config.h"
@@ -182,19 +182,19 @@ void do_whod (struct char_data *ch, char *arg, int cmd)
       }
     } else {
       if (IS_SET(whod_mode,1<<bit)) {
-        sprintf(buf,"%s will not be shown on WHOD.\n\r",modes[bit]);
+	  snprintf(buf, sizeof(buf), "%s will not be shown on WHOD.\n\r",modes[bit]);
 	*buf = toupper(*buf);
         send_to_char(buf,ch);
-	sprintf (buf, "%s removed from WHOD by %s.", modes [bit],GET_NAME(ch));
+	snprintf(buf, sizeof(buf),  "%s removed from WHOD by %s.", modes [bit],GET_NAME(ch));
 	*buf = toupper(*buf);
         LOG(buf);
         REMOVE_BIT(whod_mode,1<<bit);
         return;
       } else {
-        sprintf(buf,"%s will now be shown on WHOD.\n\r",modes[bit]);
+	  snprintf(buf, sizeof(buf), "%s will now be shown on WHOD.\n\r",modes[bit]);
 	*buf = toupper(*buf);
         send_to_char(buf, ch);
-	sprintf(buf,"%s added to WHOD by %s.",modes[bit],GET_NAME(ch));
+	snprintf(buf, sizeof(buf), "%s added to WHOD by %s.",modes[bit],GET_NAME(ch));
 	*buf = toupper(*buf);
         LOG(buf);
         SET_BIT(whod_mode,1<<bit);
@@ -326,7 +326,7 @@ void whod_loop(void)
 			(hostlong & 0x000000ff) >>0);
 	    }
 
-	    sprintf(buf,"\n\r***  Active players on %s:\n\r\n\r",MUDNAME);
+	    snprintf(buf, sizeof(buf), "\n\r***  Active players on %s:\n\r\n\r",MUDNAME);
 
 	    EACH_CHARACTER(ch)
 	    {
@@ -357,7 +357,8 @@ void whod_loop(void)
 				  {
 				    if(IS_SET(1<<i,plyr_class))
 				    {
-				      sprintf(tmpbuf,"%c",clss[i]);
+				      snprintf(tmpbuf,sizeof(tmpbuf),
+					       "%c",clss[i]);
 				      strcat(tmp,tmpbuf);
 				    }
 				  }
@@ -369,7 +370,8 @@ void whod_loop(void)
 				}
 				if (IS_SET(SHOW_LEVEL,whod_mode))
 				{
-				  sprintf(tmpbuf,"%2d",GET_MAX_LEVEL(ch));
+				  snprintf(tmpbuf,sizeof(tmpbuf),
+					   "%2d",GET_MAX_LEVEL(ch));
 				  strcat(tmp,tmpbuf);
 				}
 			    }
@@ -384,7 +386,7 @@ void whod_loop(void)
 
 			if(IS_SET(SHOW_NAME,whod_mode))
 			{
-			  sprintf(tmp,"%-16s",GET_REAL_NAME(ch));
+			  snprintf(tmp,sizeof(tmp),"%-16s",GET_REAL_NAME(ch));
 			  strcat(buf,tmp);
 			}
 			
@@ -399,12 +401,14 @@ void whod_loop(void)
 			{
 			  if (ch->desc)
 			    if (ch->desc->hostname) {
-			      sprintf(tmp," [%s]",ss_data(ch->desc->hostname));
+			      snprintf(tmp,sizeof(tmp),
+				       " [%s]",ch->desc->hostname.data());
 			    }
 			    else
-			      sprintf(tmp," [ ** Unknown ** ]");
+			      snprintf(tmp,sizeof(tmp),
+				       " [ ** Unknown ** ]");
 			  else
-			    sprintf(tmp," [ ** Unknown ** ]");
+			    snprintf(tmp,sizeof(tmp)," [ ** Unknown ** ]");
 			  strcat(buf,tmp);
 			}
 	      
@@ -419,7 +423,8 @@ void whod_loop(void)
 		}
 	    }
 	    END;
-	    sprintf(tmp,"\n\rPlayers : %d     Gods : %d\n\r\n\r",players,gods);
+	    snprintf(tmp,sizeof(tmp),
+		     "\n\rPlayers : %d     Gods : %d\n\r\n\r",players,gods);
 	    strcat(buf, tmp);
 	
 	    WRITE(newdesc,buf);

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/06 21:59:47 $
-*  $Revision: 1.86 $
+*  $Date: 1999/11/24 21:06:33 $
+*  $Revision: 1.87.2.1 $
 */
 
 #include "config.h"
@@ -200,7 +200,7 @@ void command_interpreter(char_data *ch, char *argument, int expand)
     
     ring_log(0, "%s: %s\n", GET_NAME(ch), argument);
     
-    sprintf(died, "actor: %s: died in action: %s\n",
+    snprintf(died, sizeof(died), "actor: %s: died in action: %s\n",
 	    GET_NAME(ch), input);
     
     BEGIN_ACTOR(ch)
@@ -311,7 +311,7 @@ void command_interpreter(char_data *ch, char *argument, int expand)
     END_ACTOR;
 }
 
-void argument_interpreter(char *argument,char *first_arg,char *second_arg )
+void argument_interpreter(const char *argument,char *first_arg,char *second_arg )
 {
     char* arg;
     
@@ -465,11 +465,8 @@ void set_connected(descriptor_data* d, int state)
     case CON_NAME:
 	if(d->character)
 	{
-	    if(d->character->password)
-	    {
-		ss_free(d->character->password);
-		d->character->password = 0;
-	    }
+	    if(d->character->password.length())
+		d->character->password = "";
 
 	    delete d->character;
 	    d->character = 0;
@@ -542,11 +539,9 @@ void nanny_name(descriptor_data* d, const char* arg)
 		set_connected(d, CON_NAME);
 		return;
 	    }
-	    ss_free(d->character->name);
-	    ss_free(d->character->short_descr);
 	    name[0] = toupper(name[0]);
-	    d->character->name = ss_make(name);
-	    d->character->short_descr = ss_share(d->character->name);
+	    d->character->name = name;
+	    d->character->short_descr = d->character->name;
 	}
 	    
 	set_connected(d, CON_PASSWORD);
@@ -567,12 +562,11 @@ void nanny_password(descriptor_data* d, const char* arg)
 	}
 	else
 	{
-	    d->character->password = ss_make(arg);
+	    d->character->password = arg;
 	    set_connected(d, CON_CONFIRM);
 	}
     }
-    else if(strcmp(ss_data(d->character->password),
-		   crypt(arg, ss_data(d->character->password))))
+    else if(strcmp(d->character->password, crypt(arg, d->character->password)))
     {				// password mismatch
 	set_connected(d, CON_NAME);
     }
@@ -605,7 +599,7 @@ void nanny_imotd(descriptor_data* d, const char* arg)
 
 void nanny_confirm(descriptor_data* d, const char* arg)
 {
-    if(strcmp(ss_data(d->character->password), arg))
+    if(strcmp(d->character->password, arg))
 	set_connected(d, CON_NAME);
     else
 	set_connected(d, CON_AUTH);
@@ -625,16 +619,18 @@ void request_auth(descriptor_data* d)
 {
     char	buf[256];
 
-    sprintf(buf, "You have %d chances remaining\n\r", d->auth_state);
+    snprintf(buf, sizeof(buf), 
+	     "You have %d chances remaining\n\r", d->auth_state);
     SEND_TO_Q(buf, d);
 
-    sprintf(buf, "[%s awaits authorization]\n\r", GET_NAME(d->character));
+    snprintf(buf, sizeof(buf), 
+	     "[%s awaits authorization]\n\r", GET_NAME(d->character));
     WriteToImmort(buf, 0);
 }
 
 int check_reconnect(descriptor_data* d)
 {
-    char*	conn = GET_REAL_NAME(d->character);
+    const char*	conn = GET_REAL_NAME(d->character);
     char*	name;
     char_data*	ch = 0;
     char_data*	found = 0;
@@ -696,8 +692,9 @@ void reconnect(descriptor_data* d, char_data* ch)
 	"$n has reconnected.",
 	TRUE, ch, 0, 0, TO_ROOM);
 
-    sprintf(buf, "%s(%s) has reconnected.",
-	    GET_REAL_NAME(ch), ss_data(d->hostname));
+    snprintf(buf, sizeof(buf), 
+	     "%s(%s) has reconnected.", 
+	     GET_REAL_NAME(ch), d->hostname.data());
     slog(buf);
     WriteToImmort(buf, ch->invis_level);
     
@@ -736,7 +733,7 @@ void reconnect(descriptor_data* d, char_data* ch)
 
 void create_player(char_data* ch)
 {
-    char*	pwd = crypt(ss_data(ch->password), GET_NAME(ch));
+    char*	pwd = crypt(ch->password, GET_NAME(ch));
     char_data*	tch = 0;
 
     // do one last check for player dupping before entering the game
@@ -763,10 +760,9 @@ void create_player(char_data* ch)
 	return;
 
     print_log("%s(%s) New Character", 
-	      GET_IDENT(ch), ss_data(ch->desc->hostname));
+	      GET_IDENT(ch), ch->desc->hostname.data());
 
-    ss_free(ch->password);
-    ch->password = ss_make(pwd);
+    ch->password = pwd;
 
     ch->desc->prompt_timer = 1;
 	
@@ -808,7 +804,7 @@ void enter_game(descriptor_data* d, int to_room)
     int time_off;
     char_data* ch = d->character;
     
-    print_see_log(ch, "%s(%s) connected", GET_IDENT(ch), ss_data(d->hostname));
+    print_see_log(ch, "%s(%s) connected", GET_IDENT(ch), d->hostname.data());
     print_see_log(ch, "Loading %s's equipment", GET_IDENT(ch));
     
     connected++;

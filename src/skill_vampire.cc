@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/07 02:47:07 $
-*  $Revision: 1.19 $
+*  $Date: 1999/11/24 21:06:37 $
+*  $Revision: 1.20.2.1 $
 */
 #include "config.h"
 
@@ -37,18 +37,18 @@
 #include "channels.h"
 #include "util_num.h"
 
-void do_bleed(char_data *ch, char* args, int cmdNo)
+void do_bleed(COMMAND_ARGS)
 {
     // use the social if they don't have the skill
     if(!ch->skills || ch->skills[SKILL_BLEED].learned == 0)
     {
-	do_action(ch, args, cmdNo);
+	do_action(ch, argument, cmd);
 	return;
     }
 
     // get victim's name
     char	vict_name[MAX_INPUT_LENGTH];
-    args = one_argument(args, vict_name);
+    argument = one_argument(argument, vict_name);
 
     // find victim
     char_data*	vict = NULL;
@@ -188,7 +188,7 @@ void do_bleed(char_data *ch, char* args, int cmdNo)
     WAIT_STATE(ch, PULSE_VIOLENCE / 2);
 }
 
-void do_shapeshift(char_data *ch, char* args, int cmdNo)
+void do_shapeshift(COMMAND_ARGS)
 {
     int vnum;
 
@@ -207,14 +207,14 @@ void do_shapeshift(char_data *ch, char* args, int cmdNo)
 	return;
     }
 
-    while(isspace(*args))
-	args++;
+    while(isspace(*argument))
+	argument++;
 
-    if(is_abbrev(args, "wolf"))
+    if(is_abbrev(argument, "wolf"))
 	vnum = VAMPIRE_WOLF;
-    else if(is_abbrev(args, "bat"))
+    else if(is_abbrev(argument, "bat"))
 	vnum = VAMPIRE_BAT;
-    else if(is_abbrev(args, "mist"))
+    else if(is_abbrev(argument, "mist"))
 	vnum = VAMPIRE_MIST;
     else
     {
@@ -248,9 +248,8 @@ void do_shapeshift(char_data *ch, char* args, int cmdNo)
 
     {
 	char buf[256];
-	sprintf(buf, "%s %s", GET_IDENT(mob), GET_IDENT(ch));
-	ss_free(mob->name);
-	mob->name = ss_make(buf);
+	snprintf(buf, sizeof(buf),  "%s %s", GET_IDENT(mob), GET_IDENT(ch));
+	mob->name = buf;
     }
 
     SetAttributes(mob);
@@ -418,7 +417,7 @@ public:
 	    descriptor_data* i;
 
 	    print_log("%s killed by %s at %s",
-		      GET_REAL_NAME(ch), what, rp->name);
+		      GET_REAL_NAME(ch), what, rp->name.data());
 
 	    EACH_DESCRIPTOR(i) {
 		if(i->character != ch &&

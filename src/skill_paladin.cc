@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:12 $
-*  $Revision: 1.13 $
+*  $Date: 1999/11/24 21:06:37 $
+*  $Revision: 1.14.2.1 $
 */
 #include "config.h"
 
@@ -26,12 +26,13 @@
 #include "handler.h"
 #include "newsaves.h"
 #include "multiclass.h"
+#include "act.h"
 
 /*** paladin skills ***/
 
-void do_heroic_rescue(struct char_data *ch, char *arguement, int command)
+void do_heroic_rescue(COMMAND_ARGS)
 {
-    struct char_data *dude = 0, *enemy;
+    char_data *dude = 0, *enemy;
 
     if (!can_do(ch, SKILL_HEROIC_RESCUE, FALSE))
       return;
@@ -96,10 +97,10 @@ void do_heroic_rescue(struct char_data *ch, char *arguement, int command)
     }
 }
 
-void do_blessing(struct char_data *ch, char *argument, int cmd)
+void do_blessing(COMMAND_ARGS)
 {
     int rating,level,mana;
-    struct char_data *dude;
+    char_data *dude;
 
     if (!can_do(ch, SKILL_BLESSING, FALSE))
       return;
@@ -182,9 +183,9 @@ void do_blessing(struct char_data *ch, char *argument, int cmd)
      WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
  
-void do_lay_on_hands (struct char_data *ch, char *argument, int cmd)
+void do_lay_on_hands (COMMAND_ARGS)
 {
-    struct char_data *victim;
+    char_data *victim;
     int level = GET_MAX_LEVEL(ch);
 
     if (!can_do(ch, SKILL_LAY_ON_HANDS, FALSE))
@@ -260,10 +261,10 @@ void do_lay_on_hands (struct char_data *ch, char *argument, int cmd)
     WAIT_STATE(ch, PULSE_VIOLENCE*2);
 }
 
-void do_holy_warcry (struct char_data *ch, char *argument, int cmd)
+void do_holy_warcry (COMMAND_ARGS)
 {
     int dam;
-    struct char_data *dude;
+    char_data *dude;
 
     if (!can_do(ch, SKILL_HOLY_WARCRY, FALSE))
 	return;

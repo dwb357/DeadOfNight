@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:05 $
-*  $Revision: 1.52 $
+*  $Date: 1999/12/01 18:20:41 $
+*  $Revision: 1.53.2.2 $
 */
 
 #include "config.h"
@@ -225,34 +225,22 @@ dword kludge_rest_flags(dword r)
 obj_data* parse_object(FILE* obj_f, int nr)
 {
     obj_data *obj;
-    long bc;
     char buf[256];
     char* ptr;
-    extra_descr_data *new_descr;
+    extra_descr_data new_descr;
     int aff_cnt;
     int virt;
 
     obj = new obj_data();
 
-    bc = sizeof(obj_data);
-    
     virt = virt_object(nr);
     
     /* *** string data *** */
   
-    obj->name = ss_fread(obj_f);
-    if (*OBJ_NAME(obj)) {
-	bc += strlen(OBJ_NAME(obj));
-    }
-    obj->short_description = ss_fread(obj_f);
-    if (*OBJ_SHORT(obj))
-	bc += strlen(OBJ_SHORT(obj));
-    obj->description = ss_fread(obj_f);
-    if (*OBJ_DESC(obj))
-	bc += strlen(OBJ_DESC(obj));
-    obj->action_description = ss_fread(obj_f);
-    if (*OBJ_ACTION(obj))
-	bc += strlen(OBJ_ACTION(obj));
+    obj->name.fread(obj_f);
+    obj->short_description.fread(obj_f);
+    obj->description.fread(obj_f);
+    obj->action_description.fread(obj_f);
   
     /* *** numeric data *** */
   
@@ -289,8 +277,6 @@ obj_data* parse_object(FILE* obj_f, int nr)
     
     /* *** extra descriptions *** */
     
-    obj->ex_description = 0;
-    
     aff_cnt = 0;
     while((ptr = fgets(buf, sizeof(buf), obj_f)) &&
 	  (*ptr != '#') && (*ptr != '$'))
@@ -298,15 +284,12 @@ obj_data* parse_object(FILE* obj_f, int nr)
 	switch(*ptr)
 	{
 	case 'E':
-	    CREATE(new_descr, extra_descr_data, 1);
-	    bc += sizeof(extra_descr_data);
-	    new_descr->keyword = ss_fread(obj_f);
-	    bc += ss_length(new_descr->keyword);
-	    new_descr->description = ss_fread(obj_f);
-	    bc += ss_length(new_descr->description);
-	    new_descr->next = obj->ex_description;
-	    obj->ex_description = new_descr;
+	{
+	    new_descr.keyword.fread(obj_f);
+	    new_descr.description.fread(obj_f);
+	    obj->ex_descriptions.push_back(new_descr);
 	    break;
+	}
 	    
 	case 'A':
 	    ptr = fgets(buf, sizeof(buf), obj_f);
@@ -412,7 +395,7 @@ void count_spirit(obj_data* obj)
 {
     if(obj->type_flag == ITEM_CONTAINER &&
        obj->value[3] &&
-       !strncmp(ss_data(obj->name), "corpse ", 7) &&
+       !strncmp(obj->name, "corpse ", 7) &&
        obj->char_vnum)
     {
 	int			rm = room_of_object(obj);
@@ -480,7 +463,7 @@ void extract_obj(obj_data *obj)
 obj_data *create_money(int amount )
 {
     obj_data *obj;
-    extra_descr_data *new_descr;
+    extra_descr_data new_descr;
     char buf[80];
   
     if(amount<=0) {
@@ -489,49 +472,42 @@ obj_data *create_money(int amount )
     }
   
     obj = new obj_data;
-    CREATE(new_descr, extra_descr_data, 1);
   
     if(amount==1){
-	ss_free(obj->name);
-	ss_free(obj->short_description);
-	ss_free(obj->description);
-	obj->name = ss_make("coin gold");
-	obj->short_description = ss_make("a gold coin");
-	obj->description = ss_make("One miserable gold coin.");
+	obj->name = "coin gold";
+	obj->short_description = "a gold coin";
+	obj->description = "One miserable gold coin.";
       
-	new_descr->keyword = ss_make("coin gold");
-	new_descr->description = ss_make("One miserable gold coin.");
+	new_descr.keyword = "coin gold";
+	new_descr.description = "One miserable gold coin.";
     } else {
-	ss_free(obj->name);
-	ss_free(obj->short_description);
-	ss_free(obj->description);
-	obj->name = ss_make("coins gold");
-	obj->short_description = ss_make("gold coins");
-	obj->description = ss_make("A pile of gold coins.");
+	obj->name = "coins gold";
+	obj->short_description = "gold coins";
+	obj->description = "A pile of gold coins.";
       
-	new_descr->keyword = ss_make("coins gold");
+	new_descr.keyword = "coins gold";
 	if(amount<10) {
-	    sprintf(buf,"There is %d coins.",amount);
-	    new_descr->description = ss_make(buf);
+	    snprintf(buf,sizeof(buf),"There is %d coins.",amount);
+	    new_descr.description = buf;
 	} 
 	else if (amount<100) {
-	    sprintf(buf,"There is about %d coins",10*(amount/10));
-	    new_descr->description = ss_make(buf);
+	    snprintf(buf,sizeof(buf),"There is about %d coins",10*(amount/10));
+	    new_descr.description = buf;
 	}
 	else if (amount<1000) {
-	    sprintf(buf,"It looks like something round %d coins",100*(amount/100));
-	    new_descr->description = ss_make(buf);
+	    snprintf(buf,sizeof(buf),
+		     "It looks like something round %d coins",100*(amount/100));
+	    new_descr.description = buf;
 	}
 	else if (amount<100000) {
-	    sprintf(buf,"You guess there is %d coins",1000*((amount/1000)+ number(0,(amount/1000))));
-	    new_descr->description = ss_make(buf);
+	    snprintf(buf,sizeof(buf),"You guess there is %d coins",1000*((amount/1000)+ number(0,(amount/1000))));
+	    new_descr.description = buf;
 	}
 	else 
-	    new_descr->description = ss_make("There are A LOT of coins");
+	    new_descr.description = "There are A LOT of coins";
     }
   
-    new_descr->next = 0;
-    obj->ex_description = new_descr;
+    obj->ex_descriptions.push_back(new_descr);
   
     obj->type_flag = ITEM_MONEY;
     obj->wear_flags = ITEM_TAKE;
@@ -600,7 +576,6 @@ void obj_data::clear(void)
     description = NULL;
     short_description = NULL;
     action_description = NULL;
-    ex_description = NULL;
     loader = NULL;
     carried_by = NULL;
     equipped_by = NULL;
@@ -676,29 +651,14 @@ void obj_data::CopyFields(obj_data* obj)
 	affected[i] = obj->affected[i];
 
     /* copy strings */
-    ss_free(name);
-    name = ss_share(obj->name);
-    ss_free(description);
-    description = ss_share(obj->description);
-    ss_free(short_description);
-    short_description = ss_share(obj->short_description);
-    ss_free(action_description);
-    action_description = ss_share(obj->action_description);
-    ss_free(loader);
-    loader = ss_share(obj->loader);
+    name = obj->name;
+    description = obj->description;
+    short_description = obj->short_description;
+    action_description = obj->action_description;
+    loader = obj->loader;
     
-    /* fix extra descriptions, if any */
-    for(extra_descr_data* descr = obj->ex_description ; 
-	descr ; descr = descr->next)
-    {
-	extra_descr_data* new_descr;
-	
-	CREATE(new_descr, extra_descr_data, 1);
-	new_descr->keyword = ss_share(descr->keyword);
-	new_descr->description = ss_share(descr->description);
-	new_descr->next = ex_description;
-	ex_description = new_descr;
-    }
+    // copy extra descriptions
+    ex_descriptions = obj->ex_descriptions;
 
     /* copy the special procs */
     SpecialProc** dest = &specials;
@@ -723,21 +683,7 @@ obj_data::~obj_data(void)
 
     obj_count--;
     
-    ss_free(name);
-    ss_free(description);
-    ss_free(short_description);
-    ss_free(action_description);
-    ss_free(loader);
-    
-    for(ptr = ex_description ; ptr ; ptr = next_one)
-    {
-	next_one = ptr->next;
-	free_extra_descr(ptr);
-    }
 
-    ss_free(char_name);
-
-    /* make sure no dangling event pointers */
     if(sound_timer)
 	delete sound_timer;
     if(corpse_timer)
@@ -762,35 +708,20 @@ int obj_data::SetField(const string& iField, CTaggedFile* iFile)
 	int		type = iFile->ReadNumber();
 	if(type != type_flag)
 	{
-	    print_log("Object %s changed type\n", ss_data(name));
+	    print_log("Object %s changed type\n", name.data());
 	}
 	type_flag = type;
     }
     else if(iField == "name")
-    {
-	ss_free(name);
-	name = ss_make(iFile->ReadString().c_str());
-    }
+	name = iFile->ReadString().c_str();
     else if(iField == "description")
-    {
-	ss_free(description);
-	description = ss_make(iFile->ReadString().c_str());
-    }
+	description = iFile->ReadString().c_str();
     else if(iField == "short")
-    {
-	ss_free(short_description);
-	short_description = ss_make(iFile->ReadString().c_str());
-    }
+	short_description = iFile->ReadString().c_str();
     else if(iField == "action")
-    {
-	ss_free(action_description);
-	action_description = ss_make(iFile->ReadString().c_str());
-    }
+	action_description = iFile->ReadString().c_str();
     else if(iField == "loader")
-    {
-	ss_free(loader);
-	loader = ss_make(iFile->ReadString().c_str());
-    }
+	loader = iFile->ReadString().c_str();
     else if(iField == "level")	level = iFile->ReadNumber();
     else if(iField == "wear")	wear_flags = iFile->ReadUnsigned();
     else if(iField == "extra")	extra_flags = iFile->ReadUnsigned();
@@ -848,22 +779,22 @@ void obj_data::WriteFields(CTaggedFile& oFile)
     oFile << "type " << int(type_flag);
     oFile << "\nname ";
     oFile.WriteString(name);
-    if(description && *ss_data(description))
+    if(description.length())
     {
 	oFile << "\ndescription ";
 	oFile.WriteString(description);
     }
-    if(short_description && *ss_data(short_description))
+    if(short_description.length())
     {
 	oFile << "\nshort ";
 	oFile.WriteString(short_description);
     }
-    if(action_description && *ss_data(action_description))
+    if(action_description.length())
     {
 	oFile << "\naction ";
 	oFile.WriteString(action_description);
     }
-    if(loader && *ss_data(loader))
+    if(loader.length())
     {
 	oFile << "\nloader ";
 	oFile.WriteString(loader);

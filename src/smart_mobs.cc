@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/01/03 08:40:29 $
-*  $Revision: 1.14 $
+*  $Date: 1999/11/30 02:45:28 $
+*  $Revision: 1.15.2.2 $
 */
 #include "config.h"
 #include "structs.h"
@@ -337,9 +337,17 @@ int generic_ranger(struct char_data *targ, struct char_data *ch,
     return generic_smart_mob(targ, ch, type, RANGER_LEVEL_IND, fight, peace);
 }
 
+int generic_bard(struct char_data *targ, struct char_data *ch,
+		 OccurType type, int cmd, const void *arg,
+		 SpecialProc *sp)
+{
+    static int fight[][MAX_SET_SIZE] = { 
+	{0}
+    };
+    static int peace[][MAX_SET_SIZE] = {
+	{0}
+    };
 
-
-
-
-
+    return generic_smart_mob(targ, ch, type, BARD_LEVEL_IND, fight, peace);
+}
 

@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:43 $
-*  $Revision: 1.26 $
+*  $Date: 1999/11/24 21:06:32 $
+*  $Revision: 1.27.2.1 $
  */
 
 #include "config.h"
@@ -25,6 +25,7 @@
 #include "util_mem.h"
 #include "find.h"
 #include "sblock.h"
+#include "act.h"
 
 /* global variables */
 static event_t::event_queue_t*	real_events;
@@ -195,7 +196,7 @@ void event_t::tag(const char* fmt, va_list args)
     m_tag = str_dup(buf);
 }
     
-void do_events(struct char_data* ch, char* argument, int cmd)
+void do_events(COMMAND_ARGS)
 {
     int i;
     char	type[256];

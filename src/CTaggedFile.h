@@ -2,8 +2,8 @@
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Date: 1999/11/24 21:06:25 $
+*  $Revision: 1.7.2.1 $
  */
 #ifndef __CTaggedFile_H
 #define __CTaggedFile_H
@@ -34,8 +34,8 @@ public:
     void		SkipWhite(void);
 
     void		WriteString(const char* str);
-    void		WriteString(const sstring_t* str) {
-	WriteString(ss_data(str));
+    void		WriteString(const sstring_t& str) {
+	WriteString(str);
     }
 
 protected:

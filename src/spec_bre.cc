@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:41 $
-*  $Revision: 1.9 $
+*  $Date: 1999/11/24 21:06:38 $
+*  $Revision: 1.10.2.1 $
 */
 #include "config.h"
 
@@ -77,14 +77,14 @@ int BreathWeapon(struct char_data* targ, struct char_data *ch,
 }
 
 
-void do_breath(struct char_data *ch, char *argument, int cmd)
+void do_breath(COMMAND_ARGS)
 {
     use_breath(ch, argument, cmd);
 
     WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
-bool use_breath(struct char_data* ch, char* argument, int cmd)
+bool use_breath(struct char_data* ch, const char* argument, int cmd)
 {
     int index;
 

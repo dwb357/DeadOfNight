@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:10 $
-*  $Revision: 1.13 $
+*  $Date: 1999/11/24 21:06:35 $
+*  $Revision: 1.14.2.1 $
  */
 #ifndef OCCUR_H
 #define OCCUR_H

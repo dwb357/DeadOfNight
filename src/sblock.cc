@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:12 $
-*  $Revision: 1.16 $
+*  $Date: 1999/11/24 21:06:36 $
+*  $Revision: 1.17.2.1 $
 */
 
 #include "config.h"
@@ -143,9 +143,9 @@ void string_block::truncate(const char* chars)
     data[cur] = 0;
 }
 
-sstring_t* string_block::make_string(void)
+sstring_t string_block::make_string(void)
 {
-    return ss_make(data);
+    return sstring_t(data);
 }
 
 void string_block::load(const char* filename)

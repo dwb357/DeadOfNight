@@ -2,8 +2,8 @@
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/03/07 05:06:15 $
- *  $Revision: 1.6 $
+ *  $Date: 1999/11/24 21:06:29 $
+ *  $Revision: 1.7.2.1 $
  */
 
 #include "config.h"
@@ -60,7 +60,7 @@ char_data*	FindMobile(JNIEnv* env, jobject obj)
     if(!mob)
     {
 	char	buf[80];
-	sprintf(buf, "Non-existent Mobile #c%ld", id);
+	snprintf(buf, sizeof(buf), "Non-existent Mobile #c%ld", id);
 	env->ThrowNew("com.greenwing.mud.MudException", buf);
     }
 
@@ -121,7 +121,7 @@ jstring JNICALL Java_com_greenwing_mud_Mobile_LongName(JNIEnv* env, jobject obj)
 	return NULL;
 
     // make a string from the long description if they have one
-    return mob->long_descr ? env->NewStringUTF(ss_data(mob->long_descr)) : 0;
+    return mob->long_descr.length() ? env->NewStringUTF(mob->long_descr) : 0;
 }
 
 // return the keywords for the mobile
@@ -145,7 +145,7 @@ jstring JNICALL Java_com_greenwing_mud_Mobile_Description(JNIEnv* env, jobject o
 	return NULL;
 
     // make a java string and return it
-    return mob->description ? env->NewStringUTF(ss_data(mob->description)) : 0;
+    return mob->description.length() ? env->NewStringUTF(mob->description) : 0;
 }
 
 //

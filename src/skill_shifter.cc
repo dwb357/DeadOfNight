@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:13 $
-*  $Revision: 1.47 $
+*  $Date: 1999/11/24 21:06:37 $
+*  $Revision: 1.49.2.1 $
 */
 #include "config.h"
 
@@ -30,10 +30,11 @@
 #include "spell_util.h"
 #include "periodic.h"
 #include "vnum.h"
+#include "act.h"
 
 /*** shapeshifter skills ***/
 
-void do_form(struct char_data *ch, char *argument, int cmd)
+void do_form(COMMAND_ARGS)
 {
   static struct form_stuff
   {
@@ -123,7 +124,7 @@ void do_form(struct char_data *ch, char *argument, int cmd)
   WAIT_STATE(ch, PULSE_VIOLENCE*2);
 }
 
-void do_chameleon(struct char_data *ch, char *argument, int cmd)
+void do_chameleon(COMMAND_ARGS)
 {
     int hmod, gmod;
 
@@ -175,7 +176,7 @@ void do_chameleon(struct char_data *ch, char *argument, int cmd)
 	       APPLY_LAST);
 }
 
-void do_melt(struct char_data *ch, char *arg, int cmd)
+void do_melt(COMMAND_ARGS)
 {
   struct char_data *mob, *temp_ch;
   struct obj_data *obj, *nextobj;
@@ -246,9 +247,8 @@ void do_melt(struct char_data *ch, char *arg, int cmd)
   push_character(ch, mob);
 
   /* combine names of pool and player */
-  sprintf(buf,"%s %s", GET_IDENT(mob), GET_IDENT(ch));
-  ss_free(mob->name);
-  mob->name = ss_make(buf);
+  snprintf(buf, sizeof(buf), "%s %s", GET_IDENT(mob), GET_IDENT(ch));
+  mob->name = buf;
 
   /* set the polymorphed flag on the player */
   SET_BIT(mob->mob_act, ACT_POLYSELF);
@@ -282,7 +282,7 @@ void do_melt(struct char_data *ch, char *arg, int cmd)
   WAIT_STATE(mob, PULSE_VIOLENCE*2);
 }
 
-void do_cocoon(struct char_data *ch, char *arg, int cmd)
+void do_cocoon(COMMAND_ARGS)
 {
   struct char_data *mob, *temp_ch;
   char buf[256];
@@ -340,9 +340,8 @@ void do_cocoon(struct char_data *ch, char *arg, int cmd)
   push_character(ch, mob);
 
   /* combine names of pool and player */
-  sprintf(buf,"%s %s", GET_IDENT(mob), GET_IDENT(ch));
-  ss_free(mob->name);
-  mob->name = ss_make(buf);
+  snprintf(buf, sizeof(buf), "%s %s", GET_IDENT(mob), GET_IDENT(ch));
+  mob->name = buf;
 
   /* set the polymorphed flag on the player */
   SET_BIT(mob->mob_act, ACT_POLYSELF);
@@ -547,7 +546,7 @@ public:
     }
 };
 
-void do_shift(struct char_data *ch, char *argument, int cmd)
+void do_shift(COMMAND_ARGS)
 {
     struct obj_data  *corpse;
     struct char_data *mob, *target;
@@ -626,9 +625,8 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
     /* combine names, etc... */
     {
 	char buf[256];
-	sprintf(buf,"%s %s", GET_IDENT(mob), GET_IDENT(ch));
-	ss_free(mob->name);
-	mob->name = ss_make(buf);
+	snprintf(buf, sizeof(buf), "%s %s", GET_IDENT(mob), GET_IDENT(ch));
+	mob->name = buf;
     }
 
     /* set the polymorphed flag on the player */
@@ -670,7 +668,7 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
     evt->requeue();
 }
 
-void do_bind (struct char_data *ch, char *arg, int cmd)
+void do_bind (COMMAND_ARGS)
 {
   struct char_data *victim;
 
@@ -691,7 +689,7 @@ void do_bind (struct char_data *ch, char *arg, int cmd)
     return;
   }
 
-  if (!(victim=set_target(ch, arg, SKILL_BIND)))
+  if (!(victim=set_target(ch, argument, SKILL_BIND)))
     return;
 
   if (victim->binded_by) {
@@ -723,7 +721,7 @@ void do_bind (struct char_data *ch, char *arg, int cmd)
   }
 }
 
-void do_contract (struct char_data *ch, char *arg, int cmd)
+void do_contract (COMMAND_ARGS)
 {
   struct char_data *victim;
   int dam;
@@ -757,11 +755,11 @@ void do_contract (struct char_data *ch, char *arg, int cmd)
   damage(ch, victim, dam, SKILL_CONTRACT, NULL);
 }
 
-void do_plate(struct char_data *ch, char *arg, int cmd)
+void do_plate(COMMAND_ARGS)
 {
   int i;
 
-  if (!arg || affected_by_spell(ch, SKILL_PLATE)) {
+  if (!argument || affected_by_spell(ch, SKILL_PLATE)) {
     send_to_char("Your armor plating returns to normal skin.\n\r", ch);
     act("$n's armor plating returns to normal skin.",TRUE,ch,0,0,TO_ROOM);
     affect_from_char(ch, SKILL_PLATE);
@@ -798,7 +796,7 @@ void do_plate(struct char_data *ch, char *arg, int cmd)
 }
 
 
-void do_wings(struct char_data *ch, char *argument, int cmd)
+void do_wings(COMMAND_ARGS)
 {
   if (!argument || affected_by_spell(ch, SKILL_WINGS)) {
     send_to_char("You settle back to the ground as your wings meld away.\n\r", ch);
@@ -831,7 +829,7 @@ void do_wings(struct char_data *ch, char *argument, int cmd)
 	     APPLY_LAST);
 }
 
-void do_gills(struct char_data *ch, char *argument, int cmd)
+void do_gills(COMMAND_ARGS)
 {
   if (!argument || affected_by_spell(ch, SKILL_GILLS)) {
     send_to_char("Your gills melt and disappear.\n\r", ch);

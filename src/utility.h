@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/29 20:20:10 $
-*  $Revision: 1.41 $
+*  $Date: 1999/11/24 21:06:42 $
+*  $Revision: 1.42.2.1 $
 */
 
 void slog(const char* str);

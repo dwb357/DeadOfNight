@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/05/13 07:41:28 $
-*  $Revision: 1.26 $
+*  $Date: 1999/11/24 21:06:29 $
+*  $Revision: 1.27.2.1 $
 */
 
 #include "config.h"
@@ -761,12 +761,12 @@ Channel* ChannelList::FindChannel(int key)
 // actual diku command procs, most are really just wrappers for
 // calling more useful functions in the ChannelList
 //
-void do_channels(char_data* ch, char* argument, int cmd)
+void do_channels(COMMAND_ARGS)
 {
     gChannelList.DoChannels(ch, argument, cmd);
 }
 
-void do_deafen(char_data* ch, char* argument, int cmd)
+void do_deafen(COMMAND_ARGS)
 {
     if(ch->channels & COM_DEAF_MASK)
     {
@@ -780,14 +780,14 @@ void do_deafen(char_data* ch, char* argument, int cmd)
     }
 }
 
-void do_shout(char_data* ch, char* arg, int cmd)
+void do_shout(COMMAND_ARGS)
 {
-    do_comm(ch, arg, 18);
+    do_comm(ch, argument, 18);
 }
 
-void do_comm(char_data* ch, char* arg, int cmd)
+void do_comm(COMMAND_ARGS)
 {
-    gChannelList.DoChannel(ch, arg, cmd);
+    gChannelList.DoChannel(ch, argument, cmd);
 }
 
 

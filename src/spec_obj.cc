@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:15 $
-*  $Revision: 1.28 $
+*  $Date: 1999/11/24 21:06:39 $
+*  $Revision: 1.29.2.1 $
 */
 #include "config.h"
 
@@ -78,7 +78,8 @@ int nodrop(obj_data* targ, char_data *ch,
 {
     obj_data *obj, *i;
     char buf[MAX_INPUT_LENGTH], obj_name[MAX_INPUT_LENGTH];
-    char vict_name[MAX_INPUT_LENGTH], *name, *argument;
+    char vict_name[MAX_INPUT_LENGTH], *argument;
+    const char* name;
     bool do_all;
     int j = 0, num;
     char_data* t = 0;
@@ -179,10 +180,9 @@ int nodrop(obj_data* targ, char_data *ch,
 		FALSE, ch, obj, 0, TO_CHAR);
 	    act("$n drops $p, and it shatters!", FALSE, ch, obj, 0, TO_ROOM);
 	    i = make_object(OBJ_SCRAPS, VIRTUAL);
-	    sprintf(buf, "Scraps from %s lie in a pile here.",
+	    snprintf(buf, sizeof(buf),  "Scraps from %s lie in a pile here.",
 		    OBJ_SHORT(obj));
-	    ss_free(i->description);
-	    i->description = ss_make(buf);
+	    i->description = buf;
 	    obj_to_room(i, ch->in_room);
 	    obj_from_char(obj);
 	    extract_obj(obj);
@@ -231,7 +231,8 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 {
     obj_data *obj, *i;
     char buf[MAX_INPUT_LENGTH], obj_name[MAX_INPUT_LENGTH];
-    char vict_name[MAX_INPUT_LENGTH], *name, *argument;
+    char vict_name[MAX_INPUT_LENGTH], *argument;
+    const char* name;
     bool do_all;
     int j, num, action;
     char_data* t = 0;
@@ -336,10 +337,9 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 		FALSE, ch, obj, 0, TO_CHAR);
 	    act("$n drops $p, and it shatters!", FALSE, ch, obj, 0, TO_ROOM);
 	    i = make_object(OBJ_SCRAPS, VIRTUAL);
-	    sprintf(buf, "Scraps from %s lie in a pile here.",
+	    snprintf(buf, sizeof(buf),  "Scraps from %s lie in a pile here.",
 		    OBJ_SHORT(obj));
-	    ss_free(i->description);
-	    i->description = ss_make(buf);
+	    i->description = buf;
 	    obj_to_room(i, ch->in_room);
 	    obj_from_char(obj);
 	    extract_obj(obj);
@@ -602,7 +602,7 @@ public:
     void	read(char_data* ch, const char* name, const char* arg);
 
 private:
-    vector<sstring_t*, collectable>	iChapText;
+    vector<sstring_t, collectable>	iChapText;
 };
 
 int book(obj_data* obj, char_data *ch,
@@ -650,7 +650,7 @@ book_data::book_data(int vnum) {
     
     if(!(fp = fopen(buf, "r"))) {
 	print_log("Can't open book datafile: %s", buf);
-	iChapText.push_back(ss_make("You seem to have found an empty book"));
+	iChapText.push_back("You seem to have found an empty book");
 	return;
     }
 
@@ -684,11 +684,6 @@ book_data::book_data(int vnum) {
 
 book_data::~book_data(void) 
 {
-    vector<sstring_t*>::iterator	it;
-
-    for(it = iChapText.begin() ; it != iChapText.end() ; ++it)
-	ss_free(*it);
-
     iChapText.erase(iChapText.begin(), iChapText.end());
 }
 
@@ -698,7 +693,7 @@ void book_data::read(char_data* ch, const char* name, const char* arg) {
     if(idx < 0 || idx >= (int) iChapText.size())
 	idx = 0;
 
-    send_to_char(ss_data(iChapText[idx]), ch);
+    send_to_char(iChapText[idx], ch);
 
     if(idx == 0)
        print_ch(ch, 
@@ -717,7 +712,7 @@ private:
     static base_special_procedure::option_list	mOptions[];
 
 public:
-    range_gate_proc(obj_data* object, char*& options) 
+    range_gate_proc(obj_data* object, const char*& options) 
 	: special_procedure(object) {
 
 	if(!parse_options(options, mOptions))

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:03 $
-*  $Revision: 1.9 $
+*  $Date: 1999/11/24 21:06:29 $
+*  $Revision: 1.10.2.1 $
 */
 
 #ifndef BOARD_H
@@ -44,7 +44,7 @@ private:
 
 public:
     // standard constructor and destructor for special procedures
-    Board(obj_data* obj, char*& args);
+    Board(obj_data* obj, const char*& args);
     ~Board(void);
 
     // command interpretation

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: thrytis $
-*  $Date: 1995/04/29 08:09:09 $
-*  $Revision: 2.30 $
+*  $Author: dwb $
+*  $Date: 1999/11/24 21:06:35 $
+*  $Revision: 1.2.10.1 $
  */
 
 #ifndef NEWSAVES_H

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 1999/06/07 00:40:08 $
-*  $Revision: 1.40 $
+*  $Author: dwb $
+*  $Date: 1999/11/24 21:06:37 $
+*  $Revision: 1.41.2.1 $
 */
 #include "config.h"
 
@@ -46,7 +46,7 @@
 /*** forward declarations ***/
 /*** support routines ***/
 /*** skill procs ***/ 
-void do_rescue(struct char_data *ch, char *argument, int cmd)
+void do_rescue(COMMAND_ARGS)
 {
     struct char_data *victim, *tmp_ch;
  
@@ -112,7 +112,7 @@ void do_rescue(struct char_data *ch, char *argument, int cmd)
     set_fighting(tmp_ch, ch);
 }
 
-void do_kick(struct char_data *ch, char *argument, int cmd)
+void do_kick(COMMAND_ARGS)
 {
   struct char_data *victim;
   int percent;
@@ -166,25 +166,25 @@ void push_message(struct char_data *ch, struct char_data *victim, int cmd, bool 
 
    char buf[MAX_STRING_LENGTH];
    if (succeed) {
-      sprintf(buf,"$n throws $mself against you, pushing you %s!",
+       snprintf(buf, sizeof(buf), "$n throws $mself against you, pushing you %s!",
 	      dir_desc[cmd]);
       act(buf,FALSE,ch,0,victim,TO_VICT);
-      sprintf(buf,"You throw yourself against $N and push $M %s!",
+      snprintf(buf, sizeof(buf), "You throw yourself against $N and push $M %s!",
 	      dir_desc[cmd]);
       act(buf,FALSE,ch,0,victim,TO_CHAR);
-      sprintf(buf,"$n throws $mself against $N and pushes $M out of the room %s!",dir_desc[cmd]);
+      snprintf(buf, sizeof(buf), "$n throws $mself against $N and pushes $M out of the room %s!",dir_desc[cmd]);
       act(buf,FALSE,ch,0,victim,TO_NOTVICT);
    } else {
-      sprintf(buf,"$n throws $mself against you, but fails to accomplish anything.");
+       snprintf(buf, sizeof(buf), "$n throws $mself against you, but fails to accomplish anything.");
       act(buf,FALSE,ch,0,victim,TO_VICT);
-      sprintf(buf,"You throw yourself against $N and fail to push $M anywhere.");
+      snprintf(buf, sizeof(buf), "You throw yourself against $N and fail to push $M anywhere.");
       act(buf,FALSE,ch,0,victim,TO_CHAR);
-      sprintf(buf,"$n throws $mself against $N and bounces off.");
+      snprintf(buf, sizeof(buf), "$n throws $mself against $N and bounces off.");
       act(buf,FALSE,ch,0,victim,TO_NOTVICT);
    }
 }
 
-void do_push(struct char_data *ch, char *argument, int cmd)
+void do_push(COMMAND_ARGS)
 {
   struct char_data *victim;
   char name[MAX_INPUT_LENGTH], dir[MAX_INPUT_LENGTH];
@@ -288,7 +288,7 @@ void do_push(struct char_data *ch, char *argument, int cmd)
   push_message(ch,victim,dr,FALSE);
 }
 
-void do_berserk(struct char_data *ch, char *argument, int cmd)
+void do_berserk(COMMAND_ARGS)
 {
     struct char_data*	victim = FindChar(ch->fighting);
     
@@ -385,7 +385,7 @@ void raw_open_door(struct char_data *ch, int dir)
     REMOVE_BIT(back->exit_info, EX_CLOSED);
     if (back->keyword && !IS_SET(back->exit_info, EX_SECRET))
     {
-      sprintf(buf, "The %s is opened from the other side.\n\r",
+	snprintf(buf, sizeof(buf),  "The %s is opened from the other side.\n\r",
 	      fname(back->keyword));
       send_to_room(buf, exitp->to_room);
     } else {
@@ -411,7 +411,7 @@ void slam_into_wall( struct char_data *ch, struct room_direction_data *exitp)
   }
   print_ch(ch, "You slam against the %s with no effect\n\r", doorname);
   send_to_char("OUCH!  That REALLY Hurt!\n\r", ch);
-  sprintf(buf, "$n crashes against the %s with no effect\n\r", doorname);
+  snprintf(buf, sizeof(buf),  "$n crashes against the %s with no effect\n\r", doorname);
   act(buf, FALSE, ch, 0, 0, TO_ROOM);
   use_hp(ch, number(1, 10) * 2);
   if (GET_HIT(ch) < 0)
@@ -420,7 +420,7 @@ void slam_into_wall( struct char_data *ch, struct room_direction_data *exitp)
   return;
 }
 
-void do_doorbash( struct char_data *ch, char *arg, int cmd)
+void do_doorbash(COMMAND_ARGS)
 {
     int dir;
     struct room_direction_data *exitp;
@@ -435,7 +435,7 @@ void do_doorbash( struct char_data *ch, char *arg, int cmd)
 	return;
     }
 
-    if(find_container(ch, arg, NULL, &dir))
+    if(find_container(ch, argument, NULL, &dir))
     {
 	act("$n looks around, bewildered.", FALSE, ch, 0, 0, TO_ROOM);
 	return;
@@ -517,7 +517,7 @@ void do_doorbash( struct char_data *ch, char *arg, int cmd)
     }
 }
 
-void do_disarm(struct char_data *ch, char *argument, int cmd)
+void do_disarm(COMMAND_ARGS)
 {
     int mods;
     struct char_data *victim;
@@ -587,7 +587,7 @@ void do_disarm(struct char_data *ch, char *argument, int cmd)
     WAIT_STATE(ch, 4);
 }
 
-void do_charge(char_data *ch, char *argument, int cmd)
+void do_charge(COMMAND_ARGS)
 {
     int range, dir;
     char_data* targ;
@@ -667,10 +667,10 @@ void do_charge(char_data *ch, char *argument, int cmd)
 	do_look(ch, "", 0);
 
 	char buf[80];
-	sprintf(buf, "$n charges $N from the %s.", dirs[rev_dir[dir]]);
+	snprintf(buf, sizeof(buf),  "$n charges $N from the %s.", dirs[rev_dir[dir]]);
 	act(buf, TRUE, ch, NULL, targ, TO_ROOM);
 
-	sprintf(buf, "$n charges you from the %s.", dirs[rev_dir[dir]]);
+	snprintf(buf, sizeof(buf),  "$n charges you from the %s.", dirs[rev_dir[dir]]);
 	act(buf, TRUE, ch, NULL, targ, TO_VICT);
     }
 
@@ -956,7 +956,7 @@ void forge_weapon(struct char_data *ch, char* args)
     (new forge_craft(ch, info->vnum, args))->process(0);
 }
 
-void christen_weapon(struct char_data *ch, char* args)
+void christen_weapon(struct char_data *ch, const char* args)
 {
     if(!can_do(ch, SKILL_FORGE, false))
 	return;
@@ -981,7 +981,7 @@ void christen_weapon(struct char_data *ch, char* args)
 
     // make sure they made it
     if(!IS_SET(weapon->extra_flags, ITEM_PLAYER_MADE) ||
-       !ss_match(weapon->loader, real_character(ch)->name, 1))
+       weapon->loader == real_character(ch)->name)
     {
 	send_to_char("You can only christen weapons you made.\n\r", ch);
 	return;
@@ -1000,15 +1000,13 @@ void christen_weapon(struct char_data *ch, char* args)
     char message[MAX_STRING_LENGTH];
     snprintf(message, MAX_STRING_LENGTH - 1,
 	     "$n christens %s '$p'.", 
-	     ss_data(weapon->short_description));
+	     weapon->short_description.data());
 
     // set it's short name
-    ss_free(weapon->short_description);
-    weapon->short_description = ss_make(buf);
+    weapon->short_description = buf;
 
     // set it's keywords
-    ss_free(weapon->name);
-    weapon->name = ss_share(weapon->short_description);
+    weapon->name = weapon->short_description;
 
     act(message, TRUE, ch, weapon, NULL, TO_ROOM);
     act("You christen it '$p'.", TRUE, ch, weapon, NULL, TO_CHAR);
@@ -1151,7 +1149,7 @@ int forge(struct room_data* rp, struct char_data *ch,
     return true;
 }
 
-void do_compare(struct char_data *ch, char* args, int cmdNo)
+void do_compare(COMMAND_ARGS)
 {
     char buf[MAX_INPUT_LENGTH];
     obj_data* item1;
@@ -1164,7 +1162,7 @@ void do_compare(struct char_data *ch, char* args, int cmdNo)
 	return;
     }
 
-    args = one_argument(args, buf);
+    argument = one_argument(argument, buf);
     if(!*buf)
     {
 	send_to_char("Compare what?\n\r", ch);
@@ -1176,7 +1174,7 @@ void do_compare(struct char_data *ch, char* args, int cmdNo)
 	return;
     }
 
-    args = one_argument(args, buf);
+    argument = one_argument(argument, buf);
     if(!*buf)
     {
 	send_to_char("Compare it to what?\n\r", ch);

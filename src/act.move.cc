@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:02 $
-*  $Revision: 1.52 $
+*  $Date: 1999/11/24 21:06:27 $
+*  $Revision: 1.53.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -512,7 +512,7 @@ void DisplayGroupMove(struct char_data *ch, int dir, int was_in, int total)
 }
 
 
-void do_move(struct char_data *ch, char *argument, int cmd)
+void do_move(COMMAND_ARGS)
 {
   
   if (RIDDEN(ch)) {
@@ -588,21 +588,21 @@ void DisplayMove( struct char_data *ch, int dir, int was_in, int total)
 
     if((mount = MOUNTED(ch)) != NULL)
     {
-	sprintf(buf[0], "Someone leaves %s, riding on someone.\n\r", 
+	snprintf(buf[0], sizeof(buf[0]), "Someone leaves %s, riding on someone.\n\r", 
 		dirs[dir]);
-	sprintf(buf[1], "%s leaves %s, riding on someone.\n\r", 
-		capitalize(ss_data(ch->short_descr)), dirs[dir]);
-	sprintf(buf[2], "Someone leaves %s, riding on %s.\n\r",
-		dirs[dir], ss_data(mount->short_descr));
-	sprintf(buf[3], "%s leaves %s, riding on %s.\n\r",
-		capitalize(ss_data(ch->short_descr)), dirs[dir], 
-		ss_data(mount->short_descr));
+	snprintf(buf[1], sizeof(buf[1]), "%s leaves %s, riding on someone.\n\r", 
+		capitalize(ch->short_descr.data()), dirs[dir]);
+	snprintf(buf[2], sizeof(buf[2]), "Someone leaves %s, riding on %s.\n\r",
+		dirs[dir], mount->short_descr.data());
+	snprintf(buf[3], sizeof(buf[3]), "%s leaves %s, riding on %s.\n\r",
+		capitalize(ch->short_descr.data()), dirs[dir], 
+		mount->short_descr.data());
     }
     else
     {
-	sprintf(buf[0], "Someone leaves %s.\n\r", dirs[dir]);
-	sprintf(buf[1], "%s leaves %s.\n\r", 
-		capitalize(ss_data(ch->short_descr)), dirs[dir]);
+	snprintf(buf[0], sizeof(buf[0]), "Someone leaves %s.\n\r", dirs[dir]);
+	snprintf(buf[1], sizeof(buf[1]), "%s leaves %s.\n\r", 
+		capitalize(ch->short_descr.data()), dirs[dir]);
     }
 	      
     CHAR_IN_LIST(tmp_ch, real_roomp(was_in)->people)
@@ -621,21 +621,21 @@ void DisplayMove( struct char_data *ch, int dir, int was_in, int total)
   
     if((mount = MOUNTED(ch)) != NULL)
     {
-	sprintf(buf[0], "Someone arrives %s, riding on someone.\n\r", 
+	snprintf(buf[0], sizeof(buf[0]), "Someone arrives %s, riding on someone.\n\r", 
 		dir_from[dir]);
-	sprintf(buf[1], "%s arrives %s, riding on someone.\n\r", 
-		capitalize(ss_data(ch->short_descr)), dir_from[dir]);
-	sprintf(buf[2], "Someone arrives %s, riding on %s.\n\r",
-		dir_from[dir], ss_data(mount->short_descr));
-	sprintf(buf[3], "%s arrives %s, riding on %s.\n\r",
-		capitalize(ss_data(ch->short_descr)), dir_from[dir], 
-		ss_data(mount->short_descr));
+	snprintf(buf[1], sizeof(buf[1]), "%s arrives %s, riding on someone.\n\r", 
+		capitalize(ch->short_descr.data()), dir_from[dir]);
+	snprintf(buf[2], sizeof(buf[2]), "Someone arrives %s, riding on %s.\n\r",
+		dir_from[dir], mount->short_descr.data());
+	snprintf(buf[3], sizeof(buf[3]), "%s arrives %s, riding on %s.\n\r",
+		capitalize(ch->short_descr.data()), dir_from[dir], 
+		mount->short_descr.data());
     }
     else
     {
-	sprintf(buf[0], "Someone arrives %s.\n\r", dir_from[dir]);
-	sprintf(buf[1], "%s arrives %s.\n\r", 
-		capitalize(ss_data(ch->short_descr)), dir_from[dir]);
+	snprintf(buf[0], sizeof(buf[0]), "Someone arrives %s.\n\r", dir_from[dir]);
+	snprintf(buf[1], sizeof(buf[1]), "%s arrives %s.\n\r", 
+		capitalize(ch->short_descr.data()), dir_from[dir]);
     }
 	      
     CHAR_IN_LIST(tmp_ch, real_roomp(ch->in_room)->people)
@@ -700,7 +700,7 @@ void open_door(struct char_data *ch, int dir)
     REMOVE_BIT(exitp->exit_info, EX_CLOSED);
     if (exitp->keyword) {
 	if (!IS_SET(exitp->exit_info, EX_SECRET)) {
-	    sprintf(buf, "$n opens the %s", fname(exitp->keyword));
+	    snprintf(buf, sizeof(buf), "$n opens the %s", fname(exitp->keyword));
 	    act(buf, FALSE, ch, 0, 0, TO_ROOM);
 	} else {
 	    act("$n reveals a hidden passage!", FALSE, ch, 0, 0, TO_ROOM);
@@ -729,7 +729,7 @@ void open_door(struct char_data *ch, int dir)
     }				 
 }
 
-void do_run(struct char_data *ch, char *argument, int cmd)
+void do_run(COMMAND_ARGS)
 {
     char buf[MAX_STRING_LENGTH];
     int keyno;
@@ -856,7 +856,7 @@ const char* find_container(struct char_data* ch,
     return "can't find it";
 }
 
-void do_open(struct char_data *ch, char *argument, int cmd)
+void do_open(COMMAND_ARGS)
 {
     int door;
     struct obj_data *obj;
@@ -911,13 +911,13 @@ void do_open(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_close(struct char_data *ch, char *argument, int cmd)
+void do_close(COMMAND_ARGS)
 {
     int door;
     struct room_direction_data *back = 0, *exitp;
     struct obj_data *obj;
     struct room_data	*rp;
-    const char* error;
+    const char* error = NULL;
     
     if((error = find_container(ch, argument, &obj, &door)) != NULL)
     {
@@ -967,7 +967,7 @@ void do_close(struct char_data *ch, char *argument, int cmd)
 		
 		SET_BIT(back->exit_info, EX_CLOSED);
 		
-		sprintf(buf, "The %s closes quietly.\n\r",
+		snprintf(buf, sizeof(buf), "The %s closes quietly.\n\r",
 			back->keyword ? fname(back->keyword) : "door");
 		send_to_room(buf, exitp->to_room);
 	    }						 
@@ -998,7 +998,7 @@ int has_key(struct char_data *ch, int key)
 }
 
 
-void do_lock(struct char_data *ch, char *argument, int cmd)
+void do_lock(COMMAND_ARGS)
 {
     int door;
     struct room_direction_data *back = 0, *exitp;
@@ -1068,7 +1068,7 @@ void do_lock(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_unlock(struct char_data *ch, char *argument, int cmd)
+void do_unlock(COMMAND_ARGS)
 {
     int door;
     struct room_direction_data *back = 0, *exitp;
@@ -1134,7 +1134,7 @@ void do_unlock(struct char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_enter(struct char_data *ch, char *argument, int cmd)
+void do_enter(COMMAND_ARGS)
 {
   int door;
   char buf[MAX_INPUT_LENGTH];
@@ -1170,7 +1170,7 @@ void do_enter(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_leave(struct char_data *ch, char *argument, int cmd)
+void do_leave(COMMAND_ARGS)
 {
   int door;
   struct room_direction_data	*exitp;
@@ -1194,7 +1194,7 @@ void do_leave(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_stand(struct char_data *ch, char *argument, int cmd)
+void do_stand(COMMAND_ARGS)
 {
     switch(GET_POS(ch)) {
     case POSITION_STANDING : { 
@@ -1226,7 +1226,7 @@ void do_stand(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_sit(struct char_data *ch, char *argument, int cmd)
+void do_sit(COMMAND_ARGS)
 {
   switch(GET_POS(ch)) {
   case POSITION_STANDING : {
@@ -1255,7 +1255,7 @@ void do_sit(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_rest(struct char_data *ch, char *argument, int cmd) 
+void do_rest(COMMAND_ARGS)
 {
   switch(GET_POS(ch)) {
   case POSITION_STANDING : {
@@ -1287,7 +1287,7 @@ void do_rest(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_sleep(struct char_data *ch, char *argument, int cmd) 
+void do_sleep(COMMAND_ARGS)
 {
   
   switch(GET_POS(ch)) {
@@ -1317,19 +1317,19 @@ void do_sleep(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_wake(struct char_data *ch, char *argument, int cmd)
+void do_wake(COMMAND_ARGS)
 {
   struct char_data *tmp_char;
-  char arg[MAX_STRING_LENGTH];
+  char targ[MAX_STRING_LENGTH];
   
   
-  one_argument(argument,arg);
-  if (*arg) {
+  one_argument(argument,targ);
+  if (*targ) {
     if (GET_POS(ch) == POSITION_SLEEPING) {
       act("You can't wake people up if you are asleep yourself!",
 	  FALSE, ch,0,0,TO_CHAR);
     } else {
-      tmp_char = get_char_room_vis(ch, arg);
+      tmp_char = get_char_room_vis(ch, targ);
       if (tmp_char) {
 	if (tmp_char == ch) {
 	  act("If you want to wake yourself up, just type 'wake'",
@@ -1368,7 +1368,7 @@ void do_wake(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_follow(struct char_data *ch, char *argument, int cmd)
+void do_follow(COMMAND_ARGS)
 {
   char name[MAX_STRING_LENGTH];
   struct char_data *leader;

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:01 $
-*  $Revision: 1.40 $
+*  $Date: 1999/11/24 21:06:27 $
+*  $Revision: 1.41.2.1 $
 */
 
 int shifter_form_test(int position);
@@ -15,8 +15,9 @@ void trans_affects(char_data *from, char_data *to);
 void stop_all_followers(char_data *ch);
 void hide_test(char_data *ch, int cmd);
 
+#define COMMAND_ARGS	char_data* ch, const char* argument, int cmd
 #define ADD_COMMAND(name)	\
-void do_##name(char_data* ch, char* arg, int cmd)
+void do_##name(COMMAND_ARGS)
 
 ADD_COMMAND(abort);
 ADD_COMMAND(action);
@@ -55,6 +56,7 @@ ADD_COMMAND(camouflage);
 ADD_COMMAND(canibalize);
 ADD_COMMAND(cast);
 ADD_COMMAND(chameleon);
+ADD_COMMAND(channels);
 ADD_COMMAND(charge);
 ADD_COMMAND(circle);
 ADD_COMMAND(clan);
@@ -64,6 +66,7 @@ ADD_COMMAND(close);
 ADD_COMMAND(cls);
 ADD_COMMAND(cocoon);
 ADD_COMMAND(color);
+ADD_COMMAND(comm);
 ADD_COMMAND(commands);
 ADD_COMMAND(compact);
 ADD_COMMAND(compare);
@@ -75,6 +78,7 @@ ADD_COMMAND(create);
 ADD_COMMAND(credits);
 ADD_COMMAND(creeping_doom);
 ADD_COMMAND(csocket);
+ADD_COMMAND(deafen);
 ADD_COMMAND(debug);
 ADD_COMMAND(delete);
 ADD_COMMAND(describe);
@@ -92,8 +96,8 @@ ADD_COMMAND(drop);
 ADD_COMMAND(eat);
 ADD_COMMAND(echo);
 ADD_COMMAND(edit);
-ADD_COMMAND(empty);
 ADD_COMMAND(emote);
+ADD_COMMAND(empty);
 ADD_COMMAND(enter);
 ADD_COMMAND(equipment);
 ADD_COMMAND(events);
@@ -240,8 +244,8 @@ ADD_COMMAND(sing);
 ADD_COMMAND(sip);
 ADD_COMMAND(sit);
 ADD_COMMAND(siteban);
-ADD_COMMAND(sleep);
 ADD_COMMAND(skills);
+ADD_COMMAND(sleep);
 ADD_COMMAND(sneak);
 ADD_COMMAND(snoop);
 ADD_COMMAND(songs);
@@ -299,6 +303,7 @@ ADD_COMMAND(world);
 ADD_COMMAND(write);
 ADD_COMMAND(zreset);
 
+
 int clearpath(char_data* ch, int room, int direc);
 void Dismount(char_data* ch, char_data* h, int pos);
 
@@ -342,7 +347,7 @@ void roll_abilities(char_data *ch);
 
 void give_reimb_items(char_data* ch, int level);
 
-bool use_breath(char_data* ch, char* argument, int cmd);
+bool use_breath(char_data* ch, const char* argument, int cmd);
 
 social_messg* find_action(int cmd);
 social_messg* find_action(const char* name);

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:09 $
-*  $Revision: 1.39 $
+*  $Date: 1999/11/24 21:06:34 $
+*  $Revision: 1.40.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -567,14 +567,14 @@ int mobile_sounds(char_data* ch)
 	if (ch->default_pos > POSITION_SLEEPING)
 	{
 	    if (GET_POS(ch) > POSITION_SLEEPING)
-		MakeNoise(ch->in_room, ss_data(ch->sounds),
-			  ss_data(ch->distant_snds));
+		MakeNoise(ch->in_room, ch->sounds, ch->distant_snds);
 	    else if (GET_POS(ch) == POSITION_SLEEPING)
 	    {
 		/*
 		 * snore 
 		 */	 
-		sprintf(buf, "%s snores loudly.\n\r", GET_NAME(ch));
+		snprintf(buf, sizeof(buf), 
+			 "%s snores loudly.\n\r", GET_NAME(ch));
 		MakeNoise(ch->in_room, buf, 
 			  "You hear a loud snore nearby.\n\r");
 	    }
@@ -584,9 +584,7 @@ int mobile_sounds(char_data* ch)
 	    /*
 	     * Make the sound
 	     */       
-	    MakeNoise(ch->in_room,
-		      ss_data(ch->sounds),
-		      ss_data(ch->distant_snds));
+	    MakeNoise(ch->in_room, ch->sounds, ch->distant_snds);
 	}
 
 	return 1;

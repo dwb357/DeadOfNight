@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/22 20:28:57 $
-*  $Revision: 1.161 $
+*  $Date: 1999/12/01 18:20:40 $
+*  $Revision: 1.162.2.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -98,7 +98,7 @@ void trans_affects(char_data *from, char_data *to)
 	af->transfer(to, from);
 }
 
-void do_reimburse(char_data *ch, char *argument, int cmd)
+void do_reimburse(COMMAND_ARGS)
 {
   char name[MAX_INPUT_LENGTH];
   char_data *victim;
@@ -169,7 +169,7 @@ void give_reimb_items(char_data* ch, int level)
 	    obj_to_char(obj, ch);
 }
 
-void do_auth(char_data *ch, char *argument, int cmd)
+void do_auth(COMMAND_ARGS)
 {
     char name[MAX_INPUT_LENGTH];
     char buf[256];
@@ -258,13 +258,13 @@ void do_auth(char_data *ch, char *argument, int cmd)
 		{
 		    print_ch(ch, "%-20s: %s\n",
 			     GET_REAL_NAME(d->character),
-			     ss_data(d->hostname));
+			     d->hostname.data());
 		}
 		else if(flag == -1)
 		{
 		    SEND_TO_Q(argument, d);
 		    SEND_TO_Q("\n\r", d);
-		    sprintf(buf, "do_auth: $n sent $N '%s'",
+		    snprintf(buf, sizeof(buf), "do_auth: $n sent $N '%s'",
 			    argument);
 		    act(buf, TRUE, ch, 0, d->character, TO_LOG);
 		}
@@ -298,7 +298,7 @@ void do_auth(char_data *ch, char *argument, int cmd)
 	send_to_char("That player was not found.\n\r", ch);
 }
 
-void do_passwd(char_data *ch, char *argument, int cmdnum)
+void do_passwd(COMMAND_ARGS)
 {
    char name[MAX_INPUT_LENGTH], npasswd[MAX_INPUT_LENGTH];
    char_data* player;
@@ -378,8 +378,7 @@ void do_passwd(char_data *ch, char *argument, int cmdnum)
        return;
    }
 
-   ss_free(player->password);
-   player->password = ss_make(crypt(npasswd, GET_NAME(ch)));
+   player->password = crypt(npasswd, GET_NAME(ch));
 
    if(player != ch)
    {
@@ -397,9 +396,9 @@ void do_passwd(char_data *ch, char *argument, int cmdnum)
    send_to_char("Changed\n\r", ch);
 }
 
-void do_instazone(char_data *ch, char *argument, int cmdnum)
+void do_instazone(COMMAND_ARGS)
 {
-    char cmd, c, buf[80];
+    char com, c, buf[80];
     int i, start_room, end_room, j, arg1, arg2, arg3;
     char_data *p;
     obj_data *o;
@@ -436,20 +435,20 @@ void do_instazone(char_data *ch, char *argument, int cmdnum)
 	     */
 	    CHAR_IN_LIST(p, room->people)
 		if (IS_NPC(p)) {
-		    cmd = 'M';
+		    com = 'M';
 		    arg1 = MobVnum(p);
 		    arg2 = mob_index[p->nr].number;
 		    arg3 = i;
-		    Zwrite(fp, cmd, 0, arg1, arg2, arg3, GET_NAME(p));
+		    Zwrite(fp, com, 0, arg1, arg2, arg3, GET_NAME(p));
 		    for (j = 1; j<MAX_WEAR; j++) {
 			if (p->equipment[j]) {
 			    if (p->equipment[j]->item_number >= 0) {
-				cmd = 'E'; 
+				com = 'E'; 
 				arg1 = ObjVnum(p->equipment[j]);
 				arg2 = obj_index[p->equipment[j]->item_number].number;
 				arg3 = j;
 				strcpy(buf, OBJ_SHORT(p->equipment[j]));
-				Zwrite(fp, cmd,1,arg1, arg2, arg3, 
+				Zwrite(fp, com,1,arg1, arg2, arg3, 
 				       buf);
 				RecZwriteObj(fp, p->equipment[j]);
 			    }
@@ -457,11 +456,11 @@ void do_instazone(char_data *ch, char *argument, int cmdnum)
 		    }
 		    OBJ_IN_LIST(o, p->carrying)
 			if (o->item_number >= 0) {
-			    cmd = 'G';
+			    com = 'G';
 			    arg1 = ObjVnum(o);
 			    arg2 = obj_index[o->item_number].number;
 			    arg3 = 0;
-			    Zwrite(fp, cmd, 1, arg1, arg2, arg3, OBJ_SHORT(o));
+			    Zwrite(fp, com, 1, arg1, arg2, arg3, OBJ_SHORT(o));
 			    RecZwriteObj(fp, o);
 			}
 		    END;
@@ -473,11 +472,11 @@ void do_instazone(char_data *ch, char *argument, int cmdnum)
 	     */
 	    OBJ_IN_LIST(o, room->contents)
 		if (o->item_number >= 0) {
-		    cmd = 'O';
+		    com = 'O';
 		    arg1 = ObjVnum(o);
 		    arg2 = obj_index[o->item_number].number;
 		    arg3 = i;
-		    Zwrite(fp, cmd, 0, arg1, arg2, arg3, OBJ_SHORT(o));
+		    Zwrite(fp, com, 0, arg1, arg2, arg3, OBJ_SHORT(o));
 		    RecZwriteObj(fp, o);
 		}
 	    END;
@@ -492,7 +491,7 @@ void do_instazone(char_data *ch, char *argument, int cmdnum)
 		 */
 		if (room->dir_option[j]) {  /* is a door */
 		    if (room->dir_option[j]->exit_info) {
-			cmd = 'D';
+			com = 'D';
 			arg1 = i ;
 			arg2 = j;
 			arg3 = 0;
@@ -502,7 +501,7 @@ void do_instazone(char_data *ch, char *argument, int cmdnum)
 			if (IS_SET(room->dir_option[j]->exit_info, EX_LOCKED)) {
 			    arg3 = 2;
 			}
-			Zwrite(fp, cmd, 0, arg1, arg2, arg3, room->name);
+			Zwrite(fp, com, 0, arg1, arg2, arg3, room->name);
 		    }
 		}
 	    }
@@ -513,7 +512,7 @@ void do_instazone(char_data *ch, char *argument, int cmdnum)
 }
 
 
-void do_highfive(char_data *ch, char *argument, int cmd)
+void do_highfive(COMMAND_ARGS)
 {
     char buf[MAX_INPUT_LENGTH];
     char_data *tch;
@@ -558,7 +557,7 @@ void do_highfive(char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_rload(char_data *ch, char *argument, int cmd)
+void do_rload(COMMAND_ARGS)
 {
   char i, fname[MAX_INPUT_LENGTH];
   int start= -1, end = -2; 
@@ -580,7 +579,7 @@ void do_rload(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_rsave(char_data *ch, char *argument, int cmd)
+void do_rsave(COMMAND_ARGS)
 {
     char i, buf[256], fname[MAX_INPUT_LENGTH];
     int start= -1, end = -2; 
@@ -603,14 +602,14 @@ void do_rsave(char_data *ch, char *argument, int cmd)
     }
    
     if ((start <= end) && (start != -1) && (end != -2)) {
-	sprintf(buf,"mv world/%s world/%s.bak", fname, fname);
+	snprintf(buf,sizeof(buf),"mv world/%s world/%s.bak", fname, fname);
 	system(buf);
 	RoomSave(ch,start,end, fname);
     }
 }
 
 
-void do_emote(char_data *ch, char *argument, int cmd)
+void do_emote(COMMAND_ARGS)
 {
     char buf[MAX_STRING_LENGTH];
 
@@ -629,11 +628,11 @@ void do_emote(char_data *ch, char *argument, int cmd)
 	send_to_char("Yes.. But what?\n\r", ch);
     else
     {
-	sprintf(buf,"~#c%ld %s", ch->Ident(), escape(argument));
+	snprintf(buf,sizeof(buf),"~#c%ld %s", ch->Ident(), escape(argument));
 	sub_write(buf, ch, FALSE, TO_ROOM);
 	if(IS_SET(ch->flags, PLR_ECHO))
 	{
-	    sprintf(buf, "%s %s", GET_NAME(ch), escape(argument));
+	    snprintf(buf, sizeof(buf), "%s %s", GET_NAME(ch), escape(argument));
 	    sub_write(buf, ch, FALSE, TO_CHAR);
 	}
 	else
@@ -643,7 +642,7 @@ void do_emote(char_data *ch, char *argument, int cmd)
 
 
 
-void do_echo(char_data *ch, char *argument, int cmd)
+void do_echo(COMMAND_ARGS)
 {
     char buf[MAX_INPUT_LENGTH + 3];
 	
@@ -656,7 +655,7 @@ void do_echo(char_data *ch, char *argument, int cmd)
     }
     else
     {
-        sprintf(buf,"%s\n\r", argument);
+        snprintf(buf,sizeof(buf),"%s\n\r", argument);
 	if(!IS_SET(ch->flags, PLR_ECHO))
 	    send_to_room_except(buf, ch->in_room, ch);
 	else
@@ -665,7 +664,7 @@ void do_echo(char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_system(char_data *ch, char *argument, int cmd)
+void do_system(COMMAND_ARGS)
 {
 	char buf[256];
 	
@@ -678,14 +677,14 @@ void do_system(char_data *ch, char *argument, int cmd)
 	if(!*argument)
 		send_to_char("That must be a mistake...\n\r", ch);
 	else	{
-		sprintf(buf,"\n\r%s\n\r", argument);
+		snprintf(buf,sizeof(buf),"\n\r%s\n\r", argument);
                 send_to_all_regardless(buf);
 	}
 }
 
 
 
-void do_trans(char_data *ch, char *argument, int cmd)
+void do_trans(COMMAND_ARGS)
 {
     descriptor_data *i;
     char_data *victim;
@@ -744,7 +743,7 @@ void do_trans(char_data *ch, char *argument, int cmd)
 
 
 
-void do_at(char_data *ch, char *argument, int cmd)
+void do_at(COMMAND_ARGS)
 {
     char command[MAX_INPUT_LENGTH], loc_str[MAX_INPUT_LENGTH];
     int loc_nr, location, original_loc;
@@ -824,7 +823,7 @@ void do_at(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_goto(char_data *ch, char *argument, int cmd)
+void do_goto(COMMAND_ARGS)
 {
     char buf[MAX_INPUT_LENGTH];
     int loc_nr, location;
@@ -991,7 +990,7 @@ void do_goto(char_data *ch, char *argument, int cmd)
 
 
 
-void do_stat(char_data *ch, char *argument, int cmd)
+void do_stat(COMMAND_ARGS)
 {
     affected_type *aff;
     obj_affected_type *at;
@@ -1024,8 +1023,8 @@ void do_stat(char_data *ch, char *argument, int cmd)
     {
 	/* stats on room */
 	rm = real_roomp(ch->in_room);
-	sb.printf("Room name: %s, Of zone : %d. V-Number : %ld, In room : %ld\n\r",
-		  rm->name, rm->zone, rm->number, ch->in_room);
+	sb.printf("Room name: %s, Of zone: %d. V-Number: %ld, In room: %ld\n\r",
+		  rm->name.data(), rm->zone, rm->number, ch->in_room);
       
 	sb.append("Sector type: ");
 	sprinttype(rm->sector_type,sector_types,buf);
@@ -1044,8 +1043,7 @@ void do_stat(char_data *ch, char *argument, int cmd)
       
 	sb.append("\n\rRoom flags: ");
 	sprintbit((unsigned long) rm->room_flags,room_bits,buf);
-	sprintf(buf, "  light: %d", rm->light);
-	sb.append(buf);
+	sb.printf("  light: %d", rm->light);
 	if(!IS_SET(rm->room_flags, INDOORS))
 	    sb.printf("+%d\n\r", ambient_light);
 	else
@@ -1066,10 +1064,15 @@ void do_stat(char_data *ch, char *argument, int cmd)
 	sb.append(rm->description);
       
 	sb.append("Extra description keywords(s): ");
-	if(rm->ex_description) {
+	if(rm->ex_descriptions.size()) {
 	    sb.append("\n\r");
-	    for (desc = rm->ex_description; desc; desc = desc->next) {
-		sb.append(ss_data(desc->keyword));
+
+	    vector<extra_descr_data>::const_iterator desc;
+	    for(desc = rm->ex_descriptions.begin() ;
+		desc != rm->ex_descriptions.end() ;
+		desc++)
+	    {
+		sb.append((*desc).keyword);
 		sb.append("\n\r");
 	    }
 	    sb.append("\n\r");
@@ -1120,7 +1123,7 @@ void do_stat(char_data *ch, char *argument, int cmd)
 	    sb.append("\n\r------ Spirits Present ------\n\r");
 	    for(md = rm->deaths ; md ; md = md->next)
 	    {
-		char*	name = ss_data(mob_index[real_mobile(md->mob)].name);
+		const char*	name = mob_index[real_mobile(md->mob)].name;
 		
 		sb.printf("%2d - %5ld - %s\n\r", md->count, md->mob, name);
 	    }
@@ -1162,10 +1165,9 @@ void do_stat(char_data *ch, char *argument, int cmd)
 	sprinttype(k->sex, sex_types, buf);
 	sb.append(buf);
 	
-	sprintf(buf, " %s - Name: '%s' [R-Number%d], In room [%ld]",
-		(!IS_NPC(k) ? "PC" : (!IS_MOB(k) ? "NPC" : "MOB")),
-		GET_NAME(k), k->nr, k->in_room);
-	sb.append(buf);
+	sb.printf(" %s - Name: '%s' [R-Number%d], In room [%ld]",
+		  (!IS_NPC(k) ? "PC" : (!IS_MOB(k) ? "NPC" : "MOB")),
+		  GET_NAME(k), k->nr, k->in_room);
 
 	if(IS_SET(k->delete_flag, DELETE))
 	    sb.append(" DELETE");
@@ -1182,27 +1184,27 @@ void do_stat(char_data *ch, char *argument, int cmd)
 	    sb.printf("File version: %d", k->file_version);
 	
 	sb.append("\n\rShort description: ");
-	sb.append(k->short_descr ? ss_data(k->short_descr) : "None");
+	sb.append(k->short_descr.length() ? k->short_descr.data() : "None");
 	sb.append("\n\r");
       
 	sb.append("Title: ");
-	sb.append(k->title ? ss_data(k->title) : "None");
+	sb.append(k->title.length() ? k->title.data() : "None");
 	sb.append("\n\r");
       
 	sb.append("Long description: ");
-	sb.append((k->long_descr ? ss_data(k->long_descr) : "None"));
+	sb.append((k->long_descr.length() ? k->long_descr.data() : "None"));
 	sb.append("\n\r");
       
 	sb.append("Description:\n\r");
-	sb.append((k->description ? ss_data(k->description) : "None"));
+	sb.append((k->description.length() ? k->description.data() : "None"));
 	sb.append("\n\r");
       
 	sb.append("Local sounds: ");
-	sb.append(k->sounds ? ss_data(k->sounds) : "None");
+	sb.append(k->sounds.length() ? k->sounds.data() : "None");
 	sb.append("\n\r");
 
 	sb.append("Distant sounds: ");
-	sb.append((k->distant_snds ? ss_data(k->distant_snds) : "None"));
+	sb.append((k->distant_snds.length() ? k->distant_snds.data() : "None"));
 	sb.append("\n\r");
 
 	sb.append("Class: ");
@@ -1299,7 +1301,7 @@ void do_stat(char_data *ch, char *argument, int cmd)
 	    sb.append("  From: ");
 	    sb.append("Connected from: ");
 	    if(k->desc->hostname)
-		sb.append(ss_data(k->desc->hostname)); 
+		sb.append(k->desc->hostname); 
 	    else
 		sb.append("nowhere!!");
 	    sb.append("\n\r");
@@ -1391,17 +1393,17 @@ void do_stat(char_data *ch, char *argument, int cmd)
 	END;
 	
 	/* immunities */
-	sb.append("\n\r\n\rImmune to:"); 
+	sb.append("\n\r\n\rImmune to: "); 
 	sprintbit(k->immune, immunity_names, buf);
 	sb.append(buf);
 
 	/* resistances */
-	sb.append("\n\rResistant to:"); 
+	sb.append("\n\rResistant to: "); 
 	sprintbit(k->resist, immunity_names, buf);
 	sb.append(buf);
 
 	/* Susceptible */
-	sb.append("\n\rSusceptible to:"); 
+	sb.append("\n\rSusceptible to: "); 
 	sprintbit(k->susc, immunity_names, buf);
 	sb.append(buf);
 
@@ -1423,7 +1425,7 @@ void do_stat(char_data *ch, char *argument, int cmd)
 	    {
 		spell_info*	spell = spell_by_number(aff->type());
 
-		sb.printf("%5.5s : '%s'\n\r",
+		sb.printf("%5.5s: '%s'\n\r",
 			  spell ? spell->stype() : "spell?",
 			  spell_name(aff->type()));
 		
@@ -1495,13 +1497,17 @@ void do_stat(char_data *ch, char *argument, int cmd)
 		  (OBJ_DESC(j) ? OBJ_DESC(j) : "None") );
 
 	if(GET_TRUST(ch) >= TRUST_IMP)
-	    sb.printf("Loader: %s\n\r", ss_data(j->loader));
+	    sb.printf("Loader: %s\n\r", j->loader.data());
 	
-	if(j->ex_description)
+	if(j->ex_descriptions.size())
 	{
 	    sb.append("Extra description keyword(s):\n\r----------\n\r");
-	    for (desc = j->ex_description; desc; desc = desc->next) {
-		sb.append(ss_data(desc->keyword));
+	    vector<extra_descr_data>::const_iterator desc;
+	    for(desc = j->ex_descriptions.begin() ;
+		desc != j->ex_descriptions.end() ;
+		desc++)
+	    {
+		sb.append((*desc).keyword);
 		sb.append("\n\r");
 	    }
 	    sb.append("----------\n\r");
@@ -1510,7 +1516,7 @@ void do_stat(char_data *ch, char *argument, int cmd)
 	    sb.append(buf);
 	}
       
-	sb.append("Can be worn on :");
+	sb.append("Can be worn on: ");
 	sprintbit(j->wear_flags,wear_bits,buf);
 	sb.append(buf);
 	sb.append("\n\r");
@@ -1552,17 +1558,17 @@ void do_stat(char_data *ch, char *argument, int cmd)
 	sb.append("\n\r");
 	
 	switch (j->type_flag) {
-	case ITEM_LIGHT : 
+	case ITEM_LIGHT: 
 	    sb.printf(
-		"Colour : [%ld]\n\rType : [%ld]\n\rHours : [%ld]\n\rIntensity: [%ld]\n\r",
+		"Colour: [%ld]\n\rType: [%ld]\n\rHours: [%ld]\n\rIntensity: [%ld]\n\r",
 		j->value[0],
 		j->value[1],
 		j->value[2],
 		j->value[3]);
 	    break;
-	case ITEM_SCROLL : 
-	case ITEM_POTION : 
-	    sb.printf("Level: %ld  Spells : %s, %s, %s",
+	case ITEM_SCROLL: 
+	case ITEM_POTION: 
+	    sb.printf("Level: %ld  Spells: %s, %s, %s",
 		      j->value[0],
 		      j->value[1] > 1
 		      ? spell_name(j->value[1]) : "none",
@@ -1571,9 +1577,9 @@ void do_stat(char_data *ch, char *argument, int cmd)
 		      j->value[3] > 1
 		      ? spell_name(j->value[3]) : "none");
 	    break;
-	case ITEM_WAND : 
-	case ITEM_STAFF : 
-	    sb.printf("Level: %ld\n\rSpell : %s\n\rCharges: %ld/%ld",
+	case ITEM_WAND: 
+	case ITEM_STAFF: 
+	    sb.printf("Level: %ld\n\rSpell: %s\n\rCharges: %ld/%ld",
 		      j->value[0],
 		      spell_name(j->value[3]),
 		      j->value[2],
@@ -1584,13 +1590,13 @@ void do_stat(char_data *ch, char *argument, int cmd)
 		      attack_hit_text[j->value[3]].plural,
 		      j->value[1], j->value[2]);
 	    break;
-	case ITEM_FIREWEAPON : 
+	case ITEM_FIREWEAPON: 
 	    sb.printf("Strength to draw: %ld\n\rMax range/Todam: %ld\n\rType: %ld",
 		      j->value[0],
 		      j->value[2],
 		      j->value[3]);
 	    break;
-	case ITEM_MISSILE : 
+	case ITEM_MISSILE: 
 	    sb.printf("Percentage chance of breaking: %ld\n\rDamage: %ldD%ld\n\rType: %ld",
 		      j->value[0],
 		      j->value[1],
@@ -1598,7 +1604,7 @@ void do_stat(char_data *ch, char *argument, int cmd)
 		      j->value[3]);
 	    break;
 	case ITEM_ARMOR :
-	    sb.printf("AC-apply : [%ld]\n\rFull Strength : [%ld]",
+	    sb.printf("AC-apply: [%ld]\n\rFull Strength: [%ld]",
 		      j->value[0],
 		      j->value[1]);
 	
@@ -1611,7 +1617,7 @@ void do_stat(char_data *ch, char *argument, int cmd)
 		      j->value[3]);
 	    break;
 	case ITEM_CONTAINER :
-	    sb.printf("Max-contains : %ld\n\rLocktype : %ld\n\rKey: %ld\n\rCorpse : %s",
+	    sb.printf("Max-contains: %ld\n\rLocktype: %ld\n\rKey: %ld\n\rCorpse: %s",
 		      j->value[0],
 		      j->value[1],
 		      j->value[2],
@@ -1620,20 +1626,20 @@ void do_stat(char_data *ch, char *argument, int cmd)
 	case ITEM_DRINKCON :
 	    sprinttype(j->value[2],drinknames,buf2);
 	    sb.printf(
-		"Max-contains : %ld\n\rContains : %ld\n\rPoisoned : %ld\n\rLiquid: %s",
+		"Max-contains: %ld\n\rContains: %ld\n\rPoisoned: %ld\n\rLiquid: %s",
 		j->value[0],
 		j->value[1],
 		j->value[3],
 		buf2);
 	    break;
 	case ITEM_NOTE :
-	    sb.printf("Tongue : %ld", j->value[0]);
+	    sb.printf("Tongue: %ld", j->value[0]);
 	    break;
 	case ITEM_KEY :
-	    sb.printf("Keytype : %ld", j->value[0]);
+	    sb.printf("Keytype: %ld", j->value[0]);
 	    break;
 	case ITEM_FOOD :
-	    sb.printf("Makes full : %ld\n\rPoisoned : %ld",
+	    sb.printf("Makes full: %ld\n\rPoisoned: %ld",
 		      j->value[0],
 		      j->value[3]);
 	    break;
@@ -1643,7 +1649,7 @@ void do_stat(char_data *ch, char *argument, int cmd)
 		      buf2, j->value[1], j->value[2]);
 	    break;
 	default:
-	    sb.printf("Values 0-3 : [%ld] [%ld] [%ld] [%ld]",
+	    sb.printf("Values 0-3: [%ld] [%ld] [%ld] [%ld]",
 		      j->value[0],
 		      j->value[1],
 		      j->value[2],
@@ -1668,13 +1674,13 @@ void do_stat(char_data *ch, char *argument, int cmd)
 	    obj_data* obj;
 
 	    sb.append("Contains :\n\r");
-	    OBJ_IN_LIST(obj, j->contains)
+	    OBJ_IN_LIST(obj, j->contains) {
 		sb.append(fname(OBJ_NAME(obj)));
-	    sb.append("\n\r");
-	    END;
+	        sb.append("\n\r");
+	    } END;
 	}
 	else
-	    sb.append("Contains : Nothing\n\r");
+	    sb.append("Contains: Nothing\n\r");
       
 	found = FALSE;
 	for(at = j->affected, i=0 ; i<MAX_OBJ_AFFECT ; at++, i++) {
@@ -1690,14 +1696,14 @@ void do_stat(char_data *ch, char *argument, int cmd)
 		case APPLY_SPELL:
 		{
 		    sprintbit(at->modifier, affected_bits, buf3);
-		    sb.printf("    Affects : %s By %s\n\r", buf2, buf3);
+		    sb.printf("    Affects: %s By %s\n\r", buf2, buf3);
 		}
 		break;
 
 		case APPLY_WEAPON_SPELL:
 		case APPLY_EAT_SPELL:
 		{
-		    sb.printf("    Affects : %s By %s\n\r", buf2,
+		    sb.printf("    Affects: %s By %s\n\r", buf2,
 			      spell_name(at->modifier));
 		}
 		break;
@@ -1707,12 +1713,12 @@ void do_stat(char_data *ch, char *argument, int cmd)
 		case APPLY_SUSC:
 		{
 		    sprintbit(at->modifier, immunity_names, buf3);
-		    sb.printf("    Affects : %s By %s\n\r", buf2, buf3);
+		    sb.printf("    Affects: %s By %s\n\r", buf2, buf3);
 		}
 		break;
 
 		default:
-		    sb.printf("    Affects : %s By %ld\n\r", buf2,
+		    sb.printf("    Affects: %s By %ld\n\r", buf2,
 			      at->modifier);
 		}
 	    }
@@ -1727,7 +1733,7 @@ void do_stat(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_viewfile(char_data *ch, char *argument, int cmd)
+void do_viewfile(COMMAND_ARGS)
 {
     char namefile[MAX_INPUT_LENGTH];
     char bigbuf[32000];
@@ -1749,7 +1755,7 @@ void do_viewfile(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_set(char_data *ch, char *argument, int cmd)
+void do_set(COMMAND_ARGS)
 {
     char field[MAX_INPUT_LENGTH], name[MAX_INPUT_LENGTH], parmstr[MAX_INPUT_LENGTH], buf2[MAX_INPUT_LENGTH], str[MAX_INPUT_LENGTH];
     char_data *mob;
@@ -2053,7 +2059,7 @@ void do_set(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_shutdow(char_data *ch, char *argument, int cmd)
+void do_shutdow(COMMAND_ARGS)
 {
 	send_to_char("If you want to shut something down - say so!\n\r", ch);
 }
@@ -2125,7 +2131,7 @@ public:
 	int warning;
 	char buf[100];
 
-	sprintf(buf,
+	snprintf(buf,sizeof(buf),
 		"\n\rThe game will autoreboot in %d minute%s.\n\r\n\r",
 		delta, delta == 1 ? "" : "s");
 
@@ -2156,36 +2162,36 @@ private:
     long	m_time;
 };
 
-void do_shutdown(char_data *ch, char *argument, int cmd)
+void do_shutdown(COMMAND_ARGS)
 {
-    char buf[MAX_INPUT_LENGTH], arg[MAX_INPUT_LENGTH];
+    char buf[MAX_INPUT_LENGTH], flag[MAX_INPUT_LENGTH];
     int tm = 0;
 
     if (IS_NPC(ch))
 	return;
 
-    argument = one_argument(argument, arg);
+    argument = one_argument(argument, flag);
 
-    if (!*arg || !str_cmp(arg, "shutdown"))
+    if (!*flag || !str_cmp(flag, "shutdown"))
     {
 	print_log("Shutdown by %s.", GET_REAL_NAME(ch) );
-	sprintf(buf, "%s reaches down and smashes the world flat!\n\r",
+	snprintf(buf, sizeof(buf),"%s reaches down and smashes the world flat!\n\r",
 		GET_NAME(ch));
 	send_to_all_regardless(buf);
 	goaway = 1;
     }
-    else if (!str_cmp(arg, "reboot"))
+    else if (!str_cmp(flag, "reboot"))
     {
 	print_log("Reboot by %s.", GET_REAL_NAME(ch));
-	sprintf(buf, "%s grabs the edge of the world and shakes it like a carpet!\n\r", GET_NAME(ch));
+	snprintf(buf, sizeof(buf),"%s grabs the edge of the world and shakes it like a carpet!\n\r", GET_NAME(ch));
 	send_to_all_regardless(buf);
 	goaway = -1;
     }
-    else if (!str_cmp(arg, "timed"))
+    else if (!str_cmp(flag, "timed"))
     {
-	one_argument(argument, arg);
+	one_argument(argument, flag);
 
-	if (!*arg)
+	if (!*flag)
 	{
 	    if (!shutdown_event)
 		send_to_char("No shutdown is scheduled.\n\r", ch);
@@ -2196,7 +2202,7 @@ void do_shutdown(char_data *ch, char *argument, int cmd)
 			 tm / 60, tm % 60);
 	    }
 	}
-	else if ((tm = atoi(arg)) > 0)
+	else if ((tm = atoi(flag)) > 0)
 	{
 	    if (shutdown_event)
 	    {
@@ -2209,7 +2215,7 @@ void do_shutdown(char_data *ch, char *argument, int cmd)
 	    new shutdown_event_t(tm * 60 + time(0));
 
 	    send_to_char("Okay.\n\r", ch);
-	    sprintf(buf, "Automatic shutdown started by %s for %d minutes.",
+	    snprintf(buf, sizeof(buf),"Automatic shutdown started by %s for %d minutes.",
 		    GET_NAME(ch), tm);
 	    slog(buf);
 	    WriteToImmort(buf, GET_INVIS_LEV(ch));
@@ -2218,7 +2224,7 @@ void do_shutdown(char_data *ch, char *argument, int cmd)
 	    send_to_char(
 		"If you want to shutdown now, just use \"shutdown\".\n\r", ch);
     }
-    else if (!str_cmp(arg, "cancel"))
+    else if (!str_cmp(flag, "cancel"))
     {
 	if (!shutdown_event)
 	    send_to_char("No shutdown had been scheduled.\n\r", ch);
@@ -2227,7 +2233,7 @@ void do_shutdown(char_data *ch, char *argument, int cmd)
 	    delete shutdown_event;
 	    send_to_char("Okay.\n\r", ch);
 	    send_to_all("Automatic shutdown has been canceled.\n\r");
-	    sprintf(buf, "Shutdown canceled by %s.", GET_NAME(ch));
+	    snprintf(buf, sizeof(buf), "Shutdown canceled by %s.", GET_NAME(ch));
 	    slog(buf);
 	    WriteToImmort(buf, GET_INVIS_LEV(ch));
 	}
@@ -2238,9 +2244,9 @@ void do_shutdown(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_snoop(char_data *ch, char *argument, int cmd)
+void do_snoop(COMMAND_ARGS)
 {
-  char arg[MAX_STRING_LENGTH];
+  char targ[MAX_STRING_LENGTH];
   char_data *victim;
   
   if (!ch->desc)
@@ -2249,9 +2255,9 @@ void do_snoop(char_data *ch, char *argument, int cmd)
   if (IS_NPC(ch))
     return;
   
-  only_argument(argument, arg);
+  only_argument(argument, targ);
   
-  if(!*arg)
+  if(!*targ)
   {
       if(ch->desc && ch->desc->snoop.snooping)
       {
@@ -2263,7 +2269,7 @@ void do_snoop(char_data *ch, char *argument, int cmd)
       return;
   }
   
-  if(!(victim=get_char_vis(ch, arg)) || (!CAN_SEE(ch,victim)))	{
+  if(!(victim=get_char_vis(ch, targ)) || (!CAN_SEE(ch,victim)))	{
     send_to_char("No such person around.\n\r",ch);
     return;
   }
@@ -2309,9 +2315,9 @@ void do_snoop(char_data *ch, char *argument, int cmd)
 
 
 
-void do_switch(char_data *ch, char *argument, int cmd)
+void do_switch(COMMAND_ARGS)
 {
-    char arg[MAX_INPUT_LENGTH];
+    char targ[MAX_INPUT_LENGTH];
     char_data *victim;
  
     if(!ch->desc)
@@ -2320,11 +2326,11 @@ void do_switch(char_data *ch, char *argument, int cmd)
     if (IS_NPC(ch))
 	return;
   
-    only_argument(argument, arg);
+    only_argument(argument, targ);
   
-    if (!*arg)	
+    if (!*targ)	
 	send_to_char("Switch with who?\n\r", ch);
-    else if (!(victim = get_char_vis(ch, arg)))
+    else if (!(victim = get_char_vis(ch, targ)))
 	send_to_char("They aren't here.\n\r", ch);
     else if (ch == victim)   
 	send_to_char("He he he... We are jolly funny today, eh?\n\r", ch);
@@ -2359,7 +2365,7 @@ void trans_fights(char_data *old, char_data *to)
     }
 }
 
-void do_return(char_data *ch, char *argument, int cmd)
+void do_return(COMMAND_ARGS)
 {
   char_data *per;
 
@@ -2410,7 +2416,7 @@ void do_return(char_data *ch, char *argument, int cmd)
   WAIT_STATE(per, 18);
 }
 
-void do_force(char_data *ch, char *argument, int cmd)
+void do_force(COMMAND_ARGS)
 {
     descriptor_data *i;
     char_data *vict;
@@ -2422,7 +2428,7 @@ void do_force(char_data *ch, char *argument, int cmd)
   
     half_chop(argument, name, to_force);
   
-    sprintf(buf, "$n has forced you to '%s'.", to_force); 
+    snprintf(buf, sizeof(buf), "$n has forced you to '%s'.", to_force); 
 
     if (!*name || !*to_force)
 	send_to_char("Who do you wish to force to do what?\n\r", ch);
@@ -2482,7 +2488,7 @@ void do_force(char_data *ch, char *argument, int cmd)
 
 
 
-void do_expset(char_data *ch, char *argument, int cmd)
+void do_expset(COMMAND_ARGS)
 {
     char name[MAX_INPUT_LENGTH], parmstr[MAX_INPUT_LENGTH];
     char_data *mob;
@@ -2537,7 +2543,7 @@ void do_expset(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_csocket(char_data *ch, char *argument, int cmd)
+void do_csocket(COMMAND_ARGS)
 {
     int i;
     descriptor_data *d;
@@ -2572,7 +2578,7 @@ void do_csocket(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_freeze(char_data *ch, char *argument, int cmd)
+void do_freeze(COMMAND_ARGS)
 {
     char_data *mob;
     char name[MAX_INPUT_LENGTH],*arg2;
@@ -2595,7 +2601,7 @@ void do_freeze(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_zreset(char_data *ch, char *argument, int cmd)
+void do_zreset(COMMAND_ARGS)
 {
   int z, i;
 
@@ -2614,7 +2620,7 @@ void do_zreset(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_make(char_data *ch, char *argument, int cmd)
+void do_make(COMMAND_ARGS)
 {
     char_data *mob;
     obj_data *obj;
@@ -2871,7 +2877,7 @@ static void purge_one_room(int rnum, room_data *rp, int *range)
 void purge_char(char_data* vict);
 
 /* clean a room of all mobiles and objects */
-void do_purge(char_data *ch, char *argument, int cmd)
+void do_purge(COMMAND_ARGS)
 {
     char_data *vict = NULL;
     obj_data *obj;
@@ -3203,7 +3209,7 @@ void do_start(char_data *ch)
 }
 
 
-void do_advance(char_data *ch, char *argument, int cmd)
+void do_advance(COMMAND_ARGS)
 {
     char_data *victim;
     char name[MAX_INPUT_LENGTH];
@@ -3287,7 +3293,7 @@ void do_advance(char_data *ch, char *argument, int cmd)
     send_to_char("Character is now advanced.\n\r", ch);
 }
 
-void do_reroll(char_data *ch, char *argument, int cmd)
+void do_reroll(COMMAND_ARGS)
 {
     char_data *victim;
     char buf[MAX_INPUT_LENGTH];
@@ -3359,7 +3365,7 @@ void restore_one(char_data* victim, char_data* ch)
 	FALSE, victim, 0, ch, TO_CHAR);
 }
 
-void do_restore(char_data *ch, char *argument, int cmd)
+void do_restore(COMMAND_ARGS)
 {
     char_data *victim;
     char buf[MAX_INPUT_LENGTH];
@@ -3412,38 +3418,33 @@ void do_restore(char_data *ch, char *argument, int cmd)
 	restore_one(victim, ch);
 }
 
-void do_noshout(char_data *ch, char *argument, int cmd)
+void do_noshout(COMMAND_ARGS)
 {
     send_to_char("use \"set noshout\" instead\n\r", ch);
 }
 
-void do_nohassle(char_data *ch, char *argument, int cmd)
+void do_nohassle(COMMAND_ARGS)
 {
     send_to_char("use \"set nohassle\" instead\n\r", ch);
 }
 
-void do_stealth(char_data *ch, char *argument, int cmd)
+void do_stealth(COMMAND_ARGS)
 {
     send_to_char("use \"set stealth\" instead", ch);
 }
 
 static void print_room(int rnum, room_data *rp, string_block *sb)
 {
-    char	buf[MAX_STRING_LENGTH];
     char buf2[MAX_STRING_LENGTH];
     
     if ((rp->sector_type < 0) || (rp->sector_type > 9)) { /* non-optimal */
 	rp->sector_type = 0;
     }
-    sprintf(buf, "%5ld %4d %-12s %s", rp->number, rnum,
-	    sector_types[rp->sector_type], (rp->name?rp->name:"Empty"));
-    strcat(buf, " [");
-    
+
     sprintbit(rp->room_flags, room_bits, buf2);
-    strcat(buf, buf2);
-    strcat(buf, "]\n\r");
-    
-    sb->append(buf);
+
+    sb->printf("%5ld %4d %-12s %s [%s]\n\r", rp->number, rnum,
+	       sector_types[rp->sector_type], rp->name.data(), buf2);
 }
 
 static void print_death_room(int rnum, room_data *rp, void *sb)
@@ -3475,9 +3476,8 @@ static void show_room_zone(int rnum, room_data *rp, void* data)
 	return;			/* optimize later*/
     
     if (srzs->blank && (srzs->lastblank+1 != rp->number) ) {
-	sprintf(buf, "rooms %d-%d are blank\n\r", srzs->startblank,
-		srzs->lastblank);
-	srzs->sb->append(buf);
+	srzs->sb->printf("rooms %d-%d are blank\n\r",
+			 srzs->startblank, srzs->lastblank);
 	srzs->blank = 0;
     }
     if (1==sscanf(rp->name, "%d", &srzs->lastblank) &&
@@ -3488,8 +3488,8 @@ static void show_room_zone(int rnum, room_data *rp, void* data)
 	}
 	return;
     } else if (srzs->blank) {
-	sprintf(buf, "rooms %d-%d are blank\n\r", srzs->startblank, srzs->lastblank);
-	srzs->sb->append(buf);
+	srzs->sb->printf("rooms %d-%d are blank\n\r",
+			 srzs->startblank, srzs->lastblank);
 	srzs->blank = 0;
     }
     
@@ -3568,7 +3568,7 @@ static void show_obj_key(int rnum, obj_data *obj, void *data)
 }
 
 
-void do_show(char_data *ch, char *argument, int cmd)
+void do_show(COMMAND_ARGS)
 {
     int	zone;
     char buf[MAX_STRING_LENGTH], zonenum[MAX_INPUT_LENGTH];
@@ -3638,13 +3638,12 @@ void do_show(char_data *ch, char *argument, int cmd)
 		if((*it).pos)
 		{
 		    if((zone >= 0) ? (objn<bottom || objn>top)
-		       : !isname(zonenum, ss_data((*it).name)))
+		       : !isname(zonenum, (*it).name))
 			continue;	/* optimize later*/
 		    
-		    sprintf(buf,"%5d %4d %4d  %s\n\r", 
-			    objn, (*it).number, (*it).limit,
-			    ss_data((*it).name));
-		    sb.append(buf);
+		    sb.printf("%5d %4d %4d  %s\n\r", 
+			      objn, (*it).number, (*it).limit,
+			      (*it).name.data());
 		}
 	}
 	
@@ -3792,21 +3791,21 @@ private:
     CHARACTER		m_who;
 };
 
-void do_debug(char_data *ch, char *argument, int cmd)
+void do_debug(COMMAND_ARGS)
 {
-    char arg[MAX_INPUT_LENGTH];
+    char flag[MAX_INPUT_LENGTH];
     
-    argument = one_argument(argument, arg);
+    argument = one_argument(argument, flag);
     
-    if(!*arg)
+    if(!*flag)
 	return;
     
-    switch(atoi(arg))
+    switch(atoi(flag))
     {
     case 1:
 #ifndef USE_GC
-	one_argument(argument, arg);
-	malloc_debug(atoi(arg));
+	one_argument(argument, flag);
+	malloc_debug(atoi(flag));
 #else
 	send_to_char("memory debugging disabled with GC in use\n\r", ch);
 #endif
@@ -3861,13 +3860,13 @@ void do_debug(char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_home(char_data *ch, char *arg, int cmd)
+void do_home(COMMAND_ARGS)
 {
     send_to_char("The home command has been replaced with \"set home\"\n\r",
 		 ch);
 }
 
-void do_invis(char_data *ch, char *argument, int cmd)
+void do_invis(COMMAND_ARGS)
 {
     int	level;
     
@@ -3895,7 +3894,7 @@ void do_invis(char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_create( char_data *ch, char *argument, int cmd)
+void do_create(COMMAND_ARGS)
 {
     int i, count, start, end;
     
@@ -3946,9 +3945,9 @@ void CreateOneRoom(dword loc_nr)
 
 	rp->zone = it - zone_table.begin();
     }
-    sprintf(buf, "%ld", loc_nr);
-    rp->name = (char *)str_dup(buf);
-    rp->description = (char *)str_dup("Empty\n");
+    snprintf(buf, sizeof(buf), "%ld", loc_nr);
+    rp->name = buf;
+    rp->description = "Empty\n";
 }
 
 typedef struct
@@ -3971,7 +3970,7 @@ flag_table* find_flag(const char* str, flag_table* table)
     return NULL;
 }
 
-void do_judge( char_data *ch, char *argument, int cmd)
+void do_judge(COMMAND_ARGS)
 {
     char	buf[MAX_INPUT_LENGTH];
     struct	char_data* victim;
@@ -4050,16 +4049,16 @@ void do_judge( char_data *ch, char *argument, int cmd)
 	
 	if(ch != victim)
 	{
-	    sprintf(buf, "You judge $N %s", the_flag->mesg);
+	    snprintf(buf, sizeof(buf), "You judge $N %s", the_flag->mesg);
 	    act(buf, FALSE, ch, NULL, victim, TO_CHAR);
-	    sprintf(buf, "$n has judged you %s", the_flag->mesg);
+	    snprintf(buf, sizeof(buf), "$n has judged you %s", the_flag->mesg);
 	    act(buf, FALSE, ch, NULL, victim, TO_VICT);
 	}
 	else
 	{
 	    print_ch(ch, "You judge yourself %s\n\r", the_flag->mesg);
 	}
-	sprintf(buf, "$n has judged $N %s", the_flag->mesg);
+	snprintf(buf, sizeof(buf), "$n has judged $N %s", the_flag->mesg);
 	act(buf, FALSE, ch, NULL, victim, TO_WORLD_NOTVICT);
     }
 }
@@ -4074,11 +4073,11 @@ int finger_input(process_t* proc, char* line, int len)
     return 0;
 }
 
-void do_finger(char_data *ch, char *argument, int cmd)
+void do_finger(COMMAND_ARGS)
 {
     char_data*	victim;
-    char*		arg;
-    char		buf[256];
+    const char*	targ;
+    char	buf[256];
     
     one_argument(argument, buf);
     
@@ -4094,24 +4093,24 @@ void do_finger(char_data *ch, char *argument, int cmd)
 	return;
     }
     
-    arg = ss_data(victim->hostname);
-    while(*arg == '?')
-	arg++;
+    targ = victim->hostname;
+    while(*targ == '?')
+	targ++;
 
-    if(!strchr(arg, '@'))
+    if(!strchr(targ, '@'))
     {
-	memmove(buf + 1, arg, strlen(arg) + 1);
+	memmove(buf + 1, targ, strlen(targ) + 1);
 	buf[0] = '@';
-	arg = buf;
+	targ = buf;
     }
     
     if(!(process_create((void*) ch->Ident(), 
 			NULL, finger_input, finger_input,
-			"/usr/bin/finger", "finger", arg, NULL)))
+			"/usr/bin/finger", "finger", targ, NULL)))
 	send_to_char("Can't launch finger.\n\r", ch);
 }
 
-void do_skills(char_data *ch, char *argument, int cmd)
+void do_skills(COMMAND_ARGS)
 {
     char name[MAX_INPUT_LENGTH];
     char skill[MAX_INPUT_LENGTH];
@@ -4184,7 +4183,7 @@ void do_skills(char_data *ch, char *argument, int cmd)
 	     CanLearn(victim, sinfo) ? ' ' : '*');
 }
 
-void do_wizlock(char_data *ch, char *argument, int cmd)
+void do_wizlock(COMMAND_ARGS)
 {
     FILE *fp;
     char *test;
@@ -4232,7 +4231,7 @@ void do_wizlock(char_data *ch, char *argument, int cmd)
 	send_to_char("Usage: wizlock <level>|on|off\n\r", ch);
 }
 
-void do_bolt(char_data *ch, char *argument, int cmd)
+void do_bolt(COMMAND_ARGS)
 {
     char	name[MAX_INPUT_LENGTH];
     char_data*	victim;

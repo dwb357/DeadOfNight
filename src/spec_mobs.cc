@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/29 20:43:10 $
-*  $Revision: 1.105 $
+*  $Date: 1999/11/24 21:06:38 $
+*  $Revision: 1.106.2.1 $
 */
 
 #include "config.h"
@@ -242,7 +242,7 @@ int RepairGuy(char_data* targ,  char_data *ch,
 
     GET_GOLD(ch) -= cost;
 
-    sprintf(buf, "You give $N %d coins.",cost);
+    snprintf(buf, sizeof(buf),  "You give $N %d coins.",cost);
     act(buf,TRUE,ch,0,targ,TO_CHAR);
     act("$n gives some money to $N.",TRUE,ch,0,targ,TO_ROOM);
 
@@ -370,7 +370,7 @@ int WeaponGuy(char_data* targ,  char_data *ch,
 
     GET_GOLD(ch) -= cost;
 
-    sprintf(buf, "You give $N %d coins.",cost);
+    snprintf(buf, sizeof(buf),  "You give $N %d coins.",cost);
     act(buf,TRUE,ch,0,targ,TO_CHAR);
     act("$n gives some money to $N.",TRUE,ch,0,targ,TO_ROOM);
 
@@ -1064,7 +1064,7 @@ int Ringwraith(char_data* targ,  char_data *ch,
 	wh->ringnumber = number(1, howmanyrings);
     }
   
-    sprintf(buf, "%d.one ring", (int)wh->ringnumber); /* where is this ring? */
+    snprintf(buf, sizeof(buf),  "%d.one ring", (int)wh->ringnumber); /* where is this ring? */
     if (NULL== (ring=get_obj_vis_world(targ, buf, NULL))) {
 	wh->ringnumber = 0;
 	return FALSE;
@@ -1972,8 +1972,7 @@ int lattimore(char_data* targ, char_data *ch,
 		if(!IS_MOB(vict) && CAN_SEE(targ,vict))
 		    affect_status(mem, targ, vict, -5);
 		if(mem->status[mem->index] < 0) {
-		    ss_free(targ->long_descr);
-		    targ->long_descr = ss_make(lattimore_descs[6]);
+		    targ->long_descr = lattimore_descs[6];
 		    mem->pointer = Lattimore_Run;
 		}
 		else if(mem->status[mem->index] > 19) mem->pointer = Lattimore_Item;
@@ -1986,8 +1985,7 @@ int lattimore(char_data* targ, char_data *ch,
 	    case Lattimore_Initialize:
   
 		if((time_info.hours < 5) || (time_info.hours > 21)) {
-		    ss_free(targ->long_descr);
-		    targ->long_descr = ss_make(lattimore_descs[3]);
+		    targ->long_descr = lattimore_descs[3];
 		    if(targ->in_room != Barracks) {
 			char_from_room(targ);
 			char_to_room(targ, Barracks);
@@ -1995,8 +1993,7 @@ int lattimore(char_data* targ, char_data *ch,
 		    mem->pointer = Lattimore_Hiding;
 		}
 		else if(time_info.hours < 11) {
-		    ss_free(targ->long_descr);
-		    targ->long_descr = ss_make(lattimore_descs[4]);
+		    targ->long_descr = lattimore_descs[4];
 		    if(targ->in_room != Barracks) {
 			char_from_room(targ);
 			char_to_room(targ, Barracks);
@@ -2005,8 +2002,7 @@ int lattimore(char_data* targ, char_data *ch,
 		}
 		else if((time_info.hours < 16) ||
 			((time_info.hours > 17) && (time_info.hours < 22))) {
-		    ss_free(targ->long_descr);
-		    targ->long_descr = ss_make(lattimore_descs[0]);
+		    targ->long_descr = lattimore_descs[0];
 		    if(targ->in_room != Barracks) {
 			char_from_room(targ);
 			char_to_room(targ, Barracks);
@@ -2014,8 +2010,7 @@ int lattimore(char_data* targ, char_data *ch,
 		    mem->pointer = Lattimore_Lockers;
 		}
 		else if(time_info.hours < 19) {
-		    ss_free(targ->long_descr);
-		    targ->long_descr = ss_make(lattimore_descs[1]);
+		    targ->long_descr = lattimore_descs[1];
 		    mem->pointer = Lattimore_FoodRun;
 		}
 		break;
@@ -2023,8 +2018,7 @@ int lattimore(char_data* targ, char_data *ch,
 	    case Lattimore_Lockers:
   
 		if(time_info.hours == 17) {
-		    ss_free(targ->long_descr);
-		    targ->long_descr = ss_make(lattimore_descs[1]);
+		    targ->long_descr = lattimore_descs[1];
 		    mem->pointer = Lattimore_FoodRun;
 		}
 		else if(time_info.hours > 21) {
@@ -2032,8 +2026,7 @@ int lattimore(char_data* targ, char_data *ch,
 			FALSE, targ, 0, 0, TO_ROOM);
 		    act("$n looks frightened, and dives under the nearest bunk.",
 			FALSE, targ, 0, 0, TO_ROOM);
-		    ss_free(targ->long_descr);
-		    targ->long_descr = ss_make(lattimore_descs[3]);
+		    targ->long_descr = lattimore_descs[3];
 		    mem->pointer = Lattimore_Hiding;
 		    return TRUE;
 		}
@@ -2057,8 +2050,7 @@ int lattimore(char_data* targ, char_data *ch,
 		else {
 		    act("$n gets utensils off the counter, and ladels himself some stew."
 			, FALSE, targ, 0, 0, TO_ROOM);
-		    ss_free(targ->long_descr);
-		    targ->long_descr = ss_make(lattimore_descs[2]);
+		    targ->long_descr = lattimore_descs[2];
 		    mem->pointer = Lattimore_Eating;
 		}
 		return TRUE;
@@ -2069,8 +2061,7 @@ int lattimore(char_data* targ, char_data *ch,
 		if(time_info.hours > 18) {
 		    act("$n rubs his stomach and smiles happily.",
 			FALSE, targ, 0, 0, TO_ROOM);
-		    ss_free(targ->long_descr);
-		    targ->long_descr = ss_make(lattimore_descs[1]);
+		    targ->long_descr = lattimore_descs[1];
 		    mem->pointer = Lattimore_GoHome;
 		}
 		else if(!number(0,2)) {
@@ -2099,8 +2090,7 @@ int lattimore(char_data* targ, char_data *ch,
 		else {
 		    act("$n pulls out a crowbar and tries to open another locker.",
 			FALSE, targ, 0, 0, TO_ROOM);
-		    ss_free(targ->long_descr);
-		    targ->long_descr = ss_make(lattimore_descs[0]);
+		    targ->long_descr = lattimore_descs[0];
 		    mem->pointer = Lattimore_Lockers;
 		}
 		return TRUE;
@@ -2109,8 +2099,7 @@ int lattimore(char_data* targ, char_data *ch,
 	    case Lattimore_Hiding:
   
 		if ((time_info.hours > 5) && (time_info.hours < 22)) {
-		    ss_free(targ->long_descr);
-		    targ->long_descr = ss_make(lattimore_descs[4]);
+		    targ->long_descr = lattimore_descs[4];
 		    mem->pointer = Lattimore_Sleeping;
 		}
 		break;
@@ -2122,8 +2111,7 @@ int lattimore(char_data* targ, char_data *ch,
 			FALSE, targ, 0, 0, TO_ROOM);
 		    act("$n pulls out a crowbar and tries to open another locker.",
 			FALSE, targ, 0, 0, TO_ROOM);
-		    ss_free(targ->long_descr);
-		    targ->long_descr = ss_make(lattimore_descs[0]);
+		    targ->long_descr = lattimore_descs[0];
 		    mem->pointer = Lattimore_Lockers;
 		}
 		return TRUE;
@@ -2151,8 +2139,7 @@ int lattimore(char_data* targ, char_data *ch,
 			act("$n grins evilly, and quickly stands on a barrel.",
 			    FALSE, targ, 0, 0, TO_ROOM);
 			SET_BIT(targ->affected_by, AFF_FLYING);
-			ss_free(targ->long_descr);
-			targ->long_descr = ss_make(lattimore_descs[5]);
+			targ->long_descr = lattimore_descs[5];
 			mem->index = 0;
 		    }
 		    else ++mem->index;
@@ -2161,8 +2148,7 @@ int lattimore(char_data* targ, char_data *ch,
 			go_direction(targ, 1, 0);
 			mem->pointer = Lattimore_GoHome;
 			REMOVE_BIT(targ->affected_by, AFF_FLYING);
-			ss_free(targ->long_descr);
-			targ->long_descr = ss_make(lattimore_descs[1]);
+			targ->long_descr = lattimore_descs[1];
 		    }
 		}
 		return TRUE;
@@ -2280,14 +2266,12 @@ int lattimore(char_data* targ, char_data *ch,
 	       now we set the pointer according to the status value */
 	    if(mem->status[mem->index] < 0) 
 	    {
-		ss_free(targ->long_descr);
-		targ->long_descr = ss_make(lattimore_descs[6]);
+		targ->long_descr = lattimore_descs[6];
 		mem->pointer = Lattimore_Run;
 	    }
 	    else if(mem->status[mem->index] > 19) 
 	    {
-		ss_free(targ->long_descr);
-		targ->long_descr = ss_make(lattimore_descs[6]);
+		targ->long_descr = lattimore_descs[6];
 		mem->pointer = Lattimore_Item;
 	    }
 	}
@@ -2395,7 +2379,7 @@ int trogcook(char_data* targ, char_data *ch,
     {
 	do_get(targ, "corpse", -1	/* irrelevant */);
 	act("$n cackles 'Into the soup with it!'", FALSE, targ, 0, 0, TO_ROOM);
-	sprintf(buf, "put corpse pot");
+	snprintf(buf, sizeof(buf),  "put corpse pot");
 	command_interpreter(targ, buf, 1);
 	return(TRUE);
     }
@@ -3546,7 +3530,7 @@ int mob_hero_ring(char_data* targ, char_data *ch,
 	for(i=1;i<=obj_index[rl].number;i++)
 	{
 	    /* where is this ring? */
-	    sprintf(buf, "%d.hero ring.", i); 
+	    snprintf(buf, sizeof(buf),  "%d.hero ring.", i); 
 	    if((ring = get_obj(buf)) == NULL)
 		/* there aren't as many hero rings in the game as we thought */
 		break;
@@ -3564,7 +3548,7 @@ int mob_hero_ring(char_data* targ, char_data *ch,
 	    TRUE,ch,0,targ,TO_CHAR);
 	act("$N smiles as $n bows to $M.",
 	    TRUE,ch,0,targ,TO_ROOM);
-	sprintf(buf,"%s, I am looking for the hero of the land.",
+	snprintf(buf, sizeof(buf), "%s, I am looking for the hero of the land.",
 		GET_REAL_NAME(targ));
 	do_say(targ, buf, 0);
 	do_say(targ, "Have you seen such a one?", 0);
@@ -3690,7 +3674,7 @@ int herohunter(char_data* targ, char_data *ch,
 	    for(i=1;i<=howmanyrings;i++)
 	    {
 		/* where is this ring? */
-		sprintf(buf, "%d.hero ring.", i); 
+		snprintf(buf, sizeof(buf),  "%d.hero ring.", i); 
 		if (NULL== (ring=get_obj_vis_world(targ, buf, NULL))) {
 		    /* there aren't as many hero rings in the game as we thought */
 		    return FALSE;
@@ -3727,7 +3711,7 @@ int herohunter(char_data* targ, char_data *ch,
     
 	if( (wh->ringnumber) && (!ring) )
 	{
-	    sprintf(buf, "%d.hero ring.", wh->ringnumber); 
+	    snprintf(buf, sizeof(buf),  "%d.hero ring.", wh->ringnumber); 
 	    if (NULL== (ring=get_obj_vis_world(targ, buf, NULL))) {
 		wh->ringnumber=0;
 		return(herohunter_go(targ,HEROHUNTER_HOME));
@@ -3934,7 +3918,7 @@ int pawn_owner (char_data* owner, char_data *ch,
     switch(cmd)
     {
     case 56:
-	sprintf(buf, "%s Sorry bud, I only BUY stuff!!", GET_REAL_NAME(ch));
+	snprintf(buf, sizeof(buf),  "%s Sorry bud, I only BUY stuff!!", GET_REAL_NAME(ch));
 	do_tell(owner, buf, 19);
 	break;
 
@@ -3942,14 +3926,14 @@ int pawn_owner (char_data* owner, char_data *ch,
 	only_argument((char *) arg, argm);
 	if(!(*argm))	
 	{
-	    sprintf(buf, "%s What do you want to value??", GET_REAL_NAME(ch));
+	    snprintf(buf, sizeof(buf),  "%s What do you want to value??", GET_REAL_NAME(ch));
 	    do_tell(owner, buf, 19);
 	    return TRUE;
 	}
   
 	if (!( obj = get_obj_in_list_vis(ch, argm ,ch->carrying)))
 	{
-	    sprintf(buf, "%s You are not carrying that item!",
+	    snprintf(buf, sizeof(buf),  "%s You are not carrying that item!",
 		    GET_REAL_NAME(ch));
 	    do_tell(owner, buf, 19);
 	    return TRUE;
@@ -3963,7 +3947,7 @@ int pawn_owner (char_data* owner, char_data *ch,
 
 	if (!obj->contains.empty())
 	{
-	    sprintf(buf,
+	    snprintf(buf, sizeof(buf), 
 		    "%s Perhaps you would like to empty it before selling it?",
 		    GET_REAL_NAME(ch));
 	    do_tell(owner, buf, 19);
@@ -3984,7 +3968,7 @@ int pawn_owner (char_data* owner, char_data *ch,
 	    vtwo = 50;
 	}
 
-	sprintf(buf, "%s I value this item at %d to %d coins.",
+	snprintf(buf, sizeof(buf),  "%s I value this item at %d to %d coins.",
 		GET_REAL_NAME(ch), vone, vtwo);
 	do_tell(owner, buf, 19);
 	break;
@@ -3994,14 +3978,14 @@ int pawn_owner (char_data* owner, char_data *ch,
   
 	if(!(*argm))	
 	{
-	    sprintf(buf, "%s What do you want to pawn??", GET_REAL_NAME(ch));
+	    snprintf(buf, sizeof(buf),  "%s What do you want to pawn??", GET_REAL_NAME(ch));
 	    do_tell(owner, buf, 19);
 	    return TRUE;
 	}
   
 	if (!( obj = get_obj_in_list_vis(ch, argm, ch->carrying))) 
 	{
-	    sprintf(buf, "%s You are not carrying that item!",
+	    snprintf(buf, sizeof(buf),  "%s You are not carrying that item!",
 		    GET_REAL_NAME(ch));
 	    do_tell(owner, buf, 19);
 	    return TRUE;
@@ -4015,7 +3999,7 @@ int pawn_owner (char_data* owner, char_data *ch,
 
 	if (!obj->contains.empty())
 	{
-	    sprintf(buf,
+	    snprintf(buf, sizeof(buf), 
 		    "%s Perhaps you would like to empty it before selling it?",
 		    GET_REAL_NAME(ch));
 	    do_tell(owner, buf, 19);
@@ -4024,7 +4008,7 @@ int pawn_owner (char_data* owner, char_data *ch,
 
 	if (GET_GOLD(ch)>=CARRY_GOLD) 
 	{
-	    sprintf(buf, "%s My, your pouch is full.  Visit a bank!",
+	    snprintf(buf, sizeof(buf),  "%s My, your pouch is full.  Visit a bank!",
 		    GET_REAL_NAME(ch));
 	    do_tell(owner, buf, 19);
 	    return TRUE;
@@ -4039,7 +4023,7 @@ int pawn_owner (char_data* owner, char_data *ch,
 	if(cost > 100000)
 	    cost = 100000;
 
-	sprintf(buf, "$N gives you %d coins for $p.", cost);
+	snprintf(buf, sizeof(buf),  "$N gives you %d coins for $p.", cost);
 	act(buf, FALSE, ch, obj, owner, TO_CHAR);
 	act("$n pawns $p.", FALSE, ch, obj, 0, TO_ROOM);
 
@@ -4143,7 +4127,7 @@ int caster_for_hire(char_data* targ, char_data *ch,
     GET_GOLD(ch) -= cost;
 
     /* last but not least, cast it */
-    sprintf(buf, " '%s' #c%ld", info->name, ch->Ident());
+    snprintf(buf, sizeof(buf),  " '%s' #c%ld", info->name, ch->Ident());
     do_cast(targ, buf, 0);
 
     return TRUE;
@@ -4155,13 +4139,13 @@ int death_knell(char_data* targ, char_data *ch,
     switch(type)
     {
     case occurDeath:
-	act(ss_data((sstring_t*) sp->extra),
+	act(* (sstring_t*) sp->extra,
 	    FALSE, targ, NULL, ch, TO_WORLD | ACT_TO_ROOM | ACT_TO_CHAR);
 	break;
 
     case occurDelete:
 	if(sp->extra)
-	    ss_free((sstring_t*) sp->extra);
+	    delete ((sstring_t*) sp->extra);
 	sp->extra = 0;
 	break;
 
@@ -4171,9 +4155,9 @@ int death_knell(char_data* targ, char_data *ch,
 	while(isspace(*p))
 	    p++;
 	if(*p)
-	    sp->extra = (long) ss_make(p);
+	    sp->extra = (long) new sstring_t(p);
 	else
-	    sp->extra = (long) ss_make(
+	    sp->extra = (long) new sstring_t(
 		"$n screams 'I have been slain by $N, the vilainous cur!'"
 		);
 	break;

@@ -1,9 +1,9 @@
 /*************************************************************************
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 1999/06/07 00:40:08 $
-*  $Revision: 1.4 $
+*  $Author: dwb $
+*  $Date: 1999/11/24 21:06:41 $
+*  $Revision: 1.5.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -26,6 +26,7 @@
 #include "util_mem.h"
 #include "comm.h"
 #include "util_str.h"
+#include "act.h"
 
 string_block policy;
 string_block credits;
@@ -79,7 +80,8 @@ int help_compare(const void* a, const void* b)
 void build_help_index(void)
 {
     struct help_index_element *list = 0;
-    char buf[81], tmp[81], *scan;
+    char buf[81], tmp[81];
+    const char *scan;
     long pos;
     int nr = 0, max = 0;
 
@@ -149,44 +151,44 @@ void delete_help_index(void)
     help_fl = 0;
 }
 
-void do_policy(struct char_data *ch, char *argument, int cmd)
+void do_policy(COMMAND_ARGS)
 {
     policy.page_string(ch);
 }
 
-void do_credits(struct char_data *ch, char *argument, int cmd)
+void do_credits(COMMAND_ARGS)
 {
     credits.page_string(ch);
 }
 
-void do_news(struct char_data *ch, char *argument, int cmd)
+void do_news(COMMAND_ARGS)
 {
     news.page_string(ch);
 }
 
-void do_info(struct char_data *ch, char *argument, int cmd)
+void do_info(COMMAND_ARGS)
 {
     info.page_string(ch);
 }
 
-void do_wizlist(struct char_data *ch, char *argument, int cmd)
+void do_wizlist(COMMAND_ARGS)
 {
     wizlist.page_string(ch);
 }
 
-void do_read_motd(struct char_data* ch, char* argument, int cmd)
+void do_read_motd(COMMAND_ARGS)
 {
     motd.page_string(ch);
     ch->motd = motd_time;
 }
 
-void do_imotd(struct char_data* ch, char* argument, int cmd)
+void do_imotd(COMMAND_ARGS)
 {
     imotd.page_string(ch);
     ch->imotd = imotd_time;
 }
 
-static int start_match(const char* a, help_index_element* el)
+static int start_match(const char* a, const help_index_element* el)
 {
     static const char* key = 0;
     static int len;
@@ -204,12 +206,12 @@ static int start_match(const char* a, help_index_element* el)
     return strncasecmp(a, el->keyword, len);
 }
 
-static int exact_match(const char* a, help_index_element* el)
+static int exact_match(const char* a, const help_index_element* el)
 {
     return strcasecmp(a, el->keyword);
 }
 
-void do_help(struct char_data *ch, char* argument, int)
+void do_help(COMMAND_ARGS)
 {
     char buf[MAX_STRING_LENGTH];
     help_index_element* it;
@@ -260,7 +262,7 @@ void do_help(struct char_data *ch, char* argument, int)
     }
 }
 
-void do_helptopics(struct char_data *ch, char *, int)
+void do_helptopics(COMMAND_ARGS)
 {
     int 	i;
     string_block sb;

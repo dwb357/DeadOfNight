@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 1999/06/23 21:35:15 $
-*  $Revision: 1.67 $
+*  $Author: dwb $
+*  $Date: 1999/11/24 21:06:27 $
+*  $Revision: 1.68.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -64,12 +64,12 @@ extern "C"
 void FailSteal(char_data* ch, char_data* victim, int percent,
 	       char* mVict, char* mOthers);
 
-void do_gain(char_data *ch, char *argument, int cmd)
+void do_gain(COMMAND_ARGS)
 {
 
 }
 
-void do_guard(char_data *ch, char *argument, int cmd)
+void do_guard(COMMAND_ARGS)
 {
   if(IS_PC(ch))
   {
@@ -111,23 +111,23 @@ void do_guard(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_beep(char_data *ch, char *argument, int cmd)
+void do_beep(COMMAND_ARGS)
 {
   if (ch->desc)
     send_to_char("\007", ch);
 }
 
 
-void do_cls(char_data *ch, char *argument, int cmd)
+void do_cls(COMMAND_ARGS)
 {
   if (ch->desc)
     send_to_char("\033[H\033[J", ch);
 }
 
 
-void do_junk(char_data *ch, char *argument, int cmd)
+void do_junk(COMMAND_ARGS)
 {
-  char arg[MAX_INPUT_LENGTH], newarg[MAX_INPUT_LENGTH];
+  char targ[MAX_INPUT_LENGTH], newarg[MAX_INPUT_LENGTH];
   obj_data *tmp_object;
   int num, p, count;
 
@@ -135,21 +135,21 @@ void do_junk(char_data *ch, char *argument, int cmd)
  *   get object name & verify
  */
 
-  only_argument(argument, arg);
-  if (*arg) {
-    if (getall(arg,newarg)) {
+  only_argument(argument, targ);
+  if (*targ) {
+    if (getall(targ,newarg)) {
       num = -1;
-      strcpy(arg,newarg);
-    } else if ((p = getabunch(arg,newarg)) != 0) {
+      strcpy(targ,newarg);
+    } else if ((p = getabunch(targ,newarg)) != 0) {
       num = p;                     
-      strcpy(arg,newarg);
+      strcpy(targ,newarg);
     } else {
       num = 1;  
     }
 
     count = 0;
     while (num != 0) {
-      tmp_object = get_obj_in_list_vis(ch, arg, ch->carrying);
+      tmp_object = get_obj_in_list_vis(ch, targ, ch->carrying);
       if (tmp_object) {
 	if (IS_OBJ_STAT(tmp_object,ITEM_NODROP)) {
 	   send_to_char
@@ -161,11 +161,11 @@ void do_junk(char_data *ch, char *argument, int cmd)
 	count++;
       } else {
 	if (count > 1) {
-	  print_ch(ch, "You junk %s (%d).\n\r", arg, count);
-	  act("$n junks $T", 1, ch, 0, arg, TO_ROOM);
+	  print_ch(ch, "You junk %s (%d).\n\r", targ, count);
+	  act("$n junks $T", 1, ch, 0, targ, TO_ROOM);
 	} else if (count == 1) {
-	  print_ch(ch, "You junk %s.\n\r", arg);
-	  act("$n junks $T.", 1, ch, 0, arg, TO_ROOM);
+	  print_ch(ch, "You junk %s.\n\r", targ);
+	  act("$n junks $T.", 1, ch, 0, targ, TO_ROOM);
 	} else {
 	  send_to_char("You don't have anything like that\n\r", ch);
 	}
@@ -178,31 +178,31 @@ void do_junk(char_data *ch, char *argument, int cmd)
   }
 }
 
-void do_qui(char_data *ch, char *argument, int cmd)
+void do_qui(COMMAND_ARGS)
 {
 	send_to_char("You have to write quit - no less, to quit!\n\r",ch);
 	return;
 }
 
-void do_kil(char_data *ch, char *argument, int cmd)
+void do_kil(COMMAND_ARGS)
 {
   send_to_char("You have to type kill - no less, to kill!\n\r", ch);
   return;
 }
 
-void do_hi(char_data *ch, char *argument, int cmd)
+void do_hi(COMMAND_ARGS)
 {
   send_to_char("You have to type hit - no less, to hit!\n\r", ch);
   return;
 }
 
-void do_title(char_data *ch, char *argument, int cmd)
+void do_title(COMMAND_ARGS)
 {
     send_to_char("The title command has been replaced with \"set title\"\n\r",
 		 ch);
 }
 
-void do_quit(char_data *ch, char *argument, int cmd)
+void do_quit(COMMAND_ARGS)
 {
     if (IS_NPC(ch) || !ch->desc || IS_AFFECTED(ch, AFF_CHARM))
 	return;
@@ -258,7 +258,7 @@ void do_quit(char_data *ch, char *argument, int cmd)
 
 
 
-void do_save(char_data *ch, char *argument, int cmd)
+void do_save(COMMAND_ARGS)
 {
     /*
       if you change this to just if (IS_NPC(ch)) it will fix the poly save
@@ -281,14 +281,14 @@ void do_save(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_not_here(char_data *ch, char *argument, int cmd)
+void do_not_here(COMMAND_ARGS)
 {
 	send_to_char("Sorry, but you cannot do that here!\n\r",ch);
 }
 
 
 
-void do_idea(char_data *ch, char *argument, int cmd)
+void do_idea(COMMAND_ARGS)
 {
 	FILE *fl;
 
@@ -324,7 +324,7 @@ void do_idea(char_data *ch, char *argument, int cmd)
 
 
 
-void do_typo(char_data *ch, char *argument, int cmd)
+void do_typo(COMMAND_ARGS)
 {
 	FILE *fl;
 
@@ -355,7 +355,7 @@ void do_typo(char_data *ch, char *argument, int cmd)
 	send_to_char("Thank you.\n\r", ch);
 }
 
-void do_bug(char_data *ch, char *argument, int cmd)
+void do_bug(COMMAND_ARGS)
 {
     FILE *fl;
 
@@ -385,7 +385,7 @@ void do_bug(char_data *ch, char *argument, int cmd)
     send_to_char("Thank you.\n\r", ch);
 }
 
-void do_afk(char_data *ch, char *argument, int cmd)
+void do_afk(COMMAND_ARGS)
 {
     char message[80] = "";
     char_data *v;
@@ -423,23 +423,23 @@ void do_afk(char_data *ch, char *argument, int cmd)
     END;
 }       
 
-void do_brief(char_data *ch, char *argument, int cmd)
+void do_brief(COMMAND_ARGS)
 {
     send_to_char("use \"set brief\" instead\n\r", ch);
 }
 
 
-void do_compact(char_data *ch, char *argument, int cmd)
+void do_compact(COMMAND_ARGS)
 {
     send_to_char("use \"set compact\" instead\n\r", ch);
 }
 
-void do_notell(char_data *ch, char *argument, int cmd)
+void do_notell(COMMAND_ARGS)
 {
     send_to_char("use \"set notell\" instead\n\r", ch);
 }
  
-void do_flags(char_data *ch, char *argument, int cmd)
+void do_flags(COMMAND_ARGS)
 {
   char buf [512];
  
@@ -450,33 +450,32 @@ void do_flags(char_data *ch, char *argument, int cmd)
 }
  
 
-void do_aggressive(char_data *ch, char *argument, int cmd)
+void do_aggressive(COMMAND_ARGS)
 {
     send_to_char("use \"set aggressive\" instead\n\r", ch);
 }
 
 
-void do_display(char_data *ch, char *argument, int cmd)
+void do_display(COMMAND_ARGS)
 {
     send_to_char("use \"set display\" instead\n\r", ch);
 }
 
 
-void do_autoexit(char_data *ch, char *argument, int cmd)
+void do_autoexit(COMMAND_ARGS)
 {
     send_to_char("use \"set autoexit\" instead\n\r", ch);
 }
 
 
-void do_color(char_data *ch, char *argument, int cmd)
+void do_color(COMMAND_ARGS)
 {
     send_to_char("use \"set color\" instead\n\r", ch);
 }
 
 
-void do_tag(char_data *ch, char *argument, int cmd)
+void do_tag(COMMAND_ARGS)
 {
-    char *arg;
     char name[MAX_STRING_LENGTH];
     char_data *mob;
 
@@ -484,7 +483,7 @@ void do_tag(char_data *ch, char *argument, int cmd)
 	send_to_char("You can't tag someone unless you're it, Bozo!\n\r",ch);
 	return;
     } 
-    arg = one_argument(argument, name);
+    argument = one_argument(argument, name);
     mob = get_char_vis(ch, name);
     if (!mob) {
 	send_to_char("You can't seem to find anyone like that in the game!\n\r",ch);
@@ -518,11 +517,11 @@ void do_tag(char_data *ch, char *argument, int cmd)
 	FALSE,ch,0,mob,TO_VICT);
 }
 
-void do_report(char_data *ch, char *argument, int cmd)
+void do_report(COMMAND_ARGS)
 {
     char info[160];
 
-    sprintf(info, "%d/%dHp %d/%dMana %d/%dMove", GET_HIT(ch), GET_MAX_HIT(ch),
+    snprintf(info, sizeof(info), "%d/%dHp %d/%dMana %d/%dMove", GET_HIT(ch), GET_MAX_HIT(ch),
 	    GET_MANA(ch), GET_MAX_MANA(ch), GET_MOVE(ch), GET_MAX_MOVE(ch));
 
     act("$n reports '$T'", FALSE, ch, 0, info, TO_ROOM);
@@ -532,7 +531,7 @@ void do_report(char_data *ch, char *argument, int cmd)
 /*
 ** A mechanical list of all the commands.
 */
-void do_commands(char_data *ch, char *arg, int cmd)
+void do_commands(COMMAND_ARGS)
 {
     string_block sb;
     int no;
@@ -591,7 +590,7 @@ void add_group(char_data* leader, char_data* follower)
     }
 }
 
-void do_group(char_data *ch, char *argument, int cmd)
+void do_group(COMMAND_ARGS)
 {
     char name[MAX_INPUT_LENGTH];
     char_data *victim, *k;
@@ -617,7 +616,7 @@ void do_group(char_data *ch, char *argument, int cmd)
 	    {
 		char buf[MAX_STRING_LENGTH];
 
-		sprintf(buf, "     Leader: $N   [%d,%d,%d]",
+		snprintf(buf, sizeof(buf), "     Leader: $N   [%d,%d,%d]",
 			GET_HIT(k),GET_MANA(k),GET_MOVE(k));
 		act(buf,FALSE,ch, 0, k, TO_CHAR);
 	    }
@@ -626,7 +625,7 @@ void do_group(char_data *ch, char *argument, int cmd)
 		if(IS_AFFECTED(dude, AFF_GROUP)) 
 		{
 		    char buf[256];
-		    sprintf(buf,"             $N   [%d,%d,%d]",
+		    snprintf(buf,sizeof(buf),"             $N   [%d,%d,%d]",
 			    GET_HIT(dude),
 			    GET_MANA(dude),
 			    GET_MOVE(dude));
@@ -698,7 +697,7 @@ void remove_group(char_data* leader, char_data* follower)
     REMOVE_BIT(follower->affected_by, AFF_GROUP);
 }
 
-void do_ungroup(char_data *ch, char *argument, int cmd)
+void do_ungroup(COMMAND_ARGS)
 {
     char name[MAX_INPUT_LENGTH];
     char_data *victim, *k;
@@ -734,7 +733,7 @@ void do_ungroup(char_data *ch, char *argument, int cmd)
 	remove_group(ch, victim);
 }
 
-void do_split(char_data *ch, char *argument, int cmd)
+void do_split(COMMAND_ARGS)
 {
     char                buf[MAX_INPUT_LENGTH];
     int                 money, members, split;
@@ -791,7 +790,7 @@ void do_split(char_data *ch, char *argument, int cmd)
     split = money / members;
     money = split * members;
   
-    sprintf(buf, "%s splits %d coins.\n\rYou receive %d of them.\n\r",
+    snprintf(buf, sizeof(buf), "%s splits %d coins.\n\rYou receive %d of them.\n\r",
 	    GET_NAME(ch), money, split);
   
     if(IS_AFFECTED(leader, AFF_GROUP) && 
@@ -827,7 +826,7 @@ void do_split(char_data *ch, char *argument, int cmd)
     END;
 }
 
-void do_quaff(char_data *ch, char *argument, int cmd)
+void do_quaff(COMMAND_ARGS)
 {
     char buf[MAX_INPUT_LENGTH];
     obj_data *temp;
@@ -908,7 +907,7 @@ void do_quaff(char_data *ch, char *argument, int cmd)
 }
 
 
-void do_recite(char_data *ch, char *argument, int cmd)
+void do_recite(COMMAND_ARGS)
 {
     char buf[MAX_INPUT_LENGTH];
     obj_data *scroll, *obj;
@@ -929,7 +928,7 @@ void do_recite(char_data *ch, char *argument, int cmd)
       return;
     }
     
-    argument = one_argument(argument,buf);
+    argument = one_argument(argument, buf);
   
     if (!(scroll = get_obj_in_list_vis(ch,buf,ch->carrying))) {
 	scroll = ch->equipment[WEAR_OFFHAND];
@@ -999,7 +998,7 @@ void do_recite(char_data *ch, char *argument, int cmd)
     extract_obj(scroll);
 }
 
-void do_use(char_data *ch, char *argument, int cmd)
+void do_use(COMMAND_ARGS)
 {
   char buf[MAX_INPUT_LENGTH];
   char_data *tmp_char;
@@ -1101,14 +1100,14 @@ void Dismount(char_data *ch, char_data *h, int pos)
     GET_POS(ch) = pos;
 }
 
-void do_mount(char_data *ch, char *arg, int cmd)
+void do_mount(COMMAND_ARGS)
 {
     char name[MAX_INPUT_LENGTH];
     int check;
     char_data *horse;
 
     if (cmd == 394 || cmd == 396) {
-	only_argument(arg, name);
+	only_argument(argument, name);
     
 	if (!(horse = get_char_room_vis(ch, name))) {
 	    send_to_char("Mount what?\n\r", ch);

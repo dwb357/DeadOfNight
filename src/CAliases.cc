@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/12 09:17:03 $
-*  $Revision: 1.6 $
+*  $Date: 1999/11/24 21:06:25 $
+*  $Revision: 1.7.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -15,6 +15,7 @@
 #include "db.h"
 #include "util_str.h"
 #include "comm.h"
+#include "act.h"
 
 CAliases::CAliases(void)
 {
@@ -122,7 +123,7 @@ bool CAliases::Write(FILE* fp) const
     return false;
 }
 
-void do_alias(struct char_data *ch, char *argument, int cmd)
+void do_alias(COMMAND_ARGS)
 {
     char key[MAX_INPUT_LENGTH];
 
@@ -163,7 +164,7 @@ void do_alias(struct char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_unalias(struct char_data *ch, char *argument, int cmd)
+void do_unalias(COMMAND_ARGS)
 {
     char key[MAX_INPUT_LENGTH];
 

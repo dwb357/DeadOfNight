@@ -8,9 +8,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: egreen $
-*  $Date: 1996/03/21 07:09:01 $
-*  $Revision: 1.5 $
+*  $Author: dwb $
+*  $Date: 1999/11/30 02:45:46 $
+*  $Revision: 1.6.2.2 $
 */
 
 int rivendell_guard (struct char_data* targ, struct char_data *ch,
@@ -71,6 +71,9 @@ int ranger_guildmasters (struct char_data* targ, struct char_data *ch,
 int shifter_guildmasters (struct char_data* targ, struct char_data *ch,
 			  OccurType type, int cmd, const void *arg,
 			  SpecialProc *sp);
+int bard_guildmasters (struct char_data* targ, struct char_data *ch,
+			  OccurType type, int cmd, const void *arg,
+			  SpecialProc *sp);
 
 int generic_mage(struct char_data* targ, struct char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp);
@@ -88,6 +91,8 @@ int generic_psi(struct char_data* targ, struct char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int generic_ranger(struct char_data* targ, struct char_data *ch,
 		   OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int generic_bard(struct char_data* targ, struct char_data *ch,
+		 OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 #endif
 

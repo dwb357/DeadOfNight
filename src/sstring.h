@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:11:24 $
-*  $Revision: 1.6 $
+*  $Date: 1999/12/01 18:20:42 $
+*  $Revision: 1.7.2.2 $
  */
 
 #ifndef __sstring_h
@@ -11,33 +11,119 @@
 
 #include <stdio.h>
 
-struct sstring_t
+class sstring_ref;
+
+class sstring_t
 {
-    unsigned int	is_hashed : 1;
-    unsigned int	ref_count : 15;
-#define SS_MAX_COUNT	32000
-    unsigned int	byte_count : 16;
-    sstring_t*		next;
-    char*		data;
+public:
+    sstring_t(void);
+    sstring_t(const char* src);
+    sstring_t(const sstring_t& src);
+    sstring_t(FILE* fp);
+    ~sstring_t(void);
+
+    void	fread(FILE* fp);
+
+    sstring_t&	operator=(const char* src);
+    sstring_t&	operator=(const sstring_t& src);
+
+    int		compare(const char* src) const;
+    int		compare(const sstring_t& src) const;
+
+    bool	operator==(const char* src) const;
+    bool	operator==(const sstring_t& src) const;
+
+    bool	operator!=(const char* src) const;
+    bool	operator!=(const sstring_t& src) const;
+
+    bool	operator<(const char* src) const;
+    bool	operator<(const sstring_t& src) const;
+
+    bool	operator>(const char* src) const;
+    bool	operator>(const sstring_t& src) const;
+
+    bool	operator<=(const char* src) const;
+    bool	operator<=(const sstring_t& src) const;
+
+    bool	operator>=(const char* src) const;
+    bool	operator>=(const sstring_t& src) const;
+
+    int		length(void) const;
+    const char*	data(void) const;
+
+    operator const char*(void) const	{ return data(); }
+
+private:
+    sstring_ref* mData;
 };
-#ifndef __cplusplus__
-typedef struct sstring_t sstring_t;
-#endif
 
-#define ss_data(ss)	((ss) ? (ss)->data : NULL)
-#define ss_length(ss)	((ss) ? (ss)->byte_count : 0)
+inline sstring_t::sstring_t(void)
+{
+    mData = NULL;
+}
 
-#define ss_empty(len)	__ss_empty(len, __FILE__, __LINE__)
-#define ss_make(str)	__ss_make(str, __FILE__, __LINE__)
-sstring_t*		__ss_empty(int len, char* file, int line);
-sstring_t*		__ss_make(const char* text, char* file, int line);
-sstring_t*		ss_share(sstring_t* ss);
-sstring_t*		ss_split(sstring_t* ss);
-void			ss_free(sstring_t* ss);
-sstring_t*		ss_fread(FILE* fp);
+inline bool sstring_t::operator==(const char* src) const
+{
+    return compare(src) == 0;
+}
 
-void			ss_insert_hash(sstring_t*);
-int			ss_match(sstring_t* a, sstring_t* b, int ignore_case);
-void			ss_audit(FILE* fp);
+inline bool sstring_t::operator==(const sstring_t& src) const
+{
+    return compare(src) == 0;
+}
+
+inline bool sstring_t::operator!=(const char* src) const
+{
+    return compare(src) != 0;
+}
+
+inline bool sstring_t::operator!=(const sstring_t& src) const
+{
+    return compare(src) != 0;
+}
+
+inline bool sstring_t::operator<(const char* src) const
+{
+    return compare(src) < 0;
+}
+
+inline bool sstring_t::operator<(const sstring_t& src) const
+{
+    return compare(src) < 0;
+}
+
+inline bool sstring_t::operator>(const char* src) const
+{
+    return compare(src) > 0;
+}
+
+inline bool sstring_t::operator>(const sstring_t& src) const
+{
+    return compare(src) > 0;
+}
+
+inline bool sstring_t::operator<=(const char* src) const
+{
+    return compare(src) <= 0;
+}
+
+inline bool sstring_t::operator<=(const sstring_t& src) const
+{
+    return compare(src) <= 0;
+}
+
+inline bool sstring_t::operator>=(const char* src) const
+{
+    return compare(src) >= 0;
+}
+
+inline bool sstring_t::operator>=(const sstring_t& src) const
+{
+    return compare(src) >= 0;
+}
+
+void ss_audit(FILE* fp);
+
+extern sstring_t gEmptyString;
 
 #endif

@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/06/20 02:23:48 $
-*  $Revision: 1.9 $
+*  $Date: 1999/11/24 21:06:40 $
+*  $Revision: 1.10.2.1 $
 */
 
 bool saves_spell(struct char_data* ch, word save_type, long immune_type);
@@ -16,8 +16,6 @@ void add_follower(struct char_data* ch, struct char_data* leader, bool quiet);
 void die_follower(struct char_data* ch);
 bool ImpSaveSpell(struct char_data* ch, word sve_type,
 		  int mod, long immune_type);
-
-char* skip_spaces(char* string);
 
 void do_attack_spell(byte level, struct char_data* ch,
 		     int type, int spell_no,

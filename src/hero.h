@@ -9,28 +9,12 @@
 * Copyright 1996 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/04/07 22:23:29 $
-*  $Revision: 1.4 $
+*  $Date: 1999/11/24 21:06:33 $
+*  $Revision: 1.5.2.1 $
 ************************************************************************* */
 
 #include "structs.h"
 #include "vnum.h"
-
-#define MAX_HEROES 20
-
-extern int herolist_changed;
-
-struct hero_info {
-    long exp;
-    word level;
-    uword clss;
-    char *race;
-    sstring_t* name;
-    char *titles;
-    time_t logon;
-};
-
-extern struct hero_info heroes[MAX_HEROES];
 
 /**  Used to create AND to update the hero list. **/
 void add_char_to_hero_list(struct char_data *ch);

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:31 $
-*  $Revision: 1.28 $
+*  $Date: 1999/11/24 21:06:39 $
+*  $Revision: 1.29.2.1 $
 */
 #include "config.h"
 
@@ -86,7 +86,7 @@ int womb(struct room_data* targ, char_data *ch,
 	    add_womb(ch);
 	    
 	    /* everybody needs a title now and then */
-	    ch->title = ss_make("the unborn");
+	    ch->title = "the unborn";
 
 	    /* make sure they're not needy for a while */
 	    GET_COND(ch, DRUNK) = 0;

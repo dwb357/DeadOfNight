@@ -1,8 +1,8 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:07 $
-*  $Revision: 1.16 $
+*  $Date: 1999/11/24 21:06:33 $
+*  $Revision: 1.17.2.1 $
 */
 
 #ifndef FIGHT_H

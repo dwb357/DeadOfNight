@@ -9,8 +9,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/01/09 21:11:20 $
-*  $Revision: 1.43 $
+*  $Date: 1999/11/24 21:06:38 $
+*  $Revision: 1.44.2.1 $
 */
 
 /*  structures */
@@ -298,7 +298,7 @@ protected:
 	    int		base_special_procedure::*mInt;
 	    bool	base_special_procedure::*mBool;
 	    char*	base_special_procedure::*mStr;
-	    sstring_t*	base_special_procedure::*mSStr;
+	    sstring_t	base_special_procedure::*mSStr;
 	}		mVar;
 	union
 	{
@@ -333,15 +333,15 @@ public:
     }
 
 protected:
-    bool parse_options(char*& option, option_list* options);
+    bool parse_options(const char*& option, option_list* options);
     void set_defaults(option_list* options);
     void kill_options(option_list* options);
-    bool parse_option(char* option, option_list* options);
-    bool parse_bool(char* opt, char* arg, option_list* opt);
-    bool parse_int(char* opt, char* arg, option_list* opt);
-    bool parse_str(char* opt, char* arg, option_list* opt);
-    bool parse_sstr(char* opt, char* arg, option_list* opt);
-    option_list* find_option(char* option, option_list* options);
+    bool parse_option(const char* option, option_list* options);
+    bool parse_bool(const char* opt, const char* arg, option_list* opt);
+    bool parse_int(const char* opt, const char* arg, option_list* opt);
+    bool parse_str(const char* opt, const char* arg, option_list* opt);
+    bool parse_sstr(const char* opt, const char* arg, option_list* opt);
+    option_list* find_option(const char* option, option_list* options);
 
 private:
     int		mCount;

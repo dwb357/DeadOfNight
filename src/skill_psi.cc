@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/12 09:17:05 $
-*  $Revision: 1.40 $
+*  $Date: 1999/11/24 21:06:37 $
+*  $Revision: 1.41.2.1 $
 */
 #include "config.h"
 
@@ -39,7 +39,7 @@
 
 /*** psionist skills ***/ 
 
-void do_hypnosis (char_data *ch, char *argument, int command)
+void do_hypnosis (COMMAND_ARGS)
 {
     char_data *victim;
     
@@ -102,7 +102,7 @@ void do_hypnosis (char_data *ch, char *argument, int command)
 }
  
  
-void do_meditation (char_data *ch, char *argument, int command)
+void do_meditation (COMMAND_ARGS)
 {
     if (!can_do(ch, SKILL_MEDITATE, FALSE))
 	return;
@@ -140,7 +140,7 @@ void do_meditation (char_data *ch, char *argument, int command)
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
  
-void do_scry (char_data *ch, char *argument, int command)
+void do_scry (COMMAND_ARGS)
 {
     char target_name[MAX_INPUT_LENGTH];
     char_data *target;
@@ -178,7 +178,7 @@ void do_scry (char_data *ch, char *argument, int command)
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
 
-void do_thought_fortress (char_data *ch, char *argument, int commands)
+void do_thought_fortress (COMMAND_ARGS)
 {
   int leech=10;
   long apply=APPLY_RESIST;
@@ -250,7 +250,7 @@ void do_thought_fortress (char_data *ch, char *argument, int commands)
     WAIT_STATE(ch, 2 *PULSE_VIOLENCE);
 }
 
-void do_adrenalize (char_data *ch, char *argument, int command)
+void do_adrenalize (COMMAND_ARGS)
 {
   char_data *target;
 
@@ -294,7 +294,7 @@ void do_adrenalize (char_data *ch, char *argument, int command)
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
 
-void do_levitate (char_data *ch, char *argument, int command)
+void do_levitate (COMMAND_ARGS)
 {
   char_data *target;
 
@@ -329,7 +329,7 @@ void do_levitate (char_data *ch, char *argument, int command)
   WAIT_STATE(ch,PULSE_VIOLENCE);
 }
 
-void do_invisibility (char_data *ch, char *argument, int command)
+void do_invisibility (COMMAND_ARGS)
 {
   if (!can_do(ch, SKILL_INVIS, FALSE))
     return;
@@ -354,17 +354,17 @@ void do_invisibility (char_data *ch, char *argument, int command)
   WAIT_STATE(ch,PULSE_VIOLENCE);
 }
  
-void do_canibalize (char_data *ch, char *argument, int command)
+void do_canibalize (COMMAND_ARGS)
 {
     int hit_points,mana_points;
     int count;
     bool num_found=FALSE;
-    char* next = argument;
+    const char* next = argument;
 
     if (!can_do(ch, SKILL_CANIBALIZE, FALSE))
 	return;
 
-    if((hit_points = strtol(argument, &next, 10)) <= 0)
+    if((hit_points = strtol(argument, (char**) &next, 10)) <= 0)
     {
 	if(next == argument)
 	    send_to_char("How many hitpoints do you want to take?\n\r", ch);
@@ -408,7 +408,7 @@ void do_canibalize (char_data *ch, char *argument, int command)
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
  
-void do_illusionary_shroud(char_data *ch, char *argument, int command)
+void do_illusionary_shroud(COMMAND_ARGS)
 {
     if (!can_do(ch, SKILL_ILLUSIONARY_SHROUD, FALSE))
 	return; 
@@ -434,7 +434,7 @@ void do_illusionary_shroud(char_data *ch, char *argument, int command)
     WAIT_STATE (ch,PULSE_VIOLENCE*2);
 }
  
-void do_phantasmal_killer (char_data *ch, char *argument, int command)
+void do_phantasmal_killer (COMMAND_ARGS)
 {
   char_data *killer;
 
@@ -479,7 +479,7 @@ void do_phantasmal_killer (char_data *ch, char *argument, int command)
   WAIT_STATE (ch,PULSE_VIOLENCE*2);
 }
 
-void do_drain_mana(char_data *ch, char *argument, int command)
+void do_drain_mana(COMMAND_ARGS)
 {
   int dam, mana_before, mana_diff;
   char_data *target;
@@ -519,7 +519,7 @@ void do_drain_mana(char_data *ch, char *argument, int command)
   WAIT_STATE(ch, 4);
 }
 
-void do_great_sight(char_data *ch, char *argument, int command)
+void do_great_sight(COMMAND_ARGS)
 {
   if (!can_do(ch, SKILL_GREAT_SIGHT, FALSE))
     return;
@@ -547,7 +547,7 @@ void do_great_sight(char_data *ch, char *argument, int command)
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
 
-void do_spell_shield (char_data *ch, char *argument, int command)
+void do_spell_shield (COMMAND_ARGS)
 {
   if (!can_do(ch, SKILL_SPELL_SHIELD, FALSE))
     return;
@@ -605,7 +605,7 @@ private:
     CHARACTER		m_gate1, m_gate2;
 };
 
-void do_gateway(char_data *ch, char *argument, int cmd)
+void do_gateway(COMMAND_ARGS)
 {
     char tar_name[MAX_INPUT_LENGTH];
     char_data *target, *gate1, *gate2 = 0;
@@ -683,7 +683,7 @@ void do_gateway(char_data *ch, char *argument, int cmd)
     WAIT_STATE(ch,PULSE_VIOLENCE);
 }
 
-void do_psi_attack (char_data *ch, char *arg, int cmd)
+void do_psi_attack (COMMAND_ARGS)
 {
   char_data *victim;
   int dam, skill;
@@ -706,7 +706,7 @@ void do_psi_attack (char_data *ch, char *arg, int cmd)
   if (!can_do(ch, skill, FALSE))
     return;
 
-  if (!(victim=set_target(ch, arg, skill)))
+  if (!(victim=set_target(ch, argument, skill)))
     return;
 
   if(!StartFight(ch, victim, 1, false))
@@ -782,7 +782,7 @@ void do_psi_attack (char_data *ch, char *arg, int cmd)
   }      
 }
 
-void do_brainstorm (char_data *ch, char *arg, int cmd)
+void do_brainstorm (COMMAND_ARGS)
 {
     char_data *vict;
     char_data* nch;

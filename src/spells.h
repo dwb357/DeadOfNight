@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/23 23:16:47 $
-*  $Revision: 1.25 $
+*  $Date: 1999/11/24 21:06:40 $
+*  $Revision: 1.26.2.1 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/03/12 02:57:38 $						  *
-*  $Revision: 1.9 $							  *
+*  $Date: 1999/11/24 21:06:41 $						  *
+*  $Revision: 1.10.2.1 $							  *
  */
 
 #include "config.h"
@@ -62,7 +62,7 @@ track_path* path_to_name(int in_room, char* name, int depth, int flags)
 /* build a path to the nearest character with the exact name */
 struct fnir_data
 {
-    sstring_t*	name;
+    sstring_t	name;
     char_data*	victim;
 };
 
@@ -75,7 +75,7 @@ static int full_name_in_room(int room_nr, void* c_data)
     if((roomp = real_roomp(room_nr)) != 0)
     {
 	CHAR_IN_LIST(ch, roomp->people)
-	    if(ss_match(ch->name, fnir->name, 1))
+	    if(ch->name == fnir->name)
 	    {
 		fnir->victim = ch;
 		return 1;
@@ -92,15 +92,13 @@ track_path* path_to_full_name(int in_room, char* name,
     fnir_data		fnir;
     track_path*		path;
     
-    fnir.name = ss_make(name);
+    fnir.name = name;
     fnir.victim = 0;
 
     if((path = path_build(in_room, full_name_in_room, &fnir,
 			 depth, flags)) != 0)
 	path->victim = fnir.victim;
 
-    ss_free(fnir.name);
-    
     return path;
 }
 

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/11 22:28:04 $
-*  $Revision: 1.61 $
+*  $Date: 1999/11/30 02:44:40 $
+*  $Revision: 1.62.2.2 $
 */
 
 #include "config.h"
@@ -71,6 +71,7 @@ int mana_gain(struct char_data *ch)
 	    gain *= 4;
 	else if(HasClass(ch, CLASS_CLERIC)     ||
 		HasClass(ch, CLASS_DRUID)      ||
+		HasClass(ch, CLASS_BARD)       ||
 		HasClass(ch, CLASS_SHIFTER))
 	    gain *= 2;
     }
@@ -558,17 +559,14 @@ void	CreateUndead(int room, int vnum)
 	zombie->mult_att = 1;
     
     // fix up the strings
-    sprintf(buf, "The corpse of %s", ss_data(mob->short_descr));
-    ss_free(zombie->short_descr);
-    zombie->short_descr = ss_make(buf);
+    snprintf(buf, sizeof(buf), "The corpse of %s", mob->short_descr.data());
+    zombie->short_descr = buf;
     
-    strcat(buf, " is here, slowly animating\n\r");
-    ss_free(zombie->long_descr);
-    zombie->long_descr = ss_make(buf);
+    strncat(buf, " is here, slowly animating\n\r", sizeof(buf));
+    zombie->long_descr = buf;
     
-    sprintf(buf, "corpse zombie %s", ss_data(mob->name));
-    ss_free(zombie->name);
-    zombie->name = ss_make(buf);
+    snprintf(buf, sizeof(buf), "corpse zombie %s", mob->name.data());
+    zombie->name = buf;
 
     // now tone 'em down a bit
     for(int i = 0 ; i < MAX_LEVEL_IND ; ++i)

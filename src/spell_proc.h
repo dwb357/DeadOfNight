@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/11/18 20:42:26 $
-*  $Revision: 1.10 $
+*  $Date: 1999/11/24 21:06:40 $
+*  $Revision: 1.11.2.1 $
 */
 
 #define MAKE_SPELL(name) \

@@ -3,16 +3,16 @@
 * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:10 $
-*  $Revision: 1.11 $
+*  $Date: 1999/11/24 23:42:40 $
+*  $Revision: 1.12.2.2 $
 ************************************************************************* */
 
 /*
 **  Levels:  int levels[8]
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:10 $
-*  $Revision: 1.11 $
+*  $Date: 1999/11/24 23:42:40 $
+*  $Revision: 1.12.2.2 $
 */
 
 /*
@@ -91,6 +91,8 @@ int BestFightingClass(struct char_data *ch)
 	return(WARRIOR_LEVEL_IND);
     if (GET_LEVEL(ch, PALADIN_LEVEL_IND))
 	return(PALADIN_LEVEL_IND);
+    if (GET_LEVEL(ch, BARD_LEVEL_IND))
+	return BARD_LEVEL_IND;
     if (GET_LEVEL(ch, CLERIC_LEVEL_IND)) 
 	return(CLERIC_LEVEL_IND);
     if (GET_LEVEL(ch, RANGER_LEVEL_IND))
@@ -105,37 +107,8 @@ int BestFightingClass(struct char_data *ch)
 	return(PSI_LEVEL_IND);
     if (GET_LEVEL(ch, DRUID_LEVEL_IND))
 	return(DRUID_LEVEL_IND);
-    if (GET_LEVEL(ch, WARRIOR_LEVEL_IND))
-	return (WARRIOR_LEVEL_IND); /* second part of the mob thaco fix */
- 
+
     print_log("Massive error.. character has no recognized class: %s", 
-	      GET_NAME(ch));
-
-    return(1);
-}
-
-int BestThiefClass(struct char_data *ch)
-{
-    if (GET_LEVEL(ch, THIEF_LEVEL_IND)) 
-	return(THIEF_LEVEL_IND);
-    if (GET_LEVEL(ch, RANGER_LEVEL_IND))
-	return(RANGER_LEVEL_IND);
-    if (GET_LEVEL(ch, PSI_LEVEL_IND))
-	return(PSI_LEVEL_IND);
-    if (GET_LEVEL(ch, DRUID_LEVEL_IND))
-	return(DRUID_LEVEL_IND);
-    if (GET_LEVEL(ch, MAGE_LEVEL_IND)) 
-	return(MAGE_LEVEL_IND);
-    if (GET_LEVEL(ch, SHIFTER_LEVEL_IND))
-	return (SHIFTER_LEVEL_IND);
-    if (GET_LEVEL(ch, WARRIOR_LEVEL_IND)) 
-	return(WARRIOR_LEVEL_IND);
-    if (GET_LEVEL(ch, CLERIC_LEVEL_IND)) 
-	return(CLERIC_LEVEL_IND);
-    if (GET_LEVEL(ch, PALADIN_LEVEL_IND))
-	return(PALADIN_LEVEL_IND);
- 
-    print_log("Massive error.. character has no recognized class: %s",
 	      GET_NAME(ch));
 
     return(1);
@@ -158,6 +131,8 @@ int BestMagicClass(struct char_data *ch)
 	return(PALADIN_LEVEL_IND);
     if (GET_LEVEL(ch, RANGER_LEVEL_IND))
 	return(RANGER_LEVEL_IND);
+    if (GET_LEVEL(ch, BARD_LEVEL_IND)) 
+	return(BARD_LEVEL_IND);
     if (GET_LEVEL(ch, THIEF_LEVEL_IND)) 
 	return(THIEF_LEVEL_IND);
     if (GET_LEVEL(ch, WARRIOR_LEVEL_IND)) 

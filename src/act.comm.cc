@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:01 $
-*  $Revision: 1.19 $
+*  $Date: 1999/11/24 21:06:27 $
+*  $Revision: 1.20.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -27,7 +27,7 @@
 #include "utils.h"
 #include "util_mem.h"
 
-void do_say(struct char_data *ch, char *argument, int)
+void do_say(COMMAND_ARGS)
 {
     if (apply_soundproof(ch))
 	return;
@@ -141,7 +141,7 @@ void tell_one(struct char_data *ch, struct char_data *vict,
   }
 }
 
-void do_tell_group(struct char_data *ch, char *message, int)
+void do_tell_group(COMMAND_ARGS)
 {
     char_data*	leader;
     char_data*	f;
@@ -152,31 +152,31 @@ void do_tell_group(struct char_data *ch, char *message, int)
 	return;
     }
 
-    while(isspace(*message))
-      message++;
+    while(isspace(*argument))
+      argument++;
 
-    if(!*message)
+    if(!*argument)
     {
       send_to_char("Tell them what?\n\r", ch);
       return;
     }
     
     act("You tell the group '$T'",
-	FALSE, ch, NULL, message, TO_CHAR);
+	FALSE, ch, NULL, argument, TO_CHAR);
     
     leader = ch->master;
     if(!leader)
 	leader = ch;
     
-    tell_one(ch, leader, message, 1);
+    tell_one(ch, leader, argument, 1);
     
     CHAR_IN_LIST(f, leader->followers)
 	if(IS_AFFECTED(f, AFF_GROUP))
-	    tell_one(ch, f, message, 1);
+	    tell_one(ch, f, argument, 1);
     END;
 }
 
-void do_tell(struct char_data *ch, char *argument, int cmd)
+void do_tell(COMMAND_ARGS)
 {
     struct char_data *vict;
     char name[MAX_STRING_LENGTH], message[MAX_STRING_LENGTH];
@@ -229,7 +229,7 @@ void do_tell(struct char_data *ch, char *argument, int cmd)
 
 
 
-void do_whisper(struct char_data *ch, char *argument, int)
+void do_whisper(COMMAND_ARGS)
 {
     struct char_data *vict;
     char name[MAX_STRING_LENGTH], message[MAX_STRING_LENGTH];
@@ -254,7 +254,7 @@ void do_whisper(struct char_data *ch, char *argument, int)
 	
 	mess = escape(message);
 
-	sprintf(buf,"%s$n%s whispers to you, '%s'%s",
+	snprintf(buf,sizeof(buf),"%s$n%s whispers to you, '%s'%s",
 		UseColor(vict, ANSI_RED),
 		UseColor(vict, ANSI_GREEN),
 		mess,
@@ -275,7 +275,7 @@ void do_whisper(struct char_data *ch, char *argument, int)
 }
 
 
-void do_ask(struct char_data *ch, char *argument, int)
+void do_ask(COMMAND_ARGS)
 {
     struct char_data *vict;
     char name[MAX_STRING_LENGTH], message[MAX_STRING_LENGTH];
@@ -299,7 +299,7 @@ void do_ask(struct char_data *ch, char *argument, int)
 	
 	mess = escape(message);
 
-	sprintf(buf,"%s$n%s asks you '%s'%s", 
+	snprintf(buf,sizeof(buf),"%s$n%s asks you '%s'%s", 
 		UseColor(vict, ANSI_RED), 
 		UseColor(vict, ANSI_GREEN),
 		mess,
@@ -320,7 +320,7 @@ void do_ask(struct char_data *ch, char *argument, int)
 
 #define MAX_NOTE_LENGTH 1000      /* arbitrary */
 
-void do_write(struct char_data *ch, char *argument, int)
+void do_write(COMMAND_ARGS)
 {
     struct obj_data *paper = 0, *pen = 0;
     char papername[MAX_INPUT_LENGTH], penname[MAX_INPUT_LENGTH];
@@ -353,22 +353,20 @@ void do_write(struct char_data *ch, char *argument, int)
 	act("$p is no good for writing with.",FALSE,ch,pen,0,TO_CHAR);
     } else if (paper->type_flag != ITEM_NOTE)    {
 	act("You can't write on $p.", FALSE, ch, paper, 0, TO_CHAR);
-    } else if (*OBJ_ACTION(paper)) {
+    } else if (paper->action_description.length()) {
 	send_to_char("There's something written on it already.\n\r", ch);
 	return;
     } else {
 	/* we can write - hooray! */
-	send_to_char
-	    ("Ok.. go ahead and write.. end the note with a @.\n\r", ch);
+	send_to_char("Ok.. go ahead and write.. end the note with a @.\n\r", ch);
 	act("$n begins to jot down a note.", TRUE, ch, 0,0,TO_ROOM);
-	ss_free(paper->action_description);
-	paper->action_description = 0;
+	paper->action_description = "";
 	ch->desc->sstr = &paper->action_description;
 	ch->desc->max_str = MAX_NOTE_LENGTH;
     }
 }
 
-void do_more(struct char_data *ch, char *argument, int)
+void do_more(COMMAND_ARGS)
 {
     send_to_char("use \"set continuous\" instead\n\r", ch);
 }

@@ -5,8 +5,8 @@
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:15 $
-*  $Revision: 1.52 $
+*  $Date: 1999/11/24 21:06:40 $
+*  $Revision: 1.53.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -224,8 +224,9 @@ byte saving_throws(struct char_data *ch, byte type)
 	save += stat_mod[GET_INT(ch)];
 	break;
     default:
-	sprintf(buf, "SYSERR: Invalid save type %d passed to saving_throws()",
-		type);
+	snprintf(buf, sizeof(buf), 
+		 "SYSERR: Invalid save type %d passed to saving_throws()",
+		 type);
 	log(buf);
 	save = 100;
 	break;
@@ -405,8 +406,8 @@ void say_spell( struct char_data *ch, struct spell_info* spell)
   }
 
 
-  sprintf(buf2,"$n utters the words, '%s'", buf);
-  sprintf(buf, "$n utters the words, '%s'", spell->name);
+  snprintf(buf2, sizeof(buf2), "$n utters the words, '%s'", buf);
+  snprintf(buf, sizeof(buf), "$n utters the words, '%s'", spell->name);
 
   CHAR_IN_LIST(temp_char, real_roomp(ch->in_room)->people)
     if(temp_char != ch) {
@@ -507,17 +508,9 @@ bool ImpSaveSpell(struct char_data *ch, word save_type,
 
 
 
-char *skip_spaces(char *string)
-{
-	for(;*string && (*string)==' ';string++);
-
-	return(string);
-}
-
-
 /* show the spells the player learned */
 
-void do_myspells(struct char_data *ch, char *argument, int cmd)
+void do_myspells(COMMAND_ARGS)
 {
     string_block sb;
     spell_info::iterator i;
@@ -561,7 +554,7 @@ void do_myspells(struct char_data *ch, char *argument, int cmd)
 
 /* Assumes that *argument does start with first letter of chopped string */
 
-void do_cast(struct char_data *ch, char *argument, int cmd)
+void do_cast(COMMAND_ARGS)
 {
     struct obj_data *tar_obj;
     struct char_data *tar_char;
@@ -723,7 +716,7 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
 }
 
 bool spell_target(struct char_data* ch,
-		  int targets, char* args,
+		  int targets, const char* args,
 		  struct char_data** tar_char, struct obj_data** tar_obj)
 {
   static char name[MAX_INPUT_LENGTH];
@@ -864,7 +857,7 @@ bool spell_target(struct char_data* ch,
     return TRUE;
 }
 
-void do_dispel(struct char_data* ch, char* argument, int cmd)
+void do_dispel(COMMAND_ARGS)
 {
     char		targ[MAX_INPUT_LENGTH];
     char		spell[MAX_INPUT_LENGTH];
@@ -931,7 +924,7 @@ void do_dispel(struct char_data* ch, char* argument, int cmd)
 	    }
 	    else
 	    {
-		sprintf(buf, "You stop paying for $S %s",
+		snprintf(buf, sizeof(buf), "You stop paying for $S %s",
 			spell_name(aff->type()));
 		act(buf, TRUE, ch, NULL, tar, TO_CHAR);
 	    }
@@ -942,7 +935,7 @@ void do_dispel(struct char_data* ch, char* argument, int cmd)
 void show_ongoing(struct char_data* ch, struct char_data* vict,
 		  int type, int cost);
 
-void do_ongoing_mana(struct char_data* ch, char* argument, int cmd)
+void do_ongoing_mana(COMMAND_ARGS)
 {
     int				total = 0;
     struct affected_type*	aff;

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:45 $
-*  $Revision: 1.6 $
+*  $Date: 1999/11/24 21:06:36 $
+*  $Revision: 1.19.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -21,6 +21,7 @@
 #include "util_mem.h"
 #include "siteban.h"
 #include "interp.h"
+#include "act.h"
 
 #include <list>
 #include <fstream.h>
@@ -349,15 +350,15 @@ void kill_bans(void)
     SiteBan::kill();
 }
 
-void do_siteban(struct char_data *ch, char *argument, int cmdno)
+void do_siteban(COMMAND_ARGS)
 {
-    char	cmd[MAX_STRING_LENGTH];
+    char	com[MAX_STRING_LENGTH];
     char	site[MAX_STRING_LENGTH];
 
-    argument = one_argument(argument, cmd);
+    argument = one_argument(argument, com);
     argument = one_argument(argument, site);
 
-    if(is_abbrev(cmd, "list") || cmd[0] == 0)
+    if(is_abbrev(com, "list") || com[0] == 0)
     {
 	ostrstream	s;
 
@@ -373,13 +374,13 @@ void do_siteban(struct char_data *ch, char *argument, int cmdno)
     {
 	send_to_char("Not yet shorty.\n\r", ch);
     }
-    else if(is_abbrev(cmd, "new"))
+    else if(is_abbrev(com, "new"))
     {
 	SiteBan::add(new SiteBan(true, site, NULL, 0));
 	SiteBan::add(new SiteBan(false, site, NULL, -1));
 	SiteBan::write();
     }
-    else if(is_abbrev(cmd, "remove"))
+    else if(is_abbrev(com, "remove"))
     {
 	SiteBan::remove(site);
 	SiteBan::write();
@@ -393,9 +394,9 @@ void do_siteban(struct char_data *ch, char *argument, int cmdno)
 	name[0] = 0;
 	trust = -1;
 
-	if(is_abbrev(cmd, "allow"))
+	if(is_abbrev(com, "allow"))
 	    allow = true;
-	else if(is_abbrev(cmd, "deny"))
+	else if(is_abbrev(com, "deny"))
 	    allow = false;
 	else
 	{
@@ -409,14 +410,14 @@ void do_siteban(struct char_data *ch, char *argument, int cmdno)
 	    return;
 	}
 
-	argument = one_argument(argument, cmd);
+	argument = one_argument(argument, com);
 
-	if(!*cmd)
+	if(!*com)
 	    ;
-	else if(isdigit(*cmd))
-	    trust = strtol(cmd, NULL, 0);
+	else if(isdigit(*com))
+	    trust = strtol(com, NULL, 0);
 	else
-	    strcpy(name, cmd);
+	    strcpy(name, com);
 
 	SiteBan::add(new SiteBan(allow, site, name, trust));
 	SiteBan::write();
@@ -425,10 +426,10 @@ void do_siteban(struct char_data *ch, char *argument, int cmdno)
 
 bool BanCheck(struct descriptor_data* desc, CheckBans check)
 {
-    const char* site = index(ss_data(desc->hostname), '@');
+    const char* site = index(desc->hostname, '@');
 
     if(!site)
-	site = ss_data(desc->hostname);
+	site = desc->hostname;
     else
 	site++;			// skip the '@'
 

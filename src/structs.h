@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:17 $
-*  $Revision: 1.74 $
+*  $Date: 1999/12/01 18:20:42 $
+*  $Revision: 1.75.2.2 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -70,24 +70,23 @@ struct SpecialProc
     SpecialProc(const char* iName, dword iInterest,
 		dword iExtra, void* iProc) {
 	next = NULL;
-	name = ss_make(iName);
+	name = iName;
 	proc = iProc;
 	interest = iInterest;
 	extra = iExtra;
     }
     SpecialProc(const SpecialProc& iSrc) {
 	next = NULL;
-	name = ss_share(iSrc.name);
+	name = iSrc.name;
 	proc = iSrc.proc;
 	interest = iSrc.interest;
 	extra = iSrc.extra;
     }
     ~SpecialProc(void) {
-	ss_free(name);
     }
 
     struct SpecialProc*	next;
-    sstring_t*		name;
+    sstring_t		name;
     void*		proc;	// type checked BEFORE we create
     dword		interest;
     dword		extra;
@@ -110,7 +109,7 @@ public:
     virtual void kill(void);
 
     virtual byte type(void) = 0;
-    virtual char *GetName(void) = 0;
+    virtual const char *GetName(void) = 0;
 
     bool	live(bool iLive) { return mLive = iLive; }
 
@@ -167,9 +166,27 @@ extern game_list<game_data*>		delete_list;
 /* ======================== Structure for object ========================= */
 struct extra_descr_data
 {
-    sstring_t* keyword;		/* Keyword in look/examine          */
-    sstring_t* description;	/* What to see                      */
-    struct extra_descr_data *next; /* Next in list                     */
+    sstring_t keyword;		/* Keyword in look/examine          */
+    sstring_t description;	/* What to see                      */
+
+    extra_descr_data(void) {
+    }
+
+    extra_descr_data(const sstring_t& key, const sstring_t& descr)
+	: keyword(key), description(descr)
+    {
+    }
+
+    extra_descr_data(const extra_descr_data& src) {
+	keyword = src.keyword;
+	description = src.description;
+    }
+
+    extra_descr_data& operator=(const extra_descr_data& src) {
+	keyword = src.keyword;
+	description = src.description;
+	return *this;
+    }
 };
 
 struct obj_affected_type
@@ -187,7 +204,7 @@ public:
     virtual ~obj_data(void);
 
     byte		type(void)		{ return DATATYPE_OBJ; };
-    char*		GetName(void)		{ return ss_data(name); };
+    const char*		GetName(void)		{ return name; };
     
     void		WriteExtra(CTaggedFile& oFile);
     void		WriteFields(CTaggedFile& oFile);
@@ -213,19 +230,19 @@ public:
     struct obj_affected_type
 	affected[MAX_OBJ_AFFECT]; /* Which abilities in PC to change  */
     
-    sstring_t* name;		/* Title of object :get etc.        */
-    sstring_t* description ;	/* When in room                     */
-    sstring_t* short_description; /* when worn/carry/in cont.         */
-    sstring_t* action_description; /* What to write when used          */
-    sstring_t* loader;		   // who originally loaded this object
-    struct extra_descr_data *ex_description; /* extra descriptions     */
+    sstring_t name;		/* Title of object :get etc.        */
+    sstring_t description ;	/* When in room                     */
+    sstring_t short_description; /* when worn/carry/in cont.         */
+    sstring_t action_description; /* What to write when used          */
+    sstring_t loader;		   // who originally loaded this object
+    vector<extra_descr_data>	ex_descriptions;
     char_data *carried_by;	/* Carried by :NULL in room/conta   */
     char_data *equipped_by;     /* equipped by :NULL in room/conta  */
     
     obj_data *in_obj;		/* In what object NULL when none    */
     obj_list contains;		/* Contains objects                 */
     
-    sstring_t* char_name;
+    sstring_t char_name;
     event_t*   corpse_timer;
     event_t*   sound_timer;
 
@@ -243,8 +260,8 @@ private:
 
 struct room_direction_data
 {
-    char *general_description;	/* When look DIR.                  */ 
-    char *keyword;		/* for open/close                  */
+    sstring_t general_description;	/* When look DIR.                  */ 
+    sstring_t keyword;		/* for open/close                  */
     word exit_info;		/* Exit info                       */
     dword key;			/* Key's number (-1 for no key)    */
     dword to_room;		/* Where direction leeds (NOWHERE) */
@@ -265,7 +282,7 @@ public:
     ~room_data(void);
 
     byte type(void) { return DATATYPE_ROOM; };
-    char *GetName(void) { return name; };
+    const char *GetName(void) { return name; };
     
     dword number;               /* Rooms number                       */
     word zone;			/* Room zone (for resetting)          */
@@ -286,9 +303,9 @@ public:
     event_t* tele_event;	/* event trigger for timed teleports  */
     event_t* river_event;	/* event trigger for river drifting   */
     
-    char *name;			/* Rooms name 'You are ...'           */
-    char *description;		/* Shown when entered                 */
-    struct extra_descr_data *ex_description; /* for examine/look       */
+    sstring_t name;		/* Rooms name 'You are ...'           */
+    sstring_t description;	/* Shown when entered                 */
+    vector<extra_descr_data>	ex_descriptions;
     struct room_direction_data *dir_option[6]; /* Directions           */
     FLAGS room_flags;		/* DEATH,DARK ... etc                 */ 
 
@@ -341,14 +358,14 @@ public:
     ~char_data(void);
 
     byte type(void) { return DATATYPE_CHAR; };
-    char *GetName(void) { return ss_data(name); };
+    const char *GetName(void) { return name; };
     
     void		WriteExtra(CTaggedFile& oFile);
     void		WriteFields(CTaggedFile& oFile);
     int			SetField(const string& iField, CTaggedFile* iFile);
     void		CopyFields(char_data* src);
     
-    sstring_t*	password;
+    sstring_t	password;
     
     dword in_room;		/* Location                    */
     struct Board* board;
@@ -371,13 +388,13 @@ public:
     word  persist;		// used by tracking code
     int     old_room;
     
-    sstring_t* name;		/* PC / NPC s name (kill ...  )         */
-    sstring_t* short_descr;	/* for 'actions'                        */
-    sstring_t* long_descr;	/* for 'look'.. Only here for testing   */
-    sstring_t* description;	/* Extra descriptions                   */
-    sstring_t* title;		/* PC / NPC s title                     */
-    sstring_t* sounds;		/* Sound that the monster makes (in room) */
-    sstring_t* distant_snds;	/* Sound that the monster makes (other) */
+    sstring_t name;		/* PC / NPC s name (kill ...  )         */
+    sstring_t short_descr;	/* for 'actions'                        */
+    sstring_t long_descr;	/* for 'look'.. Only here for testing   */
+    sstring_t description;	/* Extra descriptions                   */
+    sstring_t title;		/* PC / NPC s title                     */
+    sstring_t sounds;		/* Sound that the monster makes (in room) */
+    sstring_t distant_snds;	/* Sound that the monster makes (other) */
     byte level[MAX_CLASS];      /* PC / NPC s level                     */
     byte high_level[MAX_CLASS];	/* Max reached to date */
     byte max_level;		/* current highest level		*/
@@ -464,8 +481,8 @@ public:
     word apply_saving_throw[5]; /* Saving throw (Bonuses)             */
     
     word	prompt_delay;
-    sstring_t*	prompt;
-    sstring_t*	hostname;
+    sstring_t	prompt;
+    sstring_t	hostname;
     
     struct char_skill_data *skills; /* Skills                     */
     
@@ -574,17 +591,17 @@ public:
     ~descriptor_data(void);
 
     byte		type(void)		{ return DATATYPE_DESC; };
-    char*		GetName(void)		{ return ss_data(hostname); };
+    const char*		GetName(void)		{ return hostname; };
 
     int descriptor;		/* file descriptor for socket */
-    sstring_t*	hostname;
+    sstring_t	hostname;
     int connected;		/* mode of 'connectedness'    */
     int wait;			/* wait for how many loops    */
     char *showstr_head;		/* for paging through texts   */
     char *showstr_point;	/*       -                    */
     char **str;			/* for the modify-str system  */
     int max_str;		/* -                          */
-    sstring_t** sstr;		/* alternate form...		*/
+    sstring_t* sstr;		/* alternate form...		*/
     void (*input_fun)(struct char_data *, char *);
     /* for editors etc.           */
     short prompt_timer;	/* control of prompt-printing */

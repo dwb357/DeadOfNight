@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/12 03:16:38 $
-*  $Revision: 1.53 $
+*  $Date: 1999/12/01 18:20:41 $
+*  $Revision: 1.54.2.2 $
  */
 
 #include "config.h"
@@ -63,21 +63,13 @@ void cleanout_room(room_data *rp)
     
     OccurToRoom(rp, 0, occurDelete, 0, NULL);
     
-    FREE(rp->name);
-    if(rp->description)
-	FREE(rp->description);
     for (i=0; i<6; i++)
-	if (rp->dir_option[i]) {
-	    free_dir(rp->dir_option[i]);
+	if (rp->dir_option[i]) 
+	{
+	    delete rp->dir_option[i];
 	    rp->dir_option[i] = NULL;
 	}
     
-    while((exptr = rp->ex_description) != NULL)
-    {
-	rp->ex_description = exptr->next;
-	free_extra_descr(exptr);
-    }
-
     /* no dangling events */
     if(rp->tele_event)
     {
@@ -147,7 +139,7 @@ int load_one_room(FILE *fl, room_data *rp)
     char buf[256];
     char* ptr;
     
-    extra_descr_data *new_descr;
+    extra_descr_data new_descr;
     
     rp->name = fread_string(fl);
     rp->description = fread_string(fl);
@@ -226,8 +218,6 @@ int load_one_room(FILE *fl, room_data *rp)
     for (tmp = 0; tmp <= 5; tmp++)
 	rp->dir_option[tmp] = 0;
     
-    rp->ex_description = 0;
-    
     while((ptr = fgets(buf, sizeof(buf), fl)) != 0 && *ptr != 'S')
     {
 	switch (*ptr++)
@@ -238,12 +228,9 @@ int load_one_room(FILE *fl, room_data *rp)
 	    break;
 	    
 	case 'E':		/* extra description field */
-	    CREATE(new_descr,extra_descr_data,1);
-	    
-	    new_descr->keyword = ss_fread(fl);
-	    new_descr->description = ss_fread(fl);
-	    new_descr->next = rp->ex_description;
-	    rp->ex_description = new_descr;
+	    new_descr.keyword.fread(fl);
+	    new_descr.description.fread(fl);
+	    rp->ex_descriptions.push_back(new_descr);
 	    break;
 
 	case 'P':		// assign special proc
@@ -903,7 +890,7 @@ FILE *MakeZoneFile( char_data *c)
   char buf[256];
   FILE *fp;
 
-  sprintf(buf, "zone/%s.zon", GET_NAME(c));
+  snprintf(buf, sizeof(buf), "zone/%s.zon", GET_NAME(c));
 
   if ((fp = fopen(buf, "w")) != NULL)
     return(fp);
@@ -1087,27 +1074,6 @@ void SetObjectLevel(obj_data* obj, int level)
 	proto->level = level;
 }
 
-
-void free_dir(room_direction_data *dir)
-{
-    if(dir->general_description)
-	FREE(dir->general_description);
-    if(dir->keyword)
-	FREE(dir->keyword);
-
-    FREE(dir);
-}
-
-
-void free_extra_descr(extra_descr_data *extra)
-{
-    ss_free(extra->keyword);
-    ss_free(extra->description);
-
-    FREE(extra);
-}
-
-
 room_data::room_data(bool stack)
     : game_data(stack)
 {
@@ -1135,7 +1101,6 @@ room_data::room_data(bool stack)
     
     name = NULL;
     description = NULL;
-    ex_description = NULL;
     for(i = 0; i < 6; i++)
 	dir_option[i] = NULL;
     room_flags = 0;
@@ -1163,20 +1128,9 @@ room_data::~room_data(void)
     if(river_event)
 	delete river_event;
     
-    if(name)
-	FREE(name);
-    if(description)
-	FREE(description);
-
-    for(ptr = ex_description ; ptr ; ptr = next_one)
-    {
-	next_one = ptr->next;
-	free_extra_descr(ptr);
-    }
-
     for(i = 0; i < 6; i++)
 	if(dir_option[i])
-	    free_dir(dir_option[i]);
+	    delete dir_option[i];
 
     /* release characters */
     while(!people.empty())

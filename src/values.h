@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/07 05:06:15 $
-*  $Revision: 1.40 $
+*  $Date: 1999/11/30 02:48:10 $
+*  $Revision: 1.41.2.2 $
 ************************************************************************* */
 
 #ifndef __VALUES_H
@@ -32,8 +32,8 @@
 #define RANGER_LEVEL_IND  7
 #define SHIFTER_LEVEL_IND 8
 #define BARD_LEVEL_IND	  9
-#define MAX_LEVEL_IND     9
-#define NCLASS		  (MAX_LEVEL_IND + 1)
+#define MAX_LEVEL_IND     10
+#define NCLASS		  (MAX_LEVEL_IND)
 #define MAX_CLASS	  16
 
 #define FIRE_DAMAGE 1

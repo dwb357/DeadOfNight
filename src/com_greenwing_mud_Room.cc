@@ -2,8 +2,8 @@
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/03/05 18:43:40 $
- *  $Revision: 1.1 $
+ *  $Date: 1999/11/24 21:06:29 $
+ *  $Revision: 1.1.2.1 $
  */
 
 #include "config.h"
@@ -60,7 +60,7 @@ room_data*	FindRoom(JNIEnv* env, jobject room)
     if(!rp)
     {
 	char	buf[80];
-	sprintf(buf, "Non-existent Room #m%ld", id);
+	snprintf(buf, sizeof(buf), "Non-existent Room #m%ld", id);
 	env->ThrowNew("com.greenwing.mud.MudException", buf);
     }
 

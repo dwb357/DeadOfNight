@@ -4,8 +4,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/08 03:52:10 $
-*  $Revision: 1.23 $
+*  $Date: 1999/11/24 21:06:34 $
+*  $Revision: 1.24.2.1 $
 */
 
 #include "config.h"
@@ -224,8 +224,8 @@ void identify(char_data* ch, obj_data* obj)
 	     obj->cost_per_day);
 
     switch (GET_ITEM_TYPE(obj)) {
-    case ITEM_SCROLL :
-    case ITEM_POTION :
+    case ITEM_SCROLL:
+    case ITEM_POTION:
 	print_ch(ch, "Level %ld spells of:\n\r",   obj->value[0]);
 	if (obj->value[1] >= 1) {
 	    print_ch(ch, "  %s\n\r", spell_name(obj->value[1]));
@@ -238,8 +238,8 @@ void identify(char_data* ch, obj_data* obj)
 	}
 	break;
 
-    case ITEM_WAND  :
-    case ITEM_STAFF :
+    case ITEM_WAND:
+    case ITEM_STAFF:
 	print_ch(ch, "Has %ld charges, with %ld charges left.\n\r",
 		 obj->value[1],
 		 obj->value[2]);
@@ -251,19 +251,19 @@ void identify(char_data* ch, obj_data* obj)
 	}
 	break;
 
-    case ITEM_WEAPON :
+    case ITEM_WEAPON:
 	print_ch(ch, "Damage: %s for %ldd%ld\n\r", 
 		 attack_hit_text[obj->value[3]].plural,
 		 obj->value[1], obj->value[2]);
 	break;
 
-    case ITEM_FIREWEAPON :
+    case ITEM_FIREWEAPON:
 	print_ch(ch, "Max range is %ld rooms\n\rType of bow [must match arrow type #] is %ld\n\r",
 		 obj->value[2],
 		 obj->value[3]);
 	break;
 
-    case ITEM_MISSILE :
+    case ITEM_MISSILE:
 	print_ch(ch,
 		 "Change of breaking on impact is %ld%%\n\r"
 		 "Damage is %ldD%ld\n\r"
@@ -274,7 +274,7 @@ void identify(char_data* ch, obj_data* obj)
 		 obj->value[3]);
 	break;
 
-    case ITEM_ARMOR :
+    case ITEM_ARMOR:
 	print_ch(ch, "AC-apply is %ld\n\r", obj->value[0]);
 	break;
 
@@ -287,7 +287,7 @@ void identify(char_data* ch, obj_data* obj)
     for (aff = obj->affected, i=0 ; i<MAX_OBJ_AFFECT ; aff++, i++) {
 	if((aff->location != APPLY_NONE) && (aff->modifier != 0)) {
 	    if (!found) {
-		send_to_char("Can affect you as :\n\r", ch);
+		send_to_char("Can affect you as:\n\r", ch);
 		found = TRUE;
 	    }
 
@@ -295,12 +295,12 @@ void identify(char_data* ch, obj_data* obj)
 	    switch(aff->location) {
 	    case APPLY_SPELL:
 		sprintbit(aff->modifier, affected_bits, buf3);
-		print_ch(ch, "    Affects : %s By %s\n\r", buf2, buf3);
+		print_ch(ch, "    Affects: %s By %s\n\r", buf2, buf3);
 		break;
 
 	    case APPLY_WEAPON_SPELL:
 	    case APPLY_EAT_SPELL:
-		print_ch(ch, "    Affects : %s By %s\n\r", buf2,
+		print_ch(ch, "    Affects: %s By %s\n\r", buf2,
 			 spell_name(aff->modifier));
 		break;
 
@@ -308,11 +308,11 @@ void identify(char_data* ch, obj_data* obj)
 	    case APPLY_IMMUNE:
 	    case APPLY_SUSC:
 		sprintbit(aff->modifier, immunity_names, buf3);
-		print_ch(ch, "    Affects : %s By %s\n\r", buf2, buf3);
+		print_ch(ch, "    Affects: %s By %s\n\r", buf2, buf3);
 		break;
 
 	    default:
-		print_ch(ch, "    Affects : %s By %ld\n\r", buf2,aff->modifier);
+		print_ch(ch, "    Affects: %s By %ld\n\r", buf2,aff->modifier);
 	    }
 	}
     }

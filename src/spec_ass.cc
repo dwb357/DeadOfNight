@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/07 06:43:47 $
-*  $Revision: 1.70 $
+*  $Date: 1999/11/30 02:46:12 $
+*  $Revision: 1.71.2.2 $
 **************************************************************************/
 
 #include "config.h"
@@ -26,6 +26,7 @@
 #include "utils.h"
 #include "comm.h"
 #include "find.h"
+#include "act.h"
 
 #ifdef JAVA
 #include "mudjava.h"
@@ -62,6 +63,7 @@ mob_proc_associations[] =
     MAKE_PROC(air_elemental, interestCombat),
     MAKE_PROC(astral_pool, interestCommand),
     MAKE_PROC(banana, interestCommand),
+    MAKE_PROC(bard_guildmasters, interestGM),
     MAKE_PROC(blink, interestCombat),
     MAKE_PROC(blocker, interestCommand | interestInit | interestEnter),
     MAKE_PROC(bounty_hunter, interestIdle),
@@ -83,6 +85,7 @@ mob_proc_associations[] =
     MAKE_PROC(fire_elemental, interestCombat),
     MAKE_PROC(firecaster, interestCombat),
     MAKE_PROC(gate_proc, interestCommand),
+    MAKE_PROC(generic_bard, interestSmart),
     MAKE_PROC(generic_cleric, interestSmart),
     MAKE_PROC(generic_druid, interestSmart),
     MAKE_PROC(generic_mage, interestSmart),
@@ -380,7 +383,7 @@ SpecialProc* ProcInList(SpecialProc* list, void* proc)
     return list;
 }
 
-void do_proc(struct char_data *ch, char *argument, int cmd)
+void do_proc(COMMAND_ARGS)
 {
     char	type[MAX_INPUT_LENGTH];
     char	name[MAX_INPUT_LENGTH];

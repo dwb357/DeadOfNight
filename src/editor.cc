@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:06 $
-*  $Revision: 1.7 $
+*  $Date: 1999/11/24 21:06:31 $
+*  $Revision: 1.8.2.1 $
 */
 
 #include "config.h"
@@ -43,7 +43,7 @@ void editor_prompt(struct descriptor_data* point)
     if(LINE_EDITOR)
     {
 	char promptbuf[80];
-	char* editorStrPtr;
+	const char* editorStrPtr;
 	int editor_line_count = 1;
 
 	if(point->str)
@@ -55,7 +55,7 @@ void editor_prompt(struct descriptor_data* point)
 	else if(point->sstr)
 	{
 	    if(*point->sstr)
-		for(editorStrPtr=ss_data(*point->sstr);*editorStrPtr;editorStrPtr++)
+		for(editorStrPtr = *point->sstr ;*editorStrPtr;editorStrPtr++)
 		    if(*editorStrPtr == '\n') editor_line_count++;
 	}
     
@@ -125,7 +125,7 @@ int editor_parser(struct descriptor_data *d, char *str)
 	    if(d->str)
 		look_at = (*d->str) ? strlen(*d->str) : 0;
 	    else
-		look_at = ss_length(*d->sstr);
+		look_at = d->sstr->length();
 	    
 	    print_ch(d->character,
 "\n\rMemory Available: [%d]  Used: [%d]  Remaining: [%d]\n\r\n\r",
@@ -305,14 +305,14 @@ void editor_replace_lines(struct descriptor_data* d,
 
 int split_lines(struct descriptor_data* d, char* lines[], int max_lines)
 {
-    char* ptr;
-    char* end;
+    const char* ptr;
+    const char* end;
     int endLineNo = 0;
 
     if(d->str)
 	end = *d->str;
     else if(d->sstr)
-	end = ss_data(*d->sstr);
+	end = *d->sstr;
     else
 	return 0;
 
@@ -349,8 +349,9 @@ int merge_lines(struct descriptor_data* d, char** lines, int line_cnt)
 {
     int size;
     int	i;
-    char* ptr;
-    
+    char* ptr = 0;
+    char* buf = 0;
+
     for(size = 0, i = 0 ; i < line_cnt ; ++i)
 	if(lines[i])
 	    size += strlen(lines[i]) + 2;
@@ -363,12 +364,7 @@ int merge_lines(struct descriptor_data* d, char** lines, int line_cnt)
 	*d->str = ptr;
     }
     else if(d->sstr)
-    {
-	if(*d->sstr)
-	    ss_free(*d->sstr);
-	*d->sstr = ss_empty(size + 1);
-	ptr = ss_data(*d->sstr);
-    }
+	ptr = buf = new char[size + 1];
     else
 	return 0;
     
@@ -385,7 +381,10 @@ int merge_lines(struct descriptor_data* d, char** lines, int line_cnt)
     *ptr = 0;
 
     if(d->sstr)
-	ss_insert_hash(*d->sstr);
+    {
+	*d->sstr = buf;
+	delete[] buf;
+    }
     
     return size;
 }

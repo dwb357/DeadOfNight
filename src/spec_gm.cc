@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/01/03 05:33:49 $
- *  $Revision: 1.30 $
+ *  $Date: 1999/11/30 02:46:28 $
+ *  $Revision: 1.31.2.2 $
  */
 
 #include "config.h"
@@ -26,7 +26,6 @@
 #include "hero.h"
 #include "channels.h"
 #include "sblock.h"
-
 #include "skill_sorter.h"
 
 void ShowPracs(struct char_data* ch, int max, int clss);
@@ -133,7 +132,7 @@ int GainLevel(struct char_data *ch, int clss, struct char_data* mast)
 
     {
 	char	buf[256];
-	sprintf(buf, "%s, congratulations on your advancement!",
+	snprintf(buf, sizeof(buf),  "%s, congratulations on your advancement!",
 		GET_NAME(ch));
 	do_comm(mast, buf, 416);
     }
@@ -401,15 +400,23 @@ int shifter_guildmasters (struct char_data *targ, struct char_data *ch,
 		       SHIFTER_LEVEL_IND, NULL, NULL);
 }
 
+int bard_guildmasters (struct char_data *targ, struct char_data *ch,
+			  OccurType type, int cmd, const void *arg,
+			  SpecialProc *sp)
+{
+    return GuildMaster(targ, ch, type, cmd, (char *) arg,
+		       BARD_LEVEL_IND, NULL, NULL);
+}
 
-void do_practice(struct char_data *ch, char *arg, int cmd) 
+
+void do_practice(COMMAND_ARGS)
 {
     int clss;
     string_block sb;
 
-    for ( ; isspace(*arg); arg++);
+    for ( ; isspace(*argument); argument++);
   
-    if (!arg || (clss = WhichClass(*arg)) < 0)
+    if (!argument || (clss = WhichClass(*argument)) < 0)
     {
 	send_to_char("Which class? Try <m|c|w|t|p|d|s|r|h>\n\r",ch);
 	return;

@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/12/12 03:20:51 $
-*  $Revision: 1.9 $
+*  $Date: 1999/11/24 21:06:36 $
+*  $Revision: 1.10.2.1 $
 */
 
 /* string blocks */
@@ -20,9 +20,9 @@ public:
     // putting stuff in
     void load(const char* filename);
     void append(const char* str);
-    void append(const sstring_t* str)
+    void append(const sstring_t& str)
     {
-	append(ss_data(str));
+	append(str.data());
     }
     void center(const char* str, int width);
     int printf(const char* fmt, ...);
@@ -34,7 +34,7 @@ public:
     // getting stuff out
     void send(descriptor_data* d);
     void page_string(char_data *ch);
-    sstring_t* make_string(void);
+    sstring_t make_string(void);
 
     // status
     int is_empty(void);

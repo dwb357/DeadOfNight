@@ -3,8 +3,8 @@
  *
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:04 $
-*  $Revision: 1.19 $
+*  $Date: 1999/11/24 21:06:30 $
+*  $Revision: 1.20.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -22,6 +22,7 @@
 #include "spells.h"
 #include "util_str.h"
 #include "skills.h"
+#include "act.h"
 
 craft_event::craft_event(char_data* player, craft_stage* stage)
     : event_t("craft skill (%s)", GET_NAME(player))
@@ -121,7 +122,7 @@ void abort_craft(char_data* ch)
 	ch->timers[CRAFT_TIMER]->abort();
 }
 
-void do_abort(char_data *ch, char *arg, int cmd)
+void do_abort(COMMAND_ARGS)
 {
     if(!ch->timers[CRAFT_TIMER])
     {
@@ -135,7 +136,7 @@ void do_abort(char_data *ch, char *arg, int cmd)
 }
 
 
-void do_craft(char_data *ch, char *arg, int cmd)
+void do_craft(COMMAND_ARGS)
 {
     static craft_types_t	craft_types[] = {
 	{ "arrow",	craft_arrow,		OBJ_ARROW	},
@@ -151,7 +152,7 @@ void do_craft(char_data *ch, char *arg, int cmd)
     craft_types_t*	type;
     char buf[MAX_INPUT_LENGTH];
 
-    one_argument(arg,buf);
+    one_argument(argument,buf);
 
     if(!buf) 
     {

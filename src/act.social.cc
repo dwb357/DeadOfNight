@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:03 $
-*  $Revision: 1.10 $
+*  $Date: 1999/11/24 21:06:27 $
+*  $Revision: 1.11.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -28,6 +28,7 @@
 #include "utils.h"
 #include "cmdtab.h"
 #include "util_num.h"
+#include "act.h"
 
 #include <vector>
 
@@ -161,7 +162,7 @@ social_messg* find_action(const char* name)
 }
 
 
-void do_action(struct char_data *ch, char *argument, int cmd)
+void do_action(COMMAND_ARGS)
 {
     int act_nr;
     char buf[MAX_INPUT_LENGTH];
@@ -215,15 +216,15 @@ void do_action(struct char_data *ch, char *argument, int cmd)
 
 
 
-void do_insult(struct char_data *ch, char *argument, int cmd)
+void do_insult(COMMAND_ARGS)
 {
-    char arg[MAX_STRING_LENGTH];
+    char targ[MAX_STRING_LENGTH];
     struct char_data *victim;
 
-    only_argument(argument, arg);
+    only_argument(argument, targ);
 
-    if(*arg) {
-	if(!(victim = get_char_room_vis(ch, arg))) {
+    if(*targ) {
+	if(!(victim = get_char_room_vis(ch, targ))) {
 	    send_to_char("Can't hear you!\n\r", ch);
 	} else {
 	    if(victim != ch) { 
@@ -310,7 +311,7 @@ void boot_pose_messages(void)
     fclose(fl);
 }
 
-void do_pose(struct char_data *ch, char *argument, int cmd)
+void do_pose(COMMAND_ARGS)
 {
     int to_pose, counter, level;
 

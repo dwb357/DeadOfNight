@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:57 $
-*  $Revision: 1.73 $
+*  $Date: 1999/11/24 21:06:37 $
+*  $Revision: 1.3.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -20,7 +20,7 @@
 #include "spec.h"
 #include "util_str.h"
 
-bool base_special_procedure::parse_options(char*& option, option_list* options)
+bool base_special_procedure::parse_options(const char*& option, option_list* options)
 {
     set_defaults(options);
 
@@ -36,7 +36,7 @@ bool base_special_procedure::parse_options(char*& option, option_list* options)
 	    break;
 
 	char	buf[256];
-	char*	next = get_quoted(option, buf);
+	const char*	next = get_quoted(option, buf);
 
 	if(!parse_option(buf, options))
 	    return false;
@@ -75,7 +75,7 @@ void base_special_procedure::set_defaults(option_list* options)
 
 	case opt_sstr:
 	    if(o->mDef.mStr)
-		this->*o->mVar.mSStr = ss_make(o->mDef.mStr);
+		this->*o->mVar.mSStr = o->mDef.mStr;
 	    else
 		this->*o->mVar.mSStr = 0;
 	    break;
@@ -92,7 +92,7 @@ void base_special_procedure::kill_options(option_list* options)
     }
 }
 
-bool base_special_procedure::parse_option(char* option, option_list* options)
+bool base_special_procedure::parse_option(const char* option, option_list* options)
 {
     char*		arg = strchr(option, '=');
     if(arg)
@@ -113,7 +113,7 @@ bool base_special_procedure::parse_option(char* option, option_list* options)
     return false;
 }
 
-bool base_special_procedure::parse_bool(char* option, char* arg, option_list* options)
+bool base_special_procedure::parse_bool(const char* option, const char* arg, option_list* options)
 {
     bool value = true;
 
@@ -131,14 +131,14 @@ bool base_special_procedure::parse_bool(char* option, char* arg, option_list* op
     return true;
 }
 
-bool base_special_procedure::parse_int(char* option, char* arg, option_list* options)
+bool base_special_procedure::parse_int(const char* option, const char* arg, option_list* options)
 {
     this->*options->mVar.mInt = atoi(arg);
 
     return true;
 }
 
-bool base_special_procedure::parse_str(char* option, char* arg, option_list* o)
+bool base_special_procedure::parse_str(const char* option, const char* arg, option_list* o)
 {
     CREATE(this->*o->mVar.mStr, char, strlen(arg) + 1);
     strcpy(this->*o->mVar.mStr, arg);
@@ -147,7 +147,7 @@ bool base_special_procedure::parse_str(char* option, char* arg, option_list* o)
 }
 
 base_special_procedure::option_list* 
-base_special_procedure::find_option(char* option, option_list* options)
+base_special_procedure::find_option(const char* option, option_list* options)
 {
     while(options->mOption)
     {

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/29 20:43:08 $
-*  $Revision: 1.73 $
+*  $Date: 1999/11/24 21:06:31 $
+*  $Revision: 1.74.2.1 $
  */
 
 #include "config.h"
@@ -165,10 +165,10 @@ char_data* parse_mobile(FILE* mob_f, int nr)
 
     /***** String data *** */
   
-    mob->name = ss_fread(mob_f);
-    mob->short_descr = ss_fread(mob_f);
-    mob->long_descr = ss_fread(mob_f);
-    mob->description = ss_fread(mob_f);
+    mob->name.fread(mob_f);
+    mob->short_descr.fread(mob_f);
+    mob->long_descr.fread(mob_f);
+    mob->description.fread(mob_f);
     mob->title = 0;
   
     /* *** Numeric data *** */
@@ -442,13 +442,8 @@ char_data* parse_mobile(FILE* mob_f, int nr)
 	 *   read in the sound string for a mobile
 	 */
 	if (letter == 'L') {
-	    ss_free(mob->sounds);
-	    mob->sounds = ss_fread(mob_f);
-	    ss_free(mob->distant_snds);
-	    mob->distant_snds = ss_fread(mob_f);
-	} else {
-	    mob->sounds = 0;
-	    mob->distant_snds = 0;
+	    mob->sounds.fread(mob_f);
+	    mob->distant_snds.fread(mob_f);
 	}
 
 	mob->clss = 0;
@@ -605,13 +600,11 @@ char_data* parse_mobile(FILE* mob_f, int nr)
 	    break;
 
 	case 'S':
-	    ss_free(mob->sounds);
-	    mob->sounds = ss_fread(mob_f);
+	    mob->sounds.fread(mob_f);
 	    break;
 	    
 	case 'F':
-	    ss_free(mob->distant_snds);
-	    mob->distant_snds = ss_fread(mob_f);
+	    mob->distant_snds.fread(mob_f);
 	    break;
 	    
 	default:
@@ -918,16 +911,16 @@ void char_data::CopyFields(char_data* ch)
     hates = ch->hates;
     fears = ch->fears;
     
-    name = ss_share(ch->name);
-    short_descr = ss_share(ch->short_descr);
-    long_descr = ss_share(ch->long_descr);
-    description = ss_share(ch->description);
-    title = ss_share(ch->title);
-    sounds = ss_share(ch->sounds);
-    distant_snds = ss_share(ch->distant_snds);
+    name = ch->name;
+    short_descr = ch->short_descr;
+    long_descr = ch->long_descr;
+    description = ch->description;
+    title = ch->title;
+    sounds = ch->sounds;
+    distant_snds = ch->distant_snds;
 
-    hostname = ss_share(ch->hostname);
-    password = ss_share(ch->password);
+    hostname = ch->hostname;
+    password = ch->password;
     
     for(i = 0; i < MAX_CLASS; i++)
 	level[i] = ch->level[i];
@@ -1006,8 +999,7 @@ void char_data::CopyFields(char_data* ch)
 	apply_saving_throw[i] = ch->apply_saving_throw[i];
     
     prompt_delay = ch->prompt_delay;
-    if(ch->prompt)
-	prompt = ss_share(ch->prompt);
+    prompt = ch->prompt;
     
     if(ch->skills)
     {
@@ -1051,12 +1043,6 @@ char_data::~char_data(void)
 	   !MOUNTED(this) &&
 	   !master);
     
-    ss_free(title);
-    ss_free(long_descr);
-    ss_free(description);
-    ss_free(sounds);
-    ss_free(distant_snds);
-
     FreeHates(this);
     FreeFears(this);
 
@@ -1071,10 +1057,6 @@ char_data::~char_data(void)
     if(skills)
 	FREE(skills);
 
-    ss_free(hostname);
-    ss_free(password);
-    ss_free(prompt);
-    
     while(!carrying.empty())
 	extract_obj(carrying.back());
 
@@ -1088,10 +1070,6 @@ char_data::~char_data(void)
     /* kill the tracking information */
     if(hunt_info)	path_kill(hunt_info);
     
-    /* leave this for last for error messages */
-    ss_free(name);
-    ss_free(short_descr);
-
     /* make sure we don't leave events dangling around */
     for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i)
 	if(timers[i])

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:09 $
-*  $Revision: 1.9 $
+*  $Date: 1999/11/24 21:06:34 $
+*  $Revision: 1.10.2.1 $
 */
 
 #ifndef MAGICUTILS_H

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:16 $
-*  $Revision: 1.4 $
+*  $Date: 1999/11/24 21:06:26 $
+*  $Revision: 1.5.2.1 $
 */
 
 /*
@@ -21,7 +21,7 @@
 #include "utility.h"
 #include "utils.h"
 
-void MakeNoise(int room, char *local_snd, char *distant_snd)
+void MakeNoise(int room, const char *local_snd, const char *distant_snd)
 {
     int door;
     struct char_data *ch;

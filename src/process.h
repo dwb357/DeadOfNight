@@ -2,9 +2,9 @@
 *  Usage: Contains protos and structs used in handling separate processes *
 * Copyright 1996 - David W. Berry - All Rights Reserved
 *                                                                         *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:35 $
-*  $Revision: 1.2 $
+*  $Author: dwb $
+*  $Date: 1999/11/24 21:06:36 $
+*  $Revision: 1.3.2.1 $
 ************************************************************************ */
 
 #ifndef __PROCESS_H

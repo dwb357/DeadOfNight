@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/08/23 08:36:27 $
-*  $Revision: 1.14 $
+*  $Date: 1999/11/24 21:06:41 $
+*  $Revision: 1.15.2.1 $
 */
 
 #ifndef UTIL_STR
@@ -18,17 +18,17 @@ char *str_str(char *cs, char *ct);
 void sprintbit(unsigned long vector, const char* names[], char* result);
 void sprinttype(int type, const char* names[], char* result);
 bool getall(const char* name, char* newname);
-int getabunch(char* name, char* newname);
+int getabunch(const char* name, char* newname);
 char* lower(const char* s);
 char* capitalize(const char* s);
 int file_to_string(const char* file, char* buf, int max);
 void center(char* buf, char* str, int width);
 const char* space(int cnt);
 char* escape(const char* src);
-int get_number(char** name);
-char* get_quoted(char* src, char* dst);
+int get_number(const char** name);
+const char* get_quoted(const char* src, char* dst);
 int isname(const char *str, const char *namelist);
-char *fname(char *namelist);
+char *fname(const char *namelist);
 int split_string(char *str, char *sep, char **argv);
 void split_last(const char* src, char* first, char* last);
 char* one_argument(const char* src, char* buffer);
@@ -47,5 +47,6 @@ int newstrlen(const char* str);
 char* strn_cat(char* dest, const char* src, int max);
 void strip_pad(char* buffer);
 int matchlen(const char* a, const char* b);
+const char* skip_spaces(const char* string);
 
 #endif

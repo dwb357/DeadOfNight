@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:10 $
-*  $Revision: 1.12 $
+*  $Date: 1999/11/25 00:08:34 $
+*  $Revision: 1.13.2.2 $
 */
 #include "config.h"
 
@@ -27,8 +27,228 @@
 #include "util_mem.h"
 #include "utils.h"
 #include "utility.h"
+#include <list>
+#include "sblock.h"
+#include "act.h"
 
-char *ClassNames(struct char_data *ch, char* buf)
+#define MAX_HEROES 20
+
+char *ClassNames( char_data *ch, char* buf);
+
+struct hero_info {
+public:
+    hero_info(char_data* ch) {
+	char buf[MAX_STRING_LENGTH];
+
+	name = ch->name;
+	exp = GET_EXP(ch);
+	level = GET_MAX_LEVEL(ch);
+	clss = GET_CLASS(ch);
+	race = race_info[ch->race].name;
+	titles = ClassNames(ch, buf);
+	logon = ch->logon;
+    }
+
+    hero_info(const hero_info& src) {
+	name = src.name;
+	exp = src.exp;
+	level = src.level;
+	clss = src.clss;
+	race = src.race;
+	titles = src.titles;
+	logon = src.logon;
+    }
+
+    hero_info& operator=(const hero_info& src) {
+	name = src.name;
+	exp = src.exp;
+	level = src.level;
+	clss = src.clss;
+	race = src.race;
+	titles = src.titles;
+	logon = src.logon;
+
+	return *this;
+    }
+
+    sstring_t name;
+    long exp;
+    word level;
+    uword clss;
+    sstring_t race;
+    sstring_t titles;
+    time_t logon;
+};
+
+static list<hero_info> heroes;
+static int heroes_changed;
+
+bool operator!=(hero_info& info, char_data* ch)
+{
+    return info.name != ch->name;
+}
+
+void remove_char_from_hero_list(char_data* ch)
+{
+    char_data* rch;
+    int j;
+    
+    if(!ch || !(rch = real_character(ch)))
+    {
+	log("remove_char_from_hero:  illegal character");
+	return;
+    }
+
+    list<hero_info>::iterator it = find(heroes.begin(), heroes.end(), rch);
+    if(it == heroes.end())
+	return;
+
+    heroes.erase(it);
+    heroes_changed = 1;
+}
+
+void add_char_to_hero_list(char_data *ch)
+{
+    int max_level;
+    long exp;
+    char_data* rch = 0;
+    
+    if(!ch || !(rch = real_character(ch)) || !rch->name)
+    {
+	log("add_char_to_hero:  illegal character");
+	return;
+    }
+    
+    exp = GET_EXP(rch);
+    max_level = GET_MAX_LEVEL(rch);
+
+    if(IS_GOD(rch))
+	return;
+    
+    list<hero_info>::iterator	current = find(heroes.begin(),
+					       heroes.end(),
+					       rch);
+    
+    list<hero_info>::iterator	belong;
+
+    // find out where in the list we belong now
+    for(belong = heroes.begin() ; belong != heroes.end() ; ++belong)
+    {
+	if(max_level > (*belong).level)
+	    break;
+
+	if(max_level == (*belong).level && exp > (*belong).exp)
+	    break;
+    }
+
+    // if we don't need to move on the list, just bail
+    if(current == belong &&
+       (heroes.size() >= MAX_HEROES || current != heroes.end()))
+    {
+	if(current != heroes.end())
+	{
+	    *current = hero_info(ch);
+	    heroes_changed = 1;
+	}
+
+	return;
+    }
+
+    // remove us from our current position
+    if(current != heroes.end())
+    {
+	heroes.erase(current);
+
+	// now find out where to put us in the list, we have to do
+	// this again because iterators aren't valid after erase
+	for(belong = heroes.begin() ; belong != heroes.end() ; ++belong)
+	{
+	    if(max_level > (*belong).level)
+		break;
+
+	    if(max_level == (*belong).level && exp > (*belong).exp)
+		break;
+	}
+    }
+
+    // put us where we found
+    if(belong != heroes.end() || heroes.size() < MAX_HEROES)
+	heroes.insert(belong, hero_info(rch));
+
+    // truncate the list if it's too long
+    while(heroes.size() > MAX_HEROES)
+	heroes.pop_back();
+    
+    // flag the list as changed
+    heroes_changed = 1;
+}
+
+void kill_hero_list(void)
+{
+    heroes.erase(heroes.begin(), heroes.end());
+}
+
+int is_top_hero(char_data *ch)
+{
+    return (heroes.size() > 0 &&
+	    (*heroes.begin()).name == real_character(ch)->name);
+}
+
+int is_hero(char_data *ch)
+{
+    ch = real_character(ch);
+
+    return find(heroes.begin(), heroes.end(), ch) != heroes.end();
+}
+
+void do_herolist(COMMAND_ARGS)
+{
+    int i;
+    static string_block herolist;
+    static string_block immherolist;
+    int days_off;
+    list<hero_info>::iterator	it;
+
+    if(heroes_changed)
+    {
+	heroes_changed = 0;
+
+	herolist.empty();
+	immherolist.empty();
+
+	immherolist.center("*** HEROES OF PANCEA ***\n\r", 41);
+	herolist.center("*** HEROES OF PANCEA ***\n\r", 41);
+        
+	for(i = 1, it = heroes.begin() ; it != heroes.end() ; ++it, ++i)
+	{
+	    hero_info&	info = *it;
+
+	    days_off=(time(0) - info.logon) / (60*60*24);
+
+	    immherolist.printf("%2i [%3i days] %3i %5.1f mil  %s the %s %s\n\r",
+			       i, days_off, info.level, info.exp / 1000000.,
+			       info.name.data(),
+			       info.race.data(),
+			       info.titles.data());
+
+	    herolist.printf("%2i %3i %5.1f mil  %s the %s %s\n\r",
+			    i, info.level, info.exp / 1000000.,
+			    info.name.data(),
+			    info.race.data(),
+			    info.titles.data());
+	}
+
+	immherolist.center("***** *****  ***** *****\n\r", 78);
+	herolist.center("***** *****  ***** *****\n\r", 78);
+    }
+
+    if (IS_GOD(ch))
+	immherolist.page_string(ch);
+    else
+	herolist.page_string(ch);
+}
+
+char *ClassNames( char_data *ch, char* buf)
 {
     int i;
     char*	dst = buf;
@@ -49,199 +269,4 @@ char *ClassNames(struct char_data *ch, char* buf)
     
     return(buf);
 }
-
-struct hero_info heroes[MAX_HEROES];
-
-int herolist_changed=1;
-
-void remove_char_from_hero_list(struct char_data* ch)
-{
-    struct char_data* rch;
-    int j;
-    
-    if(!ch || !(rch = real_character(ch)) || !rch->name)
-    {
-	log("remove_char_from_hero:  illegal character");
-	return;
-    }
-
-    for(j = 0 ; j < MAX_HEROES && heroes[j].name ; j++)
-    {
-	if(ss_match(rch->name, heroes[j].name, 1))
-	    break;
-    }
-
-    if(j == MAX_HEROES || !heroes[j].name)
-	return;
-    
-    /* release anything held by this entry */
-    ss_free(heroes[j].name);
-    FREE(heroes[j].titles);
-    FREE(heroes[j].race);
-    
-    /* move up all the following entries */
-    while(j < (MAX_HEROES - 1))
-    {
-	heroes[j] = heroes[j + 1];
-	j++;
-    }
-
-    if(j < MAX_HEROES)
-    {
-	heroes[j].name = 0;
-	heroes[j].titles = 0;
-	heroes[j].race = 0;
-    }
-    
-    herolist_changed = 1;
-}
-
-void add_char_to_hero_list(struct char_data *ch)
-{
-    int max_level;
-    long exp;
-    int insert = -1, j, match = -1;
-    char title[MAX_STRING_LENGTH];
-    struct char_data* rch = 0;
-    
-    if(!ch || !(rch = real_character(ch)) || !rch->name)
-    {
-	log("add_char_to_hero:  illegal character");
-	return;
-    }
-    
-    exp = GET_EXP(rch);
-    max_level = GET_MAX_LEVEL(rch);
-
-    if(IS_GOD(rch))
-	return;
-    
-    for(j = 0 ; j < MAX_HEROES && heroes[j].name ; j++)
-    {
-	// see if we're already on the list
-	if(match < 0 && 
-	   heroes[j].name &&
-	   ss_match(rch->name, heroes[j].name, 1))
-	    match = j;
-
-	// see if this is where we belong on the list
-	if(insert < 0 &&
-	   (max_level > heroes[j].level ||
-	    (max_level == heroes[j].level && exp >= heroes[j].exp)))
-	    insert = j;
-    }
-
-    // if we don't belong on the list
-    if(insert < 0)
-    {
-	// if the list isn't full, just tack us on
-	if(j < MAX_HEROES)
-	    insert = j;
-	
-	// and we aren't on the list
-	else if(match < 0)
-	    return;		// just quit
-    }
-    
-    herolist_changed=1;
-
-    /*
-     *  If match == insertion point, just change the exp.
-     */
-    if(insert == match)
-    {
-	heroes[match].exp = exp;
-	heroes[match].level = max_level;
-	heroes[match].logon = ch->logon;
-	return;
-    }
-
-    /*
-     * else if we're on the list, remove us
-     */
-    if(match >= 0)
-    {
-	// release any strings held
-	if(heroes[match].name)		ss_free(heroes[match].name);
-	if(heroes[match].titles)	FREE(heroes[match].titles);
-	if(heroes[match].race)		FREE(heroes[match].race);
-
-	// correct insertion point if it will move
-	if(insert > match)
-	    insert--;
-	
-	// copy up the other entries
-	if(match < (MAX_HEROES - 1))
-	    memmove(heroes + match, 
-		    heroes + match + 1,
-		    sizeof(struct hero_info) * (MAX_HEROES - 1 - match));
-
-	// clear out the last entry
-	heroes[MAX_HEROES - 1].name = NULL;
-    }
-
-    /*
-     * if insertion < MAX_HEROES then insert the dude into the list
-     */
-    if(insert >= 0)
-    {
-	// if the list is full, nuke the bottom
-	if(heroes[MAX_HEROES - 1].name)
-	{
-	    ss_free(heroes[MAX_HEROES-1].name);
-	    if(heroes[MAX_HEROES-1].titles)
-		FREE(heroes[MAX_HEROES-1].titles);
-	    if(heroes[MAX_HEROES-1].race)
-		FREE(heroes[MAX_HEROES-1].race);
-	}
-	
-	// do the chattanooga shuffle
-	if(insert < (MAX_HEROES - 1))
-	    memmove(heroes + insert + 1,
-		    heroes + insert,
-		    sizeof(struct hero_info) * (MAX_HEROES - 1 - insert));
-
-	// add bonzo
-	heroes[insert].name = ss_share(rch->name);
-	heroes[insert].clss = GET_CLASS(rch);
-	heroes[insert].race = str_dup(GET_RACE_NAME(rch));
-	heroes[insert].exp = exp;
-	heroes[insert].level = max_level;
-	heroes[insert].titles = str_dup(ClassNames(rch, title));
-	heroes[insert].logon = ch->logon;
-    }
-}
-
-void kill_hero_list(void)
-{
-    int			i;
-    struct hero_info*	hero;
-
-    for(i = MAX_HEROES, hero = heroes ; i > 0 && hero->name ; --i, ++hero)
-    {
-	ss_free(hero->name);
-	if(hero->titles)	FREE(hero->titles);
-	if(hero->race)		FREE(hero->race);
-    }
-}
-
-int is_top_hero(struct char_data *ch)
-{
-    if(heroes[0].name &&
-       ss_match(heroes[0].name, real_character(ch)->name, 1))
-	return TRUE;
-    return FALSE;
-}
-
-int is_hero(struct char_data *ch)
-{
-    int i;
-
-    for(i = 0 ; i < MAX_HEROES && heroes[i].name ; i++)
-	if(ss_match(heroes[i].name, real_character(ch)->name, 1))
-	    return (i+1);
-
-    return 0;
-}
-
 
