@@ -984,7 +984,7 @@ board
 #ZONE
 #1
 Clan Halls~
-7149 0 1
+7149 10 2
 M 0 7050 1 7057		solarian clan guard
 O 0 7051 1 7050		solarian fountain
 O 0 7052 1 7051		solarian board
@@ -1009,9 +1009,11 @@ G 1 7111 1000 7112
 G 2 7112 1000 7112
 G 3 7113 1000 7112
 M 0 7113 1 7128
-M 0 7114 1 7127
-G 1 7121 1000 7124
-G 1 7122 1000 7124
+M 0 7114 1 7127         ; Diablo Bartender
+G 1 7121 1000 7124      ; Diablo pint
+G 2 7122 1000 7124      ; Diablo shot
+O 0 7124 1 7133         ; Diablo player board.
+O 0 7119 1 7131         ; Diablo clan board.
 M 0 7115 2 7112
 E 1 7120 1000 9
 M 0 7115 2 7112
@@ -1023,7 +1025,6 @@ E 1 7120 1000 9
 M 0 7116 4 7124
 E 1 7120 1000 9
 M 0 7117 1 7124
-O 0 7119 1 7131			board
 O 0 7118 1 7121			fountain
 S
 #SHOPS

@@ -46,3 +46,9 @@ create CGuild
 	master		"Venek"
 	entry		15
 end
+create CGuild
+	number		9
+	name		"T.H.U.G.S."
+	master		"Calibos"
+	entry		15
+end
