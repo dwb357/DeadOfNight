@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:01:06 $
-*  $Revision: 1.20 $
+*  $Date: 1998/01/11 00:29:35 $
+*  $Revision: 1.21 $
 */
 
 #include "config.h"
@@ -309,4 +309,9 @@ void affected_type::unaffect(void)
 
 void affected_type::affect(void)
 {
+}
+
+int print_ch(struct char_data* ch, const char* fmt, ...)
+{
+    return 0;
 }

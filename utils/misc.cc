@@ -120,7 +120,6 @@ struct char_data* db_load_player(const char* name, int parts)
     }
 
     ch = new char_data;
-    clear_aliases(ch);
     SpaceForSkills(ch);
 
     if(read_player(ch, fp, parts))

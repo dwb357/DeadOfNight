@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1997/12/27 23:44:20 $
-#  $Revision: 1.54 $
+#  $Date: 1998/01/22 03:31:07 $
+#  $Revision: 1.55 $
 #
 
 C = cc
@@ -74,6 +74,7 @@ DB_C = \
 	sstring.$C \
 	util_num.$C \
 	util_str.$C \
+	CAliases.cc \
 	CTaggedFile.cc \
 	CTaggedFactory.cc \
 	MTaggedObject.cc
@@ -163,7 +164,6 @@ DMS_C =  \
 	utility.$C \
 	weather.$C \
 	whod.$C \
-	CAliases.cc \
 	CGuild.cc \
 
 SRCS = $(DMS_C) db.stubs.$C
