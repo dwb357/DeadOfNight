@@ -88,7 +88,7 @@ tar:
 	tar cvf - $(FILES) | gzip > $(TAR_FILE)
 
 clean:
-	rm -rf $(UTILS) *.o
+	rm -rf $(UTILS) *.o *.d
 
 protect:
 	chmod a-w $(FILES)
@@ -99,25 +99,32 @@ purge: purge.o $(LIB_DB)
 	$(CXX) $(CFLAGS) purge.o $(LIB_DB) -o purge
 syntax: syntax.o $(LIB_DB)
 	$(CXX) $(CFLAGS) syntax.o $(LIB_DB) -o syntax
-freerent: freerent.o
-	$(CXX) $(CFLAGS) freerent.o -o freerent
 flserver: flserver.o $(LIB_DB)
 	$(CXX) $(CFLAGS) flserver.o $(LIB_DB) -o flserver
 findobj: findobj.o $(LIB_DB)
 	$(CXX) $(CFLAGS) findobj.o $(LIB_DB) -o findobj
 equip: equip.o $(LIB_DB)
 	$(CXX) $(CFLAGS) equip.o $(LIB_DB) -o equip
-ident:	ident.o
-	$(CXX) $(CFLAGS) ident.o -o ident
 renum:	renum.o safe_ofstream.o
 	$(CXX) $(CFLAGS) renum.o safe_ofstream.o -o renum
-mapwld:	mapwld.o
-	$(CC) $(CFLAGS) mapwld.o -o mapwld
 
-depends:$(HDRS) $(C_SRCS)
-	gcc -M $(CXXFLAGS) $(C_SRCS) > Depends
+%.o:	%.cc
+	$(CXX) -c -o $@ $(CXXFLAGS) $<
+	@$(CXX) -MM $(CXXFLAGS) $< -o $*.d
+
+%.o:	%.c
+	$(CC) -c -o $@ $(CFLAGS) $<
+	@$(CC) -MM $(CFLAGS) $< -o $*.d
+
+%:	%.c
+	$(CC) -o $@ $(CFLAGS) $<
+	@$(CC) -MM $(CFLAGS) $< -o $*.d
+
+%:	%.cc
+	$(CXX) -o $@ $(CXXFLAGS) $<
+	@$(CXX) -MM $(CXXFLAGS) $< -o $*.d
 
 TAGS:	$(HDRS) $(C_SRCS)
 	etags $(HDRS) $(C_SRCS)
 
--include Depends
+-include $(wildcard *.d)
