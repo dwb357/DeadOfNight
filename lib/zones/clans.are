@@ -1313,7 +1313,7 @@ The Solarian Key~
 A tiny key is here on the ground.
 ~
 ~
-18 0 0 0
+18 0 1 0
 0 0 0 0
 0 1 1
 #7601
@@ -1458,7 +1458,7 @@ A Black Pointy hat lies here.~
 0 0 0 0
 1 500000 20000
 A
-12 50
+12 10
 A
 9 10
 L
@@ -1544,7 +1544,7 @@ P
 fountain
 #7619
 diablo clan board~
-a black board~
+a bulletin board~
 A board labelled Zifnab's board is here.
 ~
 ~
@@ -1606,7 +1606,7 @@ L
 15
 #7624
 diablo member board~
- a note board~
+a bulletin board~
 A board labelled clan member to clan member is here.
 ~
 ~
@@ -1649,7 +1649,7 @@ P
 fountain
 #7627
 sherwood tree board ~
-a tree~
+a bulletin board~
 A tree is here with messages posted to it.
 ~
 ~
