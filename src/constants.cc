@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/23 22:25:02 $
-*  $Revision: 1.65 $
+*  $Date: 1998/08/24 00:22:55 $
+*  $Revision: 1.66 $
 ************************************************************************* */
 
 #include "config.h"
@@ -249,7 +249,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "HOME",
     "You feel strangely exposed.",
     "ANGEL",
-    "SILENCE",						// 230
+    "The fog in your mouth dissipates.",		// 230
     "WAR",
     "BLESS",
     "BANSHEE",
