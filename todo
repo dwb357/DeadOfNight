@@ -44,6 +44,7 @@ sunrise.
 single paged lot, would make better sense to page seperately if possible.
 
 -hero ring - give in bag to wraith if hes not currently hunting - crash
+	FIXED
 
 - forge giving void messages?
 
@@ -58,3 +59,4 @@ single paged lot, would make better sense to page seperately if possible.
 -Form does it count as magical weapon?
 
 -DoPsiCheck - upper bound to success rate?
+	FIXED
