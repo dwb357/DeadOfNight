@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/07 04:43:56 $
-*  $Revision: 1.108 $
+*  $Date: 1998/06/11 06:56:18 $
+*  $Revision: 1.109 $
  ***************************************************************************/
 
 #include "config.h"
@@ -954,7 +954,7 @@ void do_farlook(struct char_data *ch, char *argument, int)
 		rng_desc[rng],dir_desc[dr],GET_NAME(targ));
 }
 
-void do_look(struct char_data *ch, char *argument, int)
+void do_look(struct char_data *ch, char *argument, int cmd)
 {
     char buffer[MAX_STRING_LENGTH];
     char arg1[MAX_STRING_LENGTH];
@@ -969,7 +969,7 @@ void do_look(struct char_data *ch, char *argument, int)
     struct char_data *tmp_char;
     struct room_direction_data	*exitdata;
     char *tmp_desc;
-  
+
     if (!ch->desc)
 	return;
 
@@ -1136,11 +1136,28 @@ void do_look(struct char_data *ch, char *argument, int)
 		bits = generic_find(arg2, FIND_OBJ_INV | FIND_OBJ_ROOM |
 				    FIND_OBJ_EQUIP | FIND_CHAR_ROOM, 
 				    ch, &tmp_char, &found_object);
-		if (tmp_char) {
+		if (tmp_char) 
+		{
 		    show_char_to_char(tmp_char, ch, 1, 1);
-		    if (ch != tmp_char) {
-			act("$n looks at you.", TRUE, ch, 0, tmp_char, TO_VICT);
-			act("$n looks at $N.", TRUE, ch, 0, tmp_char, TO_NOTVICT);
+		    if (ch != tmp_char)
+		    {
+			bool show = true;
+
+			if(cmd == 449 && can_do(ch, SKILL_SPY, false))
+			{
+			    if(number(1, 100) < ch->skills[SKILL_SPY].learned)
+				show = false;
+			    else
+				LearnFromMistake(ch, SKILL_SPY, true);
+			}
+
+			if(show)
+			{
+			    act("$n looks at you.", 
+				TRUE, ch, 0, tmp_char, TO_VICT);
+			    act("$n looks at $N.",
+				TRUE, ch, 0, tmp_char, TO_NOTVICT);
+			}
 		    }
 		    return;
 		}
