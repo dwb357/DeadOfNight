@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/26 08:21:11 $
-*  $Revision: 1.122 $
+*  $Date: 1999/01/30 21:46:20 $
+*  $Revision: 1.123 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2057,8 +2057,9 @@ class SPELL_CLASS(sleep) : public SpellInfo
 	    return;
 
 	if(IS_PC(ch) && IS_PC(victim))
-	    print_log("%s sleeping %s", 
-		      GET_REAL_NAME(ch), GET_REAL_NAME(victim));
+	    print_log("%s sleeping %s in %d", 
+		      GET_REAL_NAME(ch), GET_REAL_NAME(victim),
+		      victim->in_room);
 
  	if(saves_spell(victim, SAVING_SPELL, IMM_SLEEP))
 	    return;
