@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.20 $
+*  $Date: 2001/04/16 02:41:45 $
+*  $Revision: 1.21 $
  */
 
 #include "config.h"
@@ -27,6 +27,9 @@ int NewSkillSave(struct char_data* ch, struct char_data* vic,
     double skill = 100.;	// default to a scaling factor of 1.0
     double chance;		// chance of NOT saving, ie., chance
 				// of the spell or whatever succeeding
+
+    if(GET_TRUST(ch) < GET_TRUST(vict)) 
+      return TRUE;
 
     if(IsImmune(vic, immunes))	/* if victim is immune don't bother */
       return TRUE;		/* with anything more... */	
