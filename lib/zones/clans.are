@@ -1525,7 +1525,7 @@ A large knight stands at attention here, carefully inspecting everyone as
 they walk by.  His armor, covered in the markings of the Mystics, sparkle
 in the sunlight.  His hand remains close to his sword, prepared for
 action at any moment.~
-64 0 1000 A 5
+66 1107558408 1000 A 5
 80 -59 -59 80d8+4518 8d8+44
 0 0
 7 7 1
@@ -2041,9 +2041,9 @@ board~
 A large message board hangs on the wall.
 ~
 ~
-24 0 0 0
+24 256 0 0
 0 0 0 0
-10000 0 0
+10000 0 -1
 P
 board
 #7639
@@ -2097,7 +2097,8 @@ O 0 7608 1 7609		zha atm machine
 O 0 7609 1 7612		mystic fountain
 O 0 7610 1 7616		mystic atm machine
 M 0 7619 1 7611		mystic guard
-O 0 7638 1 7614		mystic board
+X 0 7638 7614		remove board
+O 0 7638 99 7614	mystic board
 * diablos
 M 0 7606 1 7627
 M 0 7607 1 7622
