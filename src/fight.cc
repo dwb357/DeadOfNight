@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/29 17:14:56 $
-*  $Revision: 1.96.2.5 $
+*  $Date: 1997/09/30 01:33:56 $
+*  $Revision: 1.110 $
 */
 
 #include "config.h"
@@ -325,7 +325,7 @@ public:
 	: event_t("charge: %s->%s", GET_NAME(charger), GET_NAME(chargee))
     {
 	m_charger = charger->myIdent;
-	m_chargee = charger->myIdent;
+	m_chargee = chargee->myIdent;
 	m_dir = dir;
 	charger->timers[CHARGE_TIMER] = this;
     }
