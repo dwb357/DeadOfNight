@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/11/27 04:48:12 $
+*  $Revision: 1.59.2.2 $
 */
 #include "config.h"
 
@@ -1810,6 +1810,12 @@ void do_sing(COMMAND_ARGS)
 	// if not fall back to the old emote
 	do_action(ch, argument, 129);
 	return;
+    }
+//charmies lose ability to sing
+    if (IS_AFFECTED(ch, AFF_CHARM))
+    {
+        send_to_char("Sorry, you can't pull your thoughts together.\n\r", ch);
+        return;
     }
     
     // find out what to sing
