@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/28 01:52:06 $
-*  $Revision: 1.16 $
+*  $Date: 1997/08/13 03:00:54 $
+*  $Revision: 1.17 $
 */
 #include "config.h"
 
@@ -565,6 +565,9 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
     char_from_room(ch);
     char_to_room(ch, ROOM_STORAGE);
     push_character(ch, mob);
+
+    /* make sure they eat */
+    start_eating(mob);
 
     /* combine names, etc... */
     {
