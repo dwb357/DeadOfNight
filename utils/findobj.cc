@@ -22,8 +22,9 @@
 
 #include "libdb.h"
 
-int	rnum;
-char*	name;
+int		rnum;
+sstring_t	name;
+bool		show_long;
 
 void WhereDirectory(void);
 void search_object(char_data* ch, const GDLIST& obj);
@@ -35,13 +36,16 @@ int main(int argc, char** argv)
 {
     int opt;
 
-    while((opt = getopt(argc, argv, "d:o:l:")) != EOF)
+    while((opt = getopt(argc, argv, "d:o:l:L")) != EOF)
     {
 	switch(opt)
 	{
 	default:
 	    if(db_arg(opt))
 		continue;
+	case 'L':
+	    show_long = !show_long;
+	    break;
 	case '?':
 	    Usage(argv[0]);
 	    break;
@@ -59,8 +63,11 @@ int main(int argc, char** argv)
 	}
     }
     else
+    {
 	name = argv[optind];
-  
+	name.make_lower();
+    }
+
     WhereDirectory();
 }
 
@@ -112,10 +119,21 @@ void search_object(char_data* ch, const GDLIST& obj)
 
 void search_object(char_data* ch, const obj_data* obj)
 {
-    if(name ? isname(name, obj->name) : obj->item_number == rnum)
-	printf("%-20.20s %s\n",
-	       ch->name.data(),
-	       obj->name.data());
+    if(name ?
+       string::npos != obj->name.lower().find(name) :
+       obj->item_number == rnum)
+    {
+	printf("%-20.20s %-5.5ld %s\n",
+	       ch->name.c_str(),
+	       obj->item_number,
+	       obj->name.c_str());
+
+	if(show_long)
+	{
+	    printf("%s", obj->description.c_str());
+	    fflush(stdout);
+	}
+    }
 
     search_object(ch, obj->contains);
 }
