@@ -1,8 +1,8 @@
 /*
 *									  *
-*  $Author: thrytis $							  *
-*  $Date: 1995/04/29 08:09:09 $						  *
-*  $Revision: 2.30 $							  *
+*  $Author: dwb $							  *
+*  $Date: 1995/05/02 19:39:48 $						  *
+*  $Revision: 1.2 $							  *
 */
 
 #include <sys/time.h>
@@ -57,7 +57,7 @@ void tr_reset(struct time_record* rec, char* name)
     timerclear(&rec->time);
     rec->count = 0;
     if(name)
-	rec->name = strdup(name);
+	rec->name = str_dup(name);
 }
 
 void tr_start(struct time_record* rec)
