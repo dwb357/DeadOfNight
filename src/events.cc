@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:52 $
-*  $Revision: 1.17.2.1 $
+*  $Date: 1997/09/30 01:33:55 $
+*  $Revision: 1.19 $
  */
 
 #include "config.h"
@@ -105,6 +105,8 @@ void event_t::process_all(long when, bool pulse)
 
 void event_t::queue(long when, bool pulse)
 {
+    cancel();
+
     deque<event_t*>*	list;
 
     if(pulse)
@@ -141,11 +143,9 @@ void event_t::cancel(void)
 
 	for(it = m_queue->begin() ; it < m_queue->end() ; it++)
 	    if(*it == this)
-	    {
 		m_queue->erase(it);
-		m_queue = 0;
-		break;
-	    }
+
+	m_queue = 0;
     }
 }
 
