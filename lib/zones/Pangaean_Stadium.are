@@ -1,3 +1,37 @@
+#OBJECTS
+#8050
+pangaean stadium sign~
+the sign~
+A large sign proclaiming ALL COMBATANTS MUST READ THIS! is here.
+~
+~
+16 0 0 0
+0 0 0 0
+1000 0 0
+E
+sign~
+NOTICE: All battles waged in this arena shall be kept in this arena. Once
+a combatant has fled the arena you shall NOT pursue into the streets. 
+Failure to abide by this rule shall result in notification of the bounty
+hunters as to your identity.  
+NOTICE: All battles waged in this arena are done so ONLY with agreement
+of both parties.  The combatants assume all risks and responsibilities
+and will NOT be reimbursed for any damages incurred during battle.
+~
+#8051
+arena gateway~
+the arena gateway~
+A glowing gateway stands here.
+~
+use~
+12 0 0 0
+0 0 0 0
+1000 0 0
+E
+arena gateway~
+This magical gate will transport you into the arena, where combat may be joined.~
+P
+range_gate -in 8051-8074
 #ROOMS
 #8050
 Entrance to the Pangaean Stadium.~
@@ -11,10 +45,6 @@ D0
 ~
 ~
 0 0 3820
-D2
-~
-~
-0 0 8051
 S
 #8051
 The Arena~
@@ -657,31 +687,39 @@ D3
 P
 kill_shift
 S
-#MOBILES
-#OBJECTS
-#8050
-pangaean stadium sign~
-the sign~
-A large sign proclaiming ALL COMBATANTS MUST READ THIS! is here.
-~
-~
-16 0 0 0
-0 0 0 0
-1000 0 0
-E
-sign~
-NOTICE: All battles waged in this arena shall be kept in this arena. Once
-a combatant has fled the arena you shall NOT pursue into the streets. 
-Failure to abide by this rule shall result in notification of the bounty
-hunters as to your identity.  
-NOTICE: All battles waged in this arena are done so ONLY with agreement
-of both parties.  The combatants assume all risks and responsibilities
-and will NOT be reimbursed for any damages incurred during battle.
+#LAYOUT
+8050 1 300 900 350 950
+8051 1 500 900 550 950
+8052 1 500 1100 550 1150
+8053 1 500 700 550 750
+8054 1 700 900 750 950
+8055 1 100 300 150 350
+8056 1 700 700 750 750
+8057 1 300 300 350 350
+8058 1 500 500 550 550
+8059 1 500 700 550 750
+8060 1 500 300 550 350
+8061 1 300 300 350 350
+8062 1 300 700 350 750
+8063 1 700 700 750 750
+8064 1 700 500 750 550
+8065 1 100 500 150 550
+8066 1 300 500 350 550
+8067 1 300 300 350 350
+8068 1 500 100 550 150
+8069 1 700 500 750 550
+8070 1 500 500 550 550
+8071 1 300 500 350 550
+8072 1 300 700 350 750
+8073 1 500 300 550 350
+8074 1 300 100 350 150
 ~
 #ZONE
 #370
 Pangaean Stadium~
 8052 60 2
-O 0 8050 1 8050 	Pangaean Stadium Board
+X 0     8050     8050
+O 0     8050     1     8050    Pangaean Stadium Board
+X 0     8051     8050
+O 0     8051     1     8050
 S
-#SHOPS
