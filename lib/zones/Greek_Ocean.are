@@ -23,7 +23,8 @@ cyclops~
 a cyclops~
 A one-eyed giant is standing here.
 ~
-Looks like a giant except it has only one eye in the center of its head.
+He looks like a giant except he has only one eye in the center of his
+head.
 ~
 100 0 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -37,8 +38,8 @@ F
 ~
 #6202
 cyclops leader king~
-the cyclops King~
-The cyclops King is resting here.
+the cyclops king~
+The cyclops king is resting here.
 ~
 He looks like the others, except he is much stronger.
 ~
@@ -164,7 +165,7 @@ medusa gorgon~
 Medusa~
 Medusa leaps from the shadows and tries to meet your gaze.
 ~
-Medusa is the most evil of the three gorgon's.
+Medusa is the most evil of the three gorgons.
 ~
 38 0 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -196,7 +197,7 @@ F
 #6211
 leader pirate~
 a pirate leader~
-a pirate leader is trying to escape.
+A pirate leader is trying to escape.
 ~
 This pirate is responsible for the pillaging of the Graecian coast.
 ~
@@ -246,7 +247,7 @@ L
 #6201
 belt shiny~
 a shiny belt~
-The Ancient Belt is lying here.
+The ancient belt is lying here.
 ~
 ~
 9 0 2049 0
@@ -285,7 +286,7 @@ L
 #6204
 crown strange medusa~
 a crown~
-A strange crown
+A strange crown has been abandoned here.
 ~
 ~
 9 0 17 0
@@ -315,7 +316,7 @@ L
 #6206
 shield buckler pirate~
 a buckler~
-A buckler is lying here
+A buckler is lying here.
 ~
 ~
 9 0 513 65
@@ -346,10 +347,10 @@ L
 #6200
 Graecian Bay~
   You are in a huge bay that extends from the eastern coast of Graecia
-out to meet the vast Graecian Ocean.  You can see crystal clear blue
-waters that extend in all directions.  You are rocked constantly by
-the motion of the great waves and you hope your vessel will be able
-to withstand the mighty ocean. 
+out to meet the vast Graecian ocean.  You can see crystal clear blue
+waters that extend in all directions.  You are rocked constantly by the
+motion of the great waves that are always present on this the mighty
+ocean. 
 ~
 63 0 7 0 0
 D1
@@ -363,10 +364,10 @@ D3
 S
 #6201
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -387,12 +388,12 @@ D3
 0 -1 6209
 S
 #6202
-Deserted island~
-  You have arrived on a long abandoned island.  You see some signs
-of civilization, and some tracks which seem to be from a dog.
-Closer inspection of the tracks indicates that there is some blood
-in the tracks and a struggle took place nearby.  Suddenly you hear
-a load bark, and a rabid dog charges towards you. 
+Deserted Island~
+  You are on the shoure of a long abandoned island.  You see some signs
+of civilization, and some tracks which seem to be from a dog.  Closer
+inspection of the tracks indicates that there is some blood in the tracks
+and a struggle took place nearby.  Suddenly you hear a load bark, and a
+rabid dog charges towards you. 
 ~
 63 0 2
 D0
@@ -410,10 +411,10 @@ D3
 S
 #6203
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -431,12 +432,11 @@ D3
 S
 #6204
 Isle of Crete~
-  You have arrived on the sandy shores of the legendary isle of
-Crete. The island seems quite peaceful, despite the rumors that say
-that an evil monster inhabits the island.  You see a small trail
-that winds into a patch of trees to the north.  From the north you
-can hear a sinister cackle that makes you reconsider the solitude of
-this isle. 
+  You have arrived on the sandy shores of the legendary isle of Crete.
+The island seems quite peaceful, despite the rumors that say that an evil
+monster inhabits it.  You see a small trail that winds into a patch of
+trees to the north.  From the north you can hear a sinister cackle that
+makes you reconsider the solitude of this isle. 
 ~
 63 0 3
 D0
@@ -454,11 +454,10 @@ D3
 S
 #6205
 Darkened Grove~
-  You have entered a small clearing in the dark woods.  You can see
-some blood stains and a set of skulls hanging from a charred tree.
-To the south and west a twisty path leads out of the woods.  The path
-to the west seems to be decorated with various bones and you wonder
-what is collecting all of the bones. 
+  You have entered a small clearing in the dark woods.  You can see some
+blood stains and a set of skulls hanging from a charred tree.  To the
+south and west a twisty path leads out of the woods.  The path to the
+west seems to be decorated with various bones.
 ~
 63 0 3
 D0
@@ -476,12 +475,10 @@ D3
 S
 #6206
 Witch's Lair~
-  You have stumbled into another clearing in the dark woods.  You see
-a pot full of some foul liquid slowly boiling over a fire.  Tied to
-several trees are corpses that look freshly dead.  The stench that
-emanates from the corpses is unbearable.  Just as you are able to
-bear the stench, a horrid old lady comes from a hidden hole in the
-ground and attacks. 
+  You have stumbled into another clearing in the dark woods.  You see a
+pot full of some foul liquid slowly boiling over a fire.  Tied to several
+trees are corpses that look freshly dead.  The stench that emanates from
+the corpses is unbearable.  
 ~
 63 0 3
 D1
@@ -495,10 +492,10 @@ D5
 S
 #6207
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -520,10 +517,10 @@ D3
 S
 #6208
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -541,10 +538,10 @@ D2
 S
 #6209
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -566,10 +563,10 @@ D3
 S
 #6210
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -587,10 +584,10 @@ D3
 S
 #6211
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -608,11 +605,10 @@ D3
 S
 #6212
 Home of the Cyclops~
-  You have arrived on a small island inhabited by a small group
-of Cyclops.  The island is a barren rock exposed to the forces of
-nature for centuries.  There seems to be no life on this island
-except the cyclops.  To the south you see a small cave illuminated
-by a flickering light. 
+  You have arrived on a small island inhabited by a small group of
+Cyclops.  The island is a barren rock exposed to the forces of nature for
+centuries.  There seems to be no life on this island except the cyclops. 
+To the south you see a small cave illuminated by a flickering light. 
 ~
 63 0 4
 D0
@@ -627,10 +623,9 @@ S
 #6213
 Spooky Cave~
   The first thing you notice about this cave is that it is extremely
-warm.  You spot the source of light and heat...  it is a huge steel
-oven set into the southern wall.  A strange aroma comes from the oven
-that seems quite appetizing.  The largest cyclops politely asks you
-to stay for dinner, but then you realize that you are the dinner! 
+warm.  You spot the source of light and heat... it is a huge steel oven
+set into the southern wall.  A strange aroma comes from the oven that
+seems quite appetizing...  
 ~
 63 0 4
 D0
@@ -640,10 +635,10 @@ D0
 S
 #6214
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -661,13 +656,13 @@ D3
 S
 #6215
 Ancient Ruins~
-  You have landed on a small island that seems to be the remains of
-some great temple.  There are stones piled here in a pattern that
-looks like a great courtyard was once here.  To the north is a path
-that leads into a part of the ruins in much better shape.  You have a
-eerie sense of danger from the north as you see shadows moving about
-the ruins.  To the northwest you see a building that seems unaffected
-by the forces of nature and time. 
+  You have landed on a small island that seems to be the remains of some
+great temple.  There are stones piled in a pattern that looks like a
+great courtyard was once here.  To the north is a path that leads into a
+part of the ruins in much better shape.  You have a eerie sense of danger
+from the north as you see shadows moving about the ruins.  To the
+northwest you see a building that seems unaffected by the forces of
+nature and time. 
 ~
 63 0 0
 D0
@@ -685,12 +680,10 @@ D2
 S
 #6216
 Guardian's Lair~
-  You have entered a strangely intact building in the ruins.
-The walls look sturdy but the ceiling has a large hole in it.
-There are several bones scattered throughout the building.  To the
-west is a building that resembles some kind of temple, and it is in
-excellent condition. Suddenly the shapes that you saw a moment ago
-materialize and attack without warning. 
+  You have entered a strangely intact building in the ruins.  The walls
+look sturdy but the ceiling has a large hole in it.  There are several
+bones scattered throughout the building.  To the west is a building that
+resembles some kind of temple, and it is in excellent condition. 
 ~
 63 0 0
 D2
@@ -704,10 +697,10 @@ D3
 S
 #6217
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -721,10 +714,10 @@ D1
 S
 #6218
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -738,11 +731,10 @@ D2
 S
 #6219
 Coral Reef~
-  You have arrived in an isolated coral reef in the Graecian
-ocean. There are fishes of every type here enjoying the sanctuary
-of the great reef.  In the center of the reef is a small pool lined
-with beautiful coral that is isolated from the rest of the reef.
-In the pool is a beautiful mermaid who smiles at you. 
+  You have arrived in an isolated coral reef in the Graecian ocean. 
+There are fishes of every type here enjoying the sanctuary of the great
+reef.  In the center of the reef is a small pool lined with beautiful
+coral that is isolated from the rest of the reef.  
 ~
 63 0 7 0 0
 D0
@@ -760,10 +752,10 @@ D3
 S
 #6220
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D1
@@ -777,11 +769,11 @@ D3
 S
 #6221
 Entrance to Medusa's Chamber~
-  You are now in the northern portion of this abandoned temple.
-The walls here are ornately decorated with many fine bas-reliefs.
-There are several statues carved with the finest workmanship.
-The statues are so excellent in form that you think they might
-be living.  There is a large staircase leading into darkness. 
+  You are now in the northern portion of this abandoned temple.  The
+walls here are ornately decorated with many fine bas reliefs.  There are
+several statues carved with the finest workmanship.  The statues are so
+excellent in form that it seems they might almost be living.  There is a
+large staircase leading into darkness. 
 ~
 63 1 0
 D2
@@ -795,11 +787,11 @@ D5
 S
 #6222
 Ancient Temple~
-  You have entered a strangely intact temple that has been forgotten
-over the ages.  There is a huge altar in the center of this
-chamber. There are many statues here, and along the walls are faded
-tapestries of gorgons ravaging their foes.  The temple extends to
-the north and south, and you see some ruins to the east. 
+  You have entered a strangely intact temple that has been forgotten over
+the ages.  There is a huge altar in the center of this chamber.  There
+are many statues here, and along the walls are faded tapestries of
+gorgons ravaging their foes.  The temple extends to the north and south,
+and you see some ruins to the east. 
 ~
 63 8 0
 D0
@@ -817,10 +809,10 @@ D2
 S
 #6223
 Room of the Gorgons~
-  You have entered a foul chamber indeed.  There are several corpses
-in this room with blood splattered all over them.  There is also a
-great deal of debris in this room, and occasionally you can see the
-debris move, as if something were slithering around the debris. 
+  You have entered a foul chamber indeed.  There are several corpses in
+this room with blood splattered all over them.  There is also a great
+deal of debris in this room, and occasionally you can see the debris
+move, as if something were slithering around within it. 
 ~
 63 0 0
 D0
@@ -830,10 +822,10 @@ D0
 S
 #6224
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D1
@@ -851,11 +843,10 @@ D3
 S
 #6225
 A Forgotten Island~
-  The coast of this island is rocky and you feel like you are in
-a great thunderstorm as the ocean crashes against the rocks here.
-The vibration from the rocks makes the entire island tremble under
-the might of the ocean.  There is a rocky trail leading to a higher
-place to the south. 
+  The coast of this island is rocky and it feels like you are in a great
+thunderstorm as the ocean crashes against the rocks here.  The vibration
+from the rocks makes the entire island tremble under the might of the
+ocean.  There is a rocky trail leading to a higher place to the south. 
 ~
 63 0 0
 D0
@@ -869,11 +860,10 @@ D2
 S
 #6226
 Hidden Grove~
-  As you climb the rocky hill you stumble into a small grove of
-trees. You wonder how trees could have appeared on this desolate
-island, but for some mystical reason they are here.  There is a huge
-golem standing here with a giant key around his neck.  To the east you
-can see a hidden gate which prevents further access into the grove. 
+  You stumble into a small grove of trees.  It is odd that trees could
+have appeared on this desolate island, but for some mystical reason they
+are here.  To the east you can see a hidden gate that prevents further
+access into the grove. 
 ~
 63 0 0
 D0
@@ -887,12 +877,11 @@ gate~
 S
 #6227
 Peaceful Grove~
-  Beyond the gate is a small clearing in the grove.  The trees are as
-mystical as the others, yet something else catches you eye.  There is
-a beautiful golden fleece resting on a tree branch.  It radiates a
-powerful enchantment and its beauty overpowers you.  Suddenly you feel
-the island shake as if it were going to crash into the sea.  You hear
-a load bang come from the east, and you dare NOT go that way. 
+  Beyond a gate is a small clearing in the grove.  The trees are as
+mystical as the others, yet something else catches you eye.  There is a
+beautiful golden fleece resting on a tree branch.  It radiates a powerful
+enchantment and its beauty overpowers you.  Suddenly you feel the island
+shake as if it were going to crash into the sea.
 ~
 63 0 0
 D1
@@ -906,21 +895,20 @@ D3
 S
 #6228
 Crashing Rocks~
-  You did not heed the warning and you fall....  fall....  fall....
-                        fall....  fall....  fall....  fall....
-                        fall.... You abruptly stop falling and find
-                        that you are wedged between two huge rocks
-                        that are crushing you.  Better cry for help...
-                        fast! 
+  You did not heed the warning and you fall... fall... fall... fall...
+fall... fall... fall... fall...
+
+You abruptly stop falling and find that you are wedged between two huge
+rocks that are crushing you.  Better cry for help... fast! 
 ~
 63 4 0
 S
 #6229
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -938,10 +926,10 @@ D2
 S
 #6230
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -959,10 +947,10 @@ D3
 S
 #6231
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -980,10 +968,10 @@ D3
 S
 #6232
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -997,10 +985,10 @@ D2
 S
 #6233
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -1014,11 +1002,10 @@ D1
 S
 #6234
 Bird Isle~
-  You have arrived on a small rocky island inhabited only by birds.
-The island is very small and you can only see winged forms in the sky.
-You wonder what these bird find for food, but by looking at all of the
-bones on the island, you realize they are well fed.  Closer inspection
-of the bones reveals that they are predominantly HUMAN! 
+  You have arrived on a small rocky island inhabited only by birds.  The
+island is very small and you can only see winged forms in the sky.  By
+looking at all of the bones on the island, you realize they are well fed. 
+Closer inspection of the bones reveals that they are predominantly HUMAN! 
 ~
 63 0 0
 D2
@@ -1028,10 +1015,9 @@ D2
 S
 #6235
 Archipelago~
-  You are surprised to find such a large island this distance away
-from the mainland.  The stranger thing is that there are signs of
-life everywhere you look.  To the south you see human footprints
-leading to a beach. 
+  It is surprising that there is such a large island this distance away
+from the mainland.  The stranger thing is that there are signs of life
+everywhere you look.  To the south you see footprints leading to a beach. 
 ~
 63 0 2
 D1
@@ -1045,11 +1031,10 @@ D2
 S
 #6236
 Hidden Beach~
-  You quickly duck for cover as an armed man passes you.  He is heading
-to a huge lighthouse which is to your south.  To the west you can see
-the cause for all the activity.  There is a huge fortress that rises
-out of sight into the mountains on this strange island.  You can tell
-that this must be the location of the pirates secret base. 
+  A man passes by you, heading to a huge lighthouse which is to your
+south.  To the west you can see the cause for all the activity.  There is
+a huge fortress that rises out of sight into the mountains on this
+strange island.  This must be the location of the pirates secret base. 
 ~
 63 0 2
 D0
@@ -1071,13 +1056,10 @@ D3
 S
 #6237
 Lighthouse~
-  You have entered the watchtower of the pirates.  At the top you
-can see for several miles out to sea.  There is another exit here
-leading into the fortress to the west and a small tunnel to the south.
-You suddenly realize that if you can see that far, so can the pirates!
-You try to hide in a closet as a group of pirates enter the lighthouse,
-but you are too late.  They have spotted you and rush to defend their
-home. 
+  You have entered the watchtower of the pirates.  At the top you can see
+for several miles out to sea.  There is another exit here leading into
+the fortress to the west and a small tunnel to the south.  You realize
+that if you can see that far, so can the pirates!  
 ~
 63 0 2
 D0
@@ -1095,12 +1077,9 @@ D3
 S
 #6238
 Entry Room~
-  You have entered a large room that serves as the common room for
-the pirates.  There are dozens of men in here.  Some are sleeping,
-others are gambling at tables.  One of them looks up and says "Hey,
-you are not supposed to be here.  " As he finishes speaking, some
-of the pirates jump up to attack, while others flee to the south.
-You can see two other exits going north and south. 
+  You have entered a large room that serves as the common room for the
+pirates.  There are dozens of men in here.  Some are sleeping, others are
+gambling at tables.  You can see two other exits going north and south. 
 ~
 63 0 0
 D0
@@ -1118,10 +1097,9 @@ D2
 S
 #6239
 Hidden Docks~
-  You have arrived in a large underground chamber which connects
-with the sea.  Several men, alarmed by your presence, are making sail
-and fleeing.  Some of the braver ones jump ship and attempt to stop
-your advance. 
+  You have arrived in a large underground chamber that connects with the
+sea.  Several men, alarmed by your presence, are making sail and fleeing. 
+Some of the braver ones jump ship and attempt to stop your advance. 
 ~
 63 0 0
 D0
@@ -1139,12 +1117,10 @@ D2
 S
 #6240
 Lair of Medusa~
-  The large staircase that you were using ends in a dark and smelly
-chamber.  There are various pillars and statues here, making it
-difficult to see.  The torches create spooky shadows that make you
-think the place is haunted.  Suddenly, one of the statues topples
-over and breaks into a dozen pieces.  A large shadow leaps from the
-darkness and attacks. 
+  A large staircase ends here in a dark and smelly chamber.  There are
+various pillars and statues here, making it difficult to see.  The
+torches create spooky shadows that make the place feel haunted. 
+Suddenly, one of the statues topples over and breaks into a dozen pieces.  
 ~
 63 1 0
 D4
@@ -1154,10 +1130,9 @@ D4
 S
 #6241
 Guard Room~
-  You have entered a small room that is used to block passage deeper
-into the mountain.  There is a table here, flipped on one side. Behind
-the table are two armed men that look at you and grin evilly. Obviously
-they have heard the uproar, and they rush forward to attack. 
+  You have entered a small room that is used to block passage deeper into
+the mountain.  There is a table here, flipped on one side.  Armed men
+scurry past, apparently having heard the uproar.
 ~
 63 0 0
 D2
@@ -1171,12 +1146,11 @@ D4
 S
 #6242
 Inner Chamber~
-  You have entered a room that is deep in the mountains on this
-isle. It is human carved and you can see two exits blocked by huge
-wooden doors to the north and south.  The floor in this room is worn,
-as if there were lot of movement in this room in the last few weeks.
-As you get a closer look at the walls, you notice that the wall to
-the west looks quite odd. 
+  You have entered a room that is deep in the mountains on this isle.  It
+is human carved and you can see two exits blocked by huge wooden doors to
+the north and south.  The floor in this room is worn, as if there were
+lot of movement in this room in the last few weeks.  As you get a closer
+look at the walls, you notice that the wall to the west looks quite odd. 
 ~
 63 0 0
 D0
@@ -1193,7 +1167,7 @@ D3
 The wall looks as if it could be slid, revealing another room
 ~
 wall~
-33 -1 6245
+9 -1 6245
 D5
 ~
 ~
@@ -1201,12 +1175,10 @@ D5
 S
 #6243
 Leaders Quarters~
-  This room is much finer than the common room.  Instead of bunks,
-there are soft and comfortable beds.  There is also very lavish
-furniture, indicating that some of the pirates have grow wealthy by
-raiding the Graecian coast.  You surprise a middle-aged elf as you
-walk in and he looks at you with fear in his eyes.  It seems that he
-is paralyzed with fright. 
+  This room is much finer than the common room.  Instead of bunks, there
+are soft and comfortable beds.  There is also very lavish furniture,
+indicating that some of the pirates have grow wealthy by raiding the
+Graecian coast.  
 ~
 63 0 0
 D0
@@ -1217,10 +1189,10 @@ door~
 S
 #6244
 Office~
-  Someone has set this room on fire!  There is a huge desk with
-stacks of papers on fire here.  All of the chairs have been piled
-next to the desk and they are glowing bright red from the fire.
-You had better get out of here, before you catch on fire too. 
+  Someone has set this room on fire!  There is a huge desk with stacks of
+papers on fire here.  All of the chairs have been piled next to the desk
+and they are glowing bright red from the fire.  You had better get out of
+here, before you catch on fire too. 
 ~
 63 0 0
 D2
@@ -1232,10 +1204,9 @@ S
 #6245
 Secret Passage~
   You have discovered a secret passage leading down into some strange
-cave in this huge mountain.  The room is dark and the air from
-below is quite cool and refreshing, as if it connected to a fresh
-air source. The path downwards looks a bit treacherous, but it seems
-passable. 
+cave in this huge mountain.  The room is dark and the air from below is
+quite cool and refreshing, as if it connected to a fresh air source.  The
+path downwards looks a bit treacherous, but it seems passable. 
 ~
 63 1 0
 D1
@@ -1250,12 +1221,10 @@ D5
 S
 #6246
 Storage Room~
-  You have entered a huge chamber that is used to store the items
-that the pirates have raided.  To the south the smell of fresh air
-and the ocean is even stronger.  You see two men setting the various
-crates and boxes ablaze.  They look up at you and draw their weapons.
-These men don't look like ordinary pirates, they look like the leaders
-of this group. 
+  You have entered a huge chamber that is used to store the items that
+the pirates have raided.  To the south the smell of fresh air and the
+ocean is even stronger.  Various crates and boxes have been newly set
+ablaze, apparently to keep them from being found.
 ~
 63 0 0
 D2
@@ -1269,10 +1238,10 @@ D4
 S
 #6247
 Secret Passage~
-  You have arrived at the southern end of the storeroom.  You see
-water to the south, as this large chamber opens up to the great ocean.
-You can hear the familiar sound of the powerful waves crashing against
-the rocks, and you hear the sounds of bird flying nearby. 
+  You have arrived at the southern end of the storeroom.  You see water
+to the south, as this large chamber opens up to the great ocean.  You can
+hear the familiar sound of the powerful waves crashing against the rocks,
+and you hear the sounds of bird flying nearby. 
 ~
 63 0 0
 D0
@@ -1286,10 +1255,9 @@ D2
 S
 #6248
 Quiet Bay~
-  You are once again sailing on the Graecian ocean.  The water here
-is the calmest and clearest water that you have ever seen.  To the
-south you can see the bay connects with the Graecian ocean, and to
-the north a hidden cave catches your eye. 
+  You are once again sailing on the Graecian ocean.  The water here is
+calm and clear.  To the south you can see the bay connects with the
+Graecian ocean, and to the north a hidden cave catches your eye. 
 ~
 63 0 7 0 0
 D0
@@ -1306,9 +1274,7 @@ Minotaur's Lair~
   You have entered a dark and strange maze indeed.  There are several
 passages leading in several directions.  You have the strange feeling
 that the passages simply loop back to this main cave.  You can hear the
-sound of echoing footsteps, and the begin to grow loader. Before you
-realize what is happening, a huge creature barrels into you without
-warning. 
+sound of echoing footsteps, and the begin to grow loader.
 ~
 63 1 0
 D4
@@ -1318,10 +1284,10 @@ D4
 S
 #6250
 Graecian Ocean~
-  You are sailing on a huge ocean that extends in many directions.
-Due to the changing winds you cannot always go the direction you
-choose. You can see several islands along the coast in all directions.
-You hope that your compass is working properly. 
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 63 0 7 0 0
 D0
@@ -1342,10 +1308,11 @@ D3
 0 -1 6232
 S
 #6251
-Greek Ocean~
-  You drift on a huge ocean.  The prevailing winds prevent you from
-always going in the direction you choose.  Several islands can been
-seen along a coastline to the south.  You compass is working....?!? 
+Graecian Ocean~
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly.  
 ~
 69 0 7 0 0
 D2
@@ -1358,10 +1325,11 @@ D3
 0 -1 6260
 S
 #6252
-Greek Ocean~
-  You drift on a huge ocean.  The prevailing winds prevent you from
-always going in the direction you choose.  Several islands can been
-seen along a coastline to the south.  You compass is working....?!? 
+Graecian Ocean~
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 69 0 7 0 0
 D0
@@ -1383,7 +1351,7 @@ D3
 S
 #6253
 Great Reef~
-  You arrive at an isolated coral reef on the greek ocean.  Fishes of
+  You arrive at an isolated coral reef on the Greek ocean.  Fishes of
 every type enjoy the sanctuary of this great reef.  The reef extends
 to the east. 
 ~
@@ -1399,9 +1367,9 @@ D1
 S
 #6254
 Great Reef~
-  You arrive at an isolated coral reef on the greek ocean.  Fishes of
-every type enjoy the sanctuary of this great reef.  The reef extends
-to the south. 
+  You arrive at an isolated coral reef on the Graecian ocean.  Fishes of
+every type enjoy the sanctuary of this great reef.  The reef extends to
+the south. 
 ~
 69 0 7 0 0
 D0
@@ -1422,10 +1390,11 @@ D3
 0 -1 6252
 S
 #6255
-Greek Ocean~
-  You drift on a huge ocean.  The prevailing winds prevent you from
-always going in the direction you choose.  Several islands can been
-seen along a coastline to the south.  You compass is working....?!? 
+Graecian Ocean~
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 69 0 7 0 0
 D0
@@ -1446,10 +1415,11 @@ D3
 0 -1 6254
 S
 #6256
-Greek Ocean~
-  You drift on a huge ocean.  The prevailing winds prevent you from
-always going in the direction you choose.  Several islands can been
-seen along a coastline to the south.  You compass is working....?!? 
+Graecian Ocean~
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 69 0 7 0 0
 D0
@@ -1466,10 +1436,11 @@ D3
 0 -1 6255
 S
 #6257
-Greek Ocean~
-  You drift on a huge ocean.  The prevailing winds prevent you from
-always going in the direction you choose.  Several islands can been
-seen along a coastline to the south.  You compass is working....?!? 
+Graecian Ocean~
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 69 0 7 0 0
 D1
@@ -1482,10 +1453,11 @@ D2
 0 -1 6256
 S
 #6258
-Greek Ocean~
-  You drift on a huge ocean.  The prevailing winds prevent you from
-always going in the direction you choose.  Several islands can been
-seen along a coastline to the south.  You compass is working....?!? 
+Graecian Ocean~
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 69 0 7 0 0
 D1
@@ -1502,10 +1474,11 @@ D3
 0 -1 6257
 S
 #6259
-Greek Ocean~
-  You drift on a huge ocean.  The prevailing winds prevent you from
-always going in the direction you choose.  Several islands can been
-seen along a coastline to the south.  You compass is working....?!? 
+Graecian Ocean~
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 69 0 7 0 0
 D0
@@ -1522,10 +1495,11 @@ D3
 0 -1 6256
 S
 #6260
-Greek Ocean~
-  You drift on a huge ocean.  The prevailing winds prevent you from
-always going in the direction you choose.  Several islands can been
-seen along a coastline to the south.  You compass is working....?!? 
+Graecian Ocean~
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 69 0 7 0 0
 D0
@@ -1546,10 +1520,11 @@ D3
 0 -1 6252
 S
 #6261
-Greek Ocean~
-  You drift on a huge ocean.  The prevailing winds prevent you from
-always going in the direction you choose.  Several islands can been
-seen along a coastline to the south.  You compass is working....?!? 
+Graecian Ocean~
+  You are on a huge ocean that extends in many directions.  Due to the
+changing winds you cannot always go the direction you choose.  You can
+see several islands along the coast in all directions.  Hopefully your
+compass is working properly. 
 ~
 69 0 7 0 0
 D0
