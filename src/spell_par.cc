@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/04/18 02:37:34 $
-*  $Revision: 1.57 $
+*  $Author: sedmonds $
+*  $Date: 2001/11/28 18:39:33 $
+*  $Revision: 1.58 $
  ************************************************************************* */
 
 #include "config.h"
@@ -93,6 +93,8 @@ int saving_rod(struct char_data *ch)
 	save = min(save, 80 - GET_LEVEL(ch, WARRIOR_LEVEL_IND));
     if (HasClass(ch, CLASS_THIEF))
 	save = min(save, 80 - GET_LEVEL(ch, THIEF_LEVEL_IND));
+    if (HasClass(ch, CLASS_BARD))
+	save = min(save, 80 - GET_LEVEL(ch, BARD_LEVEL_IND));
     if (HasClass(ch, CLASS_PALADIN))
 	save = min(save, 80 - GET_LEVEL(ch, PALADIN_LEVEL_IND));
     if (HasClass(ch, CLASS_DRUID))
@@ -120,6 +122,8 @@ int saving_petri(struct char_data *ch)
 	save = min(save, 70 - GET_LEVEL(ch, WARRIOR_LEVEL_IND));
     if (HasClass(ch, CLASS_THIEF))
 	save = min(save, 75 - GET_LEVEL(ch, THIEF_LEVEL_IND));
+    if (HasClass(ch, CLASS_BARD))
+	save = min(save, 75 - GET_LEVEL(ch, BARD_LEVEL_IND));
     if (HasClass(ch, CLASS_PALADIN))
 	save = min(save, 70 - GET_LEVEL(ch, PALADIN_LEVEL_IND));
     if (HasClass(ch, CLASS_DRUID))
@@ -147,6 +151,8 @@ int saving_breath(struct char_data *ch)
 	save = min(save, 70 - (3 * (GET_LEVEL(ch, WARRIOR_LEVEL_IND) >> 1)));
     if (HasClass(ch, CLASS_THIEF))
 	save = min(save, 75 - GET_LEVEL(ch, THIEF_LEVEL_IND));
+    if (HasClass(ch, CLASS_BARD))
+	save = min(save, 75 - GET_LEVEL(ch, BARD_LEVEL_IND));
     if (HasClass(ch, CLASS_PALADIN))
 	save = min(save, 70 - (3 * (GET_LEVEL(ch, PALADIN_LEVEL_IND) >> 1)));
     if (HasClass(ch, CLASS_DRUID))
@@ -174,6 +180,8 @@ int saving_spell(struct char_data *ch)
 	save = min(save, 75 - (GET_LEVEL(ch, WARRIOR_LEVEL_IND) >> 1));
     if (HasClass(ch, CLASS_THIEF))
 	save = min(save, 75 - (GET_LEVEL(ch, THIEF_LEVEL_IND) >> 1));
+    if (HasClass(ch, CLASS_BARD))
+	save = min(save, 75 - (GET_LEVEL(ch, BARD_LEVEL_IND) >> 1));
     if (HasClass(ch, CLASS_PALADIN))
 	save = min(save, 75 - GET_LEVEL(ch, PALADIN_LEVEL_IND));
     if (HasClass(ch, CLASS_DRUID))
