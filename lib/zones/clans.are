@@ -297,7 +297,7 @@ walls and ceiling appear to be stone.  It looks like some sort of check
 point.  You sense you are getting closer to the source of evil.  Are you
 sure you're supposed to be here?
 ~
-0 16968 0
+0 17228 0 3
 D0
 A large courtyard is north of here.~
 ~
@@ -313,7 +313,7 @@ A Small Courtyard~
 illuminated   with an eerie red light.  You smell something good coming
 from the east. 
 ~
-0 584 0
+0 33352 0
 D0
 ~
 ~
@@ -336,7 +336,7 @@ The Bakery~
   The smell of freshly baked bread accosts you.  In front of you is a
 large case filled with bakery items.
 ~
-0 760 0
+0 33528 0
 D3
 ~
 ~
@@ -347,7 +347,7 @@ Kranar's Magic Shop~
   Kranar is hear faithfully mixing potions.  You've heard that he is as
 old as the stone you stand on and wonder if his skills are still sharp.
 ~
-0 760 0
+0 33528 0
 D1
 ~
 ~
@@ -358,7 +358,7 @@ Fountain Court~
   A large fountain stands in the middle of the courtyard.  It looks a lot
 like the statue out in the forest.
 ~
-0 584 0
+0 33352 0
 D0
 ~
 ~
@@ -382,7 +382,7 @@ Good Will~
 up to you and asks if you have any items you'd like to donate for the
 less fortunate?
 ~
-0 760 0
+0 33400 0
 D3
 ~
 ~
@@ -393,7 +393,7 @@ Diablo Bank and Trust~
   A very burly man stands at the counter counting money.  "WELL?  Did you
 need something or not?" he hollars.
 ~
-0 760 0
+0 33528 0
 D1
 ~
 ~
@@ -411,7 +411,7 @@ The Great Room~
 above and is at least 50 feet over your head.  You are awed by the sheer
 size of the room and wonder why it needs to be so large.
 ~
-0 584 0
+0 33352 0
 D0
 ~
 ~
@@ -434,7 +434,7 @@ Lom's Spells~
   Lom hobbles around the room mumbling something about eye of newt.  Are
 you sure you want him to cast a spell for you?
 ~
-0 584 0
+0 33352 0
 D3
 ~
 ~
@@ -457,7 +457,7 @@ The Devil's Brew~
   You've entered the local tavern.  Grab a stool and have a draft while
 you await your fellow clansmen.  To the west is Zifnab's office.
 ~
-0 584 0
+0 33352 0
 D1
 ~
 ~
@@ -475,7 +475,7 @@ S
 Diablo's Bed and Breakfast~
   For such an evil place this looks like a nice place to spend the night.
 ~
-0 760 0
+0 33528 0
 D0
 ~
 ~
@@ -502,7 +502,7 @@ The Vault~
   You've entered a large vault.  It looks as though it's strong enough to
 save things even if the world crashed.
 ~
-0 760 0
+0 33400 0
 D1
 ~
 ~
@@ -514,7 +514,7 @@ S
 The Diablo Board Room~
   You see a large Black Board on the wall.
 ~
-0 1788 0
+0 34556 0
 D2
 ~
 ~
@@ -600,7 +600,7 @@ A withered old man wanders about.~
 2 134217728 -1000 A 2
 20 20 20 25d16 10d8
 -1 2312 143002 1
-7 7 4 0 6144 0
+7 7 4 0 2048 0
 P
 shop_keeper
 #7112
@@ -860,12 +860,12 @@ L
 1
 #7114
 healing potion~
-A potion of healing~
+A Potion of Healing~
 A vial with an international white and red label is here.
 ~
 ~
-19 0 16385 0
-0 0 0 0
+10 0 16385 2684354560
+50 15 0 0
 1 4500 0
 L
 1
@@ -888,15 +888,15 @@ A scroll of recall~
 A scroll of recall is here on the ground.
 ~
 ~
-2 65616 1 0
+2 65616 1 2684354560
 50 42 0 0
 1 3200 0
 L
 1
 #7118
-fountain~
+Diablo Fountain~
 a fountain~
-You look at a fountain with a statue in the middle of it.
+A large fountain is here.
 ~
 ~
 12 1 0 0
@@ -921,9 +921,13 @@ silky grey gloves ~
 A pair of silky grey gloves is on the ground. 
 ~
 ~
-11 411648 129 2684354560
+11 0 129 2684354616
 0 0 0 0
 2 43000 3000
+A
+1 1
+A
+17 -20
 L
 20
 #7121
