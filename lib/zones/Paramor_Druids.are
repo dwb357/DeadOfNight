@@ -207,6 +207,8 @@ A
 32 5
 A
 40 3
+L
+40
 #5203
 sword shannara~
 the Sword of Shannara~
@@ -220,6 +222,8 @@ A
 40 3
 A
 29 33554432
+L
+40
 #5204
 sword skull bearer~
 a sword of the skull bearers~
@@ -234,6 +238,8 @@ A
 18 1
 A
 19 2
+L
+20
 #5205
 cloak skull bearer~
 the cloak of the skull bearers~
@@ -245,6 +251,8 @@ A black cloak with a red skull emblazoned on it has been discarded here.
 2 5000 5000
 A
 17 -25
+L
+10
 #5206
 helm skull bearers~
 a skull bearers' helm~
@@ -256,6 +264,8 @@ A helm bearing the symbol of the skull has fallen to the ground here.
 6 4000 3000
 A
 19 2
+L
+10
 #5207
 robe druid~
 a druid's robe~
@@ -269,6 +279,8 @@ A
 25 -1
 A
 40 1
+L
+20
 #5208
 druid staff~
 a druidic staff~
@@ -280,6 +292,8 @@ A wooden staff carved with mystic runes lies here.
 8 50000 50000
 A
 12 25
+L
+30
 #5209
 druid ring~
 a druid's ring~
@@ -293,6 +307,8 @@ A
 17 -30
 A
 25 -2
+L
+35
 #5210
 druid history tome~
 the book of druid history~
@@ -310,6 +326,8 @@ A
 13 15
 A
 4 1
+L
+30
 #5211
 druid flame~
 a small blue flame~
@@ -325,6 +343,8 @@ A
 5 1
 A
 4 1
+L
+20
 #5212
 bullwhip whip bull~
 a black bullwhip~
@@ -336,6 +356,8 @@ A black coil of leather has been left behind.
 6 35000 35000
 A
 40 3
+L
+30
 #5213
 uniform prisoners~
 a prisoners' uniform~
