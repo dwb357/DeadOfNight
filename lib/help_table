@@ -2176,8 +2176,9 @@ See Also: ATTRIBUTE, TOHIT, IDENTIFY, ENCHANT WEAPON
 "TOHIT"
 
   This number increases your chances to hit a monster or mobile, by
-adjusting your ntural thaco.  Your tohit is affected by your attributes,
-equipment you wear or hold, or even by some spells and skills.
+adjusting your natural thaco.  Your tohit is affected by your
+attributes, equipment you wear or hold, or even by some spells and
+skills.
 
 See Also: ATTRIBUTE, DAMAGE, IDENTIFY, ENCHANT WEAPON
 #
@@ -3703,7 +3704,7 @@ Class:  druid
 Level:  15
 Mana:   15
 Syntax: cas 'call' [<victim>]
-Damage: levelD6 indoors, levelD8 outdoors
+Damage: levelD6 indoors, levelD18 outdoors
 
   Perhaps the most powerful spell in a druids arsenal.  Call lightning
 harnesses the strength of one of natures most powerful and violent
