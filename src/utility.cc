@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/10/23 23:45:59 $						  *
-*  $Revision: 1.183 $							  *
+*  $Date: 2002/10/24 11:06:40 $						  *
+*  $Revision: 1.184 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -2076,6 +2076,9 @@ int travel_check(char_data* ch, char_data* vict) {
     if(!(rp = real_roomp(ch->in_room)) ||
             IS_SET(rp->room_flags, NO_TRAVEL_OUT))
         return 0;
+
+    if(ch->in_room == vict->in_room)
+	return 0;
 
     if(!(rp = real_roomp(vict->in_room)) ||
             IS_SET(rp->room_flags, NO_TRAVEL_IN) ||
