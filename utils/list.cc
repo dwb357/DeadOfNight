@@ -176,7 +176,7 @@ void list(struct char_data *ch)
     {
 	if(flags & DoMultis)
 	    printf("%d", HowManyClasses(ch));
-	printf("<%2d %2d %2d %2d %2d %2d %2d %2d %2d> ",
+	printf("<%3d %3d %3d %3d %3d %3d %3d %3d %3d> ",
 	       ch->level[0], ch->level[1],
 	       ch->level[2], ch->level[3],
 	       ch->level[4], ch->level[5],
@@ -249,11 +249,11 @@ void list(struct char_data *ch)
 	days = (time(0)-ch->logon)/SECS_PER_REAL_DAY;
 
 	if (days > 30)
-	    printf("[DAY %2d]*", days);
+	    printf("[%3d]*", days);
 	else if (days >= 1)
-	    printf("[DAY %2d] ", days);
+	    printf("[%3d] ", days);
 	else
-	    printf("[--- --] ");
+	    printf("[---] ");
     }
 
     if(flags & DoFlags)
