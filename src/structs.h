@@ -755,7 +755,7 @@ public:
     int showstr_point;	/*       -                    */
     int max_str;		/* -                          */
     sstring_t* sstr;		/* alternate form...		*/
-    void (*input_fun)(char_data *, char *);
+    void (*input_fun)(descriptor_data *, char *);
     /* for editors etc.           */
     short prompt_timer;	/* control of prompt-printing */
     char buf[MAX_STRING_LENGTH]; /* buffer for raw input       */

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:58:00 $
-*  $Revision: 1.26 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************ */
 
 #include "system.h"
@@ -120,70 +120,62 @@ int max_value[] =
 
 /* Add user input to the 'current' string (as defined by d->str) */
 void string_add(descriptor_data *d, char *str) {
-    int terminator = 0, len;
-    int olen = 0;
-    char buf[256];
+    if(!d->sstr)
+    {
+	print_log("descriptor %d using string_add with no sstr",
+		  d->descriptor);
+	d->input_fun = 0;
+	return;
+    }
 
-    if(LINE_EDITOR) {
+    if(LINE_EDITOR) 
+    {
         /* do nothing if we are paging through a string */
-        if(d->showstr_point) {
+        if(d->showstr_point) 
+	{
             show_string(d, str);
             return;
         }
 
         /* before we do anything, lets call the handy-dandy editor */
-        if( editor_parser(d, str) )
+        if(editor_parser(d, str))
             return;
     }
 
-    terminator = 0;
+    bool	terminator = false;
+    sstring_t	buf(str);
 
     /* determine if this is the terminal string, and truncate if so */
-    strncpy(buf, str,sizeof(buf));
-    len = strlen(buf);
-
-    if((len > 0) && (buf[len - 1] == '@')) {
-        len--;
-        terminator = 1;
-    } else {
-        buf[len++] = '\n';
-        buf[len++] = '\r';
+    if(buf.ends_with("@"))
+    {
+	buf.replace(buf.size() - 1, 1, "");
+        terminator = true;
     }
-    buf[len] = 0;
+    else 
+	buf += "\n\r";
 
-    olen = *d->sstr ? d->sstr->length() - 1 : 0;
-
-    if ((len + olen) > d->max_str) {
+    int max = d->max_str - buf.size();
+    if(max < 0)
+    {
         char_data* tmp_char = FindChar(d->character);
         if (tmp_char)
             send_to_char("String too long - Truncated.\n\r", tmp_char);
         else
             print_log("Odd stuff in string_add");
-        len = d->max_str - olen;
-        buf[len] = 0;
-        terminator = 1;
+
+	buf.replace(max, string::npos, "");
+
+	terminator = true;
     }
 
-    if(d->sstr) {
-        if(!(*d->sstr))
-            *d->sstr = buf;
-        else {
-            char temp[olen + len + 1];
+    *d->sstr += buf;
 
-            strncpy(temp, *d->sstr,sizeof(temp));
-            strncpy(temp + olen, buf,sizeof(temp)-olen);
-
-            *d->sstr = temp;
-        }
-    }
-
-    if (terminator) {
+    if (terminator)
+    {
         d->sstr = 0;
+	d->input_fun = 0;
     }
 }
-
-
-#undef MAX_STR
 
 /* interpret an argument for do_string */
 void quad_arg(const char *arg, int *type, char *name, int *field, char *string) {
@@ -192,7 +184,7 @@ void quad_arg(const char *arg, int *type, char *name, int *field, char *string) 
 
     /* determine type */
     arg = one_argument(arg, buf);
-    if (is_abbrev(buf, "char"))
+    if(is_abbrev(buf, "char") || is_abbrev(buf, "mobile"))
         *type = TP_MOB;
     else if (is_abbrev(buf, "obj"))
         *type = TP_OBJ;
@@ -226,10 +218,9 @@ void do_describe(COMMAND_ARGS) {
     send_to_char("Enter description, terminate with @\n\r", ch);
     ch->description = "";
     descriptor_data* tmp_desc = FindDescriptor(ch->desc);
-    if (tmp_desc) {
-        tmp_desc->sstr = &ch->description;
-        tmp_desc->max_str = 256;
-    } else
+    if (tmp_desc)
+	begin_editing(tmp_desc, &ch->description, 256);
+    else
         print_log("do_describe having problems");
 }
 
@@ -247,11 +238,8 @@ void edit_string(char_data* ch, sstring_t* target, const char* source, unsigned 
     } else {
         *target = "";
         descriptor_data* tmp_desc = FindDescriptor(ch->desc);
-        if (tmp_desc) {
-            tmp_desc->sstr = target;
-            tmp_desc->max_str = maxlen;
-        } else
-            print_log("odd stuff happening in edit_string part 2");
+
+	begin_editing(tmp_desc, target, maxlen);
 
         send_to_char("Enter string. terminate with '@'.\n\r", ch);
     }
@@ -805,4 +793,11 @@ void show_string(descriptor_data *d, const char *input) {
         }
         d->showstr_point = 0;
     }
+}
+
+void begin_editing(descriptor_data* d, sstring_t* str, int max)
+{
+    d->sstr = str;
+    d->max_str = max;
+    d->input_fun = string_add;
 }

@@ -4,11 +4,12 @@
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:19 $
-*  $Revision: 1.6.4.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
+void begin_editing(descriptor_data* d, sstring_t* str, int max);
 void string_add(descriptor_data* d, char* str);
 void show_string(descriptor_data* d, const char* input);
 void page_string(descriptor_data* d, const char* str,

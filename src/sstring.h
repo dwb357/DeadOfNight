@@ -23,7 +23,6 @@ public:
     sstring_t(void) {}
     sstring_t(const char* src) : string(src) {}
     sstring_t(const XMLCh* src);
-    sstring_t(const sstring_t& src) : string(src) {}
     sstring_t(const string& src) : string(src) {}
     sstring_t(FILE* fp);
 
@@ -32,6 +31,9 @@ public:
 
     sstring_t&	make_capitalize(void);
     sstring_t	capitalize(void) const;
+
+    bool	ends_with(const char* str) const;
+    bool	ends_with(const string& str) const;
 
     operator const char*(void) const {
 	return c_str();

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:51 $
-*  $Revision: 1.36 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -27,6 +27,7 @@
 #include "find.h"
 #include "utils.h"
 #include "util_mem.h"
+#include "modify.h"
 
 void do_say(COMMAND_ARGS) {
     if (apply_soundproof(ch))
@@ -336,10 +337,11 @@ void do_write(COMMAND_ARGS) {
         act("$n begins to jot down a note.", true, ch, 0,0,TO_ROOM);
         paper->action_description = "";
         descriptor_data* tmp_desc = FindDescriptor(ch->desc);
-        if (tmp_desc) {
-            tmp_desc->sstr = &paper->action_description;
-            tmp_desc->max_str = MAX_NOTE_LENGTH;
-        } else
+        if (tmp_desc)
+	    begin_editing(tmp_desc, 
+			  &paper->action_description,
+			  MAX_NOTE_LENGTH);
+	else
             print_log("Evil Nasty stuff happening in do_write.");
     }
 }

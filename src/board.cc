@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 19:13:21 $
-*  $Revision: 1.47 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -243,11 +243,12 @@ bool Board::write(obj_data* obj, char_data* ch,
 
     act("$n starts to write a message.", true, ch, 0, 0, TO_ROOM);
     descriptor_data* tmp_desc = FindDescriptor(ch->desc);
-    if (tmp_desc) {
-        tmp_desc->sstr = &mMsgs[mCount];
-        tmp_desc->max_str = MAX_MESSAGE_LENGTH;
-    } else
-        print_log("bad stuff happenin in boards writing");
+    if (tmp_desc)
+	begin_editing(tmp_desc,
+		      &mMsgs[mCount],
+		      MAX_MESSAGE_LENGTH);
+    else
+	print_log("bad stuff happenin in boards writing");
 
     mCount++;
 

@@ -293,7 +293,6 @@ void game_loop(int s) {
     timeval next_time, now, timeout, opt_time;
     char comm[MAX_INPUT_LENGTH];
     int mask;
-    void (*f)(char_data *, char *);
     descriptor_data* point;
     int cnt;
 
@@ -461,21 +460,27 @@ void game_loop(int s) {
                 } else
                     point->prompt_timer = 3;
 
-                if (point->sstr) {
-                    ring_log(0, "add input: %s: \"%s\"\n", STATE_NAME(point), comm);
-                    string_add(point, comm);
-                } else if (point->connected == CON_PLAYING) {
-                    if (point->showstr_point) {
-                        ring_log(0, "show_string: %s: %s\n", STATE_NAME(point), comm);
+		if (point->connected == CON_PLAYING)
+		{
+		    void (*f)(descriptor_data *, char *) = point->input_fun;
+
+                    if (point->showstr_point) 
+		    {
+                        ring_log(0, "show_string: %s: %s\n",
+				 STATE_NAME(point), comm);
                         show_string(point, comm);
-                    } else if(tmp_char&&(f = point->input_fun) != 0) {
-                        ring_log(0, "input func: %s: %s\n", STATE_NAME(point), comm);
-                        point->input_fun = NULL;
-                        f(tmp_char, comm);
-                    } else if (tmp_char){
+                    }
+		    else if(tmp_char && f)
+		    {
+                        ring_log(0, "input func: %s: %s\n",
+				 STATE_NAME(point), comm);
+                        f(point, comm);
+                    }
+		    else if (tmp_char)
+		    {
                         char_data*	ch = (0 != point) ?
                             FindChar(point->character) : 0;
-                        const char*	name = (0 != ch && 0 != ch->name.size()) ?
+                        const char*	name = (ch && ch->name.size()) ?
                             GET_IDENT(ch) : "<unnamed>";
                         int	room = (0 != ch) ? ch->in_room : -1;
 
@@ -484,7 +489,9 @@ void game_loop(int s) {
 
                         command_interpreter(tmp_char, comm, 1);
                     }
-                } else {
+                }
+		else
+		{
                     ring_log(0, "nanny(%d): %s: %s\n", point->connected,
                              STATE_NAME(point), comm);
                     nanny(point, comm);

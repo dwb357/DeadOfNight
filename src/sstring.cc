@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/07 13:13:00 $
-*  $Revision: 1.23 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -100,4 +100,14 @@ sstring_t sstring_t::lower(void) const
 sstring_t sstring_t::capitalize(void) const
 {
     return sstring_t(*this).make_capitalize();
+}
+
+bool sstring_t::ends_with(const char *str) const
+{
+    return rfind(str) == (size() - strlen(str));
+}
+
+bool sstring_t::ends_with(const string& str) const
+{
+    return rfind(str) == (size() - str.size());
 }

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/09 19:01:46 $
-*  $Revision: 1.239 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -4449,10 +4449,7 @@ void do_notes(COMMAND_ARGS)
 	{
 	    descriptor_data* desc = FindDescriptor(ch->desc);
 	    if(desc)
-	    {
-		desc->sstr = &victim->notes;
-		desc->max_str = 32768;
-	    }
+		begin_editing(desc, &victim->notes, 32768);
 	}
 	else
 	{
