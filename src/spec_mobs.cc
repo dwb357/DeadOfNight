@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/21 08:33:20 $
-*  $Revision: 1.56 $
+*  $Date: 1997/06/25 06:22:05 $
+*  $Revision: 1.60 $
 */
 
 #include "config.h"
@@ -4091,3 +4091,38 @@ int caster_for_hire(struct char_data* targ, struct char_data *ch,
 
     return TRUE;
 }
+
+int death_knell(struct char_data* targ, struct char_data *ch,
+		OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    switch(type)
+    {
+    case occurDeath:
+	act(ss_data((sstring_t*) sp->extra),
+	    FALSE, targ, NULL, ch, TO_WORLD | ACT_TO_CHAR);
+	break;
+
+    case occurDelete:
+	if(sp->extra)
+	    ss_free((sstring_t*) sp->extra);
+	sp->extra = 0;
+	break;
+
+    case occurInit:
+    {
+	char* p = (char*) arg;
+	while(isspace(*p))
+	    p++;
+	if(*p)
+	    sp->extra = (long) ss_make(p);
+	else
+	    sp->extra = (long) ss_make(
+		"$n screams 'I have been slain by $N, the vilainous cur!'"
+		);
+	break;
+    }
+    }
+
+    return false;
+}
+

@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/20 23:16:07 $
-*  $Revision: 1.22.2.1 $
+*  $Date: 1997/06/25 06:22:02 $
+*  $Revision: 1.27 $
 */
 
 /*  structures */
@@ -213,6 +213,8 @@ int gate_proc(struct char_data* targ, struct char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int mana_regen(struct char_data* targ, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int death_knell(struct char_data* targ, struct char_data *ch,
+		OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* objects */
 int nodrop(struct obj_data* targ, struct char_data *ch,

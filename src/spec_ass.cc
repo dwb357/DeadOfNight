@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/24 00:48:05 $
-*  $Revision: 1.37.2.2 $
+*  $Date: 1997/06/25 06:22:02 $
+*  $Revision: 1.43 $
 **************************************************************************/
 
 #include "config.h"
@@ -67,6 +67,7 @@ mob_proc_associations[] =
     MAKE_PROC(cleric_guildmasters, interestGM),
     MAKE_PROC(cocoon_proc, interestCommand | interestIdle),
     MAKE_PROC(coldcaster, interestCombat),
+    MAKE_PROC(death_knell, interestInit | interestDeath),
     MAKE_PROC(delivery_beast, interestIdle),
     MAKE_PROC(delivery_elf, interestIdle),
     MAKE_PROC(druid_guildmasters, interestGM),
