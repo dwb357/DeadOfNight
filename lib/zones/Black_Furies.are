@@ -1116,16 +1116,17 @@ Black Furies Clan Hall~
 30699 10 2
 * AUTHOR: Sheena
 M 0     30650     1     30650    Guard Block East
-E 1     30660     1     17    equip rose shield
-E 2     30661     1     22    equip eye
+E 1     30660     100     17    equip rose shield
+E 2     30661     100     22    equip eye
 M 0     30651     1     30650    Guard Block east
-E 1     30660     1     17    equip rose shield
-E 2     30661     1     22    equip eye
+E 1     30660     100     17    equip rose shield
+E 2     30661     100     22    equip eye
 M 0     30652     1     30678    Cook shopkeeper
 G 1     30651     25          Black Berry
 G 2     30652     25          Clear Blue Potion
-M 0     30654     1     30651    Queen mab Shopkeeper
+M 0     30654     1     30653    Queen mab Shopkeeper
 G 1     30650     500          Black Rose
+M 0	30653	  1	30651	 diana (merc healer?)
 O 0     30654     1     30651    Fountain
 O 0     30655     1     30651    blackfuries board prattle
 O 0     30656     1     30652    blackfuries board gossip
