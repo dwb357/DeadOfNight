@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:45 $
-*  $Revision: 1.44 $
+*  $Date: 1998/11/18 06:42:25 $
+*  $Revision: 1.45 $
  ************************************************************************* */
 
 #include "config.h"
@@ -690,6 +690,15 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
 	if (!IS_IMMORTAL(ch))
 	    WAIT_STATE(ch, spell->beats);
       
+	if(IS_SET(spell->targets, TAR_VIOLENT) && tar_char)
+	{
+	    if(!ch->fighting)
+		set_fighting(ch, tar_char);
+    
+	    if(!tar_char->fighting)
+		set_fighting(tar_char, ch);
+	}
+
 	if (!success)
 	{			/* 101% is failure */
 	    send_to_char("You lost your concentration!\n\r", ch);
@@ -705,15 +714,6 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
 			tar_char, tar_obj);
 
 	    use_mana(ch, USE_MANA(ch, spell));
-	}
-    
-	if(IS_SET(spell->targets, TAR_VIOLENT) && tar_char)
-	{
-	    if(!ch->fighting)
-		set_fighting(ch, tar_char);
-    
-	    if(!tar_char->fighting)
-		set_fighting(tar_char, ch);
 	}
     }
 }
