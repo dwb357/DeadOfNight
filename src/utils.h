@@ -3,8 +3,8 @@
 *  Usage: Utility macros                                                  *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:48 $
-*  $Revision: 1.19 $
+*  $Date: 1997/09/30 01:34:18 $
+*  $Revision: 1.21 $
 ************************************************************************* */
 
 int CAN_SEE(struct char_data *s, struct char_data *o);
@@ -242,9 +242,9 @@ bool CAN_GO_HUMAN(struct room_data* rp, int door);
 
 extern int EXP_TO_LEVEL(struct char_data* ch, int level);
 
-#define IS_UID_CHAR(str)	(*(str) == '#' && *((str) + 1) == 'C')
-#define IS_UID_ROOM(str)	(*(str) == '#' && *((str) + 1) == 'R')
-#define IS_UID_OBJ(str)		(*(str) == '#' && *((str) + 1) == 'O')
+#define IS_UID_CHAR(str)	((str)[0] == '#' && (str)[1] == 'c')
+#define IS_UID_ROOM(str)	((str)[0] == '#' && (str)[1] == 'r')
+#define IS_UID_OBJ(str)		((str)[0] == '#' && (str)[1] == 'o')
 
 #include "limits.h"
     
