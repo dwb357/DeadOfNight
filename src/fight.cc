@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/30 06:38:37 $
-*  $Revision: 1.169 $
+*  $Date: 1998/12/30 22:37:05 $
+*  $Revision: 1.170 $
 */
 
 #include "config.h"
@@ -1237,11 +1237,11 @@ void die(char_data *ch)
     raw_kill(ch);
 }
 
-int exp_level(char_data* ch)
+int exp_level(char_data* ch, bool promote)
 {
     int lev;
 
-    if(IS_PC(ch) || !IS_AFFECTED(ch, AFF_CHARM))
+    if(!promote || IS_PC(ch) || !IS_AFFECTED(ch, AFF_CHARM))
 	lev = GET_MAX_LEVEL(ch);
     else
 	lev = GET_MAX_LEVEL(ch->master);
@@ -1261,13 +1261,13 @@ void group_gain(char_data *ch, char_data *victim)
   
     /* can't get exp for killing players */
     if(IS_AFFECTED(k, AFF_GROUP) && (k->in_room == ch->in_room))
-	no_members = exp_level(k);
+	no_members = exp_level(k, true);
     else
 	no_members = 0;
   
     CHAR_IN_LIST(f, k->followers)
 	if(IS_AFFECTED(f, AFF_GROUP) && (f->in_room == ch->in_room))
-	    no_members += exp_level(f);
+	    no_members += exp_level(f, true);
     END;
 
     if(no_members >= 1)
@@ -1277,14 +1277,14 @@ void group_gain(char_data *ch, char_data *victim)
   
     if(IS_AFFECTED(k, AFF_GROUP) && (k->in_room == ch->in_room))
     {
-	gain_exp(k, (int) ((double) GET_MAX_LEVEL(k) * share), FALSE);
+	gain_exp(k, (int) ((double) exp_level(k, false) * share), FALSE);
 	change_alignment(k, victim);
     }
   
     CHAR_IN_LIST(f, k->followers)
 	if(IS_AFFECTED(f, AFF_GROUP) && (f->in_room == ch->in_room)) 
 	{
-	    gain_exp(f, (int) ((double) GET_MAX_LEVEL(f) * share), FALSE);
+	    gain_exp(f, (int) ((double) exp_level(f, false) * share), FALSE);
 	    change_alignment(f, victim);
 	}
     END;
