@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/10 00:20:39 $
-*  $Revision: 1.30.4.1 $
+*  $Date: 2000/01/14 22:53:43 $
+*  $Revision: 1.31.4.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -420,9 +420,7 @@ void shopping_list( char *arg, char_data *ch,
 {
     obj_data* temp1;
     int found_obj = FALSE;
-    double cost, fac;
     shop_data* shop = &shop_index[shop_nr];
-    char buf[MAX_STRING_LENGTH];
     
     if(!(is_ok(keeper,ch,shop_nr)))
 	return;
@@ -437,20 +435,10 @@ void shopping_list( char *arg, char_data *ch,
 	    
 	    found_obj = TRUE; 
 
-	    cost = (double) temp1->cost;
-	    fac = shop->profit_buy;
-	    cost *= fac;
+	    int cost = int(double(temp1->cost) * shop->profit_buy);
 	    
-	    if((temp1->type_flag != ITEM_DRINKCON) ||
-	       (temp1->value[1] == 0))
-		print_ch(ch, "%3d %5d %s\n\r", 
-			 temp1->level, (int) cost, OBJ_SHORT(temp1));
-	    else
-	    {
-		sprinttype(temp1->value[2], drinknames, buf);
-		print_ch(ch, "%3d %5d %s of %s\n\r",
-			 temp1->level, (int) cost, OBJ_SHORT(temp1), buf);
-	    }
+	    print_ch(ch, "%3d %5d %s\n\r",
+		     temp1->level, cost, OBJ_SHORT(temp1));
 	}
     END;
   
