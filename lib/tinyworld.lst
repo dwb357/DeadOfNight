@@ -88,7 +88,8 @@ Castle_Greyskull 		 8000-8049
 Pangaean_Stadium		 8050-8074
 #Amils_Castle			 9000-9074
 #Sherwood			 9075-9249
-Unallocated                      9250-30999
+newbie		                 9250-9269
+Unallocated			 9270-30999
 Northern_Roads                  31000-31099
 Southern_Roads                  31100-33159
 system
