@@ -2177,12 +2177,12 @@ M 0     6950     12     6952    Pilferer
 M 0     6950     12     6952    Pilferer
 M 0     6950     12     6954    Pilferer
 M 0     6950     12     6957    Pilferer
-E 1     6950     12     3    wields bone knife
+E 1     6950     12     16    wields bone knife
 M 0     6950     12     6958    Pilferer
 M 0     6950     12     6959    Pilferer
 M 0     6950     12     6959    Pilferer
 M 0     6950     12     6959    Pilferer
-E 1     6950     12     3    wields bone knife
+E 1     6950     12     16    wields bone knife
 M 0     6951     1     6960    Chef
 D 0     6959     2     1    Door to training room
 D 0     6963     3     1    Stone out of Training room
@@ -2267,9 +2267,9 @@ D 0     6994     0     1    Portcullis to Smugglers' den
 D 0     6997     2     1    Portcullis to Dark Chamber
 M 0     6966     5     7002    Knifer
 M 0     6966     5     7006    Knifer
-E 1     6954     3     2    wears fiery red cloak
+E 1     6954     3     3    wears fiery red cloak
 M 0     6966     5     7007    Knifer
-E 1     6954     3     2    wears fiery red cloak
+E 1     6954     3     3    wears fiery red cloak
 M 0     6966     5     7005    Knifer
 M 0     6967     3     7010    Killer
 E 1     6955     3     8    wears soft buskins
@@ -2280,30 +2280,30 @@ D 0     7009     0     2    Altar to Behind the Altar
 D 0     7001     2     2    Behind to Altar
 M 0     6968     1     7009    Assassin
 E 1     6981     1     17    holds onyx key
-E 2     6956     0     2    wields spetum dagger
+E 2     6956     0     16    wields spetum dagger
 X 0     6988     7001
 O 0     6988     0     7001    the coins
 D 0     7008     4     2    Trapdoor to Onyx hall
 M 0     6969     5     7011    Bodyguard
 M 0     6969     5     7013    Bodyguard
 M 0     6969     5     7015    Bodyguard
-E 1     6957     0     4    wears sash
+E 1     6957     0     13    wears sash
 M 0     6969     5     7019    Bodyguard
-E 1     6958     0     7    wears gloves
-E 2     6960     0     14    wields mace
+E 1     6958     0     9    wears gloves
+E 2     6960     0     16    wields mace
 M 0     6969     5     7016    Bodyguard
 E 1     6959     0     3    wears cloak
 D 0     7014     1     2    Door to Onyx Chamber
 D 0     7015     3     2    Door to Onyx Hall
 M 0     6970     4     7012    Assassin
-E 1     6962     0     14    wields dagger
+E 1     6962     0     16    wields dagger
 M 0     6970     4     7013    Assassin
-E 1     6964     0     5    wears hood
+E 1     6964     0     6    wears hood
 M 0     6970     4     7017    Assassin
-E 1     6963     0     7    wears boots
-E 2     6965     0     13    wears bracelet
+E 1     6963     0     8    wears boots
+E 2     6965     0     14    wears bracelet
 M 0     6970     4     7018    Assassin
-E 1     6965     0     13    wears bracelet
+E 1     6965     0     14    wears bracelet
 X 0     6982     7018
 O 0     6982     0     7018    Bed
 P 1     6985     0     6982    band light
