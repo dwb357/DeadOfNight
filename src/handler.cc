@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:04 $
-*  $Revision: 1.67.2.2 $
+*  $Date: 2001/12/26 15:06:49 $
+*  $Revision: 1.67.2.3 $
  ************************************************************************* */
 
 #include "config.h"
@@ -508,6 +508,12 @@ void extract_char(struct char_data *ch)
     struct affected_type *af;
     struct char_data *k;
     int was_in, j;
+    
+    if(ch!=FindChar(ch->Ident())) {
+        print_log("Extracting %s not in world!",GET_NAME(ch));
+        print_log("Bringing %s to world temporarily",GET_NAME(ch));
+        char_to_world(ch);
+    }
   
     if (!ch->followers.empty() || ch->master)
 	die_follower(ch);

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:03 $
-*  $Revision: 1.59.2.1 $
+*  $Date: 2001/12/26 15:06:49 $
+*  $Revision: 1.59.2.2 $
 */
 
 #include "config.h"
@@ -393,6 +393,10 @@ int ObjVnum(obj_data *o)
 /* Extract an object from the world */
 void extract_obj(obj_data *obj)
 {
+    if(obj!=FindObject(obj->Ident())) {
+        print_log("%s is not in world, but is being extracted, bringing into world temporarily",OBJ_NAME(obj));
+        obj_to_world(obj);
+    }
     count_spirit(obj);
     
     char_data* carrier;
