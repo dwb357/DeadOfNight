@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/07/16 03:32:27 $						  *
-*  $Revision: 1.98 $							  *
+*  $Date: 1998/07/19 03:41:09 $						  *
+*  $Revision: 1.99 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -398,25 +398,21 @@ void GrowPlants(int nothing)
     *plant,
     plants[] =
     {
-	{ OBJ_REAGENT_CL,	3755,	2 },	/* ginseng */
-	{ OBJ_REAGENT_CS,	1299,	2 },	/* goosefoot */
-	{ OBJ_REAGENT_CB,	3466,	2 },	/* hellebore  */
-	{ OBJ_REAGENT_STR,	2651,	2 },	/* mistletoe */
-	{ OBJ_REAGENT_REFR,	3261,	2 },	/* cockscomb  */
-	{ OBJ_REAGENT_CC,	2055,	3 },	/* camphor */
-	{ OBJ_REAGENT_HEAL,	31231,	4 },	/* juniper */
-	{ OBJ_REAGENT_CP,	3124,	4 },	/* jewel weed */
-
-#if 0
-	{ VNUM_FORGE_ORE,	????,	5 },	// ore for warriors forge
-#endif
+	{ OBJ_REAGENT_CL,	3755,	40 },	/* ginseng */
+	{ OBJ_REAGENT_CS,	1299,	40 },	/* goosefoot */
+	{ OBJ_REAGENT_CB,	3466,	40 },	/* hellebore  */
+	{ OBJ_REAGENT_STR,	2651,	40 },	/* mistletoe */
+	{ OBJ_REAGENT_REFR,	3261,	40 },	/* cockscomb  */
+	{ OBJ_REAGENT_CC,	2055,	30 },	/* camphor */
+	{ OBJ_REAGENT_HEAL,	31231,	20 },	/* juniper */
+	{ OBJ_REAGENT_CP,	3124,	20 },	/* jewel weed */
 
 	{ 0,	0,	0 }
     };
     
     for(plant = plants ; plant->plant ; plant++)
     {
-	if(number(1, plant->chance) == 1)
+	if(number(1, 100) <= plant->chance)
 	{
 	    if(!real_roomp(plant->room))
 	    {
@@ -431,9 +427,24 @@ void GrowPlants(int nothing)
 		continue;
 	    }
 	    obj_to_room(obj, plant->room);
-	    sprintf(buf,"All of a sudden, %s springs up from the earth!",
-		    OBJ_SHORT(obj));
+	    print_room(plant->room ,"All of a sudden, %s sprouts up!\n\r",
+		       OBJ_SHORT(obj));
 	    send_to_room(buf, plant->room);
+	}
+    }
+
+    if(number(1, 100) < 30)
+    {
+	int num = number(10793, 10841);
+	
+	if(real_roomp(num))
+	{
+	    obj_data*	obj = make_object(VNUM_FORGE_ORE, VIRTUAL);
+
+	    if(!obj)
+		print_log("can't make ore: %d", VNUM_FORGE_ORE);
+	    else
+		obj_to_room(obj, num);
 	}
     }
 }
@@ -741,6 +752,19 @@ int print_ch(struct char_data* ch, const char* fmt, ...)
     return len;
 }
 
+int print_room(int room, const char* fmt, ...)
+{
+    va_list	args;
+    int		len;
+    
+    va_start(args, fmt);
+    len = vsnprintf(print_buffer, sizeof(print_buffer), fmt, args);
+    va_end(args);
+    
+    send_to_room(print_buffer, room);
+
+    return len;
+}
 
 /* writes a string to the log */
 void log(const char *str)
@@ -2665,8 +2689,3 @@ int GetArmor(obj_data* armor, char_data* ch)
 
     return ac;
 }
-
-
-
-
-
