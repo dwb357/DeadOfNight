@@ -776,13 +776,17 @@ S
 The Holy Cow~
 You enter a small shop.  There are holy symbols on the wall and floor. 
 An elderly man sits on the corner.  He appears to be praying.  Perhaps
-you could buy a spell from him.
+you could buy a spell from him.  There is a large sign to his customers
+on the wall.
+
 ~
-0 2680 0
+0 51832 0
 D0
 ~
 ~
 0 0 7649
+P
+dump
 S
 #7651
 Brightly Lit Corridor~
@@ -1764,6 +1768,22 @@ use~
 18 0 1 0
 0 0 0 0
 1 200000 1
+#7637
+diablo sign~
+a sign~
+A large sign hangs on the wall.
+~
+~
+16 0 0 0
+0 0 0 0
+1000 0 0
+E
+sign wall board note~
+I will remove cursed items from you, but be forewarned that this room is
+imbued with magic, and that any item dropped here will be disposed of.
+ 
+Pindar
+~
 #ZONE
 #1
 Clan Halls~
@@ -1828,6 +1848,7 @@ O 0 7618 1 7623			fountain
 M 0 7614 1 7643
 M 0 7615 1 7644
 M 0 7616 1 7645
+O 0 7637 1 7650 	; Sign in pindars shop
 * Sherwood
 M 0 7617 1 7646
 E 1 7630 1000 16
@@ -1837,9 +1858,9 @@ O 0 7627 1 7647
 O 0 7629 1 7647
 * Mortals
 D 0 7659 5 2 
-D 0 1211 4 2
+* going to Pangaea D 0 1211 4 2
 D 0 7660 2 1
-D 0 7659 1 1
+D 0 7659 0 1
 * All Done, All Through
 S
 #SHOPS
