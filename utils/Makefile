@@ -29,6 +29,7 @@ PERLS =	\
 	dg-to-don.obj \
 	dg-to-don.wld \
 	dg-to-don.zon \
+	heros \
 	makeare \
 	maketiny \
 	split \
@@ -58,6 +59,7 @@ SRCS =	$(C_SRCS) \
 	dg-to-don.wld.pl \
 	dg-to-don.zon.pl \
 	findpurged.sh \
+	heros.pl \
 	unpurge.sh \
 	makeare.pl \
 	maketiny.pl \
