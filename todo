@@ -55,3 +55,5 @@ single paged lot, would make better sense to page seperately if possible.
 
 -Form does it count as magical weapon?
 
+-Fix donate and any similar command so you dont lose camoflauge -
+without stuffing up how it was just fixed.
