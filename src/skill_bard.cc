@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/16 03:19:08 $
-*  $Revision: 1.24 $
+*  $Date: 1998/08/16 05:33:12 $
+*  $Revision: 1.25 $
 */
 #include "config.h"
 
@@ -689,26 +689,6 @@ bool has_instrument(char_data* ch, int instrument)
 byte SPELL_CLASS(name)::levels[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, level};\
 static SPELL_CLASS(name) name##_register;
 
-#if 0
-class SPELL_CLASS(valor) : public SongInfo
-{
-    static byte levels[NCLASS];
-
- public:
-    SPELL_CLASS(valor)(void)
-	: SongInfo("valor", SONG_VALOR, 2, TAR_AREA, levels) {
-    }
-
-    void spell(byte level, struct char_data* ch, int type,
-	       struct char_data* victim, obj_data* obj)	{
-	add_song_affect(ch, victim, duration, skill,
-			APPLY_HITNDAM, (level + 9) / 10, 0,
-			APPLY_LAST);
-    }
-};
-REGISTER_SONG(valor, 0);
-#endif
-
 
 class SPELL_CLASS(sugar_plum) : public SongInfo
 {
@@ -765,12 +745,6 @@ class SPELL_CLASS(lumberjack) : public SongInfo
 			APPLY_DEX, -(level + 9) / 10, 0,
 			APPLY_SPEED, -1, 0,
 			APPLY_LAST);
-
-#if 0
-// dwb - made NOT violent for now.  After all, they're sluggish and
-// bored, not ticked off....
-	StartFight(tar_ch, ch, FALSE, FALSE);
-#endif
     }
 };
 REGISTER_SONG(lumberjack, 11);
@@ -821,7 +795,7 @@ class SPELL_CLASS(sandman) : public SongInfo
 	if (GET_POS(victim)<=POSITION_SLEEPING)
 	    return;
 
-	if(saves_spell(victim, SAVING_SPELL, IMM_SLEEP))
+	if(NewSkillSave(ch, victim, skill, 0, IMM_SLEEP))
 	    return;
 
 	MakeAffect(ch, victim, type, SONG_SANDMAN, min(5, level), 0, 
@@ -979,7 +953,7 @@ class SPELL_CLASS(erik_the_awful) : public SongInfo
 	    act("$n's eyes fill with rage as they attack $N.",
 		FALSE, victim, NULL, opp, TO_ROOM);
 
-	    StartFight(victim, opp, FALSE, TRUE);
+	    StartFight(victim, opp, false, false);
 	}
     }
 };
@@ -1001,7 +975,7 @@ public:
 	if(victim->in_room == bard->in_room)
 	{
 	    do_say(victim, "You foul, lying scum!  You'll die for that!", 0);
-	    StartFight(victim, caster(), true, true);
+	    StartFight(victim, caster(), false, false);
 	}
 	else
 	{
@@ -1042,7 +1016,7 @@ class SPELL_CLASS(judas) : public SongInfo
 	    return;
 
 	// start the fight immediately
-	StartFight(victim, opp, false, true);
+	StartFight(victim, opp, false, false);
     }
 };
 REGISTER_SONG(judas, 14);
