@@ -162,5 +162,9 @@ Immortal Asgard~
 299 20 2
 X 0 403 100
 O 0 403 99 100		Immortal Board
+X 0 496 100
+O 0 495 9999 100	quest token (1)
+X 0 496 100
+O 0 496 9999 100	quest token (5)
 S
 #SHOPS
