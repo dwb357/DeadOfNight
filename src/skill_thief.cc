@@ -562,9 +562,16 @@ void do_steal(char_data *ch, char *argument, int cmd)
     char obj_name[MAX_INPUT_LENGTH];
     int percent = 0;
     int gold, eq_pos = -1;
+    room_data* rp;
 
     if (!can_do(ch, SKILL_STEAL, FALSE))
 	return;
+
+    if((rp = real_roomp(ch->in_room)) && IS_SET(rp->room_flags, NOSTEAL))
+    {
+	send_to_char("You think you oughtn't do that here.\n\r", ch);
+	return;
+    }
 
     argument = one_argument(argument, obj_name);
 
