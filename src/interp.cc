@@ -617,7 +617,6 @@ void nanny_confirm(descriptor_data* d, const char* arg)
     if(strcmp(tmp_char->password, arg))
     {
         set_connected(d, CON_NAME);
-	delete tmp_char;
     }
     else
         set_connected(d, CON_AUTH);
