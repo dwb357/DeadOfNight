@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/22 22:06:13 $
-*  $Revision: 1.63.2.2 $
+*  $Date: 2002/06/12 08:32:11 $
+*  $Revision: 1.64 $
 */
 
 #include "system.h"
@@ -747,3 +747,28 @@ void obj_data::WriteFields(CTaggedFile& oFile) {
     oFile << '\n';
 }
 
+void weight_change_object(obj_data *obj, int weight) 
+{
+    obj_data *tmp_obj;
+    char_data *tmp_ch;
+
+    if((obj->weight + weight) < 1) {
+        weight = 1 - obj->weight;
+        print_slog("Bad weight change on an object %s.", obj->GetName());
+    }
+
+    obj->weight += weight;
+
+    if(NULL != (tmp_obj = FindObject(obj->in_obj)))
+	weight_change_object(tmp_obj, weight);
+    else if(NULL != (tmp_ch = FindChar(obj->carried_by)))
+    {
+        IS_CARRYING_W(tmp_ch) += weight;
+	if(IS_CARRYING_W(tmp_ch) < 0)
+	{
+	    print_slog("Bad weight change on character %s.", 
+		       GET_REAL_NAME(tmp_ch));
+	    IS_CARRYING_W(tmp_ch) = 0;
+	}
+    }
+}

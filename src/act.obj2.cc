@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/08/31 03:23:27 $
-*  $Revision: 1.65 $
+*  $Author: dwb $
+*  $Date: 2002/09/05 20:15:32 $
+*  $Revision: 1.66 $
 ************************************************************************* */
 
 #include "system.h"
@@ -42,33 +42,6 @@
 /* forward declarations */
 int remove_equip(char_data* ch, int index, int verbose);
 int wear_object(char_data* ch, obj_data* obj, int pos);
-
-
-void weight_change_object(obj_data *obj, int weight) {
-    obj_data *tmp_obj;
-    char_data *tmp_ch;
-
-    if((obj->weight + weight) < 1) {
-        weight = 1 - obj->weight;
-        print_slog("Bad weight change on an object %s.", obj->GetName());
-    }
-
-    obj->weight += weight;
-
-    if(NULL != (tmp_obj = FindObject(obj->in_obj)))
-	weight_change_object(tmp_obj, weight);
-    else if(NULL != (tmp_ch = FindChar(obj->carried_by)))
-    {
-        IS_CARRYING_W(tmp_ch) += weight;
-	if(IS_CARRYING_W(tmp_ch) < 0)
-	{
-	    print_slog("Bad weight change on character %s.", 
-		       GET_REAL_NAME(tmp_ch));
-	    IS_CARRYING_W(tmp_ch) = 0;
-	}
-    }
-}
-
 
 
 void name_from_drinkcon(obj_data *obj) {

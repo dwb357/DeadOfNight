@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.56.2.1 $
+*  $Date: 2002/06/12 08:32:11 $
+*  $Revision: 1.57 $
  */
 
 #include "system.h"
@@ -46,13 +46,7 @@ void obj_to_obj(obj_data *obj, obj_data *obj_to) {
     obj->carried_by = 0;
     obj->equipped_by = 0;
 
-    for(tmp_obj = obj_to ; tmp_obj ; tmp_obj = FindObject(tmp_obj->in_obj)) {
-        tmp_obj->cont_weight += GET_OBJ_WEIGHT(obj);
-
-        char_data* carrier;
-        if((carrier=FindChar(tmp_obj->carried_by)))
-            IS_CARRYING_W(carrier) += GET_OBJ_WEIGHT(obj);
-    }
+    weight_change_object(obj_to, GET_OBJ_WEIGHT(obj));
 
     if(obj->loader.length() == 0)
         obj->loader = obj_to->loader;
@@ -70,13 +64,7 @@ void obj_from_obj(obj_data *obj) {
         obj_from = container;
         obj_from->contains.erase(obj->Ident());
 
-        for(tmp = obj_from ; tmp ; tmp = FindObject(tmp->in_obj)) {
-            tmp->cont_weight -= GET_OBJ_WEIGHT(obj);
-
-            char_data* carrier;
-            if((carrier=FindChar(tmp->carried_by)))
-                IS_CARRYING_W(carrier) -= GET_OBJ_WEIGHT(obj);
-        }
+	weight_change_object(obj_from, -GET_OBJ_WEIGHT(obj));
 
         obj->in_obj = 0;
     } else {
