@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/28 00:53:03 $
-*  $Revision: 1.73 $
+*  $Date: 2002/10/29 13:54:03 $
+*  $Revision: 1.74 $
  */
 
 #include "system.h"
@@ -1069,7 +1069,7 @@ void randomize_mob(char_data* mob)
     SetRacialAttribs(mob);
     SetAttributes(mob);
 
-    mob->max_hit = mob->max_hit * random / 100;
+    mob->max_hit = max(mob->max_hit * random / 100, 1);
     mob->hit = mob->max_hit;
 
     mob->gold = mob->gold * random / 100;
