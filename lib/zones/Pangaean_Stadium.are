@@ -11,6 +11,10 @@ D0
 ~
 ~
 0 0 3820
+D2
+~
+~
+0 0 8051
 S
 #8051
 The Arena~
@@ -38,7 +42,7 @@ D3
 ~
 0 0 8053
 P
-arena
+kill_shift
 S
 #8052
 The Arena~
@@ -61,7 +65,7 @@ D3
 ~
 0 0 8051
 P
-arena
+kill_shift
 S
 #8053
 The Arena~
@@ -84,7 +88,7 @@ D3
 ~
 0 0 8070
 P
-arena
+kill_shift
 S
 #8054
 The Arena~
@@ -111,7 +115,7 @@ D3
 ~
 0 0 8056
 P
-arena
+kill_shift
 S
 #8055
 The Arena~
@@ -138,7 +142,7 @@ D3
 ~
 0 0 8054
 P
-arena
+kill_shift
 S
 #8056
 The Arena~
@@ -165,7 +169,7 @@ D3
 ~
 0 0 8069
 P
-arena
+kill_shift
 S
 #8057
 The Arena~
@@ -192,7 +196,7 @@ D3
 ~
 0 0 8056
 P
-arena
+kill_shift
 S
 #8058
 The Arena~
@@ -219,7 +223,7 @@ D3
 ~
 0 0 8060
 P
-arena
+kill_shift
 S
 #8059
 The Arena~
@@ -246,7 +250,7 @@ D3
 ~
 0 0 8058
 P
-arena
+kill_shift
 S
 #8060
 The Arena~
@@ -273,7 +277,7 @@ D3
 ~
 0 0 8068
 P
-arena
+kill_shift
 S
 #8061
 The Arena~
@@ -300,7 +304,7 @@ D3
 ~
 0 0 8072
 P
-arena
+kill_shift
 S
 #8062
 The Arena~
@@ -327,7 +331,7 @@ D3
 ~
 0 0 8062
 P
-arena
+kill_shift
 S
 #8063
 The Arena~
@@ -354,7 +358,7 @@ D3
 ~
 0 0 8070
 P
-arena
+kill_shift
 S
 #8064
 The Arena~
@@ -381,7 +385,7 @@ D3
 ~
 0 0 8066
 P
-arena
+kill_shift
 S
 #8065
 The Arena~
@@ -408,7 +412,7 @@ D3
 ~
 0 0 8064
 P
-arena
+kill_shift
 S
 #8066
 The Arena~
@@ -435,7 +439,7 @@ D3
 ~
 0 0 8067
 P
-arena
+kill_shift
 S
 #8067
 The Arena~
@@ -462,7 +466,7 @@ D3
 ~
 0 0 8074
 P
-arena
+kill_shift
 S
 #8068
 The Arena~
@@ -489,7 +493,7 @@ D3
 ~
 0 0 8068
 P
-arena
+kill_shift
 S
 #8069
 The Arena~
@@ -516,7 +520,7 @@ D3
 ~
 0 0 8069
 P
-arena
+kill_shift
 S
 #8070
 The Arena~
@@ -543,7 +547,7 @@ D3
 ~
 0 0 8070
 P
-arena
+kill_shift
 S
 #8071
 The Arena~
@@ -570,7 +574,7 @@ D3
 ~
 0 0 8052
 P
-arena
+kill_shift
 S
 #8072
 The Arena~
@@ -597,7 +601,7 @@ D3
 ~
 0 0 8055
 P
-arena
+kill_shift
 S
 #8073
 The Arena~
@@ -624,7 +628,7 @@ D3
 ~
 0 0 8067
 P
-arena
+kill_shift
 S
 #8074
 The Arena~
@@ -651,7 +655,7 @@ D3
 ~
 0 0 8068
 P
-arena
+kill_shift
 S
 #MOBILES
 #OBJECTS
