@@ -8,9 +8,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/08/10 10:02:08 $
-*  $Revision: 1.58 $
+*  $Author: dwb $
+*  $Date: 2002/09/06 02:38:09 $
+*  $Revision: 1.59 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -349,6 +349,7 @@ void ComputeExp(char_data* mob);
 extern const int PLAYER_VERSION;
 
 void weight_change_object(obj_data *obj, int weight);
+void contweight_change_object(obj_data *obj, int weight);
 
 /* generate index table for object or monster file */
 template <class T>

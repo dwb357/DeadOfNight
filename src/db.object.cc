@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/09/18 20:23:06 $
-*  $Revision: 1.67 $
+*  $Date: 2002/09/19 04:20:56 $
+*  $Revision: 1.68 $
 */
 
 #include "system.h"
@@ -768,6 +768,33 @@ void weight_change_object(obj_data *obj, int weight)
 	if(IS_CARRYING_W(tmp_ch) < 0)
 	{
 	    print_log("Bad weight change on character %s.", 
+		       GET_REAL_NAME(tmp_ch));
+	    IS_CARRYING_W(tmp_ch) = 0;
+	}
+    }
+}
+
+void contweight_change_object(obj_data *obj, int weight) 
+{
+    obj_data *tmp_obj;
+    char_data *tmp_ch;
+
+    obj->cont_weight += weight;
+    if(obj->cont_weight < 0)
+    {
+	obj->cont_weight = 0;
+        print_log("Bad cont_weight change on an object %s #%d #o%d",
+		  obj->GetName(), ObjVnum(obj), obj->GlobalIdent());
+    }
+
+    if(NULL != (tmp_obj = FindObject(obj->in_obj)))
+	contweight_change_object(tmp_obj, weight);
+    else if(NULL != (tmp_ch = FindChar(obj->carried_by)))
+    {
+        IS_CARRYING_W(tmp_ch) += weight;
+	if(IS_CARRYING_W(tmp_ch) < 0)
+	{
+	    print_log("Bad contweight change on character %s.", 
 		       GET_REAL_NAME(tmp_ch));
 	    IS_CARRYING_W(tmp_ch) = 0;
 	}
