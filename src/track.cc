@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/11/05 01:33:47 $						  *
-*  $Revision: 1.7 $							  *
+*  $Date: 1998/12/15 22:13:46 $						  *
+*  $Revision: 1.8 $							  *
  */
 
 #include "config.h"
@@ -230,7 +230,7 @@ track_path* path_build(int in_room, build_path_func predicate,
     room_direction_data*exitp;
     track_path*		path = 0;
 
-    vector<int, ptrfree>	queue;
+    list<int, ptrfree>	queue;
     map<int, bp_elem, less<int>, ptrfree>	visited;
     map<int, bp_elem, less<int>, ptrfree>	it;
     bp_elem			elem;
@@ -247,8 +247,8 @@ track_path* path_build(int in_room, build_path_func predicate,
 
     while(!path && !queue.empty())
     {
-	int room_nr = queue.back();
-	queue.pop_back();
+	int room_nr = queue.front();
+	queue.erase(queue.begin());
 
 	herep = real_roomp(room_nr);
 
@@ -344,24 +344,12 @@ void do_path(char_data* ch, char* arg, int cmd)
 	return;
     }
 
-    if(name[0] == '.')
+    if(!(path = path_to_name(ch->in_room, name,
+			     GET_TRUST(ch) * 5000,
+			     HUNT_GLOBAL | HUNT_THRU_DOORS)))
     {
-	
-	if(!(path = path_to_name(ch->in_room, name + 1,
-				 10000, HUNT_GLOBAL | HUNT_THRU_DOORS)))
-	{
-	    send_to_char("can't find 'em\n\r", ch);
-	    return;
-	}
-    }
-    else
-    {
-	if(!(path = path_to_name(ch->in_room, name,
-				 10000, HUNT_THRU_DOORS)))
-	{
-	    send_to_char("can't find 'em\n\r", ch);
-	    return;
-	}
+	send_to_char("can't find 'em\n\r", ch);
+	return;
     }
     
     dir = directs;
