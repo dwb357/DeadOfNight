@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.73 $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.74 $
 */
 
 #include "config.h"
@@ -72,14 +72,6 @@ int mana_gain(struct char_data *ch) {
             gain *= 2;
     }
 
-    /* poison is killer to regen */
-    if (IS_AFFECTED(ch,AFF_POISON))
-        gain /= 8;
-
-    /* if PC is either hungry, thirsty, or IT, shorten regen */
-    if(IsStarved(ch) || IsParched(ch) || IS_SET(ch->mob_act, ACT_IT))
-        gain /= 4;
-
     /* hospitals are kewl to regen in */
     if((rp = real_roomp(ch->in_room)) && IS_SET(rp->room_flags, HOSPITAL))
         gain *= 4;
@@ -96,9 +88,20 @@ int mana_gain(struct char_data *ch) {
     if (time_info.month == 15)
         gain *= 2;
 
+    /* poison is killer to regen */
+    if (IS_AFFECTED(ch,AFF_POISON))
+        gain /= 8;
+
+    /* if PC is either hungry, thirsty, or IT, shorten regen */
+    if(IsStarved(ch) || IsParched(ch) || IS_SET(ch->mob_act, ACT_IT))
+        gain /= 4;
+
+
     gain += CheckMeditating(ch);
 
-    return (gain);
+    gain = max(gain, 1);
+
+    return gain;
 }
 
 
@@ -142,16 +145,9 @@ int hit_gain(struct char_data *ch)
     if (GET_RACE(ch) == RACE_DWARF)
         gain += 3;
 
-    if (IS_AFFECTED(ch,AFF_POISON))
-        gain /= 4;
-
     // cocoon gives a little extra regen
     if( MobVnum( ch ) == MOB_COCOON )
         gain = gain * 3 / 2;
-
-    /* if PC is either hungry, thirsty, or IT, shorten regen */
-    if(IsStarved(ch) || IsParched(ch) || IS_SET(ch->mob_act, ACT_IT))
-        gain /= 4;
 
     if((rp = real_roomp(ch->in_room)) && IS_SET(rp->room_flags, HOSPITAL))
         gain *= 4;
@@ -177,7 +173,15 @@ int hit_gain(struct char_data *ch)
             gain *= 2;
     }
 
-    return (gain);
+    if (IS_AFFECTED(ch,AFF_POISON))
+        gain /= 4;
+
+    /* if PC is either hungry, thirsty, or IT, shorten regen */
+    if(IsStarved(ch) || IsParched(ch) || IS_SET(ch->mob_act, ACT_IT))
+        gain /= 4;
+
+    gain=max(gain,1);
+    return gain;
 }
 
 int move_gain(struct char_data *ch)
@@ -218,12 +222,6 @@ int move_gain(struct char_data *ch)
     if (GET_RACE(ch) == RACE_DWARF)
         gain += 8;
 
-    if (IS_AFFECTED(ch,AFF_POISON))
-        gain /= 4;
-
-    if(IsStarved(ch) || IsParched(ch) || IS_SET(ch->mob_act, ACT_IT))
-        gain /= 4;
-
     if((rp = real_roomp(ch->in_room)) && IS_SET(rp->room_flags, HOSPITAL))
         gain *= 4;
 
@@ -237,12 +235,19 @@ int move_gain(struct char_data *ch)
     if(time_info.month == 15)
         gain = gain * 3 / 2;
 
+    if (IS_AFFECTED(ch,AFF_POISON))
+        gain /= 4;
+
+    if(IsStarved(ch) || IsParched(ch) || IS_SET(ch->mob_act, ACT_IT))
+        gain /= 4;
+
 #if 0
 
     gain += CheckMeditating(ch);
 #endif
 
-    return (gain);
+    gain=max(gain,1);
+    return gain;
 }
 
 void gain_condition(struct char_data *ch,int condition,int value) {
