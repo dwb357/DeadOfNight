@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:14 $
-*  $Revision: 1.41 $
+*  $Date: 1999/12/13 21:56:19 $
+*  $Revision: 1.42 $
  */
 
 #include "config.h"
@@ -446,6 +446,13 @@ void char_to_room(char_data *ch, int room)
     update_regens(ch, updateAll);
 
     StartVampire(ch);
+
+    //moved from rawmove so that camo is lost properly - Smith 
+    if(affected_by_spell(ch, SKILL_CAMOUFLAGE) && !wilderness(ch)) {
+        send_to_char("As you leave the wilds, your camouflage is lost.\n\r",ch);
+        affect_from_char(ch, SKILL_CAMOUFLAGE);
+    }
+
 }
 
 
