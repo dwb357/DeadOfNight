@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/12/10 03:30:44 $
-#  $Revision: 1.94.2.1 $
+#  $Date: 1999/12/10 17:34:32 $
+#  $Revision: 1.95 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -21,7 +21,7 @@ SYM		:= -g
 SYS		:= -Wall -Wno-switch -Wno-unused -fexceptions
 JOBS		:= -pipe
 INCS		:= 
-DEFS		:=
+DEFS		:= -DALLOW_BARD
 LSYS		:=
 DEPS		:=
 
