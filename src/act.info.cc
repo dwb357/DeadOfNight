@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2001/12/24 22:21:54 $
-*  $Revision: 1.161 $
+*  $Date: 2002/01/08 14:59:03 $
+*  $Revision: 1.162 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2173,7 +2173,7 @@ char *numbered_person(char_data *ch,
 
 static void do_where_person(char_data *ch, char_data *person, string_block *sb)
 {
-    if( GET_TRUST( ch ) >= TRUST_LORD && IS_SET(ch->flags, PLR_UID_WHERE))
+    if( IS_SET(ch->flags, PLR_UID_WHERE))
       sb->printf("{#c%-7d} - ", person->Ident());
     sb->printf("%-23s- %s ", PERS(person, ch),
        (person->in_room > -1 ? real_roomp(person->in_room)->name.data() : "Nowhere"));
@@ -2188,7 +2188,7 @@ static void do_where_object(char_data *ch, obj_data *obj, int recurse,
 			    string_block *sb)
 {
   char buf[MAX_STRING_LENGTH];
-  if( GET_TRUST( ch ) >= TRUST_LORD && IS_SET(ch->flags, PLR_UID_WHERE))
+  if( IS_SET(ch->flags, PLR_UID_WHERE))
     sb->printf("{#o%-7d} - ", obj->Ident());
   if (obj->in_room != NOWHERE) { /* object in a room */
       sb->printf("%-30s- %s [%d]",
@@ -2247,7 +2247,7 @@ void do_where(COMMAND_ARGS)
 		if (d->character && (d->connected == CON_PLAYING) && 
 		    (d->character->in_room != NOWHERE)) {
 		    if (d->character->orig) /* If switched */ {
-			if( GET_TRUST( ch ) >= TRUST_LORD && IS_SET(ch->flags, PLR_UID_WHERE))
+			if( IS_SET(ch->flags, PLR_UID_WHERE))
 			  sb.printf("{#c%-7d} - ", d->character->Ident() );
 			sb.printf("%-20s - %s [%ld] In body of %s.\n\r",
 				  GET_REAL_NAME(d->character),
@@ -2256,7 +2256,7 @@ void do_where(COMMAND_ARGS)
 				  GET_IDENT(d->character));
 		    }
 		    else if (GET_TRUST(ch) >= d->character->invis_level) {
-			if( GET_TRUST(ch) >= TRUST_LORD && IS_SET(ch->flags, PLR_UID_WHERE))
+			if( IS_SET(ch->flags, PLR_UID_WHERE))
 			  sb.printf("{#c%-7d} - ", d->character->Ident() );
 			sb.printf("%-20s - %s [%ld]\n\r",
 				  GET_REAL_NAME(d->character),
