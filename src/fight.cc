@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/10 23:29:08 $
-*  $Revision: 1.211.4.3 $
+*  $Date: 1999/12/11 20:12:15 $
+*  $Revision: 1.212 $
 */
 
 #include "config.h"
@@ -2182,18 +2182,22 @@ void death_cries(char_data* ch, char_data* victim)
     const char* vict;
     char victbuf[256];
     descriptor_data* i;
-    
+    const char* message;
+
     static char* death_messages[] = 
     {
-	"### %s was just killed by %s in cold blood.\n\r",
-	"### %s was just killed by %s mercilessly.\n\r",
-	"### %s was just killed by %s mercilessly in cold blood.\n\r",
-	"### %s was just massacred to death by %s.\n\r",
-	"### %s just became vitality impaired.\n\r"
+	ACT_RED "### $N was just killed by $n in cold blood." ACT_NORMAL,
+	ACT_RED "### $N was just killed by $n mercilessly." ACT_NORMAL,
+	ACT_RED "### $N was just killed by $n mercilessly in cold blood." ACT_NORMAL,
+	ACT_RED "### $n just massacred $N." ACT_NORMAL,
+	ACT_RED "### $N was just massacred to death by $n." ACT_NORMAL,
+	ACT_RED "### $N just became vitality impaired." ACT_NORMAL
 	};
     
     player_kill(victim, ch);
-	
+    REMOVE_BIT(victim->flags, PLR_PKILLER);
+    REMOVE_BIT(victim->flags, PLR_THIEF);
+	    
     if(ch != victim && IS_PC(ch))
     {
 	pkill = " -- <Player kill>";
@@ -2213,9 +2217,6 @@ void death_cries(char_data* ch, char_data* victim)
 	name = GET_NAME(ch);
     }
       
-    REMOVE_BIT(victim->flags, PLR_PKILLER);
-    REMOVE_BIT(victim->flags, PLR_THIEF);
-	    
     if(IS_NPC(victim))
     {
 	snprintf(victbuf, sizeof(victbuf), "%s (%s)",
@@ -2226,29 +2227,17 @@ void death_cries(char_data* ch, char_data* victim)
     else
 	vict = GET_NAME(victim);
       
-    print_log("%s killed by %s at %s%s", vict, name, where, pkill);
+    print_log("%s killed by %s at %s(%d)%s",
+	      vict, name, where, victim->in_room, pkill);
 
     if(ch == victim)
-	snprintf(buf, sizeof(buf), "### %s passed away in their sleep", vict);
+	message = ACT_RED "### $N passed away in their sleep" ACT_NORMAL;
     else
-	snprintf(buf, sizeof(buf), death_messages[number(0, sizeof(death_messages) /
-					   sizeof(*death_messages) - 1)],
-		vict, name);
+	message = death_messages[number(0, sizeof(death_messages) /
+					   sizeof(*death_messages) - 1)];
 
-    EACH_DESCRIPTOR(i)
-    {
-	if(i->character != ch && i->character != victim &&
-	    i->connected == CON_PLAYING &&
-	    !IS_SET(i->character->channels, COM_SHOUT) &&
-	    !check_soundproof(i->character)) {
-	    if(CheckColor(i->character))
-		send_to_char(ANSI_RED, i->character);
-	    send_to_char(buf, i->character);
-	    if(CheckColor(i->character))
-		send_to_char(ANSI_NORMAL, i->character);
-	}
-    }
-    END;
+    act(message,
+	FALSE, ch, NULL, victim, TO_WORLD | ACT_TO_VICT | ACT_TO_CHAR);
 }
 
 int damage(char_data *ch, char_data *victim,
