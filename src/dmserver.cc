@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/06/12 08:32:11 $
-*  $Revision: 1.2 $
+*  $Date: 2002/06/14 21:46:17 $
+*  $Revision: 1.3 $
 */
 
 #include "system.h"
@@ -566,6 +566,7 @@ void game_loop(int s) {
 
         tr_end(busy_times + 5);
 
+        ring_log(0, "purge_deleted\n");
         // kill everything in the delete list
         purge_deleted();
 
