@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/10 05:36:42 $
-*  $Revision: 1.101 $
+*  $Date: 1998/01/27 07:12:54 $
+*  $Revision: 1.102 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2254,11 +2254,11 @@ void do_herolist(struct char_data *ch, char *argument, int cmd)
     {
       days_off=(time(0) - info->logon) / (60*60*24);
 
-      immherolist->printf("%2i  [%3i days] %2i %5.1f mil  %s the %s %s\n\r",
+      immherolist->printf("%2i [%2i days] %3i %5.1f mil  %s the %s %s\n\r",
 			   i, days_off, info->level, info->exp / 1000000.,
 			   ss_data(info->name),info->race,info->titles);
 
-      herolist->printf("%2i  %2i %5.1f mil  %s the %s %s\n\r",
+      herolist->printf("%2i %3i %5.1f mil  %s the %s %s\n\r",
 	      i, info->level, info->exp / 1000000.,
 	      ss_data(info->name),
 	      info->race,info->titles);
