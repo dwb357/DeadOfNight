@@ -5,8 +5,8 @@
  * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 10:46:06 $
-*  $Revision: 1.58 $
+*  $Date: 2002/10/26 02:02:24 $
+*  $Revision: 1.59 $
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -668,6 +668,12 @@
 #define GREETING	  "greeting"	  /* connection banner		*/
 #define	SONG_FILE	  "songs"	  /* bardic songs and lyrics    */
 #define CLAN_FILE	  "clan"	  /* clan definitions		*/
+
+#define XML_PUBID	"-//dead.greenwing.com//Area File 1.0//EN"
+#define XML_SYSID	"DeadOfNight.dtd"
+
+#define GUILD_PUBID	"-//dead.greenwing.com//Guild List 1.0//EN"
+#define GUILD_SYSID	"guildlist.dtd"
 
 #define WEAPON_SMITE	0
 #define WEAPON_STAB	1

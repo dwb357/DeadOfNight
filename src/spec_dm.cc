@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:05:40 $
+*  $Revision: 1.21 $
  */
 
 #include "system.h"
@@ -409,7 +409,6 @@ static int dm_scale_buy(char_data* ch, dm_info* info,
 static void dm_setup_items(dm_info* info) {
     int			rnum, afc;
     index_data*	obj;
-    obj_affected_type* aff;
     obj_data*	o;
 
     if(info->obj_count)
@@ -437,11 +436,13 @@ static void dm_setup_items(dm_info* info) {
                 break;
             }
         } else {
-            for(aff = o->affected, afc = 0 ; afc < MAX_OBJ_AFFECT ;
-                    afc++, aff++) {
+            for(afc = 0 ; afc < o->affected.size() ; afc++)
+	    {
+		obj_affected_type* aff = &o->affected[afc];
+
                 if((aff->location == info->affect) &&
-                        (aff->modifier >= info->min_affect) &&
-                        dm_add_item(info, rnum, aff->modifier))
+		   (aff->modifier >= info->min_affect) &&
+		   dm_add_item(info, rnum, aff->modifier))
                     return;
             }
         }

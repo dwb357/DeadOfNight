@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:07:18 $
+*  $Revision: 1.82 $
 */
 #include "system.h"
 
@@ -33,8 +33,6 @@
 #include "spell_util.h"
 #include "occur.h"
 #include "vnum.h"
-#include "CTaggedFile.h"
-#include "CTaggedFactory.h"
 #include <fstream>
 #include "util_mem.h"
 #include "CBitMap.h"
@@ -43,6 +41,13 @@
 #include "cmdtab.h"
 #include "handler.h"
 #include "magicutils.h"
+#include "XMLWriter.h"
+#include "XMLParser.h"
+#include "XMLTranscode.h"
+#include "XMLDump.h"
+#include <xercesc/dom/DOM.hpp>
+#include <xercesc/util/XMLUniDefs.hpp>
+#include <iostream>
 
 /* ********************************************************************
 *  Special procedures for rooms                                       *
@@ -533,53 +538,84 @@ int pawnshop (room_data* rp, char_data *ch,
     return TRUE;
 }
 
+static void DumpNode(const DOMNode* node, int indent = 0)
+{
+    XMLTranscode	name(node->getNodeName());
+    XMLTranscode	value(node->getNodeValue());
 
-void SaveRoomObjects(room_data* rp) {
-    char	buf[256];
-    CBitMap	map(mob_index.size());
+    for(int i = 0 ; i < indent ; ++i)
+	putchar(' ');
 
-    snprintf(buf, sizeof(buf),  "rooms/%ld", rp->number);
+    printf("name='%s' type=%d\n",
+	   name.c_str(), node->getNodeType());
 
-    CTaggedFile	file(buf, ios::out);
-    if(!file.is_open()) {
-        print_log("SaveRoomObjects: %s: %s", buf, strerror(errno));
-        return;
-    }
-
-
-    OBJ_IN_GDLIST(obj, rp->contents)
-    if(!obj->cost || !obj->cost_per_day ||
-            obj->type_flag == ITEM_KEY || obj->type_flag == ITEM_TRASH)
-        extract_obj(obj);
-    else if(!map[obj->item_number]) {
-        map.Set(obj->item_number);
-        obj->WriteObject(file);
-    }
-    END;
+    for(node = node->getFirstChild() ; node ; node = node->getNextSibling())
+	DumpNode(node, indent + 2);
 }
 
-void LoadRoomObjects(room_data* rp) {
+void SaveRoomObjects(room_data* rp) 
+{
+    XMLWriter		writer;
+
+    DOMDocument*	doc;
+    doc = writer.createDocument("object_list", XML_PUBID, XML_SYSID);
+
+    DOMElement*		list;
+    list = doc->getDocumentElement();
+
+    XMLCh		lf[] = { chLF, chNull };
+
+    OBJ_IN_GDLIST(obj, rp->contents)
+	if(!obj->cost ||
+	   !obj->cost_per_day ||
+	   obj->type_flag == ITEM_KEY ||
+	   obj->type_flag == ITEM_TRASH)
+	    extract_obj(obj);
+	else
+	{
+	    list->appendChild(doc->createTextNode(lf));
+	    list->appendChild(obj->buildDOM(doc));
+	}
+    END;
+
+    list->appendChild(doc->createTextNode(lf));
+
     char	buf[256];
-    MTaggedObject*	tag;
+    snprintf(buf, sizeof(buf),  "rooms/%ld.xml", rp->number);
 
-    snprintf(buf, sizeof(buf),  "rooms/%ld", rp->number);
+    if(!writer.write(buf))
+	print_log("%s", writer.GetError().c_str());
+}
 
-    CTaggedFile	file(buf, ios::in, CTaggedFactory::gFactory);
-    if(!file.is_open()) {
-        print_log("LoadRoomObjects: %s: %s", buf, strerror(errno));
-        return;
+void LoadRoomObjects(room_data* rp) 
+{
+    char		buf[256];
+    snprintf(buf, sizeof(buf),  "rooms/%ld.xml", rp->number);
+
+    XMLParser		parser;
+    DOMDocument*	document = parser.parse(buf, "object_list");
+    if(!document)
+    {
+	print_log("%s", parser.GetError().c_str());
+	return;
     }
 
-    while((tag = file.ReadObject()) != NULL) {
-        if(tag->GetClass() != "obj_data")
-            print_log("Room File: Bad object class: %s",
-                      tag->GetClass().c_str());
-        else {
-            obj_data*	obj = (obj_data*) tag->GetBase();
+    XMLDump(document);
 
-            obj_to_world(obj);
-            obj_to_room(obj, rp->number);
-        }
+    DOMElement*		list = document->getDocumentElement();
+    DOMNode*		node;
+    XMLTranscode	objEltName("object");
+
+    for(node = list->getFirstChild() ; node ; node = node->getNextSibling())
+    {
+	if(node->getNodeType() == DOMNode::ELEMENT_NODE &&
+	   0 == XMLString::compareString(node->getNodeName(), objEltName))
+	{
+	    obj_data*	obj = new obj_data((DOMElement*) node);
+	    
+	    obj_to_world(obj);
+	    obj_to_room(obj, rp->number);
+	}
     }
 }
 
@@ -653,6 +689,7 @@ int room_saver(room_data* rp, char_data *ch,
             if(obj->type_flag == ITEM_TRASH || !obj->cost || !obj->cost_per_day) {
                 send_to_room("The trash disappears as it hits the floor.\n\r",
                              rp->number);
+		print_slog("Trash nuked: %s\n", obj->name.c_str());
                 extract_obj(obj);
                 return TRUE;
             }

@@ -783,6 +783,7 @@ public:
                 return;
             }
 
+	    obj->extra_flags |= ITEM_PLAYER_MADE;
             obj->cost_per_day = GET_MAX_LEVEL(ch);
             obj->cost = GET_MAX_LEVEL(ch);
             obj->value[0] = 70 -
@@ -880,6 +881,7 @@ public:
                 return;
             }
 
+	    obj->extra_flags |= ITEM_PLAYER_MADE;
             obj->cost_per_day = GET_MAX_LEVEL(ch) * 100;
             obj->value[0] = GET_STR(ch);
             obj->value[1] = min(GET_STR(ch),

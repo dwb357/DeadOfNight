@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 06:35:40 $
-*  $Revision: 1.20 $
+*  $Date: 2002/11/01 17:13:20 $
+*  $Revision: 1.21 $
  */
 
 #include "system.h"
@@ -22,11 +22,19 @@
 #include <algorithm>
 #include <ctype.h>
 
+#include "XMLTranscode.h"
+
 sstring_t gEmptyString;
 
 sstring_t::sstring_t(FILE* fp)
 {
     fread(fp);
+}
+
+sstring_t::sstring_t(const XMLCh* strX)
+{
+    XMLTranscode	str(strX);
+    assign(str);
 }
 
 void sstring_t::fread(FILE* fp) 

@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/27 13:40:12 $
-*  $Revision: 1.98 $
+*  $Date: 2002/10/28 15:08:59 $
+*  $Revision: 1.99 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -28,7 +28,6 @@ typedef dword	experience_t;
 
 #include "sstring.h"
 #include "values.h"
-#include "MTaggedObject.h"
 
 #include <vector>
 #include <algorithm>
@@ -69,6 +68,8 @@ public:
     int    		good;	/* align > good = attack */
 };
 
+class DOMElement;
+class DOMDocument;
 
 class SpecialProc {
 public:
@@ -261,18 +262,39 @@ public:
         description = src.description;
         return *this;
     }
+
+    extra_descr_data(DOMElement* node);
+    DOMElement*	buildDOM(DOMDocument* document);
 };
 
 class obj_affected_type {
 public:
     short location;		/* Which ability to change (APPLY_XXX) */
     long modifier;		/* How much it changes by              */
+
+    obj_affected_type(short loc, long mod) :
+	location(loc), modifier(mod)
+    {}
+
+    obj_affected_type(void) : location(APPLY_NONE), modifier(0) {}
+
+    obj_affected_type(const obj_affected_type& src)
+	: location(src.location), modifier(src.modifier) {}
+
+    obj_affected_type& operator=(const obj_affected_type& src)
+    {
+	location = src.location;
+	modifier = src.modifier;
+	return *this;
+    }
+
+    obj_affected_type(DOMElement* node);
+    DOMElement*	buildDOM(DOMDocument* document);
 };
 
-class obj_data : public game_data, virtual public MTaggedObject {
+class obj_data : public game_data {
 public:
     obj_data(bool stack = false);
-    obj_data(CTaggedFile* iFile, bool stack = false);
     obj_data(obj_data *obj, bool stack = false);
     virtual ~obj_data(void);
 
@@ -284,10 +306,10 @@ public:
     };
     void affect_modify(byte loc, long mod, long bitv, bool add);
 
-    void		WriteExtra(CTaggedFile& oFile);
-    void		WriteFields(CTaggedFile& oFile);
-    int			SetField(const string& iField, CTaggedFile* iFile);
     void		CopyFields(obj_data* src);
+
+    obj_data(DOMElement* node);
+    DOMElement*	buildDOM(DOMDocument* document);
 
     dword item_number;		/* Where in data-base               */
     dword char_vnum;		/* for ressurection     */
@@ -306,8 +328,7 @@ public:
     FLAGS rest_flags;		// restrictions
 
     int in_room;		/* In what room -1 when conta/carr  */
-    obj_affected_type
-                affected[MAX_OBJ_AFFECT]; /* Which abilities in PC to change  */
+    vector<obj_affected_type>	affected; /* Which abilities in PC to change  */
 
     sstring_t name;		/* Title of object :get etc.        */
     sstring_t description ;	/* When in room                     */
@@ -342,6 +363,29 @@ public:
     word exit_info;		/* Exit info                       */
     dword key;			/* Key's number (-1 for no key)    */
     dword to_room;		/* Where direction leeds (NOWHERE) */
+
+    room_direction_data(void) {}
+
+    room_direction_data(const room_direction_data& src)
+	: general_description(src.general_description),
+	  keyword(src.keyword),
+	  exit_info(src.exit_info),
+	  key(src.key),
+	  to_room(src.to_room)
+    {}
+
+    room_direction_data& operator=(const room_direction_data& src)
+    {
+	general_description = src.general_description;
+	keyword = src.keyword;
+	exit_info = src.exit_info;
+	key = src.key;
+	to_room = src.to_room;
+	return *this;
+    }
+
+    room_direction_data(DOMElement* node);
+    DOMElement*	buildDOM(DOMDocument* document);
 };
 
 class mob_death {
@@ -371,6 +415,9 @@ public:
         return GlobalIdent();
     };
     void affect_modify(byte loc, long mod, long bitv, bool add);
+
+    room_data(DOMElement* node);
+    DOMElement* buildDOM(DOMDocument* doc);
 
     dword number;               /* Rooms number                       */
     word zone;			/* Room zone (for resetting)          */
@@ -440,10 +487,9 @@ class CAliases;
 class Board;
 class track_path;
 
-class char_data : public game_data, virtual public MTaggedObject {
+class char_data : public game_data {
 public:
     char_data(bool stack = false);
-    char_data(CTaggedFile* iFile, bool stack = false);
     char_data(char_data *ch, bool stack = false);
     ~char_data(void);
 
@@ -455,9 +501,9 @@ public:
     };
     void affect_modify(byte loc, long mod, long bitv, bool add);
 
-    void		WriteExtra(CTaggedFile& oFile);
-    void		WriteFields(CTaggedFile& oFile);
-    int			SetField(const string& iField, CTaggedFile* iFile);
+    char_data(DOMElement* node);
+    DOMElement* buildDOM(DOMDocument* doc);
+
     void		CopyFields(char_data* src);
 
     sstring_t	password;

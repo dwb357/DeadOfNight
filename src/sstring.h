@@ -5,8 +5,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 06:35:41 $
-*  $Revision: 1.17 $
+*  $Date: 2002/11/01 17:13:20 $
+*  $Revision: 1.18 $
  */
 
 #include "system.h"
@@ -15,11 +15,14 @@
 #include <list>
 #include <string>
 
+#include <xercesc/util/XMLString.hpp>
+
 class sstring_t : public string
 {
 public:
     sstring_t(void) {}
     sstring_t(const char* src) : string(src) {}
+    sstring_t(const XMLCh* src);
     sstring_t(const sstring_t& src) : string(src) {}
     sstring_t(const string& src) : string(src) {}
     sstring_t(FILE* fp);
