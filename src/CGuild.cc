@@ -25,7 +25,9 @@ CGuild* CGuild::FindGuild(char_data* ch)
 {
     CGuild*	guild;
     
-    for(guild = gGuildList ; !guild->IsMember(ch) ; guild = guild->next)
+    for(guild = gGuildList ; 
+	guild && !guild->IsMember(ch) ; 
+	guild = guild->next)
 	;
     
     return guild;
