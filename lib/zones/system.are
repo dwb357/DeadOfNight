@@ -2405,6 +2405,19 @@ A handcrafted drum has been carelessly discarded.
 2 0 1
 L
 1
+#521
+elmo flea~
+Elmo's flea~
+A dead flea is here.
+~
+~
+8 65 1 0
+0 0 0 0
+1 10000 -1
+E
+flea dead~
+The flea looks like it has had the life sucked out of it.
+~
 #ZONE
 #400
 system objects~
