@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:28 $
-*  $Revision: 1.10 $
+*  $Date: 2002/05/19 12:48:38 $
+*  $Revision: 1.11 $
 */
 
 #include <cstdio>
@@ -72,7 +72,8 @@ do { \
 #define collectable	alloc
 #define uncollectable	alloc
 #define ptrfree		alloc
-#elseif defined(__GNUC__) && (__GNUC_MINOR__ < 1)
+#else
+#if defined(__GNUC__) && (__GNUC_MINOR__ < 1)
 #define collectable	alloc
 #define uncollectable	alloc
 #define ptrfree		alloc
@@ -81,6 +82,7 @@ do { \
 #define collectable	__alloc
 #define uncollectable	__alloc
 #define ptrfree		__alloc
+#endif
 #endif
 
 #endif
