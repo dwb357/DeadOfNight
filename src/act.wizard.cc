@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/31 05:09:49 $
-*  $Revision: 1.149 $
+*  $Date: 1999/01/25 06:00:40 $
+*  $Revision: 1.150 $
 ************************************************************************* */
 
 #include "config.h"
@@ -4218,4 +4218,49 @@ void do_wizlock(char_data *ch, char *argument, int cmd)
 	send_to_char("Usage: wizlock <level>|on|off\n\r", ch);
 }
 
+void do_bolt(char_data *ch, char *argument, int cmd)
+{
+    char	name[MAX_INPUT_LENGTH];
+    char_data*	victim;
 
+    argument = one_argument(argument, name);
+    if(!*name)
+    {
+	send_to_char("Bolt who?\n\r", ch);
+	return;
+    }
+
+    if((victim = get_char_vis_world(ch, name, NULL)) == NULL)
+    {
+	send_to_char("You can't seem to find them.\n\r", ch);
+	return;
+    }
+
+    if(GET_TRUST(victim) > GET_TRUST(ch) ||
+       ((GET_TRUST(victim) == GET_TRUST(ch)) && (number(1, 2) == 1)))
+    {
+	act("They carelessly return your lightning bolt.",
+	    FALSE, ch, NULL, victim, TO_CHAR);
+	act("$n throws a lightning bolt at $N who casually returns it.",
+	    FALSE, ch, NULL, victim, ACT_TO_WORLD | ACT_TO_ZONE);
+	act("$n throws a lightning bolt which you casually return.",
+	    FALSE, ch, NULL, victim, TO_VICT);
+
+	GET_HIT(ch) = 1;
+	GET_MANA(ch) = 1;
+	GET_MOVE(ch) = 1;
+    }
+    else
+    {
+	act("You strike $N down with a lightning bolt.",
+	    FALSE, ch, NULL, victim, TO_CHAR);
+	act("$n strikes $N with a lighning bolt.",
+	    FALSE, ch, NULL, victim, ACT_TO_WORLD | ACT_TO_ZONE);
+	act("$n strikes you down with a lighting bolt.",
+	    FALSE, ch, NULL, victim, TO_VICT);
+
+	GET_HIT(victim) = 1;
+	GET_MANA(victim) = 1;
+	GET_MOVE(victim) = 1;    
+    }
+}

@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/30 08:00:37 $
-*  $Revision: 1.68 $
+*  $Date: 1999/01/02 06:10:20 $
+*  $Revision: 1.69 $
  */
 
 #include "config.h"
@@ -523,6 +523,8 @@ struct command_info cmd_list[] = {
   { "spy", 449, WHILE_RESTING, do_look, 1, 0 },
   { "trail", 450, WHILE_STANDING, do_follow, 1, 0 },
   { "climb", 451, WHILE_STANDING, do_climb, 1, 0 },
+
+  { "bolt", 452, WHILE_RESTING, do_bolt, 0, GCMD_SLAY },
 
   { 0 }
 };
