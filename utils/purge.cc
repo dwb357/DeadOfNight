@@ -44,7 +44,7 @@ int main(int argc, char **argv)
 {
     int opt;
     extern char* optarg;
-    long now;
+    time_t now;
     struct tm* tm;
     
     while((opt = getopt(argc, argv, "l:d:b:s:?")) != EOF)
