@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:10 $
-*  $Revision: 1.37 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -192,6 +192,8 @@ void do_flee(COMMAND_ARGS) {
     }
 
     if (IS_AFFECTED(ch, AFF_PARALYSIS))
+        return;
+    if (GET_POS(ch)<POSITION_SLEEPING)
         return;
 
     if (ch->binded_by) {
