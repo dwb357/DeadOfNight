@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/28 10:50:54 $
-*  $Revision: 1.7 $
+*  $Date: 1998/12/28 21:34:32 $
+*  $Revision: 1.8 $
 */
 #include "config.h"
 
@@ -239,7 +239,6 @@ void do_shapeshift(char_data *ch, char* args, int cmdNo)
 	mob->name = ss_make(buf);
     }
 
-    mob->mob_act = 0;
     SET_BIT(mob->mob_act, ACT_ISNPC | ACT_POLYSELF);
 
     mob->max_hit = ch->max_hit;
