@@ -1,5 +1,9 @@
 			  Dead of Night News
-			 Updated: 12/25/2002
+			 Updated: 1/23/2003
+
+Changes as of 1/23/03
+1)  Fixed long standing (but until recently hidden) bug with -hp
+    equipment and polymorph during death.
 
 Changes as of 12/27/02
 1)  A few races stoped breathing, allowing underwater trips.

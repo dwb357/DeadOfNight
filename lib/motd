@@ -1,4 +1,8 @@
-DEAD OF NIGHT NEWS                               Updated:  10 Dec 2002
+DEAD OF NIGHT NEWS                               Updated:  23 Jan 2003
+
+                    ** Changes 23 Jan 2002 **
+
+  Fixed bug with dieing twice due to polymorph and -hp equipment.
 
                     ** Changes 27 Dec 2002 **
 
@@ -9,14 +13,6 @@ DEAD OF NIGHT NEWS                               Updated:  10 Dec 2002
   The rate of regain of mystical powers has been fiddled with for some.
   Some sea caverns have been discovered just offshore.
   Within lies another.
-
-		    ** Changes 10 Dec 2002 **
-
-  The influence of the wild has crept further into civilization.  Be wary!
-  Bleed has been tweaked slightly.  Critters that ought not to have blood 
-to bleed no longer have blood to bleed.  Critters that have something else 
-flowing through them probably won't have quite the same old effect either.  
-Finally, ingesting badness will probably have a bad effect.
 
 "Nothing's ever new in muds."
         -- Min (4 Mar 95)
