@@ -13,7 +13,7 @@ extern "C"
     int open(const char*, int, int mode = 0666);
 };
 
-#define PLAYER_VERSION	0
+#define PLAYER_VERSION	8
 #define PLAYER_MAGIC	0x1badc0de
 
 typedef struct 
