@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/11 06:58:28 $
-*  $Revision: 1.41 $
+*  $Date: 1998/06/11 07:04:42 $
+*  $Revision: 1.42 $
  ************************************************************************* */
 
 #include "config.h"
@@ -34,6 +34,7 @@
 #include "constants.h"
 #include "vnum.h"
 #include "track.h"
+#include "skills.h"
 
 /* forward declarations */
 int CanFollow(struct char_data* ch, struct char_data* leader);
@@ -433,7 +434,8 @@ void MoveGroup( struct char_data *ch, int dir)
 		    if (was_in == dude->in_room &&
 			GET_POS(dude) >= POSITION_STANDING &&
 			!dude->fighting &&
-			!IS_SET(dude->mob_act, ACT_IMMOBILE))
+			!IS_SET(dude->mob_act, ACT_IMMOBILE) &&
+			!IS_SET(dude->mob_act, ACT_TRAILING))
 		    {
 			hide_test(dude, 0);
 			act("You follow $N.", FALSE, dude, 0, ch, TO_CHAR);
@@ -451,16 +453,42 @@ void MoveGroup( struct char_data *ch, int dir)
 		    }
 		}
 	    END_AITER(iter);
-	}
-	/*
-	 *  now, print out the heaped display message
-	 */
-	for (i=0;i<heap_top;i++) {
-	    if (heap_tot[i] > 1) {
-		DisplayGroupMove(heap_ptr[i], dir, was_in, heap_tot[i]);
-	    } else {
-		DisplayOneMove(heap_ptr[i], dir, was_in);
+
+	    /*
+	     *  now, print out the heaped display message
+	     */
+	    for (i=0;i<heap_top;i++) {
+		if (heap_tot[i] > 1) {
+		    DisplayGroupMove(heap_ptr[i], dir, was_in, heap_tot[i]);
+		} else {
+		    DisplayOneMove(heap_ptr[i], dir, was_in);
+		}
 	    }
+
+	    // drag along the trailers
+	    EACH_FOLLOWER(iter, dude, ch)
+		{
+		    room_data*	rp;
+
+		    if(IS_SET(dude->mob_act, ACT_TRAILING) &&
+		       !dude->fighting &&
+		       !IS_SET(dude->mob_act, ACT_IMMOBILE) &&
+		       (dude->in_room != ch->in_room) &&
+		       (rp = real_roomp(dude->in_room)))
+		    {
+			for(i = 0 ; i < 6 ; ++i)
+			{
+			    room_direction_data* exit = EXIT(rp, i);
+			    if(exit && exit->to_room == was_in)
+			    {
+				send_to_char("You trail your prey.\n\r", dude);
+				MoveGroup(dude, i);
+				break;
+			    }
+			}
+		    }
+		}
+	    END_AITER(iter);
 	}
     }
 }
@@ -1347,7 +1375,8 @@ void do_follow(struct char_data *ch, char *argument, int cmd)
 {
   char name[MAX_STRING_LENGTH];
   struct char_data *leader;
-  
+  bool quiet = false;
+
   only_argument(argument, name);
   
   if (*name) {
@@ -1388,7 +1417,18 @@ void do_follow(struct char_data *ch, char *argument, int cmd)
     if (ch->master)
       stop_follower(ch, false);
       
-    add_follower(ch, leader);
+    if(cmd == 450 && can_do(ch, SKILL_TRAIL, true))
+    {
+	if(number(1, 100) < ch->skills[SKILL_TRAIL].learned)
+	{
+	    quiet = true;
+	    SET_BIT(ch->mob_act, ACT_TRAILING);
+	}
+	else
+	    LearnFromMistake(ch, SKILL_TRAIL, true);
+    }
+
+    add_follower(ch, leader, quiet);
   }
 }
 

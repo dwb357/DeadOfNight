@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/10 00:45:30 $
-*  $Revision: 1.14 $
+*  $Date: 1998/06/18 20:15:28 $
+*  $Revision: 1.15 $
 */
 #include "config.h"
 
@@ -423,7 +423,7 @@ void spell_sugar_plum(byte level, struct char_data* ch, int type,
     act("$N suddenly appears in the room.", FALSE, ch, 0, mob, TO_CHAR);
 
     fix_mob_bits(mob);
-    add_follower(mob, ch);
+    add_follower(mob, ch, false);
 
     SET_BIT(mob->affected_by, AFF_CHARM);
     

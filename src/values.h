@@ -494,7 +494,8 @@
 #define ACT_HUGE      (1<<22)  /* too big to go indoors                   */
 #define ACT_LURKER    (1<<23)  /* not actually in the room		  */
 #define ACT_INTERRUPTIBLE (1<<24)	// concentrating, can't be drug out of room
-#define ACT_IMMOBILE  (1<<25)  /* we don't move for NOBODY */
+#define ACT_IMMOBILE  (1<<25)	/* we don't move for NOBODY */
+#define ACT_TRAILING  (1<<26)	// trailing, not following
 
 /* For players : flags */
 #define PLR_BRIEF     (1<<0)

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:09:11 $
-*  $Revision: 1.37 $
+*  $Date: 1998/06/18 20:15:39 $
+*  $Revision: 1.38 $
  ************************************************************************* */
 
 #include "config.h"
@@ -294,6 +294,7 @@ void stop_follower(struct char_data *ch, bool expire)
 
     ch->master = 0;
     REMOVE_BIT(ch->affected_by, AFF_CHARM | AFF_GROUP);
+    REMOVE_BIT(ch->mob_act, ACT_TRAILING);
 
     OccurToMob(ch, ch->master, occurAbandon, 0, NULL);
 }
@@ -319,7 +320,7 @@ void die_follower(struct char_data *ch)
 
 /* Do NOT call this before having checked if a circle of followers */
 /* will arise. CH will follow leader                               */
-void add_follower(struct char_data *ch, struct char_data *leader)
+void add_follower(struct char_data *ch, struct char_data *leader, bool quiet)
 {
     assert(!ch->master);
 
@@ -334,7 +335,7 @@ void add_follower(struct char_data *ch, struct char_data *leader)
     if(IS_AFFECTED(ch, AFF_GROUP))
 	REMOVE_BIT(ch->affected_by, AFF_GROUP);
 
-    if (!IS_SET(ch->flags, PLR_STEALTH)) 
+    if (!IS_SET(ch->flags, PLR_STEALTH) && !quiet)
     {
 	act("$n starts following you.", TRUE, ch, 0, leader, TO_VICT);
 	act("$n now follows $N.", TRUE, ch, 0, leader, TO_NOTVICT);

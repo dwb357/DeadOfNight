@@ -1198,7 +1198,3 @@ void do_place(struct char_data* ch, char* arg, int cmd)
     if(!succ)
 	LearnFromMistake(ch, SKILL_SLEIGHT, true);
 }
-
-void do_trail(struct char_data* ch, char* arg, int cmd)
-{
-}

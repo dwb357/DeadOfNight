@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/07 00:59:10 $
-*  $Revision: 1.54 $
+*  $Date: 1998/06/16 06:40:47 $
+*  $Revision: 1.55 $
 ************************************************************************* */
 
 #include "config.h"
@@ -858,6 +858,7 @@ const char *action_bits[] =
     "LURKER",
     "INTERRUPTIBLE",
     "IMMOBILE",
+    "TRAILING",
     "\n"
     };
 

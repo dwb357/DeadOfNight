@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/11 06:57:02 $
-*  $Revision: 1.74 $
+*  $Date: 1998/06/18 20:15:34 $
+*  $Revision: 1.75 $
 */
 
 #include "config.h"
@@ -773,7 +773,7 @@ int NudgeNudge(struct char_data* targ, struct char_data *ch,
 	}
 	if (targ->master)
 	    stop_follower(targ, false);
-	add_follower(targ, vict);
+	add_follower(targ, vict, false);
 	sp->extra = NN_FOLLOW;
 	if (!check_soundproof(targ))
 	    do_say (targ, "Good Evenin' Squire!" , 0 );
@@ -3134,7 +3134,7 @@ int wild_undead(struct char_data* targ, struct char_data *ch,
 	    if(targ->master)
 		stop_follower(targ, false);
 
-	    add_follower(targ, boss);
+	    add_follower(targ, boss, false);
 
 	    SET_BIT(targ->mob_act, ACT_GUARDIAN);
 	    SET_BIT(targ->affected_by, AFF_GROUP);

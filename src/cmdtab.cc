@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/06/16 06:40:46 $
-*  $Revision: 1.59 $
+*  $Date: 1998/06/16 23:01:11 $
+*  $Revision: 1.60 $
  */
 
 #include "config.h"
@@ -520,7 +520,7 @@ struct command_info cmd_list[] = {
   { "palm", 447, WHILE_RESTING, do_palm, 1, 0 },
   { "place", 448, WHILE_RESTING, do_place, 1, 0 },
   { "spy", 449, WHILE_RESTING, do_look, 1, 0 },
-  { "trail", 450, WHILE_STANDING, do_trail, 1, 0 },
+  { "trail", 450, WHILE_STANDING, do_follow, 1, 0 },
   { "climb", 451, WHILE_STANDING, do_climb, 1, 0 },
 
   { 0 }

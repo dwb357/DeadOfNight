@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/08 20:10:31 $
-*  $Revision: 1.92 $
+*  $Date: 1998/06/18 20:15:25 $
+*  $Revision: 1.93 $
 ************************************************************************* */
 
 #include "config.h"
@@ -141,7 +141,7 @@ void MakeCharmed(struct char_data* caster, struct char_data* victim,
 	RemHated(victim, caster);
 
     /* make sure they're following */
-    add_follower(victim, caster);
+    add_follower(victim, caster, false);
 
     if(victim->fighting == caster->Ident())
 	stop_fighting(victim);
@@ -2455,7 +2455,7 @@ void spell_animate_dead(byte level, struct char_data *ch, int type,
 
     char_to_room(mob, ch->in_room);
     fix_mob_bits(mob);
-    add_follower(mob, ch);
+    add_follower(mob, ch, false);
 
     sprintf(buf,"%s is here, slowly animating\n\r",OBJ_SHORT(corpse));
     ss_free(mob->long_descr);
@@ -2517,7 +2517,7 @@ void spell_possession(byte level, struct char_data *ch, int type,
 
   char_to_room(mob, ch->in_room);
   fix_mob_bits(mob);
-  add_follower(mob, ch);
+  add_follower(mob, ch, false);
 
   sprintf(buf,"%s is here, grinning evilly\n\r",OBJ_SHORT(corpse));
   ss_free(mob->long_descr);
@@ -2688,7 +2688,7 @@ void spell_golem(byte level, struct char_data *ch, int type,
 
   fix_mob_bits(gol);
   SET_BIT(gol->affected_by, AFF_CHARM);
-  add_follower(gol, ch);
+  add_follower(gol, ch, false);
 }
 
 void spell_charm(byte level, struct char_data *ch, int type,

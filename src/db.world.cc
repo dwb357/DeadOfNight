@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/21 05:48:39 $
-*  $Revision: 1.40 $
+*  $Date: 1998/01/29 06:34:53 $
+*  $Revision: 1.41 $
  */
 
 #include "config.h"
@@ -673,7 +673,7 @@ void reset_zone(int zone, int init)
 		/*
 		   add the charm bit to the dude.
 		   */
-		add_follower(mob, master);
+		add_follower(mob, master, false);
 		SET_BIT(mob->affected_by, AFF_CHARM);
 		SET_BIT(mob->mob_act, cmd->arg3);
 		cmd->succ = 1;

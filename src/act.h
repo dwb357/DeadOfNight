@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/16 21:19:24 $
-*  $Revision: 1.26 $
+*  $Date: 1998/06/16 23:02:06 $
+*  $Revision: 1.27 $
 */
 
 int shifter_form_test(int position);
@@ -261,7 +261,6 @@ ADD_COMMAND(thrust);
 ADD_COMMAND(time);
 ADD_COMMAND(title);
 ADD_COMMAND(track);
-ADD_COMMAND(trail);
 ADD_COMMAND(trans);
 ADD_COMMAND(trip);
 ADD_COMMAND(typo);

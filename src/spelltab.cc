@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/03/14 05:45:55 $
-*  $Revision: 1.36 $
+*  $Date: 1998/06/16 06:40:48 $
+*  $Revision: 1.37 $
  */
 
 #include "config.h"
@@ -600,7 +600,7 @@ struct spell_info spell_list[] =
     { "backstab", 48, 12, WHILE_STANDING, 0, 0,
 	  logic_backstab, pre_backstab,
 	  TAR_SKILL | TAR_CHAR_ROOM | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 5, 0, 0, 0, 0, 0 }},
+	  { 0, 0, 0, 11, 0, 0, 0, 0, 0 }},
     { "pick lock", 49, 5, WHILE_STANDING, 10, 0,
 	  0,0,
 	  TAR_SKILL,
@@ -951,22 +951,22 @@ struct spell_info spell_list[] =
 
     { "climb", SKILL_CLIMB, 24, WHILE_STANDING, 0,
           NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
-          { 0, 0, 0, 1, 0, 0, 0, 0, 0 }},
+          { 0, 0, 0, 3, 0, 0, 0, 0, 0 }},
     { "dirt throw", SKILL_DIRT_THROW, 1, WHILE_STANDING, 0,
           NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
-          { 0, 0, 0, 1, 0, 0, 0, 0, 0 }},
+          { 0, 0, 0, 4, 0, 0, 0, 0, 0 }},
     { "appraise", SKILL_APPRAISE, 12, WHILE_STANDING, 0,
           NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
-          { 0, 0, 0, 1, 0, 0, 0, 0, 0 }},
+          { 0, 0, 0, 6, 0, 0, 0, 0, 0 }},
     { "sleight", SKILL_SLEIGHT, 3, WHILE_STANDING, 0,
           NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
-          { 0, 0, 0, 1, 0, 0, 0, 0, 0 }},
+          { 0, 0, 0, 8, 0, 0, 0, 0, 0 }},
     { "spy", SKILL_SPY, 3, WHILE_STANDING, 0,
           NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
-          { 0, 0, 0, 1, 0, 0, 0, 0, 0 }},
+          { 0, 0, 0, 10, 0, 0, 0, 0, 0 }},
     { "trail", SKILL_TRAIL, 3, WHILE_STANDING, 0,
           NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
-          { 0, 0, 0, 1, 0, 0, 0, 0, 0 }},
+          { 0, 0, 0, 20, 0, 0, 0, 0, 0 }},
 
     { NULL }
 };
