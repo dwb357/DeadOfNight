@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/03/25 00:18:09 $
-*  $Revision: 1.26 $
+*  $Date: 1997/03/28 07:52:29 $
+*  $Revision: 1.27 $
 */
 
 #include "config.h"
@@ -97,6 +97,10 @@ Variable Variables[] =
 	vtFlag,		CHAROFF(flags),		0,	1,	NULL,
 	PLR_NOHASSLE
     },
+    {	"builder",	"player is allowed to use builder port",
+	vtFlag,		CHAROFF(flags),		0,	7,	NULL,
+	PLR_BUILDER
+    },
     {	"stealth",	"don't show others when entering/leaving a room",
 	vtFlag,		CHAROFF(flags),		0,	1,	NULL,
 	PLR_STEALTH
@@ -128,7 +132,6 @@ Variable Variables[] =
 	vtFlag,		CHAROFF(flags),		0,	0,	NULL,
 	PLR_NOTELL
     },
-
     {	"noshout",	"block all outbound channel usage",
 	vtFlag,		CHAROFF(flags),		0,	1,	NULL,
 	PLR_NOSHOUT
