@@ -272,6 +272,14 @@ CGuild* CGuild::FindGuild(int num) {
     return 0;
 }
 
+void CGuild::AddMember(char_data* ch)
+{
+}
+
+void CGuild::RemoveMember(char_data* ch)
+{
+}
+
 bool wilderness(char_data* in) {
     return false;
 }

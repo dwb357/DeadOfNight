@@ -35,6 +35,7 @@
 #include "utility.h"
 #include "spells.h"
 #include "hero.h"
+#include "legend.h"
 #include "track.h"
 #include "util_mem.h"
 #include "utils.h"
@@ -1693,7 +1694,11 @@ char_data* LoadChar(sstring_t name, sstring_t file)
 	ch = OldLoadChar(file, name);
 
     if(ch && !IS_NPC(ch))
+    {
         add_char_to_hero_list(ch);
+        add_char_to_legend_list(ch);
+	CGuild::AddMember(ch);
+    }
 
     return ch;
 }

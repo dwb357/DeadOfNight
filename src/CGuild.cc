@@ -11,7 +11,6 @@
 #include "config.h"
 #include "comm.h"
 #include "CGuild.h"
-#include "CGuildMember.h"
 #include <fstream>
 #include "utils.h"
 #include "utility.h"
@@ -19,6 +18,7 @@
 #include "find.h"
 #include "stdlib.h"
 #include "act.h"
+#include "sblock.h"
 
 #include "util_mem.h"
 #include <vector>
@@ -161,6 +161,27 @@ void CGuild::InitGuilds(void)
     }
 }
 
+bool CGuild::IsClanMaster(char_data* ch)
+{
+    return IS_IMMORTAL(ch) && ch->name == gClanMaster;
+}
+
+void CGuild::AddMember(char_data* ch)
+{
+    CGuild*	guild = FindGuild(ch);
+
+    if(NULL != guild)
+	guild->AddToList(ch);
+}
+
+void CGuild::RemoveMember(char_data* ch)
+{
+    CGuild*	guild = FindGuild(ch);
+
+    if(NULL != guild)
+	guild->RemoveFromList(ch);
+}
+
 void CGuild::Kill(void)
 {
     GuildListIterator i;
@@ -218,13 +239,57 @@ int CGuild::Level(char_data* ch) {
     return 0;
 }
 
-void CGuild::DoList(char_data* ch, const char* argument) {
+void CGuild::AddToList(char_data* ch)
+{
+    assert(abs(ch->guild) == number);
+
+    if(IS_IMMORTAL(ch))
+	return;
+
+    MemberList::iterator it;
+
+    for(it = members.begin() ; it != members.end() ; ++it)
+	if(ch->guild_level >= (*it).level)
+	    break;
+
+    members.insert(it, Member(ch));
+}
+
+void CGuild::RemoveFromList(char_data* ch)
+{
+    assert(abs(ch->guild) == number);
+
+    MemberList::iterator it;
+
+    for(it = members.begin() ; it != members.end() ; ++it)
+	if((*it).name == ch->name)
+	{
+	    members.erase(it);
+	    break;
+	}
+}
+
+void CGuild::DoList(char_data* ch, const char* argument)
+{
     if( ( ch->guild_level < maxlevel ) && !IS_IMMORTAL(ch) ) {
 	send_to_char("Only immortals and guild leaders get to see this information.\n\r", ch);
 	return;
     }
 
-    doClanList(ch);
+    string_block	clanMemberList;
+    MemberList::const_iterator it;
+
+    clanMemberList.center("*** Guild Members ***\n\r",43);
+    clanMemberList.printf("Last Login   Guild Level   Name\n\r");
+    for(it = members.begin() ; it != members.end() ; ++it) 
+    {
+        int days_off=(time(0) - (*it).logon) / (60*60*24);
+ 
+        clanMemberList.printf("[%3i days]     %3i     %s\n\r",
+             days_off, (*it).level, (*it).name.c_str());
+    }
+    clanMemberList.center("*** *** *** *** *** ***",41);
+    clanMemberList.page_string(ch);
 }
 
 void CGuild::DoCommand(COMMAND_ARGS) {
@@ -348,17 +413,42 @@ void CGuild::DoResign(char_data* ch, const char* argument) {
     ch->guild_level = 0;
 }
 
-bool CGuild::IsClanMaster(char_data* ch)
+CGuild::Member::Member(const char_data* ch)
+    : name(ch->name)
 {
-    return IS_IMMORTAL(ch) && ch->name == gClanMaster;
+    level = ch->guild_level;
+    logon = ch->logon;
 }
 
-void do_clan(COMMAND_ARGS) {
-    CGuild*	guild = (IS_IMMORTAL(ch) && !IS_GOD(ch))
-                    ? CGuild::SponsoredBy(ch)
-                    : CGuild::FindGuild(ch);
+CGuild::Member::Member(const Member& info)
+    : name(info.name)
+{
+    level = info.level;
+    logon = info.level;
+}
 
-    if(!guild) {
+CGuild::Member::~Member(void)
+{
+}
+
+CGuild::Member& CGuild::Member::operator=(const CGuild::Member& info)
+{
+    name = info.name;
+    level = info.level;
+    logon = info.logon;
+
+    return *this;
+}
+
+void do_clan(COMMAND_ARGS) 
+{
+    CGuild*	guild = CGuild::FindGuild(ch);
+
+    if(NULL != guild && IS_IMMORTAL(ch) && !IS_GOD(ch))
+	guild = CGuild::SponsoredBy(ch);
+
+    if(!guild) 
+    {
         send_to_char("You'll have to join one first.\n\r", ch);
         return;
     }
@@ -377,3 +467,4 @@ void do_clans(COMMAND_ARGS) {
                  (*it)->Sponsor().c_str());
     }
 }
+

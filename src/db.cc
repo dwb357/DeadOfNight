@@ -48,7 +48,6 @@
 #include "util_mem.h"
 #include "siteban.h"
 #include "CGuild.h"
-#include "CGuildMember.h"
 #include "textfiles.h"
 #include "util_num.h"
 #include "page.h"
@@ -156,8 +155,6 @@ void close_world(void) {
     kill_hero_list();
     log("kill legend list");
     kill_legend_list();
-    log("kill clan member list");
-    kill_clan_member_list();
     log("kill command pointers");
     kill_command_pointers();
     log("kill shops");
