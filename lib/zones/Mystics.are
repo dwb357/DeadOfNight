@@ -186,7 +186,7 @@ a key created from a metal unknown to common man
 #ZONE
 #1
 Mystics~
-30949 10 2
+30999 10 2
 *                      mystics
 D 0     30932     3     1    ; close vault
 D 0     30927     2     2    ; close and lock room_saver outside
