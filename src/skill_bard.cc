@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.64 $
+*  $Date: 2001/12/26 09:55:04 $
+*  $Revision: 1.64.2.1 $
 */
 #include "config.h"
 
@@ -1220,15 +1220,14 @@ class SPELL_CLASS(home) : public SongInfo
     }
 
     void sing(char_data* ch, const char* args) {
-	if(real_roomp(GET_HOME(ch)) == NULL)
-	    GET_HOME(ch) = ROOM_RECALL;
-
 	SongInfo::sing(ch, args);
     }
 
     virtual void spell(byte level, char_data *ch,
 		       int type, char_data *victim,
 		       obj_data *tar_obj) {
+	if(real_roomp(GET_HOME(ch)) == NULL)
+	    GET_HOME(ch) = ROOM_RECALL;
 	int		room = GET_HOME(ch);
 	room_data*	rp = real_roomp(room);
 
