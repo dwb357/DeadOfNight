@@ -194,21 +194,23 @@ void help_data::FindHelpEntry( const char* key,
      */
     if( !entry->key )
       return;
-
+    print_log("Pattern: %s. Compared against keyword: entry->key %s.", key, entry->key );
     while( ( matched < entry->same_len) &&
            ( toupper(key[matched]) == toupper(entry->key[matched]))) {
       /* this is an exact match? */
-      if( key[matched] == 0 ) {
+/*      if( key[matched] == 0 ) {
         exact_match = (help_data*) entry->data;
         match_exact = 1;
-      }
+      }*/
       matched++;
+    }
+    if( key[matched] == 0 && matched == strlen(entry->key)) {
+      exact_match = (help_data*) (entry->data);
     }
 
     /* if its a partial match, put it on the vector */
     if( !key[matched] ) {
       RetrievePartials( partial_matches, entry->next );
-//      partial_matches.push_back( (help_data*)(entry->data) );
     }
 
     ptable = entry->next;
@@ -254,6 +256,20 @@ void do_help(COMMAND_ARGS) {
       continue;
     trusted.push_back(hentry);
   }
+
+  if( trusted.size() <= 0 ) {
+    sprintf(buf,"There is no help available for: %s.\n\r",argument);
+    send_to_char(buf, ch);
+  } else if( trusted.size() == 1 ) {
+    sprintf(buf,"YAY!\n\r");
+    send_to_char(buf,ch);
+  } else if( trusted.size() > 1 && exact_match ) {
+    sprintf(buf,"YAY!\n\r");
+    send_to_char(buf,ch);
+    sprintf(buf,"There are %d other matching help files.\n\r",trusted.size()-1);
+    send_to_char(buf,ch);
+  }
+
   sprintf(buf,"You have sufficient trust to view %d help files.\n",trusted.size());
   send_to_char(buf, ch);
 }
@@ -364,7 +380,8 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
           for ( unsigned int index = 0;
                 string::npos != (index = keyword.find('\n', index));
                 ++index)
-            keyword.replace(index, 1, "\n\r");
+            keyword.replace(index, 1,'\0');
+          keyword += '\0';
           help_entry->addKeyword(keyword);
         }
         break;
