@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/11/20 05:15:12 $
-*  $Revision: 1.5 $
+*  $Date: 1995/11/21 05:08:49 $
+*  $Revision: 1.6 $
 */
 #include "config.h"
 
@@ -423,7 +423,7 @@ void do_camouflage(struct char_data *ch, char *argument, int cmd)
   hmod *=CAMO_NOISE_PENALTY;
   gmod *=CAMO_GLOW_PENALTY;
 
-  act("$n suddenly disappears into the wilderness in an attempt to camouflage themselves.",TRUE,ch,0,0,TO_ROOM);
+  act("$n suddenly disappears into the wilderness in an attempt to camouflage $mself.",TRUE,ch,0,0,TO_ROOM);
   send_to_char("You step off the beaten path and attempt to camouflage yourself...",ch);
   charge_mana(ch, SKILL_CAMOUFLAGE, TRUE);
   
