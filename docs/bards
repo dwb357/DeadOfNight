@@ -3,6 +3,15 @@
 			    BARD (1/7/99)
 
 
+				 TBD
+1.  Place guildmasters.
+2.  Make sure all instruments are available somewhere OR keep the
+craft instrument at level 2 instead of level 15.  The level 2 song "Off
+We Go To War" requires a drum.
+3.  Instrument usage in combat.
+4.  Song failure has a chance of damaging the instrument.
+
+
 			      STATISTICS
   In order of priority, these are: INT, DEX, WIS, CON, STR.
   Bards have attacks similar to to clerics, ranging from 1 to 3
@@ -38,97 +47,15 @@ players can track you by the sound of your voice.
 
 
 Instrument -- learn the rudimentary knowledge of instrument play.
-Level:  1
+Level:  2
 
 
-Craft Instrument
-Class:   Bard
-Level:  15
-Cost : 30 mana 20 moves
-Syntax:  Craft <Violin|Lute|flute|pipes|Harp>
+Tune -- TBD
+Level 2
+syntax: tune <instrument>
 
-  This allows a bard to create an instrument of their choice if they
-cannot find one anywhere. The instrument must be made in a nature
-area.
-
-
-Harmony -- TBD
-Class   :Bard
-Level   :19
-Cost    :2* normal casting cost
-Syntax  Harmonize <bard>
-
-  The bard joins in harmony with the curently singing bard, this
-increases the effects by 150%. This would also raise the saving rolls
-needed to ignore the song, and for every bard that joins the effects
-are increased. (up to 5 in group or you'd have massive bands of bards
-traveling the country side offing everything up to the necromancer).
-
-  DWB: So if I read this correctly, if one bard does x damage with a
-spell, 2 bards harmonizing will do 2.5x?  Presumably the harmonizing
-bard has to be know the song to be harmonized?  While I like the idea
-behind this song it may very well be postponed at first for technical
-reasons.
-
-
-Acappella
-Class: Bard
-Level: 30
-Syntax: automatic
-Cost:  None
-
-  This lets you use songs that require and instrument even if you 
-don't have one. It would halve the songs effects but this is better
-than not being able to play it at all. 
-
-
-Lore
-Class: Bard
-Level: 15
-Cost : 10 mana
-Syntax: Lore <item>
-
-  Identifies a given item as per the identify scroll.
-
-
-Dance -- TBD
-Level 20
-Class: bard
-Cost: 0
-Duration: automatic
-Syntax: Automatic
-
-  This skill comes from the courtly dancing that the bard learns as he
-Travels and performs in court. The bard is lighter on their feet and can
-dance aside twirling and occasionally get in an extra strike with the hilt
-of their weapon. If they fail they have a chance to fall tripping over their
-own feet.
-
-
-Riddle -- TBD
-Class: Bard
-Level: 12
-Cost: 10
-Duration: short amount of time
-Syntax: riddle <target>
-
-  This asks the mob or player a riddle, and they pause to figure it
-out.  Length of time paused depends on level of bard, target, int, of
-bard and int of target.  The target will stop if attacked.  Using this
-skill will stop the bard from attacking. Undead are immune to this
-skill.  The maximum delay will be 24 pulses (2 combat rounds)
-
-
-Taunt -- TBD
-Class: Bard
-Level: 18
-Cost : 15 mana 5 moves
-Syntax: taunt <target>
-Duration: 1 hour
-
-  Target becomes enraged, and attacks furiously, they lose hnd and ac
-depending on the level of the bard, as the words deprive them of
-reason.
+  After repeated usage and abuse, an instrument will slowly degrade.
+This skill allows the bard to retune an instrument that has gone sour.
 
 
 Juggle -- TBD
@@ -150,29 +77,6 @@ bard goes to a shopkeeper and starts juggling and goes away for the
 afternoon to come back much richer.
 
 
-Return -- TBD
-Level: 25
-Class: Bard
-cost : 5 mana 5 moves
-Syntax: automatic
-
-  The bard after many years of juggling can catch thrown objects and
-return them almost without thought, At higher levels he may even be
-able to reverse the flight of arrows.
-
-
-Read Lips -- TBD
-Class   :Bard
-Level   :15
-Syntax  :automatic skill
-cost    : 15 mana
-
-  After a few performances in loud taverns a bard starts to read lips
-as the noise is usually to loud to discern individual voices. This
-skill works in silence areas and enables the bard to see what other
-chars are saying.
-
-
 Swindle -- TBD
 Class   :Bard
 Cost    :
@@ -190,133 +94,130 @@ DURING the sale they will attack, afterwards they will be much to
 embarassed
 
 
+Craft Instrument
+Class:   Bard
+Level:  15 (2 right now)
+Cost : 30 mana 20 moves
+Syntax:  Craft <Violin|Lute|flute|pipes|Harp>
+
+  This allows a bard to create an instrument of their choice if they
+cannot find one anywhere. The instrument must be made in a nature
+area.
+
+
+Riddle -- TBD
+Class: Bard
+Level: 12
+Cost: 10
+Duration: short amount of time
+Syntax: riddle <target>
+
+  This asks the mob or player a riddle, and they pause to figure it
+out.  Length of time paused depends on level of bard, target, int, of
+bard and int of target.  The target will stop if attacked.  Using this
+skill will stop the bard from attacking. Undead are immune to this
+skill.  The maximum delay will be 24 pulses (2 combat rounds)
+
+
+Lore
+Class: Bard
+Level: 15
+Cost : 10 mana
+Syntax: Lore <item>
+
+  Identifies a given item as per the identify scroll.
+
+
+Read Lips -- TBD
+Class   :Bard
+Level   :15
+Syntax  :automatic skill
+cost    : 15 mana
+
+  After a few performances in loud taverns a bard starts to read lips
+as the noise is usually to loud to discern individual voices. This
+skill works in silence areas and enables the bard to see what other
+chars are saying.
+
+
+Taunt -- TBD
+Class: Bard
+Level: 18
+Cost : 15 mana 5 moves
+Syntax: taunt <target>
+Duration: 1 hour
+
+  Target becomes enraged, and attacks furiously, they lose hnd and ac
+depending on the level of the bard, as the words deprive them of
+reason.
+
+
+Harmony -- TBD
+Class   :Bard
+Level   :19
+Cost    :2* normal casting cost
+Syntax  Harmonize <bard>
+
+  The bard joins in harmony with the curently singing bard, this
+increases the effects by 150%. This would also raise the saving rolls
+needed to ignore the song, and for every bard that joins the effects
+are increased. (up to 5 in group or you'd have massive bands of bards
+traveling the country side offing everything up to the necromancer).
+
+  DWB: So if I read this correctly, if one bard does x damage with a
+spell, 2 bards harmonizing will do 2.5x?  Presumably the harmonizing
+bard has to be know the song to be harmonized?  While I like the idea
+behind this song it may very well be postponed at first for technical
+reasons.
+
+
+Dance -- TBD
+Level 20
+Class: bard
+Cost: 0
+Duration: automatic
+Syntax: Automatic
+
+  This skill comes from the courtly dancing that the bard learns as he
+Travels and performs in court. The bard is lighter on their feet and can
+dance aside twirling and occasionally get in an extra strike with the hilt
+of their weapon. If they fail they have a chance to fall tripping over their
+own feet.
+
+
+Return -- TBD
+Level: 25
+Class: Bard
+cost : 5 mana 5 moves
+Syntax: automatic
+
+  The bard after many years of juggling can catch thrown objects and
+return them almost without thought, At higher levels he may even be
+able to reverse the flight of arrows.
+
+
+Acappella
+Class: Bard
+Level: 30
+Syntax: automatic
+Cost:  None
+
+  This lets you use songs that require and instrument even if you 
+don't have one. It would halve the songs effects but this is better
+than not being able to play it at all. 
+
+
+
 
 
 
                               SONGS
 Kill the wabbit
-level 3
+level 1
 Syntax :sing wabbit
 cost :
 
   LevelD3 to all mobs in the area.
-
-
-Sugar Plum
-Cost: 10
-level: 10
-Syntax: sing sugar
-
-  Song will call a small sprite to your side that will provide light
-for you.
-
-
-Lumber Jack
-Level: 11
-cost : 20
-Syntax: sing lumber
-Duration: abort ends it
-
-  effects targets by:  clumsy (drops dex a proportional
-amount to the bards level) and -1 speed
-  effects last 1 hours for every 5 levels of the singer
-
-
-Hi Ho
-Cost:
-Level 23
-Duration: Interupptible or abort
-
-  A Refresh spell to be sung over and over until they are refreshed.
-
-             
-Enter Sandman
-Level: 5
-Cost : 15
-Syntax: sing enter
-
-    As area affect sleep spell.
-
-
-Brain Damage
-Cost: 30 mana
-Level: 35
-sing brain
-
-  This song destroys the mind of any mob or player not grouped with
-the bard  it drops int in a proportion to the singers level for 2
-hours initial attack only.
-  damage amount leveld15
-
-
-Erik the Awful
-Level 8
-Cost: Bard pays 10  mana, group members each pay 10 moves
-duration: end of combat
-Syntax: sing erik
-
-  Group members go berserk uses mana costs for songster and movement
-cost for the group members. Bard does not berserk.
-
-
-Judas
-Level 14
-Cost: 10/ 10 per repeat
-Syntax sing Judas
-Duration: level hours
-
-   All not grouped with the bard become enthralled by the music and
-attack anyone not grouped with the bard, should the bard cease singing
-they will turn on him in 2 rounds.
-
-
-Drink with Me
-Level 29
-Syntax: sing drink
-cost : 40 mana
-
-   As hero's feast, also makes you drunk :P
-
-
-Bring him Home
-Cost : 35 mana
-level: 40
-Syntax :sing bring
-
-  group recall
-
-
-Masquerade
-Level 7
-Cost: 15 mana
-Duration: level hours
-Syntax: sing masque
-
-  As a disguise all mobs except undead will simply ignore the bard
-spell only works if bard is neutral.
-
-
-Angel of music
-cost: Level mana (mana equal to their level)/ 
-               1 for every 2 levels (level 10 would be 5, 100 50) per round
-level: 13
-Duration: abort
-Syntax: sing angel
-
-  Heals everyone in the room, hp amount regenerated would be equal to
-level of bard. At the last line, unless aborted, the song is resung
-and the bard heals again for the same amount of hp as the first
-time. It continues on until max hp is reached or the song is aborted.
-
-
-Keep Him Talking
-level 21
-cost:
-Duration: 2 hours
-Syntax : sing keep
-
-  Silence spell, all not grouped with the bard must save for the spell
-or cannot cast spells or talk for 2 hours.
 
 
 Off we go to war
@@ -344,34 +245,6 @@ Syntax: Sing off
                     (sung to the tune the ants go marching in)
 
 
-Gift of the bard -- TBD
-cost: 15 mana
-Syntax: sing gift
-Level 16
-Duration: until dispelled
-
-  As bless
-
-        flags: 16
-                2
-                1
-
-        words: gift of the bard
-                who art thou at the castle gate?
-                i am the bard
-                why dost thou come here?
-                to bring tales of wonder
-                to listen
-                to learn
-                what dost thou carry?
-                no weapon but wit
-                no treasures but my knowledge
-                and what is thy gift to thee?
-                to bless thee
-                to wish thee well
-
-
-
 Wail of the Banshee -- TBD
 Level: 4
 Cost : 15
@@ -388,6 +261,34 @@ Syntax: Sing wail
                 that definitely is a banshees hail
                  it'll  rip your soul out, eat your heart..
                 be afraid... run, hide.. if you are smart
+
+
+Enter Sandman
+Level: 5
+Cost : 15
+Syntax: sing enter
+
+    As area affect sleep spell.
+
+
+Masquerade
+Level 7
+Cost: 15 mana
+Duration: level hours
+Syntax: sing masque
+
+  As a disguise all mobs except undead will simply ignore the bard
+spell only works if bard is neutral.
+
+
+Erik the Awful
+Level 8
+Cost: Bard pays 10  mana, group members each pay 10 moves
+duration: end of combat
+Syntax: sing erik
+
+  Group members go berserk uses mana costs for songster and movement
+cost for the group members. Bard does not berserk.
 
 
 Song of Life -- TBD
@@ -421,6 +322,96 @@ find that clerics don't get sense life, a spell that's right up the
 heart of their forte, until level 12.
 
 
+Sugar Plum
+Cost: 10
+level: 10
+Syntax: sing sugar
+
+  Song will call a small sprite to your side that will provide light
+for you.
+
+
+Lumber Jack
+Level: 11
+cost : 20
+Syntax: sing lumber
+Duration: abort ends it
+
+  effects targets by:  clumsy (drops dex a proportional
+amount to the bards level) and -1 speed
+  effects last 1 hours for every 5 levels of the singer
+
+
+Angel of music
+cost: Level mana (mana equal to their level)/ 
+               1 for every 2 levels (level 10 would be 5, 100 50) per round
+level: 13
+Duration: abort
+Syntax: sing angel
+
+  Heals everyone in the room, hp amount regenerated would be equal to
+level of bard. At the last line, unless aborted, the song is resung
+and the bard heals again for the same amount of hp as the first
+time. It continues on until max hp is reached or the song is aborted.
+
+
+Judas
+Level 14
+Cost: 10/ 10 per repeat
+Syntax sing Judas
+Duration: level hours
+
+   All not grouped with the bard become enthralled by the music and
+attack anyone not grouped with the bard, should the bard cease singing
+they will turn on him in 2 rounds.
+
+
+Gift of the bard -- TBD
+cost: 15 mana
+Syntax: sing gift
+Level 16
+Duration: until dispelled
+
+  As bless
+
+        flags: 16
+                2
+                1
+
+        words: gift of the bard
+                who art thou at the castle gate?
+                i am the bard
+                why dost thou come here?
+                to bring tales of wonder
+                to listen
+                to learn
+                what dost thou carry?
+                no weapon but wit
+                no treasures but my knowledge
+                and what is thy gift to thee?
+                to bless thee
+                to wish thee well
+
+
+
+Keep Him Talking
+level 21
+cost:
+Duration: 2 hours
+Syntax : sing keep
+
+  Silence spell, all not grouped with the bard must save for the spell
+or cannot cast spells or talk for 2 hours.
+
+
+Hi Ho
+Cost:
+Level 23
+Duration: Interupptible or abort
+
+  A Refresh spell to be sung over and over until they are refreshed.
+
+             
 Dancing Song -- TBD
 Class : Bard
 level : 27
@@ -450,4 +441,32 @@ others similarly affected will continue to dance and lose moves.
             Why all at once my heart took flight
             I only know when he began to dance with me
             I could have danced, danced, danced
-            All night.
+            All night.Drink with Me
+
+
+Level 29
+Syntax: sing drink
+cost : 40 mana
+
+   As hero's feast, also makes you drunk :P
+
+
+Brain Damage
+Cost: 30 mana
+Level: 35
+sing brain
+
+  This song destroys the mind of any mob or player not grouped with
+the bard  it drops int in a proportion to the singers level for 2
+hours initial attack only.
+  damage amount leveld15
+
+
+Bring him Home
+Cost : 35 mana
+level: 40
+Syntax :sing bring
+
+  group recall
+
+
