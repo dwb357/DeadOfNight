@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/06/07 22:01:48 $
-*  $Revision: 1.189.2.4 $
+*  $Date: 2002/06/12 08:32:10 $
+*  $Revision: 1.190 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1609,7 +1609,11 @@ void do_stat(COMMAND_ARGS) {
                         sb.printf("    Affects: %s By %s\n\r", buf2, buf3);
                     }
                     break;
-
+                case APPLY_SKILL: {
+                        sb.printf("    Affects: %s no. %d By %d\n\r", buf2, (at->modifier>>16) & 0xffff, at->modifier & 0xffff );
+                    }
+                    break;
+                    
                 default:
                     sb.printf("    Affects: %s By %ld\n\r", buf2,
                               at->modifier);
