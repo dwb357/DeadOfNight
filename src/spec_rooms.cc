@@ -1,8 +1,8 @@
 /*
 *
-*  $Author: dwb $
-*  $Date: 1998/06/20 02:23:47 $
-*  $Revision: 1.43 $
+*  $Author: dwbx $
+*  $Date: 1998/06/23 02:29:52 $
+*  $Revision: 1.44 $
 */
 #include "config.h"
 
@@ -35,6 +35,8 @@
 #include "util_mem.h"
 #include "CBitMap.h"
 #include "constants.h"
+#include "spec.h"
+#include "cmdtab.h"
 
 /* ********************************************************************
 *  Special procedures for rooms                                       *
@@ -681,12 +683,12 @@ int room_saver(struct room_data* rp, struct char_data *ch,
 class reclose_event_t : public event_t
 {
 public:
-    reclose_event_t(dword room, int dir) 
+    reclose_event_t(dword room, int dir, int delay = 12) 
 	: event_t("recloser: %ld, %d", room, dir)
     {
 	m_room = room;
 	m_dir = dir;
-	queue(next_pulse(12), TRUE);
+	queue(next_pulse(delay), TRUE);
     }
     
     void process(int now) {
@@ -719,19 +721,114 @@ private:
     int		m_dir;
 };
 
-int diablo_gate(struct room_data* rp, struct char_data *ch,
-		OccurType type, int cmd, const void *arg, SpecialProc *sp)
+class password_room : public special_procedure<room_data>
 {
-    if(type == occurHuh && !strcmp((char*) arg, "kneel"))
-    {
-	char			buf[256];
+private:
+    char*	mKeyword;
+    char*	mMessage;
+    char*	mCommand;
+    int		mCmdNo;
+    int		mReclose;
+    int		mTarget;
+    room_data*	mRoom;
+    bool	mExit;
+    bool	mHide;		// hide if invisible arg to act
+
+    static base_special_procedure::option_list	mOptions[];
+    
+public:
+    password_room(room_data* rp, char*& options = "");
+    ~password_room(void) {
+	kill_options(mOptions);
+
+	FREE(mKeyword);
+	FREE(mMessage);
+	FREE(mCommand);
+    }
+
+    virtual bool Huh(room_data* targ, char_data* ch,
+		     int cmd, const void* arg,
+		     SpecialProc* sp) {
+	char buf[256];
+	const char* argument = (const char*) arg;
+
+	// check if this is an arbitrary command
+	if(mCmdNo != -1 || mCommand == NULL)
+	    return false;
+
+	// get the command itself
+	argument = one_argument(argument, buf);
+
+	// see if it's our command
+	if(strcmp(buf, mCommand))
+	    return false;
+
+	// skip space
+	while(isspace(*argument))
+	    argument++;
+
+	// check arguments
+	if(mKeyword && strcmp(argument, mKeyword))
+	    return false;
+
+	// do it!
+	action(ch);
+
+	return true;
+    }
+
+    virtual bool Command(room_data* targ, char_data* ch,
+			 int cmd, const void* arg,
+			 SpecialProc* sp) {
+	const char* argument = (const char*) arg;
+
+	if(mCmdNo == -1 || cmd != mCmdNo)
+	    return false;
+
+	while(isspace(*argument))
+	    argument++;
+
+	if(strcmp(argument, mKeyword))
+	    return false;
+
+	// do it!
+	action(ch);
+
+	return true;
+    }
+
+    void action(char_data* ch) {
+	if(mMessage)
+	{
+	    act(mMessage, FALSE, ch, NULL, NULL, TO_CHAR);
+	    act(mMessage, mHide, ch, NULL, NULL, TO_ROOM);
+	}
+
+	if(!mExit)
+	    teleport(ch);
+	else
+	    open(ch);
+    }
+
+    void teleport(char_data* ch) {
+	room_data*	dest = real_roomp(mTarget);
+	    
+	if(!dest)
+	    error(real_roomp(ch->in_room), "invalid target", mTarget);
+	else
+	{
+	    act("$n fades from sight.", TRUE, ch, NULL, NULL, TO_ROOM);
+	    send_to_char("The world shifts around you.\n\r", ch);
+	    char_from_room(ch);
+	    char_to_room(ch, mTarget);
+	    do_look(ch, "", 0);
+	}
+    }
+
+    void open(char_data* ch) {
 	room_direction_data*	exit;
 
-	send_to_char("You kneel before the statue.\n\r", ch);
-	act("$n kneels before the statue.",
-	    TRUE, ch, 0, 0, TO_ROOM);
-
-	if(((exit = rp->dir_option[DOWN]) != 0) &&
+	if(((exit = mRoom->dir_option[mTarget]) != 0) &&
 	   IS_SET(exit->exit_info, EX_CLOSED))
 	{
 	    room_data*		r = 0;
@@ -739,57 +836,108 @@ int diablo_gate(struct room_data* rp, struct char_data *ch,
 
 	    sprintf(mesg, "The %s opens.\n\r", exit->keyword);
 	    REMOVE_BIT(exit->exit_info, EX_CLOSED);
-	    send_to_room(mesg, rp->number);
+	    send_to_room(mesg, mRoom->number);
 
 	    if((r = real_roomp(exit->to_room)) &&
-	       (exit = r->dir_option[rev_dir[DOWN]]))
+	       (exit = r->dir_option[rev_dir[mTarget]]))
 	    {
 		REMOVE_BIT(exit->exit_info, EX_CLOSED);
 		send_to_room(mesg, r->number);
 	    }
 
-	    new reclose_event_t(rp->number, DOWN);
+	    if(mReclose)
+		new reclose_event_t(mRoom->number, mTarget, mReclose);
 	}
-
-	return TRUE;
     }
 
-    return FALSE;
+protected:
+    void usage(room_data* rp) {
+	print_log("password(%d): usage "
+"\"password [-reclose <time>] [-cmdNo <cmdno] <room>|<dir> <password>\"",
+		  rp->number);
+    }
+
+    void error(room_data* rp, const char* error, const char* mesg) {
+	print_log("password(%d): %s: %s", rp->number, error, mesg);
+    }
+
+    void error(room_data* rp, const char* error, int mesg) {
+	print_log("password(%d): %s: %d", rp->number, error, mesg);
+    }
+};
+
+base_special_procedure::option_list	password_room::mOptions[] = {
+    BSP_OPTION("-reclose", opt_int, password_room::mReclose, 0),
+    BSP_OPTION("-hide", opt_bool, password_room::mHide, false),
+    { NULL }
+};
+	
+password_room::password_room(room_data* rp, char*& options = "") 
+: special_procedure<room_data>(rp) 
+{
+    mKeyword = 0;
+    mMessage = 0;
+    mCommand = 0;
+    mCmdNo = -1;
+    mTarget = -1;
+    mExit = false;
+    mRoom = rp;
+
+    if(!parse_options(options, mOptions))
+	usage(rp);
+
+    char buf[MAX_STRING_LENGTH];
+
+    // get exit or target
+    options = one_argument(options, buf);
+    if(!*buf)
+    {
+	usage(rp);
+	return;
+    }
+    if(isdigit(buf[0]))
+	mTarget = atoi(buf);
+    else if((mTarget = search_block(buf, dirs, false)) < 0)
+    {
+	usage(rp);
+	return;
+    }
+    else
+	mExit = true;
+
+    // get command
+    options = one_argument(options, buf);
+    if(!*buf)
+    {
+	usage(rp);
+	return;
+    }
+    command_info* cmd;
+    if((cmd = lookup_command(buf, 0)) == 0)
+    {
+	mCmdNo = -1;
+	mCommand = str_dup(buf);
+    }
+    else
+    {
+	mCmdNo = cmd->index;
+	mCommand = NULL;
+    }
+
+    // get command args
+    options = get_quoted(options, buf);
+    mKeyword = str_dup(buf);
+
+    // get message
+    while(isspace(*options))
+	options++;
+    mMessage = str_dup(options);
 }
 
-
-int lunar_boat(struct room_data* rp, struct char_data *ch,
+int password(struct room_data* rp, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    char *room, what[MAX_INPUT_LENGTH];
-    switch(type)
-    {
-    case occurInit:
-	room = (char *) arg;
-	while (*room && isspace(*room)) room++;
-	sp->extra = atoi(room);
-	break;
-
-    case occurCommand:
-	room = one_argument((char *)arg, what);
-	
-	if(cmd == 282 &&           // jump
-	   (!strcmp(what, "overboard") || !strcmp(what, "ship")))
-	    if (real_roomp(sp->extra) != NULL) {
-		act("$n jumps over the side of the ship!",
-		    TRUE, ch, 0, 0, TO_ROOM);
-		send_to_char("You dive over the side of the ship!\n\r", ch);
-
-		char_from_room(ch);
-		char_to_room(ch, sp->extra);
-		do_look(ch, "", 15);
-		
-		return TRUE;
-	    }
-	break;
-    }
-
-    return FALSE;
+    return special_glue(rp, ch, type, cmd, arg, sp, (password_room*) 0);
 }
 
 int kill_shift(struct room_data* rp, struct char_data *ch,

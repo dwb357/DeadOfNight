@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/04/07 04:37:42 $
-*  $Revision: 1.15 $
+*  $Date: 1998/04/12 00:27:59 $
+*  $Revision: 1.16 $
 */
 
 #include "config.h"
@@ -47,60 +47,53 @@ int board(obj_data *targ, char_data *ch,
 static vector<Board*> gBoardList;
 typedef vector<Board*>::iterator board_iter;
 
+base_special_procedure::option_list	Board::mOptions[] = {
+    BSP_OPTION("-max", opt_int, Board::mMax, MAX_MSGS),
+    BSP_OPTION("-file", opt_str, Board::mFilename, NULL),
+    BSP_OPTION("-guild", opt_str, Board::mGuildName, NULL),
+    BSP_OPTION("-read", opt_int, Board::mRead, 0),
+    BSP_OPTION("-write", opt_int, Board::mWrite, 0),
+    BSP_OPTION("-remove", opt_int, Board::mRemove, 1),
+    { NULL }
+};
+
 Board::Board(obj_data* obj, char*& options)
     : special_procedure<obj_data>(obj)
 {
     // set up default values
     mCount = 0;
-    mMax = MAX_MSGS;		// default board size
     mMsgs = 0;			// don't allocate yet
     mHead = 0;			// ""
 
-    mFilename = 0;
-   
     mFlags = 0;			// nothing special
-    mGuild = 0;			// default to not-guild board
-
-    mRead = mWrite = 0;		// default permissions
-    mRemove = 1;		// gotta be a god to delete
 
     mWriter = 0;
 
-    char arg[80];
+    if(!parse_options(options, mOptions))
+	usage(obj);
 
-    while(*options)
+    if(mGuildName)
     {
-	options = one_argument(options, arg);
-	if(!strcmp(arg, "-max"))
-	    mMax = strtol(options, &options, 10);
-	else if(!strcmp(arg, "-file"))
-	{
-	    options = one_argument(options, arg);
-	    mFilename = str_dup(arg);
-	}
-	else if(!strcmp(arg, "-guild"))
-	{
-	    options = one_argument(options, arg);
-	    CGuild*	guild = CGuild::FindGuild(arg);
-	    if(!guild)
-		print_log("Board: no such guild: %s", arg);
-	    else
-		mGuild = guild->Number();
-	}
-	else if(!strcmp(arg, "-read"))
-	    mRead = strtol(options, &options, 10);
-	else if(!strcmp(arg, "-write"))
-	    mWrite = strtol(options, &options, 10);
-	else if(!strcmp(arg, "-remove"))
-	    mRemove = strtol(options, &options, 10);
+	CGuild*	guild = CGuild::FindGuild(mGuildName);
+
+	if(!guild)
+	    print_log("board(%d): invalid guild: %s",
+		      ObjVnum(obj), mGuildName);
 	else
-	    print_log("Board: unknown options: %s", arg);
+	    mGuild = guild->Number();
     }
-    
+
     CREATE(mMsgs, char*, mMax);
     CREATE(mHead, char*, mMax);
 
     gBoardList.push_back(this);
+}
+
+void Board::usage(obj_data* obj)
+{
+	print_log(
+"board %d: usage: board [-max=<maxmsg>] [-guild=<guild>] [-read=#] [-write=#] [-remove=#]",
+	    ObjVnum(obj));
 }
 
 Board::~Board(void)
@@ -123,7 +116,7 @@ Board::~Board(void)
     }
 }
 
-bool Board::command(obj_data* obj, char_data* ch,
+bool Board::Command(obj_data* obj, char_data* ch,
 		    int cmd, const void* arg,
 		    SpecialProc* sp)
 {

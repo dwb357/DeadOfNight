@@ -10,8 +10,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/11 04:06:35 $
-*  $Revision: 1.6 $
+*  $Date: 1998/01/02 05:52:30 $
+*  $Revision: 1.7 $
 */
 
 class Board : public special_procedure<obj_data>
@@ -31,8 +31,11 @@ private:
     int mGuild;			// guild this board belongs to, if non-zero
 				// permission levels are based on clan
 				// level instead of trust level
+    char *mGuildName;		// guild name
 
     struct char_data* mWriter;	// person currently scribbling
+
+    static base_special_procedure::option_list	mOptions[];
 
     int mRead, mWrite, mRemove;	// level required to access board
 
@@ -42,9 +45,10 @@ public:
     ~Board(void);
 
     // command interpretation
-    bool command(obj_data* obj, char_data* ch,
+    bool Command(obj_data* obj, char_data* ch,
 		 int cmd, const void* arg,
 		 SpecialProc* sp);
+    void usage(obj_data* obj);
 
     // the 3 commands we actually implement
     bool read(obj_data* obj, char_data* ch, const char* arg, SpecialProc* sp);

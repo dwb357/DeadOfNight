@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/04/20 19:02:50 $
-*  $Revision: 1.41 $
+*  $Date: 1998/06/16 06:36:07 $
+*  $Revision: 1.42 $
 */
 
 #include "config.h"
@@ -53,8 +53,11 @@ extern "C"
 /*
  * auto and default rent rates
  */
-rent_info_t auto_rent_info =  {	0, 50 };
-rent_info_t default_rent_info = { 0, 35 };
+#define DEFAULT_RENT_NORMAL	0
+#define DEFAULT_RENT_LIMITED	35
+
+rent_info_t auto_rent_info =  {	DEFAULT_RENT_NORMAL, 50 };
+rent_info_t default_rent_info = { DEFAULT_RENT_LIMITED, 35 };
 
 static void drop_unrented_obj(struct char_data* ch, struct obj_data* obj);
 
@@ -309,59 +312,35 @@ class player_house : public special_procedure<room_data>
 {
 protected:
     sstring_t*	mOwner;
-    enum house_flags {
-	bRentFree = 1
-    };
-    long	mFlags;
-    rent_info_t	mRate;
+    bool	mNoRent;
+    int		mNormal;
+    int		mLimited;
     long	mRentLimit;
     int		mLimitedLimit;
     int		mLimit;
 
+    static base_special_procedure::option_list	mOptions[];
+    
 public:
     player_house(room_data* rp, char*& options = "")
 	: special_procedure<room_data>(rp)
     {
-	char	arg[80];
+	mOwner = NULL;
 
-	one_argument(rp->name, arg);
-	mOwner = ss_make(arg);
-	mFlags = 0;
-	mRate = default_rent_info;
-	mRentLimit = 1000000;
-	mLimitedLimit = 22;
-	mLimit = MAX_OBJ_SAVE;
-
-	while(*options)
+	if(!parse_options(options, mOptions))
 	{
-	    options = one_argument(options, arg);
-	    if(*arg == '-')
-	    {
-		if(!strcmp(arg, "-norent"))
-		    mFlags |= bRentFree;
-		else if(!strcmp(arg, "-rate"))
-		{
-		    mRate.normal = strtol(options, &options, 10);
-		    mRate.limited = strtol(options + 1, &options, 10);
-		}
-		else if(!strcmp(arg, "-rentcap"))
-		    mRentLimit = strtol(options, &options, 10);
-		else if(!strcmp(arg, "-limitcap"))
-		    mLimitedLimit = strtol(options, &options, 10);
-		else if(!strcmp(arg, "-limit"))
-		    mLimit = strtol(options, &options, 10);
-		else
-		{
-		    print_log("Unknown player_house arg: %s", arg);
-		    break;
-		}
-	    }
-	    else if(*arg)
-	    {
-		if(mOwner)
-		    ss_free(mOwner);
-		mOwner = ss_make(arg);
-	    }
+	    usage(rp);
+	    return;
+	}
+
+	if(*options)
+	    mOwner = ss_make(options);
+	else
+	{
+	    char	arg[80];
+	    
+	    one_argument(rp->name, arg);
+	    mOwner = ss_make(arg);
 	}
     }
 
@@ -371,7 +350,7 @@ public:
 	    ss_free(mOwner);
     }
 
-    virtual bool command(struct room_data *targ, 
+    virtual bool Command(struct room_data *targ, 
 			 struct char_data *ch,
 			 int cmd,
 			 void const *arg,
@@ -405,6 +384,7 @@ public:
 	}
 
 	// figure out how much it'll be
+	rent_info_t	mRate = { mNormal, mLimited };
 	OfferChar(NULL, ch, &cost, targ->number, 0, &mRate);
     
 	if (cost.no_carried > mLimit)
@@ -415,7 +395,7 @@ public:
 	    return TRUE;
 	}
     
-	if(mFlags & bRentFree)
+	if(mNoRent)
 	{
 	    if (cost.lims > mLimitedLimit)
 	    {
@@ -459,6 +439,24 @@ public:
     
 	return TRUE;
     }
+
+protected:
+    void usage(room_data* rp) const {
+	print_log(
+	    "room %d: usage: house [-norent] [-normal=<rate>] [-limited=<rate>] <owner>",
+	    rp->number);
+    }
+};
+
+base_special_procedure::option_list	player_house::mOptions[] = {
+    BSP_OPTION("-norent", opt_bool, player_house::mNoRent, 0),
+    BSP_OPTION("-normal", opt_int, player_house::mNormal, DEFAULT_RENT_NORMAL),
+    BSP_OPTION("-limited", opt_int,
+	       player_house::mLimited, DEFAULT_RENT_LIMITED),
+    BSP_OPTION("-rentcap", opt_int, player_house::mRentLimit, 1000000),
+    BSP_OPTION("-limitcap", opt_int, player_house::mLimitedLimit, 22),
+    BSP_OPTION("-limit", opt_int, player_house::mLimit, MAX_OBJ_SAVE),
+    { NULL }
 };
 
 int House(room_data *targ, char_data *ch,
@@ -473,40 +471,19 @@ int House(room_data *targ, char_data *ch,
 class receptionist_object : public special_procedure<char_data>
 {
 protected:
-    rent_info_t	mRate;
+    int		mNormal;
+    int		mLimited;
     int		mLimit;
     int		mHome;
 
+    static base_special_procedure::option_list	mOptions[];
+    
 public:
     receptionist_object(char_data* rp, char*& options = "")
 	: special_procedure<char_data>(rp)
     {
-	char arg[MAX_INPUT_LENGTH];
-
-	mRate = default_rent_info;
-	mLimit = MAX_OBJ_SAVE;
-	mHome = 0;
-
-	while(*options)
-	{
-	    options = one_argument(options, arg);
-	    if(*arg == '-')
-	    {
-		if(!strcmp(arg, "-normal"))
-		    mRate.normal = strtol(options, &options, 10);
-		else if(!strcmp(arg, "-limited"))
-		    mRate.limited = strtol(options, &options, 10);
-		else if(!strcmp(arg, "-limit"))
-		    mLimit = strtol(options, &options, 10);
-		else if(!strcmp(arg, "-home"))
-		    mHome = strtol(options, &options, 10);
-		else
-		{
-		    print_log("Unknown receptionist arg: %s", arg);
-		    break;
-		}
-	    }
-	}
+	if(!parse_options(options, mOptions))
+	    usage(rp);
     }
 
     ~receptionist_object(void) {
@@ -522,7 +499,7 @@ public:
 	return false;
     }
 
-    virtual bool command(struct char_data *targ, 
+    virtual bool Command(struct char_data *targ, 
 			    struct char_data *ch,
 			    int cmd,
 			    void const *arg,
@@ -568,9 +545,12 @@ public:
 	    }
 
 	    // figure out how much it'll be
+	    {
+	    rent_info_t	mRate = { mNormal, mLimited };
 	    if(OfferChar(targ, ch, &cost, ch->in_room, TRUE, &mRate))
 		return TRUE;
-	    
+	    }
+
 	    everything = GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0);
 
 	    if (cost.total_cost > everything)
@@ -625,8 +605,11 @@ public:
 		return TRUE;
 	    }
 
+	    {
+	    rent_info_t	mRate = { mNormal, mLimited };
 	    if(OfferChar(targ, ch, &cost, ch->in_room, TRUE, &mRate))
 		return TRUE;
+	    }
 
 	    if (cost.no_carried > mLimit)
 	    {
@@ -673,13 +656,33 @@ public:
 	    break;
 
 	case 93:
+	    {
+	    rent_info_t	mRate = { mNormal, mLimited };
 	    OfferChar(targ, ch, &cost, ch->in_room, TRUE, &mRate);
+	    }
 	    act("$N gives $n an offer.", FALSE, ch, 0, targ, TO_ROOM);
 	    break;
 	}
 
 	return TRUE;
     }
+
+protected:
+    void usage(char_data* rp) {
+	print_log(
+"room %d: usage: receptionist [-normal=<rate>] [-limited=<rate>] [-home=<home>]",
+	    MobVnum(rp));
+    }
+};
+
+base_special_procedure::option_list	receptionist_object::mOptions[] = {
+    BSP_OPTION("-normal", opt_int, 
+	       receptionist_object::mNormal, DEFAULT_RENT_NORMAL),
+    BSP_OPTION("-limited", opt_int,
+	       receptionist_object::mLimited, DEFAULT_RENT_LIMITED),
+    BSP_OPTION("-limit", opt_int, receptionist_object::mLimit, MAX_OBJ_SAVE),
+    BSP_OPTION("-home", opt_int, receptionist_object::mHome, 0),
+    { NULL }
 };
 
 int receptionist(struct char_data *targ, struct char_data *ch,

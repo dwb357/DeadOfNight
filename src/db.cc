@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/03 03:16:15 $
-*  $Revision: 1.23 $
+*  $Date: 1998/03/03 23:59:07 $
+*  $Revision: 1.24 $
 ***************************************************************************/
 
 #include "config.h"
@@ -76,6 +76,14 @@ void boot_db(void)
     log("Reading info files:");
     boot_text_files();
 
+    log("Building parse tables.");
+    log("   Commands.");
+    assign_command_pointers();
+    assign_script_cmd_ptrs();
+
+    log("   Spells.");
+    assign_spell_pointers();
+
     log("Booting Mobiles.");
     boot_mobiles(MOB_FILE);
 	
@@ -114,14 +122,6 @@ void boot_db(void)
 
     log("Loading pose messages.");
     boot_pose_messages();
-
-    log("Building parse tables.");
-    log("   Commands.");
-    assign_command_pointers();
-    assign_script_cmd_ptrs();
-
-    log("   Spells.");
-    assign_spell_pointers();
 
     log("Booting site bans.");
     boot_bans();

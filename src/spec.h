@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/21 05:48:40 $
-*  $Revision: 1.35 $
+*  $Date: 1998/06/16 06:21:27 $
+*  $Revision: 1.36 $
 */
 
 /*  structures */
@@ -253,12 +253,10 @@ int womb(struct room_data* targ,  struct char_data* ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int room_saver(struct room_data* targ,  struct char_data* ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int diablo_gate(struct room_data* targ,  struct char_data* ch,
-		OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int lunar_boat(struct room_data* rp, struct char_data *ch,
-	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int kill_shift(struct room_data* rp, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int password(struct room_data* rp, struct char_data *ch,
+	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* for scripts */
 int script_special(game_data *targ, char_data *ch, OccurType type,
@@ -268,17 +266,83 @@ int script_special(game_data *targ, char_data *ch, OccurType type,
 void give_reimb_items(struct char_data* ch, int level);
 void npc_steal(struct char_data *ch,struct char_data *victim);
 
-template <class T> class special_procedure
+class base_special_procedure
+{
+protected:
+    enum option_type
+    {
+	opt_bool,
+	opt_int,
+	opt_str,
+	opt_sstr
+    };
+    struct option_list
+    {
+	char*		mOption;
+	option_type	mType;
+	union
+	{
+	    int		base_special_procedure::*mInt;
+	    bool	base_special_procedure::*mBool;
+	    char*	base_special_procedure::*mStr;
+	    sstring_t*	base_special_procedure::*mSStr;
+	}		mVar;
+	union
+	{
+	    int		mInt;
+	    bool	mBool;
+	    char*	mStr;
+	}		mDef;
+	const char**	mCases;
+    };
+
+#define BSP_OPTION(option, type, variable, default)	\
+{							\
+    option,						\
+    base_special_procedure::type,			\
+    { (int base_special_procedure::*) &variable },	\
+    { (int) default }					\
+}
+
+public:
+    base_special_procedure() {
+	mCount = 1;
+    }
+    virtual ~base_special_procedure() {}
+
+    virtual void ref(void) {
+	mCount++;
+    }
+
+    virtual void deref(void) {
+	if(--mCount <= 0)
+	    delete this;
+    }
+
+protected:
+    bool parse_options(char*& option, option_list* options);
+    void set_defaults(option_list* options);
+    void kill_options(option_list* options);
+    bool parse_option(char* option, option_list* options);
+    bool parse_bool(char* opt, char* arg, option_list* opt);
+    bool parse_int(char* opt, char* arg, option_list* opt);
+    bool parse_str(char* opt, char* arg, option_list* opt);
+    bool parse_sstr(char* opt, char* arg, option_list* opt);
+    option_list* find_option(char* option, option_list* options);
+
+private:
+    int		mCount;
+};
+
+template <class T> class special_procedure : public base_special_procedure
 {
 protected:
     T*		mData;
-    int		mCount;
 
 public:
-    special_procedure(T* data)
+    special_procedure(T* data) : base_special_procedure()
     {
 	mData = data;
-	mCount = 1;
     }
 
     virtual ~special_procedure(void)
@@ -291,37 +355,75 @@ public:
     {
 	switch(type)
 	{
-	case occurCommand:	return command(targ, ch, cmd, arg, sp);
-	case occurEnter:	return enter(targ, ch, cmd, arg, sp);
+#define HANDLER(event)				\
+	case occur##event:	return event(targ, ch, cmd, arg, sp)
+	HANDLER(Command);
+	HANDLER(Create);
+	HANDLER(Delete);
+	HANDLER(Huh);
+	HANDLER(Init);
+	HANDLER(Free);
+	HANDLER(Clone);
+
+	HANDLER(Enter);
+	HANDLER(Left);
+	HANDLER(Dropped);
+	HANDLER(Picked);
+
+	HANDLER(Idle);
+	HANDLER(Combat);
+	HANDLER(Death);
+	HANDLER(Kill);
+	HANDLER(Receive);
+	HANDLER(Pay);
+	HANDLER(Fume);
+	HANDLER(Abandon);
+	HANDLER(Damage);
+
+	HANDLER(Give);
+	HANDLER(Steal);
+	HANDLER(Drop);
+#undef HANDLER
 	}
 
 	return false;
     }
 
-    virtual bool command(T* targ, char_data* ch,
-			 int cmd, const void* arg,
-			 SpecialProc* sp)
-    {
-	return false;
-    }
+#define HANDLER(event)				\
+virtual bool event(T* targ, char_data* ch,	\
+		   int cmd, const void* arg,	\
+		   SpecialProc* sp)		\
+{						\
+    return false;				\
+}
+	HANDLER(Command);
+	HANDLER(Create);
+	HANDLER(Delete);
+	HANDLER(Huh);
+	HANDLER(Init);
+	HANDLER(Free);
+	HANDLER(Clone);
 
-    virtual bool enter(T* targ, char_data* ch,
-		       int cmd, const void* arg,
-		       SpecialProc* sp)
-    {
-	return false;
-    }
+	HANDLER(Enter);
+	HANDLER(Left);
+	HANDLER(Dropped);
+	HANDLER(Picked);
 
-    virtual void ref(void)
-    {
-	mCount++;
-    }
+	HANDLER(Idle);
+	HANDLER(Combat);
+	HANDLER(Death);
+	HANDLER(Kill);
+	HANDLER(Receive);
+	HANDLER(Pay);
+	HANDLER(Fume);
+	HANDLER(Abandon);
+	HANDLER(Damage);
 
-    virtual void deref(void)
-    {
-	if(--mCount <= 0)
-	    delete this;
-    }
+	HANDLER(Give);
+	HANDLER(Steal);
+	HANDLER(Drop);
+#undef HANDLER
+
 };
 
 template <class T, class N>

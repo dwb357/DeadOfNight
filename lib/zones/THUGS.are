@@ -18,7 +18,7 @@ This board is made of the same materials as the walls and floors.
 0 0 0 0
 10000 0 0
 P
-board -guild T.H.U.G.S -remove 6 -read 1 -write 1
+board -guild=T.H.U.G.S -remove=6 -read=1 -write=1
 #30777
 board thugs complaint~
 complaint board~
@@ -29,7 +29,7 @@ This board is made of mahogany.
 0 0 0 0
 10000 0 0
 P
-board -guild T.H.U.G.S -remove 6
+board -guild=T.H.U.G.S -remove=6
 #30778
 scroll identify lunarians greyish~
 a greyish piece of parchment~

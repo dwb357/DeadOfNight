@@ -104,7 +104,7 @@ most patient and helpful chap.
 0 0
 6 6 1
 P
-receptionist -limited 25
+receptionist -limited=25
 S
 
 ~
@@ -208,7 +208,7 @@ The solarian bulletin board dominates this silent room.
 0 0 0 0
 10000 0 0
 P
-board -guild SOLARIAN -remove 6 -read 1 -write 1
+board -guild=SOLARIAN -remove=6 -read=1 -write=1
 #30803
 solarian rulebook volume book~
 rulebook~
@@ -577,7 +577,7 @@ D3
 ~
 57 7600 30806
 P
-House jaymes -norent
+House -norent jaymes
 S
 #30805
 Storage Room~

@@ -203,7 +203,7 @@ She looks very healthy.
 2000 5000
 -1 -1 2
 P
-receptionist -limited 29
+receptionist -limited=29
 P
 citizen
 S

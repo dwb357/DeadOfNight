@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/02 05:52:33 $
-*  $Revision: 1.53 $
+*  $Date: 1998/01/21 05:48:41 $
+*  $Revision: 1.54 $
 **************************************************************************/
 
 #include "config.h"
@@ -186,15 +186,14 @@ room_proc_associations[] =
     MAKE_PROC(Donation, interestCommand),
     MAKE_PROC(House, interestCommand | interestInit | interestFree),
     MAKE_PROC(bank, interestCommand),
-    MAKE_PROC(diablo_gate, interestHuh),
     MAKE_PROC(dump, interestCommand | interestLeft),
+    MAKE_PROC(kill_shift, interestCommand),
+    MAKE_PROC(password, interestInit | interestCommand | interestHuh | interestFree),
     MAKE_PROC(pawnshop, interestCommand),
     MAKE_PROC(pet_shops, interestCommand),
     MAKE_PROC(pray_for_items, interestCommand),
     MAKE_PROC(room_saver, interestDropped | interestPicked | interestDelete | interestCreate),
-    MAKE_PROC(womb, interestCommand | interestHuh | interestEnter | interestCreate | interestLeft),
-    MAKE_PROC(lunar_boat, interestInit | interestCommand),
-    MAKE_PROC(kill_shift, interestCommand)
+    MAKE_PROC(womb, interestCommand | interestHuh | interestEnter | interestCreate | interestLeft)
     };
 const int	room_proc_count = (sizeof(room_proc_associations) /
 				   sizeof(*room_proc_associations));

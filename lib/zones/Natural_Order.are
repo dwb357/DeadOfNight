@@ -187,7 +187,7 @@ Tell the clan leader to write this.
 0 0
 7 7 0
 P
-receptionist -limited 25
+receptionist -limited=25
 #30904
 ewok natural order cleric caster~
 An Ewok cleric~
@@ -215,7 +215,7 @@ A board hangs here on the wall.
 0 0 0 0
 1 1 1
 P
-board -guild 20 -remove 6 -read 1 -write 1
+board -guild=20 -remove=6 -read=1 -write=1
 #ZONE
 #1
 Natural Order~

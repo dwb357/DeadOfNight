@@ -307,7 +307,7 @@ A board labelled Clan Leaders Board is on the wall.
 0 0 0 0
 10000 0 0
 P
-board -guild Sherwood -remove 6 -read 1 -write 1
+board -guild=Sherwood -remove=6 -read=1 -write=1
 #30859
 sherwood silky grey gloves~
 some silky grey gloves~
@@ -369,7 +369,7 @@ A board labelled clan member to clan member is here.
 0 0 0 0
 10000 0 0
 P
-board -guild Sherwood -remove 6 -read 1 -write 1
+board -guild=Sherwood -remove=6 -read=1 -write=1
 #30864
 sherwood atm strongbox~
 a strongbox~
@@ -416,7 +416,7 @@ tree~
 Feel free to add your message, we even take bad jokes here.  :)
 ~
 P
-board -guild Sherwood -remove 6 -read 1 -write 1
+board -guild=Sherwood -remove=6 -read=1 -write=1
 #30867
 sherwood earring~
 a dangling earring~
@@ -472,7 +472,7 @@ D5
 trapdoor~
 63 0 30851
 P
-diablo_gate
+password -reclose=12 -hide down kneel "" $n kneels before the statue.
 S
 #30851
 Below the Statue~

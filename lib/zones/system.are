@@ -861,7 +861,7 @@ Use "Look AT board" to see a listing of the messages. Use "Read
 message, respectively.
 ~
 P
-board -read 8 -write 8 -remove 8
+board -read=8 -write=8 -remove=8
 #401
 board bulletin pc~
 a bulletin board~
@@ -896,7 +896,7 @@ Use "Look AT board" to see a listing of the messages. Use "Read
 a message, respectively.
 ~
 P
-board -write 1
+board -write=1
 #403
 board bulletin wiz~
 a bulletin board~
@@ -913,7 +913,7 @@ Use "Look AT board" to see a listing of the messages. Use "Read
 a message, respectively.
 ~
 P
-board -read 1 -write 1
+board -read=1 -write=1
 #404
 board bulletin mortal~
 a bulletin board~

@@ -81,7 +81,7 @@ incredibly hyperactive.
 1500 160000
 7 7 1
 P
-receptionist -limited 25
+receptionist -limited=25
 S
 
 ~
@@ -157,7 +157,7 @@ board~
 0 0 0 0
 1000 -1 -1
 P
-board -guild lunarians -remove 6 -read 1 -write 1
+board -guild=lunarians -remove=6 -read=1 -write=1
 #30952
 lunarians spicy chicken~
 a piece of spicy chicken~

@@ -84,7 +84,7 @@ D3
 ~
 57 7600 7606
 P
-House jaymes -norent
+House -norent jaymes
 S
 #7605
 Storage Room~
@@ -294,7 +294,7 @@ D5
 trapdoor~
 63 0 7618
 P
-diablo_gate
+password -reclose=12 -hide down kneel "" $n kneels before the statue.
 S
 #7618
 Below the Statue~
@@ -2278,7 +2278,7 @@ most patient and helpful chap.
 0 0
 6 6 1
 P
-receptionist -limited 25
+receptionist -limited=25
 #7605
 zha guard van helsing~
 Van Helsing~
@@ -2534,7 +2534,7 @@ incredibly hyperactive.
 1500 160000
 7 7 1
 P
-receptionist -limited 25
+receptionist -limited=25
 #7627
 solarian talan shopkeeper~
 Talan~
@@ -2666,7 +2666,7 @@ Tell the clan leader to write this.
 0 0
 7 7 0
 P
-receptionist -limited 25
+receptionist -limited=25
 #7661
 black hand thief guard~
 A Thief Guard~
@@ -2740,7 +2740,7 @@ The solarian bulletin board dominates this silent room.
 0 0 0 0
 10000 0 0
 P
-board -guild SOLARIAN -remove 6 -read 1 -write 1
+board -guild=SOLARIAN -remove=6 -read=1 -write=1
 #7603
 solarian rulebook volume book~
 rulebook~
@@ -2955,7 +2955,7 @@ A board labelled Clan Leaders Board is on the wall.
 0 0 0 0
 10000 0 0
 P
-board -guild Sherwood -remove 6 -read 1 -write 1
+board -guild=Sherwood -remove=6 -read=1 -write=1
 #7620
 sherwood silky grey gloves~
 some silky grey gloves~
@@ -3017,7 +3017,7 @@ A board labelled clan member to clan member is here.
 0 0 0 0
 10000 0 0
 P
-board -guild Sherwood -remove 6 -read 1 -write 1
+board -guild=Sherwood -remove=6 -read=1 -write=1
 #7625
 sherwood atm strongbox~
 a strongbox~
@@ -3064,7 +3064,7 @@ tree~
 Feel free to add your message, we even take bad jokes here.  :)
 ~
 P
-board -guild Sherwood -remove 6 -read 1 -write 1
+board -guild=Sherwood -remove=6 -read=1 -write=1
 #7628
 sherwood earring~
 a dangling earring~
@@ -3177,7 +3177,7 @@ A large message board hangs on the wall.
 0 0 0 0
 10000 0 -1
 P
-board -guild Mystic -remove 6 -read 1 -write 1
+board -guild=Mystic -remove=6 -read=1 -write=1
 #7639
 board black hand~
 a bulletin board~
@@ -3188,7 +3188,7 @@ use~
 0 0 0 0
 1 1 0
 P
-board -guild 13 -remove 6 -read 1 -write 1
+board -guild=13 -remove=6 -read=1 -write=1
 #7640
 THUGS clan key~
 a small brass key~
@@ -3208,7 +3208,7 @@ board~
 0 0 0 0
 1000 -1 -1
 P
-board -guild lunarians -remove 6 -read 1 -write 1
+board -guild=lunarians -remove=6 -read=1 -write=1
 #7642
 solarian entrance key~
 a key of silver and gold~
@@ -3359,7 +3359,7 @@ can write a note to the general clan population.
 0 0 0 0
 10000 0 0
 P
-board -guild T.H.U.G.S -remove 6 -read 1 -write 1
+board -guild=T.H.U.G.S -remove=6 -read=1 -write=1
 #7658
 board thugs complaint~
 complaint board~
@@ -3371,7 +3371,7 @@ leave me any problems/suggestions you have for the clan.
 0 0 0 0
 10000 0 0
 P
-board -guild T.H.U.G.S -remove 6
+board -guild=T.H.U.G.S -remove=6
 #7659
 potion sanctuary sanc solarian glowing white~
 a glowing white potion~
@@ -3429,7 +3429,7 @@ A board hangs here on the wall.
 0 0 0 0
 1 1 1
 P
-board -guild 20 -remove 6 -read 1 -write 1
+board -guild=20 -remove=6 -read=1 -write=1
 #7665
 lunarians glasses dark tinted~
 A pair of dark tinted glasses~

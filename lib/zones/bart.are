@@ -817,11 +817,11 @@ D1
 east vault~
 57 7900 7934
 P
-house bart -norent
+house -norent bart
 S
 #7934
 Vault~
-  Once you get past those inpentrable doors, you find a room the likes of
+  Once you get past those inpenetrable doors, you find a room the likes of
 which you've never seen.  Apparently this is where some individual of
 great worth keeps his spare belongings.
 ~

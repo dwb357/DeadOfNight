@@ -46,7 +46,7 @@ D5
 ~
 3 0 7952
 P
-house 50,18 ugluk
+house -limited=50 -normal=18 ugluk
 S
 #7949
 A bedroom~
@@ -60,7 +60,7 @@ D4
 ~
 3 0 7952
 P
-house 50,18 Luther
+house -limited=50 -normal=18 Luther
 S
 #7950
 Vilas Road~
@@ -138,8 +138,6 @@ D5
 ~
 ~
 3 0 7949
-P
-House
 S
 #7953
 2144 Vilas Road~
@@ -182,8 +180,6 @@ D2
 ~
 ~
 55 7952 7951
-P
-House
 S
 #7955
 2146 Vilas Road~
@@ -252,8 +248,6 @@ D2
 ~
 ~
 55 7954 7956
-P
-House
 S
 #7958
 2148 Vilas Road~
@@ -322,8 +316,6 @@ D2
 ~
 ~
 55 7956 7959
-P
-House
 S
 #7961
 2150 Vilas Road~
@@ -392,8 +384,6 @@ D2
 ~
 ~
 55 7958 7962
-P
-House
 S
 #7964
 A bedroom~
@@ -407,7 +397,7 @@ D2
 ~
 3 0 7952
 P
-house 50,18 holli
+house -limited=50 -normal=18 holli
 S
 #7965
 A bedroom~
@@ -420,8 +410,6 @@ D0
 ~
 ~
 3 0 7953
-P
-House
 S
 #7966
 2152 Vilas Road~
@@ -490,8 +478,6 @@ D2
 ~
 ~
 55 7960 7967
-P
-House
 S
 #7969
 2154 Vilas Road~
@@ -560,8 +546,6 @@ D2
 ~
 ~
 55 8062 7970
-P
-House
 S
 #7972
 2156 Vilas Road~
@@ -630,8 +614,6 @@ D2
 ~
 ~
 55 7964 7973
-P
-House
 S
 #7975
 2158 Vilas Road~
@@ -809,8 +791,6 @@ D2
 ~
 ~
 3 0 7954
-P
-House
 S
 #7983
 A bedroom~
@@ -823,8 +803,6 @@ D0
 ~
 ~
 3 0 7955
-P
-House
 S
 #7984
 A bedroom~
@@ -837,8 +815,6 @@ D2
 ~
 ~
 3 0 7957
-P
-House
 S
 #7985
 A bedroom~
@@ -851,8 +827,6 @@ D0
 ~
 ~
 3 0 7958
-P
-House
 S
 #7986
 A bedroom~
@@ -865,8 +839,6 @@ D2
 ~
 ~
 3 0 7960
-P
-House
 S
 #7987
 A bedroom~
@@ -879,8 +851,6 @@ D0
 ~
 ~
 3 0 7961
-P
-House
 S
 #7988
 A bedroom~
@@ -893,8 +863,6 @@ D2
 ~
 ~
 3 0 7963
-P
-House
 S
 #7989
 A bedroom~
@@ -907,8 +875,6 @@ D0
 ~
 ~
 3 0 7966
-P
-House
 S
 #7990
 A bedroom~
@@ -921,8 +887,6 @@ D2
 ~
 ~
 3 0 7968
-P
-House
 S
 #7991
 A bedroom~
@@ -935,8 +899,6 @@ D0
 ~
 ~
 3 0 7969
-P
-House
 S
 #7992
 A bedroom~
@@ -949,8 +911,6 @@ D2
 ~
 ~
 3 0 7971
-P
-House
 S
 #7993
 A bedroom~
@@ -963,8 +923,6 @@ D0
 ~
 ~
 3 0 7972
-P
-House
 S
 #7994
 A bedroom~
@@ -977,8 +935,6 @@ D2
 ~
 ~
 3 0 7974
-P
-House
 S
 #7995
 A bedroom~
@@ -991,8 +947,6 @@ D0
 ~
 ~
 3 0 7975
-P
-House
 S
 #7996
 The Bedroom~
@@ -1008,9 +962,9 @@ D3
 ~
 0 0 7977
 P
-house 50,18 lavendar
+house -limited=50 -normal=18 lavendar
 P
-house 50,18 quen
+house -limited=50 -normal=18 quen
 S
 #7997
 A bedroom~
@@ -1023,8 +977,6 @@ D0
 ~
 ~
 3 0 7978
-P
-House
 S
 #7998
 A bedroom~
@@ -1038,7 +990,7 @@ D2
 ~
 3 0 7980
 P
-house 50,18 elsdragon
+house -limited=50 -normal=18 elsdragon
 S
 #7999
 A bedroom~
@@ -1051,8 +1003,6 @@ D0
 ~
 ~
 3 0 7981
-P
-House
 S
 #MOBILES
 #OBJECTS

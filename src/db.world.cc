@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/29 06:34:53 $
-*  $Revision: 1.41 $
+*  $Date: 1998/06/20 02:23:41 $
+*  $Revision: 1.42 $
  */
 
 #include "config.h"
@@ -1205,8 +1205,8 @@ room_data::~room_data(void)
     /* free up memory */
     if(specials)
     {
-	OccurToRoom(this, NULL, occurFree, 0, NULL);
 	OccurToRoom(this, NULL, occurDelete, 0, NULL);
+	OccurToRoom(this, NULL, occurFree, 0, NULL);
     }
 
     /* free the special proc structures */

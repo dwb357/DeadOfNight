@@ -457,7 +457,7 @@ The receptionist is here, doing her nails.
 10000 0
 7 7 2
 P
-receptionist -limited 45
+receptionist -limited=45
 P
 pangaea_citizen
 #3734

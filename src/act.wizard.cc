@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/11 06:58:12 $
-*  $Revision: 1.129 $
+*  $Date: 1998/06/18 20:15:14 $
+*  $Revision: 1.130 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1334,7 +1334,8 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	{
 	    struct obj_data* eq;
 	    
-	    if((eq = k->equipment[WEAR_ONHAND]) != NULL)
+	    if((eq = k->equipment[WEAR_ONHAND]) != NULL &&
+	       eq->type_flag == ITEM_WEAPON)
 	    {
 		sb.append("  Weapon: ");
 		sb.printf("%ldd%ld ", eq->value[1], eq->value[2]);

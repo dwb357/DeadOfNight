@@ -303,7 +303,7 @@ and unpredictable.
 4600 70000
 -1 -1 2
 P
-receptionist -limited 29
+receptionist -limited=29
 P
 citizen
 S
