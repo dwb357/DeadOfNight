@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/04/01 09:35:48 $
-*  $Revision: 1.12 $
+*  $Author: dwb $
+*  $Date: 1996/04/18 23:18:41 $
+*  $Revision: 1.13 $
 */
 
 #include "config.h"
@@ -645,14 +645,15 @@ int logic_spell_shield (struct char_data *ch, struct char_data *vict)
 
 int logic_thought_fortress (struct char_data *ch, struct char_data *vict)
 {
-  if ((affected_by_spell(ch, SKILL_THOUGHT_FORTRESS) && 
-       IsImmune(ch, IMM_PSIONIC)) || IsImmune(ch, IMM_PSIONIC))
-       return (0);
-  return(3);
+    if(IsImmune(ch, IMM_PSIONIC))
+	return (0);
+    return(3);
 }
 
 int logic_psionic_blast (struct char_data *ch, struct char_data *vict)
 {
+    if(IS_UNDEAD(vict))
+	return 0;
     return (logic_damage(vict, IMM_PSIONIC));   
 }
 
