@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1998/07/23 05:51:53 $
-*  $Revision: 1.28 $
+*  $Author: dwbx $
+*  $Date: 1998/07/23 06:34:01 $
+*  $Revision: 1.29 $
 */
 #include "config.h"
 
@@ -473,9 +473,10 @@ void do_doorbash( struct char_data *ch, char *arg, int cmd)
     {
 	send_to_char("You're just a goofy mob.\n\r", ch);
     }
-    else if (ch->skills[SKILL_DOORBASH].learned) 
+    else if (!ch->skills[SKILL_DOORBASH].learned) 
     {
-	send_to_char("You just don't know the nuances of door-bashing.\n\r", ch);
+	send_to_char("You just don't know the nuances of door-bashing.\n\r", 
+		     ch);
 	slam_into_wall(ch, exitp);
     }
     else if ((roll = number(1, 100) > ch->skills[SKILL_DOORBASH].learned))
