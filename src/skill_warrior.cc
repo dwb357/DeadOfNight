@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/23 04:51:02 $
-*  $Revision: 1.27 $
+*  $Date: 1998/07/23 05:51:53 $
+*  $Revision: 1.28 $
 */
 #include "config.h"
 
@@ -530,7 +530,7 @@ void do_disarm(struct char_data *ch, char *argument, int cmd)
 	return;
     }
 
-    if(!StartFight(ch, victim, 1, true))
+    if(!StartFight(ch, victim, 1, false))
 	return;
     
     mods = dex_app[GET_DEX(victim)].reaction - dex_app[GET_DEX(ch)].reaction;
