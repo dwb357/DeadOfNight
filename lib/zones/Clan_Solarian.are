@@ -1,3 +1,89 @@
+#MOBILES
+#30800
+sylvia receptionist solarian~
+Sylvia~
+A petite young woman waits patiently for you.
+~
+She's cute, she's here.
+~
+2370 33554432 1000 A 9
+127 -20 -20 127d8+11550 13d8+69
+0 0
+7 7 5 0 531456 0
+P
+receptionist -limited=25
+S
+Hiya there! What can I help you with?
+~
+F
+You hear a nail file.
+~
+#30801
+solarian guard paladin~
+the righteous warrior~
+A buff and virtuous man stands guard here.
+~
+A handsome, well built pillar of the community stands here.
+~
+65602 100663424 0 A 6
+75 -20 -20 75d10+4100 8d8+39
+0 0
+7 7 4 0 1055744 0
+P
+generic_paladin
+P
+blocker clan east 3
+S
+
+~
+F
+
+~
+#OBJECTS
+#30800
+solarian faq charter~
+the Solarian Charter~
+A large tome bearing the symbol of the Solarian order rests here.
+~
+use~
+12 0 1 0
+0 0 0 0
+5 1 1
+P
+book
+#30801
+solarian atm~
+an atm~
+An atm is here waiting for you.
+~
+use~
+12 0 0 0
+0 0 0 0
+9999 0 0
+P
+atm_machine
+#30802
+solarian board~
+a board~
+A board waits upon your pen.
+~
+use~
+24 0 0 0
+0 0 0 0
+100 0 0
+P
+board -guild=3 -remove=6 -read=1 -write=1
+#30803
+solarian fountain~
+a burbling fountain~
+A gorgeous sun shaped fountain is here.
+~
+use~
+17 0 0 0
+0 0 0 0
+0 0 0
+P
+Fountain
 #ROOMS
 #30800
 Entrance Hall~
@@ -89,87 +175,17 @@ D2
 ~
 0 0 31074
 S
-#MOBILES
-#30800
-sylvia receptionist solarian~
-Sylvia~
-A petite young woman waits patiently for you.
+#30806
+A grove right out of a forest~
+This part of the hall has been crafted to resemble a forest.  It is
+uncanny how life like the birds and insects and trees are.
 ~
-She's cute, she's here.
+0 66048 3
+D3
 ~
-2370 33554432 1000 A 9
-127 -20 -20 127d8+11550 13d8+69
-0 0
-7 7 5 0 531456 0
-P
-receptionist -limited=25
+~
+0 0 30804
 S
-Hiya there! What can I help you with?
-~
-F
-You hear a nail file.
-~
-#OBJECTS
-#30800
-solarian faq charter~
-the Solarian Charter~
-A large tome bearing the symbol of the Solarian order rests here.
-~
-use~
-12 0 1 0
-0 0 0 0
-5 1 1
-P
-book
-#30801
-solarian atm~
-an atm~
-An atm is here waiting for you.
-~
-use~
-12 0 0 0
-0 0 0 0
-9999 0 0
-P
-atm_machine
-#30802
-solarian board~
-a board~
-A board waits upon your pen.
-~
-use~
-24 0 0 0
-0 0 0 0
-100 0 0
-P
-board -guild=3 -remove=6 -read=1 -write=1
-#30803
-solarian fountain~
-a burbling fountain~
-A gorgeous sun shaped fountain is here.
-~
-use~
-17 0 0 0
-0 0 0 0
-0 0 0
-P
-Fountain
-#ZONE
-#30800
-Solarian Hall~
-30899 30 2
-* AUTHOR: ...
-*
-M 0     30800     1     30802    load receptionist;COST 10 Mil + 40 Mil (20% lowered) = 50 mil
-O 0     30801     1     30803    load atm; COST 500K
-O 0     30802     1     30804    load board; COST 4Mil
-O 0     30803     1     30803    load fountain;COST 500K
-D 0     30800     3     1    close and do that stuff to the door west
-D 0     30805     1     1    close and do that stuff to the door east; Hidden; Cost 25 mil
-L 0	30800	  999
-*                      Total Cost: 80million coins
-S
-#SHOPS
 #LAYOUT
 30800 1 300 100 350 150
 30801 1 300 300 350 350
@@ -177,4 +193,20 @@ S
 30803 1 500 300 550 350
 30804 1 300 500 350 550
 30805 1 100 100 600 600
+30806 0 0 0 0 0
 ~
+#ZONE
+#30800
+Solarian Hall~
+30899 30 2
+* AUTHOR: ...
+*
+M 0     30801     1     30800    load the Pal guard:Buncha million
+M 0     30800     1     30802    load receptionist;COST 10 Mil + 40 Mil (20% lowered) = 50 mil
+O 0     30801     1     30803    load atm; COST 500K
+O 0     30802     1     30804    load board; COST 4Mil
+O 0     30803     1     30803    load fountain;COST 500K
+D 0     30800     3     1    close and do that stuff to the door west
+D 0     30805     1     1    close and do that stuff to the door east; Hidden; Cost 25 mil
+*                      Total Cost: 80million coins
+S
