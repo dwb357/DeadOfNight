@@ -6,12 +6,16 @@ Feel free to use it, but please leave all minions outside.  Also, please
 dont drop anything in this room, we try to keep a clean house here.
 ~
 0 32888 0
+D1
+~
+hidden door~
+63 0 30751
 D3
 ~
 ~
 0 0 31048
 P
-password -reclose=12 -hide down "turn 1234" $n turns the lock swiftly, and a door appears.
+password -reclose=12 -hide east turn 542 $n turns the lock swiftly, and a door appears.
 S
 #30751
 Foyer~
@@ -57,6 +61,8 @@ D0
 ~
 0 0 30751
 S
+#MOBILES
+#OBJECTS
 #ZONE
 #1
 Wanderers~
@@ -65,3 +71,4 @@ Wanderers~
 D 0     30751     3     1    ; close entrance inside
 *                      All Done, All Through
 S
+#SHOPS
