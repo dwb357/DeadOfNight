@@ -5,9 +5,9 @@ a serpent~
 A large serpent is wandering around here, acting as a guardian.
 ~
 This creature has silvery scales which make it blend in with the
-surroundings so well that you can barely see it.  The creature seems to
-be standing as a guardian for something that lies ahead.  Before you can
-react it snaps at you!
+surroundings so well that you can barely see it.  It seems to be standing
+as a guardian for something that lies ahead.  Before you can react it
+snaps at you!
 ~
 34 1081344 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -25,7 +25,7 @@ Fjalar~
 A short, stocky man with a long beard stands before you.
 ~
 Fjalar is the leader of the Durin dwarves.  These are the weapons makers
-for the viking gods.  For his size, Fjalar seems like quite a powerful
+for the Viking gods.  For his size, Fjalar seems like quite a powerful
 warrior with his large muscles.  His most noticeable feature is the red
 beard, which stretches from his bald head to the ground.
 ~
@@ -85,7 +85,7 @@ Sigurd~
 A large Viking warrior stands before you.
 ~
 Sigurd is a large man, with long blonde hair and beard.  His many battle
-scars makes him look like a very experienced warrior.  It seems that
+scars make him look like a very experienced warrior.  It seems that
 Sigurd has come to Valhalla for a rest from his adventures, yet he still
 looks like he could defeat any foe.
 ~
@@ -109,7 +109,7 @@ A wise and powerful warrior is preparing for battle here.
 Beowulf has been in many battles with very large and powerful monsters,
 and the claw marks on his body show that.  He also looks like a leader of
 some clan of warriors, but in here he is just another one of the heroes
-that the vikings look up to.  He snickers at you as if to say that you
+that the Vikings look up to.  He snickers at you as if to say that you
 are not a match for him.
 ~
 69 0 1000 A 4
@@ -170,8 +170,8 @@ norn~
 Norn~
 A large swan waddles around before you.
 ~
-This swan is quite large, and you are wondering what a peaceful creature
-like this is doing wandering around in here.
+This swan is quite large.  It is odd that a peaceful creature like this
+is doing wandering around in here.
 ~
 192 0 500 A 1
 20 1 1 20d8+241 2d8+11
@@ -208,7 +208,7 @@ Baldur~
 A handsome fighter lies on the bed.
 ~
 Baldur is quite a fit looking gentleman, and his appearance is more
-appealing than that of other viking warriors you have seen.  He also
+appealing than that of other Viking warriors you have seen.  He also
 seems very capable of putting up a good fight.  He carries a large
 glowing sword that looks as though it could slice through any armor quite
 easily.
@@ -415,7 +415,7 @@ This man looks like he has gone through many battles over the years.  He
 is quite weary and weak from these many battles, yet he does not look
 like a complete invalid.  In fact you believe he could put up a great
 fight.  You see that he is doing an experiment that involves water, and
-you are interested in finding out what this is.
+it might be interesting to find out what this is.
 ~
 6 0 500 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -524,8 +524,8 @@ Freke~
 A large, grey, aged wolf is wandering around here.
 ~
 This is the biggest wolf that you have ever seen.  You can tell that this
-wolf is meant as a guardian for someone.  This wolf would make a very
-effective guardian since you can see it has powerful jaws and claws.
+wolf is meant as a guardian for someone.  It would make a very effective
+guardian or so one would assume from its powerful jaws and claws.
 ~
 64 32768 250 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -543,8 +543,8 @@ Gere~
 A large, grey, aged wolf is wandering around here.
 ~
 This is the biggest wolf that you have ever seen.  You can tell that this
-wolf is meant as a guardian for someone.  This wolf would make a very
-effective guardian since you can see it has powerful jaws and claws.
+wolf is meant as a guardian for someone.  It would make a very effective
+guardian, or so you would assume from its powerful jaws and claws.
 ~
 64 32768 250 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -561,9 +561,9 @@ hugin raven~
 Hugin~
 A large raven is standing on some wood.
 ~
-This is a very large, black bird.  This bird is making a lot of noise, as
-it seems to be sending out some kind of warning.  All that you can tell
-is this bird would make a great trophy mounted on anyone's wall.
+This is a very large, black bird.  It is making a lot of noise, as it
+seems to be sending out some kind of warning.  All that you can tell is
+this bird would make a great trophy mounted on anyone's wall.
 ~
 64 0 0 A 1
 15 6 6 15d8+123 2d8+6
@@ -580,9 +580,9 @@ munin raven~
 Munin~
 A large raven is standing on some wood.
 ~
-This is a very large, black bird.  This bird is making a lot of noise, as
-it seems to be sending out some kind of warning.  All that you can tell
-is this bird would make a great trophy mounted on anyone's wall.
+This is a very large, black bird.  It is making a lot of noise, as it
+seems to be sending out some kind of warning.  All that you can tell is
+this bird would make a great trophy mounted on anyone's wall.
 ~
 0 0 0 A 1
 15 6 6 15d8+123 2d8+6
@@ -691,7 +691,7 @@ L
 40
 #2577
 vorpal sword steel~
-a Steel Vorpal Sword~
+a steel vorpal sword~
 A very sharp sword is lying on the ground here.
 ~
 ~
@@ -704,7 +704,7 @@ L
 30
 #2578
 bronze mace~
-a Bronze Mace~
+a bronze mace~
 A mace with a bronze head lies on the floor here.
 ~
 ~
@@ -719,7 +719,7 @@ L
 13
 #2579
 flaming longsword~
-a Flaming Longsword~
+a flaming longsword~
 A sword with a long, flaming blade has been left here.
 ~
 ~
@@ -734,8 +734,8 @@ L
 55
 #2580
 double headed axe~
-a Double-headed Axe~
-A huge axe with two heads lies here looking quite cold.
+a double-headed axe~
+A huge axe with two heads lies here, looking quite cold.
 ~
 ~
 5 570490944 8193 67108971
@@ -749,7 +749,7 @@ L
 43
 #2581
 green mana fireshield cure potion~
-a Bubbling Green Potion~
+a bubbling green potion~
 A vile of bubbling green liquid has been left on the ground.
 ~
 ~
@@ -758,7 +758,7 @@ A vile of bubbling green liquid has been left on the ground.
 3 10000 10000
 #2582
 black red cloak~
-a Black-Red Cloak~
+a black and red cloak~
 A piece of black and red cloth has been discarded here.
 ~
 ~
@@ -771,7 +771,7 @@ L
 30
 #2583
 ring opal~
-an Opal Ring~
+an opal ring~
 A ring with a stone that blends into the dirt has been left here.
 ~
 ~
@@ -784,7 +784,7 @@ L
 23
 #2584
 white onyx blade~
-a White Onyx Blade~
+a white onyx blade~
 A blade made out of white stone has been carelessly left here.
 ~
 ~
@@ -806,7 +806,7 @@ A branch from a tree has been left in the dust here.
 6 50000 40000
 #2586
 golden armband~
-a Golden Armband~
+a golden armband~
 A golden ring of metal glints from the lights of this room.
 ~
 ~
@@ -821,7 +821,7 @@ L
 34
 #2587
 crystal ring~
-a Crystal Ring~
+a crystal ring~
 A ring made out of glass lies hidden on the floor.
 ~
 ~
@@ -836,7 +836,7 @@ L
 44
 #2588
 steel mace~
-a Steel Mace~
+a steel mace~
 A high quality mace has been left here.
 ~
 ~
@@ -851,7 +851,7 @@ L
 56
 #2589
 robe~
-a Magicians Robe~
+a magicians robe~
 A well made robe hangs on the wall here.
 ~
 ~
@@ -866,7 +866,7 @@ L
 43
 #2590
 flaming dagger~
-a Flaming Dagger~
+a flaming dagger~
 A dagger surrounded in flames lies here.
 ~
 ~
@@ -879,7 +879,7 @@ L
 32
 #2591
 black staff~
-a Black Staff~
+a black staff~
 A long black stick has been left in the dirt here.
 ~
 ~
@@ -894,7 +894,7 @@ L
 65
 #2592
 grey cloak~
-a Dull Grey Cloak~
+a dull grey cloak~
 A grey piece of cloth has been discarded here.
 ~
 ~
@@ -911,7 +911,7 @@ L
 48
 #2593
 white armor~
-some White Armor~
+some white armor~
 Some brilliant white colored armor has been left on the ground here.
 ~
 ~
@@ -924,7 +924,7 @@ L
 34
 #2594
 sword defender~
-the Sword Defender~
+the sword Defender~
 A very powerful looking sword leans against the wall here.
 ~
 ~
@@ -965,7 +965,7 @@ A
 19 1
 #2597
 brown sash~
-a Brown Sash~
+a brown sash~
 A small piece of cloth woven out of brown bear hairs lies on the floor here.
 ~
 ~
@@ -978,7 +978,7 @@ L
 22
 #2598
 sword avenger~
-the Sword Avenger~
+the sword Avenger~
 A very well crafted sword has been carelessly abandoned in this room.
 ~
 ~
@@ -991,7 +991,7 @@ L
 21
 #2599
 blue robe~
-a Blue Robe~
+a blue robe~
 A robe made out of blue cloth has been left hanging on the wall.
 ~
 ~
@@ -1019,7 +1019,7 @@ L
 42
 #2601
 ribbon~
-a Ribbon of the Champion~
+a ribbon of the Champion~
 A tiny piece of cloth is lying on the floor.
 ~
 ~
@@ -1062,7 +1062,7 @@ L
 37
 #2604
 hammer mjolnir~
-the Hammer Mjolnir~
+the hammer Mjolnir~
 A large heavy looking hammer rests on the floor of this room.
 ~
 ~
@@ -1086,7 +1086,7 @@ L
 35
 #2606
 medallion warrior~
-the Medallion of a Warrior~
+the medallion of the Warrior~
 A medallion of large size lies hidden in the dirt.
 ~
 ~
@@ -1116,7 +1116,7 @@ L
 39
 #2608
 sword odin~
-the Sword of Odin~
+the sword of Odin~
 A very nice looking sword has been left on the ground.
 ~
 ~
@@ -1145,10 +1145,9 @@ L
 #ROOMS
 #2569
 The Base of the Rainbow~
-  Bright light blinds you for a moment as you exit the tiny tunnel.  It
-will take a little time for your eyes to adjust to such vibrant colors. 
-There is an enormous rainbow in front of you which stretches out of sight
-into the sky above. 
+  Bright light blinds you for a moment.  It will take a little time for
+your eyes to adjust to such vibrant colors.  There is an enormous rainbow
+in front of you which stretches out of sight into the sky above. 
 ~
 18 576 5
 D2
@@ -1162,9 +1161,9 @@ D4
 S
 #2570
 On the Rainbow~
-  The ground is slowly disappearing beneath you.  It is tough to get
-footing on this arch, but somehow you are managing to continue.  As far
-as you can tell there is no end to this climb. 
+  The ground is barely visible beneath you.  It is tough to get footing
+on this arch, but somehow you are managing to continue.  As far as you
+can tell there is no end to this climb. 
 ~
 18 576 5
 D4
@@ -1178,10 +1177,9 @@ D5
 S
 #2571
 On the Rainbow~
-  You are beginning to get tired from this extended ascent now.  You are
-beginning to enter the clouds at this point, so you are barely able to
-see two feet in front of you.  This makes it all the more difficult to
-keep going. 
+  You are beginning to enter the clouds at this point, so you are barely
+able to see two feet in front of you.  This makes it all the more
+difficult to keep going. 
 ~
 18 576 5
 D4
@@ -1196,9 +1194,9 @@ S
 #2572
 On the Rainbow~
   Finally, above the clouds, you are able to see again.  However, you
-didn't want to see that the rainbow just keeps on going up.  You are so
-high up now that you are gasping for air.  It is hard to believe that
-after climbing such a distance that there is still more to climb. 
+didn't want to see that the rainbow just keeps on going.  You are so high
+up now that you are gasping for air.  It is hard to believe that after
+climbing such a distance that there is still more to climb. 
 ~
 18 576 5
 D4
@@ -1212,8 +1210,7 @@ D5
 S
 #2573
 The Top of the Rainbow~
-  Wow, what a climb.  Out of breath and extremely tired, you are
-wondering whether the climb was worth it.  You are not going to know that
+  Wow, what a climb.  Was it worth it?  You are not going to know that
 until the end of the rainbow is in your sight.  All that you are able to
 tell is that you are at the TOP. 
 ~
@@ -1229,11 +1226,9 @@ D5
 S
 #2574
 On the Rainbow~
-  The rainbow just seems to keep going.  At least now the rainbow is
-going down which is a little bit easier to manage.  Following the rainbow
-with your eyes it appears that it goes through the clouds again.  Right
-now all you can think about is continuing on since the way back is such a
-long trip. 
+  The rainbow just seems to keep going.  Following the rainbow with your
+eyes it appears that it goes through the clouds again.  Right now all you
+can think about is continuing on since the way back is such a long trip. 
 ~
 18 576 5
 D2
@@ -1250,8 +1245,8 @@ The End of the Rainbow!~
   The only thing really noticeable here is the amount of mist.  It is
 difficult to see anything in any direction from this point.  The one
 thing you can tell is that the only way out of here are back along the
-rainbow, or to the north.  Right now all you can think is that the climb
-was not worth it.  There is a shiny pot loaded with coins sitting here. 
+rainbow, or to the north.  There is a shiny pot loaded with coins sitting
+here. 
 ~
 18 576 3
 D0
@@ -1270,7 +1265,7 @@ S
 #2576
 The Guardian's Hollow~
   You are standing on a dark path which is shrouded in both mist and
-mystery.  The path is overgrown with trees and bushes making travel very
+mystery.  The path is overgrown with trees and bushes, making travel very
 slow.  As you stumble deeper into these woods, you notice that you are
 able to see less and less of the environment around you.  There is a sign
 here.  READ THIS!!! 
@@ -1287,8 +1282,8 @@ D2
 E
 sign~
   WARNING:
-      This is strictly a high level area.  DO NOT enter here unless
-                        you are prepared to DIE!
+      This is a dangerous area.  DO NOT enter here unless
+                   you are prepared to DIE!
 ~
 S
 #2577
@@ -1432,7 +1427,7 @@ much through the mist.  However, you tell that the trees to the north of
 you have been parted a little to form a little bit of an opening.  While
 standing in this spot, you can hear a low growling noise coming from the
 north.  Also when you look at the trees you see deep gashes made by
-claws.  You are beginning to wonder whether or not you should continue. 
+claws.  It may not be safe to continue.
 ~
 18 577 3
 D0
@@ -1446,12 +1441,11 @@ D2
 S
 #2583
 The Guardian's Hollow~
-  Trees are noticibly absent from this spot on the trail.  Something is
+  Trees are noticeably absent from this spot on the trail.  Something is
 making crackling sounds beneath the weight of each step you take.  When
 you look down at what you are walking on, you see that it is the bones of
 both people and animals that have tried to travel this way before you. 
-There is a strange growling noise in front of you hidden in the mist, but
-before you can see what is causing this noise it ATTACKS!! 
+There is a strange growling noise in front of you hidden in the mist.
 ~
 18 581 3
 D0
@@ -1465,11 +1459,9 @@ D2
 S
 #2584
 The Path to the Entrance~
-  You are feeling quite proud of yourself after killing such a terrible
-creature.  Now it seems the mist is lifting, and it is possible for you
-to see where you are going again.  To the north you can see a large
-building rising out of the mist.  You realize that all the time and
-effort was expended in order for you to arrive here. 
+  Now it seems the mist is lifting, and it is possible for you to see
+where you are going again.  To the north you can see a large building
+rising out of the mist.  
 ~
 18 580 3
 D0
@@ -1508,7 +1500,7 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
 serving their every need are the Valkyries who are scurrying around here. 
@@ -1535,11 +1527,10 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
 serving their every need are the Valkyries who are scurrying around here.
-There is a door to your west. 
 ~
 18 588 0
 D0
@@ -1560,7 +1551,7 @@ Baldur's Quarters~
   This appears to be the room of a person who is held in high regard by
 the Vikings.  Ornaments and idols which represent Baldur sit on various
 tables in this room.  Some musical instruments are lying around this
-room.  There is a bed in the corner, and this is where the God Baldur
+room.  There is a bed in the corner, and this is where the god Baldur
 rests.
 ~
 18 716 0
@@ -1573,7 +1564,7 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
 serving their every need are the Valkyries who are scurrying around here.
@@ -1599,7 +1590,7 @@ Tyr's Quarters~
 the Vikings.  Ornaments and idols which represent Tyr sit on various
 tables in this room.  A few reminders from previous battles are hanging
 on the walls.  Sitting in front of a table in the center of the room is
-the God Tyr. 
+the god Tyr. 
 ~
 18 716 0
 D3
@@ -1611,7 +1602,7 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
 serving their every need are the Valkyries who are scurrying around here. 
@@ -1638,10 +1629,10 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
-serving their every need are the Valkyries who are scurrying around here.
+serving their every need are the Valkyries who are scurrying around here. 
 There is a door to your west. 
 ~
 18 588 0
@@ -1668,7 +1659,7 @@ Idun's Quarters~
 the Vikings.  Ornaments and idols which represent Idun sit on various
 tables in this room.  This room seems to be covered with items from the
 outdoors.  There is an altar made from a huge ancient tree in the corner,
-and this is where the Goddess Idun has broken off her prayer to see who
+and this is where the goddess Idun has broken off her prayer to see who
 has entered. 
 ~
 18 716 0
@@ -1681,10 +1672,10 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
-serving their every need are the Valkyries who are scurrying around here.
+serving their every need are the Valkyries who are scurrying around here. 
 There is a door to your east. 
 ~
 18 588 0
@@ -1710,7 +1701,7 @@ Forseti's Quarters~
   This appears to be the room of a person who is held in high regard by
 the Vikings.  Ornaments and idols which represent Forseti sit on various
 tables in this room.  In this room are items used by healers to cure the
-ill, so you believe that Forseti is a cleric of some sort. The God
+ill, so you believe that Forseti is a cleric of some sort.  The god
 Forseti stands in front of you, ready to help. 
 ~
 18 716 0
@@ -1723,10 +1714,10 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
-serving their every need are the Valkyries who are scurrying around here. 
+serving their every need are the Valkyries who are scurrying around here.
 ~
 18 588 0
 D0
@@ -1750,7 +1741,7 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
 serving their every need are the Valkyries who are scurrying around here.
@@ -1780,7 +1771,7 @@ Frey's Quarters~
 the Vikings.  Ornaments and idols which represent Frey sit on various
 tables in this room.  In this room are both items used by healers to cure
 the ill and some armor and weapons on the walls, so you believe that Frey
-is a cleric of some sort.  The God Forseti stands in front of you, giving
+is a cleric of some sort.  The god Forseti stands in front of you, giving
 you a cold stare. 
 ~
 18 716 0
@@ -1793,7 +1784,7 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
 serving their every need are the Valkyries who are scurrying around here.
@@ -1823,7 +1814,7 @@ Freya's Quarters~
 to tell what is causing this mist, but you are pretty sure that you do
 not want to find out.  Now you hear a female voice humming some sort of
 chant in the corner.  When you look in that direction you see the outline
-of the Goddess Freya. 
+of the goddess Freya. 
 ~
 18 717 0
 D3
@@ -1835,10 +1826,10 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
-serving their every need are the Valkyries who are scurrying around here. 
+serving their every need are the Valkyries who are scurrying around here.
 ~
 18 588 0
 D0
@@ -1862,7 +1853,7 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
 serving their every need are the Valkyries who are scurrying around here.
@@ -1903,7 +1894,7 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
 serving their every need are the Valkyries who are scurrying around here.
@@ -1933,9 +1924,7 @@ Heimdall's Quarters~
 this hall since you have to shield your eyes from the brightness.  When
 you finally get you eyes adjusted, you realize that the light is coming
 from highly polished armor on the walls, and from a burly looking man in
-the center of this room.  Before you stands the God Heimdall, but before
-you can ready yourself, he ATTACKS with the words 'You are NOT a
-Viking!!!'. 
+the center of this room.  Before you stands the god Heimdall.
 ~
 18 3788 0
 D3
@@ -1947,7 +1936,7 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
 serving their every need are the Valkyries who are scurrying around here.
@@ -1979,7 +1968,7 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
 serving their every need are the Valkyries who are scurrying around here.
@@ -2022,7 +2011,7 @@ The Room of the Goddess Frigga~
   There is a lot of plush and luxurious furniture in this room.  All of
 it seem to be arranged to comfort just one person.  This is exactly what
 you would expect the room of a goddess to look like.  There are many
-pictures in this room of the Goddess Frigga.  It seems you have
+pictures in this room of the goddess Frigga.  It seems you have
 interrupted Frigga's meditation period with your entrance. 
 ~
 18 3788 0
@@ -2035,7 +2024,7 @@ S
 The Heroes' Hall~
   You stand in a very large room with long tables that stretch the entire
 length of the hall.  When you look around the room, you notice that the
-walls and roof are held up by 4 large spears in the corners, and these
+walls and roof are held up by four large spears in the corners, and these
 spears have been polished to such a sheen that they provide light for the
 entire room.  You see many Norse heroes walking around the hall, and
 serving their every need are the Valkyries who are scurrying around here.
@@ -2064,7 +2053,7 @@ Aegir's Quarters~
   This room contains a lot of strange looking equipment that not too many
 people use nowadays.  The objects seem to have something to do with the
 atmosphere and weather.  Sitting at a desk in the corner, you see an old
-man that looks like he has seen his share of battles, and this is the God
+man that looks like he has seen his share of battles, and this is the god
 Aegir, working on some kind of water experiment. 
 ~
 18 3788 0
@@ -2112,9 +2101,9 @@ narrow.
 ~
 E
 throne~
-  This thrown is made entirely out of gold.  There are ornate carvings of
+  This throne is made entirely out of gold.  There are ornate carvings of
 sea serpents, large snakes, and dragons running down the sides and along
-the arm rests.  You notice that jewels are mounted in the eyes of these
+the armrests.  You notice that jewels are mounted in the eyes of these
 beast, but there is a hole in one of the eyes.
 ~
 S
@@ -2150,9 +2139,9 @@ The Courtyard~
   The grass is quite deep, green and lush out here.  It looks like the
 perfect grass for grazing animals.  There is a lot of space, and the sun
 makes this a great place to get away from the harsh realities of the mud
-for a while.  What is noticibly absent from this clearing are the animals
-which made the tracks by the staircase.  There is a fence to your west,
-and you can see a stable off to the east. 
+for a while.  What is noticeably absent from this clearing are the
+animals which made the tracks by the staircase.  There is a fence to your
+west, and you can see a stable off to the east. 
 ~
 18 588 2
 D0
@@ -2169,9 +2158,10 @@ The Courtyard~
   The grass is quite deep, green and lush out here.  It looks like the
 perfect grass for grazing animals.  There is a lot of space, and the sun
 makes this a great place to get away from the harsh realities of the mud
-for a while.  What is noticibly absent from this clearing are the animals
-which made the tracks by the staircase.  There is a fence to your east
-and a stable to the north, but there does not appear to be an entrance. 
+for a while.  What is noticeably absent from this clearing are the
+animals which made the tracks by the staircase.  There is a fence to your
+east and a stable to the north, but there does not appear to be an
+entrance. 
 ~
 18 588 2
 D3
@@ -2184,9 +2174,10 @@ The Courtyard~
   The grass is quite deep, green and lush out here.  It looks like the
 perfect grass for grazing animals.  There is a lot of space, and the sun
 makes this a great place to get away from the harsh realities of the mud
-for a while.  What is noticibly absent from this clearing are the animals
-which made the tracks by the staircase.  There is a fence to your north
-and a stable to the east, but there does not appear to be an entrance. 
+for a while.  What is noticeably absent from this clearing are the
+animals which made the tracks by the staircase.  There is a fence to your
+north and a stable to the east, but there does not appear to be an
+entrance. 
 ~
 18 588 2
 D2
@@ -2203,10 +2194,10 @@ The Courtyard~
   The grass is quite deep, green and lush out here.  It looks like the
 perfect grass for grazing animals.  There is a lot of space, and the sun
 makes this a great place to get away from the harsh realities of the mud
-for a while.  What is noticibly absent from this clearing are the animals
-which made the tracks by the staircase.  There is a fence to your north
-and west.  When you are walking around on this spot, you notice that your
-footsteps are making a hollow thud against the ground. 
+for a while.  What is noticeably absent from this clearing are the
+animals which made the tracks by the staircase.  There is a fence to your
+north and west.  When you are walking around on this spot, you notice
+that your footsteps are making a hollow thud against the ground. 
 ~
 18 588 2
 D0
@@ -2226,7 +2217,7 @@ S
 Stables~
   Straw covers the ground, and there is a distinct smell of animal life
 wafting through this small building.  There is one difference from a
-normal barn though.  There is no door to this one.  You can see that this
+normal barn though - there is no door to this one.  You can see that this
 stable is the home for five animals. 
 ~
 18 588 2

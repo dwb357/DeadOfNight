@@ -21,7 +21,7 @@ wife farmers woman~
 the farmer's wife~
 The farmer's wife is here in a torn smock.
 ~
-She doesn't look much better than her husband standing here dirty in a
+She doesn't look much better than her husband, standing here dirty in a
 torn smock.
 ~
 70 0 0 A 0
@@ -57,7 +57,7 @@ wife serfs woman~
 the serf's wife~
 A tired woman is here, working her hoe.
 ~
-She doesn't look much better than her husband standing here dirty in a
+She doesn't look much better than her husband, standing here dirty in a
 torn smock.
 ~
 66 0 0 A 0
@@ -75,8 +75,8 @@ foreman overseer~
 the overseer~
 The overseer is here yelling at serfs and cracking his whip.
 ~
-He looks well fed and angry or maybe just disgusted as he yells at the
-serfs to get their jobs done.
+He looks well fed and angry - or maybe just disgusted - as he yells at
+the serfs to get their jobs done.
 ~
 64 0 -500 A 1
 20 1 1 20d8+241 2d8+11
@@ -595,7 +595,7 @@ Grand Ballroom~
 huge keep.  The room is brightly lit with elegant chandeliers.  In the
 north east corner of the room is a podium, upon which a string quartet
 sits playing a soft waltz.  Servants circulate slowly through the room
-bearing trays of fine horse orders.  To the east you see the entrance to
+bearing trays of fine hors d'ouvres.  To the east you see the entrance to
 the kitchen, while the entry foyer is to the west. 
 ~
 60 8 0
@@ -881,7 +881,7 @@ D4
 S
 #7933
 Bart's Bedroom~
-  A large bed, dressed in fine silk occupies a portion of this room. 
+  A large bed, dressed in fine silk, occupies a portion of this room. 
 Clearly this must be the master bedroom.  Through the windows you can spy
 the city of Pangaea below.
 ~

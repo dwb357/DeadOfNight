@@ -1,10 +1,10 @@
 #MOBILES
 #7800
 elf child elven~
-An Elven Child~
+an elven child~
 A small elven child looks up at you in curiosity.
 ~
-  The elven child is wearing green clothes that blend in with the forest
+The elven child is wearing green clothes that blend in with the forest
 around him.  He looks at you curiously as you approach.
 ~
 64 0 0 S
@@ -19,10 +19,10 @@ F
 ~
 #7801
 female elf elven~
-A Female Elf~
-A Female Elf walks around the forest, she looks at you and walks on.
+a female elf~
+A female elf walks around the forest, she looks at you and walks on.
 ~
-  The Female Elf looks quite alluring.  She wears nothing and is one with
+The female elf looks quite alluring.  She wears nothing and is one with
 the forest.  She walks quietly around and seems not to notice you.
 ~
 64 0 50 S
@@ -37,10 +37,10 @@ F
 ~
 #7802
 elf ranger~
-A Elven Ranger~
-An Elven Ranger sits here enjoying the fine weather.
+an elven ranger~
+An elven ranger sits here enjoying the fine weather.
 ~
-  This Elf looks old and worn.  He wears the scars of many battles and
+This elf looks old and worn.  He wears the scars of many battles and
 wears fighting gear.
 ~
 66 0 100 S
@@ -55,11 +55,11 @@ F
 ~
 #7803
 male elf elven~
-A Male Elf~
-A Male Elf wanders the forest.
+a male elf~
+A male elf wanders the forest.
 ~
-  This Elf looks cheerful as it walks around the forest whistling a
-little tune as he goes.
+This elf looks cheerful as it walks around the forest whistling a little
+tune as he goes.
 ~
 64 0 60 S
 6 15 15 6d8+2 1d8+2
@@ -73,10 +73,10 @@ F
 ~
 #7804
 elf guard~
-An Elf Guard~
-An Elf Guard stands here guarding the elves of this forest.
+an elf guard~
+An elf guard stands here guarding the elves of this forest.
 ~
-  He looks ready for a fight!
+He looks ready for a fight!
 ~
 66 0 100 S
 8 13 13 8d8+19 1d8+4
@@ -90,10 +90,10 @@ F
 ~
 #7805
 elven king elf~
-The Elven King~
-The Elven King sits here on his throne.
+the elven king~
+The elven king sits here on his throne.
 ~
-  This Elf looks old, but yet very strong.  He carries a grim looking
+This elf looks old, but yet very strong.  He carries a grim looking
 battle axe and wears mithril elven chainmail.
 ~
 2 0 100 S
@@ -108,10 +108,10 @@ F
 ~
 #7806
 elven elf mage royal~
-The Mage Royal~
-The Elven Mage Royal floats here.
+the Mage Royal~
+The elven Mage Royal floats here.
 ~
-  The Mage Royal wears red flowing robes and many amulets.  He mutters
+The Mage Royal wears red flowing robes and many amulets.  He mutters
 words to incantations and attacks you.
 ~
 34 0 50 S
@@ -126,11 +126,11 @@ F
 ~
 #7807
 elven elf mistress~
-An Elven Mistress~
+an elven mistress~
 A almost nude female elf relaxes on silk pillows.
 ~
-  The Elf is nude except for the jeweled headdress that she wears.  It
-glows lightly on her head.  She looks at you and winks suggestivly.
+The elf is nude except for the jeweled headdress that she wears.  It
+glows lightly on her head.  She looks at you and winks suggestively.
 ~
 2 0 50 S
 5 16 16 5d8 1d8+1
@@ -144,10 +144,10 @@ F
 ~
 #7808
 orc warrior guard~
-An Orc Warrior~
-A shabby Orc Warrior stands here.
+an orc warrior~
+A shabby orc warrior stands here.
 ~
-  An Orc Warrior is covered in battle scars.  He looks ready to take on
+An orc warrior is covered in battle scars.  He looks ready to take on
 anything.
 ~
 34 0 -100 S
@@ -162,10 +162,10 @@ F
 ~
 #7809
 orc female~
-An Orc Female~
-An ugly looking Orc Female stands here.
+an orc female~
+An ugly looking orc female stands here.
 ~
-  The Orc Female has jutting jagged teeth and looks dirty(not to mention
+The orc female has jutting jagged teeth and looks dirty (not to mention
 manly).  You can practically smell her from here.
 ~
 34 0 -50 S
@@ -180,10 +180,10 @@ F
 ~
 #7810
 orc general~
-An Orc General~
-An Orc General stands here advising the chief.
+an orc general~
+An orc general stands here advising the chief.
 ~
-  The Orc General looks like he is knowledgable in the ways of war.
+The orc general looks like he is knowledgeable in the ways of war.
 ~
 34 0 -100 S
 10 11 11 10d8+41 1d8+6
@@ -197,10 +197,10 @@ F
 ~
 #7811
 giant chief~
-The Chief~
-The Giant, chief of this tribe stands here.
+the chief~
+The giant, chief of this tribe stands here.
 ~
-  The Frost Giant looks at you and then attacks!!!!!!!!!
+The frost giant looks at you and then attacks!!!!!!!!!
 ~
 34 0 -200 S
 12 9 9 12d8+70 2d8+3
@@ -214,10 +214,10 @@ F
 ~
 #7812
 orc shaman~
-The Orc Shaman~
-The Orc Shaman stands here mixing potions.
+the orc shaman~
+The orc shaman stands here mixing potions.
 ~
-  The shaman looks very old.  He was studying when you interrupted him.
+The shaman looks very old.  He was studying when you interrupted him.
 ~
 34 0 -150 S
 12 9 9 12d8+70 2d8+3
@@ -231,10 +231,10 @@ F
 ~
 #7813
 orc acolyte~
-An Orc Acolyte~
-An Acolyte stands here chanting.
+an orc acolyte~
+An acolyte stands here chanting.
 ~
-  The Acolyte looks young and doesn't know much about magic.
+The acolyte looks young and doesn't know much about magic.
 ~
 34 0 -50 S
 6 15 15 6d8+2 1d8+2
@@ -248,10 +248,10 @@ F
 ~
 #7814
 bartender ogre~
-A Ogre Bartender~
-A large Ogre Bartender stands here serving drinks.
+an ogre bartender~
+A large ogre bartender stands here serving drinks.
 ~
-  The Ogre looks MEAN.
+The ogre looks MEAN.
 ~
 34 0 -100 S
 9 12 12 9d8+29 1d8+5
@@ -283,8 +283,8 @@ F
 #OBJECTS
 #7800
 bloody battle axe~
-a Bloody Battle Axe~
-A Bloody Battle Axe lies here.
+a bloody battle axe~
+A bloody battle axe lies here.
 ~
 ~
 5 0 8193 107
@@ -296,8 +296,8 @@ L
 9
 #7801
 mithril chainmail elven elf~
-elven Mithril Chainmail~
-A suit of Elven Mithril Chainmail sits here.
+elven mithril chainmail~
+A suit of elven mithril chainmail sits here.
 ~
 ~
 9 0 9 99
@@ -309,7 +309,7 @@ L
 8
 #7802
 jeweled headdress~
-a Jeweled Headdress~
+a jeweled headdress~
 A glowing jeweled headdress floats here.
 ~
 ~
@@ -322,7 +322,7 @@ L
 5
 #7803
 ruby amulet~
-a Ruby Amulet~
+a ruby amulet~
 A small ruby hangs on a chain here.
 ~
 ~
@@ -335,7 +335,7 @@ L
 9
 #7804
 elven sword longsword~
-an Elven Longsword~
+an elven longsword~
 A beautiful elven longsword lies here.
 ~
 ~
@@ -346,8 +346,8 @@ L
 3
 #7805
 rat~
-a dead Rat~
-A dead Rat lies here deathly still.
+a dead rat~
+A dead rat lies here deathly still.
 ~
 ~
 19 0 1 0
@@ -396,10 +396,10 @@ D3
 S
 #7801
 Trail through Elven Forest~
-  You continue to work your way through the forests thick vegetation.  You
-see elves occasionally walk out from the forest to take a peek at you.
-Tall elves in warpaint carrying large bows walk down this trail too.
-They seem not to notice you as they go off to patrol their forest.
+  You continue to work your way through the forests thick vegetation. 
+You see elves occasionally walk out from the forest to take a peek at
+you.  Tall elves in war paint carrying large bows walk down this trail
+too.  They seem not to notice you as they go off to patrol their forest.
 ~
 0 0 3
 D1
@@ -412,7 +412,7 @@ D3
 0 -1 7800
 S
 #7802
-Trail turns south~
+Trail Turns South~
   The trail looks worn and you see many more elves this far into the
 forest.  Every now and then the forest widens into a glade and elves
 gather to dance and sing.  The trail stops going west here and goes
@@ -455,8 +455,8 @@ D3
 S
 #7804
 Small Forest Glade~
-  You are standing in a small glade of trees.  You smell smoke from a fire
-and warm cooking sausages.
+  You are standing in a small glade of trees.  You smell smoke from a
+fire and warm cooking sausages.
 ~
 0 0 3
 D1
@@ -465,7 +465,7 @@ D1
 0 -1 7803
 S
 #7805
-Trail going east~
+Trail Going East~
   You stand on a small trail leading east to a small hut.  It looks as if
 not very many people use this trail, and the hut looks as if no one has
 been in it in hundreds of years.
@@ -481,7 +481,7 @@ D3
 0 -1 7803
 S
 #7806
-A small hut~
+A Small Hut~
   You are in a small dark hut.  The sun shines in through the old rotting
 shutters to light up the room, showing an old elven lady sitting in the
 middle of the room.  She appears to be a witch and she carries a bright
@@ -531,7 +531,7 @@ D2
 0 -1 7809
 S
 #7809
-Intersection of Main trail and a side trail~
+Intersection of Main Trail and a Side Trail~
   You stand on an intersection of the main trail and a side trail.  To
 the immediate south is the marble tower, while to the east and west are
 houses.
@@ -555,11 +555,11 @@ D3
 0 -1 7816
 S
 #7810
-Residential trail~
+Residential Trail~
   You are walking down a trail that leads to the houses of some of the
-elves of this forest.  To the north is the remains of a burnt down
-house.  To the south is a large noble house.  To the east the trail
-continues.  To the west leads back to the main trail.
+elves of this forest.  To the north is the remains of a burnt down house. 
+To the south is a large noble house.  To the east the trail continues. 
+To the west leads back to the main trail.
 ~
 0 0 3
 D0
@@ -576,9 +576,9 @@ D3
 0 -1 7809
 S
 #7811
-End of trail~
+End of Trail~
   You are standing at the end of the residential trail.  To the north and
-south is a commoner's home.
+south are commoners' homes.
 ~
 0 0 3
 D0
@@ -619,10 +619,10 @@ D0
 0 -1 7811
 S
 #7814
-Burnt down house~
+Burnt Down House~
   You are in the ashes of a once noble house.  It was said to be hit by
 the fire from a red dragon that once attacked this city.  The elven
-cities mage royal supposedly killed the dragon after that.
+city's Mage Royal supposedly killed the dragon after that.
 ~
 0 8 0
 D2
@@ -647,7 +647,7 @@ S
 #7816
 Residential Trail~
   You are walking on a small residential trail.  To the north and south
-are commoner's homes.
+are commoners' homes.
 ~
 0 0 3
 D0
@@ -691,7 +691,7 @@ S
 Tower Gates~
   You stand at the gates of the marble tower.  Elven guards stand here to
 keep intruders out.  To the north is the main trail and to the south is
-the tower
+the tower.
 ~
 0 0 3
 D0
@@ -720,12 +720,12 @@ D2
 0 -1 7821
 S
 #7821
-Throne room~
+Throne Room~
   As you enter the king looks up from his throne at you.  He asks you
 your business and then asks you to leave and that he hates dealing with
 bothersome outsiders.  The throne room is made of crystal except for the
-throne which is made out of ruby.  To the east is the king's bed chambers
-and up is where the mage royal stays.
+throne itself, which is made out of ruby.  To the east is the king's
+bedchambers and up is where the Mage Royal stays.
 ~
 0 8 0
 D0
@@ -742,10 +742,10 @@ D4
 0 -1 7823
 S
 #7822
-King's Bed chambers~
-  You stand in the king's bed chambers.  The room is made up of feather
-pillows and silk.  On the king's rather large bed lies a beautiful
-female elf.  She winks at you suggestivly as you approach.
+King's Bedchambers~
+  You stand in the king's bedchambers.  The room is made up of feather
+pillows and silk.  On the king's rather large bed lies a beautiful female
+elf.  She winks at you suggestively as you approach.
 ~
 0 8 0
 D3
@@ -770,8 +770,8 @@ S
 Orc Head Path~
   You are walking down a cobblestone path.  No one walks down it and
 blood stains the stones.  Along the sides of the roads are decapitated
-heads of Orcs.  As you walk a bit farther you see a sign that reads "Orcs
-ahead BEWARE!".
+heads of orcs.  As you walk a bit farther you see a sign that reads "Orcs
+ahead - BEWARE!"
 ~
 0 0 3
 D1
@@ -784,7 +784,7 @@ D3
 0 -1 7808
 S
 #7825
-Hill overlooking forest~
+Hill Overlooking Forest~
   You stand on a rather large hill over looking the forest to the west.
 The cobblestone path has ended and to the east you see smoke rise from a
 valley.  Bones litter the field before the valley to the east.
@@ -800,10 +800,10 @@ D3
 0 -1 7824
 S
 #7826
-Bone littered field~
-  You walk among the bones of many Elves and Orcs.  Occasionally you see
-the bones of a larger evil creature such as a Ogre or Bugbear.  Several
-of the hundreds of bodies seem to be no more than a couple weeks old.
+Bone Littered Field~
+  You walk among the bones of many elves and orcs.  Occasionally you see
+the bones of a larger evil creature such as a ogre or bugbear.  Several
+of the hundreds of bodies seem to be no more than a couple weeks old. 
 All of the bodies on the ground seem to have been looted except for
 rusting weapons.
 ~
@@ -835,7 +835,7 @@ D5
 0 -1 7828
 S
 #7828
-Path down to village~
+Path down to Village~
   You walk down the winding path to the village below.  Several figures
 guarding the village don't like your presence and attack.  The village
 seems to bustle with hostility, as many more orcs seem to come to aid
@@ -852,10 +852,10 @@ D4
 0 -1 7827
 S
 #7829
-Road through village~
+Road through Village~
   You are walking down a road that goes north and south through the
 village.  The village looks primitive and many large figures attack at
-your approach. Several roads seem to cross the main one further south.
+your approach.  Several roads seem to cross the main one further south.
 ~
 0 0 1
 D0
@@ -877,8 +877,8 @@ D3
 S
 #7830
 Orcish Tavern~
-  You stand in a tavern full of Orcs and several Hob-goblins.  They look
-you over and then attack.  The bartender a large Ogre jumps over the
+  You stand in a tavern full of orcs and several hobgoblins.  They look
+you over and then attack.  The bartender a large ogre jumps over the
 counter to join in the fun.
 ~
 0 8 0
@@ -889,8 +889,8 @@ D3
 S
 #7831
 Clay House~
-  You stand in a small clay house.  A small Orc family gathers here.  They
-immediately start screaming and attack.
+  You stand in a small clay house.  A small Orc family gathers here. 
+They immediately start screaming and attack.
 ~
 0 0 0
 D1
@@ -899,10 +899,10 @@ D1
 0 -1 7829
 S
 #7832
-Intersection of two roads~
-  You are walking in an intersection of the road going north and south and
-one going east and west.  To the east you see a large hut with pieces of
-corpses spread around it and covered in blood.
+Intersection of Two Roads~
+  You are walking in an intersection of the road going north and south
+and one going east and west.  To the east you see a large hut with pieces
+of corpses spread around it and covered in blood.
 ~
 0 0 1
 D0
@@ -923,11 +923,11 @@ D3
 0 -1 7838
 S
 #7833
-Large side road~
-  You are walking on a well trodden side road.  You see many foot steps
+Large Side Road~
+  You are walking on a well trodden side road.  You see many footprints
 here and to the east you see the large hut.  You can make out the pieces
-of corpses from here to be Elven. Occasionally you bump into an Orc and
-he bumps back a bit harder.  To the south you see a poor Orc's hovel.
+of corpses from here to be elven.  Occasionally you bump into an orc and
+he bumps back a bit harder.  To the south you see a poor orc's hovel.
 ~
 0 0 1
 D1
@@ -946,9 +946,8 @@ S
 #7834
 Poor Orc's Hovel~
   You are standing in one of the poorer orc's hovel.  Pieces of clay
-litter the floor and rusted tools hang on the wall.  In one of the
-hovels corners is the owner of this hovel about to eat a newly slain
-rat.
+litter the floor and rusted tools hang on the wall.  In one of the hovels
+corners is the owner of this hovel about to eat a newly slain rat.
 ~
 0 8 0
 D0
@@ -958,8 +957,8 @@ D0
 S
 #7835
 Chieftain's Hut~
-  You stand in the hut of the Chief of this tribe.  On the wall is the
-skull of a Cloud Giant.  Probably the chiefs greatest kill.  To the east
+  You stand in the hut of the chief of this tribe.  On the wall is the
+skull of a cloud giant - probably the chief's greatest kill.  To the east
 you hear the chief arguing over when to attack the elves.
 ~
 0 8 0
@@ -975,7 +974,7 @@ S
 #7836
 Main Room in Chief's Hut~
   Here stands the chief and his generals.  You see now that the chief
-himself is not a Orc, but a rather large Verbeeg.  His two generals
+himself is not a orc, but a rather large Verbeeg.  His two generals
 notice you and attack with the chief behind them.
 ~
 0 8 0
@@ -990,9 +989,9 @@ D5
 S
 #7837
 Treasure Room~
-  You are standing in the treasure room of the Orc tribe.  You see before
-you a mound of gold in which the Orcs have gotten from the slain Elves
-and from their plundering's of other cities.
+  You are standing in the treasure room of the orc tribe.  You see before
+you a mound of gold in which the orcs have gotten from the slain elves
+and from their plundering of other cities.
 ~
 0 8 0
 D4
@@ -1018,7 +1017,7 @@ D3
 S
 #7839
 Acolyte Camp~
-  You are standing in the middle of the acolyte camp.  Many young Orcs
+  You are standing in the middle of the acolyte camp.  Many young orcs
 stand here chanting and moving there hands to complete incantations.  As
 they see you they hurl there new found spells and attack.
 ~
@@ -1029,10 +1028,10 @@ D1
 0 -1 7838
 S
 #7840
-Main road through Orc Village~
-  You are walking down the main road in the village.  Few Orcs walk the
-streets, but any who do attack you.  To the south you see a lone small
-hut.  To the east and west are clay houses.
+Main Road through Orc Village~
+  You are walking down the main road in the village.  Few orcs walk the
+streets, but any who do will attack you on sight.  To the south you see a
+lone small hut.  To the east and west are clay houses.
 ~
 0 0 1
 D0
@@ -1077,8 +1076,8 @@ S
 #7843
 Shaman's Hut~
   You have entered a small hut.  It is filled with various spell
-components and potions line the shelves on the walls.  A small Orc stops
-his studies to acknowledge you...he attacks.
+components and potions line the shelves on the walls.  A small orc stops
+his studies to acknowledge you... before he attacks.
 ~
 0 8 0
 D0
@@ -1087,12 +1086,11 @@ D0
 0 -1 7840
 S
 #7844
-Trail to forest~
-You walk along a small trail that weaves its way around large trees and
-bushes. You struggle to get through the vegetation.  You here singing to
-the east and hear pipe music.  The trees get larger and a great forest is
-a ways off east.  You breath in the fresh air and your heart is full of
-joy as you skip down the path toward the forest. 
+Trail to Forest~
+  You walk along a small trail that weaves its way around large trees and
+bushes.  You struggle to get through the vegetation.  You hear singing to
+the east and pipe music.  The trees get larger and a great forest is a
+ways off east.  
 ~
 0 0 3
 D1
@@ -1105,11 +1103,11 @@ D3
 0 0 31035
 S
 #7845
-Trail through beginning of forest~
-You walk along a trail full of thick vegetation.  The undergrowth here is
-so thick you find it hard to move around.  The singing and pipe music
-becomes louder as you approach east to the forest.  As you look southeast
-you see the tip of a white tower barely escape the canopy of the forest.
+Trail through Beginning of Forest~
+  You walk along a trail full of thick vegetation.  The undergrowth here
+is so thick you find it hard to move around.  The singing and pipe music
+becomes louder in the forest to the east.  As you look southeast you see
+the tip of a white tower barely escape the canopy of the forest.
 ~
 0 0 0
 D1

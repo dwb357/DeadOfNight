@@ -59,7 +59,7 @@ jorge musician carnival~
 Jorge the musician~
 Jorge the musician is rocking the house on his mandolin.
 ~
-Jorge the Musician is legendary for his music abilities.  With hair
+Jorge the musician is legendary for his music abilities.  With hair
 flowing in the wind and women pulling uncontrollably at his body, he
 looks like the ultimate musician.
 ~
@@ -163,7 +163,7 @@ Bertha the fat lady~
 Bertha the fat lady stands here with boards creaking beneath her.
 ~
 You are astounded by the weight of Bertha.  The carnival must spend a
-large share of it's profits just to keep her fed!
+large share of its profits just to keep her fed!
 ~
 130 0 500 L 0
 6 15 15 6d8+2 1d8+2
@@ -184,7 +184,7 @@ fat man billy carnival~
 Billy the fat man~
 Billy the fat man stands here causing a shift in the gravitational pull.
 ~
-Holy Crap!  Billy is even fatter than his wife Bertha!  He is hoping that
+Holy crap!  Billy is even fatter than his wife Bertha!  He is hoping that
 if you give him some food Bertha won't notice!
 ~
 130 0 100 L 0
@@ -279,8 +279,8 @@ jester carnival~
 the carnival jester~
 The jester is here telling jokes.
 ~
-The jester is here, think he is very humorous.  But many people in the
-audience don't feel the same.
+The jester is here, thinking he is very humorous.  Judging from the
+expressions, few people in the audience feel the same.
 ~
 130 0 100 L 0
 5 16 16 20 1d8+1
@@ -342,9 +342,10 @@ You hear the sounds of lances clashing together.
 #7517
 spectator carnival~
 a spectator~
-A spectator is here cheering loudly.
+A spectator is here, cheering loudly.
 ~
-The spectator cheers at the top of his lungs sounding very blood-thirsty.
+The spectator cheers at the top of his lungs, sounding very
+blood-thirsty.
 ~
 130 0 100 L 0
 4 17 17 13 1d8+0
@@ -388,8 +389,8 @@ assistant carnival~
 the voluptuous assistant~
 Presto's beautiful assistant stands here, assisting.
 ~
-As you look at Presto's gorgeous assistant, you notice a rise in your
-armor.  Her deep blue eyes captivate you.
+She is beautiful, with deep blue eyes that would captivate most men.  And
+maybe even a few women!
 ~
 130 0 100 L 0
 4 17 17 13 1d8+0
@@ -408,7 +409,7 @@ You hear giggling nearby.
 #7520
 strong man carnival~
 the strong man~
-The strong man stands here lifting heavy objects.
+The strong man stands here, lifting heavy objects.
 ~
 This guy is obviously a distant relative to Hercules.  His muscles bulge
 in anticipation of lifting another heavy object and you hope he doesn't
@@ -547,7 +548,7 @@ stallion horse carnival~
 a large stallion~
 A large stallion runs freely in the tall grass.
 ~
-It is a magnificent beast. It would make a fine steed, if you could only
+It is a magnificent beast.  It would make a fine steed, if you could only
 ride.
 ~
 2097154 0 0 A 0
@@ -635,13 +636,13 @@ F
 #7532
 merchant carnival man~
 a scruffy looking merchant~
-A scruffy looking merchant trys to hawk you his wares.
+A scruffy looking merchant tries to hawk you his wares.
 ~
 You look at a short stocky man.  He's carrying around a box of junk
 trying to sell some of it.
 ~
 68 0 0 A 0
-10 11 11 10d8+41 1d8+6
+10 11 1 10d8+41 1d8+6
 1569 10000
 7 7 1
 S
@@ -663,7 +664,7 @@ A well made mandolin lies here
 #7501
 dagger throw~
 a dagger of throwing~
-A small dagger lays almost hidden on the ground.
+A small dagger lies almost hidden on the ground.
 ~
 ~
 5 0 57345 0
@@ -674,7 +675,7 @@ L
 #ROOMS
 #7500
 In Front of a Medieval Carnival~
-  You are at the front entrance of a strange bazaar, you see people
+  You are at the front entrance of a strange bazaar; you see people
 rushing in to enjoy themselves.  Little children run around underfoot
 glowing with the excitement of the carnival finally stopping by their
 town.
@@ -691,7 +692,7 @@ D3
 S
 #7501
 Medieval Carnival~
-  You are standing amidst a strange bazaar, food and the smell of animals
+  You are standing amidst a strange bazaar; food and the smell of animals
 waft through this place.  You hear the sounds of people enjoying
 themselves and the murmur of their conversations.  You hear the carnival
 workers urge people to come in their tents to see their exhibits.
@@ -716,10 +717,10 @@ D3
 S
 #7502
 Music Tent~
-  You are a tent filled with people enjoying themselves, drinking
-ale and eating food.  Minstrels play music for the crowds enjoyment
-a little off key but relaxing nevertheless.  The smell of food and
-horses blend together with a unique outcome of a scent.
+  You are a tent filled with people enjoying themselves, drinking ale and
+eating food.  Minstrels play music for the crowds enjoyment - a little
+off key but relaxing nevertheless.  The smell of food and horses blend
+together with a unique outcome of a scent.
 ~
 0 8 0
 D2
@@ -729,10 +730,9 @@ D2
 S
 #7503
 Food Stand~
-  You are in what seems to be a place to get a bite to eat, the heat
-from the open stove makes the place close to 120 degrees.  The cook
-sweats over the flaming grill and raises an eyebrow as you enter the
-tent.
+  You are in what seems to be a place to get a bite to eat; the heat from
+the open stove makes the place close to 120 degrees.  The cook sweats
+over the flaming grill and raises an eyebrow as you enter the tent.
 ~
 0 8 0
 D0
@@ -742,10 +742,9 @@ D0
 S
 #7504
 Medieval Carnival~
-  You are standing amidst a strange bazaar, merchants wander by
-peddling there wares, you feel a little crowded as people push and
-shove to get by each other.  The dust is a little stirred up and it
-makes you *cough*.
+  You are standing amidst a strange bazaar; merchants wander by peddling
+there wares, you feel a little crowded as people push and shove to get by
+each other.  The dust is a little stirred up and it makes you *cough*.
 ~
 0 8 0
 D0
@@ -767,9 +766,9 @@ D3
 S
 #7505
 Fun House~
-  You are entering the Funhouse, The Carnival worker says 'Good
-Luck! ', and snickers softly under his breath.  You wonder if this
-fun house is going to be all fun.
+  You are entering the Funhouse, the carnival worker says 'Good luck!'
+and snickers softly under his breath.  You wonder if this fun house is
+going to be all fun.
 ~
 0 8 0
 D0
@@ -783,9 +782,9 @@ D2
 S
 #7506
 Hall of Mirrors~
-  You see many reflections of yourself in many strange mirrors, some
-make you fat some make you about 3 inches tall.  You feel a little
-disoriented making the exit hard to find.
+  You see many reflections of yourself in many strange mirrors, some make
+you fat some make you about three inches tall.  You feel a little 
+disoriented, making the exit hard to find.
 ~
 0 8 0
 D0
@@ -807,9 +806,8 @@ D3
 S
 #7507
 Hall of Mirrors~
-  You feel a little disoriented, and get a strange sense of
-deja-vu. All the exits look the same and you can't seem to find your
-way out.
+  You feel a little disoriented, and get a strange sense of deja-vu.  All
+the exits look the same and you can't seem to find your way out.
 ~
 0 8 0
 D0
@@ -831,9 +829,9 @@ D3
 S
 #7508
 Hall of Mirrors~
-  You are standing among many reflections of yourself, some short some
-small some make you fat.  You feel disoriented and find the exit hard
-to find.
+  You are standing among many reflections of yourself, some short, some
+small, some make you fat.  You feel disoriented and find the exit hard to
+find.
 ~
 0 8 0
 D0
@@ -855,10 +853,10 @@ D3
 S
 #7509
 Freak Show~
-  You are standing in front of the Freak show exhibit, people come out
-of here with a look of disbelief.  You have only heard rumors about
-the oddities of nature that ride with this carnival.  The Carnival
-worker snickers under his breath and says 'Enjoy the show!  '
+  You are standing in front of the freak show exhibit, people come out of
+here with a look of disbelief.  You have only heard rumors about the
+oddities of nature that ride with this carnival.  The carnival worker
+snickers under his breath and says 'Enjoy the show!'
 ~
 0 8 0
 D0
@@ -872,10 +870,9 @@ D2
 S
 #7510
 Freak Show Exhibit~
-  You are wandering through the freak show exhibit, you gape at the
-oddities and are amazed at the strange creatures that preside here.
-You wonder if the freaks are for real, but take it with a grain of
-salt.
+  You are wandering through the freak show exhibit, gaping at the
+oddities and are amazed at the strange creatures that preside here.  You
+wonder if the freaks are for real, but take it with a grain of salt.
 ~
 0 8 0
 D0
@@ -898,9 +895,9 @@ S
 #7511
 Fat Freak Exhibit~
   You are amazed at the astounding weight of these individuals, you
-figure that their diet has been a lot more than just the bread and
-water you are use to.  They are squeezed together side by side and
-you feel a sense of sadness for their living conditions.
+figure that their diet has been a lot more than just bread and water. 
+They are squeezed together side by side and you feel a sense of sadness
+for their living conditions.
 ~
 0 8 0
 D3
@@ -922,9 +919,9 @@ D1
 S
 #7513
 Odd Animals Exhibit~
-  You are at the freak animals show, you look around and see many
-types of strange creatures.  You could swear some of them are fake,
-but some are just too strange to be not for real.
+  You are at the freak animals show, you look around and see many types
+of strange creatures.  You could swear some of them are fake, but some
+are just too strange to be not for real.
 ~
 0 8 0
 D0
@@ -939,9 +936,9 @@ S
 #7514
 Half Breeds Exhibit~
   You are among the outcast of two societies, neglected by both their
-races these people are frowned upon because they aren't full blooded
-in one race.  Most people of this nature live in exile there whole
-life or take up with the carnival as there only means of living.
+races.  These people are frowned upon because they aren't full blooded in
+one race.  Most people of this nature live in exile their whole life or
+take up with the carnival as their only means of living.
 ~
 0 8 0
 D3
@@ -951,9 +948,9 @@ D3
 S
 #7515
 Medieval Carnival~
-  You are amidst a strange bazaar, crowded with all kind of
-people. Everyone seems to be enjoying themselves and are excited that
-the carnival has finally stopped by their town!
+  You are amidst a strange bazaar, crowded with all kind of people. 
+Everyone seems to be enjoying themselves and is excited that the carnival
+has finally stopped by their town!
 ~
 0 8 0
 D0
@@ -975,10 +972,10 @@ D3
 S
 #7516
 Entrance to the Jousting Exhibit~
-  You are at the entrance to the Jousting exhibit, people gape in awe
-at these fearless knights who risk life and limb for the entertainment
-of others.  The Carnival worker snickers under his breath and says
-'Enjoy the show!  '
+  You are at the entrance to the jousting exhibit, people gape in awe at
+these fearless knights who risk life and limb for the entertainment of
+others.  The carnival worker snickers under his breath and says 'Enjoy
+the show!'
 ~
 0 8 0
 D0
@@ -1000,10 +997,10 @@ D3
 S
 #7517
 Jousting Yard~
-  You are on the jousting field you dodge out of the way of the
-knights on their horses.  The medics are always on stand by here
-because getting hurt is part of this game.  The spectators cheer as
-the knights' lances makes contact!
+  You are on the jousting field - you dodge out of the way of the knights
+on their horses.  The medics are always on stand by here because getting
+hurt is part of this game.  The spectators cheer as the knights' lances
+makes contact!
 ~
 0 8 0
 D1
@@ -1021,9 +1018,9 @@ D3
 S
 #7518
 Jousting Yard~
-  You are where valiant knights practice the dangerous sport of
-jousting, people cheer as the knights lances make contact!  You have
-to avoid being trampled less yours!
+  You are where valiant knights practice the dangerous sport of jousting,
+people cheer as the knights lances make contact!  You have move quickly
+to avoid being trampled!
 ~
 0 8 0
 D0
@@ -1042,10 +1039,10 @@ D3
 S
 #7519
 Jousting Yard~
-  You are where valiant knights practice the sport of jousting.
-They look at you and smirk, thinking you are no competition for them.
-You avoid being trampled by the racing horses and the crowd CHEERS
-with excitement!
+  You are where valiant knights practice the sport of jousting.  They
+look at you and smirk, thinking you are no competition for them.  You
+avoid being trampled by the racing horses and the crowd CHEERS with
+excitement!
 ~
 0 8 0
 D0
@@ -1063,9 +1060,9 @@ D2
 S
 #7520
 Spectator Stands~
-  You are among the very excited spectators, cheers and boo's echo
-from here as the crowd favorites come out of the competitors pit.
-The crowd seems blood thirsty and ready for some one to get hurt.
+  You are among the very excited spectators, cheers and boo's echo from
+here as the crowd favorites come out of the competitors pit.  The crowd
+seems bloodthirsty and ready for someone to get hurt.
 ~
 0 8 0
 D0
@@ -1080,8 +1077,8 @@ S
 #7521
 Spectator Stands~
   The crowd CHEERS at the sight of blood, and chants the name of the
-victor as he exits the field.  it is quite obvious people are here
-to see someone get hurt!
+victor as he exits the field.  It is quite obvious people are here to see
+someone get hurt!
 ~
 0 8 0
 D0
@@ -1095,10 +1092,9 @@ D1
 S
 #7522
 Competitors Pit~
-  Valiant warriors sharpen their lances and prepare for battle.
-They look up at you and sneer and say 'You aren't no competition, go
-home kid.'  Then they laugh among themselves and point at you making
-you feel angry.
+  Valiant warriors sharpen their lances and prepare for battle.  They
+look up at you and sneer and say 'You aren't no competition, go home
+kid.'  Then they laugh among themselves and point at you.
 ~
 0 8 0
 D2
@@ -1109,8 +1105,8 @@ S
 #7523
 Horse Stables~
   You are standing in the horse stables, the smell of manure permeates
-your nostril.  Mighty fine steeds are here being brushed and groomed
-in preparation for battle.
+your nostrils.  Mighty fine steeds are here being brushed and groomed in
+preparation for battle.
 ~
 0 8 0
 D2
@@ -1120,9 +1116,9 @@ D2
 S
 #7524
 Jester's Tent~
-  You are in the tent where people are sitting around enjoying
-themselves drinking ale and laughing at the stupid jokes.  Some of the
-more seasoned adventurers don't find the jesters quite so amusing.
+  You are in the tent where people are sitting around enjoying themselves
+drinking ale and laughing at the stupid jokes.  Some of the more seasoned
+adventurers don't find the jesters quite so amusing.
 ~
 0 8 0
 D0
@@ -1144,9 +1140,9 @@ D3
 S
 #7525
 Stage One~
-  A comedian struggles on stage to make the people laugh and you can
-see him sweat under the pressure.  Most people here are so drunk that
-they will laugh at anything so this makes the job quite a bit easier.
+  A comedian struggles on stage to make the people laugh and you can see
+him sweat under the pressure.  Most people here are so drunk that they
+will laugh at anything, which makes the job quite a bit easier.
 ~
 0 8 0
 D3
@@ -1168,10 +1164,9 @@ D0
 S
 #7527
 Stage Three~
-  This is the third stage of the jester's tent.  The performer
-on stage urges YOU yes YOU to jump on stage and be a part of the
-act, he promises to make you disappear and you wonder if he means
-permanently?
+  This is the third stage of the jester's tent.  The performer on stage
+urges YOU - yes YOU - to jump on stage and be a part of the act.  He
+promises to make you disappear... hopefully he doesn't mean permanently!
 ~
 0 8 0
 D1
@@ -1185,10 +1180,9 @@ D3
 S
 #7528
 On the Stage~
-  You are standing on the stage feeling quite embarrassed that everyone
-has their eye on you.  The Magician says 'Tonight I am going to make
-this person DISAPPEAR!'  Your pulse races a little as his sultry
-assistant leads you behind a curtain.
+  You are standing on the stage, the center of everyone's attention.  The
+magician says 'Tonight I am going to make this person DISAPPEAR!'  Your
+pulse races a little as his sultry assistant leads you behind a curtain.
 ~
 0 0 -1 40 7529 1 0
 D1
@@ -1197,10 +1191,10 @@ D1
 0 -1 7527
 S
 #7529
-You FALL through a trapdoor!~
-  You are now under the stage, you hear people ooooing and awwwing
-at the fact that you have disappeared.  You only wish the Magicians
-beautiful assistant had fallen down here with you.
+You FALL through a Trapdoor!~
+  You are now under the stage, you hear people ooooing and aahhing at the
+fact that you have disappeared.  Wonder how many other people have fallen
+down here and been forgotten?
 ~
 0 12 0
 D4
@@ -1210,9 +1204,9 @@ D4
 S
 #7530
 Carnival Exit~
-  You are at the other end of the Carnival where it loops around
-to take you back where you entered from.  It makes it much easier
-for the workers here to herd the people.
+  You are at the other end of the carnival where it loops around to take
+you back where you entered from.  It makes it much easier for the workers
+here to herd the people.
 ~
 0 8 0
 D1
@@ -1226,7 +1220,7 @@ D3
 S
 #7531
 Hall of Mirrors~
-You see mirrors everywhere!  How do I get out of this place?
+  You see mirrors everywhere!  How do I get out of this place?
 ~
 0 0 0
 D0
@@ -1248,7 +1242,7 @@ D3
 S
 #7532
 Hall of Mirrors~
-Mirrors, Mirrors everywhere.  This house isn't so much fun anymore.
+  Mirrors, mirrors everywhere.  This house isn't so much fun anymore.
 ~
 0 0 0
 D0
@@ -1270,7 +1264,7 @@ D3
 S
 #7533
 Hall of Mirrors~
-Mirrors, Mirrors everywhere.  This house isn't so much fun anymore.
+  Mirrors, mirrors everywhere.  This house isn't so much fun anymore.
 ~
 0 0 0
 D0
@@ -1292,7 +1286,7 @@ D3
 S
 #7534
 Hall of Mirrors~
-Mirrors, Mirrors everywhere.  This house isn't so much fun anymore.
+  Mirrors, mirrors everywhere.  This house isn't so much fun anymore.
 ~
 0 0 0
 D0
@@ -1314,7 +1308,7 @@ D3
 S
 #7535
 Medieval Carnival~
-You are standing amidst a strange bazaar.  People are milling about
+  You are standing amidst a strange bazaar.  People are milling about
 having a good time.  You hear the workings calling out to you to come
 into their tent to play the games they have.
 ~
@@ -1338,8 +1332,8 @@ D3
 S
 #7536
 Fun and Games~
-You duck into a tent and feel an intense heat on your face.  You realize
-that you've entered the fire eaters tent.
+  You duck into a tent and feel an intense heat on your face.  You
+realize that you've entered the fire eaters tent.
 ~
 0 0 0
 D2
@@ -1349,9 +1343,9 @@ D2
 S
 #7537
 Fun and Games~
-You wander into a small tent that is cramped and crowded.  There's a hush
-in the air.  It looks like there's a young girl tied to a board.  Is that
-man going to throw something at her?
+  You wander into a small tent that is cramped and crowded.  There's a
+hush in the air.  It looks like there's a young girl tied to a board.  Is
+that man going to throw something at her?
 ~
 0 0 0
 D0
@@ -1361,9 +1355,8 @@ D0
 S
 #7538
 Hall of Mirrors~
-  You feel a little disoriented, and get a strange sense of
-deja-vu. All the exits look the same and you can't seem to find your
-way out.
+  You feel a little disoriented, and get a strange sense of deja-vu.  All
+the exits look the same and you can't seem to find your way out.
 ~
 0 8 0
 D0
@@ -1385,9 +1378,8 @@ D3
 S
 #7539
 Hall of Mirrors~
-  You feel a little disoriented, and get a strange sense of
-deja-vu. All the exits look the same and you can't seem to find your
-way out.
+  You feel a little disoriented, and get a strange sense of deja-vu.  All
+the exits look the same and you can't seem to find your way out.
 ~
 0 8 0
 D0
@@ -1409,9 +1401,8 @@ D3
 S
 #7540
 Hall of Mirrors~
-  You feel a little disoriented, and get a strange sense of
-deja-vu. All the exits look the same and you can't seem to find your
-way out.
+  You feel a little disoriented, and get a strange sense of deja-vu.  All
+the exits look the same and you can't seem to find your way out.
 ~
 0 8 0
 D0
@@ -1433,9 +1424,8 @@ D3
 S
 #7541
 Hall of Mirrors~
-  You feel a little disoriented, and get a strange sense of
-deja-vu. All the exits look the same and you can't seem to find your
-way out.
+  You feel a little disoriented, and get a strange sense of deja-vu.  All
+the exits look the same and you can't seem to find your way out.
 ~
 0 8 0
 D0
@@ -1457,9 +1447,8 @@ D3
 S
 #7542
 Hall of Mirrors~
-  You feel a little disoriented, and get a strange sense of
-deja-vu. All the exits look the same and you can't seem to find your
-way out.
+  You feel a little disoriented, and get a strange sense of deja-vu.  All
+the exits look the same and you can't seem to find your way out. 
 ~
 0 8 0
 D0
@@ -1481,9 +1470,8 @@ D3
 S
 #7543
 Hall of Mirrors~
-  You feel a little disoriented, and get a strange sense of
-deja-vu. All the exits look the same and you can't seem to find your
-way out.
+  You feel a little disoriented, and get a strange sense of deja-vu.  All
+the exits look the same and you can't seem to find your way out.
 ~
 0 8 0
 D0
@@ -1505,9 +1493,8 @@ D3
 S
 #7544
 Hall of Mirrors~
-  You feel a little disoriented, and get a strange sense of
-deja-vu. All the exits look the same and you can't seem to find your
-way out.
+  You feel a little disoriented, and get a strange sense of deja-vu.  All
+the exits look the same and you can't seem to find your way out.
 ~
 0 8 0
 D0
@@ -1529,9 +1516,8 @@ D3
 S
 #7545
 Hall of Mirrors~
-  You feel a little disoriented, and get a strange sense of
-deja-vu. All the exits look the same and you can't seem to find your
-way out.
+  You feel a little disoriented, and get a strange sense of deja-vu.  All
+the exits look the same and you can't seem to find your way out.
 ~
 0 8 0
 D0
