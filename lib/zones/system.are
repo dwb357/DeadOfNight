@@ -1083,7 +1083,7 @@ You see a bright ball of light
 ~
 1 65 81921 0
 0 0 -1 0
-0 40 10
+1 40 10
 #416
 scrap scraps pile~
 A pile of scraps~
@@ -1851,7 +1851,7 @@ A very important document for newbies is here.
 ~
 13 0 1 0
 0 0 0 0
-0 1 0
+1 1 0
 P
 book
 L
@@ -1864,7 +1864,7 @@ A quest token worth 1 point is here.
 ~
 12 0 16385 0
 0 0 0 0
-0 0 0
+1 0 0
 #496
 quest token 5~
 a 5 point quest token~
@@ -1873,7 +1873,7 @@ A quest token worth 5 points is here.
 use~
 12 0 16385 0
 0 0 0 0
-0 0 0
+1 0 0
 #498
 dagger warrior~
 a dagger~
@@ -1937,7 +1937,7 @@ You don't see a ball of darkness.
 ~
 1 64 16385 0
 0 0 -1 -100
-0 40 10
+1 40 10
 #504
 quest bag baggie~
 a clear plastic baggie~
@@ -1946,7 +1946,7 @@ A clear plastic baggie isn't lying here on the ground.
 use~
 15 268435456 16385 0
 300 0 0 0
-0 0 -1
+1 0 -1
 #505
 backpack pack leather druid~
 a druid's leather backpack~
