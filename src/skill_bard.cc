@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/04 05:07:12 $
-*  $Revision: 1.18 $
+*  $Date: 1998/08/15 06:18:25 $
+*  $Revision: 1.19 $
 */
 #include "config.h"
 
@@ -39,7 +39,7 @@
 #include "sblock.h"
 #include "fight.h"
 
-#include <vector>
+#include "skill_sorter.h"
 
 /* a macro to make declaring basic skills, right now none of these
    are usable to smart mobs.  Eventually they'll need to be done
@@ -237,7 +237,7 @@ void SongInfo::boot(const char* file)
 	    while(*ptr == '\r')
 		ptr++;
 	    
-	    song->lines.push_back(strdup(ptr));
+	    song->lines.push_back(str_dup(ptr));
 	}
 	while((ptr = strtok(NULL, "\n")));
 
@@ -467,75 +467,81 @@ void do_sing(struct char_data *ch, char *argument, int cmd)
     if(!(song = SongInfo::find(title)) || !song->title)
     {
 	send_to_char("You babble incoherently\n\r", ch);
-	act("$n babbles incoherently.", FALSE, ch, NULL, NULL, TO_ROOM);
+	act("$n babbles incoherently.",
+	    FALSE, ch, NULL, NULL, TO_ROOM);
+	return;
     }
 
     // make sure we're sufficient level to sing it
-    else if(song->min_level[BARD_LEVEL_IND] > GET_LEVEL(ch, BARD_LEVEL_IND))
+    if(song->min_level[BARD_LEVEL_IND] > GET_LEVEL(ch, BARD_LEVEL_IND))
     {
 	send_to_char("You don't remember hearing of it.\n\r", ch);
+	return;
     }
 
     // make sure we've learned it at least a little
-    else if(!ch->skills  || !ch->skills[song->skill].learned)
+    if(!ch->skills  || !ch->skills[song->skill].learned)
     {
 	send_to_char("You haven't learned it yet.\n\r", ch);
+	return;
     }
     
     // violent action in peaceful room?
-    else if(IS_SET(song->targets, TAR_VIOLENT) &&
-	    check_peaceful(ch, "Impolite actions are banned here.\n\r"))
+    if(IS_SET(song->targets, TAR_VIOLENT) &&
+       check_peaceful(ch, "Impolite actions are banned here.\n\r"))
     {
 	return;
     }
 
     // if it needs an instrument they must have either the instrument
     // or acappella skill
-    else if(IS_SET(song->flags, SONG_INSTRUMENT) &&
-	    !has_instrument(ch, song->instrument))
+    if(IS_SET(song->flags, SONG_INSTRUMENT) &&
+       !has_instrument(ch, song->instrument))
     {
 	if(!can_do(ch, SKILL_ACAPPELLA, true))
 	{
 	    send_to_char(
-"Hey Maestro, you don't have the right instrument!\n\r", ch);
+		"Hey Elvis, you don't have the right instrument!\n\r", ch);
 	    return;
 	}
 	else
 	    send_to_char(
-"You do the best you can with no accompaniment\n\r", ch);
+		"You do the best you can with no accompaniment\n\r", ch);
     }
 
     // tell the world ALL about it
-    else
-    {
-	send_to_char("You sing a bardic tale.\n\r", ch);
-	act("$n begins a bardic tale.", FALSE, ch, NULL, NULL, TO_ROOM);
+    send_to_char("You sing a bardic tale.\n\r", ch);
+    act("$n begins a bardic tale.", FALSE, ch, NULL, NULL, TO_ROOM);
 
-	// create the periodic event which will actually do the singing.
-	// Note that unlike normal events, we fire songs off with a
-	// process so that they immediately sing the first line
-	event = new bardic_event_t(ch, song, 0);
-	event->process(0);
-    }
+    // create the periodic event which will actually do the singing.
+    // Note that unlike normal events, we fire songs off with a
+    // process so that they immediately sing the first line
+    event = new bardic_event_t(ch, song, 0);
+    event->process(0);
 }
 
 // list out the songs known to the system, probably should skip the
 // ones that haven't been initialized, but we don't for now
 void do_songs(struct char_data *ch, char *argument, int cmd)
 {
-    int i;
     string_block sb;
-    spell_info::iterator it;
+    sorted_skills	skills(BARD_LEVEL_IND,
+			       GET_LEVEL(ch, BARD_LEVEL_IND),
+			       false);
+    spell_info*		spell;
 
-    sb.printf("Title                   Level\n\r", "Title");
+    sb.printf("Level Name            Title\n\r");
   
-    for(i = 1, it = spell_info::begin() ; it != spell_info::end() ; ++it, ++i)
+    while(!skills.empty())
     {
-	SongInfo*	song = (SongInfo*) (*it).second;
+	SongInfo*	song = (SongInfo*) skills.top();
+	skills.pop();
 
-	if(song->type() == SPELL_TYPE_SONG)
-	    sb.printf("%-25s  %3d\n\r", 
-		      song->name, song->min_level[BARD_LEVEL_IND]);
+	if(song->type() == SPELL_TYPE_SONG && song->title)
+	    sb.printf(" %3d  %-15s %s\n\r", 
+		      song->min_level[BARD_LEVEL_IND],
+		      song->name, 
+		      song->title);
     }
 
     sb.page_string(ch);
@@ -589,6 +595,12 @@ class SPELL_CLASS(valor) : public SongInfo
 REGISTER_SONG(valor, 0);
 #endif
 
+
+//
+// song implementations begin here, most of them are pretty straight
+// forward since the majority of the work is done generically by the
+// various functions and events above.
+//
 
 class SPELL_CLASS(sugar_plum) : public SongInfo
 {
@@ -654,6 +666,35 @@ class SPELL_CLASS(lumberjack) : public SongInfo
     }
 };
 REGISTER_SONG(lumberjack, 11);
+
+
+class SPELL_CLASS(hiho) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(hiho)(void)
+	: SongInfo("hi ho",  SONG_HIHO, 25, TAR_AREA, levels) {
+    }
+
+    virtual void spell(byte level, char_data *ch,
+		       int type, char_data *victim,
+		       obj_data *tar_obj) {
+	int dam = 5 * max(1, level);
+
+	if(GET_MOVE(victim) < GET_MAX_MOVE(victim))
+	{
+	    send_to_char("You feel refreshed.\n\r", victim);
+#if 0
+	    // this is really spammy perhaps, let's leave it out for now
+	    act("$n feels refreshed.",TRUE, victim, 0, 0, TO_ROOM);
+#endif
+
+	    use_move(victim, -dam);
+	}
+    }
+};
+REGISTER_SONG(hiho, 23);
 
 
 bool is_instrument(obj_data* obj, int instrument)

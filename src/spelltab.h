@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 06:09:44 $
-*  $Revision: 1.7 $
+*  $Date: 1998/08/15 07:14:23 $
+*  $Revision: 1.8 $
 */
 
 #include <map>
@@ -179,55 +179,6 @@ static SPELL_CLASS(name) name##_register;
 static byte name##_levels[] = { ma, cl, wa, th, pa, dr, ps, ra, sh, ba};\
 static SkillInfo name##_register(#name, num, tar, name##_levels);
 
-
-//
-// a couple of utility classes to enable you to get a list of skills
-// sorted by level for a given class
-//
-#include <stack.h>
-
-class skill_sorter
-{
-public:
-    skill_sorter(void)		{ mClss = 0;    }
-
-    void set_class(int iClss)	{ mClss = iClss; }
-
-    bool operator()(const spell_info*& a, const spell_info*& b) const {
-	if(a->type() < b->type())
-	    return false;
-	else if(a->type() > b->type())
-	    return true;
-	else
-	    return a->min_level[mClss] > b->min_level[mClss];
-    }
-
-private:
-    int mClss;
-};
-
-class sorted_skills :
-    public priority_queue< vector<spell_info*>, skill_sorter>
-{
-public:
-    sorted_skills(int clss, int max = -1) {
-	spell_info*		spell;
-	spell_info::iterator	it;
-
-	comp.set_class(clss);
-
-	for(it = spell_info::begin() ; it != spell_info::end() ; ++it)
-	{
-	    spell = (*it).second;
-	
-	    if(!spell->min_level[clss])
-		continue;
-
-	    if(max == -1 || spell->min_level[clss] <= max)
-		push(spell);
-	}
-    }
-};
 
 #endif
 

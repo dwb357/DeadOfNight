@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1998/08/04 05:07:13 $
- *  $Revision: 1.22 $
+ *  $Date: 1998/08/06 03:09:54 $
+ *  $Revision: 1.23 $
  */
 
 #include "config.h"
@@ -27,55 +27,11 @@
 #include "channels.h"
 #include "sblock.h"
 
-#include <vector>
-#include <stack.h>
+#include "skill_sorter.h"
 
 void ShowPracs(struct char_data* ch, int max, int clss);
 void PracSpell(struct char_data* ch, int max, int clss, char* arg);
 int GainLevel(struct char_data *ch, int clss, struct char_data* mast);
-
-class skill_sorter
-{
-public:
-    skill_sorter(void)		{ mClss = 0;    }
-
-    void set_class(int iClss)	{ mClss = iClss; }
-
-    bool operator()(const spell_info*& a, const spell_info*& b) const {
-	if(a->type() < b->type())
-	    return false;
-	else if(a->type() > b->type())
-	    return true;
-	else
-	    return a->min_level[mClss] > b->min_level[mClss];
-    }
-
-private:
-    int mClss;
-};
-
-class sorted_skills :
-    public priority_queue< vector<spell_info*>, skill_sorter>
-{
-public:
-    sorted_skills(int clss, int max = -1) {
-	spell_info*		spell;
-	spell_info::iterator	it;
-
-	comp.set_class(clss);
-
-	for(it = spell_info::begin() ; it != spell_info::end() ; ++it)
-	{
-	    spell = (*it).second;
-	
-	    if(!spell->min_level[clss])
-		continue;
-
-	    if(max == -1 || spell->min_level[clss] <= max)
-		push(spell);
-	}
-    }
-};
 
 /*************************/
 /*** Guildmaster procs ***/
@@ -196,7 +152,7 @@ void ShowPracs(struct char_data* ch, int max, int clss)
     print_ch(ch, "You have got %d practice sessions left.\n\r\n\r",
 	     ch->spells_to_learn);
     
-    sorted_skills	skills(clss, max);
+    sorted_skills	skills(clss, max, true);
     spell_info*		spell;
 
     if(!skills.empty() && skills.top()->type() == SPELL_TYPE_SPELL)
@@ -479,7 +435,7 @@ void do_practice(struct char_data *ch, char *arg, int cmd)
 	return;
     }
   
-    sorted_skills	skills(clss);
+    sorted_skills	skills(clss, -1, true);
     spell_info*		spell;
 
     if(!skills.empty() && skills.top()->type() == SPELL_TYPE_SPELL)

@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:30 $
-*  $Revision: 1.98 $
+*  $Date: 1998/08/04 05:07:09 $
+*  $Revision: 1.99 $
 ************************************************************************* */
 
 #include "config.h"
@@ -798,6 +798,11 @@ void spell_identify(byte level, struct char_data *ch, int type,
 
     case ITEM_ARMOR :
 	print_ch(ch, "AC-apply is %ld\n\r", obj->value[0]);
+	break;
+
+    case ITEM_INSTRUMENT:
+	sprinttype(obj->value[0], instrument_types, buf);
+	print_ch(ch, "Instrument type is: %s\n\r", buf);
 	break;
     }
 
