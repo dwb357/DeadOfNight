@@ -1480,7 +1480,7 @@ a stalactite has been broken off here
 use~
 5 0 8193 1073741824
 0 8 8 7
-22 500000 500000
+22 80000 500000
 A
 30 74
 A
@@ -1498,7 +1498,7 @@ A long sliver of rock is discarded here
 use~
 3 0 16385 0
 115 60 3 3
-5 100000 1000000
+5 50000 1000000
 E
 sliver wand~
 A sliver of stone that would most certainly cut your hands if you held it~
@@ -1512,7 +1512,7 @@ A twisted piece of corroded copper has been missed by the janitor
 use~
 9 0 3 0
 0 0 0 0
-0 0 0
+2 40000 200000
 A
 29 4
 A
@@ -1530,7 +1530,7 @@ Some neatly folded cloth has been carefully placed here
 use~
 9 0 1037 256
 0 0 0 0
-0 0 0
+20 75000 1000000
 A
 29 67108864
 A
@@ -1548,7 +1548,7 @@ A torn, wadded pile of cloth is here.
 use~
 9 33554448 2049 99
 23 23 0 0
-8 500000 50000
+8 25000 500000
 A
 39 20
 A
