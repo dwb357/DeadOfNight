@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1996/03/19 23:34:24 $
-#  $Revision: 1.30 $
+#  $Date: 1996/03/20 05:02:27 $
+#  $Revision: 1.31 $
 #
 
 C = cc
@@ -120,6 +120,7 @@ DMS_C =  \
 	scripts.$C \
 	shop.$C \
 	signals.$C \
+	siteban.$C \
 	skill_cleric.$C \
 	skill_druid.$C \
 	skill_paladin.$C \
@@ -201,6 +202,7 @@ HDRS =	\
 	scripts.h \
 	shop.h \
 	signals.h \
+	siteban.h \
 	skills.h \
 	smart_mobs.h \
 	sound.h \
