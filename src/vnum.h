@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Date: 1995/12/15 17:32:27 $
+*  $Revision: 1.3 $
 */
 
 #ifndef VNUM_H
@@ -96,5 +96,10 @@
 #define GhostLieutenant 21139
 
 #define Necklace 21122
+
+#define	ROOM_VOID      	1
+#define	ROOM_STORAGE	3
+#define ROOM_RECALL	3001
+#define ROOM_PORTAL	3001
 
 #endif
