@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/07/21 06:15:17 $
-*  $Revision: 1.99 $
+*  $Date: 1997/07/31 03:57:33 $
+*  $Revision: 1.100 $
 */
 
 #include "config.h"
@@ -1623,7 +1623,7 @@ int DoDamage(struct char_data *ch, struct char_data *v, int dam, int type)
     if((number(1, 20) == 20) && dam > 0)
 	dam *= 2;
 
-    if(ch && IS_PC(ch) && GET_MAX_HIT(v))
+    if(ch && IS_PC(ch) && GET_MAX_HIT(v) && !IS_PC(v))
 	gain_exp(ch, GET_EXP(v) * dam / 2 / GET_MAX_HIT(v), TRUE);
 
     use_hp(v, dam);
