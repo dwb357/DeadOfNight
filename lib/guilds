@@ -5,7 +5,7 @@ create CGuild
 end
 create CGuild
 	number		2
-	name		"Black-Furies"
+	name		"Black Furies"
 	master		"Lilian"
 	entry		10
 end
@@ -29,7 +29,7 @@ create CGuild
 end
 create CGuild
 	number		6
-	name		"Natural-Order"
+	name		"Natural Order"
 	master		"Essex"
 	entry		15
 end

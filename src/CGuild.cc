@@ -37,8 +37,23 @@ CGuild* CGuild::FindGuild(const char* name)
 {
     CGuild*	guild;
     
+    if(isdigit(*name))
+	return FindGuild(atoi(name));
+
     for(guild = gGuildList ; 
 	guild && !is_abbrev(name, ss_data(guild->name)) ;
+	guild = guild->next)
+	;
+    
+    return guild;
+}
+
+CGuild* CGuild::FindGuild(int num)
+{
+    CGuild*	guild;
+    
+    for(guild = gGuildList ; 
+	guild && guild->number == num ;
 	guild = guild->next)
 	;
     

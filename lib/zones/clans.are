@@ -3077,7 +3077,7 @@ A board hangs here on the wall.
 0 0 0 0
 1 1 1
 P
-board -guild Natural Order -remove 6 -read 1 -write 1
+board -guild 6 -remove 6 -read 1 -write 1
 #ZONE
 #1
 Clan Halls~
