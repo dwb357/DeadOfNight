@@ -18,6 +18,7 @@ XMLTranscode	gSubject("subject");
 XMLTranscode	gText("text");
 XMLTranscode	gAuthor("author");
 XMLTranscode	gDate("date");
+XMLTranscode	gLF("\n");
 
 bool get(size_t& value, FILE* fp)
 {
@@ -34,6 +35,34 @@ bool get(size_t& value, FILE* fp)
     return true;
 }
 
+void AddAttribute(DOMDocument* doc,
+		  DOMElement* element,
+		  const XMLCh* name,
+		  const XMLCh* value)
+{
+    DOMAttr*	attr = doc->createAttribute(name);
+    attr->setValue(value);
+
+    element->setAttributeNode(attr);
+}
+
+void AddMessage(DOMDocument* doc,
+		const char* author,
+		const char* date,
+		const char* subject,
+		const char* message)
+{
+    DOMElement* mesg = doc->createElement(gMessage);
+
+    AddAttribute(doc, mesg, gAuthor, XMLTranscode(author));
+    AddAttribute(doc, mesg, gDate, XMLTranscode(date));
+    AddAttribute(doc, mesg, gSubject, XMLTranscode(subject));
+
+    DOMElement*	root = dynamic_cast<DOMElement*>(doc->getDocumentElement());
+    root->appendChild(mesg);
+    root->appendChild(doc->createTextNode(gLF));
+}
+
 void Convert(const char* src)
 {
     XMLFile		writer;
@@ -46,7 +75,10 @@ void Convert(const char* src)
 	return;
     }
 
-    DOMElement*	root = dynamic_cast<DOMElement*>(document->getDocumentElement());
+    {
+	DOMElement*	root = dynamic_cast<DOMElement*>(document->getDocumentElement());
+	root->appendChild(document->createTextNode(gLF));
+    }
 
     FILE*		fp = fopen(src, "r");
     if(NULL == fp)
@@ -64,12 +96,19 @@ void Convert(const char* src)
 
 	    if(!get(size, fp))
 		break;
-	    char	subject[size + 1];
-	    if(size != fread(subject, 1, size, fp))
+	    char	buffer[size + 1];
+	    if(size != fread(buffer, 1, size, fp))
 		break;
-	    subject[size] = 0;
+	    buffer[size] = 0;
 
-	    fprintf(stderr, "%s\n", subject);
+	    char*	date = buffer + 1;
+	    date[12] = 0;
+
+	    char*	author = date + 15;
+	    char*	subject = index(author, '/');
+
+	    *subject = 0;
+	    subject += 3;
 
 	    if(!get(size, fp))
 		break;
@@ -77,6 +116,8 @@ void Convert(const char* src)
 	    if(size != fread(message, 1, size, fp))
 		break;
 	    message[size] = 0;
+
+	    AddMessage(document, author, date, subject, message);
 	}
     }
 
@@ -97,3 +138,4 @@ int main(int argc, char* argv[])
 
     XMLPlatformUtils::Terminate();
 }
+
