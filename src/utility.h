@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/03/08 04:47:34 $
-*  $Revision: 1.16 $
+*  $Date: 1997/03/14 08:08:24 $
+*  $Revision: 1.17 $
 */
 
 void slog(const char* str);
@@ -67,7 +67,7 @@ void RestoreChar(struct char_data* ch);
 int HasObject(struct char_data* ch, int ob_num);
 void CallForGuard(struct char_data* ch, struct char_data* vict,
 		  int lev, int area);
-void StandUp(struct char_data* ch);
+int StandUp(struct char_data* ch);
 int CheckForBlockedMove(struct char_data* ch, int cmd,
 			char* arg, int room, int dir, int clss);
 struct char_data* char_holding(struct obj_data* obj);

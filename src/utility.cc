@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1997/09/29 17:15:03 $						  *
-*  $Revision: 1.76.2.4 $							  *
+*  $Date: 1997/09/30 01:34:18 $						  *
+*  $Revision: 1.81 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1505,7 +1505,7 @@ void CallForGuard(struct char_data *ch, struct char_data *vict,
     END_CIZ;
 }
 
-void StandUp (struct char_data *ch)
+int StandUp (struct char_data *ch)
 {
     if(GET_POS(ch) == POSITION_SITTING ||
        GET_POS(ch) == POSITION_RESTING ||
@@ -1519,13 +1519,17 @@ void StandUp (struct char_data *ch)
 	    act("$n gets to $s feet very slowly.", 1, ch,0,0,TO_ROOM);
 	send_to_char("You climb to your feet.\n\r", ch);
 	GET_POS(ch)=POSITION_STANDING;
+	return 1;
     }
     else if(GET_POS(ch) == POSITION_STUNNED &&
 	    !IS_AFFECTED(ch, AFF_PARALYSIS))
     {
 	act("$n clears his head.", 1, ch, 0, 0, TO_ROOM);
 	send_to_char("You clear your head.\n\r", ch);
+	return 1;
     }
+
+    return 0;
 }
 
 

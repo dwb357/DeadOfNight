@@ -4,8 +4,8 @@
 *  Usage: contains all the trigger functions for scripts.                 *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1997/06/03 00:10:12 $
-*  $Revision: 1.8 $
+*  $Date: 1997/09/30 01:34:17 $
+*  $Revision: 1.10 $
 **************************************************************************/
 
 #include "config.h"
@@ -32,7 +32,7 @@ int trigger_command(struct trigger_data *trg, char_data *actor, int cmd,
 
     if (cmd == TRIG_NARG(trg))
     {
-	sprintf(buf, "#C%ld", actor->myIdent);
+	sprintf(buf, "#c%ld", actor->myIdent);
 	add_var(&TRIG_VARS(trg), "actor", buf);
 	add_var(&TRIG_VARS(trg), "arg", skip_spaces(arg));
 
@@ -51,7 +51,7 @@ int trigger_huh(struct trigger_data *trg, char_data *actor, char *arg)
 	
     if (!strn_cmp(TRIG_SARG(trg), buf, strlen(buf)))
     {
-	sprintf(buf, "#C%ld", actor->myIdent);
+	sprintf(buf, "#c%ld", actor->myIdent);
 	add_var(&TRIG_VARS(trg), "actor", buf);
 	add_var(&TRIG_VARS(trg), "arg", skip_spaces(argument));
 
@@ -66,7 +66,7 @@ int trigger_gen_actor(struct trigger_data *trg, char_data *vict)
 {
     char buf[MAX_INPUT_LENGTH];
 
-    sprintf(buf, "#C%ld", vict->myIdent);
+    sprintf(buf, "#c%ld", vict->myIdent);
     add_var(&TRIG_VARS(trg), "actor", buf);
 
     return 1;
@@ -77,9 +77,9 @@ int trigger_receive(struct trigger_data *trg, char_data *actor, obj_data *obj)
 {
     char buf[MAX_INPUT_LENGTH];
     
-    sprintf(buf, "#C%ld", actor->myIdent);
+    sprintf(buf, "#c%ld", actor->myIdent);
     add_var(&TRIG_VARS(trg), "actor", buf);
-    sprintf(buf, "#O%ld", obj->myIdent);
+    sprintf(buf, "#o%ld", obj->myIdent);
     add_var(&TRIG_VARS(trg), "object", buf);
 
     return 1;
@@ -90,7 +90,7 @@ int trigger_pay(struct trigger_data *trg, char_data *actor, int amount)
 {
     char buf[MAX_INPUT_LENGTH];
     
-    sprintf(buf, "#C%ld", actor->myIdent);
+    sprintf(buf, "#c%ld", actor->myIdent);
     add_var(&TRIG_VARS(trg), "actor", buf);
     sprintf(buf, "%d", amount);
     add_var(&TRIG_VARS(trg), "amount", buf);

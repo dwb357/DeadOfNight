@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/02 21:49:46 $
-*  $Revision: 1.108 $
+*  $Date: 1997/10/03 03:40:13 $
+*  $Revision: 1.109 $
 ************************************************************************* */
 
 #include "config.h"
@@ -649,7 +649,7 @@ void do_emote(struct char_data *ch, char *argument, int cmd)
 	send_to_char("Yes.. But what?\n\r", ch);
     else
     {
-	sprintf(buf,"~#C%ld %s", ch->myIdent, escape(argument));
+	sprintf(buf,"~#c%ld %s", ch->myIdent, escape(argument));
 	sub_write(buf, ch, FALSE, TO_ROOM);
 	if(IS_SET(ch->flags, PLR_ECHO))
 	{
