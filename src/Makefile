@@ -301,11 +301,13 @@ mkpass : mkpass.c
 	gcc mkpass.c -o mkpass
 	strip mkpass
 
-system.h : 
+system.h :  $(SYS_HEADER)
 	rm -f system.h
 	ln -s $(SYS_HEADER) system.h
 
 %.c : RCS/%.c,v
+	co $@
+%.cc : RCS/%.cc,v
 	co $@
 %.h : RCS/%.h,v
 	co $@
@@ -316,7 +318,8 @@ system.h :
 main.o: main.cc config.h system.h structs.h list.h sstring.h events.h comm.h \
   interp.h db.h array.h state.h utility.h signals.h whod.h page.h modify.h editor.h \
   weather.h spell_util.h periodic.h mobact.h actor.h util_mem.h utils.h limits.h \
-  util_time.h
+  util_time.h util_str.h
+config.o: config.cc system.h structs.h list.h sstring.h events.h
 Heap.o: Heap.cc config.h system.h structs.h list.h sstring.h events.h heap.h \
   comm.h util_mem.h
 Opinion.o: Opinion.cc config.h system.h structs.h list.h sstring.h events.h \
@@ -463,7 +466,6 @@ magicutils.o: magicutils.cc config.h system.h structs.h list.h sstring.h \
   events.h comm.h spells.h handler.h limits.h multiclass.h utility.h fight.h db.h \
   array.h act.h utils.h
 memory.o: memory.cc config.h system.h util_mem.h
-mkpass.o: mkpass.cc
 mobact.o: mobact.cc config.h system.h structs.h list.h sstring.h events.h \
   handler.h db.h array.h comm.h opinion.h trap.h spells.h state.h act.h \
   multiclass.h fight.h utility.h constants.h mobact.h hash.h skills.h util_str.h \
@@ -563,3 +565,4 @@ whod.o: whod.cc config.h system.h structs.h list.h sstring.h events.h utils.h \
   limits.h multiclass.h utility.h comm.h db.h array.h util_str.h
 db.stubs.o: db.stubs.cc config.h system.h structs.h list.h sstring.h events.h \
   utility.h track.h utils.h limits.h
+mkpass.o: mkpass.c
