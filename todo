@@ -37,14 +37,12 @@ single paged lot, would make better sense to page seperately if possible.
 -Fix donate and any similar command so you dont lose camoflauge -
 without stuffing up how it was just fixed.
 
--Consider fixing regen hp to support sleeping and hp regen eq while
-shifted/polymorphed, without giving shifters good regen.
+- Fix bard track.
 
--Fix bard track.
+- Fix checkin charge - to scale upwards from 1times to 3 times over
+time. And not let you checkin if you dont have enough to cover it maybe?
 
-- Fix how effects get removed with unpoly - to stop negative bhd and
-stuff.
-
-- Fix checkin charge - to scale upwards from 1times to 3 times.  And not
-let you checkin if you dont have enough to cover it maybe?
-
+- travel_check utility.cc - add check to see if character can see
+victim.  Otherwise modify something so that smart_mobs dont try to
+astral/gate/whatever to people they cant see, which just spams shout for
+no reason.
