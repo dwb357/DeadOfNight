@@ -3,9 +3,9 @@
 *                                                                         *
 *  Usage: utility used by the MUD to resolve host names and user names    *
 *                                                                         *
-*  $Author: dwb $
-*  $Date: 2001/04/19 03:19:22 $
-*  $Revision: 1.5 $
+*  $Author: smith $
+*  $Date: 2001/12/10 00:25:40 $
+*  $Revision: 1.5.2.1 $
 ************************************************************************ */
 
 #include <netdb.h>
@@ -21,13 +21,14 @@
 #include <ctype.h>
 #include <fcntl.h>
 #include <errno.h>
+#include <signal.h>
 
 #define	SEP		": \t\n"
 
 #define CONN_TIMEOUT	15
 #define READ_TIMEOUT	10
 #define GETH_TIMEOUT	5
-#define MULTI		60000
+#define MULTI		60
 
 void getremoteuser(
     long s_host, int s_port,
@@ -35,6 +36,10 @@ void getremoteuser(
     char* buf, int bufmax,
     char* host
     );
+
+static void sig_alrm(int) {
+    return;
+}
 
 int main(int argc, char* argv[])
 {
@@ -46,6 +51,8 @@ int main(int argc, char* argv[])
     const struct servent*	sp;
     char			hostname[256];
     char			username[256] = "???";
+
+    signal(SIGALRM, sig_alrm);
 
     s_host = inet_addr(argv[1]);
     s_port = atoi(argv[2]);
