@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/01 23:08:09 $
-*  $Revision: 1.172 $
+*  $Date: 1999/01/01 23:10:10 $
+*  $Revision: 1.173 $
 */
 
 #include "config.h"
@@ -1597,7 +1597,9 @@ int DamageTrivia(char_data *ch, char_data *v,
     if(IS_AFFECTED(ch, AFF_SNEAK)) 
 	bit_affect_from_char(ch, AFF_SNEAK);
 
-    if(can_parry(v))
+    if(type >= FIRST_WEAPON_DAMAGE &&
+       type <= LAST_WEAPON_DAMAGE &&
+       can_parry(v))
     {
 	int		mod;
 	
