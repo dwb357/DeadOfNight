@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:51 $
-*  $Revision: 1.43 $
+*  $Author: smith $
+*  $Date: 2001/04/16 09:01:44 $
+*  $Revision: 1.44 $
 */
 #include "config.h"
 
@@ -176,16 +176,12 @@ void do_backstab(COMMAND_ARGS)
     int mods;
     obj_data* wielded;
     int w_type;
+    int skill = (cmd == 154) ? SKILL_BACKSTAB : SKILL_CIRCLE;
 
-    if (cmd==154) {
-	if (!can_do(ch, SKILL_BACKSTAB, FALSE))
-	    return;
-    } else {
-	if (!can_do(ch, SKILL_CIRCLE, FALSE))
-	    return;
-    }
+    if (!can_do(ch, skill, FALSE))
+	return;
 
-    if (!(victim=set_target(ch, argument, SKILL_BACKSTAB)))
+    if (NULL == (victim = set_target(ch, argument, skill)))
 	return;
 
     if (cmd != 376) {
