@@ -123,6 +123,45 @@ A
 19 50
 L
 1
+#363
+sword god~
+an exquisite sword~
+An exquisite sword is here.
+~
+an exquisite sword~
+5 5 24577 0
+0 5 8 3
+5 100000 30000
+#364
+helm lords~
+the helm of the lords~
+The Helm of the Lords is resting upon the floor.
+~
+use~
+9 5 17 0
+12 6 0 0
+2 132098 20981
+A
+3 1
+A
+4 1
+A
+28 140
+A
+17 40
+#365
+gold emerald ring~
+a golden ring with a large emerald in it~
+Someone has carelessly left a golden ring with a huge emerald in it.
+~
+an emerald ring~
+11 5 3 0
+0 0 0 0
+2 45678 12301
+A
+9 50
+A
+25 -3
 #ZONE
 #200
 Mortal/Immortal Dwellings~
