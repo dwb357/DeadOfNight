@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:56 $
-*  $Revision: 1.51 $
+*  $Date: 1999/03/05 06:56:05 $
+*  $Revision: 1.52 $
 */
 
 #include "config.h"
@@ -40,6 +40,7 @@
 #include "util_mem.h"
 #include "utils.h"
 #include "actor.h"
+#include "util_num.h"
 
 #include "CTaggedFile.h"
 #include "CTaggedFactory.h"

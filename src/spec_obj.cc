@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/10 08:34:32 $
-*  $Revision: 1.27 $
+*  $Date: 1999/03/05 06:56:15 $
+*  $Revision: 1.28 $
 */
 #include "config.h"
 
@@ -29,6 +29,7 @@
 #include "util_mem.h"
 #include "sblock.h"
 #include "spec.h"
+#include "util_num.h"
 
 /* ********************************************************************
 *  Special procedures for objects                                     *

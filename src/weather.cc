@@ -6,8 +6,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/02/02 08:09:17 $						  *
-*  $Revision: 1.17 $							  *
+*  $Date: 1998/11/05 01:33:49 $						  *
+*  $Revision: 1.18 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -30,6 +30,7 @@
 #include "utils.h"
 #include "utility.h"
 #include "periodic.h"
+#include "util_num.h"
 
 /* forward declarations */    
 void another_hour(int mode);

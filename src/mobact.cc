@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/16 05:16:32 $
-*  $Revision: 1.38 $
+*  $Date: 1999/03/05 06:56:09 $
+*  $Revision: 1.39 $
  ************************************************************************* */
 
 #include "config.h"
@@ -37,6 +37,7 @@
 #include "utils.h"
 #include "occur.h"
 #include "vnum.h"
+#include "util_num.h"
 
 /* forward declarations */
 int AssistFriend( char_data *ch);

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/12 03:35:33 $
-*  $Revision: 1.26 $
+*  $Date: 1999/03/05 06:56:02 $
+*  $Revision: 1.27 $
  ************************************************************************* */
 
 #include "config.h"
@@ -33,6 +33,7 @@
 #include "util_str.h"
 #include "utils.h"
 #include "actor.h"
+#include "util_num.h"
 
 void do_hit(struct char_data *ch, char *argument, int cmd)
 {

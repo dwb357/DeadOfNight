@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/11 22:28:04 $
-*  $Revision: 1.39 $
+*  $Date: 1999/06/12 09:17:05 $
+*  $Revision: 1.40 $
 */
 #include "config.h"
 
@@ -35,6 +35,7 @@
 #include "util_mem.h"
 #include "spec.h"
 #include "multiclass.h"
+#include "util_num.h"
 
 /*** psionist skills ***/ 
 

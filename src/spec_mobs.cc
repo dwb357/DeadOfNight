@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/07 03:08:12 $
-*  $Revision: 1.103 $
+*  $Date: 1999/06/12 08:40:48 $
+*  $Revision: 1.104 $
 */
 
 #include "config.h"
@@ -44,6 +44,7 @@
 #include "utils.h"
 #include "util_mem.h"
 #include "smart_mobs.h"
+#include "util_num.h"
 
 /* Data declarations */
 struct social_type {

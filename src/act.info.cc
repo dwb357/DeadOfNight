@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/07 01:25:40 $
-*  $Revision: 1.137 $
+*  $Date: 1999/06/11 22:28:02 $
+*  $Revision: 1.138 $
  ***************************************************************************/
 
 #include "config.h"
@@ -51,6 +51,7 @@
 #include <sys/time.h>
 #include "weather.h"
 #include "CGuild.h"
+#include "util_num.h"
 
 /* external functions we shouldn't have to declare... */
 #ifdef __cplusplus

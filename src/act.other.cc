@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/03/05 06:56:02 $
-*  $Revision: 1.66 $
+*  $Author: sedmonds $
+*  $Date: 1999/06/23 21:35:15 $
+*  $Revision: 1.67 $
 ************************************************************************* */
 
 #include "config.h"
@@ -42,6 +42,7 @@
 #include "unistd.h"
 #include "sblock.h"
 #include "shop.h"
+#include "util_num.h"
 
 #include <vector>
 #include <stack>

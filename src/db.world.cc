@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:06 $
-*  $Revision: 1.52 $
+*  $Date: 1999/03/12 03:16:38 $
+*  $Revision: 1.53 $
  */
 
 #include "config.h"
@@ -28,6 +28,7 @@
 #include "util_str.h"
 #include "occur.h"
 #include "vnum.h"
+#include "util_num.h"
 
 #define QUEUE_RESETS	1
 

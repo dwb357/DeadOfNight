@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/06/29 19:48:33 $						  *
-*  $Revision: 1.133 $							  *
+*  $Date: 1999/06/29 19:54:03 $						  *
+*  $Revision: 1.134 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -50,6 +50,7 @@
 #include "weather.h"
 #include "actor.h"
 #include "sblock.h"
+#include "util_num.h"
 
 /* forward declarations */
 int RecCompObjNum(obj_data* o, int obj_num);

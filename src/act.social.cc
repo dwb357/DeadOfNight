@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:42 $
-*  $Revision: 1.9 $
+*  $Date: 1999/03/05 06:56:03 $
+*  $Revision: 1.10 $
 ************************************************************************* */
 
 #include "config.h"
@@ -27,6 +27,7 @@
 #include "util_mem.h"
 #include "utils.h"
 #include "cmdtab.h"
+#include "util_num.h"
 
 #include <vector>
 

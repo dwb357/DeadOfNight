@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/17 04:25:23 $
-*  $Revision: 1.17 $
+*  $Date: 1999/06/12 09:17:05 $
+*  $Revision: 1.18 $
  */
 
 #include "config.h"
@@ -16,6 +16,7 @@
 #include "utility.h"
 #include "multiclass.h"
 #include "spelltab.h"
+#include "util_num.h"
 
 /* positive extraMods makes the save easier, decreasing
    the chance of successful skill usage */

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 1999/06/07 00:04:36 $
-*  $Revision: 1.46 $
+*  $Author: dwb $
+*  $Date: 1999/06/11 22:28:03 $
+*  $Revision: 1.47 $
 ************************************************************************* */
 
 #include "config.h"
@@ -36,6 +36,7 @@
 #include "utils.h"
 #include "magicutils.h"
 #include "fight.h"
+#include "util_num.h"
 
 /* forward declarations */
 int remove_equip(char_data* ch, int index, int verbose);

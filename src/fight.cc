@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/08 03:00:47 $
-*  $Revision: 1.198 $
+*  $Date: 1999/06/08 03:16:28 $
+*  $Revision: 1.199 $
 */
 
 #include "config.h"
@@ -52,6 +52,7 @@
 #include "vnum.h"
 #include "craft.h"
 #include "db.events.h"
+#include "util_num.h"
 
 /* forward declarations */
 void DamageStuff(char_data *v, int type, int dam);
@@ -1872,7 +1873,7 @@ void DamageMessages(char_data *ch, char_data *v, int dam,
 	{
 	    obj_data* weapon = ch->equipment[WEAR_ONHAND];
 
-	    nr=dice(1,fight_messages[i].number_of_attacks);
+	    nr = number(0, fight_messages[i].number_of_attacks - 1);
 
 	    for(j=1,messages=fight_messages[i].msg;(j<nr)&&(messages);j++)
 		messages=messages->next;
@@ -2535,11 +2536,11 @@ int GetWeaponDam(char_data *ch, char_data *v,
     dam += GET_DAMROLL(ch);
     
     if(!wielded) 
-	dam += dice((ch->damnodice) - typemod, 
-                     (ch->damsizedice) - typemod);
+	dam += dice(max(ch->damnodice - typemod, 1), 
+                    max(ch->damsizedice - typemod, 1));
     else
     { 
-	if(wielded->value[2] > 0) 
+	if(wielded->value[2] > 0 && wielded->value[1] > 0) 
 	{
 	    int wdam = dice(wielded->value[1], wielded->value[2]);
 	    for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)

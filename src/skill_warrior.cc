@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/06/06 23:22:53 $
-*  $Revision: 1.39 $
+*  $Author: sedmonds $
+*  $Date: 1999/06/07 00:40:08 $
+*  $Revision: 1.40 $
 */
 #include "config.h"
 
@@ -41,6 +41,7 @@
 #include "utils.h"
 #include "occur.h"
 #include "craft.h"
+#include "util_num.h"
 
 /*** forward declarations ***/
 /*** support routines ***/

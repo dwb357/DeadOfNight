@@ -6,8 +6,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/26 07:22:59 $
-*  $Revision: 1.42 $
+*  $Date: 1999/03/05 06:56:15 $
+*  $Revision: 1.43 $
 ************************************************************************* */
 
 #include "config.h"
@@ -34,6 +34,8 @@
 #include "vnum.h"
 #include "fight.h"
 #include "periodic.h"
+#include "util_num.h"
+
 #include <assert.h>
 
 class SPELL_CLASS(knock) : public SpellInfo

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/16 06:15:29 $
-*  $Revision: 1.19 $
+*  $Date: 1999/06/06 19:24:06 $
+*  $Revision: 1.20 $
 */
 #include "config.h"
 
@@ -27,6 +27,7 @@
 #include "utils.h"
 #include "vnum.h"
 #include "trap.h"
+#include "util_num.h"
 
 int astral_pool(char_data *targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)

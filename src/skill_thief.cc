@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/07 02:47:07 $
-*  $Revision: 1.36 $
+*  $Date: 1999/06/18 13:10:00 $
+*  $Revision: 1.37 $
 */
 #include "config.h"
 
@@ -31,6 +31,7 @@
 #include "interp.h"
 #include "multiclass.h"
 #include "occur.h"
+#include "util_num.h"
  
 void do_bash(char_data *ch, char *argument, int cmd)
 {

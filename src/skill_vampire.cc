@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 23:14:55 $
-*  $Revision: 1.18 $
+*  $Date: 1999/06/07 02:47:07 $
+*  $Revision: 1.19 $
 */
 #include "config.h"
 
@@ -35,6 +35,7 @@
 #include "timers.h"
 #include "vnum.h"
 #include "channels.h"
+#include "util_num.h"
 
 void do_bleed(char_data *ch, char* args, int cmdNo)
 {

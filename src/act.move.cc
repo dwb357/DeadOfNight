@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/27 22:02:32 $
-*  $Revision: 1.51 $
+*  $Date: 1999/03/05 06:56:02 $
+*  $Revision: 1.52 $
  ************************************************************************* */
 
 #include "config.h"
@@ -36,6 +36,7 @@
 #include "vnum.h"
 #include "track.h"
 #include "skills.h"
+#include "util_num.h"
 
 /* forward declarations */
 int CanFollow(struct char_data* ch, struct char_data* leader);

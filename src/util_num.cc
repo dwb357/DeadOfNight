@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/06/06 23:34:20 $						  *
-*  $Revision: 1.6 $							  *
+*  $Date: 1999/06/12 09:17:07 $						  *
+*  $Revision: 1.7 $							  *
 */
 
 #include "config.h"
@@ -26,20 +26,20 @@ int number(int from, int to)
 }
 
 /* simulates dice roll */
-int dice(int count, int size) 
+int internal_dice(int count, int size, const char* file, int line) 
 {
     int r;
     int sum = 0;
 
     if(size <= 0) 
     {
-	slog("Dice size <= 0!");
-	return(0);
+	print_log("%s: %d: Dice size == %d", file, line, size);
+	return 0;
     }
 
     if(count <= 0)
     {
-	slog("Dice count <= 0");
+	print_log("%s: %d: Dice count == %d", file, line, count);
 	return 0;
     }
 

@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:17 $
-*  $Revision: 1.52 $
+*  $Date: 1999/06/12 09:17:06 $
+*  $Revision: 1.53 $
  */
 
 #include "config.h"
@@ -28,6 +28,7 @@
 #include "multiclass.h"
 #include "fight.h"
 #include "db.h"
+#include "util_num.h"
 
 static spell_info::spell_list_t *spell_list;
 int spell_count;

@@ -5,8 +5,8 @@
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/12 03:35:35 $
-*  $Revision: 1.51 $
+*  $Date: 1999/03/05 06:56:15 $
+*  $Revision: 1.52 $
  ************************************************************************* */
 
 #include "config.h"
@@ -40,6 +40,7 @@
 #include "cmdtab.h"
 #include "spell_util.h"
 #include "sblock.h"
+#include "util_num.h"
 
 #define MANA_MU 1
 #define MANA_CL 1

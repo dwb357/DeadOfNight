@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:19:34 $
-*  $Revision: 1.29 $
+*  $Date: 1999/03/05 06:56:02 $
+*  $Revision: 1.30 $
 ************************************************************************* */
 
 #include "config.h"
@@ -36,6 +36,7 @@
 #include "utils.h"
 #include "occur.h"
 #include "vnum.h"
+#include "util_num.h"
 
 int get(char_data *ch,
 	obj_data *obj_object, 

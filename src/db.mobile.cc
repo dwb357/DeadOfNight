@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:05 $
-*  $Revision: 1.71 $
+*  $Date: 1999/06/06 20:13:28 $
+*  $Revision: 1.72 $
  */
 
 #include "config.h"
@@ -44,6 +44,7 @@
 #include "spells.h"
 #include "track.h"
 #include "CAliases.h"
+#include "util_num.h"
 
 #include <string>
 #include "CTaggedFile.h"

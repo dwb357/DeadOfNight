@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/07 18:29:12 $
-*  $Revision: 1.31 $
+*  $Date: 1999/06/08 03:52:11 $
+*  $Revision: 1.32 $
  */
 
 #include "config.h"
@@ -37,6 +37,7 @@
 #include "db.events.h"
 #include "spells.h"
 #include "spelltab.h"
+#include "util_num.h"
 
 #include <map>
 

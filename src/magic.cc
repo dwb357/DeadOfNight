@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/07 03:41:48 $
-*  $Revision: 1.132 $
+*  $Date: 1999/06/28 19:38:51 $
+*  $Revision: 1.133 $
 ************************************************************************* */
 
 #include "config.h"
@@ -46,6 +46,7 @@
 #include "values.h"
 #include "skills.h"
 #include "engine.h"
+#include "util_num.h"
 
 /************************/
 /*** support routines ***/

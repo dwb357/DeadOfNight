@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:55 $
-*  $Revision: 1.36 $
+*  $Date: 1999/03/05 06:56:05 $
+*  $Revision: 1.37 $
 ***************************************************************************/
 
 #include "config.h"
@@ -46,6 +46,7 @@
 #include "siteban.h"
 #include "CGuild.h"
 #include "textfiles.h"
+#include "util_num.h"
 
 /**************************************************************************
 *  declarations of most of the 'global' variables                         *
