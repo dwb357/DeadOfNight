@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/09/30 23:50:05 $
-*  $Revision: 1.58 $
+*  $Date: 2001/09/30 23:53:54 $
+*  $Revision: 1.59 $
 */
 #include "config.h"
 
@@ -520,6 +520,7 @@ bardic_event_t::~bardic_event_t(void)
 	REMOVE_BIT(ch->mob_act, ACT_INTER);
 	REMOVE_BIT(ch->mob_act, ACT_CONCEN);
 	ch->timers[SING_TIMER] = 0;
+        OccurToMob(ch, NULL, OccurTimeOut, 0, NULL);
     }
 }
  

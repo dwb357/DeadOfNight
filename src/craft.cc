@@ -2,9 +2,9 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:13 $
-*  $Revision: 1.21 $
+*  $Author: smith $
+*  $Date: 2001/04/16 09:01:43 $
+*  $Revision: 1.22 $
 ************************************************************************* */
 
 #include "config.h"
@@ -41,6 +41,7 @@ craft_event::~craft_event(void)
 	REMOVE_BIT(ch->mob_act, ACT_INTER);
 	REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
 	REMOVE_BIT(ch->mob_act, ACT_CONCEN);
+        OccurToMob(ch, NULL, OccurTimeOut, 0, NULL);
     }
 }
 

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:54 $
-*  $Revision: 1.15.2.1 $
+*  $Date: 2000/10/18 23:16:50 $
+*  $Revision: 1.16 $
  */
 #ifndef OCCUR_H
 #define OCCUR_H
@@ -40,6 +40,7 @@ enum OccurType
     occurFume,			// aggr mob about to attack
     occurAbandon,		// not following no more
     occurDamage,		// mob takes damage
+    occurTimeOut,		// a mob's Timer Finishes
 
 /* object specific selectors */
     occurGive,			// about to be given away
@@ -74,6 +75,7 @@ enum InterestType
     interestFume = 1 << occurFume,
     interestAbandon = 1 << occurAbandon,
     interestDamage = 1 << occurDamage,
+    interestTimeOut = 1 << occurTimeOut,
 
 /* object specific selectors */
     interestGive = 1 << occurGive,
