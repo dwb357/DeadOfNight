@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/04/16 09:01:43 $
-*  $Revision: 1.144 $
+*  $Date: 2001/04/22 05:55:06 $
+*  $Revision: 1.145 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2518,11 +2518,11 @@ void spell_animate_dead(byte level, char_data *ch, int type,
     SET_MOB_LEVEL(mob);
     mob->exp = 0;
 
-    // Level Dependence so recheck.
-    SetRacialAttribs(mob);
-
     GET_RACE(mob) = RACE_UNDEAD;
     mob->sex = 0;
+
+    // Level Dependence so recheck.
+    SetRacialAttribs(mob);
 
     MakeCharmed(ch, mob, level, SPELL_ANIMATE_DEAD, -4, TRUE);
 
