@@ -2492,14 +2492,14 @@ D 0     5572     1     0    ; The Sanctuary
 M 0     5506     16     5573    ; a Storm Giant
 M 0     5506     16     5573    ; a Storm Giant
 D 0     5573     2     0    ; Sanctuary Guard Post
+*                      ; A Pair of Silver Boots (dont exist??) supposed to load on kalas.
 M 0     5513     1     5574    ; Kalas
-E 1     5513     0     2    ; A Black Onyx Ring
-E 2     5502     0     8    ; A Pair of Silver Boots
-E 3     5510     0     9    ; A Pair of Jeweled Gauntlets
-E 4     5511     0     12    ; A Pitch-Black Cloak
-E 5     5512     0     15    ; A Flaming Bracelet
-E 6     5518     0     17    ; A Crystal Ring
-E 7     5519     10     16    ; A jewelled dagger
+E 1     5510     0     9    ; A Pair of Jeweled Gauntlets
+E 2     5513     0     2    ; A Black Onyx Ring
+E 3     5511     0     12    ; A Pitch-Black Cloak
+E 4     5512     0     15    ; A Flaming Bracelet
+E 5     5518     0     17    ; A Crystal Ring
+E 6     5519     10     16    ; A jewelled dagger
 L 0     5519     10          LIMIT ON DAGGER BEST
 D 0     5574     0     0    ; Chamber of Kalas
 D 0     5577     3     0    ; End of a Narrow Passage

@@ -9916,7 +9916,7 @@ E 1     11168     15     16    mithril dirk
 M 0     11170     1     11178    wedge
 E 1     11169     20     17    iron dagger
 M 0     11171     1     11180    silverlock
-E 1     11166     15     16    metal dirk
+E 1     11166     15     17    metal dirk
 M 0     11174     1     11180    protector (body guard)
 M 0     11172     1     11180    sheriff of nottingham
 E 1     11174     15     5    black silk shirt
@@ -10162,7 +10162,7 @@ O 0     11205     25     11335    crystal shard
 *
 *                      birch grove
 M 0     11267     1     11362    cupid
-E 1     11219     10     17    cupids bow
+E 1     11219     10     16    cupids bow
 E 2     11220     10     18    cupids arrow 
 M 0     11268     1     11362    pan
 E 1     11214     30     17    pans flute

@@ -3364,7 +3364,7 @@ E 2     4365     100     6    ; a bronze helmet
 E 3     4374     100     7    ; a pair of studded leather pants
 E 4     4377     100     10    ; a pair of chain sleeves
 E 5     4424     100     17    ; a large, blue-tinted iron shield
-E 6     4428     100     16    ; a long sword
+E 6     4357     100     16    ; a long sword
 M 0     4358     18     4397    ; The troglodyte clansman
 E 1     4397     100     5    ; a leather jacket
 E 2     4366     100     6    ; a leather cap
@@ -3381,7 +3381,7 @@ E 2     4365     100     6    ; a bronze helmet
 E 3     4374     100     7    ; a pair of studded leather pants
 E 4     4377     100     10    ; a pair of chain sleeves
 E 5     4424     100     17    ; a large, blue-tinted iron shield
-E 6     4428     100     16    ; a long sword
+E 6     4357     100     16    ; a long sword
 M 0     4358     18     4398    ; The troglodyte clansman
 E 1     4421     100     5    ; a metal breast plate
 E 2     4367     100     6    ; a steel helm

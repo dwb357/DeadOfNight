@@ -876,11 +876,11 @@ S
 Camelot~
 6675 60 2
 M 0     6650     1     6667
-E 1     6655     0     17
+G 1     6655     0          portable hole (was equip pos:hold made give to allow shield)
 P 1     6656     0     6655
 E 3     6654     0     6
 E 4     6653     0     13
-E 5     6652     0     11
+E 5     6652     0     17
 E 6     6657     10     16    ; Holy Defender
 L 0     6657     10          LIMIT ON DEFENDER BEST
 M 0     6651     1     6666

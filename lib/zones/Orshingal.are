@@ -2253,7 +2253,7 @@ M 0     4157     2     4195
 M 0     4158     3     4195
 M 0     4155     1     4195
 E 1     4187     0     8
-E 2     4189     0     11
+E 2     4189     0     17
 E 3     4188     0     16
 G 4     4158     0
 M 0     4159     1     4162
@@ -2401,7 +2401,7 @@ P 1     4204     0     4151    ;onyx ring
 E 3     4178     0     5    ;drow chain
 E 4     4202     0     3    ;blue silk
 E 5     4202     0     4    ;blue silk
-E 6     4174     0     16    ;sting of scorpio
+E 6     4174     0     17    ;sting of scorpio
 E 7     4203     0     14    ;flaming bracelet
 E 8     4152     0     7    ;golden greaves
 E 9     4153     0     10    ;golden armlets

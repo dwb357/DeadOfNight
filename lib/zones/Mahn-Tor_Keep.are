@@ -3960,7 +3960,7 @@ M 0     5874     1     5945    Minotaur Butler
 M 0     5875     1     5937    Minotaur Key Holder
 E 1     5931     0     17    Huge Spiked Seste
 E 1     5933     0     16    Huge Maul
-E 3     5932     1     13    Multi-Colored Key Ring
+E 3     5932     1     3    Multi-Colored Key Ring
 P 1     5901     1     5932    Red Key
 P 2     5902     1     5932    Black Key
 P 3     5903     1     5932    White Key
@@ -4012,7 +4012,7 @@ E 3     5882     0     13    Belt of Life
 G 4     5883     0          Blood Red Stone
 E 5     5884     0     16    Huge CrossBow
 M 0     5883     1     5948    Drogar (Minotaur Thief)
-E 1     5885     0     12    Small Leather Pack
+E 1     5885     0     11    Small Leather Pack
 E 2     5886     0     6    Black Leather Hood
 E 3     5887     0     10    Black Leather Sleeves
 E 4     5888     0     7    Black Leather Pants
