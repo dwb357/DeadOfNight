@@ -102,15 +102,15 @@ void help_data::setType(const sstring_t& typ)
 int help_hash(char data)
 {
     if (data == 0)
-	return 43;
+	return 0;
     switch (data) {
     case 0:
-	return 43;
-    case '\'':
-	return 36;
-    case '@':
-	return 37;
+	return 0;
     case ' ':
+	return 1;
+    case '\'':
+	return 37;
+    case '@':
 	return 38;
     case ':':
 	return 39;
@@ -120,11 +120,11 @@ int help_hash(char data)
 	return 41;
     default:
 	if (islower(data))
-	    return data - 'a';
+	    return data - 'a' + 2;
 	else if (isdigit(data))
-	    return data - '0' + 26;
+	    return data - '0' + 26 + 2;
 	else if (isupper(data))
-	    return data - 'A';
+	    return data - 'A' + 2;
 	return 42;
     }
 }
