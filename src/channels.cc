@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/31 01:30:56 $
-*  $Revision: 1.19 $
+*  $Date: 1998/04/20 19:02:44 $
+*  $Revision: 1.20 $
 */
 
 #include "config.h"
@@ -419,6 +419,9 @@ void Channel::Action(char_data* ch, char_data* vict,
     const char* format;
     char buf[MAX_STRING_LENGTH];
 
+    if(action->hide && !CAN_SEE(vict, ch))
+	return;
+
     if(!target)
 	format = (ch == vict) ? action->char_no_arg : action->others_no_arg;
     else if(target == ch)
@@ -427,6 +430,9 @@ void Channel::Action(char_data* ch, char_data* vict,
 	format = action->vict_found;
     else
 	format = (ch == vict) ? action->char_found : action->others_found;
+
+    if(!format)
+	return;
 
     expand_act(vict, format, buf, ch, NULL, target);
 	
