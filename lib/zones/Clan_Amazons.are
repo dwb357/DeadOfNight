@@ -446,7 +446,7 @@ WHOOPS!.... You make a wrong turn and fall off the bridge.  You plummet
 through the forest, branches scraping you all the way down.  My the
 ground is approaching awful fast, time to break out the old recall?
 ~
-0 576 -1 12 30462 2 0 3
+0 576 -1 0 30462 2 25 3
 D5
 ~
 ~
@@ -1346,7 +1346,7 @@ WHOOPS!.... You make a wrong turn and fall off the bridge.  You plummet
 through the forest, branches scraping you all the way down.  My the
 ground is approaching awful fast, time to break out the old recall?
 ~
-0 576 -1 50 30415 2 0 3
+0 576 -1 0 30415 2 50 3
 S
 #LAYOUT
 30400 1 100 100 1383 654
