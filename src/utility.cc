@@ -1873,6 +1873,8 @@ void gain_exp(char_data *ch, experience_t gain, bool quiet) {
 
     if(IS_AFFECTED(ch, AFF_MASQUERADE) && !IS_NEUTRAL(ch))
         bit_affect_from_char(ch, AFF_MASQUERADE);
+
+    ch->set_modified();
 }
 
 bool check_convict(char_data* ch, char_data* keeper) {

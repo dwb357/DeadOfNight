@@ -131,7 +131,7 @@ void do_reimburse(COMMAND_ARGS) {
     if(ch)
         send_to_char("You reequip them.\n\r", ch);
 
-    do_save(victim, "", cmdSave);
+    victim->set_modified();
 }
 
 void give_reimb_items(char_data* ch, int level) {
@@ -2300,6 +2300,7 @@ public:
                     do_return(tmp_char, "", cmdReturn);
                     send_to_char("The Purple Spotted Snorklewacker has forced you to 'save'.\n\r",
                                  tmp_char);
+		    tmp_char->set_modified();
                     do_save(tmp_char, "", cmdSave);
                 }
 	    } END;
@@ -2585,7 +2586,7 @@ void do_return(COMMAND_ARGS) {
 	trans_fights(ch, per);
 
 	extract_char(ch);
-	do_save(per, "", cmd_fake);
+	per->set_modified();
     }
 
     WAIT_STATE(per, 18);

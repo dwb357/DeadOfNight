@@ -585,7 +585,6 @@ void close_socket(descriptor_data *d) {
                     tmp_char->invis_level = GET_TRUST(tmp_char);
                 else
                     tmp_char->invis_level = 1;
-                do_save(tmp_char, "", cmd_fake);
                 set_descriptor(tmp_char, 0);
                 if(tmp_char->board)
                     tmp_char->board->done();
@@ -1279,7 +1278,6 @@ void check_idling(char_data *ch) {
         else {
             ch->was_in_room = ch->in_room;
             stop_fighting(ch);
-            do_save(ch, "", cmd_fake);
             act("$n disappears into the void.", true, ch, 0, 0, TO_ROOM);
             send_to_char("You have been idle, and are pulled into a void.\n\r",
                          ch);

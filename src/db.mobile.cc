@@ -61,7 +61,6 @@ index_table<char_data*> mob_index;
 long mob_count = 0;
 long unique_mob = 0;
 FILE *mob_f;			/* file containing mob prototypes  */
-std::list<GAMEDATA>		gSaveList;
 
 /*
 **  distributed monster stuff
@@ -1395,6 +1394,63 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
     return element;
 }
 
+#define kMaxSave	1
+#define kSaveDelay	(PULSE_PER_REAL_SEC * 60)
+
+class SaveRequest
+{
+public:
+    SaveRequest(GAMEDATA cId)
+    {
+	ident = cId;
+	when = pulse + kSaveDelay;
+    }
+    SaveRequest(const SaveRequest& src)
+    {
+	ident = src.ident;
+	when = src.when;
+    }
+    ~SaveRequest(void)
+    {
+    }
+
+    SaveRequest& operator=(const SaveRequest& src)
+    {
+	ident = src.ident;
+	when = src.when;
+	return *this;
+    }
+
+    bool Ready(void) const
+    {
+	return pulse >= when;
+    }
+
+    bool operator==(GAMEDATA id) const
+    {
+	return ident == id;
+    }
+
+    void Process(void)
+    {
+	char_data*	ch = FindChar(ident);
+
+	if(NULL != ch)
+	{
+	    OfferChar(ch, AUTO_RENT);
+	    SaveChar(ch, AUTO_RENT);
+
+	    send_to_char("Saved.\n\r", ch);
+	}
+    }
+
+private:
+    GAMEDATA ident;
+    long when;
+};
+
+std::list<SaveRequest>		gSaveList;
+
 bool char_data::is_modified(void) const
 {
     return modified;
@@ -1405,16 +1461,16 @@ void char_data::set_modified(void)
     modified = true;
 
     if(find(gSaveList.begin(), gSaveList.end(), Ident()) == gSaveList.end())
-	gSaveList.push_back(Ident());
+	gSaveList.push_back(SaveRequest(Ident()));
 }
 
 void char_data::clr_modified(void)
 {
     modified = false;
 
-    std::list<GAMEDATA>::iterator it = find(gSaveList.begin(),
-					     gSaveList.end(),
-					     Ident());
+    std::list<SaveRequest>::iterator it = find(gSaveList.begin(),
+					       gSaveList.end(),
+					       Ident());
 
     if(it != gSaveList.end())
 	gSaveList.erase(it);
@@ -1422,19 +1478,20 @@ void char_data::clr_modified(void)
 
 void char_data::save_modified(void)
 {
+    int			saved = 0;
+
     while(!gSaveList.empty())
     {
-	GAMEDATA	id = gSaveList.front();
+	SaveRequest	request(gSaveList.front());
+
+	if(!request.Ready())
+	    break;
+
 	gSaveList.pop_front();
 
-	char_data*	ch = FindChar(id);
+	request.Process();
 
-	if(NULL != ch)
-	{
-	    OfferChar(ch, AUTO_RENT);
-	    SaveChar(ch, AUTO_RENT);
-
-	    send_to_char("Saved.\n\r", ch);
-	}
+	if(saved >= kMaxSave)
+	    break;
     }
 }

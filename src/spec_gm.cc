@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
- *  $Author: smith $
- *  $Date: 2002/11/09 16:38:41 $
- *  $Revision: 1.49 $
+ *  $Author$
+ *  $Date$
+ *  $Revision$
  */
 
 #include "system.h"
@@ -143,7 +143,7 @@ bool GainLevel(char_data *ch, int clss, char_data* mast) {
 
     add_char_to_hero_list(ch);
 
-    do_save(ch, "", cmd_fake);
+    ch->set_modified();
 
     return true;
 }

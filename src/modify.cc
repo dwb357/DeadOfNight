@@ -298,6 +298,7 @@ void do_string(COMMAND_ARGS) {
                 }
                 mob->name = string;
                 mob->short_descr = mob->name;
+		mob->set_modified();
                 do_save(mob, "", cmdSave);
                 send_to_char(
                     "WARNING: You have changed the name of a player!\n\r", ch);
