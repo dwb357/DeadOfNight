@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/06 23:56:11 $
-*  $Revision: 1.131 $
+*  $Date: 1998/07/17 00:28:53 $
+*  $Revision: 1.132 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1058,6 +1058,9 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	    sb.append(buf);
 	    sb.printf("  Tcnt: %d\n\r", rm->tele_cnt);
 	}
+
+	if(IS_SET(rm->room_flags, TUNNEL))
+	    sb.printf("MobLimit: %d", rm->moblim);
 
 	sb.append("Description:\n\r");
 	sb.append(rm->description);
