@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/06 03:26:15 $
-*  $Revision: 1.133 $
+*  $Date: 1998/06/18 20:15:19 $
+*  $Revision: 1.134 $
 */
 
 #include "config.h"
@@ -985,12 +985,12 @@ void make_corpse(struct char_data *ch)
     corpse->carried_by = 0;
     corpse->equipped_by = 0;
   
+    sprintf(buf, "corpse %s", OBJ_NAME(corpse));
+    (new corpse_timer(corpse))->requeue();
+
     obj_to_world(corpse);
     
     obj_to_room(corpse, ch->in_room);
-
-    sprintf(buf, "corpse %s", OBJ_NAME(corpse));
-    (new corpse_timer(corpse))->requeue();
 }
 
 void make_head(char_data* ch)
