@@ -8,8 +8,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/30 18:11:38 $
-*  $Revision: 1.37.2.1 $
+*  $Date: 2000/01/14 18:50:04 $
+*  $Revision: 1.38 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -269,6 +269,9 @@ inline bool CanHurt(char_data* ch, char_data* vict)
 {
     if(!IS_IMMORTAL(vict))
 	return true;
+
+    if(IS_IMMORTAL(vict) && !IS_IMMORTAL(ch))
+	return false;
 
     return GET_TRUST(ch) && GET_TRUST(ch) >= GET_TRUST(vict);
 }
