@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/26 10:41:37 $
-*  $Revision: 1.75 $
+*  $Date: 2002/05/11 07:19:27 $
+*  $Revision: 1.76 $
 */
 
 #include "config.h"
@@ -472,10 +472,10 @@ void update_one_regen(struct char_data* ch, int index,
         regen_event*	event;
         int remainder=0;
         if(gain) {
-            int oldgain=gain;
-            gain = (PULSE_PER_MUD_HOUR + gain - 1) / gain;
-            remainder = (PULSE_PER_MUD_HOUR + oldgain - 1)*PULSE_PER_MUD_HOUR/oldgain - gain*PULSE_PER_MUD_HOUR;
-            gain = bound(0, gain, PULSE_PER_MUD_HOUR);
+            int scaledgain=(PULSE_PER_MUD_HOUR + (gain/2)) * PULSE_PER_MUD_HOUR / gain;
+            scaledgain = bound(PULSE_PER_MUD_HOUR, scaledgain, PULSE_PER_MUD_HOUR*PULSE_PER_MUD_HOUR);
+            gain = scaledgain/PULSE_PER_MUD_HOUR;
+            remainder = scaledgain%PULSE_PER_MUD_HOUR;
         } else
             gain = PULSE_PER_MUD_HOUR;
 
