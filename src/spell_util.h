@@ -1,0 +1,31 @@
+#ifndef SPELL_UTIL_H
+#define SPELL_UTIL_H
+
+/*
+*  $Author: egreen $
+*  $Date: 1996/04/01 09:35:49 $
+*  $Revision: 1.6 $
+*/
+
+bool saves_spell(struct char_data* ch, word save_type, long immune_type);
+void stop_follower(struct char_data* ch, char* arg, int cmd);
+bool circle_follow(struct char_data* ch, struct char_data* vict);
+void add_follower(struct char_data* ch, struct char_data* leader);
+void die_follower(struct char_data* ch);
+bool ImpSaveSpell(struct char_data* ch, word sve_type,
+		  int mod, long immune_type);
+
+char* skip_spaces(char* string);
+
+void do_attack_spell(byte level, struct char_data* ch,
+		     int type, int spell_no,
+		     struct char_data* victim, struct obj_data* obj,
+		     void (*proc)(byte level, struct char_data* ch,
+				  struct char_data* victim,
+				  struct obj_data* obj));
+int typecaster(struct char_data *ch, int area_affect, int spell_list[],
+               char *buf, int cmd);
+
+byte saving_throws(struct char_data *ch, byte type);
+
+#endif

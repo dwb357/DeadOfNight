@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/18 23:18:39 $
-*  $Revision: 1.61 $
+*  $Date: 1996/05/09 08:09:06 $
+*  $Revision: 1.66 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1062,8 +1062,7 @@ void do_look(struct char_data *ch, char *argument, int)
       } else {
 	send_to_char("You see nothing special.\n\r", ch);
       }
-      if (IS_AFFECTED(ch, AFF_SCRYING) || IS_IMMORTAL(ch)
-          || IS_AFFECTED(ch, AFF_GREAT_SIGHT)) {
+      if (IS_IMMORTAL(ch) || IS_AFFECTED(ch, AFF_GREAT_SIGHT)) {
 	struct room_data	*rp;
 	print_ch(ch, "You look %swards.\n\r", dirs[keyword_no]);
 	if (!exitp || !exitp->to_room) {
@@ -1493,6 +1492,8 @@ void do_score(struct char_data *ch, char *argument, int)
     print_ch(ch, "Ra:%d  ",GET_LEVEL(ch,RANGER_LEVEL_IND));
   if(GET_LEVEL(ch,SHIFTER_LEVEL_IND)>0)
     print_ch(ch, "Sh:%d  ",GET_LEVEL(ch,SHIFTER_LEVEL_IND));
+  if(GET_LEVEL(ch,BARD_LEVEL_IND)>0)
+    print_ch(ch, "Ba:%d  ",GET_LEVEL(ch,BARD_LEVEL_IND));
   send_to_char("\n\r",ch);
 
   if(GET_MAX_LEVEL(ch) < MAX_LEVEL)
@@ -1514,6 +1515,7 @@ void do_score(struct char_data *ch, char *argument, int)
   SHOW_EXP_TO_LEVEL(Ps, PSI_LEVEL_IND);
   SHOW_EXP_TO_LEVEL(Ra, RANGER_LEVEL_IND);
   SHOW_EXP_TO_LEVEL(Sh, SHIFTER_LEVEL_IND);
+  SHOW_EXP_TO_LEVEL(Ba, BARD_LEVEL_IND);
 #undef SHOW_EXP_TO_LEVEL
 	  
       send_to_char("\n\r", ch);
@@ -2234,13 +2236,13 @@ void do_herolist(struct char_data *ch, char *argument, int cmd)
     {
       days_off=(time(0) - info->logon) / (60*60*24);
 
-      sprintf(buf,"%2i  [%3i days] %2i %3i mil  %s the %s %s\n\r",
-	      i, days_off, info->level, (int) (info->exp / 1000000),
+      sprintf(buf,"%2i  [%3i days] %2i %5.1f mil  %s the %s %s\n\r",
+	      i, days_off, info->level, info->exp / 1000000.,
 	      ss_data(info->name),info->race,info->titles);
       append_to_string_block(&immherolist, buf);
 
-      sprintf(buf,"%2i  %2i %3i mil  %s the %s %s\n\r",
-	      i, info->level, (int) (info->exp / 1000000),
+      sprintf(buf,"%2i  %2i %5.1f mil  %s the %s %s\n\r",
+	      i, info->level, info->exp / 1000000.,
 	      ss_data(info->name),
 	      info->race,info->titles);
       append_to_string_block(&herolist, buf);
@@ -2654,38 +2656,42 @@ void do_consider(struct char_data *ch, char *argument, int cmd)
 
 void do_spells(struct char_data *ch, char *argument, int cmd)
 {
-  int i;
-  char buf[32768], temp[256];
-  struct spell_info* spell;
+    int i;
+    struct spell_info* spell;
+    struct string_block	sb;
   
-  if (!IS_PC(ch))    {
-    send_to_char("You ain't nothin' but a hound-dog.\n\r", ch);
-    return;
-  }
-
-  *buf=0;
-
-  for (i = 1, spell = spell_list ; spell->name ; spell++, i++)
-  {
-    if (IS_GOD(ch) || !(spell->targets & TAR_SKILL))
+    if (!IS_PC(ch))    
     {
-      sprintf(temp,
-	      "[%3d] %-20s M:%2d C:%2d W:%2d T:%2d P:%2d D:%2d P:%2d R:%2d H:%2d\n\r",
-	      spell->number, spell->name,
-              spell->min_level[MAGE_LEVEL_IND],
-	      spell->min_level[CLERIC_LEVEL_IND], 
-	      spell->min_level[WARRIOR_LEVEL_IND],
-              spell->min_level[THIEF_LEVEL_IND],
-              spell->min_level[PALADIN_LEVEL_IND],
-              spell->min_level[DRUID_LEVEL_IND],
-              spell->min_level[PSI_LEVEL_IND],
-              spell->min_level[RANGER_LEVEL_IND],
-              spell->min_level[SHIFTER_LEVEL_IND]);
-      strcat(buf, temp);
+	send_to_char("You ain't nothin' but a hound-dog.\n\r", ch);
+	return;
     }
-  }
-  strcat(buf, "\n\r\n\rFor a listing of spells/skills, type practice <class> or go to your guild.\n\r");
-  page_string(ch->desc, buf, 1);
+
+    init_string_block(&sb);
+  
+    print_sb(&sb, "     # %-25s  M  C  W  T Pa  D Ps  R  H\n\r", "Name");
+  
+    for (i = 1, spell = spell_list ; spell->name ; spell++, i++)
+    {
+	if(IS_GOD(ch))
+	{
+	    print_sb(&sb,
+		     "S%c %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
+		     spell->targets & TAR_SKILL ? 'k' : 'p',
+		     spell->number, spell->name,
+		     spell->min_level[MAGE_LEVEL_IND],
+		     spell->min_level[CLERIC_LEVEL_IND], 
+		     spell->min_level[WARRIOR_LEVEL_IND],
+		     spell->min_level[THIEF_LEVEL_IND],
+		     spell->min_level[PALADIN_LEVEL_IND],
+		     spell->min_level[DRUID_LEVEL_IND],
+		     spell->min_level[PSI_LEVEL_IND],
+		     spell->min_level[RANGER_LEVEL_IND],
+		     spell->min_level[SHIFTER_LEVEL_IND]);
+	}
+    }
+
+    page_string_block(&sb, ch);
+    destroy_string_block(&sb);
 }
 
 void do_world(struct char_data *ch, char *argument, int cmd)

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/03/26 04:43:12 $
-*  $Revision: 1.11 $
+*  $Date: 1996/04/26 06:29:50 $
+*  $Revision: 1.13 $
 */
 #include "config.h"
 
@@ -20,6 +20,7 @@
 #include "smart_mobs.h"
 #include "block.h"
 #include "utils.h"
+#include "spec.h"
 
 /* a blocker will intercept a move command to see if it leads to a room   */
 /* he is blocking. the block routine is the one used to determine who is  */
@@ -116,7 +117,7 @@ int psi_block(struct char_data *c, struct char_data *v)
 
 int sisyphus_block(struct char_data *c, struct char_data *v)
 {
-  if (GET_MAX_LEVEL(v) > 9) {
+  if (GET_MAX_LEVEL(v) > 9 && !MobHasProc(v, delivery_elf)) {
     act("$n grabs you and easily tosses you onto the street.",
 	FALSE,c,0,v,TO_VICT);
     act("$n grabs $N roughly and throws $M onto the street.",

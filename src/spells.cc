@@ -2,9 +2,9 @@
 *  file: newspells.c , Implementation of spells.          Forbidden Lands *
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
-*  $Author: egreen $
-*  $Date: 1996/04/19 03:15:42 $
-*  $Revision: 1.15 $
+*  $Author: dwb $
+*  $Date: 1996/05/02 03:32:18 $
+*  $Revision: 1.18 $
 ************************************************************************* */
 
 #include "config.h"
@@ -95,6 +95,7 @@ void do_spell(byte level, struct char_data* ch,
     
     if(IS_SET(spell->targets, TAR_VIOLENT) &&
        !IS_SET(spell->targets, TAR_AREA) &&
+       (ch != victim) &&
        !StartFight(ch, victim, 1))
 	return;
     
@@ -284,6 +285,13 @@ void cast_invisibility(byte level, struct char_data *ch, char *arg, int type,
 {
     do_spell(level, ch, type, SPELL_INVISIBLE,
                     tar_ch, tar_obj, spell_invisibility);
+}
+
+void cast_holy_veil(byte level, struct char_data *ch, char *arg, int type,
+                       struct char_data *tar_ch, struct obj_data *tar_obj)
+{
+    do_spell(level, ch, type, SPELL_HOLY_VEIL,
+                    tar_ch, tar_obj, spell_holy_veil);
 }
 
 void cast_detect_invisibility(byte level, struct char_data *ch, char *arg,

@@ -4,8 +4,8 @@
 *  Usage: contains functions ns lookup and ident
 *
 *  $Author: dwb $
-*  $Date: 1996/03/20 20:34:21 $
-*  $Revision: 1.7 $
+*  $Date: 1996/05/01 06:54:33 $
+*  $Revision: 1.10 $
 **************************************************************************/
 
 #include "config.h"
@@ -81,7 +81,8 @@ bool start_name_server(struct descriptor_data* desc, struct sockaddr_in* peer)
     if(BanCheck(desc))
 	return true;
     
-    if ((ns_proc = process_create(&name_server_died,
+    if ((ns_proc = process_create(NULL,
+				  &name_server_died,
 				  &name_server_input,
 				  &name_server_error,
 				  IDENT, "ident",
@@ -104,7 +105,7 @@ void finish_name_server(struct descriptor_data* desc)
     BanCheck(desc);
 
     if(desc->character)
-	update_hostname(desc, desc->character);
+	update_hostname(desc);
 }
 
 

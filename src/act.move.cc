@@ -3,9 +3,9 @@
  *  Usage : Movement commands, close/open & lock/unlock doors.             *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/03/26 05:10:09 $
-*  $Revision: 1.27 $
+*  $Author: dwb $
+*  $Date: 1996/05/09 08:09:07 $
+*  $Revision: 1.30 $
  ************************************************************************* */
 
 #include "config.h"
@@ -426,7 +426,8 @@ void MoveGroup( struct char_data *ch, int dir)
 		 */
 		if (was_in == k->follower->in_room &&
 		    GET_POS(k->follower) >= POSITION_STANDING &&
-		    !k->follower->fighting)
+		    !k->follower->fighting &&
+		    !IS_SET(k->follower->mob_act, ACT_CONCENTRATE))
 		{
                     hide_test(k->follower, 0);
 		    act("You follow $N.", FALSE, k->follower, 0, ch, TO_CHAR);
@@ -549,18 +550,18 @@ void DisplayMove( struct char_data *ch, int dir, int was_in, int total)
 	sprintf(buf[0], "Someone leaves %s, riding on someone.\n\r", 
 		dirs[dir]);
 	sprintf(buf[1], "%s leaves %s, riding on someone.\n\r", 
-		ss_data(ch->short_descr), dirs[dir]);
+		capitalize(ss_data(ch->short_descr)), dirs[dir]);
 	sprintf(buf[2], "Someone leaves %s, riding on %s.\n\r",
 		dirs[dir], ss_data(mount->short_descr));
 	sprintf(buf[3], "%s leaves %s, riding on %s.\n\r",
-		ss_data(ch->short_descr), dirs[dir], 
+		capitalize(ss_data(ch->short_descr)), dirs[dir], 
 		ss_data(mount->short_descr));
     }
     else
     {
 	sprintf(buf[0], "Someone leaves %s.\n\r", dirs[dir]);
 	sprintf(buf[1], "%s leaves %s.\n\r", 
-		ss_data(ch->short_descr), dirs[dir]);
+		capitalize(ss_data(ch->short_descr)), dirs[dir]);
     }
 	      
     for (tmp_ch = real_roomp(was_in)->people; tmp_ch; 
@@ -569,9 +570,12 @@ void DisplayMove( struct char_data *ch, int dir, int was_in, int total)
 	    (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
 	    (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)))
 	{
-	    send_to_char(buf[CAN_SEE(tmp_ch, ch) ? 1 : 0 |
-			     (mount && CAN_SEE(tmp_ch, mount)) ? 2 : 0], 
-			 tmp_ch);
+	    int	mesg;
+	    
+	    mesg = CAN_SEE(tmp_ch, ch) ? 1 : 0;
+	    mesg |= (mount && CAN_SEE(tmp_ch, mount)) ? 2 : 0;
+	    
+	    send_to_char(buf[mesg], tmp_ch);
 	}
     }
   
@@ -580,18 +584,18 @@ void DisplayMove( struct char_data *ch, int dir, int was_in, int total)
 	sprintf(buf[0], "Someone arrives %s, riding on someone.\n\r", 
 		dir_from[dir]);
 	sprintf(buf[1], "%s arrives %s, riding on someone.\n\r", 
-		ss_data(ch->short_descr), dir_from[dir]);
+		capitalize(ss_data(ch->short_descr)), dir_from[dir]);
 	sprintf(buf[2], "Someone arrives %s, riding on %s.\n\r",
 		dir_from[dir], ss_data(mount->short_descr));
 	sprintf(buf[3], "%s arrives %s, riding on %s.\n\r",
-		ss_data(ch->short_descr), dir_from[dir], 
+		capitalize(ss_data(ch->short_descr)), dir_from[dir], 
 		ss_data(mount->short_descr));
     }
     else
     {
 	sprintf(buf[0], "Someone arrives %s.\n\r", dir_from[dir]);
 	sprintf(buf[1], "%s arrives %s.\n\r", 
-		ss_data(ch->short_descr), dir_from[dir]);
+		capitalize(ss_data(ch->short_descr)), dir_from[dir]);
     }
 	      
     for (tmp_ch = real_roomp(ch->in_room)->people; tmp_ch; 
@@ -600,12 +604,14 @@ void DisplayMove( struct char_data *ch, int dir, int was_in, int total)
 	    (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
 	    (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)))
 	{
-	    send_to_char(buf[CAN_SEE(tmp_ch, ch) ? 1 : 0 |
-			     (mount && CAN_SEE(tmp_ch, mount)) ? 2 : 0], 
-			 tmp_ch);
+	    int	mesg;
+	    
+	    mesg = CAN_SEE(tmp_ch, ch) ? 1 : 0;
+	    mesg |= (mount && CAN_SEE(tmp_ch, mount)) ? 2 : 0;
+	    
+	    send_to_char(buf[mesg], tmp_ch);
 	}
     }
-
 }
 
 int AddToCharHeap(struct char_data *heap[50], int *top, int total[50], 

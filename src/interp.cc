@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/04/11 04:09:17 $
-*  $Revision: 1.40 $
+*  $Author: dwb $
+*  $Date: 1996/05/01 06:54:33 $
+*  $Revision: 1.42 $
 */
 
 #include "config.h"
@@ -499,7 +499,8 @@ void nanny_password(struct descriptor_data* d, const char* arg)
 	if(d->character->hostname)
 	    print_ch(d->character, "\n\rLast connected from: %s\n\r", 
 		     d->character->hostname);
-
+	update_hostname(d);
+	
 	if(!check_reconnect(d))
 	{				// enter game
 	    if(show_motd(d, false))

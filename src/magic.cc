@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/19 20:57:56 $
-*  $Revision: 1.41 $
+*  $Date: 1996/04/28 03:25:17 $
+*  $Revision: 1.44 $
 ************************************************************************* */
 
 #include "config.h"
@@ -553,6 +553,25 @@ void spell_invisibility(byte level, struct char_data *ch, int type,
 	     level * 2, 1, FALSE, FALSE, FALSE, NULL, NULL);
 }
 
+void spell_holy_veil(byte level, struct char_data *ch, int type,
+		     struct char_data *victim, struct obj_data *obj)
+{
+  assert((ch && obj) || victim);
+  assert(level >= 0);
+
+  if (IS_AFFECTED(victim, AFF_HOLY_VEIL)) {
+    send_to_char("Nothing seems to happen.\n\r", ch);
+    return; 
+  }
+
+  act("$n begins to glow with holy essence.", TRUE, victim, 0, 0, TO_ROOM);
+  send_to_char("You begin to glow with holy essence.\n\r", victim);
+  
+  MakeAffect(ch, victim, type,
+	     SPELL_HOLY_VEIL, 0, 0, AFF_HOLY_VEIL,
+	     level * 2, 1, FALSE, FALSE, FALSE, NULL, NULL);
+}
+
 void spell_detect_invisibility(byte level, struct char_data *ch, int type,
   struct char_data *victim, struct obj_data *obj)
 {
@@ -691,11 +710,11 @@ void spell_identify(byte level, struct char_data *ch, int type,
   send_to_char(buf, ch);
   send_to_char("\n\r", ch);
 
+  print_ch(ch, "Level: %d  Rest: ", obj->level);
   if(!obj->rest_flags)
-      send_to_char("Worn by: ANY\n\r", ch);
+      send_to_char("NONE\n\r", ch);
   else
   {
-      send_to_char("Worn by: ", ch);
       sprintbit(obj->rest_flags, rest_bits, buf);
       send_to_char(buf, ch);
       send_to_char("\n\r", ch);

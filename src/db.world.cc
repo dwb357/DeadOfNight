@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1996/03/31 21:31:08 $
-*  $Revision: 1.27 $
+*  $Author: egreen $
+*  $Date: 1996/05/03 06:35:19 $
+*  $Revision: 1.30 $
  */
 
 #include "config.h"
@@ -464,6 +464,15 @@ void renum_zone_table(void)
 		if(cmd->arg1<0)
 		    LOG_ZONE_ERROR("room", zone, cmd);
 		break;
+	    case 'X':
+		if(cmd->arg2<0)
+		    LOG_ZONE_ERROR("room", zone, cmd);
+		break;
+		rnum = real_object(cmd->arg1);
+		if(rnum<0)
+		    LOG_ZONE_ERROR("object", zone, cmd);
+		cmd->arg1 = rnum;
+		break;
 	    }
 }
 
@@ -892,6 +901,26 @@ void reset_zone(int zone, int init)
 
 	case 'R':
 	    cmd->succ = number(1, cmd->arg1) < cmd->arg2;
+	    break;
+
+	case 'X': /* rem obj from room */
+	    if(cmd->arg2 < low || cmd->arg2 > high)
+	    {
+		print_log("Remove command out of zone: #%d: #%d",
+			  zone, cmd->arg2);
+	    }
+	    if((rp = real_roomp(cmd->arg2)) == NULL)
+	    {
+		print_log("Removing object in non-existent room: %d",
+			  cmd->arg2);
+	    }
+	    else if ((obj = get_obj_in_list_num(cmd->arg1,
+						rp->contents)) != NULL)
+	    {
+		obj_from_room(obj);
+		extract_obj(obj);
+		cmd->succ = 1;
+	    }
 	    break;
 	    
 	default:

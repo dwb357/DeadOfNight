@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/04/12 19:12:49 $
-*  $Revision: 1.34 $
+*  $Date: 1996/05/09 08:09:08 $
+*  $Revision: 1.36 $
  */
 
 #include "config.h"
@@ -199,7 +199,7 @@ struct command_info cmd_list[] = {
   { "ruffle", 126, WHILE_STANDING | whMounted, do_action, 0, 0 },
   { "shiver", 127, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "shrug", 128, WHILE_RESTING | whMounted, do_action, 0, 0 },
-  { "sing", 129, WHILE_RESTING | whMounted, do_action, 0, 0 },
+  { "sing", 129, WHILE_RESTING | whMounted, do_sing, 0, 0 },
   { "slap", 130, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "smirk", 131, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "snap", 132, WHILE_RESTING | whMounted, do_action, 0, 0 },

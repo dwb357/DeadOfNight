@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1996/03/18 23:35:39 $
-*  $Revision: 1.15 $
+*  $Date: 1996/03/31 01:51:55 $
+*  $Revision: 1.17 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -300,6 +300,7 @@ extern array_t		character_list;
 extern struct index_data* mob_index;
 extern int top_of_mobt;
 extern long mob_count;
+extern long unique_mob;
 extern int top_of_p_table;
 extern int top_of_p_file;
 
@@ -310,10 +311,12 @@ extern array_t object_list;
 extern struct index_data* obj_index;
 extern int top_of_objt;
 extern long obj_count;
+extern long unique_obj;
 
 extern struct index_data* script_index;
 extern int top_of_scriptt;
 extern long script_count;
+extern long unique_script;
 
 #if HASH
 extern struct hash_header room_db;

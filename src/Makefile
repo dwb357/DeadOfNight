@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1996/03/20 05:02:27 $
-#  $Revision: 1.31 $
+#  $Date: 1996/05/09 08:09:05 $
+#  $Revision: 1.33 $
 #
 
 C = cc
@@ -121,6 +121,7 @@ DMS_C =  \
 	shop.$C \
 	signals.$C \
 	siteban.$C \
+	skill_bard.$C \
 	skill_cleric.$C \
 	skill_druid.$C \
 	skill_paladin.$C \

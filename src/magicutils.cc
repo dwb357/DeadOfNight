@@ -2,8 +2,8 @@
 **  magicutils -- stuff that makes the magic files easier to read.
 *
 *  $Author: egreen $
-*  $Date: 1996/03/26 05:10:21 $
-*  $Revision: 1.7 $
+*  $Date: 1996/05/06 02:29:48 $
+*  $Revision: 1.9 $
 */
 
 #include "config.h"
@@ -100,6 +100,8 @@ void SwitchStuff( struct char_data *giver, struct char_data *taker)
 	}
     }
 
+    GET_MAX_LEVEL(taker) = GetMaxLevel(taker);
+    
     /*
      *  aliases
      */

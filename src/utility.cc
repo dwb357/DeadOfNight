@@ -3,9 +3,9 @@
 *  Usage: Utility procedures                                              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: egreen $							  *
-*  $Date: 1996/04/19 08:44:25 $						  *
-*  $Revision: 1.58 $							  *
+*  $Author: dwb $							  *
+*  $Date: 1996/05/09 08:09:11 $						  *
+*  $Revision: 1.63 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -586,6 +586,9 @@ int CAN_SEE(struct char_data *s, struct char_data *o)
     if (IS_AFFECTED(s, AFF_BLIND))
         return (FALSE);
 
+    if(IsUndead(s) && IS_AFFECTED(o, AFF_HOLY_VEIL))
+	return FALSE;
+    
     if (IS_AFFECTED(s, AFF_GREAT_SIGHT))
         return(TRUE);
  
@@ -2184,7 +2187,7 @@ int total_exp(int level)
 
 static int MultiScale(struct char_data* ch)
 {
-    int	scale[] = { 1, 1, 2, 4, 7, 13, 24, 44, 81, 149 };
+    int	scale[] = { 1, 1, 3, 5, 7, 15, 27, 49, 91, 167, 307 };
     
     return ch ? scale[HowManyClasses(ch)] : 1;
 }
@@ -2350,8 +2353,13 @@ int IS_POLICE(struct char_data* ch)
     return false;
 }
 
-void update_hostname(struct descriptor_data* desc, struct char_data* ch)
+void update_hostname(struct descriptor_data* desc)
 {
+    struct char_data*	ch;
+    
+    if(!(ch = real_character(desc->character)))
+	return;
+    
     if(ch->hostname)
 	FREE(ch->hostname);
     

@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1996/04/06 21:27:44 $
-*  $Revision: 1.11 $
+*  $Date: 1996/05/09 08:09:09 $
+*  $Revision: 1.15 $
 */
 #include "config.h"
 
@@ -301,40 +301,57 @@ void	womb_class(womb_state* state, char_data* ch, const char* cmd)
     }
     else
     {
-	const char**	names;
+	ch->clss = GET_RACE(ch) == RACE_LYCANTH ? CLASS_SHIFTER : 0;
 	
-	for(names = pc_class_types ; **names != '\n' ; names++)
+	do
 	{
-	    if(is_abbrev(cmd, *names))
-		break;
-	}
+	    const char**	names;
 
-	if(**names == '\n')
-	{
-	    print_ch(ch, "%s is not a valid class\n\r", cmd);
-	    print_ch(ch, "Please use one of:\n\r");
+	    cmd = one_argument(cmd, buf);
+
 	    for(names = pc_class_types ; **names != '\n' ; names++)
-		print_ch(ch, "    %s\n\r", *names);
-	}
-	else
-	{
-	    int		clss = (names - pc_class_types);
+	    {
+		if(is_abbrev(buf, *names))
+		    break;
+	    }
 
-	    GET_CLASS(ch) = 1 << clss;
+	    int			clss = (names - pc_class_types);
+
+	    if(**names == '\n'
+#ifndef ALLOW_BARD
+	       || (clss > SHIFTER_LEVEL_IND)
+#endif
+	       )
+	    {
+		print_ch(ch, "%s is not a valid class\n\r", buf);
+		print_ch(ch, "Please use one of:\n\r");
+#ifdef ALLOW_BARD
+		for(names = pc_class_types ; **names != '\n' ; names++)
+		    print_ch(ch, "    %s\n\r", *names);
+#else
+		int i = SHIFTER_LEVEL_IND;
+		
+		for(names = pc_class_types ; i >= 0  ; names++, i--)
+		    print_ch(ch, "    %s\n\r", *names);
+#endif
+	    }
+	    else
+	    {
+		if(clss == SHIFTER_LEVEL_IND)
+		{
+		    GET_RACE(ch) = RACE_LYCANTH;
+		    state->state &= ~need_race;
+		}
+
+		GET_CLASS(ch) |= 1 << clss;
+	    }
+	    
+	    while(*cmd && isspace(*cmd))
+		cmd++;
+	} while(*cmd);
+
+	if(ch->clss)
 	    state->state &= ~need_class;
-
-	    if(clss == SHIFTER_LEVEL_IND)
-	    {
-		GET_RACE(ch) = RACE_LYCANTH;
-		state->state &= ~need_race;
-	    }
-	    else if(GET_RACE(ch) == RACE_LYCANTH)
-	    {
-		print_ch(ch, "Lycanthropes may only be shifters.\n");
-		GET_RACE(ch) = 0;
-		state->state |= need_race;
-	    }
-	}
     }
 }
 
@@ -382,8 +399,14 @@ void	womb_race(womb_state* state, char_data* ch, const char* cmd)
 
 	    if(race == RACE_LYCANTH)
 	    {
-		GET_CLASS(ch) = CLASS_SHIFTER;
+		GET_CLASS(ch) |= CLASS_SHIFTER;
 		state->state &= ~need_class;
+	    }
+	    else if(GET_CLASS(ch) & CLASS_SHIFTER)
+	    {
+		GET_CLASS(ch) &= ~CLASS_SHIFTER;
+		if(!GET_CLASS(ch))
+		    state->state |= need_class;
 	    }
 	}
     }
@@ -461,6 +484,9 @@ void womb_done(womb_state* state, char_data* ch, const char* cmd)
 
 void	womb_status(womb_state* state, char_data* ch)
 {
+    if(!GET_CLASS(ch))
+	state->state |= need_class;
+    
     womb_class(state, ch, "");
     womb_race(state, ch, "");
     womb_sex(state, ch, "");

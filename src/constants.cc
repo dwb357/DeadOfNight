@@ -3,9 +3,9 @@
 *  Usage: For constants used by the game.                                 *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/04/03 03:39:19 $
-*  $Revision: 1.31 $
+*  $Author: dwb $
+*  $Date: 1996/05/09 08:09:09 $
+*  $Revision: 1.35 $
 ************************************************************************* */
 
 #include "config.h"
@@ -14,6 +14,8 @@
 #include "limits.h"
 #include "trap.h"
 #include "constants.h"
+#include "values.h"
+#include "race.h"
 
 const char *spell_wear_off_msg[MAX_SKILLS] =
 {
@@ -195,8 +197,10 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "Your ability to breathe underwater leaves you.",
     "You come out of deep prayer.",
     "You suddenly feel naked to the world as your defenses leave you.",
-    "spell 188 please report.",
-    "spell 189 please report.",
+    "spell 178 please report.",
+    "spell 179 please report.",
+    "spell 180 please report.",
+    "spell 181 please report.",
     "spell 182 please report.",
     "spell 183 please report.",
     "spell 184 please report.",
@@ -205,7 +209,16 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "spell 187 please report.",
     "spell 188 please report.",
     "spell 189 please report.",
-    "\n"  
+    "spell 190 please report.",
+    "spell 191 please report.",
+    "spell 192 please report.",
+    "spell 193 please report.",
+    "spell 194 please report.",
+    "Your veil of holy light subsides.",
+    "spell 196 please report.",
+    "spell 197 please report.",
+    "spell 198 please report.",
+    "spell 199 please report."
     };
 
 
@@ -577,7 +590,7 @@ const char* rest_bits[] =
     "!PSI",
     "!RANGER",
     "!SHIFTER",
-    "",
+    "!BARD",
     "",				// 10
     "",
     "",
@@ -711,7 +724,7 @@ const char *affected_bits[] =
     "ANIMAL-INVIS",
     "MYSTIC-LINK",
     "TRUESIGHT",
-    "SCRYING",
+    "HOLY-VEIL",
     "FIRESHIELD",
     "BLACKMANTLE",
     "MEDITATE",
@@ -808,15 +821,16 @@ const char *apply_types[] =
 
 const char *pc_class_types[] =
 {
-    "Mage",
-    "Cleric",
-    "Warrior",
-    "Thief",
-    "Paladin",
-    "Druid",
-    "Psionist",
-    "Ranger",
-    "Shifter",
+    "mage",
+    "cleric",
+    "warrior",
+    "thief",
+    "paladin",
+    "druid",
+    "psionist",
+    "ranger",
+    "shifter",
+    "bard",
     "\n"
     };
 
@@ -846,6 +860,7 @@ const char *action_bits[] =
     "STEED",
     "HUGE",
     "LURKER",
+    "CONCENTRATE",
     "\n"
     };
 
@@ -1119,7 +1134,7 @@ const struct wis_app_type wis_app[MAX_STAT + 1] =
     { 8 }				/* 30 */
     };
 
-const int race_app[9][8] =
+const int race_app[MAX_LEVEL_IND + 1][MAX_PC_RACE + 1] =
 {// hum	 elf  dwa  hob  gno  lyc  
  /*  H    E    D    H    G    L   .5E  .5O     */
     {0,  -5,  20,  25,  -5,   0,   0,   30  }, // mage
@@ -1130,7 +1145,9 @@ const int race_app[9][8] =
     {0,  -5,  20,   0,  20,   0,  -5,   20  }, // druid
     {0,  -5,  20,  20,  10,   0,  10,   30  }, // psi
     {0,  -5,  20,   5,  25,   0,  -5,    0  }, // ranger
-    {0,   0,   0,   0,   0,   0,   0,    0  }  // shifter
+    {0,   0,   0,   0,   0,   0,   0,    0  }, // shifter
+    {0, -10,  15,   0,   5,   0,  -5,   10  }  // thief
+
 };
 
 const struct race_info race_info[] =

@@ -1,13 +1,14 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/04/01 10:26:39 $
-*  $Revision: 1.8 $
+*  $Author: dwb $
+*  $Date: 1996/05/09 08:09:09 $
+*  $Revision: 1.10 $
 */
 
 #ifndef CONSTANTS_H
 #define CONSTANTS_H
 
 #include "structs.h"
+#include "race.h"
 
 struct title_type
 {
@@ -76,7 +77,7 @@ extern const char* player_bits[];
 extern const char* position_types[];
 extern const char* connected_types[];
 extern const struct race_info race_info[];
-extern const int race_app[9][8];
+extern const int race_app[MAX_LEVEL_IND + 1][MAX_PC_RACE + 1];
 extern const struct str_app_type str_app[];
 extern const struct dex_skill_type dex_app_skill[];
 extern const struct dex_app_type dex_app[];

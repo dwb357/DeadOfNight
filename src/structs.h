@@ -1,0 +1,579 @@
+#ifndef STRUCTS_H
+#define STRUCTS_H
+
+/*************************************************************************
+ *  file: structs.h , Structures        .                  Part of DIKUMUD *
+ *  Usage: Declarations of central data structures                         *
+*
+*  $Author: dwb $
+*  $Date: 1996/03/31 03:39:10 $
+*  $Revision: 1.39 $
+ ************************************************************************* */
+
+#include <sys/types.h>
+
+#if !defined(__GNUC__) || __GNUC__ < 2 || __GNUC_MINOR__ < 6
+typedef ubyte bool;
+#endif
+
+typedef	unsigned long	CHARACTER;
+typedef unsigned long	OBJECT;
+
+#include "list.h"
+#include "sstring.h"
+#include "events.h"
+#include "values.h"
+
+#define MAX_STRING_LENGTH   4096
+#define MAX_INPUT_LENGTH     160
+#define MAX_MESSAGES          60
+#define MAX_OBJ_AFFECT		5
+#define OBJ_NOTIMER    -7000000
+
+/*
+  my new stuff
+  */
+struct string_block
+{
+    int			size;
+    char*		data;
+};
+
+/* This structure is purely intended to be an easy way to transfer */
+/* and return information about time (real or mudwise).            */
+struct time_info_data
+{
+    word hours, day, month;
+    word year;
+};
+
+
+/*
+  memory stuff 
+  */
+struct char_list
+{
+    CHARACTER		who;
+    struct char_list*	next;
+};
+
+typedef struct
+{
+    struct char_list	*clist;
+    int    		sex;	/*number 1=male,2=female,3=both,
+				  4=neut,5=m&n,6=f&n,7=all*/
+    int    		race;	/*number */
+    uword  		clss;	/* 1=m,2=c,4=f,8=t */
+    dword    		vnum;	/* # */
+    int    		evil;	/* align < evil = attack */
+    int    		good;	/* align > good = attack */
+}  Opinion;
+
+
+typedef struct SpecialProc
+{
+    struct SpecialProc*	next;
+    const char*		name;
+    void*		proc;	// type checked BEFORE we create
+    dword		interest;
+    dword		extra;
+} SpecialProc;
+
+/* ======================== Structure for object ========================= */
+struct extra_descr_data
+{
+    sstring_t* keyword;		/* Keyword in look/examine          */
+    sstring_t* description;	/* What to see                      */
+    struct extra_descr_data *next; /* Next in list                     */
+};
+
+struct obj_affected_type
+{
+    short location;		/* Which ability to change (APPLY_XXX) */
+    long modifier;		/* How much it changes by              */
+};
+
+struct obj_data
+{
+    OBJECT myIdent;		// unique identifier
+    dword item_number;		/* Where in data-base               */
+    dword char_vnum;		/* for ressurection     */
+    dword value[4];		/* Values of the item (see list)    */
+    byte type_flag;		/* Type of item                     */
+    byte   eq_pos;		/* what is the equip. pos?          */
+    byte level;			// minimum level to use object
+    FLAGS wear_flags;		/* Where you can wear it            */
+    FLAGS extra_flags;		/* If it hums,glows etc             */
+    dword weight;		/* Weight what else                 */
+    dword cont_weight;		/* contained weight		    */
+    dword cost;			/* Value when sold (gp.)            */
+    dword cost_per_day;		/* Cost to keep pr. real day        */
+    dword timer;		/* Timer for object                 */
+    FLAGS rest_flags;		// restrictions
+    
+    int in_room;		/* In what room -1 when conta/carr  */ 
+    struct obj_affected_type
+	affected[MAX_OBJ_AFFECT]; /* Which abilities in PC to change  */
+    
+    sstring_t* name;		/* Title of object :get etc.        */
+    sstring_t* description ;	/* When in room                     */
+    sstring_t* short_description; /* when worn/carry/in cont.         */
+    sstring_t* action_description; /* What to write when used          */
+    struct extra_descr_data *ex_description; /* extra descriptions     */
+    struct char_data *carried_by;     /* Carried by :NULL in room/conta   */
+    struct char_data *equipped_by;     /* equipped by :NULL in room/conta  */
+    
+    struct obj_data *in_obj;	/* In what object NULL when none    */
+    struct obj_data *contains;	/* Contains objects                 */
+    
+    struct obj_data *next_content; /* For 'contains' lists             */
+    sstring_t* char_name;
+    event_t*	corpse_timer;
+    event_t*	sound_timer;
+
+    SpecialProc*	specials;
+};
+
+/* ============  Auxilliary structures for rooms =====================*/
+
+struct room_direction_data
+{
+    char *general_description;	/* When look DIR.                  */ 
+    char *keyword;		/* for open/close                  */
+    word exit_info;		/* Exit info                       */
+    dword key;			/* Key's number (-1 for no key)    */
+    dword to_room;		/* Where direction leeds (NOWHERE) */
+};
+
+struct mob_death
+{
+    mob_death*	next;
+    dword	mob;
+    int		count;
+};
+
+/* ========================= Structure for room ========================== */
+struct room_data
+{
+    dword number;               /* Rooms number                       */
+    word zone;			/* Room zone (for resetting)          */
+    int sector_type;		/* sector type (move/hide)            */
+    
+    int river_dir;		/* dir of flow on river               */
+    int river_speed;		/* speed of flow on river             */
+    
+    word light;			// relative lightness of room, can see at 32
+    
+    unsigned char moblim;	/* # of mobs allowed in room.         */
+    
+    FLAGS tele_mask;		/* flags for use with teleport        */
+    
+    int  tele_time;		/* time to a teleport                 */
+    int  tele_targ;		/* target room of a teleport          */
+    int  tele_cnt;		/* countdown teleports                */
+    event_t* tele_event;	/* event trigger for timed teleports  */
+    event_t* river_event;	/* event trigger for river drifting   */
+    
+    char *name;			/* Rooms name 'You are ...'           */
+    char *description;		/* Shown when entered                 */
+    struct extra_descr_data *ex_description; /* for examine/look       */
+    struct room_direction_data *dir_option[6]; /* Directions           */
+    FLAGS room_flags;		/* DEATH,DARK ... etc                 */ 
+
+    SpecialProc* specials;	// special proc list
+
+    struct obj_data *contents;	/* List of items in room              */
+    struct char_data *people;	/* List of NPC / PC in room           */
+    int mob_count;		/* how many in room		       */
+    int pcs_in_room;
+    
+    struct char_data *lurkers;	// list of mobs that will be back in the
+				// room come nightfall
+    mob_death* deaths;		// record of who's died here lately
+};
+/* ======================================================================== */
+
+/* The following defs and structures are related to char_data   */
+
+#define MAX_TONGUE  3
+#define MAX_SKILLS  200
+#define MAX_AFFECT  25 
+
+struct char_ability_data
+{
+    byte str; 
+    byte intel;
+    byte wis; 
+    byte dex; 
+    byte con; 
+};
+#define MAX_STAT	30
+
+struct char_skill_data
+{
+    word learned : 15;		/* % chance for success 0 = not learned   */
+    bool recognize : 1;		/* If you can recognise the scroll etc.   */
+};
+
+typedef void (*expire_proc)(struct char_data *ch, char *arg, int cmd);
+struct affected_type
+{
+    event_t* timer;		/* Timer */
+    word type;			/* The type of spell that caused this      */
+    byte location;		/* Tells which ability to change(APPLY_XXX)*/
+    word duration;		/* For how long its effects will last      */
+    long modifier;		/* This is added to apropriate ability     */
+    FLAGS bitvector;		/* Tells which bits to set (AFF_XXX)       */
+    
+    int mana_cost;		/* cost per tick to maintain */
+    int save_bonus;		/* some affects get a periodic save */
+    CHARACTER	caster;		/* payer of said mana... */
+    struct char_data* holder;	/* who the affect is on */
+    
+    struct affected_type *next;
+    
+    expire_proc expire_proc_pointer; /* proc to call when aff expires */
+};
+
+struct follow_type
+{
+    struct char_data *follower;
+    struct follow_type *next;
+};
+
+#define MAX_ALIAS_SAVE 20
+
+struct alias_data
+{
+    char *pattern[MAX_ALIAS_SAVE + 1];
+    char *alias[MAX_ALIAS_SAVE];
+};
+
+/* ================== Structure for player/non-player ===================== */
+struct char_data
+{
+    CHARACTER		myIdent;
+    
+    char *pwd;
+    
+    dword in_room;		/* Location                    */
+    struct Board* board;
+    
+    FLAGS immune;		/* Immunities                  */
+    FLAGS M_immune;		/* Meta Immunities             */
+    FLAGS susc;			/* susceptibilities            */
+    
+    word nr;			/* monster nr (pos in file)    */
+    word mult_att;		/* the number of attacks       */
+    
+    word race;
+    
+    unsigned short hatefield;
+    unsigned short fearfield;
+    
+    Opinion hates;
+    Opinion fears;
+    
+    word  persist;		// used by tracking code
+    int     old_room;
+    
+    sstring_t* name;		/* PC / NPC s name (kill ...  )         */
+    sstring_t* short_descr;	/* for 'actions'                        */
+    sstring_t* long_descr;	/* for 'look'.. Only here for testing   */
+    sstring_t* description;	/* Extra descriptions                   */
+    sstring_t* title;		/* PC / NPC s title                     */
+    sstring_t* sounds;		/* Sound that the monster makes (in room) */
+    sstring_t* distant_snds;	/* Sound that the monster makes (other) */
+    byte level[MAX_CLASS];      /* PC / NPC s level                     */
+    byte high_level[MAX_CLASS];	/* Max reached to date */
+    byte max_level;		/* current highest level		*/
+    byte trust;			/* trust, for gods                      */
+    
+    byte talks[MAX_TONGUE];	/* PC s Tounges 0 for NPC           */
+    byte file_version;
+    byte sex;			/* PC / NPC s sex                       */
+    byte   attackers;
+    char    invis_level;	/* visibility of gods         */
+    
+    short delete_flag;		/* 0 to not delete	    */
+    uword clss;			/* PC s class or NPC alignment          */
+    word weight;		/* PC / NPC s weight                    */
+    word height;		/* PC / NPC s height                    */
+    
+    dword hometown;		/* PC s Hometown (zone)                 */
+    time_t birth;		/* This represents the characters age   */
+    time_t logon;		/* Time of the last logon (used to calculate played) */
+    time_t played;		/* This is the total accumulated time played in secs */
+    time_t motd;		/* PC last time we saw the motd		*/
+    
+    struct char_ability_data abilities;	/* Abilities                  */
+    
+    word flee;			// hp flee threshold
+    
+    word mana;         
+    word max_mana;
+    word regen_mana;
+    
+    word hit;   
+    word max_hit;		/* Max hit for NPC                         */
+    word regen_hit;
+    
+    word move;  
+    word max_move;		/* Max move for NPC                        */
+    word regen_move;
+    
+    word armor;			/* Internal -100..100, external -10..10 AC */
+    byte hitroll;		/* Any bonus or penalty to the hit roll    */
+    byte damroll;		/* Any bonus or penalty to the damage roll */
+    
+    dword parry;		// last time we parried
+    
+    dword gold;			/* Money carried                           */
+    dword bankgold;		/* gold in the bank.                       */
+    dword exp;			/* The experience of the player            */
+    
+    byte tick;			/* the tick that the mob/player is on  */
+    byte position;		/* Standing or ...                         */
+    byte default_pos;		/* Default position for NPC                */
+    byte spells_to_learn;	/* How many can you learn yet this level   */
+    byte carry_items;		/* Number of items carried                 */
+    byte damnodice;		/* The number of damage dice's            */
+    byte damsizedice;		/* The size of the damage dice's          */
+    byte last_direction;	/* The last direction the monster went    */
+    
+    byte conditions[3];		/* Drunk full etc.                        */
+    
+    int carry_weight;		/* Carried weight                          */
+    int timer;			/* Timer for update                        */
+    dword was_in_room;		/* storage of location for linkdead people */
+    int attack_type;		/* The Attack Type Bitvector for NPC's    */
+    word alignment;		/* +-1000 for alignments                  */
+    word c_alignment;           /* +-1000 for chosen alignments -Bel     */    
+    
+    CHARACTER	fighting;	/* Opponent                             */
+    CHARACTER	hunting;	/* Hunting person..                     */
+    
+    struct char_data*	binding; /* binding shapeshifter */
+    struct char_data*	binded_by; /* bound */
+    struct char_data*	ridden_by;
+    struct char_data*	mounted_on;
+
+    uqword god_cmds;		/* Bitvector of god commands               */
+    
+    FLAGS affected_by;		/* Bitvector for spells/skills affected by */ 
+    
+    FLAGS mob_act;		/* flags for NPC behavior                  */
+    FLAGS flags;		/* pc flags, used to be shared with act */
+    
+    word apply_saving_throw[5]; /* Saving throw (Bonuses)             */
+    
+    word	prompt_delay;
+    char* prompt;
+    
+    char* hostname;
+    
+    struct char_skill_data *skills; /* Skills                     */
+    
+    struct affected_type *affected; /* affected by what spells    */
+    struct obj_data *equipment[MAX_WEAR]; /* Equipment array            */
+    
+    struct obj_data *carrying;	/* Head of list               */
+    struct descriptor_data *desc; /* NULL for mobiles           */
+    struct char_data* orig;	  /* Special for polymorph      */
+    struct char_data* curr;
+    
+    struct char_data *next_in_room; /* For room->people - list      */
+    
+    struct follow_type *followers; /* List of chars followers    */
+    struct char_data *master;	   /* Who is char following?     */
+    
+    dword rent_cost;		/* cost of last offer... */
+    
+    struct alias_data *aliases;	/* List of aliases            */
+    int freeze;			/* char cant do anything      */
+    
+    FLAGS channels;		/* channels this character has blocked */
+    
+    struct 
+    {
+	byte			valid;
+	byte			clss;
+	byte			level;
+	long			exp;
+    }				res_info;
+    
+#define	MAX_CHAR_TIMERS		20
+    
+    event_t*			timers[MAX_CHAR_TIMERS];
+    
+    struct track_path*		hunt_info;
+    
+    CHARACTER			other_gate;
+    
+    CHARACTER			reply_to;
+
+    SpecialProc*		specials;
+};
+
+
+/* ======================================================================== */
+
+struct weather_data
+{
+    int pressure;		/* How is the pressure ( Mb ) */
+    int change;			/* How fast and what way does it change. */
+    int sky;			/* How is the sky. */
+    int sunlight;		/* And how much sun. */
+};
+
+struct obj_cost		/* used in act.other.c:do_save as
+			   well as in reception2.c */
+{
+    int total_cost;
+    int no_carried;
+    int lims;
+    bool ok;
+};
+
+/* ***********************************************************
+ *  The following structures are related to descriptor_data   *
+ *********************************************************** */
+
+
+
+struct txt_block
+{
+    char *text;
+    int	start;
+    struct txt_block *next;
+};
+
+struct txt_q
+{
+    struct txt_block *head;
+    struct txt_block *tail;
+};
+
+struct snoop_data
+{
+    struct char_data *snooping;	
+    /* Who is this char snooping */
+    struct char_data *snoop_by;
+    /* And who is snooping on this char */
+};
+
+struct process_t;
+
+struct descriptor_data
+{
+    list_element link;
+    int descriptor;		/* file descriptor for socket */
+    char *host;
+    int connected;		/* mode of 'connectedness'    */
+    int wait;			/* wait for how many loops    */
+    char *showstr_head;		/* for paging through texts   */
+    char *showstr_point;	/*       -                    */
+    char **str;			/* for the modify-str system  */
+    int max_str;		/* -                          */
+    sstring_t** sstr;		/* alternate form...		*/
+    void (*input_fun)(struct char_data *, char *);
+    /* for editors etc.           */
+    short prompt_timer;	/* control of prompt-printing */
+    int prompt_mode;
+    char buf[MAX_STRING_LENGTH]; /* buffer for raw input       */
+    char last_input[MAX_INPUT_LENGTH]; /* the last input         */
+    struct txt_q output;	       /* q of strings to send       */
+    struct txt_q input;		       /* q of unprocessed input     */
+    struct char_data *character;       /* linked to char             */
+    struct snoop_data snoop;	       /* to snoop people.	    */
+    int pwd_attempt;
+    int auth_state;		// how authorized are they
+    process_t*	ns_proc;
+};
+
+struct msg_type 
+{
+    char *attacker_msg;		/* message to attacker */
+    char *victim_msg;		/* message to victim   */
+    char *room_msg;		/* message to room     */
+};
+
+struct message_type
+{
+    struct msg_type die_msg;	/* messages when death            */
+    struct msg_type miss_msg;	/* messages when miss             */
+    struct msg_type hit_msg;	/* messages when hit              */
+    struct msg_type sanctuary_msg; /* messages when hit on sanctuary */
+    struct msg_type god_msg;	   /* messages when hit on god       */
+    struct message_type *next;	   /* to next messages of this kind.*/
+};
+
+struct message_list
+{
+    int a_type;			/* Attack type */
+    int number_of_attacks;	/* How many attack messages to chose from. */
+    struct message_type *msg;	/* List of messages. */
+};
+
+struct dex_skill_type
+{
+    byte	p_pocket;
+    byte	p_locks;
+    byte	traps;
+    byte	sneak;
+    byte	hide;
+};
+
+struct dex_app_type
+{
+    byte	reaction;
+    byte	miss_att;
+    byte	defensive;
+};
+
+struct str_app_type
+{
+    byte	tohit;		/* To Hit (THAC0) Bonus/Penalty        */
+    byte	todam;		/* Damage Bonus/Penalty                */
+    word	carry_w;	/* Maximum weight that can be carrried */
+    word	wield_w;	/* Maximum weight that can be wielded  */
+};
+
+struct wis_app_type
+{
+    byte bonus;			/* how many bonus skills a player can */
+    /* practice pr. level                 */
+};
+
+struct int_app_type
+{
+    byte learn;			/* how many % a player learns a spell/skill */
+};
+
+struct con_app_type
+{
+    byte	hitp;
+    byte	shock;
+};
+
+struct stat_cap_type
+{
+    byte	str;
+    byte	intel;
+    byte	wis;
+    byte	dex;
+    byte	con;
+};
+
+
+/************************************************************/
+
+typedef void (*breath_func)(byte level, struct char_data *ch, char *arg,
+			    int type, struct char_data *tar,
+			    struct obj_data *tar_o);
+			    struct breaths {
+				breath_func	func;
+				int mana_cost;
+			    };
+
+#endif

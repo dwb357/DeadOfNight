@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1996/04/07 08:53:16 $
-*  $Revision: 1.39 $
+*  $Author: egreen $
+*  $Date: 1996/05/05 02:16:05 $
+*  $Revision: 1.41 $
  */
 
 
@@ -459,6 +459,12 @@ int getsstring(sstring_t** string, FILE* fp)
     if(getbyte(&data, fp))
 	return 1;
 
+    if (data == 0)
+    {
+	*string = NULL;
+	return 0;
+    }
+    
     if(file_version > 5 && data == 255)
     {
 	if(getword(&len, fp))

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/10 22:42:35 $
-*  $Revision: 1.69 $
+*  $Date: 1996/05/09 08:09:07 $
+*  $Revision: 1.78 $
 ************************************************************************* */
 
 #include "config.h"
@@ -76,6 +76,12 @@ extern "C"
 
 /* forward declarations */
     void CreateOneRoom(dword loc_nr);
+
+
+/* for automatic shutdown */
+event_t *shutdown_event = NULL;
+int shutdown_time = 0;
+
 
 void stop_all_followers(struct char_data *ch)
 {
@@ -1245,12 +1251,13 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	sprintbit(k->clss,pc_class_types, buf);
 	append_to_string_block(&sb, buf);
       
-	sprintf(buf,"\n\rLevel [M:%d / C:%d / W:%d / T:%d / P:%d / D:%d / S:%d / R:%d / H:%d]\n\rAlign[%d]  Chosen Align[%d]  Practices[%d]\n\r",
+	sprintf(buf,"\n\rLevel [M:%d / C:%d / W:%d / T:%d / P:%d / D:%d / S:%d / R:%d / H:%d / B:%d]\n\rAlign[%d]  Chosen Align[%d]  Practices[%d]\n\r",
 		k->level[0], k->level[1], 
 		k->level[2], k->level[3], 
 		k->level[4], k->level[5],
 		k->level[6], k->level[7],
-                k->level[8], GET_ALIGNMENT(k),
+                k->level[8], k->level[8],
+		GET_ALIGNMENT(k),
                 GET_CHOSEN_ALIGNMENT(k), k->spells_to_learn);
 	append_to_string_block(&sb, buf);
       
@@ -1322,8 +1329,8 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 
 	    append_to_string_block(&sb, "  From: ");
 	    append_to_string_block(&sb, "Connected from: ");
-	    if(k->hostname)
-		append_to_string_block(&sb, k->hostname); 
+	    if(k->desc->host)
+		append_to_string_block(&sb, k->desc->host); 
 	    else
 		append_to_string_block(&sb, "nowhere!!");
 	    append_to_string_block(&sb, "\n\r");
@@ -1811,7 +1818,7 @@ void do_set(struct char_data *ch, char *argument, int cmd)
     if (is_abbrev(field,"help")) {
 	send_to_char(
 "Use one of these fields:\n\r"
-"  fountlev, fountgold, chaos, disaster, pirate, casino, align,\n\r"
+"  startlev, startgold, chaos, disaster, casino, align,\n\r"
 "  c_align, class, exp, level, sex, race, hitpts, mhitpts, board,\n\r"
 "  tohit, todam, armorclass, bank, gold, practice, age, str, int,\n\r"
 "  wis, dex, con, peaceful, mana, mmana, thirst, hunger, drunk,\n\r"
@@ -1847,16 +1854,6 @@ void do_set(struct char_data *ch, char *argument, int cmd)
 	DISASTER=atoi(name);
 	if(DISASTER==1)
 	    send_to_char("A natural disaster will occur at 11am game time.\n\r",ch);
-	return;
-    }
-    if (is_abbrev(field,"pirate")) {
-	PIRATEQST = atoi(name);
-	if(PIRATEQST==1)
-	    send_to_char("Ok.  A pirate quest of HARD difficulty will occur at 4am game time.\n\r", ch);
-	if(PIRATEQST==2)
-	    send_to_char("Ok.  A pirate quest of EASY difficulty will occur at 4am game time.\n\r", ch);
-	if(PIRATEQST==3)
-	    send_to_char("Ok.  A pirate quest of MEDIUM difficulty will occur at 4am game time.\n\r", ch);
 	return;
     }
     if (is_abbrev(field,"casino")) {
@@ -1897,17 +1894,10 @@ void do_set(struct char_data *ch, char *argument, int cmd)
 	argument=one_argument(argument, parmstr);
 	sscanf(parmstr,"%s", str);
 
-	if (is_abbrev(str, "mage")) parm2 = MAGE_LEVEL_IND;
-	else if (is_abbrev(str, "cleric")) parm2 = CLERIC_LEVEL_IND;
-	else if (is_abbrev(str, "warrior")) parm2 = WARRIOR_LEVEL_IND;
-	else if (is_abbrev(str, "thief")) parm2 = THIEF_LEVEL_IND;
-	else if (is_abbrev(str, "paladin")) parm2 = PALADIN_LEVEL_IND;
-	else if (is_abbrev(str, "druid")) parm2 = DRUID_LEVEL_IND;
-	else if (is_abbrev(str, "psionist")) parm2 = PSI_LEVEL_IND;
-	else if (is_abbrev(str, "ranger")) parm2 = RANGER_LEVEL_IND;
-	else if (is_abbrev(str, "shifter")) parm2 = SHIFTER_LEVEL_IND;
-	else if (is_abbrev(str, "all")) parm2 = -1;
-	else {
+	if(is_abbrev(str, "all"))
+	    parm2 = -1;
+	else if((parm2 = search_block(str, pc_class_types, FALSE)) < 0)
+	{
 	    send_to_char("Usage: @set level <char> <level> <class>\n\r", ch);
 	    send_to_char("Where <class> is an abbreviation for a valid class, or the word all\n\r", ch);
 	    return;
@@ -1923,6 +1913,7 @@ void do_set(struct char_data *ch, char *argument, int cmd)
 	    GET_LEVEL(mob, parm2) = parm;
 	    return;
 	}
+
 	if(parm>MAX_LEVEL)
 	    parm=MAX_LEVEL;
 	if(parm2 == -1) {
@@ -2101,28 +2092,163 @@ void do_shutdow(struct char_data *ch, char *argument, int cmd)
 }
 
 
+void shutdown_func(event_t* theEvent, long now)
+{
+    char buf[100];
+    int when, next_time;
+    struct descriptor_data *d;
+
+    sprintf(buf, "\n\r\aThe game will autoreboot in %d minute%s.\n\r\n\r",
+	    shutdown_time, shutdown_time == 1 ? "" : "s");
+
+    if (shutdown_time > 10)
+    {
+	next_time = shutdown_time - 10;
+	shutdown_time = 10;
+    }
+    else if (shutdown_time > 5)
+    {
+	next_time = shutdown_time - 5;
+	shutdown_time = 5;
+    }
+    else if (shutdown_time > 1)
+    {
+	next_time = shutdown_time - 1;
+	shutdown_time = 1;
+    }
+    else if (shutdown_time > 0)
+    {
+	next_time = shutdown_time;
+	shutdown_time = 0;
+    }
+    else if (shutdown_time == 0)
+    {
+	shutdown_time = -1;
+
+	EACH_DESCRIPTOR(d_iter, d)
+	{
+	    if (!d->connected && d->character)
+	    {
+		send_to_char("The demi-lich has forced you to 'wake'.\n\r",
+			     d->character);
+		do_wake(d->character, "", 46);
+		send_to_char("The tangle tree has forced you to 'stand'.\n\r",
+			     d->character);
+		do_stand(d->character, "", 42);
+		send_to_char("The avatar of Lue Chi Woe has forced you to 'return'.\n\r",
+			     d->character);
+		do_return(d->character, "", 204);
+		send_to_char("The Purple Spotted Snorklewacker has forced you to 'save'.\n\r",
+			     d->character);
+		do_save(d->character, "", 69);
+	    }
+	}
+	END_ITER(d_iter);
+
+	send_to_all_regardless("\n\rThe world explodes, scattering bits of humanity across the universe.\n\r\n\r");
+	shutdown_event = event_queue_pulse(theEvent, pulse + 1, shutdown_func,
+					   "auto shutdown");
+	return;
+    }
+    else
+    {
+	goaway = -1;
+	return;
+    }
+
+    send_to_all_regardless(buf);
+    when = pulse + 60 * next_time * PULSE_PER_REAL_SEC;
+    shutdown_event = event_queue_pulse(theEvent, when, shutdown_func,
+				      "auto shutdown");
+
+    return;
+}
+
 
 void do_shutdown(struct char_data *ch, char *argument, int cmd)
 {
     char buf[MAX_INPUT_LENGTH], arg[MAX_INPUT_LENGTH];
+    int tm;
 
     if (IS_NPC(ch))
 	return;
 
-    one_argument(argument, arg);
+    argument = one_argument(argument, arg);
 
-    if (!*arg || !str_cmp(arg, "shutdown")) {
+    if (!*arg || !str_cmp(arg, "shutdown"))
+    {
 	print_log("Shutdown by %s.", GET_REAL_NAME(ch) );
 	sprintf(buf, "%s reaches down and smashes the world flat!\n\r",
 		GET_NAME(ch));
 	send_to_all_regardless(buf);
 	goaway = 1;
-    } else if (!str_cmp(arg, "reboot")) {
+    }
+    else if (!str_cmp(arg, "reboot"))
+    {
 	print_log("Reboot by %s.", GET_REAL_NAME(ch));
 	sprintf(buf, "%s grabs the edge of the world and shakes it like a carpet!\n\r", GET_NAME(ch));
 	send_to_all_regardless(buf);
 	goaway = -1;
-    } else
+    }
+    else if (!str_cmp(arg, "timed"))
+    {
+	one_argument(argument, arg);
+
+	if (!*arg)
+	{
+	    if (!shutdown_event)
+		send_to_char("No shutdown is scheduled.\n\r", ch);
+	    else
+	    {
+		tm = shutdown_event->when - pulse;
+		print_ch(ch, "Shutdown will occur in %.1f minutes.\n\r",
+			 (float) tm / (60 * PULSE_PER_REAL_SEC) +
+			 (float) shutdown_time);
+	    }
+	}
+	else if ((tm = atoi(arg)) > 0)
+	{
+	    if (shutdown_event)
+	    {
+		send_to_char(
+	  "There is already a shutdown scheduled.  Use \"shutdown cancel\"\n\r"
+	  "before rescheduling.\n\r", ch);
+		return;
+	    }
+
+	    shutdown_time = tm;
+
+	    send_to_char("Okay.\n\r", ch);
+	    sprintf(buf, "Automatic shutdown started by %s for %d minutes.",
+		    GET_NAME(ch), tm);
+	    slog(buf);
+	    WriteToImmort(buf, GET_INVIS_LEV(ch));
+
+	    shutdown_func(NULL, pulse);
+	}
+	else
+	    send_to_char(
+		"If you want to shutdown now, just use \"shutdown\".\n\r", ch);
+    }
+
+    else if (!str_cmp(arg, "cancel"))
+    {
+	if (!shutdown_event)
+	    send_to_char("No shutdown had been scheduled.\n\r", ch);
+	else
+	{
+	    event_cancel(shutdown_event, 1);
+	    shutdown_event = NULL;
+
+	    send_to_char("Okay.\n\r", ch);
+	    send_to_all("Automatic shutdown has been canceled.\n\r");
+	    sprintf(buf, "Shutdown canceled by %s.", GET_NAME(ch));
+	    slog(buf);
+	    WriteToImmort(buf, GET_INVIS_LEV(ch));
+	}
+    }
+
+    else
 	send_to_char("Go shut down someone your own size.\n\r", ch);
 }
 
@@ -2869,17 +2995,22 @@ struct class_info
 {
     uword			clss;
     struct char_ability_data	prio; // stat rankings
-} class_info[] = 
+}
+class_info[] = 
 {				// str int wis dex con
+    {	CLASS_MAGIC_USER,	{   5,	1,  3,  2,  4	}},
+    {	CLASS_CLERIC,		{   2,	4,  1,  5,  3	}},
+    {	CLASS_THIEF,		{   4,	2,  5,  1,  3	}},
+    {	CLASS_WARRIOR,		{   1,	5,  4,  3,  2	}},
+
     {	CLASS_PALADIN,		{   1,	5,  3,  4,  2	}},
     {	CLASS_RANGER,		{   2,	3,  5,  4,  1	}},
     {	CLASS_PSI,		{   4,	1,  2,  3,  5	}},
     {	CLASS_DRUID,		{   4,	2,  1,  5,  3	}},
-    {	CLASS_MAGIC_USER,	{   5,	1,  3,  2,  4	}},
-    {	CLASS_CLERIC,		{   2,	4,  1,  5,  3	}},
     {	CLASS_SHIFTER,		{   2,	5,  4,  3,  1	}},
-    {	CLASS_THIEF,		{   4,	2,  5,  1,  3	}},
-    {	CLASS_WARRIOR,		{   1,	5,  4,  3,  2	}},
+
+    {	CLASS_BARD,		{   4,	2,  5,  1,  3	}},
+
     {	0,			{   1,	2,  3,  4,  5	}}
 };
 
@@ -2901,10 +3032,9 @@ void roll_abilities(struct char_data *ch)
 		rolls[j] ^= rolls[i];
 		rolls[i] ^= rolls[j];
 	    }
-
-    for(ci = class_info ; ci->clss ; ++ci)
-	if(ci->clss == ch->clss)
-	    break;
+   
+    for(ci = class_info ; ci->clss && ci->clss != ch->clss ; ci++)
+	;
     
     ch->abilities.str = rolls[ci->prio.str - 1];
     ch->abilities.con = rolls[ci->prio.con - 1];
@@ -2956,7 +3086,7 @@ void equip_newbie(struct char_data* ch)
 	    obj_to_char(obj, ch);
     }
     
-    for(ptr = class_objs[CountBits(ch->clss) - 1] ; *ptr ; ptr++)
+    for(ptr = class_objs[ClassIndex(ch->clss)] ; *ptr ; ptr++)
     {
 	if((obj = make_object(*ptr, VIRTUAL)) != NULL)
 	    obj_to_char(obj, ch);
@@ -3123,6 +3253,8 @@ void do_advance(struct char_data *ch, char *argument, int cmd)
     
     send_to_char("You feel generous.\n\r", ch);
     act("$n makes some strange gestures around $N.",FALSE,ch,0,victim,TO_ROOM);
+    act("$n makes strange gestures around you and you feel improved.",
+	FALSE, ch, 0, victim, TO_VICT);
     
     while(GET_LEVEL(victim, lin_clss) < newlevel)
 	advance_level(victim, lin_clss);
@@ -3849,11 +3981,26 @@ void do_finger(struct char_data *ch, char *argument, int cmd)
 	return;
     }
     
+    if(!(victim->desc))
+    {
+	send_to_char("Need a connection for that\n\r", ch);
+	return;
+    }
+    
     arg = victim->hostname;
     while(*arg == '?')
 	arg++;
 
-    process_create(NULL, finger_input, finger_input,
-		   "/usr/bin/finger", "finger", arg, NULL);
+    if(!strchr(arg, '@'))
+    {
+	memmove(buf + 1, arg, strlen(arg) + 1);
+	buf[0] = '@';
+	arg = buf;
+    }
+    
+    if(!(process_create((void*) ch->myIdent, 
+			NULL, finger_input, finger_input,
+			"/usr/bin/finger", "finger", arg, NULL)))
+	send_to_char("Can't launch finger.\n\r", ch);
 }
 

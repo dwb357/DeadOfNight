@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/04/19 03:40:22 $
-*  $Revision: 1.18 $
+*  $Date: 1996/05/09 08:09:10 $
+*  $Revision: 1.21 $
  */
 
 #include "config.h"
@@ -581,15 +581,15 @@ struct spell_info spell_list[] =
     { "sneak", 45, 5, WHILE_STANDING, 0, 0,
 	  logic_sneak, pre_sneak,
 	  TAR_SKILL,
-	  { 0, 0, 0, 12, 0, 0, 0, 0, 0 }},
+	  { 0, 0, 0, 12, 0, 0, 0, 0, 0, 22 }},
     { "hide", 46, 5, WHILE_STANDING, 0, 0,
 	  logic_hide, pre_hide,
 	  TAR_SKILL,
-	  { 0, 0, 0, 1, 0, 0, 0, 0, 0 }},
+	  { 0, 0, 0, 1, 0, 0, 0, 0, 0, 11 }},
     { "steal", 47, 5, WHILE_STANDING, 0, 0,
 	  0,0,
 	  TAR_SKILL | TAR_CHAR_ROOM | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 2, 0, 0, 0, 0, 0 }},
+	  { 0, 0, 0, 2, 0, 0, 0, 0, 0, 5 }},
     { "throw", 135, 5, WHILE_STANDING, 0, 0,
           0,0,
           TAR_SKILL | TAR_SELF_NONO | TAR_VIOLENT,
@@ -601,7 +601,7 @@ struct spell_info spell_list[] =
     { "pick lock", 49, 5, WHILE_STANDING, 10, 0,
 	  0,0,
 	  TAR_SKILL,
-	  { 0, 0, 0, 3, 0, 0, 0, 0, 0 }},
+	  { 0, 0, 0, 3, 0, 0, 0, 0, 0, 10 }},
     { "kick", 50, 3, WHILE_STANDING, 0, 0,
 	  logic_kick, pre_kick,
 	  TAR_SKILL | TAR_FIGHT_VICT | TAR_CHAR_ROOM | TAR_VIOLENT | TAR_SELF_NONO,
@@ -613,7 +613,7 @@ struct spell_info spell_list[] =
     { "retreat", 162, 5, WHILE_STANDING, 0, 0,
           0,0,
           TAR_SKILL,
-          { 0, 0, 3, 0, 0, 0, 0, 0, 0 }},
+          { 0, 0, 3, 0, 0, 0, 0, 0, 0, 5 }},
     { "rescue", 52, 5, WHILE_STANDING, 0, 0,
 	  0,0,
 	  TAR_SKILL | TAR_SELF_NONO | TAR_CHAR_ROOM,
@@ -798,7 +798,7 @@ struct spell_info spell_list[] =
     { "dodge", 186, 5, WHILE_STANDING, 0, 0,
 	  0,0,
 	  TAR_SKILL,
-	  { 0, 0, 4, 7, 8, 0, 0, 8, 0 }},
+	  { 0, 0, 4, 7, 8, 0, 0, 8, 0, 7 }},
     { "berserk", 187, 5, WHILE_STANDING, 10, 0,
 	  logic_berserk, pre_berserk,
 	  TAR_SKILL,
@@ -806,15 +806,15 @@ struct spell_info spell_list[] =
     { "dual wield", SKILL_DUAL_WIELD, 5, WHILE_STANDING, 0, 0,
 	  0, 0,
 	  TAR_SKILL,
-	  { 0, 0, 10, 15, 0, 0, 0, 5, 20 }},
+	  { 0, 0, 10, 15, 0, 0, 0, 5, 20, 25 }},
     { "quick draw", SKILL_QUICK_DRAW, 5, WHILE_STANDING, 0, 0,
 	  0, 0,
 	  TAR_SKILL,
-	  { 0, 0, 0, 18, 0, 0, 0, 0, 0 }},
+	  { 0, 0, 0, 18, 0, 0, 0, 0, 0, 28 }},
     { "trip", SKILL_TRIP, 5, WHILE_STANDING, 0, 0,
 	  logic_trip, pre_trip,
 	  TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
-	  { 0, 0, 0, 9, 0, 0, 0, 0, 0 }},
+	  { 0, 0, 0, 9, 0, 0, 0, 0, 0, 19 }},
     { "circle", SKILL_CIRCLE, 5, WHILE_STANDING, 0, 0,
 	  0, 0,
 	  TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
@@ -822,7 +822,7 @@ struct spell_info spell_list[] =
     { "search", SKILL_SEARCH, 5, WHILE_STANDING, 10, 0,
 	  0, 0,
 	  TAR_SKILL,
-	  { 0, 0, 0, 22, 0, 0, 0, 0, 0 }},
+	  { 0, 0, 0, 22, 0, 0, 0, 0, 0, 32 }},
 
     { "geyser", SPELL_GEYSER, 12, WHILE_STANDING | whFighting, 30,
 	  cast_geyser, logic_geyser, pre_geyser,
@@ -915,11 +915,19 @@ struct spell_info spell_list[] =
       0, 0,
       TAR_SKILL,
       { 0, 35, 0, 0, 0, 0, 0, 0, 0}},    
-    { "last_rite", SKILL_LAST_RITE, 5, WHILE_STANDING, 10, 0,
+    { "last rite", SKILL_LAST_RITE, 5, WHILE_STANDING, 10, 0,
       0, 0,
       TAR_SKILL,
       { 0, 5, 0, 0, 0, 0, 0, 0, 0}},    
+    { "holy veil", SPELL_HOLY_VEIL, 5, WHILE_STANDING, 10, cast_holy_veil,
+      0, 0,
+      TAR_SELF_ONLY,
+      { 0, 7, 0, 0, 0, 0, 0, 0, 0}},    
 
+    { "sing", SKILL_SING, 5, WHILE_STANDING, 10, 0,
+      0, 0,
+      TAR_SKILL,
+      { 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}},    
 	      
     { NULL }
 };
