@@ -522,10 +522,10 @@ S
 #1418
 Before the Throne~
   You stand at the head of the court.  Right in front of you is the
-King's Throne.  You notice that the throne is made from unknown wood
-and trimmed with gold.  But you hardly linger on it since the King
-IS sitting in his rightful place.  Maybe it would be a good thing to
-bow and give him the respect his position demands. 
+King's Throne.  You notice that the throne is made from unknown wood and
+trimmed with gold.  But you hardly linger on it since the King IS sitting
+in his rightful place.  Maybe it would be a good thing to bow and give
+him the respect his position demands. 
 ~
 22 152 0
 D0
@@ -540,6 +540,10 @@ D3
 ~
 ~
 0 -1 1417
+D5
+~
+~
+0 0 30625
 S
 #1419
 Back of Court~
