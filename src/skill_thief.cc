@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/04/16 09:01:44 $
-*  $Revision: 1.44 $
+*  $Author: dwb $
+*  $Date: 2001/04/18 18:15:06 $
+*  $Revision: 1.45 $
 */
 #include "config.h"
 
@@ -1082,6 +1082,8 @@ void do_dirt_throw(COMMAND_ARGS)
 	act("$n tosses some dirt up in the air.",
 	    FALSE, ch, NULL, NULL, TO_ROOM);
     }
+    else if(GET_TRUST(opp) > GET_TRUST(ch))
+	send_to_char("Leave the gods alone.\n\r", ch);
     else if(NewSkillSave(ch, opp, SKILL_DIRT_THROW, 0, 0))
     {
 	send_to_char("You ineffectually toss dirt around.\n\r", ch);
