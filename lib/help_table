@@ -481,8 +481,8 @@ rejuvenating the vampire a bit.
 See Also:  VAMPIRE
 #
 "SHAPESHIFT"
-Syntax:  shape wolf or bat or mist
-
+Syntax:  shape < wolf | bat | mist >
+Mana:	 30
   A vampire has the natural ability to change his form into that of
 various creatures of the night.  Each form yields some advantage to
 the vampire:
@@ -749,6 +749,7 @@ See also: RULES
 Type:   warrior/paladin
 Level:  1/1
 Syntax: kick <victim>
+Move:	5
 
   The success of a kick depends upon how well you are learned. The
 higher level you reach the harder you kick.
@@ -3010,19 +3011,14 @@ See also: SET
 #
 "CLANS"
 
-  All existing clans have been removed from the game, along with their
-clan halls.  This was done to bring them more in line with the original
-intention, which was not possible previously.  Under the new system, clans
-will require an immortal sponsor.  In other words, if you have an idea for
-a clan, and the means to create one, you should try to convince one of the
-immortals to sponsor your clan.  They will have a part in the ongoing
-maintainence of the clan, insofar as they will have the authority to
-ensure that clans follow their path.
-
-  Until February 1st, only recreated clans will be allowed.  These will be
-done at a charge of 20 million coins, compared to the required 50 million
-for 'new' clans.  Recreated clans will have until February 28th to have
-their clan recreated at this lower rate.
+  All potential clans must find an immortal sponsor.  In other words, if
+you have an idea for a clan, and the 50 million coin bribe with which to
+purchase a clan, you should try to convince one of the immortals to
+sponsor your clan.  They will have a part in the ongoing maintainence of
+the clan, insofar as they will have the authority to ensure that the clans
+follow their chosen path.  An immortal may sponsor only one clan.  To find
+out which immortals are already formally sponsoring a clan, make use of
+the 'clans' command.
 
   More information can be found on the Dead of Night web site, at the
 following address:  http://dead.greenwing.com/dead/don_about_clans.htm
