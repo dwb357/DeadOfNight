@@ -432,6 +432,8 @@ A small, razor sharp knife lies here.
 1 1000 500
 A
 38 15
+A
+57 3
 #4351
 axe battle battleaxe~
 a battle axe~
@@ -443,6 +445,10 @@ A battle axe lies here.
 15 2000 1000
 A
 40 1
+A
+57 2
+A
+57 32
 #4352
 mace~
 a mace~
@@ -503,6 +509,10 @@ A long sword has been left here.
 5 0 8193 0
 0 1 8 3
 6 250 35
+A
+57 29
+A
+57 1
 #4358
 battle axe~
 a battle axe~
@@ -512,9 +522,13 @@ A battle axe rests here.
 5 0 8193 0
 0 1 10 5
 10 500 1
+A
+57 2
+A
+57 32
 #4359
-breast plate~
-a breast plate~
+breast plate breastplate~
+a breastplate~
 A breastplate is lying on the ground.
 ~
 ~
@@ -558,8 +572,8 @@ A scale mail jacket is lying on the ground.
 4 4 0 0
 28 250 40
 #4364
-bronze breast plate~
-a bronze breast plate~
+bronze plate breastplate~
+a bronze breastplate~
 A bronze breastplate is lying on the ground.
 ~
 ~
@@ -938,6 +952,10 @@ A
 18 1
 A
 19 1
+A
+57 29
+A
+57 1
 #4405
 longsword noble~
 A noble's longsword~
@@ -949,6 +967,10 @@ slash~
 2 7000 3500
 A
 40 2
+A
+57 29
+A
+57 1
 #4406
 leggings iron~
 A set of iron leggings~
@@ -1157,6 +1179,10 @@ A
 18 1
 A
 19 1
+A
+57 2
+A
+57 32
 #4426
 spear long~
 a long spear~
