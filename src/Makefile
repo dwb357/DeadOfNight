@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/03/06 03:49:55 $
-#  $Revision: 1.87 $
+#  $Date: 1999/03/06 22:41:23 $
+#  $Revision: 1.88 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -286,10 +286,10 @@ CLASSES_zip	= /usr/local/jdk/lib/classes.zip
 MUDJAVA_java =	\
 		MudException.java \
 		MudData.java \
-		Mobile.java \
 		Room.java \
-		Special.java \
 		Thing.java \
+		Mobile.java \
+		Special.java \
 		CharSpecial.java \
 		Slapper.java
 MUDJAVA_cc =	com_greenwing_mud_Mobile.cc \
@@ -306,7 +306,7 @@ LIBRARIES +=	-lkaffevm
 LIBDIR =	../lib
 FILES_o +=	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.o))
 FILES_d +=	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.d))
-INSTALLJAVA =	$(LIBDIR) $(MUDJAVA_h) $(LIBDIR)/classes.zip
+INSTALLJAVA =	$(LIBDIR) $(LIBDIR)/classes.zip $(MUDJAVA_h)
 endif
 
 all: $(OBJDIR) $(MUDJAVA_zip) $(MUDJAVA_h) $(OBJDIR)/dmserver $(LIB) $(MUDJAVA_zip)
@@ -359,17 +359,19 @@ $(OBJDIR)/%.o:	%.cc system.h
 	@$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< | \
 		sed -e 's/\(.*:\)/$(OBJDIR)\/&/' > $(OBJDIR)/$*.d
 
-$(MUDJAVA_zip):	$(MUDJAVA_class)
+$(MUDJAVA_zip):	$(MUDJAVA_java)
 	rm -f $(MUDJAVA_zip)
+	javac -d . -classpath .:$(CLASSES_zip) $(MUDJAVA_java)
 	zip -q0 $(MUDJAVA_zip) $(MUDJAVA_class)
 
 $(CLASSDIR)/%.class: %.java
-	guavac -d . -classpath .:$(CLASSES_zip) $<
-
+	javac -d . -classpath .:$(CLASSES_zip) $<
+	guavac -d . -M -classpath .:$(CLASSES_zip) $< > $(OBJDIR)/$*.d
+	
 com_greenwing_mud_%.h:	$(CLASSDIR)/%.class
 	kaffeh -jni -classpath .:/usr/local/share/kaffe/Klasses.jar $(<:.class=)
 
 TAGS:	system.h $(FILES_c) $(FILES_h)
 	etags $(FILES_c) $(FILES_h)
 
--include $(FILES_d)
+-include $(OBJDIR)/*.d
