@@ -5,5 +5,5 @@ install:
 	make -C src install db.a
 	make -C utils install
 	make -C lib install
-	make -C dbedit install
+#	make -C dbedit install
 	
