@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/12/15 12:59:58 $
-*  $Revision: 1.20 $
+*  $Author: sedmonds $
+*  $Date: 2003/03/02 22:35:55 $
+*  $Revision: 1.21 $
 */
 
 #include "structs.h"
@@ -481,7 +481,8 @@ enum CmdType {
     cmdOsay = 463,
     cmdSecho = 464,
     cmdSwindle = 465,
-    cmdHelpxml = 466
+    cmdHelpxml = 466,
+    cmdHelptopicsxml = 467
 };
 
 #define COMMAND_ARGS    char_data* ch, const char* argument, CmdType cmd

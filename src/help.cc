@@ -147,6 +147,59 @@ void help_data::AddHelp(help_data * hd)
 }
 
 #define HELP_XML_FILE "help_table.xml"
+void do_helptopicsxml(COMMAND_ARGS) {
+  char buf[MAX_STRING_LENGTH];
+  string_block sb;
+
+  if(!ch->desc )
+    return;
+
+  for( ; isspace(*argument) ; argument++ )
+    ;
+
+  if( !*argument )
+    argument = "";
+
+/* get everything starting with the specified string */
+  vector<helpMatch>results;
+  helpHashTree.get_all(argument, results);
+
+/* weed out all the ones we don't have sufficient trust to view */
+  vector<helpMatch*> trusted;
+  for (unsigned int i = 0; i < results.size(); i++)
+  {
+    helpMatch* hm = &(results[i]);
+    help_data* helpentry = hm->getHelpData();
+    if (helpentry->minTrust() > GET_TRUST(ch))
+      continue;
+    trusted.push_back(hm);
+  }
+
+  if( trusted.size() <= 0 ) {
+    buf[0]='\0';
+    sprintf(buf,"No available help topics begin with '%s'.\n\r",argument);
+    send_to_char(buf, ch);
+    return;
+  } else {
+    unsigned int tsize = trusted.size();
+    buf[0]='\0';
+    sprintf(buf,"The following %d help topics begining with '%s' are available:\n\r",tsize,argument);
+    sb.append(buf);
+    for( unsigned int i = 0 ; i < tsize ; i++ ) {
+        helpMatch* hmat = trusted[i];
+        buf[0]='\0';
+        sstring_t key = hmat->getKeyword();
+        sprintf(buf,"%-26s",key.c_str());
+        sb.append(buf);
+        if( ((i%3) == 0 ) && (i != 0))
+          sb.append("\n\r");
+    }
+    buf[0]='\0';
+    sprintf(buf,"\n\r%d help topics begining with '%s' are available.\n\r",tsize,argument);
+    sb.append(buf);
+    sb.page_string(ch);
+  }
+}
 
 void do_helpxml(COMMAND_ARGS) {
   char buf[MAX_STRING_LENGTH];
@@ -200,10 +253,11 @@ void do_helpxml(COMMAND_ARGS) {
     for( unsigned int i = 1 ; i < tsize ; i++ ) {
       helpMatch* helm = trusted[i];
       char tbuf[MAX_STRING_LENGTH];
+      tbuf[0]='\0';
       sstring_t keyw = helm->getKeyword();
-      if( tsize == (i + 1) && (tsize%2) )
+      if( tsize == (i + 1) && ((tsize%2)==0) )
         sprintf(tbuf,"%25s","");
-      sprintf(tbuf,"%4s%-26s","",keyw.c_str());
+      sprintf(tbuf,"%s%4s%-26s","",tbuf,keyw.c_str());
       sb.append(tbuf);
       if( !(i%2) ) {
         char tbuf2[MAX_STRING_LENGTH];
@@ -336,13 +390,14 @@ string_block help_data::display_help( char_data *ch ) {
     sb.append(tbuf);
   }
 
-  for( int i = 1 ; i < seeAlsoCount() ; i++ ) {
+  for( int i = 0 ; i < seeAlsoCount() ; i++ ) {
     char tbuf[MAX_STRING_LENGTH];
-    if( seeAlsoCount() == (i + 1) && !(seeAlsoCount()%2) )
+    tbuf[0]='\0';
+    if( seeAlsoCount() == (i + 1) && ((seeAlsoCount()%2)==1) )
       sprintf(tbuf,"%25s","");
-    sprintf(tbuf,"%4s%-26s","",getSeealso(i).c_str());
+    sprintf(tbuf,"%s%4s%-26s","",tbuf,getSeealso(i).c_str());
     sb.append(tbuf);
-    if( !(i%2) ) {
+    if( (i%2) ) {
       char tbuf2[MAX_STRING_LENGTH];
       sprintf(tbuf2,"\n\r%10s","");
       sb.append(tbuf2);
@@ -351,7 +406,6 @@ string_block help_data::display_help( char_data *ch ) {
   sb.append("\n\r");
 
   return sb;
-  sb.page_string(ch);
 }
 
 void help_data::InitHelp(void)
@@ -624,8 +678,6 @@ void help_data::Kill(void)
     // empty the table itself
     hTable.clear();
 
-    // get rid of the hash tree
-    // this should happen after Kill() in kill_help_table() or somesuch
-    //KillParseTable(helpParseTable);
-//    helpParseTable = 0;
+    // dispose of the hash tree
+    helpHashTree.clear();
 }

@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/12 13:30:41 $
-*  $Revision: 1.108 $
+*  $Author: sedmonds $
+*  $Date: 2003/03/02 22:35:55 $
+*  $Revision: 1.109 $
  */
 
 #include "system.h"
@@ -525,5 +525,6 @@ command_info cmd_list[] = {
     { "secho", cmdSecho, WHILE_DEAD, do_echo, 1, GCMD_BASIC2 },
     { "swindle", cmdSwindle, WHILE_SITTING, do_swindle, 1, 0 },
     { "helpxml", cmdHelpxml, WHILE_DEAD, do_helpxml, 1, GCMD_BASIC2 },
+    { "helptopicsxml", cmdHelptopicsxml, WHILE_DEAD, do_helptopicsxml, 1, GCMD_BASIC2 },
     { (const char*) 0 }
 };

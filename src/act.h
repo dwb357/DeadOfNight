@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/12/12 13:30:39 $
-*  $Revision: 1.58 $
+*  $Author: sedmonds $
+*  $Date: 2003/03/02 22:35:55 $
+*  $Revision: 1.59 $
 */
 
 #include "structs.h"
@@ -123,6 +123,7 @@ ADD_COMMAND(guard);
 ADD_COMMAND(help);
 ADD_COMMAND(helptopics);
 ADD_COMMAND(helpxml);
+ADD_COMMAND(helptopicsxml);
 ADD_COMMAND(heroic_rescue);
 ADD_COMMAND(herolist);
 ADD_COMMAND(hi);

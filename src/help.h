@@ -47,14 +47,6 @@ public:
 
     int minTrust(void) const;
 
-    void FindHelpEntry( const char*,
-                        help_data*&,
-                        vector <helpMatch*>&);
-
-    void RetrievePartials( vector <helpMatch*>&,
-                           parse_table*);
-
-
     static void InitHelp(void);
     static void Kill(void);
     static void AddHelp(help_data* hd);

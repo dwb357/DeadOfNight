@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:28 $
-*  $Revision: 1.51 $
+*  $Author: sedmonds $
+*  $Date: 2003/03/02 22:35:55 $
+*  $Revision: 1.54 $
 ***************************************************************************/
 
 #include "system.h"
@@ -106,9 +106,8 @@ void boot_db(void) {
 
     log("Loading XML Help Table.");
     help_data *help_table = new help_data();
-    log("InitHelp()");
+    log("Loading XML Help Table.");
     help_table->InitHelp();
-//    boot_xml_help();
 
     log("Loading zone table.");
     boot_zones(ZONE_FILE);

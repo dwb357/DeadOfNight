@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/02/25 06:34:10 $
-*  $Revision: 1.245 $
+*  $Author: smith $
+*  $Date: 2003/03/01 06:25:34 $
+*  $Revision: 1.246 $
 ************************************************************************* */
 
 #include "system.h"
@@ -62,6 +62,7 @@
 #include "textfiles.h"
 #include "opinion.h"
 #include "CGuild.h"
+#include "help.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -2920,6 +2921,10 @@ void do_make(COMMAND_ARGS) {
 	} else if(is_abbrev(num, "help")) {
 	    help.load(HELP_PAGE_FILE);
 	    send_to_char("Help re-loaded.\n\r", ch);
+        } else if( is_abbrev(num, "helpxml")) {
+            help_data* helpxml = new help_data();
+            helpxml->InitHelp();
+            delete helpxml;
 	} else if(is_abbrev(num, "helptable")) {
 	    delete_help_index();
 	    build_help_index();
