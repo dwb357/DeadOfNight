@@ -4291,7 +4291,7 @@ D 0     1875     2     0    ; Shrine of Allah
 M 0     1711     27     1876    ; the vulture
 M 0     1711     27     1877    ; the vulture
 M 0     1694     14     1877    ; the bodyguard
-M 0     1710     14     1878    ; the alley cat
+*                      ; the alley cat - used to load 1878 but ... that room went away.
 M 0     1723     32     1881    ; the sultans guard
 M 0     1707     12     1881    ; A nomad merchant
 D 0     1881     2     0    ; Hall
