@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/03/19 22:53:43 $
-*  $Revision: 1.3 $
+*  $Author: egreen $
+*  $Date: 1997/03/18 07:03:33 $
+*  $Revision: 1.4 $
 */
 
 /* player (and mob) races */
@@ -13,7 +13,6 @@
 #define RACE_LYCANTH	5
 #define RACE_HALFELF	6
 #define RACE_HALFORC	7
-#define	MAX_PC_RACE	7
 
 /* other mob races */
 #define RACE_REPTILE	8
@@ -59,3 +58,8 @@
 #define RACE_TREANT	48
 #define RACE_HALFOGRE   49
 #define RACE_SERPENT    50
+#define RACE_VAMPIRE	51
+
+
+#define MAX_RACE	51
+

@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/10/16 04:55:08 $
-*  $Revision: 1.21 $
+*  $Date: 1998/11/18 04:27:58 $
+*  $Revision: 1.22 $
 */
 #include "config.h"
 
@@ -380,9 +380,9 @@ void	womb_race(womb_state* state, char_data* ch, const char* cmd)
 	const struct race_info*	info;
 	int		cnt;
 	
-	for(cnt = MAX_PC_RACE, info = race_info ; cnt >= 0 ; cnt--, info++)
+	for(cnt = MAX_RACE, info = race_info ; cnt >= 0 ; cnt--, info++)
 	{
-	    if(is_abbrev(cmd, info->name))
+	    if(info->pc && is_abbrev(cmd, info->name))
 		break;
 	}
 
@@ -390,8 +390,9 @@ void	womb_race(womb_state* state, char_data* ch, const char* cmd)
 	{
 	    print_ch(ch, "%s is not a valid race\n\r", cmd);
 	    print_ch(ch, "Please use one of:\n\r");
-	    for(cnt = MAX_PC_RACE, info = race_info ; cnt >= 0 ; cnt--, info++)
-		print_ch(ch, "    %s\n\r", info->name);
+	    for(cnt = MAX_RACE, info = race_info ; cnt >= 0 ; cnt--, info++)
+		if(info->pc)
+		    print_ch(ch, "    %s\n\r", info->name);
 	}
 	else
 	{

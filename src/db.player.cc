@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/10/10 03:19:08 $
-*  $Revision: 1.92 $
+*  $Date: 1998/11/05 01:33:26 $
+*  $Revision: 1.93 $
  */
 
 
@@ -1700,6 +1700,10 @@ void SetRacialAttribs ( char_data *ch)
 	if(IS_PC(ch) && HasClass(ch, CLASS_THIEF) &&
 	   ch->skills[SKILL_BACKSTAB].learned == 0)
 	    ch->skills[SKILL_BACKSTAB].learned = 20;
+	break;
+    case RACE_VAMPIRE:
+	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
+	SET_BIT(ch->M_immune, IMM_NONMAG);
 	break;
     case RACE_REPTILE:
 	SET_BIT(ch->immune, IMM_FIRE);

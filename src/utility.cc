@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/11/05 01:33:48 $						  *
-*  $Revision: 1.112 $							  *
+*  $Date: 1998/11/13 04:06:06 $						  *
+*  $Revision: 1.113 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2188,9 +2188,9 @@ int LearnModifier(char_data *ch, int skillno)
     {
 	if(info->min_level[i] > 0 &&
 	   (GET_HIGH_LEVEL(ch, i) >= info->min_level[i]) &&
-	   race_app[i][race] < mod)
+	   race_info[race].class_mod[i] < mod)
 	{
-	    mod = race_app[i][race];
+	    mod = race_info[race].class_mod[i];
 	}
     }
     

@@ -110,9 +110,6 @@
 #define CHAM_GLOW_LIMIT		5
 #define CHAM_GLOW_PENALTY	20
 
-/* For races */
-#define MAX_RACE		49
-
 /* The following defs are for obj_data  */
 
 /* For 'type_flag' */

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/17 00:28:56 $
-*  $Revision: 1.18 $
+*  $Date: 1998/10/09 06:34:33 $
+*  $Revision: 1.19 $
 */
 
 #ifndef CONSTANTS_H
@@ -32,6 +32,8 @@ struct race_info
     struct char_ability_data	stat_min;
     struct char_ability_data	stat_adjust;
     struct size_info		size_info[3];
+    char			class_mod[NCLASS];
+    bool			pc;		// a pc can have this race
 };
 
 /* Attacktypes with grammar */
@@ -82,14 +84,13 @@ extern const char* action_bits[];
 extern const char* player_bits[];
 extern const char* position_types[];
 extern const char* connected_types[];
-extern const struct race_info race_info[];
-extern const int race_app[NCLASS][MAX_PC_RACE + 1];
-extern const struct str_app_type str_app[];
-extern const struct dex_skill_type dex_app_skill[];
-extern const struct dex_app_type dex_app[];
-extern const struct con_app_type con_app[];
-extern const struct int_app_type int_app[];
-extern const struct wis_app_type wis_app[];
+extern const race_info race_info[];
+extern const str_app_type str_app[];
+extern const dex_skill_type dex_app_skill[];
+extern const dex_app_type dex_app[];
+extern const con_app_type con_app[];
+extern const int_app_type int_app[];
+extern const wis_app_type wis_app[];
 extern const char *sex_types[];
 extern const char *zone_resets[];
 extern const char *zn_door_states[];
