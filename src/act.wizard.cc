@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 23:12:27 $
-*  $Revision: 1.212 $
+*  $Date: 2002/10/27 05:47:49 $
+*  $Revision: 1.213 $
 ************************************************************************* */
 
 #include "system.h"
@@ -3596,7 +3596,7 @@ void do_show(COMMAND_ARGS) {
         sb.append("Usage:\n\r"
                   "  show zones\n\r"
                   "  show (objects|mobiles) (zone#|name)\n\r"
-                  "  show rooms (zone#|death|nomagic)\n\r"
+                  "  show rooms <zone#>|<flags>\n\r"
                   "  show errors\n\r"
                   "  show exits <room number>\n\r"
                   "  show key <key number>\n\r");
