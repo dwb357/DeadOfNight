@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/15 06:44:31 $
-*  $Revision: 1.60.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -95,7 +95,7 @@ void do_rescue(COMMAND_ARGS) {
 
     WAIT_STATE(victim, 6);
 
-    if (number(1, 101) > ch->skills[SKILL_RESCUE].learned) {
+    if (number(1, 101) > GET_SKILL(ch, SKILL_RESCUE)) {
         use_move(ch, 5);
         act("You try to rescue $N but fail utterly.",FALSE,ch,0,victim,TO_CHAR);
         act("$n tries to rescue you but fails utterly.",TRUE,ch,0,victim,TO_VICT);
@@ -155,7 +155,7 @@ void do_kick(COMMAND_ARGS) {
 
     WAIT_STATE(ch, 4);
 
-    if (percent > ch->skills[SKILL_KICK].learned) {
+    if (percent > GET_SKILL(ch, SKILL_KICK)) {
         use_move(ch, 5);
         damage(ch, victim, 0, SKILL_KICK, NULL);
         if(IS_PC(ch))
@@ -256,7 +256,7 @@ void do_push(COMMAND_ARGS) {
 
     if (!IS_PC(victim)) {
         if (GET_MAX_LEVEL(victim)>GET_MAX_LEVEL(ch) ||
-                number(1,101)>ch->skills[SKILL_PUSH].learned) {
+                number(1,101)>GET_SKILL(ch, SKILL_PUSH)) {
             LearnFromMistake(ch, SKILL_PUSH, FALSE);
             send_to_char("You try to push, but just manage to annoy your victim!\n\r", ch);
             act("You become very angry as $n tries to push you around!",TRUE,ch,0,victim,TO_VICT);
@@ -321,7 +321,7 @@ void do_berserk(COMMAND_ARGS) {
 
     WAIT_STATE(ch, 4);
 
-    if (number(1, 101) > ch->skills[SKILL_BERSERK].learned) {
+    if (number(1, 101) > GET_SKILL(ch, SKILL_BERSERK)) {
         act("$n tries to go berserk but only succeeds in tiring $mself.",TRUE,ch,0,0,TO_ROOM);
         send_to_char(
             "You try to go berserk but only succeed in tiring yourself.\n\r", ch);
@@ -470,11 +470,11 @@ void do_doorbash(COMMAND_ARGS) {
     */
     if (ch->skills.empty()) {
         send_to_char("You're just a goofy mob.\n\r", ch);
-    } else if (!ch->skills[SKILL_DOORBASH].learned) {
+    } else if (!GET_SKILL(ch, SKILL_DOORBASH)) {
         send_to_char("You just don't know the nuances of door-bashing.\n\r",
                      ch);
         slam_into_wall(ch, exitp);
-    } else if ((roll = number(1, 100) > ch->skills[SKILL_DOORBASH].learned)) {
+    } else if ((roll = number(1, 100) > GET_SKILL(ch, SKILL_DOORBASH))) {
         slam_into_wall(ch, exitp);
         if(IS_PC(ch))
             LearnFromMistake(ch, SKILL_DOORBASH, 0);
@@ -643,8 +643,8 @@ void do_charge(COMMAND_ARGS) {
 
     // see if they manage to make the charge and stay on the horse
     {
-        int chance = max(ch->skills[SKILL_RIDE].learned *
-                         ch->skills[SKILL_CHARGE].learned, 9500);
+        int chance = max(GET_SKILL(ch, SKILL_RIDE) *
+                         GET_SKILL(ch, SKILL_CHARGE), 9500);
 
         if(number(1, 10000) >= chance) {
             act("$n is thrown from their mount.",
@@ -754,12 +754,12 @@ public:
             obj->cost = obj->level * 1000;
             if(IS_SET(obj->wear_flags, ITEM_WEAR_OFFHAND)) {			// off-hand weapon
                 obj->value[1] = ((obj->level - 25) *
-                                 ch->skills[SKILL_FORGE].learned
+                                 GET_SKILL(ch, SKILL_FORGE)
                                  / 1000);
                 obj->value[2] = obj->value[1];
             } else {			// primary weapon
                 obj->value[1] = ((obj->level - 25) *
-                                 ch->skills[SKILL_FORGE].learned /
+                                 GET_SKILL(ch, SKILL_FORGE) /
                                  500);
                 obj->value[2] = obj->value[1];
                 if(IS_SET(obj->extra_flags, ITEM_TWO_HANDED))
@@ -985,7 +985,7 @@ void repair_weapon(char_data* ch, obj_data* obj) {
 
     act("$n fiddles with $p.", TRUE, ch, obj, ch, TO_ROOM);
 
-    if(number(1, 100) < ch->skills[SKILL_REPAIR].learned) {
+    if(number(1, 100) < GET_SKILL(ch, SKILL_REPAIR)) {
         act("You fix $p.", TRUE, ch, obj, NULL, TO_CHAR);
         obj->value[2] = nw->value[2];
     } else {
@@ -1018,7 +1018,7 @@ void repair_armor(char_data* ch, obj_data* obj) {
     // changed $N to $n - Smith
     act("$n fiddles with $p.", TRUE, ch, obj, NULL, TO_ROOM);
 
-    if(number(1, 100) < ch->skills[SKILL_REPAIR].learned) {
+    if(number(1, 100) < GET_SKILL(ch, SKILL_REPAIR)) {
         act("You fix $p.", TRUE, ch, obj, NULL, TO_CHAR);
         obj->value[0] = obj->value[1];
     } else {

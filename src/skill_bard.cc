@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/15 11:59:24 $
-*  $Revision: 1.76.2.2 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -349,7 +349,7 @@ void SongInfo::sing(char_data* ch, const char* args) {
     }
 
     // make sure we've learned it at least a little
-    if(ch->skills.empty()  || !ch->skills[skill].learned) {
+    if(ch->skills.empty()  || !GET_SKILL(ch, skill)) {
         send_to_char("You haven't learned it yet.\n\r", ch);
         return;
     }
@@ -448,23 +448,23 @@ bool SongInfo::affect(char_data* ch) {
     if(!(flags & SONG_INSTRUMENT)) {
         // song takes no accompaniment, success is song ability
         // modified by singing ability
-        chance = (ch->skills[SKILL_SING].learned *
-                  ch->skills[skill].learned *
+        chance = (GET_SKILL(ch, SKILL_SING) *
+		  GET_SKILL(ch, skill) *
                   100);
     } else if(has_instrument(ch, instrument)) {
         // they have an appropriate instrument, success is song
         // ability modified by singing and instrument
-        chance = (ch->skills[SKILL_SING].learned *
-                  ch->skills[skill].learned *
-                  ch->skills[SKILL_PLAY].learned);
+        chance = (GET_SKILL(ch, SKILL_SING) *
+                  GET_SKILL(ch, skill) *
+		  GET_SKILL(ch, SKILL_PLAY));
         alt = SKILL_PLAY;
     } else if(can_do(ch, SKILL_ACAPPELLA, true, false)) {
         // they don't have the right instrument, but they've
         // figured out how to sing acappella, success is song
         // ability modified by singing and acappella, halved
-        chance = (ch->skills[SKILL_SING].learned *
-                  ch->skills[skill].learned *
-                  ch->skills[SKILL_ACAPPELLA].learned);
+        chance = (GET_SKILL(ch, SKILL_SING) *
+                  GET_SKILL(ch, skill) *
+		  GET_SKILL(ch, SKILL_ACAPPELLA));
         alt = SKILL_ACAPPELLA;
         chance /= 2;
     }
@@ -1740,7 +1740,7 @@ void do_sing(COMMAND_ARGS) {
     SongInfo*		song;
 
     // can they actually sing?
-    if(ch->skills.empty() || !ch->skills[SKILL_SING].learned || !IsHumanoid(ch)) {
+    if(ch->skills.empty() || !GET_SKILL(ch, SKILL_SING) || !IsHumanoid(ch)) {
         // if not fall back to the old emote
         do_action(ch, argument, 129);
         return;

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/15 06:43:46 $
-*  $Revision: 1.24.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -96,7 +96,7 @@ void do_brew(COMMAND_ARGS) {
     obj_from_char(reagent);
     extract_obj(reagent);
 
-    if(number(1,101)>ch->skills[SKILL_BREW].learned && !IS_IMMORTAL(ch)) {
+    if(number(1,101)>GET_SKILL(ch, SKILL_BREW) && !IS_IMMORTAL(ch)) {
         charge_mana(ch, SKILL_BREW, FALSE);
         send_to_char("Oops... you really messed it up this time.\n\r",ch);
         if(IS_PC(ch))
@@ -197,7 +197,7 @@ void do_tan(COMMAND_ARGS) {
 
     ObjFromCorpse(corpse);	/* loot the corpse 920306 - DWB */
 
-    if(number(1,101) > ch->skills[SKILL_TAN].learned) {
+    if(number(1,101) > GET_SKILL(ch, SKILL_TAN)) {
         charge_mana(ch, SKILL_TAN, FALSE);
         LearnFromMistake(ch, SKILL_TAN, 0);
         send_to_char("You botch the effort miserably.\n\r",ch);

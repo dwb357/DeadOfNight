@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/10/14 05:05:33 $						  *
-*  $Revision: 1.43.4.1 $							  *
+*  $Author$							  *
+*  $Date$						  *
+*  $Revision$							  *
 */
 
 #include "system.h"
@@ -35,11 +35,9 @@ char *__strdup(const char* source, char* file, int line) {
         return 0;
 
 #ifdef USE_GC
-
     ptr = (char*) GC_debug_malloc_atomic(strlen(source) + 1, file, line);
 #else
-
-    ptr = (char*) __debug_calloc(1, strlen(source) + 1, file, line);
+    ptr = (char*) __debug_calloc(strlen(source) + 1, 1, file, line);
 #endif
 
     if(ptr)

@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
+*  $Author$
 */
 #include "system.h"
 
@@ -109,7 +109,7 @@ void do_ration(COMMAND_ARGS) {
         return;
     }
 
-    if (ch->skills[SKILL_RATION].learned < dice(1,101)) {
+    if (GET_SKILL(ch, SKILL_RATION) < dice(1,101)) {
         send_to_char ("You can't seem to locate the choicest parts of the corpse.\n\r",ch);
         charge_mana(ch, SKILL_RATION, FALSE);
         LearnFromMistake(ch, SKILL_RATION, 0);
@@ -186,7 +186,7 @@ void do_fire(COMMAND_ARGS) {
 
     missile=unequip_char(ch, LOADED);
 
-    if (number(1,101) < ch->skills[SKILL_ARCHERY].learned) {
+    if (number(1,101) < GET_SKILL(ch, SKILL_ARCHERY)) {
         act("You fire $p!",FALSE,ch,weapon,0,TO_CHAR);
         act("$n fires $p!",TRUE,ch,weapon,0,TO_ROOM);
         throw_weapon(missile,dr,targ,ch, SKILL_ARCHERY);
@@ -352,7 +352,7 @@ void do_camouflage(COMMAND_ARGS) {
     send_to_char("You step off the beaten path and attempt to camouflage yourself...\n\r",ch);
     charge_mana(ch, SKILL_CAMOUFLAGE, TRUE);
 
-    if (number(1,101) > (ch->skills[SKILL_CAMOUFLAGE].learned - gmod - hmod)) {
+    if (number(1,101) > (GET_SKILL(ch, SKILL_CAMOUFLAGE) - gmod - hmod)) {
         LearnFromMistake(ch, SKILL_CAMOUFLAGE, 1);
         return;
     }
@@ -662,7 +662,7 @@ void do_track(COMMAND_ARGS) {
     // need to tell the player they cant do it - Smith
     else if(!magic_track && can_do(ch, SKILL_HUNT, TRUE) &&
             !ch->skills.empty() &&
-            number(1, 100) > ch->skills[SKILL_HUNT].learned) {
+            number(1, 100) > GET_SKILL(ch, SKILL_HUNT)) {
         send_to_char("You are unable to find traces of one.\n\r", ch);
         LearnFromMistake(ch, SKILL_HUNT, false);
         ClearHunt(ch);
@@ -785,11 +785,11 @@ public:
             obj->cost_per_day = GET_MAX_LEVEL(ch);
             obj->cost = GET_MAX_LEVEL(ch);
             obj->value[0] = 70 -
-                            GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 100;
+                            GET_MAX_LEVEL(ch) * GET_SKILL(ch, SKILL_FLETCHERY) / 100;
             if(obj->value[0] < 5)
                 obj->value[0] = 5;
             obj->value[1] = 3 +
-                            GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 1000;
+                            GET_MAX_LEVEL(ch) * GET_SKILL(ch, SKILL_FLETCHERY) / 1000;
             obj->value[2] = obj->value[1];
             obj->value[3] = 1;
             obj->level = GET_MAX_LEVEL(ch) - 10;
@@ -885,7 +885,7 @@ public:
             obj->value[0] = GET_STR(ch);
             obj->value[1] = min(GET_STR(ch),
                                 GET_MAX_LEVEL(ch) *
-                                ch->skills[SKILL_BOWYERY].learned
+                                GET_SKILL(ch, SKILL_BOWYERY)
                                 / 500);
             if(obj->value[1] > 10)
                 obj->value[1] = 10;

@@ -3,9 +3,9 @@
 *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:50 $
-*  $Revision: 1.35 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -106,12 +106,7 @@ void SwitchStuff( char_data *giver, char_data *taker) {
         SetRacialAttribs(taker);
 
         // copy skills
-        if (taker->skills.empty())
-            SpaceForSkills(taker);
-        for (j = 0; j< MAX_SKILLS; j++) {
-            taker->skills[j].learned = giver->skills[j].learned;
-            taker->skills[j].recognize = giver->skills[j].recognize;
-        }
+	taker->skills = giver->skills;
     }
 
     /*
