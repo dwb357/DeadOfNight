@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2001/12/21 18:34:13 $
-*  $Revision: 1.160 $
+*  $Date: 2001/12/24 22:21:54 $
+*  $Revision: 1.161 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2248,7 +2248,7 @@ void do_where(COMMAND_ARGS)
 		    (d->character->in_room != NOWHERE)) {
 		    if (d->character->orig) /* If switched */ {
 			if( GET_TRUST( ch ) >= TRUST_LORD && IS_SET(ch->flags, PLR_UID_WHERE))
-			  sb.printf("{#c-%7d} - ", d->character->Ident() );
+			  sb.printf("{#c%-7d} - ", d->character->Ident() );
 			sb.printf("%-20s - %s [%ld] In body of %s.\n\r",
 				  GET_REAL_NAME(d->character),
 				  real_roomp(d->character->in_room)->name.data(),
@@ -2257,7 +2257,7 @@ void do_where(COMMAND_ARGS)
 		    }
 		    else if (GET_TRUST(ch) >= d->character->invis_level) {
 			if( GET_TRUST(ch) >= TRUST_LORD && IS_SET(ch->flags, PLR_UID_WHERE))
-			  sb.printf("{-#c%7d} - ", d->character->Ident() );
+			  sb.printf("{#c%-7d} - ", d->character->Ident() );
 			sb.printf("%-20s - %s [%ld]\n\r",
 				  GET_REAL_NAME(d->character),
 				  real_roomp(d->character->in_room)->name.data(),
