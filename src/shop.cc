@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:17 $
-*  $Revision: 1.12 $
+*  $Date: 1996/12/19 05:49:15 $
+*  $Revision: 1.13 $
 ************************************************************************* */
 
 #include "config.h"
@@ -405,7 +405,6 @@ void shopping_list( char *arg, struct char_data *ch,
     double cost, fac;
     struct shop_data* shop;
     char buf[MAX_STRING_LENGTH];
-    char buf2[MAX_STRING_LENGTH];
     
     if(!(is_ok(keeper,ch,shop_nr)))
 	return;
@@ -418,24 +417,25 @@ void shopping_list( char *arg, struct char_data *ch,
     for(temp1=keeper->carrying ; temp1 ; temp1 = temp1->next_content)
 	if((CAN_SEE_OBJ(ch,temp1)) && (temp1->cost>0))
 	{
+	    if(!found_obj)
+		print_ch(ch, "Lev  Gold Item\n\r");
+	    
 	    found_obj = TRUE; 
+
 	    cost = (double) temp1->cost;
 	    fac = shop->profit_buy;
 	    cost *= fac;
 	    
 	    if((temp1->type_flag != ITEM_DRINKCON) ||
 	       (temp1->value[1] == 0))
-	    {
-		sprintf(buf, "%s for %d gold coins.\n\r",
-			OBJ_SHORT(temp1), (int) cost);
-	    }
+		print_ch(ch, "%3d %5d %s\n\r", 
+			 temp1->level, (int) cost, OBJ_SHORT(temp1));
 	    else
 	    {
-		sprinttype(temp1->value[2], drinknames, buf2);
-		sprintf(buf, "%s of %s for %d gold coins.\n\r",
-			OBJ_SHORT(temp1), buf2, (int) cost);
+		sprinttype(temp1->value[2], drinknames, buf);
+		print_ch(ch, "%3d %5d %s of %s\n\r",
+			 temp1->level, (int) cost, OBJ_SHORT(temp1), buf);
 	    }
-	    send_to_char(CAP(buf), ch);
 	};
   
     if(!found_obj)
