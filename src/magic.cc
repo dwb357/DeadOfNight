@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:33 $
-*  $Revision: 1.105 $
+*  $Date: 1998/11/09 04:19:03 $
+*  $Revision: 1.106 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1592,10 +1592,14 @@ void spell_mount(byte level, char_data *ch, int type,
 
     char_to_room(m, ch->in_room);
     act("In a flash of light, $n appears.", FALSE, m, 0, 0, TO_ROOM);
-    send_to_char("You hop on your mount's back.\n\r", ch);
 
-    MOUNTED(ch) = m;
-    RIDDEN(m)   = ch;
+    if(IsHumanoid(ch))
+    {
+	send_to_char("You hop on your mount's back.\n\r", ch);
+
+	MOUNTED(ch) = m;
+	RIDDEN(m)   = ch;
+    }
 
     m->exp = 0;
 }
