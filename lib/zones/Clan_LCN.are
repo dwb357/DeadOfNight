@@ -159,9 +159,10 @@ D0
 ~
 11 0 30901
 D5
+
 ~
 ~
-0 0 6781
+11 0 6781
 S
 #30901
 Hallway~
@@ -885,6 +886,7 @@ Cosa Nostra~
 30934 15 2
 * AUTHOR: beachhunt@netscape.net
 D 0     30900     0     1    1st secret door (north into hall)
+D 0     30900     5     1    Secret external exit (down out of hall).
 X 0     30900     30905          removes fake board
 O 0     30900     99     30905    fake board
 X 0     30901     30910          removes real board
