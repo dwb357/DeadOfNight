@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.121 $
 */
 
 #include "config.h"
@@ -45,7 +45,7 @@
 #include "util_mem.h"
 #include "smart_mobs.h"
 #include "util_num.h"
-
+#include "newsaves.h"
 /* Data declarations */
 struct social_type {
   char *cmd;
@@ -2596,6 +2596,75 @@ int snake(char_data* targ, char_data *ch,
     cast_spell(SPELL_POISON, GET_MAX_LEVEL(targ), targ, "",
 	       SPELL_TYPE_SPELL, vict, 0);
     return (TRUE);
+}
+
+int constrictor_snake(char_data* targ, char_data *ch, OccurType type,
+	int cmd, const void *arg, SpecialProc *sp)
+{
+	char_data* vict;
+	int dam;
+
+// not awake, do nothin
+    if (!AWAKE(targ))
+        return (FALSE);
+
+// not fighting, then we do nothin
+    if( (type != occurCombat && type != occurBindAction ) 
+	|| !targ->fighting )
+	return (FALSE);
+
+// make a victim of whoever it is we're fighting
+    if (!(vict = FindChar(targ->fighting)))
+        return (FALSE);
+
+// get off our ass, if necessary
+    if(GET_POS(targ)<POSITION_STANDING) {
+        if (IS_PC(targ))
+            return (FALSE);
+        StandUp(targ);
+        return (TRUE);
+    }
+
+   if (type == occurBindAction ) {
+     if( vict->binded_by && targ->binding == vict ) {
+// if its already bound, constrict it.
+        dam=dice(GET_MAX_LEVEL(targ), 10);
+
+        send_to_char("You contract...\n\r", targ);
+        act("$n contracts...",TRUE,targ,0,0,TO_ROOM);
+        if (saves_spell(vict, SAVING_SPELL, 0))
+          dam/=2;
+
+        damage(targ, vict, dam, SKILL_CONTRACT, NULL);
+        return (TRUE);
+     }
+     print_log("BindAction: mob->fighting not mob->binded");
+     return (FALSE);
+   }
+
+// someone else beat us to it, we can't wrap em up :(
+    if( vict->binded_by && vict->binded_by != targ)
+	return (FALSE);
+
+// if we're not bound to the victim, try to bind around the victim
+    if( !targ->binding && !vict->binded_by && ( number( 1, 5 ) >= 4 ) ) {
+      if (NewSkillSave(targ, vict, SKILL_BIND, 0, IMM_HOLD)) {
+        act("You try to wrap yourself around $N but $E throws you off!",FALSE,targ,0,vict,TO_CHAR);
+        act("$n tries to wrap around you but you throw $m off!",FALSE,targ,0,vict,TO_VICT);
+        act("$n tries to wrap around $N but gets thrown off!",TRUE,targ,0,vict,TO_ROOM);
+        SET_POS(targ, POSITION_SITTING);
+	}
+      else {
+	act("You manage to wrap yourself around $N!",FALSE,targ,0,vict,TO_CHAR);
+	act("$n manages to wrap $mself around you!",FALSE,targ,0,vict,TO_VICT);
+	act("$n wraps $mself around $N!",TRUE,targ,0,vict,TO_ROOM);
+
+        targ->binding=vict;
+        vict->binded_by=targ;
+        }
+      return (TRUE);
+    }
+    return (FALSE);
 }
 
 int blink(char_data* targ,  char_data *ch,

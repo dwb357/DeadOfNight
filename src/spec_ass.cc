@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/11/27 04:17:06 $
-*  $Revision: 1.76 $
+*  $Author: smith $
+*  $Date: 2001/12/02 13:42:10 $
+*  $Revision: 1.77 $
 **************************************************************************/
 
 #include "config.h"
@@ -141,6 +141,8 @@ mob_proc_associations[] =
     MAKE_PROC(shifter_guildmasters, interestGM),
     MAKE_PROC(shop_keeper, interestCommand | interestDeath),
     MAKE_PROC(snake, interestCombat | interestFume),
+//constrictor snake
+    MAKE_PROC(constrictor_snake, interestCombat | interestBindAction),
     MAKE_PROC(StatTeller, interestCombat | interestCommand),
     MAKE_PROC(StormGiant, interestCombat | interestFume),
     MAKE_PROC(sugar_plum, interestEnter | interestLeft | interestAbandon),

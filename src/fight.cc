@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:57 $
+*  $Revision: 1.249 $
 */
 
 #include "config.h"
@@ -218,8 +218,10 @@ public:
 		    deal_bound(attacker);
 		else if(!AWAKE(attacker) || IS_AFFECTED(attacker, AFF_PARALYSIS))
 		    stop_fighting(attacker);
-		else if(attacker->binding)
+		else if(attacker->binding) {
 		    deal_binding(attacker);
+		    OccurToMob(attacker, attacker->binding, occurBindAction, 0, NULL );
+		}
 		else if((victim = FindChar(attacker->fighting)))
 		{
 		    if(!IS_PC(attacker))

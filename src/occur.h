@@ -4,9 +4,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.20 $
  */
 #ifndef __EVENTS__
 #include "events.h"
@@ -43,6 +43,7 @@ enum OccurType
     occurAbandon,		// not following no more
     occurDamage,		// mob takes damage
     occurTimeOut,		// a mob's Timer Finishes
+    occurBindAction,		// occurCombat when mob is binding someone
 
 /* object specific selectors */
     occurGive,			// about to be given away
@@ -79,6 +80,7 @@ enum InterestType
     interestAbandon = 1 << occurAbandon,
     interestDamage = 1 << occurDamage,
     interestTimeOut = 1 << occurTimeOut,
+    interestBindAction = 1 << occurBindAction,
 
 /* object specific selectors */
     interestGive = 1 << occurGive,

@@ -9,8 +9,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/02 13:10:39 $
-*  $Revision: 1.48 $
+*  $Date: 2001/12/02 13:42:10 $
+*  $Revision: 1.49 $
 */
 
 /*  structures */
@@ -78,6 +78,8 @@ int janitor(struct char_data* targ, struct char_data *ch,
 int mayor(struct char_data* targ, struct char_data *ch,
 	  OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int snake(struct char_data* targ, struct char_data *ch,
+	  OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int constrictor_snake( struct char_data* targ, struct char_data *ch,
 	  OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int thief(struct char_data* targ, struct char_data *ch,
 	  OccurType type, int cmd, const void *arg, SpecialProc *sp);
