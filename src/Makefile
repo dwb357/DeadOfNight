@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1995/10/09 20:23:49 $
-#  $Revision: 1.7 $
+#  $Date: 1995/10/18 15:06:23 $
+#  $Revision: 1.8 $
 #
 
 C = cc
@@ -229,7 +229,7 @@ install: $(PROGS)
 	install $(PROGS) ../bin
 
 dmserver : $(DMS_O)
-	test ! -f dmserver || mv dmserver dms.old
+	test ! -f dmserver || mv -f dmserver dms.old
 	$(LD) $(LDFLAGS) -o $@ $(DMS_O) $(LIBRARIES)
 
 dms.new : main.o $(DMS_O)
