@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/01 18:20:42 $
-*  $Revision: 1.8.2.2 $
+*  $Date: 1999/12/08 08:57:19 $
+*  $Revision: 1.9 $
  */
 
 #include "config.h"
@@ -51,7 +51,7 @@ public:
     int hash(void) const;
 
     static sstring_ref*		findOrCreate(const char* src);
-    static sstring_ref*		findOrCreate(FILE* src);
+    static sstring_ref*		findOrCreate(FILE* fp);
 
     static int			hash(const char* string);
 
@@ -69,7 +69,10 @@ private:
 
 sstring_t::sstring_t(const char* src)
 {
-    mData = sstring_ref::findOrCreate(src)->ref();
+    if(src && *src)
+	mData = sstring_ref::findOrCreate(src)->ref();
+    else
+	mData = NULL;
 }
 
 sstring_t::sstring_t(const sstring_t& src)
@@ -95,7 +98,7 @@ sstring_t& sstring_t::operator=(const char* src)
 {
     if(mData)	mData->unref();
 
-    if(src)
+    if(src && *src)
 	mData = sstring_ref::findOrCreate(src)->ref();
     else
 	mData = NULL;
@@ -152,12 +155,17 @@ const char* sstring_t::data(void) const
 
 void sstring_t::fread(FILE* fp)
 {
-    if(mData)	mData->unref();
+    if(mData)
+    {
+	mData->unref();
+	mData = NULL;
+    }
 
     char	buf[16384];
     munge_file(fp, buf, sizeof(buf));
 
-    mData = (new sstring_ref(buf))->ref();
+    if(*buf)
+	mData = (new sstring_ref(buf))->ref();
 }
 
 list<sstring_ref*>	ss_hash_table[SS_HASH];
@@ -224,6 +232,18 @@ sstring_ref* sstring_ref::findOrCreate(const char* src)
     return ref;
 }
 
+sstring_ref* sstring_ref::findOrCreate(FILE* fp)
+{
+    char	buf[16384];
+
+    munge_file(fp, buf, sizeof(buf));
+
+    if(*buf)
+	return findOrCreate(buf);
+    else
+	return NULL;
+}
+
 static void munge_file(FILE* fp, char* buf, int max)
 {
     int		off;
@@ -246,15 +266,6 @@ static void munge_file(FILE* fp, char* buf, int max)
 	ptr[++len] = '\r';
 	ptr[++len] = 0;
     }
-}
-
-sstring_ref* sstring_ref::findOrCreate(FILE* fp)
-{
-    char	buf[16384];
-
-    munge_file(fp, buf, sizeof(buf));
-
-    return findOrCreate(buf);
 }
 
 int sstring_ref::hash(void) const
@@ -318,18 +329,27 @@ void ss_audit(FILE* fp)
     }
 }
 
-void ss_stats(FILE* fp)
+void sstring_t::stats(FILE* fp)
 {
     list<sstring_ref*>*	ptr;
     int			i;
     size_t		strings = 0, low = 0x7fffffff, high = 0;
     int			share = 0, slow = 0x7fffffff, shigh = 0;
-
+    int			lbucket = -1, hbucket = -1;
+    
     for(ptr = gStringCache, i = 0 ; i < SS_HASH ; ++i, ++ptr)
     {
 	strings += ptr->size();
-	low = min(low, ptr->size());
-	high = max(high, ptr->size());
+	if(ptr->size() < low)
+	{
+	    low = ptr->size();
+	    lbucket = i;
+	}
+	if(ptr->size() > high)
+	{
+	    high = ptr->size();
+	    hbucket = i;
+	}
 
 	list<sstring_ref*>::iterator	it;
 
@@ -344,8 +364,8 @@ void ss_stats(FILE* fp)
     fprintf(fp, "buckets = %d\n", SS_HASH);
     fprintf(fp, "strings = %d\n", strings);
     fprintf(fp, "average = %d\n", strings / SS_HASH);
-    fprintf(fp, "low     = %d\n", low);
-    fprintf(fp, "high    = %d\n", high);
+    fprintf(fp, "low     = %d (%d)\n", low, lbucket);
+    fprintf(fp, "high    = %d (%d)\n", high, hbucket);
     fprintf(fp, "s.ave   = %d\n", share / strings);
     fprintf(fp, "s.low   = %d\n", slow);
     fprintf(fp, "s.high  = %d\n", shigh);
