@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:10 $
-*  $Revision: 1.190 $
+*  $Author: smith $
+*  $Date: 2002/06/22 06:59:02 $
+*  $Revision: 1.191 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1586,7 +1586,7 @@ void do_stat(COMMAND_ARGS) {
                     sb.append("Can affect char:\n\r");
                     found = TRUE;
                 }
-
+                spell_info* applyspell;
                 snprinttype(at->location,apply_types,buf2,sizeof(buf2));
                 switch(at->location) {
                 case APPLY_SPELL: {
@@ -1610,7 +1610,11 @@ void do_stat(COMMAND_ARGS) {
                     }
                     break;
                 case APPLY_SKILL: {
-                        sb.printf("    Affects: %s no. %d By %d\n\r", buf2, (at->modifier>>16) & 0xffff, at->modifier & 0xffff );
+                        applyspell=spell_by_number((at->modifier>>16) & 0xffff);
+                        if (applyspell)
+                            sb.printf("    Affects: %s %s By %d\n\r", buf2, applyspell->name, at->modifier & 0xffff );
+                        else
+                            sb.printf("    Affects: %s no. %d By %d\n\r", buf2, (at->modifier>>16) & 0xffff, at->modifier & 0xffff );
                     }
                     break;
                     
