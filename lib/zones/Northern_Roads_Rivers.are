@@ -1564,4 +1564,5 @@ M 0     31250     1     31310    ; Raistlin
 D 0     31313     3     0    ; Under the dock
 M 0     31251     1     31314    ; the Ixitxachitl
 D 0     31314     1     0    ; Lair of the Ixitxachitl
+D 0     31312     5     1    ; door to hall
 S
