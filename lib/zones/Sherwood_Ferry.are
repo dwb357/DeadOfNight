@@ -667,7 +667,7 @@ A wedding invitation lays here.
 use~
 16 16 16385 0
 0 0 0 0
-0 50 25
+1 50 25
 L
 1
 #11399
@@ -694,7 +694,7 @@ A pair of highly polish black shoes lay here.
 use~
 11 0 65 0
 0 0 0 0
-0 5000 2500
+2 5000 2500
 E
 shoes~
 These black shoes are polished to a fine glow. They look as if they would fit your feet
@@ -723,7 +723,7 @@ A slice of wedding cake lays here. It looks like it would taste really good.
 use~
 19 16 1 0
 12 0 0 0
-0 10 5
+1 10 5
 E
 cake~
 This piece of cake is white with white frosting. There is part of a frosting heart on it.
@@ -738,7 +738,7 @@ A glass of champagne sits here.
 use~
 17 0 1 0
 4 4 3 0
-0 25 12
+1 25 12
 E
 glass~
 This looks to be made of the finest crystal. You ping the glass and  listen to the delicate
@@ -754,7 +754,7 @@ A roasted duck covered in a tasty orange sauce lays on a plate here.
 use~
 19 16 1 0
 12 0 0 0
-0 40 20
+2 40 20
 E
 duck~
 This is roast duck in l'orange sauce. You try a small piece and it practically melts in your mouth.
@@ -769,7 +769,7 @@ A tossed salad lays here.
 use~
 19 16 1 0
 12 0 0 0
-0 10 5
+1 10 5
 E
 salad~
 This is a fresh green salad the leaves are green and crispy and you cannot help but to try a piece.
@@ -784,7 +784,7 @@ A tasty piece of beef, delicate roasted to suit your taste buds lays here.
 use~
 19 16 1 0
 12 0 0 0
-1 40 20
+2 40 20
 E
 beef~
 This rib of prime beef looks mouth-watering. They are cut small so that you can eat them 
