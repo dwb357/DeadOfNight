@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/16 03:32:22 $
-*  $Revision: 1.25 $
+*  $Date: 1998/07/16 05:38:52 $
+*  $Revision: 1.26 $
 */
 #include "config.h"
 
@@ -129,44 +129,40 @@ void do_meditation (struct char_data *ch, char *argument, int command)
  
 void do_scry (struct char_data *ch, char *argument, int command)
 {
-  char target_name[MAX_INPUT_LENGTH];
-  struct char_data *target;
-  int location,old_location;
-  struct room_data *rp;
+    char target_name[MAX_INPUT_LENGTH];
+    struct char_data *target;
+    int location,old_location;
+    struct room_data *rp;
 
-  if (!can_do(ch, SKILL_SCRY, FALSE))
-    return;
+    if (!can_do(ch, SKILL_SCRY, FALSE))
+	return;
 
-  only_argument(argument,target_name);
-  if ( !(target=get_char_vis_world(ch,target_name,NULL)) ) {
-    send_to_char ("You can't sense that person anywhere.\n\r",ch);
-    return;
-  }
+    only_argument(argument,target_name);
+    if ( !(target=get_char_vis_world(ch,target_name,NULL)) ) {
+	send_to_char ("You can't sense that person anywhere.\n\r",ch);
+	return;
+    }
  
-  old_location = ch->in_room;
-  location = target->in_room;
-  rp = real_roomp(location);
+    old_location = ch->in_room;
+    location = target->in_room;
+    rp = real_roomp(location);
  
-  if (IS_IMMORTAL(target) || !rp) {
-    send_to_char("Your mind is not strong enough.\n\r", ch);
-    return;
-  }
+    if (IS_IMMORTAL(target) || !rp) {
+	send_to_char("Your mind is not strong enough.\n\r", ch);
+	return;
+    }
  
-  if (dice(1,101) > ch->skills[SKILL_SCRY].learned) {
-    send_to_char("You cannot open a window at this time.\n\r", ch);
-    charge_mana(ch, SKILL_SCRY, FALSE);
-    if(IS_PC(ch))
-    LearnFromMistake(ch, SKILL_SCRY, 0);
-  } else {
-    charge_mana(ch, SKILL_SCRY, TRUE);
-    send_to_char("You close your eyes and envision your target...\n\r",ch);
-    char_from_room(ch);
-    char_to_room(ch, location);
-    do_look(ch, "",15);
-    char_from_room(ch);
-    char_to_room(ch, old_location);
-  }
-  WAIT_STATE(ch,PULSE_VIOLENCE*2);
+    if (dice(1,101) > ch->skills[SKILL_SCRY].learned) {
+	send_to_char("You cannot open a window at this time.\n\r", ch);
+	charge_mana(ch, SKILL_SCRY, FALSE);
+	if(IS_PC(ch))
+	    LearnFromMistake(ch, SKILL_SCRY, 0);
+    } else {
+	charge_mana(ch, SKILL_SCRY, TRUE);
+	send_to_char("You close your eyes and envision your target...\n\r",ch);
+	look_room(ch, rp);
+    }
+    WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
 
 void do_thought_fortress (struct char_data *ch, char *argument, int commands)

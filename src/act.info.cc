@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/10/16 04:55:03 $
-*  $Revision: 1.116 $
+*  $Date: 1998/10/18 21:11:41 $
+*  $Revision: 1.117 $
  ***************************************************************************/
 
 #include "config.h"
@@ -962,8 +962,6 @@ void do_look(char_data *ch, char *argument, int cmd)
     char buf[256];
     int keyword_no;
     int j, bits, temp;
-    int numberofexits=0;
-    int door;
     room_data *rp;
     obj_data *tmp_object, *found_object;
     char_data *tmp_char;
@@ -1045,13 +1043,10 @@ void do_look(char_data *ch, char *argument, int cmd)
 		{
 		    /* a location has been found. */
 		    dword original_loc = ch->in_room;
-		    char_from_room(ch);
-		    char_to_room(ch, exitdata->to_room);
+		    room_data* there = real_roomp(original_loc);
 
-		    do_look(ch, "", 0);
-
-		    char_from_room(ch);
-		    char_to_room(ch, original_loc);
+		    if(there)
+			look_room(ch, there);
 		}
 		else
 		    send_to_char("You see nothing special.\n\r", ch);
@@ -1232,57 +1227,7 @@ void do_look(char_data *ch, char *argument, int cmd)
 	/* look ''		*/ 
 	case 8 : 
 	{
-	    send_to_char(rp->name, ch);
-	    if (IS_IMMORTAL(ch)) {
-		print_ch(ch, " [%d]\n\r", rp->number); /* rm #'s */
-		print_ch(ch, "Sector: %s\n\r", sector_types[rp->sector_type]);
-		send_to_char("Roomflags: ",ch);
-		sprintbit((long) rp->room_flags, room_bits, buf);
-		send_to_char(buf, ch);
-	    }
-	    send_to_char("\n\r", ch);
-	    if (!IS_SET(ch->flags, PLR_BRIEF))
-		send_to_char(rp->description, ch);
-
-	    if(IS_SET(ch->flags, PLR_AUTOEXIT))
-	    {
-		*buf = '\0';
-		for (door = 0; door <= 5; door++) {
-		    exitdata = EXIT(rp,door);
-		    if (exitdata) {
-			if (exitdata->to_room != NOWHERE &&
-			    (!IS_SET(exitdata->exit_info, EX_SECRET) ||
-			     !IS_SET(exitdata->exit_info, EX_CLOSED)))
-			{
-			    if(numberofexits++ == 0)
-				print_ch(ch, "%sExits:", UseColor(ch, ANSI_ORANGE));
-		    
-			    print_ch(ch, "  %s%s", 
-				     dirs[door],
-				     IS_SET(exitdata->exit_info, EX_CLOSED)
-				     ? " (closed)" : "");
-			}
-		    }
-		}
-		send_to_char("\n\r", ch);
-		if (numberofexits>0) {
-		    if (CheckColor(ch))
-			send_to_char(ANSI_NORMAL,ch);
-		}
-		else {
-		    if (CheckColor(ch)) {
-			send_to_char(ANSI_RED,ch);
-			send_to_char("Exits: none!\n\r",ch);
-			send_to_char(ANSI_NORMAL,ch);
-		    }
-		    else
-			send_to_char("Exits: none!\n\r",ch);
-		}
-	    }
-      
-	    list_obj_in_room(rp->contents, ch);
-	    list_char_in_room(rp->people, ch);
-      
+	    look_room(ch, rp);
 	}
 	break;
       
@@ -1313,7 +1258,63 @@ void do_look(char_data *ch, char *argument, int cmd)
     }
 }
 
-/* end of look */
+void look_room(char_data* ch, room_data* rp)
+{
+    char buf[256];
+    int door, numberofexits = 0;
+    room_direction_data	*exitdata;
+
+    send_to_char(rp->name, ch);
+    if (IS_IMMORTAL(ch)) {
+	print_ch(ch, " [%d]\n\r", rp->number); /* rm #'s */
+	print_ch(ch, "Sector: %s\n\r", sector_types[rp->sector_type]);
+	send_to_char("Roomflags: ",ch);
+	sprintbit((long) rp->room_flags, room_bits, buf);
+	send_to_char(buf, ch);
+    }
+    send_to_char("\n\r", ch);
+    if (!IS_SET(ch->flags, PLR_BRIEF))
+	send_to_char(rp->description, ch);
+
+    if(IS_SET(ch->flags, PLR_AUTOEXIT))
+    {
+	*buf = '\0';
+	for (door = 0; door <= 5; door++) {
+	    exitdata = EXIT(rp,door);
+	    if (exitdata) {
+		if (exitdata->to_room != NOWHERE &&
+		    (!IS_SET(exitdata->exit_info, EX_SECRET) ||
+		     !IS_SET(exitdata->exit_info, EX_CLOSED)))
+		{
+		    if(numberofexits++ == 0)
+			print_ch(ch, "%sExits:", UseColor(ch, ANSI_ORANGE));
+		    
+		    print_ch(ch, "  %s%s", 
+			     dirs[door],
+			     IS_SET(exitdata->exit_info, EX_CLOSED)
+			     ? " (closed)" : "");
+		}
+	    }
+	}
+	send_to_char("\n\r", ch);
+	if (numberofexits>0) {
+	    if (CheckColor(ch))
+		send_to_char(ANSI_NORMAL,ch);
+	}
+	else {
+	    if (CheckColor(ch)) {
+		send_to_char(ANSI_RED,ch);
+		send_to_char("Exits: none!\n\r",ch);
+		send_to_char(ANSI_NORMAL,ch);
+	    }
+	    else
+		send_to_char("Exits: none!\n\r",ch);
+	}
+    }
+      
+    list_obj_in_room(rp->contents, ch);
+    list_char_in_room(rp->people, ch);
+}
 
 
 

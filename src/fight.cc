@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/09/21 04:48:24 $
-*  $Revision: 1.155 $
+*  $Date: 1998/10/16 00:35:38 $
+*  $Revision: 1.156 $
 */
 
 #include "config.h"
@@ -641,7 +641,13 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
 	send_to_char("Your concentration is broken.\n\r", ch);
 	abort_craft(ch);
     }
-	
+
+    if(IS_AFFECTED(ch, AFF_HOLY_VEIL) && IsUndead(vict))
+    {
+	bit_affect_from_char(ch, AFF_HOLY_VEIL);
+	send_to_char("You abandon your holy protection.\n\r", ch);
+    }
+
     if (ch->fighting) {
 	print_log("Fighting %s set to fighting another.",
 		GET_NAME(ch));

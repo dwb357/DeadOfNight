@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/19 03:40:59 $
-*  $Revision: 1.31 $
+*  $Date: 1998/10/18 21:11:40 $
+*  $Revision: 1.32 $
 */
 
 int shifter_form_test(int position);
@@ -343,5 +343,6 @@ bool get_object(struct char_data* ch, struct obj_data* obj,
 bool drop_object(char_data* ch, obj_data* obj, bool hide);
 bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide);
 bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide);
+void look_room(char_data* ch, room_data* rp);
 
 #endif
