@@ -1462,7 +1462,7 @@ void char_data::set_modified(void)
 
     if(find(gSaveList.begin(), gSaveList.end(), Ident()) == gSaveList.end())
     {
-	send_to_char("Triggering autosave\n\r", ch);
+	send_to_char("Triggering autosave\n\r", this);
 	gSaveList.push_back(SaveRequest(Ident()));
     }
 }
