@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 21:25:04 $
-*  $Revision: 1.38 $
+*  $Date: 1999/06/06 23:22:53 $
+*  $Revision: 1.39 $
 */
 #include "config.h"
 
@@ -336,7 +336,7 @@ void do_berserk(struct char_data *ch, char *argument, int cmd)
 	use_move(ch, 10);
 	SET_BIT(ch->affected_by, AFF_BERSERK);
 	send_to_char("You go BERSERK!\n\r", ch);
-	act("$n's eyes glow madly, as $m starts foaming at the mouth!",
+	act("$n's eyes glow madly, as $e starts foaming at the mouth!",
 	    TRUE,ch,0,0,TO_ROOM);
     }
 }

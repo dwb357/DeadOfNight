@@ -2,8 +2,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:57 $
-*  $Revision: 1.73 $
+*  $Date: 1999/03/05 06:56:17 $
+*  $Revision: 1.3 $
  ************************************************************************* */
 
 #include "config.h"
@@ -265,7 +265,7 @@ void do_helptopics(struct char_data *ch, char *, int)
     int 	i;
     string_block sb;
     
-    if (IS_NPC(ch))
+    if (IS_NPC(ch) && !IS_SET(ch->mob_act, ACT_POLYSELF) )
 	return;
 
     sb.append("The following help topics are available to you:\n\r\n\r");
