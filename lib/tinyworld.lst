@@ -154,7 +154,10 @@ Drahq				12615-12699
 Tundra				12700-12824
 # gap - to be filled by 2 zones but not just yet.
 cathedral                       12950-12999
-Unallocated2			13000-14999
+unicornvale                     13000-13299
+# gap - to be filled by 1 zone soonish.
+foggy-island                    13450-13499
+Unallocated2			13500-14999
 freeholding			15000-15124
 BeatenPaths			15125-15199
 TheDunes			15200-15374
