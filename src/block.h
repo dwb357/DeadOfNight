@@ -1,10 +1,14 @@
 #ifndef BLOCK_H
 #define BLOCK_H
 
+#ifndef OCCUR_H
+#include "occur.h"
+#endif
+
 /*
 *  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Date: 1995/10/08 06:10:00 $
+*  $Revision: 1.3 $
 */
 
 typedef int (*block_proc)(struct char_data *c, struct char_data *v);

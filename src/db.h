@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1996/02/06 19:35:51 $
-*  $Revision: 1.7 $
+*  $Date: 1996/02/07 04:30:04 $
+*  $Revision: 1.8 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -156,8 +156,6 @@ struct zone_data
 };
 
 
-
-
 /* element in monster and object index-tables   */
 struct index_data
 {
@@ -165,20 +163,10 @@ struct index_data
 	long pos;		/* file position of this field              */
 	int number;		/* number of existing units of this mob/obj */
 	int limit;		/* maximum to load */
-	void* func;		/* special procedure for this mob/obj       */
+	SpecialProc* specials;
 	sstring_t *name;
 	void* proto;
 };
-
-
-
-
-struct player_index_element
-{
-	char *name;
-	int nr;
-};
-
 
 struct help_index_element
 {
@@ -355,5 +343,14 @@ void cancel_mobile_activity(struct char_data* mobile);
 
 int is_empty(int zone_nr);
 
+int	AddMobProc(struct char_data* mob, const char* name);
+int	AddObjProc(struct obj_data* obj, const char* name);
+int	AddRoomProc(struct room_data* room, const char* name);
+
+int	MobHasProc(struct char_data* mob, void* proc);
+int	ObjHasProc(struct obj_data* obj, void* proc);
+int	RoomHasProc(struct room_data* room, void* proc);
+
 #endif
+
 

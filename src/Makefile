@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1996/02/06 08:08:42 $
-#  $Revision: 1.23 $
+#  $Date: 1996/02/22 03:28:45 $
+#  $Revision: 1.24 $
 #
 
 C = cc
@@ -216,6 +216,7 @@ HDRS =	\
 	util_time.h \
 	utility.h \
 	utils.h \
+	values.h \
 	weather.h \
 	whod.h \
 	wizlist.h \
