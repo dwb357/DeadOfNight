@@ -877,8 +877,8 @@ Commands mainly for social interaction:
  crumple    | grin      | mock     | shiver  | tap      | nuzzle
  cry        | grimace   | nod      | shrug   | tackle   | sad
  cuddle     | bum       | nudge    | sigh    | taunt    | sit
- accuse     | tickle    | whistle  | flirt   | compose  | pose
- curse      | glare     | massage  | rock    | comb     | yodel
+ accuse     | tickle    | whistle  | flirt   | yodel    | pose
+ curse      | glare     | massage  | rock    | comb
 
   All of these social commands DO work, if you notice any typo's or
 errors please notify your nearest God ASAP!
@@ -2803,8 +2803,8 @@ See also:  GROUP, EQUIPMENT, WEAR, WIELD, LEVELS, IDENTIFY
 
   Banks are located in Migaard, New Thalos and other towns; you may
 deposit, withdraw, and check your balance at ANY bank. You can only
-carry a max. of 2 million coins at you at once so it would be best to
-deposit surplus funds -> sorry with today's economy we can not offer
+carry a max. of 2 million coins on you at once so it would be best to
+deposit surplus funds.  Sorry with today's economy we can not offer
 you interest on your deposits :)
 #
 "AGE"

@@ -2,6 +2,8 @@ DEAD OF NIGHT NEWS                              Updated:  5 November 1998
 
 			    ** Changes **
 +  Remember, balance changes are constant.  Be careful out there.
++  Fix bug with wearing items on ears or eyes.
++  Melt fixed to not lose gold.
 +  A crash when cancel or answering pages has been fixed.
 +  Two new areas added: Baskerville, Farmers Market.
 +  A bug that added restrictions to some objects in guild halls was
