@@ -2198,8 +2198,8 @@ D 0 7665 4 1
 *black hand
 D 0 7661 4 1
 O 0 7639 1 7664		; board
-O 0 7601 1 7665
-*natural order
+O 0 7601 2 7665
+#Natural order
 M 0 7662 1 7673		; ewok cleric caster 
 D 0 7667 5 1
 * Lunarians
