@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:00:38 $
-*  $Revision: 1.55 $
+*  $Date: 2002/10/23 05:48:11 $
+*  $Revision: 1.56 $
 */
 
 #include "system.h"
@@ -83,6 +83,9 @@ public:
 static int var_name(char_data* ch,
                     char_data* vict,
                     Variable* var, const char* arg);
+static int var_title(char_data* ch,
+                    char_data* vict,
+                    Variable* var, const char* arg);
 static int var_invis(char_data* ch,
                      char_data* vict,
                      Variable* var, const char* arg);
@@ -114,122 +117,159 @@ static int var_glevel(char_data* ch,
 Variable Variables[] =
     {
         {	"name",		"displayed whenever you take an action",
-          vtSString,	CAST(char_data::short_descr),	21,	0,	var_name
+		vtSString,	
+		CAST(char_data::short_descr),	21,	0,	var_name
         },
         {	"title",	"displayed along with your name when possible",
-          vtSString,	CAST(char_data::title),		21,	0
+		vtSString,
+		CAST(char_data::title),		21,	0,	var_title
         },
         {	"delay",	"# of ticks to wait before displaying prompt",
-          vtWord,		CAST(char_data::prompt_delay),	1,	0,	NULL,	0,
-          -1, 12
+		vtWord,
+		CAST(char_data::prompt_delay),	1,	0,	NULL,	0,
+		-1, 12
         },
         {	"home",		"initial room on log in",
-          vtDWord,	CAST(char_data::hometown),	0,	1,	var_home
+		vtDWord,	
+		CAST(char_data::hometown),	0,	1,	var_home
         },
         {	"brief",	"display brief room descriptions",
-          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
-          PLR_BRIEF
+		vtFlag,	
+		CAST(char_data::flags),		0,	0,	NULL,
+		PLR_BRIEF
         },
         {	"continuous",	"don't page output",
-          vtFlag,		CAST(char_data::flags),		1,	0,	NULL,
-          PLR_CONTINUOUS
+		vtFlag,	
+		CAST(char_data::flags),		1,	0,	NULL,
+		PLR_CONTINUOUS
         },
         {	"compact",	"display an extra blank line before prompts",
-          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
-          PLR_COMPACT
+		vtFlag,
+		CAST(char_data::flags),		0,	0,	NULL,
+		PLR_COMPACT
         },
         {	"nohassle",	"don't trigger aggressive mobs",
-          vtFlag,		CAST(char_data::flags),		0,	1,	NULL,
-          PLR_NOHASSLE
+		vtFlag,	
+		CAST(char_data::flags),		0,	1,	NULL,
+		PLR_NOHASSLE
         },
         {	"builder",	"player is allowed to use builder port",
-          vtFlag,		CAST(char_data::flags),		0,	7,	NULL,
-          PLR_BUILDER
+		vtFlag,
+		CAST(char_data::flags),		0,	7,	NULL,
+		PLR_BUILDER
         },
         {	"stealth",	"don't show others when entering/leaving a room",
-          vtFlag,		CAST(char_data::flags),		0,	1,	NULL,
-          PLR_STEALTH
+		vtFlag,
+		CAST(char_data::flags),		0,	1,	NULL,
+		PLR_STEALTH
         },
         {	"echo",		"echo commands",
-          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
-          PLR_ECHO
+		vtFlag,		
+		CAST(char_data::flags),		0,	0,	NULL,
+		PLR_ECHO
         },
-        {	"wimpy",	"whether or not to run away when badly injured",
-          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
-          PLR_WIMPY
+        {	"wimpy",	"whether or not to flee when badly injured",
+		vtFlag,	
+		CAST(char_data::flags),		0,	0,	NULL,
+		PLR_WIMPY
         },
         {	"flee",		"Hit point threshold for wimpy",
-          vtWord,		CAST(char_data::flee),		1,	0,	var_flee,
+		vtWord,	
+		CAST(char_data::flee),		1,	0,	var_flee,
         },
         {	"display",	"display hp, man, move in prompt",
-          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
-          PLR_DISPLAY
+		vtFlag,
+		CAST(char_data::flags),		0,	0,	NULL,
+		PLR_DISPLAY
         },
         {	"aggressive",	"makes player aggr to aggr mobs",
-          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
-          PLR_AGGR
+		vtFlag,
+		CAST(char_data::flags),		0,	0,	NULL,
+		PLR_AGGR
         },
         {	"color",	"use ansi color",
-          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
-          PLR_COLOR
+		vtFlag,
+		CAST(char_data::flags),		0,	0,	NULL,
+		PLR_COLOR
         },
         {	"notell",	"block all incoming tells",
-          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
-          PLR_NOTELL
+		vtFlag,	
+		CAST(char_data::flags),		0,	0,	NULL,
+		PLR_NOTELL
         },
         {	"noshout",	"block all outbound channel usage",
-          vtFlag,		CAST(char_data::flags),		0,	1,	NULL,
-          PLR_NOSHOUT
+		vtFlag,	
+		CAST(char_data::flags),		0,	1,	NULL,
+		PLR_NOSHOUT
         },
         {	"autoexit",	"display visible exits when displaying room",
-          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
-          PLR_AUTOEXIT
+		vtFlag,	
+		CAST(char_data::flags),		0,	0,	NULL,
+		PLR_AUTOEXIT
         },
         {	"invis",	"wiz invisibility level",
-          vtByte,		CAST(char_data::invis_level),	0,	1,	var_invis
+		vtByte,
+		CAST(char_data::invis_level),	0,	1,	var_invis
         },
 
         {	"logall",	"log all commands",
-          vtFlag,		CAST(char_data::flags),		0,	TRUST_LORD,
-          NULL,	PLR_LOGALL
+		vtFlag,
+		CAST(char_data::flags),		0,	TRUST_LORD, NULL,
+		PLR_LOGALL
         },
         {	"strength",	"",
-          vtAbil,		CAST(char_data::abilities),	0,	TRUST_LORD, NULL, APPLY_STR
+		vtAbil,	
+		CAST(char_data::abilities),	0,	TRUST_LORD, NULL,
+		APPLY_STR
         },
         {	"intelligence",	"",
-          vtAbil,		CAST(char_data::abilities), 	0,	TRUST_LORD, NULL, APPLY_INT
+		vtAbil,
+		CAST(char_data::abilities), 	0,	TRUST_LORD, NULL, 
+		APPLY_INT
         },
         {	"wisdom",	"",
-          vtAbil,		CAST(char_data::abilities),	0,	TRUST_LORD, NULL, APPLY_WIS
+		vtAbil,	
+		CAST(char_data::abilities),	0,	TRUST_LORD, NULL, 
+		APPLY_WIS
         },
         {	"dexterity",	"",
-          vtAbil,		CAST(char_data::abilities),	0,	TRUST_LORD, NULL, APPLY_DEX
+		vtAbil,
+		CAST(char_data::abilities),	0,	TRUST_LORD, NULL,
+		APPLY_DEX
         },
         {	"constitution",	"",
-          vtAbil,		CAST(char_data::abilities),	0,	TRUST_LORD, NULL, APPLY_CON
+		vtAbil,
+		CAST(char_data::abilities),	0,	TRUST_LORD, NULL, 
+		APPLY_CON
         },
         {	"trust",	"",
-          vtByte,		CAST(char_data::trust),	0,	TRUST_IMP,	var_trust,
-          0,	0,	MAX_TRUST
+		vtByte,
+		CAST(char_data::trust),	0,	TRUST_IMP,	var_trust,
+		0,	0,	MAX_TRUST
         },
         {	"guild",	"",
-          vtWord,		CAST(char_data::guild),	0,	1,	var_guild
+		vtWord,		
+		CAST(char_data::guild),	0,	1,	var_guild
         },
         {	"glevel",	"",
-          vtWord,		CAST(char_data::guild_level),0,	1,	var_glevel
+		vtWord,	
+		CAST(char_data::guild_level),0,	1,	var_glevel
         },
         // *FIXME* min imm level to toggle legend status - Smith.
         {	"legend",	"make target a legend",
-          vtFlag,		CAST(char_data::flags),		0,	1,
-          var_legend,	PLR_LEGEND
+		vtFlag,		CAST(char_data::flags),		0,	1,
+		var_legend,
+		PLR_LEGEND
         },
         {   "notitle",	"allow/deny target from setting name/title",
-            vtFlag,		CAST(char_data::flags),	0,1,
-            NULL,	PLR_NOTITLE
+            vtFlag,
+	    CAST(char_data::flags),	0,	1,	NULL,
+	    PLR_NOTITLE
         },
         {   "uid",       "see uid's in 'where'",
-            vtFlag,         CAST(char_data::flags),         0,      TRUST_LORD,
-            NULL,   PLR_UID_WHERE
+            vtFlag,
+	    CAST(char_data::flags),     0,      TRUST_LORD, NULL,
+	    PLR_UID_WHERE
         },
         {	(const char*) NULL   }
     };
@@ -617,6 +657,19 @@ static int var_name(char_data* ch,
     vict->short_descr = name;
 
     return 1;
+}
+
+static int var_title(char_data* ch,
+                    char_data* vict,
+                    Variable* var, const char* arg) {
+
+    if( vict == ch && IS_SET(vict->flags, PLR_NOTITLE) && GET_TRUST(ch) == 0)
+    {
+        send_to_char("You don't seem able to do that anymore.\n\r", ch );
+        return 1;
+    }
+
+    return 0;
 }
 
 static int var_invis(char_data* ch,
