@@ -4542,6 +4542,7 @@ New Thalos Shops/Guilds~
 M 0 1697 1 1812   ; the guildmaster
 D 0 1812 1 1   ; Celric's Sanctum
 M 0 1739 1 1813   ; the high priest
+X 0 404 1814
 O 0 404 4 1814  ; mortal board at altar
 M 0 1711 27 1816   ; the vulture
 M 0 1709 21 1817   ; the wandering prophet
