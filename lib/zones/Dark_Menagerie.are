@@ -1,0 +1,1561 @@
+#MOBILES
+#13650
+vorpal bunny~
+the bunny~
+A vorpal bunny sits here, sharpening its fangs.
+~
+This bunny seems to resemble the usual types in no more than softness. 
+Its bright red eyes and white fangs stick out amidst a fluffy mess of
+black fur.
+~
+96 0 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 13
+7 7 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#13651
+baby vorpal bunny~
+the baby vorpal bunny~
+A vorpal bunny sits here, sharpening its fangs.
+~
+This bunny seems to resemble the usual types in no more than softness. 
+Its bright red eyes and white fangs stick out amidst a fluffy mess of
+black fur.
+~
+64 0 -1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#13652
+dragon cat~
+the cat~
+A bat-winged cat sits here, looking superior to all.
+~
+This creature looks to be more dragonlike than catlike.  Hopefully it
+doesn't breathe fire!
+~
+96 0 -1000 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 24
+7 7 0
+S
+
+~
+F
+
+~
+#13653
+bat kitten~
+the kitten~
+A kitten with tiny bat wings pounces around.
+~
+This tiny creature looks to be more dragonlike than catlike.  Hopefully
+it doesn't breathe fire!
+~
+64 0 -1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 0 0 24
+7 7 0
+S
+
+~
+F
+
+~
+#13654
+duck demon~
+the demon duck~
+A demonic duck sharpens its fangs.
+~
+This is one foul fowl.  With green ichor dripping from its fangs and red
+eyes there seems no doubt of its demonic origin.
+~
+96 0 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 10
+7 7 0
+S
+
+~
+F
+
+~
+#13655
+duckling demon fluff~
+the demon fluff~
+A demonic fluffball zings around.
+~
+A small ball of purple-orange fluff with lots of sharp teeth.  I suppose
+it could be some sort of baby bird, if you use your imagination...
+~
+64 0 -500 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 0 0 10
+7 7 0
+S
+
+~
+F
+
+~
+#13656
+swan black~
+the black swan~
+A lovely vision of black glides by.
+~
+The gracefully arched slender neck and the pristine deep black of the
+feather proclaim this the queen of birds.  Why then is her head bowed,
+and her eyes closed, as if in sorrow?
+~
+2 0 -750 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 10
+7 7 2
+S
+
+~
+F
+
+~
+#13657
+pretty bird~
+the pretty bird~
+A pretty bird struts by, fluffing its black feathers.
+~
+This bird is a beauty and it knows it!  Disdain of all things not as
+beautiful as it drips from its feathers.
+~
+64 0 -500 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 10
+7 7 0
+S
+
+~
+F
+
+~
+#13658
+black unicorn~
+the black unicorn~
+A black unicorn stands here, gazing around with sad eyes.
+~
+Her mane and tail are tangled and matted with neglect.  She looks so sad
+as she gazes about her with obvious intelligence.
+~
+2097216 0 -750 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#13659
+ram devil~
+the devil ram~
+A ram of devilish outlook grazes here.
+~
+It looks a bit too devilish with those slotted eyes and large curling
+horns.  Its baaaaa seems to echo strangely.
+~
+96 0 -1000 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#13660
+lamb baby~
+the lamb~
+A black lamb grazes here, evil glinting in its eyes.
+~
+The red in those slotted eyes may give you a hint as to its actual
+nature.  This devilish creature has very sharp hooves.
+~
+64 0 -500 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#13650
+vorpal bunny fang~
+the vorpal bunny fang~
+A fang from the notorious vorpal bunny glints here on the floor.
+~
+use~
+5 33554448 24577 0
+0 5 6 1
+4 50000 50000
+A
+40 3
+A
+32 10
+A
+2 1
+L
+40
+#ROOMS
+#13650
+Entrance Way~
+  You stand in an arbor made from twisted, purple-black hedge branches. 
+The air is stale and foul.  The sun shines with a black light, making
+everything even darker than a natural darkness; edging everything with a
+strange purplish color.
+~
+0 16965 2
+D1
+
+~
+~
+0 0 13655
+S
+#13651
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  The air is
+stale and foul.
+~
+0 16961 2
+D1
+
+~
+~
+0 0 13660
+D2
+
+~
+~
+0 0 13652
+S
+#13652
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  Small purple
+flowers grow in clumps at your feet.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13651
+D2
+
+~
+~
+0 0 13653
+D1
+
+~
+~
+0 0 13661
+S
+#13653
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  A large orb
+overhead exudes a black light, making the surroundings even darker than
+normal night.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13652
+D2
+
+~
+~
+0 0 13654
+D1
+
+~
+~
+0 0 13662
+S
+#13654
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  Odd hooting
+cries can be heard in the distance.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13653
+D2
+
+~
+~
+0 0 13655
+D1
+
+~
+~
+0 0 13663
+S
+#13655
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  An arbor lies just to the west of you.  The
+archway is made of a carefully sculpted thorn hedge.  The thorns exude a
+nasty-smelling oily liquid.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13654
+D2
+
+~
+~
+0 0 13656
+D1
+
+~
+~
+0 0 13664
+D3
+
+~
+~
+0 0 13650
+S
+#13656
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  High pitched
+shrieks cut through the still air.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13655
+D2
+
+~
+~
+0 0 13657
+D1
+
+~
+~
+0 0 13665
+S
+#13657
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  Perhaps it is
+the noxious liquid feeding the grass that makes it so sharp and
+unpleasant to walk on.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13656
+D2
+
+~
+~
+0 0 13658
+D1
+
+~
+~
+0 0 13666
+S
+#13658
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  A large orb
+in the sky emits a dark light, making things even darker than normal
+absence of light.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13657
+D2
+
+~
+~
+0 0 13659
+D1
+
+~
+~
+0 0 13667
+S
+#13659
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  The smell of
+the thorn fluid mixes unpleasantly with the odor of some small, wilted,
+black flowers.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13658
+D1
+
+~
+~
+0 0 13668
+S
+#13660
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  The hedge
+prevents all movement to the north.
+~
+0 16961 2
+D2
+
+~
+~
+0 0 13661
+D3
+
+~
+~
+0 0 13651
+D1
+
+~
+~
+0 0 13669
+S
+#13661
+Meadow~
+  Spiky purple-black grass grows in clumps and patches beneath you. 
+Small purple flowers grow between the grass clumps, giving off a most
+unpleasant odor.  A large orb overhead gives off a dark light, making
+things darker than a normal absence of light.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13660
+D2
+
+~
+~
+0 0 13662
+D3
+
+~
+~
+0 0 13652
+D1
+
+~
+~
+0 0 13670
+S
+#13662
+Meadow~
+  Spiky purple-black grass grows in clumps and patches beneath you. 
+Small purple flowers grow between the grass clumps, giving off a most
+unpleasant odor.  A large orb overhead gives off a dark light, making
+things darker than a normal absence of light.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13661
+D2
+
+~
+~
+0 0 13663
+D3
+
+~
+~
+0 0 13653
+D1
+
+~
+~
+0 0 13671
+S
+#13663
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A body of some sort of liquid laps at the
+meadow, eating away at the shoreline with a vicious sounding hissing
+noise.  The liquid has a most noxious odor to it, almost like standing in
+the center of a tanning vat.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13662
+D2
+
+~
+~
+0 0 13664
+D3
+
+~
+~
+0 0 13654
+D1
+
+~
+~
+0 0 13672
+S
+#13664
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A body of some sort of liquid laps at the
+meadow, eating away at the shoreline with a vicious sounding hissing
+noise.  The liquid has a most noxious odor to it, almost like standing in
+the center of a tanning vat.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13663
+D2
+
+~
+~
+0 0 13665
+D3
+
+~
+~
+0 0 13655
+D1
+
+~
+~
+0 0 13673
+S
+#13665
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A body of some sort of liquid laps at the
+meadow, eating away at the shoreline with a vicious sounding hissing
+noise.  The liquid has a most noxious odor to it, almost like standing in
+the center of a tanning vat.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13664
+D2
+
+~
+~
+0 0 13666
+D3
+
+~
+~
+0 0 13656
+D1
+
+~
+~
+0 0 13674
+S
+#13666
+Meadow~
+  Spiky purple-black grass grows in clumps and patches beneath you. 
+Small purple flowers grow between the grass clumps, giving off a most
+unpleasant odor.  A large orb overhead gives off a dark light, making
+things darker than a normal absence of light.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13665
+D2
+
+~
+~
+0 0 13667
+D3
+
+~
+~
+0 0 13657
+D1
+
+~
+~
+0 0 13675
+S
+#13667
+Meadow~
+  Spiky purple-black grass grows in clumps and patches beneath you. 
+Small purple flowers grow between the grass clumps, giving off a most
+unpleasant odor.  A large orb overhead gives off a dark light, making
+things darker than a normal absence of light.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13666
+D2
+
+~
+~
+0 0 13668
+D3
+
+~
+~
+0 0 13658
+D1
+
+~
+~
+0 0 13676
+S
+#13668
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  The air is
+stale and foul.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13667
+D3
+
+~
+~
+0 0 13659
+D1
+
+~
+~
+0 0 13677
+S
+#13669
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  The air is
+stale and foul.
+~
+0 16961 2
+D2
+
+~
+~
+0 0 13670
+D3
+
+~
+~
+0 0 13660
+D1
+
+~
+~
+0 0 13678
+S
+#13670
+Meadow~
+  Spiky purple-black grass grows in clumps and patches beneath you. 
+Small purple flowers grow between the grass clumps, giving off a most
+unpleasant odor.  A large orb overhead gives off a dark light, making
+things darker than a normal absence of light.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13669
+D2
+
+~
+~
+0 0 13671
+D3
+
+~
+~
+0 0 13661
+D1
+
+~
+~
+0 0 13679
+S
+#13671
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A body of some sort of liquid laps at the
+meadow, eating away at the shoreline with a vicious sounding hissing
+noise.  The liquid has a most noxious odor to it, almost like standing in
+the center of a tanning vat.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13670
+D2
+
+~
+~
+0 0 13672
+D3
+
+~
+~
+0 0 13662
+D1
+
+~
+~
+0 0 13680
+S
+#13672
+Pond~
+  You are in a body of liquid that is most foul looking; something like
+blackish purple oil slicks ripple over the surface while small bubbles of
+inky black burst at the surface.  The liquid has a most noxious odor to
+it, almost like standing in the center of a tanning vat.  A large orb
+overhead emits a black light, turning things darker than even normal
+absence of light.
+~
+0 16965 6
+D0
+
+~
+~
+0 0 13671
+D2
+
+~
+~
+0 0 13673
+D3
+
+~
+~
+0 0 13663
+D1
+
+~
+~
+0 0 13681
+S
+#13673
+Pond~
+  You are in a body of liquid that is most foul looking, something like
+blackish purple oil slicks ripple over the surface while small bubbles of
+inky black burst at the surface.  The liquid has a most noxious odor to
+it, almost like standing in the center of a tanning vat.  A large orb
+overhead emits a black light, turning things darker than even normal
+absence of light.  There is a SIGN here - it looks IMPORTANT and you
+might want to LOOK at it.
+~
+0 16965 6
+D0
+
+~
+~
+0 0 13672
+D2
+
+~
+~
+0 0 13674
+D3
+
+~
+~
+0 0 13664
+D1
+
+~
+~
+0 0 13682
+D4
+
+~
+~
+0 0 13623
+E
+sign~
+  Someone has scrawled these words on a plank of wood, using some bright
+red liquid... 'There is no way out!  Leave now before you are stuck here
+for all eternity!  They will all attack you and you will di....'
+  
+  Oh dear, the last bit is nothing more then a red line.
+~
+S
+#13674
+Pond~
+  You are in a body of liquid that is most foul looking, something like
+blackish purple oil slicks ripple over the surface while small bubbles of
+inky black burst at the surface.  The liquid has a most noxious odor to
+it, almost like standing in the center of a tanning vat.  A large orb
+overhead emits a black light, turning things darker than even normal
+absence of light.
+~
+0 16965 6
+D0
+
+~
+~
+0 0 13673
+D2
+
+~
+~
+0 0 13675
+D3
+
+~
+~
+0 0 13665
+D1
+
+~
+~
+0 0 13683
+S
+#13675
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A body of some sort of liquid laps at the
+meadow, eating away at the shoreline with a vicious sounding hissing
+noise.  The liquid has a most noxious odor to it, almost like standing in
+the center of a tanning vat.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13674
+D2
+
+~
+~
+0 0 13676
+D3
+
+~
+~
+0 0 13666
+D1
+
+~
+~
+0 0 13684
+S
+#13676
+Meadow~
+  Spiky purple-black grass grows in clumps and patches beneath you. 
+Small purple flowers grow between the grass clumps, giving off a most
+unpleasant odor.  A large orb overhead gives off a dark light, making
+things darker than a normal absence of light.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13675
+D2
+
+~
+~
+0 0 13677
+D3
+
+~
+~
+0 0 13667
+D1
+
+~
+~
+0 0 13685
+S
+#13677
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  The hedge
+prevents all movement to the south.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13676
+D3
+
+~
+~
+0 0 13668
+D1
+
+~
+~
+0 0 13686
+S
+#13678
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  Small purple
+flowers add an unpleasant scent to that of the thorns.
+~
+0 16961 2
+D2
+
+~
+~
+0 0 13679
+D3
+
+~
+~
+0 0 13669
+D1
+
+~
+~
+0 0 13687
+S
+#13679
+Meadow~
+  Spiky purple-black grass grows in clumps and patches beneath you. 
+Small purple flowers grow between the grass clumps, giving off a most
+unpleasant odor.  A large orb overhead gives off a dark light, making
+things darker than a normal absence of light.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13678
+D2
+
+~
+~
+0 0 13680
+D3
+
+~
+~
+0 0 13670
+D1
+
+~
+~
+0 0 13688
+S
+#13680
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A body of some sort of liquid laps at the
+meadow, eating away at the shoreline with a vicious sounding hissing
+noise.  The liquid has a most noxious odor to it, almost like standing in
+the center of a tanning vat.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13679
+D2
+
+~
+~
+0 0 13681
+D3
+
+~
+~
+0 0 13671
+D1
+
+~
+~
+0 0 13689
+S
+#13681
+Pond~
+  You are in a body of liquid that is most foul looking, something like
+blackish purple oil slicks ripple over the surface while small bubbles of
+inky black burst at the surface.  The liquid has a most noxious odor to
+it, almost like standing in the center of a tanning vat.  A large orb
+overhead emits a black light, turning things darker than even normal
+absence of light.
+~
+0 16965 6
+D0
+
+~
+~
+0 0 13680
+D2
+
+~
+~
+0 0 13682
+D3
+
+~
+~
+0 0 13672
+D1
+
+~
+~
+0 0 13690
+S
+#13682
+Pond~
+  You are in a body of liquid that is most foul looking, something like
+blackish purple oil slicks ripple over the surface while small bubbles of
+inky black burst at the surface.  The liquid has a most noxious odor to
+it, almost like standing in the center of a tanning vat.  A large orb
+overhead emits a black light, turning things darker than even normal
+absence of light.
+~
+0 16965 6
+D0
+
+~
+~
+0 0 13681
+D2
+
+~
+~
+0 0 13683
+D3
+
+~
+~
+0 0 13673
+D1
+
+~
+~
+0 0 13691
+S
+#13683
+Pond~
+  You are in a body of liquid that is most foul looking, something like
+blackish purple oil slicks ripple over the surface while small bubbles of
+inky black burst at the surface.  The liquid has a most noxious odor to
+it, almost like standing in the center of a tanning vat.  A large orb
+overhead emits a black light, turning things darker than even normal
+absence of light.
+~
+0 16965 6
+D0
+
+~
+~
+0 0 13682
+D2
+
+~
+~
+0 0 13684
+D3
+
+~
+~
+0 0 13674
+D1
+
+~
+~
+0 0 13692
+S
+#13684
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A body of some sort of liquid laps at the
+meadow, eating away at the shoreline with a vicious sounding hissing
+noise.  The liquid has a most noxious odor to it, almost like standing in
+the center of a tanning vat.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13683
+D2
+
+~
+~
+0 0 13685
+D3
+
+~
+~
+0 0 13675
+D1
+
+~
+~
+0 0 13693
+S
+#13685
+Meadow~
+  Spiky purple-black grass grows in clumps and patches beneath you. 
+Small purple flowers grow between the grass clumps, giving off a most
+unpleasant odor.  A large orb overhead gives off a dark light, making
+things darker than a normal absence of light.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13684
+D2
+
+~
+~
+0 0 13686
+D3
+
+~
+~
+0 0 13676
+D1
+
+~
+~
+0 0 13694
+S
+#13686
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  The air is
+stale and foul.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13685
+D3
+
+~
+~
+0 0 13677
+D1
+
+~
+~
+0 0 13695
+S
+#13687
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  The hedge
+prevents all movement to the north and the east.
+~
+0 16961 2
+D2
+
+~
+~
+0 0 13688
+D3
+
+~
+~
+0 0 13678
+S
+#13688
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  The air is
+stale and foul.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13687
+D2
+
+~
+~
+0 0 13689
+D3
+
+~
+~
+0 0 13679
+S
+#13689
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  Small clumps
+of purple flowers add an unpleasant odor to the mix.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13688
+D2
+
+~
+~
+0 0 13690
+D3
+
+~
+~
+0 0 13680
+S
+#13690
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A body of some sort of liquid laps at the
+meadow, eating away at the shoreline with a vicious sounding hissing
+noise.  The liquid has a most noxious odor to it, almost like standing in
+the center of a tanning vat.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13689
+D2
+
+~
+~
+0 0 13691
+D3
+
+~
+~
+0 0 13681
+S
+#13691
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A body of some sort of liquid laps at the
+meadow, eating away at the shoreline with a vicious sounding hissing
+noise.  The liquid has a most noxious odor to it, almost like standing in
+the center of a tanning vat.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13690
+D2
+
+~
+~
+0 0 13692
+D3
+
+~
+~
+0 0 13682
+S
+#13692
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A body of some sort of liquid laps at the
+meadow, eating away at the shoreline with a vicious sounding hissing
+noise.  The liquid has a most noxious odor to it, almost like standing in
+the center of a tanning vat.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13691
+D2
+
+~
+~
+0 0 13693
+D3
+
+~
+~
+0 0 13683
+S
+#13693
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  Something
+that sounds vaguely like a hunting horn can be heard in the distance.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13692
+D2
+
+~
+~
+0 0 13694
+D3
+
+~
+~
+0 0 13684
+S
+#13694
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  The air is
+stale and foul.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13693
+D2
+
+~
+~
+0 0 13695
+D3
+
+~
+~
+0 0 13685
+S
+#13695
+Meadow~
+  The grass beneath you is a most unhealthy looking purple-black, the
+color of a recent bruise.  A hedge with long, shiny thorns oozes some
+sort of noxious smelling fluid all over the unkempt grass.  A large orb
+overhead emits a black light, making things darker than even an absence
+of light normally would.
+~
+0 16961 2
+D0
+
+~
+~
+0 0 13694
+D3
+
+~
+~
+0 0 13686
+S
+#LAYOUT
+13650 1 384 100 434 150
+13651 1 100 180 150 230
+13652 1 170 180 220 230
+13653 1 243 179 293 229
+13654 1 313 179 363 229
+13655 1 384 180 434 230
+13656 1 452 182 502 232
+13657 1 518 184 568 234
+13658 1 584 186 634 236
+13659 1 652 188 702 238
+13660 1 100 268 150 318
+13661 1 171 268 221 318
+13662 1 243 267 293 317
+13663 1 314 265 364 315
+13664 1 385 267 435 317
+13665 1 452 265 502 315
+13666 1 517 264 567 314
+13667 1 583 265 633 315
+13668 1 651 265 701 315
+13669 1 102 346 152 396
+13670 1 170 347 220 397
+13671 1 243 345 293 395
+13672 1 315 346 365 396
+13673 1 384 346 434 396
+13674 1 452 345 502 395
+13675 1 517 346 567 396
+13676 1 583 346 633 396
+13677 1 652 346 702 396
+13678 1 102 426 152 476
+13679 1 168 424 218 474
+13680 1 241 425 291 475
+13681 1 312 427 362 477
+13682 1 383 428 433 478
+13683 1 452 429 502 479
+13684 1 517 430 567 480
+13685 1 582 432 632 482
+13686 1 651 429 701 479
+13687 1 101 501 151 551
+13688 1 167 500 217 550
+13689 1 239 501 289 551
+13690 1 311 503 361 553
+13691 1 383 503 433 553
+13692 1 451 504 501 554
+13693 1 516 504 566 554
+13694 1 581 506 631 556
+13695 1 648 505 698 555
+~
+#ZONE
+#13650
+Dark Menagerie~
+13699 30 2
+* AUTHOR: Stormy
+*                      This connects 'down' from 1023 light menagerie to 1023
+*                      And connects 'down' from 1023 to 1023 light menagerie
+M 0     13650     10     13651    Vorpal Bunny
+G 1     13650     5          Bunny Fang
+M 0     13660     10     13651    Lamb
+M 0     13651     20     13652    Baby vorpal bunny
+M 0     13654     5     13653    Demon Duck
+M 0     13653     10     13654    Bat Kitten
+M 0     13660     10     13654    Lamb
+M 0     13652     5     13655    Dragon Cat
+M 0     13651     20     13656    Baby vorpal bunny
+M 0     13655     10     13657    Demon Fluff
+M 0     13660     10     13657    Lamb
+M 0     13653     10     13658    Bat Kitten
+M 0     13657     4     13659    Pretty Bird
+M 0     13660     10     13659    Lamb
+M 0     13652     5     13660    Dragon Cat
+M 0     13659     5     13661    Devil Ram
+M 0     13650     10     13662    Vorpal Bunny
+M 0     13655     10     13663    Demon Fluff
+M 0     13660     10     13663    Lamb
+M 0     13651     20     13664    Baby vorpal bunny
+M 0     13654     5     13665    Demon Duck
+M 0     13651     20     13666    Baby vorpal bunny
+M 0     13653     10     13667    Bat Kitten
+M 0     13651     20     13668    Baby vorpal bunny
+M 0     13654     5     13669    Demon Duck
+M 0     13650     10     13670    Vorpal Bunny
+M 0     13652     5     13671    Dragon Cat
+M 0     13659     5     13671    Devil Ram
+M 0     13656     5     13672    Black Swan on Pond
+M 0     13656     5     13674    Black Swan on Pond
+M 0     13655     10     13675    Demon Fluff
+M 0     13651     20     13676    Baby vorpal bunny
+M 0     13653     10     13677    Bat Kitten
+M 0     13660     10     13677    Lamb
+M 0     13651     20     13678    Baby vorpal bunny
+M 0     13652     5     13679    Dragon Cat
+M 0     13651     20     13680    Baby vorpal bunny
+M 0     13659     5     13680    Devil Ram
+M 0     13656     5     13681    Black Swan on Pond
+M 0     13656     5     13682    Black Swan on Pond
+M 0     13656     5     13683    Black Swan on Pond
+M 0     13651     20     13684    Baby vorpal bunny
+M 0     13652     5     13685    Dragon Cat
+M 0     13650     10     13686    Vorpal Bunny
+M 0     13660     10     13686    Lamb
+M 0     13655     10     13687    Demon Fluff
+M 0     13651     20     13688    Baby vorpal bunny
+M 0     13653     10     13689    Bat Kitten
+M 0     13660     10     13689    Lamb
+M 0     13651     20     13690    Baby vorpal bunny
+M 0     13655     10     13691    Demon Fluff
+M 0     13659     5     13691    Devil Ram
+M 0     13651     20     13692    Baby vorpal bunny
+M 0     13658     2     13693    Black Unicorn
+M 0     13657     4     13693    Pretty Bird
+M 0     13650     10     13694    Vorpal Bunny
+M 0     13655     10     13695    Demon Fluff
+S
