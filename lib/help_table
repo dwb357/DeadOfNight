@@ -1803,6 +1803,13 @@ date and immortals name will be added to the comment text.
 with the notes command.
   Positive comments may be made under extreme cases, but please, make
 sure they're relevant.
+  An example:
+
+notes dipstick noshouted for 1 day for repeated ic usage of ooc
+
+  'notes dipstick' would then show:
+
+12/25/2002:  noshouted for 1 day for repeated ic usage of ooc - Malice
 #
 "RESTORE"
 Level:  Immortal Only!
