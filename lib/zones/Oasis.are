@@ -1175,9 +1175,9 @@ D3
 S
 #3590
 The Altar of Dragosani~
-  An immense holiness overcomes you, and then its gone.  This is
-the altar of Dragosani.  There appears to be cleric items on the
-altar. There is also a note on the altar. 
+  An immense holiness overcomes you, and then its gone.  This is the
+altar of Dragosani.  There appears to be cleric items on the altar. There
+is also a note on the altar. 
 ~
 13 193 -1 60 3591 1 0
 D1
@@ -1187,7 +1187,7 @@ door~
 D3
 ~
 door~
-1 -1 3591
+1 3553 3591
 D5
 ~
 ~
@@ -1204,15 +1204,14 @@ DISTURB ME!!!!
 S
 #3591
 Dragosani's Sanctuary~
-  Look, you have found Dragosani.  He is not very pleased that you
-have got this far into his temple.  He starts coming toward you in
-a frenzy. 
+  Look, you have found Dragosani.  He is not very pleased that you have
+got this far into his temple.  He starts coming toward you in a frenzy. 
 ~
 13 65 0
 D1
 ~
 door~
-1 -1 3590
+1 3553 3590
 S
 #3592
 Outside the Bazzar~
@@ -1806,7 +1805,7 @@ have it, go down here.
 D0
 ~
 ~
-4 0 3643
+5 3555 3643
 D3
 ~
 ~
@@ -1828,7 +1827,7 @@ D0
 D2
 ~
 ~
-0 0 3642
+5 3555 3642
 S
 #3644
 Talonus J Karpathos~
@@ -1950,6 +1949,7 @@ O 1     3554     0     3561    ; a fabulous treasure -> Storage Chamber
 M 0     3554     2     3559    ; guards of the sheik -> The Sheik's Tent
 M 0     3556     1     3562    ; Kassim -> The Sheik's Main Chamber
 M 0     3558     2     3566    ; Hassan -> Hassan Arsian's Chamber
+G 1     3553     1          Dragosani' key
 M 0     3557     1     3567    ; Korus -> The Other Son of The Sheik
 M 0     3568     1     3564    ; Merchant nomad -> The Bazzar
 M 0     3563     5     3573    ; kobolds -> Temple Entry
@@ -1960,6 +1960,7 @@ O 0     3553     1     3589    ; key -> Inner Office of Dragosani
 D 0     3578     4     2    ; The Temple of Dragosani LOCKED to the UP
 D 0     3568     5     2    ; The Actual Temple of Dragosani LOCKED to the DOWN
 D 0     3590     3     1    ; The Altar of Dragosani CLOSED to the WEST
+D 0     3591     2     1    ; The Altar of Dragosani CLOSED to the EAST
 M 0     3560     1     3591    ; Dragosani -> Dragosani's Sanctuary
 E 1     3551     0     16    ; staff of electrum
 M 0     3550     7     3593    ; goblin -> Outside the Tower
@@ -1971,11 +1972,13 @@ M 0     3564     9     3612    ; bugbear -> The Third Floor Information Booth
 M 0     3566     4     3625    ; secrant -> The Second Test
 M 0     3570     1     3628    ; prison guardsman -> Cell of Granicus
 M 0     3552     5     3629    ; elven wizard -> Mystic Magician
+G 1     3555     1          Talonus' key
 M 0     3565     1     3630    ; drow noble mage -> The Dark CAve
 M 0     3562     6     3634    ; minotaur -> The Bottom of The Dark Pit
 M 0     3572     2     3634    ; shadow daemon -> The Bottom of the Dark Pit
 D 0     3635     0     1    ; Office of Evil  CLOSED to the NORTH
 D 0     3642     0     2    ; Office of Misconception LOCKED TO NORTH
+D 0     3643     1     2    ; Office of Misconception LOCKED TO NORTH
 M 0     3561     1     3644    ; Talonus -> Talonus J Karpathos
 E 1     3550     2     16    ; talonus sword
 S
