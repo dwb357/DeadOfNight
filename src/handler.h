@@ -3,8 +3,8 @@
 *  Usage: Various routines for moving about objects/players               *
 *
 *  $Author: dwb $
-*  $Date: 1996/02/22 03:28:45 $
-*  $Revision: 1.5 $
+*  $Date: 1997/05/30 05:10:41 $
+*  $Revision: 1.6 $
 ************************************************************************* */
 
 #include "events.h"
@@ -15,8 +15,6 @@ void AddAffects(struct char_data* ch, struct obj_data* o);
 
 void affect_modify(struct char_data *ch, byte loc, long mod, long bitv, bool add);
 void affect_from_char( struct char_data *ch, short skill);
-
-
 
 void bit_affect_from_char(struct char_data* ch, long bits);
 bool affected_by_spell( struct char_data *ch, short skill );

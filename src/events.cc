@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:08 $
-*  $Revision: 1.14 $
+*  $Date: 1997/05/30 05:10:39 $
+*  $Revision: 1.15 $
  */
 
 #include "config.h"
@@ -114,7 +114,6 @@ void event_t::queue(long when, bool pulse)
 	    if((*i)->m_when > when)
 		break;
 	}
-
 	list->insert(i, this);
     }
 
@@ -156,11 +155,11 @@ void event_t::tag(const char* fmt, ...)
 
 void event_t::tag(const char* fmt, va_list args)
 {
-    char	buf[60];
-    if(m_tag)
-	FREE(m_tag);
+    char	buf[128];
 
     vsnprintf(buf, sizeof(buf), fmt, args);
+
+    if(m_tag) FREE(m_tag);
 
     m_tag = str_dup(buf);
 }
@@ -232,7 +231,9 @@ int next_pulse(int delta)
 {
     if(delta == 0)
 	printf("oops... next_pulse(0)\n");
+
     while(delta <= 0)
 	delta += PULSE_PER_MUD_HOUR;
+
     return pulse + delta;
 }
