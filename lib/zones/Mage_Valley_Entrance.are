@@ -7,8 +7,8 @@ A coyote is here, it looks at you wisely.
 The coyote seems to be surprised to see you.  It warily keeps its
 distance when you approach.
 ~
-64 0 0 A 0
-4 17 17 13 1d8+0
+64 0 0 A 2
+24 -3 -3 24d8+363 3d8+11
 -1 0 400 13
 -1 -1 1
 S
@@ -25,8 +25,8 @@ There is something slithering about in the tall grass.
 You notice the grass snake has a small lump in it's midsection.  Scratch
 one rabbit!  It doesn't look particularly hungry.
 ~
-2 0 0 A 0
-3 18 18 3d6 1d6
+2 0 0 A 2
+23 -2 -2 23d8+330 3d8+10
 -1 0 300 8
 -1 -1 1
 P
@@ -45,8 +45,8 @@ A large stallion runs freely in the tall grass.
 It is a magnificent beast.  It would make a fine steed, if you could only
 ride.
 ~
-2 0 0 A 0
-9 12 12 9d8+29 1d8+5
+2 0 0 A 2
+29 -8 -8 29d8+547 3d8+16
 -1 0 4000 14
 -1 -1 1
 S
@@ -62,8 +62,8 @@ There is a large mountain goat here.  She thinks you look like a target.
 ~
 She has big curved horns.  It's likely she's just being playful.
 ~
-34 0 0 A 0
-5 16 16 20 1d8+1
+34 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
 -1 0 500 14
 -1 -1 2
 S
@@ -79,8 +79,8 @@ The bat hangs from the roof, swaying slightly.
 ~
 It's hard to distinguish one bat from another, there are so many.
 ~
-2 0 0 A 0
-1 20 20 1d4 1d3
+2 0 0 A 2
+21 0 0 21d8+270 3d8+8
 -1 0 100 46
 -1 -1 1
 S
@@ -98,8 +98,8 @@ It's a big ugly squat beast, on four legs, with a hard exoskeleton and a
 long sticky tongue-like appendage with which it lifts its prey into its
 formidable looking jaws.  Flee if you can!
 ~
-34 0 -500 A 1
-30 8 8 13d8+86 2d8+4
+34 0 -500 A 3
+40 -19 -19 40d8+1081 4d8+22
 -1 0 20000 9
 -1 -1 1
 S
@@ -115,8 +115,8 @@ There is a spotted yellow-colored mold flourishing here.
 ~
 What did you expect?  It's spores galore!
 ~
-34 0 0 A 0
-3 18 18 3d6 1d6
+34 0 0 A 2
+23 -2 -2 23d8+330 3d8+10
 -1 0 300 16
 -1 -1 0
 S
@@ -132,8 +132,8 @@ There is bit of red mold growing near the water.
 ~
 It is a rusty reddish color.  Sort of like rusted metal.
 ~
-34 0 0 A 0
-4 17 17 13 1d8+0
+34 0 0 A 2
+24 -3 -3 24d8+363 3d8+11
 -1 0 400 16
 -1 -1 0
 S
@@ -151,8 +151,8 @@ It is difficult to make out precisely, as it blends in with the shadows,
 but from what you can see, you realize this is a fearsome creature, and
 its undead claws twitch in anticipation as it closes in on you.
 ~
-34 0 -1000 A 0
-10 11 11 10d8+41 1d8+6
+34 0 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
 -1 2000 5000 25
 -1 -1 1
 S
@@ -168,8 +168,8 @@ A blind fish swims about in the dark water, searching for food.
 ~
 It isn't very big, and it doesn't look very appetizing. 
 ~
-64 65536 0 A 0
-1 20 20 1d4 1d3
+64 65536 0 A 2
+21 0 0 21d8+270 3d8+8
 -1 0 100 11
 -1 -1 1
 S
@@ -187,8 +187,8 @@ It's hard to get a good look at it with all the mud, but you'd estimate
 it as being a good four inches in diameter.  As it turns, you get a brief
 glimpse of some sharp and nasty looking teeth.
 ~
-34 65536 0 A 0
-6 15 15 6d8+2 1d8+2
+34 65536 0 A 2
+26 -2 -2 23d8+330 3d8+10
 -1 0 1000 11
 -1 -1 1
 P
@@ -206,8 +206,8 @@ A small crayfish scuttles along the lake floor.
 ~
 It is barely visible, what with all the mud and darkness.
 ~
-2 65536 0 A 0
-2 19 19 2d5 1d4
+2 65536 0 A 2
+22 -1 -1 22d8+299 3d8+9
 -1 0 200 11
 -1 -1 1
 S
@@ -225,8 +225,8 @@ This fresh water whopper must weigh half a ton.  It is shaped like a
 cigar tube, and has the same silver coloring.  Its fins are small, but
 its teeth more than make up for its lack of maneuverability.
 ~
-34 65536 0 A 1
-13 8 8 13d8+86 2d8+4
+34 65536 0 A 3
+33 -12 -12 33d8+721 4d8+15
 -1 0 20000 11
 -1 -1 1
 S
@@ -243,8 +243,8 @@ A gangly cave troll grins at you hungrily, showing lots of bug teeth.
 He grins when you look at him.  Good thing you came along, as he was just
 starting to get hungry.
 ~
-97 0 -700 A 0
-10 11 11 10d8+41 1d8+6
+97 0 -700 A 2
+30 -9 -9 30d8+588 3d8+17
 -1 2000 5000 21
 -1 -1 1
 P
@@ -263,8 +263,8 @@ A cobra is staying cool in the shade here.
 It erects itself and flattens out its neck as you approach, warning you
 to keep a safe distance.  It looks quite deadly.
 ~
-2 0 0 A 0
-3 18 18 3d6 1d6
+2 0 0 A 2
+23 -2 -2 23d8+330 3d8+10
 -1 0 300 8
 -1 -1 1
 P
@@ -285,7 +285,7 @@ but at the rate it's generating ice and snow, it may well be a
 possibility.
 ~
 34 0 -800 A 2
-22 -1 -1 22d8+299 3d8+9
+32 -1 -1 22d8+299 3d8+9
 -1 4400 65000 26
 -1 -1 4 0 2 0
 P
