@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/04/11 04:10:30 $						  *
-*  $Revision: 1.56 $							  *
+*  $Date: 1996/04/18 23:18:47 $						  *
+*  $Revision: 1.57 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1171,7 +1171,6 @@ int IsHumanoid( struct char_data *ch)
   case RACE_HALFBREED:
   case RACE_KOBOLD:
   case RACE_GITHYANKI:
-  case RACE_TREANT:
   case RACE_HALFOGRE:
     return(TRUE);
     break;
