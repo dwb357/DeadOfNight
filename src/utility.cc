@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/10/30 20:57:46 $						  *
-*  $Revision: 1.187 $							  *
+*  $Date: 2002/10/30 22:51:16 $						  *
+*  $Revision: 1.188 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -3121,6 +3121,7 @@ void randomize_mob(char_data* mob)
        !MobHasProc(mob, ranger_guildmasters) &&
        !MobHasProc(mob, shifter_guildmasters) &&
        !MobHasProc(mob, bard_guildmasters) &&
+       !MobHasProc(mob, bounty_hunter) &&
        !MobHasProc(mob, RepairGuy) &&
        !MobHasProc(mob, WeaponGuy))
     {
