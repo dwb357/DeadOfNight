@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/10 05:36:52 $
-*  $Revision: 1.45 $
+*  $Date: 1998/01/11 20:35:01 $
+*  $Revision: 1.46 $
  ************************************************************************* */
 
 #include "config.h"
@@ -561,18 +561,13 @@ void extract_char(struct char_data *ch)
 	    ch->timers[j] = 0;
 	}
     
-    if (!IS_PC(ch))
+    if (!IS_PC(ch) || !t_desc)
     {
 	delete ch;
     }
-    else if(!t_desc)
-    {
-	delete ch;
-    }
-    else if (t_desc)
+    else
     {
 	t_desc->connected = CON_DISCONNECT;
-	t_desc->character = 0;
     }
     
     actor_died(ch);		/* if we were the currently acting */
