@@ -1901,6 +1901,8 @@ D0
 ~
 ~
 0 0 3766
+P
+pet_shops
 S
 #3803
 Pet Shop Storeroom~
@@ -2629,7 +2631,7 @@ A clear potion lies here.
 ~
 10 0 16385 0
 12 29 0 0
-1 1000 0
+1 2000 0
 L
 1
 #3701
@@ -2640,7 +2642,7 @@ A potion is here, looking like it used to be yellow.
 ~
 10 0 16385 0
 12 19 0 0
-1 1000 0
+1 600 0
 L
 1
 #3702
@@ -2650,8 +2652,8 @@ A vial with an international white and red label is here.
 ~
 ~
 10 0 16385 0
-12 16 0 0
-1 1000 0
+12 15 0 0
+1 5500 0
 L
 1
 #3703
@@ -2683,8 +2685,8 @@ A small sword is here on the ground.
 ~
 ~
 5 4 24577 99
-0 1 8 5
-10 500 0
+0 1 6 5
+10 100 0
 L
 1
 #3706
@@ -2695,7 +2697,7 @@ A dagger is here on the ground.
 ~
 5 4 24577 34
 0 1 4 11
-5 500 0
+5 80 0
 L
 1
 #3707
@@ -2706,7 +2708,7 @@ A mace is here on the ground.
 ~
 5 4 24577 0
 0 1 6 4
-8 500 0
+8 100 0
 L
 1
 #3708
@@ -2716,8 +2718,8 @@ Bright shiny bronze leggings lie here.
 ~
 ~
 9 4 33 73
-5 5 0 0
-5 500 0
+6 6 0 0
+5 100 0
 L
 1
 #3709
@@ -2727,8 +2729,8 @@ Bright shiny bronze arms lie here.
 ~
 ~
 9 4 257 73
-5 5 0 0
-5 500 0
+6 6 0 0
+5 100 0
 L
 1
 #3710
@@ -2738,8 +2740,8 @@ A bright shiny bronze helm lies here.
 ~
 ~
 9 4 17 73
-5 5 0 0
-5 500 0
+6 6 0 0
+5 100 0
 L
 1
 #3711
@@ -2749,7 +2751,7 @@ Bright shiny bronze plate lies here.
 ~
 ~
 9 4 9 73
-10 10 0 0
+8 8 0 0
 25 500 0
 L
 1
@@ -2761,7 +2763,7 @@ A scroll of recall is here on the ground.
 ~
 2 65616 1 0
 50 42 0 0
-1 100 0
+1 3200 0
 L
 1
 #3713
@@ -2772,7 +2774,7 @@ A scroll of identify is here on the ground.
 ~
 2 65616 1 0
 50 53 0 0
-1 100 0
+1 2000 0
 L
 1
 #3714
@@ -2799,13 +2801,13 @@ L
 1
 #3716
 leather leggings~
-bronze leggings~
-Bright shiny bronze leggings lie here.
+leather leggings~
+Soft, supple leather leggings lie here.
 ~
 ~
 9 16 33 65
 3 3 0 0
-3 300 0
+3 80 0
 L
 1
 #3717
@@ -2816,7 +2818,7 @@ Soft, supple leather sleeves lie here.
 ~
 9 16 257 65
 3 3 0 0
-3 300 0
+3 80 0
 L
 1
 #3718
@@ -2827,7 +2829,7 @@ A soft, supple leather jerkin lies here.
 ~
 9 16 9 65
 5 5 0 0
-18 300 0
+18 200 0
 L
 1
 #3719
@@ -2838,7 +2840,7 @@ A soft leather cap lies here.
 ~
 9 16 17 65
 3 3 0 0
-3 300 0
+3 80 0
 L
 1
 #3720
@@ -2917,7 +2919,7 @@ An 18' pike is leaning against the wall.
 use~
 5 536870916 8193 107
 0 3 8 11
-20 0 0
+20 2000 0
 #3727
 pangaea map~
 a map of Pangaea~
@@ -3124,8 +3126,8 @@ S
 0
 0
 0
-0.85
-1.15
+1.2
+0.4
 19
 0
 0
@@ -3153,8 +3155,8 @@ S
 3707
 0
 0
-0.85
-1.15
+1.2
+0.4
 5
 7
 6
@@ -3182,8 +3184,8 @@ S
 3710
 3711
 0
-0.85
-1.15
+1.2
+0.4
 9
 0
 0
@@ -3211,8 +3213,8 @@ S
 3702
 0
 0
-0.85
-1.15
+1.2
+0.4
 10
 0
 0
@@ -3240,8 +3242,8 @@ S
 3714
 3715
 0
-0.85
-1.15
+1.2
+0.4
 2
 16
 21
@@ -3269,8 +3271,8 @@ S
 3718
 3719
 0
-0.85
-1.15
+1.2
+0.4
 9
 11
 0
@@ -3298,8 +3300,8 @@ S
 3722
 3723
 0
-0.85
-1.15
+1.2
+0.4
 17
 0
 0
@@ -3327,8 +3329,8 @@ S
 0
 0
 0
-0.85
-1.35
+1.2
+0.4
 17
 0
 0
@@ -3357,7 +3359,7 @@ S
 -1
 -1
 1.2
-0.9
+0.7
 22
 0
 0
