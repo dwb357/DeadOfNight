@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/27 07:13:03 $
-*  $Revision: 1.6 $
+*  $Date: 1998/03/02 03:32:01 $
+*  $Revision: 1.7 $
 */
 
 /* string blocks */
@@ -36,6 +36,10 @@ public:
 
     // status
     int is_empty(void);
+
+protected:
+    int available(void) const { return (size - cur); }
+    void require(int need);
 
 private:
     int			size;

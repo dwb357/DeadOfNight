@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/28 01:00:17 $
-*  $Revision: 1.10 $
+*  $Date: 1998/03/02 03:32:01 $
+*  $Revision: 1.11 $
 */
 
 #include "config.h"
@@ -17,6 +17,9 @@
 #include "utility.h"
 #include "comm.h"
 
+#define	SIZE_INCR	1024
+#define PRINTF_INCR	128
+
 string_block::string_block(void)
 {
     data = 0;
@@ -27,10 +30,7 @@ string_block::string_block(void)
 string_block::~string_block(void)
 {
     if(data)
-    {
 	FREE(data);
-	data = NULL;
-    }
 }
 
 void string_block::empty(void)
@@ -47,18 +47,8 @@ void string_block::append(const char *str)
     int	len, slen;
 
     slen = strlen(str);
-    len = cur + slen + 1;
-
-    if(!size)
-    {
-	size = (len + 1023) & ~1023;
-	CREATE(data, char, size);
-    }
-    else if (len > size)
-    {
-	size = (len + 1023) & ~1023;
-	RECREATE(data, char, size);
-    }
+    
+    require(cur + slen + 1);
 
     strcpy(data + cur, str);
     cur += slen;
@@ -82,18 +72,24 @@ void string_block::send(descriptor_data* d)
 	SEND_TO_Q(data, d);
 }
 
-static	char	print_buffer[MAX_STRING_LENGTH];
-
 int string_block::printf(const char* fmt, ...)
 {
     va_list	args;
     int		len;
-    
+    int		guess = PRINTF_INCR;
+
     va_start(args, fmt);
-    len = vsnprintf(print_buffer, sizeof(print_buffer), fmt, args);
+
+    do
+    {
+	require(cur + guess);
+	len = vsnprintf(data + cur, available(), fmt, args);
+	guess += PRINTF_INCR;
+    } while(len == -1);
+
     va_end(args);
-    
-    append(print_buffer);
+
+    cur += len;
 
     return len;
 }
@@ -101,6 +97,20 @@ int string_block::printf(const char* fmt, ...)
 int string_block::is_empty(void)
 {
     return !cur;
+}
+
+void string_block::require(int need)
+{
+    if(!size)
+    {
+	size = (need + (SIZE_INCR - 1)) & ~(SIZE_INCR - 1);
+	CREATE(data, char, size);
+    }
+    else if (need > size)
+    {
+	size = (need + (SIZE_INCR - 1)) & ~(SIZE_INCR - 1);
+	RECREATE(data, char, size);
+    }
 }
 
 void string_block::truncate(const char* chars)
