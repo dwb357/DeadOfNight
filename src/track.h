@@ -5,9 +5,11 @@
  * Copr. 1994-6 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/08/23 05:21:12 $
-*  $Revision: 1.9.2.1 $
+*  $Date: 2002/08/23 05:36:35 $
+*  $Revision: 1.9.2.2 $
  */
+
+#include <vector>
 
 class track_step {
 public:
@@ -22,7 +24,7 @@ public:
     int			count;
     GAMEDATA		victim;
     int			dest;
-    track_step*		moves;
+    vector<track_step>	moves;
     int			search;
 };
 
