@@ -388,11 +388,7 @@ void extract_obj(obj_data *obj) {
         obj_from_char(obj);
     else if ((carrier=FindChar(obj->equipped_by))) {
         if (obj->eq_pos > -1) {
-            /*
-             **  set players equipment slot to 0; that will avoid the garbage items.
-             */
-            carrier->equipment[(int) obj->eq_pos] = 0;
-
+	    unequip_char(carrier, obj->eq_pos);
         } else {
             log("Extract on equipped item in slot -1 on:");
             log(GET_NAME(carrier).c_str());
