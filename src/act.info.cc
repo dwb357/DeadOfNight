@@ -3,9 +3,9 @@
  *  Usage : Informative commands.                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/04/18 05:25:43 $
-*  $Revision: 1.60 $
+*  $Author: dwb $
+*  $Date: 1996/04/18 23:18:39 $
+*  $Revision: 1.61 $
  ***************************************************************************/
 
 #include "config.h"
@@ -508,11 +508,12 @@ void show_char_to_char(struct char_data *i,
     
 	if(!PERL(i) || GET_POS(i) != i->default_pos)
 	{
-	    if (IS_PC(i)) 
+	    if (!IS_NPC(i)) 
 	    {
 		strcpy(buffer, GET_NAME(i));
 		strcat(buffer, " ");
-		strcat(buffer, GET_TITLE(i));
+		if (GET_TITLE(i)) /* strcat barfs on NULL */
+		    strcat(buffer, GET_TITLE(i));
 	    }
 	    else
 	    {
