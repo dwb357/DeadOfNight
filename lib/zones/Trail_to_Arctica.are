@@ -57,8 +57,8 @@ killer penguin~
 the killer penguin~
 The killer attack penguin is standing here.
 ~
-Penguin is a small arctic bird with a sharp beak and an evil look in its
-eye.  It also has blood stains around its beak.
+The penguin is a small arctic bird with a sharp beak and an evil look in
+its eye.  It also has blood stains around its beak.
 ~
 34 0 -200 A 0
 3 18 18 3d6 1d6
@@ -75,14 +75,14 @@ dragon silver~
 the silver dragon~
 The noble silver dragon stares at you curiously.
 ~
-The silver dragon stares at you, in dismay, as it wakes when you arrives.
-It says 'Oh, adventure's welcome to my lair...', while it moves closer
+The silver dragon stares at you, in dismay, as she wakes when you arrive. 
+It says 'Oh, adventurer, welcome to my lair...', while she moves closer
 she tells you, 'Beware there is a White dragon in this area'.
 ~
 4194307 0 1000 A 0
 10 11 11 10d8+41 1d8+6
 -1 10000 5000 24
--1 -1 1
+-1 -1 2
 P
 BreathWeapon
 S
@@ -256,7 +256,7 @@ F
 #2464
 siberian husky~
 the siberian husky~
-A siberian husky is standing here looking strong an proud.
+A siberian husky is standing here looking strong and proud.
 ~
 A big, strong, helpful, trustworthy siberian husky.
 ~
@@ -656,10 +656,10 @@ D3
 S
 #2458
 Another Ice Cave~
-  The ice in this room has slightly melted...  If you are not careful you
+  The ice in this room has slightly melted.  If you are not careful you
 might... ...  SLAM!!!!!!!  You slip, hitting your head HARD on the ice. 
 Your head hurts so bad the only thing you can think of is getting out of
-this room...  If only you could remember which way you came in. 
+this room - if only you could remember which way you came in. 
 ~
 68 8 5
 D0
@@ -681,7 +681,7 @@ D3
 S
 #2459
 Another Ice Cave~
-  This cave looks just like the last couple rooms.  Not much of interest
+  This cave looks just like the last couple rooms - not much of interest
 here unless you like sucking the ice off the walls. 
 ~
 68 8 5
@@ -705,8 +705,9 @@ S
 #2460
 The Lava Pool~
   As you climb down the hole to get here you notice that this room is
-HOT!!!  REAL HOT!!!  You figure the heat is coming from the pool of lava
-in the center of the room...  You also hope nothing lives in the pool... 
+HOT!!!  REALLY HOT!!!  You figure the heat is coming from the pool of
+lava in the center of the room.  You also hope nothing lives in the
+pool... 
 ~
 68 8 3
 D1
@@ -729,9 +730,9 @@ in...
 S
 #2461
 Stair Room~
-  As you enter this room your glad to get out of the heat of the previous
-room.  You feel a blast of heat from the hole in the floor, there is also
-a stairway to the south leading down. 
+  As you enter this room you're glad to get out of the heat of the
+previous room.  You feel a blast of heat from the hole in the floor. 
+There is also a stairway to the south leading down. 
 ~
 68 8 2
 D4
@@ -781,9 +782,9 @@ D3
 S
 #2464
 Foggy Cave~
-  This cave has somehow filled with fog...  Your not sure how it got here
-but it is.  As you feel your way around you find two exits to the east
-and west. 
+  This cave has somehow filled with fog...  You're not sure how it got
+here but it is.  As you feel your way around you find two exits to the
+east and west. 
 ~
 68 9 3
 D1
@@ -927,7 +928,7 @@ S
 #2471
 Computer Center~
   As you enter the room you see the massive computer system running the
-MUD.  You are amazed at the complicity of the computer, all the lights,
+MUD.  You are amazed at the complexity of the computer, all the lights,
 buttons, and dials.  You don't touch anything for fear of accidently
 erasing yourself from the world.  You notice portals to the north, east,
 and west. 
@@ -963,7 +964,7 @@ D5
 S
 #2473
 The Lair of the Great and Terrible Emperor Penguin~
-  This is the lair of the emperor penguin.  It does not look like he
+  This is the lair of the Emperor Penguin.  It does not look like he
 lives up to the room title though...  You think you could beat him
 easily. 
 ~
@@ -1074,8 +1075,8 @@ D2
 S
 #2480
 Silver Cave~
-  You find your self in a large silver cave the ice that make up the
-walls have a strange silver glow to them.  Even though the temperature is
+  You find your self in a large silver cave.  The ice that makes up the
+walls has a strange silver glow to it.  Even though the temperature is
 low enough to freeze water you see a large pool in the middle of the
 room.  This is the perfect place for a large animal to live near... 
 ~
@@ -1174,7 +1175,7 @@ S
 #2485
 Narrow Passage Through the Ice~
   This long ice passage seems to go on forever.  As you make your way
-down it you wonder to yourself...  "Should I be doing this??" 
+down it you wonder to yourself, "Should I be doing this??" 
 ~
 68 9 3
 D1
@@ -1223,7 +1224,7 @@ before.
 ~
 S
 #2488
-3 way Junction~
+3-way Junction~
   You are in the middle of a junction with tunnels leading off in three
 directions west, south, and east.  You also note that the walls are made
 of ice yet are not cold to the touch. 
@@ -1273,7 +1274,7 @@ S
 The Tunnel~
   You are in the middle of a large tunnel.  You decide that standing in
 the middle of the room is not the best of places to stand and quickly
-move to the side.  Although it seems odd you can see a strange silver
+move to the side.  Although it seems odd, you can see a strange silver
 light coming from the south. 
 ~
 68 9 3
@@ -1309,8 +1310,8 @@ S
 #2492
 Xenia's Cave~
   As you enter the room you see that it is the lair of a very large
-Silver Dragon.  To one side of the room is a large pile of straw
-obviously a bed.  But no one or thing is sleeping in it!!  You notice a
+silver dragon.  To one side of the room is a large pile of straw,
+obviously a bed, but no one or thing is sleeping in it!!  You notice a
 few purple dragon scales piled in one corner of the cave. 
 ~
 68 9 3
@@ -1326,7 +1327,7 @@ S
 #2493
 Tunnel Bend~
   The bend of this tunnel leads off in two directions.  North you can see
-nothing and to the West you have the same problem. 
+nothing and to the west you have the same problem. 
 ~
 68 9 3
 D0
@@ -1340,9 +1341,9 @@ D3
 S
 #2494
 Tunnel~
-  You are in the middle of a long narrow tunnel.  As you stop to rest you
-notice a small door to the west that seems to be made of glass.  You can
-see right though it in to what looks like a endless passage. 
+  You are in the middle of a long narrow tunnel.  As you stop to rest,
+you notice a small door to the west that seems to be made of glass.  You
+can see right though it into what looks like a endless passage. 
 ~
 68 8 3
 D0
@@ -1376,9 +1377,9 @@ S
 #2496
 Bend in the Snowy Passage~
   You are at a bend in the long passage.  The passage continues north and
-south.  You can see form the condition of this area that know one has
-been here in a long time.  A small pile of bones in the corner look as if
-they where laid out to look like -> A SKULL AND CROSS BONES <- 
+south.  You can see from the condition of this area that no one has been
+here in a long time.  A small pile of bones in the corner look as if they
+where laid out to look like -> A SKULL AND CROSSBONES <- 
 ~
 68 9 3
 D0
@@ -1394,7 +1395,7 @@ S
 Large Caverns~
   You emerge from the passage to find yourself in a large cavern.  There
 are passages leading off to the east, south and west.  The one to the
-south is very narrow you will have to crawl to get though. 
+south is very narrow; you will have to crawl to get though. 
 ~
 68 9 3
 D1
@@ -1437,7 +1438,7 @@ D2
 S
 #2500
 Glass Maze~
-  You are in the middle of a room made entirely of Ice.  The walls of the
+  You are in the middle of a room made entirely of ice.  The walls of the
 room are so smooth that they appear to be made of glass.  Exits appear to
 lead off in all directions. 
 ~
@@ -1470,7 +1471,7 @@ S
 #2501
 Treasure Room~
   The walls of this room are made of solid ice.  You see only one exit
-the way you can in to the west. 
+the way you came in to the west. 
 ~
 68 8 3
 D3
@@ -1901,7 +1902,7 @@ S
 #2527
 The ICEolation Chamber~
   The walls of this room are very slick as you try to hold to the sides
-you find your self losing your grip and you start to slide down... ...
+you find yourself losing your grip and you start to slide down... ...
 down down... down...  You come to rest at the bottom of a cold dark pit! 
 The walls are made of ice and you can find no way out!!  As you realize
 you are trapped you can hear a faint laugh in the distance.... 
