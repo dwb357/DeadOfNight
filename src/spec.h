@@ -6,8 +6,8 @@
 #endif
 
 /*
-*  $Author: dwb $
-*  $Date: 1996/03/26 18:46:12 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:37 $
 *  $Revision: 1.13 $
 */
 
@@ -238,7 +238,7 @@ int womb(struct room_data* targ,  struct char_data* ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* for scripts */
-int script_special(void* targ, struct char_data *ch, OccurType type,
+int script_special(game_data *targ, char_data *ch, OccurType type,
 		   int cmd, const void *arg, SpecialProc *spec);
 
     /* utilities */

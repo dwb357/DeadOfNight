@@ -5,9 +5,9 @@
  *  file: structs.h , Structures        .                  Part of DIKUMUD *
  *  Usage: Declarations of central data structures                         *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/28 03:24:53 $
-*  $Revision: 1.42 $
+*  $Author: dwb $
+*  $Date: 1996/06/02 03:04:33 $
+*  $Revision: 1.43 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -86,6 +86,12 @@ class game_data
 public:
     game_data(void) {};
     virtual ~game_data(void) {};
+
+    void *operator new(size_t size);
+    void operator delete(void *p, size_t size);
+
+    virtual void cmd_interp(char *arg) {};
+    virtual byte type(void) = 0;
 };
 
 
@@ -113,6 +119,8 @@ public:
     obj_data(void);
     obj_data(obj_data *obj);
     ~obj_data(void);
+
+    byte type(void) { return DATATYPE_OBJ; };
     
     OBJECT myIdent;		// unique identifier
     dword item_number;		/* Where in data-base               */
@@ -180,6 +188,8 @@ class room_data : public game_data
 public:
     room_data(void);
     ~room_data(void);
+
+    byte type(void) { return DATATYPE_ROOM; };
     
     dword number;               /* Rooms number                       */
     word zone;			/* Room zone (for resetting)          */
@@ -282,6 +292,8 @@ public:
     char_data(void);
     char_data(char_data *ch);
     ~char_data(void);
+
+    byte type(void) { return DATATYPE_CHAR; };
     
     CHARACTER		myIdent;
     

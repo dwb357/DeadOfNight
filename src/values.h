@@ -588,6 +588,12 @@
 #define SONG_REPEAT		8	// song repeats endlessly
 #define SONG_INSTRUMENT		16	// song requires accompaniment
 
+
+/* data type (game_data) */
+#define DATATYPE_OBJ	0
+#define DATATYPE_CHAR	1
+#define DATATYPE_ROOM	2
+
 #endif
 
 

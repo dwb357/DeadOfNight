@@ -1,6 +1,6 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/05/09 08:09:09 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:29 $
 *  $Revision: 1.10 $
 */
 
@@ -71,7 +71,6 @@ extern const char* affected_bits[];
 extern const char* immunity_names[];
 extern const char* apply_types[];
 extern const char* pc_class_types[];
-extern const char* npc_class_types[];
 extern const char* action_bits[];
 extern const char* player_bits[];
 extern const char* position_types[];

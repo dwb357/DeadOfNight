@@ -476,4 +476,3 @@ void cancel_mobile_activity(struct char_data* mobile)
 	mobile->timers[ACTIVITY_TIMER] = 0;
     }
 }
-

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/05/19 05:06:25 $
-*  $Revision: 1.19 $
+*  $Date: 1996/06/02 03:48:22 $
+*  $Revision: 1.20 $
  */
 
 #include "config.h"
@@ -271,7 +271,7 @@ void char_from_room(struct char_data *ch)
     
     if (ch->in_room == NOWHERE) 
     {
-	log("NOWHERE extracting char from room (handler.c, char_from_room)");
+	log("NOWHERE extracting char from room (char_from_room)");
 	return;
     }
   
@@ -539,7 +539,7 @@ void char_to_room(struct char_data *ch, int room)
     struct obj_data*	obj;
     char		buf[256];
     
-    if(ch->in_room)
+    if(ch->in_room != NOWHERE)
 	print_log("moving %s from %d to %d (this is bad :)",
 		  GET_NAME(ch), ch->in_room, room);
 	
