@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:16 $
+*  $Revision: 1.79 $
  ************************************************************************* */
 
 #include "system.h"
@@ -181,14 +181,10 @@ void char_data::affect_modify(byte loc, long mod,
 
 	case APPLY_MANA:
 	    max_mana += mod;
-	    if(mana > GET_MAX_MANA(this))
-		mana = GET_MAX_MANA(this);
 	    break;
 
 	case APPLY_HIT:
 	    max_hit += mod;
-	    if(hit > GET_MAX_HIT(this))
-		hit = GET_MAX_HIT(this);
 	    if(mod < 0 && add) {
 		update_pos(this);
 		if(GET_POS(this) == POSITION_DEAD) {
@@ -203,8 +199,6 @@ void char_data::affect_modify(byte loc, long mod,
 
 	case APPLY_MOVE:
 	    max_move += mod;
-	    if(move > GET_MAX_MOVE(this))
-		move = GET_MAX_MOVE(this);
 	    break;
 
 	case APPLY_AC:

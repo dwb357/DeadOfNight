@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:02:42 $
+*  $Revision: 1.91 $
  */
 
 #include "system.h"
@@ -222,10 +222,10 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         ptr = fgets(buf, sizeof(buf), mob_f);
 
         mob->max_mana = 0;
-        GET_MANA(mob) = GET_MAX_MANA(mob);
+        mob->mana = GET_MAX_MANA(mob);
 
         mob->max_move = 150;
-        GET_MOVE(mob) = GET_MAX_MOVE(mob);
+        mob->move = GET_MAX_MOVE(mob);
 
         GETN(mob->gold);
         if(mob->gold == -1) {
@@ -368,10 +368,10 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
 
 
         mob->max_mana = 0;
-        GET_MANA(mob) = GET_MAX_MANA(mob);
+        mob->mana = GET_MAX_MANA(mob);
 
         mob->max_move = 150;
-        GET_MOVE(mob) = GET_MAX_MOVE(mob);
+        mob->move = GET_MAX_MOVE(mob);
 
         ptr = fgets(buf, sizeof(buf), mob_f);
 
@@ -465,10 +465,10 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         mob->armor *= 10;
 
         GETN(mob->max_mana);
-        GET_MANA(mob) = GET_MAX_MANA(mob);
+        mob->mana = GET_MAX_MANA(mob);
 
         GETN(mob->max_move);
-        GET_MOVE(mob) = GET_MAX_MOVE(mob);
+        mob->move = GET_MAX_MOVE(mob);
 
         GETN(mob->gold);
 

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:59 $
+*  $Revision: 1.83 $
 */
 
 #include "system.h"
@@ -36,7 +36,7 @@
 void gain_condition(char_data *ch,int condition,int value);
 
 /* manapoint gain pr. game hour */
-int mana_gain(char_data *ch) {
+word mana_gain(char_data *ch) {
     int gain;
     room_data* rp;
 
@@ -106,7 +106,7 @@ int mana_gain(char_data *ch) {
 }
 
 
-int hit_gain(char_data *ch)
+word hit_gain(char_data *ch)
 /* Hitpoint gain pr. game hour */ {
     int gain;
     int sender=0;
@@ -185,7 +185,7 @@ int hit_gain(char_data *ch)
     return gain;
 }
 
-int move_gain(char_data *ch)
+word move_gain(char_data *ch)
 /* move gain pr. game hour */ {
     int gain;
     room_data* rp;
@@ -458,7 +458,7 @@ protected:
 };
 
 void update_one_regen(char_data* ch, int index,
-                      int gain, word& cur, int max) {
+                      word gain, word& cur, word max) {
     assert(gain >= 0);
 
     if(gain == 0 || cur >= max) {				// fully healed, cancel any events
@@ -476,7 +476,9 @@ void update_one_regen(char_data* ch, int index,
         regen_event*	event;
         if(gain) {
             gain=(PULSE_PER_MUD_HOUR + (gain/2)) * PULSE_PER_MUD_HOUR / gain;
-            gain = bound(PULSE_PER_MUD_HOUR, gain, PULSE_PER_MUD_HOUR*PULSE_PER_MUD_HOUR);
+            gain = bound((word) PULSE_PER_MUD_HOUR,
+			 gain,
+			 (word) (PULSE_PER_MUD_HOUR*PULSE_PER_MUD_HOUR));
         } else
             gain = PULSE_PER_MUD_HOUR;
         
@@ -500,14 +502,23 @@ void update_regens(char_data* ch, int which) {
         return;
 
     if(which & updateHP)
+    {
+	ch->hit = GET_HIT(ch);
         update_one_regen(ch, HP_TIMER,
-                         hit_gain(ch), GET_HIT(ch), GET_MAX_HIT(ch));
+                         hit_gain(ch), ch->hit, GET_MAX_HIT(ch));
+    }
 
     if(which & updateMana)
+    {
+	ch->mana = GET_MANA(ch);
         update_one_regen(ch, MANA_TIMER,
-                         mana_gain(ch), GET_MANA(ch), GET_MAX_MANA(ch));
+                         mana_gain(ch), ch->mana, GET_MAX_MANA(ch));
+    }
 
     if(which & updateMove)
+    {
+	ch->move = GET_MOVE(ch);
         update_one_regen(ch, MOVE_TIMER,
-                         move_gain(ch), GET_MOVE(ch), GET_MAX_MOVE(ch));
+                         move_gain(ch), ch->move, GET_MAX_MOVE(ch));
+    }
 }

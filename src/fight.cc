@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:03:05 $
-*  $Revision: 1.274 $
+*  $Author: smith $
+*  $Date: 2002/10/22 01:18:59 $
+*  $Revision: 1.275 $
 */
 
 #include "system.h"
@@ -1064,7 +1064,7 @@ void raw_kill(char_data *ch) {
     }
 
     // prevent removing +HP EQ from killing them again
-    GET_HIT(ch) = 1;
+    ch->hit = 1;
 
     // make the corpse and stuff it with all our belongings
     make_corpse(ch);
@@ -1080,11 +1080,11 @@ void raw_kill(char_data *ch) {
 
         // heal them up a bit (or a lot if CHAOS is set)
         if(CHAOS==1) {
-            GET_HIT(ch) = GET_MAX_HIT(ch);
-            GET_MANA(ch) = GET_MAX_MANA(ch);
-            GET_MOVE(ch) = GET_MAX_MOVE(ch);
+	    ch->hit = GET_MAX_HIT(ch);
+	    ch->mana = GET_MAX_MANA(ch);
+            ch->move = GET_MAX_MOVE(ch);
         } else
-            GET_HIT(ch) = 1;
+            ch->hit = 1;
         update_pos(ch);
         update_regens(ch, updateAll);
 
@@ -1918,7 +1918,7 @@ int LifeSavers(char_data* ch) {
     } else if(rp && IS_SET(rp->room_flags, NO_DEATH)) {
         int	location;
 
-        GET_HIT(ch) = 1;
+	ch->hit = 1;
         update_pos(ch);
 
         act("$n disappears in a searing burst of flame.",
@@ -2831,7 +2831,7 @@ void BreakLifeSaverObj(char_data *ch) {
         }
 
         /* zap 'em */
-        GET_HIT(ch) = 1;
+        ch->hit = 1;
         update_pos(ch);
 
         /* a location has been found. */

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/10/21 22:07:29 $						  *
+*  $Revision: 1.179 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -1544,9 +1544,9 @@ char_data *char_holding(obj_data *obj) {
 
 void RestoreChar(char_data *ch) {
 
-    GET_MANA(ch) = GET_MAX_MANA(ch);
-    GET_HIT(ch) = GET_MAX_HIT(ch);
-    GET_MOVE(ch) = GET_MAX_MOVE(ch);
+    ch->mana = GET_MAX_MANA(ch);
+    ch->hit = GET_MAX_HIT(ch);
+    ch->move = GET_MAX_MOVE(ch);
     update_regens(ch, updateAll);
     if (!IS_GOD(ch)) {
         if (GET_COND(ch,THIRST) != -1)

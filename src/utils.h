@@ -7,9 +7,9 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:07:32 $
+*  $Revision: 1.48 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -175,19 +175,19 @@ inline int GET_ARMOR(char_data* ch) {
     return ch->armor;
 }
 
-#define GET_HIT(ch)     ((ch)->hit)
+#define GET_MAX_HIT(ch) hit_limit(ch)
 
-#define GET_MAX_HIT(ch) (hit_limit(ch))
+#define GET_HIT(ch)     bound((word) -10, (ch)->hit, GET_MAX_HIT(ch))
 
 #define GET_FLEE(ch)	((ch)->flee ? (ch)->flee : (GET_MAX_HIT(ch) / 5))
 
-#define GET_MOVE(ch)    ((ch)->move)
+#define GET_MAX_MOVE(ch) move_limit(ch)
 
-#define GET_MAX_MOVE(ch) (move_limit(ch))
+#define GET_MOVE(ch)    bound((word) 0, (ch)->move, GET_MAX_MOVE(ch))
 
-#define GET_MANA(ch)    ((ch)->mana)
+#define GET_MAX_MANA(ch) mana_limit(ch)
 
-#define GET_MAX_MANA(ch) (mana_limit(ch))
+#define GET_MANA(ch)    bound((word) 0, (ch)->mana, GET_MAX_MANA(ch))
 
 #define GET_GOLD(ch)    ((ch)->gold)
 

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:00:40 $
+*  $Revision: 1.202 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1799,7 +1799,7 @@ void do_set(COMMAND_ARGS) {
             send_to_char("argument must be a number\n\r", ch);
         }
     } else if (is_abbrev(field, "hitpts")) {
-        GET_HIT(mob) = atoi(parmstr);
+        mob->hit = atoi(parmstr);
         update_pos(mob);
         update_regens(mob, updateHP);
     } else if (is_abbrev(field, "mhitpts")) {
@@ -3016,9 +3016,9 @@ void do_start(char_data *ch) {
     if(IS_SET(ch->clss,CLASS_PALADIN))
         GET_ALIGNMENT(ch)=700;
 
-    GET_HIT(ch) = GET_MAX_HIT(ch);
-    GET_MANA(ch) = GET_MAX_MANA(ch);
-    GET_MOVE(ch) = GET_MAX_MOVE(ch);
+    ch->hit = GET_MAX_HIT(ch);
+    ch->mana = GET_MAX_MANA(ch);
+    ch->move = GET_MAX_MOVE(ch);
 
     ch->armor = default_ac(ch);
 }
@@ -3131,9 +3131,9 @@ void do_reroll(COMMAND_ARGS) {
 void restore_one(char_data* victim, char_data* ch) {
     int	i;
 
-    GET_MANA(victim) = GET_MAX_MANA(victim);
-    GET_HIT(victim) = GET_MAX_HIT(victim);
-    GET_MOVE(victim) = GET_MAX_MOVE(victim);
+    victim->mana = GET_MAX_MANA(victim);
+    victim->hit = GET_MAX_HIT(victim);
+    victim->move = GET_MAX_MOVE(victim);
 
     update_regens(victim, updateAll);
 
@@ -3971,9 +3971,7 @@ void bolt_target(char_data* ch, char_data* victim) {
         act("$n throws a lightning bolt which you casually return.",
             FALSE, ch, NULL, victim, TO_VICT);
             
-        GET_HIT(ch) = 1;
-        GET_MANA(ch) = 1;
-        GET_MOVE(ch) = 1;
+	ch->hit = ch->mana = ch->move = 1;
     } else {
         act("You strike $N down with a lightning bolt.",
             FALSE, ch, NULL, victim, TO_CHAR);
@@ -3982,9 +3980,7 @@ void bolt_target(char_data* ch, char_data* victim) {
         act("$n strikes you down with a lighting bolt.",
             FALSE, ch, NULL, victim, TO_VICT);
 
-        GET_HIT(victim) = 1;
-        GET_MANA(victim) = 1;
-        GET_MOVE(victim) = 1;
+	ch->hit = ch->mana = ch->move = 1;
     }
 }
 

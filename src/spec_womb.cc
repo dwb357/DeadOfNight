@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:07:19 $
+*  $Revision: 1.39 $
 */
 #include "system.h"
 
@@ -94,9 +94,9 @@ int womb(room_data* targ, char_data *ch,
             ch->flags = PLR_ECHO | PLR_WIMPY | PLR_AUTOEXIT;
 
             /* heal up their hit point */
-            GET_HIT(ch) = GET_MAX_HIT(ch);
-            GET_MANA(ch) = GET_MAX_MANA(ch);
-            GET_MOVE(ch) = GET_MAX_MOVE(ch);
+            ch->hit = GET_MAX_HIT(ch);
+            ch->mana = GET_MAX_MANA(ch);
+            ch->move = GET_MAX_MOVE(ch);
             update_regens(ch, updateAll);
 
             /* show what they have yet to do (everything :) */

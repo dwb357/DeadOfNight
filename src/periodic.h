@@ -4,14 +4,14 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.10.4.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.11 $
 */
 
-int mana_gain(char_data* ch);
-int hit_gain(char_data* ch);
-int move_gain(char_data* ch);
+word mana_gain(char_data* ch);
+word hit_gain(char_data* ch);
+word move_gain(char_data* ch);
 void gain_condition(char_data* ch, int condition, int value);
 void start_eating(char_data* ch);
 

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:04:48 $
+*  $Revision: 1.80 $
 */
 
 #include "system.h"
@@ -145,9 +145,9 @@ cleanup:
         }
     }
 
-    GET_HIT(ch) = hit;
-    GET_MOVE(ch) = move;
-    GET_MANA(ch) = mana;
+    ch->hit = hit;
+    ch->move = move;
+    ch->mana = mana;
 
     if(status)
         return status;

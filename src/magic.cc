@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:22 $
+*  $Revision: 1.165 $
 ************************************************************************* */
 
 #include "system.h"
@@ -599,8 +599,7 @@ void spell_clone(SPELL_ARGS) {
         else
             success = (limit - count) * 70 / limit;
 
-        GET_HIT(ch) = 1;
-        GET_MANA(ch) = 1;
+	ch->hit = ch->mana = 1;
         update_regens(ch, updateHP | updateMana);
 
         ch->abilities.con--;
@@ -1249,7 +1248,7 @@ void spell_resurrection(SPELL_ARGS) {
             char_to_room(victim, ch->in_room);
             GET_GOLD(victim)=0;
             GET_EXP(victim)=0;
-            GET_HIT(victim)=1;
+	    ch->hit = 1;
             update_regens(victim, updateHP);
             SET_POS(victim, POSITION_STUNNED);
 
@@ -1265,7 +1264,7 @@ void spell_resurrection(SPELL_ARGS) {
 
             if(NewSkillSave(ch, victim, SPELL_RESURRECTION, -7, IMM_CHARM)) {
                 do_say(victim, "Thank you very much!", 0);
-                GET_HIT(victim) = GET_MAX_HIT(victim) / 2;
+                ch->hit = GET_MAX_HIT(victim) / 2;
                 update_regens(victim, updateHP);
                 update_pos(victim);
             } else {
@@ -1324,9 +1323,7 @@ void spell_resurrection(SPELL_ARGS) {
                 GET_GOLD(ch) -= 150000;
             }
 
-            GET_MANA(ch) = 1;
-            GET_MOVE(ch) = 1;
-            GET_HIT(ch) = 1;
+	    ch->hit = ch->mana = ch->move = 1;
             update_regens(ch, updateAll);
 
             SET_POS(ch, POSITION_STUNNED);
@@ -2349,7 +2346,7 @@ void RawSummon(char_data *victim, char_data *ch) {
         WAIT_STATE(ch, PULSE_VIOLENCE*6);
         use_hp(ch, number(1, 10) * 2);
         if (GET_HIT(ch) < 0)
-            GET_HIT(ch) = 0;
+            ch->hit = 0;
         SET_POS(ch, POSITION_STUNNED);
     }
 

@@ -7,15 +7,15 @@
 *
 * Copyright 1997 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.3.14.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.4 $
 ************************************************************************* */
 
 /* Public Procedures */
-int mana_limit(char_data* ch);
-int hit_limit(char_data* ch);
-int move_limit(char_data* ch);
+word mana_limit(char_data* ch);
+word hit_limit(char_data* ch);
+word move_limit(char_data* ch);
 
 int graf(int age, int p0, int p1, int p2, int p3, int p4, int p5, int p6);
 

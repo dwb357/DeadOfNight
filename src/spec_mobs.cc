@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:05:46 $
+*  $Revision: 1.137 $
 */
 
 #include "system.h"
@@ -493,7 +493,7 @@ int replicant(char_data* targ,  char_data *ch,
         char_to_room(mob, targ->in_room);
         act("Two undamaged opponents face you now.",
             TRUE, targ, 0, 0, TO_ROOM);
-        GET_HIT(targ) = GET_MAX_HIT(targ);
+        targ->hit = GET_MAX_HIT(targ);
         update_regens(targ, updateHP);
         SET_POS(targ, POSITION_STANDING);
         SET_POS(mob, POSITION_STANDING);

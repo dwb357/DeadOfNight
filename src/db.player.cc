@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:02:47 $
+*  $Revision: 1.139 $
  */
 
 
@@ -151,11 +151,11 @@ void reset_char(char_data *ch) {
     ClearHunt(ch);
 
     if (GET_HIT(ch) <= 0)
-        GET_HIT(ch) = 1;
+        ch->hit = 1;
     if (GET_MOVE(ch) <= 0)
-        GET_MOVE(ch) = 1;
+        ch->move = 1;
     if (GET_MANA(ch) <= 0)
-        GET_MANA(ch) = 1;
+        ch->mana = 1;
 
     /*  ch->max_mana = 0; */
     ch->max_move = 0;

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:05:18 $
+*  $Revision: 1.62 $
 */
 #include "system.h"
 
@@ -408,7 +408,7 @@ void slam_into_wall( char_data *ch, room_direction_data *exitp) {
     act(buf, FALSE, ch, 0, 0, TO_ROOM);
     use_hp(ch, number(1, 10) * 2);
     if (GET_HIT(ch) < 0)
-        GET_HIT(ch) = 0;
+	ch->hit = 0;
     SET_POS(ch, POSITION_STUNNED);
     return;
 }

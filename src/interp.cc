@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:20 $
+*  $Revision: 1.112 $
 */
 
 #include "system.h"
@@ -819,21 +819,21 @@ void enter_game(descriptor_data* d, int to_room) {
         gain = mana_gain(ch) * time_off + GET_MANA(ch);
         limit = mana_limit(ch);
         if(GET_MANA(ch) != limit) {
-            GET_MANA(ch) = min(limit, gain);
+	    ch->mana = min(limit, gain);
             gained = 1;
         }
 
         gain = hit_gain(ch) * time_off + GET_HIT(ch);
         limit = hit_limit(ch);
         if(GET_HIT(ch) != limit) {
-            GET_HIT(ch) = min(limit, gain);
+            ch->hit = min(limit, gain);
             gained = 1;
         }
 
         gain = move_gain(ch) * time_off + GET_MOVE(ch);
         limit = move_limit(ch);
         if(GET_MOVE(ch) != limit) {
-            GET_MOVE(ch) = min(limit, gain);
+            ch->move = min(limit, gain);
             gained = 1;
         }
 
@@ -861,7 +861,7 @@ void enter_game(descriptor_data* d, int to_room) {
     char_to_room(ch, to_room);
 
     if(GET_HIT(ch) < 1) {
-        GET_HIT(ch) = 1;
+        ch->hit = 1;
         update_pos(ch);
     }
 

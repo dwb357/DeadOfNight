@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:50 $
-*  $Revision: 1.13 $
+*  $Author: dwb $
+*  $Date: 2002/10/20 02:17:33 $
+*  $Revision: 1.14 $
 */
 
 #include "system.h"
@@ -47,6 +47,6 @@ void init_skills(char_data *ch, int clss) {
 void init_atts(char_data *ch, int mana, int move) {
     ch->max_mana=mana;      /* note: these values are in addition to */
     ch->max_move=move;      /* the mana and move mobs get based on   */
-    GET_MANA(ch)=GET_MAX_MANA(ch); /* level and class. */
-    GET_MOVE(ch)=GET_MAX_MOVE(ch);
+    ch->mana = GET_MAX_MANA(ch); /* level and class. */
+    ch->move = GET_MAX_MOVE(ch);
 }

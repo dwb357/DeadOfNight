@@ -3,9 +3,9 @@
 *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:50 $
+*  $Revision: 1.37 $
 */
 
 #include "system.h"
@@ -69,9 +69,9 @@ void SwitchStuff( char_data *giver, char_data *taker) {
      *   hit point, mana, movement, experience, align
      */
 
-    GET_MANA(taker)=GET_MANA(giver);
-    GET_MOVE(taker)=GET_MOVE(giver);
-    GET_HIT(taker)=GET_HIT(giver);
+    taker->mana=GET_MANA(giver);
+    taker->move=GET_MOVE(giver);
+    taker->hit=GET_HIT(giver);
 
     update_regens(taker, updateAll);
 

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:07:17 $
+*  $Revision: 1.42 $
 */
 #include "system.h"
 
@@ -429,9 +429,9 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
                 TRUE,ch,obj,NULL,TO_CHAR);
             act("As $N holds $S $p up towards the sky, an aura of power forms about $m.",TRUE,ch,targ,ch,TO_ROOM);
 
-            GET_MANA(ch)=GET_MAX_MANA(ch);
-            GET_HIT(ch)=GET_MAX_HIT(ch);
-            GET_MOVE(ch)=GET_MAX_MOVE(ch);
+            ch->mana=GET_MAX_MANA(ch);
+            ch->hit=GET_MAX_HIT(ch);
+            ch->move=GET_MAX_MOVE(ch);
             update_regens(ch, updateAll);
             add_char_to_hero_list(ch);
             break;

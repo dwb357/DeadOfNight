@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:05:12 $
+*  $Revision: 1.71 $
 */
 #include "system.h"
 
@@ -267,11 +267,11 @@ void do_melt(COMMAND_ARGS) {
     SET_BIT(mob->mob_act, ACT_SHIFTER);
     mob->flags = ch->flags;
 
-    GET_MANA(mob)=GET_MANA(ch);
+    mob->mana=GET_MANA(ch);
     mob->max_mana=ch->max_mana;
-    GET_MOVE(mob)=GET_MOVE(ch);
+    mob->move=GET_MOVE(ch);
     mob->max_move=ch->max_move;
-    GET_HIT(mob)=GET_HIT(ch);
+    mob->hit=GET_HIT(ch);
     mob->max_hit=GET_MAX_HIT(ch);
     update_regens(mob, updateAll);
 
@@ -374,11 +374,11 @@ void do_cocoon(COMMAND_ARGS) {
     SET_BIT(mob->mob_act, ACT_SHIFTER);
     mob->flags = ch->flags;
 
-    GET_MANA(mob)=GET_MANA(ch);
+    mob->mana=GET_MANA(ch);
     mob->max_mana=ch->max_mana;
-    GET_MOVE(mob)=GET_MOVE(ch);
+    mob->move=GET_MOVE(ch);
     mob->max_move=ch->max_move;
-    GET_HIT(mob)=GET_HIT(ch);
+    mob->hit=GET_HIT(ch);
     mob->max_hit=GET_MAX_HIT(ch);
     GET_RACE(mob)=GET_RACE(ch);
     update_regens(mob, updateAll);

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:19 $
-*  $Revision: 1.20.2.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:12 $
+*  $Revision: 1.21 $
  ************************************************************************* */
 
 #include "system.h"
@@ -59,8 +59,8 @@ int graf(int age, int p0, int p1, int p2, int p3, int p4, int p5, int p6) {
 
 /* The three MAX functions define a characters Effective maximum */
 /* Which is NOT the same as the ch->max_xxxx !!!          */
-int mana_limit(char_data *ch) {
-    int max;
+word mana_limit(char_data *ch) {
+    word max;
 
     max = 100;
 
@@ -92,8 +92,8 @@ int mana_limit(char_data *ch) {
 }
 
 
-int hit_limit(char_data *ch) {
-    int max;
+word hit_limit(char_data *ch) {
+    word max;
 
     if (IS_PC(ch))
         max = (ch->max_hit) +
@@ -110,8 +110,8 @@ int hit_limit(char_data *ch) {
 }
 
 
-int move_limit(char_data *ch) {
-    int max;
+word move_limit(char_data *ch) {
+    word max;
 
     if (IS_PC(ch))
         max = 100 + age(ch).year + GET_MAX_LEVEL(ch);
@@ -141,7 +141,7 @@ void use_mana(char_data* ch, int mana) {
 
         if(mana > lim)
             mana = lim;
-        GET_MANA(ch) -= mana;
+	ch->mana -= mana;
     } else if(mana < 0) {
         mana *= -1;
 
@@ -149,7 +149,8 @@ void use_mana(char_data* ch, int mana) {
 
         if(mana > lim)
             mana = lim;
-        GET_MANA(ch) += mana;
+
+	ch->mana += mana;
     }
 
     OccurToMob(ch, NULL, occurDamage, updateMana, (const char*) mana);
@@ -163,7 +164,8 @@ void use_move(char_data* ch, int move) {
 
         if(move > lim)
             move = lim;
-        GET_MOVE(ch) -= move;
+
+	ch->move -= move;
     } else if(move < 0) {
         move *= -1;
 
@@ -171,7 +173,8 @@ void use_move(char_data* ch, int move) {
 
         if(move > lim)
             move = lim;
-        GET_MOVE(ch) += move;
+	
+	ch->move += move;
     }
 
     OccurToMob(ch, NULL, occurDamage, updateMove, (const char*) move);
@@ -186,7 +189,8 @@ void use_hp(char_data* ch, int hit) {
 
         if(hit > lim)
             hit = lim;
-        GET_HIT(ch) -= hit;
+
+	ch->hit -= hit;
     } else if(hit < 0) {
         hit *= -1;
 
@@ -194,7 +198,8 @@ void use_hp(char_data* ch, int hit) {
 
         if(hit > lim)
             hit = lim;
-        GET_HIT(ch) += hit;
+
+	ch->hit += hit;
     }
 
     OccurToMob(ch, NULL, occurDamage, updateHP, (const char*) hit);
