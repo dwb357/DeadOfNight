@@ -572,7 +572,7 @@ A large bulletin board is mounted to a wall here, labeled "IMP only
 msgs".
 ~
 ~
-24 0 0 0
+24 512 0 0
 0 0 0 0
 0 0 0
 E
@@ -590,7 +590,7 @@ A large bulletin board is mounted to a wall here, labeled "PC to PC
 msgs".
 ~
 ~
-24 0 0 0
+24 512 0 0
 0 0 0 0
 0 0 0
 E
@@ -607,7 +607,7 @@ a bulletin board~
 A large Quest board is mounted on a wall here.
 ~
 ~
-24 0 0 0
+24 512 0 0
 0 0 0 0
 0 0 0
 E
@@ -624,7 +624,7 @@ a bulletin board~
 A large Wizard board is mounted on a wall here.
 ~
 ~
-24 0 0 0
+24 512 0 0
 0 0 0 0
 0 0 0
 E
@@ -641,7 +641,7 @@ a bulletin board~
 A large bulletin board stands here, labeled "Immortal-PC letters".
 ~
 ~
-24 0 0 0
+24 512 0 0
 0 0 0 0
 0 0 0
 E
