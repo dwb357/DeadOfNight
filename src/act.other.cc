@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:15 $
-*  $Revision: 1.85.2.2 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:10 $
+*  $Revision: 1.86 $
 ************************************************************************* */
 
 #include "system.h"
@@ -947,14 +947,25 @@ void do_use(COMMAND_ARGS) {
                          &tmp_target))
             return;
 
-        if (typeid(*tmp_target)==typeid(char_data)) {
-            act("$n points $p at $N.", TRUE, ch, stick, tmp_target, TO_ROOM);
-            act("You point $p at $N.",FALSE,ch, stick, tmp_target, TO_CHAR);
-            act("$n points $p at you.",TRUE, ch, stick, tmp_target, TO_VICT);
-        } else if(typeid(*tmp_target)==typeid(obj_data)) {
-            act("$n points $p at $P.", TRUE, ch, stick, tmp_target, TO_ROOM);
-            act("You point $p at $P.",FALSE,ch, stick, tmp_target, TO_CHAR);
-        }
+	if(0 != tmp_target)
+	{
+	    if (typeid(*tmp_target)==typeid(char_data)) 
+	    {
+		act("$n points $p at $N.",
+		    TRUE, ch, stick, tmp_target, TO_ROOM);
+		act("You point $p at $N.",
+		    FALSE,ch, stick, tmp_target, TO_CHAR);
+		act("$n points $p at you.",
+		    TRUE, ch, stick, tmp_target, TO_VICT);
+	    }
+	    else if(typeid(*tmp_target)==typeid(obj_data)) 
+	    {
+		act("$n points $p at $P.",
+		    TRUE, ch, stick, tmp_target, TO_ROOM);
+		act("You point $p at $P.",
+		    FALSE,ch, stick, tmp_target, TO_CHAR);
+	    }
+	}
 
         if (IS_SET(spell->targets, TAR_VIOLENT) &&
                 check_peaceful(ch, "Impolite magic is banned here.\n\r"))
