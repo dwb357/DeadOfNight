@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1995/11/21 05:15:54 $
-*  $Revision: 1.7 $
+*  $Author: dwb $
+*  $Date: 1995/12/15 03:46:57 $
+*  $Revision: 1.8 $
 */
 #include "config.h"
 
@@ -64,7 +64,7 @@ void start_craft(craft_event*	event,
  
 void do_hunt (struct char_data *ch, char *argument, int command)
 {
-  char name[MAX_INPUT_LENGTH], buf[MAX_INPUT_LENGTH];
+  char name[MAX_INPUT_LENGTH];
   int dist;
  
   if(NOTRACK)
@@ -149,9 +149,8 @@ void do_hunt (struct char_data *ch, char *argument, int command)
   }
   else
   {
-      sprintf(buf, "You see traces of your quarry to the %s\n\r",
-	      dirs[path_dir(ch->in_room, ch->hunt_info)]);
-      send_to_char(buf,ch);
+      print_ch(ch, "You see traces of your quarry to the %s\n\r",
+	       dirs[path_dir(ch->in_room, ch->hunt_info)]);
   }
 }
  
@@ -695,7 +694,7 @@ void do_bowyery(struct char_data *ch, char *argument, int command)
 void do_stun(struct char_data *ch, char *argument, int command)
 {
   struct char_data *target;
-  int x,num;
+  int x;
 
   if (!can_do(ch, SKILL_STUN, FALSE))
     return;
@@ -897,7 +896,7 @@ void do_animal_friendship(struct char_data *ch, char *argument,int command)
 
 void do_track(struct char_data *ch, char *argument, int cmd)
 {
-    char name[MAX_INPUT_LENGTH], buf[MAX_INPUT_LENGTH];
+    char name[MAX_INPUT_LENGTH];
     int dist;
     int flags;
     
@@ -997,15 +996,14 @@ void do_track(struct char_data *ch, char *argument, int cmd)
     else
     {
        if(IsHumanoid(ch->hunt_info->victim))
-	sprintf(buf, "You see a faint trail of footprints leading %s\n\r",
+	   print_ch(ch, "You see a faint trail of footprints leading %s\n\r",
 		dirs[path_dir(ch->in_room, ch->hunt_info)]);
        else if(IsOoze(ch->hunt_info->victim))
-              sprintf(buf, "You notice a faint slime trail leading %s\n\r",
+	   print_ch(ch, "You notice a faint slime trail leading %s\n\r",
                       dirs[path_dir(ch->in_room, ch->hunt_info)]);
        else
-           sprintf(buf, "You notice a faint trail leading %s\n\r",
+           print_ch(ch, "You notice a faint trail leading %s\n\r",
                    dirs[path_dir(ch->in_room, ch->hunt_info)]);
-	send_to_char(buf,ch);
     }
 
     WAIT_STATE(ch, PULSE_VIOLENCE*1);
@@ -1013,7 +1011,6 @@ void do_track(struct char_data *ch, char *argument, int cmd)
 
 int track(struct char_data *ch)
 {
-    char buf[256];
     struct char_data* vict;
     int code;
     
@@ -1047,15 +1044,14 @@ int track(struct char_data *ch)
     if(vict)
     {
 	if(IsHumanoid(vict))
-	    sprintf(buf, "##You see a faint trail of footprints to the %s\n\r",
+	    print_ch(ch, "##You see a faint trail of footprints to the %s\n\r",
 		    dirs[code]);
 	else if(IsOoze(vict))
-	    sprintf(buf, "##You see a faint slime trail to the %s\n\r",
-		    dirs[code]);
+	    print_ch(ch, "##You see a faint slime trail to the %s\n\r",
+		     dirs[code]);
 	else
-	    sprintf(buf, "##You see a faint trail to the %s\n\r",
-		    dirs[code]);
-	send_to_char(buf, ch);
+	    print_ch(ch, "##You see a faint trail to the %s\n\r",
+		     dirs[code]);
     }
 
     return code;

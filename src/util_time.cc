@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1995/05/02 19:39:48 $						  *
-*  $Revision: 1.2 $							  *
+*  $Date: 1995/12/03 17:30:46 $						  *
+*  $Revision: 1.3 $							  *
 */
 
 #include <sys/time.h>
@@ -13,6 +13,7 @@
 #include "comm.h"
 #include "util_str.h"
 #include "util_time.h"
+#include "utility.h"
 
 struct timeval timediff(struct timeval a, struct timeval b)
 {
@@ -85,15 +86,13 @@ double tr_average(struct time_record* rec)
 
 void tr_dump_char(struct char_data* ch, struct time_record* rec, int count)
 {
-    char	buf[256];
     int		i;
     
     for(i = 0 ; i < count ; ++rec, ++i)
     {
-	sprintf(buf, "%-12s%5.3f%7d%s",
+	print_ch(ch, "%-12s%5.3f%7d%s",
 		rec->name, tr_average(rec), rec->count,
 		(i % 2) ? "\n\r" : "      ");
-	send_to_char(buf, ch);
     }
     if(i % 2)
 	send_to_char("\n\r", ch);

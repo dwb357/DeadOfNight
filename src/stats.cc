@@ -1,8 +1,8 @@
 /*
 *
-*  $Author: thrytis $							  *
-*  $Date: 1995/04/29 08:09:09 $						  *
-*  $Revision: 2.30 $							  *
+*  $Author: dwb $							  *
+*  $Date: 1995/05/02 19:39:48 $						  *
+*  $Revision: 1.2 $							  *
 */
 #include "config.h"
 #include "structs.h"
@@ -12,6 +12,8 @@
 #include "stats.h"
 #include "util_str.h"
 #include "interp.h"
+#include "utility.h"
+
 #include <signal.h>
 
 #include <sys/time.h>
@@ -45,25 +47,20 @@ void do_stats(struct char_data* ch, char* args, int cmd)
 	uptime = time(0);
 	uptime -= Uptime;
     
-	sprintf(buf, "Time up:    %ld:%02ld\n\r",
+	print_ch(ch, "Time up:    %ld:%02ld\n\r",
 		uptime / 60 / 60, uptime /60 % 60);
-	send_to_char(buf, ch);
 
-	sprintf(buf, "Input:      %-8ld  %ld/second\n\r",
+	print_ch(ch, "Input:      %-8ld  %ld/second\n\r",
 		bytes_read, bytes_read / uptime);
-	send_to_char(buf, ch);
     
-	sprintf(buf, "Output:     %-8ld  %ld/second\n\r",
+	print_ch(ch, "Output:     %-8ld  %ld/second\n\r",
 		bytes_written, bytes_written / uptime);
-	send_to_char(buf, ch);
 
-	sprintf(buf, "Connected:  %d\n\r",
+	print_ch(ch, "Connected:  %d\n\r",
 		connected);
-	send_to_char(buf, ch);
 	
-	sprintf(buf, "Collector:  %s\n\r",
+	print_ch(ch, "Collector:  %s\n\r",
 		collector_running ? "running" : "stopped");
-	send_to_char(buf, ch);
     }
     else if(is_abbrev(buf, "stop"))
     {
