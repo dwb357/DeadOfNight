@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/30 18:09:58 $
-*  $Revision: 1.51.4.1 $
+*  $Date: 2000/01/14 18:49:43 $
+*  $Revision: 1.53 $
 */
 #include "config.h"
 
@@ -551,20 +551,29 @@ void do_shift(COMMAND_ARGS)
     char_data *mob, *target;
     int room = ch->in_room;
 
+    ring_log(NULL, "do_shift: %s: \"%s\"", GET_NAME(ch), argument);
+
     // save away characters immunities
     dword ch_immune = ch->immune;
 
     if (!IS_PC(ch))
+    {
+	ring_log(NULL, "do_shift: not a pc");
 	return;
+    }
 
     if (!can_do(ch, SKILL_SHIFT, FALSE))
+    {
+	ring_log(NULL, "do_shift: can't shift");
 	return;
+    }
 
     while(isspace(*argument))
 	argument++;
 
     if (!*argument) 
     {
+	ring_log(NULL, "do_shift: no argument");
 	send_to_char("What do you wish to shift into?\n\r", ch);
 	return;
     }
@@ -572,25 +581,33 @@ void do_shift(COMMAND_ARGS)
     // give up any current shape change first
     if (IS_SET(ch->mob_act, ACT_POLYSELF)) 
     {
+	ring_log(NULL, "do_shift: shifted");
 	send_to_char("You should return to your own shape first.\n\r", ch);
 	return;
     }
 
     // force 'em back visible in case they're camouflaged or chameleoned
+    ring_log(NULL, "do_shift: unhide");
     unhide(ch);
 
+    ring_log(NULL, "do_shift: find");
     generic_find(argument, FIND_CHAR_ROOM | FIND_OBJ_INV | FIND_OBJ_ROOM,
 		 ch, &target, &corpse);
 
     if (corpse) 
+    {
+	ring_log(NULL, "do_shift: corpse %s", OBJ_NAME(corpse));
 	mob = shift_corpse(ch, corpse);
+    }
     else if(!target) 
     {
+	ring_log(NULL, "do_shift: no target");
 	send_to_char("Shift into what?\n\r",ch);
 	return;
     }
     else if(!CanHurt(ch, target))
     {
+	ring_log(NULL, "do_shift: can't hurt target");
 	send_to_char("Leave the gods alone\n\r", ch);
 	return;
     }
@@ -605,10 +622,15 @@ void do_shift(COMMAND_ARGS)
     else
 	WAIT_STATE(mob, PULSE_VIOLENCE * 2);
 
+    ring_log(NULL, "do_shift: %s becoming %s", GET_NAME(ch), GET_NAME(mob));
+
     charge_mana(ch, SKILL_SHIFT, TRUE);
 
     if (ch->master)
+    {
 	stop_follower(ch, false);
+    }
+
     stop_all_followers(ch);
 
     // SwitchStuff copies immunities, so save mob's immunities away
