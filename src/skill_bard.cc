@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/05/20 07:10:13 $
-*  $Revision: 1.2 $
+*  $Date: 1996/05/22 05:01:52 $
+*  $Revision: 1.3 $
 */
 #include "config.h"
 
@@ -110,7 +110,9 @@ void boot_songs(const char* file)
 	GETN(song->tempo);
 	GETN(song->flags);
 	if(IS_SET(song->flags, SONG_INSTRUMENT))
+	{
 	    GETN(song->instrument);
+	}
 	else
 	    song->instrument = 0;
 	
@@ -389,7 +391,7 @@ void add_song_affect(struct char_data* bard, struct char_data* victim,
     // unused fields
     aff.save_bonus = 0;
     aff.duration = 0;
-    aff.mana = 0;
+    aff.mana_cost = 0;
     
     affect_to_char(victim, &aff, (event_func) song_affect_event);
 }
