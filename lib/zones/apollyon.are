@@ -41,6 +41,10 @@ D3
 ~
 ~
 0 0 10106
+D0
+~
+~
+0 0 10111
 S
 #10103
 Off the path~
@@ -182,6 +186,10 @@ D0
 ~
 ~
 0 0 10107
+D1
+~
+~
+0 0 10153
 S
 #10110
 Deep in the woods~
@@ -369,7 +377,7 @@ trees of the forest.
 D0
 ~
 ~
-0 0 10111
+0 0 10153
 D1
 ~
 ~
@@ -772,7 +780,7 @@ This creature looks absolutely ferocious.  Blood hangs from its teeth,
 onto its matted fur.  It looks to be a giant polar bear, though much more
 fierce and deadly.
 ~
-4489320 33817092 -1000 A 7
+4489256 33817092 -1000 A 7
 85 -20 -20 85d8+5112 9d8+45
 -1 0 0 13
 7 7 3 647280 2 128
@@ -790,7 +798,7 @@ A large ferocious bear is here, ready to attack!
 This large bear stands 8' tall when on all fours.  It's huge paws look to
 be forbidable, and quite lethal.  Blood drips from its huge teeth.
 ~
-295016 33817088 -1000 A 6
+294952 33817088 -1000 A 6
 75 -20 -20 75d8+3960 8d8+39
 -1 0 0 13
 7 7 3 57458 0 128
@@ -827,7 +835,7 @@ A skeletal looking giant rabbit stands here, ready to attack!
 This rabbit is absolutley huge.  Standing nearly 15' tall, it looks as
 though this would be indeed a fierce foe.
 ~
-295016 262656 -1000 A 6
+262184 262656 -1000 A 6
 65 -20 -20 65d8+2954 7d8+34
 -1 0 0 25
 7 7 3 27656 2 128
@@ -845,7 +853,7 @@ A skeletal fox is here, ready to kill!
 This fox is enormous.  He looks fierce and may well shred you to ribbons
 if he so wishes.
 ~
-295016 262656 -1000 A 6
+262184 262656 -1000 A 6
 70 -20 -20 70d8+3439 7d8+39
 -1 0 0 25
 7 7 3 25608 0 0
@@ -863,7 +871,7 @@ A skeletal wolf stands here waiting to kill.
 This wolf is huge, towering over you.  You think maybe you should leave
 it alone for your own safety.
 ~
-295016 262656 -1000 A 6
+262184 262656 -1000 A 6
 75 -20 -20 75d8+3960 8d8+39
 -1 0 0 25
 7 7 3 229408 27650 128
@@ -977,7 +985,7 @@ L
 #ZONE
 #1
 apollyon~
-10250 10 2
+10137 10 2
 D 0     10122     2     1    ; close cabin outside door (outside)
 D 0     10123     0     1    ; close cabin outside door (inside)
 D 0     10136     0     1    ; close cabin inside door (inside)
