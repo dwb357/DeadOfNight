@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/04/18 19:02:24 $
-*  $Revision: 1.226 $
+*  $Date: 2001/04/18 22:33:58 $
+*  $Revision: 1.227 $
 */
 
 #include "config.h"
@@ -2993,7 +2993,7 @@ int BrittleCheck(char_data *ch, int dam)
 
 int PreProcDam(char_data *ch, int type, int dam)
 {
-    unsigned	Our_Bit;
+    unsigned	Our_Bit = 0;
 
     /*
        long, intricate list, with the various bits and the various spells and
@@ -3095,7 +3095,13 @@ int PreProcDam(char_data *ch, int type, int dam)
 
     case SONG_BRAIN_DAMAGE:
     case SONG_WABBIT:
+    case SKILL_HOLY_WARCRY:
 	Our_Bit = IMM_SONIC;
+	break;
+
+    case SPELL_EARTHQUAKE:
+    case SPELL_VINE:
+    case SPELL_GEYSER:
 	break;
 
     default:
@@ -3105,15 +3111,23 @@ int PreProcDam(char_data *ch, int type, int dam)
   
     // if immune, they take little or no damage
     if(IsImmune(ch, Our_Bit))
-	dam = IMMUNE_DAMAGE(dam);
+	return IMMUNE_DAMAGE(dam);
   
-    // if resist to physical damage type, they take half-damage
-    if(IsResist(ch, Our_Bit) && IsPhysicalDamage(type))
-	return dam / 2;
+    // Physical damage
+    if(IsPhysicalDamage(type))
+    {
+	// double damage if susceptible
+	if(IsSusc(ch, Our_Bit))
+	    dam *= 2;
+
+	// half damage if resistant
+	if(IsResist(ch, Our_Bit))
+	    dam /= 2;
+    }
 
     // otherwise they get a save for half damage
-    if(saves_spell(ch, SAVING_SPELL, Our_Bit))
-	return dam / 2;
+    else if(saves_spell(ch, SAVING_SPELL, Our_Bit))
+	dam /= 2;
 
     return dam;
 }
