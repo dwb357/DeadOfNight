@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.63 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.64 $
 */
 #include "config.h"
 
@@ -1230,8 +1230,13 @@ class SPELL_CLASS(home) : public SongInfo
     virtual void spell(byte level, char_data *ch,
 		       int type, char_data *victim,
 		       obj_data *tar_obj) {
-	int		room = GET_HOME(ch);
-	room_data*	rp = real_roomp(room);
+
+	int room;
+	room_data*	rp;
+	if(!(room = GET_HOME(ch)) || !real_roomp(room))
+	    room = ROOM_RECALL;
+
+	rp = real_roomp(room);
 
 	if(!rp)
 	{
