@@ -462,7 +462,7 @@ A huge boulder is here generating a force field.
 #6421
 adamantite horseshoes~
 a pair of adamantite horseshoes~
-A pair of odd looking horseshoes lay side by side.
+A pair of odd-looking horseshoes lay side by side.
 ~
 ~
 9 322 65 1073741889
@@ -556,7 +556,7 @@ D3
 S
 #6433
 Near Some Trees~
-  You are next to some tall skinny trees with odd looking fruit hanging
+  You are next to some tall skinny trees with odd-looking fruit hanging
 from their branches.  You see a peculiar looking trail to your north, and
 a glowing light from that direction as well. 
 ~
@@ -572,7 +572,7 @@ D1
 S
 #6434
 Strange Path~
-  You are walking between odd looking trees, you see the beach off to
+  You are walking between odd-looking trees, you see the beach off to
 your south.  A weird glow is coming directly north of you and you hear a
 strange humming sound. 
 ~
@@ -710,7 +710,7 @@ S
 #6440
 A Swirling Chaotic Plane~
   The wind howls around you like a pack of wolves; dirt blows in your
-eyes making it hard to see.  You wonder to yourself, 'where is this
+eyes making it hard to see.  You wonder to yourself, 'Where is this
 place?'  No legends can you recall of such a world. 
 ~
 49 512 2
@@ -816,7 +816,7 @@ S
 Midair~
   You are flying above a great chasm of total darkness.  All is well
 until your leg is suddenly grabbed and you are pulled into the depths of
-the chasm below, making yourself dinner for whatever great beast has
+the chasm below, making you dinner for whatever great beast has
 pulled you down. 
 ~
 49 516 8
@@ -916,7 +916,7 @@ D3
 S
 #6450
 The Lair of Arachnos~
-  You are on a swirling chaotic plane and you get a sense of deja-vu - as
+  You are on a swirling chaotic plane and you get a sense of deja vu - as
 if you have been here before.  You think to yourself 'Nahh... it couldn't
 be!?'. 
 ~
@@ -932,7 +932,7 @@ D5
 S
 #6451
 A Swirling Chaotic Plane~
-  A chaotic plane of madness!  You get a strange sense of deja-vu, like
+  A chaotic plane of madness!  You get a strange sense of deja vu, like
 you are in some sort of bad dream!  The wind blows you hard and keeps you
 constantly off balance. 
 ~
@@ -1150,7 +1150,7 @@ S
 #6462
 Southern Edge of Acid Hill~
   You are at the southern most point of Acid Hill, this place smells of
-sulphur and the air makes you want to cough.  To the south you can make
+sulfur and the air makes you want to cough.  To the south you can make
 out the outline of what looks like a castle. 
 ~
 49 512 2
@@ -1249,7 +1249,7 @@ D3
 S
 #6468
 The Grove~
-  You are in a part of the grove that inclines slightly to the north  It
+  You are in a part of the grove that inclines slightly to the north.  It
 is very peaceful here... not too cold, not to hot, everything seems
 perfect.  Maybe things seem a little too perfect perhaps? 
 ~
@@ -1520,7 +1520,7 @@ D3
 S
 #6483
 Northwest Corner of the Grove~
-  You are the north western part of this lush grove.  A cool breeze blows
+  You are the northwestern part of this lush grove.  A cool breeze blows
 by you.  This looks like a good place to relax and maybe set up camp for
 the night... but who knows what dangers may lie when the sun goes down. 
 ~
@@ -1535,7 +1535,7 @@ Mustering Ground~
   This is an area where the centaurs compete for fillies and to prove
 their strength to the chief, who selects the strongest warriors to be a
 part of his army.  He calls on the forces of good to help him with his
-plightn but this small grove is the only thing left of the old rule. 
+plight but this small grove is the only thing left of the old rule. 
 ~
 49 512 2
 D1
@@ -1586,10 +1586,9 @@ D2
 S
 #6487
 The Grove~
-  You are standing in a lush field of grass that the centaurs
-call home.  To the north you see the mustering grounds where fierce
-competition is going on, for the chief is always looking for
-new additions to his army. 
+  You are standing in a lush field of grass that the centaurs call home. 
+To the north you see the mustering grounds where fierce competition is
+going on, for the chief is always looking for new additions to his army. 
 ~
 49 512 2
 D0
@@ -1603,10 +1602,10 @@ D1
 S
 #6488
 A Swirling Chaotic Plane~
-  You are a stranger to this land but keep getting a deep sense of
-deja-vu.  The winds howl and blow in your face, making it very
-disorienting.  You wonder how you got here and what strange forces must
-be behind all this madness?! 
+  You are a stranger to this land but keep getting a deep sense of deja
+vu.  The winds howl and blow in your face, making it very disorienting. 
+You wonder how you got here and what strange forces must be behind all
+this madness?! 
 ~
 49 512 2
 D0
@@ -1661,7 +1660,7 @@ S
 A Swirling Chaotic Plane~
   You are a stranger in an even stranger land.  You try to make out
 your coordinates but as you look skyward you notice two suns halfway
-obscured by black smoky clouds.  You get a strange sense of deja-vu as
+obscured by black smoky clouds.  You get a strange sense of deja vu as
 if you have been here before but you know in your heart you have not. 
 ~
 49 512 0

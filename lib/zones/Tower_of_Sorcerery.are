@@ -463,7 +463,7 @@ F
 #4974
 mage young~
 a young mage~
-A young mage is here learning hand to hand combat.
+A young mage is here learning hand-to-hand combat.
 ~
 He's quite young still, but becoming quite proficient.
 ~
@@ -601,7 +601,7 @@ assistant scribe~
 the scribe's assistant~
 The scribe's assistant is here folding parchments.
 ~
-The scribes hands are full of paper cuts, but he keeps on working.
+The scribe's hands are full of paper cuts, but he keeps on working.
 ~
 131 8 100 A 1
 15 6 6 15d8+123 2d8+6
@@ -618,7 +618,7 @@ F
 #4982
 master enchanter mage~
 the enchanter~
-The enchanter is here, casting a spell upon a well made sword.
+The enchanter is here, casting a spell upon a well-made sword.
 ~
 With a quick incantation, the sword glows blue for a brief moment.
 ~
@@ -637,7 +637,7 @@ F
 #4983
 sword dancing~
 a dancing sword~
-A well crafted sword lies on the work table here.
+A well-crafted sword lies on the worktable here.
 ~
 It looks quite sharp.
 ~
@@ -731,9 +731,9 @@ F
 #4988
 master binder~
 the master spell binder~
-The master spell binder is here, re-charging a blackened wand.
+The master spellbinder is here, re-charging a blackened wand.
 ~
-The master spell binder snarls at you and attacks.
+The master spellbinder snarls at you and attacks.
 ~
 35 0 -500 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -898,7 +898,7 @@ The necromancer is here, raising undead servants.
 ~
 Attired all in black, the necromancer is tall and gangly but still quite
 an imposing figure.  A dark cowl shrouds most of his face, but two
-blazing embers which must serve as eyes can be seen through the shadow. 
+blazing embers that must serve as eyes can be seen through the shadow. 
 The necromancer shrieks some obscenities and orders his minions to
 attack.
 ~
@@ -1038,7 +1038,7 @@ A black robed apprentice jumps from the shadows and attacks.
 ~
 She bears a wicked looking scar down the side of her face.  Though once
 she must have been beautiful, now the scar combined with what seems to be
-a permanent scowl make her looks quite fearsome.
+a permanent scowl makes her looks quite fearsome.
 ~
 35 8 -750 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -1131,7 +1131,7 @@ master white~
 the master of goodness~
 The master of goodness is here frowning at your intrusion.
 ~
-He looks like a self righteous bastard.
+He looks like a self-righteous bastard.
 ~
 3 136 1000 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -1631,7 +1631,7 @@ A
 #4979
 green scale shirt~
 a tight fitting green dragon scale shirt~
-Some green dragon scales which have been sewn together are here.
+Some green dragon scales, which have been sewn together, are here.
 ~
 ~
 9 64 9 0
@@ -2238,7 +2238,7 @@ D4
 S
 #4973
 A Dark Passage~
-  You are at the end of a dark passage which ends in a stout wooden door. 
+  You are at the end of a dark passage that ends in a stout wooden door. 
 Other then through the door, the only apparent exit is back the way you
 came. 
 ~
@@ -2342,7 +2342,7 @@ S
 #4980
 The Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by. 
+faint magical glow that provides enough light to see by. 
 ~
 9 8 0
 D0
@@ -2387,7 +2387,7 @@ D3
 S
 #4982
 A Store Room~
-  You are in a small store room.  Assorted junk is piled on shelves or
+  You are in a small storeroom.  Assorted junk is piled on shelves or
 leaning against walls.  The only apparent exit it back south. 
 ~
 9 9 0
@@ -2400,7 +2400,7 @@ S
 A Broom Closet~
   You are in a dark broom closet.  Many straw brooms and other cleaning
 instruments have been left here, apparently unused (perhaps the maid
-quit?).  The only exit leads back north to the hallway. 
+quit?)  The only exit leads back north to the hallway. 
 ~
 9 9 0
 D0
@@ -2411,7 +2411,7 @@ S
 #4984
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by. 
+faint magical glow that provides enough light to see by. 
 ~
 9 8 0
 D0
@@ -2475,7 +2475,7 @@ S
 #4988
 A Hallway~
   You are in a long hallway leading from the south.  The walls emit a
-faint magical glow which provides enough light to see by.  Stairs lead up
+faint magical glow that provides enough light to see by.  Stairs lead up
 to the next level and the hallway leads back south. 
 ~
 9 8 0
@@ -2494,7 +2494,7 @@ D4
 S
 #4989
 The Burnt Room~
-  You are in what looks to have once been a guest beroom.  The walls are
+  You are in what looks to have once been a guest bedroom.  The walls are
 blackened and burnt by what you could only imagine to be magical fire. 
 There is no sign of the previous occupant, undoubtedly he left in a
 hurry.  The only exit leads back west to the hallway. 
@@ -2508,7 +2508,7 @@ S
 #4990
 A Hallway~
   You are in a long hallway leading west from here.  The walls emit a
-faint magical glow which provides enough light to see by.  Some faint
+faint magical glow that provides enough light to see by.  Some faint
 light can be seen in the cul-de-sac to the east.  The hallway continues
 west and stairs lead down to the level below. 
 ~
@@ -2567,7 +2567,7 @@ S
 #4993
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.  There is a
+faint magical glow that provides enough light to see by.  There is a
 door to the north, and the hallway continues west or back east. 
 ~
 9 8 0
@@ -2603,7 +2603,7 @@ S
 #4995
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.  Flashes of
+faint magical glow that provides enough light to see by.  Flashes of
 light can be seen under the doorway to the north. 
 ~
 9 8 0
@@ -2653,7 +2653,7 @@ S
 #4998
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.  There is a
+faint magical glow that provides enough light to see by.  There is a
 closed metal door to the west. 
 ~
 9 8 0
@@ -2686,7 +2686,7 @@ S
 #5000
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by. 
+faint magical glow that provides enough light to see by. 
 ~
 9 8 0
 D0
@@ -2705,7 +2705,7 @@ S
 #5001
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by. 
+faint magical glow that provides enough light to see by. 
 ~
 9 8 0
 D0
@@ -2724,7 +2724,7 @@ S
 #5002
 An Empty Classroom~
   You are in an empty classroom.  Some strange sigils are written on a
-blackboard which is floating in the air.  Other than a few desks, it is
+blackboard that is floating in the air.  Other than a few desks, it is
 bare of furnishings.  The only apparent exit leads east to the hallway. 
 ~
 9 8 0
@@ -2764,7 +2764,7 @@ S
 #5005
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.  A sturdy iron
+faint magical glow that provides enough light to see by.  A sturdy iron
 door can be seen to the south. 
 ~
 9 8 0
@@ -2784,7 +2784,7 @@ S
 #5006
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.  There is a
+faint magical glow that provides enough light to see by.  There is a
 large oaken door to the south. 
 ~
 9 8 0
@@ -2803,7 +2803,7 @@ D3
 S
 #5007
 The Amphitheater~
-  You are in a small ampitheater.  Rows of comfortable looking chairs
+  You are in a small amphitheater.  Rows of comfortable looking chairs
 circle a large podium.  The echoes of your footsteps seem very loud here. 
 The only apparent exit leads north to the hallway. 
 ~
@@ -2875,7 +2875,7 @@ S
 #5012
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.  A doorway can
+faint magical glow that provides enough light to see by.  A doorway can
 be seen to the east. 
 ~
 9 8 0
@@ -2895,7 +2895,7 @@ S
 #5013
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.  A wooden door
+faint magical glow that provides enough light to see by.  A wooden door
 can been seen to the east. 
 ~
 9 8 0
@@ -2975,7 +2975,7 @@ S
 #5018
 Below the Stairs~
   You are at the end of a long hallway.  The walls emit a faint magical
-glow which provides enough light to see by.  A lesser guardian is here
+glow that provides enough light to see by.  A lesser guardian is here
 keeping silent watch on the entrance to the levels above.  Stairs lead up
 and the hallway continues back south. 
 ~
@@ -2994,7 +2994,7 @@ Atop the Stairway~
   You are atop a stairway.  The halls here look quite a bit less used
 than those below.  Obviously access to these magic filled corridors is
 limited to those of the upper echelon of mages.  The walls here emit a
-faint blue magical aura which provides some light.  The hallway leads
+faint blue magical aura that provides some light.  The hallway leads
 west from here and the stairs go down. 
 ~
 9 8 0
@@ -3047,7 +3047,7 @@ S
 #5022
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by. 
+faint magical glow that provides enough light to see by. 
 ~
 9 8 0
 D1
@@ -3075,7 +3075,7 @@ S
 #5024
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.  A half closed
+faint magical glow that provides enough light to see by.  A half closed
 door can be seen to the north. 
 ~
 9 8 0
@@ -3095,7 +3095,7 @@ D3
 S
 #5025
 A Store Room~
-  You are in a small dark store room.  A few common items are stacked
+  You are in a small dark storeroom.  A few common items are stacked
 upon the shelves here, but very little looks interesting. 
 ~
 9 9 0
@@ -3107,7 +3107,7 @@ S
 #5026
 A Bend in the Hallway~
   You are at a bend in the long hallway.  The walls emit a faint magical
-glow which provides enough light to see by.  The hallway continues south
+glow that provides enough light to see by.  The hallway continues south
 and east from here. 
 ~
 9 8 0
@@ -3123,7 +3123,7 @@ S
 #5027
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.  An iron bound
+faint magical glow that provides enough light to see by.  An iron bound
 door can be seen to the west. 
 ~
 9 8 0
@@ -3143,7 +3143,7 @@ S
 #5028
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.  The sharp
+faint magical glow that provides enough light to see by.  The sharp
 sound of metal on metal can be heard to the west. 
 ~
 9 8 0
@@ -3162,7 +3162,7 @@ door iron~
 S
 #5029
 A Store Room~
-  You are in a large store room.  Bins of ores, minerals and other rare
+  You are in a large storeroom.  Bins of ores, minerals and other rare
 materials are here along with many neatly stacked piles of precious
 metals.  A large cabinet with sigils of warding is bolted to one wall.  
 The ring of metal on metal can be heard to the south. 
@@ -3180,7 +3180,7 @@ S
 #5030
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by. 
+faint magical glow that provides enough light to see by. 
 ~
 9 8 0
 D0
@@ -3223,7 +3223,7 @@ The Master Enchanter's Chamber~
   You have entered the master enchanter's chamber.  Upon all the walls
 are racks of finely crafted weapons.  A huge chest with a glowing lock is
 set to one side.  Several unfinished looking blades rest atop a small
-work table. 
+worktable. 
 ~
 9 8 0
 D0
@@ -3234,7 +3234,7 @@ S
 #5033
 A Bend in the Hallway~
   You are at a bend in a long hallway.  The walls emit a faint magical
-glow which provides enough light to see by.  The hallway continues north
+glow that provides enough light to see by.  The hallway continues north
 and east. 
 ~
 9 8 0
@@ -3250,7 +3250,7 @@ S
 #5034
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.  A steel door
+faint magical glow that provides enough light to see by.  A steel door
 can be seen to the south. 
 ~
 9 8 0
@@ -3270,7 +3270,7 @@ S
 #5035
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by. 
+faint magical glow that provides enough light to see by. 
 ~
 9 8 0
 D1
@@ -3302,7 +3302,7 @@ S
 #5037
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.  You can see a
+faint magical glow that provides enough light to see by.  You can see a
 steel door to the south. 
 ~
 9 8 0
@@ -3335,7 +3335,7 @@ S
 #5039
 A Bend in the Hallway~
   You are at a bend in a long hallway.  The walls emit a faint magical
-glow which provides enough light to see by.  The hallway continues north
+glow that provides enough light to see by.  The hallway continues north
 and west. 
 ~
 9 8 0
@@ -3350,7 +3350,7 @@ D3
 S
 #5040
 The Pentagram Chamber~
-  You are in a large room with a five pointed star etched into the floor. 
+  You are in a large room with a five-pointed star etched into the floor. 
 A crackling energy field can be seen to the south - it looks quite
 dangerous. 
 ~
@@ -3368,7 +3368,7 @@ S
 #5041
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.  A bronze door
+faint magical glow that provides enough light to see by.  A bronze door
 can be seen to the east. 
 ~
 9 8 0
@@ -3425,7 +3425,7 @@ S
 #5043
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.  A bronze door
+faint magical glow that provides enough light to see by.  A bronze door
 can be seen to the east. 
 ~
 9 8 0
@@ -3472,7 +3472,7 @@ S
 #5046
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.
+faint magical glow that provides enough light to see by.
 ~
 9 8 0
 D0
@@ -3499,7 +3499,7 @@ S
 #5048
 The End of the Hallway~
   You are at the end of a long north-south hallway.  The walls emit a
-faint magical glow which provides enough light to see by.  Stairs here
+faint magical glow that provides enough light to see by.  Stairs here
 lead up, and the hallway continues south. 
 ~
 9 8 0
@@ -3515,7 +3515,7 @@ S
 #5049
 Atop the Stairway~
   You are atop the stairway to the upper levels of the high tower.  The
-walls emit a faint magical glow which provides enough light to see by.  A
+walls emit a faint magical glow that provides enough light to see by.  A
 hallway leads west from here, and the stairs lead down. 
 ~
 9 8 0
@@ -3531,7 +3531,7 @@ S
 #5050
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.  A silver door
+faint magical glow that provides enough light to see by.  A silver door
 can be seen to the north. 
 ~
 9 8 0
@@ -3550,7 +3550,7 @@ D3
 S
 #5051
 A Store Room~
-  You are in a large store room.  Raw materials are neatly bundled and
+  You are in a large storeroom.  Raw materials are neatly bundled and
 piled here and there.  Freshly cut staves, rods and wands of different
 sizes are here.  You can see a silver door to the west. 
 ~
@@ -3600,7 +3600,7 @@ S
 #5054
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by. 
+faint magical glow that provides enough light to see by. 
 ~
 9 8 0
 D1
@@ -3615,7 +3615,7 @@ S
 #5055
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.  A silver door
+faint magical glow that provides enough light to see by.  A silver door
 can be seen to the north. 
 ~
 9 8 0
@@ -3635,7 +3635,7 @@ S
 #5056
 A Bend in the Hallway~
   You are at a bend in the long hallway.  The walls emit a faint magical
-glow which provides enough light to see by.  The hallway continues east
+glow that provides enough light to see by.  The hallway continues east
 and south. 
 ~
 9 8 0
@@ -3651,7 +3651,7 @@ S
 #5057
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by. 
+faint magical glow that provides enough light to see by. 
 ~
 9 8 0
 D0
@@ -3666,7 +3666,7 @@ S
 #5058
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.  A rusty old
+faint magical glow that provides enough light to see by.  A rusty old
 door can be seen to the west. 
 ~
 9 8 0
@@ -3709,7 +3709,7 @@ trapdoor~
 S
 #5060
 A Store Room~
-  You are in a small store room.  Large chunks of clay, stone, wood and
+  You are in a small storeroom.  Large chunks of clay, stone, wood and
 many other raw materials are here. 
 ~
 9 8 0
@@ -3747,7 +3747,7 @@ S
 #5063
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by. 
+faint magical glow that provides enough light to see by. 
 ~
 9 8 0
 D0
@@ -3762,7 +3762,7 @@ S
 #5064
 A Bend in the Hallway~
   You are at a bend in the long hallway.  The walls emit a faint magical
-glow which provides enough light to see by.  The hallway continues north
+glow that provides enough light to see by.  The hallway continues north
 and east from here. 
 ~
 9 8 0
@@ -3778,7 +3778,7 @@ S
 #5065
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by. 
+faint magical glow that provides enough light to see by. 
 ~
 9 8 0
 D1
@@ -3793,7 +3793,7 @@ S
 #5066
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.  An emerald
+faint magical glow that provides enough light to see by.  An emerald
 door can be seen to the south. 
 ~
 9 8 0
@@ -3843,7 +3843,7 @@ S
 #5069
 A Hallway~
   You are in a long hallway leading east and west.  The walls emit a
-faint magical glow which provides enough light to see by.  A glass door
+faint magical glow that provides enough light to see by.  A glass door
 can be seen to the south. 
 ~
 9 8 0
@@ -3863,7 +3863,7 @@ S
 #5070
 The Meditation Chamber~
   You are in a meditation chamber.  It is very silent here, in fact you
-can not even hear your own footsteps.  You feel very peaceful. 
+Cannot even hear your own footsteps.  You feel very peaceful. 
 ~
 9 524 0
 D0
@@ -3874,7 +3874,7 @@ S
 #5071
 A Bend in the Hallway~
   You are at a bend in the long hallway.  The walls emit a faint magical
-glow which provides enough light to see by.  The hallway continues north
+glow that provides enough light to see by.  The hallway continues north
 and west from here. 
 ~
 9 8 0
@@ -3890,7 +3890,7 @@ S
 #5072
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by.  A blackened
+faint magical glow that provides enough light to see by.  A blackened
 door can be seen to the east. 
 ~
 9 8 0
@@ -3959,7 +3959,7 @@ S
 #5076
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by. 
+faint magical glow that provides enough light to see by. 
 ~
 9 8 0
 D0
@@ -3974,7 +3974,7 @@ S
 #5077
 A Hallway~
   You are in a long hallway leading north and south.  The walls emit a
-faint magical glow which provides enough light to see by. 
+faint magical glow that provides enough light to see by. 
 ~
 9 8 0
 D0
@@ -3989,7 +3989,7 @@ S
 #5078
 The End of the Hallway~
   You are at the end of a long hallway.  The walls here glow with a faint
-magical energy which provides plenty of light.  Stairs lead up, and the
+magical energy that provides plenty of light.  Stairs lead up, and the
 hallway continues south. 
 ~
 9 8 0
@@ -4024,7 +4024,7 @@ A Corridor~
   You are in a long corridor.  Obsidian walls engraved with ancient runes
 of power stretch out before you.  Magical energies seem to crackle with
 power all around and whisper in tongues long forgotten, almost as if the
-corridor itself were alive. 
+corridor itself was alive. 
 ~
 9 8 0
 D1
@@ -4173,10 +4173,10 @@ S
 #5088
 In the Library~
   You are in the great library of magic.  A strong musty smell permeates
-the entire area.  Upon shelves which float just out of reach are hundreds
-of books, tomes and scrolls of every possible shape, size and color.  The
-elusive books seem to wink in and out of existence before your untrained
-eyes.  It is very quiet here. 
+the entire area.  Upon shelves, which float just out of reach, are
+hundreds of books, tomes and scrolls of every possible shape, size and
+color.  The elusive books seem to wink in and out of existence before
+your untrained eyes.  It is very quiet here. 
 ~
 9 8 0
 D0
@@ -4199,10 +4199,10 @@ S
 #5089
 In the Library~
   You are in the great library of magic.  A strong musty smell permeates
-the entire area.  Upon shelves which float just out of reach are hundreds
-of books, tomes and scrolls of every possible shape, size and color.  The
-elusive books seem to wink in and out of existence before your untrained
-eyes.  It is very quiet here. 
+the entire area.  Upon shelves, which float just out of reach, are
+hundreds of books, tomes and scrolls of every possible shape, size and
+color.  The elusive books seem to wink in and out of existence before
+your untrained eyes.  It is very quiet here. 
 ~
 9 8 0
 D0
@@ -4225,10 +4225,10 @@ S
 #5090
 In the Library~
   You are in the great library of magic.  A strong musty smell permeates
-the entire area.  Upon shelves which float just out of reach are hundreds
-of books, tomes and scrolls of every possible shape, size and color.  The
-elusive books seem to wink in and out of existence before your untrained
-eyes.  It is very quiet here. 
+the entire area.  Upon shelves, which float just out of reach, are
+hundreds of books, tomes and scrolls of every possible shape, size and
+color.  The elusive books seem to wink in and out of existence before
+your untrained eyes.  It is very quiet here. 
 ~
 9 8 0
 D0
@@ -4251,10 +4251,10 @@ S
 #5091
 In the Library~
   You are in the great library of magic.  A strong musty smell permeates
-the entire area.  Upon shelves which float just out of reach are hundreds
-of books, tomes and scrolls of every possible shape, size and color.  The
-elusive books seem to wink in and out of existence before your untrained
-eyes.  It is very quiet here. 
+the entire area.  Upon shelves, which float just out of reach, are
+hundreds of books, tomes and scrolls of every possible shape, size and
+color.  The elusive books seem to wink in and out of existence before
+your untrained eyes.  It is very quiet here. 
 ~
 9 8 0
 D0
@@ -4277,10 +4277,10 @@ S
 #5092
 In the Library~
   You are in the great library of magic.  A strong musty smell permeates
-the entire area.  Upon shelves which float just out of reach are hundreds
-of books, tomes and scrolls of every possible shape, size and color.  The
-elusive books seem to wink in and out of existence before your untrained
-eyes.  It is very quiet here. 
+the entire area.  Upon shelves, which float just out of reach, are
+hundreds of books, tomes and scrolls of every possible shape, size and
+color.  The elusive books seem to wink in and out of existence before
+your untrained eyes.  It is very quiet here. 
 ~
 9 8 0
 D0
@@ -4303,7 +4303,7 @@ S
 #5093
 In the Library~
   You are in the great library of magic.  A strong musty smell permeates
-the entire area.  Upon shelves which float just out of reach are hundreds
+the entire area.  Upon shelves, which float just out of reach, are hundreds
 of books, tomes and scrolls of every possible shape, size and color.  The
 elusive books seem to wink in and out of existence before your untrained
 eyes.  It is very quiet here. 
@@ -4339,7 +4339,7 @@ S
 The Reading Room~
   You are in a small room completely devoid of furnishings.  The only
 thing here is an enormous tome lying face open on the floor.  The great
-book looks both heavy and ancient.  Its jewel encrusted bindings are as
+book looks both heavy and ancient.  Its jewel-encrusted bindings are as
 well worn as the bark of a tree.  Spidery writings seem to crawl across
 the pages, totally incomprehensible to your mortal eye.  Something seems
 to be wedged between the pages. 
@@ -4528,7 +4528,7 @@ The Study~
   You are in a large study.  Shelves filled with many books or arcane
 knowledge are on every wall.  A large oaken desk is in the center, with
 many parchments and scrolls on it.  The most notable thing in the room is
-a small set of scales which float at about eye level.  In perfect
+a small set of scales that float at about eye level.  In perfect
 balance, the scales are no doubt a sign of the master's neutrality. 
 ~
 9 8 0
@@ -4989,7 +4989,7 @@ D4
 S
 #5134
 Challenge!!!~
-  The walls seems to encase you in a tomb of rock.  It is very tight in
+  The walls seem to encase you in a tomb of rock.  It is very tight in
 here.  Wait, was that a movement?  You can see a glowing light below. 
 ~
 9 589 1

@@ -515,7 +515,7 @@ A battle axe rests here.
 #4359
 breast plate~
 a breast plate~
-A breast plate is lying on the ground.
+A breastplate is lying on the ground.
 ~
 ~
 9 0 9 73
@@ -560,7 +560,7 @@ A scale mail jacket is lying on the ground.
 #4364
 bronze breast plate~
 a bronze breast plate~
-A bronze breast plate is lying on the ground.
+A bronze breastplate is lying on the ground.
 ~
 ~
 9 0 9 73
@@ -1346,7 +1346,7 @@ A large trophy case is here.
 #4443
 key bone~
 a small bone~
-A very small bone rests here, almost unnoticably.
+A very small bone rests here, almost unnoticeably.
 ~
 ~
 18 32 16385 0
@@ -1460,7 +1460,7 @@ feet across.  The stones that form it are still in very good shape here,
 as the elements have not been able to abuse them as they have where the
 road is exposed to the open sky.  There's a break in the monotony of the
 tunnel walls here, as there is a large hole in the east wall that was
-apparently a way-station for weary travelers many an age ago.  The road
+apparently a way station for weary travelers many an age ago.  The road
 continues to the north and south; it is flat and smooth, shooting
 straight through the mountain's heart. 
 ~
@@ -1521,7 +1521,7 @@ S
 #4357
 Ambush!~
   Well, you've found an explanation for the broken bones.  A party of
-well armed troglodytes have used this as an ambush, apparently, waiting
+well-armed troglodytes have used this as an ambush, apparently, waiting
 patiently for adventurers to arrive down the road.  They seem to have
 come from a small hole in the west wall you hadn't noticed before, as it
 was partially hidden by one of the large rocks that has fallen from the
@@ -1797,7 +1797,7 @@ S
 Many Tunnels~
   This is a twisty underground tunnel with many exits and entrances.  The
 ground is more or less even, but the passage walls are so similar in kind
-that it is impossible to differentiate onepassage from another by them. 
+that it is impossible to differentiate one passage from another by them. 
 There are exits leading in all four compass directions.  The tunnel floor
 has been worn smooth by the passage of many feet. 
 ~
@@ -2398,7 +2398,7 @@ D3
 S
 #4393
 Caves of the Troglodytes~
-  This cave appears to the the nursery.  Normally, the troglodyte young
+  This cave appears to the nursery.  Normally, the troglodyte young
 and their guardians are here, playing games and learning new skills.  The
 cave is entirely unlit normally, and some of the little trogs have never
 seen bright light before.  Again, it strikes you that you might be
@@ -2631,7 +2631,7 @@ slither between the peaks at their bases.  As a result, to the south
 there is an impressive drop to the valley floor far below.  Fortunately,
 the path is wide enough to afford easy travel without worrying about
 slipping to one's death below.  The grade is quite steep going up to the
-east, though to the west the trail leaves the mountainside on it's way
+east, though to the west the trail leaves the mountainside on its way
 down to warmer places.  An icy wind blows from the southeast, chilling
 you to the bone. 
 ~
@@ -2677,7 +2677,7 @@ is snowing lightly here, and the fresh snow on the ground makes travel
 difficult, as each step is a labor in which you submerge your feet into
 the knee deep snow and extract them again to plod on.  Adding to the
 unpleasantness is a wind that you are really starting to resent, blowing
-down from the the south.  Visibility is restricted here by the cloud
+down from the south.  Visibility is restricted here by the cloud
 cover, so it is impossible to tell how much further the trail rises
 before it breaks through the worst part of mountains.  You can go up to
 the south, or down to the north. 
@@ -2808,7 +2808,7 @@ a bit greener, probably the result of runoff from an extensive mountain
 range that has become visible to the southeast.  From here, you can see
 the whitecaps standing starkly against the clear sky.  The trail to the
 south looks like it's headed that way, as the trail has a pronounced rise
-in that direction.  You can also go west to the dry river bed. 
+in that direction.  You can also go west to the dry riverbed. 
 ~
 63 512 4
 D2
@@ -2829,7 +2829,7 @@ parallel to you on the east is abated.  In that direction, through a
 split in the cliff walls, you can see a path winding its way through a
 dry hilly valley.  To the west, the trail rises up a series of
 switchbacks up the face of the cliff, probably emerging somewhere in the
-great eastern desert above.  The river bed also continues to the north,
+great eastern desert above.  The riverbed also continues to the north,
 and slightly east.  It is very hot here. 
 ~
 63 512 2
@@ -2895,7 +2895,7 @@ D3
 S
 #4415
 Rest Stop Stables~
-  Apparently not only could travelers rest here at the waystation, but
+  Apparently not only could travelers rest here at the way station, but
 their steeds could as well.  This medium sized room was clearly cut from
 the rock, as the sharpness of the corners and smoothness of the rock
 rules out the possibility of any natural cause for its formation.  Little

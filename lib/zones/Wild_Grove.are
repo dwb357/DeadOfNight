@@ -311,9 +311,9 @@ D0
 S
 #3033
 Nearing the Cliff~
-  Towering above you is a huge rocky cliff, with small trees growing out
-of the side.  A path runs north and south from here, seeming to go into
-the rock wall to the south. 
+  Towering above you is a huge rocky cliff, with small trees growing
+out of the side.  A path runs north and south from here, seeming to
+go into the rock wall to the south. 
 ~
 38 0 3
 D0
@@ -355,9 +355,9 @@ D3
 S
 #3035
 Narrow Path~
-  You are on a narrow path in the grove.  Like most of the others, it
-seems to meander about a bit.  Bright eyes study you from behind bushes
-and glance down at you from above. 
+  You are on a narrow path in the grove.  Like most of the others,
+it seems to meander about a bit.  Bright eyes study you from behind
+bushes and glance down at you from above. 
 ~
 38 0 3
 D1
@@ -420,7 +420,7 @@ S
 Under a Really Big Tree~
   You are in the middle of the glade.  The animals all around regard you
 calmly, they know who belongs here and who doesn't.  Beside you is a
-gigantic tree, with at hole in the side... it looks like you could fit
+gigantic tree, with at hole in the side...  it looks like you could fit
 into it. 
 ~
 38 0 3
@@ -479,7 +479,7 @@ D3
 S
 #3042
 On a Meandering Path~
-  The path you are on has taken a turn, and you may now go south or east.
+  The path you are on has taken a turn, and you may now go south or east. 
 A great cliff rises up to the west. 
 ~
 38 0 3
@@ -600,7 +600,7 @@ D3
 S
 #3049
 A Meandering Path in the Grove~
-  You have come to a three way intersection in the grove.  To the east,
+  You have come to a three-way intersection in the grove.  To the east,
 the path disappears into the brush, to the west it runs to the base of a
 great cliff, and to the south, it passes under a mammoth tree. 
 ~
@@ -669,7 +669,7 @@ Outside the Cave~
   Here, next to the cliff, you see a large opening in its gray granite
 face.  From inside comes a truly unpleasant sound, reminding you of...
 ... 
-... well, it would be best if we did not dwell on those things. 
+...well, it would be best if we did not dwell on those things. 
 ~
 38 0 3
 D0
@@ -683,8 +683,8 @@ D3
 S
 #3054
 Inside the Cave~
-  You are in a dark cave, the noise you heard before is louder here and
-seems to come from the west. 
+  You are in a dark cave, the noise you heard before is louder here
+and seems to come from the west. 
 ~
 38 9 0
 D1
@@ -884,8 +884,8 @@ S
 #3068
 Captured by the Grove!~
   As you awaken, you realize that you are not where you were!  The grove
-has taken your will away... there is no way out.  You will now have a
-long time to think peaceful thoughts... something like FOREVER! 
+has taken your will away...  there is no way out.  You will now have a
+long time to think peaceful thoughts...  something like FOREVER! 
 ~
 38 4 0
 S
