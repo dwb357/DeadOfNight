@@ -5,9 +5,9 @@
 *  file: db.h , Database module.                          Part of DIKUMUD *
 *  Usage: Loading/Saving chars booting world.                             *
 *
-*  $Author: fl $
-*  $Date: 1996/02/28 20:09:11 $
-*  $Revision: 1.10 $
+*  $Author: dwb $
+*  $Date: 1996/03/09 05:55:12 $
+*  $Revision: 1.11 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -115,7 +115,8 @@ int read_player(struct char_data* ch, FILE* fp, int parts);
 struct reset_com
 {
 	char command;   /* current command                      */ 
-	bool if_flag;   /* if TRUE: exe only if preceding exe'd */
+	char if_flag;   // relative index of command back to cond on
+	bool succ;	// TRUE if this command succeeded
 	int arg1;       /*                                      */
 	int arg2;       /* Arguments to the command             */
 	int arg3;       /*                                      */
