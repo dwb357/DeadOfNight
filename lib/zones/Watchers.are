@@ -1,0 +1,53 @@
+#ROOMS
+#30725
+The Foyer~
+You have entered into a grand foyer with a vaulted,
+high ceiling that disappears into the darkness above.
+The floor beneath your feet is a smooth, dark stone
+covered by a thin sheet of fine mist that does not
+stir much as you walk upon it. The entire room seems
+to whisper of ancient secrets as if to suggest that
+this place has been here since the beginning of time.
+Although you're sure that no one else is here, you
+can't shake the eerie feeling that you are being
+watched...
+~
+0 584 0
+D5
+~
+~
+0 0 30726
+S
+#30726
+Inland Sea Road~
+  As you trudge down the Inland Sea Road, the Great Inland Sea lies to
+the south and forested hills lie to the north.  A watchtower stands here,
+a rope dangling to the ground.
+~
+0 0 2
+D1
+~
+~
+0 0 31002
+D2
+~
+~
+0 0 31004
+D4
+A small rope hangs from the bottom of a watchtower, dangling to the
+ground.
+~
+rope~
+11 0 30725
+S
+#MOBILES
+#OBJECTS
+#ZONE
+#1
+Watchers~
+30749 10 2
+* watchers
+D 0 30726 4 1		; close entrance outside
+D 0 30725 5 1		; close entrance inside
+* All Done, All Through
+S
