@@ -1,7 +1,9 @@
-DEAD OF NIGHT NEWS                              Updated:  15 Feb 1999
+DEAD OF NIGHT NEWS                              Updated:  17 Feb 1999
 
 			    ** Changes **
 +  Remember, balance changes are constant.  Be careful out there.
++  Fixed a bug where empath caused wild alignment swings.  No we won't
+   change your alignment.
 +  Forge won't take all your ore any more, just what it's supposed to.
 +  Due to abuse, consecrate has been modified and desecrate is now
    available to characters of ALL classes.
