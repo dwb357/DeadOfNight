@@ -82,3 +82,9 @@ create CGuild
 	master	"Bannor"
 	entry 	15
 end
+create CGuild
+	number	15
+	name	"Doomguard"
+	master	"Kithkanan"
+	entry	15
+end
