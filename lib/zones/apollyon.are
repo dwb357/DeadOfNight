@@ -874,7 +874,7 @@ A large splinter of bone is here, embedded in the ground.
 ~
 5 33554512 24577 0
 0 7 6 11
-13 200000 200000
+13 300000 200000
 A
 40 4
 A
@@ -904,7 +904,7 @@ A peaked hat lies on the ground.
 ~
 9 33554499 17 924
 12 12 0 0
-5 0 0
+5 500503 500503
 A
 25 -15
 A
@@ -921,7 +921,7 @@ A large sliver of bone is here, embedded in the ground.
 ~
 5 33554512 8193 0
 0 8 8 11
-18 280000 280000
+18 480000 480000
 A
 40 5
 A
