@@ -4,9 +4,9 @@
 /* ************************************************************************
  * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/20 21:46:35 $
-*  $Revision: 1.64 $
+*  $Author: sedmonds $
+*  $Date: 2002/12/10 22:38:22 $
+*  $Revision: 1.65 $
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -587,7 +587,7 @@
 #define CON_GREETING	9
 
 /* god commands */
-#define GCMD_CMDSET 	((uqword) 1 << 1)
+#define GCMD_CMDSET 	((uqword) 1 << 1) //gcmd_1="1"
 #define GCMD_BASIC 	((uqword) 1 << 2)
 #define GCMD_BASIC2	((uqword) 1 << 3)
 #define GCMD_ADVANCE 	((uqword) 1 << 4)
@@ -616,8 +616,8 @@
 #define GCMD_SNOOP 	((uqword) 1 << 27)
 #define GCMD_STRING 	((uqword) 1 << 28)
 #define GCMD_SWITCH 	((uqword) 1 << 29)
-#define GCMD_SYSTEM 	((uqword) 1 << 30)
-#define GCMD_TRANSFER 	((uqword) 1 << 31)
+#define GCMD_SYSTEM 	((uqword) 1 << 30) //gcmd_1="1073741824"
+#define GCMD_TRANSFER 	((uqword) 1 << 31) //gcmd_2="1"
 #define GCMD_VIEWFILE 	((uqword) 1 << 32)
 #define GCMD_WIZLOCK 	((uqword) 1 << 33)
 #define GCMD_ZRESET 	((uqword) 1 << 34)

@@ -16,7 +16,8 @@
 	seealso*
 )>
 <!ATTLIST	helpentry
-	godcmd		CDATA	"0"
+	gcmd_1	CDATA	"0"
+	gcmd_2	CDATA	"0"
         mintrust	CDATA	"0"
 >
 

@@ -64,7 +64,7 @@ public:
     void setDuration( const sstring_t& );
     void addRace(const sstring_t& );
 
-    void setGcmd( int );
+    void setGcmd( uqword );
     uqword getGcmd();
 
     void setMinTrust( int );
@@ -109,7 +109,7 @@ private:
     sstring_t duration;
     sstring_t damage;
     int entryMinTrust;
-    int gcmd;
+    uqword gcmd;
 };
 
 class helpMatch {

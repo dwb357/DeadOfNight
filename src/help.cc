@@ -99,7 +99,7 @@ void help_data::setType(const sstring_t& typ)
     type = typ;
 }
 
-void help_data::setGcmd( int i )
+void help_data::setGcmd( uqword i )
 {
     gcmd = i;
 }
@@ -182,7 +182,8 @@ void do_helptopics(COMMAND_ARGS) {
     help_data* helpentry = hm->getHelpData();
     if (helpentry->minTrust() > GET_TRUST(ch))
       continue;
-    if( (helpentry->getGcmd() != 0) && !IS_SET(ch->god_cmds, helpentry->getGcmd() ) )
+    if( (helpentry->getGcmd() != (uqword)0) &&
+        !IS_SET(ch->god_cmds, helpentry->getGcmd() ) )
       continue;
     trusted.push_back(hm);
   }
@@ -236,7 +237,8 @@ void do_help(COMMAND_ARGS) {
     help_data* helpentry = hm->getHelpData();
     if (helpentry->minTrust() > GET_TRUST(ch))
       continue;
-    if( (helpentry->getGcmd() != 0) &&  !IS_SET(ch->god_cmds, helpentry->getGcmd() ) )
+    if( (helpentry->getGcmd() != (uqword)0) &&
+        !IS_SET(ch->god_cmds, helpentry->getGcmd() ) )
       continue;
     bool trustedmatch = false;
     for (unsigned int tms = 0; !trustedmatch && tms < trusted.size(); tms++)
@@ -526,10 +528,14 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
  * what it is, and add it to help_entry
  * We also want to get gcmd attribute value, if it applies.. just for fun!
  */
-
-  uqword gcmdval = 0;
-  if( !(setFromAttribute(gcmdval, (DOMElement*) helpEntryNode, "gcmd") ) )
-    gcmdval = 0;
+  uqword gcmd_1val, gcmd_2val;
+  uqword gcmdval;
+  if(!(setFromAttribute(gcmd_1val,(DOMElement*)helpEntryNode,"gcmd_1")))
+    gcmd_1val = (uqword)0;
+  if(!(setFromAttribute(gcmd_2val,(DOMElement*)helpEntryNode,"gcmd_2")))
+    gcmd_2val = (uqword)0;
+  gcmd_2val = gcmd_2val<<31;
+  gcmdval = gcmd_1val | gcmd_2val;
   help_entry->setGcmd(gcmdval);
 
   int mtrust = 0;

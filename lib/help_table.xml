@@ -466,9 +466,10 @@ Examples:
 <seealso>RLOAD</seealso>
 <seealso>INSTAZONE</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="4">
 <keyword>AUTHORIZE</keyword>
 <keyword>AUTH</keyword>
+<type>Wiz Command - Group Basic</type>
 <syntax>auth Newbie yes         (lets Newbie in game)</syntax>
 <syntax>auth Newbie no          (denies them from the game)</syntax>
 <syntax>auth Newbie message     (message to Newbie)</syntax>
@@ -1105,7 +1106,7 @@ first 200 items.
 </helpdesc>
 <seealso>REIMB</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="268435456">
 <keyword>STRING</keyword>
 <syntax>string &lt;type> &lt;name> &lt;field> [&lt;string> | &lt;keyword>]</syntax>
 <helpdesc>
@@ -1446,8 +1447,9 @@ until the curse has been lifted.
   These commands are a way to make the world a little cleaner.
 </helpdesc>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="8">
 <keyword>STAT</keyword>
+<type>Wiz Command - Group Basic2</type>
 <syntax>stat &lt;obj|pc|mob> | room</syntax>
 <helpdesc>
   Use this command if you are interested in a person/object and want to
@@ -1603,8 +1605,9 @@ errors please notify your nearest God ASAP!
 <seealso>PAGE</seealso>
 <seealso>WRITE</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="4">
 <keyword>WIZHELP</keyword>
+<type>Wiz Command - Group Basic</type>
 <syntax>wizh</syntax>
 <helpdesc>
   A listing of the commands for immortals (should be unavailable for
@@ -2046,8 +2049,9 @@ under.
 game.
 </helpdesc>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="4">
 <keyword>WHERE</keyword>
+<type>Wiz Command - Group Basic</type>
 <syntax>where [&lt;item|mob|player>]</syntax>
 <syntax>where &lt;vnum></syntax>
 <syntax>where &lt;unique id></syntax>
@@ -2064,8 +2068,9 @@ Examples:
 is in the game.
 </helpdesc>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="4">
 <keyword>USERS</keyword>
+<type>Wiz Command - Group Basic</type>
 <syntax>users [&lt;name>]</syntax>
 <helpdesc>
   Tells you who is logged on to the game, and where they are playing
@@ -2337,7 +2342,7 @@ files available on the Dead of Night.
 <seealso>TYPO</seealso>
 <seealso>PAGE</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="16">
 <keyword>ADVANCE</keyword>
 <syntax>advance &lt;player> &lt;class> &lt;level to advance to></syntax>
 <helpdesc>
@@ -2354,8 +2359,9 @@ status.  A player with their noshout status set will be unable to use
 any channels.
 </helpdesc>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="4">
 <keyword>NOTES</keyword>
+<type>Wiz Command - Group Basic</type>
 <syntax>notes &lt;player></syntax>
 <syntax>notes &lt;player> &lt;text to add></syntax>
 <helpdesc>
@@ -2377,7 +2383,7 @@ notes dipstick noshouted for 1 day for repeated ic usage of ooc
 12/25/2002:  noshouted for 1 day for repeated ic usage of ooc - Malice
 </helpdesc>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="2097152">
 <keyword>RESTORE</keyword>
 <syntax>restore &lt;player|room|all></syntax>
 <helpdesc>
@@ -2483,7 +2489,7 @@ result in the maximum value being chosen.
 <seealso>SET</seealso>
 <seealso>SET WIMPY</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="512">
 <keyword>EDIT</keyword>
 <syntax>see below</syntax>
 <helpdesc>
@@ -2664,8 +2670,9 @@ ASSIST is better because you will eliminate one aggressor much faster.
 <seealso>KILL</seealso>
 <seealso>RULES</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="8">
 <keyword>ECHO</keyword>
+<type>Wiz Command - Group Basic2</type>
 <syntax>echo &lt;message></syntax>
 <helpdesc>
   This command sends the text of its argument to everyone in the same
@@ -2675,9 +2682,10 @@ the echo variable set.
 </helpdesc>
 <seealso>SECHO</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="8">
 <keyword>SECHO</keyword>
 <syntax>secho [&lt;flags>] &lt;target> &lt;message></syntax>
+<type>Wiz Command - Group Basic2</type>
 <helpdesc>
   This command sends the message to a collection of players.  The 
 targets will depend on the flags and target parameter.  Valid targets 
@@ -2694,7 +2702,7 @@ not considered.
 </helpdesc>
 <seealso>ECHO.</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="2048">
 <keyword>FORCE</keyword>
 <syntax>force &lt;target> &lt;action></syntax>
 <helpdesc>
@@ -2703,7 +2711,7 @@ to do something.  This command is usually employed on problem players
 that will not comply to Immortal request.
 </helpdesc>
 </helpentry>
-<helpentry>
+<helpentry gcmd_2="1">
 <keyword>TRANSFER</keyword>
 <syntax>trans &lt;target></syntax>
 <helpdesc>
@@ -2737,8 +2745,9 @@ to pay for the item.
 with prices.
 </helpdesc>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="4">
 <keyword>GOTO</keyword>
+<type>Wiz Command - Group Basic</type>
 <syntax>go &lt;rnum|player|mobile|object></syntax>
 <helpdesc>
   This wizard command allows you to move about without walking.  You
@@ -4113,7 +4122,7 @@ area also several other pawn shops scattered throughout the Realms.
 <seealso>VALUE</seealso>
 <seealso>BANK</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="64">
 <keyword>CSOCKET</keyword>
 <syntax>csocket &lt;number of player></syntax>
 <helpdesc>
@@ -4129,7 +4138,7 @@ number is the player's socket.  To cut the players link type csocket
 <seealso>PURGE</seealso>
 <seealso>FORCE</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_2="8">
 <keyword>ZRESET</keyword>
 <syntax>zreset &lt;zone number></syntax>
 <helpdesc>
@@ -4139,7 +4148,7 @@ number obviously is the number of that particular zone.  Running this
 command with -1 will reset all zones.
 </helpdesc>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="1024">
 <keyword>EXP</keyword>
 <syntax>exp &lt;player|amount|auth> &lt;amt of exp></syntax>
 <helpdesc>
@@ -4151,7 +4160,7 @@ given in a single go by using auth as name instead of the name.
         The real max. can be seen with exp &lt;amount> &lt;something>.
 </helpdesc>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="8388608">
 <keyword>RSAVE</keyword>
 <syntax>rsave &lt;beginning room number of block> &lt;end room number of block></syntax>
 <helpdesc>
@@ -4168,7 +4177,7 @@ from an IMP before just editing rooms!
 <seealso>ROOMSECTOR</seealso>
 <seealso>INSTAZONE</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="8388608">
 <keyword>RLOAD</keyword>
 <syntax>rload &lt;beginning room number of block> &lt;end room number of block></syntax>
 <helpdesc>
@@ -4187,7 +4196,7 @@ crash/reboots and must rload them to access them.
 <seealso>ROOMFLAGS</seealso>
 <seealso>INSTAZONE</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="16384">
 <keyword>INSTAZONE</keyword>
 <syntax>instazone &lt;begin room number> &lt;end room number></syntax>
 <helpdesc>
@@ -4238,7 +4247,7 @@ exit.  Be warned that a failed attempt will temporarily stun the player.
 </helpdesc>
 <seealso>STRENGTH</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="4096">
 <keyword>FREEZE</keyword>
 <syntax>freeze &lt;player></syntax>
 <helpdesc>
@@ -4361,8 +4370,9 @@ There are 2 solutions:
      gods can keep an eye out for suicide characters.
 </helpdesc>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="8">
 <keyword>SHOW</keyword>
+<type>Wiz Command - Group Basic2</type>
 <syntax>show zones</syntax>
 <syntax>show mob|obj|rooms &lt;zone number></syntax>
 <syntax>show mob|obj &lt;keyword></syntax>
@@ -6778,7 +6788,7 @@ appear to be in several places at once, confusing any attackers.
         the psionist. 
 </helpdesc>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="32768">
 <keyword>JUDGE</keyword>
 <syntax> </syntax>
 <syntax>judge &lt;who> [killer|nokiller|loser|noloser|thief|nothief|innocent]</syntax>
@@ -7014,7 +7024,7 @@ you will have 0 exp after you die.
 <seealso>GAIN</seealso>
 <seealso>RESURRECTION</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="1024">
 <keyword>PURGES</keyword>
 <helpdesc>
   In order to keep the player database from filling up with inactive
@@ -7512,7 +7522,7 @@ combat round.
 </helpdesc>
 <seealso>HASTE</seealso>
 </helpentry>
-<helpentry>
+<helpentry gcmd_2="4">
 <keyword>SITEBAN</keyword>
 <syntax>siteban list</syntax>
 <syntax>siteban remove &lt;site></syntax>
@@ -7549,7 +7559,7 @@ existing characters (trust 0).
 
 </helpdesc>
 </helpentry>
-<helpentry>
+<helpentry gcmd_1="16777216">
 <keyword>@set</keyword>
 <syntax>@set &lt;field> &lt;char> &lt;value></syntax>
 <helpdesc>
@@ -7764,7 +7774,7 @@ on the ground.  This command will list the keywords of all objects and
 mobiles in the room with you.
 </helpdesc>
 </helpentry>
-<helpentry>
+<helpentry gcmd_2="4">
 <keyword>BLACKLIST</keyword>
 <syntax>blacklist</syntax>
 <syntax>blacklist &lt;name> [&lt;days>]</syntax>
