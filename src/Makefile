@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/08/14 23:13:39 $
-#  $Revision: 1.62 $
+#  $Date: 1998/08/24 03:27:05 $
+#  $Revision: 1.63 $
 #
 
 #
@@ -278,7 +278,7 @@ system.h :  $(SYS_HEADER)
 	ln -s $(SYS_HEADER) system.h
 
 spell_glue.inc: MakeSpellGlue spell_list
-	./MakeSpellGlue spell_list >> spell_glue.inc
+	./MakeSpellGlue spell_list > spell_glue.inc
 
 spell_glue.o: spell_glue.cc spell_glue.inc
 
