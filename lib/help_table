@@ -2504,7 +2504,7 @@ See also: RESCUE
 "BLESSING"
 Class:  paladin
 Level:  30
-Mana :  level
+Mana :  1 per level but no more than 50
 Syntax: bless <target>
 
   The holy nature of the Paladin is truly apparent in this skill. The
@@ -2520,7 +2520,7 @@ See also: ALIGNMENT
 "LAY HANDS" 
 Class:  paladin
 Level:  40
-Mana:   35
+Mana:   1 per level
 Syntax: lay <target>
 
   The Goodness and Holiness of the Paladin is evident in this
