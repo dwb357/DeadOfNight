@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/04 12:57:31 $
-*  $Revision: 1.103 $
+*  $Date: 2002/11/04 22:56:29 $
+*  $Revision: 1.104 $
  */
 
 #include "system.h"
@@ -314,7 +314,7 @@ command_info cmd_list[] = {
     { "show", 240, WHILE_DEAD, do_show, 1, GCMD_BASIC2 },
     { "debug", 241, WHILE_DEAD, do_debug, 1, GCMD_DEBUG },
     { "invisible", 242, WHILE_DEAD, do_invis, 1, GCMD_BASIC },
-    { "gain", 243, WHILE_DEAD, do_gain, 1, 0 },
+    { "gain", 243, WHILE_DEAD, do_not_here, 1, 0 },
     { "instazone", 244, WHILE_DEAD, do_instazone, 1, GCMD_INSTAZONE },
     { "disarm", 245, WHILE_STANDING | whFighting | whBusy, do_disarm, 1, 0 },
     { "bonk", 246, WHILE_SITTING | whFighting | whBusy, do_action, 1, 0 },

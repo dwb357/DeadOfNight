@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:12:57 $
-*  $Revision: 1.55 $
+*  $Date: 2002/11/09 16:38:34 $
+*  $Revision: 1.56 $
 */
 
 #include "structs.h"
@@ -111,7 +111,6 @@ ADD_COMMAND(follow);
 ADD_COMMAND(force);
 ADD_COMMAND(form);
 ADD_COMMAND(freeze);
-ADD_COMMAND(gain);
 ADD_COMMAND(gateway);
 ADD_COMMAND(get);
 ADD_COMMAND(gills);

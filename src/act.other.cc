@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:32 $
-*  $Revision: 1.95 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:35 $
+*  $Revision: 1.96 $
 ************************************************************************* */
 
 #include "system.h"
@@ -54,10 +54,6 @@
 /* forward declarations */
 void FailSteal(char_data* ch, char_data* victim, int percent,
                char* mVict, char* mOthers);
-
-void do_gain(COMMAND_ARGS) {
-    print_log("do_gain called - shouldnt be");
-}
 
 void do_guard(COMMAND_ARGS) {
     if(IS_PC(ch)) {
