@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/08/11 11:08:41 $
-*  $Revision: 1.48 $
+*  $Date: 2002/08/18 22:43:50 $
+*  $Revision: 1.48.2.1 $
 ***************************************************************************/
 
 #include "system.h"
@@ -186,7 +186,9 @@ void close_world(void) {
     log("kill guilds");
     CGuild::Kill();
     log("kill songs");
-    unload_songs();
+    unload_songs(SONG_FILE); // this is a wierd one.
+    log("kill illegal names.");
+    UnLoadIllegalNames();
     log("kill bans");
     kill_bans();
     log("kill text files");
