@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:11 $
-*  $Revision: 1.52 $
+*  $Date: 1999/03/07 06:43:47 $
+*  $Revision: 1.53 $
 */
 
 #include "config.h"
@@ -195,7 +195,7 @@ char_data* LoadChar(char_data* ch, const char* name, int parts)
     if(!(fp = fopen(file, "r")))
 	return NULL;
     
-/*    setvbuf(fp, 0, _IOFBF, 8192); */
+    setvbuf(fp, 0, _IOFBF, 8192);
 	
     if(!ch)
 	ch = new char_data;
@@ -212,7 +212,7 @@ char_data* LoadChar(char_data* ch, const char* name, int parts)
 
     fclose(fp);
 
-    if(!IS_NPC(ch))
+    if(ch && !IS_NPC(ch))
 	add_char_to_hero_list(ch);
 
     return ch;
