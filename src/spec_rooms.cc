@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1996/04/18 23:18:45 $
-*  $Revision: 1.19 $
+*  $Date: 1996/11/30 06:02:24 $
+*  $Revision: 1.20 $
 */
 #include "config.h"
 
@@ -30,6 +30,7 @@
 #include "CTaggedFactory.h"
 #include <fstream.h>
 #include "util_mem.h"
+#include "CBitMap.h"
 
 /* ********************************************************************
 *  Special procedures for rooms                                       *
@@ -518,6 +519,7 @@ int pawnshop (struct room_data* rp, struct char_data *ch,
 void SaveRoomObjects(room_data* rp)
 {    
     char	buf[256];
+    CBitMap	map(top_of_objt);
     
     sprintf(buf, "rooms/%ld", rp->number);
     
@@ -526,7 +528,11 @@ void SaveRoomObjects(room_data* rp)
     
     for(obj_data* obj = rp->contents ; obj ; obj = obj->next_content)
     {
-	obj->WriteObject(file);
+	if(!map[obj->item_number])
+	{
+	    map.Set(obj->item_number);
+	    obj->WriteObject(file);
+	}
     }
 }
 
@@ -546,7 +552,12 @@ void LoadRoomObjects(room_data* rp)
 	    print_log("Room File: Bad object class: %s",
 		      tag->GetClass().c_str());
 	else
-	    obj_to_room((obj_data*) (tag->GetBase()), rp->number);
+	{
+	    obj_data*	obj = (obj_data*) tag->GetBase();
+	    
+	    obj_to_world(obj);
+	    obj_to_room(obj, rp->number);
+	}
     }
 }
 
