@@ -1,7 +1,7 @@
 /*
-*  $Author: dwbx $
-*  $Date: 1998/07/23 06:33:36 $
-*  $Revision: 1.145 $
+*  $Author: dwb $
+*  $Date: 1998/08/02 21:12:27 $
+*  $Revision: 1.146 $
 */
 
 #include "config.h"
@@ -2674,12 +2674,15 @@ attack_counts[] =
     {	PALADIN_LEVEL_IND,	32,	3 },
     {	PALADIN_LEVEL_IND,	16,	2 },
 
-    {	THIEF_LEVEL_IND,	50,	3 },
-    {	THIEF_LEVEL_IND,	25,	2 },
-
     {	SHIFTER_LEVEL_IND,	50,	4 },
     {	SHIFTER_LEVEL_IND,	32,	3 },
     {	SHIFTER_LEVEL_IND,	16,	2 },
+
+    {	THIEF_LEVEL_IND,	50,	3 },
+    {	THIEF_LEVEL_IND,	25,	2 },
+
+    {	BARD_LEVEL_IND,		50,	3 },
+    {	BARD_LEVEL_IND,		25,	2 },
 
     {	-1 }
 };
