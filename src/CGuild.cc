@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/04/12 18:30:26 $
-*  $Revision: 1.34 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -132,9 +132,9 @@ CGuild::CGuild(CTaggedFile*)
         : MTaggedObject("CGuild", this) {
     number = 0;
     name = "unnamed guild";
-    abbrev = NULL;
-    master = 0;
-    sponsor = 0;
+    abbrev = "";
+    master = "";
+    sponsor = "";
     level = 5;
     enlist = 5;
     eject = 5;
@@ -194,13 +194,13 @@ int CGuild::SetField(const string& iName, CTaggedFile* iFile) {
 
 void CGuild::WriteFields(CTaggedFile& oFile) {
     oFile << "number " << number << endl;
-    oFile << "master \"" << master.data() << "\"" << endl;
-    oFile << "sponsor \"" << sponsor.data() << "\"" << endl;
-    oFile << "abbrev \"" << abbrev.data() << "\"" << endl;
+    oFile << "master \"" << master << "\"" << endl;
+    oFile << "sponsor \"" << sponsor << "\"" << endl;
+    oFile << "abbrev \"" << abbrev << "\"" << endl;
     oFile << "level " << level << endl;
     oFile << "enlist " << enlist << endl;
     oFile << "eject " << eject << endl;
-    oFile << "name \"" << name.data() << "\"" << endl;
+    oFile << "name \"" << name << "\"" << endl;
     oFile << "max " << maxlevel << endl;
 }
 
@@ -238,12 +238,12 @@ void CGuild::DoEnlist(char_data* ch, const char* argument) {
         send_to_char("You don't want a monster in your guild.\n\r", ch);
     else {
         print_log("%s enlists %s in %s",
-                  GET_IDENT(ch),
-                  GET_IDENT(vict),
-                  Name().data());
-        print_ch(ch, "You enlist %s\n\r", GET_IDENT(vict));
+                  GET_IDENT(ch).c_str(),
+                  GET_IDENT(vict).c_str(),
+                  Name().c_str());
+        print_ch(ch, "You enlist %s\n\r", GET_NAME(vict).c_str());
         print_ch(vict, "%s enlists you in %s\n\r",
-                 GET_IDENT(ch), Name().data());
+                 GET_NAME(ch).c_str(), Name().c_str());
 
         vict->guild = Number();
         vict->guild_level = 1;
@@ -263,12 +263,12 @@ void CGuild::DoEject(char_data* ch, const char* argument) {
         send_to_char("They're more important than you are.\n\r", ch);
     else {
         print_log("%s ejects %s from %s",
-                  GET_IDENT(ch),
-                  GET_IDENT(vict),
-                  Name().data());
-        print_ch(ch, "You ejects %s\n\r", GET_IDENT(vict));
+                  GET_IDENT(ch).c_str(),
+                  GET_IDENT(vict).c_str(),
+                  Name().c_str());
+        print_ch(ch, "You ejects %s\n\r", GET_NAME(vict).c_str());
         print_ch(vict, "%s ejects you from %s\n\r",
-                 GET_IDENT(ch), Name().data());
+                 GET_NAME(ch).c_str(), Name().c_str());
 
         vict->guild = 0;
         vict->guild_level = 0;
@@ -295,7 +295,7 @@ void CGuild::DoLevel(char_data* ch, const char* argument) {
     else if(!IsMember(vict))
         send_to_char("They're not in it\n\r", ch);
     else if(!*argument)
-        print_ch(ch, "%s is level %d\n\r", GET_IDENT(vict), vict->guild_level);
+        print_ch(ch, "%s is level %d\n\r", GET_NAME(vict).c_str(), vict->guild_level);
     else if((lev = atoi(argument)) < 1 || lev > maxlevel)
         send_to_char("Illegal level\n\r", ch);
     else if(Level(vict) >= Level(ch))
@@ -304,21 +304,21 @@ void CGuild::DoLevel(char_data* ch, const char* argument) {
         send_to_char("Stick to your limits buddy!\n\r", ch);
     else {
         print_log("%s levels %s to %d",
-                  GET_IDENT(ch),
-                  GET_IDENT(vict),
+                  GET_IDENT(ch).c_str(),
+                  GET_IDENT(vict).c_str(),
                   lev);
-        print_ch(ch, "You level %s to %d\n\r", GET_IDENT(vict), lev);
+        print_ch(ch, "You level %s to %d\n\r", GET_NAME(vict).c_str(), lev);
         print_ch(vict, "%s sets your level to %d\n\r",
-                 GET_IDENT(ch), lev);
+                 GET_NAME(ch).c_str(), lev);
 
         vict->guild_level = lev;
     }
 }
 
 void CGuild::DoResign(char_data* ch, const char* argument) {
-    print_log("%s has resigned from %s", GET_IDENT(ch), Name().data());
+    print_log("%s has resigned from %s", GET_IDENT(ch).c_str(), Name().c_str());
 
-    print_ch(ch, "You resign from %s\n\r", Name().data());
+    print_ch(ch, "You resign from %s\n\r", Name().c_str());
 
     ch->guild = 0;
     ch->guild_level = 0;
@@ -340,9 +340,9 @@ void do_clans(COMMAND_ARGS) {
     for(GuildListIterator it = gGuilds.begin() ; it != gGuilds.end() ; it++) {
         print_ch(ch, "%4d %-4s %-20.20s %-20.20s %s\n\r",
                  (*it)->Number(),
-                 (*it)->Abbrev().data(),
-                 (*it)->Name().data(),
-                 (*it)->Master().data(),
-                 (*it)->Sponsor().data());
+                 (*it)->Abbrev().c_str(),
+                 (*it)->Name().c_str(),
+                 (*it)->Master().c_str(),
+                 (*it)->Sponsor().c_str());
     }
 }

@@ -22,10 +22,10 @@ public:
     CAliases(void);
     ~CAliases(void);
 
-    void Add(sstring_t& pattern, sstring_t& alias);
+    void Add(const char* pattern, const char* alias);
     char* Expand(const char* pattern, char* destination, int max) const;
     const char* Find(const char*) const;
-    void Delete(sstring_t& pattern);
+    void Delete(const char* pattern);
     void erase();
     bool Aliased(const char* pattern) const;
 

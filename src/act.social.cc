@@ -49,28 +49,29 @@ pose_mess_list_t	pose_messages;
 static int pose_count;
 
 
-void fread_action(FILE *fl, sstring_t& target) {
+void fread_action(FILE *fl, sstring_t& target) 
+{
     char buf[MAX_STRING_LENGTH];
 
-        fgets(buf, MAX_STRING_LENGTH, fl);
-        if (feof(fl)) {
-            log("Fread_action - unexpected EOF.");
-            exit(0);
-        }
+    fgets(buf, MAX_STRING_LENGTH, fl);
+    if (feof(fl)) {
+	log("Fread_action - unexpected EOF.");
+	exit(0);
+    }
 
-        if (*buf == '#')
-            target = 0;
-        else {
-            int len = strlen(buf);
+    if (*buf == '#')
+	target = "";
+    else {
+	int len = strlen(buf);
 
-            buf[len - 1] = 0;
-            target = buf;
-        }
+	buf[len - 1] = 0;
+	target.assign(buf);
+    }
 }
 
 
-void kill_social_messages(void) {
-
+void kill_social_messages(void) 
+{
     soc_mess_list.erase(soc_mess_list.begin(), soc_mess_list.end());
 }
 
@@ -85,7 +86,6 @@ void boot_social_messages(void) {
 
     for (;;) {
         social_messg	mess;
-        memset(&mess, 0, sizeof(mess));
 
         social_messg	*mesg = &mess;
 
@@ -192,7 +192,7 @@ void do_insult(COMMAND_ARGS) {
             send_to_char("Can't hear you!\n\r", ch);
         } else {
             if(victim != ch) {
-                print_ch(ch, "You insult %s.\n\r",GET_NAME(victim) );
+                print_ch(ch, "You insult %s.\n\r",GET_NAME(victim).c_str());
 
                 switch(number(0,3)) {
                 case 0 : {

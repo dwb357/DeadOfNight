@@ -597,7 +597,7 @@ void close_socket(descriptor_data *d) {
             } else {
                 act("$n has lost $s link.", TRUE, tmp_char, 0, 0, TO_ROOM);
                 print_see_log(tmp_char, "Closing link to: %s.",
-                              GET_REAL_NAME(tmp_char));
+                              GET_REAL_NAME(tmp_char).c_str());
                 if (IS_GOD(tmp_char))
                     tmp_char->invis_level = GET_TRUST(tmp_char);
                 else
@@ -610,7 +610,7 @@ void close_socket(descriptor_data *d) {
         } else {
             snprintf(buf, sizeof(buf), "Losing player: %s",
                      tmp_char->name ?
-                     GET_REAL_NAME(tmp_char) : "unnamed");
+                     GET_REAL_NAME(tmp_char).c_str() : "unnamed");
             slog(buf);
             WriteToImmort(buf, tmp_char->invis_level);
             set_descriptor(tmp_char, 0);
@@ -913,7 +913,7 @@ void act(const char *str, int hide_invisible, char_data *ch,
     if(type & ACT_TO_ROOM) {
         if((rp = real_roomp(ch->in_room)) == NULL) {
             print_log("%s acting in non-existent room (%d) (act:%s)",
-                      GET_NAME(ch), ch->in_room, str);
+                      GET_NAME(ch).c_str(), ch->in_room, str);
             return;
         }
         CHAR_IN_GDLIST(to, rp->people)
@@ -1252,11 +1252,11 @@ void check_idling(char_data *ch) {
 
         if((res == -1) || SaveChar(NULL, ch, AUTO_RENT, FALSE)) {
             print_log("%s just failed an autosave, we'll try again",
-                      GET_REAL_NAME(ch));
+                      GET_REAL_NAME(ch).c_str());
         } else {
             print_see_log(ch,
                           "rent: %s: autorent: offer: %d  gold: %ld  room: %d",
-                          GET_REAL_NAME(ch), cost.total_cost,
+                          GET_REAL_NAME(ch).c_str(), cost.total_cost,
                           GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
                           ch->was_in_room);
 

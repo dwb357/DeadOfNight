@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:48 $
-*  $Revision: 1.173 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ***************************************************************************/
 
 #include "system.h"
@@ -141,7 +141,7 @@ void show_equiped(char_data *looker, char_data *lookee) {
             show_form(looker, lookee);
         } else if (shifter_plate_test(i) && affected_by_spell(lookee, SKILL_PLATE)) {
             found=TRUE;
-            print_ch(looker, "[%2d] %sformed armor plating\n\r", i, (const char*) where[i]);
+            print_ch(looker, "[%2d] %sformed armor plating\n\r", i, where[i]);
         } else if ((item=FindObject(lookee->equipment[i])) &&
                    ((lookee == looker) ||
                     (CAN_SEE_OBJ(looker, item)))) {
@@ -158,7 +158,7 @@ void show_equiped(char_data *looker, char_data *lookee) {
                 else
                     print_ch(looker, "[%2d] <held onhand>      ", i);
             } else
-                print_ch(looker, "[%2d] %s", i, (const char*) where[i]);
+                print_ch(looker, "[%2d] %s", i, where[i]);
 
             if (CAN_SEE_OBJ(looker, item)) {
                 show_obj_to_char(item, looker,1);
@@ -182,7 +182,7 @@ obj_data *get_object_in_equip_vis(char_data *ch,
     return (0);
 }
 
-sstring_t find_ex_description(char* word, const vector<extra_descr_data>& list) {
+const sstring_t& find_ex_description(char* word, const vector<extra_descr_data>& list) {
     vector<extra_descr_data>::const_iterator it;
 
     for(it = list.begin() ; it != list.end() ; ++it)
@@ -443,16 +443,21 @@ void list_obj_in_heap(GDLIST& list, char_data *ch) {
     } else
         send_to_char("Nothing\n\r", ch);
 }
+
 void show_char_to_char(char_data *i,
                        char_data *ch,
                        int mode,
                        int num) {
-    char buffer[MAX_STRING_LENGTH], buf[80];
+    char buf[80];
+    sstring_t buffer(i->short_descr);
     int found = FALSE, percent;
 
-    if (mode == 0) {
-        if(!CAN_SEE(ch, i)) {
-            if(IS_AFFECTED(ch, AFF_SENSE_LIFE) && !GET_INVIS_LEV(i)) {
+    if (mode == 0)
+    {
+        if(!CAN_SEE(ch, i))
+	{
+            if(IS_AFFECTED(ch, AFF_SENSE_LIFE) && !GET_INVIS_LEV(i))
+	    {
                 if(num > 1)
                     send_to_char("You sense hidden life forms.\n\r", ch);
                 else
@@ -461,104 +466,102 @@ void show_char_to_char(char_data *i,
             return;
         }
 
-        if(!PERL(i) || GET_POS(i) != i->default_pos) {
-            if (!IS_NPC(i)) {
-                strncpy(buffer, GET_NAME(i), sizeof(buffer));
-                strncat(buffer, " ", sizeof(buffer));
-                if (GET_TITLE(i)) /* strcat barfs on NULL */
-                    strncat(buffer, GET_TITLE(i), sizeof(buffer));
-            } else {
-                strncpy(buffer, GET_NAME(i),sizeof(buffer));
-                *buffer = toupper(*buffer);
+        if(!PERL(i) || GET_POS(i) != i->default_pos) 
+	{
+            if(!IS_NPC(i) && i->title)
+	    {
+		buffer += ' ';
+		buffer += i->title;
             }
+	    
+	    //	    buffer.capitalize();
 
             switch(GET_POS(i)) {
             case POSITION_STUNNED:
-                strncat(buffer," is lying here, stunned.",sizeof(buffer));
+                buffer += " is lying here, stunned.";
                 break;
             case POSITION_INCAP:
-                strncat(buffer," is lying here, incapacitated.",sizeof(buffer));
+                buffer += " is lying here, incapacitated.";
                 break;
             case POSITION_MORTALLYW:
-                strncat(buffer," is lying here, mortally wounded.",sizeof(buffer));
+                buffer += " is lying here, mortally wounded.";
                 break;
             case POSITION_DEAD:
-                strncat(buffer," is lying here, almost dead.",sizeof(buffer));
+                buffer += " is lying here, almost dead.";
                 break;
             case POSITION_STANDING:
                 if(IS_AFFECTED(i, AFF_FLYING))
-                    strncat(buffer," is hovering here.",sizeof(buffer));
+                    buffer += " is hovering here.";
                 else
-                    strncat(buffer," is standing here.",sizeof(buffer));
+                    buffer += " is standing here.";
                 break;
             case POSITION_SITTING:
                 if(IS_AFFECTED(i, AFF_FLYING))
-                    strncat(buffer," is hovering here in an invisible chair.",sizeof(buffer));
+                    buffer += " is hovering here in an invisible chair.";
                 else
-                    strncat(buffer," is sitting here.",sizeof(buffer));
+                    buffer += " is sitting here.";
                 break;
             case POSITION_RESTING:
                 if(IS_AFFECTED(i, AFF_FLYING))
-                    strncat(buffer," is hovering here, resting.",sizeof(buffer));
+                    buffer += " is hovering here, resting.";
                 else
-                    strncat(buffer," is resting here.",sizeof(buffer));
+                    buffer += " is resting here.";
                 break;
             case POSITION_SLEEPING:
                 if(IS_AFFECTED(i, AFF_FLYING))
-                    strncat(buffer," is hovering here, sleeping.",sizeof(buffer));
+                    buffer += " is hovering here, sleeping.";
                 else
-                    strncat(buffer," is sleeping here.",sizeof(buffer));
+                    buffer += " is sleeping here.";
                 break;
             default:
-                strncat(buffer," is floating here.",sizeof(buffer));
+                buffer += " is floating here.";
                 break;
             }
-
-            if (num > 1) {
-                char	tmp[32];
-
-                snprintf(tmp, sizeof(tmp), " [%d]", num);
-                strncat(buffer, tmp,sizeof(buffer));
-            }
-        } else {			/* npc with long */
-            char*	ptr;
-
-            strncpy(buffer, i->long_descr,sizeof(buffer));
-
-            for(ptr = buffer + strlen(buffer) - 1 ; ptr > buffer ; --ptr)
-                if(*ptr != '\r' && *ptr != '\n' && *ptr != ' ')
-                    break;
-            *++ptr = 0;
-
-            if(num > 1)
-                snprintf(ptr,sizeof(buffer)-(ptr-buffer), " [%d]", num);
         }
+	else			/* npc with long */
+	{
+	    buffer = i->long_descr;
+	    std::string::iterator it = buffer.end();
+
+	    while(it != buffer.begin())
+		if(NULL == strchr("\r\n ", *--it))
+		    break;
+	    buffer.erase(it, buffer.end());
+        }
+
+	if (num > 1)
+	{
+	    char	tmp[32];
+
+	    snprintf(tmp, sizeof(tmp), " [%d]", num);
+	    buffer += tmp;
+	}
 
         if(IS_AFFECTED(ch, AFF_SENSE_AURA)) {
             if(IS_EVIL(i))
-                strncat(buffer," (dark aura)",sizeof(buffer));
+                buffer += " (dark aura)";
             else if(IS_GOOD(i))
-                strncat(buffer," (light aura)",sizeof(buffer));
+                buffer += " (light aura)";
         }
         if ( IS_AFFECTED(i,AFF_INVISIBLE))
-            strncat(buffer," (invisible)",sizeof(buffer));
+            buffer += " (invisible)";
         if ( IS_SET(i->mob_act, ACT_POLYSELF))
-            strncat(buffer," (polymorphed)",sizeof(buffer));
+            buffer += " (polymorphed)";
         if ((!(i->desc)) && (!IS_NPC(i)))
-            strncat(buffer," (linkdead)",sizeof(buffer));
+            buffer += " (linkdead)";
         if ( IS_AFFECTED(i,AFF_HIDE))
-            strncat(buffer," (hidden)",sizeof(buffer));
+            buffer += " (hidden)";
         if ( IS_AFFECTED(i,AFF_CHARM))
-            strncat(buffer," (charmed)",sizeof(buffer));
+            buffer += " (charmed)";
         if ( i->invis_level > 0 && IS_IMMORTAL(ch)) {
             snprintf(buf, sizeof(buf), " (I: %d)", i->invis_level);
-            strncat(buffer, buf,sizeof(buffer));
+	    buffer += buf;
         }
         if(IS_AFK(i))
-            strncat(buffer, " (AFK)",sizeof(buffer));
+            buffer +=  " (AFK)";
         if(IS_WRITING(i))
-            strncat(buffer, " (WRITING)",sizeof(buffer));
-        strncat(buffer, "\n\r",sizeof(buffer));
+            buffer +=  " (WRITING)";
+        buffer +=  "\n\r";
         send_to_char(buffer, ch);
 
         if (IS_SET(i->mob_act, ACT_IT))
@@ -576,55 +579,59 @@ void show_char_to_char(char_data *i,
             act("     $n is struggling in a mass of sticky webbing!",
                 FALSE,i,0,ch,TO_VICT);
 
-    } else if (mode == 1)		/* Show a character to another */
+    }
+    else if (mode == 1)		/* Show a character to another */
     {
-        if(!CAN_SEE(ch, i)) {
+        if(!CAN_SEE(ch, i)) 
+	{
             send_to_char("You do not see that here.\n\r", ch);
             return;
         }
 
         if (i->description)
             send_to_char(i->description, ch);
-        else {
+        else
             act("You see nothing special about $m.", FALSE, i, 0, ch, TO_VICT);
-        }
 
         char_data* tmp;
-        if ((tmp = FindChar(MOUNTED(i)))) {
-            snprintf(buffer,sizeof(buffer),
-                     "$n is mounted on %s.", PERS(tmp, ch));
+        if ((tmp = FindChar(MOUNTED(i)))) 
+	{
+	    buffer = "$n is mounted on ";
+	    buffer += PERS(tmp, ch);
+	    buffer += '.';
             act(buffer, FALSE, i, 0, ch, TO_VICT);
         }
-        if ((tmp = FindChar(RIDDEN(i)))) {
-            snprintf(buffer,sizeof(buffer),
-                     "$n is ridden by %s.", PERS(tmp, ch));
+        if ((tmp = FindChar(RIDDEN(i))))
+	{
+	    buffer = "$n is ridden by ";
+	    buffer += PERS(tmp, ch);
+	    buffer += '.';
             act(buffer, FALSE, i, 0, ch, TO_VICT);
         }
-
 
         if (GET_MAX_HIT(i) > 0)
             percent = (100*GET_HIT(i))/GET_MAX_HIT(i);
         else
             percent = -1;	/* How could MAX_HIT be < 1?? */
 
-        strncpy(buffer, PERS(i, ch),sizeof(buffer));
+	buffer = PERS(i, ch);
 
         if (percent >= 100)
-            strncat(buffer, " is in top form.\n\r",sizeof(buffer));
+            buffer +=  " is in top form.\n\r";
         else if (percent >= 75)
-            strncat(buffer, " is barely scratched.\n\r",sizeof(buffer));
+            buffer +=  " is barely scratched.\n\r";
         else if (percent >= 50)
-            strncat(buffer, " is weakening.\n\r",sizeof(buffer));
+            buffer +=  " is weakening.\n\r";
         else if (percent >= 40)
-            strncat(buffer, " is wounded.\n\r",sizeof(buffer));
+            buffer +=  " is wounded.\n\r";
         else if (percent >= 30)
-            strncat(buffer, " looks seriously injured.\n\r",sizeof(buffer));
+            buffer +=  " looks seriously injured.\n\r";
         else if (percent >= 25)
-            strncat(buffer, " looks very bad.\n\r",sizeof(buffer));
+            buffer +=  " looks very bad.\n\r";
         else if (percent >= 0)
-            strncat(buffer, " is in awful condition.\n\r",sizeof(buffer));
+            buffer +=  " is in awful condition.\n\r";
         else
-            strncat(buffer, " is about to be welcomed to DIKU!!\n\r",sizeof(buffer));
+            buffer +=  " is about to be welcomed to DIKU!!\n\r";
 
         send_to_char(buffer, ch);
 
@@ -633,17 +640,21 @@ void show_char_to_char(char_data *i,
         else
             act("$n is using:", FALSE, i, 0, ch, TO_VICT);
         show_equiped(ch, i);
-        if (IS_IMMORTAL(ch)) {
+
+        if (IS_IMMORTAL(ch))
+	{
             send_to_char("Inventory:\n\r",ch);
             // Nicer inventory viewing for Imms - Smith
             list_obj_in_heap(i->carrying,ch);
-        } else if (can_do(ch, SKILL_STEAL, true) && (ch != i)) {
+        }
+	else if (can_do(ch, SKILL_STEAL, true) && (ch != i))
+	{
             found = FALSE;
-            send_to_char
-            ("\n\rYou attempt to peek at the inventory:\n\r", ch);
+            send_to_char("\n\rYou attempt to peek at the inventory:\n\r", ch);
             OBJ_IN_GDLIST(obj, i->carrying)
             if (CAN_SEE_OBJ(ch, obj) &&
-                    (number(0,GET_MAX_LEVEL(i)) < GET_MAX_LEVEL(ch))) {
+		number(0,GET_MAX_LEVEL(i)) < GET_MAX_LEVEL(ch)) 
+	    {
                 show_obj_to_char(obj, ch, 1);
                 found = TRUE;
             }
@@ -652,9 +663,9 @@ void show_char_to_char(char_data *i,
             if (!found)
                 send_to_char("You can't see anything.\n\r", ch);
         }
-    } else if (mode == 2) {
-
-        /* Lists inventory */
+    }
+    else if (mode == 2)		/* Lists inventory */
+    {
         act("$n is carrying:", FALSE, i, 0, ch, TO_VICT);
         list_obj_in_heap(i->carrying,ch);
     }
@@ -790,8 +801,7 @@ char_data *get_char_linear(char_data *ch, const char *arg,
 }
 
 void do_scan(COMMAND_ARGS) {
-booted=false;
-    static sstring_t rng_desc[] = {
+    static const char* rng_desc[] = {
                            "right here",
                            "immediately",
                            "nearby",
@@ -801,7 +811,6 @@ booted=false;
                            "far",
                            "very far",
                            "over yonder"};
-booted=true;
 
     char arg1[MAX_STRING_LENGTH], arg2[MAX_STRING_LENGTH];
     int sd, smin, smax, swt, i, max_range = 6, range, rm, nfnd;
@@ -819,15 +828,16 @@ booted=true;
         smax = sd;
         swt = 1;
         act("$n peers intently $T.",
-            FALSE, ch, 0, (const void*) dir_desc[sd], TO_ROOM);
-        print_ch(ch, "You peer intently %s, and see :\n\r", (const char*) dir_desc[sd]);
+            FALSE, ch, 0, dir_desc[sd], TO_ROOM);
+        print_ch(ch, "You peer intently %s, and see :\n\r", 
+		 dir_desc[sd]);
     }
 
     nfnd = 0;
     /* Check in room first */
     CHAR_IN_GDLIST(spud, real_roomp(ch->in_room)->people)
     if (spud!=ch && CAN_SEE(ch, spud)) {
-        print_ch(ch, "%30s : right here\n\r", GET_NAME(spud));
+        print_ch(ch, "%30s : right here\n\r", GET_NAME(spud).c_str());
         nfnd++;
     }
     END;
@@ -842,7 +852,8 @@ booted=true;
                 CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
                 if (spud!=ch && CAN_SEE(ch, spud)) {
                     print_ch(ch,"%30s : %s %s\n\r",
-                             GET_NAME(spud), (const char*) rng_desc[range], (const char*) dir_desc[i]);
+                             GET_NAME(spud).c_str(), 
+			     rng_desc[range], dir_desc[i]);
                     nfnd++;
                 }
                 END;
@@ -859,8 +870,7 @@ booted=true;
 void do_farlook(COMMAND_ARGS) {
     char_data *targ;
     char arg1[MAX_STRING_LENGTH];
-booted=false;
-    static sstring_t rng_desc[] = {
+    static const char* rng_desc[] = {
                            "Immediately",
                            "Immediately",
                            "Nearby",
@@ -870,7 +880,6 @@ booted=false;
                            "Far",
                            "Very far",
                            "Farther then a breadbox"};
-booted=true;
 
     int rng, dr;
 
@@ -884,10 +893,10 @@ booted=true;
         send_to_char("You peer around, but can't find anyone of that description.\n\r",ch);
     else if(rng == 0)
         print_ch(ch, "%s is here in the room with you.\n\r",
-                 GET_NAME(targ));
+                 GET_NAME(targ).c_str());
     else
         print_ch(ch, "%s %s, you spot %s.\n\r",
-                 (const char*) rng_desc[rng], (const char*)dir_desc[dr],GET_NAME(targ));
+                 rng_desc[rng], dir_desc[dr],GET_NAME(targ).c_str());
 }
 
 void do_look(COMMAND_ARGS) {
@@ -952,7 +961,7 @@ void do_look(COMMAND_ARGS) {
         case 5: {
                 exitdata = EXIT(rp, keyword_no);
                 if (IS_IMMORTAL(ch) || IS_AFFECTED(ch, AFF_GREAT_SIGHT)) {
-                    print_ch(ch, "You look %swards.\n\r", (const char*) dirs[keyword_no]);
+                    print_ch(ch, "You look %swards.\n\r", dirs[keyword_no]);
                     if (!exitdata || !exitdata->to_room) {
                         send_to_char("You see nothing special.",ch);
                     } else if(!(rp = real_roomp(exitdata->to_room))) {
@@ -972,11 +981,11 @@ void do_look(COMMAND_ARGS) {
                             (exitdata->keyword)) {
                         if (!IS_SET(exitdata->exit_info, EX_SECRET))
                             print_ch(ch, "The %s is closed.\n\r",
-                                     exitdata->keyword.data());
+                                     exitdata->keyword.c_str());
                     } else if(IS_SET(exitdata->exit_info, EX_ISDOOR) &&
                               exitdata->keyword)
                         print_ch(ch, "The %s is open.\n\r",
-                                 exitdata->keyword.data());
+                                 exitdata->keyword.c_str());
                 } else
                     send_to_char("You see nothing special.\n\r", ch);
             }
@@ -1326,7 +1335,7 @@ void do_exits(COMMAND_ARGS) {
                             else
                                 snprintf(buf + len, sizeof(buf) - len,
                                          "%s - %s", (const char*) dirs[door],
-                                         to->name.data());
+                                         to->name.c_str());
                             if(IS_SET(exitdata->exit_info, EX_ISDOOR))
                                 strncat(buf, " (door)",sizeof(buf));
                         }
@@ -1336,7 +1345,7 @@ void do_exits(COMMAND_ARGS) {
                     int len = strlen(buf);
                     snprintf(buf + len, sizeof(buf) - len,
                              "%s - %s [%ld]", (const char*) dirs[door],
-                             to->name.data(), exitdata->to_room);
+                             to->name.c_str(), exitdata->to_room);
                     if (IS_SET(exitdata->exit_info, EX_CLOSED))
                         strncat(buf, " (closed)",sizeof(buf));
                     if (IS_SET(exitdata->exit_info, EX_SECRET))
@@ -1605,7 +1614,7 @@ void do_wizhelp(COMMAND_ARGS) {
         vict = ch;
 
     sb.printf("The following privileged commands are available to %s:\n\r",
-              (ch == vict) ? "you" : GET_IDENT(vict));
+              (ch == vict) ? "you" : GET_NAME(vict).c_str());
 
     for(no = 1, c = cmd_list ; c->name ; c++)
         if (c->godcmd && IS_SET(vict->god_cmds, c->godcmd)) {
@@ -1815,26 +1824,24 @@ void do_who(COMMAND_ARGS) {
 
         /* gonna display them, figure out how */
         if(cmd == 234) {
-            const char* name;
-            char namebuf[256];
+	    sstring_t name(GET_NAME(person));
 
             if(IS_NPC(person)) {
-                snprintf(namebuf, sizeof(namebuf), "%s (%s)",
-                         GET_NAME(person), GET_NAME(player));
-                name = namebuf;
-            } else
-                name = GET_NAME(person);
+		name += " (";
+		name += GET_NAME(player);
+		name += ")";
+            }
 
             roomp = real_roomp(person->in_room);
             if(IS_GOD(ch))
                 sb.printf("%-32s - %s [%ld]\n\r",
-                          name,
-                          roomp ? roomp->name.data() : "god only knows",
+                          name.c_str(),
+                          roomp ? roomp->name.c_str() : "god only knows",
                           person->in_room);
             else
                 sb.printf("%-40s - %s\n\r",
-                          name,
-                          roomp ? roomp->name.data() : "god only knows");
+                          name.c_str(),
+                          roomp ? roomp->name.c_str() : "god only knows");
         } else if(!godwho) {
             char buf[MAX_STRING_LENGTH];
 
@@ -1842,10 +1849,10 @@ void do_who(COMMAND_ARGS) {
 
             snprintf(buf, sizeof(buf), "%-4.4s %s %s",
                      IS_GOD(player) ? "IMM" : (
-                         guild ? guild->Abbrev().data() : ""
+                         guild ? guild->Abbrev().c_str() : ""
                      ),
-                     GET_NAME(player),
-                     player->title.data());
+                     GET_NAME(player).c_str(),
+                     player->title.c_str());
 
             if(strlen(buf) > 70)
                 strncpy(buf + 67, "...",sizeof(buf)-67);
@@ -1879,9 +1886,9 @@ void do_who(COMMAND_ARGS) {
             sb.append(buf);
         } else {
             if(rname)
-                sb.printf("%-14s ", GET_REAL_NAME(person));
+                sb.printf("%-14s ", GET_REAL_NAME(person).c_str());
             else
-                sb.printf("%-14s ", GET_NAME(player));
+                sb.printf("%-14s ", GET_NAME(player).c_str());
 
             if(idle)
                 sb.printf("Idle: %3d ", person->timer);
@@ -1904,7 +1911,7 @@ void do_who(COMMAND_ARGS) {
                           GET_CON(person),GET_DEX(person));
 
             if(title)
-                sb.printf(" %s", player->title.data());
+                sb.printf(" %s", player->title.c_str());
 
             if(flags) {
                 if(player->invis_level > 0)
@@ -2005,14 +2012,14 @@ void do_users(COMMAND_ARGS) {
 
     qsort(infos, info - infos, sizeof(*info), users_by_host);
 
-    info->name = NULL;
+    info->name = "";
 
     string_block	sb;
 
     for(info = infos ; info->name ; info++)
         sb.printf("[%2d] %2d %-16s : %s\n\r",
                   info->socket, info->connected,
-                  info->name.data(), info->host.data());
+                  info->name.c_str(), info->host.c_str());
 
     sb.page_string(ch);
 }
@@ -2053,7 +2060,7 @@ char *numbered_person(char_data *ch,
                       int max) {
     if (IS_NPC(person) && IS_GOD(ch)) {
         snprintf(buf, max, "%d.%s", which_number_mobile(ch, person),
-                 GET_REAL_NAME(person));
+                 GET_REAL_NAME(person).c_str());
     } else {
         strncpy(buf, PERS(person, ch),max);
     }
@@ -2063,8 +2070,8 @@ char *numbered_person(char_data *ch,
 static void do_where_person(char_data *ch, char_data *person, string_block *sb) {
     if( IS_SET(ch->flags, PLR_UID_WHERE))
         sb->printf("{#c%-7d} - ", person->Ident());
-    sb->printf("%-23s- %s ", PERS(person, ch),
-               (person->in_room > -1 ? real_roomp(person->in_room)->name.data() : "Nowhere"));
+    sb->printf("%-23s- %s ", PERS(person, ch).c_str(),
+               (person->in_room > -1 ? real_roomp(person->in_room)->name.c_str() : "Nowhere"));
 
     if (IS_GOD(ch))
         sb->printf("[%ld]", person->in_room);
@@ -2081,23 +2088,23 @@ static void do_where_object(char_data *ch, obj_data *obj, int recurse,
         sb->printf("{#o%-7d} - ", obj->Ident());
     if (obj->in_room != NOWHERE) { /* object in a room */
         sb->printf("%-30s- %s [%d]",
-                   OBJ_SHORT(obj),
-                   real_roomp(obj->in_room)->name.data(),
+                   OBJ_SHORT(obj).c_str(),
+                   real_roomp(obj->in_room)->name.c_str(),
                    obj->in_room);
     } else if ((carrier=FindChar(obj->carried_by)) != NULL) { /* object carried by monster */
         sb->printf("%-30s- carried by %s",
-                   OBJ_SHORT(obj),
+                   OBJ_SHORT(obj).c_str(),
                    numbered_person(ch, carrier, buf, sizeof(buf)));
     } else if ((carrier=FindChar(obj->equipped_by)) != NULL) { /* object equipped by monster */
         sb->printf("%-30s- equipped by %s",
-                   OBJ_SHORT(obj),
+                   OBJ_SHORT(obj).c_str(),
                    numbered_person(ch, carrier, buf, sizeof(buf)));
     } else if ((container=FindObject(obj->in_obj))) { /* object in object */
         sb->printf("%-30s- in %s",
-                   OBJ_SHORT(obj),
-                   OBJ_SHORT(container));
+                   OBJ_SHORT(obj).c_str(),
+                   OBJ_SHORT(container).c_str());
     } else {
-        sb->printf("%-30s- god doesn't even know where...", OBJ_SHORT(obj));
+        sb->printf("%-30s- god doesn't even know where...", OBJ_SHORT(obj).c_str());
     }
     sb->append("\n\r");
 
@@ -2139,16 +2146,16 @@ void do_where(COMMAND_ARGS) {
                         if( IS_SET(ch->flags, PLR_UID_WHERE))
                             sb.printf("{#c%-7d} - ", tmp_char->Ident() );
                         sb.printf("%-20s - %s [%ld] In body of %s.\n\r",
-                                  GET_REAL_NAME(tmp_char),
-                                  real_roomp(tmp_char->in_room)->name.data(),
+                                  GET_REAL_NAME(tmp_char).c_str(),
+                                  real_roomp(tmp_char->in_room)->name.c_str(),
                                   tmp_char->in_room,
-                                  GET_IDENT(tmp_char));
+                                  GET_NAME(tmp_char).c_str());
                     } else if (GET_TRUST(ch) >= tmp_char->invis_level) {
                         if( IS_SET(ch->flags, PLR_UID_WHERE))
                             sb.printf("{#c%-7d} - ", tmp_char->Ident() );
                         sb.printf("%-20s - %s [%ld]\n\r",
-                                  GET_REAL_NAME(tmp_char),
-                                  real_roomp(tmp_char->in_room)->name.data(),
+                                  GET_REAL_NAME(tmp_char).c_str(),
+                                  real_roomp(tmp_char->in_room)->name.c_str(),
                                   tmp_char->in_room);
                     }
                 }
@@ -2648,20 +2655,20 @@ void do_last(COMMAND_ARGS) {
         if(target == ch)
             print_ch(ch, "Have a little too much to drink last night?\n\r");
         else if(IS_GOD(target) && (GET_TRUST(ch) < target->invis_level))
-            print_ch(ch, "Leave %s their privacy\n\r", GET_NAME(target));
+            print_ch(ch, "Leave %s their privacy\n\r", GET_NAME(target).c_str());
         else if(target->desc) {
             if(CAN_SEE(ch, target))
-                print_ch(ch, "%s is around right now.\n\r", GET_NAME(target));
+                print_ch(ch, "%s is around right now.\n\r", GET_NAME(target).c_str());
             else
                 print_ch(ch, "You seem to have seen %s around recently\n\r",
-                         GET_NAME(target));
+                         GET_NAME(target).c_str());
         } else if(!loaded)
-            print_ch(ch, "%s is link dead\n\r", GET_NAME(target));
+            print_ch(ch, "%s is link dead\n\r", GET_NAME(target).c_str());
         else {
             print_ch(ch, "%s was last seen %s\r",
-                     GET_NAME(target), ctime(&target->logon));
+                     GET_NAME(target).c_str(), ctime(&target->logon));
             if(IS_GOD(ch))
-                print_ch(ch, " from %s\n\r", target->hostname.data());
+                print_ch(ch, " from %s\n\r", target->hostname.c_str());
         }
 
         if(loaded)
@@ -2829,7 +2836,7 @@ void do_keywords(COMMAND_ARGS) {
         print_ch(ch, "Objects:\n\r");
         OBJ_IN_GDLIST(obj, rp->contents)
         if(CAN_SEE_OBJ(ch, obj))
-            print_ch(ch, "%s -- %s", OBJ_NAME(obj), OBJ_DESC(obj));
+            print_ch(ch, "%s -- %s", OBJ_NAME(obj).c_str(), OBJ_DESC(obj).c_str());
         END;
 
         if(!rp->people.empty())
@@ -2840,7 +2847,8 @@ void do_keywords(COMMAND_ARGS) {
         print_ch(ch, "Mobiles:\n\r");
         CHAR_IN_GDLIST(targ, rp->people)
         if((ch != targ) && CAN_SEE(ch, targ))
-            print_ch(ch, "%s -- %s\n\r", GET_IDENT(targ), GET_NAME(targ));
+            print_ch(ch, "%s -- %s\n\r", GET_IDENT(targ).c_str(),
+		     GET_NAME(targ).c_str());
         END;
     }
 }

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:48 $
-*  $Revision: 1.77 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -150,25 +150,25 @@ int RawMove(char_data *ch, int dir)
     room_data *from_here, *to_here;
     char_data* mount;
 
-    ring_log(NULL, "RawMove(%s, %d)\n", GET_NAME(ch), dir);
+    ring_log(NULL, "RawMove(%s, %d)\n", GET_NAME(ch).c_str(), dir);
 
     if(IS_SET(ch->mob_act, ACT_IMMOBILE))
     {
-	ring_log(NULL, "~RawMove(%s, %d): IMMOBILE\n", GET_NAME(ch), dir);
+	ring_log(NULL, "~RawMove(%s, %d): IMMOBILE\n", GET_NAME(ch).c_str(), dir);
         return false;
     }
 
-    ring_log(NULL, "special(%s, %d)\n", GET_NAME(ch), dir + 1);
+    ring_log(NULL, "special(%s, %d)\n", GET_NAME(ch).c_str(), dir + 1);
     if (special(ch, dir+1, ""))	/* Check for special routines(North is 1)*/
     {
-	ring_log(NULL, "~RawMove(%s, %d): special\n", GET_NAME(ch), dir);
+	ring_log(NULL, "~RawMove(%s, %d): special\n", GET_NAME(ch).c_str(), dir);
         return(FALSE);
     }
 
-    ring_log(NULL, "ValidMove(%s, %d)\n", GET_NAME(ch), dir);
+    ring_log(NULL, "ValidMove(%s, %d)\n", GET_NAME(ch).c_str(), dir);
     if (!ValidMove(ch, dir)) 
     {
-	ring_log(NULL, "~RawMove(%s, %d): !ValidMove\n", GET_NAME(ch), dir);
+	ring_log(NULL, "~RawMove(%s, %d): !ValidMove\n", GET_NAME(ch).c_str(), dir);
         return(FALSE);
     }
 
@@ -182,7 +182,7 @@ int RawMove(char_data *ch, int dir)
 	    act("$n bursts into tears.", FALSE, ch, 0, 0, TO_ROOM);
 	    act("You burst into tears at the thought of leaving $N",
 		FALSE, ch, 0, master, TO_CHAR);
-	    ring_log(NULL, "~RawMove(%s, %d): !Charmed\n", GET_NAME(ch), dir);
+	    ring_log(NULL, "~RawMove(%s, %d): !Charmed\n", GET_NAME(ch).c_str(), dir);
 	    return(FALSE);
 	}
     }
@@ -190,20 +190,20 @@ int RawMove(char_data *ch, int dir)
     if(NULL == (from_here = real_roomp(ch->in_room)))
     {
 	ring_log(NULL, "~RawMove(%s, %d): bad from room: %d\n",
-		 GET_NAME(ch), dir, ch->in_room);
+		 GET_NAME(ch).c_str(), dir, ch->in_room);
 	return FALSE;
     }
     if(NULL == (from_here->dir_option[dir]))
     {
 	ring_log(NULL, "~RawMove(%s, %d): illegal exit\n",
-		 GET_NAME(ch), dir);
+		 GET_NAME(ch).c_str(), dir);
 	return FALSE;
     }
     new_r = from_here->dir_option[dir]->to_room;
     if(NULL == (to_here = real_roomp(new_r)))
     {
 	ring_log(NULL, "~RawMove(%s, %d): bad to room: %d\n",
-		 GET_NAME(ch), dir, new_r);
+		 GET_NAME(ch).c_str(), dir, new_r);
 	return FALSE;
     }
 
@@ -215,7 +215,7 @@ int RawMove(char_data *ch, int dir)
        (to_here->zone != from_here->zone))
     {
 	ring_log(NULL, "~RawMove(%s, %d): stay_zone\n",
-		 GET_NAME(ch), dir);
+		 GET_NAME(ch).c_str(), dir);
 	return FALSE;
     }
 
@@ -258,7 +258,7 @@ int RawMove(char_data *ch, int dir)
                     if(!IS_AFFECTED(mount, AFF_WATERBREATH)) 
 		    {
 			ring_log(NULL, "~RawMove(%s, %d): mount !WATERBREATH\n",
-				 GET_NAME(ch), dir);
+				 GET_NAME(ch).c_str(), dir);
                         send_to_char(
 "Your mount would have to fly or swim to go there.\n\r", ch);
                         return(FALSE);
@@ -266,7 +266,7 @@ int RawMove(char_data *ch, int dir)
                     if(!IS_AFFECTED(ch, AFF_WATERBREATH)) 
 		    {
 			ring_log(NULL, "~RawMove(%s, %d): !WATERBREATH\n",
-				 GET_NAME(ch), dir);
+				 GET_NAME(ch).c_str(), dir);
                         send_to_char(
 "You would need to swim to go there.\n\r", ch);
                         return FALSE;
@@ -286,7 +286,7 @@ int RawMove(char_data *ch, int dir)
                 if (!has_boat && !IS_AFFECTED(ch, AFF_WATERBREATH)) 
 		{
 		    ring_log(NULL, "~RawMove(%s, %d): no boat\n",
-			     GET_NAME(ch), dir);
+			     GET_NAME(ch).c_str(), dir);
                     send_to_char("You need a boat to go there.\n\r", ch);
                     return(FALSE);
                 }
@@ -307,7 +307,7 @@ int RawMove(char_data *ch, int dir)
                 if(!IS_AFFECTED(mount, AFF_FLYING)) 
 		{
 		    ring_log(NULL, "~RawMove(%s, %d): mount !FLY\n",
-			     GET_NAME(ch), dir);
+			     GET_NAME(ch).c_str(), dir);
                     send_to_char(
                         "Your mount would have to fly to go there!\n\r", ch);
                     return FALSE;
@@ -316,7 +316,7 @@ int RawMove(char_data *ch, int dir)
 	    else if (!IS_AFFECTED(ch,AFF_FLYING)) 
 	    {
 		ring_log(NULL, "~RawMove(%s, %d): !FLY\n",
-			 GET_NAME(ch), dir);
+			 GET_NAME(ch).c_str(), dir);
                 send_to_char("You would have to fly to go there!\n\r",ch);
                 return(FALSE);
             }
@@ -333,7 +333,7 @@ int RawMove(char_data *ch, int dir)
             if (!IS_AFFECTED(ch,AFF_WATERBREATH)) 
 	    {
 		ring_log(NULL, "~RawMove(%s, %d): !gills\n",
-			 GET_NAME(ch), dir);
+			 GET_NAME(ch).c_str(), dir);
                 send_to_char("You would need gills to go there!\n\r",ch);
                 return(FALSE);
             }
@@ -342,7 +342,7 @@ int RawMove(char_data *ch, int dir)
 		!IS_AFFECTED(mount, AFF_WATERBREATH)) 
 	    {
 		ring_log(NULL, "~RawMove(%s, %d): mount !gills\n",
-			 GET_NAME(ch), dir);
+			 GET_NAME(ch).c_str(), dir);
                 send_to_char("Your mount would need gills to go there!\n\r",
                              ch);
                 return(FALSE);
@@ -371,7 +371,7 @@ int RawMove(char_data *ch, int dir)
         if (GET_MOVE(ch)<need_movement) 
 	{
 	    ring_log(NULL, "~RawMove(%s, %d): exhausted\n",
-		     GET_NAME(ch), dir);
+		     GET_NAME(ch).c_str(), dir);
             send_to_char("You are too exhausted.\n\r",ch);
             return(FALSE);
         }
@@ -381,14 +381,14 @@ int RawMove(char_data *ch, int dir)
         if (GET_MOVE(mount)<need_movement) 
 	{
 	    ring_log(NULL, "~RawMove(%s, %d): mount exhausted\n",
-		     GET_NAME(ch), dir);
+		     GET_NAME(ch).c_str(), dir);
             send_to_char("Your mount is too exhausted.\n\r", ch);
             return(FALSE);
         }
     }
 
     ring_log(NULL, "use_move(%s, %d)\n",
-	     GET_NAME(mount ? mount : ch), need_movement);
+	     GET_NAME(mount ? mount : ch).c_str(), need_movement);
     if (!IS_IMMORTAL(ch)) 
 	use_move(mount ? mount : ch, need_movement);
 
@@ -416,11 +416,11 @@ int RawMove(char_data *ch, int dir)
     /*
      *  nail the unlucky with traps.
      */
-    ring_log(NULL, "trap check: %s\n", GET_NAME(mount ? mount : ch));
+    ring_log(NULL, "trap check: %s\n", GET_NAME(mount ? mount : ch).c_str());
     if (CheckForMoveTrap(mount ? mount : ch, dir))
     {
 	ring_log(NULL, "~RawMove(%s, %d): trap\n",
-		 GET_NAME(ch), dir);
+		 GET_NAME(ch).c_str(), dir);
 	return(FALSE);
     }
 
@@ -455,7 +455,7 @@ int RawMove(char_data *ch, int dir)
 	ring_log(NULL, "do_death_trap\n");
         do_death_trap(ch);
 	ring_log(NULL, "~RawMove(%s, %d): death trap\n",
-		 GET_NAME(ch), dir);
+		 GET_NAME(ch).c_str(), dir);
         return(FALSE);
     }
 
@@ -473,7 +473,7 @@ int RawMove(char_data *ch, int dir)
     }
 
     ring_log(NULL, "~RawMove(%s, %d): success\n",
-	     GET_NAME(ch), dir);
+	     GET_NAME(ch).c_str(), dir);
 
     return(TRUE);
 }
@@ -483,7 +483,7 @@ int RawMove(char_data *ch, int dir)
 int MoveOne(char_data *ch, int dir) {
     int was_in;
 
-    ring_log(NULL, "MoveOne(%s, %d)\n", GET_NAME(ch), dir);
+    ring_log(NULL, "MoveOne(%s, %d)\n", GET_NAME(ch).c_str(), dir);
 
     was_in = ch->in_room;
     if (RawMove(ch, dir)) {	/* no error */
@@ -498,7 +498,7 @@ void MoveGroup(char_data *ch, int dir) {
     char_data* heap_ptr[50];
     int was_in, i, heap_top, heap_tot[50];
 
-    ring_log(NULL, "MoveGroup(%s, %d)\n", GET_NAME(ch), dir);
+    ring_log(NULL, "MoveGroup(%s, %d)\n", GET_NAME(ch).c_str(), dir);
 
     /*
      *   move the leader. (leader never duplicates)
@@ -577,12 +577,12 @@ void DisplayGroupMove(char_data *ch, int dir, int was_in, int total) {
 void do_move(COMMAND_ARGS) {
     char_data* tmp;
 
-    ring_log(NULL, "do_move(%s, %s, %d)\n", GET_NAME(ch), argument, cmd);
+    ring_log(NULL, "do_move(%s, %s, %d)\n", GET_NAME(ch).c_str(), argument, cmd);
 
     if(NULL != (tmp = FindChar(RIDDEN(ch))))
     {
 	ring_log(NULL, "mount moving: mount:%s rider:%s\n",
-		 GET_NAME(ch), GET_NAME(tmp));
+		 GET_NAME(ch).c_str(), GET_NAME(tmp).c_str());
         if (RideCheck(tmp, 0)) 
 	{
             do_move(tmp, argument, cmd);
@@ -591,10 +591,10 @@ void do_move(COMMAND_ARGS) {
 	else 
 	{
 	    ring_log(NULL, "FallOffMount(%s, %s)\n",
-		     GET_NAME(tmp), GET_NAME(ch));
+		     GET_NAME(tmp).c_str(), GET_NAME(ch).c_str());
             FallOffMount(tmp, ch);
 
-	    ring_log(NULL, "ThrowRider(%s)\n", GET_NAME(ch));
+	    ring_log(NULL, "ThrowRider(%s)\n", GET_NAME(ch).c_str());
             ThrowRider(ch, POSITION_SITTING);
         }
     }
@@ -614,7 +614,7 @@ void do_move(COMMAND_ARGS) {
 
  done:
 
-    ring_log(NULL, "~do_move(%s, %s, %d)\n", GET_NAME(ch), argument, cmd);
+    ring_log(NULL, "~do_move(%s, %s, %d)\n", GET_NAME(ch).c_str(), argument, cmd);
 }
 
 void liquid_move(char_data *ch, int was_in, int dir) {
@@ -629,14 +629,14 @@ void liquid_move(char_data *ch, int was_in, int dir) {
     if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
         if (flag)
             print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
-                     PERS(ch, tmp_ch), (const char*) dir_desc[dir]);
+                     PERS(ch, tmp_ch).c_str(), dir_desc[dir]);
         else {
             if( MobVnum(ch) != VAMPIRE_MIST )
                 print_ch(tmp_ch, "%s slithers off %s.\n\r",
-                         PERS(ch, tmp_ch), (const char*) dir_desc[dir]);
+                         PERS(ch, tmp_ch).c_str(), dir_desc[dir]);
             else
                 print_ch( tmp_ch, "%s drifts off %s.\n\r",
-                          PERS(ch, tmp_ch), (const char*) dir_desc[dir]);
+                          PERS(ch, tmp_ch).c_str(), dir_desc[dir]);
         }
     }
     END;
@@ -645,14 +645,14 @@ void liquid_move(char_data *ch, int was_in, int dir) {
     if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
         if (flag)
             print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
-                     PERS(ch, tmp_ch), (const char*) dir_from[dir]);
+                     PERS(ch, tmp_ch).c_str(), dir_from[dir]);
         else {
             if( MobVnum(ch) != VAMPIRE_MIST )
                 print_ch(tmp_ch, "%s slithers in %s.\n\r",
-                         PERS(ch, tmp_ch), (const char*) dir_from[dir]);
+                         PERS(ch, tmp_ch).c_str(), dir_from[dir]);
             else
                 print_ch(tmp_ch, "%s drifts in %s.\n\r",
-                         PERS(ch, tmp_ch), (const char*) dir_from[dir]);
+                         PERS(ch, tmp_ch).c_str(), dir_from[dir]);
         }
     }
     END;
@@ -681,16 +681,16 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total) {
         snprintf(buf[0], sizeof(buf[0]), "Someone leaves %s, riding on someone.\n\r",
                  (const char*) dirs[dir]);
         snprintf(buf[1], sizeof(buf[1]), "%s leaves %s, riding on someone.\n\r",
-                 capitalize(ch->short_descr.data()), (const char*) dirs[dir]);
+                 capitalize(ch->short_descr.c_str()), (const char*) dirs[dir]);
         snprintf(buf[2], sizeof(buf[2]), "Someone leaves %s, riding on %s.\n\r",
-                 (const char*) dirs[dir], mount->short_descr.data());
+                 (const char*) dirs[dir], mount->short_descr.c_str());
         snprintf(buf[3], sizeof(buf[3]), "%s leaves %s, riding on %s.\n\r",
-                 capitalize(ch->short_descr.data()), (const char*) dirs[dir],
-                 mount->short_descr.data());
+                 capitalize(ch->short_descr.c_str()), (const char*) dirs[dir],
+                 mount->short_descr.c_str());
     } else {
         snprintf(buf[0], sizeof(buf[0]), "Someone leaves %s.\n\r", (const char*) dirs[dir]);
         snprintf(buf[1], sizeof(buf[1]), "%s leaves %s.\n\r",
-                 capitalize(ch->short_descr.data()), (const char*) dirs[dir]);
+                 capitalize(ch->short_descr.c_str()), (const char*) dirs[dir]);
     }
 
     CHAR_IN_GDLIST(tmp_ch, real_roomp(was_in)->people)
@@ -711,16 +711,16 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total) {
         snprintf(buf[0], sizeof(buf[0]), "Someone arrives %s, riding on someone.\n\r",
                  (const char*) dir_from[dir]);
         snprintf(buf[1], sizeof(buf[1]), "%s arrives %s, riding on someone.\n\r",
-                 capitalize(ch->short_descr.data()), (const char*) dir_from[dir]);
+                 capitalize(ch->short_descr.c_str()), (const char*) dir_from[dir]);
         snprintf(buf[2], sizeof(buf[2]), "Someone arrives %s, riding on %s.\n\r",
-                 (const char*) dir_from[dir], mount->short_descr.data());
+                 (const char*) dir_from[dir], mount->short_descr.c_str());
         snprintf(buf[3], sizeof(buf[3]), "%s arrives %s, riding on %s.\n\r",
-                 capitalize(ch->short_descr.data()), (const char*) dir_from[dir],
-                 mount->short_descr.data());
+                 capitalize(ch->short_descr.c_str()), (const char*) dir_from[dir],
+                 mount->short_descr.c_str());
     } else {
         snprintf(buf[0], sizeof(buf[0]), "Someone arrives %s.\n\r", (const char*) dir_from[dir]);
         snprintf(buf[1], sizeof(buf[1]), "%s arrives %s.\n\r",
-                 capitalize(ch->short_descr.data()), (const char*) dir_from[dir]);
+                 capitalize(ch->short_descr.c_str()), (const char*) dir_from[dir]);
     }
 
     CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
@@ -775,7 +775,7 @@ void open_door(char_data *ch, int dir)
 
     rp = real_roomp(ch->in_room);
     if (rp==NULL) {
-        print_log("NULL rp in open_door() for %s.", PERS(ch,ch));
+        print_log("NULL rp in open_door() for %s.", PERS(ch,ch).c_str());
     }
 
     exitp = rp->dir_option[dir];
@@ -1425,7 +1425,7 @@ void do_follow(COMMAND_ARGS) {
     if(!*name) {
         leader = FindChar(ch->master);
         print_ch(ch, "You are currently following: %s.\n\r",
-                 ch->master ? GET_NAME(real_character(leader)) : "yourself");
+                 ch->master ? GET_REAL_NAME(leader).c_str() : "yourself");
     } else if (!(leader = get_char_room_vis(ch, name))) {
         send_to_char("I see no person by that name here!\n\r", ch);
     } else if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master)) {

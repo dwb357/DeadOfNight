@@ -179,7 +179,7 @@ bool Board::read(obj_data* obj, char_data* ch,
 1]);
 
     ring_log(NULL, "board %d: body ptr = 0x%x\n",
-             ObjVnum(obj), mMsgs[msg - 1].data());
+             ObjVnum(obj), mMsgs[msg - 1].c_str());
     if(mMsgs[msg - 1]) {
         ring_log(NULL, "board %d: body len = %d\n",
                  ObjVnum(obj), strlen(mMsgs[msg- 1]));
@@ -236,7 +236,7 @@ bool Board::write(obj_data* obj, char_data* ch,
     int len = strlen(arg) + strlen(GET_REAL_NAME(ch)) + strlen(tmstr) + 8;
 
     char temp[len];
-    snprintf(temp, len, "/%s - %s/  %s",tmstr,GET_REAL_NAME(ch),arg);
+    snprintf(temp, len, "/%s - %s/  %s",tmstr,GET_REAL_NAME(ch).c_str(),arg);
 
     mHead.push_back(temp);
     mMsgs.push_back((const char*) 0);

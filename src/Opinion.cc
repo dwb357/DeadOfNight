@@ -2,9 +2,9 @@
   Opinions about things 
   * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:23 $
-*  $Revision: 1.18.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -91,7 +91,7 @@ int AddHated(char_data *ch, char_data *pud) {
     SET_BIT(ch->mob_act, ACT_HATEFUL);
     SET_BIT(ch->hatefield, HATE_CHAR);
     if (IS_IMMORTAL(pud))
-        print_ch(pud, "---%s hates you.\n\r", GET_NAME(ch));
+        print_ch(pud, "---%s hates you.\n\r", GET_NAME(ch).c_str());
 
     return TRUE;
 }
@@ -107,7 +107,7 @@ int AddFeared(char_data *ch, char_data *pud) {
 
     if (IS_IMMORTAL(pud))
         print_ch(pud, "---%s fears you, as well they should\n\r",
-                 GET_NAME(ch));
+                 GET_NAME(ch).c_str());
 
     return TRUE;
 }
