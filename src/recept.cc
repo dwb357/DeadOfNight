@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/05/20 19:09:25 $
-*  $Revision: 1.60 $
+*  $Date: 2001/05/20 19:22:34 $
+*  $Revision: 1.61 $
 */
 
 #include "config.h"
@@ -771,8 +771,12 @@ public:
 
 	    drop_unrented(ch);
     
-	    print_see_log(ch, "%s checking out", GET_NAME(ch));
-    
+	    print_see_log(ch,
+			  "rent: %s: checkout: offer: %d  gold: %ld  room: %d",
+			  GET_REAL_NAME(ch), ch->rent_cost,
+			  GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
+			  ch->in_room);
+
 	    extract_char(ch);
 	    break;
 
