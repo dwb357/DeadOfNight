@@ -2458,7 +2458,7 @@ Mid - Air~
 time. Looking ahead of you, you see a light that is getting brighter
 and brighter with each passing minute. 
 ~
-52 12 -1 20 4049 1 0
+52 12 -1 20 4047 1 0
 S
 #4038
 Pool of Water~
@@ -2584,10 +2584,6 @@ you, you see rubble starting to fall down on you.  A bolder strikes you
 and you black out.  The next feeling you have is one of floating..... 
 ~
 52 12 0
-D4
-~
-~
-0 0 4011
 S
 #MOBILES
 #3900
