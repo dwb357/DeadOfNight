@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:13 $
-*  $Revision: 1.34 $
+*  $Date: 1999/03/17 04:25:24 $
+*  $Revision: 1.35 $
 */
 #include "config.h"
 
@@ -1084,6 +1084,7 @@ void do_dirt_throw(char_data* ch, char* arg, int cmd)
 	send_to_char("You toss some dirt up in the air.\n\r", ch);
 	act("$n tosses some dirt up in the air.",
 	    FALSE, ch, NULL, NULL, TO_ROOM);
+	return;
     }
     else if(NewSkillSave(ch, opp, SKILL_DIRT_THROW, 0, 0))
     {
@@ -1093,9 +1094,8 @@ void do_dirt_throw(char_data* ch, char* arg, int cmd)
 	act("$n tosses some dirt at you.", 
 	    FALSE, ch, NULL, opp, TO_VICT);
 	LearnFromMistake(ch, SKILL_DIRT_THROW, false);
-	damage(ch, opp, 0, 0, NULL);
     }
-    else
+    else if(!parry_check(ch, opp, SKILL_DIRT_THROW))
     {
 	send_to_char("You toss dirt in their eyes.\n\r", ch);
 	act("$n tosses dirt in $N's eyes.",
@@ -1104,9 +1104,9 @@ void do_dirt_throw(char_data* ch, char* arg, int cmd)
 	    FALSE, ch, NULL, opp, TO_VICT);
 
 	(new blinded_by_dirt(ch, opp))->requeue();
-
-	damage(ch, opp, 0, 0, NULL);
     }
+
+    damage(ch, opp, 0, 0, NULL);
 
     WAIT_STATE(ch, 4);
 }

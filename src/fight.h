@@ -1,8 +1,8 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *  $Author: dwb $
-*  $Date: 1999/02/16 05:16:32 $
-*  $Revision: 1.15 $
+*  $Date: 1999/03/05 06:56:07 $
+*  $Revision: 1.16 $
 */
 
 #ifndef FIGHT_H
@@ -69,6 +69,8 @@ void MissVictim(char_data *ch, char_data *v, int type,
 	       int w_type, obj_data* w);
 
 int sneak_test(char_data *looker, char_data *ch);
+
+bool parry_check(char_data* attack, char_data* vict, int type);
 
 #endif
 

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/17 04:25:24 $
-*  $Revision: 1.17 $
+*  $Date: 1999/06/06 23:14:55 $
+*  $Revision: 1.18 $
 */
 #include "config.h"
 
@@ -151,7 +151,7 @@ void do_bleed(char_data *ch, char* args, int cmdNo)
 
 	aggr = TRUE;
     }
-    else			// success
+    else if(!parry_check(ch, vict, SKILL_BLEED))
     {
 	int	bleed = dice(GET_MAX_LEVEL(ch), 6);
 

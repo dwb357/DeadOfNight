@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 23:52:01 $
-*  $Revision: 1.192 $
+*  $Date: 1999/06/07 02:05:52 $
+*  $Revision: 1.193 $
 */
 
 #include "config.h"
@@ -1582,9 +1582,34 @@ int SetVictFighting(char_data *ch, char_data *v)
     return(TRUE);
 }
 
-bool can_parry(char_data* vict)
+bool parry_check(char_data* attack, char_data* vict, int type)
 {
     obj_data*		shield;
+
+    switch(type)
+    {
+	// parryable spells
+    case SPELL_CHILL_TOUCH:
+    case SPELL_HARMFUL_TOUCH:
+    case SPELL_ENERGY_DRAIN:
+    case SPELL_SHOCKING_GRASP:
+    case SPELL_VAMPYRIC_TOUCH:
+    case SPELL_LIFE_DRAIN:
+
+	// parryable skills
+    case SKILL_KICK:
+    case SKILL_BASH:
+    case SKILL_TRIP:
+    case SKILL_BIND:
+    case SKILL_DIRT_THROW:
+    case SKILL_BLEED:
+    case SKILL_DISARM:
+	break;
+
+    default:
+	if(type < FIRST_WEAPON_DAMAGE || type > LAST_WEAPON_DAMAGE)
+	    return false;
+    }
 
     if(!can_do(vict, SKILL_PARRY, true))
 	return false;
@@ -1602,8 +1627,25 @@ bool can_parry(char_data* vict)
 	    return false;
     }
 
-    return (ITEM_TYPE(shield) == ITEM_ARMOR ||
-	    ITEM_TYPE(shield) == ITEM_WEAPON);
+    if(ITEM_TYPE(shield) != ITEM_ARMOR &&
+       ITEM_TYPE(shield) != ITEM_WEAPON)
+	return false;
+
+    int mod = dex_app[GET_DEX(vict)].reaction - dex_app[GET_DEX(attack)].reaction;
+	
+    vict->parry = next_pulse(next_combat(vict));
+
+    if(!NewSkillSave(vict, attack, SKILL_PARRY, mod, 0))
+    {
+	act("You parry $N's attack.", FALSE, vict, NULL, attack, TO_CHAR);
+	act("$n parries your attack.", FALSE, vict, NULL, attack, TO_VICT);
+	act("$n parries $N's attack.", FALSE, vict, NULL, attack, TO_ROOM);
+	return true;
+    }
+    else if(number(1, 6) == 1)
+	LearnFromMistake(vict, SKILL_PARRY, 1);
+
+    return false;
 }
 
 int DamageTrivia(char_data *ch, char_data *v,
@@ -1626,25 +1668,8 @@ int DamageTrivia(char_data *ch, char_data *v,
     if(IS_AFFECTED(ch, AFF_SNEAK)) 
 	bit_affect_from_char(ch, AFF_SNEAK);
 
-    if(type >= FIRST_WEAPON_DAMAGE &&
-       type <= LAST_WEAPON_DAMAGE &&
-       can_parry(v))
+    if(parry_check(ch, v, type))
     {
-	int		mod;
-	
-	mod = dex_app[GET_DEX(v)].reaction - dex_app[GET_DEX(ch)].reaction;
-	
-	if(!NewSkillSave(v, ch, SKILL_PARRY, mod, 0))
-	{
-	    act("You parry $N's attack.", FALSE, v, NULL, ch, TO_CHAR);
-	    act("$n parries your attack.", FALSE, v, NULL, ch, TO_VICT);
-	    act("$n parries $N's attack.", FALSE, v, NULL, ch, TO_ROOM);
-	    return 0;
-	}
-	else if(number(1, 6) == 1)
-	    LearnFromMistake(v, SKILL_PARRY, 1);
-
-	v->parry = next_pulse(next_combat(v));
     }
    
     if(IS_AFFECTED(v, AFF_SANCTUARY))
