@@ -1003,7 +1003,7 @@ M 0     10101     2     10113	 ; kodiak bear (middle)
 M 0     10103     1     10109    ; kodiak bear great
 G 1     10101     20          ; kodiak cloak
 M 0     10107     1     10137    ; shaitan madman
-G 1     10104     10          ; peaked hat
+G 1     10104     0          ; peaked hat
 M 0     10104     2     10108    ; bone rabbit
 G 1     10103     20          ;bone ring
 L 0     10104     10
