@@ -5,11 +5,12 @@
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2003/03/04 08:00:09 $
-*  $Revision: 1.11 $
+*  $Date: 2003/03/04 09:21:24 $
+*  $Revision: 1.12 $
  */
 
 #include <vector>
+#include <iostream>
 
 #include "sstring.h"
 
@@ -181,6 +182,16 @@ public:
         }
         // no match - so certainly no exact one.   
         return false;
+    }
+
+    void dump_tree(int indent = 0)
+    {
+        for (int id=0; id < indent; id++)
+            std::cerr << " ";
+        std::cerr << label << (content_node ? "*" : "") << std::endl;
+        for (unsigned int i = 0; i < entries.size(); ++i)
+            if (entries[i])
+                entries[i]->dump_tree(indent+2);        
     }
     
 protected:
