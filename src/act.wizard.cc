@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 22:24:28 $
-*  $Revision: 1.208 $
+*  $Date: 2002/10/23 06:04:10 $
+*  $Revision: 1.209 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1402,7 +1402,7 @@ void do_stat(COMMAND_ARGS) {
 	}
 
         /* immunities */
-        sb.append("\n\r\n\rImmune to: ");
+        sb.append("\n\rImmune to: ");
         snprintbit(k->immune, immunity_names, buf,sizeof(buf));
         sb.append(buf);
 
