@@ -42,3 +42,14 @@ create CGuild
 	level	6
 	abbrev	"Mag"
 end
+create CGuild
+	number	7
+	name	"Amazons"
+	master	"Tamrissa"
+	sponsor	"Alicia"
+	max	6
+	enlist	4
+	eject	4
+	level	5
+	abbrev	"AMZN"
+end
