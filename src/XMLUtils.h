@@ -53,7 +53,7 @@ void addTextElement(DOMDocument* document,
 
 int getIntAttribute(DOMElement* node, const char* attr, int defValue);
 
-void XMLDump(const DOMNode* node, 
+void XMLDump(const DOMNode* node,
 	     int indent = 0,
 	     bool recurse = true,
 	     ostream& str = std::cerr);

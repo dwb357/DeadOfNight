@@ -4,8 +4,8 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *  $Author: dwb $
-*  $Date: 2002/06/12 08:32:12 $
-*  $Revision: 1.14 $
+*  $Date: 2002/10/27 05:48:02 $
+*  $Revision: 1.15 $
 */
 
 
@@ -42,7 +42,7 @@ obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count, game_te
 obj_data *get_obj_in_equip_vis(char_data* ch, const char* name, game_test_func test = &true_gt_func);
 obj_data* get_obj_vis_accessible(char_data* ch, const char* name, game_test_func test = &true_gt_func);
 obj_data *get_obj_equip(char_data *ch, const char *name, game_test_func test = &true_gt_func);
-room_data *get_room_vis_world(char_data *ch, const char *name, 
+room_data *get_room_vis_world(char_data *ch, const char *name,
 			      int *count, game_test_func test);
 
 /* players only */

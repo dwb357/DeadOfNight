@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:13:00 $
-*  $Revision: 1.73 $
+*  $Date: 2002/11/09 05:14:53 $
+*  $Revision: 1.74 $
 ************************************************************************* */
 
 #include "system.h"
@@ -168,7 +168,7 @@ void write_to_q(const char *txt, txt_q *queue) {
     n->start = 0;
 
     /* Q empty? */
-    queue->push_back(n); 
+    queue->push_back(n);
 }
 
 
@@ -539,9 +539,9 @@ void close_sockets(int s) {
 
     log("Closing all sockets.");
 
-    EACH_DESCRIPTOR(desc) 
+    EACH_DESCRIPTOR(desc) {
         close_socket(desc);
-    END;
+    } END;
 
     close(s);
 }
@@ -648,22 +648,22 @@ void send_to_char(const char *messg, char_data *ch) {
 void save_all(void) {
     descriptor_data *i;
 
-    EACH_DESCRIPTOR(i) 
+    EACH_DESCRIPTOR(i) {
         char_data* tmp_char = FindChar(i->character);
         if ((tmp_char)) {
             SaveChar(NULL, tmp_char, AUTO_RENT, true);
         }
-    END;
+    } END;
 }
 
 void send_to_all_regardless(const char *messg) {
     descriptor_data *i;
 
     if (messg) {
-        EACH_DESCRIPTOR(i) 
+        EACH_DESCRIPTOR(i) {
             if (i->connected == CON_PLAYING)
                 write_to_q(messg, &i->output);
-        END;
+	} END;
     }
 }
 
@@ -671,12 +671,12 @@ void send_to_all(const char *messg) {
     descriptor_data *i;
 
     if (messg) {
-        EACH_DESCRIPTOR(i)
+        EACH_DESCRIPTOR(i) {
             char_data* tmp_char = FindChar(i->character);
             if (tmp_char && i->connected == CON_PLAYING)
                 if(!IS_WRITING(tmp_char))
                     write_to_q(messg, &i->output);
-        END;
+	} END;
     }
 }
 
@@ -685,12 +685,12 @@ void send_to_indoor(const char *messg) {
     descriptor_data *i;
 
     if (messg) {
-        EACH_DESCRIPTOR(i) 
+        EACH_DESCRIPTOR(i) {
             char_data* tmp_char = FindChar(i->character);
             if (tmp_char && i->connected == CON_PLAYING)
                 if (!OUTSIDE(tmp_char) && !IS_WRITING(tmp_char))
                     write_to_q(messg, &i->output);
-        END;
+	} END;
     }
 }
 
@@ -698,12 +698,12 @@ void send_to_outdoor(const char *messg) {
     descriptor_data *i;
 
     if (messg) {
-        EACH_DESCRIPTOR(i) 
+        EACH_DESCRIPTOR(i) {
             char_data* tmp_char = FindChar(i->character);
             if (tmp_char && i->connected == CON_PLAYING)
                 if (OUTSIDE(tmp_char) && !IS_WRITING(tmp_char))
                     write_to_q(messg, &i->output);
-        END;
+	} END;
     }
 }
 
@@ -712,13 +712,13 @@ void send_to_except(const char *messg, char_data *ch) {
     descriptor_data *i;
 
     if (messg) {
-        EACH_DESCRIPTOR(i) 
+        EACH_DESCRIPTOR(i) {
             char_data* tmp_char = FindChar(i->character);
             descriptor_data* tmp_desc = FindDescriptor(ch->desc);
             if (tmp_char && tmp_desc != i && i->connected == CON_PLAYING
                     && !IS_WRITING(tmp_char))
                 write_to_q(messg, &i->output);
-        END;
+	} END;
     }
 }
 
@@ -726,33 +726,38 @@ void send_to_except(const char *messg, char_data *ch) {
 
 void send_to_room(const char *messg, int room) {
     if (messg)
-        CHAR_IN_GDLIST(i, real_roomp(room)->people)
-            descriptor_data* tmp_desc = FindDescriptor(i->desc);
-            if (tmp_desc && !IS_WRITING(i))
-                write_to_q(messg, &tmp_desc->output);
-        END;
+    {
+        CHAR_IN_GDLIST(i, real_roomp(room)->people) {
+	    descriptor_data* tmp_desc = FindDescriptor(i->desc);
+	    if (tmp_desc && !IS_WRITING(i))
+		write_to_q(messg, &tmp_desc->output);
+	} END;
+    }
 }
-
 
 
 
 void send_to_room_except(const char *messg, int room, char_data *ch) {
     if (messg)
-        CHAR_IN_GDLIST(i, real_roomp(room)->people)
+    {
+        CHAR_IN_GDLIST(i, real_roomp(room)->people) {
             descriptor_data* tmp_desc = FindDescriptor(i->desc);
             if (i != ch && tmp_desc && !IS_WRITING(i))
                 write_to_q(messg, &tmp_desc->output);
-        END;
+	} END;
+    }
 }
 
 void send_to_room_except_two(const char *messg, int room,
                              char_data *ch1, char_data *ch2) {
     if (messg)
-        CHAR_IN_GDLIST(i, real_roomp(room)->people)
+    {
+        CHAR_IN_GDLIST(i, real_roomp(room)->people) {
             descriptor_data* tmp_desc = FindDescriptor(i->desc);
             if (i != ch1 && i != ch2 && tmp_desc && !IS_WRITING(i))
                 write_to_q(messg, &tmp_desc->output);
-        END;
+	} END;
+    }
 }
 
 
@@ -900,10 +905,10 @@ void act(const char *str, int hide_invisible, char_data *ch,
                       GET_NAME(ch).c_str(), ch->in_room, str);
             return;
         }
-        CHAR_IN_GDLIST(to, rp->people)
+        CHAR_IN_GDLIST(to, rp->people) {
             if((to != ch) && (to != (char_data*) vict_obj))
                 act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
-        END;
+	} END;
     }
 
     if((subtype = (type & (ACT_TO_ZONE|ACT_TO_WORLD|ACT_TO_IMMORT))) != 0) {
@@ -913,14 +918,14 @@ void act(const char *str, int hide_invisible, char_data *ch,
             zone = rp->zone;
 
         if(subtype == ACT_TO_ZONE) {
-            CHAR_IN_ZONE(ch->in_room, to) 
+            CHAR_IN_ZONE(ch->in_room, to)
                 if(to->in_room != ch->in_room &&
                         to != ch &&
                         to != (char_data*) vict_obj)
                     act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
             END_CIZ;
         } else {
-            EACH_CHARACTER(to) 
+            EACH_CHARACTER(to) {
                 /* if this is for mortals, elminate the inappropriate ones */
                 if(type & (ACT_TO_WORLD|ACT_TO_ZONE)) {
                     /* exclude char and victim, they've already seen it if
@@ -945,7 +950,7 @@ void act(const char *str, int hide_invisible, char_data *ch,
 
                 /* if we got this far, they might as well see it */
                 act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
-            END;
+	    } END;
         }
 
     }
@@ -1095,10 +1100,12 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets) {
         sub_write_to_char(ch, tokens, otokens, type);
 
     if (IS_SET(targets, TO_ROOM))
-        CHAR_IN_GDLIST(to, real_roomp(ch->in_room)->people)
+    {
+        CHAR_IN_GDLIST(to, real_roomp(ch->in_room)->people) {
             if (to != ch && SEND_OKAY(to))
                 sub_write_to_char(to, tokens, otokens, type);
-        END;
+	} END;
+    }
 }
 
 void immortal_prompt(descriptor_data* point) {

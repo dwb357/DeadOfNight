@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/04 23:01:23 $
-*  $Revision: 1.68 $
+*  $Date: 2002/11/07 13:12:59 $
+*  $Revision: 1.69 $
 */
 
 #include "system.h"
@@ -227,12 +227,12 @@ Variable Variables[] =
         },
         {	"intelligence",	"",
 		vtAbil,
-		CAST(char_data::abilities), 	0,	TRUST_LORD, NULL, 
+		CAST(char_data::abilities), 	0,	TRUST_LORD, NULL,
 		APPLY_INT
         },
         {	"wisdom",	"",
 		vtAbil,	
-		CAST(char_data::abilities),	0,	TRUST_LORD, NULL, 
+		CAST(char_data::abilities),	0,	TRUST_LORD, NULL,
 		APPLY_WIS
         },
         {	"dexterity",	"",
@@ -242,7 +242,7 @@ Variable Variables[] =
         },
         {	"constitution",	"",
 		vtAbil,
-		CAST(char_data::abilities),	0,	TRUST_LORD, NULL, 
+		CAST(char_data::abilities),	0,	TRUST_LORD, NULL,
 		APPLY_CON
         },
         {	"trust",	"",
@@ -491,7 +491,7 @@ static int show_variable(char_data* ch,
             len = print_ch(ch, "%-12.12s %d", (const char*) var->name, *ptr);
         }
         break;
-    
+   
     case vtAbil: {
             char_ability_data*	ptr2 = &(vict->*var->offset.mAbil);
             byte* ptr;

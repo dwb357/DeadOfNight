@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/08 19:20:59 $
-*  $Revision: 1.93 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:52 $
+*  $Revision: 1.94 $
 ************************************************************************* */
 
 #include "system.h"
@@ -239,7 +239,7 @@ void do_save(COMMAND_ARGS) {
       to autorent link dead polies OR to save them with with their current
       stuff...
       I think I fixed it! if the original body, with no stuff is in room 3,
-      then dont save him/her!! 
+      then dont save him/her!!
       */
     if(!IS_PC(ch) || (ch->in_room == ROOM_STORAGE))
         return;
@@ -376,12 +376,12 @@ void do_afk(COMMAND_ARGS) {
         strncpy(message, "$n returns to the keyboard.", sizeof(message));
     }
 
-    CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people) {
         if(ch == v)
             continue;
         else if(!is_stealthy(v, ch))
             act(message, false, ch, 0, v, TO_VICT);
-    END;
+    } END;
 }
 
 void do_flags(COMMAND_ARGS) {
@@ -519,7 +519,7 @@ void do_group(COMMAND_ARGS) {
                 act(buf,false,ch, 0, victim, TO_CHAR);
             }
 
-            EACH_FOLLOWER(victim, dude)
+            EACH_FOLLOWER(victim, dude) {
                 if(IS_AFFECTED(dude, AFF_GROUP)) {
                     char buf[256];
                     snprintf(buf,sizeof(buf),"             $N  [%d,%d,%d]",
@@ -528,18 +528,18 @@ void do_group(COMMAND_ARGS) {
                              GET_MOVE(dude));
                     act(buf,false,ch, 0, dude, TO_CHAR);
                 }
-            END
+	    } END;
         }
     } else if (ch->master) {
         act("You're busy following somebody else.",
             false, ch, 0, 0, TO_CHAR);
     } else if(!strcmp(name, "all")) {
-        EACH_FOLLOWER(ch, dude)
+        EACH_FOLLOWER(ch, dude) {
             if(!IS_AFFECTED(dude, AFF_GROUP) &&
                     !IS_SET(dude->mob_act, ACT_TRAILING) &&
                     dude->in_room == ch->in_room)
                 add_group(ch, dude);
-        END
+	} END;
     } else if (!(victim = get_char_room_vis(ch, name))) {
         send_to_char("No one here by that name.\n\r", ch);
     } else if(victim != ch && victim->master != ch->Ident()) {
@@ -586,11 +586,11 @@ void do_ungroup(COMMAND_ARGS) {
         act("You're busy following somebody else.",
             false, ch, 0, 0, TO_CHAR);
     } else if(!strcmp(name, "all")) {
-        EACH_FOLLOWER(ch, dude)
+        EACH_FOLLOWER(ch, dude) {
             if(IS_AFFECTED(dude, AFF_GROUP) &&
                     !IS_SET(dude->mob_act, ACT_TRAILING))
                 remove_group(ch, dude);
-        END;
+	} END;
     } else if (!(victim = get_char_room_vis(ch, name))) {
         send_to_char("No one here by that name.\n\r", ch);
     } else if((victim != ch && victim->master != ch->Ident()) ||
@@ -633,12 +633,12 @@ void do_split(COMMAND_ARGS) {
             IS_PC(leader))
         members++;
 
-    EACH_FOLLOWER(leader, dude)
+    EACH_FOLLOWER(leader, dude) {
         if(IS_AFFECTED(dude, AFF_GROUP) &&
                 dude->in_room == ch->in_room &&
                 IS_PC(dude))
             members++;
-    END
+    } END;
 
     if(!members) {
         send_to_char("Attempt to split among 0 players.\n\r"
@@ -669,7 +669,7 @@ void do_split(COMMAND_ARGS) {
             send_to_char(buf, leader);
     }
 
-    EACH_FOLLOWER(leader, dude)
+    EACH_FOLLOWER(leader, dude) {
         if(IS_AFFECTED(dude, AFF_GROUP) &&
                 dude->in_room == ch->in_room &&
                 IS_PC(dude) &&
@@ -677,7 +677,7 @@ void do_split(COMMAND_ARGS) {
             GET_GOLD(dude) += split;
             GET_GOLD(ch) -= split;
         }
-    END
+    } END;
 }
 
 void do_quaff(COMMAND_ARGS) {
@@ -900,7 +900,7 @@ void do_use(COMMAND_ARGS) {
 
 	if(0 != tmp_target)
 	{
-	    if (typeid(*tmp_target)==typeid(char_data)) 
+	    if (typeid(*tmp_target)==typeid(char_data))
 	    {
 		act("$n points $p at $N.",
 		    true, ch, stick, tmp_target, TO_ROOM);
@@ -909,7 +909,7 @@ void do_use(COMMAND_ARGS) {
 		act("$n points $p at you.",
 		    true, ch, stick, tmp_target, TO_VICT);
 	    }
-	    else if(typeid(*tmp_target)==typeid(obj_data)) 
+	    else if(typeid(*tmp_target)==typeid(obj_data))
 	    {
 		act("$n points $p at $P.",
 		    true, ch, stick, tmp_target, TO_ROOM);

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/22 09:33:01 $
-*  $Revision: 1.23 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:20 $
+*  $Revision: 1.24 $
  ************************************************************************* */
 
 #include "system.h"
@@ -135,7 +135,7 @@ bool IsRideable( char_data *ch) {
     return IS_SET(ch->mob_act, ACT_STEED);
 }
 
-void use_mana(char_data* ch, word mana) 
+void use_mana(char_data* ch, word mana)
 {
     ch->mana = bound((word) 0, (word) (ch->mana - mana), GET_MAX_MANA(ch));
 
@@ -144,7 +144,7 @@ void use_mana(char_data* ch, word mana)
     update_regens(ch, updateMana);
 }
 
-void use_move(char_data* ch, word move) 
+void use_move(char_data* ch, word move)
 {
     ch->move = bound((word) 0, (word) (ch->move - move), GET_MAX_MOVE(ch));
 
@@ -154,7 +154,7 @@ void use_move(char_data* ch, word move)
 }
 
 
-void use_hp(char_data* ch, word hit) 
+void use_hp(char_data* ch, word hit)
 {
     ch->hit = bound((word) -10, (word) (ch->hit - hit), GET_MAX_HIT(ch));
 

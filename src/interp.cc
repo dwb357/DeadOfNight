@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:20 $
-*  $Revision: 1.120 $
+*  $Date: 2002/11/09 05:14:55 $
+*  $Revision: 1.121 $
 */
 
 #include "system.h"
@@ -148,11 +148,11 @@ void hide_test(char_data *ch, int cmd) {
 	|| affected_by_spell(ch, SKILL_CHAMELEON)
 	|| affected_by_spell(ch, SKILL_CAMOUFLAGE))
         return;
-        
+       
     /* special case for inside do_move */
     if (IS_AFFECTED(ch, AFF_SNEAK) && (cmd == 0))
-        return; 
-        
+        return;
+       
     /* special sneak protected command list */
     if (IS_AFFECTED(ch, AFF_SNEAK))
         for (const int* ptr = sneak_legal ; *ptr ; ++ptr)
@@ -239,7 +239,7 @@ void command_interpreter(char_data *ch, char *argument, int expand) {
     real_level = GetRealLevel(ch);
 
     if((!IS_GOD(ch) && (real_level < cmd->minimum_level)) ||
-            (cmd->godcmd && !IS_SET(ch->god_cmds, cmd->godcmd))) {  
+            (cmd->godcmd && !IS_SET(ch->god_cmds, cmd->godcmd))) {
        send_to_char("Arglebargle, glop-glyf!?!\n\r", ch);
     } else if(ch->timers[CRAFT_TIMER] &&
               (IS_SET(ch->mob_act, ACT_CONCEN) ?
@@ -414,7 +414,7 @@ void set_connected(descriptor_data* d, int state) {
             char_data* tmp_char = FindChar(d->character);
             if (tmp_char)
                 create_player(tmp_char);
-            else 
+            else
                 print_log("silly stuff in set_connected CON_AUTH");
             return;
         } else {
@@ -443,7 +443,7 @@ void set_connected(descriptor_data* d, int state) {
     char_data* tmp_char = FindChar(d->character);
     switch(state) {
     case CON_PLAYING:
-        if (tmp_char) 
+        if (tmp_char)
             enter_game(d, tmp_char->hometown);
         else
             print_log("silly stuff in CON_PLAYING in set_connected");
@@ -616,7 +616,7 @@ bool check_reconnect(descriptor_data* d) {
     const char*	conn = GET_REAL_NAME(tmp_char);
     char_data*	ch = 0;
 
-    EACH_CHARACTER(ch) 
+    EACH_CHARACTER(ch) {
         descriptor_data* tmp_desc = FindDescriptor(ch->desc);
         if(tmp_desc != d &&
                 ch != tmp_char &&
@@ -625,7 +625,7 @@ bool check_reconnect(descriptor_data* d) {
             reconnect(d, ch);
             return true;
         }
-    END;
+    } END;
 
     return false;
 }
@@ -715,7 +715,7 @@ void create_player(char_data* ch) {
     // do one last check for player dupping before entering the game
     // We can't just use the check reconnect, because the passwds might
     // be different (different people creating same char at same time)
-    EACH_CHARACTER(tch) 
+    EACH_CHARACTER(tch) {
         if(tch->desc != ch->desc &&
                 tch != ch &&
                 IS_PC(tch) &&
@@ -726,7 +726,7 @@ void create_player(char_data* ch) {
             set_connected(tmp_desc, CON_NAME);
             return;
         }
-    END;
+    } END;
 
     print_log("%s(%s) New Character",
               ch->name.c_str(), tmp_desc->hostname.c_str());

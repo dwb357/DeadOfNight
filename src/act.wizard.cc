@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/08 19:21:00 $
-*  $Revision: 1.224 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:52 $
+*  $Revision: 1.225 $
 ************************************************************************* */
 
 #include "system.h"
@@ -85,10 +85,10 @@ void CreateOneRoom(dword loc_nr);
 void stop_all_followers(char_data *ch) {
     register char_data *i;
 
-    EACH_CHARACTER(i)
+    EACH_CHARACTER(i) {
         if (i->master==ch->Ident())
             stop_follower(i, false);
-    END;
+    } END;
 }
 
 void trans_affects(char_data *from, char_data *to) {
@@ -231,7 +231,7 @@ void do_auth(COMMAND_ARGS) {
       */
     done = false;
 
-    EACH_DESCRIPTOR(d) 
+    EACH_DESCRIPTOR(d) {
         char_data* tmp_char = FindChar(d->character);
         if((tmp_char) && tmp_char->name &&
                 d->connected == CON_AUTH) {
@@ -264,7 +264,7 @@ void do_auth(COMMAND_ARGS) {
                     break;
             }
         }
-    END;
+    } END;
 
 
     /*
@@ -395,7 +395,7 @@ void do_instazone(COMMAND_ARGS) {
             /*
              *  first write out monsters
              */
-            CHAR_IN_GDLIST(p, room->people)
+            CHAR_IN_GDLIST(p, room->people) {
                 if (IS_NPC(p)) {
                     com = 'M';
                     arg1 = MobVnum(p);
@@ -417,7 +417,7 @@ void do_instazone(COMMAND_ARGS) {
                             }
                         }
                     }
-                    OBJ_IN_GDLIST(o, p->carrying)
+                    OBJ_IN_GDLIST(o, p->carrying) {
                         if (o->item_number >= 0) {
                             com = 'G';
                             arg1 = ObjVnum(o);
@@ -426,14 +426,14 @@ void do_instazone(COMMAND_ARGS) {
                             Zwrite(fp, com, 1, arg1, arg2, arg3, OBJ_SHORT(o));
                             RecZwriteObj(fp, o);
                         }
-                    END;
+		    } END;
                 }
-            END;
+	    } END;
 
             /*
              *  write out objects in rooms
              */
-            OBJ_IN_GDLIST(o, room->contents)
+            OBJ_IN_GDLIST(o, room->contents) {
                 if (o->item_number >= 0) {
                     com = 'O';
                     arg1 = ObjVnum(o);
@@ -442,7 +442,7 @@ void do_instazone(COMMAND_ARGS) {
                     Zwrite(fp, com, 0, arg1, arg2, arg3, OBJ_SHORT(o));
                     RecZwriteObj(fp, o);
                 }
-            END;
+	    } END;
 
             /*
              *  lastly.. doors
@@ -595,7 +595,7 @@ void do_emote(COMMAND_ARGS) {
 
 
 
-void do_echo(COMMAND_ARGS) 
+void do_echo(COMMAND_ARGS)
 {
     char buf[MAX_INPUT_LENGTH + 3];
 
@@ -661,9 +661,9 @@ void do_trans(COMMAND_ARGS) {
             send_to_char("Ok.\n\r",ch);
         }
     } else			/* Trans All */ {
-        EACH_DESCRIPTOR(i) 
+        EACH_DESCRIPTOR(i) {
             char_data* tmp_char = FindChar(i->character);
-            if (!tmp_char || (GET_TRUST(ch) < GET_TRUST(tmp_char))) 
+            if (!tmp_char || (GET_TRUST(ch) < GET_TRUST(tmp_char)))
                 continue;
             if (tmp_char != ch && i->connected == CON_PLAYING) {
                 victim = tmp_char;
@@ -675,7 +675,7 @@ void do_trans(COMMAND_ARGS) {
                 act("$n has transferred you!",false,ch,0,victim,TO_VICT);
                 do_look(victim,"",15);
             }
-        END;
+	} END;
 
         send_to_char("Ok.\n\r",ch);
     }
@@ -749,13 +749,13 @@ void do_at(COMMAND_ARGS) {
     command_interpreter(ch, command, 0);
 
     /* check if the guy's still there */
-    CHAR_IN_GDLIST(target_mob, real_roomp(location)->people)
+    CHAR_IN_GDLIST(target_mob, real_roomp(location)->people) {
         if (ch == target_mob) {
             char_from_room(ch);
             char_to_room(ch, original_loc);
             break;
         }
-    END;
+    } END;
 }
 
 
@@ -853,11 +853,11 @@ void do_goto(COMMAND_ARGS) {
     }
 
     if(IS_SET(ch->flags, PLR_STEALTH)) {
-        CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
+        CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people) {
             if((ch != v) && !is_stealthy(v, ch)) {
                 act("$n steps into the shadows.", false, ch, 0, v, TO_VICT);
             }
-        END;
+	} END;
     } else {
         act("$n steps into the shadows.", false, ch, 0, 0, TO_ROOM);
     }
@@ -875,11 +875,11 @@ void do_goto(COMMAND_ARGS) {
     char_to_room(ch, location);
 
     if(IS_SET(ch->flags, PLR_STEALTH)) {
-        CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
+        CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people) {
             if((ch != v) && !is_stealthy(v, ch)) {
                 act("$n slowly fades into existence.", true, ch, 0,v,TO_VICT);
             }
-        END;
+	} END;
     } else {
         act("$n slowly fades into existence.", true, ch, 0, 0, TO_ROOM);
     }
@@ -952,7 +952,7 @@ void affects_stat(game_data* k, string_block& sb) {
                             snprintbit((*aff)->bitvector(i), affected_bits, buf, sizeof(buf));
                         else if (typeid(*k)==typeid(room_data))
                             snprintbit((*aff)->bitvector(i), room_bits, buf, sizeof(buf));
-                        else 
+                        else
                             snprintf(buf, sizeof(buf), "Shouldn't be happening.");
                         sb.append(buf);
                         sb.append("\n\r");
@@ -1058,7 +1058,7 @@ void do_stat(COMMAND_ARGS) {
         }
 
         sb.append("\n\r------- Chars present -------\n\r");
-        CHAR_IN_GDLIST(k, rm->people)
+        CHAR_IN_GDLIST(k, rm->people) {
             if(CAN_SEE(ch, k)) {
                 sb.append(GET_NAME(k));
                 if(IS_NPC(k)) {
@@ -1070,11 +1070,11 @@ void do_stat(COMMAND_ARGS) {
                 } else
                    sb.append("(PC)\n\r");
             }
-        END;
+	} END;
 
         if(!rm->lurkers.empty()) {
             sb.append("\n\r------- Lurkers present -------\n\r");
-            CHAR_IN_GDLIST(k, rm->lurkers)
+            CHAR_IN_GDLIST(k, rm->lurkers) {
                 sb.append(GET_NAME(k));
                 if(IS_NPC(k)) {
                     if(IS_SET(k->mob_act, ACT_POLYSELF))
@@ -1084,7 +1084,7 @@ void do_stat(COMMAND_ARGS) {
                         sb.append("(MOB)\n\r");
                 } else
                     sb.append("(PC)\n\r");
-            END;
+	    } END;
         }
 
         if(rm->deaths.size()) {
@@ -1099,10 +1099,10 @@ void do_stat(COMMAND_ARGS) {
         }
 
         sb.append("\n\r--------- Contents ----------\n\r");
-        OBJ_IN_GDLIST(j, rm->contents)
+        OBJ_IN_GDLIST(j, rm->contents) {
             sb.append(OBJ_NAME(j));
             sb.append("\n\r");
-        END;
+	} END;
 
         sb.append("\n\r------- Exits defined -------\n\r");
         for (int i = 0; i <= 5; i++) {
@@ -1356,12 +1356,12 @@ void do_stat(COMMAND_ARGS) {
             sb.printf("Master is '%s'\n\r",
                       (leader ? GET_NAME(leader).c_str() : "NOBODY"));
             sb.append("Followers are:");
-            EACH_FOLLOWER(k, fol)
+            EACH_FOLLOWER(k, fol) {
                 if(CAN_SEE(k, fol)) {
                     sb.append("\n\r    ");
                     sb.append(GET_NAME(fol));
                 }
-            END
+	    } END;
         }
 
         /*  race, action pointer */
@@ -1668,7 +1668,7 @@ void do_stat(COMMAND_ARGS) {
                             sb.printf("    Affects: %s no. %d By %d\n\r", buf2, (at->modifier>>16) & 0xffff, at->modifier & 0xffff );
                     }
                     break;
-                    
+                   
                 default:
                     sb.printf("    Affects: %s By %ld\n\r", buf2,
                               at->modifier);
@@ -1700,7 +1700,7 @@ void do_viewfile(COMMAND_ARGS) {
         return;
     }
     descriptor_data* tmp_desc = FindDescriptor(ch->desc);
-    if (tmp_desc) 
+    if (tmp_desc)
         page_string(tmp_desc,bigbuf,1);
     else
         print_log("dodgy stuff going on in do_viewfile");
@@ -2020,7 +2020,7 @@ public:
 
             print_log("shutdown occuring: %s", ctime((time_t*) &now));
 
-            EACH_DESCRIPTOR(d) 
+            EACH_DESCRIPTOR(d) {
                 char_data* tmp_char = FindChar(d->character);
                 if (!d->connected && (tmp_char)) {
                     send_to_char("The demi-lich has forced you to 'wake'.\n\r",
@@ -2036,7 +2036,7 @@ public:
                                  tmp_char);
                     do_save(tmp_char, "", 69);
                 }
-            END;
+	    } END;
 
             send_to_all_regardless("\n\rThe world explodes, scattering bits of humanity across the universe.\n\r\n\r");
 
@@ -2343,7 +2343,7 @@ void do_force(COMMAND_ARGS) {
 	send_to_char("You can't force someone to do that!\n\r", ch);
     else if (!str_cmp("all", name))	// force all
     {
-	EACH_DESCRIPTOR(i) 
+	EACH_DESCRIPTOR(i) {
 	    char_data* tmp_char = FindChar(i->character);
 	    if (tmp_char != ch && i->connected == CON_PLAYING) {
 		vict = tmp_char;
@@ -2352,7 +2352,7 @@ void do_force(COMMAND_ARGS) {
 		    command_interpreter(vict, to_force, 1);
 		}
 	    }
-	END;
+        } END;
 	send_to_char("Ok.\n\r", ch);
     } else if(!str_cmp("room", name))	// force room
     {
@@ -2363,12 +2363,12 @@ void do_force(COMMAND_ARGS) {
 	    return;
 	}
 
-	CHAR_IN_GDLIST(vict, rp->people)
+	CHAR_IN_GDLIST(vict, rp->people) {
 	    if(IS_PC(vict) && GET_TRUST(ch) > GET_TRUST(vict)) {
 		act(buf, false, ch, 0, vict, TO_VICT);
 		command_interpreter(vict, to_force, 1);
 	    }
-	END;
+	} END;
 	send_to_char("Ok.\n\r", ch);
     } else				// force <name>
     {
@@ -2448,7 +2448,7 @@ void do_csocket(COMMAND_ARGS) {
     else if (i <= 0)
 	send_to_char("Number must be greater than 0.\n\r", ch);
     else {
-	EACH_DESCRIPTOR(d) 
+	EACH_DESCRIPTOR(d) {
 	    if (d->descriptor == i) {
 	        char_data* tmp_char= FindChar(d->character);
 		if((tmp_char) && GET_TRUST(ch) < GET_TRUST(tmp_char))
@@ -2460,7 +2460,7 @@ void do_csocket(COMMAND_ARGS) {
 
 		return;
 	    }
-	END;
+	} END
 
 	send_to_char("Sorry, I couldn't find that socket.\n\r", ch);
     }
@@ -2539,7 +2539,7 @@ void do_make(COMMAND_ARGS) {
 	char_to_room(mob, ch->in_room);
 
 	act("$n has summoned $N from the ether!", false, ch, 0, mob, TO_ROOM);
-	print_ch(ch, "You load %s #m%d\n", 
+	print_ch(ch, "You load %s #m%d\n",
 		 GET_NAME(mob).c_str(), mob->GlobalIdent());
     } else if (is_abbrev(type, "object")) {
 	if (number<0)
@@ -2598,7 +2598,7 @@ void do_make(COMMAND_ARGS) {
 
 	obj_to_char(obj, ch);
 	act("$n grabs $p from nothingness!", false, ch, obj, 0, TO_ROOM);
-	print_ch(ch, "You now have %s #o%d\n", 
+	print_ch(ch, "You now have %s #o%d\n",
 		 OBJ_SHORT(obj).c_str(), obj->GlobalIdent());
     } else if (is_abbrev(type, "room")) {
 	int	start, end;
@@ -2725,13 +2725,13 @@ void do_make(COMMAND_ARGS) {
 class purge_one_room : public RoomIterator
 {
 public:
-    purge_one_room(int start, int end) 
+    purge_one_room(int start, int end)
     {
 	mStart = start;
 	mEnd = end;
     }
 
-    bool operator()(room_data* rp) 
+    bool operator()(room_data* rp)
     {
 	char_data	*ch;
 	obj_data	*obj;
@@ -2740,13 +2740,13 @@ public:
 	    rp->number < mStart || rp->number > mEnd)
 	    return false;
 
-	while(!rp->people.empty()) 
+	while(!rp->people.empty())
 	{
 	    ch = FindChar(rp->people.back());
-	    if (ch) 
+	    if (ch)
 	    {
 		send_to_char(
-"A god strikes the heavens making the ground around you erupt into a\n\r", 
+"A god strikes the heavens making the ground around you erupt into a\n\r",
 			     ch);
 		send_to_char(
 "fluid fountain boiling into the ether.  All that's left is the Void\n\r.",
@@ -2771,7 +2771,7 @@ public:
 		obj_from_room(obj);
 		obj_to_room(obj, ROOM_NULL);	/* send item to the void */
 	    }
-	    else 
+	    else
 	    {
 		print_log(
 "Bad stuff happening in purge_one_room with contents");
@@ -2835,13 +2835,13 @@ void do_purge(COMMAND_ARGS) {
             argument = one_argument(argument, name);
             if (0==str_cmp("room", name)) {
 		int start, end;
-                if (GET_TRUST(ch)<TRUST_IMP) 
+                if (GET_TRUST(ch)<TRUST_IMP)
 		{
                     send_to_char("I'm sorry, Dave.  I can't let you do that.\n\r", ch);
                     return;
                 }
                 argument = one_argument(argument,name);
-                if (!isdigit(*name)) 
+                if (!isdigit(*name))
 		{
                     send_to_char("purge room start [end]\n\r",ch);
                     return;
@@ -2850,7 +2850,7 @@ void do_purge(COMMAND_ARGS) {
                 argument = one_argument(argument,name);
 		end = isdigit(*name) ? atoi(name) : start;
 
-                if (start==0 || end==0) 
+                if (start==0 || end==0)
 		{
                     send_to_char("usage: purge room start [end]\n\r", ch);
                     return;
@@ -2883,10 +2883,10 @@ void do_purge(COMMAND_ARGS) {
             act("$n purges the room.\n\r",
                 false, ch, 0, 0, TO_ROOM);
 
-        CHAR_IN_GDLIST(vict, real_roomp(ch->in_room)->people)
+        CHAR_IN_GDLIST(vict, real_roomp(ch->in_room)->people) {
 	    if(!IS_PC(vict))
 		purge_char(vict);
-        END;
+	} END;
 
         OBJ_IN_GDLIST(obj, real_roomp(ch->in_room)->contents)
 	    if(!IS_OBJ_STAT(obj, ITEM_NOPURGE) || all)
@@ -2898,7 +2898,7 @@ void do_purge(COMMAND_ARGS) {
 }
 
 void purge_char(char_data* vict) {
-    if(vict->orig) 
+    if(vict->orig)
         do_return(vict, "", 0);
     else
         extract_char(vict);
@@ -3050,7 +3050,7 @@ void do_start(char_data *ch) {
         SpaceForSkills(ch);
 
     for (i = 0; i <= MAX_SKILLS - 1; i++)	{
-        if (GET_TRUST(ch) < TRUST_IMP) 
+        if (GET_TRUST(ch) < TRUST_IMP)
 	    SET_SKILL(ch, i, 0, false);
 	else
 	    SET_SKILL(ch, i, 100, false);
@@ -3248,10 +3248,10 @@ void do_restore(COMMAND_ARGS) {
             return;
         }
 
-        EACH_CHARACTER(victim)
+        EACH_CHARACTER(victim) {
             if(IS_PC(victim))
                 restore_one(victim, ch);
-        END;
+	} END;
     } else if(!strcmp(buf, "room")) {
         room_data*	rp = real_roomp(ch->in_room);
 
@@ -3265,10 +3265,10 @@ void do_restore(COMMAND_ARGS) {
             return;
         }
 
-        CHAR_IN_GDLIST(victim, rp->people)
+        CHAR_IN_GDLIST(victim, rp->people) {
 	    if(IS_PC(victim))
 		restore_one(victim, ch);
-        END;
+	} END;
     } else if(!(victim = get_char_vis(ch, buf)))
         send_to_char("No-one by that name in the world.\n\r",ch);
     else
@@ -3284,7 +3284,7 @@ public:
     }
     ~PrintRoom(void) {}
 
-    virtual bool operator()(room_data* rp) 
+    virtual bool operator()(room_data* rp)
     {
 	char buf2[MAX_STRING_LENGTH];
 
@@ -3307,7 +3307,7 @@ private:
 class PrintFlaggedRoom : public PrintRoom
 {
 public:
-    PrintFlaggedRoom(string_block& sb, FLAGS flags) 
+    PrintFlaggedRoom(string_block& sb, FLAGS flags)
 	: PrintRoom(sb), mFlags(flags)
     {
     }
@@ -3356,9 +3356,9 @@ public:
 	room_direction_data *exitp;
 	int i;
 
-	for (i = 0; i < 6; i++) 
+	for (i = 0; i < 6; i++)
 	{
-	    if ((exitp = EXIT(rp, i))) 
+	    if ((exitp = EXIT(rp, i)))
 	    {
 		if (real_roomp(exitp->to_room) == NULL)
 		    mSB.printf("  %d: invalid exit to room %d.\n\r",
@@ -3387,7 +3387,7 @@ public:
 
     bool operator()(room_data* rp)
     {
-	for (int i = 0; i < 6; i++) 
+	for (int i = 0; i < 6; i++)
 	    if (EXIT(rp, i) && EXIT(rp, i)->to_room == mTarget)
 		mSB.printf("  %d:  %s exit.\n\r", rp->number, dirs[i]);
 	if (rp->tele_time > 0 && rp->tele_targ == mTarget)
@@ -3540,7 +3540,7 @@ void do_show(COMMAND_ARGS) {
 	{
 	    sb.printf("Illegal zone #%d\n\r", zone);
         }
-	else 
+	else
 	{
 	    int bottom, top;
 
@@ -3913,10 +3913,10 @@ void do_judge(COMMAND_ARGS) {
 	      IS_SET(victim->flags, PLR_LOSER) ||
 	      IS_SET(victim->flags, PLR_THIEF) ) ) {
 
-            EACH_CHARACTER(i)
+            EACH_CHARACTER(i) {
                 if(MobHasProc(i, bounty_hunter))
                     RemHated(i, ch );
-            END;
+	    } END;
         }//end bigass iff
     }//end long else
 }//end func
@@ -4070,7 +4070,7 @@ void bolt_target(char_data* ch, char_data* victim) {
             false, ch, NULL, victim, ACT_TO_ROOM | ACT_TO_WORLD | ACT_TO_ZONE);
         act("$n throws a lightning bolt which you casually return.",
             false, ch, NULL, victim, TO_VICT);
-            
+           
 	ch->hit = ch->mana = ch->move = 1;
     } else {
         act("You strike $N down with a lightning bolt.",
@@ -4104,17 +4104,17 @@ void do_bolt(COMMAND_ARGS) {
 
     } else if (GET_TRUST(ch)>=TRUST_LORD){
         descriptor_data* i;
-        EACH_DESCRIPTOR(i) 
+        EACH_DESCRIPTOR(i) {
             char_data* tmp_char = FindChar(i->character);
             if (tmp_char && CAN_SEE(ch,tmp_char))
                 bolt_target(ch, tmp_char);
-        END;
+	} END;
     } else {
         send_to_char("Oh no you don't!\n\r", ch);
     }
 }
 
-void do_notes(COMMAND_ARGS) 
+void do_notes(COMMAND_ARGS)
 {
     char	name[MAX_INPUT_LENGTH];
     char_data*	victim;

@@ -4,9 +4,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:03:05 $
-*  $Revision: 1.21 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:42 $
+*  $Revision: 1.22 $
  */
 
 #include "util_mem.h"
@@ -47,7 +47,7 @@ public:
          else
              return NULL;
     }
-    
+
 
     // abort this event, this routine may wind up getting called while
     // the event is active...

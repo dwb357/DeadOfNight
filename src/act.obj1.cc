@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:12:58 $
-*  $Revision: 1.53 $
+*  $Date: 2002/11/09 05:14:51 $
+*  $Revision: 1.54 $
 ************************************************************************* */
 
 #include "system.h"
@@ -229,12 +229,12 @@ void do_get(COMMAND_ARGS) {
             sub = 0;
             found = false;
             fail = false;
-            OBJ_IN_GDLIST(obj, real_roomp(ch->in_room)->contents)
+            OBJ_IN_GDLIST(obj, real_roomp(ch->in_room)->contents) {
                 if (CAN_SEE_OBJ(ch, obj)) {
                     found = true;
                     fail = get_object(ch, obj, NULL, false);
                 }
-            END
+	    } END;
 
             if (found)
                 send_to_char("OK.\n\r", ch);
@@ -293,13 +293,13 @@ void do_get(COMMAND_ARGS) {
                         act("$P must be opened first.",1,ch,0,sub,TO_CHAR);
                         fail = true;
                     } else {
-                        OBJ_IN_GDLIST(obj, sub->contains)
+                        OBJ_IN_GDLIST(obj, sub->contains) {
                             /* check for trap (jdb - 11/9) */
                             if(CAN_SEE_OBJ(ch, obj)) {
                                 found = true;
                                 fail = !get_object(ch, obj, sub, false);
                             }
-                        END;
+			} END;
                     }
                     if (!found && !fail) {
                         print_ch(ch,"You do not see anything in %s.\n\r",
@@ -323,7 +323,7 @@ void do_get(COMMAND_ARGS) {
         }
         break;
         /*
-           take ??? from ???   (is it??) 
+           take ??? from ???   (is it??)
            */
 
     case 6: {
@@ -486,9 +486,9 @@ void do_drop(COMMAND_ARGS) {
             if (ch->carrying.empty()) {
                 send_to_char("You do not seem to have anything.\n\r", ch);
             } else {
-                OBJ_IN_GDLIST(tmp, ch->carrying)
+                OBJ_IN_GDLIST(tmp, ch->carrying) {
                     drop_object(ch, tmp, false);
-                END;
+		} END;
 
                 if(NODUPLICATES)
                     do_save(ch, "", 0);
@@ -850,7 +850,7 @@ void do_give(COMMAND_ARGS) {
                     (amount > 100000) &&
                     (GET_TRUST(ch) < TRUST_IMP)) {
                 print_see_log(ch, "%s gave %d coins to %s",
-                              GET_REAL_NAME(ch).c_str(), 
+                              GET_REAL_NAME(ch).c_str(),
 			      amount, GET_REAL_NAME(vict).c_str());
             }
         }
@@ -891,11 +891,11 @@ void do_give(COMMAND_ARGS) {
         // returning items as we go when doing give all.object
         if (num==-1) {
             num++;
-            OBJ_IN_GDLIST(obj2, ch->carrying)
+            OBJ_IN_GDLIST(obj2, ch->carrying) {
                 if(isname(obj_name, OBJ_NAME(obj2)) && CAN_SEE_OBJ(ch, obj2)) {
                     num++;
                 }
-            END;         
+	    } END;
         }
 
         while (num != 0) {

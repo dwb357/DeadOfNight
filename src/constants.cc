@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/26 02:03:33 $
-*  $Revision: 1.93 $
+*  $Author: smith $
+*  $Date: 2002/11/04 13:02:15 $
+*  $Revision: 1.94 $
 ************************************************************************* */
 
 #include "system.h"
@@ -896,7 +896,7 @@ const char* player_bits[] = {
     "NOTITLE",
     "UID",
     "ANON",
-    "SAY-IC" 
+    "SAY-IC"
     "\n"
 };
 

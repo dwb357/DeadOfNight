@@ -1,10 +1,10 @@
 /*
-  Opinions about things 
+  } Opinions about things
   * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 21:59:45 $
-*  $Revision: 1.20 $
+*  $Author: smith $
+*  $Date: 2002/11/07 13:12:57 $
+*  $Revision: 1.21 $
 */
 
 #include "system.h"
@@ -264,10 +264,10 @@ char_data *FindAHatee(char_data *ch) {
     if (ch->in_room < 0)
         return NULL;
 
-    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people) {
         if (Hates(ch, tmp_ch) && CAN_SEE(ch, tmp_ch))
             return tmp_ch;
-    END;
+    } END;
 
     return NULL;
 }
@@ -276,11 +276,11 @@ char_data *FindAFearee(char_data *ch) {
     if (ch->in_room < 0)
         return NULL;
 
-    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people) {
         if (Fears(ch, tmp_ch) && (CAN_SEE(ch, tmp_ch))) {
             return tmp_ch;
         }
-    END;
+    } END;
 
     return NULL;
 }

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:18 $
-*  $Revision: 1.78 $
+*  $Date: 2002/11/09 05:14:54 $
+*  $Revision: 1.79 $
  */
 
 #include "system.h"
@@ -51,7 +51,7 @@ bool is_empty(int zone_nr);
 void randomize_mob(char_data* ch);
 
 /* for setting zone flags */
-class zone_flag : public RoomIterator 
+class zone_flag : public RoomIterator
 {
 public:
     zone_flag(word zone, FLAGS add, FLAGS del)
@@ -618,7 +618,7 @@ void reset_zone(int zone, int init) {
                     print_log("Problem loading object %d",
                               virt_object((*cmd).arg1));
                 } else {
-                    if (obj->cost_per_day!=-1&&obj_index[(*cmd).arg1].limit==1) 
+                    if (obj->cost_per_day!=-1&&obj_index[(*cmd).arg1].limit==1)
                         print_log("Item %s, has load limit 1 and is rentable",OBJ_NAME(obj).c_str());
                     obj_to_room(obj, (*cmd).arg3);
                     (*cmd).succ = 1;
@@ -796,13 +796,13 @@ void Zwrite (FILE *fp, char cmd, int tf, int arg1, int arg2, int arg3,
 void RecZwriteObj(FILE *fp, obj_data *o) {
     if (ITEM_TYPE(o) == ITEM_CONTAINER) {
 
-        OBJ_IN_GDLIST(obj, o->contains)
+        OBJ_IN_GDLIST(obj, o->contains) {
             Zwrite(fp, 'P', 1,
                    ObjVnum(obj),
                    obj_index[obj->item_number].number,
                    ObjVnum(obj), OBJ_SHORT(obj));
             RecZwriteObj(fp, obj);
-        END;
+	} END;
     }
 }
 
@@ -875,14 +875,14 @@ void room_remove(int key) {
 
 }
 
-bool RoomIterator::iterate(void) 
+bool RoomIterator::iterate(void)
 {
 #if HASH
     hash_iterate(&room_db, func, data);
 #else
     register int	i;
 
-    for(i = 0 ; i <= top_of_world ; i++) 
+    for(i = 0 ; i <= top_of_world ; i++)
     {
         room_data  *temp;
 
@@ -898,7 +898,7 @@ bool RoomIterator::iterate(void)
 
 bool zone_flag::operator()(room_data* rp)
 {
-    if (mZone == rp->zone) 
+    if (mZone == rp->zone)
     {
         SET_BIT(rp->room_flags, mAddFlags);
         REMOVE_BIT(rp->room_flags, mDelFlags);
@@ -910,7 +910,7 @@ bool zone_flag::operator()(room_data* rp)
 /*
 **  this duplicates the code in room_find, because it is much quicker this way.
 */
-room_data *real_roomp(int virt) 
+room_data *real_roomp(int virt)
 {
 #if HASH
     return hash_find(&room_db, virt);

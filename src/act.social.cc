@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:12:59 $
-*  $Revision: 1.27 $
+*  $Date: 2002/11/09 05:14:52 $
+*  $Revision: 1.28 $
 ************************************************************************* */
 
 #include "system.h"
@@ -37,7 +37,7 @@
 typedef	vector<social_messg, collectable>	soc_mess_list_t;
 soc_mess_list_t	soc_mess_list;
 
-class pose_type 
+class pose_type
 {
 public:
     pose_type(void) : level(-1) {}
@@ -58,7 +58,7 @@ public:
 typedef	vector<pose_type, collectable>	pose_mess_list_t;
 pose_mess_list_t	pose_messages;
 
-void fread_action(FILE *fl, sstring_t& target) 
+void fread_action(FILE *fl, sstring_t& target)
 {
     char buf[MAX_STRING_LENGTH];
 
@@ -79,7 +79,7 @@ void fread_action(FILE *fl, sstring_t& target)
 }
 
 
-void kill_social_messages(void) 
+void kill_social_messages(void)
 {
     soc_mess_list.erase(soc_mess_list.begin(), soc_mess_list.end());
 }
@@ -277,7 +277,7 @@ void boot_pose_messages(void) {
 	    break;
 	}
 
-        for(int clss = 0 ; clss < NCLASS ; clss++) 
+        for(int clss = 0 ; clss < NCLASS ; clss++)
 	{
 	    if(NULL == fgets(buf, sizeof(buf), fl))
 	    {
@@ -300,7 +300,7 @@ void boot_pose_messages(void) {
     fclose(fl);
 }
 
-void do_pose(COMMAND_ARGS) 
+void do_pose(COMMAND_ARGS)
 {
     unsigned int max;
     int level;
@@ -319,15 +319,15 @@ void do_pose(COMMAND_ARGS)
         ;
 
     int to_pose = number(0, max - 1);
-    
+   
     vector<int> ch_classes;
-    for (int i=0;i<NCLASS;i++) 
+    for (int i=0;i<NCLASS;i++)
         if(HasClass(ch,1<<i))
             ch_classes.push_back(i);
     int pose_class = ch_classes[number(0,ch_classes.size() - 1)];
 
     ring_log(NULL, "pose %d/%d class %d\n", to_pose, max, pose_class);
-    ring_log(NULL, "poser %s\n", 
+    ring_log(NULL, "poser %s\n",
 	     pose_messages[to_pose].poser_msg[pose_class].c_str());
     ring_log(NULL, "room %s\n",
 	     pose_messages[to_pose].room_msg[pose_class].c_str());

@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:12:58 $
-*  $Revision: 1.80 $
+*  $Date: 2002/11/09 05:14:51 $
+*  $Revision: 1.81 $
  ************************************************************************* */
 
 #include "system.h"
@@ -143,7 +143,7 @@ bool ValidMove(char_data *ch, int cmd) {
     return true;
 }
 
-bool RawMove(char_data *ch, int dir) 
+bool RawMove(char_data *ch, int dir)
 {
     int need_movement, new_r, x;
     bool has_boat;
@@ -166,7 +166,7 @@ bool RawMove(char_data *ch, int dir)
     }
 
     ring_log(NULL, "ValidMove(%s, %d)\n", GET_NAME(ch).c_str(), dir);
-    if (!ValidMove(ch, dir)) 
+    if (!ValidMove(ch, dir))
     {
 	ring_log(NULL, "~RawMove(%s, %d): !ValidMove\n", GET_NAME(ch).c_str(), dir);
         return false;
@@ -175,7 +175,7 @@ bool RawMove(char_data *ch, int dir)
     ring_log(NULL, "charm check\n");
     {
 	char_data* master;
-	if (IS_AFFECTED(ch, AFF_CHARM) && 
+	if (IS_AFFECTED(ch, AFF_CHARM) &&
 	    NULL != (master = FindChar(ch->master)) &&
             (ch->in_room == master->in_room))
 	{
@@ -220,7 +220,7 @@ bool RawMove(char_data *ch, int dir)
     }
 
     ring_log(NULL, "spell shield check\n");
-    if(affected_by_spell(ch, SKILL_SPELL_SHIELD)) 
+    if(affected_by_spell(ch, SKILL_SPELL_SHIELD))
     {
         affect_from_char(ch, SKILL_SPELL_SHIELD);
         act("As $n moves, the globe around $m flares and dies.",
@@ -230,7 +230,7 @@ bool RawMove(char_data *ch, int dir)
     }
 
     ring_log(NULL, "movement calcs\n");
-    if (IS_AFFECTED(ch,AFF_FLYING)) 
+    if (IS_AFFECTED(ch,AFF_FLYING))
     {
         need_movement = 1;
         if (IS_SET(to_here->room_flags, INDOORS))
@@ -242,20 +242,20 @@ bool RawMove(char_data *ch, int dir)
                          movement_loss[to_here->sector_type]) / 2;
     }
 
-    if(!IS_IMMORTAL(ch)) 
+    if(!IS_IMMORTAL(ch))
     {
         /*
          *  Movement in water_nowswim
          */
         if((from_here->sector_type == SECT_WATER_NOSWIM) ||
-                (to_here->sector_type == SECT_WATER_NOSWIM)) 
+                (to_here->sector_type == SECT_WATER_NOSWIM))
 	{
 	    ring_log(NULL, "water movement\n");
-            if((mount = FindChar(MOUNTED(ch))) != 0) 
+            if((mount = FindChar(MOUNTED(ch))) != 0)
 	    {
-                if(!IS_AFFECTED(mount, AFF_FLYING)) 
+                if(!IS_AFFECTED(mount, AFF_FLYING))
 		{
-                    if(!IS_AFFECTED(mount, AFF_WATERBREATH)) 
+                    if(!IS_AFFECTED(mount, AFF_WATERBREATH))
 		    {
 			ring_log(NULL, "~RawMove(%s, %d): mount !WATERBREATH\n",
 				 GET_NAME(ch).c_str(), dir);
@@ -263,7 +263,7 @@ bool RawMove(char_data *ch, int dir)
 "Your mount would have to fly or swim to go there.\n\r", ch);
                         return false;
                     }
-                    if(!IS_AFFECTED(ch, AFF_WATERBREATH)) 
+                    if(!IS_AFFECTED(ch, AFF_WATERBREATH))
 		    {
 			ring_log(NULL, "~RawMove(%s, %d): !WATERBREATH\n",
 				 GET_NAME(ch).c_str(), dir);
@@ -273,17 +273,17 @@ bool RawMove(char_data *ch, int dir)
                     }
                 }
             }
-	    else if(!IS_AFFECTED(ch, AFF_FLYING)) 
+	    else if(!IS_AFFECTED(ch, AFF_FLYING))
 	    {
                 has_boat = false;
                 /* See if char is carrying a boat */
 
-                OBJ_IN_GDLIST(obj, ch->carrying)
+                OBJ_IN_GDLIST(obj, ch->carrying) {
                     if (obj->type_flag == ITEM_BOAT)
                         has_boat = true;
-                END;
+		} END;
 
-                if (!has_boat && !IS_AFFECTED(ch, AFF_WATERBREATH)) 
+                if (!has_boat && !IS_AFFECTED(ch, AFF_WATERBREATH))
 		{
 		    ring_log(NULL, "~RawMove(%s, %d): no boat\n",
 			     GET_NAME(ch).c_str(), dir);
@@ -299,12 +299,12 @@ bool RawMove(char_data *ch, int dir)
           Movement in SECT_AIR
         */
         if ((from_here->sector_type == SECT_AIR) ||
-	    (to_here->sector_type == SECT_AIR)) 
+	    (to_here->sector_type == SECT_AIR))
 	{
 	    ring_log(NULL, "air movement\n");
-            if((mount = FindChar(MOUNTED(ch))) != 0) 
+            if((mount = FindChar(MOUNTED(ch))) != 0)
 	    {
-                if(!IS_AFFECTED(mount, AFF_FLYING)) 
+                if(!IS_AFFECTED(mount, AFF_FLYING))
 		{
 		    ring_log(NULL, "~RawMove(%s, %d): mount !FLY\n",
 			     GET_NAME(ch).c_str(), dir);
@@ -313,7 +313,7 @@ bool RawMove(char_data *ch, int dir)
                     return false;
                 }
             }
-	    else if (!IS_AFFECTED(ch,AFF_FLYING)) 
+	    else if (!IS_AFFECTED(ch,AFF_FLYING))
 	    {
 		ring_log(NULL, "~RawMove(%s, %d): !FLY\n",
 			 GET_NAME(ch).c_str(), dir);
@@ -327,10 +327,10 @@ bool RawMove(char_data *ch, int dir)
           Movement in SECT_UNDERWATER
         */
         if ((from_here->sector_type == SECT_UNDERWATER) ||
-	    (to_here->sector_type == SECT_UNDERWATER)) 
+	    (to_here->sector_type == SECT_UNDERWATER))
 	{
 	    ring_log(NULL, "underwater movement\n");
-            if (!IS_AFFECTED(ch,AFF_WATERBREATH)) 
+            if (!IS_AFFECTED(ch,AFF_WATERBREATH))
 	    {
 		ring_log(NULL, "~RawMove(%s, %d): !gills\n",
 			 GET_NAME(ch).c_str(), dir);
@@ -339,7 +339,7 @@ bool RawMove(char_data *ch, int dir)
             }
 
             if ((mount = FindChar(MOUNTED(ch))) &&
-		!IS_AFFECTED(mount, AFF_WATERBREATH)) 
+		!IS_AFFECTED(mount, AFF_WATERBREATH))
 	    {
 		ring_log(NULL, "~RawMove(%s, %d): mount !gills\n",
 			 GET_NAME(ch).c_str(), dir);
@@ -351,7 +351,7 @@ bool RawMove(char_data *ch, int dir)
     }
 
     ring_log(NULL, "encumberance check\n");
-    if(IsEncumbered(ch, &x)) 
+    if(IsEncumbered(ch, &x))
     {
         x += 1;
         need_movement *= x;
@@ -368,7 +368,7 @@ bool RawMove(char_data *ch, int dir)
     ring_log(NULL, "movement check\n");
     if(NULL == (mount = FindChar(MOUNTED(ch))))
     {
-        if (GET_MOVE(ch)<need_movement) 
+        if (GET_MOVE(ch)<need_movement)
 	{
 	    ring_log(NULL, "~RawMove(%s, %d): exhausted\n",
 		     GET_NAME(ch).c_str(), dir);
@@ -376,9 +376,9 @@ bool RawMove(char_data *ch, int dir)
             return false;
         }
     }
-    else 
+    else
     {
-        if (GET_MOVE(mount)<need_movement) 
+        if (GET_MOVE(mount)<need_movement)
 	{
 	    ring_log(NULL, "~RawMove(%s, %d): mount exhausted\n",
 		     GET_NAME(ch).c_str(), dir);
@@ -389,7 +389,7 @@ bool RawMove(char_data *ch, int dir)
 
     ring_log(NULL, "use_move(%s, %d)\n",
 	     GET_NAME(mount ? mount : ch).c_str(), need_movement);
-    if (!IS_IMMORTAL(ch)) 
+    if (!IS_IMMORTAL(ch))
 	use_move(mount ? mount : ch, need_movement);
 
     // if they're sneaking and hiding, see if they were successful
@@ -405,7 +405,7 @@ bool RawMove(char_data *ch, int dir)
     ring_log(NULL, "Racial check\n");
     if(IsRacialEnviro(ch,from_here,to_here,SECT_HILLS)    ||
        IsRacialEnviro(ch,from_here,to_here,SECT_MOUNTAIN) ||
-       IsRacialEnviro(ch,from_here,to_here,SECT_FOREST)) 
+       IsRacialEnviro(ch,from_here,to_here,SECT_FOREST))
     {
         need_movement/=2; /* some races move better in their innate enviro */
         if (number(1, 10) > 7)
@@ -450,7 +450,7 @@ bool RawMove(char_data *ch, int dir)
        (HasClass(ch, CLASS_DRUID) || HasClass(ch, CLASS_RANGER)))
         send_to_char("Your natural environment causes you to feel stronger.\n\r", ch);
 
-    if (IS_SET(to_here->room_flags, DEATH) && !IS_IMMORTAL(ch)) 
+    if (IS_SET(to_here->room_flags, DEATH) && !IS_IMMORTAL(ch))
     {
 	ring_log(NULL, "do_death_trap\n");
         do_death_trap(ch);
@@ -460,10 +460,10 @@ bool RawMove(char_data *ch, int dir)
     }
 
     /*
-    **  do something with track 
+    **  do something with track
     */
 
-    if (ch->hunt_info && ch->desc) 
+    if (ch->hunt_info && ch->desc)
     {
 	ring_log(NULL, "track\n");
         if(IS_PC(ch))
@@ -508,7 +508,7 @@ void MoveGroup(char_data *ch, int dir) {
         DisplayOneMove(ch, dir, was_in);
         if (!ch->followers.empty()) {
             heap_top = 0;
-            EACH_FOLLOWER(ch, dude)
+            EACH_FOLLOWER(ch, dude) {
                 /*
                  *  compose a list of followers, w/heaping
                  */
@@ -528,7 +528,7 @@ void MoveGroup(char_data *ch, int dir) {
                         }
                     }
                 }
-            END;
+	    } END;
 
             /*
              *  now, print out the heaped display message
@@ -582,12 +582,12 @@ void do_move(COMMAND_ARGS) {
     {
 	ring_log(NULL, "mount moving: mount:%s rider:%s\n",
 		 GET_NAME(ch).c_str(), GET_NAME(tmp).c_str());
-        if (RideCheck(tmp, 0)) 
+        if (RideCheck(tmp, 0))
 	{
             do_move(tmp, argument, cmd);
 	    goto done;
         }
-	else 
+	else
 	{
 	    ring_log(NULL, "FallOffMount(%s, %s)\n",
 		     GET_NAME(tmp).c_str(), GET_NAME(ch).c_str());
@@ -624,7 +624,7 @@ void liquid_move(char_data *ch, int was_in, int dir) {
     else
         flag=false;
 
-    CHAR_IN_GDLIST(tmp_ch, real_roomp(was_in)->people)
+    CHAR_IN_GDLIST(tmp_ch, real_roomp(was_in)->people) {
         if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
             if (flag)
                 print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
@@ -638,9 +638,9 @@ void liquid_move(char_data *ch, int was_in, int dir) {
                               PERS(ch, tmp_ch).c_str(), dir_desc[dir]);
             }
         }
-    END;
+    } END;
 
-    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people) {
         if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
             if (flag)
                 print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
@@ -654,7 +654,7 @@ void liquid_move(char_data *ch, int was_in, int dir) {
                              PERS(ch, tmp_ch).c_str(), dir_from[dir]);
             }
         }
-    END;
+    } END;
 }
 
 
@@ -692,7 +692,7 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total) {
                  capitalize(ch->short_descr.c_str()), (const char*) dirs[dir]);
     }
 
-    CHAR_IN_GDLIST(tmp_ch, real_roomp(was_in)->people)
+    CHAR_IN_GDLIST(tmp_ch, real_roomp(was_in)->people) {
         if (ch!=tmp_ch && AWAKE(tmp_ch) &&
                 (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
                 (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
@@ -704,7 +704,7 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total) {
 
             send_to_char(buf[mesg], tmp_ch);
         }
-    END;
+    } END;
 
     if((mount = FindChar(MOUNTED(ch))) != NULL) {
         snprintf(buf[0], sizeof(buf[0]), "Someone arrives %s, riding on someone.\n\r",
@@ -722,11 +722,11 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total) {
                  capitalize(ch->short_descr.c_str()), (const char*) dir_from[dir]);
     }
 
-    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people) {
         if (ch!=tmp_ch && AWAKE(tmp_ch) &&
-                (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
-                (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
-                !is_stealthy(tmp_ch, ch)) {
+	    (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
+	    (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
+	    !is_stealthy(tmp_ch, ch)) {
             int	mesg;
 
             mesg = CAN_SEE(tmp_ch, ch) ? 1 : 0;
@@ -734,11 +734,11 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total) {
 
             send_to_char(buf[mesg], tmp_ch);
         }
-    END;
+    } END;
 }
 
 bool AddToCharHeap(char_data *heap[50], int *top, int total[50],
-                  char_data *k) {
+		   char_data *k) {
     bool found;
     int i;
 
@@ -1043,10 +1043,10 @@ void do_close(COMMAND_ARGS) {
 bool has_key(char_data *ch, int key) {
     obj_data* obj;
 
-    OBJ_IN_GDLIST(obj, ch->carrying)
+    OBJ_IN_GDLIST(obj, ch->carrying) {
         if(ObjVnum(obj) == key)
             return true;
-    END;
+    } END;
 
     if ((obj=FindObject(ch->equipment[WEAR_OFFHAND])))
         if(ObjVnum(obj) == key)

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:12:58 $
-*  $Revision: 1.40 $
+*  $Date: 2002/11/09 05:14:52 $
+*  $Revision: 1.41 $
  ************************************************************************* */
 
 #include "system.h"
@@ -147,7 +147,7 @@ void do_order(COMMAND_ARGS) {
 
         org_room = ch->in_room;
 
-        EACH_FOLLOWER(ch, dude)
+        EACH_FOLLOWER(ch, dude) {
             if( dude != 0 )
                 if(org_room == dude->in_room &&
                         IS_AFFECTED(dude, AFF_CHARM) &&
@@ -155,7 +155,7 @@ void do_order(COMMAND_ARGS) {
                     found = true;
                     order_follower(ch, dude, message);
                 }
-        END;
+	} END;
 
         if (found)
             send_to_char("Ok.\n\r", ch);

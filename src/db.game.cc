@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:02:20 $
+*  $Revision: 1.11 $
 ************************************************************************* */
 
 #include "system.h"
@@ -62,12 +62,12 @@ descriptor_data::descriptor_data(bool stack)
     pwd_attempt = 0;
 }
 
-descriptor_data::~descriptor_data(void) {}  
+descriptor_data::~descriptor_data(void) {}
 
 
 
 // not sure where else to put this really.
-descriptor_data*      FindDescriptor(GAMEDATA id) 
+descriptor_data*      FindDescriptor(GAMEDATA id)
 {
     game_data* temp = game_data::FindGame(id);
     return dynamic_cast<descriptor_data*>(temp);

@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:12:57 $
-*  $Revision: 1.35 $
+*  $Date: 2002/11/09 05:14:51 $
+*  $Revision: 1.36 $
  ************************************************************************* */
 
 #include "system.h"
@@ -96,7 +96,7 @@ void tell_one(char_data *ch, char_data *vict,
     if(CheckColor(vict)) {
         snprintf(buf, sizeof(buf), "%s%s ", ANSI_RED, GET_NAME(ch).c_str());
         if(IS_SET(ch->mob_act, ACT_POLYSELF)) {
-            snprintf(buf2,sizeof(buf2),"(%s) ", 
+            snprintf(buf2,sizeof(buf2),"(%s) ",
 		     GET_REAL_NAME(ch).c_str());
             strn_cat(buf,buf2, sizeof(buf));
         }
@@ -156,10 +156,10 @@ void do_tell_group(COMMAND_ARGS) {
 
     tell_one(ch, leader, argument, 1);
 
-    EACH_FOLLOWER(leader, f)
+    EACH_FOLLOWER(leader, f) {
         if(IS_AFFECTED(f, AFF_GROUP))
             tell_one(ch, f, argument, 1);
-    END;
+    } END;
 }
 
 void do_tell(COMMAND_ARGS) {
@@ -339,7 +339,7 @@ void do_write(COMMAND_ARGS) {
         if (tmp_desc) {
             tmp_desc->sstr = &paper->action_description;
             tmp_desc->max_str = MAX_NOTE_LENGTH;
-        } else 
+        } else
             print_log("Evil Nasty stuff happening in do_write.");
     }
 }

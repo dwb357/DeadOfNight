@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/08 19:21:06 $
-*  $Revision: 1.40 $
+*  $Date: 2002/11/08 21:52:34 $
+*  $Revision: 1.41 $
  */
 
 #include "system.h"
@@ -81,7 +81,7 @@ event_t::event_t(const event_t& src) {
     m_pulse = src.m_pulse;
     m_queue = 0;
     m_abort=src.m_abort;
-    
+   
     m_tag = src.m_tag;
 }
 

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/08 19:21:05 $
-*  $Revision: 1.98 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:54 $
+*  $Revision: 1.99 $
  */
 
 #include "system.h"
@@ -820,7 +820,7 @@ char_data::char_data(char_data *ch, bool stack)
     CopyFields(ch);
 }
 
-void char_data::CopyFields(char_data* ch) 
+void char_data::CopyFields(char_data* ch)
 {
     int i;
 
@@ -993,7 +993,7 @@ char_data::~char_data(void) {
     for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i)
         if(timers[i]) {
             event_t* temp = FindTypedEvent(timers[i],temp);
-            if (temp) 
+            if (temp)
                 delete temp;
             timers[i] = 0;
         }

@@ -70,7 +70,7 @@ DOMDocument* XMLFile::parse(const char* fileName,
 {
     DOMDocument*	document = NULL;
 
-    try 
+    try
     {
 	mParser = GetBuilder();
 
@@ -109,14 +109,14 @@ DOMDocument* XMLFile::parse(const char* fileName,
 	    }
 	}
     }
-    catch (const XMLException& toCatch) 
+    catch (const XMLException& toCatch)
     {
 	XMLTranscode message(toCatch.getMessage());
 	mError = fileName;
 	mError += ": ";
 	mError += message;
     }
-    catch (const DOMException& toCatch) 
+    catch (const DOMException& toCatch)
     {
 	XMLTranscode message(toCatch.msg);
 	mError = fileName;
@@ -130,7 +130,7 @@ DOMDocument* XMLFile::parse(const char* fileName,
 	mError += ": ";
 	mError += message;
     }
-    catch (...) 
+    catch (...)
     {
 	mError = fileName;
 	mError += ": unexpected exception";
@@ -149,7 +149,7 @@ bool XMLFile::write(const char* fileName)
     XMLFormatTarget*	target = NULL;
     bool		success = false;
 
-    try 
+    try
     {
 	writer = MakeDOMWriter();
 
@@ -170,14 +170,14 @@ bool XMLFile::write(const char* fileName)
 	else
 	    success = true;
     }
-    catch (const XMLException& toCatch) 
+    catch (const XMLException& toCatch)
     {
 	XMLTranscode message(toCatch.getMessage());
 	mError = fileName;
 	mError += ": ";
 	mError += message;
     }
-    catch (const DOMException& toCatch) 
+    catch (const DOMException& toCatch)
     {
 	XMLTranscode message(toCatch.msg);
 	mError = fileName;
@@ -191,7 +191,7 @@ bool XMLFile::write(const char* fileName)
 	mError += ": ";
 	mError += message;
     }
-    catch (...) 
+    catch (...)
     {
 	mError = fileName;
 	mError += ": unexpected exception";
@@ -314,7 +314,7 @@ std::string XMLFile::FullPathToFile(const char* fileName)
     {
 	char	buf[512];
 	getcwd(buf, sizeof(buf));
-	    
+
 	file.replace(0, 0, "/");
 	file.replace(0, 0, buf);
     }

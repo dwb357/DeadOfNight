@@ -7,7 +7,7 @@
 class XMLTranscode
 {
 public:
-    XMLTranscode(const XMLCh* chars) 
+    XMLTranscode(const XMLCh* chars)
     {
 	xmlstr = chars ? XMLString::replicate(chars) : 0;
 	cstr = 0;

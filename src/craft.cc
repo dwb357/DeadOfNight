@@ -3,8 +3,8 @@
  *
 *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:13:00 $
-*  $Revision: 1.30 $
+*  $Date: 2002/11/09 05:14:53 $
+*  $Revision: 1.31 $
 ************************************************************************* */
 
 #include "system.h"
@@ -126,7 +126,7 @@ void do_abort(COMMAND_ARGS) {
 }
 
 
-void do_craft(COMMAND_ARGS) 
+void do_craft(COMMAND_ARGS)
 {
     static craft_types_t	craft_types[] = {
 	{ "arrow",	craft_arrow,		OBJ_ARROW	},

@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:12:58 $
-*  $Revision: 1.77 $
+*  $Date: 2002/11/09 05:14:52 $
+*  $Revision: 1.78 $
 ************************************************************************* */
 
 #include "system.h"
@@ -66,7 +66,7 @@ void name_from_drinkcon(obj_data *obj) {
 
 
 
-void name_to_drinkcon(obj_data *obj) 
+void name_to_drinkcon(obj_data *obj)
 {
     sstring_t buf(drinknames[obj->value[2]]);
 
@@ -153,7 +153,7 @@ void do_drink(COMMAND_ARGS) {
                 send_to_char("You are full.\n\r", ch);
 
             /* The shit was poisoned ! */
-            if(IS_SET(temp->value[3],DRINK_POISON) && !IS_AFFECTED(ch,AFF_POISON)) { 
+            if(IS_SET(temp->value[3],DRINK_POISON) && !IS_AFFECTED(ch,AFF_POISON)) {
                 act("Oops, it tasted rather strange ?!!?",false,ch,0,0,TO_CHAR);
                 act("$n chokes and utters some strange sounds.",
                     true,ch,0,0,TO_ROOM);
@@ -323,7 +323,7 @@ void do_pour(COMMAND_ARGS) {
         send_to_char("There is no room for more.\n\r", ch);
         return;
     }
-    
+   
     if (IS_SET(to_obj->value[3], DRINK_PERM)) {
         send_to_char("No way your going to fill that.\n\r", ch);
         return;
@@ -901,49 +901,49 @@ void do_wear(COMMAND_ARGS) {
     if (!*arg1)
         send_to_char("Wear what?\n\r", ch);
     else if (!strcmp(arg1,"all")) {
-        OBJ_IN_GDLIST(obj_object, ch->carrying)
-        keyword = -2;
+        OBJ_IN_GDLIST(obj_object, ch->carrying) {
+	    keyword = -2;
 
-        if (CAN_WEAR(obj_object,ITEM_WEAR_FINGER))
-            keyword = WEAR_FINGER_R;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_NECK))
-            keyword = WEAR_NECK_1;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_WRIST))
-            keyword = WEAR_WRIST_R;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_WAIST))
-            keyword = WEAR_WAIST;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_ARMS))
-            keyword = WEAR_ARMS;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_HANDS))
-            keyword = WEAR_HANDS;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_FEET))
-            keyword = WEAR_FEET;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_LEGS))
-            keyword = WEAR_LEGS;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_ABOUT))
-            keyword = WEAR_ABOUT;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_HEAD))
-            keyword = WEAR_HEAD;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_BODY))
-            keyword = WEAR_BODY;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_ONHAND))
-            keyword = WEAR_ONHAND;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_OFFHAND))
-            keyword = WEAR_OFFHAND;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_BACK))
-            keyword = WEAR_BACK;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_EAR))
-            keyword = WEAR_EAR_R;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_EYE))
-            keyword = WEAR_EYES;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_HOVER))
-            keyword = WEAR_HOVER;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_FINGER))
+		keyword = WEAR_FINGER_R;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_NECK))
+		keyword = WEAR_NECK_1;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_WRIST))
+		keyword = WEAR_WRIST_R;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_WAIST))
+		keyword = WEAR_WAIST;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_ARMS))
+		keyword = WEAR_ARMS;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_HANDS))
+		keyword = WEAR_HANDS;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_FEET))
+		keyword = WEAR_FEET;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_LEGS))
+		keyword = WEAR_LEGS;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_ABOUT))
+		keyword = WEAR_ABOUT;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_HEAD))
+		keyword = WEAR_HEAD;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_BODY))
+		keyword = WEAR_BODY;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_ONHAND))
+		keyword = WEAR_ONHAND;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_OFFHAND))
+		keyword = WEAR_OFFHAND;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_BACK))
+		keyword = WEAR_BACK;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_EAR))
+		keyword = WEAR_EAR_R;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_EYE))
+		keyword = WEAR_EYES;
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_HOVER))
+		keyword = WEAR_HOVER;
 
-        if (keyword != -2) {
-            print_ch(ch,"%s :", OBJ_SHORT(obj_object).c_str());
-            wear(ch, obj_object, keyword);
-        }
-        END;
+	    if (keyword != -2) {
+		print_ch(ch,"%s :", OBJ_SHORT(obj_object).c_str());
+		wear(ch, obj_object, keyword);
+	    }
+        } END;
     } else if((obj_object = get_obj_in_list_vis(ch, arg1, ch->carrying)) == NULL) {
         print_ch(ch, "You do not seem to have the '%s'.\n\r",arg1);
     } else if (*arg2) {
@@ -1162,7 +1162,7 @@ void do_empty(COMMAND_ARGS) {
             act("$n makes a small flood using $p.", true, ch,container,0,TO_ROOM);
             act("You try to empty $p, but just make a big puddle.", false,ch,container,0,TO_CHAR);
             return;
-        }        
+        }
         act("$n empties $p", true, ch, container, 0, TO_ROOM);
         act("You empty $p.", false, ch, container, 0, TO_CHAR);
 
@@ -1176,7 +1176,7 @@ void do_empty(COMMAND_ARGS) {
             send_to_char("You can't empty that, its closed.\n\r", ch);
             return;
         }
-                   
+                  
         act("$n empties $p", true, ch, container, 0, TO_ROOM);
         act("You empty $p.", false, ch, container, 0, TO_CHAR);
 

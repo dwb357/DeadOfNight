@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/04 17:36:32 $
-*  $Revision: 1.43 $
+*  $Date: 2002/11/06 17:42:32 $
+*  $Revision: 1.44 $
 ************************************************************************* */
 
 #include "system.h"
@@ -33,7 +33,7 @@ typedef vector<CGuild*, collectable>::iterator	GuildListIterator;
 static sstring_t				gClanMaster;
 
 void CGuild::AddGuild(CGuild* iGuild) {
-    if(!iGuild->abbrev) 
+    if(!iGuild->abbrev)
     {
 	if(string::npos == iGuild->Name().find(' '))
 	{
@@ -41,11 +41,11 @@ void CGuild::AddGuild(CGuild* iGuild) {
 	    if(iGuild->abbrev.size() > 3)
 		iGuild->abbrev.replace(3, string::npos, "");
         }
-	else 
+	else
 	{
 	    const char*	src = iGuild->Name();
 
-            do 
+            do
 	    {
                 while(isspace(*src))
                     src++;
@@ -112,7 +112,7 @@ extern "C" void GC_print_static_roots();
 
 #define GUILD_XML_FILE	"guilds.xml"
 
-void CGuild::InitGuilds(void) 
+void CGuild::InitGuilds(void)
 {
     Kill();
 
@@ -160,7 +160,7 @@ void CGuild::InitGuilds(void)
     }
 }
 
-void CGuild::Kill(void) 
+void CGuild::Kill(void)
 {
     GuildListIterator i;
 
@@ -330,7 +330,7 @@ void CGuild::DoLevel(char_data* ch, const char* argument) {
 }
 
 void CGuild::DoResign(char_data* ch, const char* argument) {
-    print_log("%s has resigned from %s", 
+    print_log("%s has resigned from %s",
 	      GET_REAL_NAME(ch).c_str(), Name().c_str());
 
     print_ch(ch, "You resign from %s\n\r", Name().c_str());

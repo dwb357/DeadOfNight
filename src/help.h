@@ -24,7 +24,7 @@ private:
     int minTrust;
     sstring_t syntax;
 };
-	  
+
 class trustDesc {
 public:
     trustDesc(sstring_t descr = "", int mint = 0);

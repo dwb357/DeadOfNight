@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:18 $
-*  $Revision: 1.80 $
+*  $Date: 2002/11/09 05:14:54 $
+*  $Revision: 1.81 $
 */
 
 #include "system.h"
@@ -340,7 +340,7 @@ bool ObjectIterator::iterate(void)
     index_table<obj_data*>::iterator it;
     register int i;
 
-    for(it = obj_index.begin(), i = 0  ; it != obj_index.end() ; ++it, ++i) 
+    for(it = obj_index.begin(), i = 0  ; it != obj_index.end() ; ++it, ++i)
     {
         obj_data *temp;
         if((temp = (*it).proto) != 0 && operator()(temp))
@@ -594,7 +594,7 @@ obj_data::~obj_data(void) {
     specials.erase(specials.begin(),specials.end());
 }
 
-void weight_change_object(obj_data *obj, int weight) 
+void weight_change_object(obj_data *obj, int weight)
 {
     obj_data *tmp_obj;
     char_data *tmp_ch;
@@ -614,14 +614,14 @@ void weight_change_object(obj_data *obj, int weight)
         IS_CARRYING_W(tmp_ch) += weight;
 	if(IS_CARRYING_W(tmp_ch) < 0)
 	{
-	    print_log("Bad weight change on character %s.", 
+	    print_log("Bad weight change on character %s.",
 		       GET_REAL_NAME(tmp_ch).c_str());
 	    IS_CARRYING_W(tmp_ch) = 0;
 	}
     }
 }
 
-void contweight_change_object(obj_data *obj, int weight) 
+void contweight_change_object(obj_data *obj, int weight)
 {
     obj_data *tmp_obj;
     char_data *tmp_ch;
@@ -641,7 +641,7 @@ void contweight_change_object(obj_data *obj, int weight)
         IS_CARRYING_W(tmp_ch) += weight;
 	if(IS_CARRYING_W(tmp_ch) < 0)
 	{
-	    print_log("Bad contweight change on character %s.", 
+	    print_log("Bad contweight change on character %s.",
 		       GET_REAL_NAME(tmp_ch).c_str());
 	    IS_CARRYING_W(tmp_ch) = 0;
 	}
@@ -656,7 +656,7 @@ obj_data* GetPrototypeObject(const obj_data* obj)
 	return NULL;
 }
 
-void SetObjectLevel(obj_data* obj, int level) 
+void SetObjectLevel(obj_data* obj, int level)
 {
     obj_data*	proto = GetPrototypeObject(obj);
 
@@ -778,8 +778,8 @@ obj_data::obj_data(DOMElement* node)
 	    setall = false;
 	}
     }
-    
-    int			extra = getIntAttribute(node, "extra", extra_flags); 
+   
+    int			extra = getIntAttribute(node, "extra", extra_flags);
 
     if(IS_SET(extra, ITEM_PLAYER_MADE))
     {
@@ -794,8 +794,8 @@ obj_data::obj_data(DOMElement* node)
 
     ex_descriptions.erase(ex_descriptions.begin(), ex_descriptions.end());
 
-    for(DOMNode* child = node->getFirstChild() ; 
-	NULL != child ; 
+    for(DOMNode* child = node->getFirstChild() ;
+	NULL != child ;
 	child = child->getNextSibling())
     {
 	if(child->getNodeType() != DOMNode::ELEMENT_NODE)
@@ -837,7 +837,7 @@ obj_data::obj_data(DOMElement* node)
 	case ITEM_WEAPON:
 	    setFromAttribute(value[0], node, "value0");
 
-	    if(IS_SET(extra_flags, ITEM_PLAYER_MADE)) 
+	    if(IS_SET(extra_flags, ITEM_PLAYER_MADE))
 	    {
 		/* maintain damage and type */
 		setFromAttribute(value[1], node, "value1");
@@ -879,12 +879,12 @@ obj_data::obj_data(DOMElement* node)
 
 	case ITEM_ARMOR:
 	    /* maintain armor damage on BOTH fields (for repairs) */
-	    if(IS_SET(extra_flags, ITEM_PLAYER_MADE)) 
+	    if(IS_SET(extra_flags, ITEM_PLAYER_MADE))
 	    {
 		setFromAttribute(value[0], node, "value0");
 		setFromAttribute(value[1], node, "value1");
 	    }
-	    else 
+	    else
 	    {
 		value[1] = min(getIntAttribute(node, "value1", value[1]),
 			       value[1]);
@@ -982,10 +982,10 @@ DOMElement* obj_data::buildDOM(DOMDocument* doc)
 	obj->appendChild((*it).buildDOM(doc));
     }
 
-    OBJ_IN_GDLIST(sub, contains)
+    OBJ_IN_GDLIST(sub, contains) {
 	obj->appendChild(doc->createTextNode(gLF));
 	obj->appendChild(sub->buildDOM(doc));
-    END;
+    } END;
 
     obj->appendChild(doc->createTextNode(gLF));
 
@@ -1042,9 +1042,9 @@ obj_affected_type::obj_affected_type(DOMElement* elt)
 DOMElement* obj_affected_type::buildDOM(DOMDocument* doc)
 {
     DOMElement*	obj = doc->createElement(affectEltName);
-    
+   
     setAttribute(doc, obj, "location", location);
     setAttribute(doc, obj, "modifier", modifier);
-    
+   
     return obj;
 }

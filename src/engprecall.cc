@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:19 $
-*  $Revision: 1.26 $
+*  $Date: 2002/11/09 05:14:55 $
+*  $Revision: 1.27 $
 */
 
 #include "system.h"
@@ -269,12 +269,12 @@ void pre_monsum (char_data *ch, char_data *vict) {
     spell_info* spell = spell_by_number(SPELL_MONSUM);
     spell->cast(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict);
 
-    EACH_FOLLOWER(ch, dude)
+    EACH_FOLLOWER(ch, dude) {
         if (IS_AFFECTED(dude, AFF_CHARM)) {
             if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
                 do_order(ch, "followers guard on", 0);
         }
-    END;
+    } END;
 }
 
 void pre_fireshield (char_data *ch, char_data *vict) {
@@ -336,7 +336,7 @@ void pre_nature_walk(char_data* ch, char_data* vict)
     StartFight(ch, vict, true, true);
 }
 
-void pre_lesser_gate(char_data* ch, char_data* vict) 
+void pre_lesser_gate(char_data* ch, char_data* vict)
 {
     {
 	sstring_t buf(GET_NAME(vict));
@@ -450,12 +450,12 @@ void pre_ansum (char_data *ch, char_data *vict) {
     cast_spell(SPELL_ANSUM, GET_MAX_LEVEL(ch), ch, "",
                SPELL_TYPE_SPELL, vict);
 
-    EACH_FOLLOWER(ch, dude)
+    EACH_FOLLOWER(ch, dude) {
         if (IS_AFFECTED(dude, AFF_CHARM)) {
             if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
                 do_order(ch, "followers guard on", 0);
         }
-    END;
+    } END;
 }
 
 void pre_thorn (char_data *ch, char_data *vict) {

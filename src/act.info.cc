@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:12:58 $
-*  $Revision: 1.180 $
+*  $Date: 2002/11/09 05:14:51 $
+*  $Revision: 1.181 $
  ***************************************************************************/
 
 #include "system.h"
@@ -330,12 +330,12 @@ void show_mult_obj_to_char(obj_data *object, char_data *ch,
 void list_obj_in_room(GDLIST& list, char_data *ch) {
     obj_data  *cond_ptr[50];
     int Inventory_Num = 1, num;
-    int k, cond_top, cond_tot[50]; 
+    int k, cond_top, cond_tot[50];
     bool found=false;
 
     cond_top = 0;
 
-    OBJ_IN_GDLIST(i, list)
+    OBJ_IN_GDLIST(i, list) {
         if (CAN_SEE_OBJ(ch, i)) {
             if (cond_top< 50) {
                 found = false;
@@ -364,7 +364,7 @@ void list_obj_in_room(GDLIST& list, char_data *ch) {
                 }
             }
         }
-    END;
+    } END;
 
     if (cond_top) {
         for (k=0; k<cond_top; k++) {
@@ -397,7 +397,7 @@ void list_obj_in_heap(GDLIST& list, char_data *ch) {
     bool found=false;
     int Num_Inventory = 1;
     cond_top = 0;
-    OBJ_IN_GDLIST(i, list)
+    OBJ_IN_GDLIST(i, list) {
         if (CAN_SEE_OBJ(ch, i)) {
             if (cond_top< 50) {
                 found = false;
@@ -420,7 +420,7 @@ void list_obj_in_heap(GDLIST& list, char_data *ch) {
                 show_obj_to_char(i,ch,2);
             }
         }
-    END;
+    } END;
 
     if (cond_top) {
         for (k=0; k<cond_top; k++) {
@@ -459,14 +459,14 @@ void show_char_to_char(char_data *i,
             return;
         }
 
-        if(!PERL(i) || GET_POS(i) != i->default_pos) 
+        if(!PERL(i) || GET_POS(i) != i->default_pos)
 	{
             if(!IS_NPC(i) && i->title)
 	    {
 		buffer += ' ';
 		buffer += i->title;
             }
-	    
+
 	    //	    buffer.capitalize();
 
             switch(GET_POS(i)) {
@@ -515,7 +515,7 @@ void show_char_to_char(char_data *i,
 	{
 	    buffer = i->long_descr;
 	    string::size_type index = buffer.find_last_not_of("\r\n ");
-	    
+
 	    if(index < buffer.size() - 1)
 		index++;
 
@@ -575,7 +575,7 @@ void show_char_to_char(char_data *i,
     }
     else if (mode == 1)		/* Show a character to another */
     {
-        if(!CAN_SEE(ch, i)) 
+        if(!CAN_SEE(ch, i))
 	{
             send_to_char("You do not see that here.\n\r", ch);
             return;
@@ -587,7 +587,7 @@ void show_char_to_char(char_data *i,
             act("You see nothing special about $m.", false, i, 0, ch, TO_VICT);
 
         char_data* tmp;
-        if ((tmp = FindChar(MOUNTED(i)))) 
+        if ((tmp = FindChar(MOUNTED(i))))
 	{
 	    buffer = "$n is mounted on ";
 	    buffer += PERS(tmp, ch);
@@ -644,14 +644,14 @@ void show_char_to_char(char_data *i,
         {
             found = false;
             send_to_char("\n\rYou attempt to peek at the inventory:\n\r", ch);
-            OBJ_IN_GDLIST(obj, i->carrying)
+            OBJ_IN_GDLIST(obj, i->carrying) {
                 if (CAN_SEE_OBJ(ch, obj) &&
-                    number(0,GET_MAX_LEVEL(i)) < GET_MAX_LEVEL(ch)) 
+                    number(0,GET_MAX_LEVEL(i)) < GET_MAX_LEVEL(ch))
                 {
                     show_obj_to_char(obj, ch, 1);
                     found = true;
                 }
-            END;
+	    } END;
 
             if (!found)
                 send_to_char("You can't see anything.\n\r", ch);
@@ -672,7 +672,7 @@ void list_char_in_room(GDLIST& list, char_data *ch) {
 
     cond_top = 0;
 
-    CHAR_IN_GDLIST(i, list)
+    CHAR_IN_GDLIST(i, list) {
         if (ch!=i && !RIDDEN(i) &&
                 (CAN_SEE(ch, i) ||
                  (IS_AFFECTED(i, AFF_HIDE) && IS_AFFECTED(ch, AFF_SENSE_LIFE)))) {
@@ -697,7 +697,7 @@ void list_char_in_room(GDLIST& list, char_data *ch) {
                 show_char_to_char(i,ch,0,1);
             }
         }
-    END;
+    } END;
 
     if (cond_top) {
         for (k=0; k<cond_top; k++) {
@@ -733,13 +733,13 @@ int can_see_linear(char_data *ch, char_data *targ, int *rng, int *dr) {
             range++;
             if (clearpath(ch, rm,i)) {
                 rm = real_roomp(rm)->dir_option[i]->to_room;
-                CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
+                CHAR_IN_GDLIST(spud, real_roomp(rm)->people) {
                     if ((spud==targ)&&(CAN_SEE(ch,spud))) {
                         *rng = range;
                         *dr = i;
                         return i;
                     }
-                END;
+		} END;
             }
         }
     }
@@ -758,7 +758,7 @@ char_data *get_char_linear(char_data *ch, const char *arg,
     rm = ch->in_room;
     i = 0;
     range = 0;
-    CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
+    CHAR_IN_GDLIST(spud, real_roomp(rm)->people) {
         if ((isname(arg, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
             n_sofar++;
             if (n_sofar==n) {
@@ -767,7 +767,7 @@ char_data *get_char_linear(char_data *ch, const char *arg,
                 return spud;
             }
         }
-    END;
+    } END;
 
     for (i=0;i<6;i++) {
         rm = ch->in_room;
@@ -776,7 +776,7 @@ char_data *get_char_linear(char_data *ch, const char *arg,
             range++;
             if (clearpath(ch, rm,i)) {
                 rm = real_roomp(rm)->dir_option[i]->to_room;
-                CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
+                CHAR_IN_GDLIST(spud, real_roomp(rm)->people) {
                     if ((isname(arg, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
                         n_sofar++;
                         if (n_sofar==n) {
@@ -785,7 +785,7 @@ char_data *get_char_linear(char_data *ch, const char *arg,
                             return spud;
                         }
                     }
-                END;
+		} END;
             } else {
                 range = max_range+1;
             }
@@ -823,18 +823,18 @@ void do_scan(COMMAND_ARGS) {
         swt = 1;
         act("$n peers intently $T.",
             false, ch, 0, dir_desc[sd], TO_ROOM);
-        print_ch(ch, "You peer intently %s, and see :\n\r", 
+        print_ch(ch, "You peer intently %s, and see :\n\r",
 		 dir_desc[sd]);
     }
 
     nfnd = 0;
     /* Check in room first */
-    CHAR_IN_GDLIST(spud, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(spud, real_roomp(ch->in_room)->people) {
         if (spud!=ch && CAN_SEE(ch, spud)) {
             print_ch(ch, "%30s : right here\n\r", GET_NAME(spud).c_str());
             nfnd++;
         }
-    END;
+    } END;
 
     for (i=smin;i<=smax;i++) {
         rm = ch->in_room;
@@ -843,14 +843,14 @@ void do_scan(COMMAND_ARGS) {
             range++;
             if (clearpath(ch, rm,i)) {
                 rm = real_roomp(rm)->dir_option[i]->to_room;
-                CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
+                CHAR_IN_GDLIST(spud, real_roomp(rm)->people) {
                     if (spud!=ch && CAN_SEE(ch, spud)) {
                         print_ch(ch,"%30s : %s %s\n\r",
-                                 GET_NAME(spud).c_str(), 
+                                 GET_NAME(spud).c_str(),
                                  rng_desc[range], dir_desc[i]);
                         nfnd++;
                     }
-                END;
+		} END;
             } else {
                 range = max_range + 1;
             }
@@ -1058,7 +1058,7 @@ void do_look(COMMAND_ARGS) {
                         return;
                     }
                     /*
-                       Search for Extra Descriptions in room and items 
+                       Search for Extra Descriptions in room and items
                     */
 
                     /* Extra description in room?? */
@@ -1093,7 +1093,7 @@ void do_look(COMMAND_ARGS) {
 
                     /* In inventory */
                     {
-                        OBJ_IN_GDLIST(obj, ch->carrying)
+                        OBJ_IN_GDLIST(obj, ch->carrying) {
                             if (CAN_SEE_OBJ(ch, obj)) {
                                 desc = find_ex_description(arg2,
                                                            obj->ex_descriptions);
@@ -1106,12 +1106,12 @@ void do_look(COMMAND_ARGS) {
                                     return;
                                 }
                             }
-                        END;
+			} END;
                     }
 
                     /* Object In room */
                     {
-                        OBJ_IN_GDLIST(obj,rp->contents)
+                        OBJ_IN_GDLIST(obj,rp->contents) {
                             if (CAN_SEE_OBJ(ch, obj)) {
                                 desc = find_ex_description(arg2,
                                                            obj->ex_descriptions);
@@ -1124,7 +1124,7 @@ void do_look(COMMAND_ARGS) {
                                     return;
                                 }
                             }
-                        END;
+			} END;
                     }
 
                     /* wrong argument */
@@ -1635,7 +1635,7 @@ bool name_match(const char *match, const char *name) {
  * same arguments for gods */
 void do_who(COMMAND_ARGS) {
     string_block sb;
-    int count, classes, lcount, listed, zone; 
+    int count, classes, lcount, listed, zone;
     bool gods, idle, mort, levels, title, hits;
     bool stats, dead, live;
     bool rname, flags, wanted;
@@ -1769,7 +1769,7 @@ void do_who(COMMAND_ARGS) {
         sb.append("Clan Players\n\r"
                   "---- ---------\n\r");
 
-    EACH_CHARACTER(person) 
+    EACH_CHARACTER(person) {
         /* skip mobs or players behind polies */
         if(!IS_PC(person) || (person->in_room == 3))
             continue;
@@ -1919,7 +1919,7 @@ void do_who(COMMAND_ARGS) {
 
             sb.append("\n\r");
         }
-    END;
+    } END;
 
     if(!godwho)
         sb.printf("\n\rTotal visible %s: %d\n\r\n\r",
@@ -1975,7 +1975,7 @@ void do_users(COMMAND_ARGS) {
 
     info = infos;
 
-    EACH_DESCRIPTOR(d) 
+    EACH_DESCRIPTOR(d) {
         info->socket = d->descriptor;
         info->connected = d->connected;
         char_data* tmp_char = FindChar(d->character);
@@ -2000,7 +2000,7 @@ void do_users(COMMAND_ARGS) {
             info->host = "[UNKNOWN]";
 
         info++;
-    END;
+    } END;
 
     qsort(infos, info - infos, sizeof(*info), users_by_host);
 
@@ -2034,13 +2034,13 @@ static int which_number_mobile(char_data *ch, char_data *mob) {
     int	number = 0;
 
     name = GET_REAL_NAME(mob);
-    EACH_CHARACTER(i) 
+    EACH_CHARACTER(i) {
         if (isname(name, GET_REAL_NAME(i)) && i->in_room != NOWHERE) {
             number++;
             if (i==mob)
                 break;
         }
-    END;
+    } END;
 
     return i ? number : 0;
 }
@@ -2128,7 +2128,7 @@ void do_where(COMMAND_ARGS) {
         } else 	{
             sb.append("Players:\n\r--------\n\r");
 
-            EACH_DESCRIPTOR(d) 
+            EACH_DESCRIPTOR(d) {
                 char_data* tmp_char = FindChar(d->character);
                 if ((tmp_char) && (d->connected == CON_PLAYING) &&
                         (tmp_char->in_room != NOWHERE)) {
@@ -2150,7 +2150,7 @@ void do_where(COMMAND_ARGS) {
                                   tmp_char->in_room);
                     }
                 }
-            END;
+	    } END;
             sb.page_string(ch);
         }
     } else {
@@ -2165,7 +2165,7 @@ void do_where(COMMAND_ARGS) {
         }
 
         if(!vnum) {
-            EACH_CHARACTER(i) 
+            EACH_CHARACTER(i) {
                 if (isname(nameonly, GET_IDENT(i)) && CAN_SEE(ch, i)) {
                     if ((i->in_room != NOWHERE) &&
                             (IS_GOD(ch) ||
@@ -2183,10 +2183,10 @@ void do_where(COMMAND_ARGS) {
                             break;
                     }
                 }
-            END;
+	    } END;
 
             if (IS_GOD(ch)) {
-                EACH_OBJECT(k) 
+                EACH_OBJECT(k) {
                     if (isname(nameonly, OBJ_NAME(k)) && CAN_SEE_OBJ(ch, k)) {
                         if (number==0 || (--count)==0) {
                             if (number==0)
@@ -2197,15 +2197,15 @@ void do_where(COMMAND_ARGS) {
                                 break;
                         }
                     }
-                END;
+		} END;
             }
         } else if(GET_TRUST(ch) >= TRUST_LORD) {
             int rnum = real_object(vnum);
 
-            EACH_OBJECT(k) 
+            EACH_OBJECT(k) {
                 if(k->item_number == rnum)
                     do_where_object(ch, k, 0, &sb);
-            END;
+	    } END;
         }
 
         if (sb.is_empty())
@@ -2814,10 +2814,10 @@ void do_keywords(COMMAND_ARGS) {
 
     if(!rp->contents.empty()) {
         print_ch(ch, "Objects:\n\r");
-        OBJ_IN_GDLIST(obj, rp->contents)
+        OBJ_IN_GDLIST(obj, rp->contents) {
             if(CAN_SEE_OBJ(ch, obj))
                 print_ch(ch, "%s -- %s", OBJ_NAME(obj).c_str(), OBJ_DESC(obj).c_str());
-        END;
+	} END;
 
         if(!rp->people.empty())
             print_ch(ch, "\n\r");
@@ -2825,10 +2825,10 @@ void do_keywords(COMMAND_ARGS) {
 
     if(!rp->people.empty()) {
         print_ch(ch, "Mobiles:\n\r");
-        CHAR_IN_GDLIST(targ, rp->people)
+        CHAR_IN_GDLIST(targ, rp->people) {
             if((ch != targ) && CAN_SEE(ch, targ))
                 print_ch(ch, "%s -- %s\n\r", GET_IDENT(targ).c_str(),
                          GET_NAME(targ).c_str());
-        END;
+	} END;
     }
 }

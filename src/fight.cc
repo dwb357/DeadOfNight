@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/08 21:55:25 $
-*  $Revision: 1.290 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:55 $
+*  $Revision: 1.291 $
 */
 
 #include "system.h"
@@ -230,8 +230,8 @@ public:
             descriptor_data* tmp_desc = FindDescriptor(attacker->desc);
             if(tmp_desc)
                 tmp_desc->wait = next;
-            
-            /* really annoying that we need to do this but - theres no 
+           
+            /* really annoying that we need to do this but - theres no
                guarantee that this is actually the attackers timer anymore */
             event_t* temp;
             FindTypedEvent(attacker->timers[COMBAT_TIMER],temp);
@@ -422,7 +422,7 @@ int next_combat(char_data* ch) {
     delay = delays[speed][delay];
 
     assert(delay > 0);
-    descriptor_data* tmp_desc = FindDescriptor(ch->desc);    
+    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
     if(tmp_desc && delay < tmp_desc->wait)
         delay = tmp_desc->wait;
 
@@ -615,7 +615,7 @@ void set_fighting(char_data *ch, char_data *vict) {
 
     if(!ch->timers[COMBAT_TIMER])
         ch->timers[COMBAT_TIMER] = (new CombatEvent(ch))->EventIdent();
-    
+   
     event_t* temp;
     FindTypedEvent(ch->timers[COMBAT_TIMER],temp);
     if(temp && !temp->queued()) {
@@ -692,10 +692,10 @@ void stop_opponents(char_data* ch, int was_room) {
     if(!(rp = real_roomp(was_room)))
         return;
 
-    CHAR_IN_GDLIST(pers, rp->people)
+    CHAR_IN_GDLIST(pers, rp->people) {
         if(pers->fighting == ch->Ident())
             stop_fighting(pers);
-    END;
+    } END;
 }
 
 void switch_fighting(char_data* ch, char_data* victim) {
@@ -1036,10 +1036,10 @@ void raw_kill(char_data *ch) {
     if(IS_PC(ch)) {
         char_data*	pud;
 
-        EACH_CHARACTER(pud) 
+        EACH_CHARACTER(pud) {
             RemHated(pud, ch);
             RemFeared(pud, ch);
-        END;
+	} END;
     }
 
     // prevent removing +HP EQ from killing them again
@@ -1168,10 +1168,10 @@ void group_gain(char_data *ch, char_data *victim) {
     else
         no_members = 0;
 
-    EACH_FOLLOWER(k, f)
+    EACH_FOLLOWER(k, f) {
 	if(IS_AFFECTED(f, AFF_GROUP) && (f->in_room == ch->in_room))
 	    no_members += exp_level(f, true);
-    END;
+    } END;
 
     if(no_members >= 1)
 	// calculate how much exp each level involved is worth
@@ -1189,13 +1189,13 @@ void group_gain(char_data *ch, char_data *victim) {
         change_alignment(k, victim);
     }
 
-    EACH_FOLLOWER(k, f)
+    EACH_FOLLOWER(k, f) {
 	if(IS_AFFECTED(f, AFF_GROUP) && (f->in_room == ch->in_room)) {
 	    double exp = (double) exp_level(f, false) * share;
 	    gain_exp(f, (experience_t) exp, false);
 	    change_alignment(f, victim);
 	}
-    END;
+    } END;
 }
 
 char *replace_string(const char *str, const char *weapon, const char *weapon_s) {
@@ -1340,13 +1340,13 @@ void dam_message(int dam, char_data *ch, char_data *victim,
 	    0,
 	    "$n aims for $N but misses!",
 	    "You aim for $N but miss!",
-	    "$n aims for you but misses!"  
+	    "$n aims for you but misses!"
 	},
 	{
 	    0,
 	    "$n tries to #w $N, but just misses.",
 	    "You try to #w $N, but just miss $M.",
-	    "You feel a slight breeze as $n barely misses you."   
+	    "You feel a slight breeze as $n barely misses you."
 	}
     };
     dam_weapon_type *ptr;
@@ -2022,7 +2022,7 @@ void death_cries(char_data* ch, char_data* victim, int death_type) {
 	name = GET_NAME(ch);
 
         if( ch != victim && IS_PC(ch)) {
-            if (wanted) 
+            if (wanted)
                 pkill = " -- <Player kill> - Wanted";
             else
                 pkill = " -- <Player kill>";
@@ -2126,7 +2126,7 @@ bool damage(char_data *ch, char_data *victim,
     return false;		/* not dead */
 }
 
-int GetWeaponType(char_data *ch, obj_data **wielded, bool offhand) 
+int GetWeaponType(char_data *ch, obj_data **wielded, bool offhand)
 {
     int w_type;
     int slot = offhand ? WEAR_OFFHAND : WEAR_ONHAND;
@@ -2514,7 +2514,7 @@ int GetWeaponDam(char_data *ch, char_data *v,
     {
 	for(unsigned int i = 0 ; i < wielded->affected.size() ; ++i)
 	{
-	    switch(wielded->affected[i].location) 
+	    switch(wielded->affected[i].location)
 	    {
 	    case APPLY_RACE_SLAYER:
 		if(wielded->affected[i].modifier == GET_RACE(v))
@@ -2522,7 +2522,7 @@ int GetWeaponDam(char_data *ch, char_data *v,
 		break;
 
 	    case APPLY_ALIGN_SLAYER:
-		switch(wielded->affected[i].modifier) 
+		switch(wielded->affected[i].modifier)
 		{
 		case 2:
 		    if(IS_GOOD(v))
@@ -3042,7 +3042,7 @@ void MakeScrap(char_data *ch, obj_data *obj, int dam_type) {
             act("The contents of $p spill out.",true,ch,obj,0,TO_CHAR);
             act("The contents of $p spill out.",true,ch,obj,0,TO_ROOM);
 
-            OBJ_IN_GDLIST(obj2, obj->contains)
+            OBJ_IN_GDLIST(obj2, obj->contains) {
                 if(DamageOneItem(ch, dam_type, obj2))
                     MakeScrap(ch, obj2, dam_type);
                 else {
@@ -3052,7 +3052,7 @@ void MakeScrap(char_data *ch, obj_data *obj, int dam_type) {
                     obj_from_obj(obj2);
                     obj_to_room(obj2, ch->in_room);
                 }
-            END;
+	    } END;
         }
     }
 
@@ -3106,13 +3106,13 @@ void DamageAllStuff(char_data *ch, int dam_type) {
     }
 
     /* inventory */
-    OBJ_IN_GDLIST(obj, ch->carrying)
+    OBJ_IN_GDLIST(obj, ch->carrying) {
         if(obj->item_number >= 0) {
             if(DamageOneItem(ch, dam_type, obj)) {
                 MakeScrap(ch, obj, dam_type);
             }
         }
-    END;
+    } END;
 }
 
 bool DamageItem(char_data *ch, obj_data *o, int num) {
@@ -3582,7 +3582,7 @@ char_data *FindVictim(char_data *ch, bool metaAgg) {
     }
 
     // loop over everybody in the room and pick a likely suspect
-    CHAR_IN_GDLIST(tmp_ch, rp->people) 
+    CHAR_IN_GDLIST(tmp_ch, rp->people) {
         // skip if it's ourselves or in our group
         if(tmp_ch == ch || in_group(ch, tmp_ch))
             continue;
@@ -3663,7 +3663,7 @@ char_data *FindVictim(char_data *ch, bool metaAgg) {
             total = tmp_total;
             vict = tmp_ch;
         }
-    END;
+    } END;
 
     return IS_SET(ch->mob_act, ACT_WIMPY) ? NULL : vict;
 }
@@ -3710,7 +3710,7 @@ char_data *FindAnAttacker(char_data *ch) {
     }
 
     /* loop through those in the room */
-    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people) {
         if(tmp_ch->fighting==ch->Ident() && tmp_ch!=ch) {
 
            /* priority to those with aggressive set */
@@ -3749,7 +3749,7 @@ char_data *FindAnAttacker(char_data *ch) {
                 vict=tmp_ch;
             }
         }
-    END;
+    } END;
 
     return vict;
 }

@@ -5,8 +5,8 @@
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:20 $
-*  $Revision: 1.86 $
+*  $Date: 2002/11/09 05:14:55 $
+*  $Revision: 1.87 $
  ************************************************************************* */
 
 #include "system.h"
@@ -45,7 +45,7 @@
 
 void game_data::affect_modify(byte loc, long mod, long bitv, bool add) {
     // If this gets called it almost certainly means someone has applied
-    // an affect to something after its died.  
+    // an affect to something after its died.
     log("affect_modify stub called - see code for details.");
 }
 
@@ -418,7 +418,7 @@ void bit_affect_from_room(room_data* ch, long bits) {
             }
     }
 
-    REMOVE_BIT(ch->room_flags, bits);    
+    REMOVE_BIT(ch->room_flags, bits);
 }
 
 
@@ -433,7 +433,7 @@ bool affected_by_spell(game_data *ch, short skill ) {
     return false;
 }
 
-void enable_affects(game_data* data, bool enable) 
+void enable_affects(game_data* data, bool enable)
 {
     {
 	list<affected_type*>::iterator aff;
@@ -679,7 +679,7 @@ void extract_char(char_data *ch) {
 }
 
 
-void AddAffects( char_data *ch, obj_data *o) 
+void AddAffects( char_data *ch, obj_data *o)
 {
     for (unsigned int i=0;i<o->affected.size();i++)
     {

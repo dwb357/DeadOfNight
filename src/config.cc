@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/20 23:45:42 $
-*  $Revision: 1.40 $
+*  $Author: smith $
+*  $Date: 2002/11/07 13:13:00 $
+*  $Revision: 1.41 $
  */
 
 #include "system.h"
@@ -56,7 +56,7 @@ int LONG_TERM_MULT	= 4;	// multiply normal rent by
 // this to get long term rent
 
 /*
-##  To 
+##  To
 */
 bool NOTRACK		= false;	// to eliminate tracking all-together
 int MIN_GLOB_TRACK_LEV	= 31;	// under this can NEVER track out of zone
@@ -131,7 +131,7 @@ int OVERLOAD_PERCENT	= 5;
 bool USE_whod		= false;
 
 /*
- * turn off imp site checks 
+ * turn off imp site checks
 */
 bool IMP_SECURITY	= false;
 

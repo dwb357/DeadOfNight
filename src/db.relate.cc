@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:18 $
-*  $Revision: 1.67 $
+*  $Date: 2002/11/09 05:14:54 $
+*  $Revision: 1.68 $
  */
 
 #include "system.h"
@@ -40,7 +40,7 @@ void obj_to_obj(obj_data *obj, obj_data *obj_to) {
     obj->in_obj = obj_to->Ident();
 
     /*
-       (jdb)  hopefully this will fix the object problem   
+       (jdb)  hopefully this will fix the object problem
        */
     obj->carried_by = 0;
     obj->equipped_by = 0;
@@ -110,14 +110,14 @@ void obj_to_room(obj_data *object, int room) {
 
     // notify the room occupants
     // start up any mobs in the room
-    CHAR_IN_GDLIST(mob, roomp->people)
+    CHAR_IN_GDLIST(mob, roomp->people) {
         OccurToMob(mob, NULL, occurDropped, 0, (char*) object);
-    END;
+    } END;
 
     // notify any objects in the room
-    OBJ_IN_GDLIST(obj, roomp->contents)
+    OBJ_IN_GDLIST(obj, roomp->contents) {
         OccurToObj(obj, NULL, occurDropped, 0, (char*) object);
-    END;
+    } END;
 
     queue_teleports(roomp, object);
 
@@ -154,18 +154,18 @@ void obj_from_room(obj_data *object) {
 
     // notify the room occupants
     // start up any mobs in the room
-    CHAR_IN_GDLIST(mob, rp->people)
+    CHAR_IN_GDLIST(mob, rp->people) {
         OccurToMob(mob, NULL, occurPicked, 0, (char*) object);
-    END;
+    } END;
 
     // notify any objects in the room
-    OBJ_IN_GDLIST(obj, rp->contents)
+    OBJ_IN_GDLIST(obj, rp->contents) {
         OccurToObj(obj, NULL, occurPicked, 0, (char*) object);
-    END;
+    } END;
 }
 
 
-void raw_equip(char_data* ch, obj_data* obj, int pos) 
+void raw_equip(char_data* ch, obj_data* obj, int pos)
 {
     room_data* rp;
 
@@ -199,7 +199,7 @@ void raw_equip(char_data* ch, obj_data* obj, int pos)
         obj->loader = real_character(ch)->name;
 }
 
-obj_data *unequip_char(char_data *ch, int pos) 
+obj_data *unequip_char(char_data *ch, int pos)
 {
     obj_data *obj;
     room_data* rp;
@@ -223,7 +223,7 @@ obj_data *unequip_char(char_data *ch, int pos)
 
     enable_affects(ch, true);
 
-    if((rp = real_roomp(ch->in_room))) 
+    if((rp = real_roomp(ch->in_room)))
     {
         if(IS_SET(obj->extra_flags, ITEM_GLOW))
             rp->light -= glow_brightness;
@@ -279,14 +279,14 @@ void char_from_room(char_data *ch) {
 
         OccurToRoom(rp, ch, occurLeft, 0, NULL);
 
-        CHAR_IN_GDLIST(tch, rp->people)
+        CHAR_IN_GDLIST(tch, rp->people) {
             if(tch != ch)
                 OccurToMob(tch, ch, occurLeft, 0, NULL);
-        END;
+	} END;
 
-        OBJ_IN_GDLIST(obj, rp->contents)
+        OBJ_IN_GDLIST(obj, rp->contents) {
             OccurToObj(obj, ch, occurLeft, 0, NULL);
-        END;
+	} END;
 
         rp->mob_count--;
 
@@ -310,14 +310,14 @@ void char_from_room(char_data *ch) {
     if(!IS_SET(ch->mob_act, ACT_LURKER)) {
         OccurToRoom(rp, ch, occurHaveLeft, 0, NULL);
 
-        CHAR_IN_GDLIST(tch, rp->people)
+        CHAR_IN_GDLIST(tch, rp->people) {
             if(tch != ch)
                 OccurToMob(tch, ch, occurHaveLeft, 0, NULL);
-        END;
+	} END;
 
-        OBJ_IN_GDLIST(obj, rp->contents)
+        OBJ_IN_GDLIST(obj, rp->contents) {
             OccurToObj(obj, ch, occurHaveLeft, 0, NULL);
-        END;
+	} END;
 
         OccurToMob(ch, NULL, occurHaveLeft, 0, NULL);
     } else
@@ -382,18 +382,18 @@ void char_to_room(char_data *ch, int room) {
     OccurToRoom(rp, ch, occurEnter, 0, NULL);
 
     // start up any mobs in the room
-    CHAR_IN_GDLIST(mob, rp->people)
+    CHAR_IN_GDLIST(mob, rp->people) {
         if(mob != ch)
             OccurToMob(mob, ch, occurEnter, 0, NULL);
 
         if(!mob->timers[ACTIVITY_TIMER])
             queue_mobile_activity(mob);
-    END;
+    } END;
 
     // notify any objects in the room
-    OBJ_IN_GDLIST(obj, rp->contents)
+    OBJ_IN_GDLIST(obj, rp->contents) {
         OccurToObj(obj, ch, occurEnter, 0, NULL);
-    END;
+    } END;
 
     for(int i = 1 ; i < MAX_WEAR ; ++i) {
         obj = FindObject(ch->equipment[i]);
@@ -500,10 +500,10 @@ int room_of_object(obj_data *obj) {
 
 /* Search a given list for an object number, and return a ptr to that obj */
 obj_data *get_obj_in_list_num(int num, GDLIST& list) {
-    OBJ_IN_GDLIST(i, list)
+    OBJ_IN_GDLIST(i, list) {
         if (i->item_number == num)
             return i;
-    END;
+    } END;
 
     return NULL;
 }

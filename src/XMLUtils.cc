@@ -106,7 +106,7 @@ void XMLDump(const DOMNode* node, int indent, bool recurse, ostream& str)
     case DOMNode::DOCUMENT_TYPE_NODE:
 	{
 	    DOMDocumentType* dt = (DOMDocumentType*)(node);
-	    
+
 	    if(dt->getPublicId())
 	    {
 		str << " pub='"

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/03 00:52:18 $
-*  $Revision: 1.55 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:54 $
+*  $Revision: 1.56 $
 */
 
 #include "system.h"
@@ -286,7 +286,7 @@ bool wilderness(char_data* in) {
     return false;
 }
 
-sstring_t ClassTitles(char_data *ch) 
+sstring_t ClassTitles(char_data *ch)
 {
     return sstring_t("");
 }

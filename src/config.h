@@ -4,9 +4,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/20 23:45:42 $
-*  $Revision: 1.27 $
+*  $Author: smith $
+*  $Date: 2002/11/07 13:13:00 $
+*  $Revision: 1.28 $
  */
 
 /*
@@ -132,7 +132,7 @@ extern int	OVERLOAD_PERCENT;
 extern bool	USE_whod;
 
 /*
- * turn off imp site checks 
+ * turn off imp site checks
 */
 extern bool	IMP_SECURITY;
 

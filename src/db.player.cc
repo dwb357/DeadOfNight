@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:18 $
-*  $Revision: 1.155 $
+*  $Date: 2002/11/09 05:14:54 $
+*  $Revision: 1.156 $
  */
 
 
@@ -305,7 +305,7 @@ int getint(uqword* word, int bytes, FILE* fp) {
     return 0;
 }
 
-int putsstring(const sstring_t& string, FILE* fp) 
+int putsstring(const sstring_t& string, FILE* fp)
 {
     size_t len;
 
@@ -348,7 +348,7 @@ int getstring(char** string, FILE* fp) {
     return fread(*string, sizeof(char), len, fp) != len;
 }
 
-int getsstring(sstring_t& string, FILE* fp) 
+int getsstring(sstring_t& string, FILE* fp)
 {
     word len;
     unsigned char data;
@@ -549,10 +549,10 @@ int putobject(obj_data* obj, int pos, int own, object_map* map, FILE* fp);
 
 int putobject(GDLIST& list, int own, object_map* map, FILE* fp) {
 
-    OBJ_IN_GDLIST(obj, list)
-    if(putobject(obj, -1, own, map, fp))
-        return 1;
-    END;
+    OBJ_IN_GDLIST(obj, list) {
+	if(putobject(obj, -1, own, map, fp))
+	    return 1;
+    } END;
 
     return 0;
 }
@@ -590,7 +590,7 @@ int putobject(obj_data* obj, int pos, int own,
 	if(putword(obj->affected.size(), fp))
 	    return 1;
 
-        for(unsigned int i = 0 ; i < obj->affected.size() ; ++i) 
+        for(unsigned int i = 0 ; i < obj->affected.size() ; ++i)
 	{
             if(putword(obj->affected[i].location, fp) ||
 	       putdword(obj->affected[i].modifier, fp))
@@ -664,7 +664,7 @@ int getobject(obj_data** objP, obj_data* cont,
 	if(file_version >= 24)
 	    getword(&aff_count, fp);
 
-	for(word i = 0 ; i < aff_count ; ++i) 
+	for(word i = 0 ; i < aff_count ; ++i)
 	{
 	    obj_affected_type	affect;
 
@@ -1097,7 +1097,7 @@ int read_player(char_data* ch, FILE* fp, int flags) {
         {
             int armor = default_ac(ch);
 
-            if(ch->armor != armor) 
+            if(ch->armor != armor)
 	    {
                 print_see_log(ch, "%s has invalid ac %d should be %d (fixed)",
                               GET_IDENT(ch).c_str(), ch->armor, armor);
@@ -1265,7 +1265,7 @@ void SpaceForSkills(char_data *ch) {
 void set_title(char_data *ch) {
     ch->title = "the ";
     ch->title += GET_RACE_NAME(ch);
-    
+   
     // add the noobs classes to his title... this has been broken for
     // a long time so not sure we really want it back now or not...
     sstring_t	classes = ClassTitles(ch);
@@ -1308,7 +1308,7 @@ obj_data* map_map_ident(object_map* map, int index) {
 obj_data* object_from_data(char_data* ch, obj_data* tmpl) {
     obj_data* obj = 0;
 
-    if(IS_SET(tmpl->extra_flags, ITEM_PLAYER_MADE)) 
+    if(IS_SET(tmpl->extra_flags, ITEM_PLAYER_MADE))
     {
         obj = new obj_data(tmpl);
         obj_to_world(obj);
@@ -1796,7 +1796,7 @@ void SetRacialAttribs ( char_data *ch) {
     ch->susc |= ch->i_susc;
 }
 
-bool IsRacialWeapon(char_data *ch, obj_data *weapon) 
+bool IsRacialWeapon(char_data *ch, obj_data *weapon)
 {
     if(weapon->type_flag != ITEM_WEAPON)
 	return false;

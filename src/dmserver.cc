@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:18 $
-*  $Revision: 1.10 $
+*  $Date: 2002/11/09 05:14:54 $
+*  $Revision: 1.11 $
 */
 
 #include "system.h"
@@ -103,7 +103,7 @@ int main (int argc, char **argv) {
     dir = DFLT_DIR;
 
     /*
-     *  this block sets the max # of connections.  
+     *  this block sets the max # of connections.
      *  i had to make it optional, because RLIMIT_NOFILE is not defined on my
      *  test-site (sigh)
      */
@@ -199,7 +199,7 @@ int main (int argc, char **argv) {
     {
 	XMLPlatformUtils::Initialize();
     }
-    catch (const XMLException& toCatch) 
+    catch (const XMLException& toCatch)
     {
 	char* message = XMLString::transcode(toCatch.getMessage());
 	print_log("Error during XML initialization: %s\n", message);
@@ -328,12 +328,12 @@ void game_loop(int s) {
         FD_ZERO(&output_set);
         FD_ZERO(&exc_set);
         FD_SET(s, &input_set);
-        EACH_DESCRIPTOR(point) 
+        EACH_DESCRIPTOR(point) {
             FD_SET(point->descriptor, &input_set);
             FD_SET(point->descriptor, &exc_set);
             if(!point->output.empty())
                 FD_SET(point->descriptor, &output_set);
-        END;
+	} END;
 
         gettimeofday(&now, (struct timezone *) 0);
 
@@ -363,7 +363,7 @@ void game_loop(int s) {
 
             /* kick out the freaky folks */
             ring_log(0, "checking link dead\n");
-            EACH_DESCRIPTOR(point) 
+            EACH_DESCRIPTOR(point) {
                 if (FD_ISSET(point->descriptor, &exc_set)) {
                     ring_log(0, "dumping descriptor: %s\n", STATE_NAME(point));
                     FD_CLR(point->descriptor, &exc_set);
@@ -371,10 +371,10 @@ void game_loop(int s) {
                     FD_CLR(point->descriptor, &output_set);
                     close_socket(point);
                 }
-            END;
+	    } END;
 
             ring_log(0, "checking input\n");
-            EACH_DESCRIPTOR(point) 
+            EACH_DESCRIPTOR(point) {
                 if (FD_ISSET(point->descriptor, &input_set)) {
                     FD_CLR(point->descriptor, &input_set);
                     ring_log(0, "getting input from: %s\n", STATE_NAME(point));
@@ -386,10 +386,10 @@ void game_loop(int s) {
                          close_socket(point);
                     }
                 }
-            END;
+	    } END;
 
             ring_log(0, "process output\n");
-            EACH_DESCRIPTOR(point) 
+            EACH_DESCRIPTOR(point) {
                 if (FD_ISSET(point->descriptor, &output_set)) {
                     FD_CLR(point->descriptor, &output_set);
                     if(!point->output.empty()) {
@@ -404,7 +404,7 @@ void game_loop(int s) {
                     } else if(point->connected == CON_DISCONNECT)
                         close_socket(point);
                 }
-            END;
+	    } END;
 
             for(int i = 0 ; i < maxdesc + 1 ; ++i) {
                if(FD_ISSET(i, &exc_set))
@@ -438,7 +438,7 @@ void game_loop(int s) {
         /* process_commands; */
         ring_log(0, "processing commands\n");
         tr_start(busy_times + 0);
-        EACH_DESCRIPTOR(point) 
+        EACH_DESCRIPTOR(point) {
             if(point->connected == CON_IDENTD)
                 continue;
 
@@ -493,13 +493,13 @@ void game_loop(int s) {
                     nanny(point, comm);
                 }
             }
-        END;
+	} END;
         tr_end(busy_times + 0);
 
         ring_log(0, "present prompts\n");
         /* give the people some prompts  */
         tr_start(busy_times + 1);
-        EACH_DESCRIPTOR(point) 
+        EACH_DESCRIPTOR(point) {
             if(point->prompt_timer < 0)
                 continue;
             if(point->prompt_timer-- == 0) {
@@ -513,7 +513,7 @@ void game_loop(int s) {
                         player_prompt(point);
                 }
             }
-        END;
+	} END;
         tr_end(busy_times + 1);
 
         /* handle heartbeat stuff */

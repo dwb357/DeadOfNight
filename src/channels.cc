@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/08 02:41:23 $
-*  $Revision: 1.58 $
+*  $Date: 2002/11/09 05:14:53 $
+*  $Revision: 1.59 $
 */
 
 #include "system.h"
@@ -85,7 +85,7 @@ protected:
     virtual void	Emote(char_data* c, char_data* v, char* tokens[], game_data* otokens[], char type[]);
     virtual void	Action(char_data* s, char_data* v,
                         social_messg* action, char_data* target);
-    
+   
     // Choose an action/emote target viable for the channel.
     virtual char_data*	ActionTarget(char_data* s, char* mesg);
     virtual obj_data*	ActionTargetObj(char_data* s, char* mesg);
@@ -187,8 +187,8 @@ void Channel::Use(char_data *ch, const char *argument, int cmd) {
 
             if(IS_SET(ch->channels, mFlag))
                 Toggle(ch);
-                
-            if (*argument == '\\') 
+               
+            if (*argument == '\\')
                 TellAll(ch, argument + 1);
             else if(*argument == ':')
                 EmoteAll(ch, argument + 1);
@@ -221,7 +221,7 @@ void Channel::Who(char_data* ch) {
     char_data* vict;
     int	god_flag = IS_GOD(ch);
 
-    EACH_DESCRIPTOR(i) 
+    EACH_DESCRIPTOR(i) {
         vict = FindChar(i->character);
         if (vict && i->connected == CON_PLAYING &&
                 !Blocking(vict) &&
@@ -238,7 +238,7 @@ void Channel::Who(char_data* ch) {
                 print_ch(ch, "%s %s\n\r", GET_NAME(vict).c_str(),
 			 GET_TITLE(vict).c_str());
         }
-    END;
+    } END;
 }
 
 //
@@ -248,14 +248,14 @@ void Channel::TellAll(char_data* ch, const char* mesg) {
     descriptor_data* i;
     char_data* vict = 0;
 
-    EACH_DESCRIPTOR(i) 
+    EACH_DESCRIPTOR(i) {
         if (i->connected == CON_PLAYING &&
                 (vict = FindChar(i->character)) &&
                 !Blocking(vict) &&
                 Filter(ch, vict, mesg)) {
             Tell(ch, vict, mesg);
         }
-    END;
+    } END;
 }
 
 //
@@ -312,14 +312,14 @@ void Channel::EmoteAll(char_data* ch, const char* mesg) {
 
     descriptor_data* id;
 
-    EACH_DESCRIPTOR(id) 
+    EACH_DESCRIPTOR(id) {
         if (id->connected == CON_PLAYING &&
                 (vict = FindChar(id->character)) &&
                 !Blocking(vict) &&
                 Filter(ch, vict, mesg)) {
             Emote(ch, vict, tokens, otokens, type);
         }
-    END;
+    } END;
 }
 
 //
@@ -348,14 +348,14 @@ void Channel::ActionAll(char_data* ch, const char* mesg) {
     } else
         buf[0] = '\0';
 
-    EACH_DESCRIPTOR(i) 
+    EACH_DESCRIPTOR(i) {
         if (i->connected == CON_PLAYING &&
                 (vict = FindChar(i->character)) &&
                 !Blocking(vict) &&
                 Filter(ch, vict, mesg)) {
             Action(ch, vict, action, targ);
         }
-    END;
+    } END;
 }
 
 // chose a valid target for actions/emotes
@@ -366,7 +366,7 @@ char_data* Channel::ActionTarget(char_data* ch, char* buf) {
 // chose a valid object target for emotes
 obj_data* Channel::ActionTargetObj(char_data* ch, char* name) {
     int tmp;
-    obj_data* obj = ((obj = get_obj_in_list_vis(ch, name, 
+    obj_data* obj = ((obj = get_obj_in_list_vis(ch, name,
                                             real_roomp(ch->in_room)->contents)) ? obj :
                  (obj = get_object_in_equip_vis(ch, name,
                                                 ch->equipment, &tmp)) ? obj :
@@ -413,7 +413,7 @@ void Channel::Tell(char_data* ch, char_data* vict, const char* mesg) {
         name = "Someone";
     else if(!IS_IMMORTAL(vict) || !IS_SET(ch->mob_act, ACT_POLYSELF))
         name = GET_NAME(ch);
-    else 
+    else
     {
         name = GET_NAME(ch);
 	poly = " (";
@@ -575,7 +575,7 @@ public:
 
         return (*mess != '#') || (GET_TRUST(vict) >= atoi(mess + 1));
     }
-    
+   
     char_data* ActionTarget(char_data* ch, char* buf) {
         return get_char_vis_world(ch, buf, NULL);
     }
@@ -698,7 +698,7 @@ public:
             return (GET_POS(vict) >= POSITION_RESTING);
         return (GET_POS(vict) >= POSITION_RESTING) && (vict->in_room == ch->in_room);
     }
-    
+   
     char_data* ActionTarget(char_data* ch, char* buf) {
         return get_char_room_vis(ch, buf);
     }
@@ -719,7 +719,7 @@ public:
             return (GET_POS(vict) >= POSITION_RESTING);
         return (GET_POS(vict) >= POSITION_RESTING) && (vict->in_room == ch->in_room);
     }
-    
+   
     char_data* ActionTarget(char_data* ch, char* buf) {
         return get_char_room_vis(ch, buf);
     }

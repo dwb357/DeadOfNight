@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:19 $
-*  $Revision: 1.30 $
+*  $Date: 2002/11/09 05:14:55 $
+*  $Revision: 1.31 $
 */
 
 #include "system.h"
@@ -36,10 +36,10 @@ char_data* get_player(char_data* ch, const char* name) {
     if (ch && (!str_cmp(name, "self") || !str_cmp(name, "me")))
         return ch;
 
-    EACH_CHARACTER(tmp_ch)
+    EACH_CHARACTER(tmp_ch) {
         if(IS_PC(tmp_ch) && !str_cmp(name, GET_REAL_NAME(tmp_ch)))
             return tmp_ch;
-    END;
+    } END;
 
     return NULL;
 }
@@ -58,12 +58,12 @@ char_data* get_player_vis(char_data* ch, const char* name) {
     if (!str_cmp(name, "self") || !str_cmp(name, "me"))
         return ch;
 
-    EACH_CHARACTER(tmp_ch) 
+    EACH_CHARACTER(tmp_ch) {
         if(IS_PC(tmp_ch)
                 && !str_cmp(name, GET_REAL_NAME(tmp_ch))
                 && CAN_SEE(ch, tmp_ch))
             return tmp_ch;
-    END;
+    } END;
 
     return NULL;
 }
@@ -76,10 +76,10 @@ obj_data *get_obj_in_list(const char *name, GDLIST& list) {
     if (IS_UID_OBJ(name)) {
         GAMEDATA id = atoi(name + 2);
 
-        OBJ_IN_GDLIST(obj, list)
+        OBJ_IN_GDLIST(obj, list) {
             if (obj->Ident() == id)
                 return obj;
-        END;
+	} END;
 
         return NULL;
     }
@@ -88,13 +88,13 @@ obj_data *get_obj_in_list(const char *name, GDLIST& list) {
         return 0;
 
     j = 1;
-    OBJ_IN_GDLIST(obj, list)
+    OBJ_IN_GDLIST(obj, list) {
         if (isname(name, OBJ_NAME(obj))) {
             if (j == number)
                 return obj;
             j++;
         }
-    END;
+    } END;
 
     return 0;
 }
@@ -110,12 +110,12 @@ obj_data *get_obj(const char *name) {
     if(!(number = get_number(&name)))
         return 0;
 
-    EACH_OBJECT(i) 
+    EACH_OBJECT(i) {
         if (isname(name, OBJ_NAME(i))) {
             if (++j == number)
                 break;
         }
-    END;
+    } END;
 
     return i;
 }
@@ -137,10 +137,10 @@ char_data *get_char_room(const char *name, int room) {
     if (IS_UID_CHAR(name)) {
         GAMEDATA id = atoi(name + 2);
 
-        CHAR_IN_GDLIST(i, real_roomp(room)->people)
+        CHAR_IN_GDLIST(i, real_roomp(room)->people) {
             if (i->Ident() == id)
                 return i;
-        END;
+	} END;
 
         return NULL;
     }
@@ -149,13 +149,13 @@ char_data *get_char_room(const char *name, int room) {
         return 0;
 
     j = 1;
-    CHAR_IN_GDLIST(i, real_roomp(room)->people)
+    CHAR_IN_GDLIST(i, real_roomp(room)->people) {
         if (isname(name, GET_REAL_NAME(i))) {
             if (j == number)
                 return i;
             j++;
         }
-    END;
+    } END;
 
     return 0;
 }
@@ -171,12 +171,12 @@ char_data *get_char(const char *name) {
     if(!(number = get_number(&name)))
         return 0;
 
-    EACH_CHARACTER(i) 
+    EACH_CHARACTER(i) {
         if (isname(name, GET_IDENT(i))) {
             if (++j == number)
                 break;
         }
-    END;
+    } END;
 
     return i;
 }
@@ -185,10 +185,10 @@ char_data *get_char(const char *name) {
 char_data *get_char_num(int nr) {
     char_data *i = 0;
 
-    EACH_CHARACTER(i) 
+    EACH_CHARACTER(i) {
         if (i->nr == nr)
             break;
-    END;
+    } END;
 
     return i;
 }
@@ -216,12 +216,12 @@ char_data *get_char_not_wizinvis(const char *name) {
         return 0;
 
     j = 1;
-    EACH_CHARACTER(i) 
+    EACH_CHARACTER(i) {
         if (isname(name, GET_IDENT(i)) && !GET_INVIS_LEV(i)) {
             if (++j == number)
                 break;
         }
-    END;
+    } END;
 
     return i;
 }
@@ -242,13 +242,13 @@ char_data *get_char_room_not_wizinvis(const char *name, int room) {
         return 0;
 
     j = 1;
-    CHAR_IN_GDLIST(i, real_roomp(room)->people)
+    CHAR_IN_GDLIST(i, real_roomp(room)->people) {
         if (isname(name, GET_REAL_NAME(i)) && !GET_INVIS_LEV(i)) {
             if (j == number)
                 return i;
             j++;
         }
-    END;
+    } END;
 
     return 0;
 }
@@ -297,7 +297,7 @@ obj_data *get_obj_by_obj(obj_data *obj, char *name) {
 char_data *get_char_by_obj(obj_data *obj, char *name) {
     char_data *ch;
 
-    if (IS_UID_CHAR(name)) 
+    if (IS_UID_CHAR(name))
     {
         if ((ch = FindChar(atoi(name + 2))) && !GET_INVIS_LEV(ch))
             return ch;
@@ -360,14 +360,14 @@ char_data *get_char_room_vis(char_data *ch, const char *name, game_test_func tes
         return 0;
 
     j = 1;
-    CHAR_IN_GDLIST(i, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(i, real_roomp(ch->in_room)->people) {
         if (isname(name, GET_IDENT(i)))
             if (CAN_SEE(ch, i) && (*test)(ch, i))	{
                 if (j == number)
                     return i;
                 j++;
             }
-    END;
+    } END;
 
     return 0;
 }
@@ -390,11 +390,11 @@ char_data *get_char_vis_world(char_data *ch, const char *name, int *count, game_
     j = count ? *count : 0;
     number = get_number(&name);
 
-    EACH_CHARACTER(i) 
+    EACH_CHARACTER(i) {
         if (isname(name, GET_IDENT(i)) && CAN_SEE(ch, i) && (*test)(ch, i))
             if(++j == number)
                 return i;
-    END;
+    } END;
 
     if(count)
         *count = j;
@@ -418,10 +418,10 @@ obj_data *get_obj_in_list_vis(char_data *ch, const char *name, GDLIST& list, gam
     if (IS_UID_OBJ(name)) {
         GAMEDATA id = atoi(name + 2);
 
-        OBJ_IN_GDLIST(obj, list)
+        OBJ_IN_GDLIST(obj, list) {
             if(obj->Ident() == id && CAN_SEE_OBJ(ch, obj) && (*test)(ch, obj))
                 return obj;
-        END;
+	} END;
 
         return NULL;
     }
@@ -430,13 +430,13 @@ obj_data *get_obj_in_list_vis(char_data *ch, const char *name, GDLIST& list, gam
         return 0;
 
     j = 1;
-    OBJ_IN_GDLIST(obj, list)
+    OBJ_IN_GDLIST(obj, list) {
         if(isname(name, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj) && (*test)(ch, obj)) {
             if (j == number)
                 return obj;
             j++;
         }
-    END;
+    } END;
 
     return 0;
 }
@@ -455,11 +455,11 @@ obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count, game_te
     j = count ? *count : 0;
 
     /* ok.. no luck yet. scan the entire obj list   */
-    EACH_OBJECT(i) 
+    EACH_OBJECT(i) {
         if(CAN_SEE_OBJ(ch, i) && isname(name, OBJ_NAME(i)) && (*test)(ch, i))
             if(++j == number)
                 return i;
-    END;
+    } END;
 
     if (count)
         *count = j;
@@ -506,8 +506,8 @@ private:
     sstring_t mName;
 };
 
-room_data *get_room_vis_world(char_data *ch, const char *name, 
-			      int *count, game_test_func test) 
+room_data *get_room_vis_world(char_data *ch, const char *name,
+			      int *count, game_test_func test)
 {
     RoomNameSearch	iter(ch, count ? *count : 0, name, test);
 
@@ -570,15 +570,15 @@ obj_data *get_obj_vis_accessible(char_data *ch, const char *name, game_test_func
         GAMEDATA id = atoi(name + 2);
 
         /* scan items carried */
-        OBJ_IN_GDLIST(obj, ch->carrying)
+        OBJ_IN_GDLIST(obj, ch->carrying) {
             if (obj->Ident() == id && CAN_SEE_OBJ(ch, obj) && (*test)(ch, obj))
                 return obj;
-        END;
+	} END;
 
-        OBJ_IN_GDLIST(obj, rp->contents)
+        OBJ_IN_GDLIST(obj, rp->contents) {
             if (obj->Ident() == id && CAN_SEE_OBJ(ch, obj) && (*test)(ch, obj))
                 return obj;
-        END;
+	} END;
 
         return NULL;
     }
@@ -588,23 +588,23 @@ obj_data *get_obj_vis_accessible(char_data *ch, const char *name, game_test_func
 
     /* scan items carried */
     j = 1;
-    OBJ_IN_GDLIST(obj, ch->carrying)
+    OBJ_IN_GDLIST(obj, ch->carrying) {
         if (isname(name, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj) && (*test)(ch, obj)) {
             if (j == number)
                 return obj;
             else
                 j++;
         }
-    END;
+    } END;
 
-    OBJ_IN_GDLIST(obj, rp->contents)
+    OBJ_IN_GDLIST(obj, rp->contents) {
         if (isname(name, OBJ_NAME(obj)) && CAN_SEE_OBJ(ch, obj) && (*test)(ch, obj)) {
             if (j == number)
                 return obj;
             else
                 j++;
         }
-    END;
+    } END;
 
     return NULL;
 }

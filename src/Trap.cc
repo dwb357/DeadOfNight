@@ -3,8 +3,8 @@
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:12:57 $
-*  $Revision: 1.29 $
+*  $Date: 2002/11/09 05:14:51 $
+*  $Revision: 1.30 $
 */
 
 #include "system.h"
@@ -52,28 +52,28 @@ bool CheckForMoveTrap(char_data *ch, int dir) {
     if (!rp)
         return false;
 // no movement traps in civilised rooms.
-    if(IS_SET(rp->room_flags, CIVILIZED)) 
+    if(IS_SET(rp->room_flags, CIVILIZED))
         return false;
 
-    OBJ_IN_GDLIST(i, rp->contents)
+    OBJ_IN_GDLIST(i, rp->contents) {
         if ((ITEM_TYPE(i) == ITEM_TRAP) &&
                 (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_MOVE)) &&
                 (GET_TRAP_CHARGES(i) > 0))
             if (IS_SET(GET_TRAP_EFF(i), TrapDir[dir]))
                 return TriggerTrap(ch, i);
-    END;
+    } END;
 
     return false;
 }
 
 bool CheckForInsideTrap(char_data *ch, obj_data *i) {
-    OBJ_IN_GDLIST(t, i->contains)
+    OBJ_IN_GDLIST(t, i->contains) {
         if ((ITEM_TYPE(t) == ITEM_TRAP) &&
                  (IS_SET(GET_TRAP_EFF(t),TRAP_EFF_OBJECT)) &&
                  (GET_TRAP_CHARGES(t) > 0)) {
             return TriggerTrap(ch, t);
         }
-    END;
+    } END;
 
     return false;
 }
@@ -113,9 +113,9 @@ bool TriggerTrap( char_data *ch, obj_data *i) {
                 act("You hear a strange noise...", true, ch, 0, 0, TO_CHAR);
                 GET_TRAP_CHARGES(i) -= 1;
                 if (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_ROOM)) {
-                    CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
+                    CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people) {
                         FindTrapDamage(v,i);
-                    END;
+                    } END;
                 } else {
                     FindTrapDamage(ch,i);
                 }
@@ -143,12 +143,12 @@ void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t) {
     room_data* rp;
     amnt = SkipImmortals(v, NULL, amnt);
     rp = real_roomp(v->in_room);
-    if(rp && IS_SET(rp->room_flags, PEACEFUL)) 
+    if(rp && IS_SET(rp->room_flags, PEACEFUL))
         amnt=0;
     if (amnt == 0) {
         return;
     }
-    if(rp && IS_SET(rp->room_flags, CIVILIZED)) 
+    if(rp && IS_SET(rp->room_flags, CIVILIZED))
         print_log("Trap firing in civilised room %d.",v->in_room);
 
     if (IS_AFFECTED(v, AFF_SANCTUARY))
@@ -170,9 +170,9 @@ void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t) {
     TrapDam(v, damtype, amnt, t);
 
     InformMess(v);
-    if (GET_POS(v) == POSITION_DEAD) 
+    if (GET_POS(v) == POSITION_DEAD)
     {
-        if (!IS_NPC(v)) 
+        if (!IS_NPC(v))
 	{
 	    rp = real_roomp(v->in_room);
 	    if(0 != rp)
@@ -343,7 +343,7 @@ void do_death_trap(char_data* v) {
     death_cry(v);
     if (IS_SET(v->mob_act, ACT_POLYSELF)) {
         /*
-         *   take char from storage, to room     
+         *   take char from storage, to room
          */
         tmp = pop_character(v);
         char_from_room(tmp);

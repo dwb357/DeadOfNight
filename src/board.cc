@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:12:59 $
-*  $Revision: 1.43 $
+*  $Date: 2002/11/09 05:14:53 $
+*  $Revision: 1.44 $
 */
 
 #include "system.h"
@@ -246,7 +246,7 @@ bool Board::write(obj_data* obj, char_data* ch,
     if (tmp_desc) {
         tmp_desc->sstr = &mMsgs[mCount];
         tmp_desc->max_str = MAX_MESSAGE_LENGTH;
-    } else 
+    } else
         print_log("bad stuff happenin in boards writing");
 
     mCount++;

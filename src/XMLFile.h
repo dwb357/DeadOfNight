@@ -9,8 +9,8 @@ class DOMDocument;
 class DOMImplementation;
 class DOMBuilder;
 class DOMWriter;
- 
-class XMLFile : 
+
+class XMLFile :
     public DOMErrorHandler,
     public DOMWriterFilter
 {
@@ -24,7 +24,7 @@ public:
     // -----------------------------------------------------------------------
 				XMLFile(const XMLFile& file);
 				XMLFile& operator=(const XMLFile& file);
-    
+
 
     // -----------------------------------------------------------------------
     // create a new empty document with the given document element
@@ -57,7 +57,7 @@ public:
     // -----------------------------------------------------------------------
     DOMBuilder*			GetBuilder(void);
 
-    
+
     // -----------------------------------------------------------------------
     // write the contained document to an xml file
     // -----------------------------------------------------------------------
@@ -143,7 +143,7 @@ inline unsigned long XMLFile::getWhatToShow() const
 
 inline void XMLFile::setWhatToShow(unsigned long toShow)
 {
-    mShow = toShow; 
+    mShow = toShow;
 }
 
 #endif
