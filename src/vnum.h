@@ -1,79 +1,84 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/03/09 04:12:34 $
-*  $Revision: 1.6 $
+*  $Date: 1996/03/09 05:55:12 $
+*  $Revision: 1.7 $
 */
 
 #ifndef VNUM_H
 
-#define NEWBIE_LANTERN	1
-#define	NEWBIE_HELM	2
-#define	NEWBIE_DAGGER	3
-#define NEWBIE_S_SWORD	4
-#define NEWBIE_L_SWORD	5
-#define	NEWBIE_CLUB	6
-#define	NEWBIE_HAMMER	7
-#define	NEWBIE_SHIELD	8
-#define	NEWBIE_JACKET	9
-#define	NEWBIE_STUDDED	10
-#define	NEWBIE_SCALE	11
-#define	NEWBIE_BREAD	12
-#define	NEWBIE_CUP	13
-#define	NEWBIE_BAG	14
+#define NEWBIE_LANTERN		471
+#define	NEWBIE_HELM		405
+#define	NEWBIE_DAGGER		406
+#define NEWBIE_S_SWORD		472
+#define NEWBIE_L_SWORD		473
+#define	NEWBIE_CLUB		474
+#define	NEWBIE_HAMMER		475
+#define	NEWBIE_SHIELD		407
+#define	NEWBIE_JACKET		476
+#define	NEWBIE_STUDDED		477
+#define	NEWBIE_SCALE		408
+#define	NEWBIE_BREAD		409
+#define	NEWBIE_CUP		410
+#define	NEWBIE_BAG		411
 
 /********************
   Used in hero.h
   *******************/
 
-#define HERO_RING 3206
-#define HEROHUNTER_HOME 3214
+#define HERO_RING		435
+#define HEROHUNTER_HOME 	1408
 
 /********************
   Used in magic.c
   *******************/
 
-#define BALL_OF_LIGHT   20
-#define MUSHROOM        4052
-#define WATER_BARREL    6013
-#define SCROLL_RECALL   3052
-#define SCROLL_IDENTIFY 3050 
-#define MOONBEAM_LIGHT  18950
-#define GOODBERRY       18951
+#define BALL_OF_LIGHT   	415
+#define MUSHROOM        	478
+#define WATER_BARREL    	479
+#define LONG_SWORD   		486
+#define SHIELD       		487
+#define BAG          		488
+#define SCROLL_RECALL   	483
+#define SCROLL_IDENTIFY 	480
+#define MOONBEAM_LIGHT  	484
+#define GOODBERRY       	470
 
-#define MOUNT_ONE  29610
-#define MOUNT_GOOD 29614
-#define MOUNT_EVIL 29615
-#define MOUNT_NEUT 29616
+#define MOUNT_ONE		434
+#define MOUNT_GOOD		438
+#define MOUNT_EVIL		439
+#define MOUNT_NEUT		440
 
-#define ZOMBIE_PET 109
-#define POSSESS_PET 666
-#define GOLEM 29604
+#define ZOMBIE_PET		415
+#define POSSESS_PET		423
+#define GOLEM			432
 
 /********************
   Used in skills.c
   *******************/
 
-#define MOB_KILLER 29600 /* PHANTASMAL KILLER VIRTUAL NUMBER */
+#define MOB_KILLER		431	/* PHANTASMAL KILLER */
 
 /* spec_mobs.c */
 /* new thalos */
-#define NTMOFFICE  13554
-#define NTMNGATE   3622
-#define NTMEGATE   3631
-#define NTMSGATE   3613
-#define NTMWGATE   3623
+#define NTMOFFICE  		1863
+#define NTMNGATE   		1622
+#define NTMEGATE   		1631
+#define NTMSGATE		1613
+#define NTMWGATE   		1623
 
 /* chessboard */
-#define Elf_Home     1414
-#define Bakery       3009
-#define Dump         3030
-#define Ivory_Gate    1499
+#define Elf_Home		1120
+#define Bakery			3802
+#define Dump			3780
+#define Ivory_Gate		1173
 
 #define SWORD_ANCIENTS 25000
 
 #define ONE_RING 1105
 
 /* lattimore */
+#undef	LATTIMORE
+#ifdef LATTIMORE
 #define Kitchen   21310
 #define Barracks  21277
 #define Storeroom 21319
@@ -82,6 +87,7 @@
 #define EarthQ    21334
 #define CrowBar   21114
 #define PostKey   21150
+#endif
 
 /* trogolodytes */
 #define DEITY 21124
@@ -99,86 +105,81 @@
 #define	ROOM_VOID      		1
 #define	ROOM_STORAGE		3
 #define ROOM_PORTAL		5
+#define ROOM_WOMB		6
 #define	ROOM_IMMORT_HOME	100
 #define ROOM_RECALL		1208
 #define DONATION_ROOM		1186
 
-#define	MOB_UNDEAD	32000
+#define	MOB_UNDEAD		444
 
-#define GATE_MOB 	29900
-#define	MOB_MELT	29901
-#define	MOB_COCOON	29902
+#define GATE_MOB 		441
+#define	MOB_MELT		442
+#define	MOB_COCOON		443
 
-#define	MOB_FIRST_POLY		50
-#define	MOB_FIRST_MONSUM	300
-#define	MOB_FIRST_ANSUM		29000
-#define	MOB_FIRST_HUNTER	12010
+#define	MOB_FIRST_POLY		404
+#define	MOB_FIRST_MONSUM	416
+#define	MOB_FIRST_ANSUM		424
+#define	MOB_FIRST_HUNTER 12010
 
-#define FIRE_ELEMENTAL  10
-#define WATER_ELEMENTAL 11
-#define AIR_ELEMENTAL   13
-#define EARTH_ELEMENTAL 12
-#define RED_STONE       5233
-#define PALE_BLUE_STONE 5230
-#define CLEAR_STONE     5243
-#define GREY_STONE      5239
+#define FIRE_ELEMENTAL  	400
+#define WATER_ELEMENTAL 	401
+#define AIR_ELEMENTAL   	402
+#define EARTH_ELEMENTAL 	403
+#define RED_STONE       	2267
+#define PALE_BLUE_STONE 	2264
+#define CLEAR_STONE     	2277
+#define GREY_STONE      	2273
 
-#define	OBJ_REIMB_SHIELD	166
-#define	OBJ_REIMB_DAGGER	167
-#define	OBJ_REIMB_LIGHT		168
-#define	OBJ_REIMB_GLOVES	169
-#define	OBJ_REIMB_RING		170
-#define	OBJ_REIMB_CROWN		171
-#define	OBJ_REIMB_BOOTS		177
-#define	OBJ_REIMB_ARMOR		165
-#define	OBJ_REIMB_SLEEVES	173
-#define	OBJ_REIMB_CLOAK		174
-#define	OBJ_REIMB_BELT		176
-#define	OBJ_REIMB_TUNIC		179
-#define	OBJ_REIMB_LEGGINGS	172
-#define	OBJ_REIMB_BRACELET	175
-#define	OBJ_REIMB_THROW		178
-#define	OBJ_REIMB_CRYSTAL	180
+#define	OBJ_REIMB_SHIELD	418
+#define	OBJ_REIMB_DAGGER	419
+#define	OBJ_REIMB_LIGHT		420
+#define	OBJ_REIMB_GLOVES	421
+#define	OBJ_REIMB_RING		422
+#define	OBJ_REIMB_CROWN		423
+#define	OBJ_REIMB_BOOTS		429
+#define	OBJ_REIMB_ARMOR		417
+#define	OBJ_REIMB_SLEEVES	425
+#define	OBJ_REIMB_CLOAK		426
+#define	OBJ_REIMB_BELT		428
+#define	OBJ_REIMB_TUNIC		431
+#define	OBJ_REIMB_LEGGINGS	424
+#define	OBJ_REIMB_BRACELET	427
+#define	OBJ_REIMB_THROW		430
+#define	OBJ_REIMB_CRYSTAL	432
 
-#define OBJ_FEATHERS		6658
-#define	OBJ_HEAD		15
-#define	OBJ_SCRAPS		30
+#define OBJ_FEATHERS		453
+#define	OBJ_HEAD		412
+#define	OBJ_SCRAPS		416
 
-#define	OBJ_FIRST_PLANT		8718
-#define	OBJ_REAGENT_CL		8718
-#define	OBJ_REAGENT_CS		8719
-#define	OBJ_REAGENT_CC		8727
-#define	OBJ_REAGENT_HEAL	8729
-#define	OBJ_REAGENT_CP		8730
-#define	OBJ_REAGENT_CB		8721
-#define	OBJ_REAGENT_STR		8722
-#define	OBJ_REAGENT_REFR	8724
+#define	OBJ_FIRST_PLANT		455
+#define	OBJ_REAGENT_CL		457
+#define	OBJ_REAGENT_CS		458
+#define	OBJ_REAGENT_CC		466
+#define	OBJ_REAGENT_HEAL	468
+#define	OBJ_REAGENT_CP		469
+#define	OBJ_REAGENT_CB		460
+#define	OBJ_REAGENT_STR		461
+#define	OBJ_REAGENT_REFR	463
 
-#define	OBJ_POTION_CL		6649
-#define	OBJ_POTION_CS		6651
-#define	OBJ_POTION_CC		6650
-#define	OBJ_POTION_HEAL		6652
-#define	OBJ_POTION_CP		6653
-#define	OBJ_POTION_CB		6654
-#define	OBJ_POTION_STR		6655
-#define	OBJ_POTION_REFR		6656
+#define	OBJ_POTION_CL		444
+#define	OBJ_POTION_CS		446
+#define	OBJ_POTION_CC		445
+#define	OBJ_POTION_HEAL		447
+#define	OBJ_POTION_CP		448
+#define	OBJ_POTION_CB		449
+#define	OBJ_POTION_STR		450
+#define	OBJ_POTION_REFR		451
 
-#define	OBJ_FIRST_TANNING	6641
-#define	OBJ_TANNED_WHIP		6648
-#define	OBJ_RATION		544
-#define	OBJ_ARROW		6659
-#define	OBJ_BOW			6657
+#define	OBJ_FIRST_TANNING	436
+#define	OBJ_TANNED_WHIP		443
+#define	OBJ_RATION		485
+#define	OBJ_ARROW		454
+#define	OBJ_BOW			452
 
-#define	OBJ_LOAF		3012
-#define	OBJ_BISCUIT		3013
+#define	OBJ_LOAF		1108
+#define	OBJ_BISCUIT		1109
 
-#define LONG_SWORD   3022
-#define SHIELD       3042
-#define BAG          3032
-#define WATER_BARREL 6013
-#define MUSHROOM     4052
-
-#define	ROOM_ASTRAL_ENTRY	7601
+#define	ROOM_ASTRAL_ENTRY 7601
 #define GUARD_HALL 3007
 
 #define FIRST_POOL_MOB 7600 
