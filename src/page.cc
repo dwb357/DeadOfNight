@@ -2,8 +2,8 @@
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:03:57 $
-*  $Revision: 1.26 $
+*  $Date: 2002/10/28 04:04:53 $
+*  $Revision: 1.27 $
  */
 
 #include "system.h"
@@ -119,7 +119,7 @@ void cancel_page(char_data* from, const char* to) {
     if(to)
         tok = to;
 
-    if(!(page = find_page(real_character(from)->name, tok))) {
+    if(!(page = find_page(real_character(from)->name.lower(), tok))) {
         send_to_char("No appropriate pages.\n\r", from);
     } else {
         remove_page(page);
