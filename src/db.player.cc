@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:11 $
-*  $Revision: 1.129 $
+*  $Author: smith $
+*  $Date: 2002/08/10 10:02:08 $
+*  $Revision: 1.130 $
  */
 
 
@@ -252,6 +252,10 @@ int getdword(dword* ptr, FILE* fp) {
 }
 
 int getdword(udword* ptr, FILE* fp) {
+    return getdword((dword*) ptr, fp);
+}
+
+int getdword(time_t* ptr, FILE* fp) {
     return getdword((dword*) ptr, fp);
 }
 

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/05/29 06:41:21 $						  *
-*  $Revision: 1.174 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/06/12 08:32:19 $						  *
+*  $Revision: 1.175 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -712,7 +712,7 @@ void log(const char *str) {
 }
 
 void slog(const char *str) {
-    long ct;
+    time_t ct;
     tm *tm;
 
     ct = time(0);
@@ -2610,10 +2610,10 @@ public:
     }
 };
 
-class blacklist_t : public map<const char*, long,
+class blacklist_t : public map<const char*, time_t,
     string_sort, collectable> {
 public:
-    typedef map<const char*, long>::iterator iterator;
+    typedef map<const char*, time_t>::iterator iterator;
 
     blacklist_t(void) {}
     ;

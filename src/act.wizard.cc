@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/07/27 06:34:47 $
-*  $Revision: 1.193 $
+*  $Date: 2002/08/10 15:32:16 $
+*  $Revision: 1.194 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1946,7 +1946,7 @@ class shutdown_event_t*	shutdown_event = 0;
 
 class shutdown_event_t : public event_t {
 public:
-    shutdown_event_t(long when)
+    shutdown_event_t(time_t when)
             : event_t("shutdown %s", ctime(&when)) {
         print_log("shutdown scheduled: %s", ctime(&when));
         m_time = when;

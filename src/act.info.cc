@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.170.2.1 $
+*  $Date: 2002/06/12 08:32:09 $
+*  $Revision: 1.171 $
  ***************************************************************************/
 
 #include "system.h"
@@ -2464,7 +2464,7 @@ void do_spells(COMMAND_ARGS) {
 }
 
 void do_world(COMMAND_ARGS) {
-    long ct, ot;
+    time_t ct, ot;
     char *tmstr, *otmstr;
     tm* tm;
     char* tz;

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:10 $
-*  $Revision: 1.37 $
+*  $Author: smith $
+*  $Date: 2002/08/10 14:33:13 $
+*  $Revision: 1.38 $
 */
 
 #include "system.h"
@@ -209,7 +209,7 @@ bool Board::read(obj_data* obj, char_data* ch,
 
 bool Board::write(obj_data* obj, char_data* ch,
                   const char* arg, SpecialProc* sp) {
-    long ct;
+    time_t ct;
     char *tmstr;
 
     load();
