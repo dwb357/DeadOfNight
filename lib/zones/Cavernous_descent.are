@@ -2452,7 +2452,7 @@ A pair of plate leggings is lying here on the ground.
 7 7 0 0
 8 500 70
 #5356
-potion crystal clear~
+potion fly crystal clear~
 a crystal clear potion~
 a crystal clear potion lies here.
 ~
@@ -2646,7 +2646,7 @@ A
 A
 40 1
 #5374
-smokey potion~
+potion shield stone skin smokey~
 a smokey potion~
 A smoky potion sits here.
 ~
@@ -2664,7 +2664,7 @@ A wand engraved with runes of pain lies here.
 40 20 20 67
 1 40000 19000
 #5376
-glowing potion~
+potion sanc heal glowing~
 a glowing potion~
 A glowing potion rests here.
 ~
@@ -2695,7 +2695,7 @@ An old, gnarled staff sits here.
 40 3 3 94
 1 20000 10000
 #5379
-blistering red hot potion~
+potion fireshield blistering red~
 a blistering red hot potion~
 A vial of blistering red hot liquid lies here, abandoned.
 ~
@@ -2835,7 +2835,7 @@ A collection of broken bones from past meals lies here.
 50 0 0 0
 20 1 1
 #5393
-chartreuse potion~
+potion cure critic chartreuse~
 a chartreuse potion~
 A chartreuse potion is sitting here.
 ~

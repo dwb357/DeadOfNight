@@ -1289,7 +1289,7 @@ A long sword has been left here.
 0 1 8 3
 6 250 35
 #2011
-potion white cure poison~
+potion cure poison white~
 a white potion~
 A small white potion rests here.
 ~
@@ -1350,7 +1350,7 @@ A small cactus cup lies on the ground.
 5 5 0 0
 6 30 5
 #2017
-potion pink~
+potion poison curse pink~
 a pink potion~
 A pink potion stands here.
 ~

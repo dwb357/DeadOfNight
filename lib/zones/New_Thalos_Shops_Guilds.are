@@ -4342,7 +4342,7 @@ a whole skinned chicken lies here.
 L
 1
 #1753
-potion glowing blue~
+potion heal glowing blue~
 a glowing blue potion~
 A glowing blue potion lies here.
 ~
@@ -4353,7 +4353,7 @@ A glowing blue potion lies here.
 L
 20
 #1754
-potion deep green~
+potion refresh deep green~
 a deep-green potion~
 a deep-green potion lies here.
 ~
@@ -4364,7 +4364,7 @@ a deep-green potion lies here.
 L
 20
 #1755
-potion dark blue~
+potion waterbreath dark blue~
 a dark blue potion~
 A dark blue potion lies here.
 ~

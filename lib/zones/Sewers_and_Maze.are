@@ -4234,7 +4234,7 @@ the size of your head looking very nasty.
 8 8 1
 #OBJECTS
 #2756
-potion white~
+potion remove poison white~
 a white potion~
 A small white potion rests here.
 ~

@@ -1210,7 +1210,7 @@ A curved desk sits here.
 100 13 2364 0
 0 0 0
 #2359
-potion ochre~
+potion mana ochre~
 an ochre potion~
 An ochre potion is on the ground.
 ~
@@ -1219,7 +1219,7 @@ An ochre potion is on the ground.
 50 100 -1 -1
 1 25 25
 #2360
-potion grey~
+potion energy drain sanc grey~
 a grey potion~
 A grey potion has been placed here.
 ~

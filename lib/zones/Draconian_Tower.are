@@ -1287,7 +1287,7 @@ You notice the faint outline of a staff.
 30 3 3 25
 25 75000 500
 #4827
-potion cyan~
+potion cure critic cyan~
 a cyan potion~
 A small cyan potion has been left here.
 ~
@@ -1296,7 +1296,7 @@ A small cyan potion has been left here.
 30 15 15 -1
 1 40000 100
 #4828
-potion magenta~
+potion blindness rupture magenta~
 a magenta potion~
 A magenta potion.
 ~

@@ -2639,7 +2639,7 @@ A
 A
 29 2056
 #2657
-sky blue potion~
+potion heal sky blue~
 a sky blue potion~
 A vile with a sky blue liquid lies here, leaking its contents.
 ~
@@ -2648,7 +2648,7 @@ A vile with a sky blue liquid lies here, leaking its contents.
 20 28 15 -1
 1 2000 1000
 #2658
-blistering red hot potion~
+potion fireshield blistering red hot~
 a blistering red hot potion~
 A vial of blistering red hot liquid lies here, abandoned.
 ~

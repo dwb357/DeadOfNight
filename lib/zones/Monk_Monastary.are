@@ -1370,7 +1370,7 @@ A short sword lies here.
 A
 40 1
 #6901
-potion goldenrod~
+potion detect inv goldenrod~
 a goldenrod potion~
 A goldenrod potion is half covered in dirt.
 ~
@@ -1379,7 +1379,7 @@ A goldenrod potion is half covered in dirt.
 16 19 19 -1
 2 1000 550
 #6902
-potion milky white~
+potion recall milky white~
 a milky white potion~
 A milky white potion sits on the ground.
 ~
@@ -1401,7 +1401,7 @@ A
 A
 40 2
 #6904
-vial water holy potion~
+vial bless cure water holy potion~
 a vial of Holy water~
 A small vial of what appears to be water is on the ground.
 ~
@@ -1519,7 +1519,7 @@ A bronze breast plate is lying on the ground.
 6 6 0 0
 29 550 75
 #6916
-potion yellow~
+potion detect inv yellow~
 a yellow potion~
 A small yellow potion has carelessly been left here.
 ~
@@ -1528,7 +1528,7 @@ A small yellow potion has carelessly been left here.
 12 19 -1 -1
 1 600 350
 #6917
-potion white~
+potion cure poison white~
 a white potion~
 A small white potion rests here.
 ~
@@ -1600,7 +1600,7 @@ A cup has been set here.
 16 16 0 0
 1 2 1
 #6925
-potion green deep~
+potion refresh green deep~
 a deep-green potion~
 a deep-green potion lies here.
 ~
@@ -1609,7 +1609,7 @@ a deep-green potion lies here.
 10 85 -1 -1
 1 5000 950
 #6926
-potion glowing red~
+potion waterbreath glowing red~
 a glowing red potion~
 A glowing red potion lies here.
 ~
@@ -1618,7 +1618,7 @@ A glowing red potion lies here.
 10 68 -1 -1
 1 4000 950
 #6927
-potion simmering crimson~
+potion strength simmering crimson~
 a simmering crimson potion~
 A simmering crimson potion has been left here.
 ~

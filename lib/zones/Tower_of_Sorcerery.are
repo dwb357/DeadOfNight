@@ -4562,7 +4562,7 @@ A scroll has carelessly been left here.
 12 53 -1 -1
 1 2000 950
 #4982
-potion yellow~
+potion detect inv yellow~
 a yellow potion~
 A small yellow potion has carelessly been left here.
 ~

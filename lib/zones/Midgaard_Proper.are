@@ -1651,7 +1651,7 @@ A scroll has carelessly been left here.
 L
 1
 #1230
-potion yellow~
+potion detect inv yellow~
 a yellow potion~
 A small yellow potion has carelessly been left here.
 ~
@@ -1684,7 +1684,7 @@ A staff has carelessly been left here.
 L
 1
 #1233
-potion white~
+potion remove poison white~
 a white potion~
 A small white potion rests here.
 ~

@@ -1342,7 +1342,7 @@ P
 generic_ranger
 #OBJECTS
 #3069
-potion white cure poison~
+potion cure poison white~
 a white potion~
 A small white potion rests here.
 ~
@@ -1369,9 +1369,9 @@ A small silver vial rests here.
 12 83 -1 -1
 1 3300 500
 #3072
-potion yellow~
-a yellow potion~
-A yellow potion has been left here.
+potion strength hazel~
+a hazel potion~
+A hazel potion has been left here.
 ~
 ~
 10 64 1 0

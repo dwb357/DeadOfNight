@@ -1621,7 +1621,7 @@ A battle axe rests here
 0 1 10 5
 10 500 1
 #4253
-potion white~
+potion remove poison white~
 a white potion~
 A small white potion rests here.
 ~
@@ -1666,7 +1666,7 @@ A small pile of coins.
 500 0 0 0
 0 0 0
 #4258
-potion purple~
+potion sanc purple~
 a purple potion~
 A purple potion is here.
 ~
