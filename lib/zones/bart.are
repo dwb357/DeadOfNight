@@ -37,9 +37,14 @@ S
 Large Clearing~
   You stand before a huge stone in a large clearing.  The stone is
 enscribed with many mystical and magical symbols.  There is a large trail
-leading to the east and the Southern road lies to the west.
+leading to the east and the Southern road lies to the west.  Off to the
+north you see a large hill. 
 ~
 60 0 2
+D0
+~
+~
+0 0 8000
 D1
 ~
 ~
