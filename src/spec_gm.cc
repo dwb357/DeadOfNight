@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/01/01 20:15:48 $
- *  $Revision: 1.28 $
+ *  $Date: 1999/01/01 22:34:57 $
+ *  $Revision: 1.29 $
  */
 
 #include "config.h"
@@ -106,23 +106,27 @@ int GuildMaster(struct char_data* mast, struct char_data* ch,
 
 int GainLevel(struct char_data *ch, int clss, struct char_data* mast)
 {
-    int temp;
-    
     if (IS_NPC(ch)) {
-        send_to_char("Perhaps you should return to your original form first.\n\r", ch);
-	return (FALSE);
+        send_to_char(
+"Perhaps you should return to your original form first.\n\r", ch);
+	return TRUE;
     }
 
-    temp = GET_LEVEL(ch, clss) + 1;
-    temp = EXP_TO_LEVEL(ch, temp);
+    if(GET_LEVEL(ch, clss) == 127)
+    {
+	send_to_char("You've learned all there is to learn.\n\r", ch);
+	return TRUE;
+    }
 
-    if (GET_EXP(ch) < temp)
+    int exp = EXP_TO_LEVEL(ch, GET_LEVEL(ch, clss) + 1);
+
+    if (GET_EXP(ch) < exp)
     {
 	send_to_char("You haven't got enough experience!\n\r",ch);
-	return FALSE;
+	return TRUE;
     }
     
-    GET_EXP(ch) -= temp;
+    GET_EXP(ch) -= exp;
 
     send_to_char("You raise a level\n\r", ch);
     advance_level(ch, clss);
