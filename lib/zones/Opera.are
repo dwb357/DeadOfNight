@@ -233,6 +233,17 @@ use~
 5 0 0
 L
 1
+#16206
+trumpet~
+a simple trumpet~
+A simple trumpet lies here.
+~
+use~
+25 4 16385 0
+3 3 3 0
+5 0 0
+L
+1
 #ROOMS
 #16200
 The Royal Opera House~
@@ -558,12 +569,14 @@ M 0     16203     10     16206    patron woman
 M 0     16203     10     16210    patron woman
 M 0     16206     1     16211    noble woman
 G 1     16200     10          opera glasses
-M 0     16207     3     16207    Musician
+M 0     16207     4     16207    Musician
 E 1     16203     9999     17    drum
-M 0     16207     3     16207    Musician
+M 0     16207     4     16207    Musician
 E 1     16204     9999     17    flute
-M 0     16207     3     16207    Musician
+M 0     16207     4     16207    Musician
 E 1     16205     9999     17    harp
+M 0     16207     4     16207    Musician
+E 1     16206     9999     17    trumpet
 *                      door states
 D 0     16204     1     1
 D 0     16205     3     1
