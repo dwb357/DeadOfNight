@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/04/19 06:47:52 $
-*  $Revision: 1.230 $
+*  $Author: smith $
+*  $Date: 2001/04/22 04:24:39 $
+*  $Revision: 1.231 $
 */
 
 #include "config.h"
@@ -3142,7 +3142,7 @@ int DamageOneItem(char_data *ch, int dam_type, obj_data *obj)
     num = DamagedByAttack(ch, obj, dam_type);
     if(num != 0) 
     {
-	print_ch(ch, "%s is %s.\n\r",OBJ_SHORT(obj), 
+	print_ch(ch, "%s is %s.\n\r",OBJS(obj, ch), 
 		 ItemDamType[dam_type-1]);
 	if(num == -1)		/* destroy object*/
 	    return(TRUE);
