@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/26 05:25:41 $
-*  $Revision: 1.96 $
+*  $Date: 1998/12/27 00:16:54 $
+*  $Revision: 1.97 $
 */
 
 #include "config.h"
@@ -4017,7 +4017,7 @@ int pawn_owner (char_data* owner, char_data *ch,
 	    return TRUE;
 	}
 
-	if (GET_GOLD(ch)>2000000) 
+	if (GET_GOLD(ch)>=CARRY_GOLD) 
 	{
 	    sprintf(buf, "%s My, your pouch is full.  Visit a bank!",
 		    GET_REAL_NAME(ch));

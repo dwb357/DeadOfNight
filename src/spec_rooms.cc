@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:48 $
-*  $Revision: 1.49 $
+*  $Date: 1998/12/26 22:02:53 $
+*  $Revision: 1.50 $
 */
 #include "config.h"
 
@@ -404,7 +404,7 @@ int bank (room_data* rp, char_data *ch,
 	    send_to_char("Go away, you bother me.\n\r", ch);
 	    return(TRUE);
 	} else {
-	    if((GET_GOLD(ch)<2000000) || (GET_TRUST(ch)>TRUST_SAINT)) {
+	    if((GET_GOLD(ch)<CARRY_GOLD) || (GET_TRUST(ch)>TRUST_SAINT)) {
 		send_to_char("Thank you.\n\r",ch);
 		GET_GOLD(ch) = GET_GOLD(ch) + money;
 		GET_BANK(ch) = GET_BANK(ch) - money;
@@ -498,7 +498,7 @@ int pawnshop (room_data* rp, char_data *ch,
 	    return TRUE;
 	}
 
-	if (GET_GOLD(ch)>2000000) 
+	if (GET_GOLD(ch) >= CARRY_GOLD) 
 	{
 	    send_to_char("My, your pouch is full, visit a bank.\n\r", ch);
 	    return TRUE;

@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/06/28 06:24:57 $
-*  $Revision: 1.11.2.1 $
+*  $Date: 1997/09/30 01:33:48 $
+*  $Revision: 1.13 $
  */
 
 #include "system.h"
@@ -186,3 +186,6 @@ extern int	MaxExpPerKill;
 extern int	ParryLag;
 
 extern int	OBJ_LEVEL_SLOP;
+
+// how much gold a player can carry
+extern int	CARRY_GOLD;

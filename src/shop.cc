@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:47 $
-*  $Revision: 1.24 $
+*  $Date: 1998/12/15 22:13:45 $
+*  $Revision: 1.25 $
 ************************************************************************* */
 
 #include "config.h"
@@ -304,9 +304,11 @@ void shopping_sell( char *arg, char_data *ch,
     return;
   }
 
-  if (GET_GOLD(ch)>2000000) {
-    send_to_char("You can not possibly carry any more coins!  Visit the bank.\n\r", ch);
-    return;
+  if (GET_GOLD(ch) >= CARRY_GOLD) 
+  {
+      send_to_char(
+"You can not possibly carry any more coins!  Visit the bank.\n\r", ch);
+      return;
   }
   
   cost = temp1->cost;

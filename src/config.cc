@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/02 05:52:30 $
-*  $Revision: 1.27 $
+*  $Date: 1998/10/05 03:56:53 $
+*  $Revision: 1.28 $
  */
 
 #include "system.h"
@@ -192,3 +192,5 @@ int PULSE_MOBILE	= 10;
 int PULSE_VIOLENCE	= 12;
 int PULSE_SOUND		= 15;
 
+// how much gold a player can carry
+int CARRY_GOLD		= 2000000;
