@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/01/18 15:54:52 $						  *
-*  $Revision: 1.11 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/05/20 22:20:31 $						  *
+*  $Revision: 1.12 $							  *
 */
 
 #include "system.h"
@@ -19,8 +19,10 @@
 
 /* creates a random number in interval [from;to] */
 int number(int from, int to) {
-    if (to - from + 1 )
-        return((rand() % (to - from + 1)) + from);
+    int range = to - from + 1;
+
+    if(range > 0)
+	return rand() % range + from;
     else
         return(from);
 }
