@@ -457,11 +457,12 @@ Level:  1
 Syntax: hide
 
   When you type hide you might be able to hide in a room.  If hidden,
-you can only be seen by the 'sense life' spell. Even if seen your
-identity remains hidden.  This skill works only if stationary, though
-there are a limited number of commands you may perform and still stay
-hidden. Remember that it is very important to suppress as much noise
-as possible when trying to hide yourself, otherwise people may hear you!
+you can only be seen by those under the effect of 'great sight' or
+affected by the 'sense life' spell,  even if seen your identity remains
+hidden.  This skill works only if stationary, though there are a limited
+number of commands you may perform and still stay hidden. Remember that it
+is very important to suppress as much noise as possible when trying to
+hide yourself, otherwise people may hear you!
 
 See also:  SNEAK, STEALTH 
            SENSE LIFE, FAERIE FOG
@@ -718,7 +719,7 @@ See also: KNOCK, DOORBASH
 #
 "BACKSTAB"
 Type:   thief
-Level:  5
+Level:  11
 Move:   10
 Syntax: ba <victim>
 
@@ -861,7 +862,7 @@ Commands mainly for social interaction:
  bite       | duck      | grunt    | poke r  | snarl    | wink  
  bleed      | duh       | guffaw   | ponder  | sneeze   | worship  
  blush      | fart      | hiccup   | pout    | snicker  | suck  
- boggle     | flash     | hop      | piss    | sniff    |   
+ boggle     | flash     | hop      |         | sniff    |   
  bored      | flex      | howl     | puke    | snore    |  
  bounce     | flip      | hug      | salute  | snuggle  | rkick   
  bow        | flipoff   | hum      | puke    | spank    | compose  
@@ -4153,7 +4154,7 @@ Syntax:   cas 'true' <target>
 
   True sight allows you to see in the dark, as well as invisible
 creatures. While true sight allows you to see invisible creatures it
-will not allow you to see hidden ones, the sense life.
+will not allow you to see hidden ones.
 
 See also: INFRAVISION, DETECT INVISIBILITY, SENSE LIFE, SENSE AURA,
                  GROUP SIGHT, GROUP DETECT INVISIBILITY
@@ -5188,7 +5189,7 @@ once again in our land.
 #
 "Inner Sanctum"
   The Holy organization know as the Inner Sanctum is headed by a
-triumberate of three worthy and dedicated members.  The triumverate is
+triumverate of three worthy and dedicated members.  The triumverate is
 composed of one high leader and two co-leaders that keep the peace within
 the clan.  This organization is a haven for those worthy clerics and
 paladins who EARN the right to join.  Once in, a member must serve for
@@ -5508,6 +5509,8 @@ can set:
 	
 #
 CLIMB
+Type:   thief
+Level:  3
 Syntax: climb <door>
   This skill allows the thief to climb over some doors, particularly
 those that would be considered gates.  
@@ -5611,8 +5614,8 @@ Syntax: charge <target>
 
   This skill is allows a warrior to enter combat while mounted by
 charging into opponents in adjacent rooms wielding a spear or lance.
-The resultant attack does much damage than normal if successful and
-the opponent will likely be knocked to the ground for a short time.
+The resultant attack does much more damage than normal if successful
+and the opponent will likely be knocked to the ground for a short time.
   The wise warrior will immediately dismount and continue the fight
 afoot.
 
