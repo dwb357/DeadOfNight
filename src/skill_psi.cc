@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/25 04:36:00 $
-*  $Revision: 1.27 $
+*  $Date: 1998/11/05 01:33:39 $
+*  $Revision: 1.28 $
 */
 #include "config.h"
 
@@ -457,6 +457,10 @@ void do_phantasmal_killer (struct char_data *ch, char *argument, int command)
     killer->mult_att = min((GET_MAX_LEVEL(ch) + 9) / 10, 6);
     killer->exp = 0;
     killer->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
+
+    // they ain't got no mana so they can't be drained
+    killer->max_mana -= GET_MAX_MANA(killer);
+    killer->mana = GET_MAX_MANA(killer);
   }
   WAIT_STATE (ch,PULSE_VIOLENCE*2);
 }
