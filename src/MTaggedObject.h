@@ -17,7 +17,8 @@ public:
 	type = iType;
 	base = iBase;
     }
-    
+    virtual ~MTaggedObject(void) {}
+
     void*		GetBase(void)	{ return base; }
     string&		GetClass(void)	{ return type; }
   
