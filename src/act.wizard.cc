@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/07 17:31:13 $
-*  $Revision: 1.97 $
+*  $Date: 1997/04/24 21:05:19 $
+*  $Revision: 1.98 $
 ************************************************************************* */
 
 #include "config.h"
@@ -4147,12 +4147,12 @@ void do_skills(struct char_data *ch, char *argument, int cmd)
 	int col, i;
 
 	for(i = 0, col = 0 ; i < MAX_SKILLS ; ++i) {
-	    if(victim->skills[i].learned)
+	    if(victim->skills[i].learned > 0)
 	    {
 		sb.printf("%19s %3d%c%s", 
 			  spell_name(i), 
 			  victim->skills[i].learned, 
-			  CanLearn(victim, spell_by_number(i)) ? " " : "*",
+			  CanLearn(victim, spell_by_number(i)) ? ' ' : '*',
 			  ((col++ % 3) == 2) ? "\n\r" : "   ");
 	    }
 	}
