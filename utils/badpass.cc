@@ -37,7 +37,7 @@ int main(int argc, char** argv)
     bool	clear = false;
     char*	filename = 0;
 
-    while((opt = getopt(argc, argv, "f:l:c?")) != EOF)
+    while((opt = getopt(argc, argv, DBARGS "f:c")) != EOF)
     {
 	switch(opt)
 	{

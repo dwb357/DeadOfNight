@@ -38,7 +38,7 @@ int main(int argc, char* argv[])
     
     srand(time(0));
     
-    while((option = getopt(argc, argv, "d:O:M:moa?")) != EOF)
+    while((option = getopt(argc, argv, DBARGS "OMa")) != EOF)
     {
 	switch(option)
 	{
