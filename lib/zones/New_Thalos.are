@@ -819,6 +819,21 @@ A
 A
 13 -5
 #ROOMS
+#1599
+Outside the West Gate of New Thalos~
+  You stand outside the city walls, the iron gate to the east.  The city
+lies in that direction and the road to Midgaard lies west.
+~
+61 0 1
+D1
+~
+gate~
+65 1551 1623
+D3
+~
+~
+0 -1 31064
+S
 #1600
 The Entrance to the Dancing Daemon Inn~
   You find yourself in an entrance foyer to the Dancing Daemon Inn. 
@@ -1360,7 +1375,7 @@ D1
 D2
 ~
 ~
-0 -1 1835
+0 -1 1599
 D3
 ~
 gate~
@@ -2921,6 +2936,7 @@ E 2     1555     43     5    ; a suit of field plate
 E 3     1550     43     6    ; a steel helm
 E 4     1556     42     11    ; a splinted shield
 D 0     1623     3     1    ; Inside the West Gate of New Thalos
+D 0	1624	 2     1	; Outside the West Gate of New Thalos
 M 0     1572     22     1624    ; the wandering prophet
 M 0     1559     2     1625    ; a construction worker
 E 1     1563     2     16

@@ -2965,21 +2965,6 @@ D3
 ~
 64 -1 1631
 S
-#1878
-Outside the West Gate of New Thalos~
-  You stand outside the city walls, the iron gate to the east.  The city
-lies in that direction and the road to Midgaard lies west. 
-~
-61 0 1
-D1
-~
-gate~
-65 1551 1623
-D3
-~
-~
-0 -1 31064
-S
 #1879
 Outside the Wall~
   You are in a small clearing outside the east wall of the city.  The
@@ -3737,7 +3722,6 @@ S
 1875 1 950 900 1000 950
 1876 1 1350 1100 1400 1150
 1877 1 1350 1100 1400 1150
-1878 1 1550 1100 1600 1150
 1879 1 1550 1100 1600 1150
 1880 1 1750 700 1800 750
 1881 1 1550 700 1600 750
@@ -4308,7 +4292,6 @@ M 0     1711     27     1876    ; the vulture
 M 0     1711     27     1877    ; the vulture
 M 0     1694     14     1877    ; the bodyguard
 M 0     1710     14     1878    ; the alley cat
-D 0     1878     1     0    ; Outside the West Gate of New Thalos
 M 0     1723     32     1881    ; the sultans guard
 M 0     1707     12     1881    ; A nomad merchant
 D 0     1881     2     0    ; Hall
