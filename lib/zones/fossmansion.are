@@ -985,7 +985,7 @@ Mansion Entrance~
 You can either go west back into the city proper, or east to get closer
 to the mansion.
 ~
-0 524292 1
+0 4 1
 D1
 An opening in a 'fence' made of hedges.
 ~
@@ -1003,7 +1003,7 @@ Mansion Entrance~
 You can either go west back into the city proper, or east to get closer
 to the mansion.
 ~
-0 524292 1
+0 4 1
 D1
 An opening in a 'fence' of hedges.~
 opening~
@@ -1022,7 +1022,7 @@ gates.  It covers this very large yard around the mansion.  You can go
 east or south; the hedge fence keeps you from going in any other
 direction.
 ~
-0 524288 2
+0 0 2
 D2
 The lawn continues.~
 greensward~
@@ -1040,7 +1040,7 @@ gates.  It covers this very large yard around the mansion.  You can go in
 any direction save west; the hedge fence prevents movement in that
 direction.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -1062,7 +1062,7 @@ gates.  It covers this very large yard around the mansion.  You can go in
 any direction from here.  West will head you back into the city, while
 east of you are the steps to the large porch of the mansion.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -1087,7 +1087,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  The lawn
 continues to the north and south.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -1104,7 +1104,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  The lawn
 continues to the north and south.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -1122,7 +1122,7 @@ gates.  It covers this very large yard around the mansion.  The lawn
 continues to the north and south.  A hedge fence prevents movement to the
 west, while a high porch is to the east.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -1141,7 +1141,7 @@ continues to the north and south.  There is also an opening in the hedge
 fence to the west, permitting you access to the city, or you can go east
 up the stairs onto the porch of the mansion.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -1163,7 +1163,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  The lawn
 continues north and south.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -1181,7 +1181,7 @@ gates.  It covers this very large yard around the mansion.  The lawn
 continues north and south.  You are at the southern most edge of the
 porch, but cannot climb up as there are no stairs here.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -1199,7 +1199,7 @@ gates.  It covers this very large yard around the mansion.  The lawn
 continues to the north and south, as well as to the east, where it wraps
 around the mansion.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -1221,7 +1221,7 @@ gates.  It covers this very large yard around the mansion.  You are at
 the southern most edge of the greensward.  The hedge fence prevents
 movement to the south and to the west.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -1238,7 +1238,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  You can
 continue in any direction save north.
 ~
-0 524288 2
+0 0 2
 D3
 The lawn continues.~
 greensward~
@@ -1258,7 +1258,7 @@ Greensward~
 imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.
 ~
-0 524288 2
+0 0 2
 D0
 ~
 greensward~
@@ -1279,7 +1279,7 @@ mansion.  Huge white marble columns keep the roof of the porch up where
 it belongs.  You stand at the northern most edge of the porch; some
 stairs let on to the lawn to the west.
 ~
-0 524292 0
+0 4 0
 D2
 The porch continues.~
 porch~
@@ -1295,7 +1295,7 @@ Porch~
 mansion.  Huge white marble columns keep the roof of the porch up where
 it belongs.  The porch continues to the north and south.
 ~
-0 524288 0
+0 0 0
 D0
 The porch continues.~
 porch~
@@ -1311,7 +1311,7 @@ Porch~
 mansion.  Huge white marble columns keep the roof of the porch up where
 it belongs.  The porch continues to the north and south.
 ~
-0 524288 0
+0 0 0
 D0
 The porch continues.~
 porch~
@@ -1328,7 +1328,7 @@ mansion.  Huge white marble columns keep the roof of the porch up where
 it belongs.  Large double doors lead into the mansion to the east.  The
 porch continues to the north and south.
 ~
-0 524292 0
+0 4 0
 D0
 The porch continues.~
 porch~
@@ -1350,7 +1350,7 @@ mansion.  Huge white marble columns keep the roof of the porch up where
 it belongs.  To the west, stairs lead off to the lawn.  The porch
 continues to the north and south.
 ~
-0 524292 0
+0 4 0
 D0
 The porch continues.~
 porch~
@@ -1370,7 +1370,7 @@ Porch~
 mansion.  Huge white marble columns keep the roof of the porch up where
 it belongs.  The porch continues to the north and south.
 ~
-0 524288 0
+0 0 0
 D0
 The porch continues.~
 porch~
@@ -1387,7 +1387,7 @@ mansion.  Huge white marble columns keep the roof of the porch up where
 it belongs.  The stairs at the southern most end of the porch lead down
 to the lawn.
 ~
-0 524292 0
+0 4 0
 D0
 The porch continues.~
 porch~
@@ -1405,7 +1405,7 @@ gates.  It covers this very large yard around the mansion.  Some stairs
 to the north lead up to the porch.  The lawn surrounds you in all other
 directions.
 ~
-0 524288 2
+0 0 2
 D0
 Stairs lead up to the porch.~
 porch~
@@ -1427,7 +1427,7 @@ gates.  It covers this very large yard around the mansion.  You can move
 in any direction save south, where the hedge fence blocks further
 progress.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -1449,7 +1449,7 @@ gates.  It covers this very large yard around the mansion.  You can move
 in any direction save north, where the hedge fence impedes further
 progress.
 ~
-0 524288 2
+0 0 2
 D3
 The lawn continues.~
 greensward~
@@ -1471,7 +1471,7 @@ gates.  It covers this very large yard around the mansion.  The lawn
 surrounds you on all sides, except to the south, where you can see the
 side of the mansion.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -1492,7 +1492,7 @@ in evidence.  To the north is a larger table that would seat a mere fifty
 or so guests.  The table here in the southern most portion of the room is
 even smaller, seating only twelve to fourteen people.
 ~
-0 524296 0
+0 8 0
 D1
 The dining room continues.~
 small dining room~
@@ -1505,7 +1505,7 @@ couple hundred guests.  The scent of cooked food pervades the room, a
 remnant of all the feasts that have been served here.  You are at the
 northwestern corner of this vast dinning room.
 ~
-0 524296 0
+0 8 0
 D2
 The banquet hall continues.~
 banquet hall~
@@ -1522,7 +1522,7 @@ couple hundred guests.  The scent of cooked food pervades the room, a
 remnant of all the feasts that have been served here.  You are at the
 south west corner of this vast dinning room.
 ~
-0 524296 0
+0 8 0
 D0
 The banquet hall continues.~
 banquet hall~
@@ -1540,7 +1540,7 @@ southern wall.  A stairwell to the north leads to the upper and lower
 floors of this palatial mansion.  A hallway continues off to the east,
 while a set of double doors are to the west.
 ~
-0 524296 0
+0 8 0
 D4
 Stairs lead up up up!~
 stairs~
@@ -1565,7 +1565,7 @@ A few worn tables are scattered about the room with benches for seating.
 A large fireplace dominates the southern wall.  Right beside the
 fireplace, you can see an opening into the kitchen.
 ~
-0 524296 0
+0 8 0
 D2
 An opening into the kitchen.~
 opening~
@@ -1578,7 +1578,7 @@ sinks, and lots of cabinets and shelves are taking up space.  To the
 north you can see an opening leading off into the servants' dining room. 
 A small and narrow staircase leads down into the basement.
 ~
-0 524296 0
+0 8 0
 D0
 An opening leads into the servant's dining room.~
 opening~
@@ -1603,7 +1603,7 @@ sinks, and lots of cabinets and shelves are taking up space.  A
 particularly large fire pit takes up the majority of this section of the
 kitchen.  The kitchen continues to the north and east.
 ~
-0 524296 0
+0 8 0
 D0
 The kitchen continues.~
 kitchen~
@@ -1620,7 +1620,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  To the north
 is the mansion, the lawn continues on all other sides.
 ~
-0 524288 2
+0 0 2
 D3
 The lawn continues.~
 greensward~
@@ -1642,7 +1642,7 @@ gates.  It covers this very large yard around the mansion.  A thick and
 thorny hedge forms a fence to the south; the lawn continues in all other
 directions.
 ~
-0 524288 2
+0 0 2
 D3
 The lawn continues.~
 greensward~
@@ -1664,7 +1664,7 @@ gates.  It covers this very large yard around the mansion.  A thick hedge
 fence prevents movement to the north; the lawn continues in all other
 directions.
 ~
-0 524288 2
+0 0 2
 D3
 The lawn continues.~
 greensward~
@@ -1685,7 +1685,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  The mansion
 is directly to the south, the lawn surrounds you on all other sides.
 ~
-0 524288 0
+0 0 0
 D0
 The lawn continues.~
 greensward~
@@ -1707,7 +1707,7 @@ table, capable of seating about fifty people.  To the south is a very
 small table that would only seat between twelve and fourteen people. 
 There is a door to the south.
 ~
-0 524296 0
+0 8 0
 D3
 The dining room continues.~
 small dining room~
@@ -1724,7 +1724,7 @@ couple hundred guests.  The scent of cooked food pervades the room, a
 remnant of all the feasts that have been served here.  A small door leads
 off to the north.  The hall continues in all other directions.
 ~
-0 524296 0
+0 8 0
 D0
 A single door leads off to the north.~
 single door~
@@ -1749,7 +1749,7 @@ couple hundred guests.  The scent of cooked food pervades the room, a
 remnant of all the feasts that have been served here.  To the north you
 can see a door leading out of this hall.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 banquet hall~
@@ -1769,7 +1769,7 @@ Hall~
 one gets weary before reaching their destination.  A large double door is
 to the north while a smaller, less ornate, single door is to the south.
 ~
-0 524296 0
+0 8 0
 D0
 Large ornate double doors.~
 double doors~
@@ -1795,7 +1795,7 @@ seems to collect in large stone buildings.  A couple of chairs and a
 small table are placed in front of the fireplace.  The room continues to
 the east.
 ~
-0 524296 0
+0 8 0
 D0
 A single door.~
 single door~
@@ -1811,7 +1811,7 @@ Kitchen~
 sinks, and lots of cabinets and shelves are taking up space.  A large
 fireplace that is being used as a stove lays against the north wall.
 ~
-0 524296 0
+0 8 0
 D3
 The kitchen continues.~
 kitchen~
@@ -1833,7 +1833,7 @@ south wall is what looks like it might be a chute leading downstairs.
 There isn't an opening on this side of the wall; it looks as if it is
 accessed from the outside.
 ~
-0 524296 0
+0 8 0
 D0
 The kitchen continues.~
 kitchen~
@@ -1855,7 +1855,7 @@ gates.  It covers this very large yard around the mansion.  A large chute
 is in evidence to the north, against the wall of the mansion.  It looks
 as if several wagons have backed up to the cellar access.
 ~
-0 524288 2
+0 0 2
 D3
 The lawn continues.~
 greensward~
@@ -1877,7 +1877,7 @@ gates.  It covers this very large yard around the mansion.  There is an
 opening in the hedge to the south, allowing access through it.  The lawn
 continues in all other directions.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -1903,7 +1903,7 @@ stables and family temple that is maintained upon the grounds.  The path
 beneath your feet has been pounded out by many animals and people passing
 through this way.
 ~
-0 524288 1
+0 0 1
 D0
 An opening in the hedge.~
 opening~
@@ -1922,7 +1922,7 @@ gates.  It covers this very large yard around the mansion.  There is a
 tall thorny hedge fence to the north; the lawn spreads out in all other
 directions.
 ~
-0 524288 2
+0 0 2
 D3
 The lawn continues.~
 greensward~
@@ -1944,7 +1944,7 @@ gates.  It covers this very large yard around the mansion.  The lawn
 continues in all directions except south, where the mansion wall
 interrupts it.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -1965,9 +1965,10 @@ the back of the alcove.  The curtains do not give complete privacy, but
 at least it gives the illusion of it to the dancers that come here to
 rest.  You can leave by going through the curtains to the south.
 ~
-0 524296 0
+0 8 0
 D2
-A heavy curtain must be pushed out of the way.~
+A heavy curtain must be pushed out of the way.
+~
 curtain~
 3 0 10897
 S
@@ -1978,9 +1979,10 @@ the back of the alcove.  The curtains do not give complete privacy, but
 at least it gives the illusion of it to the dancers that come here to
 rest.  A heavy curtain is to the east.
 ~
-0 524296 0
+0 8 0
 D1
-Heavy curtains must be pushed out of the way.~
+Heavy curtains must be pushed out of the way.
+~
 curtains~
 3 0 10897
 S
@@ -1992,9 +1994,10 @@ at least it gives the illusion of it to the dancers that come here to
 rest.  A heavy curtain separates you from the rest of the room to the
 east.
 ~
-0 524296 0
+0 8 0
 D1
-Heavy curtains must be pushed out of the way.~
+Heavy curtains must be pushed out of the way.
+~
 curtains~
 3 0 10898
 S
@@ -2004,9 +2007,10 @@ Ballroom~
 inner glow beneath you.  You can see curtained alcoves to the north and
 west.  The ballroom continues to the south and east.
 ~
-0 589832 0
+0 65544 0
 D0
-Heavy curtains.~
+Heavy curtains.
+~
 curtains~
 3 0 10894
 D3
@@ -2028,17 +2032,19 @@ Ballroom~
 inner glow beneath you.  A heavy curtain hangs to the west, the ballroom
 continues to the north and east.
 ~
-0 589832 0
+0 65544 0
 D0
 The ballroom continues.~
 ballroom~
 0 0 10897
 D3
-Heavy curtains.~
+Heavy curtains.
+~
 curtains~
 3 0 10896
 D1
-The ballroom continues.~
+The ballroom continues.
+~
 ballroom~
 0 0 10909
 S
@@ -2049,7 +2055,7 @@ couple hundred guests.  The scent of cooked food pervades the room, a
 remnant of all the feasts that have been served here.  The hall continues
 to the south and west.
 ~
-0 524296 0
+0 8 0
 D3
 The banquet hall continues.~
 banquet hall~
@@ -2067,7 +2073,7 @@ remnant of all the feasts that have been served here.  You can see a set
 of ornate double doors to the south.  The hall continues to the north and
 west.
 ~
-0 524296 0
+0 8 0
 D0
 The banquet hall continues.~
 banquet hall~
@@ -2093,7 +2099,7 @@ comfortable looking as the ones in front of the fireplace to the
 southwest.  A map of 'Thee Knowne Realmes' is drawn upon the table. 
 There is a door to the south.
 ~
-0 524296 0
+0 8 0
 D3
 The room continues.~
 receiving room~
@@ -2121,7 +2127,7 @@ fireplace that doubles as an oven takes up a goodly amount of wall space
 to the east.  A single door is to the north.  The kitchen continues to
 the south and west.
 ~
-0 524296 0
+0 8 0
 D0
 A single unadorned door.~
 single door~
@@ -2142,7 +2148,7 @@ sinks, and lots of cabinets and shelves are taking up space.  There are
 large double doors to the south.  The kitchen continues to the north and
 west.
 ~
-0 524300 0
+0 12 0
 D0
 The kitchen continues~
 kitchen~
@@ -2164,7 +2170,7 @@ gates.  It covers this very large yard around the mansion.  The mansion
 is directly to the north, and you can see some unadorned double doors in
 that direction.  The lawn continues in all other directions.
 ~
-0 524288 2
+0 0 2
 D0
 Unadorned double doors.~
 double doors~
@@ -2190,7 +2196,7 @@ gates.  It covers this very large yard around the mansion.  The lawn
 continues in all directions save south, where a tall hedge fence prevents
 movement in that direction.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -2212,7 +2218,7 @@ gates.  It covers this very large yard around the mansion.  A tall and
 thorny hedge fences the lawn in to the north.  The lawn continues in all
 other directions.
 ~
-0 524288 2
+0 0 2
 D3
 The lawn continues.~
 greensward~
@@ -2234,7 +2240,7 @@ gates.  It covers this very large yard around the mansion.  The mansion
 lays directly to the south; the greensward continues in all other
 directions.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -2255,9 +2261,10 @@ the back of the alcove.  The curtains do not give complete privacy, but
 at least it gives the illusion of it to the dancers that come here to
 rest.  You can leave through the curtains to the south.
 ~
-0 524296 0
+0 8 0
 D2
-Heavy curtains.~
+Heavy curtains.
+~
 curtains~
 3 0 10909
 S
@@ -2267,9 +2274,10 @@ Ballroom~
 inner glow beneath you.  There is a heavy curtain to the north.  The
 ballroom continues to the west and east.
 ~
-0 589832 0
+0 65544 0
 D0
-Heavy curtains.~
+Heavy curtains.
+~
 curtains~
 3 0 10908
 D3
@@ -2287,9 +2295,10 @@ Garderobe~
 public facilities to the south.  The air is heavily perfumed to hide the
 odors that such a place would naturally produce.
 ~
-0 524296 0
+0 8 0
 D2
-The garderobe continues.~
+The garderobe continues.
+~
 garderobe~
 0 0 10911
 S
@@ -2300,9 +2309,10 @@ have been cut in the floor and seats mounted over them for the use of the
 gentlefolk that may visit the mansion.  A heavy perfume lingers here, an
 attempt to mask the odors that are naturally produced in such a room.
 ~
-0 524296 0
+0 8 0
 D0
-The garderobe continues.~
+The garderobe continues.
+~
 garderobe~
 0 0 10910
 D3
@@ -2321,9 +2331,10 @@ the back of the alcove.  The curtains do not give complete privacy, but
 at least it gives the illusion of it to the dancers that come here to
 rest.  The curtain is to the south.
 ~
-0 524296 0
+0 8 0
 D2
-Heavy curtains.~
+Heavy curtains.
+~
 curtain~
 3 0 10913
 S
@@ -2334,9 +2345,10 @@ inner glow beneath you.  From here you can see the room is actually
 L-shaped; you are at the bend.  The room continues for a short distance
 to the west, and much further to the southeast.
 ~
-0 589832 0
+0 65544 0
 D0
-Heavy curtains.~
+Heavy curtains.
+~
 curtains~
 3 0 10912
 D3
@@ -2359,7 +2371,7 @@ inner glow beneath you.  The floor is well maintained, without any scuffs
 or dents showing in it.  The room continues to the north, south, and
 east.
 ~
-0 589832 0
+0 65544 0
 D0
 The ballroom continues.~
 ballroom~
@@ -2380,7 +2392,7 @@ inner glow beneath you.  A small door is set in the western wall.  Large,
 ornate double doors are to the south.  The ballroom continues to the
 north and east.
 ~
-0 589836 0
+0 65548 0
 D0
 The ballroom continues.~
 ballroom~
@@ -2404,7 +2416,7 @@ Hall~
 placed at short intervals along the walls.  The hallway continues in a
 straight line west and east.
 ~
-0 524296 0
+0 8 0
 D3
 The hall continues.~
 hall~
@@ -2423,7 +2435,7 @@ ink.  Several tables and chairs take up the floor space for those who
 like to peruse the books while in the library.  There are floor to
 ceiling shelves to the north and the west.
 ~
-0 524296 0
+0 8 0
 D2
 The library continues.~
 library~
@@ -2442,7 +2454,7 @@ ink.  Several tables and chairs take up the floor space for those who
 like to peruse the books while in the library.  A large door is on the
 western wall.
 ~
-0 524300 0
+0 12 0
 D0
 The library continues.~
 library~
@@ -2465,7 +2477,7 @@ ink.  Several tables and chairs take up the floor space for those who
 like to peruse the books while in the library.  The library continues
 north and south.
 ~
-0 524296 0
+0 8 0
 D0
 The library continues.~
 library~
@@ -2484,7 +2496,7 @@ ink.  Several tables and chairs take up the floor space for those who
 like to peruse the books while in the library.  The only direction open
 to you seems north.
 ~
-0 524296 0
+0 8 0
 D0
 The library continues.~
 library~
@@ -2497,7 +2509,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  The mansion
 is directly north; the lawn continues in all other directions.
 ~
-0 524288 2
+0 0 2
 D3
 The lawn continues.~
 greensward~
@@ -2518,7 +2530,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  A thick hedge
 fence prevents movement to the south.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -2539,7 +2551,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  A thick hedge
 prevents you from going any further north.
 ~
-0 524288 2
+0 0 2
 D3
 The lawn continues.~
 greensward~
@@ -2560,7 +2572,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  You can go in
 any direction, save south (where the mansion is).
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -2581,9 +2593,10 @@ the back of the alcove.  The curtains do not give complete privacy, but
 at least it gives the illusion of it to the dancers that come here to
 rest.
 ~
-0 524296 0
+0 8 0
 D2
-Heavy curtains.~
+Heavy curtains.
+~
 curtains~
 3 0 10926
 S
@@ -2594,9 +2607,10 @@ inner glow beneath you.  Some heavy curtains hang against the north wall.
 The entire wall seems to be covered in this slightly tacky red and gold
 curtains.
 ~
-0 589832 0
+0 65544 0
 D0
-Heavy curtains.~
+Heavy curtains.
+~
 curtains~
 3 0 10925
 D2
@@ -2618,7 +2632,7 @@ Ballroom~
 inner glow beneath you.  You are in the middle of the floor with lots of
 room to dance!
 ~
-0 589832 0
+0 65544 0
 D0
 The ballroom continues.~
 ballroom~
@@ -2644,7 +2658,7 @@ some refreshment tables lining the wall here.  The tables have been
 picked over pretty well, but if you look closely perhaps you can find a
 morsel or two.
 ~
-0 589832 0
+0 65544 0
 D3
 The ballroom continues.~
 ballroom~
@@ -2665,11 +2679,12 @@ the back of the alcove.  The curtains do not give complete privacy, but
 at least it gives the illusion of it to the dancers that come here to
 rest.
 ~
-0 524296 0
+0 8 0
 D2
-Heavy curtains.~
+Heavy curtains.
+~
 curtains~
-2 0 10930
+3 0 10930
 S
 #10930
 Ballroom~
@@ -2678,7 +2693,7 @@ inner glow beneath you.  A tack heavy red and gold curtain hangs directly
 north of here.  It seems to take up the entire northern wall of the
 ballroom.
 ~
-0 589832 0
+0 65544 0
 D0
 Heavy curtains.
 ~
@@ -2703,7 +2718,7 @@ Ballroom~
 inner glow beneath you.  There is lots of room to dance, here in the
 middle of the ballroom.
 ~
-0 589832 0
+0 65544 0
 D0
 The ballroom continues.~
 ballroom~
@@ -2729,7 +2744,7 @@ some refreshment tables lining the wall here.  The tables have been
 picked over pretty well, but if you look closely, perhaps you can find a
 morsel or two.
 ~
-0 589832 0
+0 65544 0
 D0
 The ballroom continues.~
 ballroom~
@@ -2749,7 +2764,7 @@ Hall~
 the north and a single door is to the south.  Small tables and a few
 chairs line the hallway.
 ~
-0 524296 0
+0 8 0
 D0
 Ornate double doors.~
 double door~
@@ -2775,7 +2790,7 @@ The musty smell of old tomes combines with the newer scent of leather and
 ink.  Several tables and chairs take up the floor space for those who
 like to peruse the books while in the library.
 ~
-0 524300 0
+0 12 0
 D0
 A single door.~
 single door~
@@ -2801,7 +2816,7 @@ The musty smell of old tomes combines with the newer scent of leather and
 ink.  Several tables and chairs take up the floor space for those who
 like to peruse the books while in the library.
 ~
-0 524296 0
+0 8 0
 D0
 The library continues.~
 library~
@@ -2823,7 +2838,7 @@ The musty smell of old tomes combines with the newer scent of leather and
 ink.  Several tables and chairs take up the floor space for those who
 like to peruse the books while in the library.
 ~
-0 524296 0
+0 8 0
 D0
 The library continues.~
 library~
@@ -2841,7 +2856,7 @@ The musty smell of old tomes combines with the newer scent of leather and
 ink.  Several tables and chairs take up the floor space for those who
 like to peruse the books while in the library.
 ~
-0 524296 0
+0 8 0
 D0
 The library continues.~
 library~
@@ -2858,7 +2873,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  The mansion
 itself is just north of here.
 ~
-0 524288 2
+0 0 2
 D3
 The lawn continues.~
 greensward~
@@ -2879,7 +2894,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  A thick hedge
 is just to the south.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -2900,7 +2915,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  A thick hedge
 curves around the lawn here, blocking access to the north and the east.
 ~
-0 524288 0
+0 0 0
 D3
 The lawn continues.~
 greensward~
@@ -2918,7 +2933,7 @@ gates.  It covers this very large yard around the mansion.  A thick hedge
 is directly east of here, but there appears to be an opening in it large
 enough for a person to slip through.
 ~
-0 524288 2
+0 0 2
 D0
 The lawn continues.~
 greensward~
@@ -2935,9 +2950,10 @@ the back of the alcove.  The curtains do not give complete privacy, but
 at least it gives the illusion of it to the dancers that come here to
 rest.
 ~
-0 524296 0
+0 8 0
 D2
-Heavy curtains.~
+Heavy curtains.
+~
 curtains~
 3 0 10943
 S
@@ -2947,9 +2963,10 @@ Ballroom~
 inner glow beneath you.  A heavy curtain drapes the northern wall.  It is
 worked in red and gold threads.
 ~
-0 589832 0
+0 65544 0
 D0
-Heavy curtains.~
+Heavy curtains.
+~
 curtains~
 3 0 10942
 D3
@@ -2968,7 +2985,7 @@ inner glow beneath you.  Here, against the eastern wall, is where the
 musicians set up to play for the dances.  A few chairs and benches are
 here for their use.
 ~
-0 589832 0
+0 65544 0
 D0
 The ballroom continues.~
 ballroom~
@@ -2989,7 +3006,7 @@ inner glow beneath you.  Here, against the eastern wall, is where the
 musicians set up to play for the dances.  A few chairs and benches are
 here for their use.
 ~
-0 589832 0
+0 65544 0
 D0
 The ballroom continues.~
 ballroom~
@@ -3005,7 +3022,7 @@ Hall~
 the hall.  You can see several doors along its length.  There is a single
 door directly to the east.
 ~
-0 524296 0
+0 8 0
 D3
 The hall continues.~
 hall~
@@ -3023,7 +3040,7 @@ The musty smell of old tomes combines with the newer scent of leather and
 ink.  Several tables and chairs take up the floor space for those who
 like to peruse the books while in the library.
 ~
-0 524296 0
+0 8 0
 D3
 The library continues.
 ~
@@ -3038,7 +3055,7 @@ The musty smell of old tomes combines with the newer scent of leather and
 ink.  Several tables and chairs take up the floor space for those who
 like to peruse the books while in the library.
 ~
-0 524296 0
+0 8 0
 D3
 The library continues.~
 library~
@@ -3052,7 +3069,7 @@ The musty smell of old tomes combines with the newer scent of leather and
 ink.  Several tables and chairs take up the floor space for those who
 like to peruse the books while in the library.
 ~
-0 524296 0
+0 8 0
 D2
 The library continues.~
 library~
@@ -3066,7 +3083,7 @@ The musty smell of old tomes combines with the newer scent of leather and
 ink.  Several tables and chairs take up the floor space for those who
 like to peruse the books while in the library.
 ~
-0 524296 0
+0 8 0
 D0
 The library continues.~
 library~
@@ -3083,7 +3100,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  The mansion
 is directly north, and a thick hedge blocks your way to the east.
 ~
-0 524288 2
+0 0 2
 D3
 The lawn continues.~
 greensward~
@@ -3100,7 +3117,7 @@ imported, considering the grass that is found just outside the city
 gates.  It covers this very large yard around the mansion.  The hedge
 curves here, blocking your movement to the south and the east.
 ~
-0 524288 0
+0 0 0
 D3
 The lawn continues.~
 greensward~
@@ -3118,7 +3135,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3132,7 +3149,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3146,7 +3163,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3160,7 +3177,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3174,7 +3191,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3187,7 +3204,7 @@ the hall.  Magical lights in high sconces along the wall keep the place
 well lit.  The hall stretches out to the east of you.  A wide stairwell
 leads down to the main floor.
 ~
-0 524300 0
+0 12 0
 D1
 The hall continues.~
 hall~
@@ -3205,7 +3222,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3219,7 +3236,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3233,7 +3250,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3247,7 +3264,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3261,7 +3278,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3275,7 +3292,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3289,7 +3306,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3302,7 +3319,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  There are
 doors to the west and east.  The hall continues to the south.
 ~
-0 524296 0
+0 8 0
 D2
 The hall continues.~
 hall~
@@ -3323,7 +3340,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  There are
 doors to the west and east.  The hall continues north and south.
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -3348,7 +3365,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  There are
 doors to the east and west.  The hall continues to the north and south.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -3373,7 +3390,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  There are
 doors to the east and west.  The hall continues to the north and south.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -3399,7 +3416,7 @@ The floor is thickly carpeted in a nice neutral light gray.  There are
 doors to the east and the west.  The hall continues to the north, while
 to the south you can see a cross intersection.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -3426,7 +3443,7 @@ The floor is thickly carpeted in a nice neutral light gray.  The hallways
 continue in all cardinal directions from here.  You can see doors lining
 the walls of the hall to the north and south.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -3452,7 +3469,7 @@ The floor is thickly carpeted in a nice neutral light gray.  A small
 single door is to the west, while a double door is to the east.  The hall
 continues to the north and south.
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -3478,7 +3495,7 @@ The floor is thickly carpeted in a nice neutral light gray.  There is a
 small single door to the west.  The hall continues to the north and
 south.
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -3499,7 +3516,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  There is a
 single door to the west.  The hall continues to the north and south.
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -3520,7 +3537,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  There is a
 single door to the west.  The hall continues to the north and south.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -3541,7 +3558,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  There are
 doors to the east and west.  The hall continues to the north and south.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -3566,7 +3583,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  There is a
 single door to the west.  The hall continues to the north and south.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -3587,7 +3604,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  You are at
 the southern most end of this hall.  There is a door to the west.
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -3605,7 +3622,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -3619,7 +3636,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -3635,7 +3652,7 @@ clothes stands to the bed's left.  Gee.  Doesn't look much like the
 master of the house cares that much for his guests... what with there
 being so many identical bedrooms!
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -3649,7 +3666,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -3663,7 +3680,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -3676,7 +3693,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  The hall
 continues to the west and the east.
 ~
-0 524296 0
+0 8 0
 D3
 The hall continues.~
 hall~
@@ -3693,7 +3710,7 @@ the walls, blue velvet chairs, blue tapestries, blue wall hangings, blue
 everywhere you look!  Perhaps that is why this is referred to as the blue
 suite.  Well at least it's a good guess.
 ~
-0 589832 0
+0 65544 0
 D3
 Large double doors.~
 double doors~
@@ -3710,7 +3727,7 @@ upon the dark blue towel stand, you can see the theme of this room.  Blue
 bath.  Small toiletry essentials are arranged artfully upon a cabinet
 beside the bath.
 ~
-0 524296 0
+0 8 0
 D1
 Through the opening, you can see a dressing chamber.~
 dressing room~
@@ -3724,7 +3741,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -3738,7 +3755,7 @@ hanging racks line the walls.  A couple of floor to ceiling mirrors allow
 the dresser to see that their clothing is properly donned.  You can see a
 bathing room to the south.
 ~
-0 524296 0
+0 8 0
 D2
 A green bathing room.~
 bath~
@@ -3752,7 +3769,7 @@ thick, and pea green.  The tub has been enameled a deep emerald color.
 Even the niceties lined up on a table beside the tub are fashioned from
 green glass.
 ~
-0 524296 0
+0 8 0
 D0
 ~
 dressing room~
@@ -3767,7 +3784,7 @@ Bedroom~
   This small bedroom is exactly like all the others, it is obvious the
 owner of this house cares not for those that stay in these rooms.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3781,7 +3798,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3795,7 +3812,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3809,7 +3826,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3823,7 +3840,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3836,7 +3853,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  The hall
 continues to the west and the east.
 ~
-0 524296 0
+0 8 0
 D3
 The hall continues.~
 hall~
@@ -3853,7 +3870,7 @@ blue carpeting keeps the toes of the visitor from getting cold when they
 leave the warmth of their bed.  There is a single door to the west and an
 opening to the south.
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -3870,7 +3887,7 @@ The walls are lined with hanging racks, shelves, and drawers.  A couple
 of floor to ceiling mirrors allow the dresser to see if his or her
 clothing is properly fitted.
 ~
-0 524296 0
+0 8 0
 D0
 ~
 bed room~
@@ -3888,7 +3905,7 @@ foot.  A small nightstand is beside the bed with a basin and pitcher on
 top of it.  A very small wardrobe where one might hang a few important
 clothes stands to the bed's left.
 ~
-0 524296 0
+0 8 0
 D1
 A single door.~
 single door~
@@ -3902,7 +3919,7 @@ tapestries and wall hangings are in various shades of green.  A double
 door leads off to the east, while a smaller, less presumptuous single
 door is to the south.
 ~
-0 524296 0
+0 8 0
 D2
 A single door.
 ~
@@ -3922,7 +3939,7 @@ in this room appears to be green, as it bounces off the green walls,
 ceiling, and floor.  A large bay window to the south looks out over the
 grounds.
 ~
-0 524296 0
+0 8 0
 D0
 A single door.~
 single door~
@@ -3945,7 +3962,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  There is a
 door to the west.  The hall continues to the south.
 ~
-0 524296 0
+0 8 0
 D2
 The hall continues.~
 hall~
@@ -3963,7 +3980,7 @@ The floor is thickly carpeted in a nice neutral light gray.  Large ornate
 double doors lay to the east, while a single door is to the west.  The
 hall continues to the north and south.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.
 ~
@@ -3992,7 +4009,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  A door is to
 the west.  The hall continues to the north and south.
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -4014,7 +4031,7 @@ The floor is thickly carpeted in a nice neutral light gray.  There is a
 single unadorned door to the west.  The hall continues to the north and
 south.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -4035,7 +4052,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  A door is to
 the west.  You can see an intersection in the hallway to the south.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -4057,7 +4074,7 @@ The floor is thickly carpeted in a nice neutral light gray.  The hall
 comes to a cross intersection here.  You can go in any cardinal
 direction.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -4083,7 +4100,7 @@ The floor is thickly carpeted in a nice neutral light gray.  Large,
 ornate double doors are to the east.  The hall continues to the north and
 south.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -4105,7 +4122,7 @@ The floor is thickly carpeted in a nice neutral light gray.  Large,
 ornate double doors stand to the east.  The hall continues to the north
 and south.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -4126,7 +4143,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  A door is to
 the west, while the hall continues to the north and the south.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -4148,7 +4165,7 @@ The floor is thickly carpeted in a nice neutral light gray.  Large double
 doors lead off to the west and to the east.  The hall continues to the
 north and south.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -4174,7 +4191,7 @@ Perhaps some of the guests get tired just going to and from their rooms?
 The floor is thickly carpeted in a nice neutral light gray.  You are at
 the southern most end of the hall.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -4189,7 +4206,7 @@ aspires to be silver.  The linens on the table and are edged in silver
 embroidery.  There is a single door to the east and a double door to the
 west.
 ~
-0 524296 0
+0 8 0
 D3
 Large double doors.
 ~
@@ -4207,7 +4224,7 @@ and ironed linens.  Most of the sheets are white, the few colored items
 are stacked neatly on a shelf that they have all to themselves.  A chute
 is set against the back wall.
 ~
-0 524296 0
+0 8 0
 D2
 ~
 linen room~
@@ -4222,7 +4239,7 @@ pristine white.  A few of the colored items are on a shelf carefully
 separated from the white items.  An opening to the north leads to more
 linen storage.  A small single door is to the south.
 ~
-0 524296 0
+0 8 0
 D0
 ~
 linen room~
@@ -4240,7 +4257,7 @@ The floor is thickly carpeted in a nice neutral light gray.  There is a
 large double door to the east.  Smaller single doors head off to the
 north and south.
 ~
-0 524296 0
+0 8 0
 D0
 A single door.~
 single door~
@@ -4267,7 +4284,7 @@ all kinds of herbal cleaners.  A chute against the back wall of this room
 seems to have been used for garbage (at least that's what your sense of
 smell tells you if you lean close enough to the entrance to the chute).
 ~
-0 524296 0
+0 8 0
 D0
 A single door.~
 single door~
@@ -4281,7 +4298,7 @@ pastel yellow carpeting, which in turn works against the brown-yellow of
 the wood in the table and chairs set in here.  The doilies and tablecloth
 at least are white (although they are embroidered in yellow).
 ~
-0 524296 0
+0 8 0
 D3
 Large double doors.~
 double doors~
@@ -4298,7 +4315,7 @@ carpet, crimson wall hangings and tapestries, and cherry wood furnishings
 all combine in a unifying theme of red.  There is a large double door to
 the west and a smaller single door to the east.
 ~
-0 524296 0
+0 8 0
 D3
 Large double doors.~
 double doors~
@@ -4316,7 +4333,7 @@ There's bright white carpeting, soft white walls, dull white ceiling,
 even the furnishings are painted white.  There are a few things trimmed
 in black.
 ~
-0 524296 0
+0 8 0
 D3
 Large double doors.~
 double doors~
@@ -4334,7 +4351,7 @@ silver thread.  The bedding matches the canopy perfectly, it's obviously
 been specifically dyed to match.  The carpeting is very thick in this
 room.
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -4356,7 +4373,7 @@ fragile with its spindly carved legs and small round top.  The chairs in
 here match the main table in their fragile look.  One might hesitate to
 trust their full weight to these skimpy little furnishings.
 ~
-0 524296 0
+0 8 0
 D3
 Large double doors.~
 double doors~
@@ -4373,7 +4390,7 @@ inclined to think this room was for a young girl.  Frilly pink lace
 abounds.  Even the canopy and drapes over the bed have an excess of pink
 ribbons and lace.  There is a single door to the north.
 ~
-0 524296 0
+0 8 0
 D0
 A single door.~
 single door~
@@ -4391,7 +4408,7 @@ there is some variety if you look long enough.  The shelves and cabinets
 along the other walls hold the necessary small clothes to wear under the
 clothing.
 ~
-0 524296 0
+0 8 0
 D2
 ~
 bed room~
@@ -4404,7 +4421,7 @@ sheets and blankets are of a similar, but slightly darker, shade.  The
 yellow carpet is perhaps a bit too bright for a bed chamber.  There is a
 single door to the west.
 ~
-0 524296 0
+0 8 0
 D0
 ~
 dressing room~
@@ -4424,7 +4441,7 @@ Dressing Room~
 northern wall.  The shelves and cabinets along the other walls hold small
 clothes to wear under the red finery.
 ~
-0 524296 0
+0 8 0
 D2
 ~
 bed room~
@@ -4437,7 +4454,7 @@ and bedding are trimmed with black.  The bed itself seems to be fashioned
 from dark red mahogany.  The dark red and black lend a gloomy air to this
 room.
 ~
-0 524296 0
+0 8 0
 D0
 ~
 dressing room~
@@ -4458,7 +4475,7 @@ The bed and bedding, small nightstand with pitcher and basin, even the
 two conversational chairs in the corner are white... with black trimming. 
 A door leads off to the west.
 ~
-0 524296 0
+0 8 0
 D3
 A single door.~
 single door~
@@ -4476,7 +4493,7 @@ clothes are stored in cabinets and shelves along the west wall.  A couple
 of floor to ceiling mirrors are set beside the opening leading off to the
 bath to the east.
 ~
-0 524296 0
+0 8 0
 D0
 ~
 bed room~
@@ -4493,7 +4510,7 @@ interspersed with the floor to ceiling mirrors.  A rack for clothes to
 hang takes up the entire eastern wall.  A delicate hint of perfume
 pervades the air.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 bed room~
@@ -4506,7 +4523,7 @@ matching basin with a small face mirror over it, beside the tub.  On the
 other side of the tub is a low table filled with silver vials and jars. 
 The air is scented with roses and gardenias.
 ~
-0 524296 0
+0 8 0
 D0
 ~
 bedroom~
@@ -4519,7 +4536,7 @@ the pink enameled tub has a flounce going around the top edge.  The
 towels are bedecked with ribbons and lace.  Small delicate jars and vials
 sit on a fragile looking table beside the tub.
 ~
-0 524296 0
+0 8 0
 D2
 ~
 dressing room~
@@ -4533,7 +4550,7 @@ couple of mirrors stand against the western wall for the dressers to
 admire themselves.  A shelf devoted entirely to tall hats is against the
 southern wall.  Under the hat shelf is a long double line of fancy shoes.
 ~
-0 524296 0
+0 8 0
 D0
 ~
 bath~
@@ -4550,7 +4567,7 @@ other in this room.  The tub is careful not to clash with its white
 enameled surface.  Several yellow and green plants hang from the ceiling
 and sit in the corners.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 bed room~
@@ -4563,7 +4580,7 @@ basin beside it matching it.  If someone were to put a shade upon the
 lights, it might even look as if the bather were bathing in blood.  Oh,
 there are red translucent shades near the sconces on the walls.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 bed room~
@@ -4575,7 +4592,7 @@ Bath~
 break the monotony.  The lights in this room are dimmed and softened
 somewhat with shades upon the sconces.  There is an opening to the west.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 dressing room~
@@ -4589,7 +4606,7 @@ scent of flower petals fills the room.  A small lip runs around the edge
 of the bath to allow bathers to keep some items out of the water, but
 still near them.
 ~
-0 589832 0
+0 65544 0
 D2
 ~
 general bath~
@@ -4607,7 +4624,7 @@ runs around the edge of the bath to allow bathers to keep some items out
 of the water, but still near them.  You can wade to the north, south, or
 east.
 ~
-0 589832 0
+0 65544 0
 D0
 ~
 general bath~
@@ -4629,7 +4646,7 @@ scent of flower petals fills the room.  A small lip runs around the edge
 of the bath to allow bathers to keep some items out of the water, but
 still near them.
 ~
-0 589832 0
+0 65544 0
 D0
 ~
 general bath~
@@ -4645,7 +4662,7 @@ Stairwell~
 east, further into the basement.  The moisture in the air is almost
 visible here and you can smell crushed flowers.
 ~
-0 524300 0
+0 12 0
 D4
 ~
 stairs~
@@ -4664,7 +4681,7 @@ containers.  Some you might be able to read, others are beyond your
 comprehension.  Although, one might wonder what earthly good 'eel
 tongues' and 'frog ears' and the like are.
 ~
-0 524296 0
+0 8 0
 D2
 A single door.
 ~
@@ -4679,7 +4696,7 @@ holding bags of provisions.  A huge amount of variety is here, enough to
 feed the huge number of guests that commonly stay at the mansion.  Large
 bags of beans are heaped in front of the shelves.
 ~
-0 589832 0
+0 65544 0
 D0
 A single door.
 ~
@@ -4702,7 +4719,7 @@ holding bags of provisions.  A huge amount of variety is here, enough to
 feed the huge number of guests that commonly stay at the mansion. 
 Bottles and jars of fruits and vegetables line the shelves.
 ~
-0 589832 0
+0 65544 0
 D0
 The pantry continues.~
 pantry~
@@ -4728,7 +4745,7 @@ holding bags of provisions.  A huge amount of variety is here, enough to
 feed the huge number of guests that commonly stay at the mansion.  Small
 sacks and tins of tea, coffee, and other such beverages line the shelves.
 ~
-0 589832 0
+0 65544 0
 D0
 The pantry continues.~
 pantry~
@@ -4750,7 +4767,7 @@ holding bags of provisions.  A huge amount of variety is here, enough to
 feed the huge number of guests that commonly stay at the mansion.  Many
 bags of potatoes sit on the floor in front of the shelves.
 ~
-0 589832 0
+0 65544 0
 D0
 The pantry continues.
 ~
@@ -4773,7 +4790,7 @@ perfect order.  What that order is, you are not privileged enough to
 know; but it is still perfectly ordered.  The dust is very thick in here,
 cobwebs adorn the corners.
 ~
-0 524296 0
+0 8 0
 D0
 A single door.
 ~
@@ -4788,7 +4805,7 @@ runs around the edge of the bath to allow bathers to keep some items out
 of the water, but still near them.  There is a changing room directly to
 the east.
 ~
-0 589832 0
+0 65544 0
 D3
 The bath continues.~
 general bath~
@@ -4810,7 +4827,7 @@ runs around the edge of the bath to allow bathers to keep some items out
 of the water, but still near them.  There is a changing room directly to
 the east.  The pool continues in all other directions.
 ~
-0 589832 0
+0 65544 0
 D0
 The bath continues.~
 general bath~
@@ -4835,7 +4852,7 @@ come here.  The soft scent of flower petals fills the room.  A small lip
 runs around the edge of the bath to allow bathers to keep some items out
 of the water, but still near them.  There is a changing room to the east.
 ~
-0 589832 0
+0 65544 0
 D0
 The bath continues.~
 general bath~
@@ -4856,7 +4873,7 @@ remove or don their clothing, rather than making them hop foot to foot.
 Several large soft towels are hanging here, along with a great deal of
 discarded clothing.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 general bath~
@@ -4869,7 +4886,7 @@ remove or don their clothing, rather than making them hop foot to foot.
 Several large soft towels are hanging here, along with a great deal of
 discarded clothing.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 general bath~
@@ -4882,7 +4899,7 @@ wall.  There is a hamper on the east wall that most people do not seem to
 know how to use!  Towels lay about in disarray.  Servants hustle in from
 time to time to clean up the area.
 ~
-0 524300 0
+0 12 0
 D3
 ~
 general bath~
@@ -4900,7 +4917,7 @@ Small splotches of green cover the backs and the tapestry seats are
 moldy.  And as for the carpeting... well let's just say they might have
 been better off with hardwood flooring or perhaps even just stonework.
 ~
-0 524296 0
+0 8 0
 D0
 ~
 towel room~
@@ -4923,7 +4940,7 @@ feed the huge number of guests that commonly stay at the mansion.  The
 barrels nearest you seem to be full of sardines, at least that's what the
 picture on the label is indicating.
 ~
-0 589832 0
+0 65544 0
 D3
 The pantry continues.~
 pantry~
@@ -4942,7 +4959,7 @@ feed the huge number of guests that commonly stay at the mansion.  This
 seems to be the flour and sugar portion of the pantry.  White dust is
 everywhere, despite the best efforts of the maids.
 ~
-0 589832 0
+0 65544 0
 D0
 The pantry continues.~
 pantry~
@@ -4965,7 +4982,7 @@ feed the huge number of guests that commonly stay at the mansion.  The
 salt and jerky is here.  Long strips of drying meat hang from the
 ceiling.
 ~
-0 589832 0
+0 65544 0
 D0
 The pantry continues.~
 pantry~
@@ -4988,7 +5005,7 @@ feed the huge number of guests that commonly stay at the mansion.
 Sausage is the theme for this part of the pantry.  It hangs off of hooks
 drying slowly (very slowly) in the somewhat humid atmosphere.
 ~
-0 589832 0
+0 65544 0
 D0
 The pantry continues.~
 pantry~
@@ -5005,7 +5022,7 @@ come here.  A soft but masculine musk fills the room.  A small lip runs
 around the edge of the bath to allow bathers to keep some items out of
 the water, but still near them.
 ~
-0 589832 0
+0 65544 0
 D2
 The bath continues.~
 general bath~
@@ -5022,7 +5039,7 @@ come here.  A soft but masculine musk fills the room.  A small lip runs
 around the edge of the bath to allow bathers to keep some items out of
 the water, but still near them.
 ~
-0 589832 0
+0 65544 0
 D0
 The bath continues.~
 general bath~
@@ -5043,7 +5060,7 @@ come here.  A soft but masculine musk fills the room.  A small lip runs
 around the edge of the bath to allow bathers to keep some items out of
 the water, but still near them.
 ~
-0 589832 0
+0 65544 0
 D0
 The bath continues.~
 general bath~
@@ -5060,7 +5077,7 @@ Changing Room~
 A few rumpled swim suits hang at the back, wrinkling even more in the
 humidity.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 general bath~
@@ -5073,7 +5090,7 @@ Changing Room~
 A few rumpled swim suits hang at the back, wrinkling even more in the
 humidity.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 general bath~
@@ -5088,7 +5105,7 @@ northern wall.  If the reasoning behind the hooks is to have a place to
 keep your clothing dry... well it's not working very well in the steamy
 room.
 ~
-0 524300 0
+0 12 0
 D3
 ~
 general bath~
@@ -5105,7 +5122,7 @@ doing odd things to the two chairs you see on the south side of the hall.
 Small splotches of green cover the backs and the tapestry seats are
 moldy.  The carpeting looks to have seen better days as well.
 ~
-0 524296 0
+0 8 0
 D3
 The hall continues.~
 hall~
@@ -5131,7 +5148,7 @@ can be found elsewhere in the manor, lining other hallways.  Even the
 carpeting looks worn and frayed here, in the less public portion of the
 house.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -5153,7 +5170,7 @@ can be found elsewhere in the manor, lining other hallways.  Even the
 carpeting looks worn and frayed here, in the less public portion of the
 house.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -5175,7 +5192,7 @@ can be found elsewhere in the manor, lining other hallways.  Even the
 carpeting looks worn and frayed here, in the less public portion of the
 house.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -5197,7 +5214,7 @@ can be found elsewhere in the manor, lining other hallways.  Even the
 carpeting looks worn and frayed here, in the less public portion of the
 house.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -5219,7 +5236,7 @@ can be found elsewhere in the manor, lining other hallways.  Even the
 carpeting looks worn and frayed here, in the less public portion of the
 house.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -5241,7 +5258,7 @@ can be found elsewhere in the manor, lining other hallways.  Even the
 carpeting looks worn and frayed here, in the less public portion of the
 house.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -5263,7 +5280,7 @@ can be found elsewhere in the manor, lining other hallways.  Even the
 carpeting looks worn and frayed here, in the less public portion of the
 house.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -5280,7 +5297,7 @@ the foot of the bed, and a small nightstand.  The room is plain and
 completely unadorned.  Anyone could live here, although it is a sign of
 high rank for a servant to get one of these rooms.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 hall~
@@ -5293,7 +5310,7 @@ the foot of the bed, and a small nightstand.  The room is plain and
 completely unadorned.  Anyone could live here, although it is a sign of
 high rank for a servant to get one of these rooms.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 hall~
@@ -5306,7 +5323,7 @@ the foot of the bed, and a small nightstand.  The room is plain and
 completely unadorned.  Anyone could live here, although it is a sign of
 high rank for a servant to get one of these rooms.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 hall~
@@ -5319,7 +5336,7 @@ the foot of the bed, and a small nightstand.  The room is plain and
 completely unadorned.  Anyone could live here, although it is a sign of
 high rank for a servant to get one of these rooms.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 hall~
@@ -5332,7 +5349,7 @@ the foot of the bed, and a small nightstand.  The room is plain and
 completely unadorned.  Anyone could live here, although it is a sign of
 high rank for a servant to get one of these rooms.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 hall~
@@ -5345,7 +5362,7 @@ the foot of the bed, and a small nightstand.  The room is plain and
 completely unadorned.  Anyone could live here, although it is a sign of
 high rank for a servant to get one of these rooms.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 hall~
@@ -5358,7 +5375,7 @@ the foot of the bed, and a small nightstand.  The room is plain and
 completely unadorned.  Anyone could live here, although it is a sign of
 high rank for a servant to get one of these rooms.
 ~
-0 524296 0
+0 8 0
 D3
 ~
 hall~
@@ -5371,7 +5388,7 @@ The water in the tubs are a bit murky, with a thin layer of soap scum on
 the top.  Towels are neatly hung on the drying racks against each wall. 
 You are at the southern most end of this bath.
 ~
-0 589832 0
+0 65544 0
 D2
 The bath continues.~
 servant's bath~
@@ -5384,7 +5401,7 @@ The water in the tubs are a bit murky, with a thin layer of soap scum on
 the top.  Towels are neatly hung on the drying racks against each wall. 
 Some hooks for clothing are situated against the eastern wall.
 ~
-0 589832 0
+0 65544 0
 D0
 The bath continues.~
 servant's bath~
@@ -5402,7 +5419,7 @@ the top.  Towels are neatly hung on the drying racks against each wall.
 A small shelf with clean, dry, and somewhat stained towels, rests against
 the eastern wall.
 ~
-0 589832 0
+0 65544 0
 D0
 The bath continues.~
 servant's bath~
@@ -5418,7 +5435,7 @@ Hall~
 smells faintly of lye and bleach.  All things considered, carpeting may
 not have been the best floor covering for this hall.
 ~
-0 524296 0
+0 8 0
 D0
 ~
 servant's bath~
@@ -5443,7 +5460,7 @@ the foot of the bed, and a small nightstand.  The room is plain and
 completely unadorned.  Anyone could live here, although it is a sign of
 high rank for a servant to get one of these rooms.
 ~
-0 524296 0
+0 8 0
 D1
 ~
 hall~
@@ -5456,7 +5473,7 @@ the foot of the bed, and a small nightstand.  The room is plain and
 completely unadorned.  Anyone could live here, although it is a sign of
 high rank for a servant to get one of these rooms.
 ~
-0 524296 0
+0 8 0
 D1
 ~
 hall~
@@ -5469,7 +5486,7 @@ the foot of the bed, and a small nightstand.  The room is plain and
 completely unadorned.  Anyone could live here, although it is a sign of
 high rank for a servant to get one of these rooms.
 ~
-0 524296 0
+0 8 0
 D1
 ~
 hall~
@@ -5482,7 +5499,7 @@ the foot of the bed, and a small nightstand.  The room is plain and
 completely unadorned.  Anyone could live here, although it is a sign of
 high rank for a servant to get one of these rooms.
 ~
-0 524296 0
+0 8 0
 D1
 ~
 hall~
@@ -5495,7 +5512,7 @@ the foot of the bed, and a small nightstand.  The room is plain and
 completely unadorned.  Anyone could live here, although it is a sign of
 high rank for a servant to get one of these rooms.
 ~
-0 524296 0
+0 8 0
 D1
 ~
 hall~
@@ -5508,7 +5525,7 @@ the foot of the bed, and a small nightstand.  The room is plain and
 completely unadorned.  Anyone could live here, although it is a sign of
 high rank for a servant to get one of these rooms.
 ~
-0 524296 0
+0 8 0
 D1
 ~
 hall~
@@ -5521,7 +5538,7 @@ the foot of the bed, and a small nightstand.  The room is plain and
 completely unadorned.  Anyone could live here, although it is a sign of
 high rank for a servant to get one of these rooms.
 ~
-0 524296 0
+0 8 0
 D1
 ~
 hall~
@@ -5535,7 +5552,7 @@ can be found elsewhere in the manor, lining other hallways.  Even the
 carpeting looks worn and frayed here, in the less public portion of the
 house.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -5557,7 +5574,7 @@ can be found elsewhere in the manor, lining other hallways.  Even the
 carpeting looks worn and frayed here, in the less public portion of the
 house.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -5579,7 +5596,7 @@ can be found elsewhere in the manor, lining other hallways.  Even the
 carpeting looks worn and frayed here, in the less public portion of the
 house.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -5601,7 +5618,7 @@ can be found elsewhere in the manor, lining other hallways.  Even the
 carpeting looks worn and frayed here, in the less public portion of the
 house.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -5627,7 +5644,7 @@ can be found elsewhere in the manor, lining other hallways.  Even the
 carpeting looks worn and frayed here, in the less public portion of the
 house.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -5649,7 +5666,7 @@ can be found elsewhere in the manor, lining other hallways.  Even the
 carpeting looks worn and frayed here, in the less public portion of the
 house.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -5671,7 +5688,7 @@ can be found elsewhere in the manor, lining other hallways.  Even the
 carpeting looks worn and frayed here, in the less public portion of the
 house.
 ~
-0 524296 0
+0 8 0
 D0
 The hall continues.~
 hall~
@@ -5693,7 +5710,7 @@ drying laundry line the eastern wall, beside some vents that angle up to
 the outside.  It is very humid in here.  A particularly large tub sits
 near the northern wall, it seems to be full of lace and bleach.
 ~
-0 589832 0
+0 65544 0
 D2
 The wash room continues.~
 wash room~
@@ -5711,7 +5728,7 @@ drying laundry line the eastern wall, beside some vents that angle up to
 the outside.  It is very humid in here.  The steam from the irons against
 the western wall hinders visibility.
 ~
-0 589832 0
+0 65544 0
 D0
 The wash room continues.~
 wash room~
@@ -5732,7 +5749,7 @@ detergents.  The air smells strongly of lye and bleach.  Huge racks of
 drying laundry line the eastern wall, beside some vents that angle up to
 the outside.  It is very humid in here.
 ~
-0 589836 0
+0 65548 0
 D0
 The wash room continues.~
 wash room~
@@ -5753,7 +5770,7 @@ foot to hold the owner's clothes.  The beds are in neat, orderly rows,
 allowing the maximum use of space.  You are at the northwestern corner of
 the room.
 ~
-0 589832 0
+0 65544 0
 D2
 The room continues.~
 servant's quarters~
@@ -5769,7 +5786,7 @@ Servant's Quarters~
 foot to hold the owner's clothes.  The beds are in neat, orderly rows,
 allowing the maximum use of space.  You are in the middle of the room.
 ~
-0 589832 0
+0 65544 0
 D0
 The room continues.~
 servant's quarters~
@@ -5790,7 +5807,7 @@ foot to hold the owner's clothes.  The beds are in neat, orderly rows,
 allowing the maximum use of space.  There is a single, unadorned door to
 the west.
 ~
-0 589832 0
+0 65544 0
 D0
 The room continues.~
 servant's quarters~
@@ -5811,7 +5828,7 @@ foot to hold the owner's clothes.  The beds are in neat, orderly rows,
 allowing the maximum use of space.  The room continues to the south and
 east.
 ~
-0 589832 0
+0 65544 0
 D2
 The room continues.~
 servant's quarters~
@@ -5827,7 +5844,7 @@ Servant's Quarters~
 foot to hold the owner's clothes.  The beds are in neat, orderly rows,
 allowing the maximum use of space.  You are in the middle of the room.
 ~
-0 589832 0
+0 65544 0
 D0
 The room continues.~
 servant's quarters~
@@ -5848,7 +5865,7 @@ foot to hold the owner's clothes.  The beds are in neat, orderly rows,
 allowing the maximum use of space.  A door to the west allows entrance
 and egress.
 ~
-0 589832 0
+0 65544 0
 D0
 The room continues.~
 servant's quarters~
@@ -5872,7 +5889,7 @@ huge racks of drying laundry.  It is very humid in here.  The cloth over
 your head drips down on you, and you can see some vents in the floor
 under your feet for drainage.
 ~
-0 524296 0
+0 8 0
 D2
 The wash room continues.~
 wash room~
@@ -5890,7 +5907,7 @@ huge racks of drying laundry.  It is very humid in here.  The water has
 pooled slightly under your feet.  The small drainage slits in the floor
 seem to be backed up here.
 ~
-0 524296 0
+0 8 0
 D0
 The wash room continues.~
 wash room~
@@ -5911,7 +5928,7 @@ detergents.  The air smells strongly of lye and bleach.  You wander among
 huge racks of drying laundry.  It is very humid in here.  You are in the
 north west corner of the room.
 ~
-0 524296 0
+0 8 0
 D0
 The wash room continues.~
 wash room~
@@ -5927,7 +5944,7 @@ Servant's Quarters~
 foot to hold the owner's clothes.  The beds are in neat, orderly rows,
 allowing the maximum use of space.  You can go west or south.
 ~
-0 589832 0
+0 65544 0
 D2
 The room continues.~
 servant's quarters~
@@ -5944,7 +5961,7 @@ foot to hold the owner's clothes.  The beds are in neat, orderly rows,
 allowing the maximum use of space.  The eastern wall is cold to the touch
 and has some beads of moisture condensing on it.
 ~
-0 589832 0
+0 65544 0
 D0
 The room continues.~
 servant's quarters~
@@ -5964,7 +5981,7 @@ Servant's Quarters~
 foot to hold the owner's clothes.  The beds are in neat, orderly rows,
 allowing the maximum use of space.  You can see a door to the west.
 ~
-0 589832 0
+0 65544 0
 D0
 The room continues.~
 servant's quarters~
@@ -5981,7 +5998,7 @@ foot to hold the owner's clothes.  The beds are in neat, orderly rows,
 allowing the maximum use of space.  The room continues to the south and
 the west.
 ~
-0 589832 0
+0 65544 0
 D2
 The room continues.~
 servant's quarters~
@@ -5998,7 +6015,7 @@ foot to hold the owner's clothes.  The beds are in neat, orderly rows,
 allowing the maximum use of space.  The eastern wall is cold and damp to
 the touch.
 ~
-0 589832 0
+0 65544 0
 D0
 The room continues.~
 servant's quarters~
@@ -6018,7 +6035,7 @@ Servant's Quarters~
 foot to hold the owner's clothes.  The beds are in neat, orderly rows,
 allowing the maximum use of space.  You can go north or west from here.
 ~
-0 589832 0
+0 65544 0
 D0
 The room continues.~
 servant's quarters~
@@ -6037,7 +6054,7 @@ handiwork.  It looks as if the hedge here has been grown to form a maze.
 If you go to the east you can enter it.  To the west is the back entrance
 to the mansion.
 ~
-0 524292 1
+0 4 1
 D3
 A single door.~
 single door~
