@@ -1,325 +1,3 @@
-#MOBILES
-#4550
-guard gnome~
-the gnome guard~
-A deep gnome guard stands here watching you intently.
-~
-Before you stands a burly deep gnome guard. His gaze sweeps over the
-surrounding rocky terrain. He is dressed in dull gray plate mail and
-carries a large warhammer.
-~
-6 0 370 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 4
--1 -1 1
-S
-
-~
-F
-
-~
-#4551
-miner gnome~
-the gnome miner~
-A deep gnome miner stands here tapping his pick axe against the walls.
-~
-Standing here is a deep gnome miner. His bald head glistens with sweat as
-he works at mining the surrounding walls. He is very short and no body
-hair can be seen at all on his body. Shabby dark clothing covers his
-body.
-~
-2 0 370 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 4
--1 -1 1
-S
-
-~
-F
-
-~
-#4552
-woman gnome~
-the gnome woman~
-A deep gnome woman peers around here looking for her children.
-~
-Standing here is a deep gnome woman. She looks around intently for her
-children. Dressed in ragged earth toned rags she finds little to smile
-about in this underground home.
-~
-2 0 370 A 0
-10 11 11 10d8+41 1d8+6
--1 2000 5000 4
--1 -1 2
-S
-
-~
-F
-
-~
-#4553
-warlord gnome~
-the gnome warlord~
-The deep gnome warlord stands here gazing intently around.
-~
-Before you stand one of the most powerful and brutal deep gnomes you have
-ever seen. He for some reason is of human height about 5'6" and is
-dressed in dull gray plate mail. In his left hand he wield a large
-warhammer. He scans his surrounding for the enemy.
-~
-3 0 370 A 2
-25 -4 -4 25d8+396 3d8+12
--1 5000 80000 4
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#4554
-milaaber gnome wizard~
-Milaaber~
-The renowned deep gnome wizard Milaaber stands here.
-~
-Before you stand a small wizened deep gnome. His short bald body almost
-shines with magical powers. Around him dances several potions and strange
-devices. About his waist is a beautiful crystal belt.
-~
-3 8 370 A 2
-25 -4 -4 25d8+396 3d8+12
--1 5000 80000 4
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4555
-delthor gnome king~
-Delthor~
-The deep gnome king stands before you.
-~
-Standing before you is the wise king Delthor of the deep gnomes. He has
-rules here for generations and before him, his father ruled. Kind and
-intelligent as a ruler he isn't about to let any thing happen to his
-people. At his side is a hugh hammer covered in many rough gems.
-~
-3 0 370 A 2
-30 -9 -9 30d8+588 3d8+17
--1 6000 110000 4
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#4556
-child gnome~
-the gnome child~
-A small deep gnome child is standing here.
-~
-Before you stand and ugly wrinkled up old man... oops no wait, it's a
-deep gnome child. He is dressed in dirt old gray rags and looks at the
-rocks around him with a great respect. He seems unaware of your presence.
-~
-2 0 370 A 0
-5 16 16 20 1d8+1
--1 1000 500 4
--1 -1 1
-S
-
-~
-F
-
-~
-#4557
-warrior elite drow~
-the elite drow warrior~
-An elite drow warrior stands he gazing insanely at you.
-~
-Before you stand an ebony elf, a drow. You can see cruelty and hate in
-his eyes. He takes a step closer to you and you can hear the sound of
-steel being drawn.
-~
-35 0 -370 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 29
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#4558
-gnome wounded~
-a wounded gnome~
-A small wounded gnome lays here bleeding to death.
-~
-On the ground in front of you lies a small deep gnome. He has the bald
-head and wrinkled features that all of his brothers have. Now he is
-slowly bleeding to death with none to help him.
-~
-2 0 370 A 0
-10 11 11 10d8+41 1d8+6
--1 2000 5000 4
-5 -1 1
-S
-
-~
-F
-
-~
-#4559
-drow wounded~
-a wounded drow~
-A slim drow elf lays here bleeding to death
-~
-On the ground in front of you lies a slim drow elf. He has the pointed
-ears and ebony skin of his race. Now he lies here bleeding to death but
-as he does so he looks at you with hate in his eyes.
-~
-2 0 -270 A 0
-10 11 11 10d8+41 1d8+6
--1 2000 5000 29
-5 -1 1
-S
-
-~
-F
-
-~
-#4560
-gnome rich~
-a wealthy gnome~
-A very wealthy gnome glares are you greedily.
-~
-Before you stand a deep gnome who is clothed in very rich cloths and
-covered with small rough gemstones. He looks at you as you come in and
-glares at you with contempt and greed.
-~
-6 0 370 A 1
-15 6 6 15d8+123 2d8+6
--1 12000 30000 4
--1 -1 1
-S
-
-~
-F
-
-~
-#OBJECTS
-#4550
-key granite~
-A granite key~
-A gray granite key lies here on the ground.
-~
-~
-18 0 16385 0
-1 0 0 0
-1 1 -1
-#4551
-key gemstone~
-a gemstone key~
-A beautiful gemstone key lyes here sparkling on the ground.
-~
-~
-18 0 16385 0
-1 0 0 0
-1 1 -1
-#4552
-belt crystal~
-a crystal belt~
-A beautiful crystal belt rest here on the ground.
-~
-~
-9 33554435 2049 16777216
-10 10 0 0
-10 25000 25000
-A
-18 1
-A
-19 1
-A
-29 33554432
-L
-45
-#4553
-headband black~
-a black headband~
-A piece of black discarded cloth lays here on the ground.
-~
-~
-9 33554435 17 16777216
-10 10 0 0
-5 25000 25000
-A
-18 1
-A
-19 1
-A
-29 2048
-L
-47
-#4554
-boots granite~
-the granite boots~
-A finely chiseled pair of granite boots rest here.
-~
-~
-9 0 65 0
-10 10 0 0
-15 500 4000
-A
-14 -10
-#4555
-ball moss~
-a moss ball~
-A glowing moss ball rolls around here on the floor
-~
-~
-1 1 65537 0
-0 0 -1 0
-3 500 500
-A
-5 1
-#4556
-giant warhammer excavator~
-the excavator~
-A giant warhammer lays here with stone dust all around it.
-~
-~
-5 33554499 8193 33554505
-0 6 8 6
-18 230002 230002
-A
-30 109
-L
-45
-#4557
-pick mining~
-a mining pick~
-A silver mining pick lays here on the ground.
-~
-~
-5 3 8193 65
-0 2 4 11
-12 2000 2000
-A
-18 1
-A
-19 1
 #ROOMS
 #4550
 Entrance Way~
@@ -2549,6 +2227,328 @@ red mushroom forest
 ~
 0 -1 4640
 S
+#MOBILES
+#4550
+guard gnome~
+the gnome guard~
+A deep gnome guard stands here watching you intently.
+~
+Before you stands a burly deep gnome guard. His gaze sweeps over the
+surrounding rocky terrain. He is dressed in dull gray plate mail and
+carries a large warhammer.
+~
+6 0 370 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 4
+-1 -1 1
+S
+
+~
+F
+
+~
+#4551
+miner gnome~
+the gnome miner~
+A deep gnome miner stands here tapping his pick axe against the walls.
+~
+Standing here is a deep gnome miner. His bald head glistens with sweat as
+he works at mining the surrounding walls. He is very short and no body
+hair can be seen at all on his body. Shabby dark clothing covers his
+body.
+~
+2 0 370 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 4
+-1 -1 1
+S
+
+~
+F
+
+~
+#4552
+woman gnome~
+the gnome woman~
+A deep gnome woman peers around here looking for her children.
+~
+Standing here is a deep gnome woman. She looks around intently for her
+children. Dressed in ragged earth toned rags she finds little to smile
+about in this underground home.
+~
+2 0 370 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 4
+-1 -1 2
+S
+
+~
+F
+
+~
+#4553
+warlord gnome~
+the gnome warlord~
+The deep gnome warlord stands here gazing intently around.
+~
+Before you stand one of the most powerful and brutal deep gnomes you have
+ever seen. He for some reason is of human height about 5'6" and is
+dressed in dull gray plate mail. In his left hand he wield a large
+warhammer. He scans his surrounding for the enemy.
+~
+3 0 370 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 4
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4554
+milaaber gnome wizard~
+Milaaber~
+The renowned deep gnome wizard Milaaber stands here.
+~
+Before you stand a small wizened deep gnome. His short bald body almost
+shines with magical powers. Around him dances several potions and strange
+devices. About his waist is a beautiful crystal belt.
+~
+3 8 370 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 4
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4555
+delthor gnome king~
+Delthor~
+The deep gnome king stands before you.
+~
+Standing before you is the wise king Delthor of the deep gnomes. He has
+rules here for generations and before him, his father ruled. Kind and
+intelligent as a ruler he isn't about to let any thing happen to his
+people. At his side is a hugh hammer covered in many rough gems.
+~
+3 0 370 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 4
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4556
+child gnome~
+the gnome child~
+A small deep gnome child is standing here.
+~
+Before you stand and ugly wrinkled up old man... oops no wait, it's a
+deep gnome child. He is dressed in dirt old gray rags and looks at the
+rocks around him with a great respect. He seems unaware of your presence.
+~
+2 0 370 A 0
+5 16 16 20 1d8+1
+-1 1000 500 4
+-1 -1 1
+S
+
+~
+F
+
+~
+#4557
+warrior elite drow~
+the elite drow warrior~
+An elite drow warrior stands he gazing insanely at you.
+~
+Before you stand an ebony elf, a drow. You can see cruelty and hate in
+his eyes. He takes a step closer to you and you can hear the sound of
+steel being drawn.
+~
+35 0 -370 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 29
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4558
+gnome wounded~
+a wounded gnome~
+A small wounded gnome lays here bleeding to death.
+~
+On the ground in front of you lies a small deep gnome. He has the bald
+head and wrinkled features that all of his brothers have. Now he is
+slowly bleeding to death with none to help him.
+~
+2 0 370 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 4
+5 -1 1
+S
+
+~
+F
+
+~
+#4559
+drow wounded~
+a wounded drow~
+A slim drow elf lays here bleeding to death
+~
+On the ground in front of you lies a slim drow elf. He has the pointed
+ears and ebony skin of his race. Now he lies here bleeding to death but
+as he does so he looks at you with hate in his eyes.
+~
+2 0 -270 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 29
+5 -1 1
+S
+
+~
+F
+
+~
+#4560
+gnome rich~
+a wealthy gnome~
+A very wealthy gnome glares are you greedily.
+~
+Before you stand a deep gnome who is clothed in very rich cloths and
+covered with small rough gemstones. He looks at you as you come in and
+glares at you with contempt and greed.
+~
+6 0 370 A 1
+15 6 6 15d8+123 2d8+6
+-1 12000 30000 4
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#4550
+key granite~
+A granite key~
+A gray granite key lies here on the ground.
+~
+~
+18 0 16385 0
+1 0 0 0
+1 1 -1
+#4551
+key gemstone~
+a gemstone key~
+A beautiful gemstone key lyes here sparkling on the ground.
+~
+~
+18 0 16385 0
+1 0 0 0
+1 1 -1
+#4552
+belt crystal~
+a crystal belt~
+A beautiful crystal belt rest here on the ground.
+~
+~
+9 33554435 2049 16777216
+10 10 0 0
+10 25000 25000
+A
+18 1
+A
+19 1
+A
+29 33554432
+L
+45
+#4553
+headband black~
+a black headband~
+A piece of black discarded cloth lays here on the ground.
+~
+~
+9 33554435 17 16777216
+10 10 0 0
+5 25000 25000
+A
+18 1
+A
+19 1
+A
+29 2048
+L
+47
+#4554
+boots granite~
+the granite boots~
+A finely chiseled pair of granite boots rest here.
+~
+~
+9 0 65 0
+10 10 0 0
+15 500 4000
+A
+14 -10
+#4555
+ball moss~
+a moss ball~
+A glowing moss ball rolls around here on the floor
+~
+~
+1 1 65537 0
+0 0 -1 0
+3 500 500
+A
+5 1
+#4556
+giant warhammer excavator~
+the excavator~
+A giant warhammer lays here with stone dust all around it.
+~
+~
+5 570425411 8193 33554505
+0 6 8 6
+18 230002 230002
+A
+30 109
+L
+45
+#4557
+pick mining~
+a mining pick~
+A silver mining pick lays here on the ground.
+~
+~
+5 536870915 8193 65
+0 2 4 11
+12 2000 2000
+A
+18 1
+A
+19 1
 #ZONE
 #2780
 Gnome Caves~
@@ -2681,3 +2681,4 @@ M 0     4557     15     4629
 M 0     4557     15     4629
 M 0     4557     15     4629
 S
+#SHOPS

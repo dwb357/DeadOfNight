@@ -1,972 +1,3 @@
-#MOBILES
-#5750
-mudder~
-a poor mudder~
-A poor mudder, lost in the infinite void, wanders aimlessly here.
-~
-You will become him if you are not careful.
-~
-64 0 0 A 1
-15 6 6 15d8+123 2d8+6
-3000 30000
--1 -1 1
-S
-
-~
-F
-
-~
-#5751
-star~
-a beautiful star~
-A beautiful white star is smiling at you.
-~
-You can't tell what the star looks like, she is too bright!
-~
-2 0 500 A 2
-30 -9 -9 30d8+588 3d8+17
--1 6000 110000 18
--1 -1 2
-S
-
-~
-F
-
-~
-#5752
-nebula~
-a young nebula~
-A young nebula, waiting to become a star.
-~
-It hasn't got a definite shape, it is just a cloud of mist.
-~
-64 0 200 A 2
-25 -4 -4 25d8+396 3d8+12
--1 5000 80000 18
--1 -1 2
-S
-
-~
-F
-
-~
-#5753
-comet~
-a speedy comet~
-A speedy comet, who is waiting to crush you.
-~
-You see the offspring of Halley's comet and it is here to destroy
-everything.
-~
-96 0 -500 A 2
-22 -1 -1 22d8+299 3d8+9
--1 4400 65000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#5754
-supergiant red~
-a red supergiant~
-An enormous, red supergiant protects the galaxy.
-~
-This powerful galactic manifestation is a truly awesome spectacle!
-~
-2 0 0 A 3
-35 -14 -14 35d8+816 4d8+17
--1 7000 160000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#5755
-white dwarf~
-a white dwarf~
-A white dwarf is trying to sneak away from duty.
-~
-Like the red giant, he is also appointed to stand guard for the galaxy. 
-But somehow he manages to escape.  Though tiny, it looks as if it can
-take a lot of hits!
-~
-64 0 0 A 3
-35 -14 -14 35d8+816 4d8+17
--1 7000 160000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#5756
-nebula horsehead~
-a horsehead nebula~
-A huge nebula is here, its shape resembles a horsehead.
-~
-You can only make out its shape from the darkness.  It is a horsehead
-shaped, fog of gasses.
-~
-2 0 -1000 A 3
-35 -14 -14 35d8+816 4d8+17
--1 7000 160000 18
-6 6 1
-S
-
-~
-F
-
-~
-#5757
-andromeda~
-Andromeda~
-The poor Andromeda is chained to the wall, suffering...
-~
-She was once a princess of beauty. However, her beauty has led to a
-goddess'  jealousy and she has to suffer here endlessly, until the time
-when Perseus comes.
-~
-2 0 1000 A 2
-28 -7 -7 28d8+507 3d8+15
--1 5600 95000 18
--1 -1 2
-S
-
-~
-F
-
-~
-#5758
-hercules~
-Hercules~
-The Mighty Hercules works extra Labors for the Gods.
-~
-He was ordered to perform ten labors - ten impossible tasks, by Hera, a
-goddess, who disliked him.  But he finished them all and at the end was
-granted immortality!  He is an outstanding fighter, don't mess with him.
-~
-7 33554560 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 10000 500000 18
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#5759
-pegasus~
-Pegasus~
-The wild pegasus is grazing peacefully.
-~
-It is the legendary horse with wings on its back.
-~
-64 33554560 300 A 3
-37 -16 -16 37d8+918 4d8+19
--1 7400 180000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#5760
-orion~
-Orion~
-Orion is still hunting for Scorpio.
-~
-He is the legendary hunter who almost defeated Taurus the bull, but got
-killed by Scorpio.  The gods put them both up as constellations but one
-appears on one side of the sky, and one on the opposite side. This way,
-they will never meet!
-~
-3 33554560 300 A 4
-45 -20 -20 45d8+1383 5d8+23
--1 9000 330000 18
--1 -1 1
-P
-generic_ranger
-S
-
-~
-F
-
-~
-#5761
-pleiades~
-Pleiades~
-The Pleiades are here, weeping for the loss of their sisters.
-~
-These are the seven sisters of the Myths, and as for why they are here,
-no one knows!!
-~
-64 0 300 A 2
-21 0 0 21d8+270 3d8+8
--1 4200 60000 18
--1 -1 2
-S
-
-~
-F
-
-~
-#5762
-draco head~
-Draco's head~
-The gigantic head of Draco lurks out from beneath and prepares to roast you.
-~
-This evil-looking head is even larger than a giant.  He is the last
-guardian  before entering the inner galaxy.  His neck is flexing in a
-random fashion so  that hitting the head is certainly not easy.
-~
-34 128 -1000 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 10000 500000 18
--1 -1 1
-P
-BreathWeapon
-S
-
-~
-F
-
-~
-#5763
-baby draco~
-a baby draco~
-A baby draco is crawling around here.
-~
-You see a tiny creature which looks like a dragon.
-~
-96 0 -700 A 2
-25 -4 -4 25d8+396 3d8+12
--1 5000 80000 18
--1 -1 1
-P
-BreathWeapon
-S
-
-~
-F
-
-~
-#5764
-aries~
-Aries~
-Aries is sitting here, welcoming you.
-~
-You see a white goat here, the first guardian of the Zodiac.
-~
-2 33554560 700 A 4
-45 -20 -20 45d8+1383 5d8+23
--1 9000 330000 18
-6 6 1
-S
-
-~
-F
-
-~
-#5765
-taurus~
-Taurus~
-Taurus wants to leave, but has been forced to stay as a guardian here.
-~
-You see a wild-looking bull with a bad temper.
-~
-34 33554560 -100 A 4
-45 -20 -20 45d8+1383 5d8+23
--1 9000 330000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#5766
-gemini~
-Gemini~
-Gemini is looking for his brother, have you seen him?
-~
-As soon as you see him you know that he is the most perfect man you have
-seen.
-~
-2 33554560 1000 A 4
-45 -20 -20 45d8+1383 5d8+23
--1 9000 330000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#5767
-gemini~
-Gemini~
-Gemini is hiding from his brother, grinning evilly at you.
-~
-As soon as you see him you see the most imperfect man you have ever seen.
-~
-34 33554560 -1000 A 3
-35 -14 -14 35d8+816 4d8+17
--1 7000 160000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#5768
-cancer~
-Cancer~
-Cancer the crab is here, hoarding the treasure away from you.
-~
-You see a gigantic crab in a crushed shell.
-~
-34 33554560 0 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 10000 500000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#5769
-leo lion~
-Leo~
-Leo the lion is roaring at you, he is ready for a strike!
-~
-His metallic skin means that he could be the one which was killed by
-Hercules!
-~
-34 33554560 -100 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 8000 220000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#5770
-virgo~
-Virgo~
-Virgo is sitting here, winking at you suggestively... You are alarmed!
-~
-This very secretive constellation is extremely beautiful!
-~
-2 33554560 1000 A 3
-32 -11 -11 32d8+675 4d8+14
--1 6400 130000 18
-6 6 2
-S
-
-~
-F
-
-~
-#5771
-libra~
-Libra~
-Libra, the fair and just, is staring at you, weighing up the sins of your past.
-~
-The constellation of justice sits here!
-~
-2 33554560 1000 A 3
-32 -11 -11 32d8+675 4d8+14
--1 6400 130000 18
-8 8 1
-S
-
-~
-F
-
-~
-#5772
-scorpio~
-Scorpio~
-Scorpio is moving his tail towards you, waiting to put an end to some mortals.
-~
-Ack!
-~
-34 33554560 -200 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 8000 220000 18
-8 8 1
-P
-snake
-S
-
-~
-F
-
-~
-#5773
-sagittarius~
-Sagittarius~
-Sagittarius the centaur is waiting to let go of his well aimed arrow...  
-~
-Ack!
-~
-3 33554560 1000 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 8000 220000 18
--1 -1 1
-P
-generic_ranger
-S
-
-~
-F
-
-~
-#5774
-capricorn~
-Capricorn~
-Capricorn is standing here!
-~
-My what a beautiful constellation.
-~
-2 33554560 700 A 4
-42 -20 -20 42d8+1197 5d8+20
--1 8400 260000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#5775
-aquarius~
-Aquarius~
-The beautiful Aquarius is standing here, holding a vessel.
-~
-The water bearer waits here to serve you.
-~
-2 33554560 0 A 3
-32 -11 -11 32d8+675 4d8+14
--1 6400 130000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#5776
-pisces mermaid~
-Pisces~
-Pisces the mermaid is sitting here, waiting for your help.
-~
-My what a pretty young lady.
-~
-2 33554560 1000 A 3
-35 -14 -14 35d8+816 4d8+17
--1 7000 160000 18
-6 6 2
-S
-
-~
-F
-
-~
-#5777
-pisces fish~
-Pisces~
-Pisces the fish is jealous of your approach...
-~
-What an ugly looking fish.
-~
-34 33554560 -1000 A 2
-28 -7 -7 28d8+507 3d8+15
--1 5600 95000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#5778
-bear ursa major~
-Ursa Major the bear~
-Ursa Major the bear is the last defence against any intruders...
-~
-What an ugly bear.
-~
-34 0 0 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 10000 500000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#5779
-cassiopeia queen~
-Cassiopeia~
-Cassiopeia, the Queen of the Universe, is sitting on her throne.
-~
-She is also the Queen of dignity!
-~
-2 33554560 700 A 3
-36 -15 -15 36d8+866 4d8+18
--1 7200 170000 18
-6 6 2
-S
-
-~
-F
-
-~
-#5780
-cepheus king~
-Cepheus the King~
-Cepheus, the king of the Universe, is sitting on his throne.
-~
-He is the King of might as well as of the Universe.
-~
-3 33554560 700 A 3
-36 -15 -15 36d8+866 4d8+18
--1 7200 170000 18
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#5781
-polaris polar star~
-Polaris~
-Polaris,the polar star, who commands the whole Universe, stands before you!
-~
-He is the Master of the Universe, the most powerful!  Even the King  and
-the Queen obey him. As you look at him you notice he is actually  a STAR,
-with dazzling bright light... Maybe you shouldn't have come  here at all?
-~
-2 0 1000 A 4
-45 -20 -20 45d8+1383 5d8+23
--1 9000 330000 18
--1 -1 1
-S
-
-~
-F
-
-~
-#OBJECTS
-#5750
-comet tail whip galaxy~
-a comet's tail~
-A long, slender whip lies here.
-~
-~
-5 67 8193 67108864
-0 3 4 2
-9 90000 20000
-A
-18 2
-L
-23
-#5751
-arm guards hercules galaxy~
-the arm guards of hercules~
-a famous warrior's arm guards await you taking them.
-~
-~
-9 33554501 257 1207960035
-30 30 0 0
-20 200000 200000
-A
-1 2
-A
-19 3
-A
-36 10
-L
-56
-#5752
-wing pegasus galaxy~
-the Wing of Pegasus~
-The wing of Pegasus is flapping here on the ground.
-~
-~
-9 2 9 1107296264
-15 15 2 28
-13 66000 66000
-A
-40 -3
-A
-17 -45
-L
-65
-#5753
-belt orion galaxy~
-the zodiac belt of Orion~
-a glittering belt made from the stuff of stars is here.
-~
-~
-9 97 2049 415
-12 12 0 0
-18 10000 5500
-A
-5 1
-A
-40 1
-L
-23
-#5754
-skull draco galaxy~
-the ugly skull of Draco~
-A massive skull lies here.
-~
-~
-4 194 16385 0
-40 2 2 109
-8 10000 3000
-A
-4 -4
-A
-9 20
-L
-15
-#5755
-fleece aries galaxy~
-the fleece of Aries~
-A fleece of Aries lies here, you can actually take it!
-~
-~
-9 33554753 1057 134218077
-15 15 0 0
-9 100000 75000
-A
-13 20
-A
-18 3
-L
-34
-#5756
-horseshoe taurus galaxy~
-taurus's steel horseshoe~
-a horseshoe pried from a galactic bull is here.
-~
-~
-5 33554753 32769 417
-2 10 1 7
-20 100000 100000
-A
-14 -15
-A
-19 6
-L
-52
-#5757
-mask gemini galaxy sinister~
-the mask of Gemini~
-A sinister mask woven of shadow is barely visible.
-~
-~
-9 33554497 17 2214592950
-10 10 0 0
-3 56444 56000
-A
-35 40
-A
-38 15
-A
-40 1
-L
-65
-#5758
-cancer shell galaxy ~
-a crab like carapace~
-Cancer's hollow shell is resting here.
-~
-~
-9 67 9 33554761
-30 30 0 0
-55 75000 75000
-A
-17 -25
-A
-2 -6
-A
-14 -40
-A
-47 -75
-#5759
-mane leo galaxy~
-leo's mane~
-the mane of an immense lion is here, being immense.
-~
-~
-9 33554497 1037 1107296579
-15 15 0 0
-15 100000 100000
-A
-17 -15
-A
-40 1
-A
-39 20
-L
-45
-#5760
-wig virgo galaxy blonde~
-a blonde wig of beautiful hair~
-a mass of blonde hair has been discarded here.
-~
-~
-9 33554625 17 412
-0 0 0 0
-4 50000 60000
-A
-26 23552
-A
-27 1
-A
-3 -1
-#5761
-scales justice libra galaxy~
-the scales of justice~
-A scale fashioned of silver and light is here, looking magical.
-~
-~
-1 65 81921 1644167168
-30 30 0 0
-15 25000 10000
-A
-29 48
-A
-4 1
-A
-5 -1
-L
-45
-#5762
-sting scorpio tail galaxy~
-a wicked Scorpio's sting~
-The tail of a scorpion is sitting here, deadly.
-~
-~
-5 33554497 24577 33554919
-0 4 4 10
-7 60000 60000
-A
-40 3
-A
-32 35
-L
-54
-#5763
-arrow sagittarius galaxy~
-an arrow of Sagittarius~
-An arrow of the Zodiac lies here.
-~
-~
-7 0 1 67108864
-5 20 20 30
-3 50000 50000
-A
-18 10
-A
-19 7
-L
-30
-#5764
-bow sagittarius galaxy~
-the bow of Sagittarius~
-The bow of the zodiac lies here.
-~
-~
-6 33554529 8193 67108864
-17 12 12 30
-14 155000 155000
-A
-1 4
-A
-40 3
-L
-43
-#5765
-horns capricorn galaxy~
-a tremendous ram's horns~
-Capricorn's horns have been severed from the mighty ram and are here.
-~
-~
-9 33554497 17 16777545
-15 15 0 0
-6 250000 250000
-A
-5 2
-A
-13 30
-A
-40 2
-A
-2 -1
-L
-56
-#5766
-jug aquarius galaxy~
-the jug of Aquarius~
-A jug of cosmic proportions sits in a tidy corner.
-~
-~
-17 65 1 16777216
-15 15 7 0
-2 1 1
-#5767
-tail pisces leggings galaxy~
-some leggings from Pisces~
-Leggings flayed from the corpse of Pisces lie here, unworn.
-~
-~
-9 33554513 33 16777216
-4 4 0 0
-10 25000 25000
-A
-29 65536
-L
-30
-#5768
-copper ring galaxy~
-an inscribed copper ring~
-a ring of copper has been left on the floor.
-~
-~
-9 33554503 3 1090519424
-25 25 0 0
-3 50000 50000
-A
-3 2
-A
-23 -5
-A
-29 536870912
-E
-ring inscription~
-Do what thou wilt, for thou are the whole of the law -- Cassiopeia
-~
-L
-67
-#5769
-sceptre might cepheus galaxy~
-cepheus's sceptre of might~
-A sceptre lies here.
-~
-~
-1 33554531 81921 67108864
-0 0 -1 0
-4 20000 20000
-A
-1 3
-A
-13 15
-A
-40 2
-L
-64
-#5770
-ring universe~
-a ring bright as the universe~
-A ring whos gem scintillates like the universe itself.
-~
-~
-9 33554497 3 134218238
-35 35 0 0
-3 400000 400000
-A
-12 35
-A
-13 35
-A
-1 2
-A
-41 2
-L
-78
-#5771
-great dipper galaxy~
-the great dipper of the heavens~
-the great dipper is here, ready to maul things.
-~
-~
-5 256 8193 1107296745
-0 3 7 7
-20 30000 20000
-A
-1 1
-A
-40 3
-L
-38
-#5772
-spring shoot key~
-a spring shoot~
-A shoot grows here, covered with dew.
-~
-~
-18 0 1 0
-2 0 0 0
-1 0 -1
-#5773
-summer flower key~
-a summer flower~
-A flower grows here, waiting to be picked up.
-~
-~
-18 0 1 0
-2 0 0 0
-1 0 -1
-#5774
-autumn leaf key~
-an autumn leaf~
-A leaf lies here freshly fallen from a tree.
-~
-~
-18 0 1 0
-2 0 0 0
-1 0 -1
-#5775
-winter branch key~
-a winter branch~
-A branch lies here, still covered with snow.
-~
-~
-18 0 1 0
-2 0 0 0
-1 0 -1
-#5776
-chains andromeda galaxy~
-the chains of Andromeda~
-Some chains lie on the floor.
-~
-~
-5 3 40961 0
-0 4 4 0
-12 75000 25000
 #ROOMS
 #5750
 On the mystic chains~
@@ -2010,6 +1041,975 @@ D0
 ~
 1 0 5809
 S
+#MOBILES
+#5750
+mudder~
+a poor mudder~
+A poor mudder, lost in the infinite void, wanders aimlessly here.
+~
+You will become him if you are not careful.
+~
+64 0 0 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#5751
+star~
+a beautiful star~
+A beautiful white star is smiling at you.
+~
+You can't tell what the star looks like, she is too bright!
+~
+2 0 500 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 6000 110000 18
+-1 -1 2
+S
+
+~
+F
+
+~
+#5752
+nebula~
+a young nebula~
+A young nebula, waiting to become a star.
+~
+It hasn't got a definite shape, it is just a cloud of mist.
+~
+64 0 200 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 18
+-1 -1 2
+S
+
+~
+F
+
+~
+#5753
+comet~
+a speedy comet~
+A speedy comet, who is waiting to crush you.
+~
+You see the offspring of Halley's comet and it is here to destroy
+everything.
+~
+96 0 -500 A 2
+22 -1 -1 22d8+299 3d8+9
+-1 4400 65000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#5754
+supergiant red~
+a red supergiant~
+An enormous, red supergiant protects the galaxy.
+~
+This powerful galactic manifestation is a truly awesome spectacle!
+~
+2 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 7000 160000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#5755
+white dwarf~
+a white dwarf~
+A white dwarf is trying to sneak away from duty.
+~
+Like the red giant, he is also appointed to stand guard for the galaxy. 
+But somehow he manages to escape.  Though tiny, it looks as if it can
+take a lot of hits!
+~
+64 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 7000 160000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#5756
+nebula horsehead~
+a horsehead nebula~
+A huge nebula is here, its shape resembles a horsehead.
+~
+You can only make out its shape from the darkness.  It is a horsehead
+shaped, fog of gasses.
+~
+2 0 -1000 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 7000 160000 18
+6 6 1
+S
+
+~
+F
+
+~
+#5757
+andromeda~
+Andromeda~
+The poor Andromeda is chained to the wall, suffering...
+~
+She was once a princess of beauty. However, her beauty has led to a
+goddess'  jealousy and she has to suffer here endlessly, until the time
+when Perseus comes.
+~
+2 0 1000 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 5600 95000 18
+-1 -1 2
+S
+
+~
+F
+
+~
+#5758
+hercules~
+Hercules~
+The Mighty Hercules works extra Labors for the Gods.
+~
+He was ordered to perform ten labors - ten impossible tasks, by Hera, a
+goddess, who disliked him.  But he finished them all and at the end was
+granted immortality!  He is an outstanding fighter, don't mess with him.
+~
+7 33554560 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 18
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5759
+pegasus~
+Pegasus~
+The wild pegasus is grazing peacefully.
+~
+It is the legendary horse with wings on its back.
+~
+64 33554560 300 A 3
+37 -16 -16 37d8+918 4d8+19
+-1 7400 180000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#5760
+orion~
+Orion~
+Orion is still hunting for Scorpio.
+~
+He is the legendary hunter who almost defeated Taurus the bull, but got
+killed by Scorpio.  The gods put them both up as constellations but one
+appears on one side of the sky, and one on the opposite side. This way,
+they will never meet!
+~
+3 33554560 300 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 9000 330000 18
+-1 -1 1
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#5761
+pleiades~
+Pleiades~
+The Pleiades are here, weeping for the loss of their sisters.
+~
+These are the seven sisters of the Myths, and as for why they are here,
+no one knows!!
+~
+64 0 300 A 2
+21 0 0 21d8+270 3d8+8
+-1 4200 60000 18
+-1 -1 2
+S
+
+~
+F
+
+~
+#5762
+draco head~
+Draco's head~
+The gigantic head of Draco lurks out from beneath and prepares to roast you.
+~
+This evil-looking head is even larger than a giant.  He is the last
+guardian  before entering the inner galaxy.  His neck is flexing in a
+random fashion so  that hitting the head is certainly not easy.
+~
+34 128 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 18
+-1 -1 1
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#5763
+baby draco~
+a baby draco~
+A baby draco is crawling around here.
+~
+You see a tiny creature which looks like a dragon.
+~
+96 0 -700 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 18
+-1 -1 1
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#5764
+aries~
+Aries~
+Aries is sitting here, welcoming you.
+~
+You see a white goat here, the first guardian of the Zodiac.
+~
+2 33554560 700 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 9000 330000 18
+6 6 1
+S
+
+~
+F
+
+~
+#5765
+taurus~
+Taurus~
+Taurus wants to leave, but has been forced to stay as a guardian here.
+~
+You see a wild-looking bull with a bad temper.
+~
+34 33554560 -100 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 9000 330000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#5766
+gemini~
+Gemini~
+Gemini is looking for his brother, have you seen him?
+~
+As soon as you see him you know that he is the most perfect man you have
+seen.
+~
+2 33554560 1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 9000 330000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#5767
+gemini~
+Gemini~
+Gemini is hiding from his brother, grinning evilly at you.
+~
+As soon as you see him you see the most imperfect man you have ever seen.
+~
+34 33554560 -1000 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 7000 160000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#5768
+cancer~
+Cancer~
+Cancer the crab is here, hoarding the treasure away from you.
+~
+You see a gigantic crab in a crushed shell.
+~
+34 33554560 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#5769
+leo lion~
+Leo~
+Leo the lion is roaring at you, he is ready for a strike!
+~
+His metallic skin means that he could be the one which was killed by
+Hercules!
+~
+34 33554560 -100 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#5770
+virgo~
+Virgo~
+Virgo is sitting here, winking at you suggestively... You are alarmed!
+~
+This very secretive constellation is extremely beautiful!
+~
+2 33554560 1000 A 3
+32 -11 -11 32d8+675 4d8+14
+-1 6400 130000 18
+6 6 2
+S
+
+~
+F
+
+~
+#5771
+libra~
+Libra~
+Libra, the fair and just, is staring at you, weighing up the sins of your past.
+~
+The constellation of justice sits here!
+~
+2 33554560 1000 A 3
+32 -11 -11 32d8+675 4d8+14
+-1 6400 130000 18
+8 8 1
+S
+
+~
+F
+
+~
+#5772
+scorpio~
+Scorpio~
+Scorpio is moving his tail towards you, waiting to put an end to some mortals.
+~
+Ack!
+~
+34 33554560 -200 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 18
+8 8 1
+P
+snake
+S
+
+~
+F
+
+~
+#5773
+sagittarius~
+Sagittarius~
+Sagittarius the centaur is waiting to let go of his well aimed arrow...  
+~
+Ack!
+~
+3 33554560 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 18
+-1 -1 1
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#5774
+capricorn~
+Capricorn~
+Capricorn is standing here!
+~
+My what a beautiful constellation.
+~
+2 33554560 700 A 4
+42 -20 -20 42d8+1197 5d8+20
+-1 8400 260000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#5775
+aquarius~
+Aquarius~
+The beautiful Aquarius is standing here, holding a vessel.
+~
+The water bearer waits here to serve you.
+~
+2 33554560 0 A 3
+32 -11 -11 32d8+675 4d8+14
+-1 6400 130000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#5776
+pisces mermaid~
+Pisces~
+Pisces the mermaid is sitting here, waiting for your help.
+~
+My what a pretty young lady.
+~
+2 33554560 1000 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 7000 160000 18
+6 6 2
+S
+
+~
+F
+
+~
+#5777
+pisces fish~
+Pisces~
+Pisces the fish is jealous of your approach...
+~
+What an ugly looking fish.
+~
+34 33554560 -1000 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 5600 95000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#5778
+bear ursa major~
+Ursa Major the bear~
+Ursa Major the bear is the last defence against any intruders...
+~
+What an ugly bear.
+~
+34 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#5779
+cassiopeia queen~
+Cassiopeia~
+Cassiopeia, the Queen of the Universe, is sitting on her throne.
+~
+She is also the Queen of dignity!
+~
+2 33554560 700 A 3
+36 -15 -15 36d8+866 4d8+18
+-1 7200 170000 18
+6 6 2
+S
+
+~
+F
+
+~
+#5780
+cepheus king~
+Cepheus the King~
+Cepheus, the king of the Universe, is sitting on his throne.
+~
+He is the King of might as well as of the Universe.
+~
+3 33554560 700 A 3
+36 -15 -15 36d8+866 4d8+18
+-1 7200 170000 18
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5781
+polaris polar star~
+Polaris~
+Polaris,the polar star, who commands the whole Universe, stands before you!
+~
+He is the Master of the Universe, the most powerful!  Even the King  and
+the Queen obey him. As you look at him you notice he is actually  a STAR,
+with dazzling bright light... Maybe you shouldn't have come  here at all?
+~
+2 0 1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 9000 330000 18
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#5750
+comet tail whip galaxy~
+a comet's tail~
+A long, slender whip lies here.
+~
+~
+5 67 8193 67108864
+0 3 4 2
+9 90000 20000
+A
+18 2
+L
+23
+#5751
+arm guards hercules galaxy~
+the arm guards of hercules~
+a famous warrior's arm guards await you taking them.
+~
+~
+9 33554501 257 1207960035
+30 30 0 0
+20 200000 200000
+A
+1 2
+A
+19 3
+A
+36 10
+L
+56
+#5752
+wing pegasus galaxy~
+the Wing of Pegasus~
+The wing of Pegasus is flapping here on the ground.
+~
+~
+9 2 9 1107296264
+15 15 2 28
+13 66000 66000
+A
+40 -3
+A
+17 -45
+L
+65
+#5753
+belt orion galaxy~
+the zodiac belt of Orion~
+a glittering belt made from the stuff of stars is here.
+~
+~
+9 97 2049 415
+12 12 0 0
+18 10000 5500
+A
+5 1
+A
+40 1
+L
+23
+#5754
+skull draco galaxy~
+the ugly skull of Draco~
+A massive skull lies here.
+~
+~
+4 194 16385 0
+40 2 2 109
+8 10000 3000
+A
+4 -4
+A
+9 20
+L
+15
+#5755
+fleece aries galaxy~
+the fleece of Aries~
+A fleece of Aries lies here, you can actually take it!
+~
+~
+9 33554753 1057 134218077
+15 15 0 0
+9 100000 75000
+A
+13 20
+A
+18 3
+L
+34
+#5756
+horseshoe taurus galaxy~
+taurus's steel horseshoe~
+a horseshoe pried from a galactic bull is here.
+~
+~
+5 33554753 32769 417
+2 10 1 7
+20 100000 100000
+A
+14 -15
+A
+19 6
+L
+52
+#5757
+mask gemini galaxy sinister~
+the mask of Gemini~
+A sinister mask woven of shadow is barely visible.
+~
+~
+9 33554497 17 2214592950
+10 10 0 0
+3 56444 56000
+A
+35 40
+A
+38 15
+A
+40 1
+L
+65
+#5758
+cancer shell galaxy ~
+a crab like carapace~
+Cancer's hollow shell is resting here.
+~
+~
+9 67 9 33554761
+30 30 0 0
+55 75000 75000
+A
+17 -25
+A
+2 -6
+A
+14 -40
+A
+47 -75
+#5759
+mane leo galaxy~
+leo's mane~
+the mane of an immense lion is here, being immense.
+~
+~
+9 33554497 1037 1107296579
+15 15 0 0
+15 100000 100000
+A
+17 -15
+A
+40 1
+A
+39 20
+L
+45
+#5760
+wig virgo galaxy blonde~
+a blonde wig of beautiful hair~
+a mass of blonde hair has been discarded here.
+~
+~
+9 33554625 17 412
+0 0 0 0
+4 50000 60000
+A
+26 23552
+A
+27 1
+A
+3 -1
+#5761
+scales justice libra galaxy~
+the scales of justice~
+A scale fashioned of silver and light is here, looking magical.
+~
+~
+1 65 81921 1644167168
+30 30 0 0
+15 25000 10000
+A
+29 48
+A
+4 1
+A
+5 -1
+L
+45
+#5762
+sting scorpio tail galaxy~
+a wicked Scorpio's sting~
+The tail of a scorpion is sitting here, deadly.
+~
+~
+5 33554497 24577 33554919
+0 4 4 10
+7 60000 60000
+A
+40 3
+A
+32 35
+L
+54
+#5763
+arrow sagittarius galaxy~
+an arrow of Sagittarius~
+An arrow of the Zodiac lies here.
+~
+~
+7 0 1 67108864
+5 20 20 30
+3 50000 50000
+A
+18 10
+A
+19 7
+L
+30
+#5764
+bow sagittarius galaxy~
+the bow of Sagittarius~
+The bow of the zodiac lies here.
+~
+~
+6 33554529 8193 67108864
+17 12 12 30
+14 155000 155000
+A
+1 4
+A
+40 3
+L
+43
+#5765
+horns capricorn galaxy~
+a tremendous ram's horns~
+Capricorn's horns have been severed from the mighty ram and are here.
+~
+~
+9 33554497 17 16777545
+15 15 0 0
+6 250000 250000
+A
+5 2
+A
+13 30
+A
+40 2
+A
+2 -1
+L
+56
+#5766
+jug aquarius galaxy~
+the jug of Aquarius~
+A jug of cosmic proportions sits in a tidy corner.
+~
+~
+17 65 1 16777216
+15 15 7 0
+2 1 1
+#5767
+tail pisces leggings galaxy~
+some leggings from Pisces~
+Leggings flayed from the corpse of Pisces lie here, unworn.
+~
+~
+9 33554513 33 16777216
+4 4 0 0
+10 25000 25000
+A
+29 65536
+L
+30
+#5768
+copper ring galaxy~
+an inscribed copper ring~
+a ring of copper has been left on the floor.
+~
+~
+9 33554503 3 1090519424
+25 25 0 0
+3 50000 50000
+A
+3 2
+A
+23 -5
+A
+29 536870912
+E
+ring inscription~
+Do what thou wilt, for thou are the whole of the law -- Cassiopeia
+~
+L
+67
+#5769
+sceptre might cepheus galaxy~
+cepheus's sceptre of might~
+A sceptre lies here.
+~
+~
+1 33554531 81921 67108864
+0 0 -1 0
+4 20000 20000
+A
+1 3
+A
+13 15
+A
+40 2
+L
+64
+#5770
+ring universe~
+a ring bright as the universe~
+A ring whos gem scintillates like the universe itself.
+~
+~
+9 33554497 3 134218238
+35 35 0 0
+3 400000 400000
+A
+12 35
+A
+13 35
+A
+1 2
+A
+41 2
+L
+78
+#5771
+great dipper galaxy~
+the great dipper of the heavens~
+the great dipper is here, ready to maul things.
+~
+~
+5 536871168 8193 1107296745
+0 3 7 7
+20 30000 20000
+A
+1 1
+A
+40 3
+L
+38
+#5772
+spring shoot key~
+a spring shoot~
+A shoot grows here, covered with dew.
+~
+~
+18 0 1 0
+2 0 0 0
+1 0 -1
+#5773
+summer flower key~
+a summer flower~
+A flower grows here, waiting to be picked up.
+~
+~
+18 0 1 0
+2 0 0 0
+1 0 -1
+#5774
+autumn leaf key~
+an autumn leaf~
+A leaf lies here freshly fallen from a tree.
+~
+~
+18 0 1 0
+2 0 0 0
+1 0 -1
+#5775
+winter branch key~
+a winter branch~
+A branch lies here, still covered with snow.
+~
+~
+18 0 1 0
+2 0 0 0
+1 0 -1
+#5776
+chains andromeda galaxy~
+the chains of Andromeda~
+Some chains lie on the floor.
+~
+~
+5 3 40961 0
+0 4 4 0
+12 75000 25000
 #ZONE
 #1600
 Constellations~
@@ -2110,3 +2110,4 @@ D 0     5793     4     2
 D 0     5798     1     2
 D 0     5802     2     2
 S
+#SHOPS
