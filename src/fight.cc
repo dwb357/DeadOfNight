@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/27 05:10:29 $
-*  $Revision: 1.181 $
+*  $Date: 1999/01/27 05:15:21 $
+*  $Revision: 1.182 $
 */
 
 #include "config.h"
@@ -3105,17 +3105,18 @@ int ItemSave(char_data* ch, obj_data *i, int dam_type)
     if(IsImmune(ch, damage_immunities[dam_type]))
 	return TRUE;
 
-    if(IS_OBJ_STAT(i,ITEM_BRITTLE)) {
+    if(IS_OBJ_STAT(i, ITEM_IMMUNE))
+	return TRUE;
+
+    if(IS_OBJ_STAT(i,ITEM_BRITTLE))
 	return(FALSE);
-    }
   
     tries = 1;
     if(IsResist(ch, damage_immunities[dam_type]))
 	tries++;
-#if 0
+
     if(IsSusc(ch, damage_immunities[dam_type]))
 	tries--;
-#endif
 
     while(tries-- > 0) {
 	num = number(1,20);
