@@ -2,9 +2,9 @@
 *  file: newspells.c , Implementation of spells.          Forbidden Lands *
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
-*  $Author: egreen $
-*  $Date: 1996/04/16 02:32:54 $
-*  $Revision: 1.13 $
+*  $Author: dwb $
+*  $Date: 1996/04/18 23:18:46 $
+*  $Revision: 1.14 $
 ************************************************************************* */
 
 #include "config.h"
@@ -94,7 +94,7 @@ void do_spell(byte level, struct char_data* ch,
     }
     
     if(IS_SET(spell->targets, TAR_VIOLENT) &&
-       StartFight(ch, victim, 1))
+       !StartFight(ch, victim, 1))
 	return;
     
     (*proc)(level, ch, type, victim, obj);
