@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/05/13 07:41:27 $
-*  $Revision: 1.132 $
+*  $Date: 1999/06/06 20:13:28 $
+*  $Revision: 1.133 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1928,7 +1928,9 @@ void do_who(char_data *ch, char *argument, int cmd)
 	    CGuild* guild = CGuild::FindGuild(player);
 	    
 	    sprintf(buf, "%-4.4s %s %s",
-		    guild ? ss_data(guild->Abbrev()) : "",
+		    IS_GOD(player) ? "IMM" : (
+			guild ? ss_data(guild->Abbrev()) : ""
+			),
 		    GET_NAME(player),
 		    ss_data(player->title));
 
