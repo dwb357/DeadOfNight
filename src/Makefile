@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/12/27 09:02:25 $
-#  $Revision: 1.74 $
+#  $Date: 1999/01/23 07:29:39 $
+#  $Revision: 1.75 $
 #
 
 #gc=true
@@ -65,7 +65,7 @@ LDFLAGS		:= $(SYM) $(PROF) $(LSYS)
 #
 # target names
 #
-LIB		= db.a
+LIB		= $(OBJDIR)/db.a
 BINS		= dmserver
 SCRS		= autorun
 PROGS		= $(BINS) $(SCRS)
@@ -280,7 +280,7 @@ DB_O =	$(addprefix $(OBJDIR)/,$(DB_C:.cc=.o) db.stubs.o)
 FILES_d = $(addprefix $(OBJDIR)/,$(FILES_c:.cc=.d) db.stubs.d)
 FILES_o = $(addprefix $(OBJDIR)/,$(FILES_c:.cc=.o))
 
-all : $(OBJDIR) $(OBJDIR)/dmserver $(OBJDIR)/$(LIB)
+all : $(OBJDIR) $(OBJDIR)/dmserver $(LIB)
 
 install: $(INST_BIN) $(LIB)
 
@@ -297,10 +297,7 @@ $(BINDIR)% : %
 $(OBJDIR)/dmserver : $(FILES_o) $(DEPS)
 	$(CXX) $(LDFLAGS) -o $@ $(FILES_o) $(LIBRARIES)
 
-$(LIB):	$(OBJDIR)/$(LIB)
-	install $(OBJDIR)/$(LIB) $(LIB)
-
-$(OBJDIR)/$(LIB) : $(DB_O)
+$(LIB) : $(DB_O)
 	rm -f $@
 	ar cq $@ $(DB_O)
 
