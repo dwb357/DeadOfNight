@@ -31,7 +31,7 @@ end
 create CGuild
 	number		6
 	name		"Natural Order"
-	master		"Lithanos"
+	master		"Essex"
 	entry		15
 end
 create CGuild
