@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:38 $
-*  $Revision: 1.106.2.1 $
+*  $Date: 1999/12/10 17:28:17 $
+*  $Revision: 1.107.2.1 $
 */
 
 #include "config.h"
@@ -4133,37 +4133,41 @@ int caster_for_hire(char_data* targ, char_data *ch,
     return TRUE;
 }
 
-int death_knell(char_data* targ, char_data *ch,
-		OccurType type, int cmd, const void *arg, SpecialProc *sp)
+
+class death_knell_object : public special_procedure<char_data>
 {
-    switch(type)
-    {
-    case occurDeath:
-	act(* (sstring_t*) sp->extra,
-	    FALSE, targ, NULL, ch, TO_WORLD | ACT_TO_ROOM | ACT_TO_CHAR);
-	break;
+protected:
+    sstring_t	mShout;
+    
+public:
+    death_knell_object(char_data* rp, const char*& options) 
+	: special_procedure(rp) {
+	while(isspace(*options))
+	    options++;
 
-    case occurDelete:
-	if(sp->extra)
-	    delete ((sstring_t*) sp->extra);
-	sp->extra = 0;
-	break;
-
-    case occurInit:
-    {
-	char* p = (char*) arg;
-	while(isspace(*p))
-	    p++;
-	if(*p)
-	    sp->extra = (long) new sstring_t(p);
+	if(*options)
+	    mShout = options;
 	else
-	    sp->extra = (long) new sstring_t(
-		"$n screams 'I have been slain by $N, the vilainous cur!'"
-		);
-	break;
-    }
+	    mShout =
+		"$n screams 'I have been slain by $N, the vilainous cur!'";
     }
 
-    return false;
+    ~death_knell_object(void) {
+    }
+
+    virtual bool Death(char_data* targ, char_data* ch,
+		       int cmd, const void* arg,
+		       SpecialProc* sp) {
+	act(mShout, FALSE, targ, NULL, ch,
+	    TO_WORLD | ACT_TO_ROOM | ACT_TO_CHAR);
+	return false;
+    }
+};
+
+
+int death_knell(char_data *targ, char_data *ch,
+		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    return special_glue(targ, ch, type, cmd, arg, sp,
+			(death_knell_object*) 0);
 }
-

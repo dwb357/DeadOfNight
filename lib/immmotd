@@ -1,8 +1,10 @@
 			 ** IMMORTAL MOTD **
-			      9 Dec 1999
+			     10 Dec 1999
 				   
 Reminder, if you're seeing this it's changed, so READ it.
 
++  crash fixed in death_knell
++  page any should work now
 +  sandman now requires a stringed instrument.
 +  help files should be in for all implemented skills and songs.
 +  swindle is now in.

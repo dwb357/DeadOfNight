@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/30 02:46:12 $
-*  $Revision: 1.71.2.2 $
+*  $Date: 1999/12/10 17:29:15 $
+*  $Revision: 1.72.2.1 $
 **************************************************************************/
 
 #include "config.h"
@@ -50,6 +50,7 @@ enum
     interestSmart = (interestCreate | interestIdle |
 		     interestCombat | interestFume),
     interestGM = (interestSmart | interestCommand),
+    interestGlue = (interestInit | interestClone | interestFree)
 };
 
 struct mob_proc_assoc
@@ -75,7 +76,7 @@ mob_proc_associations[] =
     MAKE_PROC(cleric_guildmasters, interestGM),
     MAKE_PROC(cocoon_proc, interestCommand | interestIdle),
     MAKE_PROC(coldcaster, interestCombat),
-    MAKE_PROC(death_knell, interestInit | interestDeath | interestDelete),
+    MAKE_PROC(death_knell, interestGlue | interestDeath),
     MAKE_PROC(delivery_beast, interestIdle),
     MAKE_PROC(delivery_elf, interestIdle),
     MAKE_PROC(druid_guildmasters, interestGM),
@@ -125,8 +126,7 @@ mob_proc_associations[] =
     MAKE_PROC(psi_guildmasters, interestGM),
     MAKE_PROC(punching_bag, interestDamage),
     MAKE_PROC(ranger_guildmasters, interestGM),
-    MAKE_PROC(receptionist,
-	      interestCommand | interestInit |
+    MAKE_PROC(receptionist, interestGlue | interestCommand |
 	      interestEnter | interestDropped),
     MAKE_PROC(RepairGuy, interestReceive),
     MAKE_PROC(replicant, interestIdle),

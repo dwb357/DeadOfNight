@@ -2,8 +2,8 @@
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:35 $
-*  $Revision: 1.17.2.1 $
+*  $Date: 1999/12/10 17:21:44 $
+*  $Revision: 1.18.2.1 $
  */
 
 #include <stdio.h>
@@ -140,9 +140,10 @@ static int show_a_page(char_data* ch, page_t* page, sstring_t& name, int found)
 {
     if(!page->pagee || !name || page->pagee == name)
     {
-	print_ch(ch, "%2d %-20s %s\n\r", found,
+	print_ch(ch, "%2d %-20s %s\n\r",
+		 found,
 		 page->pager.data(),
-		 page->pagee.length() ? page->pagee.data() : "any");
+		 page->pagee ? page->pagee.data() : "any");
 	print_ch(ch, "%s\n\r", page->message.data());
 	return 1;
     }
@@ -199,21 +200,24 @@ void add_page(char_data* from, const char* to, const char* message)
     descriptor_data* desc;
     char msg[MAX_STRING_LENGTH];
     page_t* page;
-    sstring_t	tok(to);
+    sstring_t	tok;
     sstring_t	sender(real_character(from)->name);
 
     if(!message)
 	message = "no message";
     
+    if(str_cmp(to, "any"))
+	tok = to;
+
     if(find_page(sender, tok))
     {
 	send_to_char("You already have a page waiting for that person.\n\r", from);
 	return;
     }
 
-    if(!str_cmp(to, "any"))
+    if(!tok)
     {
-	snprintf(msg, sizeof(msg), "Page: %s %s %s", sender.data(), tok.data(), message);
+	snprintf(msg, sizeof(msg), "Page: %s any %s", sender.data(), message);
 	WriteToImmort(msg, 0);
     }
     else
