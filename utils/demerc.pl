@@ -75,7 +75,8 @@ sub do_mobiles {
 	print OUT string("");	# Name
 	print OUT string("");	# Action
 	print OUT string("");	# View
-	print OUT string("");	# Description
+
+	print OUT justify(string(""));	# Description
 
 	my ($act, $flags, $align, $type) = split(/[ \t\n]+/, <>);
 	if($type ne "S") {
@@ -87,6 +88,8 @@ sub do_mobiles {
 	$act, $flags, number($align), $type;
 
 	my ($level, $hit, $arm, $hits, $dam) = split(/[ \t\n]+/, <>);
+	($level, $hit, $arm, $hits, $dam) =
+	    mob_std($level, $hit, $arm, $hits, $dam);
 	printf OUT "%d %d %d %s %s\n",
 	number($level), number($hit), number($arm), $hits, $dam;
 
@@ -101,8 +104,38 @@ sub do_mobiles {
 
     print OUT "\$~\n";
     close OUT;
+}
 
-    print "WARNING: Don't forget to set damage, exp, and hps on mobs\n";
+sub mob_std {
+    my ($level, $hit, $arm, $hits, $dam) = @_;
+
+    $hit = 21 - $level;
+    $arm = 21 - $level;
+
+    if($level == 1) {
+	$dam = "1d3";
+	$hits = "1d4";
+    } elsif($level == 2) {
+	$dam = "1d4";
+	$hits = "2d5";
+    } elsif($level == 3) {
+	$dam = "1d6";
+	$hits = "3d6";
+    } elsif($level == 4) {
+	$dam = "1d8";
+	$hits = "4d7";
+    } elsif($level == 5) {
+	$dam = "1d8+1";
+	$hits = "5d8";
+    } else {
+	$hits = .7322 * $level * $level + 2.5506 * $level - 11.934;
+	$hits = $level . "d8+" . int($hits - $level * 4.5);
+
+	$dam = int(($level + 9) / 10);
+	$dam = $dam . "d8+" . int($level - ($dam * 4.5));
+    }
+
+    ($level, $hit, $arm, $hits, $dam);
 }
 
 sub fix_mob_act {
@@ -275,8 +308,10 @@ sub fix_obj_type {
 sub fix_spell {
     my ($vnum, $spell) = @_;
 
-    if($spell == 26) {
-	$spell = 5;
+    if($spell == 26) {		# fireball
+	$spell = 5;		# burning hands
+    } elsif($spell == 35 ||	# remove curse
+	    $spell == 43) {	# cure poison
     } else {
 	print "WARNING: Unknown spell \#$spell vnum=$vnum\n";
     }
@@ -329,7 +364,7 @@ sub do_rooms {
 	print OUT "#$vnum\n";	# VNUM
 
 	print OUT string("");	# Name
-	print OUT string("");	# Description
+	print OUT justify(string(""));	# Description
 
 	my ($area, $flags, $type) = split(/[ \t\n]+/, <>);
 	$flags = fix_room_flags($vnum, $flags);
@@ -412,8 +447,8 @@ sub do_resets {
 
     open OUT, ">$basename.zon" || die "$basename.zon: $!\n";
 
-    open OUT, "$basename~\n";
-    open OUT, "0 60 2\n";
+    print OUT "$basename~\n";
+    print OUT "0 60 2\n";
 
     print "WARNING:  Don't forget to set name and reset info in .zon\n";
 
@@ -597,4 +632,28 @@ sub split_bits {
     }
 
     ($old, $new);
+}
+
+sub justify {
+    local ($old) = @_;
+
+    $old =~ s/~$//m;
+
+    open FMT, "|fmt > TEMP";
+    print FMT "$old";
+    close FMT;
+
+    my $new;
+    open TEMP, "TEMP";
+    while(<TEMP>) {
+	$new = $new . $_;
+    }
+
+    unlink "TEMP";
+
+    $new =~ s/\n$//s;
+    $new = "  " . $new . "~\n";
+    $new =~ s/\n\n/\n  /sg;
+
+    $new;
 }
