@@ -496,7 +496,7 @@ void FailSteal(struct char_data* ch, struct char_data* victim, int percent,
     switch(GET_POS(victim))
     {
     case POSITION_STUNNED:
-        if(percent > (ch->skills[SKILL_STEAL].learned + 40))
+	if(NewSkillSave(ch, victim, SKILL_STEAL, -percent - 40, 0))
         {
             update_pos(victim);
             if(GET_POS(victim) > POSITION_STUNNED)
@@ -506,7 +506,7 @@ void FailSteal(struct char_data* ch, struct char_data* victim, int percent,
         break;
 
     case POSITION_SLEEPING:
-        if(percent > (ch->skills[SKILL_STEAL].learned + 20))
+	if(NewSkillSave(ch, victim, SKILL_STEAL, -percent - 20, 0))
         {
             if(IS_AFFECTED(victim, SPELL_SLEEP))
                 affect_from_char(victim, SPELL_SLEEP);
@@ -529,17 +529,18 @@ void FailSteal(struct char_data* ch, struct char_data* victim, int percent,
             struct char_data* o = real_character(ch);
 
             if(GET_NAME(o) && IS_PC(victim))
-            {
                 print_ch(victim,"You recognize that mobile as %s!\n\r",
 			 GET_NAME(o));
-            }
         }
-        if (IS_SET(victim->mob_act, ACT_NICE_THIEF)) {
+        if (IS_SET(victim->mob_act, ACT_NICE_THIEF)) 
+	{
             char buf[256];
             sprintf(buf, "%s is a bloody thief.", GET_NAME(ch));
             do_shout(victim, buf, 0);
             send_to_char("Don't you ever do that again!\n\r", ch);
-        } else if(IS_NPC(victim)) {
+        }
+	else if(IS_NPC(victim)) 
+	{
             hit(victim, ch, TYPE_UNDEFINED);
         }
     }
@@ -548,27 +549,28 @@ void FailSteal(struct char_data* ch, struct char_data* victim, int percent,
 void do_steal(struct char_data *ch, char *argument, int cmd)
 {
     struct char_data *victim;
-    struct obj_data *obj;
+    struct obj_data *obj = 0;
     char obj_name[MAX_INPUT_LENGTH];
-    int percent;
+    int percent = 0;
     int gold, eq_pos = -1;
 
     if (!can_do(ch, SKILL_STEAL, FALSE))
-      return;
+	return;
 
     argument = one_argument(argument, obj_name);
 
     if (!(victim=set_target(ch, argument, SKILL_STEAL)))
-       return;
+	return;
 
     if (GET_MOVE(ch)<10) {
-      send_to_char("You are too low on movement to try and steal.\n\r", ch);
-      return;
+	send_to_char("You are too low on movement to try and steal.\n\r", ch);
+	return;
     }
 
     WAIT_STATE(ch, PULSE_VIOLENCE*2); /* they're gonna have to wait. */
  
-    if ((GET_MAX_LEVEL(ch) < 5) && (IS_PC(victim))) {
+    if ((GET_MAX_LEVEL(ch) < 5) && (IS_PC(victim))) 
+    {
         send_to_char("Due to misuse of steal, you can't steal from other players\n\r",ch);
         send_to_char("unless you are at least 5th level. \n\r", ch);
         return;
@@ -577,95 +579,93 @@ void do_steal(struct char_data *ch, char *argument, int cmd)
     if ((!victim->desc) && (!IS_NPC(victim)))
         return;
  
-    /* 101% is a complete failure */
-    percent=number(1,101) - dex_app_skill[GET_DEX(ch)].p_pocket;
- 
-    if(AWAKE(victim))
-        percent += GetTotLevel(victim);
- 
-    if (IS_IMMORTAL(victim))
-        percent = 101;          /* Failure */
- 
-    if (str_cmp(obj_name, "coins") && str_cmp(obj_name,"gold")) {
-
+    if (str_cmp(obj_name, "coins") && str_cmp(obj_name,"gold")) 
+    {
         if (!(obj = get_obj_in_list_vis(ch, obj_name, victim->carrying)))
         {
             for (eq_pos = 0; (eq_pos < MAX_WEAR); eq_pos++)
                 if (victim->equipment[eq_pos] &&
                     (isname(obj_name, OBJ_NAME(victim->equipment[eq_pos]))) &&
-                    CAN_SEE_OBJ(ch,victim->equipment[eq_pos])) {
+                    CAN_SEE_OBJ(ch,victim->equipment[eq_pos])) 
+		{
                     obj = victim->equipment[eq_pos];
                     break;
                 }
 
-            if (!obj) {
+            if (!obj) 
+	    {
                 act("$E has not got that item.",FALSE,ch,0,victim,TO_CHAR);
                 return;
-            } else if ((GET_POS(victim) > POSITION_STUNNED)) {
+            }
+	    else if ((GET_POS(victim) > POSITION_STUNNED)) 
+	    {
                 send_to_char("Steal the equipment now? Impossible!\n\r", ch);
                 return;
             }
         }
 
-        if (IS_OBJ_STAT(obj, ITEM_NODROP)) {
+        if (IS_OBJ_STAT(obj, ITEM_NODROP)) 
+	{
             send_to_char("You can't steal it, it must be CURSED!\n\r", ch);
             return;
         }
 
-        percent += GET_OBJ_WEIGHT(obj); /* Make heavy harder */
+        percent -= GET_OBJ_WEIGHT(obj); /* Make heavy harder */
+    }
 
-        if(percent > ch->skills[SKILL_STEAL].learned)
-        {
-            FailSteal(ch, victim, percent,
-                      "$n tried to steal something from you!",
-                      "$n tried to steal something from $N!");
-	    LearnFromMistake(ch, SKILL_STEAL, 0);
-        } else {                /* Steal the item */
-            if ((IS_CARRYING_N(ch) + 1 < CAN_CARRY_N(ch)) &&
-                ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) < CAN_CARRY_W(ch)))
-            {
-		if(OccurToObj(obj, ch, occurSteal, 0, NULL))
-		    return;
-                if(eq_pos > -1)
-                    obj = unequip_char(victim, eq_pos);
-                else
-                    obj_from_char(obj);
-                obj_to_char(obj, ch);
-                send_to_char("Got it!\n\r", ch);
-                if(eq_pos==WEAR_ONHAND && victim->equipment[LOADED]) {
-                  obj=unequip_char(victim, LOADED);
-                  obj_to_char(obj, ch);
-                }
-		if(NODUPLICATES)
-		{
-		    do_save(ch, "", 0);
-		    do_save(victim, "", 0);
-		}
-            } else
-                send_to_char("You cannot carry that much.\n\r", ch);
-        }
-    } else {                    /* Steal some coins */
-        if(percent > ch->skills[SKILL_STEAL].learned)
-        {
-            FailSteal(ch, victim, percent,
-                      "You discover that $n has $s hands in your wallet.",
-                      "$n tries to steal gold from $N.");
-            if(IS_PC(ch))
-            LearnFromMistake(ch, SKILL_STEAL, 0);
-        }
-        else
-        {
-            /* Steal some gold coins */
-            gold = (int) ((GET_GOLD(victim)*number(1,10))/100);
-            gold = MIN(1782, gold);
-            if (gold > 0) {
-                GET_GOLD(ch) += gold;
-                GET_GOLD(victim) -= gold;
-                print_ch(ch, "Bingo! You got %d gold coins.\n\r", gold);
-            } else {
-                send_to_char("You couldn't get any gold...\n\r", ch);
-            }
-        }
+	/* 101% is a complete failure */
+    percent += dex_app_skill[GET_DEX(ch)].p_pocket;
+ 
+    percent /= 5;
+
+    if(NewSkillSave(ch, victim, SKILL_STEAL, -percent, 0))
+    {
+	if(obj)
+	    FailSteal(ch, victim, percent,
+		      "$n tried to steal something from you!",
+		      "$n tried to steal something from $N!");
+	else
+	    FailSteal(ch, victim, percent,
+		      "You catch $n with their hands in your pocket.",
+		      "$n tried to steal from $N.");
+	LearnFromMistake(ch, SKILL_STEAL, 0);
+    }
+    else if(((IS_CARRYING_N(ch) + 1) >= CAN_CARRY_N(ch)) ||
+	    ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) >= CAN_CARRY_W(ch)))
+    {
+	send_to_char("You cannot carry that much.\n\r", ch);
+    }
+    else if(obj)
+    {
+	if(OccurToObj(obj, ch, occurSteal, 0, NULL))
+	    return;
+	if(eq_pos > -1)
+	    obj = unequip_char(victim, eq_pos);
+	else
+	    obj_from_char(obj);
+	obj_to_char(obj, ch);
+	send_to_char("Got it!\n\r", ch);
+	if(eq_pos==WEAR_ONHAND && victim->equipment[LOADED]) {
+	    obj=unequip_char(victim, LOADED);
+	    obj_to_char(obj, ch);
+	}
+	if(NODUPLICATES)
+	{
+	    do_save(ch, "", 0);
+	    do_save(victim, "", 0);
+	}
+    }
+    else
+    {
+	/* Steal some gold coins */
+	gold = (int) ((GET_GOLD(victim)*number(1,10))/100);
+	if (gold > 0) {
+	    GET_GOLD(ch) += gold;
+	    GET_GOLD(victim) -= gold;
+	    print_ch(ch, "Bingo! You got %d gold coins.\n\r", gold);
+	} else {
+	    send_to_char("You couldn't get any gold...\n\r", ch);
+	}
     }
 }
 
