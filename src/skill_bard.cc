@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 22:17:16 $
-*  $Revision: 1.22 $
+*  $Date: 1998/08/16 02:56:26 $
+*  $Revision: 1.23 $
 */
 #include "config.h"
 
@@ -1046,4 +1046,54 @@ class SPELL_CLASS(judas) : public SongInfo
     }
 };
 REGISTER_SONG(judas, 14);
+
+class SPELL_CLASS(drink) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(drink)(void)
+	: SongInfo("drink",  SONG_DRINK, 40, TAR_AREA, levels) {
+    }
+
+    virtual void cast(byte level, char_data *ch, char *arg,
+		      int type, char_data *tar_ch, obj_data *tar_obj) {
+	act("$n passes out food and wine and there's a party!",
+	    TRUE, ch, NULL, NULL, TO_ROOM);
+	send_to_char("You get everybody drunk!\n\r", ch);
+
+	SongInfo::cast(level, ch, arg, type, tar_ch, tar_obj);
+    }
+
+    virtual void spell(byte level, char_data *ch,
+		       int type, char_data *victim,
+		       obj_data *tar_obj) {
+	send_to_char(
+"You drink, you get drunk, you fall down.  No problem.\n\r", victim);
+
+	victim->conditions[FULL] = 24;
+	victim->conditions[THIRST] = 24;
+	victim->conditions[DRUNK] = 8;
+
+	// bard doesn't get as drunk
+	victim->conditions[DRUNK] /= 2;
+
+	// burp
+	if(number(1, 6) == 1)
+	    do_action(victim, "", 106);
+
+	// puke
+	if(number(1, 6) == 1)
+	{
+	    do_action(victim, "", 30);
+	    for(int i = 0 ; i < 3 ; ++i)
+		victim->conditions[i] /= 2;
+	}
+    }
+};
+REGISTER_SONG(drink, 29);
+
+
+
+
 
