@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/01 05:46:37 $
-*  $Revision: 1.42 $
+*  $Date: 1997/10/02 01:16:13 $
+*  $Revision: 1.43 $
 */
 
 #include "config.h"
@@ -405,6 +405,7 @@ public:
 	linkcheck();
 
 	struct char_data*	ch = FindChar(m_player);
+
 	if(ch)
 	    ch->timers[m_which] = 0;
     }
@@ -425,7 +426,7 @@ public:
 	linkcheck();
 
 	struct char_data*	ch;
-	bool			done = false;
+	bool			redo = false;
     
 	if((ch = FindChar(m_player)) != NULL)
 	{
@@ -433,35 +434,30 @@ public:
 	    {
 	    case HP_TIMER:
 		if(++ch->hit >= GET_MAX_HIT(ch))
-		{
 		    ch->hit = GET_MAX_HIT(ch);
-		    done = true;
-		}
+		else
+		    redo = true;
 		update_pos(ch);
 		break;
 
 	    case MANA_TIMER:
 		if(++ch->mana >= GET_MAX_MANA(ch))
-		{
 		    ch->mana = GET_MAX_MANA(ch);
-		    done = true;
-		}
+		else
+		    redo = true;
 		break;
 
 	    case MOVE_TIMER:
 		if(++ch->move >= GET_MAX_MOVE(ch))
-		{
 		    ch->move = GET_MAX_MOVE(ch);
-		    done = true;
-		}
+		else
+		    redo = true;
 		break;
 	    }
-
-	    if(done)
-		delete this;
-	    else
-		queue(next_pulse(m_rate), TRUE);
 	}
+
+	if(redo)
+	    queue(next_pulse(m_rate), TRUE);
 	else
 	    delete this;
     }
@@ -505,7 +501,7 @@ void update_one_regen(struct char_data* ch, int index,
 	}
 	else if(event->rate() != gain)
 	{			// already healing, update when
-	    int		next = gain - (pulse - event->when() - event->rate());
+	    int		next = gain - pulse + event->when() - event->rate();
 	    
 	    event->rate(gain);
 	    event->cancel();

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:58 $
-*  $Revision: 1.40 $
+*  $Date: 1997/09/30 03:56:40 $
+*  $Revision: 1.41 $
  ************************************************************************* */
 
 #include "config.h"
@@ -329,18 +329,8 @@ affected_type::affected_type(
 		GET_NAME(holder), spell_name(aff_type))
 {
     va_list	args;
-    int		count = 0;
-    raw_affect* aff;
-    byte	loc;
 
-    assert(holder);
-
-    m_holder = 0;
-    m_caster = caster ? caster->myIdent : 0;
-    m_type = aff_type;
-    m_duration = duration;
-    m_mana_cost = mana_cost;
-    m_next = 0;
+    init(holder, caster, spell_type, aff_type, duration, mana_cost);
 
     va_start(args, mana_cost);
     set_affects(args);
@@ -350,62 +340,64 @@ affected_type::affected_type(
 }
 
 affected_type::affected_type(
-    char_data* h, char_data* c, 
+    char_data* holder, char_data* caster, 
     int spell_type, word aff_type, 
     word duration, int mana_cost,
     va_list args
     ) : event_t("affect: ch(%s) skill(%s)",
-		GET_NAME(h), spell_name(aff_type))
+		GET_NAME(holder), spell_name(aff_type))
 {
-    va_list	ptr;
-    int		count = 0;
-    raw_affect* aff;
-    byte	loc;
-
-    assert(holder);
-
-    m_holder = 0;
-    m_caster = c ? c->myIdent : 0;
-    m_type = aff_type;
-    m_duration = duration;
-    m_mana_cost = mana_cost;
-    m_next = 0;
+    init(holder, caster, spell_type, aff_type, duration, mana_cost);
 
     set_affects(args);
 
-    apply(h);
+    apply(holder);
 }
 
 affected_type::affected_type(
-    char_data* h, char_data* c, 
+    char_data* holder, char_data* caster, 
     int spell_type, word aff_type, 
     word duration, int mana_cost,
     int count, raw_affect* affs
     ) : event_t("affect: ch(%s) skill(%s)",
-		GET_NAME(h), spell_name(aff_type))
+		GET_NAME(holder), spell_name(aff_type))
 {
-    va_list	ptr;
-    int		count = 0;
-    raw_affect* aff;
-    byte	loc;
-
-    assert(holder);
-
-    m_holder = 0;
-    m_caster = c ? c->myIdent : 0;
-    m_type = aff_type;
-    m_duration = duration;
-    m_mana_cost = mana_cost;
-    m_next = 0;
+    init(holder, caster, spell_type, aff_type, duration, mana_cost);
 
     set_affects(count, affs);
 
-    apply(h);
+    apply(holder);
 }
 
 affected_type::~affected_type(void)
 {
     remove();
+}
+
+void affected_type::init(
+    char_data* holder, char_data* caster, 
+    int spell_type, word aff_type, 
+    word duration, int mana_cost
+)
+{
+    assert(holder);
+
+    m_holder = 0;
+    m_caster = caster ? caster->myIdent : 0;
+    m_type = aff_type;
+    m_next = 0;
+
+    if(spell_type == SPELL_TYPE_SPELL ||
+       spell_type == SPELL_TYPE_SONG)
+    {
+	m_duration = 0;
+	m_mana_cost = mana_cost;
+    }
+    else
+    {
+	m_duration = duration;
+	m_mana_cost = 0;
+    }
 }
 
 void affected_type::set_affects(va_list args)

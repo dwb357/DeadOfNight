@@ -3,8 +3,8 @@
 *  Usage: Various routines for moving about objects/players               *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/31 04:44:06 $
-*  $Revision: 1.8 $
+*  $Date: 1997/09/30 01:33:58 $
+*  $Revision: 1.10 $
 ************************************************************************* */
 
 #include "events.h"
@@ -42,9 +42,6 @@ public:
 		  int spell_type, word aff_type, 
 		  word duration, int mana_cost,
 		  int count, raw_affect* affs);
-
-    void set_affects(va_list affects);
-    void set_affects(int count, raw_affect* affects);
 
     ~affected_type(void);
 
@@ -86,6 +83,13 @@ public:
     char_data* holder() const	{ return m_holder; }
     CHARACTER caster_id() const	{ return m_caster; }
     CHARACTER holder_id() const	{ return m_holder->myIdent; }
+
+private:
+    void init(char_data* holder, char_data* caster,
+		  int spell_type, word aff_type, 
+		  word duration, int mana_cost);
+    void set_affects(va_list affects);
+    void set_affects(int count, raw_affect* affects);
 
 protected:
     affected_type* m_next;	// should use a list<affected_type*>...
