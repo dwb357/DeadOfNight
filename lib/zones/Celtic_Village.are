@@ -1282,9 +1282,9 @@ a celtic cross earring~
 A small celtic cross was left behind careslessly.
 ~
 ~
-11 8 262145 0
+11 33554440 262145 268435478
 0 0 0 0
-1 59803 8000
+1 120932 13093
 A
 29 16
 L
@@ -1295,9 +1295,9 @@ a fine sword~
 A sword with celtic knotwork engraved in the blade is here.
 ~
 use~
-5 33554437 8193 267
+5 33554501 8193 268435723
 0 8 6 3
-20 50984 14039
+20 90000 30000
 A
 40 6
 L
@@ -1308,13 +1308,13 @@ some silver armor~
 Some silver armor with celtic knotwork engraved on it is here.
 ~
 use~
-9 5 9 265
+9 33554437 9 265
 3 5 0 0
-3 59093 10982
+8 120000 30942
 A
 17 -50
 A
-26 5
+26 6
 L
 60
 #10016
@@ -1325,11 +1325,42 @@ A large staff topped with a celtic cross is on the ground.
 use~
 1 37 16385 268436476
 0 0 0 0
-3 60932 1092
+3 60932 20985
 A
 12 60
 L
 60
+#10017
+old potato~
+an old potato~
+A potato lies have buried in dirt.
+~
+use~
+19 0 1 0
+1 0 0 1
+1 0 0
+L
+1
+#10018
+old bag~
+an old bag~
+An old ratty bag lies in a crumple.
+~
+use~
+15 16 1 0
+20 0 0 0
+1 0 0
+#10019
+celtic light ball~
+a bright ball of light~
+A ball of light hovers here.
+~
+use~
+1 33554433 1064961 67108864
+0 0 -1 0
+0 40983 3092
+L
+30
 #ZONE
 #370
 Celtic Village~
@@ -1357,10 +1388,14 @@ M 0 10021 1 10010		Cleaner
 M 0 10009 1 10018		Bouncer
 M 0 10020 1 10011		Beggar
 M 0 10019 1 10012		Lad
-E 1 10012 1 9
+E 1 10012 20 9			work gloves
 M 0 10017 1 10013 		LASS
-E 1 10013 9 19
+E 1 10013 20 19			earring
 M 0 10016 1 10014		boy
+X 0 10017 10028 		Remove the apple
+O 0 10017 99 10028 		apple
+X 0 10018 10029			Remove the bag
+O 0 10018 99 10029		bag
 M 0 10004 1 10018		BARMAID
 M 0 10015 3 10015		Maiden
 M 0 10002 2 10048		Bar Patron
@@ -1368,11 +1403,12 @@ M 0 10003 2 10048		Bar Patron
 M 0 10004 1 10048		Barmaid
 M 0 10014 1 10013		High Council
 M 0 10007 1 10039		Guard
-E 1 10014 5 16			Sword
-E 2 10015 5 5 			Armor
+E 1 10014 20 16			Sword
+E 2 10015 20 5 			Armor
 M 0 10005 2 10011		Merchant
 M 0 10006 1 10010		Mage
-E 0 10016 10 0
+E 1 10016 10 17			magic staff
+E 2 10019 20 22			hover light
 M 0 10000 5 10039		Duck
 M 0 10001 5 10040 		Pidgeon
 M 0 10017 1 10040		Lass
