@@ -137,7 +137,7 @@ A shiny golden key lies here.
 ~
 18 0 1 0
 10 0 0 0
-1 150 -1
+1 0 -1
 L
 1
 #2176
@@ -148,7 +148,7 @@ A large ruby lies on the ground collecting dust.
 ~
 8 192 1 0
 20 0 0 0
-1 4000 -1
+1 4000 6000
 L
 1
 #2177
@@ -437,7 +437,7 @@ S
 2183 -1 400 100 450 150
 ~
 #ZONE
-#865
+#2171
 Desert Caverns~
 2183 30 2
 M 0     2172     1     2174    Brass Dragon

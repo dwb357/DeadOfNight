@@ -658,7 +658,7 @@ A small piece of cornbread is sitting here.
 ~
 19 65552 1 0
 8 0 0 0
-1 30 0
+1 30 1
 E
 cornbread~
   This yellow bread looks like it would just melt in your mouth.
@@ -693,7 +693,7 @@ A suit of blue armor is resting here.
 ~
 9 68 9 65
 20 20 0 0
-15 9000 0
+15 9000 9000
 L
 60
 #11779
@@ -704,7 +704,7 @@ Some blue leather armor has been left here.
 ~
 9 65552 9 0
 20 20 0 0
-10 5000 0
+10 5000 5000
 L
 40
 #11780
@@ -715,7 +715,7 @@ A quarterstaff made of dark wood is resting here.
 ~
 5 81 24577 0
 0 3 8 7
-6 9500 0
+6 9500 9500
 A
 18 3
 L
@@ -728,7 +728,7 @@ A great staff made of dark oak is lying here.
 ~
 5 81 8193 1073741824
 0 6 6 7
-10 30000 0
+10 30000 3000
 A
 18 3
 A
@@ -747,7 +747,7 @@ A key made of glass rests here.
 ~
 18 65544 1 0
 0 0 0 0
-0 1 -1
+0 0 -1
 E
 glass key~
   Looking at this key, you can see items through it, although they are a
@@ -763,7 +763,7 @@ A key engraved with a dog's image is lying here.
 ~
 18 8 1 0
 0 0 0 0
-0 1 -1
+0 0 -1
 L
 1
 #11784
@@ -774,7 +774,7 @@ A key made out of bone is resting here.
 ~
 18 16 1 0
 0 0 0 0
-1 1 -1
+1 0 -1
 L
 30
 #11785
@@ -785,7 +785,7 @@ A small container made of tin is resting here.
 ~
 14 75 16385 0
 21 57 35 10
-3 500 -1
+3 0 -1
 L
 1
 #11786
@@ -796,7 +796,7 @@ A black fragment of wurm armor is lying here.
 ~
 8 4 16385 0
 0 0 0 0
-15 10000 0
+15 10000 10000
 E
 fragment~
   This fragment of the armor of a wurm is two hand widths large, and
@@ -829,7 +829,7 @@ A slightly mushy yellow banana is here.
 ~
 19 65552 16385 0
 5 0 0 0
-1 5 0
+1 5 5
 E
 banana~
   The banana is definitely ripe enough to eat.
@@ -844,7 +844,7 @@ A big juicy orange is here, tempting you.
 ~
 19 65552 16385 0
 5 0 0 0
-1 5 0
+1 5 5
 L
 1
 #11790
@@ -855,7 +855,7 @@ A small jade pendant in the shape of a groundhog is here.
 ~
 14 9 5 0
 6 38 50 10
-1 1000 0
+1 1000 1000
 L
 10
 #11791
@@ -882,7 +882,7 @@ Some black leather armor has been left here.
 ~
 9 65552 9 0
 20 20 0 0
-10 5000 0
+10 5000 5000
 L
 50
 #11793
@@ -893,7 +893,7 @@ A black cape is pooled here like an opening into the night.
 ~
 9 80 13 0
 20 20 0 0
-6 6500 0
+6 6500 6500
 A
 29 8
 L
@@ -940,7 +940,7 @@ A shining cape is resting here.
 ~
 9 19 13 0
 20 20 0 0
-9 12000 0
+9 12000 12000
 A
 51 1
 L
@@ -1027,7 +1027,7 @@ A dwikaa fruit is sitting here, begging to be eaten.
 ~
 19 65552 1 0
 10 0 0 0
-5 50 0
+5 50 5
 E
 dwikaa fruit~
   This large, juicy fruit has a fairly tough outer shell.  Once you break
@@ -1043,7 +1043,7 @@ A brightly colored bauble is here, shining faintly.
 ~
 13 4 1 0
 0 0 0 0
-5 500 0
+5 0 0
 L
 1
 #11804
@@ -1054,7 +1054,7 @@ A copy of the dreaded Necronomicon is here.
 ~
 2 65552 1 0
 30 63 0 0
-7 50000 0
+7 50000 50000
 E
 necronomicon~
   The Necronomicon is bound in human flesh, and inked in blood.  While
@@ -1081,7 +1081,7 @@ A bronze potion is sitting here.
 ~
 10 65552 1 0
 30 4 17 59
-4 1000 0
+4 1000 1000
 L
 22
 #11807
@@ -1092,7 +1092,7 @@ A cabinet of dark wood is resting against the wall.
 ~
 15 16 0 0
 7 15 11784 0
-10000 1 -1
+10000 0 -1
 E
 cabinet~
   This cabinet of rich dark wood has a door which is closed.  You can see
@@ -1108,7 +1108,7 @@ A bone colored potion is resting here.
 ~
 10 65552 1 0
 40 44 94 0
-3 10000 0
+3 10000 10000
 E
 bone~
   A bone colored potion.  Bleached white.
@@ -1123,7 +1123,7 @@ A dusty scroll is lying here.
 ~
 2 65552 0 0
 30 137 0 0
-2 15000 0
+2 15000 15000
 L
 40
 #11810
@@ -1134,7 +1134,7 @@ A sweetwater potion is resting here.
 ~
 10 65553 1 0
 45 15 0 0
-5 12500 0
+5 12500 12500
 E
 sweet sweetwater~
   The sweetwater potion is filled with a clear, slightly syrupy liquid.

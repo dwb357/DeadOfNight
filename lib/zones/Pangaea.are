@@ -990,7 +990,7 @@ A clear potion lies here.
 ~
 10 0 16385 0
 12 29 0 0
-1 2000 0
+1 2000 2000
 L
 1
 #3701
@@ -1001,7 +1001,7 @@ A potion is here, looking like it used to be yellow.
 ~
 10 0 16385 0
 12 19 0 0
-1 600 0
+1 600 600
 L
 1
 #3702
@@ -1023,7 +1023,7 @@ A small loaf of bread looks delicious on the ground.
 ~
 19 0 1 0
 12 0 0 0
-1 10 0
+1 10 1
 L
 1
 #3704
@@ -1034,7 +1034,7 @@ It's big, it's red, it's delicious and it's an apple.
 ~
 19 0 1 0
 6 0 0 0
-1 5 0
+1 5 1
 L
 1
 #3705
@@ -1045,7 +1045,7 @@ A small sword is here on the ground.
 ~
 5 4 24577 99
 0 1 6 5
-10 100 0
+10 100 10
 L
 1
 #3706
@@ -1056,7 +1056,7 @@ A dagger is here on the ground.
 ~
 5 4 24577 34
 0 1 4 11
-5 80 0
+5 80 1
 L
 1
 #3707
@@ -1067,7 +1067,7 @@ A mace is here on the ground.
 ~
 5 4 8193 65
 0 1 6 4
-8 100 0
+8 100 1
 L
 1
 #3708
@@ -1078,7 +1078,7 @@ Bright shiny bronze leggings lie here.
 ~
 9 4 33 585
 6 6 0 0
-5 100 0
+5 100 1
 L
 1
 #3709
@@ -1089,7 +1089,7 @@ Bright shiny bronze arms lie here.
 ~
 9 4 257 585
 6 6 0 0
-5 100 0
+5 100 10
 L
 1
 #3710
@@ -1100,7 +1100,7 @@ A bright shiny bronze helm lies here.
 ~
 9 4 17 585
 6 6 0 0
-5 100 0
+5 100 10
 L
 1
 #3711
@@ -1111,7 +1111,7 @@ Bright shiny bronze plate lies here.
 ~
 9 4 9 585
 8 8 0 0
-25 500 0
+25 500 10
 L
 1
 #3712
@@ -1122,7 +1122,7 @@ A scroll of recall is here on the ground.
 ~
 2 65616 1 0
 50 42 0 0
-1 3200 0
+1 3200 10
 L
 1
 #3713
@@ -1133,7 +1133,7 @@ A scroll of identify is here on the ground.
 ~
 2 65616 1 0
 50 53 0 0
-1 2000 0
+1 2000 10
 L
 1
 #3714
@@ -1144,7 +1144,7 @@ A blank scroll is here on the ground.
 ~
 16 65552 1 0
 0 0 0 0
-1 100 0
+1 100 10
 L
 1
 #3715
@@ -1155,7 +1155,7 @@ A pen is here.
 ~
 21 65552 1 0
 0 0 0 0
-1 100 0
+1 100 10
 L
 1
 #3716
@@ -1166,7 +1166,7 @@ Soft, supple leather leggings lie here.
 ~
 9 16 33 65
 3 3 0 0
-3 80 0
+3 80 10
 L
 1
 #3717
@@ -1177,7 +1177,7 @@ Soft, supple leather sleeves lie here.
 ~
 9 16 257 65
 3 3 0 0
-3 80 0
+3 80 10
 L
 1
 #3718
@@ -1188,7 +1188,7 @@ A soft, supple leather jerkin lies here.
 ~
 9 16 9 65
 5 5 0 0
-18 200 0
+18 200 10
 L
 1
 #3719
@@ -1199,7 +1199,7 @@ A soft leather cap lies here.
 ~
 9 16 17 65
 3 3 0 0
-3 80 0
+3 80 10
 L
 1
 #3720
@@ -1210,7 +1210,7 @@ A mug of ale sits all alone.
 ~
 17 0 1 0
 4 4 3 0
-5 5 0
+5 5 10
 L
 1
 #3721
@@ -1221,7 +1221,7 @@ A mug of beer is here, looking for Spuds.
 ~
 17 0 1 0
 2 2 1 0
-3 2 0
+3 2 1
 L
 1
 #3722
@@ -1232,7 +1232,7 @@ A mug of noxious boiling brew is here.
 ~
 17 0 1 0
 24 24 7 1
-25 10 0
+25 10 1
 L
 1
 #3723
@@ -1243,7 +1243,7 @@ A large oaken barrel sits on the floor.
 ~
 17 0 1 0
 48 48 2 0
-49 300 0
+49 300 1
 L
 1
 #3724
@@ -1267,7 +1267,7 @@ A shot of whiskey has been left here.
 ~
 17 0 1 0
 4 4 5 0
-5 10 0
+5 10 1
 L
 1
 #3726
@@ -1278,7 +1278,7 @@ An 18' pike is leaning against the wall.
 ~
 5 536870916 8193 619
 0 3 8 11
-20 2000 0
+20 2000 1000
 L
 1
 #3727
@@ -1330,7 +1330,7 @@ S9--Bank        G9--Shifter (in ivory tower)    B City Hall
 ~
 16 0 1 0
 0 0 0 0
-1 0 0
+1 0 1
 L
 1
 #3728
@@ -1363,7 +1363,7 @@ A silver key worn with age lies on the ground.
 ~
 18 4 16385 0
 0 0 0 0
-1 0 0
+1 0 -1
 L
 1
 #3731
@@ -1374,7 +1374,7 @@ A small, cheap looking wooden harp lies here.
 ~
 25 16 16385 0
 1 2 2 0
-5 3000 0
+5 3000 1500
 L
 1
 #3732
@@ -1385,7 +1385,7 @@ A small, cheap looking wooden flute lies here.
 ~
 25 16 16385 0
 2 2 2 0
-3 3000 0
+3 3000 1500
 L
 1
 #3733
@@ -1396,7 +1396,7 @@ A small, cheap looking drum lies here.
 ~
 25 16 16385 0
 4 2 2 0
-5 3000 0
+5 3000 1500
 L
 1
 #3734

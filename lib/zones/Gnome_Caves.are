@@ -228,7 +228,7 @@ A gray granite key lies here on the ground.
 ~
 18 0 16385 0
 1 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #4551
@@ -239,7 +239,7 @@ A beautiful gemstone key lies here sparkling on the ground.
 ~
 18 0 16385 0
 1 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #4552
@@ -2648,7 +2648,7 @@ S
 4644 0 100 3400 150 3450
 ~
 #ZONE
-#2780
+#4550
 Gnome Caves~
 4649 30 2
 D 0     4551     0     1

@@ -1309,7 +1309,7 @@ An intricately carved key has been left here.
 ~
 18 65 16385 0
 0 0 0 0
-1 10000 -1
+1 0 -1
 A
 24 -1
 L
@@ -1777,7 +1777,7 @@ An old key is here.
 ~
 18 0 16385 0
 0 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #4987
@@ -5365,7 +5365,7 @@ S
 0
 0
 #ZONE
-#550
+#4950
 Tower of Sorcery~
 5149 30 2
 M 0     4952     8     4954    Shadow Guardian

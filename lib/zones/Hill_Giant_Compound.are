@@ -671,7 +671,7 @@ Your eyes fall upon a large mound of coins.
 ~
 20 0 1 0
 30000 0 0 0
-1 30000 0
+1 0 0
 L
 1
 #3913
@@ -821,7 +821,7 @@ A
 A
 25 -2
 L
-78
+55
 #3925
 dwarven hammer~
 a dwarven hammer~
@@ -3562,7 +3562,7 @@ S
 4047 1 1950 400 2000 450
 ~
 #ZONE
-#82
+#3900
 Hill Giant Compound~
 4049 25 2
 D 0     3940     1     2

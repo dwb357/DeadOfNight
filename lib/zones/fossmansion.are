@@ -888,9 +888,9 @@ a message scroll~
 A small scroll lies here, forgotten.
 ~
 ~
-2 16 1 0
+13 16 1 0
 0 0 0 0
-0 100 100
+0 0 0
 E
 scroll message~
   There is a message on the scroll.  It says,
@@ -977,7 +977,7 @@ A small treasure is tucked away, nearly out of sight.
 ~
 20 36 1 0
 50000 0 0 0
-10 50000 -1
+10 0 0
 #ROOMS
 #10845
 Mansion Entrance~

@@ -482,7 +482,7 @@ A battle axe rests here.
 ~
 5 0 8193 619
 0 1 10 5
-10 500 1
+10 500 500
 A
 57 2
 A
@@ -1962,13 +1962,13 @@ S
 4350 -1 1000 1500 1050 1550
 ~
 #ZONE
-#750
+#4250
 Moria levels 1-4~
 4350 30 2
 M 0     4250     1     4273    The large snake
 G 1     4256     0          Carry a goblin corpse
-G 2     4253     100          white potion
-P 2     4257     5     4256    Which contains 500 coins.
+P 1     4257     5     4256    Which contains 500 coins.
+G 3     4253     100          white potion
 M 0     4251     10     4268    a green snake
 M 0     4251     10     4268    a green snake
 M 0     4251     10     4258    a green snake

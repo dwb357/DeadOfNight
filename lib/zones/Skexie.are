@@ -798,7 +798,7 @@ An ankh shaped key lies in the dust.
 ~
 18 0 16385 0
 2 0 0 0
-7 3000 -1
+7 0 -1
 E
 ankh~
   This key has an unusual ankh shape.  You know it is for use in the
@@ -920,7 +920,7 @@ The key to the skexie palace is stuck in the mud.
 ~
 18 0 16385 0
 1 0 0 0
-5 3000 -1
+5 0 -1
 L
 1
 #ROOMS
@@ -2998,7 +2998,7 @@ S
 2735 1 2300 200 2350 250
 ~
 #ZONE
-#2100
+#2650
 Skexie~
 2735 60 2
 D 0     2656     5     1    ; The Darkened Forest

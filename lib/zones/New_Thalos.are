@@ -657,7 +657,7 @@ A large key bearing the crest of New Thalos lies here.
 ~
 18 0 13685 0
 1 0 0 0
-5 100 -1
+5 0 -1
 L
 1
 #1552
@@ -668,7 +668,7 @@ The large central fountain dominating the central square rests here.
 ~
 17 0 0 0
 99 99 0 2
-1000 1000 -1
+1000 0 -1
 P
 Fountain
 L
@@ -2881,7 +2881,7 @@ S
 0
 0
 #ZONE
-#700
+#1599
 New Thalos~
 1693 55 2
 M 0     1551     1     1601    ; the receptionist

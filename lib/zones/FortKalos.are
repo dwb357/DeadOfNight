@@ -137,7 +137,7 @@ feet from the stones and swamps which abound in this region.
 L
 1
 #7154
-backpack leather~
+backpack leather pack~
 a leather backpack~
 A leather backpack has been dropped here.
 ~
@@ -206,7 +206,7 @@ A scroll of recall is here on the ground.
 ~
 2 65616 1 0
 50 42 0 0
-1 3200 0
+1 3200 3200
 L
 1
 #ROOMS
@@ -456,7 +456,7 @@ S
 0
 0
 #ZONE
-#79
+#7150
 Fort Kalos~
 7199 31 2
 M 0     7150     1     7151    # Dundred Kalos in his store

@@ -163,7 +163,7 @@ A cup of herb tea rests on the ground.  It smells wonderful!
 ~
 10 16 1 1073741824
 30 85 15 35
-1 100 100
+1 0 0
 E
 cup herb tea sassafras~
   This is a small cup made of some type of dark, heavy wood.  The wood is
@@ -959,7 +959,7 @@ S
 Sassafras Trees~
   The fresh lemony scent of sassafras fills the air.  The leaves of this
 tree would probably make a very tasty, healthy herb tea!  Maybe someone
-has already made some--it might be worth looking around for some.
+has already made some - it might be worth looking around for some.
 ~
 0 0 2
 D2

@@ -171,7 +171,7 @@ Your eyes fall upon a large mound of coins.
 ~
 20 0 1 0
 30000 0 0 0
-1 30000 0
+1 0 0
 L
 1
 #5601
@@ -306,7 +306,7 @@ A small, beetle-like pendant lies here.
 ~
 9 129 5 0
 1 0 0 0
-1 1 10000
+1 10000 10000
 A
 40 -10
 A
@@ -1211,7 +1211,7 @@ S
 5650 -3 2100 1800 2150 1850
 ~
 #ZONE
-#2750
+#5600
 Fire Giant Castle~
 5699 38 2
 D 0     5600     4     0    ; Charred Stairwell

@@ -289,7 +289,7 @@ parrot in a cage~
 Here is a parrot in a cage.
 ~
 use~
-8 20 0 0
+8 20 16385 0
 0 0 0 0
 1 5000 1000
 E
@@ -1573,11 +1573,6 @@ G 1     9957     500
 G 2     9959     500
 G 3     9960     500
 G 4     9958     500
-G 5     9956     500
-P 1     9957     500     9956    loading candies
-P 2     9958     500     9956    loading candies
-P 3     9959     500     9956    loading candies
-P 4     9960     500     9956    loading candies
 M 0     9958     10     9981    gang member
 E 1     9961     100     5    equipping with gang jacket
 M 0     9958     10     9981    gang member

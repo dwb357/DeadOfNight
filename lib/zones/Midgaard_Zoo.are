@@ -560,7 +560,7 @@ A large yellow key lies here
 ~
 18 0 1 0
 10000 0 0 0
-1 10 -1
+1 0 -1
 L
 1
 #ROOMS
@@ -1047,7 +1047,7 @@ S
 1282 1 500 100 550 150
 ~
 #ZONE
-#620
+#1253
 Pangaea Zoo~
 1282 30 2
 M 0     1253     15     1253    rabbit in petting zoo

@@ -178,7 +178,7 @@ A red apple looks delicious.
 ~
 19 0 1 0
 5 0 0 0
-1 1 0
+1 1 1
 L
 1
 #7452
@@ -189,7 +189,7 @@ An old well draws your attention.
 ~
 15 0 0 0
 100 0 -1 0
-10000 1 -1
+10000 0 0
 L
 1
 #7453
@@ -200,7 +200,7 @@ A rusty machete lies on the ground.
 ~
 5 0 24577 65
 0 2 4 3
-2 1 0
+2 1 1
 #7454
 swingblade wicked~
 the swingblade~
@@ -209,7 +209,7 @@ A wicked looking swingblade lies on the ground.
 ~
 5 0 8193 65
 0 1 8 3
-5 1 0
+5 1 1
 L
 1
 #7455
@@ -220,7 +220,7 @@ This wooden bench is under a shade branch.
 ~
 13 0 0 0
 0 0 0 0
-10000 1 -1
+10000 0 0
 L
 1
 #7456
@@ -231,7 +231,7 @@ A slopping full water bucket sits here.
 ~
 17 0 1 0
 9 9 0 0
-10 1 0
+10 1 1
 L
 1
 #7457
@@ -242,7 +242,7 @@ A wooden apple basket sits here.
 ~
 15 0 1 0
 9 0 0 0
-10 1 0
+10 1 1
 L
 1
 #7458
@@ -253,7 +253,7 @@ An intricately carved bone pipe catches your attention.
 ~
 25 1 16385 0
 2 2 2 0
-1 1 0
+1 1 1
 L
 1
 #7459
@@ -264,7 +264,7 @@ A pair of leather sandals are thrown on the ground.
 ~
 9 0 65 0
 10 10 0 0
-1 1 0
+1 1 1
 L
 1
 #7460
@@ -275,7 +275,7 @@ A large stained straw hat is on the ground.
 ~
 9 0 17 0
 10 10 0 0
-2 1 0
+2 1 1
 L
 1
 #7461
@@ -286,7 +286,7 @@ A rope belt is thrown carelessly on the ground.
 ~
 9 0 2049 0
 10 10 0 0
-1 1 0
+1 1 1
 L
 1
 #7462
@@ -297,7 +297,7 @@ A white, hand-woven shirt lays here.
 ~
 9 0 9 0
 10 10 0 0
-2 1 0
+2 1 1
 L
 1
 #7463
@@ -710,7 +710,7 @@ S
 7469 1 100 500 150 550
 ~
 #ZONE
-#745
+#7450
 0rchard~
 7499 10 2
 *

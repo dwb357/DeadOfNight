@@ -216,7 +216,7 @@ A roughly hewn stone key lies in the dust here.
 ~
 18 0 1 0
 0 0 0 0
-1 1000 -1
+1 0 -1
 L
 1
 #2295
@@ -227,7 +227,7 @@ A glowing key emits a strange light.
 ~
 18 3 1 0
 0 0 0 0
-1 1000 -1
+1 0 -1
 L
 1
 #2296
@@ -238,7 +238,7 @@ A diamond studded key has been left here.
 ~
 18 0 1 0
 0 0 0 0
-1 1000 -1
+1 0 -1
 L
 1
 #2297
@@ -249,7 +249,7 @@ A gold key inlaid with emeralds has been left here.
 ~
 18 0 1 0
 0 0 0 0
-1 1000 -1
+1 0 -1
 L
 1
 #2298
@@ -260,7 +260,7 @@ Your eyes fall upon a large mound of coins.
 ~
 20 0 1 0
 30000 0 0 0
-1 30000 0
+1 0 0
 L
 1
 #2299
@@ -377,7 +377,7 @@ A key isn't here.
 use~
 18 0 0 0
 0 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #ROOMS
@@ -1259,7 +1259,7 @@ S
 2344 2 600 1000 650 1050
 ~
 #ZONE
-#1000
+#2294
 The Pyramid~
 2349 52 2
 M 0     2294     5     2311    IRON GOLEM

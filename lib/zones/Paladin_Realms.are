@@ -198,7 +198,7 @@ A crystal key lies here in the dirt.
 ~
 18 256 16385 0
 25056 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #3151
@@ -220,7 +220,7 @@ An emerald key lies here in the dirt.
 ~
 18 0 16385 0
 2 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #3153
@@ -231,7 +231,7 @@ A diamond key lies here in the dirt.
 ~
 18 0 16385 0
 2 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #3154
@@ -738,7 +738,7 @@ S
 3176 1 706 383 756 433
 ~
 #ZONE
-#2700
+#3150
 Paladin Realms~
 3199 53 2
 M 0     3154     20     3150    ; the Paladin Guardsman

@@ -133,7 +133,7 @@ You unlock the door.
 ~
 18 0 0 0
 0 0 0 0
-0 0 0
+0 0 -1
 #9251
 newbie potpie food chicken~
 a chicken potpie~
@@ -637,7 +637,7 @@ Thank you, come again!~
 0
 0
 #ZONE
-#1
+#9250
 newbie~
 9299 6 2
 M 0     9250     1     9260

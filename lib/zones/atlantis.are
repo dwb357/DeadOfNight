@@ -447,7 +447,7 @@ The silver scales of a fish rest here, glowing with a soft luster.
 ~
 16 65552 1 0
 0 0 0 0
-1 200 0
+1 200 100
 L
 1
 #9069
@@ -458,7 +458,7 @@ The golden scales of a fish rest here, glowing with a soft luster.
 ~
 2 65552 1 0
 50 42 0 0
-1 4000 0
+1 4000 2000
 L
 1
 #9070
@@ -491,7 +491,7 @@ A long piece of orange coral with a black tip rests here.
 ~
 21 65552 1 0
 0 0 0 0
-1 250 0
+1 250 100
 L
 1
 #9073
@@ -502,7 +502,7 @@ A thin circular wafer with a shiny green tint lies here.
 ~
 19 65552 1 0
 1 0 0 0
-1 100 0
+1 100 10
 E
 kelp wafer~
   The wafer is a tiny mosaic of green and brown bits of plant matter. 
@@ -518,7 +518,7 @@ A spherical yellow fruit rests near your feet.
 ~
 19 16 1 0
 2 0 0 0
-3 2500 0
+3 2500 2000
 E
 tulime fruit~
   This fruit is rather plump, almost to the point of looking swollen.
@@ -549,7 +549,7 @@ A bottle of tulime wine rests here.
 ~
 17 16 1 0
 2 2 2 0
-3 8000 0
+3 8000 8000
 E
 bottle tulime wine~
   Creation of the Atlantean Vineyards, vintage 257.
@@ -564,7 +564,7 @@ A bottle of cherry flavored saltwater lies here.
 ~
 17 0 1 0
 2 1 14 0
-3 900 0
+3 900 500
 L
 30
 #9078
@@ -575,7 +575,7 @@ An invitation sits here, inviting you to pick it up.
 ~
 16 65552 1 0
 0 0 0 0
-1 700 0
+1 700 500
 L
 1
 #9079
@@ -689,7 +689,7 @@ A ribbon of deep blue with silver embroidering is crumpled up near your feet.
 ~
 11 0 17 4194304
 0 0 0 0
-1 4000 0
+1 4000 3000
 E
 indigo hair ribbon~
   The deep blue color of this ribbon seems to drink in the light.  In

@@ -596,7 +596,7 @@ your eyes fall upon a large mound of coins
 ~
 20 0 1 0
 30000 0 0 0
-1 30000 0
+1 0 0
 L
 1
 #6755
@@ -607,7 +607,7 @@ A large, chunky looking key lies here.
 ~
 18 0 16385 0
 2 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #6756
@@ -618,7 +618,7 @@ A key with Chinese inscriptions on it lies here.
 ~
 18 0 16385 0
 6224 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #6757
@@ -629,7 +629,7 @@ A complicated looking key is buried here in the dust.
 ~
 18 0 16385 0
 6225 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #6758
@@ -788,13 +788,13 @@ L
 8
 #6770
 palace key~
-the Palace key~
+the palace key~
 The key to the Souk palace lies here.
 ~
 ~
 18 0 16385 0
 6239 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #6771
@@ -2969,7 +2969,7 @@ S
 0
 0
 #ZONE
-#1150
+#6750
 Souk~
 6899 45 2
 M 0     6757     1     6802    ; A warehouse guard

@@ -187,7 +187,7 @@ A small key vibrates about the floor.
 ~
 18 2 1 0
 0 0 0 0
-1 0 0
+1 0 -1
 L
 1
 #8004
@@ -1093,7 +1093,7 @@ S
 8049 2 900 400 950 450
 ~
 #ZONE
-#85
+#8000
 Castle Soirse~
 8049 33 2
 *

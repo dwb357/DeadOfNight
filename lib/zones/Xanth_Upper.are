@@ -427,7 +427,7 @@ A strange twisted key blends in with the ground, barely noticeable.
 ~
 18 0 16385 0
 3160 0 0 0
-1 22220 -1
+1 0 -1
 L
 25
 #6418
@@ -438,7 +438,7 @@ A dark black key lies shimmering in the dirt.
 ~
 18 0 16385 0
 3160 0 0 0
-1 77770 -1
+1 0 -1
 L
 1
 #6419
@@ -1876,7 +1876,7 @@ S
 6497 3 300 900 350 950
 ~
 #ZONE
-#1450
+#6432
 Xanth Upper~
 6497 59 2
 M 0     6409     1     6435    ; the DreamMaster

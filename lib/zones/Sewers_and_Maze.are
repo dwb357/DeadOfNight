@@ -483,7 +483,7 @@ A black key has been left on the floor.
 ~
 18 0 1 0
 0 0 0 0
-2 10 -1
+2 0 -1
 L
 1
 #2765
@@ -494,7 +494,7 @@ A strange white skull lies on the floor looking at you.
 ~
 9 192 17 0
 1 1 0 0
-30 0 2500
+30 2000 2500
 A
 2 -4
 L
@@ -4625,8 +4625,8 @@ S
 2976 -1 1700 300 1750 350
 ~
 #ZONE
-#1300
-Pangaea Sewers & Maze~
+#2800
+Sewers & Maze~
 2999 35 2
 M 0     2757     9     2833    The mean bat
 M 0     2757     9     2821    The mean bat

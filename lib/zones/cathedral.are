@@ -183,7 +183,7 @@ A jet black key lies here.
 use~
 18 4 1 0
 0 0 0 0
-1 10 -1
+1 0 -1
 L
 1
 #12953
@@ -194,7 +194,7 @@ A rather large bag rests against a nearby wall.
 use~
 20 0 1 0
 50000 0 0 0
-17 5000 10
+17 0 0
 L
 20
 #12954

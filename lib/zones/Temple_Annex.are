@@ -1052,7 +1052,7 @@ A bunch of small, thin pieces of metal lie on the ground.
 ~
 18 0 16385 0
 101 0 0 0
-1 1000 -1
+1 1000 500
 A
 37 15
 L
@@ -2964,7 +2964,7 @@ S
 1105 0 1900 1000 1950 1050
 ~
 #ZONE
-#100
+#1040
 Temple Annex~
 1105 15 2
 M 0     1031     5     1041    goblin

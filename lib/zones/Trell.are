@@ -131,7 +131,7 @@ This harness is made of crystalline filaments.
 use~
 15 0 1025 12582912
 20 0 0 0
-1 100 0
+1 100 200
 A
 17 10
 L
@@ -157,7 +157,7 @@ This is disgusting looking.
 use~
 19 0 0 0
 0 0 0 0
-1 500 0
+1 500 500
 A
 54 24
 A

@@ -776,7 +776,7 @@ A small straw doll lays here in the dust.
 ~
 3 144 16385 2147483648
 30 17 3 3
-1 0 0
+1 2000 1000
 L
 30
 #15016
@@ -787,7 +787,7 @@ A small brass key lies here, with no door to open.
 ~
 18 4 16385 0
 0 0 0 0
-1 10 -1
+1 0 -1
 L
 30
 #ROOMS

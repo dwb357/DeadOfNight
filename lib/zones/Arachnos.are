@@ -492,7 +492,7 @@ A bit of spider-web lies here
 ~
 13 0 16385 0
 0 0 0 0
-1 0 5
+1 0 0
 L
 1
 #4060
@@ -1482,7 +1482,7 @@ S
 4104 1 900 100 950 150
 ~
 #ZONE
-#2400
+#4050
 Arachnos~
 4149 30 2
 M 0     4050     10     4050    young spider

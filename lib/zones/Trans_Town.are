@@ -359,7 +359,7 @@ A vial with an international white and red label is here.
 ~
 10 0 16385 0
 12 15 0 0
-1 5500 0
+1 5500 5500
 L
 20
 #11732
@@ -370,7 +370,7 @@ A scroll of recall is here on the ground.
 ~
 2 65616 1 0
 50 42 0 0
-1 3200 0
+1 3200 3000
 L
 1
 #11733
@@ -381,7 +381,7 @@ A scroll of identify is here on the ground.
 ~
 2 65616 1 0
 50 53 0 0
-1 2000 0
+1 2000 2000
 L
 1
 #11734
@@ -392,7 +392,7 @@ A ring is here filled with sad memories.
 ~
 11 33554497 3 0
 0 0 0 0
-1 0 20000
+1 20000 20000
 A
 29 32
 L

@@ -210,7 +210,7 @@ A key that extends 20 feet in length is laying here.
 ~
 18 0 16385 0
 3160 0 0 0
-1 44440 -1
+1 0 -1
 L
 1
 #6402
@@ -969,7 +969,7 @@ S
 6431 1 500 1300 550 1350
 ~
 #ZONE
-#1460
+#6400
 Xanth Lower~
 6431 67 2
 M 0     6404     1     6407    ; tangle tree

@@ -421,7 +421,7 @@ A well weathered but soft leather jacket has been left here by its owner.
 ~
 9 16 9 67
 30 40 0 0
-12 0 5000
+12 5000 5000
 A
 1 2
 L
@@ -507,7 +507,7 @@ A dagger of the traitor, stolen from its owner.
 ~
 5 33554438 16385 2098076
 0 8 4 11
-7 4 80000
+7 80000 80000
 A
 40 3
 A
@@ -522,7 +522,7 @@ A reptilian scale, taken in a forgotten time.
 ~
 11 16 16385 3758096384
 0 0 0 0
-18 0 20
+18 20 20
 A
 9 100
 L
@@ -535,7 +535,7 @@ Some moldy old leggings are rotting here.
 ~
 11 65536 33 1073741824
 0 0 0 0
-3 0 50
+3 20 50
 L
 35
 #11705

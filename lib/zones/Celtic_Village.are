@@ -431,7 +431,7 @@ A clear potion lies here.
 ~
 10 0 16385 0
 12 29 0 0
-1 2000 0
+1 2000 2000
 L
 1
 #10003
@@ -442,7 +442,7 @@ A potion is here, looking like it used to be yellow.
 ~
 10 0 16385 0
 12 19 0 0
-1 600 0
+1 600 600
 L
 1
 #10004
@@ -453,7 +453,7 @@ A vial with an international white and red label is here.
 ~
 10 0 16385 0
 12 15 0 0
-1 5500 0
+1 5500 5500
 L
 1
 #10005
@@ -464,7 +464,7 @@ A small loaf of bread looks delicious on the ground.
 ~
 19 0 1 0
 12 0 0 0
-1 10 0
+1 10 10
 L
 1
 #10006
@@ -475,7 +475,7 @@ It's big, it's red, it's delicious and it's an apple.
 ~
 19 0 1 0
 6 0 0 0
-1 5 0
+1 5 5
 L
 1
 #10007
@@ -486,7 +486,7 @@ A scroll of recall is here on the ground.
 ~
 2 65616 1 0
 50 42 0 0
-1 3200 0
+1 3200 3200
 L
 1
 #10008
@@ -497,7 +497,7 @@ A scroll of identify is here on the ground.
 ~
 2 65616 1 0
 50 53 0 0
-1 2000 0
+1 2000 2000
 L
 1
 #10009
@@ -508,7 +508,7 @@ A mug of ale sits all alone.
 ~
 17 0 1 0
 4 4 3 0
-5 5 0
+5 50 0
 L
 1
 #10010
@@ -519,7 +519,7 @@ A mug of beer is here, looking for Spuds.
 ~
 17 0 1 0
 2 2 1 0
-3 2 0
+3 50 0
 L
 1
 #10011
@@ -618,7 +618,7 @@ A potato lies half buried in dirt.
 ~
 19 0 1 0
 1 0 0 1
-1 0 0
+1 50 0
 L
 1
 #10018
@@ -629,7 +629,7 @@ An old ratty bag lies in a crumple.
 ~
 15 16 1 0
 40 0 0 0
-1 0 0
+1 50 10
 L
 1
 #10019
@@ -1645,7 +1645,7 @@ S
 0
 0
 #ZONE
-#370
+#10000
 Celtic Village~
 10049 45 2
 M 0     10010     1     10035    Maureen

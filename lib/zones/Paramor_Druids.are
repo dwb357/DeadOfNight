@@ -184,7 +184,7 @@ A large, simple-looking iron key has been carelessly left here.
 ~
 18 0 16385 0
 8700 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #5201
@@ -195,7 +195,7 @@ A key made of the finest mithril has been left here.
 ~
 18 3 16385 0
 8701 0 0 0
-1 50 -1
+1 0 -1
 L
 1
 #5202
@@ -389,7 +389,7 @@ A piece of wrought iron in the shape of a key lies here.
 use~
 18 0 1 0
 0 0 0 0
-1 1000 -1
+1 0 -1
 L
 1
 #ROOMS
@@ -1393,7 +1393,7 @@ S
 5254 1 400 2000 450 2050
 ~
 #ZONE
-#1475
+#5200
 Paramor Druids~
 5299 63 2
 M 0     5208     15     5204    ; the large, grey wolf

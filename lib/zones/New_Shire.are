@@ -1408,7 +1408,7 @@ An intricately carved key of wood lies in the dust here.
 ~
 18 32 16385 0
 2 0 0 0
-1 10 -1
+1 0 -1
 L
 1
 #ROOMS
@@ -5118,7 +5118,7 @@ S
 0
 2
 #ZONE
-#34
+#3250
 New Shire~
 3449 30 2
 D 0     3294     2     1    ;close foyer door

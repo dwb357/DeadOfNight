@@ -597,7 +597,7 @@ A large ruby lies on the ground collecting dust.
 ~
 8 192 1 0
 20 0 0 0
-1 4000 -1
+1 4000 2000
 L
 1
 #6053
@@ -2868,7 +2868,7 @@ S
 6158 -1 2200 200 2250 250
 ~
 #ZONE
-#2795
+#6051
 Sea Elf Kingdom~
 6199 39 2
 M 0     6072     1     6065    ; the Sea snake

@@ -308,7 +308,7 @@ A small grey potion is here waiting to be quaffed.
 ~
 10 81 16385 0
 20 15 0 0
-1 2500 0
+1 2500 2500
 L
 1
 #10186
@@ -330,7 +330,7 @@ An opaque potion sits here in the dust.
 ~
 10 0 16385 0
 20 85 0 0
-1 6500 0
+1 8000 8000
 L
 10
 #10188
@@ -368,7 +368,7 @@ A finely crafted piece of bone is here.
 ~
 18 134217728 1 0
 0 0 0 0
-1 1 1
+1 0 -1
 L
 1
 #ROOMS
@@ -1555,11 +1555,11 @@ M 0     10190     4     10210    Warrior loading in #1025
 M 0     10189     2     10237    Outcast loading in #1052
 M 0     10189     2     10237    Outcast loading in #1052
 M 0     10188     1     10228    Brewer loading in #1043
-G 1     10185     0          load cure potion on brewmaster
+G 1     10185     999          load cure potion on brewmaster
 G 2     10187     100          load and limit refresh potions on brewmaster
-G 3     10186     0          load barrel of water on brewmaster
-G 4     10188     0          give beer mug to brewmaster
-G 5     10189     0          give barrel of beer to brewmaster
+G 3     10186     999          load barrel of water on brewmaster
+G 4     10188     999          give beer mug to brewmaster
+G 5     10189     999          give barrel of beer to brewmaster
 M 0     10187     1     10218    Outfitter loading in #1033
 M 0     10186     1     10192    Shaman loading in #1007
 M 0     10191     1     10196    Man loading in #1011

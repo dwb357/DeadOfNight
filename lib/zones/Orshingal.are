@@ -403,7 +403,7 @@ A nitro trap is here.
 ~
 14 0 1 0
 509 10 20 1
-10 500 -1
+10 0 -1
 L
 1
 #4151
@@ -864,7 +864,7 @@ There is a gold key here.
 ~
 18 0 1 0
 2 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #4186
@@ -875,7 +875,7 @@ There is a old key here.
 ~
 18 0 1 0
 2 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #4187
@@ -959,7 +959,7 @@ A large chain of keys hangs on the wall.
 ~
 18 0 1 0
 2 0 0 0
-1 10 -1
+1 0 -1
 L
 1
 #4193
@@ -1032,7 +1032,7 @@ A key made from oak affixed with a red tag rests here.
 ~
 18 129 0 0
 2 0 0 0
-1 1 -1
+1 0 -1
 L
 1
 #4198
@@ -1218,7 +1218,7 @@ A tiny, black piece of metal is barely visible here.
 use~
 18 65536 1 0
 0 0 0 0
-1 1000 -1
+1 0 -1
 L
 1
 #ROOMS
@@ -2366,7 +2366,7 @@ S
 4210 1 100 1100 150 1150
 ~
 #ZONE
-#2500
+#4150
 Orshingal~
 4249 40 2
 D 0     4153     0     2

@@ -475,7 +475,7 @@ A silver holy symbol lies here on the ground.
 ~
 4 0 16385 0
 45 10 10 23
-1 0 5
+1 10000 10000
 L
 35
 #5351
@@ -639,7 +639,7 @@ A half-eaten body is here, looking very messy.
 ~
 15 0 1 0
 100 0 -1 0
-50 0 100
+50 100 100
 L
 1
 #5365
@@ -727,7 +727,7 @@ An old rusty ring lies here in the dirt.
 ~
 9 64 3 0
 5 5 0 0
-1 10 10000
+1 10000 10000
 A
 26 128
 L
@@ -927,7 +927,7 @@ Some bits of human flesh are rotting on the floor here.
 ~
 19 0 1 0
 3 0 0 0
-1 0 0
+1 100 100
 L
 1
 #5387
@@ -1017,7 +1017,7 @@ A pile of bloody mutilated corpses lie here rotting.
 ~
 12 0 0 0
 0 0 0 0
-100 1 -1
+100 0 -1
 L
 1
 #ROOMS
@@ -3198,8 +3198,8 @@ S
 5475 1 1300 100 1350 150
 ~
 #ZONE
-#1650
-Cavernous descent~
+#5350
+Cavernous Descent~
 5499 60 2
 M 0     5353     1     5353    ; Living Mold
 G 1     5372     0          ; mold dust

@@ -821,7 +821,7 @@ A small, engraved ebony seal is here.
 ~
 18 0 16385 0
 30 0 0 0
-2 500 -1
+2 0 -1
 L
 1
 #2282
@@ -832,7 +832,7 @@ A small, engraved ivory seal lies here.
 ~
 18 0 16385 0
 31 0 0 0
-2 500 -1
+2 0 -1
 L
 1
 #ROOMS
@@ -1993,7 +1993,7 @@ S
 2293 1 1232 250 1282 300
 ~
 #ZONE
-#950
+#2238
 Old Thalos~
 2293 45 2
 M 0     2240     1     2288    Beholder

@@ -75,12 +75,12 @@ dragon silver~
 the silver dragon~
 The noble silver dragon stares at you curiously.
 ~
-The silver dragon stares at you, in dismay, as she wakes when you arrive. 
-It says 'Oh, adventurer, welcome to my lair...'  When she moves closer
-she tells you, 'Beware there is a white dragon in this area'
+The silver dragon stares at you in dismay, as she wakes when you arrive. 
+She says 'Oh, adventurer, welcome to my lair...'  When she moves closer
+she tells you, 'Beware there is a purple dragon in this area'
 ~
-4194307 0 1000 A 0
-10 11 11 10d8+41 1d8+6
+4194307 0 1000 A 2
+25 -4 -4 25d8+396 3d8+12
 -1 10000 5000 24
 -1 -1 2
 P
@@ -898,16 +898,18 @@ sign~
 S
 #2468
 The Purple Dragon's Waiting Room~
-  This is where creatures wait to be honored by being eaten by the Purple
-Dragon.  There are large comfortable chairs and couches to rest in while
+  This is where creatures wait to be honored by being eaten by the purple
+dragon.  There are large comfortable chairs and couches to rest in while
 waiting. 
 ~
 68 9 2
 D0
+
 ~
 ~
 0 -1 2466
 D1
+
 ~
 ~
 0 -1 2467
@@ -2035,7 +2037,7 @@ S
 2527 1 400 800 450 850
 ~
 #ZONE
-#68
+#2450
 Trail to Arctica~
 2527 20 2
 M 0     2452     1     2450
@@ -2095,4 +2097,5 @@ O 0     2451     5     2522
 M 0     2456     1     2523
 M 0     2452     1     2525
 M 0     2461     1     2526
+M 0     2470     1     2466    purple dragon
 S

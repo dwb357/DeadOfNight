@@ -175,7 +175,7 @@ F
 #5150
 treasure coins gold~
 a small treasure~
-A small treasure.
+A small treasure has been left here.
 ~
 ~
 20 0 1 0
@@ -1297,7 +1297,7 @@ S
 5199 2 500 1800 550 1850
 ~
 #ZONE
-#820
+#5150
 The Mongols~
 5199 67 2
 M 0     5156     19     5153    ; A Mongolian Guard

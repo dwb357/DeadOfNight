@@ -807,7 +807,7 @@ A bottle of beer with three frogs on the label is dripping with condensation.
 ~
 17 65536 1 0
 3 2 1 0
-4 25 0
+4 25 25
 L
 1
 #15388
@@ -818,7 +818,7 @@ A nice bottle of beer with a lizard on the label is sweating in the heat!
 ~
 17 65552 1 0
 3 2 1 0
-4 25 0
+4 25 25
 L
 1
 #15389
@@ -829,7 +829,7 @@ Here is a nifty metal flask with a carved hog's head for a cap.
 ~
 17 4 1 0
 6 1 5 0
-7 40 0
+7 40 40
 L
 1
 #15390
@@ -840,7 +840,7 @@ A large, fancy mug containing a dark, bubbling fluid waits to be consumed.
 ~
 17 4 1 0
 3 3 3 3
-4 45 0
+4 45 45
 L
 1
 #15391
@@ -851,7 +851,7 @@ The image of a strange man appears on the wrapper of this piece of beef jerky
 ~
 19 16 1 0
 2 0 0 0
-0 25 0
+0 25 25
 L
 1
 #15392
