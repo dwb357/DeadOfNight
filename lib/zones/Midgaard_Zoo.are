@@ -57,14 +57,14 @@ F
 #1256
 blue norwegian parrot~
 the norwegian blue parrot~
-the norwegian blue parrot is lying here, stunned.
+The norwegian blue parrot is lying here, stunned.
 ~
 It has remarkable plumage.
 ~
 2 0 0 A 0
 1 20 20 1d4 1d3
 -1 0 100 10
-5 5 1
+5 3 1
 S
 
 ~
@@ -94,7 +94,7 @@ crocodile baby~
 the baby crocodile~
 The baby crocodile is here, looking for ducks to eat.
 ~
-It looks like A 1 foot replica of a a bigger crocodile.
+It looks like a 1 foot replica of a a bigger crocodile.
 ~
 2 0 0 A 0
 1 20 20 1d4 1d3
@@ -179,14 +179,14 @@ F
 #1263
 laugh hyena~
 the laughing hyena~
-a laughing hyena is here, grinning and resting.
+A laughing hyena is here, grinning and resting.
 ~
 He is very large and has powerful jaws
 ~
 2 0 0 A 0
 4 17 17 13 1d8+0
 -1 0 400 13
--1 -1 1
+-1 5 1
 S
 
 ~
@@ -196,7 +196,7 @@ F
 #1264
 black norwegian parrot~
 the norwegian black parrot~
-a norwegian black parrot is here, cawing angrily.
+A norwegian black parrot is here, cawing angrily.
 ~
 He is large, and looks much more active than the norwegian blue.
 ~
@@ -292,7 +292,7 @@ F
 ~
 #1269
 monkey spider~
-the spider Monkey~
+the spider monkey~
 The spider monkey is here, acting silly.
 ~
 He is quick and nimble.
@@ -378,7 +378,7 @@ F
 #1274
 gila huge monster~
 the huge gila monster~
-A huge gila monster is here. Beware its poison!
+A huge gila monster is here.  Beware its poison!
 ~
 It is very pretty for a nasty thing.
 ~
@@ -533,7 +533,7 @@ You hear a vicious squawk from close by.
 #1253
 bag holding~
 a bag of holding~
-a large bag lies here at your feet.
+A large bag lies here at your feet.
 ~
 ~
 15 66 1 16777216
@@ -562,8 +562,7 @@ A large yellow key lies here
 #ROOMS
 #1253
 Petting Zoo~
-  Lots of soft and furry animals live here!  You can leave to the
-west. 
+  Lots of soft and furry animals live here!  You can leave to the west. 
 ~
 20 524288 1
 D3
@@ -572,11 +571,11 @@ D3
 0 -1 1254
 S
 #1254
-Zoo path~
-  This path, made of rich mulch, winds through the Zoo.  To the
-left and right you can see cute (and not so cute) little animals.
-To the east is the petting zoo, to the west the Nursery, and to the
-north the zoo entrance.  To the south the path continues. 
+Zoo Path~
+  This path, made of rich mulch, winds through the zoo.  To the left and
+right you can see cute (and not so cute) little animals.  To the east is
+the petting zoo, to the west the nursery, and to the north the zoo
+entrance.  To the south the path continues. 
 ~
 20 524288 1
 D0
@@ -607,10 +606,10 @@ D1
 0 -1 1254
 S
 #1256
-Zoo path~
-  Made of cedar chips, this path leads north and south through the
-Zoo. To the east you can see the Aviary, and to the west you can see
-the Canine exhibit. 
+Zoo Path~
+  Made of cedar chips, this path leads north and south through the zoo. 
+To the east you can see the aviary, and to the west you can see the
+canine exhibit. 
 ~
 20 524288 2
 D0
@@ -632,8 +631,8 @@ D3
 S
 #1257
 Aviary~
-  A large Aviary is here, containing birds of all sorts.  They can
-be dangerous in groups, so watch out!. 
+  A large aviary is here, containing birds of all sorts.  They can be
+dangerous in groups, so watch out!. 
 ~
 20 524288 1
 D1
@@ -647,7 +646,7 @@ D3
 S
 #1258
 Aviary~
-  An Aviary is being built here.  Looks like it will be a wonderful
+  An aviary is being built here.  Looks like it will be a wonderful
 place.  They haven't finished yet, but you can go east and west. 
 ~
 20 524288 1
@@ -663,7 +662,7 @@ Aviary
 S
 #1259
 Aviary~
-  An Aviary is being built here.  Looks like it will be a wonderful
+  An aviary is being built here.  Looks like it will be a wonderful
 place.  They haven't finished yet, you can go west. 
 ~
 20 524288 1
@@ -674,8 +673,8 @@ D3
 S
 #1260
 Canine Exhibit~
-  This is where the canines are.  You can hear the loud barks.  You
-can go east and west from here.
+  This is where the canines are.  You can hear the loud barks.  You can
+go east and west from here.
 ~
 20 524288 1
 D1
@@ -690,8 +689,8 @@ Canine Exhibit
 S
 #1261
 Canine Exhibit~
-  This is where the canines will go.  You can almost hear the
-barks. You can go east or west. 
+  This is where the canines will go.  You can almost hear the barks. You
+can go east or west. 
 ~
 20 524288 1
 D1
@@ -705,8 +704,8 @@ D3
 S
 #1262
 Canine Exhibit~
-  This is where the canines will go.  You can almost hear the
-barks. You can go east. 
+  This is where the canines will go.  You can almost hear the barks. You
+can go east. 
 ~
 20 524288 1
 D1
@@ -716,9 +715,9 @@ D1
 S
 #1263
 New Annex Path~
-  You see more exhibits, insects to the east, monkeys to the south,
-and the path continues to the west.  You note that some of it is
-still under construction. 
+  You see more exhibits: insects to the east, monkeys to the south, and
+the path continues to the west.  You note that some of it is still under
+construction. 
 ~
 20 524288 1
 D0
@@ -740,8 +739,8 @@ D3
 S
 #1264
 Insect Exhibit~
-  This is where the fascinating insect exhibit is.  Truly amazing.
-You can go east or west. 
+  This is where the fascinating insect exhibit is.  Truly amazing.  You
+can go east or west. 
 ~
 20 524288 1
 D1
@@ -755,8 +754,8 @@ D3
 S
 #1265
 Insect Exhibit~
-  This is where the fascinating insect exhibit is.  Truly
-amazing... You can go east or west. 
+  This is where the fascinating insect exhibit is.  Truly amazing... you
+can go east or west. 
 ~
 20 524288 1
 D1
@@ -770,8 +769,8 @@ D3
 S
 #1266
 Insect Exhibit~
-  This is where the fascinating insect exhibit is.  Truly
-amazing... You can go west. 
+  This is where the fascinating insect exhibit is.  Truly amazing... you
+can go west. 
 ~
 20 524292 1
 D3
@@ -781,8 +780,8 @@ D3
 S
 #1267
 Primate Exhibit~
-  Monkeys, baboons, gorillas, a bit of everything.  You can go north
-or south. 
+  Monkeys, baboons, gorillas, a bit of everything.  You can go north or
+south. 
 ~
 20 524296 1
 D0
@@ -796,8 +795,8 @@ D2
 S
 #1268
 Primate Exhibit~
-  Monkeys, baboons, gorillas, a bit of everything.  You can go north
-or south. 
+  Monkeys, baboons, gorillas, a bit of everything.  You can go north or
+south. 
 ~
 20 524296 1
 D0
@@ -820,9 +819,9 @@ D0
 0 -1 1268
 S
 #1270
-E-W Path~
-  The path goes east and west, and to the south is the reptile
-exhibit. To the north, you can see the wall of the canine exhibit. 
+East/West Path~
+  The path goes east and west, and to the south is the reptile exhibit.
+To the north, you can see the wall of the canine exhibit. 
 ~
 20 524288 1
 D1
@@ -877,9 +876,9 @@ D0
 0 -1 1272
 S
 #1274
-E-W path~
-  To the south you see the Bear exhibit.  To the east and west you
-see paths. 
+East/West Path~
+  To the south you see the bear exhibit.  To the east and west you see
+paths. 
 ~
 20 524288 1
 D1
@@ -934,9 +933,9 @@ D0
 0 -1 1276
 S
 #1278
-E-W path~
-  The Feline exhibit is to the south.  To the north, you can hear
-the yapping of dogs.  The path goes east to west 
+East/West Path~
+  The feline exhibit is to the south.  To the north, you can hear the
+yapping of dogs.  The path goes east to west 
 ~
 20 524288 1
 D1
@@ -955,7 +954,7 @@ S
 #1279
 Feline Exhibit~
   This is where the great cats are.  They are fierce, and mighty
-fighters.  The only exits are north, and south. 
+fighters.  The only exits are north and south. 
 ~
 20 524288 1
 D0
@@ -970,7 +969,7 @@ S
 #1280
 Feline Exhibit~
   This is where the great cats are.  They are fierce, and mighty
-fighters.  You can go north, or south. 
+fighters.  You can go north or south. 
 ~
 20 524288 1
 D0
@@ -995,10 +994,11 @@ D0
 S
 #1282
 End of Path~
-  You have come to western end of the path.  To the west, you can
-see a bolted and barred door.  A sign on the door reads:
-  WARNING: Proceeding into the Dangerous Creatures Exhibit WE MEAN IT.
-ZOO WILL NOT BE HELD LIABLE FOR ANY DEATHS OR DISMEMBERMENTS 
+  You have come to western end of the path.  To the west, you can see a
+bolted and barred door.  A sign on the door reads:
+  WARNING: Proceeding into the Dangerous Creatures Exhibit 
+  WE MEAN IT. ZOO WILL NOT BE HELD LIABLE FOR ANY DEATHS OR  
+DISMEMBERMENTS 
 ~
 20 524288 1
 D1
@@ -1010,9 +1010,41 @@ D3
 ~
 1 1255 1327
 S
+#LAYOUT
+1253 1 100 1100 150 1150
+1254 1 100 900 150 950
+1255 1 100 700 150 750
+1256 1 300 900 350 950
+1257 1 300 1100 350 1150
+1258 1 300 1300 350 1350
+1259 1 300 1500 350 1550
+1260 1 300 700 350 750
+1261 1 300 500 350 550
+1262 1 300 300 350 350
+1263 1 500 900 550 950
+1264 1 500 1100 550 1150
+1265 1 500 1300 550 1350
+1266 1 500 1500 550 1550
+1267 1 700 900 750 950
+1268 1 900 900 950 950
+1269 1 1100 900 1150 950
+1270 1 500 700 550 750
+1271 1 700 700 750 750
+1272 1 900 700 950 750
+1273 1 1100 700 1150 750
+1274 1 500 500 550 550
+1275 1 700 500 750 550
+1276 1 900 500 950 550
+1277 1 1100 500 1150 550
+1278 1 500 300 550 350
+1279 1 700 300 750 350
+1280 1 900 300 950 350
+1281 1 1100 300 1150 350
+1282 1 500 100 550 150
+~
 #ZONE
 #620
-Midgaard Zoo~
+Pangaea Zoo~
 1282 30 2
 M 0     1253     15     1253    rabbit in petting zoo
 M 0     1259     5     1253    llama in petting zoo
