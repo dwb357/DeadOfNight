@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/26 10:23:36 $
-*  $Revision: 1.20 $
+*  $Date: 2002/07/16 06:16:19 $
+*  $Revision: 1.21 $
 */
 
 #define str_dup(str)	__strdup(str, __FILE__, __LINE__)
@@ -32,13 +32,13 @@ char *fname(const char *namelist);
 int split_string(char *str, char *sep, char **argv);
 void split_last(const char* src, char* first, char* last);
 char* one_argument(const char* src, char* buffer);
-char *any_one_arg(char *argument, char *first_arg);
-char *any_one_name(char *argument, char *first_arg);
+char *any_one_arg(const char *argument, char *first_arg);
+char *any_one_name(const char *argument, char *first_arg);
 void only_argument(const char *argument,char *first_arg);
 int fill_word(const char *argument);
 void half_chop(const char *string, char *arg1, char *arg2);
 int is_abbrev(const char *arg1, const char *arg2);
-int is_number(char* str);
+int is_number(const char* str);
 int search_block(const char *arg, const char **list, bool exact);
 int old_search_block(const char *argument,int begin,int length,
                      const char **list,int mode);

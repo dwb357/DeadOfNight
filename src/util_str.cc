@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/05/20 22:20:31 $						  *
-*  $Revision: 1.39 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/07/16 06:16:19 $						  *
+*  $Revision: 1.40 $							  *
 */
 
 #include "system.h"
@@ -396,7 +396,7 @@ char *one_argument(const char *argument, char *first_arg ) {
 
 
 /* same as one_argument except that it doesn't ignore fill words */
-char *any_one_arg(char *argument, char *first_arg) {
+char *any_one_arg(const char *argument, char *first_arg) {
     char* arg;
 
     /* Find first non blank */
@@ -413,7 +413,7 @@ char *any_one_arg(char *argument, char *first_arg) {
 
 
 /* same as any_one_arg except that it stops at punctuation */
-char *any_one_name(char *argument, char *first_arg) {
+char *any_one_name(const char *argument, char *first_arg) {
     char* arg;
 
     /* Find first non blank */
@@ -441,7 +441,7 @@ void only_argument(const char *argument, char *dest) {
 }
 
 
-int is_number (char *str) {
+int is_number (const char *str) {
     if (*str == '\0')
         return 0;
     else if (newstrlen (str) > 8)
