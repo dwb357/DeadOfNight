@@ -1,7 +1,11 @@
 			 ** IMMORTAL MOTD **
-			     30 Apr 2001
+			     20 May 2001
 				   
 	      ** ALL PAGES MUST BE ANSWERED PROMPTLY **
+
+  Renting will no longer reset an immortals home room.  This also has
+the side affect that you can rent at an inn and will log back in in
+your home room.
 
   Fixed some problems with -builder boards.  They now pay attention to
 trust levels instead of giving full perms to anybody with a builder
@@ -9,13 +13,6 @@ flag.
 
   Fixed a problem preventing "set home ." from working.  It should now
 set your home to the room you're currently in.
-
-  Bad password attempt tracking has been implemented.  This could
-result in automatic site bans being created.  It is important to note
-that an automatic siteban is not proof of a cracking attempt, rather
-it is proof that the site has repeatedly entered an incorrect
-password.  Still, all such bans should be considered carefull and
-please not on the board when you remove such a ban.
 
   Siteban has undergone some changes.  You can now (in fact SHOULD)
 comment your bans with the syntax:
