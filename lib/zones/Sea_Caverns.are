@@ -343,7 +343,7 @@ L
 #7653
 utility knife~
 a utility knife~
-A serviceable looking knife is stuck into a piece of wood.
+A serviceable-looking knife is stuck into a piece of wood.
 ~
 use~
 5 167772164 57345 0
@@ -353,6 +353,8 @@ A
 1 -1
 A
 2 2
+A
+57 3
 L
 23
 #7654
@@ -413,7 +415,7 @@ S
 #7652
 A Tight Squeeze~
   You squeeze your way between the rocks, nearly tearing your clothes as
-you pass through.  To the south the rocks seem to be further apart;
+you pass through.  To the south the rocks seem to be further apart -
 perhaps there is even a cavern there.  To the north you hear the rush of
 wind and feel the occasional gust of warmer air.
 ~
@@ -534,7 +536,8 @@ S
 Loose Rocks~
   This area of the cavern slopes sharply downward and with the moisture
 from the cavern and the loose rocks it is difficult to keep your footing. 
-The ground to the west looks safer, I'd head back that way if I were you.
+The ground to the west looks safer - I'd head back that way if I were
+you.
 ~
 0 13 -1 20 7659 3 20 0
 D3
@@ -597,7 +600,7 @@ S
 #7663
 Small Tunnel~
   The music in the distance is soft and its faint melody calls to you. 
-It is so familiar, you can almost remember where you heard it before.  It
+It is so familiar you can almost remember where you heard it before.  It
 grows a little louder to the east, and the smell of the sea is stronger
 in that direction as well.
 ~
@@ -635,7 +638,7 @@ between the water and the dry part of the cavern.  You can climb over it
 easily and splash into the shallows, if you don't mind the cold water
 quickly filling your boots and sending chills up your spine.  The soft
 echo of the waves against the walls almost hides the faint sound of a
-song - perhaps it is coming from further out on the water - or under it.
+song - perhaps it is coming from further out on the water... or under it.
 ~
 0 585 0
 D0
@@ -675,7 +678,7 @@ S
 #7667
 Siren's Caves~
   This small cavern is no more than 30 feet across.  The walls have been
-polished to an opalescent sheen by the hands of an master craftsman. 
+polished to an opalescent sheen by the hands of a master craftsman. 
 Small phosphorescent fish swimming behind transparent bubbles of rock
 provide a comfortable light.  The only furnishings are a stone couch, a
 sealed terrarium and a bookcase set into the wall.
@@ -720,7 +723,7 @@ growing on its feathers.
 S
 #7668
 Siren's Kitchen~
-  This must be where whomever owns this place does their cooking.  A
+  This must be where whoever owns this place does their cooking.  A
 small volcanic vent in one corner spews hot water upward into a natural
 chimney.  There are various utensils in the vent right now, probably
 being cleaned.  The shelves seem rather bare; apparently a trip to the
@@ -798,7 +801,7 @@ what its original purpose was, but it's kind of neat looking.
 ~
 E
 glass~
-  A translucent hard material in various different colors, its sharp
+  A translucent, hard material in various different colors, its sharp
 edges worn smooth by the action of sand and water.  Haven't you ever seen
 glass before?
 ~
@@ -839,7 +842,7 @@ east~
 S
 #7674
 Cavern Tunnel~
-  The smell of the sea is stronger, and now you can hear a faint lapping
+  The smell of the sea is stronger and now you can hear a faint lapping
 sound like waves upon rock.  The cavern walls and stones are thickly
 covered with algae, some of which glows very faintly.  The floor and
 lower cavern walls are worn smooth, making walking somewhat easier.
@@ -901,7 +904,7 @@ Underwater Caverns~
   Brightly colored anemones cling to the cavern walls, and small fish
 dart daringly close to their grasping tentacles.  Tiny iridescent
 jellyfish float around you, glowing with an eerie light.  The water is
-warmer here, and the currents move softly downward to the east.
+warmer here and the currents move softly downward to the east.
 ~
 0 585 9 0 0
 D0
@@ -935,7 +938,7 @@ D3
 west~
 0 -1 7676
 E
-tunnel~
+tunnel hole~
   A round blue and yellow fish looks back at you with big goggly eyes.
 ~
 E
@@ -981,9 +984,9 @@ S
 Underwater Caverns~
   The eastern side of this large cavern is filled with lush vegetation
 while the western side is nearly barren rock.  The bright red carapaces
-of dead stone crabs lie scattered across that side, strangely enough they
-look like they have been boiled to death.  The water is beyond tropical,
-almost uncomfortably warm.
+of dead stone crabs lie scattered across that side - strangely enough
+they look like they have been boiled to death.  The water is beyond
+tropical, almost uncomfortably warm.
 ~
 0 585 9 0 0
 D3
@@ -1019,9 +1022,9 @@ Underwater Caverns~
   Pleasantly cool water swirls tall fronds of seaweed, giving just enough
 current to keep the water from growing stagnant.  Blue, purple and orange
 anemones are arranged like flowers on the rocks and floor of the cavern. 
-A small bench of coral is off to one side, a safe place to stop and rest.
+A small bench of coral is off to one side, a nice place to stop and rest.
 ~
-0 51805 9 0 0
+0 19021 9 0 0
 D0
 ~
 north~
@@ -1058,7 +1061,7 @@ S
 #7685
 Underwater Caverns~
   The path ends at a stone wall with a small coral door set into it.  To
-one side is a small stone structure, a box of some sorts with a slanted
+one side is a small stone structure, a box of some sort with a slanted
 roof and an arched opening cut into the front.  Attached to the front of
 the box is a long chain with a collar on it, and there is a small sign
 fixed right above the arched hole.
@@ -1114,7 +1117,7 @@ south~
 S
 #7688
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretch all the way from the canyon wall to the north
 all the way to the distant walls to the south and east.  To the west is a
 tall fence made of coral, obviously designed to block the only entrance
@@ -1137,7 +1140,7 @@ east~
 S
 #7689
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretch all the way from the canyon wall to the north
 all the way to the distant walls to the south and east.  All around you
 can be heard the soft mooing of the sea cows as they contentedly graze
@@ -1159,7 +1162,7 @@ south~
 S
 #7690
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretches from the canyon wall immediately to the
 south all the way to the distant north and eastern walls.  All around you
 can be heard the soft mooing of the sea cows as they contentedly graze
@@ -1181,7 +1184,7 @@ east~
 S
 #7691
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds.  Off to the north, east and south you can see the walls of
 the chasm rising up toward the muted light of the surface world.  All
 around you can be heard the soft mooing of the sea cows as they
@@ -1207,7 +1210,7 @@ east~
 S
 #7692
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds.  Off to the north, east and south you can see the walls of
 the chasm rising up toward the muted light of the surface world.  All
 around you can be heard the soft mooing of the sea cows as they
@@ -1233,7 +1236,7 @@ south~
 S
 #7693
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretches all the way to the distant canyon walls.  To
 the west is a tall fence made of coral, obviously designed to block the
 only entrance to the blind canyon.  All around you can be heard the soft
@@ -1255,7 +1258,7 @@ east~
 S
 #7694
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretches all the way to the distant canyon walls.  To
 the west is a tall fence made of coral, obviously designed to block the
 only entrance to the blind canyon.  All around you can be heard the soft
@@ -1277,7 +1280,7 @@ east~
 S
 #7695
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretches all the way to the distant canyon walls.  To
 the immediate west there is a gate in the tall fence that blocks the
 canyon's only entrance.  All around you can be heard the soft mooing of
@@ -1327,7 +1330,7 @@ D3
 S
 #7697
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds.  Off to the north, east and south you can see the walls of
 the chasm rising up toward the muted light of the surface world.  All
 around you can be heard the soft mooing of the sea cows as they
@@ -1353,7 +1356,7 @@ west~
 S
 #7698
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds.  Off to the north, east and south you can see the walls of
 the chasm rising up toward the muted light of the surface world.  All
 around you can be heard the soft mooing of the sea cows as they
@@ -1379,7 +1382,7 @@ east~
 S
 #7699
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds.  Off to the north, east and south you can see the walls of
 the chasm rising up toward the muted light of the surface world.  All
 around you can be heard the soft mooing of the sea cows as they
@@ -1405,7 +1408,7 @@ west~
 S
 #7700
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds.  Off to the north, east and south you can see the walls of
 the chasm rising up toward the muted light of the surface world.  All
 around you can be heard the soft mooing of the sea cows as they
@@ -1431,7 +1434,7 @@ west~
 S
 #7701
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds.  Off to the north, east and south you can see the walls of
 the chasm rising up toward the muted light of the surface world.  All
 around you can be heard the soft mooing of the sea cows as they
@@ -1457,7 +1460,7 @@ north~
 S
 #7702
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretches from the canyon wall immediately to the
 south all the way to the distant north and eastern walls.  To the west a
 tall coral fence blocks your progress, but you can see a gate to the
@@ -1476,7 +1479,7 @@ east~
 S
 #7703
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretches from the canyon wall immediately to the
 south all the way to the distant north and eastern walls.  All around you
 can be heard the soft mooing of the sea cows as they contentedly graze
@@ -1498,7 +1501,7 @@ east~
 S
 #7704
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretches from the canyon wall immediately to the
 south all the way to the distant north and eastern walls.  All around you
 can be heard the soft mooing of the sea cows as they contentedly graze
@@ -1520,7 +1523,7 @@ west~
 S
 #7705
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretches from the canyon wall immediately to the
 south all the way to the distant north and eastern walls.  All around you
 can be heard the soft mooing of the sea cows as they contentedly graze
@@ -1542,7 +1545,7 @@ west~
 S
 #7706
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretches from the canyon walls immediately to the
 south and east all the way to the distant northern wall.  All around you
 can be heard the soft mooing of the sea cows as they contentedly graze
@@ -1560,7 +1563,7 @@ west~
 S
 #7707
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretches from the canyon wall immediately to the east
 all the way to the distant north and southern walls.  All around you can
 be heard the soft mooing of the sea cows as they contentedly graze and
@@ -1582,7 +1585,7 @@ west~
 S
 #7708
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretches from the canyon wall immediately to the east
 all the way to the distant north and southern walls.  All around you can
 be heard the soft mooing of the sea cows as they contentedly graze and
@@ -1604,7 +1607,7 @@ weat~
 S
 #7709
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretches from the canyon wall immediately to the east
 all the way to the distant north and southern walls.  All around you can
 be heard the soft mooing of the sea cows as they contentedly graze and
@@ -1626,7 +1629,7 @@ west~
 S
 #7710
 Seaweed Pasture~
-  Lush green seaweed grows from the ocean floor, a carpet of gently
+  Lush, green seaweed grows from the ocean floor, a carpet of gently
 waving fronds that stretches from the canyon walls immediately to the
 north and east all the way to the distant southern wall.  All around you
 can be heard the soft mooing of the sea cows as they contentedly graze
