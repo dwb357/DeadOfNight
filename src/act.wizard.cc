@@ -3,9 +3,9 @@
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1998/07/17 00:28:53 $
-*  $Revision: 1.132 $
+*  $Author: dwbx $
+*  $Date: 1998/07/23 07:10:49 $
+*  $Revision: 1.133 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1060,7 +1060,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	}
 
 	if(IS_SET(rm->room_flags, TUNNEL))
-	    sb.printf("MobLimit: %d", rm->moblim);
+	    sb.printf("MobLimit: %d\n\r", rm->moblim);
 
 	sb.append("Description:\n\r");
 	sb.append(rm->description);
