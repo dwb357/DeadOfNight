@@ -95,12 +95,12 @@ MobileItemDesc MobileItems[MobileItemCount] =
 
 
 Mobile::Mobile(void)
-    : mob_act(mobile_act_bits),
-      affects(affect_bits),
-      race(race_names, race_name_count),
-      position(position_names, position_name_count),
-      def_position(position_names, position_name_count),
-      sex(sex_names, sex_name_count),
+    : mob_act(action_bits),
+      affects(affected_bits),
+      race(race_names, race_names_count),
+      position(position_types, position_types_count),
+      def_position(position_types, position_types_count),
+      sex(sex_type, sex_type_count),
       immune(immunity_names),
       resist(immunity_names),
       susc(immunity_names)

@@ -166,7 +166,7 @@ Object& Object::operator=(const Object& src)
 }
 
 Object::Object(void)
-    : type(type_names, type_name_count),
+    : type(item_types, item_types_count),
       wear(wear_bits),
       extra(extra_bits),
       rest(rest_bits)

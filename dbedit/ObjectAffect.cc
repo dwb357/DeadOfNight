@@ -42,12 +42,12 @@ void ObjectAffect::Describe(char* desc, int len) const
 {
     if(Available())
 	strncpy(desc, ">>Empty<<", len);
-    else if(location < 0 || location >= apply_name_count)
+    else if(location < 0 || location >= apply_types_count)
 	snprintf(desc, len, "Affects Location %d by %d",
 		 location, modifier);
     else
 	snprintf(desc, len, "Affects %s by %d",
-		 apply_names[location], modifier);
+		 apply_types[location], modifier);
 }
 
 ostream& operator<<(ostream& str, ObjectAffect& aff)
@@ -139,11 +139,11 @@ void AffectEditor::DrawItem(int item, int high)
     {
     case 0:
 	label = "Location:";
-	if(item < 0 || item >= apply_name_count ||
-	   !apply_names[affect->location])
+	if(item < 0 || item >= apply_types_count ||
+	   !apply_types[affect->location])
 	    snprintf(buf, sizeof(buf), "Unused %d", item);
 	else
-	    strcpy(buf, apply_names[affect->location]);
+	    strcpy(buf, apply_types[affect->location]);
 	break;
 	
     case 1:
@@ -174,7 +174,7 @@ void AffectEditor::EditItem(int item)
     {
     case 0:
 	{
-	    Select	select(apply_names, apply_name_count);
+	    Select	select(apply_types, apply_types_count);
 	    select = affect->location;
 	    
 	    select.Edit("Affect location");

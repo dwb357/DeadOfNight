@@ -93,10 +93,10 @@ RoomItemDesc RoomItems[RoomItemCount] =
 };
 
 Room::Room(void)
-    : flags(room_flag_names),
-      sector_type(sector_types, sector_type_count),
-      river_dir(directions, direction_count),
-      tele_mask(tele_flags)
+    : flags(room_bits),
+      sector_type(sector_types, sector_types_count),
+      river_dir(dirs, dirs_count),
+      tele_mask(tel_type)
 {
     number = 0;
     name = strdup("name");
@@ -444,7 +444,7 @@ int Room::EditExits(int index)
 {
     index = (index - itemExits - 1) / 3;
 
-    return exits[index].Edit(directions[index]);
+    return exits[index].Edit(dirs[index]);
 }
 
 void Room::DrawExits(Editor* win, int index, int high)

@@ -95,7 +95,7 @@ Shop::Shop(void)
     room_number = 0;
     
     for(int i = 0 ; i < MAX_SHOP_TRADE ; ++i)
-	trade[i].Names(type_names, type_name_count);
+	trade[i].Names(item_types, item_types_count);
     
     for(int i = 0 ; i < MAX_SHOP_PROD ; ++i)
 	producing[i] = 0;

@@ -40,7 +40,7 @@ ExitItemDesc ExitItems[ExitItemCount] =
 
 
 Exit::Exit(void)
-: flags(exit_flags)
+: flags(exit_bits)
 {
     name = strdup("");
     description = strdup("");
