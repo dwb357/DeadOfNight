@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/02 03:01:16 $
-*  $Revision: 1.44 $
+*  $Date: 1997/10/02 04:18:56 $
+*  $Revision: 1.45 $
 */
 
 #include "config.h"
@@ -501,7 +501,10 @@ void update_one_regen(struct char_data* ch, int index,
 	}
 	else if(event->rate() != gain)
 	{			// already healing, update when
-	    int next = gain - (pulse - (event->when() - event->rate()));
+	    int next = gain;
+
+	    if(event->when())
+		next = gain - (pulse - (event->when() - event->rate()));
 	    
 	    event->rate(gain);
 	    event->cancel();
