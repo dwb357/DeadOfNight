@@ -341,13 +341,13 @@ P
 atm_machine
 #ZONE
 #1000
-small lair~
+Black Hand Hall~
 30499 30 2
 * AUTHOR: Dalamar
 M 0 30400 1 30409    the box-man (shop keeper)
 G 1 30401 999           Scroll of Recall
 G 2 30403 999           black hand earring
-X 0	1004	 1005	       remove board
+X 0	30402	 30405	       remove board
 O 0 30402 10 30405    The board
 O 0 30404 1 30407    ATM
 L 0 30403 999           black hand earring limit
