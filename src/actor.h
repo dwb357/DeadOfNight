@@ -5,11 +5,12 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:28 $
-*  $Revision: 1.5.2.1 $
+*  $Date: 1999/12/08 08:57:13 $
+*  $Revision: 1.6 $
 */
 
 #include <setjmp.h>
+#include "structs.h"
 
 struct Actor
 {

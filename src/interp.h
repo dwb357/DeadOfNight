@@ -8,9 +8,11 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:16 $
-*  $Revision: 1.12 $
+*  $Date: 2000/07/30 22:55:41 $
+*  $Revision: 1.13 $
 ************************************************************************* */
+
+#include "structs.h"
 
 void command_interpreter(struct char_data *ch, char *argument, int expand);
 void argument_interpreter(const char *argument, char *first_arg, char *second_arg);

@@ -5,9 +5,12 @@
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:36 $
-*  $Revision: 1.6.2.1 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.7 $
 */
+
+#include "structs.h"
+#include "occur.h"
 
 void boot_the_shops(void);
 void kill_shops(void);

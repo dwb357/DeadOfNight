@@ -2,12 +2,15 @@
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:41 $
-*  $Revision: 1.3.2.1 $
+*  $Date: 1999/12/08 08:57:19 $
+*  $Revision: 1.4 $
 */
 
 #ifndef __UTIL_TIME_H
 #define __UTIL_TIME_H
+
+#include <sys/time.h>
+#include <stdio.h>
 
 struct timeval timediff(struct timeval a, struct timeval b);
 struct timeval timeadd(struct timeval a, struct timeval b);

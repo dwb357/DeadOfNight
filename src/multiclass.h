@@ -2,12 +2,14 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 23:42:48 $
-*  $Revision: 1.6.2.2 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.7 $
 */
 
 #ifndef MULTICLASS_H
 #define MULTICLASS_H
+
+#include "structs.h"
 
 int GetClassLevel(struct char_data *ch, int clss);
 int ClassIndex(int num);

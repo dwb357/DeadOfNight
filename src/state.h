@@ -1,13 +1,15 @@
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.4 $
+*  $Author: smith $
+*  $Date: 2001/11/25 02:47:17 $
+*  $Revision: 1.5 $
 */
 
 #ifndef STATE_H
 #define STATE_H
+
+#include "structs.h"
 
 extern char last_known_state[MAX_STRING_LENGTH];
 #define STATE_NAME(p)	(((p)->character && (p)->character->name) \

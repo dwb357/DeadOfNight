@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:56 $
-*  $Revision: 1.77.2.1 $
+*  $Date: 2000/10/18 23:16:53 $
+*  $Revision: 1.78 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -21,6 +21,7 @@ typedef ubyte bool;
 typedef	long	CHARACTER;
 typedef long	OBJECT;
 
+#include "config.h"
 #include <stdio.h>
 #include "util_mem.h"
 

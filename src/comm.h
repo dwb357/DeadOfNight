@@ -7,9 +7,11 @@
 * Copyright 1998-2001 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 20:59:25 $
-*  $Revision: 1.10 $
+*  $Date: 2001/05/20 01:32:02 $
+*  $Revision: 1.11 $
 ************************************************************************* */
+
+#include "structs.h"
 
 void send_to_all(const char *messg);
 void send_to_all_regardless(const char *messg);

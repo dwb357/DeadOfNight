@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:54 $
-*  $Revision: 1.14.2.1 $
+*  $Date: 2000/10/18 23:16:50 $
+*  $Revision: 1.15 $
  */
 
 #ifndef __EVENTS__
@@ -12,6 +12,8 @@
 #include "util_mem.h"
 #include <deque>
 #include <stdarg.h>
+
+#include "values.h"
 
 class event_t
 {

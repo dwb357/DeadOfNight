@@ -4,12 +4,13 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.14 $
+*  $Author: sedmonds $
+*  $Date: 2001/11/16 04:09:33 $
+*  $Revision: 1.15 $
 */
 
 #include <map>
+#include "structs.h"
 
 #define TAR_IGNORE	 (1<< 0)
 #define TAR_CHAR_ROOM	 (1<< 1)

@@ -2,12 +2,15 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:34 $
-*  $Revision: 1.10.2.1 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.11 $
 */
 
 #ifndef MAGICUTILS_H
 #define MAGICUTILS_H
+
+#include "structs.h"
+#include "utils.h"
 
 void SwitchStuff(char_data* giver, char_data* taker);
 void FailCharm(char_data* victim, char_data* ch);

@@ -4,10 +4,13 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/09/24 20:22:16 $
-*  $Revision: 1.50 $
+*  $Author: smith $
+*  $Date: 2001/11/24 11:15:14 $
+*  $Revision: 1.51 $
 */
+
+#include "structs.h"
+#include "utils.h"
 
 void slog(const char* str);
 void log(const char* str);

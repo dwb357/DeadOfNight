@@ -5,9 +5,11 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:40 $
-*  $Revision: 1.10.2.1 $
+*  $Date: 1999/12/08 08:57:19 $
+*  $Revision: 1.11 $
 */
+
+#include "structs.h"
 
 bool saves_spell(struct char_data* ch, word save_type, long immune_type);
 void stop_follower(struct char_data* ch, bool expire);

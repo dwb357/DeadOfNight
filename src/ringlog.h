@@ -2,11 +2,16 @@
  * Copr 1994-5 David W. Berry, All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:36 $
-*  $Revision: 1.4.2.1 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.5 $
  */
 #ifndef __RINGLOG__
 #define __RINGLOG__
+
+#include "config.h"
+#if USE_stdlib
+#include <stdlib.h>
+#endif
 
 typedef struct 
 {

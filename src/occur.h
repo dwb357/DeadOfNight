@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:50 $
-*  $Revision: 1.16 $
+*  $Author: smith $
+*  $Date: 2001/11/25 02:05:48 $
+*  $Revision: 1.17 $
  */
 #ifndef OCCUR_H
 #define OCCUR_H
@@ -12,6 +12,7 @@
 #include "events.h"
 #endif
 
+#include "structs.h"
 
 enum OccurType
 {

@@ -3,12 +3,14 @@
 * Copyright 1996 - David W. Berry - All Rights Reserved
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:36 $
-*  $Revision: 1.3.2.1 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.4 $
 ************************************************************************ */
 
 #ifndef __PROCESS_H
 #define __PROCESS_H
+
+#include <sys/types.h>
 
 #ifndef __cplusplus
 typedef struct process_t	process_t;

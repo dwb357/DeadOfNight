@@ -5,9 +5,11 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:53 $
-*  $Revision: 1.12.2.1 $
+*  $Date: 2000/10/18 23:16:50 $
+*  $Revision: 1.13 $
 */
+
+#include "structs.h"
 
 struct command_info
 {

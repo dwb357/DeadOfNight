@@ -1,9 +1,14 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:33 $
-*  $Revision: 1.8.2.1 $
+*  $Date: 1999/12/08 08:57:15 $
+*  $Revision: 1.9 $
 */
+
+#ifndef FIND_H
+#define FIND_H
+
+#include "structs.h"
 
 /* objects */
 obj_data *get_obj_in_list(const char *name, obj_list& list);
@@ -54,3 +59,4 @@ int generic_find(const char *arg, int bitvector, char_data *ch, char_data **tar_
 #define FIND_OBJ_WORLD    16
 #define FIND_OBJ_EQUIP    32
 
+#endif /* FIND_H */
