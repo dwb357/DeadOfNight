@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:14 $
-*  $Revision: 1.59 $
+*  $Author: smith $
+*  $Date: 2002/07/08 12:52:27 $
+*  $Revision: 1.60 $
 */
 #include "system.h"
 
@@ -37,6 +37,7 @@
 #include "spec.h"
 #include "multiclass.h"
 #include "util_num.h"
+#include "periodic.h"
 
 int PsiDamageSave(char_data* att, char_data* vict, int damage) {
     if(IsImmune(vict, IMM_PSIONIC))
