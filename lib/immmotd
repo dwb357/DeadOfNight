@@ -1,10 +1,16 @@
 			 ** IMMORTAL MOTD **
-			     16 Oct 1998
+			      1 Nov 1998
 
 1.  Reminder, if you're seeing this it's changed, so READ it.
 
-2.  Site bans should now be working on numeric addresses, let me know
+2.  Until further notice ALL mortal playing should be on
+    drahzi.greenwing.com 1234.  There's some substantial engine
+    changes there that must be checked out before being released on
+    the general public.  If you find problems with anything there,
+    please let me know.
+
+3.  Site bans should now be working on numeric addresses, let me know
     if you have any problems with them.
 
-3.  deadedit 0.20 is up now.
+4.  deadedit 0.20 is up now.
 
