@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:35 $
-*  $Revision: 1.19.2.1 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.20 $
  */
 
 #include "config.h"
@@ -24,7 +24,7 @@
 int NewSkillSave(struct char_data* ch, struct char_data* vic,
 		 int skillNo, int extraMods, long immunes)
 {
-    double skill = 1.0;		// default to a scaling factor of 1.0
+    double skill = 100.;	// default to a scaling factor of 1.0
     double chance;		// chance of NOT saving, ie., chance
 				// of the spell or whatever succeeding
 
