@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/12/19 20:46:55 $
-*  $Revision: 1.38 $
+*  $Date: 1998/01/01 09:43:26 $
+*  $Revision: 1.39 $
 */
 #include "config.h"
 
@@ -604,14 +604,17 @@ public:
 	m_proc = proc;
     }
 
+    ~rs_event_t(void)
+    {
+	m_proc->extra = 0;
+    }
+
     void process(int now)
     {
 	room_data*		rp = real_roomp(m_room);
     
 	if(rp)
 	    SaveRoomObjects(rp);
-
-	m_proc->extra = 0;
 
 	delete this;
     }

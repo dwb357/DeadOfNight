@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/09 22:56:06 $
-*  $Revision: 1.39 $
+*  $Date: 1998/01/21 05:48:39 $
+*  $Revision: 1.40 $
  */
 
 #include "config.h"
@@ -63,7 +63,7 @@ void zone_room_flags(int rnum, room_data *rp, void *data);
 void cleanout_room(struct room_data *rp)
 {
     int	i;
-    struct extra_descr_data *exptr, *nptr;
+    struct extra_descr_data *exptr;
     
     OccurToRoom(rp, 0, occurDelete, 0, NULL);
     
@@ -72,21 +72,15 @@ void cleanout_room(struct room_data *rp)
 	FREE(rp->description);
     for (i=0; i<6; i++)
 	if (rp->dir_option[i]) {
-	    if(rp->dir_option[i]->general_description)
-		FREE(rp->dir_option[i]->general_description);
-	    if(rp->dir_option[i]->keyword)
-		FREE(rp->dir_option[i]->keyword);
-	    FREE(rp->dir_option[i]);
+	    free_dir(rp->dir_option[i]);
 	    rp->dir_option[i] = NULL;
 	}
     
-    for (exptr=rp->ex_description; exptr; exptr = nptr) {
-	nptr = exptr->next;
-	ss_free(exptr->keyword);
-	ss_free(exptr->description);
-	FREE(exptr);
+    while((exptr = rp->ex_description) != NULL)
+    {
+	rp->ex_description = exptr->next;
+	free_extra_descr(exptr);
     }
-    rp->ex_description = NULL;
 
     /* no dangling events */
     if(rp->tele_event)
@@ -1201,9 +1195,19 @@ room_data::~room_data(void)
     while(char_data* ch = lurkers)
 	extract_char(ch);
 
+    /* death records */
+    while((md = deaths) != NULL)
+    {
+	deaths = md->next;
+	FREE(md);
+    }
+    
     /* free up memory */
     if(specials)
+    {
 	OccurToRoom(this, NULL, occurFree, 0, NULL);
+	OccurToRoom(this, NULL, occurDelete, 0, NULL);
+    }
 
     /* free the special proc structures */
     while(SpecialProc* proc = specials)
