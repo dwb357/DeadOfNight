@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/04/17 22:54:55 $
-*  $Revision: 1.188 $
+*  $Date: 1999/06/06 20:13:28 $
+*  $Revision: 1.189 $
 */
 
 #include "config.h"
@@ -2735,7 +2735,12 @@ int get_speed(char_data* ch)
     attack_counts_t *ptr;
 
     if(IS_NPC(ch))
+    {
+	if(IS_PC(ch))
+	    return min(ch->mult_att, 5);
+
 	return ch->mult_att;
+    }
     
     if(GET_TRUST(ch) >= TRUST_IMP)
 	return PULSE_VIOLENCE;
