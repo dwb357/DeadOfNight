@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/30 18:10:10 $
-*  $Revision: 1.44.4.1 $
+*  $Date: 2000/01/14 18:49:46 $
+*  $Revision: 1.45 $
 */
 #include "config.h"
 
@@ -898,7 +898,7 @@ void forge_weapon(struct char_data *ch, char* args)
     const forge_info_t* info;
     char buf[MAX_INPUT_LENGTH];
 
-    if(!can_do(ch, SKILL_FORGE, true)) // can they even use the forge skill?
+    if(!can_do(ch, SKILL_FORGE, false)) // can they even use the forge skill?
 	return;
 
     args = one_argument(args, buf); // find out what they want to make
@@ -1046,7 +1046,7 @@ void repair_weapon(char_data* ch, obj_data* obj)
 	print_ch(ch, "You pay %d gold for materials.\n\r", cost);
     }
 
-    act("$N fiddles with $p.", TRUE, ch, obj, NULL, TO_ROOM);
+    act("$n fiddles with $p.", TRUE, ch, obj, NULL, TO_ROOM);
 
     if(number(1, 100) < ch->skills[SKILL_REPAIR].learned)
     {
