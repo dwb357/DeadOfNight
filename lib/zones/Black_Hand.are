@@ -76,7 +76,7 @@ use~
 0 0 0 0
 1 1 0
 P
-board -guild=13 -remove=6 -read=1 -write=1
+board -guild=13 -write=1 -read=1 -remove=6
 #ZONE
 #1
 Black Hand~
