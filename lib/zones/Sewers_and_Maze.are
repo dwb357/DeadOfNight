@@ -3615,7 +3615,7 @@ around.
 S
 #2935
 Cave turning-point~
-  The mud are getting deeper.  You are wondering, 'Would it be an
+  The mud is getting deeper.  You are wondering, 'Would it be an
 idea to leave, before I disappear?  '.  To the south you notice a
 flat round stone are blocking the way.  To the west you can see mud. 
 ~
@@ -3705,7 +3705,7 @@ S
 #2939
 The long tunnel~
   Here There is almost no mud, as you stand at the top of a small
-rock. Just beside you there are a sign which says 'WARNING!  The worms
+rock. Just beside you there is a sign which says 'WARNING!  The worms
 are dangerous!  '. 
 ~
 46 9 1
@@ -3722,8 +3722,8 @@ The tunnel goes a little downwards.
 S
 #2940
 The hot room~
-  You are very surprised, as this room for a change are hot instead
-of cold.  To the north it goes downwards into some mud.  There are
+  You are very surprised, as this room for a change is hot instead
+of cold.  To the north it goes downwards into some mud.  There is
 also an exit to the west. 
 ~
 46 9 1
@@ -3928,7 +3928,7 @@ S
 #2950
 The square lair~
   You are standing in the north-west part of the lair.  Here's another
-sign.  There are a exit from the lair to the north. 
+sign.  There is an exit from the lair to the north. 
 ~
 46 9 1
 D0
@@ -3948,7 +3948,7 @@ another part of the lair.
 0 -1 2951
 E
 sign~
-The sign says 'I'm wandering around in a everlasting tale,
+The sign says 'I'm wandering around in an everlasting tale,
                seeking the light to regain my pride
                            Corama...
 ~
@@ -4208,8 +4208,8 @@ there.
 S
 #2962
 The glittering room~
-  This room are all bright.  In the walls you can see some
-silver. Exits are: West, east and south. 
+  This room is all bright.  In the walls you can see some
+silver. There are exits to the west, east, and south. 
 ~
 46 8 1
 D1
@@ -4248,9 +4248,9 @@ implementated yet....'
 S
 #2964
 End of long tunnel~
-  You are at a end of a long tunnel.  Right in front of you, you can
+  You are at the end of a long tunnel.  Right in front of you, you can
 see a grey mass.  To the east you can see a tremendous long tunnel,
-but you know that, you has just been there. 
+but you know that, you have just been there. 
 ~
 46 9 5
 D1
@@ -4271,7 +4271,7 @@ S
 #2965
 Stair-room~
   You are standing in a small room.  Drawings of faces in pain are
-on the walls.  You can fell darkness is ruling the place.  there is
+on the walls.  You can feel the darkness ruling the place.  there is
 one exit: south. 
 ~
 46 9 1
