@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:08 $
-*  $Revision: 1.18 $
+*  $Date: 1998/01/11 23:41:51 $
+*  $Revision: 1.19 $
 */
 #include "config.h"
 
@@ -373,7 +373,7 @@ void raw_open_door(struct char_data *ch, int dir)
     if (back->keyword && !IS_SET(back->exit_info, EX_SECRET))
     {
       sprintf(buf, "The %s is opened from the other side.\n\r",
-	      fname(back->keyword));
+	      back->keyword);
       send_to_room(buf, exitp->to_room);
     } else {
       send_to_room("The door is opened from the other side.\n\r",
@@ -391,7 +391,7 @@ void slam_into_wall( struct char_data *ch, struct room_direction_data *exitp)
     if (IS_SET(exitp->exit_info, EX_SECRET)) {
       strcpy(doorname, "wall");
     } else {
-      strcpy(doorname, fname(exitp->keyword));
+      strcpy(doorname, exitp->keyword);
     }
   } else {
     strcpy(doorname, "barrier");
@@ -485,9 +485,9 @@ void do_doorbash( struct char_data *ch, char *arg, int cmd)
 	  unlock and open the door
 	  */
 	act("$n slams into the $T, and it bursts open!",
-	    FALSE, ch, 0, (void*) fname(exitp->keyword), TO_ROOM);
+	    FALSE, ch, 0, (void*) exitp->keyword, TO_ROOM);
 	print_ch(ch, "You slam into the %s, and it bursts open!\n\r", 
-		 fname(exitp->keyword));
+		 exitp->keyword);
 	raw_unlock_door(ch, exitp, dir);
 	raw_open_door(ch, dir);
 	use_hp(ch, number(1, 5));

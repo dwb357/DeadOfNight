@@ -6,9 +6,9 @@
 *  Using *any* part of DikuMud without having read license.doc is         *
 *  violating our copyright.                                               *
 *
-*  $Author: dwbx $
-*  $Date: 1998/03/23 01:08:48 $
-*  $Revision: 1.36 $
+*  $Author: dwb $
+*  $Date: 1998/04/20 19:02:44 $
+*  $Revision: 1.37 $
 ************************************************************************* */
 
 #include "config.h"
@@ -903,7 +903,7 @@ void expand_act(struct char_data* to, const char* str, char* buf,
 		i = vict_obj ? (char *) vict_obj : "<VOID>";
 		break;
 	    case 'F':
-		i = vict_obj ? fname((char *) vict_obj) : "<VOID>";
+		i = vict_obj ? (char *) vict_obj : "<VOID>";
 		break;
 	    case '$':
 		i = "$"; 

@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/03/03 23:59:12 $						  *
-*  $Revision: 1.19 $							  *
+*  $Date: 1998/06/06 03:26:19 $						  *
+*  $Revision: 1.20 $							  *
 */
 
 #include "config.h"
@@ -333,32 +333,6 @@ int isname(const char *str, const char *namelist)
   
   return 1;
 }
-
-char *fname(char *namelist)
-{
-    static char holder[30];
-    register char *point;
-    register char* ptr = namelist;
-    
-    if(!namelist)
-	return 0;
-  
-    for (point = holder ; isalpha(*ptr); ptr++, point++)
-    {
-	if(point >= (holder + sizeof(holder) - 1))
-	{
-	    print_log("fname -- argument too long: \"%s\"", namelist);
-	    break;
-	}
-	
-	*point = *ptr;
-    }
-    
-    *point = '\0';
-  
-    return(holder);
-}
-
 
 int split_string(char *str, char *sep, char **argv)
 {

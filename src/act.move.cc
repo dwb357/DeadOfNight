@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:26:49 $
-*  $Revision: 1.39 $
+*  $Date: 1998/01/29 04:51:37 $
+*  $Revision: 1.40 $
  ************************************************************************* */
 
 #include "config.h"
@@ -88,7 +88,7 @@ int ValidMove( struct char_data *ch, int cmd)
 	    NotLegalMove(ch);
 	else if(exitp->keyword)
 	    print_ch(ch, "The %s seems to be closed.\n\r",
-		     fname(exitp->keyword));
+		     exitp->keyword);
 	else
 	    send_to_char("The door seems to be closed.\n\r", ch);
       
@@ -668,7 +668,7 @@ void open_door(struct char_data *ch, int dir)
     REMOVE_BIT(exitp->exit_info, EX_CLOSED);
     if (exitp->keyword) {
 	if (!IS_SET(exitp->exit_info, EX_SECRET)) {
-	    sprintf(buf, "$n opens the %s", fname(exitp->keyword));
+	    sprintf(buf, "$n opens the %s", exitp->keyword);
 	    act(buf, FALSE, ch, 0, 0, TO_ROOM);
 	} else {
 	    act("$n reveals a hidden passage!", FALSE, ch, 0, 0, TO_ROOM);
@@ -687,7 +687,7 @@ void open_door(struct char_data *ch, int dir)
 	    if (back->keyword)	
 	    {
 		act("The $T is opened from the other side.\n\r",
-		    FALSE, rp->people, 0, fname(back->keyword),
+		    FALSE, rp->people, 0, back->keyword,
 		    ACT_TO_ROOM|ACT_TO_CHAR);
 	    }
 	    else
@@ -946,7 +946,7 @@ void do_close(struct char_data *ch, char *argument, int cmd)
 		SET_BIT(back->exit_info, EX_CLOSED);
 		
 		sprintf(buf, "The %s closes quietly.\n\r",
-			back->keyword ? fname(back->keyword) : "door");
+			back->keyword ? back->keyword : "door");
 		send_to_room(buf, exitp->to_room);
 	    }						 
 	}

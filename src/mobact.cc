@@ -4,8 +4,8 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/06 01:47:32 $
-*  $Revision: 1.27 $
+*  $Date: 1998/02/06 02:37:30 $
+*  $Revision: 1.28 $
  ************************************************************************* */
 
 #include "config.h"
@@ -233,7 +233,7 @@ int MobScavenge(struct char_data *ch)
       obj_to_char(best_obj, ch);
       act("$n gets $p.",FALSE,ch,best_obj,0,TO_ROOM);
       if((!CAN_WEAR(best_obj, WEAR_ONHAND)) && (can_wear_test(ch,best_obj))) 
-	do_wear(ch,fname(OBJ_NAME(best_obj)),0); /*** wear item ***/
+	do_wear(ch,OBJ_NAME(best_obj),0); /*** wear item ***/
       return TRUE;
     }
   }

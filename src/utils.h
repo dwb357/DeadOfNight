@@ -6,8 +6,8 @@
 *  Usage: Utility macros                                                  *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:09:16 $
-*  $Revision: 1.26 $
+*  $Date: 1998/02/16 00:05:57 $
+*  $Revision: 1.27 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -252,7 +252,7 @@ void WAIT_STATE(struct char_data* ch, int cycle);
                          OBJ_SHORT(obj) : "something")
 
 #define OBJN(obj, vict) (CAN_SEE_OBJ((vict), (obj)) ? \
-			 fname(OBJ_NAME(obj)) : "something")
+			 OBJ_NAME(obj) : "something")
 
 #define OUTSIDE(ch) (!IS_SET(real_roomp((ch)->in_room)->room_flags,INDOORS))
 
