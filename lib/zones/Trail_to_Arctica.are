@@ -509,9 +509,9 @@ A
 #ROOMS
 #2450
 Forest trail~
-  As you wander down the trail, you notice small animals darting
-through the brush.  The trees seem larger and more crowded here and
-you notice that there has been a slight drop in the temperature. 
+  As you wander down the trail, you notice small animals darting through
+the brush.  The trees seem larger and more crowded here and you notice
+that there has been a slight drop in the temperature. 
 ~
 68 5 2
 D0
@@ -522,6 +522,10 @@ D2
 ~
 ~
 0 -1 1992
+D1
+~
+~
+0 0 12551
 S
 #2451
 A small meadow~
