@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/01 02:18:12 $
-*  $Revision: 1.53 $
+*  $Date: 1996/04/01 02:23:58 $
+*  $Revision: 1.54 $
  ***************************************************************************/
 
 #include "config.h"
@@ -966,7 +966,6 @@ void do_look(struct char_data *ch, char *argument, int)
   int j, bits, temp;
   int numberofexits=0;
   int door;
-  bool found;
   struct room_data *rp;
   struct obj_data *tmp_object, *found_object;
   struct char_data *tmp_char;
@@ -1024,7 +1023,6 @@ void do_look(struct char_data *ch, char *argument, int)
     }
     
 
-    found = FALSE;
     tmp_object = 0;
     tmp_char	 = 0;
     tmp_desc	 = 0;
@@ -1134,7 +1132,8 @@ void do_look(struct char_data *ch, char *argument, int)
     case 7 : {
       if (*arg2) {
 	bits = generic_find(arg2, FIND_OBJ_INV | FIND_OBJ_ROOM |
-			    FIND_OBJ_EQUIP | FIND_CHAR_ROOM, ch, &tmp_char, &found_object);
+			    FIND_OBJ_EQUIP | FIND_CHAR_ROOM, 
+			    ch, &tmp_char, &found_object);
 	if (tmp_char) {
 	  show_char_to_char(tmp_char, ch, 1, 1);
 	  if (ch != tmp_char) {
@@ -1148,72 +1147,60 @@ void do_look(struct char_data *ch, char *argument, int)
 	   */
 	
 	/* Extra description in room?? */
-	if (!found) {
-	  tmp_desc = find_ex_description(arg2, 
+	tmp_desc = find_ex_description(arg2, 
 					 rp->ex_description);
 	  if (tmp_desc) {
-	    page_string(ch->desc, tmp_desc, 0);
+	    page_string(ch->desc, tmp_desc, 1);
 	    return; 
 	  }
-	}
 	
 	/* extra descriptions in items */
 	
 	/* Equipment Used */
-	if (!found) {
-	  for (j = 0; j< MAX_WEAR && !found; j++) {
-	    if (ch->equipment[j]) {
-	      if (CAN_SEE_OBJ(ch,ch->equipment[j])) {
+	  for (j = 0; j< MAX_WEAR ; j++) {
+	    if (ch->equipment[j] && CAN_SEE_OBJ(ch,ch->equipment[j])) {
 		tmp_desc = find_ex_description(arg2, 
-					       ch->equipment[j]->ex_description);
+				       ch->equipment[j]->ex_description);
 		if (tmp_desc) {
 		  page_string(ch->desc, tmp_desc, 1);
-		  found = TRUE;
+		  return;
 		}
-	      }
 	    }
 	  }
-	}
+
 	/* In inventory */
-	if (!found) {
 	  for(tmp_object = ch->carrying; 
-	      tmp_object && !found; 
+	      tmp_object ; 
 	      tmp_object = tmp_object->next_content) {
 	    if (CAN_SEE_OBJ(ch, tmp_object)) {
 	      tmp_desc = find_ex_description(arg2, 
 					     tmp_object->ex_description);
 	      if (tmp_desc) {
 		page_string(ch->desc, tmp_desc, 1);
-		found = TRUE;
+		return;
 	      }
 	    }
 	  }
-	}
+
 	/* Object In room */
-	
-	if (!found) {
 	  for(tmp_object = rp->contents; 
-	      tmp_object && !found; 
+	      tmp_object ; 
 	      tmp_object = tmp_object->next_content) {
 	    if (CAN_SEE_OBJ(ch, tmp_object)) {
 	      tmp_desc = find_ex_description(arg2, 
 					     tmp_object->ex_description);
 	      if (tmp_desc) {
 		page_string(ch->desc, tmp_desc, 1);
-		found = TRUE;
+		return;
 	      }
 	    }
 	  }
-	}
+
 	/* wrong argument */
 	if (bits) {		/* If an object was found */
-	  if (!found)
 	    show_obj_to_char(found_object, ch, 5); 
-	  /* Show no-description */
-	  else
-	    show_obj_to_char(found_object, ch, 6); 
 	  /* Find hum, glow etc */
-	} else if (!found) {
+	} else {
 	  send_to_char("You do not see that here.\n\r", ch);
 	}
       } else {
