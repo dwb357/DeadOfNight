@@ -28,12 +28,6 @@ create CGuild
 	entry		15
 end
 create CGuild
-	number		7
-	name		"Ebony Flame"
-	master		"Harbinger"
-	entry		15
-end
-create CGuild
 	number		8
 	name		"BlOoDMaGeS"
 	master		"Venek"
