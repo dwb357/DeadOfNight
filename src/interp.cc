@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.96 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/14 05:47:17 $
+*  $Revision: 1.97 $
 */
 
 #include "config.h"
@@ -118,7 +118,7 @@ void hide_test(char_data *ch, int cmd)
 			80, 81, 82, /*idea, bug, typo*/
 			153 /*hide*/, 156 /* steal */,
 			164 /* practise */, 168 /*info*/, 170 /*practice*/,
-			174 /*levels*/, 189 /*reply*/,
+			174 /*levels*/, 186 /*ooc*/, 189 /*reply*/,
 			193 /*set*/, 200 /*wizlist*/,
 			201 /*consider*/, 212 /*credits*/,
 			215 /*deafen*/, 234 /*whozone*/,

@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
+*  $Author: smith $
 */
 #include "config.h"
 
@@ -131,7 +131,7 @@ void do_ration(COMMAND_ARGS)
     snprintf(buffer,sizeof(buffer),"Ration%s",OBJ_SHORT(corpse)+10);
     food->short_description = buffer;
     food->action_description = buffer;
-    snprintf(arg2,sizeof(arg2),"A %s is lying on the ground.",buffer);
+    snprintf(arg2,sizeof(arg2),"A %s is lying on the ground.\n\r",buffer);
     food->description = arg2;
     corpse->weight = corpse->weight-50;
     i=number(1,12);
