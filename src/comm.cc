@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/28 01:05:12 $
-*  $Revision: 1.43 $
+*  $Date: 1998/12/30 00:37:38 $
+*  $Revision: 1.44 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1331,6 +1331,9 @@ void check_idling(char_data *ch)
 {
     descriptor_data* d;
     
+    if(!IS_PC(ch))
+	return;
+
     if(++ch->timer > 27)
     {
 	obj_cost cost;
