@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/19 01:28:50 $
-*  $Revision: 1.82 $
+*  $Date: 1998/07/23 04:02:43 $
+*  $Revision: 1.83 $
 */
 
 #include "config.h"
@@ -336,7 +336,7 @@ int WeaponGuy(struct char_data* targ,  struct char_data *ch,
 
     cost *= nw->value[2] - obj->value[2];
 
-    cost /= obj->value[1];  
+    cost /= nw->value[2];
 
     if((super = (GET_MAX_LEVEL(targ) > 25))) /* super repair guy */
 	cost *= 2;
