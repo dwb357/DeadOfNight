@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/03 20:21:13 $
-*  $Revision: 1.49 $
+*  $Date: 1998/12/30 00:37:04 $
+*  $Revision: 1.50 $
 */
 
 #include "config.h"
@@ -35,6 +35,7 @@
 #include "util_mem.h"
 #include "utils.h"
 #include "periodic.h"
+#include "CGuild.h"
 
 #ifdef __cplusplus
 extern "C"
@@ -501,18 +502,15 @@ protected:
     int		mLimited;
     int		mLimit;
     int		mHome;
+    char*	mGuildName;
+    int		mGuild;
 
     static base_special_procedure::option_list	mOptions[];
     
 public:
-    receptionist_object(char_data* rp, char*& options)
-	: special_procedure<char_data>(rp)
-    {
-	if(!parse_options(options, mOptions))
-	    usage(rp);
-    }
-
+    receptionist_object(char_data* rp, char*& options);
     ~receptionist_object(void) {
+	kill_options(mOptions);
     }
 
     virtual bool Enter(char_data* targ, char_data* ch,
@@ -562,7 +560,14 @@ public:
 		FALSE, targ, 0, 0, TO_ROOM);
 	    return TRUE;
 	}
-    
+
+	if(mGuild >= 0 && ch->guild != mGuild)
+	{
+	    act("$n says, 'I can't seem to find your membership!'",
+		FALSE, targ, 0, 0, TO_ROOM);
+	    return TRUE;
+	}
+
 	switch(cmd)
 	{
 	case 92:
@@ -712,8 +717,31 @@ base_special_procedure::option_list	receptionist_object::mOptions[] = {
 	       receptionist_object::mLimited, DEFAULT_RENT_LIMITED),
     BSP_OPTION("-limit", opt_int, receptionist_object::mLimit, MAX_OBJ_SAVE),
     BSP_OPTION("-home", opt_int, receptionist_object::mHome, 0),
+    BSP_OPTION("-guild", opt_str, receptionist_object::mGuildName, 0),
     { NULL }
 };
+
+receptionist_object::receptionist_object(char_data* rp, char*& options)
+: special_procedure<char_data>(rp)
+{
+    if(!parse_options(options, mOptions))
+    {
+	usage(rp);
+	return;
+    }
+
+    if(mGuildName)
+    {
+	CGuild* guild = CGuild::FindGuild(mGuildName);
+
+	if(!guild)
+	    print_log("receptionist: unknown guild: %s", mGuildName);
+	else
+	    mGuild = guild->Number();
+    }
+    else
+	mGuild = -1;
+}
 
 int receptionist(char_data *targ, char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
