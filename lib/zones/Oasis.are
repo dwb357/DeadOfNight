@@ -2597,7 +2597,7 @@ G 1     3557     1          drow mage hold cell key
 M 0     3550     6     3633    up to six guardians, one loads key
 G 1     3555     1          talonus key on guardian
 *                      mobiles with objects
-M 0     3561     1     3644    ; Talonus -> Talonus J Karpathos
+M 0     3561     1     3642    ; Talonus -> Talonus J Karpathos
 E 1     3550     2     16    ; talonus sword
 M 0     3560     1     3591    ; Dragosani -> Dragosani's Sanctuary
 E 1     3551     0     16    ; staff of electrum
@@ -2670,8 +2670,8 @@ M 0     3570     8     3605
 M 0     3570     8     3605
 M 0     3570     8     3609
 M 0     3570     8     3609
-*                      slaves, up to six at 3651 and 3563
-M 0     3571     6     3651
+*                      slaves, up to six at 3649 and 3563
+M 0     3571     6     3649
 M 0     3571     6     3563
 *                      shadow demons, up to 10 at 3629 and 3632
 M 0     3572     10     3629
@@ -2687,8 +2687,8 @@ M 0     3577     10     3643
 G 1     3559     5
 P 1     3560     5     3559
 M 0     3577     10     3643
-M 0     3577     10     4648
-M 0     3577     10     4648
+M 0     3577     10     3648
+M 0     3577     10     3648
 M 0     3580     5     3562    harem girls, up to five
 E 1     3561     3     21
 *                      stone golems - up to four, rooms 3574 and 3576
