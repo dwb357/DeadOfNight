@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/19 05:49:15 $
-*  $Revision: 1.13 $
+*  $Date: 1997/01/01 22:57:04 $
+*  $Revision: 1.14 $
 ************************************************************************* */
 
 #include "config.h"
@@ -33,6 +33,7 @@
 #include "race.h"
 #include "util_mem.h"
 #include "utils.h"
+#include "sblock.h"
 
 #define SHOP_FILE "tinyworld.shp"
 #define MAX_TRADE 5
@@ -65,6 +66,8 @@ struct shop_data
 
 struct shop_data *shop_index;
 int number_of_shops;
+
+int shop_find(int nr);
 
 int is_ok(struct char_data *keeper, struct char_data *ch, int shop_nr)
 {
@@ -477,10 +480,7 @@ int shop_keeper(struct char_data *targ, struct char_data *ch,
     {
       
     case occurCommand:
-	for(shop_nr = number_of_shops -1 ;
-	    shop_nr >= 0 && shop_index[shop_nr].keeper != targ->nr; 
-	    shop_nr--)
-	    ;
+	shop_nr = shop_find(targ->nr);
 	
 	if(shop_nr < 0)
 	    break;
@@ -664,3 +664,54 @@ void show_bought(struct char_data* who, struct obj_data* what,
     }
 }
 
+int shop_find(int nr)
+{
+    int	shop_nr;
+    
+    for(shop_nr = number_of_shops -1 ;
+	shop_nr >= 0 && shop_index[shop_nr].keeper != nr; 
+	shop_nr--)
+	;
+
+    return shop_nr;
+}
+
+void check_shops(char_data* ch)
+{
+    char_data*	mob;
+    void*		proc = MobProcByName("shop_keeper");
+    string_block	sb;
+    
+    EACH_CHARACTER(iter, mob)
+    {
+	if(MobHasProc(mob, proc))
+	{
+	    shop_data*	data = shop_index + shop_find(mob->nr);
+
+	    if(data < shop_index)
+		sb.printf("Mob %d is shop_keeper but no shop\n\r", 
+			  MobVnum(mob));
+	    else
+	    {
+		for(int i = 0 ; i < MAX_PROD ; ++i)
+		{
+		    if(data->producing[i] > 0)
+		    {
+			obj_data*	o;
+		    
+			for(o = mob->carrying ; o ; o = o->next_content)
+			    if(o->item_number == data->producing[i])
+				break;
+		    
+			if(!o)
+			    sb.printf("Mob %d doesn't have %d\n\r",
+				      MobVnum(mob), data->producing[i]);
+		    }
+		}
+	    }
+	}
+    }
+    END_AITER(iter);
+
+    sb.page_string(ch);
+}

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/19 05:49:14 $
-*  $Revision: 1.89 $
+*  $Date: 1996/12/30 03:31:19 $
+*  $Revision: 1.90 $
 ************************************************************************* */
 
 #include "config.h"
@@ -58,6 +58,7 @@
 #include "vnum.h"
 #include "process.h"
 #include "actor.h"
+#include "shop.h"
 
 #ifdef __cplusplus
 extern "C"
@@ -3638,7 +3639,10 @@ void do_show(char_data *ch, char *argument, int cmd)
 	    object_iterate(show_obj_key, &sis);	    
 	}
     }
-
+    else if(is_abbrev(buf, "shoperr"))
+    {
+	check_shops(ch);
+    }
     else
     {
 	sb.append("Usage:\n\r"

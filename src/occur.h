@@ -114,4 +114,16 @@ bool OccurToRoom(struct room_data* targ,
 		 long subType,
 		 const char* argument);
 
+int	AddMobProc(struct char_data* mob, const char* name);
+int	AddObjProc(struct obj_data* obj, const char* name);
+int	AddRoomProc(struct room_data* room, const char* name);
+
+int	MobHasProc(struct char_data* mob, void* proc);
+int	ObjHasProc(struct obj_data* obj, void* proc);
+int	RoomHasProc(struct room_data* room, void* proc);
+
+MobOccurHandler		MobProcByName(const char* name);
+ObjOccurHandler		ObjProcByName(const char* name);
+RoomOccurHandler	RoomProcByName(const char* name);
+
 #endif

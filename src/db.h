@@ -5,9 +5,9 @@
 *  file: db.h , Database module.                          Part of DIKUMUD *
 *  Usage: Loading/Saving chars booting world.                             *
 *
-*  $Author: dwb $
-*  $Date: 1996/11/16 07:15:31 $
-*  $Revision: 1.23 $
+*  $Author: egreen $
+*  $Date: 1996/12/13 05:45:22 $
+*  $Revision: 1.24 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -211,16 +211,18 @@ void RecZwriteObj(FILE* fp, struct obj_data* o);
 void RoomLoad(char_data* ch, int start, int end, const char* fname);
 void RoomSave(char_data* ch, int start, int end, const char* fname);
 
-int real_object(int virt);
-int real_mobile(int virt);
 int real_script(int virt);
-int virt_object(int real);
-int virt_mobile(int real);
 int virt_script(int real);
+
+int real_object(int virt);
+int virt_object(int real);
 int ObjVnum(struct obj_data *o);
-int MobVnum(struct mob_data *m);
 typedef void (*obj_iterate_func)(int index, obj_data* obj, void *c_data);
 void object_iterate(obj_iterate_func func, void *cdata);
+
+int real_mobile(int virt);
+int virt_mobile(int real);
+int MobVnum(struct char_data *m);
 
 void init_world(void);
 void close_world(void);
@@ -363,14 +365,6 @@ void queue_mobile_activity(struct char_data* mob);
 void cancel_mobile_activity(struct char_data* mobile);
 
 int is_empty(int zone_nr);
-
-int	AddMobProc(struct char_data* mob, const char* name);
-int	AddObjProc(struct obj_data* obj, const char* name);
-int	AddRoomProc(struct room_data* room, const char* name);
-
-int	MobHasProc(struct char_data* mob, void* proc);
-int	ObjHasProc(struct obj_data* obj, void* proc);
-int	RoomHasProc(struct room_data* room, void* proc);
 
 SpecialProc*	ProcInList(SpecialProc* head, void* proc);
 

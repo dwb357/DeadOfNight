@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/05/19 05:06:26 $
-*  $Revision: 1.13 $
+*  $Date: 1996/07/03 05:46:08 $
+*  $Revision: 1.14 $
 */
 
 #include "config.h"
@@ -226,16 +226,19 @@ void event_free(event_t*)
 {
 }
 
-void AddMobProc(char_data*, char const*)
+int AddMobProc(char_data*, char const*)
 {
+    return 0;
 }
 
-void AddObjProc(obj_data*, char const*)
+int AddObjProc(obj_data*, char const*)
 {
+    return 0;
 }
 
-void AddRoomProc(room_data*, char const*)
+int AddRoomProc(room_data*, char const*)
 {
+    return 0;
 }
 
 bool OccurToMob(char_data*, char_data*, OccurType, long, const char*)

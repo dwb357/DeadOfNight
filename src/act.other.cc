@@ -3,9 +3,9 @@
 *  Usage : Other commands.                                                *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/11/30 06:02:01 $
-*  $Revision: 1.26 $
+*  $Author: egreen $
+*  $Date: 1996/12/06 07:33:36 $
+*  $Revision: 1.27 $
 ************************************************************************* */
 
 #include "config.h"
@@ -42,6 +42,7 @@
 #include "utils.h"
 #include "unistd.h"
 #include "sblock.h"
+#include "shop.h"
 
 /* external declarations we shouldn't have to make... */
 #ifdef __cplusplus
