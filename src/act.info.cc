@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/01 01:16:22 $
-*  $Revision: 1.52 $
+*  $Date: 1996/04/01 02:18:12 $
+*  $Revision: 1.53 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2257,7 +2257,7 @@ void do_herolist(struct char_data *ch, char *argument, int cmd)
       append_to_string_block(&herolist, buf);
     }
 
-    center(buf, "***** ***** ***** *****\n\r", 41);
+    center(buf, "***** *****  ***** *****\n\r", 41);
     append_to_string_block(&immherolist, buf);
     append_to_string_block(&herolist, buf);
   }
