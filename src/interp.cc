@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/01/02 12:42:17 $
-*  $Revision: 1.124.2.2 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -559,7 +559,7 @@ void nanny_password(descriptor_data* d, const char* arg)
 	    {
 		tmp_char = new char_data;
 		tmp_char->name = d->name;
-		tmp_char->short_descr = d->name;
+		tmp_char->short_descr = d->name.capitalize();
 		tmp_char->password = arg;
 
 		set_descriptor(tmp_char, d);
