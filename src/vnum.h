@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/03/25 07:47:52 $
-*  $Revision: 1.10 $
+*  $Date: 1996/03/26 04:43:15 $
+*  $Revision: 1.11 $
 */
 
 #ifndef VNUM_H
@@ -57,6 +57,16 @@
   *******************/
 
 #define MOB_KILLER		431	/* PHANTASMAL KILLER */
+
+/********************
+  Used in board.cc
+  *******************/
+
+#define BOARD_IMP		400
+#define BOARD_PC		401
+#define BOARD_QUEST		402
+#define BOARD_WIZ		403
+#define BOARD_MORTAL		404
 
 /* spec_mobs.c */
 /* new thalos */
