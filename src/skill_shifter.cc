@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/25 05:53:20 $
-*  $Revision: 1.13.2.1 $
+*  $Date: 1997/06/25 06:22:01 $
+*  $Revision: 1.14 $
 */
 #include "config.h"
 
@@ -374,6 +374,8 @@ void do_cocoon(struct char_data *ch, char *arg, int cmd)
 
 char_data* shift_mob(char_data* ch, char_data* target)
 {
+    char_data* mob;
+
     if (IS_PC(target)) 
     {
 	send_to_char("Shifting into players is not permitted.\n\r",ch);
@@ -452,7 +454,10 @@ char_data* shift_mob(char_data* ch, char_data* target)
     act("$n reaches out and touches $N, melding $s form to mimic $M!",
 	TRUE,ch,0,target,TO_ROOM);
 
-    return new char_data(target);
+    if((mob = new char_data(target)) != NULL)
+	char_to_world(mob);
+
+    return mob;
 }
 
 char_data* shift_corpse(char_data* ch, obj_data* corpse)
@@ -548,7 +553,6 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
 	ch = temp_ch;
     }
 
-    char_to_world(mob);
     char_to_room(mob, ch->in_room);
 
     if (ch->master)
