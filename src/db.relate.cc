@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/09/07 22:24:00 $
-*  $Revision: 1.59 $
+*  $Date: 2002/09/19 04:20:59 $
+*  $Revision: 1.60 $
  */
 
 #include "system.h"
@@ -63,7 +63,7 @@ void obj_from_obj(obj_data *obj) {
         obj_from->contains.erase(obj->Ident());
 
 	obj_from->cont_weight -= GET_OBJ_WEIGHT(obj);
-	if(obj_from->cont_weight <= 0)
+	if(obj_from->cont_weight < 0)
 	{
 	    obj_from->cont_weight = 0;
 	    print_log("Bad cont_weight change on an object %s #%d #o%d",
