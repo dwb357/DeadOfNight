@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/31 07:36:56 $
-*  $Revision: 1.23 $
+*  $Date: 1998/12/31 09:30:23 $
+*  $Revision: 1.24 $
 */
 #include "config.h"
 
@@ -189,7 +189,6 @@ public:
 	
 	    if(m_reverse)
 	    {
-		ch->alignment = max(-1000, ch->alignment - 50);
 		if(RoomHasProc(rp, god_protected))
 		{
 		    act("$N is hit by a bolt of lightning from the blue.",
@@ -203,19 +202,14 @@ public:
 		else if(IS_SET(rp->room_flags, CIVILIZED))
 		    send_to_char("Nothing happens.\n\r", ch);
 		else
-		{
-		    ch->alignment = max(-1000, ch->alignment - 50);
 		    REMOVE_BIT(rp->room_flags, SACRED);
-		}
 	    }
 	    else
 	    {
 		if(IS_SET(rp->room_flags, CIVILIZED))
 		    send_to_char("Nothing happens.\n\r", ch);
 		else
-		{
 		    SET_BIT(rp->room_flags, SACRED);
-		}
 
 		StartVampire(rp);
 	    }
