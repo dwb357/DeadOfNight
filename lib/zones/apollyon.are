@@ -19,6 +19,10 @@ D3
 ~
 ~
 0 0 10103
+D5
+~
+~
+0 0 31163
 S
 #10102
 A path through the forest~
@@ -485,7 +489,7 @@ bench sits under the stoop of the cabin, looking to be thoroughly worn.
 D0
 ~
 ~
-0 0 10121
+3 0 10121
 D2
 ~
 ~
@@ -539,6 +543,10 @@ D1
 ~
 ~
 0 0 10123
+D2
+~
+~
+3 0 10136
 D3
 ~
 ~
@@ -727,6 +735,14 @@ apparent, as each log is uniform in size and shape, fitted together with
 expert craftsmanship.
 ~
 0 8 0
+D0
+~
+~
+3 0 10125
+D3
+~
+~
+0 0 10137
 S
 #10137
 A bedroom~
@@ -737,6 +753,10 @@ strewn about in a corner, with the imprint of a humanoid impressed upon
 it.
 ~
 0 8 0
+D1
+~
+~
+0 0 10136
 S
 #MOBILES
 #10101
@@ -891,3 +911,23 @@ A
 29 8192
 L
 80
+#ZONE
+#1
+Sadis Forest~
+10250 10 2
+D 0 10122 0 1	;close cabin outside door (outside)
+D 0 10123 2 1	;close cabin outside door (inside)
+D 0 10136 0 1	;close cabin inside door (inside)
+D 0 10125 2 1	;close cabin inside door (outside)
+M 0 10104 2 10108	; bone rabbit
+M 0 10105 3 10114	; bone fox
+G 1 10103 20		; bone ring
+M 0 10106 3 10116	; bone wolf
+G 1 10102 20		; bone dagger
+M 0 10102 4 10107	; kodiak bear (cubs)
+M 0 10101 2 10119	; kodiak bear (middle)
+M 0 10103 1 10109	; kodiak bear great
+G 1 10101 20		; kodiak cloak
+M 0 10107 1 10137	; shaitan madman
+G 1 10104 10		; peaked hat
+
