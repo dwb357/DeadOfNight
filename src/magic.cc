@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1996/09/24 04:49:02 $
-*  $Revision: 1.49 $
+*  $Date: 1996/11/30 06:02:11 $
+*  $Revision: 1.50 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2447,6 +2447,7 @@ void spell_possession(byte level, struct char_data *ch, int type,
   ss_free(mob->long_descr);
   mob->long_descr = ss_make(buf);
 
+  mob->align = MIN(mob->align, -750);
   mob->max_hit = dice((level+1),16);
   mob->hit = mob->max_hit/2; /* one half hp to start */
   mob->hitroll=mob->damroll=GET_MAX_LEVEL(ch)/5;
