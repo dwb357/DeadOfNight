@@ -156,7 +156,9 @@ ToyBox	                        16550-16599
 #unallocated			16600-16624
 ElvenCourt	                16625-16749
 Arena_of_Crom                   16750-16774
-#Unallocated			16775-28999
+Savanna				16850-17024
+Plane_of_earth			17025-17149
+#Unallocated			17150-28999
 quest_zone			29000-29999
 #Clan Halls			30000-30999
 Clan_Martyr                     30300-30399
