@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/08/17 12:48:04 $
-*  $Revision: 1.196 $
+*  $Date: 2002/08/21 00:42:06 $
+*  $Revision: 1.197 $
 ************************************************************************* */
 
 #include "system.h"
@@ -733,17 +733,18 @@ void do_at(COMMAND_ARGS) {
         return;
     }
 
+    // make sure destination room exists
+    if(!real_roomp(location)) {
+        print_log("at %d: room doesn't exist", location);
+        return;
+    }
+
     /* check for peeking */
     if (IS_SET(real_roomp(location)->room_flags, GOD_RM) &&
             (GET_TRUST(ch) < TRUST_LORD)) {
         send_to_char(
             "If they wanted you nosing around it wouldn't be GOD_ROOM, now would it?\n\r",
             ch);
-        return;
-    }
-
-    if(!real_roomp(location)) {
-        print_log("at %d: room doesn't exist", location);
         return;
     }
 
