@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/05/28 03:20:33 $
-*  $Revision: 1.30 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:07 $
+*  $Revision: 1.31 $
  */
 
 #include "config.h"
@@ -217,7 +217,8 @@ int load_one_room(FILE *fl, struct room_data *rp)
     /* set up lightness of room */
     if(IS_SET(rp->room_flags, DARK))
 	rp->light = -99;
-    else if(IS_SET(rp->room_flags, INDOORS))
+    else if(IS_SET(rp->room_flags, INDOORS) ||
+	    IS_SET(rp->room_flags, CIVILIZED))
 	rp->light = 10;
     else
 	rp->light = 0;
