@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/12 08:40:48 $
-*  $Revision: 1.104 $
+*  $Date: 1999/06/29 20:43:10 $
+*  $Revision: 1.105 $
 */
 
 #include "config.h"
@@ -1004,6 +1004,7 @@ int banana(char_data* targ, char_data *ch,
 	    OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if ((cmd >= 1) && (cmd <= 6) &&
+	(ch != targ) &&
 	(GET_POS(ch) == POSITION_STANDING) &&
 	IS_PC(ch) &&
 	!MOUNTED(ch) &&
