@@ -1,7 +1,7 @@
 /*
-*  $Author: dwbx $
-*  $Date: 1998/07/23 03:34:30 $
-*  $Revision: 1.44 $
+*  $Author: dwb $
+*  $Date: 1998/07/29 01:35:22 $
+*  $Revision: 1.45 $
 */
 
 #include "config.h"
@@ -489,12 +489,12 @@ public:
     ~receptionist_object(void) {
     }
 
-    virtual bool enter(char_data* targ, char_data* ch,
+    virtual bool Enter(char_data* targ, char_data* ch,
 		       int cmd, const void* arg,
 		       SpecialProc* sp)
     {
 	if(!mHome)
-	    mHome = ch->in_room;
+	    mHome = targ->in_room;
 
 	return false;
     }
@@ -508,10 +508,14 @@ public:
 	struct obj_cost cost;
 	int everything;
 
-	// if (cmd != rent) ignore
-	if((mHome != targ->in_room) || (cmd != 92 && cmd != 177 && cmd != 93))
+	// if not in right room punt
+	if(mHome != targ->in_room)
 	    return FALSE;
     
+	// if (cmd != rent) ignore
+	if(cmd != 92 && cmd != 177 && cmd != 93)
+	    return FALSE;
+
 	if (!AWAKE(targ))
 	{
 	    act("$e isn't able to talk to you...",
