@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/05/21 09:38:27 $
-*  $Revision: 1.64 $
+*  $Date: 2001/05/21 09:44:50 $
+*  $Revision: 1.65 $
 */
 
 #include "config.h"
@@ -731,6 +731,8 @@ public:
 	    if(OfferChar(targ, ch, &cost, ch->in_room, TRUE, &mRate))
 		return TRUE;
 	    }
+
+	    cost.total_cost *= LONG_TERM_MULT;
 
 	    if (cost.no_carried > mLimit)
 	    {
