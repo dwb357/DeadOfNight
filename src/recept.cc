@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:56:20 $
-*  $Revision: 1.59 $
+*  $Date: 2001/05/20 19:09:25 $
+*  $Revision: 1.60 $
 */
 
 #include "config.h"
@@ -450,7 +450,8 @@ public:
 
 	ch->rent_cost = cost.total_cost;
     
-	ch->hometown = ch->in_room;
+	if(!IS_GOD(ch))
+	    ch->hometown = ch->in_room;
     
 	if(SaveChar(NULL, ch, ch->in_room, FALSE))
 	    return TRUE;
@@ -463,7 +464,7 @@ public:
 		      "rent: %s: house: offer: %d  gold: %ld  room: %d",
 		      GET_REAL_NAME(ch), ch->rent_cost,
 		      GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
-		      ch->was_in_room);
+		      ch->in_room);
 
 	extract_char(ch);
     
@@ -698,7 +699,8 @@ public:
 		FALSE, targ, 0, ch, TO_VICT);
 	    act("$n helps $N into $S private chamber.",FALSE, targ,0,ch,TO_NOTVICT);
       
-	    ch->hometown = ch->in_room;
+	    if(!IS_GOD(ch))
+		ch->hometown = ch->in_room;
 		
 	    if(SaveChar(targ, ch, ch->in_room, FALSE))
 		return TRUE;
@@ -711,7 +713,7 @@ public:
 			  "rent: %s: receptionist: offer: %d  gold: %ld  room: %d",
 			  GET_REAL_NAME(ch), ch->rent_cost,
 			  GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
-			  ch->was_in_room);
+			  ch->in_room);
 
 	    extract_char(ch);
 	    break;
