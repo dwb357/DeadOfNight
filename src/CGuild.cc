@@ -226,7 +226,6 @@ void CGuild::DoLevel(char_data* ch, char* argument)
     char	buf[256];
     char_data*	vict;
     int		lev;
-    int		ismaster = ss_match(master, ch->name, 1);
     
     argument = one_argument(argument, buf);
     while(isspace(*argument))
@@ -234,7 +233,7 @@ void CGuild::DoLevel(char_data* ch, char* argument)
     
     if(!buf[0])
 	print_ch(ch, "Your guild level is %d\n", ch->guild_level);
-    else if(ch->guild_level < level && !ismaster)
+    else if(ch->guild_level < level)
 	send_to_char("You can't do that\n\r", ch);
     else if(level > maxlevel)
 	send_to_char("Illegal Level\n\r", ch);
@@ -248,7 +247,7 @@ void CGuild::DoLevel(char_data* ch, char* argument)
 	send_to_char("Illegal level\n\r", ch);
     else if(vict->guild_level >= ch->guild_level)
 	send_to_char("They're more important than you are!\n\r", ch);
-    else if(!ismaster && lev > ch->guild_level)
+    else if(lev >= ch->guild_level)
 	send_to_char("Stick to your limits buddy!\n\r", ch);
     else
     {
