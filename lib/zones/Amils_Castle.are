@@ -1335,6 +1335,8 @@ A
 19 1
 A
 40 2
+A
+57 3
 E
 a dagger~
   Amil's dagger.  A brutish serrated blade almost as long as a small
@@ -1400,6 +1402,8 @@ A
 18 2
 A
 3 1
+A
+57 3
 E
 a dagger~
   A dagger with a delicate look and a deadly feel.  The letter "G" is
@@ -1496,6 +1500,10 @@ A notched longsword much abused lays here.
 10 1000 500
 A
 18 1
+A
+57 1
+A
+57 29
 E
 notched longsword~
   The notched longsword has seen much disuse.  Some dim-wit had gotten
@@ -1590,6 +1598,10 @@ A longsword with the letter "A" lays here.
 5 65540 8193 0
 0 2 5 0
 10 300 0
+A
+57 1
+A
+57 29
 E
 a longsword~
   It seems a functional weapon, lethal enough in capable hands.  Lucky

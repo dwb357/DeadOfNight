@@ -663,6 +663,10 @@ A steel longsword lies here glinting in the sunlight.
 9 1000 100
 A
 40 1
+A
+57 1
+A
+57 29
 #6763
 steel plate breast~
 a steel breast plate~
@@ -773,6 +777,10 @@ A longsword of incredibly high quality lies here abandoned.
 9 10000 5000
 A
 40 3
+A
+57 1
+A
+57 29
 L
 20
 #6773
@@ -3066,4 +3074,3 @@ D 0     6809     2     1    ; just close secret door
 D 0     6791     2     1    ; close the other side as well
 D 0     6781     4     1    LCN Hall entrance closed
 S
-

@@ -1,7 +1,7 @@
 #MOBILES
 #11900
 orc guard mordor~
-Orc Guard~
+an orc guard~
 An orc guard is here, protecting Mordor.
 ~
 It's an orc, with an orcish snout, and the rest of the orcish features.
@@ -20,8 +20,8 @@ F
 ~
 #11901
 troll soldier mordor~
-Troll Soldier~
-A troll Soldier stands here.
+a troll soldier~
+A troll soldier stands here.
 ~
 It's big, it's green, and it looks unstoppable.
 ~
@@ -39,10 +39,10 @@ F
 ~
 #11902
 orc soldier mordor~
-Orc Soldier~
+an orc soldier~
 An orc soldier stands here.
 ~
-It's heavily armored, and looks pretty tough.
+It's heavily armored and looks pretty tough.
 ~
 32 0 -700 A 5
 55 -20 -20 55d8+2095 6d8+28
@@ -58,7 +58,7 @@ F
 ~
 #11903
 ogre soldier mordor~
-ogre soldier~
+an ogre soldier~
 An ogre soldier stands here.
 ~
 It's big, it's powerful, and it's strong.
@@ -80,7 +80,7 @@ elm godur mordor~
 Elm-godur~
 Elm-godur stands here, to help you into your room.
 ~
-He's quite small, and looks to be quite old, but quite tough.
+He's quite small, and looks to be very old, but seems tough nonetheless.
 ~
 66 134480000 1000 A 4
 75 -20 -20 75d8+3960 8d8+39
@@ -113,8 +113,8 @@ F
 ~
 #11906
 dark rider nazgul mordor~
-Dark Rider~
-A Dark Rider stands here.
+a dark rider~
+A dark rider stands here.
 ~
 He is hidden in shadows, and you can barely see anything.
 ~
@@ -130,11 +130,11 @@ F
 ~
 #11907
 dark rider mordor second~
-Dark Rider~
-A Dark Rider stands here.
+a dark rider~
+A dark rider stands here.
 ~
-This Dark Rider looks tougher than the other ones you met, and he might
-be second only to the king.
+This dark rider looks tougher than the others and he might be second only
+to the king.
 ~
 64 644 -1000 A 4
 70 -20 -20 70d8+3439 7d8+39
@@ -147,8 +147,8 @@ F
 
 ~
 #11908
-dark rider king mordor~
-Nazgul King~
+dark rider king mordor nazgul~
+the Nazgul king~
 The Nazgul king stands here.
 ~
 He looks like an evil humanoid fire elemental that was possessed by
@@ -225,7 +225,7 @@ F
 ~
 #11912
 berserker mordor~
-Berserker~
+a berserker~
 A berserker is here, ready to kill you.
 ~
 It looks ready to kill anything that comes near it, and it looks really
@@ -284,7 +284,7 @@ F
 ~
 #11915
 torturer modor~
-Torturer~
+a torturer~
 A torturer stands here, covered in a black robe.
 ~
 You cannot see his face, but you can see red glowing eyes coming from the
@@ -304,7 +304,7 @@ F
 ~
 #11916
 guardian swamp mordor~
-guardian of pool~
+the guardian of pool~
 The guardian of the pool lies here.
 ~
 He has more than eight arms, and he looks to be ticked.
@@ -320,7 +320,7 @@ F
 
 ~
 #11917
-shelob mordor~
+shelob mordor spider~
 Shelob~
 Shelob is here, ready to eat you up.
 ~
@@ -337,7 +337,7 @@ F
 
 ~
 #11918
-spuelga mordor~
+spuelga mordor squid~
 Spuelga~
 Spuelga is here, floating.
 ~
@@ -355,8 +355,8 @@ F
 ~
 #11919
 undead soldier mordor~
-Undead Soldier~
-An undead soldier stands here, jealous of all live things.
+an undead soldier~
+An undead soldier stands here, jealous of all living things.
 ~
 It looks like some type of a humanoid, but is too far rotted to be
 recognizable.
@@ -409,7 +409,7 @@ L
 60
 #11903
 crown saruman~
-Crown of Saruman~
+the Crown of Saruman~
 A crown with many jewels lies here.
 ~
 ~
@@ -424,7 +424,7 @@ L
 60
 #11904
 sword frodo~
-sword of Frodo~
+the sword of Frodo~
 An old sword lies here.
 ~
 ~
@@ -437,7 +437,7 @@ L
 60
 #11905
 sword aragorn~
-sword of Aragorn~
+the sword of Aragorn~
 A sword with a finely inscribed blade lies here.
 ~
 ~
@@ -446,11 +446,15 @@ A sword with a finely inscribed blade lies here.
 10 200000 45000
 A
 13 30
+A
+57 1
+A
+57 29
 L
 60
 #11906
 ball water metal~
-strange ball of metal~
+a strange ball of metal~
 A strange ball of metal lies here.
 ~
 ~
@@ -463,7 +467,7 @@ L
 25
 #11907
 axe gimli ~
-Gimli's Axe~
+Gimli's axe~
 Gimli's Axe lies here.
 ~
 ~
@@ -472,11 +476,15 @@ Gimli's Axe lies here.
 10 200000 20000
 A
 40 3
+A
+57 32
+A
+57 2
 L
 60
 #11908
 key shelob~
-Key of Shelob~
+the key of Shelob~
 An old key lies here, forgotten.
 ~
 ~
@@ -485,7 +493,7 @@ An old key lies here, forgotten.
 5 0 -1
 #11909
 dagger sam~
-Sam's Dagger~
+Sam's dagger~
 Sam's dagger lies here, lost.
 ~
 ~
@@ -494,11 +502,13 @@ Sam's dagger lies here, lost.
 5 150000 25000
 A
 13 25
+A
+57 3
 L
 55
 #11910
 bow legolas~
-Bow of Legolas~
+the bow of Legolas~
 The bow of Legolas lies here, lost.
 ~
 ~
@@ -511,7 +521,7 @@ L
 55
 #11911
 sword dark rider~
-Dark Rider's Sword~
+a Dark Rider's sword~
 A Dark Rider's sword lies here, forgotten.
 ~
 ~
@@ -522,11 +532,15 @@ A
 1 2
 A
 9 15
+A
+57 1
+A
+57 29
 L
 65
 #11912
 sword king dark rider ~
-King's Sword~
+the Nazgul King's sword~
 The Dark Rider King's sword is here, gathering dust.
 ~
 ~
@@ -539,11 +553,15 @@ A
 40 3
 A
 13 20
+A
+57 1
+A
+57 29
 L
 80
 #11913
 gauntlets kings dark rider~
-King's Gauntlets~
+the Nazgul King's gauntlets~
 The Dark Rider King's gauntlets lie here.
 ~
 ~
@@ -560,7 +578,7 @@ L
 80
 #11914
 spectacles eye glasses~
-All-Seeing Glasses~
+some all-seeing glasses~
 An old pair of spectacles lie here.
 ~
 ~
@@ -573,7 +591,7 @@ L
 60
 #11915
 treasure gold coins~
-An old treasure~
+an old treasure~
 A treasure lies here, forgotten.
 ~
 ~
@@ -582,7 +600,7 @@ A treasure lies here, forgotten.
 10 0 0
 #11916
 huge treasure coins~
-Huge treasure~
+a huge treasure~
 A huge treasure lies here.
 ~
 ~
@@ -591,7 +609,7 @@ A huge treasure lies here.
 0 0 0
 #11917
 sword stolen strength~
-Stolen Sword~
+a stolen sword~
 A forgotten sword of strength lies here.
 ~
 ~
@@ -602,11 +620,15 @@ A
 1 2
 A
 13 10
+A
+57 1
+A
+57 29
 L
 70
 #11918
 eye spuelga~
-Eye of Spuelga~
+the Eye of Spuelga~
 The Eye of Spuelga lies here.
 ~
 ~
@@ -619,7 +641,7 @@ L
 70
 #11919
 armor saruman plate~
-Saruman's Plate~
+Saruman's plate~
 An old, scarred breastplate lies here.
 ~
 ~
@@ -645,7 +667,7 @@ L
 60
 #11921
 sleeves saruman armor~
-Sleeves of Saruman~
+the sleeves of Saruman~
 A pair of sleeves lie here, forgotten long ago.
 ~
 ~
@@ -658,7 +680,7 @@ L
 60
 #11922
 helm saruman armor~
-Saruman's Helm~
+Saruman's helm~
 A rusted helm lies on the ground.
 ~
 ~
@@ -671,7 +693,7 @@ L
 60
 #11923
 gauntlets saruman armor~
-Saruman's Gauntlets~
+Saruman's gauntlets~
 A pair of gauntlets lie here, rusting in the water.
 ~
 ~
@@ -684,7 +706,7 @@ L
 60
 #11924
 potion heal aqua~
-aqua potion~
+an aqua potion~
 An aqua potion lies on the ground.
 ~
 ~
@@ -695,7 +717,7 @@ L
 50
 #11925
 scroll sanctuary~
-scroll of sanctuary~
+a scroll of sanctuary~
 An old scroll lies here, glowing.
 ~
 ~
@@ -717,7 +739,7 @@ L
 50
 #ROOMS
 #11900
-Fields of Horrors~
+Field of Horrors~
   This is a dark, misty field.  There is a sense of dreaded evil that
 hangs in the air, it does not seem to be safe to turn back.  All around
 are skeletons of dead warriors, left by huge battles that were fought on
@@ -739,7 +761,7 @@ S
 Field of Horrors~
   The ground is becoming swamp-like, and you can see rusty armor and
 weapons in deep puddles.  There may be need to walk cautiously, for it
-seems as though the path through this swamp is not always evident, and
+seems as though the path through this swamp is not always evident and
 those pools look very deep.
 ~
 0 81985 2
@@ -758,7 +780,7 @@ D3
 S
 #11902
 Pool of Water~
-  You have fallen in a pool of water!   Slowly sinking down, you somehow
+  You have fallen in a pool of water!  Slowly sinking down, you somehow
 cannot even utter a single word, eliminating any hope of yelling for
 help!
 ~
@@ -787,10 +809,10 @@ D3
 S
 #11904
 Field of Horrors~
-  The path continues with fighting horrors that continue to spring out of
-the ground.  Whoever animates these corpses seems incredibly powerful! 
-Some of the pools off of the path look safe to enter. It looks like there
-maybe useful objects inside the pools.
+  The path continues, with fighting horrors all around that seem to
+almost spring out of the ground.  Whoever animates these corpses seems
+incredibly powerful!  Some of the pools off of the path look safe to
+enter.  It looks like there maybe useful objects inside the pools.
 ~
 0 16449 0
 D1
@@ -808,7 +830,7 @@ D3
 S
 #11905
 Pool of Water~
-  The first noticable feature of the room is the fact that there are
+  The first noticeable feature of the room is the fact that there are
 mounds of gold and equipment left here by dead warriors.  It is too much
 for anyone to even think of taking, which is probably why it's still
 here.
@@ -826,7 +848,7 @@ S
 #11906
 Field of Horrors~
   You are at the edge of the swamp.  To the north you can see the gates
-of Mordor, with ogre and orc guards. Their eyes glow with a bright red
+of Mordor, with ogre and orc guards.  Their eyes glow with a bright red
 hue that can scare most people away.  Their eyes are deep, as if someone
 is looking through them at you, and is not happy that you are here.
 ~
@@ -843,9 +865,9 @@ S
 #11907
 Gates of Mordor~
   The gates of Mordor are black, and you can see crusted blood stains on
-the ground from old battles. Mists from the swamp have completely closed
-off the exits to the swamp.  So it seems that the only way to proceed is
-to go through the gate, if there is nothing guarding it.
+the ground from old battles.  Mists from the swamp have completely closed
+off the exits, so it seems that the only way to proceed is to go through
+the gate, if there is nothing guarding it.
 ~
 0 0 1
 D0
@@ -860,7 +882,7 @@ S
 #11908
 Mordor~
   All around are troops of orcs, ogres, and trolls preparing for the last
-great war. The presence of evil seems to permeate from the north,
+great war.  The presence of evil seems to permeate from the north,
 spreading all around you.  To the east and west are what appear to be
 stores that release an evil aura.
 ~
@@ -886,7 +908,7 @@ S
 Mordor's Armorer~
   This is the shop of the blacksmith of Mordor, where he sells the evil
 armor that Sauron troops tossed out.  There is a listing of the armorer's
-wares which reveals that the shop is full of oddities, as the armor here
+wares that reveals that the shop is full of oddities, as the armor here
 is somewhat lacking in taste.  Unfortunately, it seems that he is on
 vacation, and hasn't left anything of value.
 ~
@@ -914,7 +936,7 @@ S
 Mordor~
   The Palace of Saruman is up the street to the north, while the street
 continues on to the south.  To the east and west there appear to be the
-ruins of old stores.  The sounds of a city preparing for war fills the
+ruins of old stores.  The sounds of a city preparing for war fill the
 air.
 ~
 0 0 1
@@ -938,7 +960,8 @@ S
 #11912
 Alchemist~
   In here you can buy potions of healing at a ridiculously expensive
-price.  Thank you.
+price - or rather, you could if the shopkeeper was her, but he isn't so
+you can't.
 ~
 0 16448 0
 D3
@@ -950,7 +973,9 @@ S
 Scribe of Mordor~
   In here you can buy scrolls of horrible destruction and evil.  Looking
 over the list, you surmise that anyone would need considerable luck to
-survive the destruction caused by these scrolls.
+survive the destruction caused by these scrolls.  Unfortunately - or
+maybe fortunately - no one is here to do business with, and the cabinets
+are locked up tight
 ~
 0 16448 0
 D1
@@ -1007,7 +1032,7 @@ S
 Mordor~
   You stand upon the eastern road leading to the tower that rises in the
 east.  The inn of Mordor is to the north, and you can hear a lot of
-drunken soldiers howling and laughing in a foreign and gutteral language.
+drunken soldiers howling and laughing in a foreign and guttural language.
 ~
 0 0 1
 D3
@@ -1026,11 +1051,11 @@ S
 #11917
 Palace of Saruman~
   You have entered the Palace of Saruman, which is dimly lit by the
-torches that sputter against the wall. The darkness of evil seems to ooze
-out of every stone that lines these walls. You hear screams coming from
-the floor beneath you, as old heroes are kept alive through Saruman's
-magic.  They are tortured unmercifully, and then healed again for another
-physical ordeal.
+torches that sputter against the wall.  The darkness of evil seems to
+ooze out of every stone that lines these walls.  You hear screams coming
+from the floor beneath you, as old heroes are kept alive through
+Saruman's magic.  They are tortured unmercifully, and then healed again
+for another physical ordeal.
 ~
 0 64 0
 D2
@@ -1049,8 +1074,8 @@ S
 #11918
 Palace of Saruman~
   The castle seems to be very small, and the throne room of Saruman is to
-the north. You have heard of a hidden place in a secret hallway where the
-fabled treasure of Sauron is kept. A hallway runs to the east, and it
+the north.  Rumor tells of a hidden place in a secret hallway where the
+fabled treasure of Sauron is kept.  A hallway runs to the east, and it
 appears to slowly wind down into a dark dungeon.
 ~
 0 64 0
@@ -1087,7 +1112,7 @@ S
 #11920
 Treasury~
   This is one of the treasuries of Saruman.  The torches burn brightly
-here, almost as if the evil of Saruman is kept out of this place. The
+here, almost as if the evil of Saruman is kept out of this place.  The
 walls around you are covered with old idols of worship, indicating that
 it was an old temple before Saruman invaded Mordor and claimed it.  But
 here the gods still keep a place of sanctuary and safety for those of
@@ -1104,8 +1129,7 @@ Treasury~
   You have discovered the real treasure of Saruman in here!  You find
 piles of gold coins and equipment that was stolen from the corpses of the
 enemies of Saruman.  In here you find swords that you have only heard of,
-along with rings that have powers unimagined.  Also in here is the fabled
-eyewear of Isildur.
+along with rings that have powers unimagined.
 ~
 0 64 0
 D1
@@ -1133,7 +1157,7 @@ S
 #11923
 Hallway~
   Dark shadows move silently past you in the dim light.  The shadows, the
-atmosphere, and the shrieking echoes from the tormented heroes hints that
+atmosphere, and the shrieking echoes from the tormented heroes hint that
 perhaps you have entered a place where nothing, including the demi-gods,
 are safe.
 ~
@@ -1150,7 +1174,7 @@ S
 #11924
 End of the Hallway~
   You are at the end of the hallway, and down below is the dungeon. 
-Rumored secrets and horrors lie awaiting you below. Everything is silent
+Rumored secrets and horrors lie awaiting you below.  Everything is silent
 in this room, and it seems as if torches cannot burn here as you enter a
 dungeon stained with horribly evil deeds.
 ~
@@ -1184,7 +1208,7 @@ S
 Dungeon~
   You are at the stairway into the dungeon, and here and there you see
 skulls of those who failed to make it all the way down.  It is a wonder
-what might have killed these souls, since Saruman is reknowned for his
+what might have killed these souls, since Saruman is renowned for his
 endless torture.
 ~
 0 65 0
@@ -1215,9 +1239,9 @@ D5
 S
 #11928
 Entrance to the Dungeons~
-  To the north are the doors to the dungeons. You hear the screams of the
-many victims behind those doors, waiting for their saviors to rescue them
-from the hands of the tormentors.  A starway ascends up out of the
+  To the north are the doors to the dungeons.  You hear the screams of
+the many victims behind those doors, waiting for their saviors to rescue
+them from the hands of the tormentors.  A stairway ascends up out of the
 dungeon.
 ~
 0 65 0
@@ -1234,7 +1258,7 @@ S
 Dungeons of Mordor~
   You have entered the dungeons of Mordor.  In every cardinal direction
 you see torture rooms, from which screams reach out incessantly.  The
-walls and floors are covered with old blood stains from prisoners that
+walls and floors are covered with old bloodstains from prisoners that
 were dragged into the torture chambers.
 ~
 0 64 0
@@ -1257,7 +1281,7 @@ D0
 S
 #11930
 Torture Chamber~
-  You have come across the torture chamber of Frodo, the old Ring-Bearer,
+  You have come across the torture chamber of Frodo, the old ring-bearer,
 and you see that he is undergoing discipline from Saruman for trying to
 destroy the One True Ring.  The walls here are covered in Frodo's blood,
 from the wounds inflicted upon him.
@@ -1305,7 +1329,7 @@ S
 #11933
 Torture Chamber~
   You have entered the second to the last torture chamber.  Air is
-stagnant here and noise from the outside is kept out. There is no window
+stagnant here and noise from the outside is kept out.  There is no window
 nor any hole in this chamber.  It is as if this is particularly designed
 for certain important prisoners.
 ~
@@ -1332,9 +1356,9 @@ S
 Mordor~
   You are on the western road that leads to the tower, and to the far
 northeast you can see the barracks of Mordor, where Saruman's creatures
-prepared and armed themselves for war.  You look at the walls, and can
-tell that they are once white, before Saruman's evil destroyed the purity
-of this city.
+prepare and arm themselves for war.  You look at the walls and can tell
+that they are once white, before Saruman's evil destroyed the purity of
+this city.
 ~
 0 0 1
 D1
@@ -1366,7 +1390,7 @@ S
 Mordor~
   To the north, you can see the barracks of Mordor, which houses the army
 of Saruman.  To the west, you can see the entrance to the tower.  It has
-a stange light at the top of it, giving it a mystical aura.
+a strange light at the top of it, giving it a mystical aura.
 ~
 0 0 1
 D1
@@ -1414,10 +1438,10 @@ D4
 S
 #11940
 Stairway~
-  You continue up the stairway of the western tower, walking closer and
-closer toward something that gives off enormous heat.  There are no signs
-of life anywhere around save the occasional rat scurrying around your
-feet as if being chased by an unseen pussycat.
+  You stand partway up the stairway of the western tower, and something
+above you gives off enormous heat.  There are no signs of life anywhere
+around save the occasional rat scurrying around your feet as if being
+chased by an unseen pussycat.
 ~
 0 64 0
 D5
@@ -1432,9 +1456,9 @@ S
 #11941
 Stairway~
   You stand at a small break in the stairway, a platform with a door on
-each side.   You are unable to see inside the rooms, but the thick
-silence hints of no life.  The rooms seem to be sources of heat, however,
-as their warmth pours upon you through the doors.
+each side.  You are unable to see inside the rooms, but the thick silence
+hints of no life.  The rooms seem to be sources of heat, however, as
+their warmth pours upon you through the doors.
 ~
 0 64 0
 D5
@@ -1459,12 +1483,12 @@ D0
 2 0 11971
 S
 #11942
-Dark Rider~
-  You stand in the room of one of the nine Nazguls, or Dark Riders.  The
+Chamber of the Dark Rider~
+  You stand in the room of one of the nine Nazgul, or Dark Riders.  The
 room is mostly empty, save a few crude weapons from ages past hanging,
 thick with cobwebs, on the wall.  The room is uncomfortably warm, but
 from no noticeable source.  It is as though the stone walls themselves
-eminate uncharacteristic heat. 
+emanate uncharacteristic heat. 
 ~
 0 65 0
 D3
@@ -1473,7 +1497,7 @@ D3
 0 0 11941
 S
 #11943
-Dark Rider~
+Chamber of the Dark Rider~
   You are in the room of one of the infamous Dark Riders.  Legend has it
 that the Dark Riders are both powerful and merciless, and that no
 outsider has returned alive from a venture inside their stronghold.  The
@@ -1504,11 +1528,10 @@ D4
 S
 #11945
 Top of Western Tower~
-  You have reached the top of the western tower.  It appears to be a
-throne room, as an elegant and golden painted chair is here in the middle
-of the room.  Nothing protects one from falling off the tower in any
-direction.  The staircase down is dark, and it emits heat from some
-unseen source.  
+  You stand at the top of the western tower.  It appears to be a throne
+room, as an elegant and golden painted chair is here in the middle of the
+room.  Nothing protects one from falling off the tower in any direction. 
+The staircase down is dark, and it emits heat from some unseen source.  
 ~
 0 68 0
 D5
@@ -1533,7 +1556,7 @@ D3
 0 0 11949
 S
 #11946
-In Mid-air~
+Mid-air~
   You have fallen off the tower!  The fall is rather pleasant, and the
 view from such height is astonishing.  Somewhat disturbing, however, is
 the sudden rush of the hard ground below in your direction...
@@ -1567,7 +1590,7 @@ S
 #11950
 Mordor~
   To the east, you can see the eastern tower of Mordor.  High above, you
-cannot see anything.  It is almost as if there is somthing that prevents
+cannot see anything.  It is almost as if there is something that prevents
 any light from entering.
 ~
 0 0 1
@@ -1583,8 +1606,8 @@ S
 #11951
 Inn of Mordor~
   You have entered the inn of Mordor, and it is here that you have the
-choice of checking in with the orcan receptionist Elm-godur.  Around you
-are drunken orcs and trolls that are too drunk to do anything.  A few of
+choice of checking in with the orcish receptionist Elm-godur.  Around you
+are drunken orcs and trolls - luckily too drunk to do anything.  A few of
 them seem to be passed out.
 ~
 0 540692 0
@@ -1594,10 +1617,10 @@ D2
 0 0 11916
 S
 #11952
-Entrance to Eastern Tower~
+Entrance to the Eastern Tower~
   A stairway is here, climbing up into the darkness of the eastern tower. 
-The walls of this tower are pitch black, and it appears as though the
-room is bigger than anything else in the city.
+The walls of this tower are pitch black and it appears as though the room
+is bigger than anything else in the city.
 ~
 0 65 0
 D3
@@ -1627,9 +1650,8 @@ D4
 S
 #11954
 Stairway~
-  There are doorways to the east and west.  You are unable to see inside
-them, and no sound comes from within.  The stairway leads further up or
-back down to the entrance.
+  There are doorways to the east and west.  No sound comes from within. 
+The stairway leads further up or back down to the entrance.
 ~
 0 65 0
 D5
@@ -1654,11 +1676,11 @@ D0
 0 0 11972
 S
 #11955
-Dark Rider~
+Chamber of the Dark Rider~
   You have entered a room of a Dark Rider, also known as a Nazgul. 
-Legend has it that the king of the Nazguls is very cruel, and his
-obedient servants seem no more merciful.  Lining the walls are age-old
-weapons - a tribute to every war in history.
+Legend has it that the king of the Nazgul is very cruel, and his obedient
+servants seem no more merciful.  Lining the walls are age-old weapons - a
+tribute to every war in history.
 ~
 0 65 0
 D3
@@ -1667,8 +1689,8 @@ D3
 3 0 11954
 S
 #11956
-Dark Rider~
-  You are in one of the rooms of the Dark Riders.  The Nazguls, as they
+Chamber of the Dark Rider~
+  You are in one of the rooms of the Dark Riders.  The Nazgul, as they
 are otherwise known, are famous for their physical prowess and
 mercilessness.  The room is mostly bare, showing no hint of taste.
 ~
@@ -1682,8 +1704,8 @@ S
 Stairway~
   Just above you, you can see the top of the eastern tower.  You can
 descend down the staircase and exit this evil place, or ascend to the top
-to see what awaits.  The Nazguls are reknowned for their viciousness,
-however, and legend has it that noone has returned alive from a venture
+to see what awaits.  The Nazguls are renowned for their viciousness,
+however, and legend has it that no one has returned alive from a venture
 into their stronghold.
 ~
 0 65 0
@@ -1699,8 +1721,8 @@ S
 #11958
 Top of Eastern Tower~
   You have reached the top of the eastern tower.  There is no roof, and
-the wind passes by freely.  From here you can see the whole Mordor city
-and the creatures in the city seem to stream around busily.
+the wind passes by freely.  From here you can see the whole city of
+Mordor and the creatures in the city streaming around busily.
 ~
 0 64 0
 D5
@@ -1752,7 +1774,7 @@ D5
 S
 #11962
 Hidden World~
-  You have entered a hidden world.  All around you, there is thick water. 
+  You have entered a hidden world.  All around you there is thick water. 
 Survival in such a dark environment is an impressive achievement as it is
 so close to Saruman's evil.  Perhaps it could be the hiding places of the
 creatures that have existed since the world was made.  It is here that
@@ -1771,9 +1793,9 @@ D0
 S
 #11963
 Hidden World~
-  You look all around you, and you can only see water, but it is somehow
-breatheable.  Little balls of strange metal float around, buoyant by some
-unseen force.  All around you, evil eyes seem to be watching you, waiting
+  You look all around you and you can only see water, but it is somehow
+breathable.  Little balls of strange metal float around, buoyant by some
+unseen force.  All around you, evil eyes seem to be watching you; waiting
 for their chance to attack you.
 ~
 0 0 2
@@ -1900,7 +1922,7 @@ D2
 15 11908 11969
 S
 #11971
-Dark Rider~
+Chamber of the Dark Rider~
   You have entered another room with a Dark Rider in it.  Debris from the
 bricks on the walls scatter around the floor, indicating that this room
 is poorly maintained.
@@ -1912,10 +1934,10 @@ D2
 2 0 11941
 S
 #11972
-Dark Rider~
-  One of the last of the Nazguls, or Dark Riders, has made his home here. 
+Chamber of the Dark Rider~
+  One of the last of the Nazgul, or Dark Riders, has made his home here. 
 The room is primitively decorated, with no sense of taste obvious.  The
-room seems oddly warm, as if the stone walls themselves eminate some
+room seems oddly warm, as if the stone walls themselves emanate some
 uncharacteristic heat.
 ~
 0 1 0
@@ -1978,7 +2000,7 @@ D1
 0 0 11976
 S
 #11976
-A Faint Trail Running East~
+A Faint Trail~
   A trail leads off from the main path and heads east from here, but to
 what it leads is uncertain for the thick foliage forms a solid screen
 across it.  The ground is worn, however, and it is obvious that many feet
@@ -2114,17 +2136,18 @@ M 0     11909     1     11930    frodo
 E 1     11904     0     16    frodo's sword
 M 0     11910     1     11933    aragorn
 E 1     11905     0     16    aragorn's sword
-G 2     11906     10
+G 2     11906     10          strange metal ball
 M 0     11911     1     11931    sam
 E 1     11909     0     16    sam's dagger
-G 2     11925     15
+G 2     11925     15          scroll of sanctuary
+E 3     11917     0     16    stolen sword
 M 0     11912     3     11926    sneaking creature
 M 0     11913     1     11934    legolas
 E 1     11910     0     17    legolas' bow
 E 1     11926     20     18    notched arrow only when dude has the bow
 M 0     11914     1     11934    gimli
 E 1     11907     0     16    gimli's axe
-G 2     11924     0
+G 2     11924     0          potion
 M 0     11915     4     11930    torturer
 M 0     11915     4     11931    torturer
 M 0     11915     4     11933    torturer
