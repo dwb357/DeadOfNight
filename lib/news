@@ -1,0 +1,80 @@
+			  Dead of Night News
+			   Updated: 4/1/96
+
+Added 4/1/96
+1)  Immortal abilities should no longer be dependant on level.  Please
+    report any problems related to this change.
+2)  The world as you know it has been completey changed.  Thanx to
+    Tanis for his help in the matter.
+3)  Levels are now open ended, no more dead-end 50's.
+4)  Yes, there's been a purge.  With the level changes, equipment
+    changes, mob changes, etc. we felt this drastic step was necessary.
+    Rest assure there won't be another.
+
+Added 3/20/96
+1)  New commands chpwd and describe to replace the corresponding
+    options in the old login menu.
+2)  New "diagnose" command will tell you the condition of someone
+    without the spam.  See "help diagnose".
+3)  "Self" and "me" can be used in place of your name in commands.
+
+Added 2/7/96
+  A massive incursion of undead has been plaguing the lands of Pancea.
+Help stop this invasion today!
+
+1)  Clerics have 2 new skills, consecrate and lastrite.
+
+Added 2/3/96
+1)  The new name's been chosen.  Welcome to The Dead of Night.
+    Congratulations to Catwoman for her suggestion.
+
+Added 1/30/96
+1)  See the bulletin board for details on a new quest.
+
+Added 1/14/96
+1)  Subscribe to the new fl mailing list.  Send mail with the body
+    "subscribe futures <your-email-here>" to majordomo@dead.greenwing.com.
+2)  Weapon spells should be fixed for real now.
+3)  Numerous bugs in "page" have been fixed.  Gods should be more
+    responsive to pages now they'll actually see them...
+4)  Temple square has been embued with special healing powers.
+5)  How light and darkness are dealt with has been massively changed.
+    Glowing items can now light up a room.
+6)  You can now only hold one item in each of your hands.  This means
+    you can't hold weapons, shields, lights, and helt object all at
+    the same time.
+7)  shifters are now variants of warriors instead of mages.  Makes
+    more sense given their lack of spells...
+8)  set flee for user defineable wimpy
+9)  help focus stuff has been taken back out, help "topic" works now.
+
+Added 12/14/95
+  Fighters can now dual wield.
+  Reply command is in.
+  Weapon spells are back in.
+  Command execution has been changed.
+  Thrytis fixed a bunch of typos, including the motd.
+
+Added 11/29/95
+  When commands are executed has been changed.
+  Recovery has been tweaked.
+  Charmed mobs will now stay charmed longer.
+  Charmed mobs will stop leeching when they stop being charmed.
+
+Added 11/21/95
+  Hero list now shows top heroes regardless of level.
+  Combat should be much cleaner now.
+
+Added 11/19/95
+  I think I've found and fixed the infinite lag if you kill a monster bug.
+
+Added 11/16/95
+  With Pucks assistance, the port hang bug has been fixed.  You should
+always be able to find us on port 5000 now.
+
+  Leech fixed, won't leech once per pulse anymore.
+
+  Several bugs in charm/hyp/befriend have been fixed.  Better be careful
+to charm mobs close to or below your level.
+
+
