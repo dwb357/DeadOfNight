@@ -588,7 +588,7 @@ void do_steal(struct char_data *ch, char *argument, int cmd)
  
     if (str_cmp(obj_name, "coins") && str_cmp(obj_name,"gold")) {
 
-        if (!(obj = get_obj_in_list_vis(victim, obj_name, victim->carrying)))
+        if (!(obj = get_obj_in_list_vis(ch, obj_name, victim->carrying)))
         {
             for (eq_pos = 0; (eq_pos < MAX_WEAR); eq_pos++)
                 if (victim->equipment[eq_pos] &&
