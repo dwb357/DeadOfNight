@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 22:56:53 $
-*  $Revision: 1.81 $
+*  $Date: 1998/01/11 23:20:17 $
+*  $Revision: 1.82 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1495,7 +1495,8 @@ void spell_poly_self(byte level, struct char_data *ch, int type,
    struct char_data *mob, struct obj_data *obj, int poly_type)
 {
     char buf[256];
-      
+    int room = ch->in_room;
+
     assert(ch);
 
     if(!ch->desc)
@@ -1505,9 +1506,6 @@ void spell_poly_self(byte level, struct char_data *ch, int type,
     if (ch->master)
 	stop_follower(ch, false);
     stop_all_followers(ch);
-
-    /* bring the poly form into the room */
-    char_to_room(mob, ch->in_room);
 
     /* give all the chars eq/etc to the poly */
     SwitchStuff(ch, mob);
@@ -1524,9 +1522,6 @@ void spell_poly_self(byte level, struct char_data *ch, int type,
     mob->apply_saving_throw[2]=0;
     mob->apply_saving_throw[3]=0;
     mob->apply_saving_throw[4]=0;
-
-    act("$n's flesh melts and flows into the shape of $N",TRUE,ch,0,mob,TO_ROOM);
-    act("Your flesh melts and flows into the shape of $N",TRUE,ch,0,mob,TO_CHAR);
 
     /* put the char's original form in storage */
     char_from_room(ch);
@@ -1556,6 +1551,13 @@ void spell_poly_self(byte level, struct char_data *ch, int type,
     mob->hit = MIN(mob->max_hit, MAX(1, mob->hit));
   
     use_mana(mob, 30);
+
+    /* bring the poly form into the room */
+    char_to_room(mob, room);
+
+    /* tell everybody about it */
+    act("$n's flesh melts and flows into the shape of $N",TRUE,ch,0,mob,TO_ROOM);
+    act("Your flesh melts and flows into the shape of $N",TRUE,ch,0,mob,TO_CHAR);
 
     WAIT_STATE(mob, PULSE_VIOLENCE*2);
 }

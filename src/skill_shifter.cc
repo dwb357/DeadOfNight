@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:01:42 $
-*  $Revision: 1.21 $
+*  $Date: 1998/01/11 00:31:33 $
+*  $Revision: 1.22 $
 */
 #include "config.h"
 
@@ -178,6 +178,7 @@ void do_melt(struct char_data *ch, char *arg, int cmd)
   struct char_data *mob, *temp_ch;
   struct obj_data *obj, *nextobj;
   char buf[256];
+  int room = ch->in_room;
 
   if (!IS_PC(ch))
     return;
@@ -220,11 +221,7 @@ void do_melt(struct char_data *ch, char *arg, int cmd)
     stop_follower(ch, false);
   stop_all_followers(ch);
 
-  char_to_room(mob, ch->in_room);
   SwitchStuff(ch, mob);
-
-  send_to_char("Your flesh liquifies and melts into a formless pool!\n\r",ch);
-  act("$n's flesh liquifies and melts into a formless pool!",TRUE,ch,0,0,TO_ROOM);
 
   for(obj = mob->carrying; obj; obj = nextobj) { /* dump any items on  */
     nextobj = obj->next_content;                 /* the player in room */
@@ -273,6 +270,10 @@ void do_melt(struct char_data *ch, char *arg, int cmd)
   mob->abilities.con=ch->abilities.con;
   mob->birth=ch->birth;
 
+  char_to_room(mob, room);
+  send_to_char("Your flesh liquifies and melts into a formless pool!\n\r",ch);
+  act("$n's flesh liquifies and melts into a formless pool!",TRUE,ch,0,0,TO_ROOM);
+
   WAIT_STATE(mob, PULSE_VIOLENCE*2);
 }
 
@@ -280,6 +281,7 @@ void do_cocoon(struct char_data *ch, char *arg, int cmd)
 {
   struct char_data *mob, *temp_ch;
   char buf[256];
+  int room = ch->in_room;
 
   if (!IS_PC(ch))
     return;
@@ -322,11 +324,7 @@ void do_cocoon(struct char_data *ch, char *arg, int cmd)
     stop_follower(ch, false);
   stop_all_followers(ch);
 
-  char_to_room(mob, ch->in_room);
   SwitchStuff(ch, mob);
-
-  send_to_char("You liquify and withdraw into an opaque cocoon!\n\r",ch);
-  act("$n liquifies and withdraws into an opaque cocoon!",TRUE,ch,0,0,TO_ROOM);
 
   /* put the char's original form in storage */
   char_from_room(ch);
@@ -363,6 +361,10 @@ void do_cocoon(struct char_data *ch, char *arg, int cmd)
   mob->abilities.dex=ch->abilities.dex;
   mob->abilities.con=ch->abilities.con;
   mob->birth=ch->birth;
+
+  char_to_room(mob, room);
+  send_to_char("You liquify and withdraw into an opaque cocoon!\n\r",ch);
+  act("$n liquifies and withdraws into an opaque cocoon!",TRUE,ch,0,0,TO_ROOM);
 
   WAIT_STATE(mob, PULSE_VIOLENCE*2);
 }
@@ -533,7 +535,8 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
 {
     struct obj_data  *corpse;
     struct char_data *mob, *target;
-  
+    int room = ch->in_room;
+
     if (!IS_PC(ch))
 	return;
 
@@ -570,8 +573,6 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
 	do_return(ch, "", -1);
 	ch = temp_ch;
     }
-
-    char_to_room(mob, ch->in_room);
 
     if (ch->master)
 	stop_follower(ch, false);
@@ -614,6 +615,8 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
     mob->move = ch->move;
     
     GET_POS(mob) = POSITION_STANDING;
+
+    char_to_room(mob, room);
 
     /* Lets check the targets reaction to this fiasco */
     if(target)
