@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/04 12:57:31 $
-*  $Revision: 1.56 $
+*  $Date: 2002/11/07 13:13:00 $
+*  $Revision: 1.57 $
 */
 
 #include "system.h"
@@ -369,8 +369,7 @@ obj_data* Channel::ActionTargetObj(char_data* ch, char* name) {
     obj_data* obj = ((obj = get_obj_in_list_vis(ch, name, 
                                             real_roomp(ch->in_room)->contents)) ? obj :
                  (obj = get_object_in_equip_vis(ch, name,
-                                                ch->equipment, &tmp)) ?
-obj :
+                                                ch->equipment, &tmp)) ? obj :
                  (obj = get_obj_in_list_vis(ch, name, ch->carrying)));
     return obj;
 }
@@ -421,7 +420,7 @@ void Channel::Tell(char_data* ch, char_data* vict, const char* mesg) {
 	poly += GET_REAL_NAME(ch);
 	poly += ")";
     }
-    name.capitalize();
+    name.make_capitalize();
 
     print_ch(vict, mMesgFormat, name.c_str(), poly.c_str(), mesg);
 }
@@ -448,6 +447,7 @@ void Channel::Emote(char_data* ch, char_data* vict, char* tokens[], game_data* o
     }
     if (!mNoTag)
         sb.printf("[%s] ", mName.c_str());
+    name.make_capitalize();
     sb.append(name);
     sb.append(poly);
     sb.append(' ');
