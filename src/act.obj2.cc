@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/06/07 22:01:48 $
-*  $Revision: 1.63.2.3 $
+*  $Date: 2002/06/12 08:32:10 $
+*  $Revision: 1.64 $
 ************************************************************************* */
 
 #include "system.h"
@@ -50,7 +50,7 @@ void weight_change_object(obj_data *obj, int weight) {
 
     if((obj->weight + weight) < 1) {
         weight = 1 - obj->weight;
-        slog("Bad weight change on an object");
+        print_slog("Bad weight change on an object %s.", obj->GetName());
     }
 
     obj->weight += weight;
