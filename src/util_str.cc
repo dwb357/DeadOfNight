@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: egreen $							  *
-*  $Date: 1996/06/05 00:28:57 $						  *
-*  $Revision: 1.12 $							  *
+*  $Date: 1996/07/20 00:41:46 $						  *
+*  $Revision: 1.13 $							  *
 */
 
 #include "config.h"
@@ -439,7 +439,7 @@ char *any_one_name(char *argument, char *first_arg)
 	*argument && !isspace(*argument) &&
 	  (!ispunct(*argument) || *argument == '#' || *argument == '-') ;
 	arg++, argument++)
-	*arg = LOWER(*argument);
+	*arg = *argument;
     *arg = '\0';
 
     return argument;

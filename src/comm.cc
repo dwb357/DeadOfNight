@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/24 04:40:55 $
-*  $Revision: 1.23 $
+*  $Date: 1996/07/20 00:41:45 $
+*  $Revision: 1.24 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1095,19 +1095,62 @@ void sub_write_to_char(char_data *ch, char *tokens[],
     {
 	sb.append(tokens[i]);
 
-	if (type[i] == DATATYPE_CHAR)
+	switch (type[i])
 	{
-	    if (!otokens[i] || !CAN_SEE(ch, (char_data *) otokens[i]))
+	case '~':
+	    if (!otokens[i])
 		sb.append("someone");
+	    else if (otokens[i] == ch)
+		sb.append("you");
 	    else
-		sb.append(GET_NAME((char_data *) otokens[i]));
-	}
-	else if (type[i] == DATATYPE_OBJ)
-	{
-	    if (!otokens[i] || !CAN_SEE_OBJ(ch, (obj_data *) otokens[i]))
+		sb.append(PERS((char_data *) otokens[i], ch));
+	    break;
+
+	case '@':
+	    if (!otokens[i])
+		sb.append("someone's");
+	    else if (otokens[i] == ch)
+		sb.append("yours");
+	    else
+	    {
+		sb.append(PERS((char_data *) otokens[i], ch));
+		sb.append("'s");
+	    }
+	    break;
+
+	case '^':
+	    if (!otokens[i] || !CAN_SEE(ch, (char_data *) otokens[i]))
+		sb.append("its");
+	    else if (otokens[i] == ch)
+		sb.append("your");
+	    else
+		sb.append(HSHR((char_data *) otokens[i]));
+	    break;
+		
+	case '&':
+	    if (!otokens[i] || !CAN_SEE(ch, (char_data *) otokens[i]))
+		sb.append("it");
+	    else if (otokens[i] == ch)
+		sb.append("you");
+	    else
+		sb.append(HSSH((char_data *) otokens[i]));
+	    break;
+	    
+	case '*':
+	    if (!otokens[i] || !CAN_SEE(ch, (char_data *) otokens[i]))
+		sb.append("it");
+	    else if (otokens[i] == ch)
+		sb.append("you");
+	    else
+		sb.append(HMHR((char_data *) otokens[i]));
+	    break;
+
+	case '`':
+	    if (!otokens[i])
 		sb.append("something");
 	    else
-		sb.append(OBJ_SHORT((obj_data *) otokens[i]));
+		sb.append(OBJS(((obj_data *) otokens[i]), ch));
+	    break;
 	}
     }
 
@@ -1127,7 +1170,8 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets)
     char type[MAX_INPUT_LENGTH], name[MAX_STRING_LENGTH];
     char *tokens[MAX_INPUT_LENGTH], *s, *p;
     game_data *otokens[MAX_INPUT_LENGTH];
-    int i;
+    obj_data *obj;
+    int i, tmp;
 
     if (!arg)
 	return;
@@ -1139,22 +1183,34 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets)
     {
 	switch (*s) {
 	case '~':
+	case '@':
+	case '^':
+	case '&':
+	case '*':
 	    /* get char_data, move to next token */
+	    type[i] = *s;
 	    *s = '\0';
 	    s = any_one_name(++s, name);
-	    otokens[i] = find_invis ?
-		get_char_not_wizinvis(name) : get_char_vis(ch, name);
-	    type[i] = DATATYPE_CHAR;
+	    otokens[i] =
+		find_invis ? get_char_not_wizinvis(name) :
+		  get_char_room_vis(ch, name);
 	    tokens[++i] = s;
 	    break;
 	    
 	case '`':
 	    /* get obj_data, move to next token */
+	    type[i] = *s;
 	    *s = '\0';
 	    s = any_one_name(++s, name);
-	    otokens[i] = find_invis ?
-		get_obj(name) : get_obj_vis(ch, name);
-	    type[i] = DATATYPE_OBJ;
+	    otokens[i] =
+		find_invis ? (obj = get_obj(name)) :
+		    ((obj = get_obj_in_list_vis(ch, name,
+			       real_roomp(ch->in_room)->contents)) ? obj :
+		     (obj = get_object_in_equip_vis(ch, name,
+						    ch->equipment, &tmp)) ?
+		     obj :
+		     (obj = get_obj_in_list_vis(ch, name, ch->carrying)));
+	    otokens[i] = obj;
 	    tokens[++i] = s;
 	    break;
 
