@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/02/02 08:09:14 $						  *
-*  $Revision: 1.3 $							  *
+*  $Date: 1999/03/05 06:56:18 $						  *
+*  $Revision: 1.4 $							  *
 */
 
 #include "config.h"
@@ -30,15 +30,21 @@ int dice(int number, int size)
     int r;
     int sum = 0;
 
-    if (size < 0) {
-	slog("Dice size less than 0!");
+    if(size <= 0) 
+    {
+	slog("Dice size <= 0!");
 	return(0);
     }
 
-    if (size==0)
-      return (0);
+    if(number <= 0)
+    {
+	slog("Dice count <= 0");
+	return 0;
+    }
 
-    for (r = 1; r <= number; r++) sum += ((rand() % size)+1);
+    for (r = 0 ; r < number ; r++) 
+	sum += number(1, size);
+
     return(sum);
 }
 
@@ -48,7 +54,7 @@ int roll_drop(int count, int size, int drop)
     int		i, j, sum;
     
     for(i = 0 ; i < count ; ++i)
-	die[i] = dice(1, size);
+	die[i] = number(1, size);
     
     for(i = 0 ; i < count - 1 ; ++i)
 	for(j = i + 1 ; j < count ; ++j)
