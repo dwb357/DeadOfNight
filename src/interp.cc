@@ -2,8 +2,8 @@
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:25 $
-*  $Revision: 1.107.2.1 $
+*  $Date: 2002/06/12 08:32:12 $
+*  $Revision: 1.108 $
 */
 
 #include "system.h"
@@ -81,7 +81,9 @@ void create_player(char_data* ch);
 #ifdef __cplusplus
 extern "C" {
 #endif
-    long time(long*);
+#ifndef HAVE_TIME_H
+   long time(long*);
+#endif
     char* crypt(const char*, const char*);
 #ifdef __cplusplus
 };
