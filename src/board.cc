@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/06 23:56:13 $
-*  $Revision: 1.17 $
+*  $Date: 1998/07/16 02:37:03 $
+*  $Revision: 1.18 $
 */
 
 #include "config.h"
@@ -82,6 +82,8 @@ Board::Board(obj_data* obj, char*& options)
 	else
 	    mGuild = guild->Number();
     }
+    else
+	mGuild = 0;
 
     CREATE(mMsgs, char*, mMax);
     CREATE(mHead, char*, mMax);
@@ -480,18 +482,18 @@ void Board::name_file(void)
 
 bool Board::check_limits(char_data* ch, int min)
 {
-    int level = GET_TRUST(ch);
+    int	level;
 
     // min = 0 means anybody can do it
     if(min == 0)
 	return 1;
 
-    if(mGuild 
-       // if it's a guild board any IMM has permission, but others must
-       // be in clan and of the right guild level
-       ? (level == 0 && (ch->guild != mGuild || ch->guild_level < min))
-       // non-guild board just check the level
-       : (level < min))
+    if(mGuild)
+	level = (ch->guild == mGuild) ? ch->guild_level : 0;
+    else
+	level = GET_TRUST(ch);
+
+    if(level < min)
     {
 	send_to_char("You don't have the authority to do that\n\r", ch);
 	return 0;
