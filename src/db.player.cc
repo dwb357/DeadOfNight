@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:27 $
-*  $Revision: 1.98 $
+*  $Date: 1998/12/30 00:37:39 $
+*  $Revision: 1.99 $
  */
 
 
@@ -41,7 +41,7 @@
 #include "CAliases.h"
 #include "sblock.h"
 
-const int PLAYER_VERSION	= 17;
+const int PLAYER_VERSION	= 18;
 
 #define TANNED_GEAR_WEAPON      6648
 
@@ -1043,6 +1043,24 @@ int read_player(char_data* ch, FILE* fp, int flags)
 	 getword(&ch->guild_level, fp)))
        )
       return 10;
+
+    // fix up old clan numbers to jive with new ones
+    if(file_version < 18 && ch->guild)
+    {
+	switch(ch->guild) {
+	case 1:			// immortals doesn't change
+	    break;
+
+	case 12:		// builders becomes clan 2
+	    ch->guild = 2;
+	    break;
+
+	default:		// everybody else just clear the clan
+	    ch->guild = 0;	// and level
+	    ch->guild_level = 0;
+	    break;
+	}
+    }
 
     if(!IS_GOD(ch))
       ch->flags &= ~GOD_FLAGS;
