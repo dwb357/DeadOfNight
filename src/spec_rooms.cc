@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/03 00:31:38 $
-*  $Revision: 1.83 $
+*  $Date: 2002/11/04 17:38:31 $
+*  $Revision: 1.84 $
 */
 #include "system.h"
 
@@ -598,8 +598,6 @@ void LoadRoomObjects(room_data* rp)
 	print_log("%s", parser.GetError().c_str());
 	return;
     }
-
-    XMLDump(document);
 
     DOMElement*		list = document->getDocumentElement();
     DOMNode*		node;
