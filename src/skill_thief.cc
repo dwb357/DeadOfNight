@@ -477,12 +477,19 @@ void do_pick(struct char_data *ch, char *argument, int cmd)
     }
 }
 
+bool IsCivilized(int room)
+{
+    room_data*	rp = real_roomp(room);
+
+    return rp && IS_SET(rp->room_flags, CIVILIZED);
+}
+
 void FailSteal(struct char_data* ch, struct char_data* victim, int percent,
                char* mVict, char* mOthers)
 {
     act("Oops..", FALSE, ch,0,0,TO_CHAR);
 
-    if(IS_PC(victim))
+    if(IS_PC(ch) && IS_PC(victim) && IsCivilized(ch->in_room))
 	SET_BIT(ch->flags, PLR_THIEF);
     
     switch(GET_POS(victim))
@@ -611,8 +618,7 @@ void do_steal(struct char_data *ch, char *argument, int cmd)
             FailSteal(ch, victim, percent,
                       "$n tried to steal something from you!",
                       "$n tried to steal something from $N!");
-            if(IS_PC(ch))
-            LearnFromMistake(ch, SKILL_STEAL, 0);
+	    LearnFromMistake(ch, SKILL_STEAL, 0);
         } else {                /* Steal the item */
             if ((IS_CARRYING_N(ch) + 1 < CAN_CARRY_N(ch)) &&
                 ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) < CAN_CARRY_W(ch)))
