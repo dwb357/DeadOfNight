@@ -7,14 +7,14 @@ CXXFLAGS = -I$(SRCDIR) -g
 BINSTALL_FLAGS = -m 0775
 
 BINS =	\
+	ident \
+	freerent \
+	sign \
+	renum \
 	equip \
 	findobj \
-	freerent \
-	ident \
 	list \
 	purge \
-	renum \
-	sign \
 	syntax
 SCRS =	\
 	backup_lib \

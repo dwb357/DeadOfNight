@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:05:00 $
-*  $Revision: 1.53.2.1 $
+*  $Date: 1997/09/30 01:34:17 $
+*  $Revision: 1.56 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -438,7 +438,6 @@ public:
     int freeze;			/* char cant do anything      */
     
     FLAGS channels;		/* channels this character has blocked */
-
     word guild;			// guild membership
     word guild_level;		// guild level
     

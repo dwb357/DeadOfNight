@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1997/12/08 02:48:32 $
-#  $Revision: 1.50 $
+#  $Date: 1997/12/09 04:20:51 $
+#  $Revision: 1.51 $
 #
 
 C = cc
@@ -27,16 +27,18 @@ MAKEDEP=gcc
 #SYS_HEADER = s-ultrix.h
 #RANLIB = ranlib
 ## for PC running some linux
-SYS_CFLAGS = -m486
+SYS_CFLAGS = -m486 
+## define USE_errno for glibc 2.0
+SYS_CFLAGS += -DUSE_errno
 SYS_HEADER = s-linux.h
 SYS_LDFLAGS =
+LIBRARIES = -lcrypt
 BINSTALL_FLAGS = -m 0775
 RANLIB = ranlib
 ##
 PROFILE =
 OPTIMIZE = -O2
 SYMBOLS = -g
-LIBRARIES =
 OTHER_CFLAGS = -Wall -Wno-switch -Wno-unused
 CFLAGS = $(OPTIMIZE) $(SYMBOLS) $(PROFILE) $(SYS_CFLAGS) $(OTHER_CFLAGS)
 CXXFLAGS = $(CFLAGS)

@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1997/11/25 08:34:07 $
-*  $Revision: 1.34 $
+*  $Author: dwb $
+*  $Date: 1997/12/09 04:20:51 $
+*  $Revision: 1.35 $
 */
 
 #include "config.h"
@@ -14,6 +14,9 @@
 #include <stdlib.h>
 #endif
 #include <ctype.h>
+#if USE_errno
+#include <errno.h>
+#endif
 
 #include "structs.h"
 #include "db.h"
@@ -70,7 +73,6 @@ int SaveChar(struct char_data* recep, struct char_data* ch,
     char *name;
     FILE* fp;
     int hit, mana, move, old_room;
-    extern int errno;
     
     if(!IS_PC(ch))
 	return 1;

@@ -4,8 +4,8 @@
 *  Usage: Contains routines to handle separate processes
 *
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:54 $
-*  $Revision: 1.8.4.1 $
+*  $Date: 1997/09/30 01:34:03 $
+*  $Revision: 1.10 $
 ************************************************************************ */
 
 #include "config.h"
@@ -19,6 +19,9 @@
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/signal.h>
+#if USE_errno
+#include <errno.h>
+#endif
 
 #include "structs.h"
 #include "process.h"

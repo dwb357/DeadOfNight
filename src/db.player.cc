@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:52 $
-*  $Revision: 1.63 $
+*  $Date: 1997/10/01 04:32:00 $
+*  $Revision: 1.64 $
  */
 
 
@@ -1171,7 +1171,7 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
 }
 
 	 /* generate index table for the player file */
-#define GODS_PER_LEVEL 20
+#define GODS_PER_LEVEL 5
 static struct wiz_info
 {
     char* title;
@@ -1221,12 +1221,20 @@ void boot_players(const char* dir)
 	
 	    if(IS_GOD(ch))
 	    {
-		char*	line;
 		ptr = wizards + GET_TRUST(ch);
-		sprintf(buf, "%s %s\n\r", GET_NAME(ch), GET_TITLE(ch));
-		line = str_dup(buf);
-		mm_perm(line, 1);
-		ptr->members[ptr->number++] = line;
+
+		if(ptr->number >= GODS_PER_LEVEL)
+		    print_log("Too many gods at level %d\n", GET_TRUST(ch));
+		else
+		{
+		    char* line;
+		    CREATE(line, char, 
+			   strlen(GET_NAME(ch)) +
+			   strlen(GET_TITLE(ch)) + 4);
+		    mm_perm(line, 1);
+		    sprintf(line, "%s %s\n\r", GET_NAME(ch), GET_TITLE(ch));
+		    ptr->members[ptr->number++] = line;
+		}
 	    }
 	    else
 		add_char_to_hero_list(ch);

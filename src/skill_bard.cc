@@ -1,13 +1,16 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:06 $
-*  $Revision: 1.12 $
+*  $Date: 1997/10/04 19:09:24 $
+*  $Revision: 1.13 $
 */
 #include "config.h"
 
 #include <stdio.h>
 #if USE_stdlib
 #include <stdlib.h>
+#endif
+#if USE_errno
+#include <errno.h>
 #endif
 
 #include "structs.h"
@@ -150,8 +153,6 @@ void boot_songs(const char* file)
     
     if(!(fp = fopen(file, "r")))
     {
-	extern int errno;
-	
 	print_log("%s: %s", file, strerror(errno));
 
 	songs = 0;

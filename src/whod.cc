@@ -7,8 +7,8 @@
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/11/30 06:02:28 $						  *
-*  $Revision: 1.6 $							  *
+*  $Date: 1996/12/15 08:00:30 $						  *
+*  $Revision: 1.7 $							  *
 \************************************************************************/
 
 #include "config.h"
@@ -243,7 +243,8 @@ void close_whod (void)
  * Description: Serves incoming WHO calls.                              */
 void whod_loop(void)
 {
-    int	  nfound, size, players = 0, gods = 0;
+    int	  nfound, players = 0, gods = 0;
+    size_t size;
     int		i;
     fd_set  in;
     u_long  hostlong;

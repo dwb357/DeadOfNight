@@ -134,7 +134,7 @@ reap()
   while (waitpid(-1, NULL, WNOHANG) > 0)
     ;
 
-  signal(SIGCHLD, (SignalHandler) reap);
+  signal(SIGCHLD, (__sighandler_t) reap);
 }
 
 
@@ -156,7 +156,7 @@ int main(int argc, char *argv[])
     exit(0);
   }
 
-  signal(SIGCHLD, (SignalHandler) reap);
+  signal(SIGCHLD, (__sighandler_t) reap);
 
   for (;;) {
     if ((desc = accept(s, (struct sockaddr *) NULL, 0)) < 0)

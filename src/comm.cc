@@ -7,13 +7,15 @@
 *  violating our copyright.                                               *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/15 08:00:27 $
-*  $Revision: 1.28 $
+*  $Date: 1997/01/16 04:20:47 $
+*  $Revision: 1.29 $
 ************************************************************************* */
 
 #include "config.h"
 
+#if USE_errno
 #include <errno.h>
+#endif
 #include <stdio.h>
 #include <ctype.h>
 #include <sys/types.h>
@@ -345,12 +347,11 @@ int new_connection(int s)
 {
 	struct sockaddr_in isa;
 	/* struct sockaddr peer; */
-	int i;
+	size_t i;
 	int t;
 
 	i = sizeof(isa);
 	getsockname(s, (struct sockaddr*) &isa, &i);
-
 
 	if ((t = accept(s, (struct sockaddr*) &isa, &i)) < 0)
 	{
@@ -377,7 +378,8 @@ char* inet_ntoa(struct in_addr addr)
 
 int new_descriptor(int s)
 {
-    int desc, size;
+    int desc;
+    size_t size;
     struct descriptor_data *newd;
     struct sockaddr_in sock;
   
