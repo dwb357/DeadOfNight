@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 07:00:08 $
-*  $Revision: 1.90 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:41 $
+*  $Revision: 1.91 $
 */
 #include "system.h"
 
@@ -617,7 +617,7 @@ void LoadRoomObjects(room_data* rp)
 class rs_event_t : public event_t {
 public:
     rs_event_t(dword room, SpecialProc* proc) :
-    event_t("room saver: %d", room) {
+    event_t("room saver: %ld", room) {
         m_room = room;
         m_proc = proc;
     }

@@ -4,9 +4,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:55 $
-*  $Revision: 1.23 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:38 $
+*  $Revision: 1.24 $
  */
 
 #include "util_mem.h"
@@ -20,7 +20,7 @@ class event_t {
 public:
     // generic constructor/destructor
     event_t(const event_t& src);
-    event_t(const char* tag, ...);
+    event_t(const char* tag, ...) __attribute__((format (printf,2,3)));
     virtual	~event_t(void);
 
     // add/remove this event to/from the queue
