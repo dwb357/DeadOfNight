@@ -1893,7 +1893,7 @@ You find it difficult to concentrate over the hum of bleating goats,
 quacking ducks, children, merchants....the noise is simply deafening.
 You decide to make a few quick purchases and continue on your treck.
 ~
-0 0 0
+0 524288 1
 D0
 ~
 ~
@@ -3130,10 +3130,10 @@ M 0 3739 6 3708		Guard at gate
 E 1 3726 9999 16		Equip a pike
 E 2 3710 9999 6			Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
-M 0 3740 1 3803		Pet Shop Owner
-M 0 3741 1 3804		Beagle
-M 0 3742 1 3804		Rottweiler
-M 0 3743 1 3804		Wolf
+M 0 3740 1 3802		Pet Shop Owner
+M 0 3741 1 3803		Beagle
+M 0 3742 1 3803		Rottweiler
+M 0 3743 1 3803		Wolf
 M 0 3744 1 3776		Captain
 G 1 3728 9999 3744		Raft
 G 2 3729 9999 3744		Canoe

@@ -1,0 +1,2239 @@
+#ROOMS
+#4150
+Ershteep Road~
+  You are standing on a thin trail only wide !  "enough for two.
+The trail was once, apparently, the middle of a large and busy
+thoroughfare. It now lies overgrown by thick, impassable forest to
+the east and west. The trail leads further north where a small cottage
+becomes apparent and south towards the City of Midgaard. 
+~
+74 0 3
+D0
+~
+~
+0 -1 4151
+D1
+~
+~
+0 0 3091
+S
+#4151
+Ershteep Road~
+  You are standing on a thin trail only wide enough for two.  The trail
+was once, apparently, the middle of a large and busy thoroughfare.
+It now lies overgrown by thick, impassable forest to the east and
+west. The trail leads further north where a small cottage lies in a
+clearing and south towards the forest trail. 
+~
+74 0 3
+D0
+More trail and a cottage
+~
+~
+0 -1 4152
+D2
+Nearer the city, less dense forest.
+~
+~
+0 -1 6103
+S
+#4152
+Ershteep Road~
+  You are standing on a bend of a thin trail only wide enough for
+two. The trail was once, apparently, the middle of a large and busy
+thoroughfare.  It now lies overgrown by thick, impassable forest to
+the east.  The trail leads further south and west.  To the north a
+small cottage lies in a natural clearing.  It looks deserted. 
+~
+74 0 3
+D0
+A cottage, the front door is open~
+~
+0 -1 4153
+D2
+A trail through the forest.~
+~
+0 -1 4151
+D3
+A trail through the forest.~
+~
+0 -1 4154
+S
+#4153
+A deserted cottage~
+  Once inside you see that the former inhabitants of this cottage
+left in a hurry.  There seems to be much that was left lying about.
+Now after many years only the things that aren't of much use lie here
+under a thick layer of dust.  There is a fireplace in the north wall
+over which a large painting hangs.  The only apparent exit is south. 
+~
+74 8 0
+D0
+A fireplace~
+fireplace lock grate~
+39 21001 4155
+D2
+~
+~
+0 -1 4152
+E
+fireplace~
+It looks like an ordinary fireplace but then a lock on the
+GRATE catches your eye. You have a distinct feeling they key is
+not here!~
+E
+lock grate~
+A lock made of a fine metal seems to be locking the grate in
+place.~
+E
+painting picture~
+A wonderfully crafted oil which depicts a scene outside a
+jewellers in a busy city street.~
+S
+#4154
+Ershteep Road~
+  You are standing on a thin trail only wide enough for two.  The trail
+was once, apparently, the middle of a large and busy thoroughfare.
+It now lies overgrown by thick, impassable forest to the north and
+south. The trail leads further east and west.  To the northeast a
+small cottage lies in a natural clearing.  It looks deserted. 
+~
+74 0 3
+D1
+~
+~
+0 -1 4152
+D3
+~
+~
+0 -1 4156
+S
+#4155
+Fireplace Guard Room~
+  You stand in this small dim fireplace your light source dancing
+merrily and making shadowy pictures on the walls.  The walls seem to
+have been carved from solid stone around you.  There is a table along
+one wall and a few chairs that are presently unoccupied.  The open
+grate lies to your south and there is a passage to the north. 
+~
+74 585 0
+D0
+~
+~
+0 -1 4157
+D2
+~
+grate door south~
+39 21001 4153
+S
+#4156
+Ershteep Road~
+  You are standing on a thin trail only wide enough for two.  The trail
+was once, apparently, the middle of a large and busy thoroughfare.
+It now lies overgrown by thick, impassable forest to the west and
+south. The trail leads further east and north. 
+~
+74 0 3
+D0
+~
+~
+0 -1 4158
+D1
+~
+~
+0 -1 4154
+S
+#4157
+Ready Room~
+  This room is for the guards.  To make them more comfortable on the
+job, beds, tables and chairs have been provided.  By the looks of
+things there seems to be four maybe five guards living here.  There is
+a passage to the south and east and a door in the north wall. 
+~
+74 584 0
+D0
+~
+door north~
+39 21015 4173
+D1
+~
+~
+0 -1 4174
+D2
+~
+~
+0 -1 4155
+S
+#4158
+Ershteep Road~
+  You are standing on a thin trail only wide enough for two.  The trail
+was once, apparently, the middle of a large and busy thoroughfare.
+It now lies overgrown by thick, impassable forest to the north and
+east and leads straight up a very large mountain.  The trail leads
+further south and west.  You see a plateau where the trail disappears
+to the west. 
+~
+74 0 5
+D2
+~
+~
+0 -1 4156
+D3
+~
+~
+0 -1 4159
+S
+#4159
+Ershteep Road~
+  You are standing at a triple junction.  To the north you see a
+wide boulevard, to the east a narrow trail leads down the hill and
+to the west there is a large, open field.  The way south is blocked
+by forest. 
+~
+74 0 5
+D0
+~
+~
+0 -1 4160
+D1
+~
+~
+0 -1 4158
+D3
+~
+~
+0 -1 4161
+S
+#4160
+Ershteep Road~
+  The road here is wider and seemingly more travelled.  The road leads
+north and south and is surrounded by impassable forest its the east
+and west sides.  On the horizon you see a large city wall. 
+~
+74 0 3
+D0
+~
+~
+0 -1 4162
+D2
+~
+~
+0 -1 4159
+S
+#4161
+An open field~
+  You stand on one of the many concentric grassy rings of this
+field. In the center of the field a large unfamiliar tree is growing
+surrounded by a ring of earth then a ring of grass and so on so
+that a pattern of concentric circles emerges.  You feel a strange
+power coming from the tree but as you try to approach it you suddenly
+feel quite rejected. There is an exit to the east back to the trail.
+The forest is too thick to penetrate here. 
+~
+74 0 2
+D1
+~
+~
+0 -1 4159
+S
+#4162
+Outside the city wall~
+  As you stand before the city a very strange feeling overwhelms
+you. You get a sensation of great disaster but also a sense of
+lasting peace. The gates stand before you wide open and unattended.
+The road leads south and underneath the bridge you stand on lies a
+moat running east-west. 
+~
+74 0 1
+D0
+~
+~
+0 -1 4163
+D2
+~
+~
+0 -1 4160
+E
+moat~
+You look into the murky water below you and surmise that
+jumping in there would not be a wise thing to do. A number of
+rather heavy objects seem to be floating on the surface!~
+S
+#4163
+City Gates of Orshingal~
+  You stand inside the wall of the city where thousands of feet
+have trod.  To the south lies the relative safety of Ershteep Road,
+to the east and west are small rooms and to the north you can see into
+the city.  Strangely no normal city sounds seem to come from within! 
+~
+74 8 0
+D0
+~
+~
+0 -1 4164
+D1
+~
+~
+0 -1 4165
+D2
+~
+~
+0 -1 4162
+D3
+~
+~
+0 -1 4166
+S
+#4164
+Inside the main gates~
+  You stand inside the main gates of Orshingal, a city in ruins.
+The cities invaders seemed to take no care in their attack and bodies
+and rubble line the streets.  From here roads lead north, east and
+west. South leads back to the city gates. 
+~
+74 0 1
+D0
+Road~
+~
+0 -1 4170
+D1
+Road~
+~
+0 -1 4171
+D2
+City gates~
+~
+0 -1 4163
+D3
+Road~
+~
+0 -1 4172
+S
+#4165
+Weapons' Storage~
+  You stand in an dimly lit room where all who entered the city
+left their weapons.  Shattered racks line the walls and a few broken
+weapons are scattered about.  The only exit is back to the east. 
+~
+74 8 0
+D3
+~
+~
+0 -1 4163
+S
+#4166
+Guard Room~
+  You stand in what used to be a rest room for the guards watching
+the main gates to the west.  The only exit is to the main gates. 
+~
+74 8 0
+D1
+~
+~
+0 -1 4163
+S
+#4167
+Huge Grotto~
+  The narrow tunnel open up to a huge grotto, at least a couple
+thousand feet wide and high.  You gasp in astonishment at the large
+pile of treasure piled on the ground, but on top of that large pile
+is a large dragon.... 
+~
+74 585 0
+D1
+~
+~
+0 -1 4168
+D4
+~
+~
+0 -1 25505
+S
+#4168
+Narrow Tunnel~
+  The passage becomes natural rather abruptly.  It is a tight squeeze
+to get through, but it can be done. 
+~
+74 841 0 2
+D2
+~
+~
+0 -1 4169
+D3
+~
+~
+0 -1 4167
+S
+#4169
+Behind the Secret Passage~
+  This passage seems to have been cut out of rock.  It leads north
+and south back through the secret passage. 
+~
+74 585 0
+D0
+~
+~
+0 -1 4168
+D2
+~
+secret false bottom~
+15 -1 4175
+S
+#4170
+A wide street~
+  A cobblestone street, meandering through the town.  To the north is
+a large square dominated by a rather large mound in the center with
+a tree on it.  South is a junction of this street and another road. 
+~
+74 0 1
+D0
+A square~
+~
+0 -1 4182
+D2
+A junction~
+~
+0 -1 4164
+S
+#4171
+On a Road~
+  You stand on a road which though covered in bodies and rubble
+seems to lead both east and west from here.  To the north is a mystic
+temple, strangely intact. 
+~
+74 0 1
+D0
+A temple~
+~
+0 -1 4183
+D1
+Road~
+~
+0 -1 4184
+D3
+A junction~
+~
+0 -1 4164
+S
+#4172
+On a Road~
+  You stand on a road which leads both east and west from here.
+To the north is a broken down, old building. 
+~
+74 0 1
+D0
+An old building~
+~
+0 -1 4180
+D1
+A junction~
+~
+0 -1 4164
+D3
+Road~
+~
+0 -1 4177
+S
+#4173
+Lounge~
+  This lavishly furnished room was created at great expense.
+Hand carved chairs covered in the finesh silk rest on either side of
+the fireplace while above the fireplace hangs an exquisite world map.
+The floor is covered in exotic rugs and the walls appear to be polished
+obsidian. 
+~
+74 584 0
+D1
+~
+~
+0 -1 4175
+D2
+~
+door south~
+39 21015 4157
+D3
+~
+~
+0 -1 4176
+S
+#4174
+Kennel~
+  From the barking and the smell, this appears to be the kennel for
+the dogs.  In one corner of the room there is a small shed and along
+the other wall are many small houses for the dogs.  The only exit
+you see is west. 
+~
+74 584 0
+D3
+~
+~
+0 -1 4157
+S
+#4175
+Master Bedroom~
+  This room is sparsely furnished.  Dark cloth covers the walls and
+there is but a single light in the room, a candle.  The candle rests
+on a table next to a rather plain bed.  On the opposite wall as the
+bed, rests a ornate chest that catches your eye. 
+~
+74 584 0
+D0
+~
+secret false bottom~
+15 -1 4169
+D3
+~
+~
+0 -1 4173
+E
+bottom~
+The bottom of the chest appears to be false. Maybe there is
+a way to open the false bottom of the chest?
+~
+E
+chest~
+The chest is highly polished and as you lean over to examine
+it you feel a slight breeze coming from the bottom of it.
+~
+S
+#4176
+Guest Room~
+  This room is lavished furnished with all the comforts one could
+wish for.  The bed is plush and covered, the chairs all handcarved,
+the chest of drawers looks to be antique.  There is what appears to
+be a sleeping figure in bed. 
+~
+74 584 0
+D1
+~
+~
+0 -1 4173
+S
+#4177
+On a Road~
+  You stand at a corner of a road which follows to city wall
+around. Through huge amounts of rubble to see that the road leads
+north and west from here. 
+~
+74 0 1
+D0
+On a Road~
+~
+0 -1 4178
+D1
+On a Road~
+~
+0 -1 4172
+S
+#4178
+On a Road~
+  You stand at a bend in the old road.  It continues south and east
+through much rubble and many decaying bodies. 
+~
+74 0 1
+D2
+Road~
+~
+0 -1 4177
+D3
+Road~
+~
+0 -1 4179
+S
+#4179
+On a Road~
+  You stand at a bend in the ruined road.  The road apparently leads
+north and east from here. 
+~
+74 0 1
+D0
+Road~
+~
+0 -1 4188
+D1
+Road~
+~
+0 -1 4178
+S
+#4180
+Armoury~
+  This ransacked shop once was an armoury and there are many pieces of
+ancient armour all rusting on the floor.  There is a locked cabinet
+on the floor which seems to have been overlooked.  Doors lead to the
+north and south. 
+~
+74 8 0
+D0
+A foyer~
+~
+0 -1 4181
+D2
+Road~
+~
+0 -1 4172
+S
+#4181
+A small foyer~
+  This is a small room which connects three shops: The Armoury,
+Weaponry and Jewellery.  These lie to the south, west and north
+respectively. 
+~
+74 8 0
+D0
+The Jewellery~
+~
+0 -1 4191
+D2
+The Armoury~
+~
+0 -1 4180
+D3
+The Weaponry~
+~
+0 -1 4190
+S
+#4182
+The City Square~
+  In the center of this large square, perched on the top of a small
+hillock, is an all to unfamiliar tree.  Radial lines of grass feed
+out from the tree and you feel a sense of power radiating from it.
+Exits lie north and south along a cobblestone street and east and
+west lead into buildings. 
+~
+74 0 1
+D0
+~
+~
+0 -1 4192
+D1
+~
+~
+0 -1 4193
+D2
+~
+~
+0 -1 4170
+D3
+~
+~
+0 -1 4191
+D4
+~
+~
+0 -1 4194
+S
+#4183
+South Chapel of the Temple~
+  You are at the south end of the great temple.  It is bedecked with
+many ancient symbols and artifacts.  The strange thing about this
+temple is that unlike the rest of the city it seems to be quite well
+kept.  An exit lies to the south and the main hall lies to the north. 
+~
+74 12 0
+D0
+The main hall~
+~
+0 -1 4185
+D2
+An exit back to the street~
+~
+0 -1 4171
+E
+symbols~
+Strange symbols all in yellow and black are written on the walls.  You have
+never seen anything like it before in your life. The strangest thing is
+that you seem to think the symbols say something important.~
+S
+#4184
+On a Road~
+  You stand at a bend in the road.  The road continues north and west
+from here. 
+~
+74 0 1
+D0
+Road~
+~
+0 -1 4186
+D3
+Road~
+~
+0 -1 4171
+S
+#4185
+The Main Hall~
+  Amazing patterns and dazzling images crowd your mind.  Swirling
+visual illusions make you reel and almost fall over.  There are exits
+north and south to small chapel like areas and in the east wall a
+small door leading who knows where? 
+~
+74 8 0
+D0
+A chapel~
+~
+0 -1 4193
+D1
+~
+door~
+33 -1 4195
+D2
+~
+~
+0 -1 4183
+S
+#4186
+On a Road~
+  A bend in the road.  This was obviously where a great battle was
+fought as the stench here is overpowering.  The road continues south
+and east from here. 
+~
+74 0 1
+D1
+~
+~
+0 -1 4187
+D2
+~
+~
+0 -1 4184
+S
+#4187
+On a Road~
+  The road heads north and west at this point because at this point,
+what is left of the city wall dictates that it does. 
+~
+74 0 1
+D0
+~
+~
+0 -1 4196
+D3
+~
+~
+0 -1 4186
+S
+#4188
+On a Road~
+  You stand on a north-south section of the road.  The city wall is
+west of here and an old building lies to the east. 
+~
+74 0 1
+D0
+~
+~
+0 -1 4189
+D1
+~
+~
+0 -1 4190
+D2
+~
+~
+0 -1 4179
+S
+#4189
+On a Road~
+  At this point you can see through a hole in the wall of the city
+and see that there is a large plain to the east and moving around
+you see a large mountain to the north.  The road turns to the south
+and east here. 
+~
+74 0 1
+D1
+~
+~
+0 -1 4198
+D2
+~
+~
+0 -1 4188
+S
+#4190
+Weaponry~
+  This shop has been looted and pillaged many times and now all that
+is left are broken swords and a few scabbards.  There is an awful lot
+of blood on the walls and a pile of bones lies behind the counter.
+There is an exit to the west and a small foyer lies east of here. 
+~
+74 8 0
+D1
+A foyer~
+~
+0 -1 4181
+D3
+An exit to the street~
+~
+0 -1 4188
+E
+bones~
+The last remains of the weaponsmith.~
+S
+#4191
+Jewellery~
+  With little regard for years of timeless work, the cities destroyers
+have badly damaged this place.  You can see little of any value
+here. The bones of the shopkeeper lie where he fell and they may
+still clutch something! 
+~
+74 8 0
+D1
+~
+~
+0 -1 4182
+D2
+~
+~
+0 -1 4181
+S
+#4192
+A wide street~
+  A cobblestone street, meandering through the town.  To the south is
+a large square dominated by a rather large mound in the center with
+a tree on it.  North is a junction of this street and another road.
+Small homes can be seen east and west of here. 
+~
+74 0 1
+D0
+~
+~
+0 -1 4202
+D2
+~
+~
+0 -1 4182
+S
+#4193
+North Chapel~
+  The dim candle light and smell of incence makes your head spin and
+you get the feeling that you could very well be in for a bit of peril
+in here!  There is an exit to the west and the Main Hall lies to the
+south. 
+~
+74 8 0
+D2
+~
+~
+0 -1 4185
+D3
+~
+~
+0 -1 4182
+S
+#4194
+By the tree~
+  Here, by the tree lie lots of bones and many bodies.  There is an
+exit down.  You might get to use it! 
+~
+74 0 1
+D5
+The square~
+~
+0 -1 4182
+S
+#4195
+Cleric's Sanctum~
+  You feel quite out of place in here.  On the walls lie shelves
+which haven't seen the love of a cleaner in what is apparently
+centuries. Many books lie about them and there are some scrolls on
+the table before you.  You suddenly feel uneasy and you look around. 
+~
+74 72 0
+D3
+~
+door~
+33 -1 4185
+S
+#4196
+A street~
+  The road runs north-south here. 
+~
+74 0 1
+D0
+~
+~
+0 -1 4197
+D2
+~
+~
+0 -1 4187
+S
+#4197
+On a Road~
+  The rubble lined road leads south and west from here. 
+~
+74 0 1
+D2
+~
+~
+0 -1 4196
+D3
+~
+~
+0 -1 4199
+S
+#4198
+On a Road~
+  The rubble lined road leads north and west from here.  Through the
+debris you see that the road leads distantly to the north where the
+remnants of the wall impede its progress and it turns east. 
+~
+74 0 1
+D0
+~
+~
+0 -1 4200
+D3
+~
+~
+0 -1 4189
+S
+#4199
+On a Road~
+  The rubble lined road leads north and east from here.  Through the
+debris you see that the road leads distantly to the north where the
+remnants of the wall impede its progress and it turns east. 
+~
+74 0 1
+D0
+~
+~
+0 -1 4203
+D1
+~
+~
+0 -1 4197
+S
+#4200
+On a Road~
+  The rubble lined road leads north-south here.  A small house lies
+to the east but no door is apparent in the wall. 
+~
+74 0 1
+D0
+~
+~
+0 -1 4201
+D2
+~
+~
+0 -1 4198
+S
+#4201
+On a Road~
+  The road turns here and leads south and east.  To the north the
+city wall lies in complete ruin and all the city which was beyond it
+is now just wasteland.  You get a strange sense of fear as you get
+closer to the wall.  There is no way thru all the rubble, luckily. 
+~
+74 0 1
+D1
+~
+~
+0 -1 4205
+D2
+~
+~
+0 -1 4200
+S
+#4202
+Road Junction~
+  You stand at the junction of the two main roads in Orshingal.
+They lead south and east-west. 
+~
+74 0 1
+D1
+~
+~
+0 -1 4207
+D2
+~
+~
+0 -1 4192
+D3
+~
+~
+0 -1 4205
+S
+#4203
+On a Road~
+  The rubble lined road leads north-south here.  A small house lies
+to the west but no door is apparent in the wall. 
+~
+74 0 1
+D0
+~
+~
+0 -1 4204
+D2
+~
+~
+0 -1 4199
+S
+#4204
+On a Road~
+  The road turns here and leads south and west.  To the north the city
+wall lies in complete ruin and all the city which was beyond it is
+now just wasteland.  You get a strange sense of fear as you get closer
+to the wall.  There is a path leading northwards through the rubble. 
+~
+74 0 1
+D0
+~
+~
+0 -1 4209
+D2
+~
+~
+0 -1 4203
+D3
+~
+~
+0 -1 4207
+S
+#4205
+On a Road~
+  The road leads east-west and a door into a small, dark house leads
+south. 
+~
+74 0 1
+D1
+~
+~
+0 -1 4202
+D2
+~
+~
+0 -1 4206
+D3
+~
+~
+0 -1 4201
+S
+#4206
+Small House~
+  This small house, once occupied, now lies in ruins.  There are lots
+of food scraps on the floor here and some clothes lie strewn on the
+floor. Looks tidy eh? 
+~
+74 9 0
+D0
+~
+~
+0 -1 4205
+S
+#4207
+On a Road~
+  The road leads east-west and a door into a small, dark house leads
+south. 
+~
+74 0 1
+D1
+~
+~
+0 -1 4204
+D2
+~
+~
+0 -1 4208
+D3
+~
+~
+0 -1 4202
+S
+#4208
+Small House~
+  This small house, once occupied, now lies in ruins.  There are lots
+of food scraps on the floor here and some clothes lie strewn on the
+floor. Looks tidy eh? 
+~
+74 9 0
+D0
+~
+~
+0 -1 4207
+S
+#4209
+A pile of rubble~
+  You are standing on top of a pile of rubble.  To the north, a
+trail leads from the ruined city towards a dark forest.  It is very
+frightening to consider what is ahead 
+~
+74 0 0
+D0
+~
+~
+0 -1 4210
+D2
+~
+~
+0 -1 4204
+S
+#4210
+A winding trail~
+  You are on a winding trail, leading from the city of Orshingal
+eastwards, into a dark, and tangled forest. 
+~
+74 0 0
+D1
+~
+~
+0 0 3096
+D2
+~
+~
+0 -1 4209
+S
+#MOBILES
+#4150
+enfan blue~
+the blue enfan~
+There is an enfan here. It is dressed in a blue suit.
+~
+A small child-like being who struts about rather haughtily.
+~
+96 0 -400 A 0
+9 12 13 65 1d1+6
+-1 1800 4000 31
+8 8 1
+#4151
+enfan grey~
+the grey enfan~
+There is an enfan here. It is dressed in a grey suit.
+~
+A small child like being who struts about rather haughtily.
+~
+96 0 -550 A 0
+11 11 12 97 2d2+7
+-1 2200 10000 31
+8 8 1
+#4152
+enfan green~
+the green enfan~
+There is an enfan here. It is dressed in a green suit.
+~
+A small child like being who struts about rather haughtily.
+~
+96 0 -700 A 0
+13 9 10 136 2d2+8
+-1 2600 20000 31
+8 8 1
+#4153
+enfan purple~
+the purple enfan~
+There is an enfan here. It is dressed in a purple suit.
+~
+A small child like being who struts about rather haughtily.
+~
+96 0 -800 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 31
+8 8 1
+#4154
+enfan yellow~
+the yellow enfan~
+There is an enfan here. It is dressed in a yellow suit.
+~
+A small child like being who struts about rather haughtily.
+~
+96 0 -900 A 1
+17 6 7 232 2d2+11
+-1 3400 40000 31
+8 8 1
+#4155
+enfan black~
+the black enfan~
+There is a positively evil enfan in front of you.
+~
+He is dressed in black and carries a large weapon.
+~
+97 0 -1000 A 1
+22 2 3 388 3d3+14
+-1 4400 65000 31
+8 8 1
+P
+generic_mage
+#4156
+enfan green enfan~
+the green enfan~
+There is an enfan here. It is dressed in a green suit.
+~
+A small child like being who struts about rather haughtily.
+~
+100 0 -700 A 0
+13 9 10 136 2d2+8
+-1 2600 20000 31
+8 8 1
+#4157
+enfan purple~
+the purple enfan~
+There is an enfan here. It is dressed in a purple suit.
+~
+A small child like being who struts about rather haughtily.
+~
+96 0 -800 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 31
+8 8 1
+#4158
+enfan yellow~
+the yellow enfan~
+There is an enfan here. It is dressed in a yellow suit.
+~
+A small child like being who struts about rather haughtily.
+~
+100 0 -900 A 1
+17 6 7 232 2d2+11
+-1 3400 40000 31
+8 8 1
+#4159
+gargoyle stone~
+the gargoyle~
+A stone gargoyle stands before you blocking your way.
+~
+A creature of from nightmares stands here!  It guards the entrance to
+this vile city of treachery, Orshingal.
+~
+34 0 -500 A 0
+12 10 11 116 2d2+8
+-1 2400 15000 35
+8 8 4 16 0 0
+#4160
+guard~
+a guard with a dog~
+A guard with a dog is glaring at you.
+~
+You are being glared at by a professional thug. His beady little eyes burn
+holes in your soul. He asks you what you are doing here. You notice he is
+having a hard time holding back the dog that wants to rip your throat out.
+~
+2 0 0 A 1
+20 4 4 320 3d3+12
+-1 0 55000 13
+8 8 1
+#4161
+guard~
+a guard with a dog~
+A professional guard for hire is standing here.
+~
+This guard seems to move with fluid grace. She seems to do her work well
+since the dog she is holding hasn't killed you yet. It may be a challenge
+to get by her.
+~
+2 0 0 A 1
+22 2 3 388 3d3+14
+-1 4400 65000 13
+8 8 2
+#4162
+dog~
+a large guard dog~
+A large guard dog strains to get at you!
+~
+The dog is large. It has been bred, you think, from alaskan husky and
+pit bull with a little bit or clydesdale horse thrown in for luck. It
+doesn't look cute, friendly or nice since it wants you for lunch!
+~
+96 0 0 A 0
+15 8 8 180 2d2+9
+-1 0 30000 13
+8 8 1
+#4163
+guard~
+a guard on duty~
+A guard on duty.
+~
+The guard looks relaxed but you notice the weapon is close at hand.  All
+armor and weapons are in excellent condition showing that the funders are
+well financed.
+~
+34 0 0 A 2
+30 -4 -4 720 4d4+18
+6000 110000
+8 8 1
+#4164
+guard~
+a guard on duty~
+A guard on duty.
+~
+The guard looks relaxed but you notice the weapon is close at hand.  All
+armor and weapons are in excellent condition showing that the funders are
+well financed.
+~
+34 0 0 A 2
+30 -4 -4 720 4d4+18
+6000 110000
+8 8 2
+#4165
+kennel master~
+the kennel master~
+The kennel master is screaming at you to leave!
+~
+The kennel master is a burly and hard edged kind of guy. His hands are
+scarred and he seems to have a short temper. He must since he doesn't
+even know you and already he is screaming at you!
+~
+35 0 0 A 2
+35 -8 -8 980 4d4+21
+7000 160000
+8 8 1
+P
+BreathWeapon
+#4166
+bolgard hero~
+Bolgard the hero~
+A shadow hero is here.
+~
+A shadow detaches itself from the corner and you see a glimpse.  This
+person knows his way around. He is wearing equipment that is quiet but
+useful. You don't see his face but you do hear a low chuckle as he leaves.
+~
+7 0 -500 A 3
+50 -20 -20 2000 6d6+30
+10000 500000
+8 8 1
+P
+BreathWeapon
+#4167
+sleeping person~
+a sleeping person~
+Someone is sleeping in the bed. Shhhhhhhh.
+~
+At this distance you can't tell who is in the bed.
+~
+2 0 -500 A 0
+10 12 12 80 2d2+6
+2000 5000
+8 8 1
+#4168
+akus talb~
+Akus Talb~
+Akus Talb is reading a large tome quietly by candlelight.
+~
+Akus is a drow elf. He has been shunned by his kind for years ever since
+he went above ground. He has violet eyes and shocking white hair on a deep
+black brow. He began adventuring over 300 years ago and has decided to
+retire. Here. You see, you are in his house.
+~
+3 8 0 L 1
+40 -12 -12 1280 5d5+24
+-1 8000 220000 29
+8 8 1
+You see Akus Talb scribble some notes in the tome he is reading.
+~
+You hear the flipping of pages.
+~
+P
+generic_cleric
+#4169
+dragon illusion~
+a small dragon~
+A small dragon sleeps upon a bed of coins.
+~
+The dragon is golden and it seems to have a faint shimmering about its body.
+You can't really tell what it is from.
+~
+2 0 501 A 1
+25 0 0 500 3d3+15
+-1 25000 80000 24
+4 8 1
+P
+BreathWeapon
+#4170
+dragon golden~
+golden dragon~
+A large golden dragon is resting here with wings folded neatly.
+~
+This dragon is impressive. Perfect form, color and manners.  It first asks
+you what you are doing here before it tries to kill you for trying to take
+its precious gold.
+~
+4194306 0 501 A 3
+45 -16 -16 1620 5d5+27
+-1 45000 330000 24
+8 8 2
+P
+BreathWeapon
+#OBJECTS
+#4150
+trap nitro~
+A nitro trap~
+A nitro trap is here
+~
+~
+14 0 1 0
+509 10 20 1
+10 500 500
+#4151
+bag holding~
+a Bag of Holding~
+a Large bag lies here at your feet.
+~
+~
+15 66 1 16777216
+100 0 0 0
+1 5000 200
+#4152
+greaves golden~
+a pair of Golden Greaves~
+A pair of golden greaves lie here.
+~
+~
+9 0 33 1107296481
+10 10 0 0
+1 23500 11750
+A
+40 3
+#4153
+armlets golden~
+a pair of Golden Armlets~
+Some golden armlets have be left here.
+~
+~
+9 0 257 1107296481
+10 10 0 0
+4 23200 11600
+A
+40 3
+#4154
+one ring kennel~
+the one true ring~
+The one true Ring is here.
+~
+~
+9 33554496 3 2214592887
+25 25 0 0
+3 250000 100000
+A
+29 2
+A
+40 1
+A
+34 10
+A
+17 -25
+#4155
+A heaping pile of gold~
+A heaping pile of gold~
+A heaping pile of gold fills the room.
+~
+~
+20 0 1 0
+50000 0 0 0
+0 0 0
+#4156
+sword two two-handed~
+a two-handed sword~
+A large sword lies here.
+~
+~
+5 64 8193 0
+0 6 3 3
+18 20000 2000
+A
+40 2
+#4157
+gauntlets ogre power~
+gauntlets of ogre power~
+Some heavy gauntlets lie here.
+~
+~
+9 33554432 129 0
+10 10 0 0
+13 75000 50000
+A
+1 2
+A
+18 5
+A
+19 5
+#4158
+potion healing golden~
+a golden potion~
+A small golden potion rests here.
+~
+~
+10 64 16385 0
+12 15 -1 -1
+1 5500 950
+#4159
+potion healing silver~
+a silver potion~
+A small silver vial rests here.
+~
+~
+10 64 16385 0
+12 83 -1 -1
+1 3300 500
+#4160
+gauntlets plate~
+a pair of plate gauntlets~
+A pair of plate gauntlets is lying on the ground.
+~
+~
+9 0 129 73
+7 7 0 0
+8 500 70
+#4161
+plate leggings~
+a pair of plate leggings~
+A pair of plate leggings is lying here on the ground.
+~
+~
+9 0 33 73
+7 7 0 0
+8 500 70
+#4162
+sleeves plate~
+a pair of plate sleeves~
+a pair of plate sleeves is lying here.
+~
+~
+9 0 257 73
+7 7 0 0
+8 500 70
+#4163
+bastard two sword~
+a two-handed bastard sword~
+A two handed bastard sword lies here.
+~
+~
+5 0 8193 0
+0 2 8 0
+18 1000 400
+#4164
+field plate~
+a suit of field plate~
+A suit of field plate lies here.
+~
+~
+9 0 9 73
+12 12 0 0
+28 8000 1000
+#4165
+gloves swordsman~
+swordsman's gloves~
+Some gloves is here.  They look like the right kind of equipment to use
+when fighting.
+~
+~
+9 0 129 2147483721
+5 5 0 0
+1 1500 500
+A
+18 2
+A
+19 1
+#4166
+banded mail~
+A glowing suit of banded mail~
+A glowing suit of banded mail lies on the ground.
+~
+~
+9 65 9 73
+6 6 0 0
+0 30000 20001
+A
+17 -30
+A
+24 -2
+#4167
+Quickling Bracers~
+Quickling Bracers~
+Someone, in their haste, has forget to pick up the bracers lying here.
+~
+~
+9 65 257 0
+6 6 0 0
+5 10000 5000
+A
+2 1
+A
+17 -2
+#4168
+Short sword of Speed~
+a Short sword of Speed~
+a Short sword of Speed lies here.
+~
+~
+5 65 8193 0
+0 1 6 1
+6 12000 6000
+A
+18 3
+A
+2 1
+#4169
+gloves dwarf~
+Dwarven gloves~
+Thick dwarven gloves lay here.
+~
+~
+9 69 129 107
+3 3 0 0
+2 14000 8300
+A
+1 1
+A
+5 1
+#4170
+cloak black hooded~
+a black, hooded cloak~
+A large, hooded cloak, as dark as the night, has been left here.
+~
+~
+9 64 1025 14
+10 10 0 0
+10 15000 20001
+A
+23 -2
+A
+17 -20
+#4171
+ring silver~
+a glinting ring of silver~
+A lovely silver ring has been left here.
+~
+~
+1 64 65539 0
+0 0 10 0
+1 10000 3000
+A
+17 -10
+A
+18 2
+#4172
+gloves thin black~
+a pair of thin black gloves~
+A pair of gloves lie here.
+~
+~
+9 268435456 129 33554432
+25 25 0 0
+4 30000 15000
+A
+37 15
+A
+40 2
+A
+5 1
+A
+38 15
+#4173
+duritium blade fighter~
+A duritium blade~
+A blade crafted of fine duritium lies in the dirt.
+~
+~
+5 65 24577 0
+0 4 4 3
+10 30000 19000
+A
+40 5
+#4174
+sting scorpio tail galaxy~
+a wicked Scorpio's sting~
+The tail of a scorpion is sitting here, deadly.
+~
+~
+5 33554497 24577 33554919
+0 4 4 10
+7 60000 10000
+A
+40 3
+A
+32 35
+#4175
+crown strange medusa~
+A crown~
+A strange crown
+~
+~
+9 0 17 0
+20 20 0 0
+5 5000 5000
+A
+1 1
+A
+40 3
+#4176
+sabre fine pirate~
+A sabre~
+A fine sabre is lying here.
+~
+~
+5 1 8193 0
+0 2 6 3
+20 2500 2500
+A
+40 1
+A
+9 2
+#4177
+shield buckler pirate~
+A buckler~
+A buckler is lying here
+~
+~
+9 0 513 0
+15 15 0 0
+5 3000 3000
+A
+18 1
+A
+5 1
+#4178
+drow chain shirt~
+A drow chain shirt~
+A drow chain shirt lies here
+~
+~
+9 64 9 0
+8 8 0 0
+5 8000 2000
+A
+17 -10
+#4179
+long leather whip~
+A long leather whip~
+A long leather whip lies in coils on the ground.
+~
+~
+5 64 8193 0
+0 4 2 2
+8 1000 500
+A
+18 1
+#4180
+metal plate breast~
+a metal breast plate~
+A metal breast plate is lying on the ground.
+~
+~
+9 0 9 73
+7 7 0 0
+32 2000 250
+#4181
+gauntlets metal~
+a pair of metal gauntlets~
+A pair of metal gauntlets is lying on the ground.
+~
+~
+9 0 129 73
+7 7 0 0
+8 500 70
+#4182
+helm metal~
+a metal helm~
+A metal helm is lying here on the ground.
+~
+~
+9 0 17 73
+7 7 0 0
+8 500 70
+#4183
+leggings metal~
+a pair of metal leggings~
+A pair of metal leggings are lying here on the ground.
+~
+~
+9 0 33 73
+7 7 0 0
+8 500 70
+#4184
+metal sleeves~
+a pair of metal sleeves~
+a pair of metal sleeves is lying here.
+~
+~
+9 0 257 73
+7 7 0 0
+8 500 70
+#4185
+key gold~
+a gold key~
+There is a gold key here
+~
+~
+18 0 1 0
+2 0 0 0
+1 1 -1
+#4186
+key old~
+an old key~
+There is a old key here
+~
+~
+18 0 1 0
+2 0 0 0
+1 1 -1
+#4187
+boots strange~
+a pair of strange boots~
+A pair of strange boots sit on the floor rather correctly
+~
+~
+9 0 65 14
+7 7 0 0
+2 8500 6200
+A
+1 1
+A
+5 1
+#4188
+galactic claymore~
+A galactic claymore~
+A galactic claymore sits heavily on the ground.
+~
+~
+5 64 8193 0
+0 3 10 3
+16 20000 15000
+A
+4 -3
+A
+13 -15
+#4189
+metallic shield~
+a metallic shield~
+A metallic shield has been dropped here.
+~
+~
+9 0 513 73
+5 5 0 0
+6 6000 3000
+A
+1 1
+A
+24 -2
+A
+17 -30
+#4190
+opal bracelet~
+opal bracelet~
+You see an opal bracelet here.
+~
+~
+9 0 4097 0
+1 1 0 0
+1 8000 4000
+A
+5 1
+A
+40 1
+#4191
+display case~
+display case~
+There is a large display case here.
+~
+~
+15 0 0 0
+1000 13 21001 0
+1000 0 0
+#4192
+key chain~
+key chain~
+A large chain of keys hangs on the wall
+~
+~
+18 0 1 0
+2 0 0 0
+1 10 -1
+#4193
+sword bronze~
+a bronze sword~
+A long bronze sword has been left here.
+~
+~
+5 0 8193 0
+0 3 8 3
+8 2250 1500
+A
+40 2
+#4194
+runed dagger~
+a runed dagger~
+A runed dagger, almost hidden from sight, lies here.
+~
+~
+5 1 24577 2147483648
+0 3 8 11
+5 15000 10000
+A
+40 3
+#4195
+collar dog~
+collar~
+a leather spiked collar sits here.
+~
+~
+9 0 4101 0
+8 8 0 0
+2 1000 2000
+A
+17 -10
+A
+40 1
+#4196
+collar magical~
+collar~
+a leather spiked collar sits here.
+~
+~
+9 0 4101 0
+18 18 0 0
+2 10000 20000
+A
+17 -20
+A
+40 3
+#4197
+oak wood key~
+an oak key~
+A key made from oak affixed with a red tag rests here.
+~
+~
+18 129 0 0
+2 0 0 0
+1 1 -1
+#4198
+mesh boots kennel~
+mesh boots~
+A pile of what looks like woven steel rests here.
+~
+~
+9 128 65 503
+15 15 0 0
+4 40000 20000
+A
+17 -25
+A
+32 40
+A
+33 5
+A
+14 20
+#4199
+obsidian circlet kennel~
+a circlet of obsidian~
+a circlet of obsidian rests here.
+~
+~
+9 33554464 17 33554604
+5 5 0 0
+2 60000 29999
+A
+40 1
+A
+12 42
+A
+3 1
+#4200
+rod obsidian kennel~
+an embossed rod of obsidian~
+An utterly sinister obsidian rod with some writing sits here.
+~
+~
+5 128 8193 67109116
+0 6 6 0
+18 80000 40000
+A
+40 3
+A
+30 70
+A
+27 8
+E
+embossed embossing writing~
+The rod bears the simple inscription:  "The Regulator".
+~
+#4201
+thin dirk kennel~
+a thin dirk~
+In front of you is a razor sharp, very thin black dirk.
+~
+~
+5 33554592 8193 134218231
+0 11 3 11
+5 120000 60000
+A
+18 5
+A
+18 3
+A
+32 20
+#4202
+cloak dark blue~
+A pile of blue silk~
+A pile of dark blue silk lies here, rustling slightly.
+~
+~
+9 1 5 0
+10 10 0 0
+5 35000 20000
+A
+40 2
+A
+26 4
+#4203
+flaming bracelet~
+A Flaming Bracelet~
+A diamond studded bracelet lies here, burning fiercely.
+~
+~
+9 33554432 4097 73
+6 6 0 0
+2 25000 30000
+A
+40 2
+A
+25 -3
+#4204
+black onyx ring~
+A Black Onyx Ring~
+A black onyx ring lies here, just barely visible.
+~
+~
+9 33554432 3 0
+12 12 0 0
+1 50000 50000
+A
+18 3
+A
+19 2
+#4205
+ring wizardry kennel~
+Akus Talb's ring of wizardry~
+A signet ring of the great Akus Talb is here!
+~
+~
+9 33554496 3 67109004
+20 20 0 0
+1 150000 40000
+A
+12 75
+A
+9 5
+A
+40 2
+#4206
+diamond bracelet~
+a Diamond Bracelet~
+A diamond bracelet lies here.
+~
+~
+9 33554432 4097 0
+20 20 0 0
+1 25000 75000
+A
+9 20
+A
+40 3
+A
+17 -15
+#ZONE
+#2500
+Orshingal~
+4249 90 2
+D 0 4153 0 2
+D 0 4155 2 2
+D 0 4157 0 2
+D 0 4173 2 2
+D 0 4175 0 2
+D 0 4169 2 2
+D 0 4185 1 1
+D 0 4195 3 1
+M 0 4151 10 4185
+M 0 4154 20 4185
+G 1 4158 0
+M 0 4153 10 4166
+M 0 4153 10 4166
+M 0 4153 10 4165
+M 0 4153 10 4165
+M 0 4154 10 4194
+M 0 4154 10 4194
+M 0 4154 10 4194
+M 0 4154 10 4194
+M 0 4156 8 4195
+M 0 4156 8 4195
+M 0 4157 2 4195
+M 0 4158 3 4195
+M 0 4155 1 4195
+E 1 4187 0 8
+E 1 4189 0 11
+E 1 4188 0 16
+G 1 4158 0
+M 0 4159 1 4162
+G 1 4186 1
+G 1 4159 0
+M 0 4158 3 4181
+E 1 4194 0 16
+G 1 4192 1
+O 0 4191 3 4180
+M 0 4152 5 4190
+O 0 4191 3 4190
+P 1 4193 0 4191
+O 0 4191 3 4191
+P 1 4158 0 4191
+P 1 4190 0 4191
+M 0 4156 8 4208
+M 0 4156 8 4208
+M 0 4157 2 4208
+M 0 4158 3 4208
+G 1 4158 0
+G 1 4185 1
+M 0 4150 10 4164
+M 0 4150 10 4170
+M 0 4150 10 4182
+M 0 4150 10 4182
+M 0 4150 10 4202
+M 0 4150 10 4204
+M 0 4151 10 4163
+M 0 4151 10 4163
+M 0 4151 10 4186
+M 0 4151 10 4193
+M 0 4151 10 4200
+M 0 4151 10 4201
+M 0 4154 10 4201
+G 1 4158 0
+M 0 4151 10 4203
+M 0 4152 5 4160
+M 0 4152 5 4199
+G 1 4158 0
+M 0 4152 5 4207
+M 0 4152 5 4194
+M 0 4153 20 4178
+M 0 4153 20 4179
+G 1 4158 0
+M 0 4153 20 4197
+M 0 4153 20 4205
+M 0 4154 10 4206
+M 0 4163 2 4157                      ;guard female
+E 1 4183 0 7		;metal leggings
+E 1 4184 0 10		;metal sleeves
+E 1 4181 0 9		;metal gauntlets
+E 1 4175 0 6		;crown
+E 1 4171 0 1		;silver ring
+E 1 4164 0 5		;field plate
+E 1 4177 0 11		;buckler
+E 1 4168 0 16		;sword speed
+M 0 4163 2 4157                      ;guard female
+E 1 4183 0 7		;metal leggings
+E 1 4184 0 10		;metal sleeves
+E 1 4181 0 9		;metal gauntlets
+E 1 4182 0 6		;metal helm
+E 1 4171 0 1		;silver ring
+E 1 4164 0 5		;field plate
+E 1 4177 0 11		;buckler
+E 1 4168 0 16		;sword speed
+M 0 4164 2 4157                      ;guard male
+E 1 4183 0 7		;metal leggings
+E 1 4184 0 10		;metal sleeves
+E 1 4181 0 9		;metal gauntlets
+E 1 4182 0 6		;metal helm
+E 1 4171 0 1		;silver ring
+E 1 4164 0 5		;field plate
+E 1 4177 0 11		;buckler
+E 1 4176 0 16		;saber
+M 0 4164 2 4157                      ;guard male
+E 1 4183 0 7		;metal leggings
+E 1 4184 0 10		;metal sleeves
+E 1 4181 0 9		;metal gauntlets
+E 1 4175 0 6		;crown from medusa
+E 1 4171 0 1		;silver ring
+E 1 4164 0 5		;field plate
+E 1 4177 0 11		;buckler
+E 1 4176 0 16		;saber
+M 0 4160 2 4155                      ;thug male
+E 1 4161 0 7		;plate leggings
+E 1 4167 0 10		;quickling bracers
+E 1 4160 0 9		;plate gauntlets
+E 1 4180 0 5		;metal breast plate
+E 1 4156 0 16		;two handed sword
+M 0 4160 2 4155                      ;thug male
+E 1 4161 0 7		;plate leggings
+E 1 4162 0 10		;plate sleeves
+E 1 4165 0 9		;swordsmans gloves
+E 1 4180 0 5		;metal breast plate
+E 1 4179 0 16		;long sword
+M 0 4161 2 4155                      ;thug female
+E 1 4161 0 7		;plate leggings
+E 1 4167 0 10		;quickling bracers
+E 1 4165 0 9		;swordsmans gloves
+E 1 4180 0 5		;metal breast plate
+E 1 4179 0 16		;long sword
+M 0 4161 2 4155                      ;thug female
+E 1 4161 0 7		;plate leggings
+E 1 4162 0 10		;plate sleeves
+E 1 4160 0 9		;plate gauntlets
+E 1 4180 0 5		;metal breast plate
+E 1 4163 0 16		;two handed sword
+M 0 4162 10 4155                     ;guard dog entry
+E 1 4195 0 3		;dog collar
+M 0 4162 10 4155                     ;guard dog entry
+E 1 4195 0 3		;dog collar
+M 0 4162 10 4155                     ;guard dog entry
+E 1 4195 0 3		;dog collar
+M 0 4162 10 4155                     ;guard dog entry
+E 1 4195 0 3		;dog collar
+M 0 4162 10 4174                     ;guard dog kennel
+E 1 4195 0 3		;dog collar
+M 0 4162 10 4174                     ;guard dog kennel
+E 1 4195 0 3		;dog collar
+M 0 4162 10 4174                     ;guard dog kennel
+E 1 4195 0 3		;dog collar
+M 0 4162 10 4174                     ;guard dog kennel
+E 1 4195 0 3		;dog collar
+M 0 4162 10 4174                     ;guard dog kennel
+E 1 4195 0 3		;dog collar
+M 0 4162 10 4174                     ;guard dog kennel
+E 1 4195 0 3		;dog collar
+M 0 4165 1 4174                      ;kennel master
+E 1 4197 1 17		;KEY
+E 1 4169 0 9		;dwarven gauntlets
+E 1 4166 0 5		;banded mail
+E 1 4190 0 14		;opal bracelet
+E 1 4190 0 15		;opal bracelet
+E 1 4173 0 16		;minor duritium
+E 1 4184 0 10		;metal sleeves
+E 1 4183 0 7		;metal leggings
+E 1 4175 0 6		;medusa crown
+E 1 4196 100 3		;collar magical
+M 0 4167 1 4176                      ;zombie dummy
+M 0 4166 1 4176                      ;Bolgard the Hero
+G 1 4151 0 		;bag of holding
+P 1 4204 0 4151		;onyx ring
+E 1 4178 0 5		;drow chain
+E 1 4202 0 3		;blue silk
+E 1 4202 0 4		;blue silk
+E 1 4174 0 16		;sting of scorpio
+E 1 4203 0 14		;flaming bracelet
+E 1 4152 0 7		;golden greaves
+E 1 4153 0 10		;golden armlets
+E 1 4172 0 9		;thin black gloves
+E 1 4198 5 8		;mesh boots
+E 1 4201 2 17		;DIRK
+E 1 4154 2 1		;One ring
+M 0 4168 1 4175                      ;Akus Talb
+E 1 4170 0 3		;black hooded cloak
+E 1 4157 0 9		;ogre gauntlets
+E 1 4204 0 2		;black onxy ring
+E 1 4152 0 7		;golden greaves
+E 1 4153 0 10		;golden armlets
+E 1 4206 30 14		;diamond bracelet
+E 1 4206 30 15		;diamond bracelet
+E 1 4205 10 1		;ring of wizardry
+E 1 4199 5 6		;circlet
+E 1 4200 5 16		;OBSIDIAN ROD
+O 0 4150 0 4169		;TRAP
+M 0 4169 1 4167                      ;dragon illusion
+G 1 4155 0 		;gold
+G 1 4155 0 		;gold
+M 0 4170 1 4167                      ;DRAGON
+G 1 4155 0 		;gold
+G 1 4155 0 		;gold
+G 1 4155 0 		;gold
+G 1 4155 0 		;gold
+G 1 4155 0 		;gold
+G 1 4155 0 		;gold
+G 1 4155 0 		;gold
+G 1 4155 0 		;gold
+S
+#SHOPS
