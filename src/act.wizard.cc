@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/25 06:00:40 $
-*  $Revision: 1.150 $
+*  $Date: 1999/01/27 01:21:39 $
+*  $Revision: 1.151 $
 ************************************************************************* */
 
 #include "config.h"
@@ -4242,7 +4242,7 @@ void do_bolt(char_data *ch, char *argument, int cmd)
 	act("They carelessly return your lightning bolt.",
 	    FALSE, ch, NULL, victim, TO_CHAR);
 	act("$n throws a lightning bolt at $N who casually returns it.",
-	    FALSE, ch, NULL, victim, ACT_TO_WORLD | ACT_TO_ZONE);
+	    FALSE, ch, NULL, victim, ACT_TO_ROOM | ACT_TO_WORLD | ACT_TO_ZONE);
 	act("$n throws a lightning bolt which you casually return.",
 	    FALSE, ch, NULL, victim, TO_VICT);
 
@@ -4255,7 +4255,7 @@ void do_bolt(char_data *ch, char *argument, int cmd)
 	act("You strike $N down with a lightning bolt.",
 	    FALSE, ch, NULL, victim, TO_CHAR);
 	act("$n strikes $N with a lighning bolt.",
-	    FALSE, ch, NULL, victim, ACT_TO_WORLD | ACT_TO_ZONE);
+	    FALSE, ch, NULL, victim, ACT_TO_ROOM | ACT_TO_WORLD | ACT_TO_ZONE);
 	act("$n strikes you down with a lighting bolt.",
 	    FALSE, ch, NULL, victim, TO_VICT);
 
