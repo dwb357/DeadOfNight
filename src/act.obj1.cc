@@ -3,9 +3,9 @@
 *  Usage : Commands mainly moving around objects.                         *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/11/30 06:02:00 $
-*  $Revision: 1.14 $
+*  $Author: egreen $
+*  $Date: 1997/02/13 07:37:03 $
+*  $Revision: 1.15 $
 ************************************************************************* */
 
 #include "config.h"
@@ -373,6 +373,31 @@ void do_donate(struct char_data *ch, char *argument, int cmd)
     obj_to_room(object, DONATION_ROOM);
 }
 
+bool drop_object(char_data* ch, obj_data* obj)
+{
+    if ((! IS_SET(obj->extra_flags, ITEM_NODROP)) ||
+	IS_IMMORTAL(ch)) {
+	if(OccurToObj(obj, ch, occurDrop, 0, NULL))
+	    return false;
+	act("You drop $p.", FALSE, ch, obj, 0, TO_CHAR);
+	act("$n drops $p.", FALSE, ch, obj, 0, TO_ROOM);
+	obj_from_char(obj);
+	if(obj->type_flag == ITEM_TRASH) {
+	    act("$p disappears with a puff of greasy smoke",
+		TRUE, ch, obj, 0, TO_CHAR);
+	    act("$p disappears with a puff of greasy smoke",
+		TRUE, ch, obj, 0, TO_ROOM);
+	    extract_obj(obj);
+	}
+	else 
+	    obj_to_room(obj,ch->in_room);
+	return true;
+    } else {
+	send_to_char("You can't drop it, it must be CURSED!\n\r", ch);
+	return false;
+    }
+}
+
 void do_drop(struct char_data *ch, char *argument, int cmd) 
 {
     char arg[MAX_INPUT_LENGTH];
@@ -381,18 +406,14 @@ void do_drop(struct char_data *ch, char *argument, int cmd)
     struct obj_data *next_obj;
     bool test = FALSE;
     char newarg[MAX_INPUT_LENGTH];
-    char *s;
     int num, p;
   
-    s=one_argument(argument, arg);
-    if(is_number(arg))	{
+    argument = one_argument(argument, arg);
+    argument = one_argument(argument, newarg);
+
+    if(!str_cmp("coins", newarg) || !str_cmp("coin", newarg)) {
 	amount = atoi(arg);
-	strcpy(arg, s);
     
-	if (0!=str_cmp("coins",arg) && 0!=str_cmp("coin",arg))  {
-	    send_to_char("Sorry, you can't do that (yet)...\n\r",ch);
-	    return;
-	}
 	if(amount<0)  	{
 	    send_to_char("Sorry, you can't do that!\n\r",ch);
 	    return;
@@ -410,44 +431,22 @@ void do_drop(struct char_data *ch, char *argument, int cmd)
 	obj_to_room(tmp_object,ch->in_room);
 	GET_GOLD(ch)-=amount;
 	return;
-    } else {
-	only_argument(argument, arg);
     }
   
     if (*arg) {
 	if (!str_cmp(arg,"all")) {
-	    for(tmp_object = ch->carrying;
-		tmp_object;
-		tmp_object = next_obj) {
-		next_obj = tmp_object->next_content;
-		if ((! IS_SET(tmp_object->extra_flags, ITEM_NODROP)) ||
-		    IS_IMMORTAL(ch)) {
-		    if(OccurToObj(tmp_object, ch, occurDrop, 0, NULL))
-			return;
-		    if (CAN_SEE_OBJ(ch, tmp_object)) {
-			print_ch(ch, "You drop %s.\n\r", 
-				 OBJ_SHORT(tmp_object));
-		    } else {
-			send_to_char("You drop something.\n\r", ch);
-		    }
-		    act("$n drops $p.", 1, ch, tmp_object, 0, TO_ROOM);
-		    obj_from_char(tmp_object);
-		    obj_to_room(tmp_object,ch->in_room);
-		    test = TRUE;
-		} else {
-		    if (CAN_SEE_OBJ(ch, tmp_object)) {
-			print_ch(ch,
-				 "You can't drop %s, it must be CURSED!\n\r",
-				 OBJ_SHORT(tmp_object));
-			test = TRUE;
-		    }
-		}
-	    }
-	    if (!test) {
+	    if (!ch->carrying) {
 		send_to_char("You do not seem to have anything.\n\r", ch);
+	    } else {
+		for(tmp_object = ch->carrying;
+		    tmp_object;
+		    tmp_object = next_obj) {
+		    next_obj = tmp_object->next_content;
+		    drop_object(ch, tmp_object);
+		}
+		if(NODUPLICATES)
+		    do_save(ch, "", 0);
 	    }
-	    if(NODUPLICATES)
-		do_save(ch, "", 0);
 	} else {
 	    /* &&&&&& */
 	    if (getall(arg,newarg)) {
@@ -463,19 +462,8 @@ void do_drop(struct char_data *ch, char *argument, int cmd)
 	    while (num != 0) {
 		tmp_object = get_obj_in_list_vis(ch, arg, ch->carrying);
 		if (tmp_object) {
-		    if ((! IS_SET(tmp_object->extra_flags, ITEM_NODROP)) ||
-			IS_IMMORTAL(ch)) {
-			if(OccurToObj(tmp_object, ch, occurDrop, 0, NULL))
-			    return;
-			print_ch(ch, "You drop %s.\n\r", 
-				 OBJ_SHORT(tmp_object));
-			act("$n drops $p.", 1, ch, tmp_object, 0, TO_ROOM);
-			obj_from_char(tmp_object);
-			obj_to_room(tmp_object,ch->in_room);
-		    } else {
-			send_to_char("You can't drop it, it must be CURSED!\n\r", ch);
+		    if(!drop_object(ch, tmp_object))
 			num = 0;
-		    }
 		} else {
 		    if (num > 0)
 			send_to_char("You do not have that item.\n\r", ch);
