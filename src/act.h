@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/17 07:35:28 $
-*  $Revision: 1.30 $
+*  $Date: 1998/07/19 03:40:59 $
+*  $Revision: 1.31 $
 */
 
 int shifter_form_test(int position);
@@ -141,6 +141,7 @@ ADD_COMMAND(invisibility);
 ADD_COMMAND(invoke);
 ADD_COMMAND(judge);
 ADD_COMMAND(junk);
+ADD_COMMAND(keywords);
 ADD_COMMAND(kick);
 ADD_COMMAND(kil);
 ADD_COMMAND(kill);

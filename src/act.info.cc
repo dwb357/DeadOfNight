@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/23 22:27:48 $
-*  $Revision: 1.115 $
+*  $Date: 1998/10/16 04:55:03 $
+*  $Revision: 1.116 $
  ***************************************************************************/
 
 #include "config.h"
@@ -63,9 +63,9 @@ extern "C"
 #endif
 
 /* intern functions */
-void list_obj_to_char(struct obj_data *list,struct char_data *ch, int mode,
+void list_obj_to_char(obj_data *list,char_data *ch, int mode,
 		      bool show);
-void show_obj_to_char(struct obj_data *object, struct char_data *ch, int mode);
+void show_obj_to_char(obj_data *object, char_data *ch, int mode);
  
 
 /* used for shapeshifter form skill */
@@ -104,7 +104,7 @@ int shifter_plate_test(int position)
   return (FALSE);
 }
 
-void show_form(struct char_data *looker, struct char_data *lookee)
+void show_form(char_data *looker, char_data *lookee)
 {
     print_ch(looker, "[%2d] %s", WEAR_ONHAND, where[WEAR_ONHAND]);
     switch(lookee->attack_type) {
@@ -129,7 +129,7 @@ void show_form(struct char_data *looker, struct char_data *lookee)
     }
 }
 
-void show_equiped(struct char_data *looker, struct char_data *lookee)
+void show_equiped(char_data *looker, char_data *lookee)
 {
   int i, found;
 
@@ -206,8 +206,8 @@ void argument_split_2(char *argument, char *first_arg, char *second_arg)
   begin += look_at;
 }
 
-struct obj_data *get_object_in_equip_vis(struct char_data *ch,
-       		 const char *arg, struct obj_data *equipment[], int *j)
+obj_data *get_object_in_equip_vis(char_data *ch,
+       		 const char *arg, obj_data *equipment[], int *j)
 {
   for ((*j) = 0; (*j) < MAX_WEAR ; (*j)++)
     if (equipment[(*j)])
@@ -218,9 +218,9 @@ struct obj_data *get_object_in_equip_vis(struct char_data *ch,
   return (0);
 }
 
-char *find_ex_description(char *word, struct extra_descr_data *list)
+char *find_ex_description(char *word, extra_descr_data *list)
 {
-    struct extra_descr_data *i;
+    extra_descr_data *i;
   
     for (i = list; i; i = i->next)
 	if (isname(word, ss_data(i->keyword)))
@@ -230,7 +230,7 @@ char *find_ex_description(char *word, struct extra_descr_data *list)
 }
 
 
-void show_obj_to_char(struct obj_data *object, struct char_data *ch, int mode)
+void show_obj_to_char(obj_data *object, char_data *ch, int mode)
 {
     string_block	sb;
   
@@ -296,7 +296,7 @@ void show_obj_to_char(struct obj_data *object, struct char_data *ch, int mode)
     sb.page_string(ch);
 }
 
-void show_mult_obj_to_char(struct obj_data *object, struct char_data *ch,
+void show_mult_obj_to_char(obj_data *object, char_data *ch,
 			   int mode, int num)
 {
     string_block	sb;
@@ -353,9 +353,9 @@ void show_mult_obj_to_char(struct obj_data *object, struct char_data *ch,
     sb.page_string(ch);
 }
 
-void list_obj_in_room(struct obj_data *list, struct char_data *ch)
+void list_obj_in_room(obj_data *list, char_data *ch)
 {
-  struct obj_data *i, *cond_ptr[50];
+  obj_data *i, *cond_ptr[50];
   int Inventory_Num = 1, num;
   int k, cond_top, cond_tot[50], found=FALSE;
   
@@ -416,9 +416,9 @@ void list_obj_in_room(struct obj_data *list, struct char_data *ch)
   }
 }
 
-void list_obj_in_heap(struct obj_data *list, struct char_data *ch)
+void list_obj_in_heap(obj_data *list, char_data *ch)
 {
-  struct obj_data *i, *cond_ptr[50];
+  obj_data *i, *cond_ptr[50];
   int k, cond_top, cond_tot[50], found=FALSE;  
   
   int Num_Inventory = 1;
@@ -462,10 +462,10 @@ void list_obj_in_heap(struct obj_data *list, struct char_data *ch)
   }
 }
 
-void list_obj_to_char(struct obj_data *list,struct char_data *ch, int mode, 
+void list_obj_to_char(obj_data *list,char_data *ch, int mode, 
 		      bool show) {
   int Num_In_Bag = 1;
-  struct obj_data *i;
+  obj_data *i;
   bool found;
   
   found = FALSE;
@@ -481,14 +481,14 @@ void list_obj_to_char(struct obj_data *list,struct char_data *ch, int mode,
 
 
 
-void show_char_to_char(struct char_data *i,
-		       struct char_data *ch,
+void show_char_to_char(char_data *i,
+		       char_data *ch,
 		       int mode,
 		       int num)
 {
     char buffer[MAX_STRING_LENGTH], buf[80];
     int found = FALSE, percent;
-    struct obj_data *tmp_obj;
+    obj_data *tmp_obj;
   
     if (mode == 0) 
     {
@@ -724,9 +724,9 @@ void show_char_to_char(struct char_data *i,
 }
 
 
-void list_char_in_room(struct char_data *list, struct char_data *ch)
+void list_char_in_room(char_data *list, char_data *ch)
 {
-    struct char_data *i, *cond_ptr[50];
+    char_data *i, *cond_ptr[50];
     int k, cond_top, cond_tot[50], found=FALSE;  
   
     cond_top = 0; 
@@ -773,9 +773,9 @@ void list_char_in_room(struct char_data *list, struct char_data *ch)
 }
 
 
-void list_char_to_char(struct char_data *list, struct char_data *ch, int)
+void list_char_to_char(char_data *list, char_data *ch, int)
 {
-    struct char_data *i;
+    char_data *i;
   
     for (i = list; i ; i = i->next_in_room) {
 	if(ch != i)
@@ -786,10 +786,10 @@ void list_char_to_char(struct char_data *list, struct char_data *ch, int)
 
 
 
-int can_see_linear(struct char_data *ch, struct char_data *targ, int *rng, int *dr) 
+int can_see_linear(char_data *ch, char_data *targ, int *rng, int *dr) 
 {
    int i, rm, max_range = 6, range = 0;
-   struct char_data *spud;
+   char_data *spud;
 
    for (i=0;i<6;i++) {
       rm = ch->in_room;
@@ -811,12 +811,12 @@ int can_see_linear(struct char_data *ch, struct char_data *targ, int *rng, int *
    return -1;
 }
 
-struct char_data *get_char_linear(struct char_data *ch, const char *arg,
+char_data *get_char_linear(char_data *ch, const char *arg,
 				  int *rf, int *df)
 /* Returns direction if can see, -1 if not */
 {
    int i, rm, max_range = 6, range = 0, n, n_sofar = 0;
-   struct char_data *spud;
+   char_data *spud;
    char *tmp, tmpname[MAX_STRING_LENGTH];
  
    strcpy(tmpname, arg);
@@ -863,7 +863,7 @@ struct char_data *get_char_linear(struct char_data *ch, const char *arg,
    return NULL;
 }
 		
-void do_scan(struct char_data *ch, char *argument, int)
+void do_scan(char_data *ch, char *argument, int)
 {
     char *rng_desc[] = {
 	"right here",
@@ -877,7 +877,7 @@ void do_scan(struct char_data *ch, char *argument, int)
 	"over yonder"};
     char arg1[MAX_STRING_LENGTH], arg2[MAX_STRING_LENGTH];
     int sd, smin, smax, swt, i, max_range = 6, range, rm, nfnd;
-    struct char_data *spud;
+    char_data *spud;
 
     argument_split_2(argument,arg1,arg2);
     sd = search_block(arg1, dirs, FALSE);
@@ -927,9 +927,9 @@ void do_scan(struct char_data *ch, char *argument, int)
     WAIT_STATE(ch,swt);
 }
 
-void do_farlook(struct char_data *ch, char *argument, int)
+void do_farlook(char_data *ch, char *argument, int)
 {
-   struct char_data *targ;
+   char_data *targ;
    char arg1[MAX_STRING_LENGTH];
    char *rng_desc[] = {
       "Immediately",
@@ -954,7 +954,7 @@ void do_farlook(struct char_data *ch, char *argument, int)
 		rng_desc[rng],dir_desc[dr],GET_NAME(targ));
 }
 
-void do_look(struct char_data *ch, char *argument, int cmd)
+void do_look(char_data *ch, char *argument, int cmd)
 {
     char buffer[MAX_STRING_LENGTH];
     char arg1[MAX_STRING_LENGTH];
@@ -964,10 +964,10 @@ void do_look(struct char_data *ch, char *argument, int cmd)
     int j, bits, temp;
     int numberofexits=0;
     int door;
-    struct room_data *rp;
-    struct obj_data *tmp_object, *found_object;
-    struct char_data *tmp_char;
-    struct room_direction_data	*exitdata;
+    room_data *rp;
+    obj_data *tmp_object, *found_object;
+    char_data *tmp_char;
+    room_direction_data	*exitdata;
     char *tmp_desc;
 
     if (!ch->desc)
@@ -1318,7 +1318,7 @@ void do_look(struct char_data *ch, char *argument, int cmd)
 
 
 
-void do_read(struct char_data *ch, char *argument, int)
+void do_read(char_data *ch, char *argument, int)
 {
   char buf[MAX_INPUT_LENGTH];
   
@@ -1329,12 +1329,12 @@ void do_read(struct char_data *ch, char *argument, int)
 
 
 
-void do_examine(struct char_data *ch, char *argument, int)
+void do_examine(char_data *ch, char *argument, int)
 {
   char name[MAX_INPUT_LENGTH], buf[MAX_INPUT_LENGTH];
   int bits;
-  struct char_data *tmp_char;
-  struct obj_data *tmp_object;
+  char_data *tmp_char;
+  obj_data *tmp_object;
   
   while(*argument == ' ')
       argument++;
@@ -1371,13 +1371,13 @@ void do_examine(struct char_data *ch, char *argument, int)
 
 
 
-void do_exits(struct char_data *ch, char *argument, int)
+void do_exits(char_data *ch, char *argument, int)
 {
     int door;
     char buf[1000];
-    struct room_direction_data	*exitdata;
-    struct room_data*		rp = real_roomp(ch->in_room);
-    struct room_data*		to;
+    room_direction_data	*exitdata;
+    room_data*		rp = real_roomp(ch->in_room);
+    room_data*		to;
   
     *buf = '\0';
   
@@ -1444,11 +1444,11 @@ void do_exits(struct char_data *ch, char *argument, int)
 }
 
 
-void do_score(struct char_data *ch, char *argument, int)
+void do_score(char_data *ch, char *argument, int)
 {
     int i;
     bool show;
-    struct time_info_data playing_time;
+    time_info_data playing_time;
  
     if(IS_SET(ch->mob_act, ACT_IT)) {
 	print_ch(ch, "%sYou are IT!%s  Tag someone!\n\r", 
@@ -1603,7 +1603,7 @@ void do_score(struct char_data *ch, char *argument, int)
 }
 
 
-void do_time(struct char_data *ch, char *argument, int)
+void do_time(char_data *ch, char *argument, int)
 {
     char *suf;
     int weekday, day;
@@ -1645,7 +1645,7 @@ void do_time(struct char_data *ch, char *argument, int)
 }
 
 
-void do_weather(struct char_data *ch, char *argument, int)
+void do_weather(char_data *ch, char *argument, int)
 {
     static char *sky_look[4]= {
 	"cloudless",
@@ -1670,12 +1670,12 @@ void do_weather(struct char_data *ch, char *argument, int)
 }
 
 
-void do_wizhelp(struct char_data *ch, char *argument, int cmd)
+void do_wizhelp(char_data *ch, char *argument, int cmd)
 {
     string_block sb;
     int no;
-    struct command_info* c;
-    struct char_data *vict;
+    command_info* c;
+    char_data *vict;
     char *name;
   
     if (IS_NPC(ch))
@@ -1729,16 +1729,16 @@ int name_match(char *match,char *name)
  * this is now used for who, whozone, and immwho,
  * means immwho is really obsolete now, because who takes all the
  * same arguments for gods */
-void do_who(struct char_data *ch, char *argument, int cmd)
+void do_who(char_data *ch, char *argument, int cmd)
 {
     string_block sb;
     int count, gods, idle, mort, levels, title, hits;
     int stats, dead, classes, zone, lcount, listed, live;
     int rname, flags, wanted;
     char match[MAX_STRING_LENGTH];
-    struct char_data* person;
-    struct char_data* player;
-    struct room_data* roomp;
+    char_data* person;
+    char_data* player;
+    room_data* roomp;
     int godmort, godwho;
     
     /* defaults */
@@ -2038,28 +2038,28 @@ struct user_info
 
 int users_by_host(const void* a, const void* b)
 {
-    return strcmp(((const struct user_info*) a)->host,
-		  ((const struct user_info*) b)->host);
+    return strcmp(((const user_info*) a)->host,
+		  ((const user_info*) b)->host);
 }
 
-int users_by_socket(struct user_info* a, struct user_info* b)
+int users_by_socket(user_info* a, user_info* b)
 {
     return a->socket - b->socket;
 }
 
-int users_by_name(struct user_info* a, struct user_info* b)
+int users_by_name(user_info* a, user_info* b)
 {
     return str_cmp(a->name, b->name);
 }
 
-void do_users(struct char_data *ch, char *argument, int)
+void do_users(char_data *ch, char *argument, int)
 {
     char buf[MAX_STRING_LENGTH], *line;
     char* name;
     int arg_len;
-    struct descriptor_data *d;
-    struct user_info	infos[256];
-    struct user_info*	info;
+    descriptor_data *d;
+    user_info	infos[256];
+    user_info*	info;
 
     if(!ch->desc)
 	return;
@@ -2117,26 +2117,26 @@ void do_users(struct char_data *ch, char *argument, int)
 
 
 
-void do_inventory(struct char_data *ch, char *argument, int cmd)
+void do_inventory(char_data *ch, char *argument, int cmd)
 { 
   send_to_char("You are carrying:\n\r", ch);
   list_obj_in_heap(ch->carrying, ch);
 }
 
-void do_equipment(struct char_data *ch, char *argument, int cmd)
+void do_equipment(char_data *ch, char *argument, int cmd)
 {
   send_to_char("You are using:\n\r", ch);
   show_equiped(ch, ch);
 }
 
 
-void do_herolist(struct char_data *ch, char *argument, int cmd)
+void do_herolist(char_data *ch, char *argument, int cmd)
 {
   int i;
   char buf[MAX_STRING_LENGTH];
   static string_block herolist;
   static string_block immherolist;
-  struct hero_info *info;
+  hero_info *info;
   int days_off;
 
   if(herolist_changed)
@@ -2174,9 +2174,9 @@ void do_herolist(struct char_data *ch, char *argument, int cmd)
 }
 
 
-static int which_number_mobile(struct char_data *ch, struct char_data *mob)
+static int which_number_mobile(char_data *ch, char_data *mob)
 {
-    struct char_data	*i = 0;
+    char_data	*i = 0;
     char *name;
     int	number = 0;
   
@@ -2195,8 +2195,8 @@ static int which_number_mobile(struct char_data *ch, struct char_data *mob)
     return i ? number : 0;
 }
 
-char *numbered_person(struct char_data *ch, 
-		      struct char_data *person,
+char *numbered_person(char_data *ch, 
+		      char_data *person,
 		      char* buf)
 {
     if (IS_NPC(person) && IS_GOD(ch)) {
@@ -2257,13 +2257,13 @@ static void do_where_object(char_data *ch, obj_data *obj, int recurse,
   }
 }
 
-void do_where(struct char_data *ch, char *argument, int cmd)
+void do_where(char_data *ch, char *argument, int cmd)
 {
     char name[MAX_STRING_LENGTH];
     char	*nameonly;
-    register struct char_data *i;
-    register struct obj_data *k;
-    struct descriptor_data *d;
+    register char_data *i;
+    register obj_data *k;
+    descriptor_data *d;
     int	number, count, vnum;
     string_block sb;
   
@@ -2380,7 +2380,7 @@ void do_where(struct char_data *ch, char *argument, int cmd)
 
 
 
-void do_levels(struct char_data *ch, char *argument, int cmd)
+void do_levels(char_data *ch, char *argument, int cmd)
 {
     char 		buf[200];
     string_block	sb;
@@ -2440,16 +2440,16 @@ void do_levels(struct char_data *ch, char *argument, int cmd)
 
 
 
-void do_consider(struct char_data *ch, char *argument, int cmd)
+void do_consider(char_data *ch, char *argument, int cmd)
 {
-  struct char_data *victim;
+  char_data *victim;
   char name[MAX_STRING_LENGTH];
   int diff, w_typem, w_typec;
   int damc=0;
   int damm=0;
   int i=0;
-  struct obj_data *wieldedc;
-  struct obj_data *wieldedm;
+  obj_data *wieldedc;
+  obj_data *wieldedm;
  
   only_argument(argument, name);
   
@@ -2568,7 +2568,7 @@ void do_consider(struct char_data *ch, char *argument, int cmd)
 
 }
 
-void do_spells(struct char_data *ch, char *argument, int cmd)
+void do_spells(char_data *ch, char *argument, int cmd)
 {
     int i;
     string_block sb;
@@ -2596,11 +2596,11 @@ void do_spells(struct char_data *ch, char *argument, int cmd)
     sb.page_string(ch);
 }
 
-void do_world(struct char_data *ch, char *argument, int cmd)
+void do_world(char_data *ch, char *argument, int cmd)
 {
   long ct, ot;
   char *tmstr, *otmstr;
-  struct tm* tm;
+  tm* tm;
   char* tz;
 
   ot = Uptime;
@@ -2660,7 +2660,7 @@ void do_world(struct char_data *ch, char *argument, int cmd)
   }
 }
 
-void do_attribute(struct char_data *ch, char *argument, int cmd)
+void do_attribute(char_data *ch, char *argument, int cmd)
 {
     char buf[MAX_STRING_LENGTH];
     affected_type *aff;
@@ -2758,16 +2758,16 @@ void do_attribute(struct char_data *ch, char *argument, int cmd)
 
 /* change a character's "short name"  the one that appears
    whenever they do anything */
-void do_name(struct char_data* ch, char* argument, int cmd)
+void do_name(char_data* ch, char* argument, int cmd)
 {
     send_to_char("The name command has been replaced by \"set name\"\n\r",
 		 ch);
 }
 
-void do_last(struct char_data *ch, char *argument, int cmd)
+void do_last(char_data *ch, char *argument, int cmd)
 {
     char name[MAX_INPUT_LENGTH];
-    struct char_data* target;
+    char_data* target;
     int	loaded;
     
     while((argument = one_argument(argument, name)) && *name)
@@ -2807,7 +2807,7 @@ void do_last(struct char_data *ch, char *argument, int cmd)
     }
 }
 
-void do_terrain (struct char_data *ch, char *argument, int cmd)
+void do_terrain (char_data *ch, char *argument, int cmd)
 {
     char buf[MAX_STRING_LENGTH];
 
@@ -2861,9 +2861,9 @@ void do_terrain (struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_diagnose(struct char_data *ch, char *argument, int)
+void do_diagnose(char_data *ch, char *argument, int)
 {
-    struct char_data *vict;
+    char_data *vict;
     char buffer[150];
     int percent;
 
@@ -2908,7 +2908,7 @@ void do_diagnose(struct char_data *ch, char *argument, int)
       send_to_char("Who would you like to diagnose?\n\r", ch);
 }
 
-void delete_player(const char* name, struct char_data* ch)
+void delete_player(const char* name, char_data* ch)
 {
     char	path[256];
     char*	n = lower(name);
@@ -2933,9 +2933,9 @@ void delete_player(const char* name, struct char_data* ch)
     }
 }
 
-void do_delete(struct char_data* ch, char* arg, int cmd)
+void do_delete(char_data* ch, char* arg, int cmd)
 {
-    struct char_data*	target;
+    char_data*	target;
 
     if (IS_NPC(ch) || !ch->desc)
     {
@@ -2971,3 +2971,26 @@ void do_delete(struct char_data* ch, char* arg, int cmd)
 	delete_player(arg, NULL);
 }
     
+void do_keywords(char_data* ch, char* arg, int cmd)
+{
+    room_data*	rp = real_roomp(ch->in_room);
+
+    if(rp->contents)
+    {
+	print_ch(ch, "Objects:\n\r");
+	for(obj_data* obj = rp->contents ; obj ; obj = obj->next_content)
+	    if(CAN_SEE_OBJ(ch, obj))
+		print_ch(ch, "%s -- %s", OBJ_NAME(obj), OBJ_DESC(obj));
+
+	if(rp->people)
+	    print_ch(ch, "\n\r");
+    }
+
+    if(rp->people)
+    {
+	print_ch(ch, "Mobiles:\n\r");
+	for(char_data* targ = rp->people ; targ ; targ = targ->next_in_room)
+	    if((ch != targ) && CAN_SEE(ch, targ))
+		print_ch(ch, "%s -- %s\n\r", GET_IDENT(targ), GET_NAME(targ));
+    }
+}

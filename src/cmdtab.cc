@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/07/17 07:35:29 $
-*  $Revision: 1.63 $
+*  $Date: 1998/07/19 03:41:00 $
+*  $Revision: 1.64 $
  */
 
 #include "config.h"
@@ -371,7 +371,7 @@ struct command_info cmd_list[] = {
   { "compose", 299, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "proc", 300, WHILE_DEAD, do_proc, 1, GCMD_PROC },
   { "siteban", 301, WHILE_DEAD, do_siteban, 1, GCMD_WIZLOCK },
-/* HOLE */
+  { "keywords", 302, WHILE_DEAD, do_keywords, 1, 0 },
   { "rock", 303, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "raise", 304, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "drool", 305, WHILE_RESTING | whMounted, do_action, 0, 0 },

@@ -5630,5 +5630,13 @@ equipment at a forge by typing using the "repair" command.
   Non-warriors must rely on the services of the local Repair or Super
 Repair Guy to fix your armor and weapons for a fee.  Be warned that the
 Repair is not as reliable as the Super Repair Guy!
+#
+"KEYWORDS"
+Type:    any
+Level:   1
+Syntax:  keywords
+  A great way to determine the name of that unidentifiable object
+laying on the ground.  This command will list the keywords of all
+objects and mobiles in the room with you.
 #~
 
