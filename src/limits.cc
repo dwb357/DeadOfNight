@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/30 02:44:24 $
-*  $Revision: 1.14.2.2 $
+*  $Date: 1999/12/08 08:57:16 $
+*  $Revision: 1.15 $
  ************************************************************************* */
 
 #include "config.h"
@@ -77,8 +77,6 @@ int mana_limit(struct char_data *ch)
 	max += GET_LEVEL(ch, BARD_LEVEL_IND) * 8;
       } else if (HasClass(ch, CLASS_DRUID)) {
 	max += GET_LEVEL(ch, DRUID_LEVEL_IND) * 8;
-      } else if (HasClass(ch, CLASS_DRUID)) {
-	max += GET_LEVEL(ch, BARD_LEVEL_IND) * 8;
       } else if (HasClass(ch, CLASS_PALADIN)) {
 	max += GET_LEVEL(ch, PALADIN_LEVEL_IND) * 6;
       } else if (HasClass(ch, CLASS_RANGER)) {
