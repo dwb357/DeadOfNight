@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/11/24 21:06:41 $						  *
-*  $Revision: 1.10.2.1 $							  *
+*  $Date: 2000/10/18 03:36:56 $						  *
+*  $Revision: 1.11.2.1 $							  *
  */
 
 #include "config.h"
@@ -329,7 +329,7 @@ track_path* path_rebuild(int from_room, track_path* path)
     return path;
 }
 
-void do_path(char_data* ch, char* arg, int cmd)
+void do_path(char_data* ch, const char* arg, int cmd)
 {
     char		name[MAX_INPUT_LENGTH];
     track_path*		path;

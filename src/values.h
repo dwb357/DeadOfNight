@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/09 21:55:29 $
-*  $Revision: 1.44.2.1 $
+*  $Date: 2000/10/18 03:36:56 $
+*  $Revision: 1.45.2.1 $
 ************************************************************************* */
 
 #ifndef __VALUES_H
@@ -525,8 +525,8 @@
 #define PLR_ECHO      (1<<9) /* Messages (tells, shout,etc) echo back */
 #define PLR_DISPLAY   (1<<10)/* chnages prompt to hp,mana,move being showed */
 #define PLR_AGGR      (1<<11)/* makes the player aggr to aggr mobs */
+// #define PLR_MASK      (1<<13) /* immortal is masked to players */
 #define PLR_COLOR     (1<<12) /* ANSI color mode */
-#undef PLR_MASK      (1<<13) /* immortal is masked to players */
 #define PLR_NOSHOUT   (1<<14)/* the player is not allowed to shout */
 #define PLR_BUILDER   (1<<15)	/* the player is a builder */
 #define PLR_NOTELL    (1<<16) /* the player won't receive ANY tells */

@@ -2,8 +2,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:41 $
-*  $Revision: 1.5.2.1 $
+*  $Date: 2000/10/18 03:36:56 $
+*  $Revision: 1.6.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -188,8 +188,11 @@ void do_imotd(COMMAND_ARGS)
     ch->imotd = imotd_time;
 }
 
-static int start_match(const char* a, const help_index_element* el)
+static int start_match(const void* pa, const void* pb)
 {
+    const char* a = (const char*) pa;
+    const help_index_element* el = (const help_index_element*) pb;
+
     static const char* key = 0;
     static int len;
 
@@ -206,8 +209,11 @@ static int start_match(const char* a, const help_index_element* el)
     return strncasecmp(a, el->keyword, len);
 }
 
-static int exact_match(const char* a, const help_index_element* el)
+static int exact_match(const void* pa, const void* pb)
 {
+    const char* a = (const char*) pa;
+    const help_index_element* el = (const help_index_element*) pb;
+
     return strcasecmp(a, el->keyword);
 }
 

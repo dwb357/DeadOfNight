@@ -1,0 +1,100 @@
+#ifndef __gdbm_helper__
+#define __gdbm_helper__
+
+#include <gdbm.h>
+#include <netinet/in.h>
+
+class GDBM_Datum : public datum
+{
+public:
+    // various constructors
+    GDBM_Datum(void) {
+	dsize = 0;
+	dptr = 0;
+    }
+    GDBM_Datum(int value) {
+	dsize = sizeof(value);
+	dptr = (char*) malloc(sizeof(value));
+	*(int*)dptr = htonl(value);
+    }
+    GDBM_Datum(const char* string) {
+	dsize = strlen(string);
+	dptr = (char*) malloc(dsize + 1);
+	strcpy(dptr, string);
+    }
+    GDBM_Datum(const GDBM_Datum& src) {
+	dsize = src.dsize;
+	dptr = (char*) malloc(dsize);
+	memcpy(dptr, src.dptr, dsize);
+    }
+    GDBM_Datum(const datum& src) {
+	dsize = src.dsize;
+	dptr = src.dptr;
+    }
+
+    // single deconstructor, gotta release that space
+    ~GDBM_Datum(void) {
+	if(0 != dptr)
+	{
+	    free(dptr);
+	    dptr = 0;
+	}
+    }
+
+    // type-cast operators
+    operator int(void) const {
+	if(0 == dptr || sizeof(int) != dsize)
+	    return 0;
+	return ntohl(* (int*) dptr);
+    }
+
+    operator const char*(void) const {
+	return dptr;
+    }
+
+    // assignment operations
+    const GDBM_Datum&	operator=(int value) {
+	if(0 != dptr)
+	    free(dptr);
+
+	dsize = sizeof(value);
+	dptr = (char*) malloc(sizeof(value));
+	*(int*)dptr = htonl(value);
+
+	return *this;
+    }
+
+    const GDBM_Datum&	operator=(const char* value) {
+	if(0 != dptr)
+	    free(dptr);
+
+	dsize = strlen(value);
+	dptr = (char*) malloc(dsize + 1);
+	strcpy(dptr, value);
+
+	return *this;
+    }
+
+    const GDBM_Datum&	operator=(const GDBM_Datum& src) {
+	if(0 != dptr)
+	    free(dptr);
+
+	dsize = src.dsize;
+	dptr = (char*) malloc(dsize);
+	memcpy(dptr, src.dptr, dsize);
+
+	return *this;
+    }
+
+    const GDBM_Datum&	operator=(const datum& src) {
+	if(0 != dptr)
+	    free(dptr);
+
+	dsize = src.dsize;
+	dptr = src.dptr;
+
+	return *this;
+    }
+};
+
+#endif

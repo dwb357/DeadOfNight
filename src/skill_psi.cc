@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/08/04 05:01:59 $
-*  $Revision: 1.45 $
+*  $Date: 2000/10/18 03:36:55 $
+*  $Revision: 1.46.2.1 $
 */
 #include "config.h"
 
@@ -669,8 +669,8 @@ void do_gateway(COMMAND_ARGS)
 
     charge_mana(ch, skill, TRUE);
 
-    ProcInList(gate1->specials, gate_proc)->extra = skill;
-    ProcInList(gate2->specials, gate_proc)->extra = skill;
+    ProcInList(gate1->specials, (void*) gate_proc)->extra = skill;
+    ProcInList(gate2->specials, (void*) gate_proc)->extra = skill;
     
     gate1->other_gate = gate2->Ident();
     gate2->other_gate = gate1->Ident();

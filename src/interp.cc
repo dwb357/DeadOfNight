@@ -1,9 +1,9 @@
 /*
- * Copr. 1994-9 David W. Berry -- All Rights Reserved
+ * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:49:37 $
-*  $Revision: 1.90 $
+*  $Date: 2000/10/18 22:39:44 $
+*  $Revision: 1.91.2.1 $
 */
 
 #include "config.h"
@@ -48,6 +48,7 @@
 #include "mobact.h"
 #include "opinion.h"
 #include "CGuild.h"
+#include "security.h"
 
 inline int STATE(descriptor_data* d)
 {
@@ -564,7 +565,7 @@ void nanny_password(descriptor_data* d, const char* arg)
     }
     else if(strcmp(d->character->password, crypt(arg, d->character->password)))
     {				// password mismatch
-	set_connected(d, CON_NAME);
+	track_bad_password(d, arg);
     }
     else if(GET_TRUST(d->character) < WizLock)
     {

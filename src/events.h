@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:32 $
-*  $Revision: 1.13.2.1 $
+*  $Date: 2000/10/18 03:36:54 $
+*  $Revision: 1.14.2.1 $
  */
 
 #ifndef __EVENTS__
@@ -54,9 +54,10 @@ public:
 protected:
     bool	m_abort;	// flag we should go away asap
 
-private:
+public:
     typedef deque<event_t*, collectable>	event_queue_t;
 
+private:
     char*		m_tag;	// ascii description of the event
     long		m_when;	// virtual or real time we should fire
     bool		m_pulse;// TRUE = fire in virtual time

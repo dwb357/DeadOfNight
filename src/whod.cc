@@ -7,8 +7,8 @@
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/11/24 21:06:42 $						  *
-*  $Revision: 1.9.2.2 $							  *
+*  $Date: 2000/10/18 03:36:56 $						  *
+*  $Revision: 1.10.2.1 $							  *
 \************************************************************************/
 
 #include "config.h"
@@ -113,7 +113,7 @@ static int    whod_port;
  * Returns    : --
  * Description: MUD command to set the mode of the WHOD-connection according
  *              to the command string.                                  */
-void do_whod (struct char_data *ch, char *arg, int cmd) 
+void do_whod (struct char_data *ch, const char *arg, int cmd) 
 {
   char buf [256];
   char tmp [MAX_STRING_LENGTH];

@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/10 17:29:15 $
-*  $Revision: 1.72.2.1 $
+*  $Date: 2000/10/18 03:36:55 $
+*  $Revision: 1.73.2.1 $
 **************************************************************************/
 
 #include "config.h"
@@ -345,32 +345,32 @@ int AddRoomProc(struct room_data* room, const char* full)
     return 1;
 }
 
-int MobHasProc(struct char_data* mob, void* proc)
+int MobHasProc(struct char_data* mob, MobOccurHandler proc)
 {
     SpecialProc*	spec;
     
     for(spec = mob->specials ; spec ; spec = spec->next)
-	if(spec->proc == proc)
+	if(spec->proc == (void*) proc)
 	    return 1;
     return 0;
 }
 
-int ObjHasProc(struct obj_data* obj, void* proc)
+int ObjHasProc(struct obj_data* obj, ObjOccurHandler proc)
 {
     SpecialProc*	spec;
     
     for(spec = obj->specials ; spec ; spec = spec->next)
-	if(spec->proc == proc)
+	if(spec->proc == (void*) proc)
 	    return 1;
     return 0;
 }
 
-int RoomHasProc(struct room_data* room, void* proc)
+int RoomHasProc(struct room_data* room, RoomOccurHandler proc)
 {
     SpecialProc*	spec;
     
     for(spec = room->specials ; spec ; spec = spec->next)
-	if(spec->proc == proc)
+	if(spec->proc == (void*) proc)
 	    return 1;
     return 0;
 }
@@ -419,7 +419,7 @@ void do_proc(COMMAND_ARGS)
 	    AddObjProc(obj, argument);
 	    
 	    (hnd)(obj, NULL, occurCreate, 0, NULL,
-		  ProcInList(obj->specials, hnd));
+		  ProcInList(obj->specials, (void*) hnd));
 	}
     }
     else if(is_abbrev(type, "mobile"))
@@ -444,7 +444,7 @@ void do_proc(COMMAND_ARGS)
 	    AddMobProc(mob, argument);
 	    
 	    (hnd)(mob, NULL, occurCreate, 0, NULL,
-		  ProcInList(mob->specials, hnd));
+		  ProcInList(mob->specials, (void*) hnd));
 	}
     }
     else if(is_abbrev(type, "room"))
@@ -465,7 +465,7 @@ void do_proc(COMMAND_ARGS)
 	    AddRoomProc(room, argument);
 	    
 	    (hnd)(room, NULL, occurCreate, 0, NULL,
-		  ProcInList(room->specials, hnd));
+		  ProcInList(room->specials, (void*) hnd));
 	}
     }
     else

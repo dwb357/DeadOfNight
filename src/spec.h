@@ -9,8 +9,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:38 $
-*  $Revision: 1.44.2.1 $
+*  $Date: 2000/10/18 03:36:55 $
+*  $Revision: 1.45.2.1 $
 */
 
 /*  structures */
@@ -446,7 +446,7 @@ int special_glue(T* targ, char_data* ch,
 		 N* dummy)
 {
     N* obj = (N*) sp->extra;
-    char* args = (char*) arg;
+    const char* args = (char*) arg;
 
     switch(type)
     {

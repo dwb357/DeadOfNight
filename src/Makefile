@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/12/28 18:41:20 $
-#  $Revision: 1.97 $
+#  $Date: 2000/10/18 22:39:44 $
+#  $Revision: 1.98.2.1 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -29,7 +29,7 @@ DEPS		:=
 OTHER_CFLAGS	+= -m486 
 SYS_HEADER	= s-linux.h
 SYS_LDFLAGS	=
-LIBRARIES	= -lcrypt
+LIBRARIES	= -lcrypt -lgdbm
 BINSTALL_FLAGS	= -m 0775
 OBJDIR		= obj
 
@@ -150,6 +150,7 @@ FILES_c =  \
 	recept.cc \
 	relate.cc \
 	sblock.cc \
+	security.cc \
 	shop.cc \
 	signals.cc \
 	siteban.cc \
@@ -209,6 +210,7 @@ FILES_h = \
 	events.h \
 	fight.h \
 	find.h \
+	gdbm_helper.h \
 	handler.h \
 	heap.h \
 	hero.h \
@@ -230,6 +232,7 @@ FILES_h = \
 	recept.h \
 	ringlog.h \
 	sblock.h \
+	security.h \
 	shop.h \
 	signals.h \
 	siteban.h \

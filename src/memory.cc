@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:34 $
-*  $Revision: 1.26.2.1 $
+*  $Date: 2000/10/18 04:19:08 $
+*  $Revision: 1.27.2.1 $
 */
 
 #include <stdio.h>
@@ -486,15 +486,18 @@ void* operator new[](size_t size)
 
 void operator delete(void *p)
 {
-    __debug_free(p, __FILE__, __LINE__);
+    if(0 != p)
+	__debug_free(p, __FILE__, __LINE__);
 }
 
 void operator delete(void *p, size_t size)
 {
-    __debug_free(p, __FILE__, __LINE__);
+    if(0 != p)
+	__debug_free(p, __FILE__, __LINE__);
 }
 
 void operator delete[](void* obj)
 {
-    __debug_free(obj, __FILE__, __LINE__);
+    if(0 != obj)
+	__debug_free(obj, __FILE__, __LINE__);
 }

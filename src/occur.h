@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:35 $
-*  $Revision: 1.14.2.1 $
+*  $Date: 2000/10/18 03:36:54 $
+*  $Revision: 1.15.2.1 $
  */
 #ifndef OCCUR_H
 #define OCCUR_H
@@ -131,9 +131,9 @@ int	AddMobProc(struct char_data* mob, const char* name);
 int	AddObjProc(struct obj_data* obj, const char* name);
 int	AddRoomProc(struct room_data* room, const char* name);
 
-int	MobHasProc(struct char_data* mob, void* proc);
-int	ObjHasProc(struct obj_data* obj, void* proc);
-int	RoomHasProc(struct room_data* room, void* proc);
+int	MobHasProc(struct char_data* mob, MobOccurHandler proc);
+int	ObjHasProc(struct obj_data* obj, ObjOccurHandler proc);
+int	RoomHasProc(struct room_data* room, RoomOccurHandler proc);
 
 MobOccurHandler		MobProcByName(const char* name);
 ObjOccurHandler		ObjProcByName(const char* name);

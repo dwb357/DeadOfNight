@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/27 06:20:01 $
-*  $Revision: 1.48.2.1 $
+*  $Date: 2000/10/18 21:37:24 $
+*  $Revision: 1.49.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1387,6 +1387,7 @@ descriptor_data::descriptor_data(bool stack)
     snoop.snooping = 0;
     snoop.snoop_by = 0;
     hostname = 0;
+    pwd_attempt = 0;
 }
 
 descriptor_data::~descriptor_data(void)

@@ -3,14 +3,16 @@
  *
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:36 $
-*  $Revision: 1.7.2.1 $
+*  $Date: 2000/10/18 21:37:00 $
+*  $Revision: 1.8.2.2 $
 ************************************************************************* */
 
 #ifndef SITEBAN_H
 #define SITEBAN_H
 
-void do_siteban(struct char_data *ch, char *argument, int cmd);
+void do_siteban(struct char_data *ch, const char *argument, int cmd);
+void add_ban(bool allow, const char* site, const char* name, int trust, const char* comment);
+
 void boot_bans(void);
 void kill_bans(void);
 

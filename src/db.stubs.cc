@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:49:27 $
-*  $Revision: 1.36 $
+*  $Date: 2000/10/18 04:19:08 $
+*  $Revision: 1.37.2.1 $
 */
 
 #include "config.h"
@@ -20,6 +20,7 @@
 #include "occur.h"
 #include "handler.h"
 #include "spelltab.h"
+#include "CGuild.h"
 
 #include <stdarg.h>
 
@@ -344,4 +345,9 @@ void SET_POS(char_data* ch, int pos)
 
 void count_spirit(obj_data*)
 {
+}
+
+CGuild* CGuild::FindGuild(int num)
+{
+    return 0;
 }

@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.76 $
+*  $Date: 2000/10/18 03:36:56 $
+*  $Revision: 1.77.2.1 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -129,6 +129,8 @@ template <class T, class Alloc = collectable>
 class game_list : public list<T, Alloc>
 {
 public:
+    typedef list<T, Alloc>::iterator iterator;
+
     void erase(iterator it) {
 	list<T, Alloc>::erase(it);
     }

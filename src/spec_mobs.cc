@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/23 18:07:59 $
-*  $Revision: 1.113 $
+*  $Date: 2000/10/18 03:36:55 $
+*  $Revision: 1.114.2.1 $
 */
 
 #include "config.h"
@@ -1829,7 +1829,7 @@ int StatTeller(char_data* targ, char_data *ch,
 int ThrowChar(char_data *ch, char_data *v, int dir)
 {
     room_data *rp;
-    int or;
+    int old_room;
 
     rp = real_roomp(v->in_room);
     if (rp && rp->dir_option[dir] &&
@@ -1840,9 +1840,9 @@ int ThrowChar(char_data *ch, char_data *v, int dir)
 	}
 	print_ch(ch, "%s picks you up and throws you %s\n\r", 
 		GET_NAME(ch), dirs[dir]);
-	or = v->in_room;
+	old_room = v->in_room;
 	char_from_room(v);
-	char_to_room(v,(real_roomp(or))->dir_option[dir]->to_room);
+	char_to_room(v,(real_roomp(old_room))->dir_option[dir]->to_room);
 	do_look(v, "\0",15);
     
 	if (IS_SET(RM_FLAGS(v->in_room), DEATH) && !IS_IMMORTAL(v)) {
@@ -4144,7 +4144,7 @@ protected:
     
 public:
     death_knell_object(char_data* rp, const char*& options) 
-	: special_procedure(rp) {
+	: special_procedure<char_data>(rp) {
 	while(isspace(*options))
 	    options++;
 
