@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/07/27 08:28:31 $
-*  $Revision: 1.268 $
+*  $Date: 2002/08/10 07:08:48 $
+*  $Revision: 1.269 $
 */
 
 #include "system.h"
@@ -465,25 +465,25 @@ int thaco(char_data *ch) {
     int thaco = 35;
 
     if(HasClass(ch, CLASS_MAGIC_USER))
-        thaco = min(thaco, 35 - ((2 * GET_LEVEL(ch, CLASS_MAGIC_USER)) / 9));
+        thaco = min(thaco, 35 - ((2 * GET_LEVEL(ch, MAGE_LEVEL_IND)) / 9));
     if(HasClass(ch, CLASS_CLERIC))
-        thaco = min(thaco, 35 - (GET_LEVEL(ch, CLASS_CLERIC) / 3));
+        thaco = min(thaco, 35 - (GET_LEVEL(ch, CLERIC_LEVEL_IND) / 3));
     if(HasClass(ch, CLASS_WARRIOR))
-        thaco = min(thaco, 35 - ((2 * GET_LEVEL(ch, CLASS_WARRIOR)) / 3));
+        thaco = min(thaco, 35 - ((2 * GET_LEVEL(ch, WARRIOR_LEVEL_IND)) / 3));
     if(HasClass(ch, CLASS_THIEF))
-        thaco = min(thaco, 35 - ((4 * GET_LEVEL(ch, CLASS_THIEF)) / 9));
+        thaco = min(thaco, 35 - ((4 * GET_LEVEL(ch, THIEF_LEVEL_IND)) / 9));
     if(HasClass(ch, CLASS_BARD))
-        thaco = min(thaco, 35 - ((4 * GET_LEVEL(ch, CLASS_BARD)) / 9));
+        thaco = min(thaco, 35 - ((4 * GET_LEVEL(ch, BARD_LEVEL_IND)) / 9));
     if(HasClass(ch, CLASS_PALADIN))
-        thaco = min(thaco, 35 - (GET_LEVEL(ch, CLASS_PALADIN) / 2));
+        thaco = min(thaco, 35 - (GET_LEVEL(ch, PALADIN_LEVEL_IND) / 2));
     if(HasClass(ch, CLASS_DRUID))
-        thaco = min(thaco, 35 - (GET_LEVEL(ch, CLASS_DRUID) / 3));
+        thaco = min(thaco, 35 - (GET_LEVEL(ch, DRUID_LEVEL_IND) / 3));
     if(HasClass(ch, CLASS_PSI))
-        thaco = min(thaco, 35 - ((2 * GET_LEVEL(ch, CLASS_PSI)) / 9));
+        thaco = min(thaco, 35 - ((2 * GET_LEVEL(ch, PSI_LEVEL_IND)) / 9));
     if(HasClass(ch, CLASS_RANGER))
-        thaco = min(thaco, 35 - (GET_LEVEL(ch, CLASS_RANGER) / 2));
+        thaco = min(thaco, 35 - (GET_LEVEL(ch, RANGER_LEVEL_IND) / 2));
     if(HasClass(ch, CLASS_SHIFTER))
-        thaco = min(thaco, 35 - (GET_LEVEL(ch, CLASS_SHIFTER) / 2));
+        thaco = min(thaco, 35 - (GET_LEVEL(ch, SHIFTER_LEVEL_IND) / 2));
 
     return max(0, thaco);
 }
