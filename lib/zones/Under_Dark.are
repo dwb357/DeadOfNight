@@ -234,6 +234,10 @@ D1
 ~
 ~
 0 0 10580
+D2
+~
+~
+10 0 30300
 S
 #10580
 Inside the cave~
@@ -844,4 +848,5 @@ M 0     10581     5     10608    load mermaids
 *
 D 0     10585     1     1    close door east in room 1010
 D 0     10582     1     1    secret door closed
+D 0     10579     2     1    secret Martyr door closed
 S
