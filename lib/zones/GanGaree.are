@@ -1565,7 +1565,7 @@ Over the Cliffs~
   You are weightless once more, as the Gan Garee River gushes out over a
 rocky cliff.  It's quite a long way down.  Have a nice day.
 ~
-0 0 -1 20 15688 3 20 7 0 0
+0 0 -1 20 15688 3 20 9 0 0
 S
 #15688
 Falling~
@@ -1574,13 +1574,13 @@ acceleration of approximately 9.8 meters per second.  Water falls with
 you, but it does not seem to be pressing on you at all.  You note how
 beautiful the cliffs are.
 ~
-0 0 -1 30 15689 3 30 7 0 0
+0 0 -1 30 15689 1 9 0 0
 S
 #15689
 Still Falling~
   You're...still falling.
 ~
-0 0 -1 30 15690 3 30 7 0 0
+0 0 -1 30 15690 1 9 0 0
 S
 #15690
 Splash!~
@@ -1588,7 +1588,7 @@ Splash!~
 space over your head with a loud boom.  Your head is reeling from the
 fall and the sudden submersion in water.  
 ~
-0 0 9 0 0
+0 0 -1 30 9065 1 9 0 0
 S
 #15691
 The Gan Garee ~
@@ -1612,7 +1612,7 @@ S
 #LAYOUT
 15600 1 1057 328 1107 378
 15601 1 997 328 1047 378
-15602 1 930 328 980 378
+15602 1 928 331 978 381
 15603 1 930 401 980 451
 15604 1 870 401 920 451
 15605 1 870 467 920 517
@@ -1693,7 +1693,7 @@ S
 15680 1 1394 545 1444 595
 15681 1 1329 545 1379 595
 15682 1 1329 471 1379 521
-15683 1 1193 467 1243 517
+15683 1 1186 499 1236 549
 15684 1 1196 255 1246 305
 15685 2 1131 255 1181 305
 15686 1 778 708 828 758

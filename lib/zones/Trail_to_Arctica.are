@@ -600,7 +600,7 @@ S
 The Icy Trail~
   The trail here is very slippery and it is very hard to maintain your
 balance on this icy area.  The walls of the glacier rise high above you. 
-As you look you notice a small crevice in the ice... 
+As you look north, you notice a small crevice in the ice... 
 ~
 68 0 4
 D0
@@ -620,7 +620,8 @@ S
 #2456
 The Crevice~
   You are inside a crevice in the ice.  It is a tight squeeze here but
-you are not all that uncomfortable.  There is a hole in the ground here. 
+you are not all that uncomfortable.  There is a hole in the floor of the
+ice leading down a slope 
 ~
 68 0 4
 D1
@@ -631,11 +632,11 @@ D2
 ~
 ~
 0 -1 2455
-E
-hole~
-  The hole looks dark and desolate... there is no telling how deep it
-goes.
+D5
+
 ~
+~
+0 0 12700
 S
 #2457
 The Cool Room...~
