@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 20:04:26 $
-*  $Revision: 1.229 $
+*  $Author: smith $
+*  $Date: 2002/11/10 09:59:27 $
+*  $Revision: 1.230 $
 ************************************************************************* */
 
 #include "system.h"
@@ -2912,6 +2912,9 @@ public:
     char_ability_data	prio; // stat rankings
 };
 
+// these values dont have to be 1 to 5 now
+// but think about things before you do something different
+
 const class_info_struct class_info[] = {			
                                 // str int wis dex con
     {
@@ -2949,14 +2952,43 @@ void roll_abilities(char_data *ch) {
                 rolls[i] ^= rolls[j];
             }
 
-    for(ci = class_info ; ci->clss && ci->clss != ch->clss ; ci++)
-        ;
+    // new ugly multiclass supporting priority calculator.
 
-    ch->abilities.str = rolls[ci->prio.str - 1];
-    ch->abilities.con = rolls[ci->prio.con - 1];
-    ch->abilities.wis = rolls[ci->prio.wis - 1];
-    ch->abilities.dex = rolls[ci->prio.dex - 1];
-    ch->abilities.intel = rolls[ci->prio.intel - 1];
+    // sum priorities to form an 'average' priority'
+    int priorities[5] = {0,0,0,0,0};
+    for(ci = class_info ; ci->clss ; ci++) 
+        if ((ci->clss & ch->clss) != 0) {
+                priorities[0]+=ci->prio.str;
+                priorities[1]+=ci->prio.intel;
+                priorities[2]+=ci->prio.wis;
+                priorities[3]+=ci->prio.dex;
+                priorities[4]+=ci->prio.con;
+        }
+
+    // sort priorities and keep track of the reordering.
+    int order[5] = {0,1,2,3,4};
+    for (int i=0;i<4;i++)
+        for (int j=0;j<4-i;j++) 
+            if (priorities[j]>=priorities[j+1]) {
+                priorities[j+1] ^= priorities[j];
+                priorities[j] ^= priorities[j+1];
+                priorities[j+1] ^= priorities[j];
+                order[j+1] ^= order[j];
+                order[j] ^= order[j+1];
+                order[j+1] ^= order[j];                
+            }
+ 
+    // invert order list to form real priority mapping.
+    int realprio[5];
+    for (int i=0;i<5;i++) 
+        realprio[order[i]]=i;
+
+    // assign stats by order.
+    ch->abilities.str = rolls[realprio[0]];
+    ch->abilities.intel = rolls[realprio[1]];
+    ch->abilities.wis = rolls[realprio[2]];
+    ch->abilities.dex = rolls[realprio[3]];
+    ch->abilities.con = rolls[realprio[4]];
 
     ri = &race_info[GET_RACE(ch)];
 
