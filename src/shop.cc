@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:54 $
-*  $Revision: 1.32.2.1 $
+*  $Date: 2000/10/18 23:16:50 $
+*  $Revision: 1.33 $
 ************************************************************************* */
 
 #include "config.h"
@@ -67,12 +67,10 @@ struct shop_data
 
 vector<shop_data, collectable>	shop_index;
 
-int shop_find(int nr);
+shop_data* shop_find(int nr);
 
-int is_ok(char_data *keeper, char_data *ch, int shop_nr)
+int is_ok(char_data *keeper, char_data *ch, shop_data* shop)
 {
-    shop_data* shop = &shop_index[shop_nr];
-
     if (shop->open1>time_info.hours){
 	do_say(keeper,
 	       "Come back later!",17);
@@ -110,9 +108,8 @@ int is_ok(char_data *keeper, char_data *ch, int shop_nr)
     };
 }
 
-int trade_with(obj_data *item, int shop_nr)
+int trade_with(obj_data *item, shop_data* shop)
 {
-    shop_data* shop = &shop_index[shop_nr];
     int counter;
 
     if(item->cost < 1) return(FALSE);
@@ -124,9 +121,8 @@ int trade_with(obj_data *item, int shop_nr)
     return(FALSE);
 }
 
-int shop_producing(obj_data *item, int shop_nr)
+int shop_producing(obj_data *item, shop_data* shop)
 {
-    shop_data* shop = &shop_index[shop_nr];
     int counter;
 
     if(item->item_number<0) return(FALSE);
@@ -138,21 +134,18 @@ int shop_producing(obj_data *item, int shop_nr)
 }
 
 void shopping_buy( char *arg, char_data *ch,
-		  char_data *keeper, int shop_nr)
+		  char_data *keeper, shop_data* shop)
 {
     char argm[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH], newarg[MAX_INPUT_LENGTH];
     int num = 1, cnt = 0, total = 0;
     obj_data *temp1;
     obj_data *it;
-    shop_data* the_shop;
     obj_data *last;
     int bought;
     
-    if(!(is_ok(keeper,ch,shop_nr)))
+    if(!(is_ok(keeper,ch,shop)))
 	return;
   
-    the_shop = &shop_index[shop_nr];
-    
     only_argument(arg, argm);
     if(!(*argm))
     {
@@ -167,7 +160,7 @@ void shopping_buy( char *arg, char_data *ch,
   
     if(!(temp1 = get_obj_in_list_vis(ch,argm,keeper->carrying)))
     {
-	snprintf(buf, sizeof(buf),  the_shop->no_such_item1, GET_REAL_NAME(ch));
+	snprintf(buf, sizeof(buf),  shop->no_such_item1, GET_REAL_NAME(ch));
 	do_tell(keeper,buf,19);
 	return;
     }
@@ -210,15 +203,15 @@ void shopping_buy( char *arg, char_data *ch,
 	    last = it;
 	
 	if(GET_GOLD(ch) <
-	   (total + (int) (it->cost * the_shop->profit_buy))
+	   (total + (int) (it->cost * shop->profit_buy))
 	   && GET_TRUST(ch) < TRUST_DEMIGOD)
 	{
 	    snprintf(buf, sizeof(buf), 
-		    the_shop->missing_cash2,
+		    shop->missing_cash2,
 		    GET_REAL_NAME(ch));
 	    do_tell(keeper,buf,19);
       
-	    switch(the_shop->temper1)	{
+	    switch(shop->temper1)	{
 	    case 0:
 		do_action(keeper,GET_REAL_NAME(ch),30);
 		break;
@@ -236,7 +229,7 @@ void shopping_buy( char *arg, char_data *ch,
 	    break;
 	}
 
-	if(shop_producing(it, shop_nr))
+	if(shop_producing(it, shop))
 	{
 	    if((it = make_object(it->item_number, REAL)) == NULL)
 		break;
@@ -248,7 +241,7 @@ void shopping_buy( char *arg, char_data *ch,
 
 	bought++;
 	cnt++;
-	total += (int) ((double) it->cost * the_shop->profit_buy);
+	total += (int) ((double) it->cost * shop->profit_buy);
     }
     
     if(last)
@@ -256,7 +249,7 @@ void shopping_buy( char *arg, char_data *ch,
     
     if(total)
     {
-	snprintf(buf, sizeof(buf),  the_shop->message_buy, GET_REAL_NAME(ch), total);
+	snprintf(buf, sizeof(buf),  shop->message_buy, GET_REAL_NAME(ch), total);
 	do_tell(keeper,buf,19);
     }
 
@@ -265,14 +258,13 @@ void shopping_buy( char *arg, char_data *ch,
 }
 
 void shopping_sell( char *arg, char_data *ch,
-		   char_data *keeper,int shop_nr)
+		    char_data *keeper,shop_data* shop)
 {
   char argm[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH];
   int cost;
   obj_data *temp1;
-  shop_data* shop = &shop_index[shop_nr];
 
-  if(!(is_ok(keeper,ch,shop_nr)))
+  if(!(is_ok(keeper,ch,shop)))
     return;
   
   only_argument(arg, argm);
@@ -296,7 +288,7 @@ void shopping_sell( char *arg, char_data *ch,
      return;
   }
 
-  if (!(trade_with(temp1,shop_nr))||(temp1->cost<1)) {
+  if (!(trade_with(temp1,shop))||(temp1->cost<1)) {
       snprintf(buf, sizeof(buf), shop->do_not_buy,
 	    GET_REAL_NAME(ch));
     do_tell(keeper,buf,19);
@@ -367,7 +359,7 @@ void shopping_sell( char *arg, char_data *ch,
     send_to_char("As far as I am concerned, you are out..\n\r",ch);
     return;
   }
-  if(shop_producing(temp1, shop_nr) ||
+  if(shop_producing(temp1, shop) ||
      (GET_ITEM_TYPE(temp1) == ITEM_TRASH)) {
     extract_obj(temp1);
   } else {
@@ -376,13 +368,12 @@ void shopping_sell( char *arg, char_data *ch,
 }
 
 void shopping_value( char *arg, char_data *ch, 
-		    char_data *keeper, int shop_nr)
+		    char_data *keeper, shop_data* shop)
 {
     char argm[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH];
     obj_data *temp1;
-    shop_data* shop = &shop_index[shop_nr];
   
-    if(!(is_ok(keeper,ch,shop_nr)))
+    if(!(is_ok(keeper,ch,shop)))
 	return;
   
     only_argument(arg, argm);
@@ -403,7 +394,7 @@ void shopping_value( char *arg, char_data *ch,
 	return;
     }
   
-    if(!(trade_with(temp1,shop_nr)))
+    if(!(trade_with(temp1,shop)))
     {
 	snprintf(buf, sizeof(buf),  shop->do_not_buy, GET_REAL_NAME(ch));
 	do_tell(keeper,buf,19);
@@ -416,13 +407,12 @@ void shopping_value( char *arg, char_data *ch,
 }
 
 void shopping_list( char *arg, char_data *ch,
-		   char_data *keeper, int shop_nr)
+		   char_data *keeper, shop_data* shop)
 {
     obj_data* temp1;
     int found_obj = FALSE;
-    shop_data* shop = &shop_index[shop_nr];
     
-    if(!(is_ok(keeper,ch,shop_nr)))
+    if(!(is_ok(keeper,ch,shop)))
 	return;
   
     send_to_char("You can buy:\n\r", ch);
@@ -447,11 +437,11 @@ void shopping_list( char *arg, char_data *ch,
 }
 
 void shopping_kill( char *arg, char_data *ch,
-		   char_data *keeper, int shop_nr)
+		   char_data *keeper, shop_data* shop)
 {
   char buf[100];
   
-  switch(shop_index[shop_nr].temper2)
+  switch(shop->temper2)
     {
     case 0:
 	snprintf(buf, sizeof(buf), "%s Don't ever try that again!",
@@ -475,7 +465,6 @@ int shop_keeper(char_data *targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     char argm[MAX_INPUT_LENGTH];
-    int shop_nr;
   
     switch(type)
     {
@@ -486,12 +475,12 @@ int shop_keeper(char_data *targ, char_data *ch,
 	break;
 	
     case occurCommand:
-	shop_nr = shop_find(targ->nr);
+	shop_data* shop = shop_find(targ->nr);
 	
-	if(shop_nr < 0)
+	if(0 == shop)
 	    break;
 	
-	if(ch->in_room != shop_index[shop_nr].in_room)
+	if(ch->in_room != shop->in_room)
 	    break;
 	
 	switch(cmd)
@@ -505,7 +494,7 @@ int shop_keeper(char_data *targ, char_data *ch,
 		do_say(targ, "I'm to busy for that right now", 0);
 		return true;
 	    }
-	    shopping_buy((char *) arg,ch,targ,shop_nr);
+	    shopping_buy((char *) arg,ch,targ,shop);
 	    return(TRUE);
 
 	case 57:		// sell
@@ -517,7 +506,7 @@ int shop_keeper(char_data *targ, char_data *ch,
 		do_say(targ, "I'm to busy for that right now", 0);
 		return true;
 	    }
-	    shopping_sell((char *) arg,ch,targ,shop_nr);
+	    shopping_sell((char *) arg,ch,targ,shop);
 	    return(TRUE);
   
 	case 58:		// value
@@ -529,7 +518,7 @@ int shop_keeper(char_data *targ, char_data *ch,
 		do_say(targ, "I'm to busy for that right now", 0);
 		return true;
 	    }
-	    shopping_value((char *) arg,ch,targ,shop_nr);
+	    shopping_value((char *) arg,ch,targ,shop);
 	    return(TRUE);
   
 	case 59:		// list
@@ -541,7 +530,7 @@ int shop_keeper(char_data *targ, char_data *ch,
 		do_say(targ, "I'm to busy for that right now", 0);
 		return true;
 	    }
-	    shopping_list((char *) arg,ch,targ,shop_nr);
+	    shopping_list((char *) arg,ch,targ,shop);
 	    return(TRUE);
   
 	case 25:		// kill
@@ -550,7 +539,7 @@ int shop_keeper(char_data *targ, char_data *ch,
       
 	    if (targ == get_char_room(argm, ch->in_room))
 	    {
-		shopping_kill((char *) arg, ch, targ, shop_nr);
+		shopping_kill((char *) arg, ch, targ, shop);
 		return(TRUE);
 	    }
 	    break;
@@ -677,18 +666,15 @@ void show_bought(char_data* who, obj_data* what,
     }
 }
 
-int shop_find(int nr)
+shop_data* shop_find(int nr)
 {
     vector<shop_data>::iterator	it;
 
     for(it = shop_index.begin() ; it != shop_index.end() ; ++it)
 	if((*it).keeper == nr)
-	    break;
+	    return &(*it);
 
-    if(it == shop_index.end())
-	return -1;
-
-    return it - shop_index.begin();
+    return NULL;
 }
 
 void check_shops(char_data* ch)
@@ -701,24 +687,22 @@ void check_shops(char_data* ch)
     {
 	if(MobHasProc(mob, proc))
 	{
-	    int		shop_nr;
+	    shop_data*	shop = shop_find(mob->nr);
 
-	    if((shop_nr = shop_find(mob->nr)) < 0)
+	    if(0 == shop)
 		sb.printf("Mob %d is shop_keeper but no shop\n\r", 
 			  MobVnum(mob));
 	    else
 	    {
-		shop_data*	data = &shop_index[shop_nr];
-
 		for(int i = 0 ; i < MAX_PROD ; ++i)
 		{
-		    if(data->producing[i] > 0)
+		    if(shop->producing[i] > 0)
 		    {
 			obj_data* obj;
 			bool found = false;
 
 			OBJ_IN_LIST(obj, mob->carrying)
-			    if(obj->item_number == data->producing[i])
+			    if(obj->item_number == shop->producing[i])
 			    {
 				found = true;
 				break;
@@ -727,7 +711,7 @@ void check_shops(char_data* ch)
 
 			if(!found)
 			    sb.printf("Mob %d doesn't have %d\n\r",
-				      MobVnum(mob), data->producing[i]);
+				      MobVnum(mob), shop->producing[i]);
 		    }
 		}
 	    }
