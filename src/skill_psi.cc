@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:51 $
-*  $Revision: 1.47 $
+*  $Author: smith $
+*  $Date: 2001/04/22 08:07:11 $
+*  $Revision: 1.48 $
 */
 #include "config.h"
 
@@ -741,9 +741,9 @@ void do_psi_attack (COMMAND_ARGS)
 
   if (IsImmune(victim, IMM_PSIONIC))
     dam =0;
-  else if (IsResist(victim, IMM_PSIONIC))
+  if (IsResist(victim, IMM_PSIONIC))
     dam /=2;
-  else if (IsSusc(victim, IMM_PSIONIC))
+  if (IsSusc(victim, IMM_PSIONIC))
     dam *= 2;
 
   if(DoPsiSaveCheck(victim))
@@ -825,17 +825,18 @@ void do_brainstorm (COMMAND_ARGS)
 	    if(!CanHurt(ch, vict))
 		send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
 	    else {
+		int dam_delt=dam;
 		if (IsImmune(ch, IMM_PSIONIC))
-		    dam = 0;
-		else if(IsResist(ch, IMM_PSIONIC))
-		    dam /=2;
-		else if(IsSusc(ch, IMM_PSIONIC))
-		    dam *=2;
+		    dam_delt = 0;
+		if(IsResist(ch, IMM_PSIONIC))
+		    dam_delt /=2;
+		if(IsSusc(ch, IMM_PSIONIC))
+		    dam_delt *=2;
 		if(DoPsiSaveCheck(vict))
-		    dam /=2;
+		    dam_delt /=2;
 		if(IsMindless(vict))
-		    dam = 0;
-		damage(ch, vict, dam, SKILL_BRAINSTORM, NULL);
+		    dam_delt = 0;
+		damage(ch, vict, dam_delt, SKILL_BRAINSTORM, NULL);
 	    }
 	}
     END;
