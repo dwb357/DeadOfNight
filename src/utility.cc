@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/06/28 19:38:32 $						  *
-*  $Revision: 1.131 $							  *
+*  $Date: 1999/06/29 16:09:41 $						  *
+*  $Revision: 1.132 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -3106,6 +3106,10 @@ void advance_level(char_data *ch, int clss)
 
 		/* let them know why */
 		send_to_char("Your health is rapidly failing you.\n\r", ch);
+
+		/* repair their con a little bit so it's not a
+		   permanent thing */
+		ch->abilities.com += 1;
 	    }
 
 	    ch->max_hit += add_hp;
