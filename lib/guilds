@@ -119,4 +119,8 @@ create CGuild
 	master		"Devoid"
 	entry		20
 end
-
+create CGuild
+	number		23
+	name		"Inner Sanctum"
+	master		"Rizzen"
+end
