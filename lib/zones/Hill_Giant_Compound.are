@@ -674,6 +674,8 @@ A silver chest stands in the middle of the room.
 15 0 0 0
 100 15 3914 0
 18 100 3000
+L
+17
 #3916
 giant bronze key~
 a giant bronze key~
@@ -801,6 +803,8 @@ A runed dagger, almost hidden from sight, lies here.
 5 15000 10000
 A
 40 3
+L
+17
 #ROOMS
 #3900
 Eastern Entrance to the Steading~
@@ -4070,7 +4074,7 @@ P 2     3906     62     3915    ; a golden potion
 P 3     3924     0     3915    ; A Cloak of Protection
 O 0     3915     4     4018    ; a silver chest
 P 1     3926     0     3915    ; an opal potion
-P 2     3926     0     3915    ; an opal potion
+P 2     3926     0     3915    ; a runed dagger
 P 3     3901     89     3915    ; a pipeweed bread
 D 0     4018     1     2    ; Treasure Room
 D 0     4020     3     2    ; Treasure Room
