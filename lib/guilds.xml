@@ -23,7 +23,7 @@
 	<guild
 		number="7"
 		name="Amazons"
-		master="Cas"
+		master="atalanta"
 		sponsor="Alicia"
 		max="6"
 		enlist="4"
@@ -58,7 +58,7 @@
 	<guild
 		number="12"
 		name="Order of Magic"
-		master="Vaylnn"
+		master="Doren"
 		sponsor="Epona"
 		max="8"
 		enlist="5"
