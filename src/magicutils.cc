@@ -4,8 +4,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:35 $
-*  $Revision: 1.29 $
+*  $Date: 2002/01/18 15:54:48 $
+*  $Revision: 1.30 $
 */
 
 #include "config.h"
@@ -207,12 +207,12 @@ void identify(char_data* ch, obj_data* obj) {
     send_to_char("You feel informed:\n\r", ch);
 
     print_ch(ch, "Object '%s', Item type: ", OBJ_NAME(obj));
-    sprinttype(GET_ITEM_TYPE(obj),item_types,buf);
+    snprinttype(GET_ITEM_TYPE(obj),item_types,buf,sizeof(buf));
     send_to_char(buf, ch);
     send_to_char("\n\r", ch);
 
     send_to_char("Item is: ", ch);
-    sprintbit( obj->extra_flags,extra_bits,buf);
+    snprintbit( obj->extra_flags,extra_bits,buf,sizeof(buf));
     send_to_char(buf, ch);
     send_to_char("\n\r", ch);
 
@@ -220,7 +220,7 @@ void identify(char_data* ch, obj_data* obj) {
     if(!obj->rest_flags)
         send_to_char("NONE\n\r", ch);
     else {
-        sprintbit(obj->rest_flags, rest_bits, buf);
+        snprintbit(obj->rest_flags, rest_bits, buf, sizeof(buf));
         send_to_char(buf, ch);
         send_to_char("\n\r", ch);
     }
@@ -285,7 +285,7 @@ void identify(char_data* ch, obj_data* obj) {
         break;
 
     case ITEM_INSTRUMENT:
-        sprinttype(obj->value[0], instrument_types, buf);
+        snprinttype(obj->value[0], instrument_types, buf,sizeof(buf));
         print_ch(ch, "Instrument type is: %s\n\r", buf);
         break;
     }
@@ -297,10 +297,10 @@ void identify(char_data* ch, obj_data* obj) {
                 found = TRUE;
             }
 
-            sprinttype(aff->location,apply_types,buf2);
+            snprinttype(aff->location,apply_types,buf2,sizeof(buf2));
             switch(aff->location) {
             case APPLY_SPELL:
-                sprintbit(aff->modifier, affected_bits, buf3);
+                snprintbit(aff->modifier, affected_bits, buf3,sizeof(buf3));
                 print_ch(ch, "    Affects: %s By %s\n\r", buf2, buf3);
                 break;
 
@@ -313,7 +313,7 @@ void identify(char_data* ch, obj_data* obj) {
             case APPLY_RESIST:
             case APPLY_IMMUNE:
             case APPLY_SUSC:
-                sprintbit(aff->modifier, immunity_names, buf3);
+                snprintbit(aff->modifier, immunity_names, buf3,sizeof(buf3));
                 print_ch(ch, "    Affects: %s By %s\n\r", buf2, buf3);
                 break;
 

@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/25 14:59:07 $
-*  $Revision: 1.15 $
+*  $Date: 2002/01/26 03:43:01 $
+*  $Revision: 1.16 $
 */
 
 #include "config.h"
@@ -233,7 +233,6 @@ void editor_list_lines(struct descriptor_data* d,
         *ptr='\0';
     }
     char tempbuf[bufsize];
-
 
     for(look_at = lineNo1 ; look_at <= lineNo2 ; ++look_at) {
         if(withNumbers)

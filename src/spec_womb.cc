@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.32 $
+*  $Date: 2002/01/18 15:54:52 $
+*  $Revision: 1.33 $
 */
 #include "config.h"
 
@@ -173,7 +173,7 @@ void womb_fetuses(char_data* ch) {
         char_data*	who = FindChar((*it).first);
         char		buf[256];
 
-        sprintbit((*it).second, state_names, buf);
+        snprintbit((*it).second, state_names, buf,sizeof(buf));
 
         if(who)
             print_ch(ch, "%-15.15s  %2d - %s\n\r",
@@ -208,7 +208,7 @@ void	womb_class(char_data* ch, const char* cmd) {
 
     if(!*cmd) {
         if(GET_CLASS(ch)) {
-            sprintbit(GET_CLASS(ch), pc_class_types, buf);
+            snprintbit(GET_CLASS(ch), pc_class_types, buf,sizeof(buf));
             print_ch(ch, "Your class is: %s\n\r", buf);
         } else {
             print_ch(ch, "You have not yet chosen a class\n\r");

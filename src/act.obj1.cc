@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:28 $
-*  $Revision: 1.42 $
+*  $Date: 2002/01/18 15:54:45 $
+*  $Revision: 1.43 $
 ************************************************************************* */
 
 #include "config.h"
@@ -246,7 +246,7 @@ void do_get(COMMAND_ARGS) {
             sub = 0;
             found = FALSE;
             fail = FALSE;
-            if (getall(arg1,newarg)) {
+            if (getnall(arg1,newarg,sizeof(newarg))) {
                 strncpy(arg1,newarg,sizeof(arg1));
                 num = -1;
             } else if ((p = getabunch(arg1,newarg)) != 0) {
@@ -336,7 +336,7 @@ void do_get(COMMAND_ARGS) {
                         act("$P must be opened first.",1,ch,0,sub,TO_CHAR);
                         fail = TRUE;
                         num = 0;
-                    } else if (getall(arg1,newarg)) {
+                    } else if (getnall(arg1,newarg,sizeof(newarg))) {
                         num = -1;
                         strncpy(arg1,newarg,sizeof(arg1));
                     } else if ((p = getabunch(arg1,newarg)) != 0) {
@@ -494,7 +494,7 @@ void do_drop(COMMAND_ARGS) {
             }
         } else {
             /* &&&&&& */
-            if (getall(targ, newarg)) {
+            if (getnall(targ, newarg, sizeof(newarg))) {
                 num = -1;
                 strncpy(targ, newarg,sizeof(targ));
             } else if ((p = getabunch(argument,newarg)) != 0) {
@@ -577,7 +577,7 @@ void do_put(COMMAND_ARGS) {
     else if (!*arg2)
         print_ch(ch, "Put %s in what?\n\r", arg1);
     else {
-        if (getall(arg1, newarg)) {
+        if (getnall(arg1, newarg, sizeof(newarg))) {
             num = -1;
             strncpy(arg1, newarg,sizeof(arg1));
         } else if ((p = getabunch(arg1,newarg)) != 0) {
@@ -851,7 +851,7 @@ void do_give(COMMAND_ARGS) {
             return;
         }
         /* &&&& */
-        if (getall(obj_name,newarg)) {
+        if (getnall(obj_name,newarg,sizeof(newarg))) {
             num = -1;
             strncpy(obj_name,newarg,sizeof(obj_name));
         } else if ((p = getabunch(obj_name,newarg)) != 0) {

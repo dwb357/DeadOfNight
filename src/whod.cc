@@ -7,8 +7,8 @@
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2002/01/18 15:21:30 $						  *
-*  $Revision: 1.13 $							  *
+*  $Date: 2002/01/18 15:54:53 $						  *
+*  $Revision: 1.14 $							  *
 \************************************************************************/
 
 #include "config.h"
@@ -137,7 +137,7 @@ void do_whod (struct char_data *ch, const char *arg, int cmd) {
     half_chop(arg, buf, tmp);
     if (!*buf) {
         send_to_char("Current WHOD mode:\n\r------------------\n\r", ch);
-        sprintbit((long) whod_mode,modes, buf);
+        snprintbit((long) whod_mode,modes, buf,sizeof(buf));
         strncat(buf,"\n\r",sizeof(buf));
         send_to_char(buf,ch);
         return;

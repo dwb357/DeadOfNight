@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:28 $
-*  $Revision: 1.165 $
+*  $Date: 2002/01/18 15:54:44 $
+*  $Revision: 1.166 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1129,7 +1129,7 @@ void do_look(COMMAND_ARGS) {
                 send_to_char(rp->name, ch);
                 if (IS_IMMORTAL(ch)) {
                     print_ch(ch, " [%d] ", rp->number); /* rm #'s */
-                    sprintbit((long) rp->room_flags, room_bits, buf);
+                    snprintbit((long) rp->room_flags, room_bits, buf,sizeof(buf));
                     send_to_char(buf, ch);
                 }
                 send_to_char("\n\r", ch);
@@ -1154,7 +1154,7 @@ void look_room(char_data* ch, room_data* rp) {
         print_ch(ch, " [%d]\n\r", rp->number); /* rm #'s */
         print_ch(ch, "Sector: %s\n\r", sector_types[rp->sector_type]);
         send_to_char("Roomflags: ",ch);
-        sprintbit((long) rp->room_flags, room_bits, buf);
+        snprintbit((long) rp->room_flags, room_bits, buf, sizeof(buf));
         send_to_char(buf, ch);
     }
     send_to_char("\n\r", ch);
@@ -2570,7 +2570,7 @@ void do_attribute(COMMAND_ARGS) {
 
     if (ch->affected_by) {
         send_to_char("\n\rAffects Summary:\n\r----------------\n\r", ch);
-        sprintbit(ch->affected_by & ~(AFF_SNEAK | AFF_HIDE),affected_bits,buf);
+        snprintbit(ch->affected_by & ~(AFF_SNEAK | AFF_HIDE),affected_bits,buf,sizeof(buf));
         strncat(buf,"\n\r",sizeof(buf));
         send_to_char(buf, ch);
     }
@@ -2580,17 +2580,17 @@ void do_attribute(COMMAND_ARGS) {
 
     /* immunities */
     send_to_char("\n\rYou are immune to:  ",ch);
-    sprintbit(ch->immune, immunity_names, buf);
+    snprintbit(ch->immune, immunity_names, buf,sizeof(buf));
     strncat(buf,".\n\r",sizeof(buf));
     send_to_char(buf,ch);
     /* resistances */
     send_to_char("You are resistant to:  ",ch);
-    sprintbit(ch->resist, immunity_names, buf);
+    snprintbit(ch->resist, immunity_names, buf,sizeof(buf));
     strncat(buf,".\n\r",sizeof(buf));
     send_to_char(buf,ch);
     /* Susceptible */
     send_to_char("You are susceptible to:  ",ch);
-    sprintbit(ch->susc, immunity_names, buf);
+    snprintbit(ch->susc, immunity_names, buf,sizeof(buf));
     strncat(buf,".\n\r",sizeof(buf));
     send_to_char(buf,ch);
 }

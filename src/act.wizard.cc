@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:29 $
-*  $Revision: 1.183 $
+*  $Date: 2002/01/18 15:54:45 $
+*  $Revision: 1.184 $
 ************************************************************************* */
 
 #include "config.h"
@@ -933,7 +933,7 @@ void do_stat(COMMAND_ARGS) {
                   rm->name.data(), rm->zone, rm->number, ch->in_room);
 
         sb.append("Sector type: ");
-        sprinttype(rm->sector_type,sector_types,buf);
+        snprinttype(rm->sector_type,sector_types,buf,sizeof(buf));
         sb.append(buf);
 
         if(rm->specials) {
@@ -945,7 +945,7 @@ void do_stat(COMMAND_ARGS) {
             sb.append("\n\rNo Special Proc");
 
         sb.append("\n\rRoom flags: ");
-        sprintbit((unsigned long) rm->room_flags,room_bits,buf);
+        snprintbit((unsigned long) rm->room_flags,room_bits,buf,sizeof(buf));
         sb.printf("  light: %d", rm->light);
         if(!IS_SET(rm->room_flags, INDOORS))
             sb.printf("+%d\n\r", ambient_light);
@@ -955,7 +955,7 @@ void do_stat(COMMAND_ARGS) {
         if (rm->tele_time > 0) {
             sb.printf("Ttime: %d  Ttarg: %d  Ttype: ",
                       rm->tele_time, rm->tele_targ);
-            sprintbit(rm->tele_mask, tel_types, buf);
+            snprintbit(rm->tele_mask, tel_types, buf,sizeof(buf));
             sb.append(buf);
             sb.printf("  Tcnt: %d\n\r", rm->tele_cnt);
         }
@@ -1044,8 +1044,8 @@ void do_stat(COMMAND_ARGS) {
                     sb.append(rm->dir_option[i]->general_description);
                 else
                     sb.append("UNDEFINED\n\r");
-                sprintbit((unsigned long) rm->dir_option[i]->exit_info,
-                          exit_bits,buf2);
+                snprintbit((unsigned long) rm->dir_option[i]->exit_info,
+                          exit_bits,buf2,sizeof(buf2));
                 sb.printf(
                     "Exit flag: %s \n\rKey no: %ld\n\rTo room (R-Number): %ld\n\r",
                     buf2, rm->dir_option[i]->key,
@@ -1054,7 +1054,7 @@ void do_stat(COMMAND_ARGS) {
         }
     } else if ((k = get_char_vis_world(ch, arg1, &count)) != 0) {
         /* mobile in world */
-        sprinttype(k->sex, sex_types, buf);
+        snprinttype(k->sex, sex_types, buf,sizeof(buf));
         sb.append(buf);
 
         sb.printf(" %s - Name: '%s' [R-Number%d], In room [%ld]",
@@ -1100,7 +1100,7 @@ void do_stat(COMMAND_ARGS) {
         sb.append("\n\r");
 
         sb.append("Class: ");
-        sprintbit(k->clss,pc_class_types, buf);
+        snprintbit(k->clss,pc_class_types, buf,sizeof(buf));
         sb.append(buf);
 
         sb.printf("\n\rLevel [M:%2d C:%2d W:%2d T:%2d P:%2d D:%2d S:%2d R:%2d H:%2d B:%2d]",
@@ -1172,10 +1172,10 @@ void do_stat(COMMAND_ARGS) {
                   str_app[GET_STR(k)].todam );
 
         sb.append("Default position: ");
-        sprinttype((k->default_pos),position_types,buf);
+        snprinttype((k->default_pos),position_types,buf,sizeof(buf));
         sb.append(buf);
         sb.append("  Position: ");
-        sprinttype(GET_POS(k),position_types,buf);
+        snprinttype(GET_POS(k),position_types,buf,sizeof(buf));
         sb.append(buf);
         sb.append("  Fighting: ");
         if(!k->fighting)
@@ -1188,7 +1188,7 @@ void do_stat(COMMAND_ARGS) {
 
         if (k->desc) {
             sb.append("Connected: ");
-            sprinttype(k->desc->connected,connected_types,buf2);
+            snprinttype(k->desc->connected,connected_types,buf2,sizeof(buf2));
             sb.append(buf2);
 
             sb.append("  From: ");
@@ -1201,14 +1201,14 @@ void do_stat(COMMAND_ARGS) {
         }
 
         sb.append("NPC flags: ");
-        sprintbit(k->mob_act,action_bits,buf2);
+        snprintbit(k->mob_act,action_bits,buf2,sizeof(buf2));
         sb.append(buf2);
 
         sb.append("\n\rPC flags: ");
         if(GET_TRUST(ch) < TRUST_LORD)
-            sprintbit(k->flags & ~PLR_LOGALL, player_bits, buf2);
+            snprintbit(k->flags & ~PLR_LOGALL, player_bits, buf2,sizeof(buf2));
         else
-            sprintbit(k->flags,player_bits,buf2);
+            snprintbit(k->flags,player_bits,buf2,sizeof(buf2));
         sb.append(buf2);
 
         sb.printf("\n\rTimer [%d]\n\r", k->timer);
@@ -1287,17 +1287,17 @@ void do_stat(COMMAND_ARGS) {
 
         /* immunities */
         sb.append("\n\r\n\rImmune to: ");
-        sprintbit(k->immune, immunity_names, buf);
+        snprintbit(k->immune, immunity_names, buf,sizeof(buf));
         sb.append(buf);
 
         /* resistances */
         sb.append("\n\rResistant to: ");
-        sprintbit(k->resist, immunity_names, buf);
+        snprintbit(k->resist, immunity_names, buf,sizeof(buf));
         sb.append(buf);
 
         /* Susceptible */
         sb.append("\n\rSusceptible to: ");
-        sprintbit(k->susc, immunity_names, buf);
+        snprintbit(k->susc, immunity_names, buf,sizeof(buf));
         sb.append(buf);
 
         /*  race, action pointer */
@@ -1306,7 +1306,7 @@ void do_stat(COMMAND_ARGS) {
 
         /* Showing the bitvector */
         sb.append("\n\rAffected by: ");
-        sprintbit(k->affected_by,affected_bits,buf);
+        snprintbit(k->affected_by,affected_bits,buf,sizeof(buf));
         sb.append(buf);
         sb.append("\n\r");
 
@@ -1349,7 +1349,7 @@ void do_stat(COMMAND_ARGS) {
                     case APPLY_RESIST:
                     case APPLY_SUSC:
                     case APPLY_IMMUNE:
-                        sprintbit(aff->modifier(i), immunity_names, buf2);
+                        snprintbit(aff->modifier(i), immunity_names, buf2,sizeof(buf2));
                         sb.printf("     %s to %s\n\r",
                                   apply_types[(int) aff->location(i)], buf2);
                         break;
@@ -1361,7 +1361,7 @@ void do_stat(COMMAND_ARGS) {
                     }
                     if(aff->bitvector(i)) {
                         sb.append("     Bits Set: ");
-                        sprintbit(aff->bitvector(i),affected_bits,buf);
+                        snprintbit(aff->bitvector(i),affected_bits,buf,sizeof(buf));
                         sb.append(buf);
                         sb.append("\n\r");
                     }
@@ -1373,7 +1373,7 @@ void do_stat(COMMAND_ARGS) {
         sb.printf(
             "Object name: [%s], R-number: [%ld], V-number: [%d] Item type: ",
             OBJ_NAME(j), j->item_number, virt);
-        sprinttype(GET_ITEM_TYPE(j),item_types,buf2);
+        snprinttype(GET_ITEM_TYPE(j),item_types,buf2,sizeof(buf2));
         sb.append(buf2);
         sb.append("\n\r");
 
@@ -1402,18 +1402,18 @@ void do_stat(COMMAND_ARGS) {
         }
 
         sb.append("Can be worn on: ");
-        sprintbit(j->wear_flags,wear_bits,buf);
+        snprintbit(j->wear_flags,wear_bits,buf,sizeof(buf));
         sb.append(buf);
         sb.append("\n\r");
 
         sb.append("Extra flags: ");
-        sprintbit(j->extra_flags,extra_bits,buf);
+        snprintbit(j->extra_flags,extra_bits,buf,sizeof(buf));
         sb.append(buf);
 
         sb.printf("\n\rLevel: %d  ", j->level);
 
         sb.append("Restrs: ");
-        sprintbit(j->rest_flags, rest_bits, buf);
+        snprintbit(j->rest_flags, rest_bits, buf,sizeof(buf));
         sb.append(buf);
         sb.append("\n\r");
 
@@ -1511,7 +1511,7 @@ void do_stat(COMMAND_ARGS) {
                       j->value[3]?"Yes":"No");
             break;
         case ITEM_DRINKCON :
-            sprinttype(j->value[2],drinknames,buf2);
+            snprinttype(j->value[2],drinknames,buf2,sizeof(buf2));
             sb.printf(
                 "Max-contains: %ld\n\rContains: %ld\n\rPoisoned: %ld\n\rLiquid: %s",
                 j->value[0],
@@ -1531,7 +1531,7 @@ void do_stat(COMMAND_ARGS) {
                       j->value[3]);
             break;
         case ITEM_INSTRUMENT:
-            sprinttype(j->value[0], instrument_types, buf2);
+            snprinttype(j->value[0], instrument_types, buf2,sizeof(buf2));
             sb.printf("Type: %s\n\rStatus: %d/%d",
                       buf2, j->value[1], j->value[2]);
             break;
@@ -1572,10 +1572,10 @@ void do_stat(COMMAND_ARGS) {
                     found = TRUE;
                 }
 
-                sprinttype(at->location,apply_types,buf2);
+                snprinttype(at->location,apply_types,buf2,sizeof(buf2));
                 switch(at->location) {
                 case APPLY_SPELL: {
-                        sprintbit(at->modifier, affected_bits, buf3);
+                        snprintbit(at->modifier, affected_bits, buf3,sizeof(buf3));
                         sb.printf("    Affects: %s By %s\n\r", buf2, buf3);
                     }
                     break;
@@ -1590,7 +1590,7 @@ void do_stat(COMMAND_ARGS) {
                 case APPLY_RESIST:
                 case APPLY_IMMUNE:
                 case APPLY_SUSC: {
-                        sprintbit(at->modifier, immunity_names, buf3);
+                        snprintbit(at->modifier, immunity_names, buf3,sizeof(buf3));
                         sb.printf("    Affects: %s By %s\n\r", buf2, buf3);
                     }
                     break;
@@ -3180,7 +3180,7 @@ static void print_room(int rnum, room_data *rp, string_block *sb) {
         rp->sector_type = 0;
     }
 
-    sprintbit(rp->room_flags, room_bits, buf2);
+    snprintbit(rp->room_flags, room_bits, buf2,sizeof(buf2));
 
     sb->printf("%5ld %4d %-12s %s [%s]\n\r", rp->number, rnum,
                sector_types[rp->sector_type], rp->name.data(), buf2);

@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:29 $
-*  $Revision: 1.81 $
+*  $Date: 2002/01/18 15:54:45 $
+*  $Revision: 1.82 $
 ************************************************************************* */
 
 #include "config.h"
@@ -133,7 +133,7 @@ void do_junk(COMMAND_ARGS) {
 
     only_argument(argument, targ);
     if (*targ) {
-        if (getall(targ,newarg)) {
+        if (getnall(targ,newarg,sizeof(newarg))) {
             num = -1;
             strncpy(targ,newarg,sizeof(targ));
         } else if ((p = getabunch(targ,newarg)) != 0) {
@@ -413,7 +413,7 @@ void do_flags(COMMAND_ARGS) {
     char buf [512];
 
     send_to_char("Player selected flags currently affecting your character:\n\r", ch);
-    sprintbit(ch->flags, player_bits, buf);
+    snprintbit(ch->flags, player_bits, buf,sizeof(buf));
     send_to_char(buf, ch);
     send_to_char("\n\r", ch);
 }

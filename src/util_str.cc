@@ -2,8 +2,8 @@
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2002/01/18 15:21:30 $						  *
-*  $Revision: 1.36 $							  *
+*  $Date: 2002/01/18 15:54:52 $						  *
+*  $Revision: 1.37 $							  *
 */
 
 #include "config.h"
@@ -40,7 +40,7 @@ char *__strdup(const char* source, char* file, int line) {
 #endif
 
     if(ptr)
-        strcpy(ptr, source);
+        strncpy(ptr, source, strlen(source) + 1);
 
     return ptr;
 }
@@ -133,7 +133,7 @@ char *str_str(char *cs, char *ct) {
 }
 
 
-void sprintbit(unsigned long vektor, const char *names[], char *result) {
+void snprintbit(unsigned long vektor, const char *names[], char *result, int bufsize) {
     long nr;
 
     *result = '\0';
@@ -141,12 +141,12 @@ void sprintbit(unsigned long vektor, const char *names[], char *result) {
     for(nr=0; vektor; vektor>>=1) {
         if (IS_SET(1, vektor)) {
             if(*result)
-                strcat(result, " ");
+                strncat(result, " ",bufsize);
 
             if (*names[nr] != '\n') {
-                strcat(result,names[nr]);
+                strncat(result,names[nr],bufsize);
             } else {
-                strcat(result,"UNDEFINED");
+                strncat(result,"UNDEFINED",bufsize);
             }
         }
 
@@ -155,35 +155,35 @@ void sprintbit(unsigned long vektor, const char *names[], char *result) {
     }
 
     if (!*result)
-        strcat(result, "NONE"); /* used to be "NOBITS" */
+        strncat(result, "NONE",bufsize); /* used to be "NOBITS" */
 }
 
 
 
-void sprinttype(int type, const char *names[], char *result) {
+void snprinttype(int type, const char *names[], char *result, int bufsize) {
     int nr;
 
     for(nr=0;(*names[nr]!='\n');nr++)
         ;
     if(type < nr)
-        strcpy(result,names[type]);
+        strncpy(result,names[type],bufsize);
     else
-        strcpy(result,"UNDEFINED");
+        strncpy(result,"UNDEFINED",bufsize);
 }
 
 /*
    these two procedures give the player the ability to buy 2*bread
    or put all.bread in bag, or put 2*bread in bag...
 */
-bool getall(const char *name, char *newname) {
+bool getnall(const char *name, char *newname, int bufsize) {
     if(strncmp(name, "all.", 4))
         return FALSE;
     if(name[4] == 0)
         return FALSE;
 
-    strcpy(newname, name + 4);
+    strncpy(newname, name + 4, bufsize);
 
-    return(TRUE);
+    return TRUE;
 }
 
 
@@ -210,7 +210,7 @@ static char lu_buffer[1024];
 char *lower(const char *s) {
     char* p;
 
-    for(p = lu_buffer ; *s ; p++, s++)
+    for(p = lu_buffer ; *s && p!=lu_buffer+sizeof(lu_buffer); p++, s++)
         *p = tolower(*s);
     *p = 0;
 
@@ -224,22 +224,23 @@ char *capitalize(const char *s) {
     return lu_buffer;
 }
 
-void center(char* buf, char* str, int width) {
+void centern(char* buf, char* str, int width, int bufsize) {
     int len;
 
     len = strlen(str);
     if((len = (width - len) / 2) < 0)
         len = 0;
 
-    strcpy(buf, space(len));
-    strcpy(buf + len, str);
+    strncpy(buf, space(len),bufsize);
+    strncat(buf, str,bufsize);
 }
 
 const char* space(int len) {
     int i;
     static char buf[80];
+    
 
-    for(i = 0 ; i < len ; ++i)
+    for(i = 0 ; i < len && i < (int) sizeof(buf); ++i)
         buf[i] = ' ';
     buf[i] = 0;
 
@@ -257,7 +258,7 @@ int file_to_string(const char *name, char *buf, int max) {
 
     if (!(fl = fopen(name, "r"))) {
         perror(name);
-        return(-1);
+        return -1;
     }
 
     while(fgets(tmp, 99, fl)) {
@@ -266,7 +267,7 @@ int file_to_string(const char *name, char *buf, int max) {
         if((len + 2 + offset) > max) {
             print_log("file_to_string: \"%s\" to big", name);
             fclose(fl);
-            return(-1);
+            return -1;
         }
 
         strcpy(buf + offset, tmp);
@@ -439,26 +440,24 @@ void only_argument(const char *argument, char *dest) {
 }
 
 
-int
-is_number (char *str) {
+int is_number (char *str) {
     if (*str == '\0')
-        return (0);
+        return 0;
     else if (newstrlen (str) > 8)
-        return (0);
+        return 0;
     else if ((atoi (str) == 0) && (str[0] != '0'))
-        return (0);
+        return 0;
     else
-        return (1);
+        return 1;
 }
 
 
-int
-newstrlen (const char *p) {
+int newstrlen (const char *p) {
     int i;
 
     for (i = 0; i < 10 && *p; i++, p++)
         ;
-    return (i);
+    return i;
 }
 
 
@@ -632,7 +631,7 @@ const char *skip_spaces(const char *string) {
     for(;*string && (*string)==' ';string++)
         ;
 
-    return(string);
+    return string;
 }
 
 void lcase(char* string) {

@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.18 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:52 $
+*  $Revision: 1.19 $
 */
 
 #define str_dup(str)	__strdup(str, __FILE__, __LINE__)
@@ -15,9 +15,9 @@ int scan_number(const char* text, int* rval);
 int str_cmp(const char*, const char*);
 int strn_cmp(const char*, const char*, int);
 char *str_str(char *cs, char *ct);
-void sprintbit(unsigned long vector, const char* names[], char* result);
-void sprinttype(int type, const char* names[], char* result);
-bool getall(const char* name, char* newname);
+void snprintbit(unsigned long vector, const char* names[], char* result, int bufsize);
+void snprinttype(int type, const char* names[], char* result, int bufsize);
+bool getnall(const char* name, char* newname, int bufsize);
 int getabunch(const char* name, char* newname);
 char* lower(const char* s);
 char* capitalize(const char* s);
