@@ -24,6 +24,22 @@ human, elf, dwarf, hobbit, gnome, lycanthrope, half-elf, and half-orc.
 See also:  HUMAN, ELF, DWARF, HOBBIT, GNOME, LYCANTHROPE, HALF-ELF
            HALF-ORC, RACES, CREATION, CLASS, SEX
 #
+"RACES"
+
+Dead of Night currently has 9 separate races.
+  Elf
+  Dwarf  
+  Gnome
+  Half-elf
+  Half-orc
+  Hobbit
+  Human
+  Lycanthrope
+  Vampire ** In testing, may be removed at any time without warning **
+
+SEE ALSO:  ELF, DWARF, GNOME, HALF-ELF, HALF-ORC, HOBBIT, HUMAN,
+           LYCANTHROPE, VAMPIRE, RACE
+#
 "SEX"
 Syntax: sex <chosen sex>
 
@@ -724,7 +740,7 @@ higher level you reach the harder you kick.
 Type:   warrior/paladin/shifter
 Level:  2/2/30
 Syntax: bash <victim>
-Mana:   10
+Move:   10
 
   The success of a bash depends upon how well you are learned. To bash
 someone is to attempt to 'knock' that person over. If you succeed you
