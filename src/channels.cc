@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.33 $
+*  $Date: 2001/12/26 09:55:02 $
+*  $Revision: 1.33.2.1 $
 */
 
 #include "config.h"
@@ -168,18 +168,18 @@ void Channel::Use(char_data *ch, const char *argument, int cmd)
     {
 	if(IS_SET(ch->flags, PLR_NOSHOUT))
 	{
-	    send_to_char("You've been noshouted, remember?\n\r", ch);
+	    ch->send_to_char("You've been noshouted, remember?\n\r");
 	}
 	else if(!IS_IMMORTAL(ch) && 
 		(!(rp = real_roomp(ch->in_room)) ||
 		 IS_SET(rp->room_flags, SILENCE) ||
 		 IS_AFFECTED(ch, AFF_SILENCE)))
 	{
-	    send_to_char("You can't make a sound.\n\r", ch);
+	    ch->send_to_char("You can't make a sound.\n\r");
 	}
 	else if(!IS_GOD(ch) && (GET_MANA(ch) < mMana))
 	{
-	    send_to_char("You just aren't up to it now!\n\r", ch);
+	    ch->send_to_char("You just aren't up to it now!\n\r");
 	}
 	else
 	{
@@ -304,7 +304,7 @@ void Channel::ActionAll(char_data* ch, const char* mesg)
     mesg = one_argument(mesg, buf);
     if((action = find_action(buf)) == NULL)
     {
-	send_to_char("No such action.\n\r", ch);
+	ch->send_to_char("No such action.\n\r");
 	return;
     }
 
@@ -506,7 +506,7 @@ public:
     virtual void	Use(char_data* sender, const char* args, int key)
     {
 	if(!IS_SET(sender->flags, PLR_BUILDER))
-	    send_to_char("But you aren't a builder!\n\r", sender);
+	    sender->send_to_char("But you aren't a builder!\n\r");
 	else
 	    Channel::Use(sender, args, key);
     }
@@ -783,14 +783,14 @@ void ChannelList::DoChannel(char_data* ch, const char* argument, int cmd)
 
     if (ch->master && IS_AFFECTED(ch, AFF_CHARM))
     {
-	send_to_char("You are charmed!\n\r", ch);
+	ch->send_to_char("You are charmed!\n\r");
 	return;
     }
 
     if(!(channel = FindChannel(cmd)))
     {
 	print_log("illegal cmd (%d) calling comm function", cmd);
-	send_to_char("Channels are experiencing technical difficulty.\n\r", ch);
+	ch->send_to_char("Channels are experiencing technical difficulty.\n\r");
 	return;
     }
 
@@ -868,12 +868,12 @@ void do_deafen(COMMAND_ARGS)
     if(ch->channels & COM_DEAF_MASK)
     {
 	ch->channels &= ~COM_DEAF_MASK;
-	send_to_char("You will hear mortal channels now\n\r", ch);
+	ch->send_to_char("You will hear mortal channels now\n\r");
     }
     else
     {
 	ch->channels |= COM_DEAF_MASK;
-	send_to_char("You will not hear mortal channels now\n\r", ch);
+	ch->send_to_char("You will not hear mortal channels now\n\r");
     }
 }
 

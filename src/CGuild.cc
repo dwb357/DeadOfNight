@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/09/14 04:30:50 $
-*  $Revision: 1.31 $
+*  $Date: 2001/12/09 14:23:23 $
+*  $Revision: 1.32 $
 ************************************************************************* */
 
 #include "config.h"
@@ -225,7 +225,7 @@ int CGuild::DoCommand(char_data* ch, const char* argument, int cmd)
     else if(is_abbrev(buf, "resign"))	DoResign(ch, argument);
     else if(is_abbrev(buf, "level"))	DoLevel(ch, argument);
     else
-	send_to_char("Invalid subcommand\n\r", ch);
+	ch->send_to_char("Invalid subcommand\n\r");
     
     return 0;
 }
@@ -235,15 +235,15 @@ void CGuild::DoEnlist(char_data* ch, const char* argument)
     char_data*	vict = get_char_room(argument, ch->in_room);
 
     if(Level(ch) < enlist)
-	send_to_char("You can't do that\n\r", ch);
+	ch->send_to_char("You can't do that\n\r");
     else if(!vict)
-	send_to_char("You can't find them\n\r", ch);
+	ch->send_to_char("You can't find them\n\r");
     else if(vict->guild)
-	send_to_char("They're already in one\n\r", ch);
+	ch->send_to_char("They're already in one\n\r");
     else if(GET_MAX_LEVEL(vict) < entry)
-	send_to_char("They're aren't experienced enough\n\r", ch);
+	ch->send_to_char("They're aren't experienced enough\n\r");
     else if(IS_NPC(vict))
-	send_to_char("You don't want a monster in your guild.\n\r", ch);
+	ch->send_to_char("You don't want a monster in your guild.\n\r");
     else
     {
 	print_log("%s enlists %s in %s",
@@ -264,13 +264,13 @@ void CGuild::DoEject(char_data* ch, const char* argument)
     char_data*	vict = get_char_room(argument, ch->in_room);
     
     if(Level(ch) < eject)
-	send_to_char("You can't do that\n\r", ch);
+	ch->send_to_char("You can't do that\n\r");
     else if(!vict)
-	send_to_char("You can't find them\n\r", ch);
+	ch->send_to_char("You can't find them\n\r");
     else if(!IsMember(vict))
-	send_to_char("They're not in it\n\r", ch);
+	ch->send_to_char("They're not in it\n\r");
     else if(Level(ch) <= Level(vict))
-	send_to_char("They're more important than you are.\n\r", ch);
+	ch->send_to_char("They're more important than you are.\n\r");
     else
     {
 	print_log("%s ejects %s from %s",
@@ -299,21 +299,21 @@ void CGuild::DoLevel(char_data* ch, const char* argument)
     if(!buf[0])
 	print_ch(ch, "Your guild level is %d\n\r", ch->guild_level);
     else if(Level(ch) < level)
-	send_to_char("You can't do that\n\r", ch);
+	ch->send_to_char("You can't do that\n\r");
     else if(level > maxlevel)
-	send_to_char("Illegal Level\n\r", ch);
+	ch->send_to_char("Illegal Level\n\r");
     else if(!(vict = get_char_room(buf, ch->in_room)))
-	send_to_char("You can't find them\n\r", ch);
+	ch->send_to_char("You can't find them\n\r");
     else if(!IsMember(vict))
-	send_to_char("They're not in it\n\r", ch);
+	ch->send_to_char("They're not in it\n\r");
     else if(!*argument)
 	print_ch(ch, "%s is level %d\n\r", GET_IDENT(vict), vict->guild_level);
     else if((lev = atoi(argument)) < 1 || lev > maxlevel)
-	send_to_char("Illegal level\n\r", ch);
+	ch->send_to_char("Illegal level\n\r");
     else if(Level(vict) >= Level(ch))
-	send_to_char("They're more important than you are!\n\r", ch);
+	ch->send_to_char("They're more important than you are!\n\r");
     else if(lev >= Level(ch))
-	send_to_char("Stick to your limits buddy!\n\r", ch);
+	ch->send_to_char("Stick to your limits buddy!\n\r");
     else
     {
 	print_log("%s levels %s to %d",
@@ -345,7 +345,7 @@ void do_clan(COMMAND_ARGS)
 
     if(!guild)
     {
-	send_to_char("You'll have to join one first.\n\r", ch);
+	ch->send_to_char("You'll have to join one first.\n\r");
 	return;
     }
 

@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/10 17:34:32 $
-*  $Revision: 1.19 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.20 $
  */
 
 #include <cstdio>
@@ -74,7 +74,7 @@ void do_page(COMMAND_ARGS)
 
     if(!IS_PC(ch))
     {
-      send_to_char("What would a mob care about messages...\n\r", ch);
+      ch->send_to_char("What would a mob care about messages...\n\r");
       return;
     }
     
@@ -102,19 +102,17 @@ void do_page(COMMAND_ARGS)
 
 void help_page(char_data* to)
 {
-    send_to_char("page help - get this message\n\r", to);
-    send_to_char("page any <message> - send a message to any god\n\r", to);
-    send_to_char("page <god> <message> - send a message to a specific god\n\r",
-		 to);
-    send_to_char("page cancel <to> - cancel a message you sent\n\r", to);
+    to->send_to_char("page help - get this message\n\r");
+    to->send_to_char("page any <message> - send a message to any god\n\r");
+    to->send_to_char("page <god> <message> - send a message to a specific god\n\r");
+    to->send_to_char("page cancel <to> - cancel a message you sent\n\r");
     if(IS_GOD(to))
-	send_to_char("page answer <from> - cancel a message to you\n\r", to);
-    send_to_char("  omitting <to> or <from> will cancel the oldest page\n\r",
-		 to);
+	to->send_to_char("page answer <from> - cancel a message to you\n\r");
+    to->send_to_char("  omitting <to> or <from> will cancel the oldest page\n\r");
     if(IS_GOD(to))
-	send_to_char("page list - show messages waiting for you\n\r", to);
+	to->send_to_char("page list - show messages waiting for you\n\r");
     if(GET_TRUST(to) >= TRUST_IMP)
-	send_to_char("page all - show all messages in the system\n\r", to);
+	to->send_to_char("page all - show all messages in the system\n\r");
 }
 
 void cancel_page(char_data* from, const char* to)
@@ -127,7 +125,7 @@ void cancel_page(char_data* from, const char* to)
     
     if(!(page = find_page(real_character(from)->name, tok)))
     {
-	send_to_char("No appropriate pages.\n\r", from);
+	from->send_to_char("No appropriate pages.\n\r");
     }
     else
     {
@@ -162,7 +160,7 @@ void list_pages(char_data* to, int byCommand)
 
     if(!IS_GOD(to))
     {
-	send_to_char("No messages for mortals...\n\r", to);
+	to->send_to_char("No messages for mortals...\n\r");
 	return;
     }
 
@@ -170,7 +168,7 @@ void list_pages(char_data* to, int byCommand)
 	found += show_a_page(to, *it, name, found);
     
     if(!found && byCommand)
-	send_to_char("Nobody loves you!\n\r", to);
+	to->send_to_char("Nobody loves you!\n\r");
 }
 
 void answer_page(char_data* to, const char* from)
@@ -183,7 +181,7 @@ void answer_page(char_data* to, const char* from)
     
     if(!(page = find_page(tok, real_character(to)->name)))
     {
-	send_to_char("No appropriate pages.\n\r", to);
+	to->send_to_char("No appropriate pages.\n\r");
     }
     else
     {
@@ -211,7 +209,7 @@ void add_page(char_data* from, const char* to, const char* message)
 
     if(find_page(sender, tok))
     {
-	send_to_char("You already have a page waiting for that person.\n\r", from);
+	from->send_to_char("You already have a page waiting for that person.\n\r");
 	return;
     }
 
@@ -236,7 +234,7 @@ void add_page(char_data* from, const char* to, const char* message)
 	{
 	    if(!IS_GOD(play))
 	    {
-		send_to_char("No pages for mortals...\n\r", from);
+		from->send_to_char("No pages for mortals...\n\r");
 		return;
 	    }
 	    else
@@ -251,7 +249,7 @@ void add_page(char_data* from, const char* to, const char* message)
 	    delete tmp_ch;
 	    if(!found)
 	    {
-		send_to_char("No pages for mortals\n\r", from);
+		from->send_to_char("No pages for mortals\n\r");
 		return;
 	    }
 	}
@@ -259,7 +257,7 @@ void add_page(char_data* from, const char* to, const char* message)
 	{
 	    /* didn't find an active player, make sure they exist
 	       at all... */
-	    send_to_char("No such player\n\r", from);
+	    from->send_to_char("No such player\n\r");
 	    return;
 	}
     }
@@ -267,8 +265,7 @@ void add_page(char_data* from, const char* to, const char* message)
     page = create_page(sender, tok, message);
     insert_page(page);
 
-    send_to_char(
- "Your message will be answered in the order it was received\n\r", from);
+    from->send_to_char("Your message will be answered in the order it was received\n\r");
 }
 
 void all_pages(char_data* ch)
@@ -280,14 +277,14 @@ void all_pages(char_data* ch)
     if(GET_TRUST(ch) < TRUST_IMP)
     {
 
-	send_to_char("Only imps are allowed to be nosy\n\r", ch);
+	ch->send_to_char("Only imps are allowed to be nosy\n\r");
 	return;
     }
 
     for(found = 0, it = gPageList.begin() ; it != gPageList.end() ; ++it)
 	found += show_a_page(ch, *it, name, found);
 
-    send_to_char("OK\n\r", ch);
+    ch->send_to_char("OK\n\r");
 }
 
 void insert_page(page_t* page)

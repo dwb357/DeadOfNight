@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:02 $
-*  $Revision: 1.159.2.3 $
+*  $Date: 2001/12/27 11:02:02 $
+*  $Revision: 1.159.2.3.2.1 $
  ***************************************************************************/
 
 #include "config.h"
@@ -109,22 +109,22 @@ void show_form(char_data *looker, char_data *lookee)
     print_ch(looker, "[%2d] %s", WEAR_ONHAND, where[WEAR_ONHAND]);
     switch(lookee->attack_type) {
     case TYPE_PIERCE:
-	send_to_char("two huge formed lances\n\r", looker);
+	looker->send_to_char("two huge formed lances\n\r");
 	break;
     case TYPE_WHIP:
-	send_to_char("a pair of nasty barbed whips\n\r", looker);
+	looker->send_to_char("a pair of nasty barbed whips\n\r");
 	break;
     case TYPE_CLEAVE:
-	send_to_char("two wicked looking battle axes\n\r", looker);
+	looker->send_to_char("two wicked looking battle axes\n\r");
 	break;
     case TYPE_SLASH:
-	send_to_char("two slender formed blades\n\r", looker);
+	looker->send_to_char("two slender formed blades\n\r");
 	break;
     case TYPE_CLAW:
-	send_to_char("enormous razorsharp formed claws\n\r", looker);
+	looker->send_to_char("enormous razorsharp formed claws\n\r");
 	break;
     default:
-	send_to_char("large formed hammers\n\r", looker);
+	looker->send_to_char("large formed hammers\n\r");
 	break;
     }
 }
@@ -171,11 +171,11 @@ void show_equiped(char_data *looker, char_data *lookee)
       if (CAN_SEE_OBJ(looker, item)) {
         show_obj_to_char(item, looker,1);
       } else
- 	send_to_char("Something\n\r",looker);
+ 	looker->send_to_char("Something\n\r");
     }
   }
   if (!found)
-    send_to_char("Nothing\n\r", looker);
+    looker->send_to_char("Nothing\n\r");
 }
 
 obj_data *get_object_in_equip_vis(char_data *ch,
@@ -471,7 +471,7 @@ void list_obj_in_heap(OBJLIST& list, char_data *ch)
 	}
     }
     else 
-	send_to_char("Nothing\n\r", ch);
+	ch->send_to_char("Nothing\n\r");
 }
 void show_char_to_char(char_data *i,
 		       char_data *ch,
@@ -488,9 +488,9 @@ void show_char_to_char(char_data *i,
 	    if(IS_AFFECTED(ch, AFF_SENSE_LIFE) && !GET_INVIS_LEV(i))
 	    {
 		if(num > 1)
-		    send_to_char("You sense hidden life forms.\n\r", ch);
+		    ch->send_to_char("You sense hidden life forms.\n\r");
 		else
-		    send_to_char("You sense a hidden life form.\n\r", ch);
+		    ch->send_to_char("You sense a hidden life form.\n\r");
 	    }
 	    return;
 	}
@@ -603,7 +603,7 @@ void show_char_to_char(char_data *i,
 	if(IS_WRITING(i))
 	    strcat(buffer, " (WRITING)");
 	strcat(buffer, "\n\r");
-	send_to_char(buffer, ch);
+	ch->send_to_char(buffer);
 	
 	if (IS_SET(i->mob_act, ACT_IT))
 	    act("$n is IT!", FALSE, i, 0, ch, TO_VICT);
@@ -625,12 +625,12 @@ void show_char_to_char(char_data *i,
     {
 	if(!CAN_SEE(ch, i))
 	{
-	    send_to_char("You do not see that here.\n\r", ch);
+	    ch->send_to_char("You do not see that here.\n\r");
 	    return;
 	}
 
 	if (i->description)
-	    send_to_char(i->description, ch);
+	    ch->send_to_char(i->description);
 	else {
 	    act("You see nothing special about $m.", FALSE, i, 0, ch, TO_VICT);
 	}
@@ -674,24 +674,24 @@ void show_char_to_char(char_data *i,
 	else
 	    strcat(buffer, " is about to be welcomed to DIKU!!\n\r");
     
-	send_to_char(buffer, ch);
+	ch->send_to_char(buffer);
     
 	if(i == ch)
-	    send_to_char("You are using:\n\r", ch);
+	    ch->send_to_char("You are using:\n\r");
 	else
 	    act("$n is using:", FALSE, i, 0, ch, TO_VICT);
         show_equiped(ch, i);
 	if (IS_IMMORTAL(ch)) 
 	{
-	    send_to_char("Inventory:\n\r",ch);
+	    ch->send_to_char("Inventory:\n\r");
 	    // Nicer inventory viewing for Imms - Smith
 	    list_obj_in_heap(i->carrying,ch);
 	}
 	else if (can_do(ch, SKILL_STEAL, true) && (ch != i))
 	{
 	    found = FALSE;
-	    send_to_char
-		("\n\rYou attempt to peek at the inventory:\n\r", ch);
+	    ch->send_to_char
+		("\n\rYou attempt to peek at the inventory:\n\r");
 	    OBJ_IN_OBJLIST(obj, i->carrying)
 		if (CAN_SEE_OBJ(ch, obj) && 
 		    (number(0,GET_MAX_LEVEL(i)) < GET_MAX_LEVEL(ch))) {
@@ -701,7 +701,7 @@ void show_char_to_char(char_data *i,
 	    END;
 
 	    if (!found)
-		send_to_char("You can't see anything.\n\r", ch);
+		ch->send_to_char("You can't see anything.\n\r");
 	}
     } else if (mode == 2) {
     
@@ -868,7 +868,7 @@ void do_scan(COMMAND_ARGS)
 	smax = 5;
 	swt = 3;
 	act("$n peers intently all around.", FALSE, ch, 0, 0, TO_ROOM);
-	send_to_char("You peer intently all around, and see :\n\r", ch);
+	ch->send_to_char("You peer intently all around, and see :\n\r");
     } else {
 	smin = sd;
 	smax = sd;
@@ -906,7 +906,7 @@ void do_scan(COMMAND_ARGS)
 	    }
 	}
     }
-    if (nfnd==0) send_to_char("Absolutely no-one anywhere\n\r",ch);
+    if (nfnd==0) ch->send_to_char("Absolutely no-one anywhere\n\r");
     WAIT_STATE(ch,swt);
 }
 
@@ -928,12 +928,12 @@ void do_farlook(COMMAND_ARGS)
 
    only_argument(argument,arg1);
    if (!(*arg1)) {
-	send_to_char("Who is it you wish to look for?\n\r", ch); 
+	ch->send_to_char("Who is it you wish to look for?\n\r"); 
 	return;
    }
    targ = get_char_linear(ch,arg1,&rng,&dr);
    if (!targ) 
-       send_to_char("You peer around, but can't find anyone of that description.\n\r",ch);
+       ch->send_to_char("You peer around, but can't find anyone of that description.\n\r");
    else if(rng == 0) 
        print_ch(ch, "%s is here in the room with you.\n\r",
                 GET_NAME(targ));
@@ -961,15 +961,15 @@ void do_look(COMMAND_ARGS)
     rp = real_roomp(ch->in_room);
   
     if (GET_POS(ch) < POSITION_SLEEPING)
-	send_to_char("You can't see anything but stars!\n\r", ch);
+	ch->send_to_char("You can't see anything but stars!\n\r");
     else if (GET_POS(ch) == POSITION_SLEEPING)
-	send_to_char("You can't see anything, you're sleeping!\n\r", ch);
+	ch->send_to_char("You can't see anything, you're sleeping!\n\r");
     else if ( IS_AFFECTED(ch, AFF_BLIND) )
-	send_to_char("You can't see a damn thing, you're blinded!\n\r", ch);
+	ch->send_to_char("You can't see a damn thing, you're blinded!\n\r");
     else if (IS_DARK(ch->in_room) && !IS_IMMORTAL(ch) && 
 	     !IS_AFFECTED(ch, AFF_GREAT_SIGHT)
 	     && !IS_AFFECTED(ch, AFF_TRUE_SIGHT)) {
-	send_to_char("It is very dark in here...\n\r", ch);
+	ch->send_to_char("It is very dark in here...\n\r");
 	if (IS_AFFECTED(ch, AFF_INFRAVISION)) {
 	    list_char_in_room(rp->people, ch);
 	}
@@ -1015,11 +1015,11 @@ void do_look(COMMAND_ARGS)
 		print_ch(ch, "You look %swards.\n\r", dirs[keyword_no]);
 		if (!exitdata || !exitdata->to_room) 
 		{
-		    send_to_char("You see nothing special.",ch);
+		    ch->send_to_char("You see nothing special.");
 		}
 		else if(!(rp = real_roomp(exitdata->to_room)))
 		{
-		    send_to_char("You see swirling chaos.\n\r", ch);
+		    ch->send_to_char("You see swirling chaos.\n\r");
 		    print_slog("Character is in room %ld with FAULTY exits!",
 			       ch->in_room);
 		}
@@ -1030,11 +1030,11 @@ void do_look(COMMAND_ARGS)
 	    {
 		if (exitdata->general_description) 
 		{
-		    send_to_char(exitdata->general_description, ch);
-		    send_to_char("\n\r", ch);
+		    ch->send_to_char(exitdata->general_description);
+		    ch->send_to_char("\n\r");
 		}
 		else
-		    send_to_char("You see nothing special.\n\r", ch);
+		    ch->send_to_char("You see nothing special.\n\r");
 	
 		if (IS_SET(exitdata->exit_info, EX_CLOSED) && 
 		    (exitdata->keyword)) 
@@ -1049,7 +1049,7 @@ void do_look(COMMAND_ARGS)
 			     exitdata->keyword.data());
 	    }
 	    else
-		send_to_char("You see nothing special.\n\r", ch);
+		ch->send_to_char("You see nothing special.\n\r");
 	}
 	break;
       
@@ -1072,29 +1072,29 @@ void do_look(COMMAND_ARGS)
 			}
 		    } else if (GET_ITEM_TYPE(tmp_object) == ITEM_CONTAINER) {
 			if (!IS_SET(tmp_object->value[1],CONT_CLOSED)) {
-			    send_to_char(OBJ_NAME(tmp_object), ch);
+			    ch->send_to_char(OBJ_NAME(tmp_object));
 			    switch (bits) {
 			    case FIND_OBJ_INV :
-				send_to_char(" (carried) : \n\r", ch);
+				ch->send_to_char(" (carried) : \n\r");
 				break;
 			    case FIND_OBJ_ROOM :
-				send_to_char(" (here) : \n\r", ch);
+				ch->send_to_char(" (here) : \n\r");
 				break;
 			    case FIND_OBJ_EQUIP :
-				send_to_char(" (used) : \n\r", ch);
+				ch->send_to_char(" (used) : \n\r");
 				break;
 			    }
 			    list_obj_in_heap(tmp_object->contains, ch);
 			} else
-			    send_to_char("It is closed.\n\r", ch);
+			    ch->send_to_char("It is closed.\n\r");
 		    } else {
-			send_to_char("That is not a container.\n\r", ch);
+			ch->send_to_char("That is not a container.\n\r");
 		    }
 		} else {		/* wrong argument */
-		    send_to_char("You do not see that item here.\n\r", ch);
+		    ch->send_to_char("You do not see that item here.\n\r");
 		}
 	    } else {			/* no argument */
-		send_to_char("Look in what?!\n\r", ch);
+		ch->send_to_char("Look in what?!\n\r");
 	    }
 	}
 	break;
@@ -1191,11 +1191,11 @@ void do_look(COMMAND_ARGS)
 		    show_obj_to_char(found_object, ch, 5); 
 		    /* Find hum, glow etc */
 		} else {
-		    send_to_char("You do not see that here.\n\r", ch);
+		    ch->send_to_char("You do not see that here.\n\r");
 		}
 	    } else {
 		/* no argument */	
-		send_to_char("Look at what?\n\r", ch);
+		ch->send_to_char("Look at what?\n\r");
 	    }
 	}
 	break;
@@ -1209,21 +1209,21 @@ void do_look(COMMAND_ARGS)
       
 	/* wrong arg	*/
 	case -1 : 
-	    send_to_char("Sorry, I didn't understand that!\n\r", ch);
+	    ch->send_to_char("Sorry, I didn't understand that!\n\r");
 	    break;
       
 	    /* look 'room' */
 	case 9 : 
 	{
       
-	    send_to_char(rp->name, ch);
+	    ch->send_to_char(rp->name);
 	    if (IS_IMMORTAL(ch)) {
 		print_ch(ch, " [%d] ", rp->number); /* rm #'s */
 		sprintbit((long) rp->room_flags, room_bits, buf);
-		send_to_char(buf, ch);
+		ch->send_to_char(buf);
 	    }
-	    send_to_char("\n\r", ch);
-	    send_to_char(rp->description, ch);
+	    ch->send_to_char("\n\r");
+	    ch->send_to_char(rp->description);
 
 	    list_obj_in_room(rp->contents, ch);
 	    list_char_in_room(rp->people, ch);
@@ -1240,17 +1240,17 @@ void look_room(char_data* ch, room_data* rp)
     int door, numberofexits = 0;
     room_direction_data	*exitdata;
 
-    send_to_char(rp->name, ch);
+    ch->send_to_char(rp->name);
     if (IS_IMMORTAL(ch)) {
 	print_ch(ch, " [%d]\n\r", rp->number); /* rm #'s */
 	print_ch(ch, "Sector: %s\n\r", sector_types[rp->sector_type]);
-	send_to_char("Roomflags: ",ch);
+	ch->send_to_char("Roomflags: ");
 	sprintbit((long) rp->room_flags, room_bits, buf);
-	send_to_char(buf, ch);
+	ch->send_to_char(buf);
     }
-    send_to_char("\n\r", ch);
+    ch->send_to_char("\n\r");
     if (!IS_SET(ch->flags, PLR_BRIEF))
-	send_to_char(rp->description, ch);
+	ch->send_to_char(rp->description);
 
     if(IS_SET(ch->flags, PLR_AUTOEXIT))
     {
@@ -1272,19 +1272,19 @@ void look_room(char_data* ch, room_data* rp)
 		}
 	    }
 	}
-	send_to_char("\n\r", ch);
+	ch->send_to_char("\n\r");
 	if (numberofexits>0) {
 	    if (CheckColor(ch))
-		send_to_char(ANSI_NORMAL,ch);
+		ch->send_to_char(ANSI_NORMAL);
 	}
 	else {
 	    if (CheckColor(ch)) {
-		send_to_char(ANSI_RED,ch);
-		send_to_char("Exits: none!\n\r",ch);
-		send_to_char(ANSI_NORMAL,ch);
+		ch->send_to_char(ANSI_RED);
+		ch->send_to_char("Exits: none!\n\r");
+		ch->send_to_char(ANSI_NORMAL);
 	    }
 	    else
-		send_to_char("Exits: none!\n\r",ch);
+		ch->send_to_char("Exits: none!\n\r");
 	}
     }
       
@@ -1329,7 +1329,7 @@ void do_examine(COMMAND_ARGS)
   
   if (!*name)
     {
-      send_to_char("Examine what?\n\r", ch);
+      ch->send_to_char("Examine what?\n\r");
       return;
     }
   
@@ -1339,7 +1339,7 @@ void do_examine(COMMAND_ARGS)
   if (tmp_object) {
     if ((GET_ITEM_TYPE(tmp_object)==ITEM_DRINKCON) ||
 	(GET_ITEM_TYPE(tmp_object)==ITEM_CONTAINER)) {
-      send_to_char("When you look inside, you see:\n\r", ch);
+      ch->send_to_char("When you look inside, you see:\n\r");
       snprintf(buf,sizeof(buf),"in %s",argument);
       do_look(ch,buf,15);
     }
@@ -1364,7 +1364,7 @@ void do_exits(COMMAND_ARGS)
 				  IS_IMMORTAL(ch))) ||
        IS_AFFECTED(ch, AFF_BLIND))
     {
-	send_to_char("You can't see a thing right now.\n\r", ch);
+	ch->send_to_char("You can't see a thing right now.\n\r");
 	return;
     }
 
@@ -1430,12 +1430,12 @@ void do_exits(COMMAND_ARGS)
 	}
     }
   
-    send_to_char("Obvious exits:\n\r", ch);
+    ch->send_to_char("Obvious exits:\n\r");
   
     if (*buf)
-	send_to_char(buf, ch);
+	ch->send_to_char(buf);
     else
-	send_to_char("None.\n\r", ch);
+	ch->send_to_char("None.\n\r");
 }
 
 
@@ -1465,11 +1465,11 @@ void do_score(COMMAND_ARGS)
     print_ch(ch, "Your alignment (-1000 : +1000): %d.\n\r", GET_ALIGNMENT(ch));
 #if 0
     if(GET_CHOSEN_ALIGNMENT(ch) > 350)
-	send_to_char("You have chosen to be a minion of goodness.\n\r", ch);
+	ch->send_to_char("You have chosen to be a minion of goodness.\n\r");
     else if (GET_CHOSEN_ALIGNMENT(ch) < -350)
-	send_to_char("You have chosen to be a minion of evil.\n\r", ch);
+	ch->send_to_char("You have chosen to be a minion of evil.\n\r");
     else
-	send_to_char("You have chosen to be a minion of neutrality.\n\r", ch);
+	ch->send_to_char("You have chosen to be a minion of neutrality.\n\r");
 #endif
     print_ch(ch, "You have scored %ld exp, and have %ld gold coins.\n\r",
 	     GET_EXP(ch),GET_GOLD(ch));
@@ -1479,7 +1479,7 @@ void do_score(COMMAND_ARGS)
 		 race_info[GET_RACE(ch)].name);
     }
 
-    send_to_char("Levels:  ", ch);
+    ch->send_to_char("Levels:  ");
     if(GET_LEVEL(ch,MAGE_LEVEL_IND)>0)
 	print_ch(ch, "Ma:%2d ",GET_LEVEL(ch,MAGE_LEVEL_IND));
     if(GET_LEVEL(ch,CLERIC_LEVEL_IND)>0)
@@ -1500,7 +1500,7 @@ void do_score(COMMAND_ARGS)
 	print_ch(ch, "Sh:%2d ",GET_LEVEL(ch,SHIFTER_LEVEL_IND));
     if(GET_LEVEL(ch,BARD_LEVEL_IND)>0)
 	print_ch(ch, "Ba:%2d ",GET_LEVEL(ch,BARD_LEVEL_IND));
-    send_to_char("\n\r",ch);
+    ch->send_to_char("\n\r");
 
     for(i = 0, show = false ; i < MAX_LEVEL_IND ; ++i) {
 	if(GET_HIGH_LEVEL(ch, i) > GET_LEVEL(ch, i))
@@ -1511,7 +1511,7 @@ void do_score(COMMAND_ARGS)
     }
 
     if(show) {
-	send_to_char("Maxes:   ", ch);
+	ch->send_to_char("Maxes:   ");
 	if(GET_LEVEL(ch,MAGE_LEVEL_IND)>0)
 	    print_ch(ch, "Ma:%2d ",GET_HIGH_LEVEL(ch,MAGE_LEVEL_IND));
 	if(GET_LEVEL(ch,CLERIC_LEVEL_IND)>0)
@@ -1532,12 +1532,12 @@ void do_score(COMMAND_ARGS)
 	    print_ch(ch, "Sh:%2d ",GET_HIGH_LEVEL(ch,SHIFTER_LEVEL_IND));
 	if(GET_LEVEL(ch,BARD_LEVEL_IND)>0)
 	    print_ch(ch, "Ba:%2d ",GET_HIGH_LEVEL(ch,BARD_LEVEL_IND));
-	send_to_char("\n\r",ch);
+	ch->send_to_char("\n\r");
     }
 
     if(GET_TRUST(ch) == 0)
     {
-	send_to_char("Experience points till next level:  ", ch);
+	ch->send_to_char("Experience points till next level:  ");
 
 #define SHOW_EXP_TO_LEVEL(name, idx) \
 	if(GET_LEVEL(ch,idx)>0) \
@@ -1557,7 +1557,7 @@ void do_score(COMMAND_ARGS)
 	SHOW_EXP_TO_LEVEL(Ba, BARD_LEVEL_IND);
 #undef SHOW_EXP_TO_LEVEL
 	  
-	send_to_char("\n\r", ch);
+	ch->send_to_char("\n\r");
     }
   
 #if 0
@@ -1570,21 +1570,21 @@ void do_score(COMMAND_ARGS)
   
     switch(GET_POS(ch)) {
     case POSITION_DEAD : 
-	send_to_char("You are DEAD!\n\r", ch); break;
+	ch->send_to_char("You are DEAD!\n\r"); break;
     case POSITION_MORTALLYW :
-	send_to_char("You are mortally wounded!, you should seek help!\n\r", ch); break;
+	ch->send_to_char("You are mortally wounded!, you should seek help!\n\r"); break;
     case POSITION_INCAP : 
-	send_to_char("You are incapacitated, slowly fading away\n\r", ch); break;
+	ch->send_to_char("You are incapacitated, slowly fading away\n\r"); break;
     case POSITION_STUNNED : 
-	send_to_char("You are stunned! You can't move\n\r", ch); break;
+	ch->send_to_char("You are stunned! You can't move\n\r"); break;
     case POSITION_SLEEPING : 
-	send_to_char("You are sleeping.\n\r",ch); break;
+	ch->send_to_char("You are sleeping.\n\r"); break;
     case POSITION_RESTING  : 
-	send_to_char("You are resting.\n\r",ch); break;
+	ch->send_to_char("You are resting.\n\r"); break;
     case POSITION_SITTING  : 
-	send_to_char("You are sitting.\n\r",ch); break;
+	ch->send_to_char("You are sitting.\n\r"); break;
     case POSITION_STANDING : 
-	send_to_char("You are standing.\n\r",ch); break;
+	ch->send_to_char("You are standing.\n\r"); break;
     }
   
 }
@@ -1649,11 +1649,11 @@ void do_weather(COMMAND_ARGS)
 		  "your foot tells you bad weather is due"));
     }
     else if(underwater(ch))
-	send_to_char(
-"You have no way of telling what the weather is like on the surface!\n\r", ch);
+	ch->send_to_char(
+"You have no way of telling what the weather is like on the surface!\n\r");
     else
-	send_to_char(
-"You have no feeling about the weather at all in here.\n\r", ch);
+	ch->send_to_char(
+"You have no feeling about the weather at all in here.\n\r");
 }
 
 
@@ -1674,13 +1674,13 @@ void do_wizhelp(COMMAND_ARGS)
     {
 	if ((vict = get_char_vis_world(ch, name, NULL)) == NULL)
 	{
-	    send_to_char("There is no one here by that name.\n\r", ch);
+	    ch->send_to_char("There is no one here by that name.\n\r");
 	    return;
 	}
 	
 	if (GET_TRUST(vict) > GET_TRUST(ch))
 	{
-	    send_to_char("Sorry, you can't do that.\n\r", ch);
+	    ch->send_to_char("Sorry, you can't do that.\n\r");
 	    return;
 	}
     }
@@ -1797,12 +1797,11 @@ void do_who(COMMAND_ARGS)
 		break;
 	    case 'w':	wanted = TRUE;			break;
 	    default:
-		send_to_char("[-]i=idle l=levels t=title h=hit/mana/move s=stats\n\r",ch);
-		send_to_char("[-]r=real names\n\r", ch);
-		send_to_char("[-]d=linkdead g=God o=Mort a=dead&active\n\r",
-			     ch);
-		send_to_char("[-][0]Ma [1]Cl [2]Wa [3]Th [4]Pa [5]Dr [6]Ps [7]Ra [8]Sh [9]Ba\n\r", ch);
-		send_to_char("--------\n\r", ch);
+		ch->send_to_char("[-]i=idle l=levels t=title h=hit/mana/move s=stats\n\r");
+		ch->send_to_char("[-]r=real names\n\r");
+		ch->send_to_char("[-]d=linkdead g=God o=Mort a=dead&active\n\r");
+		ch->send_to_char("[-][0]Ma [1]Cl [2]Wa [3]Th [4]Pa [5]Dr [6]Ps [7]Ra [8]Sh [9]Ba\n\r");
+		ch->send_to_char("--------\n\r");
 		return;
 	    }
 	}
@@ -2114,13 +2113,13 @@ void do_users(COMMAND_ARGS)
 
 void do_inventory(COMMAND_ARGS)
 { 
-  send_to_char("You are carrying:\n\r", ch);
+  ch->send_to_char("You are carrying:\n\r");
   list_obj_in_heap(ch->carrying, ch);
 }
 
 void do_equipment(COMMAND_ARGS)
 {
-  send_to_char("You are using:\n\r", ch);
+  ch->send_to_char("You are using:\n\r");
   show_equiped(ch, ch);
 }
 
@@ -2228,7 +2227,7 @@ void do_where(COMMAND_ARGS)
   
     if (!*name) {
 	if (!IS_GOD(ch)) {
-	    send_to_char("Only gods can perform this action!\n\r", ch);
+	    ch->send_to_char("Only gods can perform this action!\n\r");
 	} else 	{
 	    sb.append("Players:\n\r--------\n\r");
       
@@ -2332,7 +2331,7 @@ void do_where(COMMAND_ARGS)
 	}
 	
 	if (sb.is_empty())
-	    send_to_char("Couldn't find any such thing.\n\r", ch);
+	    ch->send_to_char("Couldn't find any such thing.\n\r");
 	else
 	    sb.page_string(ch);
     }
@@ -2349,7 +2348,7 @@ void do_levels(COMMAND_ARGS)
     
     if (!IS_PC(ch))
     {
-	send_to_char("You ain't nothin' but a hound-dog.\n\r", ch);
+	ch->send_to_char("You ain't nothin' but a hound-dog.\n\r");
 	return;
     }
   
@@ -2375,7 +2374,7 @@ void do_levels(COMMAND_ARGS)
     
     if(start < 0 || end < 0)
     {
-	send_to_char("level start end\n\r", ch);
+	ch->send_to_char("level start end\n\r");
 	return;
     }
 
@@ -2415,76 +2414,76 @@ void do_consider(COMMAND_ARGS)
   only_argument(argument, name);
   
   if (!(victim = get_char_room_vis(ch, name))) {
-    send_to_char("Consider killing who?\n\r", ch);
+    ch->send_to_char("Consider killing who?\n\r");
     return;
   }
   
   if (victim == ch) {
-    send_to_char("Easy! Very easy indeed!\n\r", ch);
+    ch->send_to_char("Easy! Very easy indeed!\n\r");
     return;
   }
   
   if (IS_PC(victim)) {
-    send_to_char("Would you like to borrow a cross and a shovel?\n\r", ch);
+    ch->send_to_char("Would you like to borrow a cross and a shovel?\n\r");
     return;
   }
 
   diff = GET_MAX_LEVEL(victim) - GET_MAX_LEVEL(ch);
 
-  send_to_char("Level comparison:  ",ch);
+  ch->send_to_char("Level comparison:  ");
   if (diff <= -10)
-    send_to_char("Too easy to be believed.\n\r", ch);
+    ch->send_to_char("Too easy to be believed.\n\r");
   else if (diff <= -5)
-    send_to_char("Not a problem.\n\r", ch);
+    ch->send_to_char("Not a problem.\n\r");
   else if (diff <= -3)
-    send_to_char("Rather easy.\n\r",ch);
+    ch->send_to_char("Rather easy.\n\r");
   else if (diff <= -2)
-    send_to_char("Easy.\n\r", ch);
+    ch->send_to_char("Easy.\n\r");
   else if (diff <= -1)
-    send_to_char("Fairly easy.\n\r", ch);
+    ch->send_to_char("Fairly easy.\n\r");
   else if (diff == 0)
-    send_to_char("The perfect match!\n\r", ch);
+    ch->send_to_char("The perfect match!\n\r");
   else if (diff <= 1)
-    send_to_char("You would need some luck!\n\r", ch);
+    ch->send_to_char("You would need some luck!\n\r");
   else if (diff <= 2)
-    send_to_char("You would need a lot of luck!\n\r", ch);
+    ch->send_to_char("You would need a lot of luck!\n\r");
   else if (diff <= 3)
-    send_to_char("You would need a lot of luck and great equipment!\n\r", ch);
+    ch->send_to_char("You would need a lot of luck and great equipment!\n\r");
   else if (diff <= 5)
-    send_to_char("Do you feel lucky, punk?\n\r", ch);
+    ch->send_to_char("Do you feel lucky, punk?\n\r");
   else if (diff <= 10)
-    send_to_char("Are you crazy?  Is that your problem?\n\r", ch);
+    ch->send_to_char("Are you crazy?  Is that your problem?\n\r");
   else if (diff <= 100)
-    send_to_char("You ARE mad!\n\r", ch);
+    ch->send_to_char("You ARE mad!\n\r");
   else
-    send_to_char("You're certifiably INSANE!!\n\r", ch);
+    ch->send_to_char("You're certifiably INSANE!!\n\r");
   
   diff = GET_HIT(victim) - GET_HIT(ch);
 
   if (diff <= -200)
-    send_to_char("This mobile does not have near as many hitpoints as you do.\n\r", ch);
+    ch->send_to_char("This mobile does not have near as many hitpoints as you do.\n\r");
   else if (diff <= -150)
-    send_to_char("This mobile has very little hitpoints in comparison to you.\n\r", ch);
+    ch->send_to_char("This mobile has very little hitpoints in comparison to you.\n\r");
   else if (diff <= -100)
-    send_to_char("This mobile's hitpoints are much lower than yours.\n\r",ch);
+    ch->send_to_char("This mobile's hitpoints are much lower than yours.\n\r");
   else if (diff <= -50)
-    send_to_char("This mobile's hitpoints could use a boost to compare to yours.\n\r", ch);
+    ch->send_to_char("This mobile's hitpoints could use a boost to compare to yours.\n\r");
   else if (diff <= -25)
-    send_to_char("This mobile has lower hitpoints than you do, but is catching up.\n\r", ch);
+    ch->send_to_char("This mobile has lower hitpoints than you do, but is catching up.\n\r");
   else if (diff <= 0)
-    send_to_char("This mobile has almost as many or the same amount of hitpoints as you do.\n\r", ch);
+    ch->send_to_char("This mobile has almost as many or the same amount of hitpoints as you do.\n\r");
   else if (diff <= 15)
-    send_to_char("This mobile has slightly greater hitpoints than you do.\n\r", ch);
+    ch->send_to_char("This mobile has slightly greater hitpoints than you do.\n\r");
   else if (diff <= 35)
-    send_to_char("This mobile has a little more hitpoints than you do.\n\r", ch);
+    ch->send_to_char("This mobile has a little more hitpoints than you do.\n\r");
   else if (diff <= 75)
-    send_to_char("This mobile has quite a few more hitpoints than you do.\n\r", ch);
+    ch->send_to_char("This mobile has quite a few more hitpoints than you do.\n\r");
   else if (diff <= 115)
-    send_to_char("This mobile has many more hitpoints than you do.\n\r", ch);
+    ch->send_to_char("This mobile has many more hitpoints than you do.\n\r");
   else if (diff <= 155)
-    send_to_char("This mobile has many more hitpoints than you do!\n\r", ch);
+    ch->send_to_char("This mobile has many more hitpoints than you do!\n\r");
   else if (diff > 155)
-    send_to_char("As far as hit points go, this mobile blows you away!\n\r", ch);
+    ch->send_to_char("As far as hit points go, this mobile blows you away!\n\r");
 
   for (i=0; i<10; i++) 
   {
@@ -2500,32 +2499,32 @@ void do_consider(COMMAND_ARGS)
 
 
   if (diff <= -25)
-    send_to_char("This mobile's average damage is MUCH less than yours.\n\r", ch);
+    ch->send_to_char("This mobile's average damage is MUCH less than yours.\n\r");
   else if (diff <= -20)
-    send_to_char("This mobile's average damage is a lot less than yours.\n\r", ch);
+    ch->send_to_char("This mobile's average damage is a lot less than yours.\n\r");
   else if (diff <= -15)
-    send_to_char("This mobile's average damage is quite a bit less than yours!\n\r",ch);
+    ch->send_to_char("This mobile's average damage is quite a bit less than yours!\n\r");
   else if (diff <= -10)
-    send_to_char("This mobile's average damage is not as much as yours.\n\r", ch);
+    ch->send_to_char("This mobile's average damage is not as much as yours.\n\r");
   else if (diff <= -5)
-    send_to_char("This mobile's average damage is catching up to yours.\n\r", ch);
+    ch->send_to_char("This mobile's average damage is catching up to yours.\n\r");
   else if (diff <= 0)
-    send_to_char("This mobile's average damage is the same, or almost the same, as yours.\n\r", ch);
+    ch->send_to_char("This mobile's average damage is the same, or almost the same, as yours.\n\r");
   else if (diff <= 5)
-    send_to_char("This mobile's average damage is slightly greater than yours.\n\r", ch);
+    ch->send_to_char("This mobile's average damage is slightly greater than yours.\n\r");
   else if (diff <= 10)
-    send_to_char("This mobile's average damage is a little bit greater than yours.\n\r", ch);
+    ch->send_to_char("This mobile's average damage is a little bit greater than yours.\n\r");
   else if (diff <= 15)
-    send_to_char("This mobile's average damage is greater than yours!\n\r", ch);
+    ch->send_to_char("This mobile's average damage is greater than yours!\n\r");
   else if (diff <= 20)
-    send_to_char("This mobile's average damage is much greater than yours!\n\r", ch);
+    ch->send_to_char("This mobile's average damage is much greater than yours!\n\r");
   else if (diff <= 25)
-    send_to_char("This mobile's average damage kicks your butt!\n\r", ch);
+    ch->send_to_char("This mobile's average damage kicks your butt!\n\r");
   else if (diff > 25)
-    send_to_char("This mobile's average damage blows you away!\n\r", ch);
+    ch->send_to_char("This mobile's average damage blows you away!\n\r");
 
   if(victim->specials)
-    send_to_char("This mobile has special powers, and you might proceed with caution.\n\r", ch);
+    ch->send_to_char("This mobile has special powers, and you might proceed with caution.\n\r");
 
 
 }
@@ -2714,7 +2713,7 @@ void do_attribute(COMMAND_ARGS)
       
     if (ch->affected)
     {
-	send_to_char("\n\rAffecting Spells/Skills:\n\r------------------------\n\r", ch);
+	ch->send_to_char("\n\rAffecting Spells/Skills:\n\r------------------------\n\r");
 	for(aff = ch->affected; aff; aff = aff->next())
 	{
 	    spell_info*	spell = spell_by_number(aff->type());
@@ -2727,38 +2726,37 @@ void do_attribute(COMMAND_ARGS)
 
     if (ch->affected_by)
     {
-	send_to_char("\n\rAffects Summary:\n\r----------------\n\r", ch);
+	ch->send_to_char("\n\rAffects Summary:\n\r----------------\n\r");
 	sprintbit(ch->affected_by & ~(AFF_SNEAK | AFF_HIDE),affected_bits,buf);
 	strcat(buf,"\n\r");
-	send_to_char(buf, ch);
+	ch->send_to_char(buf);
     }
 
     if((GET_MAX_LEVEL(ch) <= 19) && !IS_GOD(ch))
 	return;
   
     /* immunities */
-    send_to_char("\n\rYou are immune to:  ",ch); 
+    ch->send_to_char("\n\rYou are immune to:  "); 
     sprintbit(ch->immune, immunity_names, buf);
     strcat(buf,".\n\r");
-    send_to_char(buf,ch);
+    ch->send_to_char(buf);
     /* resistances */
-    send_to_char("You are resistant to:  ",ch); 
+    ch->send_to_char("You are resistant to:  "); 
     sprintbit(ch->resist, immunity_names, buf);
     strcat(buf,".\n\r");
-    send_to_char(buf,ch);
+    ch->send_to_char(buf);
     /* Susceptible */
-    send_to_char("You are susceptible to:  ",ch); 
+    ch->send_to_char("You are susceptible to:  "); 
     sprintbit(ch->susc, immunity_names, buf);
     strcat(buf,".\n\r");
-    send_to_char(buf,ch);
+    ch->send_to_char(buf);
 }
 
 /* change a character's "short name"  the one that appears
    whenever they do anything */
 void do_name(COMMAND_ARGS)
 {
-    send_to_char("The name command has been replaced by \"set name\"\n\r",
-		 ch);
+    ch->send_to_char("The name command has been replaced by \"set name\"\n\r");
 }
 
 void do_last(COMMAND_ARGS)
@@ -2858,7 +2856,7 @@ void do_terrain (COMMAND_ARGS)
 	break;
     }
     strcat(buf, ".\n\r");
-    send_to_char(buf, ch);
+    ch->send_to_char(buf);
 }
 
 
@@ -2903,10 +2901,10 @@ void do_diagnose(COMMAND_ARGS)
 	    strcat(buffer, " is about to be welcomed to DIKU!!\n\r");
 
 	(void) CAP(buffer);
-        send_to_char(buffer, ch);
+        ch->send_to_char(buffer);
   } 
   else
-      send_to_char("Who would you like to diagnose?\n\r", ch);
+      ch->send_to_char("Who would you like to diagnose?\n\r");
 }
 
 void delete_player(const char* name, char_data* ch)
@@ -2930,7 +2928,7 @@ void delete_player(const char* name, char_data* ch)
     {
 	act("$n disappears in a slimy puff of smoke.",
 	    true, ch, NULL, NULL, TO_ROOM);
-	send_to_char("You have been deleted.\n\r", ch);
+	ch->send_to_char("You have been deleted.\n\r");
 
 	remove_char_from_legend_list(ch);
 	remove_char_from_hero_list(ch);
@@ -2944,7 +2942,7 @@ void do_delete(COMMAND_ARGS)
 
     if (IS_NPC(ch) || !ch->desc)
     {
-	send_to_char("You pretend the world disappears.\n\r", ch);
+	ch->send_to_char("You pretend the world disappears.\n\r");
 	act("$n pretends the world disappears.",
 	    true, ch, NULL, NULL, TO_ROOM);
 	return;
@@ -2955,19 +2953,19 @@ void do_delete(COMMAND_ARGS)
     
     if(!*argument)
     {
-	send_to_char("To delete yourself you must use \"delete yes\"\n\r", ch);
+	ch->send_to_char("To delete yourself you must use \"delete yes\"\n\r");
 	return;
     }
     else if(!strcmp(argument, "yes")) 
     {
 	if(IS_AFFECTED(ch, AFF_CHARM))
-	    send_to_char("Suicide is no way to live.\n\r", ch);
+	    ch->send_to_char("Suicide is no way to live.\n\r");
 	else
 	    delete_player(GET_IDENT(ch), ch);
     }
     else if(GET_TRUST(ch) < TRUST_IMP)
     {
-	send_to_char("To delete yourself you must use \"delete yes\"\n\r", ch);
+	ch->send_to_char("To delete yourself you must use \"delete yes\"\n\r");
 	return;
     }
     else if((target = get_player(ch, argument)) != 0)

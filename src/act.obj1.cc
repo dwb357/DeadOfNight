@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:02 $
-*  $Revision: 1.39.2.2 $
+*  $Date: 2001/12/27 11:02:03 $
+*  $Revision: 1.39.2.2.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -150,7 +150,7 @@ bool get_object(char_data* ch,
 
     if (!CAN_WEAR(obj,ITEM_TAKE) && (GET_TRUST(ch)<=TRUST_SAINT)) 
     {
-	send_to_char("You can't take that!\n\r", ch);
+	ch->send_to_char("You can't take that!\n\r");
 	return FALSE;
     }
 
@@ -177,7 +177,7 @@ void do_get(COMMAND_ARGS)
 	// get the object
 	if((obj = get_obj_vis_world(ch, arg1, NULL)) == NULL)
 	{
-	    send_to_char("Can't find it.\n\r", ch);
+	    ch->send_to_char("Can't find it.\n\r");
 	    return;
 	}
 
@@ -188,7 +188,7 @@ void do_get(COMMAND_ARGS)
 	// make sure it's not something bigger than we are
 	if((carrier=FindChar(sub->carried_by)) && (GET_TRUST(carrier) > GET_TRUST(ch)))
 	{
-	    send_to_char("They'd probably be annoyed.\n\r", ch);
+	    ch->send_to_char("They'd probably be annoyed.\n\r");
 	    return;
 	}
 
@@ -244,7 +244,7 @@ void do_get(COMMAND_ARGS)
     switch (type) {
 	/* get */
     case 0:{ 
-	send_to_char("Get what?\n\r", ch); 
+	ch->send_to_char("Get what?\n\r"); 
     } break;
 	/* get all */
     case 1:{ 
@@ -259,9 +259,9 @@ void do_get(COMMAND_ARGS)
 	END
 
 	if (found)
-	    send_to_char("OK.\n\r", ch);
+	    ch->send_to_char("OK.\n\r");
 	else if (!fail)
-	    send_to_char("You see nothing here.\n\r", ch);
+	    ch->send_to_char("You see nothing here.\n\r");
     } break;
 	/* get ??? (something) */
     case 2:{
@@ -299,7 +299,7 @@ void do_get(COMMAND_ARGS)
     } break;
 	/* get all all */
     case 3:{ 
-	send_to_char("You must be joking?!\n\r", ch);
+	ch->send_to_char("You must be joking?!\n\r");
     } break;
 	/* get all ??? */
     case 4:{
@@ -337,8 +337,7 @@ void do_get(COMMAND_ARGS)
 	}
     } break;
     case 5:{ 
-	send_to_char("You can't take a thing from more than one container.\n\r", 
-		     ch);
+	ch->send_to_char("You can't take a thing from more than one container.\n\r");
     } break;
 	/*  
 	   take ??? from ???   (is it??) 
@@ -408,22 +407,22 @@ void do_donate(COMMAND_ARGS)
     only_argument(argument, buf);
 
     if (!*buf) {
-	send_to_char("What do you wish to donate?\n\r", ch);
+	ch->send_to_char("What do you wish to donate?\n\r");
 	return;
     }
   
     if (!(object=get_obj_in_list_vis(ch, buf, ch->carrying))) {
-	send_to_char("You can't donate what you don't have.\n\r", ch);
+	ch->send_to_char("You can't donate what you don't have.\n\r");
 	return;
     }
 
     if (IS_SET(object->extra_flags, ITEM_NODROP) && !IS_IMMORTAL(ch)) {
-	send_to_char("You can't donate it, it must be CURSED!\n\r", ch);
+	ch->send_to_char("You can't donate it, it must be CURSED!\n\r");
 	return;
     }
 
     if(object->cost<1) {	/*can't donate corpses, worthless stuff*/
-	send_to_char("Try donating something with a bit of value.\n\r",ch);
+	ch->send_to_char("Try donating something with a bit of value.\n\r");
 	return;
     }
 
@@ -444,7 +443,7 @@ bool drop_object(char_data* ch, obj_data* obj, bool hide_from_others)
 {
     if (IS_SET(obj->extra_flags, ITEM_NODROP) && !IS_IMMORTAL(ch))
     {
-	send_to_char("You can't drop it, it must be CURSED!\n\r", ch);
+	ch->send_to_char("You can't drop it, it must be CURSED!\n\r");
 	return false;
     }
 
@@ -486,14 +485,14 @@ void do_drop(COMMAND_ARGS)
 	amount = atoi(targ);
     
 	if(amount<0)  	{
-	    send_to_char("Sorry, you can't do that!\n\r",ch);
+	    ch->send_to_char("Sorry, you can't do that!\n\r");
 	    return;
 	}
 	if(GET_GOLD(ch)<amount)	 {
-	    send_to_char("You haven't got that many coins!\n\r",ch);
+	    ch->send_to_char("You haven't got that many coins!\n\r");
 	    return;
 	}
-	send_to_char("OK.\n\r",ch);
+	ch->send_to_char("OK.\n\r");
 	if(amount==0)
 	    return;
     
@@ -507,7 +506,7 @@ void do_drop(COMMAND_ARGS)
     if (*targ) {
 	if (!str_cmp(targ,"all")) {
 	    if (ch->carrying.empty()) {
-		send_to_char("You do not seem to have anything.\n\r", ch);
+		ch->send_to_char("You do not seem to have anything.\n\r");
 	    } else {
 		OBJ_IN_OBJLIST(tmp, ch->carrying)
 		    drop_object(ch, tmp, false);
@@ -535,7 +534,7 @@ void do_drop(COMMAND_ARGS)
 			num = 0;
 		} else {
 		    if (num > 0)
-			send_to_char("You do not have that item.\n\r", ch);
+			ch->send_to_char("You do not have that item.\n\r");
 	  
 		    num = 0;
 		}
@@ -545,7 +544,7 @@ void do_drop(COMMAND_ARGS)
 		do_save(ch, "", 0);
 	}
     } else {
-	send_to_char("Drop what?\n\r", ch);
+	ch->send_to_char("Drop what?\n\r");
     }
 }
 
@@ -553,7 +552,7 @@ bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide)
 {
     if (IS_OBJ_STAT(obj, ITEM_NODROP) && !IS_IMMORTAL(ch)) 
     {
-	send_to_char("You can't let go of it, it must be CURSED!\n\r", ch);
+	ch->send_to_char("You can't let go of it, it must be CURSED!\n\r");
 	return false;
     }
     else if (GET_ITEM_TYPE(cont) != ITEM_CONTAINER) 
@@ -564,17 +563,17 @@ bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide)
     }
     else if (IS_SET(cont->value[1], CONT_CLOSED)) 
     {
-	send_to_char("It seems to be closed.\n\r", ch);
+	ch->send_to_char("It seems to be closed.\n\r");
 	return false;
     }
     else if (obj == cont) 
     {
-	send_to_char("You attempt to fold it into itself, but fail.\n\r", ch);
+	ch->send_to_char("You attempt to fold it into itself, but fail.\n\r");
 	return false;
     }
     else if ((cont->cont_weight + obj->weight) > cont->value[0]) 
     {
-	send_to_char("It won't fit.\n\r", ch);
+	ch->send_to_char("It won't fit.\n\r");
 	return false;
     }
     else
@@ -612,7 +611,7 @@ void do_put(COMMAND_ARGS)
     argument_interpreter(argument, arg1, arg2);
   
     if (!*arg1) 
-	send_to_char("Put what in what?\n\r",ch);
+	ch->send_to_char("Put what in what?\n\r");
     else if (!*arg2) 
 	print_ch(ch, "Put %s in what?\n\r", arg1);
     else
@@ -632,7 +631,7 @@ void do_put(COMMAND_ARGS)
       
 	if (!strcmp(arg1,"all")) 
 	{
-	    send_to_char("sorry, you can't do that (yet)\n\r",ch);
+	    ch->send_to_char("sorry, you can't do that (yet)\n\r");
 	    return;
 	}
 	else 
@@ -695,7 +694,7 @@ void throw_weapon(obj_data *o, int dir, char_data *targ,
     }
 
     if (!found) {
-      send_to_char("Your attempt falls short of your target.\n\r", ch);
+      ch->send_to_char("Your attempt falls short of your target.\n\r");
       act("$n's attempt falls short of $s target.\n\r",TRUE,ch,0,0,TO_ROOM);
       if (att_type==SKILL_ARCHERY && number(1, 100) < o->value[0]) {
 	print_ch(ch,"%s from %s hits the ground and snaps.\n\r",
@@ -719,11 +718,11 @@ void do_load(COMMAND_ARGS)
 
    fw = FindObject(ch->equipment[WEAR_ONHAND]);
    if ((!fw)||(fw->type_flag!=ITEM_FIREWEAPON)) { 
-      send_to_char("You must be wielding the projectile weapon you want to load.\n\r",ch);
+      ch->send_to_char("You must be wielding the projectile weapon you want to load.\n\r");
       return;
    }
    if (GET_STR(ch)<fw->value[0]) {
-      send_to_char("You aren't strong enough to draw such a mighty weapon.\n\r",ch);
+      ch->send_to_char("You aren't strong enough to draw such a mighty weapon.\n\r");
       return;
    }
    if (ch->equipment[LOADED]) {
@@ -733,19 +732,19 @@ void do_load(COMMAND_ARGS)
          obj_to_char(ms, ch);
          act("$n unloads $p.",FALSE,ch,ms,0,TO_ROOM);
       } else {
-         send_to_char("Your hands are to full to unload.\n\r",ch);
+         ch->send_to_char("Your hands are to full to unload.\n\r");
          return;
       }
    }
 
    half_chop(argument, arg1, arg2);
    if (!*arg1) {
-      send_to_char("You must specify the projectile to load!\n\r",ch);
+      ch->send_to_char("You must specify the projectile to load!\n\r");
       return;
    }
    ms = get_obj_in_list_vis(ch, arg1, ch->carrying); 
    if (!ms) {
-      send_to_char("You don't seem to have that.\n\r",ch);
+      ch->send_to_char("You don't seem to have that.\n\r");
       return;
    }
    if (ms->type_flag!=ITEM_MISSILE) {
@@ -789,7 +788,7 @@ bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide)
 {
     if (IS_OBJ_STAT(obj, ITEM_NODROP) && !IS_IMMORTAL(ch)) 
     {
-	send_to_char("You can't let go of it, it must be CURSED!\n\r", ch);
+	ch->send_to_char("You can't let go of it, it must be CURSED!\n\r");
 	return false;
     }
       
@@ -828,7 +827,7 @@ bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide)
     OccurToMob(vict, ch, occurReceive, 0, (const char*) obj);
 	    
     if(ScanAffects(vict,obj))
-	send_to_char("Your stealth is disrupted by your newfound item...\n\r", vict);
+	vict->send_to_char("Your stealth is disrupted by your newfound item...\n\r");
 
     return true;
 }
@@ -850,18 +849,18 @@ void do_give(COMMAND_ARGS)
 	argument=one_argument(argument, targ);
 	if (str_cmp("coins",targ) && str_cmp("coin",targ))
 	{
-	    send_to_char("Sorry, you can't do that (yet)...\n\r",ch);
+	    ch->send_to_char("Sorry, you can't do that (yet)...\n\r");
 	    return;
 	}
 	if(amount<0)
 	{
-	    send_to_char("Sorry, you can't do that!\n\r",ch);
+	    ch->send_to_char("Sorry, you can't do that!\n\r");
 	    return;
 	}
 	if((GET_GOLD(ch)<amount) && 
 	   (IS_NPC(ch) || (GET_TRUST(ch) < TRUST_DEMIGOD)))
 	{
-	    send_to_char("You haven't got that many coins!\n\r",ch);
+	    ch->send_to_char("You haven't got that many coins!\n\r");
 	    return;
 	}
 
@@ -869,30 +868,29 @@ void do_give(COMMAND_ARGS)
 
 	if(!*vict_name)
 	{
-	    send_to_char("To who?\n\r",ch);
+	    ch->send_to_char("To who?\n\r");
 	    return;
 	}
 
 	if (!(vict = get_char_room_vis(ch, vict_name)))	{
-	    send_to_char("To who?\n\r",ch);
+	    ch->send_to_char("To who?\n\r");
 	    return;
 	}
 
         if (IS_SET(vict->mob_act, ACT_LIQUID)) {
-	    send_to_char("You can't give anything to that.\n\r", ch);
+	    ch->send_to_char("You can't give anything to that.\n\r");
 	    return;
         }
 
 	if (ch == vict) 
 	{
-	    send_to_char(
-"Why would you want to give something to yourself?!\n\r", ch);
+	    ch->send_to_char("Why would you want to give something to yourself?!\n\r");
 	    return;
 	}
 
 	if(can_carry_gold(vict, ch, amount, true))
 	{
-	    send_to_char("Ok.\n\r",ch);
+	    ch->send_to_char("Ok.\n\r");
 	    print_ch(vict,"%s gives you %d gold coins.\n\r",
 		    PERS(ch,vict),amount);
 	    act("$n gives some gold to $N.", 1, ch, 0, vict, TO_NOTVICT);
@@ -920,7 +918,7 @@ void do_give(COMMAND_ARGS)
 	argument=one_argument(argument, vict_name);
     
 	if (!*obj_name || !*vict_name)	{
-	    send_to_char("Give what to who?\n\r", ch);
+	    ch->send_to_char("Give what to who?\n\r");
 	    return;
 	}
 	/* &&&& */
@@ -939,19 +937,19 @@ void do_give(COMMAND_ARGS)
     
 	if (!(vict = get_char_room_vis(ch, vict_name)))	
 	{
-	    send_to_char("No one by that name around here.\n\r", ch);
+	    ch->send_to_char("No one by that name around here.\n\r");
 	    return;
 	}
 
 	if (IS_SET(vict->mob_act, ACT_LIQUID)) 
 	{
-	    send_to_char("You can't give anything to that.\n\r", ch);
+	    ch->send_to_char("You can't give anything to that.\n\r");
 	    return;
 	}
 
 	if (vict == ch) 
 	{
-	    send_to_char("Ok.\n\r", ch);
+	    ch->send_to_char("Ok.\n\r");
 	    return;
 	}
 
@@ -970,7 +968,7 @@ void do_give(COMMAND_ARGS)
 	}
 
 	if(!found)
-	    send_to_char("You do not seem to have that.\n\r", ch);
+	    ch->send_to_char("You do not seem to have that.\n\r");
 
 	if(NODUPLICATES)
 	{

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:05 $
-*  $Revision: 1.34.2.1 $
+*  $Date: 2001/12/27 11:02:07 $
+*  $Revision: 1.34.2.1.2.1 $
 */
 #include "config.h"
 
@@ -453,7 +453,7 @@ int Fountain(obj_data* targ, char_data *ch,
 
 	if (ITEM_TYPE(obj) !=ITEM_DRINKCON) 
 	{
-	    send_to_char("Thats not a drink container!\n\r", ch);
+	    ch->send_to_char("Thats not a drink container!\n\r");
 	    return(TRUE);
 	}
   
@@ -501,7 +501,7 @@ int Fountain(obj_data* targ, char_data *ch,
 	    return TRUE;
 	}
     
-	send_to_char("You drink from the fountain\n\r", ch);
+	ch->send_to_char("You drink from the fountain\n\r");
 
 	if(!IsVampire(ch))
 	{
@@ -537,15 +537,13 @@ int atm_machine(obj_data* rp, char_data *ch,
   
     if (IS_NPC(ch))
     {
-	send_to_char("We're sorry, but you don't have an account here.\n\r", 
-		     ch);
-	return(TRUE);
+	ch->send_to_char("We're sorry, but you don't have an account here.\n\r");
+	return TRUE;
     }
 
     if (GET_BANK(ch) > GET_MAX_LEVEL(ch)*800000) 
     {
-	send_to_char("We're sorry, mud law limits deposits to 800k/level.\n\r",
-		     ch);
+	ch->send_to_char("We're sorry, mud law limits deposits to 800k/level.\n\r");
 	GET_GOLD(ch) += GET_BANK(ch)-GET_MAX_LEVEL(ch)*800000;
 	GET_BANK(ch) = GET_MAX_LEVEL(ch)*800000;
     }
@@ -555,14 +553,13 @@ int atm_machine(obj_data* rp, char_data *ch,
     {
     case 219:			// deposit
 	if (money > GET_GOLD(ch))
-	    send_to_char("You can't afford that.\n\r", ch);
+	    ch->send_to_char("You can't afford that.\n\r");
 	else if (money <= 0)
-	    send_to_char("User Error\n\r", ch);
+	    ch->send_to_char("User Error\n\r");
 	else if (money + GET_BANK(ch) > GET_MAX_LEVEL(ch)*800000)
-	    send_to_char(
-"We're sorry, mud law limits deposits to 800k/level.\n\r", ch);
+	    ch->send_to_char("We're sorry, mud law limits deposits to 800k/level.\n\r");
 	else {
-	    send_to_char("Thank you.\n\r",ch);
+	    ch->send_to_char("Thank you.\n\r");
 	    GET_GOLD(ch) = GET_GOLD(ch) - money;
 	    GET_BANK(ch) = GET_BANK(ch) + money;
 	    print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
@@ -572,15 +569,14 @@ int atm_machine(obj_data* rp, char_data *ch,
 
     case 220:			// withdraw
 	if (money > GET_BANK(ch))
-	    send_to_char("You don't have enough in the bank for that!\n\r", 
-			 ch);
+	    ch->send_to_char("You don't have enough in the bank for that!\n\r");
 	else if (money <= 0)
-	    send_to_char("User Error\n\r", ch);
+	    ch->send_to_char("User Error\n\r");
 	else if((GET_GOLD(ch)>=2000000) && (GET_TRUST(ch)<=TRUST_SAINT))
-	    send_to_char("You can not possibly carry any more coins!\n\r", ch);
+	    ch->send_to_char("You can not possibly carry any more coins!\n\r");
 	else
 	{
-	    send_to_char("Thank you.\n\r",ch);
+	    ch->send_to_char("Thank you.\n\r");
 	    GET_GOLD(ch) = GET_GOLD(ch) + money;
 	    GET_BANK(ch) = GET_BANK(ch) - money;
 	    print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
@@ -694,7 +690,7 @@ void book_data::read(char_data* ch, const char* name, const char* arg) {
     if(idx < 0 || idx >= (int) iChapText.size())
 	idx = 0;
 
-    send_to_char(iChapText[idx], ch);
+    ch->send_to_char(iChapText[idx]);
 
     if(idx == 0)
        print_ch(ch, 

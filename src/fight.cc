@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:21:12 $
-*  $Revision: 1.254.2.4 $
+*  $Date: 2001/12/27 11:02:04 $
+*  $Revision: 1.254.2.4.2.1 $
 */
 
 #include "config.h"
@@ -452,7 +452,7 @@ int char_data::check_peaceful(const char *msg)
     rp = real_roomp(in_room);
     if(rp && rp->room_flags&PEACEFUL) {
 	if(msg)
-	    send_to_char(msg, this);
+	    send_to_char(msg);
 	return 1;
     }
     return 0;
@@ -570,14 +570,14 @@ int char_data::StartFight(char_data* opp,
     if(opp->attackers > 5 && (fighting != opp->Ident()))
     {
 	if(verbose)
-	    send_to_char("You can't find room.\n\r", this);
+	    send_to_char("You can't find room.\n\r");
 	return 0;
     }
     
     if(attackers > 5 && (opp->fighting != Ident()))
     {
 	if(verbose)
-	    send_to_char("You're way too busy with your own problems.\n\r", this);
+	    send_to_char("You're way too busy with your own problems.\n\r");
 	return 0;
     }
     
@@ -611,19 +611,19 @@ void char_data::set_fighting(char_data *vict)
 
     if(affected_by_spell(this, SKILL_CHAMELEON)) {
       affect_from_char(this, SKILL_CHAMELEON);
-      send_to_char("You reveal yourself...\n\r", this);
+      send_to_char("You reveal yourself...\n\r");
       act("$n reveals $mself...",TRUE,this,0,0,TO_ROOM);
     }
 
     if(affected_by_spell(vict, SKILL_CHAMELEON)) {
       affect_from_char(vict, SKILL_CHAMELEON);
-      send_to_char("You reveal yourself...\n\r", vict);
+      vict->send_to_char("You reveal yourself...\n\r");
       act("$n reveals $mself...",TRUE,vict,0,0,TO_ROOM);
     }
 
     if(IS_AFFECTED(this, AFF_HIDE)) {
       REMOVE_BIT(affected_by, AFF_HIDE);
-      send_to_char("You come out of hiding...\n\r", this);
+      send_to_char("You come out of hiding...\n\r");
       act("$n comes out of hiding...",TRUE,this,0,0,TO_ROOM);
     }
 
@@ -634,19 +634,19 @@ void char_data::set_fighting(char_data *vict)
 
     if(IS_AFFECTED(vict, AFF_HIDE)) {
       REMOVE_BIT(vict->affected_by, AFF_HIDE);
-      send_to_char("You come out of hiding...\n\r", vict);
+      vict->send_to_char("You come out of hiding...\n\r");
       act("$n comes out of hiding...",TRUE,vict,0,0,TO_ROOM);
     }
 
     if(IS_AFFECTED(this, AFF_SNEAK)) {
       REMOVE_BIT(affected_by, AFF_SNEAK);
-      send_to_char("You stop sneaking...\n\r", this);
+      send_to_char("You stop sneaking...\n\r");
       act("$n stops sneaking...",TRUE,this,0,0,TO_ROOM);
     }
 
     if(IS_AFFECTED(vict, AFF_SNEAK)) {
       REMOVE_BIT(vict->affected_by, AFF_SNEAK);
-      send_to_char("You stop sneaking...\n\r", vict);
+      vict->send_to_char("You stop sneaking...\n\r");
       act("$n stops sneaking...",TRUE,vict,0,0,TO_ROOM);
     }
 
@@ -661,7 +661,7 @@ void char_data::set_fighting(char_data *vict)
 	    if(IS_AFFECTED(m, AFF_HOLY_VEIL))
 	    {
 		bit_affect_from_char(m, AFF_HOLY_VEIL);
-		send_to_char("You abandon your holy protection.\n\r", m);
+		m->send_to_char("You abandon your holy protection.\n\r");
 	    }
 
 	    m = IS_AFFECTED(m, AFF_CHARM) ? FindChar(m->master) : 0;
@@ -814,7 +814,7 @@ void char_data::stop_fighting()
 	REMOVE_BIT(affected_by, AFF_BERSERK);
 	if(GET_POS(this) > POSITION_INCAP)
 	{
-	  send_to_char("You come to your senses.\n\r", this);
+	  send_to_char("You come to your senses.\n\r");
 	  if(in_room > 0)
 	    act("$n comes to $s senses.", FALSE, this, 0, 0, TO_ROOM);
 	}
@@ -1200,7 +1200,7 @@ void char_data::raw_kill()
 	char_from_room();
 	char_to_room(ROOM_PORTAL);
 	act("$n appears in a puff of greasy smoke.", TRUE, this, 0, 0, TO_ROOM);
-	send_to_char("Your soul is wrenched away as reality shifts.\n\r", this);
+	send_to_char("Your soul is wrenched away as reality shifts.\n\r");
 	REMOVE_BIT(mob_act, ACT_PATTACK);
 
 	// and finally save them to avoid duplication issues
@@ -1656,7 +1656,7 @@ bool dance_check(char_data* attack, char_data* vict, int type)
 	{
 	    ring_log(NULL, "dance: %s trip\n", GET_NAME(vict));
 
-	    send_to_char("You trip as you try to dance away.\n\r", vict);
+	    vict->send_to_char("You trip as you try to dance away.\n\r");
 	    act("$n trips as they try to dance.",
 		FALSE, vict, NULL, attack, TO_ROOM);
 	    act("$n trips as they try to dance.",
@@ -1770,12 +1770,12 @@ int DamageTrivia(char_data *ch, char_data *v,
     if(GET_MOVE(ch)<(GET_MAX_MOVE(ch)*15/100)) {
 	dam = dam * 2 / 3;	/* low mv = 2/3's normal damage */
 	if(number(1,2)==2)
-	    send_to_char("You're exhausted! You don't hit as hard.\n\r", ch);
+	    ch->send_to_char("You're exhausted! You don't hit as hard.\n\r");
     }
     if((GET_HIT(ch)<(GET_MAX_HIT(ch)*15/100)) && (GET_HIT(ch)<100)){
 	dam = dam * 3 / 2;	/* low HPs = 3/2's damage */
 	if(number(1,2)==2)
-	    send_to_char("You feel a rush of adrenaline as you realize you might die!\n\r", ch);
+	    ch->send_to_char("You feel a rush of adrenaline as you realize you might die!\n\r");
     }
 
     if(IS_AFFECTED(ch, AFF_PARALYSIS))
@@ -1854,7 +1854,7 @@ int DoDamage(char_data *ch, char_data *v, int dam, int type)
     if(IS_SET(v->mob_act, ACT_INTER) &&
        number(0, 25) > (GET_CON(v) - dam))
     {
-	send_to_char("Your concentration is broken.\n\r", v);
+	v->send_to_char("Your concentration is broken.\n\r");
 	abort_craft(v);
     }
 
@@ -2072,7 +2072,7 @@ int LifeSavers(char_data* ch)
 
 	act("$n disappears in a searing burst of flame.",
 	    TRUE, ch, NULL, NULL, TO_ROOM);
-	send_to_char("Your world shifts in a burst of flame.\n\r", ch);
+	ch->send_to_char("Your world shifts in a burst of flame.\n\r");
 	    
 	if(!(location = GET_HOME(ch)) || !real_roomp(location))
 	    location = ROOM_RECALL;
@@ -2439,7 +2439,7 @@ int HitCheckDeny(char_data *ch, char_data *victim, int type)
   
     if(victim->attackers >= 6 && ch->fighting != victim->Ident())
     {
-	send_to_char("You can't attack them,  no room!\n\r", ch);
+	ch->send_to_char("You can't attack them,  no room!\n\r");
 	return(TRUE);
     }
 
@@ -2451,7 +2451,7 @@ int HitCheckDeny(char_data *ch, char_data *victim, int type)
        */  
     if((ch->attackers >= 6) && (victim->fighting != ch->Ident()) &&
 	ch->fighting != victim->Ident()) {
-	send_to_char("There are too many other people in the way.\n\r", ch);
+	ch->send_to_char("There are too many other people in the way.\n\r");
 	return(TRUE);
     }
 
@@ -2486,11 +2486,11 @@ int HitCheckDeny(char_data *ch, char_data *victim, int type)
     if(!IS_AFFECTED(ch, AFF_BERSERK)) {
 	if((GET_RACE(ch) != RACE_HALFORC && !IsLarge(ch)) && 
 	   (GET_MAX_MOVE(ch) < -10 || GET_MOVE(ch) < -10)) {
-	    send_to_char("You are too exhausted to fight any more.\n\r",ch);
+	    ch->send_to_char("You are too exhausted to fight any more.\n\r");
 	    ch->stop_fighting();
 	    return(TRUE);
 	} else if(GET_MOVE(ch) < -30 || GET_MAX_MOVE(ch) < -30) {
-	    send_to_char("You are too exhausted to fight any more.\n\r",ch);
+	    ch->send_to_char("You are too exhausted to fight any more.\n\r");
 	    ch->stop_fighting();
 	    return(TRUE);
 	}
@@ -2519,8 +2519,7 @@ int CalcThaco(char_data *ch, obj_data* wpn)
     if(IsWeaponTooHeavy(ch, wpn)) {
 	calc_thaco += 3*(GET_OBJ_WEIGHT(wpn) - str_app[GET_STR(ch)].wield_w);
 	if(number(1,2) == 1)
-	    send_to_char(
-"You grunt with effort as you try to manage that overbearing weapon.\n\r",ch);
+	    ch->send_to_char("You grunt with effort as you try to manage that overbearing weapon.\n\r");
     }
   
     calc_thaco -= str_app[GET_STR(ch)].tohit;

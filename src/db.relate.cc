@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 14:39:37 $
-*  $Revision: 1.49.2.3 $
+*  $Date: 2001/12/27 11:02:04 $
+*  $Revision: 1.49.2.3.2.1 $
  */
 
 #include "config.h"
@@ -465,7 +465,7 @@ void char_data::char_to_room(int room)
 
     //moved from rawmove so that camo is lost properly - Smith 
     if(affected_by_spell(this, SKILL_CAMOUFLAGE) && !wilderness(this)) {
-        send_to_char("As you leave the wilds, your camouflage is lost.\n\r",this);
+        send_to_char("As you leave the wilds, your camouflage is lost.\n\r");
         affect_from_char(this, SKILL_CAMOUFLAGE);
     }
 

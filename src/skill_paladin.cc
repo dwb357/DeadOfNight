@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:05 $
-*  $Revision: 1.19.2.1 $
+*  $Date: 2001/12/27 11:02:06 $
+*  $Revision: 1.19.2.1.2.1 $
 */
 #include "config.h"
 
@@ -49,12 +49,12 @@ void do_heroic_rescue(COMMAND_ARGS)
 
     if (!enemy)
     {
-	send_to_char("But there is no battle here!?!?\n\r",ch);
+	ch->send_to_char("But there is no battle here!?!?\n\r");
 	return;
     }
  
     if (GET_MOVE(ch)<10) {
-      send_to_char("You are too low on mobility to attempt a rescue.\n\r", ch);
+      ch->send_to_char("You are too low on mobility to attempt a rescue.\n\r");
       return;
     }
  
@@ -62,12 +62,12 @@ void do_heroic_rescue(COMMAND_ARGS)
 
     if (ch->skills[SKILL_HEROIC_RESCUE].learned<number(1,101)) {
 	use_move(ch, 5);
-	send_to_char ("You try to plow your way to the front of the battle but fall flat on your ass.\n\r",ch);
+	ch->send_to_char("You try to plow your way to the front of the battle but fall flat on your ass.\n\r");
         LearnFromMistake(ch, SKILL_HEROIC_RESCUE, 0);
     } else {
 	use_move(ch, 10);
 	act("$n leaps heroically to the front of the battle!",FALSE,ch,0,0,TO_ROOM);
-	send_to_char("You heroically leap to the front of the battle!\n\r", ch);
+	ch->send_to_char("You heroically leap to the front of the battle!\n\r");
  
 	CHAR_IN_CHARLIST(enemy, real_roomp(ch->in_room)->people)
 	    if(enemy != ch && 			/* if it isn't me */
@@ -112,17 +112,17 @@ void do_blessing(COMMAND_ARGS)
     mana = min(50, GET_MAX_LEVEL(ch));
 
     if (ch->alignment<350) {
-        send_to_char ("You are despised by your deity.\n\r",ch);
+        ch->send_to_char("You are despised by your deity.\n\r");
         return;
     }
 
     if (dude->alignment<0) {
-        send_to_char ("That person is too evil to deserve blessing.\n\r",ch);
+        ch->send_to_char("That person is too evil to deserve blessing.\n\r");
         return;
     }
 
     if (GET_MANA(ch) < mana) {
-        send_to_char("You haven't the spiritual resources to do that now.\n\r",ch);
+        ch->send_to_char("You haven't the spiritual resources to do that now.\n\r");
         return;
     }
 
@@ -132,7 +132,7 @@ void do_blessing(COMMAND_ARGS)
 
     if (number(1,101)>ch->skills[SKILL_BLESSING].learned || rating == 0)
     {
-        send_to_char ("You fail in the bestowal of your blessing\n\r",ch);
+        ch->send_to_char("You fail in the bestowal of your blessing\n\r");
 	use_mana(ch, mana / 2);
         LearnFromMistake(ch, SKILL_BLESSING, 1);
     }
@@ -167,7 +167,7 @@ void do_blessing(COMMAND_ARGS)
 
 	if (ch == dude)
 	{
-	    send_to_char("You bless yourself.\n\r", ch);
+	    ch->send_to_char("You bless yourself.\n\r");
 	    act("$n blesses $mself.",TRUE,ch,0,0,TO_ROOM);
 	}
 	else
@@ -177,7 +177,7 @@ void do_blessing(COMMAND_ARGS)
 	    act ("$n blesses you!",TRUE,ch,0,dude,TO_VICT);
 	}
 
-	send_to_char ("An awesome feeling of holy power overcomes you!\n\r",dude);
+	dude->send_to_char("An awesome feeling of holy power overcomes you!\n\r");
 	dude->update_pos();
     }
 
@@ -197,19 +197,19 @@ void do_lay_on_hands (COMMAND_ARGS)
 
     if (ch->alignment < 350) 
     {
-	send_to_char("You better shape up or no help from your diety.\n\r",ch);
+	ch->send_to_char("You better shape up or no help from your diety.\n\r");
 	return;
     }
   
     if (GET_HIT(victim) >= GET_MAX_HIT(victim)) 
     {
-	send_to_char("Don't try to heal what ain't hurt!\n\r",ch);
+	ch->send_to_char("Don't try to heal what ain't hurt!\n\r");
 	return;
     }
   
     if(GET_MANA(ch) < level)
     {
-	send_to_char("You don't have enough mana for that.\n\r", ch);
+	ch->send_to_char("You don't have enough mana for that.\n\r");
 	return;
     }
 
@@ -217,8 +217,7 @@ void do_lay_on_hands (COMMAND_ARGS)
     {
 	use_mana(ch, level / 2);
 
-	send_to_char("You never did get First Aid Merit Badge did you?\n\r",
-		     ch);
+	ch->send_to_char("You never did get First Aid Merit Badge did you?\n\r");
 
 	LearnFromMistake(ch, SKILL_LAY_ON_HANDS, 0);
     }
@@ -228,7 +227,7 @@ void do_lay_on_hands (COMMAND_ARGS)
 
 	if (ch == victim)
 	{
-	    send_to_char ("You lay hands on yourself.\n\r", ch);
+	    ch->send_to_char("You lay hands on yourself.\n\r");
 	    act ("$n lays hands on $mself.",TRUE, ch, 0, 0, TO_ROOM);
 	}
 	else
@@ -277,15 +276,14 @@ void do_holy_warcry (COMMAND_ARGS)
 	return;
 
     if(GET_ALIGNMENT(ch) < 350) {
-	send_to_char("You're too ashamed of your behavior to warcry.\n\r",ch);
+	ch->send_to_char("You're too ashamed of your behavior to warcry.\n\r");
 	return;
     }
 
     if(NewSkillSave(ch, dude, SKILL_HOLY_WARCRY, 0, IMM_SONIC))
     {
 	charge_mana(ch, SKILL_HOLY_WARCRY, FALSE);
-	send_to_char(
-"Your mighty warcry emerges from your throat as a tiny squeak.\n\r",ch);
+	ch->send_to_char("Your mighty warcry emerges from your throat as a tiny squeak.\n\r");
 	act("$n squeaks like a little mouse...how cute!",TRUE,ch,0,0,TO_ROOM);
 	if(IS_PC(ch))
 	    LearnFromMistake(ch, SKILL_HOLY_WARCRY, 0);

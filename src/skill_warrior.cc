@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:05 $
-*  $Revision: 1.53.2.2 $
+*  $Date: 2001/12/27 11:02:06 $
+*  $Revision: 1.53.2.2.2.1 $
 */
 #include "config.h"
 
@@ -59,19 +59,18 @@ void do_rescue(COMMAND_ARGS)
 	return;
 
     if (ch->fighting == victim->Ident()) {
-	send_to_char("How can you rescue someone you are trying to kill?\n\r",
-		     ch);
+	ch->send_to_char("How can you rescue someone you are trying to kill?\n\r");
 	return;
     }
 
     if(victim == ch)
     {
-	send_to_char("You rescue yourself, how heroic!\n\r", ch);
+	ch->send_to_char("You rescue yourself, how heroic!\n\r");
 	return;
     }
 
     if (victim->attackers >= 3) {
-	send_to_char("You can't get close enough to them to rescue!\n\r", ch);
+	ch->send_to_char("You can't get close enough to them to rescue!\n\r");
 	return;
     }
 
@@ -107,7 +106,7 @@ void do_rescue(COMMAND_ARGS)
     }
 
     use_move(ch, 10);
-    send_to_char("Banzai! To the rescue...\n\r", ch);
+    ch->send_to_char("Banzai! To the rescue...\n\r");
     act("You are rescued by $N, you are confused!", FALSE, victim, 0, ch, TO_CHAR);
     act("$n heroically rescues $N.", FALSE, ch, 0, victim, TO_NOTVICT);
 
@@ -135,18 +134,18 @@ void do_kick(COMMAND_ARGS)
 
   if (ch->attackers > 3) 
   {
-    send_to_char("There's no room to kick!\n\r",ch);
+    ch->send_to_char("There's no room to kick!\n\r");
     return;
   }
 
   if ((victim->Ident() != ch->fighting) && victim->attackers > 3) 
   {
-    send_to_char("You can't get close enough to them to kick!\n\r", ch);
+    ch->send_to_char("You can't get close enough to them to kick!\n\r");
     return;
   }
 
   if (MOUNTED(victim) && !IS_AFFECTED(ch, AFF_FLYING)) {
-    send_to_char("What are you going to do?  Jump up in the air, and kick them off their mount?\n\r", ch);
+    ch->send_to_char("What are you going to do?  Jump up in the air, and kick them off their mount?\n\r");
     return;
   }
 
@@ -209,12 +208,12 @@ void do_push(COMMAND_ARGS)
     return;
 
   if (ch->fighting) {
-    send_to_char("You're too busy fighting to try and push someone!\n\r", ch);
+    ch->send_to_char("You're too busy fighting to try and push someone!\n\r");
     return;
   }
 
   if (victim->attackers > 0) {
-    send_to_char("You can't get close enough to them to push!\n\r", ch);
+    ch->send_to_char("You can't get close enough to them to push!\n\r");
     return;
   }
 
@@ -224,28 +223,28 @@ void do_push(COMMAND_ARGS)
   }
 
   if (IS_SET(real_roomp(ch->in_room)->room_flags, NO_PUSH)) {
-    send_to_char("Some mystical force prevents you from pushing here.\n\r", ch);
+    ch->send_to_char("Some mystical force prevents you from pushing here.\n\r");
     return;
   }
 
   if (GET_POS(victim)!=POSITION_STANDING) {
-    send_to_char("That person is not in any position to be pushed.\n\r", ch);
+    ch->send_to_char("That person is not in any position to be pushed.\n\r");
     return;
   }
 
   if (victim->ridden_by) {
-    send_to_char("That creature is being ridden, and is unpushable.\n\r", ch);
+    ch->send_to_char("That creature is being ridden, and is unpushable.\n\r");
     return;
   }
 
   if (!*dir) {
-    send_to_char("Which direction do you wish to push them in?\n\r", ch);
+    ch->send_to_char("Which direction do you wish to push them in?\n\r");
     return;
   }
 
   dr=search_block(dir, dirs, FALSE);
   if (dr==-1) {
-    send_to_char("Push which way?\n\r", ch);
+    ch->send_to_char("Push which way?\n\r");
     return;
   }
 
@@ -253,7 +252,7 @@ void do_push(COMMAND_ARGS)
   
   if (!CAN_GO(rp, dr) || EXIT(rp, dr)->to_room==NOWHERE)
   {
-    send_to_char("There's no exit in that direction.\n\r", ch);
+    ch->send_to_char("There's no exit in that direction.\n\r");
     return;
   }
 
@@ -265,7 +264,7 @@ void do_push(COMMAND_ARGS)
     if (GET_MAX_LEVEL(victim)>GET_MAX_LEVEL(ch) ||
        number(1,101)>ch->skills[SKILL_PUSH].learned) {
 	LearnFromMistake(ch, SKILL_PUSH, FALSE);
-      send_to_char("You try to push, but just manage to annoy your victim!\n\r", ch);
+      ch->send_to_char("You try to push, but just manage to annoy your victim!\n\r");
       act("You become very angry as $n tries to push you around!",TRUE,ch,0,victim,TO_VICT);
       act("$n tries to push $N but only manages to anger $M!", TRUE,ch,0,victim,TO_ROOM);
       AddHated(victim, ch);
@@ -283,7 +282,7 @@ void do_push(COMMAND_ARGS)
   if (number(1,30)<((15+ch_str-vi_wt/30))) {
     if (number(1,9)<4 && !IS_PC(victim)) {
       act("$n is tired of being pushed around and attacks!",TRUE,victim,0,0,TO_ROOM);
-      send_to_char("You're tired of being pushed around and attack!\n\r", victim);
+      victim->send_to_char("You're tired of being pushed around and attack!\n\r");
       AddHated(victim, ch);
       ch->StartFight(victim, 0, true);
       return;
@@ -306,14 +305,13 @@ void do_berserk(COMMAND_ARGS)
 
     if(IS_AFFECTED(ch, AFF_BERSERK)) 
     {
-	send_to_char("You are already berserk!\n\r", ch);
+	ch->send_to_char("You are already berserk!\n\r");
 	return;
     }
 
     if (!victim)
     {
-	send_to_char("That would be a waste since you are not fighting.\n\r",
-		     ch);
+	ch->send_to_char("That would be a waste since you are not fighting.\n\r");
 	return;
     }
 
@@ -321,13 +319,13 @@ void do_berserk(COMMAND_ARGS)
     {
 	print_log("do_berserk found %s fighting mob that's gone",
 		  GET_NAME(ch));
-	send_to_char("Your opponent isn't here anymore...\n\r", ch);
+	ch->send_to_char("Your opponent isn't here anymore...\n\r");
 	return;
     }
 
     if (GET_MOVE(ch)<10)
     {
-	send_to_char("You are too low on movement to berserk.\n\r", ch);
+	ch->send_to_char("You are too low on movement to berserk.\n\r");
 	return;
     }
 
@@ -335,8 +333,7 @@ void do_berserk(COMMAND_ARGS)
 
     if (number(1, 101) > ch->skills[SKILL_BERSERK].learned) {
 	act("$n tries to go berserk but only succeeds in tiring $mself.",TRUE,ch,0,0,TO_ROOM);
-	send_to_char(
-"You try to go berserk but only succeed in tiring yourself.\n\r", ch);
+	ch->send_to_char("You try to go berserk but only succeed in tiring yourself.\n\r");
 	charge_mana(ch, SKILL_BERSERK, FALSE);
 	use_move(ch, 5);
 	if(IS_PC(ch))
@@ -345,7 +342,7 @@ void do_berserk(COMMAND_ARGS)
 	charge_mana(ch, SKILL_BERSERK, TRUE);
 	use_move(ch, 10);
 	SET_BIT(ch->affected_by, AFF_BERSERK);
-	send_to_char("You go BERSERK!\n\r", ch);
+	ch->send_to_char("You go BERSERK!\n\r");
 	act("$n's eyes glow madly, as $e starts foaming at the mouth!",
 	    TRUE,ch,0,0,TO_ROOM);
     }
@@ -419,7 +416,7 @@ void slam_into_wall( struct char_data *ch, struct room_direction_data *exitp)
     strcpy(doorname, "barrier");
   }
   print_ch(ch, "You slam against the %s with no effect\n\r", doorname);
-  send_to_char("OUCH!  That REALLY Hurt!\n\r", ch);
+  ch->send_to_char("OUCH!  That REALLY Hurt!\n\r");
   snprintf(buf, sizeof(buf),  "$n crashes against the %s with no effect\n\r", doorname);
   act(buf, FALSE, ch, 0, 0, TO_ROOM);
   use_hp(ch, number(1, 10) * 2);
@@ -440,7 +437,7 @@ void do_doorbash(COMMAND_ARGS)
 	return;
 
     if (GET_MOVE(ch) < 10) {
-	send_to_char("You don't have enough mobility to doorbash.\n\r", ch);
+	ch->send_to_char("You don't have enough mobility to doorbash.\n\r");
 	return;
     }
 
@@ -452,14 +449,14 @@ void do_doorbash(COMMAND_ARGS)
 
     exitp = EXIT(rp, dir);
     if (!exitp) {
-	send_to_char("You shouldn't have gotten here.\n\r", ch);
+	ch->send_to_char("You shouldn't have gotten here.\n\r");
 	return;
     }
 
     if (dir == UP) {
 	if (real_roomp(exitp->to_room)->sector_type == SECT_AIR &&
 	    !IS_AFFECTED(ch, AFF_FLYING)) {
-	    send_to_char("You have no way of getting there!\n\r", ch);
+	    ch->send_to_char("You have no way of getting there!\n\r");
 	    return;
 	}
     }
@@ -488,12 +485,11 @@ void do_doorbash(COMMAND_ARGS)
     */
     if (!ch->skills) 
     {
-	send_to_char("You're just a goofy mob.\n\r", ch);
+	ch->send_to_char("You're just a goofy mob.\n\r");
     }
     else if (!ch->skills[SKILL_DOORBASH].learned) 
     {
-	send_to_char("You just don't know the nuances of door-bashing.\n\r", 
-		     ch);
+	ch->send_to_char("You just don't know the nuances of door-bashing.\n\r");
 	slam_into_wall(ch, exitp);
     }
     else if ((roll = number(1, 100) > ch->skills[SKILL_DOORBASH].learned))
@@ -537,12 +533,12 @@ void do_disarm(COMMAND_ARGS)
 	return;
 
     if (GET_MOVE(ch) < 10) {
-	send_to_char("You don't have enough mobility to try and disarm.",ch);
+	ch->send_to_char("You don't have enough mobility to try and disarm.");
 	return;
     }
 
     if (ch->attackers > 3) {
-	send_to_char("There is no room to disarm!\n\r", ch);
+	ch->send_to_char("There is no room to disarm!\n\r");
 	return;
     }
 
@@ -556,7 +552,7 @@ void do_disarm(COMMAND_ARGS)
 
     if(!(w=FindObject(victim->equipment[WEAR_ONHAND])))
     {
-	send_to_char("They don't have a weapon you fool!\n\r", ch);
+	ch->send_to_char("They don't have a weapon you fool!\n\r");
 	return;
     }
 
@@ -606,7 +602,7 @@ void do_charge(COMMAND_ARGS)
 
     if(!MOUNTED(ch))
     {
-	send_to_char("You must be mounted to charge.\n\r", ch);
+	ch->send_to_char("You must be mounted to charge.\n\r");
 	return;
     }
 
@@ -614,31 +610,31 @@ void do_charge(COMMAND_ARGS)
     w_type = Getw_type(wielded);
     if(w_type != TYPE_SPEAR)
     {
-	send_to_char("You need a spear or lance for this.\n\r", ch);
+	ch->send_to_char("You need a spear or lance for this.\n\r");
 	return;
     }
 
     if(!(targ = get_char_linear(ch, argument, &range, &dir)))
     {
-	send_to_char("There's nobody around by that name.\n\r", ch);
+	ch->send_to_char("There's nobody around by that name.\n\r");
 	return;
     }
 
     if(range != 1)
     {
-	send_to_char("You can only charge into adjacent rooms.\n\r", ch);
+	ch->send_to_char("You can only charge into adjacent rooms.\n\r");
 	return;
     }
 
     if(targ->check_peaceful(""))
     {
-	send_to_char("It's too peaceful and serene there.\n\r", ch);
+	ch->send_to_char("It's too peaceful and serene there.\n\r");
 	return;
     }
 
     if(targ->attackers > 0)
     {
-	send_to_char("There's not enough room around them.\n\r", ch);
+	ch->send_to_char("There's not enough room around them.\n\r");
 	return;
     }
 
@@ -653,7 +649,7 @@ void do_charge(COMMAND_ARGS)
 
 	if(GET_MOVE(ch) < 25 )
 	{
-	    send_to_char("You're far too tired to be charging about.\n\r", ch);
+	    ch->send_to_char("You're far too tired to be charging about.\n\r");
 	    return;
 	}
 	else // charge em some movement
@@ -690,7 +686,7 @@ void do_charge(COMMAND_ARGS)
 	{
 	    act("$n is thrown from their mount.",
 		TRUE, ch, NULL, NULL, TO_ROOM);
-	    send_to_char("You are dismounted in your charge.\n\r", ch);
+	    ch->send_to_char("You are dismounted in your charge.\n\r");
 
 	    Dismount(ch, POSITION_SITTING);
 	    WAIT_STATE(ch, PULSE_VIOLENCE * 2);
@@ -759,7 +755,7 @@ void do_charge(COMMAND_ARGS)
     {
 	act("$n is knocked off their feet.",
 	    TRUE, targ, NULL, NULL, TO_ROOM);
-	send_to_char("You are knocked on your keister.\n\r", targ);
+	targ->send_to_char("You are knocked on your keister.\n\r");
 
 	targ->position = POSITION_SITTING;
 	WAIT_STATE(targ, PULSE_VIOLENCE);
@@ -911,7 +907,7 @@ void forge_weapon(struct char_data *ch, char* args)
     args = one_argument(args, buf); // find out what they want to make
     if(!buf[0])
     {
-	send_to_char("forge what?\n\r", ch);
+	ch->send_to_char("forge what?\n\r");
 	return;
     }
 
@@ -922,7 +918,7 @@ void forge_weapon(struct char_data *ch, char* args)
 	;
     if(!info->keyword)
     {
-	send_to_char("You can't figure out how to forge that.\n\r", ch);
+	ch->send_to_char("You can't figure out how to forge that.\n\r");
 	return;
     }
 
@@ -942,7 +938,7 @@ void forge_weapon(struct char_data *ch, char* args)
 	// did they have it?
 	if(count < info->ore)
 	{
-	    send_to_char("You haven't got enough ore to make that.\n\r", ch);
+	    ch->send_to_char("You haven't got enough ore to make that.\n\r");
 	    return;
 	}
 
@@ -971,8 +967,7 @@ void christen_weapon(struct char_data *ch, const char* args)
     args = one_argument(args, buf);
     if(!*buf)
     {
-	send_to_char(
-"Yes, yes, christen it we must, but what must we christen?\n\r", ch);
+	ch->send_to_char("Yes, yes, christen it we must, but what must we christen?\n\r");
 	return;
     }
 
@@ -980,7 +975,7 @@ void christen_weapon(struct char_data *ch, const char* args)
     obj_data* weapon = get_obj_vis_accessible(ch, buf);
     if(!weapon)
     {
-	send_to_char("You don't seem to have one handy.\n\r", ch);
+	ch->send_to_char("You don't seem to have one handy.\n\r");
 	return;
     }
 
@@ -988,7 +983,7 @@ void christen_weapon(struct char_data *ch, const char* args)
     if(!IS_SET(weapon->extra_flags, ITEM_PLAYER_MADE) ||
        weapon->loader != real_character(ch)->name)
     {
-	send_to_char("You can only christen weapons you made.\n\r", ch);
+	ch->send_to_char("You can only christen weapons you made.\n\r");
 	return;
     }
 
@@ -997,8 +992,7 @@ void christen_weapon(struct char_data *ch, const char* args)
     strip_pad(buf);
     if(!*buf)
     {
-	send_to_char("Har har, I get to make up me own name fer it?\n\r",
-		     ch);
+	ch->send_to_char("Har har, I get to make up me own name fer it?\n\r");
 	return;
     }
 
@@ -1021,20 +1015,20 @@ void repair_weapon(char_data* ch, obj_data* obj)
 {
     if(IS_SET(obj->extra_flags, ITEM_PLAYER_MADE))
     {
-	send_to_char("That can't be repaired.\n\r", ch);
+	ch->send_to_char("That can't be repaired.\n\r");
 	return;
     }
 
     obj_data* nw = make_object(obj->item_number, REAL);
     if(!nw)
     {
-	send_to_char("You've never seen one before.\n\r", ch);
+	ch->send_to_char("You've never seen one before.\n\r");
 	return;
     }
 
     if(nw->value[2] <= obj->value[2])
     {
-	send_to_char("It looks fine to you.\n\r", ch);
+	ch->send_to_char("It looks fine to you.\n\r");
 	obj->value[2] = nw->value[2];
 	goto done;
     }
@@ -1074,7 +1068,7 @@ void repair_armor(char_data* ch, obj_data* obj)
 {
     if(obj->value[0] >= obj->value[1])
     {
-	send_to_char("It looks just fine to you.\n\r", ch);
+	ch->send_to_char("It looks just fine to you.\n\r");
 	obj->value[0] = obj->value[1];
 	return;
     }
@@ -1111,14 +1105,14 @@ void warrior_repair(struct char_data *ch, char* args)
     args = one_argument(args, buf);
     if(!*buf)
     {
-	send_to_char("Repair what?\n\r", ch);
+	ch->send_to_char("Repair what?\n\r");
 	return;
     }
 
     obj_data* obj = get_obj_vis_accessible(ch, buf);
     if(!obj)
     {
-	send_to_char("You can't find anything like that.\n\r", ch);
+	ch->send_to_char("You can't find anything like that.\n\r");
 	return;
     }
     
@@ -1127,7 +1121,7 @@ void warrior_repair(struct char_data *ch, char* args)
     case ITEM_WEAPON:	repair_weapon(ch, obj);		break;
     case ITEM_ARMOR:	repair_armor(ch, obj);		break;
     default:
-	send_to_char("You haven't a clue how to fix it.\n\r", ch);
+	ch->send_to_char("You haven't a clue how to fix it.\n\r");
     }
 }
 
@@ -1162,15 +1156,14 @@ void do_compare(COMMAND_ARGS)
 
     if(!HasClass(ch, CLASS_WARRIOR))
     {
-	send_to_char("You don't have the experience necessary to judge.\n\r", 
-		     ch);
+	ch->send_to_char("You don't have the experience necessary to judge.\n\r");
 	return;
     }
 
     argument = one_argument(argument, buf);
     if(!*buf)
     {
-	send_to_char("Compare what?\n\r", ch);
+	ch->send_to_char("Compare what?\n\r");
 	return;
     }
     if((item1 = get_obj_vis_accessible(ch, buf)) == NULL)
@@ -1182,7 +1175,7 @@ void do_compare(COMMAND_ARGS)
     argument = one_argument(argument, buf);
     if(!*buf)
     {
-	send_to_char("Compare it to what?\n\r", ch);
+	ch->send_to_char("Compare it to what?\n\r");
 	return;
     }
     if((item2 = get_obj_vis_accessible(ch, buf)) == NULL)
@@ -1193,7 +1186,7 @@ void do_compare(COMMAND_ARGS)
 
     if(item1->type_flag != item2->type_flag)
     {
-	send_to_char("You can't compare them.\n\r", ch);
+	ch->send_to_char("You can't compare them.\n\r");
 	return;
     }
 
@@ -1212,7 +1205,7 @@ void do_compare(COMMAND_ARGS)
 	break;
 
     default:
-	send_to_char("You can't compare them.\n\r", ch);
+	ch->send_to_char("You can't compare them.\n\r");
 	return;
     }
 
@@ -1223,7 +1216,7 @@ void do_compare(COMMAND_ARGS)
 	act("You think $p would serve you better.",
 	    FALSE, ch, item2, NULL, TO_CHAR);
     else
-	send_to_char("You think they'd serve you equally well.\n\r", ch);
+	ch->send_to_char("You think they'd serve you equally well.\n\r");
 
     if(item1->affected[0].location != 0)
 	act("$p seems to have some magical properties.",

@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1996 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 1999/12/08 08:57:19 $						  *
-*  $Revision: 1.7 $							  *
+*  $Author: smith $							  *
+*  $Date: 2001/12/09 14:23:28 $						  *
+*  $Revision: 1.8 $							  *
 */
 
 #include <sys/time.h>
@@ -97,5 +97,5 @@ void tr_dump_char(struct char_data* ch, struct time_record* rec, int count)
 		(i % 2) ? "\n\r" : "      ");
     }
     if(i % 2)
-	send_to_char("\n\r", ch);
+	ch->send_to_char("\n\r");
 }

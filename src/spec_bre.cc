@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:05 $
-*  $Revision: 1.13.2.1 $
+*  $Date: 2001/12/27 11:02:06 $
+*  $Revision: 1.13.2.1.2.1 $
 */
 #include "config.h"
 
@@ -91,12 +91,12 @@ bool use_breath(struct char_data* ch, const char* argument, int cmd)
 	return FALSE;
 
     if (GET_RACE(ch) != RACE_DRAGON) {
-	send_to_char("You aren't a dragon. Try not brushing for a while if you want killer breath.\n\r", ch);
+	ch->send_to_char("You aren't a dragon. Try not brushing for a while if you want killer breath.\n\r");
 	return FALSE;
     }
 
     if (IS_AFFECTED(ch, AFF_CHARM)) {
-	send_to_char("You are too indecisive to do it.\n\r",ch);
+	ch->send_to_char("You are too indecisive to do it.\n\r");
 	return FALSE;
     }
 

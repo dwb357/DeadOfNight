@@ -3,8 +3,8 @@
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:01 $
-*  $Revision: 1.20.2.2 $
+*  $Date: 2001/12/27 11:02:02 $
+*  $Revision: 1.20.2.2.2.1 $
 */
 
 #include "config.h"
@@ -247,7 +247,7 @@ void TrapTeleport(char_data *v)
   int to_room;
 
   if (saves_spell(v,SAVING_SPELL, 0)) {
-    send_to_char("You feel strange, but the effect fades.\n\r",v);
+    v->send_to_char("You feel strange, but the effect fades.\n\r");
     return;
   } 
 
@@ -282,7 +282,7 @@ void TrapSleep(char_data *v)
 	    SET_POS(v, POSITION_SLEEPING);
     }
   } else {
-    send_to_char("You feel sleepy,but you recover\n\r",v);
+    v->send_to_char("You feel sleepy,but you recover\n\r");
   }
 
 }
@@ -355,7 +355,7 @@ void do_death_trap(char_data* v)
     
     v->char_from_room();
 
-    send_to_char("You bite the big one in a DT!\n\r", v);
+    v->send_to_char("You bite the big one in a DT!\n\r");
     v->char_to_room(ROOM_PORTAL);
 
     SaveChar(NULL, v, AUTO_RENT, TRUE);

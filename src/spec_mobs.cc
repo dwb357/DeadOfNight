@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:21:13 $
-*  $Revision: 1.125.2.3 $
+*  $Date: 2001/12/27 11:02:07 $
+*  $Revision: 1.125.2.3.2.1 $
 */
 
 #include "config.h"
@@ -460,8 +460,7 @@ int green_slime(char_data* targ, char_data *ch,
 	CHAR_IN_CHARLIST(cons, real_roomp(targ->in_room)->people)
 	    if((!IS_NPC(cons)) && !IS_IMMORTAL(cons))
 	    {
-		send_to_char(
-		    "A mass of slime erupts, covering your body!", cons);
+		cons->send_to_char("A mass of slime erupts, covering your body!");
 		cast_spell(SPELL_ACID_BLAST, GET_MAX_LEVEL(targ), targ,
 			   "", SPELL_TYPE_SPELL, cons, 0);
 		found = TRUE;
@@ -1631,7 +1630,7 @@ int StatTeller(char_data* targ, char_data *ch,
 	     ** randomly tells a player 3 of his/her stats.. for a price
 	     */
 	    if (GET_GOLD(ch)< 1000) {
-		send_to_char("You do not have the money to pay me.\n\r", ch);
+		ch->send_to_char("You do not have the money to pay me.\n\r");
 		return(TRUE);
 	    } else {
 		GET_GOLD(ch)-=1000;
@@ -1649,7 +1648,7 @@ int StatTeller(char_data* targ, char_data *ch,
 		print_ch(ch, "CON: %d, INT: %d , WIS: %d \n\r", GET_CON(ch), GET_INT(ch), GET_WIS(ch));
 		break;
 	    default:
-		send_to_char("We are experiencing Technical difficulties\n\r", ch);
+		ch->send_to_char("We are experiencing Technical difficulties\n\r");
 	    }
 	    return(TRUE);
 	}
@@ -1738,7 +1737,7 @@ int ThrowerMob(char_data* targ, char_data *ch,
     case occurCommand:
 	if(targ->in_room == 13912 && cmd == 1)
 	{
-	    send_to_char("The Troll blocks your way.\n\r", ch);
+	    ch->send_to_char("The Troll blocks your way.\n\r");
 	    return(TRUE);
 	}
 	break;
@@ -2643,7 +2642,7 @@ int constrictor_snake(char_data* targ, char_data *ch, OccurType type,
 // if its already bound, constrict it.
 	    dam=dice(GET_MAX_LEVEL(targ), 10);
 
-	    send_to_char("You contract...\n\r", targ);
+	    targ->send_to_char("You contract...\n\r");
 	    act("$n contracts...",TRUE,targ,0,0,TO_ROOM);
 	    if (saves_spell(vict, SAVING_SPELL, 0))
 	      dam/=2;
@@ -3346,7 +3345,7 @@ int liquid_proc(char_data* targ, char_data *ch,
 	if(targ != get_char_room_vis(ch, (char *) arg)) // not targeting pool
 	    return FALSE;
 	
-	send_to_char("The pool seems almost alive as the murky liquid swirls about.\n\r", ch);
+	ch->send_to_char("The pool seems almost alive as the murky liquid swirls about.\n\r");
 	act("$n looks curiously at $N.",TRUE,ch,0,targ,TO_ROOM);
 	act("$n looks curiously at you.",TRUE,ch,0,targ,TO_VICT);
 	return (TRUE);
@@ -3362,7 +3361,7 @@ int liquid_proc(char_data* targ, char_data *ch,
 	    return (FALSE);
 	}
 
-    send_to_char("You can't do much of anything in this form.\n\r", targ);
+    targ->send_to_char("You can't do much of anything in this form.\n\r");
     return (TRUE);
 }
 
@@ -3403,7 +3402,7 @@ int cocoon_proc(char_data* targ, char_data *ch,
 	use_hp(targ, -hit_gain(targ));
 	use_mana(targ, -mana_gain(targ));
 	use_move(targ, -move_gain(targ));
-	send_to_char("You regenerate...\n\r", targ);
+	targ->send_to_char("You regenerate...\n\r");
 	return (TRUE);
     }	    
     if(type != occurCommand)
@@ -3417,16 +3416,14 @@ int cocoon_proc(char_data* targ, char_data *ch,
 	if(targ != get_char_room_vis(ch, (char *) arg)) // not targeting pool
 	    return FALSE;
 	
-	send_to_char(
-"The cocoon pulsates slowly and you see movement through its skin.\n\r", 
-		     ch);
+	ch->send_to_char("The cocoon pulsates slowly and you see movement through its skin.\n\r");
 	act("$n examines $N.",TRUE,ch,0,targ,TO_ROOM);
 	act("$n examines you closely.",TRUE,ch,0,targ,TO_VICT);
 	return (TRUE);
     }
 
     if (!cmd)
-	return (FALSE);
+	return FALSE;
 
     for(x = legal ; *x ; ++x)
 	if (*x == cmd) {
@@ -3435,7 +3432,7 @@ int cocoon_proc(char_data* targ, char_data *ch,
 	    return (FALSE);
 	}
 
-    send_to_char("You can't do much in this regenerative state.\n\r", targ);
+    targ->send_to_char("You can't do much in this regenerative state.\n\r");
     return (TRUE);
 }
 
@@ -3543,7 +3540,7 @@ int sugar_plum(char_data* targ, char_data *ch,
 	{
 	    act("$n feels lost and alone and goes home.",
 		TRUE, targ, NULL, NULL, TO_ROOM);
-	    send_to_char("Abandoned, you go home.\n\r", targ);
+	    targ->send_to_char("Abandoned, you go home.\n\r");
 	    extract_char(targ);
 	    return true;
 	}
@@ -3626,7 +3623,7 @@ int pawn_owner (char_data* owner, char_data *ch,
   
 	if (IS_OBJ_STAT(obj, ITEM_NODROP)) 
 	{
-	    send_to_char("You can't let go of it, it must be CURSED!\n\r", ch);
+	    ch->send_to_char("You can't let go of it, it must be CURSED!\n\r");
 	    return TRUE;
 	}
 
@@ -3678,7 +3675,7 @@ int pawn_owner (char_data* owner, char_data *ch,
   
 	if (IS_OBJ_STAT(obj, ITEM_NODROP)) 
 	{
-	    send_to_char("You can't let go of it, it must be CURSED!\n\r", ch);
+	    ch->send_to_char("You can't let go of it, it must be CURSED!\n\r");
 	    return TRUE;
 	}
 
@@ -3713,7 +3710,7 @@ int pawn_owner (char_data* owner, char_data *ch,
 	obj_from_char(obj);
 	if (obj == NULL) 
 	{
-	    send_to_char("As far as I am concerned, you are out..\n\r", ch);
+	    ch->send_to_char("As far as I am concerned, you are out..\n\r");
 	    return TRUE;
 	}
 

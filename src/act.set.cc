@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/12/21 18:34:13 $
-*  $Revision: 1.47 $
+*  $Author: smith $
+*  $Date: 2001/12/25 14:03:42 $
+*  $Revision: 1.45.2.1 $
 */
 
 #include "config.h"
@@ -305,7 +305,7 @@ static void set_variable(struct char_data* ch,
 	    else if(!strcmp(arg, "on"))
 		*ptr |= var->extra;
 	    else
-		send_to_char("argument must be \"on\" or \"off\"\n\r", ch);
+		ch->send_to_char("argument must be \"on\" or \"off\"\n\r");
 	}
 	break;
 
@@ -425,25 +425,25 @@ static void show_all_variables(struct char_data* ch,
 	    }
 	    else
 	    {
-		send_to_char("\n\r", ch);
+		ch->send_to_char("\n\r");
 		width = 0;
 	    }
 	}
     }
 
     if(width)
-	send_to_char("\n\r", ch);
+	ch->send_to_char("\n\r");
 }
 
 static void set_usage(struct char_data* ch, int cmd)
 {
     if(cmd == 194)
-	send_to_char("usage: oset <char> <variable> [<value>]\n\r", ch);
+	ch->send_to_char("usage: oset <char> <variable> [<value>]\n\r");
     else
-	send_to_char("usage: set <variable> [<value>]\n\r", ch);
-    send_to_char("  <variable> may be one of:\n\r", ch);
+	ch->send_to_char("usage: set <variable> [<value>]\n\r");
+    ch->send_to_char("  <variable> may be one of:\n\r");
     show_variables(ch);
-    send_to_char("  omit <value> to display the current value\n\r", ch);
+    ch->send_to_char("  omit <value> to display the current value\n\r");
 }
 
 void do_mortal_set(COMMAND_ARGS)
@@ -462,13 +462,13 @@ void do_mortal_set(COMMAND_ARGS)
 	}
 	else if(!(vict = get_char_vis(ch, name)))
 	{
-	    send_to_char("Can't find them anywhere\n\r", ch);
+	    ch->send_to_char("Can't find them anywhere\n\r");
 	    return;
 	}
 
 	if((GET_TRUST(ch) <= GET_TRUST(vict)) && (ch != vict))
 	{
-	    send_to_char("You can't do that!\n\r", ch);
+	    ch->send_to_char("You can't do that!\n\r");
 	    return;
 	}
     }
@@ -477,7 +477,7 @@ void do_mortal_set(COMMAND_ARGS)
     
     if(!IS_PC(vict))
     {
-	send_to_char("Not for monsters, sorry.\n\r", vict);
+	vict->send_to_char("Not for monsters, sorry.\n\r");
 	return;
     }
 
@@ -494,7 +494,7 @@ void do_mortal_set(COMMAND_ARGS)
     else if((GET_MAX_LEVEL(ch) < var->level) ||
 	    (GET_TRUST(ch) < var->trust))
     {
-	send_to_char("Not yet shorty\n\r", ch);
+	ch->send_to_char("Not yet shorty\n\r");
     }
     else
     {
@@ -505,7 +505,7 @@ void do_mortal_set(COMMAND_ARGS)
 	    set_variable(ch, vict, var, argument);
 
 	show_variable(ch, vict, var);
-	send_to_char("\n\r", ch);
+	ch->send_to_char("\n\r");
     }
 }
 
@@ -519,12 +519,12 @@ static int var_name(struct char_data* ch,
     
     if(IS_NPC(vict) && (GET_TRUST(ch) == 0))
     {
-	send_to_char("Nah, mobs like they're OWN names\n\r", ch);
+	ch->send_to_char("Nah, mobs like they're OWN names\n\r");
 	return 1;
     }
 
     if( vict == ch && IS_SET(vict->flags, PLR_NOTITLE) && GET_TRUST(ch) == 0) {
-      send_to_char("You don't seem able to do that anymore.\n\r", ch );
+      ch ->send_to_char("You don't seem able to do that anymore.\n\r");
       return 1;
     }
 
@@ -624,7 +624,7 @@ static int var_home(struct char_data* ch,
     int home = strcmp(".", arg) ? atoi(arg) : ch->in_room;
 
     if((0 == home) || !real_roomp(home))
-	send_to_char("Not a valid room.\n\r", ch);
+	ch->send_to_char("Not a valid room.\n\r");
     else
         vict->hometown = home;
 
@@ -668,7 +668,7 @@ static int var_legend(struct char_data* ch,
         remove_char_from_hero_list(vict);
     }
     else
-	send_to_char("argument must be \"on\" or \"off\"\n\r", ch);
+	ch->send_to_char("argument must be \"on\" or \"off\"\n\r");
 
     return 1;
 }

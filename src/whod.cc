@@ -6,9 +6,9 @@
 *		      robert@diku.dk (Robert Martin-Legene),             *
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2000/10/18 23:16:53 $						  *
-*  $Revision: 1.11 $							  *
+*  $Author: smith $							  *
+*  $Date: 2001/12/09 14:23:28 $						  *
+*  $Revision: 1.12 $							  *
 \************************************************************************/
 
 #include "config.h"
@@ -137,46 +137,46 @@ void do_whod (struct char_data *ch, const char *arg, int cmd)
   
   half_chop(arg, buf, tmp);
   if (!*buf) {
-    send_to_char("Current WHOD mode:\n\r------------------\n\r", ch);
+    ch->send_to_char("Current WHOD mode:\n\r------------------\n\r");
     sprintbit((long) whod_mode,modes, buf);
     strcat(buf,"\n\r");
-    send_to_char(buf,ch);
+    ch->send_to_char(buf);
     return;
   }
   
   if ((bit = old_search_block(buf,0,strlen(buf),modes,FALSE)) == -1) {
-    send_to_char("That mode does not exist.\n\rAvailable modes are:\n\r", ch);
+    ch->send_to_char("That mode does not exist.\n\rAvailable modes are:\n\r");
     *buf='\0';
     for (bit = 0; *modes [bit] != '\n'; bit++) {
       strcat(buf,modes[bit]);
       strcat(buf," ");
     }
     strcat(buf,"\n\r");
-    send_to_char(buf,ch);
+    ch->send_to_char(buf);
     return;
   }
 
   bit--; /* Is bit no + 1 */
   if (SHOW_ON == 1<<bit) {
     if (IS_SET(whod_mode,SHOW_ON))
-      send_to_char("WHOD already turned on.\n\r",ch);
+      ch->send_to_char("WHOD already turned on.\n\r");
     else {
       if (IS_SET(whod_mode,SHOW_OFF)) {
 	REMOVE_BIT(whod_mode,SHOW_OFF);
 	SET_BIT(whod_mode,SHOW_ON);
-	send_to_char("WHOD turned on.\n\r",ch);
+	ch->send_to_char("WHOD turned on.\n\r");
 	print_log("WHOD turned on by %s.",GET_NAME(ch));
       }
     }
   } else {
     if (SHOW_OFF == 1<<bit) {
       if (IS_SET(whod_mode,SHOW_OFF))
-        send_to_char("WHOD already turned off.\n\r",ch);
+        ch->send_to_char("WHOD already turned off.\n\r");
       else {
 	if (IS_SET(whod_mode,SHOW_ON)) {
 	  REMOVE_BIT(whod_mode,SHOW_ON);
 	  SET_BIT(whod_mode,SHOW_OFF);
-          send_to_char("WHOD turned off.\n\r",ch);
+          ch->send_to_char("WHOD turned off.\n\r");
           print_log("WHOD turned off by %s.",GET_NAME(ch));
 	}
       }
@@ -184,7 +184,7 @@ void do_whod (struct char_data *ch, const char *arg, int cmd)
       if (IS_SET(whod_mode,1<<bit)) {
 	  snprintf(buf, sizeof(buf), "%s will not be shown on WHOD.\n\r",modes[bit]);
 	*buf = toupper(*buf);
-        send_to_char(buf,ch);
+        ch->send_to_char(buf);
 	snprintf(buf, sizeof(buf),  "%s removed from WHOD by %s.", modes [bit],GET_NAME(ch));
 	*buf = toupper(*buf);
         LOG(buf);
@@ -193,7 +193,7 @@ void do_whod (struct char_data *ch, const char *arg, int cmd)
       } else {
 	  snprintf(buf, sizeof(buf), "%s will now be shown on WHOD.\n\r",modes[bit]);
 	*buf = toupper(*buf);
-        send_to_char(buf, ch);
+        ch->send_to_char(buf);
 	snprintf(buf, sizeof(buf), "%s added to WHOD by %s.",modes[bit],GET_NAME(ch));
 	*buf = toupper(*buf);
         LOG(buf);

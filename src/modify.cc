@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/13 21:56:20 $
-*  $Revision: 1.17 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.18 $
 ************************************************************************ */
 
 #include "config.h"
@@ -161,7 +161,7 @@ void string_add(struct descriptor_data *d, char *str)
     
     if ((len + olen) > d->max_str)
     {
-	send_to_char("String too long - Truncated.\n\r", d->character);
+	d->character->send_to_char("String too long - Truncated.\n\r");
 	len = d->max_str - olen;
 	buf[len] = 0;
 	terminator = 1;
@@ -240,10 +240,10 @@ void do_describe(COMMAND_ARGS)
 {
     if(IS_NPC(ch))
     {
-	send_to_char("You're just a mob!\n\r", ch);
+	ch->send_to_char("You're just a mob!\n\r");
 	return;
     }
-    send_to_char("Enter description, terminate with @\n\r", ch);
+    ch->send_to_char("Enter description, terminate with @\n\r");
     ch->description = "";
     ch->desc->sstr = &ch->description;
     ch->desc->max_str = 256;
@@ -261,21 +261,21 @@ void edit_string(
     {
 	if(strlen(source) > maxlen)
 	{
-	    send_to_char("String too long: truncated\n\r", ch);
+	    ch->send_to_char("String too long: truncated\n\r");
 	    source[maxlen - 1] = 0;
 	}
 	
 	CREATE(*target, char, strlen(source) + 1);
 	strcpy(*target, source);
 
-	send_to_char("Ok.\n\r", ch);
+	ch->send_to_char("Ok.\n\r");
     }
     else
     {
 	ch->desc->str = target;
 	ch->desc->max_str = maxlen;
 
-	send_to_char("Enter string. terminate with '@'.\n\r", ch);
+	ch->send_to_char("Enter string. terminate with '@'.\n\r");
     }
 }
 
@@ -287,13 +287,13 @@ void edit_string(
     {
 	if(strlen(source) > maxlen)
 	{
-	    send_to_char("String too long: truncated\n\r", ch);
+	    ch->send_to_char("String too long: truncated\n\r");
 	    source[maxlen - 1] = 0;
 	}
 	
 	*target = source;
 
-	send_to_char("Ok.\n\r", ch);
+	ch->send_to_char("Ok.\n\r");
     }
     else
     {
@@ -302,7 +302,7 @@ void edit_string(
 	ch->desc->sstr = target;
 	ch->desc->max_str = maxlen;
 
-	send_to_char("Enter string. terminate with '@'.\n\r", ch);
+	ch->send_to_char("Enter string. terminate with '@'.\n\r");
     }
 }
 
@@ -321,15 +321,13 @@ void do_string(COMMAND_ARGS)
   
     if (type == TP_ERROR)
     {
-	send_to_char(
-"Syntax:\n\rstring ('obj'|'char') <name> <field> [<string>].\n\r",
-		     ch);
+	ch->send_to_char("Syntax:\n\rstring ('obj'|'char') <name> <field> [<string>].\n\r");
 	return;
     }
   
     if (!field)	
     {
-	send_to_char("No field by that name. Try 'help string'.\n\r", ch);
+	ch->send_to_char("No field by that name. Try 'help string'.\n\r");
 	return;
     }
   
@@ -338,7 +336,7 @@ void do_string(COMMAND_ARGS)
 	/* locate the beast */
 	if (!(mob = get_char_vis(ch, name))) 
 	{
-	    send_to_char("I don't know anyone by that name...\n\r", ch);
+	    ch->send_to_char("I don't know anyone by that name...\n\r");
 	    return;
 	}
     
@@ -347,7 +345,7 @@ void do_string(COMMAND_ARGS)
 	case 1:
 	    if (!*string) 
 	    {
-		send_to_char("You have to supply a name!\n\r", ch);
+		ch->send_to_char("You have to supply a name!\n\r");
 		return;
 	    }
 
@@ -355,14 +353,12 @@ void do_string(COMMAND_ARGS)
 	    {
 		if(GET_TRUST(ch) < TRUST_IMP)
 		{
-		    send_to_char("You can't change that field for players.",
-				 ch);
+		    ch->send_to_char("You can't change that field for players.");
 		    return;
 		}
 		if(IS_NPC(mob))
 		{
-		    send_to_char("You can't change that field for polies.",
-				 ch);
+		    ch->send_to_char("You can't change that field for polies.");
 		    return;
 		}
 #if 0
@@ -375,14 +371,13 @@ void do_string(COMMAND_ARGS)
 #endif
 		if(parse_name(string, string))
 		{
-		    send_to_char("That's not a legal character name!", ch);
+		    ch->send_to_char("That's not a legal character name!");
 		    return;
 		}
 		mob->name = string;
 		mob->short_descr = mob->name;
 		do_save(mob, "", 69);
-		send_to_char(
-"WARNING: You have changed the name of a player!\n\r", ch);
+		ch->send_to_char("WARNING: You have changed the name of a player!\n\r");
 	    }
 	    else
 		edit_string(ch, &mob->name, string, length[field - 1]);
@@ -391,13 +386,13 @@ void do_string(COMMAND_ARGS)
 	case 2:
 	    if (!IS_NPC(mob) && (GET_TRUST(ch) < TRUST_LORD))
 	    {
-		send_to_char("That field is for monsters only.\n\r", ch);
+		ch->send_to_char("That field is for monsters only.\n\r");
 		return;
 	    }
 
 	    if (!*string) 
 	    {
-		send_to_char("You have to supply a description!\n\r", ch);
+		ch->send_to_char("You have to supply a description!\n\r");
 		return;
 	    }
 	    edit_string(ch, &mob->short_descr, string, length[field - 1]);
@@ -406,7 +401,7 @@ void do_string(COMMAND_ARGS)
 	case 3:
 	    if (!IS_NPC(mob)) 
 	    {
-		send_to_char("That field is for monsters only.\n\r", ch);
+		ch->send_to_char("That field is for monsters only.\n\r");
 		return;
 	    }
 	    edit_string(ch, &mob->long_descr, string, length[field - 1]);
@@ -419,7 +414,7 @@ void do_string(COMMAND_ARGS)
 	case 5:
 	    if (IS_NPC(mob))  
 	    {
-		send_to_char("Monsters have no titles.\n\r",ch);
+		ch->send_to_char("Monsters have no titles.\n\r");
 		return;
 	    }
 
@@ -427,8 +422,7 @@ void do_string(COMMAND_ARGS)
 		edit_string(ch, &mob->title, string, length[field - 1]);
 	    else 
 	    {
-		send_to_char(
-"Sorry, can't set the title of someone of higher level.\n\r", ch);
+		ch->send_to_char("Sorry, can't set the title of someone of higher level.\n\r");
 		return;
 	    }
 	    break;
@@ -436,8 +430,7 @@ void do_string(COMMAND_ARGS)
 	case 7:
             if(IS_PC(mob)) 
 	    {
-              send_to_char(
-"You can't make people make noise! Use force you dolt!\n\r",ch);
+              ch->send_to_char("You can't make people make noise! Use force you dolt!\n\r");
               return;
             }
 	    edit_string(ch, &mob->sounds, string, length[field - 1]);
@@ -446,15 +439,14 @@ void do_string(COMMAND_ARGS)
 	case 8:
             if(IS_PC(mob)) 
 	    {
-		send_to_char(
-"You can't make people make noise! Use force you dolt!\n\r",ch);
+		ch->send_to_char("You can't make people make noise! Use force you dolt!\n\r");
 		return;
             }
 	    edit_string(ch, &mob->distant_snds, string, length[field - 1]);
             break;
 
 	default:
-	    send_to_char("That field is undefined for monsters.\n\r", ch);
+	    ch->send_to_char("That field is undefined for monsters.\n\r");
 	    return;
 	    break;
 	}
@@ -464,7 +456,7 @@ void do_string(COMMAND_ARGS)
 	/* locate the object */
 	if (!(obj = get_obj_vis(ch, name)))    	
 	{
-	    send_to_char("Can't find such a thing here..\n\r", ch);
+	    ch->send_to_char("Can't find such a thing here..\n\r");
 	    return;
 	}
     
@@ -472,7 +464,7 @@ void do_string(COMMAND_ARGS)
 	case 1: 
 	    if (!*string) 
 	    {
-		send_to_char("You have to supply a keyword.\n\r", ch);
+		ch->send_to_char("You have to supply a keyword.\n\r");
 		return;
 	    }
 	    edit_string(ch, &obj->name, string, length[field - 1]);
@@ -481,7 +473,7 @@ void do_string(COMMAND_ARGS)
 	case 2: 
 	    if (!*string) 
 	    {
-		send_to_char("You have to supply a keyword.\n\r", ch);
+		ch->send_to_char("You have to supply a keyword.\n\r");
 		return;
 	    }
 	    edit_string(ch, &obj->short_description, 
@@ -495,7 +487,7 @@ void do_string(COMMAND_ARGS)
 	case 4:
 	    if (!*string)  	
 	    {
-		send_to_char("You have to supply a keyword.\n\r", ch);
+		ch->send_to_char("You have to supply a keyword.\n\r");
 		return;
 	    }
 
@@ -508,7 +500,7 @@ void do_string(COMMAND_ARGS)
 
 	    if(ed == obj->ex_descriptions.end())
 	    {
-		send_to_char("New field.\n\r", ch);
+		ch->send_to_char("New field.\n\r");
 		extra_descr_data	tmp(string, "");
 		obj->ex_descriptions.push_back(tmp);
 		ed = obj->ex_descriptions.end();
@@ -516,7 +508,7 @@ void do_string(COMMAND_ARGS)
 		
 	    }
 	    else
-		send_to_char("Modifying description.\n\r", ch);
+		ch->send_to_char("Modifying description.\n\r");
 
 	    edit_string(ch, &(*ed).description, "", length[field - 1]);
 	    break;
@@ -524,7 +516,7 @@ void do_string(COMMAND_ARGS)
 	case 6:			/* deletion */
 	    if (!*string)  	
 	    {
-		send_to_char("You must supply a field name.\n\r", ch);
+		ch->send_to_char("You must supply a field name.\n\r");
 		return;
 	    }
 
@@ -536,16 +528,16 @@ void do_string(COMMAND_ARGS)
 		    break;
 
 	    if(ed == obj->ex_descriptions.end())
-		send_to_char("No Field with that name.\n\r", ch);
+		ch->send_to_char("No Field with that name.\n\r");
 	    else
 	    {
-		send_to_char("Deleting description.\n\r", ch);
+		ch->send_to_char("Deleting description.\n\r");
 		obj->ex_descriptions.erase(ed);
 	    }
 	    break;
 
 	default:
-	    send_to_char("That field is undefined for objects.\n\r", ch);
+	    ch->send_to_char("That field is undefined for objects.\n\r");
 	    break;
 	}
     }
@@ -594,7 +586,7 @@ void do_edit(COMMAND_ARGS)
   
     if (!field)	
     {
-	send_to_char("No field by that name. Try 'help redit'.\n\r", ch);
+	ch->send_to_char("No field by that name. Try 'help redit'.\n\r");
 	return;
     }
   
@@ -615,8 +607,8 @@ void do_edit(COMMAND_ARGS)
 	sscanf(string,"%ld %d ",&r_flags,&s_type);
 	if ((r_flags < 0)  || (s_type < 0) || (s_type > 10)) 
 	{
-	    send_to_char("Flags must be 0 or positive, sectors must be from 0 to 10\n\r",ch);
-	    send_to_char("Usage: edit fs <flags> <sector_type>\n\r",ch);
+	    ch->send_to_char("Flags must be 0 or positive, sectors must be from 0 to 10\n\r");
+	    ch->send_to_char("Usage: edit fs <flags> <sector_type>\n\r");
 	    return;
 	}
 	rp->room_flags = r_flags;
@@ -624,9 +616,8 @@ void do_edit(COMMAND_ARGS)
     
 	if (rp->sector_type == SECT_WATER_NOSWIM) 
 	{
-	    send_to_char(
-"You need to do speed and flow for this river.\n\r",ch);
-	    send_to_char("(Set to 0 by default)\n\r",ch);
+	    ch->send_to_char("You need to do speed and flow for this river.\n\r");
+	    ch->send_to_char("(Set to 0 by default)\n\r");
 	    rp->river_speed = 0;
 	    rp->river_dir = 0;
 	    return;
@@ -643,34 +634,33 @@ void do_edit(COMMAND_ARGS)
 	/* check if the exit exists */
 	if((dir = search_block(dirstr, dirs, 0)) == -1)
 	{
-	    send_to_char(
-"Usage: edit exit <dir> <to_room> <doorflags> <key>\n\r", ch);
-	    send_to_char("Where dir is one of these: n e s w u d\n\r", ch);
+	    ch->send_to_char("Usage: edit exit <dir> <to_room> <doorflags> <key>\n\r");
+	    ch->send_to_char("Where dir is one of these: n e s w u d\n\r");
 	    return;
 	}
     
 	if (rp->dir_option[dir]) 
 	{
-	    send_to_char("Modifying exit.\n\r",ch);
+	    ch->send_to_char("Modifying exit.\n\r");
 	    rp->dir_option[dir]->exit_info = dflags;
 	    rp->dir_option[dir]->key = dkey;
 	    if (real_roomp(exroom) != NULL) 
 		rp->dir_option[dir]->to_room = exroom;
 	    else
 	    {
-		send_to_char("Deleting exit.\n\r",ch);
+		ch->send_to_char("Deleting exit.\n\r");
 		delete rp->dir_option[dir];
 		rp->dir_option[dir] = 0;
 	    }
 	}
 	else if (real_roomp(exroom)==NULL) 
 	{
-	    send_to_char("That target room doesn't seem to exist.\n\r", ch);
+	    ch->send_to_char("That target room doesn't seem to exist.\n\r");
 	    return;
 	}
 	else
 	{
-	    send_to_char("New exit.\n\r",ch);
+	    ch->send_to_char("New exit.\n\r");
 	    CREATE(rp->dir_option[dir], struct room_direction_data, 1);
 	    rp->dir_option[dir]->exit_info = dflags;
 	    rp->dir_option[dir]->key = dkey;
@@ -680,7 +670,7 @@ void do_edit(COMMAND_ARGS)
 	if (rp->dir_option[dir]->exit_info != 0) 
 	{
 	    string[0] = 0;
-	    send_to_char("Enter keywords.  Use only 1 line.\n\r",ch);
+	    ch->send_to_char("Enter keywords.  Use only 1 line.\n\r");
 	    edit_string(ch, &rp->dir_option[dir]->keyword,
 			string, room_length[field - 1]);
 	}
@@ -692,9 +682,9 @@ void do_edit(COMMAND_ARGS)
 	sscanf(string,"%s", dirstr);
 	if((dir = search_block(dirstr, dirs, 0)) == -1)
 	{
-	    send_to_char("Usage: edit exdsc <dir>\n\r", ch);
-	    send_to_char("Where dir is one of these: n e s w u d\n\r", ch);
-	    send_to_char("You will be prompted for text.\n\r", ch);
+	    ch->send_to_char("Usage: edit exdsc <dir>\n\r");
+	    ch->send_to_char("Where dir is one of these: n e s w u d\n\r");
+	    ch->send_to_char("You will be prompted for text.\n\r");
 	    return;
 	}
 	string[0] = 0;
@@ -711,7 +701,7 @@ void do_edit(COMMAND_ARGS)
 	*/
 	if (!*string) 
 	{
-	    send_to_char("Usage: edit extra <keyword>\n\r", ch);
+	    ch->send_to_char("Usage: edit extra <keyword>\n\r");
 	    return;
 	}
 
@@ -724,14 +714,14 @@ void do_edit(COMMAND_ARGS)
 
 	if(ed == rp->ex_descriptions.end())
 	{
-	    send_to_char("New field.\n\r", ch);
+	    ch->send_to_char("New field.\n\r");
 	    extra_descr_data	tmp(string, "");
 	    rp->ex_descriptions.push_back(tmp);
 	    ed = rp->ex_descriptions.end();
 	    --ed;
 	}
 	else
-	    send_to_char("Modifying description.\n\r", ch);
+	    ch->send_to_char("Modifying description.\n\r");
 
 	edit_string(ch, &(*ed).description, "", room_length[field - 1]);
 	break;
@@ -741,8 +731,8 @@ void do_edit(COMMAND_ARGS)
 	sscanf(string,"%s %d", dirstr, &rspeed);
 	if((rdir = search_block(dirstr, dirs, 0)) == -1)
 	{
-	    send_to_char("Usage: edit river <dir> <speed>\n\r", ch);
-	    send_to_char("Where dir is one of these: n e s w u d\n\r", ch);
+	    ch->send_to_char("Usage: edit river <dir> <speed>\n\r");
+	    ch->send_to_char("Where dir is one of these: n e s w u d\n\r");
 	    return;
 	}
 	rp->river_speed = rspeed;
@@ -756,8 +746,7 @@ void do_edit(COMMAND_ARGS)
 
 	if (tele_room < 0 || tele_time < 0 || tele_mask < 0) 
 	{
-	    send_to_char(
-"Usage: edit tele <time> <room_nr> <tele-flags>\n\r", ch);
+	    ch->send_to_char("Usage: edit tele <time> <room_nr> <tele-flags>\n\r");
 	    return;
 	} 
 	else 
@@ -766,8 +755,7 @@ void do_edit(COMMAND_ARGS)
 	    {
 		if (tele_cnt < 0) 
 		{
-		    send_to_char(
-"Usage: edit tele <time> <room_nr> <tele-flags> [tele-count]\n\r", ch);
+		    ch->send_to_char("Usage: edit tele <time> <room_nr> <tele-flags> [tele-count]\n\r");
 		    return;
 		}
 	    }
@@ -785,7 +773,7 @@ void do_edit(COMMAND_ARGS)
     case 9:
 	if (sscanf(string, "%d", &moblim) < 1) 
 	{
-	    send_to_char("Usage: edit tunnel <mob_limit>\n\r", ch);
+	    ch->send_to_char("Usage: edit tunnel <mob_limit>\n\r");
 	    return;
 	}
 	rp->moblim = moblim;
@@ -796,7 +784,7 @@ void do_edit(COMMAND_ARGS)
     case 20: 
 	if (!*string)  	
 	{
-	    send_to_char("You must supply a field name.\n\r", ch);
+	    ch->send_to_char("You must supply a field name.\n\r");
 	    return;
 	}
 
@@ -808,16 +796,16 @@ void do_edit(COMMAND_ARGS)
 		break;
 
 	if(ed == rp->ex_descriptions.end())
-	    send_to_char("No Field with that name.\n\r", ch);
+	    ch->send_to_char("No Field with that name.\n\r");
 	else
 	{
-	    send_to_char("Deleting description.\n\r", ch);
+	    ch->send_to_char("Deleting description.\n\r");
 	    rp->ex_descriptions.erase(ed);
 	}
 	break;				
     
     default:
-	send_to_char("I'm so confused :-)\n\r",ch);
+	ch->send_to_char("I'm so confused :-)\n\r");
     }
 }
 
@@ -834,7 +822,7 @@ void page_string(struct descriptor_data *d, const char *str, int keep_internal)
 
     if(d->character && IS_SET(d->character->flags, PLR_CONTINUOUS))
     {
-	send_to_char(str, d->character);
+	d->character->send_to_char(str);
 	return;
     }
 	    

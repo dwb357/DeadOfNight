@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2000/10/18 23:16:53 $						  *
-*  $Revision: 1.12 $							  *
+*  $Author: smith $							  *
+*  $Date: 2001/12/26 09:55:06 $						  *
+*  $Revision: 1.12.6.1 $							  *
  */
 
 #include "config.h"
@@ -338,7 +338,7 @@ void do_path(char_data* ch, const char* arg, int cmd)
 
     if(!name[0])
     {
-	send_to_char("find path to who?\n\r", ch);
+	ch->send_to_char("find path to who?\n\r");
 	return;
     }
 
@@ -346,14 +346,14 @@ void do_path(char_data* ch, const char* arg, int cmd)
 			     GET_TRUST(ch) * 5000,
 			     HUNT_GLOBAL | HUNT_THRU_DOORS)))
     {
-	send_to_char("can't find 'em\n\r", ch);
+	ch->send_to_char("can't find 'em\n\r");
 	return;
     }
     
     dir = directs;
     
     if(path->count > (MAX_INPUT_LENGTH - 4))
-	send_to_char("Path too long\n\r", ch);
+	ch->send_to_char("Path too long\n\r");
     else
     {
 	for(next = path->count - 1 ; next >= 0 ; next--)
@@ -367,7 +367,7 @@ void do_path(char_data* ch, const char* arg, int cmd)
 	print_ch(ch, "rooms searched: %d\n\r", path->search);
 
 	print_ch(ch, "shortest route to %s\n\r", GET_NAME(path->victim));
-	send_to_char(directs, ch);
+	ch->send_to_char(directs);
     }
  
     path_kill(path);

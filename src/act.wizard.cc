@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:02 $
-*  $Revision: 1.180.2.2 $
+*  $Date: 2001/12/27 11:02:03 $
+*  $Revision: 1.180.2.2.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -114,16 +114,16 @@ void do_reimburse(COMMAND_ARGS)
 
   if (*name) {
     if (!(victim = get_char_room_vis(ch, name))) {
-      send_to_char("That player is not here.\n\r", ch);
+      ch->send_to_char("That player is not here.\n\r");
       return;
     }
   } else {
-    send_to_char("Reimburse who?\n\r", ch);
+    ch->send_to_char("Reimburse who?\n\r");
     return;
   }
 
   if (IS_NPC(victim)) {
-    send_to_char("You can't reimburse an NPC.\n\r", ch);
+    ch->send_to_char("You can't reimburse an NPC.\n\r");
     return;
   }
 
@@ -131,9 +131,9 @@ void do_reimburse(COMMAND_ARGS)
 
   give_reimb_items(victim, level);
 
-  send_to_char("The gods take pity and reequip you.\n\r", victim);
+  victim->send_to_char("The gods take pity and reequip you.\n\r");
   if(ch)
-    send_to_char("You reequip them.\n\r", ch);
+    ch->send_to_char("You reequip them.\n\r");
 
   do_save(victim, "", 69);
 }    
@@ -194,10 +194,10 @@ void do_auth(COMMAND_ARGS)
     
     if(!name[0])
     {
-	send_to_char("authorize <name> <yes|no|message>\n\r", ch);
-	send_to_char("authorize list\n\r", ch);
+	ch->send_to_char("authorize <name> <yes|no|message>\n\r");
+	ch->send_to_char("authorize list\n\r");
 	if(GET_TRUST(ch) >= TRUST_GOD)
-	    send_to_char("authorize all <yes|no|ask>\n\r", ch);
+	    ch->send_to_char("authorize all <yes|no|ask>\n\r");
 	return;
     }
     else if((GET_TRUST(ch) >= TRUST_GOD) && !strcmp(name, "all"))
@@ -227,7 +227,7 @@ void do_auth(COMMAND_ARGS)
 	}
 	else
 	{
-	    send_to_char("usage: auth all <yes|no|ask>\n\r", ch);
+	    ch->send_to_char("usage: auth all <yes|no|ask>\n\r");
 	    return;
 	}
 	name[0] = 0;
@@ -301,7 +301,7 @@ void do_auth(COMMAND_ARGS)
       if not found, return error
       */
     if(!done)
-	send_to_char("That player was not found.\n\r", ch);
+	ch->send_to_char("That player was not found.\n\r");
 }
 
 void do_passwd(COMMAND_ARGS)
@@ -323,7 +323,7 @@ void do_passwd(COMMAND_ARGS)
 
    if(!*name && !*npasswd)
    {
-     send_to_char("usage: chpwd [<name>] <passwd>\n\r", ch);
+     ch->send_to_char("usage: chpwd [<name>] <passwd>\n\r");
      return;
    }
 
@@ -331,7 +331,7 @@ void do_passwd(COMMAND_ARGS)
    {
        if(GET_TRUST(ch) < TRUST_IMP)
        {
-	   send_to_char("try \"chpwd <passwd>\"\n\r", ch);
+	   ch->send_to_char("try \"chpwd <passwd>\"\n\r");
 	   return;
        }
 
@@ -340,7 +340,7 @@ void do_passwd(COMMAND_ARGS)
 	*/
        if((player = get_player(NULL, name)) != 0)
        {
-	   send_to_char("They're in the game.  Chomp them first...\n\r", ch);
+	   ch->send_to_char("They're in the game.  Chomp them first...\n\r");
 	   return;
        }
    
@@ -349,7 +349,7 @@ void do_passwd(COMMAND_ARGS)
 	*/
        if(!(player = LoadChar(0, name, READ_ALL)))
        {
-	   send_to_char("No such player\n\r", ch);
+	   ch->send_to_char("No such player\n\r");
 	   return;
        }
 
@@ -358,13 +358,13 @@ void do_passwd(COMMAND_ARGS)
 	*/
        if(GET_TRUST(ch) <= GET_TRUST(player))
        {
-	   send_to_char("You can't do that!\n\r", ch);
+	   ch->send_to_char("You can't do that!\n\r");
 	   return;
        }
    }
    else if(IS_AFFECTED(ch, AFF_CHARM))
    {
-       send_to_char("You should wait till your in your right mind.\n\r", ch);
+       ch->send_to_char("You should wait till your in your right mind.\n\r");
        return;
    }
    else
@@ -380,7 +380,7 @@ void do_passwd(COMMAND_ARGS)
        *ptr = '\0';
    if (!*npasswd || strlen(npasswd) > 10)
    {
-       send_to_char("Illegal password\n\r", ch);
+       ch->send_to_char("Illegal password\n\r");
        return;
    }
 
@@ -399,7 +399,7 @@ void do_passwd(COMMAND_ARGS)
        delete player;
    }
 
-   send_to_char("Changed\n\r", ch);
+   ch->send_to_char("Changed\n\r");
 }
 
 void do_instazone(COMMAND_ARGS)
@@ -420,14 +420,14 @@ void do_instazone(COMMAND_ARGS)
     sscanf(argument, "%d%c%d", &start_room, &c, &end_room);
   
     if ((start_room == -1) || (end_room == -1)) {
-	send_to_char("Instazone <start_room> <end_room>\n\r", ch);
+	ch->send_to_char("Instazone <start_room> <end_room>\n\r");
 	return;
     }
   
     fp = (FILE *)MakeZoneFile(ch);
   
     if (!fp) {
-	send_to_char("Couldn't make file.. try again later\n\r", ch);
+	ch->send_to_char("Couldn't make file.. try again later\n\r");
 	return;
     }
   
@@ -524,7 +524,7 @@ void do_highfive(COMMAND_ARGS)
 
     if(!argument)
     {
-	send_to_char("Who do you wish to high five?\n\r", ch);
+	ch->send_to_char("Who do you wish to high five?\n\r");
 	return;
     }
     
@@ -532,7 +532,7 @@ void do_highfive(COMMAND_ARGS)
 
     if ((tch = get_char_room_vis(ch,buf)) == 0)
     {
-	send_to_char("I don't see anyone here like that.\n\r", ch);
+	ch->send_to_char("I don't see anyone here like that.\n\r");
 	return;
     }
     
@@ -571,7 +571,7 @@ void do_rload(COMMAND_ARGS)
 
   for (i = 0; *(argument + i) == ' '; i++);
   if (!*(argument + i)) {
-    send_to_char("Load? Fine!  Load we must, But what?\n\r", ch);
+    ch->send_to_char("Load? Fine!  Load we must, But what?\n\r");
     return;
   }
 
@@ -594,7 +594,7 @@ void do_rsave(COMMAND_ARGS)
 
     for (i = 0; *(argument + i) == ' '; i++);
     if (!*(argument + i)) {
-	send_to_char("Save? Fine!  Save we must, But what?\n\r", ch);
+	ch->send_to_char("Save? Fine!  Save we must, But what?\n\r");
 	return;
     }
     if (sscanf(argument,"%d %d %s", &start, &end, fname) < 3)
@@ -602,7 +602,7 @@ void do_rsave(COMMAND_ARGS)
 
     if(strchr(fname, '/'))
     {
-	send_to_char("Sorry, the file name can not have a '/' in it.\n\r", ch);
+	ch->send_to_char("Sorry, the file name can not have a '/' in it.\n\r");
 	return;
     }
    
@@ -630,7 +630,7 @@ void do_emote(COMMAND_ARGS)
 	argument++;
 
     if(!*argument)
-	send_to_char("Yes.. But what?\n\r", ch);
+	ch->send_to_char("Yes.. But what?\n\r");
     else
     {
 	snprintf(buf,sizeof(buf),"~#c%ld %s", ch->Ident(), escape(argument));
@@ -641,7 +641,7 @@ void do_emote(COMMAND_ARGS)
 	    sub_write(buf, ch, FALSE, TO_CHAR);
 	}
 	else
-	    send_to_char("Ok.\n\r", ch);
+	    ch->send_to_char("Ok.\n\r");
     }
 }
 
@@ -656,7 +656,7 @@ void do_echo(COMMAND_ARGS)
 
     if(!*argument || !IS_GOD(ch))
     {
-	send_to_char("use \"set echo\" instead\n\r", ch);
+	ch->send_to_char("use \"set echo\" instead\n\r");
     }
     else
     {
@@ -665,7 +665,7 @@ void do_echo(COMMAND_ARGS)
 	    send_to_room_except(buf, ch->in_room, ch);
 	else
 	    send_to_room(buf,ch->in_room);
-	send_to_char("Ok.\n\r", ch);
+	ch->send_to_char("Ok.\n\r");
     }
 }
 
@@ -680,7 +680,7 @@ void do_system(COMMAND_ARGS)
 	    argument++;
 
 	if(!*argument)
-		send_to_char("That must be a mistake...\n\r", ch);
+		ch->send_to_char("That must be a mistake...\n\r");
 	else	{
 		snprintf(buf,sizeof(buf),"\n\r%s\n\r", argument);
                 send_to_all_regardless(buf);
@@ -702,14 +702,14 @@ void do_trans(COMMAND_ARGS)
     only_argument(argument,buf);
 
     if (!*buf)
-	send_to_char("Who do you wish to transfer?\n\r",ch);
+	ch->send_to_char("Who do you wish to transfer?\n\r");
     else if (str_cmp("all", buf))
     {
 	if (!(victim = get_char_vis_world(ch,buf, NULL)) ||
 	    (!IS_NPC(victim) && !CAN_SEE(ch,victim)))
-	    send_to_char("No-one by that name around.\n\r",ch);
+	    ch->send_to_char("No-one by that name around.\n\r");
 	else if (GET_TRUST(ch) < GET_TRUST(victim))
-               send_to_char("You failed.\n\r",ch);
+               ch->send_to_char("You failed.\n\r");
         else
 	{
 	    act("$n disappears with a loud bang!",
@@ -721,7 +721,7 @@ void do_trans(COMMAND_ARGS)
 		FALSE, victim, 0, 0, TO_ROOM);
 	    act("$n has transferred you!",FALSE,ch,0,victim,TO_VICT);
 	    do_look(victim,"",15);
-	    send_to_char("Ok.\n\r",ch);
+	    ch->send_to_char("Ok.\n\r");
 	}
     }
     else			/* Trans All */
@@ -741,7 +741,7 @@ void do_trans(COMMAND_ARGS)
 	}
 	END;
 
-	send_to_char("Ok.\n\r",ch);
+	ch->send_to_char("Ok.\n\r");
     }
 }
 
@@ -761,7 +761,7 @@ void do_at(COMMAND_ARGS)
     half_chop(argument, loc_str, command);
     if (!*loc_str)
     {
-	send_to_char("You must supply a room number or a name.\n\r", ch);
+	ch->send_to_char("You must supply a room number or a name.\n\r");
 	return;
     }
   
@@ -769,7 +769,7 @@ void do_at(COMMAND_ARGS)
     {
 	loc_nr = atoi(loc_str);
 	if (NULL==real_roomp(loc_nr)) {
-	    send_to_char("No room exists with that number.\n\r", ch);
+	    ch->send_to_char("No room exists with that number.\n\r");
 	    return;
 	}
 	location = loc_nr;
@@ -777,7 +777,7 @@ void do_at(COMMAND_ARGS)
 	if (IS_NPC(target_mob))
 	    location = target_mob->in_room;
 	else if (!CAN_SEE(ch,target_mob)) {
-	    send_to_char("No such creature or object around.\n\r", ch);
+	    ch->send_to_char("No such creature or object around.\n\r");
 	    return;
 	}
 	else location = target_mob->in_room;
@@ -786,21 +786,19 @@ void do_at(COMMAND_ARGS)
 	    location = target_obj->in_room;
 	else
 	{
-	    send_to_char("The object is not available.\n\r", ch);
+	    ch->send_to_char("The object is not available.\n\r");
 	    return;
 	}
     else
     {
-	send_to_char("No such creature or object around.\n\r", ch);
+	ch->send_to_char("No such creature or object around.\n\r");
 	return;
     }
   
     /* check for peeking */
     if (IS_SET(real_roomp(location)->room_flags, GOD_RM) &&
 	(GET_TRUST(ch) < TRUST_LORD)) {
-	send_to_char(
-"If they wanted you nosing around it wouldn't be GOD_ROOM, now would it?\n\r",
-		     ch);
+	ch->send_to_char("If they wanted you nosing around it wouldn't be GOD_ROOM, now would it?\n\r");
 	return;
     }
 
@@ -842,13 +840,13 @@ void do_goto(COMMAND_ARGS)
 
     if (!IS_GOD(ch))
     {
-        send_to_char("There's no place like home...there's no place like home!\n\r", ch);
+        ch->send_to_char("There's no place like home...there's no place like home!\n\r");
         return;
     }  
 
     only_argument(argument, buf);
     if (!*buf)	{
-	send_to_char("You must supply a room number or a name or type goto home.\n\r", ch);
+	ch->send_to_char("You must supply a room number or a name or type goto home.\n\r");
 	return;
     }
   
@@ -859,7 +857,7 @@ void do_goto(COMMAND_ARGS)
 	{
 	    if (GET_TRUST(ch) < TRUST_CREATOR || loc_nr < 0)
 	    {
-		send_to_char("No room exists with that number.\n\r", ch);
+		ch->send_to_char("No room exists with that number.\n\r");
 		return;
 	    }
 	    else
@@ -868,14 +866,14 @@ void do_goto(COMMAND_ARGS)
 #else
 		if (loc_nr < WORLD_SIZE) {
 #endif
-		    send_to_char("You form order out of chaos.\n\r", ch);
+		    ch->send_to_char("You form order out of chaos.\n\r");
 		    CreateOneRoom(loc_nr);
 // the room we're going to is new
 		    new_room = TRUE;
 #if HASH
 #else
 		} else {
-		    send_to_char("Sorry, that room # is too large.\n\r", ch);
+		    ch->send_to_char("Sorry, that room # is too large.\n\r");
 		    return;
 		}
 #endif
@@ -891,7 +889,7 @@ void do_goto(COMMAND_ARGS)
 	    location = GET_HOME(ch) = ROOM_IMMORT_HOME;
 	if(!real_roomp(location))
 	{
-	    send_to_char("Better create your home first bozo...\n\r", ch);
+	    ch->send_to_char("Better create your home first bozo...\n\r");
 	    return;
 	}
     }
@@ -905,14 +903,14 @@ void do_goto(COMMAND_ARGS)
 	    location = target_obj->in_room;
 	else
 	{
-	    send_to_char("The object is not available.\n\r", ch);
-	    send_to_char("Try where #.object to nail its room number.\n\r", ch);
+	    ch->send_to_char("The object is not available.\n\r");
+	    ch->send_to_char("Try where #.object to nail its room number.\n\r");
 	    return;
 	}
     }
     else
     {
-	send_to_char("No such creature or object around.\n\r", ch);
+	ch->send_to_char("No such creature or object around.\n\r");
 	return;
     }
   
@@ -928,12 +926,12 @@ void do_goto(COMMAND_ARGS)
   
     if (IS_SET(rp->room_flags, IMMORT_RM) &&
 	(!IS_GOD(ch))) {
-	send_to_char("Who do you think you are, an Immortal?\n\r", ch);
+	ch->send_to_char("Who do you think you are, an Immortal?\n\r");
 	return;
     }
     if (IS_SET(rp->room_flags, GOD_RM) &&
 	(GET_TRUST(ch) < TRUST_IMP)) {
-	send_to_char("Who do you think you are, an Implementor?\n\r", ch);
+	ch->send_to_char("Who do you think you are, an Implementor?\n\r");
 	return;
     }
   
@@ -1006,7 +1004,7 @@ void do_stat(COMMAND_ARGS)
     /* no argument */
     if (!*arg1)
     {
-	send_to_char("Stats on who or what?\n\r",ch);
+	ch->send_to_char("Stats on who or what?\n\r");
     }
     else if (!str_cmp("zone", arg1)) 
     {
@@ -1767,7 +1765,7 @@ void do_viewfile(COMMAND_ARGS)
       file_to_string(TYPO_FILE,bigbuf, sizeof(bigbuf));
     else 
     {
-      send_to_char("Usage:  viewfile [bug | typo | idea].\n\r", ch);
+      ch->send_to_char("Usage:  viewfile [bug | typo | idea].\n\r");
       return;
     }
 
@@ -1786,7 +1784,7 @@ void do_set(COMMAND_ARGS)
 	return;
 
     if (!*argument) {
-	send_to_char("Usage: @set <field> <char> <value>\n\r", ch);
+	ch->send_to_char("Usage: @set <field> <char> <value>\n\r");
 	return;
     }
 
@@ -1795,25 +1793,25 @@ void do_set(COMMAND_ARGS)
     argument = one_argument(argument, parmstr);
 
     if (is_abbrev(field,"help")) {
-	send_to_char(
+	ch->send_to_char(
 "Use one of these fields:\n\r"
 "  startlev, startgold, chaos, disaster, align,\n\r"
 "  c_align, class, exp, level, sex, race, hitpts, mhitpts, board,\n\r"
 "  tohit, todam, armorclass, bank, gold, practice, age, str, int,\n\r"
 "  wis, dex, con, peaceful, mana, mmana, thirst, hunger, drunk,\n\r"
-"  home, delete, damnodice, damsizedice, move, mmove, help\n\r", ch);
+"  home, delete, damnodice, damsizedice, move, mmove, help\n\r");
 	return;
     }
 
     if (is_abbrev(field,"chaos")) {
 	CHAOS = atoi(name);
 	if(CHAOS==1) {
-	    send_to_char("Chaos Night variables set.  This will turn on auto-restore for deaths,\n\r", ch);
-	    send_to_char("and in the future, it will undoubtedly do more.\n\r", ch);
+	    ch->send_to_char("Chaos Night variables set.  This will turn on auto-restore for deaths,\n\r");
+	    ch->send_to_char("and in the future, it will undoubtedly do more.\n\r");
 	    log("Chaos variables turned on.");
 	}
 	if(CHAOS==0) {
-	    send_to_char("Chaos Night variables inactivated.\n\r", ch);
+	    ch->send_to_char("Chaos Night variables inactivated.\n\r");
 	    log("Chaos variables turned off.");
 	}
 	return;
@@ -1832,12 +1830,12 @@ void do_set(COMMAND_ARGS)
     if (is_abbrev(field,"disaster")) {
 	DISASTER=atoi(name);
 	if(DISASTER==1)
-	    send_to_char("A natural disaster will occur at 11am game time.\n\r",ch);
+	    ch->send_to_char("A natural disaster will occur at 11am game time.\n\r");
 	return;
     }
 
     if ((mob = get_char_vis(ch, name)) == NULL) {
-	send_to_char("I don't see that person here\n\r",ch);
+	ch->send_to_char("I don't see that person here\n\r");
 	return;
     }
 
@@ -1847,15 +1845,15 @@ void do_set(COMMAND_ARGS)
 	parm = atoi(parmstr);
 	if (parm > 350) {
 	    parm = 1000;
-	    send_to_char("You make them a minion of Goodness.\n\r", ch);
+	    ch->send_to_char("You make them a minion of Goodness.\n\r");
 	}
 	else if (parm < -350) {
 	    parm = -1000;
-	    send_to_char("You make them a minion of Evil.\n\r",ch);
+	    ch->send_to_char("You make them a minion of Evil.\n\r");
 	}
 	else  { 
 	    parm = 0;
-	    send_to_char("You make them a minion of Neutrality.\n\r",ch);
+	    ch->send_to_char("You make them a minion of Neutrality.\n\r");
 	}
 	mob->c_alignment = parm;
     } else if (is_abbrev(field,"class")) {
@@ -1871,8 +1869,8 @@ void do_set(COMMAND_ARGS)
 	    parm2 = -1;
 	else if((parm2 = search_block(str, pc_class_types, FALSE)) < 0)
 	{
-	    send_to_char("Usage: @set level <char> <level> <class>\n\r", ch);
-	    send_to_char("Where <class> is an abbreviation for a valid class, or the word all\n\r", ch);
+	    ch->send_to_char("Usage: @set level <char> <level> <class>\n\r");
+	    ch->send_to_char("Where <class> is an abbreviation for a valid class, or the word all\n\r");
 	    return;
 	}
 
@@ -1897,13 +1895,13 @@ void do_set(COMMAND_ARGS)
 	if (is_number(parmstr)) {
 	    GET_SEX(mob) = atoi(parmstr);
 	} else {
-	    send_to_char("argument must be a number\n\r", ch);
+	    ch->send_to_char("argument must be a number\n\r");
 	}
     } else if (is_abbrev(field, "race")) {
 	if (is_number(parmstr)) {
 	    parm = atoi(parmstr);
 	    if(parm > MAX_RACE || parm < 0) {
-		send_to_char("Look pal...lets not get Silly!\n\r",ch);
+		ch->send_to_char("Look pal...lets not get Silly!\n\r");
 		parm = RACE_RODENT;
 	    }
 	    GET_RACE(mob) = parm;
@@ -1911,9 +1909,9 @@ void do_set(COMMAND_ARGS)
 	    mob->resist = 0;	/* Remove imm's etc. for the race */
 	    mob->susc = 0;
 	    mob->SetRacialAttribs();
-	    send_to_char("Make sure you make your target rewear their eq to reset any affects from eq.\n\r",ch);
+	    ch->send_to_char("Make sure you make your target rewear their eq to reset any affects from eq.\n\r");
 	} else {
-	    send_to_char("argument must be a number\n\r", ch);
+	    ch->send_to_char("argument must be a number\n\r");
 	}
     } else if (is_abbrev(field, "hitpts")) {
 	GET_HIT(mob) = atoi(parmstr);
@@ -1975,37 +1973,37 @@ void do_set(COMMAND_ARGS)
 	if(parm > 0 && parm <=100)
 	    mob->damnodice = parm;
 	else
-	    send_to_char("Your magic is not strong enough.\n\r",ch);
+	    ch->send_to_char("Your magic is not strong enough.\n\r");
     } else if (is_abbrev(field, "damsizedice")) {
 	parm = atoi(parmstr);
 	if(parm > 0 && parm <=100)
 	    mob->damsizedice = parm;
 	else
-	    send_to_char("Your magic is not strong enough.\n\r",ch);
+	    ch->send_to_char("Your magic is not strong enough.\n\r");
     } else if (is_abbrev(field, "delete")) {
 	if(IS_MOB(mob))
-	    send_to_char("You can't do this to a mob!\n\r", ch);
+	    ch->send_to_char("You can't do this to a mob!\n\r");
 	else {
 	    sscanf(parmstr, "%s", buf2);
 	    if (is_abbrev(buf2, "delete")) {
 		if(IS_SET(mob->delete_flag, PROTECT)) {
-		    send_to_char("This character is protected, you must remove the protect flag first.\n\r", ch);
+		    ch->send_to_char("This character is protected, you must remove the protect flag first.\n\r");
 		    return;
 		} else if(IS_SET(mob->delete_flag, DELETE)) {
 		    REMOVE_BIT(mob->delete_flag, DELETE);
-		    send_to_char("Delete flag removed.\n\r", ch);
+		    ch->send_to_char("Delete flag removed.\n\r");
 		} else {
 		    SET_BIT(mob->delete_flag, DELETE);
-		    send_to_char("Delete flag set.\n\r", ch);
+		    ch->send_to_char("Delete flag set.\n\r");
 		}
 	    } else if (is_abbrev(buf2, "protect")) {
 		if(IS_SET(mob->delete_flag, PROTECT)) {
 		    REMOVE_BIT(mob->delete_flag, PROTECT);
-		    send_to_char("Protect flag removed.\n\r", ch);
+		    ch->send_to_char("Protect flag removed.\n\r");
 		} else {
 		    SET_BIT(mob->delete_flag, PROTECT);
 		    REMOVE_BIT(mob->delete_flag, DELETE);
-		    send_to_char("Protect flag set.\n\r", ch);
+		    ch->send_to_char("Protect flag set.\n\r");
 		}
 	    }
 	    else if(is_abbrev(buf2, "housed"))
@@ -2013,24 +2011,24 @@ void do_set(COMMAND_ARGS)
 		if(IS_SET(mob->delete_flag, HOUSED))
 		{
 		    REMOVE_BIT(mob->delete_flag, HOUSED);
-		    send_to_char("Housed flag removed.\n\r", ch);
+		    ch->send_to_char("Housed flag removed.\n\r");
 		}
 		else
 		{
 		    SET_BIT(mob->delete_flag, HOUSED);
 		    REMOVE_BIT(mob->delete_flag, DELETE);
-		    send_to_char("Housed flag set.\n\r", ch);
+		    ch->send_to_char("Housed flag set.\n\r");
 		}
 	    } else {
-		send_to_char("Usage @set delete <player> [delete | protect]\n\r", ch);
-		send_to_char("  to toggle the delete or protect flags\n\r", ch);
+		ch->send_to_char("Usage @set delete <player> [delete | protect]\n\r");
+		ch->send_to_char("  to toggle the delete or protect flags\n\r");
 	    }
 	}
 
     } else if (is_abbrev(field, "godcmd")) {
 	if ((GET_TRUST(ch) < TRUST_IMP) ||
 	    !IS_SET(ch->god_cmds, GCMD_CMDSET) || IS_NPC(mob))
-	    send_to_char("You can't do that!\n\r", ch);
+	    ch->send_to_char("You can't do that!\n\r");
 	else
 	{
 	    long long bits = 0;
@@ -2042,12 +2040,12 @@ void do_set(COMMAND_ARGS)
 		bits = GCMD_SET;
 	    else if ((command = lookup_command(parmstr, 0)) == NULL)
 	    {
-		send_to_char("Never heard of that one\n\r", ch);
+		ch->send_to_char("Never heard of that one\n\r");
 		return;
 	    }
 	    else if (!command->godcmd)
 	    {
-		send_to_char("That ain't no god cmd!\n\r", ch);
+		ch->send_to_char("That ain't no god cmd!\n\r");
 		return;
 	    }
 	    else
@@ -2073,7 +2071,7 @@ void do_set(COMMAND_ARGS)
 
 void do_shutdow(COMMAND_ARGS)
 {
-	send_to_char("If you want to shut something down - say so!\n\r", ch);
+	ch->send_to_char("If you want to shut something down - say so!\n\r");
 }
 
 class shutdown_event_t*	shutdown_event = 0;
@@ -2111,17 +2109,13 @@ public:
 	    {
 		if (!d->connected && (d->character))
 		{
-		    send_to_char("The demi-lich has forced you to 'wake'.\n\r",
-				 d->character);
+		    d->character->send_to_char("The demi-lich has forced you to 'wake'.\n\r");
 		    do_wake(d->character, "", 46);
-		    send_to_char("The tangle tree has forced you to 'stand'.\n\r",
-				 d->character);
+		    d->character->send_to_char("The tangle tree has forced you to 'stand'.\n\r");
 		    do_stand(d->character, "", 42);
-		    send_to_char("The avatar of Lue Chi Woe has forced you to 'return'.\n\r",
-				 d->character);
+		    d->character->send_to_char("The avatar of Lue Chi Woe has forced you to 'return'.\n\r");
 		    do_return(d->character, "", 204);
-		    send_to_char("The Purple Spotted Snorklewacker has forced you to 'save'.\n\r",
-				 d->character);
+		    d->character->send_to_char("The Purple Spotted Snorklewacker has forced you to 'save'.\n\r");
 		    do_save(d->character, "", 69);
 		}
 	    }
@@ -2206,7 +2200,7 @@ void do_shutdown(COMMAND_ARGS)
 	if (!*flag)
 	{
 	    if (!shutdown_event)
-		send_to_char("No shutdown is scheduled.\n\r", ch);
+		ch->send_to_char("No shutdown is scheduled.\n\r");
 	    else
 	    {
 		tm = shutdown_event->when() - time(0);
@@ -2218,32 +2212,31 @@ void do_shutdown(COMMAND_ARGS)
 	{
 	    if (shutdown_event)
 	    {
-		send_to_char(
+		ch->send_to_char(
 	  "There is already a shutdown scheduled.  Use \"shutdown cancel\"\n\r"
-	  "before rescheduling.\n\r", ch);
+	  "before rescheduling.\n\r");
 		return;
 	    }
 
 	    new shutdown_event_t(tm * 60 + time(0));
 
-	    send_to_char("Okay.\n\r", ch);
+	    ch->send_to_char("Okay.\n\r");
 	    snprintf(buf, sizeof(buf),"Automatic shutdown started by %s for %d minutes.",
 		    GET_NAME(ch), tm);
 	    slog(buf);
 	    WriteToImmort(buf, GET_INVIS_LEV(ch));
 	}
 	else
-	    send_to_char(
-		"If you want to shutdown now, just use \"shutdown\".\n\r", ch);
+	    ch->send_to_char("If you want to shutdown now, just use \"shutdown\".\n\r");
     }
     else if (!str_cmp(flag, "cancel"))
     {
 	if (!shutdown_event)
-	    send_to_char("No shutdown had been scheduled.\n\r", ch);
+	    ch->send_to_char("No shutdown had been scheduled.\n\r");
 	else
 	{
 	    delete shutdown_event;
-	    send_to_char("Okay.\n\r", ch);
+	    ch->send_to_char("Okay.\n\r");
 	    send_to_all("Automatic shutdown has been canceled.\n\r");
 	    snprintf(buf, sizeof(buf), "Shutdown canceled by %s.", GET_NAME(ch));
 	    slog(buf);
@@ -2252,7 +2245,7 @@ void do_shutdown(COMMAND_ARGS)
     }
 
     else
-	send_to_char("Go shut down someone your own size.\n\r", ch);
+	ch->send_to_char("Go shut down someone your own size.\n\r");
 }
 
 
@@ -2279,21 +2272,21 @@ void do_snoop(COMMAND_ARGS)
 		   GET_NAME(snoop_targ));
       }
       else
-	  send_to_char("You aren't nosy right now\n\r", ch);
+	  ch->send_to_char("You aren't nosy right now\n\r");
       return;
   }
   
   if(!(victim=get_char_vis(ch, targ)) || (!CAN_SEE(ch,victim)))	{
-    send_to_char("No such person around.\n\r",ch);
+    ch->send_to_char("No such person around.\n\r");
     return;
   }
   
   if(!victim->desc)	{
-    send_to_char("There's no link.. nothing to snoop.\n\r",ch);
+    ch->send_to_char("There's no link.. nothing to snoop.\n\r");
     return;
   }
   if(victim == ch)	{
-    send_to_char("Ok, you just snoop yourself.\n\r",ch);
+    ch->send_to_char("Ok, you just snoop yourself.\n\r");
     if((snoop_targ=FindChar(ch->desc->snoop.snooping))) {
       if (snoop_targ->desc)
 	snoop_targ->desc->snoop.snoop_by = 0;
@@ -2307,16 +2300,16 @@ void do_snoop(COMMAND_ARGS)
   }
   
   if(victim->desc->snoop.snoop_by) {
-    send_to_char("Busy already. \n\r",ch);
+    ch->send_to_char("Busy already. \n\r");
     return;
   }
 
   if (GET_TRUST(victim)>=GET_TRUST(ch))	{
-    send_to_char("You failed.\n\r",ch);
+    ch->send_to_char("You failed.\n\r");
     return;
   }
   
-  send_to_char("Ok. \n\r",ch);
+  ch->send_to_char("Ok. \n\r");
   
   if((snoop_targ=FindChar(ch->desc->snoop.snooping)))
     if (snoop_targ->desc)
@@ -2343,23 +2336,22 @@ void do_switch(COMMAND_ARGS)
     only_argument(argument, targ);
   
     if (!*targ)	
-	send_to_char("Switch with who?\n\r", ch);
+	ch->send_to_char("Switch with who?\n\r");
     else if (!(victim = get_char_vis(ch, targ)))
-	send_to_char("They aren't here.\n\r", ch);
+	ch->send_to_char("They aren't here.\n\r");
     else if (ch == victim)   
-	send_to_char("He he he... We are jolly funny today, eh?\n\r", ch);
+	ch->send_to_char("He he he... We are jolly funny today, eh?\n\r");
     else if (!ch->desc ||
 	    ch->desc->snoop.snoop_by ||
 	    ch->desc->snoop.snooping ||
 	    (GET_TRUST(victim) > GET_TRUST(ch)))
     	 /* Mixing snoop & switch is bad for your health. */ 
-	send_to_char("Switch has been temporarily disabled.\n\r", ch);
+	ch->send_to_char("Switch has been temporarily disabled.\n\r");
     else if(victim->desc || (!IS_NPC(victim)))       
-	send_to_char(
-		     "You can't do that, the body is already in use!\n\r",ch);
+	ch->send_to_char("You can't do that, the body is already in use!\n\r");
     else
     {
-	send_to_char("Ok.\n\r", ch);
+	ch->send_to_char("Ok.\n\r");
 	push_character(ch, victim);
     }
 }
@@ -2387,17 +2379,17 @@ void do_return(COMMAND_ARGS)
     return;
 
   if (!(per = pop_character(ch))) {
-    send_to_char("Arglebargle, glop-glyf!?!\n\r", ch);
+    ch->send_to_char("Arglebargle, glop-glyf!?!\n\r");
     return;
   }
 
   if (cmd>=0) {
       if(MobHasProc(per, liquid_proc))
-      send_to_char("You solidify and return to your original form.\n\r", per);
+      per->send_to_char("You solidify and return to your original form.\n\r");
     else if(MobHasProc(per, cocoon_proc))
-      send_to_char("You come out of your regenerative cocoon.\n\r", per);
+      per->send_to_char("You come out of your regenerative cocoon.\n\r");
     else
-      send_to_char("You return to your original form.\n\r", per);
+      per->send_to_char("You return to your original form.\n\r");
   }
 
   if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
@@ -2445,9 +2437,9 @@ void do_force(COMMAND_ARGS)
     snprintf(buf, sizeof(buf), "$n has forced you to '%s'.", to_force); 
 
     if (!*name || !*to_force)
-	send_to_char("Who do you wish to force to do what?\n\r", ch);
+	ch->send_to_char("Who do you wish to force to do what?\n\r");
     else if (*(to_force) == '!') 
-	send_to_char("You can't force someone to do that!\n\r", ch);
+	ch->send_to_char("You can't force someone to do that!\n\r");
     else if (!str_cmp("all", name))	// force all
     {
 	EACH_DESCRIPTOR(i)
@@ -2463,7 +2455,7 @@ void do_force(COMMAND_ARGS)
 	    }
 	}
 	END;
-	send_to_char("Ok.\n\r", ch);
+	ch->send_to_char("Ok.\n\r");
     }
     else if(!str_cmp("room", name))	// force room
     {
@@ -2471,7 +2463,7 @@ void do_force(COMMAND_ARGS)
 	
 	if(!rp)
 	{
-	    send_to_char("I haven't a clue where you are.\n\r", ch);
+	    ch->send_to_char("I haven't a clue where you are.\n\r");
 	    return;
 	}
 	
@@ -2482,20 +2474,20 @@ void do_force(COMMAND_ARGS)
 		command_interpreter(vict, to_force, 1);
 	    }
 	END;
-	send_to_char("Ok.\n\r", ch);
+	ch->send_to_char("Ok.\n\r");
     }
     else				// force <name>
     {
 	if (!(vict = get_char_vis(ch, name)) ||
 	    (!IS_NPC(vict) && (!CAN_SEE(ch,vict)))) 
-	    send_to_char("No-one by that name here..\n\r", ch);
+	    ch->send_to_char("No-one by that name here..\n\r");
 	else if ((GET_TRUST(ch) <= GET_TRUST(vict)))
-	    send_to_char("Oh no you don't!!\n\r", ch);
+	    ch->send_to_char("Oh no you don't!!\n\r");
 	else
 	{
 	    act(buf, FALSE, ch, 0, vict, TO_VICT);
 	    command_interpreter(vict, to_force, 1);
-	    send_to_char("Ok.\n\r", ch);
+	    ch->send_to_char("Ok.\n\r");
 	}
     }
 }
@@ -2515,9 +2507,9 @@ void do_expset(COMMAND_ARGS)
 
     if (!name[0] || !parmstr[0] || !strcmp(name,"help"))
     {
-	send_to_char(" exp player value  adds on to players experience the amount of value.\n\r",ch);
-	send_to_char(" exp amount will give you the current max.\n\r",ch);
-	send_to_char(" exp auth will allow you to change the current max.\n\r", ch);
+	ch->send_to_char(" exp player value  adds on to players experience the amount of value.\n\r");
+	ch->send_to_char(" exp amount will give you the current max.\n\r");
+	ch->send_to_char(" exp auth will allow you to change the current max.\n\r");
 	return;
     }
     else if ((!strcmp(name,"auth")) && (GET_TRUST(ch) >= TRUST_LORD))
@@ -2533,25 +2525,25 @@ void do_expset(COMMAND_ARGS)
     }
     
     if (((mob = get_char_vis(ch, name)) == NULL) || (!CAN_SEE(ch,mob))){
-	send_to_char("That player is not around \n\r",ch);
+	ch->send_to_char("That player is not around \n\r");
 	return;
     }
     
     if (!IS_PC(mob)) {
-	send_to_char("Only players need to be reimbursed \n\r",ch);
+	ch->send_to_char("Only players need to be reimbursed \n\r");
 	return;
     }
 
     if (parm > MAX_EXP_REIMB) {
-	send_to_char("Value is too high. \n\r",ch);
+	ch->send_to_char("Value is too high. \n\r");
 	return;
     }  
 
     if ((GET_EXP(mob) += parm) >= 150000000) {
-	send_to_char("That character doesn't need reimbursing! \n\r",ch);
+	ch->send_to_char("That character doesn't need reimbursing! \n\r");
 	GET_EXP(mob) -= parm;
     }
-    else send_to_char("Done \n\r",ch);
+    else ch->send_to_char("Done \n\r");
 
     if (GET_EXP(mob)<0) GET_EXP(mob)=0;
 }
@@ -2564,10 +2556,9 @@ void do_csocket(COMMAND_ARGS)
 
     i = 0;
     if(!scan_number(argument, &i)) 
-	send_to_char("You must supply a number that's in the users list.\n\r",
-		     ch);
+	ch->send_to_char("You must supply a number that's in the users list.\n\r");
     else if (i <= 0) 
-	send_to_char("Number must be greater than 0.\n\r", ch);
+	ch->send_to_char("Number must be greater than 0.\n\r");
     else
     {
 	EACH_DESCRIPTOR(d)
@@ -2575,7 +2566,7 @@ void do_csocket(COMMAND_ARGS)
 	    if (d->descriptor == i)
 	    {
 		if((d->character) && GET_TRUST(ch) < GET_TRUST(d->character))
-		    send_to_char("No, that's violent.\n\r", ch);
+		    ch->send_to_char("No, that's violent.\n\r");
 		else
 		{
 		    print_see_log(ch, "CSOCKET: %s.", GET_NAME(ch));
@@ -2587,7 +2578,7 @@ void do_csocket(COMMAND_ARGS)
 	}
 	END;
 
-	send_to_char("Sorry, I couldn't find that socket.\n\r", ch);
+	ch->send_to_char("Sorry, I couldn't find that socket.\n\r");
     }
 }
 
@@ -2599,18 +2590,18 @@ void do_freeze(COMMAND_ARGS)
 
     arg2 = one_argument(argument, name);
     if (!(mob=get_char_vis(ch,name)))
-	send_to_char("You can't seem to find anyone by that name!\n\r",ch);
+	ch->send_to_char("You can't seem to find anyone by that name!\n\r");
     else if (GET_TRUST(mob)>=GET_TRUST(ch))
-	send_to_char("I don't think so!\n\r",ch);
+	ch->send_to_char("I don't think so!\n\r");
     else if(mob->freeze) 
     {
-	send_to_char("Unfrozen.\n\r",ch);
+	ch->send_to_char("Unfrozen.\n\r");
 	mob->freeze=0;
     }
     else
     {
 	mob->freeze=1;
-	send_to_char("Frozen. (freeze again to unfreeze)\n\r",ch);
+	ch->send_to_char("Frozen. (freeze again to unfreeze)\n\r");
     }
 }
 
@@ -2627,10 +2618,10 @@ void do_zreset(COMMAND_ARGS)
   else if (z >= 0 && z < (int) zone_table.size())
     reset_zone(z, 0);
   else {
-    send_to_char("That's not a real zone.\n\r", ch);
+    ch->send_to_char("That's not a real zone.\n\r");
     return;
   }
-  send_to_char("The zone is now loaded and reset.\n\r", ch);
+  ch->send_to_char("The zone is now loaded and reset.\n\r");
 }
 
 
@@ -2661,13 +2652,13 @@ void do_make(COMMAND_ARGS)
 
 	if ( number<0)
 	{
-	    send_to_char("There is no such monster.\n\r", ch);
+	    ch->send_to_char("There is no such monster.\n\r");
 	    return;
 	}
 
 	if(!(mob = make_mobile(number, REAL)))
 	{
-	    send_to_char("Internal Errors Occured\n\r", ch);
+	    ch->send_to_char("Internal Errors Occured\n\r");
 	    return;
 	}
 	mob->char_to_room(ch->in_room);
@@ -2685,7 +2676,7 @@ void do_make(COMMAND_ARGS)
 
 	if ( number<0) 
 	{
-	    send_to_char("There is no such object.\n\r", ch);
+	    ch->send_to_char("There is no such object.\n\r");
 	    return;
 	}
 
@@ -2701,7 +2692,7 @@ void do_make(COMMAND_ARGS)
 
 	    if (GET_TRUST(ch)< TRUST_LORD)
 	    {
-		send_to_char("*cackle*  Your not an IMP!\n\r", ch);
+		ch->send_to_char("*cackle*  Your not an IMP!\n\r");
 		return;
 	    }
 	    break;
@@ -2710,7 +2701,7 @@ void do_make(COMMAND_ARGS)
 	case 32000:
 	    if(GET_TRUST(ch) < MAX_TRUST)
 	    {
-		send_to_char("Better luck next time!\n\r", ch);
+		ch->send_to_char("Better luck next time!\n\r");
 		return;
 	    }
 	}
@@ -2718,14 +2709,13 @@ void do_make(COMMAND_ARGS)
 	    || (obj_index[number].limit < 0))
 	   && (GET_TRUST(ch) < TRUST_GOD))
 	{
-	    send_to_char("It takes REAL power to make non-loading items\n\r",
-			 ch);
+	    ch->send_to_char("It takes REAL power to make non-loading items\n\r");
 	    return;
 	}
 	
 	if(!(obj = make_object(number, REAL)))
 	{
-	    send_to_char("Internal Errors Occured.\n\r", ch);
+	    ch->send_to_char("Internal Errors Occured.\n\r");
 	    return;
 	}
 
@@ -2749,12 +2739,12 @@ void do_make(COMMAND_ARGS)
 	    RoomLoad(ch, start, start, GET_NAME(ch));
 	    break;
 	default:
-	    send_to_char("Load? Fine!  Load we must, But what?\n\r", ch);
+	    ch->send_to_char("Load? Fine!  Load we must, But what?\n\r");
 	    break;
 	}
     } else if (is_abbrev(type, "file")) {
 	if (GET_TRUST(ch) < TRUST_LORD) {
-	    send_to_char("Sorry, you cannot do this.\n\r", ch);
+	    ch->send_to_char("Sorry, you cannot do this.\n\r");
 	    return;
 	}
 
@@ -2768,45 +2758,45 @@ void do_make(COMMAND_ARGS)
 
 	if(is_abbrev(num, "actions") || is_abbrev(num, "socials")) {
 	    boot_social_messages();
-	    send_to_char("Actions/Socials re-loaded.\n\r", ch);
+	    ch->send_to_char("Actions/Socials re-loaded.\n\r");
 	} else if(is_abbrev(num, "motd")) {
 	    motd.load(MOTD_FILE);
 	    motd_time = file_mtime(MOTD_FILE);
-	    send_to_char("MOTD re-loaded.\n\r", ch);
+	    ch->send_to_char("MOTD re-loaded.\n\r");
 	} else if(is_abbrev(num, "imotd")) {
 	    imotd.load(IMOTD_FILE);
 	    imotd_time = file_mtime(IMOTD_FILE);
-	    send_to_char("IMOTD re-loaded.\n\r", ch);
+	    ch->send_to_char("IMOTD re-loaded.\n\r");
 	} else if(is_abbrev(num, "help")) {
 	    help.load(HELP_PAGE_FILE);
-	    send_to_char("Help re-loaded.\n\r", ch);
+	    ch->send_to_char("Help re-loaded.\n\r");
 	} else if(is_abbrev(num, "helptable")) {
 	    delete_help_index();
 	    build_help_index();
-	    send_to_char("Help Table Reloaded\n\r", ch);
+	    ch->send_to_char("Help Table Reloaded\n\r");
 	} else if(is_abbrev(num, "credits")) {
 	    credits.load(CREDITS_FILE);
-	    send_to_char("Credits re-loaded.\n\r", ch);
+	    ch->send_to_char("Credits re-loaded.\n\r");
 	} else if(is_abbrev(num, "info")) {
 	    info.load(INFO_FILE);
-	    send_to_char("Info re-loaded.\n\r", ch);
+	    ch->send_to_char("Info re-loaded.\n\r");
 	} else if(is_abbrev(num, "message")) {
 	    load_messages();
-	    send_to_char("Messages re-loaded.\n\r", ch);
+	    ch->send_to_char("Messages re-loaded.\n\r");
 	} else if(is_abbrev(num, "news")) {
 	    news.load(NEWS_FILE);
-	    send_to_char("News re-loaded.\n\r", ch);
+	    ch->send_to_char("News re-loaded.\n\r");
 	} else if(is_abbrev(num, "policy")) {
 	    policy.load(POLICY_FILE);
-	    send_to_char("Policy re-loaded.\n\r", ch);
+	    ch->send_to_char("Policy re-loaded.\n\r");
 	} else if(is_abbrev(num, "poses")) {
 	    boot_pose_messages();
-	    send_to_char("Poses re-loaded.\n\r", ch);
+	    ch->send_to_char("Poses re-loaded.\n\r");
 	} else if(is_abbrev(num, "greeting")) {
 	    greeting.load(GREETING);
-            send_to_char("Greeting re-loaded.\n\r", ch);
+            ch->send_to_char("Greeting re-loaded.\n\r");
 	} else
-	    send_to_char("I don't recognize that name.\n\r", ch);
+	    ch->send_to_char("I don't recognize that name.\n\r");
     }
     else if(is_abbrev(type, "player"))
     {
@@ -2814,27 +2804,26 @@ void do_make(COMMAND_ARGS)
 	
 	if(GET_TRUST(ch) < TRUST_IMP)
 	{
-	    send_to_char("You want a player loaded, go log him in...\n\r", ch);
+	    ch->send_to_char("You want a player loaded, go log him in...\n\r");
 	    return;
 	}
 
 	if(!*num)
 	{
-	  send_to_char("Load who?\n\r", ch);
+	  ch->send_to_char("Load who?\n\r");
 	  return;
 	}
 	
 	if((victim = get_player(NULL, num)) != 0)
 	{
-	    send_to_char("That would be bad.  They're already playing.\n\r",
-			 ch);
-	    send_to_char("You feel a cold chill up your spine.\n\r", victim);
+	    ch->send_to_char("That would be bad.  They're already playing.\n\r");
+	    victim->send_to_char("You feel a cold chill up your spine.\n\r");
 	    return;
 	}
 
 	if(!(victim = LoadChar(0, num, READ_ALL)))
 	{
-	    send_to_char("No player by that name.\n\r", ch);
+	    ch->send_to_char("No player by that name.\n\r");
 	    return;
 	}
 
@@ -2853,7 +2842,7 @@ void do_make(COMMAND_ARGS)
                 strcat(buf, "       load file <filename>\n\r");
         if(GET_TRUST(ch) > TRUST_LORD)
                 strcat(buf, "       load player <player_name>\n\r");
-        send_to_char(buf, ch);
+        ch->send_to_char(buf);
     }
 }
 
@@ -2871,8 +2860,8 @@ static void purge_one_room(int rnum, room_data *rp, int *range)
   while(!rp->people.empty()) {
     ch = FindChar(rp->people.back());
     if (ch) {
-        send_to_char("A god strikes the heavens making the ground around you erupt into a\n\r", ch);
-        send_to_char("fluid fountain boiling into the ether.  All that's left is the Void\n\r.", ch);
+        ch->send_to_char("A god strikes the heavens making the ground around you erupt into a\n\r");
+        ch->send_to_char("fluid fountain boiling into the ether.  All that's left is the Void\n\r.");
         ch->char_from_room();
         ch->char_to_room(ROOM_NULL);	/* send character to the void */
         do_look(ch, "", 15);
@@ -2921,12 +2910,12 @@ void do_purge(COMMAND_ARGS)
 	{
 	    if (!IS_NPC(vict) && (!CAN_SEE(ch,vict)))  
 	    {
-		send_to_char("I don't see that here.\n\r", ch);
+		ch->send_to_char("I don't see that here.\n\r");
 		return;
 	    }
 	    if (IS_PC(vict) && (GET_TRUST(ch)<GET_TRUST(vict)))
 	    {
-		send_to_char("I'm sorry, Dave.  I can't let you do that.\n\r", ch);
+		ch->send_to_char("I'm sorry, Dave.  I can't let you do that.\n\r");
 		return;
 	    }
 
@@ -2961,13 +2950,13 @@ void do_purge(COMMAND_ARGS)
 		int	range[2];
 		if (GET_TRUST(ch)<TRUST_IMP) 
 		{
-		    send_to_char("I'm sorry, Dave.  I can't let you do that.\n\r", ch);
+		    ch->send_to_char("I'm sorry, Dave.  I can't let you do that.\n\r");
 		    return;
 		}
 		argument = one_argument(argument,name);
 		if (!isdigit(*name)) 
 		{
-		    send_to_char("purge room start [end]\n\r",ch);
+		    ch->send_to_char("purge room start [end]\n\r");
 		    return;
 		}
 		range[0] = atoi(name);
@@ -2979,20 +2968,20 @@ void do_purge(COMMAND_ARGS)
 	  
 		if (range[0]==0 || range[1]==0) 
 		{
-		    send_to_char("usage: purge room start [end]\n\r", ch);
+		    ch->send_to_char("usage: purge room start [end]\n\r");
 		    return;
 		}
 		room_iterate((room_iterate_func) purge_one_room, range);
 	    } 
 	    else 
 	    {
-		send_to_char("I don't see that here.\n\r", ch);
+		ch->send_to_char("I don't see that here.\n\r");
 		return;
 	    }
 	}
 
 	if(ch != vict)
-	    send_to_char("Ok.\n\r", ch);
+	    ch->send_to_char("Ok.\n\r");
     } 
     else			/* no argument. clean out the room */
     {
@@ -3003,7 +2992,7 @@ void do_purge(COMMAND_ARGS)
 
 	if (IS_NPC(ch))	
 	{
-	    send_to_char("You would only kill yourself..\n\r", ch);
+	    ch->send_to_char("You would only kill yourself..\n\r");
 	    return;
 	}
       
@@ -3151,7 +3140,7 @@ void do_start(char_data *ch)
     int i;
     const size_info *si;
     
-    send_to_char("Welcome to the MUD.  Enjoy the game...\n\r",ch);
+    ch->send_to_char("Welcome to the MUD.  Enjoy the game...\n\r");
     
     ch->birth = time(0);
     ch->played = 0;
@@ -3250,16 +3239,16 @@ void do_advance(COMMAND_ARGS)
     
     if (*name)	{
 	if (!(victim = get_char_room_vis(ch, name)))		{
-	    send_to_char("That player is not here.\n\r", ch);
+	    ch->send_to_char("That player is not here.\n\r");
 	    return;
 	}
     } else {
-	send_to_char("Advance who?\n\r", ch);
+	ch->send_to_char("Advance who?\n\r");
 	return;
     }
     
     if (IS_NPC(victim)) {
-	send_to_char("NO! Not on NPC's.\n\r", ch);
+	ch->send_to_char("NO! Not on NPC's.\n\r");
 	return;
     }
     
@@ -3267,48 +3256,48 @@ void do_advance(COMMAND_ARGS)
     
     if (!*cstr || (lin_clss = WhichClass(*cstr)) < 0)
     {
-	send_to_char("Syntax is advance <name> <M|C|W|T|P|D|S|R|H> <level>\n\r", ch);
+	ch->send_to_char("Syntax is advance <name> <M|C|W|T|P|D|S|R|H> <level>\n\r");
 	return;
     }
     
     clss = 1 << lin_clss;
     
     if (!HasClass(victim, clss)) {
-	send_to_char("This player does not have that class.\n\r", ch);
+	ch->send_to_char("This player does not have that class.\n\r");
 	return;
     }
     
     argument = one_argument(argument, level);
     
     if (!*level) {
-	send_to_char("You must supply a level number.\n\r", ch);
+	ch->send_to_char("You must supply a level number.\n\r");
 	return;
     }
     
     if (!isdigit(*level)) {
-	send_to_char("Level must be a positive integer.\n\r",ch);
+	ch->send_to_char("Level must be a positive integer.\n\r");
 	return;
     }
     
     newlevel=atoi(level);
     if (newlevel <= GET_LEVEL(victim, lin_clss)) {
-	send_to_char("Illegal advance level.\n\r", ch);
+	ch->send_to_char("Illegal advance level.\n\r");
 	return;
     }
     
     if (GET_TRUST(ch) < GET_TRUST(victim)) {
-	send_to_char("Thou art not godly enough.\n\r", ch);
+	ch->send_to_char("Thou art not godly enough.\n\r");
 	return;
     }
     
 #ifdef MAX_LEVEL
     if (newlevel>MAX_LEVEL)	{
-	send_to_char("Sorry, thats more than the highest possible level.\n\r", ch);
+	ch->send_to_char("Sorry, thats more than the highest possible level.\n\r");
 	return;
     }
 #endif
     
-    send_to_char("You feel generous.\n\r", ch);
+    ch->send_to_char("You feel generous.\n\r");
     act("$n makes some strange gestures around $N.",FALSE,ch,0,victim,TO_ROOM);
     act("$n makes strange gestures around you and you feel improved.",
 	FALSE, ch, 0, victim, TO_VICT);
@@ -3316,7 +3305,7 @@ void do_advance(COMMAND_ARGS)
     while(GET_LEVEL(victim, lin_clss) < newlevel)
 	victim->advance_level(lin_clss);
     
-    send_to_char("Character is now advanced.\n\r", ch);
+    ch->send_to_char("Character is now advanced.\n\r");
 }
 
 void do_reroll(COMMAND_ARGS)
@@ -3329,15 +3318,15 @@ void do_reroll(COMMAND_ARGS)
     
     only_argument(argument,buf);
     if (!*buf)
-	send_to_char("Who do you wish to reroll?\n\r",ch);
+	ch->send_to_char("Who do you wish to reroll?\n\r");
     else
 	if(!(victim = get_char_vis(ch, buf)))
-	    send_to_char("No-one by that name in the world.\n\r",ch);
+	    ch->send_to_char("No-one by that name in the world.\n\r");
 	else if (IS_NPC(victim))
-	    send_to_char("You can not reroll mobs.\n\r", ch);
+	    ch->send_to_char("You can not reroll mobs.\n\r");
 	else 
 	{
-	    send_to_char("Rerolled...\n\r", ch);
+	    ch->send_to_char("Rerolled...\n\r");
 	    roll_abilities(victim);
 	}
 }
@@ -3401,12 +3390,12 @@ void do_restore(COMMAND_ARGS)
     only_argument(argument,buf);
      
     if (!*buf)
- 	send_to_char("Who do you wish to restore?\n\r",ch);
+ 	ch->send_to_char("Who do you wish to restore?\n\r");
     else if(!strcmp(buf, "all"))
     {
 	if(GET_TRUST(ch) < 7)
 	{
-	    send_to_char("Not yet shorty.\n\r", ch);
+	    ch->send_to_char("Not yet shorty.\n\r");
 	    return;
 	}
 
@@ -3423,13 +3412,13 @@ void do_restore(COMMAND_ARGS)
 	
 	if(GET_TRUST(ch) < 4)
 	{
-	    send_to_char("Not yet shorty.\n\r", ch);
+	    ch->send_to_char("Not yet shorty.\n\r");
 	    return;
 	}
 
 	if(!rp)
 	{
-	    send_to_char("I haven't a clue where you are.\n\r", ch);
+	    ch->send_to_char("I haven't a clue where you are.\n\r");
 	    return;
 	}
 	
@@ -3439,24 +3428,24 @@ void do_restore(COMMAND_ARGS)
 	END;
     }
     else if(!(victim = get_char_vis(ch, buf)))
- 	send_to_char("No-one by that name in the world.\n\r",ch);
+ 	ch->send_to_char("No-one by that name in the world.\n\r");
     else
 	restore_one(victim, ch);
 }
 
 void do_noshout(COMMAND_ARGS)
 {
-    send_to_char("use \"set noshout\" instead\n\r", ch);
+    ch->send_to_char("use \"set noshout\" instead\n\r");
 }
 
 void do_nohassle(COMMAND_ARGS)
 {
-    send_to_char("use \"set nohassle\" instead\n\r", ch);
+    ch->send_to_char("use \"set nohassle\" instead\n\r");
 }
 
 void do_stealth(COMMAND_ARGS)
 {
-    send_to_char("use \"set stealth\" instead\n\r", ch);
+    ch->send_to_char("use \"set stealth\" instead\n\r");
 }
 
 static void print_room(int rnum, room_data *rp, string_block *sb)
@@ -3788,7 +3777,7 @@ public:
 	
 	    gettimeofday(&end, NULL);
 	
-	    send_to_char("Pulse Timer fired\n\r", ch);
+	    ch->send_to_char("Pulse Timer fired\n\r");
 	
 	    end = timediff(end, m_start);
 	    elapsed = tv_double(end);
@@ -3830,7 +3819,7 @@ void do_debug(COMMAND_ARGS)
 	one_argument(argument, flag);
 	malloc_debug(atoi(flag));
 #else
-	send_to_char("memory debugging disabled with GC in use\n\r", ch);
+	ch->send_to_char("memory debugging disabled with GC in use\n\r");
 #endif
 	break;
 	
@@ -3859,20 +3848,20 @@ void do_debug(COMMAND_ARGS)
 	}
 	
 #else
-	send_to_char("Memory usage info disabled for this platform\n\r", ch);
+	ch->send_to_char("Memory usage info disabled for this platform\n\r");
 #endif
 	break;
 	
     case 3:
 	for(int i = 0 ; i < busy_count ; ++i)
 	    tr_reset(busy_times + i, NULL);
-	send_to_char("Busy Times reset\n\r", ch);
+	ch->send_to_char("Busy Times reset\n\r");
 	new pulse_timer(ch, next_pulse(300));
-	send_to_char("Pulse Timer Started\n\r", ch);
+	ch->send_to_char("Pulse Timer Started\n\r");
 	break;
 	
     case 4:
-	send_to_char("Busy Times:\n\r", ch);
+	ch->send_to_char("Busy Times:\n\r");
 	tr_dump_char(ch, busy_times, busy_count);
 	break;
 	
@@ -3885,8 +3874,7 @@ void do_debug(COMMAND_ARGS)
 
 void do_home(COMMAND_ARGS)
 {
-    send_to_char("The home command has been replaced with \"set home\"\n\r",
-		 ch);
+    ch->send_to_char("The home command has been replaced with \"set home\"\n\r");
 }
 
 void do_invis(COMMAND_ARGS)
@@ -3909,10 +3897,10 @@ void do_invis(COMMAND_ARGS)
     } else {
 	if (GET_INVIS_LEV(ch) > 0) {
 	    GET_INVIS_LEV(ch) = 0;
-	    send_to_char("You are now totally visible.\n\r",ch);
+	    ch->send_to_char("You are now totally visible.\n\r");
 	} else {
 	    GET_INVIS_LEV(ch) = GET_TRUST(ch);
-	    send_to_char("You are now invisible to everyone below your level.\n\r",ch);
+	    ch->send_to_char("You are now invisible to everyone below your level.\n\r");
 	}
     }
 }
@@ -3928,15 +3916,15 @@ void do_create(COMMAND_ARGS)
     
     count = sscanf(argument, "%d %d", &start, &end);
     if (count < 2) {
-	send_to_char(" create <start> <end>\n\r", ch);
+	ch->send_to_char(" create <start> <end>\n\r");
 	return;
     }
     if (start > end) {
-	send_to_char(" create <start> <end>\n\r", ch);
+	ch->send_to_char(" create <start> <end>\n\r");
 	return;
     }
     
-    send_to_char("You form much order out of Chaos\n\r", ch);
+    ch->send_to_char("You form much order out of Chaos\n\r");
     for (i = start; i<= end; i++) {
 	if (!real_roomp(i))
 	    CreateOneRoom(i);
@@ -4017,25 +4005,25 @@ void do_judge(COMMAND_ARGS)
     
     if(!*buf)
     {
-	send_to_char("Who do you wish to judge?\n\r", ch);
+	ch->send_to_char("Who do you wish to judge?\n\r");
 	return;
     }
     
     if((victim = get_char_vis(ch, buf)) == NULL)
     {
-	send_to_char("Can't find that person.\n\r", ch);
+	ch->send_to_char("Can't find that person.\n\r");
 	return;
     }
 
     if(!IS_PC(victim))
     {
-	send_to_char("That's just a foolish mob!\n\r", ch);
+	ch->send_to_char("That's just a foolish mob!\n\r");
 	return;
     }
     
     if(GET_TRUST(victim) > GET_TRUST(ch))
     {
-	send_to_char("They appeal to a higher court, themselves...\n\r", ch);
+	ch->send_to_char("They appeal to a higher court, themselves...\n\r");
 	return;
     }
     
@@ -4047,25 +4035,25 @@ void do_judge(COMMAND_ARGS)
 	
 	if(IS_SET(victim->flags, PLR_LOSER))
 	{
-	    send_to_char("It's open season on them.\n\r", ch);
+	    ch->send_to_char("It's open season on them.\n\r");
 	    guilty++;
 	}
 	if(IS_SET(victim->flags, PLR_PKILLER))
 	{
-	    send_to_char("That person is a killer.\n\r", ch);
+	    ch->send_to_char("That person is a killer.\n\r");
 	    guilty++;
 	}
 	if(IS_SET(victim->flags, PLR_THIEF))
 	{
-	    send_to_char("That person is a thief.\n\r", ch);
+	    ch->send_to_char("That person is a thief.\n\r");
 	    guilty++;
 	}
 	if(!guilty)
-	    send_to_char("That person is innocent.\n\r", ch);
+	    ch->send_to_char("That person is innocent.\n\r");
     }
     else if(!(the_flag = find_flag(buf, judge_table)))
     {
-	send_to_char("Judge them how?\n\r", ch);
+	ch->send_to_char("Judge them how?\n\r");
     }
     else
     {
@@ -4107,7 +4095,7 @@ int finger_input(process_t* proc, char* line, int len)
     char_data*	ch;
     
     if((ch = FindChar((CHARACTER) proc->refcon)) != NULL)
-	send_to_char(line, ch);
+	ch->send_to_char(line);
 
     return 0;
 }
@@ -4122,13 +4110,13 @@ void do_finger(COMMAND_ARGS)
     
     if((victim = get_char_vis(ch, buf)) == NULL)
     {
-	send_to_char("Can't find 'em anywhere.\n\r", ch);
+	ch->send_to_char("Can't find 'em anywhere.\n\r");
 	return;
     }
     
     if(!(victim->desc))
     {
-	send_to_char("Need a connection for that\n\r", ch);
+	ch->send_to_char("Need a connection for that\n\r");
 	return;
     }
     
@@ -4146,7 +4134,7 @@ void do_finger(COMMAND_ARGS)
     if(!(process_create((void*) ch->Ident(), 
 			NULL, finger_input, finger_input,
 			"/usr/bin/finger", "finger", targ, NULL)))
-	send_to_char("Can't launch finger.\n\r", ch);
+	ch->send_to_char("Can't launch finger.\n\r");
 }
 
 void do_skills(COMMAND_ARGS)
@@ -4163,19 +4151,19 @@ void do_skills(COMMAND_ARGS)
 
     if(!name[0]) 
     {
-	send_to_char("usage: skills <player> [<skill> [<value>]]\n\r", ch);
+	ch->send_to_char("usage: skills <player> [<skill> [<value>]]\n\r");
 	return;
     }
 
     if((victim = get_char_vis_world(ch, name, NULL)) == NULL) 
     {
-	send_to_char("can't find 'em\n\r", ch);
+	ch->send_to_char("can't find 'em\n\r");
 	return;
     }
 
     if(!victim->skills)
     {
-	send_to_char("They don't know nothing\n\r", ch);
+	ch->send_to_char("They don't know nothing\n\r");
 	return;
     }
 
@@ -4209,7 +4197,7 @@ void do_skills(COMMAND_ARGS)
 
     if(!(sinfo = locate_spell(skill, FALSE))) 
     {
-	send_to_char("You don't know of it.\n\r", ch);
+	ch->send_to_char("You don't know of it.\n\r");
 	return;
     }
 
@@ -4234,7 +4222,7 @@ void do_wizlock(COMMAND_ARGS)
     }
     else if(GET_TRUST(ch) < 5)
     {
-	send_to_char("Not yet shorty.\n\r", ch);
+	ch->send_to_char("Not yet shorty.\n\r");
     }
     else if(isdigit(*buf))
     {
@@ -4246,7 +4234,7 @@ void do_wizlock(COMMAND_ARGS)
     else if (is_abbrev(buf, "all")) 
     {
 	if (WizLock) 
-	    send_to_char("Its already on!\n\r", ch);
+	    ch->send_to_char("Its already on!\n\r");
 	else
 	{
 	    WizLock = 1;
@@ -4256,7 +4244,7 @@ void do_wizlock(COMMAND_ARGS)
     else if (is_abbrev(buf, "off")) 
     {
 	if (!WizLock) 
-	    send_to_char("Its already off!\n\r", ch);
+	    ch->send_to_char("Its already off!\n\r");
 	else
 	{
 	    log("WizLock is now off.");
@@ -4264,7 +4252,7 @@ void do_wizlock(COMMAND_ARGS)
 	}
     }
     else
-	send_to_char("Usage: wizlock <level>|on|off\n\r", ch);
+	ch->send_to_char("Usage: wizlock <level>|on|off\n\r");
 }
 
 void do_bolt(COMMAND_ARGS)
@@ -4275,13 +4263,13 @@ void do_bolt(COMMAND_ARGS)
     argument = one_argument(argument, name);
     if(!*name)
     {
-	send_to_char("Bolt who?\n\r", ch);
+	ch->send_to_char("Bolt who?\n\r");
 	return;
     }
 
     if((victim = get_char_vis_world(ch, name, NULL)) == NULL)
     {
-	send_to_char("You can't seem to find them.\n\r", ch);
+	ch->send_to_char("You can't seem to find them.\n\r");
 	return;
     }
 

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.26 $
+*  $Date: 2001/12/27 11:02:06 $
+*  $Revision: 1.26.4.1 $
 */
 #include "config.h"
 
@@ -76,8 +76,7 @@ int astral_pool(char_data *targ, char_data *ch,
     {
 	print_log("illegal room in color pools at index %d, room %d.", index, 
 		 exit);
-	send_to_char("This color pool is experiencing technical difficulties.\n\r", 
-		     ch);
+	ch->send_to_char("This color pool is experiencing technical difficulties.\n\r");
 	return TRUE;
     }
 
@@ -85,10 +84,9 @@ int astral_pool(char_data *targ, char_data *ch,
     {
 	act("$n slowly wades into the pool and is enveloped by the lights.", 0, 
 	    ch, 0, 0, TO_ROOM);
-	send_to_char("You slowly wade into the shimmering lights of the pool...\n\r",
-		     ch);
-	send_to_char("A floating sensation overcomes you as the lights grow intense all around....\n\r",ch);
-	send_to_char("The feeling fades as the lights dissipate and you arrive...\n\r\n\r",ch);
+	ch->send_to_char("You slowly wade into the shimmering lights of the pool...\n\r");
+	ch->send_to_char("A floating sensation overcomes you as the lights grow intense all around....\n\r");
+	ch->send_to_char("The feeling fades as the lights dissipate and you arrive...\n\r\n\r");
 
 	ch->char_from_room();
 	ch->char_to_room(exit);
@@ -96,16 +94,15 @@ int astral_pool(char_data *targ, char_data *ch,
     }
     else
     {
-	send_to_char("As you gaze into the pool, you become mesmerized by the swirling lights.\n\r",ch);
-	send_to_char("An image begins to emerge as you look more closely...\n\r\n\r",
-		     ch);
+	ch->send_to_char("As you gaze into the pool, you become mesmerized by the swirling lights.\n\r");
+	ch->send_to_char("An image begins to emerge as you look more closely...\n\r\n\r");
 	act("$n gazes into the swirling lights and color of the pool.", 0, ch, 0, 
 	    0, TO_ROOM);
 
-	send_to_char(real_roomp(exit)->description, ch);
+	ch->send_to_char(real_roomp(exit)->description);
     }
 
-    return (TRUE);
+    return TRUE;
 }
 
 		/* Smart mobs for astral plane */
@@ -386,7 +383,7 @@ int astral_berry(obj_data* targ, char_data *ch,
 
     if(!(berry = get_obj_in_list_vis(ch, (char*) arg, ch->carrying))) 
     {
-	send_to_char("You can't find it!\n\r", ch);
+	ch->send_to_char("You can't find it!\n\r");
 	return true;
     }
 
@@ -395,7 +392,7 @@ int astral_berry(obj_data* targ, char_data *ch,
 
     if(FIGHTING(ch))
     {
-	send_to_char("You're much too busy for that.\n\r", ch);
+	ch->send_to_char("You're much too busy for that.\n\r");
 	return TRUE;
     }
 
@@ -407,7 +404,7 @@ int astral_berry(obj_data* targ, char_data *ch,
 	return TRUE;
 
     /* looks like they managed to eat it, go ahead and transport them */
-    send_to_char(BERRY_CHAR, ch);
+    ch->send_to_char(BERRY_CHAR);
     do_shout(ch, BERRY_SHOUT, 0);
     act(BERRY_ROOM, TRUE, ch, 0, 0, TO_ROOM);
     ch->char_from_room();
@@ -424,7 +421,7 @@ int mana_regen(char_data* targ, char_data *ch,
     {
 	if (GET_MANA(targ) < GET_MAX_MANA(targ)) {
 	    use_mana(targ, -50);
-	    send_to_char("You regain mana!!\n\r", targ);
+	    targ->send_to_char("You regain mana!!\n\r");
 	    act("$n rejuvenates!", TRUE, targ, 0, 0, TO_ROOM);
 	    return(TRUE);
 	}
@@ -487,12 +484,12 @@ int gate_proc(char_data* targ, char_data *ch,
 		FALSE,ch,0,0,TO_CHAR);
 	    act("$n shelters $s eyes and peers into the gateway.",
 		TRUE,ch,0,0,TO_ROOM);
-	    send_to_char(real_roomp(tar_room)->description, ch);
+	    ch->send_to_char(real_roomp(tar_room)->description);
 	    list_char_in_room(real_roomp(tar_room)->people, ch);
 	}
 	else if(ch->fighting)
 	{
-	    send_to_char("You're a little busy right now\n\r", ch);
+	    ch->send_to_char("You're a little busy right now\n\r");
 	}
 	else
 	{

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:51:10 $
-*  $Revision: 1.67.2.4 $
+*  $Date: 2001/12/27 11:02:05 $
+*  $Revision: 1.67.2.4.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -491,7 +491,7 @@ void equip_char(struct char_data *ch, struct obj_data *obj, int pos)
   if(GET_ITEM_TYPE(obj) == ITEM_WEAPON &&
      (pos == WEAR_ONHAND || pos == WEAR_OFFHAND)) {
     if(ch->IsRacialWeapon(obj))
-      send_to_char("Your confidence swells as you wield the weaponry of your ancestors.\n\r", ch);
+      ch->send_to_char("Your confidence swells as you wield the weaponry of your ancestors.\n\r");
   }
 
   if (equip_align_fail(ch, obj)) {
@@ -534,8 +534,7 @@ void extract_char(struct char_data *ch)
 	    snoop_targ->desc->snoop.snoop_by = 0;
     
 	if ((snoop_targ=FindChar(ch->desc->snoop.snoop_by))) {
-	    send_to_char("Your victim is no longer among us.\n\r",
-			 snoop_targ);
+	    snoop_targ->send_to_char("Your victim is no longer among us.\n\r");
 	    if (snoop_targ->desc)
 		snoop_targ->desc->snoop.snooping = 0;
 	}

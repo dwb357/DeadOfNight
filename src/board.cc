@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/05/01 01:52:05 $
-*  $Revision: 1.30 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:24 $
+*  $Revision: 1.31 $
 */
 
 #include "config.h"
@@ -129,7 +129,7 @@ bool Board::Command(obj_data* obj, char_data* ch,
 {
     if(!IS_PC(ch))
     {
-	send_to_char("Bah, you can't even read or write.\n\r", ch);
+	ch->send_to_char("Bah, you can't even read or write.\n\r");
 	return FALSE;
     }
 
@@ -172,8 +172,8 @@ bool Board::read(obj_data* obj, char_data* ch,
 
     if (mWriter)
     {
-	send_to_char("Sorry, someone is writing on the board.\n\r"
-		     "Please wait a few minutes.\n\r", ch);
+	ch->send_to_char("Sorry, someone is writing on the board.\n\r"
+		     "Please wait a few minutes.\n\r");
 	return 1;
     }
 
@@ -182,8 +182,7 @@ bool Board::read(obj_data* obj, char_data* ch,
     if(msg < 1 || msg > mCount)
     {
 	ring_log(NULL, "board %d: no such message\n");
-	send_to_char("That message exists only in your imagination..\n\r",
-		     ch);
+	ch->send_to_char("That message exists only in your imagination..\n\r");
 	return(1);
     }
   
@@ -226,14 +225,14 @@ bool Board::write(obj_data* obj, char_data* ch,
 
     if(mCount >= mMax)
     {
-	send_to_char("The board is full already.\n\r", ch);
+	ch->send_to_char("The board is full already.\n\r");
 	return 1;
     }
   
     if (mWriter)
     {
-	send_to_char("Sorry, but someone has stolen the pen.\n\r"
-		     "Please wait a few minutes.\n\r", ch);
+	ch->send_to_char("Sorry, but someone has stolen the pen.\n\r"
+		     "Please wait a few minutes.\n\r");
 	return 1;
     }
   
@@ -243,7 +242,7 @@ bool Board::write(obj_data* obj, char_data* ch,
   
     if (!*arg) 
     {
-	send_to_char("We must have a headline!\n\r", ch);
+	ch->send_to_char("We must have a headline!\n\r");
 	return 1;
     }
   
@@ -270,8 +269,8 @@ bool Board::write(obj_data* obj, char_data* ch,
   
     mCount++;
 
-    send_to_char("Please enter your message.\n\r"
-		 "Terminate with an @ at the beginning of a line.\n\r", ch);
+    ch->send_to_char("Please enter your message.\n\r"
+		 "Terminate with an @ at the beginning of a line.\n\r");
 
     return 1;
 }
@@ -293,7 +292,7 @@ bool Board::look(obj_data* obj, char_data* ch,
 
     if(mWriter)
     {
-	send_to_char("Sorry, but someone is writing a message\n\r",ch);
+	ch->send_to_char("Sorry, but someone is writing a message\n\r");
 	return(1);
     }
   
@@ -341,8 +340,7 @@ bool Board::remove(obj_data* obj, char_data* ch,
 
     if (msg < 1 || msg > mCount) 
     {
-	send_to_char("That message exists only in your imagination..\n\r",
-		     ch);
+	ch->send_to_char("That message exists only in your imagination...\n\r");
 	return(1);
     }
   
@@ -363,7 +361,7 @@ bool Board::remove(obj_data* obj, char_data* ch,
     mHead[mCount] = 0;
     mMsgs[mCount] = 0;
 
-    send_to_char("Message removed.\n\r", ch);
+    ch->send_to_char("Message removed.\n\r");
 
     snprintf(buf, sizeof(buf), "$n just removed message %d.", msg);
     act(buf, FALSE, ch, 0, 0, TO_ROOM);
@@ -516,7 +514,7 @@ bool Board::check_limits(char_data* ch, int min)
     if((mBuilder && !IS_SET(ch->flags, PLR_BUILDER) && !IS_GOD(ch))
        || (level < min))
     {
-	send_to_char("You don't have the authority to do that.\n\r", ch);
+	ch->send_to_char("You don't have the authority to do that.\n\r");
 	return 0;
     }
 

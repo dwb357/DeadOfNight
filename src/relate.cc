@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:21:13 $
-*  $Revision: 1.39.2.3 $
+*  $Date: 2001/12/27 11:02:06 $
+*  $Revision: 1.39.2.3.2.1 $
  */
 
 #include "config.h"
@@ -618,7 +618,7 @@ public:
 		if(c->fighting) /* stop combat */
 		    c->stop_fighting();
 	    
-		send_to_char(buf, c);
+		c->send_to_char(buf);
 
 		c->char_from_room();
 		c->char_to_room(targ);

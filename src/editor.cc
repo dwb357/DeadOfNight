@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.10 $
+*  $Date: 2001/12/26 09:55:03 $
+*  $Revision: 1.10.2.1 $
 */
 
 #include "config.h"
@@ -116,7 +116,7 @@ int editor_parser(struct descriptor_data *d, char *str)
  
     case 'h':			/* display the help screen  */
     case '?':
-	send_to_char("\n\r", d_char);
+	d_char->send_to_char("\n\r");
 	do_help(d_char, *text ? text : LINE_EDITOR_TOPIC, 0);
 	break;
  
@@ -242,7 +242,7 @@ void editor_list_lines(struct descriptor_data* d,
 	if(withPause)
 	    ptr += strlen(ptr);
 	else if(d_char)
-	    send_to_char(ptr, d_char);
+	    d_char->send_to_char(ptr);
     }
 
     if(withPause)
@@ -276,7 +276,7 @@ void editor_insert_line(struct descriptor_data* d, int lineNo1, char* text)
     
     char_data* d_char = d->character;
     if (d_char) 
-        send_to_char("\n\rLine inserted...\n\r", d_char);
+        d_char->send_to_char("\n\rLine inserted...\n\r");
 }
 
 void editor_replace_lines(struct descriptor_data* d,

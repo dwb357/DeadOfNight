@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:04 $
-*  $Revision: 1.68.2.1 $
+*  $Date: 2001/12/27 11:02:06 $
+*  $Revision: 1.68.2.1.2.1 $
 */
 
 #include "config.h"
@@ -325,7 +325,7 @@ int OfferChar(char_data* recep, char_data* ch,
 	act(buf,FALSE,recep,0,ch,TO_VICT);
 
 	if(ri->limited > 0)
-	    send_to_char("", ch);
+	    ch->send_to_char("");
     }
     
     ch->rent_cost = cost->total_cost;
@@ -391,21 +391,21 @@ public:
 	// at least make 'em return first
 	if(IS_NPC(ch))
 	{
-	    send_to_char("Mobs can't rent!\n\r", ch);
+	    ch->send_to_char("Mobs can't rent!\n\r");
 	    return(FALSE);
 	}
 
 	// verify the owner
 	if(mOwner != ch->name)
 	{
-	    send_to_char("Sorry, you'll have to find your own house.\n\r",ch);
+	    ch->send_to_char("Sorry, you'll have to find your own house.\n\r");
 	    return(FALSE);
 	}
 
 	// can't rent while you're tagged
 	if(IS_SET(ch->mob_act, ACT_IT))
 	{
-	    send_to_char("You can not rent now!  Tag someone first!!\n\r", ch);
+	    ch->send_to_char("You can not rent now!  Tag someone first!!\n\r");
 	    return TRUE;
 	}
 
@@ -424,16 +424,15 @@ public:
 	{
 	    if (cost.lims > mLimitedLimit)
 	    {
-		send_to_char("I'm sorry, but you have more than 22 \n\r"
+		ch->send_to_char("I'm sorry, but you have more than 22 \n\r"
 			     "limited items.  Due to hoarding problems\n\r"
-			     "I have been forced to restrict the houses\n\r",
-			     ch);
+			     "I have been forced to restrict the houses\n\r");
 		return TRUE;
 	    }
 
 	    if (cost.total_cost > mRentLimit)
 	    {
-		send_to_char("Only 1 million coins rent is free\n\r", ch);
+		ch->send_to_char("Only 1 million coins rent is free\n\r");
 		cost.total_cost -= 1000000;
 		print_ch(ch, "It will cost you %d coins per day\n\r",
 			 cost.total_cost);
@@ -656,8 +655,7 @@ public:
 	    // can't rent while you're tagged
 	    if(IS_SET(ch->mob_act, ACT_IT))
 	    {
-		send_to_char("You can not rent now!  Tag someone first!!\n\r",
-			     ch);
+		ch->send_to_char("You can not rent now!  Tag someone first!!\n\r");
 		return TRUE;
 	    }
 
@@ -722,8 +720,7 @@ public:
 	case 177:
 	    if(IS_SET(ch->mob_act, ACT_IT))
 	    {
-		send_to_char("You can not check in now!  Tag someone first!\n\r",
-			     ch);
+		ch->send_to_char("You can not check in now!  Tag someone first!\n\r");
 		return TRUE;
 	    }
 
@@ -913,7 +910,7 @@ int ChargeRent(char_data* ch)
     slog(buf);
     WriteToImmort(buf, ch->invis_level);
     strcat(buf, "\n\r");
-    send_to_char(buf, ch);
+    ch->send_to_char(buf);
 
     gold = GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0);
 
@@ -927,7 +924,7 @@ int ChargeRent(char_data* ch)
     
     if(total_rent > gold)
     {
-	send_to_char("\007\007You dead beat!  You stiffed me on my rent!\n\r", ch);
+	ch->send_to_char("\007\007You dead beat!  You stiffed me on my rent!\n\r");
 	slog("Char ran out of money in rent");
 	WriteToImmort("Char ran out of money in rent", ch->invis_level);
 
@@ -941,8 +938,7 @@ int ChargeRent(char_data* ch)
     {
 	GET_GOLD(ch) += GET_BANK(ch);
 	GET_BANK(ch) = 0;
-	send_to_char("Your bank account has been emptied to pay your rent\n\r",
-		     ch);
+	ch->send_to_char("Your bank account has been emptied to pay your rent\n\r");
     }
 
     GET_GOLD(ch) -= total_rent;

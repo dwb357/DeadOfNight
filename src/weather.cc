@@ -5,8 +5,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2001/12/25 14:03:43 $						  *
-*  $Revision: 1.28.2.1 $							  *
+*  $Date: 2001/12/27 11:02:08 $						  *
+*  $Revision: 1.28.2.1.2.1 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -106,7 +106,7 @@ void another_hour(int mode)
 		    {
 			if(GET_MAX_LEVEL(mob) <= 3)
 			{
-			    send_to_char("God pulls the heavy debris off your body, and heals your wounds!\n\r", mob);
+			    mob->send_to_char("God pulls the heavy debris off your body, and heals your wounds!\n\r");
 			}
 			else if(!IS_GOD(mob))
 			{

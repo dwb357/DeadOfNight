@@ -1,9 +1,9 @@
 /*************************************************************************
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:53 $
-*  $Revision: 1.7 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:28 $
+*  $Revision: 1.8 $
  ************************************************************************* */
 
 #include "config.h"
@@ -227,7 +227,7 @@ void do_help(COMMAND_ARGS)
   
     if (!help_index) 
     {
-	send_to_char("The help table is currently not available.", ch);
+	ch->send_to_char("The help table is currently not available.");
 	return;
     }
  
@@ -264,7 +264,7 @@ void do_help(COMMAND_ARGS)
     }
     else
     {
-	send_to_char("There is no help on that topic.\n\r",ch);
+	ch->send_to_char("There is no help on that topic.\n\r");
     }
 }
 

@@ -3,8 +3,8 @@
  *
 *
 *  $Author: smith $
-*  $Date: 2001/11/25 02:05:48 $
-*  $Revision: 1.23 $
+*  $Date: 2001/11/25 02:19:01 $
+*  $Revision: 1.24 $
 ************************************************************************* */
 
 #include "config.h"
@@ -63,7 +63,7 @@ void craft_event::process(int now)
 	   number(1, 100) < ch->skills[stage->skill].learned)
 	{
 	    if(stage->succ_to_char)
-		send_to_char(stage->succ_to_char, ch);
+		ch->send_to_char(stage->succ_to_char);
 	    if(stage->succ_to_room)
 		act(stage->succ_to_room, stage->hide, ch, 0, 0, TO_ROOM);
 
@@ -79,7 +79,7 @@ void craft_event::process(int now)
 	else
 	{
 	    if(stage->fail_to_char)
-		send_to_char(stage->fail_to_char, ch);
+		ch->send_to_char(stage->fail_to_char);
 	    if(stage->fail_to_room)
 		act(stage->fail_to_room, stage->hide, ch, 0, 0, TO_ROOM);
 	    complete(FALSE);
@@ -99,7 +99,7 @@ void craft_event::requeue(void)
     {
 	if(m_stage->mana > GET_MANA(ch))
 	{
-	    send_to_char("You don't have the energy to finish\n\r", ch);
+	    ch->send_to_char("You don't have the energy to finish\n\r");
 	    delete this;
 	    return;
 	}
@@ -107,7 +107,7 @@ void craft_event::requeue(void)
     }
 
     if(m_stage->start_to_char)
-	send_to_char(m_stage->start_to_char, ch);
+	ch->send_to_char(m_stage->start_to_char);
     if(m_stage->start_to_room)
 	act(m_stage->start_to_room, m_stage->hide, ch, 0, 0, TO_ROOM);
     
@@ -128,13 +128,13 @@ void do_abort(COMMAND_ARGS)
 {
     if(!ch->timers[CRAFT_TIMER])
     {
-	send_to_char("Yeah right...\n\r", ch);
+	ch->send_to_char("Yeah right...\n\r");
 	return;
     }
 
     abort_craft(ch);
 
-    send_to_char("OK\n\r", ch);
+    ch->send_to_char("OK\n\r");
 }
 
 
@@ -158,7 +158,7 @@ void do_craft(COMMAND_ARGS)
 
     if(!buf) 
     {
-	send_to_char("Have you been neglecting your thorazine lately?\n\r",ch);
+	ch->send_to_char("Have you been neglecting your thorazine lately?\n\r");
 	return;
     }
 
@@ -169,7 +169,7 @@ void do_craft(COMMAND_ARGS)
 	    return;
 	}
 
-    send_to_char("You can craft one of:\n\r", ch);
+    ch->send_to_char("You can craft one of:\n\r");
     for(type = craft_types ; type->name ; type++)
 	print_ch(ch, "\t%s\n\r", type->name);
 }   

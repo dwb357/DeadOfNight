@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/07/13 02:17:41 $
-*  $Revision: 1.15 $
+*  $Date: 2001/12/09 14:23:24 $
+*  $Revision: 1.16 $
 ************************************************************************* */
 
 #include "config.h"
@@ -168,7 +168,7 @@ void do_action(COMMAND_ARGS)
 
     if ((action = find_action(cmd)) == NULL)
     {
-	send_to_char("That action is not supported.\n\r", ch);
+	ch->send_to_char("That action is not supported.\n\r");
 	return;
     }
 
@@ -179,8 +179,8 @@ void do_action(COMMAND_ARGS)
 
     if (!*buf)
     {
-	send_to_char(action->char_no_arg, ch);
-	send_to_char("\n\r", ch);
+	ch->send_to_char(action->char_no_arg);
+	ch->send_to_char("\n\r");
 	act(action->others_no_arg, action->hide, ch, 0, 0, TO_ROOM);
 	return;
     }
@@ -188,13 +188,13 @@ void do_action(COMMAND_ARGS)
     if (!(vict = get_char_room_vis(ch, buf)) ||
 	(!IS_NPC(vict) && (GET_INVIS_LEV(vict) > GET_TRUST(ch))))
     {
-	send_to_char(action->not_found, ch);
-	send_to_char("\n\r", ch);
+	ch->send_to_char(action->not_found);
+	ch->send_to_char("\n\r");
     }
     else if (vict == ch)
     {
-	send_to_char(action->char_auto, ch);
-	send_to_char("\n\r", ch);
+	ch->send_to_char(action->char_auto);
+	ch->send_to_char("\n\r");
 	act(action->others_auto, action->hide, ch, 0, 0, TO_ROOM);
     }
     else
@@ -222,7 +222,7 @@ void do_insult(COMMAND_ARGS)
 
     if(*targ) {
 	if(!(victim = get_char_room_vis(ch, targ))) {
-	    send_to_char("Can't hear you!\n\r", ch);
+	    ch->send_to_char("Can't hear you!\n\r");
 	} else {
 	    if(victim != ch) { 
 		print_ch(ch, "You insult %s.\n\r",GET_NAME(victim) );
@@ -257,12 +257,11 @@ void do_insult(COMMAND_ARGS)
 
 		act("$n insults $N.", TRUE, ch, 0, victim, TO_NOTVICT);
 	    } else {		/* ch == victim */
-		send_to_char("You feel insulted.\n\r", ch);
+		ch->send_to_char("You feel insulted.\n\r");
 	    }
 	}
     } else 
-	send_to_char("Surely you don't want to insult everybody.\n\r", 
-		ch);
+	ch->send_to_char("Surely you don't want to insult everybody.\n\r");
 }
 
 void kill_pose_messages(void)
@@ -321,7 +320,7 @@ void do_pose(COMMAND_ARGS)
 #endif
     
     if ((level < pose_messages[0].level) || IS_NPC(ch))	{
-	send_to_char("You can't do that.\n\r", ch);
+	ch->send_to_char("You can't do that.\n\r");
 	return;
     }
 

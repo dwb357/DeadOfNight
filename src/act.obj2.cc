@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:21:11 $
-*  $Revision: 1.56.2.2 $
+*  $Date: 2001/12/27 11:02:03 $
+*  $Revision: 1.56.2.2.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -166,13 +166,13 @@ void do_drink(COMMAND_ARGS)
 /4);
       
       if(GET_COND(ch,DRUNK)>10)
-	send_to_char("You feel drunk.\n\r", ch);
+	ch->send_to_char("You feel drunk.\n\r");
       
       if(GET_COND(ch,THIRST)>20)
-	send_to_char("You do not feel thirsty.\n\r", ch);
+	ch->send_to_char("You do not feel thirsty.\n\r");
       
       if(GET_COND(ch,FULL)>20)
-	send_to_char("You are full.\n\r", ch);
+	ch->send_to_char("You are full.\n\r");
 
       /* The shit was poisoned ! */      
       if(IS_SET(temp->value[3],DRINK_POISON))
@@ -221,18 +221,18 @@ void do_eat(COMMAND_ARGS)
     one_argument(argument,buf);
 
     if(!(temp = get_obj_in_list_vis(ch,buf,ch->carrying)))	{
-	send_to_char("You can't find it!\n\r", ch);
+	ch->send_to_char("You can't find it!\n\r");
 	return;
     }
 
     if((temp->type_flag != ITEM_FOOD) && 
        (GET_TRUST(ch) < TRUST_DEMIGOD))	{
-	send_to_char("Your stomach refuses to eat that!?!\n\r", ch);
+	ch->send_to_char("Your stomach refuses to eat that!?!\n\r");
 	return;
     }
 
     if(GET_COND(ch,FULL)>20)	/* Stomach full */	{	
-	send_to_char("You are too full to eat more!\n\r", ch);
+	ch->send_to_char("You are too full to eat more!\n\r");
 	return;
     }
 
@@ -243,7 +243,7 @@ void do_eat(COMMAND_ARGS)
 	gain_condition(ch,FULL,temp->value[0]);
 
     if(GET_COND(ch,FULL)>20)
-	send_to_char("You are full.\n\r", ch);
+	ch->send_to_char("You are full.\n\r");
 
     for(j=0; j<MAX_OBJ_AFFECT; j++)
 	if (temp->affected[j].location == APPLY_EAT_SPELL) {
@@ -264,7 +264,7 @@ void do_eat(COMMAND_ARGS)
 
     if(temp->value[3] && !IS_IMMORTAL(ch))
     {
-	send_to_char("That tasted rather strange!\n\r", ch);
+	ch->send_to_char("That tasted rather strange!\n\r");
 	act("$n coughs and utters some strange sounds.",
 	    FALSE,ch,0,0,TO_ROOM);
 
@@ -288,27 +288,27 @@ void do_pour(COMMAND_ARGS)
     argument_interpreter(argument, arg1, arg2);
   
     if(!*arg1)			/* No arguments */	{
-	send_to_char("What do you want to pour from?\n\r", ch);
+	ch->send_to_char("What do you want to pour from?\n\r");
 	return;
     }
   
     if(!(from_obj = get_obj_in_list_vis(ch,arg1,ch->carrying)))	{
-	send_to_char("You can't find it!\n\r", ch);
+	ch->send_to_char("You can't find it!\n\r");
 	return;
     }
   
     if(from_obj->type_flag!=ITEM_DRINKCON)	{
-	send_to_char("You can't pour from that!\n\r", ch);
+	ch->send_to_char("You can't pour from that!\n\r");
 	return;
     }
   
     if(from_obj->value[1]==0)	{
-	send_to_char("It's empty.\n\r", ch);
+	ch->send_to_char("It's empty.\n\r");
 	return;
     }
   
     if(!*arg2)	{
-	send_to_char("Where do you want it? Out or in what?\n\r", ch);
+	ch->send_to_char("Where do you want it? Out or in what?\n\r");
 	return;
     }
   
@@ -326,29 +326,29 @@ void do_pour(COMMAND_ARGS)
     }
   
     if(!(to_obj = get_obj_in_list_vis(ch,arg2,ch->carrying)))  {
-	send_to_char("You can't find it!\n\r", ch);
+	ch->send_to_char("You can't find it!\n\r");
 	return;
     }
   
     if(to_obj->type_flag!=ITEM_DRINKCON)	{
-	send_to_char("You can't pour anything into that.\n\r", ch);
+	ch->send_to_char("You can't pour anything into that.\n\r");
 	return;
     }
   
     if((to_obj->value[1]!=0)&&
        (to_obj->value[2]!=from_obj->value[2])) {
-	send_to_char("There is already another liquid in it!\n\r", ch);
+	ch->send_to_char("There is already another liquid in it!\n\r");
 	return;
     }
   
     if(!(to_obj->value[1]<to_obj->value[0]))	{
-	send_to_char("There is no room for more.\n\r", ch);
+	ch->send_to_char("There is no room for more.\n\r");
 	return;
     }
 
     if(to_obj == from_obj)
     {
-	send_to_char("You juggle it a bit.\n\r", ch);
+	ch->send_to_char("You juggle it a bit.\n\r");
 	return;
     }
     
@@ -666,7 +666,7 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
 	   ((BitMask & ch->clss) != ch->clss) :
 	   (IsRestricted(BitMask, ch->clss)))
 	{
-	    send_to_char("You are forbidden to do that.\n\r", ch);
+	    ch->send_to_char("You are forbidden to do that.\n\r");
 	    return;
 	}
     }
@@ -676,7 +676,7 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
        (IS_SET(obj_object->rest_flags, REST_ANTI_NEUTRAL) && IS_NEUTRAL(ch)) ||
        (IS_SET(obj_object->rest_flags, REST_ANTI_GOOD) && IS_GOOD(ch)))
     {
-	send_to_char("Your morality won't let you use that.\n\r", ch);
+	ch->send_to_char("Your morality won't let you use that.\n\r");
 	return;
     }
 
@@ -684,7 +684,7 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
     {
 	if (!HasHands(ch) && (keyword != WEAR_HOVER))
 	{
-	    send_to_char("You can't wear things!\n\r",ch);
+	    ch->send_to_char("You can't wear things!\n\r");
 	    return;
 	}
     }
@@ -694,7 +694,7 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
        (IS_SET(obj_object->rest_flags, REST_ANTI_WOMEN) &&
 	ch->sex == SEX_FEMALE))
     {
-	send_to_char("That doesn't quite fit your form.\n\r", ch);
+	ch->send_to_char("That doesn't quite fit your form.\n\r");
 	return;
     }
     
@@ -702,7 +702,7 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
        (IS_SET(obj_object->rest_flags, REST_ANTI_EVIL) ||
 	IS_SET(obj_object->extra_flags, ITEM_BLESS)))
     {
-	send_to_char("That seems incredibly unwise.\n\r", ch);
+	ch->send_to_char("That seems incredibly unwise.\n\r");
 	return;
     }
 
@@ -710,12 +710,12 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
 	return;
 
     if (affected_by_spell(ch, SKILL_FORM) && shifter_form_test(keyword)) {
-	send_to_char("You can't use that while your arms and hands are weapons.\n\r", ch);
+	ch->send_to_char("You can't use that while your arms and hands are weapons.\n\r");
 	return;
     }
 
     if (affected_by_spell(ch, SKILL_PLATE) && shifter_plate_test(keyword)) {
-	send_to_char("You can't use that while your skin is armor plating.\n\r", ch);
+	ch->send_to_char("You can't use that while your skin is armor plating.\n\r");
 	return;
     }
     
@@ -725,96 +725,95 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
     case WEAR_FINGER_R:
     case WEAR_FINGER_L:
 	if (!CAN_WEAR(obj_object,ITEM_WEAR_FINGER))
-	    send_to_char("You can't wear that on your finger.\n\r", ch);
+	    ch->send_to_char("You can't wear that on your finger.\n\r");
 	else if(!ch->equipment[keyword])
 	    wear_object(ch, obj_object, keyword);
 	else if(keyword == WEAR_FINGER_R && !ch->equipment[WEAR_FINGER_L])
 	    wear_object(ch, obj_object, WEAR_FINGER_L);
 	else
-	    send_to_char("You already wear something on both fingers.\n\r", ch);
+	    ch->send_to_char("You already wear something on both fingers.\n\r");
 	break;
 
     case WEAR_NECK_1:
     case WEAR_NECK_2:
 	if (!CAN_WEAR(obj_object,ITEM_WEAR_NECK))
-	    send_to_char("You can't wear that around your neck.\n\r", ch);
+	    ch->send_to_char("You can't wear that around your neck.\n\r");
 	else if(!ch->equipment[keyword])
 	    wear_object(ch, obj_object, keyword);
 	else if(keyword == WEAR_NECK_1 && !ch->equipment[WEAR_NECK_2])
 	    wear_object(ch, obj_object, WEAR_NECK_2);
 	else
-	    send_to_char("You can't wear any more around your neck.\n\r", ch);
+	    ch->send_to_char("You can't wear any more around your neck.\n\r");
 	break;
 
     case WEAR_BODY:
 	if (!CAN_WEAR(obj_object,ITEM_WEAR_BODY))
-	    send_to_char("You can't wear that on your body.\n\r", ch);
+	    ch->send_to_char("You can't wear that on your body.\n\r");
 	else if (ch->equipment[WEAR_BODY])
-	    send_to_char("You already wear something on your body.\n\r", ch);
+	    ch->send_to_char("You already wear something on your body.\n\r");
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
 
     case WEAR_HEAD:
 	if (!CAN_WEAR(obj_object,ITEM_WEAR_HEAD))
-	    send_to_char("You can't wear that on your head.\n\r", ch);
+	    ch->send_to_char("You can't wear that on your head.\n\r");
 	else if (ch->equipment[WEAR_HEAD])
-	    send_to_char("You already wear something on your head.\n\r", ch);
+	    ch->send_to_char("You already wear something on your head.\n\r");
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
 
     case WEAR_LEGS:
 	if (!CAN_WEAR(obj_object,ITEM_WEAR_LEGS))
-	    send_to_char("You can't wear that on your legs.\n\r", ch);
+	    ch->send_to_char("You can't wear that on your legs.\n\r");
 	else if (ch->equipment[WEAR_LEGS])
-	    send_to_char("You already wear something on your legs.\n\r", ch);
+	    ch->send_to_char("You already wear something on your legs.\n\r");
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
 
     case WEAR_FEET:
 	if (!CAN_WEAR(obj_object,ITEM_WEAR_FEET))
-	    send_to_char("You can't wear that on your feet.\n\r", ch);
+	    ch->send_to_char("You can't wear that on your feet.\n\r");
 	else if (ch->equipment[WEAR_FEET])
-	    send_to_char("You already wear something on your feet.\n\r", ch);
+	    ch->send_to_char("You already wear something on your feet.\n\r");
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
 
     case WEAR_HANDS:
 	if (!CAN_WEAR(obj_object,ITEM_WEAR_HANDS))
-	    send_to_char("You can't wear that on your hands.\n\r", ch);
+	    ch->send_to_char("You can't wear that on your hands.\n\r");
 	else if (ch->equipment[WEAR_HANDS])
-	    send_to_char("You already wear something on your hands.\n\r", ch);
+	    ch->send_to_char("You already wear something on your hands.\n\r");
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
 	
     case WEAR_ARMS:
 	if (!CAN_WEAR(obj_object,ITEM_WEAR_ARMS))
-	    send_to_char("You can't wear that on your arms.\n\r", ch);
+	    ch->send_to_char("You can't wear that on your arms.\n\r");
 	else if (ch->equipment[WEAR_ARMS])
-	    send_to_char("You already wear something on your arms.\n\r", ch);
+	    ch->send_to_char("You already wear something on your arms.\n\r");
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
 
     case WEAR_ABOUT:
 	if (!CAN_WEAR(obj_object,ITEM_WEAR_ABOUT))
-	    send_to_char("You can't wear that about your body.\n\r", ch);
+	    ch->send_to_char("You can't wear that about your body.\n\r");
 	else if (ch->equipment[WEAR_ABOUT])
-	    send_to_char("You already wear something about your body.\n\r", ch);
+	    ch->send_to_char("You already wear something about your body.\n\r");
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
 
     case WEAR_WAISTE:
 	if (!CAN_WEAR(obj_object,ITEM_WEAR_WAISTE))
-	    send_to_char("You can't wear that about your waist.\n\r", ch);
+	    ch->send_to_char("You can't wear that about your waist.\n\r");
 	else if (ch->equipment[WEAR_WAISTE])
-	    send_to_char("You already wear something about your waist.\n\r",
-			 ch);
+	    ch->send_to_char("You already wear something about your waist.\n\r");
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
@@ -822,50 +821,49 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
     case WEAR_WRIST_R:
     case WEAR_WRIST_L:
 	if (!CAN_WEAR(obj_object,ITEM_WEAR_WRIST))
-	    send_to_char("You can't wear that around your wrist.\n\r", ch);
+	    ch->send_to_char("You can't wear that around your wrist.\n\r");
 	else if(!ch->equipment[keyword])
 	    wear_object(ch, obj_object, keyword);
 	else if(keyword == WEAR_WRIST_R && !ch->equipment[WEAR_WRIST_L])
 	    wear_object(ch, obj_object, WEAR_WRIST_L);
 	else
-	    send_to_char("Lo it was decreed, only 2 wrists per person.\n\r", 
-			 ch);
+	    ch->send_to_char("Lo it was decreed, only 2 wrists per person.\n\r");
 	break;
     
     case WEAR_ONHAND:
 	if(!CAN_WEAR(obj_object, ITEM_WEAR_ONHAND))
-	    send_to_char("You can't hold that.\n\r", ch);
+	    ch->send_to_char("You can't hold that.\n\r");
 	else if (ch->equipment[WEAR_ONHAND])
-	    send_to_char("You are already wielding something.\n\r", ch);
+	    ch->send_to_char("You are already wielding something.\n\r");
 	else if(!StrCanWield(obj_object, ch, true))
-	    send_to_char("It is too heavy for you to use.\n\r",ch);
+	    ch->send_to_char("It is too heavy for you to use.\n\r");
 	else if(IS_SET(obj_object->extra_flags, ITEM_TWO_HANDED) &&
 		(ch->equipment[WEAR_OFFHAND] != 0))
-	    send_to_char("You must have both hands free to use this.\n\r", ch);
+	    ch->send_to_char("You must have both hands free to use this.\n\r");
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
     
     case WEAR_OFFHAND:
 	if(!CAN_WEAR(obj_object, ITEM_WEAR_OFFHAND))
-	    send_to_char("You can't hold this.\n\r", ch);
+	    ch->send_to_char("You can't hold this.\n\r");
 	else if (ch->equipment[WEAR_OFFHAND])
-	    send_to_char("You are already holding something.\n\r", ch);
+	    ch->send_to_char("You are already holding something.\n\r");
 	else if(((item=FindObject(ch->equipment[WEAR_ONHAND])) != NULL) &&
 		IS_SET(item->extra_flags,
 		       ITEM_TWO_HANDED))
-	    send_to_char("You don't have a free hand.\n\r", ch);
+	    ch->send_to_char("You don't have a free hand.\n\r");
 	else if(!StrCanWield(obj_object, ch, false))
-	    send_to_char("It is too heavy for you to use.\n\r",ch);
+	    ch->send_to_char("It is too heavy for you to use.\n\r");
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
 
     case WEAR_BACK:
 	if(!CAN_WEAR(obj_object, ITEM_WEAR_BACK))
-	    send_to_char("You can't wear that on your back.\n\r", ch);
+	    ch->send_to_char("You can't wear that on your back.\n\r");
 	else if(ch->equipment[WEAR_BACK])
-	    send_to_char("You already wear something on your back.\n\r", ch);
+	    ch->send_to_char("You already wear something on your back.\n\r");
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
@@ -873,29 +871,29 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
     case WEAR_EAR_R:
     case WEAR_EAR_L:
 	if (!CAN_WEAR(obj_object,ITEM_WEAR_EAR))
-	    send_to_char("You can't wear that on your ear.\n\r", ch);
+	    ch->send_to_char("You can't wear that on your ear.\n\r");
 	else if(!ch->equipment[keyword])
 	    wear_object(ch, obj_object, keyword);
 	else if(keyword == WEAR_EAR_R && !ch->equipment[WEAR_EAR_L])
 	    wear_object(ch, obj_object, WEAR_EAR_L);
 	else
-	    send_to_char("You can't wear any more on your ears.\n\r", ch);
+	    ch->send_to_char("You can't wear any more on your ears.\n\r");
 	break;
     
     case WEAR_EYES:
 	if(!CAN_WEAR(obj_object, ITEM_WEAR_EYE))
-	    send_to_char("You can't wear that over your eyes.\n\r", ch);
+	    ch->send_to_char("You can't wear that over your eyes.\n\r");
 	else if(ch->equipment[WEAR_EYES])
-	    send_to_char("You already wear something over your eyes.\n\r", ch);
+	    ch->send_to_char("You already wear something over your eyes.\n\r");
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
 
     case WEAR_HOVER:
 	if(!CAN_WEAR(obj_object, ITEM_WEAR_HOVER))
-	    send_to_char("It'd just fall to the ground.\n\r", ch);
+	    ch->send_to_char("It'd just fall to the ground.\n\r");
 	else if(ch->equipment[WEAR_HOVER])
-	    send_to_char("You already have something hovering.\n\r", ch);
+	    ch->send_to_char("You already have something hovering.\n\r");
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
@@ -946,7 +944,7 @@ void do_wear(COMMAND_ARGS)
   
     argument_interpreter(argument, arg1, arg2);
     if (!*arg1)
-	send_to_char("Wear what?\n\r", ch);
+	ch->send_to_char("Wear what?\n\r");
     else if (!strcmp(arg1,"all"))
     {
 	OBJ_IN_OBJLIST(obj_object, ch->carrying)
@@ -1031,7 +1029,7 @@ void do_wield(COMMAND_ARGS)
 
     if (!*arg1 ||
 	(obj_object = get_obj_in_list_vis(ch, arg1, ch->carrying)) == NULL)
-	send_to_char("Wield what?\n\r", ch);
+	ch->send_to_char("Wield what?\n\r");
     else
 	wear(ch, obj_object, WEAR_ONHAND);
 
@@ -1047,7 +1045,7 @@ void do_quick_draw(COMMAND_ARGS)
 
     if(!*arg1)
     {
-	send_to_char("Quick draw what?\n\r", ch);
+	ch->send_to_char("Quick draw what?\n\r");
     }
     else if((obj = get_obj_in_list_vis(ch, arg1, ch->carrying)) == NULL)
     {
@@ -1065,7 +1063,7 @@ void do_quick_draw(COMMAND_ARGS)
 			      MAX_STAT)))
     {   
 	remove_equip(ch, WEAR_ONHAND, TRUE);
-	send_to_char("You fumble the attempt to change weapons.\n\r", ch);
+	ch->send_to_char("You fumble the attempt to change weapons.\n\r");
 	act("$n fumbles an attempt to quickly change weapons.",
 	    TRUE, ch, NULL, NULL, TO_ROOM);
 	LearnFromMistake(ch, SKILL_QUICK_DRAW, FALSE);
@@ -1093,7 +1091,7 @@ void do_grab(COMMAND_ARGS)
 	    return;
 	}
     }
-    send_to_char("Hold what?\n\r", ch);
+    ch->send_to_char("Hold what?\n\r");
 }
 
 
@@ -1106,7 +1104,7 @@ void do_remove(COMMAND_ARGS)
   
   if(!*arg1)
   {
-    send_to_char("Remove what?\n\r", ch);
+    ch->send_to_char("Remove what?\n\r");
     return;
   }
   
@@ -1163,20 +1161,19 @@ int remove_equip(char_data* ch, int index, int verbose)
   
     if (IS_OBJ_STAT(obj_object,ITEM_NODROP) && !IS_IMMORTAL(ch))
     {
-	send_to_char("You can't let go of it, it must be CURSED!\n\r", ch);
+	ch->send_to_char("You can't let go of it, it must be CURSED!\n\r");
 	return 0;
     }
 
     if(missile && IS_OBJ_STAT(missile, ITEM_NODROP) && !IS_IMMORTAL(ch))
     {
-	send_to_char("The missile is CURSED!  You can't let go of either.\n\r",
-		     ch);
+	ch->send_to_char("The missile is CURSED!  You can't let go of either.\n\r");
 	return 0;
     }
 
     if ((CAN_CARRY_N(ch) - (missile ? 1 : 0)) <= IS_CARRYING_N(ch))
     {
-	send_to_char("You can't carry that many items.\n\r", ch);
+	ch->send_to_char("You can't carry that many items.\n\r");
 	return 0;
     }
   
@@ -1217,7 +1214,7 @@ void do_empty(COMMAND_ARGS)
   
     if(!(container = get_obj_vis_accessible(ch, buf)))
     {
-	send_to_char("You can't find it anywhere.\n\r", ch);
+	ch->send_to_char("You can't find it anywhere.\n\r");
     }
     else if(container->type_flag == ITEM_DRINKCON)
     {
@@ -1249,5 +1246,5 @@ void do_empty(COMMAND_ARGS)
 	}
     }
     else
-	send_to_char("You can't figure out how to empty that.\n\r", ch);
+	ch->send_to_char("You can't figure out how to empty that.\n\r");
 }

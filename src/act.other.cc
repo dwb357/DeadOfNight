@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:02 $
-*  $Revision: 1.78.2.3 $
+*  $Date: 2001/12/27 11:02:03 $
+*  $Revision: 1.78.2.3.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -73,7 +73,7 @@ void do_guard(COMMAND_ARGS)
 {
   if(IS_PC(ch))
   {
-    send_to_char("Sorry. you can't just put your brain on autopilot!\n\r",ch);
+    ch->send_to_char("Sorry. you can't just put your brain on autopilot!\n\r");
     return;
   }
 
@@ -82,14 +82,14 @@ void do_guard(COMMAND_ARGS)
   if (!*argument) {
     if (IS_SET(ch->mob_act, ACT_GUARDIAN)) {
       act("$n relaxes.", FALSE, ch, 0, 0, TO_ROOM);
-      send_to_char("You relax.\n\r",ch);
+      ch->send_to_char("You relax.\n\r");
       REMOVE_BIT(ch->mob_act, ACT_GUARDIAN);
     } else {
       SET_BIT(ch->mob_act, ACT_GUARDIAN);
       char_data* master = FindChar(ch->master);
       act("$n alertly watches you.", FALSE, ch, 0, master, TO_VICT);
       act("$n alertly watches $N.", FALSE, ch, 0, master, TO_NOTVICT);
-      send_to_char("You snap to attention\n\r", ch);    
+      ch->send_to_char("You snap to attention\n\r");    
     }  
   } else {
      if (!str_cmp(argument,"on")) {
@@ -98,12 +98,12 @@ void do_guard(COMMAND_ARGS)
 	 char_data* master = FindChar(ch->master);
          act("$n alertly watches you.", FALSE, ch, 0, master, TO_VICT);
          act("$n alertly watches $N.", FALSE, ch, 0, master, TO_NOTVICT);
-         send_to_char("You snap to attention\n\r", ch);
+         ch->send_to_char("You snap to attention\n\r");
        }
      } else if (!str_cmp(argument,"off")) {
        if (IS_SET(ch->mob_act, ACT_GUARDIAN)) {
          act("$n relaxes.", FALSE, ch, 0, 0, TO_ROOM);
-         send_to_char("You relax.\n\r",ch);
+         ch->send_to_char("You relax.\n\r");
          REMOVE_BIT(ch->mob_act, ACT_GUARDIAN);
        }
      }
@@ -116,14 +116,14 @@ void do_guard(COMMAND_ARGS)
 void do_beep(COMMAND_ARGS)
 {
   if (ch->desc)
-    send_to_char("\007", ch);
+    ch->send_to_char("\007");
 }
 
 
 void do_cls(COMMAND_ARGS)
 {
   if (ch->desc)
-    send_to_char("\033[H\033[J", ch);
+    ch->send_to_char("\033[H\033[J");
 }
 
 
@@ -154,8 +154,7 @@ void do_junk(COMMAND_ARGS)
       tmp_object = get_obj_in_list_vis(ch, targ, ch->carrying);
       if (tmp_object) {
 	if (IS_OBJ_STAT(tmp_object,ITEM_NODROP)) {
-	   send_to_char
-		("You can't let go of it, it must be CURSED!\n\r", ch);
+	   ch->send_to_char("You can't let go of it, it must be CURSED!\n\r");
 	   return;
 	}
 	extract_obj(tmp_object);
@@ -169,39 +168,38 @@ void do_junk(COMMAND_ARGS)
 	  print_ch(ch, "You junk %s.\n\r", targ);
 	  act("$n junks $T.", 1, ch, 0, targ, TO_ROOM);
 	} else {
-	  send_to_char("You don't have anything like that\n\r", ch);
+	  ch->send_to_char("You don't have anything like that\n\r");
 	}
 	return;
       }
     }
   } else {
-    send_to_char("Junk what?\n\r", ch);
+    ch->send_to_char("Junk what?\n\r");
     return;
   }
 }
 
 void do_qui(COMMAND_ARGS)
 {
-	send_to_char("You have to write quit - no less, to quit!\n\r",ch);
+	ch->send_to_char("You have to write quit - no less, to quit!\n\r");
 	return;
 }
 
 void do_kil(COMMAND_ARGS)
 {
-  send_to_char("You have to type kill - no less, to kill!\n\r", ch);
+  ch->send_to_char("You have to type kill - no less, to kill!\n\r");
   return;
 }
 
 void do_hi(COMMAND_ARGS)
 {
-  send_to_char("You have to type hit - no less, to hit!\n\r", ch);
+  ch->send_to_char("You have to type hit - no less, to hit!\n\r");
   return;
 }
 
 void do_title(COMMAND_ARGS)
 {
-    send_to_char("The title command has been replaced with \"set title\"\n\r",
-		 ch);
+    ch->send_to_char("The title command has been replaced with \"set title\"\n\r");
 }
 
 void do_quit(COMMAND_ARGS)
@@ -211,14 +209,14 @@ void do_quit(COMMAND_ARGS)
   
     if(FIGHTING(ch))
     {
-	send_to_char("No way! You are fighting.\n\r", ch);
+	ch->send_to_char("No way! You are fighting.\n\r");
 	return;
     }
   
     if (GET_POS(ch) < POSITION_STUNNED) 
     {
 	SET_POS(ch, POSITION_DEAD);
-	send_to_char("You die before your time!\n\r", ch);
+	ch->send_to_char("You die before your time!\n\r");
 	DamageEpilog(NULL, ch, DEATH_NORMAL);
 	return;
     }
@@ -228,15 +226,14 @@ void do_quit(COMMAND_ARGS)
 
     if(strcmp(argument, "yes"))
     {
-	send_to_char("You might really want to rent at an inn.\n\r"
-		     "Use \"quit yes\" to quit and drop everything.\n\r",
-		     ch);
+	ch->send_to_char("You might really want to rent at an inn.\n\r"
+		     "Use \"quit yes\" to quit and drop everything.\n\r");
 	return;
     }
     
     if(IS_AFFECTED(ch, AFF_CHARM))
     {
-	send_to_char("Suicide is no way to live.\n\r", ch);
+	ch->send_to_char("Suicide is no way to live.\n\r");
 	return;
     }
 
@@ -247,7 +244,7 @@ void do_quit(COMMAND_ARGS)
     
     if(SaveChar(NULL, ch, AUTO_RENT, TRUE))
     {
-	send_to_char("!!! SAVE FAILED !!!\n\r", ch);
+	ch->send_to_char("!!! SAVE FAILED !!!\n\r");
 	return;
     }
 
@@ -276,16 +273,16 @@ void do_save(COMMAND_ARGS)
     equip_align_update(ch);
     
     if(cmd)
-	send_to_char("Saving.\n\r", ch);
+	ch->send_to_char("Saving.\n\r");
 
     if(SaveChar(NULL, ch, CRASH_RENT, TRUE) && cmd)
-	send_to_char("!!!SAVE FAILED!!!\n\r", ch);
+	ch->send_to_char("!!!SAVE FAILED!!!\n\r");
 }
 
 
 void do_not_here(COMMAND_ARGS)
 {
-	send_to_char("Sorry, but you cannot do that here!\n\r",ch);
+	ch->send_to_char("Sorry, but you cannot do that here!\n\r");
 }
 
 
@@ -295,7 +292,7 @@ void do_idea(COMMAND_ARGS)
 	FILE *fl;
 
 	if (!IS_PC(ch))	{
-		send_to_char("Monsters can't have ideas - Go away.\n\r", ch);
+		ch->send_to_char("Monsters can't have ideas - Go away.\n\r");
 		return;
 	}
 
@@ -303,13 +300,12 @@ void do_idea(COMMAND_ARGS)
 	for (; isspace(*argument); argument++);
 
 	if (!*argument)	{
-	      send_to_char
-		("That doesn't sound like a good idea to me.. Sorry.\n\r",ch);
+	      ch->send_to_char("That doesn't sound like a good idea to me.. Sorry.\n\r");
 		return;
 	}
 	if (!(fl = fopen(IDEA_FILE, "a")))	{
 		perror ("do_idea");
-		send_to_char("Could not open the idea-file.\n\r", ch);
+		ch->send_to_char("Could not open the idea-file.\n\r");
 		return;
 	}
 
@@ -317,7 +313,7 @@ void do_idea(COMMAND_ARGS)
 
 	fclose(fl);
 
-	send_to_char("Thank you.\n\r", ch);
+	ch->send_to_char("Thank you.\n\r");
 }
 
 
@@ -331,7 +327,7 @@ void do_typo(COMMAND_ARGS)
 	FILE *fl;
 
 	if (!IS_PC(ch))	{
-		send_to_char("Monsters can't spell - leave me alone.\n\r", ch);
+		ch->send_to_char("Monsters can't spell - leave me alone.\n\r");
 		return;
 	}
 
@@ -339,13 +335,13 @@ void do_typo(COMMAND_ARGS)
 	for (; isspace(*argument); argument++);
 
 	if (!*argument)	{
-		send_to_char("I beg your pardon?\n\r", 	ch);
+			ch->send_to_char("I beg your pardon?\n\r");
 		return;
 	}
 
 	if (!(fl = fopen(TYPO_FILE, "a")))	{
 		perror ("do_typo");
-		send_to_char("Could not open the typo-file.\n\r", ch);
+		ch->send_to_char("Could not open the typo-file.\n\r");
 		return;
 	}
 
@@ -354,7 +350,7 @@ void do_typo(COMMAND_ARGS)
 
 	fclose(fl);
 
-	send_to_char("Thank you.\n\r", ch);
+	ch->send_to_char("Thank you.\n\r");
 }
 
 void do_bug(COMMAND_ARGS)
@@ -362,7 +358,7 @@ void do_bug(COMMAND_ARGS)
     FILE *fl;
 
     if (!IS_PC(ch))	{
-	send_to_char("You are a monster! Bug off!\n\r", ch);
+	ch->send_to_char("You are a monster! Bug off!\n\r");
 	return;
     }
 
@@ -370,13 +366,13 @@ void do_bug(COMMAND_ARGS)
     for (; isspace(*argument); argument++);
 
     if (!*argument)	{
-	send_to_char("Pardon?\n\r",ch);
+	ch->send_to_char("Pardon?\n\r");
 	return;
     }
 
     if (!(fl = fopen(BUG_FILE, "a")))	{
 	perror ("do_bug");
-	send_to_char("Could not open the bug-file.\n\r", ch);
+	ch->send_to_char("Could not open the bug-file.\n\r");
 	return;
     }
 
@@ -384,7 +380,7 @@ void do_bug(COMMAND_ARGS)
 
     fclose(fl);
 
-    send_to_char("Thank you.\n\r", ch);
+    ch->send_to_char("Thank you.\n\r");
 }
 
 void do_afk(COMMAND_ARGS)
@@ -393,19 +389,19 @@ void do_afk(COMMAND_ARGS)
     
     if(!IS_PC(ch))
     {
-	send_to_char("You're just a crazy mob.\n\r", ch);
+	ch->send_to_char("You're just a crazy mob.\n\r");
 	return;
     }
 
     if(!IS_AFK(ch))
     {
-        send_to_char("You are now AFK.\n\r", ch);
+        ch->send_to_char("You are now AFK.\n\r");
         SET_BIT(ch->flags, PLR_AFK);
         strcpy(message, "$n steps away from the keyboard.");
     }
     else 
     {
-        send_to_char("You return to the keyboard.\n\r", ch);
+        ch->send_to_char("You return to the keyboard.\n\r");
         REMOVE_BIT(ch->flags, PLR_AFK);
         strcpy(message, "$n returns to the keyboard.");
     }   
@@ -420,52 +416,52 @@ void do_afk(COMMAND_ARGS)
 
 void do_brief(COMMAND_ARGS)
 {
-    send_to_char("use \"set brief\" instead\n\r", ch);
+    ch->send_to_char("use \"set brief\" instead\n\r");
 }
 
 
 void do_compact(COMMAND_ARGS)
 {
-    send_to_char("use \"set compact\" instead\n\r", ch);
+    ch->send_to_char("use \"set compact\" instead\n\r");
 }
 
 void do_notell(COMMAND_ARGS)
 {
-    send_to_char("use \"set notell\" instead\n\r", ch);
+    ch->send_to_char("use \"set notell\" instead\n\r");
 }
  
 void do_flags(COMMAND_ARGS)
 {
   char buf [512];
  
-  send_to_char("Player selected flags currently affecting your character:\n\r", ch);
+  ch->send_to_char("Player selected flags currently affecting your character:\n\r");
   sprintbit(ch->flags, player_bits, buf);
-  send_to_char(buf, ch);
-  send_to_char("\n\r", ch);
+  ch->send_to_char(buf);
+  ch->send_to_char("\n\r");
 }
  
 
 void do_aggressive(COMMAND_ARGS)
 {
-    send_to_char("use \"set aggressive\" instead\n\r", ch);
+    ch->send_to_char("use \"set aggressive\" instead\n\r");
 }
 
 
 void do_display(COMMAND_ARGS)
 {
-    send_to_char("use \"set display\" instead\n\r", ch);
+    ch->send_to_char("use \"set display\" instead\n\r");
 }
 
 
 void do_autoexit(COMMAND_ARGS)
 {
-    send_to_char("use \"set autoexit\" instead\n\r", ch);
+    ch->send_to_char("use \"set autoexit\" instead\n\r");
 }
 
 
 void do_color(COMMAND_ARGS)
 {
-    send_to_char("use \"set color\" instead\n\r", ch);
+    ch->send_to_char("use \"set color\" instead\n\r");
 }
 
 
@@ -475,25 +471,25 @@ void do_tag(COMMAND_ARGS)
     char_data *mob;
 
     if ((!IS_SET(ch->mob_act, ACT_IT)) && (GET_TRUST(ch)<TRUST_SAINT)) {
-	send_to_char("You can't tag someone unless you're it, Bozo!\n\r",ch);
+	ch->send_to_char("You can't tag someone unless you're it, Bozo!\n\r");
 	return;
     } 
     argument = one_argument(argument, name);
     mob = get_char_vis(ch, name);
     if (!mob) {
-	send_to_char("You can't seem to find anyone like that in the game!\n\r",ch);
+	ch->send_to_char("You can't seem to find anyone like that in the game!\n\r");
 	return;
     }
     if(mob==ch) {
-	send_to_char("Whoopee!  You tag yourself!  You are still IT!\n\r", ch);
+	ch->send_to_char("Whoopee!  You tag yourself!  You are still IT!\n\r");
 	return;
     }
     if (mob->in_room!=ch->in_room) {
-	send_to_char("You have to catch someone before you can tag them!\n\r",ch);
+	ch->send_to_char("You have to catch someone before you can tag them!\n\r");
 	return;
     }
     if (!IS_PC(mob)) {
-	send_to_char("They aren't playing.\n\r", ch);
+	ch->send_to_char("They aren't playing.\n\r");
 	return;
     }
 
@@ -535,7 +531,7 @@ void do_commands(COMMAND_ARGS)
     if (IS_NPC(ch))
 	return;
 
-    send_to_char("The following commands are available:\n\r\n\r", ch);
+    ch->send_to_char("The following commands are available:\n\r\n\r");
 
     for(no = 0, c = cmd_list ; c->name ; c++)
     {
@@ -578,8 +574,7 @@ void add_group(char_data* leader, char_data* follower)
 	{
 	    act("$n is now a member of their own group.",
 		FALSE, leader, 0, 0, TO_ROOM);
-	    send_to_char("You are now a member of your own group!\n\r", 
-			 leader);
+	    leader->send_to_char("You are now a member of your own group!\n\r");
 	}
 	SET_BIT(follower->affected_by, AFF_GROUP);
     }
@@ -596,11 +591,11 @@ void do_group(COMMAND_ARGS)
     {
 	if (!IS_AFFECTED(ch, AFF_GROUP)) 
 	{
-	    send_to_char("But you are a member of no group?!\n\r", ch);
+	    ch->send_to_char("But you are a member of no group?!\n\r");
 	}
 	else
 	{
-	    send_to_char("Your group consists of:\n\r", ch);
+	    ch->send_to_char("Your group consists of:\n\r");
 	    if (ch->master)
 		victim = FindChar(ch->master);
 	    else
@@ -644,7 +639,7 @@ void do_group(COMMAND_ARGS)
     }
     else if (!(victim = get_char_room_vis(ch, name))) 
     {
-	send_to_char("No one here by that name.\n\r", ch);
+	ch->send_to_char("No one here by that name.\n\r");
     }
     else if(victim != ch && victim->master != ch->Ident())
     {
@@ -655,11 +650,9 @@ void do_group(COMMAND_ARGS)
     else if(IS_AFFECTED(victim, AFF_GROUP))
     {
 	if(victim == ch)
-	    send_to_char(
-"You're already a group member, use ungroup instead.\n\r", ch);
+	    ch->send_to_char("You're already a group member, use ungroup instead.\n\r");
 	else
-	    send_to_char(
-"They're already a member of the group, use ungroup instead.\n\r", ch);
+	    ch->send_to_char("They're already a member of the group, use ungroup instead.\n\r");
     }
     else
 	add_group(ch, victim);
@@ -683,7 +676,7 @@ void remove_group(char_data* leader, char_data* follower)
     {
 	act("$n is no longer in their own group.",
 	    FALSE, leader, 0, 0, TO_ROOM);
-	send_to_char("You are no longer a member of your group!\n\r", leader);
+	leader->send_to_char("You are no longer a member of your group!\n\r");
     }
     REMOVE_BIT(follower->affected_by, AFF_GROUP);
 }
@@ -710,13 +703,13 @@ void do_ungroup(COMMAND_ARGS)
     }
     else if (!(victim = get_char_room_vis(ch, name))) 
     {
-	send_to_char("No one here by that name.\n\r", ch);
+	ch->send_to_char("No one here by that name.\n\r");
     }
     else if((victim != ch && victim->master != ch->Ident()) ||
 	    !IS_AFFECTED(victim, AFF_GROUP))
     {
 	if(victim == ch)
-	    send_to_char("You aren't in your own group.\n\r", ch);
+	    ch->send_to_char("You aren't in your own group.\n\r");
 	else
 	    act("$N isn't in your group.", FALSE, ch, 0, victim, TO_CHAR);
     }
@@ -734,14 +727,14 @@ void do_split(COMMAND_ARGS)
 
     if(!IS_AFFECTED(ch, AFF_GROUP))
     {
-	send_to_char("You must be member of a group to split !\n\r", ch);
+	ch->send_to_char("You must be member of a group to split !\n\r");
 	return;
     }
 
     money = atol(buf);
     if(money < 0 || money > GET_GOLD(ch))
     {
-	send_to_char("You can't split more than you have !\n\r", ch);
+	ch->send_to_char("You can't split more than you have !\n\r");
 	return;
     }
 
@@ -765,9 +758,9 @@ void do_split(COMMAND_ARGS)
 
     if(!members)
     {
-	send_to_char("Attempt to split among 0 players.\n\r"
-		     "Please report !\n\r",
-		     ch);
+        print_log("%s atempting to split between 0 people", GET_NAME(ch));
+	ch->send_to_char("Attempt to split among 0 players.\n\r"
+		     "Please report !\n\r");
 	return;
     }
 
@@ -791,7 +784,7 @@ void do_split(COMMAND_ARGS)
 	GET_GOLD(leader) += split;
 	GET_GOLD(ch) -= split;
 	if(ch != leader)
-	    send_to_char(buf, leader);
+	    leader->send_to_char(buf);
     }
     
     EACH_FOLLOWER(leader, dude)
@@ -904,7 +897,7 @@ void do_recite(COMMAND_ARGS)
 
     if(check_soundproof(ch))
     {
-      send_to_char("It's way to quiet here for that.\n\r", ch);
+      ch->send_to_char("It's way to quiet here for that.\n\r");
       return;
     }
     
@@ -941,7 +934,7 @@ void do_recite(COMMAND_ARGS)
 		break;
 
 	default:
-	    send_to_char("You can't understand this...\n\r",ch);
+	    ch->send_to_char("You can't understand this...\n\r");
 	    return;
 	}
     }
@@ -1012,7 +1005,7 @@ void do_use(COMMAND_ARGS)
 
     if(stick->value[2] <= 0)
     {
-      send_to_char("The staff seems powerless.\n\r", ch);
+      ch->send_to_char("The staff seems powerless.\n\r");
       return;
     }
 	
@@ -1062,7 +1055,7 @@ void do_use(COMMAND_ARGS)
       
     if (stick->value[2] <= 0) /* Is there any charges left? */
     {
-      send_to_char("The wand seems powerless.\n\r", ch);
+      ch->send_to_char("The wand seems powerless.\n\r");
       return;
     }
 	
@@ -1076,7 +1069,7 @@ void do_use(COMMAND_ARGS)
 		 tmp_char, tmp_object);
   }
   else
-    send_to_char("Use is normally only for wand's and staff's.\n\r", ch);
+    ch->send_to_char("Use is normally only for wand's and staff's.\n\r");
 }
 
 void Dismount(char_data *rider, int pos)
@@ -1115,27 +1108,27 @@ void do_mount(COMMAND_ARGS)
 	only_argument(argument, name);
     
 	if (!(horse = get_char_room_vis(ch, name))) {
-	    send_to_char("Mount what?\n\r", ch);
+	    ch->send_to_char("Mount what?\n\r");
 	    return;
 	}
 
 	if (!IsHumanoid(ch)) {
-	    send_to_char("You can't ride things!\n\r", ch);
+	    ch->send_to_char("You can't ride things!\n\r");
 	    return;
 	}
     
 	if (IsRideable(horse)) {
 
 	    if (GET_POS(horse) < POSITION_STANDING) {
-		send_to_char("Your mount must be standing.\n\r", ch);
+		ch->send_to_char("Your mount must be standing.\n\r");
 		return;
 	    }
       
 	    if (RIDDEN(horse)) {
-		send_to_char("This beast is already ridden.\n\r", ch);
+		ch->send_to_char("This beast is already ridden.\n\r");
 		return;
 	    } else if (MOUNTED(ch)) {
-		send_to_char("This creature is riding something.  Go find your own horse!\n\r", ch);
+		ch->send_to_char("This creature is riding something.  Go find your own horse!\n\r");
 		return;
 	    }
 
@@ -1178,14 +1171,13 @@ void do_mount(COMMAND_ARGS)
 		WAIT_STATE(ch, PULSE_VIOLENCE*2);
 	    }
 	} else {
-	    send_to_char("You can't ride that!\n\r", ch);
+	    ch->send_to_char("You can't ride that!\n\r");
 	    return;
 	}
     }
     else if(!(horse = FindChar(MOUNTED(ch))))
     {
-	send_to_char("You hop off your hobbyhorse with remarkable agility.\n\r",
-		     ch);
+	ch->send_to_char("You hop off your hobbyhorse with remarkable agility.\n\r");
     }
     else if (cmd == 395) 
     {

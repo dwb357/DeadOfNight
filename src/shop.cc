@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:04 $
-*  $Revision: 1.38.2.1 $
+*  $Date: 2001/12/27 11:02:06 $
+*  $Revision: 1.38.2.1.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -288,8 +288,7 @@ void shopping_sell( char *arg, char_data *ch,
   }
   
   if (IS_OBJ_STAT(temp1, ITEM_NODROP)) {
-     send_to_char
-      	("You can't let go of it, it must be CURSED!\n\r", ch);
+     ch->send_to_char("You can't let go of it, it must be CURSED!\n\r");
      return;
   }
 
@@ -331,8 +330,7 @@ void shopping_sell( char *arg, char_data *ch,
 
   if(!can_carry_gold(ch, NULL, cost, true))
   {
-      send_to_char(
-"You can not possibly carry any more coins!  Visit the bank.\n\r", ch);
+      ch->send_to_char("You can not possibly carry any more coins!  Visit the bank.\n\r");
       return;
   }
   
@@ -358,7 +356,7 @@ void shopping_sell( char *arg, char_data *ch,
   
   obj_from_char(temp1);
   if (temp1 == NULL) {
-    send_to_char("As far as I am concerned, you are out..\n\r",ch);
+    ch->send_to_char("As far as I am concerned, you are out..\n\r");
     return;
   }
   if(shop_producing(temp1, shop) ||
@@ -416,7 +414,7 @@ void shopping_list( char *arg, char_data *ch,
     if(!(is_ok(keeper,ch,shop)))
 	return;
   
-    send_to_char("You can buy:\n\r", ch);
+    ch->send_to_char("You can buy:\n\r");
     
     OBJ_IN_OBJLIST(temp1, keeper->carrying)
 	if((CAN_SEE_OBJ(ch,temp1)) && (temp1->cost>0))
@@ -434,7 +432,7 @@ void shopping_list( char *arg, char_data *ch,
     END;
   
     if(!found_obj)
-	send_to_char("Nothing!!\n\r", ch);
+	ch->send_to_char("Nothing!!\n\r");
 }
 
 void shopping_kill( char *arg, char_data *ch,

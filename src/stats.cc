@@ -1,9 +1,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $							  *
-*  $Date: 1999/12/08 08:57:19 $						  *
-*  $Revision: 1.6 $							  *
+*  $Author: smith $							  *
+*  $Date: 2001/12/09 14:23:27 $						  *
+*  $Revision: 1.7 $							  *
 */
 #include "config.h"
 #include "structs.h"
@@ -69,7 +69,7 @@ void do_stats(COMMAND_ARGS)
     {
 	if(!collector_running)
 	{
-	    send_to_char("Collector is already stopped\n\r", ch);
+	    ch->send_to_char("Collector is already stopped\n\r");
 	    return;
 	}
 	
@@ -81,7 +81,7 @@ void do_stats(COMMAND_ARGS)
 	
 	if(collector_running)
 	{
-	    send_to_char("Collector is already running.\n\r", ch);
+	    ch->send_to_char("Collector is already running.\n\r");
 	    return;
 	}
 	
@@ -94,13 +94,13 @@ void do_stats(COMMAND_ARGS)
     {
 	if(collector_running)
 	{
-	    send_to_char("You must stop the collector first.\n\r", ch);
+	    ch->send_to_char("You must stop the collector first.\n\r");
 	    return;
 	}
 	unlink("stats");
     }
     else 
-	send_to_char("Stats [stop|start [freq]|reset]\n\r", ch);
+	ch->send_to_char("Stats [stop|start [freq]|reset]\n\r");
 }   
 
 

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/13 21:56:19 $
-*  $Revision: 1.29 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.30 $
  */
 
 #include "config.h"
@@ -252,7 +252,7 @@ void do_events(COMMAND_ARGS)
 	
 	if((mob = get_char_vis(ch, mask)) == NULL)
 	{
-	    send_to_char("can't find 'em\n\r", ch);
+	    ch->send_to_char("can't find 'em\n\r");
 	    return;
 	}
 	
@@ -272,7 +272,7 @@ void do_events(COMMAND_ARGS)
 	sb.page_string(ch);
     }
     else
-	send_to_char("events pulse [mask]\n\r", ch);
+	ch->send_to_char("events pulse [mask]\n\r");
 }
 
 int next_pulse(int delta)

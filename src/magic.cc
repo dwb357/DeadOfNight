@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:21:12 $
-*  $Revision: 1.152.2.3 $
+*  $Date: 2001/12/27 11:02:05 $
+*  $Revision: 1.152.2.3.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -210,7 +210,7 @@ void poison_effect(byte	level, char_data *ch, char_data *victim)
   if (NewSkillSave(ch, victim, SPELL_POISON, 0, IMM_POISON))
     return;
 
-  send_to_char("Deadly poison runs through your body!\n\r",victim);
+  victim->send_to_char("Deadly poison runs through your body!\n\r");
   act("$n is poisoned!",TRUE,victim,0,0,TO_ROOM);
 
   MakeAffect(0, victim, SPELL_TYPE_POTION, SPELL_POISON, level, 0,
@@ -218,7 +218,7 @@ void poison_effect(byte	level, char_data *ch, char_data *victim)
 
   if (!IS_AFFECTED(victim, AFF_PARALYSIS)) {
     if (!saves_spell(victim, SAVING_SPELL, IMM_HOLD | IMM_POISON)) { 
-      send_to_char("The poison overcomes you!\n\r", victim);
+      victim->send_to_char("The poison overcomes you!\n\r");
       act("$n is paralyzed by the poison!",TRUE,victim,0,0,TO_ROOM);
       stun_opponent(ch, victim, SPELL_POISON, 0, IMM_POISON);
     }
@@ -233,7 +233,7 @@ void cold_effect(byte level, char_data *victim)
   if (saves_spell(victim, SAVING_SPELL, IMM_COLD))
     return;
 
-  send_to_char("You are frozen by the biting cold!\n\r", victim);
+  victim->send_to_char("You are frozen by the biting cold!\n\r");
   act("$n's strength is sapped by the biting cold!",TRUE,victim,0,0,TO_ROOM);
 
   MakeAffect(0, victim, SPELL_TYPE_POTION, SPELL_WEAKNESS, level, 0,
@@ -245,7 +245,7 @@ void wind_effect(byte level, char_data *victim)
   if (saves_spell(victim, SAVING_SPELL, 0))
     return;
 
-  send_to_char("You're knocked to the ground by a blast of wind!\n\r", victim);
+  victim->send_to_char("You're knocked to the ground by a blast of wind!\n\r");
   act ("$n is knocked to the ground by a blast of wind!",TRUE,victim,0,0,TO_ROOM);
 
   SET_POS(victim, POSITION_SITTING);
@@ -279,10 +279,10 @@ void area_affect(int level, int dam, char_data *ch,
 	if(NULL == (vict = FindChar(*it)))
 	    ;
 	else if(!CanHurt(ch, vict))
-	    send_to_char("Some puny mortal tries to hurt you.\n\r", vict);
+	    vict->send_to_char("Some puny mortal tries to hurt you.\n\r");
 //liquids don't get the beatdown  YAY for liquids!
 	else if( IS_SET(vict->mob_act, ACT_LIQUID) )
-	    send_to_char("Your state saves you from certain doom.\n\r", vict );
+	    vict ->send_to_char("Your state saves you from certain doom.\n\r");
 	else 
 	{
 	    ch->StartFight(vict, 0, false);
@@ -342,7 +342,7 @@ void spell_light (byte level, char_data *ch, int type,
 	if (!(tmp_obj = make_object(BALL_OF_LIGHT, VIRTUAL))) 
 	{
 	    log ("screwup in create light spell.");
-	    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
+	    ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
 	    return;
 	}
 
@@ -387,7 +387,7 @@ void spell_darkness (byte level, char_data *ch, int type,
     {
 	if (!(tmp_obj = make_object(BALL_OF_DARK, VIRTUAL))) {
 	    log ("screwup in create light spell.");
-	    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
+	    ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
 	    return;
 	}
 
@@ -409,25 +409,25 @@ void spell_moonbeam(byte level, char_data *ch, int type,
   assert(ch);
 
   if (!OUTSIDE(ch)) {
-    send_to_char("You must be outdoors to call upon the moon.\n\r",ch);
+    ch->send_to_char("You must be outdoors to call upon the moon.\n\r");
     return;
   }
 
   if (!weather_info.sunlight==SUN_DARK) {
-    send_to_char("The moon is not out to help you.\n\r",ch);
+    ch->send_to_char("The moon is not out to help you.\n\r");
     return;
   }
 
   if (!(tmp_obj = make_object(MOONBEAM_LIGHT, VIRTUAL))) {
     log ("screwup in moonbeam spell.");
-    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
+    ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
     return;
   }
 
   tmp_obj->value[2] = -1;  /* eternal light */
   obj_to_char(tmp_obj,ch);
 
-  send_to_char("You create a lantern from beams of moonlight.\n\r",ch);
+  ch->send_to_char("You create a lantern from beams of moonlight.\n\r");
   act("$n creates a lantern from beams of moonlight.",TRUE,ch,0,0,TO_ROOM);
 }
 
@@ -441,7 +441,7 @@ void spell_create_food(byte level, char_data *ch, int type,
 
   if(!(tmp_obj=make_object(MUSHROOM, VIRTUAL))) {
     log ("screwup in create food.");
-    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
+    ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
     return;
   }
 
@@ -462,13 +462,13 @@ void spell_goodberry(byte level, char_data *ch, int type,
   assert(level >= 0);
 
   if (!wilderness(ch)) {
-      send_to_char ("You are not near any fruit bearing plants.\n\r",ch);
+      ch->send_to_char("You are not near any fruit bearing plants.\n\r");
       return;
   }
 
   if(!(tmp_obj=make_object(GOODBERRY, VIRTUAL))) {
     log ("screwup in goodberry.");
-    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
+    ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
     return;
   }
 
@@ -476,7 +476,7 @@ void spell_goodberry(byte level, char_data *ch, int type,
   tmp_obj->value[3]=0; /* not poisoned */
   obj_to_char(tmp_obj,ch);
 
-  send_to_char("You wave your hands and receive a special berry from a fruit bearing plant.\n\r",ch);
+  ch->send_to_char("You wave your hands and receive a special berry from a fruit bearing plant.\n\r");
   act("$n waves $s hands and a fruit bearing plant offers a special berry.",TRUE,ch,0,0,TO_ROOM);
 }
 
@@ -493,7 +493,7 @@ void spell_create_water(byte level, char_data *ch, int type,
     {
 	if(obj->type_flag != ITEM_DRINKCON)
 	{
-	    send_to_char("You can't put water in that.\n\r", ch);
+	    ch->send_to_char("You can't put water in that.\n\r");
 	    return;
 	}
 	
@@ -510,8 +510,7 @@ void spell_create_water(byte level, char_data *ch, int type,
     else if(!(tmp_obj=make_object(WATER_BARREL, VIRTUAL))) 
     {
 	log ("screwup in create water.");
-	send_to_char("This spell is experiencing technical difficulty.\n\r", 
-		     ch);
+	ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
 	return;
     }
     else
@@ -541,7 +540,7 @@ void spell_succor(byte level, char_data *ch, int type,
 
   if(!(tmp_obj=make_object(SCROLL_RECALL, VIRTUAL))) {
     log ("screwup in succor.");
-    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
+    ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
     return;
   }
 
@@ -560,7 +559,7 @@ void spell_knowledge(byte level, char_data *ch, int type,
 
   if(!(tmp_obj=make_object(SCROLL_IDENTIFY, VIRTUAL))) {
     log ("screwup in knowledge.");
-    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
+    ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
     return;
   }
 
@@ -584,17 +583,17 @@ void spell_clone(byte level, char_data *ch, int type,
         obj_data* clone;
 
         if(IS_SET(ch->mob_act, ACT_POLYSELF)) {
-          send_to_char("This spell can't be cast while polied.\n\r", ch);
+          ch->send_to_char("This spell can't be cast while polied.\n\r");
           return;
         }
 
         if(GET_HIT(ch)<GET_MAX_HIT(ch) || GET_MANA(ch)<GET_MAX_MANA(ch)) {
-          send_to_char("You must be at full health for this spell.\n\r", ch);
+          ch->send_to_char("You must be at full health for this spell.\n\r");
           return;
         }
 
         if(GET_CON(ch) <= 3) {
-            send_to_char("You aren't healthy enough for this spell.\n\r", ch);
+            ch->send_to_char("You aren't healthy enough for this spell.\n\r");
             return;
         }
 
@@ -637,7 +636,7 @@ void spell_clone(byte level, char_data *ch, int type,
 
             if(!(clone = new obj_data(obj)))
             {
-                send_to_char("Serious error in clone_object\n\r", ch);
+                ch->send_to_char("Serious error in clone_object\n\r");
                 return;
             }
 
@@ -652,7 +651,7 @@ void spell_clone(byte level, char_data *ch, int type,
     } else if (vict) {
 
         print_log("%s tried to clone %s", GET_NAME(ch), GET_NAME(vict));
-        send_to_char("Sorry, can't clone people yet.\n\r", ch);
+        ch->send_to_char("Sorry, can't clone people yet.\n\r");
     }
 }
 
@@ -674,14 +673,14 @@ void spell_infravision(byte level, char_data *ch, int type,
   assert(level >= 0);
 
   if (IS_AFFECTED(victim, AFF_INFRAVISION)) {
-    send_to_char("Nothing seems to happen.\n\r", ch);
+    ch->send_to_char("Nothing seems to happen.\n\r");
     return;
   }
 
   MakeAffect(ch, victim, type, SPELL_INFRAVISION, level, 1,
 	     APPLY_NONE, 0, AFF_INFRAVISION, APPLY_LAST);
   
-  send_to_char("Your eyes glow red.\n\r", victim);
+  victim->send_to_char("Your eyes glow red.\n\r");
   act("$n's eyes glow red.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 
@@ -701,12 +700,12 @@ void spell_invisibility(byte level, char_data *ch, int type,
   }
 
   if (IS_AFFECTED(victim, AFF_INVISIBLE)) {
-    send_to_char("Nothing seems to happen.\n\r", ch);
+    ch->send_to_char("Nothing seems to happen.\n\r");
     return; 
   }
 
   act("$n slowly fades out of existence.", TRUE, victim,0,0,TO_ROOM);
-  send_to_char("You vanish.\n\r", victim);
+  victim->send_to_char("You vanish.\n\r");
 
   MakeAffect(ch, victim, type, SPELL_INVISIBLE, level * 2, 1,
 	     APPLY_NONE, 0, AFF_INVISIBLE, APPLY_LAST);
@@ -719,12 +718,12 @@ void spell_holy_veil(byte level, char_data *ch, int type,
     assert(level >= 0);
 
     if (IS_AFFECTED(victim, AFF_HOLY_VEIL)) {
-	send_to_char("Nothing seems to happen.\n\r", ch);
+	ch->send_to_char("Nothing seems to happen.\n\r");
 	return; 
     }
 
     act("$n begins to glow with holy essence.", TRUE, victim, 0, 0, TO_ROOM);
-    send_to_char("You begin to glow with holy essence.\n\r", victim);
+    victim->send_to_char("You begin to glow with holy essence.\n\r");
   
     MakeAffect(ch, victim, type, SPELL_HOLY_VEIL, level * 2, 1,
 	       APPLY_NONE, 0, AFF_HOLY_VEIL, APPLY_LAST);
@@ -742,7 +741,7 @@ void spell_detect_invisibility(byte level, char_data *ch, int type,
   }
 
   act("$n's eyes briefly glow yellow", FALSE, victim, 0, 0, TO_ROOM);
-  send_to_char("Your eyes tingle.\n\r", victim);
+  victim->send_to_char("Your eyes tingle.\n\r");
 
   MakeAffect(ch, victim, type, SPELL_DETECT_INVISIBLE, level / 2, 1,
 	     APPLY_NONE, 0, AFF_DETECT_INVISIBLE, APPLY_LAST);
@@ -762,7 +761,7 @@ void spell_sense_life(byte level, char_data *ch, int type,
   MakeAffect(ch, victim, type, SPELL_SENSE_LIFE, level / 2, 1,
 	     APPLY_NONE, 0, AFF_SENSE_LIFE, APPLY_LAST);
 
-  send_to_char("You feel your awareness improve.\n\r", ch);
+  ch->send_to_char("You feel your awareness improve.\n\r");
   act("$n seems to be more aware.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 
@@ -780,7 +779,7 @@ void spell_true_seeing(byte level, char_data *ch, int type,
   MakeAffect(ch, victim, type, SPELL_TRUE_SIGHT, level / 2, 2,
 	     APPLY_NONE, 0, AFF_TRUE_SIGHT, APPLY_LAST);
 
-  send_to_char("Your eyes glow silver.\n\r", victim);
+  victim->send_to_char("Your eyes glow silver.\n\r");
   act("$n's eyes glow silver.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 
@@ -798,7 +797,7 @@ void spell_sense_aura(byte level, char_data *ch, int type,
   MakeAffect(ch, victim, type, SPELL_SENSE_AURA, level / 2, 1,
 	     APPLY_NONE, 0, AFF_SENSE_AURA, APPLY_LAST);
 
-  send_to_char("Your eyes blur and then refocus.\n\r", victim);
+  victim->send_to_char("Your eyes blur and then refocus.\n\r");
   act("$n's eyes blur and then refocus.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 
@@ -810,9 +809,9 @@ void spell_detect_poison(byte level, char_data *ch, int type,
   if (victim) {
     if (victim == ch)
       if (IS_AFFECTED(victim, AFF_POISON))
-        send_to_char("You can sense poison in your blood!\n\r", ch);
+        ch->send_to_char("You can sense poison in your blood!\n\r");
       else
-        send_to_char("You sense no poison.\n\r", ch);
+        ch->send_to_char("You sense no poison.\n\r");
     else
       if (IS_AFFECTED(victim, AFF_POISON)) {
         act("You sense that $N is poisoned.",FALSE,ch,0,victim,TO_CHAR);
@@ -825,9 +824,9 @@ void spell_detect_poison(byte level, char_data *ch, int type,
   if ((obj->type_flag == ITEM_DRINKCON) ||
     (obj->type_flag == ITEM_FOOD)) {
     if (obj->value[3])
-      send_to_char("Poisonous properties are revealed!",ch);
+      ch->send_to_char("Poisonous properties are revealed!");
     else
-      send_to_char("You sense nothing harmful.\n\r", ch);
+      ch->send_to_char("You sense nothing harmful.\n\r");
   }
 }
 
@@ -841,7 +840,7 @@ void spell_identify(byte level, char_data *ch, int type,
     assert(ch);
 
     if (!obj) {
-	send_to_char("This spell requires and object to identify.\n\r", ch);
+	ch->send_to_char("This spell requires and object to identify.\n\r");
 	return;
     }
  
@@ -873,7 +872,7 @@ void spell_armor(byte level, char_data *ch, int type,
 	     APPLY_AC, -10 - level, 0,
 	     APPLY_LAST);
 
-  send_to_char("You feel less vulnerable now.\n\r", victim);
+  victim->send_to_char("You feel less vulnerable now.\n\r");
   act("$n is less vulnerable now.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -886,7 +885,7 @@ void spell_fireshield(byte level, char_data *ch, int type,
   if (IS_AFFECTED(victim, AFF_FIRESHIELD))
     return;
 
-  send_to_char("You start glowing red.\n\r", victim);
+  victim->send_to_char("You start glowing red.\n\r");
   act("$n is surrounded by a flaming red aura.",TRUE,victim,0,0,TO_ROOM);
 
   MakeAffect(ch, victim, type, SPELL_FIRESHIELD, 3, 10,
@@ -902,7 +901,7 @@ void spell_sanctuary(byte level, char_data *ch, int type,
   if (IS_AFFECTED(victim, AFF_SANCTUARY))
     return;
 
-  send_to_char("You start glowing white.\n\r", victim);
+  victim->send_to_char("You start glowing white.\n\r");
   act("$n is surrounded by a glowing white aura.",TRUE,victim,0,0,TO_ROOM);
 
   MakeAffect(ch, victim, type, SPELL_SANCTUARY, 3, 10,
@@ -923,7 +922,7 @@ void spell_stone_skin(byte level, char_data *ch, int type,
 	     APPLY_RESIST, IMM_PIERCE, 0,	/* resistance to pierce */
 	     APPLY_LAST);
   
-  send_to_char("Your skin hardens into a stone like substance.\n\r",victim);
+  victim->send_to_char("Your skin hardens into a stone like substance.\n\r");
   act("$n's skin hardens into a stone like substance.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -941,7 +940,7 @@ void spell_petrify(byte level, char_data *ch, int type,
 	     APPLY_RESIST, IMM_PIERCE, 0,	// resist pierce
 	     APPLY_LAST);
 
-  send_to_char("Your skin becomes very hard and petrifies.\n\r",ch);
+  ch->send_to_char("Your skin becomes very hard and petrifies.\n\r");
   act("$n's skin becomes very hard and petrifies.", TRUE, ch, 0, 0, TO_ROOM);
 }
 
@@ -957,7 +956,7 @@ void spell_shield(byte level, char_data *ch, int type,
   MakeAffect(ch, victim, type, SPELL_SHIELD, 10, 1,
 	     APPLY_AC, -10 - level, 0, APPLY_LAST);
 
-  send_to_char("You are surrounded by a force shield.\n\r",victim);
+  victim->send_to_char("You are surrounded by a force shield.\n\r");
   act("$n is surrounded by a force shield.",TRUE,victim,0,0,TO_ROOM);
 }
 
@@ -980,7 +979,7 @@ void spell_fear(byte level, char_data *ch, int type,
   for (i=1; i<=diff; i++) {
     if (!saves_spell(victim, SAVING_SPELL, IMM_FEAR)) {
       act("$n flees in terror!", TRUE, victim, 0, 0, TO_ROOM);
-      send_to_char("You flee in terror!\n\r",victim);
+      victim->send_to_char("You flee in terror!\n\r");
       do_flee(victim,"",0);
       return;
     }
@@ -1003,7 +1002,7 @@ void spell_turn(byte level, char_data *ch, int type,
   for (i=1; i<=diff; i++) {
     if (!saves_spell(victim, SAVING_SPELL, IMM_FEAR)) {
       act("$n flees in terror!", TRUE, victim, 0, 0, TO_ROOM);
-      send_to_char("You flee in terror!\n\r",victim);
+      victim->send_to_char("You flee in terror!\n\r");
       do_flee(victim,"",0);
       return;
     }
@@ -1026,7 +1025,7 @@ void spell_flying(byte level, char_data *ch, int type,
   MakeAffect(ch, victim, type, SPELL_FLY, level, 2,
 	     APPLY_NONE, 0, AFF_FLYING, APPLY_LAST);
 
-  send_to_char("Your feet rise up off the ground.\n\r", victim);
+  victim->send_to_char("Your feet rise up off the ground.\n\r");
   act("$n's feet rise off the ground.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -1037,11 +1036,11 @@ void spell_windwalk(byte level, char_data *ch, int type,
   assert(level >= 0);
 
   if (!OUTSIDE(ch)) {
-    send_to_char("You must be outdoors to call upon the winds.\n\r",ch);
+    ch->send_to_char("You must be outdoors to call upon the winds.\n\r");
     return;
   }
 
-  send_to_char("You call upon the winds for assistance!\n\r",ch);
+  ch->send_to_char("You call upon the winds for assistance!\n\r");
   act("$n calls upon the winds for assistance!",TRUE,ch,0,0,TO_ROOM);
 
   if(IS_AFFECTED(ch, AFF_FLYING))
@@ -1050,7 +1049,7 @@ void spell_windwalk(byte level, char_data *ch, int type,
   MakeAffect(ch, ch, type, SPELL_WINDWALK, level, 2,
 	     APPLY_NONE, 0, AFF_FLYING, APPLY_LAST);
 
-  send_to_char("You rise up off the ground.\n\r", ch);
+  ch->send_to_char("You rise up off the ground.\n\r");
   act("$n rises off the ground.", TRUE, ch, 0, 0, TO_ROOM);
 }
 
@@ -1066,7 +1065,7 @@ void spell_water_breath(byte level, char_data *ch, int type,
   MakeAffect(ch, victim, type, SPELL_WATER_BREATH, level, 1,
 	     APPLY_NONE, 0, AFF_WATERBREATH, APPLY_LAST);
 
-  send_to_char("You make a face like a fish.\n\r",victim);
+  victim->send_to_char("You make a face like a fish.\n\r");
   act("$n makes a face like a fish.",TRUE,victim,0,0,TO_ROOM);
 }
 
@@ -1081,7 +1080,7 @@ void spell_bless(byte level, char_data *ch, int type,
   MakeAffect(ch, victim, type, SPELL_BLESS, level, 1,
 	     APPLY_SAVING_SPELL, -(max(1, level/10)), 0, APPLY_LAST);
 
-  send_to_char("You feel truly blessed.\n\r", victim);
+  victim->send_to_char("You feel truly blessed.\n\r");
   act("$n is truly blessed.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -1123,7 +1122,7 @@ void spell_cure_blind(byte level, char_data *ch, int type,
 
     affect_from_char(victim, SPELL_BLINDNESS);
 
-    send_to_char("Your clarity of vision returns.\n\r", victim);
+    victim->send_to_char("Your clarity of vision returns.\n\r");
     act("$n's clarity of vision returns.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -1154,7 +1153,7 @@ void spell_remove_curse(byte level, char_data *ch, int type,
 	if(affected_by_spell(victim, SPELL_CURSE) ) 
 	{
 	    affect_from_char(victim, SPELL_CURSE);
-	    send_to_char("You feel better now.\n\r",victim);
+	    victim->send_to_char("You feel better now.\n\r");
 	    act("$n is not cursed anymore.",TRUE, victim, 0, 0, TO_ROOM);
 	    cursed++;
 	}
@@ -1196,7 +1195,7 @@ void spell_remove_curse(byte level, char_data *ch, int type,
 		act("$n does not seem to be afflicted.",
 		    TRUE, victim, 0, 0, TO_CHAR);
 	    else
-		send_to_char("You do not seem to be afflicted.\n\r", ch);
+		ch->send_to_char("You do not seem to be afflicted.\n\r");
 	}
     }
 }
@@ -1220,14 +1219,14 @@ void spell_remove_poison(byte level, char_data *ch, int type,
     {
 	affect_from_char(victim,SPELL_POISON);
 
-	send_to_char("A pleasant feeling runs through your body.\n\r",victim);
+	victim->send_to_char("A pleasant feeling runs through your body.\n\r");
 	act("$n looks much healthier.",TRUE, victim, 0, 0, TO_ROOM);
     }
 
     if(IsDrunk(victim))
     {
 	victim->conditions[DRUNK] = 0;
-	send_to_char("You are no longer drunk.\n\r", victim);
+	victim->send_to_char("You are no longer drunk.\n\r");
 	act("$n stops stumbling around.", TRUE, victim, 0, 0, TO_ROOM);
     }
 }
@@ -1242,8 +1241,7 @@ void spell_remove_paralysis(byte level, char_data *ch, int type,
 
     bit_affect_from_char(victim, AFF_PARALYSIS);
 
-    send_to_char(
-"A warm feeling penetrates your body and you are able to move again.", victim);
+    victim->send_to_char("A warm feeling penetrates your body and you are able to move again.");
     act("$n is able to move again.",TRUE,victim,0,0,TO_ROOM);
 }
 
@@ -1274,9 +1272,7 @@ void spell_resurrection(byte level, char_data *ch, int type,
 		
 		if (GET_GOLD(ch) < cost)
 		{
-		    send_to_char(
-			"The gods are not happy with your sacrifice.\n\r",
-			ch);
+		    ch->send_to_char("The gods are not happy with your sacrifice.\n\r");
 		    extract_char(victim);
 		    return;
 		}
@@ -1347,13 +1343,13 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	    {
 		print_log("Ressing non existent char: %s",
 			  obj->char_name.data());
-		send_to_char("That's doesn't appear to be a real pc.\n\r", ch);
+		ch->send_to_char("That's doesn't appear to be a real pc.\n\r");
 		return;
 	    }
 
 	    if(!tmp_ch->res_info.valid)
 	    {
-		send_to_char("The gods like him dead...\n\r", ch);
+		ch->send_to_char("The gods like him dead...\n\r");
 		goto done;
 	    }
 
@@ -1361,9 +1357,7 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	    {
 		if (GET_GOLD(ch) < 150000)
 		{
-		    send_to_char(
-			"The gods are not happy with your sacrifice.\n\r",
-			ch);
+		    ch->send_to_char("The gods are not happy with your sacrifice.\n\r");
 		    goto done;
 		}
 
@@ -1377,12 +1371,11 @@ void spell_resurrection(byte level, char_data *ch, int type,
 
 	    SET_POS(ch, POSITION_STUNNED);
 	    act("$n collapses from the effort!",TRUE, ch, 0, 0, TO_ROOM);
-	    send_to_char("You collapse from the effort\n\r",ch);
+	    ch->send_to_char("You collapse from the effort\n\r");
 
 	    if(get_raw_con(tmp_ch) <= 3)
 	    {
-		send_to_char(
-		    "The body does not have the strength to be recreated.\n\r", ch);
+		ch->send_to_char("The body does not have the strength to be recreated.\n\r");
 		goto done;
 	    }
 
@@ -1420,8 +1413,7 @@ void spell_resurrection(byte level, char_data *ch, int type,
 		tmp_ch->char_from_room();
 		tmp_ch->char_to_room(ch->in_room);
 
-		send_to_char(
-		    "You feel strangely disembodied as your world spins around you.\n\r", tmp_ch);
+		tmp_ch->send_to_char("You feel strangely disembodied as your world spins around you.\n\r");
 	    }
 
 	done:
@@ -1443,7 +1435,7 @@ void spell_refresh(byte level, char_data *ch, int type,
 
   use_move(victim, -dam);
 
-  send_to_char("You feel refreshed.\n\r", victim);
+  victim->send_to_char("You feel refreshed.\n\r");
   act("$n feels refreshed.",TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -1483,7 +1475,7 @@ class SPELL_CLASS(spell_track) : public SpellInfo
 		   level / 10, min_usesmana / 2,
 		   APPLY_NONE, 0, 0, APPLY_LAST);
       
-	send_to_char("You feel your awareness grow!\n\r", victim);
+	victim->send_to_char("You feel your awareness grow!\n\r");
 	act("$n's eyes become brighter and more alert!",
 	    FALSE,victim,0,0,TO_NOTVICT);
     }
@@ -1525,7 +1517,7 @@ void spell_calm(byte level, char_data *ch, int type,
   for (i=1; i<=diff; i++) {
     if (!saves_spell(victim, SAVING_SPELL, 0)) {
       REMOVE_BIT(victim->mob_act, ACT_AGGRESSIVE);
-      send_to_char("You feel much more calm.\n\r", victim);
+      victim->send_to_char("You feel much more calm.\n\r");
       act("$n is not aggressive anymore.",TRUE,victim,0,0,TO_ROOM);
       return;
     }
@@ -1535,7 +1527,7 @@ void spell_calm(byte level, char_data *ch, int type,
 
 void give_feast(byte level, char_data *ch, int type, char_data *victim)
 {
-    send_to_char("You partake of a magnificent feast!\n\r", victim);
+    victim->send_to_char("You partake of a magnificent feast!\n\r");
 
     if (GET_HIT(victim) < GET_MAX_HIT(victim))
 	spell_cure_light(level, ch, type, victim, NULL);
@@ -1600,8 +1592,7 @@ void spell_mount(byte level, char_data *ch, int type,
 
     if (!(m=make_mobile(mount, VIRTUAL))) {
 	print_log("mount can't find mob #%d", mount);
-	send_to_char("This spell is experiencing technical difficulty.\n\r", 
-		     ch);
+	ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
 	return;
     }
 
@@ -1610,7 +1601,7 @@ void spell_mount(byte level, char_data *ch, int type,
 
     if(IsHumanoid(ch))
     {
-	send_to_char("You hop on your mount's back.\n\r", ch);
+	ch->send_to_char("You hop on your mount's back.\n\r");
 
 	MOUNTED(ch) = m->Ident();
 	RIDDEN(m)   = ch->Ident();
@@ -1699,9 +1690,9 @@ public:
 	END;
     
 	if(j<=0)
-	    send_to_char("You are very confused.\n\r",ch);
+	    ch->send_to_char("You are very confused.\n\r");
 	if(j==level>>1)
-	    send_to_char("No such object.\n\r",ch);
+	    ch->send_to_char("No such object.\n\r");
     }  
 };
 REGISTER_SPELL(locate_object,  0, 36, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -1715,19 +1706,19 @@ void spell_enchant_weapon(byte level, char_data *ch, int type,
   assert(MAX_OBJ_AFFECT >= 1);
 
   if (GET_ITEM_TYPE(obj) != ITEM_WEAPON) {
-    send_to_char("You can't enchant that!\n\r", ch);
+    ch->send_to_char("You can't enchant that!\n\r");
     return;
   }
 
   if (IS_SET(obj->extra_flags, ITEM_MAGIC)) {
-    send_to_char("This weapon is already enchanted!\n\r", ch);
+    ch->send_to_char("This weapon is already enchanted!\n\r");
     return;
   }
 
   /* make sure there is a free slot */
   i=getFreeAffSlot(obj);
   if (i==-1) {
-    send_to_char("This weapon already has too many effects!\n\r", ch);
+    ch->send_to_char("This weapon already has too many effects!\n\r");
     return;
   }
 
@@ -1777,7 +1768,7 @@ void spell_blindness(byte level, char_data *ch, int type,
   MakeAffect(ch, victim, type, SPELL_BLINDNESS, 10, 1,
 	     APPLY_HITROLL, -max(level/10, 1), AFF_BLIND, APPLY_LAST);
 
-  send_to_char("You have been blinded!\n\r", victim);
+  victim->send_to_char("You have been blinded!\n\r");
   act("$n seems to be blinded!", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -1791,7 +1782,7 @@ void spell_sunray(byte level, char_data *ch, int type,
     dam = 0;
 
     if (!OUTSIDE(ch)) {
-	send_to_char("You must be outdoors to call upon the sun.\n\r",ch);
+	ch->send_to_char("You must be outdoors to call upon the sun.\n\r");
 	return;
     }
 
@@ -1803,11 +1794,11 @@ void spell_sunray(byte level, char_data *ch, int type,
        (rp == 0) ||
        IS_SET(rp->room_flags, DARK))
     {
-	send_to_char("The sun is not out to help you.\n\r",ch);
+	ch->send_to_char("The sun is not out to help you.\n\r");
 	return;
     }
 
-    send_to_char("You call upon the sun for assistance!\n\r",ch);
+    ch->send_to_char("You call upon the sun for assistance!\n\r");
     act("$n calls upon the sun for assistance!",TRUE,ch,0,0,TO_ROOM);
 
     spell_blindness(level, ch, type, victim, obj);
@@ -1860,7 +1851,7 @@ void spell_curse(byte level, char_data *ch, int type,
   MakeAffect(ch, victim, type, SPELL_CURSE, 10, 1,
 	     APPLY_SAVING_SPELL, max(level/10, 1), 0, APPLY_LAST);
 
-  send_to_char("You feel very uncomfortable!\n\r", victim);
+  victim->send_to_char("You feel very uncomfortable!\n\r");
   act("$n is cursed!", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -1879,7 +1870,7 @@ void spell_faerie_fire (byte level, char_data *ch, int type,
   MakeAffect(ch, victim, 0, SPELL_FAERIE_FIRE, 10, 1,
 	     APPLY_AC, 10 + level, 0, APPLY_LAST);
 
-  send_to_char("You are briefly surrounded by a redish glow!\n\r",victim);
+  victim->send_to_char("You are briefly surrounded by a redish glow!\n\r");
   act("$n is briefly surrounded by a redish glow!",TRUE,victim,0,0,TO_ROOM);
 }
 
@@ -1894,7 +1885,7 @@ void spell_faerie_fog (byte level, char_data *ch, int type,
   if (!real_roomp(ch->in_room))
     return;
 
-  send_to_char("A redish glowing fog envelops the area.\n\r",ch);
+  ch->send_to_char("A redish glowing fog envelops the area.\n\r");
   act("A redish glowing fog envelops the area.",FALSE,ch,0,0,TO_ROOM);
 
   CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
@@ -1929,7 +1920,7 @@ void spell_faerie_fog (byte level, char_data *ch, int type,
         found=TRUE;
       }
       if (found)
-        send_to_char("You are revealed!\n\r", tch);
+        tch->send_to_char("You are revealed!\n\r");
         act("$n is revealed!",TRUE,tch,0,0,TO_ROOM);
     }
   END;
@@ -1950,7 +1941,7 @@ void spell_weakness(byte level, char_data *ch, int type,
   MakeAffect(ch, victim, type, SPELL_WEAKNESS, 10, 1,
 	     APPLY_STR, -max(1, level / 10), 0, APPLY_LAST);
 
-  send_to_char("You feel weakened!\n\r",victim);
+  victim->send_to_char("You feel weakened!\n\r");
   act("$n is weakened!",TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -1984,7 +1975,7 @@ void spell_web(byte level, char_data *ch, int type,
 
     use_move(victim, dam);
   
-    send_to_char("You are encased in a sticky webbing!\n\r",victim);
+    victim->send_to_char("You are encased in a sticky webbing!\n\r");
     act("$n is encased in a sticky webbing!",TRUE,victim,0,0,TO_ROOM);
 }
 
@@ -2029,7 +2020,7 @@ class SPELL_CLASS(sleep) : public SpellInfo
 	MakeAffect(ch, victim, type, SPELL_SLEEP, min(5, level), 0, 
 		   APPLY_NONE, 0, AFF_SLEEP, APPLY_LAST);
 
-	send_to_char("You suddenly feel very sleepy... zzz...\n\r",victim);
+	victim->send_to_char("You suddenly feel very sleepy... zzz...\n\r");
 	act("$n lets out a big yawn and goes to sleep.",
 	    TRUE,victim,0,0,TO_ROOM);
 	victim->position=POSITION_SLEEPING;
@@ -2071,7 +2062,7 @@ void spell_cure_light(byte level, char_data *ch, int type,
 
     victim->update_pos();
 
-    send_to_char("You feel a little better.\n\r", victim);
+    victim->send_to_char("You feel a little better.\n\r");
     act("$n feels a little better.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -2088,7 +2079,7 @@ void spell_cure_serious(byte level, char_data *ch, int type,
 
     victim->update_pos();
 
-    send_to_char("You feel better.\n\r", victim);
+    victim->send_to_char("You feel better.\n\r");
     act("$n feels better.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -2105,7 +2096,7 @@ void spell_cure_critic(byte level, char_data *ch, int type,
 
     victim->update_pos();
 
-    send_to_char("You feel much better.\n\r", victim);
+    victim->send_to_char("You feel much better.\n\r");
     act("$n feels much better.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -2124,7 +2115,7 @@ void spell_heal(byte level, char_data *ch, int type,
 
     victim->update_pos();
 
-    send_to_char("A warm feeling fills your body.\n\r", victim);
+    victim->send_to_char("A warm feeling fills your body.\n\r");
     act("$n is healed.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -2137,7 +2128,7 @@ void spell_regen(byte level, char_data *ch, int type,
     if (IS_AFFECTED(victim, AFF_REGENERATE))
 	return;
 
-    send_to_char("You feel a regenerative force enter your body.\n\r", victim);
+    victim->send_to_char("You feel a regenerative force enter your body.\n\r");
     act("A regenerative force is channeled into $n.",TRUE,victim,0,0,TO_ROOM);
 
     MakeAffect(ch, victim, type, SPELL_REGEN, 3, 15,
@@ -2157,7 +2148,7 @@ void spell_empathic_heal(byte level, char_data *ch, int type,
     max_heal=GET_HIT(ch)-1;
 
     if (max_heal<10) {
-	send_to_char("You cannot possibly assist in your condition!\n\r",ch);
+	ch->send_to_char("You cannot possibly assist in your condition!\n\r");
 	return;
     }
 
@@ -2169,11 +2160,11 @@ void spell_empathic_heal(byte level, char_data *ch, int type,
 
     if(will_heal <= 0)
     {
-	send_to_char("You can't help them.\n\r", ch);
+	ch->send_to_char("You can't help them.\n\r");
 	return;
     }
 	
-    send_to_char("Healing power courses through you.\n\r",victim);
+    victim->send_to_char("Healing power courses through you.\n\r");
     act("$n uses empathic heal on $N.", TRUE, ch, 0, victim, TO_ROOM);
     act("You use empathic healing to aid $N.", FALSE, ch, 0, victim, TO_CHAR);
 
@@ -2226,13 +2217,13 @@ void spell_astral_walk(byte level, char_data *ch, int type,
 
     if(ch == victim)
     {
-	send_to_char("POOF!  You're there!\n\r", ch);
+	ch->send_to_char("POOF!  You're there!\n\r");
 	return;
     }
 
     if(!travel_check(ch, victim))
     {
-	send_to_char("You failed.\n\r", ch);
+	ch->send_to_char("You failed.\n\r");
 	return;
     }
 
@@ -2252,7 +2243,7 @@ void spell_word_of_recall(byte level, char_data *ch, int type,
   assert(ch);
 
   if (!IS_PC(ch)) {
-    send_to_char("Monsters cannot recall!\n\r", ch);
+    ch->send_to_char("Monsters cannot recall!\n\r");
     return;
   }
 
@@ -2261,32 +2252,32 @@ void spell_word_of_recall(byte level, char_data *ch, int type,
 
   if ((rp = real_roomp(location)) == NULL)
   {
-    send_to_char("You are completely lost!\n\r", victim);
+    victim->send_to_char("You are completely lost!\n\r");
     return;
   }
 
   if((IS_SET(rp->room_flags, IMMORT_RM) && !IS_GOD(ch)) ||
      (IS_SET(rp->room_flags, GOD_RM) && GET_TRUST(ch) < TRUST_LORD))
   {
-    send_to_char("An unknown force keeps you where you are.\n\r", ch);
+    ch->send_to_char("An unknown force keeps you where you are.\n\r");
     return;
   }
 
   if(!(rp = real_roomp(ch->in_room)) || IS_SET(rp->room_flags, NO_RECALL))
   {
-    send_to_char("An unknown force keeps you here.\n\r", ch);
+    ch->send_to_char("An unknown force keeps you here.\n\r");
     return;
   }
     
   if(MOUNTED(ch))
   {
-      send_to_char("Better get off this beast first.\n\r", ch);
+      ch->send_to_char("Better get off this beast first.\n\r");
       return;
   }
   
   if(RIDDEN(ch))
   {
-      send_to_char("Better lose the deadweight first.\n\r", ch);
+      ch->send_to_char("Better lose the deadweight first.\n\r");
       return;
   }
   
@@ -2306,24 +2297,24 @@ void spell_nature_walk(byte level, char_data *ch, int type,
 
     if(ch == victim)
     {
-	send_to_char("POOF!  You're there!\n\r", ch);
+	ch->send_to_char("POOF!  You're there!\n\r");
 	return;
     }
 
     if (!wilderness(ch)) {
-	send_to_char("You must be outdoors to go on a nature walk.\n\r",ch);
+	ch->send_to_char("You must be outdoors to go on a nature walk.\n\r");
 	return;
     }
 
     rp = real_roomp(victim->in_room);
     if (!wilderness(victim)) {
-	send_to_char("You cannot walk there since it is not outdoors.\n\r",ch);
+	ch->send_to_char("You cannot walk there since it is not outdoors.\n\r");
 	return;
     }
 
     if(!travel_check(ch, victim))
     {
-	send_to_char("You failed.\n\r", ch);
+	ch->send_to_char("You failed.\n\r");
 	return;
     }
 
@@ -2348,18 +2339,18 @@ void spell_teleport(byte level, char_data *ch, int type,
     {
 	if (saves_spell(victim,SAVING_SPELL, IMM_HOLD) || IS_IMMORTAL(victim)) 
 	{
-	    send_to_char("Your spell has no effect.\n\r",ch);
+	    ch->send_to_char("Your spell has no effect.\n\r");
 	    return;
 	}
 	else
-	    send_to_char("You feel momentarily disoriented.\n\r",victim);
+	    victim->send_to_char("You feel momentarily disoriented.\n\r");
     } else
 	victim = ch;		/* the caster is the actual target then */
 
     if(!(room = real_roomp(ch->in_room)) ||
        IS_SET(room->room_flags, NO_TRAVEL_OUT))
     {
-	send_to_char("Nothing happens.\n\r", ch);
+	ch->send_to_char("Nothing happens.\n\r");
 	return;
     }
   
@@ -2388,13 +2379,13 @@ void spell_summon(byte level, char_data *ch, int type,
 
     if (victim->in_room == NOWHERE) 
     {
-	send_to_char("You failed.\n\r", ch);
+	ch->send_to_char("You failed.\n\r");
 	return;
     }
 
     if(!travel_check(victim, ch))
     {
-	send_to_char("An unseen presence in the room stops you from calling others here.\n\r", ch);
+	ch->send_to_char("An unseen presence in the room stops you from calling others here.\n\r");
 	return;
     }
 
@@ -2409,13 +2400,13 @@ void RawSummon(char_data *victim, char_data *ch)
 
     if (IS_IMMORTAL(victim)) 
     {
-	send_to_char("You failed.\n\r", ch);
+	ch->send_to_char("You failed.\n\r");
 	return;
     }
 
     if(NewSkillSave(ch, victim, SPELL_SUMMON, 0, IMM_HOLD)) 
     {
-	send_to_char("You failed.\n\r", ch);
+	ch->send_to_char("You failed.\n\r");
 	return;
     }
 
@@ -2454,7 +2445,7 @@ void RawSummon(char_data *victim, char_data *ch)
 
     if(!IS_PC(ch) && !IS_IMMORTAL(ch))
     {
-	send_to_char("A wave of nausea overcomes you.  You collapse!\n\r",ch);
+	ch->send_to_char("A wave of nausea overcomes you.  You collapse!\n\r");
 	WAIT_STATE(ch, PULSE_VIOLENCE*6);
 	use_hp(ch, number(1, 10) * 2);
 	if (GET_HIT(ch) < 0)
@@ -2496,7 +2487,7 @@ void spell_animate_dead(byte level, char_data *ch, int type,
 
     /* make sure it's a corpse */
     if (!IS_CORPSE(corpse)) {
-	send_to_char("That is not a corpse!\n\r",ch);
+	ch->send_to_char("That is not a corpse!\n\r");
 	return;
     }
 
@@ -2510,16 +2501,14 @@ void spell_animate_dead(byte level, char_data *ch, int type,
     if((room = real_roomp(ch->in_room)) && 
        IS_SET(room->room_flags, SACRED))
     {
-	send_to_char("Your evil powers just don't seem to hack it here.\n\r",
-		     ch);
+	ch->send_to_char("Your evil powers just don't seem to hack it here.\n\r");
 	return;
     }
 
     /* load up a zombie and set some things on it */
     if(!(mob=make_mobile(ZOMBIE_PET, VIRTUAL))) {
 	log ("screwup in animate dead.");
-	send_to_char("This spell is experiencing technical difficulty.\n\r",
-		     ch);
+	ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
 	return;
     }
 
@@ -2577,7 +2566,7 @@ void spell_possession(byte level, char_data *ch, int type,
 
     /* make sure it's a corpse */
     if (!IS_CORPSE(corpse)) {
-	send_to_char("That is not a corpse!\n\r",ch);
+	ch->send_to_char("That is not a corpse!\n\r");
 	return;
     }
 
@@ -2591,16 +2580,14 @@ void spell_possession(byte level, char_data *ch, int type,
     if((room = real_roomp(ch->in_room)) && 
        IS_SET(room->room_flags, SACRED))
     {
-	send_to_char("Your evil powers just don't seem to hack it here.\n\r",
-		     ch);
+	ch->send_to_char("Your evil powers just don't seem to hack it here.\n\r");
 	return;
     }
 
     /* load up a possessor and set some things on it */
     if(!(mob=make_mobile(POSSESS_PET, VIRTUAL))) {
 	log ("screwup in possession.");
-	send_to_char("This spell is experiencing technical difficulty.\n\r",
-		     ch);
+	ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
 	return;
     }
 
@@ -2663,7 +2650,7 @@ void spell_golem(byte level, char_data *ch, int type,
     int armor, count=0;
   
     if (!wilderness(ch)) {
-	send_to_char("You have to be in the wilderness to use mother nature's creation power!\n\r", ch);
+	ch->send_to_char("You have to be in the wilderness to use mother nature's creation power!\n\r");
 	return;
     }
 
@@ -2718,13 +2705,13 @@ void spell_golem(byte level, char_data *ch, int type,
     END;
 
     if (!boots || !sleeves || !gloves || !helm || !jacket || !leggings) {
-	send_to_char("You don't have all the correct pieces of armor!\n\r", ch);
+	ch->send_to_char("You don't have all the correct pieces of armor!\n\r");
 	return;
     }
 
     if(!(gol=make_mobile(GOLEM, VIRTUAL))) {
 	log ("screwup in golem.");
-	send_to_char("This spell is experiencing technical difficulty.\n\r",ch);
+	ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
 	return;
     }
     gol->char_to_room(ch->in_room);
@@ -2774,22 +2761,22 @@ void spell_charm(byte level, char_data *ch, int type,
   assert(ch && victim);
 
   if (victim == ch) {
-    send_to_char("You like yourself even better!\n\r", ch);
+    ch->send_to_char("You like yourself even better!\n\r");
     return;
   }
 
   if (IS_AFFECTED(ch, AFF_CHARM)) {
-    send_to_char("They are already charmed!\n\r", ch);
+    ch->send_to_char("They are already charmed!\n\r");
     return;
   }
 
   if (GET_POS(victim)<=POSITION_SLEEPING) {
-    send_to_char("They are not paying any attention to you.\n\r", ch);
+    ch->send_to_char("They are not paying any attention to you.\n\r");
     return;
   }
 
   if (circle_follow(victim, ch)) {
-    send_to_char("Sorry, following in circles cannot be allowed.\n\r", ch);
+    ch->send_to_char("Sorry, following in circles cannot be allowed.\n\r");
     return;
   }
 
@@ -3126,10 +3113,10 @@ void spell_energy_drain(byte level, char_data *ch, int type,
   if (IsImmune(victim, IMM_DRAIN) && !IsImmune(ch, IMM_DRAIN) &&
       !IS_IMMORTAL(ch)) {
     if (number(1,4)==1) {
-      send_to_char("Your energy drain backfires causing you excrutiating pain!\n\r",ch);
+      ch->send_to_char("Your energy drain backfires causing you excrutiating pain!\n\r");
       ch->damage(ch, dam, SPELL_ENERGY_DRAIN, NULL);
     } else {
-      send_to_char("Your energy drain backfires and almost hits you!\n\r",ch);
+      ch->send_to_char("Your energy drain backfires and almost hits you!\n\r");
     }
     return;
   }
@@ -3176,10 +3163,10 @@ void spell_poison(byte level, char_data *ch, int type,
   if (obj) { /* object */
     if ((obj->type_flag == ITEM_DRINKCON) ||
         (obj->type_flag == ITEM_FOOD)) {
-      send_to_char("You poison it!\n\r",ch);
+      ch->send_to_char("You poison it!\n\r");
       obj->value[3] = 1;
     } else {
-      send_to_char("You cannot poison that.\n\r",ch);
+      ch->send_to_char("You cannot poison that.\n\r");
     }
     return;
   }
@@ -3204,9 +3191,9 @@ void spell_poison_gas(byte level, char_data *ch, int type,
 	if (ch!=vict && !in_group(ch,vict))
 	{
 	    if(!CanHurt(ch, vict))
-		send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
+		vict->send_to_char( "Some puny mortal tries to hurt you.\n\r");
 	    else if( IS_SET(vict->mob_act, ACT_LIQUID ) )
-		send_to_char( "You absorb some of the cloud, but escape harm.\n\r", vict );
+		vict ->send_to_char( "You absorb some of the cloud, but escape harm.\n\r");
 	    else
 	    {
 		vict->StartFight(ch, false, false);
@@ -3285,7 +3272,7 @@ void spell_call_lightning(byte level, char_data *ch, int type,
   assert(ch && victim);
 
   if (weather_info.sky<SKY_RAINING) {
-    send_to_char("There is not enough static electricity in the air to call lightning in this good weather.\n\r", ch);
+    ch->send_to_char("There is not enough static electricity in the air to call lightning in this good weather.\n\r");
     return;
   }
 
@@ -3308,7 +3295,7 @@ void spell_thorn(byte level, char_data *ch, int type,
   assert(ch && victim);
 
   if (!wilderness(ch)) {
-      send_to_char("You must be in the wilderness to call upon thorns.\n\r",ch);
+      ch->send_to_char("You must be in the wilderness to call upon thorns.\n\r");
       return;
   }
 
@@ -3328,12 +3315,12 @@ void spell_vine(byte level, char_data *ch, int type,
   assert(ch && victim);
 
   if (!wilderness(ch)) {
-      send_to_char("You must be in the wilderness to call upon vines.\n\r",ch);
+      ch->send_to_char("You must be in the wilderness to call upon vines.\n\r");
       return;
   }
 
   act("Vines erupt from the ground, grasping violently at $n!",TRUE,victim,0,0,TO_ROOM);
-  send_to_char("Vines erupt from the ground, grasping at you!\n\r",victim);
+  victim->send_to_char("Vines erupt from the ground, grasping at you!\n\r");
 
   dam = dice(level, 9);
 
@@ -3351,7 +3338,7 @@ void spell_creep(byte level, char_data *ch, int type,
   assert(level >= 0);
 
   if (!wilderness(ch)) {
-      send_to_char ("You must be in the wilderness to call upon your insect friends.\n\r",ch);
+      ch->send_to_char ("You must be in the wilderness to call upon your insect friends.\n\r");
       return;
   }
 
@@ -3495,7 +3482,7 @@ void spell_recall_group(byte level, char_data *ch, int type,
     if((rp = real_roomp(location)) == NULL ||
        (tp = real_roomp(ch->in_room)) == NULL)
     {
-	send_to_char("You are completely lost!\n\r", ch);
+	ch->send_to_char("You are completely lost!\n\r");
 	return;
     }
 
@@ -3503,7 +3490,7 @@ void spell_recall_group(byte level, char_data *ch, int type,
        (IS_SET(rp->room_flags, IMMORT_RM) && !IS_GOD(ch)) ||
        (IS_SET(rp->room_flags, GOD_RM) && GET_TRUST(ch) < TRUST_LORD))
     {
-	send_to_char("An unknown force keeps you where you are.\n\r", ch);
+	ch->send_to_char("An unknown force keeps you where you are.\n\r");
 	return;
     }
     
@@ -3649,7 +3636,7 @@ void spell_dispel_magic(byte level, char_data *ch, int type,
     
     if(GET_TRUST(victim) > GET_TRUST(ch))
     {
-	send_to_char("They probably wouldn't approve.\n\r", ch);
+	ch->send_to_char("They probably wouldn't approve.\n\r");
 	return;
     }
     
@@ -3676,7 +3663,7 @@ void spell_dispel_magic(byte level, char_data *ch, int type,
     if (IS_AFFECTED(victim, AFF_SANCTUARY)) {
 	if (flag || !saves_spell(victim, SAVING_SPELL, 0)) {
 	    REMOVE_BIT(victim->affected_by, AFF_SANCTUARY);
-	    send_to_char("You don't feel so invulnerable anymore.\n\r",victim);
+	    victim->send_to_char("You don't feel so invulnerable anymore.\n\r");
 	    act("The white glow around $n's body fades.",
 		FALSE,victim,0,0,TO_ROOM);
 	}
@@ -3686,7 +3673,7 @@ void spell_dispel_magic(byte level, char_data *ch, int type,
     if (IS_AFFECTED(victim, AFF_FIRESHIELD)) {
 	if (flag || !saves_spell(victim, SAVING_SPELL, 0) ) {
 	    REMOVE_BIT(victim->affected_by, AFF_FIRESHIELD);
-	    send_to_char("You don't feel so fiery anymore.\n\r",victim);
+	    victim->send_to_char("You don't feel so fiery anymore.\n\r");
 	    act("The red glow around $n's body fades.",
 		FALSE,victim,0,0,TO_ROOM);
 	}
@@ -3732,7 +3719,7 @@ void spell_ward_fire(byte level, char_data *ch, int type,
 
     ward(ch, victim, type, SPELL_WARD_FIRE, IMM_FIRE);
 
-    send_to_char("You are protected by a fire ward.\n\r",victim);
+    victim->send_to_char("You are protected by a fire ward.\n\r");
     act("$n is protected by a fire ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -3747,7 +3734,7 @@ void spell_ward_cold(byte level, char_data *ch, int type,
 
     ward(ch, victim, type, SPELL_WARD_COLD, IMM_COLD);
 
-    send_to_char("You are protected by a cold ward.\n\r",victim);
+    victim->send_to_char("You are protected by a cold ward.\n\r");
     act("$n is protected by a cold ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -3762,7 +3749,7 @@ void spell_ward_elec(byte level, char_data *ch, int type,
 
     ward(ch, victim, type, SPELL_WARD_ELEC, IMM_ELEC);
 
-    send_to_char("You are protected by an electric ward.\n\r",victim);
+    victim->send_to_char("You are protected by an electric ward.\n\r");
     act("$n is protected by an electric ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -3777,7 +3764,7 @@ void spell_ward_energy(byte level, char_data *ch, int type,
 
     ward(ch, victim, type, SPELL_WARD_ENERGY, IMM_ENERGY);
 
-    send_to_char("You are protected by an energy ward.\n\r",victim);
+    victim->send_to_char("You are protected by an energy ward.\n\r");
     act("$n is protected by an energy ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -3792,7 +3779,7 @@ void spell_ward_acid(byte level, char_data *ch, int type,
 
     ward(ch, victim, type, SPELL_WARD_ACID, IMM_ACID);
 
-    send_to_char("You are protected by an acid ward.\n\r",victim);
+    victim->send_to_char("You are protected by an acid ward.\n\r");
     act("$n is protected by an acid ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
@@ -3808,7 +3795,7 @@ void spell_stone_fist(byte level, char_data *ch, int type,
     return;
 
   if (!HasHands(victim)) {
-    send_to_char("That has no fists to turn to stone!\n\r",ch);
+    ch->send_to_char("That has no fists to turn to stone!\n\r");
     return;
   }
 
@@ -3822,7 +3809,7 @@ void spell_stone_fist(byte level, char_data *ch, int type,
   MakeAffect(ch, victim, type, SPELL_STONE_FIST, 3, 10,
 	     APPLY_BHD, mod_amt, 0, APPLY_LAST);
 
-  send_to_char("Your fists become lethally hard and stone like.\n\r", victim);
+  victim->send_to_char("Your fists become lethally hard and stone like.\n\r");
   act("$n's fists become lethally hard and stone like.",TRUE,victim,0,0,TO_ROOM);
 }
 
@@ -3836,7 +3823,7 @@ void spell_haste(byte level, char_data *ch, int type,
 	       APPLY_SPEED, 1, 0,
 	       APPLY_LAST);
 
-    send_to_char("Your nerves get all jittery\n\r", victim);
+    victim->send_to_char("Your nerves get all jittery\n\r");
     act("$n's eyes momentarily glaze over and $s hands begin to shake",
 	TRUE, victim, 0, 0, TO_ROOM);
 }
@@ -3851,7 +3838,7 @@ void spell_slow(byte level, char_data *ch, int type,
 	       APPLY_SPEED, -1, 0,
 	       APPLY_LAST);
 
-    send_to_char("You feel like your limbs are encased in stone\n\r", victim);
+    victim->send_to_char("You feel like your limbs are encased in stone\n\r");
     act("$n's eyes glaze over, it looks like they're really happy.",
 	TRUE, victim, 0, 0, TO_ROOM);
 

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:21:13 $
-*  $Revision: 1.65.2.2 $
+*  $Date: 2001/12/27 11:02:07 $
+*  $Revision: 1.65.2.2.2.1 $
 */
 #include "config.h"
 
@@ -63,7 +63,7 @@ int pet_shops(room_data* targ, char_data *ch,
     pet_room = targ->number + 1;
   
     if (cmd==59) {		/* List */
-	send_to_char("Available pets are:\n\r", ch);
+	ch->send_to_char("Available pets are:\n\r");
 	CHAR_IN_CHARLIST(pet, real_roomp(pet_room)->people)
 	    if(!IS_PC(pet) && (6 * GET_EXP(pet)) > 0)
 		print_ch(ch, "%8ld - %s\n\r", 6*GET_EXP(pet), GET_NAME(pet));
@@ -73,7 +73,7 @@ int pet_shops(room_data* targ, char_data *ch,
     
 	if(!IS_PC(ch))
 	{
-	    send_to_char("Not in my store!\n\r", ch);
+	    ch->send_to_char("Not in my store!\n\r");
 	    return TRUE;
 	}
 
@@ -90,19 +90,19 @@ int pet_shops(room_data* targ, char_data *ch,
 	END;
 
         if (count>=3) {
-            send_to_char("Sorry, but SPCA rules forbid ownership of more than three pets.\n\r", ch);
+            ch->send_to_char("Sorry, but SPCA rules forbid ownership of more than three pets.\n\r");
             return (TRUE);
         }
 
         if (!(pet = get_char_room(buf, pet_room))) {
-	    send_to_char("There is no such pet!\n\r", ch);
+	    ch->send_to_char("There is no such pet!\n\r");
 	    return(TRUE);
 	}
     
 	if (((GET_EXP(pet) * 6) < 0) ||
 	    (GET_GOLD(ch) < (GET_EXP(pet)*6)))
 	{
-	    send_to_char("You don't have enough gold!\n\r", ch);
+	    ch->send_to_char("You don't have enough gold!\n\r");
 	    return(TRUE);
 	}
     
@@ -144,7 +144,7 @@ int pet_shops(room_data* targ, char_data *ch,
 	IS_CARRYING_W(pet) = 0;
 	IS_CARRYING_N(pet) = 0;
     
-	send_to_char("May you enjoy your pet.\n\r", ch);
+	ch->send_to_char("May you enjoy your pet.\n\r");
 	act("$n bought $N as a pet.",FALSE,ch,0,pet,TO_ROOM);
     
 	return(TRUE);
@@ -239,7 +239,7 @@ int Donation(room_data* rp, char_data *ch,
 
     if (*check) {
 	if (strncmp(check, "all", 3)==0) {
-	    send_to_char("Now now, that would be greedy!\n\r", ch);
+	    ch->send_to_char("Now now, that would be greedy!\n\r");
 	    return(TRUE);
 	}
     }
@@ -367,7 +367,7 @@ int kings_hall(room_data* rp, char_data *ch,
 
     do_action(ch, (char *) arg, 176);
 
-    send_to_char("Your feel a strong force pull at your being!\n\r", ch);
+    ch->send_to_char("Your feel a strong force pull at your being!\n\r");
     act("$n is struck by a bright beam of light.", TRUE, ch, 0, 0,
 	TO_ROOM);
     ch->char_from_room();
@@ -388,9 +388,8 @@ int bank (room_data* rp, char_data *ch,
   
     if (IS_NPC(ch))
     {
-	send_to_char("I'm sorry, but we don't deal with monsters!  Shoo!\n\r",
-		     ch);
-	return(TRUE);
+	ch->send_to_char("I'm sorry, but we don't deal with monsters!  Shoo!\n\r");
+	return TRUE;
     }
 
     if(check_convict(ch, NULL))
@@ -403,7 +402,7 @@ int bank (room_data* rp, char_data *ch,
     }	
 
     if (GET_BANK(ch) > GET_MAX_LEVEL(ch)*800000) {
-	send_to_char("I'm sorry, but we can no longer hold more than 800000 coins per level.\n\r", ch);
+	ch->send_to_char("I'm sorry, but we can no longer hold more than 800000 coins per level.\n\r");
 	GET_GOLD(ch) += GET_BANK(ch)-GET_MAX_LEVEL(ch)*800000;
 	GET_BANK(ch) = GET_MAX_LEVEL(ch)*800000;
     }
@@ -411,16 +410,16 @@ int bank (room_data* rp, char_data *ch,
     /*deposit*/
     if (cmd==219) {
 	if (money > GET_GOLD(ch)) {
-	    send_to_char("You don't have enough for that!\n\r", ch);
+	    ch->send_to_char("You don't have enough for that!\n\r");
 	    return(TRUE);
 	} else if (money <= 0) {
-	    send_to_char("Go away, you bother me.\n\r", ch);
+	    ch->send_to_char("Go away, you bother me.\n\r");
 	    return(TRUE);
 	} else if (money + GET_BANK(ch) > GET_MAX_LEVEL(ch)*800000) {
-	    send_to_char("I'm sorry, Regulations only allow us to insure 800000 coins per level.\n\r",ch);
+	    ch->send_to_char("I'm sorry, Regulations only allow us to insure 800000 coins per level.\n\r");
 	    return(TRUE);
 	} else {
-	    send_to_char("Thank you.\n\r",ch);
+	    ch->send_to_char("Thank you.\n\r");
 	    GET_GOLD(ch) = GET_GOLD(ch) - money;
 	    GET_BANK(ch) = GET_BANK(ch) + money;
 	    print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
@@ -432,15 +431,15 @@ int bank (room_data* rp, char_data *ch,
     } else if (cmd==220) {
 
 	if (money > GET_BANK(ch)) {
-	    send_to_char("You don't have enough in the bank for that!\n\r", ch);
+	    ch->send_to_char("You don't have enough in the bank for that!\n\r");
 	    return(TRUE);
 	} else if (money <= 0) {
-	    send_to_char("Go away, you bother me.\n\r", ch);
+	    ch->send_to_char("Go away, you bother me.\n\r");
 	    return(TRUE);
 	} else {
 	    if(can_carry_gold(ch, NULL, money, true))
 	    {
-		send_to_char("Thank you.\n\r",ch);
+		ch->send_to_char("Thank you.\n\r");
 		GET_GOLD(ch) = GET_GOLD(ch) + money;
 		GET_BANK(ch) = GET_BANK(ch) - money;
 		print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
@@ -468,27 +467,26 @@ int pawnshop (room_data* rp, char_data *ch,
     switch(cmd)
     {
     case 56:
-	send_to_char("Sorry bud, I only BUY stuff!", ch);
+	ch->send_to_char("Sorry bud, I only BUY stuff!");
 	break;
 
     case 58:
 	only_argument((char *) arg, argm);
 	if(!(*argm))	
 	{
-	    send_to_char("What do you want to value??\n\r", ch);
+	    ch->send_to_char("What do you want to value??\n\r");
 	    return TRUE;
 	}
   
 	if (!( temp1 = get_obj_in_list_vis(ch,argm,ch->carrying))) 	
 	{
-	    send_to_char("You are not carrying that item!\n\r", ch);
+	    ch->send_to_char("You are not carrying that item!\n\r");
 	    return TRUE;
 	}
   
 	if (IS_OBJ_STAT(temp1, ITEM_NODROP)) 
 	{
-	    send_to_char
-		("You can't let go of it, it must be CURSED!\n\r", ch);
+	    ch->send_to_char("You can't let go of it, it must be CURSED!\n\r");
 	    return TRUE;
 	}
 
@@ -514,20 +512,19 @@ int pawnshop (room_data* rp, char_data *ch,
   
 	if(!(*argm))	
 	{
-	    send_to_char("What do you want to pawn??\n\r", ch);
+	    ch->send_to_char("What do you want to pawn??\n\r");
 	    return TRUE;
 	}
   
 	if (!( temp1 = get_obj_in_list_vis(ch,argm,ch->carrying))) 
 	{
-	    send_to_char("You are not carrying that item!\n\r", ch);
+	    ch->send_to_char("You are not carrying that item!\n\r");
 	    return TRUE;
 	}
   
 	if (IS_OBJ_STAT(temp1, ITEM_NODROP)) 
 	{
-	    send_to_char
-		("You can't let go of it, it must be CURSED!\n\r", ch);
+	    ch->send_to_char("You can't let go of it, it must be CURSED!\n\r");
 	    return TRUE;
 	}
 
@@ -552,7 +549,7 @@ int pawnshop (room_data* rp, char_data *ch,
 	obj_from_char(temp1);
 	if (temp1 == NULL) 
 	{
-	    send_to_char("As far as I am concerned, you are out..\n\r",ch);
+	    ch->send_to_char("As far as I am concerned, you are out..\n\r");
 	    return TRUE;
 	}
 
@@ -845,7 +842,7 @@ public:
 	else
 	{
 	    act("$n fades from sight.", TRUE, ch, NULL, NULL, TO_ROOM);
-	    send_to_char("The world shifts around you.\n\r", ch);
+	    ch->send_to_char("The world shifts around you.\n\r");
 	    ch->char_from_room();
 	    ch->char_to_room(mTarget);
 	    do_look(ch, "", 0);
@@ -999,12 +996,12 @@ public:
 	        if((whatPoint=thisPath.find(ch->Ident()))!=thisPath.end()) {
 	            (*whatPoint).second=mPoint;
 	            if(mNoisy) 
-	                send_to_char("You feel as if you have returned to the start of your path.\n\r",ch);
+	                ch->send_to_char("You feel as if you have returned to the start of your path.\n\r");
 	        }
 	        else {
 	            thisPath.insert(make_pair(ch->Ident(),mPoint));
 	            if(mNoisy)
-	                send_to_char("You feel as if you have found the start of some kind of magic path.\n\r",ch);
+	                ch->send_to_char("You feel as if you have found the start of some kind of magic path.\n\r");
 	        }
 	    }
 	    else {
@@ -1018,18 +1015,18 @@ public:
 	                        ch->char_to_room(mTarget);
 		                thisPath.erase(whatPoint);
 	                        if(mNoisy) {
-	                            send_to_char("A mysterious force transports you as you reach the end of the path.\n\r",ch);
+	                            ch->send_to_char("A mysterious force transports you as you reach the end of the path.\n\r");
 	                        }
 	                    }
 	                    else mValid=false;	                        
 	                }
 	                else if(mNoisy)
-	                    send_to_char("Somehow, you just know you are on the right path.\n\r",ch);
+	                    ch->send_to_char("Somehow, you just know you are on the right path.\n\r");
 	            }
 	            else {
 	                thisPath.erase(whatPoint);
 	                if(mNoisy)
-	                    send_to_char("You have this feeling that you have left the path.\n\r",ch);
+	                    ch->send_to_char("You have this feeling that you have left the path.\n\r");
 	            }
 	        }
 	        else return false;
@@ -1058,7 +1055,7 @@ public:
 	            ch->char_to_room(mTarget);
 	            thisPath.erase(whatPoint);
 	            if (mNoisy) 
-	                send_to_char("You dont seem to be going where you intended.\n\r",ch);
+	                ch->send_to_char("You dont seem to be going where you intended.\n\r");
 	            do_look(ch, "",15);
 		    return true;
 	        }
@@ -1219,7 +1216,7 @@ int kill_shift(room_data* rp, char_data *ch,
 {
      if(type == occurCommand && cmd == 381)
      {
-	 send_to_char("A strange force holds your cells in place.\n\r", ch);
+	 ch->send_to_char("A strange force holds your cells in place.\n\r");
 	 return TRUE;
      }
      return FALSE;

@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/08 13:13:20 $
-*  $Revision: 1.79 $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.80 $
 **************************************************************************/
 
 #include "config.h"
@@ -397,7 +397,7 @@ void do_proc(COMMAND_ARGS)
     if(!*type)
     {
     usage:
-	send_to_char("usage: proc <obj|mob|room> <which> <proc>\n\r", ch);
+	ch->send_to_char("usage: proc <obj|mob|room> <which> <proc>\n\r");
 	return;
     }
     
@@ -413,11 +413,11 @@ void do_proc(COMMAND_ARGS)
 	ObjOccurHandler		hnd = ObjProcByName(pname);
 	
 	if(!obj)
-	    send_to_char("Can't find it\n\r", ch);
+	    ch->send_to_char("Can't find it\n\r");
 	else if(!hnd)
-	    send_to_char("No such obj proc\n\r", ch);
+	    ch->send_to_char("No such obj proc\n\r");
 	else if(ObjHasProc(obj, hnd))
-	    send_to_char("Object already has that proc\n\r", ch);
+	    ch->send_to_char("Object already has that proc\n\r");
 	else
 	{
 	    AddObjProc(obj, argument);
@@ -438,11 +438,11 @@ void do_proc(COMMAND_ARGS)
 	MobOccurHandler		hnd = MobProcByName(pname);
 	
 	if(!mob)
-	    send_to_char("Can't find it\n\r", ch);
+	    ch->send_to_char("Can't find it\n\r");
 	else if(!hnd)
-	    send_to_char("No such mob proc\n\r", ch);
+	    ch->send_to_char("No such mob proc\n\r");
 	else if(MobHasProc(mob, hnd))
-	    send_to_char("Mobile already has that proc\n\r", ch);
+	    ch->send_to_char("Mobile already has that proc\n\r");
 	else
 	{
 	    AddMobProc(mob, argument);
@@ -459,11 +459,11 @@ void do_proc(COMMAND_ARGS)
 	RoomOccurHandler	hnd = RoomProcByName(pname);
 	
 	if(!room)
-	    send_to_char("Where the hell are you anyway?\n\r", ch);
+	    ch->send_to_char("Where the hell are you anyway?\n\r");
 	else if(!hnd)
-	    send_to_char("No such room proc\n\r", ch);
+	    ch->send_to_char("No such room proc\n\r");
 	else if(RoomHasProc(room, hnd))
-	    send_to_char("Room already has that proc\n\r", ch);
+	    ch->send_to_char("Room already has that proc\n\r");
 	else
 	{
 	    AddRoomProc(room, argument);

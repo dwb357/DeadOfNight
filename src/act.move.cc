@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:02 $
-*  $Revision: 1.69.2.2 $
+*  $Date: 2001/12/27 11:02:03 $
+*  $Revision: 1.69.2.2.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -46,7 +46,7 @@ int CanFollow(char_data* ch, char_data* leader);
 
 void NotLegalMove(char_data *ch)
 {
-  send_to_char("Alas, you cannot go that way...\n\r", ch);
+  ch->send_to_char("Alas, you cannot go that way...\n\r");
 }
 
 
@@ -58,18 +58,18 @@ int ValidMove(char_data *ch, int cmd)
 
     if (affected_by_spell(ch, SPELL_WEB)) {
 	if (!saves_spell(ch, SAVING_PARA, 0)) {
-	    send_to_char("You are entrapped in sticky webs!\n\r", ch);
+	    ch->send_to_char("You are entrapped in sticky webs!\n\r");
 	    WAIT_STATE(ch, PULSE_VIOLENCE);
 	    return(FALSE);
 	} else {
 	    affect_from_char(ch, SPELL_WEB);
-	    send_to_char("You pull free from the sticky webbing!\n\r", ch);
+	    ch->send_to_char("You pull free from the sticky webbing!\n\r");
 	}
     }
     char_data* horse;
     if ( (horse = FindChar(MOUNTED(ch)))) {
 	if (GET_POS(horse) < POSITION_STANDING) {
-	    send_to_char("Your mount must be standing.\n\r", ch);
+	    ch->send_to_char("Your mount must be standing.\n\r");
 	    return(FALSE);
 	}
 	if (ch->in_room != horse->in_room) {
@@ -92,7 +92,7 @@ int ValidMove(char_data *ch, int cmd)
 	    print_ch(ch, "The %s seems to be closed.\n\r",
 		     fname(exitp->keyword));
 	else
-	    send_to_char("The door seems to be closed.\n\r", ch);
+	    ch->send_to_char("The door seems to be closed.\n\r");
       
 	return(FALSE);
     }
@@ -108,19 +108,19 @@ int ValidMove(char_data *ch, int cmd)
   
     if((IsUndead(ch) || IsVampire(ch)) && IS_SET(rp->room_flags, SACRED))
     {
-	send_to_char("You shrink away from the holy ground\n\r", ch);
+	ch->send_to_char("You shrink away from the holy ground\n\r");
 	return FALSE;
     }
   
     if (IS_SET(rp->room_flags, IMMORT_RM) && !IS_GOD(ch))
     {
-	send_to_char("Who do you think you are, an Immortal?\n\r", ch);
+	ch->send_to_char("Who do you think you are, an Immortal?\n\r");
 	return(FALSE);
     }
 
     if (IS_SET(rp->room_flags, GOD_RM) && (GET_TRUST(ch) < TRUST_LORD)) 
     {
-	send_to_char("Who do you think you are, a Lord?\n\r", ch);
+	ch->send_to_char("Who do you think you are, a Lord?\n\r");
 	return(FALSE);
     }     
 
@@ -128,22 +128,21 @@ int ValidMove(char_data *ch, int cmd)
 	MobCountInRoom(rp) > rp->moblim &&
 	!IS_IMMORTAL(ch))
     {
-	send_to_char("Sorry, there is no room to get in there.\n\r", ch);
+	ch->send_to_char("Sorry, there is no room to get in there.\n\r");
 	return(FALSE);
     }
 
     if(MOUNTED(ch) && (IS_SET(rp->room_flags, INDOORS) ||
 		       IS_SET(rp->room_flags, DEATH)))
     {
-	send_to_char("Your mount refuses to go that way.\n\r", ch);
+	ch->send_to_char("Your mount refuses to go that way.\n\r");
 	return(FALSE);
     }
     
     if (IS_SET(ch->mob_act, ACT_HUGE) &&
 	IS_SET(rp->room_flags, INDOORS) &&
 	!IS_SET(rp->room_flags, LARGE_RM)) {
-	send_to_char("Sorry, but you are much too big to fit in there.\n\r",
-		     ch);
+	ch->send_to_char("Sorry, but you are much too big to fit in there.\n\r");
 	return(FALSE);
     } 
 
@@ -194,13 +193,13 @@ int RawMove(char_data *ch, int dir)
 	affect_from_char(ch, SKILL_SPELL_SHIELD);
 	act("As $n moves, the globe around $m flares and dies.",
 	    TRUE, ch, NULL, NULL, TO_NOTVICT);
-	send_to_char("As you move, the globe around you flares and dies!\n\r",ch);
+	ch->send_to_char("As you move, the globe around you flares and dies!\n\r");
     }
 
     if (to_here==NULL) {
 	ch->char_from_room();
 	ch->char_to_room(ROOM_NULL);
-	send_to_char("Uh-oh.  The ground melts beneath you as you fall into the swirling chaos.\n\r",ch);
+	ch->send_to_char("Uh-oh.  The ground melts beneath you as you fall into the swirling chaos.\n\r");
 	do_look(ch, "\0",15);
     
 	return TRUE;
@@ -229,14 +228,12 @@ int RawMove(char_data *ch, int dir)
 		{
 		    if(!IS_AFFECTED(mount, AFF_WATERBREATH))
 		    {
-			send_to_char(
-			    "Your mount would have to fly or swim to go there.\n\r", ch);
-			return(FALSE);
+			ch->send_to_char("Your mount would have to fly or swim to go there.\n\r");
+			return FALSE;
 		    }
 		    if(!IS_AFFECTED(ch, AFF_WATERBREATH))
 		    {
-			send_to_char(
-			    "You would need to swim to go there.\n\r", ch);
+			ch->send_to_char("You would need to swim to go there.\n\r");
 			return FALSE;
 		    }
 		}
@@ -253,7 +250,7 @@ int RawMove(char_data *ch, int dir)
 
 		if (!has_boat && !IS_AFFECTED(ch, AFF_WATERBREATH))
 		{
-		    send_to_char("You need a boat to go there.\n\r", ch);
+		    ch->send_to_char("You need a boat to go there.\n\r");
 		    return(FALSE);
 		}
 		if (has_boat)
@@ -270,14 +267,13 @@ int RawMove(char_data *ch, int dir)
 	    {
 		if(!IS_AFFECTED(mount, AFF_FLYING))
 		{
-		    send_to_char(
-			"Your mount would have to fly to go there!\n\r", ch);
+		    ch->send_to_char("Your mount would have to fly to go there!\n\r");
 		    return FALSE;
 		}
 	    }
 	    else if (!IS_AFFECTED(ch,AFF_FLYING))
 	    {
-		send_to_char("You would have to fly to go there!\n\r",ch);
+		ch->send_to_char("You would have to fly to go there!\n\r");
 		return(FALSE);
 	    }
 	}
@@ -290,15 +286,14 @@ int RawMove(char_data *ch, int dir)
 	    (to_here->sector_type == SECT_UNDERWATER))
 	{
 	    if (!IS_AFFECTED(ch,AFF_WATERBREATH)) {
-		send_to_char("You would need gills to go there!\n\r",ch);
+		ch->send_to_char("You would need gills to go there!\n\r");
 		return(FALSE);
 	    }
 
 	    if ((mount = FindChar(MOUNTED(ch))) &&
 		!IS_AFFECTED(mount, AFF_WATERBREATH))
 	    {
-		send_to_char("Your mount would need gills to go there!\n\r",
-			     ch);
+		ch->send_to_char("Your mount would need gills to go there!\n\r");
 		return(FALSE);
 	    }
 	}
@@ -309,7 +304,7 @@ int RawMove(char_data *ch, int dir)
 	x += 1;
 	need_movement *= x;
 	if (number(1, 3) == 1)
-	    send_to_char("You tire quickly from being so overburdened.\n\r", ch);
+	    ch->send_to_char("You tire quickly from being so overburdened.\n\r");
     }
     else if(IS_AFFECTED(ch, AFF_FREEACTION))
 	need_movement = 0;
@@ -320,7 +315,7 @@ int RawMove(char_data *ch, int dir)
     {
         need_movement/=2; /* some races move better in their innate enviro */
         if (number(1, 10) > 7)
-	    send_to_char("You take a deep breath and revel in your native surroundings.\n\r", ch);
+	    ch->send_to_char("You take a deep breath and revel in your native surroundings.\n\r");
     }        
 
     if (IS_SET(ch->mob_act, ACT_LIQUID))
@@ -329,12 +324,12 @@ int RawMove(char_data *ch, int dir)
     mount = FindChar(MOUNTED(ch));
     if (!mount) {
 	if (GET_MOVE(ch)<need_movement) {
-	    send_to_char("You are too exhausted.\n\r",ch);
+	    ch->send_to_char("You are too exhausted.\n\r");
 	    return(FALSE);
 	}
     } else {
 	if (GET_MOVE(mount)<need_movement) {
-	    send_to_char("Your mount is too exhausted.\n\r", ch);
+	    ch->send_to_char("Your mount is too exhausted.\n\r");
 	    return(FALSE);
 	}
     }
@@ -360,7 +355,7 @@ int RawMove(char_data *ch, int dir)
 
     if (IS_SET(real_roomp(ch->in_room)->dir_option[dir]->exit_info, EX_CLOSED)
         && IS_SET(ch->mob_act, ACT_LIQUID)) {
-        send_to_char("You seep through the cracks and crevices...\n\r", ch);
+        ch->send_to_char("You seep through the cracks and crevices...\n\r");
     }
 
     ch->char_from_room();
@@ -374,7 +369,7 @@ int RawMove(char_data *ch, int dir)
 
     if(wilderness(ch) &&
        (HasClass(ch, CLASS_DRUID) || HasClass(ch, CLASS_RANGER)))
-	send_to_char("Your natural environment causes you to feel stronger.\n\r", ch);
+	ch->send_to_char("Your natural environment causes you to feel stronger.\n\r");
 	
     if (IS_SET(to_here->room_flags, DEATH) && !IS_IMMORTAL(ch)) {
 
@@ -390,7 +385,7 @@ int RawMove(char_data *ch, int dir)
     if (ch->hunt_info && ch->desc)
     {
 	if(IS_PC(ch))
-	    send_to_char("You search for a trail.\n\r", ch);
+	    ch->send_to_char("You search for a trail.\n\r");
 	track(ch);
 	WAIT_STATE(ch, PULSE_VIOLENCE);
     }
@@ -479,7 +474,7 @@ void MoveGroup(char_data *ch, int dir)
 			room_direction_data* exit = EXIT(rp, i);
 			if(exit && exit->to_room == was_in)
 			{
-			    send_to_char("You trail your prey.\n\r", dude);
+			    dude->send_to_char("You trail your prey.\n\r");
 			    MoveGroup(dude, i);
 			    break;
 			}
@@ -613,7 +608,7 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total)
 	    mesg = CAN_SEE(tmp_ch, ch) ? 1 : 0;
 	    mesg |= (mount && CAN_SEE(tmp_ch, mount)) ? 2 : 0;
 	    
-	    send_to_char(buf[mesg], tmp_ch);
+	    tmp_ch->send_to_char(buf[mesg]);
 	}
     END;
   
@@ -647,7 +642,7 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total)
 	    mesg = CAN_SEE(tmp_ch, ch) ? 1 : 0;
 	    mesg |= (mount && CAN_SEE(tmp_ch, mount)) ? 2 : 0;
 	    
-	    send_to_char(buf[mesg], tmp_ch);
+	    tmp_ch->send_to_char(buf[mesg]);
 	}
     END;
 }
@@ -738,19 +733,19 @@ void do_run(COMMAND_ARGS)
     only_argument(argument, buf);
 
     if (!*buf) {
-	send_to_char("The proper format for this command is RUN <DIRECTION>.\n\r", ch);
+	ch->send_to_char("The proper format for this command is RUN <DIRECTION>.\n\r");
 	return;
     }
 
     keyno = search_block(buf, dirs, FALSE);
 
     if (keyno == -1) {
-	send_to_char("Sorry, but that isn't a valid direction to run in.\n\r", ch);
+	ch->send_to_char("Sorry, but that isn't a valid direction to run in.\n\r");
 	return;
     }
 
     if (GET_MOVE(ch) <= 20) {
-	send_to_char("You feel too tired to run at this moment.\n\r", ch);
+	ch->send_to_char("You feel too tired to run at this moment.\n\r");
 	return;
     }
   
@@ -766,20 +761,20 @@ void do_run(COMMAND_ARGS)
     rp = real_roomp(ch->in_room);
   
     if (!CAN_GO(rp, keyno)) {
-	send_to_char("Do you like to run into things doofus?  Please pick an open direction!", ch);
+	ch->send_to_char("Do you like to run into things doofus?  Please pick an open direction!");
 	return;
     }
     if (!clearpath(ch,ch->in_room,keyno)) {
-	send_to_char("To run in that direction seems futile.\n\r", ch);
+	ch->send_to_char("To run in that direction seems futile.\n\r");
 	return;
     }
     exitdata = rp->dir_option[keyno];
     if((exitdata->to_room)==(ch->in_room)) {
-	send_to_char("To run in that direction seems futile.\n\r", ch);
+	ch->send_to_char("To run in that direction seems futile.\n\r");
 	return;
     }
  
-    send_to_char("You take off, running as fast as you can!\n\r", ch);
+    ch->send_to_char("You take off, running as fast as you can!\n\r");
     act("$n suddenly takes off, running as fast as they can!",
 	TRUE,ch,0,0,TO_ROOM);
     while (CAN_GO(rp, keyno) && (GET_MOVE(ch) > 20) && RawMove(ch, keyno)) 
@@ -792,11 +787,11 @@ void do_run(COMMAND_ARGS)
     if (GET_MOVE(ch) > 25) {
 	act("$n slows down to a screeching halt, exhausted from their run.",
 	    TRUE,ch,0,0,TO_ROOM);
-	send_to_char("Sorry, but you can not run in this direction any further.\n\r", ch);
+	ch->send_to_char("Sorry, but you can not run in this direction any further.\n\r");
     } else {
 	act("$n slows down to a screeching halt, panting heavily from their run.",
 	    TRUE,ch,0,0,TO_ROOM);
-	send_to_char("You feel too tired to run any further.\n\r", ch);
+	ch->send_to_char("You feel too tired to run any further.\n\r");
     }
 
 }
@@ -865,7 +860,7 @@ void do_open(COMMAND_ARGS)
     
     if((error = find_container(ch, argument, &obj, &door)) != NULL)
     {
-	send_to_char(error, ch);
+	ch->send_to_char(error);
 	return;
     }
     
@@ -874,16 +869,16 @@ void do_open(COMMAND_ARGS)
 	/* this is an object */
     
 	if (obj->type_flag != ITEM_CONTAINER)
-	    send_to_char("That's not a container.\n\r", ch);
+	    ch->send_to_char("That's not a container.\n\r");
 	else if (!IS_SET(obj->value[1], CONT_CLOSED))
-	    send_to_char("But it's already open!\n\r", ch);
+	    ch->send_to_char("But it's already open!\n\r");
 	else if (!IS_SET(obj->value[1], CONT_CLOSEABLE))
-	    send_to_char("You can't do that.\n\r", ch);
+	    ch->send_to_char("You can't do that.\n\r");
 	else if (IS_SET(obj->value[1], CONT_LOCKED))
-	    send_to_char("It seems to be locked.\n\r", ch);
+	    ch->send_to_char("It seems to be locked.\n\r");
 	else   	{
 	    REMOVE_BIT(obj->value[1], CONT_CLOSED);
-	    send_to_char("Ok.\n\r", ch);
+	    ch->send_to_char("Ok.\n\r");
 	    act("$n opens $p.", FALSE, ch, obj, 0, TO_ROOM);
 	}
     }
@@ -892,15 +887,15 @@ void do_open(COMMAND_ARGS)
 	/* perhaps it is a door */
 	exitp = EXIT(real_roomp(ch->in_room), door);
 	if (!IS_SET(exitp->exit_info, EX_ISDOOR))
-	    send_to_char("That's impossible, I'm afraid.\n\r", ch);
+	    ch->send_to_char("That's impossible, I'm afraid.\n\r");
 	else if (!IS_SET(exitp->exit_info, EX_CLOSED))
-	    send_to_char("It's already open!\n\r", ch);
+	    ch->send_to_char("It's already open!\n\r");
 	else if (IS_SET(exitp->exit_info, EX_LOCKED))
-	    send_to_char("It seems to be locked.\n\r", ch);
+	    ch->send_to_char("It seems to be locked.\n\r");
 	else
 	{
 	    open_door(ch, door);
-	    send_to_char("Ok.\n\r", ch);
+	    ch->send_to_char("Ok.\n\r");
 	}
     }
     else
@@ -921,7 +916,7 @@ void do_close(COMMAND_ARGS)
     
     if((error = find_container(ch, argument, &obj, &door)) != NULL)
     {
-	send_to_char(error, ch);
+	ch->send_to_char(error);
 	return;
     }
     
@@ -929,15 +924,15 @@ void do_close(COMMAND_ARGS)
     {
 	/* this is an object */
 	if (obj->type_flag != ITEM_CONTAINER)
-	    send_to_char("That's not a container.\n\r", ch);
+	    ch->send_to_char("That's not a container.\n\r");
 	else if (IS_SET(obj->value[1], CONT_CLOSED))
-	    send_to_char("But it's already closed!\n\r", ch);
+	    ch->send_to_char("But it's already closed!\n\r");
 	else if (!IS_SET(obj->value[1], CONT_CLOSEABLE))
-	    send_to_char("That's impossible.\n\r", ch);
+	    ch->send_to_char("That's impossible.\n\r");
 	else
 	{
 	    SET_BIT(obj->value[1], CONT_CLOSED);
-	    send_to_char("Ok.\n\r", ch);
+	    ch->send_to_char("Ok.\n\r");
 	    act("$n closes $p.", FALSE, ch, obj, 0, TO_ROOM);
 	}
     }
@@ -947,9 +942,9 @@ void do_close(COMMAND_ARGS)
 	rp = real_roomp(ch->in_room);
 	exitp = EXIT(rp, door);
 	if (!IS_SET(exitp->exit_info, EX_ISDOOR))
-	    send_to_char("That's absurd.\n\r", ch);
+	    ch->send_to_char("That's absurd.\n\r");
 	else if (IS_SET(exitp->exit_info, EX_CLOSED))
-	    send_to_char("It's already closed!\n\r", ch);
+	    ch->send_to_char("It's already closed!\n\r");
 	else      
 	{
 	    SET_BIT(exitp->exit_info, EX_CLOSED);
@@ -958,7 +953,7 @@ void do_close(COMMAND_ARGS)
 		    TO_ROOM);
 	    else
 		act("$n closes the door.", FALSE, ch, 0, 0, TO_ROOM);
-	    send_to_char("Ok.\n\r", ch);
+	    ch->send_to_char("Ok.\n\r");
 	    /* now for closing the other side, too */
 	    if (exit_ok(exitp,&rp) &&
 		(back = rp->dir_option[rev_dir[door]]) &&
@@ -1007,24 +1002,24 @@ void do_lock(COMMAND_ARGS)
     const char* error;
     
     if((error = find_container(ch, argument, &obj, &door)) != NULL)
-	send_to_char(error, ch);
+	ch->send_to_char(error);
     else if(obj)
     {
 	/* this is an object */
 	if (obj->type_flag != ITEM_CONTAINER)
-	    send_to_char("That's not a container.\n\r", ch);
+	    ch->send_to_char("That's not a container.\n\r");
 	else if (!IS_SET(obj->value[1], CONT_CLOSED))
-	    send_to_char("Maybe you should close it first...\n\r", ch);
+	    ch->send_to_char("Maybe you should close it first...\n\r");
 	else if (obj->value[2] < 0)
-	    send_to_char("That thing can't be locked.\n\r", ch);
+	    ch->send_to_char("That thing can't be locked.\n\r");
 	else if (!has_key(ch, obj->value[2]))
-	    send_to_char("You don't seem to have the proper key.\n\r", ch);	
+	    ch->send_to_char("You don't seem to have the proper key.\n\r");	
 	else if (IS_SET(obj->value[1], CONT_LOCKED))
-	    send_to_char("It is locked already.\n\r", ch);
+	    ch->send_to_char("It is locked already.\n\r");
 	else
 	{
 	    SET_BIT(obj->value[1], CONT_LOCKED);
-	    send_to_char("*Click*\n\r", ch);
+	    ch->send_to_char("*Click*\n\r");
 	    act("$n locks $p - 'click', it says.", FALSE, ch, obj, 0, TO_ROOM);
 	}
     }
@@ -1034,15 +1029,15 @@ void do_lock(COMMAND_ARGS)
 	exitp = EXIT(real_roomp(ch->in_room), door);
     
 	if (!IS_SET(exitp->exit_info, EX_ISDOOR))
-	    send_to_char("That's absurd.\n\r", ch);
+	    ch->send_to_char("That's absurd.\n\r");
 	else if (!IS_SET(exitp->exit_info, EX_CLOSED))
-	    send_to_char("You have to close it first, I'm afraid.\n\r", ch);
+	    ch->send_to_char("You have to close it first, I'm afraid.\n\r");
 	else if (exitp->key < 0)
-	    send_to_char("There does not seem to be any keyholes.\n\r", ch);
+	    ch->send_to_char("There does not seem to be any keyholes.\n\r");
 	else if (!has_key(ch, exitp->key))
-	    send_to_char("You don't have the proper key.\n\r", ch);
+	    ch->send_to_char("You don't have the proper key.\n\r");
 	else if (IS_SET(exitp->exit_info, EX_LOCKED))
-	    send_to_char("It's already locked!\n\r", ch);
+	    ch->send_to_char("It's already locked!\n\r");
 	else
 	{
 	    SET_BIT(exitp->exit_info, EX_LOCKED);
@@ -1051,7 +1046,7 @@ void do_lock(COMMAND_ARGS)
 		    TO_ROOM);
 	    else
 		act("$n locks the door.", FALSE, ch, 0, 0, TO_ROOM);
-	    send_to_char("*Click*\n\r", ch);
+	    ch->send_to_char("*Click*\n\r");
 	    /* now for locking the other side, too */
 	    rp = real_roomp(exitp->to_room);
 	    if (rp &&
@@ -1077,22 +1072,22 @@ void do_unlock(COMMAND_ARGS)
     const char* error;
     
     if((error = find_container(ch, argument, &obj, &door)) != NULL)
-	send_to_char(error, ch);
+	ch->send_to_char(error);
     else if(obj)
     {
 	/* this is an object */
 	if (obj->type_flag != ITEM_CONTAINER)
-	    send_to_char("That's not a container.\n\r", ch);
+	    ch->send_to_char("That's not a container.\n\r");
 	else if (obj->value[2] < 0)
-	    send_to_char("Odd - you can't seem to find a keyhole.\n\r", ch);
+	    ch->send_to_char("Odd - you can't seem to find a keyhole.\n\r");
 	else if (!has_key(ch, obj->value[2]))
-	    send_to_char("You don't seem to have the proper key.\n\r", ch);	
+	    ch->send_to_char("You don't seem to have the proper key.\n\r");	
 	else if (!IS_SET(obj->value[1], CONT_LOCKED))
-	    send_to_char("Oh.. it wasn't locked, after all.\n\r", ch);
+	    ch->send_to_char("Oh.. it wasn't locked, after all.\n\r");
 	else
 	{
 	    REMOVE_BIT(obj->value[1], CONT_LOCKED);
-	    send_to_char("*Click*\n\r", ch);
+	    ch->send_to_char("*Click*\n\r");
 	    act("$n unlocks $p.", FALSE, ch, obj, 0, TO_ROOM);
 	}
     }
@@ -1102,15 +1097,15 @@ void do_unlock(COMMAND_ARGS)
 	exitp = EXIT(real_roomp(ch->in_room), door);
     
 	if (!IS_SET(exitp->exit_info, EX_ISDOOR))
-	    send_to_char("That's absurd.\n\r", ch);
+	    ch->send_to_char("That's absurd.\n\r");
 	else if (!IS_SET(exitp->exit_info, EX_CLOSED))
-	    send_to_char("Heck.. it ain't even closed!\n\r", ch);
+	    ch->send_to_char("Heck.. it ain't even closed!\n\r");
 	else if (exitp->key < 0)
-	    send_to_char("You can't seem to spot any keyholes.\n\r", ch);
+	    ch->send_to_char("You can't seem to spot any keyholes.\n\r");
 	else if (!has_key(ch, exitp->key))
-	    send_to_char("You do not have the proper key for that.\n\r", ch);
+	    ch->send_to_char("You do not have the proper key for that.\n\r");
 	else if (!IS_SET(exitp->exit_info, EX_LOCKED))
-	    send_to_char("It's already unlocked, it seems.\n\r", ch);
+	    ch->send_to_char("It's already unlocked, it seems.\n\r");
 	else {
 	    REMOVE_BIT(exitp->exit_info, EX_LOCKED);
 	    if (exitp->keyword)
@@ -1118,7 +1113,7 @@ void do_unlock(COMMAND_ARGS)
 		    TO_ROOM);
 	    else
 		act("$n unlocks the door.", FALSE, ch, 0, 0, TO_ROOM);
-	    send_to_char("*click*\n\r", ch);
+	    ch->send_to_char("*click*\n\r");
 	    /* now for unlocking the other side, too */
 	    rp = real_roomp(exitp->to_room);
 	    if (rp &&
@@ -1154,7 +1149,7 @@ void do_enter(COMMAND_ARGS)
       }
     print_ch(ch, "There is no %s here.\n\r", buf);
   } else if (IS_SET(rp->room_flags, INDOORS)) {
-    send_to_char("You are already indoors.\n\r", ch);
+    ch->send_to_char("You are already indoors.\n\r");
   } else {
     /* try to locate an entrance */
     for (door = 0; door <= 5; door++)
@@ -1165,7 +1160,7 @@ void do_enter(COMMAND_ARGS)
 	  do_move(ch, "", ++door);
 	  return;
 	}
-    send_to_char("You can't seem to find anything to enter.\n\r", ch);
+    ch->send_to_char("You can't seem to find anything to enter.\n\r");
   }
 }
 
@@ -1180,7 +1175,7 @@ void do_leave(COMMAND_ARGS)
   rp = real_roomp(ch->in_room);
   
   if (!IS_SET(rp->room_flags, INDOORS))
-    send_to_char("You are outside.. where do you want to go?\n\r", ch);
+    ch->send_to_char("You are outside.. where do you want to go?\n\r");
   else    {
       for (door = 0; door <= 5; door++)
 	if (exit_ok(exitp=EXIT(rp, door), &to) &&
@@ -1189,7 +1184,7 @@ void do_leave(COMMAND_ARGS)
 	  do_move(ch, "", ++door);
 	  return;
 	}
-      send_to_char("I see no obvious exits to the outside.\n\r", ch);
+      ch->send_to_char("I see no obvious exits to the outside.\n\r");
     }
 }
 
@@ -1235,7 +1230,7 @@ void do_sit(COMMAND_ARGS)
     SET_POS(ch, POSITION_SITTING);
   } break;
   case POSITION_SITTING	: {
-    send_to_char("You're sitting already.\n\r", ch);
+    ch->send_to_char("You're sitting already.\n\r");
   } break;
   case POSITION_RESTING	: {
     act("You sit up.", FALSE, ch,0,0,TO_CHAR);
@@ -1292,12 +1287,12 @@ void do_sleep(COMMAND_ARGS)
   case POSITION_STANDING : 
   case POSITION_SITTING  :
   case POSITION_RESTING  : {
-    send_to_char("You go to sleep.\n\r", ch);
+    ch->send_to_char("You go to sleep.\n\r");
     act("$n lies down and falls asleep.", TRUE, ch, 0, 0, TO_ROOM);
     SET_POS(ch, POSITION_SLEEPING);
   } break;
   case POSITION_SLEEPING : {
-    send_to_char("You are already sound asleep.\n\r", ch);
+    ch->send_to_char("You are already sound asleep.\n\r");
   } break;
     default : {
       act("You stop floating around, and lie down to sleep.",
@@ -1342,17 +1337,17 @@ void do_wake(COMMAND_ARGS)
 	  }
 	}
       } else {
-	send_to_char("You do not see that person here.\n\r", ch);
+	ch->send_to_char("You do not see that person here.\n\r");
       }
     }
   } else {
     if (IS_AFFECTED(ch,AFF_SLEEP)) {
-      send_to_char("You can't wake up!\n\r", ch);
+      ch->send_to_char("You can't wake up!\n\r");
     } else {
       if (GET_POS(ch) > POSITION_SLEEPING)
-	send_to_char("You are already awake...\n\r", ch);
+	ch->send_to_char("You are already awake...\n\r");
       else {
-	send_to_char("You wake, and sit up.\n\r", ch);
+	ch->send_to_char("You wake, and sit up.\n\r");
 	act("$n awakens.", TRUE, ch, 0, 0, TO_ROOM);
 	SET_POS(ch, POSITION_SITTING);
       }
@@ -1378,7 +1373,7 @@ void do_follow(COMMAND_ARGS)
     }
     else if (!(leader = get_char_room_vis(ch, name))) 
     {
-	send_to_char("I see no person by that name here!\n\r", ch);
+	ch->send_to_char("I see no person by that name here!\n\r");
     }
     else if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master)) 
     {
@@ -1390,19 +1385,17 @@ void do_follow(COMMAND_ARGS)
     else if (leader == ch) 
     {
 	if (!ch->master) 
-	    send_to_char("You are already following yourself.\n\r", ch);
+	    ch->send_to_char("You are already following yourself.\n\r");
 	else
 	    stop_follower(ch, false);
     }
     else if(!CountFollowers(leader, NULL)) 
     {
-	send_to_char("That person already has way too many followers.\n\r",
-		     ch);
+	ch->send_to_char("That person already has way too many followers.\n\r");
     }
     else if (circle_follow(ch, leader)) 
     {
-	send_to_char("Sorry, but following in 'loops' is not allowed.\n\r",
-		     ch);
+	ch->send_to_char("Sorry, but following in 'loops' is not allowed.\n\r");
     }
     else if(CanFollow(ch, leader))
     {
@@ -1433,7 +1426,7 @@ int CanFollow(char_data* ch, char_data* leader)
     
     if (!IS_PC(leader))
     {
-	send_to_char("You may only follow other players!!\n\r", ch);
+	ch->send_to_char("You may only follow other players!!\n\r");
 	return 0;
     }
     cl = get_average_level(ch);
@@ -1442,12 +1435,12 @@ int CanFollow(char_data* ch, char_data* leader)
 	return 1;
     if(cl > (ll + MAX_GROUP_RANGE))
     {
-	send_to_char("You don't wanna follow that wimp.\n\r", ch);
+	ch->send_to_char("You don't wanna follow that wimp.\n\r");
 	return 0;
     }
     if(cl < (ll - MAX_GROUP_RANGE))
     {
-	send_to_char("They probably go to areas that would get you killed.\n\r", ch);
+	ch->send_to_char("They probably go to areas that would get you killed.\n\r");
 	return 0;
     }
     return 1;

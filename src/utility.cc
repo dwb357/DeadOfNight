@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2001/12/27 11:02:07 $						  *
-*  $Revision: 1.164.2.3.2.1 $							  *
+*  $Date: 2001/12/27 12:11:35 $						  *
+*  $Revision: 1.164.2.3.2.2 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -320,7 +320,7 @@ int CountFollowers(char_data *ch, char_data* victim)
 
     if(count > 49)
     {
-	send_to_char("You cannot possibly control more followers.\n\r", ch);
+	ch->send_to_char("You cannot possibly control more followers.\n\r");
 	return FALSE;
     }
 
@@ -345,7 +345,7 @@ int LearnFromMistake(char_data *ch, int sknum, int silent)
 	return false;
 
     if (!silent)
-	send_to_char("You suddenly feel more insightful.\n\r",ch);
+	ch->send_to_char("You suddenly feel more insightful.\n\r");
 
     if(GET_RACE(ch) == RACE_HUMAN)
 	ch->skills[sknum].learned += 2;
@@ -356,8 +356,7 @@ int LearnFromMistake(char_data *ch, int sknum, int silent)
     {
 	ch->skills[sknum].learned = max;
 	if(!silent)
-	    send_to_char("You feel that you are learned in this area!\n\r",
-			 ch);
+	    ch->send_to_char("You feel that you are learned in this area!\n\r");
     }
 
     return true;
@@ -722,7 +721,7 @@ int print_ch(char_data* ch, const char* fmt, ...)
     len = vsnprintf(print_buffer, sizeof(print_buffer), fmt, args);
     va_end(args);
     
-    send_to_char(print_buffer, ch);
+    ch->send_to_char(print_buffer);
 
     return len;
 }
@@ -897,7 +896,7 @@ void RoomSave(char_data *ch, int start, int end, const char *fname)
    
     if ((fp = fopen(buf,"w")) == NULL)
     {
-	send_to_char("Can't write to disk now..try later \n\r",ch);
+	ch->send_to_char("Can't write to disk now..try later \n\r");
 	return;
     }
 
@@ -906,13 +905,13 @@ void RoomSave(char_data *ch, int start, int end, const char *fname)
 
     if (rstart <= -1 || rend <= -1)
     {
-	send_to_char("I don't know those room #s.  make sure they are all\n\r",ch);
-	send_to_char("contiguous.\n\r",ch);
+	ch->send_to_char("I don't know those room #s.  make sure they are all\n\r");
+	ch->send_to_char("contiguous.\n\r");
 	fclose(fp);
 	return;
     }
 
-    send_to_char("Saving\n\r",ch);
+    ch->send_to_char("Saving\n\r");
    
     for (i=rstart;i<=rend;i++)
     {
@@ -1032,7 +1031,7 @@ void RoomSave(char_data *ch, int start, int end, const char *fname)
     }
 
     fclose(fp);
-    send_to_char("\n\rDone\n\r",ch);
+    ch->send_to_char("\n\rDone\n\r");
 }
 
 
@@ -1048,11 +1047,11 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname)
     
     if ((fp = fopen(buf,"r")) == NULL)
     {
-      send_to_char("You don't appear to have an area...\n\r",ch);
+      ch->send_to_char("You don't appear to have an area...\n\r");
       return;
     }
   
-    send_to_char("Searching and loading rooms\n\r",ch);
+    ch->send_to_char("Searching and loading rooms\n\r");
   
     while ((!found) && ((x = feof(fp)) != TRUE)) {
     
@@ -1076,7 +1075,7 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname)
 		if ((rp=real_roomp(vnum)) == 0) { /* empty room */
 		    rp = new room_data;
 		    room_enter(vnum, rp);
-		    send_to_char("+",ch);
+		    ch->send_to_char("+");
 		} else {
 		    if (!rp->people.empty()) {
 			act("$n reaches down and scrambles reality.",
@@ -1084,7 +1083,7 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname)
 			    ACT_TO_CHAR | TO_ROOM);
 		    }
 		    cleanout_room(rp);
-		    send_to_char("-",ch);
+		    ch->send_to_char("-");
 		}
       
 		rp->number = vnum;
@@ -1093,7 +1092,7 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname)
 	    }
 	    else
 	    {
-		send_to_char(".",ch);
+		ch->send_to_char(".");
 		/*  read w/out loading */
 		dummy = new room_data;
 		dummy->number = vnum;
@@ -1113,9 +1112,9 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname)
     fclose(fp);
   
     if (!found) {
-	send_to_char("\n\rThe room number(s) that you specified could not all be found.\n\r",ch);
+	ch->send_to_char("\n\rThe room number(s) that you specified could not all be found.\n\r");
     } else {
-	send_to_char("\n\rDone.\n\r",ch);
+	ch->send_to_char("\n\rDone.\n\r");
     }
   
 }    
@@ -1528,7 +1527,7 @@ int StandUp (char_data *ch)
 	    act("$n slowly stands up.", 1, ch,0,0,TO_ROOM);
 	else 
 	    act("$n gets to $s feet very slowly.", 1, ch,0,0,TO_ROOM);
-	send_to_char("You climb to your feet.\n\r", ch);
+	ch->send_to_char("You climb to your feet.\n\r");
 	SET_POS(ch, POSITION_STANDING);
 	return 1;
     }
@@ -1536,7 +1535,7 @@ int StandUp (char_data *ch)
 	    !IS_AFFECTED(ch, AFF_PARALYSIS))
     {
 	act("$n clears his head.", 1, ch, 0, 0, TO_ROOM);
-	send_to_char("You clear your head.\n\r", ch);
+	ch->send_to_char("You clear your head.\n\r");
 	return 1;
     }
 
@@ -1708,7 +1707,7 @@ int CheckForBlockedMove(char_data *ch, int cmd,
   if ((ch->in_room == room) && (cmd == dir+1)) {
     if (!HasClass(ch,clss))  {
       act(buf2, FALSE, ch, 0, 0, TO_ROOM);
-      send_to_char(buf, ch);
+      ch->send_to_char(buf);
       return TRUE;
     }  
   }
@@ -1724,7 +1723,7 @@ int apply_soundproof(char_data *ch)
   room_data *rp;
 
   if (IS_AFFECTED(ch, AFF_SILENCE)) {
-    send_to_char("You are silenced, you can't make a sound!\n\r", ch);
+    ch->send_to_char("You are silenced, you can't make a sound!\n\r");
     return(TRUE);
   }
 
@@ -1733,7 +1732,7 @@ int apply_soundproof(char_data *ch)
   if (!rp) return(FALSE);  
 
   if (IS_SET(rp->room_flags, SILENCE)) {
-     send_to_char("You are in a silence zone, you can't make a sound!\n\r",ch);
+     ch->send_to_char("You are in a silence zone, you can't make a sound!\n\r");
      return(TRUE);   /* for shouts, emotes, etc */
   }
   return(FALSE);
@@ -2036,7 +2035,7 @@ void gain_exp(char_data *ch, int gain, bool quiet)
     if(!rp || IS_SET(rp->room_flags, NO_DEATH))
     {
 	if(!quiet)
-	    send_to_char("No pain, no gain!\n\r", ch);
+	    ch->send_to_char("No pain, no gain!\n\r");
 	return;
     }
 
@@ -2074,8 +2073,7 @@ void gain_exp(char_data *ch, int gain, bool quiet)
 		if(maxed)
 		{
 		    if(!quiet)
-			send_to_char(
-"You must go gain before you can gain any more experience.\n\r", ch);
+			ch->send_to_char("You must go gain before you can gain any more experience.\n\r");
 		}
 		else
 		{
@@ -2087,8 +2085,7 @@ void gain_exp(char_data *ch, int gain, bool quiet)
 			   (exp < EXP_TO_LEVEL(ch, level)) &&
 			   (next >= EXP_TO_LEVEL(ch, level)))
 			{
-			    send_to_char(
-"You have received enough exp to level.\n\r", ch);
+			    ch->send_to_char("You have received enough exp to level.\n\r");
 			    break;
 			}
 		    }
@@ -2723,7 +2720,7 @@ void appear(char_data *ch)
     if(IS_AFFECTED(ch, AFF_INVISIBLE))
     {
 	bit_affect_from_char(ch, AFF_INVISIBLE);
-	send_to_char("You fade into sight.\n\r", ch);
+	ch->send_to_char("You fade into sight.\n\r");
 	act("$n fades into sight.", TRUE, ch, NULL, 0, TO_ROOM);
     }
 }
@@ -2733,7 +2730,7 @@ void unmeditate(char_data* ch)
     if(IS_AFFECTED(ch, AFF_MEDITATE))
     {
 	bit_affect_from_char(ch, AFF_MEDITATE);
-	send_to_char("You enter a more conscious state.\n\r", ch);
+	ch->send_to_char("You enter a more conscious state.\n\r");
     }
 }
 
@@ -2742,7 +2739,7 @@ void unsneak(char_data* ch)
     if(IS_AFFECTED(ch, AFF_SNEAK))
     {
 	bit_affect_from_char(ch, AFF_SNEAK);
-	send_to_char("You stop sneaking around.\n\r", ch);
+	ch->send_to_char("You stop sneaking around.\n\r");
     }
 }
 
@@ -2986,7 +2983,7 @@ void do_blacklist(COMMAND_ARGS)
     }
     else if(GET_TRUST(ch) < 5)
     {
-	send_to_char("Not yet shorty.\n\r", ch);
+	ch->send_to_char("Not yet shorty.\n\r");
     }
     else
     {
@@ -3010,20 +3007,20 @@ void ConditionMessages(char_data* ch)
 	return;
 
     if (GET_COND(ch,DRUNK)>10)
-	send_to_char("You are intoxicated.\n\r", ch);
+	ch->send_to_char("You are intoxicated.\n\r");
 
     if(IsVampire(ch))
     {
 	if(IsThirsty(ch))
-	    send_to_char("You thirst for blood...\n\r", ch);
+	    ch->send_to_char("You thirst for blood...\n\r");
     }
     else
     {
 	if(IsThirsty(ch))
-	    send_to_char("You are thirsty...\n\r", ch);
+	    ch->send_to_char("You are thirsty...\n\r");
 
 	if(IsHungry(ch))
-	    send_to_char("You are hungry...\n\r", ch);
+	    ch->send_to_char("You are hungry...\n\r");
     }
 }
 
@@ -3131,7 +3128,7 @@ void char_data::advance_level(int clss)
 			  GET_REAL_NAME(this), get_raw_con(this), add_hp);
 
 		/* let them know why */
-		send_to_char("Your health is rapidly failing you.\n\r", this);
+		send_to_char("Your health is rapidly failing you.\n\r");
 
 		/* repair their con a little bit so it's not a
 		   permanent thing */
@@ -3407,9 +3404,7 @@ bool	can_carry_gold(char_data* ch, char_data* giver, int gold, bool verbose)
     {
 	if(verbose)
 	{
-	    send_to_char(
-"You can not possibly carry any more coins!  Visit a bank.\n\r", 
-ch);
+	    ch->send_to_char("You can not possibly carry any more coins!  Visit a bank.\n\r");
 
 	    if((ch != giver) && (0 != giver))
 		print_ch(giver,

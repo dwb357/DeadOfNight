@@ -52,7 +52,7 @@ void do_thrust (COMMAND_ARGS)
 
     if(ch->in_room != target->in_room)
     {
-	send_to_char("They aren't here any more.\n\r", ch);
+	ch->send_to_char("They aren't here any more.\n\r");
 	return;
     }
   
@@ -60,7 +60,7 @@ void do_thrust (COMMAND_ARGS)
 
     if(NewSkillSave(ch, target, SKILL_THRUST, 0, 0))
     {
-	send_to_char ("You've botched the thrust, watch out!\n\r",ch);
+	ch->send_to_char("You've botched the thrust, watch out!\n\r");
 	act ("$n takes a wild lunge at $N but falls on $s face!",TRUE,ch,0,target,TO_NOTVICT);
 	act ("$n lunges at you but falls on $s face!",TRUE,ch,0,target,TO_VICT);
 	ch->StartFight(target, false, false);
@@ -101,30 +101,30 @@ void do_ration(COMMAND_ARGS)
   corpse=get_obj_in_list_vis(ch,arg1,(real_roomp(ch->in_room)->contents));
   if(!corpse)
   {
-    send_to_char("That's not here.\n\r",ch);
+    ch->send_to_char("That's not here.\n\r");
     return;
   }
   if (!IS_CORPSE(corpse))
   {
-    send_to_char("You can't carve that!\n\r",ch);
+    ch->send_to_char("You can't carve that!\n\r");
     return;
   }
   if(corpse->weight<70)
   {
-    send_to_char("There is no good meat left on it.\n\r",ch);
+    ch->send_to_char("There is no good meat left on it.\n\r");
     return;
   }
   
   if (ch->skills[SKILL_RATION].learned < dice(1,101)) {
-    send_to_char ("You can't seem to locate the choicest parts of the corpse.\n\r",ch);
+    ch->send_to_char("You can't seem to locate the choicest parts of the corpse.\n\r");
     charge_mana(ch, SKILL_RATION, FALSE);
     LearnFromMistake(ch, SKILL_RATION, 0);
   } else {
     charge_mana(ch, SKILL_RATION, TRUE);
     act("$n carves up the $p and creates a healthy ration.",FALSE,ch,corpse,0,TO_ROOM);
-    send_to_char("You carve up a fat ration.\n\r",ch);
+    ch->send_to_char("You carve up a fat ration.\n\r");
     if(!(food=make_object(OBJ_RATION,1))) {
-	send_to_char("Sorry, I can't create a ration\n\r", ch);
+	ch->send_to_char("Sorry, I can't create a ration\n\r");
 	return;
     }
     
@@ -156,13 +156,13 @@ void do_fire(COMMAND_ARGS)
 
   only_argument(argument, arg);
   if (!*arg) {
-    send_to_char("Fire at whom?\n\r", ch);
+    ch->send_to_char("Fire at whom?\n\r");
     return;
   }
 
   weapon=FindObject(ch->equipment[WEAR_ONHAND]);
   if (!weapon || weapon->type_flag!=ITEM_FIREWEAPON) {
-    send_to_char("You must be using a projectile weapon to fire.\n\r",ch);
+    ch->send_to_char("You must be using a projectile weapon to fire.\n\r");
     return;
   }
 
@@ -172,23 +172,23 @@ void do_fire(COMMAND_ARGS)
   }
 
   if(!(targ=get_char_linear(ch, arg, &rng, &dr))) {
-    send_to_char("There's nobody around by that name.\n\r", ch);
+    ch->send_to_char("There's nobody around by that name.\n\r");
     return;
   }
 
   if(targ == ch)
   {
-      send_to_char("Self-abuse is widely frowned upon.\n\r", ch);
+      ch->send_to_char("Self-abuse is widely frowned upon.\n\r");
       return;
   }
 
   if(rng==0) {
-    send_to_char("You can only fire at distant targets.\n\r", ch);
+    ch->send_to_char("You can only fire at distant targets.\n\r");
     return;
   }
 
   if(targ->check_peaceful("")) {
-    send_to_char("You can't fire into a peaceful room.\n\r", ch);
+    ch->send_to_char("You can't fire into a peaceful room.\n\r");
     return;
   }
 
@@ -257,7 +257,7 @@ public:
 	char_data*	stunee = holder();
 
 	if(stunee)
-	    send_to_char("You shake off your inaction.\n\r", stunee);
+	    stunee->send_to_char("You shake off your inaction.\n\r");
     }
 
     void do_expire(void)
@@ -334,7 +334,7 @@ void do_camouflage(COMMAND_ARGS)
   hmod = 0;
   gmod = 0;
   if (!argument || affected_by_spell(ch, SKILL_CAMOUFLAGE)) {
-    send_to_char("You remove your camouflage and step into view.\n\r", ch);
+    ch->send_to_char("You remove your camouflage and step into view.\n\r");
     act("Suddenly, a plant falls to the ground and $n appears!",
 	TRUE,ch,0,0,TO_ROOM);
     affect_from_char(ch, SKILL_CAMOUFLAGE);
@@ -342,7 +342,7 @@ void do_camouflage(COMMAND_ARGS)
   }
 
   if (!wilderness(ch)) {
-      send_to_char ("With what foliage in what wilderness do you intend to blend into?\n\r",ch);
+      ch->send_to_char("With what foliage in what wilderness do you intend to blend into?\n\r");
       return;
   }
   
@@ -351,13 +351,13 @@ void do_camouflage(COMMAND_ARGS)
 
   CountChBits(ch, ITEM_HUM, CAMO_NOISE_LIMIT, &hmod);
   if(hmod >= CAMO_NOISE_LIMIT) {
-    send_to_char("You are making so much noise that you dont think you can camouflage yourself.\n\r", ch);
+    ch->send_to_char("You are making so much noise that you dont think you can camouflage yourself.\n\r");
     return;
   }
   
   CountChBits(ch, ITEM_GLOW, CAMO_GLOW_LIMIT, &gmod);
   if(gmod >= CAMO_GLOW_LIMIT) {
-    send_to_char("You are giving off so much light that you dont think you can camouflage yourself.\n\r", ch);
+    ch->send_to_char("You are giving off so much light that you dont think you can camouflage yourself.\n\r");
     return;
   }
   
@@ -365,7 +365,7 @@ void do_camouflage(COMMAND_ARGS)
   gmod *=CAMO_GLOW_PENALTY;
 
   act("$n suddenly disappears into the wilderness in an attempt to camouflage $mself.",TRUE,ch,0,0,TO_ROOM);
-  send_to_char("You step off the beaten path and attempt to camouflage yourself...\n\r",ch);
+  ch->send_to_char("You step off the beaten path and attempt to camouflage yourself...\n\r");
   charge_mana(ch, SKILL_CAMOUFLAGE, TRUE);
   
   if (number(1,101) > (ch->skills[SKILL_CAMOUFLAGE].learned - gmod - hmod)) {
@@ -396,7 +396,7 @@ void do_stun(COMMAND_ARGS)
 #define MOVE_STUN	10
     if (GET_MOVE(ch) < MOVE_STUN)
     {
-	send_to_char ("You're too exhausted to attempt stunning anyone.\n\r",ch);
+	ch->send_to_char("You're too exhausted to attempt stunning anyone.\n\r");
 	return;
     }
 
@@ -520,7 +520,7 @@ void do_animal_friendship(COMMAND_ARGS)
     return;
 
   if (circle_follow(target, ch)) {
-    send_to_char("Sorry, following in circles can not be allowed.\n\r", ch);
+    ch->send_to_char("Sorry, following in circles can not be allowed.\n\r");
     return;
   }
 
@@ -529,23 +529,23 @@ void do_animal_friendship(COMMAND_ARGS)
 
   if (!IsAnimal(target))
   {
-    send_to_char ("Sorry, that's not an animal.\n\r",ch);
+    ch->send_to_char("Sorry, that's not an animal.\n\r");
     return;
   }
 
   if (GET_POS(target)<=POSITION_SLEEPING) {
-    send_to_char("They are not paying any attention to you.\n\r", ch);
+    ch->send_to_char("They are not paying any attention to you.\n\r");
     return;
   }
 
   if (GET_MAX_LEVEL(ch)<GET_MAX_LEVEL(target)) {
-    send_to_char ("This beast is too powerful for you to befriend!\n\r",ch);
+    ch->send_to_char("This beast is too powerful for you to befriend!\n\r");
     return;
   }
 
   if(!CanHurt(ch, target))
   {
-      send_to_char("Leave the gods alone\n\r", ch);
+      ch->send_to_char("Leave the gods alone\n\r");
       return;
   }
 
@@ -553,7 +553,7 @@ void do_animal_friendship(COMMAND_ARGS)
       return;
   
   if (IS_AFFECTED(target,AFF_CHARM)) {
-    send_to_char ("That creature is already someone's friend!\n\r",ch);
+    ch->send_to_char("That creature is already someone's friend!\n\r");
     return;
   }
  
@@ -596,7 +596,7 @@ void do_track(COMMAND_ARGS)
     
     if(NOTRACK)
     {
-	send_to_char("Sorry, tracking is disabled. Try again after reboot.\n\r",ch);
+	ch->send_to_char("Sorry, tracking is disabled. Try again after reboot.\n\r");
 	return;
     }
 
@@ -604,13 +604,13 @@ void do_track(COMMAND_ARGS)
 
     if(!get_char_vis(ch, name))
     {
-	send_to_char("You are unable to find traces of one.\n\r", ch);
+	ch->send_to_char("You are unable to find traces of one.\n\r");
 	return;
     }
 
     if(!IS_LIGHT(ch->in_room) && !IS_AFFECTED(ch, AFF_TRUE_SIGHT) && !IS_AFFECTED(ch, AFF_GREAT_SIGHT))
     {
-	send_to_char("It's much too dark in here to track...\n\r", ch);
+	ch->send_to_char("It's much too dark in here to track...\n\r");
 	return;
     }
     
@@ -666,8 +666,7 @@ void do_track(COMMAND_ARGS)
       default:
         break;
       }
-      send_to_char("The horrible weather blurs the marks on the ground.\n\r",
-		   ch);
+      ch->send_to_char("The horrible weather blurs the marks on the ground.\n\r");
     } 
 
     flags = HUNT_THRU_DOORS;
@@ -685,7 +684,7 @@ void do_track(COMMAND_ARGS)
 
     if(!ch->hunt_info)
     {
-	send_to_char("You are unable to find traces of one.\n\r", ch);
+	ch->send_to_char("You are unable to find traces of one.\n\r");
     }
     // Changed to True - already checked unless by spell/imm then we dont
     // need to tell the player they cant do it - Smith
@@ -693,7 +692,7 @@ void do_track(COMMAND_ARGS)
 	    ch->skills &&
 	    number(1, 100) > ch->skills[SKILL_HUNT].learned)
     {
-	send_to_char("You are unable to find traces of one.\n\r", ch);
+	ch->send_to_char("You are unable to find traces of one.\n\r");
 	LearnFromMistake(ch, SKILL_HUNT, false);
 	ClearHunt(ch);
     }
@@ -730,9 +729,9 @@ int track(struct char_data *ch)
 	: ch->in_room == ch->hunt_info->dest)
     {
 	if(vict->mob_act & ACT_LURKER)
-	    send_to_char("##You have lost the trail!\n\r", ch);
+	    ch->send_to_char("##You have lost the trail!\n\r");
 	else
-	    send_to_char("##You have found your target!\n\r",ch);
+	    ch->send_to_char("##You have found your target!\n\r");
 
     killtrack:
 	if(ch->hunt_info)
@@ -742,7 +741,7 @@ int track(struct char_data *ch)
 
     if((code = path_dir(ch->in_room, ch->hunt_info)) == -1)
     {
-	send_to_char("##You have lost the trail.\n\r",ch);
+	ch->send_to_char("##You have lost the trail.\n\r");
 	goto killtrack;
     }
 
@@ -855,14 +854,14 @@ void craft_arrow(char_data *ch, const craft_types_t* details)
 
     if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) 
     {
-	send_to_char("You think you'd have better luck in a forest.\n\r", ch);
+	ch->send_to_char("You think you'd have better luck in a forest.\n\r");
 	return;
     }
 
     /* Let's force the people to have "components" for the arrow */
     if (!(obj = FindObject(ch->equipment[WEAR_OFFHAND])) || ObjVnum(obj) != OBJ_FEATHERS)
     {
-	send_to_char("You need to hold some feathers to make arrows.\n\r",ch);
+	ch->send_to_char("You need to hold some feathers to make arrows.\n\r");
 	return;
     }
   
@@ -977,7 +976,7 @@ void craft_bow(char_data *ch, const craft_types_t* details)
 
     if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) 
     {
-	send_to_char("What are you going to do, make a stone bow?\n\r", ch);
+	ch->send_to_char("What are you going to do, make a stone bow?\n\r");
 	return;
     }
 

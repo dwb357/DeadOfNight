@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/11/04 05:25:03 $
-*  $Revision: 1.27 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.28 $
 ************************************************************************* */
 
 #include "config.h"
@@ -391,14 +391,14 @@ void do_siteban(COMMAND_ARGS)
 	{
 	    char*		str = s.str() + s.pcount();
 	    *str = 0;
-	    send_to_char(s.str(), ch);
+	    ch->send_to_char(s.str());
 	}
 	else
-	    send_to_char("No Bans\n\r", ch);
+	    ch->send_to_char("No Bans\n\r");
     }
     else if(GET_TRUST(ch) < 5)
     {
-	send_to_char("Not yet shorty.\n\r", ch);
+	ch->send_to_char("Not yet shorty.\n\r");
     }
     else if(is_abbrev(com, "new"))
     {
@@ -444,13 +444,12 @@ void do_siteban(COMMAND_ARGS)
 	    allow = false;
 	else
 	{
-	    send_to_char(
+	    ch->send_to_char(
 		"Usage: siteban list\n\r"
 		"       siteban remove <site>\n\r"
 		"       siteban new <site>\n\r"
 		"       siteban deny <site> [<trust>|<cname>]\n\r"
-		"       siteban allow <site> [<trust>|<cname>]\n\r",
-		ch);
+		"       siteban allow <site> [<trust>|<cname>]\n\r");
 	    return;
 	}
 

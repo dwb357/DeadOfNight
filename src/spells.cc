@@ -6,8 +6,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.51 $
+*  $Date: 2001/12/27 11:02:07 $
+*  $Revision: 1.51.4.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -62,7 +62,7 @@ class SPELL_CLASS(knock) : public SpellInfo
 	case SPELL_TYPE_WAND: {
 
 	    if((error = find_container(ch, arg, &obj, &door)) != NULL)
-		send_to_char(error, ch);
+		ch->send_to_char(error);
 	    else if(obj)
 	    {
 		if (obj->type_flag != ITEM_CONTAINER) {
@@ -78,7 +78,7 @@ class SPELL_CLASS(knock) : public SpellInfo
 		    print_ch(ch,"%s resists your magic.\n\r",OBJ_NAME(obj));
 		} else {
 		    REMOVE_BIT(obj->value[1], CONT_LOCKED);
-		    send_to_char("<Click>\n\r", ch);
+		    ch->send_to_char("<Click>\n\r");
 		    act("$n magically opens $p", FALSE, ch, obj, 0, TO_ROOM);
 		}
 		return;
@@ -88,15 +88,15 @@ class SPELL_CLASS(knock) : public SpellInfo
 		struct room_direction_data* exit =
 		    EXIT(real_roomp(ch->in_room), door);
 		if (!IS_SET(exit->exit_info, EX_ISDOOR))
-		    send_to_char("That's absurd.\n\r", ch);
+		    ch->send_to_char("That's absurd.\n\r");
 		else if (!IS_SET(exit->exit_info, EX_CLOSED))
-		    send_to_char("You realize that the door is already open.\n\r", ch);
+		    ch->send_to_char("You realize that the door is already open.\n\r");
 		else if (exit->key < 0)
-		    send_to_char("You can't seem to spot any lock to pick.\n\r", ch);
+		    ch->send_to_char("You can't seem to spot any lock to pick.\n\r");
 		else if (!IS_SET(exit->exit_info, EX_LOCKED))
-		    send_to_char("Oh.. it wasn't locked at all.\n\r", ch);
+		    ch->send_to_char("Oh.. it wasn't locked at all.\n\r");
 		else if (IS_SET(exit->exit_info, EX_PICKPROOF))
-		    send_to_char("You seem to be unable to knock this...\n\r", ch);
+		    ch->send_to_char("You seem to be unable to knock this...\n\r");
 		else {
 		    REMOVE_BIT(exit->exit_info, EX_LOCKED);
 		    if (exit->keyword)
@@ -104,7 +104,7 @@ class SPELL_CLASS(knock) : public SpellInfo
 			    exit->keyword, TO_ROOM);
 		    else
 			act("$n magically opens the lock.", TRUE, ch, 0, 0, TO_ROOM);
-		    send_to_char("The lock quickly yields to your skills.\n\r", ch);
+		    ch->send_to_char("The lock quickly yields to your skills.\n\r");
 		    if ((other_room = exit->to_room) != NOWHERE)
 			if ((back = real_roomp(other_room)->dir_option[rev_dir[door]]) != 0)
 			    if (back->to_room == ch->in_room)
@@ -151,13 +151,13 @@ class SPELL_CLASS(creation) : public SpellInfo
 	else if (!str_cmp(buffer, "food"))
 	    obj=MUSHROOM;
 	else {
-	    send_to_char("That is beyond your powers to create.\n\r", ch);
+	    ch->send_to_char("That is beyond your powers to create.\n\r");
 	    return;
 	}
 
 	if (!(o=make_object(obj, VIRTUAL))) {
 	    log ("screwup in minor create spell.");
-	    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
+	    ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
 	    return;
 	}
 
@@ -229,7 +229,7 @@ public:
 
 	if (IS_NPC(ch)) 
 	{
-	    send_to_char("You don't really want to do that.\n\r",ch);
+	    ch->send_to_char("You don't really want to do that.\n\r");
 	    return;
 	}
   
@@ -241,14 +241,14 @@ public:
 
 	if(!(vnum = FindPoly(buffer, GET_MAX_LEVEL(ch), mChoices)))
 	{
-	    send_to_char("Could not find anything like that.\n\r", ch);
+	    ch->send_to_char("Could not find anything like that.\n\r");
 	    return;
 	}
 
 	if (!(mob=make_mobile(vnum, VIRTUAL))) 
 	{
 	    log ("screwup in polymorph spell.");
-	    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
+	    ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
 	    return;
 	}
 
@@ -366,14 +366,13 @@ class SPELL_CLASS(tree) : public SPELL_CLASS(poly_self)
 
 	if (IS_NPC(ch)) 
 	{
-	    send_to_char("You don't really want to do that.\n\r",ch);
+	    ch->send_to_char("You don't really want to do that.\n\r");
 	    return;
 	}
 
 	if (!wilderness(ch)) 
 	{
-	    send_to_char(
-		"You must be in the wilderness to become one of nature's creations.\n\r",ch);
+	    ch->send_to_char("You must be in the wilderness to become one of nature's creations.\n\r");
 	    return;
 	}
 
@@ -385,9 +384,8 @@ class SPELL_CLASS(tree) : public SPELL_CLASS(poly_self)
 
 	if (!(mob=make_mobile(MOB_TREE_POLY, VIRTUAL))) 
 	{
-	    log ("screwup in tree spell.");
-	    send_to_char(
-"This spell is experiencing technical difficulty.\n\r", ch);
+	    log("screwup in tree spell.");
+	    ch->send_to_char("This spell is experiencing technical difficulty.\n\r");
 	    return;
 	}
 
@@ -441,14 +439,13 @@ class SPELL_CLASS(summoning) : public SpellInfo
 
 	if(skill == SPELL_ANSUM && !wilderness(ch))
 	{
-	    send_to_char (
-"You must be in the wilderness to summon your animals friends.\n\r",ch);
+	    ch->send_to_char("You must be in the wilderness to summon your animals friends.\n\r");
 	    return;
 	}
 
 	if(!(vnum = FindPoly(buffer, GET_MAX_LEVEL(ch), mChoices)))
 	{
-	    send_to_char("Could not find anything like that.\n\r", ch);
+	    ch->send_to_char("Could not find anything like that.\n\r");
 	    return;
 	}
 
@@ -469,7 +466,7 @@ class SPELL_CLASS(summoning) : public SpellInfo
    
 	if (IS_SET(victim->mob_act, ACT_HUGE) && 
 	    IS_SET(real_roomp(ch->in_room)->room_flags, INDOORS)) {
-	    send_to_char("It's way too big to fit in this room!\n\r", ch);
+	    ch->send_to_char("It's way too big to fit in this room!\n\r");
 	    extract_char(victim);
 	    return NULL;
 	}
@@ -573,13 +570,13 @@ class SPELL_CLASS(conjure_elemental) : public SPELL_CLASS(summoning)
 	}
 	else 
 	{
-	    send_to_char("There are no elementals of that type available.\n\r", ch);
+	    ch->send_to_char("There are no elementals of that type available.\n\r");
 	    return;
 	}
 
 	if (!ch->equipment[WEAR_OFFHAND]) 
 	{
-	    send_to_char("You must be holding the correct elemental stone.\n\r",ch);
+	    ch->send_to_char("You must be holding the correct elemental stone.\n\r");
 	    return;
 	}
 
@@ -588,7 +585,7 @@ class SPELL_CLASS(conjure_elemental) : public SPELL_CLASS(summoning)
 	{
 	    obj_to_char(sac, ch);
 	    if (ObjVnum(sac) != obj) {
-		send_to_char("You must have the correct elemental stone to do this.\n\r",ch);
+		ch->send_to_char("You must have the correct elemental stone to do this.\n\r");
 		return;
 	    }
 
@@ -607,7 +604,7 @@ class SPELL_CLASS(conjure_elemental) : public SPELL_CLASS(summoning)
 	} 
 	else 
 	{
-	    send_to_char("You must be holding the correct elemental stone..\n\r",ch);
+	    ch->send_to_char("You must be holding the correct elemental stone..\n\r");
 	    return;
 	}
     }
@@ -635,11 +632,11 @@ class SPELL_CLASS(control_weather) : public SpellInfo
 
 	    if (str_cmp("better",buffer) && str_cmp("worse",buffer))
 	    {
-		send_to_char("Do you want it to get better or worse?\n\r",ch);
+		ch->send_to_char("Do you want it to get better or worse?\n\r");
 		return;
 	    }
 	    if (!OUTSIDE(ch)) {
-		send_to_char("You need to be outside.\n\r",ch);
+		ch->send_to_char("You need to be outside.\n\r");
 		return;
 	    }
 

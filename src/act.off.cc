@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/25 14:03:41 $
-*  $Revision: 1.32.2.2 $
+*  $Date: 2001/12/27 11:02:03 $
+*  $Revision: 1.32.2.2.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -47,24 +47,24 @@ void do_hit(COMMAND_ARGS)
     only_argument(argument, arg);
   
     if (!*arg) {
-	send_to_char("Hit who?\n\r", ch);
+	ch->send_to_char("Hit who?\n\r");
     }
     else if(!(victim = get_char_room_vis(ch, arg)))
     {
-	send_to_char("They aren't here.\n\r", ch);
+	ch->send_to_char("They aren't here.\n\r");
     }
     else if (victim == ch) 
     {
-	send_to_char("You hit yourself..OUCH!.\n\r", ch);
+	ch->send_to_char("You hit yourself..OUCH!.\n\r");
 	act("$n hits $mself, and says OUCH!", FALSE, ch, 0, victim, TO_ROOM);
     }
     else if (IS_PC(victim) && (GET_MAX_LEVEL(ch) < 5)) 
     {
-	send_to_char("You can not attack players until you reach level 5.\n\r", ch);
+	ch->send_to_char("You can not attack players until you reach level 5.\n\r");
     }
     else if(!CanHurt(ch, victim))
     {
-	send_to_char("Leave the gods alone.\n\r", ch);
+	ch->send_to_char("Leave the gods alone.\n\r");
     }
     else if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master == victim->Ident())) 
     {
@@ -73,7 +73,7 @@ void do_hit(COMMAND_ARGS)
     }
     else if(FIGHTING(ch))
     {
-	send_to_char("You do the best you can!\n\r",ch);
+	ch->send_to_char("You do the best you can!\n\r");
     }
     else
     {
@@ -96,13 +96,13 @@ void do_kill(COMMAND_ARGS)
     only_argument(argument, arg);
 
     if (!*arg)
-	send_to_char("Kill who?\n\r", ch);
+	ch->send_to_char("Kill who?\n\r");
     else if (!(victim = get_char_room_vis(ch, arg)))
-	send_to_char("They aren't here.\n\r", ch);
+	ch->send_to_char("They aren't here.\n\r");
     else if (ch == victim)
-	send_to_char("Your mother would be so sad.. :(\n\r", ch);
+	ch->send_to_char("Your mother would be so sad.. :(\n\r");
     else if (GET_TRUST(victim) > GET_TRUST(ch))
-	send_to_char("Leave your betters alone\n\r", ch);
+	ch->send_to_char("Leave your betters alone\n\r");
     else
     {
 	act("You chop $M to pieces! Ah! The blood!", 
@@ -151,11 +151,10 @@ void do_order(COMMAND_ARGS)
     half_chop(argument, name, message);
   
     if (!*name || !*message)
-	send_to_char("Order who to do what?\n\r", ch);
+	ch->send_to_char("Order who to do what?\n\r");
     else if(IS_AFFECTED(ch, AFF_CHARM)) 
     {
-	send_to_char(
-	    "Your superior would not aprove of you giving orders.\n\r",ch);
+	ch->send_to_char("Your superior would not aprove of you giving orders.\n\r");
 	return;
     }
     else if(!str_cmp("follower", name) || 
@@ -185,17 +184,15 @@ void do_order(COMMAND_ARGS)
 	END;
 
 	if (found)
-	    send_to_char("Ok.\n\r", ch);
+	    ch->send_to_char("Ok.\n\r");
 	else
-	    send_to_char("Nobody here is a loyal subject of yours!\n\r", ch);
+	    ch->send_to_char("Nobody here is a loyal subject of yours!\n\r");
     }
     else if(!(victim = get_char_room_vis(ch, name)))
-	send_to_char("That person isn't here.\n\r", ch);
+	ch->send_to_char("That person isn't here.\n\r");
     else if(ch == victim)
     {
-	send_to_char(
-	    "You obviously suffer from Multiple Personality Disorder.\n\r", 
-	    ch);
+	ch->send_to_char("You obviously suffer from Multiple Personality Disorder.\n\r");
     }
     else
     {
@@ -212,12 +209,12 @@ void do_flee(COMMAND_ARGS)
  
   if (!ch->fighting)
   {
-    send_to_char("You're not fighting, why flee?\n\r", ch);
+    ch->send_to_char("You're not fighting, why flee?\n\r");
     return;
   }
 
   if(IS_AFFECTED(ch, AFF_BERSERK) && cmd) {
-    send_to_char("Flee ??? NEVER !\n\r", ch);
+    ch->send_to_char("Flee ??? NEVER !\n\r");
     return;
   }
 
@@ -225,18 +222,18 @@ void do_flee(COMMAND_ARGS)
     return;
 
   if (ch->binded_by) {
-    send_to_char("You struggle to flee but can't!\n\r", ch);
+    ch->send_to_char("You struggle to flee but can't!\n\r");
     return;
   }
 
   if (affected_by_spell(ch, SPELL_WEB)) {
     if (!saves_spell(ch, SAVING_SPELL, 0)) {
       WAIT_STATE(ch, PULSE_VIOLENCE);
-      send_to_char("You are ensnared in webs, you cannot move!\n\r", ch);
+      ch->send_to_char("You are ensnared in webs, you cannot move!\n\r");
       act("$n struggles against the webs that hold $m",TRUE,ch,0,0,TO_ROOM);
       return;
     } else {
-      send_to_char("You pull free from the sticky webbing!\n\r", ch);
+      ch->send_to_char("You pull free from the sticky webbing!\n\r");
       act("$n manages to pull free from the sticky webbing!",TRUE,ch,0,0,TO_ROOM);
     }
   }
@@ -296,7 +293,7 @@ void do_flee(COMMAND_ARGS)
 	    gain_exp(ch, -loose, TRUE);
 	}
 	
-	send_to_char("You flee head over heels.\n\r", ch);
+	ch->send_to_char("You flee head over heels.\n\r");
       }
       else
       {
@@ -308,7 +305,7 @@ void do_flee(COMMAND_ARGS)
   } /* for */
   
   /* No exits were found */
-  send_to_char("PANIC! You couldn't escape!\n\r", ch);
+  ch->send_to_char("PANIC! You couldn't escape!\n\r");
 }
 
 void do_assist(COMMAND_ARGS)
@@ -322,27 +319,27 @@ void do_assist(COMMAND_ARGS)
   only_argument(argument, victim_name);
   
   if (!(victim = get_char_room_vis(ch, victim_name))) {
-    send_to_char("Who do you want to assist?\n\r", ch);
+    ch->send_to_char("Who do you want to assist?\n\r");
     return;
   }
   
   if (victim == ch) {
-    send_to_char("Oh, by all means, help yourself...\n\r", ch);
+    ch->send_to_char("Oh, by all means, help yourself...\n\r");
     return;
   }
   
   if (ch->fighting == victim->Ident()) {
-    send_to_char("That would be counterproductive?\n\r",ch);
+    ch->send_to_char("That would be counterproductive?\n\r");
     return;
   }
   
   if (ch->fighting) {
-    send_to_char("You have your hands full right now\n\r",ch);
+    ch->send_to_char("You have your hands full right now\n\r");
     return;
   }
 
   if (victim->attackers >= 6) {
-    send_to_char("You can't get close enough to them to assist!\n\r", ch);
+    ch->send_to_char("You can't get close enough to them to assist!\n\r");
     return;
   }
 
@@ -360,5 +357,5 @@ void do_assist(COMMAND_ARGS)
 
 void do_wimp(COMMAND_ARGS)
 {
-    send_to_char("use \"set wimpy\" instead\n\r", ch);
+    ch->send_to_char("use \"set wimpy\" instead\n\r");
 }

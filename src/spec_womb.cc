@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.32 $
+*  $Date: 2001/12/27 11:02:07 $
+*  $Revision: 1.32.4.1 $
 */
 #include "config.h"
 
@@ -332,9 +332,9 @@ void	womb_race(char_data* ch, const char* cmd)
 
 	    if(race == RACE_VAMPIRE)
 	    {
-		send_to_char(
+		ch->send_to_char(
 "WARNING:  Vampires are under test.  This character may be deleted\n\r"
-"or modified at any time for any or no reason.\n\r", ch);
+"or modified at any time for any or no reason.\n\r");
 	    }
 	}
     }
@@ -413,10 +413,10 @@ void womb_done(char_data* ch, const char* cmd)
 	remove_womb(ch);
 
 	if(GET_RACE(ch) == RACE_VAMPIRE)
-	    send_to_char(
+	    ch->send_to_char(
 "WARNING:  Vampires take extreme damage if they're outdoors during\n\r"
 "daylight hours (5am to 8pm).  You are strongly advised to make use\n\r"
-"of the time command.\n\r", ch);
+"of the time command.\n\r");
     }
 }
 

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.73 $
+*  $Date: 2001/12/27 11:02:05 $
+*  $Revision: 1.73.4.1 $
 */
 
 #include "config.h"
@@ -280,19 +280,19 @@ void gain_condition(struct char_data *ch,int condition,int value)
     switch(condition){
     case FULL :
 	if(!IsVampire(ch))
-	    send_to_char("You are hungry.\n\r",ch);
+	    ch->send_to_char("You are hungry.\n\r");
 	break;
 	
     case THIRST :
 	if(IsVampire(ch))
-	    send_to_char("You thirst for blood.\n\r", ch);
+	    ch->send_to_char("You thirst for blood.\n\r");
 	else
-	    send_to_char("You are thirsty.\n\r",ch);
+	    ch->send_to_char("You are thirsty.\n\r");
 	break;
 	
     case DRUNK :
 	if(intoxicated)
-	    send_to_char("You are now sober.\n\r",ch);
+	    ch->send_to_char("You are now sober.\n\r");
 	break;
     }
 }

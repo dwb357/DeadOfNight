@@ -7,15 +7,14 @@
 * Copyright 1998-2001 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/11/25 07:06:22 $
-*  $Revision: 1.12 $
+*  $Date: 2001/12/27 11:02:04 $
+*  $Revision: 1.12.6.1 $
 ************************************************************************* */
 
 #include "structs.h"
 
 void send_to_all(const char *messg);
 void send_to_all_regardless(const char *messg);
-void send_to_char(const char *messg, char_data *ch);
 void send_to_except(const char *messg, char_data *ch);
 void send_to_room(const char *messg, int room);
 void send_to_room_except(const char *messg, int room, char_data *ch);

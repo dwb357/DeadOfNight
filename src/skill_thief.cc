@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:05 $
-*  $Revision: 1.49.2.3 $
+*  $Date: 2001/12/27 11:02:06 $
+*  $Revision: 1.49.2.3.2.1 $
 */
 #include "config.h"
 
@@ -111,24 +111,23 @@ void do_retreat(COMMAND_ARGS)
 
     if (!(fighting = FindChar(ch->fighting)))
     {
-	send_to_char("Why would you need to retreat? You're not fighting.\n\r",
-		     ch);
+	ch->send_to_char("Why would you need to retreat? You're not fighting.\n\r");
 	return;
     }
 
     if (IS_AFFECTED(ch, AFF_BERSERK)) {
-	send_to_char("Retreat like a coward?! Never!\n\r", ch);
+	ch->send_to_char("Retreat like a coward?! Never!\n\r");
 	return;
     }
 
     if (ch->binded_by || affected_by_spell(ch, SPELL_WEB)) {
-	send_to_char("You can't retreat, you're all tied up!\n\r", ch);
+	ch->send_to_char("You can't retreat, you're all tied up!\n\r");
 	return;
     }
 
     only_argument(argument, direction);
     if (!direction) {
-	send_to_char("Retreat yes, but which way?\n\r", ch);
+	ch->send_to_char("Retreat yes, but which way?\n\r");
 	return;
     }
 
@@ -144,7 +143,7 @@ void do_retreat(COMMAND_ARGS)
 
     if((dir = search_block(direction, dirs, 0)) == -1)
     {
-	send_to_char("Retreat yes, but which way?\n\r", ch);
+	ch->send_to_char("Retreat yes, but which way?\n\r");
 	return;
     }
 
@@ -186,15 +185,15 @@ void do_backstab(COMMAND_ARGS)
 
     if (cmd != 376) {
 	if (ch->attackers) {
-	    send_to_char("There's no way to reach that back while you're fighting!\n\r", ch);
+	    ch->send_to_char("There's no way to reach that back while you're fighting!\n\r");
 	    return;
 	}
 	if (ch->fighting) {
-	    send_to_char("You're too busy to backstab.\n\r", ch);
+	    ch->send_to_char("You're too busy to backstab.\n\r");
 	    return;
 	}
 	if (GET_MOVE(ch)<10) {
-	    send_to_char("You are too low on movement to sneak up and backstab.\n\r", ch);
+	    ch->send_to_char("You are too low on movement to sneak up and backstab.\n\r");
 	    return;
 	}
     } else {
@@ -204,11 +203,11 @@ void do_backstab(COMMAND_ARGS)
 	    return;
 	}
 	if (!ch->fighting) {
-	    send_to_char("You would be better off to backstab first.\n\r", ch);
+	    ch->send_to_char("You would be better off to backstab first.\n\r");
 	    return;
 	}
 	if (GET_MOVE(ch)<15) {
-	    send_to_char("You are too low on movement to circle around for another backstab.\n\r", ch);
+	    ch->send_to_char("You are too low on movement to circle around for another backstab.\n\r");
 	    return;
 	}
     }
@@ -226,13 +225,13 @@ void do_backstab(COMMAND_ARGS)
 
     if (MOUNTED(victim) && !IS_AFFECTED(ch, AFF_FLYING))
     {
-	send_to_char("You can't possibly jump over their mount and backstab!\n\r", ch);
+	ch->send_to_char("You can't possibly jump over their mount and backstab!\n\r");
 	return;
     }
  
     if (victim->attackers >= 3)
     {
-        send_to_char("You can't get close enough to them to backstab!\n\r", ch);
+        ch->send_to_char("You can't get close enough to them to backstab!\n\r");
         return;
     }
  
@@ -243,19 +242,19 @@ void do_backstab(COMMAND_ARGS)
 
     if(w_type == 0)
     {
-	send_to_char("You poke him in the ribs with your finger.\n\r", ch);
+	ch->send_to_char("You poke him in the ribs with your finger.\n\r");
         act("$n just poked you in the ribs in a most violent fashion!",
 	    TRUE,ch,0,victim,TO_VICT);
 	return;
     }
     else if(!IsPiercing(w_type))
     {
-        send_to_char("Only piercing or stabbing weapons can be used to backstab.\n\r", ch);
+        ch->send_to_char("Only piercing or stabbing weapons can be used to backstab.\n\r");
         return;
     }
     else if(wielded && IS_SET(wielded->extra_flags, ITEM_TWO_HANDED))
     {
-	send_to_char("This thing is too big and unwieldy to finesse.\n\r", ch);
+	ch->send_to_char("This thing is too big and unwieldy to finesse.\n\r");
 	return;
     }
 
@@ -268,7 +267,7 @@ void do_backstab(COMMAND_ARGS)
 	    TRUE,ch,0,victim,TO_NOTVICT);
 	act("You circle around behind $N for a backstab...",
 	    TRUE,ch,0,victim,TO_CHAR);
-	send_to_char("You notice some movement out of the corner of your eye.\n\r", victim);
+	victim->send_to_char("You notice some movement out of the corner of your eye.\n\r");
     }
     
     if (IsUndead(victim)) {
@@ -360,32 +359,32 @@ void do_throw(COMMAND_ARGS)
 
   half_chop(argument, arg1, arg2);
   if ((!*arg1)||(!*arg2)) {
-    send_to_char("Throw what at whom?\n\r", ch);
+    ch->send_to_char("Throw what at whom?\n\r");
     return;
   }
 
   if(!(obj=get_obj_in_list_vis(ch, arg1, ch->carrying))) {
-    send_to_char("You can't throw what you don't have.\n\r", ch);
+    ch->send_to_char("You can't throw what you don't have.\n\r");
     return;
   }
 
   if(!(targ=get_char_linear(ch, arg2, &rng, &dr))) {
-    send_to_char("There's nobody around by that name.\n\r", ch);
+    ch->send_to_char("There's nobody around by that name.\n\r");
     return;
   }
 
   if(rng!=1) {
-    send_to_char("You can only throw into adjacent rooms.\n\r", ch);
+    ch->send_to_char("You can only throw into adjacent rooms.\n\r");
     return;
   }
 
   if(!IS_SET(obj->wear_flags,ITEM_THROW)) {
-    send_to_char("You can't throw that.\n\r",ch);
+    ch->send_to_char("You can't throw that.\n\r");
     return;
   }
 
   if(targ->check_peaceful("")) {
-    send_to_char("You can't throw into a peaceful room.\n\r", ch);
+    ch->send_to_char("You can't throw into a peaceful room.\n\r");
     return;
   }
 
@@ -421,24 +420,24 @@ void do_pick(COMMAND_ARGS)
 
     if((error = find_container(ch, argument, &obj, &door)) != NULL)
     {
-	send_to_char(error, ch);
+	ch->send_to_char(error);
     }
     else if(obj)
     {
 	/* this is an object */
 	if (obj->type_flag != ITEM_CONTAINER)
-	    send_to_char("That's not a container.\n\r", ch);
+	    ch->send_to_char("That's not a container.\n\r");
 	else if (!IS_SET(obj->value[1], CONT_CLOSED))
-	    send_to_char("Silly - it ain't even closed!\n\r", ch);
+	    ch->send_to_char("Silly - it ain't even closed!\n\r");
 	else if (obj->value[2] < 0)
-	    send_to_char("Odd - you can't seem to find a keyhole.\n\r", ch);
+	    ch->send_to_char("Odd - you can't seem to find a keyhole.\n\r");
 	else if (!IS_SET(obj->value[1], CONT_LOCKED))
-	    send_to_char("Oho! This thing is NOT locked!\n\r", ch);
+	    ch->send_to_char("Oho! This thing is NOT locked!\n\r");
 	else if (IS_SET(obj->value[1], CONT_PICKPROOF))
-	    send_to_char("It resists your attempts at picking it.\n\r", ch);
+	    ch->send_to_char("It resists your attempts at picking it.\n\r");
 	else if (percent > ch->skills[SKILL_PICK_LOCK].learned)
 	{
-	    send_to_char("You fail.\n\r", ch);
+	    ch->send_to_char("You fail.\n\r");
 	    LearnFromMistake(ch, SKILL_PICK_LOCK, false);
 	    charge_mana(ch, SKILL_PICK_LOCK, false);
 	}
@@ -446,7 +445,7 @@ void do_pick(COMMAND_ARGS)
 	{
 	    charge_mana(ch, SKILL_PICK_LOCK, true);
 	    REMOVE_BIT(obj->value[1], CONT_LOCKED);
-	    send_to_char("*Click*\n\r", ch);
+	    ch->send_to_char("*Click*\n\r");
 	    act("$n fiddles with $p.", FALSE, ch, obj, 0, TO_ROOM);
 	}
     }
@@ -454,18 +453,18 @@ void do_pick(COMMAND_ARGS)
     {
 	exitp = EXIT(rp, door);
 	if (!IS_SET(exitp->exit_info, EX_ISDOOR))
-	    send_to_char("That's absurd.\n\r", ch);
+	    ch->send_to_char("That's absurd.\n\r");
 	else if (!IS_SET(exitp->exit_info, EX_CLOSED))
-	    send_to_char("You realize that the door is already open.\n\r", ch);
+	    ch->send_to_char("You realize that the door is already open.\n\r");
 	else if (exitp->key < 0)
-	    send_to_char("You can't seem to spot any lock to pick.\n\r", ch);
+	    ch->send_to_char("You can't seem to spot any lock to pick.\n\r");
 	else if (!IS_SET(exitp->exit_info, EX_LOCKED))
-	    send_to_char("Oh.. it wasn't locked at all.\n\r", ch);
+	    ch->send_to_char("Oh.. it wasn't locked at all.\n\r");
 	else if (IS_SET(exitp->exit_info, EX_PICKPROOF))
-	    send_to_char("You seem to be unable to pick this lock.\n\r", ch);
+	    ch->send_to_char("You seem to be unable to pick this lock.\n\r");
 	else if (percent > ch->skills[SKILL_PICK_LOCK].learned)
 	{
-	    send_to_char("You fail.\n\r", ch);
+	    ch->send_to_char("You fail.\n\r");
 	    LearnFromMistake(ch, SKILL_PICK_LOCK, false);
 	    charge_mana(ch, SKILL_PICK_LOCK, false);
 	}
@@ -478,7 +477,7 @@ void do_pick(COMMAND_ARGS)
 	    else
 		act("$n picks the lock.",TRUE,ch,0,0,TO_ROOM);
 	    charge_mana(ch, SKILL_PICK_LOCK, TRUE);
-	    send_to_char("The lock quickly yields to your skills.\n\r", ch);
+	    ch->send_to_char("The lock quickly yields to your skills.\n\r");
 	    /* now for unlocking the other side, too */
 	    rp = real_roomp(exitp->to_room);
 	    if (rp &&
@@ -506,7 +505,7 @@ bool IsCivilized(int room)
 void FailSteal(char_data* ch, char_data* victim, int percent,
                char* mVict, char* mOthers)
 {
-    send_to_char("Oops...\n\r", ch);
+    ch->send_to_char("Oops...\n\r");
 
     // should really update all this code to give each individual in
     // the room that's not otherwise occupied a chance of noticing the
@@ -569,7 +568,7 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
             char buf[256];
             snprintf(buf, sizeof(buf),  "%s is a bloody thief.", GET_NAME(ch));
             do_shout(victim, buf, 0);
-            send_to_char("Don't you ever do that again!\n\r", ch);
+            ch->send_to_char("Don't you ever do that again!\n\r");
         }
 	else if(!IS_PC(victim)) 
 	{
@@ -592,7 +591,7 @@ void do_steal(COMMAND_ARGS)
 
     if((rp = real_roomp(ch->in_room)) && IS_SET(rp->room_flags, NOSTEAL))
     {
-	send_to_char("You think you oughtn't do that here.\n\r", ch);
+	ch->send_to_char("You think you oughtn't do that here.\n\r");
 	return;
     }
 
@@ -602,7 +601,7 @@ void do_steal(COMMAND_ARGS)
 	return;
 
     if (GET_MOVE(ch)<10) {
-	send_to_char("You are too low on movement to try and steal.\n\r", ch);
+	ch->send_to_char("You are too low on movement to try and steal.\n\r");
 	return;
     }
 
@@ -610,8 +609,8 @@ void do_steal(COMMAND_ARGS)
  
     if ((GET_MAX_LEVEL(ch) < 5) && (IS_PC(victim))) 
     {
-        send_to_char("Due to misuse of steal, you can't steal from other players\n\r",ch);
-        send_to_char("unless you are at least 5th level. \n\r", ch);
+        ch->send_to_char("Due to misuse of steal, you can't steal from other players\n\r");
+        ch->send_to_char("unless you are at least 5th level. \n\r");
         return;
     }
  
@@ -639,14 +638,14 @@ void do_steal(COMMAND_ARGS)
             }
 	    else if ((GET_POS(victim) > POSITION_STUNNED)) 
 	    {
-                send_to_char("Steal the equipment now? Impossible!\n\r", ch);
+                ch->send_to_char("Steal the equipment now? Impossible!\n\r");
                 return;
             }
         }
 
         if (IS_OBJ_STAT(obj, ITEM_NODROP)) 
 	{
-            send_to_char("You can't steal it, it must be CURSED!\n\r", ch);
+            ch->send_to_char("You can't steal it, it must be CURSED!\n\r");
             return;
         }
 
@@ -676,7 +675,7 @@ void do_steal(COMMAND_ARGS)
 	if(((IS_CARRYING_N(ch) + 1) >= CAN_CARRY_N(ch)) ||
 	   ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) >= CAN_CARRY_W(ch)))
 	{
-	    send_to_char("You cannot carry that much.\n\r", ch);
+	    ch->send_to_char("You cannot carry that much.\n\r");
 	}
 	else
 	{
@@ -687,7 +686,7 @@ void do_steal(COMMAND_ARGS)
 	    else
 		obj_from_char(obj);
 	    obj_to_char(obj, ch);
-	    send_to_char("Got it!\n\r", ch);
+	    ch->send_to_char("Got it!\n\r");
 	    if(eq_pos==WEAR_ONHAND && victim->equipment[LOADED]) {
 		obj=victim->unequip_char(LOADED);
 		obj_to_char(obj, ch);
@@ -708,7 +707,7 @@ void do_steal(COMMAND_ARGS)
 	    GET_GOLD(victim) -= gold;
 	    print_ch(ch, "Bingo! You got %d gold coins.\n\r", gold);
 	} else {
-	    send_to_char("You couldn't get any gold...\n\r", ch);
+	    ch->send_to_char("You couldn't get any gold...\n\r");
 	}
     }
 }
@@ -723,7 +722,7 @@ void do_hide(COMMAND_ARGS)
 
   CountChBits(ch, ITEM_HUM, HIDE_NOISE_LIMIT, &mod);
   if(mod >= HIDE_NOISE_LIMIT) {
-    send_to_char("Are you daft? How can you possibly hide making that much noise?\n\r",ch);
+    ch->send_to_char("Are you daft? How can you possibly hide making that much noise?\n\r");
     return;  
   }
   mod *= HIDE_NOISE_PENALTY;
@@ -753,7 +752,7 @@ void do_sneak(COMMAND_ARGS)
 
   CountChBits(ch, ITEM_HUM, SNEAK_NOISE_LIMIT, &mod);
   if(mod >= SNEAK_NOISE_LIMIT) {
-    send_to_char("Attempting to move silently when you are making that much noise?\n\r", ch);
+    ch->send_to_char("Attempting to move silently when you are making that much noise?\n\r");
     return;
   }
   
@@ -805,19 +804,19 @@ void do_search(COMMAND_ARGS)
     else if((dir = search_block(item, dirs, 0)) >= 0)
     {
         if((rp = real_roomp(ch->in_room)) == NULL)
-            send_to_char("Where are you anyway?\n\r", ch);
+            ch->send_to_char("Where are you anyway?\n\r");
         else if(!search_exit(ch, rp, dir, chance))
 	{
 	    LearnFromMistake(ch, SKILL_SEARCH, false);
-            send_to_char("You find nothing.\n\r", ch);
+            ch->send_to_char("You find nothing.\n\r");
 	}
     }
     else if((obj = get_obj_vis(ch, item)) == NULL)
-        send_to_char("You can't find it!\n\r", ch);
+        ch->send_to_char("You can't find it!\n\r");
     else if(!search_object(ch, obj, chance))
     {
 	LearnFromMistake(ch, SKILL_SEARCH, false);
-        send_to_char("It appears to be safe!\n\r", ch);
+        ch->send_to_char("It appears to be safe!\n\r");
     }
     
     charge_mana(ch, SKILL_SEARCH, TRUE);
@@ -850,14 +849,14 @@ void search_room(char_data* ch, int chance)
 
     if((rp = real_roomp(ch->in_room)) == NULL)
     {
-        send_to_char("Where are you anyway?\n\r", ch);
+        ch->send_to_char("Where are you anyway?\n\r");
         return;
     }
 
     if((rp->tele_targ > 0) &&
        (rp->tele_time > 0) &&
        (number(1, 100) < chance))
-        send_to_char("This room appears to have shifting panels!\n\r", ch);
+        ch->send_to_char("This room appears to have shifting panels!\n\r");
 
     chance = chance / 2;        /* reduce chance if not search a specific */
 
@@ -873,7 +872,7 @@ void search_room(char_data* ch, int chance)
     if(!found)
     {
 	LearnFromMistake(ch, SKILL_SEARCH, false);
-        send_to_char("You find nothing!\n\r", ch);
+        ch->send_to_char("You find nothing!\n\r");
     }
 }
 
@@ -904,7 +903,7 @@ int search_exit(char_data* ch, room_data* rp,
         if(seen && !(exit->exit_info & EX_CLOSED))
         {
             if((dest = real_roomp(exit->to_room)) == NULL)
-                send_to_char("It leads to the void!\n\r", ch);
+                ch->send_to_char("It leads to the void!\n\r");
             else if((dest->room_flags & DEATH) &&
                     (number(1, 100) < chance))
             {
@@ -938,9 +937,9 @@ void do_appraise(COMMAND_ARGS)
     argument = get_quoted(argument, item);
 
     if(!*item)
-	send_to_char("Appraise what?\n\r", ch);
+	ch->send_to_char("Appraise what?\n\r");
     else if(!(it = get_obj_vis_accessible(ch, item)))
-	send_to_char("You can't seem to find it.\n\r", ch);
+	ch->send_to_char("You can't seem to find it.\n\r");
     else if((diff = ch->skills[SKILL_APPRAISE].learned - number(1, 100)) > 0)
     {				// success
 	print_ch(ch, "You'd guess it's value at %d coins.\n\r",
@@ -970,24 +969,24 @@ void do_climb(COMMAND_ARGS)
     argument = get_quoted(argument, name);
 
     if(!*name)
-	send_to_char("Climb what?\n\r", ch);
+	ch->send_to_char("Climb what?\n\r");
     else if((dir = find_exit(ch, name)) < 0)
-	send_to_char("You can't seem to find it.\n\r", ch);
+	ch->send_to_char("You can't seem to find it.\n\r");
     else if(!(exit = EXIT(real_roomp(ch->in_room), dir)))
-	send_to_char("You see no where to climb there.\n\r", ch);
+	ch->send_to_char("You see no where to climb there.\n\r");
     else if(!IS_SET(exit->exit_info, EX_ISDOOR) ||
 	    !IS_SET(exit->exit_info, EX_CLOSED))
-	send_to_char("Why don't you just walk through?\n\r", ch);
+	ch->send_to_char("Why don't you just walk through?\n\r");
     else if(!IS_SET(exit->exit_info, EX_CLIMB))
-	send_to_char("You see no way to scale that.\n\r", ch);
+	ch->send_to_char("You see no way to scale that.\n\r");
     else if(number(1, 100) >= ch->skills[SKILL_CLIMB].learned)
     {
-	send_to_char("You fail in your attempt.\n\r", ch);
+	ch->send_to_char("You fail in your attempt.\n\r");
 	LearnFromMistake(ch, SKILL_CLIMB, false);
     }
     else if(!(dest = real_roomp(exit->to_room)))
     {
-	send_to_char("Internal Error\n\r", ch);
+	ch->send_to_char("Internal Error\n\r");
 	print_log("%s in room#%d with bad exits", 
 		  GET_REAL_NAME(ch), ch->in_room);
     }
@@ -1044,7 +1043,7 @@ public:
     }
 
     void show_expire(void) {
-	send_to_char("You rub the dirt from your eyes.\n\r", holder());
+	holder()->send_to_char("You rub the dirt from your eyes.\n\r");
 	act("$n rubs the dirt from their eyes.",
 	    TRUE, holder(), NULL, NULL, TO_ROOM);
     }
@@ -1077,7 +1076,7 @@ void do_dirt_throw(COMMAND_ARGS)
 
     if(NewSkillSave(ch, opp, SKILL_DIRT_THROW, 0, 0))
     {
-	send_to_char("You ineffectually toss dirt around.\n\r", ch);
+	ch->send_to_char("You ineffectually toss dirt around.\n\r");
 	act("$n tosses some dirt at $N.", 
 	    FALSE, ch, NULL, opp, TO_ROOM);
 	act("$n tosses some dirt at you.", 
@@ -1091,7 +1090,7 @@ void do_dirt_throw(COMMAND_ARGS)
     }
     else if(!parry_check(ch, opp, SKILL_DIRT_THROW))
     {
-	send_to_char("You toss dirt in their eyes.\n\r", ch);
+	ch->send_to_char("You toss dirt in their eyes.\n\r");
 	act("$n tosses dirt in $N's eyes.",
 	    FALSE, ch, NULL, opp, TO_ROOM);
 	act("$n tosses dirt in your eyes.",
@@ -1125,7 +1124,7 @@ void do_palm(COMMAND_ARGS)
 
     if(!*arg1)
     {
-	send_to_char("Palm what?\n\r", ch);
+	ch->send_to_char("Palm what?\n\r");
 	return;
     }
     
@@ -1177,13 +1176,13 @@ void do_place(COMMAND_ARGS)
 
     if(!*arg1)
     {
-	send_to_char("Place what?\n\r", ch);
+	ch->send_to_char("Place what?\n\r");
 	return;
     }
 
     if(!(targ = get_obj_in_list_vis(ch, arg1, ch->carrying)))
     {
-	send_to_char("You can't seem to find it.\n\r", ch);
+	ch->send_to_char("You can't seem to find it.\n\r");
 	return;
     }
 
@@ -1196,14 +1195,13 @@ void do_place(COMMAND_ARGS)
 
 	if(!(bits = generic_find(arg2, bits, ch, &vict, &cont)))
 	{
-	    send_to_char("You can't seem to find it.\n\r", ch);
+	    ch->send_to_char("You can't seem to find it.\n\r");
 	    return;
 	}
 
 	if(vict == ch)
 	{
-	    send_to_char("You barely notice you giving it to yourself.\n\r", 
-			 ch);
+	    ch->send_to_char("You barely notice you giving it to yourself.\n\r");
 	    return;
 	}
 	else if(vict)		// place <object> <person>
@@ -1212,7 +1210,7 @@ void do_place(COMMAND_ARGS)
 	}
 	else if(cont == targ)
 	{
-	    send_to_char("You can't seem to fold it in on itself.\n\r", ch);
+	    ch->send_to_char("You can't seem to fold it in on itself.\n\r");
 	    return;
 	}
 	else			// place <object> <container>

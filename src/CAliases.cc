@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/25 14:03:41 $
-*  $Revision: 1.9.2.1 $
+*  $Date: 2001/12/27 12:11:35 $
+*  $Revision: 1.9.2.1.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -136,15 +136,15 @@ void do_alias(COMMAND_ARGS)
     argument = one_argument(argument, key);
 
     if(IS_AFFECTED(ch, AFF_CHARM)) /* prevent charmers from nasty aliasing */
-        send_to_char("You can't seem to remember it.\n\r", ch);
+        ch->send_to_char("You can't seem to remember it.\n\r");
     else {
       if(!*key)
       {				/* show alias-list */
         if(!ch->aliases)
-	    send_to_char("No Aliases\n\r", ch);
+	    ch->send_to_char("No Aliases\n\r");
 	else
 	{
-	    send_to_char("Your aliases:\n\r", ch);
+	    ch->send_to_char("Your aliases:\n\r");
 	    ch->aliases->List(ch);
 	}
       }
@@ -162,14 +162,14 @@ void do_alias(COMMAND_ARGS)
 	
 	      ch->aliases->Add(str_dup(key), str_dup(argument));
 	      if (ch->aliases->Size()>127) {
-	          send_to_char("You are over the alias save size limit!\n\r", ch);
-	          send_to_char("Remove some aliases if you want them to save properly.\n\r", ch);
+	          ch->send_to_char("You are over the alias save size limit!\n\r");
+	          ch->send_to_char("Remove some aliases if you want them to save properly.\n\r");
 	      }
 	  }
 	  else if(ch->aliases && (replace = ch->aliases->Find(key)))
 	      print_ch(ch, "%s: %s\n\r", key, replace);
 	  else
-	      send_to_char("No such alias\n\r", ch);
+	      ch->send_to_char("No such alias\n\r");
       }
     }
 }
@@ -183,7 +183,7 @@ void do_unalias(COMMAND_ARGS)
     if(ch->aliases && ch->aliases->Aliased(key))
 	ch->aliases->Delete(key);
     else
-	send_to_char("That isn't aliased\n\r", ch);
+	ch->send_to_char("That isn't aliased\n\r");
 }
 
 

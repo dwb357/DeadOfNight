@@ -2,8 +2,8 @@
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:04 $
-*  $Revision: 1.96.2.3 $
+*  $Date: 2001/12/27 11:02:05 $
+*  $Revision: 1.96.2.3.2.1 $
 */
 
 #include "config.h"
@@ -168,7 +168,7 @@ void command_interpreter(char_data *ch, char *argument, int expand)
 
     if(ch->freeze) 
     {
-	send_to_char("You can't do anything, you are frozen from head to toe!\n\r",ch);
+	ch->send_to_char("You can't do anything, you are frozen from head to toe!\n\r");
 	return;
     }
     char_data* mount;
@@ -231,62 +231,58 @@ void command_interpreter(char_data *ch, char *argument, int expand)
 	if((!IS_GOD(ch) && (real_level < cmd->minimum_level)) ||
 	   (cmd->godcmd && !IS_SET(ch->god_cmds, cmd->godcmd)))
 	{
-	    send_to_char("Arglebargle, glop-glyf!?!\n\r", ch);
+	    ch->send_to_char("Arglebargle, glop-glyf!?!\n\r");
 	}
 	else if(ch->timers[CRAFT_TIMER] &&
 		(IS_SET(ch->mob_act, ACT_CONCEN) ?
 		 !IS_SET(cmd->minimum_position, whActing) :
 		 !IS_SET(cmd->minimum_position, whBusy)))
 	{
-	    send_to_char("One thing at a time kimosabe.\n\r", ch);
+	    ch->send_to_char("One thing at a time kimosabe.\n\r");
 	}
 	else if(!IS_SET(cmd->minimum_position, 1 << GET_POS(ch)))
 	{
 	    switch(GET_POS(ch))
 	    {
 	    case POSITION_DEAD:
-		send_to_char("Lie still; you are DEAD!!! :-( \n\r", ch);
+		ch->send_to_char("Lie still; you are DEAD!!! :-( \n\r");
 		break;
 	    case POSITION_INCAP:
 	    case POSITION_MORTALLYW:
-		send_to_char(
-"You are in a pretty bad shape, unable to do anything!\n\r", ch);
+		ch->send_to_char("You are in a pretty bad shape, unable to do anything!\n\r");
 		break;
 		
 	    case POSITION_STUNNED:
 		if (IS_AFFECTED(ch, AFF_PARALYSIS))
-		    send_to_char(
-"You are paralyzed, you can't do much of anything!\n\r", ch);
+		    ch->send_to_char("You are paralyzed, you can't do much of anything!\n\r");
 		else
-		    send_to_char(
-"All you can do right now, is think about the stars!\n\r", ch);
+		    ch->send_to_char("All you can do right now, is think about the stars!\n\r");
 		break;
 	    case POSITION_SLEEPING:
-		send_to_char("In your dreams, or what?\n\r", ch);
+		ch->send_to_char("In your dreams, or what?\n\r");
 		break;
 	    case POSITION_RESTING:
-		send_to_char("Nah... You feel too relaxed to do that..\n\r", ch);
+		ch->send_to_char("Nah... You feel too relaxed to do that..\n\r");
 		break;
 	    case POSITION_SITTING:
-		send_to_char("Maybe you should get on your feet first?\n\r",ch);
+		ch->send_to_char("Maybe you should get on your feet first?\n\r");
 		break;
 	    case POSITION_STANDING:
-		send_to_char("You can't do that right now.\n\r", ch);
+		ch->send_to_char("You can't do that right now.\n\r");
 		break;
 	    }
 	}
 	else if(MOUNTED(ch) && !IS_SET(cmd->minimum_position, whMounted))
 	{
-	    send_to_char("You can't do that aboard this beast.\n\r", ch);
+	    ch->send_to_char("You can't do that aboard this beast.\n\r");
 	}
 	else if(FIGHTING(ch) && !IS_SET(cmd->minimum_position, whFighting))
 	{
-	    send_to_char("You're a little busy right now.\n\r", ch);
+	    ch->send_to_char("You're a little busy right now.\n\r");
 	}
 	else if(cmd->command_pointer == 0)
 	{
-	    send_to_char("Sorry, but that command has yet to be implemented...\n\r",
-			 ch);
+	    ch->send_to_char("Sorry, but that command has yet to be implemented...\n\r");
 	}
 	else if(cmd->index <= 6 || no_specials || !special(ch, cmd->index, arg))
 	{
@@ -365,7 +361,7 @@ int do_huh(char_data* ch, char* command)
 {
     if(!OccurToPresent(ch, occurHuh, 0, command))
     {
-	send_to_char("Pardon? \n\r", ch);
+	ch->send_to_char("Pardon? \n\r");
 	return 0;
     }
     
@@ -879,7 +875,7 @@ void enter_game(descriptor_data* d, int to_room)
 	
 	if(gained)
 	{
-	    send_to_char("You recovered while you rested.\n\r", ch);
+	    ch->send_to_char("You recovered while you rested.\n\r");
 	}
     }
     

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.17 $
+*  $Date: 2001/12/27 11:02:06 $
+*  $Revision: 1.17.4.1 $
 */
 #include "config.h"
 
@@ -64,8 +64,7 @@ void do_brew(COMMAND_ARGS)
 
     if(is_abbrev(name, "help")) 
     {
-	send_to_char("The following brews are available at listed levels:\n\r",
-		     ch);
+	ch->send_to_char("The following brews are available at listed levels:\n\r");
 	for(ptr = brews ; ptr->name ; ptr++) 
 	    print_ch(ch, "%2d %8s  %s\n\r", ptr->level, ptr->name, ptr->desc);
 	return;
@@ -77,14 +76,14 @@ void do_brew(COMMAND_ARGS)
   
     if(!ptr->name) 
     {
-	send_to_char("Have you been drinking your messed up brews?\n\r",ch);
-	send_to_char("Try typing \"brew help\" to get a listing.\n\r",ch);
+	ch->send_to_char("Have you been drinking your messed up brews?\n\r");
+	ch->send_to_char("Try typing \"brew help\" to get a listing.\n\r");
 	return;
     }
 
     if(ch->level[DRUID_LEVEL_IND] < ptr->level) 
     {
-	send_to_char("You can't make that potion yet.\n\r", ch);
+	ch->send_to_char("You can't make that potion yet.\n\r");
 	return;
     }
   
@@ -92,7 +91,7 @@ void do_brew(COMMAND_ARGS)
     reagent=get_obj_in_list_num(compnum,ch->carrying);
     if(!reagent) 
     {
-	send_to_char("You don't seem to have the right reagent to brew this potion.\n\r",ch);
+	ch->send_to_char("You don't seem to have the right reagent to brew this potion.\n\r");
 	return;
     }
 
@@ -102,13 +101,13 @@ void do_brew(COMMAND_ARGS)
     if(number(1,101)>ch->skills[SKILL_BREW].learned && !IS_IMMORTAL(ch)) 
     {
 	charge_mana(ch, SKILL_BREW, FALSE);
-	send_to_char("Oops... you really messed it up this time.\n\r",ch);
+	ch->send_to_char("Oops... you really messed it up this time.\n\r");
 	if(IS_PC(ch))
 	    LearnFromMistake(ch, SKILL_BREW, 0);
 	WAIT_STATE(ch,PULSE_VIOLENCE*2);
 	if(number(1,10)==1) 
 	{
-	    send_to_char("In fact, it blows up right in your face!\n\r",ch);
+	    ch->send_to_char("In fact, it blows up right in your face!\n\r");
 	    act("$n brews a volatile potion which blows up!",
 		TRUE,ch,0,0,TO_ROOM);
 	    use_hp(ch, dice(1, GET_MAX_LEVEL(ch)));
@@ -124,7 +123,7 @@ void do_brew(COMMAND_ARGS)
     charge_mana(ch, SKILL_BREW, TRUE);
     if(!(obj=make_object(ptr->index, VIRTUAL))) 
     {
-	send_to_char("This skill is experiencing technical difficulty.\n\r", ch);
+	ch->send_to_char("This skill is experiencing technical difficulty.\n\r");
 	print_log("screwup in brew, potion #%d", ptr->index);
 	return;
     }
@@ -173,7 +172,7 @@ void do_tan(COMMAND_ARGS)
     only_argument(argument,name);
     if(!name) 
     {
-	send_to_char("Tan what?\n\r",ch);
+	ch->send_to_char("Tan what?\n\r");
 	return;
     }
   
@@ -183,7 +182,7 @@ void do_tan(COMMAND_ARGS)
   
     if(!type->name) 
     {
-	send_to_char("The following are your choices:\n\r", ch);
+	ch->send_to_char("The following are your choices:\n\r");
 	for(type = tan_types ; type->name ; ++type)
 	    print_ch(ch, "\t%s\n\r", type->name);
 	return;
@@ -194,7 +193,7 @@ void do_tan(COMMAND_ARGS)
 	;
     else if(!(corpse = get_obj_in_list_vis(ch, "corpse", ch->carrying)))
     {
-	send_to_char("You need a corpse to tan hides, bub.\n\r",ch);
+	ch->send_to_char("You need a corpse to tan hides, bub.\n\r");
 	return;
     }
   
@@ -208,7 +207,7 @@ void do_tan(COMMAND_ARGS)
     {
 	charge_mana(ch, SKILL_TAN, FALSE);
 	LearnFromMistake(ch, SKILL_TAN, 0);
-	send_to_char("You botch the effort miserably.\n\r",ch);
+	ch->send_to_char("You botch the effort miserably.\n\r");
     }
     else 
     {
@@ -217,7 +216,7 @@ void do_tan(COMMAND_ARGS)
   
 	if(!(obj = make_object(type->vnum, VIRTUAL)))
 	{
-	    send_to_char("Error occurred in tan.\n\r", ch);
+	    ch->send_to_char("Error occurred in tan.\n\r");
 	    return;
 	}
 

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:05 $
-*  $Revision: 1.53.2.1 $
+*  $Date: 2001/12/27 11:02:06 $
+*  $Revision: 1.53.2.1.2.1 $
 */
 #include "config.h"
 
@@ -73,18 +73,18 @@ void do_hypnosis (COMMAND_ARGS)
 	return;
 
     if (circle_follow(victim, ch)) {
-	send_to_char("Sorry, following in circles cannot be allowed.\n\r", ch);
+	ch->send_to_char("Sorry, following in circles cannot be allowed.\n\r");
 	return;
     }
 
     if(victim == ch)
     {
-	send_to_char("Self-hypnosis only works in the movies.\n\r", ch);
+	ch->send_to_char("Self-hypnosis only works in the movies.\n\r");
 	return;
     }
 
     if (GET_POS(victim)<=POSITION_SLEEPING) {
-	send_to_char("They are not paying any attention to you.\n\r", ch);
+	ch->send_to_char("They are not paying any attention to you.\n\r");
 	return;
     }
 
@@ -140,25 +140,22 @@ void do_meditation (COMMAND_ARGS)
        IsStarved(ch) || IsParched(ch) ||
        ch->conditions[DRUNK] > 7)
     {
-	send_to_char(
-	    "You cannot meditate while your body needs sustenance.\n\r",ch);
+	ch->send_to_char("You cannot meditate while your body needs sustenance.\n\r");
     }
     else if(IS_AFFECTED(ch,AFF_MEDITATE))
     {
-	send_to_char(
-	    "You are already in a meditative state of mind.\n\r", ch);
+	ch->send_to_char("You are already in a meditative state of mind.\n\r");
     }
     else if( ch->skills[SKILL_MEDITATE].learned < dice (1,101) ) 
     {
-	send_to_char("You can't clear your mind at this time.\n\r",ch);
+	ch->send_to_char("You can't clear your mind at this time.\n\r");
 	LearnFromMistake(ch, SKILL_MEDITATE, 0);
     }
     else
     {
 	ch->position=POSITION_RESTING;/* is meditating */
 
-	send_to_char(
-	    "You sit down and start resting and clear your mind of all thoughts.\n\r",ch);
+	ch->send_to_char("You sit down and start resting and clear your mind of all thoughts.\n\r");
 	act("$n sits down and starts chanting relaxing mantras.",
 	    TRUE,ch,0,0,TO_ROOM);
 
@@ -180,14 +177,14 @@ void do_scry (COMMAND_ARGS)
 	return;
 
     only_argument(argument,target_name);
-    if ( !(target=get_char_vis_world(ch,target_name,NULL)) ) {
-	send_to_char ("You can't sense that person anywhere.\n\r",ch);
+    if (!(target=get_char_vis_world(ch,target_name,NULL))) {
+	ch->send_to_char("You can't sense that person anywhere.\n\r");
 	return;
     }
 
     if(ch == target)
     {
-	send_to_char("Why don't you just look around?\n\r", ch);
+	ch->send_to_char("Why don't you just look around?\n\r");
 	return;
     }
 
@@ -196,18 +193,18 @@ void do_scry (COMMAND_ARGS)
     rp = real_roomp(location);
  
     if (IS_IMMORTAL(target) || !rp) {
-	send_to_char("Your mind is not strong enough.\n\r", ch);
+	ch->send_to_char("Your mind is not strong enough.\n\r");
 	return;
     }
  
     if (dice(1,101) > ch->skills[SKILL_SCRY].learned) {
-	send_to_char("You cannot open a window at this time.\n\r", ch);
+	ch->send_to_char("You cannot open a window at this time.\n\r");
 	charge_mana(ch, SKILL_SCRY, FALSE);
 	if(IS_PC(ch))
 	    LearnFromMistake(ch, SKILL_SCRY, 0);
     } else {
 	charge_mana(ch, SKILL_SCRY, TRUE);
-	send_to_char("You close your eyes and envision your target...\n\r",ch);
+	ch->send_to_char("You close your eyes and envision your target...\n\r");
 	look_room(ch, rp);
     }
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
@@ -227,9 +224,9 @@ void do_thought_fortress (COMMAND_ARGS)
 
   if(IsImmune(target, IMM_PSIONIC)) {
      if(ch == target)
-       send_to_char("Your psionic defenses cannot be strengthened any further.\n\r",ch);
+       ch->send_to_char("Your psionic defenses cannot be strengthened any further.\n\r");
      else
-       send_to_char("You cannot hope to supplement their psionic defenses any further.\n\r",ch);
+       ch->send_to_char("You cannot hope to supplement their psionic defenses any further.\n\r");
      return;
    }
 
@@ -249,7 +246,7 @@ void do_thought_fortress (COMMAND_ARGS)
   act("$n concentrates intensely for a moment...",TRUE,ch,0,target,TO_NOTVICT);
   if(!(ch == target))
     act("$n concentrates intensely for a moment...",TRUE,ch,0,target,TO_VICT);
-  send_to_char("You concentrate intensely for a moment and begin focusing your psionic energy.\n\r",ch);
+  ch->send_to_char("You concentrate intensely for a moment and begin focusing your psionic energy.\n\r");
 
   if(number(1,101) > ch->skills[SKILL_THOUGHT_FORTRESS].learned) {
      act("Your psionic energy is lost and your defenses disipate",TRUE,ch,0,target,TO_CHAR);
@@ -263,9 +260,9 @@ void do_thought_fortress (COMMAND_ARGS)
 
       if(ch==target) {
         if(leech == 30) 
-          send_to_char("You reinforce your thought fortress and redouble your psionic defenses!\n\r",ch);
+          ch->send_to_char("You reinforce your thought fortress and redouble your psionic defenses!\n\r");
         else
-          send_to_char("You focus your energies and are protected by a powerful thought fortress!\n\r",ch);
+          ch->send_to_char("You focus your energies and are protected by a powerful thought fortress!\n\r");
         act("You hear a great whoosh as $n gestures in a circle about $s head!",FALSE,ch,0,target,TO_ROOM);
       } else {
         if (leech == 40) 
@@ -298,7 +295,7 @@ void do_adrenalize (COMMAND_ARGS)
   if(affected_by_spell(target, SKILL_ADRENALIZE))
   {
     if (ch==target)
-      send_to_char("You are already adrenalized.\n\r", ch);
+      ch->send_to_char("You are already adrenalized.\n\r");
     else
       act("$N is already adrenalized.",TRUE,ch,0,target,TO_CHAR);
     return;
@@ -341,21 +338,21 @@ void do_levitate (COMMAND_ARGS)
 
   if (IS_AFFECTED(target, AFF_FLYING)) {
     if (ch==target)
-      send_to_char ("You are already levitating.\n\r",ch);
+      ch->send_to_char("You are already levitating.\n\r");
     else
       act("$N is already levitating.",FALSE,ch,0,target,TO_CHAR);
     return;
   }
 
   if (ch->skills[SKILL_LEVITATE].learned<number(1,101)) {
-    send_to_char ("You try to levitate but fail.\n\r",ch);
+    ch->send_to_char("You try to levitate but fail.\n\r");
     act("$n attempts to levitate but fails.",TRUE,ch,0,0,TO_ROOM);
     charge_mana(ch, SKILL_LEVITATE, FALSE);
   } else {
     charge_mana(ch, SKILL_LEVITATE, TRUE);
-    send_to_char("You concentrate intensely for a moment...\n\r", ch);
+    ch->send_to_char("You concentrate intensely for a moment...\n\r");
     act("$n concentrates intensely for a moment...",TRUE,ch,0,0,TO_ROOM);
-    send_to_char("You slowly levitate above the ground.\n\r", target);
+    target->send_to_char("You slowly levitate above the ground.\n\r");
     act("$n slowly rises above the ground.",TRUE,target,0,0,TO_ROOM);
     MakeAffect(ch, target, SPELL_TYPE_SPELL, SKILL_LEVITATE, 0, 1,
 	       APPLY_NONE, 0, AFF_FLYING, APPLY_LAST);
@@ -370,18 +367,18 @@ void do_invisibility (COMMAND_ARGS)
     return;
 
   if (IS_AFFECTED(ch, AFF_INVISIBLE)) {
-    send_to_char ("You're already invisible.\n\r",ch);
+    ch->send_to_char("You're already invisible.\n\r");
     return;
   }
 
   if (ch->skills[SKILL_INVIS].learned<number(1,101)) {
-    send_to_char ("You try to vanish but only fade for a moment.\n\r",ch);
+    ch->send_to_char("You try to vanish but only fade for a moment.\n\r");
     act("$n attempts to vanish, but only fades for a moment.",TRUE,ch,0,0,TO_ROOM);
     charge_mana(ch, SKILL_INVIS, FALSE);
   } else {
     charge_mana(ch, SKILL_INVIS, TRUE);
     act ("$n suddenly vanishes from sight!",TRUE,ch,0,0,TO_ROOM);
-    send_to_char ("You fade from everyone's sight.\n\r",ch);
+    ch->send_to_char("You fade from everyone's sight.\n\r");
     MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_INVIS, 0, 1,
 	       APPLY_NONE, 0, AFF_INVISIBLE, APPLY_LAST);
   }
@@ -400,15 +397,15 @@ void do_canibalize (COMMAND_ARGS)
     if((hit_points = strtol(argument, (char**) &next, 10)) <= 0)
     {
 	if(next == argument)
-	    send_to_char("How many hitpoints do you want to take?\n\r", ch);
+	    ch->send_to_char("How many hitpoints do you want to take?\n\r");
 	else
-	    send_to_char("nice try bozo\n\r", ch);
+	    ch->send_to_char("nice try bozo\n\r");
 	return;
     }
 
     if (GET_HIT(ch) < (hit_points+5)) 
     {
-	send_to_char("You aren't that healthy!\n\r", ch);
+	ch->send_to_char("You aren't that healthy!\n\r");
 	return;
     }
 
@@ -418,8 +415,7 @@ void do_canibalize (COMMAND_ARGS)
 
     if((GET_MANA(ch)+mana_points) > (GET_MAX_MANA(ch)))
     {
-	send_to_char("Your mind cannot handle that much extra energy.\n\r", 
-		     ch);
+	ch->send_to_char("Your mind cannot handle that much extra energy.\n\r");
 	return;
     }
 
@@ -427,14 +423,12 @@ void do_canibalize (COMMAND_ARGS)
 
     if (ch->skills[SKILL_CANIBALIZE].learned < dice(1,101)) 
     {
-	send_to_char(
-"You try to canibalize your stamina but are unable to harness it.\n\r", ch);
+	ch->send_to_char("You try to canibalize your stamina but are unable to harness it.\n\r");
 	LearnFromMistake(ch, SKILL_CANIBALIZE, 0);
     }
     else
     {
-	send_to_char(
-"You successfully convert your stamina to Mental power.\n\r", ch);
+	ch->send_to_char("You successfully convert your stamina to Mental power.\n\r");
 	use_mana(ch, -mana_points);
     }
 
@@ -447,20 +441,20 @@ void do_illusionary_shroud(COMMAND_ARGS)
 	return; 
 
     if (IS_AFFECTED(ch, AFF_ILLUSION)) {
-	send_to_char ("You are already enveloped in an illusionary shroud.\n\r",ch);
+	ch->send_to_char("You are already enveloped in an illusionary shroud.\n\r");
 	return;
     }
 
     charge_mana(ch, SKILL_ILLUSIONARY_SHROUD, FALSE);
 
     if (ch->skills[SKILL_ILLUSIONARY_SHROUD].learned < number(1,101)) {
-	send_to_char ("You blink in and out of reality for a moment but it does not last.\n\r",ch);
+	ch->send_to_char("You blink in and out of reality for a moment but it does not last.\n\r");
 	act("$n seems to blink in and out of reality for a moment.",TRUE,ch,0,0,TO_ROOM);
 	if(IS_PC(ch))
 	    LearnFromMistake(ch, SKILL_ILLUSIONARY_SHROUD, 0);
     } else {
-	send_to_char ("You begin blinking in and out of reality!\n\r",ch);
-	act ("$n suddenly begins blinking in and out of reality!",TRUE,ch,0,0,TO_ROOM);
+	ch->send_to_char("You begin blinking in and out of reality!\n\r");
+	act("$n suddenly begins blinking in and out of reality!",TRUE,ch,0,0,TO_ROOM);
 	MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_ILLUSIONARY_SHROUD, 5, 10,
 		   APPLY_NONE, 0, AFF_ILLUSION, APPLY_LAST);
     }
@@ -478,7 +472,7 @@ void do_phantasmal_killer (COMMAND_ARGS)
     return;
 
   if (ch->skills[SKILL_PHANTASMAL].learned<dice(1,101)) {
-    send_to_char ("You attempt to summon a ghost but you fail.\n\r",ch);
+    ch->send_to_char("You attempt to summon a ghost but you fail.\n\r");
     charge_mana(ch, SKILL_PHANTASMAL, FALSE);
     if(IS_PC(ch))
     LearnFromMistake(ch, SKILL_PHANTASMAL, 0);
@@ -486,7 +480,7 @@ void do_phantasmal_killer (COMMAND_ARGS)
     charge_mana(ch, SKILL_PHANTASMAL, TRUE);
     if(!(killer=make_mobile(MOB_KILLER, VIRTUAL))) {
       log ("screwup in phantasmal killer.");
-      send_to_char("This skill is experiencing technical difficulty.\n\r",ch);
+      ch->send_to_char("This skill is experiencing technical difficulty.\n\r");
       return;
     }
  
@@ -556,7 +550,7 @@ void do_great_sight(COMMAND_ARGS)
     return;
 
   if (IS_AFFECTED(ch, AFF_GREAT_SIGHT)) {
-    send_to_char ("You have already achieved great sight.\n\r",ch);
+    ch->send_to_char("You have already achieved great sight.\n\r");
     return;
   }
 
@@ -584,19 +578,19 @@ void do_spell_shield (COMMAND_ARGS)
     return;
  
   if (affected_by_spell(ch,SKILL_SPELL_SHIELD)) {
-    send_to_char ("You already have spell shield in operation.\n\r",ch);
+    ch->send_to_char("You already have spell shield in operation.\n\r");
     return;
   }
 
   if (ch->skills[SKILL_SPELL_SHIELD].learned < dice(1,101)) {
-    send_to_char ("You failed to errect a spell barrier!\n\r",ch);
+    ch->send_to_char("You failed to errect a spell barrier!\n\r");
     if(IS_PC(ch))
     LearnFromMistake(ch, SKILL_SPELL_SHIELD, 0);
     charge_mana(ch, SKILL_SPELL_SHIELD, FALSE);
   } else {
     charge_mana(ch, SKILL_SPELL_SHIELD, TRUE);
-    send_to_char ("You erect a transparent anti-magic sphere about your person.\n\r",ch);
-    act ("$n is suddenly surrounded by a transparent globe of mental force!",TRUE,ch,0,0,TO_ROOM);
+    ch->send_to_char("You erect a transparent anti-magic sphere about your person.\n\r");
+    act("$n is suddenly surrounded by a transparent globe of mental force!",TRUE,ch,0,0,TO_ROOM);
 
     MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_SPELL_SHIELD, 0, 5,
 	       APPLY_RESIST,
@@ -654,7 +648,7 @@ void do_gateway(COMMAND_ARGS)
 
     only_argument(argument,tar_name);
     if (!(target=get_char_vis_world(ch,tar_name,NULL))) {
-	send_to_char ("You cannot open a gateway to someone that does not exist.\n\r",ch);
+	ch->send_to_char("You cannot open a gateway to someone that does not exist.\n\r");
 	return;
     }
 
@@ -665,7 +659,7 @@ void do_gateway(COMMAND_ARGS)
 
     if(!travel_check(ch, target))
     {
-	send_to_char("An unseen force prevents you from opening a gateway.\n\r", ch);
+	ch->send_to_char("An unseen force prevents you from opening a gateway.\n\r");
 	charge_mana(ch, skill, FALSE);
 	return;
     }
@@ -684,7 +678,7 @@ void do_gateway(COMMAND_ARGS)
 
     if(!(gate1=make_mobile(GATE_MOB, VIRTUAL)) || !(gate2=make_mobile(GATE_MOB, VIRTUAL))) {
 	log("screwup in gateway.");
-	send_to_char("Gateways are currently experiencing technical difficulty.\n\r", ch);
+	ch->send_to_char("Gateways are currently experiencing technical difficulty.\n\r");
 	return;
     }
 
@@ -761,7 +755,7 @@ void do_psi_attack (COMMAND_ARGS)
   {
     if (skill==SKILL_THOUGHT_THROW && number(1, 101) < ((GET_MAX_LEVEL(ch) - GET_MAX_LEVEL(victim))/2 + 10) && !IS_IMMORTAL(victim) )
     {
-      send_to_char("You land in a heap on the ground!\n\r", victim);
+      victim->send_to_char("You land in a heap on the ground!\n\r");
       act("Your mental attack flings $N to the ground!\n\r",TRUE,ch,0,victim,TO_CHAR);
       act("$n lands in a crumpled heap on the ground!\n\r",TRUE,victim,0,ch,TO_ROOM);
       SET_POS(victim, POSITION_SITTING);
@@ -828,9 +822,9 @@ void do_brainstorm (COMMAND_ARGS)
     CHAR_IN_CHARLIST(vict, rp->people)
 	if(ch!=vict && !in_group(ch,vict)) {
 	    if(!CanHurt(ch, vict))
-		send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
+		vict->send_to_char( "Some puny mortal tries to hurt you.\n\r");
 	    else if( IS_SET( vict->mob_act, ACT_LIQUID ) )
-		send_to_char( "You twitch uncontrollably, but escape harm.\n\r", vict );
+		vict ->send_to_char( "You twitch uncontrollably, but escape harm.\n\r");
 	    else
 		ch->damage(vict, PsiDamageSave(ch, vict, dam),
 		       SKILL_BRAINSTORM, NULL);

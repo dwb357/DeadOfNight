@@ -5,8 +5,8 @@
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:06 $
-*  $Revision: 1.61.2.1 $
+*  $Date: 2001/12/27 11:02:07 $
+*  $Revision: 1.61.2.1.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -531,7 +531,7 @@ void do_myspells(COMMAND_ARGS)
   
     if (!IS_PC(ch))    
     {
-	send_to_char("You ain't nothin' but a hound-dog.\n\r", ch);
+	ch->send_to_char("You ain't nothin' but a hound-dog.\n\r");
 	return;
     }
 
@@ -539,12 +539,12 @@ void do_myspells(COMMAND_ARGS)
     {
 	if (BestMagicClass(ch) == WARRIOR_LEVEL_IND) 
 	{
-	    send_to_char("Think you had better stick to fighting...\n\r", ch);
+	    ch->send_to_char("Think you had better stick to fighting...\n\r");
 	    return;
 	}
 	else if (BestMagicClass(ch) == THIEF_LEVEL_IND) 
 	{
-	    send_to_char("Think you should stick to robbing and killing...\n\r", ch);
+	    ch->send_to_char("Think you should stick to robbing and killing...\n\r");
 	    return;
 	}
     }
@@ -578,22 +578,22 @@ void do_cast(COMMAND_ARGS)
     if (!IsHumanoid(ch) && !IS_IMMORTAL(ch) &&
 	!(GET_RACE(ch) == RACE_TREANT && IS_SET(ch->mob_act, ACT_POLYSELF)))
     {
-	send_to_char("Sorry, you don't have the right form for that.\n\r",ch);
+	ch->send_to_char("Sorry, you don't have the right form for that.\n\r");
 	return;
     }
   
     if (IS_AFFECTED(ch, AFF_CHARM))
     {
-	send_to_char("Sorry, you can't pull your thoughts together.\n\r", ch);
+	ch->send_to_char("Sorry, you can't pull your thoughts together.\n\r");
 	return;
     }
 
     if (!IS_IMMORTAL(ch)) {
 	if (BestMagicClass(ch) == WARRIOR_LEVEL_IND) {
-	    send_to_char("Think you had better stick to fighting...\n\r", ch);
+	    ch->send_to_char("Think you had better stick to fighting...\n\r");
 	    return;
 	} else if (BestMagicClass(ch) == THIEF_LEVEL_IND) {
-	    send_to_char("Think you should stick to robbing and killing...\n\r", ch);
+	    ch->send_to_char("Think you should stick to robbing and killing...\n\r");
 	    return;
 	}
     }
@@ -605,7 +605,7 @@ void do_cast(COMMAND_ARGS)
   
     /* If there is no chars in argument */
     if (!(*argument)) {
-	send_to_char("Cast which what where?\n\r", ch);
+	ch->send_to_char("Cast which what where?\n\r");
 	return;
     }
   
@@ -613,7 +613,7 @@ void do_cast(COMMAND_ARGS)
 
     if (!*buffer)
     {
-	send_to_char("Your lips do not move, no magic appears.\n\r",ch);
+	ch->send_to_char("Your lips do not move, no magic appears.\n\r");
 	return;
     }
     
@@ -633,48 +633,48 @@ void do_cast(COMMAND_ARGS)
 
     if(!ch->skills)
     {
-	send_to_char("You don't know much, do you?\n\r", ch);
+	ch->send_to_char("You don't know much, do you?\n\r");
     }
     else if(!spell ||
 	    IS_SET(spell->targets, TAR_SONG) ||
 	    IS_SET(spell->targets, TAR_SKILL))
     {
 	switch (number(1,5)){
-	case 1: send_to_char("Bylle Grylle Grop Gryf???\n\r", ch); break;
-	case 2: send_to_char("Olle Bolle Snop Snyf?\n\r",ch); break;
-	case 3: send_to_char("Olle Grylle Bolle Bylle?!?\n\r",ch); break;
-	case 4: send_to_char("Gryffe Olle Gnyffe Snop???\n\r",ch); break;
-	default: send_to_char("Bolle Snylle Gryf Bylle?!!?\n\r",ch); break;
+	case 1: ch->send_to_char("Bylle Grylle Grop Gryf???\n\r"); break;
+	case 2: ch->send_to_char("Olle Bolle Snop Snyf?\n\r"); break;
+	case 3: ch->send_to_char("Olle Grylle Bolle Bylle?!?\n\r"); break;
+	case 4: ch->send_to_char("Gryffe Olle Gnyffe Snop???\n\r"); break;
+	default: ch->send_to_char("Bolle Snylle Gryf Bylle?!!?\n\r"); break;
 	}
     }
     else if(!IS_SET(spell->minimum_position, 1 << GET_POS(ch)))
     {
 	switch(GET_POS(ch)) {
 	case POSITION_SLEEPING :
-	    send_to_char("You dream about great magical powers.\n\r", ch);
+	    ch->send_to_char("You dream about great magical powers.\n\r");
 	    break;
 	case POSITION_RESTING :
-	    send_to_char("You can't concentrate enough while resting.\n\r",ch);
+	    ch->send_to_char("You can't concentrate enough while resting.\n\r");
 	    break;
 	case POSITION_SITTING :
-	    send_to_char("You can't do this sitting!\n\r", ch);
+	    ch->send_to_char("You can't do this sitting!\n\r");
 	    break;
 	default:
-	    send_to_char("It seems like you're in pretty bad shape!\n\r",ch);
+	    ch->send_to_char("It seems like you're in pretty bad shape!\n\r");
 	    break;
 	}
     }
     else if(MOUNTED(ch) && !IS_SET(spell->minimum_position, whMounted))
     {
-	send_to_char("You can't concentrate aboard this beast.\n\r", ch);
+	ch->send_to_char("You can't concentrate aboard this beast.\n\r");
     }
     else if(FIGHTING(ch) && !IS_SET(spell->minimum_position, whFighting))
     {
-	send_to_char("You're a little busy right now.\n\r", ch);
+	ch->send_to_char("You're a little busy right now.\n\r");
     }
     else if(!IS_IMMORTAL(ch) && !CanLearn(ch, spell))
     {
-	send_to_char("Sorry, you can't do that.\n\r", ch);
+	ch->send_to_char("Sorry, you can't do that.\n\r");
     }
     else if((IS_SET(spell->targets, TAR_VIOLENT) &&
 	     ch->check_peaceful("Impolite magic is banned here.\n\r")) ||
@@ -684,7 +684,7 @@ void do_cast(COMMAND_ARGS)
     else if(!IS_IMMORTAL(ch) &&
 	    (GET_MANA(ch) < USE_MANA(ch, spell)))
     {
-	send_to_char("You can't summon enough energy to cast the spell.\n\r", ch);
+	ch->send_to_char("You can't summon enough energy to cast the spell.\n\r");
     }
     else
     {
@@ -709,7 +709,7 @@ void do_cast(COMMAND_ARGS)
 	{			/* 101% is failure */
 	    room_data*	rp = real_roomp(ch->in_room);
 
-	    send_to_char("You lost your concentration!\n\r", ch);
+	    ch->send_to_char("You lost your concentration!\n\r");
 	    use_mana(ch, USE_MANA(ch, spell) / 2);
 	    
 	    if(rp && !IS_SET(rp->room_flags, NO_MAGIC))
@@ -717,7 +717,7 @@ void do_cast(COMMAND_ARGS)
 	}
 	else if(!check_nomagic(ch))
 	{
-	    send_to_char("Ok.\n\r",ch);
+	    ch->send_to_char("Ok.\n\r");
 
 	    spell->cast(GET_LEVEL(ch, BestMagicClass(ch)), ch,
 			argument, SPELL_TYPE_SPELL,
@@ -748,7 +748,7 @@ bool spell_target(char_data* ch,
 	{
 	    if(get_char_room_vis(ch, name) != ch)
 	    {
-		send_to_char("This may only be done to yourself.\n\r",ch);
+		ch->send_to_char("This may only be done to yourself.\n\r");
 		return FALSE;
 	    }
 	    *tar_char = ch;
@@ -760,7 +760,7 @@ bool spell_target(char_data* ch,
 	       ((*tar_char)->attackers > 6 &&
 		ch->fighting != (*tar_char)->Ident()))
 	    {
-		send_to_char("Too much fighting, you can't get a clear shot.\n\r", ch);
+		ch->send_to_char("Too much fighting, you can't get a clear shot.\n\r");
 		return FALSE;
 	    }
 	}
@@ -804,12 +804,12 @@ bool spell_target(char_data* ch,
     }
     else if (targets < TAR_OBJ_INV)
     {
-	send_to_char("Who should this be done to?\n\r", ch);
+	ch->send_to_char("Who should this be done to?\n\r");
 	return FALSE;
     }
     else if(!IS_SET(targets, TAR_OBJ_OPTION))
     {
-	send_to_char("What should this be done to?\n\r", ch);
+	ch->send_to_char("What should this be done to?\n\r");
 	return FALSE;
     }
   
@@ -821,12 +821,12 @@ bool spell_target(char_data* ch,
 	   !CanHurt(ch, *tar_char) &&
 	   IS_SET(targets, TAR_VIOLENT))
 	{
-	    send_to_char("Leave the gods alone!\n\r", ch);
+	    ch->send_to_char("Leave the gods alone!\n\r");
 	    return FALSE;
 	}
 
         if (IS_SET((*tar_char)->mob_act, ACT_LIQUID)) {
-            send_to_char("You can't do anything to that.\n\r", ch);
+            ch->send_to_char("You can't do anything to that.\n\r");
             return FALSE;
         }
 
@@ -834,15 +834,14 @@ bool spell_target(char_data* ch,
 	{
 	    if(IS_SET(targets, TAR_SELF_NONO))
 	    {
-		send_to_char("You can not do this to yourself.\n\r", ch);
+		ch->send_to_char("You can not do this to yourself.\n\r");
 		return FALSE;
 	    }
 	}
 	if(IS_AFFECTED(ch, AFF_CHARM) &&
 	   IS_SET(targets, TAR_VIOLENT) &&
 	   (ch->master == (*tar_char)->Ident())) {
-	    send_to_char("You are afraid that it could harm your master.\n\r",
-			 ch);
+	    ch->send_to_char("You are afraid that it could harm your master.\n\r");
 	    return FALSE;
 	}
     }  
@@ -850,19 +849,19 @@ bool spell_target(char_data* ch,
 	    !IS_SET(targets, TAR_OBJ_OPTION))	/* returning something... */
     {
 	if (IS_SET(targets, TAR_CHAR_WORLD))
-	    send_to_char("Nobody playing by that name.\n\r", ch);
+	    ch->send_to_char("Nobody playing by that name.\n\r");
 	else if (IS_SET(targets, TAR_CHAR_ROOM))
-	    send_to_char("Nobody here by that name.\n\r", ch);
+	    ch->send_to_char("Nobody here by that name.\n\r");
 	else if (IS_SET(targets, TAR_OBJ_INV))
-	    send_to_char("You are not carrying anything like that.\n\r", ch);
+	    ch->send_to_char("You are not carrying anything like that.\n\r");
 	else if (IS_SET(targets, TAR_OBJ_ROOM))
-	    send_to_char("Nothing here by that name.\n\r", ch);
+	    ch->send_to_char("Nothing here by that name.\n\r");
 	else if (IS_SET(targets, TAR_OBJ_WORLD))
-	    send_to_char("Nothing at all by that name.\n\r", ch);
+	    ch->send_to_char("Nothing at all by that name.\n\r");
 	else if (IS_SET(targets, TAR_OBJ_EQUIP))
-	    send_to_char("You are not wearing anything like that.\n\r", ch);
+	    ch->send_to_char("You are not wearing anything like that.\n\r");
 	else if (IS_SET(targets, TAR_OBJ_WORLD))
-	    send_to_char("Nothing at all by that name.\n\r", ch);
+	    ch->send_to_char("Nothing at all by that name.\n\r");
 
 	return FALSE;
     }
@@ -892,7 +891,7 @@ void do_dispel(COMMAND_ARGS)
 	    tar = get_char_vis_world(ch, targ, &count);
 	    if(!tar)
 	    {
-		send_to_char("You can't find that person.\n\r", ch);
+		ch->send_to_char("You can't find that person.\n\r");
 		return;
 	    }
 	}
@@ -911,7 +910,7 @@ void do_dispel(COMMAND_ARGS)
 
 	    if(!si)
 	    {
-		send_to_char("You don't know of that spell.\n\r", ch);
+		ch->send_to_char("You don't know of that spell.\n\r");
 		return;
 	    }
 

@@ -4,8 +4,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:21:13 $
-*  $Revision: 1.28.2.2 $
+*  $Date: 2001/12/27 11:02:05 $
+*  $Revision: 1.28.2.2.2.1 $
 */
 
 #include "config.h"
@@ -159,14 +159,14 @@ void FailCharm(char_data *victim, char_data *ch)
   if (IS_NPC(victim)) {
       ch->StartFight(victim, 0, true);
   } else {
-    send_to_char("You feel charmed, but the feeling fades.\n\r",victim);
+    victim->send_to_char("You feel charmed, but the feeling fades.\n\r");
   }
 }
 
 void FailSleep(char_data *victim, char_data *ch)
 {
   
-  send_to_char("You feel sleepy for a moment,but then you recover\n\r",victim);
+  victim->send_to_char("You feel sleepy for a moment,but then you recover\n\r");
   if (IS_NPC(victim))
     if ((!victim->fighting) && (GET_POS(victim) > POSITION_SLEEPING))
 	ch->StartFight(victim, 0, true);
@@ -175,7 +175,7 @@ void FailSleep(char_data *victim, char_data *ch)
 
 void FailPara(char_data *victim, char_data *ch)
 {
-  send_to_char("You feel frozen for a moment,but then you recover\n\r",victim);
+  victim->send_to_char("You feel frozen for a moment,but then you recover\n\r");
   if (IS_NPC(victim))
     if ((!victim->fighting) && (GET_POS(victim) > POSITION_SLEEPING))
 	ch->StartFight(victim, 0, true);
@@ -183,7 +183,7 @@ void FailPara(char_data *victim, char_data *ch)
 
 void FailCalm(char_data *victim, char_data *ch)
 {
-    send_to_char("You feel happy and easygoing, but the effect soon fades.\n\r",victim);
+    victim->send_to_char("You feel happy and easygoing, but the effect soon fades.\n\r");
     if (IS_NPC(victim))
 	ch->StartFight(victim, 0, true);
 }
@@ -194,7 +194,7 @@ int summon_check(char_data* ch)
 
     if(IS_SET(rp->room_flags, NO_SUMMON))
     {
-	send_to_char("A mysterious force prevents your summoning\n\r", ch);
+	ch->send_to_char("A mysterious force prevents your summoning\n\r");
 	return 1;
     }
 
@@ -212,26 +212,26 @@ void identify(char_data* ch, obj_data* obj)
 	buf3[MAX_STRING_LENGTH];
  
 
-    send_to_char("You feel informed:\n\r", ch);
+    ch->send_to_char("You feel informed:\n\r");
    
     print_ch(ch, "Object '%s', Item type: ", OBJ_NAME(obj));
     sprinttype(GET_ITEM_TYPE(obj),item_types,buf);
-    send_to_char(buf, ch);
-    send_to_char("\n\r", ch);
+    ch->send_to_char(buf);
+    ch->send_to_char("\n\r");
    
-    send_to_char("Item is: ", ch);
+    ch->send_to_char("Item is: ");
     sprintbit( obj->extra_flags,extra_bits,buf);
-    send_to_char(buf, ch);
-    send_to_char("\n\r", ch);
+    ch->send_to_char(buf);
+    ch->send_to_char("\n\r");
 
     print_ch(ch, "Level: %d  Rest: ", obj->level);
     if(!obj->rest_flags)
-	send_to_char("NONE\n\r", ch);
+	ch->send_to_char("NONE\n\r");
     else
     {
 	sprintbit(obj->rest_flags, rest_bits, buf);
-	send_to_char(buf, ch);
-	send_to_char("\n\r", ch);
+	ch->send_to_char(buf);
+	ch->send_to_char("\n\r");
     }
   
     print_ch(ch,"Weight: %ld, Value: %ld, Rent cost: %ld\n\r",
@@ -302,7 +302,7 @@ void identify(char_data* ch, obj_data* obj)
     for (aff = obj->affected, i=0 ; i<MAX_OBJ_AFFECT ; aff++, i++) {
 	if((aff->location != APPLY_NONE) && (aff->modifier != 0)) {
 	    if (!found) {
-		send_to_char("Can affect you as:\n\r", ch);
+		ch->send_to_char("Can affect you as:\n\r");
 		found = TRUE;
 	    }
 

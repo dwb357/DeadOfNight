@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.9 $
+*  $Date: 2001/12/27 11:02:06 $
+*  $Revision: 1.9.4.1 $
 */
 #include "config.h"
 
@@ -66,20 +66,20 @@ int can_do(struct char_data *ch, int skill, bool quiet, bool concentration)
     if(concentration && ch->timers[CRAFT_TIMER])
     {
 	if(!quiet)
-	    send_to_char("You're way too busy right now.\n\r", ch);
+	    ch->send_to_char("You're way too busy right now.\n\r");
 	return false;
     }
 
     if (IS_AFFECTED(ch, AFF_CHARM) && (skill != SKILL_DUAL_WIELD))
     {
 	if(!quiet)
-	    send_to_char("You are too indecisive to do it.\n\r",ch);
+	    ch->send_to_char("You are too indecisive to do it.\n\r");
 	return(FALSE);
     }
 
     if (!ch->skills || !ch->skills[skill].learned) {
 	if(!quiet)
-	    send_to_char("You lack the training to do it.\n\r",ch);
+	    ch->send_to_char("You lack the training to do it.\n\r");
 	return(FALSE);
     }
 
@@ -92,19 +92,19 @@ int can_do(struct char_data *ch, int skill, bool quiet, bool concentration)
 
     if (!flag) {
 	if(!quiet)
-	    send_to_char("You've lost the ability to do this skill.\n\r", ch);
+	    ch->send_to_char("You've lost the ability to do this skill.\n\r");
 	return (FALSE);
     }
 
     if (IS_SET(ability->targets,TAR_VIOLENT) && ch->check_peaceful("")) {
 	if(!quiet)
-	    send_to_char("It is too peaceful here for such an action.\n\r", ch);
+	    ch->send_to_char("It is too peaceful here for such an action.\n\r");
 	return (FALSE);
     }
 
     if (GET_MANA(ch) < ability->min_usesmana) {
 	if(!quiet)
-	    send_to_char("You don't have the mental strength to do it.\n\r",ch);
+	    ch->send_to_char("You don't have the mental strength to do it.\n\r");
 	return (FALSE);
     }
 
@@ -125,7 +125,7 @@ struct char_data *set_target(struct char_data *ch, const char *arg, int skill)
     return (NULL);
 
   if (victim->in_room != ch->in_room) {
-    send_to_char("Your victim is no longer here.\n\r", ch);
+    ch->send_to_char("Your victim is no longer here.\n\r");
     return (NULL);
   }
 

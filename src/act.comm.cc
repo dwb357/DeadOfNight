@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.26 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:23 $
+*  $Revision: 1.27 $
  ************************************************************************* */
 
 #include "config.h"
@@ -36,7 +36,7 @@ void do_say(COMMAND_ARGS)
 	argument++;
     
     if (!*argument)
-	send_to_char("Yes, but WHAT do you want to say?\n\r", ch);
+	ch->send_to_char("Yes, but WHAT do you want to say?\n\r");
     else
     {
 	act("$n says '$T'",
@@ -58,7 +58,7 @@ void tell_one(struct char_data *ch, struct char_data *vict,
     
   if (ch == vict) {
     if(!groupflag)
-      send_to_char("You try to tell yourself something.\n\r", ch);
+      ch->send_to_char("You try to tell yourself something.\n\r");
     return;
   } else if (GET_POS(vict) == POSITION_SLEEPING)	{
     if(!groupflag)
@@ -69,29 +69,29 @@ void tell_one(struct char_data *ch, struct char_data *vict,
 	      (GET_TRUST(ch) < GET_TRUST(vict))))
   {
     if(!groupflag)
-      send_to_char("Sorry, that player is ignoring tells and can't hear you.\n\r",ch);
+      ch->send_to_char("Sorry, that player is ignoring tells and can't hear you.\n\r");
 	
     return;
   } else if (IS_NPC(vict) && !(vict->desc)) {
     if(!groupflag)
-      send_to_char("No-one by that name here..\n\r", ch);
+      ch->send_to_char("No-one by that name here..\n\r");
     return;
   } else if (!vict->desc) {
     if(!groupflag)
-      send_to_char("They can't hear you, link dead.\n\r", ch);
+      ch->send_to_char("They can't hear you, link dead.\n\r");
     return;
   }
     
   if (check_soundproof(vict)) {
     if(!groupflag)
-      send_to_char("They can't hear you.\n\r", ch);
+      ch->send_to_char("They can't hear you.\n\r");
     return;
   }
     
   if(IS_WRITING(vict))
   {
     if(!groupflag)
-      send_to_char("That person is writing a message, and can't hear you.\n\r", ch);
+      ch->send_to_char("That person is writing a message, and can't hear you.\n\r");
     return;
   }
 
@@ -117,7 +117,7 @@ void tell_one(struct char_data *ch, struct char_data *vict,
     snprintf(buf2,sizeof(buf2),"tells %s '%s'\n\r", who, message);
     strn_cat(buf,buf2,sizeof(buf));
   }
-  send_to_char(buf, vict);
+  vict->send_to_char(buf);
     
   if(IS_AFK(vict))
   {
@@ -133,11 +133,11 @@ void tell_one(struct char_data *ch, struct char_data *vict,
   {
       if(!IS_GOD(ch))
       {
-	  send_to_char("Your NOTELL has been disabled.\n\r", ch);
+	  ch->send_to_char("Your NOTELL has been disabled.\n\r");
 	  REMOVE_BIT(ch->flags, PLR_NOTELL);
       }
       else
-	  send_to_char("Your NOTELL is still on.\n\r", ch);
+	  ch->send_to_char("Your NOTELL is still on.\n\r");
   }
 }
 
@@ -147,7 +147,7 @@ void do_tell_group(COMMAND_ARGS)
 
     if(!IS_AFFECTED(ch, AFF_GROUP))
     {
-	send_to_char("You should try to join a group first.\n\r", ch);
+	ch->send_to_char("You should try to join a group first.\n\r");
 	return;
     }
 
@@ -156,7 +156,7 @@ void do_tell_group(COMMAND_ARGS)
 
     if(!*argument)
     {
-      send_to_char("Tell them what?\n\r", ch);
+      ch->send_to_char("Tell them what?\n\r");
       return;
     }
     
@@ -187,11 +187,11 @@ void do_tell(COMMAND_ARGS)
     {
 	if(!ch->reply_to)
 	{
-	    send_to_char("Nobody's bothered you recently.\n\r", ch);
+	    ch->send_to_char("Nobody's bothered you recently.\n\r");
 	}
 	else if(!(vict = FindChar(ch->reply_to)))
 	{
-	    send_to_char("They don't seem to be around any more.\n\r", ch);
+	    ch->send_to_char("They don't seem to be around any more.\n\r");
 	    ch->reply_to = 0;
 	}
 	else
@@ -200,7 +200,7 @@ void do_tell(COMMAND_ARGS)
 		argument++;
 	    if(!*argument)
 	    {
-		send_to_char("But what do you want to tell them?\n\r", ch);
+		ch->send_to_char("But what do you want to tell them?\n\r");
 		return;
 	    }
 	    
@@ -213,12 +213,12 @@ void do_tell(COMMAND_ARGS)
 	half_chop(argument,name,message);
 	
 	if(!*name || !*message) {
-	    send_to_char("Who do you wish to tell what??\n\r", ch);
+	    ch->send_to_char("Who do you wish to tell what??\n\r");
 	}
 	else if(!strcmp(name, "group")) {
 	    do_tell_group(ch, message, -1);
 	} else if (!(vict = get_char_vis(ch, name))) {
-	    send_to_char("No-one by that name here..\n\r", ch);
+	    ch->send_to_char("No-one by that name here..\n\r");
 	} else {
 	    if(ch != vict)
 		vict->reply_to = ch->Ident();
@@ -241,13 +241,13 @@ void do_whisper(COMMAND_ARGS)
     half_chop(argument,name,message);
     
     if(!*name || !*message)
-	send_to_char("Who do you want to whisper to.. and what??\n\r", ch);
+	ch->send_to_char("Who do you want to whisper to.. and what??\n\r");
     else if (!(vict = get_char_room_vis(ch, name)))
-	send_to_char("No-one by that name here..\n\r", ch);
+	ch->send_to_char("No-one by that name here..\n\r");
     else if (vict == ch) {
 	act("$n whispers quietly to $mself.",FALSE,ch,0,0,TO_ROOM);
-	send_to_char
-	    ("You can't seem to get your mouth close enough to your ear...\n\r",ch);
+	ch->send_to_char
+	    ("You can't seem to get your mouth close enough to your ear...\n\r");
     }  else    {
 	if (check_soundproof(vict))
 	    return;
@@ -287,12 +287,12 @@ void do_ask(COMMAND_ARGS)
     half_chop(argument,name,message);
     
     if(!*name || !*message)
-	send_to_char("Who do you want to ask something.. and what??\n\r", ch);
+	ch->send_to_char("Who do you want to ask something.. and what??\n\r");
     else if (!(vict = get_char_room_vis(ch, name)))
-	send_to_char("No-one by that name here..\n\r", ch);
+	ch->send_to_char("No-one by that name here..\n\r");
     else if (vict == ch)	{
 	act("$n quietly asks $mself a question.",FALSE,ch,0,0,TO_ROOM);
-	send_to_char("You think about it for a while...\n\r", ch);
+	ch->send_to_char("You think about it for a while...\n\r");
     }  else	{
 	if (check_soundproof(vict))
 	    return;
@@ -331,12 +331,12 @@ void do_write(COMMAND_ARGS)
 	return;
     
     if (!*papername)  /* nothing was delivered */    {   
-	send_to_char("write (on) papername (with) penname.\n\r", ch);
+	ch->send_to_char("write (on) papername (with) penname.\n\r");
 	return;
     }
     
     if (!*penname) {
-	send_to_char("write (on) papername (with) penname.\n\r", ch);
+	ch->send_to_char("write (on) papername (with) penname.\n\r");
 	return;
     }
     if (!(paper = get_obj_in_list_vis(ch, papername, ch->carrying)))	{
@@ -354,11 +354,11 @@ void do_write(COMMAND_ARGS)
     } else if (paper->type_flag != ITEM_NOTE)    {
 	act("You can't write on $p.", FALSE, ch, paper, 0, TO_CHAR);
     } else if (paper->action_description) {
-	send_to_char("There's something written on it already.\n\r", ch);
+	ch->send_to_char("There's something written on it already.\n\r");
 	return;
     } else {
 	/* we can write - hooray! */
-	send_to_char("Ok.. go ahead and write.. end the note with a @.\n\r", ch);
+	ch->send_to_char("Ok.. go ahead and write.. end the note with a @.\n\r");
 	act("$n begins to jot down a note.", TRUE, ch, 0,0,TO_ROOM);
 	paper->action_description = "";
 	ch->desc->sstr = &paper->action_description;
@@ -368,5 +368,5 @@ void do_write(COMMAND_ARGS)
 
 void do_more(COMMAND_ARGS)
 {
-    send_to_char("use \"set continuous\" instead\n\r", ch);
+    ch->send_to_char("use \"set continuous\" instead\n\r");
 }

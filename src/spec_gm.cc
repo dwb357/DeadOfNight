@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
  *  $Author: smith $
- *  $Date: 2001/12/09 14:23:27 $
- *  $Revision: 1.41 $
+ *  $Date: 2001/12/27 11:02:07 $
+ *  $Revision: 1.41.4.1 $
  */
 
 #include "config.h"
@@ -84,7 +84,7 @@ int GuildMaster(struct char_data* mast, struct char_data* ch,
 		if(GET_LEVEL(ch, clss) < max)
 		    GainLevel(ch, clss, mast);
 		else
-		    send_to_char("I cannot train you.\n\r", ch);
+		    ch->send_to_char("I cannot train you.\n\r");
 		break;
 
 	    case 170:
@@ -111,14 +111,13 @@ int GuildMaster(struct char_data* mast, struct char_data* ch,
 int GainLevel(struct char_data *ch, int clss, struct char_data* mast)
 {
     if (IS_NPC(ch)) {
-        send_to_char(
-"Perhaps you should return to your original form first.\n\r", ch);
+        ch->send_to_char("Perhaps you should return to your original form first.\n\r");
 	return TRUE;
     }
 
     if(GET_LEVEL(ch, clss) == MAX_LEVEL)
     {
-	send_to_char("You've learned all there is to learn.\n\r", ch);
+	ch->send_to_char("You've learned all there is to learn.\n\r");
 	return TRUE;
     }
 
@@ -126,13 +125,13 @@ int GainLevel(struct char_data *ch, int clss, struct char_data* mast)
 
     if (GET_EXP(ch) < exp)
     {
-	send_to_char("You haven't got enough experience!\n\r",ch);
+	ch->send_to_char("You haven't got enough experience!\n\r");
 	return TRUE;
     }
     
     GET_EXP(ch) -= exp;
 
-    send_to_char("You raise a level\n\r", ch);
+    ch->send_to_char("You raise a level\n\r");
     ch->advance_level(clss);
 
     {
@@ -188,7 +187,7 @@ void PracSpell(struct char_data* ch, int max, int clss, char* arg)
     
     if(IS_NPC(ch))
     {
-	send_to_char("I don't teach monsters.\n\r", ch);
+	ch->send_to_char("I don't teach monsters.\n\r");
 	return;
     }
     
@@ -196,20 +195,20 @@ void PracSpell(struct char_data* ch, int max, int clss, char* arg)
        (spell->min_level[clss] > max) ||
        (spell->targets & TAR_NOTEACH))
     {
-	send_to_char("I don't know of that skill\n\r", ch);
+	ch->send_to_char("I don't know of that skill\n\r");
 	return;
     }
     
     if(!spell->min_level[clss] ||
        spell->min_level[clss] > GET_LEVEL(ch, clss))
     {
-	send_to_char("You don't know of that skill\n\r", ch);
+	ch->send_to_char("You don't know of that skill\n\r");
 	return;
     }
 
     if(ch->spells_to_learn <= 0)
     {
-	send_to_char("You don't seem to be able to practice now.\n\r", ch);
+	ch->send_to_char("You don't seem to be able to practice now.\n\r");
 	return;
     }
 
@@ -220,18 +219,18 @@ void PracSpell(struct char_data* ch, int max, int clss, char* arg)
 
     if(ch->skills[number].learned >= max)
     { 
-        send_to_char("I can teach you no more, you are as learned as can be.\n\r", ch);
+        ch->send_to_char("I can teach you no more, you are as learned as can be.\n\r");
         return;
     }
 
-    send_to_char("You practice a while...\n\r", ch);
+    ch->send_to_char("You practice a while...\n\r");
     ch->spells_to_learn--;
 
     percent = ch->skills[number].learned + int_app[GET_INT(ch)].learn;
     ch->skills[number].learned = min(max, percent);
     
     if (ch->skills[number].learned >= max)
-	send_to_char("You are now learned in this area.\n\r", ch);
+	ch->send_to_char("You are now learned in this area.\n\r");
 }
 
 /*** smart procs for guildmasters ***/
@@ -421,7 +420,7 @@ void do_practice(COMMAND_ARGS)
   
     if (!argument || (clss = WhichClass(*argument)) < 0)
     {
-	send_to_char("Which class? Try <m|c|w|t|p|d|s|r|h|b>\n\r",ch);
+	ch->send_to_char("Which class? Try <m|c|w|t|p|d|s|r|h|b>\n\r");
 	return;
     }
   

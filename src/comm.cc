@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:03 $
-*  $Revision: 1.55.2.1 $
+*  $Date: 2001/12/27 11:02:04 $
+*  $Revision: 1.55.2.1.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -620,8 +620,7 @@ void close_socket(descriptor_data *d)
   
     if ((snoop_targ=FindChar(d->snoop.snoop_by)))
     {
-	send_to_char("Your victim is no longer among us.\n\r",
-		     snoop_targ);
+	snoop_targ->send_to_char("Your victim is no longer among us.\n\r");
 	snoop_targ->desc->snoop.snooping = 0;
     }
     
@@ -693,11 +692,10 @@ void nonblock(int s)
 
 
 
-void send_to_char(const char *messg, char_data *ch)
+void char_data::send_to_char(const char *messg)
 {
-  if (ch)
-     if (ch->desc && messg)
-       	write_to_q(messg, &ch->desc->output);
+    if (desc && messg)
+       	write_to_q(messg, &desc->output);
 }
 
 
@@ -954,7 +952,7 @@ void act_to_char(char_data* to, const char* str, int hide_invisible,
 
     strcat(buf, "\n\r");
 
-    send_to_char(buf, to);
+    to->send_to_char(buf);
 }
 
 void act(const char *str, int hide_invisible, char_data *ch,
@@ -1386,8 +1384,7 @@ void char_data::check_idling()
 	    stop_fighting();
 	    do_save(this, "", 0);
 	    act("$n disappears into the void.", TRUE, this, 0, 0, TO_ROOM);
-	    send_to_char("You have been idle, and are pulled into a void.\n\r",
-			 this);
+	    send_to_char("You have been idle, and are pulled into a void.\n\r");
 	    char_from_room();
 	    char_to_room(ROOM_VOID);	/* Into room number 1 */
 	}

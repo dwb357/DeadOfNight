@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/25 14:03:42 $
-*  $Revision: 1.38.2.1 $
+*  $Date: 2001/12/27 11:02:06 $
+*  $Revision: 1.38.2.1.2.1 $
 */
 #include "config.h"
 
@@ -49,8 +49,7 @@ public:
 	if(ch->fighting || GET_POS(ch)!=POSITION_RESTING ||
 	   !IS_AFFECTED(ch, AFF_MEDITATE))
 	{
-	    send_to_char("Your god is pleased and rewards your devotion.\n\r", 
-			 ch);
+	    ch->send_to_char("Your god is pleased and rewards your devotion.\n\r");
 	}
 
 	delete this;
@@ -64,27 +63,25 @@ void do_prayer (COMMAND_ARGS)
 
     if (HasClass(ch, CLASS_PALADIN) && GET_ALIGNMENT(ch) < 350)
     {
-	send_to_char("Your god will not reward such wicked behaviour.\n\r", 
-		     ch);
+	ch->send_to_char("Your god will not reward such wicked behaviour.\n\r");
 	return;
     }
 
     if(IS_SET(ch->affected_by, AFF_MEDITATE))
     {
-	send_to_char("You are already deep in prayer.\n\r", ch);
+	ch->send_to_char("You are already deep in prayer.\n\r");
 	return;
     }
 
     if ( ch->skills[SKILL_PRAYER].learned < dice (1,101) ) {
-	send_to_char("You attempt to pray to your deity, but lose focus.\n\r",
-		     ch);
+	ch->send_to_char("You attempt to pray to your deity, but lose focus.\n\r");
 	if(IS_PC(ch))
 	    LearnFromMistake(ch, SKILL_PRAYER, 0);
     }
     else
     {
 	ch->position = POSITION_RESTING; /* is meditating */
-	send_to_char("You kneel, lowering your head, and begin praying to your deity.\n\r",ch);
+	ch->send_to_char("You kneel, lowering your head, and begin praying to your deity.\n\r");
 	act ("$n kneels, lowering $s head, and begins praying to $s deity.",TRUE,ch,0,0,TO_ROOM);
 
 	prayer_event* ev = new prayer_event(ch);
@@ -212,14 +209,14 @@ public:
 		    DamageEpilog(NULL, ch, DEATH_GOD_PROT);
 		}
 		else if(IS_SET(rp->room_flags, CIVILIZED))
-		    send_to_char("Nothing happens.\n\r", ch);
+		    ch->send_to_char("Nothing happens.\n\r");
 		else
 		    REMOVE_BIT(rp->room_flags, SACRED);
 	    }
 	    else
 	    {
 		if(IS_SET(rp->room_flags, CIVILIZED))
-		    send_to_char("Nothing happens.\n\r", ch);
+		    ch->send_to_char("Nothing happens.\n\r");
 		else
 		    SET_BIT(rp->room_flags, SACRED);
 
@@ -241,13 +238,13 @@ void do_consecrate(COMMAND_ARGS)
     
     if(!rp)
     {
-	send_to_char("Where are you anyway?\n\r", ch);
+	ch->send_to_char("Where are you anyway?\n\r");
 	print_log("Consecrate used by %s in unknown room %d",
 		  GET_NAME(ch), ch->in_room);
     }
     else if(IS_SET(rp->room_flags, SACRED))
     {
-	send_to_char("This is already holy ground.\n\r", ch);
+	ch->send_to_char("This is already holy ground.\n\r");
     }
     else if(!can_do(ch, SKILL_CONSECRATE, false))
 	;
@@ -266,13 +263,13 @@ void do_desecrate(COMMAND_ARGS)
     
     if(!rp)
     {
-	send_to_char("Where are you anyway?\n\r", ch);
+	ch->send_to_char("Where are you anyway?\n\r");
 	print_log("Desecrate used by %s in unknown room %d",
 		  GET_NAME(ch), ch->in_room);
     }
     else if(!IS_SET(rp->room_flags, SACRED))
     {
-	send_to_char("This is not holy ground.\n\r", ch);
+	ch->send_to_char("This is not holy ground.\n\r");
     }
     else
     {
@@ -345,18 +342,18 @@ void do_last_rite(COMMAND_ARGS)
     
     if(!rp)
     {
-	send_to_char("Where are you anyway?\n\r", ch);
+	ch->send_to_char("Where are you anyway?\n\r");
 	print_log("last rite used by %s in unknown room %d",
 		  GET_NAME(ch), ch->in_room);
     }
     else if(!can_do(ch, SKILL_LAST_RITE, false))
 	;
     else if((corpse = get_obj_in_list_vis(ch, argument, rp->contents)) == NULL)
-	send_to_char("You can't seem to find it.\n\r", ch);
+	ch->send_to_char("You can't seem to find it.\n\r");
     else if(corpse->type_flag != ITEM_CONTAINER ||
 	    corpse->value[3] == 0 ||
 	    strncmp(corpse->name, "corpse ", 7))
-	send_to_char("You can only give last rites to corpses.\n\r", ch);
+	ch->send_to_char("You can only give last rites to corpses.\n\r");
     else
     {
 	last_rite* evt = new last_rite(ch, corpse);

@@ -448,7 +448,7 @@ public:
     
     // from comm.h
     void check_idling();
-    
+    void send_to_char(const char* messg);
     // from db.h
     void clear_aliases(); // notused??
     void reset_char();
@@ -477,6 +477,7 @@ public:
     void SetAttributes();
     int default_ac();
     int getstring(char** string, FILE* fp);
+    
     // from db.player.cc - needed so they can access file_version
     int getsstring(sstring_t& string, FILE* fp);
     int getobject(obj_data** objP, obj_data* cont, object_map* map, FILE* fp);

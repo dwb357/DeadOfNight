@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:21:13 $
-*  $Revision: 1.29.2.3 $
+*  $Date: 2001/12/27 11:02:06 $
+*  $Revision: 1.29.2.3.2.1 $
 */
 #include "config.h"
 
@@ -61,7 +61,7 @@ void do_bleed(COMMAND_ARGS)
 		    FIND_OBJ_ROOM | FIND_OBJ_EQUIP,
 		    ch, &vict, &corpse) == 0)
     {
-	send_to_char("They don't seem to be around.\n\r", ch);
+	ch->send_to_char("They don't seem to be around.\n\r");
 	return;
     }
 
@@ -72,7 +72,7 @@ void do_bleed(COMMAND_ARGS)
     // gotta be hungry and thirsty
     if(GET_COND(ch, THIRST) > 23)
     {
-	send_to_char("You are too full to bleed anybody.\n\r", ch);
+	ch->send_to_char("You are too full to bleed anybody.\n\r");
 	return;
     }
 
@@ -81,20 +81,19 @@ void do_bleed(COMMAND_ARGS)
     {
 	if(GET_MAX_LEVEL(ch) > 10) 
 	{
-	    send_to_char("You're too proud to drink from something dead.\n\r",
-			 ch);
+	    ch->send_to_char("You're too proud to drink from something dead.\n\r");
 	    return;
 	}
 
 	if(!IsCorpse(corpse)) 
 	{
-	    send_to_char("You can only bleed corpses.\n\r", ch);
+	    ch->send_to_char("You can only bleed corpses.\n\r");
 	    return;
 	}
 
 	if(corpse->value[3] > 1)
 	{
-	    send_to_char("That one's already been bled.\n\r", ch);
+	    ch->send_to_char("That one's already been bled.\n\r");
 	    return;
 	}
 
@@ -118,14 +117,14 @@ void do_bleed(COMMAND_ARGS)
 
     if(vict == ch)
     {
-	send_to_char("You can't reach your neck.\n\r", ch);
+	ch->send_to_char("You can't reach your neck.\n\r");
 	return;
     }
 
     // can't bleed immortals...
     if(!CanHurt(ch, vict))
     {
-	send_to_char("Leave the gods alone.\n\r", ch);
+	ch->send_to_char("Leave the gods alone.\n\r");
 	return;
     }
 
@@ -200,13 +199,13 @@ void do_shapeshift(COMMAND_ARGS)
 
     if(GET_MANA(ch) < 30)
     {
-	send_to_char("You don't have enough mana.\n\r", ch);
+	ch->send_to_char("You don't have enough mana.\n\r");
 	return;
     }
 
     if(ch->orig)
     {
-	send_to_char("You must return before assuming another shape.\n\r", ch);
+	ch->send_to_char("You must return before assuming another shape.\n\r");
 	return;
     }
 
@@ -221,19 +220,19 @@ void do_shapeshift(COMMAND_ARGS)
 	vnum = VAMPIRE_MIST;
     else
     {
-	send_to_char("You must shift into a wolf, bat, or mist.\n\r", ch);
+	ch->send_to_char("You must shift into a wolf, bat, or mist.\n\r");
 	return;
     }
 
     if(FIGHTING(ch) && vnum != VAMPIRE_MIST)
     {
-	send_to_char("During combat you can only shapeshift to mist.\n\r", ch);
+	ch->send_to_char("During combat you can only shapeshift to mist.\n\r");
 	return;
     }
 
     if(number(1, 100) > ch->skills[SKILL_SHAPESHIFT].learned)
     {
-	send_to_char("You fail to change your form.\n\r", ch);
+	ch->send_to_char("You fail to change your form.\n\r");
 	LearnFromMistake(ch, SKILL_SHAPESHIFT, FALSE);
 
 	use_mana(ch, 15);
@@ -294,7 +293,7 @@ void do_shapeshift(COMMAND_ARGS)
 
     act("Your form blurs into that of $N.", TRUE, ch, 0, mob, TO_CHAR);
     if( dropped_stuff)
-	send_to_char("You lose your grip on your belongings.\n\r",ch);
+	ch->send_to_char("You lose your grip on your belongings.\n\r");
     act("$n's form blurs into that of $N.", TRUE, ch, 0, mob, TO_ROOM);
 
     push_character(ch, mob);
@@ -349,7 +348,7 @@ int vampire_mist(char_data* targ, char_data* ch,
 	if(*x == cmd)
 	    return FALSE;
 
-    send_to_char("You can't do much in this form.\n\r", targ);
+    targ->send_to_char("You can't do much in this form.\n\r");
 
     return (TRUE);
 }
@@ -443,7 +442,7 @@ public:
 		    send_to_char(buf, i->character);
 		    if(CheckColor(i->character))
 			send_to_char(ANSI_NORMAL, i->character);
-		    send_to_char("\n\r", i->character);
+		    i->character->send_to_char("\n\r");
 		}
 	    } END;
 */
