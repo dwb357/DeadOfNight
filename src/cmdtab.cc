@@ -1,17 +1,17 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/09/07 11:51:56 $
-*  $Revision: 1.88 $
+*  $Author: sedmonds $
+*  $Date: 2001/09/26 17:29:02 $
+*  $Revision: 1.89 $
  */
 
 #include "config.h"
 
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
-#include <ctype.h>
+#include <cctype>
 
 #include "structs.h"
 #include "parse.h"

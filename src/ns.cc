@@ -6,14 +6,14 @@
 *  Usage: contains functions ns lookup and ident
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.21 $
+*  $Date: 2001/04/19 03:19:31 $
+*  $Revision: 1.22 $
 **************************************************************************/
 
 #include "config.h"
 
-#include <stdio.h>
-#include <stdlib.h>
+#include <cstdio>
+#include <cstdlib>
 #include <sys/wait.h>
 #include <unistd.h>
 #include <netinet/in.h>

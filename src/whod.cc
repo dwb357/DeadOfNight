@@ -7,8 +7,8 @@
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2000/10/18 03:36:56 $						  *
-*  $Revision: 1.10.2.1 $							  *
+*  $Date: 2000/10/18 23:16:53 $						  *
+*  $Revision: 1.11 $							  *
 \************************************************************************/
 
 #include "config.h"
@@ -20,14 +20,14 @@
 #include <netinet/in.h>
 #include <sys/time.h>
 #include <signal.h>
-#include <stdio.h>
+#include <cstdio>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 #if USE_unistd
 #include <unistd.h>
 #endif
-#include <ctype.h>
+#include <cctype>
 
 #include "structs.h"
 #include "utils.h"

@@ -4,15 +4,15 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/12/04 04:38:23 $
-*  $Revision: 1.78 $
+*  $Author: smith $
+*  $Date: 2001/12/08 13:13:20 $
+*  $Revision: 1.79 $
 **************************************************************************/
 
 #include "config.h"
 
-#include <stdio.h>
-#include <stdlib.h>
+#include <cstdio>
+#include <cstdlib>
 
 #include "structs.h"
 #include "db.h"

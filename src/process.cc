@@ -6,23 +6,23 @@
 *  Usage: Contains routines to handle separate processes
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:36 $
-*  $Revision: 1.13.2.1 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.14 $
 ************************************************************************ */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <stdlib.h>
+#include <cstdio>
+#include <cstdlib>
 #include <sys/wait.h>
 #include <unistd.h>
 #include <fcntl.h>
-#include <stdarg.h>
+#include <cstdarg>
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/signal.h>
 #if USE_errno
-#include <errno.h>
+#include <cerrno>
 #endif
 
 #include <sys/types.h>

@@ -4,18 +4,18 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:57 $
+*  $Revision: 1.178 $
 ************************************************************************* */
 
 #include "config.h"
 #include "structs.h"
 
-#include <stdio.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cctype>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 #if USE_unistd
 #include <unistd.h>
@@ -1021,7 +1021,7 @@ void do_stat(COMMAND_ARGS)
             zone=&zone_table[rm->zone];
         sb.append(zone->name);
         sb.append("\n\r");
-        vector<reset_com>::iterator comm;
+        vector<reset_com, ptrfree>::iterator comm;
         for(comm = zone->cmd.begin(); comm != zone->cmd.end(); ++comm) 
         {
             sb.printf("%c %d %d %d %d \n\r",
@@ -3592,7 +3592,7 @@ void do_show(COMMAND_ARGS)
     argument = one_argument(argument, buf);
     
     if (is_abbrev(buf, "zones")) {
-	vector<zone_data>::iterator	zd;
+	vector<zone_data, collectable>::iterator	zd;
 	int				zone = 0;
 
 	bottom = 0;
@@ -3940,7 +3940,7 @@ void CreateOneRoom(dword loc_nr)
     
     rp->number = loc_nr;
     if(zone_table.size() > 0) {
-	vector<zone_data>::iterator it;
+	vector<zone_data, collectable>::iterator it;
 
 	/* OBS: Assumes ordering of input rooms */
 	for(it = zone_table.begin() ;

@@ -4,12 +4,12 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.11 $
  */
 
-#include <stdio.h>
+#include <cstdio>
 
 class sstring_ref;
 

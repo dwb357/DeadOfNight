@@ -1,15 +1,15 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/10/06 10:22:44 $
-*  $Revision: 1.71 $
+*  $Author: sedmonds $
+*  $Date: 2001/10/06 10:26:14 $
+*  $Revision: 1.72 $
 */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <assert.h>
+#include <cstdio>
+#include <cassert>
 
 #include "structs.h"
 #include "utils.h"

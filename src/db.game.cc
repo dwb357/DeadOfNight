@@ -2,14 +2,14 @@
  * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:31 $
-*  $Revision: 1.3.2.1 $
+*  $Date: 1999/12/08 08:57:14 $
+*  $Revision: 1.4 $
 ************************************************************************* */
 
 #include "config.h"
 
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
     
 #include "structs.h"

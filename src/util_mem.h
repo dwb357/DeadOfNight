@@ -4,12 +4,12 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.9 $
 */
 
-#include <stdio.h>
+#include <cstdio>
 
 void* __debug_calloc(size_t, int, const char*, int);
 void* __debug_realloc(void*, size_t, int, const char*, int);
@@ -74,6 +74,6 @@ do { \
 
 #endif
 
-#include <limits.h>
+#include <climits>
 
 #endif

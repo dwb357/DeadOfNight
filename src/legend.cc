@@ -1,16 +1,16 @@
 /*
 *  Legend.cc - based off hero.cc - Gareth Pearce
 *  $Author: dwb $
-*  $Date: 2001/09/24 20:22:16 $
-*  $Revision: 1.2 $
+*  $Date: 2001/10/22 17:08:41 $
+*  $Revision: 1.3 $
 */
 #include "config.h"
 
-#include <stdio.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cctype>
 #include <time.h>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 #if USE_unistd
 #include <unistd.h>
@@ -85,6 +85,12 @@ static int legends_changed;
 bool operator!=(legend_info& info, char_data* ch)
 {
     return info.name != ch->name;
+}
+
+/* g++ 3 uses == for find instead of != */
+bool operator==(legend_info& info, char_data* ch)
+{
+    return info.name == ch->name;
 }
 
 void remove_char_from_legend_list(char_data* ch)

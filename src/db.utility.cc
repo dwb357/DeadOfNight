@@ -2,16 +2,16 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/31 07:02:52 $
-*  $Revision: 1.29.2.2 $
+*  $Date: 2000/01/14 18:49:27 $
+*  $Revision: 1.30 $
 */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cctype>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 
 #include "structs.h"

@@ -2,16 +2,16 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 23:16:50 $
-*  $Revision: 1.37 $
+*  $Date: 2001/04/25 18:53:43 $
+*  $Revision: 1.38 $
  */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <assert.h>
+#include <cstdio>
+#include <cassert>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 
 #include "structs.h"
@@ -684,7 +684,7 @@ private:
 void zone_update(void)
 {
     int i = 0;
-    vector<zone_data>::iterator	zone;
+    vector<zone_data, collectable>::iterator	zone;
 
     /* enqueue zones */
   

@@ -4,13 +4,13 @@
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.6 $
 */
 
 #include <sys/time.h>
-#include <stdio.h>
+#include <cstdio>
 
 struct timeval timediff(struct timeval a, struct timeval b);
 struct timeval timeadd(struct timeval a, struct timeval b);

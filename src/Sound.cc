@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:26 $
-*  $Revision: 1.5.2.1 $
+*  $Date: 1999/12/08 08:57:10 $
+*  $Revision: 1.6 $
 */
 
 /*
@@ -12,7 +12,7 @@
 
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 
 #include "structs.h"
 #include "handler.h"

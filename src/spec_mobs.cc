@@ -1,16 +1,16 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.121 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/04 04:38:23 $
+*  $Revision: 1.122 $
 */
 
 #include "config.h"
-#include <stdio.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cctype>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
     
 #include "structs.h"
@@ -497,7 +497,7 @@ int thief(char_data* targ, char_data *ch,
 int Summoner(char_data* targ, char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    vector<CHARACTER>::iterator i;
+    vector<CHARACTER, ptrfree>::iterator i;
     char_data* vict = 0;
     
     if(type != occurIdle ||

@@ -1,15 +1,16 @@
 /*
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/05/20 01:32:01 $
-*  $Revision: 1.31 $
+*  $Author: smith $
+*  $Date: 2001/09/14 04:30:50 $
+*  $Revision: 1.32 $
 */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <stdlib.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cctype>
 
 #include "structs.h"
 #include "channels.h"

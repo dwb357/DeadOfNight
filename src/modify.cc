@@ -5,17 +5,17 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.16 $
+*  $Date: 1999/12/13 21:56:20 $
+*  $Revision: 1.17 $
 ************************************************************************ */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cctype>
 #include <time.h>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 #if USE_unistd
 #include <unistd.h>
@@ -511,7 +511,9 @@ void do_string(COMMAND_ARGS)
 		send_to_char("New field.\n\r", ch);
 		extra_descr_data	tmp(string, "");
 		obj->ex_descriptions.push_back(tmp);
-		ed = &obj->ex_descriptions[obj->ex_descriptions.size() - 1];
+		ed = obj->ex_descriptions.end();
+		--ed;
+		
 	    }
 	    else
 		send_to_char("Modifying description.\n\r", ch);
@@ -576,7 +578,7 @@ void do_edit(COMMAND_ARGS)
     dword r_flags;
     int s_type;
     char string[512], dirstr[MAX_INPUT_LENGTH];
-    struct extra_descr_data *ed;
+    vector<extra_descr_data>::iterator ed;
     struct room_data *rp;
   
     rp = real_roomp(ch->in_room);
@@ -725,7 +727,8 @@ void do_edit(COMMAND_ARGS)
 	    send_to_char("New field.\n\r", ch);
 	    extra_descr_data	tmp(string, "");
 	    rp->ex_descriptions.push_back(tmp);
-	    ed = &rp->ex_descriptions[rp->ex_descriptions.size() - 1];
+	    ed = rp->ex_descriptions.end();
+	    --ed;
 	}
 	else
 	    send_to_char("Modifying description.\n\r", ch);

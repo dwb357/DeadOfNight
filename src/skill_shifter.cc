@@ -1,16 +1,18 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/10/07 09:27:04 $
-*  $Revision: 1.59 $
+*  $Author: sedmonds $
+*  $Date: 2001/10/08 07:59:48 $
+*  $Revision: 1.60 $
 */
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
+
+#include <cctype>
 
 #include "structs.h"
 #include "spells.h"

@@ -2,16 +2,16 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/09/24 20:22:16 $
-*  $Revision: 1.19 $
+*  $Date: 2001/09/24 20:43:39 $
+*  $Revision: 1.20 $
 */
 #include "config.h"
 
-#include <stdio.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cctype>
 #include <time.h>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 #if USE_unistd
 #include <unistd.h>
@@ -90,6 +90,12 @@ static int heroes_changed;
 bool operator!=(hero_info& info, char_data* ch)
 {
     return info.name != ch->name;
+}
+
+/* g++ 3 uses == for find rather then != */
+bool operator==(hero_info& info, char_data* ch)
+{
+    return info.name == ch->name;
 }
 
 void remove_char_from_hero_list(char_data* ch)

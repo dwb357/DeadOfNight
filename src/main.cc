@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.39 $
+*  $Date: 1999/12/13 21:56:19 $
+*  $Revision: 1.40 $
 */
 
 #include "config.h"
@@ -11,11 +11,11 @@
 #include <sys/types.h>
 #include <sys/time.h>
 #include <sys/resource.h>
-#include <stdio.h>
+#include <cstdio>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
-#include <ctype.h>
+#include <cctype>
 #if USE_unistd
 #include <unistd.h>
 #endif
@@ -28,7 +28,7 @@
 #include <netdb.h>
 #include <sys/socket.h>
 #include <fcntl.h>
-#include <ctype.h>
+#include <cctype>
 #include <getopt.h>
 
 #include "structs.h"

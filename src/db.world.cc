@@ -2,17 +2,17 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/17 19:59:55 $
-*  $Revision: 1.58 $
+*  $Date: 2000/02/29 22:44:05 $
+*  $Revision: 1.59 $
  */
 
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
-#include <ctype.h>
+#include <cctype>
 
 #include "structs.h"
 #include "db.h"
@@ -139,7 +139,7 @@ int load_one_room(FILE *fl, room_data *rp)
     
     if(zone_table.size())
     {
-	vector<zone_data>::iterator it;
+	vector<zone_data, collectable>::iterator it;
 
 	GETN(tmp);
 	
@@ -334,8 +334,8 @@ int setup_dir(FILE *fl, room_data* rp, int dir)
 void renum_zone_table(void)
 {
     int rnum, rnum2;
-    vector<zone_data>::iterator	zone;
-    vector<reset_com>::iterator	comm;
+    vector<zone_data, collectable>::iterator	zone;
+    vector<reset_com, ptrfree>::iterator	comm;
 
     for(zone = zone_table.begin() ; zone != zone_table.end() ; ++zone)
     {
@@ -553,7 +553,7 @@ void boot_zones(const char* file)
 
 void kill_zones(void)
 {
-    vector<zone_data>::iterator	it;
+    vector<zone_data, collectable>::iterator	it;
 	
     for(it = zone_table.begin() ; it != zone_table.end() ; ++it)
 	FREE((*it).name);
@@ -570,7 +570,7 @@ void reset_zone(int zone, int init)
     int low, high;
     zone_data*	z = &zone_table[zone];
     obj_data* obj;
-    vector<reset_com>::iterator cmd;
+    vector<reset_com, ptrfree>::iterator cmd;
 
     low = zone > 0 ? zone_table[zone - 1].top + 1 : 0;
     high = z->top;

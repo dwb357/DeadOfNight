@@ -2,15 +2,15 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2001/10/26 04:53:44 $
-*  $Revision: 1.26 $
+*  $Date: 2001/11/04 05:25:03 $
+*  $Revision: 1.27 $
 ************************************************************************* */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cctype>
 
 #include "structs.h"
 #include "db.h"
@@ -24,8 +24,8 @@
 #include "act.h"
 
 #include <list>
-#include <fstream.h>
-#include <strstream.h>
+#include <fstream>
+#include <strstream>
 
 class SiteBan
 {

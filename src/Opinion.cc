@@ -3,17 +3,17 @@
   * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/27 06:18:49 $
-*  $Revision: 1.12.2.1 $
+*  $Date: 1999/12/28 18:41:20 $
+*  $Revision: 1.13 $
 */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cctype>
 #include <time.h>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 
 #include "structs.h"
@@ -43,7 +43,7 @@ int RemHated(char_data *ch, char_data *pud)
 {
     if (pud)
     {
-	vector<CHARACTER>::iterator	it = find(ch->hates.clist.begin(),
+	vector<CHARACTER, ptrfree>::iterator	it = find(ch->hates.clist.begin(),
 						  ch->hates.clist.end(),
 						  pud->Ident());
 
@@ -64,7 +64,7 @@ int RemFeared(char_data *ch, char_data *pud)
 {
     if (pud)
     {
-	vector<CHARACTER>::iterator	it = find(ch->fears.clist.begin(),
+	vector<CHARACTER, ptrfree>::iterator	it = find(ch->fears.clist.begin(),
 						  ch->fears.clist.end(),
 						  pud->Ident());
 

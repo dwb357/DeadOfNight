@@ -1,16 +1,18 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.24 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/09 09:04:16 $
+*  $Revision: 1.25 $
 */
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
+
+#include <cctype>
 
 #include "structs.h"
 #include "race.h"
@@ -421,8 +423,8 @@ public:
 
 	if(what && DamageEpilog(NULL, ch))
 	{
-	    descriptor_data* i;
-/*
+/*	    descriptor_data* i;
+
 	    print_log("%s killed by %s at %s",
 		      GET_REAL_NAME(ch), what, rp->name.data());
 

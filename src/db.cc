@@ -4,18 +4,18 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/09/07 11:51:56 $
-*  $Revision: 1.40 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/02 10:28:17 $
+*  $Revision: 1.41 $
 ***************************************************************************/
 
 #include "config.h"
 
-#include <stdio.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cctype>
 #include <time.h>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
     
 #include "structs.h"

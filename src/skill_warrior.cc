@@ -1,16 +1,18 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/04/16 09:01:44 $
-*  $Revision: 1.51 $
+*  $Author: sedmonds $
+*  $Date: 2001/10/01 10:46:58 $
+*  $Revision: 1.52 $
 */
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
+
+#include <cctype>
 
 #include "structs.h"
 #include "race.h"
@@ -142,8 +144,7 @@ void do_kick(COMMAND_ARGS)
   }
 
   if (MOUNTED(victim) && !IS_AFFECTED(ch, AFF_FLYING)) {
-    send_to_char("What are you going to do?  Jump up in the air, and kick them o
-ff their mount?\n\r", ch);
+    send_to_char("What are you going to do?  Jump up in the air, and kick them off their mount?\n\r", ch);
     return;
   }
 

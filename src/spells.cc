@@ -6,13 +6,13 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2001/10/05 06:56:09 $
-*  $Revision: 1.49 $
+*  $Date: 2001/10/08 07:59:48 $
+*  $Revision: 1.50 $
 ************************************************************************* */
 
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 
 #include "structs.h"
 #include "comm.h"
@@ -36,7 +36,7 @@
 #include "periodic.h"
 #include "util_num.h"
 
-#include <assert.h>
+#include <cassert>
 
 class SPELL_CLASS(knock) : public SpellInfo
 {

@@ -2,14 +2,14 @@
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/10 17:21:44 $
-*  $Revision: 1.18.2.1 $
+*  $Date: 1999/12/10 17:34:32 $
+*  $Revision: 1.19 $
  */
 
-#include <stdio.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cctype>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 #include "util_mem.h"
 

@@ -1,12 +1,12 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:57 $
+*  $Revision: 1.20 $
 */
 
-#include <stdio.h>
+#include <cstdio>
 
 #include "config.h"
 

@@ -2,12 +2,12 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:18 $
-*  $Revision: 1.11 $
+*  $Date: 2000/08/01 22:14:06 $
+*  $Revision: 1.12 $
 */
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 
 #include "structs.h"
 #include "comm.h"

@@ -2,16 +2,16 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/11/24 15:55:32 $
-*  $Revision: 1.47 $
+*  $Date: 2001/12/02 13:42:10 $
+*  $Revision: 1.48 $
  */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <assert.h>
+#include <cstdio>
+#include <cassert>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 
 #include "structs.h"

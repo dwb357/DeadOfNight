@@ -4,21 +4,21 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: dwb $							  *
+*  $Date: 2001/12/03 20:42:58 $						  *
+*  $Revision: 1.163 $							  *
 ************************************************************************* */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <assert.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cassert>
+#include <cctype>
 #include <time.h>
 #include <sys/stat.h>
-#include <stdarg.h>
-#include <fstream.h>
-#include <errno.h>
+#include <cstdarg>
+#include <fstream>
+#include <cerrno>
 
 #include "structs.h"
 #include "spells.h"

@@ -2,17 +2,17 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:31 $
-*  $Revision: 1.22.2.1 $
+*  $Date: 1999/12/08 08:57:15 $
+*  $Revision: 1.23 $
 */
 
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
-#include <limits.h>
+#include <climits>
 
 #include "structs.h"
 #include "fight.h"
@@ -164,7 +164,7 @@ char_data *get_a_victim (char_data *ch, spell_info *ability)
       ability->skill == SPELL_ASTRAL_WALK ||
       ability->skill == SKILL_LESSER_GATE)
    {
-       vector<CHARACTER>::iterator	it;
+       vector<CHARACTER, ptrfree>::iterator	it;
 
        for(it = ch->hates.clist.begin() ; it != ch->hates.clist.end() ; ++it)
        {

@@ -4,12 +4,18 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:57 $
+*  $Revision: 1.21 $
  */
 
 #include "system.h"
+
+/*
+ * lots of stuff includes this header - nice fudge point.
+ */
+
+using namespace std;
 
 /*
  *  Default port to use

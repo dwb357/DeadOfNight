@@ -4,14 +4,14 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/04/08 02:51:47 $
-*  $Revision: 1.26 $
+*  $Date: 2001/04/18 23:36:55 $
+*  $Revision: 1.27 $
 */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <assert.h>
+#include <cstdio>
+#include <cassert>
 
 #include "structs.h"
 #include "comm.h"

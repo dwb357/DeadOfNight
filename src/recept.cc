@@ -1,23 +1,23 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/10/06 09:17:37 $
-*  $Revision: 1.66 $
+*  $Author: sedmonds $
+*  $Date: 2001/11/04 05:25:03 $
+*  $Revision: 1.67 $
 */
 
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 #if USE_unistd
 #include <unistd.h>
 #endif
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
-#include <ctype.h>
+#include <cctype>
 #if USE_errno
-#include <errno.h>
+#include <cerrno>
 #endif
 
 #include "structs.h"

@@ -1,15 +1,15 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:18 $
-*  $Revision: 1.15 $
+*  $Author: smith $
+*  $Date: 2001/04/16 09:01:44 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 
 #include "structs.h"

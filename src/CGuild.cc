@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/04/22 00:47:21 $
-*  $Revision: 1.30 $
+*  $Date: 2001/09/14 04:30:50 $
+*  $Revision: 1.31 $
 ************************************************************************* */
 
 #include "config.h"
@@ -12,7 +12,7 @@
 #include "CGuild.h"
 #include "CTaggedFile.h"
 #include "CTaggedFactory.h"
-#include <fstream.h>
+#include <fstream>
 #include "utils.h"
 #include "utility.h"
 #include "util_str.h"

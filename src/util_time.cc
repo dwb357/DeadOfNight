@@ -2,12 +2,12 @@
 *  Copyright (C) 1996 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/11/24 21:06:41 $						  *
-*  $Revision: 1.6.2.1 $							  *
+*  $Date: 1999/12/08 08:57:19 $						  *
+*  $Revision: 1.7 $							  *
 */
 
 #include <sys/time.h>
-#include <stdio.h>
+#include <cstdio>
 
 #include "config.h"
 #include "structs.h"

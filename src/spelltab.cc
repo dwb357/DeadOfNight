@@ -2,17 +2,17 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.55 $
+*  $Date: 1999/12/13 21:56:21 $
+*  $Revision: 1.56 $
  */
 
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
-#include <ctype.h>
+#include <cctype>
 
 #include "structs.h"
 #include "spells.h"
@@ -76,7 +76,7 @@ void spell_info::Register(spell_info* spell)
 	return;
     }
 
-    spell_list_t::iterator it = &(*spell_list)[spell->skill];
+    spell_info** it = &(*spell_list)[spell->skill];
 
     if(*it && (*it != spell))
     {
@@ -101,7 +101,7 @@ void spell_info::Unregister(spell_info* spell)
 	return;
     }
 
-    spell_list_t::iterator it = &(*spell_list)[spell->skill];
+    spell_info** it = &(*spell_list)[spell->skill];
 
     if(*it == spell)
 	*it = 0;

@@ -2,16 +2,16 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2001/12/04 04:38:22 $
-*  $Revision: 1.250 $
+*  $Date: 2001/12/09 09:04:16 $
+*  $Revision: 1.251 $
 */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <assert.h>
+#include <cstdio>
+#include <cassert>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 #if USE_unistd
 #include <unistd.h>

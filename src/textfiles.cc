@@ -2,21 +2,21 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:56 $
-*  $Revision: 1.6.2.1 $
+*  $Date: 2000/10/18 23:16:53 $
+*  $Revision: 1.7 $
  ************************************************************************* */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cctype>
 #include <time.h>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 #include <unistd.h>
 #if USE_errno
-#include <errno.h>
+#include <cerrno>
 #endif
     
 #include "structs.h"

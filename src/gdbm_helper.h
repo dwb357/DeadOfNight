@@ -6,7 +6,7 @@
 
 #include "config.h"
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 
 class GDBM_Datum : public datum

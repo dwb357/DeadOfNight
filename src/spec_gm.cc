@@ -2,11 +2,13 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
  *  $Author: sedmonds $
- *  $Date: 2001/11/24 06:52:50 $
- *  $Revision: 1.39 $
+ *  $Date: 2001/11/29 05:15:35 $
+ *  $Revision: 1.40 $
  */
 
 #include "config.h"
+
+#include <cctype>
 
 #include "structs.h"
 #include "db.h"

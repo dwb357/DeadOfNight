@@ -7,14 +7,14 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.80 $
  ************************************************************************* */
 
 #include <sys/types.h>
 
-#if !defined(__GNUC__) || __GNUC__ < 2 || __GNUC_MINOR__ < 6
+#if !defined(__GNUC__) || __GNUC__ < 2 || (__GNUC_MINOR__ < 6 && __GNUC__ == 2)
 typedef ubyte bool;
 #endif
 
@@ -22,7 +22,7 @@ typedef	long	CHARACTER;
 typedef long	OBJECT;
 
 #include "config.h"
-#include <stdio.h>
+#include <cstdio>
 #include "util_mem.h"
 
 #include "sstring.h"

@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $							  *
-*  $Date: 1999/11/24 21:06:40 $						  *
-*  $Revision: 1.5.2.1 $							  *
+*  $Date: 1999/12/08 08:57:19 $						  *
+*  $Revision: 1.6 $							  *
 */
 #include "config.h"
 #include "structs.h"
@@ -21,7 +21,7 @@
 
 #include <sys/time.h>
 #include <signal.h>
-#include <stdlib.h>
+#include <cstdlib>
 
 void stat_collector(int signo);
 

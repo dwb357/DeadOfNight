@@ -5,17 +5,17 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2001/05/26 03:01:30 $
-*  $Revision: 1.65 $
+*  $Date: 2001/10/07 08:59:59 $
+*  $Revision: 1.66 $
  ************************************************************************* */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <ctype.h>
-#include <assert.h>
+#include <cstdio>
+#include <cctype>
+#include <cassert>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 
 #include "structs.h"
@@ -41,7 +41,7 @@
 #include "utils.h"
 #include "occur.h"
 #include "periodic.h"
-#include <stdarg.h>
+#include <cstdarg>
 
 void affect_modify(struct char_data *ch,byte loc, long mod,
 		   long bitv, bool add)

@@ -4,16 +4,16 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:57 $
+*  $Revision: 1.7 $
  */
 
 #include "config.h"
 #include "values.h"
 
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 
 class CBitMap

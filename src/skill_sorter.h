@@ -5,10 +5,12 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.8 $
 ************************************************************************* */
+
+using namespace std;
 
 //
 // a couple of utility classes to enable you to get a list of skills
@@ -16,8 +18,7 @@
 //
 #include <vector>
 #include <stack>
-#include <stl_heap.h>
-#include <stl_queue.h>
+#include <queue>
 
 class skill_sorter : public less< spell_info* >
 {

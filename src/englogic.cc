@@ -2,13 +2,13 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2001/11/24 10:03:00 $
-*  $Revision: 1.30 $
+*  $Date: 2001/11/27 04:17:05 $
+*  $Revision: 1.31 $
 */
 
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 
 #include "constants.h"
 #include "structs.h"
@@ -440,7 +440,7 @@ int logic_astral_walk(char_data* ch, char_data* vict)
     if(!(ch->hatefield & HATE_CHAR))
 	return 0;
 
-    vector<CHARACTER>::iterator	it;
+    vector<CHARACTER, ptrfree>::iterator	it;
 
     for(it = ch->hates.clist.begin() ; it != ch->hates.clist.end() ; ++it)
     {
@@ -458,7 +458,7 @@ int logic_nature_walk(char_data* ch, char_data* vict)
     if(!(ch->hatefield & HATE_CHAR))
 	return 0;
 
-    vector<CHARACTER>::iterator	it;
+    vector<CHARACTER, ptrfree>::iterator	it;
 
     for(it = ch->hates.clist.begin() ; it != ch->hates.clist.end() ; ++it)
     {
@@ -478,7 +478,7 @@ int logic_lesser_gate(char_data* ch, char_data* vict)
     if(!(ch->hatefield & HATE_CHAR))
 	return 0;
 
-    vector<CHARACTER>::iterator	it;
+    vector<CHARACTER, ptrfree>::iterator	it;
 
     for(it = ch->hates.clist.begin() ; it != ch->hates.clist.end() ; ++it)
     {

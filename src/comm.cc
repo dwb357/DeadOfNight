@@ -5,17 +5,17 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2001/05/20 01:32:02 $
-*  $Revision: 1.53 $
+*  $Date: 2001/05/20 19:09:32 $
+*  $Revision: 1.54 $
 ************************************************************************* */
 
 #include "config.h"
 
 #if USE_errno
-#include <errno.h>
+#include <cerrno>
 #endif
-#include <stdio.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cctype>
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <sys/wait.h>
@@ -34,7 +34,7 @@
 #endif
 
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 #if USE_unistd
 #include <unistd.h>

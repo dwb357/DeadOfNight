@@ -2,14 +2,14 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/30 18:11:27 $
-*  $Revision: 1.30.2.2 $
+*  $Date: 2000/01/14 18:49:59 $
+*  $Revision: 1.31 $
 */
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 
 #include "structs.h"
@@ -31,7 +31,7 @@
 #include "act.h"
 #include "periodic.h"
 
-#include <ctype.h>
+#include <cctype>
 #include <map>
 
 #define	DEF_WOMB_COUNT	10

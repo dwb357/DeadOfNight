@@ -5,17 +5,17 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/07/04 07:39:21 $
-*  $Revision: 1.150 $
+*  $Author: sedmonds $
+*  $Date: 2001/10/07 08:40:45 $
+*  $Revision: 1.151 $
 ************************************************************************* */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <assert.h>
+#include <cstdio>
+#include <cassert>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
     
 #include "structs.h"

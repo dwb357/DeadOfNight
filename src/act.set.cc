@@ -1,18 +1,18 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/04/17 05:56:54 $
-*  $Revision: 1.43 $
+*  $Author: smith $
+*  $Date: 2001/09/07 11:51:56 $
+*  $Revision: 1.44 $
 */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cctype>
 #include <time.h>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
     
 #include "structs.h"

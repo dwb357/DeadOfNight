@@ -2,13 +2,13 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/09/30 23:58:36 $
-*  $Revision: 1.23 $
+*  $Date: 2001/10/01 00:07:13 $
+*  $Revision: 1.24 $
  */
 
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 
 #include "structs.h"
 #include "newsaves.h"

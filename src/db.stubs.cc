@@ -2,15 +2,15 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/09/07 11:51:56 $
-*  $Revision: 1.40 $
+*  $Date: 2001/11/24 15:55:32 $
+*  $Revision: 1.41 $
 */
 
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 
 #include "structs.h"
@@ -22,7 +22,7 @@
 #include "spelltab.h"
 #include "CGuild.h"
 
-#include <stdarg.h>
+#include <cstdarg>
 
 #ifdef __cplusplus
 extern "C"

@@ -2,11 +2,13 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:25 $
-*  $Revision: 1.7.2.1 $
+*  $Date: 1999/12/08 08:57:09 $
+*  $Revision: 1.8 $
 ************************************************************************* */
 
 #include "config.h"
+
+#include <cctype>
 
 #include "structs.h"
 #include "utils.h"

@@ -3,16 +3,16 @@
 * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 23:42:40 $
-*  $Revision: 1.12.2.2 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.13 $
 ************************************************************************* */
 
 /*
 **  Levels:  int levels[8]
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 23:42:40 $
-*  $Revision: 1.12.2.2 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.13 $
 */
 
 /*
@@ -26,11 +26,11 @@
 
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
-#include <ctype.h>
+#include <cctype>
 
 #include "structs.h"
 #include "comm.h"

@@ -2,18 +2,18 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:15 $
-*  $Revision: 1.28 $
+*  $Date: 1999/12/13 21:56:19 $
+*  $Revision: 1.29 $
  */
 
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 #include <time.h>
-#include <stdarg.h>
+#include <cstdarg>
 
 #include "structs.h"
 #include "utils.h"

@@ -2,22 +2,22 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/10/18 23:16:50 $
-*  $Revision: 1.29 $
+*  $Date: 2001/05/01 01:52:05 $
+*  $Revision: 1.30 $
 */
 
 #include "config.h"
 
-#include <stdio.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cctype>
 #include <time.h>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 #if USE_errno
-#include <errno.h>
+#include <cerrno>
 #endif
-#include <assert.h>
+#include <cassert>
 
 #include "structs.h"
 #include "comm.h"

@@ -2,12 +2,12 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/04/15 12:57:56 $
-*  $Revision: 1.24 $
+*  $Date: 2001/04/16 09:01:44 $
+*  $Revision: 1.25 $
 */
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 
 #include "engine.h"
 #include "spells.h"
@@ -87,10 +87,8 @@ int astral_pool(char_data *targ, char_data *ch,
 	    ch, 0, 0, TO_ROOM);
 	send_to_char("You slowly wade into the shimmering lights of the pool...\n\r",
 		     ch);
-	send_to_char("A floating sensation overcomes you as the lights grow intense 
-	      all around....\n\r",ch);
-	send_to_char("The feeling fades as the lights dissipate and you arrive...
-	      \n\r\n\r",ch);
+	send_to_char("A floating sensation overcomes you as the lights grow intense all around....\n\r",ch);
+	send_to_char("The feeling fades as the lights dissipate and you arrive...\n\r\n\r",ch);
 
 	char_from_room(ch);
 	char_to_room(ch, exit);
@@ -98,8 +96,7 @@ int astral_pool(char_data *targ, char_data *ch,
     }
     else
     {
-	send_to_char("As you gaze into the pool, you become mesmerized by the 
-	      swirling lights.\n\r",ch);
+	send_to_char("As you gaze into the pool, you become mesmerized by the swirling lights.\n\r",ch);
 	send_to_char("An image begins to emerge as you look more closely...\n\r\n\r",
 		     ch);
 	act("$n gazes into the swirling lights and color of the pool.", 0, ch, 0, 
@@ -363,18 +360,18 @@ int astral_ranger (char_data* targ, char_data *ch,
 
 	       /* Getting to astral plane */
 #define BERRY_CHAR \
-"\n\rMy, that berry had an unusual taste!\n\r
-...UHO..I dont feel so good.\n\r
-AARRRGGHHH!  You are torn out of reality as mortals know it.\n\r
-You drift aimlessly in nothingness, for what seems like days.\n\r
+"\n\rMy, that berry had an unusual taste!\n\r\
+...UHO..I dont feel so good.\n\r\
+AARRRGGHHH!  You are torn out of reality as mortals know it.\n\r\
+You drift aimlessly in nothingness, for what seems like days.\n\r\
 When reality comes into focus...you are elsewhere?!?\n\r"
 
 #define BERRY_ROOM \
-"\n\rA strange fuzziness forms around $n!\n\r
-A tear in the fabric of reality appears above you...\n\r
-$n is sucked up into the tear!\n\r
-The tear disappears as quickly as it formed.\n\r
-$n IS GONE!!!\n\r"
+"\n\rA strange fuzziness forms around $n!\n\r\
+A tear in the fabric of reality appears above you...\n\r\
+$n is sucked up into the tear!\n\r\
+The tear disappears as quickly as it formed.\n\r\
+$n IS GONE!!!\n\r" 
 
 #define BERRY_SHOUT \
 "AARRRGGGGHHH, I'm being sucked in...."

@@ -1,16 +1,16 @@
 /*
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/07/07 02:38:38 $
-*  $Revision: 1.35 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/01 20:13:38 $
+*  $Revision: 1.36 $
 */
 #include "config.h"
 
-#include <stdio.h>
-#include <ctype.h>
+#include <cstdio>
+#include <cctype>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 
 #include "structs.h"

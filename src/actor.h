@@ -4,12 +4,12 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:13 $
-*  $Revision: 1.6 $
+*  $Author: smith $
+*  $Date: 2001/11/25 07:06:22 $
+*  $Revision: 1.7 $
 */
 
-#include <setjmp.h>
+#include <csetjmp>
 #include "structs.h"
 
 struct Actor

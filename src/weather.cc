@@ -4,16 +4,16 @@
 *         Controls earthquakes now too.                                   *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2001/09/28 02:00:57 $						  *
-*  $Revision: 1.26 $							  *
+*  $Author: sedmonds $							  *
+*  $Date: 2001/10/01 06:34:28 $						  *
+*  $Revision: 1.27 $							  *
 ************************************************************************* */
 
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
     
 #include "structs.h"

@@ -2,17 +2,17 @@
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2001/11/24 06:52:50 $
-*  $Revision: 1.94 $
+*  $Date: 2001/11/24 07:01:07 $
+*  $Revision: 1.95 $
 */
 
 #include "config.h"
 
-#include <ctype.h>
-#include <stdio.h>
+#include <cctype>
+#include <cstdio>
 #include <arpa/telnet.h>
 #if USE_stdlib
-#include <stdlib.h>
+#include <cstdlib>
 #endif
 #if USE_unistd
 #include <unistd.h>

@@ -2,13 +2,13 @@
  * Copr. 2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 22:39:44 $
-*  $Revision: 1.1.2.1 $
+*  $Date: 2000/10/18 23:00:47 $
+*  $Revision: 1.2 $
 */
 
 #include "config.h"
 
-#include <stdio.h>
+#include <cstdio>
 
 #include "structs.h"
 #include "comm.h"
