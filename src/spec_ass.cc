@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:48 $
-*  $Revision: 1.62 $
+*  $Date: 1998/12/27 09:02:30 $
+*  $Revision: 1.63 $
 **************************************************************************/
 
 #include "config.h"
@@ -170,7 +170,8 @@ obj_proc_associations[] =
     MAKE_PROC(book, interestCommand | interestCreate | interestDelete),
     MAKE_PROC(nodrop, interestCommand),
     MAKE_PROC(obj_hero_ring, interestCommand),
-    MAKE_PROC(soap, interestCommand)
+    MAKE_PROC(soap, interestCommand),
+    MAKE_PROC(range_gate, interestInit | interestCommand | interestFree)
     };
 const int	obj_proc_count = (sizeof(obj_proc_associations) /
 				  sizeof(*obj_proc_associations));
@@ -379,7 +380,7 @@ void do_proc(struct char_data *ch, char *argument, int cmd)
     char	type[MAX_INPUT_LENGTH];
     char	name[MAX_INPUT_LENGTH];
     char	pname[MAX_INPUT_LENGTH];
-    
+
     argument = one_argument(argument, type);
     if(!*type)
     {
@@ -393,11 +394,9 @@ void do_proc(struct char_data *ch, char *argument, int cmd)
 	argument = one_argument(argument, name);
 	if(!*name)
 	    goto usage;
-    
-	argument = one_argument(argument, pname);
-	if(!*pname)
-	    goto usage;
-    
+
+	one_argument(argument, pname);
+
 	struct obj_data*	obj = get_obj_vis_world(ch, name, NULL);
 	ObjOccurHandler		hnd = ObjProcByName(pname);
 	
@@ -409,7 +408,7 @@ void do_proc(struct char_data *ch, char *argument, int cmd)
 	    send_to_char("Object already has that proc\n\r", ch);
 	else
 	{
-	    AddObjProc(obj, pname);
+	    AddObjProc(obj, argument);
 	    
 	    (hnd)(obj, NULL, occurCreate, 0, NULL,
 		  ProcInList(obj->specials, hnd));
@@ -421,10 +420,8 @@ void do_proc(struct char_data *ch, char *argument, int cmd)
 	if(!*name)
 	    goto usage;
     
-	argument = one_argument(argument, pname);
-	if(!*pname)
-	    goto usage;
-    
+	one_argument(argument, pname);
+
 	struct char_data*	mob = get_char_vis_world(ch, name, NULL);
 	MobOccurHandler		hnd = MobProcByName(pname);
 	
@@ -436,7 +433,7 @@ void do_proc(struct char_data *ch, char *argument, int cmd)
 	    send_to_char("Mobile already has that proc\n\r", ch);
 	else
 	{
-	    AddMobProc(mob, pname);
+	    AddMobProc(mob, argument);
 	    
 	    (hnd)(mob, NULL, occurCreate, 0, NULL,
 		  ProcInList(mob->specials, hnd));
@@ -444,10 +441,8 @@ void do_proc(struct char_data *ch, char *argument, int cmd)
     }
     else if(is_abbrev(type, "room"))
     {
-	argument = one_argument(argument, pname);
-	if(!*pname)
-	    goto usage;
-    
+	one_argument(argument, pname);
+
 	struct room_data*	room = real_roomp(ch->in_room);
 	RoomOccurHandler	hnd = RoomProcByName(pname);
 	
@@ -459,7 +454,7 @@ void do_proc(struct char_data *ch, char *argument, int cmd)
 	    send_to_char("Room already has that proc\n\r", ch);
 	else
 	{
-	    AddRoomProc(room, pname);
+	    AddRoomProc(room, argument);
 	    
 	    (hnd)(room, NULL, occurCreate, 0, NULL,
 		  ProcInList(room->specials, hnd));
