@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/10 23:29:10 $
-*  $Revision: 1.15.6.1 $
+*  $Date: 1999/12/11 20:12:16 $
+*  $Revision: 1.16 $
 */
 
 #include "config.h"
@@ -11,6 +11,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "ringlog.h"
 #include "util_mem.h"

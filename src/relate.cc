@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.35 $
+*  $Date: 1999/12/13 21:56:20 $
+*  $Revision: 1.36 $
  */
 
 #include "config.h"
@@ -46,6 +46,8 @@ template <class T, class Comp = less<unsigned long>,
 class game_map : public map<unsigned long, T, Comp, Alloc>
 {
 public:
+    typedef map<unsigned long, T, Comp, Alloc>::iterator iterator;
+
     void erase(unsigned long id) {
 	iterator it = map<unsigned long, T, Comp, Alloc>::find(id);
 	if(it != end())
@@ -792,17 +794,17 @@ void affected_type::set_affects(va_list args)
     raw_affect* aff;
     byte location;
 
-    for(ptr = args, count = 0 ; va_arg(ptr, byte) != APPLY_LAST ; count++)
+    for(ptr = args, count = 0 ; va_arg(ptr, int) != APPLY_LAST ; count++)
     {
-	va_arg(ptr, dword);
-	va_arg(ptr, FLAGS);
+	(void) va_arg(ptr, dword);
+	(void) va_arg(ptr, FLAGS);
     }
 
     m_count = count;
     m_affs = new raw_affect[count];
 
     for(ptr = args, aff = m_affs ; 
-	(location = va_arg(ptr, byte)) != APPLY_LAST ; 
+	(location = va_arg(ptr, int)) != APPLY_LAST ; 
 	count++, aff++)
     {
 	assert(location >= APPLY_NONE && location <= APPLY_DRUNK);

@@ -2,8 +2,8 @@
  * Copr. 1994-6 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:41 $
-*  $Revision: 1.4.2.1 $
+*  $Date: 1999/12/08 08:57:19 $
+*  $Revision: 1.5 $
  */
 
 #ifndef __TRACK__
@@ -62,6 +62,6 @@ track_path*	path_rebuild(int in_room, track_path* path);
 /* do ongoing maintenance of an in-progress track */
 int track(struct char_data* ch);
 
-void		do_path(struct char_data* ch, char* arg, int cmd);
+void		do_path(struct char_data* ch, const char* arg, int cmd);
 
 #endif

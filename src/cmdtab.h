@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:29 $
-*  $Revision: 1.11.2.1 $
+*  $Date: 1999/12/08 08:57:13 $
+*  $Revision: 1.12 $
 */
 
 struct command_info
@@ -14,7 +14,7 @@ struct command_info
   char* name;
   int index;
   dword minimum_position;
-  void (*command_pointer) (char_data *ch, char *argument, int cmd);
+  void (*command_pointer) (char_data *ch, const char *argument, int cmd);
   byte minimum_level;
   uqword godcmd;
 };

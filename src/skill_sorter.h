@@ -3,8 +3,8 @@
  *
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:37 $
-*  $Revision: 1.5.2.1 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.6 $
 ************************************************************************* */
 
 #ifndef __skill_sorter
@@ -31,6 +31,17 @@ public:
     void use_type(bool iType)	{ mType = iType; }
 
     bool operator()(const spell_info*& a, const spell_info*& b) const {
+	if(mType) {
+	    if(a->type() < b->type())
+		return false;
+	    else if(a->type() > b->type())
+		return true;
+	}
+
+	return a->min_level[mClss] > b->min_level[mClss];
+    }
+
+    bool operator()(spell_info*& a, spell_info*& b) {
 	if(mType) {
 	    if(a->type() < b->type())
 		return false;

@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:14 $
-*  $Revision: 1.48 $
+*  $Date: 1999/12/13 21:56:19 $
+*  $Revision: 1.49 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -165,6 +165,8 @@ template <class T> class index_table :
     public vector<index_entry<T>, collectable >
 {
 public:
+    typedef vector<index_entry<T>, collectable >::iterator iterator;
+
     index_table(void) {}
 
     int generate(FILE* fl, const char* type);

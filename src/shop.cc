@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/14 22:53:43 $
-*  $Revision: 1.31.4.1 $
+*  $Date: 2000/01/14 22:55:58 $
+*  $Revision: 1.32 $
 ************************************************************************* */
 
 #include "config.h"
@@ -694,7 +694,7 @@ int shop_find(int nr)
 void check_shops(char_data* ch)
 {
     char_data*	mob;
-    void*		proc = MobProcByName("shop_keeper");
+    MobOccurHandler	proc = MobProcByName("shop_keeper");
     string_block	sb;
     
     EACH_CHARACTER(mob)

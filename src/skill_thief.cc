@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/10/17 21:12:20 $
-*  $Revision: 1.41 $
+*  $Date: 2000/10/17 21:18:09 $
+*  $Revision: 1.42 $
 */
 #include "config.h"
 
@@ -37,7 +37,7 @@ void do_bash(COMMAND_ARGS)
 {
     char_data *victim;
     int mods;
-    char* verb = cmd == 157 ? "bash" : "trip";
+    const char* verb = cmd == 157 ? "bash" : "trip";
     int skill = cmd == 157 ? SKILL_BASH : SKILL_TRIP;
 
     if (!can_do(ch, skill, FALSE))
@@ -1071,7 +1071,7 @@ public:
 void do_dirt_throw(COMMAND_ARGS)
 {
     char name[MAX_INPUT_LENGTH];
-    char_data* opp;
+    char_data* opp = 0;
 
     if(!can_do(ch, SKILL_DIRT_THROW, false))
 	return;

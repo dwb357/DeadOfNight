@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:13 $
-*  $Revision: 1.27 $
+*  $Date: 1999/12/11 18:58:43 $
+*  $Revision: 1.28 $
 */
 
 #include "config.h"
@@ -52,13 +52,13 @@ typedef vector<Board*, collectable>::iterator board_iter;
 
 base_special_procedure::option_list	Board::mOptions[] = {
     BSP_OPTION("-max", opt_int, Board::mMax, MAX_MSGS),
-    BSP_OPTION("-file", opt_str, Board::mFilename, NULL),
-    BSP_OPTION("-guild", opt_str, Board::mGuildName, NULL),
+    BSP_OPTION("-file", opt_str, Board::mFilename, 0),
+    BSP_OPTION("-guild", opt_str, Board::mGuildName, 0),
     BSP_OPTION("-read", opt_int, Board::mRead, 0),
     BSP_OPTION("-write", opt_int, Board::mWrite, 0),
     BSP_OPTION("-remove", opt_int, Board::mRemove, 1),
     BSP_OPTION("-builder", opt_bool, Board::mBuilder, false),
-    { NULL }
+    { 0 }
 };
 
 Board::Board(obj_data* obj, const char*& options)

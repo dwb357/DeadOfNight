@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.30 $
+*  $Date: 1999/12/13 21:56:21 $
+*  $Revision: 1.31 $
 */
 #include "config.h"
 
@@ -712,7 +712,7 @@ private:
 
 public:
     range_gate_proc(obj_data* object, const char*& options) 
-	: special_procedure(object) {
+	: special_procedure<obj_data>(object) {
 
 	if(!parse_options(options, mOptions))
 	    usage(object);

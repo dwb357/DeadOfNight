@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:10 $
-*  $Revision: 1.21 $
+*  $Date: 1999/12/13 19:45:38 $
+*  $Revision: 1.22 $
  ************************************************************************* */
 
 #include "config.h"
@@ -54,7 +54,7 @@ void tell_one(struct char_data *ch, struct char_data *vict,
 {
   char buf[MAX_STRING_LENGTH];
   char buf2[MAX_STRING_LENGTH];
-  char* who;
+  const char* who;
     
   if (ch == vict) {
     if(!groupflag)
