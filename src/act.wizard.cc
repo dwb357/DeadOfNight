@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.179 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/12 01:25:57 $
+*  $Revision: 1.180 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1323,7 +1323,10 @@ void do_stat(COMMAND_ARGS)
 	sb.append(buf2);
 
 	sb.append("\n\rPC flags: ");
-	sprintbit(k->flags,player_bits,buf2);
+	if(GET_TRUST(ch) < TRUST_LORD)
+	    sprintbit(k->flags & ~PLR_LOGALL, player_bits, buf2);
+	else
+	    sprintbit(k->flags,player_bits,buf2);
 	sb.append(buf2);
 
 	sb.printf("\n\rTimer [%d]\n\r", k->timer);
