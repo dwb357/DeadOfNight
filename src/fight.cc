@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/25 05:16:15 $
-*  $Revision: 1.180 $
+*  $Date: 1999/01/27 05:10:29 $
+*  $Revision: 1.181 $
 */
 
 #include "config.h"
@@ -1944,9 +1944,11 @@ int LifeSavers(char_data* ch)
 	    extract_char(ch);
 	else
 	{
+	    affected_type* aff;
+
 	    // get rid of all affects and spells on 'em
-	    while((af = ch->affected) != 0)
-		delete af;
+	    while((aff = ch->affected) != 0)
+		delete aff;
 
 	    char_from_room(ch);
 	    char_to_room(ch, location);
