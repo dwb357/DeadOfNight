@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1996/11/16 07:15:29 $
-#  $Revision: 1.40 $
+#  $Date: 1996/11/30 06:01:58 $
+#  $Revision: 1.41 $
 #
 
 C = cc
@@ -68,7 +68,10 @@ DB_C = \
 	ringlog.$C \
 	sstring.$C \
 	util_num.$C \
-	util_str.$C
+	util_str.$C \
+	CTaggedFile.cc \
+	CTaggedFactory.cc \
+	MTaggedObject.cc
 
 DMS_C =  \
 	$(DB_C) \
@@ -155,10 +158,7 @@ DMS_C =  \
 	utility.$C \
 	weather.$C \
 	whod.$C \
-	CGuild.cc \
-	CTaggedFile.cc \
-	CTaggedFactory.cc \
-	MTaggedObject.cc
+	CGuild.cc
 
 SRCS = $(DMS_C) db.stubs.$C
 
