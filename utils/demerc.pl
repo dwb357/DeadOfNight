@@ -310,8 +310,10 @@ sub fix_spell {
 
     if($spell == 26) {		# fireball
 	$spell = 5;		# burning hands
-    } elsif($spell == 35 ||	# remove curse
+    } elsif($spell == 0 ||	# none
+	    $spell == 35 ||	# remove curse
 	    $spell == 43) {	# cure poison
+	# these are all right
     } else {
 	print "WARNING: Unknown spell \#$spell vnum=$vnum\n";
     }
