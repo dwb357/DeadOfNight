@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/31 00:27:32 $
-*  $Revision: 1.171 $
+*  $Date: 1999/01/01 23:08:09 $
+*  $Revision: 1.172 $
 */
 
 #include "config.h"
@@ -1185,8 +1185,8 @@ void die(char_data *ch)
     char_data *pers;
     int i, clss, lev;
 
-    REMOVE_BIT(victim->flags, PLR_PKILLER);
-    REMOVE_BIT(victim->flags, PLR_THIEF);
+    REMOVE_BIT(ch->flags, PLR_PKILLER);
+    REMOVE_BIT(ch->flags, PLR_THIEF);
 	    
     act("$n is dead! R.I.P.", TRUE, ch, 0, 0, TO_ROOM);
     act("You are dead!  Sorry...", FALSE, ch, 0, 0, TO_CHAR);
