@@ -1,7 +1,7 @@
 #MOBILES
 #15125
 merchant travelling~
-travelling merchant~
+a travelling merchant~
 A travelling merchant stops at your presence and tries to show you his wares.
 ~
 He has a dishonest look in his eyes, and seems a little too eager to make
@@ -257,7 +257,9 @@ The Beaten Path~
   Through the sparse foliage you are able to see a mountain range far,
 far to the north, stretching across the entire horizon.  This beaten Path
 is said to lead into its heart to the city of Shaddathdale.  To the
-south, thinning trees give way to a thick forest in the distance.
+south, thinning trees give way to a thick forest in the distance.  Just
+to the east, a small path leads through the thin forest into a grove of
+oaks.
 ~
 0 0 3
 D0
@@ -268,6 +270,10 @@ D2
 ~
 ~
 0 0 15137
+D1
+~
+~
+0 0 16748
 S
 #15139
 The Beaten Path~
@@ -998,6 +1004,10 @@ D3
 ~
 ~
 0 0 15179
+D2
+~
+~
+0 0 16306
 S
 #15179
 Off the Beaten Path~
