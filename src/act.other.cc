@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/27 07:12:56 $
-*  $Revision: 1.49 $
+*  $Date: 1998/01/30 04:49:12 $
+*  $Revision: 1.50 $
 ************************************************************************* */
 
 #include "config.h"
@@ -699,7 +699,8 @@ void do_group(struct char_data *ch, char *argument, int cmd)
     {
 	EACH_FOLLOWER(iter, victim, ch)
 	    {
-		if(!IS_AFFECTED(victim, AFF_GROUP))
+		if(!IS_AFFECTED(victim, AFF_GROUP) && 
+		   victim->in_room == ch->in_room)
 		    add_group(ch, victim);
 	    }
 	END_AITER(iter);
