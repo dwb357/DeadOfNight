@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/08/24 03:27:05 $
-#  $Revision: 1.63 $
+#  $Date: 1998/09/29 02:37:45 $
+#  $Revision: 1.64 $
 #
 
 #
@@ -12,7 +12,7 @@
 PROFILE		:=
 OPTIMIZE	:= -O2
 SYMBOLS		:= -g
-OTHER_CFLAGS	:= -Wall -Wno-switch -Wno-unused
+OTHER_CFLAGS	:= -Wall -Wno-switch -Wno-unused -fexceptions
 JOBS		:= -pipe
 CFLAGS		:= $(OPTIMIZE) $(SYMBOLS) $(PROFILE) $(OTHER_CFLAGS) $(JOBS)
 CXXFLAGS	:= $(CFLAGS)

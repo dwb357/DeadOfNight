@@ -35,7 +35,8 @@ private:
     
 public:
     CTaggedAssociation(const string& iName);
-    
+    virtual ~CTaggedAssociation(void) {}
+
     virtual MTaggedObject*		Make(CTaggedFile* iFile) = 0;
 
 friend class CTaggedFactory;

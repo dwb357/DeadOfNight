@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1997/10/04 18:39:19 $
-*  $Revision: 1.22 $
+*  $Date: 1998/08/23 08:36:25 $
+*  $Revision: 1.25 $
 **************************************************************************/
 
 
@@ -243,7 +243,7 @@ void stat_script(struct script_data *script, string_block *sb)
 
 	if (TRIG_WAIT(trg))
 	    sb->printf("\n\rWait: %ld, Current line: %s\n\r",
-		    TRIG_WAIT(trg)->when - next_pulse(0),
+		    TRIG_WAIT(trg)->when() - next_pulse(0),
 		    trg->curr_state ? ss_data(trg->curr_state->cmd) : "None!");
 	
     }

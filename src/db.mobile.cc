@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/07/16 07:28:50 $
-*  $Revision: 1.62 $
+*  $Date: 1998/08/15 04:32:05 $
+*  $Revision: 1.63 $
  */
 
 #include "config.h"
@@ -1233,3 +1233,13 @@ void char_data::WriteExtra(CTaggedFile& oFile)
 void char_data::WriteFields(CTaggedFile& oFile)
 {
 }
+
+/*
+ * explicit template instantiations for the string class
+ */
+#include <std/bastring.cc>
+
+template class basic_string<char>;
+template class string_char_traits<char>;
+template istream& operator>>(istream&, basic_string<char>);
+

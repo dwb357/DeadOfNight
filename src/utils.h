@@ -6,8 +6,8 @@
 *  Usage: Utility macros                                                  *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/11 06:58:49 $
-*  $Revision: 1.28 $
+*  $Date: 1998/07/17 00:29:05 $
+*  $Revision: 1.29 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -52,7 +52,7 @@ bool is_light(struct room_data* rp);
 
 #define RM_FLAGS(i)  ((real_roomp(i))?real_roomp(i)->room_flags:0)
 
-#define GET_LEVEL(ch, i)   ((int) (ch)->level[i])
+#define GET_LEVEL(ch, i)   ((ch)->level[i])
 
 #define GET_HIGH_LEVEL(ch, i)	((ch)->high_level[i])
 

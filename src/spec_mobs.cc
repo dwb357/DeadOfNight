@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/03 17:24:10 $
-*  $Revision: 1.89 $
+*  $Date: 1998/08/23 08:36:26 $
+*  $Revision: 1.90 $
 */
 
 #include "config.h"
@@ -1012,7 +1012,11 @@ int Ringwraith(struct char_data* targ,  struct char_data *ch,
     if(type == occurDelete)
     {
 	if(sp->extra)
-	    FREE((void*) sp->extra);
+	{
+	    void* ptr = (void*) sp->extra;
+	    FREE(ptr);
+	    sp->extra = 0;
+	}
 	return FALSE;
     }
     
@@ -3618,7 +3622,11 @@ int herohunter(struct char_data* targ, struct char_data *ch,
     {
     case occurDelete:
 	if(sp->extra)
-	    FREE((void*) sp->extra);
+	{
+	    void* ptr = (void*) sp->extra;
+	    FREE(ptr);
+	    sp->extra = 0;
+	}
 	break;
 	
     case occurIdle:

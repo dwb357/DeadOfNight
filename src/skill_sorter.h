@@ -7,8 +7,10 @@
 //
 #include <vector>
 #include <stack>
+#include <stl_heap.h>
+#include <stl_queue.h>
 
-class skill_sorter
+class skill_sorter : public less< spell_info* >
 {
 public:
     skill_sorter(void) {
@@ -36,7 +38,7 @@ private:
 };
 
 class sorted_skills :
-    public priority_queue< vector<spell_info*>, skill_sorter>
+    public priority_queue< spell_info*, vector<spell_info*>, skill_sorter>
 {
 public:
     sorted_skills(int clss, int max = -1, bool useType = true) {

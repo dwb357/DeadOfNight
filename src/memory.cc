@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/28 06:45:23 $
-*  $Revision: 1.18 $
+*  $Date: 1998/06/22 18:06:45 $
+*  $Revision: 1.19 $
 */
 
 #include <stdio.h>
@@ -194,7 +194,7 @@ void* __debug_calloc(size_t size, int count, const char* file, int line)
 		 file, line, size, head + 1);
     
     set_magic(head->magic, HEAD_MAGIC_CNT, HEAD_MAGIC);
-    head->tail = (mem_tail*) ((void*) (head + 1) + sz);
+    head->tail = (mem_tail*) ((char*) (head + 1) + sz);
     head->tail->head = head;
     
     set_magic(head->tail->magic, TAIL_MAGIC_CNT, TAIL_MAGIC);
@@ -241,7 +241,7 @@ void* __debug_realloc(void* ptr, size_t size, int count,
 		 file, line, size, head + 1,
 		 (char*) new_block + sizeof(*head));
     
-    old_sz = (void*) head->tail - (void*) (head + 1);
+    old_sz = (char*) head->tail - (char*) (head + 1);
     size *= count;
     if(size < old_sz)
 	old_sz = size;

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/16 00:04:30 $
-*  $Revision: 1.114 $
+*  $Date: 1998/08/23 22:27:48 $
+*  $Revision: 1.115 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2916,7 +2916,7 @@ void delete_player(const char* name, struct char_data* ch)
     sprintf(path, "players.d/%c/%s", *n, n);
     if(unlink(path) && (errno != ENOENT))
     {
-	print_log("%s: %s", path, strerror[errno]);
+	print_log("%s: %s", path, sys_errlist[errno]);
     }
 
     print_log("%s has been deleted", path);

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/09 03:23:46 $
-*  $Revision: 1.7 $
+*  $Date: 1998/08/15 06:08:24 $
+*  $Revision: 1.8 $
  */
 
 #ifndef __EVENTS__
@@ -18,6 +18,7 @@ class event_t : public mem_debug
 {
 public:
     // generic constructor/destructor
+    event_t(const event_t& src);
     event_t(const char* tag, ...);
     virtual	~event_t(void);
 

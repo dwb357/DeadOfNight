@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/29 01:35:22 $
-*  $Revision: 1.45 $
+*  $Date: 1998/07/30 04:14:13 $
+*  $Revision: 1.46 $
 */
 
 #include "config.h"
@@ -322,7 +322,7 @@ protected:
     static base_special_procedure::option_list	mOptions[];
     
 public:
-    player_house(room_data* rp, char*& options = "")
+    player_house(room_data* rp, char*& options)
 	: special_procedure<room_data>(rp)
     {
 	mOwner = NULL;
@@ -479,7 +479,7 @@ protected:
     static base_special_procedure::option_list	mOptions[];
     
 public:
-    receptionist_object(char_data* rp, char*& options = "")
+    receptionist_object(char_data* rp, char*& options)
 	: special_procedure<char_data>(rp)
     {
 	if(!parse_options(options, mOptions))

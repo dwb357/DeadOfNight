@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/07/06 23:56:17 $
-*  $Revision: 1.45 $
+*  $Date: 1998/10/16 00:35:42 $
+*  $Revision: 1.46 $
 */
 #include "config.h"
 
@@ -737,7 +737,7 @@ private:
     static base_special_procedure::option_list	mOptions[];
     
 public:
-    password_room(room_data* rp, char*& options = "");
+    password_room(room_data* rp, char*& options);
     ~password_room(void) {
 	kill_options(mOptions);
 
@@ -872,7 +872,7 @@ base_special_procedure::option_list	password_room::mOptions[] = {
     { NULL }
 };
 	
-password_room::password_room(room_data* rp, char*& options = "") 
+password_room::password_room(room_data* rp, char*& options) 
 : special_procedure<room_data>(rp) 
 {
     mKeyword = 0;

@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/02/16 00:05:55 $
-*  $Revision: 1.19 $
+*  $Date: 1998/06/18 20:15:38 $
+*  $Revision: 1.20 $
 */
 #include "config.h"
 
@@ -101,7 +101,8 @@ int womb(struct room_data* targ, char_data *ch,
 	{
 	    print_log("%s enters the womb", GET_NAME(ch));
 
-	    sp->extra = (dword) info = add_womb(info, ch);
+	    info = add_womb(info, ch);
+	    sp->extra = (dword) info;
 	    state = find_womb(info, ch);
 	    
 	    /* everybody needs a title now and then */
