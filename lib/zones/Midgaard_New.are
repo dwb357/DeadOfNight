@@ -1,0 +1,860 @@
+#ROOMS
+#1174
+Entrance to Shapeshifter Guild.~
+  Before you stands the shifter guard.  Beyond him you see a checkered
+room.  The walls of this room are engraved with all sorts of animals
+and monsters, some frightening, some dangerous, some harmless.
+You now understand that if you annoy the guard he can shift into any
+of the monsters engraved upon the walls. 
+~
+21 524876 1
+D0
+~
+~
+1 -1 1175
+D2
+~
+~
+1 -1 1172
+S
+#1175
+Shapeshifter Guildmaster's Room.~
+  The floor of this room is white and black checkerboarded except for
+about 5 feet on either end.  Within this 5 feet rests a chair on a small
+raised platform.  In the chair closest to you rests Agara, the shifter
+guildmaster.  On the other chair rests a large glass cube. There seems to
+be a face animated inside of the cube.  The face scrunches into a frown
+as Agara says 'Check!'.  You notice he is playing chess with whoever is
+in the cube. 
+~
+21 524876 1
+D2
+~
+~
+1 -1 1174
+S
+#1176
+Entrance to the Shapeshifter Guild.~
+  The walls to this room have been painted with what appears to be a
+motley of colors untill you look up.  You then realize that the colors
+make up the chest of the fabeled Rainbow Dragon, the largest and most
+lethal of all the dragons, and the ceiling shows the head looking right
+at you.  You also notice that the guard standing in front of you is
+wearing a motley colored tunic and is also looking right at you. 
+~
+21 588 1
+D0
+~
+~
+1 -1 7236
+D3
+~
+~
+1 -1 1177
+S
+#1177
+Shapeshifter Guildmaster's Room~
+  The walls of this room are chillingly bare of decoration.
+You realize that the man in front of you could shift into anything
+he chose by just thinking about the monster. 
+~
+21 588 1
+D1
+~
+~
+1 -1 1176
+S
+#1178
+Entrance to Paladin's Guild~
+  This area is immaculately clean!  There are pews and an altar
+near the front of the room.  Light shines in through stain glass
+windows. Stoutly clad warriors reverantly mill about whispering to
+themselves and beating their breasts.  This is a most holy place.
+A giant of a man outfitted in battle armor with the symbol of a rose
+upon it, stands before a stairway which leads up.  I wouldnt mess
+with this guy! 
+~
+15 524908 0
+D4
+Stairs up to paladin guildmaster
+~
+~
+0 -1 1179
+D5
+Stairs down to fountain square
+~
+~
+0 -1 1208
+S
+#1179
+Syrar's quarters -- Lower Paladin Guildmaster~
+  There are paladins in this room all listening intently to a man
+near the front of the area.  He is Syrar, and is here to teach all
+low level paladins the ways of their class.  He looks very skilled
+and I would not try messing with him! 
+~
+15 524908 0
+D5
+Stairs down to paladin guild entrance.
+~
+~
+0 -1 1178
+S
+#1180
+Entrance to Ranger's Guild~
+  The smell of the forest overwhelms you as you step off the stairs
+into a wooded area.  But how?  You just went down some stairs at
+fountain square?!?  There is a man armored entirely in green standing
+here.  He smiles, Welcome to the rangers sanctuary.  Here, people of
+the wood may rest and to the north may also train. 
+~
+15 524900 3
+D0
+The ranger guildmaster is this way.
+~
+~
+0 -1 1181
+D4
+Stairs up to fountain square
+~
+~
+0 -1 1208
+S
+#1181
+Albruin's quarters -- Lower Ranger Guildmaster~
+  Men and woman are here in this forest hideaway learning the craft
+of the woods.  There is a large man by an oak tree, showing several
+other people how to properly string a bow.  He must be Albruin, the
+guildmaster for this area. 
+~
+15 524900 3
+D2
+The entrance to the ranger guild is this way.
+~
+~
+0 -1 1180
+D5
+The ARCHERY shop is this way.
+~
+~
+0 -1 1235
+S
+#1182
+Entrance to Druid's Guild~
+  The smell of the forest overwhelms you.  There is a man wearing
+simple attire standing here.  He smiles, Welcome to the druids circle.
+Here, people of the wood may rest and train. 
+~
+15 524900 3
+D3
+The fountain square is this way.
+~
+~
+0 -1 1208
+D4
+The druid guildmaster is this way.
+~
+~
+0 -1 1183
+S
+#1183
+Namarra's quarters -- Lower Druid Guildmaster~
+  People are gathered within a circular arrangement of stones.  You can
+hear chanting throughout this area.  It seems like a low thunder.
+A figure wearing an Elk head is in the center of the circle holding
+a knife to a small rabbits neck! 
+~
+15 524900 3
+D5
+Entrance to the druids guild is this way.
+~
+~
+0 -1 1182
+S
+#1184
+Entrance to Psionist's Guild~
+  The smell of incense is thick in this room.  A man sits in the
+middle of room reciting mantras of power.  There are strange mosaics
+covering all of the walls in this area.  You feel very peaceful here,
+maybe you will stay a while. 
+~
+15 524908 0
+D4
+The mentalists guildmaster is this way.
+~
+~
+0 -1 1185
+D5
+This way leads to the temple square.
+~
+~
+0 -1 1187
+S
+#1185
+Taragarth's quarters -- Lower Psionist Guildmaster~
+  Everybody in this room is sitting Lotus style.  Objects and people
+are floating about the room!!!  The room is dark and complemtative.
+All manner of tomes line the walls of this area. 
+~
+15 524908 0
+D5
+This way leads to the entrance to the guild.
+~
+~
+0 -1 1184
+S
+#1186
+Donation Room~
+  You are standing in a room cluttered with various items.  Many of
+the items are brought here by the kind Gods.  The rest has been
+brought by more fortunate adventurers wishing to share their wealth. 
+~
+15 524924 0
+D3
+~
+~
+0 -1 1211
+P
+Donation
+S
+#1187
+The Temple Square~
+  You stand at the north end of Midgaard Temple.  This area has been
+dedicated to the low level guilds of the realms.  To the north is the
+mystical BOARD, which is used to commune with the gods.  To the south
+is Fountain Square.  To the east and west are entrances to training
+guilds. A huge marble staircase leads up and down to additional
+training guilds. 
+~
+15 33404 0
+D0
+The communing board is this way
+~
+~
+0 -1 1250
+D1
+The mage's guild is this way
+~
+~
+0 -1 1220
+D2
+The temple is this way
+~
+~
+0 -1 1208
+D3
+The warrior's guild is this way
+~
+~
+0 -1 1224
+D4
+The psionist's guild is this way
+~
+~
+0 -1 1184
+D5
+The thieves' guild is this way
+~
+~
+0 -1 1230
+S
+#1188
+Midgaard Tower -- Upper level~
+  This is the upper level of Midgaard's tower keep.  You see shops off
+in all directions.  You hear music and smell liquor wafting down from
+above.  The staircase up must lead to the local INN and TAVERN!
+~
+15 620 1
+D0
+~
+~
+0 -1 1234
+D1
+~
+~
+0 -1 1194
+D2
+~
+~
+0 -1 1192
+D3
+~
+~
+0 -1 1196
+D4
+~
+~
+0 -1 1209
+D5
+~
+~
+0 -1 1228
+S
+#1189
+Midgaard Tower -- Lower level~
+  This is the lower level of Midgaard's tower keep.  You see shops off
+in all directions.  A putrid odor rises through a grating in the floor.
+The town DUMP must be below! 
+~
+15 620 1
+D0
+~
+~
+0 -1 1212
+D1
+~
+~
+0 -1 1223
+D2
+~
+~
+0 -1 1213
+D3
+~
+~
+0 -1 1214
+D4
+~
+~
+0 -1 1228
+D5
+The dump is this way
+~
+~
+0 -1 1233
+S
+#1190
+The Blackjack Room~
+  You see a solitary wooden table in the center of the room, surrounded
+by ten other chairs.  Although you can't see the casino dealer, you
+can sense his haunting presence.  Perhaps you should SIT down, to
+start a game. 
+~
+15 524924 0
+D1
+~
+~
+0 -1 1191
+S
+#1191
+The Casino Entrance~
+  You stand in a small room.  The smell of cheap wine and even cheaper
+women fills your nostrils with excitement.  The casino is to the
+west. You see a sign on one wall, and some pictures on another wall. 
+~
+15 524924 0
+D1
+~
+~
+0 -1 1209
+D3
+~
+~
+0 -1 1190
+E
+picture pictures~
+   You see a mounted photograph of Darius and Wa, playing blackjack.
+         They both have a disgruntled look on their face.
+   You see a mounted photograph of Darius and Wa disintegrating
+         the Casino owner.
+   You see a mounted photograph of Darius and Wa reducing the
+         Casino owner into a gibbering mass of muck.
+    You see mounted photographs of various happy winners, carrying
+          off their booty.
+~
+E
+sign signs~
+   Welcome to the Midgaard Casino!
+   Rules: You play, you pay.
+            Player aces count as one (not eleven).
+            Don't make fun of the ghostly casino owner.
+            Have fun!
+
+ Casino Commands: SIT, BET ###, HIT, STAY, PEEK, STAND.
+
+                   Type HELP CASINO for more details!
+~
+S
+#1192
+Pet Shop~
+  As you walk in, you hear the sounds of various animals trying to
+get your attention.  They are desperately begging for a good home
+and a nice master!  The shopkeeper greets you and returns to her post
+behind the counter.  Above her head is a potentially informative SIGN 
+~
+15 524908 0
+D0
+~
+~
+0 -1 1188
+E
+sign~
+                                        The sign says:
+To buy a pet just type BUY <PET> <NAME YOU WISH TO CALL THE PET>
+The name you wish to call the pet will then be the pet's name for life!
+~
+P
+pet_shops
+S
+#1193
+Pet Store Shop Storage Room~
+  This is the storage room for the pet store pets. 
+~
+15 636 0
+S
+#1194
+Pawn Shop~
+  You have entered a shop cluttered with various ITEMS, some priceless
+and some TRASH.  You have to take careful steps to avoid the clutter
+as you approach a wooden counter.  Behind the counter stands a greasy
+looking individual with both of his pockets stuffed full of gold
+coins. There is a SIGN in the room!! 
+~
+15 524908 0
+D3
+~
+~
+0 -1 1188
+E
+sign signs~
+                       Welcome to the Pawn Shop!
+     You can:
+          SELL    [item]
+          VALUE [item]
+
+     You can't:
+          BUY [item]
+~
+E
+cluttered clutter items item trash~
+You see everything from discarded vials and duritium blades, to just
+plain old trash that no one else would buy!
+~
+P
+pawnshop
+S
+#1196
+Bank of Midgaard~
+  You are in the bank.  The bank teller eagerly eyes your purse and
+urges you for a deposit.  As you enter the bank, you notice a SIGN
+hanging on the west wall. 
+~
+15 524924 0
+D1
+~
+~
+0 -1 1188
+E
+sign~
+  The sign reads :
+           Type 'Deposit', 'Withdraw', Or 'Balance'
+~
+P
+bank
+S
+#1197
+In Jail~
+  Congratulations, if you are a mortal and you are reading this You
+have been a complete butthead and have been stuck in jail for it.
+There is a Jailer here to keep you company and to make sure that you
+are not bored while you stay.  The room is peaceful If you loose
+your link in this room, the Jailer has been instructed to hit you
+for your insolence and doing so will cause you to loose your stuff.
+So it would be advisable to stay for the given duration.  This room
+will automatically teleport you back to the temple at the end of
+the duration.  Gods, learn this area, goto rooms 2640-2645 
+~
+15 636 0
+S
+#1198
+Hall of Rules~
+  Player Killing rules.
+  PKILLING When you CAN kill a player...
+  1.  Self defense GODs will notice and investigate all player
+kills. They will try and make amends between the concerned parties,
+AWA compensation!
+  If none of the above happens or seems to work, then it is allowable
+to gather up your friends and seek justice yourself!!!  BUT ONLY
+AFTER THE GODS HAVE TRIED TO HELP!!
+  2.  Dueling If BOTH players give consent then the two players
+may duel!!  DO NOT EXPECT A REIMB AFTER AGREEING TO DUEL!!!!! 
+~
+15 636 0
+D4
+~
+~
+0 -1 1199
+D5
+~
+~
+0 -1 1250
+S
+#1199
+Hall of Rules~
+  PKILL (cont)
+  3.  If someone tries to steal from you, ie: YOU SEE: "You discover
+that BlowJob has her hands in your wallet.  " OR "BlowJob tried to
+steal something from you!  " then ask the gods for assistance in
+getting your stuff back If the thief refuses to return your stuff
+AND THERE ARE NO GODS ON, then you may gather up your friends and
+seek compensation yourself.  Otherwise the gods will be able to
+force the thief to return your stuff.  If there is no message like
+the ones stated above, then you have no right to kill them.  Period.
+No exceptions.  Also, having someone say that they are going to steal
+from you is not a good reason for you to kill them. 
+~
+15 636 0
+D4
+~
+~
+0 -1 1200
+D5
+~
+~
+0 -1 1198
+S
+#1200
+Hall of Rules~
+  PKILL (cont)
+  3.  (continued) In the case that a thief steals from you and
+fails to get anything, it would be silly to demand compensation
+for nothing. Call a god and tell the god that so-and-so tried to
+steal from you and failed.  If your story seems reasonable and you
+have a witness then the thief will be put in jail for a number of
+ticks relative to the number of offenses this particular thief has.
+If a player is witnessed stealing from a corpse, preferably by people
+from different calling locations, then a god should be notified and
+the god will treat it as if it were a thievery.  These witnesses
+must be present in the room when the corpse was robbed.  If there
+are no witnesses, then there is no excusable reason to go off and
+kill a person in the area because he happens to have similar stuff.
+If you do, you will be treated as if you were a player killer without
+reason. 
+~
+15 636 0
+D4
+~
+~
+0 -1 1201
+D5
+~
+~
+0 -1 1199
+S
+#1201
+Hall of Rules~
+  PKILL (cont)
+  4.  In the case of player BlowJob killing BigGuy and taking all of
+his stuff, BigGuy should shout to the gods for assistance.  The gods
+should do the following: They should force BlowJob to return BigGuy's
+stuff, and in lieu of the usual demand by BigGuy to kill BlowJob, offer
+that BlowJob be put in jail and fined.  This should appease BigGuy,
+but BigGuy does not have the right to hunt down BlowJob unless no
+jail time is served.  If no jail time was served and no fine levied,
+then BigGuy is within his rights to try and kill BlowJob.  If BigGuy
+fails then so be it, and perhaps BigGuy shouldn't have tried to be
+so vengeful.  BlowJob is not however covered by those rules outlined
+in players killing for self defense.
+  5.  This is the last on Pkill!!!  If BlowJob decides to create/charm
+a bunch of followers (zombies, armed guards, hill giants, etc) and
+then kills BigGuy, she is guilty of player killing and should be
+handled as if BlowJob had killed BigGuy herself.  If BlowJob charms
+BigGuy and gets BigGuy killed, then BlowJob should be treated as if
+he killed BigGuy! 
+~
+15 636 0
+D4
+~
+~
+0 -1 1202
+D5
+~
+~
+0 -1 1200
+S
+#1202
+Hall of Rules~
+  6.  BECOMING AN IMMORTAL!!!  Well, type wizlist to see the immortal
+list and the requirements for becoming immortal here.  Briefly, it is
+not an easy task to immort here!  In addition to requiring a player
+to have 150 million xps / #class, we also require some significant
+contribution to the realms.  This may be in the form of a quest, area,
+code or some task deemed worthy of gaining immortality.  We DO NOT
+give out godhood lightly and the reason is apparant, too many cooks
+spoil the pot!
+               DO NOT COMPLAIN about the exp required!!!!!
+  We made it high so that only the players who REALLY wanted to immort
+and help administrate game activities would aspire to achive this goal.
+As for any career mortals, it only requires at most 20 million exps
+to reach lvl 50.  This is only 5 million xps more the original setting.
+                        WELCOME TO THE MUD! 
+~
+15 636 0
+D5
+~
+~
+0 -1 1201
+S
+#1203
+Instruction Room for Jail~
+  You must be of an editing level to set the duration of the room. This
+is done by editing the teleport function of the room.  The formula is
+as follows.  edit tele <time> 3001 1 time is set as follows: 300 = 1
+tick the duration of the sentence doubles with the offense.  It starts
+at 4 ticks.  Such that first offense is 4 ticks, second eight, third
+sixteen, etc.  For a 3 offense the time would be: 16 * 300 = 4800
+  The fine a person gets is as follows: 10% of gold carried and or
+in bank, depending on which you can tell.  Take the best weapon the
+person has away from them.
+  And you fine them a number of items equal to one less than the
+offense.  Example: If this is a person's fourth offense they get fined
+as follows: 40% of their gold is taken (round up) The person's best
+weapon is taken The person looses their 3 best items. 
+~
+15 636 0
+S
+#MOBILES
+#1174
+namarra low druid guildmaster~
+Namarra the druid~
+Namarra, the druid guildmaster, is here tending the grove.
+~
+Namarra stands here shrouded in mystical robes, his skin is old and
+leathery from many long days in the hot sun.  Do not let his looks
+deceive, for he has centuries of wisdom to share.
+~
+3 0 0 A 0
+22 2 3 388 3d3+14
+4400 65000
+8 8 1
+P
+druid_guildmasters
+#1175
+syrar low paladin guildmaster~
+Syrar the paladin~
+Syrar, the paladin guildmaster, is here instructing novices.
+~
+Pure of heart and noble in cause are the simple edicts to which Syrar
+has devoted much of his life.  He now trains many new followers of the
+paladin faith with vigor and devotion.
+~
+3 0 1000 A 1
+22 2 3 388 3d3+14
+4400 65000
+8 8 1
+P
+paladin_guildmasters
+#1176
+taragarth low psionist guildmaster~
+Taragarth the psionist~
+Taragarth, the psionist guildmaster, sits surrounded by young pupils.
+~
+The mental capacity of Taragarth extends far beyond those of the average
+man.  He has spent a lifetime training and developing the powers of his
+mind.  In battle he needs not a sword, for his psionic powers are far
+more devastating.
+~
+3 0 0 A 0
+22 2 3 388 3d3+14
+4400 65000
+8 8 1
+P
+psi_guildmasters
+#1177
+albruin low ranger guildmaster~
+Albruin the ranger~
+Albruin, the ranger guildmaster, sits here resting on a stool.
+~
+A master of tracking and of the hunt, Albruin bears these titles with
+pride.  His home is the wilds of nature and rarely will he venture into
+towns, for all he needs he can find in these woods.  He is a valiant
+fighter and has devoted his life to the protection of the forest.
+~
+3 0 0 A 1
+22 2 3 388 3d3+14
+4400 65000
+8 8 1
+P
+ranger_guildmasters
+#1178
+pet shop owner~
+the pet shop owner~
+The pet shop owner stands here, waiting for you to buy one of her pets.
+~
+The pet shop owner is old and grey.  Her last resort for income was to open
+this pet shop.  She smiles at you, hoping that you will relieve her of one
+of her many pets for sale.
+~
+2 0 900 A 1
+20 4 4 320 3d3+12
+4000 55000
+8 8 2
+#1179
+nimhoik low paladin guildguard~
+Nimhoik the paladin guildguard~
+Nimhoik, the paladin guildguard, stands on duty here.
+~
+He is an experienced paladin, and will guard the paladin's guild with
+his life.  His superior knowledge of combat make him a deadly opponent.
+~
+3 0 800 A 1
+22 2 3 388 3d3+14
+4400 65000
+8 8 1
+P
+blocker
+P
+generic_paladin
+#1180
+lhethlos low ranger guildguard~
+Lhethlos the ranger guildguard~
+Lhethlos, the ranger guildguard, stands here quietly.
+~
+He is an experienced ranger, knowledgeable in the aspects of battle.  He
+will guard the ranger's guild with all his strength, do not misjudge him.
+~
+3 0 800 A 1
+22 2 3 388 3d3+14
+4400 65000
+8 8 1
+P
+blocker
+P
+generic_ranger
+#1181
+narm low druid guildguard~
+Narm the druid guildguard~
+Narm, the druid guildguard, gives you a thorough look.
+~
+He is a druid who has specialized in the offensive skills of his order.
+Narm will guard the druid's guild from intrusion by outsiders with all
+his powers.
+~
+3 0 800 A 1
+22 2 3 388 3d3+14
+4400 65000
+8 8 1
+P
+blocker
+P
+generic_druid
+#1182
+tranc low psionist guildguard~
+Tranc the psionist guildguard~
+Tranc, the psionist guildguard, levitates here.
+~
+He has trained his mind for much of his life and is dedicated to keeping
+the psionist's guild free from the uninitiated.  His mental powers are
+formidable, so do not anger him.
+~
+3 0 800 A 1
+22 2 3 388 3d3+14
+4400 65000
+8 8 1
+P
+blocker
+P
+generic_psi
+#1183
+honor guard midgaard gate~
+an honor guard~
+An honor guard stands here keeping a wary on the gate.
+~
+This guard takes his job seriously.  He has been chosen from the elite
+guard barracks to serve and protect the citizens of Midgaard. He knows
+what it takes to get the job done and will not hesitate to lay his life
+on the line.
+~
+3 128 1000 A 2
+40 -12 -12 1280 5d5+24
+8000 220000
+8 8 1
+P
+generic_paladin
+#1184
+beagle~
+a beagle~
+A small, quick, loyal beagle is here.
+~
+The beagle looks like a fierce little fighter.
+~
+2 0 400 A 0
+1 19 20 1 1d1+1
+-1 0 100 13
+8 8 1
+#1185
+rottweiler~
+a rottweiler~
+A large, loyal rottweiler is here.
+~
+The rottweiler looks like a strong, fierce fighter.
+~
+2 0 400 A 0
+3 17 18 8 1d1+2
+-1 0 300 13
+8 8 1
+#1186
+wolf~
+a wolf~
+A large, trained wolf is here.
+~
+The wolf looks like a strong, fearless fighter.
+~
+2 0 0 A 0
+5 16 16 20 1d1+3
+-1 0 500 13
+8 8 1
+#1187
+Agara low shifter guildmaster~
+Agara~
+Agara, the shifter guildmaster, is sitting here playing chess.
+~
+Your guildmaster looks remarkably normal, though you know this plain
+exterior hides a master of the art of skin change. He is wearing a
+woven tunic made of fine animal hair, and you notice a subtle altering
+of his features as he turns to face you.
+~
+3 0 1000 A 0
+22 2 3 388 3d3+14
+-1 4400 65000 5
+8 8 2
+P
+shifter_guildmasters
+#1188
+Eldor mid shifter guildmaster~
+Eldor~
+Eldor, the shifter guildmaster, melds in and out of the background.
+~
+Your guildmaster looks remarkably normal, though you know this plain
+exterior hides a master of the art of skin change. He is wearing a
+woven tunic made of fine animal hair, and you notice a subtle altering
+of his features as he turns to face you.
+~
+3 0 1000 A 1
+35 -8 -8 980 4d4+21
+-1 7000 160000 5
+8 8 2
+P
+shifter_guildmasters
+#OBJECTS
+#ZONE
+#692
+Midgaard New~
+1203 120 2
+M 0 1175 1 1179                           Syrar - paladin guildmaster
+M 0 1177 1 1181                           Albruin - ranger guildmaster
+M 0 1174 1 1183                           Namarra - druid guildmaster
+M 0 1176 1 1185                           Taragarth - psionist guildmaster
+M 0 1179 1 1178                 Nimhoik - paladin guildguard
+M 0 1180 1 1180                 Lhethlos - ranger guildguard
+M 0 1181 1 1182                 Narm - druid guildguard
+M 0 1182 1 1184                 Tranc - psionist guildguard
+M 0 1178 1 1192                 Pet shop owner
+M 0 1184 1 1193
+M 0 1185 1 1193
+M 0 1186 1 1193
+M 0 1187 1 1175                         Agara - shifter guildmaster
+M 0 1188 1 1177                         Eldor - shifter guildmaster
+M 0 1183 4 1188       Honor Tw sq
+S
+#SHOPS
