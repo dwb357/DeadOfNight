@@ -587,7 +587,7 @@ place to do it.
 D1
 ~
 ~
-0 0 30318
+0 0 30319
 S
 #30321
 A Road Ends~
@@ -1196,7 +1196,9 @@ MANY are now of the opinion, my dear Lorenzo, that no two things are more discor
 
 
 
+
 ompany, his air, his manner of speaking, and that he affects to throw off all appearances of anything that may look like ordinary life and conversation.  For a man wanting to be ready-equipped for any sort of violence despises the formal dress of a civili
+
 
 
 
@@ -1220,7 +1222,9 @@ an and thinks no dress fit for his purpose but a suit of armor.  And as to civil
 
 
 
+
 ly when he thinks it his duty, instead of talking and looking like other men, to frighten everyone he meets with a volley of oaths and a terrible pair of whiskers?  This indeed gives some countenance to such an opinion and makes people look upon a soldier
+
 
 
 
@@ -1247,7 +1251,9 @@ FABRIZIO.  Now that we are provided with men, it is time to arm them, I think.  
 
 
 
+
 e light-armed were called velites.  Under this name were included all those using slings, bows, and darts;  for their defense, the greater part of them wore helmets on their heads, and a sort of buckler on their left arm.  They fought outside of the ranks
+
 
 
 
@@ -1271,7 +1277,9 @@ e light-armed were called velites.  Under this name were included all those usin
 
 
 
+
 lated with an iron rim at the top to defend it against the edge of sharp weapons and another at the bottom to keep it from being damaged by frequent rubbing against the ground.  Their offensive weapons consisted of a sword, about a yard long, on their lef
+
 
 
 
@@ -1298,7 +1306,9 @@ THE greatest error, then, that a general can be guilty of, in drawing up an army
 
 
 
+
 g one line into another;  for those in the front can neither be supported nor relieved in time of action except by this method so admirably observed by the Romans.  Now to point out the method by which these things were effected, I must tell you that the 
+
 
 
 
@@ -1322,7 +1332,9 @@ Romans divided each legion into hastati, principes, and triarii;  the first were
 
 
 
+
  still larger intervals between the men in their ranks, into which they could admit both the principes and hastati when the occasion arose.  Besides these, they had their slingers, bowmen, and other light-armed soldiers who were not incorporated into thes
+
 
 
 
@@ -1346,7 +1358,9 @@ e ranks but posted in the front to the right and left between the cavalry and in
 
 
 
+
 ack, they retreated either along the flanks of the army, or through certain intervals in it left open for that purpose- to cover the sutlers and servants and other unarmed people that followed the camp.  After this, the hastati advanced against the enemy;
+
 
 
 
@@ -1370,6 +1384,7 @@ ack, they retreated either along the flanks of the army, or through certain inte
 
 
 
+
 r, attacked with greater vigor and strength than ever;  if that miscarried, the day was lost, because they had no other resource or means of relief left.  The cavalry was stationed on each side of the infrantry in the form of two wings.  As occasion requi
 
 
@@ -1382,7 +1397,9 @@ r, attacked with greater vigor and strength than ever;  if that miscarried, the 
 
 
 
+
 red, they sometimes engaged the enemy's cavalry and sometimes supported their own infantry.  This method of renewing the attack thrice can hardly be withstood, for then fortuna must abandon you thrice and the enemy must have enough virtu to defeat you thr
+
 
 
 
@@ -1424,8 +1441,6 @@ D4
 ~
 ~
 9 0 30331
-P
-room_saver
 S
 #LAYOUT
 30300 1 300 100 350 150
