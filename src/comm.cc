@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 23:16:50 $
-*  $Revision: 1.50 $
+*  $Date: 2001/04/19 03:20:03 $
+*  $Revision: 1.51 $
 ************************************************************************* */
 
 #include "config.h"
@@ -939,7 +939,7 @@ void expand_act(char_data* to, const char* str, char* buf,
 void act_to_char(char_data* to, const char* str, int hide_invisible,
 		 char_data* ch, obj_data* obj, const void* vict_obj)
 {
-    char buf[256];
+    char buf[1024];
 
     if(!to || !to->desc ||
        (hide_invisible && !CAN_SEE(to, ch)) ||
