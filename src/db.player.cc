@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/10 03:27:43 $
-*  $Revision: 1.111 $
+*  $Date: 1999/12/13 21:56:19 $
+*  $Revision: 1.112 $
  */
 
 
@@ -41,6 +41,7 @@
 #include "CAliases.h"
 #include "sblock.h"
 #include "comm.h"
+#include "CGuild.h"
 
 const int PLAYER_VERSION	= 20;
 
@@ -1070,37 +1071,48 @@ int read_player(char_data* ch, FILE* fp, int flags)
        )
       return 10;
 
-    // fix up old clan numbers to jive with new ones
-    if(file_version < 18 && ch->guild)
+    if(ch->guild)
     {
-	switch(ch->guild) {
-	case 1:			// immortals doesn't change
-	    break;
-
-	case 12:		// builders becomes clan 2
-	    ch->guild = 2;
-	    break;
-
-	default:		// everybody else just clear the clan
-	    ch->guild = 0;	// and level
-	    ch->guild_level = 0;
-	    break;
-	}
-    }
-    else if(file_version < 19 && ch->guild)
-    {
-	switch(ch->guild)
+	// fix up old clan numbers to jive with new ones
+	if(file_version < 18)
 	{
-	case 1:
-	    ch->guild = 0;
-	    ch->guild_level = 0;
-	    break;
+	    switch(ch->guild) {
+	    case 1:			// immortals doesn't change
+		break;
 
-	case 2:
-	    SET_BIT(ch->flags, PLR_BUILDER);
+	    case 12:		// builders becomes clan 2
+		ch->guild = 2;
+		break;
+
+	    default:		// everybody else just clear the clan
+		ch->guild = 0;	// and level
+		ch->guild_level = 0;
+		break;
+	    }
+	}
+	else if(file_version < 19)
+	{
+	    switch(ch->guild)
+	    {
+	    case 1:
+		ch->guild = 0;
+		ch->guild_level = 0;
+		break;
+
+	    case 2:
+		SET_BIT(ch->flags, PLR_BUILDER);
+		ch->guild = 0;
+		ch->guild_level = 0;
+		break;
+	    }
+	}
+	else if(NULL == CGuild::FindGuild(ch->guild))
+	{
+	    print_log("%s: invalid guild: #%d", GET_REAL_NAME(ch), ch->guild);
+
+	    // make sure guild field is valid, clear it if not
 	    ch->guild = 0;
 	    ch->guild_level = 0;
-	    break;
 	}
     }
 
