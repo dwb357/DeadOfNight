@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.58.2.1 $
 */
 #include "system.h"
 
@@ -104,7 +104,7 @@ void do_hypnosis (COMMAND_ARGS) {
                  TRUE,ch,0,victim,TO_CHAR);
             AddHated(victim, ch);
             if (!victim->fighting)
-                StartFight(ch, victim, 0, true);
+                StartFight(ch, victim, 0, true, ch);
         } else {
             act("You fail to hypnotize $N.",FALSE,ch,0,victim,TO_CHAR);
             act("$n attempts to hypnotize you.",TRUE,ch,0,victim,TO_VICT);
@@ -492,7 +492,7 @@ void do_drain_mana(COMMAND_ARGS) {
     if (!(target=set_target(ch, argument, SKILL_DRAIN_MANA)))
         return;
 
-    if(!StartFight(ch, target, 1, false))
+    if(!StartFight(ch, target, 1, false, ch))
         return;
 
     dam = PsiDamageSave(ch, target, dice(GET_MAX_LEVEL(ch), 2));
@@ -703,7 +703,7 @@ void do_psi_attack (COMMAND_ARGS) {
     if (!(victim=set_target(ch, argument, skill)))
         return;
 
-    if(!StartFight(ch, victim, 1, false))
+    if(!StartFight(ch, victim, 1, false, ch))
         return;
 
     act("You stare at $N intensely for a moment...",TRUE,ch,0,victim,TO_CHAR);

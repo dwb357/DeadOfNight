@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.55.2.1 $
 */
 #include "system.h"
 
@@ -244,7 +244,7 @@ void do_backstab(COMMAND_ARGS) {
         return;
     }
 
-    if(!StartFight(ch, victim, 1, false))
+    if(!StartFight(ch, victim, 1, false, ch))
         return;
 
     if (cmd == 376) {
@@ -321,7 +321,7 @@ void do_backstab(COMMAND_ARGS) {
                 TRUE, ch, 0, victim, TO_NOTVICT);
             act("You are infuriated by $N's attack and turn to face them!",
                 FALSE, victim, 0, ch, TO_CHAR);
-            switch_fighting(victim, ch);
+            switch_fighting(victim, ch, ch);
         }
         AddHated(victim, ch);
     }
@@ -992,7 +992,7 @@ void do_dirt_throw(COMMAND_ARGS) {
 
         if(ch != opp) {
             LearnFromMistake(ch, SKILL_DIRT_THROW, false);
-            StartFight(opp, ch, FALSE, FALSE);
+            StartFight(opp, ch, FALSE, FALSE, ch);
         }
     } else if(!parry_check(ch, opp, SKILL_DIRT_THROW)) {
         send_to_char("You toss dirt in their eyes.\n\r", ch);
@@ -1008,7 +1008,7 @@ void do_dirt_throw(COMMAND_ARGS) {
         affect->requeue();
 
         if(ch != opp)
-            StartFight(opp, ch, FALSE, FALSE);
+            StartFight(opp, ch, FALSE, FALSE, ch);
     }
 
     WAIT_STATE(ch, 4);

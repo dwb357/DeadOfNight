@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:28 $
-*  $Revision: 1.66.2.1 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:21 $
+*  $Revision: 1.66.2.2 $
  ************************************************************************* */
 
 #include "system.h"
@@ -661,10 +661,10 @@ void do_cast(COMMAND_ARGS) {
 
         if(IS_SET(spell->targets, TAR_VIOLENT) && tar_char && tar_char != ch) {
             if(!ch->fighting)
-                set_fighting(ch, tar_char);
+                set_fighting(ch, tar_char, ch);
 
             if(!tar_char->fighting)
-                set_fighting(tar_char, ch);
+                set_fighting(tar_char, ch, ch);
         }
 
         if (!success) {			/* 101% is failure */

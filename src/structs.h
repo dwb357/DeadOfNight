@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:28 $
-*  $Revision: 1.89.2.1 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:21 $
+*  $Revision: 1.89.2.2 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -128,7 +128,7 @@ public:
         return mGlobalIdent;
     }
     virtual void affect_modify(byte loc, long mod, long bitv, bool add) = 0;
-    static long currentMax;
+    static GAMEDATA currentMax;
     static map<GAMEDATA, game_data*> game_hash; 
     static game_data* FindGame(GAMEDATA in) {
          map<GAMEDATA, game_data*>::iterator temp = game_hash.find(in);
@@ -425,6 +425,26 @@ bool recognize :
     1;		/* If you can recognise the scroll etc.   */
 };
 
+typedef long ATTACKDATA;
+
+class attack_data {
+public:
+    attack_data(GAMEDATA att, GAMEDATA tar, GAMEDATA bad, sstring_t name);
+    ~attack_data();
+    void died(GAMEDATA who);
+    void stopped(GAMEDATA who);
+    ATTACKDATA Ident();
+    static ATTACKDATA next_attack_data;
+    static map<ATTACKDATA, attack_data*> attack_map;
+    static attack_data* FindAttack(ATTACKDATA attack);
+private:
+    sstring_t bad_name;  // needed if bad_guy has left game.
+    GAMEDATA attacker;
+    GAMEDATA target;
+    GAMEDATA bad_guy;
+    ATTACKDATA my_ident;
+};
+
 /* ================== Structure for player/non-player ===================== */
 class CAliases;
 class Board;
@@ -612,6 +632,9 @@ public:
     SpecialProc*		specials;
 
     GAMEDATA			Ident(void);
+    
+    list<ATTACKDATA> p_attacks;
+    list<ATTACKDATA> p_bads;
 
 private:
     void clear(void);

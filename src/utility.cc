@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/05/22 06:23:28 $						  *
-*  $Revision: 1.173.2.1 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/05/24 14:58:22 $						  *
+*  $Revision: 1.173.2.2 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -124,7 +124,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
         do_shout(targ,
                  "You vile lycanthropic freaks must be purged from the earth!",
                  0);
-        StartFight(targ, ch, false, true);
+        StartFight(targ, ch, false, true, ch);
         AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
         AddHated(targ, ch);
     } else if (shifted) {
@@ -140,7 +140,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
             do_action(targ,"",272);
             act("$N roars in rage and attacks $n!",TRUE,ch,0,targ,TO_ROOM);
             act("$N roars in rage at your act and attacks you!",TRUE,ch,0,targ,TO_CHAR);
-            StartFight(targ, ch, false, true);
+            StartFight(targ, ch, false, true, ch);
             AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
             AddHated(targ, ch);
         }
@@ -154,7 +154,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
         } else {
             if (number(1,2) == 1) {
                 act("$N says 'You jackass! What the hell are you trying to do?'",TRUE,ch,0,targ,TO_NOTVICT);
-                StartFight(targ, ch, false, true);
+                StartFight(targ, ch, false, true, ch);
                 AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
                 AddHated(targ, ch);
             } else

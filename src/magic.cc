@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:25 $
+*  $Revision: 1.160.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -290,7 +290,7 @@ void area_affect(int level, int dam, char_data *ch,
         else if( IS_SET(vict->mob_act, ACT_LIQUID) )
             send_to_char("Your state saves you from certain doom.\n\r", vict );
         else {
-            StartFight(ch, vict, 0, false);
+            StartFight(ch, vict, 0, false, ch);
 
             int done = dam;
 
@@ -962,7 +962,7 @@ void spell_fear(SPELL_ARGS) {
     assert(level >= 0);
 
     if (!victim->fighting)
-        set_fighting(victim, ch);
+        set_fighting(victim, ch, ch);
 
     if (IsUndead(victim) || GET_MAX_LEVEL(victim)>level)
         return;
@@ -2728,7 +2728,7 @@ void spell_charm(SPELL_ARGS) {
             act("You are angered by $n's attempt to charm you!",TRUE,ch,0,victim,TO_VICT);
             act("$n fails to charm the now angry $N!",TRUE,ch,0,victim,TO_ROOM);
             AddHated(victim, ch);
-            StartFight(ch, victim, 0, true);
+            StartFight(ch, victim, 0, true, ch);
         } else {
             act("You fail to charm $N.",FALSE,ch,0,victim,TO_CHAR);
             act("$n attempts to charm you.",TRUE,ch,0,victim,TO_VICT);
@@ -3119,7 +3119,7 @@ void spell_poison_gas(SPELL_ARGS) {
         else if( IS_SET(vict->mob_act, ACT_LIQUID ) )
             send_to_char( "You absorb some of the cloud, but escape harm.\n\r", vict );
         else {
-            StartFight(vict, ch, false, false);
+            StartFight(vict, ch, false, false, ch);
             poison_effect (level, ch, vict);
         }
     }
@@ -3561,7 +3561,7 @@ void spell_dispel_magic(SPELL_ARGS) {
     }
 
     if (agg && !IS_PC(victim) && !victim->fighting)
-        StartFight(ch, victim, 0, true);
+        StartFight(ch, victim, 0, true, ch);
 }
 
 /***************************/
@@ -3719,5 +3719,5 @@ void spell_slow(SPELL_ARGS) {
         TRUE, victim, 0, 0, TO_ROOM);
 
     if (!victim->fighting)
-        set_fighting(victim, ch);
+        set_fighting(victim, ch, ch);
 }

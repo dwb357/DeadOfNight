@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.34.2.1 $
 */
 #include "system.h"
 
@@ -164,8 +164,8 @@ void do_bleed(COMMAND_ARGS) {
 
     // if they're still here and it was an aggressive act start a fight
     if(vict && aggr) {
-        set_fighting(ch, vict);
-        StartFight(vict, ch, TRUE, FALSE);
+        set_fighting(ch, vict, ch);
+        StartFight(vict, ch, TRUE, FALSE, ch);
     }
 
     ch->alignment -= 25;

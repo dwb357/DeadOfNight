@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 22:06:13 $
+*  $Revision: 1.86.2.2 $
  */
 
 #include "system.h"
@@ -1088,6 +1088,123 @@ void SetAttributes(char_data* mob) {
         mob->abilities.con  = 30;
     }
 }
+
+map<ATTACKDATA, attack_data*> attack_data::attack_map;
+
+ATTACKDATA attack_data::next_attack_data = 1;
+
+attack_data* attack_data::FindAttack(ATTACKDATA in) {        
+    map<ATTACKDATA, attack_data*>::iterator temp = attack_map.find(in);
+    if (temp!=attack_map.end())
+        return (*temp).second;
+    else
+        return NULL;   
+}
+
+attack_data::attack_data(GAMEDATA att, GAMEDATA tar, GAMEDATA bad, sstring_t name) {
+    print_log("attack_data::attack_data %d %d %d %s.",att,tar,bad, name.data());
+    attacker=att;
+    target=tar;
+    bad_guy=bad;
+    bad_name=name;
+    my_ident=next_attack_data;        
+    attack_map.insert(pair<ATTACKDATA,attack_data*>(my_ident,this));        
+    next_attack_data++;
+    if (next_attack_data==0)
+        print_log("Seriously long uptime detected, possible failure in wanted code with this attack.");
+    char_data* temp=FindChar(bad_guy);
+    if (temp) {
+        temp->p_bads.push_back(my_ident);
+    }
+    temp=FindChar(attacker);
+    if (temp) {
+        temp->p_attacks.push_back(my_ident);
+    }
+    temp=FindChar(target);
+    if (temp) {
+        temp->p_attacks.push_back(my_ident);
+    }
+}
+
+attack_data::~attack_data() {
+    print_log("attack_data::~attack_data().");
+    char_data* temp=FindChar(bad_guy);
+    if (temp) {
+        list<ATTACKDATA>::iterator point = find(temp->p_bads.begin(),temp->p_bads.end(), my_ident);
+        if (point!=temp->p_bads.end())
+            temp->p_bads.erase(point);
+    }
+    temp=FindChar(attacker);
+    if (temp) {
+        list<ATTACKDATA>::iterator point = find(temp->p_attacks.begin(),temp->p_attacks.end(), my_ident);
+        if (point!=temp->p_attacks.end())
+            temp->p_attacks.erase(point);
+    }
+    temp=FindChar(target);
+    if (temp) {
+        list<ATTACKDATA>::iterator point = find(temp->p_attacks.begin(),temp->p_attacks.end(), my_ident);
+        if (point!=temp->p_attacks.end())
+            temp->p_attacks.erase(point);
+    }
+    attack_map.erase(my_ident);
+}
+
+void attack_data::died(GAMEDATA who) {
+    print_log("attack_data::died %d.", who);
+    if (who!=bad_guy) {
+        print_log("death not of bad_guy.");
+        if (who==target||who==attacker) {
+            print_log("death is of target or attacker.");
+            char_data* temp = FindChar(bad_guy);
+            if (temp) {
+                print_log("bad_guy exists.");
+                char_data* temp2 = FindChar(who);
+                if (temp2 && (IS_SET(temp2->flags, PLR_PKILLER) ||
+                             IS_SET(temp2->flags, PLR_LOSER) ||
+                             IS_SET(temp2->flags, PLR_THIEF) ||
+                             !temp2->p_bads.empty())) {
+                print_log("dead guy  was bad!");
+                } else 
+                    SET_BIT(temp->flags, PLR_PKILLER);
+            } else {  // this bit is nasty.
+                print_log("%s bloody ran away but caused the death.", bad_name.data());
+            }
+            delete this;
+        }
+    } else {
+        print_log("death of bad_guy.");
+        if (who==target||who==attacker) {
+            print_log("death is of target or attacker.");
+            delete this;
+        }
+    }
+}
+
+void attack_data::stopped(GAMEDATA who) {
+    print_log("attack_data::stopped %d.", who);
+    if (who==attacker) {
+        print_log("attacker stopped.");
+        char_data* temp = FindChar(target);
+        if (temp&&temp->fighting==attacker) {
+            print_log("target still going.");
+        } else {
+            delete this;
+        }
+    } else if (who==target) {
+        print_log("target stopped.");
+        char_data* temp2 = FindChar(attacker);
+        if (temp2&&temp2->fighting==target) {
+            print_log("attacker still going.");
+        } else {
+            delete this;
+        }
+    }
+}
+
+ATTACKDATA attack_data::Ident() {
+    return my_ident;
+}
+
 
 #if defined(__GLIBC_MINOR__) && (__GLIBC_MINOR__ < 1)
 /*

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.189.2.1 $
+*  $Author: smith $
+*  $Date: 2002/05/24 14:58:16 $
+*  $Revision: 1.189.2.2 $
 ************************************************************************* */
 
 #include "system.h"
@@ -2203,7 +2203,7 @@ void trans_fights(char_data *old, char_data *to) {
     if (old->fighting) {
         tmp = FindChar(old->fighting);
         stop_fighting(old);
-        set_fighting(to, tmp);
+        set_fighting(to, tmp, to); // FIXME
     }
 }
 
