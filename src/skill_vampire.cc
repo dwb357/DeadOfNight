@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2001/12/09 21:28:23 $
-*  $Revision: 1.28 $
+*  $Date: 2001/12/20 21:07:25 $
+*  $Revision: 1.30 $
 */
 #include "config.h"
 
@@ -170,7 +170,7 @@ void do_bleed(COMMAND_ARGS)
 
 	use_hp(vict, bleed);	// drain them
 	update_pos(vict);
-	if(DamageEpilog(ch, vict))
+	if(DamageEpilog(ch, vict, DEATH_NORMAL))
 	    vict = 0;
 
 	gain_condition(ch, THIRST, 1);
@@ -421,21 +421,9 @@ public:
 	    redo = true;
 	}
 
-	if(what && DamageEpilog(NULL, ch))
+	if(what && DamageEpilog(NULL, ch, death_type))
 	{
-	    switch( death_type ) {
-		case DEATH_SUN:
-		  death_cries(ch, ch, DEATH_SUN );
-		  break;
-		case DEATH_SACRED:
-		  death_cries(ch, ch, DEATH_SACRED );
-		  break;
-		default:
-		  print_log( "Vampire dying in an undefined way." );
-		  break;
-	    }
-/*
-	    print_log("%s killed by %s at %s",
+/*	    print_log("%s killed by %s at %s",
 		      GET_REAL_NAME(ch), what, rp->name.data());
 
 	    EACH_DESCRIPTOR(i) {

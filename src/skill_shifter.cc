@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.61 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/20 21:07:25 $
+*  $Revision: 1.63 $
 */
 #include "config.h"
 
@@ -445,7 +445,7 @@ char_data* shift_mob(char_data* ch, char_data* target)
 	    update_pos(ch);
 	    if(GET_POS(ch) == POSITION_DEAD)
 	    {
-		DamageEpilog(target, ch);
+		DamageEpilog(target, ch, DEATH_NORMAL);
 		return NULL;
 	    }
 	}

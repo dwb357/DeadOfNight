@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.32 $
+*  $Date: 2001/12/13 08:56:46 $
+*  $Revision: 1.32.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -174,6 +174,7 @@ void do_order(COMMAND_ARGS)
 	org_room = ch->in_room;
       
 	EACH_FOLLOWER(ch, dude)
+	  if( dude != 0 )
 	    if(org_room == dude->in_room &&
 	       IS_AFFECTED(dude, AFF_CHARM) &&
 	       (!name || isname(name, GET_IDENT(dude))))

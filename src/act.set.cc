@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/09/07 11:51:56 $
-*  $Revision: 1.44 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/21 18:34:13 $
+*  $Revision: 1.47 $
 */
 
 #include "config.h"
@@ -195,6 +195,14 @@ Variable Variables[] =
 	vtFlag,		CHAROFF(flags),		0,	1,
 	var_legend,	PLR_LEGEND
     },
+    {   "notitle",	"allow/deny target from setting name/title",
+        vtFlag,		CHAROFF(flags),	0,1,
+	NULL,	PLR_NOTITLE
+    },
+    {   "uid",       "see uid's in 'where'",
+        vtFlag,         CHAROFF(flags),         0,      TRUST_LORD,
+        NULL,   PLR_UID_WHERE
+    },
     {	NULL   }
 };
 	
@@ -230,8 +238,13 @@ static void set_variable(struct char_data* ch,
 
     case vtSString:
 	{
+	  if( ch == vict && IS_SET(vict->flags, PLR_NOTITLE ) &&
+	      GET_TRUST(vict) == 0 )
+	    print_ch(vict, "You don't seem able to do that anymore.\n\r" );
+	  else {
 	    sstring_t* ptr = ADDR_OF(vict, var->offset, sstring_t*);
 	    *ptr = arg;
+          }
 	}
 	break;
 
@@ -508,6 +521,11 @@ static int var_name(struct char_data* ch,
     {
 	send_to_char("Nah, mobs like they're OWN names\n\r", ch);
 	return 1;
+    }
+
+    if( vict == ch && IS_SET(vict->flags, PLR_NOTITLE) && GET_TRUST(ch) == 0) {
+      send_to_char("You don't seem able to do that anymore.\n\r", ch );
+      return 1;
     }
 
     for(repl = buf ; *arg ; )

@@ -4,9 +4,9 @@
 /* ************************************************************************
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.49 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/21 18:34:13 $
+*  $Revision: 1.53 $
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -537,6 +537,8 @@
 #define PLR_AFK       (1<<18) /* for the AFK code */
 #define PLR_LOGALL    (1<<19) /* log all commands by player */
 #define PLR_LEGEND    (1<<20) /* player is a legend */
+#define PLR_NOTITLE   (1<<21) /* player is not allowed to set title/name*/
+#define PLR_UID_WHERE (1<<22) /* player will (or not) see uid's in 'where'*/
 
 /* These are for the deletion flag of a character */
 #define DELETE        1
@@ -710,8 +712,9 @@
 #define SPELL_TYPE_SKILL   5
 #define SPELL_TYPE_SONG	   6
 
-#define DEATH_NORMAL	0
-#define DEATH_SUN	1
-#define DEATH_SACRED	2
-
+#define DEATH_NORMAL		0
+#define DEATH_SUN		1
+#define DEATH_SACRED		2
+#define DEATH_EARTHQUAKE	3
+#define DEATH_GOD_PROT		4
 #endif

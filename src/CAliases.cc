@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:09 $
-*  $Revision: 1.8 $
+*  $Author: smith $
+*  $Date: 2001/12/25 02:23:50 $
+*  $Revision: 1.10 $
 ************************************************************************* */
 
 #include "config.h"
@@ -90,6 +90,10 @@ void CAliases::List(char_data* ch) const
 	print_ch(ch, "%s: %s\n\r", (*it).first, (*it).second);
 }
 
+int CAliases::Size() const {
+    return mAliases.size();
+}
+
 bool CAliases::Read(FILE* fp)
 {
     byte	cnt;
@@ -113,12 +117,12 @@ bool CAliases::Read(FILE* fp)
 
 bool CAliases::Write(FILE* fp) const
 {
-    byte	cnt = mAliases.size();
+    byte	cnt = min((int)mAliases.size(),127);
 
     if(fwrite(&cnt, sizeof(byte), 1, fp) != 1)
 	return true;
 
-    for(const_iterator it = mAliases.begin() ; it != mAliases.end() ; it++)
+    for(const_iterator it = mAliases.begin() ; it != mAliases.end() &&cnt>0; it++, cnt--)
 	if(putstring((*it).first, fp) || putstring((*it).second, fp))
 	    return true;
 
@@ -157,6 +161,10 @@ void do_alias(COMMAND_ARGS)
 		  ch->aliases = new CAliases;
 	
 	      ch->aliases->Add(str_dup(key), str_dup(argument));
+	      if (ch->aliases->Size()>127) {
+	          send_to_char("You are over the alias save size limit!\n\r", ch);
+	          send_to_char("Remove some aliases if you want them to save properly.\n\r", ch);
+	      }
 	  }
 	  else if(ch->aliases && (replace = ch->aliases->Find(key)))
 	      print_ch(ch, "%s: %s\n\r", key, replace);

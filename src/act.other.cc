@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/10 07:09:46 $
-*  $Revision: 1.78 $
+*  $Date: 2001/12/13 08:56:46 $
+*  $Revision: 1.78.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -219,7 +219,7 @@ void do_quit(COMMAND_ARGS)
     {
 	SET_POS(ch, POSITION_DEAD);
 	send_to_char("You die before your time!\n\r", ch);
-	DamageEpilog(NULL, ch);
+	DamageEpilog(NULL, ch, DEATH_NORMAL);
 	return;
     }
   

@@ -4,9 +4,9 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.8 $
+*  $Author: smith $
+*  $Date: 2001/12/25 02:23:50 $
+*  $Revision: 1.10 $
  */
 
 #include "util_mem.h"
@@ -29,6 +29,7 @@ public:
     bool Aliased(const char* pattern) const;
 
     void List(char_data* ch) const;
+    int Size() const;
 
     bool Read(FILE* fp);
     bool Write(FILE* fp) const;

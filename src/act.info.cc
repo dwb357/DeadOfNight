@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:23 $
-*  $Revision: 1.159 $
+*  $Date: 2001/12/13 08:56:46 $
+*  $Revision: 1.159.2.1 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2173,7 +2173,9 @@ char *numbered_person(char_data *ch,
 
 static void do_where_person(char_data *ch, char_data *person, string_block *sb)
 {
-    sb->printf("%-30s- %s ", PERS(person, ch),
+    if( GET_TRUST( ch ) >= TRUST_LORD && IS_SET(ch->flags, PLR_UID_WHERE))
+      sb->printf("{#c%-7d} - ", person->Ident());
+    sb->printf("%-23s- %s ", PERS(person, ch),
        (person->in_room > -1 ? real_roomp(person->in_room)->name.data() : "Nowhere"));
   
     if (IS_GOD(ch))
@@ -2186,27 +2188,29 @@ static void do_where_object(char_data *ch, obj_data *obj, int recurse,
 			    string_block *sb)
 {
   char buf[MAX_STRING_LENGTH];
-
+  if( GET_TRUST( ch ) >= TRUST_LORD && IS_SET(ch->flags, PLR_UID_WHERE))
+    sb->printf("{#o%-7d} - ", obj->Ident());
   if (obj->in_room != NOWHERE) { /* object in a room */
-      sb->printf("%-30s- %s [%d]\n\r",
+      sb->printf("%-30s- %s [%d]",
 		 OBJ_SHORT(obj),
 		 real_roomp(obj->in_room)->name.data(),
 		 obj->in_room);
   } else if (obj->carried_by != NULL) { /* object carried by monster */
-      sb->printf("%-30s- carried by %s\n\r",
+      sb->printf("%-30s- carried by %s",
 		 OBJ_SHORT(obj),
 		 numbered_person(ch, obj->carried_by, buf, sizeof(buf)));
   } else if (obj->equipped_by != NULL) { /* object equipped by monster */
-      sb->printf("%-30s- equipped by %s\n\r",
+      sb->printf("%-30s- equipped by %s",
 		 OBJ_SHORT(obj),
 		 numbered_person(ch, obj->equipped_by, buf, sizeof(buf)));
   } else if (obj->in_obj) { /* object in object */
-      sb->printf("%-30s- in %s\n\r",
+      sb->printf("%-30s- in %s",
 		 OBJ_SHORT(obj),
 		 OBJ_SHORT(obj->in_obj));
   } else {
-      sb->printf("%-30s- god doesn't even know where...\n\r", OBJ_SHORT(obj));
+      sb->printf("%-30s- god doesn't even know where...", OBJ_SHORT(obj));
   }
+  sb->append("\n\r");
   
   if (recurse) {
     if (obj->in_room != NOWHERE)
@@ -2242,19 +2246,23 @@ void do_where(COMMAND_ARGS)
 	    {
 		if (d->character && (d->connected == CON_PLAYING) && 
 		    (d->character->in_room != NOWHERE)) {
-		    if (d->character->orig) /* If switched */
-			sb.printf("%-20s - %s [%ld] In body of %s\n\r",
+		    if (d->character->orig) /* If switched */ {
+			if( GET_TRUST( ch ) >= TRUST_LORD && IS_SET(ch->flags, PLR_UID_WHERE))
+			  sb.printf("{#c-%7d} - ", d->character->Ident() );
+			sb.printf("%-20s - %s [%ld] In body of %s.\n\r",
 				  GET_REAL_NAME(d->character),
 				  real_roomp(d->character->in_room)->name.data(),
 				  d->character->in_room,
 				  GET_IDENT(d->character));
-
-		    else if (GET_TRUST(ch) >= d->character->invis_level)
+		    }
+		    else if (GET_TRUST(ch) >= d->character->invis_level) {
+			if( GET_TRUST(ch) >= TRUST_LORD && IS_SET(ch->flags, PLR_UID_WHERE))
+			  sb.printf("{-#c%7d} - ", d->character->Ident() );
 			sb.printf("%-20s - %s [%ld]\n\r",
 				  GET_REAL_NAME(d->character),
 				  real_roomp(d->character->in_room)->name.data(),
 				  d->character->in_room);
-
+		    }
 		}
 	    }
 	    END;

@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2001/09/26 17:29:02 $
-*  $Revision: 1.89 $
+*  $Date: 2001/12/14 22:25:26 $
+*  $Revision: 1.91 $
  */
 
 #include "config.h"
@@ -123,7 +123,7 @@ struct command_info cmd_list[] = {
   { "nuzzle", 52, WHILE_RESTING | whBusy, do_action, 0, 0 },
   { "cry", 53, WHILE_RESTING | whMounted | whBusy, do_action, 0, 0 },
   { "news", 54, WHILE_SLEEPING | whMounted | whFighting | whBusy, do_news, 0, 0 },
-  { "equipment", 55, WHILE_SLEEPING | whMounted | whFighting | whBusy, do_equipment, 1, 0 },
+  { "equipment", 55, WHILE_RESTING | whMounted | whFighting | whBusy, do_equipment, 1, 0 },
   { "buy", 56, WHILE_STANDING | whMounted | whBusy, do_not_here, 1, 0 },
   { "sell", 57, WHILE_STANDING | whMounted | whBusy, do_not_here, 1, 0 },
   { "value", 58, WHILE_STANDING | whMounted | whBusy, do_not_here, 1, 0 },
