@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:50 $
-*  $Revision: 1.92 $
+*  $Author: smith $
+*  $Date: 2001/09/26 05:51:36 $
+*  $Revision: 1.93 $
 */
 
 #include "config.h"
@@ -114,8 +114,13 @@ void hide_test(char_data *ch, int cmd)
     static int legal[]={8 /*exits*/, 15 /*look*/, 16 /*score*/, 19 /*tell*/,
 			20 /*inventory*/, 38 /*help*/, 39 /*who*/,
 			54 /*news*/, 55 /*equipment*/, 62 /*weather*/,
-			69 /*save*/, 76 /*time*/, 168 /*info*/,
-			174 /*levels*/, 199 /*brief*/, 200 /*wizlist*/,
+			65 /*last*/,
+			69 /*save*/, 76 /*time*/, 
+			80, 81, 82, /*idea, bug, typo*/
+			164 /* practise */,
+			168, /*info*/, 170 /*practice*/,
+			174 /*levels*/, 189 /*reply*/,
+			199 /*brief*/, 200 /*wizlist*/,
 			201 /*consider*/, 212 /*credits*/, 213 /*compact*/,
 			215 /*deafen*/, 217 /*wimpy*/, 233 /*title*/,
 			236 /*attribute*/, 237 /*world*/, 238 /*allspells*/,
@@ -125,7 +130,9 @@ void hide_test(char_data *ch, int cmd)
 			348 /*flags*/, 350 /*autoexit*/, 351 /*helptopics*/,
 			400 /*motd*/, 404 /*page*/, 417 /*channels*/,
 			234 /*whozone*/, 153 /*hide*/, 41 /*echo*/,
-			253 /*leeches*/, 
+			253 /*leeches*/,
+			442 /*clans*/,
+			447 /*palm*/, 448 /*place*/,
 			449, 450,	// spy, trail
 			0};  
   

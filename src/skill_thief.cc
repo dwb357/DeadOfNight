@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/10/07 08:11:52 $
-*  $Revision: 1.46 $
+*  $Date: 2001/10/07 09:00:36 $
+*  $Revision: 1.47 $
 */
 #include "config.h"
 
@@ -1149,8 +1149,11 @@ void do_palm(COMMAND_ARGS)
 	return;
     }
 
-    if(!(succ = (number(1, 100) < ch->skills[SKILL_SLEIGHT].learned)))
+    if(!(succ = (number(1, 100) < ch->skills[SKILL_SLEIGHT].learned))) {
 	LearnFromMistake(ch, SKILL_SLEIGHT, TRUE);
+// failed palm unhides you
+	unhide(ch);
+	}
 
     get_object(ch, targ, cont, succ);
 
@@ -1221,8 +1224,11 @@ void do_place(COMMAND_ARGS)
 	drop_object(ch, targ, succ);
     }
 
-    if(!succ)
+    if(!succ) {
 	LearnFromMistake(ch, SKILL_SLEIGHT, true);
+// failed place unhides you
+	unhide(ch);
+	}
 
     WAIT_STATE(ch, PULSE_VIOLENCE);
 }
