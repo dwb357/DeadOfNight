@@ -2,7 +2,7 @@
  * Copr. 1994-7 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/08/10 10:03:17 $
+*  $Date: 2002/08/12 13:28:53 $
 *  $Revision: 1.1 $
  */
 
@@ -59,6 +59,9 @@ typedef long long	qword;
 typedef unsigned long long uqword;
 typedef size_t		socklen_t;
 
+#ifdef sigaction
+#undef sigaction
+#endif
 #define sigaction _Esigaction
 #define snprintf(a,b,...) sprintf(a,__VA_ARGS__)
 #define vsnprintf(a,b,...) vsprintf(a,__VA_ARGS__)
