@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/04 00:21:35 $
-*  $Revision: 1.147 $
+*  $Date: 1998/08/04 00:22:56 $
+*  $Revision: 1.148 $
 */
 
 #include "config.h"
@@ -1558,6 +1558,9 @@ int SetVictFighting(struct char_data *ch, struct char_data *v)
 bool can_parry(char_data* vict)
 {
     obj_data*		shield;
+
+    if(!can_do(vict, SKILL_PARRY, true))
+	return false;
 
     if(GET_POS(vict) < POSITION_STANDING)
 	return false;
