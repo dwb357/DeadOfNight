@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1997/09/30 01:33:40 $
-#  $Revision: 1.48 $
+#  $Date: 1997/10/03 03:40:08 $
+#  $Revision: 1.49 $
 #
 
 C = cc
@@ -280,6 +280,8 @@ $(LIB_DBMS) : $(DB_O)
 	ar cq $(LIB_DBMS) $(DB_O)
 	$(RANLIB) $(LIB_DBMS)
 
+$(DMS_O) :: system.h
+
 tar:
 	tar cf - $(ALL_FILES) | gzip > $(TAR_FILE)
 
@@ -312,7 +314,7 @@ system.h :  $(SYS_HEADER)
 % : RCS/%,v
 	co $@
 
-depends: $(SRCS) $(HDRS) system.h
+depends: system.h $(SRCS) $(HDRS)
 	$(CC) -M $(CXXFLAGS) $(SRCS) > .TmpDepends
 	if ! cmp -s Depends .TmpDepends ; then \
 		mv .TmpDepends Depends ; \
@@ -320,7 +322,7 @@ depends: $(SRCS) $(HDRS) system.h
 		rm -f .TmpDepends ; \
 	fi
 
-TAGS:	$(SRCS) $(HDRS) system.h
+TAGS:	system.h $(SRCS) $(HDRS)
 	etags $(SRCS) $(HDRS)
 
 -include Depends
