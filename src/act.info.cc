@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/01 09:29:04 $
-*  $Revision: 1.55 $
+*  $Date: 1996/04/07 22:23:28 $
+*  $Revision: 1.56 $
  ***************************************************************************/
 
 #include "config.h"
@@ -3023,10 +3023,10 @@ void delete_player(const char* name, struct char_data* ch)
     print_log("%s has been deleted", path);
     print_log("%s has been deleted", name);
 
-    remove_char_from_hero_list(ch);
-
     if(ch)
     {
+	remove_char_from_hero_list(ch);
+	
 	send_to_char("You have been deleted.\n\r", ch);
 	extract_char(ch);
     }
