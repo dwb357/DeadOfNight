@@ -311,6 +311,10 @@ void char_from_world(struct char_data* ch)
     
     cancel_mobile_activity(ch);
 
+    for(int i = 0 ; i < MAX_MISC_TIMER ; ++i)
+	if(ch->timers[i])
+	    delete ch->timers[i];
+
     hash_remove(&mob_hash, ch->myIdent);
 
     array_delete(&character_list, ch);

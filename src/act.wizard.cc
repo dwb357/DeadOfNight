@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:49 $
-*  $Revision: 1.103.2.1 $
+*  $Date: 1997/09/30 01:33:46 $
+*  $Revision: 1.107 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3172,7 +3172,6 @@ void do_start(struct char_data *ch)
     GET_HIT(ch) = GET_MAX_HIT(ch);
     GET_MANA(ch) = GET_MAX_MANA(ch);
     GET_MOVE(ch) = GET_MAX_MOVE(ch);
-    update_regens(ch, updateAll);
 }
 
 
