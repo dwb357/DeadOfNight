@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: egreen $
-*  $Date: 1996/06/08 22:42:00 $
-*  $Revision: 1.77 $
+*  $Date: 1996/06/09 07:44:26 $
+*  $Revision: 1.78 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3221,12 +3221,12 @@ void do_reroll(struct char_data *ch, char *argument, int cmd)
     if (!*buf)
 	send_to_char("Who do you wish to reroll?\n\r",ch);
     else
-	if(!(victim = get_char(buf)) ||
-	   (!IS_NPC(victim) && (!CAN_SEE(ch,victim))))
+	if(!(victim = get_char_vis(ch, buf)))
 	    send_to_char("No-one by that name in the world.\n\r",ch);
 	else if (IS_NPC(victim))
 	    send_to_char("You can not reroll mobs.\n\r", ch);
-	else {
+	else 
+	{
 	    send_to_char("Rerolled...\n\r", ch);
 	    roll_abilities(victim);
 	}
@@ -3315,7 +3315,7 @@ void do_restore(struct char_data *ch, char *argument, int cmd)
 	    if(IS_PC(victim))
 		restore_one(victim, ch);
     }
-    else if(!(victim = get_char(buf)) || !CAN_SEE(ch, victim))
+    else if(!(victim = get_char_vis(ch, buf)))
  	send_to_char("No-one by that name in the world.\n\r",ch);
     else
 	restore_one(victim, ch);
@@ -3785,7 +3785,7 @@ void do_judge( struct char_data *ch, char *argument, int cmd)
 	return;
     }
     
-    if((victim = get_char(buf)) == NULL)
+    if((victim = get_char_vis(ch, buf)) == NULL)
     {
 	send_to_char("Can't find that person.\n\r", ch);
 	return;
@@ -3872,7 +3872,7 @@ void do_allow(struct char_data *ch, char *argument, int cmd)
 	return;
     }
     
-    if((victim = get_char(buf)) == NULL)
+    if((victim = get_char_vis(ch, buf)) == NULL)
     {
 	send_to_char("Can't find that person.\n\r", ch);
 	return;
@@ -3917,7 +3917,7 @@ void do_finger(struct char_data *ch, char *argument, int cmd)
     
     one_argument(argument, buf);
     
-    if((victim = get_char(buf)) == NULL)
+    if((victim = get_char_vis(ch, buf)) == NULL)
     {
 	send_to_char("Can't find 'em anywhere.\n\r", ch);
 	return;

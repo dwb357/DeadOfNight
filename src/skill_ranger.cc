@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/18 23:18:43 $
-*  $Revision: 1.17 $
+*  $Date: 1996/04/19 03:40:21 $
+*  $Revision: 1.18 $
 */
 #include "config.h"
 
@@ -55,7 +55,7 @@ void do_hunt (struct char_data *ch, char *argument, int command)
     return;
 
   only_argument(argument, name);
-  if(!get_char(name)) {
+  if(!get_char_vis(ch, name)) {
     send_to_char("You are unable to find traces of one.\n\r", ch);
     return;
   }
@@ -842,7 +842,7 @@ void do_track(struct char_data *ch, char *argument, int cmd)
 
     only_argument(argument, name);
 
-    if(!get_char(name))
+    if(!get_char_vis(ch, name))
     {
 	send_to_char("You are unable to find traces of one.\n\r", ch);
 	return;
