@@ -1,8 +1,9 @@
 			 ** IMMORTAL MOTD **
-			     10 Dec 1999
+			     11 Dec 1999
 				   
 Reminder, if you're seeing this it's changed, so READ it.
 
++  crash fixed to prevent "order all write hi" from crashing
 +  crash fixed in death_knell
 +  page any should work now
 +  sandman now requires a stringed instrument.
