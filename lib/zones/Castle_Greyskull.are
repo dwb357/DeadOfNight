@@ -979,7 +979,7 @@ Castle Greyskull~
 *
 M 0 8001 2 8004    ;Gate Guard
 E 1 8008 2 16      ;Wield Dragon Axe
-G 2 8002 1         ;Give them the gate key
+G 2 8002 1 8001    ;Give them the gate key
 M 0 8001 2 8004    ;Gate Guard
 E 1 8008 2 16      ;Wield Dragon Axe
 M 0 8000 6 8011    ;Moat Snake
