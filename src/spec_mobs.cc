@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/20 02:23:45 $
-*  $Revision: 1.76 $
+*  $Date: 1998/07/13 21:40:07 $
+*  $Revision: 1.77 $
 */
 
 #include "config.h"
@@ -1758,7 +1758,7 @@ int StatTeller(struct char_data* targ, struct char_data *ch,
 	/*
 	 **  in combat, issues a more potent curse.
 	 */
-	if(ch && !IS_AFFECTED(targ, AFF_CHARM) && StartFight(targ, ch, false))
+	if(ch && !IS_AFFECTED(targ, AFF_CHARM) && StartFight(targ, ch, false, false))
 	{
 	    act("$n gives you the evil eye!  You feel your vitality ebbing away", 
 		FALSE, targ, 0, ch, TO_VICT);

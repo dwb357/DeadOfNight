@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/05/09 01:08:55 $
-*  $Revision: 1.27 $
+*  $Date: 1998/05/10 01:34:54 $
+*  $Revision: 1.28 $
 */
 #include "config.h"
 
@@ -373,6 +373,7 @@ void do_cocoon(struct char_data *ch, char *arg, int cmd)
 
 char_data* shift_mob(char_data* ch, char_data* target)
 {
+    bool fight = false;
     char_data* mob;
 
     if (IS_PC(target)) 
@@ -569,7 +570,10 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
 	mob = shift_mob(ch, target);
 
     if(!mob)
+    {
+	WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 	return;
+    }
 
     charge_mana(ch, SKILL_SHIFT, TRUE);
 
@@ -633,7 +637,7 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
 				       0, 10);
     evt->requeue();
 
-    WAIT_STATE(mob, PULSE_VIOLENCE * 3);
+    WAIT_STATE(mob, PULSE_VIOLENCE * 2);
 }
 
 void do_bind (struct char_data *ch, char *arg, int cmd)
@@ -665,7 +669,7 @@ void do_bind (struct char_data *ch, char *arg, int cmd)
     return;
   }
 
-  if(!StartFight(ch, victim, 1))
+  if(!StartFight(ch, victim, 1, true))
       return;
 
   charge_mana(ch, SKILL_BIND, TRUE);

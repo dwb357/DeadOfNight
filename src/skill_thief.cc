@@ -251,7 +251,7 @@ void do_backstab(struct char_data *ch, char *argument, int cmd)
         return;
     }
 
-    if(!StartFight(ch, victim, 1))
+    if(!StartFight(ch, victim, 1, false))
 	return;
 
     if (cmd == 376)

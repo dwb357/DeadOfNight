@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/07/16 00:54:04 $						  *
-*  $Revision: 1.96 $							  *
+*  $Date: 1998/07/16 00:54:46 $						  *
+*  $Revision: 1.97 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -93,7 +93,7 @@ int SecurityCheck(char *arg, char *site)
 void ShifterTargetReaction (struct char_data *ch, struct char_data *targ)
 {
     bool shifted;
-     
+
     if (targ == NULL || ch == NULL) 
     {
 	log("ShifterTargetReaction function passed a NULL pointer.");
@@ -121,7 +121,7 @@ void ShifterTargetReaction (struct char_data *ch, struct char_data *targ)
 	do_shout(targ, 
 		 "You vile lycanthropic freaks must be purged from the earth!",
 		 0);
-	StartFight(ch, targ, 0);
+	StartFight(targ, ch, false, true);
 	AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
 	AddHated(targ, ch);
     }
@@ -144,7 +144,7 @@ void ShifterTargetReaction (struct char_data *ch, struct char_data *targ)
 	    do_action(targ,"",272);
 	    act("$N roars in rage and attacks $n!",TRUE,ch,0,targ,TO_ROOM);
 	    act("$N roars in rage at your act and attacks you!",TRUE,ch,0,targ,TO_CHAR);
-	    StartFight(ch, targ, 0);
+	    StartFight(targ, ch, false, true);
 	    AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
 	    AddHated(targ, ch);
 	}
@@ -166,7 +166,7 @@ void ShifterTargetReaction (struct char_data *ch, struct char_data *targ)
 	    if (number(1,2) == 1) 
 	    {
 		act("$N says 'You jackass! What the hell are you trying to do?'",TRUE,ch,0,targ,TO_NOTVICT);
-		StartFight(ch, targ, 0);
+		StartFight(targ, ch, false, true);
 		AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
 		AddHated(targ, ch);
 	    } 

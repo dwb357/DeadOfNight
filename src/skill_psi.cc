@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:31 $
-*  $Revision: 1.23 $
+*  $Date: 1998/06/26 04:34:04 $
+*  $Revision: 1.24 $
 */
 #include "config.h"
 
@@ -75,7 +75,7 @@ void do_hypnosis (struct char_data *ch, char *argument, int command)
 		 TRUE,ch,0,victim,TO_CHAR);
 	    AddHated(victim, ch);
 	    if (!victim->fighting)
-		StartFight(ch, victim, 0);
+		StartFight(ch, victim, 0, true);
 	}
 	else 
 	{
@@ -476,7 +476,7 @@ void do_drain_mana(struct char_data *ch, char *argument, int command)
   if (!(target=set_target(ch, argument, SKILL_DRAIN_MANA)))
     return;
 
-  if(!StartFight(ch, target, 1))
+  if(!StartFight(ch, target, 1, false))
       return;
   
   dam=dice(2, GET_MAX_LEVEL(ch)+GET_MAX_LEVEL(target));
@@ -693,7 +693,7 @@ void do_psi_attack (struct char_data *ch, char *arg, int cmd)
   if (!(victim=set_target(ch, arg, skill)))
     return;
 
-  if(!StartFight(ch, victim, 1))
+  if(!StartFight(ch, victim, 1, false))
       return;
   
   act("You stare at $N intensely for a moment...",TRUE,ch,0,victim,TO_CHAR);

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:18 $
-*  $Revision: 1.7 $
+*  $Date: 1998/02/02 08:09:01 $
+*  $Revision: 1.8 $
 */
 #include "config.h"
 
@@ -69,7 +69,7 @@ void do_heroic_rescue(struct char_data *ch, char *arguement, int command)
 		act("$n rescues $N!",TRUE,ch,0,dude,TO_NOTVICT);
 		stop_fighting(dude);
 		stop_fighting(enemy);
-		StartFight(ch, enemy, 0);
+		StartFight(ch, enemy, 0, false);
 
 		/* figure relative alignments */
 		align = GET_ALIGNMENT(dude) - GET_ALIGNMENT(enemy) / 2;

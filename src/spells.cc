@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:09:12 $
-*  $Revision: 1.35 $
+*  $Date: 1998/03/29 22:58:07 $
+*  $Revision: 1.36 $
 ************************************************************************* */
 
 #include "config.h"
@@ -119,7 +119,7 @@ void do_spell(byte level, struct char_data* ch,
        !IS_SET(spell->targets, TAR_AREA) &&
        (ch != victim) &&
        victim &&
-       !StartFight(ch, victim, 1))
+       !StartFight(ch, victim, 1, false))
 	return;
     
     (*proc)(level, ch, type, victim, obj);

@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:25 $
-*  $Revision: 1.93 $
+*  $Date: 1998/06/20 02:23:42 $
+*  $Revision: 1.94 $
 ************************************************************************* */
 
 #include "config.h"
@@ -225,7 +225,7 @@ void area_affect(int level, int dam, struct char_data *ch,
 			     "Some puny mortal tries to hurt you.\n\r", vict);
 	    else 
 	    {
-		StartFight(ch, vict, 0);
+		StartFight(ch, vict, 0, false);
 
 		if(spell == SPELL_LAVA_STORM)
 		    web_fire_affect(ch, vict);
@@ -2732,7 +2732,7 @@ void spell_charm(byte level, struct char_data *ch, int type,
       act("You are angered by $n's attempt to charm you!",TRUE,ch,0,victim,TO_VICT);
       act("$n fails to charm the now angry $N!",TRUE,ch,0,victim,TO_ROOM);
       AddHated(victim, ch);
-      StartFight(ch, victim, 0);
+      StartFight(ch, victim, 0, true);
     } else {
       act("You fail to charm $N.",FALSE,ch,0,victim,TO_CHAR);
       act("$n attempts to charm you.",TRUE,ch,0,victim,TO_VICT);
@@ -3637,7 +3637,7 @@ void spell_dispel_magic(byte level, struct char_data *ch, int type,
     }
 
     if (agg && !IS_PC(victim) && !victim->fighting)
-	StartFight(ch, victim, 0);
+	StartFight(ch, victim, 0, true);
 }
 
 /***************************/

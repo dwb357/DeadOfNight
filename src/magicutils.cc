@@ -2,8 +2,8 @@
 **  magicutils -- stuff that makes the magic files easier to read.
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 23:38:39 $
-*  $Revision: 1.14 $
+*  $Date: 1998/02/16 00:05:45 $
+*  $Revision: 1.15 $
 */
 
 #include "config.h"
@@ -136,7 +136,7 @@ void SwitchStuff( struct char_data *giver, struct char_data *taker)
 void FailCharm(struct char_data *victim, struct char_data *ch)
 {
   if (IS_NPC(victim)) {
-      StartFight(ch, victim, 0);
+      StartFight(ch, victim, 0, true);
   } else {
     send_to_char("You feel charmed, but the feeling fades.\n\r",victim);
   }
@@ -148,7 +148,7 @@ void FailSleep(struct char_data *victim, struct char_data *ch)
   send_to_char("You feel sleepy for a moment,but then you recover\n\r",victim);
   if (IS_NPC(victim))
     if ((!victim->fighting) && (GET_POS(victim) > POSITION_SLEEPING))
-	StartFight(ch, victim, 0);
+	StartFight(ch, victim, 0, true);
 }
 
 
@@ -157,14 +157,14 @@ void FailPara(struct char_data *victim, struct char_data *ch)
   send_to_char("You feel frozen for a moment,but then you recover\n\r",victim);
   if (IS_NPC(victim))
     if ((!victim->fighting) && (GET_POS(victim) > POSITION_SLEEPING))
-	StartFight(ch, victim, 0);
+	StartFight(ch, victim, 0, true);
 }
 
 void FailCalm(struct char_data *victim, struct char_data *ch)
 {
     send_to_char("You feel happy and easygoing, but the effect soon fades.\n\r",victim);
     if (IS_NPC(victim))
-	StartFight(ch, victim, 0);
+	StartFight(ch, victim, 0, true);
 }
 
 int summon_check(struct char_data* ch)

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/07 01:01:53 $
-*  $Revision: 1.46 $
+*  $Date: 1998/06/18 20:15:32 $
+*  $Revision: 1.47 $
 */
 #include "config.h"
 
@@ -466,7 +466,7 @@ void do_stun(struct char_data *ch, char *argument, int command)
     if (!(target=set_target(ch, argument, SKILL_STUN)))
 	return;
 
-    if(!StartFight(ch, target, 1))
+    if(!StartFight(ch, target, 1, false))
 	return;
   
 #define MOVE_STUN	10
@@ -638,7 +638,7 @@ void do_animal_friendship(struct char_data *ch, char *argument,int command)
       act("$n puts out $s hands to make friends with $N but gets attacked!",
 	  TRUE,ch,0,target,TO_ROOM);
       AddHated(target, ch);
-      StartFight(ch, target, 0);
+      StartFight(ch, target, 0, true);
     } else {
       act ("You try to make friends with $N but are unsuccessful.",
 	   TRUE,ch,0,target,TO_CHAR);

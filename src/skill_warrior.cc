@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/11 06:57:13 $
-*  $Revision: 1.20 $
+*  $Date: 1998/06/18 20:15:33 $
+*  $Revision: 1.21 $
 */
 #include "config.h"
 
@@ -248,7 +248,7 @@ void do_push(struct char_data *ch, char *argument, int cmd)
       act("You become very angry as $n tries to push you around!",TRUE,ch,0,victim,TO_VICT);
       act("$n tries to push $N but only manages to anger $M!", TRUE,ch,0,victim,TO_ROOM);
       AddHated(victim, ch);
-      StartFight(ch, victim, 0);
+      StartFight(ch, victim, 0, false);
       return;
     }
   }
@@ -264,7 +264,7 @@ void do_push(struct char_data *ch, char *argument, int cmd)
       act("$n is tired of being pushed around and attacks!",TRUE,victim,0,0,TO_ROOM);
       send_to_char("You're tired of being pushed around and attack!\n\r", victim);
       AddHated(victim, ch);
-      StartFight(ch, victim, 0);
+      StartFight(ch, victim, 0, true);
       return;
     }
     push_message(ch,victim,dr,TRUE);
@@ -549,7 +549,7 @@ void do_disarm(struct char_data *ch, char *argument, int cmd)
 	return;
     }
 
-    if(!StartFight(ch, victim, 1))
+    if(!StartFight(ch, victim, 1, true))
 	return;
     
     mods = dex_app[GET_DEX(victim)].reaction - dex_app[GET_DEX(ch)].reaction;

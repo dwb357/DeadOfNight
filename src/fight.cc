@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/06 20:15:47 $
-*  $Revision: 1.138 $
+*  $Date: 1998/07/15 21:05:44 $
+*  $Revision: 1.139 $
 */
 
 #include "config.h"
@@ -568,7 +568,8 @@ int thaco(struct char_data *ch)
 }
 
 
-int StartFight(struct char_data* ch, struct char_data* opp, int verbose)
+int StartFight(struct char_data* ch, struct char_data* opp,
+	       bool verbose, bool attack)
 {
     if(opp == ch)
     {
@@ -596,6 +597,9 @@ int StartFight(struct char_data* ch, struct char_data* opp, int verbose)
     
     if(!opp->fighting)
 	set_fighting(opp, ch);
+
+    if(attack && !IS_PC(ch) && ch->fighting == opp->Ident())
+	do_attack(ch, opp);
 
     return 1;
 }
@@ -2514,7 +2518,7 @@ void hit(struct char_data *ch, struct char_data *victim, int type)
 	thaco += CalcThaco(ch, wielded);
     }
 
-    StartFight(ch, victim, 0);
+    StartFight(ch, victim, 0, false);
 
     switch (HitOrMiss(ch, victim, thaco))
     {
