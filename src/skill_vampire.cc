@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/10 03:32:27 $
-*  $Revision: 1.12 $
+*  $Date: 1999/01/10 04:06:12 $
+*  $Revision: 1.13 $
 */
 #include "config.h"
 
@@ -109,6 +109,12 @@ void do_bleed(char_data *ch, char* args, int cmdNo)
 	use_hp(ch, -heal);
 	use_move(ch, -heal);
 
+	return;
+    }
+
+    if(vict == ch)
+    {
+	send_to_char("You can't reach their neck.\n\r", ch);
 	return;
     }
 
