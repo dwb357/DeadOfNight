@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/12/27 06:20:44 $
-#  $Revision: 1.96.4.1 $
+#  $Date: 1999/12/28 18:41:20 $
+#  $Revision: 1.97 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -121,7 +121,6 @@ FILES_c =  \
 	act.wizard.cc \
 	block.cc \
 	board.cc \
-	casino.cc \
 	channels.cc \
 	cmdtab.cc \
 	comm.cc \
@@ -196,7 +195,6 @@ FILES_h = \
 	actor.h \
 	area.h \
 	board.h \
-	casino.h \
 	channels.h \
 	cmdtab.h \
 	comm.h \

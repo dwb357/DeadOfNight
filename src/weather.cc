@@ -1,13 +1,12 @@
 /* ************************************************************************
 *  file: weather.c , Weather and time module              Part of DIKUMUD *
-*  Usage: Performing the clock and the weather and the pirate ship        *
-*         Also has casino owner getting more gold in it and other msgs    *
+*  Usage: Performing the clock and the weather				  *
 *         Controls earthquakes now too.                                   *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/11/24 21:06:42 $						  *
-*  $Revision: 1.21.2.1 $							  *
+*  $Date: 1999/12/08 08:57:20 $						  *
+*  $Revision: 1.22 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -74,99 +73,23 @@ void another_hour(int mode)
 	    GrowPlants(0);
 	    break;
 
-#if 0
-	case 4 :
-	    brett=number(1,50);
-	    if(brett==5 || PIRATEQST==1) {
-		pirateroom=525;
-		PIRATEQST=1;
-	    }
-	    else if (brett==25 || PIRATEQST==2) {
-		pirateroom=527;
-		PIRATEQST=2;
-	    }
-	    else if (brett==50 || PIRATEQST==3) {
-		pirateroom=529;
-		PIRATEQST=3;
-	    }
-	    if(pirateroom==525 || pirateroom==527 ||
-	       pirateroom==529) {
-		if(real_roomp(pirateroom) != NULL &&
-		   (real_roomp(6279) != NULL) && (PIRATE==0)) {
-		    slog("Making pirate ship city entrance.");
-		    CREATE(real_roomp(6279)->dir_option[1],
-			   struct room_direction_data, 1);
-		    real_roomp(6279)->dir_option[1]->exit_info=0;
-		    real_roomp(6279)->dir_option[1]->key=-1;
-		    real_roomp(6279)->dir_option[1]->to_room=pirateroom;
-		    mob = make_mobile(529, VIRTUAL);
-		    char_to_room(mob, 8664);
-		    mob = make_mobile(529, VIRTUAL);
-		    char_to_room(mob, 6278);
-		    mob = make_mobile(529, VIRTUAL);
-		    char_to_room(mob, 6279);
-		    if(PIRATEQST==1 || PIRATEQST==3) {
-			mob = make_mobile(529,VIRTUAL);
-			char_to_room(mob, 3050);
-		    }
-		    if(PIRATEQST==1) {
-			mob = make_mobile(529,VIRTUAL);
-			char_to_room(mob, 3050);
-		    }
-		    mob = make_mobile(529, VIRTUAL);
-		    char_to_room(mob, 3050);
-		    mob = make_mobile(529, VIRTUAL);
-		    char_to_room(mob, 3046);
-		    PIRATE=1;
-		    if(number(1,2)==1)
-			send_to_all("The Town Crier shouts 'Oh no! The pirates have docked to raid all of Midgaard!'\n\r");
-		    else
-			send_to_all("The Town Crier shouts 'Alert!  A pirate ship has been spotted at the pier!!'\n\r");
-		}
-	    }
-	    break;
-#endif
 	case 5 :
 	    weather_info.sunlight = SUN_RISE;
 	    send_to_outdoor("The sun rises in the eastern horizon.\n\r");
 	    SettleUndead();
 	    break;
-#if 0
-	case 6 :
-	    if(PIRATE==1) {
-		if(number(1,2)==1) {
-		    send_to_all("The Mayor shouts 'Please help us defeat the pirates at the piers!'\n\r");
-		    send_to_all("The Mayor shouts 'Save the city, citizens of Midgaard!!'\n\r");
-		} else {
-		    send_to_all("The Mayor shouts 'These pirates are mean and nasty!'\n\r");
-		    send_to_all("The Mayor shouts 'Citizens of Midgaard!  We must defeat these wretched pirates!'\n\r");
-		}
-	    }
-	    break;
-#endif
-	case 7 :		// daylight used to begin here.
-	    break;
+
 	case 8 :
 	    weather_info.sunlight = SUN_LIGHT;
 	    switch_light(SUN_LIGHT);
 	    send_to_outdoor("A new day of adventure has begun.\n\r");
 	    break;	
-#if 0
-	    if(PIRATE==1) {
-		if(number(1,2)==1)
-		    send_to_all("The Town Crier shouts 'Alert!  Alert!  The pirates at the pier are going to loot the city!'\n\r");
-		else
-		    send_to_all("The Town Crier shouts 'Help us defeat the pirates at the pier!!'\n\r");
-	    }
-	    break;
-#endif
-	case 9 :
-	    break;
+
 	case 10 :
-	    if (number(1,40)>37) {
+	    if (number(1,40)>37)
 		send_to_all("You feel the earth rumble!\n\r");
-	    }
 	    break;
+
 	case 11 :
 	    /* mob in this case is for chars */
 	    if((number(1,100)==50) || DISASTER==1) {
@@ -203,48 +126,12 @@ void another_hour(int mode)
 	case 12 :
 	    send_to_outdoor("As the sun peaks, you realize that it is noon.\n\r");
 	    break;
-#if 0
-	case 13 :
-	    if(PIRATE==1)
-		send_to_all("Save Midgaard from the pirates that have landed at the end of the pier!\n\r");
-	    break;
-#endif
+
 	case 14 :
 	    if (number(1,40)<6)
 		send_to_all("READ THE NEWS!\n\r");
 	    break;
-#if 0
-	case 15 :
-	    if(PIRATE==1) {
-		if(number(1,2)==1)
-		    send_to_all("The bank teller shouts 'Help! Help!  One of the pirates is trying to rob the bank!'\n\r");
-		else
-		    send_to_all("The bank teller shouts 'Argh! One of these pirates is trying to steal my gold!'\n\r");
 
-		mob = make_mobile(529,VIRTUAL);
-		char_to_room(mob, 2000);
-		if(PIRATEQST==1 || PIRATEQST==3) {
-		    mob=make_mobile(529,VIRTUAL);
-		    char_to_room(mob, 2000);
-		}
-		if(PIRATEQST==1) {
-		    mob=make_mobile(529,VIRTUAL);
-		    char_to_room(mob, 2000);
-		}
-	    }
-	    break;
-#endif
-	case 16 :
-	    break;
-#if 0
-	case 17 :
-	    if(PIRATE==1)
-		if(number(1,2)==1)
-		    send_to_all("The Mayor shouts 'Are the pirates still at the pier?!  HELP!!'\n\r");
-		else
-		    send_to_all("The Town Crier shouts 'The pirate ship is still docked at the pier!  Help!'\n\r");
-	    break;
-#endif
 	case 18 :
 	    weather_info.sunlight = SUN_SET;
 	    send_to_outdoor(
@@ -257,25 +144,7 @@ void another_hour(int mode)
 	    GrowPlants(0);
 	    RaiseUndead();
 	    break;
-#if 0
-	case 21 :
-	    if(PIRATE==1) {
-		if(number(1,2)==1) {
-		    send_to_all("The Town Crier shouts 'The pirate ship has finally departed from the pier!'\n\r");
-		    send_to_all("The Mayor shouts 'Thank the Heavens above!'\n\r");
-		} else {
-		    send_to_all("The Town Crier shouts 'The pirates have finally left our peaceful city!'\n\r");
-		    send_to_all("The Mayor shouts 'Praise the citizens of Midgaard!'\n\r");
-		}
-		slog("Deleting pirate ship entrance");
-		FREE(real_roomp(6279)->dir_option[1]);
-		real_roomp(6279)->dir_option[1]=0;
-		PIRATE=0;
-		PIRATEQST=0;
-		PIRATENUM++;
-	    }
-	    break;
-#endif
+
 	case 22 :
 	    if (moontype < 4) {
 		strcpy(moon, "new");

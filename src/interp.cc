@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/09 21:55:28 $
-*  $Revision: 1.89.4.2 $
+*  $Date: 2000/01/14 18:49:37 $
+*  $Revision: 1.90 $
 */
 
 #include "config.h"
@@ -90,11 +90,7 @@ int plr_tick_count=0;
 int connected = 0;
 int MAX_EXP_REIMB = 100000;
 int CHAOS = 0;
-int CASINO_BANK = 300000;
 int PAWN_SHOP = 0;
-int PIRATE = 0;
-int PIRATENUM = 0;
-int PIRATEQST = 0;
 int DISASTER = 0;
 int DISASTERNUM = 0;
 

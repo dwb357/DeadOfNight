@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:29 $
-*  $Revision: 1.17.2.1 $
+*  $Date: 1999/12/08 08:57:13 $
+*  $Revision: 1.18 $
  */
 
 #include "system.h"
@@ -193,3 +193,4 @@ extern bool	HARD_CARRY_LIMIT;
 
 // how long to blacklist names for by default
 extern int	DEFAULT_BLACKLIST;
+

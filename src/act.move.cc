@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/30 18:09:14 $
-*  $Revision: 1.57.4.1 $
+*  $Date: 2000/01/14 18:49:22 $
+*  $Revision: 1.58 $
  ************************************************************************* */
 
 #include "config.h"
@@ -25,7 +25,6 @@
 #include "utility.h"
 #include "constants.h"    
 #include "multiclass.h"
-#include "casino.h"
 #include "util_str.h"
 #include "find.h"
 #include "race.h"
@@ -1265,8 +1264,6 @@ void do_rest(COMMAND_ARGS)
     SET_POS(ch, POSITION_RESTING);
   } break;
   case POSITION_SITTING : {
-    if(check_blackjack(ch))
-      do_blackjack_exit(ch);
     act("You rest your tired bones.", FALSE, ch, 0, 0, TO_CHAR);
     act("$n rests.", TRUE, ch, 0, 0, TO_ROOM);
     SET_POS(ch, POSITION_RESTING);
@@ -1297,10 +1294,6 @@ void do_sleep(COMMAND_ARGS)
   case POSITION_RESTING  : {
     send_to_char("You go to sleep.\n\r", ch);
     act("$n lies down and falls asleep.", TRUE, ch, 0, 0, TO_ROOM);
-    if(GET_POS(ch) == POSITION_SITTING) {
-      if(check_blackjack(ch))
-        do_blackjack_exit(ch);
-    }
     SET_POS(ch, POSITION_SLEEPING);
   } break;
   case POSITION_SLEEPING : {

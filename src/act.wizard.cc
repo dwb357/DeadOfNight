@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/17 19:59:54 $
-*  $Revision: 1.167 $
+*  $Date: 2000/02/29 00:53:31 $
+*  $Revision: 1.168 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1763,7 +1763,7 @@ void do_set(COMMAND_ARGS)
     if (is_abbrev(field,"help")) {
 	send_to_char(
 "Use one of these fields:\n\r"
-"  startlev, startgold, chaos, disaster, casino, align,\n\r"
+"  startlev, startgold, chaos, disaster, align,\n\r"
 "  c_align, class, exp, level, sex, race, hitpts, mhitpts, board,\n\r"
 "  tohit, todam, armorclass, bank, gold, practice, age, str, int,\n\r"
 "  wis, dex, con, peaceful, mana, mmana, thirst, hunger, drunk,\n\r"
@@ -1801,12 +1801,6 @@ void do_set(COMMAND_ARGS)
 	    send_to_char("A natural disaster will occur at 11am game time.\n\r",ch);
 	return;
     }
-    if (is_abbrev(field,"casino")) {
-	CASINO_BANK = atoi(name);
-	send_to_char("Casino bank set.\n\r", ch);
-	return;
-    }
-    /* I didn't want to make a serperate set casino gold command */
 
     if ((mob = get_char_vis(ch, name)) == NULL) {
 	send_to_char("I don't see that person here\n\r",ch);

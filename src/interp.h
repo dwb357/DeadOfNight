@@ -8,8 +8,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:33 $
-*  $Revision: 1.11.2.1 $
+*  $Date: 1999/12/08 08:57:16 $
+*  $Revision: 1.12 $
 ************************************************************************* */
 
 void command_interpreter(struct char_data *ch, char *argument, int expand);
@@ -22,11 +22,7 @@ int parse_name(const char* arg, char* name);
 extern int WizLock;
 extern int MAX_EXP_REIMB;
 extern int CHAOS;
-extern int CASINO_BANK;
 extern int PAWN_SHOP;
-extern int PIRATE;
-extern int PIRATENUM;
-extern int PIRATEQST;
 extern int DISASTER;
 extern int DISASTERNUM;
 extern int START_LEVEL;

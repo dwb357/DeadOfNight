@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/09 21:55:28 $
-*  $Revision: 1.82.4.1 $
+*  $Date: 2000/01/14 18:49:25 $
+*  $Revision: 1.83 $
  */
 
 #include "config.h"
@@ -412,9 +412,7 @@ struct command_info cmd_list[] = {
   { "exp", 340, WHILE_DEAD, do_expset, 1, GCMD_EXP},
   { "color", 341, WHILE_DEAD, do_color, 0, 0 },
   { "describe", 342, WHILE_DEAD, do_describe, 0, 0 },
-  { "bet", 343, WHILE_SITTING | whBusy, do_bet, 1, 0 },
-  { "stay", 344, WHILE_SITTING | whBusy, do_stay, 1, 0 },
-  { "peek", 345, WHILE_SITTING | whBusy, do_peek, 1, 0 },
+/* HOLE */
   { "log", 346, WHILE_DEAD, do_comm, 1, GCMD_BASIC },
   { "notell", 347, WHILE_DEAD, do_notell, 0, 0 },
   { "flags", 348, WHILE_DEAD, do_flags, 0, 0 },

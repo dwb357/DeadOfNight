@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/22 20:43:30 $
-*  $Revision: 1.44.2.1 $
+*  $Date: 1999/12/22 23:01:51 $
+*  $Revision: 1.45 $
 */
 
 int shifter_form_test(int position);
@@ -40,7 +40,6 @@ ADD_COMMAND(backstab);
 ADD_COMMAND(bash);
 ADD_COMMAND(beep);
 ADD_COMMAND(berserk);
-ADD_COMMAND(bet);
 ADD_COMMAND(bind);
 ADD_COMMAND(blacklist);
 ADD_COMMAND(bleed);
@@ -187,7 +186,6 @@ ADD_COMMAND(order);
 ADD_COMMAND(page);
 ADD_COMMAND(palm);
 ADD_COMMAND(passwd);
-ADD_COMMAND(peek);
 ADD_COMMAND(phantasmal_killer);
 ADD_COMMAND(pick);
 ADD_COMMAND(place);
@@ -257,7 +255,6 @@ ADD_COMMAND(sstat);
 ADD_COMMAND(stand);
 ADD_COMMAND(stat);
 ADD_COMMAND(stats);
-ADD_COMMAND(stay);
 ADD_COMMAND(steal);
 ADD_COMMAND(stealth);
 ADD_COMMAND(string);

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:49:09 $
-*  $Revision: 1.145 $
+*  $Date: 2000/02/01 19:12:46 $
+*  $Revision: 1.146 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2571,26 +2571,18 @@ void do_world(COMMAND_ARGS)
     print_ch(ch, "Total number of registered players: %d\n\r", player_count);
   
     print_ch(ch,  "Total number of monsters in game: %ld\n\r", mob_count);
-    if (GET_TRUST(ch) >= TRUST_IMP)
-	print_ch(ch, "sizeof(character_list) = %d\n\r", character_list.size());
-
     print_ch(ch,  "Total number of objects in game: %ld\n\r", obj_count);
-    if (GET_TRUST(ch) >= TRUST_IMP)
-	print_ch(ch, "sizeof(object_list) = %d\n\r", object_list.size());
 
     if (IS_GOD(ch))
     {
-	print_ch(ch, "Current amount of gold in Casino Bank: %d\n\r", 
-		 CASINO_BANK);
 	print_ch(ch, "Amount of gold earned at the Pawn Shop: %d\n\r", 
 		 PAWN_SHOP);
 	print_ch(ch, "Chaos variables: %s\n\r", CHAOS ? "ON" : "OFF");
 	print_ch(ch, "Maximum exp command limit: %d\n\r", MAX_EXP_REIMB);
     }
 
-    if (GET_TRUST(ch) >= TRUST_LORD) {
-	print_ch(ch, "Perform pirate quest: %d  How many executed: %d\n\r",
-		 PIRATEQST, PIRATENUM);
+    if (GET_TRUST(ch) >= TRUST_LORD) 
+    {
 	print_ch(ch, "Perform disaster: %d  How many executed: %d\n\r",
 		 DISASTER, DISASTERNUM);
 	print_ch(ch, "Amount of gold given at womb: %d\n\r", START_GOLD);
