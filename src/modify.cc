@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:12 $
+*  $Revision: 1.31 $
 ************************************************************************ */
 
 #include "system.h"
@@ -154,7 +154,7 @@ void string_add(descriptor_data *d, char *str) {
         else
             print_log("Odd stuff in string_add");
 
-	buf.replace(max, string::npos, "");
+	buf.replace(d->max_str, string::npos, "");
 
 	terminator = true;
     }
