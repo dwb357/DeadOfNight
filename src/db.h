@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/03 03:16:15 $
-*  $Revision: 1.36 $
+*  $Date: 1998/03/03 23:59:07 $
+*  $Revision: 1.37 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -213,7 +213,7 @@ int getFreeAffSlot(struct obj_data* obj);
 
 void SetClassAttribs(struct char_data* ch);
 void SetRacialAttribs(struct char_data *ch);
-int RacialLearnModifier(struct char_data *ch, int skillno);
+int LearnModifier(struct char_data *ch, int skillno);
 bool IsRacialWeapon(struct char_data *ch, struct obj_data *weapon);
 int RacialAttackType ( struct char_data *ch);
 

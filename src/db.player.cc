@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/08/17 03:53:00 $
-*  $Revision: 1.89 $
+*  $Date: 1998/10/09 06:34:33 $
+*  $Revision: 1.90 $
  */
 
 
@@ -41,7 +41,7 @@
 #include "CAliases.h"
 #include "sblock.h"
 
-const int PLAYER_VERSION	= 16;
+const int PLAYER_VERSION	= 17;
 
 #define TANNED_GEAR_WEAPON      6648
 
@@ -501,7 +501,7 @@ int getskills(struct char_data* ch, FILE* fp)
 		if((info = spell_by_number(i)) != 0)
 		{
 		    int max = (info->targets & TAR_SKILL) ? MaxSkill : MaxSpell;
-		    if((max -= RacialLearnModifier(ch, i)) < 0)
+		    if((max -= LearnModifier(ch, i)) < 0)
 			max = 0;
 		    if(p->learned > max)
 		    {
@@ -1111,6 +1111,17 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
       count_objects = TRUE;
   }
 
+  // fix up old multi's hit points
+  {
+      int cnt;
+      if(file_version < 17 && (cnt = HowManyClasses(ch)) > 1)
+      {
+	  cnt = (GetTotLevel(ch) + cnt) / cnt;
+	  print_log("%s: +%d hps", GET_NAME(ch), cnt);
+	  ch->max_hit += cnt;
+      }
+  }
+
   SET_MAX_LEVEL(ch);
   SET_MOB_LEVEL(ch);
 
@@ -1340,7 +1351,8 @@ void advance_level(struct char_data *ch, int clss)
 	    break;
 	}
 
-	add_hp /= HowManyClasses(ch);
+	int cnt = HowManyClasses(ch);
+	add_hp = (add_hp + cnt / 2) / cnt;
 
 	ch->max_hit += max(1, add_hp);
 
@@ -1938,34 +1950,6 @@ bool IsRacialWeapon(struct char_data *ch, struct obj_data *weapon)
 
   return(FALSE);
 
-}
-
-int RacialLearnModifier(struct char_data *ch, int skillno)
-{
-    int		i;
-    spell_info*	info;
-    int		mod = 100;
-    int		race = GET_RACE(real_character(ch));
-
-    if(!(info = spell_by_number(skillno)))
-	return 0;
-    
-    /* find the most appropriate class */
-    for(i = 0 ; i < NCLASS ; ++i)
-    {
-	if(info->min_level[i] > 0 &&
-	   (GET_HIGH_LEVEL(ch, i) >= info->min_level[i]) &&
-	   race_app[i][race] < mod)
-	{
-	    mod = race_app[i][race];
-	}
-    }
-    
-    /* multi's don't do anything as well as singles :) */
-    if(HowManyClasses(ch) > 1) 
-	mod += 10;
-    
-    return mod;
 }
 
 struct char_data* real_character(struct char_data* ch)

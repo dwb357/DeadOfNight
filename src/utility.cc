@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/10/07 01:07:49 $						  *
-*  $Revision: 1.107 $							  *
+*  $Date: 1998/10/07 04:29:51 $						  *
+*  $Revision: 1.108 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -362,13 +362,13 @@ int LearnFromMistake(struct char_data *ch, int sknum, int silent)
 
     if (!IS_PC(ch)) return false;
 
-    max -= RacialLearnModifier(ch, sknum);
+    max -= LearnModifier(ch, sknum);
     
     if (ch->skills[sknum].learned >= max || ch->skills[sknum].learned == 0) 
 	return false;
 
     if (number(1, 101) <= (ch->skills[sknum].learned 
-			   + RacialLearnModifier(ch, sknum)))
+			   + LearnModifier(ch, sknum)))
 	return false;
 
     if (!silent)
@@ -2201,9 +2201,34 @@ int total_exp(int level)
 
 int MultiScale(struct char_data* ch)
 {
-    int scale[] = { 1, 1, 3, 5, 9, 17, 31, 57, 105, 193, 355 };
+    return 1;
+}
+
+int LearnModifier(struct char_data *ch, int skillno)
+{
+    int		i;
+    spell_info*	info;
+    int		mod = 100;
+    int		race = GET_RACE(real_character(ch));
+
+    if(!(info = spell_by_number(skillno)))
+	return 0;
     
-    return ch ? scale[HowManyClasses(ch)] : 1;
+    /* find the most appropriate class */
+    for(i = 0 ; i < NCLASS ; ++i)
+    {
+	if(info->min_level[i] > 0 &&
+	   (GET_HIGH_LEVEL(ch, i) >= info->min_level[i]) &&
+	   race_app[i][race] < mod)
+	{
+	    mod = race_app[i][race];
+	}
+    }
+    
+    /* multi's don't do anything as well as singles :) */
+    mod += 10 * (HowManyClasses(ch) - 1);
+    
+    return mod;
 }
 
 int EXP_TO_LEVEL(struct char_data* ch, int level)
