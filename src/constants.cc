@@ -3,9 +3,9 @@
 *  Usage: For constants used by the game.                                 *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/04/02 04:49:37 $
-*  $Revision: 1.30 $
+*  $Author: egreen $
+*  $Date: 1996/04/03 03:39:19 $
+*  $Revision: 1.31 $
 ************************************************************************* */
 
 #include "config.h"
@@ -477,22 +477,6 @@ const char *fullness[] =
     "about half ",
     "more than half ",
     ""
-    };
-
-/* the following are used for the relative description stuff -RBB */
-
-const char *rel_racename[] =
-{
-    "human",
-    "elf",
-    "dwarf",
-    "hobbit",
-    "gnome",
-    "freak",
-    "half elf",
-    "half orc",
-    "creature",
-    "\n"
     };
 
 const char *item_types[] =
