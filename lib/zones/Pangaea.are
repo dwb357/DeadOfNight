@@ -1,0 +1,3167 @@
+#ROOMS
+#3700
+The Main Pangaea Gate~
+  Enormous cast iron gates rise up from the ground to meet your eyes.
+Connected to the stone wall that separates  the lovely town of Pangaea
+from the surrounding regions, one would think there was an element  of
+protectionism here.  To the north winds the Southern Road that leads you
+on to Midgaard, New Thalos and other great adventures.
+~
+100 524288 1
+D0
+~
+~
+0 0 31052
+D2
+~
+~
+0 -1 3711
+S
+#3702
+Ruth's House~
+  This meager dwelling is home for Ruth Benson and her four children.
+Having lost her husband to the Great Plague some years before, Ruth has
+managed to hold her family together in this simple wood structure.
+Pretty wild flowers grow freely at the foot of the steps and there are
+warm smells of juicy chicken eminating from the depths of her kitchen.
+Local children know they can always find comfort and a spot of food from
+this simple home.
+~
+100 524296 0
+D2
+~
+~
+0 -1 3709
+S
+#3703
+Temple Antechamber~
+  Put a healer here.
+~
+100 821368 0
+D0
+~
+~
+0 0 3799
+D2
+~
+~
+0 -1 3710
+D5
+~
+~
+0 0 3798
+S
+#3704
+The Estate of Dr. and Mrs. Kippler~
+  You have entered the fine home of Dr. and Mrs. Benjamin Kippler.
+Gleaming mahogany wood envelops you in it's warmth and from the moment
+you step inside you at once feel like a member of the family.  Peering
+into the parlor you notice the family cat asleep in the crooked paws of
+Hamish the Kipler's old Retriever.  The fire crackles and dances it's
+light around the room as you make your way across to the Settee to enjoy
+an evening of friendly conversation and hospitality.
+~
+100 524296 0
+D2
+~
+~
+0 -1 3712
+S
+#3705
+Easton House~
+  The door swings open and you are greeted by a steely pair of grey eyes.
+Jeremy, the butler for the Easton family, gives you the official once
+over, as if pondering whether or not your admittance is acceptable. The
+huge oak doors swing open, beckoning you forth into the marble foyer.
+Glancing around you are awestruck by the heavy attention to detail
+displayed here.  Each artifact is placed seemingly with purpose, allowing
+a privileged few the joy of such a visual feast.
+~
+100 524296 0
+D2
+~
+~
+0 -1 3713
+S
+#3706
+Gentry's Solitude~
+  Since the passing of his wife, Jonathon Diamond has remained, for all
+intents and purposes, a recluse within the walls of this enormous
+mansion.  For it's,  size, very little is used.  Instead this widower
+sits idly by the fire lost in the sweet memories of Lily's voice and the
+sound of her laughter.  It is a lonely desolate place now.  He is merely
+biding his time until that day when he and his love will be reunited for
+always.
+~
+100 524296 0
+D2
+~
+~
+0 -1 3714
+S
+#3707
+City Hall~
+  You are instantly awed by the impressive architecture that is reflected
+in the design for Pangaea's City Hall.  The roof and trim a milky green
+of ionized copper, complimenting the rust colored stone used to structure
+such a magestic place.  Many travellers come merely to gaze up at its
+shere size.  It is here that all important decisions for the community
+must be reviewed with much thought and caution.
+~
+100 524296 0
+D1
+~
+~
+0 -1 3708
+S
+#3708
+Brock Street~
+  This long road is one of the main tributaries for Pangaea.  It
+stretches from east to west beginning at the City hall and ending at the
+entrance to Rambler's Park. Huge trees arch overhead providing a canopy
+of sorts from the harsh noonday sun.  Citizens and visitors alike amble
+quietly along this road marvelling at the various sights Pangaea has to
+offer.
+~
+100 524288 1
+D0
+~
+~
+0 -1 1400
+D1
+~
+~
+0 -1 3709
+D3
+~
+~
+0 -1 3707
+S
+#3709
+Intersection of Brock and Cartier~
+  You have arrived at the intersection of Brock Street and Cartier
+Boulevard.  Continuing west will bring you to the town's city hall.  A
+residential area lies to the north.  The south strikes you as being less
+clearly defined.  
+~
+100 524288 1
+D0
+~
+~
+0 -1 3702
+D1
+~
+~
+0 -1 3710
+D2
+~
+~
+0 -1 3721
+D3
+~
+~
+0 -1 3708
+S
+#3710
+The Holy Temple of Pangaea~
+  The silence here is almost too much to bare.  High ceilings ornately
+decorated in shining, mosaic tiles echo the sounds of your shallow
+breathing.  You bend to your knees before the great healer in the hopes
+that his touch will restore you to your old self.  Candles cast their
+flickering shadows across the walls of the Temple, lighting upon the
+intricate, marble carvings around this sanctuary.
+~
+100 524288 1
+D0
+~
+~
+0 -1 3703
+D1
+~
+~
+0 -1 3711
+D2
+~
+~
+0 -1 3730
+D3
+~
+~
+0 -1 3709
+S
+#3711
+Intersection of Brock and Amundsen~
+  You have arrived at the corners of Brock and Amunsden.  North from here
+you catch a glimpse of the Holy Temple of Pangaea.  Amunsden trails south
+towards Fisherman's Warf.  You press on anxious to explore this town more
+fully.
+~
+100 524288 1
+D0
+~
+~
+0 -1 3700
+D1
+~
+~
+0 -1 3712
+D2
+~
+~
+0 -1 3732
+D3
+~
+~
+0 -1 3710
+S
+#3712
+Intersection of Brock and Charlotte
+~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3704
+D1
+~
+~
+0 -1 3713
+D3
+~
+~
+0 -1 3711
+S
+#3713
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3705
+D1
+~
+~
+0 -1 3714
+D3
+~
+~
+0 -1 3712
+S
+#3714
+Intersection~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3706
+D1
+~
+~
+0 -1 3715
+D2
+~
+~
+0 -1 3736
+D3
+~
+~
+0 -1 3713
+S
+#3715
+Rambler's Haven~
+  The sense of peace and serenity permeate your being as you stroll
+quietly along a well trodden path to nowhere in particular.  Birds chirp
+happily to one another from high atop the massive Maples that sway in the
+gentle breeze.  The color green envelopes you in its hold, urging you to
+take the time to enjoy your surroundings.  A family of ducks waddles by
+on its way for a quick dip in the pond and you are suddenly overcome by
+the sweet aroma of fresh Lilac and Cherry blossoms that hangs in the air.
+~
+100 524288 3
+D1
+~
+~
+0 -1 3716
+D2
+~
+~
+0 -1 3737
+D3
+~
+~
+0 -1 3714
+S
+#3716
+Rambler's Haven~
+  Weeping Willows line the edges of this lush haven.  The sound of
+children laughing captures your attention so you slow to have a look at
+their source of amusement.  Dozens of frogs hopping in frenzied fashion
+in the boggy wetlands seem to have captivated the fascination of old and
+young alike.  You decide to kick your shoes off, sinking your toes into
+the cool, moist grass as you continue on your journey, breathing deeplyy
+the clean crisp air that fills this retreat.
+~
+100 524288 3
+D1
+~
+~
+0 -1 3717
+D2
+~
+~
+0 -1 3739
+D3
+~
+~
+0 -1 3715
+S
+#3717
+Rambler's Haven~
+  Glancing upwards you sigh to yourself as you watch the clouds lazily
+pass overhead.  Time no longer seems important. Instead local citizens
+are simply out to enjoy the splendor of the day and the beauty of the
+lush surroundings here.  Humming a tune to yourself, you ramble on
+further to explore the nooks and crannies a place like this has to offer.
+~
+100 524288 3
+D1
+~
+~
+0 -1 3718
+D3
+~
+~
+0 -1 3716
+S
+#3718
+Rambler's Haven~
+  Tulips and Daffodils dot the landscape with thier brightly colored
+petals.  You smile happily to yourself as you spot two squirrels chasing
+each other up and down a massive Oak tree.  They seem to chatter back and
+forth in shere delight leaving you marvelling at the simplicity of their
+existence.
+~
+100 524288 3
+D2
+~
+~
+0 -1 3741
+D3
+~
+~
+0 -1 3717
+S
+#3719
+Sparrow's Crossing~
+  Plump Mrs. Melbourne putters about on the porch of her charming
+thatched roof cottage, tending to the Roses and Clamatis that intertwine
+with each other on their climb along the walls.  Breaking pieces of day
+old bread, this jolly woman settles herself into her rocking chair to
+feed her hungry Sparrows.  You marvel at the spectacle of such simple
+happiness and find yourself reflecting on the last time you did something
+so peaceful.
+~
+100 524296 0
+D2
+~
+~
+0 -1 3727
+S
+#3720
+Mage Guildhall~
+This description is yet unfinished...
+~
+100 524296 0
+D1
+~
+~
+0 -1 3721
+D3
+~
+~
+0 0 3805
+S
+#3721
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3709
+D1
+~
+~
+0 -1 3722
+D2
+~
+~
+0 -1 3728
+D3
+~
+~
+0 -1 3720
+S
+#3722
+Psionist Guildhall~
+This description is yet unfinished...
+~
+100 524296 0
+D1
+~
+~
+0 0 3804
+D3
+~
+~
+0 -1 3721
+S
+#3723
+Alchemist's Shop~
+This description is yet unfinished...
+~
+100 524440 0
+D2
+~
+~
+0 -1 3731
+S
+#3724
+Scribes Shop~
+This description is yet unfinished...
+~
+100 524440 0
+D2
+~
+~
+0 -1 3733
+S
+#3725
+Weaponsmith~
+This description is yet unfinished...
+~
+100 524440 0
+D2
+~
+~
+0 -1 3735
+S
+#3726
+The Orphanage~
+  As you glance up at the windows of this towering home you feel your
+heartstrings give a little pull.  There with squeaky clean faces pressed
+to the window are the young orphans of Pangaea.  After the Great Plague
+many of these children were left to fend for themselves, but thanks to
+the Vicar and his wife, this building was erected in an attempt to
+provide them with a safe place to grow up.
+
+~
+100 524296 0
+D1
+~
+~
+0 -1 3727
+S
+#3727
+Intersection~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3719
+D1
+~
+~
+0 -1 3728
+D2
+~
+~
+0 -1 3746
+D3
+~
+~
+0 -1 3726
+S
+#3728
+Intersection~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3721
+D1
+~
+~
+0 -1 3729
+D2
+~
+~
+0 -1 3761
+D3
+~
+~
+0 -1 3727
+S
+#3729
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D1
+~
+~
+0 -1 3730
+D2
+~
+~
+0 -1 3743
+D3
+~
+~
+0 -1 3728
+S
+#3730
+Intersection~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3710
+D1
+~
+~
+0 -1 3731
+D2
+~
+~
+0 -1 3763
+D3
+~
+~
+0 -1 3729
+S
+#3731
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3723
+D1
+~
+~
+0 -1 3732
+D3
+~
+~
+0 -1 3730
+S
+#3732
+NW Market Square~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3711
+D1
+~
+~
+0 -1 3733
+D2
+~
+~
+0 -1 3749
+D3
+~
+~
+0 -1 3731
+S
+#3733
+N Market Square~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3724
+D1
+~
+~
+0 -1 3734
+D2
+~
+~
+0 0 3801
+D3
+~
+~
+0 -1 3732
+S
+#3734
+NE Market Square~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3712
+D1
+~
+~
+0 -1 3735
+D2
+~
+~
+0 -1 3750
+D3
+~
+~
+0 -1 3733
+S
+#3735
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3725
+D1
+~
+~
+0 -1 3736
+D2
+~
+~
+0 -1 3744
+D3
+~
+~
+0 -1 3734
+S
+#3736
+Intersection~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3714
+D2
+~
+~
+0 -1 3769
+D3
+~
+~
+0 -1 3735
+S
+#3737
+Rambler's Haven~
+  The well trodden path pulls you deeper into the heart of this vast
+parkland.  You find yourself whistling quietly as you stroll forward.
+Glancing around at the trees and hedges you feel certain they would have
+many stories to tell of ancient times when this place was the main
+battleground to protect Pangaea from outsider's strikes.  To the East you
+catch a glimpse of the Ranger's Guild area and make a mental note for
+future reference.
+~
+100 524288 3
+D0
+~
+~
+0 -1 3715
+D1
+~
+~
+0 -1 3738
+D2
+~
+~
+0 -1 3752
+S
+#3738
+Ranger Glen~
+This description is yet unfinished...
+~
+100 524288 3
+D0
+~
+~
+0 0 3812
+D3
+~
+~
+0 -1 3737
+S
+#3739
+Rambler's Haven~
+  For once your wandering seems to lack a given purpose.  You make your
+way through the meandering forest in an effort to competely explore this
+huge park. You find yourself startled by the odd rustling sounds of
+woodland creatures as they set about their daily task of searching and
+gathering food.  A gentle light peeks through the canopy of trees
+overhead and dances it's glow across the earthen floor.
+~
+100 524288 3
+D0
+~
+~
+0 -1 3716
+D1
+~
+~
+0 -1 3740
+S
+#3740
+Rambler's Haven~
+  Rumor has it Redfernes residence lies just beyond this point.
+Struggling through the folliage, you decide to go have a look for
+yourself.
+~
+100 524288 3
+D2
+~
+~
+0 -1 3755
+D3
+~
+~
+0 -1 3739
+D4
+~
+~
+0 0 3864
+S
+#3741
+Rambler's Haven~
+  Clean air fills your lungs as you inhale deeply. You are aware of how
+dense the forest around you has become, the lack of light filtering
+through the trees and a noticeable drop in the temperature has brought
+goosebumps to your arms.  You venture on, determined to explore this land
+fully.
+~
+100 524288 3
+D0
+~
+~
+0 -1 3718
+D2
+~
+~
+0 -1 3756
+S
+#3742
+Druid Glade~
+This description is yet unfinished...
+~
+100 524288 3
+D1
+~
+~
+0 0 3811
+D2
+~
+~
+0 -1 3753
+S
+#3743
+Warrior Guildhall~
+This description is yet unfinished...
+~
+100 524296 0
+D0
+~
+~
+0 -1 3729
+D2
+~
+~
+0 0 3803
+S
+#3744
+Armory~
+This description is yet unfinished...
+~
+100 524440 0
+D0
+~
+~
+0 -1 3735
+S
+#3745
+House~
+This description is yet unfinished...
+~
+100 524296 0
+D1
+~
+~
+0 -1 3746
+S
+#3746
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3727
+D1
+~
+~
+0 -1 3747
+D2
+~
+~
+0 -1 3759
+D3
+~
+~
+0 -1 3745
+S
+#3747
+House~
+This description is yet unfinished...
+~
+100 524296 0
+D3
+~
+~
+0 -1 3746
+S
+#3748
+Stornaway Inn~
+  You open the door to your room and are greeted by the most comforting
+atmosphere.  A toasty fire crackles happily in the hearth as you allow
+yourself the luxury of laying your weary bones onto the plush down
+comforter that covers the tall canopy bed.  Your mission forgotten, you
+find yourself entrapped in the arms of such warmth, as you slowly drift
+into a deep slumber.
+~
+100 526584 0
+D0
+~
+~
+0 0 3813
+D1
+~
+~
+0 -1 3749
+D2
+~
+~
+0 0 3814
+D3
+~
+~
+0 0 3815
+S
+#3749
+W Market Sq~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3732
+D1
+~
+~
+0 0 3801
+D2
+~
+~
+0 -1 3765
+D3
+~
+~
+0 -1 3748
+S
+#3750
+E Market Sq~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3734
+D1
+~
+~
+0 -1 3751
+D2
+~
+~
+0 -1 3767
+D3
+~
+~
+0 0 3801
+S
+#3751
+Leather Shop~
+This description is yet unfinished...
+~
+100 524440 0
+D3
+~
+~
+0 -1 3750
+S
+#3752
+Rambler's Haven~
+  You hear laughter coming from deep within the woods.  The sounds of
+peaceful chatter and happiness are like music to your ears after such an
+ardurous journey, and you find yourself wondering when the last time you
+was you packed up a picnic and just escaped with your loved ones for the
+day.  You make a mental note to do that if and when your adventuring days
+come to an end.
+~
+100 524288 3
+D0
+~
+~
+0 -1 3737
+D1
+~
+~
+0 -1 3753
+D2
+~
+~
+0 -1 3770
+S
+#3753
+Rambler's Haven~
+  The path seems to narrow here slightly, and you find yourself drawn to
+the north by the sounds of peaceful chanting.  Peering through the thick
+hedges you spot a number of Druids deep in meditation and you ponder the
+likliehood of your presence being embraced by them. Curious about what
+other secrets lay hidden in this parkland you press on.
+~
+100 524288 3
+D0
+~
+~
+0 -1 3742
+D1
+~
+~
+0 -1 3754
+D3
+~
+~
+0 -1 3752
+S
+#3754
+Rambler's Haven~
+  You stroll by a sparkling pond and notice the ducks quacking happily as
+they dive down for Krill.  A pair of swans lie resting on the bank baked
+in a soft glow of light reflected from the white of their feathers.  You
+casually pick up a stone and skip it across the still water, watching it
+skip once...twice...three times before it sinks lazily to the bottom of
+it.
+~
+100 524288 3
+D2
+~
+~
+0 -1 3771
+D3
+~
+~
+0 -1 3753
+S
+#3755
+Rambler's Haven~
+  Huge wide-leafedferns border the narrowing pathway as you trundle
+along.  Suddenly your nostrils are met with a most delicious aroma.  You
+hear the sounds of a crackling fire and an odd shuffling of tired feet.
+Peering through the folliage you notice an old man stirring a pot of
+thick, rabbit stew over an open flame.  He catches your eye, and invites
+you to dine with him in this open kitchen.  Your mouth watering, you
+accept in hungry anticipation.
+~
+100 524288 3
+D0
+~
+~
+0 -1 3740
+D2
+~
+~
+0 -1 3772
+S
+#3756
+Rambler's Haven~
+  Suddenly, you feel watchful eyes upon you.  You glance around in a vain
+attempt to discern who is hiding in the shadows, but are unable to detect
+anything or anyone.  A brief rustling sound snaps your head around, yet
+still you are unable to make out a form.  From all appearances it is
+simply the trees shifting in the gentle breeze but you decide not to hang
+around to find out.
+~
+100 524288 3
+D0
+~
+~
+0 -1 3741
+D2
+~
+~
+0 -1 3773
+S
+#3757
+The Heart and Crown Tavern~
+  It takes a moment for your eyes to adjust to these dark surroundings.
+Looking around you think to yourself perhaps coming here was not such a
+good idea. Seedy characters sit in smokey alcoves engrossed in seemingly
+suspicious conversation. Empty bottles and full ashtrays clutter the
+tables. You try to blend into the woodwork but it is a vain attempt at
+best.  The bartender spots you and slams down a whisky.......it would
+seem choice is not an option here.
+~
+100 524296 0
+D0
+  This panel subtly slides to reveal a passage beyond.
+~
+panel~
+8 0 3810
+D2
+~
+~
+0 -1 3762
+S
+#3758
+Grocer~
+This description is yet unfinished...
+~
+100 524440 0
+D2
+~
+~
+0 -1 3768
+S
+#3759
+Intersection~
+  This description is yet unfinished...
+To the west of here lies the ivory tower
+~
+100 524288 1
+D0
+~
+~
+0 -1 3746
+D1
+~
+~
+0 -1 3760
+D2
+~
+~
+0 -1 3782
+D3
+~
+~
+0 0 1173
+S
+#3760
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D1
+~
+~
+0 -1 3761
+D3
+~
+~
+0 -1 3759
+S
+#3761
+Intersection~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3728
+D1
+~
+~
+0 -1 3762
+D2
+~
+~
+0 -1 3784
+D3
+~
+~
+0 -1 3760
+S
+#3762
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3757
+D1
+~
+~
+0 -1 3763
+D3
+~
+~
+0 -1 3761
+S
+#3763
+Intersection~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3730
+D1
+~
+~
+0 -1 3764
+D2
+~
+~
+0 -1 3786
+D3
+~
+~
+0 -1 3762
+S
+#3764
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D1
+~
+~
+0 -1 3765
+D3
+~
+~
+0 -1 3763
+S
+#3765
+SW Market Sq~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3749
+D1
+~
+~
+0 -1 3766
+D2
+~
+~
+0 -1 3788
+D3
+~
+~
+0 -1 3764
+S
+#3766
+S Market Sq~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 0 3801
+D1
+~
+~
+0 -1 3767
+D2
+~
+~
+0 0 3802
+D3
+~
+~
+0 -1 3765
+S
+#3767
+SE Market Sq~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3750
+D1
+~
+~
+0 -1 3768
+D2
+~
+~
+0 -1 3790
+D3
+~
+~
+0 -1 3766
+S
+#3768
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3758
+D1
+~
+~
+0 -1 3769
+D3
+~
+~
+0 -1 3767
+S
+#3769
+Intersection~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3736
+D1
+~
+~
+0 -1 3770
+D3
+~
+~
+0 -1 3768
+S
+#3770
+Rambler's Haven~
+  Your entry into this massive park is made somewhat unsettling as
+several hooligans on horse back gallop past you on jet black steeds.  You
+ponder where they are off to in such a hurry on such a glorious day.
+Soon they are merely a dot through the trees and you find yourself begin
+to relax once again into the peace that envelops you here.  Vibrant
+greens stimulate your senses in every direction, so you follow your heart
+to where you feel you should venture first.
+~
+100 524288 3
+D0
+~
+~
+0 -1 3752
+D1
+~
+~
+0 -1 3771
+D3
+~
+~
+0 -1 3769
+S
+#3771
+Rambler's Haven~
+  As if puzzled by your presence, small woodland animals make their way
+out to investigate you more fully.  As you stroll down a mossy path you
+pass by a hedgehog, a pair of rabbits, and an inquisitive deer.  They all
+stare at you with the same blank expression, only allowing themselves to
+continue their own tasks once you are well out of sight.  Sounds of
+crickets and bees buzzing echo in your ears as you continue your journey
+forward.
+~
+100 524288 3
+D0
+~
+~
+0 -1 3754
+D1
+~
+~
+0 -1 3772
+D3
+~
+~
+0 -1 3770
+S
+#3772
+Rambler's Haven~
+  Your meandering has led you to a clearing in the park, so you decide to
+rest your weary bones on an old log.  You stoop to touch the earth,
+wondering what tales it holds within its particles.  Many wild herbs and
+flowers are known to grow in this region which would add welcome
+additions to your medicinal bag.  Lavender, Echinachea, Euculyptys, Sage
+and Rosemary are all within a hands grasp so you nip small portions of
+each for future use.
+~
+100 524288 3
+D0
+~
+~
+0 -1 3755
+D1
+~
+~
+0 -1 3773
+D3
+~
+~
+0 -1 3771
+S
+#3773
+Rambler's Haven~
+  There is evil lurking here.  Rainsoaked cobwebs cling to your face as
+you force drooping branches out of your way.  You can't put your finger
+on the hideous feeling welling up inside...all you know is to move along
+as quickly as possible.  Yanking the Spider's web from your face you slam
+through folliage and on to a better part of the park.
+~
+100 524288 3
+D0
+~
+~
+0 -1 3756
+D2
+~
+~
+0 -1 1252
+D3
+~
+~
+0 -1 3772
+S
+#3774
+Warehouse~
+This description is yet unfinished...
+~
+100 524296 0
+D2
+~
+~
+0 -1 3781
+S
+#3775
+Warehouse~
+This description is yet unfinished...
+~
+100 524296 0
+D2
+~
+~
+0 -1 3783
+S
+#3776
+Warehouse~
+This description is yet unfinished...
+~
+100 524296 0
+D2
+~
+~
+0 -1 3785
+S
+#3777
+Warehouse~
+This description is yet unfinished...
+~
+100 524296 0
+D2
+~
+~
+0 -1 3787
+S
+#3778
+Warehouse~
+This description is yet unfinished...
+~
+100 524296 0
+D2
+~
+~
+0 -1 3789
+S
+#3779
+Warehouse~
+This description is yet unfinished...
+~
+100 524296 0
+D2
+~
+~
+0 -1 3791
+S
+#3780
+City Dump~
+  The stench of rotting flesh and vegetation makes you grab quickly for a
+handkerchief to cover your mouth and nostrils with.  Rats and Maggots
+feed in frenzied fashion from the town's decomposing garbage, making you
+feel hard pressed to remain here for very long.  From the corner of your
+eye you spot an old beggar quietly feasting on a discarded chicken
+carcass as if this were a fine banquet hall.  Repulsed, you move quickly
+forward in search of a more desirable section of town.
+~
+100 524292 1
+D1
+~
+~
+0 0 3781
+D5
+~
+~
+0 0 2825
+P
+dump
+S
+#3781
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3774
+D1
+~
+~
+0 -1 3782
+D2
+~
+~
+0 -1 3792
+D3
+~
+~
+0 0 3780
+S
+#3782
+Intersection~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3759
+D1
+~
+~
+0 -1 3783
+D3
+~
+~
+0 -1 3781
+S
+#3783
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3775
+D1
+~
+~
+0 -1 3784
+D2
+~
+~
+0 -1 3793
+D3
+~
+~
+0 -1 3782
+S
+#3784
+Intersection~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3761
+D1
+~
+~
+0 -1 3785
+D3
+~
+~
+0 -1 3783
+S
+#3785
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3776
+D1
+~
+~
+0 -1 3786
+D2
+~
+~
+0 -1 3794
+D3
+~
+~
+0 -1 3784
+S
+#3786
+Intersection~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3763
+D1
+~
+~
+0 -1 3787
+D3
+~
+~
+0 -1 3785
+S
+#3787
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3777
+D1
+~
+~
+0 -1 3788
+D2
+~
+~
+0 -1 3795
+D3
+~
+~
+0 -1 3786
+S
+#3788
+Intersection~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3765
+D1
+~
+~
+0 -1 3789
+D3
+~
+~
+0 -1 3787
+S
+#3789
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3778
+D1
+~
+~
+0 -1 3790
+D2
+~
+~
+0 -1 3796
+D3
+~
+~
+0 -1 3788
+S
+#3790
+Intersection~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3767
+D1
+~
+~
+0 -1 3791
+D3
+~
+~
+0 -1 3789
+S
+#3791
+Street~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3779
+D2
+~
+~
+0 -1 3797
+D3
+~
+~
+0 -1 3790
+S
+#3792
+The Dockyard~
+  You stand alone on this empty dock, staring out to sea as all the
+mighty ships pull into the harbor laden with thier wares.  Smells of
+rotting fish and smoke fill your nostrils.  You sit down, swinging your
+legs over the side of the pier to quietly observe the activity on some of
+the other loading docks, the hussle and bussle of laborers at work.  You
+think back on a time when you performed such tasks to afford your
+exsistence.
+~
+100 524288 1
+D0
+~
+~
+0 -1 3781
+D2
+~
+~
+0 0 31084
+D3
+~
+~
+0 0 6857
+S
+#3793
+The Dockyard~
+  A fishing trawler is docked here unloading it's day's catch into huge
+ice packed containers ready for market.  Gigantic lobsters claw one
+another, vying for best position in their water tank.  Half dead fish
+flounder desparately, as if in a vain hope of flopping back into the sea,
+as the gulls hover in the hopes of an easy meal.  The weathered looking
+fisherman look exhausted from thier day's catch.
+~
+100 524288 1
+D0
+~
+~
+0 -1 3783
+D2
+~
+~
+0 0 31084
+S
+#3794
+The Dockyard~
+  A magestic sea faring vessle rests here as it's bowels are emptied
+amidst a frenzy of shouting in an unfamiliar lanuguage.  Huge bolts of
+the finest silk from the orient are lowered carefully into giant crates
+along the dock.  Some will be transported to the Pangaean market while
+others will find their way to Midgarrd and New Thalos.  For the time
+being it will simply be stored at a local warehouse.
+~
+100 524288 1
+D0
+~
+~
+0 -1 3785
+D2
+~
+~
+0 0 31084
+D3
+~
+~
+0 -1 4778
+S
+#3795
+The Dockyard
+~
+  You watch in fascination as crate after crate of fine teas are unloaded
+onto the dock area.  Finest blends such as Jasmine and Selong are stamped
+across the enormous, wooden containers.  The dockworkers move in a slow,
+steady rythym, as they regale old stories of their younger days in the
+shipyards.  Soon it will be time for the next generation to move forward
+and carry on the family tradition.
+~
+100 524288 1
+D0
+~
+~
+0 -1 3787
+D2
+~
+~
+0 0 31084
+S
+#3796
+The Dockyard~
+  A rickety old ship is docked here and you notice the seedy crew aboard
+as they laugh and joke with one another.  Huge barrels of rum are rolled
+down the planks and onto the pier.  You wonder to yourself just how much
+of their own product the ship's crew has consumed on their journey. You
+giggle to yourself as as you watch a young fool lose his footing over the
+side of the ship and plunge heavily into the sea.
+~
+100 524288 1
+D0
+~
+~
+0 -1 3789
+D2
+~
+~
+0 0 31084
+S
+#3797
+Dock~
+This description is yet unfinished...
+~
+100 524288 1
+D0
+~
+~
+0 -1 3791
+D2
+~
+~
+0 0 31084
+S
+#3798
+Temple Basement~
+  The proverbial "donation" room where more worldy travellers have been
+known to leave items for those less fortunate than themselves.
+~
+0 788668 0
+D4
+~
+~
+0 0 3703
+P
+donation
+S
+#3799
+Altar Room~
+~
+0 265980 0
+D1
+~
+~
+0 0 3806
+D2
+~
+~
+0 0 3703
+D3
+~
+~
+0 0 3808
+S
+#3801
+Central Market Square~
+description
+~
+0 0 0
+D0
+~
+~
+0 0 3733
+D1
+~
+~
+0 0 3750
+D2
+~
+~
+0 0 3766
+D3
+~
+~
+0 0 3749
+S
+#3802
+Another Store...~
+description
+~
+0 156 0
+D0
+~
+~
+0 0 3766
+S
+#3803
+Warrior Training Ground~
+description
+~
+0 524296 0
+D0
+~
+~
+0 0 3743
+S
+#3804
+Psionist Library~
+description
+~
+0 524344 0
+D3
+~
+~
+0 0 3722
+S
+#3805
+Mage Library~
+description
+~
+0 524296 0
+D1
+~
+~
+0 0 3720
+S
+#3806
+Cleric Guildhall~
+description
+~
+0 786440 0
+D0
+~
+~
+0 0 3807
+D3
+~
+~
+0 0 3799
+S
+#3807
+Inner Sanctum~
+description
+~
+0 786440 0
+D2
+~
+~
+0 0 3806
+S
+#3808
+Paladin Guildhall~
+description
+~
+0 786440 0
+D0
+~
+~
+0 0 3809
+D1
+~
+~
+0 0 3799
+S
+#3809
+Paladin Training Grounds~
+description
+~
+0 786440 0
+D2
+~
+~
+0 0 3808
+S
+#3810
+Secret Back Room~
+description
+~
+0 524296 0
+D2
+~
+~
+0 0 3757
+S
+#3811
+Sheltered Cove~
+description
+~
+0 524288 0
+D3
+~
+~
+0 0 3742
+S
+#3812
+Hidden Cove~
+description
+~
+0 524288 3
+D2
+~
+~
+0 0 3738
+S
+#3813
+Common Room~
+~
+0 527548 0
+D2
+~
+~
+0 0 3748
+S
+#3814
+The Bar~
+description
+~
+0 524296 0
+D0
+~
+~
+0 0 3748
+S
+#3815
+Rooms~
+  Put receptionist here
+~
+0 805628 0
+D1
+~
+~
+0 0 3748
+S
+#MOBILES
+#3700
+mage guildmaster low~
+The Guildmaster~
+The mage guildmaster is here, studying his scrolls.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+-1 1000 0 1
+6 6 1
+P
+mage_guildmasters
+#3701
+cleric guildmaster low~
+The Guildmaster~
+The cleric guildmaster is here, saying his devotions.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+-1 0 0 1
+6 6 1
+P
+cleric_guildmasters
+#3702
+warrior guildmaster low~
+The Guildmaster~
+The warrior guildmaster is here, fencing with shadows.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+-1 0 0 1
+6 6 1
+P
+warrior_guildmasters
+#3703
+thief guildmaster low~
+The Guildmaster~
+The thief guildmaster is here, you think.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+-1 0 0 3
+6 6 1
+P
+thief_guildmasters
+#3704
+paladin guildmaster low~
+The Guildmaster~
+The paladin guildmaster is here, saying her prayers.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 2
+P
+paladin_guildmasters
+#3705
+druid guildmaster low~
+The Guildmaster~
+The druid guildmaster is here, kissing a frog.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+-1 0 0 6
+7 7 2
+P
+druid_guildmasters
+#3706
+psi guildmaster low~
+The Guildmaster~
+The psi guildmaster is here, staring into space.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+-1 0 0 4
+7 7 2
+P
+psi_guildmasters
+#3707
+ranger guildmaster low~
+The Guildmaster~
+The ranger guildmaster is here, munching on leaves and squirrels.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+-1 0 0 1
+6 6 1
+P
+ranger_guildmasters
+#3708
+shifter guildmaster low~
+The Guildmaster~
+The shifter guildmaster is here, braiding her legs.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+-1 0 0 5
+6 6 2
+P
+shifter_guildmasters
+#3710
+mage guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 2
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker
+P
+generic_mage
+#3711
+cleric guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 2
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker
+P
+generic_cleric
+#3712
+warrior guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 2
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker
+P
+generic_warrior
+#3713
+thief guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 2
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker
+P
+generic_thief
+#3714
+paladin guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 2
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker
+P
+generic_paladin
+#3715
+druid guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 2
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker
+P
+generic_druid
+#3716
+psi guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 2
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker
+P
+generic_psi
+#3717
+ranger guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 2
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker
+P
+generic_ranger
+#3718
+shifter guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 2
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker
+P
+generic_shifter
+#3719
+grocer~
+The grocer~
+The grocer is here, a fat jolly man.
+~
+~
+2 0 0 A 4
+50 20 85 150d16+200 5d9+25
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_warrior
+P
+pangaea_citizen
+#3720
+weaponsmith~
+The weaponsmith~
+The weapon smith stands here, working over his anvil and forge.~
+~
+2 0 0 A 4
+50 20 85 150d16+200 5d9+25
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_warrior
+P
+pangaea_citizen
+#3721
+armorer~
+The armorer~
+The armorer stands here pounding out some plate armour.~
+~
+2 0 0 A 4
+50 20 85 150d16+200 5d9+25
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_warrior
+P
+pangaea_citizen
+#3722
+alchemist~
+The alchemist~
+The alchemist mixes volatiles here.  You certainly hope he gets it right.~
+~
+2 0 0 A 4
+50 20 85 150d16+200 5d9+25
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_mage
+P
+pangaea_citizen
+#3723
+scribe~
+The scribe~
+The scribe is here, carefully copying scrolls.~
+~
+2 0 0 A 4
+50 20 85 150d16+200 5d9+25
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_mage
+P
+pangaea_citizen
+#3724
+leathersmith~
+The leathersmith~
+The leathersmith is here stirring a new vat.~
+~
+2 0 0 A 4
+50 20 85 150d16+200 5d9+25
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_warrior
+P
+pangaea_citizen
+#3725
+bartender~
+The bartender~
+The bartender is here pouring drinks for one and all.
+~
+~
+2 0 0 A 4
+30 10 63 90d16+120 3d9+15
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_warrior
+P
+pangaea_citizen
+#3726
+pangaea mayor~
+The Mayor~
+The Mayor is here, twirling a key on a chain.
+~
+~
+64 0 0 A 4
+30 10 63 90d16+120 3d9+15
+0 0
+7 7 2
+P
+pangaea_mayor
+P
+pangaea_citizen
+#3727
+ruth benson~
+Mrs. Benson~
+Mrs. Benson is here, stirring her soup.
+~
+~
+18 0 1000 A 1
+1 0 0 1d8+4 1d8
+5 0
+7 7 2
+P
+pangaea_citizen
+#3728
+charlie benson~
+Charlie Benson~
+Charlie Benson runs around the room yelling and screaming.
+~
+~
+6 0 750 A 1
+1 0 0 1d8+4 1d8
+3 0
+7 7 1
+P
+pangaea_citizen
+#3729
+libby benson~
+Libby Benson~
+Libby Benson sits and quiety sings to herself.
+~
+~
+2 0 1000 A 1
+1 0 0 1d8+4 1d8
+3 0
+6 6 2
+P
+pangaea_citizen
+#3730
+mary benson~
+Mary Benson~
+Mary Benson wanders the streets late at night.
+~
+~
+0 0 1000 A 1
+1 0 0 1d8+4 1d8
+3 0
+7 7 2
+P
+pangaea_citizen
+#3731
+buster benson~
+Buster Benson~
+Buster Benson runs around the room yelling and screaming.
+~
+~
+6 0 750 A 1
+1 0 0 1d8+4 1d8
+3 0
+7 7 1
+P
+pangaea_citizen
+#3732
+bartender~
+The bartender~
+A dirty bartender serves you a dirtier glass.
+~
+  A bartender so dirty and slimy it makes your skin crawl just to think
+about it is here pouring drinks to a crowd that's not much better.
+~
+2 0 0 A 4
+30 10 63 90d16+120 3d9+15
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_warrior
+P
+pangaea_citizen
+#3733
+receptionist pangaea~
+The receptionist~
+The receptionist is here, doing her nails.
+~
+~
+2 0 0 A 4
+50 20 20 1d8 1d8
+10000 0
+7 7 2
+P
+receptionist
+P
+pangaea_citizen
+#3734
+beggar~
+a beggar~
+A beggar is here, dining on garbage.
+~
+~
+130 0 0 A 1
+1 0 0 1d8+4 1d8
+0 0
+6 6 1
+#3735
+beggar~
+a beggar~
+A beggar is here holding out his bowl.
+~
+~
+132 0 0 A 1
+1 0 0 1d8+4 1d8
+0 0
+6 6 1
+#3736
+janitor~
+the janitor~
+The janitor quietly cleans up.
+~
+~
+196 0 0 A 1
+1 0 0 1d8+4 1d8
+0 0
+7 7 1
+P
+janitor
+#3737
+stray dog~
+a stray~
+A stray dog growls at you.
+~
+~
+736 0 0 A 1
+1 0 0 1d8+4 1d8
+-1 0 0 13
+7 7 1
+P
+fido
+#3738
+guard cityguard~
+a cityguard~
+A cityguard twirls his pike as he wanders down the street.
+~
+~
+64 0 0 A 2
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+cityguard
+P
+generic_warrior
+#3739
+guard cityguard~
+a cityguard~
+A cityguard stands here pike in hand.
+~
+~
+66 0 0 A 2
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+cityguard
+P
+generic_warrior
+#OBJECTS
+#3700
+potion invisibility~
+Potion of Invisibility~
+A clear potion lies here.
+~
+~
+10 0 16385 0
+12 29 0 0
+1 1000 0
+#3701
+potion detect invis~
+Potion of Detect Invisibility~
+A potion is here, looking like it used to be yellow.
+~
+~
+10 0 16385 0
+12 19 0 0
+1 1000 0
+#3702
+potion healing~
+Potion of Healing~
+A vial with an international white and red label is here.
+~
+~
+10 0 16385 0
+12 16 0 0
+1 1000 0
+#3703
+loaf bread~
+A small loaf of bread~
+A small loaf of bread looks delicious on the ground.
+~
+~
+19 0 1 0
+12 0 0 0
+1 10 0
+#3704
+apple~
+An apple~
+It's big, it's red, it's delicious and it's an apple.
+~
+~
+19 0 1 0
+6 0 0 0
+1 5 0
+#3705
+sword small~
+a small sword~
+A small sword is here on the ground.
+~
+~
+5 4 24577 99
+0 1 8 5
+10 500 0
+#3706
+dagger~
+a dagger~
+A dagger is here on the ground.
+~
+~
+5 4 24577 34
+0 1 4 11
+5 500 0
+#3707
+mace~
+a mace~
+A mace is here on the ground.
+~
+~
+5 4 24577 0
+0 1 6 4
+8 500 0
+#3708
+bronze leggings~
+bronze leggings~
+Bright shiny bronze leggings lie here.
+~
+~
+9 4 33 73
+5 5 0 0
+5 500 0
+#3709
+bronze arms~
+bronze arms~
+Bright shiny bronze arms lie here.
+~
+~
+9 4 257 73
+5 5 0 0
+5 500 0
+#3710
+bronze helm~
+a bronze helm~
+A bright shiny bronze helm lies here.
+~
+~
+9 4 17 73
+5 5 0 0
+5 500 0
+#3711
+bronze plate~
+bronze plate~
+Bright shiny bronze plate lies here.
+~
+~
+9 4 9 73
+10 10 0 0
+25 500 0
+#3712
+scroll recall~
+A scroll of recall~
+A scroll of recall is here on the ground.
+~
+~
+2 65616 1 0
+50 42 0 0
+1 100 0
+#3713
+scroll identify~
+A scroll of identify~
+A scroll of identify is here on the ground.
+~
+~
+2 65616 1 0
+50 53 0 0
+1 100 0
+#3714
+scroll blank~
+A scroll of identify~
+A scroll of identify is here on the ground.
+~
+~
+16 65552 1 0
+0 0 0 0
+1 100 0
+#3715
+pen~
+A pen~
+A pen is here.
+~
+~
+21 65552 1 0
+0 0 0 0
+1 100 0
+#3716
+leather leggings~
+bronze leggings~
+Bright shiny bronze leggings lie here.
+~
+~
+9 16 33 65
+3 3 0 0
+3 300 0
+#3717
+leather sleeves~
+leather sleeves~
+Soft, supple leather sleeves lie here.
+~
+~
+9 16 257 65
+3 3 0 0
+3 300 0
+#3718
+leather jerkin~
+leather jerkin~
+A soft, supple leather jerkin lies here.
+~
+~
+9 16 9 65
+5 5 0 0
+18 300 0
+#3719
+leather cap~
+a leather cap~
+A soft leather cap lies here.
+~
+~
+9 16 17 65
+3 3 0 0
+3 300 0
+#3720
+ale mug~
+A mug~
+A mug of ale sits all alone.
+~
+~
+17 0 1 0
+4 4 3 0
+1 5 0
+#3721
+beer mug~
+A mug~
+A mug of beer is here, looking for Spuds.
+~
+~
+17 0 1 0
+2 2 1 0
+1 2 0
+#3722
+firebreather mug~
+A mug~
+A mug of noxious boiling brew is here.
+~
+~
+17 0 1 0
+24 24 7 1
+1 10 0
+#3723
+wine barrel~
+A barrel~
+A large oaken barrel sits on the floor.
+~
+~
+17 0 1 0
+48 48 2 0
+10 300 0
+#3724
+fountain~
+The fountain~
+A beautiful fountain splashes away here.
+~
+~
+17 283 0 0
+24 24 0 2
+10000 0 0
+P
+Fountain
+#3725
+whiskey shot~
+A shot~
+A shot of whiskey.
+~
+~
+17 0 1 0
+4 4 5 0
+1 10 0
+#3726
+pike~
+a pike~
+An 18' pike is leaning against the wall.
+~
+use~
+5 536870916 8193 107
+0 3 8 11
+20 0 0
+#3727
+pangaea map~
+a map of Pangaea~
+A map of Pangaea is curled up here on the floor.
+~
+~
+16 0 0 0
+0 0 0 0
+0 0 0
+E
+map~
+                        The City of Pangaea
+
+	C       H       T       E       M   M   M
+        |       |       |       |       |   |   |
+    B---A-------R-------R-------R-------R---A---R--P----P--P--P
+                |       |       |       |       |  |    |     |
+        H   G1--A---G2  |   S1  |   S2  |   S3  |  |    |     |
+        |       |       |   |   |   |   |   |   |  |    |     |
+    H---R-------R---A---R---A---R---A---R---A---R  P-G3 P--P  P
+        |       |   |   |       |   |   |   |   |  |       |  |
+        |       |   |   |       |   |   |   |   |  |  G4   |  |
+        |       |   G5  |       |   |   |   S4  |  |  |    |  |
+    H---A---H   |       |   N---A---Q---A---S5  |  P--P-P  P  P
+        |       |   G6  |       |   |   |   S6  |  |    |  |  |
+        |       |   |   |       |   |   |   |   |  |    |  |  |
+    I---R---A---R---A---R---A---R---A---R---A---R--P----P--P--P
+        |       |       |       |   |   |                     |
+        |       |       |       |   S7  |                     |
+        |       |       |       |       |                     |
+    W   |   W   |   W   |   W   |   W   |   W                 Z
+    |   |   |   |   |   |   |   |   |   |   |
+ X--A---R---A---R---A---R---A---R---A---R---A
+    |       |       |       |       |       |
+    D       D       D       D       D       D
+
+
+Stores          Guilds
+S1--Potions     G1--Mage                        C Castle
+S2--Scrolls     G2--Psionist                    T Temple
+S3--Weapons     G3--Druid                       N Inn
+S4--Armor       G4--Ranger                      I Ivory Tower
+S5--Leather     G5--Warrior                     W Warehouse
+S6--Grocer      G6--Thief                       D Dock
+S7--Store       G7--Paladin (in temple)         P Park
+                G8--Cleric (in temple)          E Gate
+                G9--Shifter (in ivory tower)    Z Zoo
+                                                B City Hall
+                                                X Dump
+
+~
+#ZONE
+#370
+Pangaea~
+3849 20 2
+M 0 3700 1 3805		mage guildmaster
+M 0 3701 1 3807		cleric guildmaster
+M 0 3702 1 3803		warrior guildmaster
+M 0 3703 1 3810		thief guildmaster
+M 0 3704 1 3809		paladin guildmaster
+M 0 3705 1 3811		druid guildmaster
+M 0 3706 1 3804		psi guildmaster
+M 0 3707 1 3812		ranger guildmaster
+M 0 3710 1 3720		mage guildguard (w)
+M 0 3711 1 3806		cleric guildguard (n)
+M 0 3712 1 3743		warrior guildguard (s)
+M 0 3713 1 3757		thief guildguard (n)
+M 0 3714 1 3808		paladin guildguard (n)
+M 0 3715 1 3742		druid guildguard (e)
+M 0 3716 1 3722		psi guildguard (e)
+M 0 3717 1 3738		ranger guildguard (n)
+M 0 3719 1 3758		Grocer
+G 1 3703 9999 3719		Bread
+G 2 3704 9999 3719		Apple
+M 0 3720 1 3725		Weaponsmith
+G 1 3705 9999 3720		Sword
+G 2 3706 9999 3720		Dagger
+G 3 3707 9999 3720		Mace
+M 0 3721 1 3744		Armorer
+G 1 3708 9999 3721		Bronze Leggings 
+G 2 3709 9999 3721		Bronze Arms
+G 3 3710 9999 3721		Bronze Helm
+G 4 3711 9999 3721		Bronze Plate
+M 0 3722 1 3723		Alchemist
+G 1 3700 9999 3722		Potion of Invisibility
+G 2 3701 9999 3722		Potion of Detect Invis
+G 3 3702 9999 3722		Potion of Healing
+M 0 3723 1 3724		Scribe
+G 1 3712 9999 3723		Scroll of Recall
+G 2 3713 9999 3723		Scroll of Iddentify
+G 3 3714 9999 3723		Blank Scroll
+G 4 3715 9999 3723		Pen
+M 0 3724 1 3751		Leathersmith
+G 1 3716 9999 3724		Leather Leggings 
+G 2 3717 9999 3724		Leather Arms
+G 3 3718 9999 3724		Leather Helm
+G 4 3719 9999 3724		Leather Plate
+M 0 3725 1 3814		Bartender at Inn
+G 1 3720 9999 3725
+G 2 3721 9999 3725
+G 3 3722 9999 3725
+G 4 3723 9999 3725
+O 0 3724 1 3801		Fountain
+M 0 3726 1 3707		Mayor
+M 0 3727 1 3702		Ruth Benson
+M 0 3728 1 3702			and her little rugrats
+M 0 3729 1 3702		
+M 0 3730 1 3702		
+M 0 3731 1 3702		
+M 0 3732 1 3757		Bartender at Thieves guild
+G 1 3725 9999 3732
+M 0 3733 1 3815		Receptionist
+O 0 404  3 3799		Mortal Board
+O 0 401  2 3813		PC Board
+M 0 3734 1 3780		Beggar at dump
+M 0 3735 2 3783		Beggar near docks
+M 0 3735 2 3767		Beggar in market sq
+M 0 3736 3 3780		Janitor at dump
+M 0 3736 3 3708		Janitor at city hall
+M 0 3736 3 3713		Janitor ritzy
+M 0 3737 3 3770		Dog in park
+M 0 3737 3 3795		Dog near docks
+M 0 3737 3 3776		Dog in warehouse
+M 0 3738 6 3781		Guard wandering
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
+E 3 3711 9999 5			Equip bronze plate
+M 0 3738 6 3783		Guard wandering
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
+E 3 3711 9999 5			Equip bronze plate
+M 0 3738 6 3785		Guard wandering
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
+E 3 3711 9999 5			Equip bronze plate
+M 0 3738 6 3787		Guard wandering
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
+E 3 3711 9999 5			Equip bronze plate
+M 0 3738 6 3789		Guard wandering
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
+E 3 3711 9999 5			Equip bronze plate
+M 0 3738 6 3791		Guard wandering
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
+E 3 3711 9999 5			Equip bronze plate
+M 0 3739 6 3700		Guard at gate
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
+E 3 3711 9999 5			Equip bronze plate
+M 0 3739 6 3700		Guard at gate
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
+E 3 3711 9999 5			Equip bronze plate
+M 0 3739 6 3700		Guard at gate
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
+E 3 3711 9999 5			Equip bronze plate
+M 0 3739 6 3700		Guard at gate
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
+E 3 3711 9999 5			Equip bronze plate
+M 0 3739 6 3708		Guard at gate
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
+E 3 3711 9999 5			Equip bronze plate
+M 0 3739 6 3708		Guard at gate
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
+E 3 3711 9999 5			Equip bronze plate
+S
+#SHOPS
+#3719
+3703
+3704
+0
+0
+0
+0.85
+1.15
+19
+0
+0
+0
+0
+%s Check the price list bud.~
+%s Hmm... I'm thinking, but it's not in stock.~
+%s I'm afraid I don't deal in that.~
+%s What do you think I am?  Rich?~
+%s This is a business, you pay me, I sell to you.~
+%s It's been a pleasure dealing with you.~
+%s Always a pleasure doing you.~
+0
+0
+3719
+0
+3758
+0
+24
+0
+0
+#3720
+3705
+3706
+3707
+0
+0
+0.85
+1.15
+5
+7
+6
+0
+0
+%s Check the price list bud.~
+%s Hmm... I'm thinking, but it's not in stock.~
+%s I'm afraid I don't deal in that.~
+%s What do you think I am?  Rich?~
+%s This is a business, you pay me, I sell to you.~
+%s It's been a pleasure dealing with you.~
+%s Always a pleasure doing you.~
+0
+0
+3720
+0
+3725
+0
+24
+0
+0
+#3721
+3708
+3709
+3710
+3711
+0
+0.85
+1.15
+9
+0
+0
+0
+0
+%s Check the price list bud.~
+%s Hmm... I'm thinking, but it's not in stock.~
+%s I'm afraid I don't deal in that.~
+%s What do you think I am?  Rich?~
+%s This is a business, you pay me, I sell to you.~
+%s It's been a pleasure dealing with you.~
+%s Always a pleasure doing you.~
+0
+0
+3721
+0
+3744
+0
+24
+0
+0
+#3722
+3700
+3701
+3702
+0
+0
+0.85
+1.15
+10
+0
+0
+0
+0
+%s Check the price list bud.~
+%s Hmm... I'm thinking, but it's not in stock.~
+%s I'm afraid I don't deal in that.~
+%s What do you think I am?  Rich?~
+%s This is a business, you pay me, I sell to you.~
+%s It's been a pleasure dealing with you.~
+%s Always a pleasure doing you.~
+0
+0
+3722
+0
+3723
+0
+24
+0
+0
+#3723
+3712
+3713
+3714
+3715
+0
+0.85
+1.15
+2
+16
+21
+0
+0
+%s Check the price list bud.~
+%s Hmm... I'm thinking, but it's not in stock.~
+%s I'm afraid I don't deal in that.~
+%s What do you think I am?  Rich?~
+%s This is a business, you pay me, I sell to you.~
+%s It's been a pleasure dealing with you.~
+%s Always a pleasure doing you.~
+0
+0
+3723
+0
+3724
+0
+24
+0
+0
+#3724
+3716
+3717
+3718
+3719
+0
+0.85
+1.15
+9
+11
+0
+0
+0
+%s Check the price list bud.~
+%s Hmm... I'm thinking, but it's not in stock.~
+%s I'm afraid I don't deal in that.~
+%s What do you think I am?  Rich?~
+%s This is a business, you pay me, I sell to you.~
+%s It's been a pleasure dealing with you.~
+%s Always a pleasure doing you.~
+0
+0
+3724
+0
+3751
+0
+24
+0
+0
+#3725
+3720
+3721
+3722
+3723
+0
+0.85
+1.15
+17
+0
+0
+0
+0
+%s Check the price list bud.~
+%s Hmm... I'm thinking, but it's not in stock.~
+%s I'm afraid I don't deal in that.~
+%s What do you think I am?  Rich?~
+%s This is a business, you pay me, I sell to you.~
+%s It's been a pleasure dealing with you.~
+%s Always a pleasure doing you.~
+0
+0
+3725
+0
+3814
+0
+24
+0
+0
+#3732
+3725
+0
+0
+0
+0
+0.85
+1.35
+17
+0
+0
+0
+0
+%s Check the price list bud.~
+%s Hmm... I'm thinking, but it's not in stock.~
+%s I'm afraid I don't deal in that.~
+%s What do you think I am?  Rich?~
+%s This is a business, you pay me, I sell to you.~
+%s It's been a pleasure dealing with you.~
+%s Always a pleasure doing you.~
+0
+0
+3732
+0
+3757
+0
+24
+0
+0
