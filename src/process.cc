@@ -3,9 +3,9 @@
 *
 *  Usage: Contains routines to handle separate processes
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:35 $
-*  $Revision: 1.6 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:15 $
+*  $Revision: 1.7 $
 ************************************************************************ */
 
 #include "config.h"
@@ -150,10 +150,6 @@ process_t*	process_create(void* refcon,
     proc->next = process_list;
     process_list = proc;
     
-    va_start(args, path);
-    argv = build_argv((char**) args);
-    va_end(args);
-    
     if((proc->pid = fork()) < 0)
     {
 	perror("process_create:fork");
@@ -171,6 +167,10 @@ process_t*	process_create(void* refcon,
     {				/* child process */
 	int		i;
 	
+	va_start(args, path);
+	argv = build_argv((char**) args);
+	va_end(args);
+    
 	/* close stdio */
 	close(0);
 	close(1);
@@ -206,8 +206,6 @@ process_t*	process_create(void* refcon,
 
 	fcntl(proc->fds[0], F_SETFL, FNDELAY);
 	fcntl(proc->fds[2], F_SETFL, FNDELAY);
-
-//	destroy_argv(argv);
     }
 
     return proc;

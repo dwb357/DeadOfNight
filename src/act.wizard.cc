@@ -3,9 +3,9 @@
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/12/13 05:45:21 $
-*  $Revision: 1.86 $
+*  $Author: dwb $
+*  $Date: 1996/12/15 08:00:26 $
+*  $Revision: 1.87 $
 ************************************************************************* */
 
 #include "config.h"
@@ -295,7 +295,7 @@ void do_auth(struct char_data *ch, char *argument, int cmd)
 		{
 		    print_ch(ch, "%-20s: %s\n",
 			     GET_REAL_NAME(d->character),
-			     d->hostname);
+			     ss_data(d->hostname));
 		}
 		else if(flag == -1)
 		{

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 21:32:28 $
-*  $Revision: 1.49 $
+*  $Date: 1996/12/15 08:00:28 $
+*  $Revision: 1.50 $
 */
 
 #include "config.h"
@@ -454,7 +454,6 @@ void nanny_name(struct descriptor_data* d, const char* arg)
 	if(!d->character)
 	{
 	    d->character = new char_data;
-	    clear_aliases(d->character);
 	    set_descriptor(d->character, d);
 	}
 	    
@@ -479,7 +478,6 @@ void nanny_password(struct descriptor_data* d, const char* arg)
 {
     if (!*arg)
 	close_socket(d);
-    
     else if(!d->character->password)
     {				// new character
 	if(AUTH_PLAYER == -1 || WizLock)
@@ -493,7 +491,7 @@ void nanny_password(struct descriptor_data* d, const char* arg)
 
 	d->character->password = ss_make(arg);
 	SEND_TO_Q(echo_off, d);
-	SEND_TO_Q("Again: ", d);
+	SEND_TO_Q("New Character, Verify Password: ", d);
 	STATE(d) = CON_CONFIRM;
     }
     else if(strcmp(ss_data(d->character->password),
@@ -512,20 +510,8 @@ void nanny_password(struct descriptor_data* d, const char* arg)
     }
     else
     {
-	if(!ss_match(d->character->hostname, d->hostname, false))
-	{
-	    print_ch(d->character, "\n\rLast connected from: %s\n\r", 
-		     ss_data(d->character->hostname));
-	    update_hostname(d);
-	}
-	
-	if(!check_reconnect(d))
-	{				// enter game
-	    if(show_motd(d, false))
-		STATE(d) = CON_MOTD;
-	    else
-		enter_game(d, d->character->hometown);
-	}
+	if(!check_reconnect(d) && !show_motd(d, false))
+	    enter_game(d, d->character->hometown);
     }
 }
 
@@ -622,7 +608,6 @@ void reconnect(struct descriptor_data* d, struct char_data* ch)
 	close_socket(ch->desc);
 				
 	overtake = true;
-	
     }
     
     delete d->character;
@@ -635,6 +620,7 @@ void reconnect(struct descriptor_data* d, struct char_data* ch)
 	ch->invis_level = 0;
     
     SEND_TO_Q("Reconnecting.\n\r", d);
+    check_hostname(d);
     
     if(ch->was_in_room != NOWHERE)
     {
@@ -687,6 +673,7 @@ bool show_motd(struct descriptor_data* d, bool imm)
     {
 	d->character->motd = motd_time;
 	SEND_TO_Q(motd, d);
+	STATE(d) = CON_MOTD;
 	return true;
     }
     
@@ -706,6 +693,8 @@ void enter_game(struct descriptor_data* d, int to_room)
     connected++;
     
     ch->desc = d;
+    
+    check_hostname(d);
     
     if(ChargeRent(ch))
 	/* if they run out of rent, just load the aliases */

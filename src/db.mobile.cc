@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/12/09 19:12:47 $
-*  $Revision: 1.39 $
+*  $Date: 1996/12/15 08:00:27 $
+*  $Revision: 1.40 $
  */
 
 #include "config.h"
@@ -771,8 +771,6 @@ void char_data::clear(void)
     
     myIdent = 0;
     
-    password = NULL;
-    
     in_room = NOWHERE;
     board = NULL;
     
@@ -801,6 +799,9 @@ void char_data::clear(void)
     title = NULL;
     sounds = NULL;
     distant_snds = NULL;
+    password = NULL;
+    hostname = NULL;
+    
     for(i = 0; i < MAX_CLASS; i++)
 	level[i] = 0;
     for(i = 0; i < MAX_CLASS; i++)
@@ -986,15 +987,14 @@ void char_data::CopyFields(char_data* ch)
     name = ss_share(ch->name);
     short_descr = ss_share(ch->short_descr);
     long_descr = ss_share(ch->long_descr);
-    if(ch->description)
-	description = ss_share(ch->description);
-    if(ch->title)
-	title = ss_share(ch->title);
-    if(ch->sounds)
-	sounds = ss_share(ch->sounds);
-    if(ch->distant_snds)
-	distant_snds = ss_share(ch->distant_snds);
+    description = ss_share(ch->description);
+    title = ss_share(ch->title);
+    sounds = ss_share(ch->sounds);
+    distant_snds = ss_share(ch->distant_snds);
 
+    hostname = ss_share(ch->hostname);
+    password = ss_share(ch->password);
+    
     for(i = 0; i < MAX_CLASS; i++)
 	level[i] = ch->level[i];
     for(i = 0; i < MAX_CLASS; i++)
@@ -1139,11 +1139,10 @@ char_data::~char_data(void)
     if(skills)
 	FREE(skills);
 
-    if(hostname)
-	FREE(hostname);
-
+    ss_free(hostname);
     ss_free(password);
-
+    ss_free(prompt);
+    
     while((obj = carrying) != 0)
 	extract_obj(obj);
 

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/11/30 06:02:27 $						  *
-*  $Revision: 1.68 $							  *
+*  $Date: 1996/12/15 08:00:30 $						  *
+*  $Revision: 1.69 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2353,3 +2353,15 @@ void update_hostname(struct descriptor_data* desc)
     ss_free(ch->hostname);
     ch->hostname = ss_share(desc->hostname);
 }
+
+void check_hostname(struct descriptor_data* d)
+{
+    if(!ss_match(d->character->hostname, d->hostname, false))
+    {
+	if(d->character->hostname)
+	    print_ch(d->character, "\n\rLast connected from: %s\n\r", 
+		     ss_data(d->character->hostname));
+
+	update_hostname(d);
+    }
+}	

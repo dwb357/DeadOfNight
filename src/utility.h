@@ -3,8 +3,8 @@
 
 /*
 *  $Author: egreen $
-*  $Date: 1996/05/17 20:34:41 $
-*  $Revision: 1.13 $
+*  $Date: 1996/06/08 22:42:03 $
+*  $Revision: 1.14 $
 */
 
 void slog(const char* str);
@@ -126,5 +126,6 @@ int LegitImp( struct char_data *ch);
 	(IS_SET(vict->flags, PLR_COLOR) ? color : "")
 
 void update_hostname(struct descriptor_data* desc);
+void check_hostname(struct descriptor_data* desc);
 
 #endif

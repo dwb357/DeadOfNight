@@ -4,8 +4,8 @@
 *  Usage: contains functions ns lookup and ident
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:13 $
-*  $Revision: 1.10 $
+*  $Date: 1996/12/15 08:00:29 $
+*  $Revision: 1.11 $
 **************************************************************************/
 
 #include "config.h"
@@ -74,7 +74,7 @@ bool start_name_server(struct descriptor_data* desc, struct sockaddr_in* peer)
     sprintf(hisPort, "%d", ntohs(peer->sin_port));
     
     desc->hostname = ss_make(inet_ntoa(peer->sin_addr));
-
+    
     if(BanCheck(desc))
 	return true;
     
