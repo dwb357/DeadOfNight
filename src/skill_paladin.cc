@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/10/17 21:12:20 $
-*  $Revision: 1.16 $
+*  $Author: smith $
+*  $Date: 2001/04/22 04:25:50 $
+*  $Revision: 1.17 $
 */
 #include "config.h"
 
@@ -108,7 +108,7 @@ void do_blessing(COMMAND_ARGS)
     if (!(dude=set_target(ch, argument, SKILL_BLESSING)))
       return;
 
-    mana = GET_MAX_LEVEL(ch);
+    mana = min(50, GET_MAX_LEVEL(ch));
 
     if (ch->alignment<350) {
         send_to_char ("You are despised by your deity.\n\r",ch);
