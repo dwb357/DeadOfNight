@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/09 07:21:33 $
-*  $Revision: 1.20 $
+*  $Date: 1996/12/09 07:22:48 $
+*  $Revision: 1.21 $
 */
 
 #include "config.h"
@@ -259,7 +259,7 @@ void add_obj_cost(struct char_data *ch, struct char_data *re,
 	    else
 		temp = temp * rent_reg / 100;
 	    cost->total_cost += temp;
-	    if (re)
+	    if (re && temp > 0)
 	    {
 		print_ch(ch, "%30s : %d coins/day%s\n\r",
 			 OBJ_SHORT(obj), temp,
