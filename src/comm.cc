@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:10 $
+*  $Revision: 1.80 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1231,14 +1231,14 @@ void check_idling(void)
 	++ch->timer;
 
 	if(GET_TRUST(ch) >= TRUST_DEMIGOD)
-	    return;
+	    continue;
 
 	if(ch->timer > 27)
 	{
 	    obj_cost cost;
 
 	    if(ch->in_room == ROOM_STORAGE)
-		return;
+		continue;
 
 	    OfferChar(ch, AUTO_RENT, NULL, &cost);
 	    if(SaveChar(ch, AUTO_RENT, true))
