@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/27 05:47:59 $
-*  $Revision: 1.71 $
+*  $Date: 2002/10/27 13:39:57 $
+*  $Revision: 1.72 $
  */
 
 #include "system.h"
@@ -46,7 +46,6 @@ long room_count=0;
 
 int setup_dir(FILE *fl, room_data* rp, int dir);
 int is_empty(int zone_nr);
-void SetObjectLevel(obj_data* obj, int level);
 
 /* for setting zone flags */
 class zone_flag : public RoomIterator 
@@ -657,7 +656,7 @@ void reset_zone(int zone, int init) {
                     obj_to_char(obj, mob);
                     (*cmd).succ = 1;
 
-                    SetObjectLevel(obj, GET_MAX_LEVEL(mob));
+                    SetObjectLevel(obj, GET_MAX_LEVEL(mob) - OBJ_LEVEL_SLOP);
                 }
             }
             break;
@@ -701,7 +700,7 @@ void reset_zone(int zone, int init) {
                     equip_char(mob, obj, (*cmd).arg3);
                     (*cmd).succ = 1;
 
-                    SetObjectLevel(obj, GET_MAX_LEVEL(mob));
+                    SetObjectLevel(obj, GET_MAX_LEVEL(mob) - OBJ_LEVEL_SLOP);
                 }
             }
             break;

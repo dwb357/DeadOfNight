@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/27 05:47:58 $
-*  $Revision: 1.73 $
+*  $Date: 2002/10/27 13:39:54 $
+*  $Revision: 1.74 $
 */
 
 #include "system.h"
@@ -819,8 +819,6 @@ void SetObjectLevel(obj_data* obj, int level)
 {
     obj_data*	proto = GetPrototypeObject(obj);
 
-    level -= OBJ_LEVEL_SLOP;
-
     if(IS_SET(obj->rest_flags, REST_GREATER50))
 	level = max(level, 50);
     else if(IS_SET(obj->rest_flags, REST_GREATER40))
@@ -838,6 +836,7 @@ void SetObjectLevel(obj_data* obj, int level)
     if(IS_SET(obj->extra_flags, ITEM_PLAYER_MADE))
     {
 	obj->level = level;
+	obj->auto_level = false;
 	return;
     }
 

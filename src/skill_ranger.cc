@@ -793,7 +793,7 @@ public:
                             GET_MAX_LEVEL(ch) * GET_SKILL(ch, SKILL_FLETCHERY) / 1000;
             obj->value[2] = obj->value[1];
             obj->value[3] = 1;
-	    SetObjectLevel(obj, GET_MAX_LEVEL(ch) - 10);
+	    SetObjectLevel(obj, GET_MAX_LEVEL(ch) - OBJ_LEVEL_SLOP);
             obj_to_char(obj, ch);
         } else {
             LearnFromMistake(ch, SKILL_FLETCHERY, false);

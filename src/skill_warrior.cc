@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:00:19 $
-*  $Revision: 1.63 $
+*  $Date: 2002/10/27 13:40:08 $
+*  $Revision: 1.64 $
 */
 #include "system.h"
 
@@ -748,7 +748,7 @@ public:
                 return;
             }
 
-	    SetObjectLevel(obj, GET_LEVEL(ch, WARRIOR_LEVEL_IND));
+	    SetObjectLevel(obj, GET_LEVEL(ch, WARRIOR_LEVEL_IND) - OBJ_LEVEL_SLOP);
 
             obj->cost_per_day = (GetObjectLevel(obj) - 25) * 1000;
             obj->cost = GetObjectLevel(obj) * 1000;

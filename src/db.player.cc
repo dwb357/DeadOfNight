@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 23:43:52 $
-*  $Revision: 1.147 $
+*  $Date: 2002/10/27 13:39:55 $
+*  $Revision: 1.148 $
  */
 
 
@@ -46,7 +46,7 @@
 #include "comm.h"
 #include "CGuild.h"
 
-const int PLAYER_VERSION	= 22;
+const int PLAYER_VERSION	= 23;
 
 #define TANNED_GEAR_WEAPON      6648
 
@@ -679,6 +679,12 @@ int getobject(obj_data** objP, obj_data* cont,
 
             tmpl.ex_descriptions.push_back(tmp);
         }
+    }
+
+    if(file_version <= 22)
+    {
+	if(IS_SET(tmpl.extra_flags, ITEM_PLAYER_MADE))
+	    tmpl.level -= OBJ_LEVEL_SLOP;
     }
 
     if(tmpl.name.length() == 0)

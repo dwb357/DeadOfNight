@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/24 12:35:30 $
-*  $Revision: 1.27 $
+*  $Date: 2002/10/27 13:40:05 $
+*  $Revision: 1.28 $
 */
 #include "system.h"
 
@@ -233,7 +233,7 @@ void do_tan(COMMAND_ARGS) {
         obj->description = buffer2;
 
 	SET_BIT(obj->extra_flags, ITEM_PLAYER_MADE);
-	SetObjectLevel(obj, GET_MAX_LEVEL(ch));
+	SetObjectLevel(obj, GET_LEVEL(ch, DRUID_LEVEL_IND) - OBJ_LEVEL_SLOP);
 
         obj_to_char(obj,ch);
         act("$n carefully crafts $p out of flesh.", TRUE, ch, obj, 0, TO_ROOM);
