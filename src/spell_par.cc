@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/10 23:23:54 $
-*  $Revision: 1.15 $
+*  $Date: 1996/04/18 23:18:46 $
+*  $Revision: 1.16 $
  ************************************************************************* */
 
 #include "config.h"
@@ -610,7 +610,8 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
 	return;
     }
 
-    if (!IsHumanoid(ch) && !IS_IMMORTAL(ch))
+    if (!IsHumanoid(ch) && !IS_IMMORTAL(ch) &&
+	!(GET_RACE(ch) == RACE_TREANT && IS_SET(ch->mob_act, ACT_POLYSELF)))
     {
 	send_to_char("Sorry, you don't have the right form for that.\n\r",ch);
 	return;

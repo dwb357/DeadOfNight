@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/19 03:40:21 $
-*  $Revision: 1.37 $
+*  $Date: 1996/04/19 04:03:26 $
+*  $Revision: 1.38 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1467,8 +1467,24 @@ void spell_poly_self(byte level, struct char_data *ch, int type,
   GET_POS(mob)=POSITION_STANDING;
 
   if (poly_type==SPELL_TREE)
-    mob->mult_att = MAX(2, (GET_MAX_LEVEL(ch)/10)+1);
+  {
+      int i, hits;
 
+      mob->mult_att = MIN(5, MAX(1, (GET_MAX_LEVEL(ch)/12)+1));
+      mob->hitroll = MIN(50, GET_MAX_LEVEL(ch)) + number(0, 4);
+      mob->damroll = MIN(50, GET_MAX_LEVEL(ch)) + number(0, 4);
+      mob->damnodice = MIN(5, (GET_MAX_LEVEL(ch) / 10) + 1);
+      mob->damsizedice = MIN(6, (GET_MAX_LEVEL(ch) / 10) + 2);
+      mob->armor = MAX(-200, 200 - (GET_MAX_LEVEL(ch) * 6));
+      
+      for (i = 0, hits = 0; i < 26 && i < GET_MAX_LEVEL(ch); i++)
+	  hits += number(1, 8) + 4;
+      if (GET_MAX_LEVEL(ch) > 25)
+	  hits += 4 * (GET_MAX_LEVEL(ch) - 25);
+      
+      mob->max_hit = hits;
+  }
+  
   use_mana(mob, 30);
 
   WAIT_STATE(mob, PULSE_VIOLENCE*2);
