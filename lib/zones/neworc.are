@@ -1,0 +1,1182 @@
+#MOBILES
+#9850
+priest orc~
+an orc priest~
+An orc priest stands here gesticulating wildly.
+~
+This huge priest really does seem to want to help.  Maybe he can but
+maybe not.
+~
+2 100663440 0 A 4
+30 -20 -20 50d8+1721 5d8+28
+-1 0 0 22
+7 7 1
+P
+caster_for_hire
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#9851
+orc actor~
+an orc actor~
+An orc actor stands here acting, sort of.
+~
+This orc is dressed in fine clothing and looks like he has bathed
+recently.
+~
+2 0 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 0 22
+7 7 1
+P
+temple_labrynth_liar
+S
+
+~
+F
+
+~
+#9852
+orc actress~
+an orc actress~
+An orc actress stands here acting, sort of.
+~
+This orc is dressed in fine clothing and looks like she has bathed
+recently.
+~
+2 0 0 A 0
+10 20 20 1d4 1d3
+-1 0 0 22
+7 7 2
+P
+temple_labrynth_liar
+S
+
+~
+F
+
+~
+#9853
+shop keeper~
+an orc shop keeper~
+A shop keeper tries to convince you to buy his stuff.
+~
+He is a typical orc male except for the really nifty glasses he is
+wearing.
+~
+2 0 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 22
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#9854
+orc citizen~
+an orc citizen~
+An orc citizen wanders around here.
+~
+A typical orc (except for the fact that she's not attacking you) wanders
+around here.
+~
+64 0 0 A 0
+5 16 16 1d4 1d8+1
+-1 0 0 22
+7 7 2
+P
+fido
+P
+janitor
+S
+
+~
+F
+
+~
+#9855
+bartender orc~
+an orc bartender~
+An orc bartender stares blankly ahead waiting for somebody to order.
+~
+He's a typical orc, aside from the fact that he hasn't attacked you yet.
+~
+2 0 0 A 0
+5 16 16 1d4 1d8+1
+-1 0 0 22
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#9856
+orc citizen~
+an orc citizen~
+An orc citizen wanders around here.
+~
+A typical orc (except for the fact that he's not attacking you) wanders
+around here.
+~
+64 0 0 A 0
+5 16 16 1d4 1d8+1
+-1 0 0 22
+7 7 1
+P
+fido
+P
+janitor
+S
+
+~
+F
+
+~
+#9857
+orc worker~
+an orc worker~
+A large male orc walks back and forth while holding a sign.
+~
+He is big, bloody, and angry looking.  His fists are clenched tightly
+around the handle of his sign.
+~
+2 0 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 0 22
+7 7 1
+S
+
+~
+F
+
+~
+#9858
+orc worker~
+an orc worker~
+A large female orc walks back and forth while holding a sign.
+~
+She is big, bloody, and angry looking.  Her fists are clenched tightly
+around the handle of her sign.
+~
+2 0 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 0 22
+7 7 2
+S
+
+~
+F
+
+~
+#9859
+vicious beast sheep~
+the angry sheep~
+A vicious beast tears and bites at everything around it.
+~
+He is undoubtedly the most bloodthirsty thing you have ever seen - which
+is very strange considering he's a sheep.  He must be rabid.
+~
+32802 0 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 14
+7 7 4 0 262144 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#9850
+orc glasses~
+some nifty glasses~
+Some nifty glasses lie here when they should be on the orc shopkeeper.
+~
+use~
+11 33620039 524289 0
+0 0 0 0
+2 1 1000000
+A
+29 142
+E
+glasses~
+  A genuine one of a kind item.  It would kinda be a shame to lose them,
+wouldn't it?
+~
+#9851
+liver tea~
+some liver tea~
+A crusty glass has been left here.
+~
+use~
+17 0 16385 0
+2 2 9 1
+3 10 0
+E
+tea liver~
+  Yuck.  So that's what liver tea is - the juices squeezed out of a fresh
+liver.
+~
+#9852
+blud glass blood~
+a glass of blood~
+A bloody glass lies here.
+~
+use~
+17 0 16385 0
+2 2 13 0
+3 1000 0
+E
+blud glass~
+  A nice refreshing drink for a vampire.  Any non vampire who would drink
+this is just plain sick.
+~
+#9853
+beer~
+a mug of beer~
+A large drinking mug lies here.
+~
+use~
+17 0 16385 0
+10 10 1 0
+11 100 0
+#9854
+other beer~
+the other beer~
+A large drinking mug lies here.
+~
+use~
+17 0 16385 0
+10 5 8 0
+6 10 0
+#9855
+strong beer~
+some strong beer~
+A large drinking mug lies here.
+~
+use~
+17 0 16385 0
+10 5 7 0
+6 10 0
+#9856
+rock~
+a pointy rock~
+A rock lies here, one edge chipped to a sharp point.
+~
+use~
+5 8 32769 0
+0 4 4 4
+10 10 0
+#9858
+magic putty~
+some magic putty~
+A blob of putty hovers here.
+~
+use~
+11 33619992 1048577 0
+0 0 0 0
+0 50000 100000
+A
+45 11075589
+L
+30
+#9859
+pile straw~
+a pile of straw~
+A sort of comfy looking pile of straw lies here.
+~
+use~
+12 16 17 0
+0 0 0 0
+1 10 10
+E
+pile straw~
+  It is nice and yellow and fresh and fragrant.
+~
+#ROOMS
+#9850
+Trail through the Brush~
+  This trail works its way through the brush.  The bushes appear to be
+freshly trimmed back and the dirt has even been swept free of debris. 
+Apparently whoever made this is neat and tidy.
+~
+0 256 3 4
+D0
+~
+~
+0 0 9851
+D2
+
+~
+~
+0 0 31174
+S
+#9851
+Outside the Gate~
+  A huge gate towers here.  That is kind of unusual considering that
+there are no walls attached to the gate but at least it looks impressive. 
+There is a sign next to the gate.
+~
+0 524288 1
+D2
+~
+~
+0 0 9850
+D0
+~
+~
+65 0 9852
+E
+sign~
+  Wellcome is New Orc city.  We am being peesfull now and make sivilize
+for to be friend.  Coming in.
+~
+S
+#9852
+Inside the Gate~
+  A huge gate towers here supported by two huge posts driven into the
+ground.  There is a sign next to the gate. There is probably no real need
+to attach a wall to the gate, the forest here looks impenetrable.
+~
+0 524288 1
+D2
+~
+~
+65 0 9851
+D0
+~
+~
+0 0 9853
+E
+sign~
+  If you is leaving city hope you had good funs.
+~
+E
+post posts~
+  It looks as though these posts were crafted from huge trees driven half
+their length into the ground.  It's not likely that this gate is going to
+fall down soon.
+~
+S
+#9853
+Mane Street~
+  You are on a busy thoroughfare...  well, a busy dirt road at any rate. 
+Directly south of here is the city gate and directly north of here is a
+small area of grass with a bush in the middle of it.  There is a sign
+here that identifies this as being Mane Street.
+~
+0 524288 1
+D2
+~
+~
+0 0 9852
+D0
+~
+~
+0 0 9854
+D3
+~
+~
+0 0 9859
+D1
+~
+~
+0 0 9862
+E
+sign~
+  Mane Street
+~
+S
+#9854
+Sentral Park~
+  There is a sign here that identifies this scrubby patch of grass and
+half-wilted bush as being Sentral Park.  Well, it's the only green stuff
+in the city so far as you can see.  I guess that qualifies it as a park.
+~
+0 524308 3
+D2
+~
+~
+0 0 9853
+D0
+~
+~
+0 0 9855
+E
+sign~
+  This are Sentral Park.  It is being here for Druid peoples to resting
+and stuff.
+~
+E
+grass~
+  Despite being scrubby and beaten down the grass actually appears to be
+healthy.  Somebody must take care of it.
+~
+E
+bush~
+  Guess it isn't half wilted after all.  It's one of those weeping bush
+sorta things.
+~
+S
+#9855
+Uther Street~
+  There is a sign here that indicates this is Uther Street.  To the south
+is an area of scrubby grass and one small bush.  To the north is a
+towering building of some sort.  The street continues to the east and
+west.
+~
+0 524288 1
+D2
+~
+~
+0 0 9854
+D0
+~
+~
+1 0 9856
+D1
+~
+~
+0 0 9879
+D3
+~
+~
+0 0 9880
+E
+building~
+  Towering in this case refers to the fact that the hut like structure is
+probably three stories tall.  Hopefully it can withstand a good wind,
+though it sure doesn't look like it.
+~
+S
+#9856
+Lobby~
+  You are in the lobby, of sorts, of this hut.  There is a sign here and
+a ladder leading upwards to the second story.  It smells like something
+died in here fairly recently.  The smell appears to be wafting down from
+above. 
+~
+0 524312 0
+D2
+~
+~
+1 0 9855
+D4
+~
+~
+0 0 9857
+E
+sign~
+  Welcum to Vampire Estate Building.  This is being place for dead
+peepull to rest and they don't burn up when sun shine. 
+
+  There also appears to be something scribbled beneath this announcement.
+~
+E
+something scribble scribbled~
+  Stuped elf was making me write Vampir S-tate that way.  Is not blame me
+if you not figgur it out.
+~
+S
+#9857
+Second Story~
+  You are on the second floor of the hut.  There is a sign here and the
+floor is soaked with blood.  There also appears to be a bar, well sort
+of, set up along one wall.
+~
+0 524329 0
+D4
+~
+~
+0 0 9858
+D5
+~
+~
+0 0 9856
+E
+sign~
+  Welcum to bar.  Get drink here and is ok to kiling animal for food.
+~
+E
+bar~
+  Well, it's a huge split log with the flat side up.  I suppose it works
+well enough as a bar if you don't mind getting splinters.
+~
+S
+#9858
+Top Floor~
+  You are in the third level of the hut.  The floor has been piled deep
+with straw and there is a sign carved into the wall.  Surprisingly enough
+the straw looks fresh.  Somebody must change it fairly regularly.
+~
+0 524553 0 7
+D5
+~
+~
+0 0 9857
+E
+sign~
+  You sleep here, sun not shine.  We use klay to make no lite cuming in.
+~
+S
+#9859
+Mane Street~
+  You are on Mane Street.  There is thick brush to the north and south. 
+Off to the east are the main gates and to the west there is some kind of
+large clearing.
+~
+0 524288 1
+D1
+~
+~
+0 0 9853
+D3
+~
+~
+0 0 9860
+S
+#9860
+Tim Square~
+  This is a huge area, all grass has been cleared away and the dirt
+pounded flat in a roughly square area.  A large sign hangs over the
+clearing.  To the north is a building with a marquee on it.  To the south
+is some sort of store.  To the west appears to be a huge round building
+of some sort.
+~
+0 524288 1
+D1
+~
+~
+0 0 9859
+D3
+~
+~
+1 0 9861
+D0
+~
+~
+1 0 9865
+D2
+~
+~
+1 0 9876
+E
+sign~
+  This am Tim Square.  Here you can go to show and tempul and store.  Big
+shop distrik for you.
+~
+E
+marquee~
+  Now Show.  Liars!  Most popyoular show ever.  You like it, is always
+funny.
+~
+S
+#9861
+Tempull~
+  A priest constantly cries out "Welcome to Tempull"! "Me am heal all
+your stuff what is need heal and stuff."  I think he means he is here to
+heal you up.
+~
+0 557112 0
+D1
+~
+~
+1 0 9860
+S
+#9862
+Mane Street~
+  You are on Mane street.  There is thick brush to the north and south. 
+To the west are the main gates and there appears to be some sort of
+statue to the far east.
+~
+0 524288 1
+D3
+~
+~
+0 0 9853
+D1
+~
+~
+0 0 9863
+E
+statue~
+FAR east.  Meaning it's far away so you can't really see it from here. 
+Try going closer.
+~
+S
+#9863
+Mane Street~
+  You are on Mane street.  To the south is a small hut of some sort and
+to the east there is some sort of statue.  To the north the brush has
+been cleared, away leaving a roadway to the bend of a mighty river.
+~
+0 524288 1
+D3
+~
+~
+0 0 9862
+D2
+~
+~
+1 0 9866
+D1
+~
+~
+0 0 9864
+D0
+~
+~
+0 0 9877
+E
+statue~
+  You still can't see it well enough from here.  Try getting closer.
+~
+S
+#9864
+Statue~
+  You stand at the base of a medium size statue.  It appears to be some
+sort of Orc woman wearing a pointy crown, holding a book, and wielding a
+heavy mace which she holds high above her head.  There is a plaque on the
+statue and a small door leads into the base.
+~
+0 524288 1
+D3
+~
+~
+0 0 9863
+D1
+~
+~
+1 0 9867
+E
+plaque~
+  This am being the statue of liver tea.  Are dedicate to smart orc woman
+who find out liver make great tea.  She is hold her respee book and her
+pound thing for make liver juice.
+~
+S
+#9865
+Show Place~
+  This large area has several seating areas and a large stage setup.  The
+doorway to the south leads back into the square.  Please be considerate
+of the other patrons.  No talking or use of cell devices (ummmm... I
+guess that would be keys and manacles and such) while the play is going
+on.
+~
+0 589849 0
+D2
+~
+~
+1 0 9860
+S
+#9866
+Subway~
+  This is a tiny hut with a really big hole in the floor.  The hut
+appears to be made of some adobe type stuff only made with small bones as
+a substitute for the straw. There is a sign on the wall.
+~
+0 524553 0 4
+D0
+~
+~
+1 0 9863
+D5
+~
+~
+0 0 9868
+E
+sign~
+  We is dig sub way for travel under dirt all over place.  Is gonna tak
+long tim.  Dad say Tirsas is clos but I am not think so.  Even cave place
+is long dig.  How cum I got to dig anyway?
+~
+S
+#9867
+Inside the Statue~
+  You are inside the statue.  It's cramped and smelly.  There is barely
+room for an orc to stand upright and turn around.  You could probably
+look out the eyes except the head portion is closed off by boards and a
+small sign.
+~
+0 524553 0 1
+D3
+~
+~
+1 0 9864
+E
+sign~
+  Head am close for renovat.  That is mean so don't fall apart when you
+is looking out.
+~
+S
+#9868
+Pit~
+  You are in a pit.  The walls are packed dirt shored up with stout
+branches.  Short tunnels lead in all the cardinal directions.
+~
+0 9 0
+D4
+~
+~
+0 0 9866
+D0
+~
+~
+0 0 9869
+D3
+~
+~
+0 0 9870
+D2
+~
+~
+0 0 9872
+D1
+~
+~
+0 0 9871
+S
+#9869
+Tunnel~
+  I told you it was a short tunnel.  You are at the end of it.
+~
+0 9 0
+D2
+~
+~
+0 0 9868
+S
+#9870
+Tunnel~
+  I told you it was a short tunnel.  You are at the end of it.
+~
+0 9 0
+D1
+~
+~
+0 0 9868
+S
+#9871
+Tunnel~
+  I told you it was a short tunnel.  You are at the end of it.
+~
+0 9 0
+D3
+~
+~
+0 0 9868
+S
+#9872
+Tunnel~
+  I told you it was a short tunnel.  You are at the end of it.
+~
+0 9 0
+D0
+~
+~
+0 0 9868
+S
+#9873
+Before the Amusement Park~
+  To the south is the Brook and Lyn bridge, but to the north...  Wow!  To
+the north there seems to be some sort of huge fancy amusement park. 
+There are large iron gates barring your way into the park however. 
+Perhaps the sign on the gate explains why it is closed.
+~
+0 524288 1
+D2
+~
+~
+0 0 9878
+E
+gate~
+  Made of finely crafted but heavy iron, it's obvious you could never get
+this gate open.
+~
+E
+sign~
+  Welcome to Cone Island amusement park, the greatest amusement park in
+the lands.  There are rides, fearsome beasts, games of chance, and shows
+to amaze and amuse.  This park was crafted by the finest elven artisians,
+the most skillful dwarven metalworkers, and the most brilliant gnome
+mages.  Unfortunately we are currently closed due to financial problems
+but we hope to open sometime soon.
+~
+S
+#9874
+Amusement Park~
+  This place is incredible.  To the north is the area containing the
+rides.  To the east are the games of chance.  To the west are the shows
+and many booths selling exotic items.
+~
+0 524288 -1 12 9875 1 0
+S
+#9875
+Grabbed!~
+  Suddenly a mystic force grabs you violently and hurls you out into the
+street.  A voice booms "CAN'T YOU READ, IDIOT?  THE PARK ISN'T OPEN YET!"
+~
+0 1590984 -1 12 9873 1 0
+S
+#9876
+Stor~
+  This appears to be some sort of store.  The proprieter looks eager at
+the chance to serve you, or anyone for that matter.  I'm sure he has
+quite a nice selection if only you would ask him what it was.
+~
+0 524344 0
+D0
+~
+~
+1 0 9860
+S
+#9877
+River Bank~
+  You are on the banks of a rushing river.  To the south is Mane street. 
+To the north a bridge arcs its way out to an island in the middle of the
+river.  There is a sign on the bridge and a notice has been nailed to the
+sign.  Across the river you can see that the bridge comes to rest upon an
+island.  On the island there appears to be some sort of amusement park or
+something.
+~
+0 524288 3
+D2
+~
+~
+0 0 9863
+D0
+~
+~
+0 0 9878
+E
+sign~
+  Welcome to the Brook and Lyn bridge.  Designed by the elven architect
+Brook and built by the dwarven stonemason Lyn.
+~
+E
+notice~
+  The owners of this bridge have run into financial difficulty and are
+therefore forced to sell it.  Please send your offers to Brook and Lyn,
+care of Ulrich Drepper.
+~
+E
+bridge~
+  The bridge is a graceful span of stone which has been artfully crafted
+to resemble interwoven vines and tree branches.
+~
+S
+#9878
+On the Bridge~
+  You are in the middle of the span.  Beneath you the water churns
+furiously.  To the north the bridge comes to rest on a sort of triangular
+island.  To the south it heads into New Orc city.
+~
+0 524288 1
+D2
+~
+~
+0 0 9877
+D0
+~
+~
+0 0 9873
+S
+#9879
+The Uther End~
+  The street ends here.  It just ends, no buildings, no park, nothing. 
+However it seems that once again the orcs have placed a sign here which
+might explain the situation.
+~
+0 524288 1
+D3
+~
+~
+0 0 9855
+E
+sign~
+  If we make street longer it go into river so this is Uther end.
+~
+S
+#9880
+Uther Street~
+  You are on Uther Street.  To the north is heavy brush, to the south is
+the back of the theater.  There is however no entrance to the theatre
+from the back so essentially you are on a street with nothing much of
+interest going on.
+~
+0 524288 1
+D1
+~
+~
+0 0 9855
+D3
+~
+~
+0 0 9881
+S
+#9881
+Uther Street~
+  You are on Uther Street.  To the north is something.  To the south is
+an outhouse.
+~
+0 524288 1
+D1
+~
+~
+0 0 9880
+D3
+~
+~
+0 0 9882
+D2
+~
+~
+0 0 9884
+E
+something~
+  Do you really need each and every thing described to you?  Have you no
+imagination what so ever?  What do you think would be on a street in an
+orc town?  Well, that is what it is!  Amazing coincidence, eh?
+~
+S
+#9882
+Street Ends~
+  The street ends here.  The only path into the forest appears to be a
+small trail.  The workers have abandoned the project of cutting their way
+into the brush and are walking back and forth holding signs.
+~
+0 524292 1
+D1
+~
+~
+0 0 9881
+D3
+~
+~
+0 0 9883
+E
+sign~
+  ON STRIK
+WE NOT WORK TILL SOMEONE KILL BAD ANIMALS
+~
+E
+worker workers~
+  The workers look quite disgruntled.  This is saying a lot since orcs
+grunt a lot so to be disgruntled they have to be very upset indeed.
+~
+S
+#9883
+Small Trail~
+  This small trail winds its way into the forest.  It is packed with a
+ravening horde of beasts that are tearing at each other and anything else
+they can reach.
+~
+0 0 3
+D1
+~
+~
+0 0 9882
+S
+#9884
+Outhouse~
+  You are in an extremely smelly outhouse.  The only way out is the door
+to the north, unless you want to go down through one of the holes.  You
+really don't want to do that do you?
+~
+0 524296 0
+D0
+
+~
+~
+0 0 9881
+D5
+
+~
+~
+0 0 9885
+E
+hole holes~
+  This is an outhouse.  If you can't imagine what the holes lead to then
+your education is sadly lacking.
+~
+S
+#9885
+In the Muck~
+  Gack!  This is definitely the most disgusting thing you have ever done.
+You struggle desperately to get out but you can't fly or climb or swim. 
+You are in deep doo-doo this time all right.
+~
+0 16453 -1 20 9886 1 0
+S
+#9886
+Drowned in Dung~
+  Well now you've done it.  You drown yourself in an outhouse.  Kind of
+humiliating, isn't it?  Fortunately for you, your death was so
+embarassing that the gods wouldn't even let you into the portal of
+creation, they just shoved you here instead.  Where is here?  Who knows!
+~
+0 604 0
+S
+#LAYOUT
+9850 1 645 444 695 494
+9851 1 578 442 628 492
+9852 1 511 440 561 490
+9853 1 444 439 494 489
+9854 1 370 438 420 488
+9855 1 304 438 354 488
+9856 1 229 438 279 488
+9857 1 167 438 217 488
+9858 1 106 438 156 488
+9859 1 445 372 495 422
+9860 1 452 304 502 354
+9861 1 451 238 501 288
+9862 1 443 506 493 556
+9863 1 445 577 495 627
+9864 1 443 639 493 689
+9865 1 365 303 439 353
+9866 1 510 577 560 627
+9867 1 443 701 493 751
+9868 1 639 587 689 637
+9869 1 584 587 634 637
+9870 1 639 529 689 579
+9871 1 638 645 688 695
+9872 1 696 587 746 637
+9873 1 238 578 288 628
+9874 1 168 578 218 628
+9875 1 100 578 150 628
+9876 1 520 303 570 353
+9877 1 376 578 426 628
+9878 1 304 578 354 628
+9879 1 304 505 354 555
+9880 1 304 302 354 352
+9881 1 304 238 354 288
+9882 1 304 169 354 219
+9883 1 303 101 353 151
+9884 1 366 238 416 288
+9885 1 366 168 416 218
+9886 1 366 100 416 150
+~
+#SHOPS
+#9853
+9856
+9858
+0
+0
+0
+1.5
+0.5
+5
+12
+0
+0
+0
+%s Sure, let's see it.~
+%s I fresh out but I get in next week.~
+%s Got enough those already.~
+%s Me not got nuff money.~
+%s Ok, but need money first.~
+%s Here %d you have now.~
+%s Ok %d gold.~
+1
+0
+9853
+0
+9876
+5
+20
+0
+0
+#9855
+9851
+9852
+9853
+9854
+9855
+1.5
+0.5
+0
+0
+0
+0
+0
+%s Me not buy.~
+%s I fresh out but I get in next week.~
+%s Me not buy.~
+%s Me not buy.~
+%s Ok, but need money first.~
+%s Here %d you have now.~
+%s Ok %d gold.~
+1
+0
+9855
+0
+9857
+1
+23
+0
+0
+#ZONE
+#9850
+New Orc~
+9899 30 2
+* AUTHOR: Scialania             Scialania@hotmail.com
+*                      This is meant to be a no hunting zone.
+*                      People can rest and recover here.  There is a healing room and
+*                      a cleric caster for hire.
+*                      Don't worry about door states.  They don't matter.
+*                      Carnival and Subway to be added later.
+*
+*
+*                      Loading mobs
+M 0     9853     1     9876    Shopkeeper
+G 1     9856     9999          Rock
+G 2     9858     15          Magic putty
+E 3     9850     1     21    Putting glasses on Shopkeeper
+M 0     9855     1     9857    Bartender
+G 1     9851     20          Liver Tea
+G 2     9852     20          Blud
+G 3     9853     20          Beer
+G 4     9854     20          Other beer
+G 5     9855     20          Strong beer
+M 0     9850     1     9861    Priest
+M 0     9851     3     9865    Actor
+M 0     9851     3     9865    Actor
+M 0     9851     3     9865    Actor
+M 0     9852     3     9865    Actress
+M 0     9852     3     9865    Actress
+M 0     9852     3     9865    Actress
+M 0     9854     3     9854    Female Citizen
+M 0     9854     3     9854    Female Citizen
+M 0     9856     3     9853    Male Citizen
+M 0     9856     3     9853    Male Citizen
+M 0     9857     2     9860    orc worker
+M 0     9858     2     9860    orc worker
+M 0     9859     5     9883    Killer Sheep
+M 0     9859     5     9883    Killer Sheep
+M 0     9859     5     9883    Killer Sheep
+M 0     9859     5     9883    Killer Sheep
+M 0     9859     5     9883    Killer Sheep
+*
+X 0     9859     9858          remove straw
+O 0     9859     20     9858    Straw
+X 0     9859     9858          remove straw
+O 0     9859     20     9858    Straw
+X 0     9859     9858          remove straw
+O 0     9859     20     9858    Straw
+X 0     9859     9858          remove straw
+O 0     9859     20     9858    Straw
+X 0     9859     9858          remove straw
+O 0     9859     20     9858    Straw
+S
