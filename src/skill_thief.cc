@@ -123,6 +123,7 @@ void do_retreat(struct char_data *ch, char *argument, int cmd)
     }
 
     if (number(1, 101) > ch->skills[SKILL_RETREAT].learned) {
+	LearnFromMistake(ch, SKILL_RETREAT, 1);
 	act("You try to make a hasty retreat but $N cuts you off!",FALSE,ch,0,fighting,TO_CHAR);
 	act("$n tries to make a hasty retreat but you cut $m off!",FALSE,ch,0,fighting,TO_VICT);
 	act("$n tries to make a hasty retreat but $N cuts $m off!",TRUE,ch,0,fighting,TO_ROOM);
