@@ -1168,15 +1168,11 @@ the entry way.
 D0
 ~
 ~
-0 0 7689
+11 0 7666
 D4
 ~
 ~
 11 0 7684
-D5
-~
-~
-0 0 7666
 S
 #7666
 Guild Hall~
@@ -1186,10 +1182,14 @@ she is tending to those members in need and she comforts your wounds with
 her touch.
 ~
 1 33352 0
-D4
+D0
 ~
 ~
-0 0 7665
+0 0 7689
+D2
+~
+~
+11 0 7665
 S
 #7667
 Main Entrance~
@@ -1277,7 +1277,7 @@ The Healing Springs~
 Pools of the refreshing springs are formed in the floor.  You slip into
 one of the pools, and smile as your worries and wounds slip away.
 ~
-0 576 3
+0 33344 3
 D2
 ~
 ~
@@ -1617,7 +1617,7 @@ D1
 D2
 ~
 ~
-9 0 7665
+0 0 7666
 D3
 ~
 ~
@@ -2265,6 +2265,38 @@ P
 generic_mage
 P
 shop_keeper
+#7628
+lunarians guard warrior~
+a Lunarian Guard~
+A man draped in grey robes stands before you.
+~
+This man looks rather strong, and well versed in the way of combat.  You
+would best off not to tangle with him.
+~
+33619978 8 0 A 5
+100 -79 -79 100d8+7115 10d8+55
+25000 8000000
+7 7 1
+P
+blocker clan down lunarians
+P
+generic_warrior
+#7629
+natural order no guard ranger~
+a Guardian of the Natural Order~
+A man stands here, melded with his surroundings.
+~
+A man dressed in forest green garbs gazes over you, judging you.  He
+looks to have been well trained in the ways of war.
+~
+33619978 8650760 350 A 5
+70 -49 -49 70d8+3439 7d8+39
+22500 6000000
+7 7 1
+P
+generic_ranger
+P
+blocker clan north natural order
 #7661
 black hand thief guard~
 A Thief Guard~
@@ -2334,7 +2366,7 @@ board~
 The solarian bulletin board dominates this silent room.
 ~
 ~
-24 0 0 0
+24 512 0 0
 0 0 0 0
 10000 0 0
 P
@@ -2345,7 +2377,7 @@ rulebook~
 A large volume, bound in perfect, white leather rests on a stand.
 ~
 ~
-16 0 0 0
+16 512 0 0
 0 0 0 0
 1000 0 0
 E
@@ -2549,7 +2581,7 @@ a bulletin board~
 A board labelled Clan Leaders Board is on the wall.
 ~
 ~
-24 0 0 0
+24 512 0 0
 0 0 0 0
 10000 0 0
 P
@@ -2611,7 +2643,7 @@ a bulletin board~
 A board labelled clan member to clan member is here.
 ~
 ~
-24 0 0 0
+24 512 0 0
 0 0 0 0
 10000 0 0
 P
@@ -2654,7 +2686,7 @@ a bulletin board~
 A tree is here with messages posted to it.
 ~
 ~
-24 0 0 0
+24 512 0 0
 0 0 0 0
 1000 0 0
 E
@@ -2771,7 +2803,7 @@ board~
 A large message board hangs on the wall.
 ~
 ~
-24 256 0 0
+24 768 0 0
 0 0 0 0
 10000 0 -1
 P
@@ -2782,7 +2814,7 @@ a bulletin board~
 A large board sits here, emblazoned with a black hand.
 ~
 use~
-24 0 0 0
+24 512 0 0
 0 0 0 0
 1 1 0
 P
@@ -2802,7 +2834,7 @@ action~
 A board covered with mystical carvings hangs on one wall.
 ~
 board~
-24 0 0 0
+24 512 0 0
 0 0 0 0
 1000 -1 -1
 P
@@ -2953,7 +2985,7 @@ fact, you cannot tell where one begins, and the other ends.  On it, you
 can write a note to the general clan population.
 ~
 ~
-24 0 0 0
+24 512 0 0
 0 0 0 0
 10000 0 0
 P
@@ -2965,7 +2997,7 @@ This board is made of mahogany.  On it you can 'write <message title>' to
 leave me any problems/suggestions you have for the clan.
 ~
 ~
-24 0 0 0
+24 512 0 0
 0 0 0 0
 10000 0 0
 P
@@ -3017,6 +3049,17 @@ A greyish scroll lies here in the dust.
 1 4603 0
 L
 1
+#7664
+natural order board~
+a bulletin board~
+A board hangs here on the wall.
+~
+~
+24 512 0 0
+0 0 0 0
+1 1 1
+P
+board -guild Natural Order -remove 6 -read 1 -write 1
 #ZONE
 #1
 Clan Halls~
@@ -3110,8 +3153,10 @@ O 0 7629 1 7647		; fire (move to a room extra?)
 D 0 7660 2 1		; from secret closed
 D 0 7659 0 1		; to secret closed
 * thugs
-D 0 7684 5 1		; to hall closed
-D 0 7665 4 1		; from hall closed
+D 0 7684 5 1		; to entrance closed
+D 0 7665 4 1		; from entrance closed
+D 0 7665 0 1		; to hall closed
+D 0 7666 2 1		; from hall closed
 O 0 7657 1 7701		; bulletin board
 O 0 7658 1 7702		; complaint board
 * black hand
@@ -3122,6 +3167,8 @@ O 0 7601 4 7665		; load fountain
 * Natural order
 D 0 7667 5 1            ; from hall closed
 M 0 7662 1 7673		; ewok cleric caster 
+M 0 7629 1 7667		; guard ranger
+O 0 7664 1 7668		; board
 * Lunarians
 D 0 7675 4 1		; close palm tree
 D 0 7685 5 1		; close palm tree
@@ -3146,6 +3193,8 @@ G 4 7647 50 7625	; fly potion
 G 5 7645 25 7625	; sanc potion
 M 0 7624 1 7697		; repair guy
 M 0 7626 1 7696		; receptionist
+M 0 7628 2 7685		; guard warrior
+M 0 7628 2 7685		; guard warrior
 * All Done, All Through
 S
 #SHOPS
