@@ -5135,4 +5135,19 @@ when order was restored the Mystics withdrew from society.
 secrets of the mystics by force, and had it not been for the recruitment
 of warders into the mystic rank they would have been exterminated and
 the knowledge they guarded with them.
+#
+"STUN"
+
+Class:  ranger
+Level:  5
+Move:   30
+Syntax: stun <victim>
+
+   As woodland dwellers, the ranger has grown up with the animals and
+has learned a brute fighting syle. Through any means necessary, they
+can stun oponents of lesser or equal strength. This does not mean that
+they cannot do it to more powerful creatures but the likelyhood of
+that is slim.
+
+See also: MOVEMENT
 #~
