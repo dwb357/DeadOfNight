@@ -2,8 +2,8 @@
 #3650
 Throne Room~
   You are standing in what you guess is the throne room.  The large
-throne situated strategically in this room is a good clue.  Another was
-the sign proclaiming Throne Room over the entrance to this room. 
+throne situated strategically in this room is a good clue.  Another
+was the sign proclaiming Throne Room over the entrance to this room.
 ~
 59 8 0
 D0
@@ -25,8 +25,8 @@ S
 Southern Ball Room~
   The south end of a large ball room.  There are no furnishings here
 except for some chairs along the walls.  There are several murals
-painted on the walls here.  The ball room continues to the north,
-and an exit leads west. 
+painted on the walls here.  The ball room continues to the north, and
+an exit leads west.
 ~
 59 8 0
 D0
@@ -49,9 +49,9 @@ S
 #3652
 Ball Room~
   The large room has a high, arched ceiling.  The walls are covered
-with murals.  This end of the room is dominated by a large ball resting
-in the center of the room.  There is more space to the south and the
-main hallway lies to the west. 
+with murals.  This end of the room is dominated by a large ball
+resting in the center of the room.  There is more space to the south
+and the main hallway lies to the west.
 ~
 59 8 0
 D2
@@ -66,7 +66,7 @@ The archway leads to the main hallway.
 0 -1 3653
 E
 mural wall~
-   The pictures are of people in various strange uniforms engaged in
+  The pictures are of people in various strange uniforms engaged in
 various strange and strenuous activities. The only constant is that
 the activities all involve some sort of ball.
 ~
@@ -77,12 +77,12 @@ The ball is bright red. It is also over 10 feet high.
 S
 #3653
 Main Hall~
-  This grand hall is richly furnished with many tapestries.
-Tons of gold, silver, and platinum were used to craft the many fine
-fixtures. The size of hall need to hold all these riches is vast.
+  This grand hall is richly furnished with many tapestries.  Tons of
+gold, silver, and platinum were used to craft the many fine
+fixtures. The size of hall needed to hold all these riches is vast.
 So vast that you must have travelled a mile to get to your present
 location, although you have taken a few steps inside.  Exits lead in
-all directions. 
+all directions.
 ~
 59 8 0
 D0
@@ -107,16 +107,16 @@ In the distance you can make out a small room.
 0 -1 3654
 E
 wall mural fixture gold~
-No matter how you move, you can't get close to anything of interest.
-You also notice that the hall has a tendency to flicker at the edge
-of your vision.
+  No matter how you move, you can't get close to anything of interest.
+You also notice that the hall has a tendency to flicker at the edge of
+your vision.
 ~
 S
 #3654
 Wait Room~
   This is the castle's waiting room.  Fine carpeting covers the floor
 and plush furniture is scattered about the room.  All very relaxing
-except for the off duty guards standing here lifting weights. 
+except for the off duty guards standing here lifting weights.
 ~
 59 8 0
 D1
@@ -142,7 +142,7 @@ S
 Mess Hall~
   This room is a disaster area.  It appears that several good sized
 tornadoes have dumped a ton of food in this room.  It would take days
-to clean this room even if you had several water-breathing dragons. 
+to clean this room even if you had several water-breathing dragons.
 ~
 59 8 0
 D0
@@ -157,14 +157,14 @@ You see the kitchen.
 0 -1 3656
 E
 food mess~
-This room is an awful mess. You do NOT want to investigate this
-mess further.
+  This room is an awful mess. You do NOT want to investigate this mess
+further.
 ~
 S
 #3656
 Kitchen~
   The kitchen is a lot cleaner than the mess hall.  Still the kitchen
-is a mess.  You would guess that it is not wise to disturb the chef. 
+is a mess.  You would guess that it is not wise to disturb the chef.
 ~
 59 8 0
 D1
@@ -175,10 +175,10 @@ The mess hall is a mess.
 S
 #3657
 Second Gate House~
-  This is the entrance to the lord's castle.  The large gate to
-the north has rusted open due to disuse.  To the west is the castle
+  This is the entrance to the lord's castle.  The large gate to the
+north has rusted open due to disuse.  To the west is the castle
 armory, and a small guardhouse lies to the east.  A large hall extends
-to the south. 
+to the south.
 ~
 59 8 0
 D0
@@ -203,24 +203,24 @@ The castle armourer works there.
 0 -1 3660
 E
 large rusty gate~
-   The large castle gate has rusted open. Obviously the residents
-believe they have little to fear. (At least from things that use
-the front door.
+  The large castle gate has rusted open. Obviously the residents
+believe they have little to fear. (At least from things that use the
+front door.
 ~
 S
 #3658
 Guard Room~
-  This is the room where the castle guards like to hang out.
-Several casks of ale line the wall.  The gate house is to the west,
-and an ominous door leads east. 
+  This is the room where the castle guards like to hang out.  Several
+casks of ale line the wall.  The gate house is to the west, and an
+ominous door leads east.
 ~
 59 8 0
 D1
-You see a large iron bound door. You feel a chill run down your spine, down
-your leg, and scuttle across the floor.
- A sign above the door reads:
- To the Dungeon
-                                                                                  Keep Out!
+  You see a large iron bound door. You feel a chill run down your
+spine, down your leg, and scuttle across the floor.
+  A sign above the door reads:
+    To the Dungeon
+    Keep Out!
 ~
 ominous door~
 1 -1 3659
@@ -231,19 +231,19 @@ You see the entrance to the inner castle.
 0 -1 3657
 E
 cask ale~
-   Several casks of good ale line the wall. From the way the guards eye
-you, you would guess that it's safer to attack the lord of the
-castle than to stand too close to the ale.
+  Several casks of good ale line the wall. From the way the guards eye
+you, you would guess that it's safer to attack the lord of the castle
+than to stand too close to the ale.
 ~
 S
 #3659
 Dungeon Entrance~
   This room is dark, dank, and small.  A small note is taped to the
-wall. 
+wall.
 ~
 59 8 0
 D3
-The large iron bound door leads back to the guard house. You feel
+  The large iron bound door leads back to the guard house. You feel
 that it would be safer to stand on the other side of the door.
 ~
 ominous iron door~
@@ -257,7 +257,7 @@ S
 #3660
 Armory~
   The castle Armoury is here.  All sorts of armor and weapons line the
-walls here.  The room is unusually warm, the forge must be nearby. 
+walls here.  The room is unusually warm, the forge must be nearby.
 ~
 59 72 0
 D1
@@ -270,7 +270,7 @@ S
 South End of Courtyard~
   You are in the Castle courtyard.  Several trees here provide cool
 shade on a hot day.  You can smell the bakery to the east, and a cafe
-can be found to the west. 
+can be found to the west.
 ~
 59 0 1
 D0
@@ -296,9 +296,9 @@ You see a small outdoor cafe with beautiful landscaping.
 S
 #3662
 East End of Courtyard~
-  You are in the castle courtyard.  To the east large open doors
-lead into the stables.  To the south is a large sign identifying the
-general store. 
+  You are in the castle courtyard.  To the east large open doors lead
+into the stables.  To the south is a large sign identifying the
+general store.
 ~
 59 0 1
 D1
@@ -320,9 +320,9 @@ S
 #3663
 Courtyard~
   You are in the castle courtyard.  To the north is the castle
-gatehouse.  The courtyard extends in all the other directions.
-You can see the inner castle in the distance to the south.  A large
-fountain dominates this section of the courtyard. 
+gatehouse.  The courtyard extends in all the other directions.  You
+can see the inner castle in the distance to the south.  A large
+fountain dominates this section of the courtyard.
 ~
 59 0 1
 D0
@@ -351,16 +351,16 @@ Lightning piranha guard the coins left in the water.
 ~
 E
 water fountain~
-   The water fountain is beautifully sculptured in white marble.  The
-sculpture features a large python. You can see several fish swimming in
-the water. The fish share the water with several gold coins.
+  The water fountain is beautifully sculptured in white marble.  The
+sculpture features a large python. You can see several fish swimming
+in the water. The fish share the water with several gold coins.
 ~
 S
 #3664
 West End of Courtyard~
   You are in the castle courtyard.  To the west lies the castle
 barracks.  A large sign hangs over the entrance to an inn to the
-south. 
+south.
 ~
 59 0 1
 D1
@@ -369,8 +369,8 @@ You see a fountain in the courtyard to the east.
 ~
 0 -1 3663
 D2
-The sign identifies the inn as The Flying Circus Inn. It also has strange
-artwork including a large foot at the top.
+  The sign identifies the inn as The Flying Circus Inn. It also has
+strange artwork including a large foot at the top.
 ~
 ~
 0 -1 3672
@@ -381,14 +381,14 @@ The castle barracks lie ahead.
 0 -1 3673
 E
 sign inn~
-The sign identifies the inn as The Flying Circus Inn. It also has
+  The sign identifies the inn as The Flying Circus Inn. It also has
 strange artwork including a large foot at the top.
 ~
 S
 #3665
 Gate House~
-  This is the gate house to Castle Python.  The drawbridge lies to
-the north and a courtyard lies to the south. 
+  This is the gate house to Castle Python.  The drawbridge lies to the
+north and a courtyard lies to the south.
 ~
 59 8 0
 D0
@@ -405,7 +405,7 @@ S
 #3666
 Outside Castle~
   You are standing outside of the Castle Python.  The drawbridge is
-to the south, and a path leads north. 
+to the south, and a path leads north.
 ~
 59 0 2
 D0
@@ -434,7 +434,7 @@ S
 #3668
 Bakery~
   You are in the castle bakery.  You can smell the food cooking behind
-the counter.  A note rests on the counter. 
+the counter.  A note rests on the counter.
 ~
 59 8 0
 D3
@@ -455,7 +455,7 @@ Cafe~
   This is a nice, relaxing cafe.  Comfortable chairs are strategically
 placed to afford the best view of the beautiful landscaping.  The many
 trees provide ample shade and seclusion, but never seem to be in the
-way. 
+way.
 ~
 59 0 1
 D1
@@ -475,8 +475,8 @@ S
 #3670
 Stables~
   You are in the castle stables.  The first thing you notice is all
-the hay scattered about.  Besides that, you can see more hay and
-still more hay.  Under all this you find a relatively normal stable. 
+the hay scattered about.  Besides that, you can see more hay and still
+more hay.  Under all this you find a relatively normal stable.
 ~
 59 8 1
 D3
@@ -490,7 +490,7 @@ General Store~
   You have found the castle's general store.  All sorts of items line
 the walls, from standard torches and bags to items that you couldn't
 imagine in your wildest dreams.  A staircase leads up.  There is a
-sign on the wall. 
+sign on the wall.
 ~
 59 8 0
 D0
@@ -511,9 +511,9 @@ The sign says:
 S
 #3672
 Flying Circus Inn~
-  You have entered the Flying Circus Inn.  It is owned and operated
-by Monty, Lord Python's cousin.  The Inn has an incomplete look to
-it. There is a sign on the wall, and a stairway leading upwards 
+  You have entered the Flying Circus Inn.  It is owned and operated by
+Monty, Lord Python's cousin.  The Inn has an incomplete look to
+it. There is a sign on the wall, and a stairway leading upwards
 ~
 59 8 0
 D0
@@ -534,8 +534,8 @@ sign~
 S
 #3673
 Barracks~
-  You have entered the castle barracks.  Many bunks line the walls
-of this room. 
+  You have entered the castle barracks.  Many bunks line the walls of
+this room.
 ~
 59 8 0
 D1
@@ -546,9 +546,9 @@ Outside you see the courtyard.
 S
 #3674
 Cheese Shop~
-  This is a the best cheese shop in the castle.  It is considered
-the best on account of it's the cleanest cheese shop.  At least it
-is certainly uncontaminated with cheese. 
+  This is a the best cheese shop in the castle.  It is considered the
+best on account of it's the cleanest cheese shop.  At least it is
+certainly uncontaminated with cheese.
 ~
 59 8 0
 D5
@@ -560,8 +560,8 @@ S
 #3675
 Inn of the Flying Circus~
   This is the reception of the Inn of the Flying Circus.  The walls
-are covered with pictures of herring, the holy Grail, gumby, and
-dead parrots.  There is a stairway leading down. 
+are covered with pictures of herring, the holy Grail, gumby, and dead
+parrots.  There is a stairway leading down.
 ~
 59 24 0
 D5
@@ -576,9 +576,9 @@ Lord Python~
 Lord Python of castle Python~
 Lord Python is resting on his great throne.
 ~
-Lord Python sits here contemplating higher realities and bad sketches.
-However, Python has killed more people on the battlefield than you have
-ever seen.
+  Lord Python sits here contemplating higher realities and bad
+sketches.  However, Python has killed more people on the battlefield
+than you have ever seen.
 ~
 3 128 500 A 1
 25 0 0 500 3d3+15
