@@ -2467,6 +2467,14 @@ D1
 ~
 ~
 0 0 3821
+D2
+~
+~
+0 0 3825
+D3
+~
+~
+0 0 3824
 D4
 You see a large stairwell with dragons carved into the oak banisters.~
 stairs~
@@ -2489,6 +2497,30 @@ D2
 ~
 ~
 0 0 3815
+S
+#3824
+The Silent Minstrel~
+A large bulletin board sits in the center of the room.  Stories left by
+adventurers both past and present are posted upon it, telling tales for
+all to read.
+~
+0 526072 0
+D1
+~
+~
+0 0 3822
+S
+#3825
+The Archaelogical Survey~
+A large bulletin board sits in the center of the room.  Sages from around
+the realm share their knowledge of the history of the world, and the races
+within.
+~
+0 525048 0
+D0
+~
+~
+0 0 3822
 S
 #MOBILES
 #3700
@@ -3937,6 +3969,10 @@ M 0     3745     2     3822    Builder Guard
 M 0     3745     2     3822    Builder Guard
 X 0	402	3814		Remove quest board
 O 0	402	99	3814	Replace quest board
+X 0	518	3824		Remove stories board
+O 0	518	99	3824	Replace stories board
+X 0     519     3825            Remove history board
+O 0     519     99      3825    Replace history board
 S
 #SHOPS
 #3719
