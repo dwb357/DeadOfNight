@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/03 00:00:11 $
-*  $Revision: 1.107 $
+*  $Date: 1998/06/07 04:43:56 $
+*  $Revision: 1.108 $
  ***************************************************************************/
 
 #include "config.h"
@@ -989,7 +989,6 @@ void do_look(struct char_data *ch, char *argument, int)
 	    list_char_in_room(rp->people, ch);
 	}
     } else {
-
 	only_argument(argument, arg1);
 
 	if(!strn_cmp(arg1, "at ", 3))
@@ -1003,86 +1002,81 @@ void do_look(struct char_data *ch, char *argument, int)
 	    keyword_no = 6;
 	}
 	else if(!str_cmp(arg1, "room"))
-	{
 	    keyword_no = 9;
-	}
 	else if(!*arg1)
-	{
 	    keyword_no = 8;
-	}
-	else
+	else if((keyword_no = find_exit(ch, arg1)) >= 0)
+	    ;
+	else 
 	{
-	    keyword_no = search_block(arg1, dirs, FALSE);
-	}
-
-	if (keyword_no == -1) {
 	    keyword_no = 7;
 	    only_argument(argument, arg2);
 	}
     
-
 	tmp_object = 0;
 	tmp_char	 = 0;
 	tmp_desc	 = 0;
     
 	switch(keyword_no) {
-	    /* look <dir> */
-	case 0 :
-	case 1 :
-	case 2 : 
-	case 3 : 
-	case 4 :
-	case 5 : {   
-	    struct room_direction_data	*exitp;
-	    exitp = EXIT(rp, keyword_no);
-	    if (IS_IMMORTAL(ch) || IS_AFFECTED(ch, AFF_GREAT_SIGHT)) {
-		struct room_data	*rp;
+	case 0:			/* look <exit> */
+	case 1:
+	case 2:
+	case 3:
+	case 4:
+	case 5:
+	{   
+	    exitdata = EXIT(rp, keyword_no);
+	    if (IS_IMMORTAL(ch) || IS_AFFECTED(ch, AFF_GREAT_SIGHT)) 
+	    {
 		print_ch(ch, "You look %swards.\n\r", dirs[keyword_no]);
-		if (!exitp || !exitp->to_room) {
+		if (!exitdata || !exitdata->to_room) 
+		{
 		    send_to_char("You see nothing special.",ch);
 		    return;
 		}
-		rp = real_roomp(exitp->to_room);
-		if (!rp) {
+
+		if(!(rp = real_roomp(exitdata->to_room)))
+		{
 		    send_to_char("You see swirling chaos.\n\r", ch);
 		    print_slog("Character is in room %ld with FAULTY exits!",
 			       ch->in_room);
-		} else if(exitp) {
+		}
+		else if(exitdata) 
+		{
 		    /* a location has been found. */
 		    dword original_loc = ch->in_room;
 		    char_from_room(ch);
-		    char_to_room(ch, exitp->to_room);
+		    char_to_room(ch, exitdata->to_room);
 
 		    do_look(ch, "", 0);
 
 		    char_from_room(ch);
 		    char_to_room(ch, original_loc);
-		} else {
-		    send_to_char("You see nothing special.\n\r", ch);
 		}
+		else
+		    send_to_char("You see nothing special.\n\r", ch);
 	    }
-	    else if (exitp) 
+	    else if (exitdata) 
 	    {
-		if (exitp->general_description) {
-		    send_to_char(exitp-> general_description, ch);
+		if (exitdata->general_description) 
+		{
+		    send_to_char(exitdata->general_description, ch);
 		    send_to_char("\n\r", ch);
 		}
 		else
 		    send_to_char("You see nothing special.\n\r", ch);
 	
-		if (IS_SET(exitp->exit_info, EX_CLOSED) && 
-		    (exitp->keyword)) {
-		    if (!IS_SET(exitp->exit_info, EX_SECRET)) {
+		if (IS_SET(exitdata->exit_info, EX_CLOSED) && 
+		    (exitdata->keyword)) 
+		{
+		    if (!IS_SET(exitdata->exit_info, EX_SECRET)) 
 			print_ch(ch, "The %s is closed.\n\r", 
-				 fname(exitp->keyword));
-		    } 
-		} else {
-		    if (IS_SET(exitp->exit_info, EX_ISDOOR) &&
-			exitp->keyword) {
-			print_ch(ch, "The %s is open.\n\r",
-				 fname(exitp->keyword));
-		    }
-		}
+				 exitdata->keyword);
+		} 
+		else if(IS_SET(exitdata->exit_info, EX_ISDOOR) &&
+		    exitdata->keyword) 
+		    print_ch(ch, "The %s is open.\n\r",
+			     exitdata->keyword);
 	    }
 	    else
 		send_to_char("You see nothing special.\n\r", ch);
@@ -1090,7 +1084,8 @@ void do_look(struct char_data *ch, char *argument, int)
 	break;
       
 	/* look 'in'	*/
-	case 6: {
+	case 6:
+	{
 	    if (*arg2) {
 		/* Item carried */
 		bits = generic_find(arg2, FIND_OBJ_INV | FIND_OBJ_ROOM |
@@ -1107,7 +1102,7 @@ void do_look(struct char_data *ch, char *argument, int)
 			}
 		    } else if (GET_ITEM_TYPE(tmp_object) == ITEM_CONTAINER) {
 			if (!IS_SET(tmp_object->value[1],CONT_CLOSED)) {
-			    send_to_char(fname(OBJ_NAME(tmp_object)), ch);
+			    send_to_char(OBJ_NAME(tmp_object), ch);
 			    switch (bits) {
 			    case FIND_OBJ_INV :
 				send_to_char(" (carried) : \n\r", ch);
@@ -1135,7 +1130,8 @@ void do_look(struct char_data *ch, char *argument, int)
 	break;
       
 	/* look 'at'	*/
-	case 7 : {
+	case 7 : 
+	{
 	    if (*arg2) {
 		bits = generic_find(arg2, FIND_OBJ_INV | FIND_OBJ_ROOM |
 				    FIND_OBJ_EQUIP | FIND_CHAR_ROOM, 
@@ -1217,7 +1213,8 @@ void do_look(struct char_data *ch, char *argument, int)
 	break;
       
 	/* look ''		*/ 
-	case 8 : {
+	case 8 : 
+	{
 	    send_to_char(rp->name, ch);
 	    if (IS_IMMORTAL(ch)) {
 		print_ch(ch, " [%d]\n\r", rp->number); /* rm #'s */
@@ -1278,7 +1275,8 @@ void do_look(struct char_data *ch, char *argument, int)
 	    break;
       
 	    /* look 'room' */
-	case 9 : {
+	case 9 : 
+	{
       
 	    send_to_char(rp->name, ch);
 	    if (IS_IMMORTAL(ch)) {
@@ -2165,7 +2163,7 @@ static int which_number_mobile(struct char_data *ch, struct char_data *mob)
     char *name;
     int	number = 0;
   
-    name = fname(GET_REAL_NAME(mob));
+    name = GET_REAL_NAME(mob);
     EACH_CHARACTER(iter, i)
     {
 	if (isname(name, GET_REAL_NAME(i)) && i->in_room != NOWHERE)
@@ -2186,7 +2184,7 @@ char *numbered_person(struct char_data *ch,
 {
     if (IS_NPC(person) && IS_GOD(ch)) {
 	sprintf(buf, "%d.%s", which_number_mobile(ch, person),
-		fname(GET_REAL_NAME(person)));
+		GET_REAL_NAME(person));
     } else {
 	strcpy(buf, PERS(person, ch));
     }
@@ -2269,7 +2267,7 @@ void do_where(struct char_data *ch, char *argument, int cmd)
 				  GET_REAL_NAME(d->character),
 				  real_roomp(d->character->in_room)->name,
 				  d->character->in_room,
-				  fname(GET_IDENT(d->character)));
+				  GET_IDENT(d->character));
 
 		    else if (GET_TRUST(ch) >= d->character->invis_level)
 			sb.printf("%-20s - %s [%ld]\n\r",
