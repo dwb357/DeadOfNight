@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:51 $
-*  $Revision: 1.68 $
+*  $Author: dwb $
+*  $Date: 2002/05/01 10:31:03 $
+*  $Revision: 1.69 $
 */
 #include "config.h"
 
@@ -702,6 +702,7 @@ private:
     int		mCmdNo;
     int		mReclose;
     int		mTarget;
+    int		mClass;
     room_data*	mRoom;
     bool	mExit;
     bool	mHide;		// hide if invisible arg to act
@@ -716,6 +717,19 @@ public:
         FREE(mKeyword);
         FREE(mMessage);
         FREE(mCommand);
+    }
+
+    virtual bool Enter(room_data* targ, char_data* ch,
+                     int cmd, const void* arg,
+                     SpecialProc* sp) {
+        if (mClass==0)
+            return false;
+        if (GET_CLASS(ch)&mClass==0)
+            return false;
+        // do it!
+        action(ch);
+
+        return true;
     }
 
     virtual bool Huh(room_data* targ, char_data* ch,
@@ -822,7 +836,7 @@ public:
 protected:
     void usage(room_data* rp) {
         print_log("password(%d): usage "
-                  "\"password [-reclose <time>] [-cmdNo <cmdno] <room>|<dir> <password>\"",
+                  "\"password [-reclose <time>] [-class <classno>] [-hide] [-cmdNo <cmdno>] <room>|<dir> <password>\"",
                   rp->number);
     }
 
@@ -837,6 +851,7 @@ protected:
 
 base_special_procedure::option_list	password_room::mOptions[] = {
             BSP_OPTION("-reclose", opt_int, password_room::mReclose, 0),
+            BSP_OPTION("-class", opt_int, password_room::mClass, 0),
             BSP_OPTION("-hide", opt_bool, password_room::mHide, false),
             { NULL }
         };
@@ -846,6 +861,7 @@ password_room::password_room(room_data* rp, const char*& options)
     mKeyword = 0;
     mMessage = 0;
     mCommand = 0;
+    mClass =0;
     mCmdNo = -1;
     mTarget = -1;
     mExit = false;

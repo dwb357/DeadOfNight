@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.80 $
+*  $Date: 2002/01/18 15:54:51 $
+*  $Revision: 1.81 $
 **************************************************************************/
 
 #include "config.h"
@@ -207,7 +207,7 @@ room_proc_associations[] =
         MAKE_PROC(forge, interestHuh),
         MAKE_PROC(god_protected, 0),
         MAKE_PROC(kill_shift, interestCommand),
-        MAKE_PROC(password, interestInit | interestCommand | interestHuh | interestFree),
+        MAKE_PROC(password, interestInit | interestEnter | interestCommand | interestHuh | interestFree),
         MAKE_PROC(pawnshop, interestCommand),
         MAKE_PROC(pet_shops, interestCommand),
         MAKE_PROC(pray_for_items, interestCommand),
