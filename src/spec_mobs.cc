@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/04/15 12:57:56 $
-*  $Revision: 1.117 $
+*  $Date: 2001/04/16 09:01:44 $
+*  $Revision: 1.118 $
 */
 
 #include "config.h"
@@ -1026,144 +1026,6 @@ int banana(char_data* targ, char_data *ch,
     }
 
     return(FALSE);
-}
-
-int Ringwraith(char_data* targ,  char_data *ch,
-	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
-{
-    char buf[256];
-    char_data *victim;
-    int	howmanyrings;
-    obj_data	*ring;
-    struct wraith_hunt {
-	int	ringnumber;
-	int	chances;
-    } *wh;
-    int	rnum;
-    
-    if(type == occurDelete)
-    {
-	if(sp->extra)
-	{
-	    void* ptr = (void*) sp->extra;
-	    FREE(ptr);
-	    sp->extra = 0;
-	}
-	return FALSE;
-    }
-    
-    if(type != occurIdle || !AWAKE(targ) || !IS_NPC(targ))
-	return FALSE;
-
-    howmanyrings = 0;
-    get_obj_vis_world(targ, "999.one ring", &howmanyrings);
-  
-    if (sp->extra==0) {	/* does our ringwraith have his state info? */
-	CREATE(wh, wraith_hunt, 1);
-	sp->extra = (int) wh;
-	wh->ringnumber=0;
-    } else
-	wh = (wraith_hunt*)sp->extra; /* yuck, talk to loki about the act_ptr */
-  
-    if (!wh->ringnumber) {	/* is he currently tracking a ring */
-	wh->chances=0;
-	wh->ringnumber = number(1, howmanyrings);
-    }
-  
-    snprintf(buf, sizeof(buf),  "%d.one ring", (int)wh->ringnumber); /* where is this ring? */
-    if (NULL== (ring=get_obj_vis_world(targ, buf, NULL))) {
-	wh->ringnumber = 0;
-	return FALSE;
-    }
-  
-    rnum = room_of_object(ring);
-  
-    if (rnum != targ->in_room) {
-	path_kill(targ->hunt_info);
-	targ->hunt_info = path_to_room(targ->in_room, rnum, 5000, HUNT_GLOBAL);
-	if(!targ->hunt_info)
-	{
-	    wh->ringnumber = 0;
-	    return FALSE;
-	}
-	go_direction(targ, path_dir(targ->in_room, targ->hunt_info), 0);
-	return TRUE;
-    }
-  
-    /* the ring is in the same room! */
-  
-    if ((victim = char_holding(ring)) != 0) {
-	if (victim==targ) {
-	    obj_from_char(ring);
-	    extract_obj(ring);
-	    wh->ringnumber=0;
-	    act("$n grimaces happily.", FALSE, targ, NULL, victim, TO_ROOM);
-	} else {
-	    switch (wh->chances) {
-	    case 0:
-		do_wake(targ, GET_NAME(victim), 0);
-		if (!check_soundproof(targ))
-		    act("$n says '$N, give me The Ring'.", FALSE, targ, NULL, victim,
-			TO_ROOM);
-		else 
-		    act("$n pokes you in the ribs.", FALSE, targ, NULL, victim, TO_ROOM);
-		wh->chances++;
-		return(TRUE);
-		break;
-	    case 1:
-		if (IS_NPC(victim)) {
-		    act("$N quickly surrenders The Ring to $n.", FALSE, targ, NULL, victim,
-			TO_ROOM);
-		    if (ring->carried_by)
-			obj_from_char(ring);
-		    else if (ring->equipped_by)
-			unequip_char(victim, ring->eq_pos);
-		    obj_to_char(ring, targ);
-		} else {
-		    if (!check_soundproof(targ))
-			act("$n says '$N, give me The Ring *NOW*'.", 
-			    FALSE, targ, NULL, victim,
-			    TO_ROOM);
-		    else {
-			act("$n pokes you in the ribs very painfully.", 
-			    FALSE, targ, NULL, victim, TO_ROOM);
-		    }
-
-		    wh->chances++;
-		}
-		return(TRUE);
-		break;
-	    default:
-		if (check_peaceful(targ, "Damn, he's in a safe spot.\n\r")) {
-		    if (!check_soundproof(targ))
-			act("$n says 'You can't stay here forever, $N'.", FALSE, targ,
-			    NULL, victim, TO_ROOM);
-		} else {
-		    if (!check_soundproof(targ))
-			act("$n says 'I guess I'll just have to get it myself'.", FALSE, targ,
-			    NULL, victim, TO_ROOM);
-		    hit(targ, victim, TYPE_UNDEFINED);
-		}
-		break;
-	    }
-	}
-    } else if (ring->in_obj) {
-	/* the ring is in an object */
-	obj_from_obj(ring);
-	obj_to_char(ring, targ);
-	act("$n gets the One Ring.", FALSE, targ, NULL, victim, TO_ROOM);
-	return TRUE;
-    } else if (ring->in_room != NOWHERE) {
-	obj_from_room(ring);
-	obj_to_char(ring, targ);
-	act("$n gets the Ring.", FALSE, targ, NULL, 0, TO_ROOM);
-	return TRUE;
-    } else {
-	log("a One Ring was completely disconnected!?");
-	wh->ringnumber = 0;
-    }
-
-    return FALSE;
 }
 
 /***********************************************************************
@@ -3580,255 +3442,6 @@ int mob_hero_ring(char_data* targ, char_data *ch,
     return(TRUE);
 }
 
-int herohunter_go(char_data *ch,int rnum)
-{
-    unsigned long rmflags;
-
-    rmflags=RM_FLAGS(rnum);
-
-    if(ch->in_room==rnum)
-	return FALSE;
-  
-    if( IS_SET(rmflags,GOD_RM) || IS_SET(rmflags,IMMORT_RM) )
-	return FALSE;
-    else
-    {
-	act("The $n dematerializes.",FALSE,ch,NULL,NULL,TO_ROOM);
-	char_from_room(ch);
-	char_to_room(ch,rnum);
-	act("The $n materializes in the room.",FALSE,ch,NULL,NULL,TO_ROOM);
-	return TRUE;
-    }
-}
-
-int herohunter_take(char_data *ch,
-		    obj_data *obj, char_data *victim)
-{
-    if((!obj)||(!ch)||(!victim))
-	return(FALSE);
-  
-    if (obj->carried_by)
-	obj_from_char(obj);
-    else if (obj->equipped_by)
-	unequip_char(victim, obj->eq_pos);
-    else if (obj->in_obj)
-	obj_from_obj(obj);
-    obj_to_char(obj, ch);
-  
-    return TRUE;
-}
-
-
-int herohunter(char_data* targ, char_data *ch,
-	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
-{
-    char buf[256];
-    char_data *victim;
-    int i;
-    static int nr=-1;
-    static int	howmanyrings=-1;
-    obj_data	*ring=NULL;
-    struct wraith_hunt {
-	int	ringnumber;
-	int	chances;
-    } *wh;
-    int	rnum;
-
-    switch(type)
-    {
-    case occurDelete:
-	if(sp->extra)
-	{
-	    void* ptr = (void*) sp->extra;
-	    FREE(ptr);
-	    sp->extra = 0;
-	}
-	break;
-	
-    case occurIdle:
-	if(!IS_NPC(targ))
-	    break;
-	
-	if(GET_POS(targ)<POSITION_STANDING)
-	{
-	    do_wake(targ,"",0);
-	    do_stand(targ,"",0);
-	    return(TRUE);
-	}
-        
-	if (nr==-1)
-	    nr=real_object(HERO_RING);
-  
-	/* does our ringwraith have his state info? */
-	if (sp->extra==0) {	
-	    CREATE(wh, wraith_hunt, 1);
-	    sp->extra = (int) wh;
-	    wh->ringnumber=0;
-	} else
-	    wh = (wraith_hunt*)sp->extra;
-	/* yuck, talk to loki about the act_ptr */
-
-	/* how many hero rings are in the game? */
-	if ( (howmanyrings=obj_index[nr].number) <1) {
-	    /* no hero rings available to search for */
-	    wh->ringnumber=0;
-	    wh->chances=0;
-	    return(herohunter_go(targ,HEROHUNTER_HOME));
-	}
-    
-	/* is he currently tracking a ring */
-	if (!wh->ringnumber) {	
-	    wh->chances=0;
-	    wh->ringnumber = 0;
-      
-	    for(i=1;i<=howmanyrings;i++)
-	    {
-		/* where is this ring? */
-		snprintf(buf, sizeof(buf),  "%d.hero ring.", i); 
-		if (NULL== (ring=get_obj_vis_world(targ, buf, NULL))) {
-		    /* there aren't as many hero rings in the game as we thought */
-		    return FALSE;
-		} else {
-		    if( (victim=char_holding(ring)) != NULL)
-		    {
-			if( is_top_hero( victim ) )
-			{
-			    /* dude carrying ring is a hero, so skip it */
-			    ring=NULL;
-			    continue;
-			}
-		    }
-		    rnum = room_of_object(ring);
-  
-		    if (rnum != targ->in_room) 
-		    {
-			wh->ringnumber=i;
-			return(herohunter_go(targ,rnum));
-		    }
-		}
-	
-		if(ring)
-		{
-		    /* if we got this far, then we have found a ring that needs
-		     * to be collected!.
-		     */
-		    wh->ringnumber=i;
-		    wh->chances=0;
-		    break;
-		}
-	    }	
-	}
-    
-	if( (wh->ringnumber) && (!ring) )
-	{
-	    snprintf(buf, sizeof(buf),  "%d.hero ring.", wh->ringnumber); 
-	    if (NULL== (ring=get_obj_vis_world(targ, buf, NULL))) {
-		wh->ringnumber=0;
-		return(herohunter_go(targ,HEROHUNTER_HOME));
-	    }
-	    victim=char_holding(ring);
-	}
-	else
-	    return FALSE;
-
-	if(victim)
-	    if(is_top_hero(victim))
-	    {
-		wh->ringnumber=0;
-		return FALSE;
-	    }
-    
-	if( (rnum = room_of_object(ring)) !=targ->in_room)
-	    return(herohunter_go(targ,rnum));
-        
-	/* the ring is in the same room! */
-  
-	if (victim) {
-	    if (victim==targ) {
-		obj_from_char(ring);
-		extract_obj(ring);
-		wh->ringnumber=0;
-		act("$n grimaces happily.", FALSE, targ, NULL, victim, TO_ROOM);
-	    } else {
-		switch (wh->chances) {
-
-		case 0:
-		    do_wake(targ, GET_NAME(victim), 0);
-		    if (!check_soundproof(targ))
-		    {
-			act("$n says '$N, give me the $p'.", FALSE, targ, ring, victim,
-			    TO_VICT);
-			act("$n says '$N, give me the $p'.", FALSE, targ, ring, victim,
-			    TO_ROOM);
-		    }
-		    else 
-		    {
-			act("$n pokes you in the ribs.", FALSE, targ, NULL, victim,
-			    TO_VICT);
-			act("$n pokes $N in the ribs.", FALSE, targ, NULL, victim,
-			    TO_ROOM);
-		    }
-		
-		    wh->chances++;
-		    return(TRUE);
-		    break;
-
-		case 1:
-		    if (!IS_PC(victim)) {
-			act("$N quickly surrenders the $p to $n.", FALSE, targ, ring,
-			    victim,	TO_ROOM);
-			return(herohunter_take(targ,ring,victim));
-		    } else {
-			if (!check_soundproof(targ))
-			{
-			    act("$n says '$N, give me $p *NOW*'.", 
-				FALSE, targ, ring, victim,
-				TO_VICT);
-			    act("$n says '$N, give me $p *NOW*'.", 
-				FALSE, targ, ring, victim,
-				TO_ROOM);
-			} else {
-			    act("$n pokes $N in the ribs very painfully.", 
-				FALSE, targ, NULL, victim, TO_ROOM);
-			    act("$n pokes you in the ribs very painfully.", 
-				FALSE, targ, NULL, victim, TO_VICT);
-			}
-			wh->chances++;
-		    }
-		    return(TRUE);
-		    break;
-
-		default:
-		    act("Something powerful overwhelms you...\n\r"
-			"You surrender the $p to $n.", FALSE, targ, ring,
-			victim,	TO_VICT);
-		    act("$N quickly surrenders the $p to $n.", FALSE, targ, ring,
-			victim,	TO_ROOM);
-		    return(herohunter_take(targ,ring,victim));
-		}
-	    }
-	} else if (ring->in_obj) {
-	    /* the ring is in an object */
-	    act("$n gets the $p from the $P.", FALSE, targ, ring, ring->in_obj,
-		TO_ROOM);
-	    obj_from_obj(ring);
-	    obj_to_char(ring, targ);
-	    return TRUE;
-	} else if (ring->in_room != NOWHERE) {
-	    obj_from_room(ring);
-	    obj_to_char(ring, targ);
-	    act("$n gets the $p.", FALSE, targ, ring, 0, TO_ROOM);
-	    return TRUE;
-	} else {
-	    log("a Hero Ring was completely disconnected!?");
-	    wh->ringnumber = 0;
-	}
-    }
-
-    return FALSE;
-}
-
-
 int lag_monster(char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
@@ -4181,4 +3794,347 @@ int death_knell(char_data *targ, char_data *ch,
 {
     return special_glue(targ, ch, type, cmd, arg, sp,
 			(death_knell_object*) 0);
+}
+
+class object_tracker_mobile : public special_procedure<char_data>
+{
+public:
+    object_tracker_mobile(char_data* rp, const char*& options)
+	: special_procedure<char_data>(rp)
+	{
+	    trackedRNum = 0;
+	    trackedId = 0;
+	    chances = 0;
+	    homeRoom = 0;
+	}
+
+protected:
+    // the following methods must be overridden to customize functionality
+    virtual bool	CanHoldObject(char_data* ch, obj_data* obj) = 0;
+
+    virtual bool	IsTrackedObject(obj_data* obj) {
+	return obj->item_number == trackedRNum;
+    }
+
+    virtual  bool	GoHome(char_data* ch) {
+	return Go(ch, homeRoom);
+    }
+
+    // various messages to issue
+    virtual void	Success(char_data* ch) {
+	act("$n grimaces happily.", FALSE, ch, NULL, NULL, TO_ROOM);
+    }
+
+    // force the victim to cough it up
+    virtual void	Force(
+	char_data* targ,
+	char_data* victim,
+	obj_data* obj
+	) {
+	act("Something powerful overwhelms you...\n\r"
+	    "You surrender the $p to $n.",
+	    FALSE, targ, obj, victim, TO_VICT);
+	act("$N quickly surrenders the $p to $n.",
+	    FALSE, targ, obj, victim, TO_ROOM);
+	Take(targ, obj);
+    }
+
+    // demand the item for the n'th time
+    virtual void	Demand(
+	char_data* targ,
+	char_data* victim,
+	obj_data* obj
+	) {
+	char buf[256];
+
+	switch (chances++) 
+	{
+	case 0:
+	    // first wake them up and ask for the ring
+	    do_wake(targ, GET_NAME(victim), 0);
+	    if (!check_soundproof(targ))
+	    {
+		snprintf(buf, sizeof(buf),
+			 "%s, give me %s.",
+			 GET_NAME(victim),
+			 OBJ_SHORT(obj)
+			 );
+		do_say(targ, buf, 0);
+	    }
+	    else 
+	    {
+		act("$n pokes you in the ribs.",
+		    FALSE, targ, NULL, victim, TO_VICT);
+		act("$n pokes $N in the ribs.",
+		    FALSE, targ, NULL, victim, TO_ROOM);
+	    }
+	    break;
+
+	case 1:
+	    // npcs automatically turn the ring over post-haste
+	    if (!IS_PC(victim))
+	    {
+		act("$N quickly surrenders the $p to $n.",
+		    FALSE, targ, obj,
+		    victim, TO_ROOM);
+		Take(targ, obj);
+	    }
+	    else 
+	    {
+		// now demand the ring
+		if (!check_soundproof(targ))
+		{
+		    snprintf(buf, sizeof(buf),
+			     "%s, give me %s *NOW*.",
+			     GET_NAME(victim),
+			     OBJ_SHORT(obj)
+			);
+		    do_say(targ, buf, 0);
+		} 
+		else
+		{
+		    act("$n pokes $N in the ribs very painfully.", 
+			FALSE, targ, NULL, victim, TO_ROOM);
+		    act("$n pokes you in the ribs very painfully.", 
+			FALSE, targ, NULL, victim, TO_VICT);
+		}
+	    }
+	    break;
+
+	default:
+	    // lastly, just take the sucker
+	    Force(targ, victim, obj);
+	    break;
+	}
+    }
+
+    virtual bool Go(char_data* mob, int rnum) = 0;
+
+    virtual bool Take(char_data* taker, obj_data *obj) {
+	assert(taker && obj);
+  
+	// get the object from wherever it is
+	if (obj->carried_by)
+	    obj_from_char(obj);
+	else if (obj->equipped_by)
+	    unequip_char(obj->equipped_by, obj->eq_pos);
+	else if (obj->in_obj)
+	    obj_from_obj(obj);
+	else if (obj->in_room > 0)
+	    obj_from_room(obj);
+
+	// give it to 
+	obj_to_char(obj, taker);
+  
+	return TRUE;
+    }
+
+    virtual bool Idle(
+	char_data* targ,
+	char_data* ch,
+	int cmd,
+	const void* arg,
+	SpecialProc* sp
+	) {
+	if(0 == homeRoom)
+	    homeRoom = targ->in_room;
+
+	if(!IS_NPC(targ))
+	    return false;
+	
+	if(GET_POS(targ) < POSITION_STANDING)
+	{
+	    do_wake(targ,"",0);
+	    do_stand(targ,"",0);
+	    return true;
+	}
+        
+	// get the object he's currently looking for
+	obj_data*	obj = FindObject(trackedId);
+
+	if(0 == obj)
+	{
+	    // not looking yet, see if we can find somebody to harass
+	    chances = 0;
+	    trackedId = 0;
+      
+	    EACH_OBJECT(obj)
+	    {
+		// if it's not an object we care about, skip it
+		if(!IsTrackedObject(obj))
+		    continue;
+
+		// are they allowed to have it
+		if(!CanHoldObject(char_holding(obj), obj))
+		    break;
+	    }
+	    END;
+
+	    // nothing to fetch
+	    if(0 == obj)
+		return GoHome(targ);
+
+	    // found something to fetch
+	    trackedId = obj->Ident();
+	}
+    
+	// find out if the object is now some place allowable
+	char_data*	victim = char_holding(obj);
+	if(CanHoldObject(victim, obj))
+	{
+	    trackedId = 0;
+	    return false;
+	}
+
+	// find out where the ring is
+	int rnum = room_of_object(obj);
+  
+	// we're not at the ring, so travel
+	if (rnum != targ->in_room) 
+	    return Go(targ, rnum);
+		
+	// if we get to here, the ring is in the same room
+
+	// does the hunter already have the ring
+	if (victim == targ) 
+	{
+	    extract_obj(obj);
+	    trackedId = 0;
+	    Success(targ);
+	}
+
+	// does another character have the ring
+	else if(0 != victim) 
+	{
+	    Demand(targ, victim, obj);
+	}
+
+	// is the ring in a container (on the ground presumably)
+	else if (obj->in_obj) 
+	{
+	    act("$n gets the $p from the $P.", FALSE, targ, obj, obj->in_obj,
+		TO_ROOM);
+	    obj_from_obj(obj);
+	    obj_to_char(obj, targ);
+	}
+
+	// is the obj on the ground?
+	else if (obj->in_room != NOWHERE) 
+	{
+	    obj_from_room(obj);
+	    obj_to_char(obj, targ);
+	    act("$n gets the $p.", FALSE, targ, obj, 0, TO_ROOM);
+	}
+
+	// otherwise we have a serious problem, just nuke the obj
+	else 
+	{
+	    log("object_tracker_mobile: "
+		"a tracked object was completely disconnected!?");
+	    extract_obj(obj);
+	    trackedId = 0;
+	}
+
+	return true;
+    }
+
+protected:
+    dword	trackedRNum;
+    OBJECT	trackedId;
+    dword	homeRoom;
+    int		chances;
+};
+
+class herohunter_proc : public object_tracker_mobile
+{
+public:
+    herohunter_proc(char_data* rp, const char*& options)
+	: object_tracker_mobile(rp, options) {
+	trackedRNum = real_object(HERO_RING);
+    }
+
+    virtual bool	CanHoldObject(char_data* ch, obj_data* obj) {
+	return (0 != ch) && is_top_hero(ch);
+    }
+
+    bool Go(char_data* mob, int rnum) {
+	if(mData->in_room == rnum)
+	    return FALSE;
+  
+	FLAGS rmflags = RM_FLAGS(rnum);
+
+	if( IS_SET(rmflags, GOD_RM) || IS_SET(rmflags, IMMORT_RM))
+	    return FALSE;
+	else
+	{
+	    act("The $n dematerializes.",
+		FALSE, mob, NULL, NULL, TO_ROOM);
+	    char_from_room(mob);
+	    char_to_room(mob, rnum);
+	    act("The $n materializes in the room.",
+		FALSE, mob, NULL, NULL, TO_ROOM);
+	    return TRUE;
+	}
+    }
+
+};
+
+    
+int herohunter(char_data *targ, char_data *ch,
+		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    return special_glue(targ, ch, type, cmd, arg, sp,
+			(herohunter_proc*) 0);
+}
+
+class ringwraith_proc : public object_tracker_mobile
+{
+public:
+    ringwraith_proc(char_data* mp, const char*& options)
+	: object_tracker_mobile(mp, options) {
+	trackedRNum = real_object(ONE_RING);
+    }
+
+    virtual bool	CanHoldObject(char_data* ch, obj_data* obj) {
+	return false;
+    }
+
+    bool Go(char_data* mob, int rnum) {
+	path_kill(mob->hunt_info);
+	mob->hunt_info = path_to_room(mob->in_room, rnum, 5000, HUNT_GLOBAL);
+	if(!mob->hunt_info)
+	{
+	    trackedId = 0;
+	    return FALSE;
+	}
+	go_direction(mob, path_dir(mob->in_room, mob->hunt_info), 0);
+	return TRUE;
+    }
+
+    virtual void	Force(
+	char_data* targ,
+	char_data* victim,
+	obj_data* obj
+	) {
+	if (check_peaceful(targ, "Damn, he's in a safe spot.\n\r")) 
+	{
+	    if (!check_soundproof(targ))
+		act("$n says 'You can't stay here forever, $N'.",
+		    FALSE, targ, NULL, victim, TO_ROOM);
+	}
+	else
+	{
+	    if (!check_soundproof(targ))
+		act("$n says 'I guess I'll just have to get it myself'.",
+		    FALSE, targ, NULL, victim, TO_ROOM);
+	    hit(targ, victim, TYPE_UNDEFINED);
+	}
+    }
+};
+
+int Ringwraith(char_data* targ,  char_data *ch,
+	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    return special_glue(targ, ch, type, cmd, arg, sp,
+			(ringwraith_proc*) 0);
 }

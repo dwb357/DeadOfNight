@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:55 $
-*  $Revision: 1.73.2.1 $
+*  $Date: 2000/10/18 23:16:51 $
+*  $Revision: 1.74 $
 **************************************************************************/
 
 #include "config.h"
@@ -102,7 +102,7 @@ mob_proc_associations[] =
 #ifdef TROG_SHAMAN
     MAKE_PROC(golgar, interestIdle),
 #endif
-    MAKE_PROC(herohunter, interestIdle | interestDelete),
+    MAKE_PROC(herohunter, interestGlue | interestIdle),
     MAKE_PROC(janitor, interestIdle),
     MAKE_PROC(jugglernaut, interestIdle),
 #ifdef TROG_SHAMAN
@@ -130,7 +130,7 @@ mob_proc_associations[] =
 	      interestEnter | interestDropped),
     MAKE_PROC(RepairGuy, interestReceive),
     MAKE_PROC(replicant, interestIdle),
-    MAKE_PROC(Ringwraith, interestIdle | interestDelete),
+    MAKE_PROC(Ringwraith, interestGlue | interestIdle),
     MAKE_PROC(rivendell_gandalf, interestSmart),
     MAKE_PROC(rivendell_guard, interestSmart),
     MAKE_PROC(RustMonster, interestIdle | interestCombat | interestFume),
