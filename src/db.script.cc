@@ -3,8 +3,8 @@
 *                                                                         *
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
-*  $Author: dwb $
-*  $Date: 1996/03/31 01:51:56 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:30 $
 *  $Revision: 1.4 $
 **************************************************************************/
 
@@ -169,7 +169,7 @@ struct script_data *parse_script(FILE *script_f, int nr)
 	    break;
 	
 	p = skip_spaces(buf);
-	if (*p == '#')
+	if (*p == '#' || *p == '$')
 	{
 	    break;
 	}
