@@ -43,7 +43,7 @@ apprentice~
 an apprentice~
 An off-duty apprentice wanders around.
 ~
-One of Fisben's lads alright.
+One of Fisben's lads, all right.
 ~
 64 0 1000 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -60,7 +60,7 @@ F
 #10368
 butler jyles~
 an aging butler~
-An aged Butler stands here wondering what you want.
+An aged butler stands here wondering what you want.
 ~
 Not your regular butler, Jyles is wearing nothing but a breech-clout.
 ~
@@ -83,7 +83,7 @@ servant~
 a servant~
 A servant fritters time away.
 ~
-One of the kitchen staff apparently.
+One of the kitchen staff, apparently.
 ~
 64 0 1000 A 1
 20 1 1 20d8+241 2d8+11
@@ -102,7 +102,7 @@ gate guard~
 a gate guard~
 A guard stands at attention, guarding the gate.
 ~
-A well armored guard stands at attention here.
+A well-armored guard stands at attention here.
 ~
 66 0 1000 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -170,7 +170,7 @@ F
 #10374
 field mouse~
 a mouse~
-A cute little field mouse that scurries away from the hawks.
+A cute little field mouse that scurries away from the hawks catches your eye.
 ~
 A cute fuzzy little fellow.
 ~
@@ -244,7 +244,7 @@ L
 #10368
 breech cloth~
 a small piece of cloth~
-A cloth is used to cover the genital area.
+This is a cloth that is used to cover the genital area.
 ~
 use~
 9 0 9 99
@@ -324,9 +324,10 @@ D3
 3 0 10368
 E
 mural battle~
-As you peer more closely at the mural, you can make out Fisben surrounded by 
-legions of undead.  An almost orgasmic expression is on his face as he lays about him
-with a huge meat cleaver in one hand, and a dagger that glows green in his other.  
+  As you peer more closely at the mural, you can make out Fisben
+surrounded by legions of undead.  An almost orgasmic expression is on his
+face as he lays about him with a huge meat cleaver in one hand and a
+dagger that glows green in his other.  
 ~
 S
 #10367
@@ -347,8 +348,8 @@ S
 #10368
 Master Bath~
   A truly magnificent tub occupies most of this room.  There is just
-enough space to walk around it. Some sort of magical apparatus seems to
-heat the water that magically appears from a small spigot. There appears
+enough space to walk around it.  Some sort of magical apparatus seems to
+heat the water that magically appears from a small spigot.  There appears
 to be something written on the spigot.
 ~
 0 8 0
@@ -358,7 +359,8 @@ D1
 3 0 10366
 E
 spigot~
-Created and maintained by Death, Inc.  Our motto is: When life gets boring, come see us!
+  Created and maintained by Death, Inc.  Our motto is: When life gets
+boring, come see us!
 ~
 S
 #10369
@@ -376,7 +378,7 @@ D3
 S
 #10370
 Stairs~
-  You are on the second floor. The stairs continue up and down.
+  You are on the second floor.  The stairs continue up and down.
 ~
 0 8 0
 D1
@@ -394,7 +396,7 @@ D5
 S
 #10371
 Hallway~
- This hallway is lined with pictures of Fisben's favorites.  There is
+  This hallway is lined with pictures of Fisben's favorites.  There is
 quite a bit of wall space left open.
 ~
 0 8 0
@@ -416,53 +418,53 @@ D3
 0 0 10370
 E
 luther~
-This is a picture of the famed Luther.  A great warrior for whom
+  This is a picture of the famed Luther - a great warrior for whom
 Fisben has much respect.
 ~
 E
 apollyon~
-Even though Apollyon is one of those darn rangers, he has found a
+  Even though Apollyon was one of those darn rangers, he has found a
 place on Fisben's wall.
 ~
 E
 zifnab~
-An old acquaintance, Zifnab and Fisben have always gotten along.
+  An old acquaintance, Zifnab and Fisben have always gotten along. 
 Fisben would like to think the most esteemed mage also includes him in
 his list of friends.
 ~
 E
 henry~
-A picture of the Solarian ware-bunny Henry hangs here.  A most odd
+  A picture of the Solarian were-bunny Henry hangs here.  A most odd
 dwarf.
 ~
 E
 harbinger~
-Harbinger was once the premier psionist in the land.  Although no one
+  Harbinger was once the premier psionist in the land.  Although no one
 has seen him lately, Fisben remembers him.
 ~
 E
 stormy~
-As the most determined Solarian of them all, Stormy has earned
-Fisben's friendship and respect more than any other person in his
-life.  Vivaut Stormy!!
+  As the most determined Solarian of them all, Stormy has earned Fisben's
+friendship and respect more than any other person in his life.  Vivaut
+Stormy!!
 ~
 E
 valasar~
-Fisben has taken a liking to Valasar.  He enjoys the way things settle
-down when Valasar enters the room.  Fisben also admires the prowess
-with which Valasar does battle.
+  Fisben has taken a liking to Valasar.  He enjoys the way things settle
+down when Valasar enters the room.  Fisben also admires the prowess with
+which Valasar does battle.
 ~
 E
 pictures~
-Pictures line the wall of Valasar, Stormy, Harbinger, Henry, Apollyon,
+  Pictures line the wall of Valasar, Stormy, Harbinger, Henry, Apollyon,
 and Luther.
 ~
 S
 #10372
 Gym~
-  You have wandered into the largest gym on the planet. Here you will
+  You have wandered into the largest gym on the planet.  Here you will
 find facilities for practicing all the arts of war, as well as every
-possible piece of equipment you could  dream of.  After seeing this room, 
+possible piece of equipment you could dream of.  After seeing this room, 
 it is no wonder that Fisben is in such awesome shape.
  
 ~
@@ -485,10 +487,10 @@ D0
 0 0 10371
 E
 shrine~
-A statue of Kitten in all her glory stands here.  There is an
+  A statue of Kitten in all her glory stands here.  There is an
 inscription on the base of the statue. 
 
-It reads: We will never forget.  Roam free and far, and return to He
+  It reads:  We will never forget.  Roam free and far, and return to He
 who gave you life.
 ~
 S
@@ -541,7 +543,7 @@ S
 #10377
 Garderobe~
   This is the garderobe.  A large bathtub rests on the marble floor
-beside the porcelain toilet. You see a Death, Inc. logo on the side of
+beside the porcelain toilet.  You see a Death, Inc. logo on the side of
 the toilet.
 ~
 0 8 0
@@ -551,7 +553,7 @@ D3
 3 0 10374
 S
 #10378
-Bottom of the stairs~
+Bottom of the Stairs~
   You stand at the foot of a large curving staircase.  The stairs are
 well lit, so you have no trouble seeing each step.
 ~
@@ -568,8 +570,8 @@ S
 #10379
 Foyer~
   This is a large meeting area where clan meetings are sometimes held. 
-The dining room is to the east. Outside is the courtyard where Fisben's
-apprentices work on their sword work when the weather permits.
+The dining room is to the east.  Outside is the courtyard where Fisben's
+apprentices work on their swordplay when the weather permits.
 ~
 0 8 0
 D1
@@ -588,7 +590,7 @@ S
 #10380
 Dining Room~
   A large oval table, made of mahogany, is surrounded by many chairs in
-the middle of the room. This room looks well used, but not dirty.  A
+the middle of the room.  This room looks well used, but not dirty.  A
 servants' entrance is to the north.
 ~
 0 8 0
@@ -636,7 +638,7 @@ D3
 S
 #10383
 Rose Garden~
-  Fisben liked the Solarian's rose garden so much he started one of his
+  Fisben liked the Solarian rose garden so much he started one of his
 own.  All color and forms of roses grow here.  There is a small stone
 bench for those who would like to rest.
 ~
@@ -649,7 +651,7 @@ S
 #10384
 Manor Gates~
   You stand before the gates of a large manor house.  Closer to the house
-you see people fighting what appears to be mock battles.
+you see people fighting what appear to be mock battles.
 ~
 0 5 3
 D0
@@ -663,8 +665,8 @@ D1
 S
 #10385
 Deep Forest~
-  You are walking through a large forest, trying to find a way out.  All
-types of creatures flourish in this place of nature.
+  You are walking through a large forest, with paths in several
+directions.  All types of creatures flourish in this place of nature.
 ~
 0 1 3
 D1
@@ -682,8 +684,9 @@ D3
 S
 #10386
 Deep Forest~
-  You are walking through a large forest, trying to find a way out.  All
-types of creatures flourish in this place of nature.
+  You are walking through a large forest, with a path curving from the
+east to the south.  All types of creatures flourish in this place of
+nature.
 ~
 0 1 3
 D1
@@ -697,8 +700,9 @@ D2
 S
 #10387
 Deep Forest~
-  You are walking through a large forest, trying to find a way out.  All
-types of creatures flourish in this place of nature.
+  You are walking through a large forest, with a path curving from the
+north to the west.  All types of creatures flourish in this place of
+nature.
 ~
 0 1 3
 D0
@@ -721,14 +725,15 @@ D0
 ~
 0 0 10386
 E
-read sign~
-Please enjoy this beautiful forest.  Please leave it as clean as you found it.
-Gratefully, Fisben~
+sign~
+  Please enjoy this beautiful forest.  Please leave it as clean as you
+found it.  Gratefully, Fisben
+~
 S
 #10389
-A change in the forest~
+A Change in the Forest~
   The forest stops being quite so brooding and becomes almost pleasant. 
-Light pierces the leafy  veil more often and shines down brightly upon
+Light pierces the leafy veil more often and shines down brightly upon
 the forest floor.
 ~
 0 1 3

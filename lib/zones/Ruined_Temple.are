@@ -21,7 +21,7 @@ scylla dog monster~
 the scylla~
 A huge six headed dog monster is here.
 ~
-The Scylla is a huge dog-monster.  She has 6 heads, twelve feet, and 18
+The scylla is a huge dog-monster.  She has 6 heads, twelve feet, and 18
 rows of teeth.
 ~
 4194370 0 -500 A 0
@@ -39,7 +39,7 @@ aloeid man huge~
 the aloeid~
 A huge man is standing here.
 ~
-The Aloeid is a huge giant with thick, ugly, grayish skin.
+The aloeid is a huge giant with thick, ugly, grayish skin.
 ~
 4194368 0 -300 A 0
 3 18 18 3d6 1d6
@@ -54,7 +54,7 @@ F
 #10393
 stymphalian bird~
 a stymphalian bird~
-a stymphalian bird is here watching you with round dark eyes.
+A stymphalian bird is here watching you with round dark eyes.
 ~
 This bird is the size of a crane.  Its beak, claws, and wings are made of
 metal.
@@ -73,7 +73,7 @@ F
 #10390
 metal beak~
 a metal beak~
-There is a metal beak here slowly rusting.
+There is a metal beak here, slowly rusting.
 ~
 use~
 5 0 24577 0
@@ -84,7 +84,7 @@ L
 #10391
 dog head amulet~
 a dog head amulet~
-a dog head amulet on a chain is laying here.
+A dog head amulet on a chain is laying here.
 ~
 use~
 11 0 5 2147483648
@@ -97,7 +97,7 @@ L
 #10392
 gold feather~
 a golden feather~
-a delicate gold feather is here.
+A delicate gold feather is here.
 ~
 use~
 8 0 278529 0
@@ -109,7 +109,7 @@ L
 #10390
 Path~
   As you walk this mostly overgrown path, you see what looks like the
-ruins of a structure to the Southeast.
+ruins of a structure to the southeast.
 ~
 0 0 2
 D0
@@ -124,10 +124,9 @@ S
 #10391
 Entrance~
   You are at what used to be the entrance of a temple.  One of the doors
-is half hanging, the other is gone.   Many of the pillars supporting this
+is half hanging, the other is gone.  Many of the pillars supporting this
 structure have crumbled and fallen.  There are bits of long ago burned
-wood  scattered about, and in the ground you notice a gaping hole. You
-wonder where it goes.
+wood scattered about, and in the ground you notice a gaping hole.  
 ~
 0 4 2
 D0
@@ -146,7 +145,7 @@ S
 #10392
 Ruined Temple~
   This is the entry hall of the temple.  Bits of cloth and burned wood
-are scattered about here.  Your  nose detects the faint smell of dogs. 
+are scattered about here.  Your nose detects the faint smell of dogs. 
 There is something written on the wall here in faint charcoal. 
 ~
 0 0 0
@@ -160,15 +159,15 @@ D3
 0 0 10391
 E
 wall faint charcoal~
-"Why did she desert us?  We were faithful until the very end."
+  "Why did she desert us?  We were faithful until the very end."
 ~
 S
 #10393
 Ruined Temple~
-  You find yourself in the Northwest corner of the temple.  A battered
-bookcase is lying here on the  floor, as well as the pulpy remains of
-many books.  Many of the books look like they have been chewed  on by
-some kind of wild beast.  
+  You find yourself in the northwest corner of the temple.  A battered
+bookcase is lying here on the floor, as well as the pulpy remains of many
+books.  Many of the books look like they have been chewed on by some kind
+of wild beast.  
 ~
 0 0 0
 D1
@@ -183,7 +182,7 @@ S
 #10394
 Ruined Temple~
   This is the northern side of the temple.  In the thick dust on the
-floor, you see animal tracks.
+floor you see animal tracks.
 ~
 0 0 0
 D1
@@ -201,7 +200,7 @@ D3
 S
 #10395
 Ruined Temple~
-  This is the Northeast corner.  The dog smell is stronger here.
+  This is the northeast corner.  The dog smell is stronger here.
 ~
 0 0 0
 D2
@@ -215,7 +214,7 @@ D3
 S
 #10396
 Ruined Temple~
-  You are just inside the ruined temple. Many of the pillars holding up
+  You are just inside the ruined temple.  Many of the pillars holding up
 the roof appear ready to fall.   You see a fountain, tipped over and
 shattered.  It smells like dogs here.
 ~
@@ -239,8 +238,8 @@ D3
 S
 #10397
 Ruined Temple~
-  This is the center of the ruined temple. Here the roof has collapsed,
-and you are standing in rubble..   Even though there is no roof, the
+  This is the center of the ruined temple.  Here the roof has collapsed,
+and you are standing in rubble.  Even though there is no roof, the
 smell of dogs is almost overpowering.
 ~
 0 0 2
@@ -263,9 +262,9 @@ D3
 S
 #10398
 Altar~
-  The altar is here. On either side of the altar are remains of statues,
-which have been defaced with evil  runes. Dark stains are on the alter
-and the floor nearby.
+  The altar is here.  On either side of the altar are remains of statues,
+which have been defaced with evil runes.  Dark stains are on the altar
+and on the floor nearby.
 ~
 0 0 0
 D0
@@ -283,8 +282,8 @@ D3
 S
 #10399
 Ruined Temple~
-  This is the South West corner.  There is a  pile of bones here, wrapped
-in the tattered remnant of a  priest's garb.  Some wild animal has
+  This is the southwest corner.  There is a pile of bones here, wrapped
+in the tattered remnant of a priest’s garb.  Some wild animal has
 obviously been at the remains.
 ~
 0 0 0
@@ -299,7 +298,7 @@ D1
 S
 #10400
 Ruined Temple~
-  This is the Southern wall.
+  This is the southern wall.
 ~
 0 0 0
 D0
@@ -317,7 +316,7 @@ D3
 S
 #10401
 Ruined Temple~
-  This is the Southeast corner.  The smell of dog is stronger here.
+  This is the southeast corner.  The smell of dog is stronger here.
 ~
 0 0 0
 D0
@@ -329,24 +328,38 @@ D3
 ~
 0 0 10400
 S
+#LAYOUT
+10390 1 100 100 150 150
+10391 1 300 100 350 150
+10392 1 300 300 350 350
+10393 1 100 500 150 550
+10394 1 100 700 150 750
+10395 1 100 900 150 950
+10396 1 300 500 350 550
+10397 1 300 700 350 750
+10398 1 300 900 350 950
+10399 1 500 500 550 550
+10400 1 500 700 550 750
+10401 1 500 900 550 950
+~
 #ZONE
 #10390
 Ruined Temple~
 10402 20 2
 M 0     10391     2     10398    scylla
-G 1     10391     1          amulet
+G 1     10391     0          amulet
 M 0     10393     3     10393    stymphallian bird
-G 1     10390     1          metal beak
-M 0     10393     2     10399    stymphallian bird
-G 1     10392     1          gold feather
+G 1     10390     0          metal beak
+M 0     10393     3     10399    stymphallian bird
+G 1     10392     0          gold feather
 M 0     10393     3     10396    stymphallian bird
-G 1     10392     1          gold feather
+G 1     10392     0          gold feather
 M 0     10392     3     10399    aleoid
-M 0     10392     1     10400    aloeid
-M 0     10390     5     10394    orthrus
-M 0     10390     4     10395    orthrus
+M 0     10392     3     10400    aloeid
+M 0     10390     6     10394    orthrus
+M 0     10390     6     10395    orthrus
 M 0     10390     6     10397    orthrus
-M 0     10390     3     10400    orthrus
-M 0     10390     4     10401    orthrus
-O 0     10392     1     10392    gold feather
+M 0     10390     6     10400    orthrus
+M 0     10390     6     10401    orthrus
+O 0     10392     0     10392    gold feather
 S

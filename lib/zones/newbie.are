@@ -1,8 +1,8 @@
 #MOBILES
 #9250
 wimpy monster~
-A Wimpy Monster~
-A Wimpy Monster hides in the corner whimpering.
+a wimpy monster~
+A wimpy monster hides in the corner whimpering.
 ~
 You see a small ugly monster hiding in the corner.
 ~
@@ -18,7 +18,7 @@ F
 ~
 #9251
 a wimpy aggressive monster~
-A Wimpy Aggressive Monster~
+a wimpy aggressive monster~
 An aggressive monster sits here whimpering.
 ~
 You look at a mean monster.
@@ -35,7 +35,7 @@ F
 ~
 #9252
 an aggressive monster~
-An Aggressive Monster~
+an aggressive monster~
 An aggressive monster is here growling.
 ~
 You look at a mean monster that growls at you.
@@ -52,8 +52,8 @@ F
 ~
 #9253
 a monster~
-A Monster~
-A Monster is here.
+a monster~
+A monster is here.
 ~
 You see a small monster.
 ~
@@ -69,7 +69,7 @@ F
 ~
 #9254
 newbie shopkeeper~
-The Newbie Shopkeeper~
+the newbie shopkeeper~
 A shopkeeper is here keeping shop.
 ~
 You see a shopkeeper.
@@ -88,7 +88,7 @@ F
 ~
 #9255
 immortal monster~
-An Immortal monster~
+an immortal monster~
 An immortal monster sits here waiting for you to kill it.
 ~
 You see a monster that doesn't look like it can be killed.
@@ -124,10 +124,10 @@ F
 ~
 #OBJECTS
 #9250
-Newbie Key~
-The newbie key 
+newbie key~
+the newbie key 
 ~
-A Large Key marked "GET ME" is on the ground.
+A large key marked "GET ME" is on the ground.
 ~
 You unlock the door.
 ~
@@ -155,7 +155,7 @@ use~
 A
 17 -3
 #9253
-newbie potion healing curelight~
+newbie potion healing cure~
 a healing potion~
 A small curative potion is here.
 ~
@@ -238,8 +238,8 @@ use~
 0 0 -1
 E
 statue large granite~
-You look in awe at a finely crafted granite statue of Malice, Lord of the
-Dead of Night.
+  You look in awe at a finely crafted granite statue of Malice, Lord of
+the Dead of Night.
 ~
 #ROOMS
 #9250
@@ -250,7 +250,6 @@ want help on.  Try typing 'help help' to get the help file on the help
 command.  For multi word commands you simply type out both words.  For
 example type 'help cure light' now.  Another important help is 'help
 rules'.  Please take a moment and read them.
-
 ~
 0 557568 0
 D4
@@ -264,7 +263,7 @@ D5
 S
 #9251
 Newbie Movement Room~
-  As you've found moving around in the game is very easy.  Simply type
+  As you've found, moving around in the game is very easy.  Simply type
 the direction you want to go.  You may shorten the direction to the first
 character of the word.  For example you may use both 'north' and 'n' to
 go to the north.  Not every exit may be this easy.  Some may be doors
@@ -301,7 +300,7 @@ S
 #9252
 Newbie North Room~
   You are just north of the Newbie Movement Room.  You look around, and
-see a plaque on the wall.  Type 'look plaque' to look at it, and read its
+see a plaque on the wall.  Type 'look plaque' to look at it and read its
 inscription.
 ~
 0 524800 0
@@ -311,7 +310,7 @@ D2
 0 0 9251
 E
 plaque~
-As you venture through the game, you will come across a wide variety of
+  As you venture through the game, you will come across a wide variety of
 monsters, items, and other players.  To look at any of these, type 'look
 <keyword>'.  By doing this, you will look, and see the mobile, item, or
 player.
@@ -329,7 +328,7 @@ D0
 0 0 9251
 E
 plaque~
-Throughout your life here at the Dead of Night, you will encounter many
+  Throughout your life here at the Dead of Night, you will encounter many
 different mobiles.  Before you attempt to kill them, 'consider' them. 
 This will give you a general idea of how you may fare in the battle.
 ~
@@ -346,7 +345,7 @@ D3
 0 0 9251
 E
 plaque~
-As you venture through the realm, and lay waste to your opposition, you
+  As you venture through the realm and lay waste to your opposition, you
 will gain 'experience'.  When you gain enough experience to level, you
 must visit your guildmaster.  For each class, there are several
 guildmasters located throughout the world.
@@ -365,7 +364,7 @@ D1
 0 0 9251
 E
 plaque~
-Throughout your life, you will undoubtedly gain enough experience to
+  Throughout your life, you will undoubtedly gain enough experience to
 level.  When you do find your guildmaster and gain, you will gain
 additions to your 'hit points', 'mana', and 'movement'.  You will also
 gain 'practice' sessions.  While at your guildmaster, type 'prac' to see
@@ -500,7 +499,7 @@ D3
 0 0 9258
 S
 #9264
-Newbie communication Room~
+Newbie Communication Room~
   There are a number of ways to communicate with other players, and
 immortals in the game.  Some are private channels, which are heard only
 by the intended recipient, while others can be heard by all other players
@@ -523,22 +522,23 @@ D5
 0 0 9258
 E
 public~
-  The three main public channels are segmented.  Each has its own use,
+  The four main public channels are segmented.  Each has its own use;
 please use these channels appropriately.
-  'Rumor' -- This channel is intended for all public 'in character'
-          messages.
-  'Shout' -- This channel is intended for all public 'out of
-          character' messages.  This includes contacting immortals.
-  'Auction' -- This channel is intended for publicly auctioning off
-          items.  Please use this only for advertising, or bidding on
-          items.
+  'Rumor' -- This channel is intended for all public 'in character'         
+messages.
+  'OOC' -- This channel is intended for all public 'out of                  
+character' messages.
+  'Auction' -- This channel is intended for publicly auctioning off         
+items.  Please use this only for advertising, or bidding on items.
+  'Shout' -- This channel is intended for true newbies to use to get help   
+on whatever questions they may have.
 ~
 E
 immortal~
-  There are two methods of contacting immortals.  The best way to
-catch the attention of the immortal staff is 'page'.  Help is
-available with the command 'help page'.  The alternate method is
-through the 'shout' channel.
+  There are two methods of contacting immortals.  The best way to catch
+the attention of the immortal staff is 'page'.  Help is available with
+the command 'help page'.  The alternate method is through the 'shout'
+channel.
 ~
 S
 #9265
