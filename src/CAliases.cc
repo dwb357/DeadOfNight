@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:44 $
-*  $Revision: 1.11 $
+*  $Author: dwb $
+*  $Date: 2002/05/20 22:20:21 $
+*  $Revision: 1.12 $
 ************************************************************************* */
 
 #include "system.h"
@@ -40,7 +40,7 @@ void CAliases::Add(const char* pattern, const char* alias) {
 
 char* CAliases::Expand(const char* pattern, char* dest, int max) const {
     char		pat[MAX_INPUT_LENGTH];
-    char*		arg = one_argument(pattern, pat);
+    char*		arg = any_one_arg(pattern, pat);
     const_iterator	it = mAliases.find(pat);
 
     if(it != mAliases.end()) {
