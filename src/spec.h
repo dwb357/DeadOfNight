@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/16 00:35:41 $
-*  $Revision: 1.40 $
+*  $Date: 1998/10/25 06:54:54 $
+*  $Revision: 1.41 $
 */
 
 /*  structures */
@@ -210,12 +210,16 @@ int generic_psi(struct char_data* targ, struct char_data* ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int generic_ranger(struct char_data* targ, struct char_data* ch,
 		   OccurType type, int cmd, const void *arg, SpecialProc *sp);
+
+
 int gate_proc(struct char_data* targ, struct char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int mana_regen(struct char_data* targ, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int death_knell(struct char_data* targ, struct char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int vampire_mist(struct char_data* targ, struct char_data *ch,
+		 OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* objects */
 int nodrop(struct obj_data* targ, struct char_data *ch,

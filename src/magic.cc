@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/17 22:16:34 $
-*  $Revision: 1.113 $
+*  $Date: 1998/12/21 07:22:20 $
+*  $Revision: 1.114 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1544,15 +1544,20 @@ void spell_calm(byte level, char_data *ch, int type,
 
 void give_feast(byte level, char_data *ch, int type, char_data *victim)
 {
-    if (GET_COND(victim, FULL) != -1)
-	gain_condition(victim,FULL,24);
-    if (GET_COND(victim, THIRST) != -1)
-	gain_condition(victim,THIRST,24);
+    send_to_char("You partake of a magnificent feast!\n\r", victim);
+
     if (GET_HIT(victim) < GET_MAX_HIT(victim))
 	spell_cure_light(level, ch, type, victim, NULL);
     if (GET_MOVE(victim) < GET_MAX_MOVE(victim))
 	spell_refresh(level, ch, type, victim, NULL);
-    send_to_char("You partake of a magnificent feast!\n\r", victim);
+
+    if(IsVampire(victim))
+	return;
+
+    if (GET_COND(victim, FULL) != -1)
+	gain_condition(victim,FULL,24);
+    if (GET_COND(victim, THIRST) != -1)
+	gain_condition(victim,THIRST,24);
 }
 
 void spell_heroes_feast(byte level, char_data *ch, int type,
@@ -2029,81 +2034,93 @@ REGISTER_SPELL(sleep, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0);
 void spell_cure_light(byte level, char_data *ch, int type,
                       char_data *victim, obj_data *obj)
 {
-  int healpoints;
+    int healpoints;
 
-  assert(victim);
+    assert(victim);
     assert(level >= 0);
 
-  healpoints = dice(3,4);
+    healpoints = dice(3,4);
 
-  use_hp(victim, -healpoints);
+    if(IsUndead(victim))
+	healpoints /= 2;
 
-  update_pos(victim);
+    use_hp(victim, -healpoints);
 
-  send_to_char("You feel a little better.\n\r", victim);
-  act("$n feels a little better.", TRUE, victim, 0, 0, TO_ROOM);
+    update_pos(victim);
+
+    send_to_char("You feel a little better.\n\r", victim);
+    act("$n feels a little better.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
 void spell_cure_serious(byte level, char_data *ch, int type,
                         char_data *victim, obj_data *obj)
 {
-  assert(victim);
+    assert(victim);
     assert(level >= 0);
 
-  use_hp(victim, -25);
+    if(IsUndead(victim))
+	use_hp(victim, -13);
+    else
+	use_hp(victim, -25);
 
-  update_pos(victim);
+    update_pos(victim);
 
-  send_to_char("You feel better.\n\r", victim);
-  act("$n feels better.", TRUE, victim, 0, 0, TO_ROOM);
+    send_to_char("You feel better.\n\r", victim);
+    act("$n feels better.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
 void spell_cure_critic(byte level, char_data *ch, int type,
                        char_data *victim, obj_data *obj)
 {
-  assert(victim);
+    assert(victim);
     assert(level >= 0);
 
-  use_hp(victim, -50);
+    if(IsUndead(victim))
+	use_hp(victim, -25);
+    else
+	use_hp(victim, -50);
 
-  update_pos(victim);
+    update_pos(victim);
 
-  send_to_char("You feel much better.\n\r", victim);
-  act("$n feels much better.", TRUE, victim, 0, 0, TO_ROOM);
+    send_to_char("You feel much better.\n\r", victim);
+    act("$n feels much better.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
 void spell_heal(byte level, char_data *ch, int type,
                 char_data *victim, obj_data *obj)
 {
-  assert(victim);
+    assert(victim);
 
-  spell_cure_blind(level, ch, type, victim, obj);
-  spell_remove_poison(level, ch, type, victim, obj);
+    spell_cure_blind(level, ch, type, victim, obj);
+    spell_remove_poison(level, ch, type, victim, obj);
 
-  use_hp(victim, -100);
+    if(IsUndead(victim))
+	use_hp(victim, -50);
+    else
+	use_hp(victim, -100);
 
-  update_pos(victim);
+    update_pos(victim);
 
-  send_to_char("A warm feeling fills your body.\n\r", victim);
-  act("$n is healed.", TRUE, victim, 0, 0, TO_ROOM);
+    send_to_char("A warm feeling fills your body.\n\r", victim);
+    act("$n is healed.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
 void spell_regen(byte level, char_data *ch, int type,
   char_data *victim, obj_data *obj)
 {
-  assert (victim);
+    assert (victim);
     assert(level >= 0);
 
-  if (IS_AFFECTED(victim, AFF_REGENERATE))
-    return;
+    if (IS_AFFECTED(victim, AFF_REGENERATE))
+	return;
 
-  send_to_char("You feel a regenerative force enter your body.\n\r", victim);
-  act("A regenerative force is channeled into $n.",TRUE,victim,0,0,TO_ROOM);
+    send_to_char("You feel a regenerative force enter your body.\n\r", victim);
+    act("A regenerative force is channeled into $n.",TRUE,victim,0,0,TO_ROOM);
 
-  MakeAffect(ch, victim, type, SPELL_REGEN, 3, 15,
-	     APPLY_NONE, 0, AFF_REGENERATE, APPLY_LAST);
+    MakeAffect(ch, victim, type, SPELL_REGEN, 3, 15,
+	       APPLY_NONE, 0, AFF_REGENERATE, APPLY_LAST);
 
-  update_regens(victim, updateAll);
+    update_regens(victim, updateAll);
 }
 
 void spell_empathic_heal(byte level, char_data *ch, int type,
@@ -2130,7 +2147,12 @@ void spell_empathic_heal(byte level, char_data *ch, int type,
     send_to_char("Healing power courses through you.\n\r",victim);
     act("$n uses empathic heal on $N.", TRUE, ch, 0, victim, TO_ROOM);
     act("You use empathic healing to aid $N.", FALSE, ch, 0, victim, TO_CHAR);
-    use_hp(victim, -will_heal);
+
+    if(IsUndead(victim))
+	use_hp(victim, -will_heal / 2);
+    else
+	use_hp(victim, -will_heal);
+
     spell_cure_blind(level, ch, type, victim, obj);
     spell_remove_poison(level, ch, type, victim, obj);
     update_pos(victim);

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/12/12 01:12:24 $						  *
-*  $Revision: 1.118 $							  *
+*  $Date: 1998/12/12 23:39:49 $						  *
+*  $Revision: 1.119 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -583,9 +583,6 @@ int CAN_SEE(char_data *s, char_data *o)
     if (!o || s->in_room < 0 || o->in_room < 0)
 	return(FALSE);
 
-    if(IS_PC(o) && !o->desc)
-	return(FALSE);
-    
     if (IS_AFFECTED(s, AFF_BLIND))
         return (FALSE);
 
@@ -1201,6 +1198,7 @@ int IsHumanoid(char_data *ch)
   case RACE_KOBOLD:
   case RACE_GITHYANKI:
   case RACE_HALFOGRE:
+  case RACE_VAMPIRE:
     return(TRUE);
     break;
 
@@ -1275,6 +1273,7 @@ int IsUndead(char_data *ch)
   switch(GET_RACE(ch)) {
   case RACE_GHOST:
   case RACE_UNDEAD: 
+  case RACE_VAMPIRE:
     return(TRUE);
     break;
   default:
@@ -1340,20 +1339,32 @@ int IsReptile(char_data *ch)
     }
 }
 
+// you're vampiric if any of your forms is...
+int IsVampire(char_data* ch)
+{
+    while(ch)
+    {
+	if(GET_RACE(ch) == RACE_VAMPIRE)
+	    return true;
+	ch = ch->orig;
+    }
+
+    return false;
+}
+
 int HasHands(char_data *ch)
 {
-
-  if (IsHumanoid(ch))
-    return(TRUE);
-  if (IsUndead(ch)) 
-    return(TRUE);
-  if (IsLycanthrope(ch)) 
-    return(TRUE);
-  if (IsDiabolic(ch))
-    return(TRUE);
-  if (GET_RACE(ch) == RACE_GOLEM)
-    return(TRUE);
-  return(FALSE);
+    if (IsHumanoid(ch))
+	return(TRUE);
+    if (IsUndead(ch)) 
+	return(TRUE);
+    if (IsLycanthrope(ch)) 
+	return(TRUE);
+    if (IsDiabolic(ch))
+	return(TRUE);
+    if (GET_RACE(ch) == RACE_GOLEM)
+	return(TRUE);
+    return(FALSE);
 }
 
 int IsPerson(char_data *ch)
@@ -1876,7 +1887,10 @@ int can_wear_test(char_data *ch, obj_data *obj)
        (IS_SET(obj->rest_flags, REST_ANTI_GOOD) && IS_GOOD(ch)) ||
        (IS_SET(obj->rest_flags, REST_ANTI_NEUTRAL) && IS_NEUTRAL(ch)) ||
        (IS_SET(obj->rest_flags, REST_ANTI_MEN) && (ch->sex == SEX_MALE)) ||
-       (IS_SET(obj->rest_flags, REST_ANTI_WOMEN) && (ch->sex == SEX_FEMALE)))
+       (IS_SET(obj->rest_flags, REST_ANTI_WOMEN) && (ch->sex == SEX_FEMALE)) ||
+       ((GET_RACE(ch) == RACE_VAMPIRE) &&
+	(IS_SET(obj->rest_flags, REST_ANTI_EVIL) ||
+	 IS_SET(obj->extra_flags, ITEM_BLESS))))
 	return FALSE;
    
     return TRUE;
@@ -2344,6 +2358,16 @@ bool is_light(room_data* rp)
     return (rp->light + amb) > 0;
 }
 
+bool indoors(char_data* ch)
+{
+    room_data* rp = real_roomp(ch->in_room);
+
+    return (!rp ||
+	    IS_SET(rp->room_flags, INDOORS) ||
+	    rp->sector_type == SECT_INSIDE ||
+	    rp->sector_type == SECT_UNDERWATER);
+}
+
 void WAIT_STATE(char_data* ch, int cycle)
 {
     assert(cycle > 0);
@@ -2768,4 +2792,11 @@ char_data* FindAnnoy(char_data* ch)
     END;
 
     return tar;
+}
+
+bool IsCorpse(obj_data* obj)
+{
+    return (obj->type_flag == ITEM_CONTAINER &&
+	    obj->value[3] != 0 &&
+	    isname("corpse", OBJ_NAME(obj)));
 }

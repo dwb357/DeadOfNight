@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/18 20:42:26 $
-*  $Revision: 1.25 $
+*  $Date: 1998/12/26 06:30:24 $
+*  $Revision: 1.26 $
 */
 
 #ifndef VNUM_H
@@ -224,5 +224,9 @@
 #define VNUM_FORGE_SWORD	500
 #define VNUM_FORGE_SPEAR	501
 #define VNUM_FORGE_AXE		502
+
+#define VAMPIRE_BAT		459
+#define VAMPIRE_WOLF		460
+#define VAMPIRE_MIST		461
 
 #endif

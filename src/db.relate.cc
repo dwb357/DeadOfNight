@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:26 $
-*  $Revision: 1.34 $
+*  $Date: 1998/12/12 23:39:45 $
+*  $Revision: 1.35 $
  */
 
 #include "config.h"
@@ -425,6 +425,8 @@ void char_to_room(char_data *ch, int room)
     queue_teleports(rp, ch);
 
     update_regens(ch, updateAll);
+
+    StartVampire(ch);
 }
 
 

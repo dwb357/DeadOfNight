@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/02 21:25:18 $
-*  $Revision: 1.61 $
+*  $Date: 1998/12/12 23:39:48 $
+*  $Revision: 1.62 $
 **************************************************************************/
 
 #include "config.h"
@@ -148,7 +148,8 @@ mob_proc_associations[] =
     MAKE_PROC(water_elemental, interestCombat),
     MAKE_PROC(WeaponGuy, interestReceive),
     MAKE_PROC(web_slinger, interestCombat),
-    MAKE_PROC(wild_undead, interestIdle | interestCombat | interestFume)
+    MAKE_PROC(wild_undead, interestIdle | interestCombat | interestFume),
+    MAKE_PROC(vampire_mist, interestCommand)
 };
 const int	mob_proc_count = (sizeof(mob_proc_associations) /
 				  sizeof(*mob_proc_associations));

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/16 05:38:52 $
-*  $Revision: 1.10 $
+*  $Date: 1998/11/05 01:33:39 $
+*  $Revision: 1.11 $
 */
 #include "config.h"
 
@@ -227,6 +227,8 @@ void do_lay_on_hands (struct char_data *ch, char *argument, int cmd)
     }
 
     healing = GET_MAX_LEVEL(ch) * 2 * ch->alignment / 1000;
+    if(IsUndead(victim))
+	healing /= 2;
     use_hp(victim, -healing);
     update_pos (victim);
   }

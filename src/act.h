@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/25 04:35:57 $
-*  $Revision: 1.33 $
+*  $Date: 1998/11/05 01:33:16 $
+*  $Revision: 1.34 $
 */
 
 int shifter_form_test(int position);
@@ -39,6 +39,7 @@ ADD_COMMAND(beep);
 ADD_COMMAND(berserk);
 ADD_COMMAND(bet);
 ADD_COMMAND(bind);
+ADD_COMMAND(bleed);
 ADD_COMMAND(blessing);
 ADD_COMMAND(bowyery);
 ADD_COMMAND(brainstorm);
@@ -222,6 +223,7 @@ ADD_COMMAND(score);
 ADD_COMMAND(scry);
 ADD_COMMAND(search);
 ADD_COMMAND(set);
+ADD_COMMAND(shapeshift);
 ADD_COMMAND(shift);
 ADD_COMMAND(shout);
 ADD_COMMAND(show);

@@ -403,6 +403,68 @@ not quite as focused as their human ancestors.
 See Also: RACES, ATTRIBUTE
           HUMAN, ELF, DWARF, GNOME, HOBBIT, HALFORC
 #
+"VAMPIRE"
+Type:   RACIAL INFORMATION
+
+  Vampires are one of the oldest races in the realms.  The follow the
+traditional model of blood-sucking evil creatures of the night.  As
+such, they have super-human characteristics but are incredibly
+hampered by all things holy or even the light of the sun itself.
+  Vampires naturally high strength and intelligence make them
+excellent mages, warriors, or psionists.  Their inhuman nature makes
+them incredibly unfit for any of the so-called "holy" occupations of
+cleric, druid, paladin, or even ranger.
+  Vampires are naturally immune to minor weapons and have incredible
+vision at night, as if they had the spell "true sight" cast upon them
+at all times.
+  Vampires have a natural talent for changing shape into that of
+various beasts.  Specifically they can alter their form into that of a
+bat, a wolf, or a fine mist.
+  The nature of vampires is such that they gain no sustenance from
+eating and drinking such food and drink as other mortals would.
+Instead they must drink the blood of their victims.  Young vampires
+have been known to drink from corpses, but older and more experienced
+vampires insist that only fresh blood from a still living victim truly
+sates the appetite.
+  Being the very essence of evil, vampires have an incredible aversion
+to all things holy.  They will not enter sacred places, nor will they
+wear any item that is blessed or that cannot be worn by those of evil
+intent.  Note that this aversion exists regardless of the vampires
+actual intent.
+  Daylight causes vampires intense pain and discomfort.  A vampire
+caught out of doors during daytime could quite easily die from the
+experience.
+
+See Also:  BLEED, SHAPESHIFT
+#
+"BLEED"
+Syntax:  bleed <victim>
+
+  The only way a vampire can gain sustenance is by bleeding the blood
+from a corpse or preferably from a live victim.  Each successful
+attempt at bleeding a victim provides a bit of sustenance as well as
+rejuvenating the vampire a bit.
+
+See Also:  VAMPIRE
+#
+"SHAPESHIFT"
+Syntax:  shape wolf or bat or mist
+
+  A vampire has the natural ability to change his form into that of
+various creatures of the night.  Each form yields some advantage to
+the vampire:
+
+  wolf - as a wolf a vampire uses no MOVE when moving
+  bat - a vampire shaped as a bat gains the ability to fly
+  mist - a vampire in the form of mist can not be attacked by others,
+but can also carry no belongings.
+
+  While a vampire is shifted he can neither wear equipment, nor cast
+spells.  Shapeshifting does not protect a vampire from the harmful
+affects of sunlight.
+
+See Also:  VAMPIRE
+#
 "HALFORC"
 Type:   RACIAL INFORMATION
 

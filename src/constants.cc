@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/20 01:53:16 $
-*  $Revision: 1.69 $
+*  $Date: 1998/12/21 07:22:20 $
+*  $Revision: 1.70 $
 ************************************************************************* */
 
 #include "config.h"
@@ -754,7 +754,7 @@ const char *affected_bits[] =
     "TRUESIGHT",
     "HOLY-VEIL",
     "FIRESHIELD",
-    "UNUSED28",
+    "FREEACTION",
     "MEDITATE",
     "GREAT-SIGHT",
     "UNUSED31",
@@ -1296,16 +1296,17 @@ const struct race_info race_info[] =
     {	"humaan",	{ 24, 24, 24, 24, 24 },	{  3,  3,  3,  3,  3  }},
     {	"serpent",	{ 30, 30, 30, 30, 30 },	{  3,  3,  3,  3,  3  }},
     {	"vampire",
-	{ 27, 25, 22, 22, 22  },
+	{ 27, 27, 24, 24, 24  },
 	{  3,  3,  3,  3,  3  },
-	{ +4, +2,  0,  0,  0  },
+	{ +4, +4, +2, +2, +2  },
 	{{ 160, 200, 120, 180 },
 	 { 160, 200, 120, 180 },
 	 { 150, 180, 100, 160 }},
 	// ma   cl   wa   th   pa   dr   ps   ra   sh   ba
-	{  10, -50,  10,   0, -50, -50,  10, -50,   0,   0 },
-	false			// not pc YET...
-    }
+	{ -10,  50, -10,   0,  50,  50, -10,  50,   0,   0 },
+	true
+    },
+    {	"half-ogre",	{ 26, 26, 26, 26, 26 },	{  3,  3,  3,  3,  3  }},
 };
 
 const char *zone_resets[]=

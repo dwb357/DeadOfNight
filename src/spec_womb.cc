@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:45 $
-*  $Revision: 1.26 $
+*  $Date: 1998/12/27 07:06:45 $
+*  $Revision: 1.27 $
 */
 #include "config.h"
 
@@ -339,6 +339,13 @@ void	womb_race(char_data* ch, const char* cmd)
 		if(!GET_CLASS(ch))
 		    womb_states[ch->Ident()] |= need_class;
 	    }
+
+	    if(race == RACE_VAMPIRE)
+	    {
+		send_to_char(
+"WARNING:  Vampires are under test.  This character may be deleted\n\r"
+"or modified at any time for any or no reason.\n\r", ch);
+	    }
 	}
     }
 }
@@ -414,6 +421,12 @@ void womb_done(char_data* ch, const char* cmd)
 	print_ch(ch, "Enjoy the game.\n\r");
 
 	remove_womb(ch);
+
+	if(GET_RACE(ch) == RACE_VAMPIRE)
+	    send_to_char(
+"WARNING:  Vampires take extreme damage if they're outdoors during\n\r"
+"daylight hours (5am to 8pm).  You are strongly advised to make use\n\r"
+"of the time command.\n\r", ch);
     }
 }
 

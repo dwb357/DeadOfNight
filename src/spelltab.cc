@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/08/04 05:07:18 $
-*  $Revision: 1.46 $
+*  $Date: 1998/11/05 01:33:46 $
+*  $Revision: 1.47 $
  */
 
 #include "config.h"
@@ -248,6 +248,13 @@ bool spell_info::CanLearn(char_data* ch)
     if(IS_GOD(ch))
 	return 1;
     
+    // racial skills can only be learned if they already know them...
+    if(targets & TAR_RACIAL)
+    {
+	if(!ch->skills || !ch->skills[skill].learned)
+	    return 0;
+    }
+
     for(i = 0, mask = 1 ; i <= MAX_LEVEL_IND ; ++i, mask <<= 1)
 	if(HasClass(ch, mask) &&
 	   min_level[i] &&

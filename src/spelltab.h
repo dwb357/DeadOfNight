@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 07:28:26 $
-*  $Revision: 1.9 $
+*  $Date: 1998/12/15 22:13:46 $
+*  $Revision: 1.10 $
 */
 
 #include <map>
@@ -29,6 +29,7 @@
 #define TAR_SONG	 (1<<17) /* really a song, changes some rules, like
 				    makes TAR_AREA iterate the room */
 #define TAR_OBJ_OPTION  (1<<18)	 /* target obj is optional */
+#define TAR_RACIAL	 (1<<19) // racial skill don't show in normal lists
 
 class spell_info {
 public:

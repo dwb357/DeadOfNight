@@ -12,7 +12,8 @@
 #define SUFFER_TIMER		8
 #define CRAFT_TIMER		9
 #define SING_TIMER		CRAFT_TIMER
-#define	MISC_TIMER		10
+#define VAMPIRE_TIMER		10
+#define	MISC_TIMER		11
 #define	MAX_MISC_TIMER		19
 
 #endif __TIMERS__

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:39 $
-*  $Revision: 1.30 $
+*  $Date: 1998/12/15 22:13:45 $
+*  $Revision: 1.31 $
 */
 #include "config.h"
 
@@ -1192,6 +1192,9 @@ class SPELL_CLASS(angel) : public SongInfo
 		       obj_data *tar_obj) {
 	int	heal = min(GET_LEVEL(ch, BARD_LEVEL_IND) / 2, 25);
 	
+	if(IsUndead(victim))
+	    heal /= 2;
+
 	if(GET_HIT(victim) < GET_MAX_HIT(victim))
 	{
 	    act("The soothing tunes of $n actually heal your wounds.",

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/18 02:33:52 $
-*  $Revision: 1.38 $
+*  $Date: 1998/11/18 19:23:46 $
+*  $Revision: 1.39 $
 ************************************************************************* */
 
 #include "config.h"
@@ -158,11 +158,11 @@ void do_drink(struct char_data *ch, char *argument, int cmd)
 				    [temp->value[2]][DRUNK]*amount)/4
 );
       
-      if(GET_COND(ch, FULL) != -1)
+      if(GET_COND(ch, FULL) != -1 && IsVampire(ch))
 	gain_condition(ch,FULL,(int)((int)drink_aff
 				     [temp->value[2]][FULL]*amount)/4);
       
-      if(GET_COND(ch, THIRST) != -1)
+      if(GET_COND(ch, THIRST) != -1 && IsVampire(ch))
 	gain_condition(ch,THIRST,(int)((int)drink_aff
 				       [temp->value[2]][THIRST]*amount)
 /4);
@@ -241,7 +241,7 @@ void do_eat(struct char_data *ch, char *argument, int cmd)
     act("$n eats $p.",TRUE,ch,temp,0,TO_ROOM);
     act("You eat the $p.",FALSE,ch,temp,0,TO_CHAR);
 
-    if(GET_COND(ch, FULL) != -1)
+    if(GET_COND(ch, FULL) != -1 && !IsVampire(ch))
 	gain_condition(ch,FULL,temp->value[0]);
 
     if(GET_COND(ch,FULL)>20)
@@ -688,7 +688,14 @@ void wear(struct char_data *ch, struct obj_data *obj_object, int keyword)
 	return;
     }
     
-       
+    if(GET_RACE(ch) == RACE_VAMPIRE &&
+       (IS_SET(obj_object->rest_flags, REST_ANTI_EVIL) ||
+	IS_SET(obj_object->extra_flags, ITEM_BLESS)))
+    {
+	send_to_char("That seems incredibly unwise.\n\r", ch);
+	return;
+    }
+
     if(!IsLevelOk(ch, obj_object, false))
 	return;
 

@@ -3,8 +3,8 @@
 *  Usage : Spells                                                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/18 20:42:26 $
-*  $Revision: 1.22 $
+*  $Date: 1998/12/20 04:10:41 $
+*  $Revision: 1.23 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -274,7 +274,11 @@
 #define SONG_DANCING		     236
 
 #define SPELL_DARKNESS		     237
-	
+
+// vampire skill added 12/26/98
+#define SKILL_SHAPESHIFT	     238
+#define SKILL_BLEED		     239
+
 #define MAX_SKILLS		     300
 
 /* from here down doesn't get stored in player stuff or other places

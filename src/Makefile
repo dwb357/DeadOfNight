@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/12/14 00:38:29 $
-#  $Revision: 1.72 $
+#  $Date: 1998/12/15 22:13:41 $
+#  $Revision: 1.73 $
 #
 
 #gc=true
@@ -164,6 +164,7 @@ FILES_c =  \
 	skill_thief.cc \
 	skill_util.cc \
 	skill_warrior.cc \
+	skill_vampire.cc \
 	smart_mobs.cc \
 	spec.cc \
 	spec_ass.cc \

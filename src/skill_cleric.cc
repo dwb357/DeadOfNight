@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/16 00:35:40 $
-*  $Revision: 1.19 $
+*  $Date: 1998/10/16 06:11:19 $
+*  $Revision: 1.20 $
 */
 #include "config.h"
 
@@ -207,6 +207,8 @@ public:
 	    {
 		ch->alignment = min(1000, ch->alignment + 50);
 		SET_BIT(rp->room_flags, SACRED);
+
+		StartVampire(rp);
 	    }
 	    equip_align_update(ch);
 	}

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:18 $
-*  $Revision: 1.48 $
+*  $Date: 1998/11/18 04:13:05 $
+*  $Revision: 1.49 $
  ************************************************************************* */
 
 #include "config.h"
@@ -197,9 +197,9 @@ int RawMove(struct char_data *ch, int dir)
     }
 
     if(affected_by_spell(ch, SKILL_CAMOUFLAGE) && !wilderness(ch)) {
-	 send_to_char("As you leave the wilds, your camouflage is lost.\n\r",ch);
-         affect_from_char(ch, SKILL_CAMOUFLAGE);
-     }
+	send_to_char("As you leave the wilds, your camouflage is lost.\n\r",ch);
+	affect_from_char(ch, SKILL_CAMOUFLAGE);
+    }
       
     if (to_here==NULL) {
 	char_from_room(ch);
@@ -234,13 +234,13 @@ int RawMove(struct char_data *ch, int dir)
 		    if(!IS_AFFECTED(mount, AFF_WATERBREATH))
 		    {
 			send_to_char(
-				     "Your mount would have to fly or swim to go there.\n\r", ch);
+			    "Your mount would have to fly or swim to go there.\n\r", ch);
 			return(FALSE);
 		    }
 		    if(!IS_AFFECTED(ch, AFF_WATERBREATH))
 		    {
 			send_to_char(
-				     "You would need to swim to go there.\n\r", ch);
+			    "You would need to swim to go there.\n\r", ch);
 			return FALSE;
 		    }
 		}
@@ -269,7 +269,7 @@ int RawMove(struct char_data *ch, int dir)
   
 	/*
 	  Movement in SECT_AIR
-	  */
+	*/
 	if ((from_here->sector_type == SECT_AIR) || 
 	    (to_here->sector_type == SECT_AIR)) {
 	    if((mount = MOUNTED(ch)) != 0)
@@ -277,7 +277,7 @@ int RawMove(struct char_data *ch, int dir)
 		if(!IS_AFFECTED(mount, AFF_FLYING))
 		{
 		    send_to_char(
-				 "Your mount would have to fly to go there!\n\r", ch);
+			"Your mount would have to fly to go there!\n\r", ch);
 		    return FALSE;
 		}
 	    }
@@ -291,7 +291,7 @@ int RawMove(struct char_data *ch, int dir)
   
 	/*
 	  Movement in SECT_UNDERWATER
-	  */
+	*/
 	if ((from_here->sector_type == SECT_UNDERWATER) || 
 	    (to_here->sector_type == SECT_UNDERWATER))
 	{
@@ -310,21 +310,24 @@ int RawMove(struct char_data *ch, int dir)
 	}
     }	
 
-    if (IsEncumbered(ch, &x)) {
-      x += 1;
-      need_movement *= x;
-      if (number(1, 3) == 1)
-        send_to_char("You tire quickly from being so overburdened.\n\r", ch);
+    if(IsEncumbered(ch, &x)) 
+    {
+	x += 1;
+	need_movement *= x;
+	if (number(1, 3) == 1)
+	    send_to_char("You tire quickly from being so overburdened.\n\r", ch);
     }
+    else if(IS_AFFECTED(ch, AFF_FREEACTION))
+	need_movement = 0;
 
-      if(IsRacialEnviro(ch,from_here,to_here,SECT_HILLS)    ||
-         IsRacialEnviro(ch,from_here,to_here,SECT_MOUNTAIN) ||
-         IsRacialEnviro(ch,from_here,to_here,SECT_FOREST))
-       {
+    if(IsRacialEnviro(ch,from_here,to_here,SECT_HILLS)    ||
+       IsRacialEnviro(ch,from_here,to_here,SECT_MOUNTAIN) ||
+       IsRacialEnviro(ch,from_here,to_here,SECT_FOREST))
+    {
         need_movement/=2; /* some races move better in their innate enviro */
         if (number(1, 10) > 7)
-          send_to_char("You take a deep breath and revel in your native surroundings.\n\r", ch);
-        }        
+	    send_to_char("You take a deep breath and revel in your native surroundings.\n\r", ch);
+    }        
 
     if (IS_SET(ch->mob_act, ACT_LIQUID))
         need_movement*=15; /* very expensive to move in this form */
@@ -389,8 +392,8 @@ int RawMove(struct char_data *ch, int dir)
     }
 
     /*
-     **  do something with track 
-     */
+    **  do something with track 
+    */
 
     if (ch->hunt_info && ch->desc)
     {

@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/04 05:07:15 $
-*  $Revision: 1.39 $
+*  $Date: 1998/12/15 22:13:46 $
+*  $Revision: 1.40 $
 ************************************************************************* */
 
 #include "config.h"
@@ -280,15 +280,8 @@ public:
 	mob->apply_saving_throw[3]=0;
 	mob->apply_saving_throw[4]=0;
 
-	/* put the char's original form in storage */
-	char_from_room(ch);
-	char_to_room(ch, ROOM_STORAGE);
-
 	/* stat the poly eating */
 	start_eating(mob);
-
-	/* switch into the mob */
-	push_character(ch, mob);
 
 	/* combine names of poly and player */
 	sprintf(buf, "%s %s", GET_IDENT(mob), GET_IDENT(ch));
@@ -314,10 +307,18 @@ public:
 	char_to_room(mob, room);
 
 	/* tell everybody about it */
+
 	act("$n's flesh melts and flows into the shape of $N",
 	    TRUE,ch,0,mob,TO_ROOM);
 	act("Your flesh melts and flows into the shape of $N",
 	    TRUE,ch,0,mob,TO_CHAR);
+
+	/* switch into the mob */
+	push_character(ch, mob);
+
+	/* put the char's original form in storage */
+	char_from_room(ch);
+	char_to_room(ch, ROOM_STORAGE);
 
 	WAIT_STATE(mob, PULSE_VIOLENCE*2);
     }

@@ -1,7 +1,10 @@
+#ifndef __RACE_H
+#define __RACE_H
+
 /*
-*  $Author: egreen $
-*  $Date: 1997/03/18 07:03:33 $
-*  $Revision: 1.4 $
+*  $Author: dwb $
+*  $Date: 1998/11/20 01:53:17 $
+*  $Revision: 1.5 $
 */
 
 /* player (and mob) races */
@@ -56,10 +59,14 @@
 #define RACE_RODENT	46
 #define RACE_GITHYANKI	47
 #define RACE_TREANT	48
-#define RACE_HALFOGRE   49
+#define RACE_HUMAAN     49
 #define RACE_SERPENT    50
 #define RACE_VAMPIRE	51
+#define RACE_HALFOGRE   52
 
+#define MAX_RACE	52
 
-#define MAX_RACE	51
+void StartVampire(room_data* rp);
+void StartVampire(char_data* ch);
 
+#endif

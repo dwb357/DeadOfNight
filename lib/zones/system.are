@@ -1,3 +1,4 @@
+#ROOMS
 #MOBILES
 #400
 elemental fire conjure_spell~
@@ -884,7 +885,7 @@ A fine mist fills the room.
 ~
 
 ~
-0 33556480 0 A 0
+2048 33556480 0 A 0
 1 20 20 1d4 1d3
 -1 0 0 51
 7 7 4 2048 8192 0
@@ -1981,3 +1982,5 @@ A fine druidic leather gorget lies waiting on the ground.
 9 1073742096 5 0
 20 20 0 0
 5 500 100
+#ZONE
+#SHOPS
