@@ -275,7 +275,7 @@ F
 
 ~
 #9013
-gargoyle ~
+gargoyle~
 a gargoyle~
 A gargoyle waits here in stony silence.
 ~
@@ -403,7 +403,7 @@ F
 
 ~
 #9019
-prisoner ~
+prisoner~
 a prisoner~
 A prisoner rests here waiting for death.
 ~
@@ -422,7 +422,7 @@ F
 
 ~
 #9020
-prisoner ~
+prisoner~
 a prisoner~
 A prisoner rests here waiting for death.
 ~
@@ -537,8 +537,8 @@ F
 
 ~
 #9026
-tara ~
-Tara ~
+tara~
+Tara~
 Tara is sleeping here.
 ~
 The guest of this room is Tara.  And really, don't wake her.  She has had
@@ -556,7 +556,7 @@ F
 
 ~
 #9027
-slave ~
+slave~
 a slave~
 A slave stands here with a downcast look in his eyes. 
 ~
@@ -655,7 +655,7 @@ F
 
 ~
 #9032
-alligator ~
+alligator~
 an alligator~
 An alligator gazes around warily as it swims along.
 ~
@@ -1210,7 +1210,7 @@ F
 
 ~
 #9059
-gargoyle ~
+gargoyle~
 a gargoyle~
 A gargoyle waits here in stony silence.
 ~
@@ -1232,7 +1232,7 @@ F
 
 ~
 #9060
-gargoyle ~
+gargoyle~
 a gargoyle~
 A gargoyle waits here in stony silence.
 ~
@@ -1270,7 +1270,7 @@ amils ring~
 Amil's Wedding Band~
 Amil's wedding band is here on the ground.
 ~
-use~
+~
 11 0 3 352
 0 0 0 0
 2 25000 25000
@@ -1292,7 +1292,7 @@ amils cloak~
 Amil's Cloak~
 A kingly cloak with the letter "A" boldly embroidered in the purple cloth.
 ~
-use~
+~
 9 0 131085 0
 10 10 0 0
 3 500 0
@@ -1307,7 +1307,7 @@ amils sword~
 Amil's Sword~
 A sword that hungers for blood lays here.
 ~
-use~
+~
 5 6 24577 0
 0 3 10 0
 15 60000 30000
@@ -1324,7 +1324,7 @@ amils dagger~
 Amil's Dagger~
 A dagger with an "A" carved into the pommel glints in the dirt.
 ~
-use~
+~
 5 33554688 57345 833
 10 3 6 12
 3 10000 5000
@@ -1345,7 +1345,7 @@ wedding silver ring~
 Gertrude's White-gold Wedding Band~
 Gertrude's wedding ring given to her by her  husband Ami lays here. 
 ~
-use~
+~
 11 33554688 3 352
 0 0 0 0
 1 25000 12500
@@ -1358,7 +1358,7 @@ A
 E
 a silver ring~
 Gertrude's wedding band given her by her adoring husband Amil. 
-The inscription reads:  "My love gives you strength". ~
+The inscription reads:  "My love gives you strength".~
 L
 30
 #9006
@@ -1366,7 +1366,7 @@ royal cloak~
 Gertrude's Royal Cloak~
 Gertrude's Royal Cloak lays here.
 ~
-use~
+~
 11 0 131085 0
 12 12 0 0
 3 5000 2500
@@ -1378,7 +1378,7 @@ E
 a cloak~
 Gertrude's cloak.  A royal blue cloak with the letter "G" boldly
 embroidered on the mantle.  The edges are of fine gold with silver
-stars across the hem. ~
+stars across the hem.~
 L
 25
 #9007
@@ -1386,7 +1386,7 @@ gertrudes dagger~
 Gertrude's Dagger~
 A dagger with a delicate look and a deadly feel lays here.
 ~
-use~
+~
 5 33554688 24577 4195152
 0 3 10 11
 5 20000 10000
@@ -1407,14 +1407,14 @@ gertrudes dragon wand~
 Gertrude's Wand~
 A dragon's eye with a "G" as its iris lies here. It is Gertrudes' wand.
 ~
-use~
+~
 3 64 16385 33554940
 10 106 5 5
 5 3000 1500
 E
 a wand~
 Gertrude's wand.  Made under a cloudless sky at midnight with the power
-of dragon's captured in its slim form. ~
+of dragon's captured in its slim form.~
 L
 20
 #9009
@@ -1422,7 +1422,7 @@ ringmail~
 a ringmail~
 Interwoven links of chain lie here.
 ~
-use~
+~
 9 4 9 43
 5 5 0 0
 40 1000 500
@@ -1439,7 +1439,7 @@ greatsword~
 a greatsword~
 A two-handed greatsword with the letter "A" embossed in the pommel.
 ~
-use~
+~
 5 536870916 8193 513
 0 2 6 0
 15 2000 0
@@ -1450,7 +1450,7 @@ helm~
 a helm~
 A large conical helmet with a bold purple plume lays here.
 ~
-use~
+~
 9 4 17 0
 5 5 0 0
 5 1500 750
@@ -1464,7 +1464,7 @@ the ogre's fishing pole
 ~
 The ogre's fishing pole lays here.
 ~
-use~
+~
 5 536871040 8193 0
 0 3 2 4
 20 500 100
@@ -1473,7 +1473,7 @@ A
 E
 fishing pole~
 Well to an ogre it's a fishing pole.  In reality it's a small green tree
-ripped from the ground. ~
+ripped from the ground.~
 L
 15
 #9013
@@ -1482,7 +1482,7 @@ a notched longsword
 ~
 A notched longsword much abused lays here.
 ~
-use~
+~
 5 65540 8193 0
 0 2 4 0
 10 1000 500
@@ -1493,7 +1493,7 @@ notched longsword~
 The notched longsword has seen much disuse.  Some dim-wit had gotten the
 idea that you could notch the blade each time a foe was killed.   It
 seems to have been a functional weapon though its questionable how much
-stress it can take. ~
+stress it can take.~
 L
 5
 #9014
@@ -1502,7 +1502,7 @@ the toilet paper
 ~
 A rolled up roll of paper lays crumpled here. 
 ~
-use~
+~
 8 128 16385 0
 0 0 0 0
 1 1 0
@@ -1519,7 +1519,7 @@ sword~
 the Sword of Stench~
 The sword only a fly could love lies here.
 ~
-use~
+~
 6 33554437 8193 0
 0 3 5 0
 30 10000 5000
@@ -1532,7 +1532,7 @@ sword~
 This sword has a perpetual stench on it from who knows what.  But it is
 functional, even beautiful in it's own way.  The sword is well balanced,
 with a jeweled encrusted pommel. It glows but there are dark stains on 
-the handle like someone had very dirty hands when handling it. ~
+the handle like someone had very dirty hands when handling it.~
 L
 21
 #9016
@@ -1540,7 +1540,7 @@ scroll~
 a scroll~
 A scroll of Culinary Delight lays here.
 ~
-use~
+~
 2 0 16385 0
 0 0 0 0
 2 1 0
@@ -1553,7 +1553,7 @@ cell key~
 a cell key~
 A cell key is here.
 ~
-use~
+~
 18 0 16385 0
 0 0 0 0
 1 0 0
@@ -1564,7 +1564,7 @@ gords key~
 Gord's Key~
 Gord's key lays in the dirt.
 ~
-use~
+~
 18 0 16385 0
 0 0 0 0
 1 0 0
@@ -1575,13 +1575,13 @@ longsword~
 a longsword~
 A longsword with the letter "A" lays here.
 ~
-use~
+~
 5 65540 8193 0
 0 2 5 0
 10 300 0
 E
 a longsword~
-It seems a functional weapon, lethal enough in capable hands.  Lucky for you there is nothing capable about these guards. ~
+It seems a functional weapon, lethal enough in capable hands.  Lucky for you there is nothing capable about these guards.~
 L
 5
 #9020
@@ -1589,7 +1589,7 @@ moat sign~
 a sign~
 A moat sign is stuck in the ground here. There are words written on it.
 ~
-use~
+~
 16 0 0 0
 0 0 0 0
 0 0 0
@@ -1604,7 +1604,7 @@ whip~
 a whip~
 A loverboy whip rests here.
 ~
-use~
+~
 5 130 8193 0
 0 6 3 2
 30 1000 500
@@ -1625,14 +1625,10 @@ eyepatch~
 the eyepatch~
 a black eyepatch
 ~
- use~
+~
 11 33554432 524289 0
 2 2 0 0
 1 15000 7500
-A
-29 524288
-A
-29 33554432
 E
 eyepatch~
 You wear it on your eye, its an eyepatch~
@@ -1643,7 +1639,7 @@ necklace~
 a necklace~
 the necklace of teeth
 ~
-use~
+~
 9 33554465 5 0
 5 5 0 0
 6 150000 75000
@@ -1661,7 +1657,7 @@ necromancers staff~
 the necromancers staff~
 The necromancers staff lies here. It hisses as you touch it.
 ~
-use~
+~
 3 33554432 16385 2147484156
 20 18 7 7
 15 10000 5000
@@ -1669,7 +1665,7 @@ E
 necromancers staff~
 The staff of the necromancer.  Dark runes run it's length.  A skull grins
 silently from atop the staff.  Demonic symbols adorn the wood painted in
-the blood of victims.  Scalps are tied beneath the skull. ~
+the blood of victims.  Scalps are tied beneath the skull.~
 L
 25
 #9025
@@ -1677,7 +1673,7 @@ cleaver~
 a cleaver~
 a large cleaver lays here.
 ~
-use~
+~
 5 536870912 40961 0
 0 3 5 5
 30 1000 500
@@ -1692,7 +1688,7 @@ clear salve~
 a clear solve~
 A clear solve with an "A" on it lays here.
 ~
-use~
+~
 10 64 16385 0
 12 44 0 0
 2 2000 1000
@@ -1706,14 +1702,14 @@ green flask~
 a green flask~
 A green flask with an "A" on it lays here.
 ~
-use~
+~
 10 16 16385 0
 19 85 0 0
 3 2000 1000
 E
 green flask~
 A green flask with what looks like herbal seeds floating in it.  Who
-knows what they will do to you.  Go ahead and try it. ~
+knows what they will do to you.  Go ahead and try it.~
 L
 30
 #9028
@@ -1721,7 +1717,7 @@ skyblue flask~
 a skyblue flask~
 A skyblue flask with an "A" on it lays here.
 ~
-use~
+~
 10 0 16385 0
 30 100 0 0
 4 5000 2500
@@ -1736,7 +1732,7 @@ small flask~
 a small flask~
 A small flask with an "A" on it lays here.
 ~
-use~
+~
 10 0 16385 0
 25 92 0 0
 2 2500 1250
@@ -1750,7 +1746,7 @@ large flask~
 a large flask~
 A large flask with an "A" on it lays here.
 ~
-use~
+~
 10 0 16385 0
 10 83 0 0
 5 3000 1500
@@ -1764,7 +1760,7 @@ waterskin~
 a waterskin~
 A waterskin with an "A" on it lays here.
 ~
-use~
+~
 17 0 2049 0
 16 16 0 0
 2 750 375
@@ -1776,7 +1772,7 @@ pincers~
 the pincers~
 Pincers that are covered in blood lay here.
 ~
-use~
+~
 5 4 8193 2147483648
 0 2 5 6
 9 1000 500
@@ -1792,7 +1788,7 @@ chest~
 a chest~
 A buried chest is here.
 ~
-use~
+~
 15 32 1 0
 0 0 0 0
 10000 0 0
@@ -1807,7 +1803,7 @@ prybar~
 a prybar~
 A prybar lays here.
 ~
-use~
+~
 18 0 16385 0
 0 0 0 0
 1 0 0
@@ -1816,11 +1812,11 @@ prybar~
 A prybar - rusted and pitted from it's time underwater.  This is the
 glint that you saw.  That's rather disappointing, isn't it?~
 #9035
-dragon blood   ~
+dragon blood~
 dragons blood~
 Dottie's Dragons Blood is here for your culinary delight.
 ~
-use~
+~
 17 0 16385 0
 5 5 13 0
 1 100 0
@@ -1835,7 +1831,7 @@ dotties special~
 Dottie's Special Brew~
 Dottie's Special Brew lays here.
 ~
-use~
+~
 17 0 16385 0
 3 3 3 0
 1 10 0
@@ -1844,7 +1840,7 @@ dotties ale~
 a bottle of Dottie's Ale~
 A bottle of Dottie's Ale lays here.
 ~
-use~
+~
 17 0 16385 0
 2 2 5 0
 1 10 0
@@ -1853,7 +1849,7 @@ dotties soup~
 a bowl of Dottie's Soup~
 A bowl of Dottie's Soup lays here.
 ~
-use~
+~
 19 0 16385 0
 8 0 0 0
 1 15 0
@@ -1862,7 +1858,7 @@ dotties stew~
 a bowl of Dottie's Stew~
 A bowl of Dottie's Stew lays here.
 ~
-use~
+~
 19 0 16385 0
 8 0 0 0
 1 5 0
@@ -1878,7 +1874,7 @@ interrupted in their afternoon tryst.  Maybe you should leave NOW!
 ~
 0 67592 0
 D2
-The large doors leading back out to the library. ~
+The large doors leading back out to the library.~
 ~
 7 9000 9001
 S
@@ -1942,17 +1938,17 @@ an entryway.  A bench sits invitingly between two majestic oak trees.
 ~
 0 32 0
 D0
-Large hardwood doorway with the letter 'A' carved in Giant Script. ~
+Large hardwood doorway with the letter 'A' carved in Giant Script.~
 ~
 3 0 9006
 D1
 An open archway leads out to the bridge over a moat.  The soft breeze
-constantly blows in as you stand in the doorway. ~
+constantly blows in as you stand in the doorway.~
 ~
 1 0 9004
 D2
 Large hardwood doors closed before you with the letter 'A' carved in
-giant script in the door. ~
+giant script in the door.~
 ~
 3 0 9007
 D3
@@ -2037,12 +2033,12 @@ D3
 D4
 Stone steps in utter darkness meet your eyes.  You just cannot penetrate
 the gloom of this tower.  It's an obvious watchtower, the question is
-what's up there? ~
+what's up there?~
 ~
 1 0 9008
 S
 #9007
-SE Barracks ~
+SE Barracks~
   These barracks open before you and you see the guards sleeping like
 babies.  It's probably as well their captain isn't around to see this.
 Four cots setup as two bunk beds sit against the wall.  A darkened
@@ -2091,8 +2087,8 @@ is not shared by these monsters.  They attack with sickening speed.
 ~
 0 16393 0
 D4
-The ancient passage of those who would tend the rocky guardians. ~
-Portcullis ~
+The ancient passage of those who would tend the rocky guardians.~
+Portcullis~
 72 0 9014
 D5
 The small gleam of light at the bottom of the stairs is a glorious sight
@@ -2112,7 +2108,7 @@ appearance really isn't amusing to you.
 D3
 If you really, REALLY want to enter that moat again, go ahead. Just
 remember, most monsters have Some friends, do you really want to meet
-that dragons friend? ~
+that dragons friend?~
 ~
 1 0 9064
 S
@@ -2129,7 +2125,7 @@ The door, heavy as it is, silently swings back open to the guard room.~
 3 0 9006
 S
 #9012
-Throne room ~
+Throne room~
   Twin majestic doors open and you see the heart of this castle.  YES,
 you have discovered the great "throne room" of King Amil. Two carefully
 dug latrines meet your gaze, most lovingly constructed.  A rack of
@@ -2144,7 +2140,7 @@ Did we mention one door being closed...and oops, it opened. Oh well.
 D1
 Great majestic double doors leaving this little fun house.  Now you know
 the doors have two purposes.  For some little privacy and to keep the
-flies out of the rest of the castle. ~
+flies out of the rest of the castle.~
 double doors~
 3 0 9007
 D3
@@ -2179,7 +2175,7 @@ climb back to their watchful embrace.~
 72 0 9009
 S
 #9015
-Brazier ~
+Brazier~
   The brazier is full of hot coals.  Are you STUPID?  The ashes of those
 unwilling unfortunates preceding you swirl up in a cloud of dust... but
 what half wit would enter a burning brazier on purpose?? 
@@ -2226,7 +2222,7 @@ east or west.
 ~
 0 13 0
 D1
-A corridor leading to small lighted room. ~
+A corridor leading to small lighted room.~
 ~
 1 0 9018
 D3
@@ -2235,7 +2231,7 @@ A corridor leading a small lighted room.~
 1 0 9019
 D4
 The way back is up the stairs.  The cool breeze and bubbling fountain are
-at the end of the light above.  ~
+at the end of the light above.~
 ~
 1 0 9002
 S
@@ -2250,7 +2246,7 @@ and sit awaiting orders.
 ~
 0 9 0
 D0
-A large iron door with a small barred window. ~
+A large iron door with a small barred window.~
 ~
 7 9017 9020
 D2
@@ -2263,7 +2259,7 @@ The corridor to the stairwell, use it~
 1 0 9017
 S
 #9019
-W Guard room ~
+W Guard room~
   Three guards look sullenly at you as enter.  The room is a functional
 small guard room.  It has block walls with iron doors attached.  One
 small table sits in the middle of the floor with a single candle lit. 
@@ -2277,11 +2273,11 @@ A large iron door with barred window~
 ~
 7 9017 9024
 D1
-A corridor leading to the stairwell home. Use it. ~
+A corridor leading to the stairwell home. Use it.~
 ~
 1 0 9017
 D2
-A large iron door with a small barred window. ~
+A large iron door with a small barred window.~
 ~
 7 9017 9025
 D5
@@ -2290,23 +2286,23 @@ The way down is NOT a good idea.  But if you like pain...~
 9 0 9016
 S
 #9020
-NE Cellroom ~
+NE Cellroom~
   Dark, dank, infested, and stinks.  Oh, and the killer heat is really
 annoying now.  Yes, it's definitely a jail cell.  Of course, the prisoner
 sitting there cowering from you should also be a hint.  
 ~
 0 9 0
 D2
-The iron door is open for you to retreat. ~
+The iron door is open for you to retreat.~
 ~
 7 9017 9018
 D3
-Another iron door, similar to first. ~
+Another iron door, similar to first.~
 ~
 7 9017 9022
 S
 #9021
-SE Cellroom ~
+SE Cellroom~
   Dark, dank, infested, and stinks.  Oh, and the killer heat is really
 annoying now.  Yes, it's definitely a jail cell.  Of course, the prisoner
 sitting there cowering from you should also be a hint.  
@@ -2338,7 +2334,7 @@ Yes, a cell~
 7 9017 9024
 S
 #9023
-S Cellroom ~
+S Cellroom~
   Dark, dank, infested, and stinks.  Oh, and the killer heat is really
 annoying now.  Yes, it's definitely a jail cell.  Of course, the prisoner
 sitting there cowering from you should also be a hint.  
@@ -2354,7 +2350,7 @@ Yes, another celldoor~
 7 9017 9025
 S
 #9024
-NW Cellroom ~
+NW Cellroom~
   Dark, dank, infested, and stinks.  Oh, and the killer heat is really
 annoying now.  Yes, it's definitely a jail cell.  Of course, the prisoner
 sitting there cowering from you should also be a hint.  
@@ -2371,18 +2367,18 @@ rooms.~
 7 9017 9019
 S
 #9025
-SW Cellroom ~
+SW Cellroom~
   Dark, dank, infested, and stinks.  Oh, and the killer heat is really
 annoying now.  Yes, it's definitely a jail cell.  Of course, the prisoner
 sitting there cowering from you should also be a hint.  
 ~
 0 9 0
 D0
-The iron door opens to the guards. ~
+The iron door opens to the guards.~
 ~
 7 9017 9019
 D1
-Another iron door to yet more cells ~
+Another iron door to yet more cells~
 ~
 7 9017 9023
 S
@@ -2396,7 +2392,7 @@ down.
 0 16397 -1 30 9027 1 0
 S
 #9027
-Laundry Bottom ~
+Laundry Bottom~
   You hit the bottom of the chute with a thud.  After you regain
 consciousness you thank your stars that last turn broke your fall
 somewhat before hitting the stone floors. Unfortunately what you see is
@@ -2415,11 +2411,11 @@ great beauties came to be.
 ~
 0 8 0
 D4
-Landing above grand stairway ~
+Landing above grand stairway~
 ~
 64 0 9029
 D5
-The way back to the Greathall ~
+The way back to the Greathall~
 ~
 64 0 9002
 S
@@ -2432,15 +2428,15 @@ masse or there is a kitchen to the west.
 ~
 0 8 0
 D0
-Meeting Hall ~
+Meeting Hall~
 ~
 3 0 9030
 D1
-Oak doorway to the Guest room ~
+Oak doorway to the Guest room~
 ~
 3 0 9036
 D2
-An oak doorway leading to a guest room. ~
+An oak doorway leading to a guest room.~
 ~
 3 0 9034
 D3
@@ -2453,7 +2449,7 @@ The stairs wind invitingly below you~
 64 0 9028
 S
 #9030
-Meeting Hall ~
+Meeting Hall~
   Looks like the round table knights could fit around this table - twice,
 though i doubt they would feel very welcome.  This monster table is where
 Amil carries on affairs of state, with actual Thrones for himself and
@@ -2472,7 +2468,7 @@ A closed door~
 3 0 9031
 S
 #9031
-Necromancer's Room ~
+Necromancer's Room~
   One of the keys to Amil's successful takeover of this castle was the
 fine work of the Necromancer.  His room is dark, with great shades over
 the windows.  With squinting, the little that you see is not encouraging. 
@@ -2482,22 +2478,22 @@ parts, and a necklace of teeth adorn this mage.
 ~
 0 18445 0
 D1
-The closed door to the meeting hall. ~
+The closed door to the meeting hall.~
 ~
 3 0 9030
 S
 #9032
-Kitchen ~
+Kitchen~
   Pots, pans, road kill.....big guys with cleavers, yep it's a kitchen!  
 ~
 0 8 0
 D1
 The arched doorway to the landing.  Don't you WISH they would build a
-door? ~
+door?~
 ~
 1 0 9029
 D2
-The doorway to the pantry. ~
+The doorway to the pantry.~
 ~
 3 0 9033
 S
@@ -2514,7 +2510,7 @@ Doorway to kitchen~
 3 0 9032
 S
 #9034
-Guest Room ~
+Guest Room~
   A guest room.  The bed is serviceable.  The room is actually sporting a
 bookcase and a table.  There is dust on the bookcase, apparently this
 castle does not attract the headiest guests. 
@@ -2527,12 +2523,12 @@ The doorway back to the landing.  SO nice of you to visit.~
 D1
 Not all guests want to visit the nearest tree, a toiletry is here for use
 of the guests, while a harried servants crew of slaves labors to keep the
-water more or less ready for their guests.  ~
+water more or less ready for their guests.~
 ~
 3 0 9035
 S
 #9035
-Bathroom ~
+Bathroom~
   A functional working bathroom. Who would have figured?  The water for a
 bath basin is kept filled, a drinking pitcher fills itself (to those who
 see slaves carrying buckets on their backs as invisible ), and the
@@ -2542,17 +2538,17 @@ want to know where.
 0 8 0
 D0
 Doorway to the North Guestroom. It's big of course. It's closed
-thankfully, and if you want to use it, use it. ~
+thankfully, and if you want to use it, use it.~
 ~
 3 0 9036
 D3
 The doorway to the West Guestroom.  It's a functional doorway, huge,
-creaky and ready for use. ~
+creaky and ready for use.~
 ~
 3 0 9034
 S
 #9036
-Guestroom ~
+Guestroom~
   A guest room.  The bed is serviceable.  The room is actually sporting a
 bookcase and a table.  There is dust on the bookcase, apparently this
 castle does not attract the headiest guests.  Please DO NOT enter that
@@ -2573,7 +2569,7 @@ The exit door to the landing.~
 3 0 9029
 S
 #9037
-Gord's Potion Shop ~
+Gord's Potion Shop~
   Well Gord doesn't look overly happy to see you, is not much on service,
 but he makes some mean potions. The room is a shop with simple shelves,
 way too hot,  and  Gord picks his nose while tasting his potions. 
@@ -2595,12 +2591,12 @@ loves to pinch an inch, and ain't too picky if its male  or female.
 0 526392 0
 D0
 Hope Dottie's's didn't tie you up too much, cause it still sounds like
-the torturer has returned after a visit from the necromancer. ~
+the torturer has returned after a visit from the necromancer.~
 ~
 3 0 9016
 S
 #9039
-Moat ~
+Moat~
   The water of the moat is stale and stagnant.  The water sluice can be
 raised to allow fresh river water in, but it has not been opened in many
 months.  Primarily the concern is keeping what is in the moat where it is
@@ -2610,7 +2606,7 @@ not the only creature here that can kill you!
 ~
 0 0 6
 D0
-Moat ~
+Moat~
 ~
 0 0 9040
 D2
@@ -2619,7 +2615,7 @@ The moat~
 1 0 9005
 S
 #9040
-Moat ~
+Moat~
   The water of the moat is stale and stagnant.  The water sluice can be
 raised to allow fresh river water in, but it has not been opened in many
 months.  Primarily the concern is keeping what is in the moat where it is
@@ -2638,7 +2634,7 @@ The moat~
 1 0 9042
 S
 #9041
-The moat bottom ~
+The moat bottom~
   Ack...You're yanked underwater......It's dark... Bones crunch under you
 as you hit the bottom.... It's so cold.
 ~
@@ -2649,7 +2645,7 @@ The moat~
 1 0 9042
 S
 #9042
-The moat ~
+The moat~
   Breaking the surface you start to realize what a bad idea this moat
 swim can be. The water is no less cold and putrid, but it feels wonderful
 after your close escape.
@@ -2665,7 +2661,7 @@ The moat~
 1 0 9043
 S
 #9043
-Moat ~
+Moat~
   The water of the moat is stale and stagnant.  The water sluice can be
 raised to allow fresh river water in, but it has not been opened in many
 months.  Primarily the concern is keeping what is in the moat where it is
@@ -2708,7 +2704,7 @@ closes over you.
 0 1 -1 15 9046 1 6
 S
 #9046
-The whirlpool ~
+The whirlpool~
   Mercifully as you swirl faster you pass out... 
 ~
 0 1 -1 15 9047 1 6
@@ -2720,7 +2716,7 @@ in increasing speed..
 ~
 0 1 6
 D0
-A gush of water and you end up in an underground pool. ~
+A gush of water and you end up in an underground pool.~
 ~
 1 0 9048
 S
@@ -2767,7 +2763,7 @@ The pool~
 1 0 9048
 S
 #9051
-The mountain   ~
+The mountain~
   You awake after a nearly disastrous trip through the geyser.  Having
 been thrown like a doll from it's depths you have been tossed into a
 natural fissure.   The rock ceiling has done all but crack your head.  
@@ -2792,7 +2788,7 @@ covering this natural cavern you find......
 ~
 0 9 0
 D1
-Cavern ~
+Cavern~
 ~
 1 0 9051
 D3
@@ -2801,7 +2797,7 @@ Exit~
 1 0 9010
 S
 #9053
-Moat ~
+Moat~
   The water of the moat is stale and stagnant.  The water sluice can be
 raised to allow fresh river water in, but it has not been opened in many
 months.  Primarily the concern is keeping what is in the moat where it is
@@ -2815,12 +2811,12 @@ the bridge~
 ~
 1 0 9005
 D2
-The moat ~
+The moat~
 ~
 1 0 9054
 S
 #9054
-Moat ~
+Moat~
   The sluice gate to the south is closed. The moat winds around the
 castle in its eternal vigil. 
 ~
@@ -2856,7 +2852,7 @@ The moat~
 9 0 9054
 S
 #9056
-Moat ~
+Moat~
   The water of the moat is stale and stagnant.  The water sluice can be
 raised to allow fresh river water in, but it has not been opened in many
 months.  Primarily the concern is keeping what is in the moat where it is
@@ -2866,7 +2862,7 @@ not the only creature here that can kill you!
 ~
 0 0 6
 D1
-The moat ~
+The moat~
 ~
 1 0 9054
 D3
@@ -2879,7 +2875,7 @@ The shelf~
 1 0 9063
 S
 #9057
-Moat ~
+Moat~
   The water of the moat is stale and stagnant.  The water sluice can be
 raised to allow fresh river water in, but it has not been opened in many
 months.  Primarily the concern is keeping what is in the moat where it is
@@ -2898,7 +2894,7 @@ The moat~
 1 0 9061
 S
 #9058
-Moat ~
+Moat~
   The water speeds to the north.  In stagnant water this shouldn't
 happen.
 ~
@@ -2913,7 +2909,7 @@ The moat~
 1 0 9057
 S
 #9059
-Moat ~
+Moat~
   The water speeds to the south.  In stagnant water this shouldn't
 happen. 
 ~
@@ -2928,7 +2924,7 @@ The moat~
 1 0 9045
 S
 #9060
-Moat ~
+Moat~
   The water of the moat is stale and stagnant.  The water sluice can be
 raised to allow fresh river water in, but it has not been opened in many
 months.  Primarily the concern is keeping what is in the moat where it is
@@ -2947,7 +2943,7 @@ The moat~
 1 0 9044
 S
 #9061
-Moat ~
+Moat~
   The water of the moat is stale and stagnant.  The water sluice can be
 raised to allow fresh river water in, but it has not been opened in many
 months.  Primarily the concern is keeping what is in the moat where it is
@@ -2966,7 +2962,7 @@ The moat~
 1 0 9062
 S
 #9062
-Moat ~
+Moat~
   The water of the moat is stale and stagnant.  The water sluice can be
 raised to allow fresh river water in, but it has not been opened in many
 months.  Primarily the concern is keeping what is in the moat where it is
@@ -2980,7 +2976,7 @@ The moat~
 ~
 1 0 9061
 D3
-The moat ~
+The moat~
 ~
 1 0 9057
 S
@@ -3002,7 +2998,7 @@ The moat~
 1 0 9056
 S
 #9064
-Moat ~
+Moat~
   The water of the moat is stale and stagnant.  The water sluice can be
 raised to allow fresh river water in, but it has not been opened in many
 months.  Primarily the concern is keeping what is in the moat where it is
@@ -3016,7 +3012,7 @@ the bridge~
 ~
 1 0 9010
 D3
-The moat ~
+The moat~
 ~
 1 0 9005
 S
@@ -3034,7 +3030,7 @@ S
 0
 0
 0
-%s Illiterate?  Try LIST! ~
+%s Illiterate?  Try LIST!~
 %s Let's review. You buy what I have, sell what you HAVE -got it?~
 %s I think you're very confused...you part ogre?~
 %s That is too expensive for me - Try a wizard!~
