@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 03:56:40 $
-*  $Revision: 1.41 $
+*  $Date: 1997/10/02 03:01:15 $
+*  $Revision: 1.42 $
  ************************************************************************* */
 
 #include "config.h"
@@ -387,8 +387,9 @@ void affected_type::init(
     m_type = aff_type;
     m_next = 0;
 
-    if(spell_type == SPELL_TYPE_SPELL ||
-       spell_type == SPELL_TYPE_SONG)
+    if((spell_type == SPELL_TYPE_SPELL ||
+       spell_type == SPELL_TYPE_SONG) &&
+       (IS_PC(caster) || (holder == caster)))
     {
 	m_duration = 0;
 	m_mana_cost = mana_cost;
