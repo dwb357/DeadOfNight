@@ -86,3 +86,14 @@ create CGuild
 	name	"Inner Sanctum"
 	master	"Rizzen"
 end
+create CGuild
+        number 24
+        name    "Cavaliers"
+        master  "Banzai"
+end
+create CGuild
+        number 25
+        name    "Bregan D'aerthe"
+        master  "Jarlaxle"
+end
+
