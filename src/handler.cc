@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/16 07:28:51 $
-*  $Revision: 1.52 $
+*  $Date: 1998/08/15 06:10:46 $
+*  $Revision: 1.53 $
  ************************************************************************* */
 
 #include "config.h"
@@ -349,7 +349,7 @@ void bit_affect_from_char(struct char_data* ch, long bits)
 	for(int i = 0 ; i < hjp->count() ; ++i)
 	    if(hjp->bitvector(i) & bits)
 	    {
-		hjp->expire();
+		delete hjp;
 		break;
 	    }
     }
