@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/02/16 07:22:32 $
-*  $Revision: 1.35 $
+*  $Date: 1999/03/05 06:56:14 $
+*  $Revision: 1.36 $
 */
 #include "config.h"
 
@@ -644,6 +644,14 @@ void do_charge(char_data *ch, char *argument, int cmd)
 
 	if(!RawMove(ch, dir))
 	    return;
+
+	if(GET_MOVE(ch) < 25 )
+	{
+	    send_to_char("You're far too tired to be charging about.\n\r", ch);
+	    return;
+	}
+	else // charge em some movement
+	    use_move( ch, 20 );
 
 	int now_in = ch->in_room;
 
