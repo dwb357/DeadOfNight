@@ -1833,7 +1833,7 @@ regain Mana faster! AGE also plays a part in mana recovery.
 See also: ATTRIBUTES, CONSTITUTION, SLEEP, REST, AGE
 
 #
-"HIT POINTS"
+"HIT POINTS", "HP"
 
   This is the most important of all stats, it represents your physical
 health.  When your hits get to 0 or below, you most likely will die,
