@@ -3,9 +3,9 @@
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/04/02 01:58:34 $
-*  $Revision: 1.67 $
+*  $Author: egreen $
+*  $Date: 1996/04/03 07:23:58 $
+*  $Revision: 1.68 $
 ************************************************************************* */
 
 #include "config.h"
@@ -968,6 +968,13 @@ void do_goto(struct char_data *ch, char *argument, int cmd)
   
     if (ch->fighting)
 	stop_fighting(ch);
+
+    if(MOUNTED(ch))
+	Dismount(ch, MOUNTED(ch), POSITION_STANDING);
+
+    if(RIDDEN(ch))
+	Dismount(RIDDEN(ch), ch, POSITION_STANDING);
+    
     char_from_room(ch);
     char_to_room(ch, location);
   
@@ -1535,9 +1542,11 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	append_to_string_block(&sb, "Extra flags: ");
 	sprintbit(j->extra_flags,extra_bits,buf);
 	append_to_string_block(&sb, buf);
-	append_to_string_block(&sb, "\n\r");
 
-	append_to_string_block(&sb, "Restrictions: ");
+	sprintf(buf, "\n\rLevel: %d  ", j->level);
+	append_to_string_block(&sb, buf);
+	
+	append_to_string_block(&sb, "Restrs: ");
 	sprintbit(j->rest_flags, rest_bits, buf);
 	append_to_string_block(&sb, buf);
 	append_to_string_block(&sb, "\n\r");
@@ -1549,9 +1558,6 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		j->cont_weight);
 	append_to_string_block(&sb, buf);
       
-	sprintf(buf, "Level: %d  ", j->level);
-	append_to_string_block(&sb, buf);
-	
 	if(room_of_object(j))
         {
 	    sprintf(buf2, "In room: %d", room_of_object(j));

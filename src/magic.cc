@@ -2,9 +2,9 @@
 *  file: newmagic.c , Implementation of spells.           Forbidden Lands *
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
-*  $Author: egreen $
-*  $Date: 1996/04/03 07:23:59 $
-*  $Revision: 1.32 $
+*  $Author: dwb $
+*  $Date: 1996/04/08 02:21:33 $
+*  $Revision: 1.33 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2088,6 +2088,18 @@ void spell_word_of_recall(byte level, struct char_data *ch, int type,
     return;
   }
     
+  if(MOUNTED(ch))
+  {
+      send_to_char("Better get off this beast first.\n\r", ch);
+      return;
+  }
+  
+  if(RIDDEN(ch))
+  {
+      send_to_char("Better lose the deadweight first.\n\r", ch);
+      return;
+  }
+  
   act("$n disappears in a puff of smoke!", TRUE, ch, 0, 0, TO_ROOM);
   char_from_room(ch);
   char_to_room(ch, location);
