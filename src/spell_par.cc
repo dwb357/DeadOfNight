@@ -432,7 +432,7 @@ void say_spell( char_data *ch, spell_info* spell) {
 
     CHAR_IN_GDLIST(temp_char, real_roomp(ch->in_room)->people) {
         if(temp_char != ch) {
-	    if(IS_RECOGNIZED(temp_char, spell->skill))
+	    if(!IS_RECOGNIZED(temp_char, spell->skill))
                 act(buf2, false, ch, 0, temp_char, TO_VICT);
             else
                 act(buf, false, ch, 0, temp_char, TO_VICT);
