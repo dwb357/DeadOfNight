@@ -2,8 +2,8 @@
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:29 $
-*  $Revision: 1.100 $
+*  $Date: 2002/01/18 15:54:48 $
+*  $Revision: 1.101 $
 */
 
 #include "config.h"
@@ -137,11 +137,25 @@ void hide_test(char_data *ch, int cmd) {
                         337 /*display*/, 222 /*nohassle*/, 338 /*aggressive*/,
                         347 /*notell*/,
                         0};
+    static int sneak_legal[] = {1,2,3,4,5,6, /*directions*/
+                        7, /*enter*/
+                        103, /*leave*/
+                        0};
 
 
     if (!IS_AFFECTED(ch, AFF_HIDE) || affected_by_spell(ch, SKILL_CHAMELEON)
             || affected_by_spell(ch, SKILL_CAMOUFLAGE))
         return;
+        
+    /* special case for inside do_move */
+    if (IS_AFFECTED(ch, AFF_SNEAK) && (cmd == 0))
+        return; 
+        
+    /* special sneak protected command list */
+    if (IS_AFFECTED(ch, AFF_SNEAK))
+        for (const int* ptr = sneak_legal ; *ptr ; ++ptr)
+            if(*ptr == cmd)
+                return;
 
     for(const int* ptr = legal ; *ptr ; ++ptr)
         if(*ptr == cmd)
