@@ -1,4 +1,5 @@
 .gdbinit
+.gdb_history
 spell_glue.inc
 system.h
 obj
