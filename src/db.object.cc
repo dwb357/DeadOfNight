@@ -63,10 +63,7 @@ obj_data* parse_object(FILE* obj_f, int nr);
 DEFINE_CLASS(obj_data);
 
 obj_data*       FindObject(GAMEDATA id) {
-    game_data* temp = game_data::FindGame(id);
-    if (temp && typeid(*temp)==typeid(obj_data))
-        return (obj_data*) temp;
-    return NULL;
+    return dynamic_cast<obj_data*>(game_data::FindGame(id));
 }
 
 void boot_objects(const char* file) {

@@ -79,10 +79,7 @@ void ComputeExp(char_data* mob);
 DEFINE_CLASS(char_data);
 
 char_data*      FindChar(GAMEDATA id) {
-    game_data* temp = game_data::FindGame(id);
-    if (temp && typeid(*temp)==typeid(char_data))
-        return (char_data*) temp;
-    return NULL;
+    return dynamic_cast<char_data*>(game_data::FindGame(id));
 }
 
 void boot_mobiles(const char* file) {
