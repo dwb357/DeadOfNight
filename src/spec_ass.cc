@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/07 05:06:15 $
-*  $Revision: 1.69 $
+*  $Date: 1999/03/07 06:43:47 $
+*  $Revision: 1.70 $
 **************************************************************************/
 
 #include "config.h"
@@ -100,9 +100,6 @@ mob_proc_associations[] =
 #endif
     MAKE_PROC(herohunter, interestIdle | interestDelete),
     MAKE_PROC(janitor, interestIdle),
-#ifdef JAVA
-    MAKE_PROC(java, interestCreate | interestInit),
-#endif
     MAKE_PROC(jugglernaut, interestIdle),
 #ifdef TROG_SHAMAN
     MAKE_PROC(keystone, interestIdle | interestCombat),
@@ -159,7 +156,10 @@ mob_proc_associations[] =
     MAKE_PROC(WeaponGuy, interestReceive),
     MAKE_PROC(web_slinger, interestCombat),
     MAKE_PROC(wild_undead, interestIdle | interestCombat | interestFume),
-    MAKE_PROC(vampire_mist, interestCommand)
+    MAKE_PROC(vampire_mist, interestCommand),
+#ifdef JAVA
+    { "java", (MobOccurHandler) java, interestCreate | interestInit }
+#endif
 };
 const int	mob_proc_count = (sizeof(mob_proc_associations) /
 				  sizeof(*mob_proc_associations));
@@ -178,14 +178,14 @@ obj_proc_associations[] =
     MAKE_PROC(atm_machine, interestCommand),
     MAKE_PROC(board, interestCommand | interestInit),
     MAKE_PROC(book, interestCommand | interestCreate | interestDelete),
-#ifdef JAVA
-    MAKE_PROC(java, interestCreate | interestInit),
-#endif
     MAKE_PROC(nodrop, interestCommand),
     MAKE_PROC(obj_hero_ring, interestCommand),
     MAKE_PROC(soap, interestCommand),
     MAKE_PROC(range_gate,
-	      interestInit | interestCommand | interestFree | interestClone)
+	      interestInit | interestCommand | interestFree | interestClone),
+#ifdef JAVA
+    { "java", (ObjOccurHandler) java, interestCreate | interestInit }
+#endif
     };
 const int	obj_proc_count = (sizeof(obj_proc_associations) /
 				  sizeof(*obj_proc_associations));
@@ -204,16 +204,16 @@ room_proc_associations[] =
     MAKE_PROC(dump, interestCommand | interestLeft),
     MAKE_PROC(forge, interestHuh),
     MAKE_PROC(god_protected, 0),
-#ifdef JAVA
-    MAKE_PROC(java, interestCreate | interestInit),
-#endif
     MAKE_PROC(kill_shift, interestCommand),
     MAKE_PROC(password, interestInit | interestCommand | interestHuh | interestFree),
     MAKE_PROC(pawnshop, interestCommand),
     MAKE_PROC(pet_shops, interestCommand),
     MAKE_PROC(pray_for_items, interestCommand),
     MAKE_PROC(room_saver, interestDropped | interestPicked | interestDelete | interestCreate),
-    MAKE_PROC(womb, interestCommand | interestHuh | interestEnter | interestLeft)
+    MAKE_PROC(womb, interestCommand | interestHuh | interestEnter | interestLeft),
+#ifdef JAVA
+    { "java", (RoomOccurHandler) java, interestCreate | interestInit }
+#endif
     };
 const int	room_proc_count = (sizeof(room_proc_associations) /
 				   sizeof(*room_proc_associations));

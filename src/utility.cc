@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/06/29 19:54:03 $						  *
-*  $Revision: 1.134 $							  *
+*  $Date: 1999/06/29 20:43:11 $						  *
+*  $Revision: 1.135 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -18,6 +18,7 @@
 #include <sys/stat.h>
 #include <stdarg.h>
 #include <fstream.h>
+#include <errno.h>
 
 #include "structs.h"
 #include "spells.h"

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/06 20:13:28 $
-*  $Revision: 1.72 $
+*  $Date: 1999/06/29 20:43:08 $
+*  $Revision: 1.73 $
  */
 
 #include "config.h"
@@ -46,7 +46,6 @@
 #include "CAliases.h"
 #include "util_num.h"
 
-#include <string>
 #include "CTaggedFile.h"
 #include "CTaggedFactory.h"
 
@@ -1182,6 +1181,7 @@ void SetAttributes(char_data* mob)
     }
 }
 
+#if defined(__GLIBC_MINOR__) && (__GLIBC_MINOR__ < 1)
 /*
  * explicit template instantiations for the string class
  */
@@ -1190,4 +1190,5 @@ void SetAttributes(char_data* mob)
 template class basic_string<char>;
 template class string_char_traits<char>;
 template istream& operator>>(istream&, basic_string<char>);
+#endif
 

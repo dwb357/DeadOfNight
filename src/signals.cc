@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:12 $
-*  $Revision: 1.7 $
+*  $Date: 1999/06/12 09:17:05 $
+*  $Revision: 1.8 $
 ************************************************************************* */
 
 #include "config.h"
@@ -17,6 +17,7 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
+#include <unistd.h>
     
 #include "structs.h"
 #include "comm.h"
@@ -144,7 +145,7 @@ void logsig(int signo)
 /* borrowed from Sloth */
 void panic_save(int signo)
 {
-    static interlock = 0;
+    static int interlock = 0;
     
     struct descriptor_data *i;
     char_data *c;

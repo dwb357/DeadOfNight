@@ -6,8 +6,8 @@
 *  Usage: Contains routines to handle separate processes
 *
 *  $Author: dwb $
-*  $Date: 1997/12/10 00:45:29 $
-*  $Revision: 1.11 $
+*  $Date: 1999/03/05 06:56:11 $
+*  $Revision: 1.12 $
 ************************************************************************ */
 
 #include "config.h"
@@ -24,6 +24,9 @@
 #if USE_errno
 #include <errno.h>
 #endif
+
+#include <sys/types.h>
+#include <sys/socket.h>
 
 #include "structs.h"
 #include "process.h"
