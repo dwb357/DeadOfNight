@@ -16,6 +16,7 @@ D1
 ~
 ~
 0 0 7951
+
 D2
 ~
 ~
@@ -342,7 +343,7 @@ D0
 ~
 3 0 7953
 P
-house -limited=45 hollywood
+house -limited=45 lee
 S
 #7966
 2152 Vilas Road~
@@ -945,7 +946,7 @@ use~
 0 0 0 0
 1 200000 1
 #7951
-hollywood mortal key 2144~
+lee mortal key 2144~
 a Pangaean key~
 A key of Pangaean make lies here.
 ~
