@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:13 $
-*  $Revision: 1.72 $
+*  $Author: smith $
+*  $Date: 2002/06/23 04:42:18 $
+*  $Revision: 1.73 $
 */
 #include "system.h"
 
@@ -914,7 +914,7 @@ public:
 
         // if they still exist and they took some damage stupid 'em up
         // for awhile.
-        if(FindChar(id) == victim && hp != GET_HIT(victim)) {
+        if(FindChar(id) == victim && hp != GET_HIT(victim) && victim->live()) {
             MakeAffect(ch, victim, type, SONG_BRAIN_DAMAGE, 3, 0,
                        APPLY_INT, -(level + 9) / 10, 0,
                        APPLY_LAST);
