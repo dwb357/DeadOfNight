@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/04/15 05:23:29 $
-*  $Revision: 1.35 $
+*  $Date: 2001/04/21 13:56:33 $
+*  $Revision: 1.36 $
 ************************************************************************* */
 
 #include "config.h"
@@ -158,7 +158,7 @@ bool get_object(char_data* ch,
 	return FALSE;
 
     // bypass normal carrying restrictions for money
-    if(obj->type_flag != ITEM_MONEY) 
+    if(obj->type_flag != ITEM_MONEY&&!IS_GOD(ch)) 
     {
 	if ((IS_CARRYING_N(ch) + 1) > CAN_CARRY_N(ch)) 
 	{
