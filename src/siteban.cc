@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/16 20:04:20 $
+*  $Revision: 1.41 $
 ************************************************************************* */
 
 #include "system.h"
@@ -37,7 +37,11 @@ public:
     SiteBan(bool allow_in, const char* site, const char* name, int trust, const char* comment) {
         mAllow = allow_in;
         mSite = site;
-        mName = name;
+// some code passes NULL for no name - our strings cant handle null;
+        if (name!=NULL)
+            mName = name;
+        else
+            mName = "";
         mTrust = trust;
         mComment = comment;
 
