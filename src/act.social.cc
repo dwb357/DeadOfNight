@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:52 $
-*  $Revision: 1.28 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:35 $
+*  $Revision: 1.29 $
 ************************************************************************* */
 
 #include "system.h"
@@ -207,33 +207,29 @@ void do_insult(COMMAND_ARGS) {
                 print_ch(ch, "You insult %s.\n\r",GET_NAME(victim).c_str());
 
                 switch(number(0,3)) {
-                case 0 : {
-                        if (GET_SEX(ch) == SEX_MALE) {
-                            if (GET_SEX(victim) == SEX_MALE)
-                                act(
-                                    "$n accuses you of fighting like a woman!", false,
-                                    ch, 0, victim, TO_VICT);
-                            else
-                                act("$n says that women can't fight.",
-                                    false, ch, 0, victim, TO_VICT);
-                        } else {	/* Ch == Woman */
-                            if (GET_SEX(victim) == SEX_MALE)
-                                act("$n accuses you of having the smallest... (brain?)",
-                                    false, ch, 0, victim, TO_VICT );
-                            else
-                                act("$n tells you that you'd loose a beauty contest against a troll.",
-                                    false, ch, 0, victim, TO_VICT );
-                        }
-                    }
+                case 0 :
+		    if (GET_SEX(ch) == SEX_MALE) {
+			if (GET_SEX(victim) == SEX_MALE)
+			    act("$n accuses you of fighting like a woman!",
+				false, ch, 0, victim, TO_VICT);
+			else
+			    act("$n says that women can't fight.",
+				false, ch, 0, victim, TO_VICT);
+		    } else {	/* Ch == Woman */
+			if (GET_SEX(victim) == SEX_MALE)
+			    act("$n accuses you of having the smallest... (brain?)",
+				false, ch, 0, victim, TO_VICT );
+			else
+			    act("$n tells you that you'd loose a beauty contest against a troll.",
+				false, ch, 0, victim, TO_VICT );
+		    }
                     break;
-                case 1 : {
-                        act("$n calls your mother a bitch!",
-                            false, ch, 0, victim, TO_VICT );
-                    }
+                case 1 :
+		    act("$n calls your mother a dog!",
+			false, ch, 0, victim, TO_VICT );
                     break;
-                default : {
-                        act("$n tells you to get lost!",false,ch,0,victim,TO_VICT);
-                    }
+                default :
+		    act("$n tells you to get lost!",false,ch,0,victim,TO_VICT);
                     break;
                 }		/* end switch */
 
