@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.9 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:28 $
+*  $Revision: 1.10 $
 */
 
 #include <cstdio>
@@ -68,9 +68,20 @@ do { \
 
 #else
 
+#if defined(__GNUC__) && (__GNUC__ < 3)
 #define collectable	alloc
 #define uncollectable	alloc
 #define ptrfree		alloc
+#elseif defined(__GNUC__) && (__GNUC_MINOR__ < 1)
+#define collectable	alloc
+#define uncollectable	alloc
+#define ptrfree		alloc
+
+#else
+#define collectable	__alloc
+#define uncollectable	__alloc
+#define ptrfree		__alloc
+#endif
 
 #endif
 
