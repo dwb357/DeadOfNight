@@ -99,8 +99,7 @@ S
 #3003
 A trail through the dense forest~
   You are on a trail leading east and west through the dense forest. To
-the east, the forest gradually seems to become lighter.  In front of you
-is a large rock that looks like you could climb up.
+the east, the forest gradually seems to become lighter.
 ~
 37 0 3
 D1
@@ -114,10 +113,6 @@ forest.
 ~
 ~
 0 -1 3004
-D4
-~
-~
-0 0 7646
 E
 tree trees~
 The dense crowns of the mature trees leave only a fraction of the
