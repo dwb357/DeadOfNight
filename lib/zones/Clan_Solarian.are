@@ -1,3 +1,94 @@
+#ROOMS
+#30800
+Entrance Hall~
+Welcome to the last stronghold of good in the world.  If the Solis fall,
+so too, does the world fall into darkness.  SOLARIANS be stong, let not
+the evil defeat you!
+~
+0 520 0
+D1
+~
+~
+0 0 30801
+D3
+~
+~
+11 0 30805
+S
+#30801
+The corridor branches~
+The main hall branches off into three corridors here.  A sign on the wall
+attracts your attention.
+~
+0 520 0
+D0
+~
+~
+0 0 30802
+D1
+~
+~
+0 0 30804
+D2
+~
+~
+0 0 30803
+D3
+~
+~
+0 0 30800
+E
+sign~
+To the north are the bunks, to the east are the mercenary casters and shops,
+and to the south is the Hospital.~
+S
+#30802
+Bunk Room~
+This is where members of the Solis can relax and sleep away their ills.
+~
+0 536 0
+D2
+~
+~
+0 0 30801
+S
+#30803
+Hospital~
+"Welcome  to the Hospital," says a jovial man dressed in white.  "Feel
+free to rest here until you are feeling better.
+~
+0 33288 0
+D0
+~
+~
+0 0 30801
+S
+#30804
+Shop Hall~
+This is where the shops will be once we have shops....
+~
+0 520 0
+D3
+~
+~
+0 0 30801
+S
+#30805
+Dark River~
+You travel down a slow wide river.  Overhead you can barely see the sky
+for the canopy of the trees.  The shoreline is a tightly tangled thicket
+of bushes.
+~
+0 513 7 1 2
+D1
+~
+~
+11 0 30800
+D2
+~
+~
+0 0 31074
+S
 #MOBILES
 #30800
 sylvia receptionist solarian~
@@ -63,105 +154,6 @@ use~
 0 0 0
 P
 Fountain
-#ROOMS
-#30800
-Entrance Hall~
-Welcome to the last stronghold of good in the world.  If the Solis fall,
-so too, does the world fall into darkness.  SOLARIANS be stong, let not
-the evil defeat you!
-~
-0 520 0
-D1
-~
-~
-0 0 30801
-D3
-~
-~
-11 0 30805
-S
-#30801
-The corridor branches~
-The main hall branches off into three corridors here.  A sign on the wall
-attracts your attention.
-~
-0 520 0
-D3
-~
-~
-0 0 30800
-D0
-~
-~
-0 0 30802
-D2
-~
-~
-0 0 30803
-D1
-~
-~
-0 0 30804
-E
-sign~
-To the north are the bunks, to the east are the mercenary casters and shops,
-and to the south is the Hospital.~
-S
-#30802
-Bunk Room~
-This is where members of the Solis can relax and sleep away their ills.
-~
-0 520 0
-D2
-~
-~
-0 0 30801
-S
-#30803
-Hospital~
-"Welcome  to the Hospital," says a jovial man dressed in white.  "Feel
-free to rest here until you are feeling better.
-~
-0 33288 0
-D0
-~
-~
-0 0 30801
-S
-#30804
-Shop Hall~
-This is where the shops will be once we have shops....
-~
-0 520 0
-D3
-~
-~
-0 0 30801
-S
-#30805
-Dark River~
-You travel down a slow wide river.  Overhead you can barely see the sky
-for the canopy of the trees.  The shoreline is a tightly tangled thicket
-of bushes.
-~
-0 513 7 1 2
-D2
-~
-~
-0 0 31074
-D1
-~
-~
-11 0 30800
-S
-#LAYOUT
-30800 1 300 100 350 150
-30801 1 300 300 350 350
-30802 1 100 300 150 350
-30803 1 500 300 550 350
-30804 1 300 500 350 550
-30805 1 100 100 600 600
-~
 #ZONE
 #30800
 Solarian Hall~
@@ -176,3 +168,12 @@ D 0     30800     3     1    close and do that stuff to the door west
 D 0     30805     1     1    close and do that stuff to the door east; Hidden; Cost 25 mil
 *                      Total Cost: 80million coins
 S
+#SHOPS
+#LAYOUT
+30800 1 300 100 350 150
+30801 1 300 300 350 350
+30802 1 100 300 150 350
+30803 1 500 300 550 350
+30804 1 300 500 350 550
+30805 1 100 100 600 600
+~

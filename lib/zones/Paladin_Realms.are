@@ -1,198 +1,3 @@
-#MOBILES
-#3150
-calimshan high paladin guildmaster~
-Calimshan the paladin~
-Calimshan, the paladin guildmaster, demonstrates his prowess in battle.
-~
-Calimshan is one of the greatest men alive.  He has devoted his life to
-the destruction of all that is evil and impure.  He is a paladin of
-mystic first order, and evil flees in his presence.
-~
-3 0 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 1
-P
-paladin_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
-#3151
-receptionist~
-the receptionist~
-A petite receptionist is here, expertly filing papers.
-~
-She seems very good at her job.
-~
-3 0 900 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 2
-P
-receptionist -limited=26
-P
-citizen
-S
-
-~
-F
-
-~
-#3152
-repair guy super~
-a super repair guy~
-A super repair guy stands here.
-~
-He looks very tough...
-~
-1 0 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 10000 500000 2
--1 -1 1
-P
-RepairGuy
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#3153
-paladin guardian kazgaroth~
-Kazgaroth the paladin guardian~
-A powerful looking figure is standing guard.
-~
-He looks quite adept.
-~
-3 0 500 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 1
-P
-generic_paladin
-S
-
-~
-F
-
-~
-#3154
-paladin guardsman~
-the paladin guardsman~
-A paladin guardsman stands here, silently standing watch.
-~
-He looks very skilled in combat, and is clad heavy, metal armor. Strapped
-to his right arm is a heavy, golden shield with the insignia of the guild
-of paladins engraved into it.
-~
-3 128 1000 A 3
-35 -14 -14 35d8+816 4d8+17
-7000 160000
--1 -1 1
-P
-rivendell_guard
-S
-
-~
-F
-
-~
-#3155
-grand knight paladin~
-the grand Knight of paladins~
-The grand Knight of paladins rests here, welcoming you to his guild.
-~
-He is huge warrior, clad in very magical armor, he rests here, silently
-observing you.
-~
-3 128 1000 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
--1 -1 1
-P
-rivendell_guard
-S
-
-~
-F
-
-~
-#3156
-guildguard high level paladin tothe~
-Tothe~
-Tothe, the paladin guildguard, stands at attention in front of a large altar.
-~
-This large man is clad from head to toe in a strange glowing suit of
-mail, wielding an enormous two-handed sword literally humming with
-magical energies.  I wouldn't mess with this guy!
-~
-3 0 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 1
-P
-blocker guild down paladin
-P
-generic_paladin
-S
-
-~
-F
-
-~
-#OBJECTS
-#3150
-crystal key~
-a crystal key~
-A crystal key lies here in the dirt.
-~
-~
-18 256 16385 0
-25056 0 0 0
-1 1 -1
-#3151
-silvery key~
-a silvery key~
-A silvery key lies here in the dirt.
-~
-~
-18 256 16385 0
-2 0 0 0
-1 0 -1
-#3152
-emerald key~
-an emerald key~
-An emerald key lies here in the dirt.
-~
-~
-18 0 16385 0
-2 0 0 0
-1 1 -1
-#3153
-diamond key~
-a diamond key~
-A diamond key lies here in the dirt.
-~
-~
-18 0 16385 0
-2 0 0 0
-1 1 -1
-#3154
-treasure gold~
-a treasure~
-A small treasure is here.
-~
-use~
-20 0 0 0
-50000 0 0 0
-1 0 0
 #ROOMS
 #3150
 An Arched Entryway~
@@ -316,7 +121,7 @@ paintings of the past leaders of the guild also adorn the walls. Crosses
 and other symbols of holy nature are all about the room. Here, you can be
 certain of a good, safe rest from your adventuring. 
 ~
-78 8 0
+78 24 0
 D2
 ~
 ~
@@ -632,34 +437,201 @@ D4
 ~
 0 -1 3174
 S
-#LAYOUT
-3150 1 500 500 550 550
-3151 1 500 700 550 750
-3152 1 500 900 550 950
-3153 1 500 1100 550 1150
-3154 1 400 1200 450 1250
-3155 1 400 1400 450 1450
-3156 1 400 1600 450 1650
-3157 1 600 1600 650 1650
-3158 1 800 1600 850 1650
-3159 1 800 1400 850 1450
-3160 1 800 1200 850 1250
-3161 1 800 1000 850 1050
-3162 1 900 900 950 950
-3163 1 900 700 950 750
-3164 1 1000 600 1050 650
-3165 1 500 1300 550 1350
-3166 1 300 1300 350 1350
-3167 1 100 1300 150 1350
-3168 1 1650 100 1700 150
-3169 1 1650 300 1700 350
-3170 1 1650 500 1700 550
-3171 1 1650 700 1700 750
-3172 1 700 1500 750 1550
-3173 1 500 1500 550 1550
-3174 1 500 1300 550 1350
-3175 1 600 1200 650 1250
+#MOBILES
+#3150
+calimshan high paladin guildmaster~
+Calimshan the paladin~
+Calimshan, the paladin guildmaster, demonstrates his prowess in battle.
 ~
+Calimshan is one of the greatest men alive.  He has devoted his life to
+the destruction of all that is evil and impure.  He is a paladin of
+mystic first order, and evil flees in his presence.
+~
+3 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 1
+P
+paladin_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#3151
+receptionist~
+the receptionist~
+A petite receptionist is here, expertly filing papers.
+~
+She seems very good at her job.
+~
+3 0 900 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 2
+P
+receptionist -limited=26
+P
+citizen
+S
+
+~
+F
+
+~
+#3152
+repair guy super~
+a super repair guy~
+A super repair guy stands here.
+~
+He looks very tough...
+~
+1 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 2
+-1 -1 1
+P
+RepairGuy
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#3153
+paladin guardian kazgaroth~
+Kazgaroth the paladin guardian~
+A powerful looking figure is standing guard.
+~
+He looks quite adept.
+~
+3 0 500 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#3154
+paladin guardsman~
+the paladin guardsman~
+A paladin guardsman stands here, silently standing watch.
+~
+He looks very skilled in combat, and is clad heavy, metal armor. Strapped
+to his right arm is a heavy, golden shield with the insignia of the guild
+of paladins engraved into it.
+~
+3 128 1000 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 1
+P
+rivendell_guard
+S
+
+~
+F
+
+~
+#3155
+grand knight paladin~
+the grand Knight of paladins~
+The grand Knight of paladins rests here, welcoming you to his guild.
+~
+He is huge warrior, clad in very magical armor, he rests here, silently
+observing you.
+~
+3 128 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 1
+P
+rivendell_guard
+S
+
+~
+F
+
+~
+#3156
+guildguard high level paladin tothe~
+Tothe~
+Tothe, the paladin guildguard, stands at attention in front of a large altar.
+~
+This large man is clad from head to toe in a strange glowing suit of
+mail, wielding an enormous two-handed sword literally humming with
+magical energies.  I wouldn't mess with this guy!
+~
+3 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 1
+P
+blocker guild down paladin
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#OBJECTS
+#3150
+crystal key~
+a crystal key~
+A crystal key lies here in the dirt.
+~
+~
+18 256 16385 0
+25056 0 0 0
+1 1 -1
+#3151
+silvery key~
+a silvery key~
+A silvery key lies here in the dirt.
+~
+~
+18 256 16385 0
+2 0 0 0
+1 0 -1
+#3152
+emerald key~
+an emerald key~
+An emerald key lies here in the dirt.
+~
+~
+18 0 16385 0
+2 0 0 0
+1 1 -1
+#3153
+diamond key~
+a diamond key~
+A diamond key lies here in the dirt.
+~
+~
+18 0 16385 0
+2 0 0 0
+1 1 -1
+#3154
+treasure gold~
+a treasure~
+A small treasure is here.
+~
+use~
+20 0 0 0
+50000 0 0 0
+1 0 0
 #ZONE
 #2700
 Paladin Realms~
@@ -707,3 +679,32 @@ M 0     3156     1     3174    - paladin guildguard
 M 0     3153     1     3173    - paladin guardian
 O 0     3154     1     3164    ; treasure
 S
+#SHOPS
+#LAYOUT
+3150 1 500 500 550 550
+3151 1 500 700 550 750
+3152 1 500 900 550 950
+3153 1 500 1100 550 1150
+3154 1 400 1200 450 1250
+3155 1 400 1400 450 1450
+3156 1 400 1600 450 1650
+3157 1 600 1600 650 1650
+3158 1 800 1600 850 1650
+3159 1 800 1400 850 1450
+3160 1 800 1200 850 1250
+3161 1 800 1000 850 1050
+3162 1 900 900 950 950
+3163 1 900 700 950 750
+3164 1 1000 600 1050 650
+3165 1 500 1300 550 1350
+3166 1 300 1300 350 1350
+3167 1 100 1300 150 1350
+3168 1 1650 100 1700 150
+3169 1 1650 300 1700 350
+3170 1 1650 500 1700 550
+3171 1 1650 700 1700 750
+3172 1 700 1500 750 1550
+3173 1 500 1500 550 1550
+3174 1 500 1300 550 1350
+3175 1 600 1200 650 1250
+~
