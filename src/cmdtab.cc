@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/31 01:17:59 $
-*  $Revision: 1.102 $
+*  $Author: smith $
+*  $Date: 2002/11/04 12:57:31 $
+*  $Revision: 1.103 $
  */
 
 #include "system.h"
@@ -540,7 +540,7 @@ command_info cmd_list[] = {
     { "riddle", 460, WHILE_RESTING | whMounted, do_riddle, 0, 0 },
     { "legendlist", 461, WHILE_DEAD, do_legendlist, 0, 0 },
     { "isay", 462, WHILE_RESTING | whMounted | whFighting | whBusy , do_comm, 2, 0 },
-    { "osay", 463, WHILE_DEAD, do_comm, 2, 0 },
+    { "osay", 463, WHILE_RESTING | whMounted | whFighting | whBusy , do_comm, 2, 0 },
 
     { (const char*) 0 }
 };
