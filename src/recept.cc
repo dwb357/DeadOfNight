@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/10 03:27:45 $
-*  $Revision: 1.58 $
+*  $Date: 1999/12/13 21:56:20 $
+*  $Revision: 1.59 $
 */
 
 #include "config.h"
@@ -459,8 +459,12 @@ public:
 
 	drop_unrented(ch);
     
-	print_see_log(ch, "%s housing out", GET_NAME(ch));
-    
+	print_see_log(ch,
+		      "rent: %s: house: offer: %d  gold: %ld  room: %d",
+		      GET_REAL_NAME(ch), ch->rent_cost,
+		      GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
+		      ch->was_in_room);
+
 	extract_char(ch);
     
 	return TRUE;
@@ -703,8 +707,12 @@ public:
 	    
 	    drop_unrented(ch);
     
-	    print_see_log(ch, "%s renting out", GET_NAME(ch));
-    
+	    print_see_log(ch,
+			  "rent: %s: receptionist: offer: %d  gold: %ld  room: %d",
+			  GET_REAL_NAME(ch), ch->rent_cost,
+			  GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
+			  ch->was_in_room);
+
 	    extract_char(ch);
 	    break;
 

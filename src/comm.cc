@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2001/05/12 18:43:59 $
-*  $Revision: 1.52 $
+*  $Date: 2001/05/20 01:32:02 $
+*  $Revision: 1.53 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1349,8 +1349,8 @@ void check_idling(char_data *ch)
 	else
 	{
 	    print_see_log(ch,
-			  "autorent: %s(%s)  offer: %d  gold: %ld  room: %d",
-			  GET_NAME(ch), GET_REAL_NAME(ch), cost.total_cost,
+			  "rent: %s: autorent: offer: %d  gold: %ld  room: %d",
+			  GET_REAL_NAME(ch), cost.total_cost,
 			  GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
 			  ch->was_in_room);
 
