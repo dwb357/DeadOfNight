@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2003/03/02 09:01:19 $
-*  $Revision: 1.109 $
+*  $Date: 2003/03/02 10:38:52 $
+*  $Revision: 1.110 $
  */
 
 #include "system.h"
@@ -1101,8 +1101,6 @@ char_data::char_data(DOMElement* node)
     setFromAttribute(logon, node, "logon");
     setFromAttribute(birth, node, "birth");
     setFromAttribute(hometown, node, "home");
-// settting room without a char_to_room call isnt a valid idea - Smith.
-//    setFromAttribute(in_room, node, "room"); 
     setFromAttribute(weight, node, "weight");
     setFromAttribute(height, node, "height");
     setFromAttribute(clss, node, "class");
@@ -1212,6 +1210,11 @@ char_data::char_data(DOMElement* node)
 	    aliases = e;
 	}
     }
+
+// settting room without a char_to_room call isnt a valid idea - Smith.
+// however we currently depend on in_room to display rent types, ugh.
+// therefore we fudge things by loading it down here.
+    setFromAttribute(in_room, node, "room"); 
 
     SET_MAX_LEVEL(this);
     SET_MOB_LEVEL(this);
