@@ -1233,73 +1233,76 @@ void player_prompt(descriptor_data* point) {
 
 
 
-void check_idling(char_data *ch) {
-    descriptor_data* d;
+void check_idling(void)
+{
+    char_data* ch;
 
-    if(!IS_PC(ch))
-        return;
+    EACH_CHARACTER(ch) {
+	if(!IS_PC(ch))
+	    return;
 
-    ++ch->timer;
+	++ch->timer;
 
-    if(GET_TRUST(ch) >= TRUST_DEMIGOD)
-	return;
+	if(GET_TRUST(ch) >= TRUST_DEMIGOD)
+	    return;
 
-    if(ch->timer > 27)
-    {
-        obj_cost cost;
-
-        if(ch->in_room == ROOM_STORAGE)
-            return;
-
-	ch->set_modified();
-        OfferChar(ch, AUTO_RENT, NULL, &cost);
-        if(SaveChar(ch, AUTO_RENT))
+	if(ch->timer > 27)
 	{
-            print_log("%s just failed an autosave, we'll try again",
-                      GET_REAL_NAME(ch).c_str());
-        }
-	else
-	{
-            print_see_log(ch,
-                          "rent: %s: auto: offer: %d  gold: %ld  room: %ld",
-                          GET_REAL_NAME(ch).c_str(), cost.total_cost,
-                          GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
-                          ch->was_in_room);
+	    obj_cost cost;
 
-            drop_unrented(ch);
+	    if(ch->in_room == ROOM_STORAGE)
+		return;
 
-            d = FindDescriptor(ch->desc);
+	    ch->set_modified();
+	    OfferChar(ch, AUTO_RENT, NULL, &cost);
+	    if(SaveChar(ch, AUTO_RENT))
+	    {
+		print_log("%s just failed an autosave, we'll try again",
+			  GET_REAL_NAME(ch).c_str());
+	    }
+	    else
+	    {
+		print_see_log(ch,
+			      "rent: %s: auto: offer: %d  gold: %ld  room: %ld",
+			      GET_REAL_NAME(ch).c_str(), cost.total_cost,
+			      GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
+			      ch->was_in_room);
 
-            extract_char(ch);
+		drop_unrented(ch);
 
-            if(d)
-                close_socket(d);
-        }
-    }
-    else if(ch->timer > 7)
-    {
-	switch(ch->in_room)
-	{
-	case ROOM_VOID:
-	case ROOM_STORAGE:
-	case ROOM_COMBAT_STORAGE:
-	    break;
-	    
-	case ROOM_WOMB:
-	    if(!ch->desc)
+		descriptor_data* d = FindDescriptor(ch->desc);
+
 		extract_char(ch);
-	    break;
 
-	default:
-            ch->was_in_room = ch->in_room;
-            stop_fighting(ch);
-            act("$n disappears into the void.", true, ch, 0, 0, TO_ROOM);
-            send_to_char("You have been idle, and are pulled into a void.\n\r",
-                         ch);
-            char_from_room(ch);
-            char_to_room(ch, ROOM_VOID);	/* Into room number 1 */
-	    break;
-        }
-    }
+		if(d)
+		    close_socket(d);
+	    }
+	}
+	else if(ch->timer > 7)
+	{
+	    switch(ch->in_room)
+	    {
+	    case ROOM_VOID:
+	    case ROOM_STORAGE:
+	    case ROOM_COMBAT_STORAGE:
+		break;
+	    
+	    case ROOM_WOMB:
+		if(!ch->desc)
+		    extract_char(ch);
+		break;
+
+	    default:
+		ch->was_in_room = ch->in_room;
+		stop_fighting(ch);
+		act("$n disappears into the void.", true, ch, 0, 0, TO_ROOM);
+		send_to_char("You have been idle, and are pulled into a void.\n\r",
+			     ch);
+		char_from_room(ch);
+		char_to_room(ch, ROOM_VOID);	/* Into room number 1 */
+		break;
+	    }
+	}
+    } END;
 }
 

@@ -333,8 +333,6 @@ public:
             return;
 	}
 
-	check_idling(ch);
-
         // check and see if we idled into oblivion, if so just exit
         // up the call chain
         if(!(ch = FindChar(m_player)))

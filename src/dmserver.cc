@@ -549,9 +549,8 @@ void game_loop(int s) {
             tr_end(busy_times + 4);
         }
 
-        tics++;			/* tics since last checkpoint signal */
-
-        tr_end(busy_times + 5);
+	ring_log(0, "check_idling\n");
+	check_idling();
 
 	ring_log(0, "auto saves\n");
 	char_data::save_modified();
@@ -559,6 +558,10 @@ void game_loop(int s) {
         // kill everything in the delete list
         ring_log(0, "purge_deleted\n");
         purge_deleted();
+
+        tics++;			/* tics since last checkpoint signal */
+
+        tr_end(busy_times + 5);
 
 #ifdef USE_GC
         GC_collect_a_little();
