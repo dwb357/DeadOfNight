@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/16 02:56:26 $
-*  $Revision: 1.23 $
+*  $Date: 1998/08/16 03:19:08 $
+*  $Revision: 1.24 $
 */
 #include "config.h"
 
@@ -1093,7 +1093,67 @@ class SPELL_CLASS(drink) : public SongInfo
 };
 REGISTER_SONG(drink, 29);
 
+class SPELL_CLASS(home) : public SongInfo
+{
+    static byte levels[NCLASS];
 
+ public:
+    SPELL_CLASS(home)(void)
+	: SongInfo("home",  SONG_HOME, 40, TAR_AREA, levels) {
+    }
 
+    void sing(char_data* ch, char* args) {
+	if(real_roomp(GET_HOME(ch)) == NULL)
+	    GET_HOME(ch) = ROOM_RECALL;
 
+	SongInfo::sing(ch, args);
+    }
+
+    virtual void spell(byte level, char_data *ch,
+		       int type, char_data *victim,
+		       obj_data *tar_obj) {
+	int		room = GET_HOME(ch);
+	room_data*	rp = real_roomp(room);
+
+	if(!rp)
+	{
+	    print_log("fubar in home_class, no room %d", room);
+	    return;
+	}
+
+	if((IS_SET(rp->room_flags, IMMORT_RM) &&
+	    !IS_GOD(victim)) ||
+	   (IS_SET(rp->room_flags, GOD_RM) &&
+	    GET_TRUST(victim) < TRUST_LORD) ||
+	   !(rp = real_roomp(victim->in_room)) || 
+	   IS_SET(rp->room_flags, NO_RECALL))
+	{
+	    send_to_char("An unknown force keeps you where you are.\n\r",
+			 victim);
+	    return;
+	}
+
+	if(MOUNTED(victim))
+	{
+	    send_to_char("Better get off this beast first.\n\r", victim);
+	    return;
+	}
+  
+	if(RIDDEN(victim))
+	{
+	    send_to_char("Better lose the deadweight first.\n\r", victim);
+	    return;
+	}
+  
+	act("$n disappears in a puff of smoke!",
+	    TRUE, victim, 0, 0, TO_ROOM);
+	char_from_room(victim);
+	char_to_room(victim, room);
+	act("$n suddenly appears in a puff of smoke!",
+	    TRUE, victim, 0, 0, TO_ROOM);
+
+	do_look(victim, "",15);
+    }
+};
+REGISTER_SONG(home, 40);
 
