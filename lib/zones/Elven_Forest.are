@@ -780,7 +780,7 @@ An Elven Ranger sits here enjoying the fine weather.
 wears fighting gear.
 ~
 66 0 100 S
-8 13 13 8d8+19 1d8+3
+8 13 13 8d8+19 1d8+4
 -1 1200 5000 1
 7 7 4 0 3072 0
 #7803
@@ -792,7 +792,7 @@ A Male Elf wanders the forest.
 little tune as he goes.
 ~
 64 0 60 S
-6 15 15 6d8+2 1d8+1
+6 15 15 6d8+2 1d8+2
 -1 1125 2000 1
 7 7 4 0 3072 0
 #7804
@@ -803,7 +803,7 @@ An Elf Guard stands here guarding the elves of this forest.
   He looks ready for a fight!
 ~
 66 0 100 S
-8 13 13 8d8+19 1d8+3
+8 13 13 8d8+19 1d8+4
 -1 2250 5050 1
 7 7 4 0 3072 0
 #7805
@@ -815,7 +815,7 @@ The Elven King sits here on his throne.
 battle axe and wears mithril elven chainmail.
 ~
 2 0 100 S
-10 11 11 10d8+41 1d8+5
+10 11 11 10d8+41 1d8+6
 -1 5500 10500 1
 7 7 4 0 3072 0
 #7806
@@ -851,7 +851,7 @@ A shabby Orc Warrior stands here.
 anything.
 ~
 34 0 -100 S
-8 13 13 8d8+19 1d8+3
+8 13 13 8d8+19 1d8+4
 -1 1200 6600 22
 7 7 1
 #7809
@@ -874,7 +874,7 @@ An Orc General stands here advising the chief.
   The Orc General looks like he is knowledgable in the ways of war.
 ~
 34 0 -100 S
-10 11 11 10d8+41 1d8+5
+10 11 11 10d8+41 1d8+6
 -1 2050 11000 22
 7 7 1
 #7811
@@ -907,7 +907,7 @@ An Acolyte stands here chanting.
   The Acolyte looks young and doesn't know much about magic.
 ~
 34 0 -50 S
-6 15 15 6d8+2 1d8+1
+6 15 15 6d8+2 1d8+2
 -1 1200 2000 22
 7 7 1
 #7814
@@ -918,7 +918,7 @@ A large Ogre Bartender stands here serving drinks.
   The Ogre looks MEAN.
 ~
 34 0 -100 S
-9 12 12 9d8+29 1d8+4
+9 12 12 9d8+29 1d8+5
 -1 2200 11000 19
 7 7 4 0 256 0
 #OBJECTS

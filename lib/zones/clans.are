@@ -1077,7 +1077,7 @@ A Solarian Guard stands here, carefully checking credentials.~
   Tall, handsome, and drop-deadly, you sure don't think you want to fight
 this guy just to get out of some lousy rose garden.
 ~
-65562 33554564 1000 A 6
+65562 33554564 1000 A 5
 75 -54 -54 75d8+3960 8d8+39
 0 0
 7 7 4 0 526336 0
@@ -1094,7 +1094,7 @@ The mage Banfiz cheerily greets you.
 the hauned look in his eyes you feel certain he has an evil twin
 somewhere in the realms.
 ~
-2 0 1000 A 5
+2 0 1000 A 4
 50 -29 -29 50d8+1721 5d8+28
 20000 0
 7 7 1
@@ -1110,7 +1110,7 @@ A swarthy bartender is here.
   This swarthy gentleman has the look of a retired seasoned adventurer
 about him, you feel it best if you didn't cause much of a scene tonight.
 ~
-2 0 1000 A 5
+2 0 1000 A 4
 50 -29 -29 50d8+1721 5d8+28
 10000 0
 7 7 1
@@ -1129,7 +1129,7 @@ need is make the proper donation.  Ok, all you really need do is type
 cast.  He'll then deduct an appropriate amount from your cash and cast
 the spell.
 ~
-2 0 1000 A 5
+2 0 1000 A 4
 41 -20 -20 41d8+1138 5d8+19
 100 0
 7 7 1
@@ -1145,7 +1145,7 @@ Brother Henry is patiently awaiting your request.
   Dressed in the typical brown monks habit, Brother Henry looks to be a
 most patient and helpful chap.
 ~
-2 0 1000 A 3
+2 0 1000 A 2
 25 -4 -4 25d8+396 3d8+12
 0 0
 6 6 1
@@ -1157,7 +1157,7 @@ Van Helsing~
 Van Helsing stands here guarding the ZHA's from intruders.
 ~
 ~
-3 0 0 A 1
+3 0 0 A 0
 10 11 11 10d8+41 1d8+6
 0 0
 7 7 1
@@ -1170,7 +1170,7 @@ Lom hobbles about.~
   You see an old man nearly stooped over double.  He uses a cane with a
 skull on it to help himself around the room.
 ~
-2 134217728 -1000 A 5
+2 134217728 -1000 A 4
 50 -29 -29 50d8+1721 5d8+28
 5400 65003
 7 7 4 0 2048 0
@@ -1187,7 +1187,7 @@ Kranar~
 A withered old man wanders about.~
   You see a short, wrinkled old man.
 ~
-2 134217728 -1000 A 2
+2 134217728 -1000 A 1
 20 1 1 20d8+241 2d8+11
 -1 2312 143002 1
 7 7 4 0 2048 0
@@ -1199,7 +1199,7 @@ the baker~
 The Baker Stands here baking.~
   A man stands here wearing a tall white hat.  He has flour on his face.
 ~
-2 0 -1000 A 1
+2 0 -1000 A 0
 10 11 11 10d8+41 1d8+6
 1832 56000
 7 7 4 0 2048 0
@@ -1213,7 +1213,7 @@ A tall slender woman stands here talking to the guests.
 ~
   You see a tall slender woman.
 ~
-2 0 -1000 A 1
+2 0 -1000 A 0
 10 11 11 10d8+41 1d8+6
 1002 56000
 7 7 5 0 2048 0
@@ -1227,7 +1227,7 @@ Sean, the bartender is pouring drinks for your fellow clansmen.
   The bartender is faithfully pouring drinks for you and your fellow
 clansmen.
 ~
-2 0 -1000 A 1
+2 0 -1000 A 0
 10 11 11 10d8+41 1d8+6
 -1 1251 56000 2
 7 7 5 0 2048 0
@@ -1240,7 +1240,7 @@ A huge Guard stands here asking for your identification.
 ~
   You see a huge man towering over you.  He is asking you for your papers
 and you feel that you had better oblige him.~
-6 33816580 -1000 A 6
+6 33816580 -1000 A 5
 75 -54 -54 75d8+3960 8d8+39
 5400 1000000
 7 7 3 0 527360 0
@@ -1256,7 +1256,7 @@ A Diablo watchman keeps an eye out for intruders.
   You see a short stout dwarf scanning the crowd.  He looks mean and
 you're glad you are a clan member and not an intruder.
 ~
-76 33817088 -1000 A 3
+76 33817088 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
 -1 1200 300000 2
 7 7 4 0 2048 0
@@ -1270,7 +1270,7 @@ The Diablo Repair man stands here repairing something.
   You look at a tall man with nimble fingers.  He is fixing someone's
 armor.
 ~
-67 0 -1000 A 5
+67 0 -1000 A 4
 50 -29 -29 50d8+1721 5d8+28
 3214 1000000
 7 7 1
@@ -1287,7 +1287,7 @@ A large man stands here twirling a staff.
 ~
 A burly fellow with a hearty laugh invites you to spar with him.
 ~
-70 33587712 0 A 5
+70 33587712 0 A 4
 50 -29 -29 50d8+1721 5d8+28
 0 0
 7 7 4 0 3072 0
@@ -1302,7 +1302,7 @@ Pindar the cleric sits in the corner meditating.
 ~
 You see a wise old man deep in thought.
 ~
-10 128 -1000 A 5
+10 128 -1000 A 4
 50 -29 -29 50d8+1721 5d8+28
 325 433994
 6 7 1
@@ -1318,7 +1318,7 @@ A large knight stands at attention here, carefully inspecting everyone as
 they walk by.  His armor, covered in the markings of the Mystics, sparkle
 in the sunlight.  His hand remains close to his sword, prepared for
 action at any moment.~
-0 0 1000 A 6
+0 0 1000 A 5
 80 -59 -59 80d8+4518 8d8+44
 0 0
 7 7 1
