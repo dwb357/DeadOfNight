@@ -2,8 +2,8 @@
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/11/24 21:06:41 $						  *
-*  $Revision: 1.31.2.1 $							  *
+*  $Date: 1999/12/08 08:57:19 $						  *
+*  $Revision: 1.32 $							  *
 */
 
 #include "config.h"
@@ -601,18 +601,16 @@ int old_search_block(const char *argument,
 
 int wildcmp(const char *s1, const char *s2)
 {
-    while(*s1 && *s2)		/* while we have both strings */
+    while(0 != *s1)		/* while we have both strings */
     {
 	if(*s1 == '*')		/* wildcard? */
 	{
 	    if(s1[1] == 0)	/* end of string matches everything else */
 		return 1;
-	    if(s1[1] == '.')	/* look for more tokens */
-	    {
-		s1++;		/* skip the * */
-		while(*s2 && (*s2 != '.')) /* skip the source chars */
-		    s2++;
-	    }
+
+	    s1++;		/* skip the * */
+	    while(*s2 && (*s2 != *s1)) /* skip the source chars */
+		s2++;
 	}
 	else if(*s1 != (isupper(*s2) ? tolower(*s2) : *s2))
 	    return 0;
@@ -620,8 +618,7 @@ int wildcmp(const char *s1, const char *s2)
 	    s1++, s2++;
     }
 
-    return !*s1 && !*s2;	/* same if we ran out of both at
-				   the same time */
+    return !*s2;		// match if we're at the end of string
 } /* end wildcmp */
 
 const char* get_quoted(const char* src, char* dst)
