@@ -4,8 +4,8 @@
 *  Usage: Contains routines to handle separate processes
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:15 $
-*  $Revision: 1.7 $
+*  $Date: 1996/12/17 03:21:08 $
+*  $Revision: 1.8 $
 ************************************************************************ */
 
 #include "config.h"
@@ -63,10 +63,8 @@ void		process_handle(void)
     int			len;
     int			i;
     
-    for(where = &process_list ; *where ; )
+    for(where = &process_list ; (proc = *where) != NULL ; )
     {
-	proc = *where;
-	
 	for(i = 0 ; i <= 2 ; i += 2)
 	{
 	    char buf[256];

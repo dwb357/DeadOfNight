@@ -4,8 +4,8 @@
 *  Usage: contains functions ns lookup and ident
 *
 *  $Author: dwb $
-*  $Date: 1996/12/17 03:21:07 $
-*  $Revision: 1.12 $
+*  $Date: 1997/06/26 04:34:05 $
+*  $Revision: 1.13 $
 **************************************************************************/
 
 #include "config.h"
@@ -119,7 +119,6 @@ int name_server_input(process_t* proc, char* buf, int len)
 
 	finish_name_server(d);
     }
-
     return 0;
 }
 
@@ -145,7 +144,6 @@ descriptor_data*	find_ns_desc(process_t* proc)
     {
 	if (d->ns_proc == proc)
 	    break;
-	return 0;
     }
     END_ITER(iter);
 
