@@ -873,7 +873,7 @@ A large splinter of bone is here, embedded in the ground.
 ~
 ~
 5 33554512 24577 0
-0 10 6 11
+0 7 6 11
 13 200000 200000
 A
 40 4
@@ -893,9 +893,7 @@ A tiny bone circlet lies here under the dust.
 5 5 0 0
 2 175000 175000
 A
-2 3
-A
-46 1
+2 2
 L
 70
 #10104
@@ -915,6 +913,23 @@ A
 29 8192
 L
 80
+#10105
+bone sliver knife~
+a bone knife~
+A large sliver of bone is here, embedded in the ground.
+~
+~
+5 33554512 8193 0
+0 8 8 11
+18 280000 280000
+A
+40 5
+A
+46 1
+A
+30 109
+L
+80
 #ZONE
 #1
 apollyon~
@@ -924,10 +939,11 @@ D 0 10123 0 1		; close cabin outside door (inside)
 D 0 10136 0 1		; close cabin inside door (inside)
 D 0 10125 2 1		; close cabin inside door (outside)
 M 0 10104 2 10108	; bone rabbit
-M 0 10105 3 10114	; bone fox
 *G 1 10103 20		; bone ring
-M 0 10106 3 10116	; bone wolf
+M 0 10105 3 10114	; bone fox
 G 1 10102 20		; bone dagger
+M 0 10106 3 10116	; bone wolf
+G 1 10105 20		; bone knife
 M 0 10102 4 10107	; kodiak bear (cubs)
 M 0 10101 2 10119	; kodiak bear (middle)
 M 0 10103 1 10109	; kodiak bear great
