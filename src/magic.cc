@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/15 07:28:17 $
-*  $Revision: 1.100 $
+*  $Date: 1998/08/15 19:25:42 $
+*  $Revision: 1.101 $
 ************************************************************************* */
 
 #include "config.h"
@@ -48,11 +48,11 @@
 /*** support routines ***/
 /************************/
 
-void fix_mob_bits(struct char_data *mob);
-int web_fire_affect(struct char_data *ch, struct char_data *target);
+void fix_mob_bits(char_data *mob);
+int web_fire_affect(char_data *ch, char_data *target);
 
-affected_type* MakeAffect(struct char_data* caster,
-			  struct char_data* target,
+affected_type* MakeAffect(char_data* caster,
+			  char_data* target,
 			  int spell_type, int aff_type, 
 			  int duration, int mana_cost,
 // int location, int modifier, int bitvector,
@@ -123,7 +123,7 @@ protected:
     int m_save_bonus;
 };
 
-void MakeCharmed(struct char_data* caster, struct char_data* victim,
+void MakeCharmed(char_data* caster, char_data* victim,
 		 int level, int spell_type, int bonus)
 {
     if(IS_PC(caster) && IS_PC(victim))
@@ -150,7 +150,7 @@ void MakeCharmed(struct char_data* caster, struct char_data* victim,
 
 /*** all successful poison spells have the extra capacity of stunning ***/
 /*** the target, besides just poisoning them.                         ***/
-void poison_effect(byte	level, struct char_data *ch, struct char_data *victim)
+void poison_effect(byte	level, char_data *ch, char_data *victim)
 {
   if (NewSkillSave(ch, victim, SPELL_POISON, 0, IMM_POISON))
     return;
@@ -173,7 +173,7 @@ void poison_effect(byte	level, struct char_data *ch, struct char_data *victim)
 /*** all successful cold spells have the extra capacity of freezing the ***/
 /*** target this is simulated by reducing the strength of the victim by ***/ 
 /*** one point. ***/
-void cold_effect(byte level, struct char_data *victim)
+void cold_effect(byte level, char_data *victim)
 {
   if (saves_spell(victim, SAVING_SPELL, IMM_COLD))
     return;
@@ -185,7 +185,7 @@ void cold_effect(byte level, struct char_data *victim)
 	     APPLY_STR, -3, 0, APPLY_LAST);
 }
 
-void wind_effect(byte level, struct char_data *victim)
+void wind_effect(byte level, char_data *victim)
 {
   if (saves_spell(victim, SAVING_SPELL, 0))
     return;
@@ -200,12 +200,12 @@ void wind_effect(byte level, struct char_data *victim)
 /*** generic area affect ***/
 /***************************/
 
-void area_affect(int level, int dam, struct char_data *ch,
+void area_affect(int level, int dam, char_data *ch,
                  long spell, long imm_type,
                  char mes1[MAX_STRING_LENGTH], char mes2[MAX_STRING_LENGTH])
 {
-    struct char_data *vict;
-    struct char_data* nch;
+    char_data *vict;
+    char_data* nch;
     struct room_data* rp;
     
     act(mes1, FALSE, ch, 0, 0, TO_CHAR);
@@ -248,10 +248,10 @@ void area_affect(int level, int dam, struct char_data *ch,
 /*** create spells ***/
 /*********************/
 
-void spell_light (byte level, struct char_data *ch, int type,
-                 struct char_data *victim,  struct obj_data *obj)
+void spell_light (byte level, char_data *ch, int type,
+                 char_data *victim,  obj_data *obj)
 {
-  struct obj_data *tmp_obj;
+  obj_data *tmp_obj;
 
   assert(ch);
 
@@ -268,10 +268,10 @@ void spell_light (byte level, struct char_data *ch, int type,
   act("You wave your hands and $p suddenly appears.",FALSE,ch,tmp_obj,0,TO_CHAR);
 }
 
-void spell_moonbeam(byte level, struct char_data *ch, int type,
-                    struct char_data *victim,  struct obj_data *obj)
+void spell_moonbeam(byte level, char_data *ch, int type,
+                    char_data *victim,  obj_data *obj)
 {
-  struct obj_data *tmp_obj;
+  obj_data *tmp_obj;
 
   assert(ch);
 
@@ -298,10 +298,10 @@ void spell_moonbeam(byte level, struct char_data *ch, int type,
   act("$n creates a lantern from beams of moonlight.",TRUE,ch,0,0,TO_ROOM);
 }
 
-void spell_create_food(byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_create_food(byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
-  struct obj_data *tmp_obj;
+  obj_data *tmp_obj;
 
   assert(ch);
   assert(level >= 0);
@@ -320,10 +320,10 @@ void spell_create_food(byte level, struct char_data *ch, int type,
   act("You wave your hands and $p suddenly appears.",FALSE,ch,tmp_obj,0,TO_CHAR);
 }
 
-void spell_goodberry(byte level, struct char_data *ch, int type,
-                     struct char_data *victim, struct obj_data *obj)
+void spell_goodberry(byte level, char_data *ch, int type,
+                     char_data *victim, obj_data *obj)
 {
-  struct obj_data *tmp_obj;
+  obj_data *tmp_obj;
 
   assert(ch);
   assert(level >= 0);
@@ -347,10 +347,10 @@ void spell_goodberry(byte level, struct char_data *ch, int type,
   act("$n waves $s hands and a fruit bearing plant offers a special berry.",TRUE,ch,0,0,TO_ROOM);
 }
 
-void spell_create_water(byte level, struct char_data *ch, int type,
-                        struct char_data *victim, struct obj_data *obj)
+void spell_create_water(byte level, char_data *ch, int type,
+                        char_data *victim, obj_data *obj)
 {
-    struct obj_data *tmp_obj = 0;
+    obj_data *tmp_obj = 0;
     int		room;
     
     assert(ch);
@@ -399,10 +399,10 @@ void spell_create_water(byte level, struct char_data *ch, int type,
     tmp_obj->value[1] += level;
 }
 
-void spell_succor(byte level, struct char_data *ch, int type,
-                  struct char_data *victim, struct obj_data *obj)
+void spell_succor(byte level, char_data *ch, int type,
+                  char_data *victim, obj_data *obj)
 {
-  struct obj_data *tmp_obj;
+  obj_data *tmp_obj;
 
   assert(ch);
 
@@ -418,10 +418,10 @@ act("$n waves $s hands and $p suddenly appears.",TRUE,ch,tmp_obj,0,TO_ROOM);
 act("You wave your hands and $p suddenly appears.",FALSE,ch,tmp_obj,0,TO_CHAR);
 }
 
-void spell_knowledge(byte level, struct char_data *ch, int type,
-                     struct char_data *victim, struct obj_data *obj)
+void spell_knowledge(byte level, char_data *ch, int type,
+                     char_data *victim, obj_data *obj)
 {
-  struct obj_data *tmp_obj;
+  obj_data *tmp_obj;
 
   assert(ch);
 
@@ -437,8 +437,8 @@ void spell_knowledge(byte level, struct char_data *ch, int type,
   act("You wave your hands and $p suddenly appears.",FALSE,ch,tmp_obj,0,TO_CHAR);
 }
 
-void spell_clone(byte level, struct char_data *ch, int type,
-                 struct char_data *vict, struct obj_data *obj)
+void spell_clone(byte level, char_data *ch, int type,
+                 char_data *vict, obj_data *obj)
 {
     static FILE* clone_log = 0;
     int success, limit, count;
@@ -448,7 +448,7 @@ void spell_clone(byte level, struct char_data *ch, int type,
 
     if (obj) {
 
-        struct obj_data* clone;
+        obj_data* clone;
 
         if(IS_SET(ch->mob_act, ACT_POLYSELF)) {
           send_to_char("This spell can't be cast while polied.\n\r", ch);
@@ -523,8 +523,8 @@ void spell_clone(byte level, struct char_data *ch, int type,
     }
 }
 
-void spell_creation(byte level, struct char_data *ch, int type,
-                    struct char_data *victim, struct obj_data *obj)
+void spell_creation(byte level, char_data *ch, int type,
+                    char_data *victim, obj_data *obj)
 {
   assert(ch && obj);
 
@@ -534,8 +534,8 @@ void spell_creation(byte level, struct char_data *ch, int type,
 /*** vision, detect, and associated spells ***/
 /*********************************************/
 
-void spell_infravision(byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_infravision(byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
   assert(ch && victim);
   assert(level >= 0);
@@ -552,8 +552,8 @@ void spell_infravision(byte level, struct char_data *ch, int type,
   act("$n's eyes glow red.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_invisibility(byte level, struct char_data *ch, int type,
-                        struct char_data *victim, struct obj_data *obj)
+void spell_invisibility(byte level, char_data *ch, int type,
+                        char_data *victim, obj_data *obj)
 {
   assert((ch && obj) || victim);
   assert(level >= 0);
@@ -579,8 +579,8 @@ void spell_invisibility(byte level, struct char_data *ch, int type,
 	     APPLY_NONE, 0, AFF_INVISIBLE, APPLY_LAST);
 }
 
-void spell_holy_veil(byte level, struct char_data *ch, int type,
-		     struct char_data *victim, struct obj_data *obj)
+void spell_holy_veil(byte level, char_data *ch, int type,
+		     char_data *victim, obj_data *obj)
 {
     assert((ch && obj) || victim);
     assert(level >= 0);
@@ -597,8 +597,8 @@ void spell_holy_veil(byte level, struct char_data *ch, int type,
 	       APPLY_NONE, 0, AFF_HOLY_VEIL, APPLY_LAST);
 }
 
-void spell_detect_invisibility(byte level, struct char_data *ch, int type,
-  struct char_data *victim, struct obj_data *obj)
+void spell_detect_invisibility(byte level, char_data *ch, int type,
+  char_data *victim, obj_data *obj)
 {
   assert(ch && victim);
   assert(level >= 0);
@@ -615,8 +615,8 @@ void spell_detect_invisibility(byte level, struct char_data *ch, int type,
 	     APPLY_NONE, 0, AFF_DETECT_INVISIBLE, APPLY_LAST);
 }
 
-void spell_sense_life(byte level, struct char_data *ch, int type,
-                      struct char_data *victim, struct obj_data *obj)
+void spell_sense_life(byte level, char_data *ch, int type,
+                      char_data *victim, obj_data *obj)
 {
   assert(ch);
   assert(level >= 0);
@@ -633,8 +633,8 @@ void spell_sense_life(byte level, struct char_data *ch, int type,
   act("$n seems to be more aware.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_true_seeing(byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_true_seeing(byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
   assert(ch && victim);
   assert(level >= 0);
@@ -651,8 +651,8 @@ void spell_true_seeing(byte level, struct char_data *ch, int type,
   act("$n's eyes glow silver.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_sense_aura(byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_sense_aura(byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
   assert(ch && victim);
   assert(level >= 0);
@@ -669,8 +669,8 @@ void spell_sense_aura(byte level, struct char_data *ch, int type,
   act("$n's eyes blur and then refocus.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_detect_poison(byte level, struct char_data *ch, int type,
-                         struct char_data *victim, struct obj_data *obj)
+void spell_detect_poison(byte level, char_data *ch, int type,
+                         char_data *victim, obj_data *obj)
 {
   assert(ch && (victim || obj));
 
@@ -702,15 +702,15 @@ void spell_detect_poison(byte level, struct char_data *ch, int type,
 /*** non-castable spells ***/
 /***************************/
 
-void spell_identify(byte level, struct char_data *ch, int type,
-                    struct char_data *victim, struct obj_data *obj)
+void spell_identify(byte level, char_data *ch, int type,
+                    char_data *victim, obj_data *obj)
 {
     char buf[MAX_STRING_LENGTH], buf2[MAX_STRING_LENGTH],
 	buf3[MAX_STRING_LENGTH];
     int i;
     bool found;
     struct obj_affected_type *aff;
-    struct time_info_data age(struct char_data *ch);
+    struct time_info_data age(char_data *ch);
  
     assert(ch);
 
@@ -841,8 +841,8 @@ void spell_identify(byte level, struct char_data *ch, int type,
     }
 }
 
-void spell_mana(byte level, struct char_data *ch, int type,
-                struct char_data *victim, struct obj_data *obj)
+void spell_mana(byte level, char_data *ch, int type,
+                char_data *victim, obj_data *obj)
 {
   assert(ch);
 
@@ -853,8 +853,8 @@ void spell_mana(byte level, struct char_data *ch, int type,
 /*** misc defensive spells ***/
 /*****************************/
 
-void spell_armor(byte level, struct char_data *ch, int type,
-                 struct char_data *victim, struct obj_data *obj)
+void spell_armor(byte level, char_data *ch, int type,
+                 char_data *victim, obj_data *obj)
 {
   assert(victim);
   assert(level >= 0);
@@ -870,8 +870,8 @@ void spell_armor(byte level, struct char_data *ch, int type,
   act("$n is less vulnerable now.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_fireshield(byte level, struct char_data *ch, int type,
-                      struct char_data *victim, struct obj_data *obj)
+void spell_fireshield(byte level, char_data *ch, int type,
+                      char_data *victim, obj_data *obj)
 {
   assert (victim);
   assert(level >= 0);
@@ -886,8 +886,8 @@ void spell_fireshield(byte level, struct char_data *ch, int type,
 	     APPLY_NONE, 0, AFF_FIRESHIELD, APPLY_LAST);
 }
 
-void spell_sanctuary(byte level, struct char_data *ch, int type,
-		     struct char_data *victim, struct obj_data *obj)
+void spell_sanctuary(byte level, char_data *ch, int type,
+		     char_data *victim, obj_data *obj)
 {
   assert (victim);
   assert(level >= 0);
@@ -902,8 +902,8 @@ void spell_sanctuary(byte level, struct char_data *ch, int type,
 	     APPLY_NONE, 0, AFF_SANCTUARY, APPLY_LAST);
 }
 
-void spell_stone_skin(byte level, struct char_data *ch, int type,
-                      struct char_data *victim, struct obj_data *obj)
+void spell_stone_skin(byte level, char_data *ch, int type,
+                      char_data *victim, obj_data *obj)
 {
   assert(victim);
   assert(level >= 0);
@@ -920,8 +920,8 @@ void spell_stone_skin(byte level, struct char_data *ch, int type,
   act("$n's skin hardens into a stone like substance.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_petrify(byte level, struct char_data *ch, int type,
-                   struct char_data *victim, struct obj_data *obj)
+void spell_petrify(byte level, char_data *ch, int type,
+                   char_data *victim, obj_data *obj)
 {
   assert(ch);
   assert(level >= 0);
@@ -938,8 +938,8 @@ void spell_petrify(byte level, struct char_data *ch, int type,
   act("$n's skin becomes very hard and petrifies.", TRUE, ch, 0, 0, TO_ROOM);
 }
 
-void spell_shield(byte level, struct char_data *ch, int type,
-                  struct char_data *victim, struct obj_data *obj)
+void spell_shield(byte level, char_data *ch, int type,
+                  char_data *victim, obj_data *obj)
 {
   assert(victim && ch);
   assert(level >= 0);
@@ -954,8 +954,8 @@ void spell_shield(byte level, struct char_data *ch, int type,
   act("$n is surrounded by a force shield.",TRUE,victim,0,0,TO_ROOM);
 }
 
-void spell_fear(byte level, struct char_data *ch, int type,
-                struct char_data *victim, struct obj_data *obj)
+void spell_fear(byte level, char_data *ch, int type,
+                char_data *victim, obj_data *obj)
 {
   int i, diff;
 
@@ -980,8 +980,8 @@ void spell_fear(byte level, struct char_data *ch, int type,
   }
 }
 
-void spell_turn(byte level, struct char_data *ch, int type,
-                struct char_data *victim, struct obj_data *obj)
+void spell_turn(byte level, char_data *ch, int type,
+                char_data *victim, obj_data *obj)
 {
   int i, diff;
 
@@ -1007,8 +1007,8 @@ void spell_turn(byte level, struct char_data *ch, int type,
 /*** misc helpful spells ***/
 /***************************/
 
-void spell_flying(byte level, struct char_data *ch, int type,
-                  struct char_data *victim, struct obj_data *obj)
+void spell_flying(byte level, char_data *ch, int type,
+                  char_data *victim, obj_data *obj)
 {
   assert(ch && victim);
   assert(level >= 0);
@@ -1023,8 +1023,8 @@ void spell_flying(byte level, struct char_data *ch, int type,
   act("$n's feet rise off the ground.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_windwalk(byte level, struct char_data *ch, int type,
-                    struct char_data *victim, struct obj_data *obj)
+void spell_windwalk(byte level, char_data *ch, int type,
+                    char_data *victim, obj_data *obj)
 {
   assert(ch);
   assert(level >= 0);
@@ -1047,8 +1047,8 @@ void spell_windwalk(byte level, struct char_data *ch, int type,
   act("$n rises off the ground.", TRUE, ch, 0, 0, TO_ROOM);
 }
 
-void spell_water_breath(byte level, struct char_data *ch, int type,
-                        struct char_data *victim, struct obj_data *obj)
+void spell_water_breath(byte level, char_data *ch, int type,
+                        char_data *victim, obj_data *obj)
 {
   assert(ch && victim);
   assert(level >= 0);
@@ -1063,8 +1063,8 @@ void spell_water_breath(byte level, struct char_data *ch, int type,
   act("$n makes a face like a fish.",TRUE,victim,0,0,TO_ROOM);
 }
 
-void spell_bless(byte level, struct char_data *ch, int type,
-                 struct char_data *victim, struct obj_data *obj)
+void spell_bless(byte level, char_data *ch, int type,
+                 char_data *victim, obj_data *obj)
 {
   assert(level >= 0);
  
@@ -1078,8 +1078,8 @@ void spell_bless(byte level, struct char_data *ch, int type,
   act("$n is truly blessed.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_strength(byte level, struct char_data *ch, int type,
-                    struct char_data *victim, struct obj_data *obj)
+void spell_strength(byte level, char_data *ch, int type,
+                    char_data *victim, obj_data *obj)
 {
     int mod;
     
@@ -1105,8 +1105,8 @@ void spell_strength(byte level, struct char_data *ch, int type,
     act("$n seems stronger.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_cure_blind(byte level, struct char_data *ch, int type,
-                      struct char_data *victim, struct obj_data *obj)
+void spell_cure_blind(byte level, char_data *ch, int type,
+                      char_data *victim, obj_data *obj)
 {
     assert(victim);
     assert(level >= 0);
@@ -1120,8 +1120,8 @@ void spell_cure_blind(byte level, struct char_data *ch, int type,
     act("$n's clarity of vision returns.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_remove_curse(byte level, struct char_data *ch, int type,
-                        struct char_data *victim, struct obj_data *obj)
+void spell_remove_curse(byte level, char_data *ch, int type,
+                        char_data *victim, obj_data *obj)
 {
     assert(ch && (victim || obj));
 
@@ -1197,8 +1197,8 @@ void spell_remove_curse(byte level, struct char_data *ch, int type,
     }
 }
 
-void spell_remove_poison(byte level, struct char_data *ch, int type,
-                         struct char_data *victim, struct obj_data *obj)
+void spell_remove_poison(byte level, char_data *ch, int type,
+                         char_data *victim, obj_data *obj)
 {
   assert(ch && (victim || obj));
 
@@ -1221,8 +1221,8 @@ void spell_remove_poison(byte level, struct char_data *ch, int type,
   act("$n looks much healthier.",TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_remove_paralysis(byte level, struct char_data *ch, int type,
-                            struct char_data *victim, struct obj_data *obj)
+void spell_remove_paralysis(byte level, char_data *ch, int type,
+                            char_data *victim, obj_data *obj)
 {
     assert(ch && victim);
 
@@ -1241,11 +1241,11 @@ void spell_remove_paralysis(byte level, struct char_data *ch, int type,
  **   caster is knocked down to 1 hp, 1 mp, 1 mana, and sits for a LONG
  **   time (if a pc)
  */
-void spell_resurrection(byte level, struct char_data *ch, int type,
-			struct char_data *victim, struct obj_data *obj)
+void spell_resurrection(byte level, char_data *ch, int type,
+			char_data *victim, obj_data *obj)
 {
-  struct obj_data *obj_object, *next_obj;
-  struct char_data* tmp_ch;
+  obj_data *obj_object, *next_obj;
+  char_data* tmp_ch;
  
   if (!obj) return;
  
@@ -1431,8 +1431,8 @@ void spell_resurrection(byte level, struct char_data *ch, int type,
   } 
 }
 
-void spell_refresh(byte level, struct char_data *ch, int type,
-                   struct char_data *victim, struct obj_data *obj)
+void spell_refresh(byte level, char_data *ch, int type,
+                   char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -1485,8 +1485,8 @@ static SPELL_CLASS(spell_track)
 
 
 /* really only practical for a poly to cast, but oh well */
-void spell_calm(byte level, struct char_data *ch, int type,
-                struct char_data *victim, struct obj_data *obj)
+void spell_calm(byte level, char_data *ch, int type,
+                char_data *victim, obj_data *obj)
 {
   int i, diff;
 
@@ -1520,37 +1520,45 @@ void spell_calm(byte level, struct char_data *ch, int type,
 
 }
 
-void spell_heroes_feast(byte level, struct char_data *ch, int type,
-   struct char_data *victim, struct obj_data *obj)
+void give_feast(byte level, char_data *ch, int type, char_data *victim)
 {
-  struct char_data *tch;
-
-  assert(ch);
-    assert(level >= 0);
-
-  if (!real_roomp(ch->in_room))
-    return;
-
-  for (tch=real_roomp(ch->in_room)->people; tch; tch=tch->next_in_room) {
-    if ((in_group(tch, ch)) && (GET_POS(ch) > POSITION_SLEEPING)) {
-      if (GET_COND(tch, FULL) != -1)
-        gain_condition(tch,FULL,24);
-      if (GET_COND(tch, THIRST) != -1)
-        gain_condition(tch,THIRST,24);
-      if (GET_HIT(tch) < GET_MAX_HIT(tch))
-        spell_cure_light(level, ch, type, tch, obj);
-      if (GET_MOVE(tch) < GET_MAX_MOVE(tch))
-        spell_refresh(level, ch, type, tch, obj);
-      send_to_char("You partake of a magnificent feast!\n\r", tch);
-    }
-  }
+    if (GET_COND(victim, FULL) != -1)
+	gain_condition(victim,FULL,24);
+    if (GET_COND(victim, THIRST) != -1)
+	gain_condition(victim,THIRST,24);
+    if (GET_HIT(victim) < GET_MAX_HIT(victim))
+	spell_cure_light(level, ch, type, victim, NULL);
+    if (GET_MOVE(victim) < GET_MAX_MOVE(victim))
+	spell_refresh(level, ch, type, victim, NULL);
+    send_to_char("You partake of a magnificent feast!\n\r", victim);
 }
 
-void spell_mount(byte level, struct char_data *ch, int type,
-                 struct char_data *victim, struct obj_data *obj)
+void spell_heroes_feast(byte level, char_data *ch, int type,
+			char_data *victim, obj_data *obj)
+{
+    char_data *tch;
+
+    assert(ch);
+    assert(level >= 0);
+
+    if(victim == ch)
+    {
+	if (!real_roomp(ch->in_room))
+	    return;
+
+	for (tch=real_roomp(ch->in_room)->people; tch; tch=tch->next_in_room) 
+	    if ((in_group(tch, ch)) && (GET_POS(ch) > POSITION_SLEEPING)) 
+		give_feast(level, ch, type, tch);
+    }
+    else
+	give_feast(level, ch, type, victim);
+}
+
+void spell_mount(byte level, char_data *ch, int type,
+                 char_data *victim, obj_data *obj)
 {
     int mount=MOUNT_ONE;
-    struct char_data *m;
+    char_data *m;
 
     assert(ch);
     assert(level >= 0);
@@ -1608,7 +1616,7 @@ public:
 
     void cast(byte level, char_data *ch, char* name, int type,
 	      char_data *victim, obj_data* obj) {
-	struct obj_data *i;
+	obj_data *i;
 	int j;
   
 	assert(ch);
@@ -1652,8 +1660,8 @@ public:
 };
 REGISTER_SPELL(locate_object,  0, 36, 0, 0, 0, 0, 0, 0, 0, 0);
 
-void spell_enchant_weapon(byte level, struct char_data *ch, int type,
-			  struct char_data *victim, struct obj_data *obj)
+void spell_enchant_weapon(byte level, char_data *ch, int type,
+			  char_data *victim, obj_data *obj)
 {
   int i;
 
@@ -1708,8 +1716,8 @@ void spell_enchant_weapon(byte level, struct char_data *ch, int type,
 /*** misc offensive spells ***/
 /*****************************/
 
-void spell_blindness(byte level, struct char_data *ch, int type,
-                     struct char_data *victim, struct obj_data *obj)
+void spell_blindness(byte level, char_data *ch, int type,
+                     char_data *victim, obj_data *obj)
 {
   assert(ch && victim);
     assert(level >= 0);
@@ -1727,8 +1735,8 @@ void spell_blindness(byte level, struct char_data *ch, int type,
   act("$n seems to be blinded!", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_sunray(byte level, struct char_data *ch, int type,
-                  struct char_data *victim, struct obj_data *obj)
+void spell_sunray(byte level, char_data *ch, int type,
+                  char_data *victim, obj_data *obj)
 { 
   int dam;
 
@@ -1757,8 +1765,8 @@ void spell_sunray(byte level, struct char_data *ch, int type,
   }
 }
 
-void spell_paralyze(byte level, struct char_data *ch, int type,
-                    struct char_data *victim, struct obj_data *obj)
+void spell_paralyze(byte level, char_data *ch, int type,
+                    char_data *victim, obj_data *obj)
 {
   assert(victim);
 
@@ -1777,8 +1785,8 @@ void spell_paralyze(byte level, struct char_data *ch, int type,
   stun_opponent(ch, victim, SPELL_PARALYSIS, 0);
 }
 
-void spell_curse(byte level, struct char_data *ch, int type,
-                 struct char_data *victim, struct obj_data *obj)
+void spell_curse(byte level, char_data *ch, int type,
+                 char_data *victim, obj_data *obj)
 {
   assert(ch && (victim || obj));
     assert(level >= 0);
@@ -1803,8 +1811,8 @@ void spell_curse(byte level, struct char_data *ch, int type,
   act("$n is cursed!", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_faerie_fire (byte level, struct char_data *ch, int type,
-                        struct char_data *victim, struct obj_data *obj)
+void spell_faerie_fire (byte level, char_data *ch, int type,
+                        char_data *victim, obj_data *obj)
 {
   assert(ch && victim);
     assert(level >= 0);
@@ -1822,11 +1830,11 @@ void spell_faerie_fire (byte level, struct char_data *ch, int type,
   act("$n is briefly surrounded by a redish glow!",TRUE,victim,0,0,TO_ROOM);
 }
 
-void spell_faerie_fog (byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_faerie_fog (byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
   int found;
-  struct char_data *tch;
+  char_data *tch;
 
   assert(ch);
     assert(level >= 0);
@@ -1875,8 +1883,8 @@ void spell_faerie_fog (byte level, struct char_data *ch, int type,
   }
 }
 
-void spell_weakness(byte level, struct char_data *ch, int type,
-                    struct char_data *victim, struct obj_data *obj)
+void spell_weakness(byte level, char_data *ch, int type,
+                    char_data *victim, obj_data *obj)
 {
   assert(ch && victim);
     assert(level >= 0);
@@ -1894,8 +1902,8 @@ void spell_weakness(byte level, struct char_data *ch, int type,
   act("$n is weakened!",TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_web(byte level, struct char_data *ch, int type,
-               struct char_data *victim, struct obj_data *obj)
+void spell_web(byte level, char_data *ch, int type,
+               char_data *victim, obj_data *obj)
 {
     int dam;
     affected_type* aff;
@@ -1950,8 +1958,8 @@ class SPELL_CLASS(sleep) : public SpellInfo
 	    SpellInfo::do_spell(level, ch, type, victim, obj);
     }
 
-    void spell(byte level, struct char_data *ch, int type,
-	       struct char_data *victim, struct obj_data *obj) {
+    void spell(byte level, char_data *ch, int type,
+	       char_data *victim, obj_data *obj) {
 	assert(ch && victim);
 	assert(level >= 0);
 
@@ -1971,13 +1979,13 @@ class SPELL_CLASS(sleep) : public SpellInfo
     }
 
     /* smart mob procs */
-    int logic(struct char_data *ch, struct char_data *vict) {
+    int logic(char_data *ch, char_data *vict) {
 	if (GET_POS(ch)>=POSITION_STANDING)
 	    return (logic_saves(vict, SAVING_SPELL, IMM_SLEEP));
 	return (0);
     }
 
-    void pre_call(struct char_data *ch, struct char_data *vict) {
+    void pre_call(char_data *ch, char_data *vict) {
 	act("With a soothing and relaxed voice, $n utters the word 'sleep'.",
 	    TRUE, ch, 0, 0, TO_ROOM);
 	spell(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict, 0);
@@ -1989,8 +1997,8 @@ REGISTER_SPELL(sleep, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0);
 /*** healing spells ***/
 /**********************/
 
-void spell_cure_light(byte level, struct char_data *ch, int type,
-                      struct char_data *victim, struct obj_data *obj)
+void spell_cure_light(byte level, char_data *ch, int type,
+                      char_data *victim, obj_data *obj)
 {
   int healpoints;
 
@@ -2007,8 +2015,8 @@ void spell_cure_light(byte level, struct char_data *ch, int type,
   act("$n feels a little better.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_cure_serious(byte level, struct char_data *ch, int type,
-                        struct char_data *victim, struct obj_data *obj)
+void spell_cure_serious(byte level, char_data *ch, int type,
+                        char_data *victim, obj_data *obj)
 {
   assert(victim);
     assert(level >= 0);
@@ -2021,8 +2029,8 @@ void spell_cure_serious(byte level, struct char_data *ch, int type,
   act("$n feels better.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_cure_critic(byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_cure_critic(byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
   assert(victim);
     assert(level >= 0);
@@ -2035,8 +2043,8 @@ void spell_cure_critic(byte level, struct char_data *ch, int type,
   act("$n feels much better.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_heal(byte level, struct char_data *ch, int type,
-                struct char_data *victim, struct obj_data *obj)
+void spell_heal(byte level, char_data *ch, int type,
+                char_data *victim, obj_data *obj)
 {
   assert(victim);
 
@@ -2051,8 +2059,8 @@ void spell_heal(byte level, struct char_data *ch, int type,
   act("$n is healed.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_regen(byte level, struct char_data *ch, int type,
-  struct char_data *victim, struct obj_data *obj)
+void spell_regen(byte level, char_data *ch, int type,
+  char_data *victim, obj_data *obj)
 {
   assert (victim);
     assert(level >= 0);
@@ -2069,8 +2077,8 @@ void spell_regen(byte level, struct char_data *ch, int type,
   update_regens(victim, updateAll);
 }
 
-void spell_empathic_heal(byte level, struct char_data *ch, int type,
-                         struct char_data *victim, struct obj_data *obj)
+void spell_empathic_heal(byte level, char_data *ch, int type,
+                         char_data *victim, obj_data *obj)
 {
     int max_heal, reqd_heal, will_heal;
 
@@ -2119,8 +2127,8 @@ void spell_empathic_heal(byte level, struct char_data *ch, int type,
 /****************************************/
 
 
-void spell_astral_walk(byte level, struct char_data *ch, int type,
-  struct char_data *victim, struct obj_data *obj)
+void spell_astral_walk(byte level, char_data *ch, int type,
+  char_data *victim, obj_data *obj)
 {
     assert(ch && victim);
 
@@ -2143,8 +2151,8 @@ void spell_astral_walk(byte level, struct char_data *ch, int type,
     do_look(ch, "",15);
 }
 
-void spell_word_of_recall(byte level, struct char_data *ch, int type,
-			  struct char_data *victim, struct obj_data *obj)
+void spell_word_of_recall(byte level, char_data *ch, int type,
+			  char_data *victim, obj_data *obj)
 {
   int location;
   struct room_data* rp;
@@ -2199,8 +2207,8 @@ void spell_word_of_recall(byte level, struct char_data *ch, int type,
   do_look(ch, "",15);
 }
 
-void spell_nature_walk(byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_nature_walk(byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
     struct room_data *rp;
 
@@ -2238,8 +2246,8 @@ void spell_nature_walk(byte level, struct char_data *ch, int type,
     do_look(ch, "",15);
 }
 
-void spell_teleport(byte level, struct char_data *ch, int type,
-                    struct char_data *victim, struct obj_data *obj)
+void spell_teleport(byte level, char_data *ch, int type,
+                    char_data *victim, obj_data *obj)
 {
   int to_room;
   struct room_data *room;
@@ -2280,8 +2288,8 @@ void spell_teleport(byte level, struct char_data *ch, int type,
     do_death_trap(victim);
 }
 
-void spell_summon(byte level, struct char_data *ch, int type,
-		  struct char_data *victim, struct obj_data *obj)
+void spell_summon(byte level, char_data *ch, int type,
+		  char_data *victim, obj_data *obj)
 {
     assert(ch && victim);
 
@@ -2301,9 +2309,9 @@ void spell_summon(byte level, struct char_data *ch, int type,
 	RawSummon(victim, ch);
 }
 
-void RawSummon(struct char_data *victim, struct char_data *ch)
+void RawSummon(char_data *victim, char_data *ch)
 {
-    struct obj_data *obj, *n;
+    obj_data *obj, *n;
     int j;
 
     if (IS_IMMORTAL(victim)) 
@@ -2375,7 +2383,7 @@ void RawSummon(struct char_data *victim, struct char_data *ch)
 /*** follower spells ***/
 /***********************/
 
-void fix_mob_bits(struct char_data *mob)
+void fix_mob_bits(char_data *mob)
 {
     /* remove any nasty bits the pet may have set */
     if (IS_SET(mob->mob_act, ACT_AGGRESSIVE))
@@ -2386,11 +2394,11 @@ void fix_mob_bits(struct char_data *mob)
 	SET_BIT(mob->mob_act, ACT_SENTINEL);
 }
 
-void spell_animate_dead(byte level, struct char_data *ch, int type,
-                        struct char_data *victim, struct obj_data *corpse)
+void spell_animate_dead(byte level, char_data *ch, int type,
+                        char_data *victim, obj_data *corpse)
 {
-    struct char_data *mob;
-    struct obj_data *obj_object, *next_obj;
+    char_data *mob;
+    obj_data *obj_object, *next_obj;
     char buf[MAX_STRING_LENGTH];
 
     /* make sure it's a corpse */
@@ -2446,11 +2454,11 @@ void spell_animate_dead(byte level, struct char_data *ch, int type,
     extract_obj(corpse);
 }
 
-void spell_possession(byte level, struct char_data *ch, int type,
-                      struct char_data *victim, struct obj_data *corpse)
+void spell_possession(byte level, char_data *ch, int type,
+                      char_data *victim, obj_data *corpse)
 {
-  struct char_data *mob;
-  struct obj_data *obj_object, *next_obj;
+  char_data *mob;
+  obj_data *obj_object, *next_obj;
   char buf[256];
 
   /* make sure it's a corpse */
@@ -2510,8 +2518,8 @@ void spell_possession(byte level, struct char_data *ch, int type,
 }
 
 /*** victim is the type of elemental, obj is the stone used ***/
-void spell_conjure_elemental(byte level, struct char_data *ch, int type,
-                             struct char_data *victim, struct obj_data *obj)
+void spell_conjure_elemental(byte level, char_data *ch, int type,
+                             char_data *victim, obj_data *obj)
 {
   assert(ch && victim && obj);
 
@@ -2540,11 +2548,11 @@ void spell_conjure_elemental(byte level, struct char_data *ch, int type,
   MakeCharmed(ch, victim, level, SPELL_CONJURE_ELEMENTAL, -4);
 }
 
-void spell_golem(byte level, struct char_data *ch, int type,
-		 struct char_data *victim, struct obj_data *obj)
+void spell_golem(byte level, char_data *ch, int type,
+		 char_data *victim, obj_data *obj)
 {
-  struct char_data *gol;
-  struct obj_data *helm, *jacket, *leggings, *sleeves, *gloves, *boots, *o;
+  char_data *gol;
+  obj_data *helm, *jacket, *leggings, *sleeves, *gloves, *boots, *o;
   struct room_data *rp;
   int armor, count=0;
   
@@ -2651,8 +2659,8 @@ void spell_golem(byte level, struct char_data *ch, int type,
   add_follower(gol, ch, false);
 }
 
-void spell_charm(byte level, struct char_data *ch, int type,
-                 struct char_data *victim, struct obj_data *obj)
+void spell_charm(byte level, char_data *ch, int type,
+                 char_data *victim, obj_data *obj)
 {
   int levels = 0;
   struct follow_type *k;
@@ -2711,8 +2719,8 @@ void spell_charm(byte level, struct char_data *ch, int type,
 /*** electricity spells ***/
 /**************************/
 
-void spell_shocking_grasp(byte level, struct char_data *ch, int type,
-                          struct char_data *victim, struct obj_data *obj)
+void spell_shocking_grasp(byte level, char_data *ch, int type,
+                          char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2725,8 +2733,8 @@ void spell_shocking_grasp(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_SHOCKING_GRASP, NULL);
 }
 
-void spell_electrocute(byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_electrocute(byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2739,8 +2747,8 @@ void spell_electrocute(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_ELECTROCUTE, NULL);
 }
 
-void spell_electric_fire(byte level, struct char_data *ch, int type,
-                         struct char_data *victim, struct obj_data *obj)
+void spell_electric_fire(byte level, char_data *ch, int type,
+                         char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2753,8 +2761,8 @@ void spell_electric_fire(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_ELECTRIC_FIRE, NULL);
 }
 
-void spell_chain_electrocution(byte level, struct char_data *ch, int type,
-                               struct char_data *victim, struct obj_data *obj)
+void spell_chain_electrocution(byte level, char_data *ch, int type,
+                               char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2771,7 +2779,7 @@ void spell_chain_electrocution(byte level, struct char_data *ch, int type,
 /*** fire spells ***/
 /*******************/
 
-int web_fire_affect(struct char_data *ch, struct char_data *target)
+int web_fire_affect(char_data *ch, char_data *target)
 {
   if(affected_by_spell(target, SPELL_WEB)) {
     affect_from_char(target, SPELL_WEB);
@@ -2784,8 +2792,8 @@ int web_fire_affect(struct char_data *ch, struct char_data *target)
 
 }
 
-void spell_burning_hands(byte level, struct char_data *ch, int type,
-                         struct char_data *victim, struct obj_data *obj)
+void spell_burning_hands(byte level, char_data *ch, int type,
+                         char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2797,8 +2805,8 @@ void spell_burning_hands(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_BURNING_HANDS, NULL);
 }
 
-void spell_fire_wind(byte level, struct char_data *ch, int type,
-                     struct char_data *victim, struct obj_data *obj)
+void spell_fire_wind(byte level, char_data *ch, int type,
+                     char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2810,8 +2818,8 @@ void spell_fire_wind(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_FIRE_WIND, NULL);
 }
 
-void spell_flamestrike(byte level, struct char_data *ch, int type,
-                         struct char_data *victim, struct obj_data *obj)
+void spell_flamestrike(byte level, char_data *ch, int type,
+                         char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2823,8 +2831,8 @@ void spell_flamestrike(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_FLAMESTRIKE, NULL);
 }
 
-void spell_fireball(byte level, struct char_data *ch, int type,
-                    struct char_data *victim, struct obj_data *obj)
+void spell_fireball(byte level, char_data *ch, int type,
+                    char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2836,8 +2844,8 @@ void spell_fireball(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_FIREBALL, NULL);
 }
 
-void spell_lava_storm(byte level, struct char_data *ch, int type,
-                      struct char_data *victim, struct obj_data *obj)
+void spell_lava_storm(byte level, char_data *ch, int type,
+                      char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2854,8 +2862,8 @@ void spell_lava_storm(byte level, struct char_data *ch, int type,
 /*** cold spells ***/
 /*******************/
 
-void spell_chill_touch(byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_chill_touch(byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2867,8 +2875,8 @@ void spell_chill_touch(byte level, struct char_data *ch, int type,
       cold_effect (level, victim);
 }
 
-void spell_frost_cloud(byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_frost_cloud(byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2880,8 +2888,8 @@ void spell_frost_cloud(byte level, struct char_data *ch, int type,
       cold_effect (level, victim);
 }
 
-void spell_ice_storm(byte level, struct char_data *ch, int type,
-                     struct char_data *victim, struct obj_data *obj)
+void spell_ice_storm(byte level, char_data *ch, int type,
+                     char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2898,8 +2906,8 @@ void spell_ice_storm(byte level, struct char_data *ch, int type,
 /*** energy spells ***/
 /*********************/
 
-void spell_harmful_touch(byte level, struct char_data *ch, int type,
-                         struct char_data *victim, struct obj_data *obj)
+void spell_harmful_touch(byte level, char_data *ch, int type,
+                         char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2910,8 +2918,8 @@ void spell_harmful_touch(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_HARMFUL_TOUCH, NULL);
 }
 
-void spell_decay(byte level, struct char_data *ch, int type,
-                 struct char_data *victim, struct obj_data *obj)
+void spell_decay(byte level, char_data *ch, int type,
+                 char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2922,8 +2930,8 @@ void spell_decay(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_WITHER, NULL);
 }
 
-void spell_rupture(byte level, struct char_data *ch, int type,
-                   struct char_data *victim, struct obj_data *obj)
+void spell_rupture(byte level, char_data *ch, int type,
+                   char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2934,8 +2942,8 @@ void spell_rupture(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_RUPTURE, NULL);
 }
 
-void spell_implode(byte level, struct char_data *ch, int type,
-                   struct char_data *victim, struct obj_data *obj)
+void spell_implode(byte level, char_data *ch, int type,
+                   char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2946,8 +2954,8 @@ void spell_implode(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_IMPLODE, NULL);
 }
 
-void spell_disintegrate(byte level, struct char_data *ch, int type,
-                        struct char_data *victim, struct obj_data *obj)
+void spell_disintegrate(byte level, char_data *ch, int type,
+                        char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2962,8 +2970,8 @@ void spell_disintegrate(byte level, struct char_data *ch, int type,
 /*** acid spells ***/
 /*******************/
 
-void spell_acid_blast(byte level, struct char_data *ch, int type,
-                      struct char_data *victim, struct obj_data *obj)
+void spell_acid_blast(byte level, char_data *ch, int type,
+                      char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2974,8 +2982,8 @@ void spell_acid_blast(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_ACID_BLAST, NULL);
 }
 
-void spell_acid_rain(byte level, struct char_data *ch, int type,
-                     struct char_data *victim, struct obj_data *obj)
+void spell_acid_rain(byte level, char_data *ch, int type,
+                     char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -2992,8 +3000,8 @@ void spell_acid_rain(byte level, struct char_data *ch, int type,
 /*** drain spells ***/
 /********************/
 
-void spell_energy_drain(byte level, struct char_data *ch, int type,
-                        struct char_data *victim, struct obj_data *obj)
+void spell_energy_drain(byte level, char_data *ch, int type,
+                        char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -3018,8 +3026,8 @@ void spell_energy_drain(byte level, struct char_data *ch, int type,
 }
 
 /*** drains hp from the victim and adds them to the caster ***/
-void spell_vampyric_touch(byte level, struct char_data *ch, int type,
-                          struct char_data *victim, struct obj_data *obj)
+void spell_vampyric_touch(byte level, char_data *ch, int type,
+                          char_data *victim, obj_data *obj)
 {
     int dam, hp_before, hp_after, hp_gain;
 
@@ -3047,8 +3055,8 @@ void spell_vampyric_touch(byte level, struct char_data *ch, int type,
 /*** poison spells ***/
 /*********************/
 
-void spell_poison(byte level, struct char_data *ch, int type,
-                  struct char_data *victim, struct obj_data *obj)
+void spell_poison(byte level, char_data *ch, int type,
+                  char_data *victim, obj_data *obj)
 {
   assert(victim || obj);
     assert(level >= 0);
@@ -3069,11 +3077,11 @@ void spell_poison(byte level, struct char_data *ch, int type,
 
 /*** new spell ***/
 /*** poison gas is an area affect poison spell ***/
-void spell_poison_gas(byte level, struct char_data *ch, int type,
-                      struct char_data *victim, struct obj_data *obj)
+void spell_poison_gas(byte level, char_data *ch, int type,
+                      char_data *victim, obj_data *obj)
 {
-    struct char_data *vict;
-    struct char_data* nch;
+    char_data *vict;
+    char_data* nch;
     struct room_data* rp;
     
     assert(ch);
@@ -3109,8 +3117,8 @@ void spell_poison_gas(byte level, struct char_data *ch, int type,
 /*** nature spells ***/
 /*********************/
 
-void spell_wind_storm(byte level, struct char_data *ch, int type,
-                     struct char_data *victim, struct obj_data *obj)
+void spell_wind_storm(byte level, char_data *ch, int type,
+                     char_data *victim, obj_data *obj)
 {
     int dam;
 
@@ -3124,8 +3132,8 @@ void spell_wind_storm(byte level, struct char_data *ch, int type,
         "You feel a sudden blast of wind!");
 }
 
-void spell_geyser(byte level, struct char_data *ch, int type,
-                  struct char_data *victim, struct obj_data *obj)
+void spell_geyser(byte level, char_data *ch, int type,
+                  char_data *victim, obj_data *obj)
 {
     int dam;
 
@@ -3142,8 +3150,8 @@ void spell_geyser(byte level, struct char_data *ch, int type,
 		 "You feel a blast of hot humid air!");
 }
 
-void spell_earthquake(byte level, struct char_data *ch, int type,
-                      struct char_data *victim, struct obj_data *obj)
+void spell_earthquake(byte level, char_data *ch, int type,
+                      char_data *victim, obj_data *obj)
 {
     int dam;
 
@@ -3160,8 +3168,8 @@ void spell_earthquake(byte level, struct char_data *ch, int type,
 		 "You almost lose your balance as violent tremors rock you!");
 }
 
-void spell_call_lightning(byte level, struct char_data *ch, int type,
-                          struct char_data *victim, struct obj_data *obj)
+void spell_call_lightning(byte level, char_data *ch, int type,
+                          char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -3183,8 +3191,8 @@ void spell_call_lightning(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_CALL_LIGHTNING, NULL);
 }
 
-void spell_thorn(byte level, struct char_data *ch, int type,
-                 struct char_data *victim, struct obj_data *obj)
+void spell_thorn(byte level, char_data *ch, int type,
+                 char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -3203,8 +3211,8 @@ void spell_thorn(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_THORN, NULL);
 }
 
-void spell_vine(byte level, struct char_data *ch, int type,
-                struct char_data *victim, struct obj_data *obj)
+void spell_vine(byte level, char_data *ch, int type,
+                char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -3228,8 +3236,8 @@ void spell_vine(byte level, struct char_data *ch, int type,
   damage(ch, victim, dam, SPELL_VINE, NULL);
 }
 
-void spell_creep(byte level, struct char_data *ch, int type,
-                 struct char_data *victim, struct obj_data *obj)
+void spell_creep(byte level, char_data *ch, int type,
+                 char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -3250,8 +3258,8 @@ void spell_creep(byte level, struct char_data *ch, int type,
     "You hear the buzzing of millions of insects nearby!");
 }
 
-void spell_control_weather(byte level, struct char_data *ch, int type,
-                           struct char_data *victim, struct obj_data *obj)
+void spell_control_weather(byte level, char_data *ch, int type,
+                           char_data *victim, obj_data *obj)
 {
   /* bummer! we're not set up to pass "better" or "worse" */
   /* to spell routines. the spell is defined in spells.c  */
@@ -3261,10 +3269,10 @@ void spell_control_weather(byte level, struct char_data *ch, int type,
 /*** group spells ***/
 /********************/
 
-void spell_fly_group(byte level, struct char_data *ch, int type,
-                     struct char_data *victim, struct obj_data *obj)
+void spell_fly_group(byte level, char_data *ch, int type,
+                     char_data *victim, obj_data *obj)
 {
-  struct char_data *tch;
+  char_data *tch;
 
   assert(ch);
 
@@ -3278,10 +3286,10 @@ void spell_fly_group(byte level, struct char_data *ch, int type,
   }
 }
 
-void spell_armor_group(byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_armor_group(byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
-  struct char_data *tch;
+  char_data *tch;
 
   assert(ch);
 
@@ -3295,10 +3303,10 @@ void spell_armor_group(byte level, struct char_data *ch, int type,
   }
 }
 
-void spell_invis_group(byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_invis_group(byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
-  struct char_data *tch;
+  char_data *tch;
 
   assert(ch);
 
@@ -3312,10 +3320,10 @@ void spell_invis_group(byte level, struct char_data *ch, int type,
   }
 }
 
-void spell_dinvis_group(byte level, struct char_data *ch, int type,
-                        struct char_data *victim, struct obj_data *obj)
+void spell_dinvis_group(byte level, char_data *ch, int type,
+                        char_data *victim, obj_data *obj)
 {
-  struct char_data *tch;
+  char_data *tch;
 
   assert(ch);
 
@@ -3329,10 +3337,10 @@ void spell_dinvis_group(byte level, struct char_data *ch, int type,
   }
 }
 
-void spell_true_seeing_group(byte level, struct char_data *ch, int type,
-                             struct char_data *victim, struct obj_data *obj)
+void spell_true_seeing_group(byte level, char_data *ch, int type,
+                             char_data *victim, obj_data *obj)
 {
-  struct char_data *tch;
+  char_data *tch;
 
   assert(ch);
 
@@ -3346,10 +3354,10 @@ void spell_true_seeing_group(byte level, struct char_data *ch, int type,
   }
 }
 
-void spell_cure_light_group(byte level, struct char_data *ch, int type,
-                            struct char_data *victim, struct obj_data *obj)
+void spell_cure_light_group(byte level, char_data *ch, int type,
+                            char_data *victim, obj_data *obj)
 {
-  struct char_data *tch;
+  char_data *tch;
 
   assert(ch);
 
@@ -3363,10 +3371,10 @@ void spell_cure_light_group(byte level, struct char_data *ch, int type,
   }
 }
 
-void spell_waterbreath_group(byte level, struct char_data *ch, int type,
-                             struct char_data *victim, struct obj_data *obj)
+void spell_waterbreath_group(byte level, char_data *ch, int type,
+                             char_data *victim, obj_data *obj)
 {
-  struct char_data *tch;
+  char_data *tch;
 
   assert(ch);
 
@@ -3380,11 +3388,11 @@ void spell_waterbreath_group(byte level, struct char_data *ch, int type,
   }
 }
 
-void spell_recall_group(byte level, struct char_data *ch, int type,
-                        struct char_data *victim, struct obj_data *obj)
+void spell_recall_group(byte level, char_data *ch, int type,
+                        char_data *victim, obj_data *obj)
 {
     int location;
-    struct char_data *tch, *next;
+    char_data *tch, *next;
     struct room_data* rp;
     
     assert(ch);
@@ -3440,7 +3448,7 @@ void spell_recall_group(byte level, struct char_data *ch, int type,
 /*** breath spells ***/
 /*********************/
 
-int breath_damage (byte level, struct char_data *ch, struct obj_data *obj)
+int breath_damage (byte level, char_data *ch, obj_data *obj)
 {
     int dam;
 
@@ -3452,8 +3460,8 @@ int breath_damage (byte level, struct char_data *ch, struct obj_data *obj)
     return dam;
 }
 
-void spell_fire_breath(byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_fire_breath(byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
     int dam;
 
@@ -3467,8 +3475,8 @@ void spell_fire_breath(byte level, struct char_data *ch, int type,
 		 "You feel a blast of hot air as the temperature rises dramatically!");
 }
 
-void spell_frost_breath(byte level, struct char_data *ch, int type,
-                        struct char_data *victim, struct obj_data *obj)
+void spell_frost_breath(byte level, char_data *ch, int type,
+                        char_data *victim, obj_data *obj)
 {
     int dam;
 
@@ -3482,8 +3490,8 @@ void spell_frost_breath(byte level, struct char_data *ch, int type,
 		 "You feel a blast of cold air as the temperature drops dramatically!");
 }
 
-void spell_acid_breath(byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_acid_breath(byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
     int dam;
 
@@ -3497,8 +3505,8 @@ void spell_acid_breath(byte level, struct char_data *ch, int type,
 		 "You are nearly overwhelmed by the pungent stench of acid nearby!");
 }
 
-void spell_poison_gas_breath(byte level, struct char_data *ch, int type,
-                             struct char_data *victim, struct obj_data *obj)
+void spell_poison_gas_breath(byte level, char_data *ch, int type,
+                             char_data *victim, obj_data *obj)
 {
     assert(ch);
     assert(level >= 0);
@@ -3506,8 +3514,8 @@ void spell_poison_gas_breath(byte level, struct char_data *ch, int type,
     spell_poison_gas(level, ch, type, NULL, obj);
 }
 
-void spell_lightning_breath(byte level, struct char_data *ch, int type,
-                            struct char_data *victim, struct obj_data *obj)
+void spell_lightning_breath(byte level, char_data *ch, int type,
+                            char_data *victim, obj_data *obj)
 {
   int dam;
 
@@ -3523,8 +3531,8 @@ void spell_lightning_breath(byte level, struct char_data *ch, int type,
 
 /************/
 
-void spell_dispel_magic(byte level, struct char_data *ch, int type,
-                        struct char_data *victim, struct obj_data *obj)
+void spell_dispel_magic(byte level, char_data *ch, int type,
+                        char_data *victim, obj_data *obj)
 {
     int remove[] = {
 	SPELL_ARMOR, SPELL_BLESS, SPELL_SENSE_AURA, SPELL_INVISIBLE,
@@ -3623,8 +3631,8 @@ static void ward(char_data* ch, char_data* victim,
     MakeAffect(ch, victim, type, spell, 3, leech, apply, bits, 0, APPLY_LAST);
 }
 
-void spell_ward_fire(byte level, struct char_data *ch, int type,
-                     struct char_data *victim, struct obj_data *obj)
+void spell_ward_fire(byte level, char_data *ch, int type,
+                     char_data *victim, obj_data *obj)
 {
     assert(victim);
     assert(level >= 0);
@@ -3638,8 +3646,8 @@ void spell_ward_fire(byte level, struct char_data *ch, int type,
     act("$n is protected by a fire ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_ward_cold(byte level, struct char_data *ch, int type,
-                     struct char_data *victim, struct obj_data *obj)
+void spell_ward_cold(byte level, char_data *ch, int type,
+                     char_data *victim, obj_data *obj)
 {
     assert(victim);
     assert(level >= 0);
@@ -3653,8 +3661,8 @@ void spell_ward_cold(byte level, struct char_data *ch, int type,
     act("$n is protected by a cold ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_ward_elec(byte level, struct char_data *ch, int type,
-                     struct char_data *victim, struct obj_data *obj)
+void spell_ward_elec(byte level, char_data *ch, int type,
+                     char_data *victim, obj_data *obj)
 {
     assert(victim);
     assert(level >= 0);
@@ -3668,8 +3676,8 @@ void spell_ward_elec(byte level, struct char_data *ch, int type,
     act("$n is protected by an electric ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_ward_energy(byte level, struct char_data *ch, int type,
-                       struct char_data *victim, struct obj_data *obj)
+void spell_ward_energy(byte level, char_data *ch, int type,
+                       char_data *victim, obj_data *obj)
 {
     assert(victim);
     assert(level >= 0);
@@ -3683,8 +3691,8 @@ void spell_ward_energy(byte level, struct char_data *ch, int type,
     act("$n is protected by an energy ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_ward_acid(byte level, struct char_data *ch, int type,
-                     struct char_data *victim, struct obj_data *obj)
+void spell_ward_acid(byte level, char_data *ch, int type,
+                     char_data *victim, obj_data *obj)
 {
     assert(victim);
     assert(level >= 0);
@@ -3698,8 +3706,8 @@ void spell_ward_acid(byte level, struct char_data *ch, int type,
     act("$n is protected by an acid ward.", TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_stone_fist(byte level, struct char_data *ch, int type,
-                      struct char_data *victim, struct obj_data *obj)
+void spell_stone_fist(byte level, char_data *ch, int type,
+                      char_data *victim, obj_data *obj)
 {
   int mod_amt =0;
 
@@ -3728,8 +3736,8 @@ void spell_stone_fist(byte level, struct char_data *ch, int type,
   act("$n's fists become lethally hard and stone like.",TRUE,victim,0,0,TO_ROOM);
 }
 
-void spell_haste(byte level, struct char_data *ch, int type,
-		 struct char_data *victim, struct obj_data *obj)
+void spell_haste(byte level, char_data *ch, int type,
+		 char_data *victim, obj_data *obj)
 {
     if(affected_by_spell(victim, SPELL_HASTE))
 	return;
@@ -3743,8 +3751,8 @@ void spell_haste(byte level, struct char_data *ch, int type,
 	TRUE, victim, 0, 0, TO_ROOM);
 }
 
-void spell_slow(byte level, struct char_data *ch, int type,
-		 struct char_data *victim, struct obj_data *obj)
+void spell_slow(byte level, char_data *ch, int type,
+		 char_data *victim, obj_data *obj)
 {
     if(affected_by_spell(victim, SPELL_SLOW))
 	return;

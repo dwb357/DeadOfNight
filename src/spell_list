@@ -326,6 +326,7 @@
 	  { 0, 21, 0, 0, 0, 0, 0, 0, 0, 0 }},
     { "heroes feast", 103, 12, WHILE_STANDING, 40, cast_heroes_feast,
           0, 0,
+	  TAR_DEFAULT_SELF | TAR_CHAR_ROOM,
 	  TAR_IGNORE,
 	  { 0, 39, 0, 0, 0, 0, 0, 0, 0, 0 }},
     { "group fly", 104, 12, WHILE_STANDING, 50, cast_fly_group,
