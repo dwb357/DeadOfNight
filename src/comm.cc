@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 21:37:24 $
-*  $Revision: 1.49.2.1 $
+*  $Date: 2000/10/18 23:16:50 $
+*  $Revision: 1.50 $
 ************************************************************************* */
 
 #include "config.h"
@@ -383,7 +383,7 @@ int new_descriptor(int s)
     int desc;
     size_t size;
     descriptor_data *newd;
-    sockaddr_in sock;
+    sockaddr_in remote, local;
   
     if ((desc = new_connection(s)) < 0)
 	return (-1);
@@ -400,8 +400,8 @@ int new_descriptor(int s)
 	maxdesc = desc;
   
     /* find info */
-    size = sizeof(sock);
-    if (getpeername(desc, (sockaddr *) &sock, &size) < 0)
+    size = sizeof(remote);
+    if (getpeername(desc, (sockaddr *) &remote, &size) < 0)
     {
 	perror("getpeername");
 	write_to_descriptor(desc, "Sorry.. I can't tell where you are...\n\r");
@@ -409,10 +409,19 @@ int new_descriptor(int s)
 	return 0;
     }
   
+    size = sizeof(local);
+    if (getsockname(desc, (sockaddr *) &local, &size) < 0)
+    {
+	perror("getsockname");
+	write_to_descriptor(desc, "Sorry.. I can't tell where you are...\n\r");
+	close(desc);
+	return 0;
+    }
+
     newd = new descriptor_data();
     newd->descriptor = desc;
 	
-    if(start_name_server(newd, &sock))
+    if(start_name_server(newd, &local, &remote))
 	return 0;
     
     /* prepend to list */

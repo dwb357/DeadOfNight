@@ -4,8 +4,8 @@
 *  Usage: utility used by the MUD to resolve host names and user names    *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1995/12/15 17:48:01 $
-*  $Revision: 1.3 $
+*  $Date: 1997/12/10 00:45:32 $
+*  $Revision: 1.4 $
 ************************************************************************ */
 
 #include <netdb.h>
@@ -27,92 +27,107 @@
 #define CONN_TIMEOUT	15
 #define READ_TIMEOUT	10
 
-char*	getremoteuser(long addr, int sport, int dport,
-		      char* buf, const char* host);
-int	ident_port;
+void getremoteuser(
+    long s_host, int s_port,
+    long d_host, int d_port,
+    char* buf, int bufmax,
+    char* host
+    );
 
 int main(int argc, char* argv[])
 {
-    char			buf[256];
-    char			buf2[256];
-    char*			ident;
-    char*			host;
-    char*			src;
-    char*			dst;
-    char*			name;
-    long			addr;
+    long			s_host;
+    int				s_port;
+    long			d_host;
+    int				d_port;
     const struct hostent*	hp;
     const struct servent*	sp;
+    char			hostname[256];
+    char			username[256] = "???";
 
+    s_host = inet_addr(argv[1]);
+    s_port = atoi(argv[2]);
+    d_host = inet_addr(argv[3]);
+    d_port = atoi(argv[4]);
     
-    if(!(sp = getservbyname("ident", "tcp")))
-    {
-	fprintf(stderr, "ident: no such service\n");
-	return -1;
-    }
+    if(0 != (hp = gethostbyaddr((char*) &d_host, sizeof(d_host), AF_INET)))
+	strcpy(hostname, hp->h_name);
+    else
+	strcpy(hostname, argv[3]);
 
-    ident_port = sp->s_port;
-    
-    src = argv[1];
-    host = argv[2];
-    dst = argv[3];
-    
-    addr = inet_addr(host);
+    getremoteuser(
+	s_host, s_port,
+	d_host, d_port,
+	username, sizeof(username),
+	hostname
+	);
 
-    hp = gethostbyaddr((char*) &addr, sizeof(addr), AF_INET);
-
-    name = getremoteuser(addr, atoi(src), atoi(dst), buf2,
-			 hp ? hp->h_name : host);
-
-    printf("%s@%s\n", name ? name : "???", hp ? hp->h_name : host);
-    fflush(stdout);
+    printf("%s@%s\n", username, hostname);
 
     return 0;
 }
 
 
-char* getremoteuser(long addr, int sport, int dport,
-		    char* buf, const char* host)
+void getremoteuser(
+    long s_host, int s_port,
+    long d_host, int d_port,
+    char* name, int namelen,
+    char* host
+    )
 {
     int			sock;
     struct sockaddr_in	sa;
     int			len;
     int			rc;
     int			flags;
-    char*		name = NULL;
     char*		ptr;
-    struct timeval	tv;
-    fd_set		writeable;
-    fd_set		readable;
-    
+    struct servent*	sp;
+    char		buf[512];
+
+    // create a socket
     if((sock = socket(PF_INET, SOCK_STREAM, 0)) < 0)
     {
 	perror("socket");
-	return NULL;
+	return;
     }
 
+
+    // bind to the appropriate local host address, use any port
     sa.sin_family = AF_INET;
-    sa.sin_port = ident_port;
-    sa.sin_addr.s_addr = addr;
+    sa.sin_port = 0;
+    sa.sin_addr.s_addr = s_host;
+    if(bind(sock, (struct sockaddr*) &sa, sizeof(sa)) != 0)
+    {
+	perror("ident: bind");
+	return;
+    }
+
+
+    // look up the service port
+    if(!(sp = getservbyname("ident", "tcp")))
+    {
+	perror("ident: getservbyname");
+	return;
+    }
 
     errno = 0;
 
+
+    // connect to the ident at the remote address
+    sa.sin_family = AF_INET;
+    sa.sin_port = sp->s_port;
+    sa.sin_addr.s_addr = d_host;
     if(connect(sock, (struct sockaddr*) &sa, sizeof(sa)) != 0)
     {
-	if (errno == ECONNREFUSED)
-	{
-//	    fprintf(stderr, "ident: %s doesn't support ident\n", host);
-	    goto done;
-	}
-	else 
-	{
+	if (errno != ECONNREFUSED)
 	    fprintf(stderr, "ident: %s connect: %s\n", host, strerror(errno));
-	    goto done;
-	}
+
+	goto done;
     }
   
-    sprintf(buf, "%d, %d\n\r", dport, sport);
 
+    // format and send the appropriate request
+    sprintf(buf, "%d, %d\n\r", d_port, s_port);
     len = strlen(buf);
     if(write(sock, buf, len) != len)
     {
@@ -120,13 +135,16 @@ char* getremoteuser(long addr, int sport, int dport,
 	goto done;
     }
 
-    if((len = read(sock, buf, 256)) < 0)
+    
+    // read the response
+    if((len = read(sock, buf, sizeof(buf))) < 0)
     {
 	fprintf(stderr, "ident: %s read: %s\n", host, strerror(errno));
 	goto done;
     }
     buf[len] = 0;
     
+
     /* argument echo */
     ptr = strtok(buf, ":");
     if(!ptr)
@@ -163,17 +181,12 @@ char* getremoteuser(long addr, int sport, int dport,
 	ptr++;
     }
 
-    name = ptr;
-
-    while(*ptr && !isspace(*ptr))
-    {
-	ptr++;
-    }
+    strncpy(name, ptr, namelen);
+    for(ptr = name ; *ptr && !isspace(*ptr) ; ptr++)
+	;
     *ptr = 0;
     
  done:
 
     close(sock);
-
-    return name;
 }

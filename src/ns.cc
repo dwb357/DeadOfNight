@@ -6,8 +6,8 @@
 *  Usage: contains functions ns lookup and ident
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:35 $
-*  $Revision: 1.20.2.1 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.21 $
 **************************************************************************/
 
 #include "config.h"
@@ -67,24 +67,33 @@ int name_server_died(process_t* proc)
  * server.  If the nameserver failed to start, use the information we have
  * and continue on as normal.
  */
-bool start_name_server(struct descriptor_data* desc, struct sockaddr_in* peer)
+bool	start_name_server(
+    descriptor_data* desc,
+    sockaddr_in* local,
+    sockaddr_in* remote
+)
 {
     char	myPort[32];
     char	hisPort[32];
     process_t*	ns_proc;
 
-    snprintf(myPort, sizeof(myPort),  "%d", port);
-    snprintf(hisPort, sizeof(hisPort),  "%d", ntohs(peer->sin_port));
-    
-    desc->hostname = inet_ntoa(peer->sin_addr);
+    sstring_t	localHost(inet_ntoa(local->sin_addr));
+    snprintf(myPort, sizeof(myPort),  "%d", ntohs(local->sin_port));
+
+    desc->hostname = inet_ntoa(remote->sin_addr);
+    snprintf(hisPort, sizeof(hisPort),  "%d", ntohs(remote->sin_port));
     
     if ((ns_proc = process_create(NULL,
 				  &name_server_died,
 				  &name_server_input,
 				  &name_server_error,
-				  IDENT, "ident",
-				  myPort, desc->hostname.data(), 
-				  hisPort, NULL)) == NULL)
+				  IDENT,
+				  "ident",
+				  localHost.data(),
+				  myPort, 
+				  desc->hostname.data(), 
+				  hisPort,
+				  NULL)) == NULL)
     {
 	log("Couldn't launch name server");
 	set_connected(desc, CON_GREETING);
