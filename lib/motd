@@ -1,6 +1,10 @@
-DEAD OF NIGHT NEWS                               Updated: 23 Apr 2001
+DEAD OF NIGHT NEWS                               Updated: 30 Apr 2001
 
 			    ** Changes **
+
++  Paladin tracking skill should now work.  Druids now get track skill
+   at level 18.  Druids now have an improved tracking range.  Minor
+   and Major Track spells are now self-only.
 
 +  Paladin and psionic skills have been readjusted, they should be
    more satisfactory now :)
@@ -9,9 +13,8 @@ DEAD OF NIGHT NEWS                               Updated: 23 Apr 2001
 
 +  At long last acappella should work as advertised.
 
-+  An old bug turn undead from working has been found and remedied.
-
-+  A grassy new land has been discovered to the north!
++  An old bug preventing turn undead from working has been found and
+   remedied.
 
 +  Remember, balance changes are constant.  Be careful out there.
 
