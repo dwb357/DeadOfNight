@@ -224,6 +224,7 @@
 #define LIQ_BLOOD      13
 #define LIQ_SALTWATER  14
 #define LIQ_COKE       15
+#define LIQ_VODKA      16
 
 /* special addition for drinks */
 #define DRINK_POISON  (1<<0)

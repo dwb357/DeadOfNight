@@ -3,9 +3,9 @@
 *  Usage: For constants used by the game.                                 *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/06/04 21:33:19 $
-*  $Revision: 1.36 $
+*  $Author: egreen $
+*  $Date: 1996/09/20 05:42:06 $
+*  $Revision: 1.37 $
 ************************************************************************* */
 
 #include "config.h"
@@ -388,27 +388,7 @@ const char *drinks[]=
     "blood",
     "salt water",
     "coca cola",
-    "\n"
-    };
-
-const char *drinknames[]=
-{
-    "water",
-    "beer",
-    "wine",
-    "ale",
-    "ale",
-    "whisky",
-    "lemonade",
-    "firebreather",
-    "local",
-    "juice",
-    "milk",
-    "tea",
-    "coffee",
-    "blood",
-    "salt",
-    "cola",
+    "vodka",
     "\n"
     };
 
@@ -461,6 +441,7 @@ const int drink_aff[][3] =
     { 0,2,-1 },
     { 0,1,-2 },
     { 0,1,5 },
+    { 6,1,4 },			/* vodka  */
     { 0, 0, 0}
 };
 
@@ -482,6 +463,7 @@ const char *color_liquid[]=
     "red",
     "clear",
     "black",
+    "clear",
     "\n"
     };
 
