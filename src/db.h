@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/10 09:59:28 $
-*  $Revision: 1.69 $
+*  $Date: 2002/12/09 19:01:46 $
+*  $Revision: 1.70 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -346,6 +346,7 @@ void char_to_world(char_data* ch);
 void char_from_world(char_data* ch);
 
 char_data*	FindChar(GAMEDATA id);
+char_data*      FindLiveChar(GAMEDATA id);
 obj_data*	FindObject(GAMEDATA id);
 room_data*	FindRoom(GAMEDATA id);
 

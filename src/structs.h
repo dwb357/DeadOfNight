@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/12/12 08:52:42 $
+*  $Revision: 1.105 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -129,6 +129,13 @@ public:
     }
     GAMEDATA Ident() const{
         return mIdent;
+    }
+
+    void NewIdentity() {
+        game_hash.erase(mIdent);
+        game_hash.insert(pair<long,game_data*>(currentMax,this));
+        mIdent=currentMax;
+        currentMax++;
     }
     const sstring_t&	StrIdent(void) const;
 

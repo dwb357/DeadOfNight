@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/12/12 13:30:40 $
-*  $Revision: 1.82 $
+*  $Date: 2003/01/19 10:27:10 $
+*  $Revision: 1.83 $
 ************************************************************************* */
 
 #include "system.h"
@@ -953,7 +953,7 @@ void do_wear(COMMAND_ARGS) {
             if (keyword != -2) {
                 print_ch(ch,"%s :", OBJ_SHORT(obj_object2).c_str());
                 wear(ch, obj_object2, keyword);
-                if (!FindChar(backup)) {
+                if (FindLiveChar(backup)==NULL) {
                     print_log("Someone died in the middle of wear all - eek!");
                     return;
                 }

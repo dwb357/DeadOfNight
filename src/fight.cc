@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2002/12/10 22:38:20 $
-*  $Revision: 1.296 $
+*  $Author: smith $
+*  $Date: 2002/12/12 13:30:43 $
+*  $Revision: 1.297 $
 */
 
 #include "system.h"
@@ -1086,6 +1086,20 @@ void raw_kill(char_data *ch) {
             SET_COND(ch,FULL,12);
 
         char_from_room(ch);
+
+        char_from_world(ch);
+//FIXME: this is a hack!
+        ch->NewIdentity();
+
+
+        descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+        if(tmp_desc) {
+            tmp_desc->character = ch->Ident();
+        }
+
+        char_to_world(ch);
+        start_eating(ch);        
+
         char_to_room(ch, ROOM_PORTAL);
         act("$n appears in a puff of greasy smoke.", true, ch, 0, 0, TO_ROOM);
         send_to_char("Your soul is wrenched away as reality shifts.\n\r", ch);
@@ -1620,8 +1634,8 @@ int DamageTrivia(char_data *ch, char_data *v,
         parried=true;
     }
 
-    ch = FindChar(ch_id);
-    v = FindChar(v_id);
+    ch = FindLiveChar(ch_id);
+    v = FindLiveChar(v_id);
 
     if (v ==NULL || ch == NULL || (ch->in_room != v->in_room && parried)) {
         return -1; // lets point out that reality isnt good!
@@ -2139,7 +2153,7 @@ bool damage(char_data *ch, char_data *victim,
     dam = DamageTrivia(ch, victim, dam, attacktype, wpn);
 
     if (dam==-1)
-        return FindChar(ch_id)==NULL;  //not perfect - but anyway.
+        return FindLiveChar(ch_id)==NULL;
 
     DoDamage(ch, victim, dam, attacktype);
 
@@ -3518,7 +3532,7 @@ bool WeaponSpell(char_data *c, char_data *v,
 
                 spell->cast(level, c, "", SPELL_TYPE_WAND, v);
 
-                if(!FindChar(id))		// if they aren't around
+                if(FindLiveChar(id)==NULL)	 // if they aren't around
                     return true;		// they must be dead
             }
         }

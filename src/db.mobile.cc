@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/20 21:46:33 $
-*  $Revision: 1.103 $
+*  $Author: smith $
+*  $Date: 2002/12/12 13:30:43 $
+*  $Revision: 1.104 $
  */
 
 #include "system.h"
@@ -70,6 +70,13 @@ int next_mobile_activity(char_data* mob);
 
 char_data*      FindChar(GAMEDATA id) {
     return dynamic_cast<char_data*>(game_data::FindGame(id));
+}
+
+char_data*      FindLiveChar(GAMEDATA id) {
+    char_data* tmp_ch = FindChar(id);
+    if (tmp_ch && tmp_ch->live()) 
+         return tmp_ch;
+    return NULL;
 }
 
 void boot_mobiles(const char* file) {
