@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/06/04 21:01:43 $
-*  $Revision: 1.43 $
+*  $Date: 1996/06/10 04:41:24 $
+*  $Revision: 1.44 $
 */
 
 #include "config.h"
@@ -415,7 +415,12 @@ int MidgaardCitizen(struct char_data* targ, struct char_data *ch,
 	if(!AWAKE(targ) && check_soundproof(targ))
 	{
 	    if (number(0,18) == 0)
-		do_shout(targ, "Guards! Help me! Please!", 0);
+	    {
+		print_log("%s screaming for help in room %d",
+			  GET_NAME(targ), targ->in_room);
+		act("$n shouts 'Guards! Help me! Please!'", 
+		    TRUE, targ, 0, 0, ACT_TO_ZONE);
+	    }
 	    else
 		act("$n shouts 'Guards!  Help me! Please!'",
 		    TRUE, targ, 0, 0, TO_ROOM);
@@ -864,7 +869,12 @@ int citizen(struct char_data* targ, struct char_data *ch,
     if(type == occurCombat && AWAKE(targ) && !check_soundproof(targ))
     {
 	if (number(0,18) == 0)
-	    do_shout(targ, "Guards! Help me! Please!", 0);
+	{
+	    print_log("%s screaming for help in room %d",
+		      GET_NAME(targ), targ->in_room);
+	    act("$n shouts 'Guards! Help me! Please!'", 
+		TRUE, targ, 0, 0, ACT_TO_ZONE);
+	}
 	else
 	    act("$n shouts 'Guards!  Help me! Please!'",
 		TRUE, targ, 0, 0, TO_ROOM);
@@ -954,7 +964,12 @@ int cityguard(struct char_data* targ, struct char_data *ch,
 	if (!check_soundproof(targ)) 
 	{
 	    if (number(0,20) == 0)
-		do_shout(targ, "To me, my fellows! I am in need of thy aid!", 0);
+	    {
+		print_log("%s screaming for help in room %d",
+			  GET_NAME(targ), targ->in_room);
+		act("To me, my fellows! I am in need of thy aid!",
+		    TRUE, targ, 0, 0, ACT_TO_ZONE);
+	    }
 	    else
 		act("$n shouts 'To me, my fellows! I need thy aid!'", 
 		    TRUE, targ, 0, 0, TO_ROOM);
@@ -1583,8 +1598,10 @@ int SultanGuard(struct char_data* targ, struct char_data *ch,
     case occurCombat:
 	if (AWAKE(targ) && !check_soundproof(targ)) {
 	    if (number(0,20) == 0) {
-		do_shout(targ, "To me, my fellows! I am in need of thy aid!", 
-			 0);
+		print_log("%s screaming for help in room %d",
+			  GET_NAME(targ), targ->in_room);
+		act("$n shouts 'To me, my fellows! I am in need of thy aid!'", 
+		    TRUE, targ, 0, 0, ACT_TO_ZONE);
 	    } else {
 		act("$n shouts 'To me, my fellows! I need thy aid!'", 
 		    TRUE, targ, 0, 0, TO_ROOM);
@@ -1652,8 +1669,10 @@ int MordGuard(struct char_data* targ, struct char_data *ch,
     case occurCombat:
 	if (!check_soundproof(targ)) {
 	    if (number(0,20) == 0) {
-		do_shout(targ,
-			 "To me, my fellows! I am in need of thy aid!", 0);
+		print_log("%s screaming for help in room %d",
+			  GET_NAME(targ), targ->in_room);
+		act("$n shouts 'To me, my fellows! I am in need of thy aid!'",
+		    TRUE, targ, 0, 0, TO_ROOM);
 	    } else {
 		act("$n shouts 'To me, my fellows! I need thy aid!'", 
 		    TRUE, targ, 0, 0, TO_ROOM);
