@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/10/25 06:54:57 $						  *
-*  $Revision: 1.111 $							  *
+*  $Date: 1998/11/05 01:33:48 $						  *
+*  $Revision: 1.112 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1903,6 +1903,11 @@ void push_character(char_data* ch, char_data* new_ch)
     
     new_ch->orig = ch;
     ch->curr = new_ch;
+
+    // move the new character to the front of the list (it's probably
+    // in the mob portion of the list right now
+    character_list.erase(new_ch);
+    character_list.push_front(new_ch);
 }
 
 char_data* pop_character(char_data* ch)
