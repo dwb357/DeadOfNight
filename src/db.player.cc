@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:05 $
-*  $Revision: 1.51 $
+*  $Date: 1996/12/15 08:00:28 $
+*  $Revision: 1.52 $
  */
 
 
@@ -1429,8 +1429,8 @@ void advance_level(struct char_data *ch, int clss)
 	case MAGE_LEVEL_IND: 
 	case PSI_LEVEL_IND:
 	    {
-		if (GET_LEVEL(ch, clss) < 25)
-		    add_hp += number(3, 6);
+		if (GET_LEVEL(ch, clss) < 50)
+		    add_hp += number(1, 8);
 		else
 		    add_hp += 2;
 	    }
@@ -1439,8 +1439,8 @@ void advance_level(struct char_data *ch, int clss)
 	case CLERIC_LEVEL_IND:
 	case DRUID_LEVEL_IND:
 	    {
-		if (GET_LEVEL(ch, clss) < 25)
-		    add_hp += number(3, 9);
+		if (GET_LEVEL(ch, clss) < 50)
+		    add_hp += number(1, 12);
 		else
 		    add_hp += 3;
 	    }
@@ -1449,30 +1449,30 @@ void advance_level(struct char_data *ch, int clss)
 	case THIEF_LEVEL_IND:
 	case BARD_LEVEL_IND:
 	    {
-		if (GET_LEVEL(ch, clss) < 25)
-		    add_hp += number(3,10);
-		else
-		    add_hp += 2;
-	    }
-	    break;
-    
-	case WARRIOR_LEVEL_IND : 
-	    {
-		if (GET_LEVEL(ch, clss) < 25)
-		    add_hp += number(3,16);
+		if (GET_LEVEL(ch, clss) < 50)
+		    add_hp += number(1, 16);
 		else
 		    add_hp += 4;
 	    }
 	    break;
-
+    
 	case PALADIN_LEVEL_IND : 
 	case RANGER_LEVEL_IND :
         case SHIFTER_LEVEL_IND :
 	    {
-		if(GET_LEVEL(ch, clss) < 25)
-		    add_hp += number(3,12);
+		if(GET_LEVEL(ch, clss) < 50)
+		    add_hp += number(1, 20);
 		else
-		    add_hp += 4;			      
+		    add_hp += 5;			      
+	    }
+	    break;
+
+	case WARRIOR_LEVEL_IND : 
+	    {
+		if (GET_LEVEL(ch, clss) < 50)
+		    add_hp += number(1, 24);
+		else
+		    add_hp += 6;
 	    }
 	    break;
 	}
