@@ -985,8 +985,6 @@ D0
 ~
 ~
 7 10190 10234
-P
-house -norent apollyon
 S
 #10237
 Outcast's Hut~
@@ -1412,7 +1410,7 @@ A barrel of water.
 L
 1
 #10190
-tiny key apollyon~
+tiny key~
 a sliver of bone~
 A finely crafted piece of bone is here.
 ~
