@@ -5687,7 +5687,7 @@ snake's tongue flickers quickly in and out. Its eyes have a hypnotic
 quality to them, and the way its slithering towards you makes you
 instantly afraid.
 ~
-64 81920 0 A 2
+64 65536 0 A 2
 30 -9 -9 30d8+588 3d8+17
 -1 0 63138 8
 7 7 3 524288 0 0

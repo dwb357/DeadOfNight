@@ -753,10 +753,11 @@ She doesn't look like this is her idea of a good time.  She looks old
 enough to retire, yet she still stays here, waiting on customers, with a
 smile like a lemon.
 ~
-70 0 0 A 1
-40 20 20 1d4 1d3
+66 0 0 A 3
+45 -20 -20 20000 45d100
 3000 0
-7 7 2
+7 7 5 0 1050624 0
+70 0 0 A 1
 P
 shop_keeper
 S
