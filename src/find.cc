@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:29 $
-*  $Revision: 1.15 $
+*  $Date: 1999/03/05 06:56:07 $
+*  $Revision: 1.16 $
 */
 
 #include "config.h"
@@ -21,7 +21,7 @@
 #include "multiclass.h"
 #include "utils.h"
 
-char_data* find_player_in_world(const char* name)
+char_data* get_player(char_data* ch, const char* name)
 {
     char_data* tmp_ch = 0;
 
@@ -32,9 +32,40 @@ char_data* find_player_in_world(const char* name)
 	return NULL;
     }
     
+    if (ch && (!str_cmp(name, "self") || !str_cmp(name, "me")))
+      return ch;
+
     EACH_CHARACTER(tmp_ch)
     {
 	if(IS_PC(tmp_ch) && !str_cmp(name, GET_REAL_NAME(tmp_ch)))
+	    return tmp_ch;
+    }
+    END;
+
+    return NULL;
+}
+
+char_data* get_player_vis(char_data* ch, const char* name)
+{
+    char_data* tmp_ch = 0;
+
+    if (IS_UID_CHAR(name))
+    {
+	if ((tmp_ch = FindChar(atoi(name + 2)))
+	    && IS_PC(tmp_ch)
+	    && CAN_SEE(ch, tmp_ch))
+	    return tmp_ch;
+	return NULL;
+    }
+    
+    if (!str_cmp(name, "self") || !str_cmp(name, "me"))
+      return ch;
+
+    EACH_CHARACTER(tmp_ch)
+    {
+	if(IS_PC(tmp_ch)
+	   && !str_cmp(name, GET_REAL_NAME(tmp_ch))
+	   && CAN_SEE(ch, tmp_ch))
 	    return tmp_ch;
     }
     END;

@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:08 $
-*  $Revision: 1.127 $
+*  $Date: 1999/03/17 04:25:22 $
+*  $Revision: 1.128 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1400,7 +1400,7 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	    descriptor_data* desc;
 
 	    /* find them already playing */
-	    if((tmp_ch = find_player_in_world(ss_data(obj->char_name))) != 0)
+	    if((tmp_ch = get_player(NULL, ss_data(obj->char_name))) != 0)
 	    {
 		in_game = 1;
 	    }

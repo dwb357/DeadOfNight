@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:55 $
-*  $Revision: 1.130 $
+*  $Date: 1999/03/05 06:56:01 $
+*  $Revision: 1.131 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2770,7 +2770,7 @@ void do_last(char_data *ch, char *argument, int cmd)
     {
 	loaded = 0;
 	
-	if(!(target = find_player_in_world(name)))
+	if(!(target = get_player(ch, name)))
 	{
 	    if(!(target = LoadChar(NULL, name, READ_PLAYER)))
 	    {
@@ -2964,7 +2964,7 @@ void do_delete(char_data* ch, char* arg, int cmd)
 	send_to_char("To delete yourself you must use \"delete yes\"\n\r", ch);
 	return;
     }
-    else if((target = find_player_in_world(arg)) != 0)
+    else if((target = get_player(ch, arg)) != 0)
 	delete_player(arg, target);
     else
 	delete_player(arg, NULL);

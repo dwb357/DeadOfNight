@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:03 $
-*  $Revision: 1.154 $
+*  $Date: 1999/03/17 04:25:22 $
+*  $Revision: 1.155 $
 ************************************************************************* */
 
 #include "config.h"
@@ -335,7 +335,7 @@ void do_passwd(char_data *ch, char *argument, int cmdnum)
        /*
 	* see if they're in the game
 	*/
-       if((player = find_player_in_world(name)) != 0)
+       if((player = get_player(NULL, name)) != 0)
        {
 	   send_to_char("They're in the game.  Chomp them first...\n\r", ch);
 	   return;
@@ -2791,7 +2791,7 @@ void do_make(char_data *ch, char *argument, int cmd)
 	  return;
 	}
 	
-	if((victim = find_player_in_world(num)) != 0)
+	if((victim = get_player(NULL, num)) != 0)
 	{
 	    send_to_char("That would be bad.  They're already playing.\n\r",
 			 ch);

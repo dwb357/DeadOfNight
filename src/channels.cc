@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/01/27 04:51:53 $
-*  $Revision: 1.24 $
+*  $Date: 1999/03/05 06:56:03 $
+*  $Revision: 1.25 $
 */
 
 #include "config.h"
@@ -314,7 +314,7 @@ void Channel::ActionAll(char_data* ch, const char* mesg)
     if(action->char_found)
     {
 	only_argument(mesg, buf);
-	if((targ = get_char_vis(ch, buf)) == NULL && !action->others_no_arg)
+	if((targ = get_player_vis(ch, buf)) == NULL && !action->others_no_arg)
 	{
 	    print_ch(ch, "%s\n\r", action->not_found);
 	    return;

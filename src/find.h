@@ -1,8 +1,8 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:30 $
-*  $Revision: 1.6 $
+*  $Date: 1999/03/05 06:56:07 $
+*  $Revision: 1.7 $
 */
 
 /* objects */
@@ -33,7 +33,9 @@ obj_data *get_obj_in_equip_vis(char_data* ch, char* name);
 obj_data* get_obj_vis_accessible(char_data* ch, char* name);
 obj_data *get_obj_equip(char_data *ch, char *name);
 
-char_data* find_player_in_world(const char* name);
+/* players only */
+char_data* get_player(char_data* ch, const char* name);
+char_data* get_player_vis(char_data* ch, const char* name);
 
 /* rooms */
 room_data *get_room(char *name);
