@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:22:05 $
-*  $Revision: 1.60 $
+*  $Date: 1997/07/25 20:40:43 $
+*  $Revision: 1.61 $
 */
 
 #include "config.h"
@@ -4099,7 +4099,7 @@ int death_knell(struct char_data* targ, struct char_data *ch,
     {
     case occurDeath:
 	act(ss_data((sstring_t*) sp->extra),
-	    FALSE, targ, NULL, ch, TO_WORLD | ACT_TO_CHAR);
+	    FALSE, targ, NULL, ch, TO_WORLD | ACT_TO_ROOM | ACT_TO_CHAR);
 	break;
 
     case occurDelete:
