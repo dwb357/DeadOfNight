@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/06/27 00:58:14 $
-*  $Revision: 1.265 $
+*  $Date: 2002/07/27 07:57:02 $
+*  $Revision: 1.266 $
 */
 
 #include "system.h"
@@ -382,7 +382,7 @@ void update_pos(char_data *victim ) {
         SET_POS(victim, POSITION_INCAP);
     else {
         suffering = false;
-        SET_POS(victim, POSITION_INCAP);
+        SET_POS(victim, POSITION_STUNNED);
     }
 
     if(suffering) {
