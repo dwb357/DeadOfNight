@@ -3,9 +3,9 @@
  *  Usage : Informative commands.                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/04/11 19:10:04 $
-*  $Revision: 1.58 $
+*  $Author: egreen $
+*  $Date: 1996/04/13 04:40:16 $
+*  $Revision: 1.59 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1358,7 +1358,7 @@ void do_examine(struct char_data *ch, char *argument, int)
 void do_exits(struct char_data *ch, char *argument, int)
 {
     int door;
-    char buf[256];
+    char buf[1000];
     struct room_direction_data	*exitdata;
     struct room_data*		rp = real_roomp(ch->in_room);
     struct room_data*		to;
