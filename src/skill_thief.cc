@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:05:14 $
+*  $Revision: 1.61 $
 */
 #include "system.h"
 
@@ -470,6 +470,7 @@ bool IsCivilized(int room) {
 
 void FailSteal(char_data* ch, char_data* victim, int percent,
                char* mVict, char* mOthers) {
+
     send_to_char("Oops...\n\r", ch);
 
     // should really update all this code to give each individual in
@@ -508,6 +509,11 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
         break;
 
     }
+
+    // unhide/holy veil them if they got caught
+    if(IsUndead(victim))
+	bit_affect_from_char(ch, AFF_HOLY_VEIL);
+    bit_affect_from_char(ch, AFF_HIDE);
 
     // don't flag 'em a thief unless they actually get caught
     if(IS_PC(ch) && IS_PC(victim) && IsCivilized(ch->in_room)) {
