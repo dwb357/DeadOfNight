@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/16 16:43:49 $
-*  $Revision: 1.23 $
+*  $Date: 1998/04/24 01:00:46 $
+*  $Revision: 1.24 $
 */
 
 #include "config.h"
@@ -93,7 +93,7 @@ void act(const char *str, int hide_invisible, struct char_data *ch,
 {
 }
 
-void add_follower(struct char_data* mob, struct char_data* master)
+void add_follower(struct char_data* mob, struct char_data* master, bool quiet)
 {
     log("add_follower stub called!  You said that would never happen");
     abort();
