@@ -139,7 +139,7 @@ She is dressed in simple brown cloth.
 64 0 500 L 0
 8 13 13 8d8+19 1d8+4
 600 300
--1 -1 1
+-1 -1 2
 The pilgrim hits herself over the head with a board.
 ~
 You hear someone chanting nearby.
@@ -1442,7 +1442,7 @@ S
 A Choice of Directions~
   You have come to a choice of paths, north towards a particularly dark
 and evil looking mountain, eastwards along a path between two mountains
-and westwards towards what could be either a cliff-face, or a steep
+and southward towards what could be either a cliff-face, or a steep
 downward slope. 
 ~
 66 0 5

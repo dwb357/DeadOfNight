@@ -239,7 +239,7 @@ the royal circlet~
 A majestic circlet glints in the sunlight.
 ~
 ~
-11 100663365 17 75498347
+11 100663365 17 75498091
 0 0 0 0
 5 50000 225000
 A
@@ -249,7 +249,7 @@ A
 A
 12 -50
 L
-60
+45
 #17151
 blood red earring~
 a bloody red earring~
@@ -298,13 +298,15 @@ rests below this keep must be protected from the followers of light until
 his awakening.  The mortals have trapped him behind the King's thro...
 *Blood has smeared the rest beyond reading*
 ~
+L
+1
 #17154
 staff arch bishop~
 the staff~
 A staff bearing the letter "L" rests on the ground.
 ~
 ~
-5 100663367 16385 2281701788
+5 100663367 16385 2281702300
 0 1 2 0
 4 50000 200000
 A
@@ -324,6 +326,8 @@ A small, bent key sits here, shoved between cracks in the ground.
 18 33554436 16385 0
 0 0 0 0
 1 1000 -1
+L
+1
 #ROOMS
 #17150
 Entrance to the Monastery~

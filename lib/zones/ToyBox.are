@@ -671,7 +671,7 @@ A pair of golem boots lie here.
 A
 14 10
 L
-10
+5
 #16560
 golem sleeves~
 the golem sleeves~
@@ -684,7 +684,7 @@ A pair of golem sleeves lie here.
 A
 18 1
 L
-10
+5
 #16561
 cursed flying machine~
 a cursed flying machine~
@@ -714,7 +714,7 @@ A red sword lies here.
 A
 19 2
 L
-15
+10
 #16563
 matron sword~
 the matron's sword~
@@ -731,7 +731,7 @@ A
 A
 57 29
 L
-20
+10
 #ROOMS
 #16550
 The Path to a Large House~
@@ -1314,8 +1314,10 @@ M 0     16559     1     16551    matron
 E 1     16563     10     16    matron sword
 M 0     16560     2     16557    evil boy(lv8)
 M 0     16560     2     16558    evil boy(lv8)
-M 0     16561     2     16558    good little boy(lv8)
-M 0     16561     2     16557    good little boy(lv8)
+M 0     16561     3     16558    good little boy(lv8)
+M 0     16561     3     16557    good little boy(lv8)
+M 0     16561     3     16571    gboymachine
+G 1     16552     8          flying maching
 M 0     16562     3     16563    minature golem
 E 1     16562     10     16    golemsword
 M 0     16562     3     16563    minature golem
@@ -1342,8 +1344,6 @@ M 0     16572     1     16565    keyholder(2)
 G 1     16554     1          key bronze
 M 0     16573     1     16571    eboymachine
 G 1     16561     6          cursed machine
-M 0     16561     1     16571    gboymachine
-G 1     16552     8          flying maching
 M 0     16574     2     16571    ticked boy
 M 0     16574     2     16571    ticked boy
 M 0     16575     2     16571    ticked girl

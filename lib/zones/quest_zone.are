@@ -149,7 +149,7 @@ F
 #29000
 quest gem 1~
 a glowing green gem~
-a small gem, shaped like a heart, lies here glowing a faint green color
+A small gem, shaped like a heart, lies here glowing a faint green color
 ~
 ~
 12 134217800 16385 0
@@ -163,7 +163,7 @@ L
 #29001
 quest gem 2~
 a glowing yellow gem~
-a small gem, shaped like a heart, lies here glowing a faint yellow color
+A small gem, shaped like a heart, lies here glowing a faint yellow color
 ~
 ~
 12 134217800 16385 0
@@ -177,7 +177,7 @@ L
 #29002
 quest gem 5~
 a glowing blue gem~
-a small gem, shaped like a heart, lies here glowing a faint blue color
+A small gem, shaped like a heart, lies here glowing a faint blue color
 ~
 ~
 12 134217800 16385 0
@@ -191,7 +191,7 @@ L
 #29003
 quest gem 10~
 a glowing red gem~
-a small gem, shaped like a heart, lies here glowing a faint red color
+A small gem, shaped like a heart, lies here glowing a faint red color
 ~
 ~
 12 134217800 16385 0
@@ -205,7 +205,7 @@ L
 #29004
 quest gem 15~
 a glowing purple gem~
-a small gem, shaped like a heart, lies here glowing a faint purple color
+A small gem, shaped like a heart, lies here glowing a faint purple color
 ~
 ~
 12 134217800 16385 0
@@ -219,7 +219,7 @@ L
 #29005
 quest gem 20~
 a glowing orange gem~
-a small gem, shaped like a heart, lies here glowing a faint orange color
+A small gem, shaped like a heart, lies here glowing a faint orange color
 ~
 ~
 12 134217800 16385 0
@@ -233,7 +233,7 @@ L
 #29006
 quest gem 50~
 a glowing white gem~
-a small gem, shaped like a heart, lies here glowing brightly
+A small gem, shaped like a heart, lies here glowing brightly
 ~
 ~
 12 134217800 16385 0
@@ -250,7 +250,7 @@ a 5 point quest token~
 A quest token worth 5 points is here
 ~
 ~
-12 0 16385 0
+12 67108864 16385 0
 0 0 0 0
 1 100 0
 L
@@ -261,7 +261,7 @@ a 1 point quest token~
 A 1 point quest token is here.
 ~
 ~
-12 0 16385 0
+12 67108864 16385 0
 0 0 0 0
 1 100 0
 L
@@ -413,8 +413,8 @@ back there?
 ~
 S
 #LAYOUT
-29000 1 160 370 210 420
-29001 1 160 170 210 220
+29000 1 100 300 150 350
+29001 1 100 100 150 150
 ~
 #SHOPS
 #29000

@@ -12,7 +12,7 @@ distinct.
 68 524288 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
 -1 0 0 25
-7 7 4 0 141 16
+7 7 4 0 140 16
 P
 janitor
 S
@@ -33,7 +33,7 @@ bell-like noises with its mandibles.
 68 67633152 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
 -1 0 0 25
-7 7 3 0 141 16
+7 7 3 0 140 16
 S
 
 ~
@@ -144,6 +144,8 @@ A huge crystal of quartz, far too big to lift, lies here, glowing ominously
 1 268435497 0 0
 0 0 0 0
 2000 0 0
+L
+1
 #ROOMS
 #17025
 A Twisted, Stony Path~

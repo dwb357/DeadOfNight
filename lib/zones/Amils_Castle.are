@@ -69,7 +69,7 @@ A wounded adventurer chuckles with madness when you enter the courtyard.
 He mutters something about don't go down, turn around.  His clothes are
 tattered, blood is oozing from a number of wounds, and there are burns on
 the bottom of his feet as if he walked through hot coals.  All in all,
-his condition should be a warning to turn back now before it too late.
+his condition should be a warning to turn back now before it's too late.
 ~
 2 0 0 A 2
 12 9 9 12d8+70 2d8+3
@@ -1721,8 +1721,8 @@ L
 20
 #9026
 potion sense life clear salve~
-a clear solve~
-A clear solve with an "A" on it lays here.
+a clear salve~
+A clear salve with an "A" on it lays here.
 ~
 ~
 10 64 16385 0

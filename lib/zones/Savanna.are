@@ -636,7 +636,7 @@ A long piece of sharpened wood lies here.
 0 5 5 13
 10 2000 2000
 L
-60
+35
 #16851
 shield hide~
 a hide shield~
@@ -649,7 +649,7 @@ A large oval of stretched hide lies on the ground.
 A
 17 -40
 L
-60
+25
 #16852
 spots~
 some spots~
@@ -662,9 +662,9 @@ A set of perfectly good spots lies here.
 A
 17 -30
 A
-35 30
+35 15
 L
-60
+45
 #16853
 walking stick~
 a walking stick~
@@ -698,6 +698,8 @@ Large chunks of meat and vegetables swim in gravy in a small wooden bowl.
 19 16 1 0
 3 0 0 0
 5 100 100
+L
+1
 #ROOMS
 #16850
 Down a Rabbit Hole~

@@ -765,7 +765,7 @@ silver elven chainmail~
 A shirt of shiny silver mail lies on the ground.
 ~
 ~
-9 5 9 1140850761
+9 5 9 1140851273
 40 40 0 0
 20 3000 3000
 A
@@ -796,7 +796,7 @@ a Moonblade~
 An exquisite, rune covered sword with a gemstone in the pommel lies here.
 ~
 ~
-5 33554695 8193 1342177387
+5 33554695 8193 1342177899
 0 8 8 3
 15 100000 200000
 A
@@ -838,7 +838,7 @@ a corrupted Moonblade~
 An exquisite, rune covered sword with a black gem in the pommel lies here.
 ~
 ~
-5 33554439 8193 2415919211
+5 33554439 8193 2415919723
 0 8 8 3
 15 100000 200000
 A
@@ -903,6 +903,8 @@ An image of a chest is here, wavering on the edges of your vision.
 15 134217840 0 0
 50 15 16634 0
 10000 0 0
+L
+1
 #16636
 ring treemaster~
 the Treemaster's ring~
@@ -975,6 +977,8 @@ A pile of gold lies here.
 20 4 1 0
 30000 0 0 0
 0 0 0
+L
+1
 #16642
 rations~
 elven rations~
@@ -1006,6 +1010,8 @@ A small bush grows here.
 15 16 0 0
 20 0 0 0
 30 0 0
+L
+1
 #16645
 berries red heal~
 red berries~
@@ -1014,7 +1020,7 @@ A bunch of red berries lies here.
 ~
 19 16 1 33554432
 2 0 0 0
-1 0 0
+1 100 100
 A
 31 28
 L

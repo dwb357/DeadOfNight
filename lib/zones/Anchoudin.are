@@ -206,8 +206,8 @@ zombie~
 a zombie~
 A small beaten zombie, here for the recruits to train on.
 ~
-He seems scared of you.  The priests of Anchoudin have have created him
-for their own paladins to use as a training aid.
+He seems scared of you.  The priests of Anchoudin created him for their
+own paladins to use as a training aid.
 ~
 96 1025 -800 A 6
 65 -20 -20 65d8+2954 7d8+34
@@ -1170,62 +1170,3 @@ S
 10443 1 500 1500 550 1550
 10444 1 500 1300 550 1350
 ~
-#ZONE
-#10415
-Anchoudin~
-10444 51 2
-* AUTHOR: David Young  (AKA>Phaeton)
-M 0     10418     2     10428    zombie
-M 0     10427     2     10415    altar boy
-M 0     10419     1     10431    high priest
-E 1     10427     0     17    rusty knife
-E 2     10422     0     3    amulet
-M 0     10422     2     10434    captain
-M 0     10423     2     10433    sergeant
-X 0     10415     10431
-O 0     10415     1     10431    cabinet
-P 1     10424     0     10415    potion
-P 2     10423     0     10415    wand
-P 3     10425     0     10415    staff
-M 0     10416     1     10426    sergeant
-E 1     10420     0     17    sword
-M 0     10424     1     10418    captain
-M 0     10422     2     10417    captain
-M 0     10433     3     10418    recruit
-M 0     10423     2     10418    sergeant
-M 0     10423     1     10432    sergeant
-M 0     10417     1     10424    priest
-M 0     10422     1     10426    captain
-E 1     10420     0     17    sword
-M 0     10416     2     10441    sergeant
-E 1     10420     0     17    sword
-M 0     10416     1     10420    sergeant
-E 1     10420     0     17    sword
-M 0     10422     1     10435    captain
-M 0     10422     1     10419    captain
-E 1     10420     0     17    sword
-M 0     10425     1     10428    zombie
-M 0     10416     1     10418    sergeant
-M 0     10425     2     10428    zombie
-M 0     10418     2     10428    zombie
-M 0     10426     1     10421    COOK
-E 1     10421     0     17    PARING KNIFE
-O 0     10430     4     10443    PEAR
-O 0     10424     4     10437    potions of strength
-O 0     10418     2     10437    gold
-O 0     10426     0     10437    Neck brace
-M 0     10431     1     10416    Temple Guard
-G 1     10426     0
-M 0     10415     1     10440    asha
-G 1     10417     0          boots
-E 2     10431     0     17    shield
-E 3     10419     0     16    sword_asha
-M 0     10420     1     10423    receptionist
-G 1     10416     1
-D 0     10423     1     1
-D 0     10423     3     1
-D 0     10425     3     1
-D 0     10435     1     1
-D 0     10424     5     1
-D 0     10431     4     1
-S
