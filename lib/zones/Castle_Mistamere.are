@@ -390,7 +390,7 @@ D2
 S
 #3454
 A Large Hallway~
-  You are in a large hallway which leads north and south to a pair of
+  You are in a large hallway that leads north and south to a pair of
 double doors.  The walls and floor are made of stone, and have moss
 growing upon them.  There is just enough light being let in by a skylight
 far above you to suit your needs.  There are heavy oak doors on both the
@@ -500,7 +500,7 @@ door oak heavy~
 S
 #3460
 A Hallway~
-  You are in a long hallway which extends east and west.  To the north is
+  You are in a long hallway that extends east and west.  To the north is
 a heavy oak door.  The walls and floor are made of stone.  A small stream
 of light peeks in from a half covered skylight above. 
 ~
@@ -666,10 +666,10 @@ door oak large~
 S
 #3467
 A Bedroom~
-  You have entered a small bedroom which appears to be providing
-sanctuary a few rather dirty creatures by the looks of the beds and cloth
-thrown about the room.  There are doors on the north and south walls. 
-The south door is flanked by two windows. 
+  You have entered a small bedroom that appears to be providing sanctuary
+a few rather dirty creatures by the looks of the beds and cloth thrown
+about the room.  There are doors on the north and south walls.  The south
+door is flanked by two windows. 
 ~
 192 8 0
 D0
@@ -715,9 +715,9 @@ S
 #3469
 A Bedroom~
   You have entered a small bedroom of some sort.  The only door out of
-this room is the one which you came in by.  There is a bed in the
-northern end of the room, which looks recently used.  There is a skylight
-here similar to the ones in other rooms. 
+this room is the one that you came in by.  There is a bed in the northern
+end of the room, which looks recently used.  There is a skylight here
+similar to the ones in other rooms. 
 ~
 192 8 0
 D2
@@ -768,7 +768,7 @@ door oak heavy~
 0 -1 3473
 E
 goblin corpse halfway decayed~
-  There seems to be a large snake bite on the swollen arm.
+  There seems to be a large snakebite on the swollen arm.
 ~
 S
 #3473
@@ -836,7 +836,7 @@ door oak heavy oaken~
 S
 #3476
 The Hallway~
-  You are in a long hallway which extends north and south.  There is a
+  You are in a long hallway that extends north and south.  There is a
 door to the east.  A ray of sunlight catches your eye through the roof
 above.  The walls and floor are made of aging stone here, some corners
 covered in moss. 
@@ -886,7 +886,7 @@ door oak heavy~
 S
 #3479
 The Hallway~
-  You are in a long hallway which extends to the north and south.  To the
+  You are in a long hallway that extends to the north and south.  To the
 east is a door.  The walls and floor are made of stone and have moss
 growing in the cracks.  A beam of light hits the floor in front of you
 from the roof. 
@@ -952,7 +952,7 @@ nest ledge~
 S
 #3482
 The Hallway~
-  You are in a long hallway which stretches north and south.  To the east
+  You are in a long hallway that stretches north and south.  To the east
 is a door.  The walls and floor are made of stone, and have moss growing
 upon them in the cracks.  A ray of light hits the floor in front of you
 from a skylight in the roof. 
@@ -1243,11 +1243,11 @@ door oak oaken heavy~
 S
 #3499
 The Hallway~
-  You are in a long hallway which has come to a bend, now leading east
-and south.  The walls and floor are made of stone, and have moss growing
-upon the cracks.  A ray of light hits the floor in front of you from the
-roof above.  A passage north of you leads to one of the four towers of
-the castle. 
+  You are in a long hallway that has come to a bend, now leading east and
+south.  The walls and floor are made of stone, and have moss growing upon
+the cracks.  A ray of light hits the floor in front of you from the roof
+above.  A passage north of you leads to one of the four towers of the
+castle. 
 ~
 192 8 0
 D0
@@ -1288,7 +1288,7 @@ skeleton~
 S
 #3501
 The Hallway~
-  You are in a long hallway which extends east and west.  The walls and
+  You are in a long hallway that extends east and west.  The walls and
 floor are made of stone, and have moss growing in the cracks.  Doors lie
 both north and south.  A ray of sunlight hits the wall next to you,
 highlighting its age. 

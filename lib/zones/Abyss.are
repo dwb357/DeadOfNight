@@ -32,7 +32,7 @@ Keftab, the ancient one stands here, calmly searching ceaselessly.
 A writhing, quivering mass of horrific, unspeakable flesh-like material,
 this ancient one stares coldly about through its many multifaceted eyes.
 Vicious, vile-smelling liquid seeps through its flesh in many places,
-originating from the ghastly, crater-like pores which pepper its body.
+originating from the ghastly, crater-like pores that pepper its body.
 Disgustingly large portions of its flesh seem to bubble with an alien
 life of their own.  The surface of its body, where not oozing, is covered
 with mottled, grey, mossy protrusions, like some strange malignant
@@ -191,7 +191,7 @@ F
 #5509
 hydra~
 the hydra~
-A huge eight headed hydra is sleeping here.
+A huge eight-headed hydra is sleeping here.
 ~
 The huge, scaled creature has eight heads - each capable of breathing a
 dangerous stream of fire.
@@ -214,7 +214,7 @@ the kraken~
 A large squid-like creature erupts from the waters beneath you!
 ~
 This large creature is a close relative of the squid but of much larger
-size.  Its huge tentacles grasp something... though you can not make out
+size.  Its huge tentacles grasp something... though you cannot make out
 what the object is.
 ~
 34 0 -1000 A 3
@@ -252,7 +252,7 @@ githyanki~
 a githyanki~
 A disgusting ethereal creature stands here, its body wrapped in bandages.
 ~
-This man sized creature has bandages wrapped all about its body.  Its
+This man-sized creature has bandages wrapped all about its body.  Its
 eyes glow with a brilliant red fire and in its right hand it grasps an
 extremely sharp blade of magical nature.
 ~
@@ -459,7 +459,7 @@ L
 #5506
 rune breast plate~
 a rune covered breast plate~
-A rune covered breast plate lies here in the dirt
+A rune covered breastplate lies here in the dirt
 ~
 ~
 9 33554433 9 73
@@ -541,7 +541,7 @@ L
 #5512
 flaming bracelet~
 a flaming bracelet~
-A diamond studded bracelet lies here, burning fiercely.
+A diamond-studded bracelet lies here, burning fiercely.
 ~
 ~
 9 33554432 4097 73
@@ -588,7 +588,7 @@ L
 #5515
 two handed sword flaming~
 a flaming two handed sword~
-A finely crafted two handed sword lies here engulfed in flames.
+A finely crafted two-handed sword lies here engulfed in flames.
 ~
 ~
 5 570425344 8193 107
@@ -644,8 +644,8 @@ A
 L
 12
 #5519
-jewelled dagger~
-a jewelled dagger~
+jeweled dagger~
+a jeweled dagger~
 A small dagger, encrusted with jewels, lies here.
 ~
 ~
@@ -1076,7 +1076,7 @@ D3
 0 -1 5515
 S
 #5517
-The Abyssial Plains~
+The Abyssal Plains~
   Here the land is free of all trees - you actually see some plant life! 
 The plains are vast, and endless as far as the eye can see.  Besides the
 woods from which you have just come, there is nothing but flat land.
@@ -1129,7 +1129,7 @@ D3
 0 -1 5520
 S
 #5520
-The Smouldering Trail~
+The Smoldering Trail~
   As you continue down the trail, you notice parts of the trail are still
 burning.  You appear to be catching up with whatever made this trail.
 ~
@@ -1146,7 +1146,7 @@ S
 #5521
 The Smoldering Trail~
   Looking around you notice that you are no longer in sight of anything
-recognizeable.  The trail continues to smolder at your feet.
+recognizable.  The trail continues to smolder at your feet.
 ~
 77 8 2
 D1
@@ -1175,8 +1175,8 @@ D3
 S
 #5523
 The Smoldering Trail~
-  It continues to grow darker - the only thing you can see are the flames
-lighting your way along the trail on which you now walk.
+  It continues to grow darker - the only things you can see are the
+flames lighting your way along the trail on which you now walk.
 ~
 77 8 2
 D1
@@ -1224,7 +1224,7 @@ The Flaming Gates~
   As you approach the flames you realize it was not the trail itself that
 was burning so brightly.  Suddenly you stand face to face with a huge,
 flaming efreet!  You cringe in terror as you see two large gates that
-seem to glowing with a faint aura of red.
+seem to glow with a faint aura of red.
 ~
 77 12 1
 D0
@@ -1641,7 +1641,7 @@ D3
 S
 #5550
 End of the Grand Hallway~
-  A huge set of doors are set into the wall to the east; the doors are
+  A huge set of doors is set into the wall to the east; the doors are
 bound of iron and are very sturdy.  The statues in this end of the hall
 look as though they are watching you!  As you reach for the doors the
 statues suddenly spring to life and attack! 
@@ -1709,7 +1709,7 @@ S
 #5554
 Castle Barracks~
   Upon entering this room, you see several figures laying all about the
-room.  Suddenly you realize you have entered the guards barracks!  Just
+room.  Suddenly you realize you have entered the guards' barracks!  Just
 as you are about to leave the figures begin to move.  Angry that you have
 awakened them, they charge you! 
 ~
@@ -1742,7 +1742,7 @@ metal large door~
 S
 #5556
 Base of the Tower~
-  This room appears to be the base of a large watch tower; stairs ascend
+  This room appears to be the base of a large watchtower; stairs ascend
 upward towards the top of the tower.  Several strange runes are etched
 into each stair - the feeling of evil is strong in the air.  You hear
 footsteps behind you as the door suddenly slams shut!  The only exits,
@@ -1783,8 +1783,7 @@ S
 The Tower Staircase~
   You have entered a small room near the top of the tower.  Stairs
 continue upward to the top of the tower.  The room is deathly quiet; you
-wonder what could have made the strange sounds which you heard from
-below. 
+wonder what could have made the strange sounds that you heard from below. 
 ~
 77 584 0
 D4
@@ -1836,8 +1835,8 @@ D5
 S
 #5562
 Castle Dungeon~
-  You are in the legendary Abyssial dungeon, no one has ever entered
-here and lived to tell about it.  The elders always speak of the horrors
+  You are in the legendary Abyssal dungeon, no one has ever entered here
+and lived to tell about it.  The elders always speak of the horrors
 unleashed under these depths by the gods, for the punishment of those who
 have displeased them.  You notice that most of the dungeon is barred by
 the gods, yet you see a small passage leading into darkness. 
@@ -1856,7 +1855,7 @@ S
 Lost in the Mountains~
   Numerous craggy mountains surround you.  Twisted, deadened trees stare
 at you from all around.  A neglected path winds at your feet.  You get an
-uneasy feeling of deja-vu. 
+uneasy feeling of deja vu. 
 ~
 77 8 0
 D0
@@ -1996,8 +1995,8 @@ S
 The Sanctuary~
   You are in a small chamber; upon entering the room you notice a lone
 knight clad in armor run through the door to the west, perhaps the same
-one you saw earlier.  Suddenly, without warning, several shadowy
-figures materialize before you!
+one you saw earlier.  Suddenly, without warning, several shadowy figures
+materialize before you!
 ~
 77 584 0
 D2
@@ -2061,8 +2060,7 @@ S
 #5575
 A Narrow Passage~
   You stand within a narrow passage deep below the castle.  You see no
-exits other than the the passage to the north and the passage to the
-west. 
+exits other than the passage to the north and the passage to the west. 
 ~
 77 584 0
 D0
@@ -2483,7 +2481,7 @@ E 2     5513     0     2    ; A Black Onyx Ring
 E 3     5511     0     12    ; A Pitch-Black Cloak
 E 4     5512     0     15    ; A Flaming Bracelet
 E 5     5518     0     17    ; A Crystal Ring
-E 6     5519     10     16    ; A jewelled dagger
+E 6     5519     10     16    ; A jeweled dagger
 L 0     5519     10          LIMIT ON DAGGER BEST
 D 0     5574     0     0    ; Chamber of Kalas
 D 0     5577     3     0    ; End of a Narrow Passage
