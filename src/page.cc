@@ -1,9 +1,9 @@
 /*
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/05/24 04:40:58 $
-*  $Revision: 1.9 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:14 $
+*  $Revision: 1.10 $
  */
 
 #include <stdio.h>
@@ -196,7 +196,7 @@ void add_page(struct char_data* from, char* to, char* message)
     char msg[MAX_STRING_LENGTH];
     struct page* page;
     sstring_t*	tok = ss_make(to);
-    sstring_t*	sender = from->name;
+    sstring_t*	sender = real_character(from)->name;
 
     if(!message)
 	message = "no message";
