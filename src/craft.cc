@@ -87,6 +87,7 @@ void start_craft(craft_event*	event,
 
 	    ch->timers[CRAFT_TIMER] = 0;
 	    event_free((event_t*) event);
+	    return;
 	}
 	use_mana(ch, stage->mana);
     }
