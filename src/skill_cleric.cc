@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/27 22:15:45 $
-*  $Revision: 1.22 $
+*  $Date: 1998/12/31 07:36:56 $
+*  $Revision: 1.23 $
 */
 #include "config.h"
 
@@ -214,7 +214,6 @@ public:
 		    send_to_char("Nothing happens.\n\r", ch);
 		else
 		{
-		    ch->alignment = min(1000, ch->alignment + 50);
 		    SET_BIT(rp->room_flags, SACRED);
 		}
 
