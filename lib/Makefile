@@ -1,6 +1,6 @@
 
 FILE.lst =	tinyworld.lst
-ZONES = 	$(shell sed -e 's/ .*//g' $(FILE.lst) | sed -e '/^\#/d')
+ZONES = 	$(shell sed -e 's/[ 	].*//g' $(FILE.lst) | sed -e '/^\#/d')
 FILES.are =	$(addsuffix .are, $(ZONES))
 FILES.null =	ban.list
 
