@@ -1443,6 +1443,10 @@ D1
 ~
 ~
 0 -1 3769
+D2
+~
+~
+0 0 3817
 D3
 ~
 ~
@@ -2342,6 +2346,26 @@ D0
 ~
 ~
 0 0 3743
+S
+#3817
+1st National Bank of Pangaea~
+  This definitely looks like a good place to keep your excess funds. 
+Unless of course somebody were to rob it...  The sign on the wall looks
+helpful.
+~
+0 524316 0
+D0
+~
+~
+0 0 3768
+E
+sign~
+deposit <gold>  - transfer gold from your pockets to the bank
+withdraw <gold> - transfer gold from the bank to your pockets 
+balance         - find out how much you have in the bank
+~
+P
+bank
 S
 #MOBILES
 #3700
