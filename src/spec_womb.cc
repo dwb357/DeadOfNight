@@ -1,8 +1,8 @@
 /*
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:38 $
-*  $Revision: 1.13 $
+*  $Author: dwb $
+*  $Date: 1996/05/19 05:08:49 $
+*  $Revision: 1.14 $
 */
 #include "config.h"
 
@@ -475,7 +475,9 @@ void womb_done(womb_state* state, char_data* ch, const char* cmd)
 	if (plr_tick_count == PLR_TICK_WRAP)
 	    plr_tick_count=0;
 
-	do_look(ch, "", 15);
+	do_read_motd(ch, "", 0);
+	
+	do_look(ch, "", 0);
 
 	ch->desc->prompt_timer = 1;
 
