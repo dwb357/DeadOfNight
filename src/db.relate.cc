@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/02/25 06:34:10 $
-*  $Revision: 1.74 $
+*  $Author: smith $
+*  $Date: 2003/03/02 08:08:49 $
+*  $Revision: 1.75 $
  */
 
 #include "system.h"
@@ -175,7 +175,7 @@ void raw_equip(char_data* ch, obj_data* obj, int pos)
     room_data* rp;
 
     if (ch->equipment[pos])
-        pring_log(%s is wearing %s in a non empty spot! (%d)", 
+        print_log("%s is wearing %s in a non empty spot! (%d)", 
                   GET_NAME(ch).c_str(), OBJ_NAME(obj).c_str(), pos);
 
     if (pos != LOADED && !can_wear_pos(obj,pos))
