@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/03 00:30:53 $
-*  $Revision: 1.40 $
+*  $Author: sedmonds $
+*  $Date: 2002/11/04 01:07:12 $
+*  $Revision: 1.41 $
 ************************************************************************* */
 
 #include "system.h"
@@ -357,7 +357,7 @@ void CGuild::DoResign(char_data* ch, const char* argument) {
 
 bool CGuild::IsClanMaster(char_data* ch)
 {
-    return IS_IMMORTAL(ch) && strcmp(ch->name,gClanMaster);
+    return IS_IMMORTAL(ch) && ch->name == gClanMaster;
 }
 
 void do_clan(COMMAND_ARGS) {

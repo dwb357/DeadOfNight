@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/31 17:30:43 $
-*  $Revision: 1.63 $
+*  $Date: 2002/11/01 17:13:18 $
+*  $Revision: 1.64 $
 */
 
 #include "system.h"
@@ -730,7 +730,7 @@ static int var_guild(char_data* ch,
                      Variable* var, const char* arg) {
     int		guild = atoi(arg);
 
-    if((ch->trust < TRUST_LORD) && CGuild::IsClanMaster(ch))
+    if((ch->trust < TRUST_LORD) && !CGuild::IsClanMaster(ch))
         send_to_char("Only the clan imm and those of high trust can do this.\n\r", ch);
     else
         vict->guild = guild;
