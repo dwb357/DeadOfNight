@@ -105,6 +105,8 @@ use~
 19 16 1 0
 2 0 0 0
 1 100 100
+L
+1
 #15701
 wine glass fluted~
 a fluted glass~
@@ -114,6 +116,8 @@ use~
 17 16 1 0
 2 2 2 0
 1 200 200
+L
+1
 #15702
 glass milk~
 a glass of milk~
@@ -123,6 +127,8 @@ use~
 10 16 16385 0
 5 39 0 0
 1 1000 1000
+L
+1
 #15703
 cream puff swan~
 a cream puff swan~
@@ -132,6 +138,8 @@ use~
 19 16 1 0
 2 0 0 0
 1 150 150
+L
+1
 #15704
 bowl stew~
 a bowl of stew~
@@ -141,6 +149,8 @@ use~
 19 16 1 0
 7 0 0 0
 1 75 75
+L
+1
 #15705
 north guest key tarnished~
 the tarnished key~
@@ -153,6 +163,8 @@ use~
 E
 tarnished key~
 This is the key to the north guest room.  Please leave it in the room with the door unlocked when you are done.~
+L
+1
 #15706
 south guest key small~
 the small key~
@@ -165,6 +177,8 @@ use~
 E
 small key~
 This is the key to the south guest room.  Please leave it in the room with the door unlocked when you're done.~
+L
+1
 #15707
 blue glass key~
 the blue glass key~
@@ -174,6 +188,8 @@ use~
 18 42 16385 0
 0 0 0 0
 1 100 -1
+L
+1
 #15708
 waterfall pond water~
 the waterfall~
@@ -185,6 +201,8 @@ use~
 20000 0 0
 P
 Fountain
+L
+1
 #ROOMS
 #15700
 Stone Stairs~
@@ -198,6 +216,10 @@ D4
 ~
 ~
 0 0 15701
+D3
+~
+~
+0 0 15691
 S
 #15701
 A Ledge~
@@ -571,7 +593,7 @@ walls are set with oil lamps.  A bit of a draft blows in from the east.
 D3
 ~
 ~
-2 0 15717
+0 0 15717
 D0
 ~
 ~
@@ -741,7 +763,7 @@ D5
 33 15707 15721
 S
 #LAYOUT
-15700 1 400 100 450 150
+15700 1 400 103 450 153
 15701 2 325 175 375 225
 15702 2 325 250 375 300
 15703 2 250 250 300 300
@@ -755,7 +777,7 @@ S
 15711 4 100 325 150 375
 15712 2 250 100 300 150
 15713 2 175 100 225 150
-15714 2 175 175 225 225
+15714 2 175 174 225 224
 15715 3 250 475 300 525
 15716 3 250 550 300 600
 15717 3 250 625 300 675
@@ -765,7 +787,7 @@ S
 15721 3 250 700 300 750
 15722 3 175 700 225 750
 15723 3 325 700 375 750
-15724 3 400 701 450 751
+15724 3 400 702 450 752
 15725 3 250 775 300 825
 15726 4 100 250 150 300
 15727 0 400 250 450 300
