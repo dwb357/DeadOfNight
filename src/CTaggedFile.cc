@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:45 $
-*  $Revision: 1.6 $
+*  $Date: 1999/03/05 06:56:00 $
+*  $Revision: 1.8 $
 ************************************************************************* */
 
 #include "CTaggedFile.h"
@@ -63,6 +63,13 @@ string CTaggedFile::ReadToken(void)
     SkipWhite();
     
     char c = peek();
+
+    // comments are good, comments are our friend
+    while(c == '#')
+    {
+	SkipLine();
+	c = peek();
+    }
 
     if(c == '"')
 	return ReadQuoted();
