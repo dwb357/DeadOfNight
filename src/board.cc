@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/20 22:20:22 $
-*  $Revision: 1.34 $
+*  $Date: 2002/05/20 23:45:42 $
+*  $Revision: 1.35 $
 */
 
 #include "system.h"
@@ -55,7 +55,7 @@ typedef vector<Board*, collectable>::iterator board_iter;
 base_special_procedure::option_list	Board::mOptions[] = {
             BSP_INT("-max", Board::mMax, MAX_MSGS),
             BSP_STR("-file", Board::mFilename, 0),
-            BSP_INT("-guild", Board::mGuildName, 0),
+            BSP_STR("-guild", Board::mGuildName, 0),
             BSP_INT("-read", Board::mRead, 0),
             BSP_INT("-write", Board::mWrite, 0),
             BSP_INT("-remove", Board::mRemove, 1),
