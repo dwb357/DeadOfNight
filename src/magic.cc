@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:28 $
-*  $Revision: 1.115 $
+*  $Date: 1998/12/28 08:19:15 $
+*  $Revision: 1.116 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2220,9 +2220,7 @@ void spell_word_of_recall(byte level, char_data *ch, int type,
     return;
   }
 
-  if (GET_HOME(ch))
-    location = GET_HOME(ch);
-  else
+  if(!(location = GET_HOME(ch)) || !real_roomp(location))
     location = ROOM_RECALL;
 
   if ((rp = real_roomp(location)) == NULL)
@@ -3478,9 +3476,7 @@ void spell_recall_group(byte level, char_data *ch, int type,
 
     assert(ch);
 
-    if (GET_HOME(ch))
-	location = GET_HOME(ch);
-    else
+    if (!(location = GET_HOME(ch)) || !real_roomp(location))
 	location = ROOM_RECALL;
 
     if((rp = real_roomp(location)) == NULL ||
