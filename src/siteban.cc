@@ -349,7 +349,7 @@ void do_siteban(struct char_data *ch, char *argument, int cmdno)
     argument = one_argument(argument, cmd);
     argument = one_argument(argument, site);
 
-    if(is_abbrev(cmd, "list"))
+    if(is_abbrev(cmd, "list") || cmd[0] == 0)
     {
 	ostrstream	s;
 
@@ -360,6 +360,10 @@ void do_siteban(struct char_data *ch, char *argument, int cmdno)
 	*str = 0;
 
 	send_to_char(s.str(), ch);
+    }
+    else if(GET_TRUST(ch) < 5)
+    {
+	send_to_char("Not yet shorty.\n\r", ch);
     }
     else if(is_abbrev(cmd, "new"))
     {

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/16 23:48:02 $
-*  $Revision: 1.147 $
+*  $Date: 1998/12/27 21:17:28 $
+*  $Revision: 1.148 $
 ************************************************************************* */
 
 #include "config.h"
@@ -4174,7 +4174,15 @@ void do_wizlock(char_data *ch, char *argument, int cmd)
 
     argument = one_argument(argument, buf);
 
-    if(isdigit(*buf))
+    if(!*buf)
+    {
+	print_log("WizLock is now %d", WizLock);
+    }
+    else if(GET_TRUST(ch) < 5)
+    {
+	send_to_char("Not yet shorty.\n\r", ch);
+    }
+    else if(isdigit(*buf))
     {
 	WizLock = atoi(buf);
 	if(WizLock > MAX_TRUST)

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/12/30 04:36:19 $						  *
-*  $Revision: 1.122 $							  *
+*  $Date: 1998/12/30 08:00:38 $						  *
+*  $Revision: 1.123 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2930,6 +2930,7 @@ void do_blacklist(char_data* ch, char* args, int cmd)
     {
 	string_block	sb;
 	blacklist_t::iterator it;
+	int		col = 0;
 
 	for(it = blacklist.begin() ; it != blacklist.end() ; ++it)
 	{
@@ -2937,15 +2938,25 @@ void do_blacklist(char_data* ch, char* args, int cmd)
 	    {
 		tm*	tm = localtime(&(*it).second);
 
-		sb.printf("%2d/%02d/%2d %s\n\r",
+		sb.printf("%2d/%02d/%2d %-15.15s ",
 			  tm->tm_mon + 1, tm->tm_mday, tm->tm_year, 
 			  (*it).first);
 	    }
 	    else
-		sb.printf("Forever  %s\n\r", (*it).first);
+		sb.printf(" Forever %-15.15s ", (*it).first);
+
+	    if(++col == 3)
+	    {
+		sb.printf("\n\r");
+		col = 0;
+	    }
 	}
 
 	sb.page_string(ch);
+    }
+    else if(GET_TRUST(ch) < 5)
+    {
+	send_to_char("Not yet shorty.\n\r", ch);
     }
     else
     {
