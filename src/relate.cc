@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:29 $
-*  $Revision: 1.41 $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.42 $
  */
 
 #include "config.h"
@@ -556,7 +556,7 @@ clear_river:
             END;
         }
 
-        if(!rp->people.empty())	/* if anybody still in room resched */
+        if(!rp->people.empty()||!rp->contents.empty())	/* if anything still in room resched */
             queue(next_pulse(rp->river_speed), TRUE);
         else {
 kill_event:
@@ -571,6 +571,33 @@ private:
 
 void queue_teleports(room_data* rp, char_data* ch) {
     if (MOBS_TRIGGER_TELEPORT || IS_PC(ch)) {
+        int		when;
+
+        /* if this is a teleport room and not already armed, arm it */
+        if((rp->tele_cnt || rp->tele_time) && !rp->tele_event) {
+            if(IS_SET(rp->tele_mask, TELE_COUNT))
+                when = next_pulse(rp->tele_cnt);
+            else
+                when = next_pulse(rp->tele_time);
+
+            rp->tele_event = new tele_event_t(rp->number);
+            rp->tele_event->queue(when, TRUE);
+        }
+
+        if(!rp->river_event &&
+                ((rp->sector_type == SECT_WATER_NOSWIM) ||
+                 (rp->sector_type == SECT_UNDERWATER)) &&
+                rp->river_speed) {
+            when = next_pulse(rp->river_speed);
+
+            rp->river_event = new river_event_t(rp->number);
+            rp->river_event->queue(when, TRUE);
+        }
+    }
+}
+
+void queue_teleports(room_data* rp, obj_data* obj) {
+    if (OBJS_TRIGGER_TELEPORT) {
         int		when;
 
         /* if this is a teleport room and not already armed, arm it */

@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:34 $
-*  $Revision: 1.51 $
+*  $Date: 2002/01/18 15:54:46 $
+*  $Revision: 1.52 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -325,6 +325,7 @@ void queue_mobile_activity(char_data* mob);
 void cancel_mobile_activity(char_data* mobile);
 
 void queue_teleports(room_data* rp, char_data* ch);
+void queue_teleports(room_data* rp, obj_data* obj);
 
 void SetAttributes(char_data* mob);
 

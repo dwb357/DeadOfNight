@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.35 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:46 $
+*  $Revision: 1.36 $
  */
 
 #include "system.h"
@@ -108,6 +108,11 @@ char* LINE_EDITOR_TOPIC	= "lineeditor";
  * if mobs should trigger teleport rooms too
  */
 int MOBS_TRIGGER_TELEPORT= 1;
+
+/*
+ * if objs should trigger teleport rooms too
+ */
+int OBJS_TRIGGER_TELEPORT= 1;
 
 /*
  * max_exist in .zon file indicates once pre reboot

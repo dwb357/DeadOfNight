@@ -5,8 +5,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.22 $
+*  $Date: 2002/01/18 15:54:46 $
+*  $Revision: 1.23 $
  */
 
 #include "system.h"
@@ -124,6 +124,11 @@ extern int	STEALTH_MORTALS;
  * if mobs should trigger teleport rooms too
  */
 extern int	MOBS_TRIGGER_TELEPORT;
+
+/*
+ * if objs should trigger teleport rooms too
+ */
+extern int	OBJS_TRIGGER_TELEPORT;
 
 /*
  * max_exist in .zon file indicates once pre reboot

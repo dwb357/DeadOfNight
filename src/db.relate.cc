@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:34 $
-*  $Revision: 1.51 $
+*  $Date: 2002/01/18 15:54:47 $
+*  $Revision: 1.52 $
  */
 
 #include "config.h"
@@ -130,6 +130,9 @@ void obj_to_room(obj_data *object, int room) {
     OBJ_IN_OBJLIST(obj, roomp->contents)
     OccurToObj(obj, NULL, occurDropped, 0, (char*) object);
     END;
+
+    queue_teleports(roomp, obj);
+
 }
 
 
@@ -355,7 +358,7 @@ void char_lurk_room(char_data* ch, int room) {
         room = 0;
         rp = real_roomp(room);
         if (!rp) {
-            slog("Unknown room number for char_to_room");
+            slog("Unknown room number for char_lurk_room");
             exit(0);
         }
     }
