@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/03/05 10:35:59 $
-*  $Revision: 1.164 $
+*  $Author: smith $
+*  $Date: 2003/03/05 16:07:08 $
+*  $Revision: 1.165 $
  */
 
 
@@ -1350,9 +1350,7 @@ int SaveChar(char_data* ch, int in_room, bool force)
     int status = 0;
     char_data*	rch;
     char file[256], new_file[256], bak_file[256];
-#ifdef NUKE_OLD_PFILES
     char old_file[256];
-#endif
     char *name;
 
     if(!IS_PC(ch) || (!force && !ch->is_modified()))
@@ -1370,11 +1368,8 @@ int SaveChar(char_data* ch, int in_room, bool force)
 	     gPlayerDatabase.c_str(), *name, name);
     snprintf(bak_file, sizeof(bak_file), "%s%c/%s.bak",
 	     gPlayerDatabase.c_str(), *name, name);
-
-#ifdef NUKE_OLD_PFILES
     snprintf(old_file, sizeof(old_file), "%s%c/%s",
 	     gPlayerDatabase.c_str(), *name, name);
-#endif
 
     errno = 0;
 
@@ -1423,13 +1418,11 @@ int SaveChar(char_data* ch, int in_room, bool force)
 		      strerror(errno), bak_file);
 	}
 
-#ifdef NUKE_OLD_PFILES
 	if(!access(old_file, F_OK) && unlink(old_file))
 	{
 	    print_log("%s: Can't unlink(%s) after save",
 		      strerror(errno), bak_file);
 	}
-#endif
     }
     catch(...)
     {
