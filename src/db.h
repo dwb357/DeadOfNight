@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/22 03:31:08 $
-*  $Revision: 1.34 $
+*  $Date: 1998/03/02 03:31:59 $
+*  $Revision: 1.35 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -26,6 +26,7 @@
 #define NEWS_FILE         "news"          /* for the 'news' command     */
 #define POLICY_FILE	  "policy"	  /* for the 'policy' command   */
 #define MOTD_FILE         "motd"          /* messages of today          */
+#define IMOTD_FILE        "immmotd"	  /* messages of today          */
 #define PLAYER_DIR	  "players.d"	  /* directory of saved players */
 #define PLAYER_FILE       "players"       /* the player database        */
 #define TIME_FILE         "time"          /* game calendar information  */

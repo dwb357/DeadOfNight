@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:09:13 $
-*  $Revision: 1.59 $
+*  $Date: 1998/02/16 00:05:56 $
+*  $Revision: 1.60 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -342,6 +342,7 @@ public:
     time_t logon;		/* Time of the last logon (used to calculate played) */
     time_t played;		/* This is the total accumulated time played in secs */
     time_t motd;		/* PC last time we saw the motd		*/
+    time_t imotd;		/* PC last time we saw the imotd	*/
     
     struct char_ability_data abilities;	/* Abilities                  */
     

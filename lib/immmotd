@@ -1,0 +1,11 @@
+			 ** IMMORTAL MOTD **
+			      2 Mar 1998
+
+1.  As you may have noticed, there's now an immortal motd in addition
+    to the normal mortal version.
+
+2.  wizlock has been split into 2 separate commands wizlock which sets
+    the trust necessary to enter the game (wizlock #, wizlock on,
+    wizlock off)  Site bans are now maintained by the siteban command.
+
+

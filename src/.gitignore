@@ -1,4 +1,4 @@
 Depends
 dmserver
-.cvsignore
 .gdbinit
+.*.d

@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/01 22:42:03 $
-*  $Revision: 1.21 $
+*  $Date: 1998/01/27 07:12:53 $
+*  $Revision: 1.22 $
 */
 
 int shifter_form_test(int position);
@@ -123,6 +123,7 @@ void do_hunt(struct char_data *ch, char *arg, int cmd);
 void do_hypnosis(struct char_data *ch, char *arg, int cmd);
 void do_idea(struct char_data *ch, char *arg, int cmd);
 void do_illusionary_shroud(struct char_data* ch, char* argument, int cmd);
+void do_imotd(struct char_data *ch, char *arg, int cmd);
 void do_info(struct char_data *ch, char *arg, int cmd);
 void do_instazone(struct char_data *ch, char *arg, int cmd); /* jdb 12-3 */
 void do_insult(struct char_data *ch, char *argument, int cmd);
@@ -218,6 +219,7 @@ void do_shutdown(struct char_data *ch, char *argument, int cmd);
 void do_sing(struct char_data *ch, char *arg, int cmd);
 void do_sip(struct char_data *ch, char *arg, int cmd);
 void do_sit(struct char_data *ch, char *argument, int cmd);
+void do_siteban(struct char_data *ch, char *argument, int cmd);
 void do_sleep(struct char_data *ch, char *argument, int cmd);
 void do_skills(struct char_data *ch, char *argument, int cmd);
 void do_sneak(struct char_data *ch, char *arg, int cmd);

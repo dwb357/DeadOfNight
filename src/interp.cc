@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:08:55 $
-*  $Revision: 1.65 $
+*  $Date: 1998/03/02 03:33:09 $
+*  $Revision: 1.66 $
 */
 
 #include "config.h"
@@ -60,7 +60,7 @@ void nanny_motd(struct descriptor_data* d, const char* arg);
 void nanny_imotd(struct descriptor_data* d, const char* arg);
 
 int show_motd(struct descriptor_data* d);
-void show_imotd(struct descriptor_data* d);
+int show_imotd(struct descriptor_data* d);
 void request_auth(struct descriptor_data* d);
 int check_reconnect(struct descriptor_data* d);
 void reconnect(struct descriptor_data* d, struct char_data* ch);
@@ -443,7 +443,7 @@ void set_connected(descriptor_data* d, int state)
 	state = show_motd(d);
     
     if(state == CON_IMOTD)
-	state = CON_PLAYING;
+	state = show_imotd(d);
 
     if(state >= 0 && state <= CON_IDENTD)
     {
@@ -757,16 +757,14 @@ int show_motd(struct descriptor_data* d)
     return CON_IMOTD;
 }
 
-int show_imotd(struct descriptor_data* d, bool imm)
+int show_imotd(struct descriptor_data* d)
 {
-#if 0
     if(d->character->imotd < imotd_time)
     {
 	d->character->imotd = imotd_time;
-	SEND_TO_Q(imotd, d);
+	imotd.send(d);
 	return CON_IMOTD;
     }
-#endif
 
     return CON_PLAYING;
 }

@@ -1,4 +1,3 @@
-
 #include "config.h"
 
 #include <stdio.h>
@@ -15,7 +14,8 @@
 #include "siteban.h"
 #include "interp.h"
 
-void do_wizlock(struct char_data *ch, char *argument, int cmd)
+
+void do_siteban(struct char_data *ch, char *argument, int cmd)
 {
     FILE *fp;
     char *test;
@@ -30,48 +30,14 @@ void do_wizlock(struct char_data *ch, char *argument, int cmd)
      */
 
     argument = one_argument(argument, buf);
-    if (!*buf) 
-    {
-	send_to_char(
-		     "Wizlock {<lev>|all|off|add <host>|rem <host>|list}\n\r",
-		     ch);
-	return;
-    }
 
-    if(isdigit(*buf))
+    if(SITELOCK)
     {
-	WizLock = atoi(buf);
-	if(WizLock > MAX_TRUST)
-	    WizLock = MAX_TRUST;
-	print_log("WizLock is now %d", WizLock);
-    }
-    else if (is_abbrev(buf, "all")) 
-    {
-	if (WizLock) 
+	if (!*buf) 
 	{
-	    send_to_char("Its already on!\n\r", ch);
-	}
-	else
-	{
-	    WizLock = 1;
-	    print_log("WizLock is now %d", WizLock);
-	}
-    }
-    else if (is_abbrev(buf, "off")) 
-    {
-	if (!WizLock) 
-	{
-	    send_to_char("Its already off!\n\r", ch);
-	}
-	else
-	{
-	    log("WizLock is now off.");
-	    WizLock = 0;
-	}
-    }
-    else if(SITELOCK)
-    {
-	if (is_abbrev(buf, "add")) 
+	    send_to_char("siteban {add <host>|rem <host>|list}\n\r", ch);
+	} 
+	else if (is_abbrev(buf, "add")) 
 	{
 	    argument = one_argument(argument,buf);
 	    if (!*buf) 

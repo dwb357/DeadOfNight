@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/02/23 23:04:55 $
-*  $Revision: 1.76 $
+*  $Date: 1998/03/02 03:32:00 $
+*  $Revision: 1.77 $
  */
 
 
@@ -40,7 +40,7 @@
 #include "periodic.h"
 #include "CAliases.h"
 
-#define PLAYER_VERSION		15
+#define PLAYER_VERSION		16
 #define TANNED_GEAR_WEAPON      6648
 
 static long file_version;
@@ -932,6 +932,7 @@ int write_player(struct char_data* ch, FILE* fp)
 	 putbyte(ch->res_info.level, fp) ||
 	 putdword(ch->res_info.exp, fp))) ||
        putdword(ch->motd, fp) ||
+       putdword(ch->imotd, fp) ||
        putword(ch->c_alignment, fp) ||
        putword(ch->prompt_delay, fp) ||
        putword(ch->guild, fp) ||
@@ -1061,6 +1062,7 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
 	 getbyte(&ch->res_info.level, fp) ||
 	 getdword(&ch->res_info.exp, fp))) ||
        getdword(&ch->motd, fp) ||
+       (file_version >= 15 && getdword(&ch->imotd, fp)) ||
        getword(&ch->c_alignment, fp) ||
        getword(&ch->prompt_delay, fp) ||
        (file_version > 7 &&

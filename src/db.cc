@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/24 00:08:50 $
-*  $Revision: 1.21 $
+*  $Date: 1998/03/02 03:31:58 $
+*  $Revision: 1.22 $
 ***************************************************************************/
 
 #include "config.h"
@@ -63,6 +63,9 @@ string_block greeting;
 string_block motd;
 time_t motd_time;
 
+string_block imotd;
+time_t imotd_time;
+
 FILE     *help_fl;                   /* file for help texts (HELP <kwd>)*/
 
 struct help_index_element *help_index = 0;
@@ -94,6 +97,8 @@ void boot_db(void)
     credits.load(CREDITS_FILE);
     motd.load(MOTD_FILE);
     motd_time = file_mtime(MOTD_FILE);
+    imotd.load(IMOTD_FILE);
+    imotd_time = file_mtime(IMOTD_FILE);
     help.load(HELP_PAGE_FILE);
     info.load(INFO_FILE);
     greeting.load(GREETING);

@@ -2,173 +2,178 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/01/22 03:31:07 $
-#  $Revision: 1.55 $
+#  $Date: 1998/01/29 00:56:32 $
+#  $Revision: 1.56 $
 #
 
-C = cc
-CC=g++
-LD=g++
-MAKEDEP=gcc
+#
+# Basic Options
+#
+PROFILE		:=
+OPTIMIZE	:= -O2
+SYMBOLS		:= -g
+OTHER_CFLAGS	:= -Wall -Wno-switch -Wno-unused
+CFLAGS		:= $(OPTIMIZE) $(SYMBOLS) $(PROFILE) $(OTHER_CFLAGS)
+CXXFLAGS	:= $(CFLAGS)
+CPPFLAGS	:= 
+LDFLAGS		:= $(SYMBOLS) $(PROFILE)
+
+
+#
+# System dependent configuration
+#
 ## use below for PH/UX
-#SYS_CFLAGS =
 #SYS_HEADER = s-hpux.h
-#RANLIB = echo
+
 ## use below for A/UX
-#SYS_CFLAGS =
 #SYS_HEADER = s-aux.h
-#RANLIB = echo
+
 ## use below for Sun Sparc
-#SYS_CFLAGS = -pipe
 #SYS_HEADER = s-sparc.h
-#RANLIB = ranlib
+
 ## for Vax running some ultrix or other...
-#SYS_CFLAGS =
 #SYS_HEADER = s-ultrix.h
-#RANLIB = ranlib
+
 ## for PC running some linux
-SYS_CFLAGS = -m486 
-SYS_HEADER = s-linux.h
-SYS_LDFLAGS =
-LIBRARIES = -lcrypt
-BINSTALL_FLAGS = -m 0775
-RANLIB = ranlib
-##
-PROFILE =
-OPTIMIZE = -O2
-SYMBOLS = -g
-OTHER_CFLAGS = -Wall -Wno-switch -Wno-unused
-CFLAGS = $(OPTIMIZE) $(SYMBOLS) $(PROFILE) $(SYS_CFLAGS) $(OTHER_CFLAGS)
-CXXFLAGS = $(CFLAGS)
-LDFLAGS = $(PROFILE) $(SYS_LDFLAGS)
-CPP_FLAGS = $(CFLAGS)
-##
-LIB_DBMS = db.a
-BINS = dmserver
-SCRS = autorun
-PROGS = $(BINS) $(SCRS)
-BINDIR = ../bin/
+OTHER_CFLAGS	+= -m486 
+SYS_HEADER	= s-linux.h
+SYS_LDFLAGS	=
+LIBRARIES	= -lcrypt
+BINSTALL_FLAGS	= -m 0775
+
+
+#
+# target names
+#
+LIB_DBMS	= db.a
+BINS		= dmserver
+SCRS		= autorun
+PROGS		= $(BINS) $(SCRS)
+BINDIR		= ../bin/
 INST_BIN = $(addprefix $(BINDIR), $(PROGS))
-##
-##
+
+#
+# source files
+#
+## files that go into portable(?) db.a
 DB_C = \
-	config.$C \
-	Opinion.$C \
-	actor.$C \
-	array.$C \
-	constants.$C \
-	db.mobile.$C \
-	db.object.$C \
-	db.player.$C \
-	db.relate.$C \
-	db.script.$C \
-	db.utility.$C \
-	db.world.$C \
-	handler.$C \
-	hash.$C \
-	limits.$C \
-	list.$C \
-	memory.$C \
-	multiclass.$C \
-	ringlog.$C \
-	sstring.$C \
-	util_num.$C \
-	util_str.$C \
+	config.cc \
+	Opinion.cc \
+	actor.cc \
+	array.cc \
+	constants.cc \
+	db.mobile.cc \
+	db.object.cc \
+	db.player.cc \
+	db.relate.cc \
+	db.script.cc \
+	db.utility.cc \
+	db.world.cc \
+	handler.cc \
+	hash.cc \
+	limits.cc \
+	list.cc \
+	memory.cc \
+	multiclass.cc \
+	ringlog.cc \
+	sstring.cc \
+	util_num.cc \
+	util_str.cc \
 	CAliases.cc \
 	CTaggedFile.cc \
 	CTaggedFactory.cc \
 	MTaggedObject.cc
 
-DMS_C =  \
+## all the source files we use
+FILES_c =  \
 	$(DB_C) \
-	main.$C \
-	Heap.$C \
-	Sound.$C \
-	Trap.$C \
-	act.comm.$C \
-	act.info.$C \
-	act.move.$C \
-	act.obj1.$C \
-	act.obj2.$C \
-	act.off.$C \
-	act.other.$C \
-	act.set.$C \
-	act.social.$C \
-	act.wizard.$C \
-	block.$C \
-	board.$C \
-	casino.$C \
-	channels.$C \
-	cmdtab.$C \
-	comm.$C \
-	craft.$C \
-	db.$C \
-	editor.$C \
-	engine.$C \
-	enginit.$C \
-	englogic.$C \
-	engprecall.$C \
-	events.$C \
-	fight.$C \
-	find.$C \
-	hero.$C \
-	interp.$C \
-	magic.$C \
-	magicutils.$C \
-	mobact.$C \
-	modify.$C \
-	ns.$C \
-	objcmd.$C \
-	occur.$C \
-	newsaves.$C \
-	page.$C \
-	parse.$C \
-	periodic.$C \
-	process.$C \
-	recept.$C \
-	relate.$C \
-	sblock.$C \
-	scripts.$C \
-	shop.$C \
-	signals.$C \
-	siteban.$C \
-	skill_bard.$C \
-	skill_cleric.$C \
-	skill_druid.$C \
-	skill_paladin.$C \
-	skill_psi.$C \
-	skill_ranger.$C \
-	skill_shifter.$C \
-	skill_thief.$C \
-	skill_util.$C \
-	skill_warrior.$C \
-	smart_mobs.$C \
-	spec_ass.$C \
-	spec_ast.$C \
-	spec_bre.$C \
-	spec_dm.$C \
-	spec_gm.$C \
-	spec_mobs.$C \
-	spec_obj.$C \
-	spec_rooms.$C \
-	spec_utils.$C \
-	spec_womb.$C \
-	spell_par.$C \
-	spells.$C \
-	spelltab.$C \
-	stats.$C \
-	strstr.$C \
-	track.$C \
-	triggers.$C \
-	util_time.$C \
-	utility.$C \
-	weather.$C \
-	whod.$C \
+	main.cc \
+	Heap.cc \
+	Sound.cc \
+	Trap.cc \
+	act.comm.cc \
+	act.info.cc \
+	act.move.cc \
+	act.obj1.cc \
+	act.obj2.cc \
+	act.off.cc \
+	act.other.cc \
+	act.set.cc \
+	act.social.cc \
+	act.wizard.cc \
+	block.cc \
+	board.cc \
+	casino.cc \
+	channels.cc \
+	cmdtab.cc \
+	comm.cc \
+	craft.cc \
+	db.cc \
+	editor.cc \
+	engine.cc \
+	enginit.cc \
+	englogic.cc \
+	engprecall.cc \
+	events.cc \
+	fight.cc \
+	find.cc \
+	hero.cc \
+	interp.cc \
+	magic.cc \
+	magicutils.cc \
+	mobact.cc \
+	modify.cc \
+	ns.cc \
+	objcmd.cc \
+	occur.cc \
+	newsaves.cc \
+	page.cc \
+	parse.cc \
+	periodic.cc \
+	process.cc \
+	recept.cc \
+	relate.cc \
+	sblock.cc \
+	scripts.cc \
+	shop.cc \
+	signals.cc \
+	siteban.cc \
+	skill_bard.cc \
+	skill_cleric.cc \
+	skill_druid.cc \
+	skill_paladin.cc \
+	skill_psi.cc \
+	skill_ranger.cc \
+	skill_shifter.cc \
+	skill_thief.cc \
+	skill_util.cc \
+	skill_warrior.cc \
+	smart_mobs.cc \
+	spec_ass.cc \
+	spec_ast.cc \
+	spec_bre.cc \
+	spec_dm.cc \
+	spec_gm.cc \
+	spec_mobs.cc \
+	spec_obj.cc \
+	spec_rooms.cc \
+	spec_utils.cc \
+	spec_womb.cc \
+	spell_par.cc \
+	spells.cc \
+	spelltab.cc \
+	stats.cc \
+	strstr.cc \
+	track.cc \
+	triggers.cc \
+	util_time.cc \
+	utility.cc \
+	weather.cc \
+	whod.cc \
 	CGuild.cc \
 
-SRCS = $(DMS_C) db.stubs.$C
-
-HDRS =	\
+## headers
+FILES_h = \
 	act.h \
 	actor.h \
 	area.h \
@@ -252,15 +257,10 @@ SYS_HDRS = \
 	s-ultrix.h
 
 ##
-DMS_O =	$(DMS_C:.cc=.o)
-
 DB_O =	$(DB_C:.cc=.o) db.stubs.o
 
-OTHER_FILES = Makefile
-
-ALL_FILES = $(HDRS) $(SYS_HDRS) $(SRCS) $(OTHER_FILES)
-
-TAR_FILE = ../src.tar.z
+FILES_d = $(addprefix ., $(FILES_c:.cc=.d) db.stubs.d)
+FILES_o = $(FILES_c:.cc=.o)
 
 all : dmserver db.a
 
@@ -273,59 +273,25 @@ $(BINDIR)% : %
 	strip $< -o $@
 	chmod 775 $@
 
-dmserver : $(DMS_O)
-	test ! -f dmserver || mv -f dmserver dms.old
-	$(LD) $(LDFLAGS) -o $@ $(DMS_O) $(LIBRARIES)
-
-dms.new : main.o $(DMS_O)
-	$(LD) $(CPP_FLAGS) -o $@ $(DMS_O) $(LIBRARIES)
+dmserver : $(FILES_o)
+	$(CXX) $(LDFLAGS) -o $@ $(FILES_o) $(LIBRARIES)
 
 $(LIB_DBMS) : $(DB_O)
 	rm -f $(LIB_DBMS)
 	ar cq $(LIB_DBMS) $(DB_O)
-	$(RANLIB) $(LIB_DBMS)
-
-tar:
-	tar cf - $(ALL_FILES) | gzip > $(TAR_FILE)
-
-archive:
-	rm -rf ../src.dist
-	mkdir ../src.dist
-	ln $(ALL_FILES) ../src.dist
 
 clean : 
-	rm -f dms.new dms.old dmserver $(LIB_DBMS) system.h *.o
-
-checkouts :
-	co -q $(CO_FLAGS) $(ALL_FILES)
-
-checkins :
-	ci -q $(CI_FLAGS) $(ALL_FILES)
+	rm -f dmserver $(LIB_DBMS) system.h *.o .*.d
 
 system.h :  $(SYS_HEADER)
 	rm -f system.h
 	ln -s $(SYS_HEADER) system.h
 
-.SUFFIXES: .cc,v .h,v
+%.o: %.cc system.h
+	$(CXX) -c $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+	@$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< -o .$*.d
 
-%.c : RCS/%.c,v
-	co $@
-%.cc : RCS/%.cc,v
-	co $@
-%.h : RCS/%.h,v
-	co $@
-% : RCS/%,v
-	co $@
+TAGS:	system.h $(FILES_c) $(FILES_h)
+	etags $(FILES_c) $(FILES_h)
 
-depends: system.h $(SRCS) $(HDRS)
-	$(CC) -M $(CXXFLAGS) $(SRCS) > .TmpDepends
-	if ! cmp -s Depends .TmpDepends ; then \
-		mv .TmpDepends Depends ; \
-	else \
-		rm -f .TmpDepends ; \
-	fi
-
-TAGS:	system.h $(SRCS) $(HDRS)
-	etags $(SRCS) $(HDRS)
-
--include Depends
+-include $(FILES_d)

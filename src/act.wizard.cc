@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/16 00:05:35 $
-*  $Revision: 1.116 $
+*  $Date: 1998/03/02 03:31:56 $
+*  $Revision: 1.117 $
 ************************************************************************* */
 
 #include "config.h"
@@ -4110,4 +4110,49 @@ void do_skills(struct char_data *ch, char *argument, int cmd)
 	     CanLearn(victim, sinfo) ? ' ' : '*');
 }
 
+void do_wizlock(struct char_data *ch, char *argument, int cmd)
+{
+    FILE *fp;
+    char *test;
+    int a, length, b, i;
+    char buf[MAX_INPUT_LENGTH];
+
+    argument = one_argument(argument, buf);
+
+    if(isdigit(*buf))
+    {
+	WizLock = atoi(buf);
+	if(WizLock > MAX_TRUST)
+	    WizLock = MAX_TRUST;
+	print_log("WizLock is now %d", WizLock);
+    }
+    else if (is_abbrev(buf, "all")) 
+    {
+	if (WizLock) 
+	    send_to_char("Its already on!\n\r", ch);
+	else
+	{
+	    WizLock = 1;
+	    print_log("WizLock is now %d", WizLock);
+	}
+    }
+    else if (is_abbrev(buf, "off")) 
+    {
+	if (!WizLock) 
+	    send_to_char("Its already off!\n\r", ch);
+	else
+	{
+	    log("WizLock is now off.");
+	    WizLock = 0;
+	}
+    }
+    else
+	send_to_char("Usage: wizlock <level>|on|off\n\r", ch);
+}
+
+void do_imotd(struct char_data* ch, char* argument, int cmd)
+{
+    imotd.page_string(ch);
+    ch->imotd = imotd_time;
+}
 

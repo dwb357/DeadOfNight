@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 23:30:50 $
-*  $Revision: 1.53 $
+*  $Date: 1998/01/27 07:13:01 $
+*  $Revision: 1.54 $
  */
 
 #include "config.h"
@@ -256,7 +256,7 @@ struct command_info cmd_list[] = {
   { "nudge", 185, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "ooc", 186, WHILE_RESTING | whMounted | whFighting, do_comm, 2, 0 },
   { "point", 187, WHILE_RESTING | whMounted, do_action, 0, 0 },
-/* GAP */
+  { "imotd", 188, WHILE_DEAD, do_imotd, 1, GCMD_BASIC },
   { "report", 321, WHILE_RESTING | whMounted | whFighting, do_report, 1, 0 },
   { "reply", 189, WHILE_RESTING | whMounted | whFighting, do_tell, 0, 0 },
   { "snarl", 190, WHILE_RESTING | whMounted, do_action, 0, 0 },
@@ -340,7 +340,6 @@ struct command_info cmd_list[] = {
   { "flipoff", 268, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "froth", 269, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "gibber", 270, WHILE_RESTING | whMounted, do_action, 0, 0 },
-/* hole */
   { "grimace", 272, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "grumble", 273, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "grunt", 274, WHILE_RESTING | whMounted, do_action, 0, 0 },
@@ -370,7 +369,8 @@ struct command_info cmd_list[] = {
   { "yuck", 298, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "compose", 299, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "proc", 300, WHILE_DEAD, do_proc, 1, GCMD_PROC },
-/* hole */
+  { "siteban", 301, WHILE_DEAD, do_siteban, 1, GCMD_WIZLOCK },
+/* HOLE */
   { "rock", 303, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "raise", 304, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "drool", 305, WHILE_RESTING | whMounted, do_action, 0, 0 },
