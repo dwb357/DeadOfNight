@@ -2384,7 +2384,8 @@ See Also: ATTRIBUTE, DAMAGE, IDENTIFY, ENCHANT WEAPON
   Punishment can be very harsh from, keeping you in hell to banning
 your site from the game.
 
-See Also:  AREAAFFECT, PAGE, WRITE, PASSWORD, CHPWD, MULTIPLAYING
+See Also:  AREAAFFECT, PAGE, WRITE, PASSWORD, CHPWD, MULTIPLAYING,
+           PKILLING
 #
 "NOTCH"
 Syntax: notch <missile>
