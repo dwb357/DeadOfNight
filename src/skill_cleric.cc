@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/31 09:30:23 $
-*  $Revision: 1.24 $
+*  $Date: 1999/01/13 23:01:31 $
+*  $Revision: 1.25 $
 */
 #include "config.h"
 
@@ -191,11 +191,11 @@ public:
 	    {
 		if(RoomHasProc(rp, god_protected))
 		{
-		    act("$N is hit by a bolt of lightning from the blue.",
+		    act("$n is hit by a bolt of lightning from the blue.",
 			FALSE, ch, NULL, NULL, TO_ROOM);
 		    act("A lightning bolt strikes you from above.",
 			FALSE, ch, NULL, NULL, TO_CHAR);
-		    use_hp(ch, dice(GET_MAX_LEVEL(ch), 12));
+		    use_hp(ch, dice(GET_MAX_LEVEL(ch), 24));
 		    update_pos(ch);
 		    DamageEpilog(NULL, ch);
 		}
