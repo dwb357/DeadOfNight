@@ -43,7 +43,7 @@ Mother Hydra~
 Mother Hydra is here, sitting on her aquatic throne.
 ~
 It is Mother Hydra, the mythical mother of all the deep ones.  She is
-sitting one her throne next to Father Dagon.  She look just as tough and
+sitting on her throne next to Father Dagon.  She looks just as tough and
 demanding as her husband.
 ~
 35 65664 -1000 A 4
@@ -69,7 +69,7 @@ human. It looks QUITE strong.
 100 65536 -350 L 2
 25 -4 -4 25d8+396 3d8+12
 5000 80000
--1 -1 1
+-1 -1 0
 Strange and sinister prayers are being uttered all around you.
 ~
 You hear strange glubbering sounds all around.
@@ -103,7 +103,7 @@ cthulhu great one~
 the great Outer God, Cthulhu~
 The great Outer God, Cthulhu, is rising from his slumber.
 ~
-It is the great Outer God, Cthulhu.  He  is a vaguely anthropoidal
+It is the great Outer God, Cthulhu.  He is a vaguely anthropoidal
 creature with a jumble of tentacles where his mouth should be.  His skin
 is vaguely rubber-like and covered in oozing sores.  The great Outer God,
 Cthulhu, roars in rage and prepares to destroy the cosmos.
@@ -127,7 +127,7 @@ F
 #5956
 spawn cthulhu~
 the spawn of Cthulhu~
-The spawn of Cthulhu is here, doing its master bidding.
+The spawn of Cthulhu is here, doing its master's bidding.
 ~
 You see a miniature version of the great Outer God, Cthulhu.
 ~
@@ -190,7 +190,7 @@ deep one.  It is carefully watching every movement anyone makes.
 97 65536 -500 A 2
 30 -9 -9 30d8+588 3d8+17
 6000 110000
--1 -1 1
+-1 -1 0
 P
 generic_warrior
 S
@@ -211,7 +211,7 @@ powerful.
 97 33619968 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
 8000 220000
--1 -1 1
+-1 -1 0
 P
 generic_cleric
 S
@@ -296,7 +296,7 @@ L
 #5954
 figurine deep one~
 a Figurine of the Deep Ones~
-A figurine of the deep ones is on lying on the ground.
+A figurine of the deep ones is lying on the ground.
 ~
 ~
 1 33554497 81921 2147483652
@@ -340,8 +340,8 @@ S
 #6003
 The Ruins~
   These ruins are made of some strange, black stone.  The ruins lead
-everywhere and are sinisterly silent.  To the west, the is a door leading
-into one of the strange and decadent ruins. 
+everywhere and are sinisterly silent.  To the west, there is a door
+leading into one of the strange and decadent ruins. 
 ~
 75 0 0
 D1
@@ -372,7 +372,7 @@ D1
 D2
 ~
 door~
-1 0 6006
+3 0 6006
 D3
 ~
 ~
@@ -380,7 +380,7 @@ D3
 S
 #6005
 The Crypt~
-  The source of the rumblings in apparent.  It is the Outer God, Cthulhu,
+  The source of the rumblings is apparent.  It is the Outer God, Cthulhu,
 waking from his eons long slumber to destroy the cosmos.  If nothing is
 done, the universe will be destroyed.  The only hope is that someone can
 kill it. 
@@ -402,7 +402,7 @@ rumblings.
 D0
 ~
 door~
-1 0 6004
+3 0 6004
 D2
 ~
 ~
@@ -534,7 +534,7 @@ lined with crumbling mansions.  To the north, a refinery of some sort.
 D0
 ~
 door~
-1 0 6015
+3 0 6015
 D1
 ~
 ~
@@ -552,14 +552,14 @@ S
 The Marsh Refinery~
   It is a refinery of some sort.  The machinery is old and crumbling. 
 The ceiling looks as if is going to collapse.  It seems that this
-refinery doesn't refine anything with the machinery that is here. There
+refinery doesn't refine anything with the machinery that is here.  There
 is a strong odor of seaweed here. 
 ~
 75 0 0
 D2
 ~
 door~
-1 0 6014
+3 0 6014
 S
 #6016
 Lafayette Street~
@@ -576,7 +576,7 @@ D0
 D2
 ~
 door~
-1 0 6017
+3 0 6017
 S
 #6017
 The Marsh Mansion~
@@ -589,7 +589,7 @@ is an overpowering stench of rotting seaweed here.
 D0
 ~
 door~
-1 0 6016
+3 0 6016
 S
 #6018
 The Docks~
@@ -676,7 +676,7 @@ D5
 0 -1 6023
 S
 #6023
-The Entrance to the city of Y'ha-nthlei~
+The Entrance to the City of Y'ha-nthlei~
   This city is utterly alien in its origins and inhabitants.  It is
 one of the many Deep One cities that dot the underwater landscape.
 There are many inhabitants of Innsmouth here, swimming to and fro,
@@ -797,7 +797,7 @@ S
 Entrance to the Palace~
   This is the entrance foyer to the great palace of Y'ha-nthlei. 
 Everywhere and everything in sight is covered in precious jewels and
-metals.  On the walls there is some strange inscriptions. 
+metals.  On the walls there are some strange inscriptions. 
 ~
 75 0 9 0 0
 D0
@@ -1011,7 +1011,7 @@ The Throne Room~
 middle of the room.  They must be at least 15 feet tall and covered
 in exotic jewels.  The occupants of these thrones, however, must be
 at least 30 feet tall.  They seem to be giant representatives of the
-Deep Ones race. They look very annoyed. 
+Deep Ones race.  They look very annoyed. 
 ~
 75 0 9 0 0
 D4
@@ -1072,8 +1072,8 @@ D3
 S
 #6046
 The Indian Ocean~
-  This ocean is huge.  The faint rumbling have grow louder and
-stronger. To the west, the is a small island. 
+  This ocean is huge.  The faint rumbling has grown louder and
+stronger.  To the west, there is a small island. 
 ~
 75 0 7 0 3
 D0

@@ -1,7 +1,7 @@
 #MOBILES
 #5600
 fire giant sentry~
-A large fire giant~
+a large fire giant~
 A large fire giant sentry eyes you suspiciously.
 ~
 This creature is as large as a house and as strong as a dragon.  He
@@ -63,7 +63,7 @@ F
 #5603
 fire giant king~
 the fire giant king~
-The fire giant king is here, resting in a large oak chair
+The fire giant king is here, resting in a large oak chair.
 ~
 This is a very large obese creature, lines of many years of frustration
 and pain mark his aged skin.  He wears a long cloak that covers most of
@@ -85,7 +85,7 @@ F
 #5604
 ancient blue dragon~
 the blue dragon~
-An ancient blue dragon stares at you wisely
+An ancient blue dragon stares at you wisely.
 ~
 She is the largest dragon you have ever seen.  She has no weapons, and
 the only armor she possesses are the shiny blue scales that cover her
@@ -109,7 +109,7 @@ the high priest~
 The high priest is standing here.
 ~
 He is dressed in back robes and wields a very wicked mace.  He would give
-you a very tough challenge
+you a very tough challenge.
 ~
 35 167772160 -1000 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -134,7 +134,7 @@ from its long body.  It glares hungrily as you approach.
 96 134217728 0 A 2
 30 -9 -9 30d8+588 3d8+17
 -1 0 110000 12
--1 -1 4 0 1 2
+-1 -1 3 0 1 2
 P
 firecaster
 S
@@ -155,7 +155,7 @@ scraps of clothing.
 34 0 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
 -1 5000 80000 25
--1 -1 1
+-1 -1 0
 S
 
 ~
@@ -189,7 +189,7 @@ L
 43
 #5602
 crimson cloak~
- a crimson cloak~
+a crimson cloak~
 A cloak that looks as if it was sewn with blood lies here.
 ~
 ~
@@ -205,7 +205,7 @@ L
 #5603
 regal crown~
 a regal crown~
-A large jeweled crown rests here
+A large jeweled crown rests here.
 ~
 ~
 9 33554434 17 65
@@ -248,7 +248,7 @@ A
 #5606
 flaming two battle axe~
 a flaming, two-handed battle axe~
-A huge battle axe rests here
+A huge battle axe rests here.
 ~
 ~
 5 570425347 8193 107
@@ -762,7 +762,7 @@ D0
 D2
 ~
 door black iron~
-1 -1 5628
+3 -1 5628
 S
 #5628
 Planning Chamber~
@@ -778,7 +778,7 @@ exits heading in all directions.
 D0
 ~
 door iron black~
-1 -1 5627
+3 -1 5627
 D1
 ~
 ~
@@ -906,7 +906,7 @@ S
 #5636
 Base of the Tower~
   You stand at the base of a huge tower.  As you begin your climb upward
-the tower begins to shudder, releasing large blocks of granite hurdling
+the tower begins to shudder, releasing large blocks of granite hurtling
 toward you.
 ~
 79 4 0
@@ -921,7 +921,7 @@ lead east into a large arched hall.
 D1
 ~
 door oak~
-1 -1 5641
+3 -1 5641
 D3
 ~
 ~
@@ -953,7 +953,7 @@ decorating the room.  There is a door to the east.
 D1
 ~
 door~
-1 -1 5640
+3 -1 5640
 D5
 ~
 ~
@@ -963,15 +963,16 @@ S
 High Priest's Chambers~
   You are in a lavishly decorated room.  A jewel-encrusted gold desk sits
 in the center of the room, with a chair formed of human bones resting
-behind it.  To either wall strange statues of hideous gods stare at you
-in utter hatred.  On the south wall hangs a huge portrait of Sinistrad
-the Dark Lord... the portrait seems to be emitting a soft red aura. 
+behind it.  Along either wall strange statues of hideous gods stare at
+you in utter hatred.  On the south wall hangs a huge portrait of
+Sinistrad the Dark Lord... the portrait seems to be emitting a soft red
+aura. 
 ~
 79 72 0
 D3
 ~
 door~
-1 -1 5639
+3 -1 5639
 S
 #5641
 Guard Post~
@@ -990,7 +991,7 @@ D2
 D3
 ~
 door oak~
-1 -1 5637
+3 -1 5637
 S
 #5642
 Arched Hallway~
@@ -1059,7 +1060,7 @@ D2
 S
 #5646
 Guard Post~
-  You are in a small room of the keep.  Four sentry posts are here, fr
+  You are in a small room of the keep.  Four sentry posts are here, for
 guards to keep watch at.
 ~
 79 72 0
@@ -1119,7 +1120,7 @@ D3
 D5
 ~
 secret trap throne~
-1 -1 5650
+3 -1 5650
 S
 #5650
 King's Bedroom~
@@ -1132,7 +1133,7 @@ the east wall.  The grey walls are bare of portraits and tapestries.
 D4
 ~
 secret trap~
-1 -1 5649
+3 -1 5649
 S
 #LAYOUT
 5600 1 500 2400 550 2450

@@ -126,9 +126,9 @@ F
 #10625
 trell harness~
 a harness~
-A harness.
+This harness is made of crystalline filaments.
 ~
-~
+use~
 15 0 1025 12582912
 20 0 0 0
 1 100 0
@@ -141,7 +141,7 @@ pool~
 a pool~
 The pool shimmers in the light.
 ~
-~
+use~
 17 0 0 0
 0 0 0 0
 999 0 -1
@@ -152,7 +152,7 @@ crystal burger~
 a burger~
 This is disgusting looking.
 ~
-~
+use~
 19 0 0 0
 0 0 0 0
 1 500 0
@@ -163,7 +163,7 @@ A
 #ROOMS
 #10625
 Gates of Trell~
-  You stand before the Gates of Trell.  This city has remained hidden
+  You stand before the gates of Trell.  This city has remained hidden
 under the mountains until a landslide uncovered the cave entrance.  Now
 it stands revealed in all its glory.  Two crystalline statues stand
 beside the gate.
@@ -214,8 +214,8 @@ West Market Square~
 S
 #10627
 Marble Wall~
-  You stand beside the huge marble wall of the city. It's beautiful ain't
-it?
+  You stand beside the huge marble wall of the city.  It's beautiful,
+ain't it?
 ~
 0 524800 1
 D0
@@ -244,7 +244,7 @@ Marble Wall~
 S
 #10629
 Marble Wall~
-  You stand beside the huge marble wall of the city.  It's beautiful
+  You stand beside the huge marble wall of the city.  It's beautiful,
 ain't it?
 ~
 0 524800 1
@@ -275,8 +275,8 @@ Marble Wall~
 S
 #10631
 Marble Wall~
-  You stand beside the huge marble wall of the city. It's beautiful ain't
-it?
+  You stand beside the huge marble wall of the city.  It's beautiful
+ain't it?
 ~
 0 524800 1
 D1
@@ -305,8 +305,8 @@ Marble Wall~
 S
 #10633
 Marble Wall~
-  You stand beside the huge marble wall of the city. It's beautiful ain't
-it?
+  You stand beside the huge marble wall of the city.  It's beautiful
+ain't it?
 ~
 0 524800 1
 D2
@@ -340,8 +340,8 @@ Marble Wall~
 S
 #10635
 Marble Wall~
-  You stand beside the huge marble wall of the city. It's beautiful ain't
-it?
+  You stand beside the huge marble wall of the city.  It's beautiful
+ain't it?
 ~
 0 524800 1
 D0
@@ -370,8 +370,8 @@ Marble Wall~
 S
 #10637
 Marble Wall~
-  You stand beside the huge marble wall of the city. It's beautiful ain't
-it?
+  You stand beside the huge marble wall of the city.  It's beautiful
+ain't it?
 ~
 0 524800 1
 D1
@@ -386,8 +386,9 @@ S
 #10638
 Pool Square~
   A large forbidding pool is set in crystal in this square.  As you peer
-into the pool, you cannot see the bottom, but almost see something
-moving.  You are tempted to jump into the pool to catch a better glimpse.
+into the pool, you cannot see the bottom, but are able to catch a glimpse
+of something moving.  You are tempted to jump into the pool to get a
+closer look.
 ~
 0 524816 1
 D1
@@ -413,8 +414,8 @@ jump pool~
 S
 #10639
 Marble Wall~
-  You stand beside the huge marble wall of the city. It's beautiful ain't
-it?
+  You stand beside the huge marble wall of the city.  It's beautiful
+ain't it?
 ~
 0 524800 1
 D1
@@ -443,8 +444,8 @@ Marble Wall~
 S
 #10641
 Marble Wall~
-  You stand beside the huge marble wall of the city. It's beautiful ain't
-it?
+  You stand beside the huge marble wall of the city.  It's beautiful
+ain't it?
 ~
 0 524800 1
 D2
@@ -487,8 +488,8 @@ Crystal Inn~
 S
 #10644
 Crystal Burger~
-  You enter the familiar confines of Crystal Burger.  Many years of
-experience have taught that anyone who partakes of a Crystal burger
+  You enter the familiar confines of the Crystal Burger.  Many years of
+experience have taught that anyone who partakes of a Crystal Burger
 should have an inhuman digestive system.  Shrug off this warning at your
 own peril.
 ~
@@ -559,7 +560,7 @@ Inside the Gates of Trell~
 S
 #10648
 Crystal Merchant~
-  A trell who somehow exudes an air of agedness stands before you.  You
+  A Trell who somehow exudes an air of agedness stands before you.  You
 see a large selection of crystals hanging from strings.
 ~
 0 527024 1
@@ -596,8 +597,8 @@ Pool Square~
 0 0 10638
 E
 worker fat trell~
-A fat trell turns to you and says, "Heal up and get out, freak.  There are a bunch of 
-other lazy no-good trell waiting to come in after you!"
+  A fat Trell turns to you and says, "Heal up and get out, freak.  There
+are a bunch of other lazy no-good Trell waiting to come in after you!"
 ~
 P
 Donation
@@ -615,9 +616,9 @@ Pool Square~
 0 0 10638
 E
 read sign~
-Sorry, the tower will be here shortly I hope.....
-
-D~
+  Sorry, the tower will be here shortly I hope.....
+ D
+~
 S
 #LAYOUT
 10625 1 500 100 550 150

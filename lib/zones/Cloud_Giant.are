@@ -118,7 +118,7 @@ F
 #4856
 cloud giant guard commander~
 the cloud giant guard commander~
-The cloud giant guard commander stands here, confidant in his guards.
+The cloud giant guard commander stands here, confident in his guards.
 ~
 Time and battle have left their marks on this impressive figure, but a
 sense of health and fitness seeps through the surface appearance of age
@@ -1106,7 +1106,7 @@ West Main Street~
   This road is the backbone of business here in cloud city.  Traffic,
 mostly giants on foot, is fairly heavy here, as everybody runs errands
 back and forth between their homes and shops.  The street runs both east
-and west from here.  To the north is a simple, yet sizeable, giant-holme,
+and west from here.  To the north is a simple, yet sizeable, giant-home,
 and to the south is the Cloud City Meat Shoppe. 
 ~
 25 0 1
@@ -1379,7 +1379,7 @@ D3
 0 -1 4869
 S
 #4888
-A Giant Holme~
+A Giant Home~
   This is an average-looking dwelling, as giant abodes go.  Large beds
 line the western wall, the northern wall has a sort of built-in WC, and
 the east wall has the usual cooking implements.  The open area in the
@@ -1394,7 +1394,7 @@ D2
 0 -1 4875
 S
 #4889
-A Giant Holme~
+A Giant Home~
   This is an average-looking dwelling, as giant abodes go.  Large beds
 line the western wall, the northern wall has a sort of built-in WC, and
 the east wall has the usual cooking implements.  The open area in the
@@ -1423,7 +1423,7 @@ D2
 0 -1 4877
 S
 #4891
-A Giant Holme~
+A Giant Home~
   This is an average-looking dwelling, as giant abodes go.  Large beds
 line the western wall, the southern wall has a sort of built-in WC, and
 the east wall has the usual cooking implements.  The open area in the
@@ -1481,7 +1481,7 @@ D2
 0 -1 4880
 S
 #4895
-A Giant Holme~
+A Giant Home~
   This is an average-looking dwelling, as giant abodes go.  Large beds
 line the western wall, the northern wall has a sort of built-in WC, and
 the east wall has the usual cooking implements.  The open area in the
@@ -1496,7 +1496,7 @@ D2
 0 -1 4881
 S
 #4896
-A Giant Holme~
+A Giant Home~
   This is an average-looking dwelling, as giant abodes go.  Large beds
 line the western wall, the northern wall has a sort of built-in WC, and
 the east wall has the usual cooking implements.  The open area in the
@@ -1540,7 +1540,7 @@ D0
 0 -1 4881
 S
 #4899
-A Giant Holme~
+A Giant Home~
   This is an average-looking dwelling, as giant abodes go.  Large beds
 line the western wall, the southern wall has a sort of built-in WC, and
 the east wall has the usual cooking implements.  The open area in the
@@ -1582,7 +1582,7 @@ D1
 0 -1 4872
 S
 #4902
-A Fine Holme~
+A Fine Home~
   This dwelling, although it only comprises one room, is the picture of
 luxury.  Expensive tapestries line the walls, and fine rugs line the
 floor.  The furniture is all built on a giant scale, yet carved in
@@ -2004,7 +2004,7 @@ Slave Pen~
   This room is bare of any decorations, and the floor is covered with
 rags and excrement from the orcs that are kept here.  The odor is the
 foulest you have experienced in quite a while.  The only apparent exit is
-to the east 
+to the east. 
 ~
 23 8 0
 D1
@@ -2017,7 +2017,7 @@ Slave Pen~
   This room is bare of any decorations, and the floor is covered with
 rags and excrement from the orcs that are kept here.  The odor is 
 the foulest you have experienced in quite a while.  The only apparent
-exit is to the west 
+exit is to the west. 
 ~
 23 8 0
 D3
@@ -2146,7 +2146,7 @@ who come to visit.  A door leads south.
 D2
 ~
 door~
-37 4861 4934
+39 4861 4934
 S
 #4934
 Great Reward Room~

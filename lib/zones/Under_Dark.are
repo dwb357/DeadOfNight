@@ -23,7 +23,7 @@ a dark elven farmer~
 A dark elf farmer is scratching away here.
 ~
 This elf is tall and dark skinned.  He has blond hair, and is not to be
-mistaken for a Drow.
+mistaken for a drow.
 ~
 64 0 0 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -57,7 +57,7 @@ troll child small~
 a small troll~
 A troll child toddles around here.
 ~
-A little tike.
+A little tyke, this young troll wanders around looking for his mother.
 ~
 64 33554436 0 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -74,7 +74,7 @@ troll female~
 a female troll~
 A cute troll female tends to her child.
 ~
-A pretty little troll.
+A pretty little troll smiles at you.
 ~
 64 33554436 0 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -91,7 +91,7 @@ troll cleric~
 a troll holy man~
 A holy troll preaches here.
 ~
-A troll holy man.
+A troll holy man stands here, preaching.
 ~
 33554498 132 0 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -128,7 +128,7 @@ torch~
 a torch~
 A brightly burning torch is ensconced on the wall here.
 ~
-~
+use~
 1 0 16385 0
 100 0 0 0
 1 0 0
@@ -137,7 +137,7 @@ elven hoe tool~
 a forlorn hoe~
 A tool rests against the wall.
 ~
-~
+use~
 5 4 8193 619
 6 6 0 0
 5 0 0
@@ -146,7 +146,7 @@ troll bread~
 a piece of bread~
 A piece of troll bread lies here.
 ~
-~
+use~
 19 0 1 0
 1 0 0 0
 1 0 0
@@ -155,7 +155,7 @@ troll staff~
 a KNOTTY staff~
 A knotty staff leans against the wall.
 ~
-~
+use~
 4 67 16385 67109261
 6 15 15 20
 5 0 0
@@ -174,7 +174,7 @@ D5
 0 0 10576
 S
 #10576
-Descending Through the Earth~
+Descending through the Earth~
   All of your attention is required to navigate this vertical shaft. 
 While there are many protrusions and knobs, this is a very difficult
 climb.  The walls are not quite dripping wet, but they are very damp.
@@ -253,8 +253,8 @@ D0
 S
 #10581
 A Carved Tunnel~
-  A tunnel has been carved into the cave wall here.  The smudge trail
-goes into the tunnel.  Dare you to follow?
+  A tunnel has been carved into the cave wall here.  A smudge trail goes
+into the tunnel.  Dare you to follow?
 ~
 0 9 0
 D2
@@ -292,7 +292,7 @@ An Odd Contraption~
 small hinged door, large enough for two or three people to stand inside. 
 Perhaps you should step inside?
 ~
-0 8 -1 0 10584 2 8 0
+0 8 -1 0 10584 3 8 0
 D2
 ~
 ~
@@ -303,7 +303,7 @@ You are Descending~
   You watch in awe as the cavern walls slide upwards, and you wonder what
 genius invented this device.
 ~
-0 520 -1 0 10585 2 5 0
+0 520 -1 0 10585 3 5 0
 S
 #10585
 On the Floor~
@@ -337,7 +337,7 @@ Inside the Shaft Room~
   You reenter the room with the odd contraption and stand inside the
 basket.  Be patient.
 ~
-0 8 -1 0 10588 2 5 0
+0 8 -1 0 10588 3 5 0
 D1
 ~
 ~
@@ -347,10 +347,10 @@ S
 You are Ascending~
   You feel relieved to know you are heading back towards the surface.
 ~
-0 8 -1 0 10583 2 5 0
+0 8 -1 0 10583 3 5 0
 S
 #10589
-Descending Towards the Fields~
+Descending towards the Fields~
   You are scrambling down the mass of rock the contraption's chamber sits
 on.  You are almost to the fields.  You can see small figures tending the
 fields from here, but you cannot make out what they are.  A huge ball
@@ -369,8 +369,8 @@ D0
 S
 #10590
 Almost There~
-  You can see humanoid figures using farm implements in the fields.  You
-decide to cut across one corner of a field to get to a road leading
+  You can see humanoid figures using farm implements in the fields. 
+Cutting across one corner of a field will get you to a road leading
 towards the city.
 ~
 0 0 2
@@ -385,7 +385,7 @@ D1
 S
 #10591
 In the Field~
-  Tall grain like grasses wave gently in an odd breeze.  The air smells
+  Tall grain-like grasses wave gently in an odd breeze.  The air smells
 clean and salty, much like that coming off an ocean.  Here and there you
 see a farmer. 
 ~
@@ -421,10 +421,9 @@ D0
 S
 #10593
 On the Road~
-  You have reached the road and emerged from the field.  Across the road
-is another field, similar to the wheat field you just left.  To the north
-is a city gate.  Towers line the walls, yet the city is somehow
-non-threatening.
+  You have reached a road on the side of a field of grain.  Across the
+road is another field of wheat.  To the north is a city gate.  Towers
+line the walls, yet the city is somehow non-threatening.
 ~
 0 524288 2
 D3
@@ -439,7 +438,7 @@ S
 #10594
 Approaching the Gate~
   As you approach the gate, you notice the guards are not elves.  They
-seem to be some sort of crystalline statue .
+seem to be some sort of crystalline statue.
 ~
 0 524288 2
 D2
@@ -468,7 +467,7 @@ D1
 S
 #10596
 A Troll Tunnel~
-  You see many miniature trolls running around here.  They are suck odd
+  You see many miniature trolls running around here.  They are such odd
 looking creatures you throw your head back and laugh.  They don't seem
 offended and look at you as if you are crazy.
 ~
@@ -591,8 +590,7 @@ S
 #10604
 A Small Stream~
   You come across a small stream that bubbles from the ground. 
-Apparently the trolls use this for a water supply.  You decide to follow
-it through the tunnel, and see where it goes.
+Apparently the trolls use this for a water supply.  
 ~
 0 9 0
 D2
@@ -607,8 +605,8 @@ S
 #10605
 Following the Stream~
   The stream starts to get a tad larger as you follow it.  You hear a
-sound like that of a river up ahead.  You wonder if this might be a
-tributary of a larger river.
+sound like that of a river up ahead.  Perhaps this is a tributary of a
+larger river.
 ~
 0 9 0
 D3
@@ -621,7 +619,7 @@ D1
 0 0 10606
 S
 #10606
-The Stream Runs Into a River~
+The Stream Runs into a River~
   The stream you have been following empties into a large river here. 
 You get an odd feeling that something isn't right.  Is the river flowing
 uphill?  Nah, that's too odd.  The river runs to the south.
@@ -685,22 +683,22 @@ S
 Oh No!  A Waterfall!~
   You scream in fear as you plunge over the waterfall!
 ~
-0 0 -1 0 10611 2 3 8
+0 0 -1 0 10611 3 3 8
 S
 #10611
-Falling Through the Air~
+Falling through the Air~
   You are falling at seriously high speed.  You wonder whether you will
 feel it when you hit.
 ~
-0 0 -1 0 10612 2 3 8
+0 0 -1 0 10612 3 3 8
 S
 #10612
 Saved!~
   At the last moment, a bright white ray of light pierces the cloud cover
 and slams into you like a hammer.  You stop your headlong plunge and
-drift gently to the ground.  You say a quick prayer of thanks.
+drift gently to the ground.  
 ~
-0 0 -1 0 10613 2 3 3
+0 0 -1 0 10613 3 3 3
 S
 #10613
 Beside the Waterfall~
@@ -719,8 +717,8 @@ D1
 S
 #10614
 Top of the Waterfall~
-  You have reached the top of the water fall.  There is a small dock
-here.  There is also a sign.
+  You have reached the top of the waterfall.  There is a small dock here. 
+There is also a sign.
 ~
 0 0 3
 D5
@@ -753,7 +751,7 @@ D0
 S
 #10616
 Approaching a Forest~
-  You are approaching a well tended forest.  You wonder who tends it.
+  You are approaching a well-tended forest.  Wonder who tends it?
 ~
 0 0 3
 D3
