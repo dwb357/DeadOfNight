@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:52 $
-*  $Revision: 1.40 $
+*  $Date: 1997/10/03 03:40:18 $
+*  $Revision: 1.41 $
 */
 
 #include "config.h"
@@ -909,47 +909,3 @@ void obj_data::WriteFields(CTaggedFile& oFile)
     oFile << '\n';
 }
 
-corpse_timer::corpse_timer(obj_data* object)
-    : object_event(object, "corpse")
-{
-    object->corpse_timer = this;
-}
-
-corpse_timer::~corpse_timer(void)
-{
-    obj_data* c = obj();
-
-    if(c)
-	c->corpse_timer = 0;
-}
-
-void corpse_timer::requeue(void)
-{
-    queue(next_pulse(PULSE_PER_MUD_HOUR), TRUE);
-}
-
-void corpse_timer::process(int)
-{
-    struct obj_data* j = obj();
-
-    if(--j->timer <= 0)
-    {
-	if (j->carried_by)
-	    act("$p dissolves.", 
-		FALSE, j->carried_by, j, 0, TO_CHAR);
-	else if ((j->in_room != NOWHERE) && 
-		 (real_roomp(j->in_room)->people))
-	{
-	    act("$p dissolves.",
-		TRUE, real_roomp(j->in_room)->people, j, 0, TO_ROOM);
-	    act("$p dissolves.",
-		TRUE, real_roomp(j->in_room)->people, j, 0, TO_CHAR);
-	}
-	delete this;
-	ObjFromCorpse(j);
-    }
-    else
-    {
-	requeue();
-    }
-}

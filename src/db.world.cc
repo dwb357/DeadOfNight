@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/06/28 06:24:58 $
-*  $Revision: 1.34.2.1 $
+*  $Date: 1997/09/30 01:33:54 $
+*  $Revision: 1.37 $
  */
 
 #include "config.h"
@@ -50,32 +50,6 @@ long room_count=0;
 int setup_dir(FILE *fl, int room, int dir);
 int is_empty(int zone_nr);
 void SetObjectLevel(struct obj_data* obj, int level);
-
-/* for queueing zones for update   */
-class reset_q_element : public event_t
-{
-public:
-    reset_q_element(int zone) : event_t("zone update %d", zone)
-    {
-	m_zone = zone;
-    }
-
-    void		process(int when)
-    {
-	if (zone_table[m_zone].reset_mode == 2 ||
-	    is_empty(m_zone))
-	{
-	    reset_zone(m_zone, 0);
-
-	    delete this;
-	}
-	else
-	    queue(next_pulse(30), TRUE);
-    }
-
-private:
-  int			m_zone;
-};
 
 /* for setting zone flags */
 struct zone_flag
@@ -632,36 +606,6 @@ void boot_zones(const char* file)
 *********************************************************************** */
 
 
-
-#define ZO_DEAD  999
-
-/* update zone ages, queue for reset if necessary, and dequeue when possible */
-void zone_update(void)
-{
-    int i;
-    /* enqueue zones */
-  
-    for (i = 0; i <= top_of_zone_table; i++)
-    {
-	if(!zone_table[i].reset_mode)
-	    continue;
-
-	if((zone_table[i].age != ZO_DEAD) &&
-	   (zone_table[i].age++ > zone_table[i].lifespan))
-	{
-#if QUEUE_RESETS
-	    reset_q_element *update_u = new reset_q_element(i);
-
-	    zone_table[i].age = ZO_DEAD;
-
-	    update_u->queue(next_pulse(number(1, PULSE_PER_MUD_HOUR)));
-#else
-	    if(zone_table[i].reset_mode == 2 || is_empty(i))
-		reset_zone(i, 0);
-#endif
-	}
-    }
-}
 
 void kill_zones(void)
 {

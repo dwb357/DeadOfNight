@@ -2,7 +2,7 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: egreen $
-*  $Date: 1996/03/26 05:10:22 $
+*  $Date: 1996/05/17 20:34:36 $
 *  $Revision: 1.4 $
  */
 
@@ -35,3 +35,11 @@ typedef unsigned long	udword;
 typedef udword		FLAGS;
 typedef long long	qword;
 typedef unsigned long long uqword;
+
+#include <features.h>
+
+#if defined(__GLIBC__) && (__GLIBC__ >= 2)
+#define USE_errno 1
+#else
+#define USE_errno 0
+#endif

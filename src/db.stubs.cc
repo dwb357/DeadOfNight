@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:39 $
-*  $Revision: 1.16 $
+*  $Date: 1997/09/30 01:33:54 $
+*  $Revision: 1.18 $
 */
 
 #include "config.h"
@@ -15,8 +15,10 @@
 #include "utility.h"
 #include "track.h"
 #include "utils.h"
-#include <stdarg.h>
 #include "occur.h"
+#include "handler.h"
+
+#include <stdarg.h>
 
 #ifdef __cplusplus
 extern "C"
@@ -292,3 +294,19 @@ struct obj_data* get_obj_num(int id)
 int obj_data::cmd_interp(char *arg) { return 0; };
 int char_data::cmd_interp(char *arg) { return 0; };
 int room_data::cmd_interp(char *arg) { return 0; };
+
+void queue_teleports(room_data*, char_data*)
+{
+}
+
+void update_pos(char_data*)
+{
+}
+
+void affected_type::unaffect(void)
+{
+}
+
+void affected_type::affect(void)
+{
+}

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:38 $
-*  $Revision: 1.27 $
+*  $Date: 1997/09/30 01:33:53 $
+*  $Revision: 1.29 $
  */
 
 #include "config.h"
@@ -357,168 +357,6 @@ void char_from_room(struct char_data *ch)
 }
 
 
-class tele_event_t : public event_t
-{
-public:
-    tele_event_t(int room) : event_t("teleport %d", room)
-    {
-	m_room = room;
-    }
-    
-    void	process(int when)
-    {
-	struct room_data*	rp;
-	struct room_data*	dest;
-	struct obj_data* obj;
-	struct char_data* ch;
-    
-	if(!(rp = real_roomp(m_room)))
-	{
-	    print_log("invalid teleport source (%d)",
-		      rp->tele_targ);
-	    goto kill_event;
-	}
-    
-	if(!(dest = real_roomp(rp->tele_targ)))
-	{
-	    print_log("invalid teleport target (%d) from room %d",
-		      rp->tele_targ, m_room);
-	    goto kill_event;
-	}
-
-	if(m_room == rp->tele_targ)
-	{
-	    print_log("invalid teleport to self (%d)", rp->tele_targ);
-	    goto kill_event;
-	}
-    
-	while((obj = rp->contents) != 0)
-	{
-	    obj_from_room(obj);
-	    obj_to_room(obj, rp->tele_targ);
-	}
-    
-	while((ch = rp->people) != 0)
-	{
-	    char_from_room(ch);
-	    char_to_room(ch, rp->tele_targ);
-
-	    if(IS_SET(rp->tele_mask, TELE_LOOK))
-		do_look(ch, "", 15);
-
-	    if(IS_SET(dest->room_flags, DEATH) && !IS_IMMORTAL(ch))
-		do_death_trap(ch);
-	}
-
-	if(IS_SET(rp->tele_mask, TELE_RANDOM))
-	    queue(next_pulse(number(1, 10) * 100), TRUE);
-	else
-	{
-	kill_event:
-	    delete this;
-	    rp->tele_event = 0;
-	}
-    }
-
-private:
-    int		m_room;
-};
-
-class river_event_t : public event_t
-{
-public:
-    river_event_t(int room) : event_t("river %d", room)
-    {
-	m_room = room;
-    }
-
-    void	process(int when)
-    {
-	struct room_data*	rp;
-	int			rd;
-	char			buf[256];
-	struct char_data*	ch;
-	struct char_data*	c;
-	struct char_data*	next_ch;
-	struct obj_data*	obj;
-	int			targ;
-    
-	if(!(rp = real_roomp(m_room)) ||
-	   ((rp->sector_type != SECT_WATER_NOSWIM) &&
-	    (rp->sector_type != SECT_UNDERWATER)) ||
-	   rp->river_speed <= 0)
-	    goto kill_event;
-
-	if(((rd = rp->river_dir) > 5) || (rd < 0))
-	{
-	    print_log("ILLEGAL RIVER (%d): bad dir %d", 
-		      m_room, rp->river_dir);
-
-	clear_river:
-	    rp->river_speed = 0;
-	    goto kill_event;
-	}
-    
-	if(!rp->dir_option[rd])
-	{
-	    print_log("ILLEGAL RIVER (%d): no exit %d",
-		      m_room, rp->river_dir);
-	    goto clear_river;
-	}
-
-	if(!real_roomp(targ = rp->dir_option[rd]->to_room))
-	{
-	    print_log("ILLEGAL RIVER (%d): no destination %d",
-		      m_room, targ);
-	    goto clear_river;
-	}
-
-	while((obj = rp->contents) != 0)
-	{
-	    obj_from_room(obj);
-	    obj_to_room(obj, targ);
-	}
-
-	sprintf(buf, "You drift %s\n\r", dirs[rd]);
-    
-	for(ch = rp->people ; ch ; ch = next_ch)
-	{
-	    next_ch = ch->next_in_room;
-
-	    if(MOUNTED(ch) ||	/* wait for mount */
-	       IS_AFFECTED(ch, AFF_FLYING)) /* flyers don't drift */
-		continue;
-
-	    for(c = ch ; c ; c = RIDDEN(c))
-	    {
-		if(c->fighting) /* stop combat */
-		    stop_fighting(c);
-	    
-		send_to_char(buf, c);
-
-		if(c == next_ch)
-		    next_ch = c->next_in_room;
-
-		char_from_room(c);
-		char_to_room(c, targ);
-		do_look(c, "", 15);
-	    }
-	}
-
-	if(rp->people)		/* if anybody still in room resched */
-	    queue(next_pulse(rp->river_speed), TRUE);
-	else
-	{
-	kill_event:
-	    delete this;
-	    rp->river_event = NULL;
-	}
-    }
-
-private:
-    int		m_room;
-};
-
 /* place a character in a room */
 void char_lurk_room(struct char_data* ch, int room)
 {
@@ -610,34 +448,7 @@ void char_to_room(struct char_data *ch, int room)
 
     OccurToMob(ch, NULL, occurEnter, 0, NULL);
     
-    if (MOBS_TRIGGER_TELEPORT || IS_PC(ch))
-    {
-	tele_event_t*	event;
-	int		when;
-	    
-	/* if this is a teleport room and not already armed, arm it */
-	if((rp->tele_cnt || rp->tele_time) && !rp->tele_event)
-	{
-	    if(IS_SET(rp->tele_mask, TELE_COUNT))
-		when = next_pulse(rp->tele_cnt);
-	    else
-		when = next_pulse(rp->tele_time);
-
-	    rp->tele_event = new tele_event_t(room);
-	    rp->tele_event->queue(when, TRUE);
-	}
-	
-	if(!rp->river_event &&
-	   ((rp->sector_type == SECT_WATER_NOSWIM) ||
-	    (rp->sector_type == SECT_UNDERWATER)) &&
-	   rp->river_speed)
-	{
-	    when = next_pulse(rp->river_speed);
-	    
-	    rp->river_event = new river_event_t(room);
-	    rp->river_event->queue(when, TRUE);
-	}
-    }
+    queue_teleports(rp, ch);
 
     update_regens(ch, updateAll);
 }

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/04 18:38:52 $
-*  $Revision: 1.113 $
+*  $Date: 1997/10/05 02:45:27 $
+*  $Revision: 1.114 $
 */
 
 #include "config.h"
@@ -49,6 +49,7 @@
 #include "newsaves.h"
 #include "vnum.h"
 #include "craft.h"
+#include "db.events.h"
 
 /* forward declarations */
 void DamageStuff(struct char_data *v, int type, int dam);
@@ -844,6 +845,55 @@ void stop_fighting(struct char_data *ch)
 
 #define MAX_NPC_CORPSE_TIME 5
 #define MAX_PC_CORPSE_TIME 15
+
+class corpse_timer : public object_event
+{
+public:
+    corpse_timer(obj_data* object) 
+	: object_event(object, "corpse")
+	{
+	    object->corpse_timer = this;
+	}
+
+    ~corpse_timer(void)
+	{
+	    obj_data* c = obj();
+
+	    if(c)
+		c->corpse_timer = 0;
+	}
+
+    void		process(int now)
+	{
+	    struct obj_data* j = obj();
+
+	    if(--j->timer <= 0)
+	    {
+		if (j->carried_by)
+		    act("$p dissolves.", 
+			FALSE, j->carried_by, j, 0, TO_CHAR);
+		else if ((j->in_room != NOWHERE) && 
+			 (real_roomp(j->in_room)->people))
+		{
+		    act("$p dissolves.",
+			TRUE, real_roomp(j->in_room)->people, j, 0, TO_ROOM);
+		    act("$p dissolves.",
+			TRUE, real_roomp(j->in_room)->people, j, 0, TO_CHAR);
+		}
+		delete this;
+		ObjFromCorpse(j);
+	    }
+	    else
+	    {
+		requeue();
+	    }
+	}
+
+    void		requeue(void)
+	{
+	    queue(next_pulse(PULSE_PER_MUD_HOUR), TRUE);
+	}
+};
 
 void make_corpse(struct char_data *ch)
 {

@@ -3,8 +3,8 @@
 *  Usage: Various routines for moving about objects/players               *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:58 $
-*  $Revision: 1.10 $
+*  $Date: 1997/10/02 03:01:16 $
+*  $Revision: 1.11 $
 ************************************************************************* */
 
 #include "events.h"
@@ -23,7 +23,8 @@ void affect_remove_all(struct char_data* ch);
 class affected_type : public event_t
 {
 public:
-    struct raw_affect {
+    struct raw_affect 
+    {
 	byte m_location;	/* Tells which ability to change(APPLY_XXX)*/
 	dword m_modifier;	/* This is added to apropriate ability     */
 	FLAGS m_bitvector;	/* Tells which bits to set (AFF_XXX)       */

@@ -6,13 +6,12 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/03 00:10:09 $
-*  $Revision: 1.29 $
+*  $Date: 1997/09/30 01:33:51 $
+*  $Revision: 1.31 $
 ************************************************************************* */
 
 #include "structs.h"
 #include "array.h"
-#include "events.h"
 #include "utils.h"
 
 /* data files used by the game system */
@@ -365,54 +364,11 @@ void obj_from_world(struct obj_data* obj);
 void queue_mobile_activity(struct char_data* mob);
 void cancel_mobile_activity(struct char_data* mobile);
 
+void queue_teleports(room_data* rp, char_data* ch);
+
 int is_empty(int zone_nr);
 
 SpecialProc*	ProcInList(SpecialProc* head, void* proc);
-
-class object_event : public event_t
-{
-public:
-    object_event(obj_data* object, const char* type)
-	: event_t("%s: %s", type, OBJ_NAME(object))
-    {
-	m_object = object;
-    }
-
-    obj_data*			obj() const	{ return m_object;}
-    OBJECT			obj_id() const	{ return m_object->myIdent; }
-
-    void		requeue(void);
-
-private:
-    obj_data* m_object;
-};
-
-class mobile_event : public event_t
-{
-public:
-    mobile_event(char_data* mob, const char* type)
-	: event_t("%s: %s", type, GET_NAME(mob))
-    {
-	m_mob = mob->myIdent;
-    }
-
-    char_data*			mob() const	{ return FindChar(m_mob); }
-    CHARACTER			mob_id() const	{ return m_mob; }
-
-private:
-    CHARACTER m_mob;
-};
-
-class corpse_timer : public object_event
-{
-public:
-    corpse_timer(obj_data* object);
-    ~corpse_timer(void);
-
-    void		process(int now);
-
-    void		requeue(void);
-};
 
 #endif
 

@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1997/12/09 04:20:51 $
-#  $Revision: 1.51 $
+#  $Date: 1997/12/10 00:45:24 $
+#  $Revision: 1.52 $
 #
 
 C = cc
@@ -28,8 +28,6 @@ MAKEDEP=gcc
 #RANLIB = ranlib
 ## for PC running some linux
 SYS_CFLAGS = -m486 
-## define USE_errno for glibc 2.0
-SYS_CFLAGS += -DUSE_errno
 SYS_HEADER = s-linux.h
 SYS_LDFLAGS =
 LIBRARIES = -lcrypt
@@ -183,6 +181,7 @@ HDRS =	\
 	constants.h \
 	craft.h \
 	db.h \
+	db.events.h \
 	editor.h \
 	eng_procs.h \
 	engine.h \
