@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/06 19:04:23 $
-*  $Revision: 1.104 $
+*  $Date: 1999/06/06 20:13:28 $
+*  $Revision: 1.105 $
  */
 
 
@@ -41,7 +41,7 @@
 #include "CAliases.h"
 #include "sblock.h"
 
-const int PLAYER_VERSION	= 18;
+const int PLAYER_VERSION	= 19;
 
 #define TANNED_GEAR_WEAPON      6648
 
@@ -1057,6 +1057,22 @@ int read_player(char_data* ch, FILE* fp, int flags)
 
 	default:		// everybody else just clear the clan
 	    ch->guild = 0;	// and level
+	    ch->guild_level = 0;
+	    break;
+	}
+    }
+    else if(file_version < 19 && ch->guild)
+    {
+	switch(ch->guild)
+	{
+	case 1:
+	    ch->guild = 0;
+	    ch->guild_level = 0;
+	    break;
+
+	case 2:
+	    SET_BIT(ch->flags, PLR_BUILDER);
+	    ch->guild = 0;
 	    ch->guild_level = 0;
 	    break;
 	}
