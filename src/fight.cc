@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/18 03:04:29 $
-*  $Revision: 1.153 $
+*  $Date: 1998/08/23 22:29:28 $
+*  $Revision: 1.154 $
 */
 
 #include "config.h"
@@ -648,6 +648,8 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
 	return;
     }
   
+    player_attack(ch, vict);
+    
     if(vict->attackers > 5)
 	return;
     vict->attackers++;
@@ -660,8 +662,6 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
     
     ch->fighting = vict->Ident();
 
-    player_attack(ch, vict);
-    
     if(!ch->timers[COMBAT_TIMER])
 	ch->timers[COMBAT_TIMER] = new CombatEvent(ch);
     
