@@ -10,11 +10,11 @@ A large sign proclaiming ALL COMBATANTS MUST READ THIS! is here.
 1000 0 -1
 E
 sign~
-NOTICE: All battles waged in this arena shall be kept in this arena. Once
-a combatant has fled the arena you shall NOT pursue into the streets. 
-Failure to abide by this rule shall result in notification of the bounty
-hunters as to your identity.  
-NOTICE: All battles waged in this arena are done so ONLY with agreement
+  NOTICE: All battles waged in this arena shall be kept in this arena.
+Once a combatant has fled the arena you shall NOT pursue into the
+streets.  Failure to abide by this rule shall result in notification of
+the bounty hunters as to your identity.  
+  NOTICE: All battles waged in this arena are done so ONLY with agreement
 of both parties.  The combatants assume all risks and responsibilities
 and will NOT be reimbursed for any damages incurred during battle.
 ~
@@ -29,7 +29,9 @@ A glowing gateway stands here.
 1000 0 -1
 E
 arena gateway~
-This magical gate will transport you into the arena, where combat may be joined.~
+  This magical gate will transport you into the arena, where combat may
+be joined.
+~
 P
 range_gate -in 8051-8074
 #ROOMS
@@ -48,7 +50,7 @@ D0
 S
 #8051
 The Arena~
-  The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.  The
@@ -76,7 +78,7 @@ kill_shift
 S
 #8052
 The Arena~
-  The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -99,7 +101,7 @@ kill_shift
 S
 #8053
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -122,7 +124,7 @@ kill_shift
 S
 #8054
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -149,7 +151,7 @@ kill_shift
 S
 #8055
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -176,7 +178,7 @@ kill_shift
 S
 #8056
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -203,7 +205,7 @@ kill_shift
 S
 #8057
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -230,7 +232,7 @@ kill_shift
 S
 #8058
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -257,7 +259,7 @@ kill_shift
 S
 #8059
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -284,7 +286,7 @@ kill_shift
 S
 #8060
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -311,7 +313,7 @@ kill_shift
 S
 #8061
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -338,7 +340,7 @@ kill_shift
 S
 #8062
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -365,7 +367,7 @@ kill_shift
 S
 #8063
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -392,7 +394,7 @@ kill_shift
 S
 #8064
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -419,7 +421,7 @@ kill_shift
 S
 #8065
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -446,7 +448,7 @@ kill_shift
 S
 #8066
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -473,7 +475,7 @@ kill_shift
 S
 #8067
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -500,7 +502,7 @@ kill_shift
 S
 #8068
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -527,7 +529,7 @@ kill_shift
 S
 #8069
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -554,7 +556,7 @@ kill_shift
 S
 #8070
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -581,7 +583,7 @@ kill_shift
 S
 #8071
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -608,7 +610,7 @@ kill_shift
 S
 #8072
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -635,7 +637,7 @@ kill_shift
 S
 #8073
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
@@ -662,7 +664,7 @@ kill_shift
 S
 #8074
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large, stretching at least 20 rods across.  Its dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.

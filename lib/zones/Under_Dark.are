@@ -317,10 +317,9 @@ D1
 S
 #10586
 A Broad Expanse~
-  You emerge from the small room and are stunned by the view.  A
-sprawling city lies exposed to your eyes.  Verdant fields surround the
-city and lend it a cultured look.  How can this be?  How can a city this
-size lay undiscovered for so long...
+  A sprawling city lies exposed to your eyes.  Verdant fields surround
+the city and lend it a cultured look.  How can this be?  How can a city
+this size lay undiscovered for so long...
 ~
 0 8 0
 D3
@@ -334,7 +333,7 @@ D5
 S
 #10587
 Inside the Shaft Room~
-  You reenter the room with the odd contraption and stand inside the
+  You re-enter the room with the odd contraption and stand inside the
 basket.  Be patient.
 ~
 0 8 -1 0 10588 3 5 0
@@ -385,7 +384,7 @@ D1
 S
 #10591
 In the Field~
-  Tall grain-like grasses wave gently in an odd breeze.  The air smells
+  Tall, grain-like grasses wave gently in an odd breeze.  The air smells
 clean and salty, much like that coming off an ocean.  Here and there you
 see a farmer. 
 ~

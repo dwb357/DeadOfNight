@@ -750,7 +750,7 @@ There is a sign here pointing towards Tyrsis.
 25 1 1
 E
 graffiti~
-  Federation SUX! Down with the Tyrants! Death to the Seekers!
+  Federation SUX!  Down with the Tyrants!  Death to the Seekers!
   --Freeborn
 ~
 E
@@ -959,7 +959,7 @@ S
 #4658
 The Tyrsian Way~
   You are on the Tyrsian Way.  To the east is the courtyard and beyond
-that the People's Park.  To the west is the entrance to the city. Side
+that the People's Park.  To the west is the entrance to the city.  Side
 streets branch off into a maze of residential areas to the north and
 south. 
 ~
@@ -1328,7 +1328,7 @@ S
 #4671
 Guard House~
   You are in a guardhouse.  Naturally several federation guards are here
-doing what they do best...  nothing.  Outside there is a training field
+doing what they do best... nothing.  Outside there is a training field
 where a veritable federation army is training under the watchful eye of
 several sergeants and seekers.  There is a stairway leading to the tower
 and the city walls. 
@@ -1353,7 +1353,7 @@ S
 #4672
 Guard House~
   You are in a guardhouse.  Naturally several federation guards are here
-doing what they do best...  nothing.  Outside there is a training field
+doing what they do best... nothing.  Outside there is a training field
 where a veritable federation army is training under the watchful eye of
 several sergeants and seekers.  There is a stairway leading to the tower
 and the city walls. 
@@ -2636,9 +2636,9 @@ In the Mist~
   You are in the ravine.  A strange mist covers everything and clings to
 you as if it was alive.  You are unable to see much more than an arms
 reach away in any direction.  You have a very strange feeling, like
-someone or something, perhaps even something's are watching you. Then you
-hear it, a low moaning, hungry and horrible all at once.  There is a door
-to your west here.  Perhaps you should use it, quickly. 
+someone or something, perhaps even something's are watching you.  Then
+you hear it - a low moaning, hungry and horrible all at once.  There is a
+door to your west here.  Perhaps you should use it, quickly. 
 ~
 16 577 3
 D0
@@ -3710,7 +3710,7 @@ D1
 S
 #4773
 The Boat Pulls Away from the Docks~
-  The boat has commenced its departure, you are now bound for the
+  The boat has commenced its departure.  You are now bound for the
 northern lands.
 ~
 6 0 -1 20 4774 1 0
@@ -3850,7 +3850,7 @@ S
 #4786
 The Dock to Pangaea~
   It is difficult to squeeze through all the people on this noisy, narrow
-dock.  The largest ship at the docks is moored just to the west, and is
+dock.  The largest ship at the docks is moored just to the west and is
 preparing for departure.  On her bow, a sign reads "Pangaean Transport". 
 The crew throws a few last-minute cargo items aboard, and makes one last
 boarding call.
