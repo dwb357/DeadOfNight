@@ -109,10 +109,7 @@ template <class T> int ListEditor<T>::Read(void)
     ifstream	stream(file);
     
     if(!stream.is_open())
-    {
-	perror(file);
 	return -1;
-    }
     
     cerr << file << "\n";
     

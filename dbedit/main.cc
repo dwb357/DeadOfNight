@@ -96,7 +96,8 @@ main(int argc, char** argv)
 	    
     FileList		files(argc, argv);
 
-    files.Edit();
+    if(files.Items() > 0)
+	files.Edit();
     
     endwin();
 }
@@ -247,5 +248,25 @@ void RoomListEditor::DoSimulate(void)
 
 int CheckCreate(const char* name)
 {
-    return 1;
+    WINDOW*	quest = newwin(4, 70, (LINES - 6) / 2, (COLS - 72) / 2);
+    char	c;
+    
+    cbreak();
+    noecho();
+
+    box(quest, '|', '-');
+    
+    mvwprintw(quest, 1, 1, "%s: %s", name, strerror(errno));
+    mvwprintw(quest, 2, 1, "Create the file \"%s\"?  (y or n)", name);
+
+    do
+    {
+	wrefresh(quest);
+	c = wgetch(quest);
+    }
+    while(!strchr("yYnN", c));
+    
+    delwin(quest);
+
+    return (c == 'y') || (c == 'Y');
 }
