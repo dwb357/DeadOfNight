@@ -305,6 +305,13 @@ system.h :
 	rm -f system.h
 	ln -s $(SYS_HEADER) system.h
 
+%.c : RCS/%.c,v
+	co $@
+%.h : RCS/%.h,v
+	co $@
+% : RCS/%,v
+	co $@
+
 # DO NOT DELETE THIS LINE -- make depend depends on it.
 main.o: main.cc config.h system.h structs.h list.h sstring.h events.h comm.h \
   interp.h db.h array.h state.h utility.h signals.h whod.h page.h modify.h editor.h \
