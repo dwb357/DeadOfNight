@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
+*  $Author: dwb $
 */
 #include "system.h"
 
@@ -122,9 +122,10 @@ void do_ration(COMMAND_ARGS) {
             return;
         }
 
-        snprintf(buffer,sizeof(buffer),"Ration%s",OBJ_SHORT(corpse).c_str()+10);
+        snprintf(buffer,sizeof(buffer),"a ration%s",OBJ_SHORT(corpse).c_str()+10);
         food->short_description = buffer;
         food->action_description = buffer;
+        snprintf(buffer,sizeof(buffer),"ration%s",OBJ_SHORT(corpse).c_str()+10);
         snprintf(arg2,sizeof(arg2),"A %s is lying on the ground.\n\r",buffer);
         food->description = arg2;
         corpse->weight = corpse->weight-50;
