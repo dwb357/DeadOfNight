@@ -50,6 +50,7 @@ SRCS =	$(C_SRCS) \
 	backup_lib.sh \
 	backup_wld.sh \
 	checksort.sh \
+	demerc.pl \
 	dg-to-don.mob.pl \
 	dg-to-don.obj.pl \
 	dg-to-don.wld.pl \
@@ -66,7 +67,7 @@ LIB_DB = misc.o $(SRCDIR)/db.a
 
 TAR_FILE = ../utils.tar.z
 
-all:	$(UTILS)
+all:	$(BINS)
 
 install: $(INST_BIN)
 

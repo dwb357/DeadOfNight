@@ -2471,7 +2471,7 @@ attack.
 #
 "BREW"
 Type:   druid
-Level:  0
+Level:  12
 Mana:   10
 Syntax: brew <type | help>
 

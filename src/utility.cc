@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1997/06/25 05:53:21 $						  *
-*  $Revision: 1.75.2.1 $							  *
+*  $Date: 1997/06/25 06:22:07 $						  *
+*  $Revision: 1.77 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -369,7 +369,7 @@ void LearnFromMistake(struct char_data *ch, int sknum, int silent)
 	{
 	    ch->skills[sknum].learned = max;
 	    if(!silent)
-		send_to_char("You feel that you are learned in this area!",
+		send_to_char("You feel that you are learned in this area!\n\r",
 			     ch);
 	}
     }   
