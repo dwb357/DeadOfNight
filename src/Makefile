@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/10/16 04:55:03 $
-#  $Revision: 1.65 $
+#  $Date: 1998/11/05 01:33:15 $
+#  $Revision: 1.66 $
 #
 
 #
@@ -27,6 +27,10 @@ SYS_LDFLAGS	=
 LIBRARIES	= -lcrypt
 BINSTALL_FLAGS	= -m 0775
 
+
+ifeq ($(efence), true)
+LIBRARIES	+= -lefence
+endif
 
 #
 # target names
