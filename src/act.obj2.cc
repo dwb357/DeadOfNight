@@ -1205,6 +1205,8 @@ void do_empty(COMMAND_ARGS) {
                 container->contains.pop_back();
             }
         }
+/* autosave since objects go to ground */
+	ch->set_modified();
     } else
         send_to_char("You can't figure out how to empty that.\n\r", ch);
 }
