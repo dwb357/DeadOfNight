@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/03/28 07:52:29 $
-*  $Revision: 1.27 $
+*  $Date: 1997/04/29 23:41:49 $
+*  $Revision: 1.28 $
 */
 
 #include "config.h"
@@ -478,6 +478,12 @@ static int var_name(struct char_data* ch,
     char	buf[256];
     int		named = 0;
     
+    if(IS_NPC(vict) && (GET_TRUST(ch) == 0))
+    {
+	send_to_char("Nah, mobs like they're OWN names\n\r", ch);
+	return 1;
+    }
+
     for(repl = buf ; *arg ; )
     {
 	if(arg[0] == '~' && (arg[1] == 'N' || arg[1] == 'n'))
