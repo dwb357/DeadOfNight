@@ -359,9 +359,9 @@ Solarian Hall~
 * AUTHOR: ...add +/- age earrings --- rose and sun  work on glasses, finish guard
 *
 M 0     30800     1     30802    load receptionist;COST 10 Mil + 40 Mil (20% lowered) = 50 mil
-O 0     30802     1     30803    load atm; COST 500K
-X 0     30801     30802
-O 0     30801     1     30802    load board; COST 4Mil
+O 0     30801     1     30803    load atm; COST 500K
+X 0     30802     30802
+O 0     30802     99     30802    load board; COST 4Mil
 O 0     30803     1     30803    load fountain;COST 500K
 D 0     30800     3     1    close and do that stuff to the door west
 D 0     30805     1     1    close and do that stuff to the door east; Hidden; Cost 25 mil
@@ -374,8 +374,8 @@ D 0     30810     3     1    close door west
 D 0     30811     1     1    close door east
 *
 *                      SET LIMITS FOR ME
-L 0     30801     1          limit solarian atm
-L 0     30802     99          limit solarian board
+L 0     30802     1          limit solarian atm
+L 0     30801     99          limit solarian board
 L 0     30803     1          limit solarian fountain
 L 0     30804     99          limit solarian crit potion silver
 L 0     30805     99          limit solarian fly blue
