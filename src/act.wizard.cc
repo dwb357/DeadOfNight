@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/08/21 00:42:06 $
-*  $Revision: 1.197 $
+*  $Author: dwb $
+*  $Date: 2002/09/01 18:50:39 $
+*  $Revision: 1.198 $
 ************************************************************************* */
 
 #include "system.h"
@@ -2487,8 +2487,8 @@ void do_make(COMMAND_ARGS) {
 	char_to_room(mob, ch->in_room);
 
 	act("$n has summoned $N from the ether!", FALSE, ch, 0, mob, TO_ROOM);
-	act("You load $N.", FALSE, ch, 0, mob, TO_CHAR);
-
+	print_ch(ch, "You load %s #m%d\n", 
+		 GET_NAME(mob), mob->GlobalIdent());
     } else if (is_abbrev(type, "object")) {
 	if (number<0)
 	    number = obj_index.lookup(num);
@@ -2546,7 +2546,8 @@ void do_make(COMMAND_ARGS) {
 
 	obj_to_char(obj, ch);
 	act("$n grabs $p from nothingness!", FALSE, ch, obj, 0, TO_ROOM);
-	act("You now have $p.", FALSE, ch, obj, 0, TO_CHAR);
+	print_ch(ch, "You now have %s #o%d\n", 
+		 OBJ_SHORT(obj), obj->GlobalIdent());
     } else if (is_abbrev(type, "room")) {
 	int	start, end;
 
