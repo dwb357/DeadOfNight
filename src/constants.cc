@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/19 05:49:15 $
-*  $Revision: 1.39 $
+*  $Date: 1997/01/06 06:58:55 $
+*  $Revision: 1.40 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1269,6 +1269,8 @@ const struct race_info race_info[] =
     {	"treant",	{ 30, 30, 30, 30, 30 },
 			{  3,  3,  3,  3,  3  }},
     {	"humaan",	{ 24, 24, 24, 24, 24 },
+			{  3,  3,  3,  3,  3  }},
+    {	"serpent",	{ 30, 30, 30, 30, 30 },
 			{  3,  3,  3,  3,  3  }}
 };
 
