@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/24 00:48:04 $
-*  $Revision: 1.20.2.3 $
+*  $Date: 1997/06/25 06:21:52 $
+*  $Revision: 1.25 $
 */
 #include "config.h"
 
@@ -228,6 +228,11 @@ public:
     sisyphus_blocker(char*& args)
 	: level_blocker(args)
     {
+    }
+
+    bool test(char_data* c, char_data* v)
+    {
+	return (MobVnum(v) == 1124) ? false : level_blocker::test(c, v);
     }
 
     void fail(char_data* c, char_data* v)
