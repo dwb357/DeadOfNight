@@ -3,8 +3,7 @@ TODO list - specified with file and routine, if known/not to many.
 -Resistance for nonmag +1 +2 +3 +4 - also suscept - not implemented
 fight.cc - int WeaponCheck
 
--Hide revealing commands - seems overly sensitive to me. (probably some
-act function calls with true which should be false).
+-Hide revealing commands - seems overly sensitive to me.
 
 -Natural Disaster Earthquake - white death message - no log.
 
@@ -28,11 +27,6 @@ initiator of combat
 
 -post death hatred flag setting from stun wearing off (possibly other
 ways?)
-
--astral while camo - leaves hidden, even if targets !nature. (dont know
-about gate)
-
--astral/gate doesnt cause spell shield to drop, does that make sense?
 
 -riddle/imm - crash (dont really know how)
 
