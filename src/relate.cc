@@ -1,9 +1,9 @@
 /*
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:13 $
-*  $Revision: 1.47 $
+*  $Author: smith $
+*  $Date: 2002/08/10 14:37:21 $
+*  $Revision: 1.48 $
  */
 
 #include "system.h"
@@ -223,14 +223,15 @@ void obj_from_world(obj_data* obj) {
 void purge_mobiles(void) {
     char_data*	ch;
 
-    EACH_CHARACTER(ch) {
+    while(!character_list.empty()) {
+        ch = character_list.front();
         BEGIN_ACTOR(ch) {
-            fprintf(stderr, "Undeleted character: %s\n", GET_IDENT(ch));
             extract_char(ch);
         }
         END_ACTOR;
+        if (ch==character_list.front())
+            character_list.pop_front();
     }
-    END;
 
     mob_index.kill();
 }

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:17 $
-*  $Revision: 1.45.2.2 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:11 $
+*  $Revision: 1.47 $
 ***************************************************************************/
 
 #include "system.h"
@@ -168,14 +168,14 @@ void close_world(void) {
     kill_messages();
     log("kill zones");
     kill_zones();
+    log("kill mobiles - before rooms for speed");
+    purge_mobiles();
     log("kill rooms");
     purge_rooms();
     log("kill help index");
     delete_help_index();
     log("kill objects");
     purge_objects();
-    log("kill mobiles");
-    purge_mobiles();
 
     // kill everything in the delete list
     log("kill deleted");
