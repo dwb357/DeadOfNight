@@ -9,7 +9,7 @@ example type 'help cure light' now.  Another important help is 'help
 rules'.  Please take a moment and read them.
 
 ~
-0 524800 0
+0 557568 0
 D4
 ~
 ~
@@ -166,7 +166,7 @@ wimpy on, and set your flee to half of your total hit points.  Then go
 east, and try to kill the monster there.  When you have learned how this
 works, come back here, and go up to continue your training.
 ~
-0 524800 0
+0 557568 0
 D1
 ~
 ~
@@ -187,7 +187,7 @@ you.  Go to each of the rooms attached to this room and kill the monsters
 in them.  Be sure to "get all" from the corpses as there will be items
 you will need in the world on the corpses.
 ~
-0 524800 0
+0 557568 0
 D0
 ~
 ~
@@ -353,8 +353,8 @@ A Wimpy Monster hides in the corner wimpering.
 You see a small ugly monster hiding in the corner.
 ~
 130 0 0 A 0
-1 20 20 2d4 1d3
--1 100 100 13
+2 19 19 4 1d4
+-1 200 0 30
 7 7 0
 #9251
 A Wimpy Aggressive Monster~
@@ -363,8 +363,8 @@ An aggressive monster sits here wimpering.~
 You look at a mean monster.
 ~
 162 0 0 A 0
-1 20 20 2d4 1d3
--1 102 100 13
+2 19 19 4 1d4
+-1 200 0 30
 7 7 0
 #9252
 An Aggressive Monster~
@@ -374,8 +374,8 @@ An aggressive monster is here growling.
 You look at a mean monster that growls at you.
 ~
 34 0 0 A 0
-1 20 20 2d4 1d1
--1 65 100 13
+2 19 19 3 1d4
+-1 65 100 30
 7 7 3 0 0 112
 #9253
 A Monster~
@@ -385,8 +385,8 @@ A Monster is here.
 You see a small monster.
 ~
 2 0 0 A 0
-1 20 20 2d4 1d2
--1 105 65 13
+2 19 19 4 1d4
+-1 105 65 30
 7 7 3 0 0 112
 #9254
 Newbie Shopkeeper~
@@ -551,7 +551,7 @@ Dead of Night.
 #ZONE
 #1
 newbie~
-9269 10 2
+9269 6 2
 M 0 9250 1 9260
 E 1 9252 1000 3
 M 0 9251 1 9262
