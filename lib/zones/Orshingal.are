@@ -1543,7 +1543,7 @@ A heaping pile of gold fills the room.
 ~
 20 0 1 0
 10000 0 0 0
-0 0 0
+10 0 0
 #4156
 sword two two-handed~
 a two-handed sword~
@@ -1656,7 +1656,7 @@ A glowing suit of banded mail lies on the ground.
 ~
 9 33554497 9 73
 6 6 0 0
-0 50000 50000
+15 50000 50000
 A
 17 -30
 A
