@@ -1461,7 +1461,10 @@ void char_data::set_modified(void)
     modified = true;
 
     if(find(gSaveList.begin(), gSaveList.end(), Ident()) == gSaveList.end())
+    {
+	send_to_char("Triggering autosave\n\r", ch);
 	gSaveList.push_back(SaveRequest(Ident()));
+    }
 }
 
 void char_data::clr_modified(void)
