@@ -4,7 +4,7 @@ peasant~
 a peasant~
 A peasant keeps his eyes down as he hurries away.
 ~
-A low born farmer wearing rags about his thin form.  A large staw hat
+A low born farmer wearing rags about his thin form.  A large straw hat
 shields his face from the sun.  He glances about him briefly before
 hurrying on to his task.
 ~
@@ -79,7 +79,7 @@ thief~
 a thief~
 A thief skulks in the crowds here.
 ~
-A weasley little man with beady eyes and sticky fingers.  Better check
+A weasely little man with beady eyes and sticky fingers.  Better check
 your purse!
 ~
 100 524288 -1000 A 3
@@ -118,7 +118,7 @@ F
 #16231
 daimyo noble lord~
 a Daimyo~
-A noble lord walks past in splendant finery.
+A noble lord walks past in resplendent finery.
 ~
 His eyes are those of bored and too well-lived nobility.  However, the
 easy grip of his weapon proves he didn't get there by being overly nice.
@@ -201,7 +201,7 @@ The great tea master, Rikryu, contemplates his cup.
 ~
 A wizened man of solemn nature and peaceful calm.  He slowly perfected
 the spiritual nature of tea into a respected art form.  He is dressed
-well and neat, gazing upon you in simple curiousity. 
+well and neat, gazing upon you in simple curiosity. 
 ~
 66 0 1000 A 3
 45 -20 -20 45d8+1383 5d8+23
@@ -380,7 +380,7 @@ shinji~
 Old Shinji~
 Old Shinji carefully tends the shop here.
 ~
-An old tailor, well suited to his craft, he is dressed in peasent garb
+An old tailor, well suited to his craft, he is dressed in peasant garb
 and yet his general store is often visited by the nobility.
 ~
 66 0 0 A 3
@@ -424,7 +424,7 @@ A burly man with a big hammer stands here.
 ~
 Reig's gruff mannerisms come from his harsh duty.  The best armorer in
 town, he takes his work seriously, as it could mean the difference
-between life or death of a warrior.
+between life and death of a warrior.
 ~
 66 0 0 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -691,7 +691,7 @@ L
 #16230
 rice cakes~
 some rice cakes~
-Litle balls of rice and meat sits on a platter.
+Little balls of rice and meat sit on a platter.
 ~
 ~
 19 0 1 0
@@ -701,8 +701,8 @@ L
 1
 #16231
 sake jar~
-a jar of Sake~
-A large jar of Sake sits here.
+a jar of sake~
+A large jar of sake sits here.
 ~
 ~
 17 0 1 0
@@ -712,7 +712,7 @@ L
 1
 #16232
 kirin beer can unicorn~
-a can of kirin beer~
+a can of Kirin beer~
 A can of beer with an oriental unicorn on it looks good and cold.
 ~
 ~
@@ -831,7 +831,7 @@ L
 #16242
 oriental spear yari~
 an oriental spear~
-A spear with a long, groved blade leans against the wall.
+A spear with a long, grooved blade leans against the wall.
 ~
 ~
 5 0 8193 67
@@ -890,7 +890,7 @@ L
 #16247
 tunic shirt~
 a tunic~
-A simple tunic shirt is lying here folded.
+A simple tunic is lying here folded.
 ~
 ~
 11 0 9 0
@@ -953,6 +953,8 @@ A dagger glints sharply in the light.
 5 0 57345 0
 0 2 4 1
 0 20 120
+A
+57 3
 L
 1
 #16253
@@ -1024,7 +1026,7 @@ S
 #16226
 Cast Off!~
   Your journey has begun.  You spend the days talking with merchants and
-sailors on board the ship and they empart many tales of the priceless
+sailors on board the ship and they impart many tales of the priceless
 beauty of the Orient.
 ~
 0 4 -1 30 16227 3 30 0
@@ -1103,7 +1105,7 @@ Southern Gates~
 guards check you over before admitting you with a wave.  Suspicious
 glances play over the foreign clothing, but once inside you are immersed
 into a bustling metropolis.  The archaic, yet traditionally elaborate
-designs of the buildings give homage to Gods and great heroes.  The
+designs of the buildings give homage to gods and great heroes.  The
 smells of new foods, sights of gaily clothed artisans, and din of many
 people assault your senses.  A monk in somber robes passes you by with a
 courteous bow.  "Welcome to Edo."
@@ -1288,7 +1290,7 @@ Entrance to Edo Castle~
   Standing before the wide steps that lead into the chosen palace of the
 Shogun Lord, you witness the gathered Samurai of renown and honor, for
 only the most elite can bear the emblem of the Shogun.  The great palace
-towers above your head, the gilded tiles glittering in the sun. From a
+towers above your head, the gilded tiles glittering in the sun.  From a
 distance, the elegant, sweeping eaves and double tiers seemed almost
 delicate.  But now that you are before it, the Castle seems impregnable.
 ~
@@ -1343,10 +1345,10 @@ west~
 S
 #16243
 Wisteria Ave~
-  The streets are very quiet and peaceful; pulled back as it is from the
+  The streets are very quiet and peaceful, pulled back as it is from the
 rush of crowds in the central market.  Being near to the eastern wall,
 there is not much here, though occasionally you will see a few shady
-individuals sulk about in the cracks between the buildings.
+individuals skulk about in the cracks between the buildings.
 ~
 0 0 1
 D1
@@ -1382,7 +1384,7 @@ S
 #16245
 Wisteria Ave~
   Just past the great din of the central square, the steady sounds of the
-Weaponsmith in production drown out the hawk of merchants.  Daimyo and
+weaponsmith in production drown out the hawk of merchants.  Daimyo and
 Samurai warriors mill about here.  Not very many peasants, except for the
 servants who run past, burdened under their heavy loads, and those whose
 simpler needs fall to the small store to the south.
@@ -1444,7 +1446,7 @@ Western Gate~
   The sturdy gates of Edo's western entrance do not have as many Samurai
 as the others.  Those few who venture into the city this way are usually
 bedraggled and tired from the trip over the mountains.  The few guards
-who wander about here talk amongst themselves; bored by the inactivity.
+who wander about here talk amongst themselves, bored by the inactivity.
 ~
 0 0 0
 D0
@@ -1501,7 +1503,7 @@ west~
 S
 #16251
 Eastern Wall Road~
-  This quiet alleyway is dark and peaceful.  It runs along the East Side
+  This quiet alleyway is dark and peaceful.  It runs along the east side
 of the city, between the protective walls and the many buildings.  Not
 many people come here beyond the occasional patrol and those who dwell
 ever in shadow.
@@ -1518,7 +1520,7 @@ south~
 S
 #16252
 Eastern Wall Road~
-  This quiet alleyway is dark and peaceful.  It runs along the East Side
+  This quiet alleyway is dark and peaceful.  It runs along the east side
 of the city, between the protective walls and the many buildings.  Not
 many people come here beyond the occasional patrol and those who dwell
 ever in shadow.
@@ -1535,7 +1537,7 @@ south~
 S
 #16253
 Eastern Wall Road~
-  This quiet alleyway is dark and peaceful.  It runs along the East Side
+  This quiet alleyway is dark and peaceful.  It runs along the east side
 of the city, between the protective walls and the many buildings.  Not
 many people come here beyond the occasional patrol and those who dwell
 ever in shadow.
@@ -1739,8 +1741,8 @@ south~
 S
 #16265
 Western Wall Road~
-  There is a line here that stretchs out of the doors of the teahouse to
-the east.  It is bustling with activity as irate noblity attempt to nose
+  There is a line here that stretches out of the doors of the teahouse to
+the east.  It is bustling with activity as irate nobility attempt to nose
 their way in as special guests and grumbling servants try to get out of
 the way of the horses.
 ~
@@ -1777,7 +1779,7 @@ east~
 S
 #16267
 Ryuken Road~
-  The heavily trod, yet well-maintained road continues on its eat-west
+  The heavily trod, yet well-maintained road continues on its east-west
 run.  Here the traffic is starting to get a little bit heavier and there
 is little sign of the many samurai, though a few still appear in places. 
 ~
@@ -1834,7 +1836,7 @@ north~
 S
 #16270
 Ryuken Road~
-  Just past the main intersection ride the horses of the rich.  There
+  Just past the main intersection trot the horses of the rich.  There
 aren't many here.  Those who linger in this area are gazing upon the
 sweeping design of the palace or wandering off on their way to another
 destination.
@@ -1955,7 +1957,7 @@ Magic Shop~
   The room is dark and your senses flood with the strange tingle of power
 in the air.  Despite its outer looks, the room is very large and filled
 with strange objects of magic.  It its simple but exquisitely decorated
-with rare finery. Sitting on a chair, watching you, is the keeper.  And
+with rare finery.  Sitting on a chair, watching you, is the keeper... and
 she too has a strong aura about her.
 ~
 0 524304 0
@@ -1966,9 +1968,9 @@ west~
 S
 #16278
 Warehouse~
-  This place reeks most horridly of fish! All about the room are numerous
-crates packed with outgoing goods.  The wet floor is very slick and
-dangerous to be on.  But the men that move about in here seem to not
+  This place reeks most horridly of fish!  All about the room are
+numerous crates packed with outgoing goods.  The wet floor is very slick
+and dangerous to be on.  But the men that move about in here seem to not
 notice it.  Only once in a while does a crate drop, spilling its contents
 all over the floor and sending the workers into a scramble to clean it
 up.
@@ -1984,7 +1986,7 @@ Coffee House~
   For such a quaint little side street shop, it is rather popular. 
 Inside the smells of cooking foods, breads, and brewing coffee make you
 feel relaxed and at home.  The laughter is light and free here.  It is a
-place where people can chat and be totally relaxed.  The Chef passes out
+place where people can chat and be totally relaxed.  The chef passes out
 another plate, then turns to take your order.
 ~
 0 524288 0
@@ -2002,7 +2004,7 @@ The Tea House~
   Favored of nobility and considered a luxury by those who could afford
 it, the teahouse attracts multitudes of wealthy visitors.  The refined
 decor with its handmade oriental rugs compliments a smooth, stone tiled
-floor.  The torches in the sconces are all gold; magically made to burn
+floor.  The torches in the sconces are all gold, magically made to burn
 eternally in their hollow shells.  The waiting seats are goose down,
 filled and covered over with velvet.  In the distance one can hear the
 sounds of gentle music playing.
@@ -2058,7 +2060,7 @@ The Nataku Inn~
 rush of visitors to the city.  Not especially spectacular in design, it
 is nevertheless immaculately clean and spacious.  Nearly the size of the
 beloved shrine, it is a marvel that draws many people into its halls for
-rest and relaxation.  The sounds of clinking glass and merriment can be
+rest and relaxation.  The sounds of clinking glasses and merriment can be
 heard to the south.
 ~
 0 524304 0
@@ -2075,7 +2077,7 @@ S
 Sake Bar~
   A pair of young maidens bow to you as you enter the lounge.  All about
 are areas where one may sit and have a cup of sake or chat with other
-patrons.  It is  usually busy at all times of the day or night, and
+patrons.  It is usually busy at all times of the day or night, and
 because of that the Samurai occasionally wander in to drag the over-drunk
 to their beds or to the streets if necessary.
 ~
@@ -2089,7 +2091,7 @@ S
 Shinkage Dojo~
   This place is timeless in its traditional styled decor.  The floor is
 solid hardwood, polished to perfection.  Rows of abandoned shoes rest
-like sentinals near the doorway into the inner area.  It is a very simple
+like sentinels near the doorway into the inner area.  It is a very simple
 place that is not noted for finery or flamboyancy.  The awe it inspires
 comes from its reputation as a school for elite warriors.
 ~
@@ -2241,9 +2243,9 @@ S
 #16294
 Behind the Curtains~
   Here the actors are waiting for their chance to go on stage.  There is
-no joking around nor talking in whispers as they wait in silence for
+no joking around or talking in whispers as they wait in silence for
 their cue.  A few can be seen mouthing over their lines one last time,
-but always stopping with the passing gaze of the Director.  There is
+but always stopping with the passing gaze of the director.  There is
 nothing else here besides the mass of props and costume changes.
 ~
 0 0 0
@@ -2278,7 +2280,7 @@ Geisha House~
   You have found the secret Geisha House!  This is a seedy joint and an
 eyesore to the city.  Its patrons hide their faces carefully lest they
 are recognized and brought to shame.  It's a rather poorly decorated and
-run-down old building.  But not so bad as to frighten off the scores of
+run-down old building, but not so bad as to frighten off the scores of
 people who end up here everyday.
 ~
 0 0 0
@@ -2310,7 +2312,7 @@ S
 #16298
 Office~
   Splendor in excessive taste is what you get in this room.  Obviously
-the master of this place has been living a bit too good off the house
+the master of this place has been living a bit too well off the house
 sales.  To see the gaudy place is enough to make one sick and the idea of
 how it was brought about would inflame one's sense of righteousness. 
 ~
@@ -2346,7 +2348,7 @@ gather your things and prepare to disembark.
 S
 #16302
 Edo Trail~
- To the south lies Edo City.  This trail is a little-known entranceway
+  To the south lies Edo City.  This trail is a little-known entranceway
 from the north, leading one deep into the land of Shaddath.  A few
 muffled sounds may be heard from within the city, but the particular area
 to the south seems to be a slower end of town, lending to little traffic.
@@ -2387,7 +2389,7 @@ Edo Trail~
 undergrowth, though the soft black earth beneath your feet would seem
 ideal for it.  No complaints, however, as there is quite enough life to
 go around.  The forest is a virtual cacophony of sound.  A few creatures
-can be seen, but none account for the chirpings, whistlings, and whails
+can be seen, but none account for the chirpings, whistling, and wails
 that greet your ears.  Perhaps more peaceful ground lies along the trail
 to the north or south.
 ~
@@ -2438,7 +2440,8 @@ D0
 0 0 15178
 E
 sign~
-  Edo City  --  due south~
+  Edo City  --  due south
+~
 S
 #LAYOUT
 16225 1 2574 1161 2624 1211

@@ -38,7 +38,7 @@ F
 ~
 #16352
 wolf black~
-the Wolf~
+the wolf~
 A huge black wolf lies in wait for his dinner.
 ~
 This creature has bits of twigs and mud stuck in its coat.  He walks
@@ -57,8 +57,8 @@ F
 ~
 #16353
 baker man~
-the Baker~
-The Baker stands here, peering around.
+the baker~
+The baker stands here, peering around.
 ~
 His forehead is wrinkled as he tries to understand everything that is
 around him.  He carries a sack.
@@ -94,8 +94,8 @@ F
 ~
 #16355
 prince young man~
-the Prince~
-The Prince is here, trying to make his way to the main entrance.
+the prince~
+The prince is here, trying to make his way to the main entrance.
 ~
 He looks quite distraught as he straightens the sleeves of his crisp army
 uniform.  He appears to be in pursuit of something. 
@@ -230,7 +230,7 @@ F
 ~
 #16362
 man mysterious old~
-the Mysterious Man~
+the mysterious man~
 A strange old man sneaks around here mumbling.
 ~
 He looks like a crazy old man.  He has a very long beard and his hair is
@@ -251,7 +251,7 @@ F
 ~
 #16363
 mother woman~
-Jack's Mother~
+Jack's mother~
 A middle aged woman stands here wondering how to make dinner without any food
 ~
 Her graying hair is pulled back tightly, and she appears very distressed. 
@@ -269,12 +269,12 @@ F
 ~
 #16364
 giant woman~
-the Giant~
-A Giant stands here, and she doesn't look happy.
+the giant~
+A giant stands here, and she doesn't look happy.
 ~
-Her face looks like one big mudpie, but surprisingly, she looks very very
-sad.  As she cries out for the boy named Jack, tears of sorrow stream
-down her face.
+Her face looks like one big mud pie, but surprisingly, she looks very,
+very sad.  As she cries out for the boy named Jack, tears of sorrow
+stream down her face.
 ~
 4194370 0 300 A 4
 45 -20 -20 45d8+1383 5d8+23
@@ -290,7 +290,7 @@ F
 ~
 #16365
 baker wife woman~
-the Baker's Wife~
+the baker's wife~
 A woman in a dress and apron runs around going 'moo?'
 ~
 Heehee.  You wonder what's the matter with her.  She's very pretty, and
@@ -308,7 +308,7 @@ F
 ~
 #16366
 ghost mother~
-Cinderella's Mother~
+Cinderella's mother~
 A ghostly presence fills the tree.
 ~
 You see barely wisps of color as the ghost swirls around inside the tree. 
@@ -347,7 +347,7 @@ F
 ~
 #OBJECTS
 #16350
-witchs staff curse~
+witch staff curse~
 the witch's staff~
 A twisted wooden staff lies here, pulsing.
 ~
@@ -356,7 +356,7 @@ A twisted wooden staff lies here, pulsing.
 30 17 7 7
 4 5000 5000
 E
-staff witchs curse~
+staff witch curse~
   Hell hath no fury like a woman's scorn.
 ~
 L
@@ -548,7 +548,7 @@ S
 #16358
 The Witch's Garden~
   You see greens, greens, and nothing but greens: parsley, peppers,
-cabbages and celery, asparagus and watercress and fiddleferns and
+cabbages and celery, asparagus and watercress and fiddle ferns and
 lettuce... oh, and beans.  Someone sure cares a lot for this garden, and
 there she is!
 ~
@@ -751,7 +751,7 @@ S
 On a Big Leaf~
   The leaf you stand on is as long as you are tall.  Its surface is
 smooth but not slippery, and it is supported rather firmly by the stem. 
-From here, you can see the entire forest and most of the Dragon Spine
+>From here, you can see the entire forest and most of the Dragon Spine
 Mountains that are so nearby.
 ~
 0 0 8
@@ -776,14 +776,14 @@ D3
 ~
 0 0 16373
 D0
-  Barely visible is a long-unused trail to the north.
+Barely visible is a long-unused trail to the north.
 ~
 ~
 0 0 7550
 S
 #16373
 Out of the Woods~
-  Whew...that irritating singing is finally fading away.  The forest
+  Whew... that irritating singing is finally fading away.  The forest
 begins to thin out and you can see much better in the sunlight.  You feel
 a cool fresh breeze blowing into the forest from the north.
 ~
@@ -816,7 +816,7 @@ D3
 S
 #16375
 Inside the Tree~
-  You are inside a very very large tree.  The walls around you are soft
+  You are inside a very, very large tree.  The walls around you are soft
 and sort of decaying, and they are full of nasty bugs.  All the same, it
 seems to be a safe place.
 ~
