@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:38 $
-*  $Revision: 1.20 $
+*  $Date: 1998/10/16 04:55:08 $
+*  $Revision: 1.21 $
 */
 #include "config.h"
 
@@ -466,9 +466,9 @@ void womb_done(womb_state* state, char_data* ch, const char* cmd)
 	GET_EXP(ch) = total_exp(START_LEVEL) - EXP_TO_LEVEL(NULL, 1);
 	GET_GOLD(ch) = START_GOLD;
 
-	print_ch(ch,
-		 "You have been granted %d exp, go to your guild and gain\n\r",
-		 GET_EXP(ch));
+	if(GET_EXP(ch) > 1)
+	    print_ch(ch,
+"You've been granted %d exp, go to your guild and gain\n\r", GET_EXP(ch));
 	
 	SaveChar(NULL, ch, AUTO_RENT, TRUE);
 
