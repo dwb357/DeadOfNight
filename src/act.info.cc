@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/10/18 21:11:41 $
-*  $Revision: 1.117 $
+*  $Date: 1998/10/25 04:35:58 $
+*  $Revision: 1.118 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1030,26 +1030,15 @@ void do_look(char_data *ch, char *argument, int cmd)
 		if (!exitdata || !exitdata->to_room) 
 		{
 		    send_to_char("You see nothing special.",ch);
-		    return;
 		}
-
-		if(!(rp = real_roomp(exitdata->to_room)))
+		else if(!(rp = real_roomp(exitdata->to_room)))
 		{
 		    send_to_char("You see swirling chaos.\n\r", ch);
 		    print_slog("Character is in room %ld with FAULTY exits!",
 			       ch->in_room);
 		}
-		else if(exitdata) 
-		{
-		    /* a location has been found. */
-		    dword original_loc = ch->in_room;
-		    room_data* there = real_roomp(original_loc);
-
-		    if(there)
-			look_room(ch, there);
-		}
 		else
-		    send_to_char("You see nothing special.\n\r", ch);
+		    look_room(ch, rp);
 	    }
 	    else if (exitdata) 
 	    {
