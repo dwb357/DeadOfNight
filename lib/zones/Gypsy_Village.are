@@ -28,7 +28,7 @@ gypsy guard~
 the gypsy guard~
 The gypsy guard is guarding.
 ~
-You see a proud Gypsy warrior.
+You see a proud gypsy warrior.
 ~
 68 0 350 A 1
 20 1 1 20d8+241 2d8+11
@@ -63,7 +63,7 @@ drunk drunken gypsy~
 the drunken gypsy~
 A drunken gypsy staggers around here, looking nauseous.
 ~
-You see a disheveled looking Gypsy man, who is apparently tanked.  He
+You see a disheveled looking gypsy man, who is apparently tanked.  He
 seems to have vomit stains all over his clothes.
 ~
 64 0 0 A 0
@@ -81,8 +81,8 @@ gypsy child~
 the gypsy child~
 A gypsy child runs around here, bugging the hell out of you.
 ~
-You see a small child dressed in Gypsy garb.  From his state of
-hyperactivity, you assume that Gypsies must have a lot of sugar in their
+You see a small child dressed in gypsy garb.  From his state of
+hyperactivity, you assume that gypsies must have a lot of sugar in their
 diet.
 ~
 64 0 0 A 0
@@ -139,7 +139,7 @@ warlord gypsy~
 the gypsy warlord~
 The gypsy warlord stands here imperiously.
 ~
-You see a giant Gypsy warrior, who will die to protect his caravan.
+You see a giant gypsy warrior, who will die to protect his caravan.
 ~
 3 0 800 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -290,7 +290,7 @@ gypsy shopkeeper~
 the gypsy shopkeeper~
 The gypsy shopkeeper is here, smiling from behind the counter.
 ~
-You see a tall, fat Gypsy with a broad grin and a loud voice hawking his
+You see a tall, fat gypsy with a broad grin and a loud voice hawking his
 items for trade.
 ~
 3 0 800 A 2
@@ -312,7 +312,7 @@ gypsy weaponsmith~
 the gypsy weaponsmith~
 The gypsy weaponsmith is here behind a counter, selling his weapons.
 ~
-You see a massive Gypsy warrior, who seems to have little need for his
+You see a massive gypsy warrior.  He seems to have little need for his
 weapons with muscles like that.
 ~
 3 0 800 A 2
@@ -334,7 +334,7 @@ gypsy armorer~
 the gypsy armorer~
 The gypsy armorer is here, selling his items of protection.
 ~
-You see a massive Gypsy warrior, who would probably kill you in a blink.
+You see a massive gypsy warrior, who would probably kill you in a blink.
 ~
 3 0 800 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -377,7 +377,7 @@ gypsy bartender~
 the gypsy bartender~
 The gypsy bartender is here, intent upon your intoxication.
 ~
-You see a heavily tattooed Gypsy, serving drinks with a good attitude.
+You see a heavily tattooed gypsy, serving drinks with a good attitude.
 ~
 3 0 800 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -398,7 +398,7 @@ gypsy marketmaster~
 the gypsy marketmaster~
 The marketmaster of the gypsy black market looks down at you evilly.
 ~
-You see a dark, foreboding Gypsy lord who would kill you as soon as deal
+You see a dark, foreboding, gypsy lord who would kill you as soon as deal
 with you.  If you trade here, you are truly desperate.
 ~
 3 0 -800 A 2
@@ -445,7 +445,7 @@ gypsy receptionist~
 the gypsy receptionist~
 The gypsy receptionist is here, ushering people to their rooms.
 ~
-You see a beautiful Gypsy maiden.  Just looking at her makes you want to
+You see a beautiful gypsy maiden.  Just looking at her makes you want to
 sleep here.
 ~
 3 0 1000 A 0
@@ -477,7 +477,7 @@ L
 #3201
 juice bottle~
 a bottle of cranberry juice~
-A bottle of cranberry juice is here
+A bottle of cranberry juice is here.
 ~
 ~
 17 0 16385 0
@@ -783,7 +783,7 @@ Southern Entrance to the Gypsy Village~
 basically a wide path with deep ruts carved into it from constant wagon
 travel.  To the north, you see a small village, made up partly of small
 buildings and partly of wagon caravans.  The worn road seems to run
-straight through the valley village, and continues past it. There is a
+straight through the valley village, and continues past it.  There is a
 set of makeshift gates marking the official entrance, with a small sign
 posted on them.  A small river winds its way east and west.
 ~
@@ -813,9 +813,9 @@ sign~
 S
 #3201
 Gypsy Trail~
-  You are standing on the southern end of the Gypsy Trail.  To the south,
+  You are standing on the southern end of the gypsy trail.  To the south,
 you see the small, makeshift gates marking the village entrance, and the
-Gypsy Trail continues to the north. 
+gypsy trail continues to the north. 
 ~
 67 0 1
 D0
@@ -829,7 +829,7 @@ gates gate~
 S
 #3202
 Gypsy Trail~
-  The Gypsy Trail runs north and south from here.  To the east, you see a
+  The gypsy trail runs north and south from here.  To the east, you see a
 small shop, and to the west there is a large caravan, with their wagons
 circled. 
 ~
@@ -876,7 +876,7 @@ D3
 S
 #3204
 Gypsy Trail~
-  The Gypsy trail runs north and south from here.  To the west, you see a
+  The gypsy trail runs north and south from here.  To the west, you see a
 small shop, and to the east, another caravan rests with their wagons
 circled. 
 ~
@@ -900,7 +900,7 @@ D3
 S
 #3205
 Gypsy Trail~
-  You are standing in the center of the Gypsy village.  The trail runs
+  You are standing in the center of the gypsy village.  The trail runs
 north and south from here.  To the west, you see another caravan with
 their wagons circled, and to the east you see a two story building with a
 sign over the entrance. 
@@ -930,7 +930,7 @@ sign~
 S
 #3206
 Gypsy Trail~
-  You are near the northern end of the Gypsy trail, which runs north and
+  You are near the northern end of the gypsy trail, which runs north and
 south from here.  To the west, you see a small building with a sign above
 its entrance and a small, two story building to the east. 
 ~
@@ -959,7 +959,7 @@ sign~
 S
 #3207
 Gypsy Trail~
-  You are standing at the northern end of the Gypsy trail.  To the north,
+  You are standing at the northern end of the gypsy trail.  To the north,
 you see the makeshift gates which mark the boundary of this small
 village.  The trail stretches to the south, and to the west you see a
 small temple.  To the east you notice a caravan. 
@@ -984,12 +984,12 @@ D3
 S
 #3208
 Northern Entrance to Gypsy Village~
-  You are standing at the northern entrance to the Gypsy village.  You
+  You are standing at the northern entrance to the gypsy village.  You
 see a set of small, makeshift gates to the south which mark the official
 limit of the small village.  You see that the road south appears to be
 heavily used by wagons, as their wheels have carved deep ruts into the
 ground.  The village seems to be made of an odd mixture of buildings and
-wagons.  The Gypsy trail leads south, into the village, and a small field
+wagons.  The gypsy trail leads south, into the village, and a small field
 lies to the north.  You notice a small sign posted on the rickety gates
 of the village. 
 ~
@@ -1025,7 +1025,7 @@ S
 The Warriors' Camp~
   You are standing next to a large circle of wagons.  The people in the
 caravan seem to be mostly warriors.  There is an entrance into the circle
-to the west, and the Gypsy trail is to the east. 
+to the west, and the gypsy trail is to the east. 
 ~
 67 4 1
 D1
@@ -1039,9 +1039,9 @@ D3
 S
 #3211
 The Warriors' Caravan~
-  You are standing in the center of the Warriors' Caravan.  This appears
-to be a powerful Gypsy family with many guards.  Here, many warriors are
-practicing their skills during their stay in the Gypsy village.  There is
+  You are standing in the center of the warriors' caravan.  This appears
+to be a powerful gypsy family with many guards.  Here, many warriors are
+practicing their skills during their stay in the gypsy village.  There is
 an exit from the caravan to the east. 
 ~
 67 84 1
@@ -1062,8 +1062,8 @@ D3
 0 0 3203
 S
 #3213
-The House of Armous~
-  This is the shop of armors, providing protective gear to the Gypsies.
+The House of Armors~
+  This is the shop of armors, providing protective gear to the gypsies.
 ~
 67 12 0
 D1
@@ -1073,7 +1073,7 @@ D1
 S
 #3214
 The Apothecary~
-  This is the shop where the more superstitious Gypsies stop to buy
+  This is the shop where the more superstitious gypsies stop to buy
 supplies of a mystical nature.  The only exit is to the east. 
 ~
 67 12 0
@@ -1100,9 +1100,9 @@ D3
 S
 #3216
 The Mages' Caravan~
-  You are standing in the center of the Mages' Caravan.  This seems to be
-a powerful family of Gypsies, who have devoted their skills to the arts
-of the mystics.  Several Gypsies are here studying, trying to hone their
+  You are standing in the center of the mages' caravan.  This seems to be
+a powerful family of gypsies, who have devoted their skills to the arts
+of the mystics.  Several gypsies are here studying, trying to hone their
 skills of magic.  The exit from the caravan is to the west. 
 ~
 67 84 1
@@ -1128,9 +1128,9 @@ D3
 S
 #3218
 The Rogues' Caravan~
-  You are standing in the center of the Rogues' Caravan.  This caravan
+  You are standing in the center of the rogues' caravan.  This caravan
 seems smaller than the others, as far as the number of wagons, but also
-seems to have more members to its family.  Several Gypsies are here,
+seems to have more members to its family.  Several gypsies are here,
 practicing skills of manual dexterity.  There is an exit from the caravan
 to the east. 
 ~
@@ -1177,8 +1177,8 @@ D5
 S
 #3221
 The Black Market~
-  You are in the black market of the Gypsy village, where the more shady
-Gypsies sell items they want to get rid of without leaving a blabbering
+  You are in the black market of the gypsy village, where the more shady
+gypsies sell items they want to get rid of without leaving a blabbering
 shopkeeper to report the seller of the stolen item.  There is a set of
 stairs going up from here. 
 ~
@@ -1191,7 +1191,7 @@ secret door~
 S
 #3222
 The Palmreader~
-  This room is completely decorated in Gypsy arts and crafts.  To the
+  This room is completely decorated in gypsy arts and crafts.  To the
 normal artistic tastes, the room is extremely gaudy... beads hanging from
 the ceiling, odd colored rugs covering the floor, and bizarre tapestries
 covering the walls.  There is a table with strange mystic designs and
@@ -1215,8 +1215,8 @@ table~
 S
 #3223
 The Gypsy Inn~
-  This is the inn of the Gypsy village, where the odd traveler and
-occasional disowned Gypsy spend an occasional night or get some food for
+  This is the inn of the gypsy village, where the odd traveler and
+occasional disowned gypsy spend an occasional night or get some food for
 their journeys.  There is a set of stairs leading up to the rooms against
 the eastern wall. 
 ~
@@ -1232,7 +1232,7 @@ D4
 S
 #3224
 The Gypsy Reception~
-  This is the reception of the Gypsy Inn.  Here tired travelers rest for
+  This is the reception of the gypsy inn.  Here tired travelers rest for
 the night.
 ~
 67 92 0
@@ -1245,7 +1245,7 @@ S
 The Gypsy Temple~
   This is a small, functional temple with several altars before small
 statues of the gods.  This temple is of no particular god, allowing every
-Gypsy to worship the god of their denomination.  The only exit is to the 
+gypsy to worship the god of their denomination.  The only exit is to the 
 east.
 ~
 67 12 0
@@ -1256,7 +1256,7 @@ D1
 S
 #3226
 Entrance to the Priests' Camp~
-  You are standing next to a large circle of wagons, just off the Gypsy
+  You are standing next to a large circle of wagons, just off the gypsy
 trail.  You notice that the wagons all bear symbols of religious nature.
 There is an entrance to the caravan to the east, and the trail is to your
 west. 
@@ -1273,7 +1273,7 @@ D3
 S
 #3227
 The Priests' Caravan~
-  You are in the center of the Priests' Caravan.  It seems several
+  You are in the center of the priests' caravan.  It seems several
 denominations exist within this family.  Many holy men and women rest
 here, praying to their respective deities.  The only exit is west, out of
 the caravan circle. 
