@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/03/09 04:13:26 $
-*  $Revision: 1.13 $
+*  $Date: 1996/03/18 04:49:41 $
+*  $Revision: 1.13.1.1 $
 */
 #include "config.h"
 
@@ -72,7 +72,7 @@ void do_hunt (struct char_data *ch, char *argument, int command)
     send_to_char("You are unable to find traces of one.\n\r",ch);
   }
 
-  if (GET_MAX_LEVEL(ch) >= IMMORTAL)
+  if (IS_IMMORTAL(ch))
     dist = MAX_ROOMS;
   else
   {
@@ -218,8 +218,6 @@ void do_ration(struct char_data *ch, char *argument, int cmd)
 	return;
     }
     
-    ss_free(food->name);
-    food->name = ss_make("ration slice filet");
     sprintf(buffer,"a Ration%s",OBJ_SHORT(corpse)+10);
     ss_free(food->short_description);
     food->short_description=ss_make(buffer);
@@ -814,7 +812,12 @@ void do_animal_friendship(struct char_data *ch, char *argument,int command)
   act ("You make friends with $N!",TRUE,ch,0,target,TO_CHAR);
   act ("$n puts out $s hands to make friends with $N and is successful!",TRUE,ch,0,target,TO_ROOM);
  
-  MakeCharmed(ch, target, GET_MAX_LEVEL(ch), SKILL_ANIMAL_FRIENDSHIP, 0);
+  if (target->master)
+    stop_follower(target, NULL, 0);
+
+  add_follower (target,ch);
+  fix_mob_bits (target);
+  SET_BIT(target->affected_by, AFF_CHARM);
 
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
@@ -845,7 +848,7 @@ void do_track(struct char_data *ch, char *argument, int cmd)
 	return;
     }
     
-    if (GET_MAX_LEVEL(ch) >= IMMORTAL)
+    if (IS_IMMORTAL(ch))
 	dist = MAX_ROOMS;
     else if (affected_by_spell(ch, SPELL_MINOR_TRACK))
 	dist = GET_MAX_LEVEL(ch) * 50;
