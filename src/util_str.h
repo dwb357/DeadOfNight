@@ -1,13 +1,13 @@
+#ifndef UTIL_STR
+#define UTIL_STR
+
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.16 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef UTIL_STR
-#define UTIL_STR
 
 #define str_dup(str)	__strdup(str, __FILE__, __LINE__)
 char* __strdup(const char* str, char* file, int line);

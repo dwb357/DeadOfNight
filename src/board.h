@@ -1,13 +1,13 @@
+#ifndef BOARD_H
+#define BOARD_H
+
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:29 $
-*  $Revision: 1.10.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef BOARD_H
-#define BOARD_H
 
 #ifndef OCCUR_H
 #include "occur.h"

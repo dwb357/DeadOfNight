@@ -1,14 +1,18 @@
-/*
- * Copr. 1995 David W. Berry -- All Rights Reserved
-*
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:30 $
-*  $Revision: 1.3.2.1 $
- */
 #ifndef DB_EVENTS_H
 #define DB_EVENTS_H
 
+/*
+ * Copr. 1995 David W. Berry -- All Rights Reserved
+*
+*  $Author$
+*  $Date$
+*  $Revision$
+ */
+
+#include "db.h"
 #include "events.h"
+#include "structs.h"
+#include "utils.h"
 
 class object_event : public event_t
 {

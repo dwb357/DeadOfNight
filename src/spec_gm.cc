@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
- *  $Author: smith $
- *  $Date: 2001/04/16 09:01:44 $
- *  $Revision: 1.36 $
+ *  $Author$
+ *  $Date$
+ *  $Revision$
  */
 
 #include "config.h"
@@ -74,7 +74,7 @@ int GuildMaster(struct char_data* mast, struct char_data* ch,
 	    if(max < 50)
 		max -= 10;
 	    else
-		max = 127;
+		max = MAX_LEVEL;
 	    
 	    switch(cmd)
 	    {
@@ -92,6 +92,8 @@ int GuildMaster(struct char_data* mast, struct char_data* ch,
 		if(!*arg)
 		    ShowPracs(ch, max, clss);
 		else
+// unhide the character (since practice command not unhiding them)
+		    unhide(ch);
 		    PracSpell(ch, max, clss, arg);
 		break;
 	    }
@@ -111,7 +113,7 @@ int GainLevel(struct char_data *ch, int clss, struct char_data* mast)
 	return TRUE;
     }
 
-    if(GET_LEVEL(ch, clss) == 127)
+    if(GET_LEVEL(ch, clss) == MAX_LEVEL)
     {
 	send_to_char("You've learned all there is to learn.\n\r", ch);
 	return TRUE;

@@ -1,10 +1,11 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/30 02:45:28 $
-*  $Revision: 1.15.2.2 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
+
 #include "config.h"
 #include "structs.h"
 #include "spells.h"
@@ -13,7 +14,11 @@
 #include "spec.h"
 #include "multiclass.h"
 #include "utils.h"
-
+#include "interp.h"
+#include "timers.h"
+#include "db.h"
+#include "find.h"
+#include "vnum.h"
 /*** smart procs for rivendell mobs ***/
 
 int rivendell_guard (struct char_data *targ, struct char_data *ch,
@@ -237,7 +242,7 @@ int generic_thief(struct char_data *targ, struct char_data *ch,
 		  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static int fight[][MAX_SET_SIZE] = {
-	{SKILL_BACKSTAB, SKILL_CIRCLE, 0},
+	{SKILL_BACKSTAB, SKILL_CIRCLE, SKILL_DIRT_THROW, 0},
 	{SKILL_DISARM, SKILL_TRIP, 0},
 	{0}
     };
@@ -342,8 +347,11 @@ int generic_bard(struct char_data *targ, struct char_data *ch,
 		 SpecialProc *sp)
 {
     static int fight[][MAX_SET_SIZE] = { 
+	{SKILL_TRIP, SKILL_DISARM, SKILL_TAUNT, 0},
+	{SKILL_DODGE, SKILL_DANCE, 0},
 	{0}
     };
+
     static int peace[][MAX_SET_SIZE] = {
 	{0}
     };
@@ -351,3 +359,78 @@ int generic_bard(struct char_data *targ, struct char_data *ch,
     return generic_smart_mob(targ, ch, type, BARD_LEVEL_IND, fight, peace);
 }
 
+/* slightly smarter bard */
+
+int retarded_bard(struct char_data *targ, struct char_data *ch,
+                 OccurType type, int cmd, const void *arg,
+                 SpecialProc *sp)
+{
+        room_data* rp = 0;
+        bool make_drum;
+	obj_data* obj = 0;
+
+    static int fight[][MAX_SET_SIZE] = {
+        {SKILL_TRIP, SKILL_DISARM, SKILL_TAUNT, SKILL_RIDDLE, 0},
+        {SKILL_DODGE, SKILL_DANCE, 0},
+        {0}
+    };
+
+    static int peace[][MAX_SET_SIZE] = {
+	{SONG_SUGAR_PLUM, SONG_WAR, SONG_BLESS, SONG_ANGEL, SONG_HIHO, 0},
+        {0}
+    };
+
+    switch(type)
+    {
+    case occurCreate:
+        init_atts(targ, 100, 100);
+        init_skills(targ, BARD_LEVEL_IND);
+        return TRUE;
+
+    case occurIdle:
+	make_drum = FALSE;
+
+        if( (targ->equipment[WEAR_ONHAND]) == NULL &&
+            (targ->equipment[WEAR_OFFHAND]) == NULL )
+              make_drum = TRUE;
+
+        if( make_drum )
+	  if( has_instrument( targ, INSTRUMENT_PERCUSSION ) )
+              make_drum = FALSE;
+
+        if( make_drum )
+	  if( !(rp = real_roomp( targ->in_room ) ) )
+	      make_drum = FALSE;
+
+        if( make_drum )
+	    if( rp->sector_type != SECT_FOREST )
+	        make_drum = FALSE;
+
+	if( IS_SET(targ->mob_act, ACT_INTER) ||
+	    targ->timers[CRAFT_TIMER] ) {
+	  make_drum = FALSE;
+	  return (0);
+	  }
+
+	if( make_drum ) {
+	  command_interpreter(targ, "craft drum", 1);
+	  return (0);
+	  }
+	else
+	  return do_abilities(targ, NULL, fight, peace);
+
+    case occurTimeOut:
+        if( (targ->equipment[WEAR_ONHAND]) == NULL &&
+            (targ->equipment[WEAR_OFFHAND]) == NULL )
+	  if( (obj = get_obj_in_list_num(OBJ_DRUM, targ->carrying)))
+	    command_interpreter(targ, "hold drum", 1 );
+	return TRUE;
+
+    case occurFume:
+    case occurCombat:
+        return do_abilities(targ, ch, fight, peace);
+
+    }
+
+    return FALSE;
+}

@@ -4,10 +4,13 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/01/04 23:39:30 $
-*  $Revision: 1.27.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
+
+#ifndef SPELLS_H
+#define SPELLS_H
 
 #define MAX_BUF_LENGTH              240
  
@@ -328,3 +331,5 @@
 #define SAVING_PETRI  2
 #define SAVING_BREATH 3
 #define SAVING_SPELL  4
+
+#endif /* SPELLS_H */

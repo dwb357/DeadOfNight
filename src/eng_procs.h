@@ -1,13 +1,13 @@
+#ifndef ENG_PROCS_H
+#define ENG_PROCS_H
+
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:31 $
-*  $Revision: 1.6.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef ENG_PROCS_H
-#define ENG_PROCS_H
 
 #define MAKE_ENG_PROC(name) \
     int logic_##name(struct char_data* ch, struct char_data* vict); \
@@ -78,6 +78,10 @@ MAKE_ENG_PROC(wind_storm)
 
 /* skills */
 MAKE_ENG_PROC(backstab)
+MAKE_ENG_PROC(circle)
+MAKE_ENG_PROC(dirt_throw)
+MAKE_ENG_PROC(taunt)
+MAKE_ENG_PROC(riddle)
 MAKE_ENG_PROC(bash)
 MAKE_ENG_PROC(berserk)
 MAKE_ENG_PROC(disarm)
@@ -96,5 +100,4 @@ MAKE_ENG_PROC(thought_fortress)
 MAKE_ENG_PROC(thrust)
 MAKE_ENG_PROC(trip)
 MAKE_ENG_PROC(vanish)
-
 #endif

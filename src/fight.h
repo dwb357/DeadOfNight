@@ -1,12 +1,14 @@
-/*
- * Copyright 1998 - David W. Berry - All Rights Reserved
-*  $Author: dwb $
-*  $Date: 1999/12/10 18:57:33 $
-*  $Revision: 1.18.6.1 $
-*/
-
 #ifndef FIGHT_H
 #define FIGHT_H
+
+/*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+*  $Author$
+*  $Date$
+*  $Revision$
+*/
+
+#include "structs.h"
 
 int MissileDamage(char_data *ch, char_data *victim,
 	          int dam, int attacktype, obj_data* wpn);

@@ -1,12 +1,13 @@
+#ifndef __CGuild_H
+#define __CGuild_H
+
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:25 $
-*  $Revision: 1.16.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
-#ifndef __CGuild_H
-#define __CGuild_H
 
 #include "MTaggedObject.h"
 #include "sstring.h"

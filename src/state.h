@@ -1,10 +1,15 @@
+#ifndef STATE_H
+#define STATE_H
+
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:40 $
-*  $Revision: 1.3.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
+
+#include "structs.h"
 
 extern char last_known_state[MAX_STRING_LENGTH];
 #define STATE_NAME(p)	(((p)->character && (p)->character->name) \
@@ -13,3 +18,5 @@ extern char last_known_state[MAX_STRING_LENGTH];
 #define STATE1(s, p)		snprintf(last_known_state, sizeof(last_known_state), s, p)
 #define STATE2(s,p1,p2)		snprintf(last_known_state, sizeof(last_known_state), s, p1, p2)
 #define STATE3(s,p1,p2,p3)	snprintf(last_known_state, sizeof(last_known_state), s, p1, p2,p3)
+
+#endif /* STATE_H */

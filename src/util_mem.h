@@ -1,13 +1,13 @@
+#ifndef __UTIL_MEM
+#define __UTIL_MEM
+
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:41 $
-*  $Revision: 1.7.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef __UTIL_MEM
-#define __UTIL_MEM
 
 #include <stdio.h>
 

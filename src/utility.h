@@ -4,10 +4,13 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/09/24 20:22:16 $
-*  $Revision: 1.50 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
+
+#include "structs.h"
+#include "utils.h"
 
 void slog(const char* str);
 void log(const char* str);
@@ -77,6 +80,7 @@ char_data* char_holding(obj_data* obj);
 void FighterMove(char_data* ch);
 struct time_info_data mud_time_passed(time_t t2, time_t t1);
 int can_wear_test(char_data *ch, obj_data *obj);
+int can_wear_pos(obj_data *obj, int pos);
 void ObjFromCorpse(obj_data* c);
 void gain_exp(char_data* ch, int gain, bool quiet);
 void drop_level(char_data* ch, int clss);

@@ -1,13 +1,13 @@
+#ifndef __TIMERS__
+#define __TIMERS__
+
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/10 00:20:40 $
-*  $Revision: 1.7.4.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
-
-#ifndef __TIMERS__
-#define __TIMERS__
 
 #define	ACTIVITY_TIMER		0
 #define	COMBAT_TIMER		1
@@ -25,4 +25,4 @@
 #define SWINDLE_TIMER		12
 #define	MAX_MISC_TIMER		19
 
-#endif __TIMERS__
+#endif /* __TIMERS__ */

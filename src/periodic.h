@@ -1,9 +1,12 @@
+#ifndef PERIODIC_H
+#define PERIODIC_H
+
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:36 $
-*  $Revision: 1.6.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 int mana_gain(struct char_data* ch);
@@ -24,3 +27,5 @@ void update_regens(struct char_data* ch, int which);
 
 void	RaiseUndead(void);
 void	SettleUndead(void);
+
+#endif /* PERIODIC_H */

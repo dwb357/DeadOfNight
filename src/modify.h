@@ -1,13 +1,13 @@
+#ifndef MODIFY_H
+#define MODIFY_H
+
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:35 $
-*  $Revision: 1.3.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef MODIFY_H
-#define MODIFY_H
 
 void string_add(struct descriptor_data* d, char* str);
 void show_string(struct descriptor_data* d, const char* input);

@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:53 $
-*  $Revision: 1.78 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -21,6 +21,7 @@ typedef ubyte bool;
 typedef	long	CHARACTER;
 typedef long	OBJECT;
 
+#include "config.h"
 #include <stdio.h>
 #include "util_mem.h"
 

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/09/30 23:53:54 $
-*  $Revision: 1.59 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "config.h"
 
@@ -44,6 +44,9 @@
 #include "opinion.h"
 #include "newsaves.h"
 #include "find.h"
+#include "occur.h"
+#include "interp.h"
+
 
 // all the meaningless empty skills of bards.  Songs come later, but
 // this gets the various skills into the registry so they can be
@@ -52,17 +55,20 @@
 // pre_call methods added at some point.
 #define BARD_SKILL(name, skill, targets, level) \
 REGISTER_SKILL(name, skill, targets, 0, 0, 0, 0, 0, 0, 0, 0, 0, level)
-BARD_SKILL(sing, SKILL_SING, 0, 1);
+//BARD_SKILL(sing, SKILL_SING, 0, 1);
 BARD_SKILL(play, SKILL_PLAY, 0, 1);
 BARD_SKILL(tune, SKILL_TUNE, 0, 1);
 // BARD_SKILL(juggle, SKILL_JUGGLE, 0, 23);
 BARD_SKILL(swindle, SKILL_SWINDLE, 0, 35);
-BARD_SKILL(riddle, SKILL_RIDDLE, 0, 23);
+//added to spell_list (riddle)
+//BARD_SKILL(riddle, SKILL_RIDDLE, 0, 23);
 BARD_SKILL(lore, SKILL_LORE, 0, 37);
 BARD_SKILL(instrument, SKILL_INSTRUMENT, 0, 19);
-BARD_SKILL(taunt, SKILL_TAUNT, 0, 53);
+//added to spell_list (taunt)
+//BARD_SKILL(taunt, SKILL_TAUNT, 0, 53);
 // BARD_SKILL(harmony, SKILL_HARMONY, 0, 19);
-BARD_SKILL(dance, SKILL_DANCE, 0, 57);
+//added to spell_list (dance)
+//BARD_SKILL(dance, SKILL_DANCE, 0, 57);
 //BARD_SKILL(return, SKILL_RETURN, 0, 25);
 BARD_SKILL(acappella, SKILL_ACAPPELLA, 0, 31);
 
@@ -84,7 +90,7 @@ public:
 	      int iMana,
 	      int iFlags,
 	      byte* iLevels)
-	: spell_info(iName, iNumber, 0, iMana, 
+	: spell_info(iName, iNumber, 1, iMana, 
 		     WHILE_SITTING | whFighting,
 		     (iFlags | TAR_SONG) & ~TAR_SKILL,
 		     iLevels) {
@@ -124,7 +130,7 @@ public:
     // how much mana to dock them, this may vary by singer, so it's a
     // v-func
     virtual int		UsesMana(char_data* ch) { return min_usesmana; }
-	
+
     const char*		title;			// a little bit nicer name
     dword		flags;			// any applicable flags
     int			tempo;			// how fast it'll be sung
@@ -520,6 +526,7 @@ bardic_event_t::~bardic_event_t(void)
 	REMOVE_BIT(ch->mob_act, ACT_INTER);
 	REMOVE_BIT(ch->mob_act, ACT_CONCEN);
 	ch->timers[SING_TIMER] = 0;
+        OccurToMob(ch, NULL, occurTimeOut, 0, NULL);
     }
 }
  
@@ -807,6 +814,29 @@ class SPELL_CLASS(sugar_plum) : public SongInfo
 
 	mob->exp = 0;
     }
+
+  int logic (char_data* ch, char_data *vict ) {
+    if( !IS_DARK( ch->in_room ) )
+      return (0);
+
+    if( IS_AFFECTED(ch, AFF_INFRAVISION ) ||
+          IS_AFFECTED( ch, AFF_GREAT_SIGHT ) ||
+          IS_AFFECTED( ch, AFF_TRUE_SIGHT ) )
+      return (0);
+
+    if( ch->timers[SING_TIMER] )
+      return (0);
+
+    if( !has_instrument( ch, 0) )
+      return (1);
+
+    return (2);
+  }
+
+  void pre_call (char_data* ch, char_data *vict ) {
+	sing( ch, NULL );
+  }
+
 };
 REGISTER_SONG(sugar_plum, 3);
 
@@ -857,7 +887,37 @@ class SPELL_CLASS(hiho) : public SongInfo
 
 	    use_move(victim, -dam);
 	}
+        else if (!IS_PC(ch) && (victim == ch)) {
+//if mob is singing hi ho and is at full movement
+//wait a pulse, then stop singing
+          WAIT_STATE(ch, 1 );
+          command_interpreter( ch, "abort", 1 );
+        }
+
     }
+
+  int logic (char_data* ch, char_data *vict ) {
+// already singing, don't even try to sing more
+    if( ch->timers[SING_TIMER] )
+        return (0);
+// if we're already full, don't sing
+    if( GET_MOVE(ch) >= (GET_MAX_MOVE(ch)*10)/11 )
+	return (0);
+// if we're using an instrument, YAY
+    if( has_instrument( ch, 0 ) )
+        return (2);
+// if we have acapella, that'll do too.. but we don't like it!
+    if( can_do(ch, SKILL_ACAPPELLA, true) )
+        return (1);
+// no instrument, no acapella.. tough luck for us
+    return (0);
+  }
+
+  void pre_call (char_data* ch, char_data *vict ) {
+// this is our choice, sing it
+        sing( ch, NULL );
+  }
+
 };
 REGISTER_SONG(hiho, 17);
 
@@ -1277,12 +1337,41 @@ class SPELL_CLASS(angel) : public SongInfo
 
 	    use_hp(victim, -hp);
 	}
+	else if(!IS_PC(ch) && (victim == ch)) {
+//if mob is singing angel and is fully healed
+//wait a pulse, then stop singing
+	  WAIT_STATE(ch, 1 );
+	  command_interpreter( ch, "abort", 1 );
+	}
     }
 
     virtual int heal(char_data* ch) {
 	return 10 + (GET_LEVEL(ch, BARD_LEVEL_IND) 
 		     - levels[BARD_LEVEL_IND]) / 2;
     }
+
+  int logic (char_data* ch, char_data *vict ) {
+// already singing, don't even try to sing more
+    if( ch->timers[SING_TIMER] )
+        return (0);
+// if we're already full, don't sing
+    if( GET_HIT(ch) >= (GET_MAX_HIT(ch)*10)/11 )
+	return (0);
+// if we're using an instrument, YAY
+    if( has_instrument( ch, 0 ) )
+        return (2);
+// if we have acapella, that'll do too, but we don't like it!
+    if( can_do(ch, SKILL_ACAPPELLA, true) )
+        return (1);
+// no instrument, no acapella.. tough luck for us
+    return (0);
+  }
+
+  void pre_call (char_data* ch, char_data *vict ) {
+// this is our choice, sing it
+        sing( ch, NULL );
+  }
+
 };
 REGISTER_SONG(angel, 13);
 
@@ -1351,6 +1440,29 @@ class SPELL_CLASS(off_to_war) : public SongInfo
 			APPLY_HITNDAM, (level + 9) / 10, 0,
 			APPLY_LAST);
     }
+
+  int logic (char_data* ch, char_data *vict ) {
+// already singing, don't even try to sing more
+    if( ch->timers[SING_TIMER] )
+	return (0);
+// already have the affect, no point in spam
+    if( affected_by_spell( ch, SONG_WAR ) )
+	return (0);
+// if we're using a percussion instrument, YAY
+    if( has_instrument( ch, INSTRUMENT_PERCUSSION ) )
+	return (3);
+// if we have acapella, that'll do too
+    if( can_do(ch, SKILL_ACAPPELLA, true) )
+        return (3);
+// no instrument, no acapella.. tough luck for us
+    return (0);
+  }
+
+  void pre_call (char_data* ch, char_data *vict ) {
+// this is our choice, sing it
+        sing( ch, NULL );
+  }
+
 };
 REGISTER_SONG(off_to_war, 1);
 
@@ -1415,6 +1527,29 @@ class SPELL_CLASS(gift) : public SongInfo
 			APPLY_SAVE_ALL, -(max(1, level/10)), 0,
 			APPLY_LAST);
     }
+
+  int logic (char_data* ch, char_data *vict ) {
+// already singing, don't even try to sing more
+    if( ch->timers[SING_TIMER] )
+        return (0);
+// already have the affect, no point in spam
+    if( affected_by_spell( ch, SONG_BLESS ) )
+        return (0);
+// if we're using a percussion instrument, YAY
+    if( has_instrument( ch, INSTRUMENT_STRING ) )
+        return (3);
+// if we have acapella, that'll do, but we'd probably rather
+// do something else
+    if( can_do(ch, SKILL_ACAPPELLA, true) )
+        return (1);
+// no instrument, no acapella.. tough luck for us
+    return (0);
+  }
+
+  void pre_call (char_data* ch, char_data *vict ) {
+        sing( ch, NULL );
+  }
+
 };
 REGISTER_SONG(gift, 25);
 
@@ -1958,6 +2093,8 @@ void do_taunt(COMMAND_ARGS)
 	send_to_char("You can't find them.\n\r", ch);
     else if(victim == ch)
 	send_to_char("You taunt yourself, how amusing.\n\r", ch);
+    else if( affected_by_spell(victim, SKILL_TAUNT) )
+	send_to_char("They seem pretty angry already.\n\r", ch );
     else if(victim->attackers >= 5)
 	send_to_char("There isn't room there.\n\r", ch);
     else if(GET_MANA(ch) < 15 || GET_MOVE(ch) < 5)

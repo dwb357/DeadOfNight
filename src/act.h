@@ -4,10 +4,12 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/02/06 21:38:38 $
-*  $Revision: 1.47 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
+
+#include "structs.h"
 
 int shifter_form_test(int position);
 int shifter_plate_test(int position);

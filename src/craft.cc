@@ -2,9 +2,9 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:13 $
-*  $Revision: 1.21 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "config.h"
@@ -23,6 +23,7 @@
 #include "util_str.h"
 #include "skills.h"
 #include "act.h"
+#include "occur.h"
 
 craft_event::craft_event(char_data* player, craft_stage* stage)
     : event_t("craft skill (%s)", GET_NAME(player))
@@ -41,6 +42,7 @@ craft_event::~craft_event(void)
 	REMOVE_BIT(ch->mob_act, ACT_INTER);
 	REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
 	REMOVE_BIT(ch->mob_act, ACT_CONCEN);
+        OccurToMob(ch, NULL, occurTimeOut, 0, NULL);
     }
 }
 

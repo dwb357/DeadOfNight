@@ -1,13 +1,13 @@
+#ifndef MOBACT_H
+#define MOBACT_H
+
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:34 $
-*  $Revision: 1.4.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef MOBACT_H
-#define MOBACT_H
 
 void mobile_activity(struct char_data* ch);
 int SameRace(struct char_data* ch1, struct char_data* ch2);

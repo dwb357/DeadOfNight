@@ -1,14 +1,16 @@
-/*
- * Copr. 1997-9 David W. Berry -- All Rights Reserved
-*
-*  $Author: dwb $
-*  $Date: 1999/12/31 06:55:10 $
-*  $Revision: 1.9.2.1 $
- */
 #ifndef CRAFT_H
 #define CRAFT_H
 
+/*
+ * Copr. 1997-9 David W. Berry -- All Rights Reserved
+*
+*  $Author$
+*  $Date$
+*  $Revision$
+ */
+
 #include "db.h"
+#include "events.h"
 
 struct craft_stage
 {

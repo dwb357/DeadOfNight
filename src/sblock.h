@@ -4,10 +4,12 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:36 $
-*  $Revision: 1.10.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
+
+#include "structs.h"
 
 /* string blocks */
 class string_block

@@ -1,13 +1,13 @@
+#ifndef _AREA_
+#define _AREA_
+
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:28 $
-*  $Revision: 1.3.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef _AREA_
-#define _AREA_
 
 /*
  *  these defines are to make differentiation easier

@@ -4,10 +4,12 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:40 $
-*  $Revision: 1.11.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
+
+#include "structs.h"
 
 #define MAKE_SPELL(name) \
 void spell_##name(byte level, struct char_data* ch, int type, \

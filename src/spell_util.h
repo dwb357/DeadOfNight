@@ -4,10 +4,12 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:40 $
-*  $Revision: 1.10.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
+
+#include "structs.h"
 
 bool saves_spell(struct char_data* ch, word save_type, long immune_type);
 void stop_follower(struct char_data* ch, bool expire);

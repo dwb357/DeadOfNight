@@ -1,17 +1,19 @@
+#ifndef __EVENTS__
+#define __EVENTS__
+
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 03:36:54 $
-*  $Revision: 1.14.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
-
-#ifndef __EVENTS__
-#define __EVENTS__
 
 #include "util_mem.h"
 #include <deque>
 #include <stdarg.h>
+
+#include "values.h"
 
 class event_t
 {

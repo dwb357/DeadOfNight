@@ -1,13 +1,13 @@
+#ifndef OPINION_H
+#define OPINION_H
+
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:35 $
-*  $Revision: 1.3.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef OPINION_H
-#define OPINION_H
 
 int RemHated( struct char_data *ch, struct char_data *pud); 
 int AddHated( struct char_data *ch, struct char_data *pud); 

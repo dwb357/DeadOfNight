@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/20 17:02:50 $
-*  $Revision: 1.25 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "config.h"
@@ -346,7 +346,7 @@ bool SiteBan::write(ostream& str) const
 
 bool SiteBan::applies(const char* site, const char* name, int trust) const
 {
-    if(!wildcmp(mSite, site))
+    if(!wildcmp(mSite, lower(site)))
 	return false;
 
     if(mName && name && !strcasecmp(name, mName))

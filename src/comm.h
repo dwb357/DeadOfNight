@@ -6,10 +6,12 @@
 *  Usage: Prototypes for the common functions in comm.c                   *
 * Copyright 1998-2001 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/13 20:59:25 $
-*  $Revision: 1.10 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
+
+#include "structs.h"
 
 void send_to_all(const char *messg);
 void send_to_all_regardless(const char *messg);

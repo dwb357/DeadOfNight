@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/10/08 07:59:48 $
-*  $Revision: 1.175 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "config.h"
@@ -835,6 +835,7 @@ void do_goto(COMMAND_ARGS)
     char_data *target_mob, *v;
     obj_data *target_obj;
     room_data* rp;
+    bool new_room = FALSE;
     
     if (IS_NPC(ch))
 	return;
@@ -869,7 +870,8 @@ void do_goto(COMMAND_ARGS)
 #endif
 		    send_to_char("You form order out of chaos.\n\r", ch);
 		    CreateOneRoom(loc_nr);
-
+// the room we're going to is new
+		    new_room = TRUE;
 #if HASH
 #else
 		} else {
@@ -919,6 +921,10 @@ void do_goto(COMMAND_ARGS)
 	print_log("goto %d: room doesn't exist", location);
 	return;
     }
+
+// if the room we're going to is a new room, make it an immortal room
+    if (new_room)
+	SET_BIT(rp->room_flags, IMMORT_RM);
   
     if (IS_SET(rp->room_flags, IMMORT_RM) &&
 	(!IS_GOD(ch))) {
@@ -1001,6 +1007,27 @@ void do_stat(COMMAND_ARGS)
     if (!*arg1)
     {
 	send_to_char("Stats on who or what?\n\r",ch);
+    }
+    else if (!str_cmp("zone", arg1)) 
+    {
+        rm = real_roomp(ch->in_room);
+        zone_data zone;
+        if (rm->zone<0||rm->zone>=(int) zone_table.size()) 
+        {
+            sb.append("You're somewhere funky, here is a less interesting place.\n\r");
+            zone=zone_table[0];
+        }
+        else
+            zone=zone_table[rm->zone];
+        sb.append(zone.name);
+        sb.append("\n\r");
+        vector<reset_com>::iterator comm;
+        for(comm = zone.cmd.begin(); comm != zone.cmd.end(); ++comm) 
+        {
+            sb.printf("%c %d %d %d %d \n\r",
+              (*comm).command, (*comm).if_flag,
+              (*comm).arg1, (*comm).arg2, (*comm).arg3);   
+        }
     }
     else if (!str_cmp("room", arg1))
     {

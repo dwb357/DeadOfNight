@@ -1,11 +1,14 @@
+#ifndef HANDLER_H
+#define HANDLER_H
+
 /* ************************************************************************
 *  file: handler.h , Handler module.                      Part of DIKUMUD *
 *  Usage: Various routines for moving about objects/players               *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:16 $
-*  $Revision: 1.21 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "events.h"
@@ -125,3 +128,5 @@ void update_speed(char_data* ch);
 
 void disable_equipment(char_data* ch, obj_data** objects);
 void enable_equipment(char_data* ch, obj_data** objects);
+
+#endif /* HANDLER_H */

@@ -1,12 +1,13 @@
+#ifndef VNUM_H
+#define VNUM_H
+
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/01/04 23:39:30 $
-*  $Revision: 1.31.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef VNUM_H
 
 #define NEWBIE_LANTERN		471
 #define	NEWBIE_HELM		405
@@ -243,4 +244,4 @@
 #define VAMPIRE_WOLF		460
 #define VAMPIRE_MIST		461
 
-#endif
+#endif /* VNUM_H */

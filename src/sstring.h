@@ -1,13 +1,13 @@
+#ifndef __sstring_h
+#define __sstring_h
+
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/10 03:27:45 $
-*  $Revision: 1.9 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
-
-#ifndef __sstring_h
-#define __sstring_h
 
 #include <stdio.h>
 

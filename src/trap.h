@@ -1,13 +1,13 @@
+#ifndef TRAP_H
+#define TRAP_H
+
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:41 $
-*  $Revision: 1.3.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef TRAP_H
-#define TRAP_H
 
 #define TRAP_EFFECT_TYPE   0
 #define TRAP_DAM_TYPE      1

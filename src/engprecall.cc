@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:15 $
-*  $Revision: 1.17 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include <stdio.h>
@@ -444,9 +444,32 @@ void pre_hide (char_data *ch, char_data *vict)
    do_hide (ch, "", 0);
 }
 
+void pre_circle (char_data *ch, char_data *vict)
+{
+    do_backstab (ch, GET_REAL_NAME(vict), 376 );
+}
+
+void pre_taunt (char_data *ch, char_data *vict)
+{
+    do_taunt (ch, GET_REAL_NAME( vict ), 0 );
+}
+
+void pre_riddle (char_data *ch, char_data *vict)
+{
+    do_riddle (ch, GET_REAL_NAME( vict ), 0 );
+}
+
 void pre_backstab (char_data *ch, char_data *vict)
 {
    do_backstab (ch, GET_REAL_NAME(vict), 0);
+}
+
+void pre_dirt_throw (char_data *ch, char_data *vict)
+{
+  if( ch->fighting )
+    do_dirt_throw (ch, "", 0 );
+  else
+    do_dirt_throw (ch, GET_REAL_NAME(vict), 0);
 }
 
 void pre_trip (char_data *ch, char_data *vict)

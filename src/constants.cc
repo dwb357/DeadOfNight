@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/06/20 02:28:58 $
-*  $Revision: 1.82 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "config.h"
@@ -235,7 +235,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "ACAPPELLA",
     "LORE",
     "RIDDLE",
-    "TAUNT",						// 215
+    "You calm down and regain your sense of proportion.", // 215
     "JUGGLE",
     "SWINDLE",
     "HARMONY",

@@ -1,12 +1,13 @@
+#ifndef __CTaggedFile_H
+#define __CTaggedFile_H
+
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/10/01 06:34:27 $
-*  $Revision: 1.9 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
-#ifndef __CTaggedFile_H
-#define __CTaggedFile_H
 
 #include <fstream.h>
 #include "util_mem.h"

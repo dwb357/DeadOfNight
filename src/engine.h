@@ -1,13 +1,13 @@
+#ifndef ABILENGINE_H
+#define ABILENGINE_H
+
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:31 $
-*  $Revision: 1.6.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef ABILENGINE_H
-#define ABILENGINE_H
 
 #define NO_CUSTOM_MOBS 0   /* set to 0 when custom mobs are implemented */
 #define MAX_SET_SIZE  11   /* max # of 10 spells/skills per ability set */

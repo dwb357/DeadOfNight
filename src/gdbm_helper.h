@@ -4,6 +4,11 @@
 #include <gdbm.h>
 #include <netinet/in.h>
 
+#include "config.h"
+#if USE_stdlib
+#include <stdlib.h>
+#endif
+
 class GDBM_Datum : public datum
 {
 public:

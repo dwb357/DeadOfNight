@@ -1,16 +1,13 @@
+#ifndef WIZLIST_H
+#define WIZLIST_H
+
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:42 $
-*  $Revision: 1.3.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
-
-/*
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:42 $
-*  $Revision: 1.3.2.1 $
-*/
 
 struct wiznest {
   char *name;
@@ -26,3 +23,4 @@ struct wizlistgen {
    struct wiznode lookup[10];
 };
 
+#endif /* WIZLIST_H */

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:31 $
-*  $Revision: 1.28.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "config.h"
@@ -22,7 +22,7 @@
 #include "handler.h"
 #include "race.h"
 #include "utils.h"
-
+#include "util_num.h"
 /* --------------------------- SUPPORT ROUTINES ------------------------ */
 
 int wilderness(char_data *ch);
@@ -558,6 +558,46 @@ int logic_trip(char_data *ch, char_data *vict)
    return (val/25);
 }
 
+int logic_dirt_throw( char_data *ch, char_data *vict)
+{
+    obj_data*   wpn = ch->equipment[WEAR_ONHAND];
+ 
+    if( GET_POS(ch) < POSITION_STANDING ||
+	!CAN_SEE(vict, ch ) ||
+	!wpn )
+	return(0);
+
+   if(wpn->value[3] != 11 &&
+       wpn->value[3] != 1  &&
+       wpn->value[3] != 10)
+      return (0);
+
+    return(logic_new_skill_saves(ch, vict, SKILL_DIRT_THROW, 5, 0));	
+}
+
+int logic_circle( char_data *ch, char_data *vict)
+{
+    obj_data*	wpn = ch->equipment[WEAR_ONHAND];
+
+    if(GET_POS(ch) < POSITION_STANDING)
+	return (0);
+
+    if( !wpn ||
+	CAN_SEE(vict, ch) ||
+	MOUNTED(vict) || IsImmune(vict, IMM_PIERCE) ||
+	GET_MOVE(ch) < 15 ||
+	vict->attackers >= 3 ||
+	(IS_SET(vict->mob_act, ACT_HUGE) && !IS_AFFECTED(ch, AFF_FLYING)))
+	return(0);
+
+   if(wpn->value[3] != 11 &&
+       wpn->value[3] != 1  &&
+       wpn->value[3] != 10)
+      return (0);
+
+   return (3);
+}
+
 int logic_backstab(char_data *ch, char_data *vict)
 {
     obj_data*	wpn = ch->equipment[WEAR_ONHAND];
@@ -576,6 +616,32 @@ int logic_backstab(char_data *ch, char_data *vict)
       return (0);
 
    return (3);
+}
+
+int logic_taunt( char_data *ch, char_data *vict )
+{
+   if( ch->attackers > 2 ||
+	!CAN_SEE( ch, vict ) ||
+	MOUNTED( vict ) )
+	return (0);
+
+   if( affected_by_spell(vict, SKILL_TAUNT))
+	return (0);
+
+   return( logic_new_skill_saves(ch, vict, SKILL_TAUNT, 0, IMM_SONIC ) );
+}
+
+int logic_riddle( char_data *ch, char_data *vict )
+{
+    if( ch->fighting )
+	return (0);
+
+    if( vict->attackers >= 3 ||
+	!CAN_SEE( ch, vict ) ||
+	MOUNTED( vict ) )
+	return (0);
+
+    return (logic_new_skill_saves( ch, vict, SKILL_RIDDLE, 0, IMM_SONIC)/2);
 }
 
 int logic_kick(char_data *ch, char_data *vict)
