@@ -1,0 +1,55 @@
+BIN=	/usr/local/bin
+
+SRCS =	main.cc ListEditor.cc 				\
+	Object.cc ObjectAffect.cc ExtraDesc.cc		\
+	Room.cc Exit.cc					\
+	Mobile.cc					\
+	Shop.cc						\
+	Editors.cc Flags.cc Select.cc			\
+	Simulator.cc					\
+	YNDialog.cc					\
+	diku.cc constants.cc
+
+HDRS =	edit.h			\
+	diku.h			\
+	Object.h		\
+	Room.h			\
+	Mobile.h		\
+	Shop.h			\
+	ExtraDesc.h		\
+	Exit.h			\
+	Editors.h		\
+	Flags.h			\
+	Select.h		\
+	ListEditor.h		\
+	ObjectAffect.h		\
+	Simulator.h		\
+	YNDialog.h		\
+	constants.h 
+	
+OBJS =	$(SRCS:.cc=.o)
+
+OPT =	-O2 -m486
+SYMS =	-g
+CXXFLAGS =	$(OPT) $(SYMS) -Wall -fexternal-templates
+LINKFLAGS =	$(OPT) $(SYMS)
+
+dbedit:	$(OBJS)
+	g++ $(CXXFLAGS) $(LINKFLAGS) -o $@ $(OBJS) -lg++ -lcurses -ltermcap
+
+clean:
+	-rm -f edit *.o Depends *~
+
+Depends:$(SRCS) $(HDRS)
+	g++ -M $(CXXFLAGS) $(SRCS) > Depends
+
+TAGS:	$(SRCS) $(HDRS)
+	etags $(SRCS) $(HDRS)
+
+install:$(BIN)/dbedit
+
+$(BIN)/dbedit:	dbedit
+	install -s dbedit $(BIN)/dbedit
+
+-include Depends
+

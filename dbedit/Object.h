@@ -30,7 +30,7 @@ public:
 
     Object&		operator=(const Object& src);
     
-    void		Edit(void);
+    int			Edit(void);
     void		Describe(char* desc, int len) const;
 
     VNUM		VNum(void) const	{ return number; }
@@ -73,12 +73,12 @@ private:
     char*		procs[MAX_OBJ_PROC];
     
 public:
-    void		EditString(int index);
-    void		EditNumber(int index);
-    void		EditFlags(int index);
-    void		EditSelect(int index);
-    void		EditAffects(int index);
-    void		EditExtras(int index);
+    int			EditString(int index);
+    int			EditNumber(int index);
+    int			EditFlags(int index);
+    int			EditSelect(int index);
+    int			EditAffects(int index);
+    int			EditExtras(int index);
     
     void		DrawString(Editor* win, int index, int high);
     void		DrawNumber(Editor* win, int index, int high);

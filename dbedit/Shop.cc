@@ -198,16 +198,16 @@ Shop::~Shop(void)
     if(tell_buy)	free(tell_buy);
 }
 
-void Shop::Edit(void)
+int Shop::Edit(void)
 {
     ShopEditor		editor(this, "Shop",
 			       ShopItems, ShopItemCount,
 			       EDIT_LINES, EDIT_COLS);
     
-    editor.Edit();
+    return editor.Edit();
 }
 
-void Shop::EditString(int index)
+int Shop::EditString(int index)
 {
     char*	title = 0;
     char**	str = 0;
@@ -248,7 +248,7 @@ void Shop::EditString(int index)
     
     StringEditor	editor(str, title, lines, cols);
     
-    editor.Edit();
+    return editor.Edit();
 }
 
 void Shop::DrawString(Editor* win, int index, int high)
@@ -299,7 +299,7 @@ void Shop::DrawString(Editor* win, int index, int high)
     win->move(ShopItems[index].line, ShopItems[index].col);
 }
 
-void Shop::EditNumber(int index)
+int Shop::EditNumber(int index)
 {
     long*		val = 0;
     const char*		name;
@@ -324,12 +324,13 @@ void Shop::EditNumber(int index)
 	name = "Produces";
 	break;
 	
-    default:				       		return;
+    default:
+	return 0;
     }
 
     NumberEditor	editor(val, name);
 
-    editor.Edit();
+    return editor.Edit();
 }
 
 void Shop::DrawNumber(Editor* win, int index, int high)
@@ -371,7 +372,7 @@ void Shop::DrawNumber(Editor* win, int index, int high)
     win->move(ShopItems[index].line, ShopItems[index].col);
 }
 
-void Shop::EditSelect(int index)
+int Shop::EditSelect(int index)
 {
     switch(index)
     {
@@ -380,9 +381,11 @@ void Shop::EditSelect(int index)
     case itemTypes + 4:
     case itemTypes + 6:
     case itemTypes + 8:
-	trade[(index - itemTypes) / 2].Edit("Trade Type");
+	return trade[(index - itemTypes) / 2].Edit("Trade Type");
 	break;
     }
+
+    return 0;
 }
 
 void Shop::DrawSelect(Editor* win, int index, int high)
@@ -426,7 +429,7 @@ void Shop::DrawLabel(Editor* win, int index, int high)
 	win->standend();
 }
 
-void Shop::EditDouble(int index)
+int Shop::EditDouble(int index)
 {
     double		*value = 0;
     char*		name = 0;
@@ -435,12 +438,12 @@ void Shop::EditDouble(int index)
     {
     case itemProfitBuy:	value = &profit_buy;	name = "Profit Buy";	break;
     case itemProfitSell:value = &profit_sell;	name = "Profit Sell";	break;
-    default:	return;
+    default:	return 0;
     }
 
     DoubleEditor	editor(value, name);
     
-    editor.Edit();
+    return editor.Edit();
 }
 
 void Shop::DrawDouble(Editor* win, int index, int high)

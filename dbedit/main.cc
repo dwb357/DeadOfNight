@@ -8,6 +8,8 @@
 #include "ListEditor.h"
 #include "Simulator.h"
 
+#include "YNDialog.h"
+
 #include <fstream.h>
 #include <unistd.h>
 #include <linux/termios.h>
@@ -35,7 +37,7 @@ public:
     void		Edit(void)	{ if(editor) editor->Edit(); }
     const char*		Name(void)	{ return name; }
 
-    int			Write(void)	{ return editor->Write(); }
+    int			Write(void)	{ return editor->WriteIfChanged(); }
 
 private:
     const char*		name;
@@ -109,13 +111,15 @@ main(int argc, char** argv)
 {
     initscr();
 	    
-    FileList		files(argc, argv);
-
     catch_signal(SIGTSTP, suspend);	// catch ^Z
     catch_signal(SIGINT, terminate);	// catch interrupts
     
-    if(files.Items() > 0)
-	files.Edit();
+    {
+	FileList		files(argc, argv);
+
+	if(files.Items() > 0)
+	    files.Edit();
+    }
     
     endwin();
 }
@@ -282,31 +286,13 @@ void RoomListEditor::DoSimulate(void)
 	    
     simulator.Run();
 
+    erase();
     DrawFrame();
     DrawItems();
 }
 
 int CheckCreate(const char* name)
 {
-    WINDOW*	quest = newwin(4, 70, (LINES - 6) / 2, (COLS - 72) / 2);
-    char	c;
-    
-    cbreak();
-    noecho();
-
-    box(quest, '|', '-');
-    
-    mvwprintw(quest, 1, 1, "%s: %s", name, strerror(errno));
-    mvwprintw(quest, 2, 1, "Create the file \"%s\"?  (y or n)", name);
-
-    do
-    {
-	wrefresh(quest);
-	c = wgetch(quest);
-    }
-    while(!strchr("yYnN", c));
-    
-    delwin(quest);
-
-    return (c == 'y') || (c == 'Y');
+    YNDialog	dialog("%s: %s", name, strerror(errno));
+    return dialog.Ask("Create?");
 }

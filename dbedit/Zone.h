@@ -24,7 +24,7 @@ public:
     
     ZoneCmd& 		operator=(const ZoneCmd& src);
     
-    void		Edit(void);
+    int			Edit(void);
     void		Describe(char* desc, int len) const;
     VNUM		VNum(void) const;
     const char*		Name(void) const;
@@ -49,7 +49,7 @@ public:
     
     Zone& operator=(const Zone& src);
     
-    void		Edit(void);
+    int			Edit(void);
     void		Describe(char* desc, int len) const;
     VNUM		VNum(void) const	{ return vnum; }
     const char*		Name(void) const	{ return name; }

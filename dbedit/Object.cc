@@ -214,13 +214,13 @@ void Object::Describe(char* desc, int len) const
     strncpy(desc, name, len);
 }
 
-void Object::Edit(void)
+int Object::Edit(void)
 {
     ObjectEditor	editor(this, name, 
 			       ObjectItems, ObjectItemCount,
 			       EDIT_LINES, EDIT_COLS);
 
-    editor.Edit();
+    return editor.Edit();
 }
 
 const char* Object::Name(const char* src)
@@ -250,7 +250,7 @@ const char* Object::Use(const char* src)
 
     
 
-void Object::EditString(int index)
+int Object::EditString(int index)
 {
     char*	title = 0;
     char**	str = 0;
@@ -292,7 +292,7 @@ void Object::EditString(int index)
 
     StringEditor	editor(str, title, lines, cols);
     
-    editor.Edit();
+    return editor.Edit();
 }
 
 void Object::DrawString(Editor* win, int index, int high)
@@ -341,7 +341,7 @@ void Object::DrawString(Editor* win, int index, int high)
     win->move(ObjectItems[index].line, ObjectItems[index].col);
 }
 
-void Object::EditNumber(int index)
+int Object::EditNumber(int index)
 {
     long*		val;
     const char*		name;
@@ -357,12 +357,12 @@ void Object::EditNumber(int index)
     case itemValues + 1:val = &value[1];name = "Value 1";	break;
     case itemValues + 2:val = &value[2];name = "Value 2";	break;
     case itemValues + 3:val = &value[3];name = "Value 3";	break;
-    default:				       		return;
+    default:		return 0;
     }
 
     NumberEditor	editor(val, name);
 
-    editor.Edit();
+    return editor.Edit();
 }
 
 void Object::DrawNumber(Editor* win, int index, int high)
@@ -396,14 +396,16 @@ void Object::DrawNumber(Editor* win, int index, int high)
     win->move(ObjectItems[index].line, ObjectItems[index].col);
 }
 
-void Object::EditFlags(int index)
+int Object::EditFlags(int index)
 {
     switch(index)
     {
-    case itemWear:	wear.Edit("Can be worn");		break;
-    case itemExtra:	extra.Edit("Object is");		break;
-    case itemRest:	rest.Edit("Restrictions");		break;
+    case itemWear:	return wear.Edit("Can be worn");
+    case itemExtra:	return extra.Edit("Object is");
+    case itemRest:	return rest.Edit("Restrictions");
     }
+
+    return 0;
 }
 
 void Object::DrawFlags(Editor* win, int index, int high)
@@ -431,9 +433,9 @@ void Object::DrawFlags(Editor* win, int index, int high)
     win->move(ObjectItems[index].line, ObjectItems[index].col);
 }
 
-void Object::EditSelect(int)
+int Object::EditSelect(int)
 {
-    type.Edit("Object Type");
+    return type.Edit("Object Type");
 }
 
 void Object::DrawSelect(Editor* win, int index, int high)
@@ -468,10 +470,10 @@ void Object::DrawLabel(Editor* win, int index, int high)
 }
 
 
-void Object::EditAffects(int index)
+int Object::EditAffects(int index)
 {
     index = (index - itemAffect) / 3;
-    affects[index].Edit("Can Affect Char as");
+    return affects[index].Edit("Can Affect Char as");
 }
 
 void Object::DrawAffects(Editor* win, int index, int high)
@@ -493,10 +495,10 @@ void Object::DrawAffects(Editor* win, int index, int high)
 }
 
 
-void Object::EditExtras(int index)
+int Object::EditExtras(int index)
 {
     index = (index - itemExtras) / 3;
-    extras[index].Edit("Extra Keyword");
+    return extras[index].Edit("Extra Keyword");
 }
 
 void Object::DrawExtras(Editor* win, int index, int high)

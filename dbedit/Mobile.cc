@@ -241,13 +241,13 @@ Mobile::~Mobile(void)
 	    free(procs[i]);
 }
 
-void Mobile::Edit(void)
+int Mobile::Edit(void)
 {
     MobileEditor	editor(this, name, 
 			       MobileItems, MobileItemCount,
 			       EDIT_LINES, EDIT_COLS);
 
-    editor.Edit();
+    return editor.Edit();
 }
 
 void Mobile::Name(const char* n)
@@ -301,7 +301,7 @@ void Mobile::DrawLabel(Editor* win, int index, int high)
 }
 
 
-void Mobile::EditString(int index)
+int Mobile::EditString(int index)
 {
     char*	title = MobileItems[index].label;
     char**	str = 0;
@@ -360,12 +360,12 @@ void Mobile::EditString(int index)
 	break;
 	
     default:
-	return;
+	return 0;
     }
 
     StringEditor	editor(str, title, lines, cols);
     
-    editor.Edit();
+    return editor.Edit();
 }
 
 void Mobile::DrawString(Editor* win, int index, int high)
@@ -440,7 +440,7 @@ void Mobile::DrawString(Editor* win, int index, int high)
     win->move(MobileItems[index].line, MobileItems[index].col);
 }
 
-void Mobile::EditNumber(int index)
+int Mobile::EditNumber(int index)
 {
     long*		val;
     const char*		name;
@@ -457,12 +457,12 @@ void Mobile::EditNumber(int index)
     case itemAlignment:	val = &alignment;name = "Align";break;
     case itemGold:	val = &gold;	name = "Gold";	break;
     case itemExp:	val = &exp;	name = "Exp";	break;
-    default:				       		return;
+    default:		return 0;
     }
 
     NumberEditor	editor(val, name);
 
-    editor.Edit();
+    return editor.Edit();
 }
 
 void Mobile::DrawNumber(Editor* win, int index, int high)
@@ -497,16 +497,18 @@ void Mobile::DrawNumber(Editor* win, int index, int high)
     win->move(MobileItems[index].line, MobileItems[index].col);
 }
 
-void Mobile::EditFlags(int index)
+int Mobile::EditFlags(int index)
 {
     switch(index)
     {
-    case itemMobAct:	mob_act.Edit("Mob acts");		break;
-    case itemAffects:	affects.Edit("Affected by");		break;
-    case itemImmune:	immune.Edit("Immune to");		break;
-    case itemResist:	resist.Edit("Resistant to");		break;
-    case itemSusc:	susc.Edit("Susceptible to");		break;
+    case itemMobAct:	return mob_act.Edit("Mob acts");
+    case itemAffects:	return affects.Edit("Affected by");
+    case itemImmune:	return immune.Edit("Immune to");
+    case itemResist:	return resist.Edit("Resistant to");
+    case itemSusc:	return susc.Edit("Susceptible to");
     }
+
+    return 0;
 }
 
 void Mobile::DrawFlags(Editor* win, int index, int high)
@@ -558,15 +560,17 @@ void Mobile::DrawFlags(Editor* win, int index, int high)
     win->move(MobileItems[index].line, MobileItems[index].col);
 }
 
-void Mobile::EditSelect(int index)
+int Mobile::EditSelect(int index)
 {
     switch(index)
     {
-    case itemRace:		race.Edit("Race");		break;
-    case itemPosition:		position.Edit("Race");		break;
-    case itemDefPosition:	def_position.Edit("Race");	break;
-    case itemSex:		sex.Edit("Race");		break;
+    case itemRace:		return race.Edit("Race");
+    case itemPosition:		return position.Edit("Race");
+    case itemDefPosition:	return def_position.Edit("Race");
+    case itemSex:		return sex.Edit("Race");
     }
+
+    return 0;
 }
 
 void Mobile::DrawSelect(Editor* win, int index, int high)

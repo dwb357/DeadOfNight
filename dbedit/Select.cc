@@ -24,7 +24,7 @@ private:
 };
 
 
-void Select::Edit(const char* title)
+int Select::Edit(const char* title)
 {
     int			lines = EDIT_LINES - 2, colCnt;
     
@@ -35,7 +35,7 @@ void Select::Edit(const char* title)
     
     SelectEditor	editor(this, max, title, lines, EDIT_COLS, colCnt);
 
-    editor.Edit();
+    return editor.Edit();
 }
 
 void Select::Describe(char* ptr, int len) const
@@ -84,6 +84,7 @@ void SelectEditor::DrawItem(int item, int high)
 void SelectEditor::SelectItem(int item)
 {
     select->Value(item);
+    SetChanged(1);
 }
 
 

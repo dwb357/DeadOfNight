@@ -22,6 +22,9 @@ public:
 	sortByName
 	};
 
+    virtual int		WriteIfChanged(void);
+    virtual int		AskSave(void);
+    
     virtual int		Read(void) = 0;
     virtual int		Write(void) = 0;
     
@@ -59,7 +62,6 @@ protected:
     void*		elems;
 
 private:
-    
     int			searching : 1;
     int			search_forward : 1;
     int			search_anchor;
@@ -189,7 +191,8 @@ template <class T> const char* ListEditor<T>::FileType(void) const
 
 template <class T> void ListEditor<T>::EditItem(int item)
 {
-    list[item]->Edit();
+    if(list[item]->Edit())
+	SetChanged(1);
 }
 
 template <class T> VNUM ListEditor<T>::GetVNum(int item)
@@ -206,16 +209,19 @@ template <class T> void ListEditor<T>::DeleteItem(int item)
 {
     delete list[item];
     list[item] = 0;
+    SetChanged(1);
 }
 
 template <class T> void ListEditor<T>::CreateItem(void)
 {
     list[items++] = new T;
+    SetChanged(1);
 }
 
 template <class T> void ListEditor<T>::CloneItem(int item)
 {
     list[items++] = new T(*list[item]);
+    SetChanged(1);
 }
 
 template <class T> int CompareVNum(const T** a, const T** b)

@@ -16,7 +16,10 @@ public:
     Editor(void);
     virtual		~Editor(void);
 
-    void		Edit(void);
+    int			Edit(void);
+
+    virtual void	SetChanged(int iChanged);
+    virtual int		Changed(void)		{ return changed; }
 
     virtual int		DoCommand(int cmd) = 0;
 
@@ -32,6 +35,9 @@ protected:
     
     const char*		title;
     int			width;
+
+private:
+    int			changed : 1;
 };
 
 
