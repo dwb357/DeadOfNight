@@ -49,4 +49,15 @@ create CGuild
 	eject	5
 	entry	50	
 end
-
+create CGuild
+	number 11
+	name	"The Rebels"
+	master 	"Delmir"
+	sponsor	"Smith"
+	max	6
+	enlist	4
+	level 	4
+	eject	5
+	entry	40
+	abbrev "Reb"
+end
