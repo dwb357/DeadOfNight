@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/12 21:06:57 $
-*  $Revision: 1.84.2.3 $
+*  $Date: 2002/11/14 05:54:19 $
+*  $Revision: 1.84.2.4 $
 */
 
 #include "system.h"
@@ -954,7 +954,7 @@ obj_data::obj_data(DOMElement* node)
 
 DOMElement* obj_data::buildDOM(DOMDocument* doc)
 {
-    if(cost_per_day <= 0)
+    if(cost_per_day < 0)
 	return NULL;
 
     DOMElement*	obj = doc->createElement(objEltName);
