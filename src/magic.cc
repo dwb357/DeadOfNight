@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/18 23:18:42 $
-*  $Revision: 1.36 $
+*  $Date: 1996/04/19 03:40:21 $
+*  $Revision: 1.37 $
 ************************************************************************* */
 
 #include "config.h"
@@ -214,13 +214,17 @@ void area_affect(int level, int dam, struct char_data *ch,
     {
 	vict = nch;
 	nch = vict->next_in_room;
-	if(ch!=vict && !in_group(ch,vict)) {
+	if(ch!=vict && !in_group(ch,vict)) 
+	{
 	    int done = dam;
 		 
 	    if(IS_IMMORTAL(vict))
 		send_to_char(
 			     "Some puny mortal tries to hurt you.\n\r", vict);
-	    else {
+	    else 
+	    {
+		StartFight(ch, vict, 0);
+
 		if(spell == SPELL_LAVA_STORM)
 		    web_fire_affect(ch, vict);
 		if(!damage(ch, vict, done, spell, NULL)) 

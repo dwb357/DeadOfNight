@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/04/18 23:18:47 $
-*  $Revision: 1.17 $
+*  $Date: 1996/04/19 03:40:22 $
+*  $Revision: 1.18 $
  */
 
 #include "config.h"
@@ -570,7 +570,7 @@ struct spell_info spell_list[] =
           { 41, 0, 0, 0, 0, 0, 0, 0, 0 }},
     { "stone fist", SPELL_STONE_FIST, 12, WHILE_STANDING, 10,
           cast_stone_fist, logic_stone_fist, pre_stone_fist,
-          TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
+          TAR_CHAR_ROOM | TAR_DEFAULT_SELF | TAR_SELF_ONLY,
           { 20, 0, 0, 0, 0, 0, 0, 0, 0 }},
 
 	      /* skills from here on down are mostly here to hold

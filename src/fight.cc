@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/18 23:18:41 $
-*  $Revision: 1.77 $
+*  $Date: 1996/04/19 03:40:20 $
+*  $Revision: 1.78 $
 */
 
 #include "config.h"
@@ -405,6 +405,13 @@ int thaco(struct char_data *ch)
 
 int StartFight(struct char_data* ch, struct char_data* opp, int verbose)
 {
+    if(opp == ch)
+    {
+	print_log("StartFight: %s hitting themselves",
+		  GET_NAME(ch));
+	return 0;
+    }
+    
     if(opp->attackers > 5 && (ch->fighting != opp->myIdent))
     {
 	if(verbose)
