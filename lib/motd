@@ -2,17 +2,15 @@ DEAD OF NIGHT NEWS                               Updated: 7 Oct 2001
 
 			    ** Changes **
 
-+  Fix mana usage of blessing.
++  Unbeaten paths lead to an undiscovered village.
 
-+  Bards should finally be able to actually track.
++  Fix mana usage of blessing.
 
 +  The much awaited legend list has arrived, try 'legendlist'.
 
-+  The shopkeepers strike has been ended.
-
 +  Paladin tracking skill should now work.  Druids now get track skill
    at level 18.  Druids now have an improved tracking range.  Minor
-   and Major Track spells are now self-only.
+   and Major Track spells are now self-only.  Bards also get track.
 
 +  Old news:  acapella works, turn undead works, scrapping moderated
 
