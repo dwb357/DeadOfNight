@@ -1,10 +1,25 @@
 /*
-*  $Author: thrytis $
-*  $Date: 1995/04/29 08:09:09 $
-*  $Revision: 2.30 $
+*  $Author: dwb $
+*  $Date: 1995/05/02 19:39:48 $
+*  $Revision: 1.2 $
 */
 
 #ifndef VNUM_H
+
+#define NEWBIE_LANTERN	1
+#define	NEWBIE_HELM	2
+#define	NEWBIE_DAGGER	3
+#define NEWBIE_S_SWORD	4
+#define NEWBIE_L_SWORD	5
+#define	NEWBIE_CLUB	6
+#define	NEWBIE_HAMMER	7
+#define	NEWBIE_SHIELD	8
+#define	NEWBIE_JACKET	9
+#define	NEWBIE_STUDDED	10
+#define	NEWBIE_SCALE	11
+#define	NEWBIE_BREAD	12
+#define	NEWBIE_CUP	13
+#define	NEWBIE_BAG	14
 
 /********************
   Used in hero.h
