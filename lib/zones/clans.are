@@ -700,7 +700,7 @@ D3
 S
 #7646
 Sherwood Chasm~
-Having climbed the stone you pause at a wondrous sight.  A chasm opens
+  Having climbed the stone you pause at a wondrous sight.  A chasm opens
 before you with a fallen log the only path across.  At the far side a
 large fellow with a mischievous grin invites you to cross.  The staff he
 idly twirls gives you pause.
@@ -717,7 +717,7 @@ D5
 S
 #7647
 Sherwood Glade~
-Having passed Little John you enter a clearing in a little valley which
+  Having passed Little John you enter a clearing in a little valley which
 has become a wonderful campsite.  Lounging about the campfire are a small
 band.  As they sit around the campfire some are eating, drinking, and you
 get the idea they spend hours lying about their mighty exploits.  The
@@ -743,7 +743,7 @@ A Solarian Guard stands here, carefully checking credentials.~
 this guy just to get out of some lousy rose garden.
 ~
 65562 33554564 1000 A 6
-75 -20 -20 4300 8d8+50
+75 -54 -54 75d8+3960 8d8+39
 0 0
 7 7 4 0 526336 0
 P
@@ -759,8 +759,8 @@ The mage Banfiz cheerily greets you.
 the hauned look in his eyes you feel certain he has an evil twin
 somewhere in the realms.
 ~
-2 0 1000 A 2
-50 -30 -20 3400 4d8+40
+2 0 1000 A 5
+50 -29 -29 50d8+1721 5d8+28
 20000 0
 7 7 1
 P
@@ -775,8 +775,8 @@ A swarthy bartender is here.
   This swarthy gentleman has the look of a retired seasoned adventurer
 about him, you feel it best if you didn't cause much of a scene tonight.
 ~
-2 0 1000 A 4
-50 -20 -20 50d8+1200 2d8+40
+2 0 1000 A 5
+50 -29 -29 50d8+1721 5d8+28
 10000 0
 7 7 1
 P
@@ -794,8 +794,8 @@ need is make the proper donation.  Ok, all you really need do is type
 cast.  He'll then deduct an appropriate amount from your cash and cast
 the spell.
 ~
-2 0 1000 A 3
-41 -20 -20 40d8+1100 2d8+25
+2 0 1000 A 5
+41 -20 -20 41d8+1138 5d8+19
 100 0
 7 7 1
 P
@@ -810,8 +810,8 @@ Brother Henry is patiently awaiting your request.
   Dressed in the typical brown monks habit, Brother Henry looks to be a
 most patient and helpful chap.
 ~
-2 0 1000 A 1
-25 0 0 100 1d8+15
+2 0 1000 A 3
+25 -4 -4 25d8+396 3d8+12
 0 0
 6 6 1
 P
@@ -823,7 +823,7 @@ Van Helsing stands here guarding the ZHA's from intruders.
 ~
 ~
 3 0 0 A 1
-10 15 15 10d8+20 1d8+10
+10 11 11 10d8+41 1d8+6
 0 0
 7 7 1
 P
@@ -835,8 +835,8 @@ Lom hobbles about.~
   You see an old man nearly stooped over double.  He uses a cane with a
 skull on it to help himself around the room.
 ~
-2 134217728 -1000 A 0
-50 20 20 100d16 5d8
+2 134217728 -1000 A 5
+50 -29 -29 50d8+1721 5d8+28
 5400 65003
 7 7 4 0 2048 0
 P
@@ -853,7 +853,7 @@ A withered old man wanders about.~
   You see a short, wrinkled old man.
 ~
 2 134217728 -1000 A 2
-20 20 20 25d16 10d8
+20 1 1 20d8+241 2d8+11
 -1 2312 143002 1
 7 7 4 0 2048 0
 P
@@ -864,8 +864,8 @@ the baker~
 The Baker Stands here baking.~
   A man stands here wearing a tall white hat.  He has flour on his face.
 ~
-2 0 -1000 A 0
-10 20 20 10d16 5d8
+2 0 -1000 A 1
+10 11 11 10d8+41 1d8+6
 1832 56000
 7 7 4 0 2048 0
 P
@@ -878,8 +878,8 @@ A tall slender woman stands here talking to the guests.
 ~
   You see a tall slender woman.
 ~
-2 0 -1000 A 0
-10 20 20 10d16 5d8
+2 0 -1000 A 1
+10 11 11 10d8+41 1d8+6
 1002 56000
 7 7 5 0 2048 0
 P
@@ -892,8 +892,8 @@ The bartender is pouring drinks for your fellow clansmen.
   The bartender is faithfully pouring drinks for you and your fellow
 clansmen.
 ~
-2 0 -1000 A 0
-10 20 20 10d16 5d8
+2 0 -1000 A 1
+10 11 11 10d8+41 1d8+6
 -1 1251 56000 2
 7 7 5 0 2048 0
 P
@@ -905,8 +905,8 @@ A huge Guard stands here asking for your identification.
 ~
   You see a huge man towering over you.  He is asking you for your papers
 and you feel that you had better oblige him.~
-6 33816580 -1000 A 4
-75 -20 -20 4250 8D8+50
+6 33816580 -1000 A 6
+75 -54 -54 75d8+3960 8d8+39
 5400 1000000
 7 7 3 0 527360 0
 P
@@ -921,8 +921,8 @@ A Diablo watchman keeps an eye out for intruders.
   You see a short stout dwarf scanning the crowd.  He looks mean and
 you're glad you are a clan member and not an intruder.
 ~
-76 33817088 -1000 A 2
-25 -8 -8 1800 4d4+15
+76 33817088 -1000 A 3
+25 -4 -4 25d8+396 3d8+12
 -1 1200 300000 2
 7 7 4 0 2048 0
 S
@@ -935,8 +935,8 @@ The Diablo Repair man stands here repairing something.
   You look at a tall man with nimble fingers.  He is fixing someone's
 armor.
 ~
-67 0 -1000 A 4
-50 -20 -20 300d16 6d6+50
+67 0 -1000 A 5
+50 -29 -29 50d8+1721 5d8+28
 3214 1000000
 7 7 1
 P
@@ -952,10 +952,10 @@ A very young yellow dragon is chained in the corner.
 ~
 It is small and young and looks very scared to be here.
 ~
-0 32768 -500 A 0
-6 15 16 29 1d1+4
+0 32768 -500 A 1
+6 15 15 6d8+2 1d8+2
 -1 6000 1000 24
-8 8 1
+7 7 1
 P
 BreathWeapon
 #7615
@@ -965,10 +965,10 @@ A small purple dragon is cowering in the corner.
 ~
 She looks scared to be here.
 ~
-0 32768 0 A 0
-6 15 16 29 1d1+4
+0 32768 0 A 1
+6 15 15 6d8+2 1d8+2
 -1 6000 1000 24
-8 8 2
+7 7 2
 P
 BreathWeapon
 #7616
@@ -978,14 +978,14 @@ A very small bronze dragon is chained to the wall.
 ~
 You look at a small bronze dragon cowering in the corner.
 ~
-0 32768 500 A 0
-7 14 15 40 1d1+5
+0 32768 500 A 1
+7 14 14 7d8+10 1d8+3
 -1 7000 2000 24
-8 8 2
+7 7 2
 P
 BreathWeapon
 #7617
-Large man Little John Guard~
+large man little john guard merry men~
 a large man~
 A large man stands here twirling a staff.
 ~
