@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/16 00:05:43 $
-*  $Revision: 1.88 $
+*  $Date: 1998/02/17 03:53:13 $
+*  $Revision: 1.89 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1443,10 +1443,15 @@ void spell_refresh(byte level, struct char_data *ch, int type,
 void spell_track(byte level, struct char_data *ch, int type,
                  struct char_data *victim, int major)
 {
+    int skill = major ? SPELL_MAJOR_TRACK : SPELL_MINOR_TRACK;
+
     assert(ch && victim);
     assert(level >= 0);
 
-    MakeAffect(ch, victim, type, major ? SPELL_MAJOR_TRACK : SPELL_MINOR_TRACK,
+    if(affected_by_spell(ch, skill))
+	return;
+
+    MakeAffect(ch, victim, type, skill,
 	       level / 10, major ? 2 : 1,
 	       APPLY_NONE, 0, 0, APPLY_LAST);
       
