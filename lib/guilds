@@ -16,3 +16,10 @@ create CGuild
 	master		"Jaymes"
 	entry		15
 end
+create CGuild
+	number		4
+	name		"Mystic"
+	master		"Taim"
+	entry		15
+	max		7
+end
