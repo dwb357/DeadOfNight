@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:21:12 $
-*  $Revision: 1.152.2.3 $
+*  $Date: 2002/01/14 06:20:35 $
+*  $Revision: 1.153 $
 ************************************************************************* */
 
 #include "config.h"
@@ -529,6 +529,8 @@ void spell_create_water(byte level, char_data *ch, int type,
     room = tmp_obj->value[0] - tmp_obj->value[1];
     if(level > room)
 	level = room;
+    if (tmp_obj->value[1]==0)
+        name_to_drinkcon(tmp_obj);
     tmp_obj->value[1] += level;
 }
 
