@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/12/12 13:30:40 $
-*  $Revision: 1.242 $
+*  $Date: 2002/12/28 09:45:49 $
+*  $Revision: 1.243 $
 ************************************************************************* */
 
 #include "system.h"
@@ -2114,7 +2114,7 @@ void do_set(COMMAND_ARGS) {
         update_pos(mob);
         update_regens(mob, updateHP);
     } else if (is_abbrev(field, "tohit")) {
-        mob->damroll=atoi(parmstr);
+        mob->hitroll=atoi(parmstr);
     } else if (is_abbrev(field, "todam")) {
         mob->damroll=atoi(parmstr);
     } else if (is_abbrev(field, "armorclass")) {
