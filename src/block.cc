@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/14 05:30:56 $
-*  $Revision: 1.20.2.2 $
+*  $Date: 1997/06/14 05:43:05 $
+*  $Revision: 1.21 $
 */
 #include "config.h"
 
@@ -243,10 +243,10 @@ int blocker(struct char_data *targ, struct char_data* ch,
 	{ 6663,  6669,  NORTH, camelot_block },
 
 	/* clan blockers */
-	{ 7600,  7607,  WEST,  clan_block },	// solarian
-	{ 7605,  7609,  WEST,  clan_block },	// zha
-	{ 7611,  7619,  NORTH, diablo_block },	// diablo
-	{ 7617,  7646,  WEST,  clan_block },	// sherwood
+	{ 7050,  7057,  WEST,  clan_block },	// solarian
+	{ 7080,  7080,  WEST,  clan_block },	// zha
+	{ 7115,  7112,  NORTH, diablo_block },	// diablo
+	{ 7617,  7646,  WEST,  clan_block },	// merry men
 
 	{ 0, 0, 0, NULL }
     };
