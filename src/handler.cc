@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:50 $
-*  $Revision: 1.76 $
+*  $Author: dwb $
+*  $Date: 2002/10/20 02:17:41 $
+*  $Revision: 1.77 $
  ************************************************************************* */
 
 #include "system.h"
@@ -52,277 +52,277 @@ void game_data::affect_modify(byte loc, long mod, long bitv, bool add) {
 
 void char_data::affect_modify(byte loc, long mod,
                    long bitv, bool add) {
-        switch(loc) {
-        case APPLY_RESIST:
-            if (add)
-                SET_BIT(resist, mod);
-            else
-                REMOVE_BIT(resist, mod);
-            break;
+    switch(loc) {
+    case APPLY_RESIST:
+	if (add)
+	    SET_BIT(resist, mod);
+	else
+	    REMOVE_BIT(resist, mod);
+	break;
 
-        case APPLY_SUSC:
-            if (add)
-                SET_BIT(susc, mod);
-            else
-                REMOVE_BIT(susc, mod);
-            break;
+    case APPLY_SUSC:
+	if (add)
+	    SET_BIT(susc, mod);
+	else
+	    REMOVE_BIT(susc, mod);
+	break;
 
-        case APPLY_IMMUNE:
-            if (add)
-                SET_BIT(immune, mod);
-            else
-                REMOVE_BIT(immune, mod);
-            break;
+    case APPLY_IMMUNE:
+	if (add)
+	    SET_BIT(immune, mod);
+	else
+	    REMOVE_BIT(immune, mod);
+	break;
 
-        case APPLY_SPELL:
-            if (add)
-                SET_BIT(affected_by, mod);
-            else
-                REMOVE_BIT(affected_by, mod);
-            break;
+    case APPLY_SPELL:
+	if (add)
+	    SET_BIT(affected_by, mod);
+	else
+	    REMOVE_BIT(affected_by, mod);
+	break;
 
-        case APPLY_SEX:
-            GET_SEX(this) = (!(sex-1))+1;
-            break;
+    case APPLY_SEX:
+	GET_SEX(this) = (!(sex-1))+1;
+	break;
 
-        case APPLY_ATTACK_TYPE:
-            attack_type = add ? mod : 0;
-            break;
+    case APPLY_ATTACK_TYPE:
+	attack_type = add ? mod : 0;
+	break;
 
-        case APPLY_SKILL: {
-                int skill, amt;
+    case APPLY_SKILL: {
+	int skill, amt;
 
-                if(skills.empty())
-                    return;
-                skill = (mod >> 16) & 0xffff;
-                amt = mod & 0xffff;
-                if(skill < 0 || skill > MAX_SKILLS)
-                    print_log("bad skill apply: %d %d", skill, mod);
-		else
-		    ADD_SKILL(this, skill, add ? amt : -amt);
-            }
-            break;
+	if(skills.empty())
+	    return;
+	skill = (mod >> 16) & 0xffff;
+	amt = mod & 0xffff;
+	if(skill < 0 || skill > MAX_SKILLS)
+	    print_log("bad skill apply: %d %d", skill, mod);
+	else
+	    ADD_SKILL(this, skill, add ? amt : -amt);
+    }
+	break;
 
-        default:
-            if (add) {
-                SET_BIT(affected_by, bitv);
-            }
-            else {
-                REMOVE_BIT(affected_by, bitv);
-                mod = -mod;
-            }
+    default:
+	if (add) {
+	    SET_BIT(affected_by, bitv);
+	}
+	else {
+	    REMOVE_BIT(affected_by, bitv);
+	    mod = -mod;
+	}
 
-            if(bitv & AFF_PARALYSIS)
-                update_pos(this);
+	if(bitv & AFF_PARALYSIS)
+	    update_pos(this);
 
-            switch(loc) {
-            case APPLY_NONE:
-            case APPLY_WEAPON_SPELL:
-            case APPLY_EAT_SPELL:
-            case APPLY_CLASS:
-            case APPLY_LEVEL:
-            case APPLY_GOLD:
-            case APPLY_EXP:
-                break;
+	switch(loc) {
+	case APPLY_NONE:
+	case APPLY_WEAPON_SPELL:
+	case APPLY_EAT_SPELL:
+	case APPLY_CLASS:
+	case APPLY_LEVEL:
+	case APPLY_GOLD:
+	case APPLY_EXP:
+	    break;
 
-            case APPLY_STR:
-                abilities.str += mod;
-                break;
+	case APPLY_STR:
+	    abilities.str += mod;
+	    break;
 
-            case APPLY_DEX:
-                abilities.dex += mod;
-                break;
+	case APPLY_DEX:
+	    abilities.dex += mod;
+	    break;
 
-            case APPLY_INT:
-                abilities.intel += mod;
-                break;
+	case APPLY_INT:
+	    abilities.intel += mod;
+	    break;
 
-            case APPLY_WIS:
-                abilities.wis += mod;
-                break;
+	case APPLY_WIS:
+	    abilities.wis += mod;
+	    break;
 
-            case APPLY_CON:
-                abilities.con += mod;
-                break;
+	case APPLY_CON:
+	    abilities.con += mod;
+	    break;
 
-            case APPLY_AGE:
-                birth -= SECS_PER_MUD_YEAR*mod;
-                break;
+	case APPLY_AGE:
+	    birth -= SECS_PER_MUD_YEAR*mod;
+	    break;
 
-            case APPLY_CHAR_WEIGHT:
-                GET_WEIGHT(this) += mod;
-                break;
+	case APPLY_CHAR_WEIGHT:
+	    GET_WEIGHT(this) += mod;
+	    break;
 
-            case APPLY_CHAR_HEIGHT:
-                GET_HEIGHT(this) += mod;
-                break;
+	case APPLY_CHAR_HEIGHT:
+	    GET_HEIGHT(this) += mod;
+	    break;
 
-            case APPLY_MANA:
-                max_mana += mod;
-                if(mana > GET_MAX_MANA(this))
-                    mana = GET_MAX_MANA(this);
-                break;
+	case APPLY_MANA:
+	    max_mana += mod;
+	    if(mana > GET_MAX_MANA(this))
+		mana = GET_MAX_MANA(this);
+	    break;
 
-            case APPLY_HIT:
-                max_hit += mod;
-                if(hit > GET_MAX_HIT(this))
-                    hit = GET_MAX_HIT(this);
-                if(mod < 0 && add) {
-                        update_pos(this);
-                        if(GET_POS(this) == POSITION_DEAD) {
-                            die(this);
-                            return;
-                        }
-                    }
-                else if(hit < -10)
-                    hit = -9;
-                update_pos(this);
-                break;
+	case APPLY_HIT:
+	    max_hit += mod;
+	    if(hit > GET_MAX_HIT(this))
+		hit = GET_MAX_HIT(this);
+	    if(mod < 0 && add) {
+		update_pos(this);
+		if(GET_POS(this) == POSITION_DEAD) {
+		    die(this);
+		    return;
+		}
+	    }
+	    else if(hit < -10)
+		hit = -9;
+	    update_pos(this);
+	    break;
 
-            case APPLY_MOVE:
-                max_move += mod;
-                if(move > GET_MAX_MOVE(this))
-                    move = GET_MAX_MOVE(this);
-                break;
+	case APPLY_MOVE:
+	    max_move += mod;
+	    if(move > GET_MAX_MOVE(this))
+		move = GET_MAX_MOVE(this);
+	    break;
 
-            case APPLY_AC:
-                armor += mod;
-                break;
+	case APPLY_AC:
+	    armor += mod;
+	    break;
 
-            case APPLY_HITROLL:
-                GET_HITROLL(this) += mod;
-                break;
+	case APPLY_HITROLL:
+	    GET_HITROLL(this) += mod;
+	    break;
 
-            case APPLY_DAMROLL:
-                damroll += mod;
-                break;
+	case APPLY_DAMROLL:
+	    damroll += mod;
+	    break;
 
-            case APPLY_SAVING_PARA:
-                apply_saving_throw[0] += mod;
-                break;
+	case APPLY_SAVING_PARA:
+	    apply_saving_throw[0] += mod;
+	    break;
 
-            case APPLY_SAVING_ROD:
-                apply_saving_throw[1] += mod;
-                break;
+	case APPLY_SAVING_ROD:
+	    apply_saving_throw[1] += mod;
+	    break;
 
-            case APPLY_SAVING_PETRI:
-                apply_saving_throw[2] += mod;
-                break;
+	case APPLY_SAVING_PETRI:
+	    apply_saving_throw[2] += mod;
+	    break;
 
-            case APPLY_SAVING_BREATH:
-                apply_saving_throw[3] += mod;
-                break;
+	case APPLY_SAVING_BREATH:
+	    apply_saving_throw[3] += mod;
+	    break;
 
-            case APPLY_SAVING_SPELL:
-                apply_saving_throw[4] += mod;
-                break;
+	case APPLY_SAVING_SPELL:
+	    apply_saving_throw[4] += mod;
+	    break;
 
-            case APPLY_SAVE_ALL: {
-                    for (int i=0;i<=4;i++)
-                        apply_saving_throw[i] += mod;
-                }
-                break;
+	case APPLY_SAVE_ALL: {
+	    for (int i=0;i<=4;i++)
+		apply_saving_throw[i] += mod;
+	}
+	    break;
 
-            case APPLY_HITNDAM:
-                GET_HITROLL(this) += mod;
-                damroll += mod;
-                break;
+	case APPLY_HITNDAM:
+	    GET_HITROLL(this) += mod;
+	    damroll += mod;
+	    break;
 
-            case APPLY_BACKSTAB:
-		ADD_SKILL(this, SKILL_BACKSTAB, mod);
-                break;
+	case APPLY_BACKSTAB:
+	    ADD_SKILL(this, SKILL_BACKSTAB, mod);
+	    break;
 
-            case APPLY_KICK:
-		ADD_SKILL(this, SKILL_KICK, mod);
-                break;
+	case APPLY_KICK:
+	    ADD_SKILL(this, SKILL_KICK, mod);
+	    break;
 
-            case APPLY_SNEAK:
-		ADD_SKILL(this, SKILL_SNEAK, mod);
-                break;
+	case APPLY_SNEAK:
+	    ADD_SKILL(this, SKILL_SNEAK, mod);
+	    break;
 
-            case APPLY_HIDE:
-		ADD_SKILL(this, SKILL_HIDE, mod);
-                break;
+	case APPLY_HIDE:
+	    ADD_SKILL(this, SKILL_HIDE, mod);
+	    break;
 
-            case APPLY_BASH:
-		ADD_SKILL(this, SKILL_BASH, mod);
-                break;
+	case APPLY_BASH:
+	    ADD_SKILL(this, SKILL_BASH, mod);
+	    break;
 
-            case APPLY_PICK:
-		ADD_SKILL(this, SKILL_PICK_LOCK, mod);
-                break;
+	case APPLY_PICK:
+	    ADD_SKILL(this, SKILL_PICK_LOCK, mod);
+	    break;
 
-            case APPLY_STEAL:
-		ADD_SKILL(this, SKILL_STEAL, mod);
-                break;
+	case APPLY_STEAL:
+	    ADD_SKILL(this, SKILL_STEAL, mod);
+	    break;
 
-            case APPLY_TRACK:
-                ADD_SKILL(this, SKILL_HUNT, mod);
-                break;
+	case APPLY_TRACK:
+	    ADD_SKILL(this, SKILL_HUNT, mod);
+	    break;
 
-            case APPLY_RIDE:
-		ADD_SKILL(this, SKILL_RIDE, mod);
-                break;
+	case APPLY_RIDE:
+	    ADD_SKILL(this, SKILL_RIDE, mod);
+	    break;
 
-            case APPLY_NUM_DICE:
-                damnodice += mod;
-                break;
+	case APPLY_NUM_DICE:
+	    damnodice += mod;
+	    break;
 
-            case APPLY_SIZE_DICE:
-                damsizedice += mod;
-                break;
+	case APPLY_SIZE_DICE:
+	    damsizedice += mod;
+	    break;
 
-            case APPLY_BHD:
-                damnodice += mod;
-                damsizedice += mod;
-                break;
+	case APPLY_BHD:
+	    damnodice += mod;
+	    damsizedice += mod;
+	    break;
 
-            case APPLY_SPEED:
-                mult_att += mod;
-                break;
+	case APPLY_SPEED:
+	    mult_att += mod;
+	    break;
 
-            case APPLY_MANA_REGEN:
-                regen_mana += mod;
-                update_regens(this, updateMana);
-                break;
+	case APPLY_MANA_REGEN:
+	    regen_mana += mod;
+	    update_regens(this, updateMana);
+	    break;
 
-            case APPLY_HIT_REGEN:
-                regen_hit += mod;
-                update_regens(this, updateHP);
-                break;
+	case APPLY_HIT_REGEN:
+	    regen_hit += mod;
+	    update_regens(this, updateHP);
+	    break;
 
-            case APPLY_MOVE_REGEN:
-                regen_move += mod;
-                update_regens(this, updateMove);
-                break;
+	case APPLY_MOVE_REGEN:
+	    regen_move += mod;
+	    update_regens(this, updateMove);
+	    break;
 
-            case APPLY_THIRST:
-                if(add)
-                    conditions[THIRST] = mod;
-                else
-                    conditions[THIRST] = 0;
-                break;
+	case APPLY_THIRST:
+	    if(add)
+		conditions[THIRST] = mod;
+	    else
+		conditions[THIRST] = 0;
+	    break;
 
-            case APPLY_HUNGER:
-                if(add)
-                    conditions[FULL] = mod;
-                else
-                    conditions[FULL] = 0;
-                break;
+	case APPLY_HUNGER:
+	    if(add)
+		conditions[FULL] = mod;
+	    else
+		conditions[FULL] = 0;
+	    break;
 
-            case APPLY_DRUNK:
-                if(add)
-                    conditions[DRUNK] = mod;
-                else
-                    conditions[DRUNK] = 0;
-                break;
+	case APPLY_DRUNK:
+	    if(add)
+		conditions[DRUNK] = mod;
+	    else
+		conditions[DRUNK] = 0;
+	    break;
 
-            default: {
-                    print_log("bad apply: %s: %d", GET_NAME(this), loc);
-                }
-                break;
-            } /* switch */
-        }
+	default: {
+	    print_log("bad apply: %s: %d", GET_NAME(this), loc);
+	}
+	    break;
+	} /* switch */
+    }
 }
 
 void room_data::affect_modify(byte loc, long mod,
