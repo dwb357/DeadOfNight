@@ -1,6 +1,6 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/11 04:06:38 $
+*  $Date: 1997/12/12 03:26:16 $
 *  $Revision: 1.37 $
 */
 
@@ -497,6 +497,9 @@ public:
 		}
 	    }
 	}
+    }
+
+    ~receptionist_object(void) {
     }
 
     virtual bool command(struct char_data *targ, 
