@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:07:23 $
+*  $Revision: 1.20 $
 */
 
 #include <map>
@@ -121,11 +121,11 @@ bool spell_target(char_data* ch,
                   int bits, const char* args,
                   game_data** target);
 
-inline int CanLearn(char_data* ch, spell_info* spell) {
-    return spell ? spell->CanLearn(ch) : FALSE;
+inline bool CanLearn(char_data* ch, spell_info* spell) {
+    return spell ? spell->CanLearn(ch) : false;
 }
 
-inline int CanLearn(char_data* ch, int spellNo) {
+inline bool CanLearn(char_data* ch, int spellNo) {
     return CanLearn(ch, spell_info::SpellByNumber(spellNo));
 }
 

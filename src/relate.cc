@@ -1,9 +1,9 @@
 /*
  * Copr. 1996-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:04:50 $
+*  $Revision: 1.52 $
  */
 
 #include "system.h"
@@ -31,7 +31,6 @@
 #include "occur.h"
 #include "timers.h"
 #include "periodic.h"
-#include "actor.h"
 #include "sound.h"
 #include "mobact.h"
 #include "ringlog.h"
@@ -106,7 +105,7 @@ public:
             }
         }
 
-        queue(next_pulse(PULSE_SOUND), TRUE);
+        queue(next_pulse(PULSE_SOUND), true);
     }
 };
 
@@ -128,15 +127,10 @@ public:
 
         strncpy(died, GET_NAME(m),sizeof(died));
 
-        BEGIN_ACTOR(m) {
-            mobile_activity(m);
-        }
-        ACTOR_FAILED
-        {
+        mobile_activity(m);
+        m = mob();
+        if (m==NULL)
             ring_log(0, "%s: died in mobact\n", died);
-            m = NULL;
-        }
-        END_ACTOR;
 
         if(m)
             queue_mobile_activity(m);
@@ -187,7 +181,7 @@ public:
 
     void requeue(void) {
         obj_data* j = obj();
-        queue(next_pulse(j->value[0]), TRUE);
+        queue(next_pulse(j->value[0]), true);
     }
 };
 
@@ -225,10 +219,7 @@ void purge_mobiles(void) {
 
     while(!character_list.empty()) {
         ch = character_list.front();
-        BEGIN_ACTOR(ch) {
-            extract_char(ch);
-        }
-        END_ACTOR;
+        extract_char(ch);
         if (ch==character_list.front())
             character_list.pop_front();
     }
@@ -286,10 +277,9 @@ void char_from_world(char_data* ch) {
 void purge_objects(void) {
     obj_data*	obj;
 
-    EACH_OBJECT(obj) {
+    EACH_OBJECT(obj) 
         fprintf(stderr, "Undeleted object: %s\n", OBJ_NAME(obj).c_str());
         extract_obj(obj);
-    }
     END;
 
     obj_index.kill();
@@ -299,13 +289,12 @@ void purge_objects(void) {
 obj_data *get_obj_num(int nr) {
     obj_data *i;
 
-    EACH_OBJECT(i) {
+    EACH_OBJECT(i) 
         if (i->item_number == nr)
             return i;
-    }
     END;
 
-    return 0;
+    return NULL;
 }
 
 
@@ -344,8 +333,8 @@ int next_mobile_activity(char_data* mob) {
         flags = flags != ACT_AGGRESSIVE;
 
         CHAR_IN_GDLIST(targ, rp->people)
-        if((targ != mob) && (flags || IS_PC(targ)))
-            return MOBILE_TIME;
+            if((targ != mob) && (flags || IS_PC(targ)))
+                return MOBILE_TIME;
         END;
     }
 
@@ -390,7 +379,7 @@ void queue_mobile_activity(char_data* mob) {
     FindTypedEvent(mob->timers[ACTIVITY_TIMER], temp);
     /* if we're not queued, go ahead and queue it */
     if(temp && !temp->queued())
-        temp->queue(next_pulse(when), TRUE);
+        temp->queue(next_pulse(when), true);
 }
 
 void cancel_mobile_activity(char_data* mobile) {
@@ -461,7 +450,7 @@ public:
         }
 
         if(IS_SET(rp->tele_mask, TELE_RANDOM))
-            queue(next_pulse(number(1, 10) * 100), TRUE);
+            queue(next_pulse(number(1, 10) * 100), true);
         else {
 kill_event:
             delete this;
@@ -531,25 +520,25 @@ clear_river:
             snprintf(buf, sizeof(buf),  "You drift %s\n\r", (const char*) dirs[rd]);
 
             CHAR_IN_GDLIST(ch, rp->people)
-            if(MOUNTED(ch) ||	/* wait for mount */
-                    IS_AFFECTED(ch, AFF_FLYING)) /* flyers don't drift */
-                continue;
+                if(MOUNTED(ch) ||	/* wait for mount */
+                         IS_AFFECTED(ch, AFF_FLYING)) /* flyers don't drift */
+                    continue;
 
-            for(c = ch ; c ; c = FindChar(RIDDEN(c))) {
-                if(c->fighting) /* stop combat */
-                    stop_fighting(c);
+                for(c = ch ; c ; c = FindChar(RIDDEN(c))) {
+                    if(c->fighting) /* stop combat */
+                        stop_fighting(c);
 
-                send_to_char(buf, c);
+                    send_to_char(buf, c);
 
-                char_from_room(c);
-                char_to_room(c, targ);
-                do_look(c, "", 15);
-            }
+                    char_from_room(c);
+                    char_to_room(c, targ);
+                    do_look(c, "", 15);
+                }
             END;
         }
 
         if(!rp->people.empty()||!rp->contents.empty())	/* if anything still in room resched */
-            queue(next_pulse(rp->river_speed), TRUE);
+            queue(next_pulse(rp->river_speed), true);
         else {
 kill_event:
             delete this;
@@ -574,7 +563,7 @@ void queue_teleports(room_data* rp, char_data* ch) {
 
             event_t* temp = new tele_event_t(rp->number);
             rp->tele_event = temp->EventIdent();
-            temp->queue(when, TRUE);
+            temp->queue(when, true);
         }
 
         if(!rp->river_event &&
@@ -585,7 +574,7 @@ void queue_teleports(room_data* rp, char_data* ch) {
 
             event_t* temp = new river_event_t(rp->number);
             rp->river_event = temp->EventIdent();
-            temp->queue(when, TRUE);
+            temp->queue(when, true);
         }
     }
 }
@@ -602,7 +591,7 @@ void queue_teleports(room_data* rp, obj_data* obj) {
                 when = next_pulse(rp->tele_time);
             event_t* temp = new tele_event_t(rp->number); 
             rp->tele_event = temp->EventIdent();
-            temp->queue(when, TRUE);
+            temp->queue(when, true);
         }
 
         if(!rp->river_event &&
@@ -612,7 +601,7 @@ void queue_teleports(room_data* rp, obj_data* obj) {
             when = next_pulse(rp->river_speed);
             event_t* temp = new river_event_t(rp->number);
             rp->river_event = temp->EventIdent();
-            temp->queue(when, TRUE);
+            temp->queue(when, true);
         }
     }
 }
@@ -631,7 +620,7 @@ public:
 
             delete this;
         } else
-            queue(next_pulse(30), TRUE);
+            queue(next_pulse(30), true);
     }
 
 private:
@@ -818,13 +807,13 @@ void affected_type::transfer(game_data* to, game_data* from) {
 void affected_type::affect(void) {
     for(int i = 0 ; i < m_count ; ++i)
         holder()->affect_modify(m_affs[i].m_location, m_affs[i].m_modifier,
-                      m_affs[i].m_bitvector, TRUE);
+                      m_affs[i].m_bitvector, true);
 }
 
 void affected_type::unaffect(void) {
     for(int i = 0 ; i < m_count ; ++i)
         holder()->affect_modify(m_affs[i].m_location, m_affs[i].m_modifier,
-                      m_affs[i].m_bitvector, FALSE);
+                      m_affs[i].m_bitvector, false);
 }
 
 void affected_type::modifier(int i, dword nval) {
@@ -865,7 +854,7 @@ void affected_type::show_expire(void) {
 void affected_type::do_expire(void) {}
 
 void affected_type::requeue(void) {
-    queue(next_pulse(PULSE_PER_MUD_HOUR), TRUE);
+    queue(next_pulse(PULSE_PER_MUD_HOUR), true);
 }
 
 /* some ultra nifty stuff here */

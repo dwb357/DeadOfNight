@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/08 05:46:44 $
-*  $Revision: 1.44 $
+*  $Author: dwb $
+*  $Date: 2002/11/08 19:21:23 $
+*  $Revision: 1.45 $
 */
 #include "system.h"
 
@@ -39,46 +39,46 @@
 ******************************************************************** */
 
 
-int soap(obj_data* targ, char_data *ch,
+bool soap(obj_data* targ, char_data *ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *t;
     obj_data *obj;
     char dummy[MAX_INPUT_LENGTH], name[MAX_INPUT_LENGTH], *argument;
 
     if (type != occurCommand || cmd != 172)
-        return(FALSE);
+        return false;
 
     if((obj = FindObject(ch->equipment[WEAR_OFFHAND])) != targ)
-        return FALSE;
+        return false;
 
     argument = one_argument((char *) arg, dummy);
     if(!(*dummy))
-        return(FALSE);
+        return false;
     only_argument(argument, name);
     if(!(*name))
-        return(FALSE);
+        return false;
 
     if (!(t = get_char_room_vis(ch, name)))
-        return(FALSE);
+        return false;
 
     if (affected_by_spell(t,SPELL_WEB)) {
         affect_from_char(t,SPELL_WEB);
-        act("$n washes some webbing off $N with $p.",TRUE,ch,obj,t,TO_ROOM);
-        act("You wash some webbing off $N with $p.",FALSE,ch,obj,t,TO_CHAR);
+        act("$n washes some webbing off $N with $p.",true,ch,obj,t,TO_ROOM);
+        act("You wash some webbing off $N with $p.",false,ch,obj,t,TO_CHAR);
     } else {
-        act("$n gives $N a good lathering with $p.",TRUE,ch,obj,t,TO_ROOM);
-        act("You give $N a good lathering with $p.",FALSE,ch,obj,t,TO_CHAR);
+        act("$n gives $N a good lathering with $p.",true,ch,obj,t,TO_ROOM);
+        act("You give $N a good lathering with $p.",false,ch,obj,t,TO_CHAR);
     }
 
     obj->value[0]--;
     if(!obj->value[0]) {
-        act("That used up $p.",FALSE,ch,obj,t,TO_CHAR);
+        act("That used up $p.",false,ch,obj,t,TO_CHAR);
         extract_obj(obj);
     }
-    return FALSE;
+    return false;
 }
 
-int nodrop(obj_data* targ, char_data *ch,
+bool nodrop(obj_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     obj_data *obj, *i;
     char buf[MAX_INPUT_LENGTH], obj_name[MAX_INPUT_LENGTH];
@@ -89,7 +89,7 @@ int nodrop(obj_data* targ, char_data *ch,
     char_data* t = 0;
 
     if(type != occurCommand)
-        return FALSE;
+        return false;
 
     switch(cmd) {
     case 10:			/* Get */
@@ -98,12 +98,12 @@ int nodrop(obj_data* targ, char_data *ch,
     case 156:			/* Steal */
         break;
     default:
-        return FALSE;
+        return false;
     }
 
     argument = one_argument((char *) arg, obj_name);
     if (!*obj_name)
-        return FALSE;
+        return false;
 
     obj = NULL;
     do_all = false;
@@ -115,7 +115,7 @@ int nodrop(obj_data* targ, char_data *ch,
         strncpy(buf,obj_name, sizeof(buf));
         name = buf;
         if(!(num = get_number(&name)))
-            return FALSE;
+            return false;
     }
 
     /* Look in the room first, in get case */
@@ -139,29 +139,29 @@ int nodrop(obj_data* targ, char_data *ch,
     if(!obj)
         /* Don't bother with get anymore */
         if(cmd == 10)
-            return(FALSE);
+            return false;
 
     OBJ_IN_GDLIST(i, ch->carrying)
-    if (i->item_number>=0)
-        if (do_all || isname(name, OBJ_NAME(i)))
-            if(do_all || j == num) {
-                if (ObjHasProc(i, nodrop)) {
-                    obj = i;
-                    break;
-                } else if(!do_all)
-                    return FALSE;
-            } else
-                ++j;
+        if (i->item_number>=0)
+            if (do_all || isname(name, OBJ_NAME(i)))
+                if(do_all || j == num) {
+                    if (ObjHasProc(i, nodrop)) {
+                        obj = i;
+                        break;
+                    } else if(!do_all)
+                        return false;
+                } else
+                    ++j;
     END;
 
     /* Musta been something else */
     if(!obj)
-        return FALSE;
+        return false;
 
     if((cmd == 72) || (cmd == 156)) {
         only_argument(argument, vict_name);
         if((!*vict_name) || (!(t = get_char_room_vis(ch, vict_name))))
-            return FALSE;
+            return false;
     }
 
     switch(cmd) {
@@ -169,22 +169,22 @@ int nodrop(obj_data* targ, char_data *ch,
     case 10:
         if(!IS_IMMORTAL(ch)) {
             act("$p disintegrates when you try to pick it up!",
-                FALSE, ch, obj, 0, TO_CHAR);
+                false, ch, obj, 0, TO_CHAR);
             act("$n tries to get $p, but it disintegrates in his hand!",
-                FALSE, ch, obj, 0, TO_ROOM);
+                false, ch, obj, 0, TO_ROOM);
             extract_obj(obj);
             if(do_all)
-                return FALSE;
+                return false;
             else
-                return TRUE;
+                return true;
         } else
-            return FALSE;
+            return false;
 
     case 60:
         if(!IS_SET(obj->extra_flags,ITEM_NODROP)) {
             act("You drop $p to the ground, and it shatters!",
-                FALSE, ch, obj, 0, TO_CHAR);
-            act("$n drops $p, and it shatters!", FALSE, ch, obj, 0, TO_ROOM);
+                false, ch, obj, 0, TO_CHAR);
+            act("$n drops $p, and it shatters!", false, ch, obj, 0, TO_ROOM);
             i = make_object(OBJ_SCRAPS, VIRTUAL);
             snprintf(buf, sizeof(buf),  "Scraps from %s lie in a pile here.",
                      OBJ_SHORT(obj).c_str());
@@ -193,50 +193,50 @@ int nodrop(obj_data* targ, char_data *ch,
             obj_from_char(obj);
             extract_obj(obj);
             if(do_all)
-                return FALSE;
+                return false;
             else
-                return TRUE;
+                return true;
         } else
-            return FALSE;
+            return false;
 
     case 72:
         if(!IS_SET(obj->extra_flags,ITEM_NODROP)) {
             if(!IS_IMMORTAL(ch)) {
                 act("You try to give $p to $N, but it vanishes!",
-                    FALSE, ch, obj, t, TO_CHAR);
+                    false, ch, obj, t, TO_CHAR);
                 act("$N tries to give $p to you, but it fades away!",
-                    FALSE, t, obj, ch, TO_CHAR);
+                    false, t, obj, ch, TO_CHAR);
                 act("As $n tries to give $p to $N, it vanishes!",
-                    FALSE, ch, obj, t, TO_ROOM);
+                    false, ch, obj, t, TO_ROOM);
                 extract_obj(obj);
                 if(do_all)
-                    return FALSE;
+                    return false;
                 else
-                    return TRUE;
+                    return true;
             } else
-                return FALSE;
+                return false;
         } else
-            return FALSE;
+            return false;
 
     case 156:			/* Steal */
         if(!IS_SET(obj->extra_flags,ITEM_NODROP)) {
             act("You cannot seem to steal $p from $N.",
-                FALSE, ch, obj, t, TO_CHAR);
-            act("$N tried to steal something from you!",FALSE,t,obj,ch,TO_CHAR);
-            act("$N tried to steal something from $n!",FALSE,t,obj,ch,TO_ROOM);
-            return TRUE;
+                false, ch, obj, t, TO_CHAR);
+            act("$N tried to steal something from you!",false,t,obj,ch,TO_CHAR);
+            act("$N tried to steal something from $n!",false,t,obj,ch,TO_ROOM);
+            return true;
         } else
-            return FALSE;
+            return false;
 
     default:
-        return FALSE;
+        return false;
     }
 
-    return FALSE;
+    return false;
 }
 
 #define HERO_EXP_RESTORE 20000000l
-int obj_hero_ring(obj_data* targ, char_data *ch,
+bool obj_hero_ring(obj_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     obj_data *obj, *i;
     char buf[MAX_INPUT_LENGTH], obj_name[MAX_INPUT_LENGTH];
@@ -247,7 +247,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
     char_data* t = 0;
 
     if(type != occurCommand)
-        return FALSE;
+        return false;
 
     switch(cmd) {
     case 10:			/* Get */
@@ -257,12 +257,12 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
     case 172:			/* Use */
         break;
     default:
-        return FALSE;
+        return false;
     }
 
     argument = one_argument((char *) arg, obj_name);
     if (!*obj_name)
-        return FALSE;
+        return false;
 
     obj = 0x0;
     do_all = false;
@@ -274,7 +274,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
         strncpy(buf,obj_name,sizeof(buf));
         name = buf;
         if(!(num = get_number(&name)))
-            return FALSE;
+            return false;
     }
 
     /* Look in the room first, in get case */
@@ -299,7 +299,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
     if(!obj)
         /* Don't bother with get anymore */
         if(cmd == 10)
-            return(FALSE);
+            return false;
 
     j = 1;
     OBJ_IN_GDLIST(i, ch->carrying)
@@ -310,19 +310,19 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
                         obj = i;
                         break;
                     } else if(!do_all)
-                        return FALSE;
+                        return false;
                 } else
                     ++j;
     END;
 
     /* Musta been something else unless cmd==USE of course.*/
     if( (!obj) && (cmd!=172) )
-        return FALSE;
+        return false;
 
     if((cmd == 72) || (cmd == 156)) {
         only_argument(argument, vict_name);
         if((!*vict_name) || (!(t = get_char_room_vis(ch, vict_name))))
-            return FALSE;
+            return false;
     }
 
     switch(cmd) {
@@ -330,22 +330,22 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
     case 10:
         if(!IS_IMMORTAL(ch)) {
             act("$p disintegrates when you try to pick it up!",
-                FALSE, ch, obj, 0, TO_CHAR);
+                false, ch, obj, 0, TO_CHAR);
             act("$n tries to get $p, but it disintegrates in his hand!",
-                FALSE, ch, obj, 0, TO_ROOM);
+                false, ch, obj, 0, TO_ROOM);
             extract_obj(obj);
             if(do_all)
-                return FALSE;
+                return false;
             else
-                return TRUE;
+                return true;
         } else
-            return FALSE;
+            return false;
 
     case 60:
         if (!IS_SET(obj->extra_flags,ITEM_NODROP)) {
             act("You drop $p to the ground, and it shatters!",
-                FALSE, ch, obj, 0, TO_CHAR);
-            act("$n drops $p, and it shatters!", FALSE, ch, obj, 0, TO_ROOM);
+                false, ch, obj, 0, TO_CHAR);
+            act("$n drops $p, and it shatters!", false, ch, obj, 0, TO_ROOM);
             i = make_object(OBJ_SCRAPS, VIRTUAL);
             snprintf(buf, sizeof(buf),  "Scraps from %s lie in a pile here.",
                      OBJ_SHORT(obj).c_str());
@@ -354,40 +354,40 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
             obj_from_char(obj);
             extract_obj(obj);
             if(do_all)
-                return FALSE;
+                return false;
             else
-                return TRUE;
+                return true;
         } else
-            return FALSE;
+            return false;
 
     case 72:
         if (!IS_SET(obj->extra_flags,ITEM_NODROP)) {
             if(!IS_IMMORTAL(ch)) {
                 act("You try to give $p to $N, but it vanishes!",
-                    FALSE, ch, obj, t, TO_CHAR);
+                    false, ch, obj, t, TO_CHAR);
                 act("$N tries to give $p to you, but it fades away!",
-                    FALSE, t, obj, ch, TO_CHAR);
+                    false, t, obj, ch, TO_CHAR);
                 act("As $n tries to give $p to $N, it vanishes!",
-                    FALSE, ch, obj, t, TO_ROOM);
+                    false, ch, obj, t, TO_ROOM);
                 extract_obj(obj);
                 if(do_all)
-                    return FALSE;
+                    return false;
                 else
-                    return TRUE;
+                    return true;
             } else
-                return FALSE;
+                return false;
         } else
-            return FALSE;
+            return false;
 
     case 156:			/* Steal */
         if(!IS_SET(obj->extra_flags,ITEM_NODROP)) {
             act("You cannot seem to steal $p from $N.",
-                FALSE, ch, obj, t, TO_CHAR);
-            act("$N tried to steal something from you!",FALSE,t,obj,ch,TO_CHAR);
-            act("$N tried to steal something from $n!",FALSE,t,obj,ch,TO_ROOM);
-            return TRUE;
+                false, ch, obj, t, TO_CHAR);
+            act("$N tried to steal something from you!",false,t,obj,ch,TO_CHAR);
+            act("$N tried to steal something from $n!",false,t,obj,ch,TO_ROOM);
+            return true;
         } else
-            return FALSE;
+            return false;
 
     case 172:
         /*
@@ -395,7 +395,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
          */
 
         if(targ != FindObject(ch->equipment[WEAR_OFFHAND]))
-            return FALSE;
+            return false;
 
         if(GET_EXP(ch)<HERO_EXP_RESTORE)
             action=0;
@@ -410,8 +410,8 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
             /*
              * Not enough exp to power the ring.
              */
-            act("As you hold the $p up, nothing happens...",TRUE,ch,targ,NULL,TO_CHAR);
-            act("As $N holds $S $p up, $s gets an unhappy look upon $m face.",TRUE,ch,targ,ch,TO_ROOM);
+            act("As you hold the $p up, nothing happens...",true,ch,targ,NULL,TO_CHAR);
+            act("As $N holds $S $p up, $s gets an unhappy look upon $m face.",true,ch,targ,ch,TO_ROOM);
             break;
 
         case 1:
@@ -422,12 +422,12 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
             if(!IS_IMMORTAL(ch))
                 GET_EXP(ch)-=HERO_EXP_RESTORE;
             act("As you hold the $p up towards the heavens,",
-                TRUE,ch,targ,NULL,TO_CHAR);
+                true,ch,targ,NULL,TO_CHAR);
             act("you feel drained of energy but then...",
-                TRUE,ch,targ,NULL,TO_CHAR);
+                true,ch,targ,NULL,TO_CHAR);
             act("you feel a rush of power flow through you.",
-                TRUE,ch,obj,NULL,TO_CHAR);
-            act("As $N holds $S $p up towards the sky, an aura of power forms about $m.",TRUE,ch,targ,ch,TO_ROOM);
+                true,ch,obj,NULL,TO_CHAR);
+            act("As $N holds $S $p up towards the sky, an aura of power forms about $m.",true,ch,targ,ch,TO_ROOM);
 
             ch->mana=GET_MAX_MANA(ch);
             ch->hit=GET_MAX_HIT(ch);
@@ -436,14 +436,14 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
             add_char_to_hero_list(ch);
             break;
         }
-        return TRUE;
+        return true;
     default:
-        return FALSE;
+        return false;
     }
 }
 
 
-int Fountain(obj_data* targ, char_data *ch,
+bool Fountain(obj_data* targ, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     int bits, water;
     char buf[MAX_INPUT_LENGTH];
@@ -451,7 +451,7 @@ int Fountain(obj_data* targ, char_data *ch,
     obj_data* obj;
 
     if(type != occurCommand)
-        return FALSE;
+        return false;
 
     if(cmd == 248) {
         one_argument((char *) arg, buf); /* buf = object */
@@ -459,16 +459,16 @@ int Fountain(obj_data* targ, char_data *ch,
                             FIND_OBJ_EQUIP, ch, &tmp_char, &obj);
 
         if (!bits)
-            return FALSE;
+            return false;
 
         if (ITEM_TYPE(obj) !=ITEM_DRINKCON) {
             send_to_char("Thats not a drink container!\n\r", ch);
-            return TRUE;
+            return true;
         }
 
         if (IS_SET(obj->value[3], DRINK_PERM)) {
             send_to_char("No way you can fill that bottomless thing.\n\r", ch);
-            return TRUE;
+            return true;
         }
         /* Calculate water it can contain */
         water = obj->value[0]-obj->value[1];
@@ -486,27 +486,27 @@ int Fountain(obj_data* targ, char_data *ch,
             obj->value[1] += water;
             weight_change_object(obj, water);
             name_to_drinkcon(obj);
-            act("$p is filled.", FALSE, ch,obj,0,TO_CHAR);
-            act("$n fills $p with water.", FALSE, ch,obj,0,TO_ROOM);
+            act("$p is filled.", false, ch,obj,0,TO_CHAR);
+            act("$n fills $p with water.", false, ch,obj,0,TO_ROOM);
         }
     } else if(cmd == 11) {
         only_argument((char*) arg,buf);
 
         if (str_cmp(buf, "fountain") && str_cmp(buf, "water")) {
-            return(FALSE);
+            return false;
         }
 
         if((GET_COND(ch,DRUNK)>15)&&(GET_COND(ch,THIRST)>0)) {
             /* The pig is drunk */
-            act("You're just sloshed.", FALSE, ch, 0, 0, TO_CHAR);
-            act("$n looks really drunk.", TRUE, ch, 0, 0, TO_ROOM);
-            return TRUE;
+            act("You're just sloshed.", false, ch, 0, 0, TO_CHAR);
+            act("$n looks really drunk.", true, ch, 0, 0, TO_ROOM);
+            return true;
         }
 
         if((GET_COND(ch,FULL)>20)&&(GET_COND(ch,THIRST)>0)) /* Stomach full */
         {
-            act("Your stomach can't contain anymore!",FALSE,ch,0,0,TO_CHAR);
-            return TRUE;
+            act("Your stomach can't contain anymore!",false,ch,0,0,TO_CHAR);
+            return true;
         }
 
         send_to_char("You drink from the fountain\n\r", ch);
@@ -522,28 +522,28 @@ int Fountain(obj_data* targ, char_data *ch,
         }
 
         if(GET_COND(ch,THIRST)>20)
-            act("You do not feel thirsty.",FALSE,ch,0,0,TO_CHAR);
+            act("You do not feel thirsty.",false,ch,0,0,TO_CHAR);
         if(GET_COND(ch,FULL)>20)
-            act("You are full.",FALSE,ch,0,0,TO_CHAR);
+            act("You are full.",false,ch,0,0,TO_CHAR);
     } else
-        return FALSE;
+        return false;
 
-    return TRUE;
+    return true;
 }
 
-int atm_machine(obj_data* rp, char_data *ch,
+bool atm_machine(obj_data* rp, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     int money;
 
     if(type != occurCommand || (cmd != 219 && cmd != 220 && cmd != 221))
-        return FALSE;
+        return false;
 
     money = atoi((char *) arg);
 
     if (IS_NPC(ch)) {
         send_to_char("We're sorry, but you don't have an account here.\n\r",
                      ch);
-        return(TRUE);
+        return true;
     }
 
     if (GET_BANK(ch) > GET_MAX_LEVEL(ch)*800000) {
@@ -568,7 +568,7 @@ int atm_machine(obj_data* rp, char_data *ch,
             GET_GOLD(ch) = GET_GOLD(ch) - money;
             GET_BANK(ch) = GET_BANK(ch) + money;
             print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
-            SaveChar(NULL, ch, ch->in_room, FALSE);
+            SaveChar(NULL, ch, ch->in_room, false);
         }
         break;
 
@@ -593,7 +593,7 @@ int atm_machine(obj_data* rp, char_data *ch,
         break;
     }
 
-    return TRUE;
+    return true;
 }
 
 class book_data {
@@ -607,7 +607,7 @@ private:
     vector<sstring_t, collectable>	iChapText;
 };
 
-int book(obj_data* obj, char_data *ch,
+bool book(obj_data* obj, char_data *ch,
          OccurType type, int cmd, const void *args, SpecialProc *sp) {
     switch(type) {
     case occurCreate:		// read in the book and built it's index
@@ -627,15 +627,15 @@ int book(obj_data* obj, char_data *ch,
                     (target = get_obj_vis_accessible(ch, name)) &&
                     (target == obj)) {
                 ((book_data*) sp->extra)->read(ch, name, arg);
-                return TRUE;
+                return true;
             }
         }
 
     default:
-        return FALSE;
+        return false;
     }
 
-    return TRUE;
+    return true;
 }
 
 book_data::book_data(int vnum) {
@@ -730,9 +730,9 @@ public:
                 int	end = strtol(ptr + 1, &ptr, 10);
 
                 while(start <= end)
-                    AddTarget(start++, FALSE);
+                    AddTarget(start++, false);
             } else
-                AddTarget(start, TRUE);
+                AddTarget(start, true);
         } while(*options);
     }
 
@@ -780,9 +780,9 @@ public:
 
         // print some messages
         act("You step into $p and the world shifts around you.\n\r",
-            FALSE, ch, obj, NULL, TO_CHAR);
+            false, ch, obj, NULL, TO_CHAR);
         act("$n steps into $p and fades from existence.\n\r",
-            TRUE, ch, obj, NULL, TO_ROOM);
+            true, ch, obj, NULL, TO_ROOM);
 
         // transfer them
         char_from_room(ch);
@@ -790,7 +790,7 @@ public:
 
         // print some more messages
         act("With a loud pop, $n appears from nowhere.\n\r",
-            FALSE, ch, NULL, NULL, TO_ROOM);
+            false, ch, NULL, NULL, TO_ROOM);
 
         // make them look around
         do_look(ch, "", -1);
@@ -828,7 +828,7 @@ base_special_procedure::option_list	range_gate_proc::mOptions[] = {
             { NULL }
         };
 
-int range_gate(obj_data* obj, char_data* ch,
+bool range_gate(obj_data* obj, char_data* ch,
                OccurType type, int cmd, const void* arg, SpecialProc* sp) {
     return special_glue(obj, ch, type, cmd, arg, sp, (range_gate_proc*) 0);
 }

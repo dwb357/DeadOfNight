@@ -4,9 +4,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.22.4.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.23 $
  */
 #ifndef __EVENTS__
 #include "events.h"
@@ -90,21 +90,21 @@ enum InterestType
     interestAll = -1
 };
 
-typedef int (*MobOccurHandler)(char_data* target,
+typedef bool (*MobOccurHandler)(char_data* target,
                                char_data* sender,
                                OccurType type,
                                int subType,
                                const void* argument,
                                SpecialProc *sp);
 
-typedef int (*ObjOccurHandler)(obj_data* target,
+typedef bool (*ObjOccurHandler)(obj_data* target,
                                char_data* sender,
                                OccurType type,
                                int subType,
                                const void* argument,
                                SpecialProc *sp);
 
-typedef int (*RoomOccurHandler)(room_data* target,
+typedef bool (*RoomOccurHandler)(room_data* target,
                                 char_data* sender,
                                 OccurType type,
                                 int subType,
@@ -134,13 +134,13 @@ bool OccurToRoom(room_data* targ,
                  long subType,
                  const char* argument);
 
-int	AddMobProc(char_data* mob, const char* name);
-int	AddObjProc(obj_data* obj, const char* name);
-int	AddRoomProc(room_data* room, const char* name);
+bool	AddMobProc(char_data* mob, const char* name);
+bool	AddObjProc(obj_data* obj, const char* name);
+bool	AddRoomProc(room_data* room, const char* name);
 
-int	MobHasProc(char_data* mob, MobOccurHandler proc);
-int	ObjHasProc(obj_data* obj, ObjOccurHandler proc);
-int	RoomHasProc(room_data* room, RoomOccurHandler proc);
+bool	MobHasProc(char_data* mob, MobOccurHandler proc);
+bool	ObjHasProc(obj_data* obj, ObjOccurHandler proc);
+bool	RoomHasProc(room_data* room, RoomOccurHandler proc);
 
 MobOccurHandler		MobProcByName(const char* name);
 ObjOccurHandler		ObjProcByName(const char* name);

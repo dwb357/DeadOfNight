@@ -5,8 +5,8 @@
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/20 02:18:28 $
-*  $Revision: 1.71 $
+*  $Date: 2002/10/27 05:48:03 $
+*  $Revision: 1.72 $
  ************************************************************************* */
 
 #include "system.h"
@@ -47,7 +47,7 @@
 #define MANA_CL 1
 
 /* forward declarations */
-int CanLearn(char_data* ch, spell_info* spell);
+bool CanLearn(char_data* ch, spell_info* spell);
 
 /* 100 is the MAX_MANA for a character */
 #define USE_MANA(ch, si) (si->min_usesmana)
@@ -264,10 +264,10 @@ bool circle_follow(char_data *ch, char_data *victim) {
 
     for(k=victim; k; k= FindChar(k->master)) {
         if (k == ch)
-            return(TRUE);
+            return true;
     }
 
-    return(FALSE);
+    return false;
 }
 
 /* Called when stop following persons, or stopping charm */
@@ -278,12 +278,12 @@ void stop_follower(char_data *ch, bool expire) {
     if (!master)
         return;
 
-    act("You stop following $N.", FALSE, ch, 0, master, TO_CHAR);
+    act("You stop following $N.", false, ch, 0, master, TO_CHAR);
     if (IS_AFFECTED(ch, AFF_CHARM)) {
         act("$n no longer follows $N!",
-            FALSE, ch, 0, master, TO_ROOM);
+            false, ch, 0, master, TO_ROOM);
         act("$n no longer follows you!",
-            FALSE, ch, 0, master, TO_VICT);
+            false, ch, 0, master, TO_VICT);
         if(!ch->fighting)
             ch->ordered_by=0;
 
@@ -292,9 +292,9 @@ void stop_follower(char_data *ch, bool expire) {
     } else if (!IS_SET(ch->flags, PLR_STEALTH) &&
                !IS_SET(ch->mob_act, ACT_TRAILING)) {
         act("$n stops following $N.",
-            FALSE, ch, 0, master, TO_NOTVICT);
+            false, ch, 0, master, TO_NOTVICT);
         act("$n stops following you.",
-            FALSE, ch, 0, master, TO_VICT);
+            false, ch, 0, master, TO_VICT);
     }
 
     GAMEDATAS::iterator it = find(master->followers.begin(),
@@ -336,14 +336,14 @@ void add_follower(char_data *ch, char_data *leader, bool quiet) {
 
     leader->followers.push_back(ch->Ident());
 
-    act("You now follow $N.", FALSE, ch, 0, leader, TO_CHAR);
+    act("You now follow $N.", false, ch, 0, leader, TO_CHAR);
 
     if(IS_AFFECTED(ch, AFF_GROUP))
         REMOVE_BIT(ch->affected_by, AFF_GROUP);
 
     if (!IS_SET(ch->flags, PLR_STEALTH) && !quiet) {
-        act("$n starts following you.", TRUE, ch, 0, leader, TO_VICT);
-        act("$n now follows $N.", TRUE, ch, 0, leader, TO_NOTVICT);
+        act("$n starts following you.", true, ch, 0, leader, TO_VICT);
+        act("$n now follows $N.", true, ch, 0, leader, TO_NOTVICT);
     }
 }
 
@@ -412,14 +412,14 @@ void say_spell( char_data *ch, spell_info* spell) {
     snprintf(buf, sizeof(buf), "$n utters the words, '%s'", (const char*) spell->name);
 
     CHAR_IN_GDLIST(temp_char, real_roomp(ch->in_room)->people)
-    if(temp_char != ch) {
-        /*
-         **  Remove-For-Multi-Class
-         */
-        if (ch->clss == temp_char->clss)
-            act(buf, FALSE, ch, 0, temp_char, TO_VICT);
-        else
-            act(buf2, FALSE, ch, 0, temp_char, TO_VICT);
+        if(temp_char != ch) {
+            /*
+             **  Remove-For-Multi-Class
+             */
+            if (ch->clss == temp_char->clss)
+                act(buf, false, ch, 0, temp_char, TO_VICT);
+            else
+                act(buf2, false, ch, 0, temp_char, TO_VICT);
 
     }
     END;
@@ -433,7 +433,7 @@ bool saves_spell(char_data *ch,
 
     if(immune_type) {
         if(IsImmune(ch, immune_type))	/* immune always saves */
-            return TRUE;
+            return true;
         if(IsResist(ch, immune_type))	/* resist gets more saves */
             tries *= 2;
         if(IsSusc(ch, immune_type))		/* suscept gets fewer saves */
@@ -449,17 +449,17 @@ bool saves_spell(char_data *ch,
          */
         save += saving_throws(ch, save_type);
         if (IS_GOD(ch))
-            return(TRUE);
+            return true;
     }
 
     save = min(max(5, save), 95);
 
     while(tries-- > 0) {
         if(save < number(1, 100))
-            return TRUE;
+            return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 bool ImpSaveSpell(char_data *ch, word save_type,
@@ -469,7 +469,7 @@ bool ImpSaveSpell(char_data *ch, word save_type,
 
     if(immune_type) {
         if(IsImmune(ch, immune_type))	/* immune always saves */
-            return TRUE;
+            return true;
         if(IsResist(ch, immune_type))	/* resist gets more saves */
             tries *= 2;
         if(IsSusc(ch, immune_type))		/* suscept gets fewer saves */
@@ -489,17 +489,17 @@ bool ImpSaveSpell(char_data *ch, word save_type,
          */
         save += saving_throws(ch, save_type);
         if (IS_GOD(ch))
-            return(TRUE);
+            return true;
     }
 
     save = max(1, save);
 
     while(tries-- > 0) {
         if(save < number(1, 50))
-            return TRUE;
+            return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 
@@ -700,7 +700,7 @@ bool spell_target(char_data* ch,
     *target = NULL;
 
     if(IS_SET(targets, TAR_IGNORE))
-        return TRUE;		/* no target is a good target */
+        return true;		/* no target is a good target */
 
     args = one_argument(args, name);
 
@@ -708,7 +708,7 @@ bool spell_target(char_data* ch,
         if(IS_SET(targets, TAR_SELF_ONLY)) {
             if(get_char_room_vis(ch, name) != ch) {
                 send_to_char("This may only be done to yourself.\n\r",ch);
-                return FALSE;
+                return false;
             }
             *target = ch;
         } else if(IS_SET(targets, TAR_CHAR_ROOM) &&
@@ -718,7 +718,7 @@ bool spell_target(char_data* ch,
                     ((tar_ch)->attackers > 6 &&
                      ch->fighting != (tar_ch)->Ident())) {
                 send_to_char("Too much fighting, you can't get a clear shot.\n\r", ch);
-                return FALSE;
+                return false;
             }
         } else if(IS_SET(targets, TAR_CHAR_WORLD) &&
               (*target = get_char_vis(ch, name))) {}
@@ -744,10 +744,10 @@ bool spell_target(char_data* ch,
         *target = real_roomp(ch->in_room);
     } else if (targets < TAR_OBJ_INV) {
         send_to_char("Who should this be done to?\n\r", ch);
-        return FALSE;
+        return false;
     } else if(!IS_SET(targets, TAR_OBJ_OPTION)) {
         send_to_char("What should this be done to?\n\r", ch);
-        return FALSE;
+        return false;
     }
     
     if (*target && typeid(**target)==typeid(char_data))		/* if we're returning a character
@@ -759,18 +759,18 @@ bool spell_target(char_data* ch,
                 !CanHurt(ch, tar_char) &&
                 IS_SET(targets, TAR_VIOLENT)) {
             send_to_char("Leave the gods alone!\n\r", ch);
-            return FALSE;
+            return false;
         }
 
         if (IS_SET((tar_char)->mob_act, ACT_LIQUID)) {
             send_to_char("You can't do anything to that.\n\r", ch);
-            return FALSE;
+            return false;
         }
 
         if(tar_char == ch) {
             if(IS_SET(targets, TAR_SELF_NONO)) {
                 send_to_char("You can not do this to yourself.\n\r", ch);
-                return FALSE;
+                return false;
             }
         }
         if(IS_AFFECTED(ch, AFF_CHARM) &&
@@ -778,7 +778,7 @@ bool spell_target(char_data* ch,
                 (ch->master == (tar_char)->Ident())) {
             send_to_char("You are afraid that it could harm your master.\n\r",
                          ch);
-            return FALSE;
+            return false;
         }
     }
     else if(!*target &&			/* otherwise make sure we're */
@@ -799,10 +799,10 @@ bool spell_target(char_data* ch,
         else if (IS_SET(targets, TAR_OBJ_WORLD))
             send_to_char("Nothing at all by that name.\n\r", ch);
 
-        return FALSE;
+        return false;
     }
 
-    return TRUE;
+    return true;
 }
 
 bool has_an_affect_of_chars(char_data* ch, game_data* targ) {
@@ -882,7 +882,7 @@ void do_dispel(COMMAND_ARGS) {
             } else {
                 snprintf(buf, sizeof(buf), "You stop paying for $S %s",
                          spell_name((*aff)->type()));
-                act(buf, TRUE, ch, NULL, tar, TO_CHAR);
+                act(buf, true, ch, NULL, tar, TO_CHAR);
             }
         }
     }
@@ -928,23 +928,21 @@ void do_ongoing_mana(COMMAND_ARGS)
     list<affected_type*>::iterator	aff;
     game_data*		targ;
 
-    EACH_CHARACTER(targ) {
+    EACH_CHARACTER(targ) 
         for(aff = targ->affected.begin() ; aff !=targ->affected.end(); aff++) {
             if(ch->GlobalIdent() == (*aff)->caster_id()) {
                 show_ongoing(ch, (*aff)->holder(), (*aff)->type(), (*aff)->mana_cost());
                 total += (*aff)->mana_cost();
             }
         }
-    }
     END;
-    EACH_OBJECT(targ) {
+    EACH_OBJECT(targ) 
         for(aff = targ->affected.begin() ; aff !=targ->affected.end(); aff++) {
             if(ch->GlobalIdent() == (*aff)->caster_id()) {
                 show_ongoing(ch, (*aff)->holder(), (*aff)->type(), (*aff)->mana_cost());
                 total += (*aff)->mana_cost();
             }
         }
-    }
     END;
 
     RoomOngoingMana rooms(ch);

@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/23 23:45:48 $
-*  $Revision: 1.59 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:21 $
+*  $Revision: 1.60 $
 */
 
 #include "structs.h"
@@ -22,41 +22,40 @@ int print_room(int room, const char* fmt, ...);
 void RiverPulseStuff(int pulse);
 void TeleportPulseStuff(int pulse);
 void WriteToImmort(const char* mesg, int invis_level);
-int CheckColor(char_data* s);
-int apply_soundproof(char_data* ch);
-int check_soundproof(char_data* ch);
-int check_nomagic(char_data* ch, int noisy = 1);
+bool CheckColor(char_data* s);
+bool apply_soundproof(char_data* ch);
+bool check_soundproof(char_data* ch);
+bool check_nomagic(char_data* ch, bool noisy = true);
 time_info_data age(char_data* ch);
 
 inline int MobCountInRoom(room_data* rp) {
     return rp->people.size();
 }
 
-int RideCheck(char_data* ch, int mod);
+bool RideCheck(char_data* ch, int mod);
 int MountEgoCheck(char_data* ch, char_data* horse);
 void FallOffMount(char_data* ch, char_data* vict);
-int CountFollowers(char_data* ch, char_data* target);
+bool CountFollowers(char_data* ch, char_data* target);
 int get_average_level(char_data* ch);
 bool IsLevelOk(char_data* ch, obj_data* obj, bool quiet);
 int GetItemClassRestrictions(obj_data* obj);
-int IsPerson(char_data* ch);
-int IsHumanoid(char_data* ch);
-int HasHands(char_data* ch);
-int IsImmune(char_data* ch, int bit);
+bool IsPerson(char_data* ch);
+bool IsHumanoid(char_data* ch);
+bool HasHands(char_data* ch);
 void SetHunting(char_data* ch, char_data *tch);
 bool IsRideable(char_data* ch);
-int IsAnimal(char_data* ch);
-int IsUndead(char_data* ch);
-int IsExtraPlanar(char_data* ch);
-int IsVampire(char_data* ch);
+bool IsAnimal(char_data* ch);
+bool IsUndead(char_data* ch);
+bool IsExtraPlanar(char_data* ch);
+bool IsVampire(char_data* ch);
 
 int ObjVnum(obj_data* o);
-int LearnFromMistake(char_data* ch, int sknum, int silent);
+bool LearnFromMistake(char_data* ch, int sknum, bool silent);
 int CheckMeditating(char_data* s);
-char in_group(char_data* ch, char_data* ch2);
-int IsImmune(char_data* ch, int bit);
-int IsResist(char_data* ch, int bit);
-int IsSusc(char_data* ch, int bit);
+bool in_group(char_data* ch, char_data* ch2);
+bool IsImmune(char_data* ch, int bit);
+bool IsResist(char_data* ch, int bit);
+bool IsSusc(char_data* ch, int bit);
 void DevelopHatred(char_data* ch, char_data* vict);
 void GrowPlants(int nothing);
 void do_area_attack(int level, char_data* ch,
@@ -72,26 +71,26 @@ void RestoreChar(char_data* ch);
 obj_data* HasObject(char_data* ch, int ob_num);
 void CallForGuard(char_data* ch, char_data* vict,
                   int lev, int area);
-int StandUp(char_data* ch);
-int CheckForBlockedMove(char_data* ch, int cmd,
+bool StandUp(char_data* ch);
+bool CheckForBlockedMove(char_data* ch, int cmd,
                         char* arg, int room, int dir, int clss);
 char_data* char_holding(obj_data* obj);
 void FighterMove(char_data* ch);
 time_info_data mud_time_passed(time_t t2, time_t t1);
-int can_wear_test(char_data *ch, obj_data *obj);
+bool can_wear_test(char_data *ch, obj_data *obj);
 bool can_wear_pos(obj_data *obj, int pos);
 void ObjFromCorpse(obj_data* c);
 void gain_exp(char_data* ch, experience_t gain, bool quiet);
 void drop_level(char_data* ch, int clss);
-int IsOoze(char_data *ch);
-int IsFeathered( char_data *ch);
-int IsLarge( char_data *ch);
+bool IsOoze(char_data *ch);
+bool IsFeathered( char_data *ch);
+bool IsLarge( char_data *ch);
 int SecurityCheck(char *arg, char *site);
 void CountChBits(char_data *ch, int flag, int fail, int *count);
 void ShifterTargetReaction (char_data *ch, char_data *targ);
 void DoesDisruptSpellAff(char_data *ch, obj_data *obj, int flag, int skillnum, int limit, int *count);
 void DoesDisruptAffect(char_data *ch, obj_data *obj, int *count);
-int IsGiantish( char_data *ch);
+bool IsGiantish( char_data *ch);
 
 void push_character(char_data* ch, char_data* new_ch);
 char_data* pop_character(char_data* ch);
@@ -100,25 +99,25 @@ char_data* curr_character(char_data* ch);
 void StuffToRoom(char_data* ch, int in_room);
 
 void set_descriptor(char_data* ch, descriptor_data* desc);
-int check_convict(char_data* ch, char_data* keeper);
+bool check_convict(char_data* ch, char_data* keeper);
 void launch_hunter(int level);
 
 time_info_data real_time_passed(time_t t2, time_t t1);
 
 experience_t total_exp(int level);
 
-int travel_check(char_data* ch, char_data* vict);
-int track_to_room(char_data* ch, int room_nr,
+bool travel_check(char_data* ch, char_data* vict);
+bool track_to_room(char_data* ch, int room_nr,
                   int depth, int flags);
-int track_to_char(char_data* ch, char_data* vict,
+bool track_to_char(char_data* ch, char_data* vict,
                   int depth, int flags);
 
 int GetRealLevel(char_data* ch);
 
 time_t file_mtime(const char* fname);
 
-int IsEncumbered(char_data *ch, int *encamt);
-int IsRacialEnviro(char_data *ch, room_data *from_here,
+bool IsEncumbered(char_data *ch, int *encamt);
+bool IsRacialEnviro(char_data *ch, room_data *from_here,
                    room_data *to_here, int sect);
 
 int ScanAffects(char_data *ch, obj_data *o);
@@ -132,8 +131,8 @@ void check_hostname(descriptor_data* desc);
 
 int MultiScale(char_data* ch);
 
-int wilderness(char_data *ch);
-int underwater(char_data *ch);
+bool wilderness(char_data *ch);
+bool underwater(char_data *ch);
 bool indoors(char_data* ch);
 
 bool IsCorpse(obj_data* obj);

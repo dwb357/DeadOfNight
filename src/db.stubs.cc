@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:52:18 $
+*  $Revision: 1.55 $
 */
 
 #include "system.h"
@@ -114,8 +114,8 @@ void do_return(char_data* ch, const char* arg, int cmd) {}
 
 void write_to_q(const char *txt, txt_q *queue) {}
 
-int CAN_SEE(char_data* ch, char_data* vict) {
-    return 1;
+bool CAN_SEE(char_data* ch, char_data* vict) {
+    return true;
 }
 
 
@@ -149,7 +149,7 @@ time_info_data age(char_data *ch) {
 
     player_age.year += 17;	/* All players start at 17 */
 
-    return(player_age);
+    return player_age;
 }
 
 void stop_fighting(char_data* ch) {}
@@ -195,16 +195,16 @@ int next_pulse(int wait) {
     return 0;
 }
 
-int AddMobProc(char_data*, char const*) {
-    return 0;
+bool AddMobProc(char_data*, char const*) {
+    return false;
 }
 
-int AddObjProc(obj_data*, char const*) {
-    return 0;
+bool AddObjProc(obj_data*, char const*) {
+    return false;
 }
 
-int AddRoomProc(room_data*, char const*) {
-    return 0;
+bool AddRoomProc(room_data*, char const*) {
+    return false;
 }
 
 bool OccurToMob(char_data*, char_data*, OccurType, long, const char*) {
@@ -282,8 +282,8 @@ CGuild* CGuild::FindGuild(int num) {
     return 0;
 }
 
-int wilderness(char_data* in) {
-    return 0;
+bool wilderness(char_data* in) {
+    return false;
 }
 
 sstring_t ClassTitles(char_data *ch) 

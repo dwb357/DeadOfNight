@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/11/01 17:13:21 $						  *
-*  $Revision: 1.47 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/11/07 13:13:00 $						  *
+*  $Revision: 1.48 $							  *
 */
 
 #include "system.h"
@@ -30,7 +30,7 @@ char *__strdup(const char* source, char* file, int line) {
     char *ptr;
 
     if(!source)
-        return 0;
+        return NULL;
 
 #ifdef USE_GC
     ptr = (char*) GC_debug_malloc_atomic(strlen(source) + 1, file, line);
@@ -70,14 +70,14 @@ int str_cmp(const char *arg1, const char *arg2) {
     int chk;
 
     if ((!arg2) || (!arg1))
-        return(1);
+        return 1;
 
     for(; *arg1 || *arg2 ; arg1++, arg2++)
         if((chk = (LOWER(*arg1) - LOWER(*arg2))) != 0)
             if (chk < 0)
-                return (-1);
+                return -1;
             else
-                return (1);
+                return 1;
 
     return 0;
 }
@@ -90,14 +90,14 @@ int strn_cmp(const char *arg1, const char *arg2, int n) {
     int chk;
 
     if ((!arg2) || (!arg1))
-        return(1);
+        return 1;
 
     for(; (n > 0) && (*arg1 || *arg2) ; arg1++, arg2++, n--)
         if((chk = (LOWER(*arg1) - LOWER(*arg2))) != 0)
             if (chk < 0)
-                return (-1);
+                return -1;
             else
-                return (1);
+                return 1;
 
     return 0;
 }
@@ -203,13 +203,13 @@ void snprinttype(int type, const char** names, char *result, int bufsize) {
 */
 bool getnall(const char *name, char *newname, int bufsize) {
     if(strncmp(name, "all.", 4))
-        return FALSE;
+        return false;
     if(name[4] == 0)
-        return FALSE;
+        return false;
 
     strncpy(newname, name + 4, bufsize);
 
-    return TRUE;
+    return true;
 }
 
 
@@ -304,10 +304,10 @@ int file_to_string(const char *name, char *buf, int max) {
 
     fclose(fl);
 
-    return(0);
+    return 0;
 }
 
-int isname(const char *str, const char *namelist) {
+bool isname(const char *str, const char *namelist) {
     char	*argv[100], *xargv[100];
     int	argc, xargc, i,j, exact;
     char	buf[MAX_INPUT_LENGTH], names[MAX_INPUT_LENGTH], *s;
@@ -331,7 +331,7 @@ int isname(const char *str, const char *namelist) {
        each word are in argv */
 
     if (exact && argc != xargc)
-        return 0;
+        return false;
 
     for (i=0; i<argc; i++) {
         for (j=0; j<xargc; j++) {
@@ -341,10 +341,10 @@ int isname(const char *str, const char *namelist) {
             }
         }
         if (j>=xargc)
-            return 0;
+            return false;
     }
 
-    return 1;
+    return true;
 }
 
 char *fname(const char *namelist) {
@@ -353,7 +353,7 @@ char *fname(const char *namelist) {
     register const char* ptr = namelist;
 
     if(!namelist)
-        return 0;
+        return NULL;
 
     for (point = holder ; isalpha(*ptr); ptr++, point++) {
         if(point >= (holder + sizeof(holder) - 1)) {
@@ -366,7 +366,7 @@ char *fname(const char *namelist) {
 
     *point = '\0';
 
-    return(holder);
+    return holder;
 }
 
 
@@ -461,15 +461,15 @@ void only_argument(const char *argument, char *dest) {
 }
 
 
-int is_number (const char *str) {
+bool is_number (const char *str) {
     if (*str == '\0')
-        return 0;
+        return false;
     else if (newstrlen (str) > 8)
-        return 0;
+        return false;
     else if ((atoi (str) == 0) && (str[0] != '0'))
-        return 0;
+        return false;
     else
-        return 1;
+        return true;
 }
 
 
@@ -482,7 +482,7 @@ int newstrlen (const char *p) {
 }
 
 
-int fill_word(const char *argument) {
+bool fill_word(const char *argument) {
     static const char* fillers[]= { "in",
 					"from",
 					"with",
@@ -493,7 +493,7 @@ int fill_word(const char *argument) {
 					"\n"
     };
 
-    return ( search_block(argument,fillers,TRUE) >= 0);
+    return ( search_block(argument,fillers,true) >= 0);
 }
 
 
@@ -501,15 +501,15 @@ int fill_word(const char *argument) {
 
 
 /* determine if a given string is an abbreviation of another */
-int is_abbrev(const char *arg1, const char *arg2) {
+bool is_abbrev(const char *arg1, const char *arg2) {
     if (!*arg1)
-        return(0);
+        return false;
 
     for (; *arg1; arg1++, arg2++)
         if (LOWER(*arg1) != LOWER(*arg2))
-            return(0);
+            return false;
 
-    return(1);
+    return true;
 }
 
 
@@ -540,14 +540,14 @@ int search_block(const char *arg, const char** list, bool exact) {
     if (exact) {
         for(i=0; **list != '\n'; i++, ++list)
             if (!strcmp(ptr, *list))
-                return(i);
+                return i;
     } else if ((l = strlen(ptr)) != 0) {
         for(i=0; **list != '\n'; i++, ++list)
             if (!strncmp(ptr, *list, l))
-                return(i);
+                return i;
     }
 
-    return(-1);
+    return -1;
 }
 
 
@@ -576,19 +576,19 @@ int old_search_block(const char *argument,
     return -1;
 }
 
-int wildcmp(const char *s1, const char *s2) {
+bool wildcmp(const char *s1, const char *s2) {
     while(0 != *s1)		/* while we have both strings */
     {
         if(*s1 == '*')		/* wildcard? */
         {
             if(s1[1] == 0)	/* end of string matches everything else */
-                return 1;
+                return true;
 
             s1++;		/* skip the * */
             while(*s2 && (*s2 != *s1)) /* skip the source chars */
                 s2++;
         } else if(*s1 != *s2)
-            return 0;
+            return false;
         else
             s1++, s2++;
     }
@@ -596,19 +596,19 @@ int wildcmp(const char *s1, const char *s2) {
     return !*s2;		// match if we're at the end of string
 } /* end wildcmp */
 
-int wild_cmp(const char *s1, const char *s2) {
+bool wild_cmp(const char *s1, const char *s2) {
     while(0 != *s1)		/* while we have both strings */
     {
         if(*s1 == '*')		/* wildcard? */
         {
             if(s1[1] == 0)	/* end of string matches everything else */
-                return 1;
+                return true;
 
             s1++;		/* skip the * */
             while(*s2 && (LOWER(*s2) != LOWER(*s1))) /* skip the source chars */
                 s2++;
         } else if(LOWER(*s1) != LOWER(*s2))
-            return 0;
+            return false;
         else
             s1++, s2++;
     }

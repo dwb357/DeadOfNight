@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:04:54 $
-*  $Revision: 1.29 $
+*  $Date: 2002/10/22 11:17:27 $
+*  $Revision: 1.30 $
 */
 
 #include "system.h"
@@ -129,7 +129,7 @@ int string_block::printf(const char* fmt, ...) {
     return len;
 }
 
-int string_block::is_empty(void) {
+bool string_block::is_empty(void) {
     return !cur;
 }
 

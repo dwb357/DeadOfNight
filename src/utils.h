@@ -8,15 +8,15 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/30 20:57:49 $
-*  $Revision: 1.50 $
+*  $Date: 2002/11/08 19:23:48 $
+*  $Revision: 1.51 $
 ************************************************************************* */
 
 #include "constants.h"
 #include "db.h"
 
-int CAN_SEE(char_data *s, char_data *o);
-int CAN_SEE_OBJ(char_data *ch, obj_data *obj);
+bool CAN_SEE(char_data *s, char_data *o);
+bool CAN_SEE_OBJ(char_data *ch, obj_data *obj);
 
 #define LOWER(c) (((c)>='A'  && (c) <= 'Z') ? ((c)+('a'-'A')) : (c))
 
@@ -333,7 +333,7 @@ inline bool CanHurt(char_data* ch, char_data* vict) {
     return GET_TRUST(ch) && GET_TRUST(ch) >= GET_TRUST(vict);
 }
 
-int IS_POLICE(char_data* ch);
+bool IS_POLICE(char_data* ch);
 
 #define IS_CORPSE(obj) (GET_ITEM_TYPE((obj))==ITEM_CONTAINER && \
 			(obj)->value[3] && \
@@ -341,7 +341,7 @@ int IS_POLICE(char_data* ch);
 
 #define EXIT(rp, door)  ((rp)->dir_option[door])
 
-int exit_ok(room_direction_data *, room_data **);
+bool exit_ok(room_direction_data *, room_data **);
 bool CAN_GO(room_data* rp, int door);
 bool CAN_GO_HUMAN(room_data* rp, int door);
 

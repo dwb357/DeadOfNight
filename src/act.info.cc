@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/01 17:12:55 $
-*  $Revision: 1.179 $
+*  $Author: smith $
+*  $Date: 2002/11/07 13:12:58 $
+*  $Revision: 1.180 $
  ***************************************************************************/
 
 #include "system.h"
@@ -292,7 +292,7 @@ void show_mult_obj_to_char(obj_data *object, char_data *ch,
                 sb.page_string(ch);
                 sb.empty();
             }  else
-                act("It's blank.", FALSE, ch,0,0,TO_CHAR);
+                act("It's blank.", false, ch,0,0,TO_CHAR);
             return;
         } else if((object->type_flag != ITEM_DRINKCON)) {
             sb.append("You see nothing special..");
@@ -558,19 +558,19 @@ void show_char_to_char(char_data *i,
         send_to_char(buffer, ch);
 
         if (IS_SET(i->mob_act, ACT_IT))
-            act("$n is IT!", FALSE, i, 0, ch, TO_VICT);
+            act("$n is IT!", false, i, 0, ch, TO_VICT);
         if (IS_AFFECTED(i,AFF_SANCTUARY))
             act("     $n glows with a bright light.",
-                FALSE, i, 0, ch, TO_VICT);
+                false, i, 0, ch, TO_VICT);
         if (affected_by_spell(i, SPELL_FIRESHIELD) ||
                 IS_AFFECTED(i,AFF_FIRESHIELD))
-            act("     $n is shrouded in flame.", FALSE, i, 0, ch, TO_VICT);
+            act("     $n is shrouded in flame.", false, i, 0, ch, TO_VICT);
         if (IS_AFFECTED(i, AFF_ILLUSION))
             act("     $n flickers in and out of existence.",
-                FALSE,i,0,ch,TO_VICT);
+                false,i,0,ch,TO_VICT);
         if (affected_by_spell(i, SPELL_WEB))
             act("     $n is struggling in a mass of sticky webbing!",
-                FALSE,i,0,ch,TO_VICT);
+                false,i,0,ch,TO_VICT);
 
     }
     else if (mode == 1)		/* Show a character to another */
@@ -584,7 +584,7 @@ void show_char_to_char(char_data *i,
         if (i->description)
             send_to_char(i->description, ch);
         else
-            act("You see nothing special about $m.", FALSE, i, 0, ch, TO_VICT);
+            act("You see nothing special about $m.", false, i, 0, ch, TO_VICT);
 
         char_data* tmp;
         if ((tmp = FindChar(MOUNTED(i)))) 
@@ -592,14 +592,14 @@ void show_char_to_char(char_data *i,
 	    buffer = "$n is mounted on ";
 	    buffer += PERS(tmp, ch);
 	    buffer += '.';
-            act(buffer, FALSE, i, 0, ch, TO_VICT);
+            act(buffer, false, i, 0, ch, TO_VICT);
         }
         if ((tmp = FindChar(RIDDEN(i))))
 	{
 	    buffer = "$n is ridden by ";
 	    buffer += PERS(tmp, ch);
 	    buffer += '.';
-            act(buffer, FALSE, i, 0, ch, TO_VICT);
+            act(buffer, false, i, 0, ch, TO_VICT);
         }
 
         if (GET_MAX_HIT(i) > 0)
@@ -631,7 +631,7 @@ void show_char_to_char(char_data *i,
         if(i == ch)
             send_to_char("You are using:\n\r", ch);
         else
-            act("$n is using:", FALSE, i, 0, ch, TO_VICT);
+            act("$n is using:", false, i, 0, ch, TO_VICT);
         show_equiped(ch, i);
 
         if (IS_IMMORTAL(ch))
@@ -659,7 +659,7 @@ void show_char_to_char(char_data *i,
     }
     else if (mode == 2)		/* Lists inventory */
     {
-        act("$n is carrying:", FALSE, i, 0, ch, TO_VICT);
+        act("$n is carrying:", false, i, 0, ch, TO_VICT);
         list_obj_in_heap(i->carrying,ch);
     }
 }
@@ -810,19 +810,19 @@ void do_scan(COMMAND_ARGS) {
     int sd, smin, smax, swt, i, max_range = 6, range, rm, nfnd;
 
     argument_interpreter(argument,arg1,arg2);
-    sd = search_block(arg1, dirs, FALSE);
+    sd = search_block(arg1, dirs, false);
     if (sd==-1) {
         smin = 0;
         smax = 5;
         swt = 3;
-        act("$n peers intently all around.", FALSE, ch, 0, 0, TO_ROOM);
+        act("$n peers intently all around.", false, ch, 0, 0, TO_ROOM);
         send_to_char("You peer intently all around, and see :\n\r", ch);
     } else {
         smin = sd;
         smax = sd;
         swt = 1;
         act("$n peers intently $T.",
-            FALSE, ch, 0, dir_desc[sd], TO_ROOM);
+            false, ch, 0, dir_desc[sd], TO_ROOM);
         print_ch(ch, "You peer intently %s, and see :\n\r", 
 		 dir_desc[sd]);
     }
@@ -995,7 +995,7 @@ void do_look(COMMAND_ARGS) {
                     if (bits) {		/* Found something */
                         if (GET_ITEM_TYPE(tmp_object)== ITEM_DRINKCON) 	{
                             if (tmp_object->value[1] <= 0) {
-                                act("It is empty.", FALSE, ch, 0, 0, TO_CHAR);
+                                act("It is empty.", false, ch, 0, 0, TO_CHAR);
                             } else {
                                 temp=max(min(((tmp_object->value[1]*3)/tmp_object->value[0]),3),0);
                                 print_ch(ch,"It's %sfull of a %s liquid.\n\r",
@@ -1050,9 +1050,9 @@ void do_look(COMMAND_ARGS) {
 
                             if(show) {
                                 act("$n looks at you.",
-                                    TRUE, ch, 0, tmp_char, TO_VICT);
+                                    true, ch, 0, tmp_char, TO_VICT);
                                 act("$n looks at $N.",
-                                    TRUE, ch, 0, tmp_char, TO_NOTVICT);
+                                    true, ch, 0, tmp_char, TO_NOTVICT);
                             }
                         }
                         return;
@@ -1769,7 +1769,7 @@ void do_who(COMMAND_ARGS) {
         sb.append("Clan Players\n\r"
                   "---- ---------\n\r");
 
-    EACH_CHARACTER(person) {
+    EACH_CHARACTER(person) 
         /* skip mobs or players behind polies */
         if(!IS_PC(person) || (person->in_room == 3))
             continue;
@@ -1919,7 +1919,7 @@ void do_who(COMMAND_ARGS) {
 
             sb.append("\n\r");
         }
-    } END;
+    END;
 
     if(!godwho)
         sb.printf("\n\rTotal visible %s: %d\n\r\n\r",
@@ -1975,7 +1975,7 @@ void do_users(COMMAND_ARGS) {
 
     info = infos;
 
-    EACH_DESCRIPTOR(d) {
+    EACH_DESCRIPTOR(d) 
         info->socket = d->descriptor;
         info->connected = d->connected;
         char_data* tmp_char = FindChar(d->character);
@@ -2000,7 +2000,7 @@ void do_users(COMMAND_ARGS) {
             info->host = "[UNKNOWN]";
 
         info++;
-    } END;
+    END;
 
     qsort(infos, info - infos, sizeof(*info), users_by_host);
 
@@ -2034,13 +2034,13 @@ static int which_number_mobile(char_data *ch, char_data *mob) {
     int	number = 0;
 
     name = GET_REAL_NAME(mob);
-    EACH_CHARACTER(i) {
+    EACH_CHARACTER(i) 
         if (isname(name, GET_REAL_NAME(i)) && i->in_room != NOWHERE) {
             number++;
             if (i==mob)
                 break;
         }
-    } END;
+    END;
 
     return i ? number : 0;
 }
@@ -2107,7 +2107,7 @@ static void do_where_object(char_data *ch, obj_data *obj, int recurse,
         else if ((carrier=FindChar(obj->equipped_by)) != NULL)
             do_where_person(ch, carrier, sb);
         else if ((container=FindObject(obj->in_obj)) != NULL)
-            do_where_object(ch, container, TRUE, sb);
+            do_where_object(ch, container, true, sb);
     }
 }
 
@@ -2128,7 +2128,7 @@ void do_where(COMMAND_ARGS) {
         } else 	{
             sb.append("Players:\n\r--------\n\r");
 
-            EACH_DESCRIPTOR(d) {
+            EACH_DESCRIPTOR(d) 
                 char_data* tmp_char = FindChar(d->character);
                 if ((tmp_char) && (d->connected == CON_PLAYING) &&
                         (tmp_char->in_room != NOWHERE)) {
@@ -2150,7 +2150,7 @@ void do_where(COMMAND_ARGS) {
                                   tmp_char->in_room);
                     }
                 }
-            } END;
+            END;
             sb.page_string(ch);
         }
     } else {
@@ -2165,7 +2165,7 @@ void do_where(COMMAND_ARGS) {
         }
 
         if(!vnum) {
-            EACH_CHARACTER(i) {
+            EACH_CHARACTER(i) 
                 if (isname(nameonly, GET_IDENT(i)) && CAN_SEE(ch, i)) {
                     if ((i->in_room != NOWHERE) &&
                             (IS_GOD(ch) ||
@@ -2183,10 +2183,10 @@ void do_where(COMMAND_ARGS) {
                             break;
                     }
                 }
-            } END;
+            END;
 
             if (IS_GOD(ch)) {
-                EACH_OBJECT(k) {
+                EACH_OBJECT(k) 
                     if (isname(nameonly, OBJ_NAME(k)) && CAN_SEE_OBJ(ch, k)) {
                         if (number==0 || (--count)==0) {
                             if (number==0)
@@ -2197,15 +2197,15 @@ void do_where(COMMAND_ARGS) {
                                 break;
                         }
                     }
-                } END;
+                END;
             }
         } else if(GET_TRUST(ch) >= TRUST_LORD) {
             int rnum = real_object(vnum);
 
-            EACH_OBJECT(k) {
+            EACH_OBJECT(k) 
                 if(k->item_number == rnum)
                     do_where_object(ch, k, 0, &sb);
-            } END;
+            END;
         }
 
         if (sb.is_empty())

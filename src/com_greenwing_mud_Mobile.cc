@@ -1,9 +1,9 @@
 /*
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
- *  $Author: smith $
- *  $Date: 2002/01/18 15:54:46 $
- *  $Revision: 1.9 $
+ *  $Author: dwb $
+ *  $Date: 2002/05/20 22:20:22 $
+ *  $Revision: 1.10 $
  */
 
 #include "system.h"
@@ -165,7 +165,7 @@ void JNICALL Java_com_greenwing_mud_Mobile_DoCommand(JNIEnv* env, jobject obj,
     env->ReleaseStringUTFChars(command, com);
 
     // actually execute the command
-    command_interpreter(mob, buf, FALSE);
+    command_interpreter(mob, buf, false);
 }
 
 void JNICALL Java_com_greenwing_mud_Mobile_AddThing(JNIEnv* env, jobject mob,

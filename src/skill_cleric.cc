@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:05:05 $
+*  $Revision: 1.50 $
 */
 #include "system.h"
 
@@ -54,7 +54,7 @@ public:
 };
 
 void do_prayer (COMMAND_ARGS) {
-    if (!can_do(ch, SKILL_PRAYER, FALSE))
+    if (!can_do(ch, SKILL_PRAYER, false))
         return;
 
     if (HasClass(ch, CLASS_PALADIN) && GET_ALIGNMENT(ch) < 350) {
@@ -76,7 +76,7 @@ void do_prayer (COMMAND_ARGS) {
     } else {
         ch->position = POSITION_RESTING; /* is meditating */
         send_to_char("You kneel, lowering your head, and begin praying to your deity.\n\r",ch);
-        act ("$n kneels, lowering $s head, and begins praying to $s deity.",TRUE,ch,0,0,TO_ROOM);
+        act ("$n kneels, lowering $s head, and begins praying to $s deity.",true,ch,0,0,TO_ROOM);
         prayer_event* ev = new prayer_event(ch);
         ev->requeue();
         update_regens(ch, updateAll);
@@ -98,7 +98,7 @@ static craft_stage consecrate_stages[] =
             "",
             "",
 
-            FALSE
+            false
         },
 
         {
@@ -112,7 +112,7 @@ static craft_stage consecrate_stages[] =
             "",
             "",
 
-            FALSE
+            false
         },
 
         {
@@ -127,7 +127,7 @@ static craft_stage consecrate_stages[] =
             "It is done.  You sigh happily.\n\r",
             "$n sighs and pronounces, 'It is done!'",
 
-            FALSE
+            false
         },
 
         {
@@ -148,7 +148,7 @@ static craft_stage desecrate_stages[] =
             "",
             "",
 
-            FALSE
+            false
         },
 
         {
@@ -163,7 +163,7 @@ static craft_stage desecrate_stages[] =
             "It is done.  You cackle maniacally.\n\r",
             "$n cackles maniacally and pronounces, 'It is done!'",
 
-            FALSE
+            false
         },
 
         {
@@ -195,9 +195,9 @@ public:
                     if(IS_AFFECTED(ch, AFF_CHARM))
                         ch = FindChar(ch->master);
                     act("$n is hit by a bolt of lightning from the blue.",
-                        FALSE, ch, NULL, NULL, TO_ROOM);
+                        false, ch, NULL, NULL, TO_ROOM);
                     act("A lightning bolt strikes you from above.",
-                        FALSE, ch, NULL, NULL, TO_CHAR);
+                        false, ch, NULL, NULL, TO_CHAR);
                     use_hp(ch, dice(GET_MAX_LEVEL(ch), 24));
                     update_pos(ch);
                     DamageEpilog(NULL, ch, DEATH_GOD_PROT);

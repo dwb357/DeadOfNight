@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:04:54 $
-*  $Revision: 1.17 $
+*  $Date: 2002/10/22 11:17:19 $
+*  $Revision: 1.18 $
 */
 
 #include "structs.h"
@@ -42,7 +42,7 @@ public:
     sstring_t make_string(void);
 
     // status
-    int is_empty(void);
+    bool is_empty(void);
 
 protected:
     int available(void) const {

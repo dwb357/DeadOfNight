@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/04 12:57:31 $
-*  $Revision: 1.26 $
+*  $Date: 2002/11/07 13:12:59 $
+*  $Revision: 1.27 $
 ************************************************************************* */
 
 #include "system.h"
@@ -180,7 +180,7 @@ void do_action(COMMAND_ARGS) {
         act(action->others_auto, action->hide, ch, 0, 0, TO_ROOM);
     } else {
         if (GET_POS(vict) < action->min_victim_position) {
-            act("$N is not in a proper position for that.",FALSE,ch,0,vict,TO_CHAR);
+            act("$N is not in a proper position for that.",false,ch,0,vict,TO_CHAR);
         } else {
             act(action->char_found, 0, ch, 0, vict, TO_CHAR);
 
@@ -211,33 +211,33 @@ void do_insult(COMMAND_ARGS) {
                         if (GET_SEX(ch) == SEX_MALE) {
                             if (GET_SEX(victim) == SEX_MALE)
                                 act(
-                                    "$n accuses you of fighting like a woman!", FALSE,
+                                    "$n accuses you of fighting like a woman!", false,
                                     ch, 0, victim, TO_VICT);
                             else
                                 act("$n says that women can't fight.",
-                                    FALSE, ch, 0, victim, TO_VICT);
+                                    false, ch, 0, victim, TO_VICT);
                         } else {	/* Ch == Woman */
                             if (GET_SEX(victim) == SEX_MALE)
                                 act("$n accuses you of having the smallest... (brain?)",
-                                    FALSE, ch, 0, victim, TO_VICT );
+                                    false, ch, 0, victim, TO_VICT );
                             else
                                 act("$n tells you that you'd loose a beauty contest against a troll.",
-                                    FALSE, ch, 0, victim, TO_VICT );
+                                    false, ch, 0, victim, TO_VICT );
                         }
                     }
                     break;
                 case 1 : {
                         act("$n calls your mother a bitch!",
-                            FALSE, ch, 0, victim, TO_VICT );
+                            false, ch, 0, victim, TO_VICT );
                     }
                     break;
                 default : {
-                        act("$n tells you to get lost!",FALSE,ch,0,victim,TO_VICT);
+                        act("$n tells you to get lost!",false,ch,0,victim,TO_VICT);
                     }
                     break;
                 }		/* end switch */
 
-                act("$n insults $N.", TRUE, ch, 0, victim, TO_NOTVICT);
+                act("$n insults $N.", true, ch, 0, victim, TO_NOTVICT);
             } else {		/* ch == victim */
                 send_to_char("You feel insulted.\n\r", ch);
             }
@@ -333,7 +333,7 @@ void do_pose(COMMAND_ARGS)
 	     pose_messages[to_pose].room_msg[pose_class].c_str());
 
     act(pose_messages[to_pose].poser_msg[pose_class],
-	FALSE, ch, 0, 0, TO_CHAR);
+	false, ch, 0, 0, TO_CHAR);
     act(pose_messages[to_pose].room_msg[pose_class],
-	FALSE, ch, 0, 0, TO_ROOM);
+	false, ch, 0, 0, TO_ROOM);
 }

@@ -4,9 +4,9 @@
 *         Controls earthquakes now too.                                   *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/10/21 22:07:34 $						  *
+*  $Revision: 1.35 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -99,7 +99,7 @@ void another_hour(int mode) {
                 DISASTER=0;
                 DISASTERNUM++;
 
-                EACH_CHARACTER(mob) {
+                EACH_CHARACTER(mob) 
                     if(mob->desc && OUTSIDE(mob)) {
                         if(GET_MAX_LEVEL(mob) <= 3) {
                             send_to_char("God pulls the heavy debris off your body, and heals your wounds!\n\r", mob);
@@ -111,7 +111,6 @@ void another_hour(int mode) {
                             }
                         }
                     }
-                }
                 END;
             }
             break;

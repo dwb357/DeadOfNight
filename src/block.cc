@@ -1,9 +1,9 @@
 /*
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.44 $
 */
 #include "system.h"
 
@@ -103,9 +103,9 @@ public:
     }
 
     virtual void	fail(char_data* c, char_data* v) {
-        act(m_vict, FALSE, c, 0, v, TO_VICT);
-        act(m_room, FALSE, c, 0, v, TO_ROOM);
-        act(m_char, TRUE,  c, 0, v, TO_CHAR);
+        act(m_vict, false, c, 0, v, TO_VICT);
+        act(m_room, false, c, 0, v, TO_ROOM);
+        act(m_char, true,  c, 0, v, TO_CHAR);
     }
 
 protected:
@@ -259,19 +259,19 @@ public:
     void fail(char_data* c, char_data* v) {
         if(!MOUNTED(v)) {
             act("$n grabs you and easily tosses you onto the street.",
-                FALSE,c,0,v,TO_VICT);
+                false,c,0,v,TO_VICT);
             act("$n grabs $N roughly and throws $M onto the street.",
-                FALSE,c,0,v,TO_ROOM);
+                false,c,0,v,TO_ROOM);
             act("You grab $N and throw him onto the street.",
-                FALSE,c,0,v,TO_CHAR);
+                false,c,0,v,TO_CHAR);
             SET_POS(v, POSITION_SITTING);
         } else {
             act("$n grabs you off your mount and easily tosses you onto the street.",
-                FALSE,c,0,v,TO_VICT);
+                false,c,0,v,TO_VICT);
             act("$n grabs $N roughly off $S mount and throws $M onto the street.",
-                FALSE,c,0,v,TO_ROOM);
+                false,c,0,v,TO_ROOM);
             act("You grab $N off his mount and throw him onto the street.",
-                FALSE,c,0,v,TO_CHAR);
+                false,c,0,v,TO_CHAR);
             Dismount(v, POSITION_SITTING);
         }
     }
@@ -297,7 +297,7 @@ public:
 }
 ;
 
-int blocker(char_data *targ, char_data* ch,
+bool blocker(char_data *targ, char_data* ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     block_proc*	proc = (block_proc*) sp->extra;
 

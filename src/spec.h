@@ -8,9 +8,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.55 $
 */
 
 #ifdef LATTIMORE
@@ -33,256 +33,256 @@ int GuildMaster(char_data* ch, int cmd, char* arg,
                 int clss, char_data* mast);
 
 /* mob special procs */
-int banana(char_data* targ, char_data *ch,
+bool banana(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int blocker(char_data* targ, char_data *ch,
+bool blocker(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int liquid_proc(char_data* targ, char_data *ch,
+bool liquid_proc(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int cocoon_proc(char_data* targ, char_data *ch,
+bool cocoon_proc(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int bounty_hunter(char_data* targ, char_data *ch,
+bool bounty_hunter(char_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int fire_elemental(char_data* targ, char_data *ch,
+bool fire_elemental(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int water_elemental(char_data* targ, char_data *ch,
+bool water_elemental(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int earth_elemental(char_data* targ, char_data *ch,
+bool earth_elemental(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int air_elemental(char_data* targ, char_data *ch,
+bool air_elemental(char_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int cityguard(char_data* targ, char_data *ch,
+bool cityguard(char_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int SultanGuard(char_data* targ, char_data *ch,
+bool SultanGuard(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int NewThalosMayor(char_data* targ, char_data *ch,
+bool NewThalosMayor(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int MordGuard(char_data* targ, char_data *ch,
+bool MordGuard(char_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int StatTeller(char_data* targ, char_data *ch,
+bool StatTeller(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int ThrowerMob(char_data* targ, char_data *ch,
+bool ThrowerMob(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int temple_labrynth_liar(char_data* targ, char_data *ch,
+bool temple_labrynth_liar(char_data* targ, char_data *ch,
                          OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int temple_labrynth_sentry(char_data* targ, char_data *ch,
+bool temple_labrynth_sentry(char_data* targ, char_data *ch,
                            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int NudgeNudge(char_data* targ, char_data *ch,
+bool NudgeNudge(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int RustMonster(char_data* targ, char_data *ch,
+bool RustMonster(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int tormentor(char_data* targ, char_data *ch,
+bool tormentor(char_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int receptionist(char_data* targ, char_data *ch,
+bool receptionist(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int fido(char_data* targ, char_data *ch,
+bool fido(char_data* targ, char_data *ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int janitor(char_data* targ, char_data *ch,
+bool janitor(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int mayor(char_data* targ, char_data *ch,
+bool mayor(char_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int snake(char_data* targ, char_data *ch,
+bool snake(char_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int constrictor_snake( char_data* targ, char_data *ch,
+bool constrictor_snake( char_data* targ, char_data *ch,
                        OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int thief(char_data* targ, char_data *ch,
+bool thief(char_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int magic_user(char_data* targ, char_data *ch,
+bool magic_user(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int magic_user2(char_data* targ, char_data *ch,
+bool magic_user2(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int cleric(char_data* targ, char_data *ch,
+bool cleric(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int ghoul(char_data* targ, char_data *ch,
+bool ghoul(char_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int vampire(char_data* targ, char_data *ch,
+bool vampire(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int wraith(char_data* targ, char_data *ch,
+bool wraith(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int shadow(char_data* targ, char_data *ch,
+bool shadow(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int geyser(char_data* targ, char_data *ch,
+bool geyser(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
-int green_slime(char_data* targ, char_data *ch,
+bool green_slime(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int BreathWeapon(char_data* targ, char_data *ch,
+bool BreathWeapon(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int MidgaardCitizen(char_data* targ, char_data *ch,
+bool MidgaardCitizen(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int NewThalosMayor(char_data* targ, char_data *ch,
+bool NewThalosMayor(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int citizen(char_data* targ, char_data *ch,
+bool citizen(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int SultanGuard(char_data* targ, char_data *ch,
+bool SultanGuard(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int replicant(char_data* targ,  char_data *ch,
+bool replicant(char_data* targ,  char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int blink(char_data* targ,  char_data *ch,
+bool blink(char_data* targ,  char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int RepairGuy(char_data* targ,  char_data *ch,
+bool RepairGuy(char_data* targ,  char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int WeaponGuy(char_data* targ,  char_data *ch,
+bool WeaponGuy(char_data* targ,  char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int Ringwraith(char_data* targ,  char_data *ch,
+bool Ringwraith(char_data* targ,  char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int jabberwocky(char_data* targ,  char_data *ch,
+bool jabberwocky(char_data* targ,  char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int flame(char_data* targ,  char_data *ch,
+bool flame(char_data* targ,  char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int jugglernaut(char_data* targ,  char_data *ch,
+bool jugglernaut(char_data* targ,  char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int delivery_elf(char_data* targ,  char_data *ch,
+bool delivery_elf(char_data* targ,  char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int delivery_beast(char_data* targ,  char_data *ch,
+bool delivery_beast(char_data* targ,  char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int Keftab(char_data* targ,  char_data *ch,
+bool Keftab(char_data* targ,  char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int StormGiant(char_data* targ,  char_data *ch,
+bool StormGiant(char_data* targ,  char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int CarrionCrawler(char_data* targ, char_data *ch,
+bool CarrionCrawler(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
-int lattimore(char_data* targ, char_data *ch,
+bool lattimore(char_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int coldcaster(char_data* targ, char_data *ch,
+bool coldcaster(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int trapper(char_data* targ, char_data *ch,
+bool trapper(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int keystone(char_data* targ, char_data *ch,
+bool keystone(char_data* targ, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int ghostsoldier(char_data* targ, char_data *ch,
+bool ghostsoldier(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int troguard(char_data* targ, char_data *ch,
+bool troguard(char_data* targ, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int shaman(char_data* targ, char_data *ch,
+bool shaman(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int golgar(char_data* targ, char_data *ch,
+bool golgar(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int trogcook(char_data* targ, char_data *ch,
+bool trogcook(char_data* targ, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int web_slinger(char_data* targ, char_data *ch,
+bool web_slinger(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int lone_troll(char_data* targ, char_data *ch,
+bool lone_troll(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int attack_evil(char_data* targ, char_data *ch,
+bool attack_evil(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int astral_pool(char_data* targ, char_data *ch,
+bool astral_pool(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int tyrsis_magician(char_data* targ, char_data *ch,
+bool tyrsis_magician(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int mindflayer(char_data* targ, char_data *ch,
+bool mindflayer(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int firecaster(char_data* targ, char_data *ch,
+bool firecaster(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int eleccaster(char_data* targ, char_data *ch,
+bool eleccaster(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
-int mob_hero_ring(char_data* targ, char_data *ch,
+bool mob_hero_ring(char_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int herohunter(char_data* targ, char_data *ch,
+bool herohunter(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
-int possession_mob(char_data* targ, char_data *ch,
+bool possession_mob(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int wild_undead(char_data* targ, char_data *ch,
+bool wild_undead(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int dungeon_master(char_data* targ, char_data *ch,
+bool dungeon_master(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int lag_monster(char_data* targ, char_data *ch,
+bool lag_monster(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int sugar_plum(char_data* targ, char_data *ch,
+bool sugar_plum(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int punching_bag(char_data* targ, char_data *ch,
+bool punching_bag(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int pawn_owner (char_data* owner, char_data *ch,
+bool pawn_owner (char_data* owner, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int caster_for_hire (char_data* owner, char_data *ch,
+bool caster_for_hire (char_data* owner, char_data *ch,
                      OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 
 /* generic smart mobs */
-int generic_mage(char_data* targ, char_data* ch,
+bool generic_mage(char_data* targ, char_data* ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_cleric(char_data* targ, char_data* ch,
+bool generic_cleric(char_data* targ, char_data* ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_thief(char_data* targ, char_data* ch,
+bool generic_thief(char_data* targ, char_data* ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_warrior(char_data* targ, char_data* ch,
+bool generic_warrior(char_data* targ, char_data* ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_paladin(char_data* targ, char_data* ch,
+bool generic_paladin(char_data* targ, char_data* ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_druid(char_data* targ, char_data* ch,
+bool generic_druid(char_data* targ, char_data* ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_psi(char_data* targ, char_data* ch,
+bool generic_psi(char_data* targ, char_data* ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int generic_ranger(char_data* targ, char_data* ch,
+bool generic_ranger(char_data* targ, char_data* ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 
-int gate_proc(char_data* targ, char_data *ch,
+bool gate_proc(char_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int mana_regen(char_data* targ, char_data *ch,
+bool mana_regen(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int death_knell(char_data* targ, char_data *ch,
+bool death_knell(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int vampire_mist(char_data* targ, char_data *ch,
+bool vampire_mist(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int retarded_bard(char_data* targ, char_data *ch,
+bool retarded_bard(char_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* objects */
-int nodrop(obj_data* targ, char_data *ch,
+bool nodrop(obj_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int soap(obj_data* targ, char_data *ch,
+bool soap(obj_data* targ, char_data *ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int astral_berry(obj_data* targ, char_data *ch,
+bool astral_berry(obj_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int obj_hero_ring(obj_data* targ, char_data *ch,
+bool obj_hero_ring(obj_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int Fountain(obj_data* targ,  char_data *ch,
+bool Fountain(obj_data* targ,  char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int atm_machine(obj_data* targ,  char_data *ch,
+bool atm_machine(obj_data* targ,  char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int book(obj_data* targ,  char_data *ch,
+bool book(obj_data* targ,  char_data *ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int range_gate(obj_data* targ,  char_data *ch,
+bool range_gate(obj_data* targ,  char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* rooms */
-int dump(room_data* targ, char_data *ch,
+bool dump(room_data* targ, char_data *ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int forge(room_data* targ, char_data *ch,
+bool forge(room_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int god_protected(room_data* targ, char_data *ch,
+bool god_protected(room_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int kings_hall(room_data* targ, char_data *ch,
+bool kings_hall(room_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int pet_shops(room_data* targ, char_data *ch,
+bool pet_shops(room_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int pray_for_items(room_data* targ, char_data *ch,
+bool pray_for_items(room_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int bank (room_data* targ, char_data *ch,
+bool bank (room_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int House(room_data* targ,  char_data *ch,
+bool House(room_data* targ,  char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int Donation(room_data* targ,  char_data *ch,
+bool Donation(room_data* targ,  char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int pawnshop(room_data* targ,  char_data* ch,
+bool pawnshop(room_data* targ,  char_data* ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int womb(room_data* targ,  char_data* ch,
+bool womb(room_data* targ,  char_data* ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int room_saver(room_data* targ,  char_data* ch,
+bool room_saver(room_data* targ,  char_data* ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int kill_shift(room_data* rp, char_data *ch,
+bool kill_shift(room_data* rp, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int password(room_data* rp, char_data *ch,
+bool password(room_data* rp, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int magic_path(room_data* rp, char_data *ch,
+bool magic_path(room_data* rp, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* for scripts */
-int script_special(game_data *targ, char_data *ch, OccurType type,
+bool script_special(game_data *targ, char_data *ch, OccurType type,
                    int cmd, const void *arg, SpecialProc *spec);
 
 /* utilities */
@@ -473,7 +473,7 @@ virtual bool event(T* targ, char_data* ch,	\
 };
 
 template <class T, class N>
-int special_glue(T* targ, char_data* ch,
+bool special_glue(T* targ, char_data* ch,
                  OccurType type, int cmd,
                  const void* arg, SpecialProc* sp,
                  N* dummy) {

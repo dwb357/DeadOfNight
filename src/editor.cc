@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/10/12 09:32:50 $
-*  $Revision: 1.21 $
+*  $Date: 2002/11/08 14:38:19 $
+*  $Revision: 1.22 $
 */
 
 #include "system.h"
@@ -128,15 +128,15 @@ bool editor_parser(descriptor_data *d, char *str) {
         break;
 
     case 'l':			/* list line ranges */
-        editor_list_lines(d, lineNo1, lineNo2, TRUE, TRUE);
+        editor_list_lines(d, lineNo1, lineNo2, true, true);
         break;
 
     case 'v':
-        editor_list_lines(d, lineNo1, lineNo2, FALSE, FALSE);
+        editor_list_lines(d, lineNo1, lineNo2, false, false);
         break;
 
     case 'p':			/* page */
-        editor_list_lines(d, lineNo1, lineNo2, FALSE, TRUE);
+        editor_list_lines(d, lineNo1, lineNo2, false, true);
         break;
 
     case 'd':			/* delete */
@@ -214,7 +214,7 @@ void editor_list_lines(descriptor_data* d,
     if(line_count <= 0)
         return;
 
-    bound_check(line_count, &lineNo1, &lineNo2, TRUE);
+    bound_check(line_count, &lineNo1, &lineNo2, true);
 
     if(withPause) {
         ptr = bigbuf;
@@ -255,7 +255,7 @@ void editor_insert_line(descriptor_data* d, int lineNo1, char* text) {
     line_count = split_lines(d, lines, sizeof(lines) / sizeof(*lines));
     if(line_count <= 0)
         return;
-    bound_check(line_count, &lineNo1, &src, FALSE);
+    bound_check(line_count, &lineNo1, &src, false);
 
     for(dst = line_count + 1, src = line_count ;
             src >= lineNo1 ; --src, --dst)
@@ -280,7 +280,7 @@ void editor_replace_lines(descriptor_data* d,
     line_count = split_lines(d, lines, sizeof(lines) / sizeof(*lines));
     if(line_count <= 0)
         return;
-    bound_check(line_count, &lineNo1, &lineNo2, FALSE);
+    bound_check(line_count, &lineNo1, &lineNo2, false);
 
     for(dst = lineNo1 ; dst <= lineNo2 ; dst++)
         if(lines[dst])

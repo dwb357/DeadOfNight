@@ -4,9 +4,9 @@
 /*
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.9.4.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.10 $
 */
 
 #include "structs.h"
@@ -14,7 +14,7 @@
 
 void boot_the_shops(void);
 void kill_shops(void);
-int shop_keeper(char_data *targ, char_data *ch,
+bool shop_keeper(char_data *targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
 void check_shops(char_data* ch);
 

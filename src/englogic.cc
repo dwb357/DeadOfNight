@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/30 20:56:43 $
-*  $Revision: 1.39 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:19 $
+*  $Revision: 1.40 $
 */
 
 #include "system.h"
@@ -25,8 +25,6 @@
 #include "utils.h"
 #include "util_num.h"
 /* --------------------------- SUPPORT ROUTINES ------------------------ */
-
-int wilderness(char_data *ch);
 
 int logic_damage(char_data* vict, int imm_bit) {
     if(IsImmune(vict, imm_bit))
@@ -229,7 +227,7 @@ int logic_invisibility(char_data *ch, char_data *vict) {
 }
 
 int logic_poison(char_data *ch, char_data *vict) {
-    return (logic_saves(vict,SAVING_SPELL,IMM_POISON));
+    return logic_saves(vict,SAVING_SPELL,IMM_POISON);
 }
 
 int logic_poison_gas(char_data *ch, char_data *vict) {
@@ -555,7 +553,7 @@ int logic_taunt( char_data *ch, char_data *vict ) {
     if( ch->attackers > 2 ||
             !CAN_SEE( ch, vict ) ||
             MOUNTED( vict ) )
-        return (0);
+        return 0;
 
     if( affected_by_spell(vict, SKILL_TAUNT))
         return 0;

@@ -4,9 +4,9 @@
 /* ************************************************************************
  * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/03 00:31:46 $
-*  $Revision: 1.60 $
+*  $Author: smith $
+*  $Date: 2002/11/04 12:57:32 $
+*  $Revision: 1.61 $
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -637,9 +637,6 @@
 #define DATATYPE_CHAR	1
 #define DATATYPE_ROOM	2
 #define DATATYPE_DESC   3
-
-#define TRUE  1
-#define FALSE 0
 
 /* data files used by the game system */
 #define WORLD_FILE        "tinyworld.wld" /* room definitions           */

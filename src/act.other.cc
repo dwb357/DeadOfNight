@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/07 13:12:59 $
-*  $Revision: 1.92 $
+*  $Author: dwb $
+*  $Date: 2002/11/08 19:20:59 $
+*  $Revision: 1.93 $
 ************************************************************************* */
 
 #include "system.h"
@@ -70,14 +70,14 @@ void do_guard(COMMAND_ARGS) {
 
     if (!*argument) {
         if (IS_SET(ch->mob_act, ACT_GUARDIAN)) {
-            act("$n relaxes.", FALSE, ch, 0, 0, TO_ROOM);
+            act("$n relaxes.", false, ch, 0, 0, TO_ROOM);
             send_to_char("You relax.\n\r",ch);
             REMOVE_BIT(ch->mob_act, ACT_GUARDIAN);
         } else {
             SET_BIT(ch->mob_act, ACT_GUARDIAN);
             char_data* master = FindChar(ch->master);
-            act("$n alertly watches you.", FALSE, ch, 0, master, TO_VICT);
-            act("$n alertly watches $N.", FALSE, ch, 0, master, TO_NOTVICT);
+            act("$n alertly watches you.", false, ch, 0, master, TO_VICT);
+            act("$n alertly watches $N.", false, ch, 0, master, TO_NOTVICT);
             send_to_char("You snap to attention\n\r", ch);
         }
     } else {
@@ -85,13 +85,13 @@ void do_guard(COMMAND_ARGS) {
             if (!IS_SET(ch->mob_act, ACT_GUARDIAN)) {
                 SET_BIT(ch->mob_act, ACT_GUARDIAN);
                 char_data* master = FindChar(ch->master);
-                act("$n alertly watches you.", FALSE, ch, 0, master, TO_VICT);
-                act("$n alertly watches $N.", FALSE, ch, 0, master, TO_NOTVICT);
+                act("$n alertly watches you.", false, ch, 0, master, TO_VICT);
+                act("$n alertly watches $N.", false, ch, 0, master, TO_NOTVICT);
                 send_to_char("You snap to attention\n\r", ch);
             }
         } else if (!str_cmp(argument,"off")) {
             if (IS_SET(ch->mob_act, ACT_GUARDIAN)) {
-                act("$n relaxes.", FALSE, ch, 0, 0, TO_ROOM);
+                act("$n relaxes.", false, ch, 0, 0, TO_ROOM);
                 send_to_char("You relax.\n\r",ch);
                 REMOVE_BIT(ch->mob_act, ACT_GUARDIAN);
             }
@@ -213,12 +213,12 @@ void do_quit(COMMAND_ARGS) {
         return;
     }
 
-    act("Goodbye, friend.. Come back soon!", FALSE, ch, 0, 0, TO_CHAR);
-    act("$n has left the game.", TRUE, ch,0,0,TO_ROOM);
+    act("Goodbye, friend.. Come back soon!", false, ch, 0, 0, TO_CHAR);
+    act("$n has left the game.", true, ch,0,0,TO_ROOM);
 
     StuffToRoom(ch, ch->in_room);
 
-    if(SaveChar(NULL, ch, AUTO_RENT, TRUE)) {
+    if(SaveChar(NULL, ch, AUTO_RENT, true)) {
         send_to_char("!!! SAVE FAILED !!!\n\r", ch);
         return;
     }
@@ -249,7 +249,7 @@ void do_save(COMMAND_ARGS) {
     if(cmd)
         send_to_char("Saving.\n\r", ch);
 
-    if(SaveChar(NULL, ch, CRASH_RENT, TRUE) && cmd)
+    if(SaveChar(NULL, ch, CRASH_RENT, true) && cmd)
         send_to_char("!!!SAVE FAILED!!!\n\r", ch);
 }
 
@@ -380,7 +380,7 @@ void do_afk(COMMAND_ARGS) {
         if(ch == v)
             continue;
         else if(!is_stealthy(v, ch))
-            act(message, FALSE, ch, 0, v, TO_VICT);
+            act(message, false, ch, 0, v, TO_VICT);
     END;
 }
 
@@ -428,11 +428,11 @@ void do_tag(COMMAND_ARGS) {
         SET_BIT(mob->mob_act,ACT_IT);
 
     act("$n tags $N and yells 'You're IT!' with insane glee.",
-        FALSE,ch,0,mob,TO_ROOM);
+        false,ch,0,mob,TO_ROOM);
     act("You tag $N and yell 'You're it!'.",
-        FALSE,ch,0,mob,TO_CHAR);
+        false,ch,0,mob,TO_CHAR);
     act("$n tags you and yells 'You're IT!' with insane glee.",
-        FALSE,ch,0,mob,TO_VICT);
+        false,ch,0,mob,TO_VICT);
 }
 
 void do_report(COMMAND_ARGS) {
@@ -441,7 +441,7 @@ void do_report(COMMAND_ARGS) {
     snprintf(info, sizeof(info), "%d/%dHp %d/%dMana %d/%dMove", GET_HIT(ch), GET_MAX_HIT(ch),
              GET_MANA(ch), GET_MAX_MANA(ch), GET_MOVE(ch), GET_MAX_MOVE(ch));
 
-    act("$n reports '$T'", FALSE, ch, 0, info, TO_ROOM);
+    act("$n reports '$T'", false, ch, 0, info, TO_ROOM);
     print_ch(ch, "You report '%s'\n\r", info);
 }
 
@@ -474,20 +474,20 @@ void do_commands(COMMAND_ARGS) {
 void add_group(char_data* leader, char_data* follower) {
     if (IS_GOD(follower)) {
         act("You really don't want $N in your group.",
-            TRUE, leader, 0, follower, TO_CHAR);
+            true, leader, 0, follower, TO_CHAR);
     } else if (IS_GOD(leader)) {
-        act("Now now.  That would be CHEATING!",FALSE,leader,0,0,TO_CHAR);
+        act("Now now.  That would be CHEATING!",false,leader,0,0,TO_CHAR);
     } else {
         if(leader != follower) {
             act("You are now a member of $N's group.",
-                FALSE, follower, 0, leader, TO_CHAR);
+                false, follower, 0, leader, TO_CHAR);
             act("$N is now in your group!",
-                FALSE, leader, 0, follower, TO_CHAR);
+                false, leader, 0, follower, TO_CHAR);
             act("$N is now a member of $n's group.",
-                FALSE, leader, 0, follower, TO_ROOM);
+                false, leader, 0, follower, TO_ROOM);
         } else {
             act("$n is now a member of their own group.",
-                FALSE, leader, 0, 0, TO_ROOM);
+                false, leader, 0, 0, TO_ROOM);
             send_to_char("You are now a member of your own group!\n\r",
                          leader);
         }
@@ -516,7 +516,7 @@ void do_group(COMMAND_ARGS) {
 
                 snprintf(buf, sizeof(buf), "     Leader: $N   [%d,%d,%d]",
                          GET_HIT(victim),GET_MANA(victim),GET_MOVE(victim));
-                act(buf,FALSE,ch, 0, victim, TO_CHAR);
+                act(buf,false,ch, 0, victim, TO_CHAR);
             }
 
             EACH_FOLLOWER(victim, dude)
@@ -526,13 +526,13 @@ void do_group(COMMAND_ARGS) {
                              GET_HIT(dude),
                              GET_MANA(dude),
                              GET_MOVE(dude));
-                    act(buf,FALSE,ch, 0, dude, TO_CHAR);
+                    act(buf,false,ch, 0, dude, TO_CHAR);
                 }
             END
         }
     } else if (ch->master) {
         act("You're busy following somebody else.",
-            FALSE, ch, 0, 0, TO_CHAR);
+            false, ch, 0, 0, TO_CHAR);
     } else if(!strcmp(name, "all")) {
         EACH_FOLLOWER(ch, dude)
             if(!IS_AFFECTED(dude, AFF_GROUP) &&
@@ -545,7 +545,7 @@ void do_group(COMMAND_ARGS) {
     } else if(victim != ch && victim->master != ch->Ident()) {
         if(IS_SET(victim->mob_act, ACT_TRAILING))
             act("$N must follow you, to enter the group",
-                FALSE, ch, 0, victim, TO_CHAR);
+                false, ch, 0, victim, TO_CHAR);
     } else if(IS_AFFECTED(victim, AFF_GROUP)) {
         if(victim == ch)
             send_to_char(
@@ -563,14 +563,14 @@ void remove_group(char_data* leader, char_data* follower) {
 
     if(leader != follower) {
         act("$N has been kicked out of $n's group!",
-            FALSE, leader, 0, follower, TO_ROOM);
+            false, leader, 0, follower, TO_ROOM);
         act("You are no longer a member of $N's group!",
-            FALSE, follower, 0, leader, TO_CHAR);
+            false, follower, 0, leader, TO_CHAR);
         act("$N is no longer in your group!",
-            FALSE, leader, 0, follower, TO_CHAR);
+            false, leader, 0, follower, TO_CHAR);
     } else {
         act("$n is no longer in their own group.",
-            FALSE, leader, 0, 0, TO_ROOM);
+            false, leader, 0, 0, TO_ROOM);
         send_to_char("You are no longer a member of your group!\n\r", leader);
     }
     REMOVE_BIT(follower->affected_by, AFF_GROUP);
@@ -584,7 +584,7 @@ void do_ungroup(COMMAND_ARGS) {
 
     if (ch->master) {
         act("You're busy following somebody else.",
-            FALSE, ch, 0, 0, TO_CHAR);
+            false, ch, 0, 0, TO_CHAR);
     } else if(!strcmp(name, "all")) {
         EACH_FOLLOWER(ch, dude)
             if(IS_AFFECTED(dude, AFF_GROUP) &&
@@ -598,7 +598,7 @@ void do_ungroup(COMMAND_ARGS) {
         if(victim == ch)
             send_to_char("You aren't in your own group.\n\r", ch);
         else
-            act("$N isn't in your group.", FALSE, ch, 0, victim, TO_CHAR);
+            act("$N isn't in your group.", false, ch, 0, victim, TO_CHAR);
     } else
         remove_group(ch, victim);
 }
@@ -697,18 +697,18 @@ void do_quaff(COMMAND_ARGS) {
             isname(buf, OBJ_NAME(temp)))
         equipped = WEAR_ONHAND;
     else if (!(temp = get_obj_in_list_vis(ch,buf,ch->carrying))) {
-        act("You do not have that item.",FALSE,ch,0,0,TO_CHAR);
+        act("You do not have that item.",false,ch,0,0,TO_CHAR);
         return;
     }
 
     if (temp->type_flag!=ITEM_POTION) {
-        act("You can only quaff potions.",FALSE,ch,0,0,TO_CHAR);
+        act("You can only quaff potions.",false,ch,0,0,TO_CHAR);
         return;
     }
 
     if (!IS_IMMORTAL(ch)) {
         if (GET_COND(ch,THIRST)>22) {
-            act("Your stomach can't contain anymore!",FALSE,ch,0,0,TO_CHAR);
+            act("Your stomach can't contain anymore!",false,ch,0,0,TO_CHAR);
             return;
         } else {
             if(GET_COND(ch, THIRST) != -1 && (number(1, 2) == 2))
@@ -721,9 +721,9 @@ void do_quaff(COMMAND_ARGS) {
         if (number(1,MAX_STAT) >
                 (GET_DEX(ch) - (equipped ? 0 : 4))) {
             act("$n is jolted and drops $p!  It shatters!",
-                TRUE, ch, temp, 0, TO_ROOM);
+                true, ch, temp, 0, TO_ROOM);
             act("You arm is jolted and $p flies from your hand, *SMASH*",
-                TRUE, ch, temp, 0, TO_CHAR);
+                true, ch, temp, 0, TO_CHAR);
             if (equipped)
                 temp = unequip_char(ch, equipped);
             extract_obj(temp);
@@ -731,8 +731,8 @@ void do_quaff(COMMAND_ARGS) {
         }
     }
 
-    act("$n quaffs $p.", TRUE, ch, temp, 0, TO_ROOM);
-    act("You quaff $p which dissolves.",FALSE, ch, temp,0, TO_CHAR);
+    act("$n quaffs $p.", true, ch, temp, 0, TO_ROOM);
+    act("You quaff $p which dissolves.",false, ch, temp,0, TO_CHAR);
 
     for (i=1; i<4; i++)
         if (temp->value[i] >= 1) {
@@ -778,13 +778,13 @@ void do_recite(COMMAND_ARGS) {
         scroll = FindObject(ch->equipment[WEAR_OFFHAND]);
         equipped = true;
         if ((scroll==0) || !isname(buf, OBJ_NAME(scroll))) {
-            act("You do not have that item.",FALSE,ch,0,0,TO_CHAR);
+            act("You do not have that item.",false,ch,0,0,TO_CHAR);
             return;
         }
     }
 
     if (scroll->type_flag!=ITEM_SCROLL)  {
-        act("Recite is normally used for scrolls.",FALSE,ch,0,0,TO_CHAR);
+        act("Recite is normally used for scrolls.",false,ch,0,0,TO_CHAR);
         return;
     }
 
@@ -821,8 +821,8 @@ void do_recite(COMMAND_ARGS) {
     if(!spell_target(ch, bits, argument, &target))
         return;
 
-    act("$n recites $p.", TRUE, ch, scroll, 0, TO_ROOM);
-    act("You recite $p which bursts into flame.",FALSE,ch,scroll,0,TO_CHAR);
+    act("$n recites $p.", true, ch, scroll, 0, TO_ROOM);
+    act("You recite $p which bursts into flame.",false,ch,scroll,0,TO_CHAR);
 
     if(!check_nomagic(ch)) {
         for (i=1; i<4; i++)
@@ -853,7 +853,7 @@ void do_use(COMMAND_ARGS) {
 
     if (!(stick=FindObject(ch->equipment[WEAR_OFFHAND])) ||
             !isname(buf, OBJ_NAME(stick))) {
-        act("You do not hold that item in your hand.",FALSE,ch,0,0,TO_CHAR);
+        act("You do not hold that item in your hand.",false,ch,0,0,TO_CHAR);
         return;
     }
 
@@ -862,9 +862,9 @@ void do_use(COMMAND_ARGS) {
 
     if (stick->type_flag == ITEM_STAFF)  {
         act("$n taps $p three times on the ground.",
-            TRUE, ch, stick, 0,TO_ROOM);
+            true, ch, stick, 0,TO_ROOM);
         act("You tap $p three times on the ground.",
-            FALSE,ch, stick, 0,TO_CHAR);
+            false,ch, stick, 0,TO_CHAR);
 
         if(stick->value[2] <= 0) {
             send_to_char("The staff seems powerless.\n\r", ch);
@@ -903,18 +903,18 @@ void do_use(COMMAND_ARGS) {
 	    if (typeid(*tmp_target)==typeid(char_data)) 
 	    {
 		act("$n points $p at $N.",
-		    TRUE, ch, stick, tmp_target, TO_ROOM);
+		    true, ch, stick, tmp_target, TO_ROOM);
 		act("You point $p at $N.",
-		    FALSE,ch, stick, tmp_target, TO_CHAR);
+		    false,ch, stick, tmp_target, TO_CHAR);
 		act("$n points $p at you.",
-		    TRUE, ch, stick, tmp_target, TO_VICT);
+		    true, ch, stick, tmp_target, TO_VICT);
 	    }
 	    else if(typeid(*tmp_target)==typeid(obj_data)) 
 	    {
 		act("$n points $p at $P.",
-		    TRUE, ch, stick, tmp_target, TO_ROOM);
+		    true, ch, stick, tmp_target, TO_ROOM);
 		act("You point $p at $P.",
-		    FALSE,ch, stick, tmp_target, TO_CHAR);
+		    false,ch, stick, tmp_target, TO_CHAR);
 	    }
 	}
 
@@ -1003,17 +1003,17 @@ void do_mount(COMMAND_ARGS) {
             room_data* rp = real_roomp(ch->in_room);
             if (check > 5 && (!rp || !IS_SET(rp->room_flags, PEACEFUL))) {
                 act("$N snarls and attacks!",
-                    FALSE, ch, 0, horse, TO_CHAR);
+                    false, ch, 0, horse, TO_CHAR);
                 act("as $n tries to mount $N, $N attacks $n!",
-                    FALSE, ch, 0, horse, TO_NOTVICT);
+                    false, ch, 0, horse, TO_NOTVICT);
                 WAIT_STATE(ch, PULSE_VIOLENCE);
                 hit(horse, ch, TYPE_UNDEFINED);
                 return;
             } else if (check > -1) {
                 act("$N moves out of the way, and you fall on your butt.",
-                    FALSE, ch, 0, horse, TO_CHAR);
+                    false, ch, 0, horse, TO_CHAR);
                 act("As $n tries to mount $N, $N moves out of the way.",
-                    FALSE, ch, 0, horse, TO_NOTVICT);
+                    false, ch, 0, horse, TO_NOTVICT);
                 WAIT_STATE(ch, PULSE_VIOLENCE);
                 SET_POS(ch, POSITION_SITTING);
                 return;
@@ -1021,19 +1021,19 @@ void do_mount(COMMAND_ARGS) {
 
 
             if (RideCheck(ch, 50)) {
-                act("You hop on $N's back.", FALSE, ch, 0, horse, TO_CHAR);
-                act("$n hops on $N's back.", FALSE, ch, 0, horse, TO_NOTVICT);
-                act("$n hops on your back!", FALSE, ch, 0, horse, TO_VICT);
+                act("You hop on $N's back.", false, ch, 0, horse, TO_CHAR);
+                act("$n hops on $N's back.", false, ch, 0, horse, TO_NOTVICT);
+                act("$n hops on your back!", false, ch, 0, horse, TO_VICT);
                 MOUNTED(ch) = horse->Ident();
                 RIDDEN(horse) = ch->Ident();
                 REMOVE_BIT(ch->affected_by, AFF_SNEAK);
             } else {
                 act("You try to ride $N, but fall on your butt.",
-                    FALSE, ch, 0, horse, TO_CHAR);
+                    false, ch, 0, horse, TO_CHAR);
                 act("$n tries to ride $N, but falls on $s butt.",
-                    FALSE, ch, 0, horse, TO_NOTVICT);
+                    false, ch, 0, horse, TO_NOTVICT);
                 act("$n tries to ride you, but falls on $s butt.",
-                    FALSE, ch, 0, horse, TO_VICT);
+                    false, ch, 0, horse, TO_VICT);
                 SET_POS(ch, POSITION_SITTING);
                 WAIT_STATE(ch, PULSE_VIOLENCE*2);
             }
@@ -1045,9 +1045,9 @@ void do_mount(COMMAND_ARGS) {
         send_to_char("You hop off your hobbyhorse with remarkable agility.\n\r",
                      ch);
     } else if (cmd == 395) {
-        act("You dismount from $N.", FALSE, ch, 0, horse, TO_CHAR);
-        act("$n dismounts from $N.", FALSE, ch, 0, horse, TO_NOTVICT);
-        act("$n dismounts from you", FALSE, ch, 0, horse, TO_VICT);
+        act("You dismount from $N.", false, ch, 0, horse, TO_CHAR);
+        act("$n dismounts from $N.", false, ch, 0, horse, TO_NOTVICT);
+        act("$n dismounts from you", false, ch, 0, horse, TO_VICT);
         Dismount(ch, POSITION_STANDING);
         return;
     }

@@ -5,9 +5,9 @@
 *
 *  Usage: Contains routines to handle separate processes
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.21 $
 ************************************************************************ */
 
 #include "system.h"
@@ -101,9 +101,9 @@ void		process_handle(void) {
 }
 
 process_t*	process_create(void* refcon,
-                          int (*cleanup)(process_t*),
-                          int (*input)(process_t*, char*, int),
-                          int (*error)(process_t*, char*, int),
+                          void (*cleanup)(process_t*),
+                          void (*input)(process_t*, char*, int),
+                          void (*error)(process_t*, char*, int),
                           char* path, ...) {
     process_t*	proc;
     int		ifds[2];

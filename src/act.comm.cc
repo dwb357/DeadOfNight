@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/04 23:01:23 $
-*  $Revision: 1.34 $
+*  $Date: 2002/11/07 13:12:57 $
+*  $Revision: 1.35 $
  ************************************************************************* */
 
 #include "system.h"
@@ -39,10 +39,10 @@ void do_say(COMMAND_ARGS) {
         send_to_char("Yes, but WHAT do you want to say?\n\r", ch);
     else {
         act("$n says '$T'",
-            FALSE,ch,0,argument,TO_ROOM);
+            false,ch,0,argument,TO_ROOM);
         if (IS_SET(ch->flags, PLR_ECHO)) {
             act("You say '$T'",
-                FALSE,ch,0,argument,TO_CHAR);
+                false,ch,0,argument,TO_CHAR);
         }
     }
 }
@@ -60,7 +60,7 @@ void tell_one(char_data *ch, char_data *vict,
         return;
     } else if (GET_POS(vict) == POSITION_SLEEPING)	{
         if(!groupflag)
-            act("$E is asleep, shhh.",FALSE,ch,0,vict,TO_CHAR);
+            act("$E is asleep, shhh.",false,ch,0,vict,TO_CHAR);
         return;
     } else if (IS_SET(vict->flags, PLR_NOTELL) &&
                ((GET_TRUST(ch) < TRUST_CREATOR) ||
@@ -148,7 +148,7 @@ void do_tell_group(COMMAND_ARGS) {
     }
 
     act("You tell the group '$T'",
-        FALSE, ch, NULL, argument, TO_CHAR);
+        false, ch, NULL, argument, TO_CHAR);
 
     leader = FindChar(ch->master);
     if(!leader)
@@ -222,7 +222,7 @@ void do_whisper(COMMAND_ARGS) {
     else if (!(vict = get_char_room_vis(ch, name)))
         send_to_char("No-one by that name here..\n\r", ch);
     else if (vict == ch) {
-        act("$n whispers quietly to $mself.",FALSE,ch,0,0,TO_ROOM);
+        act("$n whispers quietly to $mself.",false,ch,0,0,TO_ROOM);
         send_to_char
         ("You can't seem to get your mouth close enough to your ear...\n\r",ch);
     }  else    {
@@ -236,7 +236,7 @@ void do_whisper(COMMAND_ARGS) {
                  UseColor(vict, ANSI_GREEN),
                  mess,
                  UseColor(vict, ANSI_NORMAL));
-        act(buf, FALSE, ch, 0, vict, TO_VICT);
+        act(buf, false, ch, 0, vict, TO_VICT);
 
         if(IS_AFK(vict)) {
             print_ch(ch, "Your message was delivered, but %s is AFK\n\r",
@@ -245,7 +245,7 @@ void do_whisper(COMMAND_ARGS) {
             print_ch(ch,"You whisper to %s, '%s'\n\r",
                      GET_REAL_NAME(vict).c_str(), mess);
         }
-        act("$n whispers something to $N.", FALSE, ch, 0, vict, TO_NOTVICT);
+        act("$n whispers something to $N.", false, ch, 0, vict, TO_NOTVICT);
     }
 }
 
@@ -265,7 +265,7 @@ void do_ask(COMMAND_ARGS) {
     else if (!(vict = get_char_room_vis(ch, name)))
         send_to_char("No-one by that name here..\n\r", ch);
     else if (vict == ch)	{
-        act("$n quietly asks $mself a question.",FALSE,ch,0,0,TO_ROOM);
+        act("$n quietly asks $mself a question.",false,ch,0,0,TO_ROOM);
         send_to_char("You think about it for a while...\n\r", ch);
     }  else	{
         if (check_soundproof(vict))
@@ -278,7 +278,7 @@ void do_ask(COMMAND_ARGS) {
                  UseColor(vict, ANSI_GREEN),
                  mess,
                  UseColor(vict, ANSI_NORMAL));
-        act(buf, FALSE, ch, 0, vict, TO_VICT);
+        act(buf, false, ch, 0, vict, TO_VICT);
 
         if(IS_AFK(vict))
             print_ch(ch, "Your message was delivered, but %s is AFK\n\r",
@@ -286,7 +286,7 @@ void do_ask(COMMAND_ARGS) {
         else if(IS_SET(ch->flags, PLR_ECHO))
             print_ch(ch,"You ask %s, '%s'\n\r", GET_REAL_NAME(vict).c_str(), mess);
 
-        act("$n asks $N a question.",FALSE,ch,0,vict,TO_NOTVICT);
+        act("$n asks $N a question.",false,ch,0,vict,TO_NOTVICT);
     }
 }
 
@@ -324,16 +324,16 @@ void do_write(COMMAND_ARGS) {
 
     /* ok.. now let's see what kind of stuff we've found */
     if (pen->type_flag != ITEM_PEN) {
-        act("$p is no good for writing with.",FALSE,ch,pen,0,TO_CHAR);
+        act("$p is no good for writing with.",false,ch,pen,0,TO_CHAR);
     } else if (paper->type_flag != ITEM_NOTE)    {
-        act("You can't write on $p.", FALSE, ch, paper, 0, TO_CHAR);
+        act("You can't write on $p.", false, ch, paper, 0, TO_CHAR);
     } else if (paper->action_description.size()) {
         send_to_char("There's something written on it already.\n\r", ch);
         return;
     } else {
         /* we can write - hooray! */
         send_to_char("Ok.. go ahead and write.. end the note with a @.\n\r", ch);
-        act("$n begins to jot down a note.", TRUE, ch, 0,0,TO_ROOM);
+        act("$n begins to jot down a note.", true, ch, 0,0,TO_ROOM);
         paper->action_description = "";
         descriptor_data* tmp_desc = FindDescriptor(ch->desc);
         if (tmp_desc) {

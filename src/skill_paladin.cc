@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/06/12 08:32:14 $
-*  $Revision: 1.25 $
+*  $Date: 2002/10/20 02:17:53 $
+*  $Revision: 1.26 $
 */
 #include "system.h"
 
@@ -36,15 +36,15 @@ void do_heroic_rescue(COMMAND_ARGS) {
     char_data *enemy;
     char_data* dude;
 
-    if (!can_do(ch, SKILL_HEROIC_RESCUE, FALSE))
+    if (!can_do(ch, SKILL_HEROIC_RESCUE, false))
         return;
 
     enemy = 0;
     CHAR_IN_GDLIST(dude, real_roomp(ch->in_room)->people)
-    if(dude->fighting && dude->fighting != ch->Ident()) {
-        enemy = dude;
-        break;
-    }
+        if(dude->fighting && dude->fighting != ch->Ident()) {
+            enemy = dude;
+            break;
+        }
     END;
 
     if (!enemy) {
@@ -65,34 +65,34 @@ void do_heroic_rescue(COMMAND_ARGS) {
         LearnFromMistake(ch, SKILL_HEROIC_RESCUE, 0);
     } else {
         use_move(ch, 10);
-        act("$n leaps heroically to the front of the battle!",FALSE,ch,0,0,TO_ROOM);
+        act("$n leaps heroically to the front of the battle!",false,ch,0,0,TO_ROOM);
         send_to_char("You heroically leap to the front of the battle!\n\r", ch);
 
         CHAR_IN_GDLIST(enemy, real_roomp(ch->in_room)->people)
-        if(enemy != ch && 			/* if it isn't me */
-                (dude = FindChar(enemy->fighting)) &&	/* is fighting */
-                (dude != ch) &&			/* isn't fighting me */
-                !in_group(ch, enemy) &&		/* not in my group */
-                in_group(dude, ch))		/* fighting my group */
-        {
-            int align;
+            if(enemy != ch && 			/* if it isn't me */
+                    (dude = FindChar(enemy->fighting)) &&	/* is fighting */
+                    (dude != ch) &&			/* isn't fighting me */
+                    !in_group(ch, enemy) &&		/* not in my group */
+                   in_group(dude, ch))		/* fighting my group */
+            {
+                int align;
 
-            act("$n leaps to your rescue, you are confused!",
-                TRUE,ch,0,dude,TO_VICT);
-            act("You rescue $N!",TRUE,ch,0,dude,TO_CHAR);
-            act("$n rescues $N!",TRUE,ch,0,dude,TO_NOTVICT);
-            stop_fighting(dude);
-            stop_fighting(enemy);
-            StartFight(ch, enemy, 0, false);
+                act("$n leaps to your rescue, you are confused!",
+                    true,ch,0,dude,TO_VICT);
+                act("You rescue $N!",true,ch,0,dude,TO_CHAR);
+                act("$n rescues $N!",true,ch,0,dude,TO_NOTVICT);
+                stop_fighting(dude);
+                stop_fighting(enemy);
+                StartFight(ch, enemy, 0, false);
 
-            /* figure relative alignments */
-            align = GET_ALIGNMENT(dude) - GET_ALIGNMENT(enemy) / 2;
-            GET_ALIGNMENT(ch) = bound(-1000,
-                                      GET_ALIGNMENT(ch) + (align / 50),
-                                      1000);
+                /* figure relative alignments */
+                align = GET_ALIGNMENT(dude) - GET_ALIGNMENT(enemy) / 2;
+                GET_ALIGNMENT(ch) = bound(-1000,
+                                          GET_ALIGNMENT(ch) + (align / 50),
+                                          1000);
 
-            WAIT_STATE (dude,PULSE_VIOLENCE);
-        }
+               WAIT_STATE (dude,PULSE_VIOLENCE);
+            }
         END;
     }
 }
@@ -102,7 +102,7 @@ void do_blessing(COMMAND_ARGS)
     int rating,level,mana;
     char_data *dude;
 
-    if (!can_do(ch, SKILL_BLESSING, FALSE))
+    if (!can_do(ch, SKILL_BLESSING, false))
         return;
 
     if (!(dude=set_target(ch, argument, SKILL_BLESSING)))
@@ -202,13 +202,13 @@ void do_blessing(COMMAND_ARGS)
 	if (ch == dude) 
 	{
 	    send_to_char("You bless yourself.\n\r", ch);
-	    act("$n blesses $mself.",TRUE,ch,0,0,TO_ROOM);
+	    act("$n blesses $mself.",true,ch,0,0,TO_ROOM);
 	}
 	else 
 	{
-	    act ("$n blesses $N!",TRUE,ch,0,dude,TO_ROOM);
-	    act ("You bless $N!",TRUE,ch,0,dude,TO_CHAR);
-	    act ("$n blesses you!",TRUE,ch,0,dude,TO_VICT);
+	    act ("$n blesses $N!",true,ch,0,dude,TO_ROOM);
+	    act ("You bless $N!",true,ch,0,dude,TO_CHAR);
+	    act ("$n blesses you!",true,ch,0,dude,TO_VICT);
 	}
 
 	// we tell a little white lie to the affect system and call
@@ -236,7 +236,7 @@ void do_lay_on_hands (COMMAND_ARGS) {
     char_data *victim;
     int level = GET_MAX_LEVEL(ch);
 
-    if (!can_do(ch, SKILL_LAY_ON_HANDS, FALSE))
+    if (!can_do(ch, SKILL_LAY_ON_HANDS, false))
         return;
 
     if (!(victim=set_target(ch, argument, SKILL_LAY_ON_HANDS)))
@@ -269,18 +269,18 @@ void do_lay_on_hands (COMMAND_ARGS) {
 
         if (ch == victim) {
             send_to_char ("You lay hands on yourself.\n\r", ch);
-            act ("$n lays hands on $mself.",TRUE, ch, 0, 0, TO_ROOM);
+            act ("$n lays hands on $mself.",true, ch, 0, 0, TO_ROOM);
         } else {
-            act ("$n lays hands on $N.",FALSE,ch,0,victim, TO_ROOM);
-            act ("You lay hands on $N.",FALSE,ch,0,victim,TO_CHAR);
-            act ("$n lays hands on you.",FALSE,ch,0,victim,TO_VICT);
+            act ("$n lays hands on $N.",false,ch,0,victim, TO_ROOM);
+            act ("You lay hands on $N.",false,ch,0,victim,TO_CHAR);
+            act ("$n lays hands on you.",false,ch,0,victim,TO_VICT);
         }
 
         if (victim->alignment < 0) {
             act("You are too evil to benefit from this treatment.",
-                FALSE,ch,0,victim,TO_VICT);
+                false,ch,0,victim,TO_VICT);
             act("$n is too evil to benefit from this treatment.",
-                FALSE,victim,0,0,TO_ROOM);
+                false,victim,0,0,TO_ROOM);
             return;
         }
 
@@ -303,7 +303,7 @@ void do_holy_warcry (COMMAND_ARGS) {
     int dam;
     char_data *dude;
 
-    if (!can_do(ch, SKILL_HOLY_WARCRY, FALSE))
+    if (!can_do(ch, SKILL_HOLY_WARCRY, false))
         return;
 
     if (!(dude=set_target(ch, argument, SKILL_HOLY_WARCRY)))
@@ -318,25 +318,25 @@ void do_holy_warcry (COMMAND_ARGS) {
     }
 
     if(NewSkillSave(ch, dude, SKILL_HOLY_WARCRY, 0, IMM_SONIC)) {
-        charge_mana(ch, SKILL_HOLY_WARCRY, FALSE);
+        charge_mana(ch, SKILL_HOLY_WARCRY, false);
         send_to_char(
             "Your mighty warcry emerges from your throat as a tiny squeak.\n\r",ch);
-        act("$n squeaks like a little mouse...how cute!",TRUE,ch,0,0,TO_ROOM);
+        act("$n squeaks like a little mouse...how cute!",true,ch,0,0,TO_ROOM);
         if(IS_PC(ch))
             LearnFromMistake(ch, SKILL_HOLY_WARCRY, 0);
     } else {
-        charge_mana(ch, SKILL_HOLY_WARCRY, TRUE);
+        charge_mana(ch, SKILL_HOLY_WARCRY, true);
 
         /* dam has a range of 0 to 200 depending on level and aligns */
         dam = GET_MAX_LEVEL(ch) * 2 * GET_ALIGNMENT(ch) / 1000;
         dam -= GET_ALIGNMENT(dude) / 10;
         dam =  max(0, dam);
 
-        act ("You are blasted by $n's warcry!",TRUE,ch,0,dude,TO_VICT);
+        act ("You are blasted by $n's warcry!",true,ch,0,dude,TO_VICT);
         act ("$n hammers $N with a tremendous war cry!",
-             TRUE,ch,0,dude,TO_ROOM);
+             true,ch,0,dude,TO_ROOM);
         act ("You blast $n with your cry of holy fury!",
-             TRUE,dude,0,ch,TO_VICT);
+             true,dude,0,ch,TO_VICT);
         damage(ch, dude, dam, SKILL_HOLY_WARCRY, NULL);
     }
 }

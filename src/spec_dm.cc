@@ -1,10 +1,12 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:31:38 $
+*  $Revision: 1.22 $
  */
+
+// FIXME:  Unused File.
 
 #include "system.h"
 
@@ -168,7 +170,7 @@ static dm_info* find_dm(char_data* ch);
 int dungeon_master(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if(FIGHTING(targ) || GET_POS(targ) < POSITION_RESTING)
-        return FALSE;
+        return false;
 
     switch(type) {
     case occurReceive:
@@ -183,7 +185,7 @@ int dungeon_master(char_data* targ, char_data *ch,
         return dm_do_idle(targ, sp);
     }
 
-    return FALSE;
+    return false;
 }
 
 static dm_info* find_dm(char_data* ch) {
@@ -212,10 +214,10 @@ static int dm_do_list(char_data* dm, char_data* ch,
     int			i;
 
     if(GET_TRUST(ch) < TRUST_LORD)
-        return FALSE;
+        return false;
 
     if(!(info = find_dm(dm)))
-        return TRUE;
+        return true;
 
     if(!sp->extra)
         sp->extra = dm_pick_item(info);
@@ -237,7 +239,7 @@ static int dm_do_list(char_data* dm, char_data* ch,
                  OBJ_NAME((obj_data*) idx->proto));
     }
 
-    return TRUE;
+    return true;
 }
 
 static int dm_do_give(char_data* dm,
@@ -248,7 +250,7 @@ static int dm_do_give(char_data* dm,
 
     if(!(info = find_dm(dm))) {
         log("found a dm with no info");
-        return FALSE;
+        return false;
     }
 
     if(!sp->extra)
@@ -256,7 +258,7 @@ static int dm_do_give(char_data* dm,
 
     if(IS_NPC(ch)) {
         do_say(dm, "Go away mutt!  You bother me.", 0);
-        return TRUE;
+        return true;
     }
 
     if(obj->item_number != sp->extra) {
@@ -264,9 +266,9 @@ static int dm_do_give(char_data* dm,
 toss:
         obj_to_room(obj, ch->in_room);
         act("$N drops $p on the floor.",
-            TRUE, ch, obj, dm, TO_CHAR + TO_ROOM);
-        act("You drop $p on the floor.", TRUE, dm, obj, NULL, TO_CHAR);
-        return TRUE;
+            true, ch, obj, dm, TO_CHAR + TO_ROOM);
+        act("You drop $p on the floor.", true, dm, obj, NULL, TO_CHAR);
+        return true;
     }
 
     if(GET_EXP(ch) < info->exp) {
@@ -289,40 +291,40 @@ toss:
     GET_GOLD(ch) -= info->gold;
 
     act("$N waves his hands and $p turns to dust.",
-        TRUE, ch, obj, dm, TO_CHAR + TO_ROOM);
+        true, ch, obj, dm, TO_CHAR + TO_ROOM);
     act("You destroy $p in helping $N",
-        TRUE, dm, obj, ch, TO_CHAR);
+        true, dm, obj, ch, TO_CHAR);
 
     obj_from_char(obj);
     extract_obj(obj);
 
     sp->extra = 0;
 
-    return TRUE;
+    return true;
 }
 
 static int dm_do_idle(char_data* dm, SpecialProc *sp) {
     dm_info*	info;
 
     if(!(info = find_dm(dm)))
-        return FALSE;
+        return false;
 
     if(!sp->extra)
         sp->extra = dm_pick_item(info);
 
     if(check_soundproof(dm) || (number(0, 100) > 25))
-        return FALSE;
+        return false;
 
     if(sp->extra <= 0) {
         do_say(dm, "I can't help you right now.", 0);
     } else {
         obj_data* obj = (obj_data*) obj_index[sp->extra].proto;
 
-        act(info->demand, FALSE, dm, obj, NULL, TO_ROOM);
-        act(info->demand, FALSE, dm, obj, NULL, TO_CHAR);
+        act(info->demand, false, dm, obj, NULL, TO_ROOM);
+        act(info->demand, false, dm, obj, NULL, TO_CHAR);
     }
 
-    return TRUE;
+    return true;
 }
 
 #define INC_STAT(stat, amt)	(stat = min(MAX_STAT, stat + amt))
@@ -484,11 +486,10 @@ static int dm_pick_item(dm_info* info) {
 
 #if 1
 
-    EACH_OBJECT(obj) {
+    EACH_OBJECT(obj) 
         if(obj->item_number >= 0)
             map[obj->item_number / BITS_PER_LONG] |=
                 1 << obj->item_number % BITS_PER_LONG;
-    }
     END;
 
     for(idx = start ; ; ) {

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/05/20 22:20:31 $						  *
-*  $Revision: 1.12 $							  *
+*  $Date: 2002/11/08 21:52:55 $						  *
+*  $Revision: 1.13 $							  *
 */
 
 #include "system.h"
@@ -24,7 +24,7 @@ int number(int from, int to) {
     if(range > 0)
 	return rand() % range + from;
     else
-        return(from);
+        return from;
 }
 
 /* simulates dice roll */
@@ -45,7 +45,7 @@ int internal_dice(int count, int size, const char* file, int line) {
     for (r = 0 ; r < count ; r++)
         sum += number(1, size);
 
-    return(sum);
+    return sum;
 }
 
 int roll_drop(int count, int size, int drop) {

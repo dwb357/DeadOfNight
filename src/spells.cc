@@ -6,8 +6,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/28 15:08:57 $
-*  $Revision: 1.59 $
+*  $Date: 2002/10/30 20:57:43 $
+*  $Revision: 1.60 $
 ************************************************************************* */
 
 #include "system.h"
@@ -75,7 +75,7 @@ public:
                     } else {
                         REMOVE_BIT(obj->value[1], CONT_LOCKED);
                         send_to_char("<Click>\n\r", ch);
-                        act("$n magically opens $p", FALSE, ch, obj, 0, TO_ROOM);
+                        act("$n magically opens $p", false, ch, obj, 0, TO_ROOM);
                     }
                     return;
                 } else if(door >= 0) {
@@ -97,7 +97,7 @@ public:
                             act("$n magically opens the lock of the $F.", 0, ch, 0,
                                 exit->keyword, TO_ROOM);
                         else
-                            act("$n magically opens the lock.", TRUE, ch, 0, 0, TO_ROOM);
+                            act("$n magically opens the lock.", true, ch, 0, 0, TO_ROOM);
                         send_to_char("The lock quickly yields to your skills.\n\r", ch);
                         if ((other_room = exit->to_room) != NOWHERE)
                             if ((back = real_roomp(other_room)->dir_option[rev_dir[door]]) != 0)
@@ -154,9 +154,9 @@ public:
         obj_to_char(o, ch);
 
         act("$n waves $s hands and $p suddenly appears.",
-            TRUE,ch,o,0,TO_ROOM);
+            true,ch,o,0,TO_ROOM);
         act("You wave your hands and $p suddenly appears.",
-            FALSE,ch,o,0,TO_CHAR);
+            false,ch,o,0,TO_CHAR);
     }
 };
 REGISTER_SPELL(creation, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -296,9 +296,9 @@ public:
         /* tell everybody about it */
 
         act("$n's flesh melts and flows into the shape of $N",
-            TRUE,ch,0,mob,TO_ROOM);
+            true,ch,0,mob,TO_ROOM);
         act("Your flesh melts and flows into the shape of $N",
-            TRUE,ch,0,mob,TO_CHAR);
+            true,ch,0,mob,TO_CHAR);
 
         /* switch into the mob */
         push_character(ch, mob);
@@ -448,12 +448,12 @@ public:
         char_to_room(victim, ch->in_room);
 
         act("$n waves $s hand, and $N appears!",
-            FALSE, ch, 0, victim, TO_ROOM);
+            false, ch, 0, victim, TO_ROOM);
         act("You wave your hand, and $N appears!",
-            FALSE, ch, 0, victim, TO_CHAR);
+            false, ch, 0, victim, TO_CHAR);
 
         /* make the pet charmed */
-        MakeCharmed(ch, victim, level, skill, -4, FALSE);
+        MakeCharmed(ch, victim, level, skill, -4, false);
 
         victim->exp = 0;
 

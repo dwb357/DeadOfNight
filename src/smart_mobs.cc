@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:18 $
-*  $Revision: 1.23 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:44 $
+*  $Revision: 1.24 $
 */
 
 #include "system.h"
@@ -21,7 +21,7 @@
 #include "vnum.h"
 /*** smart procs for rivendell mobs ***/
 
-int rivendell_guard (char_data *targ, char_data *ch,
+bool rivendell_guard (char_data *targ, char_data *ch,
                      OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BASH, SKILL_KICK, SKILL_HOLY_WARCRY, SKILL_DISARM, 0},
@@ -39,21 +39,21 @@ int rivendell_guard (char_data *targ, char_data *ch,
     case occurCreate:
         init_atts(targ, 100, 100);
         init_skills(targ, PALADIN_LEVEL_IND);
-        return TRUE;
+        return true;
 
     case occurIdle:
         if(attack_evil(targ, ch, type, cmd, arg, sp))
-            return TRUE;
+            return true;
 
     case occurCombat:
         return do_abilities(targ, ch, fight, peace);
 
     }
 
-    return FALSE;
+    return false;
 }
 
-int rivendell_gandalf(char_data *targ, char_data *ch,
+bool rivendell_gandalf(char_data *targ, char_data *ch,
                       OccurType type, int cmd, const void *arg,
                       SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -75,7 +75,7 @@ int rivendell_gandalf(char_data *targ, char_data *ch,
         init_atts(targ, 200, 100);
         init_skills(targ, CLERIC_LEVEL_IND);
         init_skills(targ, MAGE_LEVEL_IND);
-        return TRUE;
+        return true;
 
     case occurIdle:
         return do_abilities(targ, NULL, fight, peace);
@@ -85,10 +85,10 @@ int rivendell_gandalf(char_data *targ, char_data *ch,
         return do_abilities(targ, ch, fight, peace);
     }
 
-    return FALSE;
+    return false;
 }
 
-int weaponsmaster(char_data *targ, char_data *ch,
+bool weaponsmaster(char_data *targ, char_data *ch,
                   OccurType type, int cmd, const void *arg,
                   SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -107,7 +107,7 @@ int weaponsmaster(char_data *targ, char_data *ch,
         init_skills(targ, WARRIOR_LEVEL_IND);
         init_skills(targ, RANGER_LEVEL_IND);
         init_skills(targ, CLERIC_LEVEL_IND);
-        return TRUE;
+        return true;
 
     case occurIdle:
         return do_abilities(targ, NULL, fight, peace);
@@ -117,10 +117,10 @@ int weaponsmaster(char_data *targ, char_data *ch,
         return do_abilities(targ, ch, fight, peace);
     }
 
-    return FALSE;
+    return false;
 }
 
-int nightmare (char_data *targ, char_data *ch,
+bool nightmare (char_data *targ, char_data *ch,
                OccurType type, int cmd, const void *arg,
                SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -147,28 +147,28 @@ int nightmare (char_data *targ, char_data *ch,
         init_skills(targ, PSI_LEVEL_IND);
         init_skills(targ, CLERIC_LEVEL_IND);
         init_skills(targ, RANGER_LEVEL_IND);
-        return TRUE;
+        return true;
 
     case occurIdle:
-        return (do_abilities(targ, NULL, fight, peace));
+        return do_abilities(targ, NULL, fight, peace);
 
     case occurCombat:
     case occurFume:
-        return (do_abilities(targ, ch, fight, peace));
+        return do_abilities(targ, ch, fight, peace);
     }
 
-    return FALSE;
+    return false;
 }
 
 /*** generic procs for use with standard single class mobs ***/
-int generic_smart_mob(char_data* targ, char_data* opp,
+bool generic_smart_mob(char_data* targ, char_data* opp,
                       OccurType type, int clss,
                       int fight[][MAX_SET_SIZE], int peace[][MAX_SET_SIZE]) {
     switch(type) {
     case occurCreate:
         init_atts(targ, 100, 100);
         init_skills(targ, clss);
-        return TRUE;
+        return true;
 
     case occurIdle:
         return do_abilities(targ, NULL, fight, peace);
@@ -179,10 +179,10 @@ int generic_smart_mob(char_data* targ, char_data* opp,
 
     }
 
-    return FALSE;
+    return false;
 }
 
-int generic_mage(char_data *targ, char_data *ch,
+bool generic_mage(char_data *targ, char_data *ch,
                  OccurType type, int cmd, const void *arg,
                  SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -205,7 +205,7 @@ int generic_mage(char_data *targ, char_data *ch,
     return generic_smart_mob(targ, ch, type, MAGE_LEVEL_IND, fight, peace);
 }
 
-int generic_cleric(char_data *targ, char_data *ch,
+bool generic_cleric(char_data *targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_POISON_GAS, 0},
@@ -226,7 +226,7 @@ int generic_cleric(char_data *targ, char_data *ch,
     return generic_smart_mob(targ, ch, type, CLERIC_LEVEL_IND, fight, peace);
 }
 
-int generic_thief(char_data *targ, char_data *ch,
+bool generic_thief(char_data *targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BACKSTAB, SKILL_CIRCLE, SKILL_DIRT_THROW, 0},
@@ -242,7 +242,7 @@ int generic_thief(char_data *targ, char_data *ch,
     return generic_smart_mob(targ, ch, type, THIEF_LEVEL_IND, fight, peace);
 }
 
-int generic_warrior(char_data *targ, char_data *ch,
+bool generic_warrior(char_data *targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BERSERK, 0},
@@ -256,7 +256,7 @@ int generic_warrior(char_data *targ, char_data *ch,
     return generic_smart_mob(targ, ch, type, WARRIOR_LEVEL_IND, fight, peace);
 }
 
-int generic_paladin(char_data *targ, char_data *ch,
+bool generic_paladin(char_data *targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_BASH, SKILL_KICK, SKILL_HOLY_WARCRY, SKILL_DISARM, 0},
@@ -273,7 +273,7 @@ int generic_paladin(char_data *targ, char_data *ch,
     return generic_smart_mob(targ, ch, type, PALADIN_LEVEL_IND, fight, peace);
 }
 
-int generic_druid(char_data *targ, char_data *ch,
+bool generic_druid(char_data *targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SPELL_CREEPING_DOOM, SPELL_GEYSER, SPELL_EARTHQUAKE,
@@ -291,7 +291,7 @@ int generic_druid(char_data *targ, char_data *ch,
     return generic_smart_mob(targ, ch, type, DRUID_LEVEL_IND, fight, peace);
 }
 
-int generic_psi(char_data *targ, char_data *ch,
+bool generic_psi(char_data *targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_DRAIN_MANA, 0},
@@ -309,7 +309,7 @@ int generic_psi(char_data *targ, char_data *ch,
 }
 
 
-int generic_ranger(char_data *targ, char_data *ch,
+bool generic_ranger(char_data *targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
                                            {SKILL_STUN, 0},
@@ -324,7 +324,7 @@ int generic_ranger(char_data *targ, char_data *ch,
     return generic_smart_mob(targ, ch, type, RANGER_LEVEL_IND, fight, peace);
 }
 
-int retarded_bard(char_data *targ, char_data *ch,
+bool retarded_bard(char_data *targ, char_data *ch,
                  OccurType type, int cmd, const void *arg,
                  SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -342,7 +342,7 @@ int retarded_bard(char_data *targ, char_data *ch,
 
 /* slightly smarter bard */
 
-int generic_bard(char_data *targ, char_data *ch,
+bool generic_bard(char_data *targ, char_data *ch,
                   OccurType type, int cmd, const void *arg,
                   SpecialProc *sp) {
     room_data* rp = 0;
@@ -364,7 +364,7 @@ int generic_bard(char_data *targ, char_data *ch,
     case occurCreate:
         init_atts(targ, 100, 100);
         init_skills(targ, BARD_LEVEL_IND);
-        return TRUE;
+        return true;
 
     case occurIdle:
         make_drum = false;
@@ -388,12 +388,12 @@ int generic_bard(char_data *targ, char_data *ch,
         if( IS_SET(targ->mob_act, ACT_INTER) ||
                 targ->timers[CRAFT_TIMER] ) {
             make_drum = false;
-            return (0);
+            return false;
         }
 
         if( make_drum ) {
             command_interpreter(targ, "craft drum", 1);
-            return (0);
+            return false;
         } else
             return do_abilities(targ, NULL, fight, peace);
 
@@ -402,7 +402,7 @@ int generic_bard(char_data *targ, char_data *ch,
                 (targ->equipment[WEAR_OFFHAND]) == 0 )
             if( (obj = get_obj_in_list_num(OBJ_DRUM, targ->carrying)))
                 command_interpreter(targ, "hold drum", 1 );
-        return TRUE;
+        return true;
 
     case occurFume:
     case occurCombat:
@@ -410,5 +410,5 @@ int generic_bard(char_data *targ, char_data *ch,
 
     }
 
-    return FALSE;
+    return false;
 }

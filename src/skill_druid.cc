@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/27 13:40:05 $
-*  $Revision: 1.28 $
+*  $Date: 2002/10/28 00:53:05 $
+*  $Revision: 1.29 $
 */
 #include "system.h"
 
@@ -58,7 +58,7 @@ void do_brew(COMMAND_ARGS) {
     char name[MAX_INPUT_LENGTH];
     brew_stuff* ptr;
 
-    if(!can_do(ch, SKILL_BREW, FALSE))
+    if(!can_do(ch, SKILL_BREW, false))
         return;
 
     only_argument(argument,name);
@@ -97,7 +97,7 @@ void do_brew(COMMAND_ARGS) {
     extract_obj(reagent);
 
     if(number(1,101)>GET_SKILL(ch, SKILL_BREW) && !IS_IMMORTAL(ch)) {
-        charge_mana(ch, SKILL_BREW, FALSE);
+        charge_mana(ch, SKILL_BREW, false);
         send_to_char("Oops... you really messed it up this time.\n\r",ch);
         if(IS_PC(ch))
             LearnFromMistake(ch, SKILL_BREW, 0);
@@ -105,7 +105,7 @@ void do_brew(COMMAND_ARGS) {
         if(number(1,10)==1) {
             send_to_char("In fact, it blows up right in your face!\n\r",ch);
             act("$n brews a volatile potion which blows up!",
-                TRUE,ch,0,0,TO_ROOM);
+                true,ch,0,0,TO_ROOM);
             use_hp(ch, dice(1, GET_MAX_LEVEL(ch)));
             update_pos(ch);
             if(GET_POS(ch)>POSITION_STUNNED)
@@ -116,7 +116,7 @@ void do_brew(COMMAND_ARGS) {
         return;
     }
 
-    charge_mana(ch, SKILL_BREW, TRUE);
+    charge_mana(ch, SKILL_BREW, true);
     if(!(obj=make_object(ptr->index, VIRTUAL))) {
         send_to_char("This skill is experiencing technical difficulty.\n\r", ch);
         print_log("screwup in brew, potion #%d", ptr->index);
@@ -126,9 +126,9 @@ void do_brew(COMMAND_ARGS) {
     obj->value[0]=GET_MAX_LEVEL(ch);
     obj_to_char(obj,ch);
     act("$n mixes some reagents together and brews $p!",
-        TRUE,ch,obj,0,TO_ROOM);
+        true,ch,obj,0,TO_ROOM);
     act("You mix some reagents together and brew $p!\n\r",
-        FALSE,ch,obj,0,TO_CHAR);
+        false,ch,obj,0,TO_CHAR);
 
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
@@ -163,7 +163,7 @@ void do_tan(COMMAND_ARGS) {
 
     const tan_type_t* type;
 
-    if(!can_do(ch, SKILL_TAN, FALSE))
+    if(!can_do(ch, SKILL_TAN, false))
         return;
 
     only_argument(argument,name);
@@ -194,11 +194,11 @@ void do_tan(COMMAND_ARGS) {
     ObjFromCorpse(corpse);	/* loot the corpse 920306 - DWB */
 
     if(number(1,101) > GET_SKILL(ch, SKILL_TAN)) {
-        charge_mana(ch, SKILL_TAN, FALSE);
+        charge_mana(ch, SKILL_TAN, false);
         LearnFromMistake(ch, SKILL_TAN, 0);
         send_to_char("You botch the effort miserably.\n\r",ch);
     } else {
-        charge_mana(ch, SKILL_TAN, TRUE);
+        charge_mana(ch, SKILL_TAN, true);
         level = GET_MAX_LEVEL(ch) / 5 + dice(1,4) + 1;
 
         if(!(obj = make_object(type->vnum, VIRTUAL))) {
@@ -236,8 +236,8 @@ void do_tan(COMMAND_ARGS) {
 	SetObjectLevel(obj, GET_LEVEL(ch, DRUID_LEVEL_IND) - OBJ_LEVEL_SLOP);
 
         obj_to_char(obj,ch);
-        act("$n carefully crafts $p out of flesh.", TRUE, ch, obj, 0, TO_ROOM);
-        act("You ply your trade, and the result is $p.", TRUE, ch, obj, 0, TO_CHAR);
+        act("$n carefully crafts $p out of flesh.", true, ch, obj, 0, TO_ROOM);
+        act("You ply your trade, and the result is $p.", true, ch, obj, 0, TO_CHAR);
     }
 
     if(!IS_IMMORTAL(ch))

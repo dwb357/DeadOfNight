@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:05:14 $
-*  $Revision: 1.61 $
+*  $Date: 2002/10/26 05:21:13 $
+*  $Revision: 1.62 $
 */
 #include "system.h"
 
@@ -40,7 +40,7 @@ void do_bash(COMMAND_ARGS) {
     const char* verb = cmd == 157 ? "bash" : "trip";
     int skill = cmd == 157 ? SKILL_BASH : SKILL_TRIP;
 
-    if (!can_do(ch, skill, FALSE))
+    if (!can_do(ch, skill, false))
         return;
 
     if (!(victim=set_target(ch, argument, skill)))
@@ -48,28 +48,28 @@ void do_bash(COMMAND_ARGS) {
 
     if (ch->attackers > 3) {
         act("There's no room to $T!",
-            TRUE, ch, 0, verb, TO_CHAR);
+            true, ch, 0, verb, TO_CHAR);
         return;
     }
 
     if (victim->attackers >= 6) {
         act("You can't get close enough to them to $T!",
-            TRUE, ch, 0, verb, TO_CHAR);
+            true, ch, 0, verb, TO_CHAR);
         return;
     }
 
     if (MOUNTED(victim)) {
-        act("You can't $T someone while they are mounted.",TRUE,ch,0,verb,TO_CHAR);
+        act("You can't $T someone while they are mounted.",true,ch,0,verb,TO_CHAR);
         return;
     }
 
     if (IS_SET(victim->mob_act, ACT_HUGE)) {
-        act("You can't possibly $T such a huge being.",TRUE,ch,0,verb,TO_CHAR);
+        act("You can't possibly $T such a huge being.",true,ch,0,verb,TO_CHAR);
         return;
     }
 
     if (GET_MOVE(ch) < 10) {
-        act("You don't have enough mobility to try and $T.",TRUE,ch,0,verb,TO_CHAR);
+        act("You don't have enough mobility to try and $T.",true,ch,0,verb,TO_CHAR);
         return;
     }
 
@@ -105,7 +105,7 @@ void do_retreat(COMMAND_ARGS) {
     int dir;
     int did, was_room;
 
-    if (!can_do(ch, SKILL_RETREAT, FALSE))
+    if (!can_do(ch, SKILL_RETREAT, false))
         return;
 
     if (!(fighting = FindChar(ch->fighting))) {
@@ -134,9 +134,9 @@ void do_retreat(COMMAND_ARGS) {
 
     if (number(1, 101) > ch->skills[SKILL_RETREAT].learned) {
         LearnFromMistake(ch, SKILL_RETREAT, 1);
-        act("You try to make a hasty retreat but $N cuts you off!",FALSE,ch,0,fighting,TO_CHAR);
-        act("$n tries to make a hasty retreat but you cut $m off!",FALSE,ch,0,fighting,TO_VICT);
-        act("$n tries to make a hasty retreat but $N cuts $m off!",TRUE,ch,0,fighting,TO_ROOM);
+        act("You try to make a hasty retreat but $N cuts you off!",false,ch,0,fighting,TO_CHAR);
+        act("$n tries to make a hasty retreat but you cut $m off!",false,ch,0,fighting,TO_VICT);
+        act("$n tries to make a hasty retreat but $N cuts $m off!",true,ch,0,fighting,TO_ROOM);
         return;
     }
 
@@ -148,8 +148,8 @@ void do_retreat(COMMAND_ARGS) {
     if (!ValidMove(ch, dir))
         return;
 
-    act("You make a strategic retreat...",FALSE,ch,0,0,TO_CHAR);
-    act("$n makes a strategic retreat...",TRUE,ch,0,0,TO_ROOM);
+    act("You make a strategic retreat...",false,ch,0,0,TO_CHAR);
+    act("$n makes a strategic retreat...",true,ch,0,0,TO_ROOM);
 
     was_room = ch->in_room;
     char_data* rider;
@@ -173,7 +173,7 @@ void do_backstab(COMMAND_ARGS) {
     int w_type;
     int skill = (cmd == 154) ? SKILL_BACKSTAB : SKILL_CIRCLE;
 
-    if (!can_do(ch, skill, FALSE))
+    if (!can_do(ch, skill, false))
         return;
 
     if (NULL == (victim = set_target(ch, argument, skill)))
@@ -194,7 +194,7 @@ void do_backstab(COMMAND_ARGS) {
         }
     } else {
         if (victim->fighting == ch->Ident() && CAN_SEE(victim, ch)) {
-            act("$E's paying far too much attention to you.",FALSE,ch,0,victim,TO_CHAR);
+            act("$E's paying far too much attention to you.",false,ch,0,victim,TO_CHAR);
             return;
         }
         if (!ch->fighting) {
@@ -211,10 +211,10 @@ void do_backstab(COMMAND_ARGS) {
        enlarge spell - Rob and James */
 
     if (IS_SET(victim->mob_act, ACT_HUGE) && !IS_AFFECTED(ch, AFF_FLYING)) {
-        act("$N is MUCH too large to backstab.",FALSE,ch,0,victim,TO_CHAR);
+        act("$N is MUCH too large to backstab.",false,ch,0,victim,TO_CHAR);
         return;
     } else if (IS_SET(victim->mob_act, ACT_HUGE))
-        act("You glide up quietly behind $N...",FALSE,ch,0,victim,TO_CHAR);
+        act("You glide up quietly behind $N...",false,ch,0,victim,TO_CHAR);
 
     if (MOUNTED(victim) && !IS_AFFECTED(ch, AFF_FLYING)) {
         send_to_char("You can't possibly jump over their mount and backstab!\n\r", ch);
@@ -234,7 +234,7 @@ void do_backstab(COMMAND_ARGS) {
     if(w_type == 0) {
         send_to_char("You poke him in the ribs with your finger.\n\r", ch);
         act("$n just poked you in the ribs in a most violent fashion!",
-            TRUE,ch,0,victim,TO_VICT);
+            true,ch,0,victim,TO_VICT);
         return;
     } else if(!IsPiercing(w_type)) {
         send_to_char("Only piercing or stabbing weapons can be used to backstab.\n\r", ch);
@@ -249,28 +249,28 @@ void do_backstab(COMMAND_ARGS) {
 
     if (cmd == 376) {
         act("$n circles around behind $N for a backstab...",
-            TRUE,ch,0,victim,TO_NOTVICT);
+            true,ch,0,victim,TO_NOTVICT);
         act("You circle around behind $N for a backstab...",
-            TRUE,ch,0,victim,TO_CHAR);
+            true,ch,0,victim,TO_CHAR);
         send_to_char("You notice some movement out of the corner of your eye.\n\r", victim);
     }
 
     if (IsUndead(victim)) {
-        act("You place your weapon in the back of $N, piercing their vital organs\n\r...when they had some.",TRUE,ch,0,victim,TO_CHAR);
-        act("$n viciously places their weapon in the back of $N, with little effect.",TRUE,ch,0,victim,TO_ROOM);
+        act("You place your weapon in the back of $N, piercing their vital organs\n\r...when they had some.",true,ch,0,victim,TO_CHAR);
+        act("$n viciously places their weapon in the back of $N, with little effect.",true,ch,0,victim,TO_ROOM);
         act("$n tried to pierce your non-existent vital organs...",
-            TRUE,ch,0,victim,TO_VICT);
+            true,ch,0,victim,TO_VICT);
         use_move(ch, 10);
         hit(ch, victim, TYPE_UNDEFINED);
         return;
     }
 
     if (GET_RACE(victim) == RACE_SLIME) {
-        act("You deftly plunge your weapon into the center of $N\n\r",TRUE,ch,0,victim,TO_CHAR);
-        act("$n viciously lunges at $N with reckless abandon, they must be brave!",TRUE,ch,0,victim,TO_ROOM);
-        act("$n leaps out of the shadows, trying to surprise you!\n\rAren't they amusing?",TRUE,ch,0,victim,TO_VICT);
-        act("You've been slimed!!!\n\rYou feel sick....you feel very sick.",TRUE,ch,0,victim,TO_CHAR);
-        act("$n has been slimed! Eeeew! They smell!",TRUE,ch,0,victim,TO_ROOM);
+        act("You deftly plunge your weapon into the center of $N\n\r",true,ch,0,victim,TO_CHAR);
+        act("$n viciously lunges at $N with reckless abandon, they must be brave!",true,ch,0,victim,TO_ROOM);
+        act("$n leaps out of the shadows, trying to surprise you!\n\rAren't they amusing?",true,ch,0,victim,TO_VICT);
+        act("You've been slimed!!!\n\rYou feel sick....you feel very sick.",true,ch,0,victim,TO_CHAR);
+        act("$n has been slimed! Eeeew! They smell!",true,ch,0,victim,TO_ROOM);
         SET_BIT(ch->affected_by, AFF_POISON);
         return;
     }
@@ -303,9 +303,9 @@ void do_backstab(COMMAND_ARGS) {
             if(IS_PC(ch))
                 LearnFromMistake(ch, SKILL_BACKSTAB, 0);
             if(number(1,2) == 1)
-                act("Damnit! You knew you should have inserted a little more to the left.",FALSE,ch,0,victim,TO_CHAR);
+                act("Damnit! You knew you should have inserted a little more to the left.",false,ch,0,victim,TO_CHAR);
             else
-                act("Damnit! You knew you should have inserted a little more to the right.",FALSE,ch,0,victim,TO_CHAR);
+                act("Damnit! You knew you should have inserted a little more to the right.",false,ch,0,victim,TO_CHAR);
             hit(ch, victim, TYPE_UNDEFINED);
         }
     }
@@ -316,11 +316,11 @@ void do_backstab(COMMAND_ARGS) {
                 AWAKE(victim) &&
                 number(1,99) <= (100/max((byte) 1, victim->attackers))) {
             act("$N is infuriated by your attack and turns to face you!",
-                FALSE, ch, 0, victim, TO_CHAR);
+                false, ch, 0, victim, TO_CHAR);
             act("$N is infuriated and turns to face $n!",
-                TRUE, ch, 0, victim, TO_NOTVICT);
+                true, ch, 0, victim, TO_NOTVICT);
             act("You are infuriated by $N's attack and turn to face them!",
-                FALSE, victim, 0, ch, TO_CHAR);
+                false, victim, 0, ch, TO_CHAR);
             switch_fighting(victim, ch);
         }
         AddHated(victim, ch);
@@ -335,7 +335,7 @@ void do_throw(COMMAND_ARGS) {
     int rng, dr;
     char_data *targ;
 
-    if (!can_do(ch, SKILL_THROW, FALSE))
+    if (!can_do(ch, SKILL_THROW, false))
         return;
 
     half_chop(argument, arg1, arg2);
@@ -371,12 +371,12 @@ void do_throw(COMMAND_ARGS) {
 
     obj_from_char(obj);
     if (number(1,101) < GET_SKILL(ch, SKILL_THROW)) {
-        act("You throw $p!",FALSE,ch,obj,0,TO_CHAR);
-        act("$n throws $p!",TRUE,ch,obj,0,TO_ROOM);
+        act("You throw $p!",false,ch,obj,0,TO_CHAR);
+        act("$n throws $p!",true,ch,obj,0,TO_ROOM);
         throw_weapon(obj,dr,targ,ch, SKILL_THROW);
     } else {
-        act("You try to throw $p but clumsily drop it.",FALSE,ch,obj,0,TO_CHAR);
-        act("$n tries to throw $p but clumsily drops it.",TRUE,ch,obj,0,TO_ROOM);
+        act("You try to throw $p but clumsily drop it.",false,ch,obj,0,TO_CHAR);
+        act("$n tries to throw $p but clumsily drops it.",true,ch,obj,0,TO_ROOM);
         obj_to_room(obj, ch->in_room);
         if(IS_PC(ch))
             LearnFromMistake(ch, SKILL_THROW, 0);
@@ -393,7 +393,7 @@ void do_pick(COMMAND_ARGS) {
     room_data      *rp = real_roomp(ch->in_room);
     const char* error;
 
-    if (!can_do(ch, SKILL_PICK_LOCK, FALSE))
+    if (!can_do(ch, SKILL_PICK_LOCK, false))
         return;
 
     percent=number(1,101);	/* 101% is a complete failure */
@@ -420,7 +420,7 @@ void do_pick(COMMAND_ARGS) {
             charge_mana(ch, SKILL_PICK_LOCK, true);
             REMOVE_BIT(obj->value[1], CONT_LOCKED);
             send_to_char("*Click*\n\r", ch);
-            act("$n fiddles with $p.", FALSE, ch, obj, 0, TO_ROOM);
+            act("$n fiddles with $p.", false, ch, obj, 0, TO_ROOM);
         }
     } else if(door >= 0) {
         exitp = EXIT(rp, door);
@@ -444,8 +444,8 @@ void do_pick(COMMAND_ARGS) {
                 act("$n skillfully picks the lock of the $F.", 0, ch, 0,
                     exitp->keyword, TO_ROOM);
             else
-                act("$n picks the lock.",TRUE,ch,0,0,TO_ROOM);
-            charge_mana(ch, SKILL_PICK_LOCK, TRUE);
+                act("$n picks the lock.",true,ch,0,0,TO_ROOM);
+            charge_mana(ch, SKILL_PICK_LOCK, true);
             send_to_char("The lock quickly yields to your skills.\n\r", ch);
             /* now for unlocking the other side, too */
             rp = real_roomp(exitp->to_room);
@@ -494,7 +494,7 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
         update_pos(victim);
         if(GET_POS(victim) > POSITION_STUNNED)
             act("In your clumsiness, you arouse $N!",
-                TRUE, ch, 0, victim, TO_CHAR);
+                true, ch, 0, victim, TO_CHAR);
         break;
 
     case POSITION_SLEEPING:	// if they're sleeping they're real
@@ -505,7 +505,7 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
             affect_from_char(victim, SPELL_SLEEP);
         SET_POS(victim, POSITION_SITTING);
         act("In your clumsiness, you awaken $N!",
-            TRUE, ch, 0, victim, TO_CHAR);
+            true, ch, 0, victim, TO_CHAR);
         break;
 
     }
@@ -525,10 +525,10 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
                   where, victim->in_room);
     }
 
-    act(mOthers, FALSE, ch, 0, victim, TO_NOTVICT);
+    act(mOthers, false, ch, 0, victim, TO_NOTVICT);
 
     if(AWAKE(victim)) {
-        act(mVict, FALSE, ch, 0, victim, TO_VICT);
+        act(mVict, false, ch, 0, victim, TO_VICT);
 
         if(IS_SET(ch->mob_act, ACT_POLYSELF)) {
             char_data* o = real_character(ch);
@@ -557,7 +557,7 @@ void do_steal(COMMAND_ARGS) {
     int gold, eq_pos = -1;
     room_data* rp;
 
-    if (!can_do(ch, SKILL_STEAL, FALSE))
+    if (!can_do(ch, SKILL_STEAL, false))
         return;
 
     if((rp = real_roomp(ch->in_room)) && IS_SET(rp->room_flags, NOSTEAL)) {
@@ -598,7 +598,7 @@ void do_steal(COMMAND_ARGS) {
                 }
 
             if (!obj) {
-                act("$E has not got that item.",FALSE,ch,0,victim,TO_CHAR);
+                act("$E has not got that item.",false,ch,0,victim,TO_CHAR);
                 return;
             } else if ((GET_POS(victim) > POSITION_STUNNED)) {
                 send_to_char("Steal the equipment now? Impossible!\n\r", ch);
@@ -669,7 +669,7 @@ void do_hide(COMMAND_ARGS) {
     int mod;
 
     mod = 0;
-    if (!can_do(ch, SKILL_HIDE, FALSE))
+    if (!can_do(ch, SKILL_HIDE, false))
         return;
 
     CountChBits(ch, ITEM_HUM, HIDE_NOISE_LIMIT, &mod);
@@ -683,17 +683,17 @@ void do_hide(COMMAND_ARGS) {
     if (IS_AFFECTED(ch, AFF_HIDE)) {
         REMOVE_BIT(ch->i_affected_by, AFF_HIDE);
 	bit_affect_from_char(ch, AFF_HIDE);
-        act("You quietly step out the shadows.",TRUE,ch,0,0,TO_CHAR);
-        act("$n quietly steps out the shadows.",TRUE,ch,0,0,TO_ROOM);
+        act("You quietly step out the shadows.",true,ch,0,0,TO_CHAR);
+        act("$n quietly steps out the shadows.",true,ch,0,0,TO_ROOM);
         return;
     }
 
     WAIT_STATE(ch, PULSE_VIOLENCE*2);
-    act("You try to conceal yourself as best as possible...",TRUE,ch,0,0,TO_CHAR);
+    act("You try to conceal yourself as best as possible...",true,ch,0,0,TO_CHAR);
     if (number(1,101) <= (GET_SKILL(ch, SKILL_HIDE) - mod))
         SET_BIT(ch->affected_by, AFF_HIDE);
     else
-	LearnFromMistake(ch, SKILL_HIDE, TRUE);
+	LearnFromMistake(ch, SKILL_HIDE, true);
 }
 
 void do_sneak(COMMAND_ARGS) {
@@ -701,7 +701,7 @@ void do_sneak(COMMAND_ARGS) {
     int mod;
 
     mod = 0;
-    if (!can_do(ch, SKILL_SNEAK, FALSE))
+    if (!can_do(ch, SKILL_SNEAK, false))
         return;
 
     CountChBits(ch, ITEM_HUM, SNEAK_NOISE_LIMIT, &mod);
@@ -716,20 +716,20 @@ void do_sneak(COMMAND_ARGS) {
     if (IS_AFFECTED(ch, AFF_SNEAK)) {
         REMOVE_BIT(ch->affected_by, AFF_SNEAK);
         REMOVE_BIT(ch->i_affected_by, AFF_SNEAK);
-        act("Your nerves calm a bit as you stop sneaking about.",TRUE,ch,0,0,TO_CHAR);
+        act("Your nerves calm a bit as you stop sneaking about.",true,ch,0,0,TO_CHAR);
         return;
     }
 
     WAIT_STATE(ch, PULSE_VIOLENCE*2);
 
-    act("You try to move as silently as possible...",TRUE,ch,0,0,TO_CHAR);
+    act("You try to move as silently as possible...",true,ch,0,0,TO_CHAR);
     if (number(1,101) <= (GET_SKILL(ch, SKILL_SNEAK) - mod))
         SET_BIT(ch->affected_by, AFF_SNEAK);
     else
-	LearnFromMistake(ch, SKILL_SNEAK, TRUE);
+	LearnFromMistake(ch, SKILL_SNEAK, true);
 }
 
-int search_object(char_data* ch, obj_data* obj, int chance);
+bool search_object(char_data* ch, obj_data* obj, int chance);
 void search_room(char_data* ch, int chance);
 int search_exit(char_data* ch, room_data* rp,
                 int dir, int chance);
@@ -741,7 +741,7 @@ void do_search(COMMAND_ARGS) {
     int                 chance;
     int                 dir;
 
-    if (!can_do(ch, SKILL_SEARCH, FALSE))
+    if (!can_do(ch, SKILL_SEARCH, false))
         return;
 
     only_argument(argument, item);
@@ -770,24 +770,24 @@ void do_search(COMMAND_ARGS) {
         send_to_char("It appears to be safe!\n\r", ch);
     }
 
-    charge_mana(ch, SKILL_SEARCH, TRUE);
+    charge_mana(ch, SKILL_SEARCH, true);
 
     WAIT_STATE(ch, 2 * PULSE_VIOLENCE);
 }
 
-int search_object(char_data* ch, obj_data* obj, int chance) {
+bool search_object(char_data* ch, obj_data* obj, int chance) {
     if(!CAN_SEE_OBJ(ch, obj))
-        return 0;
+        return false;
 
     if((obj->type_flag == ITEM_TRAP) &&
             (number(1, 100) < chance)) {
-        act("$p is trapped!", TRUE, ch, obj, NULL, TO_CHAR);
-        return 1;
+        act("$p is trapped!", true, ch, obj, NULL, TO_CHAR);
+        return true;
     } else if((obj->type_flag == ITEM_TRAP) && (number(1, 100) >= chance))
         if(IS_PC(ch))
             LearnFromMistake(ch, SKILL_SEARCH, 1);
 
-    return 0;
+    return false;
 }
 
 void search_room(char_data* ch, int chance) {
@@ -812,8 +812,8 @@ void search_room(char_data* ch, int chance) {
             found++;
 
     OBJ_IN_GDLIST(obj, rp->contents)
-    if(search_object(ch, obj, chance))
-        found++;
+        if(search_object(ch, obj, chance))
+            found++;
     END;
 
     if(!found) {
@@ -930,15 +930,15 @@ void do_climb(COMMAND_ARGS) {
             snprintf(buf, sizeof(buf), "the exit to the %s", (const char*) dirs[dir]);
         }
 
-        act("You scale $T.", FALSE, ch, NULL, desc, TO_CHAR);
-        act("$n scales $T.", TRUE, ch, NULL, desc, TO_ROOM);
+        act("You scale $T.", false, ch, NULL, desc, TO_CHAR);
+        act("$n scales $T.", true, ch, NULL, desc, TO_ROOM);
 
         char_from_room(ch);
         char_to_room(ch, exit->to_room);
 
         if(!(exit = EXIT(dest, rev_dir[dir])))
             act("$n drops in from out of nowhere.",
-                TRUE, ch, NULL, desc, TO_ROOM);
+                true, ch, NULL, desc, TO_ROOM);
         else {
             if(exit->keyword)
                 desc = exit->keyword;
@@ -947,7 +947,7 @@ void do_climb(COMMAND_ARGS) {
                 snprintf(buf, sizeof(buf), "the exit to the %s", (const char*) dirs[dir]);
             }
 
-            act("$n drops down from $T.", TRUE, ch, NULL, desc, TO_ROOM);
+            act("$n drops down from $T.", true, ch, NULL, desc, TO_ROOM);
         }
 
         do_look(ch, "", 0);
@@ -970,13 +970,13 @@ public:
         if (holdtemp) {
             send_to_char("You rub the dirt from your eyes.\n\r", holdtemp);
             act("$n rubs the dirt from their eyes.",
-                TRUE, holdtemp, NULL, NULL, TO_ROOM);
+                true, holdtemp, NULL, NULL, TO_ROOM);
         }
     }
 
     void requeue(void) {
         queue(next_pulse(PULSE_VIOLENCE / 2 + number(1, PULSE_VIOLENCE)),
-              TRUE);
+              true);
     }
 
     void process(int when) {
@@ -1001,21 +1001,21 @@ void do_dirt_throw(COMMAND_ARGS) {
     if(NewSkillSave(ch, opp, SKILL_DIRT_THROW, 0, 0)) {
         send_to_char("You ineffectually toss dirt around.\n\r", ch);
         act("$n tosses some dirt at $N.",
-            FALSE, ch, NULL, opp, TO_ROOM);
+            false, ch, NULL, opp, TO_ROOM);
         act("$n tosses some dirt at you.",
-            FALSE, ch, NULL, opp, TO_VICT);
+            false, ch, NULL, opp, TO_VICT);
 
         if(ch != opp) {
             LearnFromMistake(ch, SKILL_DIRT_THROW, false);
             player_attack(ch, opp);
-            StartFight(opp, ch, FALSE, FALSE);
+            StartFight(opp, ch, false, false);
         }
     } else if(!parry_check(ch, opp, SKILL_DIRT_THROW)) {
         send_to_char("You toss dirt in their eyes.\n\r", ch);
         act("$n tosses dirt in $N's eyes.",
-            FALSE, ch, NULL, opp, TO_ROOM);
+            false, ch, NULL, opp, TO_ROOM);
         act("$n tosses dirt in your eyes.",
-            FALSE, ch, NULL, opp, TO_VICT);
+            false, ch, NULL, opp, TO_VICT);
 
         affected_type*	affect = find_affect(opp, SKILL_DIRT_THROW);
 
@@ -1025,7 +1025,7 @@ void do_dirt_throw(COMMAND_ARGS) {
 
         if(ch != opp) {
             player_attack(ch, opp);
-            StartFight(opp, ch, FALSE, FALSE);
+            StartFight(opp, ch, false, false);
         }
     }
 
@@ -1067,7 +1067,7 @@ void do_palm(COMMAND_ARGS) {
     }
 
     if(!(succ = (number(1, 100) < GET_SKILL(ch, SKILL_SLEIGHT)))) {
-        LearnFromMistake(ch, SKILL_SLEIGHT, TRUE);
+        LearnFromMistake(ch, SKILL_SLEIGHT, true);
         // failed palm unhides you
         unhide(ch);
     }

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/08 05:46:42 $
-*  $Revision: 1.31 $
+*  $Date: 2002/11/08 14:38:19 $
+*  $Revision: 1.32 $
 */
 
 #include "system.h"
@@ -296,9 +296,9 @@ bool ability_routine (char_data *ch, char_data* opp,
             if (vict) {
                 if (pass_concentration(ch, ability)) {
                     ability->pre_call(ch, vict);
-                    ability_cost(ch, ability, TRUE);
+                    ability_cost(ch, ability, true);
                 } else
-                    ability_cost(ch, ability, FALSE);
+                    ability_cost(ch, ability, false);
             }
         }
         return true;

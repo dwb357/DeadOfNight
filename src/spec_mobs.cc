@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/27 13:40:09 $
-*  $Revision: 1.139 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:44 $
+*  $Revision: 1.140 $
 */
 
 #include "system.h"
@@ -50,11 +50,11 @@
 #include "newsaves.h"
 
 /* forward declarations */
-int attack_convict(char_data* ch);
+bool attack_convict(char_data* ch);
 
 /* special procs for mobs */
 
-int mayor(char_data* targ, char_data *ch,
+bool mayor(char_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static char open_path[] =
         "W3a3003b33000c111d0d111Oe333333Oe22c222112212111a1S.";
@@ -67,7 +67,7 @@ int mayor(char_data* targ, char_data *ch,
     static bool move = false;
 
     if(type != occurIdle)
-        return FALSE;
+        return false;
 
     if (!move) {
         if (time_info.hours == 6) {
@@ -79,11 +79,11 @@ int mayor(char_data* targ, char_data *ch,
             path = close_path;
             index = 0;
         } else
-            return FALSE;
+            return false;
     }
 
     if(GET_POS(targ) < POSITION_SLEEPING || FIGHTING(targ))
-        return FALSE;
+        return false;
 
     switch (path[index]) {
     case '0' :
@@ -95,13 +95,13 @@ int mayor(char_data* targ, char_data *ch,
 
     case 'W' :
         SET_POS(targ, POSITION_STANDING);
-        act("$n awakens and groans loudly.",FALSE,targ,0,0,TO_ROOM);
+        act("$n awakens and groans loudly.",false,targ,0,0,TO_ROOM);
         break;
 
     case 'S' :
         SET_POS(targ, POSITION_SLEEPING);
         act("$n lies down and instantly falls asleep.",
-            FALSE,targ,0,0,TO_ROOM);
+            false,targ,0,0,TO_ROOM);
         break;
 
     case 'a' :
@@ -151,10 +151,10 @@ int mayor(char_data* targ, char_data *ch,
 
     index++;
 
-    return TRUE;
+    return true;
 }
 
-int RepairGuy(char_data* targ,  char_data *ch,
+bool RepairGuy(char_data* targ,  char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     int cost, ave;
     obj_data *obj;
@@ -162,10 +162,10 @@ int RepairGuy(char_data* targ,  char_data *ch,
     char buf[256];
 
     if(type != occurReceive)
-        return FALSE;
+        return false;
 
     if (!AWAKE(targ))
-        return(FALSE);
+        return false;
 
     obj = (obj_data*) arg;
 
@@ -175,20 +175,20 @@ int RepairGuy(char_data* targ,  char_data *ch,
             IS_SET(obj->extra_flags, ITEM_PLAYER_MADE)) {
         if (check_soundproof(targ))
             act("$N shakes $S head.\n\r",
-                TRUE, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
+                true, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
         else
             act("$N says 'I can't fix that...'",
-                TRUE, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
+                true, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
         goto return_it;
     }
 
     if(obj->value[1] <= obj->value[0]) {
         if(check_soundproof(targ))
             act("$N shakes $S head.\n\r",
-                TRUE, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
+                true, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
         else
             act("$N says 'I can't fix that...'",
-                TRUE, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
+                true, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
         goto return_it;
     }
 
@@ -212,17 +212,17 @@ int RepairGuy(char_data* targ,  char_data *ch,
         cost /= 2;
         if (!check_soundproof(targ)) {
             act("$N says 'Hello friend! Any news of our homeland?'",
-                TRUE,ch,0,targ,ACT_TO_CHAR|ACT_TO_ROOM);
+                true,ch,0,targ,ACT_TO_CHAR|ACT_TO_ROOM);
         }
     }
 
     if (cost > GET_GOLD(ch)) {
         if (check_soundproof(targ)) {
             act("$N shakes $S head.\n\r",
-                TRUE, ch, 0, targ, ACT_TO_ROOM|ACT_TO_CHAR);
+                true, ch, 0, targ, ACT_TO_ROOM|ACT_TO_CHAR);
         } else {
             act("$N says 'I'm sorry, you don't have enough money.'",
-                TRUE, ch, 0, targ, ACT_TO_ROOM|ACT_TO_CHAR);
+                true, ch, 0, targ, ACT_TO_ROOM|ACT_TO_CHAR);
         }
         goto return_it;
     }
@@ -230,11 +230,11 @@ int RepairGuy(char_data* targ,  char_data *ch,
     GET_GOLD(ch) -= cost;
 
     snprintf(buf, sizeof(buf),  "You give $N %d coins.",cost);
-    act(buf,TRUE,ch,0,targ,TO_CHAR);
-    act("$n gives some money to $N.",TRUE,ch,0,targ,TO_ROOM);
+    act(buf,true,ch,0,targ,TO_CHAR);
+    act("$n gives some money to $N.",true,ch,0,targ,TO_ROOM);
 
     /* fix the armor */
-    act("$N fiddles with $p.",TRUE,ch,obj,targ,ACT_TO_CHAR|ACT_TO_ROOM);
+    act("$N fiddles with $p.",true,ch,obj,targ,ACT_TO_CHAR|ACT_TO_ROOM);
     if(super)
         obj->value[0] = obj->value[1];
     else {
@@ -247,23 +247,23 @@ int RepairGuy(char_data* targ,  char_data *ch,
 
     if (check_soundproof(targ)) {
         act("$N smiles broadly.",
-            TRUE, ch, 0, targ, ACT_TO_CHAR|ACT_TO_ROOM);
+            true, ch, 0, targ, ACT_TO_CHAR|ACT_TO_ROOM);
     } else if(GET_RACE(ch) == RACE_HALFORC && GET_RACE(targ) == RACE_DWARF) {
         act("$N says 'Here is your armor, PIG.'",
-            TRUE, ch, 0, targ, ACT_TO_CHAR|ACT_TO_ROOM);
+            true, ch, 0, targ, ACT_TO_CHAR|ACT_TO_ROOM);
     } else {
         act("$N says 'All fixed.'",
-            TRUE, ch, 0, targ, ACT_TO_CHAR|ACT_TO_ROOM);
+            true, ch, 0, targ, ACT_TO_CHAR|ACT_TO_ROOM);
     }
 
 return_it:
           obj_from_char(obj);
     obj_to_char(obj, ch);
 
-    return TRUE;
+    return true;
 }
 
-int WeaponGuy(char_data* targ,  char_data *ch,
+bool WeaponGuy(char_data* targ,  char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     int cost, ave;
     obj_data *obj, *nw = 0;
@@ -271,10 +271,10 @@ int WeaponGuy(char_data* targ,  char_data *ch,
     char buf[256];
 
     if(type != occurReceive)
-        return FALSE;
+        return false;
 
     if (!AWAKE(targ))
-        return(FALSE);
+        return false;
 
     obj = (obj_data*) arg;
 
@@ -284,10 +284,10 @@ int WeaponGuy(char_data* targ,  char_data *ch,
     {
         if (check_soundproof(targ))
             act("$N shakes $S head.\n\r",
-                TRUE, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
+                true, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
         else
             act("$N says 'I can't fix that...'",
-                TRUE, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
+                true, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
         goto return_it;
     }
 
@@ -295,7 +295,7 @@ int WeaponGuy(char_data* targ,  char_data *ch,
     if(!nw) {
         if(check_soundproof(targ)) {
             act("$N shakes $S head.\n\r",
-                TRUE, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
+                true, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
         } else
             do_say(targ, "I don't know what that is.", 17);
         goto return_it;
@@ -304,7 +304,7 @@ int WeaponGuy(char_data* targ,  char_data *ch,
     if(obj->value[2] == nw->value[2]) {
         if(check_soundproof(targ))
             act("$N chuckles slightly.\n\r",
-                TRUE, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
+                true, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);
         else
             do_say(targ, "That doesn't need repair.", 17);
         goto return_it;
@@ -329,17 +329,17 @@ int WeaponGuy(char_data* targ,  char_data *ch,
         cost /= 2;
         if (!check_soundproof(targ)) {
             act("$N says 'Hello friend! Any news of our homeland?'",
-                TRUE,ch,0,targ,ACT_TO_CHAR|ACT_TO_ROOM);
+                true,ch,0,targ,ACT_TO_CHAR|ACT_TO_ROOM);
         }
     }
 
     if (cost > GET_GOLD(ch)) {
         if (check_soundproof(targ)) {
             act("$N shakes $S head.\n\r",
-                TRUE, ch, 0, targ, ACT_TO_ROOM|ACT_TO_CHAR);
+                true, ch, 0, targ, ACT_TO_ROOM|ACT_TO_CHAR);
         } else {
             act("$N says 'I'm sorry, you don't have enough money.'",
-                TRUE, ch, 0, targ, ACT_TO_ROOM|ACT_TO_CHAR);
+                true, ch, 0, targ, ACT_TO_ROOM|ACT_TO_CHAR);
         }
         goto return_it;
     }
@@ -347,11 +347,11 @@ int WeaponGuy(char_data* targ,  char_data *ch,
     GET_GOLD(ch) -= cost;
 
     snprintf(buf, sizeof(buf),  "You give $N %d coins.",cost);
-    act(buf,TRUE,ch,0,targ,TO_CHAR);
-    act("$n gives some money to $N.",TRUE,ch,0,targ,TO_ROOM);
+    act(buf,true,ch,0,targ,TO_CHAR);
+    act("$n gives some money to $N.",true,ch,0,targ,TO_ROOM);
 
     /* fix the weapon */
-    act("$N fiddles with $p.",TRUE,ch,obj,targ,ACT_TO_CHAR|ACT_TO_ROOM);
+    act("$N fiddles with $p.",true,ch,obj,targ,ACT_TO_CHAR|ACT_TO_ROOM);
     if(super)
         obj->value[2] = nw->value[2];
     else {
@@ -363,13 +363,13 @@ int WeaponGuy(char_data* targ,  char_data *ch,
 
     if (check_soundproof(targ)) {
         act("$N smiles broadly.",
-            TRUE, ch, 0, targ, ACT_TO_CHAR|ACT_TO_ROOM);
+            true, ch, 0, targ, ACT_TO_CHAR|ACT_TO_ROOM);
     } else if(GET_RACE(ch) == RACE_HALFORC && GET_RACE(targ) == RACE_DWARF) {
         act("$N says 'Here's your pigsticker.'",
-            TRUE, ch, 0, targ, ACT_TO_CHAR|ACT_TO_ROOM);
+            true, ch, 0, targ, ACT_TO_CHAR|ACT_TO_ROOM);
     } else {
         act("$N says 'All fixed.'",
-            TRUE, ch, 0, targ, ACT_TO_CHAR|ACT_TO_ROOM);
+            true, ch, 0, targ, ACT_TO_CHAR|ACT_TO_ROOM);
     }
 
 return_it:
@@ -379,41 +379,41 @@ return_it:
     obj_from_char(obj);
     obj_to_char(obj, ch);
 
-    return TRUE;
+    return true;
 }
 
-int MidgaardCitizen(char_data* targ, char_data *ch,
+bool MidgaardCitizen(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     switch(type) {
     case occurCombat:
         if(!AWAKE(targ) && check_soundproof(targ)) {
             if (number(0,18) == 0) {
                 act("$n shouts 'Guards! Help me! Please!'",
-                    TRUE, targ, 0, 0, ACT_TO_ZONE);
+                    true, targ, 0, 0, ACT_TO_ZONE);
                 CallForGuard(targ, ch, 3, MIDGAARD);
             } else
                 act("$n shouts 'Guards!  Help me! Please!'",
-                    TRUE, targ, 0, 0, TO_ROOM);
+                    true, targ, 0, 0, TO_ROOM);
         }
         break;
     }
 
-    return FALSE;
+    return false;
 }
 
-int geyser(char_data* targ, char_data *ch,
+bool geyser(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if(type == occurIdle && AWAKE(targ) && number(0,3) == 0) {
         act("You erupt.", 1, targ, 0, 0, TO_CHAR);
         cast_spell(SPELL_GEYSER, GET_MAX_LEVEL(targ), targ,
                    "", SPELL_TYPE_SPELL, 0);
 
-        return(TRUE);
+        return true;
     }
-    return FALSE;
+    return false;
 }
 
-int green_slime(char_data* targ, char_data *ch,
+bool green_slime(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     bool found = false;
 
@@ -432,7 +432,7 @@ int green_slime(char_data* targ, char_data *ch,
     return found;
 }
 
-int thief(char_data* targ, char_data *ch,
+bool thief(char_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if(type == occurIdle && AWAKE(targ) && GET_POS(targ) == POSITION_STANDING) {
         CHAR_IN_GDLIST(cons, real_roomp(targ->in_room)->people)
@@ -440,15 +440,15 @@ int thief(char_data* targ, char_data *ch,
                 !IS_IMMORTAL(cons) &&
                 (number(1,5)<=2) && CAN_SEE(targ, cons)) {
             npc_steal(targ, cons);
-            return TRUE;
+            return true;
         }
         END;
     }
 
-    return FALSE;
+    return false;
 }
 
-int Summoner(char_data* targ, char_data *ch,
+bool Summoner(char_data* targ, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     vector<GAMEDATA, ptrfree>::iterator i;
     char_data* vict = 0;
@@ -459,7 +459,7 @@ int Summoner(char_data* targ, char_data *ch,
             targ->fighting ||
             !IS_SET(targ->hatefield, HATE_CHAR) || // hate anybody specific?
             GET_HIT(targ) < (GET_MAX_HIT(targ) * 3 / 4))	// 75% healed?
-        return(FALSE);
+        return false;
 
     for(i = targ->hates.clist.begin() ; i != targ->hates.clist.end() ; ++i) {
         if ((vict = FindChar(*i)) != NULL) {
@@ -470,7 +470,7 @@ int Summoner(char_data* targ, char_data *ch,
     }
 
     if(!vict)
-        return FALSE;
+        return false;
 
     act("$n utters the words 'Your history!'.", 1, targ, 0, 0, TO_ROOM);
     spell_summon(GET_MAX_LEVEL(targ), targ, SPELL_TYPE_SPELL, vict);
@@ -478,10 +478,10 @@ int Summoner(char_data* targ, char_data *ch,
     if (targ->in_room == vict->in_room)
         hit(targ, ch, 0);
 
-    return TRUE;
+    return true;
 }
 
-int replicant(char_data* targ,  char_data *ch,
+bool replicant(char_data* targ,  char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *mob;
 
@@ -489,11 +489,11 @@ int replicant(char_data* targ,  char_data *ch,
             (GET_HIT(targ) < GET_MAX_HIT(targ)) &&
             (mob_index[targ->nr].number < 25)) {
         act("Drops of $n's blood hit the ground and another one springs up!",
-            TRUE, targ, 0, 0, TO_ROOM);
+            true, targ, 0, 0, TO_ROOM);
         mob = make_mobile(targ->nr, REAL);
         char_to_room(mob, targ->in_room);
         act("Two undamaged opponents face you now.",
-            TRUE, targ, 0, 0, TO_ROOM);
+            true, targ, 0, 0, TO_ROOM);
         targ->hit = GET_MAX_HIT(targ);
         update_regens(targ, updateHP);
         SET_POS(targ, POSITION_STANDING);
@@ -503,27 +503,27 @@ int replicant(char_data* targ,  char_data *ch,
             AddHated(mob, ch);
             StartFight(mob, ch, false, true);
         }
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 
 }
 
-int fido(char_data* targ, char_data *ch,
+bool fido(char_data* targ, char_data *ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     register room_data *rp = 0;
 
     if (type != occurIdle ||
             !AWAKE(targ) ||
             (rp = real_roomp(targ->in_room)) == 0)
-        return FALSE;
+        return false;
 
     OBJ_IN_GDLIST(i, rp->contents)
     if (GET_ITEM_TYPE(i)==ITEM_CONTAINER && i->value[3]) {
         obj_data* temp;
 
-        act("$n savagely devours a corpse.", FALSE, targ, 0, 0, TO_ROOM);
+        act("$n savagely devours a corpse.", false, targ, 0, 0, TO_ROOM);
 
         while(!i->contains.empty()) {
             temp = FindObject(i->contains.back());
@@ -538,57 +538,57 @@ int fido(char_data* targ, char_data *ch,
 
         extract_obj(i);
 
-        return TRUE;
+        return true;
     }
     END;
 
-    return FALSE;
+    return false;
 }
 
-int janitor(char_data* targ, char_data *ch,
+bool janitor(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     room_data* rp;
 
     if(type != occurIdle || !AWAKE(targ))
-        return(FALSE);
+        return false;
 
     rp = real_roomp(targ->in_room);
     OBJ_IN_GDLIST(i, rp->contents)
     if (IS_SET(i->wear_flags, ITEM_TAKE) &&
             ((i->type_flag == ITEM_DRINKCON) ||
              (i->cost <= 10))) {
-        act("$n picks up some trash.", FALSE, targ, 0, 0, TO_ROOM);
+        act("$n picks up some trash.", false, targ, 0, 0, TO_ROOM);
 
         obj_from_room(i);
         obj_to_char(i, targ);
         if((!CAN_WEAR(i, ITEM_WEAR_ONHAND)) && (can_wear_test(targ,i)))
             do_wear(targ,fname(OBJ_NAME(i)),0);
-        return(TRUE);
+        return true;
     }
     END;
 
-    return(FALSE);
+    return false;
 }
 
-int tormentor(char_data* targ, char_data *ch,
+bool tormentor(char_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if(type == occurCommand && IS_PC(ch) && !IS_IMMORTAL(ch))
-        return TRUE;
+        return true;
 
-    return(FALSE);
+    return false;
 }
 
-int RustMonster(char_data* targ, char_data *ch,
+bool RustMonster(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     obj_data *t_item;
     int t_pos;
 
     if((type != occurIdle && type != occurCombat && type != occurFume)
             || !AWAKE(targ))
-        return FALSE;
+        return false;
 
     if(!ch && !(ch = FindVictim(targ, IS_SET(targ->mob_act, ACT_META_AGG))))
-        return FALSE;
+        return false;
 
     /*
      **   choose an item of armor or a weapon that is metal
@@ -614,7 +614,7 @@ int RustMonster(char_data* targ, char_data *ch,
     } else if ((t_item=FindObject(ch->equipment[WEAR_HEAD]))) {
         t_pos = WEAR_HEAD;
     } else {
-        return FALSE;
+        return false;
     }
 
     /*
@@ -629,13 +629,13 @@ int RustMonster(char_data* targ, char_data *ch,
             MakeScrap(ch, t_item, ACID_DAMAGE);
     }
 
-    return TRUE;
+    return true;
 }
 
-int temple_labrynth_liar(char_data* targ, char_data *ch,
+bool temple_labrynth_liar(char_data* targ, char_data *ch,
                          OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if(type != occurIdle || !AWAKE(targ) || check_soundproof(targ))
-        return FALSE;
+        return false;
 
     switch (number(0, 15)) {
     case 0:
@@ -671,13 +671,13 @@ int temple_labrynth_liar(char_data* targ, char_data *ch,
         break;
     }
 
-    return TRUE;
+    return true;
 }
 
-int temple_labrynth_sentry(char_data* targ, char_data *ch,
+bool temple_labrynth_sentry(char_data* targ, char_data *ch,
                            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if(type != occurCombat || !AWAKE(targ) || check_soundproof(targ))
-        return FALSE;
+        return false;
 
     /* Find a dude to do very evil things upon ! */
 
@@ -689,7 +689,7 @@ int temple_labrynth_sentry(char_data* targ, char_data *ch,
         if ( GET_POS(tch) > POSITION_SITTING)
             cast_spell(SPELL_FIREBALL, 15, targ, "", SPELL_TYPE_SPELL,
                        tch);
-        return TRUE;
+        return true;
     } else {
         act("The sentry looks concerned and continues to push you away",
             1, targ, 0, 0, TO_ROOM);
@@ -698,7 +698,7 @@ int temple_labrynth_sentry(char_data* targ, char_data *ch,
     }
     END;
 
-    return FALSE;
+    return false;
 }
 
 
@@ -706,12 +706,12 @@ int temple_labrynth_sentry(char_data* targ, char_data *ch,
 #define NN_FOLLOW 1
 #define NN_STOP   2
 
-int NudgeNudge(char_data* targ, char_data *ch,
+bool NudgeNudge(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *vict;
 
     if(type != occurIdle || !AWAKE(targ) || targ->fighting)
-        return(FALSE);
+        return false;
 
     switch(sp->extra) {
     case NN_LOOSE:
@@ -720,10 +720,10 @@ int NudgeNudge(char_data* targ, char_data *ch,
          */
         vict = FindAnnoy(targ);
         if (!vict)
-            return(FALSE);
+            return false;
         /* start following */
         if (circle_follow(targ, vict)) {
-            return(FALSE);
+            return false;
         }
         if (targ->master)
             stop_follower(targ, false);
@@ -731,8 +731,8 @@ int NudgeNudge(char_data* targ, char_data *ch,
         sp->extra = NN_FOLLOW;
         if (!check_soundproof(targ))
             do_say (targ, "Good Evenin' Squire!" , 0 );
-        act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-        act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
+        act ("$n nudges you.", false, targ, 0, 0, TO_CHAR);
+        act ("$n nudges $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
         break;
     case NN_FOLLOW:
         // Special case - mob has lost follow but still thinks it is
@@ -745,18 +745,18 @@ int NudgeNudge(char_data* targ, char_data *ch,
         case 0:
             if (!check_soundproof(targ))
                 do_say  (targ, "Is your wife a goer?  Know what I mean, eh?", 0 );
-            act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-            act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
+            act ("$n nudges you.", false, targ, 0, 0, TO_CHAR);
+            act ("$n nudges $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
             break;
         case 1:
-            act ("$n winks at you.", FALSE, targ, 0, 0, TO_CHAR);
-            act ("$n winks at you.", FALSE, targ, 0, 0, TO_CHAR);
-            act ("$n winks at $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
-            act ("$n winks at $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
-            act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-            act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
-            act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-            act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
+            act ("$n winks at you.", false, targ, 0, 0, TO_CHAR);
+            act ("$n winks at you.", false, targ, 0, 0, TO_CHAR);
+            act ("$n winks at $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
+            act ("$n winks at $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
+            act ("$n nudges you.", false, targ, 0, 0, TO_CHAR);
+            act ("$n nudges $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
+            act ("$n nudges you.", false, targ, 0, 0, TO_CHAR);
+            act ("$n nudges $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
             if (!check_soundproof(targ))
                 do_say  (targ, "Say no more!  Say no MORE!", 0);
             break;
@@ -765,26 +765,26 @@ int NudgeNudge(char_data* targ, char_data *ch,
                 do_say  (targ, "You been around, eh?", 0);
                 do_say  (targ, "...I mean you've ..... done it, eh?", 0);
             }
-            act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-            act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
-            act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-            act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
+            act ("$n nudges you.", false, targ, 0, 0, TO_CHAR);
+            act ("$n nudges $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
+            act ("$n nudges you.", false, targ, 0, 0, TO_CHAR);
+            act ("$n nudges $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
             break;
         case 3:
             if (!check_soundproof(targ))
                 do_say  (targ, "A nod's as good as a wink to a blind bat, eh?", 0);
-            act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-            act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
-            act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-            act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
+            act ("$n nudges you.", false, targ, 0, 0, TO_CHAR);
+            act ("$n nudges $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
+            act ("$n nudges you.", false, targ, 0, 0, TO_CHAR);
+            act ("$n nudges $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
             break;
         case 4:
             if (!check_soundproof(targ))
                 do_say  (targ, "You're WICKED, eh!  WICKED!", 0);
-            act ("$n winks at you.", FALSE, targ, 0, 0, TO_CHAR);
-            act ("$n winks at you.", FALSE, targ, 0, 0, TO_CHAR);
-            act ("$n winks at $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
-            act ("$n winks at $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
+            act ("$n winks at you.", false, targ, 0, 0, TO_CHAR);
+            act ("$n winks at you.", false, targ, 0, 0, TO_CHAR);
+            act ("$n winks at $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
+            act ("$n winks at $N.", false, targ, 0, FindChar(targ->master), TO_ROOM);
             break;
         case 5:
             if (!check_soundproof(targ))
@@ -816,36 +816,36 @@ int NudgeNudge(char_data* targ, char_data *ch,
         break;
     }
 
-    return TRUE;
+    return true;
 }
 
-int citizen(char_data* targ, char_data *ch,
+bool citizen(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if(type == occurCombat && AWAKE(targ) && !check_soundproof(targ)) {
         if (number(0,18) == 0) {
             act("$n shouts 'Guards! Help me! Please!'",
-                TRUE, targ, 0, 0, ACT_TO_ZONE);
+                true, targ, 0, 0, ACT_TO_ZONE);
         } else
             act("$n shouts 'Guards!  Help me! Please!'",
-                TRUE, targ, 0, 0, TO_ROOM);
+                true, targ, 0, 0, TO_ROOM);
     }
 
-    return FALSE;
+    return false;
 }
 
-int cityguard(char_data* targ, char_data *ch,
+bool cityguard(char_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *evil;
     char_data* vict;
     int max_evil;
 
     if(!AWAKE(targ))
-        return FALSE;
+        return false;
 
     switch(type) {
     case occurIdle:
         if(attack_convict(targ))
-            return TRUE;
+            return true;
 
         max_evil = 1000;
         evil = 0;
@@ -858,9 +858,9 @@ int cityguard(char_data* targ, char_data *ch,
                     targ->master != tch->Ident()) {
                 if (!check_soundproof(targ))
                     act("$n screams 'EVIL!!!  BANZAI!  SPOOON!'",
-                        FALSE, targ, 0, 0, TO_ROOM);
+                        false, targ, 0, 0, TO_ROOM);
                 hit(targ, tch, TYPE_UNDEFINED);
-                return TRUE;
+                return true;
             }
             if((vict = FindChar(tch->fighting))) {
                 if ((GET_ALIGNMENT(tch) < max_evil) &&
@@ -879,16 +879,16 @@ int cityguard(char_data* targ, char_data *ch,
                             (vict->attackers > 3)) {
                         if (!check_soundproof(targ))
                             act("$n screams 'PROTECT THE INNOCENT! BANZAI!!! CHARGE!!! SPOON!'",
-                                FALSE, targ, 0, 0, TO_ROOM);
+                                false, targ, 0, 0, TO_ROOM);
                         if(targ->master == evil->Ident())
                             do_action(targ, fname(GET_NAME(evil)), 130);
                         else
                             hit(targ, evil, TYPE_UNDEFINED);
-                        return TRUE;
+                        return true;
                     } else {
                         if (!check_soundproof(targ))
                             act("$n yells 'There's no need to fear!  A Cityguard is here!'",
-                                FALSE, targ, 0, 0, TO_ROOM);
+                                false, targ, 0, 0, TO_ROOM);
 
                         if (targ->skills.empty())
                             SpaceForSkills(targ);
@@ -900,7 +900,7 @@ int cityguard(char_data* targ, char_data *ch,
                             do_action(targ, fname(GET_NAME(evil)), 130);
                         else
                             do_rescue(targ, GET_NAME(vict), 0);
-                        return TRUE;
+                        return true;
                     }
                 }
             }
@@ -911,18 +911,18 @@ int cityguard(char_data* targ, char_data *ch,
         if (!check_soundproof(targ)) {
             if (number(0,20) == 0) {
                 act("$n shouts 'To me, my fellows! I am in need of thy aid!'",
-                    TRUE, targ, 0, 0, ACT_TO_ZONE);
+                    true, targ, 0, 0, ACT_TO_ZONE);
                 CallForGuard(targ, FindChar(targ->fighting), 3, MIDGAARD);
             } else
                 act("$n shouts 'To me, my fellows! I need thy aid!'",
-                    TRUE, targ, 0, 0, TO_ROOM);
+                    true, targ, 0, 0, TO_ROOM);
         }
     }
 
-    return FALSE;
+    return false;
 }
 
-int banana(char_data* targ, char_data *ch,
+bool banana(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if ((cmd >= 1) && (cmd <= 6) &&
             (ch != targ) &&
@@ -931,15 +931,15 @@ int banana(char_data* targ, char_data *ch,
             !MOUNTED(ch) &&
             !saves_spell(ch, SAVING_PARA, IMM_HOLD)) {
         act("$N tries to leave, but slips on a banana and falls.",
-            TRUE, ch, 0, ch, TO_NOTVICT);
+            true, ch, 0, ch, TO_NOTVICT);
         act("As you try to leave, you slip on a banana.",
-            TRUE, ch, 0, ch, TO_VICT);
+            true, ch, 0, ch, TO_VICT);
         SET_POS(ch, POSITION_SITTING);
 
-        return(TRUE); /* stuck */
+        return true; /* stuck */
     }
 
-    return(FALSE);
+    return false;
 }
 
 /***********************************************************************
@@ -952,23 +952,23 @@ int banana(char_data* targ, char_data *ch,
  *  list of room #s
  */
 
-int jugglernaut(char_data* targ, char_data *ch,
+bool jugglernaut(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     obj_data* tmp_obj = 0;
     int i;
 
     if(type != occurIdle)
-        return(FALSE);
+        return false;
 
     if (GET_POS(targ) == POSITION_STANDING) {
 
         if (number(0,3))
-            return FALSE;
+            return false;
 
         /* juggle something */
 
         if (IS_CARRYING_N(targ) < 1)
-            return FALSE;
+            return false;
 
         i = number(0,IS_CARRYING_N(targ));
         OBJ_IN_GDLIST(obj, targ->carrying)
@@ -980,22 +980,22 @@ int jugglernaut(char_data* targ, char_data *ch,
 
         if (number(0,6)) {
             if (number(0,2)) {
-                act("$n tosses $p high into the air and catches it.", TRUE, targ, tmp_obj, NULL, TO_ROOM);
+                act("$n tosses $p high into the air and catches it.", true, targ, tmp_obj, NULL, TO_ROOM);
             }  else {
-                act("$n sends $p whirling.", TRUE, targ, tmp_obj, NULL, TO_ROOM);
+                act("$n sends $p whirling.", true, targ, tmp_obj, NULL, TO_ROOM);
             }
         } else {
-            act("$n tosses $p but fumbles it!", TRUE, targ, tmp_obj, NULL, TO_ROOM);
+            act("$n tosses $p but fumbles it!", true, targ, tmp_obj, NULL, TO_ROOM);
             obj_from_char(tmp_obj);
             obj_to_room(tmp_obj, targ->in_room);
         }
-        return(TRUE);		/* don't move, I dropped something */
+        return true;		/* don't move, I dropped something */
     }
 
-    return(FALSE);
+    return false;
 }
 
-int delivery_elf(char_data* targ, char_data *ch,
+bool delivery_elf(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
 #define ELF_INIT     0
 #define ELF_RESTING  1
@@ -1006,13 +1006,13 @@ int delivery_elf(char_data* targ, char_data *ch,
 #define ELF_RETURN_HOME    6
 
     if(type != occurIdle)
-        return(FALSE);
+        return false;
 
     if (targ->fighting)
-        return FALSE;
+        return false;
 
     if(targ->hunt_info)
-        return FALSE;
+        return false;
 
     switch(sp->extra) {
 
@@ -1036,14 +1036,14 @@ elf_sleep:
         } else {
             sp->extra = ELF_RESTING;
         }
-        return TRUE;
+        return true;
     case ELF_RESTING:
         if(time_info.hours == 7 &&
                 !real_roomp(targ->in_room)->contents.empty()) {
             do_wake(targ, "", 0);
             do_stand(targ, "", 0);
             sp->extra = ELF_GETTING;
-            return TRUE;
+            return true;
         }
         break;
 
@@ -1054,7 +1054,7 @@ elf_sleep:
             sp->extra = ELF_DELIVERY;
         else
             goto elf_sleep;
-        return TRUE;
+        return true;
 
     case ELF_DELIVERY:
         if (targ->in_room != Bakery) {
@@ -1065,7 +1065,7 @@ elf_sleep:
             do_give(targ, "6*loaf grocer", 0);
             do_say(targ, "That'll be 33 coins, please.", 0);
             sp->extra = ELF_DUMP;
-            return TRUE;
+            return true;
         }
         break;
 
@@ -1076,7 +1076,7 @@ elf_sleep:
             do_drop(targ, "all.biscuit", 0);
             do_drop(targ, "all.loaf", 0);
             sp->extra = ELF_RETURN_TOWER;
-            return(TRUE);
+            return true;
         }
         break;
 
@@ -1096,7 +1096,7 @@ elf_sleep:
                 do_say(targ, "Done at last!", 0);
                 do_sleep(targ, "", 0);
                 sp->extra = ELF_RESTING;
-                return(TRUE);
+                return true;
             } else {
                 do_say(targ, "An elf's work is never done.", 0);
                 sp->extra = ELF_GETTING;
@@ -1106,25 +1106,25 @@ elf_sleep:
 
     default:
         sp->extra = ELF_INIT;
-        return(FALSE);
+        return false;
     }
 
-    return FALSE;
+    return false;
 }
 
-int delivery_beast(char_data* targ, char_data *ch,
+bool delivery_beast(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     obj_data *o;
 
     if(type != occurIdle)
-        return(FALSE);
+        return false;
 
     if (time_info.hours == 6 && !targ->carrying.empty()) {
         if(GET_POS(targ) == POSITION_SLEEPING)
             do_wake(targ, "", 0);
         else
             do_drop(targ, "all",0);
-        return TRUE;
+        return true;
     } else if (time_info.hours == 5) {
         if (number(0,1)) {
             if((o = make_object(OBJ_LOAF, VIRTUAL)) != 0)
@@ -1136,30 +1136,30 @@ int delivery_beast(char_data* targ, char_data *ch,
     } else {
         if (GET_POS(targ) > POSITION_SLEEPING) {
             do_sleep(targ, "", 0);
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 /*
  * ABYSS Special Procs
  */
-int Keftab(char_data* targ, char_data *ch,
+bool Keftab(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     bool found = false;
     int  targ_item;
     char_data *i;
 
     if(type != occurIdle)
-        return FALSE;
+        return false;
 
     if (!targ->hunt_info) {
         /* find a victim */
 
         found = false;
-        EACH_CHARACTER(i) {
+        EACH_CHARACTER(i)
             if (!IS_NPC(targ)) {
                 for(targ_item = SWORD_ANCIENTS ;
                         !found && (targ_item <= SWORD_ANCIENTS + 20);
@@ -1172,7 +1172,7 @@ int Keftab(char_data* targ, char_data *ch,
                     }
                 }
             }
-        } END;
+        END;
 
     } else {
 
@@ -1192,28 +1192,28 @@ int Keftab(char_data* targ, char_data *ch,
     return found;
 }
 
-int StormGiant(char_data* targ, char_data *ch,
+bool StormGiant(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if (IS_PC(targ))
-        return (FALSE);
+        return false;
 
     if(type != occurCombat || !AWAKE(targ) || type != occurFume)
-        return FALSE;
+        return false;
 
     if(GET_POS(targ)<POSITION_STANDING) {
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
     if (number(1,5) >= 4) {
         act("$n creates a crackling ball of electricity!",
-            TRUE, targ, 0, 0,TO_ROOM);
+            true, targ, 0, 0,TO_ROOM);
         cast_spell(SPELL_ELECTROCUTE, GET_MAX_LEVEL(targ), targ, "",
                    SPELL_TYPE_SPELL, ch);
-        return (TRUE);
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 /*
@@ -1237,13 +1237,13 @@ int StormGiant(char_data* targ, char_data *ch,
 #define NTMSUSP     14
 #define NTM_FIX     15
 
-int NewThalosMayor(char_data* targ, char_data *ch,
+bool NewThalosMayor(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if(type != occurIdle || !AWAKE(targ))
-        return(FALSE);
+        return false;
 
     if(targ->hunt_info)
-        return FALSE;
+        return false;
 
     switch(sp->extra) {	/* state info */
     case NTMWMORN:		/* wait for morning */
@@ -1261,7 +1261,7 @@ int NewThalosMayor(char_data* targ, char_data *ch,
             do_unlock(targ, " gate", 0);
             do_open(targ, " gate", 0);
             sp->extra = NTMGOALEM;
-            return TRUE;
+            return true;
         }
         break;
     case NTMGOALEM:
@@ -1274,7 +1274,7 @@ int NewThalosMayor(char_data* targ, char_data *ch,
             do_unlock(targ, " gate", 0);
             do_open(targ, " gate", 0);
             sp->extra = NTMGOALSM;
-            return TRUE;
+            return true;
         }
         break;
     case NTMGOALSM:
@@ -1287,7 +1287,7 @@ int NewThalosMayor(char_data* targ, char_data *ch,
             do_unlock(targ, " gate", 0);
             do_open(targ, " gate", 0);
             sp->extra = NTMGOALWM;
-            return TRUE;
+            return true;
         }
         break;
 
@@ -1301,7 +1301,7 @@ int NewThalosMayor(char_data* targ, char_data *ch,
             do_unlock(targ, " gate", 0);
             do_open(targ, " gate", 0);
             sp->extra = NTMGOALOM;
-            return TRUE;
+            return true;
         }
         break;
     case NTMGOALOM:
@@ -1328,7 +1328,7 @@ int NewThalosMayor(char_data* targ, char_data *ch,
             do_lock(targ, " gate", 0);
             do_close(targ, " gate", 0);
             sp->extra = NTMGOALEN;
-            return TRUE;
+            return true;
         }
         break;
 
@@ -1342,7 +1342,7 @@ int NewThalosMayor(char_data* targ, char_data *ch,
             do_lock(targ, " gate", 0);
             do_close(targ, " gate", 0);
             sp->extra = NTMGOALSN;
-            return TRUE;
+            return true;
         }
         break;
     case NTMGOALSN:
@@ -1355,7 +1355,7 @@ int NewThalosMayor(char_data* targ, char_data *ch,
             do_lock(targ, " gate", 0);
             do_close(targ, " gate", 0);
             sp->extra = NTMGOALWN;
-            return TRUE;
+            return true;
         }
         break;
     case NTMGOALWN:
@@ -1368,7 +1368,7 @@ int NewThalosMayor(char_data* targ, char_data *ch,
             do_lock(targ, " gate", 0);
             do_close(targ, " gate", 0);
             sp->extra = NTMGOALOM;
-            return TRUE;
+            return true;
         }
         break;
     case NTMGOALON:
@@ -1386,16 +1386,16 @@ int NewThalosMayor(char_data* targ, char_data *ch,
         char_from_room(targ);
         char_to_room(targ, NTMOFFICE);
         sp->extra = NTMWMORN;
-        return TRUE;
+        return true;
     default:
         sp->extra = NTM_FIX;
         break;
     }
 
-    return FALSE;
+    return false;
 }
 
-int SultanGuard(char_data* targ, char_data *ch,
+bool SultanGuard(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *evil;
     char_data* vict;
@@ -1411,10 +1411,10 @@ int SultanGuard(char_data* targ, char_data *ch,
                 if (targ->fighting)
                     CallForGuard(targ, ch, 3, NEWTHALOS);
                 act("$n shouts 'To me, my fellows! I am in need of thy aid!'",
-                    TRUE, targ, 0, 0, ACT_TO_ZONE);
+                    true, targ, 0, 0, ACT_TO_ZONE);
             } else {
                 act("$n shouts 'To me, my fellows! I need thy aid!'",
-                    TRUE, targ, 0, 0, TO_ROOM);
+                    true, targ, 0, 0, TO_ROOM);
             }
         }
         break;
@@ -1424,15 +1424,15 @@ int SultanGuard(char_data* targ, char_data *ch,
         evil = 0;
 
         if (check_peaceful(targ, ""))
-            return FALSE;
+            return false;
 
         CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
         if(IS_SET(tch->flags, PLR_PKILLER)) {
             if(!check_soundproof(targ))
                 act("$n screams 'MURDERER!!!'",
-                    FALSE, targ, 0, 0, TO_ROOM);
+                    false, targ, 0, 0, TO_ROOM);
             hit(targ, tch, TYPE_UNDEFINED);
-            return TRUE;
+            return true;
         }
         if ((vict = FindChar(tch->fighting))) {
             if ((GET_ALIGNMENT(tch) < max_evil) &&
@@ -1446,19 +1446,19 @@ int SultanGuard(char_data* targ, char_data *ch,
         if (evil && (GET_ALIGNMENT(FindChar(evil->fighting)) >= 0)) {
             if (!check_soundproof(targ)) {
                 act("$n screams 'PROTECT THE INNOCENT! BANZAI!!! CHARGE!!! SPOON!'",
-                    FALSE, targ, 0, 0, TO_ROOM);
+                    false, targ, 0, 0, TO_ROOM);
             }
             hit(targ, evil, TYPE_UNDEFINED);
-            return(TRUE);
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 /******************Mordilnia citizens************************************/
 
-int MordGuard(char_data* targ, char_data *ch,
+bool MordGuard(char_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *evil;
     int max_evil;
@@ -1471,12 +1471,12 @@ int MordGuard(char_data* targ, char_data *ch,
         if (!check_soundproof(targ)) {
             if (number(0,20) == 0) {
                 act("$n shouts 'To me, my fellows! I am in need of thy aid!'",
-                    TRUE, targ, 0, 0, TO_ROOM);
+                    true, targ, 0, 0, TO_ROOM);
                 if (targ->fighting)
                     CallForGuard(targ, FindChar(targ->fighting), 3, MORDILNIA);
             } else {
                 act("$n shouts 'To me, my fellows! I need thy aid!'",
-                    TRUE, targ, 0, 0, TO_ROOM);
+                    true, targ, 0, 0, TO_ROOM);
             }
         }
         break;
@@ -1492,9 +1492,9 @@ int MordGuard(char_data* targ, char_data *ch,
         if(IS_SET(tch->flags, PLR_PKILLER)) {
             if(!check_soundproof(targ))
                 act("$n screams 'MURDERER!!!'",
-                    FALSE, targ, 0, 0, TO_ROOM);
+                    false, targ, 0, 0, TO_ROOM);
             hit(targ, tch, TYPE_UNDEFINED);
-            return TRUE;
+            return true;
         }
         if (tch->fighting) {
             if ((GET_ALIGNMENT(tch) < max_evil) &&
@@ -1508,23 +1508,23 @@ int MordGuard(char_data* targ, char_data *ch,
         if (evil && (GET_ALIGNMENT(FindChar(evil->fighting)) >= 0)) {
             if (!check_soundproof(targ)) {
                 act("$n screams 'PROTECT THE INNOCENT! BANZAI!!! CHARGE!!! SPOON!'",
-                    FALSE, targ, 0, 0, TO_ROOM);
+                    false, targ, 0, 0, TO_ROOM);
             }
             hit(targ, evil, TYPE_UNDEFINED);
-            return(TRUE);
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 /* gypsy village mobs */
-int StatTeller(char_data* targ, char_data *ch,
+bool StatTeller(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     int choice;
 
     if(IS_PC(targ))
-        return FALSE;
+        return false;
 
     switch(type) {
 
@@ -1535,7 +1535,7 @@ int StatTeller(char_data* targ, char_data *ch,
              */
             if (GET_GOLD(ch)< 1000) {
                 send_to_char("You do not have the money to pay me.\n\r", ch);
-                return(TRUE);
+                return true;
             } else {
                 GET_GOLD(ch)-=1000;
             }
@@ -1554,7 +1554,7 @@ int StatTeller(char_data* targ, char_data *ch,
             default:
                 send_to_char("We are experiencing Technical difficulties\n\r", ch);
             }
-            return(TRUE);
+            return true;
         }
         break;
 
@@ -1564,9 +1564,9 @@ int StatTeller(char_data* targ, char_data *ch,
          */
         if(ch && !IS_AFFECTED(targ, AFF_CHARM) && StartFight(targ, ch, false, false)) {
             act("$n gives you the evil eye!  You feel your vitality ebbing away",
-                FALSE, targ, 0, ch, TO_VICT);
+                false, targ, 0, ch, TO_VICT);
             act("$n gives $N the evil eye!  $N seems weaker!",
-                FALSE, targ, 0, ch, TO_NOTVICT);
+                false, targ, 0, ch, TO_NOTVICT);
             ch->max_hit -= 10;
             if(ch->max_hit < 0)
                 ch->max_hit = 0;
@@ -1574,22 +1574,22 @@ int StatTeller(char_data* targ, char_data *ch,
             update_pos(ch);
             if(GET_POS(ch) == POSITION_DEAD) {
                 act("$n withers away into nothingness!",
-                    FALSE, ch, 0, 0, TO_ROOM);
+                    false, ch, 0, 0, TO_ROOM);
                 act("$n sucks the last of your body away",
-                    FALSE, targ, 0, ch, TO_VICT);
+                    false, targ, 0, ch, TO_VICT);
             }
             DamageEpilog(targ, ch, DEATH_NORMAL);
-            return TRUE;
+            return true;
         }
         break;
 
     }
 
-    return(FALSE);
+    return false;
 }
 
 /* utility for thrower */
-int ThrowChar(char_data *ch, char_data *v, int dir) {
+bool ThrowChar(char_data *ch, char_data *v, int dir) {
     room_data *rp;
     int old_room;
 
@@ -1610,12 +1610,12 @@ int ThrowChar(char_data *ch, char_data *v, int dir) {
         if (IS_SET(RM_FLAGS(v->in_room), DEATH) && !IS_IMMORTAL(v)) {
             do_death_trap(v);
         }
-        return TRUE;
+        return true;
     }
-    return FALSE;
+    return false;
 }
 
-int ThrowerMob(char_data* targ, char_data *ch,
+bool ThrowerMob(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     /*
      **  Throws people in various directions
@@ -1635,19 +1635,19 @@ int ThrowerMob(char_data* targ, char_data *ch,
     case occurCommand:
         if(targ->in_room == 13912 && cmd == 1) {
             send_to_char("The Troll blocks your way.\n\r", ch);
-            return(TRUE);
+            return true;
         }
         break;
 
     }
 
-    return(FALSE);
+    return false;
 }
 
 #ifdef LATTIMORE
 /* utilities used by lattimore */
 /* Returns the index to the dude who did it */
-int affect_status(memory *mem, char_data *ch,
+bool affect_status(memory *mem, char_data *ch,
                   char_data *t, int aff_status) {
     int i;
 
@@ -1655,7 +1655,7 @@ int affect_status(memory *mem, char_data *ch,
         for(i = 0;i < mem->c; ++i)
             if(!(strcmp(GET_NAME(t),mem->names[i]))) {
                 mem->status[i] += aff_status;
-                return(i);
+                return i;
                 break;
             }
         RECREATE(mem->names, char*, mem->c);
@@ -1668,7 +1668,7 @@ int affect_status(memory *mem, char_data *ch,
     mem->names[mem->c] = str_dup(GET_NAME(t));
     mem->status[mem->c] = aff_status;
     ++mem->c;
-    return(mem->c-1);
+    return mem->c-1;
 }
 
 char *lattimore_descs[] = {
@@ -1681,7 +1681,7 @@ char *lattimore_descs[] = {
                               "An orc is traveling down the corridor at high speed.\n\r"
                           };
 
-int lattimore(char_data* targ, char_data *ch,
+bool lattimore(char_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
 #define Lattimore_Initialize  0
 #define Lattimore_Lockers     1
@@ -1713,10 +1713,10 @@ int lattimore(char_data* targ, char_data *ch,
 
             if (targ->master) {
                 mem->pointer = 0;
-                return(FALSE);
+                return false;
             }
             if(!AWAKE(targ))
-                return(FALSE);
+                return false;
 
             if (targ->fighting) {
                 char_data*	vict = FindChar(targ->fighting);
@@ -1728,7 +1728,7 @@ int lattimore(char_data* targ, char_data *ch,
                     mem->pointer = Lattimore_Run;
                 } else if(mem->status[mem->index] > 19)
                     mem->pointer = Lattimore_Item;
-                return(FALSE);
+                return false;
             }
 
             switch(mem->pointer) {
@@ -1771,12 +1771,12 @@ int lattimore(char_data* targ, char_data *ch,
                     mem->pointer = Lattimore_FoodRun;
                 } else if(time_info.hours > 21) {
                     act("$n cocks his head, as if listening.",
-                        FALSE, targ, 0, 0, TO_ROOM);
+                        false, targ, 0, 0, TO_ROOM);
                     act("$n looks frightened, and dives under the nearest bunk.",
-                        FALSE, targ, 0, 0, TO_ROOM);
+                        false, targ, 0, 0, TO_ROOM);
                     targ->long_descr = lattimore_descs[3];
                     mem->pointer = Lattimore_Hiding;
-                    return TRUE;
+                    return true;
                 }
                 break;
 
@@ -1785,7 +1785,7 @@ int lattimore(char_data* targ, char_data *ch,
                 if (targ->in_room != Kitchen) {
                     track_to_room(targ, Kitchen, 100, HUNT_GLOBAL|HUNT_THRU_DOORS);
                     if(!targ->hunt_info) {
-                        act("$n says 'Man, am I lost!'", FALSE, targ, 0, 0, TO_ROOM);
+                        act("$n says 'Man, am I lost!'", false, targ, 0, 0, TO_ROOM);
                         track_to_room(targ, Barracks, 100, HUNT_GLOBAL|HUNT_THRU_DOORS);
                         if(!targ->hunt_info) {
                             char_from_room(targ);
@@ -1794,27 +1794,27 @@ int lattimore(char_data* targ, char_data *ch,
                     }
                 } else {
                     act("$n gets utensils off the counter, and ladels himself some stew."
-                        , FALSE, targ, 0, 0, TO_ROOM);
+                        , false, targ, 0, 0, TO_ROOM);
                     targ->long_descr = lattimore_descs[2];
                     mem->pointer = Lattimore_Eating;
                 }
-                return TRUE;
+                return true;
                 break;
 
             case Lattimore_Eating:
 
                 if(time_info.hours > 18) {
                     act("$n rubs his stomach and smiles happily.",
-                        FALSE, targ, 0, 0, TO_ROOM);
+                        false, targ, 0, 0, TO_ROOM);
                     targ->long_descr = lattimore_descs[1];
                     mem->pointer = Lattimore_GoHome;
                 } else if(!number(0,2)) {
                     act("$n gets some bread from the oven to go with his stew.",
-                        FALSE, targ, 0, 0, TO_ROOM);
+                        false, targ, 0, 0, TO_ROOM);
                     act("$n dips the bread in the stew and eats it.",
-                        FALSE, targ, 0, 0, TO_ROOM);
+                        false, targ, 0, 0, TO_ROOM);
                 }
-                return TRUE;
+                return true;
                 break;
 
             case Lattimore_GoHome:
@@ -1822,7 +1822,7 @@ int lattimore(char_data* targ, char_data *ch,
                 if (targ->in_room != Barracks) {
                     track_to_room(targ, Barracks, 100, HUNT_GLOBAL|HUNT_THRU_DOORS);
                     if(!targ->hunt_info) {
-                        act("$n says 'Man, am I lost!'", FALSE, targ, 0, 0, TO_ROOM);
+                        act("$n says 'Man, am I lost!'", false, targ, 0, 0, TO_ROOM);
                         if(!targ->hunt_info) {
                             char_from_room(targ);
                             char_to_room(targ, Barracks);
@@ -1830,11 +1830,11 @@ int lattimore(char_data* targ, char_data *ch,
                     }
                 } else {
                     act("$n pulls out a crowbar and tries to open another locker.",
-                        FALSE, targ, 0, 0, TO_ROOM);
+                        false, targ, 0, 0, TO_ROOM);
                     targ->long_descr = lattimore_descs[0];
                     mem->pointer = Lattimore_Lockers;
                 }
-                return TRUE;
+                return true;
                 break;
 
             case Lattimore_Hiding:
@@ -1849,23 +1849,23 @@ int lattimore(char_data* targ, char_data *ch,
 
                 if (time_info.hours > 11) {
                     act("$n awakens, rises and stretches with a yawn.",
-                        FALSE, targ, 0, 0, TO_ROOM);
+                        false, targ, 0, 0, TO_ROOM);
                     act("$n pulls out a crowbar and tries to open another locker.",
-                        FALSE, targ, 0, 0, TO_ROOM);
+                        false, targ, 0, 0, TO_ROOM);
                     targ->long_descr = lattimore_descs[0];
                     mem->pointer = Lattimore_Lockers;
                 }
-                return TRUE;
+                return true;
                 break;
 
             case Lattimore_Run:
 
                 if (targ->in_room != Storeroom && targ->in_room != Trap) {
                     if(targ->in_room == EarthQ)
-                        return(FALSE);
+                        return false;
                     track_to_room(targ, Storeroom, 100, HUNT_GLOBAL|HUNT_THRU_DOORS);
                     if(!targ->hunt_info) {
-                        act("$n says 'Man, am I lost!'", FALSE, targ, 0, 0, TO_ROOM);
+                        act("$n says 'Man, am I lost!'", false, targ, 0, 0, TO_ROOM);
                         track_to_room(targ, Kitchen, 100, HUNT_GLOBAL|HUNT_THRU_DOORS);
                         if(!targ->hunt_info) {
                             char_from_room(targ);
@@ -1876,7 +1876,7 @@ int lattimore(char_data* targ, char_data *ch,
                     if(!IS_AFFECTED(targ,AFF_FLYING)) {
                         /* Get him up off the floor */
                         act("$n grins evilly, and quickly stands on a barrel.",
-                            FALSE, targ, 0, 0, TO_ROOM);
+                            false, targ, 0, 0, TO_ROOM);
                         SET_BIT(targ->affected_by, AFF_FLYING);
                         targ->long_descr = lattimore_descs[5];
                         mem->index = 0;
@@ -1890,7 +1890,7 @@ int lattimore(char_data* targ, char_data *ch,
                         targ->long_descr = lattimore_descs[1];
                     }
                 }
-                return TRUE;
+                return true;
                 break;
 
             case Lattimore_Item:
@@ -1898,7 +1898,7 @@ int lattimore(char_data* targ, char_data *ch,
                 if (targ->in_room != Conf) {
                     track_to_room(targ, Conf, 100, HUNT_GLOBAL|HUNT_THRU_DOORS);
                     if(!targ->hunt_info) {
-                        act("$n says 'Man, am I lost!'", FALSE, targ, 0, 0, TO_ROOM);
+                        act("$n says 'Man, am I lost!'", false, targ, 0, 0, TO_ROOM);
                         track_to_room(targ, Barracks, 100, HUNT_GLOBAL|HUNT_THRU_DOORS);
                         if(!targ->hunt_info) {
                             char_from_room(targ);
@@ -1910,18 +1910,18 @@ int lattimore(char_data* targ, char_data *ch,
                         if(!IS_NPC(t) && CAN_SEE(targ,t))
                             if(!(strcmp(mem->names[mem->index],GET_NAME(t)))) {
                                 act("$n crawls under the large table.",
-                                    FALSE, targ, 0, 0, TO_ROOM);
+                                    false, targ, 0, 0, TO_ROOM);
                                 if(!(obj = make_object(PostKey, VIRTUAL)))
-                                    return FALSE;
+                                    return false;
                                 if ((IS_CARRYING_N(t)+1) < CAN_CARRY_N(t)) {
                                     act("$N emerges with $p, and gives it to you.",
-                                        FALSE, t, obj, targ, TO_CHAR);
+                                        false, t, obj, targ, TO_CHAR);
                                     act("$n emerges with $p, and gives it to $N.",
-                                        FALSE, targ, obj, t, TO_ROOM);
+                                        false, targ, obj, t, TO_ROOM);
                                     obj_to_char(obj,t);
                                 } else {
                                     act("$n emerges with $p, and drops it for $N.",
-                                        FALSE, targ, obj, t, TO_ROOM);
+                                        false, targ, obj, t, TO_ROOM);
                                     obj_to_room(obj,targ->in_room);
                                 }
                             }
@@ -1929,7 +1929,7 @@ int lattimore(char_data* targ, char_data *ch,
                     mem->status[mem->index] = 0; /* Duty discharged */
                     mem->pointer = Lattimore_GoHome;
                 }
-                return TRUE;
+                return true;
                 break;
 
             default:
@@ -1955,14 +1955,14 @@ int lattimore(char_data* targ, char_data *ch,
         case ITEM_FOOD:
             if(obj->value[3]) {
                 act("$n sniffs $p, then discards it with disgust.",
-                    TRUE, targ, obj, 0, TO_ROOM);
+                    true, targ, obj, 0, TO_ROOM);
                 obj_from_char(obj);
                 obj_to_room(obj,targ->in_room);
                 if(!IS_MOB(ch) && CAN_SEE(targ,ch))
                     mem->index = affect_status(mem, targ, ch, -5);
             } else {
                 act("$n takes $p and hungrily wolfs it down.",
-                    TRUE, targ, obj, 0, TO_ROOM);
+                    true, targ, obj, 0, TO_ROOM);
                 extract_obj(obj);
                 if(!IS_MOB(ch) && CAN_SEE(targ,ch))
                     mem->index = affect_status(mem, targ, ch, 4);
@@ -1973,7 +1973,7 @@ int lattimore(char_data* targ, char_data *ch,
             /* What he really wants */
             if(ObjVnum(obj) == CrowBar) {
                 act("$n takes $p and jumps up and down in joy.",
-                    TRUE, targ, obj, 0, TO_ROOM);
+                    true, targ, obj, 0, TO_ROOM);
                 obj_from_char(obj);
                 if (!targ->equipment[WEAR_OFFHAND])
                     equip_char(targ, obj, WEAR_OFFHAND);
@@ -1984,7 +1984,7 @@ int lattimore(char_data* targ, char_data *ch,
 
         default:
             /* Any other types of items */
-            act("$n looks at $p curiously.", TRUE, targ, obj, 0, TO_ROOM);
+            act("$n looks at $p curiously.", true, targ, obj, 0, TO_ROOM);
             if(!IS_MOB(ch) && CAN_SEE(targ,ch))
                 mem->index = affect_status(mem, targ, ch, 1);
             break;
@@ -2002,19 +2002,19 @@ int lattimore(char_data* targ, char_data *ch,
             }
         }
 
-        return(TRUE);
+        return true;
     }
 
-    return(FALSE);
+    return false;
 }
 #endif
 
-int trapper(char_data* targ, char_data *ch,
+bool trapper(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *tch = 0;
 
     if (!AWAKE(targ))
-        return (FALSE);
+        return false;
 
     switch(type) {
     case occurIdle:
@@ -2023,10 +2023,10 @@ int trapper(char_data* targ, char_data *ch,
         if(targ != tch && !IS_IMMORTAL(tch) &&
                 !IS_AFFECTED(tch,AFF_FLYING)) {
             set_fighting(targ,tch);
-            return TRUE;
+            return true;
         }
         END;
-        return FALSE;
+        return false;
 
     case occurCombat:
     case occurFume:
@@ -2042,7 +2042,7 @@ int trapper(char_data* targ, char_data *ch,
             tch = ch;
 
         if (IS_IMMORTAL(tch))
-            return FALSE;
+            return false;
 
         /* Equipment must save against crush - will fail 25% of the time */
         DamageStuff(tch,TYPE_CRUSH,number(0,7));
@@ -2050,44 +2050,44 @@ int trapper(char_data* targ, char_data *ch,
         /* Make the poor sucker save against paralzyation, or suffocate */
         if(saves_spell(tch,SAVING_PARA, 0)) {
             act("You can hardly breathe, $N is suffocating you!",
-                FALSE, tch, 0, targ, TO_CHAR);
+                false, tch, 0, targ, TO_CHAR);
             act("$N is stifling $n, who will suffocate soon!",
-                FALSE, tch, 0, targ, TO_ROOM);
+                false, tch, 0, targ, TO_ROOM);
         } else {
             act("You gasp for air inside $N!",
-                FALSE, tch, 0, targ, TO_CHAR);
+                false, tch, 0, targ, TO_CHAR);
             act("$N stifles you. You asphyxiate and die!",
-                FALSE, tch, 0, targ, TO_CHAR);
+                false, tch, 0, targ, TO_CHAR);
             act("$n has suffocated inside $N!",
-                FALSE, tch, 0, targ, TO_ROOM);
-            act("$n is dead!", FALSE, tch, 0, targ, TO_ROOM);
+                false, tch, 0, targ, TO_ROOM);
+            act("$n is dead!", false, tch, 0, targ, TO_ROOM);
             SET_POS(tch, POSITION_DEAD);
             DamageEpilog(ch, tch, DEATH_NORMAL);
         }
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
-int trogcook(char_data* targ, char_data *ch,
+bool trogcook(char_data* targ, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     obj_data *corpse;
     char buf[MAX_INPUT_LENGTH];
 
     if (!AWAKE(targ))
-        return (FALSE);
+        return false;
 
     if(type != occurIdle)
-        return FALSE;
+        return false;
 
     CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
     if(IS_NPC(tch) && IsAnimal(tch) && CAN_SEE(targ, tch)) {
         if (!check_soundproof(targ))
             act("$n cackles 'Something else for the pot!'",
-                FALSE,targ,0,0,TO_ROOM);
+                false,targ,0,0,TO_ROOM);
         hit(targ, tch, TYPE_UNDEFINED);
-        return (TRUE);
+        return true;
     }
     END;
 
@@ -2095,17 +2095,17 @@ int trogcook(char_data* targ, char_data *ch,
                                  real_roomp(targ->in_room)->contents);
     if (corpse) {
         do_get(targ, "corpse", -1	/* irrelevant */);
-        act("$n cackles 'Into the soup with it!'", FALSE, targ, 0, 0, TO_ROOM);
+        act("$n cackles 'Into the soup with it!'", false, targ, 0, 0, TO_ROOM);
         snprintf(buf, sizeof(buf),  "put corpse pot");
         command_interpreter(targ, buf, 1);
-        return(TRUE);
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 #ifdef TROG_SHAMAN
-int shaman(char_data* targ, char_data *ch,
+bool shaman(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *god, *tch;
 
@@ -2116,26 +2116,26 @@ int shaman(char_data* targ, char_data *ch,
             if(!IS_NPC(tch) && GET_MAX_LEVEL(tch) > 20 && CAN_SEE(targ, tch)) {
                 if(!(god = get_char_room_vis(targ, DEITY_NAME))) {
                     act("$n screams 'Golgar, I summon thee to aid thy servants!'",
-                        FALSE, targ, 0, 0, TO_ROOM);
+                        false, targ, 0, 0, TO_ROOM);
                     if(number(0,8) == 0) {
                         act("There is a blinding flash of light!",
-                            FALSE, targ, 0, 0, TO_ROOM);
+                            false, targ, 0, 0, TO_ROOM);
                         god = make_mobile(DEITY, VIRTUAL);
                         char_to_room(god, targ->in_room);
                     }
-                    return TRUE;
+                    return true;
                 } else if(number(0,2) == 0) {
                     act("$n shouts 'Now you will die!'",
-                        FALSE, targ, 0, 0, TO_ROOM);
+                        false, targ, 0, 0, TO_ROOM);
                 }
                 break;
             }
     }
 
-    return FALSE;
+    return false;
 }
 
-int golgar(char_data* targ, char_data *ch,
+bool golgar(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *shaman, *tch;
     char_data* vict;
@@ -2147,49 +2147,49 @@ int golgar(char_data* targ, char_data *ch,
                 if(IS_NPC(tch) && (GET_RACE(tch) == RACE_TROGLODYTE)) {
                     if((vict = FindChar(tch->fighting)) && !IS_NPC(vict)) {
                         act("$n growls 'Death to those attacking my people!'",
-                            FALSE, targ, 0, 0, TO_ROOM);
+                            false, targ, 0, 0, TO_ROOM);
                         hit(targ, vict, TYPE_UNDEFINED);
-                        return TRUE;
+                        return true;
                     }
                 }
 
             if(number(0,5) == 0) {
                 act("$n slowly fades into ethereal emptiness.",
-                    FALSE, targ, 0, 0, TO_ROOM);
+                    false, targ, 0, 0, TO_ROOM);
                 extract_char(targ);
-                return TRUE;
+                return true;
             }
         } else if(!shaman->fighting) {
             act("$n growls 'How dare you summon me!'",
-                FALSE, targ, 0, 0, TO_ROOM);
+                false, targ, 0, 0, TO_ROOM);
             hit(targ, shaman, TYPE_UNDEFINED);
-            return TRUE;
+            return true;
         } else {
             act("$n screams 'You dare touch my holy messenger!? DIE!'",
-                FALSE, targ, 0, 0, TO_ROOM);
+                false, targ, 0, 0, TO_ROOM);
             hit(targ, FindChar(shaman->fighting), TYPE_UNDEFINED);
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 #endif
 
-int troguard(char_data* targ, char_data *ch,
+bool troguard(char_data* targ, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *good;
     int max_good;
 
     if (!AWAKE(targ))
-        return (FALSE);
+        return false;
 
     switch(type) {
 
     case occurCombat:
         if (!check_soundproof(targ)) {
             act("$n shouts 'The enemy is upon us! Help me, my brothers!'",
-                TRUE, targ, 0, 0, TO_ROOM);
+                true, targ, 0, 0, TO_ROOM);
             if (targ->fighting)
                 CallForGuard(targ, FindChar(targ->fighting), 3, TROGCAVES);
         }
@@ -2208,22 +2208,22 @@ int troguard(char_data* targ, char_data *ch,
         END;
 
         if (check_peaceful(targ, ""))
-            return FALSE;
+            return false;
 
         if (good) {
             if (!check_soundproof(targ))
                 act("$n screams 'Die invading scum! Take that!'",
-                    FALSE, targ, 0, 0, TO_ROOM);
+                    false, targ, 0, 0, TO_ROOM);
             hit(targ, good, TYPE_UNDEFINED);
-            return(TRUE);
+            return true;
         }
     }
 
-    return(FALSE);
+    return false;
 }
 
 #ifdef TROG_SHAMAN
-int keystone(char_data* targ, char_data *ch,
+bool keystone(char_data* targ, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     /* Must be a unique identifier for this mob type, or we lose */
 
@@ -2231,16 +2231,16 @@ int keystone(char_data* targ, char_data *ch,
     int i;
 
     if (!AWAKE(targ))
-        return(FALSE);
+        return false;
 
     switch(type) {
     case occurIdle:
         if(time_info.hours == 22) {
             if(!(ghost = get_char_vis_world(targ, Identifier, 0))) {
                 act("$n cries 'Awaken my soldiers! Our time is nigh!'",
-                    FALSE, targ, 0, 0, TO_ROOM);
+                    false, targ, 0, 0, TO_ROOM);
                 act("You suddenly feel very, very afraid.",
-                    FALSE, targ, 0, 0, TO_ROOM);
+                    false, targ, 0, 0, TO_ROOM);
                 for (i = START_ROOM;i < END_ROOM; ++i)
                     if(number(0,2) == 0) {
                         ghost = make_mobile(GhostSoldier, VIRTUAL);
@@ -2250,8 +2250,8 @@ int keystone(char_data* targ, char_data *ch,
                         char_to_room(ghost, i);
                     }
                 act("You hear a strange cry that fills your soul with fear!",
-                    FALSE, targ, 0, 0, ACT_TO_ZONE);
-                return TRUE;
+                    false, targ, 0, 0, ACT_TO_ZONE);
+                return true;
             }
         }
         break;
@@ -2270,23 +2270,23 @@ int keystone(char_data* targ, char_data *ch,
                 StandUp(targ);
             }
             CallForGuard(targ, FindChar(targ->fighting), 3, OUTPOST);
-            return TRUE;
+            return true;
         }
     }
 
-    return(FALSE);
+    return false;
 }
 
-int ghostsoldier(char_data* targ, char_data *ch,
+bool ghostsoldier(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *tch, *good, *master;
     int max_good;
     char_data* vict;
 
     if(time_info.hours > 4 && time_info.hours < 22) {
-        act("$n slowly fades out of existence.", FALSE, targ, 0, 0, TO_ROOM);
+        act("$n slowly fades out of existence.", false, targ, 0, 0, TO_ROOM);
         extract_char(targ);
-        return(TRUE);
+        return true;
     }
 
     switch(type) {
@@ -2296,7 +2296,7 @@ int ghostsoldier(char_data* targ, char_data *ch,
 
         /* What is a ghost Soldier doing in a peaceful room? */
         if (check_peaceful(targ, ""))
-            return FALSE;
+            return false;
 
         for (tch=real_roomp(ch->in_room)->people; tch; tch = tch->next_in_room)
             if(!MobHasProc(tch, ghostsoldier) &&
@@ -2310,9 +2310,9 @@ int ghostsoldier(char_data* targ, char_data *ch,
 
         if (good) {
             if (!check_soundproof(targ))
-                act("$N attacks you with an unholy scream!",FALSE, good, 0, targ, TO_CHAR);
+                act("$N attacks you with an unholy scream!",false, good, 0, targ, TO_CHAR);
             hit(targ, good, TYPE_UNDEFINED);
-            return(TRUE);
+            return true;
         }
         break;
 
@@ -2330,12 +2330,12 @@ int ghostsoldier(char_data* targ, char_data *ch,
                 StandUp(targ);
             }
             CallForGuard(targ, vict, 3, OUTPOST);
-            return TRUE;
+            return true;
         }
         break;
     }
 
-    return(FALSE);
+    return false;
 }
 #endif
 
@@ -2343,12 +2343,12 @@ int ghostsoldier(char_data* targ, char_data *ch,
 /*** new and updated mob procs by bjh ***/
 /****************************************/
 
-int lone_troll (char_data* targ, char_data *ch,
+bool lone_troll (char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     room_data* rp;
 
     if (type != occurIdle || !AWAKE(targ))
-        return(FALSE);
+        return false;
 
     /*** go through contents of room ***/
     rp = real_roomp(targ->in_room);
@@ -2356,7 +2356,7 @@ int lone_troll (char_data* targ, char_data *ch,
     /*** check for a corpse ***/
     if (GET_ITEM_TYPE(i)==ITEM_CONTAINER && i->value[3]) {
         act("$n plunders a corpse and then hungrily devours it!",
-            FALSE, targ, 0, 0, TO_ROOM);
+            false, targ, 0, 0, TO_ROOM);
 
         OBJ_IN_GDLIST(temp, i->contains)
         /*** take item from corpse if possible ***/
@@ -2378,94 +2378,94 @@ int lone_troll (char_data* targ, char_data *ch,
 
         /*** destroy the corpse ***/
         extract_obj(i);
-        return TRUE;
+        return true;
     }
     END;
 
-    return FALSE;
+    return false;
 }
 
-int tyrsis_magician (char_data* targ, char_data *ch,
+bool tyrsis_magician (char_data* targ, char_data *ch,
                      OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if(type == occurCombat &&
             AWAKE(targ) &&
             number(0,1) &&
             targ->fighting) {
         command_interpreter (targ, "use ball", 1);
-        return (TRUE);
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
-int snake(char_data* targ, char_data *ch,
+bool snake(char_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *vict;
 
     if (IS_PC(targ))
-        return (FALSE);
+        return false;
 
     if(type != occurCombat || !AWAKE(targ) || type != occurFume)
-        return(FALSE);
+        return false;
 
     if(GET_POS(targ)<POSITION_STANDING) {
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
     if (!(vict = FindChar(targ->fighting)))
-        return (FALSE);
+        return false;
 
-    act("$n strikes at $N!", TRUE, targ, 0, vict, TO_NOTVICT);
-    act("$n strikes at you!", TRUE, targ, 0, vict, TO_VICT);
+    act("$n strikes at $N!", true, targ, 0, vict, TO_NOTVICT);
+    act("$n strikes at you!", true, targ, 0, vict, TO_VICT);
     cast_spell(SPELL_POISON, GET_MAX_LEVEL(targ), targ, "",
                SPELL_TYPE_SPELL, vict);
-    return (TRUE);
+    return true;
 }
 
-int constrictor_snake(char_data* targ, char_data *ch, OccurType type,
+bool constrictor_snake(char_data* targ, char_data *ch, OccurType type,
                       int cmd, const void *arg, SpecialProc *sp) {
     char_data* vict;
     int dam;
 
     // not awake, do nothin
     if (!AWAKE(targ))
-        return (FALSE);
+        return false;
 
     if( !targ->fighting )
-        return (FALSE);
+        return false;
 
     if (!(vict = FindChar(targ->fighting)))
-        return (FALSE);
+        return false;
 
     if(GET_POS(targ)<POSITION_STANDING) {
         if (IS_PC(targ))
-            return (FALSE);
+            return false;
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
     switch (type) {
     case (occurCombat):
                     if( vict->binded_by && vict->binded_by != targ->Ident())
-                        return (FALSE);
+                        return false;
 
         // if we're not bound to the victim, try to bind around the victim
 if( !targ->binding && !vict->binded_by && ( number( 1, 5 ) >= 4 ) ) {
             if (NewSkillSave(targ, vict, SKILL_BIND, 0, IMM_HOLD)) {
-                act("You try to wrap yourself around $N but $E throws you off!",FALSE,targ,0,vict,TO_CHAR);
-                act("$n tries to wrap around you but you throw $m off!",FALSE,targ,0,vict,TO_VICT);
-                act("$n tries to wrap around $N but gets thrown off!",TRUE,targ,0,vict,TO_ROOM);
+                act("You try to wrap yourself around $N but $E throws you off!",false,targ,0,vict,TO_CHAR);
+                act("$n tries to wrap around you but you throw $m off!",false,targ,0,vict,TO_VICT);
+                act("$n tries to wrap around $N but gets thrown off!",true,targ,0,vict,TO_ROOM);
                 SET_POS(targ, POSITION_SITTING);
             } else {
-                act("You manage to wrap yourself around $N!",FALSE,targ,0,vict,TO_CHAR);
-                act("$n manages to wrap $mself around you!",FALSE,targ,0,vict,TO_VICT);
-                act("$n wraps $mself around $N!",TRUE,targ,0,vict,TO_ROOM);
+                act("You manage to wrap yourself around $N!",false,targ,0,vict,TO_CHAR);
+                act("$n manages to wrap $mself around you!",false,targ,0,vict,TO_VICT);
+                act("$n wraps $mself around $N!",true,targ,0,vict,TO_ROOM);
 
                 targ->binding=vict->Ident();
                 vict->binded_by=targ->Ident();
             }
-            return (TRUE);
+            return true;
         }
 
         break;
@@ -2475,177 +2475,177 @@ if( !targ->binding && !vict->binded_by && ( number( 1, 5 ) >= 4 ) ) {
                 dam=dice(GET_MAX_LEVEL(targ), 10);
 
                 send_to_char("You contract...\n\r", targ);
-                act("$n contracts...",TRUE,targ,0,0,TO_ROOM);
+                act("$n contracts...",true,targ,0,0,TO_ROOM);
                 if (saves_spell(vict, SAVING_SPELL, 0))
                     dam/=2;
 
                 damage(targ, vict, dam, SKILL_CONTRACT, NULL);
-                return (TRUE);
+                return true;
             }
         print_log("BindAction: mob->fighting not mob->binded");
-        return (FALSE);
+        return false;
         break;
     default:
-        return (FALSE);
+        return false;
     }
-    return (FALSE);
+    return false;
 }
 
-int blink(char_data* targ,  char_data *ch,
+bool blink(char_data* targ,  char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if (IS_PC(targ))
-        return (FALSE);
+        return false;
 
     if(type != occurCombat || !AWAKE(targ))
-        return(FALSE);
+        return false;
 
     if(GET_POS(targ)<POSITION_STANDING) {
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
     if (GET_HIT(targ) < GET_MAX_HIT(targ)/3) {
-        act("$n blinks!",TRUE,targ,0,0,TO_ROOM);
+        act("$n blinks!",true,targ,0,0,TO_ROOM);
         cast_spell(SPELL_TELEPORT, GET_MAX_LEVEL(targ), targ,
                    "", SPELL_TYPE_SPELL, targ);
-        return(TRUE);
+        return true;
     }
 
-    return(FALSE);
+    return false;
 }
 
-int ghoul(char_data* targ, char_data *ch,
+bool ghoul(char_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *vict;
 
     if (IS_PC(targ))
-        return (FALSE);
+        return false;
 
     if(type != occurCombat || !AWAKE(targ) ||
             !targ->fighting || type != occurFume)
-        return(FALSE);
+        return false;
 
     if (!(vict = FindChar(targ->fighting)))
-        return (FALSE);
+        return false;
 
     if(GET_POS(targ)<POSITION_STANDING) {
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
     if(!IS_AFFECTED(vict, AFF_PARALYSIS) && number(1, 2) == 1) {
-        act("$n touches $N!", TRUE, targ, 0, vict, TO_NOTVICT);
-        act("$n touches you!", TRUE, targ, 0, vict, TO_VICT);
+        act("$n touches $N!", true, targ, 0, vict, TO_NOTVICT);
+        act("$n touches you!", true, targ, 0, vict, TO_VICT);
         cast_spell(SPELL_PARALYSIS, GET_MAX_LEVEL(targ), targ, "",
                    SPELL_TYPE_SPELL, vict);
-        return (TRUE);
+        return true;
     } else
-        return FALSE;
+        return false;
 }
 
-int CarrionCrawler(char_data* targ, char_data *ch,
+bool CarrionCrawler(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *vict;
 
     if (type != occurCombat || !AWAKE(targ) ||
             !targ->fighting || type != occurFume)
-        return(FALSE);
+        return false;
 
     if (IS_PC(targ))
-        return (FALSE);
+        return false;
 
     if (!(vict = FindVictim(targ, IS_SET(targ->mob_act, ACT_META_AGG))))
-        return (FALSE);
+        return false;
 
     if(GET_POS(targ)<POSITION_STANDING) {
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
     if(!IS_AFFECTED(vict, AFF_PARALYSIS) && number(1, 2) == 1) {
-        act("$n touches $N!", TRUE, targ, 0, vict, TO_NOTVICT);
-        act("$n touches you!", TRUE, targ, 0, vict, TO_VICT);
+        act("$n touches $N!", true, targ, 0, vict, TO_NOTVICT);
+        act("$n touches you!", true, targ, 0, vict, TO_VICT);
         cast_spell(SPELL_PARALYSIS, GET_MAX_LEVEL(targ), targ, "",
                    SPELL_TYPE_SPELL, vict);
-        return (TRUE);
+        return true;
     } else
-        return FALSE;
+        return false;
 }
 
-int vampire(char_data* targ, char_data *ch,
+bool vampire(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *vict;
 
     if (IS_PC(targ))
-        return (FALSE);
+        return false;
 
     if (type != occurCombat || !AWAKE(targ) || type != occurFume)
-        return(FALSE);
+        return false;
 
     if (!(vict = FindChar(targ->fighting)))
-        return (FALSE);
+        return false;
 
     if(GET_POS(targ)<POSITION_STANDING) {
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
-    act("$n grasps $N!", TRUE, targ, 0, vict, TO_NOTVICT);
-    act("$n grasps you!", TRUE, targ, 0, vict, TO_VICT);
+    act("$n grasps $N!", true, targ, 0, vict, TO_NOTVICT);
+    act("$n grasps you!", true, targ, 0, vict, TO_VICT);
     cast_spell(SPELL_VAMPYRIC_TOUCH, GET_MAX_LEVEL(targ), targ,
                "", SPELL_TYPE_SPELL, vict);
 
-    return (TRUE);
+    return true;
 }
 
-int wraith(char_data* targ, char_data *ch,
+bool wraith(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *vict;
 
     if (IS_PC(targ))
-        return (FALSE);
+        return false;
 
     if (type != occurCombat || !AWAKE(targ) || type != occurFume)
-        return(FALSE);
+        return false;
 
     if (!(vict = FindChar(targ->fighting)))
-        return (FALSE);
+        return false;
 
     if(GET_POS(targ)<POSITION_STANDING) {
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
-    act("$n touches $N!", TRUE, targ, 0, vict, TO_NOTVICT);
-    act("$n touches you!", TRUE, targ, 0, vict, TO_VICT);
+    act("$n touches $N!", true, targ, 0, vict, TO_NOTVICT);
+    act("$n touches you!", true, targ, 0, vict, TO_VICT);
     cast_spell(SPELL_ENERGY_DRAIN, GET_MAX_LEVEL(targ), targ,
                "", SPELL_TYPE_SPELL, vict);
 
-    return (TRUE);
+    return true;
 }
 
-int shadow(char_data* targ, char_data *ch,
+bool shadow(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if (IS_PC(targ))
-        return (FALSE);
+        return false;
 
     if (type != occurCombat || !AWAKE(targ) || type != occurFume)
-        return(FALSE);
+        return false;
 
     if(GET_POS(targ)<POSITION_STANDING) {
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
-    act("$n touches $N!", TRUE, targ, 0, ch, TO_NOTVICT);
-    act("$n touches you!", TRUE, targ, 0, ch, TO_VICT);
+    act("$n touches $N!", true, targ, 0, ch, TO_NOTVICT);
+    act("$n touches you!", true, targ, 0, ch, TO_VICT);
     cast_spell(SPELL_CHILL_TOUCH, GET_MAX_LEVEL(targ), targ, "",
                SPELL_TYPE_SPELL, ch);
 
-    return (TRUE);
+    return true;
 }
 
-int coldcaster(char_data* targ, char_data *ch,
+bool coldcaster(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     int spell_list[]={
                          SPELL_CHILL_TOUCH,
@@ -2657,10 +2657,10 @@ int coldcaster(char_data* targ, char_data *ch,
         return typecaster(targ, SPELL_ICE_STORM, spell_list,
                           "$n calls upon $s cold abilities!", cmd);
     else
-        return FALSE;
+        return false;
 }
 
-int firecaster(char_data* targ, char_data *ch,
+bool firecaster(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     int spell_list[]={SPELL_BURNING_HANDS, SPELL_FIRE_WIND, SPELL_FLAMESTRIKE,
                       SPELL_FIREBALL, 0};
@@ -2669,10 +2669,10 @@ int firecaster(char_data* targ, char_data *ch,
         return typecaster(targ, SPELL_LAVA_STORM, spell_list,
                           "$n draws upon $s fiery powers!", cmd);
     else
-        return FALSE;
+        return false;
 }
 
-int eleccaster(char_data* targ, char_data *ch,
+bool eleccaster(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     int spell_list[]={SPELL_SHOCKING_GRASP, SPELL_ELECTROCUTE,
                       SPELL_ELECTRIC_FIRE, 0};
@@ -2681,49 +2681,49 @@ int eleccaster(char_data* targ, char_data *ch,
         return typecaster(targ, SPELL_CHAIN_ELECTROCUTION, spell_list,
                           "$n calls upon $s electric abilities!", cmd);
     else
-        return FALSE;
+        return false;
 }
 
-int web_slinger(char_data* targ, char_data *ch,
+bool web_slinger(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *vict;
 
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
-        return(FALSE);
+        return false;
 
     if (!(vict = FindChar(targ->fighting)))
-        return (FALSE);
+        return false;
 
     if(GET_POS(targ)<POSITION_STANDING) {
         if (IS_PC(targ))
-            return (FALSE);
+            return false;
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
     if( number(0,5) <= 4 )
-        return (FALSE);
+        return false;
 
-    act("$n throws sticky webs at $N!", TRUE, targ, 0, vict, TO_NOTVICT);
-    act("$n throws sticky webs at you!", TRUE, targ, 0, 0, TO_VICT);
+    act("$n throws sticky webs at $N!", true, targ, 0, vict, TO_NOTVICT);
+    act("$n throws sticky webs at you!", true, targ, 0, 0, TO_VICT);
     cast_spell(SPELL_WEB, GET_MAX_LEVEL(targ), targ,
                "", SPELL_TYPE_SPELL, vict);
 
-    return (TRUE);
+    return true;
 }
 
 /*** uses psi mindblast skill ***/
 
-int mindflayer(char_data* targ, char_data *ch,
+bool mindflayer(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     int real_mana; 
     bool flag=false;
 
     if (type != occurCombat || !AWAKE(targ))
-        return (FALSE);
+        return false;
 
     if(!FIGHTING(targ))
-        return (FALSE);
+        return false;
 
     if (targ->skills.empty())
         SpaceForSkills(targ);
@@ -2748,7 +2748,7 @@ int mindflayer(char_data* targ, char_data *ch,
 	SET_SKILL(targ, SKILL_PSIONIC_BLAST, 0);
     }
 
-    return TRUE;
+    return true;
 }
 
 
@@ -2756,14 +2756,14 @@ int mindflayer(char_data* targ, char_data *ch,
      the routine processes all the chars in the room and sets the guard to
      attack the most evil aligned pc or npc. ***/
 
-int attack_evil (char_data* targ, char_data *ch,
+bool attack_evil (char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data *evilch;
     int evil_align=-350;
 
     /*** do nothing if asleep or fighting ***/
     if (type != occurIdle || !AWAKE(targ) || FIGHTING(targ))
-        return (FALSE);
+        return false;
 
     /*** find the most evil pc or npc in the room (except for gods :) ***/
     evilch=NULL;
@@ -2771,25 +2771,25 @@ int attack_evil (char_data* targ, char_data *ch,
     if(IS_SET(tempch->flags, PLR_PKILLER)) {
         if(!check_soundproof(targ))
             act ("$n screams 'Thou art a murderer and must be DESTROYED!'",
-                 FALSE, targ, 0, 0, TO_ROOM);
+                 false, targ, 0, 0, TO_ROOM);
         hit(targ, tempch, TYPE_UNDEFINED);
-        return TRUE;
+        return true;
     }
     if(IS_SET(tempch->flags, PLR_THIEF)) {
         if(!check_soundproof(targ))
             act ("$n screams 'Thou are a thief and must be DESTROYED!'",
-                 FALSE, targ, 0, 0, TO_ROOM);
+                 false, targ, 0, 0, TO_ROOM);
         hit(targ, tempch, TYPE_UNDEFINED);
-        return TRUE;
+        return true;
     }
     if(IS_SET(tempch->flags, PLR_LOSER)) {
         if(!check_soundproof(targ)) {
             do_action(targ,"",27);
             act ("$n says 'We don't need your kind around here BOY'",
-                 FALSE, targ, 0, 0, TO_ROOM);
+                 false, targ, 0, 0, TO_ROOM);
         }
         hit(targ, tempch, TYPE_UNDEFINED);
-        return TRUE;
+        return true;
     }
 
     if (GET_ALIGNMENT(tempch)<=evil_align && (!IS_IMMORTAL(tempch)) && CAN_SEE(targ,tempch)) {
@@ -2802,22 +2802,22 @@ int attack_evil (char_data* targ, char_data *ch,
     if (evilch && (!check_peaceful(targ,""))) {
         if (GET_POS(targ)<POSITION_STANDING) {
             StandUp(targ);
-            return (TRUE);
+            return true;
         }
         if (!check_soundproof(targ)) {
 
             act ("$n screams 'Thy heart is EVIL! Thou must be DESTROYED!'",
-                 FALSE, targ, NULL, evilch, TO_ROOM);
+                 false, targ, NULL, evilch, TO_ROOM);
         }
         hit (targ, evilch, TYPE_UNDEFINED);
-        return (TRUE);
+        return true;
     }
 
     /*** not fighting and no evil chars found ***/
-    return (FALSE);
+    return false;
 }
 
-int possession_mob (char_data* targ, char_data *ch,
+bool possession_mob (char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data*	vict = NULL;
 
@@ -2842,25 +2842,25 @@ int possession_mob (char_data* targ, char_data *ch,
     }
 
     if(!AWAKE(targ) || check_peaceful(targ, "") || !vict)
-        return FALSE;
+        return false;
 
     if (GET_POS(targ) < POSITION_STANDING) {
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
     if(number(1, 3) == 1)	// 33% chance to cast
-        return (FALSE);
+        return false;
 
     act ("$n laughs insanely and reaches out with a clawed black hand!",
-         TRUE, targ, 0, 0, TO_ROOM);
+         true, targ, 0, 0, TO_ROOM);
     cast_spell(SPELL_VAMPYRIC_TOUCH, GET_MAX_LEVEL(targ), targ, "",
                SPELL_TYPE_SPELL, vict);
 
-    return (TRUE);
+    return true;
 }
 
-int wild_undead(char_data* targ, char_data *ch,
+bool wild_undead(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char_data*	vict = NULL;
     char_data*	boss = NULL;
@@ -2900,7 +2900,7 @@ int wild_undead(char_data* targ, char_data *ch,
             SET_BIT(targ->affected_by, AFF_GROUP);
             SET_BIT(boss->affected_by, AFF_GROUP);
 
-            return TRUE;	// we done enough for now
+            return true;	// we done enough for now
         }
         break;
 
@@ -2910,104 +2910,104 @@ int wild_undead(char_data* targ, char_data *ch,
     }
 
     if(GET_MAX_LEVEL(targ) < 15)
-        return FALSE;
+        return false;
 
     if(!AWAKE(targ) || check_peaceful(targ, "") || !vict)
-        return FALSE;
+        return false;
 
     if (GET_POS(targ) < POSITION_STANDING) {
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
     if(number(1, 2) == 1)	// 50% chance to cast
-        return (FALSE);
+        return false;
     if(IsImmune(vict, IMM_DRAIN)) //make em smarter then the average bear.
-        return FALSE;
+        return false;
 
     act ("$n laughs insanely and reaches out with a clawed black hand!",
-         TRUE, targ, 0, 0, TO_ROOM);
+         true, targ, 0, 0, TO_ROOM);
     cast_spell(SPELL_VAMPYRIC_TOUCH, GET_MOB_LEVEL(targ), targ, "",
                SPELL_TYPE_SPELL, vict);
 
-    return (TRUE);
+    return true;
 }
 
-int fire_elemental(char_data* targ, char_data *ch,
+bool fire_elemental(char_data* targ, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
-        return (FALSE);
+        return false;
 
     if (GET_POS(targ)<POSITION_STANDING) {
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
     act("$n draws upon its abilities and unleashes a lava storm!",
-        TRUE,targ,0,0,TO_ROOM);
+        true,targ,0,0,TO_ROOM);
     int level = GET_MOB_LEVEL(targ);
     if(!IS_PC(targ) && !IS_AFFECTED(targ, AFF_CHARM))
         level += 20;
     cast_spell(SPELL_LAVA_STORM, level, targ, "", SPELL_TYPE_SPELL,
                FindChar(targ->fighting));
 
-    return (TRUE);
+    return true;
 }
 
-int water_elemental(char_data* targ, char_data *ch,
+bool water_elemental(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
-        return (FALSE);
+        return false;
 
     if (GET_POS(targ)<POSITION_STANDING) {
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
     act("$n draws upon its abilities and unleashes a geyser!",
-        TRUE,targ,0,0,TO_ROOM);
+        true,targ,0,0,TO_ROOM);
     int level = GET_MOB_LEVEL(targ);
     if(!IS_PC(targ) && !IS_AFFECTED(targ, AFF_CHARM))
         level += 20;
     cast_spell(SPELL_GEYSER, level, targ, "", SPELL_TYPE_SPELL,
                FindChar(targ->fighting));
 
-    return (TRUE);
+    return true;
 }
 
-int air_elemental(char_data* targ, char_data *ch,
+bool air_elemental(char_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
-        return (FALSE);
+        return false;
 
     if (GET_POS(targ)<POSITION_STANDING) {
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
     act("$n draws upon its abilities and unleashes a windstorm!",
-        TRUE,targ,0,0,TO_ROOM);
+        true,targ,0,0,TO_ROOM);
     int level = GET_MOB_LEVEL(targ);
     if(!IS_PC(targ) && !IS_AFFECTED(targ, AFF_CHARM))
         level += 20;
     cast_spell(SPELL_WIND_STORM, level, targ, "", SPELL_TYPE_SPELL,
                FindChar(targ->fighting));
 
-    return (TRUE);
+    return true;
 }
 
-int earth_elemental(char_data* targ, char_data *ch,
+bool earth_elemental(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if (type != occurCombat || !AWAKE(targ) || !targ->fighting)
-        return (FALSE);
+        return false;
 
     if (GET_POS(targ)<POSITION_STANDING) {
         StandUp(targ);
-        return (TRUE);
+        return true;
     }
 
     act("$n draws upon its abilities and unleashes an earthquake!",
-        TRUE,targ,0,0,TO_ROOM);
+        true,targ,0,0,TO_ROOM);
 
     int level = GET_MOB_LEVEL(targ);
     if(!IS_PC(targ) && !IS_AFFECTED(targ, AFF_CHARM))
@@ -3015,17 +3015,17 @@ int earth_elemental(char_data* targ, char_data *ch,
     cast_spell(SPELL_EARTHQUAKE, level, targ, "", SPELL_TYPE_SPELL,
                FindChar(targ->fighting));
 
-    return (TRUE);
+    return true;
 }
 
-int bounty_hunter(char_data* targ, char_data* ch,
+bool bounty_hunter(char_data* targ, char_data* ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     descriptor_data *i;
     char_data *found;
     int level, my_lev = GET_MAX_LEVEL(targ);
 
     if(type != occurIdle || targ->fighting)
-        return(FALSE);
+        return false;
 
     if(attack_convict(targ))	/* if we've found one */
     {
@@ -3039,7 +3039,7 @@ int bounty_hunter(char_data* targ, char_data* ch,
         found = NULL;
         level = 0;
 
-        EACH_DESCRIPTOR(i) {
+        EACH_DESCRIPTOR(i) 
             char_data*	ch = NULL;
 
             if(i->connected == CON_PLAYING &&
@@ -3050,9 +3050,9 @@ int bounty_hunter(char_data* targ, char_data* ch,
                 SetHunting(targ, ch); /* try to set them hunting */
                 if(targ->hunt_info) {
                     act("You go in search of $N",
-                        TRUE, targ, NULL, ch, TO_CHAR);
+                        true, targ, NULL, ch, TO_CHAR);
                     act("$n gets a determined look on his face",
-                        TRUE, targ, NULL, ch, TO_ROOM);
+                        true, targ, NULL, ch, TO_ROOM);
                     break;
                 }
 
@@ -3062,28 +3062,27 @@ int bounty_hunter(char_data* targ, char_data* ch,
                         can_do(targ, SPELL_NATURE_WALK, true))
                     AddHated(targ, ch);
             }
-        }
         END;
 
         if(targ->hunt_info)
-            return TRUE;
+            return true;
     } else {
         /* check to make sure that the victim still has a pkill bit */
         char_data* tmp_ch = FindChar(targ->hunt_info->victim);
         if(tmp_ch && !IS_SET(tmp_ch->flags, PLR_PKILLER) &&
                 !IS_SET(tmp_ch->flags, PLR_THIEF)) {
             act("You sense $N has changed their evil ways",
-                TRUE, targ, NULL, tmp_ch, TO_CHAR);
+                true, targ, NULL, tmp_ch, TO_CHAR);
             act("$n spits in disgust.",
-                TRUE, targ, NULL, NULL, TO_ROOM);
+                true, targ, NULL, NULL, TO_ROOM);
             ClearHunt(targ);
         }
     }
 
-    return FALSE;
+    return false;
 }
 
-int liquid_proc(char_data* targ, char_data *ch,
+bool liquid_proc(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int legal[]=
         { 1, 2, 3, 4, 5, 6, 7	/*dirs and enter*/,
@@ -3127,36 +3126,36 @@ int liquid_proc(char_data* targ, char_data *ch,
     int *x;
 
     if(type != occurCommand)
-        return FALSE;
+        return false;
 
     if(targ != ch) {				/* intercept others looking at the pool */
         if(cmd != 15 && cmd != 166) // not look or examine
-            return FALSE;
+            return false;
 
         if(targ != get_char_room_vis(ch, (char *) arg)) // not targeting pool
-            return FALSE;
+            return false;
 
         send_to_char("The pool seems almost alive as the murky liquid swirls about.\n\r", ch);
-        act("$n looks curiously at $N.",TRUE,ch,0,targ,TO_ROOM);
-        act("$n looks curiously at you.",TRUE,ch,0,targ,TO_VICT);
-        return (TRUE);
+        act("$n looks curiously at $N.",true,ch,0,targ,TO_ROOM);
+        act("$n looks curiously at you.",true,ch,0,targ,TO_VICT);
+        return true;
     }
 
     if (!cmd)
-        return (FALSE);
+        return false;
 
     for(x = legal ; *x ; ++x)
         if (*x == cmd) {
             act("You notice some strange motions in $n...",
-                TRUE,targ,0,0,TO_ROOM);
-            return (FALSE);
+                true,targ,0,0,TO_ROOM);
+            return false;
         }
 
     send_to_char("You can't do much of anything in this form.\n\r", targ);
-    return (TRUE);
+    return true;
 }
 
-int cocoon_proc(char_data* targ, char_data *ch,
+bool cocoon_proc(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int legal[]=
         { 204			/*return*/,
@@ -3192,41 +3191,41 @@ int cocoon_proc(char_data* targ, char_data *ch,
         use_mana(targ, -mana_gain(targ));
         use_move(targ, -move_gain(targ));
         send_to_char("You regenerate...\n\r", targ);
-        return (TRUE);
+        return true;
     }
     if(type != occurCommand)
-        return FALSE;
+        return false;
 
     if(targ != ch) {				/* intercept others looking at the pool */
         if(cmd != 15 && cmd != 166) // not look or examine
-            return FALSE;
+            return false;
 
         if(targ != get_char_room_vis(ch, (char *) arg)) // not targeting pool
-            return FALSE;
+            return false;
 
         send_to_char(
             "The cocoon pulsates slowly and you see movement through its skin.\n\r",
             ch);
-        act("$n examines $N.",TRUE,ch,0,targ,TO_ROOM);
-        act("$n examines you closely.",TRUE,ch,0,targ,TO_VICT);
-        return (TRUE);
+        act("$n examines $N.",true,ch,0,targ,TO_ROOM);
+        act("$n examines you closely.",true,ch,0,targ,TO_VICT);
+        return true;
     }
 
     if (!cmd)
-        return (FALSE);
+        return false;
 
     for(x = legal ; *x ; ++x)
         if (*x == cmd) {
             act("You notice some movement from within $n...",
-                TRUE,targ,0,0,TO_ROOM);
-            return (FALSE);
+                true,targ,0,0,TO_ROOM);
+            return false;
         }
 
     send_to_char("You can't do much in this regenerative state.\n\r", targ);
-    return (TRUE);
+    return true;
 }
 
-int mob_hero_ring(char_data* targ, char_data *ch,
+bool mob_hero_ring(char_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     int action=0;
     int rl,i;
@@ -3234,15 +3233,15 @@ int mob_hero_ring(char_data* targ, char_data *ch,
     char buf[MAX_STRING_LENGTH];
 
     if(type != occurCommand || cmd != 98)
-        return(FALSE);
+        return false;
 
     if( (rl=real_object(HERO_RING))==-1) {
         log("The Hero Ring is missing!");
-        return(FALSE);
+        return false;
     }
 
     if(IS_NPC(ch))
-        return(FALSE);
+        return false;
 
     if (is_top_hero(ch)) {
         action=2;
@@ -3260,11 +3259,11 @@ int mob_hero_ring(char_data* targ, char_data *ch,
     switch(action) {
     case 0:			/* default, not hero  */
         act("As you bow, $N smiles to you.",
-            TRUE,ch,0,targ,TO_CHAR);
+            true,ch,0,targ,TO_CHAR);
         act("As $N bows, you smile to $M.",
-            TRUE,ch,0,targ,TO_CHAR);
+            true,ch,0,targ,TO_CHAR);
         act("$N smiles as $n bows to $M.",
-            TRUE,ch,0,targ,TO_ROOM);
+            true,ch,0,targ,TO_ROOM);
         snprintf(buf, sizeof(buf), "%s, I am looking for the hero of the land.",
                  GET_REAL_NAME(ch).c_str());
         do_say(targ, buf, 0);
@@ -3273,30 +3272,30 @@ int mob_hero_ring(char_data* targ, char_data *ch,
 
     case 2:
         if(!(obj=make_object(rl,REAL)))
-            return(FALSE);
+            return false;
         act("As you bow, $N smiles and bestows upon you the $p.",
-            TRUE,ch,obj,targ,TO_CHAR);
+            true,ch,obj,targ,TO_CHAR);
         act("As $N bows, you smile and hand over the $p.",
-            TRUE,targ,obj,ch,TO_CHAR);
+            true,targ,obj,ch,TO_CHAR);
         act("As $n bows, $N smiles and hands the $p to $m.",
-            TRUE,ch,obj,targ,TO_ROOM);
+            true,ch,obj,targ,TO_ROOM);
         obj_to_char(obj,ch);
         break;
     }
 
-    return(TRUE);
+    return true;
 }
 
-int lag_monster(char_data* targ, char_data *ch,
+bool lag_monster(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
 
     if(type == occurCommand && !IS_IMMORTAL(ch))
         WAIT_STATE(ch, 2 * PULSE_VIOLENCE);
 
-    return(FALSE);
+    return false;
 }
 
-int sugar_plum(char_data* targ, char_data *ch,
+bool sugar_plum(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     room_data*	rp;
 
@@ -3320,7 +3319,7 @@ int sugar_plum(char_data* targ, char_data *ch,
     case occurIdle:
         if(!IS_AFFECTED(targ, AFF_CHARM)) {
             act("$n feels lost and alone and goes home.",
-                TRUE, targ, NULL, NULL, TO_ROOM);
+                true, targ, NULL, NULL, TO_ROOM);
             send_to_char("Abandoned, you go home.\n\r", targ);
             extract_char(targ);
             return true;
@@ -3329,10 +3328,10 @@ int sugar_plum(char_data* targ, char_data *ch,
         break;
     }
 
-    return FALSE;
+    return false;
 }
 
-int punching_bag(char_data* targ, char_data *ch,
+bool punching_bag(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char	buf[MAX_STRING_LENGTH];
 
@@ -3355,21 +3354,21 @@ int punching_bag(char_data* targ, char_data *ch,
         do_say(targ, buf, 0);
     }
 
-    return FALSE;
+    return false;
 }
 
-int pawn_owner (char_data* owner, char_data *ch,
+bool pawn_owner (char_data* owner, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     obj_data *obj;
     int cost, discount, vone, vtwo;
     char argm[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH];
 
     if (type != occurCommand || (cmd != 56) && (cmd != 57) && (cmd != 58))
-        return(FALSE);
+        return false;
 
     if(!(CAN_SEE(owner, ch))) {
         do_say(owner, "I don't trade with someone I can't see!", 17);
-        return(TRUE);
+        return true;
     };
 
     switch(cmd) {
@@ -3383,19 +3382,19 @@ int pawn_owner (char_data* owner, char_data *ch,
         if(!(*argm)) {
             snprintf(buf, sizeof(buf),  "%s What do you want to value??", GET_REAL_NAME(ch).c_str());
             do_tell(owner, buf, 19);
-            return TRUE;
+            return true;
         }
 
         if (!( obj = get_obj_in_list_vis(ch, argm ,ch->carrying))) {
             snprintf(buf, sizeof(buf),  "%s You are not carrying that item!",
                      GET_REAL_NAME(ch).c_str());
             do_tell(owner, buf, 19);
-            return TRUE;
+            return true;
         }
 
         if (IS_OBJ_STAT(obj, ITEM_NODROP)) {
             send_to_char("You can't let go of it, it must be CURSED!\n\r", ch);
-            return TRUE;
+            return true;
         }
 
         if (!obj->contains.empty()) {
@@ -3403,7 +3402,7 @@ int pawn_owner (char_data* owner, char_data *ch,
                      "%s Perhaps you would like to empty it before selling it?",
                      GET_REAL_NAME(ch).c_str());
             do_tell(owner, buf, 19);
-            return TRUE;
+            return true;
         }
 
         cost = obj->cost;
@@ -3430,19 +3429,19 @@ int pawn_owner (char_data* owner, char_data *ch,
         if(!(*argm)) {
             snprintf(buf, sizeof(buf),  "%s What do you want to pawn??", GET_REAL_NAME(ch).c_str());
             do_tell(owner, buf, 19);
-            return TRUE;
+            return true;
         }
 
         if (!( obj = get_obj_in_list_vis(ch, argm, ch->carrying))) {
             snprintf(buf, sizeof(buf),  "%s You are not carrying that item!",
                      GET_REAL_NAME(ch).c_str());
             do_tell(owner, buf, 19);
-            return TRUE;
+            return true;
         }
 
         if (IS_OBJ_STAT(obj, ITEM_NODROP)) {
             send_to_char("You can't let go of it, it must be CURSED!\n\r", ch);
-            return TRUE;
+            return true;
         }
 
         if (!obj->contains.empty()) {
@@ -3450,7 +3449,7 @@ int pawn_owner (char_data* owner, char_data *ch,
                      "%s Perhaps you would like to empty it before selling it?",
                      GET_REAL_NAME(ch).c_str());
             do_tell(owner, buf, 19);
-            return TRUE;
+            return true;
         }
 
         cost = obj->cost;
@@ -3466,8 +3465,8 @@ int pawn_owner (char_data* owner, char_data *ch,
             return true;
 
         snprintf(buf, sizeof(buf),  "$N gives you %d coins for $p.", cost);
-        act(buf, FALSE, ch, obj, owner, TO_CHAR);
-        act("$n pawns $p.", FALSE, ch, obj, 0, TO_ROOM);
+        act(buf, false, ch, obj, owner, TO_CHAR);
+        act("$n pawns $p.", false, ch, obj, 0, TO_ROOM);
 
         GET_GOLD(ch) += cost;
         PAWN_SHOP += cost;	/* keep track of all this money,
@@ -3475,14 +3474,14 @@ int pawn_owner (char_data* owner, char_data *ch,
         obj_from_char(obj);
         if (obj == NULL) {
             send_to_char("As far as I am concerned, you are out..\n\r", ch);
-            return TRUE;
+            return true;
         }
 
         extract_obj(obj);
         break;
     }
 
-    return TRUE;
+    return true;
 }
 
 int SpellCost(char_data* ch, spell_info* spell) {
@@ -3501,7 +3500,7 @@ int SpellCost(char_data* ch, spell_info* spell) {
     return cost * cost * 500;
 }
 
-int caster_for_hire(char_data* targ, char_data *ch,
+bool caster_for_hire(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     spell_info*		info;
     int			cost;
@@ -3510,7 +3509,7 @@ int caster_for_hire(char_data* targ, char_data *ch,
 
     /* make sure we're doing a buy, we don't do anything else */
     if(type != occurCommand || cmd != 56)
-        return FALSE;
+        return false;
 
     /* skip the spaces */
     while(isspace(*ptr))
@@ -3520,39 +3519,39 @@ int caster_for_hire(char_data* targ, char_data *ch,
     if((info = locate_spell(ptr, false)) == NULL ||
             !CanLearn(targ, info)) {
         do_say(targ, "I'm afraid I've never heard of that one.", 0);
-        return TRUE;
+        return true;
     }
 
     /* figure out how much to charge */
     if((cost = SpellCost(targ, info)) > GET_GOLD(ch)) {
         do_say(targ, "You can't afford it!", 0);
-        return TRUE;
+        return true;
     }
 
     /* enough mana? */
     if(info->min_usesmana > GET_MANA(targ)) {
         do_say(targ, "I'm a little tired right now, try again later.", 0);
         do_sleep(targ, "", 0);
-        return TRUE;
+        return true;
     }
 
     /* see if we should cast it on the loser */
     if(IS_SET(info->targets, TAR_SELF_ONLY) ||
             !IS_SET(info->targets, TAR_CHAR_ROOM)) {
         do_say(targ, "I can't cast that on you.", 0);
-        return TRUE;
+        return true;
     }
 
     if(IS_SET(info->targets, TAR_VIOLENT)) {
         do_say(targ, "Attacking you after taking your money would be rude.",
                0);
-        return TRUE;
+        return true;
     }
 
     /* visible? */
     if(!CAN_SEE(targ, ch)) {
         do_say(targ, "I would, but I can't see you.", 0);
-        return TRUE;
+        return true;
     }
 
     /* pay for it */
@@ -3562,7 +3561,7 @@ int caster_for_hire(char_data* targ, char_data *ch,
     snprintf(buf, sizeof(buf),  " '%s' #c%ld", (const char*) info->name, ch->Ident());
     do_cast(targ, buf, 0);
 
-    return TRUE;
+    return true;
 }
 
 
@@ -3590,14 +3589,14 @@ public:
                        SpecialProc* sp) {
         while(ch->master && IS_AFFECTED(ch, AFF_CHARM))
             ch = FindChar(ch->master);
-        act(mShout, FALSE, targ, NULL, ch,
+        act(mShout, false, targ, NULL, ch,
             TO_WORLD | ACT_TO_ROOM | ACT_TO_CHAR);
         return false;
     }
 };
 
 
-int death_knell(char_data *targ, char_data *ch,
+bool death_knell(char_data *targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     return special_glue(targ, ch, type, cmd, arg, sp,
                         (death_knell_object*) 0);
@@ -3627,7 +3626,7 @@ protected:
 
     // various messages to issue
     virtual void	Success(char_data* ch) {
-        act("$n grimaces happily.", FALSE, ch, NULL, NULL, TO_ROOM);
+        act("$n grimaces happily.", false, ch, NULL, NULL, TO_ROOM);
     }
 
     // force the victim to cough it up
@@ -3638,9 +3637,9 @@ protected:
     ) {
         act("Something powerful overwhelms you...\n\r"
             "You surrender the $p to $n.",
-            FALSE, targ, obj, victim, TO_VICT);
+            false, targ, obj, victim, TO_VICT);
         act("$N quickly surrenders the $p to $n.",
-            FALSE, targ, obj, victim, TO_ROOM);
+            false, targ, obj, victim, TO_ROOM);
         Take(targ, obj);
     }
 
@@ -3665,9 +3664,9 @@ protected:
                 do_say(targ, buf, 0);
             } else {
                 act("$n pokes you in the ribs.",
-                    FALSE, targ, NULL, victim, TO_VICT);
+                    false, targ, NULL, victim, TO_VICT);
                 act("$n pokes $N in the ribs.",
-                    FALSE, targ, NULL, victim, TO_ROOM);
+                    false, targ, NULL, victim, TO_ROOM);
             }
             break;
 
@@ -3675,7 +3674,7 @@ protected:
             // npcs automatically turn the ring over post-haste
             if (!IS_PC(victim)) {
                 act("$N quickly surrenders the $p to $n.",
-                    FALSE, targ, obj,
+                    false, targ, obj,
                     victim, TO_ROOM);
                 Take(targ, obj);
             } else {
@@ -3689,9 +3688,9 @@ protected:
                     do_say(targ, buf, 0);
                 } else {
                     act("$n pokes $N in the ribs very painfully.",
-                        FALSE, targ, NULL, victim, TO_ROOM);
+                        false, targ, NULL, victim, TO_ROOM);
                     act("$n pokes you in the ribs very painfully.",
-                        FALSE, targ, NULL, victim, TO_VICT);
+                        false, targ, NULL, victim, TO_VICT);
                 }
             }
             break;
@@ -3722,7 +3721,7 @@ protected:
         // give it to
         obj_to_char(obj, taker);
 
-        return TRUE;
+        return true;
     }
 
     virtual bool Idle(
@@ -3752,7 +3751,7 @@ protected:
             chances = 0;
             trackedId = 0;
 
-            EACH_OBJECT(obj) {
+            EACH_OBJECT(obj) 
                 // if it's not an object we care about, skip it
                 if(!IsTrackedObject(obj))
                     continue;
@@ -3762,7 +3761,6 @@ protected:
                     trackedId = obj->Ident();
                     break;
                 }
-            }
             END;
 
             // nothing to fetch
@@ -3800,7 +3798,7 @@ protected:
 
         // is the ring in a container (on the ground presumably)
         else if ((container=FindObject(obj->in_obj))) {
-            act("$n gets the $p from the $P.", FALSE, targ, obj, container,
+            act("$n gets the $p from the $P.", false, targ, obj, container,
                 TO_ROOM);
             obj_from_obj(obj);
             obj_to_char(obj, targ);
@@ -3810,7 +3808,7 @@ protected:
         else if (obj->in_room != NOWHERE) {
             obj_from_room(obj);
             obj_to_char(obj, targ);
-            act("$n gets the $p.", FALSE, targ, obj, 0, TO_ROOM);
+            act("$n gets the $p.", false, targ, obj, 0, TO_ROOM);
         }
 
         // otherwise we have a serious problem, just nuke the obj
@@ -3844,27 +3842,27 @@ public:
 
     bool Go(char_data* mob, int rnum) {
         if(mData->in_room == rnum)
-            return FALSE;
+            return false;
 
         FLAGS rmflags = RM_FLAGS(rnum);
 
         if( IS_SET(rmflags, GOD_RM) || IS_SET(rmflags, IMMORT_RM))
-            return FALSE;
+            return false;
         else {
             act("The $n dematerializes.",
-                FALSE, mob, NULL, NULL, TO_ROOM);
+                false, mob, NULL, NULL, TO_ROOM);
             char_from_room(mob);
             char_to_room(mob, rnum);
             act("The $n materializes in the room.",
-                FALSE, mob, NULL, NULL, TO_ROOM);
-            return TRUE;
+                false, mob, NULL, NULL, TO_ROOM);
+            return true;
         }
     }
 
 };
 
 
-int herohunter(char_data *targ, char_data *ch,
+bool herohunter(char_data *targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     return special_glue(targ, ch, type, cmd, arg, sp,
                         (herohunter_proc*) 0);
@@ -3886,10 +3884,10 @@ public:
         mob->hunt_info = path_to_room(mob->in_room, rnum, 5000, HUNT_GLOBAL);
         if(!mob->hunt_info) {
             trackedId = 0;
-            return FALSE;
+            return false;
         }
         go_direction(mob, path_dir(mob->in_room, mob->hunt_info), 0);
-        return TRUE;
+        return true;
     }
 
     virtual void	Force(
@@ -3900,17 +3898,17 @@ public:
         if (check_peaceful(targ, "Damn, he's in a safe spot.\n\r")) {
             if (!check_soundproof(targ))
                 act("$n says 'You can't stay here forever, $N'.",
-                    FALSE, targ, NULL, victim, TO_ROOM);
+                    false, targ, NULL, victim, TO_ROOM);
         } else {
             if (!check_soundproof(targ))
                 act("$n says 'I guess I'll just have to get it myself'.",
-                    FALSE, targ, NULL, victim, TO_ROOM);
+                    false, targ, NULL, victim, TO_ROOM);
             hit(targ, victim, TYPE_UNDEFINED);
         }
     }
 };
 
-int Ringwraith(char_data* targ,  char_data *ch,
+bool Ringwraith(char_data* targ,  char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     return special_glue(targ, ch, type, cmd, arg, sp,
                         (ringwraith_proc*) 0);

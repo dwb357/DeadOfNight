@@ -2,9 +2,9 @@
  *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.15 $
 ************************************************************************* */
 
 #include "system.h"
@@ -19,18 +19,18 @@ bool OccurToPresent(char_data* ch, OccurType type,
     room_data* rp;
 
     if (ch->in_room == NOWHERE)
-        return 0;
+        return false;
 
     /* special in room? */
     if((rp = real_roomp(ch->in_room)) &&
             OccurToRoom(rp, ch, type, subType, argument))
-        return(1);
+        return true;
 
     /* special in equipment list? */
     for(int j = (MAX_WEAR - 1) ; j > 0 ; --j) {
         if((obj = FindObject(ch->equipment[j])) != 0) {
             if(OccurToObj(obj, ch, type, subType, argument))
-                return(1);
+                return true;
         }
     }
 
@@ -43,33 +43,33 @@ bool OccurToPresent(char_data* ch, OccurType type,
         for(__it = __list.begin() ; __it != __list.end() ; __it++) {
             obj = *__it;
             if(OccurToObj(obj, ch, type, subType, argument))
-                return 1;
+                return true;
         }
     }
 #else
     OBJ_IN_GDLIST(obj, ch->carrying)
-    if(OccurToObj(obj, ch, type, subType, argument))
-        return 1;
+        if(OccurToObj(obj, ch, type, subType, argument))
+            return true;
     END;
 #endif
 
     /* special in mobile present? */
     if(rp) {
         CHAR_IN_GDLIST(mob, rp->people)
-        if(IS_MOB(mob) && OccurToMob(mob, ch, type, subType, argument))
-            return 1;
+            if(IS_MOB(mob) && OccurToMob(mob, ch, type, subType, argument))
+                return true;
         END;
     }
 
     /* special in object present? */
     if(rp) {
         OBJ_IN_GDLIST(obj, rp->contents)
-        if(OccurToObj(obj, ch, type, subType, argument))
-            return(1);
+            if(OccurToObj(obj, ch, type, subType, argument))
+                return true;
         END;
     }
 
-    return(0);
+    return false;
 }
 
 bool OccurToMob(char_data* targ,
@@ -84,10 +84,10 @@ bool OccurToMob(char_data* targ,
         if((proc = (MobOccurHandler) targ->specials[i].proc) != NULL &&
                 (targ->specials[i].interest & interest) &&
                 (*proc)(targ, sender, type, subType, argument, &targ->specials[i]))
-            return TRUE;
+            return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 bool OccurToObj(obj_data* targ,
@@ -102,10 +102,10 @@ bool OccurToObj(obj_data* targ,
         if((proc = (ObjOccurHandler) targ->specials[i].proc) != NULL &&
                 (targ->specials[i].interest & interest) &&
                 (*proc)(targ, sender, type, subType, argument, &targ->specials[i]))
-            return TRUE;
+            return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 bool OccurToRoom(room_data* targ,
@@ -120,9 +120,9 @@ bool OccurToRoom(room_data* targ,
         if((proc = (RoomOccurHandler) targ->specials[i].proc) != NULL &&
                 (targ->specials[i].interest & interest) &&
                 (*proc)(targ, sender, type, subType, argument, &targ->specials[i]))
-            return TRUE;
+            return true;
     }
 
-    return FALSE;
+    return false;
 }
 

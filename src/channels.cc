@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:13:00 $
-*  $Revision: 1.57 $
+*  $Date: 2002/11/08 02:41:23 $
+*  $Revision: 1.58 $
 */
 
 #include "system.h"
@@ -221,7 +221,7 @@ void Channel::Who(char_data* ch) {
     char_data* vict;
     int	god_flag = IS_GOD(ch);
 
-    EACH_DESCRIPTOR(i) {
+    EACH_DESCRIPTOR(i) 
         vict = FindChar(i->character);
         if (vict && i->connected == CON_PLAYING &&
                 !Blocking(vict) &&
@@ -238,7 +238,7 @@ void Channel::Who(char_data* ch) {
                 print_ch(ch, "%s %s\n\r", GET_NAME(vict).c_str(),
 			 GET_TITLE(vict).c_str());
         }
-    } END;
+    END;
 }
 
 //
@@ -248,14 +248,14 @@ void Channel::TellAll(char_data* ch, const char* mesg) {
     descriptor_data* i;
     char_data* vict = 0;
 
-    EACH_DESCRIPTOR(i) {
+    EACH_DESCRIPTOR(i) 
         if (i->connected == CON_PLAYING &&
                 (vict = FindChar(i->character)) &&
                 !Blocking(vict) &&
                 Filter(ch, vict, mesg)) {
             Tell(ch, vict, mesg);
         }
-    } END;
+    END;
 }
 
 //
@@ -312,14 +312,14 @@ void Channel::EmoteAll(char_data* ch, const char* mesg) {
 
     descriptor_data* id;
 
-    EACH_DESCRIPTOR(id) {
+    EACH_DESCRIPTOR(id) 
         if (id->connected == CON_PLAYING &&
                 (vict = FindChar(id->character)) &&
                 !Blocking(vict) &&
                 Filter(ch, vict, mesg)) {
             Emote(ch, vict, tokens, otokens, type);
         }
-    } END;
+    END;
 }
 
 //
@@ -348,14 +348,14 @@ void Channel::ActionAll(char_data* ch, const char* mesg) {
     } else
         buf[0] = '\0';
 
-    EACH_DESCRIPTOR(i) {
+    EACH_DESCRIPTOR(i) 
         if (i->connected == CON_PLAYING &&
                 (vict = FindChar(i->character)) &&
                 !Blocking(vict) &&
                 Filter(ch, vict, mesg)) {
             Action(ch, vict, action, targ);
         }
-    } END;
+    END;
 }
 
 // chose a valid target for actions/emotes

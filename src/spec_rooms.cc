@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/06 19:24:23 $
-*  $Revision: 1.87 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:45 $
+*  $Revision: 1.88 $
 */
 #include "system.h"
 
@@ -50,7 +50,7 @@
 *  Special procedures for rooms                                       *
 ******************************************************************** */
 
-int pet_shops(room_data* targ, char_data *ch,
+bool pet_shops(room_data* targ, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char buf[MAX_STRING_LENGTH], pet_name[MAX_INPUT_LENGTH];
     char *argument;
@@ -58,25 +58,25 @@ int pet_shops(room_data* targ, char_data *ch,
     char_data *pet;
 
     if(type != occurCommand)
-        return FALSE;
+        return false;
 
     if(!IS_PC(ch))
-        return FALSE;
+        return false;
 
     pet_room = targ->number + 1;
 
     if (cmd==59) {		/* List */
         send_to_char("Available pets are:\n\r", ch);
         CHAR_IN_GDLIST(pet, real_roomp(pet_room)->people)
-        if(!IS_PC(pet) && (6 * GET_EXP(pet)) > 0)
-            print_ch(ch, "%8ld - %s\n\r", 6*GET_EXP(pet), GET_NAME(pet).c_str());
+            if(!IS_PC(pet) && (6 * GET_EXP(pet)) > 0)
+                print_ch(ch, "%8ld - %s\n\r", 6*GET_EXP(pet), GET_NAME(pet).c_str());
         END;
-        return(TRUE);
+        return true;
     } else if (cmd==56) {	/* Buy */
 
         if(!IS_PC(ch)) {
             send_to_char("Not in my store!\n\r", ch);
-            return TRUE;
+            return true;
         }
 
         argument = one_argument((char *)arg, buf);
@@ -84,27 +84,27 @@ int pet_shops(room_data* targ, char_data *ch,
         /* Pet_Name is for later use when I feel like it */
 
         if(!CountFollowers(ch, NULL))
-            return(TRUE);
+            return true;
 
         EACH_FOLLOWER(ch, pet)
-        if (!IS_PC(pet))
-            count++;
+            if (!IS_PC(pet))
+                count++;
         END;
 
         if (count>=3) {
             send_to_char("Sorry, but SPCA rules forbid ownership of more than three pets.\n\r", ch);
-            return (TRUE);
+            return true;
         }
 
         if (!(pet = get_char_room(buf, pet_room))) {
             send_to_char("There is no such pet!\n\r", ch);
-            return(TRUE);
+            return true;
         }
 
         if (((GET_EXP(pet) * 6) < 0) ||
                 (GET_GOLD(ch) < (GET_EXP(pet)*6))) {
             send_to_char("You don't have enough gold!\n\r", ch);
-            return(TRUE);
+            return true;
         }
 
         GET_GOLD(ch) -= GET_EXP(pet)*6;
@@ -137,28 +137,28 @@ int pet_shops(room_data* targ, char_data *ch,
             pet->description = buf;
         }
 
-        MakeCharmed(ch, pet, FALSE);
+        MakeCharmed(ch, pet, false);
 
         IS_CARRYING_W(pet) = 0;
         IS_CARRYING_N(pet) = 0;
 
         send_to_char("May you enjoy your pet.\n\r", ch);
-        act("$n bought $N as a pet.",FALSE,ch,0,pet,TO_ROOM);
+        act("$n bought $N as a pet.",false,ch,0,pet,TO_ROOM);
 
-        return(TRUE);
+        return true;
     }
 
     /* All commands except list and buy */
-    return(FALSE);
+    return false;
 }
 
-int dump(room_data* rp, char_data *ch,
+bool dump(room_data* rp, char_data *ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     obj_data *k;
     int value=0;
 
     if(!rp)
-        return FALSE;
+        return false;
 
     /* clean up the room just in case trash got left around somehow */
     while(!rp->contents.empty()) {
@@ -166,7 +166,7 @@ int dump(room_data* rp, char_data *ch,
         if (k) {
             if(!rp->people.empty())
                 act("$p vanishes in a puff of smoke.",
-                    TRUE, FindChar(rp->people.back()), k, NULL, ACT_TO_CHAR | TO_ROOM);
+                    true, FindChar(rp->people.back()), k, NULL, ACT_TO_CHAR | TO_ROOM);
             extract_obj(k);
         } else {
             print_log("Bad stuff happening with room contents in dump proc");
@@ -175,7 +175,7 @@ int dump(room_data* rp, char_data *ch,
     }
 
     if(type != occurCommand || cmd != 60)
-        return FALSE;
+        return false;
 
     do_drop(ch, (char *) arg, cmd);
 
@@ -185,7 +185,7 @@ int dump(room_data* rp, char_data *ch,
         k = FindObject(rp->contents.back());
         if (k) {
             act("$p vanishes in a puff of smoke.",
-                TRUE, ch, k, NULL, ACT_TO_ROOM | ACT_TO_CHAR);
+                true, ch, k, NULL, ACT_TO_ROOM | ACT_TO_CHAR);
 
             if((k->cost <= 0) || (k->type_flag == ITEM_SCROLL))
                 value += 1;
@@ -201,17 +201,17 @@ int dump(room_data* rp, char_data *ch,
 
     if (value) {
         act("You are awarded for outstanding performance.",
-            FALSE, ch, 0, 0, TO_CHAR);
+            false, ch, 0, 0, TO_CHAR);
         act("$n has been awarded for being a good citizen.",
-            TRUE, ch, 0,0, TO_ROOM);
+            true, ch, 0,0, TO_ROOM);
 
         if (GET_MAX_LEVEL(ch) < 3)
-            gain_exp(ch, min(100, value), TRUE);
+            gain_exp(ch, min(100, value), true);
         else
             GET_GOLD(ch) += value;
     }
 
-    return TRUE;
+    return true;
 }
 
 
@@ -219,22 +219,22 @@ int dump(room_data* rp, char_data *ch,
 /*
 **  donation room
 */
-int Donation(room_data* rp, char_data *ch,
+bool Donation(room_data* rp, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char check[MAX_INPUT_LENGTH], *tmp;
 
     if ((type != occurCommand) || ((cmd != 10) && (cmd != 167)))
-        return(FALSE);
+        return false;
 
     tmp = one_argument((char *)arg, check);
 
     if (*check) {
         if (strncmp(check, "all", 3)==0) {
             send_to_char("Now now, that would be greedy!\n\r", ch);
-            return(TRUE);
+            return true;
         }
     }
-    return(FALSE);
+    return false;
 }
 
 
@@ -247,42 +247,42 @@ obj_data *find_key(char_data *ch, int key) {
             return o;
 
     OBJ_IN_GDLIST(o, ch->carrying)
-    if(ObjVnum(o) == key)
-        return o;
+        if(ObjVnum(o) == key)
+            return o;
     END;
 
-    return 0;
+    return NULL;
 }
 
-int feed_lock(room_data* rp, char_data *ch,
+bool feed_lock(room_data* rp, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     obj_data *obj;
     int door;
     room_direction_data* exit;
 
     if ((type != occurCommand) || (cmd != 102))
-        return FALSE;
+        return false;
 
     if(find_container(ch, (char *) arg, NULL, &door))
-        return FALSE;
+        return false;
     exit = EXIT(real_roomp(ch->in_room), door);
     if (!(obj=find_key(ch, exit->key)))
-        return FALSE;
+        return false;
     if (IS_SET(exit->exit_info, EX_LOCKED)) {
         do_unlock(ch, (char *)arg, cmd);
         act("The Lock looks at $p.\n\rthe Lock grins evily.\n\r\n\r",
-            TRUE,ch,obj,0,ACT_TO_ROOM|ACT_TO_CHAR);
+            true,ch,obj,0,ACT_TO_ROOM|ACT_TO_CHAR);
         act("Hey!. The Lock has eaten $p.\n\r",
-            TRUE,ch,obj,0,ACT_TO_ROOM|ACT_TO_CHAR);
+            true,ch,obj,0,ACT_TO_ROOM|ACT_TO_CHAR);
         act("The Lock says 'more food ..more food.. I'm still hungry'\n\r",
-            TRUE,ch,obj,0,ACT_TO_ROOM|ACT_TO_CHAR);
+            true,ch,obj,0,ACT_TO_ROOM|ACT_TO_CHAR);
 
         if (ch->equipment[WEAR_OFFHAND]==obj->Ident())
             unequip_char(ch, WEAR_OFFHAND);
         extract_obj(obj);
-        return TRUE;
+        return true;
     }
-    return FALSE;
+    return false;
 }
 
 
@@ -294,7 +294,7 @@ int feed_lock(room_data* rp, char_data *ch,
 /* The (keys) must all be stored in a room which is (virtually)  */
 /* adjacent to the room of the lock smith.                       */
 
-int pray_for_items(room_data* rp, char_data *ch,
+bool pray_for_items(room_data* rp, char_data *ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char buf[256];
     int key_room, gold;
@@ -303,7 +303,7 @@ int pray_for_items(room_data* rp, char_data *ch,
     vector<extra_descr_data>::iterator ext;
 
     if (type != occurCommand || cmd != 176) /* pray to get the stuff */
-        return FALSE;
+        return false;
 
     key_room = 1 + rp->number;
 
@@ -322,15 +322,15 @@ int pray_for_items(room_data* rp, char_data *ch,
                 if (gold == 0) {
                     gold = 1;
                     act("$n kneels and at the altar and chants a prayer to Odin.",
-                        FALSE, ch, 0, 0, TO_ROOM);
+                        false, ch, 0, 0, TO_ROOM);
                     act("You notice a faint light in Odin's eye.",
-                        FALSE, ch, 0, 0, TO_CHAR);
+                        false, ch, 0, 0, TO_CHAR);
                 }
                 if(!(obj = make_object(tmp_obj->item_number, REAL)))
-                    return TRUE;
+                    return true;
                 obj_to_room(obj, ch->in_room);
-                act("$p slowly fades into existence.",TRUE,ch,obj,0,TO_ROOM);
-                act("$p slowly fades into existence.",TRUE,ch,obj,0,TO_CHAR);
+                act("$p slowly fades into existence.",true,ch,obj,0,TO_ROOM);
+                act("$p slowly fades into existence.",true,ch,obj,0,TO_CHAR);
                 gold += obj->cost;
                 found = true;
             }
@@ -340,49 +340,49 @@ int pray_for_items(room_data* rp, char_data *ch,
     if (found) {
         GET_GOLD(ch) -= gold;
         GET_GOLD(ch) = max((dword) 0, GET_GOLD(ch));
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
-int kings_hall(room_data* rp, char_data *ch,
+bool kings_hall(room_data* rp, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if (type != occurCommand || cmd != 176)
-        return 0;
+        return false;
 
     do_action(ch, (char *) arg, 176);
 
     send_to_char("Your feel a strong force pull at your being!\n\r", ch);
-    act("$n is struck by a bright beam of light.", TRUE, ch, 0, 0,
+    act("$n is struck by a bright beam of light.", true, ch, 0, 0,
         TO_ROOM);
     char_from_room(ch);
     char_to_room(ch, ROOM_ASTRAL_ENTRY);
     do_look(ch, "", 15);
-    return 1;
+    return true;
 }
 
-int bank (room_data* rp, char_data *ch,
+bool bank (room_data* rp, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     int money;
 
     if(type != occurCommand || (cmd != 219 && cmd != 220 && cmd != 221))
-        return FALSE;
+        return false;
 
     money = atoi((char *) arg);
 
     if (IS_NPC(ch)) {
         send_to_char("I'm sorry, but we don't deal with monsters!  Shoo!\n\r",
                      ch);
-        return(TRUE);
+        return true;
     }
 
     if(check_convict(ch, NULL)) {
         act("The teller looks pointedly between you and a poster on the wall.",
-            TRUE, ch, NULL, NULL, TO_CHAR);
+            true, ch, NULL, NULL, TO_CHAR);
         act("The teller looks pointedly between $n and a poster on the wall.",
-            TRUE, ch, NULL, NULL, TO_ROOM);
-        return TRUE;
+            true, ch, NULL, NULL, TO_ROOM);
+        return true;
     }
 
     if (GET_BANK(ch) > GET_MAX_LEVEL(ch)*800000) {
@@ -395,20 +395,20 @@ int bank (room_data* rp, char_data *ch,
     if (cmd==219) {
         if (money > GET_GOLD(ch)) {
             send_to_char("You don't have enough for that!\n\r", ch);
-            return(TRUE);
+            return true;
         } else if (money <= 0) {
             send_to_char("Go away, you bother me.\n\r", ch);
-            return(TRUE);
+            return true;
         } else if (money + GET_BANK(ch) > GET_MAX_LEVEL(ch)*800000) {
             send_to_char("I'm sorry, Regulations only allow us to insure 800000 coins per level.\n\r",ch);
-            return(TRUE);
+            return true;
         } else {
             send_to_char("Thank you.\n\r",ch);
             GET_GOLD(ch) = GET_GOLD(ch) - money;
             GET_BANK(ch) = GET_BANK(ch) + money;
             print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
-            SaveChar(NULL, ch, ch->in_room, FALSE);
-            return(TRUE);
+            SaveChar(NULL, ch, ch->in_room, false);
+            return true;
         }
         /*withdraw*/
 
@@ -416,35 +416,35 @@ int bank (room_data* rp, char_data *ch,
 
         if (money > GET_BANK(ch)) {
             send_to_char("You don't have enough in the bank for that!\n\r", ch);
-            return(TRUE);
+            return true;
         } else if (money <= 0) {
             send_to_char("Go away, you bother me.\n\r", ch);
-            return(TRUE);
+            return true;
         } else {
             if(can_carry_gold(ch, NULL, money, true)) {
                 send_to_char("Thank you.\n\r",ch);
                 GET_GOLD(ch) = GET_GOLD(ch) + money;
                 GET_BANK(ch) = GET_BANK(ch) - money;
                 print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
-                return(TRUE);
+                return true;
             }
         }
     } else if (cmd == 221) {
         print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
-        return(TRUE);
+        return true;
     }
-    return(FALSE);
+    return false;
 }
 
 
-int pawnshop (room_data* rp, char_data *ch,
+bool pawnshop (room_data* rp, char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     obj_data *temp1;
     int cost, discount, vone, vtwo;
     char argm[MAX_INPUT_LENGTH];
 
     if (type != occurCommand || (cmd != 56) && (cmd != 57) && (cmd != 58))
-        return(FALSE);
+        return false;
 
     switch(cmd) {
     case 56:
@@ -455,18 +455,18 @@ int pawnshop (room_data* rp, char_data *ch,
         only_argument((char *) arg, argm);
         if(!(*argm)) {
             send_to_char("What do you want to value??\n\r", ch);
-            return TRUE;
+            return true;
         }
 
         if (!( temp1 = get_obj_in_list_vis(ch,argm,ch->carrying))) {
             send_to_char("You are not carrying that item!\n\r", ch);
-            return TRUE;
+            return true;
         }
 
         if (IS_OBJ_STAT(temp1, ITEM_NODROP)) {
             send_to_char
             ("You can't let go of it, it must be CURSED!\n\r", ch);
-            return TRUE;
+            return true;
         }
 
         cost = temp1->cost;
@@ -490,18 +490,18 @@ int pawnshop (room_data* rp, char_data *ch,
 
         if(!(*argm)) {
             send_to_char("What do you want to pawn??\n\r", ch);
-            return TRUE;
+            return true;
         }
 
         if (!( temp1 = get_obj_in_list_vis(ch,argm,ch->carrying))) {
             send_to_char("You are not carrying that item!\n\r", ch);
-            return TRUE;
+            return true;
         }
 
         if (IS_OBJ_STAT(temp1, ITEM_NODROP)) {
             send_to_char
             ("You can't let go of it, it must be CURSED!\n\r", ch);
-            return TRUE;
+            return true;
         }
 
         cost = temp1->cost;
@@ -517,7 +517,7 @@ int pawnshop (room_data* rp, char_data *ch,
             return true;
 
         print_ch(ch,"Slick Willy gives you %d coins!\n\r", cost);
-        act("$n pawns $p.", FALSE, ch, temp1, 0, TO_ROOM);
+        act("$n pawns $p.", false, ch, temp1, 0, TO_ROOM);
 
         GET_GOLD(ch) += cost;
         PAWN_SHOP += cost;	/* keep track of all this money,
@@ -525,14 +525,14 @@ int pawnshop (room_data* rp, char_data *ch,
         obj_from_char(temp1);
         if (temp1 == NULL) {
             send_to_char("As far as I am concerned, you are out..\n\r",ch);
-            return TRUE;
+            return true;
         }
 
         extract_obj(temp1);
         break;
     }
 
-    return TRUE;
+    return true;
 }
 
 static void DumpNode(const DOMNode* node, int indent = 0)
@@ -640,7 +640,7 @@ private:
     SpecialProc*	m_proc;
 };
 
-int room_saver(room_data* rp, char_data *ch,
+bool room_saver(room_data* rp, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     static int loading = 0;
 
@@ -667,26 +667,26 @@ int room_saver(room_data* rp, char_data *ch,
                 char_data* ch2 = 0;
                 if (!rp->people.empty())
                     ch2 = FindChar(rp->people.front());
-                OBJ_IN_GDLIST(obj2, obj->contains) {
+                OBJ_IN_GDLIST(obj2, obj->contains) 
                     if(ch2)
-                        act("$p falls to the ground.",TRUE,ch2,obj2,0,TO_ROOM|TO_CHAR);
+                        act("$p falls to the ground.",true,ch2,obj2,0,TO_ROOM|TO_CHAR);
                     
                     obj_from_obj(obj2);
                     obj_to_room(obj2, rp->number);
-                } END;
+                END;
             }
             if(obj->type_flag == ITEM_KEY) {
                 send_to_room("The key shatters as it hits the floor.\n\r",
                              rp->number);
                 extract_obj(obj);
-                return TRUE;
+                return true;
             }
             if(obj->type_flag == ITEM_TRASH || !obj->cost || !obj->cost_per_day) {
                 send_to_room("The trash disappears as it hits the floor.\n\r",
                              rp->number);
 		print_slog("Trash nuked: %s\n", obj->name.c_str());
                 extract_obj(obj);
-                return TRUE;
+                return true;
             }
 
             // fall through
@@ -695,13 +695,13 @@ int room_saver(room_data* rp, char_data *ch,
     case occurPicked:
         if(!loading && !sp->extra) {
             rs_event_t*	event = new rs_event_t(rp->number, sp);
-            event->queue(next_pulse(1), TRUE);
+            event->queue(next_pulse(1), true);
             sp->extra = (dword) event;
         }
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 class reclose_event_t : public event_t {
@@ -710,7 +710,7 @@ public:
             : event_t("recloser: %ld, %d", room, dir) {
         m_room = room;
         m_dir = dir;
-        queue(next_pulse(delay), TRUE);
+        queue(next_pulse(delay), true);
     }
 
     void process(int now) {
@@ -843,7 +843,7 @@ public:
 
     void action(char_data* ch) {
         if(mMessage) {
-            act(mMessage, FALSE, ch, NULL, NULL, TO_CHAR);
+            act(mMessage, false, ch, NULL, NULL, TO_CHAR);
             act(mMessage, mHide, ch, NULL, NULL, TO_ROOM);
         }
 
@@ -859,7 +859,7 @@ public:
         if(!dest)
             error(real_roomp(ch->in_room), "invalid target", mTarget);
         else {
-            act("$n fades from sight.", TRUE, ch, NULL, NULL, TO_ROOM);
+            act("$n fades from sight.", true, ch, NULL, NULL, TO_ROOM);
             send_to_char("The world shifts around you.\n\r", ch);
             char_from_room(ch);
             char_to_room(ch, mTarget);
@@ -986,7 +986,7 @@ password_room::password_room(room_data* rp, const char*& options)
     mMessage = str_dup(options);
 }
 
-int password(room_data* rp, char_data *ch,
+bool password(room_data* rp, char_data *ch,
              OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     return special_glue(rp, ch, type, cmd, arg, sp, (password_room*) 0);
 }
@@ -1166,21 +1166,21 @@ magic_path_room::magic_path_room(room_data* rp, const char*& options)
     }
 }
 
-int magic_path(room_data* rp, char_data *ch,
+bool magic_path(room_data* rp, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     return special_glue(rp, ch, type, cmd, arg, sp, (magic_path_room*) 0);
 }
 
-int kill_shift(room_data* rp, char_data *ch,
+bool kill_shift(room_data* rp, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if(type == occurCommand && cmd == 381) {
         send_to_char("A strange force holds your cells in place.\n\r", ch);
-        return TRUE;
+        return true;
     }
-    return FALSE;
+    return false;
 }
 
-int god_protected(room_data* rp, char_data *ch,
+bool god_protected(room_data* rp, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    return FALSE;
+    return false;
 }

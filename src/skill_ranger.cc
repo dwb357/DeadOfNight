@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
+*  $Author: dwb $
 */
 #include "system.h"
 
@@ -45,7 +45,7 @@ void do_thrust (COMMAND_ARGS) {
     int dam,w_type;
     obj_data *wielded;
 
-    if (!can_do(ch, SKILL_THRUST, FALSE))
+    if (!can_do(ch, SKILL_THRUST, false))
         return;
 
     if (!(target=set_target(ch, argument, SKILL_THRUST)))
@@ -60,12 +60,12 @@ void do_thrust (COMMAND_ARGS) {
 
     if(NewSkillSave(ch, target, SKILL_THRUST, 0, 0)) {
         send_to_char ("You've botched the thrust, watch out!\n\r",ch);
-        act ("$n takes a wild lunge at $N but falls on $s face!",TRUE,ch,0,target,TO_NOTVICT);
-        act ("$n lunges at you but falls on $s face!",TRUE,ch,0,target,TO_VICT);
+        act ("$n takes a wild lunge at $N but falls on $s face!",true,ch,0,target,TO_NOTVICT);
+        act ("$n lunges at you but falls on $s face!",true,ch,0,target,TO_VICT);
         StartFight(ch, target, false, false);
         SET_POS(ch, POSITION_SITTING);
         if (GET_POS(target)>POSITION_SLEEPING) {
-            act ("$n returns the attack!",TRUE,target,0,ch,TO_ROOM);
+            act ("$n returns the attack!",true,target,0,ch,TO_ROOM);
             w_type = GetWeaponType (target,&wielded, false);
             dam = GetWeaponDam (target,ch,wielded,w_type);
             player_attack(ch, target);
@@ -74,9 +74,9 @@ void do_thrust (COMMAND_ARGS) {
         if(IS_PC(ch))
             LearnFromMistake(ch, SKILL_THRUST, 0);
     } else {
-        act ("You take a wild lunge at $N!",TRUE,ch,0,target,TO_CHAR);
-        act ("$n takes a wild lunge at $N!",TRUE,ch,0,target,TO_ROOM);
-        act ("$n lunges at you!",TRUE,ch,0,target,TO_VICT);
+        act ("You take a wild lunge at $N!",true,ch,0,target,TO_CHAR);
+        act ("$n takes a wild lunge at $N!",true,ch,0,target,TO_ROOM);
+        act ("$n lunges at you!",true,ch,0,target,TO_VICT);
         w_type = GetWeaponType (ch,&wielded, false);
         dam = GetWeaponDam (ch,target,wielded,w_type) * 2;
         damage(ch, target, dam, w_type, wielded);
@@ -90,7 +90,7 @@ void do_ration(COMMAND_ARGS) {
     obj_data *food;
     int i;
 
-    if (!can_do(ch, SKILL_RATION, FALSE))
+    if (!can_do(ch, SKILL_RATION, false))
         return;
 
     half_chop(argument,arg1,arg2);
@@ -110,11 +110,11 @@ void do_ration(COMMAND_ARGS) {
 
     if (GET_SKILL(ch, SKILL_RATION) < dice(1,101)) {
         send_to_char ("You can't seem to locate the choicest parts of the corpse.\n\r",ch);
-        charge_mana(ch, SKILL_RATION, FALSE);
+        charge_mana(ch, SKILL_RATION, false);
         LearnFromMistake(ch, SKILL_RATION, 0);
     } else {
-        charge_mana(ch, SKILL_RATION, TRUE);
-        act("$n carves up the $p and creates a healthy ration.",FALSE,ch,corpse,0,TO_ROOM);
+        charge_mana(ch, SKILL_RATION, true);
+        act("$n carves up the $p and creates a healthy ration.",false,ch,corpse,0,TO_ROOM);
         send_to_char("You carve up a fat ration.\n\r",ch);
         if(!(food=make_object(OBJ_RATION,1))) {
             send_to_char("Sorry, I can't create a ration\n\r", ch);
@@ -145,7 +145,7 @@ void do_fire(COMMAND_ARGS) {
     int rng, dr;
     char_data *targ;
 
-    if (!can_do(ch, SKILL_ARCHERY, FALSE))
+    if (!can_do(ch, SKILL_ARCHERY, false))
         return;
 
     only_argument(argument, arg);
@@ -161,7 +161,7 @@ void do_fire(COMMAND_ARGS) {
     }
 
     if (!ch->equipment[LOADED]) {
-        act("$p is not loaded.",TRUE,ch,weapon,0,TO_CHAR);
+        act("$p is not loaded.",true,ch,weapon,0,TO_CHAR);
         return;
     }
 
@@ -188,12 +188,12 @@ void do_fire(COMMAND_ARGS) {
     missile=unequip_char(ch, LOADED);
 
     if (number(1,101) < GET_SKILL(ch, SKILL_ARCHERY)) {
-        act("You fire $p!",FALSE,ch,weapon,0,TO_CHAR);
-        act("$n fires $p!",TRUE,ch,weapon,0,TO_ROOM);
+        act("You fire $p!",false,ch,weapon,0,TO_CHAR);
+        act("$n fires $p!",true,ch,weapon,0,TO_ROOM);
         throw_weapon(missile,dr,targ,ch, SKILL_ARCHERY);
     } else {
-        act("You try to fire but clumsily drop $p.",FALSE,ch,missile,0,TO_CHAR);
-        act("$n tries to fire but clumsily drops $p.",TRUE,ch,missile,0,TO_ROOM);
+        act("You try to fire but clumsily drop $p.",false,ch,missile,0,TO_CHAR);
+        act("$n tries to fire but clumsily drops $p.",true,ch,missile,0,TO_ROOM);
         obj_to_room(missile, ch->in_room);
         if(IS_PC(ch))
             LearnFromMistake(ch, SKILL_ARCHERY, 0);
@@ -241,7 +241,7 @@ public:
     }
 
     void requeue(void) {
-        queue(next_pulse(PULSE_VIOLENCE), TRUE);
+        queue(next_pulse(PULSE_VIOLENCE), true);
     }
 
     // override so that all causes of stunning show this message
@@ -259,7 +259,7 @@ public:
 
         if(stunee) {
             act("$n shakes $s head and looks around furiously.",
-                TRUE, stunee, NULL, NULL, TO_ROOM);
+                true, stunee, NULL, NULL, TO_ROOM);
 
             if(stuner && (stuner->in_room == stunee->in_room)) {
                 player_attack(stuner, stunee);
@@ -321,7 +321,7 @@ void do_camouflage(COMMAND_ARGS) {
     if (!argument || affected_by_spell(ch, SKILL_CAMOUFLAGE)) {
         send_to_char("You remove your camouflage and step into view.\n\r", ch);
         act("Suddenly, a plant falls to the ground and $n appears!",
-            TRUE,ch,0,0,TO_ROOM);
+            true,ch,0,0,TO_ROOM);
         affect_from_char(ch, SKILL_CAMOUFLAGE);
         return;
     }
@@ -331,7 +331,7 @@ void do_camouflage(COMMAND_ARGS) {
         return;
     }
 
-    if (!can_do(ch, SKILL_CAMOUFLAGE, FALSE))
+    if (!can_do(ch, SKILL_CAMOUFLAGE, false))
         return;
 
     CountChBits(ch, ITEM_HUM, CAMO_NOISE_LIMIT, &hmod);
@@ -349,9 +349,9 @@ void do_camouflage(COMMAND_ARGS) {
     hmod *=CAMO_NOISE_PENALTY;
     gmod *=CAMO_GLOW_PENALTY;
 
-    act("$n suddenly disappears into the wilderness in an attempt to camouflage $mself.",TRUE,ch,0,0,TO_ROOM);
+    act("$n suddenly disappears into the wilderness in an attempt to camouflage $mself.",true,ch,0,0,TO_ROOM);
     send_to_char("You step off the beaten path and attempt to camouflage yourself...\n\r",ch);
-    charge_mana(ch, SKILL_CAMOUFLAGE, TRUE);
+    charge_mana(ch, SKILL_CAMOUFLAGE, true);
 
     if (number(1,101) > (GET_SKILL(ch, SKILL_CAMOUFLAGE) - gmod - hmod)) {
         LearnFromMistake(ch, SKILL_CAMOUFLAGE, 1);
@@ -368,7 +368,7 @@ void do_stun(COMMAND_ARGS) {
     char_data *target;
     int x;
 
-    if (!can_do(ch, SKILL_STUN, FALSE))
+    if (!can_do(ch, SKILL_STUN, false))
         return;
 
     if (!(target=set_target(ch, argument, SKILL_STUN)))
@@ -389,47 +389,47 @@ void do_stun(COMMAND_ARGS) {
 
     if(NewSkillSave(ch, target, SKILL_STUN, 0, IMM_HOLD)) {
         act("You fail to stun $N.",
-            TRUE,ch,0,target,TO_CHAR);
-        act("$n tries to stun $N!",TRUE,ch,0,target,TO_ROOM);
+            true,ch,0,target,TO_CHAR);
+        act("$n tries to stun $N!",true,ch,0,target,TO_ROOM);
         if(IS_PC(target))
-            act ("$n tries to stun you!",TRUE,ch,0,target,TO_VICT);
+            act ("$n tries to stun you!",true,ch,0,target,TO_VICT);
         LearnFromMistake(ch, SKILL_STUN, 0);
     } else {
         x = number (1,3);
 
         obj_data* item;
         if (!(item=FindObject(ch->equipment[WEAR_ONHAND]))) {
-            act("You drive your fists into $N's head, stunning $M!",TRUE,ch,0,target,TO_CHAR);
-            act("$n drives $s fists into $N's head, stunning $M!",TRUE,ch,0,target,TO_ROOM);
-            act("$n smashes your face in with a wicked blow to the head, stunning you!",TRUE,ch,0,target,TO_VICT);
+            act("You drive your fists into $N's head, stunning $M!",true,ch,0,target,TO_CHAR);
+            act("$n drives $s fists into $N's head, stunning $M!",true,ch,0,target,TO_ROOM);
+            act("$n smashes your face in with a wicked blow to the head, stunning you!",true,ch,0,target,TO_VICT);
         } else if ( (item->value[3]==11) ||
                     (item->value[3]==1)  ||
                     (item->value[3]==10)  ) {
             switch (x) {
             case 1:
-                act("You lunge forward and stun $N by stabbing $M in the eye!",TRUE,ch,0,target,TO_CHAR);
-                act("$n lunges forward and stuns $N by stabbing $M in the eye!",TRUE,ch,0,target,TO_ROOM);
-                act("$n lunges forward and stuns you by stabbing you in the eye!",TRUE,ch,0,target,TO_VICT);
+                act("You lunge forward and stun $N by stabbing $M in the eye!",true,ch,0,target,TO_CHAR);
+                act("$n lunges forward and stuns $N by stabbing $M in the eye!",true,ch,0,target,TO_ROOM);
+                act("$n lunges forward and stuns you by stabbing you in the eye!",true,ch,0,target,TO_VICT);
 #if 0
 
                 if(number(1, 2) == 1) {
                     SET_BIT(target->affected_by, AFF_BLIND);
-                    act("$N was blinded by your strike!",TRUE,ch,0,target,TO_CHAR);
-                    act("$N suddenly grabs $S now bleeding eye!",TRUE,ch,0,target,TO_ROOM);
+                    act("$N was blinded by your strike!",true,ch,0,target,TO_CHAR);
+                    act("$N suddenly grabs $S now bleeding eye!",true,ch,0,target,TO_ROOM);
                     do_action(target,"",32);
                 }
 #endif
                 break;
             case 2:
-                act("With a lightning fast strike, you stun $N with a stab to their groin!",TRUE,ch,0,target,TO_CHAR);
-                act("$n suddenly lashes out at $N's groin and stuns $M with a wicked strike!",TRUE,ch,0,target,TO_ROOM);
-                act("Suddenly your mind is filled with pain as $n delivers a wicked strike to your groin!",TRUE,ch,0,target,TO_VICT);
+                act("With a lightning fast strike, you stun $N with a stab to their groin!",true,ch,0,target,TO_CHAR);
+                act("$n suddenly lashes out at $N's groin and stuns $M with a wicked strike!",true,ch,0,target,TO_ROOM);
+                act("Suddenly your mind is filled with pain as $n delivers a wicked strike to your groin!",true,ch,0,target,TO_VICT);
                 do_action(target,"",32);
                 break;
             default:
-                act("You deliver a nasty strike to $N's torso, stunning $M!",TRUE,ch,0,target,TO_CHAR);
-                act("$n delivers a wicked strike to $N's torso, stunning $M!",TRUE,ch,0,target,TO_ROOM);
-                act("Your mind is filled with pain as $n delivers you a wicked strike!",TRUE,ch,0,target,TO_VICT);
+                act("You deliver a nasty strike to $N's torso, stunning $M!",true,ch,0,target,TO_CHAR);
+                act("$n delivers a wicked strike to $N's torso, stunning $M!",true,ch,0,target,TO_ROOM);
+                act("Your mind is filled with pain as $n delivers you a wicked strike!",true,ch,0,target,TO_VICT);
                 break;
             }
         } else if ( (item->value[3]==2) ||
@@ -439,40 +439,40 @@ void do_stun(COMMAND_ARGS) {
                     (item->value[3]==9) ) {
             switch (x) {
             case 1:
-                act("You smash $N with the flat of your weapon, stunning $M!",TRUE,ch,0,target,TO_CHAR);
-                act("$n smashes $N with the flat of their weapon, stunning $M!",TRUE,ch,0,target,TO_ROOM);
-                act("$n smashes you with the flat of their weapon, stunning you!",TRUE,ch,0,target,TO_VICT);
+                act("You smash $N with the flat of your weapon, stunning $M!",true,ch,0,target,TO_CHAR);
+                act("$n smashes $N with the flat of their weapon, stunning $M!",true,ch,0,target,TO_ROOM);
+                act("$n smashes you with the flat of their weapon, stunning you!",true,ch,0,target,TO_VICT);
                 break;
             case 2:
 
-                act("$N is stunned by your wicked slash to $S face!",TRUE,ch,0,target,TO_CHAR);
-                act("$n suddenly delivers a wicked slash to $N face!",TRUE,ch,0,target,TO_ROOM);
-                act("Your mind is filled with pain as $n delivers a wicked slash to your face!",TRUE,ch,0,target,TO_VICT);
+                act("$N is stunned by your wicked slash to $S face!",true,ch,0,target,TO_CHAR);
+                act("$n suddenly delivers a wicked slash to $N face!",true,ch,0,target,TO_ROOM);
+                act("Your mind is filled with pain as $n delivers a wicked slash to your face!",true,ch,0,target,TO_VICT);
                 do_action(target,"",32);
                 break;
             default:
-                act("$N writhes in pain as $n stuns them with a slash to the knee!",TRUE,ch,0,target,TO_ROOM);
-                act("$N writhes in pain as you stun them with a slash to the knee!",TRUE,ch,0,target,TO_CHAR);
-                act("$n slashes at your knee, stunning you in pain!",TRUE,ch,0,target,TO_VICT);
+                act("$N writhes in pain as $n stuns them with a slash to the knee!",true,ch,0,target,TO_ROOM);
+                act("$N writhes in pain as you stun them with a slash to the knee!",true,ch,0,target,TO_CHAR);
+                act("$n slashes at your knee, stunning you in pain!",true,ch,0,target,TO_VICT);
                 break;
             }
         } else {
             switch (x) {
             case 1:
-                act("You bring your weapon down on $N's head, stunning $M!",TRUE,ch,0,target,TO_CHAR);
-                act("$n suddenly smashes $N over the head, stunning $M!",TRUE,ch,0,target,TO_ROOM);
-                act("$n smashes you over the head, stunning you!",TRUE,ch,0,target,TO_VICT);
+                act("You bring your weapon down on $N's head, stunning $M!",true,ch,0,target,TO_CHAR);
+                act("$n suddenly smashes $N over the head, stunning $M!",true,ch,0,target,TO_ROOM);
+                act("$n smashes you over the head, stunning you!",true,ch,0,target,TO_VICT);
                 break;
             case 2:
-                act("$N's eyes flare with pain as you crush their leg, stunning $M!",TRUE,ch,0,target,TO_CHAR);
-                act("$N's eyes widen in pain as $n crushes their leg, stunning $M!",TRUE,ch,0,target,TO_ROOM);
-                act("Your eyes widen in pain as $n crushes your leg!",TRUE,ch,0,target,TO_VICT);
+                act("$N's eyes flare with pain as you crush their leg, stunning $M!",true,ch,0,target,TO_CHAR);
+                act("$N's eyes widen in pain as $n crushes their leg, stunning $M!",true,ch,0,target,TO_ROOM);
+                act("Your eyes widen in pain as $n crushes your leg!",true,ch,0,target,TO_VICT);
                 do_action(target,"",272);
                 break;
             default:
-                act("$N staggers as you deliver a tremendous blow to $S torso!",TRUE,ch,0,target,TO_CHAR);
-                act("$n hammers $N's torso with a tremendous blow, stunning $S!",TRUE,ch,0,target,TO_ROOM);
-                act("$n spanks you so hard that you are stunned in ectasy!",TRUE,ch,0,target,TO_VICT);
+                act("$N staggers as you deliver a tremendous blow to $S torso!",true,ch,0,target,TO_CHAR);
+                act("$n hammers $N's torso with a tremendous blow, stunning $S!",true,ch,0,target,TO_ROOM);
+                act("$n spanks you so hard that you are stunned in ectasy!",true,ch,0,target,TO_VICT);
                 do_action(target,"",274);
                 break;
             }
@@ -486,7 +486,7 @@ void do_stun(COMMAND_ARGS) {
 void do_animal_friendship(COMMAND_ARGS) {
     char_data *target;
 
-    if (!can_do(ch, SKILL_ANIMAL_FRIENDSHIP, FALSE))
+    if (!can_do(ch, SKILL_ANIMAL_FRIENDSHIP, false))
         return;
 
     if (!(target=set_target(ch, argument, SKILL_ANIMAL_FRIENDSHIP)))
@@ -529,30 +529,30 @@ void do_animal_friendship(COMMAND_ARGS) {
     }
 
     if(NewSkillSave(ch, target, SKILL_ANIMAL_FRIENDSHIP, 0, IMM_CHARM)) {
-        charge_mana(ch, SKILL_ANIMAL_FRIENDSHIP, FALSE);
+        charge_mana(ch, SKILL_ANIMAL_FRIENDSHIP, false);
         if(!NewSkillSave(target, ch, 0, 0, 0)) {
             act("You try to make friends with $N but get attacked for your efforts!",
-                TRUE,ch,0,target,TO_CHAR);
+                true,ch,0,target,TO_CHAR);
             act("$n puts out $s hands to make friends with $N but gets attacked!",
-                TRUE,ch,0,target,TO_ROOM);
+                true,ch,0,target,TO_ROOM);
             AddHated(target, ch);
             StartFight(ch, target, 0, true);
         } else {
             act ("You try to make friends with $N but are unsuccessful.",
-                 TRUE,ch,0,target,TO_CHAR);
+                 true,ch,0,target,TO_CHAR);
             act ("$n puts out $s hands to make friends with $N but is unsuccessful.",
-                 TRUE,ch,0,target,TO_ROOM);
+                 true,ch,0,target,TO_ROOM);
         }
         LearnFromMistake(ch, SKILL_ANIMAL_FRIENDSHIP, 0); /* No pain...heh */
         WAIT_STATE(ch, PULSE_VIOLENCE*2);
         return;
     }
 
-    charge_mana(ch, SKILL_ANIMAL_FRIENDSHIP, TRUE);
-    act ("You make friends with $N!",TRUE,ch,0,target,TO_CHAR);
-    act ("$n puts out $s hands to make friends with $N and is successful!",TRUE,ch,0,target,TO_ROOM);
+    charge_mana(ch, SKILL_ANIMAL_FRIENDSHIP, true);
+    act ("You make friends with $N!",true,ch,0,target,TO_CHAR);
+    act ("$n puts out $s hands to make friends with $N and is successful!",true,ch,0,target,TO_ROOM);
 
-    MakeCharmed(ch, target, GET_MAX_LEVEL(ch), SKILL_ANIMAL_FRIENDSHIP, 0, FALSE);
+    MakeCharmed(ch, target, GET_MAX_LEVEL(ch), SKILL_ANIMAL_FRIENDSHIP, 0, false);
 
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
@@ -661,7 +661,7 @@ void do_track(COMMAND_ARGS) {
     }
     // Changed to True - already checked unless by spell/imm then we dont
     // need to tell the player they cant do it - Smith
-    else if(!magic_track && can_do(ch, SKILL_HUNT, TRUE) &&
+    else if(!magic_track && can_do(ch, SKILL_HUNT, true) &&
             !ch->skills.empty() &&
             number(1, 100) > GET_SKILL(ch, SKILL_HUNT)) {
         send_to_char("You are unable to find traces of one.\n\r", ch);
@@ -816,7 +816,7 @@ craft_stage	fletchery::stages[] =
             "You find an acceptable branch and begin crafting your arrow.\n\r",
             "$n picks a long, slender branch and begins crafting $s arrow.",
 
-            TRUE
+            true
         },
         {
             PULSE_VIOLENCE,		SKILL_FLETCHERY,	10,
@@ -830,7 +830,7 @@ craft_stage	fletchery::stages[] =
             "You craft a fine arrow.\n\r",
             "$n smoothes the feathers and inspects $s newly made arrow.",
 
-            TRUE
+            true
         },
         {
             0,			0,			0
@@ -840,7 +840,7 @@ craft_stage	fletchery::stages[] =
 void craft_arrow(char_data *ch, const craft_types_t* details) {
     obj_data *obj;
 
-    if (!can_do(ch, SKILL_FLETCHERY, FALSE))
+    if (!can_do(ch, SKILL_FLETCHERY, false))
         return;
 
     if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) {
@@ -915,7 +915,7 @@ craft_stage	bowyery::stages[] =
             "You carefully look around and pick out an appropriate limb.\n\r",
             "$n carefully cuts a long limb from its trunk.",
 
-            TRUE
+            true
         },
 
         {
@@ -930,7 +930,7 @@ craft_stage	bowyery::stages[] =
             "You slowly bend the limb into the proper shape.\n\r",
             "$n smiles broadly as they bend the limb into the proper shape.",
 
-            TRUE
+            true
         },
 
         {
@@ -945,7 +945,7 @@ craft_stage	bowyery::stages[] =
             "You carefully string the bow and admire your craftsmanship!\n\r",
             "$n slowly runs $s hands over the bow, feeling its quality.",
 
-            TRUE
+            true
         },
         {
             0,			0,			0
@@ -953,7 +953,7 @@ craft_stage	bowyery::stages[] =
     };
 
 void craft_bow(char_data *ch, const craft_types_t* details) {
-    if (!can_do(ch, SKILL_BOWYERY, FALSE))
+    if (!can_do(ch, SKILL_BOWYERY, false))
         return;
 
     if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) {

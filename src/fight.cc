@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/08 05:46:42 $
-*  $Revision: 1.287 $
+*  $Author: dwb $
+*  $Date: 2002/11/08 21:55:25 $
+*  $Revision: 1.290 $
 */
 
 #include "system.h"
@@ -42,7 +42,6 @@
 #include "hero.h"
 #include "ringlog.h"
 #include "newsaves.h"
-#include "actor.h"
 #include "skills.h"
 #include "util_mem.h"
 #include "utils.h"
@@ -62,25 +61,21 @@ int BrittleCheck(char_data *ch, int dam);
 int Getw_type(int type);
 int Getw_type(obj_data* obj);
 void MakeScrap(char_data *ch, obj_data *obj, int dam_type);
-int WeaponSpell(char_data *c, char_data *v,
+bool WeaponSpell(char_data *c, char_data *v,
                 int type, obj_data* w);
 int DamagedByAttack(char_data* ch, obj_data *i, int dam_type);
-int DamageItem(char_data *ch, obj_data *o, int num);
+bool DamageItem(char_data *ch, obj_data *o, int num);
 int GetItemDamageType(int type);
 void FireShieldCheck(char_data* ch, char_data* v,
                      int type, int dam);
 void death_exp(char_data* ch, char_data* victim);
-int IsWeaponTooHeavy(char_data *ch, obj_data* wpn);
+bool IsWeaponTooHeavy(char_data *ch, obj_data* wpn);
 int get_speed(char_data* ch);
 void deal_bound(char_data* attacker);
 void deal_binding(char_data* attacker);
 void set_charging(char_data* ch, char_data* targ, int dir);
 void player_attack(char_data* ch, char_data* vict);
 bool player_kill(char_data* vict, char_data* killer);
-
-/* Structures */
-typedef int (*damage_func)(char_data *ch, char_data *v,
-                           int dam, int type, obj_data* wpn);
 
 char PeacefulFlag = 1;
 
@@ -173,65 +168,61 @@ public:
     void		process(int when) {
         char_data*	attacker = FindChar(m_char);
         char_data*	victim = 0;
-        BEGIN_ACTOR(attacker) {
-            room_data*	rp = real_roomp(attacker->in_room);
+        room_data*	rp = real_roomp(attacker->in_room);
 
-            if(!rp) {
-                print_log("combat_func: %s fighting in NULL room.",
-                          GET_IDENT(attacker).c_str());
+        if(!rp) {
+            print_log("combat_func: %s fighting in NULL room.",
+                      GET_IDENT(attacker).c_str());
+            stop_fighting(attacker);
+        } else if(rp->room_flags & PEACEFUL) {
+            print_log("combat_func: %s fighting in PEACEFUL room.",
+                      GET_IDENT(attacker).c_str());
+            stop_fighting(attacker);
+        } else if(attacker->binded_by)
+            deal_bound(attacker);
+        else if(!AWAKE(attacker) || IS_AFFECTED(attacker, AFF_PARALYSIS))
+            stop_fighting(attacker);
+        else if(attacker->binding) {
+            deal_binding(attacker);
+            if ((victim = FindChar(attacker->binding)))
+                OccurToMob(attacker, victim, occurBindAction, 0, NULL );
+        } else if((victim = FindChar(attacker->fighting))) {
+            if(!IS_PC(attacker))
+                DevelopHatred(attacker, victim);
+
+            if(attacker->in_room != victim->in_room) {
+                print_log("%s: found fighting absent opponent %s",
+                          GET_IDENT(attacker).c_str(),
+                          GET_IDENT(victim).c_str());
                 stop_fighting(attacker);
-            } else if(rp->room_flags & PEACEFUL) {
-                print_log("combat_func: %s fighting in PEACEFUL room.",
-                          GET_IDENT(attacker).c_str());
-                stop_fighting(attacker);
-            } else if(attacker->binded_by)
-                deal_bound(attacker);
-            else if(!AWAKE(attacker) || IS_AFFECTED(attacker, AFF_PARALYSIS))
-                stop_fighting(attacker);
-            else if(attacker->binding) {
-                deal_binding(attacker);
-                if ((victim = FindChar(attacker->binding)))
-                    OccurToMob(attacker, victim, occurBindAction, 0, NULL );
-            } else if((victim = FindChar(attacker->fighting))) {
-                if(!IS_PC(attacker))
-                    DevelopHatred(attacker, victim);
+            } else if(GET_POS(attacker) < POSITION_STANDING) {
+                StandUp(attacker);
+            } else if(!OccurToMob(attacker, victim, occurCombat, 0, NULL)) {
+                int			skill = 0;
+                obj_data*	weapon = 0;
 
-                if(attacker->in_room != victim->in_room) {
-                    print_log("%s: found fighting absent opponent %s",
-                              GET_IDENT(attacker).c_str(),
-                              GET_IDENT(victim).c_str());
-                    stop_fighting(attacker);
-                } else if(GET_POS(attacker) < POSITION_STANDING) {
-                    StandUp(attacker);
-                } else if(!OccurToMob(attacker, victim, occurCombat, 0, NULL)) {
-                    int			skill = 0;
-                    obj_data*	weapon = 0;
+                hit(attacker, victim, TYPE_MELEE);
 
-                    hit(attacker, victim, TYPE_MELEE);
-
-                    if((victim = FindChar(attacker->fighting)) &&
-                            (weapon = FindObject(attacker->equipment[WEAR_OFFHAND])) &&
-                            (weapon->type_flag == ITEM_WEAPON) &&
-                            can_do(attacker, SKILL_DUAL_WIELD, true) &&
-                            (skill = GET_SKILL(attacker, SKILL_DUAL_WIELD))) {
-                        if(number(0, MAX_STAT) < (GET_DEX(attacker) * skill / 100)) {
-                            hit(attacker, victim, SKILL_DUAL_WIELD);
-                        } else {
-                            LearnFromMistake(attacker, SKILL_DUAL_WIELD, 0);
-                        }
+                if((victim = FindChar(attacker->fighting)) &&
+                        (weapon = FindObject(attacker->equipment[WEAR_OFFHAND])) &&
+                        (weapon->type_flag == ITEM_WEAPON) &&
+                        can_do(attacker, SKILL_DUAL_WIELD, true) &&
+                        (skill = GET_SKILL(attacker, SKILL_DUAL_WIELD))) {
+                    if(number(0, MAX_STAT) < (GET_DEX(attacker) * skill / 100)) {
+                        hit(attacker, victim, SKILL_DUAL_WIELD);
+                    } else {
+                        LearnFromMistake(attacker, SKILL_DUAL_WIELD, 0);
                     }
                 }
-            } else if((victim = FindAHatee(attacker)) && victim->attackers < 6)
-                hit(attacker, victim, TYPE_MELEE);
-            else if((victim = FindAnAttacker(attacker)) && victim->attackers < 6)
-                hit(attacker, victim, TYPE_MELEE);
-            else			/* nobody left to fight */
-                stop_fighting(attacker);
-        }
-        ACTOR_FAILED {
-             attacker = 0;
-        }
-        END_ACTOR;
+            }
+        } else if((victim = FindAHatee(attacker)) && victim->attackers < 6)
+            hit(attacker, victim, TYPE_MELEE);
+        else if((victim = FindAnAttacker(attacker)) && victim->attackers < 6)
+            hit(attacker, victim, TYPE_MELEE);
+        else			/* nobody left to fight */
+            stop_fighting(attacker);
+
+        attacker = FindChar(m_char);
 
         /* if we're still alive and kicking, schedule us to come back soon */
         if(attacker && attacker->timers[COMBAT_TIMER]) {
@@ -282,28 +273,23 @@ public:
             return;
         }
 
-        BEGIN_ACTOR(charger) {
-            if(charger->in_room == victim->in_room) {
-                stop_charging(charger);
-                act("$n sees $N, and attacks!",
-                    true,charger,0,victim,TO_NOTVICT);
-                act("$n sees you, and attacks!",
-                    true,charger,0,victim,TO_VICT);
-                hit(charger, victim, TYPE_MELEE);
-            } else if(clearpath(charger, charger->in_room, m_dir)) {
-                do_move(charger, "\0", m_dir + 1);
-            } else {
-                stop_charging(charger);
-                act("$n growls and starts searching for $N.",
-                    true, charger, 0, victim, TO_ROOM);
-                SetHunting(charger, victim);
-            }
+        if(charger->in_room == victim->in_room) {
+            stop_charging(charger);
+            act("$n sees $N, and attacks!",
+                true,charger,0,victim,TO_NOTVICT);
+            act("$n sees you, and attacks!",
+                true,charger,0,victim,TO_VICT);
+            hit(charger, victim, TYPE_MELEE);
+        } else if(clearpath(charger, charger->in_room, m_dir)) {
+            do_move(charger, "\0", m_dir + 1);
+        } else {
+            stop_charging(charger);
+            act("$n growls and starts searching for $N.",
+                true, charger, 0, victim, TO_ROOM);
+            SetHunting(charger, victim);
         }
-        ACTOR_FAILED
-        {
-            charger = 0;
-        }
-        END_ACTOR;
+
+        charger = FindChar(m_charger);
 
         if(charger && charger->timers[CHARGE_TIMER])
             queue(next_pulse(next_combat(charger)), true);
@@ -335,13 +321,10 @@ public:
         char_data*	victim = FindChar(m_target);
 
         if(victim) {
-            BEGIN_ACTOR(victim) {
-                damage(victim, victim, 1, TYPE_SUFFERING, NULL);
-                queue(next_pulse(PULSE_PER_MUD_HOUR - 50 +
-                                 number(0, 100)),
-                      true);
-            }
-            END_ACTOR;
+            damage(victim, victim, 1, TYPE_SUFFERING, NULL);
+            queue(next_pulse(PULSE_PER_MUD_HOUR - 50 +
+                             number(0, 100)),
+                  true);
         } else
             delete this;
     }
@@ -710,8 +693,8 @@ void stop_opponents(char_data* ch, int was_room) {
         return;
 
     CHAR_IN_GDLIST(pers, rp->people)
-    if(pers->fighting == ch->Ident())
-        stop_fighting(pers);
+        if(pers->fighting == ch->Ident())
+            stop_fighting(pers);
     END;
 }
 
@@ -1053,10 +1036,9 @@ void raw_kill(char_data *ch) {
     if(IS_PC(ch)) {
         char_data*	pud;
 
-        EACH_CHARACTER(pud) {
+        EACH_CHARACTER(pud) 
             RemHated(pud, ch);
             RemFeared(pud, ch);
-        }
         END;
     }
 
@@ -1102,7 +1084,6 @@ void raw_kill(char_data *ch) {
         // and finally save them to avoid duplication issues
         SaveChar(NULL, ch, AUTO_RENT, true);
 
-        actor_died(ch);
     } else
         extract_char(ch);
 }
@@ -1245,7 +1226,7 @@ char *replace_string(const char *str, const char *weapon, const char *weapon_s) 
         *cp = 0;
     } /* For */
 
-    return(buf);
+    return buf;
 }
 
 
@@ -1401,7 +1382,7 @@ void dam_message(int dam, char_data *ch, char_data *victim,
     act(buf, false, ch, wield, victim, TO_VICT);
 }
 
-int DamCheckDeny(char_data *ch, char_data *victim, int type) {
+bool DamCheckDeny(char_data *ch, char_data *victim, int type) {
     room_data *rp;
 
     if((ch != victim) &&
@@ -1411,22 +1392,22 @@ int DamCheckDeny(char_data *ch, char_data *victim, int type) {
             type != TYPE_SUFFERING) {
         print_log("damage(%d) to %s from %s called in PEACEFUL room",
                   type, GET_REAL_NAME(victim).c_str(), GET_REAL_NAME(ch).c_str());
-        return(true); /* true, they are denied from fighting */
+        return true; /* true, they are denied from fighting */
     }
 
-    return(false);
+    return false;
 }
 
-int DamDetailsOk(char_data *ch, char_data *v, int dam, int type) {
+bool DamDetailsOk(char_data *ch, char_data *v, int dam, int type) {
 
     if(dam < 0)
-        return(false);
+        return false;
 
     if(type != TYPE_RANGEWEAPON && ch->in_room != v->in_room)
-        return(false);
+        return false;
 
     if(type != TYPE_SUFFERING && ch == v)
-        return(false);
+        return false;
 
     if(MOUNTED(ch)) {
         if(MOUNTED(ch) == v->Ident()) {
@@ -1435,7 +1416,7 @@ int DamDetailsOk(char_data *ch, char_data *v, int dam, int type) {
         }
     }
 
-    return(true);
+    return true;
 
 }
 
@@ -1663,7 +1644,7 @@ int DamageTrivia(char_data *ch, char_data *v,
         GET_EXP(v) -= exp;
         if(GET_EXP(v) < 0)
             GET_EXP(v) = 0;
-        return(0);
+        return 0;
     }
 
     dam = PreProcDam(v,type,dam);
@@ -1688,11 +1669,11 @@ int DamageTrivia(char_data *ch, char_data *v,
         }
     }
 
-    return(dam);
+    return dam;
 }
 
 
-int DoDamage(char_data *ch, char_data *v, int dam, int type) {
+void DoDamage(char_data *ch, char_data *v, int dam, int type) {
     if((number(1, 20) == 20) && dam > 0)
         dam *= 2;
 
@@ -1719,7 +1700,6 @@ int DoDamage(char_data *ch, char_data *v, int dam, int type) {
         abort_craft(v);
     }
 
-    return false;
 }
 
 void FireShieldCheck(char_data* ch, char_data* v,
@@ -1896,6 +1876,7 @@ void DamageMessages(char_data *ch, char_data *v, int dam,
             /* chance they fall off */
             RideCheck(v, -dam/2);
         }
+
         char_data* rider;
         if((rider = FindChar(RIDDEN(v)))) {
             /* chance the rider falls off */
@@ -1905,7 +1886,7 @@ void DamageMessages(char_data *ch, char_data *v, int dam,
     }
 }
 
-int LifeSavers(char_data* ch) {
+bool LifeSavers(char_data* ch) {
     room_data* rp = real_roomp(ch->in_room);
 
     if(IS_AFFECTED(ch, AFF_LIFE_PROT)) {
@@ -1946,9 +1927,9 @@ int LifeSavers(char_data* ch) {
             do_look(ch, "", 15);
         }
     } else
-        return 0;
+        return false;
 
-    return 1;
+    return true;
 }
 
 bool DamageEpilog(char_data *ch, char_data *victim, int death_type) {
@@ -2132,9 +2113,7 @@ bool damage(char_data *ch, char_data *victim,
 
     dam = DamageTrivia(ch, victim, dam, attacktype, wpn);
 
-    if(DoDamage(ch, victim, dam, attacktype)) {
-        return true;
-    }
+    DoDamage(ch, victim, dam, attacktype);
 
     DamageMessages(ch, victim, dam, attacktype);
 
@@ -2142,7 +2121,7 @@ bool damage(char_data *ch, char_data *victim,
         return true;
 
     if(DamageEpilog(ch, victim, DEATH_NORMAL))
-        return(true);
+        return true;
 
     return false;		/* not dead */
 }
@@ -2257,17 +2236,17 @@ int Getw_type(int type) {
         break;
     }
 
-    return(w_type);
+    return w_type;
 }
 
-int HitCheckDeny(char_data *ch, char_data *victim, int type) {
+bool HitCheckDeny(char_data *ch, char_data *victim, int type) {
     room_data *rp;
 
     rp = real_roomp(ch->in_room);
     if(rp && rp->room_flags&PEACEFUL) {
         print_log("hit() called in PEACEFUL room [%ld]", ch->in_room);
         stop_fighting(ch);
-        return(true);
+        return true;
     }
 
     if(ch->in_room != victim->in_room) {
@@ -2275,12 +2254,12 @@ int HitCheckDeny(char_data *ch, char_data *victim, int type) {
                   GET_NAME(ch).c_str(), GET_NAME(victim).c_str(),
                   ch->in_room, victim->in_room);
         stop_fighting(ch);
-        return(true);
+        return true;
     }
 
     if(victim->attackers >= 6 && ch->fighting != victim->Ident()) {
         send_to_char("You can't attack them,  no room!\n\r", ch);
-        return(true);
+        return true;
     }
 
     /*
@@ -2292,19 +2271,19 @@ int HitCheckDeny(char_data *ch, char_data *victim, int type) {
     if((ch->attackers >= 6) && (victim->fighting != ch->Ident()) &&
             ch->fighting != victim->Ident()) {
         send_to_char("There are too many other people in the way.\n\r", ch);
-        return(true);
+        return true;
     }
 
     if(victim == ch) {
         if(Hates(ch,victim)) {
             RemHated(ch, victim);
         }
-        return(true);
+        return true;
     }
 
 #if 0
     if(GET_POS(victim) == POSITION_DEAD)
-        return(true);
+        return true;
 #endif
 
     char_data* tmp;
@@ -2312,14 +2291,14 @@ int HitCheckDeny(char_data *ch, char_data *victim, int type) {
         if(!RideCheck(ch, -5)) {
             FallOffMount(ch, tmp);
             Dismount(ch, POSITION_SITTING);
-            return(true);
+            return true;
         }
     } else {
         if((tmp = FindChar(RIDDEN(ch)))) {
             if(!RideCheck(tmp,-10)) {
                 FallOffMount(tmp, ch);
                 ThrowRider(ch, POSITION_SITTING);
-                return(true);
+                return true;
             }
         }
     }
@@ -2329,19 +2308,19 @@ int HitCheckDeny(char_data *ch, char_data *victim, int type) {
                 (GET_MAX_MOVE(ch) < -10 || GET_MOVE(ch) < -10)) {
             send_to_char("You are too exhausted to fight any more.\n\r",ch);
             stop_fighting(ch);
-            return(true);
+            return true;
         } else if(GET_MOVE(ch) < -30 || GET_MAX_MOVE(ch) < -30) {
             send_to_char("You are too exhausted to fight any more.\n\r",ch);
             stop_fighting(ch);
-            return(true);
+            return true;
         }
     }
 
-    return(false);
+    return false;
 
 }
 
-int IsWeaponTooHeavy(char_data *ch, obj_data* wpn) {
+bool IsWeaponTooHeavy(char_data *ch, obj_data* wpn) {
     return (0 != wpn &&
 	    GET_OBJ_WEIGHT(wpn) > str_app[GET_STR(ch)].wield_w);
 }
@@ -2374,7 +2353,7 @@ int CalcThaco(char_data *ch, obj_data* wpn) {
     if(IS_SET(ch->affected_by, AFF_BLIND))
         calc_thaco += 4;
 
-    return(calc_thaco);
+    return calc_thaco;
 }
 
 /*
@@ -2387,7 +2366,7 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco) {
 
     if(!AWAKE(victim) || IS_AFFECTED(victim, AFF_PARALYSIS) ||
             affected_by_spell(victim, SPELL_WEB))
-        return (2);
+        return 2;
 
     if(IS_AFFECTED(victim,AFF_ILLUSION) &&
             !IS_AFFECTED(ch, AFF_TRUE_SIGHT) &&
@@ -2404,7 +2383,7 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco) {
             act("$N's blow lands on an illusion of $n.",false,victim,0,ch,TO_NOTVICT);
             act("$N's blow lands on an illusion.",false,victim,0,ch,TO_CHAR);
             act("Your blow lands on an illusion of $n.",false,victim,0,ch,TO_VICT);
-            return (1);
+            return 1;
         }
     }
 
@@ -2416,7 +2395,7 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco) {
             act("$n squirts around $N's big, clumsy attack!",false,victim,0,ch,TO_NOTVICT);
             act("You quickly scoot out of the way of $N's big, clumsy swipe!",false,victim,0,ch,TO_CHAR);
             act("That little shit $n quickly scoots out of the way of your swing!",false,victim,0,ch,TO_VICT);
-            return (1);
+            return 1;
         }
 
     if(IS_SET(victim->affected_by, AFF_BLIND))
@@ -2429,7 +2408,7 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco) {
     victim_ac = GET_AC(victim);
     victim_ac /= 10;
     if(diceroll<30 && (diceroll==1 || (calc_thaco-diceroll)>victim_ac))
-        return(0); /* missed */
+        return 0; /* missed */
     else {
         double dodge = 0.;
 
@@ -2455,12 +2434,12 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco) {
             act("$n dodges $N's blow.", false, victim, 0, ch, TO_NOTVICT);
             act("You dodge $N's blow.", false, victim, 0, ch, TO_CHAR);
             act("$n dodges your blow.", false, victim, 0, ch, TO_VICT);
-            return(1);
+            return 1;
         } else if(number(1,10) <= 3)
             LearnFromMistake(victim, SKILL_DODGE, 0);
     }
 
-    return(2);
+    return 2;
 }
 
 void MissVictim(char_data *ch, char_data *v, int type,
@@ -2578,11 +2557,11 @@ int GetWeaponDam(char_data *ch, char_data *v,
     dam *= 1 + (POSITION_STANDING - GET_POS(v)) / 3;
 
     if(GET_POS(v) <= POSITION_DEAD)
-        return(0);
+        return 0;
 
     dam = max(1, dam);  /* Not less than 0 damage */
 
-    return(dam);
+    return dam;
 
 }
 
@@ -2873,7 +2852,7 @@ int BrittleCheck(char_data *ch, int dam) {
     obj_data *obj;
 
     if(dam <= 0)
-        return(false);
+        return false;
 
     if((obj=FindObject(ch->equipment[WEAR_ONHAND]))) {
         if(IS_OBJ_STAT(obj, ITEM_BRITTLE)) {
@@ -2887,7 +2866,7 @@ int BrittleCheck(char_data *ch, int dam) {
                              OBJ_SHORT(obj).c_str());
                     obj_to_room(obj,ch->in_room);
                 }
-                return(true);
+                return true;
             }
         }
     }
@@ -3010,7 +2989,7 @@ int PreProcDam(char_data *ch, int type, int dam) {
         break;
 
     default:
-        return(dam);
+        return dam;
         break;
     }
 
@@ -3045,11 +3024,11 @@ bool DamageOneItem(char_data *ch, int dam_type, obj_data *obj) {
         print_ch(ch, "%s is %s.\n\r",OBJS(obj, ch).c_str(),
                  ItemDamType[dam_type-1]);
         if(num == -1)		/* destroy object*/
-            return(true);
+            return true;
         else if(DamageItem(ch, obj, num))
-            return(true);
+            return true;
     }
-    return(false);
+    return false;
 
 }
 
@@ -3064,15 +3043,15 @@ void MakeScrap(char_data *ch, obj_data *obj, int dam_type) {
             act("The contents of $p spill out.",true,ch,obj,0,TO_ROOM);
 
             OBJ_IN_GDLIST(obj2, obj->contains)
-            if(DamageOneItem(ch, dam_type, obj2))
-                MakeScrap(ch, obj2, dam_type);
-            else {
-                act("$p falls to the ground.",true,ch,obj2,0,TO_CHAR);
-                act("$p falls to the ground.",true,ch,obj2,0,TO_ROOM);
+                if(DamageOneItem(ch, dam_type, obj2))
+                    MakeScrap(ch, obj2, dam_type);
+                else {
+                    act("$p falls to the ground.",true,ch,obj2,0,TO_CHAR);
+                    act("$p falls to the ground.",true,ch,obj2,0,TO_ROOM);
 
-                obj_from_obj(obj2);
-                obj_to_room(obj2, ch->in_room);
-            }
+                    obj_from_obj(obj2);
+                    obj_to_room(obj2, ch->in_room);
+                }
             END;
         }
     }
@@ -3128,15 +3107,15 @@ void DamageAllStuff(char_data *ch, int dam_type) {
 
     /* inventory */
     OBJ_IN_GDLIST(obj, ch->carrying)
-    if(obj->item_number >= 0) {
-        if(DamageOneItem(ch, dam_type, obj)) {
-            MakeScrap(ch, obj, dam_type);
+        if(obj->item_number >= 0) {
+            if(DamageOneItem(ch, dam_type, obj)) {
+                MakeScrap(ch, obj, dam_type);
+            }
         }
-    }
     END;
 }
 
-int DamageItem(char_data *ch, obj_data *o, int num) {
+bool DamageItem(char_data *ch, obj_data *o, int num) {
     /*  damage weapons or armor */
     if(ITEM_TYPE(o) == ITEM_ARMOR) {
         ch->armor += apply_ac(o);
@@ -3154,7 +3133,7 @@ int DamageItem(char_data *ch, obj_data *o, int num) {
     return false;
 }
 
-int ItemSave(char_data* ch, obj_data *i, int dam_type) {
+bool ItemSave(char_data* ch, obj_data *i, int dam_type) {
     int num, tries;
 
     if(IsImmune(ch, damage_immunities[dam_type]))
@@ -3164,7 +3143,7 @@ int ItemSave(char_data* ch, obj_data *i, int dam_type) {
         return true;
 
     if(IS_OBJ_STAT(i,ITEM_BRITTLE))
-        return(false);
+        return false;
 
     tries = 1;
     if(IsResist(ch, damage_immunities[dam_type]))
@@ -3179,7 +3158,7 @@ int ItemSave(char_data* ch, obj_data *i, int dam_type) {
         if(num <= 1)
             continue;
         if(num >= 20)
-            return(true);
+            return true;
 
         for(unsigned int j=0; j<i->affected.size(); j++) {
             if((i->affected[j].location == APPLY_SAVING_SPELL) ||
@@ -3202,10 +3181,10 @@ int ItemSave(char_data* ch, obj_data *i, int dam_type) {
         if(num <= 1)
             continue;
         if(num >= 20)
-            return(true);
+            return true;
 
         if(num >= ItemSaveThrows[(int)GET_ITEM_TYPE(i)-1][dam_type-1])
-            return(true);
+            return true;
     }
 
     return false;
@@ -3220,14 +3199,14 @@ int DamagedByAttack(char_data* ch, obj_data *i, int dam_type) {
         while (!ItemSave(ch, i, dam_type)) {
             num+=1;
             if(num > 75)
-                return(num);  /* 10+ ac points = !destroyed */
+                return num;  /* 10+ ac points = !destroyed */
         }
-        return(num);
+        return num;
     } else {
         if(ItemSave(ch, i, dam_type)) {
-            return(0);
+            return 0;
         } else {
-            return(-1);
+            return -1;
         }
     }
 }
@@ -3428,7 +3407,7 @@ int GetItemDamageType(int type) {
     case SPELL_LAVA_STORM:
     case SPELL_FIRE_BREATH:
     case SPELL_FIRESHIELD:
-        return(FIRE_DAMAGE);
+        return FIRE_DAMAGE;
         break;
 
     case SPELL_CALL_LIGHTNING:
@@ -3437,15 +3416,15 @@ int GetItemDamageType(int type) {
     case SPELL_ELECTRIC_FIRE:
     case SPELL_CHAIN_ELECTROCUTION:
     case SPELL_LIGHTNING_BREATH:
-        return(ELEC_DAMAGE);
+        return ELEC_DAMAGE;
         break;
 
     case SPELL_ACID_BLAST:
     case SPELL_ACID_RAIN:
     case SPELL_ACID_BREATH:
-        return(ACID_DAMAGE);
+        return ACID_DAMAGE;
     default:
-        return(0);
+        return 0;
         break;
     }
 
@@ -3456,7 +3435,7 @@ int SkipImmortals(char_data *v, char_data* ch, int amnt) {
 }
 
 
-int WeaponSpell(char_data *c, char_data *v,
+bool WeaponSpell(char_data *c, char_data *v,
                 int type, obj_data* w) {
     int num;
 
@@ -3526,10 +3505,10 @@ bool sneak_test (char_data *looker, char_data *ch) {
     int i;
 
     if(!IS_AFFECTED(ch, AFF_SNEAK))
-        return (false);
+        return false;
 
     if(IS_AFFECTED(looker, AFF_GREAT_SIGHT))
-        return (false);
+        return false;
 
     if(ch->skills.empty())
         i = number (50, 90);
@@ -3537,9 +3516,9 @@ bool sneak_test (char_data *looker, char_data *ch) {
         i = GET_SKILL(ch, SKILL_SNEAK);
 
     if(i < number(1,101))
-        return (false);
+        return false;
 
-    return (true);
+    return true;
 }
 
 char_data *FindVictim(char_data *ch, bool metaAgg) {
@@ -3554,7 +3533,7 @@ char_data *FindVictim(char_data *ch, bool metaAgg) {
 
     /* if we aren't in a room, obviously no other victims */
     if(!(rp = real_roomp(ch->in_room)))
-        return (NULL);
+        return NULL;
 
     /* if we're the only one in the room, don't bother */
     if(rp->mob_count <= 1)
@@ -3567,7 +3546,7 @@ char_data *FindVictim(char_data *ch, bool metaAgg) {
     /* if we aren't aggressive punt */
     if(IS_PC(ch) || !IS_SET(ch->mob_act, ACT_AGGRESSIVE) ||
             IS_AFFECTED(ch, AFF_CHARM))
-        return (NULL);
+        return NULL;
 
     /* if we don't have special vision and rooms dark, punt */
     if(!IS_AFFECTED(ch, AFF_TRUE_SIGHT | AFF_GREAT_SIGHT | AFF_INFRAVISION)
@@ -3603,7 +3582,7 @@ char_data *FindVictim(char_data *ch, bool metaAgg) {
     }
 
     // loop over everybody in the room and pick a likely suspect
-    CHAR_IN_GDLIST(tmp_ch, rp->people) {
+    CHAR_IN_GDLIST(tmp_ch, rp->people) 
         // skip if it's ourselves or in our group
         if(tmp_ch == ch || in_group(ch, tmp_ch))
             continue;
@@ -3638,7 +3617,7 @@ char_data *FindVictim(char_data *ch, bool metaAgg) {
 
         /* beat on the annoying guy first */
         if(IS_SET(tmp_ch->mob_act, ACT_ANNOYING))
-            return (tmp_ch);
+            return tmp_ch;
 
         // if they're masq'ed and we aren't undead ignore them
         if(IS_AFFECTED(tmp_ch, AFF_MASQUERADE) && !IsUndead(ch))
@@ -3684,10 +3663,9 @@ char_data *FindVictim(char_data *ch, bool metaAgg) {
             total = tmp_total;
             vict = tmp_ch;
         }
-    }
     END;
 
-    return IS_SET(ch->mob_act, ACT_WIMPY) ? 0 : vict;
+    return IS_SET(ch->mob_act, ACT_WIMPY) ? NULL : vict;
 }
 
 char_data *FindAnAttacker(char_data *ch) {
@@ -3697,7 +3675,7 @@ char_data *FindAnAttacker(char_data *ch) {
     int fjump, cjump, mjump, tjump=0;
 
     if(ch->in_room<0)
-        return (NULL);
+        return NULL;
 
     /* if we're already fighting somebody use them */
     if((vict = FindChar(ch->fighting)))
@@ -3733,47 +3711,47 @@ char_data *FindAnAttacker(char_data *ch) {
 
     /* loop through those in the room */
     CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
-    if(tmp_ch->fighting==ch->Ident() && tmp_ch!=ch) {
+        if(tmp_ch->fighting==ch->Ident() && tmp_ch!=ch) {
 
-        /* priority to those with aggressive set */
-        if(IS_SET(tmp_ch->flags, PLR_AGGR))
-            return(tmp_ch);
+           /* priority to those with aggressive set */
+            if(IS_SET(tmp_ch->flags, PLR_AGGR))
+                return tmp_ch;
 
-        ftot=ttot=ctot=mtot=0;
+            ftot=ttot=ctot=mtot=0;
 
-        /* set up vals for our victim to compare to others in the room */
-        vict=tmp_ch;
-        if(HasClass(tmp_ch, CLASS_WARRIOR) ||
-                HasClass(tmp_ch, CLASS_PALADIN))
-            ftot=2;
-        else if(HasClass(tmp_ch, CLASS_RANGER) ||
-                HasClass(tmp_ch, CLASS_BARD))
-            ftot=1;
-
-        if(HasClass(tmp_ch, CLASS_CLERIC))
-            ctot=1;
-
-        if(HasClass(tmp_ch,CLASS_MAGIC_USER) ||
-                HasClass(tmp_ch,CLASS_PSI))
-            mtot=2;
-        else if(HasClass(tmp_ch,CLASS_SHIFTER) ||
-                HasClass(tmp_ch,CLASS_DRUID))
-            mtot=1;
-
-        if(HasClass(tmp_ch, CLASS_THIEF))
-            ttot=1;
-
-        tmp_total=(fjump*ftot)+(cjump*ctot)+(tjump*ttot)+(mjump*mtot);
-
-        /* do we have a better candidate? */
-        if( tmp_total>=total) {
-            total=tmp_total;
+            /* set up vals for our victim to compare to others in the room */
             vict=tmp_ch;
+           if(HasClass(tmp_ch, CLASS_WARRIOR) ||
+                    HasClass(tmp_ch, CLASS_PALADIN))
+                ftot=2;
+            else if(HasClass(tmp_ch, CLASS_RANGER) ||
+                    HasClass(tmp_ch, CLASS_BARD))
+                ftot=1;
+
+            if(HasClass(tmp_ch, CLASS_CLERIC))
+                ctot=1;
+
+            if(HasClass(tmp_ch,CLASS_MAGIC_USER) ||
+                    HasClass(tmp_ch,CLASS_PSI))
+                mtot=2;
+            else if(HasClass(tmp_ch,CLASS_SHIFTER) ||
+                    HasClass(tmp_ch,CLASS_DRUID))
+                mtot=1;
+
+            if(HasClass(tmp_ch, CLASS_THIEF))
+                ttot=1;
+
+            tmp_total=(fjump*ftot)+(cjump*ctot)+(tjump*ttot)+(mjump*mtot);
+
+            /* do we have a better candidate? */
+            if( tmp_total>=total) {
+                total=tmp_total;
+                vict=tmp_ch;
+            }
         }
-    }
     END;
 
-    return(vict);
+    return vict;
 }
 
 void player_attack(char_data* ch, char_data* vict) {

@@ -5,9 +5,9 @@
 *
 *  Usage: contains functions ns lookup and ident
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:57 $
+*  $Revision: 1.28 $
 **************************************************************************/
 
 #include "system.h"
@@ -41,16 +41,16 @@
 
 extern int port;
 
-extern int	name_server_died(process_t* proc);
-extern int	name_server_input(process_t* proc, char* buf, int len);
-extern int	name_server_error(process_t* proc, char* buf, int len);
+extern void	name_server_died(process_t* proc);
+extern void	name_server_input(process_t* proc, char* buf, int len);
+extern void	name_server_error(process_t* proc, char* buf, int len);
 extern void	finish_name_server(descriptor_data* desc);
 extern void	printhost(in_addr* addr, char* buf);
 extern void	printhostaddr(in_addr* addr, char* buf);
 
 extern descriptor_data*	find_ns_desc(process_t* proc);
 
-int name_server_died(process_t* proc) {
+void name_server_died(process_t* proc) {
     descriptor_data *d;
 
     if (proc->status) {
@@ -60,7 +60,6 @@ int name_server_died(process_t* proc) {
     if((d = find_ns_desc(proc)) != NULL)
         finish_name_server(d);
 
-    return 0;
 }
 
 
@@ -121,7 +120,7 @@ void finish_name_server(descriptor_data* desc) {
 }
 
 
-int name_server_input(process_t* proc, char* buf, int len) {
+void name_server_input(process_t* proc, char* buf, int len) {
     descriptor_data *d;
 
     if(buf)
@@ -132,11 +131,10 @@ int name_server_input(process_t* proc, char* buf, int len) {
 
         finish_name_server(d);
     }
-    return 0;
 }
 
 
-int name_server_error(process_t* proc, char* buf, int len) {
+void name_server_error(process_t* proc, char* buf, int len) {
     descriptor_data*	d;
 
     buf[len - 1] = 0;
@@ -145,19 +143,17 @@ int name_server_error(process_t* proc, char* buf, int len) {
     if((d = find_ns_desc(proc)) != NULL)
         finish_name_server(d);
 
-    return 0;
 }
 
 descriptor_data*	find_ns_desc(process_t* proc) {
     descriptor_data*	d;
 
-    EACH_DESCRIPTOR(d) {
+    EACH_DESCRIPTOR(d) 
         if (d->ns_proc == proc)
             return d;
-    }
     END;
 
-    return 0;
+    return NULL;
 }
 
 /* print an internet host address prettily */

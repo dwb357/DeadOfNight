@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 23:03:31 $
-*  $Revision: 1.43 $
+*  $Date: 2002/11/08 19:21:24 $
+*  $Revision: 1.44 $
 */
 #include "system.h"
 
@@ -62,9 +62,9 @@ womb_states_t	womb_states;
 void		add_womb(char_data* ch);
 void		remove_womb(char_data* ch);
 
-int		womb_huh(char_data* ch, const char* cmd);
+bool		womb_huh(char_data* ch, const char* cmd);
 void		womb_fetuses(char_data* ch);
-int		womb_quit(char_data* ch);
+bool		womb_quit(char_data* ch);
 
 void		womb_class(char_data* ch, const char* cmd);
 void		womb_race(char_data* ch, const char* cmd);
@@ -72,7 +72,7 @@ void		womb_sex(char_data* ch, const char* cmd);
 void		womb_done(char_data* ch, const char* cmd);
 void		womb_status(char_data* ch);
 
-int womb(room_data* targ, char_data *ch,
+bool womb(room_data* targ, char_data *ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     switch(type) {
 
@@ -120,7 +120,7 @@ int womb(room_data* targ, char_data *ch,
         switch(cmd) {
         case 59:		// list
             womb_fetuses(ch);
-            return 1;
+            return true;
             break;
 
         case 73:		// quit, don't save if they aren't complete!
@@ -130,11 +130,11 @@ int womb(room_data* targ, char_data *ch,
         case 7:			// enter
         case 103:		// leave
             womb_done(ch, (const char*) arg);
-            return 1;
+            return true;
         }
     }
 
-    return 0;
+    return false;
 }
 
 void add_womb(char_data* ch) {
@@ -148,7 +148,7 @@ void remove_womb(char_data* ch) {
         womb_states.erase(it);
 }
 
-int womb_huh(char_data* ch, const char* cmd) {
+bool womb_huh(char_data* ch, const char* cmd) {
     char	com[MAX_STRING_LENGTH];
 
     cmd = one_argument(cmd, com);
@@ -162,11 +162,11 @@ int womb_huh(char_data* ch, const char* cmd) {
     else if(is_abbrev(com, "done"))
         womb_done(ch, cmd);
     else
-        return 0;
+        return false;
 
     womb_status(ch);
 
-    return 1;
+    return true;
 }
 
 void womb_fetuses(char_data* ch) {
@@ -189,7 +189,7 @@ void womb_fetuses(char_data* ch) {
     }
 }
 
-int womb_quit(char_data* ch) {
+bool womb_quit(char_data* ch) {
     connected--;
     descriptor_data* tmp_desc = FindDescriptor(ch->desc);
     if (tmp_desc) {
@@ -202,7 +202,7 @@ int womb_quit(char_data* ch) {
 
     extract_char(ch);
 
-    return 1;
+    return true;
 }
 
 
@@ -341,7 +341,7 @@ void womb_done(char_data* ch, const char* cmd) {
             print_ch(ch,
                      "You've been granted %d exp, go to your guild and gain\n\r", GET_EXP(ch));
 
-        SaveChar(NULL, ch, AUTO_RENT, TRUE);
+        SaveChar(NULL, ch, AUTO_RENT, true);
 
         char_to_world(ch);
         char_to_room(ch, ROOM_PORTAL);

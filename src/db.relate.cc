@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/03 01:12:03 $
-*  $Revision: 1.66 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:18 $
+*  $Revision: 1.67 $
  */
 
 #include "system.h"
@@ -181,7 +181,7 @@ void raw_equip(char_data* ch, obj_data* obj, int pos)
 
     for(unsigned int j=0; j<obj->affected.size(); j++)
 	ch->affect_modify(obj->affected[j].location,
-			  obj->affected[j].modifier, 0, TRUE);
+			  obj->affected[j].modifier, 0, true);
 
     if (GET_ITEM_TYPE(obj) == ITEM_WEAPON &&
         IS_NPC(ch) &&

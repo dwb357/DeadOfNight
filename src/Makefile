@@ -2,8 +2,8 @@
 # Copr. 1994-2002 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 2002/11/06 17:42:33 $
-#  $Revision: 1.114 $
+#  $Date: 2002/11/06 19:24:19 $
+#  $Revision: 1.115 $
 #
 
 ifndef gcc3
@@ -145,7 +145,6 @@ FILES_c =  \
 ## headers
 FILES_h = \
 	act.h \
-	actor.h \
 	area.h \
 	board.h \
 	channels.h \
@@ -164,7 +163,6 @@ FILES_h = \
 	find.h \
 	gdbm_helper.h \
 	handler.h \
-	heap.h \
 	hero.h \
 	interp.h \
 	legend.h \
@@ -213,7 +211,6 @@ FILES_h = \
 	values.h \
 	weather.h \
 	whod.h \
-	wizlist.h \
         vnum.h \
 	CAliases.h \
 	CGuild.h \

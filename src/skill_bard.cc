@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:05:00 $
+*  $Revision: 1.78 $
 */
 #include "system.h"
 
@@ -423,11 +423,11 @@ void SongInfo::sing(char_data* ch, const char* args) {
 
     // tell the room ALL about it
     send_to_char("You sing a bardic tale.\n\r", ch);
-    act("$n begins a bardic tale.", FALSE, ch, NULL, NULL, TO_ROOM);
+    act("$n begins a bardic tale.", false, ch, NULL, NULL, TO_ROOM);
 
     // finally, if it's an aggressive song, warn the zone
     if(targets & TAR_VIOLENT)
-        act("Bardic tunes fill the air.", FALSE, ch, NULL, NULL, ACT_TO_ZONE);
+        act("Bardic tunes fill the air.", false, ch, NULL, NULL, ACT_TO_ZONE);
 
     // create the periodic event which will actually do the singing.
     // Note that unlike normal events, we fire songs off with a
@@ -588,8 +588,8 @@ void bardic_event_t::process(int now) {
     // SILENCE squashes active songs
     if( room ) {
         if( IS_SET( room->room_flags, SILENCE ) ) {
-            act("You try to sing, but nothing comes out.", FALSE, ch, NULL, NULL, TO_CHAR);
-            act("$n mouthes the words to a song.", FALSE, ch, NULL, NULL, TO_ROOM);
+            act("You try to sing, but nothing comes out.", false, ch, NULL, NULL, TO_CHAR);
+            act("$n mouthes the words to a song.", false, ch, NULL, NULL, TO_ROOM);
             delete this;
             return;
         }
@@ -666,8 +666,8 @@ void bardic_event_t::process(int now) {
 
     // sing it baby!
     if(*line) {
-        act("You sing '$T'", FALSE, ch, NULL, (char*) line, TO_CHAR);
-        act("$n sings '$T'", FALSE, ch, NULL, (char*) line, TO_ROOM);
+        act("You sing '$T'", false, ch, NULL, (char*) line, TO_CHAR);
+        act("$n sings '$T'", false, ch, NULL, (char*) line, TO_ROOM);
     }
 
     // take the affect if it's supposed to happen now, if they've
@@ -699,7 +699,7 @@ void bardic_event_t::process(int now) {
         WAIT_STATE(ch, m_song->tempo);
 
     // requeue to sing the next line
-    queue(next_pulse(m_song->tempo), TRUE);
+    queue(next_pulse(m_song->tempo), true);
 }
 
 
@@ -734,7 +734,7 @@ void song_affect::process(int now) {
 // refresh by requeueing us an appropriate period of time later
 void song_affect::requeue(void) {
     event_t::cancel();			// NOTE: bypass wearoff
-    queue(next_pulse(duration()), TRUE);
+    queue(next_pulse(duration()), true);
 }
 
 
@@ -823,30 +823,30 @@ public:
 
         char_to_room(mob, ch->in_room);
 
-        act("$N suddenly appears in the room.", FALSE, ch, 0, mob, TO_ROOM);
-        act("$N suddenly appears in the room.", FALSE, ch, 0, mob, TO_CHAR);
+        act("$N suddenly appears in the room.", false, ch, 0, mob, TO_ROOM);
+        act("$N suddenly appears in the room.", false, ch, 0, mob, TO_CHAR);
 
-        MakeCharmed(ch, mob, level, SONG_SUGAR_PLUM, -4, TRUE);
+        MakeCharmed(ch, mob, level, SONG_SUGAR_PLUM, -4, true);
 
         mob->exp = 0;
     }
 
     int logic (char_data* ch, char_data *vict ) {
         if( !IS_DARK( ch->in_room ) )
-            return (0);
+            return 0;
 
         if( IS_AFFECTED(ch, AFF_INFRAVISION ) ||
                 IS_AFFECTED( ch, AFF_GREAT_SIGHT ) ||
                 IS_AFFECTED( ch, AFF_TRUE_SIGHT ) )
-            return (0);
+            return 0;
 
         if( ch->timers[SING_TIMER] )
-            return (0);
+            return 0;
 
         if( !has_instrument( ch, 0) )
-            return (1);
+            return 1;
 
-        return (2);
+        return 2;
     }
 
     void pre_call (char_data* ch, char_data *vict ) {
@@ -893,7 +893,7 @@ public:
             send_to_char("You feel refreshed.\n\r", victim);
 #if 0
             // this is really spammy perhaps, let's leave it out for now
-            act("$n feels refreshed.",TRUE, victim, 0, 0, TO_ROOM);
+            act("$n feels refreshed.",true, victim, 0, 0, TO_ROOM);
 #endif
 
             use_move(victim, -dam);
@@ -909,18 +909,18 @@ public:
     int logic (char_data* ch, char_data *vict ) {
         // already singing, don't even try to sing more
         if( ch->timers[SING_TIMER] )
-            return (0);
+            return 0;
         // if we're already full, don't sing
         if( GET_MOVE(ch) >= (GET_MAX_MOVE(ch)*10)/11 )
-            return (0);
+            return 0;
         // if we're using an instrument, YAY
         if( has_instrument( ch, 0 ) )
-            return (2);
+            return 2;
         // if we have acapella, that'll do too.. but we don't like it!
         if( can_do(ch, SKILL_ACAPPELLA, true) )
-            return (1);
+            return 1;
         // no instrument, no acapella.. tough luck for us
-        return (0);
+        return 0;
     }
 
     void pre_call (char_data* ch, char_data *vict ) {
@@ -954,7 +954,7 @@ public:
 
         send_to_char("The lullaby puts you to sleep.\n\r", victim);
         act("$n lets out a big yawn and goes to sleep.",
-            TRUE,victim,0,0,TO_ROOM);
+            true,victim,0,0,TO_ROOM);
         SET_POS(victim, POSITION_SLEEPING);
 
         if(victim->fighting == ch->Ident())
@@ -1020,43 +1020,43 @@ char_data*	RandomOpponent(char_data* ch, char_data* cont) {
 
     points = 0;
     CHAR_IN_GDLIST(victim, rp->people)
-    if(!can_attack(ch, victim) ||
-            victim == cont ||
-            in_group(victim, cont))
-        continue;
+        if(!can_attack(ch, victim) ||
+                victim == cont ||
+                in_group(victim, cont))
+            continue;
 
-    // this guy would work
-    points++;
-
-    // this guy's annoying he gets an extra chance
-    if(IS_SET(victim->mob_act, ACT_ANNOYING))
+        // this guy would work
         points++;
 
-    // this guy's not paying attention
-    if(!AWAKE(victim))
-        points++;
+        // this guy's annoying he gets an extra chance
+        if(IS_SET(victim->mob_act, ACT_ANNOYING))
+            points++;
+
+        // this guy's not paying attention
+        if(!AWAKE(victim))
+            points++;
     END;
 
     points = number(0, points);
     CHAR_IN_GDLIST(victim, rp->people)
-    if(!can_attack(ch, victim) ||
-            victim == cont ||
-            in_group(victim, cont))
-        continue;
+        if(!can_attack(ch, victim) ||
+                victim == cont ||
+                in_group(victim, cont))
+            continue;
 
-    // this guy would work
-    points--;
-
-    // this guy's annoying he gets an extra chance
-    if(IS_SET(victim->mob_act, ACT_ANNOYING))
+        // this guy would work
         points--;
 
-    // this guy's not paying attention
-    if(!AWAKE(victim))
-        points--;
+        // this guy's annoying he gets an extra chance
+        if(IS_SET(victim->mob_act, ACT_ANNOYING))
+            points--;
 
-    if(points <= 0)
-        return victim;
+        // this guy's not paying attention
+        if(!AWAKE(victim))
+            points--;
+
+        if(points <= 0)
+            return victim;
     END;
 
     return NULL;
@@ -1086,14 +1086,18 @@ public:
 
         if(!FIGHTING(victim) && (opp = RandomOpponent(victim, ch))) {
             act("Suddenly enraged you pounce on $N.",
-                FALSE, victim, NULL, opp, TO_CHAR);
+                false, victim, NULL, opp, TO_CHAR);
             act("$N's eyes fill with rage as they attack you.",
-                FALSE, opp, NULL, victim, TO_CHAR);
+                false, opp, NULL, victim, TO_CHAR);
             act("$n's eyes fill with rage as they attack $N.",
-                FALSE, victim, NULL, opp, TO_ROOM);
+                false, victim, NULL, opp, TO_ROOM);
 
             player_attack(ch, victim);
-            // PATTACK BUG
+            // FIXME: PATTACK BUG - solution something like
+//            player_attack(opp, victim);
+//            player_attack(victim, opp);
+            // except player_attack checks and the second one wont be
+            // set.
             StartFight(victim, opp, false, false);
         }
     }
@@ -1153,7 +1157,7 @@ public:
 
         // start the fight immediately
         player_attack(ch, victim);
-        // PATTACK BUG
+        // FIXME: PATTACK BUG - soluton same as erik.
         StartFight(victim, opp, false, false);
     }
 };
@@ -1168,7 +1172,7 @@ public:
 
     virtual void cast(SPELL_CLASS_CAST_ARGS) {
         act("$n passes out food and wine and there's a party!",
-            TRUE, ch, NULL, NULL, TO_ROOM);
+            true, ch, NULL, NULL, TO_ROOM);
         send_to_char("You get everybody drunk!\n\r", ch);
 
         SongInfo::cast(level, ch, arg, type, target);
@@ -1248,11 +1252,11 @@ public:
         }
 
         act("$n disappears in a puff of smoke!",
-            TRUE, victim, 0, 0, TO_ROOM);
+            true, victim, 0, 0, TO_ROOM);
         char_from_room(victim);
         char_to_room(victim, room);
         act("$n suddenly appears in a puff of smoke!",
-            TRUE, victim, 0, 0, TO_ROOM);
+            true, victim, 0, 0, TO_ROOM);
 
         do_look(victim, "",15);
     }
@@ -1290,7 +1294,7 @@ public:
 
     virtual void cast(SPELL_CLASS_CAST_ARGS) {
         act("The soothing tunes of $n seem to be healing wounds.",
-            FALSE, ch, NULL, NULL, TO_ROOM);
+            false, ch, NULL, NULL, TO_ROOM);
         send_to_char("You heal their wounds!\n\r", ch);
 
         SongInfo::cast(level, ch, arg, type, target);
@@ -1306,10 +1310,10 @@ public:
         if(GET_HIT(victim) < GET_MAX_HIT(victim)) {
             if(victim == ch)
                 act("The soothing tunes heal your wounds.",
-                    FALSE, ch, 0, victim, TO_VICT);
+                    false, ch, 0, victim, TO_VICT);
             else
                 act("The soothing tunes of $n heal your wounds.",
-                    FALSE, ch, 0, victim, TO_VICT);
+                    false, ch, 0, victim, TO_VICT);
 
             use_hp(victim, -hp);
             update_pos(victim);
@@ -1329,18 +1333,18 @@ public:
     int logic (char_data* ch, char_data *vict ) {
         // already singing, don't even try to sing more
         if( ch->timers[SING_TIMER] )
-            return (0);
+            return 0;
         // if we're already full, don't sing
         if( GET_HIT(ch) >= (GET_MAX_HIT(ch)*10)/11 )
-            return (0);
+            return 0;
         // if we're using an instrument, YAY
         if( has_instrument( ch, 0 ) )
-            return (2);
+            return 2;
         // if we have acapella, that'll do too, but we don't like it!
         if( can_do(ch, SKILL_ACAPPELLA, true) )
-            return (1);
+            return 1;
         // no instrument, no acapella.. tough luck for us
-        return (0);
+        return 0;
     }
 
     void pre_call (char_data* ch, char_data *vict ) {
@@ -1412,18 +1416,18 @@ public:
     int logic (char_data* ch, char_data *vict ) {
         // already singing, don't even try to sing more
         if( ch->timers[SING_TIMER] )
-            return (0);
+            return 0;
         // already have the affect, no point in spam
         if( affected_by_spell( ch, SONG_WAR ) )
-            return (0);
+            return 0;
         // if we're using a percussion instrument, YAY
         if( has_instrument( ch, INSTRUMENT_PERCUSSION ) )
-            return (3);
+            return 3;
         // if we have acapella, that'll do too
         if( can_do(ch, SKILL_ACAPPELLA, true) )
-            return (3);
+            return 3;
         // no instrument, no acapella.. tough luck for us
-        return (0);
+        return 0;
     }
 
     void pre_call (char_data* ch, char_data *vict ) {
@@ -1491,19 +1495,19 @@ public:
     int logic (char_data* ch, char_data *vict ) {
         // already singing, don't even try to sing more
         if( ch->timers[SING_TIMER] )
-            return (0);
+            return 0;
         // already have the affect, no point in spam
         if( affected_by_spell( ch, SONG_BLESS ) )
-            return (0);
+            return 0;
         // if we're using a percussion instrument, YAY
         if( has_instrument( ch, INSTRUMENT_STRING ) )
-            return (3);
+            return 3;
         // if we have acapella, that'll do, but we'd probably rather
         // do something else
         if( can_do(ch, SKILL_ACAPPELLA, true) )
-            return (1);
+            return 1;
         // no instrument, no acapella.. tough luck for us
-        return (0);
+        return 0;
     }
 
     void pre_call (char_data* ch, char_data *vict ) {
@@ -1558,11 +1562,11 @@ public:
 
         if(!IS_AFFECTED(victim, AFF_DANCING)) {
             act("$N begins to dance to your merry tune.",
-                FALSE, ch, NULL, victim, TO_CHAR);
+                false, ch, NULL, victim, TO_CHAR);
             act("$N begins to dance to $n's merry tune.",
-                FALSE, ch, NULL, victim, TO_ROOM);
+                false, ch, NULL, victim, TO_ROOM);
             act("You begin to dance to $n's merry tune.",
-                FALSE, ch, NULL, victim, TO_VICT);
+                false, ch, NULL, victim, TO_VICT);
         }
 
         if(FIGHTING(victim))
@@ -1617,9 +1621,9 @@ public:
         extract_obj(mistletoe);
 
         act("$n mixes a concoction of mistletoe and passes it around.",
-            FALSE, ch, NULL, NULL, TO_ROOM);
+            false, ch, NULL, NULL, TO_ROOM);
         act("You mix a concoction of mistletoe and pass it around.",
-            FALSE, ch, NULL, NULL, TO_CHAR);
+            false, ch, NULL, NULL, TO_CHAR);
 
         return true;
     }
@@ -1627,9 +1631,9 @@ public:
     virtual void cast(SPELL_CLASS_CAST_ARGS) {
         if(GET_MOVE(ch) < 10) {
             act("$n collapses from exhaustion.",
-                FALSE, ch, NULL, NULL, TO_ROOM);
+                false, ch, NULL, NULL, TO_ROOM);
             act("You collapse from exhaustion.",
-                FALSE, ch, NULL, NULL, TO_CHAR);
+                false, ch, NULL, NULL, TO_CHAR);
         } else
             SongInfo::cast(level, ch, arg, type, target);
     }
@@ -1642,9 +1646,9 @@ public:
 
         if(GET_MOVE(victim) < 10) {
             act("$n collapses from exhaustion.",
-                FALSE, victim, NULL, NULL, TO_ROOM);
+                false, victim, NULL, NULL, TO_ROOM);
             act("You collapse from exhaustion.",
-                FALSE, victim, NULL, NULL, TO_CHAR);
+                false, victim, NULL, NULL, TO_CHAR);
             SET_POS(victim, POSITION_SITTING);
         } else {
             use_mana(victim, -mana);
@@ -1699,7 +1703,7 @@ craft_stage	instrument::stages[] =
             "You find an nice branch and begin crafting your instrument.\n\r",
             "$n picks a long, slender branch and begins crafting $s instrument.",
 
-            TRUE
+            true
         },
         {
             PULSE_VIOLENCE,		SKILL_INSTRUMENT,	15,
@@ -1713,7 +1717,7 @@ craft_stage	instrument::stages[] =
             "You are pleased with your results.\n\r",
             "$n seems pleased with the results.",
 
-            TRUE
+            true
         },
         {
             0,			0,			0
@@ -1721,7 +1725,7 @@ craft_stage	instrument::stages[] =
     };
 
 void craft_instrument(char_data *ch, const craft_types_t* details) {
-    if (!can_do(ch, SKILL_INSTRUMENT, FALSE))
+    if (!can_do(ch, SKILL_INSTRUMENT, false))
         return;
 
     if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) {
@@ -1763,7 +1767,7 @@ void do_sing(COMMAND_ARGS) {
     if(!(song = SongInfo::find(title)) || !song->title) {
         send_to_char("You babble incoherently\n\r", ch);
         act("$n babbles incoherently.",
-            FALSE, ch, NULL, NULL, TO_ROOM);
+            false, ch, NULL, NULL, TO_ROOM);
         return;
     }
 
@@ -1872,7 +1876,7 @@ void MakeSwindler(char_data* ch, char_data* victim) {
 
         if(!check_peaceful(ch, NULL)) {
             player_attack(ch, victim);
-            StartFight(victim, ch, TRUE, TRUE);
+            StartFight(victim, ch, true, true);
         }
     }
 
@@ -2009,11 +2013,11 @@ void do_taunt(COMMAND_ARGS) {
         send_to_char("You don't have the energy.\n\r", ch);
     else if(NewSkillSave(ch, victim, SKILL_TAUNT, 0, IMM_SONIC)) {
         act("$E laughs at your efforts.",
-            FALSE, ch, NULL, victim, TO_CHAR);
+            false, ch, NULL, victim, TO_CHAR);
         act("You laugh at $n's efforts to taunt you.",
-            FALSE, ch, NULL, victim, TO_VICT);
+            false, ch, NULL, victim, TO_VICT);
         act("$N laughs at $n's efforts to taunt $M.",
-            FALSE, ch, NULL, victim, TO_ROOM);
+            false, ch, NULL, victim, TO_ROOM);
 
         LearnFromMistake(ch, SKILL_TAUNT, false);
 
@@ -2021,11 +2025,11 @@ void do_taunt(COMMAND_ARGS) {
         use_move(ch, 2);
     } else {
         act("You taunt $N into a violent rage.",
-            FALSE, ch, NULL, victim, TO_CHAR);
+            false, ch, NULL, victim, TO_CHAR);
         act("$n laughs at you and calls you names.",
-            FALSE, ch, NULL, victim, TO_VICT);
+            false, ch, NULL, victim, TO_VICT);
         act("$n taunts $N into a violent rage.",
-            FALSE, ch, NULL, victim, TO_ROOM);
+            false, ch, NULL, victim, TO_ROOM);
 
         MakeAffect(ch, victim, SPELL_TYPE_SONG, SKILL_TAUNT, 1, 0,
                    APPLY_HITNDAM, -(GET_LEVEL(ch, BARD_LEVEL_IND) + 9) / 10, 0,
@@ -2039,7 +2043,7 @@ void do_taunt(COMMAND_ARGS) {
 
         player_attack(ch, victim);
 
-        StartFight(victim, ch, TRUE, TRUE);
+        StartFight(victim, ch, true, true);
 
         use_mana(ch, 15);
         use_move(ch, 5);
@@ -2067,22 +2071,22 @@ void do_riddle(COMMAND_ARGS) {
             NewSkillSave(ch, victim, SKILL_RIDDLE,
                          GET_INT(victim) - GET_INT(ch), IMM_SONIC) ) {
         act("$E laughs at your feeble riddle.",
-            FALSE, ch, NULL, victim, TO_CHAR);
+            false, ch, NULL, victim, TO_CHAR);
         act("You laugh at $n's feeble riddle.",
-            FALSE, ch, NULL, victim, TO_VICT);
+            false, ch, NULL, victim, TO_VICT);
         act("$N laughs at $n's feeble riddle.",
-            FALSE, ch, NULL, victim, TO_ROOM);
+            false, ch, NULL, victim, TO_ROOM);
 
         LearnFromMistake(ch, SKILL_RIDDLE, false);
 
         WAIT_STATE(ch, PULSE_VIOLENCE);
     } else {
         act("$N stops to ponder your riddle.",
-            FALSE, ch, NULL, victim, TO_CHAR);
+            false, ch, NULL, victim, TO_CHAR);
         act("You stop to ponder $n's riddle.",
-            FALSE, ch, NULL, victim, TO_VICT);
+            false, ch, NULL, victim, TO_VICT);
         act("$N stops to ponder $n's riddle.",
-            FALSE, ch, NULL, victim, TO_ROOM);
+            false, ch, NULL, victim, TO_ROOM);
 
         if(victim->fighting)
             stop_fighting(victim);

@@ -26,7 +26,7 @@ void equip(char_data* ch);
 void show_equip(char_data* ch, const GDLIST& obj, int indent);
 void show_equip(char_data* ch, const obj_data* obj, int indent);
 
-bool		show_loader = FALSE;
+bool		show_loader = false;
 sstring_t	find_loader;
 bool		loader_found = true;
 
@@ -110,11 +110,11 @@ void equip(char_data* ch)
     
     if(!find_loader)
     {
-	loader_found = TRUE;
+	loader_found = true;
 	printf("%s\n", ch->name.c_str());
     }	    
     else
-	loader_found = FALSE;
+	loader_found = false;
     
     for(i = 0 ; i < MAX_WEAR ; ++i)
 	show_equip(ch, FindObject(ch->equipment[i]), 0);
@@ -143,7 +143,7 @@ void show_equip(char_data* ch, const obj_data* obj, int indent)
 	if(!loader_found)
 	{
 	    printf("%s:\n", ch->name.c_str());
-	    loader_found = TRUE;
+	    loader_found = true;
 	}
 	    
 	printf("%.*s%-5ld %-40.40s",

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/22 09:33:00 $
-*  $Revision: 1.72 $
+*  $Author: smith $
+*  $Date: 2002/11/07 13:13:00 $
+*  $Revision: 1.73 $
 ************************************************************************* */
 
 #include "system.h"
@@ -539,9 +539,9 @@ void close_sockets(int s) {
 
     log("Closing all sockets.");
 
-    EACH_DESCRIPTOR(desc) {
+    EACH_DESCRIPTOR(desc) 
         close_socket(desc);
-    } END;
+    END;
 
     close(s);
 }
@@ -585,7 +585,7 @@ void close_socket(descriptor_data *d) {
                 set_descriptor(tmp_char, 0);
                 extract_char(tmp_char);
             } else {
-                act("$n has lost $s link.", TRUE, tmp_char, 0, 0, TO_ROOM);
+                act("$n has lost $s link.", true, tmp_char, 0, 0, TO_ROOM);
                 print_see_log(tmp_char, "Closing link to: %s.",
                               GET_REAL_NAME(tmp_char).c_str());
                 if (IS_GOD(tmp_char))
@@ -648,22 +648,22 @@ void send_to_char(const char *messg, char_data *ch) {
 void save_all(void) {
     descriptor_data *i;
 
-    EACH_DESCRIPTOR(i) {
+    EACH_DESCRIPTOR(i) 
         char_data* tmp_char = FindChar(i->character);
         if ((tmp_char)) {
-            SaveChar(NULL, tmp_char, AUTO_RENT, TRUE);
+            SaveChar(NULL, tmp_char, AUTO_RENT, true);
         }
-    } END;
+    END;
 }
 
 void send_to_all_regardless(const char *messg) {
     descriptor_data *i;
 
     if (messg) {
-        EACH_DESCRIPTOR(i) {
+        EACH_DESCRIPTOR(i) 
             if (i->connected == CON_PLAYING)
                 write_to_q(messg, &i->output);
-        } END;
+        END;
     }
 }
 
@@ -671,12 +671,12 @@ void send_to_all(const char *messg) {
     descriptor_data *i;
 
     if (messg) {
-        EACH_DESCRIPTOR(i) {
+        EACH_DESCRIPTOR(i)
             char_data* tmp_char = FindChar(i->character);
             if (tmp_char && i->connected == CON_PLAYING)
                 if(!IS_WRITING(tmp_char))
                     write_to_q(messg, &i->output);
-        } END;
+        END;
     }
 }
 
@@ -685,12 +685,12 @@ void send_to_indoor(const char *messg) {
     descriptor_data *i;
 
     if (messg) {
-        EACH_DESCRIPTOR(i) {
+        EACH_DESCRIPTOR(i) 
             char_data* tmp_char = FindChar(i->character);
             if (tmp_char && i->connected == CON_PLAYING)
                 if (!OUTSIDE(tmp_char) && !IS_WRITING(tmp_char))
                     write_to_q(messg, &i->output);
-        } END;
+        END;
     }
 }
 
@@ -698,12 +698,12 @@ void send_to_outdoor(const char *messg) {
     descriptor_data *i;
 
     if (messg) {
-        EACH_DESCRIPTOR(i) {
+        EACH_DESCRIPTOR(i) 
             char_data* tmp_char = FindChar(i->character);
             if (tmp_char && i->connected == CON_PLAYING)
                 if (OUTSIDE(tmp_char) && !IS_WRITING(tmp_char))
                     write_to_q(messg, &i->output);
-        } END;
+        END;
     }
 }
 
@@ -712,13 +712,13 @@ void send_to_except(const char *messg, char_data *ch) {
     descriptor_data *i;
 
     if (messg) {
-        EACH_DESCRIPTOR(i) {
+        EACH_DESCRIPTOR(i) 
             char_data* tmp_char = FindChar(i->character);
             descriptor_data* tmp_desc = FindDescriptor(ch->desc);
             if (tmp_char && tmp_desc != i && i->connected == CON_PLAYING
                     && !IS_WRITING(tmp_char))
                 write_to_q(messg, &i->output);
-        } END;
+        END;
     }
 }
 
@@ -913,14 +913,14 @@ void act(const char *str, int hide_invisible, char_data *ch,
             zone = rp->zone;
 
         if(subtype == ACT_TO_ZONE) {
-            CHAR_IN_ZONE(ch->in_room, to) {
+            CHAR_IN_ZONE(ch->in_room, to) 
                 if(to->in_room != ch->in_room &&
                         to != ch &&
                         to != (char_data*) vict_obj)
                     act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
-            } END_CIZ;
+            END_CIZ;
         } else {
-            EACH_CHARACTER(to) {
+            EACH_CHARACTER(to) 
                 /* if this is for mortals, elminate the inappropriate ones */
                 if(type & (ACT_TO_WORLD|ACT_TO_ZONE)) {
                     /* exclude char and victim, they've already seen it if
@@ -945,7 +945,7 @@ void act(const char *str, int hide_invisible, char_data *ch,
 
                 /* if we got this far, they might as well see it */
                 act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
-            } END;
+            END;
         }
 
     }
@@ -1225,14 +1225,13 @@ void check_idling(char_data *ch) {
 
     if(++ch->timer > 27) {
         obj_cost cost;
-        int res;
 
         if(ch->in_room == ROOM_STORAGE)
             return;
 
-        res = OfferChar(NULL, ch, &cost, AUTO_RENT, FALSE);
+        OfferChar(NULL, ch, &cost, AUTO_RENT);
 
-        if((res == -1) || SaveChar(NULL, ch, AUTO_RENT, FALSE)) {
+        if(SaveChar(NULL, ch, AUTO_RENT, false)) {
             print_log("%s just failed an autosave, we'll try again",
                       GET_REAL_NAME(ch).c_str());
         } else {
@@ -1261,7 +1260,7 @@ void check_idling(char_data *ch) {
             ch->was_in_room = ch->in_room;
             stop_fighting(ch);
             do_save(ch, "", 0);
-            act("$n disappears into the void.", TRUE, ch, 0, 0, TO_ROOM);
+            act("$n disappears into the void.", true, ch, 0, 0, TO_ROOM);
             send_to_char("You have been idle, and are pulled into a void.\n\r",
                          ch);
             char_from_room(ch);

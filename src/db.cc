@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.49 $
 ***************************************************************************/
 
 #include "system.h"
@@ -27,7 +27,6 @@
 #include "handler.h"
 #include "race.h"
 #include "opinion.h"
-#include "wizlist.h"
 #include "utility.h"
 #include "fight.h"
 #include "act.h"

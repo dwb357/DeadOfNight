@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
- *  $Author$
- *  $Date$
- *  $Revision$
+ *  $Author: dwb $
+ *  $Date: 2002/10/21 22:05:44 $
+ *  $Revision: 1.47 $
  */
 
 #include "system.h"
@@ -33,20 +33,20 @@
 
 void ShowPracs(char_data* ch, int max, int clss);
 void PracSpell(char_data* ch, int max, int clss, char* arg);
-int GainLevel(char_data *ch, int clss, char_data* mast);
+bool GainLevel(char_data *ch, int clss, char_data* mast);
 
 /*************************/
 /*** Guildmaster procs ***/
 /*************************/
 
-int GuildMaster(char_data* mast, char_data* ch,
+bool GuildMaster(char_data* mast, char_data* ch,
                 OccurType type, int cmd, char* arg, int clss,
                 int fight[][MAX_SET_SIZE], int peace[][MAX_SET_SIZE]) {
     switch(type) {
     case occurCreate:
         init_atts(mast, 100, 100);
         init_skills(mast, clss);
-        return TRUE;
+        return true;
 
     case occurIdle:
         return do_abilities(mast, NULL, fight, peace);
@@ -60,13 +60,13 @@ int GuildMaster(char_data* mast, char_data* ch,
             int max = GET_LEVEL(mast, clss);
 
             if(cmd != 243 && cmd != 170 && cmd != 164)
-                return FALSE;
+                return false;
 
             if(!mast ||
                     check_soundproof(ch) ||
                     ch->skills.empty() ||
                     !HasClass(ch, mask))
-                return FALSE;
+                return false;
 
             if(!HasClass(mast, mask))
                 max = GET_MAX_LEVEL(mast);
@@ -97,31 +97,31 @@ int GuildMaster(char_data* mast, char_data* ch,
                 }
                 break;
             }
-            return TRUE;
+            return true;
         }
         break;
     }
 
-    return FALSE;
+    return false;
 }
 
-int GainLevel(char_data *ch, int clss, char_data* mast) {
+bool GainLevel(char_data *ch, int clss, char_data* mast) {
     if (IS_NPC(ch)) {
         send_to_char(
             "Perhaps you should return to your original form first.\n\r", ch);
-        return TRUE;
+        return true;
     }
 
     if(GET_LEVEL(ch, clss) == MAX_LEVEL) {
         send_to_char("You've learned all there is to learn.\n\r", ch);
-        return TRUE;
+        return true;
     }
 
     experience_t exp = EXP_TO_LEVEL(ch, GET_LEVEL(ch, clss) + 1);
 
     if (GET_EXP(ch) < exp) {
         send_to_char("You haven't got enough experience!\n\r",ch);
-        return TRUE;
+        return true;
     }
 
     GET_EXP(ch) -= exp;
@@ -140,7 +140,7 @@ int GainLevel(char_data *ch, int clss, char_data* mast) {
 
     do_save(ch, "", 0);
 
-    return TRUE;
+    return true;
 }
 
 void ShowPracs(char_data* ch, int max, int clss) {
@@ -181,7 +181,7 @@ void PracSpell(char_data* ch, int max, int clss, char* arg) {
         return;
     }
 
-    if(!(spell = locate_spell(arg, FALSE)) ||
+    if(!(spell = locate_spell(arg, false)) ||
             (spell->min_level[clss] > max) ||
             (spell->targets & TAR_NOTEACH)) {
         send_to_char("I don't know of that skill\n\r", ch);
@@ -221,7 +221,7 @@ void PracSpell(char_data* ch, int max, int clss, char* arg) {
 
 /*** smart procs for guildmasters ***/
 
-int mage_guildmasters(char_data *targ, char_data *ch,
+bool mage_guildmasters(char_data *targ, char_data *ch,
                       OccurType type, int cmd, const void *arg,
                       SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -244,7 +244,7 @@ int mage_guildmasters(char_data *targ, char_data *ch,
                        MAGE_LEVEL_IND, fight, peace);
 }
 
-int cleric_guildmasters(char_data *targ, char_data *ch,
+bool cleric_guildmasters(char_data *targ, char_data *ch,
                         OccurType type, int cmd, const void *arg,
                         SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -267,7 +267,7 @@ int cleric_guildmasters(char_data *targ, char_data *ch,
                        CLERIC_LEVEL_IND, fight, peace);
 }
 
-int thief_guildmasters (char_data *targ, char_data *ch,
+bool thief_guildmasters (char_data *targ, char_data *ch,
                         OccurType type, int cmd, const void *arg,
                         SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -284,7 +284,7 @@ int thief_guildmasters (char_data *targ, char_data *ch,
                        THIEF_LEVEL_IND, fight, peace);
 }
 
-int warrior_guildmasters (char_data *targ, char_data *ch,
+bool warrior_guildmasters (char_data *targ, char_data *ch,
                           OccurType type, int cmd, const void *arg,
                           SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -300,7 +300,7 @@ int warrior_guildmasters (char_data *targ, char_data *ch,
                        WARRIOR_LEVEL_IND, fight, peace);
 }
 
-int paladin_guildmasters(char_data *targ, char_data *ch,
+bool paladin_guildmasters(char_data *targ, char_data *ch,
                          OccurType type, int cmd, const void *arg,
                          SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -319,7 +319,7 @@ int paladin_guildmasters(char_data *targ, char_data *ch,
                        PALADIN_LEVEL_IND, fight, peace);
 }
 
-int druid_guildmasters (char_data *targ, char_data *ch,
+bool druid_guildmasters (char_data *targ, char_data *ch,
                         OccurType type, int cmd, const void *arg,
                         SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -338,7 +338,7 @@ int druid_guildmasters (char_data *targ, char_data *ch,
                        DRUID_LEVEL_IND, fight, peace);
 }
 
-int psi_guildmasters (char_data *targ, char_data *ch,
+bool psi_guildmasters (char_data *targ, char_data *ch,
                       OccurType type, int cmd, const void *arg,
                       SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -356,7 +356,7 @@ int psi_guildmasters (char_data *targ, char_data *ch,
                        PSI_LEVEL_IND, fight, peace);
 }
 
-int ranger_guildmasters (char_data *targ, char_data *ch,
+bool ranger_guildmasters (char_data *targ, char_data *ch,
                          OccurType type, int cmd, const void *arg,
                          SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -372,14 +372,14 @@ int ranger_guildmasters (char_data *targ, char_data *ch,
                        RANGER_LEVEL_IND, fight, peace);
 }
 
-int shifter_guildmasters (char_data *targ, char_data *ch,
+bool shifter_guildmasters (char_data *targ, char_data *ch,
                           OccurType type, int cmd, const void *arg,
                           SpecialProc *sp) {
     return GuildMaster(targ, ch, type, cmd, (char *) arg,
                        SHIFTER_LEVEL_IND, NULL, NULL);
 }
 
-int bard_guildmasters (char_data *targ, char_data *ch,
+bool bard_guildmasters (char_data *targ, char_data *ch,
                        OccurType type, int cmd, const void *arg,
                        SpecialProc *sp) {
     return GuildMaster(targ, ch, type, cmd, (char *) arg,

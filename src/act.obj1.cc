@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:00:17 $
-*  $Revision: 1.52 $
+*  $Author: smith $
+*  $Date: 2002/11/07 13:12:58 $
+*  $Revision: 1.53 $
 ************************************************************************* */
 
 #include "system.h"
@@ -184,9 +184,9 @@ void do_get(COMMAND_ARGS) {
 
         // print some messages
         act("$n reaches into a fold in space and grabs $p.",
-            TRUE, ch, obj, NULL, TO_ROOM);
+            true, ch, obj, NULL, TO_ROOM);
         act("You grab $p from a fold in space.",
-            TRUE, ch, obj, NULL, TO_CHAR);
+            true, ch, obj, NULL, TO_CHAR);
 
         return;
     }
@@ -412,12 +412,12 @@ void do_donate(COMMAND_ARGS) {
     room=ch->in_room;
     char_from_room(ch);
     char_to_room(ch, DONATION_ROOM);
-    act("$p materializes thanks to $n's generosity.",TRUE,ch,object,0,TO_ROOM);
+    act("$p materializes thanks to $n's generosity.",true,ch,object,0,TO_ROOM);
 
     char_from_room(ch);
     char_to_room(ch, room);
-    act("$n donates $p.", TRUE, ch, object, 0, TO_ROOM);
-    act("You generously donate $p.", TRUE, ch, object, 0, TO_CHAR);
+    act("$n donates $p.", true, ch, object, 0, TO_ROOM);
+    act("You generously donate $p.", true, ch, object, 0, TO_CHAR);
     obj_from_char(object);
     obj_to_room(object, DONATION_ROOM);
 }
@@ -431,17 +431,17 @@ bool drop_object(char_data* ch, obj_data* obj, bool hide_from_others) {
     if(OccurToObj(obj, ch, occurDrop, 0, NULL))
         return false;
 
-    act("You drop $p.", FALSE, ch, obj, 0, TO_CHAR);
+    act("You drop $p.", false, ch, obj, 0, TO_CHAR);
     if(!hide_from_others)
-        act("$n drops $p.", FALSE, ch, obj, 0, TO_ROOM);
+        act("$n drops $p.", false, ch, obj, 0, TO_ROOM);
 
     obj_from_char(obj);
 
     if(obj->type_flag == ITEM_TRASH) {
         act("$p disappears with a puff of greasy smoke",
-            TRUE, ch, obj, 0, TO_CHAR);
+            true, ch, obj, 0, TO_CHAR);
         act("$p disappears with a puff of greasy smoke",
-            TRUE, ch, obj, 0, TO_ROOM);
+            true, ch, obj, 0, TO_ROOM);
         extract_obj(obj);
     } else
         obj_to_room(obj,ch->in_room);
@@ -474,7 +474,7 @@ void do_drop(COMMAND_ARGS) {
         if(amount==0)
             return;
 
-        act("$n drops some gold.", FALSE, ch, 0, 0, TO_ROOM);
+        act("$n drops some gold.", false, ch, 0, 0, TO_ROOM);
         tmp = create_money(amount);
         obj_to_room(tmp,ch->in_room);
         GET_GOLD(ch)-=amount;
@@ -545,7 +545,7 @@ bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide) {
         send_to_char("It won't fit.\n\r", ch);
         return false;
     } else {
-        act("You put $p in $P",TRUE, ch, obj, cont, TO_CHAR);
+        act("You put $p in $P",true, ch, obj, cont, TO_CHAR);
         if(obj->carried_by) {
             obj_from_char(obj);
             obj_to_obj(obj, cont);
@@ -555,7 +555,7 @@ bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide) {
         }
 
         if(!hide)
-            act("$n puts $p in $P.",TRUE, ch, obj, cont, TO_ROOM);
+            act("$n puts $p in $P.",true, ch, obj, cont, TO_ROOM);
     }
 
     return true;
@@ -644,7 +644,7 @@ void throw_weapon(obj_data *o, int dir, char_data *targ,
 
     if (!found) {
         send_to_char("Your attempt falls short of your target.\n\r", ch);
-        act("$n's attempt falls short of $s target.\n\r",TRUE,ch,0,0,TO_ROOM);
+        act("$n's attempt falls short of $s target.\n\r",true,ch,0,0,TO_ROOM);
         if (att_type==SKILL_ARCHERY && number(1, 100) < o->value[0]) {
             print_ch(ch,"%s from %s hits the ground and snaps.\n\r",
                      OBJ_SHORT(o).c_str(), dir_from[dir]);
@@ -676,9 +676,9 @@ void do_load(COMMAND_ARGS) {
     if (ch->equipment[LOADED]) {
         if (CAN_CARRY_N(ch)!=IS_CARRYING_N(ch)) {
             ms = unequip_char(ch, LOADED);
-            act("You first unload $p.",TRUE,ch,ms,0,TO_CHAR);
+            act("You first unload $p.",true,ch,ms,0,TO_CHAR);
             obj_to_char(ms, ch);
-            act("$n unloads $p.",FALSE,ch,ms,0,TO_ROOM);
+            act("$n unloads $p.",false,ch,ms,0,TO_ROOM);
         } else {
             send_to_char("Your hands are to full to unload.\n\r",ch);
             return;
@@ -696,18 +696,18 @@ void do_load(COMMAND_ARGS) {
         return;
     }
     if (ms->type_flag!=ITEM_MISSILE) {
-        act("$p is not a valid missile.",TRUE,ch,ms,0,TO_CHAR);
+        act("$p is not a valid missile.",true,ch,ms,0,TO_CHAR);
         return;
     }
     if (ms->value[3]!=fw->value[3]) {
-        act("You can't load $p in that sort of weapon.",TRUE,ch,ms,0,TO_CHAR);
+        act("You can't load $p in that sort of weapon.",true,ch,ms,0,TO_CHAR);
         return;
     }
 
     obj_from_char(ms);
     equip_char(ch,ms,LOADED);
-    act("You load $p.",TRUE,ch,ms,0,TO_CHAR);
-    act("$n loads $p.",FALSE,ch,ms,0,TO_ROOM);
+    act("You load $p.",true,ch,ms,0,TO_CHAR);
+    act("$n loads $p.",false,ch,ms,0,TO_ROOM);
     WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 

@@ -4,9 +4,9 @@
 /*
 * Copyright 1997 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.11 $
 */
 
 #ifndef DB_H
@@ -22,10 +22,10 @@ public:
 char_data* LoadChar(char_data* ch, const char* name, int parts);
 int SaveChar(char_data* recept, char_data* ch,
              int in_room, int get_offer);
-int OfferChar(char_data* recept, char_data* ch,
-              obj_cost*, int in_room, int noisy,
+void OfferChar(char_data* recept, char_data* ch,
+              obj_cost*, int in_room,
               rent_info_t* rate = 0);
-int ChargeRent(char_data* ch);
+bool ChargeRent(char_data* ch);
 void drop_unrented(char_data* ch);
 
 #endif

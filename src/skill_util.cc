@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/20 02:18:20 $
-*  $Revision: 1.15 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:44 $
+*  $Revision: 1.16 $
 */
 #include "system.h"
 
@@ -27,6 +27,8 @@
 #include "util_str.h"
 #include "timers.h"
 
+
+//FIXME: unused function
 bool SkillSave (int clss,char_data *ch,char_data *target) {
     int rand,border;
 
@@ -53,9 +55,9 @@ bool SkillSave (int clss,char_data *ch,char_data *target) {
 
 
     if (dice(1,101)<border)
-        return (TRUE);
+        return true;
     else
-        return (FALSE);
+        return false;
 }
 
 bool can_do(char_data *ch, int skill, bool quiet, bool concentration) {

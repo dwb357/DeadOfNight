@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/22 00:08:06 $
-*  $Revision: 1.42 $
+*  $Author: smith $
+*  $Date: 2002/11/07 13:12:59 $
+*  $Revision: 1.43 $
 */
 
 #include "system.h"
@@ -44,7 +44,7 @@
 #define MAX_MSGS 30		// default Max number of messages
 #define MAX_MESSAGE_LENGTH 2048 // that should be enough
 
-int board(obj_data *targ, char_data *ch,
+bool board(obj_data *targ, char_data *ch,
           OccurType type, int cmd, const void* arg, SpecialProc* sp) {
     return special_glue(targ, ch, type, cmd, arg, sp, (Board*) 0);
 }
@@ -170,7 +170,7 @@ bool Board::read(obj_data* obj, char_data* ch,
     snprintf(buf, sizeof(buf), "$n reads message %d titled : %s.",
              msg, (const char*) mHead[msg - 1]);
     ring_log(NULL, "board %d: %s\n", ObjVnum(obj), buf);
-    act(buf, TRUE, ch, 0, 0, TO_ROOM);
+    act(buf, true, ch, 0, 0, TO_ROOM);
 
     string_block	sb;
 
@@ -241,7 +241,7 @@ bool Board::write(obj_data* obj, char_data* ch,
     mHead.push_back(temp);
     mMsgs.push_back("");
 
-    act("$n starts to write a message.", TRUE, ch, 0, 0, TO_ROOM);
+    act("$n starts to write a message.", true, ch, 0, 0, TO_ROOM);
     descriptor_data* tmp_desc = FindDescriptor(ch->desc);
     if (tmp_desc) {
         tmp_desc->sstr = &mMsgs[mCount];
@@ -276,7 +276,7 @@ bool Board::look(obj_data* obj, char_data* ch,
         return true;
     }
 
-    act("$n studies the board.", TRUE, ch, 0, 0, TO_ROOM);
+    act("$n studies the board.", true, ch, 0, 0, TO_ROOM);
 
     string_block	sb;
 
@@ -335,7 +335,7 @@ bool Board::remove(obj_data* obj, char_data* ch,
     send_to_char("Message removed.\n\r", ch);
 
     snprintf(buf, sizeof(buf), "$n just removed message %d.", msg);
-    act(buf, FALSE, ch, 0, 0, TO_ROOM);
+    act(buf, false, ch, 0, 0, TO_ROOM);
 
     save();
 

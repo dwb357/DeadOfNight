@@ -1,14 +1,16 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/01/18 15:54:52 $						  *
-*  $Revision: 1.6 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/05/20 22:20:31 $						  *
+*  $Revision: 1.7 $							  *
 */
 
 #include "system.h"
 
 #include <cstdio>
+
+// FIXME: - file not needed.
 
 char* strstr(char* mainstring, char* substring) {
     char *ptr1, *ptr2;

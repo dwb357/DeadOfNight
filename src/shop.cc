@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/27 13:40:05 $
-*  $Revision: 1.47 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:44 $
+*  $Revision: 1.48 $
 ************************************************************************* */
 
 #include "system.h"
@@ -141,74 +141,74 @@ vector<shop_data, collectable>	shop_index;
 
 shop_data* shop_find(int nr);
 
-int is_ok(char_data *keeper, char_data *ch, shop_data* shop) {
+bool is_ok(char_data *keeper, char_data *ch, shop_data* shop) {
     if (IS_PC(keeper) ) {
         do_say(keeper,
                "What do I know about running a shop?",17);
-        return(FALSE);
+        return false;
     }
     if (shop->open1>time_info.hours) {
         do_say(keeper,
                "Come back later!",17);
-        return(FALSE);
+        return false;
     } else if (shop->close1<time_info.hours)
         if (shop->open2>time_info.hours) {
             do_say(keeper,
                    "Sorry, we have closed, but come back later.",17);
-            return(FALSE);
+            return false;
         } else if (shop->close2<time_info.hours) {
             do_say(keeper,
                    "Sorry, come back tomorrow.",17);
-            return(FALSE);
+            return false;
         };
 
     if(!(CAN_SEE(keeper,ch)))	{
         do_say(keeper,
                "I don't trade with someone I can't see!",17);
-        return(FALSE);
+        return false;
     };
 
     if(check_convict(ch, keeper))
-        return FALSE;
+        return false;
 
     if(IS_SET(ch->mob_act, ACT_SWINDLER)) {
         do_say(keeper, "I don't deal with swindling thieves!", 0);
-        return FALSE;
+        return false;
     }
 
     switch(shop->with_who) {
     case 0 :
-        return(TRUE);
+        return true;
     case 1 :
-        return(TRUE);
+        return true;
     default :
-        return(TRUE);
+        return true;
     };
 }
 
-int trade_with(obj_data *item, shop_data* shop) {
+bool trade_with(obj_data *item, shop_data* shop) {
     int counter;
 
     if(item->cost < 1)
-        return(FALSE);
+        return false;
 
     for(counter=0;counter<MAX_TRADE;counter++)
         if(shop->type[counter]==item->type_flag)
-            return(TRUE);
+            return true;
 
-    return(FALSE);
+    return false;
 }
 
-int shop_producing(obj_data *item, shop_data* shop) {
+bool shop_producing(obj_data *item, shop_data* shop) {
     int counter;
 
     if(item->item_number<0)
-        return(FALSE);
+        return false;
 
     for(counter=0;counter<MAX_PROD;counter++)
         if (shop->producing[counter] == item->item_number)
-            return(TRUE);
-    return(FALSE);
+            return true;
+    return false;
 }
 
 void shopping_buy( char *arg, char_data *ch,
@@ -394,7 +394,7 @@ void shopping_sell( char *arg, char_data *ch,
         return;
     }
 
-    act("$n sells $p.", FALSE, ch, temp1, 0, TO_ROOM);
+    act("$n sells $p.", false, ch, temp1, 0, TO_ROOM);
 
     snprintf(buf, sizeof(buf), shop->message_sell,
              GET_REAL_NAME(ch).c_str(), cost);
@@ -512,7 +512,7 @@ void shopping_kill( char *arg, char_data *ch,
 }
 
 
-int shop_keeper(char_data *targ, char_data *ch,
+bool shop_keeper(char_data *targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char argm[MAX_INPUT_LENGTH];
 
@@ -542,7 +542,7 @@ int shop_keeper(char_data *targ, char_data *ch,
                 return true;
             }
             shopping_buy((char *) arg,ch,targ,shop);
-            return(TRUE);
+            return true;
 
         case 57:		// sell
             if(!AWAKE(targ))
@@ -553,7 +553,7 @@ int shop_keeper(char_data *targ, char_data *ch,
                 return true;
             }
             shopping_sell((char *) arg,ch,targ,shop);
-            return(TRUE);
+            return true;
 
         case 58:		// value
             if(!AWAKE(targ))
@@ -564,7 +564,7 @@ int shop_keeper(char_data *targ, char_data *ch,
                 return true;
             }
             shopping_value((char *) arg,ch,targ,shop);
-            return(TRUE);
+            return true;
 
         case 59:		// list
             if(!AWAKE(targ))
@@ -575,7 +575,7 @@ int shop_keeper(char_data *targ, char_data *ch,
                 return true;
             }
             shopping_list((char *) arg,ch,targ,shop);
-            return(TRUE);
+            return true;
 
         case 25:		// kill
         case 70:		// hit
@@ -583,7 +583,7 @@ int shop_keeper(char_data *targ, char_data *ch,
 
             if (targ == get_char_room(argm, ch->in_room)) {
                 shopping_kill((char *) arg, ch, targ, shop);
-                return(TRUE);
+                return true;
             }
             break;
 
@@ -591,12 +591,12 @@ int shop_keeper(char_data *targ, char_data *ch,
         case 207:		// recite
         case 172:		// use
             act("$N tells you 'No magic here - kid!'.",
-                FALSE, ch, 0, targ, TO_CHAR);
-            return TRUE;
+                false, ch, 0, targ, TO_CHAR);
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 void boot_the_shops(void) {
@@ -672,14 +672,14 @@ void show_bought(char_data* who, obj_data* what,
 
     if(howmany == 1) {
         snprintf(buf, sizeof(buf),  "$n %ss $p.", how);
-        act(buf, FALSE, who, what, NULL, TO_ROOM);
+        act(buf, false, who, what, NULL, TO_ROOM);
         snprintf(buf, sizeof(buf),  "You %s $p.", how);
-        act(buf, FALSE, who, what, NULL, TO_CHAR);
+        act(buf, false, who, what, NULL, TO_CHAR);
     } else if(howmany > 1) {
         snprintf(buf, sizeof(buf),  "$n %ss $p (%d).", how, howmany);
-        act(buf, FALSE, who, what, NULL, TO_ROOM);
+        act(buf, false, who, what, NULL, TO_ROOM);
         snprintf(buf, sizeof(buf), "You %s $p (%d).", how, howmany);
-        act(buf, FALSE, who, what, NULL, TO_CHAR);
+        act(buf, false, who, what, NULL, TO_CHAR);
     }
 }
 
@@ -698,7 +698,7 @@ void check_shops(char_data* ch) {
     MobOccurHandler	proc = MobProcByName("shop_keeper");
     string_block	sb;
 
-    EACH_CHARACTER(mob) {
+    EACH_CHARACTER(mob) 
         if(MobHasProc(mob, proc)) {
             shop_data*	shop = shop_find(mob->nr);
 
@@ -724,7 +724,6 @@ void check_shops(char_data* ch) {
                 }
             }
         }
-    }
     END;
 
     sb.page_string(ch);

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:00:12 $
-*  $Revision: 1.79 $
+*  $Author: smith $
+*  $Date: 2002/11/07 13:12:58 $
+*  $Revision: 1.80 $
  ************************************************************************* */
 
 #include "system.h"
@@ -179,9 +179,9 @@ bool RawMove(char_data *ch, int dir)
 	    NULL != (master = FindChar(ch->master)) &&
             (ch->in_room == master->in_room))
 	{
-	    act("$n bursts into tears.", FALSE, ch, 0, 0, TO_ROOM);
+	    act("$n bursts into tears.", false, ch, 0, 0, TO_ROOM);
 	    act("You burst into tears at the thought of leaving $N",
-		FALSE, ch, 0, master, TO_CHAR);
+		false, ch, 0, master, TO_CHAR);
 	    ring_log(NULL, "~RawMove(%s, %d): !Charmed\n", GET_NAME(ch).c_str(), dir);
 	    return false;
 	}
@@ -224,7 +224,7 @@ bool RawMove(char_data *ch, int dir)
     {
         affect_from_char(ch, SKILL_SPELL_SHIELD);
         act("As $n moves, the globe around $m flares and dies.",
-            TRUE, ch, NULL, NULL, TO_NOTVICT);
+            true, ch, NULL, NULL, TO_NOTVICT);
         send_to_char("As you move, the globe around you flares and dies!\n\r",
 		     ch);
     }
@@ -516,7 +516,7 @@ void MoveGroup(char_data *ch, int dir) {
                         GET_POS(dude) >= POSITION_STANDING &&
                         !dude->fighting &&
                         !IS_SET(dude->mob_act, ACT_TRAILING)) {
-                    act("You follow $N.", FALSE, dude, 0, ch, TO_CHAR);
+                    act("You follow $N.", false, dude, 0, ch, TO_CHAR);
 
                     if (!dude->followers.empty()) {
                         MoveGroup(dude, dir);
@@ -784,12 +784,12 @@ void open_door(char_data *ch, int dir)
     if (exitp->keyword) {
         if (!IS_SET(exitp->exit_info, EX_SECRET)) {
             snprintf(buf, sizeof(buf), "$n opens the %s", fname(exitp->keyword));
-            act(buf, FALSE, ch, 0, 0, TO_ROOM);
+            act(buf, false, ch, 0, 0, TO_ROOM);
         } else {
-            act("$n reveals a hidden passage!", FALSE, ch, 0, 0, TO_ROOM);
+            act("$n reveals a hidden passage!", false, ch, 0, 0, TO_ROOM);
         }
     } else
-        act("$n opens the door.", FALSE, ch, 0, 0, TO_ROOM);
+        act("$n opens the door.", false, ch, 0, 0, TO_ROOM);
 
     /* now for opening the OTHER side of the door! */
     if (exit_ok(exitp, &rp) &&
@@ -799,11 +799,11 @@ void open_door(char_data *ch, int dir)
         if(!rp->people.empty()) {
             if(back->keyword) {
                 act("The $T is opened from the other side.\n\r",
-                    FALSE, FindChar(rp->people.back()), 0, fname(back->keyword),
+                    false, FindChar(rp->people.back()), 0, fname(back->keyword),
                     ACT_TO_ROOM|ACT_TO_CHAR);
             } else
                 act("The door is opened from the other side.\n\r",
-                    FALSE, FindChar(rp->people.back()), 0, 0, ACT_TO_ROOM|ACT_TO_CHAR);
+                    false, FindChar(rp->people.back()), 0, 0, ACT_TO_ROOM|ACT_TO_CHAR);
         }
     }
 }
@@ -821,7 +821,7 @@ void do_run(COMMAND_ARGS) {
         return;
     }
 
-    keyno = search_block(buf, dirs, FALSE);
+    keyno = search_block(buf, dirs, false);
 
     if (keyno == -1) {
         send_to_char("Sorry, but that isn't a valid direction to run in.\n\r", ch);
@@ -836,9 +836,9 @@ void do_run(COMMAND_ARGS) {
     char_data* master = FindChar(ch->master);
     if (IS_AFFECTED(ch, AFF_CHARM) && (master) &&
             (ch->in_room == master->in_room)) {
-        act("$n bursts into tears.", FALSE, ch, 0, 0, TO_ROOM);
+        act("$n bursts into tears.", false, ch, 0, 0, TO_ROOM);
         act("You burst into tears at the thought of running away from $N",
-            FALSE, ch, 0, master, TO_CHAR);
+            false, ch, 0, master, TO_CHAR);
         return;
     }
 
@@ -860,7 +860,7 @@ void do_run(COMMAND_ARGS) {
 
     send_to_char("You take off, running as fast as you can!\n\r", ch);
     act("$n suddenly takes off, running as fast as they can!",
-        TRUE,ch,0,0,TO_ROOM);
+        true,ch,0,0,TO_ROOM);
     while (CAN_GO(rp, keyno) && (GET_MOVE(ch) > 20) && RawMove(ch, keyno)) {
         DisplayOneMove(ch, keyno, rp->number);
         use_move(ch, 1);
@@ -869,11 +869,11 @@ void do_run(COMMAND_ARGS) {
 
     if (GET_MOVE(ch) > 25) {
         act("$n slows down to a screeching halt, exhausted from their run.",
-            TRUE,ch,0,0,TO_ROOM);
+            true,ch,0,0,TO_ROOM);
         send_to_char("Sorry, but you can not run in this direction any further.\n\r", ch);
     } else {
         act("$n slows down to a screeching halt, panting heavily from their run.",
-            TRUE,ch,0,0,TO_ROOM);
+            true,ch,0,0,TO_ROOM);
         send_to_char("You feel too tired to run any further.\n\r", ch);
     }
 
@@ -957,7 +957,7 @@ void do_open(COMMAND_ARGS) {
         else   	{
             REMOVE_BIT(obj->value[1], CONT_CLOSED);
             send_to_char("Ok.\n\r", ch);
-            act("$n opens $p.", FALSE, ch, obj, 0, TO_ROOM);
+            act("$n opens $p.", false, ch, obj, 0, TO_ROOM);
         }
     } else if(door >= 0) {
         /* perhaps it is a door */
@@ -1002,7 +1002,7 @@ void do_close(COMMAND_ARGS) {
         else {
             SET_BIT(obj->value[1], CONT_CLOSED);
             send_to_char("Ok.\n\r", ch);
-            act("$n closes $p.", FALSE, ch, obj, 0, TO_ROOM);
+            act("$n closes $p.", false, ch, obj, 0, TO_ROOM);
         }
     } else if(door >= 0) {
         /* Or a door */
@@ -1018,7 +1018,7 @@ void do_close(COMMAND_ARGS) {
                 act("$n closes the $F.", 0, ch, 0, exitp->keyword,
                     TO_ROOM);
             else
-                act("$n closes the door.", FALSE, ch, 0, 0, TO_ROOM);
+                act("$n closes the door.", false, ch, 0, 0, TO_ROOM);
             send_to_char("Ok.\n\r", ch);
             /* now for closing the other side, too */
             if (exit_ok(exitp,&rp) &&
@@ -1080,7 +1080,7 @@ void do_lock(COMMAND_ARGS) {
         else {
             SET_BIT(obj->value[1], CONT_LOCKED);
             send_to_char("*Click*\n\r", ch);
-            act("$n locks $p - 'click', it says.", FALSE, ch, obj, 0, TO_ROOM);
+            act("$n locks $p - 'click', it says.", false, ch, obj, 0, TO_ROOM);
         }
     } else if(door >= 0) {
         /* a door, perhaps */
@@ -1102,7 +1102,7 @@ void do_lock(COMMAND_ARGS) {
                 act("$n locks the $F.", 0, ch, 0,  exitp->keyword,
                     TO_ROOM);
             else
-                act("$n locks the door.", FALSE, ch, 0, 0, TO_ROOM);
+                act("$n locks the door.", false, ch, 0, 0, TO_ROOM);
             send_to_char("*Click*\n\r", ch);
             /* now for locking the other side, too */
             rp = real_roomp(exitp->to_room);
@@ -1140,7 +1140,7 @@ void do_unlock(COMMAND_ARGS) {
         else {
             REMOVE_BIT(obj->value[1], CONT_LOCKED);
             send_to_char("*Click*\n\r", ch);
-            act("$n unlocks $p.", FALSE, ch, obj, 0, TO_ROOM);
+            act("$n unlocks $p.", false, ch, obj, 0, TO_ROOM);
         }
     } else if(door >= 0) {
         /* it is a door */
@@ -1162,7 +1162,7 @@ void do_unlock(COMMAND_ARGS) {
                 act("$n unlocks the $F.", 0, ch, 0, exitp->keyword,
                     TO_ROOM);
             else
-                act("$n unlocks the door.", FALSE, ch, 0, 0, TO_ROOM);
+                act("$n unlocks the door.", false, ch, 0, 0, TO_ROOM);
             send_to_char("*click*\n\r", ch);
             /* now for unlocking the other side, too */
             rp = real_roomp(exitp->to_room);
@@ -1237,32 +1237,32 @@ void do_leave(COMMAND_ARGS) {
 void do_stand(COMMAND_ARGS) {
     switch(GET_POS(ch)) {
     case POSITION_STANDING : {
-            act("You are already standing.",FALSE, ch,0,0,TO_CHAR);
+            act("You are already standing.",false, ch,0,0,TO_CHAR);
         }
         break;
     case POSITION_SITTING	: {
             unmeditate(ch);
-            act("You stand up.", FALSE, ch,0,0,TO_CHAR);
-            act("$n clambers to $s feet.",TRUE, ch, 0, 0, TO_ROOM);
+            act("You stand up.", false, ch,0,0,TO_CHAR);
+            act("$n clambers to $s feet.",true, ch, 0, 0, TO_ROOM);
             SET_POS(ch, POSITION_STANDING);
         }
         break;
     case POSITION_RESTING	: {
             unmeditate(ch);
-            act("You stand up.", FALSE, ch,0,0,TO_CHAR);
-            act("$n clambers to $s feet.", TRUE, ch, 0, 0, TO_ROOM);
+            act("You stand up.", false, ch,0,0,TO_CHAR);
+            act("$n clambers to $s feet.", true, ch, 0, 0, TO_ROOM);
             SET_POS(ch, POSITION_STANDING);
         }
         break;
     case POSITION_SLEEPING : {
-            act("You have to wake up first!", FALSE, ch, 0,0,TO_CHAR);
+            act("You have to wake up first!", false, ch, 0,0,TO_CHAR);
         }
         break;
     default : {
             act("You stop floating around, and put your feet on the ground.",
-                FALSE, ch, 0, 0, TO_CHAR);
+                false, ch, 0, 0, TO_CHAR);
             act("$n stops floating around, and puts $s feet on the ground.",
-                TRUE, ch, 0, 0, TO_ROOM);
+                true, ch, 0, 0, TO_ROOM);
         }
         break;
     }
@@ -1273,8 +1273,8 @@ void do_stand(COMMAND_ARGS) {
 void do_sit(COMMAND_ARGS) {
     switch(GET_POS(ch)) {
     case POSITION_STANDING : {
-            act("You sit down.", FALSE, ch, 0,0, TO_CHAR);
-            act("$n sits down.", FALSE, ch, 0,0, TO_ROOM);
+            act("You sit down.", false, ch, 0,0, TO_CHAR);
+            act("$n sits down.", false, ch, 0,0, TO_ROOM);
             SET_POS(ch, POSITION_SITTING);
         }
         break;
@@ -1283,18 +1283,18 @@ void do_sit(COMMAND_ARGS) {
         }
         break;
     case POSITION_RESTING	: {
-            act("You sit up.", FALSE, ch,0,0,TO_CHAR);
-            act("$n sits up.", TRUE, ch, 0,0,TO_ROOM);
+            act("You sit up.", false, ch,0,0,TO_CHAR);
+            act("$n sits up.", true, ch, 0,0,TO_ROOM);
             SET_POS(ch, POSITION_SITTING);
         }
         break;
     case POSITION_SLEEPING : {
-            act("You have to wake up first.", FALSE, ch, 0, 0, TO_CHAR);
+            act("You have to wake up first.", false, ch, 0, 0, TO_CHAR);
         }
         break;
     default : {
-            act("You stop floating around, and sit down.", FALSE, ch,0,0,TO_CHAR);
-            act("$n stops floating around, and sits down.", TRUE, ch,0,0,TO_ROOM);
+            act("You stop floating around, and sit down.", false, ch,0,0,TO_CHAR);
+            act("$n stops floating around, and sits down.", true, ch,0,0,TO_ROOM);
             SET_POS(ch, POSITION_SITTING);
         }
         break;
@@ -1306,29 +1306,29 @@ void do_sit(COMMAND_ARGS) {
 void do_rest(COMMAND_ARGS) {
     switch(GET_POS(ch)) {
     case POSITION_STANDING : {
-            act("You sit down and rest your tired bones.", FALSE, ch, 0, 0, TO_CHAR);
-            act("$n sits down and rests.", TRUE, ch, 0, 0, TO_ROOM);
+            act("You sit down and rest your tired bones.", false, ch, 0, 0, TO_CHAR);
+            act("$n sits down and rests.", true, ch, 0, 0, TO_ROOM);
             SET_POS(ch, POSITION_RESTING);
         }
         break;
     case POSITION_SITTING : {
-            act("You rest your tired bones.", FALSE, ch, 0, 0, TO_CHAR);
-            act("$n rests.", TRUE, ch, 0, 0, TO_ROOM);
+            act("You rest your tired bones.", false, ch, 0, 0, TO_CHAR);
+            act("$n rests.", true, ch, 0, 0, TO_ROOM);
             SET_POS(ch, POSITION_RESTING);
         }
         break;
     case POSITION_RESTING : {
-            act("You are already resting.", FALSE, ch, 0, 0, TO_CHAR);
+            act("You are already resting.", false, ch, 0, 0, TO_CHAR);
         }
         break;
     case POSITION_SLEEPING : {
-            act("You have to wake up first.", FALSE, ch, 0, 0, TO_CHAR);
+            act("You have to wake up first.", false, ch, 0, 0, TO_CHAR);
         }
         break;
     default : {
             act("You stop floating around, and stop to rest your tired bones.",
-                FALSE, ch, 0, 0, TO_CHAR);
-            act("$n stops floating around, and rests.", FALSE, ch, 0,0, TO_ROOM);
+                false, ch, 0, 0, TO_CHAR);
+            act("$n stops floating around, and rests.", false, ch, 0,0, TO_ROOM);
             SET_POS(ch, POSITION_SITTING);
         }
         break;
@@ -1344,7 +1344,7 @@ void do_sleep(COMMAND_ARGS) {
     case POSITION_SITTING  :
     case POSITION_RESTING  : {
             send_to_char("You go to sleep.\n\r", ch);
-            act("$n lies down and falls asleep.", TRUE, ch, 0, 0, TO_ROOM);
+            act("$n lies down and falls asleep.", true, ch, 0, 0, TO_ROOM);
             SET_POS(ch, POSITION_SLEEPING);
         }
         break;
@@ -1354,9 +1354,9 @@ void do_sleep(COMMAND_ARGS) {
         break;
     default : {
             act("You stop floating around, and lie down to sleep.",
-                FALSE, ch, 0, 0, TO_CHAR);
+                false, ch, 0, 0, TO_CHAR);
             act("$n stops floating around, and lie down to sleep.",
-                TRUE, ch, 0, 0, TO_ROOM);
+                true, ch, 0, 0, TO_ROOM);
             SET_POS(ch, POSITION_SLEEPING);
         }
         break;
@@ -1374,24 +1374,24 @@ void do_wake(COMMAND_ARGS) {
     if (*targ) {
         if (GET_POS(ch) == POSITION_SLEEPING) {
             act("You can't wake people up if you are asleep yourself!",
-                FALSE, ch,0,0,TO_CHAR);
+                false, ch,0,0,TO_CHAR);
         } else {
             tmp_char = get_char_room_vis(ch, targ);
             if (tmp_char) {
                 if (tmp_char == ch) {
                     act("If you want to wake yourself up, just type 'wake'",
-                        FALSE, ch,0,0,TO_CHAR);
+                        false, ch,0,0,TO_CHAR);
                 } else {
                     if (GET_POS(tmp_char) == POSITION_SLEEPING) {
                         if (IS_AFFECTED(tmp_char, AFF_SLEEP)) {
-                            act("You can not wake $M up!", FALSE, ch, 0, tmp_char, TO_CHAR);
+                            act("You can not wake $M up!", false, ch, 0, tmp_char, TO_CHAR);
                         } else {
-                            act("You wake $M up.", FALSE, ch, 0, tmp_char, TO_CHAR);
+                            act("You wake $M up.", false, ch, 0, tmp_char, TO_CHAR);
                             SET_POS(tmp_char, POSITION_SITTING);
-                            act("You are awakened by $n.", FALSE, ch, 0, tmp_char, TO_VICT);
+                            act("You are awakened by $n.", false, ch, 0, tmp_char, TO_VICT);
                         }
                     } else {
-                        act("$N is already awake.",FALSE,ch,0,tmp_char, TO_CHAR);
+                        act("$N is already awake.",false,ch,0,tmp_char, TO_CHAR);
                     }
                 }
             } else {
@@ -1406,7 +1406,7 @@ void do_wake(COMMAND_ARGS) {
                 send_to_char("You are already awake...\n\r", ch);
             else {
                 send_to_char("You wake, and sit up.\n\r", ch);
-                act("$n awakens.", TRUE, ch, 0, 0, TO_ROOM);
+                act("$n awakens.", true, ch, 0, 0, TO_ROOM);
                 SET_POS(ch, POSITION_SITTING);
             }
         }
@@ -1431,7 +1431,7 @@ void do_follow(COMMAND_ARGS) {
     } else if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master)) {
         leader = FindChar(ch->master);
         act("But you only feel like following $N!",
-            FALSE, ch, 0, leader, TO_CHAR);
+            false, ch, 0, leader, TO_CHAR);
 
     } else if (leader == ch) {
         if (!ch->master)

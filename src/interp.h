@@ -7,9 +7,9 @@
 *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:12 $
-*  $Revision: 1.16 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:20 $
+*  $Revision: 1.17 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -18,7 +18,7 @@ void command_interpreter(char_data *ch, char *argument, int expand);
 void argument_interpreter(const char *argument, char *first_arg, char *second_arg);
 void set_connected(descriptor_data* d, int state);
 void nanny(descriptor_data *d, const char *arg);
-int special(char_data *ch, int cmd, char *arg);
+bool special(char_data *ch, int cmd, char *arg);
 bool parse_name(const char* arg, char* name);
 
 extern int WizLock;

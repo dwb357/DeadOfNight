@@ -1,9 +1,9 @@
 /*
  * Copr. 2000 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:04:56 $
+*  $Revision: 1.8 $
 */
 
 #include "system.h"
@@ -75,7 +75,7 @@ bool track_bad_password(descriptor_data* d, const char* guess) {
     // bump the attempt count and check for excessive failures
     if(attempts > 4) {
         // ban the site if warranted
-        add_ban(FALSE, d->hostname, NULL, -1, "Excessive bad passwords");
+        add_ban(false, d->hostname, NULL, -1, "Excessive bad passwords");
 
         // let imms know what's up
         print_log("Site banned for excessive bad passwords:  site=%s",

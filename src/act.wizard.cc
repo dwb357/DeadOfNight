@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/08 14:38:17 $
-*  $Revision: 1.223 $
+*  $Author: dwb $
+*  $Date: 2002/11/08 19:21:00 $
+*  $Revision: 1.224 $
 ************************************************************************* */
 
 #include "system.h"
@@ -57,7 +57,6 @@
 #include "weather.h"
 #include "vnum.h"
 #include "process.h"
-#include "actor.h"
 #include "shop.h"
 #include "find.h"
 #include "textfiles.h"
@@ -86,10 +85,10 @@ void CreateOneRoom(dword loc_nr);
 void stop_all_followers(char_data *ch) {
     register char_data *i;
 
-    EACH_CHARACTER(i) {
+    EACH_CHARACTER(i)
         if (i->master==ch->Ident())
             stop_follower(i, false);
-    } END;
+    END;
 }
 
 void trans_affects(char_data *from, char_data *to) {
@@ -200,17 +199,17 @@ void do_auth(COMMAND_ARGS) {
 
         if(is_abbrev(name, "yes")) {
             act("$n has authorized all new chars.",
-                FALSE, ch, 0, 0, TO_LOG);
+                false, ch, 0, 0, TO_LOG);
             AUTH_PLAYER = 0;
             flag = NEWBIE_START;
         } else if(is_abbrev(name, "no")) {
             act("$n has denied all new chars.",
-                FALSE, ch, 0, 0, TO_LOG);
+                false, ch, 0, 0, TO_LOG);
             AUTH_PLAYER = -1;
             flag = NEWBIE_AXE;
         } else if(is_abbrev(name, "ask")) {
             act("$n has turned on new character authorization.",
-                FALSE, ch, 0, 0, TO_LOG);
+                false, ch, 0, 0, TO_LOG);
             AUTH_PLAYER = 1;
             return;
         } else {
@@ -232,7 +231,7 @@ void do_auth(COMMAND_ARGS) {
       */
     done = false;
 
-    EACH_DESCRIPTOR(d) {
+    EACH_DESCRIPTOR(d) 
         char_data* tmp_char = FindChar(d->character);
         if((tmp_char) && tmp_char->name &&
                 d->connected == CON_AUTH) {
@@ -248,24 +247,24 @@ void do_auth(COMMAND_ARGS) {
                     SEND_TO_Q("\n\r", d);
                     snprintf(buf, sizeof(buf), "do_auth: $n sent $N '%s'",
                              argument);
-                    act(buf, TRUE, ch, 0, tmp_char, TO_LOG);
+                    act(buf, true, ch, 0, tmp_char, TO_LOG);
                 } else if(flag == NEWBIE_START) {
                     d->auth_state = NEWBIE_START;
                     SEND_TO_Q("You have been accepted.  Press enter\n\r", d);
                     act("do_auth: $n allowed $N",
-                        TRUE, ch, 0, tmp_char, TO_LOG);
+                        true, ch, 0, tmp_char, TO_LOG);
                 } else if(flag == NEWBIE_AXE) {
                     SEND_TO_Q("You have been denied.  Press enter\n\r", d);
                     d->auth_state = NEWBIE_AXE;
                     act("do_auth: $n denied $N",
-                        TRUE, ch, 0, tmp_char, TO_LOG);
+                        true, ch, 0, tmp_char, TO_LOG);
                 }
 
                 if(name[0])
                     break;
             }
         }
-    } END;
+    END;
 
 
     /*
@@ -495,21 +494,21 @@ void do_highfive(COMMAND_ARGS) {
     if(ch == tch) {
         if(IS_GOD(ch))
             act("Time stops as the world laughs at $n for highfiving $mself.",
-                FALSE, ch, 0, tch, TO_WORLD_NOTVICT);
+                false, ch, 0, tch, TO_WORLD_NOTVICT);
         else
-            act("$n high fives $mself.", TRUE, ch, 0, tch, TO_ROOM);
-        act("You high five yourself.", FALSE, ch, 0, tch, TO_CHAR);
+            act("$n high fives $mself.", true, ch, 0, tch, TO_ROOM);
+        act("You high five yourself.", false, ch, 0, tch, TO_CHAR);
     } else if (IS_GOD(tch) && IS_GOD(ch)) {
         act("Time stops for a moment as $n and $N high five.",
-            FALSE, ch, 0, tch, TO_WORLD_NOTVICT);
+            false, ch, 0, tch, TO_WORLD_NOTVICT);
         act("Time stops for a moment as you high five $N.",
-            FALSE, ch, 0, tch, TO_CHAR);
+            false, ch, 0, tch, TO_CHAR);
         act("Time stops for a moment as $n high fives you.",
-            FALSE, ch, 0, tch, TO_VICT);
+            false, ch, 0, tch, TO_VICT);
     } else {
-        act("$n gives you a high five.", TRUE, ch, 0, tch, TO_VICT);
-        act("You give a hearty high five to $N.", TRUE, ch, 0, tch, TO_CHAR);
-        act("$n and $N do a high five.", TRUE, ch, 0, tch, TO_NOTVICT);
+        act("$n gives you a high five.", true, ch, 0, tch, TO_VICT);
+        act("You give a hearty high five to $N.", true, ch, 0, tch, TO_CHAR);
+        act("$n and $N do a high five.", true, ch, 0, tch, TO_NOTVICT);
     }
 }
 
@@ -585,10 +584,10 @@ void do_emote(COMMAND_ARGS) {
         send_to_char("Yes.. But what?\n\r", ch);
     else {
         snprintf(buf,sizeof(buf),"~#c%ld %s", ch->Ident(), escape(argument));
-        sub_write(buf, ch, FALSE, TO_ROOM);
+        sub_write(buf, ch, false, TO_ROOM);
         if(IS_SET(ch->flags, PLR_ECHO)) {
             snprintf(buf, sizeof(buf), "%s %s", GET_NAME(ch).c_str(), escape(argument));
-            sub_write(buf, ch, FALSE, TO_CHAR);
+            sub_write(buf, ch, false, TO_CHAR);
         } else
             send_to_char("Ok.\n\r", ch);
     }
@@ -651,32 +650,32 @@ void do_trans(COMMAND_ARGS) {
             send_to_char("You failed.\n\r",ch);
         else {
             act("$n disappears with a loud bang!",
-                FALSE, victim, 0, 0, TO_ROOM);
+                false, victim, 0, 0, TO_ROOM);
             target = ch->in_room;
             char_from_room(victim);
             char_to_room(victim,target);
             act("$n arrives with a blinding flash of green light.",
-                FALSE, victim, 0, 0, TO_ROOM);
-            act("$n has transferred you!",FALSE,ch,0,victim,TO_VICT);
+                false, victim, 0, 0, TO_ROOM);
+            act("$n has transferred you!",false,ch,0,victim,TO_VICT);
             do_look(victim,"",15);
             send_to_char("Ok.\n\r",ch);
         }
     } else			/* Trans All */ {
-        EACH_DESCRIPTOR(i) {
+        EACH_DESCRIPTOR(i) 
             char_data* tmp_char = FindChar(i->character);
             if (!tmp_char || (GET_TRUST(ch) < GET_TRUST(tmp_char))) 
                 continue;
             if (tmp_char != ch && i->connected == CON_PLAYING) {
                 victim = tmp_char;
-                act("$n disappears with a loud bang!", FALSE, victim, 0, 0, TO_ROOM);
+                act("$n disappears with a loud bang!", false, victim, 0, 0, TO_ROOM);
                 target = ch->in_room;
                 char_from_room(victim);
                 char_to_room(victim,target);
-                act("$n arrives with a blinding flash of green light.", FALSE, victim, 0, 0, TO_ROOM);
-                act("$n has transferred you!",FALSE,ch,0,victim,TO_VICT);
+                act("$n arrives with a blinding flash of green light.", false, victim, 0, 0, TO_ROOM);
+                act("$n has transferred you!",false,ch,0,victim,TO_VICT);
                 do_look(victim,"",15);
             }
-        } END;
+        END;
 
         send_to_char("Ok.\n\r",ch);
     }
@@ -856,11 +855,11 @@ void do_goto(COMMAND_ARGS) {
     if(IS_SET(ch->flags, PLR_STEALTH)) {
         CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
             if((ch != v) && !is_stealthy(v, ch)) {
-                act("$n steps into the shadows.", FALSE, ch, 0, v, TO_VICT);
+                act("$n steps into the shadows.", false, ch, 0, v, TO_VICT);
             }
         END;
     } else {
-        act("$n steps into the shadows.", FALSE, ch, 0, 0, TO_ROOM);
+        act("$n steps into the shadows.", false, ch, 0, 0, TO_ROOM);
     }
 
     if (ch->fighting)
@@ -878,11 +877,11 @@ void do_goto(COMMAND_ARGS) {
     if(IS_SET(ch->flags, PLR_STEALTH)) {
         CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
             if((ch != v) && !is_stealthy(v, ch)) {
-                act("$n slowly fades into existence.", TRUE, ch, 0,v,TO_VICT);
+                act("$n slowly fades into existence.", true, ch, 0,v,TO_VICT);
             }
         END;
     } else {
-        act("$n slowly fades into existence.", TRUE, ch, 0, 0, TO_ROOM);
+        act("$n slowly fades into existence.", true, ch, 0, 0, TO_ROOM);
     }
 
     do_look(ch, "",15);
@@ -1799,7 +1798,7 @@ void do_set(COMMAND_ARGS) {
 
         if(is_abbrev(str, "all"))
             parm2 = -1;
-        else if((parm2 = search_block(str, pc_class_types, FALSE)) < 0) {
+        else if((parm2 = search_block(str, pc_class_types, false)) < 0) {
             send_to_char("Usage: @set level <char> <level> <class>\n\r", ch);
             send_to_char("Where <class> is an abbreviation for a valid class, or the word all\n\r", ch);
             return;
@@ -2021,7 +2020,7 @@ public:
 
             print_log("shutdown occuring: %s", ctime((time_t*) &now));
 
-            EACH_DESCRIPTOR(d) {
+            EACH_DESCRIPTOR(d) 
                 char_data* tmp_char = FindChar(d->character);
                 if (!d->connected && (tmp_char)) {
                     send_to_char("The demi-lich has forced you to 'wake'.\n\r",
@@ -2037,7 +2036,7 @@ public:
                                  tmp_char);
                     do_save(tmp_char, "", 69);
                 }
-            } END;
+            END;
 
             send_to_all_regardless("\n\rThe world explodes, scattering bits of humanity across the universe.\n\r\n\r");
 
@@ -2074,7 +2073,7 @@ public:
         else
             warning = 0;
 
-        queue(time() - warning * 60, FALSE);
+        queue(time() - warning * 60, false);
     }
 
 private:
@@ -2309,11 +2308,11 @@ void do_return(COMMAND_ARGS) {
 
 	if (cmd>=0) {
 	    if(MobHasProc(per, liquid_proc))
-		act("$n begins to stir and solidify, reforming as $N.",TRUE,ch,0,per,TO_ROOM);
+		act("$n begins to stir and solidify, reforming as $N.",true,ch,0,per,TO_ROOM);
 	    else if(MobHasProc(per, cocoon_proc))
-		act("$n liquifies and shifts, reforming as $N.",TRUE,ch,0,per,TO_ROOM);
+		act("$n liquifies and shifts, reforming as $N.",true,ch,0,per,TO_ROOM);
 	    else
-		act("$n turns liquid, and reforms as $N",TRUE,ch,0,per,TO_ROOM);
+		act("$n turns liquid, and reforms as $N",true,ch,0,per,TO_ROOM);
 	}
 
 	trans_fights(ch, per);
@@ -2344,16 +2343,15 @@ void do_force(COMMAND_ARGS) {
 	send_to_char("You can't force someone to do that!\n\r", ch);
     else if (!str_cmp("all", name))	// force all
     {
-	EACH_DESCRIPTOR(i) {
+	EACH_DESCRIPTOR(i) 
 	    char_data* tmp_char = FindChar(i->character);
 	    if (tmp_char != ch && i->connected == CON_PLAYING) {
 		vict = tmp_char;
 		if ((GET_TRUST(ch) > GET_TRUST(vict))) {
-		    act(buf, FALSE, ch, 0, vict, TO_VICT);
+		    act(buf, false, ch, 0, vict, TO_VICT);
 		    command_interpreter(vict, to_force, 1);
 		}
 	    }
-	}
 	END;
 	send_to_char("Ok.\n\r", ch);
     } else if(!str_cmp("room", name))	// force room
@@ -2367,7 +2365,7 @@ void do_force(COMMAND_ARGS) {
 
 	CHAR_IN_GDLIST(vict, rp->people)
 	    if(IS_PC(vict) && GET_TRUST(ch) > GET_TRUST(vict)) {
-		act(buf, FALSE, ch, 0, vict, TO_VICT);
+		act(buf, false, ch, 0, vict, TO_VICT);
 		command_interpreter(vict, to_force, 1);
 	    }
 	END;
@@ -2380,7 +2378,7 @@ void do_force(COMMAND_ARGS) {
 	else if ((GET_TRUST(ch) <= GET_TRUST(vict)))
 	    send_to_char("Oh no you don't!!\n\r", ch);
 	else {
-	    act(buf, FALSE, ch, 0, vict, TO_VICT);
+	    act(buf, false, ch, 0, vict, TO_VICT);
 	    command_interpreter(vict, to_force, 1);
 	    send_to_char("Ok.\n\r", ch);
 	}
@@ -2450,7 +2448,7 @@ void do_csocket(COMMAND_ARGS) {
     else if (i <= 0)
 	send_to_char("Number must be greater than 0.\n\r", ch);
     else {
-	EACH_DESCRIPTOR(d) {
+	EACH_DESCRIPTOR(d) 
 	    if (d->descriptor == i) {
 	        char_data* tmp_char= FindChar(d->character);
 		if((tmp_char) && GET_TRUST(ch) < GET_TRUST(tmp_char))
@@ -2462,7 +2460,7 @@ void do_csocket(COMMAND_ARGS) {
 
 		return;
 	    }
-	} END;
+	END;
 
 	send_to_char("Sorry, I couldn't find that socket.\n\r", ch);
     }
@@ -2540,7 +2538,7 @@ void do_make(COMMAND_ARGS) {
 	}
 	char_to_room(mob, ch->in_room);
 
-	act("$n has summoned $N from the ether!", FALSE, ch, 0, mob, TO_ROOM);
+	act("$n has summoned $N from the ether!", false, ch, 0, mob, TO_ROOM);
 	print_ch(ch, "You load %s #m%d\n", 
 		 GET_NAME(mob).c_str(), mob->GlobalIdent());
     } else if (is_abbrev(type, "object")) {
@@ -2599,7 +2597,7 @@ void do_make(COMMAND_ARGS) {
 	}
 
 	obj_to_char(obj, ch);
-	act("$n grabs $p from nothingness!", FALSE, ch, obj, 0, TO_ROOM);
+	act("$n grabs $p from nothingness!", false, ch, obj, 0, TO_ROOM);
 	print_ch(ch, "You now have %s #o%d\n", 
 		 OBJ_SHORT(obj).c_str(), obj->GlobalIdent());
     } else if (is_abbrev(type, "room")) {
@@ -2710,9 +2708,9 @@ void do_make(COMMAND_ARGS) {
 	char_to_room(victim, ch->in_room);
 
 	act("You wave your hands and out of the smoke steps $N!",
-	    TRUE, ch, 0, victim, TO_CHAR);
+	    true, ch, 0, victim, TO_CHAR);
 	act("$n waves $s hands and out of the smoke steps $N!",
-	    TRUE, ch, 0, victim, TO_ROOM);
+	    true, ch, 0, victim, TO_ROOM);
     } else {
 	strncpy(buf, "Usage: load (object|mobile) (number|name)\n\r"
 		"       load room start [end [filename]]\n\r",sizeof(buf));
@@ -2756,7 +2754,7 @@ public:
 		char_from_room(ch);
 		char_to_room(ch, ROOM_NULL);	// send character to the void
 		do_look(ch, "", 15);
-		act("$n tumbles into the Void.", TRUE, ch, 0, 0, TO_ROOM);
+		act("$n tumbles into the Void.", true, ch, 0, 0, TO_ROOM);
 	    }
 	    else
 	    {
@@ -2817,21 +2815,21 @@ void do_purge(COMMAND_ARGS) {
             }
 
             if (cmd==349) {	/* chomp */
-                act("$n chomps you!",FALSE,ch,0,vict,TO_VICT);
+                act("$n chomps you!",false,ch,0,vict,TO_VICT);
                 act("$n chomps $N whole!",
-                    FALSE,ch,0,vict,TO_NOTVICT);
+                    false,ch,0,vict,TO_NOTVICT);
             } else {
                 act("$n disintegrates you! Ahhhh your molecules are ripping apart!",
-                    FALSE, ch, 0, vict, TO_VICT);
-                act("$n disintegrates $N.", FALSE, ch, 0, vict, TO_NOTVICT);
+                    false, ch, 0, vict, TO_VICT);
+                act("$n disintegrates $N.", false, ch, 0, vict, TO_NOTVICT);
             }
             purge_char(vict);
         } else if((obj = get_obj_in_list_vis(ch, name,
                                              real_roomp(ch->in_room)->contents)) != 0) {
             if(!cmd==349)
-                act("$n destroys $p.", FALSE, ch, obj, 0, TO_ROOM);
+                act("$n destroys $p.", false, ch, obj, 0, TO_ROOM);
             else
-                act("$n chomps $p.  BURP!", FALSE, ch, obj, 0, TO_ROOM);
+                act("$n chomps $p.  BURP!", false, ch, obj, 0, TO_ROOM);
             extract_obj(obj);
         } else {
             argument = one_argument(argument, name);
@@ -2880,10 +2878,10 @@ void do_purge(COMMAND_ARGS) {
 
         if(cmd!=349)
             act("Thousands of tiny scrubbing bubbles fill the room!\n\r",
-                FALSE, ch, 0, 0, TO_ROOM);
+                false, ch, 0, 0, TO_ROOM);
         else
             act("$n purges the room.\n\r",
-                FALSE, ch, 0, 0, TO_ROOM);
+                false, ch, 0, 0, TO_ROOM);
 
         CHAR_IN_GDLIST(vict, real_roomp(ch->in_room)->people)
 	    if(!IS_PC(vict))
@@ -2900,13 +2898,10 @@ void do_purge(COMMAND_ARGS) {
 }
 
 void purge_char(char_data* vict) {
-    BEGIN_ACTOR(vict) {
-        if(vict->orig)
-            do_return(vict, "", 0);
-
+    if(vict->orig) 
+        do_return(vict, "", 0);
+    else
         extract_char(vict);
-    }
-    END_ACTOR;
 }
 
 /* Give pointers to the five abilities */
@@ -3056,9 +3051,9 @@ void do_start(char_data *ch) {
 
     for (i = 0; i <= MAX_SKILLS - 1; i++)	{
         if (GET_TRUST(ch) < TRUST_IMP) 
-	    SET_SKILL(ch, i, 0, FALSE);
+	    SET_SKILL(ch, i, 0, false);
 	else
-	    SET_SKILL(ch, i, 100, FALSE);
+	    SET_SKILL(ch, i, 100, false);
     }
 
     ch->affected_by = 0;
@@ -3165,9 +3160,9 @@ void do_advance(COMMAND_ARGS) {
 #endif
 
     send_to_char("You feel generous.\n\r", ch);
-    act("$n makes some strange gestures around $N.",FALSE,ch,0,victim,TO_ROOM);
+    act("$n makes some strange gestures around $N.",false,ch,0,victim,TO_ROOM);
     act("$n makes strange gestures around you and you feel improved.",
-        FALSE, ch, 0, victim, TO_VICT);
+        false, ch, 0, victim, TO_VICT);
 
     while(GET_LEVEL(victim, lin_clss) < newlevel)
         advance_level(victim, lin_clss);
@@ -3233,7 +3228,7 @@ void restore_one(char_data* victim, char_data* ch) {
 
     update_pos( victim );
     act("You have been fully healed by $N!",
-        FALSE, victim, 0, ch, TO_CHAR);
+        false, victim, 0, ch, TO_CHAR);
 }
 
 void do_restore(COMMAND_ARGS) {
@@ -3253,10 +3248,10 @@ void do_restore(COMMAND_ARGS) {
             return;
         }
 
-        EACH_CHARACTER(victim) {
+        EACH_CHARACTER(victim)
             if(IS_PC(victim))
                 restore_one(victim, ch);
-        } END;
+        END;
     } else if(!strcmp(buf, "room")) {
         room_data*	rp = real_roomp(ch->in_room);
 
@@ -3903,14 +3898,14 @@ void do_judge(COMMAND_ARGS) {
 
         if(ch != victim) {
             snprintf(buf, sizeof(buf), "You judge $N %s", (const char*) the_flag->mesg);
-            act(buf, FALSE, ch, NULL, victim, TO_CHAR);
+            act(buf, false, ch, NULL, victim, TO_CHAR);
             snprintf(buf, sizeof(buf), "$n has judged you %s", (const char*) the_flag->mesg);
-            act(buf, FALSE, ch, NULL, victim, TO_VICT);
+            act(buf, false, ch, NULL, victim, TO_VICT);
         } else {
             print_ch(ch, "You judge yourself %s\n\r", (const char*) the_flag->mesg);
         }
         snprintf(buf, sizeof(buf), "$n has judged $N %s", (const char*) the_flag->mesg);
-        act(buf, FALSE, ch, NULL, victim, TO_WORLD_NOTVICT);
+        act(buf, false, ch, NULL, victim, TO_WORLD_NOTVICT);
 
         if( (IS_SET( tflag, PLR_PKILLER) || IS_SET( tflag, PLR_LOSER) ||
 	     IS_SET( tflag, PLR_THIEF) ) &&
@@ -3918,22 +3913,21 @@ void do_judge(COMMAND_ARGS) {
 	      IS_SET(victim->flags, PLR_LOSER) ||
 	      IS_SET(victim->flags, PLR_THIEF) ) ) {
 
-            EACH_CHARACTER(i) {
+            EACH_CHARACTER(i)
                 if(MobHasProc(i, bounty_hunter))
                     RemHated(i, ch );
-            } END;
+            END;
         }//end bigass iff
     }//end long else
 }//end func
 
 
-int finger_input(process_t* proc, char* line, int len) {
+void finger_input(process_t* proc, char* line, int len) {
     char_data*	ch;
 
     if((ch = FindChar((GAMEDATA) proc->refcon)) != NULL)
         send_to_char(line, ch);
 
-    return 0;
 }
 
 void do_finger(COMMAND_ARGS) {
@@ -4021,7 +4015,7 @@ void do_skills(COMMAND_ARGS) {
         return;
     }
 
-    if(!(sinfo = locate_spell(skill, FALSE))) {
+    if(!(sinfo = locate_spell(skill, false))) {
         send_to_char("You don't know of it.\n\r", ch);
         return;
     }
@@ -4071,20 +4065,20 @@ void bolt_target(char_data* ch, char_data* victim) {
     if(GET_TRUST(victim) > GET_TRUST(ch) ||
        ((GET_TRUST(victim) == GET_TRUST(ch)) && (number(1, 2) == 1))) {
         act("They carelessly return your lightning bolt.",
-            FALSE, ch, NULL, victim, TO_CHAR);
+            false, ch, NULL, victim, TO_CHAR);
         act("$n throws a lightning bolt at $N who casually returns it.",
-            FALSE, ch, NULL, victim, ACT_TO_ROOM | ACT_TO_WORLD | ACT_TO_ZONE);
+            false, ch, NULL, victim, ACT_TO_ROOM | ACT_TO_WORLD | ACT_TO_ZONE);
         act("$n throws a lightning bolt which you casually return.",
-            FALSE, ch, NULL, victim, TO_VICT);
+            false, ch, NULL, victim, TO_VICT);
             
 	ch->hit = ch->mana = ch->move = 1;
     } else {
         act("You strike $N down with a lightning bolt.",
-            FALSE, ch, NULL, victim, TO_CHAR);
+            false, ch, NULL, victim, TO_CHAR);
         act("$n strikes $N with a lightning bolt.",
-            FALSE, ch, NULL, victim, ACT_TO_ROOM | ACT_TO_WORLD | ACT_TO_ZONE);
+            false, ch, NULL, victim, ACT_TO_ROOM | ACT_TO_WORLD | ACT_TO_ZONE);
         act("$n strikes you down with a lighting bolt.",
-            FALSE, ch, NULL, victim, TO_VICT);
+            false, ch, NULL, victim, TO_VICT);
 
 	victim->hit = victim->mana = victim->move = 1;
     }
@@ -4110,11 +4104,11 @@ void do_bolt(COMMAND_ARGS) {
 
     } else if (GET_TRUST(ch)>=TRUST_LORD){
         descriptor_data* i;
-        EACH_DESCRIPTOR(i) {
+        EACH_DESCRIPTOR(i) 
             char_data* tmp_char = FindChar(i->character);
             if (tmp_char && CAN_SEE(ch,tmp_char))
                 bolt_target(ch, tmp_char);
-        } END;
+        END;
     } else {
         send_to_char("Oh no you don't!\n\r", ch);
     }

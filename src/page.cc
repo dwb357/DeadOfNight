@@ -2,8 +2,8 @@
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2002/11/02 18:47:40 $
-*  $Revision: 1.28 $
+*  $Date: 2002/11/03 02:08:53 $
+*  $Revision: 1.29 $
  */
 
 #include "system.h"
@@ -204,12 +204,11 @@ void add_page(char_data* from, const char* to, const char* message) {
         WriteToImmort(msg, 0);
     } else {
         /* check for an active player first */
-        EACH_DESCRIPTOR(desc) {
+        EACH_DESCRIPTOR(desc) 
             char_data* tmp_char = FindChar(desc->character);
             if((play = tmp_char) && tok == real_character(play)->name)
                 break;
             play = 0;
-        }
         END;
 
         /* found an active player, see if they're a god... */
@@ -284,7 +283,7 @@ page_t* find_page(const sstring_t& pager, const sstring_t& pagee) {
             return page;
     }
 
-    return 0;
+    return NULL;
 }
 
 page_t* create_page(const sstring_t& pager, const sstring_t& pagee, const char* message) {

@@ -4,9 +4,9 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:03:53 $
-*  $Revision: 1.49 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:21 $
+*  $Revision: 1.50 $
  ************************************************************************* */
 
 #include "system.h"
@@ -31,7 +31,6 @@
 #include "util_str.h"
 #include "track.h"
 #include "sound.h"
-#include "actor.h"
 #include "ringlog.h"
 #include "race.h"
 #include "util_mem.h"
@@ -96,10 +95,10 @@ bool mobile_guardian(char_data *ch) {
             if (!SameRace(targ, ch)) {
                 if (IsHumanoid(ch)) {
                     act("$n screams 'I must protect my master!'",
-                        FALSE, ch, 0, 0, TO_ROOM);
+                        false, ch, 0, 0, TO_ROOM);
                 } else {
                     act("$n growls angrily!",
-                        FALSE, ch, 0, 0, TO_ROOM);
+                        false, ch, 0, 0, TO_ROOM);
                 }
                 if ((CAN_SEE(ch, targ)) && (ch->in_room == master->in_room)) {
                     hit(ch, targ,0);
@@ -148,13 +147,13 @@ void FoundHated (char_data *ch, char_data *targ) {
     }
 
     if (IsHumanoid(ch)) {
-        act ("You see $N and fumes with rage...",TRUE,ch,0,targ,TO_CHAR);
-        act ("$n sees $N and fumes with rage...",TRUE,ch,0,targ,TO_NOTVICT);
-        act ("$n sees you and fumes with rage...",TRUE,ch,0,targ,TO_VICT);
+        act ("You see $N and fumes with rage...",true,ch,0,targ,TO_CHAR);
+        act ("$n sees $N and fumes with rage...",true,ch,0,targ,TO_NOTVICT);
+        act ("$n sees you and fumes with rage...",true,ch,0,targ,TO_VICT);
     } else {
-        act ("You growl ferociously at $N...",TRUE,ch,0,targ,TO_CHAR);
-        act ("$n growls ferociously at $N...",TRUE,ch,0,targ,TO_NOTVICT);
-        act ("$n growls ferociously at you...",TRUE,ch,0,targ,TO_VICT);
+        act ("You growl ferociously at $N...",true,ch,0,targ,TO_CHAR);
+        act ("$n growls ferociously at $N...",true,ch,0,targ,TO_NOTVICT);
+        act ("$n growls ferociously at you...",true,ch,0,targ,TO_VICT);
     }
 
     hit (ch, targ, 0);
@@ -217,7 +216,7 @@ bool MobScavenge(char_data *ch) {
 
             obj_from_room(best_obj);
             obj_to_char(best_obj, ch);
-            act("$n gets $p.",FALSE,ch,best_obj,0,TO_ROOM);
+            act("$n gets $p.",false,ch,best_obj,0,TO_ROOM);
             if((!CAN_WEAR(best_obj, WEAR_ONHAND)) && (can_wear_test(ch,best_obj)))
                 do_wear(ch,fname(OBJ_NAME(best_obj)),0); /*** wear item ***/
             return true;
@@ -315,7 +314,7 @@ void mobile_activity(char_data *ch) {
         if (tmp_ch) {
             if (check_peaceful(ch,
                                "You can't seem to exercise your violent tendencies.\n\r")) {
-                act("$n growls impotently", TRUE, ch, 0, 0, TO_ROOM);
+                act("$n growls impotently", true, ch, 0, 0, TO_ROOM);
                 return;
             }
 
@@ -324,9 +323,9 @@ void mobile_activity(char_data *ch) {
                     (!tmp_ch->fighting) &&
                     CAN_SEE(tmp_ch, ch)) {
                 act("$n fumes with rage and attacks $N for no reason!",
-                    TRUE,tmp_ch,0,ch,TO_ROOM);
+                    true,tmp_ch,0,ch,TO_ROOM);
                 act("You fume with rage and heroically attack $N!",
-                    FALSE,tmp_ch,0,ch,TO_CHAR);
+                    false,tmp_ch,0,ch,TO_CHAR);
                 hit(tmp_ch, ch, 0);
                 return;
             }

@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.14 $
  */
 
 #include "system.h"
@@ -137,7 +137,7 @@ void* FindParseEntry(parse_table* table, const char* key, int exact) {
     while(table) {
         hash = (table->hash)(key[matched]);
         if((hash < 0) || (hash >= table->range))
-            return 0;
+            return NULL;
         entry = &table->entries[hash];
 
         if(!entry->key)

@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/04 12:57:31 $
-*  $Revision: 1.119 $
+*  $Date: 2002/11/08 14:38:20 $
+*  $Revision: 1.120 $
 */
 
 #include "system.h"
@@ -41,7 +41,6 @@
 #include "spells.h"
 #include "ringlog.h"
 #include "periodic.h"
-#include "actor.h"
 #include "util_mem.h"
 #include "util_num.h"
 #include "utils.h"
@@ -224,93 +223,90 @@ void command_interpreter(char_data *ch, char *argument, int expand) {
     snprintf(died, sizeof(died), "actor: %s: died in action: %s\n",
              GET_NAME(ch).c_str(), input);
 
-    BEGIN_ACTOR(ch) 
-        {
-            if((cmd = lookup_command(command, 0)) == 0) {
-                do_huh(ch, input);
-                continue;
-            }
+    GAMEDATA saved_id = ch->Ident();
 
-            if(IS_AFK(ch)) {
-                do_afk(ch, "", 420);
-                if(cmd->index == 420)
-                    continue;
-            }
+    if((cmd = lookup_command(command, 0)) == 0) {
+        do_huh(ch, input);
+        return;
+    }
 
-            real_level = GetRealLevel(ch);
+    if(IS_AFK(ch)) {
+        do_afk(ch, "", 420);
+        if(cmd->index == 420)
+            return;
+    }
 
-            if((!IS_GOD(ch) && (real_level < cmd->minimum_level)) ||
-                    (cmd->godcmd && !IS_SET(ch->god_cmds, cmd->godcmd))) {  
-                send_to_char("Arglebargle, glop-glyf!?!\n\r", ch);
-            } else if(ch->timers[CRAFT_TIMER] &&
-                      (IS_SET(ch->mob_act, ACT_CONCEN) ?
-                       !IS_SET(cmd->minimum_position, whActing) :
-                       !IS_SET(cmd->minimum_position, whBusy))) {
-                send_to_char("One thing at a time kimosabe.\n\r", ch);
-            } else if(!IS_SET(cmd->minimum_position, 1 << GET_POS(ch))) {
-                switch(GET_POS(ch)) {
-                case POSITION_DEAD:
-                    send_to_char("Lie still; you are DEAD!!! :-( \n\r", ch);
-                    break;
-                case POSITION_INCAP:
-                case POSITION_MORTALLYW:
-                    send_to_char(
-                        "You are in a pretty bad shape, unable to do anything!\n\r", ch);
-                    break;
+    real_level = GetRealLevel(ch);
 
-                case POSITION_STUNNED:
-                    if (IS_AFFECTED(ch, AFF_PARALYSIS))
-                        send_to_char(
-                            "You are paralyzed, you can't do much of anything!\n\r", ch);
-                    else
-                       send_to_char(
-                            "All you can do right now, is think about the stars!\n\r", ch);
-                    break;
-                case POSITION_SLEEPING:
-                    send_to_char("In your dreams, or what?\n\r", ch);
-                    break;
-                case POSITION_RESTING:
-                    send_to_char("Nah... You feel too relaxed to do that..\n\r", ch);
-                    break;
-                case POSITION_SITTING:
-                    send_to_char("Maybe you should get on your feet first?\n\r",ch);
-                    break;
-                case POSITION_STANDING:
-                    send_to_char("You can't do that right now.\n\r", ch);
-                    break;
-                }
-            } else if(MOUNTED(ch) && !IS_SET(cmd->minimum_position, whMounted)) {
-                send_to_char("You can't do that aboard this beast.\n\r", ch);
-            } else if(FIGHTING(ch) && !IS_SET(cmd->minimum_position, whFighting)) {
-                send_to_char("You're a little busy right now.\n\r", ch);
-            } else if(cmd->command_pointer == 0) {
-                send_to_char("Sorry, but that command has yet to be implemented...\n\r",
-                             ch);
-            } else if(cmd->index <= 6 || no_specials || !special(ch, cmd->index, arg)) {
-                /* never log directions or chpwd command */
-                if(cmd->index > 6 && cmd->index != 247) {
-                    if (IS_SET(ch->flags, PLR_LOGALL)) {
-                        print_slog("%s:%s %s (logall)",
-                                   GET_REAL_NAME(ch).c_str(), command, arg);
-                    } else if(IS_GOD(ch) && (GET_TRUST(ch)>=LOW_LOG_ALL)&&
-                              (GET_TRUST(ch)<=HIGH_LOG_ALL)) {
-                        print_slog("%s:%s %s (std log)",
-                                   GET_REAL_NAME(ch).c_str(), command, arg);
-                    }
-                }
+    if((!IS_GOD(ch) && (real_level < cmd->minimum_level)) ||
+            (cmd->godcmd && !IS_SET(ch->god_cmds, cmd->godcmd))) {  
+       send_to_char("Arglebargle, glop-glyf!?!\n\r", ch);
+    } else if(ch->timers[CRAFT_TIMER] &&
+              (IS_SET(ch->mob_act, ACT_CONCEN) ?
+               !IS_SET(cmd->minimum_position, whActing) :
+               !IS_SET(cmd->minimum_position, whBusy))) {
+        send_to_char("One thing at a time kimosabe.\n\r", ch);
+    } else if(!IS_SET(cmd->minimum_position, 1 << GET_POS(ch))) {
+        switch(GET_POS(ch)) {
+        case POSITION_DEAD:
+            send_to_char("Lie still; you are DEAD!!! :-( \n\r", ch);
+            break;
+        case POSITION_INCAP:
+        case POSITION_MORTALLYW:
+            send_to_char(
+                "You are in a pretty bad shape, unable to do anything!\n\r", ch);
+            break;
 
-                hide_test(ch, cmd->index);
-
-                WAIT_STATE(ch, 1);		// default wait for 1 tick...
-
-                (*cmd->command_pointer)(ch, arg, cmd->index);
-            }
+        case POSITION_STUNNED:
+            if (IS_AFFECTED(ch, AFF_PARALYSIS))
+                send_to_char(
+                    "You are paralyzed, you can't do much of anything!\n\r", ch);
+            else
+                send_to_char(
+                    "All you can do right now, is think about the stars!\n\r", ch);
+            break;
+        case POSITION_SLEEPING:
+            send_to_char("In your dreams, or what?\n\r", ch);
+            break;
+        case POSITION_RESTING:
+            send_to_char("Nah... You feel too relaxed to do that..\n\r", ch);
+            break;
+        case POSITION_SITTING:
+            send_to_char("Maybe you should get on your feet first?\n\r",ch);
+            break;
+        case POSITION_STANDING:
+            send_to_char("You can't do that right now.\n\r", ch);
+            break;
         }
-    ACTOR_FAILED
-        {
-            ring_log(0, died);
-        }
-    END_ACTOR;
+    } else if(MOUNTED(ch) && !IS_SET(cmd->minimum_position, whMounted)) {
+        send_to_char("You can't do that aboard this beast.\n\r", ch);
+    } else if(FIGHTING(ch) && !IS_SET(cmd->minimum_position, whFighting)) {
+        send_to_char("You're a little busy right now.\n\r", ch);
+    } else if(cmd->command_pointer == 0) {
+        send_to_char("Sorry, but that command has yet to be implemented...\n\r",
+                    ch);
+    } else if(cmd->index <= 6 || no_specials || !special(ch, cmd->index, arg)) {
+        /* never log directions or chpwd command */
+        if(cmd->index > 6 && cmd->index != 247) {
+            if (IS_SET(ch->flags, PLR_LOGALL)) {
+                print_slog("%s:%s %s (logall)",
+                          GET_REAL_NAME(ch).c_str(), command, arg);
+            } else if(IS_GOD(ch) && (GET_TRUST(ch)>=LOW_LOG_ALL)&&
+                     (GET_TRUST(ch)<=HIGH_LOG_ALL)) {
+                print_slog("%s:%s %s (std log)",
+                           GET_REAL_NAME(ch).c_str(), command, arg);
+            }
+       }
+
+       hide_test(ch, cmd->index);
+
+       WAIT_STATE(ch, 1);		// default wait for 1 tick...
+
+       (*cmd->command_pointer)(ch, arg, cmd->index);
+    }
+    ch = FindChar(saved_id);
+    if (ch == NULL)
+        ring_log(0, died);
 }
 
 void argument_interpreter(const char *argument,char *first_arg,char *second_arg ) {
@@ -344,7 +340,7 @@ void argument_interpreter(const char *argument,char *first_arg,char *second_arg 
 }
 
 
-int special(char_data *ch, int cmd, char *arg) {
+bool special(char_data *ch, int cmd, char *arg) {
     return OccurToPresent(ch, occurCommand, cmd, arg);
 }
 
@@ -621,15 +617,13 @@ bool check_reconnect(descriptor_data* d) {
     char_data*	ch = 0;
 
     EACH_CHARACTER(ch) 
-        {
-            descriptor_data* tmp_desc = FindDescriptor(ch->desc);
-            if(tmp_desc != d &&
-                    ch != tmp_char &&
-                    IS_PC(ch) &&
-                    !str_cmp(conn, GET_REAL_NAME(ch))) {
-                reconnect(d, ch);
-                return true;
-            }
+        descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+        if(tmp_desc != d &&
+                ch != tmp_char &&
+                IS_PC(ch) &&
+                !str_cmp(conn, GET_REAL_NAME(ch))) {
+            reconnect(d, ch);
+            return true;
         }
     END;
 
@@ -672,7 +666,7 @@ void reconnect(descriptor_data* d, char_data* ch) {
     act(overtake ?
         "$n shudders and screams in agony as $s mind is taken over." :
         "$n has reconnected.",
-        TRUE, ch, 0, 0, TO_ROOM);
+        true, ch, 0, 0, TO_ROOM);
 
     snprintf(buf, sizeof(buf),
              "%s(%s) has reconnected.",
@@ -696,9 +690,9 @@ void reconnect(descriptor_data* d, char_data* ch) {
             !target->fighting) {
         if(target->in_room == ch->in_room) {			// mob's in same room, attack the loser
             act("$n says, 'I've been looking for you!'",
-                FALSE, target, NULL, NULL, TO_ROOM);
+                false, target, NULL, NULL, TO_ROOM);
             act("You say, 'I've been looking for you!'",
-                FALSE, target, NULL, NULL, TO_CHAR);
+                false, target, NULL, NULL, TO_CHAR);
             do_attack(target, ch);
         } else {			// mob's elsewhere, track him down
             AddHated(target, ch);
@@ -722,17 +716,15 @@ void create_player(char_data* ch) {
     // We can't just use the check reconnect, because the passwds might
     // be different (different people creating same char at same time)
     EACH_CHARACTER(tch) 
-        {
-            if(tch->desc != ch->desc &&
-                    tch != ch &&
-                    IS_PC(tch) &&
-                    !str_cmp(GET_REAL_NAME(ch), GET_REAL_NAME(tch))) {
-                // Theres a double!  Start over
-                SEND_TO_Q("Someone just stole your name!  Try again.\n\rName: ",
-                          tmp_desc);
-                set_connected(tmp_desc, CON_NAME);
-                return;
-            }
+        if(tch->desc != ch->desc &&
+                tch != ch &&
+                IS_PC(tch) &&
+                !str_cmp(GET_REAL_NAME(ch), GET_REAL_NAME(tch))) {
+            // Theres a double!  Start over
+            SEND_TO_Q("Someone just stole your name!  Try again.\n\rName: ",
+                      tmp_desc);
+            set_connected(tmp_desc, CON_NAME);
+            return;
         }
     END;
 
@@ -848,7 +840,7 @@ void enter_game(descriptor_data* d, int to_room) {
     }
 
     /* save to make sure everything's still consistent */
-    SaveChar(NULL, ch, AUTO_RENT, TRUE);
+    SaveChar(NULL, ch, AUTO_RENT, true);
 
     char_to_world(ch);
 
@@ -872,7 +864,7 @@ void enter_game(descriptor_data* d, int to_room) {
     REMOVE_BIT(ch->delete_flag, HOUSED);
 
     act("$n has entered the game.",
-        TRUE, ch, 0, 0, TO_ROOM);
+        true, ch, 0, 0, TO_ROOM);
     do_look(ch, "",15);
     if(IS_GOD(ch))
         list_pages(ch, 0);

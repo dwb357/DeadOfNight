@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:21 $
-*  $Revision: 1.24.2.2 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:18 $
+*  $Revision: 1.25 $
 */
 #include "system.h"
 
@@ -57,8 +57,8 @@ void npc_steal(char_data *ch,char_data *victim) {
         return;
 
     if (AWAKE(victim) && (number(0,GET_MAX_LEVEL(ch)) == 0)) {
-        act("You discover that $n has $s hands in your wallet.",FALSE,ch,0,victim,TO_VICT);
-        act("$n tries to steal gold from $N.",TRUE, ch, 0, victim, TO_NOTVICT);
+        act("You discover that $n has $s hands in your wallet.",false,ch,0,victim,TO_VICT);
+        act("$n tries to steal gold from $N.",true, ch, 0, victim, TO_NOTVICT);
     } else {
         /* Steal some gold coins */
         gold = (int) ((GET_GOLD(victim)*number(1,10))/100);
@@ -95,25 +95,25 @@ int choose_best(char_data *ch, const int* spell_list) {
     return best_spell;
 }
 
-int typecaster(char_data *ch, int area_affect, int spell_list[],
+bool typecaster(char_data *ch, int area_affect, int spell_list[],
                char *buf, int cmd) {
     char_data *vict;
     spell_info *ability = 0;
     int choice;
 
     if (cmd || !AWAKE(ch))
-        return(FALSE);
+        return false;
 
     if (!(vict = FindChar(ch->fighting)))
-        return (FALSE);
+        return false;
 
     if(GET_POS(ch)<POSITION_STANDING) {
         if (IS_PC(ch))
-            return (FALSE);
+            return false;
         if(GET_POS(ch) > POSITION_SITTING)
-            return FALSE;
+            return false;
         StandUp(ch);
-        return (TRUE);
+        return true;
     }
 
     choice=0;
@@ -127,47 +127,48 @@ int typecaster(char_data *ch, int area_affect, int spell_list[],
         ability = spell_by_number(choose_best(ch, spell_list));
 
     if(ability) {
-        act(buf, TRUE, ch, 0, 0, TO_ROOM);
+        act(buf, true, ch, 0, 0, TO_ROOM);
         ability->cast(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict);
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 
 
-int attack_convict(char_data* ch) {
+bool attack_convict(char_data* ch) {
     room_data* rp;
 
     if((rp = real_roomp(ch->in_room)) == NULL)
-        return 0;
+        return false;
 
     CHAR_IN_GDLIST(targ, rp->people)
-    char*	why = 0;
+        char*	why = 0;
 
-    if(IS_SET(targ->flags, PLR_LOSER)) {
-        why = "$n says 'You LOSER! You don't deserve to liiive!'";
+        if(IS_SET(targ->flags, PLR_LOSER)) {
+            why = "$n says 'You LOSER! You don't deserve to liiive!'";
 start_fighting:
-        if(!IS_SET(rp->room_flags, PEACEFUL)) {
-            act(why, FALSE, ch, NULL, targ, TO_ROOM);
-            hit(ch, targ, TYPE_UNDEFINED);
-            return TRUE;
-        } else {
-            act("$n spits on the floor and invites $N to step outside",
-                FALSE, ch, NULL, targ, TO_ROOM);
-            act("$n spits on the floor and invites you to step outside",
-                FALSE, ch, NULL, targ, TO_VICT);
+            if(!IS_SET(rp->room_flags, PEACEFUL)) {
+                act(why, false, ch, NULL, targ, TO_ROOM);
+                hit(ch, targ, TYPE_UNDEFINED);
+                return true;
+            } else {
+                act("$n spits on the floor and invites $N to step outside",
+                    false, ch, NULL, targ, TO_ROOM);
+                act("$n spits on the floor and invites you to step outside",
+                    false, ch, NULL, targ, TO_VICT);
+            }
+        } else if(IS_SET(targ->flags, PLR_PKILLER)) {
+            why = "$n screams 'Murder! Scum of the earth!'";
+            goto start_fighting;
+        } else if(IS_SET(targ->flags, PLR_THIEF)) {
+            why = "$n screams 'You pathetic thieving scumbag!'";
+            goto start_fighting;
         }
-    } else if(IS_SET(targ->flags, PLR_PKILLER)) {
-        why = "$n screams 'Murder! Scum of the earth!'";
-        goto start_fighting;
-    } else if(IS_SET(targ->flags, PLR_THIEF)) {
-        why = "$n screams 'You pathetic thieving scumbag!'";
-        goto start_fighting;
-    }
     END;
 
-    return FALSE;
+    return false;
 }
+
 

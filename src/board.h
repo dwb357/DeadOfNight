@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.15 $
 */
 
 #ifndef OCCUR_H
@@ -79,7 +79,7 @@ protected:
 void InitBoards(void);
 void kill_boards(void);
 
-int board(obj_data* targ, char_data* ch,
+bool board(obj_data* targ, char_data* ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 #endif

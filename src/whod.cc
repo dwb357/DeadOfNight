@@ -6,9 +6,9 @@
 *		      robert@diku.dk (Robert Martin-Legene),             *
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/10/21 22:07:35 $						  *
+*  $Revision: 1.21 $							  *
 \************************************************************************/
 
 #include "system.h"
@@ -56,7 +56,7 @@ void printhost(in_addr* addr, char* buf);
 *      WHOD to your server.                                              */
 
 /* *** The following statement sets the name of the MUD in WHOD      *** */
-#define MUDNAME "Forgotten Lands"
+#define MUDNAME "The Dead of Night"
 
 /* *** The following statement indicates the WHOD default mode       *** */
 #define DEFAULT_MODE (SHOW_INVIS | SHOW_NAME | SHOW_LEVEL | SHOW_CLASS | SHOW_ON)
@@ -144,7 +144,7 @@ void do_whod (char_data *ch, const char *arg, int cmd) {
         return;
     }
 
-    if ((bit = old_search_block(buf,0,strlen(buf),modes,FALSE)) == -1) {
+    if ((bit = old_search_block(buf,0,strlen(buf),modes,false)) == -1) {
         send_to_char("That mode does not exist.\n\rAvailable modes are:\n\r", ch);
         *buf='\0';
         for (bit = 0; *modes [bit] != '\n'; bit++) {
@@ -318,7 +318,7 @@ void whod_loop(void) {
 
             snprintf(buf, sizeof(buf), "\n\r***  Active players on %s:\n\r\n\r",MUDNAME);
 
-            EACH_CHARACTER(ch) {
+            EACH_CHARACTER(ch) 
                 if ((! IS_NPC(ch)) && (DISPLAY_LINKDEAD || ch->desc)) {
                     if ( (IS_SET(SHOW_INVIS,whod_mode) &&
                             (GET_MAX_LEVEL(ch) < WIZ_MIN_INVIS)) ||
@@ -397,7 +397,6 @@ void whod_loop(void) {
                         *buf='\0';
                     }
                 }
-            }
             END;
             snprintf(tmp,sizeof(tmp),
                      "\n\rPlayers : %d     Gods : %d\n\r\n\r",players,gods);

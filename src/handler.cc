@@ -5,8 +5,8 @@
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 05:46:43 $
-*  $Revision: 1.85 $
+*  $Date: 2002/11/08 14:38:20 $
+*  $Revision: 1.86 $
  ************************************************************************* */
 
 #include "system.h"
@@ -36,7 +36,6 @@
 #include "track.h"
 #include "interp.h"
 #include "newsaves.h"
-#include "actor.h"
 #include "spelltab.h"
 #include "util_mem.h"
 #include "utils.h"
@@ -515,14 +514,14 @@ void equip_align_update(char_data *ch) {
     for (pos = 1; pos < MAX_WEAR; pos++)
         if ((item=FindObject(ch->equipment[pos])))
             if (equip_align_fail(ch, item)) {
-                act("You feel sickened at the thought of wearing $p, and throw it to the ground!",FALSE, ch, item, 0, TO_CHAR);
-                act("$n scowls in disgust, removes $p and throws it to the ground!",FALSE, ch, item, 0, TO_ROOM);
+                act("You feel sickened at the thought of wearing $p, and throw it to the ground!",false, ch, item, 0, TO_CHAR);
+                act("$n scowls in disgust, removes $p and throws it to the ground!",false, ch, item, 0, TO_ROOM);
                 obj_to_room(unequip_char(ch, pos), ch->in_room);
             } else
                 if (!IsLevelOk(ch, item, false))
                     if (ch->in_room != NOWHERE ) {
-                        act("You hear insane laughter in your mind as $p is filled with the spirit of Loki and falls from your grasp!", FALSE, ch, item, 0, TO_CHAR);
-                        act("$n suddenly looks very sheepish and insecure...\n\r$n removes $p and stows it away.", FALSE, ch, item, 0, TO_ROOM);
+                        act("You hear insane laughter in your mind as $p is filled with the spirit of Loki and falls from your grasp!", false, ch, item, 0, TO_CHAR);
+                        act("$n suddenly looks very sheepish and insecure...\n\r$n removes $p and stows it away.", false, ch, item, 0, TO_ROOM);
                         obj_to_char(unequip_char(ch, pos), ch);
                     } else {
                         log("MAJOR ERROR: ch->in_room = NOWHERE when level drained and humming show tunes.");
@@ -569,8 +568,8 @@ void equip_char(char_data *ch, obj_data *obj, int pos) {
     }
 
     if (equip_align_fail(ch, obj)) {
-        act("You feel sickened at the thought of wearing $p and throw it to the ground!", FALSE, ch, obj, 0, TO_CHAR);
-        act("$n scowls in disgust, removes $p and throws it to the ground!", FALSE, ch, obj, 0, TO_ROOM);
+        act("You feel sickened at the thought of wearing $p and throw it to the ground!", false, ch, obj, 0, TO_CHAR);
+        act("$n scowls in disgust, removes $p and throws it to the ground!", false, ch, obj, 0, TO_ROOM);
         obj_to_room(obj, ch->in_room);
     } else
         raw_equip(ch, obj, pos);
@@ -677,9 +676,6 @@ void extract_char(char_data *ch) {
     else
         tmp_desc->connected = CON_DISCONNECT;
 
-    actor_died(ch);		/* if we were the currently acting */
-    /* character, make sure everybody knows */
-    /* we're dead now */
 }
 
 
@@ -688,7 +684,7 @@ void AddAffects( char_data *ch, obj_data *o)
     for (unsigned int i=0;i<o->affected.size();i++)
     {
 	ch->affect_modify(o->affected[i].location,
-			  o->affected[i].modifier, 0, TRUE);
+			  o->affected[i].modifier, 0, true);
     }
 }
 

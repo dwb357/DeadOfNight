@@ -1,9 +1,9 @@
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:18 $
-*  $Revision: 1.6.2.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:12 $
+*  $Revision: 1.7 $
 */
 
 #include "system.h"
@@ -29,7 +29,7 @@ int sample_magic_user_npc (char_data *ch, char* arg, int cmd)
                                     {0},
                                 };
 
-    return (do_abilities(ch, fight, peace, cmd));
+    return do_abilities(ch, fight, peace, cmd);
 }
 
 int sample_psi_npc (char_data *ch, char* arg, int cmd) {
@@ -61,5 +61,5 @@ int lava_man_npc (char_data *ch, char* arg, int cmd) {
                                     {0}
                                 };
 
-    return (do_abilities(ch, fight, peace, cmd));
+    return do_abilities(ch, fight, peace, cmd);
 }

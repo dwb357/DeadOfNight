@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/03 00:31:03 $
-*  $Revision: 1.76 $
+*  $Author: smith $
+*  $Date: 2002/11/07 13:12:58 $
+*  $Revision: 1.77 $
 ************************************************************************* */
 
 #include "system.h"
@@ -87,25 +87,25 @@ void do_drink(COMMAND_ARGS) {
     only_argument(argument,buf);
 
     if(!(temp = get_obj_vis_accessible(ch,buf)))	{
-        act("You can't find it!",FALSE,ch,0,0,TO_CHAR);
+        act("You can't find it!",false,ch,0,0,TO_CHAR);
         return;
     }
 
     if (temp->type_flag!=ITEM_DRINKCON)	{
-        act("You can't drink from that!",FALSE,ch,0,0,TO_CHAR);
+        act("You can't drink from that!",false,ch,0,0,TO_CHAR);
         return;
     }
 
     if((GET_COND(ch,DRUNK)>15)&&(GET_COND(ch,THIRST)>0)) {
         /* The pig is drunk */
-        act("You're just sloshed.", FALSE, ch, 0, 0, TO_CHAR);
-        act("$n looks really drunk.", TRUE, ch, 0, 0, TO_ROOM);
+        act("You're just sloshed.", false, ch, 0, 0, TO_CHAR);
+        act("$n looks really drunk.", true, ch, 0, 0, TO_ROOM);
         return;
     }
 
     if((GET_COND(ch,FULL)>20)&&(GET_COND(ch,THIRST)>0)) /* Stomach full */
     {
-        act("Your stomach can't contain anymore!",FALSE,ch,0,0,TO_CHAR);
+        act("Your stomach can't contain anymore!",false,ch,0,0,TO_CHAR);
         return;
     }
 
@@ -113,7 +113,7 @@ void do_drink(COMMAND_ARGS) {
         if (temp->value[1]>0)  /* Not empty */
         {
             act("$n drinks $T from $p.",
-                TRUE, ch, temp, (const void*) drinknames[temp->value[2]], TO_ROOM);
+                true, ch, temp, (const void*) drinknames[temp->value[2]], TO_ROOM);
             print_ch(ch,"You drink the %s.\n\r", (const char*) drinknames[temp->value[2]]);
 
             if (drink_aff[temp->value[2]][DRUNK] > 0 )
@@ -154,9 +154,9 @@ void do_drink(COMMAND_ARGS) {
 
             /* The shit was poisoned ! */
             if(IS_SET(temp->value[3],DRINK_POISON) && !IS_AFFECTED(ch,AFF_POISON)) { 
-                act("Oops, it tasted rather strange ?!!?",FALSE,ch,0,0,TO_CHAR);
+                act("Oops, it tasted rather strange ?!!?",false,ch,0,0,TO_CHAR);
                 act("$n chokes and utters some strange sounds.",
-                    TRUE,ch,0,0,TO_ROOM);
+                    true,ch,0,0,TO_ROOM);
 
                 MakeAffect(NULL, ch, SPELL_TYPE_POTION,
                            SPELL_POISON, amount * 3, 0,
@@ -179,7 +179,7 @@ void do_drink(COMMAND_ARGS) {
             return;
 
         }
-        act("It's empty already.",FALSE,ch,0,0,TO_CHAR);
+        act("It's empty already.",false,ch,0,0,TO_CHAR);
 
         return;
 
@@ -213,8 +213,8 @@ void do_eat(COMMAND_ARGS) {
         return;
     }
 
-    act("$n eats $p.",TRUE,ch,temp,0,TO_ROOM);
-    act("You eat $p.",FALSE,ch,temp,0,TO_CHAR);
+    act("$n eats $p.",true,ch,temp,0,TO_ROOM);
+    act("You eat $p.",false,ch,temp,0,TO_CHAR);
 
     if(GET_COND(ch, FULL) != -1 && !IsVampire(ch))
         gain_condition(ch,FULL,temp->value[0]);
@@ -239,7 +239,7 @@ void do_eat(COMMAND_ARGS) {
     if(temp->value[3] && !IS_IMMORTAL(ch)) {
         send_to_char("That tasted rather strange!\n\r", ch);
         act("$n coughs and utters some strange sounds.",
-            FALSE,ch,0,0,TO_ROOM);
+            false,ch,0,0,TO_ROOM);
 
         MakeAffect(NULL, ch, SPELL_TYPE_POTION,
                    SPELL_POISON, temp->value[0] * 2, 0,
@@ -287,12 +287,12 @@ void do_pour(COMMAND_ARGS) {
 
     if(!str_cmp(arg2,"out")) {
         if (IS_SET(from_obj->value[3], DRINK_PERM)) {
-            act("$n makes a small flood using $p.", TRUE, ch,from_obj,0,TO_ROOM);
-            act("You try to empty $p, but just make a big puddle.", FALSE,ch,from_obj,0,TO_CHAR);
+            act("$n makes a small flood using $p.", true, ch,from_obj,0,TO_ROOM);
+            act("You try to empty $p, but just make a big puddle.", false,ch,from_obj,0,TO_CHAR);
             return;
         }
-        act("$n empties $p", TRUE, ch,from_obj,0,TO_ROOM);
-        act("You empty $p.", FALSE, ch,from_obj,0,TO_CHAR);
+        act("$n empties $p", true, ch,from_obj,0,TO_ROOM);
+        act("You empty $p.", false, ch,from_obj,0,TO_CHAR);
 
         weight_change_object(from_obj, -from_obj->value[1]);
 
@@ -375,29 +375,29 @@ void do_sip(COMMAND_ARGS) {
     one_argument(argument,targ);
 
     if(!(temp = get_obj_in_list_vis(ch,targ,ch->carrying))) {
-        act("You can't find it!",FALSE,ch,0,0,TO_CHAR);
+        act("You can't find it!",false,ch,0,0,TO_CHAR);
         return;
     }
 
     if(temp->type_flag!=ITEM_DRINKCON) {
-        act("You can't sip from that!",FALSE,ch,0,0,TO_CHAR);
+        act("You can't sip from that!",false,ch,0,0,TO_CHAR);
         return;
     }
 
     if(GET_COND(ch,DRUNK)>10) /* The pig is drunk ! */
     {
-        act("You simply fail to reach your mouth!",FALSE,ch,0,0,TO_CHAR);
-        act("$n tries to sip, but fails!",TRUE,ch,0,0,TO_ROOM);
+        act("You simply fail to reach your mouth!",false,ch,0,0,TO_CHAR);
+        act("$n tries to sip, but fails!",true,ch,0,0,TO_ROOM);
         return;
     }
 
     if(!temp->value[1])  /* Empty */
     {
-        act("But there is nothing in it?",FALSE,ch,0,0,TO_CHAR);
+        act("But there is nothing in it?",false,ch,0,0,TO_CHAR);
         return;
     }
 
-    act("$n sips from the $o",TRUE,ch,temp,0,TO_ROOM);
+    act("$n sips from the $o",true,ch,temp,0,TO_ROOM);
     print_ch(ch,"It tastes like %s.\n\r", (const char*) drinknames[temp->value[2]]);
 
     gain_condition(ch,DRUNK,(int)(drink_aff[temp->value[2]][DRUNK]/4));
@@ -412,18 +412,18 @@ void do_sip(COMMAND_ARGS) {
         weight_change_object(temp, -1);  /* Subtract one unit, unless permanent */
 
     if(GET_COND(ch,DRUNK)>10)
-        act("You feel drunk.",FALSE,ch,0,0,TO_CHAR);
+        act("You feel drunk.",false,ch,0,0,TO_CHAR);
 
     if(GET_COND(ch,THIRST)>20)
-        act("You do not feel thirsty.",FALSE,ch,0,0,TO_CHAR);
+        act("You do not feel thirsty.",false,ch,0,0,TO_CHAR);
 
     if(GET_COND(ch,FULL)>20)
-        act("You are full.",FALSE,ch,0,0,TO_CHAR);
+        act("You are full.",false,ch,0,0,TO_CHAR);
 
     if(IS_SET(temp->value[3],DRINK_POISON)
             && !IS_AFFECTED(ch,AFF_POISON)) /* The shit was poisoned ! */
     {
-        act("But it also had a strange taste!",FALSE,ch,0,0,TO_CHAR);
+        act("But it also had a strange taste!",false,ch,0,0,TO_CHAR);
 
         MakeAffect(NULL, ch, SPELL_TYPE_POTION,
                    SPELL_POISON, 3, 0,
@@ -452,7 +452,7 @@ void do_taste(COMMAND_ARGS) {
     one_argument(argument,targ);
 
     if(!(temp = get_obj_in_list_vis(ch,targ,ch->carrying))) {
-        act("You can't find it!",FALSE,ch,0,0,TO_CHAR);
+        act("You can't find it!",false,ch,0,0,TO_CHAR);
         return;
     }
 
@@ -462,22 +462,22 @@ void do_taste(COMMAND_ARGS) {
     }
 
     if(!(temp->type_flag==ITEM_FOOD)) {
-        act("Taste that?!? Your stomach refuses!",FALSE,ch,0,0,TO_CHAR);
+        act("Taste that?!? Your stomach refuses!",false,ch,0,0,TO_CHAR);
         return;
     }
 
-    act("$n tastes the $o", FALSE, ch, temp, 0, TO_ROOM);
-    act("You taste the $o", FALSE, ch, temp, 0, TO_CHAR);
+    act("$n tastes the $o", false, ch, temp, 0, TO_ROOM);
+    act("You taste the $o", false, ch, temp, 0, TO_CHAR);
 
     if (GET_COND(ch,FULL) != -1)
         gain_condition(ch,FULL,1);
 
     if(GET_COND(ch,FULL)>20)
-        act("You are full.",FALSE,ch,0,0,TO_CHAR);
+        act("You are full.",false,ch,0,0,TO_CHAR);
 
     if(temp->value[3]&&!IS_AFFECTED(ch,AFF_POISON)) /* The shit was poisoned ! */
     {
-        act("Oops, that did not taste good at all!",FALSE,ch,0,0,TO_CHAR);
+        act("Oops, that did not taste good at all!",false,ch,0,0,TO_CHAR);
 
         MakeAffect(NULL, ch, SPELL_TYPE_POTION,
                    SPELL_POISON, 2, 0,
@@ -487,7 +487,7 @@ void do_taste(COMMAND_ARGS) {
     temp->value[0]--;
 
     if(!temp->value[0]) { /* Nothing left */
-        act("There is nothing left now.",FALSE,ch,0,0,TO_CHAR);
+        act("There is nothing left now.",false,ch,0,0,TO_CHAR);
         extract_obj(temp);
     }
 
@@ -504,88 +504,88 @@ void perform_wear(char_data *ch, obj_data *obj_object,
     switch(keyword) {
     case WEAR_FINGER_R:
     case WEAR_FINGER_L:
-        act("$n wears $p on $s finger.", TRUE, ch, obj_object,0,TO_ROOM);
-        act("You wear $p on your finger.", TRUE, ch, obj_object, 0, TO_CHAR);
+        act("$n wears $p on $s finger.", true, ch, obj_object,0,TO_ROOM);
+        act("You wear $p on your finger.", true, ch, obj_object, 0, TO_CHAR);
         break;
     case WEAR_NECK_1:
     case WEAR_NECK_2:
-        act("$n wears $p around $s neck.", TRUE, ch, obj_object,0,TO_ROOM);
-        act("You wear $p around your neck.", TRUE, ch, obj_object, 0, TO_CHAR);
+        act("$n wears $p around $s neck.", true, ch, obj_object,0,TO_ROOM);
+        act("You wear $p around your neck.", true, ch, obj_object, 0, TO_CHAR);
         break;
     case WEAR_BODY:
-        act("$n wears $p on $s body.", TRUE, ch, obj_object,0,TO_ROOM);
-        act("You wear $p on your body.", TRUE, ch, obj_object, 0, TO_CHAR);
+        act("$n wears $p on $s body.", true, ch, obj_object,0,TO_ROOM);
+        act("You wear $p on your body.", true, ch, obj_object, 0, TO_CHAR);
         break;
     case WEAR_HEAD:
-        act("$n wears $p on $s head.",TRUE, ch, obj_object,0,TO_ROOM);
-        act("You wear $p on your head.", TRUE, ch, obj_object, 0, TO_CHAR);
+        act("$n wears $p on $s head.",true, ch, obj_object,0,TO_ROOM);
+        act("You wear $p on your head.", true, ch, obj_object, 0, TO_CHAR);
         break;
     case WEAR_LEGS:
-        act("$n wears $p on $s legs.",TRUE, ch, obj_object,0,TO_ROOM);
-        act("You wear $p on your legs.", TRUE, ch, obj_object, 0, TO_CHAR);
+        act("$n wears $p on $s legs.",true, ch, obj_object,0,TO_ROOM);
+        act("You wear $p on your legs.", true, ch, obj_object, 0, TO_CHAR);
         break;
     case WEAR_FEET:
-        act("$n wears $p on $s feet.",TRUE, ch, obj_object,0,TO_ROOM);
-        act("You wear $p on your feet.", TRUE, ch, obj_object, 0, TO_CHAR);
+        act("$n wears $p on $s feet.",true, ch, obj_object,0,TO_ROOM);
+        act("You wear $p on your feet.", true, ch, obj_object, 0, TO_CHAR);
         break;
     case WEAR_HANDS:
-        act("$n wears $p on $s hands.",TRUE, ch, obj_object,0,TO_ROOM);
-        act("You wear $p on your hands.", TRUE, ch, obj_object, 0, TO_CHAR);
+        act("$n wears $p on $s hands.",true, ch, obj_object,0,TO_ROOM);
+        act("You wear $p on your hands.", true, ch, obj_object, 0, TO_CHAR);
         break;
     case WEAR_ARMS:
-        act("$n wears $p on $s arms.",TRUE, ch, obj_object,0,TO_ROOM);
-        act("You wear $p on your arms.", TRUE, ch, obj_object, 0, TO_CHAR);
+        act("$n wears $p on $s arms.",true, ch, obj_object,0,TO_ROOM);
+        act("You wear $p on your arms.", true, ch, obj_object, 0, TO_CHAR);
         break;
     case WEAR_ABOUT:
-        act("$n wears $p about $s body.",TRUE, ch, obj_object,0,TO_ROOM);
-        act("You wear $p about your body.", TRUE, ch, obj_object, 0, TO_CHAR);
+        act("$n wears $p about $s body.",true, ch, obj_object,0,TO_ROOM);
+        act("You wear $p about your body.", true, ch, obj_object, 0, TO_CHAR);
         break;
     case WEAR_WAIST:
-        act("$n wears $p about $s waist.",TRUE, ch, obj_object,0,TO_ROOM);
-        act("You wear $p about your waist.", TRUE, ch, obj_object, 0, TO_CHAR);
+        act("$n wears $p about $s waist.",true, ch, obj_object,0,TO_ROOM);
+        act("You wear $p about your waist.", true, ch, obj_object, 0, TO_CHAR);
         break;
     case WEAR_WRIST_R:
     case WEAR_WRIST_L:
-        act("$n wears $p around $s wrist.",TRUE, ch, obj_object,0,TO_ROOM);
-        act("You wear $p about your wrist.", TRUE, ch, obj_object, 0, TO_CHAR);
+        act("$n wears $p around $s wrist.",true, ch, obj_object,0,TO_ROOM);
+        act("You wear $p about your wrist.", true, ch, obj_object, 0, TO_CHAR);
         break;
     case WEAR_ONHAND:
         if(IS_WEAPON(obj_object)) {
-            act("$n wields $p.", TRUE, ch, obj_object, 0, TO_ROOM);
-            act("You wield $p.", TRUE, ch, obj_object, 0, TO_CHAR);
+            act("$n wields $p.", true, ch, obj_object, 0, TO_ROOM);
+            act("You wield $p.", true, ch, obj_object, 0, TO_CHAR);
         } else {
-            act("$n holds $p.",TRUE, ch, obj_object,0,TO_ROOM);
-            act("You hold $p.", TRUE, ch, obj_object, 0, TO_CHAR);
+            act("$n holds $p.",true, ch, obj_object,0,TO_ROOM);
+            act("You hold $p.", true, ch, obj_object, 0, TO_CHAR);
         }
         break;
     case WEAR_OFFHAND:
         if(IS_WEAPON(obj_object) &&
                 !ch->skills.empty() && GET_SKILL(ch, SKILL_DUAL_WIELD)) {
-            act("$n wields $p offhand.", TRUE, ch, obj_object, 0, TO_ROOM);
-            act("You wield $p offhand.", TRUE, ch, obj_object, 0, TO_CHAR);
+            act("$n wields $p offhand.", true, ch, obj_object, 0, TO_ROOM);
+            act("You wield $p offhand.", true, ch, obj_object, 0, TO_CHAR);
         } else {
-            act("$n holds $p.",TRUE, ch, obj_object,0,TO_ROOM);
-            act("You hold $p.", TRUE, ch, obj_object, 0, TO_CHAR);
+            act("$n holds $p.",true, ch, obj_object,0,TO_ROOM);
+            act("You hold $p.", true, ch, obj_object, 0, TO_CHAR);
         }
         break;
     case WEAR_BACK:
-        act("$n wears $p on $s back.", TRUE, ch, obj_object, 0, TO_ROOM);
-        act("You wear $p on your back.", TRUE, ch, obj_object, 0, TO_CHAR);
+        act("$n wears $p on $s back.", true, ch, obj_object, 0, TO_ROOM);
+        act("You wear $p on your back.", true, ch, obj_object, 0, TO_CHAR);
         break;
     case WEAR_EAR_R:
     case WEAR_EAR_L:
-        act("$n wears $p in $s ear.", TRUE, ch, obj_object, 0, TO_ROOM);
-        act("You wear $p in your ear.", TRUE, ch, obj_object, 0, TO_CHAR);
+        act("$n wears $p in $s ear.", true, ch, obj_object, 0, TO_ROOM);
+        act("You wear $p in your ear.", true, ch, obj_object, 0, TO_CHAR);
         break;
     case WEAR_EYES:
-        act("$n wears $p over $s eyes.", TRUE, ch, obj_object, 0, TO_ROOM);
-        act("You wear $p over your eyes.", TRUE, ch, obj_object, 0, TO_CHAR);
+        act("$n wears $p over $s eyes.", true, ch, obj_object, 0, TO_ROOM);
+        act("You wear $p over your eyes.", true, ch, obj_object, 0, TO_CHAR);
         break;
     case WEAR_HOVER:
         act("$n releases $p to float about $s head.",
-            TRUE, ch, obj_object, 0, TO_ROOM);
+            true, ch, obj_object, 0, TO_ROOM);
         act("You release $p to float about your head.",
-            FALSE, ch, obj_object, 0, TO_CHAR);
+            false, ch, obj_object, 0, TO_CHAR);
         break;
     }
 }
@@ -947,7 +947,7 @@ void do_wear(COMMAND_ARGS) {
     } else if((obj_object = get_obj_in_list_vis(ch, arg1, ch->carrying)) == NULL) {
         print_ch(ch, "You do not seem to have the '%s'.\n\r",arg1);
     } else if (*arg2) {
-        keyword = search_block(arg2, keywords, FALSE);/* Partial Match */
+        keyword = search_block(arg2, keywords, false);/* Partial Match */
         if (keyword == -1) {
             print_ch(ch, "%s is an unknown body location.\n\r", arg2);
         } else {
@@ -1023,20 +1023,20 @@ void do_quick_draw(COMMAND_ARGS) {
         send_to_char("Quick draw what?\n\r", ch);
     } else if((obj = get_obj_in_list_vis(ch, arg1, ch->carrying)) == NULL) {
         act("You don't seem to have the $T.",
-            FALSE, ch, NULL, arg1, TO_CHAR);
+            false, ch, NULL, arg1, TO_CHAR);
     } else if(obj->type_flag != ITEM_WEAPON &&
               obj->type_flag != ITEM_FIREWEAPON) {
-        act("You can't wield $o.", FALSE, ch, obj, NULL, TO_CHAR);
+        act("You can't wield $o.", false, ch, obj, NULL, TO_CHAR);
     } else if((number(1,101) > (GET_DEX(ch) *
                                 GET_SKILL(ch, SKILL_QUICK_DRAW) /
                                 MAX_STAT))) {
-        remove_equip(ch, WEAR_ONHAND, TRUE);
+        remove_equip(ch, WEAR_ONHAND, true);
         send_to_char("You fumble the attempt to change weapons.\n\r", ch);
         act("$n fumbles an attempt to quickly change weapons.",
-            TRUE, ch, NULL, NULL, TO_ROOM);
-        LearnFromMistake(ch, SKILL_QUICK_DRAW, FALSE);
+            true, ch, NULL, NULL, TO_ROOM);
+        LearnFromMistake(ch, SKILL_QUICK_DRAW, false);
     } else {
-        remove_equip(ch, WEAR_ONHAND, TRUE);
+        remove_equip(ch, WEAR_ONHAND, true);
         if(!ch->equipment[WEAR_ONHAND])
             wear(ch, obj, WEAR_ONHAND);
     }
@@ -1072,8 +1072,8 @@ void do_remove(COMMAND_ARGS) {
     if (!strcmp(arg1,"all")) {
         for (j=1;j<MAX_WEAR;j++)
             if(ch->equipment[j])
-                remove_equip(ch, j, FALSE);
-        act("$n stops using $s equipment.",TRUE,ch,NULL,0,TO_ROOM);
+                remove_equip(ch, j, false);
+        act("$n stops using $s equipment.",true,ch,NULL,0,TO_ROOM);
     } else if (isdigit(arg1[0])) {
         T = arg1;
 
@@ -1087,14 +1087,14 @@ void do_remove(COMMAND_ARGS) {
             if(j<1 || j>=MAX_WEAR || !ch->equipment[j]) {
                 print_ch(ch, "You aren't wearing %s\n\r", T);
             } else
-                remove_equip(ch, j, TRUE);
+                remove_equip(ch, j, true);
 
             T = P;
         }
     } else if(!get_object_in_equip_vis(ch, arg1, ch->equipment, &j)) {
         print_ch(ch, "You aren't wearing %s\n\r", arg1);
     } else {
-        remove_equip(ch, j, TRUE);
+        remove_equip(ch, j, true);
     }
 }
 
@@ -1126,12 +1126,12 @@ bool remove_equip(char_data* ch, int index, int verbose) {
     obj_to_char(unequip_char(ch, index), ch);
 
     if(verbose) {
-        act("You stop using $p.",FALSE,ch,obj_object,0,TO_CHAR);
-        act("$n stops using $p.",TRUE,ch,obj_object,0,TO_ROOM);
+        act("You stop using $p.",false,ch,obj_object,0,TO_CHAR);
+        act("$n stops using $p.",true,ch,obj_object,0,TO_ROOM);
     }
 
     if(missile)
-        remove_equip(ch, LOADED, FALSE);
+        remove_equip(ch, LOADED, false);
 
     return true;
 }
@@ -1159,12 +1159,12 @@ void do_empty(COMMAND_ARGS) {
         send_to_char("You can't find it anywhere.\n\r", ch);
     } else if(container->type_flag == ITEM_DRINKCON) {
         if (IS_SET(container->value[3], DRINK_PERM)) {
-            act("$n makes a small flood using $p.", TRUE, ch,container,0,TO_ROOM);
-            act("You try to empty $p, but just make a big puddle.", FALSE,ch,container,0,TO_CHAR);
+            act("$n makes a small flood using $p.", true, ch,container,0,TO_ROOM);
+            act("You try to empty $p, but just make a big puddle.", false,ch,container,0,TO_CHAR);
             return;
         }        
-        act("$n empties $p", TRUE, ch, container, 0, TO_ROOM);
-        act("You empty $p.", FALSE, ch, container, 0, TO_CHAR);
+        act("$n empties $p", true, ch, container, 0, TO_ROOM);
+        act("You empty $p.", false, ch, container, 0, TO_CHAR);
 
         weight_change_object(container, -container->value[1]);
 
@@ -1177,8 +1177,8 @@ void do_empty(COMMAND_ARGS) {
             return;
         }
                    
-        act("$n empties $p", TRUE, ch, container, 0, TO_ROOM);
-        act("You empty $p.", FALSE, ch, container, 0, TO_CHAR);
+        act("$n empties $p", true, ch, container, 0, TO_ROOM);
+        act("You empty $p.", false, ch, container, 0, TO_CHAR);
 
         while(!container->contains.empty()) {
             obj_data*	item = FindObject(container->contains.back());

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/08 05:46:41 $
-*  $Revision: 1.97 $
+*  $Author: dwb $
+*  $Date: 2002/11/08 19:21:05 $
+*  $Revision: 1.98 $
  */
 
 #include "system.h"
@@ -25,7 +25,6 @@
 #include "handler.h"
 #include "race.h"
 #include "opinion.h"
-#include "wizlist.h"
 #include "utility.h"
 #include "fight.h"
 #include "act.h"
@@ -94,7 +93,7 @@ char_data* make_mobile(int nr, int type) {
     if (type == VIRTUAL) {
         if ((rl = real_mobile(nr)) < 0)	{
             print_log("Mobile (V) %d does not exist in database.", nr);
-            return(0);
+            return NULL;
         }
     } else
         rl = nr;

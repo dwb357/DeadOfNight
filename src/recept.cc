@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:00:18 $
-*  $Revision: 1.81 $
+*  $Date: 2002/10/23 06:35:40 $
+*  $Revision: 1.82 $
 */
 
 #include "system.h"
@@ -93,7 +93,7 @@ int SaveChar(char_data* recep, char_data* ch,
     if(get_offer) {
         obj_cost cost;
 
-        OfferChar(recep, ch, &cost, in_room, FALSE);
+        OfferChar(recep, ch, &cost, in_room);
     }
 
     if(rch != ch) {
@@ -219,11 +219,12 @@ void add_obj_cost(char_data *ch, char_data *re,
                   obj_data *obj, obj_cost *cost,
                   int rent_reg, int rent_lim);
 
+
 void add_obj_cost(char_data *ch, char_data *re,
                   GDLIST& list, obj_cost *cost,
                   int rent_reg, int rent_lim) {
     OBJ_IN_GDLIST(obj, list)
-    add_obj_cost(ch, re, obj, cost, rent_reg, rent_lim);
+        add_obj_cost(ch, re, obj, cost, rent_reg, rent_lim);
     END;
 }
 
@@ -238,7 +239,7 @@ void add_obj_cost(char_data *ch, char_data *re,
         if(obj->cost_per_day < 0) {
             if (re) {
                 act("$n tells you 'I refuse storing $p'",
-                    FALSE,re,obj,ch,TO_VICT);
+                    false,re,obj,ch,TO_VICT);
             }
         } else {
             // make money expensive to rent since they shouldn't be
@@ -267,9 +268,8 @@ void add_obj_cost(char_data *ch, char_data *re,
     }
 }
 
-int OfferChar(char_data* recep, char_data* ch,
-              obj_cost* cost, int room, int noisy,
-              rent_info_t* ri) {
+void OfferChar(char_data* recep, char_data* ch,
+              obj_cost* cost, int room, rent_info_t* ri) {
     char buf[256];
     int i;
     obj_data* item;
@@ -304,12 +304,12 @@ int OfferChar(char_data* recep, char_data* ch,
     if(recep) {
         snprintf(buf, sizeof(buf),
                  "$n tells you 'Rent is now at %d%% for regular items, %d%% for limited items!'", ri->normal, ri->limited);
-        act(buf, FALSE, recep, 0, ch, TO_VICT);
+        act(buf, false, recep, 0, ch, TO_VICT);
         snprintf(buf, sizeof(buf),
                  "$n tells you 'It will cost you %d coins per day'\n\r"
                  "$n tells you 'or %d to checkin for long-term storage'",
                  cost->total_cost, cost->total_cost * LONG_TERM_MULT);
-        act(buf,FALSE,recep,0,ch,TO_VICT);
+        act(buf,false,recep,0,ch,TO_VICT);
 
         if(ri->limited > 0)
             send_to_char("", ch);
@@ -317,7 +317,6 @@ int OfferChar(char_data* recep, char_data* ch,
 
     ch->rent_cost = cost->total_cost;
 
-    return 0;
 }
 
 /*
@@ -366,34 +365,34 @@ public:
 
         // if (cmd != rent) ignore
         if(cmd != 92)
-            return(FALSE);
+            return false;
 
         // at least make 'em return first
         if(IS_NPC(ch)) {
             send_to_char("Mobs can't rent!\n\r", ch);
-            return(FALSE);
+            return false;
         }
 
         // verify the owner
         if(mOwner != GET_IDENT(ch)) {
             send_to_char("Sorry, you'll have to find your own house.\n\r",ch);
-            return(FALSE);
+            return false;
         }
 
         // can't rent while you're tagged
         if(IS_SET(ch->mob_act, ACT_IT)) {
             send_to_char("You can not rent now!  Tag someone first!!\n\r", ch);
-            return TRUE;
+            return true;
         }
 
         // figure out how much it'll be
         rent_info_t	mRate = { mNormal, mLimited };
-        OfferChar(NULL, ch, &cost, targ->number, 0, &mRate);
+        OfferChar(NULL, ch, &cost, targ->number, &mRate);
 
         if (cost.no_carried > mLimit) {
             print_ch(ch, "You can only store %d items but have %d items.",
                      mLimit, cost.no_carried);
-            return TRUE;
+            return true;
         }
 
         if(mNoRent) {
@@ -402,7 +401,7 @@ public:
                              "limited items.  Due to hoarding problems\n\r"
                              "I have been forced to restrict the houses\n\r",
                              ch);
-                return TRUE;
+                return true;
             }
 
             if (cost.total_cost > mRentLimit) {
@@ -422,8 +421,8 @@ public:
         if(!IS_GOD(ch))
             ch->hometown = ch->in_room;
 
-        if(SaveChar(NULL, ch, ch->in_room, FALSE))
-            return TRUE;
+        if(SaveChar(NULL, ch, ch->in_room, false))
+            return true;
 
         connected--;
 
@@ -437,7 +436,7 @@ public:
 
         extract_char(ch);
 
-        return TRUE;
+        return true;
     }
 
 protected:
@@ -459,7 +458,7 @@ base_special_procedure::option_list	player_house::mOptions[] =
     { NULL }
 };
 
-int House(room_data *targ, char_data *ch,
+bool House(room_data *targ, char_data *ch,
           OccurType type, int cmd, void const *arg, SpecialProc *sp) {
     return special_glue(targ, ch, type, cmd, arg, sp, (player_house*) 0);
 }
@@ -488,26 +487,25 @@ public:
         }
 
         {
-            CHAR_IN_GDLIST(mob, rp->people) {
+            CHAR_IN_GDLIST(mob, rp->people) 
                 if(mob != ch && !IS_PC(mob) && !MobHasProc(mob, bounty_hunter)) {
                     act("You shoo $N from the inn.",
-                        TRUE, ch, NULL, mob, TO_CHAR);
+                        true, ch, NULL, mob, TO_CHAR);
                     act("$n shoos you from the inn.",
-                        TRUE, ch, NULL, mob, TO_VICT);
+                        true, ch, NULL, mob, TO_VICT);
                     act("$n shoos $N from the inn.",
-                        TRUE, ch, NULL, mob, TO_ROOM);
+                        true, ch, NULL, mob, TO_ROOM);
 
                     extract_char(mob);
                 }
-            }
             END;
         }
 
         if(rp->contents.size() != 0) {
             act("$n you clean up the inn.",
-                TRUE, ch, NULL, NULL, TO_CHAR);
+                true, ch, NULL, NULL, TO_CHAR);
             act("$n busily cleans up the inn.",
-                TRUE, ch, NULL, NULL, TO_ROOM);
+                true, ch, NULL, NULL, TO_ROOM);
 
             OBJ_IN_GDLIST(obj, rp->contents)
             extract_obj(obj);
@@ -545,7 +543,7 @@ public:
             if(!mHome)
                 mHome = targ->in_room;
         } else if(!IS_PC(ch))
-            (new receptionist_purge_timer(targ))->queue(next_pulse(1), TRUE);
+            (new receptionist_purge_timer(targ))->queue(next_pulse(1), true);
 
         return false;
     }
@@ -553,7 +551,7 @@ public:
     virtual bool Dropped(char_data* targ, char_data* ch,
                          int cmd, const void* arg,
                          SpecialProc* sp) {
-        (new receptionist_purge_timer(targ))->queue(next_pulse(1), TRUE);
+        (new receptionist_purge_timer(targ))->queue(next_pulse(1), true);
 
         return false;
     }
@@ -568,65 +566,64 @@ public:
 
         // if not in right room punt
         if(mHome != targ->in_room)
-            return FALSE;
+            return false;
 
         // if (cmd != rent) ignore
         if(cmd != 92 && cmd != 177 && cmd != 93 && cmd != 255)
-            return FALSE;
+            return false;
 
         if (!AWAKE(targ) && cmd != 255) {
             act("$e isn't able to talk to you...",
-                FALSE, targ, 0, ch, TO_VICT);
-            return(TRUE);
+                false, targ, 0, ch, TO_VICT);
+            return true;
         }
 
         if (!CAN_SEE(targ, ch) && !IS_GOD(ch) && cmd != 255) {
             act("$n says, 'I don't deal with people I can't see!'",
-                FALSE, targ, 0, 0, TO_ROOM);
-            return(TRUE);
+                false, targ, 0, 0, TO_ROOM);
+            return true;
         }
 
         if(IS_NPC(ch) && cmd != 255) {
             act("$n says, 'I don't deal with monsters!'",
-                FALSE, targ, 0, 0, TO_ROOM);
-            return TRUE;
+                false, targ, 0, 0, TO_ROOM);
+            return true;
         }
 
         if(mBuilder && !IS_SET(ch->flags, PLR_BUILDER) && cmd != 255) {
             act("$n says, 'You don't seem to be on the guest list!'",
-                FALSE, targ, 0, 0, TO_ROOM);
-            return TRUE;
+                false, targ, 0, 0, TO_ROOM);
+            return true;
         }
 
         if(mGuild >= 0 && ch->guild != mGuild && cmd != 255) {
             act("$n says, 'I can't seem to find your membership!'",
-                FALSE, targ, 0, 0, TO_ROOM);
-            return TRUE;
+                false, targ, 0, 0, TO_ROOM);
+            return true;
         }
 
         if(IS_SET(ch->mob_act, ACT_SWINDLER) && cmd != 255) {
             do_say(targ, "I don't deal with swindling thieves.", 0);
-            return TRUE;
+            return true;
         }
 
         switch(cmd) {
         case 255:
             act("$n says, 'I'll have none of that here!'",
-                FALSE, targ, 0, 0, TO_ROOM);
+                false, targ, 0, 0, TO_ROOM);
             break;
         case 92:
             // can't rent while you're tagged
             if(IS_SET(ch->mob_act, ACT_IT)) {
                 send_to_char("You can not rent now!  Tag someone first!!\n\r",
                              ch);
-                return TRUE;
+                return true;
             }
 
             // figure out how much it'll be
             {
                 rent_info_t	mRate = { mNormal, mLimited };
-                if(OfferChar(targ, ch, &cost, ch->in_room, TRUE, &mRate))
-                    return TRUE;
+                OfferChar(targ, ch, &cost, ch->in_room, &mRate);
             }
 
             everything = GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0);
@@ -634,11 +631,11 @@ public:
             if (cost.total_cost > everything) {
                 if (!IS_GOD(ch)) {
                     act("$n tells you 'Which I can see you can't afford'",
-                        FALSE,targ,0,ch,TO_VICT);
-                    return 1;
+                        false,targ,0,ch,TO_VICT);
+                    return true;
                 } else {
                     act("$n tells you 'Well, since you're a God, I guess it's okay'",
-                        FALSE,targ,0,ch,TO_VICT);
+                        false,targ,0,ch,TO_VICT);
                     cost.total_cost = 0;
                 }
             }
@@ -648,19 +645,19 @@ public:
                 snprintf(buf, sizeof(buf),
                          "$n tells you 'Sorry, but I can't store more than %d items.  You have %d items.",
                          mLimit, cost.no_carried);
-                act(buf,FALSE,targ,0,ch,TO_VICT);
-                return TRUE;
+                act(buf,false,targ,0,ch,TO_VICT);
+                return true;
             }
 
             act("$n stores your stuff in the safe, and helps you into your chamber.",
-                FALSE, targ, 0, ch, TO_VICT);
-            act("$n helps $N into $S private chamber.",FALSE, targ,0,ch,TO_NOTVICT);
+                false, targ, 0, ch, TO_VICT);
+            act("$n helps $N into $S private chamber.",false, targ,0,ch,TO_NOTVICT);
 
             if(!IS_GOD(ch))
                 ch->hometown = ch->in_room;
 
-            if(SaveChar(targ, ch, ch->in_room, FALSE))
-                return TRUE;
+            if(SaveChar(targ, ch, ch->in_room, false))
+                return true;
 
             connected--;
 
@@ -679,13 +676,12 @@ public:
             if(IS_SET(ch->mob_act, ACT_IT)) {
                 send_to_char("You can not check in now!  Tag someone first!\n\r",
                              ch);
-                return TRUE;
+                return true;
             }
 
             {
                 rent_info_t	mRate = { mNormal, mLimited };
-                if(OfferChar(targ, ch, &cost, ch->in_room, TRUE, &mRate))
-                    return TRUE;
+                OfferChar(targ, ch, &cost, ch->in_room, &mRate);
             }
 
             cost.total_cost *= LONG_TERM_MULT;
@@ -695,25 +691,25 @@ public:
                 snprintf(buf, sizeof(buf),
                          "$n tells you 'Sorry, but I can't store more than %d items.  You have %d items.",
                          mLimit, cost.no_carried);
-                act(buf,FALSE,targ,0,ch,TO_VICT);
-                return TRUE;
+                act(buf,false,targ,0,ch,TO_VICT);
+                return true;
             }
 
             if(GET_GOLD(ch) < cost.total_cost) {
                 act("$n tells you 'You can't afford long-term rent now.'",
-                    FALSE, targ, 0, ch, TO_VICT);
-                return TRUE;
+                    false, targ, 0, ch, TO_VICT);
+                return true;
             }
             GET_GOLD(ch) -= cost.total_cost;
 
             ch->rent_cost = 0;
 
             act("$n tells you 'You will be put into long-term rent now.'",
-                FALSE, targ, 0, ch, TO_VICT);
+                false, targ, 0, ch, TO_VICT);
             act("$n stores your stuff in the safe, and helps you into your chamber.",
-                FALSE, targ, 0, ch, TO_VICT);
+                false, targ, 0, ch, TO_VICT);
             act("$n helps $N into $S private chamber.",
-                FALSE, targ,0,ch,TO_NOTVICT);
+                false, targ,0,ch,TO_NOTVICT);
 
             if(!IS_SET(ch->delete_flag, HOUSED))
                 SET_BIT(ch->delete_flag, HOUSED);
@@ -721,8 +717,8 @@ public:
             if(!IS_GOD(ch))
                 ch->hometown = ch->in_room;
 
-            if(SaveChar(targ, ch, ch->in_room, FALSE))
-                return TRUE;
+            if(SaveChar(targ, ch, ch->in_room, false))
+                return true;
 
             connected--;
 
@@ -739,13 +735,13 @@ public:
 
         case 93: {
                 rent_info_t	mRate = { mNormal, mLimited };
-                OfferChar(targ, ch, &cost, ch->in_room, TRUE, &mRate);
+                OfferChar(targ, ch, &cost, ch->in_room, &mRate);
             }
-            act("$N gives $n an offer.", FALSE, ch, 0, targ, TO_ROOM);
+            act("$N gives $n an offer.", false, ch, 0, targ, TO_ROOM);
             break;
         }
 
-        return TRUE;
+        return true;
     }
 
 protected:
@@ -785,7 +781,7 @@ receptionist_object::receptionist_object(char_data* rp, const char*& options)
         mGuild = -1;
 }
 
-int receptionist(char_data *targ, char_data *ch,
+bool receptionist(char_data *targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     return special_glue(targ, ch, type, cmd, arg, sp,
                         (receptionist_object*) 0);
@@ -804,7 +800,7 @@ void drop_unrented(char_data* ch) {
 
 static void drop_unrented_obj(char_data* ch, GDLIST& list) {
     OBJ_IN_GDLIST(obj, list)
-    drop_unrented_obj(ch, obj);
+        drop_unrented_obj(ch, obj);
     END;
 }
 
@@ -823,7 +819,7 @@ static void drop_unrented_obj(char_data* ch, obj_data* obj) {
         drop_unrented_obj(ch, obj->contains);
 }
 
-int ChargeRent(char_data* ch) {
+bool ChargeRent(char_data* ch) {
     dword		total_rent;
     char		buf[256];
     int			gold;
@@ -866,7 +862,7 @@ int ChargeRent(char_data* ch) {
         GET_GOLD(ch) = 0;
         if(PLUNDER_BANK)
             GET_BANK(ch) = 0;
-        return TRUE;
+        return true;
     }
 
     if(PLUNDER_BANK && total_rent > GET_GOLD(ch)) {
@@ -878,5 +874,5 @@ int ChargeRent(char_data* ch) {
 
     GET_GOLD(ch) -= total_rent;
 
-    return FALSE;
+    return false;
 }

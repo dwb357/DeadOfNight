@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/10/13 10:48:30 $
-*  $Revision: 1.39 $
+*  $Date: 2002/11/07 13:12:58 $
+*  $Revision: 1.40 $
  ************************************************************************* */
 
 #include "system.h"
@@ -33,7 +33,6 @@
 #include "find.h"
 #include "util_str.h"
 #include "utils.h"
-#include "actor.h"
 #include "util_num.h"
 
 void do_hit(COMMAND_ARGS) {
@@ -52,14 +51,14 @@ void do_hit(COMMAND_ARGS) {
         send_to_char("They aren't here.\n\r", ch);
     } else if (victim == ch) {
         send_to_char("You hit yourself..OUCH!.\n\r", ch);
-        act("$n hits $mself, and says OUCH!", FALSE, ch, 0, victim, TO_ROOM);
+        act("$n hits $mself, and says OUCH!", false, ch, 0, victim, TO_ROOM);
     } else if (IS_PC(victim) && (GET_MAX_LEVEL(ch) < 5)) {
         send_to_char("You can not attack players until you reach level 5.\n\r", ch);
     } else if(!CanHurt(ch, victim)) {
         send_to_char("Leave the gods alone.\n\r", ch);
     } else if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master == victim->Ident())) {
         act("$N is just such a good friend, you simply can't hit $M.",
-            FALSE, ch,0,victim,TO_CHAR);
+            false, ch,0,victim,TO_CHAR);
     } else if(FIGHTING(ch)) {
         send_to_char("You do the best you can!\n\r",ch);
     } else {
@@ -89,9 +88,9 @@ void do_kill(COMMAND_ARGS) {
         send_to_char("Leave your betters alone\n\r", ch);
     else {
         act("You chop $M to pieces! Ah! The blood!",
-            FALSE, ch, 0, victim, TO_CHAR);
-        act("$N chops you to pieces!", FALSE, victim, 0, ch, TO_CHAR);
-        act("$n brutally slays $N", FALSE, ch, 0, victim, TO_NOTVICT);
+            false, ch, 0, victim, TO_CHAR);
+        act("$N chops you to pieces!", false, victim, 0, ch, TO_CHAR);
+        act("$n brutally slays $N", false, ch, 0, victim, TO_NOTVICT);
         raw_kill(victim);
     }
 }
@@ -104,15 +103,12 @@ static void order_follower(char_data* ch,
     if(check_soundproof(victim) ||
             (victim->master!=ch->Ident()) ||
             !IS_AFFECTED(victim, AFF_CHARM))
-        act("$n has an indifferent look.", FALSE, victim, 0, 0, TO_ROOM);
+        act("$n has an indifferent look.", false, victim, 0, 0, TO_ROOM);
     else {
         snprintf(buf, sizeof(buf), "$N orders you to '%s'", command);
-        act(buf, FALSE, victim, 0, ch, TO_CHAR);
+        act(buf, false, victim, 0, ch, TO_CHAR);
         victim->ordered_by=ch->Ident();
-        BEGIN_ACTOR(victim) {
-            command_interpreter(victim, command, 1);
-        }
-        END_ACTOR
+        command_interpreter(victim, command, 1);
     }
 }
 
@@ -147,7 +143,7 @@ void do_order(COMMAND_ARGS) {
             name = 0;
 
         snprintf(buf, sizeof(buf), "$n issues the order '%s'.", message);
-        act(buf, FALSE, ch, 0, victim, TO_ROOM);
+        act(buf, false, ch, 0, victim, TO_ROOM);
 
         org_room = ch->in_room;
 
@@ -172,7 +168,7 @@ void do_order(COMMAND_ARGS) {
             "You obviously suffer from Multiple Personality Disorder.\n\r",
             ch);
     } else {
-        act("$n gives $N an order.", FALSE, ch, 0, victim, TO_ROOM);
+        act("$n gives $N an order.", false, ch, 0, victim, TO_ROOM);
         order_follower(ch, victim, message);
     }
 }
@@ -205,17 +201,17 @@ void do_flee(COMMAND_ARGS) {
         if (!saves_spell(ch, SAVING_SPELL, 0)) {
             WAIT_STATE(ch, PULSE_VIOLENCE);
             send_to_char("You are ensnared in webs, you cannot move!\n\r", ch);
-            act("$n struggles against the webs that hold $m",TRUE,ch,0,0,TO_ROOM);
+            act("$n struggles against the webs that hold $m",true,ch,0,0,TO_ROOM);
             return;
         } else {
             send_to_char("You pull free from the sticky webbing!\n\r", ch);
-            act("$n manages to pull free from the sticky webbing!",TRUE,ch,0,0,TO_ROOM);
+            act("$n manages to pull free from the sticky webbing!",true,ch,0,0,TO_ROOM);
         }
     }
 
     if (GET_POS(ch)<POSITION_STANDING) {
-        act("$n scrambles madly to $s feet!",TRUE,ch,0,0,TO_ROOM);
-        act("Panic-stricken, you scramble to your feet!",TRUE,ch,0,0,TO_CHAR);
+        act("$n scrambles madly to $s feet!",true,ch,0,0,TO_ROOM);
+        act("Panic-stricken, you scramble to your feet!",true,ch,0,0,TO_CHAR);
         SET_POS(ch, POSITION_STANDING);
         return;
     }
@@ -226,7 +222,7 @@ void do_flee(COMMAND_ARGS) {
         attempt = number(0, 5);	/* Select a random direction */
         if (CAN_GO(rp, attempt) &&
                 !IS_SET(real_roomp(EXIT(rp, attempt)->to_room)->room_flags, DEATH)) {
-            act("$n panics, and attempts to flee.", TRUE, ch, 0, 0, TO_ROOM);
+            act("$n panics, and attempts to flee.", true, ch, 0, 0, TO_ROOM);
             was_room = ch->in_room;
             char_data* rider;
             if ((rider = FindChar(RIDDEN(ch)))) {
@@ -257,13 +253,13 @@ void do_flee(COMMAND_ARGS) {
                             }
                         }
                     } else
-                        gain_exp(ch, -loose, TRUE);
+                        gain_exp(ch, -loose, true);
                 }
 
                 send_to_char("You flee head over heels.\n\r", ch);
             } else {
                 act("$n tries to flee, but is too exhausted!",
-                    TRUE, ch, 0, 0, TO_ROOM);
+                    true, ch, 0, 0, TO_ROOM);
             }
             return;
         }
@@ -310,7 +306,7 @@ void do_assist(COMMAND_ARGS) {
 
     tmp_ch = FindChar(victim->fighting);
     if (!tmp_ch) {
-        act("But $E's not fighting anyone.", FALSE, ch, 0, victim, TO_CHAR);
+        act("But $E's not fighting anyone.", false, ch, 0, victim, TO_CHAR);
         return;
     }
 

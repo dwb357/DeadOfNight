@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/11/08 05:46:45 $						  *
-*  $Revision: 1.193 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/11/08 19:23:46 $						  *
+*  $Revision: 1.194 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -53,7 +53,6 @@
 #include "timers.h"
 #include "periodic.h"
 #include "weather.h"
-#include "actor.h"
 #include "sblock.h"
 #include "util_num.h"
 #include "act.h"
@@ -76,7 +75,7 @@ int SecurityCheck(char *arg, char *site) {
     snprintf(buf, sizeof(buf),  "security/%s", arg);
     if(!(f1 = fopen(buf, "rt"))) {
         print_log("Unable to open security file for: %s",arg);
-        return(-1);
+        return -1;
     }
 
     fgets(buf2, 250, f1);
@@ -84,18 +83,18 @@ int SecurityCheck(char *arg, char *site) {
 
     if (!*buf2) {
         print_log("Security file for %s is empty.", arg);
-        return(-1);
+        return -1 ;
     }
 
     if(buf2[strlen(buf2) -1] == '\n')
         buf2[strlen(buf2) -1] = '\0';
 
     if(strstr(site, buf2)) {
-        return(1);
+        return 1;
     }
     print_log("Site %s & %s don't match for %s. Booting.",site,buf2,arg);
 
-    return(0);
+    return 0;
 }
 
 void ShifterTargetReaction (char_data *ch, char_data *targ) {
@@ -115,9 +114,9 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
        all in here rather then in do_shift  */
 
     act("$N peers at you queerly for a moment...",
-        TRUE,ch,0,targ,TO_CHAR);
+        true,ch,0,targ,TO_CHAR);
     act("$N peers at $n queerly for a moment...",
-        TRUE,ch,0,targ,TO_ROOM);
+        true,ch,0,targ,TO_ROOM);
 
     /* The super brilliant or wise know EXACTLY what is going on */
     if ((GET_INT(targ) > 18) ||
@@ -132,17 +131,17 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
         AddHated(targ, ch);
     } else if (shifted) {
         if (GET_INT(targ) < 7) {
-            act("$N's eyes suddenly widen in terror, and they panic for their lives!",TRUE,ch,0,targ,TO_CHAR);
-            act("$N's eyes suddenly widen in terror, and they panic for their lives!",TRUE,ch,0,targ,TO_ROOM);
+            act("$N's eyes suddenly widen in terror, and they panic for their lives!",true,ch,0,targ,TO_CHAR);
+            act("$N's eyes suddenly widen in terror, and they panic for their lives!",true,ch,0,targ,TO_ROOM);
             do_flee(targ,"",-1);
             AddFeared(targ, ch);
         } else if (GET_INT(targ) < 13) {
             do_action(targ,"",115);
-            act("$N's eyes open in shock, and their jaw drops to the floor!",TRUE,ch,0,targ,TO_NOTVICT);
+            act("$N's eyes open in shock, and their jaw drops to the floor!",true,ch,0,targ,TO_NOTVICT);
         } else {
             do_action(targ,"",272);
-            act("$N roars in rage and attacks $n!",TRUE,ch,0,targ,TO_ROOM);
-            act("$N roars in rage at your act and attacks you!",TRUE,ch,0,targ,TO_CHAR);
+            act("$N roars in rage and attacks $n!",true,ch,0,targ,TO_ROOM);
+            act("$N roars in rage at your act and attacks you!",true,ch,0,targ,TO_CHAR);
             // safe - never called on targ=PC
             StartFight(targ, ch, false, true);
             AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
@@ -151,19 +150,19 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
     } else {
         if (GET_INT(targ) < 7) {
             do_action(targ,"",288);
-            act("$N says 'Why for you touch me?'",TRUE,ch,0,targ,TO_NOTVICT);
+            act("$N says 'Why for you touch me?'",true,ch,0,targ,TO_NOTVICT);
         } else if (GET_INT(targ) < 13) {
-            act("$N says 'Hey chief, hands off!', and slaps $n!",TRUE,ch,0,targ,TO_NOTVICT);
+            act("$N says 'Hey chief, hands off!', and slaps $n!",true,ch,0,targ,TO_NOTVICT);
             use_hp(ch, number(1, 3));
         } else {
             if (number(1,2) == 1) {
-                act("$N says 'You jackass! What the hell are you trying to do?'",TRUE,ch,0,targ,TO_NOTVICT);
+                act("$N says 'You jackass! What the hell are you trying to do?'",true,ch,0,targ,TO_NOTVICT);
                 // safe - never called on targ=PC
                 StartFight(targ, ch, false, true);
                 AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
                 AddHated(targ, ch);
             } else
-                act("$N says '$n, get your hands off me or you are a dead man.'",TRUE,ch,0,targ,TO_NOTVICT);
+                act("$N says '$n, get your hands off me or you are a dead man.'",true,ch,0,targ,TO_NOTVICT);
         }
     }
 }
@@ -172,8 +171,8 @@ void CountInvBits(char_data *ch, int flag, int fail, int *count) {
     *count = 0;
 
     OBJ_IN_GDLIST(o, ch->carrying)
-    if(IS_SET(o->extra_flags, flag))
-        *count += 1;
+        if(IS_SET(o->extra_flags, flag))
+            *count += 1;
     END;
 
     if(*count > fail)
@@ -224,9 +223,9 @@ int ScanAffects(char_data *ch, obj_data *o) {
     DoesDisruptSpellAff(ch,o,ITEM_GLOW,SKILL_CHAMELEON,CHAM_GLOW_LIMIT,&count);
     DoesDisruptAffect(ch,o,&count);
     if(count > 0)
-        return(TRUE);
+        return true;
     else
-        return(FALSE);
+        return false;
 }
 
 void DoesDisruptAffect(char_data *ch, obj_data *obj, int *count) {
@@ -264,18 +263,17 @@ void DoesDisruptSpellAff(char_data *ch, obj_data *obj, int flag, int skillnum, i
     }
 }
 
-int CountFollowers(char_data *ch, char_data* victim) {
+bool CountFollowers(char_data *ch, char_data* victim) {
     int count = 0;
     int	levels = 0;
 
-    EACH_FOLLOWER(ch, k) {
+    EACH_FOLLOWER(ch, k) 
         count++;
 
         if (IS_AFFECTED(k, AFF_CHARM) &&
                 affected_by_spell(k, SPELL_CHARM)) {
             levels += GET_MAX_LEVEL(k);
         }
-    }
     END;
 
     /* limit charmed followers to 6*level */
@@ -283,29 +281,28 @@ int CountFollowers(char_data *ch, char_data* victim) {
             (6 * GET_MAX_LEVEL(ch))) {
         if (!levels)
             act("$N's mind is much too powerful for you to control.",
-                TRUE, ch, 0, victim, TO_CHAR);
+                true, ch, 0, victim, TO_CHAR);
         else
             act("Your mind is taxed too much already controlling other minds.",
-                TRUE, ch, 0, victim, TO_CHAR);
-        return FALSE;
+                true, ch, 0, victim, TO_CHAR);
+        return false;
     }
 
-    EACH_FOLLOWER(ch, k) {
+    EACH_FOLLOWER(ch, k) 
         count++;
-    }
     END;
 
     if(count > 49) {
         send_to_char("You cannot possibly control more followers.\n\r", ch);
-        return FALSE;
+        return false;
     }
 
-    return(TRUE);
+    return true;
 }
 
 /* The following function relates to the learning of skills by use -Rob */
 
-int LearnFromMistake(char_data *ch, int sknum, int silent) {
+bool LearnFromMistake(char_data *ch, int sknum, bool silent) {
     int		max = SkillCap(ch, sknum);
 
     if (ch->skills.empty())
@@ -394,19 +391,19 @@ int CheckMeditating(char_data *s) {
     int div = 2;
 
     if(!IS_AFFECTED(s, AFF_MEDITATE))
-        return(0);
+        return 0;
 
     if((GET_POS(s)!=POSITION_RESTING) && (GET_POS(s)!=POSITION_SITTING))
-        return(0);
+        return 0;
 
     if (s->skills.empty())
-        return (0);
+        return 0;
 
     if (GET_SKILL(s, SKILL_MEDITATE) &&
 	GET_SKILL(s, SKILL_MEDITATE) < number(1,101))
         div = 3;
 
-    return (GET_MAX_LEVEL(s)/div);
+    return GET_MAX_LEVEL(s)/div;
 }
 
 int MountEgoCheck(char_data *ch, char_data *horse) {
@@ -438,14 +435,14 @@ int MountEgoCheck(char_data *ch, char_data *horse) {
                 ride_ego = 0;
 
             check = drag_ego+number(1,10)-(ride_ego+number(1,10));
-            return(check);
+            return check;
 
         } else {
-            return(-GET_MAX_LEVEL(horse));
+            return -GET_MAX_LEVEL(horse);
         }
     } else {
         if (ch->skills.empty())
-            return(-GET_MAX_LEVEL(horse));
+            return -GET_MAX_LEVEL(horse);
 
         drag_ego = GET_MAX_LEVEL(horse);
 
@@ -457,106 +454,106 @@ int MountEgoCheck(char_data *ch, char_data *horse) {
 
         ride_ego += (GET_INT(ch) + GET_WIS(ch));
         check = drag_ego+number(1,5)-(ride_ego+number(1,10));
-        return(check);
+        return check;
     }
 }
 
-int RideCheck(char_data *ch, int mod) {
+bool RideCheck(char_data *ch, int mod) {
     if (!ch->skills.empty()) {
         if (number(1, 101) > GET_SKILL(ch, SKILL_RIDE)+mod) {
             LearnFromMistake(ch, SKILL_RIDE, 0);
-            return(FALSE);
+            return false;
         }
-        return(TRUE);
+        return true;
     } else {
-        return(FALSE);
+        return false;
     }
 }
 
 void FallOffMount(char_data *ch, char_data *h) {
-    act("$n loses control and falls off of $N", FALSE, ch, 0, h, TO_NOTVICT);
-    act("$n loses control and falls off of you", FALSE, ch, 0, h, TO_VICT);
-    act("You lose control and fall off of $N", FALSE, ch, 0, h, TO_CHAR);
+    act("$n loses control and falls off of $N", false, ch, 0, h, TO_NOTVICT);
+    act("$n loses control and falls off of you", false, ch, 0, h, TO_VICT);
+    act("You lose control and fall off of $N", false, ch, 0, h, TO_CHAR);
 }
 
 
-int CheckColor(char_data *s) {
+bool CheckColor(char_data *s) {
     return IS_SET(s->flags, PLR_COLOR);
 }
 
-int CAN_SEE_OBJ(char_data *ch, obj_data *obj) {
+bool CAN_SEE_OBJ(char_data *ch, obj_data *obj) {
     if (IS_IMMORTAL(ch))
-        return (TRUE);
+        return true;
 
     if (IS_AFFECTED(ch, AFF_BLIND))
-        return (FALSE);
+        return false;
 
     if (IS_AFFECTED(ch, AFF_GREAT_SIGHT) ||
             IS_AFFECTED(ch, AFF_TRUE_SIGHT))
-        return (TRUE);
+        return true;
 
     if (IS_SET(obj->extra_flags, ITEM_INVISIBLE) &&
             !IS_AFFECTED(ch, AFF_DETECT_INVISIBLE))
-        return (FALSE);
+        return false;
 
     if(IS_SET(obj->extra_flags, ITEM_GLOW) ||
             (GET_ITEM_TYPE(obj) == ITEM_LIGHT && obj->value[3] > 0))
-        return TRUE;
+        return true;
 
     if (!IS_LIGHT(ch->in_room))
-        return (FALSE);
+        return false;
 
-    return (TRUE);
+    return true;
 }
 
-int CAN_SEE(char_data *s, char_data *o) {
+bool CAN_SEE(char_data *s, char_data *o) {
     if(s == o)
-        return TRUE;
+        return true;
 
     if(GET_INVIS_LEV(o) > GET_TRUST(s))		/* multiple */
-        return(FALSE);				/* levels of invis */
+        return false;				/* levels of invis */
 
     if (IS_IMMORTAL(s))
-        return(TRUE);
+        return true;
 
     if (!o || s->in_room < 0 || o->in_room < 0)
-        return(FALSE);
+        return false;
 
     if (IS_AFFECTED(s, AFF_BLIND))
-        return (FALSE);
+        return false;
 
     if(IsUndead(s) && IS_AFFECTED(o, AFF_HOLY_VEIL))
-        return FALSE;
+        return false;
 
     if(IS_SET(o->mob_act, ACT_LURKER))		// mortals can't see lurkers
-        return FALSE;
+        return false;
 
     if (IS_AFFECTED(s, AFF_GREAT_SIGHT))
-        return(TRUE);
+        return true;
 
     if (IS_AFFECTED(o, AFF_HIDE))
-        return(FALSE);
+        return false;
 
     if (IS_AFFECTED(s, AFF_TRUE_SIGHT))
-        return(TRUE);
+        return true;
 
     if (IS_AFFECTED(o, AFF_INVISIBLE) && !IS_AFFECTED(s, AFF_DETECT_INVISIBLE))
-        return(FALSE);
+        return false;
 
     if(IS_AFFECTED(o, AFF_MASQUERADE) && IS_NPC(s))
-        return FALSE;
+        return false;
 
     if(IS_AFFECTED(s, AFF_INFRAVISION))
-        return TRUE;
+        return true;
 
     if (IS_DARK(s->in_room) || IS_DARK(o->in_room))
-        return(FALSE);
+        return false;
 
-    return(TRUE);
+    return true;
 }
 
 
-int exit_ok(room_direction_data	*exit, room_data **rpp) {
+bool exit_ok(room_direction_data *exit, room_data **rpp) {
     room_data* rp = NULL;
 
     if (exit)
@@ -582,7 +579,7 @@ bool CAN_GO_HUMAN(room_data* rp, int door) {
            real_roomp(exit->to_room) && !IS_SET(exit->exit_info, EX_LOCKED);
 }
 
-int WeaponImmune(char_data *ch) {
+bool WeaponImmune(char_data *ch) {
     return (IS_SET(ch->immune, IMM_NONMAG) ||
 	    IS_SET(ch->immune, IMM_PLUS1) ||
 	    IS_SET(ch->immune, IMM_PLUS2) ||
@@ -590,16 +587,16 @@ int WeaponImmune(char_data *ch) {
 	    IS_SET(ch->immune, IMM_PLUS4));
 }
 
-int IsImmune(char_data *ch, int bit) {
+bool IsImmune(char_data *ch, int bit) {
     return IS_SET(ch->immune, bit);
 }
 
-int IsResist(char_data *ch, int bit) {
+bool IsResist(char_data *ch, int bit) {
     // only resistant if NOT immune
     return IS_SET(ch->resist, bit) && !IS_SET(ch->immune, bit);
 }
 
-int IsSusc(char_data *ch, int bit) {
+bool IsSusc(char_data *ch, int bit) {
     return IS_SET(ch->susc, bit);
 }
 
@@ -609,13 +606,12 @@ void WriteToImmort(const char *str, int level) {
 
     if (str)
         snprintf(buf, sizeof(buf), "[%s]\n\r",str);
-    EACH_DESCRIPTOR(i) {
+    EACH_DESCRIPTOR(i) 
         char_data* tmp_char = FindChar(i->character);
         if ((i->connected == CON_PLAYING) && tmp_char && (IS_GOD(tmp_char)) &&
                 (GET_TRUST(tmp_char) >= level) &&
                 (!IS_SET(tmp_char->channels, COM_LOG)))
             write_to_q(buf, &i->output);
-    }
     END;
 }
 
@@ -697,14 +693,13 @@ void log(const char *str) {
     if(!descriptor_list.empty()) {
         snprintf(buf, sizeof(buf), "[%s]\n\r",str);
 
-        EACH_DESCRIPTOR(i) {
+        EACH_DESCRIPTOR(i) 
             char_data* tmp_char = FindChar(i->character);
             if (i->connected == CON_PLAYING &&
                     tmp_char &&
                     IS_GOD(tmp_char) &&
                     (!IS_SET(tmp_char->channels, COM_LOG)))
                 write_to_q(buf, &i->output);
-        }
         END;
     }
 }
@@ -766,10 +761,10 @@ time_info_data age(char_data *ch) {
 
     player_age.year += 17;	/* All players start at 17 */
 
-    return(player_age);
+    return player_age;
 }
 
-char in_group (char_data *ch1, char_data *ch2) {
+bool in_group (char_data *ch1, char_data *ch2) {
     /*
       three possibilities ->
       1.  char is char2's master
@@ -781,29 +776,29 @@ char in_group (char_data *ch1, char_data *ch2) {
       
       */
     if (ch1 == ch2)
-        return(TRUE);
+        return true;
 
     if ((!ch1) || (!ch2))
-        return(0);
+        return false;
 
     if ((!ch1->master) && (!ch2->master))
-        return(0);
+        return false;
 
     if (ch2->master && IS_AFFECTED(ch2, AFF_GROUP) && (ch1->Ident() == ch2->master))
-        return(1);
+        return true;
 
     if (ch1->master && IS_AFFECTED(ch1, AFF_GROUP) && (ch2->Ident() == ch1->master))
-        return(1);
+        return true;
 
     if (ch2->master && ch1->master
             && IS_AFFECTED(ch1, AFF_GROUP)
             && (ch1->master == ch2->master))
-        return(1);
+        return true;
 
     if (MOUNTED(ch1) == ch2->Ident() || RIDDEN(ch1) == ch2->Ident())
-        return(1);
+        return true;
 
-    return(0);
+    return false;
 
 }
 
@@ -812,13 +807,13 @@ char in_group (char_data *ch1, char_data *ch2) {
   more new procedures 
 */
 
-int access_check(char_data* ch, char* file) {
+bool access_check(char_data* ch, char* file) {
     if((GET_TRUST(ch) < TRUST_LORD) && index(file, '/')) {
         print_ch(ch, "Illegal file name: %s\n\r", file);
-        return 1;
+        return true;
     }
 
-    return 0;
+    return false;
 }
 
 void RoomSave(char_data *ch, int start, int end, const char *fname) {
@@ -971,7 +966,7 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname) {
 
     send_to_char("Searching and loading rooms\n\r",ch);
 
-    while ((!found) && ((x = feof(fp)) != TRUE)) {
+    while ((!found) && ((x = feof(fp)) != true)) {
 
         if(!(ptr = fgets(buf, sizeof(buf), fp)))
             break;
@@ -994,7 +989,7 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname) {
                 } else {
                     if (!rp->people.empty()) {
                         act("$n reaches down and scrambles reality.",
-                            FALSE, ch, NULL, FindChar(rp->people.back()),
+                            false, ch, NULL, FindChar(rp->people.back()),
                             ACT_TO_CHAR | TO_ROOM);
                     }
                     cleanout_room(rp);
@@ -1030,7 +1025,7 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname) {
 
 }
 
-int IsHumanoid(char_data *ch) {
+bool IsHumanoid(char_data *ch) {
     /* these are all very arbitrary */
 
     switch(GET_RACE(ch)) {
@@ -1064,17 +1059,17 @@ int IsHumanoid(char_data *ch) {
     case RACE_GITHYANKI:
     case RACE_HALFOGRE:
     case RACE_VAMPIRE:
-        return TRUE;
+        return true;
         break;
 
     default:
-        return FALSE;
+        return false;
         break;
     }
 
 }
 
-int IsAnimal(char_data *ch) {
+bool IsAnimal(char_data *ch) {
 
     switch(GET_RACE(ch)) {
     case RACE_REPTILE:
@@ -1086,31 +1081,31 @@ int IsAnimal(char_data *ch) {
     case RACE_HERBIVORE:
     case RACE_OMNIVORE:
     case RACE_RODENT:
-        return TRUE;
+        return true;
         break;
     default:
-        return FALSE;
+        return false;
         break;
     }
 
 }
 
-int IsLarge(char_data *ch) {
+bool IsLarge(char_data *ch) {
     if(IsGiantish(ch))
-        return TRUE;
+        return true;
 
     switch(GET_RACE(ch)) {
     case RACE_OGRE:
     case RACE_TROLL:
-        return TRUE;
+        return true;
         break;
     default:
-        return FALSE;
+        return false;
         break;
     }
 }
 
-int IsGiantish(char_data *ch) {
+bool IsGiantish(char_data *ch) {
 
     switch(GET_RACE(ch)) {
     case RACE_GIANT:
@@ -1119,22 +1114,22 @@ int IsGiantish(char_data *ch) {
     case RACE_TYTAN:
     case RACE_CYCLOPS:
     case RACE_HEAVEN:
-        return TRUE;
+        return true;
         break;
     default:
-        return FALSE;
+        return false;
         break;
     }
 
 }
 
-int IsUndead(char_data *ch) {
+bool IsUndead(char_data *ch) {
 
     switch(GET_RACE(ch)) {
     case RACE_GHOST:
     case RACE_UNDEAD:
     case RACE_VAMPIRE:
-        return TRUE;
+        return true;
         break;
     default:
 	return IsVampire(ch);
@@ -1143,59 +1138,59 @@ int IsUndead(char_data *ch) {
 
 }
 
-int IsOoze(char_data *ch) {
+bool IsOoze(char_data *ch) {
     switch (GET_RACE(ch)) {
     case RACE_SLIME:
-        return TRUE;
+        return true;
         break;
     default:
-        return FALSE;
+        return false;
         break;
     }
 
 }
 
-int IsLycanthrope(char_data *ch) {
+bool IsLycanthrope(char_data *ch) {
     switch (GET_RACE(ch)) {
     case RACE_LYCANTH:
-        return(TRUE);
+        return true;
         break;
     default:
-        return FALSE;
+        return false;
         break;
     }
 
 }
 
-int IsDiabolic(char_data *ch) {
+bool IsDiabolic(char_data *ch) {
 
     switch(GET_RACE(ch)) {
     case RACE_PLANAR:
     case RACE_UNDERWORLD:
-        return TRUE;
+        return true;
         break;
     default:
-        return FALSE;
+        return false;
         break;
     }
 
 }
 
-int IsReptile(char_data *ch) {
+bool IsReptile(char_data *ch) {
     switch(GET_RACE(ch)) {
     case RACE_AMPHIBIAN:
     case RACE_REPTILE:
     case RACE_DRAGON:
-        return TRUE;
+        return true;
         break;
     default:
-        return FALSE;
+        return false;
         break;
     }
 }
 
 // you're vampiric if any of your forms is...
-int IsVampire(char_data* ch) {
+bool IsVampire(char_data* ch) {
     while(ch) {
         if(GET_RACE(ch) == RACE_VAMPIRE)
             return true;
@@ -1205,13 +1200,13 @@ int IsVampire(char_data* ch) {
     return false;
 }
 
-int HasHands(char_data *ch) {
+bool HasHands(char_data *ch) {
     if (IsHumanoid(ch))
-        return TRUE;
+        return true;
     if (IsLycanthrope(ch))
-        return TRUE;
+        return true;
     if (IsDiabolic(ch))
-        return TRUE;
+        return true;
     // IsUndead is not used, since this is the one case where vampire form
     // is relevant.  All other cases should include vampires alternate forms.
     switch(GET_RACE(ch)) {
@@ -1219,16 +1214,16 @@ int HasHands(char_data *ch) {
     case RACE_GHOST:
     case RACE_UNDEAD:
     case RACE_VAMPIRE:
-        return TRUE;
+        return true;
         break;
     default:
-        return FALSE;
+        return false;
         break;
     }
-    return FALSE;
+    return false;
 }
 
-int IsPerson(char_data *ch) {
+bool IsPerson(char_data *ch) {
 
     switch(GET_RACE(ch)) {
     case RACE_HUMAN:
@@ -1243,11 +1238,11 @@ int IsPerson(char_data *ch) {
     case RACE_TROLL:
     case RACE_DRAGON:
     case RACE_HALFOGRE:
-        return TRUE;
+        return true;
         break;
 
     default:
-        return FALSE;
+        return false;
         break;
 
     }
@@ -1255,28 +1250,28 @@ int IsPerson(char_data *ch) {
 }
 
 
-int IsFeathered(char_data *ch) {
+bool IsFeathered(char_data *ch) {
     switch(GET_RACE(ch)) {
     case RACE_SKEXIE:
     case RACE_AVIAN:
-        return TRUE;
+        return true;
         break;
     default:
-        return FALSE;
+        return false;
         break;
     }
 }
 
-int IsExtraPlanar(char_data *ch) {
+bool IsExtraPlanar(char_data *ch) {
     switch(GET_RACE(ch)) {
     case RACE_PLANAR:
     case RACE_UNDERWORLD:
     case RACE_HEAVEN:
     case RACE_ELEMENTAL:
-        return TRUE;
+        return true;
         break;
     default:
-        return FALSE;
+        return false;
         break;
     }
 }
@@ -1284,7 +1279,7 @@ int IsExtraPlanar(char_data *ch) {
 /* These modifications are designed to make mobs and players more realistic
    with respect to their races. - Rob */
 
-int IsRacialEnviro(char_data *ch, room_data *from_here,
+bool IsRacialEnviro(char_data *ch, room_data *from_here,
                    room_data *to_here, int sect) {
 
     switch(sect) {
@@ -1292,24 +1287,24 @@ int IsRacialEnviro(char_data *ch, room_data *from_here,
     case SECT_MOUNTAIN:
         if(GET_RACE(ch) == RACE_DWARF && from_here->sector_type == sect
                 && to_here->sector_type == sect)
-            return TRUE;
+            return true;
     case SECT_FOREST:
         if((GET_RACE(ch) == RACE_ELF || GET_RACE(ch) == RACE_HALFELF) &&
                 from_here->sector_type == sect && to_here->sector_type == sect)
-            return TRUE;
+            return true;
     default:
-        return FALSE;
+        return false;
     }
-    return FALSE;
+    return false;
 }
 
-int IsEncumbered(char_data *ch, int *encamt) {
+bool IsEncumbered(char_data *ch, int *encamt) {
 
     if(IS_CARRYING_W(ch) > CAN_CARRY_W(ch)) {
         *encamt = IS_CARRYING_W(ch) / CAN_CARRY_W(ch);
-        return TRUE;
+        return true;
     } else
-        return FALSE;
+        return false;
 }
 
 void SetHunting(char_data *ch, char_data *tch) {
@@ -1382,7 +1377,7 @@ void CallForGuard(char_data *ch, char_data *vict,
         break;
     }
 
-    CHAR_IN_ZONE(ch->in_room, i) {
+    CHAR_IN_ZONE(ch->in_room, i) 
         if (!IS_PC(i) &&
                 (i != ch) &&
                 !i->fighting &&
@@ -1394,11 +1389,10 @@ void CallForGuard(char_data *ch, char_data *vict,
             else if (i->nr == type2)
                 SetHunting(i, vict);
         }
-    }
     END_CIZ;
 }
 
-int StandUp (char_data *ch) {
+bool StandUp (char_data *ch) {
     if(GET_POS(ch) == POSITION_SITTING ||
             GET_POS(ch) == POSITION_RESTING ||
             GET_POS(ch) == POSITION_SLEEPING) {
@@ -1410,15 +1404,15 @@ int StandUp (char_data *ch) {
             act("$n gets to $s feet very slowly.", 1, ch,0,0,TO_ROOM);
         send_to_char("You climb to your feet.\n\r", ch);
         SET_POS(ch, POSITION_STANDING);
-        return 1;
+        return true;
     } else if(GET_POS(ch) == POSITION_STUNNED &&
               !IS_AFFECTED(ch, AFF_PARALYSIS)) {
         act("$n clears his head.", 1, ch, 0, 0, TO_ROOM);
         send_to_char("You clear your head.\n\r", ch);
-        return 1;
+        return true;
     }
 
-    return 0;
+    return false;
 }
 
 
@@ -1512,7 +1506,7 @@ obj_data* ObjectInTree(obj_data* parent, int obj_vnum)
     obj_data* obj = 0;
 
     if(0 == parent)
-	return 0;
+	return NULL;
 
     if(ObjVnum(parent) == obj_vnum)
 	return parent;
@@ -1561,93 +1555,93 @@ void RestoreChar(char_data *ch) {
 
 }
 
-int CheckForBlockedMove(char_data *ch, int cmd,
+bool CheckForBlockedMove(char_data *ch, int cmd,
                         char *arg, int room, int dir, int clss) {
 
     char buf[256], buf2[256];
 
     if (cmd>6 || cmd<1)
-        return(FALSE);
+        return false;
 
     strncpy(buf,  "The guard humiliates you, and block your way.\n\r",sizeof(buf));
     strncpy(buf2, "The guard humiliates $n, and blocks $s way.",sizeof(buf2));
 
     if ((IS_NPC(ch) && (IS_POLICE(ch))) || (GET_TRUST(ch) >= TRUST_DEMIGOD) ||
             (IS_AFFECTED(ch, AFF_SNEAK)))
-        return(FALSE);
+        return false;
 
     if ((ch->in_room == room) && (cmd == dir+1)) {
         if (!HasClass(ch,clss))  {
-            act(buf2, FALSE, ch, 0, 0, TO_ROOM);
+            act(buf2, false, ch, 0, 0, TO_ROOM);
             send_to_char(buf, ch);
-            return TRUE;
+            return true;
         }
     }
-    return FALSE;
+    return false;
 
 }
 
 /*
 **  Apply soundproof is for ch making noise
 */
-int apply_soundproof(char_data *ch) {
+bool apply_soundproof(char_data *ch) {
     room_data *rp;
 
     if (IS_AFFECTED(ch, AFF_SILENCE)) {
         send_to_char("You are silenced, you can't make a sound!\n\r", ch);
-        return(TRUE);
+        return true;
     }
 
     rp = real_roomp(ch->in_room);
 
     if (!rp)
-        return(FALSE);
+        return false;
 
     if (IS_SET(rp->room_flags, SILENCE)) {
         send_to_char("You are in a silence zone, you can't make a sound!\n\r",ch);
-        return(TRUE);   /* for shouts, emotes, etc */
+        return true;   /* for shouts, emotes, etc */
     }
-    return(FALSE);
+    return false;
 
 }
 
-int check_nomagic(char_data* ch, int noisy) {
+bool check_nomagic(char_data* ch, bool noisy) {
     room_data* rp;
 
     if(IS_IMMORTAL(ch))
-        return 0;
+        return false;
 
     if(!(rp = real_roomp(ch->in_room)))
-        return 0;
+        return false;
 
     if(IS_SET(rp->room_flags, NO_MAGIC)) {
         if(noisy)
             send_to_room("The magic fades away.\n\r", ch->in_room);
-        return 1;
+        return true;
     }
 
-    return 0;
+    return false;
 }
 
 /*
 **  check_soundproof is for others making noise
 */
-int check_soundproof(char_data *ch) {
+bool check_soundproof(char_data *ch) {
     room_data *rp;
 
     if (IS_AFFECTED(ch, AFF_SILENCE)) {
-        return(TRUE);
+        return true;
     }
 
     rp = real_roomp(ch->in_room);
 
     if (!rp)
-        return(FALSE);
+        return false;
 
     if (IS_SET(rp->room_flags, SILENCE)) {
-        return(TRUE);   /* for shouts, emotes, etc */
+        return true;   /* for shouts, emotes, etc */
     }
-    return(FALSE);
+    return false;
 }
 
 /*
@@ -1696,9 +1690,9 @@ int get_average_level(char_data* ch) {
 /*** and my trolls :) can make use of it as well. i will submit     ***/
 /*** updated versions of their spec_procs right away. ***/
 
-int can_wear_test(char_data *ch, obj_data *obj) {
+bool can_wear_test(char_data *ch, obj_data *obj) {
     if(IS_IMMORTAL(ch))
-        return TRUE;
+        return true;
 
     if((IS_SET(obj->rest_flags, REST_ANTI_EVIL) && IS_EVIL(ch)) ||
             (IS_SET(obj->rest_flags, REST_ANTI_GOOD) && IS_GOOD(ch)) ||
@@ -1708,9 +1702,9 @@ int can_wear_test(char_data *ch, obj_data *obj) {
             ((GET_RACE(ch) == RACE_VAMPIRE) &&
              (IS_SET(obj->rest_flags, REST_ANTI_EVIL) ||
               IS_SET(obj->extra_flags, ITEM_BLESS))))
-        return FALSE;
+        return false;
 
-    return TRUE;
+    return true;
 }
 
 void push_character(char_data* ch, char_data* new_ch) {
@@ -1906,24 +1900,24 @@ void gain_exp(char_data *ch, experience_t gain, bool quiet) {
         bit_affect_from_char(ch, AFF_MASQUERADE);
 }
 
-int check_convict(char_data* ch, char_data* keeper) {
+bool check_convict(char_data* ch, char_data* keeper) {
     if(IS_SET(ch->flags, PLR_PKILLER)) {
         if(keeper) {
             act("You look pointedly between $N and a poster on the wall.",
-                TRUE, keeper, NULL, ch, TO_CHAR);
+                true, keeper, NULL, ch, TO_CHAR);
             act("$n looks pointedly between you and a poster on the wall.",
-                TRUE, keeper, NULL, ch, TO_VICT);
+                true, keeper, NULL, ch, TO_VICT);
             act("$n looks pointedly between $N and a poster on the wall.",
-                TRUE, keeper, NULL, ch, TO_NOTVICT);
+                true, keeper, NULL, ch, TO_NOTVICT);
         }
 
         if(number(1, 100) < 10)
             launch_hunter(GET_MAX_LEVEL(ch));
 
-        return 1;
+        return true;
     }
 
-    return 0;
+    return false;
 }
 
 void launch_hunter(int level) {
@@ -1967,7 +1961,7 @@ void launch_hunter(int level) {
     }
 
     char_to_room(mob, GUARD_HALL);
-    act("You hear a soft 'pop!'", FALSE, mob, NULL, NULL, TO_ROOM);
+    act("You hear a soft 'pop!'", false, mob, NULL, NULL, TO_ROOM);
 
     print_log("Launching bounty hunter %d", hunter->vnum);
 }
@@ -2064,18 +2058,18 @@ experience_t EXP_TO_LEVEL(char_data* ch, int level) {
 }
 
 
-int travel_check(char_data* ch, char_data* vict) {
+bool travel_check(char_data* ch, char_data* vict) {
     room_data* rp;
 
     if( !CAN_SEE( ch, vict ) || GET_TRUST( ch ) < GET_TRUST( vict ) )
-        return 0;
+        return false;
 
     if(!(rp = real_roomp(ch->in_room)) ||
             IS_SET(rp->room_flags, NO_TRAVEL_OUT))
-        return 0;
+        return false;
 
     if(ch->in_room == vict->in_room)
-	return 0;
+	return false;
 
     if(!(rp = real_roomp(vict->in_room)) ||
             IS_SET(rp->room_flags, NO_TRAVEL_IN) ||
@@ -2085,37 +2079,37 @@ int travel_check(char_data* ch, char_data* vict) {
              (MobCountInRoom(rp)>rp->moblim)) ||
             (IS_SET(ch->mob_act, ACT_HUGE) &&
              IS_SET(rp->room_flags, INDOORS)))
-        return 0;
+        return false;
 
-    return 1;
+    return true;
 }
 
-int track_to_room(char_data* ch, int room_nr,
+bool track_to_room(char_data* ch, int room_nr,
                   int depth, int flags) {
     if(ch->hunt_info) {
         if(ch->hunt_info->dest == room_nr)
-            return 0;
+            return false;
         path_kill(ch->hunt_info);
     }
 
     ch->hunt_info = path_to_room(ch->in_room, room_nr, depth, flags);
     ch->persist = depth;
 
-    return 1;
+    return true;
 }
 
-int track_to_char(char_data* ch, char_data* vict,
+bool track_to_char(char_data* ch, char_data* vict,
                   int depth, int flags) {
     if(ch->hunt_info) {
         if(ch->hunt_info->victim == vict->Ident())
-            return 0;
+            return false;
         path_kill(ch->hunt_info);
     }
 
     ch->hunt_info = path_to_char(ch->in_room, vict, depth, flags);
     ch->persist = depth;
 
-    return 1;
+    return true;
 }
 
 int GetRealLevel(char_data* ch) {
@@ -2192,7 +2186,7 @@ void WAIT_STATE(char_data* ch, int cycle) {
     }
 }
 
-int IS_POLICE(char_data* ch) {
+bool IS_POLICE(char_data* ch) {
     switch(MobVnum(ch)) {
     case 3060:
     case 3069:
@@ -2223,11 +2217,11 @@ void check_hostname(descriptor_data* d) {
     }
 }
 
-int wilderness(char_data *ch) {
+bool wilderness(char_data *ch) {
     room_data* rp = real_roomp(ch->in_room);
 
     if(!rp)
-        return FALSE;
+        return false;
 
     switch (rp->sector_type) {
     case SECT_FIELD:
@@ -2235,23 +2229,23 @@ int wilderness(char_data *ch) {
     case SECT_HILLS:
     case SECT_MOUNTAIN:
     case SECT_DESERT:
-        return (TRUE);
+        return true;
     default:
-        return (FALSE);
+        return false;
     }
 }
 
-int underwater(char_data *ch) {
+bool underwater(char_data *ch) {
     room_data* rp = real_roomp(ch->in_room);
 
     if(!rp)
-        return FALSE;
+        return false;
 
     switch (rp->sector_type) {
     case SECT_UNDERWATER:
-        return (TRUE);
+        return true;
     default:
-        return (FALSE);
+        return false;
     }
 }
 
@@ -2304,37 +2298,34 @@ void boot_players(const char* dir) {
     }
 
     while((ch = ReadPlayer(pd, READ_ALL | READ_DO_COUNT)) != 0) {
-        BEGIN_ACTOR(ch) {
-            player_count++;
-            count_by_version[file_version]++;
+        player_count++;
+        count_by_version[file_version]++;
 
-            if(IS_GOD(ch)) {
-                ptr = wizards + GET_TRUST(ch);
+        if(IS_GOD(ch)) {
+            ptr = wizards + GET_TRUST(ch);
 
-                if(ptr->number >= GODS_PER_LEVEL)
-                    print_log("Too many gods at level %d", GET_TRUST(ch));
-                else {
-                    char* line;
-                    int len = strlen(GET_NAME(ch)) + strlen(GET_TITLE(ch)) + 4;
+            if(ptr->number >= GODS_PER_LEVEL)
+                print_log("Too many gods at level %d", GET_TRUST(ch));
+            else {
+                char* line;
+                int len = strlen(GET_NAME(ch)) + strlen(GET_TITLE(ch)) + 4;
 
-                    line = new char[len];
+                line = new char[len];
 
 #ifndef USE_GC
-                    mm_perm(line, 1);
+                mm_perm(line, 1);
 #endif
 
-                    snprintf(line, len, "%s %s\n\r", GET_NAME(ch).c_str(), GET_TITLE(ch).c_str());
-                    ptr->members[ptr->number++] = line;
-                    delete[] line;
-                }
-            } else {
-                add_char_to_hero_list(ch);
-                add_char_to_legend_list(ch);
+                snprintf(line, len, "%s %s\n\r", GET_NAME(ch).c_str(), GET_TITLE(ch).c_str());
+                ptr->members[ptr->number++] = line;
+                delete[] line;
             }
-            extract_char(ch);
-            purge_deleted();
+        } else {
+            add_char_to_hero_list(ch);
+            add_char_to_legend_list(ch);
         }
-        END_ACTOR;
+        extract_char(ch);
+        purge_deleted();
     }
 
     ClosePlayers(pd);
@@ -2403,7 +2394,7 @@ int GetDamage(obj_data *w, char_data *ch) {
         ave = PreProcDam(victim, ITEM_TYPE(w), ave);
         ave = WeaponCheck(ch, victim, ITEM_TYPE(w), ave, w);
     }
-    return(ave);
+    return ave;
 }
 
 int GetDamBonus(obj_data *w) {
@@ -2416,7 +2407,7 @@ int GetDamBonus(obj_data *w) {
             tot += w->affected[j].modifier;
         }
     }
-    return(tot);
+    return tot;
 }
 
 int GetHandDamage(char_data *ch) {
@@ -2441,7 +2432,7 @@ int GetHandDamage(char_data *ch) {
         ave = PreProcDam(victim, TYPE_HIT, ave);
         ave = WeaponCheck(ch, victim, TYPE_HIT, ave, NULL);
     }
-    return(ave);
+    return ave;
 }
 
 int GetArmor(obj_data* armor, char_data* ch) {
@@ -2474,7 +2465,7 @@ void appear(char_data *ch) {
     if(IS_AFFECTED(ch, AFF_INVISIBLE)) {
         bit_affect_from_char(ch, AFF_INVISIBLE);
         send_to_char("You fade into sight.\n\r", ch);
-        act("$n fades into sight.", TRUE, ch, NULL, 0, TO_ROOM);
+        act("$n fades into sight.", true, ch, NULL, 0, TO_ROOM);
     }
 }
 
@@ -2497,9 +2488,9 @@ void unhide(char_data* ch) {
         bit_affect_from_char(ch, AFF_HIDE);
 
         act("Your actions reveal you from hiding.",
-            TRUE,ch,0,0,TO_CHAR);
+            true,ch,0,0,TO_CHAR);
         act("You notice $n as they step from the shadows.",
-            TRUE,ch,0,0,TO_ROOM);
+            true,ch,0,0,TO_ROOM);
     }
 }
 
@@ -2510,7 +2501,7 @@ char_data* FindAnnoy(char_data* ch) {
 
     /* if we aren't in a room, obviously no other victims */
     if(!(rp = real_roomp(ch->in_room)))
-        return (NULL);
+        return NULL;
 
     /* if we're the only one in the room, don't bother */
     if(rp->mob_count <= 1)
@@ -2528,8 +2519,8 @@ char_data* FindAnnoy(char_data* ch) {
     /* count possibilities */
     count = 0;
     CHAR_IN_GDLIST(tar, rp->people)
-    if(ch != tar && CAN_SEE(ch, tar) && !IS_NPC(tar) && !IS_IMMORTAL(tar))
-        count++;
+        if(ch != tar && CAN_SEE(ch, tar) && !IS_NPC(tar) && !IS_IMMORTAL(tar))
+            count++;
     END;
 
     // if we can't find any, just punt
@@ -2540,11 +2531,11 @@ char_data* FindAnnoy(char_data* ch) {
     count = number(1, count);
 
     CHAR_IN_GDLIST(tmp, rp->people)
-    if(ch != tmp && CAN_SEE(ch, tmp) && !IS_NPC(tmp) && !IS_IMMORTAL(tmp)) {
-        tar=tmp;
-        if(count-- >= 0)
-            break;
-    }
+        if(ch != tmp && CAN_SEE(ch, tmp) && !IS_NPC(tmp) && !IS_IMMORTAL(tmp)) {
+            tar=tmp;
+            if(count-- >= 0)
+                break;
+        }
     END;
 
     return tar;
@@ -3009,17 +3000,16 @@ void	RaiseUndead(void) {
 
     raised = 0;
 
-    EACH_CHARACTER(mob) {
+    EACH_CHARACTER(mob) 
         if(IS_SET(mob->mob_act, ACT_LURKER)) {
             int	room = mob->in_room;
 
             char_from_room(mob);
             char_to_room(mob, room);
             act("With a fearsome groan $n emerges from the ground.\n",
-                FALSE, mob, NULL, NULL, TO_ROOM);
+                false, mob, NULL, NULL, TO_ROOM);
             raised++;
         }
-    }
     END;
 
     print_log("%d zombies raised from the earth", raised);
@@ -3029,17 +3019,16 @@ void	SettleUndead(void) {
     int retreated = 0;
     char_data* mob;
 
-    EACH_CHARACTER(mob) {
+    EACH_CHARACTER(mob)
         if(MobVnum(mob) == MOB_UNDEAD) {
             int room = mob->in_room;
 
             act("With a mind-numbing shriek $n sinks into the ground.",
-                FALSE, mob, NULL, NULL, ACT_TO_ROOM);
+                false, mob, NULL, NULL, ACT_TO_ROOM);
             char_from_room(mob);
             char_lurk_room(mob, room);
             retreated++;
         }
-    }
     END;
 
     print_log("%d zombies retreated to the earth", retreated);

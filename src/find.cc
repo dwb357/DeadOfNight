@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/27 05:48:01 $
-*  $Revision: 1.29 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:19 $
+*  $Revision: 1.30 $
 */
 
 #include "system.h"
@@ -37,10 +37,8 @@ char_data* get_player(char_data* ch, const char* name) {
         return ch;
 
     EACH_CHARACTER(tmp_ch)
-        {
-            if(IS_PC(tmp_ch) && !str_cmp(name, GET_REAL_NAME(tmp_ch)))
-                return tmp_ch;
-        }
+        if(IS_PC(tmp_ch) && !str_cmp(name, GET_REAL_NAME(tmp_ch)))
+            return tmp_ch;
     END;
 
     return NULL;
@@ -61,12 +59,10 @@ char_data* get_player_vis(char_data* ch, const char* name) {
         return ch;
 
     EACH_CHARACTER(tmp_ch) 
-        {
-            if(IS_PC(tmp_ch)
-                    && !str_cmp(name, GET_REAL_NAME(tmp_ch))
-                    && CAN_SEE(ch, tmp_ch))
-                return tmp_ch;
-        }
+        if(IS_PC(tmp_ch)
+                && !str_cmp(name, GET_REAL_NAME(tmp_ch))
+                && CAN_SEE(ch, tmp_ch))
+            return tmp_ch;
     END;
 
     return NULL;
@@ -115,11 +111,9 @@ obj_data *get_obj(const char *name) {
         return 0;
 
     EACH_OBJECT(i) 
-        {
-            if (isname(name, OBJ_NAME(i))) {
-                if (++j == number)
-                   break;
-            }
+        if (isname(name, OBJ_NAME(i))) {
+            if (++j == number)
+                break;
         }
     END;
 
@@ -175,14 +169,12 @@ char_data *get_char(const char *name) {
         return FindChar(atoi(name + 2));
 
     if(!(number = get_number(&name)))
-        return(0);
+        return 0;
 
     EACH_CHARACTER(i) 
-        {
-            if (isname(name, GET_IDENT(i))) {
-                if (++j == number)
-                    break;
-            }
+        if (isname(name, GET_IDENT(i))) {
+            if (++j == number)
+                break;
         }
     END;
 
@@ -194,10 +186,8 @@ char_data *get_char_num(int nr) {
     char_data *i = 0;
 
     EACH_CHARACTER(i) 
-        {
-            if (i->nr == nr)
-                break;
-        }
+        if (i->nr == nr)
+            break;
     END;
 
     return i;
@@ -227,11 +217,9 @@ char_data *get_char_not_wizinvis(const char *name) {
 
     j = 1;
     EACH_CHARACTER(i) 
-        {
-            if (isname(name, GET_IDENT(i)) && !GET_INVIS_LEV(i)) {
-                if (++j == number)
-                    break;
-            }
+        if (isname(name, GET_IDENT(i)) && !GET_INVIS_LEV(i)) {
+            if (++j == number)
+                break;
         }
     END;
 
@@ -403,11 +391,9 @@ char_data *get_char_vis_world(char_data *ch, const char *name, int *count, game_
     number = get_number(&name);
 
     EACH_CHARACTER(i) 
-        {
-            if (isname(name, GET_IDENT(i)) && CAN_SEE(ch, i) && (*test)(ch, i))
-                if(++j == number)
-                    return i;
-        }
+        if (isname(name, GET_IDENT(i)) && CAN_SEE(ch, i) && (*test)(ch, i))
+            if(++j == number)
+                return i;
     END;
 
     if(count)
@@ -421,7 +407,7 @@ char_data *get_char_vis(char_data *ch, const char *name, game_test_func test) {
 
     /* check location */
     if ((i = get_char_room_vis(ch, name, test)) != 0)
-        return(i);
+        return i;
 
     return get_char_vis_world(ch,name, NULL, test);
 }
@@ -470,11 +456,9 @@ obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count, game_te
 
     /* ok.. no luck yet. scan the entire obj list   */
     EACH_OBJECT(i) 
-        {
-            if(CAN_SEE_OBJ(ch, i) && isname(name, OBJ_NAME(i)) && (*test)(ch, i))
-                if(++j == number)
-                    return i;
-        }
+        if(CAN_SEE_OBJ(ch, i) && isname(name, OBJ_NAME(i)) && (*test)(ch, i))
+            if(++j == number)
+                return i;
     END;
 
     if (count)
@@ -543,11 +527,11 @@ obj_data *get_obj_vis(char_data *ch, const char *name, game_test_func test) {
 
     /* scan items carried */
     if ((i = get_obj_in_list_vis(ch, name, ch->carrying, test)) != 0)
-        return(i);
+        return i;
 
     /* scan room */
     if((i = get_obj_in_list_vis(ch, name, real_roomp(ch->in_room)->contents, test)))
-        return(i);
+        return i;
 
     return get_obj_vis_world(ch, name, NULL, test);
 }
@@ -669,7 +653,7 @@ int generic_find(const char *arg, int bitvector, char_data *ch,
             *dest++ = *arg++;
         *dest++ = 0;
 
-        if(search_block(name, ignore, TRUE) == -1)
+        if(search_block(name, ignore, true) == -1)
             break;
     }
 
@@ -696,7 +680,7 @@ int generic_find(const char *arg, int bitvector, char_data *ch,
     if (IS_SET(bitvector, FIND_OBJ_INV)) {
         if (IS_SET(bitvector, FIND_OBJ_ROOM)) {
             if ((*tar_obj = get_obj_vis_accessible(ch, name)) != 0) {
-                return(FIND_OBJ_INV);
+                return FIND_OBJ_INV;
             }
         } else {
             if ((*tar_obj = get_obj_in_list_vis(ch, name, ch->carrying)) != 0) {

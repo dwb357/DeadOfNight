@@ -2,9 +2,9 @@
   Various utilities for handling traps
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 21:59:46 $
-*  $Revision: 1.28 $
+*  $Author: smith $
+*  $Date: 2002/11/07 13:12:57 $
+*  $Revision: 1.29 $
 */
 
 #include "system.h"
@@ -109,8 +109,8 @@ bool TriggerTrap( char_data *ch, obj_data *i) {
             fireperc = 95 + adj;
             roll = number(1,100);
             if (roll < fireperc) {   /* trap is sprung */
-                act("You hear a strange noise...", TRUE, ch, 0, 0, TO_ROOM);
-                act("You hear a strange noise...", TRUE, ch, 0, 0, TO_CHAR);
+                act("You hear a strange noise...", true, ch, 0, 0, TO_ROOM);
+                act("You hear a strange noise...", true, ch, 0, 0, TO_CHAR);
                 GET_TRAP_CHARGES(i) -= 1;
                 if (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_ROOM)) {
                     CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
@@ -230,14 +230,14 @@ void TrapDam(char_data *v, int damtype, int amnt, obj_data *t) {
             (damtype != TRAP_DAM_SLEEP)) {
         if (amnt > 0) {
             snprintf(buf, sizeof(buf), "$n is %s by $p!", desc);
-            act(buf,TRUE,v,t,0,TO_ROOM);
+            act(buf,true,v,t,0,TO_ROOM);
             snprintf(buf, sizeof(buf), "You are %s by $p!", desc);
-            act(buf,TRUE,v,t,0,TO_CHAR);
+            act(buf,true,v,t,0,TO_CHAR);
         } else {
             snprintf(buf, sizeof(buf), "$n is almost %s by $p!", desc);
-            act(buf,TRUE,v,t,0,TO_ROOM);
+            act(buf,true,v,t,0,TO_ROOM);
             snprintf(buf, sizeof(buf), "You are almost %s by $p!", desc);
-            act(buf,TRUE,v,t,0,TO_CHAR);
+            act(buf,true,v,t,0,TO_CHAR);
         }
     }
 
@@ -262,10 +262,10 @@ void TrapTeleport(char_data *v) {
         to_room = number(0, top_of_world);
     } while (IS_SET(real_roomp(to_room)->room_flags, NO_TRAVEL_IN));
 
-    act("$n slowly fade out of existence.", FALSE, v,0,0,TO_ROOM);
+    act("$n slowly fade out of existence.", false, v,0,0,TO_ROOM);
     char_from_room(v);
     char_to_room(v, to_room);
-    act("$n slowly fade in to existence.", FALSE, v,0,0,TO_ROOM);
+    act("$n slowly fade in to existence.", false, v,0,0,TO_ROOM);
 
     do_look(v, "", 0);
 
@@ -283,8 +283,8 @@ void TrapSleep(char_data *v) {
                    APPLY_LAST);
 
         if (GET_POS(v)>POSITION_SLEEPING)    {
-            act("You feel very sleepy ..... zzzzzz",FALSE,v,0,0,TO_CHAR);
-            act("$n goes to sleep.",TRUE,v,0,0,TO_ROOM);
+            act("You feel very sleepy ..... zzzzzz",false,v,0,0,TO_CHAR);
+            act("$n goes to sleep.",true,v,0,0,TO_ROOM);
             SET_POS(v, POSITION_SLEEPING);
         }
     } else {
@@ -299,25 +299,25 @@ void InformMess( char_data *v) {
     switch (GET_POS(v)) {
     case POSITION_MORTALLYW:
         act("$n is mortally wounded.",
-            TRUE, v, 0, 0, TO_ROOM);
+            true, v, 0, 0, TO_ROOM);
         act("You are mortally wounded.",
-            FALSE, v, 0, 0, TO_CHAR);
+            false, v, 0, 0, TO_CHAR);
         break;
     case POSITION_INCAP:
         act("$n is incapacitated.",
-            TRUE, v, 0, 0, TO_ROOM);
+            true, v, 0, 0, TO_ROOM);
         act("You are incapacitated.",
-            FALSE, v, 0, 0, TO_CHAR);
+            false, v, 0, 0, TO_CHAR);
         break;
     case POSITION_STUNNED:
         act("$n is stunned.",
-            TRUE, v, 0, 0, TO_ROOM);
+            true, v, 0, 0, TO_ROOM);
         act("You're stunned.",
-            FALSE, v, 0, 0, TO_CHAR);
+            false, v, 0, 0, TO_CHAR);
         break;
     case POSITION_DEAD:
-        act("$n is dead! R.I.P.", TRUE, v, 0, 0, TO_ROOM);
-        act("You are dead!  Sorry...", FALSE, v, 0, 0, TO_CHAR);
+        act("$n is dead! R.I.P.", true, v, 0, 0, TO_ROOM);
+        act("You are dead!  Sorry...", false, v, 0, 0, TO_CHAR);
         break;
     default:  /* >= POSITION SLEEPING */
         break;
@@ -360,7 +360,7 @@ void do_death_trap(char_data* v) {
     send_to_char("You bite the big one in a DT!\n\r", v);
     char_to_room(v, ROOM_PORTAL);
 
-    SaveChar(NULL, v, AUTO_RENT, TRUE);
+    SaveChar(NULL, v, AUTO_RENT, true);
 }
 
 

@@ -4,9 +4,9 @@
 /*
  * Copr. 1994-6 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:52 $
+*  $Revision: 1.10 $
  */
 
 #include <vector>
@@ -56,7 +56,7 @@ void		path_kill(track_path* path);
 
 /* a lower level function to build a path, perhaps based on a more
    complicated predicate then path_to*_char */
-typedef int (*build_path_func)(int room_nr, void* c_data);
+typedef bool (*build_path_func)(int room_nr, void* c_data);
 track_path*	path_build(int in_room, build_path_func predicate,
                        void* c_data, int depth, int flags);
 track_path*	path_rebuild(int in_room, track_path* path);

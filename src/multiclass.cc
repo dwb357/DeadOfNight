@@ -2,17 +2,17 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:03:56 $
-*  $Revision: 1.19 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:21 $
+*  $Revision: 1.20 $
 ************************************************************************* */
 
 /*
 **  Levels:  int levels[8]
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:03:56 $
-*  $Revision: 1.19 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:21 $
+*  $Revision: 1.20 $
 */
 
 /*
@@ -167,7 +167,7 @@ int GetALevel(char_data *ch, int which) {
     }
 
     if (which > -1 && which <= MAX_LEVEL_IND) {
-        return(ind[which]);
+        return ind[which];
     }
 
     return 0;

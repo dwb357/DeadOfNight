@@ -2,9 +2,9 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:01:08 $
-*  $Revision: 1.29 $
+*  $Author: smith $
+*  $Date: 2002/11/07 13:13:00 $
+*  $Revision: 1.30 $
 ************************************************************************* */
 
 #include "system.h"
@@ -105,7 +105,7 @@ void craft_event::requeue(void) {
     SET_BIT(ch->mob_act, ACT_IMMOBILE);
     SET_BIT(ch->mob_act, ACT_INTER);
 
-    queue(next_pulse(m_stage->duration), TRUE);
+    queue(next_pulse(m_stage->duration), true);
 }
 
 void abort_craft(char_data* ch) {

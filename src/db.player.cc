@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 05:46:41 $
-*  $Revision: 1.154 $
+*  $Date: 2002/11/08 14:38:18 $
+*  $Revision: 1.155 $
  */
 
 
@@ -36,7 +36,6 @@
 #include "spells.h"
 #include "hero.h"
 #include "track.h"
-#include "actor.h"
 #include "util_mem.h"
 #include "utils.h"
 #include "timers.h"

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/30 22:51:16 $
-*  $Revision: 1.77 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:18 $
+*  $Revision: 1.78 $
  */
 
 #include "system.h"
@@ -23,7 +23,6 @@
 #include "utility.h"
 #include "opinion.h"
 #include "spell_util.h"
-#include "actor.h"
 #include "util_mem.h"
 #include "utils.h"
 #include "util_str.h"
@@ -105,7 +104,7 @@ void completely_cleanout_room(room_data *rp) {
         ch = FindChar(rp->people.back());
         rp->people.pop_back();
         if (ch) {
-            act("The hand of god sweeps across the land and you are swept into the Void.", FALSE, NULL, NULL, NULL, TO_VICT);
+            act("The hand of god sweeps across the land and you are swept into the Void.", false, NULL, NULL, NULL, TO_VICT);
             char_from_room(ch);
             char_to_room(ch, ROOM_NULL);	/* send character to the void */
         }
@@ -780,7 +779,7 @@ void reset_zone(int zone, int init) {
     z->age = 0;
 }
 
-/* for use in reset_zone; return TRUE if zone 'nr' is free of PC's  */
+/* for use in reset_zone; return true if zone 'nr' is free of PC's  */
 bool is_empty(int zone_nr) {
     return zone_table[zone_nr].pcs_in_zone == 0;
 }
@@ -944,21 +943,13 @@ void purge_rooms(void) {
             while(!rp->people.empty()) {
                 char_data*	ch = FindChar(rp->people.back());
 
-                BEGIN_ACTOR(ch) 
-                    {
-                        extract_char(ch);
-                    }
-                END_ACTOR;
+                extract_char(ch);
             }
 
             while(!rp->lurkers.empty()) {
                 char_data*	ch = FindChar(rp->lurkers.back());
 
-                BEGIN_ACTOR(ch) 
-                    {
-                        extract_char(ch);
-                    }
-                END_ACTOR;
+                extract_char(ch);
             }
             obj_data* item;
             while(!rp->contents.empty())

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/30 22:51:15 $
-*  $Revision: 1.41 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:18 $
+*  $Revision: 1.42 $
 */
 
 #include "system.h"
@@ -155,7 +155,7 @@ bool IsLevelOk(char_data* ch, obj_data* obj, bool quiet)
     {
         if(!quiet)
             act("You feel far too puny to use $p.",
-                FALSE, ch, obj, 0, TO_CHAR);
+                false, ch, obj, 0, TO_CHAR);
         return false;
     }
 

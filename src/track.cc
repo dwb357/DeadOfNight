@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/10/21 22:07:26 $						  *
+*  $Revision: 1.18 $							  *
  */
 
 #include "system.h"
@@ -27,20 +27,20 @@ public:
     GAMEDATA	victim;
 };
 
-static int named_char_in_room(int room_nr, void* c_data) {
+static bool named_char_in_room(int room_nr, void* c_data) {
     ncir_data*		ncir = (ncir_data*) c_data;
     room_data*	roomp;
 
     if((roomp = real_roomp(room_nr)) != 0) {
         CHAR_IN_GDLIST(ch, roomp->people)
-        if(isname(ncir->name, GET_IDENT(ch))) {
-            ncir->victim = ch->Ident();
-            return 1;
-        }
+            if(isname(ncir->name, GET_IDENT(ch))) {
+                ncir->victim = ch->Ident();
+                return true;
+            }
         END;
     }
 
-    return 0;
+    return false;
 }
 
 track_path* path_to_name(int in_room, char* name, int depth, int flags) {
@@ -62,20 +62,20 @@ public:
     GAMEDATA	victim;
 };
 
-static int full_name_in_room(int room_nr, void* c_data) {
+static bool full_name_in_room(int room_nr, void* c_data) {
     fnir_data*		fnir = (fnir_data*) c_data;
     room_data*	roomp;
 
     if((roomp = real_roomp(room_nr)) != 0) {
         CHAR_IN_GDLIST(ch, roomp->people)
-        if(ch->name == fnir->name) {
-            fnir->victim = ch->Ident();
-            return 1;
-        }
+            if(ch->name == fnir->name) {
+                fnir->victim = ch->Ident();
+                return true;
+            }
         END;
     }
 
-    return 0;
+    return false;
 }
 
 track_path* path_to_full_name(int in_room, char* name,
@@ -95,17 +95,17 @@ track_path* path_to_full_name(int in_room, char* name,
 
 
 /* build a path to a specific character */
-static int char_in_room(int room_nr, void* c_data) {
+static bool char_in_room(int room_nr, void* c_data) {
     room_data*	roomp;
 
     if((roomp = real_roomp(room_nr)) != 0) {
         CHAR_IN_GDLIST(ch, roomp->people)
-        if(ch == (char_data*) c_data)
-            return 1;
+            if(ch == (char_data*) c_data)
+                return true;
         END;
     }
 
-    return 0;
+    return false;
 }
 
 track_path* path_to_char(int in_room, char_data* ch,
@@ -120,7 +120,7 @@ track_path* path_to_char(int in_room, char_data* ch,
 
 
 /* build a path to a given room */
-static int same_room_nr(int room_nr, void* c_data) {
+static bool same_room_nr(int room_nr, void* c_data) {
     return room_nr == (int) c_data;
 }
 

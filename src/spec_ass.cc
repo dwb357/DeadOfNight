@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:05:38 $
+*  $Revision: 1.88 $
 **************************************************************************/
 
 #include "system.h"
@@ -264,7 +264,7 @@ RoomOccurHandler	RoomProcByName(const char* name) {
 }
 
 
-int AddMobProc(char_data* mob, const char* full) {
+bool AddMobProc(char_data* mob, const char* full) {
     proc_assoc*		assoc;
     char		proc[80];
     const char*		name;
@@ -273,7 +273,7 @@ int AddMobProc(char_data* mob, const char* full) {
     assoc = ProcByName((proc_assoc*) mob_proc_associations,
                        mob_proc_count, proc);
     if(assoc == 0)
-        return 0;
+        return false;
 
     mob->specials.push_back(SpecialProc(full, assoc->interest, 0, assoc->proc));
 
@@ -290,10 +290,10 @@ int AddMobProc(char_data* mob, const char* full) {
             break;
         }
 
-    return 1;
+    return true;
 }
 
-int AddObjProc(obj_data* obj, const char* full) {
+bool AddObjProc(obj_data* obj, const char* full) {
     proc_assoc*		assoc;
     char		proc[80];
     const char*		name;
@@ -303,7 +303,7 @@ int AddObjProc(obj_data* obj, const char* full) {
     assoc = ProcByName((proc_assoc*) obj_proc_associations,
                        obj_proc_count, proc);
     if(assoc == 0)
-        return 0;
+        return false;
 
     obj->specials.push_back(SpecialProc(full, assoc->interest, 0, assoc->proc));
 
@@ -312,11 +312,11 @@ int AddObjProc(obj_data* obj, const char* full) {
     if(it->interest & interestInit)
         ((ObjOccurHandler) it->proc)(obj, NULL, occurInit, 0, name, it);
 
-    return 1;
+    return true;
 }
 
 
-int AddRoomProc(room_data* room, const char* full) {
+bool AddRoomProc(room_data* room, const char* full) {
     proc_assoc*		assoc;
     char		proc[80];
     const char*		name;
@@ -326,7 +326,7 @@ int AddRoomProc(room_data* room, const char* full) {
     assoc = ProcByName((proc_assoc*) room_proc_associations,
                        room_proc_count, proc);
     if(assoc == 0)
-        return 0;
+        return false;
 
     room->specials.push_back(SpecialProc(full, assoc->interest, 0, assoc->proc));
 
@@ -335,28 +335,28 @@ int AddRoomProc(room_data* room, const char* full) {
     if(it->interest & interestInit)
         ((RoomOccurHandler) it->proc)(room, NULL, occurInit, 0, name, it);
 
-    return 1;
+    return true;
 }
 
-int MobHasProc(char_data* mob, MobOccurHandler proc) {
+bool MobHasProc(char_data* mob, MobOccurHandler proc) {
     for(unsigned int i=0;i<mob->specials.size() ;++i)
         if(mob->specials[i].proc == (void*) proc)
-            return 1;
-    return 0;
+            return true;
+    return false;
 }
 
-int ObjHasProc(obj_data* obj, ObjOccurHandler proc) {
+bool ObjHasProc(obj_data* obj, ObjOccurHandler proc) {
     for(unsigned int i=0;i<obj->specials.size() ;++i)
         if(obj->specials[i].proc == (void*) proc)
-            return 1;
-    return 0;
+            return true;
+    return false;
 }
 
-int RoomHasProc(room_data* room, RoomOccurHandler proc) {
+bool RoomHasProc(room_data* room, RoomOccurHandler proc) {
     for(unsigned int i=0;i<room->specials.size() ;++i)
         if(room->specials[i].proc == (void*) proc)
-            return 1;
-    return 0;
+            return true;
+    return false;
 }
 
 SpecialProc* ProcInList(vector<SpecialProc>& list, void* proc) {

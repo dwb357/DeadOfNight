@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/30 22:27:37 $
-*  $Revision: 1.86 $
+*  $Date: 2002/11/08 19:21:11 $
+*  $Revision: 1.87 $
 */
 
 #include "system.h"
@@ -377,7 +377,7 @@ public:
 	    ring_log(NULL, "char in non-existent room: %d\n", ch->in_room);
 
 	ring_log(NULL, "requeueing\n");
-        queue(next_pulse(PULSE_PER_MUD_HOUR - 20 + number(0, 40)), TRUE);
+        queue(next_pulse(PULSE_PER_MUD_HOUR - 20 + number(0, 40)), true);
     }
 
 protected:
@@ -388,7 +388,7 @@ void start_eating(char_data* ch) {
     if(!ch->timers[FOOD_TIMER]) {
         food_event* evt = new food_event(ch);
         evt->queue(next_pulse(PULSE_PER_MUD_HOUR - 20 + number(0, 40)),
-                   TRUE);
+                   true);
     }
 }
 
@@ -472,9 +472,9 @@ public:
         if(redo)
             if (m_carry>=PULSE_PER_MUD_HOUR) {
                 m_carry-=PULSE_PER_MUD_HOUR;
-                queue(next_pulse(m_rate+1), TRUE);
+                queue(next_pulse(m_rate+1), true);
             } else
-                queue(next_pulse(m_rate), TRUE);
+                queue(next_pulse(m_rate), true);
         else
             delete this;
     }
@@ -514,7 +514,7 @@ void update_one_regen(char_data* ch, int index,
 	{ 
 	    // not yet healing, queue new event
             event = new regen_event(ch, index, gain);
-            event->queue(next_pulse(gain/PULSE_PER_MUD_HOUR), TRUE);
+            event->queue(next_pulse(gain/PULSE_PER_MUD_HOUR), true);
         }
 	else if(event->rate() != gain)
 	{
@@ -525,7 +525,7 @@ void update_one_regen(char_data* ch, int index,
 
             event->rate(gain);
             event->cancel();
-            event->queue(next_pulse(next), TRUE);
+            event->queue(next_pulse(next), true);
         }
     }
 }

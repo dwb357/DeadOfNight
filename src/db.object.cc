@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 05:46:41 $
-*  $Revision: 1.79 $
+*  $Date: 2002/11/08 14:38:18 $
+*  $Revision: 1.80 $
 */
 
 #include "system.h"
@@ -21,7 +21,6 @@
 #include "handler.h"
 #include "race.h"
 #include "opinion.h"
-#include "wizlist.h"
 #include "utility.h"
 #include "fight.h"
 #include "act.h"
@@ -40,7 +39,6 @@
 #include "sound.h"
 #include "util_mem.h"
 #include "utils.h"
-#include "actor.h"
 #include "util_num.h"
 
 #include <xercesc/dom/DOM.hpp>
@@ -415,7 +413,6 @@ void extract_obj(obj_data *obj) {
     // do this last - bad karma otherwise.
     obj_from_world(obj);
 
-    actor_died(obj);
 }
 
 obj_data *create_money(int amount ) {
