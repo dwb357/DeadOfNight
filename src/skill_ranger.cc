@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
+*  $Author: smith $
 */
 #include "system.h"
 
@@ -253,9 +253,10 @@ public:
             act("$n shakes $s head and looks around furiously.",
                 TRUE, stunee, NULL, NULL, TO_ROOM);
 
-            if(stuner && (stuner->in_room == stunee->in_room))
+            if(stuner && (stuner->in_room == stunee->in_room)) {
+                player_attack(stuner, stunee);
                 set_fighting(stunee, stuner);
-            else if ((opp = FindAnAttacker(stunee)) != 0)
+            } else if ((opp = FindAnAttacker(stunee)) != 0)
                 set_fighting(stunee, opp);
 
             update_pos(stunee);

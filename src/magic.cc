@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/20 22:20:25 $
-*  $Revision: 1.160 $
+*  $Author: smith $
+*  $Date: 2002/05/29 06:41:21 $
+*  $Revision: 1.161 $
 ************************************************************************* */
 
 #include "system.h"
@@ -932,8 +932,10 @@ void spell_fear(byte level, char_data *ch, int type,
     assert(ch && victim);
     assert(level >= 0);
 
-    if (!victim->fighting)
+    if (!victim->fighting) {
+        player_attack(ch, victim);
         set_fighting(victim, ch);
+    }
 
     if (IsUndead(victim) || GET_MAX_LEVEL(victim)>level)
         return;
@@ -3635,6 +3637,8 @@ void spell_slow(byte level, char_data *ch, int type,
     act("$n's eyes glaze over, it looks like they're really happy.",
         TRUE, victim, 0, 0, TO_ROOM);
 
-    if (!victim->fighting)
+    if (!victim->fighting) {
+        player_attack(ch, victim);
         set_fighting(victim, ch);
+    }
 }

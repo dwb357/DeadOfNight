@@ -5,8 +5,8 @@
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.65 $
+*  $Date: 2002/05/20 22:20:31 $
+*  $Revision: 1.66 $
  ************************************************************************* */
 
 #include "system.h"
@@ -660,8 +660,10 @@ void do_cast(COMMAND_ARGS) {
             if(!ch->fighting)
                 set_fighting(ch, tar_char);
 
-            if(!tar_char->fighting)
+            if(!tar_char->fighting) {
+                player_attack(ch, tar_char);
                 set_fighting(tar_char, ch);
+            }
         }
 
         if (!success) {			/* 101% is failure */
