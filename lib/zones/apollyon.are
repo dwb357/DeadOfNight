@@ -29,7 +29,7 @@ A path through the forest~
 Tall trees surround you along this small path.  Reaching up toward the
 skies, the forest shows signs of recent battle.  Trunks are scorched, and
 bark deeply cut.  The serenity of the forest seems to have been violated
-here, as the battle scars marr the otherwise immaculate forest.  Thick
+here, as the battle scars mar the otherwise immaculate forest.  Thick
 brush prevents any movement to the east.
 ~
 0 0 3
@@ -480,10 +480,10 @@ D3
 0 0 10120
 S
 #10122
-A cabin in the woods~
-You approach the door of a small cabin.  The log cabin looks to have been
-made from hand, from the trees of the very forest you just left.  A small
-bench sits under the stoop of the cabin, looking to be thoroughly worn.
+Approaching a cabin in the woods~
+You approach the door of a small cabin.  The log cabin looks lie it was
+made from hand, from the trees of the very forest you just left.  A small,
+thouroughly worn bench sits here, under the stoop of the cabin.
 ~
 0 0 1
 D0
@@ -498,7 +498,7 @@ S
 #10123
 The cabin foyer~
 You stand in the entryway of the log cabin.  Large cabinets line the
-walls, from floor to ceiling, except where doors lead into and out of
+walls from floor to ceiling, except where doors lead into and out of
 various parts of the cabin.
 ~
 0 8 0
@@ -517,9 +517,9 @@ D3
 S
 #10124
 The cabin foyer~
-Large cabinets line the wall, in various stages of disarray.  The wooden
-doors are mostly open, several off their hinges, hanging by seemingly
-nothing.  You see a stairwell to the south, which obviously leeds up to
+Large cabinets line the wall in various stages of disarray.  The wooden
+doors are mostly open.  Several are off their hinges, hanging by seemingly
+nothing.  You see a stairwell to the south, which obviously leads up to
 the roof.
 ~
 0 8 0
@@ -534,7 +534,7 @@ D3
 S
 #10125
 The cabin foyer~
-Cabinets cover the walls, from ceiling to floor.  All of them are empty,
+Cabinets cover the walls from ceiling to floor.  All of them are empty,
 their doors in various states of disrepair.  There is a break in the
 cabinets to the south, seemingly into the livingroom.
 ~
@@ -573,7 +573,7 @@ S
 A log stairway~
 The stairway creaks beneath you, as if you might fall through at any
 moment.  The rooftop is at the top of the stairs, the entryway at the
-bottom.  At some point in between, the roof parts, making way for the
+bottom.  At some point in between the roof parts, making way for the
 stairway.
 ~
 0 8 0
@@ -588,9 +588,9 @@ D5
 S
 #10128
 The cabin roof~
-You have reached the top of the stairway between the entryway, and the
+You have reached the top of the stairway between the entryway and the
 roof.  The roof is in amazingly good condition, with very little apparent
-damage through vandalism, or weather.  The peak of the roof is off to the
+damage through vandalism or weather.  The peak of the roof is off to the
 west, and the entryway down the stairs.
 ~
 0 0 4
@@ -605,9 +605,9 @@ D5
 S
 #10129
 The cabin roof~
-You are at the peak of the roof of the cabin.  Gazing around, you see
-nothing but forest, and the top of the cabin.  You can go down to the
-edges from here, or toward the stairway to the east.
+You are at the peak of the roof of the cabin.  Gazing around you see
+nothing but forest and the top of the cabin.  You can go out to the
+edges from here or toward the stairway to the east.
 ~
 0 0 4
 D0
@@ -629,8 +629,8 @@ D3
 S
 #10130
 The cabin roof~
-From the north edge of the roof, you get a close look at the huge trees
-of the forest.  Towering above you, the are quite forboding, and indicate
+From the north edge of the roof you get a close look at the huge trees
+of the forest.  Towering above you they are quite forboding, and indicate
 the extreme isolation of this home.
 ~
 0 0 4
@@ -645,7 +645,7 @@ D3
 S
 #10131
 The cabin roof~
-From the southern edge of the cabin, you see closely what lies behind. 
+From the southern edge of the cabin you see closely what lies behind. 
 Amazingly, there is a several thousand foot drop straight down.  What
 holds the cabin here remains a mystery unanswered by mortals.
 ~
@@ -698,8 +698,8 @@ D2
 S
 #10134
 The cabin roof~
-From the southeast corner of the roof, you gaze out across the great
-plains far below.  Far off you can make out the ocean, with the seaport
+From the southeast corner of the roof you gaze out across the great
+plains far below.  Far off, you can make out the ocean with the seaport
 Tyrsis at the divider between land and sea.  Looking down you quickly
 step back from the edge, the drop too intimidating for words.
 ~
@@ -727,11 +727,11 @@ D1
 S
 #10136
 A room in the cabin~
-In the living room of the cabin you see fine furniture, and decor. 
+In the living room of the cabin you see fine furniture and decor. 
 Several paintings grace the walls, seemingly part of the walls
 themselves.  You get an opportunity to see the grandeur of the owner,
 obviously one of great taste.  The workmanship of the cabin is also
-apparent, as each log is uniform in size and shape, fitted together with
+apparent as each log is uniform in size and shape, fitted together with
 expert craftsmanship.
 ~
 0 8 0
@@ -746,7 +746,7 @@ D3
 S
 #10137
 A bedroom~
-You are in the simplest of bedrooms.  Though the crafstmanship of the
+You are in the simplest of bedrooms.  Though the craftsmanship of the
 building indicates great pains in construction, the decor here is sadly
 lacking.  The room contains but one bed, even that being poor.  Straw is
 strewn about in a corner, with the imprint of a humanoid impressed upon
@@ -812,7 +812,7 @@ bone fox~
 a bone fox~
 A skeletal fox is here, ready to kill!
 ~
-This fox is enormous.  He looks fierce, and may well shred you to ribbons
+This fox is enormous.  He looks fierce and may well shred you to ribbons
 if he so wishes.
 ~
 294952 262656 -1000 A 5
@@ -837,7 +837,7 @@ Shaitan, the madman~
 A raving madman looks at you, and attacks!
 ~
 This man looks to be absolutely insane.  You doubt he cares much for
-himself, judging by some obviously self inflicted scars, and the absent
+himself, judging by some obviously self inflicted scars and the absent
 look in his eyes.
 ~
 294954 1074004480 -1000 A 5
@@ -884,7 +884,7 @@ hollow bone ring~
 a hollow bone ring~
 A tiny bone circlet lies here under the dust.
 ~
-use~
+~
 9 33554448 16387 0
 5 5 0 0
 2 175000 175000
@@ -915,8 +915,8 @@ L
 #1
 apollyon~
 10250 10 2
-D 0 10122 0 1		; close cabin outside door (outside)
-D 0 10123 2 1		; close cabin outside door (inside)
+D 0 10122 2 1		; close cabin outside door (outside)
+D 0 10123 0 1		; close cabin outside door (inside)
 D 0 10136 0 1		; close cabin inside door (inside)
 D 0 10125 2 1		; close cabin inside door (outside)
 M 0 10104 2 10108	; bone rabbit
@@ -931,5 +931,4 @@ G 1 10101 20		; kodiak cloak
 M 0 10107 1 10137	; shaitan madman
 G 1 10104 10		; peaked hat
 S
-$~
 #SHOPS
