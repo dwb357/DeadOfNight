@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1995/10/18 05:05:11 $
-*  $Revision: 1.4 $
+*  $Date: 1995/12/16 04:52:20 $
+*  $Revision: 1.5 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -99,6 +99,7 @@ void obj_to_char(struct obj_data *object, struct char_data *ch);
 void obj_from_char(struct obj_data *object);
 void char_from_room(struct char_data *ch);
 void char_to_room(struct char_data *ch, int room);
+void char_lurk_room(struct char_data* ch, int room);
 
 void raw_equip(struct char_data *ch, struct obj_data *obj, int pos);
 struct obj_data *unequip_char(struct char_data *ch, int pos);
