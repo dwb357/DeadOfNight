@@ -1,7 +1,7 @@
 /*
-*  $Author: thrytis $
-*  $Date: 1995/04/29 08:09:09 $
-*  $Revision: 2.30 $
+*  $Author: dwb $
+*  $Date: 1995/05/02 19:39:48 $
+*  $Revision: 1.2 $
 */
 
 #ifndef WEATHER_H
@@ -10,5 +10,6 @@
 void weather_and_time(int mode);
 
 extern unsigned char moontype;
+extern int ambient_light;
 
 #endif
