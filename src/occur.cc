@@ -2,9 +2,9 @@
  *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:35 $
-*  $Revision: 1.9.2.1 $
+*  $Author: smith $
+*  $Date: 2001/12/26 09:55:04 $
+*  $Revision: 1.10.8.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -17,7 +17,6 @@ bool OccurToPresent(struct char_data* ch, OccurType type,
 		   int subType, const char* argument)
 {
     obj_data* obj;
-    register struct char_data *mob;
     struct room_data* rp;
   
     if (ch->in_room == NOWHERE)
@@ -31,7 +30,7 @@ bool OccurToPresent(struct char_data* ch, OccurType type,
     /* special in equipment list? */
     for(int j = (MAX_WEAR - 1) ; j > 0 ; --j)
     {
-	if((obj = ch->equipment[j]) != 0)
+	if((obj = FindObject(ch->equipment[j])) != 0)
 	{
 	    if(OccurToObj(obj, ch, type, subType, argument))
 		return(1);
@@ -52,7 +51,7 @@ bool OccurToPresent(struct char_data* ch, OccurType type,
 	}
     }
 #else
-    OBJ_IN_LIST(obj, ch->carrying)
+    OBJ_IN_OBJLIST(obj, ch->carrying)
 	if(OccurToObj(obj, ch, type, subType, argument))
 	    return 1;
     END;
@@ -61,7 +60,7 @@ bool OccurToPresent(struct char_data* ch, OccurType type,
     /* special in mobile present? */
     if(rp)
     {
-	CHAR_IN_LIST(mob, rp->people)
+	CHAR_IN_CHARLIST(mob, rp->people)
 	    if(IS_MOB(mob) && OccurToMob(mob, ch, type, subType, argument))
 		return 1;
 	END;
@@ -70,7 +69,7 @@ bool OccurToPresent(struct char_data* ch, OccurType type,
     /* special in object present? */
     if(rp)
     {
-	OBJ_IN_LIST(obj, rp->contents)
+	OBJ_IN_OBJLIST(obj, rp->contents)
 	    if(OccurToObj(obj, ch, type, subType, argument))
 		return(1);
 	END;

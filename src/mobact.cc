@@ -4,9 +4,9 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.43 $
+*  $Author: smith $
+*  $Date: 2001/12/26 09:55:04 $
+*  $Revision: 1.44.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -48,7 +48,6 @@ int mobile_sounds(char_data* ch);
 char_data *aggro_scan(char_data *mob, int range, int cnd, int *tdr) 
 {
     int i, r, rm = mob->in_room;
-    char_data *spud;
 
     for (i=0;i<6;i++) {
 	r = 0;
@@ -57,7 +56,7 @@ char_data *aggro_scan(char_data *mob, int range, int cnd, int *tdr)
 	    if (clearpath(mob, rm,i)) {
 		rm = real_roomp(rm)->dir_option[i]->to_room;
 		r++;
-		CHAR_IN_LIST(spud, real_roomp(rm)->people)
+		CHAR_IN_CHARLIST(spud, real_roomp(rm)->people)
 		    if(CAN_SEE(mob, spud) &&
 		       !IS_MOB(spud) &&
 		       !IS_GOD(spud) &&
@@ -219,9 +218,9 @@ int MobScavenge(char_data *ch)
 
     if(!rp->contents.empty() && !number(0,5)) {
 	int max = 1;
-	obj_data *best_obj = 0, *obj;
+	obj_data *best_obj = 0;
 	
-	OBJ_IN_LIST(obj, rp->contents)
+	OBJ_IN_OBJLIST(obj, rp->contents)
 	    if (CAN_GET_OBJ(ch, obj)) {
 		if (obj->cost > max) {
 		    best_obj = obj;
@@ -396,7 +395,7 @@ int SameRace( char_data *ch1, char_data *ch2)
   
 int AssistFriend( char_data *ch)
 {
-    char_data *damsel, *targ, *tmp_ch;
+    char_data *damsel, *targ;
     room_data* rp;
     
     damsel = 0;
@@ -427,7 +426,7 @@ int AssistFriend( char_data *ch)
        find the people who are fighting
        */
   
-    CHAR_IN_LIST(tmp_ch, rp->people)
+    CHAR_IN_CHARLIST(tmp_ch, rp->people)
 	char_data*	race = 0;
 	
 	if(tmp_ch->fighting && CAN_SEE(ch, tmp_ch))
@@ -474,12 +473,11 @@ obj_data* FindABetterWeapon(char_data *mob, obj_data* best, obj_data* obj)
     return GetDamage(best, mob) >= GetDamage(obj, mob) ? best : obj;
 }
     
-obj_data* FindABetterWeapon(char_data *mob, obj_data* best, obj_list& list)
+obj_data* FindABetterWeapon(char_data *mob, obj_data* best, OBJLIST& list)
 {
-    obj_data*	obj;
     int		dam = best ? GetDamage(best, mob) : 0;
 
-    OBJ_IN_LIST(obj, list)
+    OBJ_IN_OBJLIST(obj, list)
 	if(IS_WEAPON(obj))
 	{
 	    int		t = GetDamage(obj, mob);
@@ -498,6 +496,7 @@ obj_data* FindABetterWeapon(char_data *mob, obj_data* best, obj_list& list)
 void FindABetterWeapon(char_data *mob)
 {
     obj_data *best;
+    obj_data *item;
     /*
       pick up and wield weapons
       Similar code for armor, etc.
@@ -515,15 +514,16 @@ void FindABetterWeapon(char_data *mob)
     best = FindABetterWeapon(mob, best, mob->carrying);
 
     /* check current weapon */
-    best = FindABetterWeapon(mob, best, mob->equipment[WEAR_ONHAND]);
+    best = FindABetterWeapon(mob, best, FindObject(mob->equipment[WEAR_ONHAND]));
+    // direct pass OK, FindABetterWeapon understands NULL.
 
     if(!best)
 	return;
 
     if (GetHandDamage(mob) > GetDamage(best, mob))
     {
-	if (mob->equipment[WEAR_ONHAND]) {
-	    do_remove(mob, OBJ_NAME(mob->equipment[WEAR_ONHAND]), 0);
+	if ((item=FindObject(mob->equipment[WEAR_ONHAND]))) {
+	    do_remove(mob, OBJ_NAME(item), 0);
 	}
     }
     else
@@ -531,12 +531,12 @@ void FindABetterWeapon(char_data *mob)
 	/*
 	  out with the old, in with the new
 	*/
-	if (best->carried_by == mob) {
-	    if (mob->equipment[WEAR_ONHAND]) {
-		do_remove(mob, OBJ_NAME(mob->equipment[WEAR_ONHAND]), 0);
+	if (best->carried_by == mob->Ident()) {
+	    if ((item=FindObject(mob->equipment[WEAR_ONHAND]))) {
+		do_remove(mob, OBJ_NAME(item), 0);
 	    }
 	    do_wield(mob, OBJ_NAME(best), 0);
-	} else if (best->equipped_by == mob) {
+	} else if (best->equipped_by == mob->Ident()) {
 	    /* do nothing */
 	    return;
 	} else {

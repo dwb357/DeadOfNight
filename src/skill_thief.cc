@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.49 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/14 05:47:17 $
+*  $Revision: 1.50 $
 */
 #include "config.h"
 
@@ -155,9 +155,9 @@ void do_retreat(COMMAND_ARGS)
     act("$n makes a strategic retreat...",TRUE,ch,0,0,TO_ROOM);
 
     was_room = ch->in_room;
-  
-    if (RIDDEN(ch))
-	did = MoveOne(RIDDEN(ch), dir);
+    char_data* rider;
+    if ((rider = FindChar(RIDDEN(ch))))
+	did = MoveOne(rider, dir);
     else
 	did = MoveOne(ch, dir);
 
@@ -236,7 +236,7 @@ void do_backstab(COMMAND_ARGS)
         return;
     }
  
-    if((wielded = ch->equipment[WEAR_ONHAND]) != NULL)
+    if((wielded = FindObject(ch->equipment[WEAR_ONHAND])) != NULL)
 	w_type = Getw_type(wielded);
     else
 	w_type = ch->attack_type;
@@ -622,12 +622,13 @@ void do_steal(COMMAND_ARGS)
     {
         if (!(obj = get_obj_in_list_vis(ch, obj_name, victim->carrying)))
         {
+            obj_data* obj_tmp;
             for (eq_pos = 1; (eq_pos < MAX_WEAR); eq_pos++)
-                if (victim->equipment[eq_pos] &&
-                    (isname(obj_name, OBJ_NAME(victim->equipment[eq_pos]))) &&
-                    CAN_SEE_OBJ(ch,victim->equipment[eq_pos])) 
+                if ((obj_tmp = FindObject(victim->equipment[eq_pos])) &&
+                    (isname(obj_name, OBJ_NAME(obj_tmp))) &&
+                    CAN_SEE_OBJ(ch,obj_tmp)) 
 		{
-                    obj = victim->equipment[eq_pos];
+                    obj = obj_tmp;
                     break;
                 }
 
@@ -844,7 +845,6 @@ int search_object(char_data* ch, obj_data* obj, int chance)
 void search_room(char_data* ch, int chance)
 {
     room_data*   rp;
-    obj_data*	obj;
     int                 dir;
     int                 found = 0;
 
@@ -865,7 +865,7 @@ void search_room(char_data* ch, int chance)
         if(search_exit(ch, rp, dir, chance))
             found++;
 
-    OBJ_IN_LIST(obj, rp->contents)
+    OBJ_IN_OBJLIST(obj, rp->contents)
         if(search_object(ch, obj, chance))
             found++;
     END;

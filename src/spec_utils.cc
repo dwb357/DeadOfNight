@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/04/18 19:29:28 $
-*  $Revision: 1.19 $
+*  $Author: smith $
+*  $Date: 2001/12/26 09:55:06 $
+*  $Revision: 1.20.2.1 $
 */
 #include "config.h"
 
@@ -143,13 +143,12 @@ int typecaster(struct char_data *ch, int area_affect, int spell_list[],
 
 int attack_convict(struct char_data* ch)
 {
-    struct char_data* targ;
     struct room_data* rp;
 
     if((rp = real_roomp(ch->in_room)) == NULL)
 	return 0;
 
-    CHAR_IN_LIST(targ, rp->people)
+    CHAR_IN_CHARLIST(targ, rp->people)
 	char*	why = 0;
 
         if(IS_SET(targ->flags, PLR_LOSER))

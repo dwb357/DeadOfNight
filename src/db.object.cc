@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/05/26 03:01:30 $
-*  $Revision: 1.58 $
+*  $Author: smith $
+*  $Date: 2001/12/26 16:51:10 $
+*  $Revision: 1.59.2.3 $
 */
 
 #include "config.h"
@@ -393,37 +393,48 @@ int ObjVnum(obj_data *o)
 /* Extract an object from the world */
 void extract_obj(obj_data *obj)
 {
+    if(obj!=FindObject(obj->Ident())) {
+        print_log("%s is not in world, but is being extracted, bringing into world temporarily",OBJ_NAME(obj));
+        obj_to_world(obj);
+    }
     count_spirit(obj);
     
-    obj_from_world(obj);
-    
+    char_data* carrier;
+    obj_data* container;
     if(obj->in_room != NOWHERE)
 	obj_from_room(obj);
     else if(obj->carried_by)
 	obj_from_char(obj);
-    else if (obj->equipped_by) {
+    else if ((carrier=FindChar(obj->equipped_by))) {
 	if (obj->eq_pos > -1) {
 	    /*
 	     **  set players equipment slot to 0; that will avoid the garbage items.
 	     */
-	    obj->equipped_by->equipment[(int) obj->eq_pos] = 0;
+	    carrier->equipment[(int) obj->eq_pos] = 0;
       
 	} else {
 	    log("Extract on equipped item in slot -1 on:");
-	    log(GET_NAME(obj->equipped_by));
+	    log(GET_NAME(carrier));
 	    log(OBJ_NAME(obj));
 	    return;
 	}
-    } else if(obj->in_obj)	{
-	obj->in_obj->contains.erase(obj);
+    } else if((container = FindObject(obj->in_obj)))	{
+	container->contains.erase(obj->Ident());
     }
-  
+    obj_data* item;
     while(!obj->contains.empty())
-	extract_obj(obj->contains.back());
+        if ((item=FindObject(obj->contains.back())))
+	    extract_obj(item);
+        else {
+            print_log("Bad stuff happening with object contents in extratct_obj");
+            obj->contains.pop_back();
+        }
 
     // put on the list to be deleted
     obj->kill();
-
+    // do this last - bad karma otherwise.
+    obj_from_world(obj);
+    
     actor_died(obj);
 }
 
@@ -544,10 +555,10 @@ void obj_data::clear(void)
     short_description = NULL;
     action_description = NULL;
     loader = NULL;
-    carried_by = NULL;
-    equipped_by = NULL;
+    carried_by = 0;
+    equipped_by = 0;
     
-    in_obj = NULL;
+    in_obj = 0;
     
     char_name = NULL;
     corpse_timer = NULL;

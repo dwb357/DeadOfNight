@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/09/07 11:51:56 $
-*  $Revision: 1.48 $
+*  $Date: 2001/12/26 09:55:01 $
+*  $Revision: 1.49.4.2 $
 */
 
 #include "structs.h"
@@ -308,7 +308,8 @@ ADD_COMMAND(zreset);
 
 
 int clearpath(char_data* ch, int room, int direc);
-void Dismount(char_data* ch, char_data* h, int pos);
+void Dismount(char_data* rider, int pos);
+void ThrowRider(char_data* horse, int pos);
 
 void DisplayOneMove(char_data* ch, int dir, int was_in);
 void DisplayGroupMove(char_data* ch, int dir, int was_in, int total);
@@ -322,7 +323,7 @@ int AddToCharHeap(char_data* heap[], int *top,
 char_data* get_char_linear(char_data* ch, const char* arg,
 				  int* rf, int* df);
 obj_data* get_object_in_equip_vis(char_data* ch, const char* arg,
-					 obj_data *equipment[], int *j);
+					 OBJECT equipment[], int *j);
 int can_see_linear(char_data* ch, char_data* targ,
 		   int* rng, int* dir);
 
@@ -345,7 +346,7 @@ int ValidMove( char_data *ch, int cmd);
 int RawMove(char_data *ch, int dir);
 void throw_weapon(obj_data *o, int dir, char_data *targ, 
                   char_data *ch, int att_type);
-void list_char_in_room(char_list& list, char_data *ch);
+void list_char_in_room(CHARLIST& list, char_data *ch);
 void roll_abilities(char_data *ch);
 
 void give_reimb_items(char_data* ch, int level);

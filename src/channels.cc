@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/09/14 04:30:50 $
-*  $Revision: 1.32 $
+*  $Date: 2001/12/26 09:55:02 $
+*  $Revision: 1.33.2.1 $
 */
 
 #include "config.h"
@@ -227,7 +227,7 @@ void Channel::Who(char_data* ch)
     EACH_DESCRIPTOR(i) 
     {
 	vict = i->character;
-	if (i->connected == CON_PLAYING &&
+	if (vict && i->connected == CON_PLAYING &&
 	    !Blocking(vict) &&
 	    Filter(ch, vict, "") &&
 	    CAN_SEE(ch, vict))

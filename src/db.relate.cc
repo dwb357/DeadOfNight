@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.49 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/18 01:56:15 $
+*  $Revision: 1.50 $
  */
 
 #include "config.h"
@@ -37,8 +37,8 @@ void obj_to_obj(obj_data *obj, obj_data *obj_to)
 {
     obj_data *tmp_obj;
   
-    obj_to->contains.push_front(obj);
-    obj->in_obj = obj_to;
+    obj_to->contains.push_front(obj->Ident());
+    obj->in_obj = obj_to->Ident();
 
     /*  
        (jdb)  hopefully this will fix the object problem   
@@ -46,12 +46,13 @@ void obj_to_obj(obj_data *obj, obj_data *obj_to)
     obj->carried_by = 0;
     obj->equipped_by = 0;
   
-    for(tmp_obj = obj_to ; tmp_obj ; tmp_obj = tmp_obj->in_obj)
+    for(tmp_obj = obj_to ; tmp_obj ; tmp_obj = FindObject(tmp_obj->in_obj))
     {
 	tmp_obj->cont_weight += GET_OBJ_WEIGHT(obj);
-
-	if(tmp_obj->carried_by)
-	    IS_CARRYING_W(tmp_obj->carried_by) += GET_OBJ_WEIGHT(obj);
+	
+	char_data* carrier;
+	if((carrier=FindChar(tmp_obj->carried_by)))
+	    IS_CARRYING_W(carrier) += GET_OBJ_WEIGHT(obj);
     }
 
     if(obj->loader.length() == 0)
@@ -65,17 +66,19 @@ void obj_from_obj(obj_data *obj)
     obj_data *tmp, *obj_from;
 
     assert(!obj->carried_by && !obj->equipped_by && obj->in_room == NOWHERE);
-  
-    if (obj->in_obj) {
-	obj_from = obj->in_obj;
-	obj_from->contains.erase(obj);
+    
+    obj_data* container;
+    if ((container = FindObject(obj->in_obj))) {
+	obj_from = container;
+	obj_from->contains.erase(obj->Ident());
         
-	for(tmp = obj->in_obj ; tmp ; tmp = tmp->in_obj)
+	for(tmp = obj_from ; tmp ; tmp = FindObject(tmp->in_obj))
 	{
 	    tmp->cont_weight -= GET_OBJ_WEIGHT(obj);
-
-	    if(tmp->carried_by)
-		IS_CARRYING_W(tmp->carried_by) -= GET_OBJ_WEIGHT(obj);
+	    
+	    char_data* carrier;
+	    if((carrier=FindChar(tmp->carried_by)))
+		IS_CARRYING_W(carrier) -= GET_OBJ_WEIGHT(obj);
 	}
 
 	obj->in_obj = 0;
@@ -106,7 +109,7 @@ void obj_to_room(obj_data *object, int room)
     if (object->in_room > NOWHERE) 
 	obj_from_room(object);
 
-    roomp->contents.push_front(object);
+    roomp->contents.push_front(object->Ident());
 
     object->in_room = room;
     object->carried_by = 0;
@@ -125,14 +128,12 @@ void obj_to_room(obj_data *object, int room)
 
     // notify the room occupants
     // start up any mobs in the room
-    char_data*	mob;
-    CHAR_IN_LIST(mob, roomp->people)
+    CHAR_IN_CHARLIST(mob, roomp->people)
 	OccurToMob(mob, NULL, occurDropped, 0, (char*) object);
     END;
 
     // notify any objects in the room
-    obj_data*	obj;
-    OBJ_IN_LIST(obj, roomp->contents)
+    OBJ_IN_OBJLIST(obj, roomp->contents)
 	OccurToObj(obj, NULL, occurDropped, 0, (char*) object);
     END;
 }
@@ -154,7 +155,7 @@ void obj_from_room(obj_data *object)
 	return;			/* its not in a room */
     }
   
-    rp->contents.erase(object);
+    rp->contents.erase(object->Ident());
   
     object->in_room = NOWHERE;
 
@@ -171,14 +172,12 @@ void obj_from_room(obj_data *object)
 
     // notify the room occupants
     // start up any mobs in the room
-    char_data*	mob;
-    CHAR_IN_LIST(mob, rp->people)
+    CHAR_IN_CHARLIST(mob, rp->people)
 	OccurToMob(mob, NULL, occurPicked, 0, (char*) object);
     END;
 
     // notify any objects in the room
-    obj_data*	obj;
-    OBJ_IN_LIST(obj, rp->contents)
+    OBJ_IN_OBJLIST(obj, rp->contents)
 	OccurToObj(obj, NULL, occurPicked, 0, (char*) object);
     END;
 }
@@ -190,8 +189,8 @@ void raw_equip(char_data* ch, obj_data* obj, int pos)
     room_data* rp;
     if (pos!=LOADED&&!can_wear_pos(obj,pos))
         print_log("%s is somehow wearing %s in illegal slot %d.",GET_NAME(ch),OBJ_NAME(obj),pos);
-    ch->equipment[pos] = obj;
-    obj->equipped_by = ch;
+    ch->equipment[pos] = obj->Ident();
+    obj->equipped_by = ch->Ident();
     obj->eq_pos = pos;
   
     ch->armor -= apply_ac(obj);
@@ -231,12 +230,11 @@ obj_data *unequip_char(char_data *ch, int pos)
     
     assert(pos>0 && pos<MAX_WEAR);
     /* assert(ch->equipment[pos]); */
-    if(!ch->equipment[pos]) {
-	print_log("Trying to unequip something that is not there from %s position: %d",GET_NAME(ch),pos);
+    if(!(obj=FindObject(ch->equipment[pos]))) {
+	print_log("Trying to unequip something that does not exist from %s position: %d",GET_NAME(ch),pos);
 	return NULL;
     }
   
-    obj = ch->equipment[pos];
 
     assert(!obj->in_obj && obj->in_room == NOWHERE && !obj->carried_by);
 
@@ -271,12 +269,11 @@ obj_data *unequip_char(char_data *ch, int pos)
 /* move a player out of a room */
 void char_from_room(char_data *ch)
 {
-    char_list* i;
+    CHARLIST* i;
     room_data *rp;
     obj_data*	obj;
     int	j;
-    char_data*		tch;
-    char_list::iterator	it;
+    CHARLIST::iterator	it;
 
     if (ch->in_room == NOWHERE) 
     {
@@ -296,7 +293,7 @@ void char_from_room(char_data *ch)
     else
 	i = &rp->lurkers;
     
-    if((it = find(i->begin(), i->end(), ch)) == i->end())
+    if((it = find(i->begin(), i->end(), ch->Ident())) == i->end())
     {
 	print_log("char_from_room: char (%s) not in room #%d",
 		  GET_NAME(ch), ch->in_room);
@@ -318,12 +315,12 @@ void char_from_room(char_data *ch)
 
 	OccurToRoom(rp, ch, occurLeft, 0, NULL);
 	
-	CHAR_IN_LIST(tch, rp->people)
+	CHAR_IN_CHARLIST(tch, rp->people)
 	    if(tch != ch)
 		OccurToMob(tch, ch, occurLeft, 0, NULL);
 	END;
 
-	OBJ_IN_LIST(obj, rp->contents)
+	OBJ_IN_OBJLIST(obj, rp->contents)
 	    OccurToObj(obj, ch, occurLeft, 0, NULL);
 	END;
 
@@ -331,7 +328,7 @@ void char_from_room(char_data *ch)
     
 	for(j = 1 ; j < MAX_WEAR ; ++j)
 	{
-	    obj = ch->equipment[j];
+	    obj = FindObject(ch->equipment[j]);
 	
 	    if(obj)
 	    {
@@ -352,12 +349,12 @@ void char_from_room(char_data *ch)
     {
 	OccurToRoom(rp, ch, occurHaveLeft, 0, NULL);
 	
-	CHAR_IN_LIST(tch, rp->people)
+	CHAR_IN_CHARLIST(tch, rp->people)
 	    if(tch != ch)
 		OccurToMob(tch, ch, occurHaveLeft, 0, NULL);
 	END;
 
-	OBJ_IN_LIST(obj, rp->contents)
+	OBJ_IN_OBJLIST(obj, rp->contents)
 	    OccurToObj(obj, ch, occurHaveLeft, 0, NULL);
 	END;
 
@@ -388,7 +385,7 @@ void char_lurk_room(char_data* ch, int room)
 	}
     }
 
-    rp->lurkers.push_front(ch);
+    rp->lurkers.push_front(ch->Ident());
     ch->in_room = room;
 
     SET_BIT(ch->mob_act, ACT_LURKER);
@@ -399,7 +396,6 @@ void char_lurk_room(char_data* ch, int room)
 void char_to_room(char_data *ch, int room)
 {
     room_data	*rp;
-    char_data*	mob;
     obj_data*	obj;
 
     if(ch->in_room != NOWHERE)
@@ -418,7 +414,7 @@ void char_to_room(char_data *ch, int room)
 	}
     }
 
-    rp->people.push_front(ch);
+    rp->people.push_front(ch->Ident());
     ch->in_room = room;
 
     if(IS_PC(ch))
@@ -433,7 +429,7 @@ void char_to_room(char_data *ch, int room)
     OccurToRoom(rp, ch, occurEnter, 0, NULL);
     
     // start up any mobs in the room
-    CHAR_IN_LIST(mob, rp->people)
+    CHAR_IN_CHARLIST(mob, rp->people)
 	if(mob != ch)
 	    OccurToMob(mob, ch, occurEnter, 0, NULL);
 
@@ -442,13 +438,13 @@ void char_to_room(char_data *ch, int room)
     END;
 
     // notify any objects in the room
-    OBJ_IN_LIST(obj, rp->contents)
+    OBJ_IN_OBJLIST(obj, rp->contents)
 	OccurToObj(obj, ch, occurEnter, 0, NULL);
     END;
 
     for(int i = 1 ; i < MAX_WEAR ; ++i)
     {
-	obj = ch->equipment[i];
+	obj = FindObject(ch->equipment[i]);
 	
 	if(obj)
 	{
@@ -482,8 +478,8 @@ void obj_to_char(obj_data *object, char_data *ch)
     assert(!object->in_obj && !object->carried_by && !object->equipped_by &&
 	   object->in_room == NOWHERE);
   
-    ch->carrying.push_front(object);
-    object->carried_by = ch;
+    ch->carrying.push_front(object->Ident());
+    object->carried_by = ch->Ident();
 
     object->in_room = NOWHERE;
     object->equipped_by = 0;
@@ -499,19 +495,19 @@ void obj_to_char(obj_data *object, char_data *ch)
 /* take an object from a char */
 void obj_from_char(obj_data *object)
 {
-    char_data* carrier = object->carried_by;
-
     if (!object) {
 	log("No object to be take from char.");
 	abort();
     }
+
+    char_data* carrier = FindChar(object->carried_by);
   
     if (!carrier) {
-	log("this object is not carried by anyone");
+	print_log("%s object is not carried by anyone",OBJ_NAME(object));
 	abort();
     }
   
-    carrier->carrying.erase(object);
+    carrier->carrying.erase(object->Ident());
   
     IS_CARRYING_W(carrier) -= GET_OBJ_WEIGHT(object);
     if(IS_CARRYING_W(carrier) < 0)
@@ -543,28 +539,28 @@ int GiveMinStrToWield(obj_data *obj, char_data *ch)
 
 int room_of_object(obj_data *obj)
 {
+    char_data* carrier;
+    obj_data* container;
     if (obj->in_room != NOWHERE)
 	return obj->in_room;
-    else if (obj->carried_by)
-	return obj->carried_by->in_room;
-    else if (obj->equipped_by)
-	return obj->equipped_by->in_room;
-    else if (obj->in_obj)
-	return room_of_object(obj->in_obj);
+    else if ((carrier=FindChar(obj->carried_by)))
+	return carrier->in_room;
+    else if ((carrier=FindChar(obj->equipped_by)))
+	return carrier->in_room;
+    else if ((container=FindObject(obj->in_obj)))
+	return room_of_object(container);
     else
 	return NOWHERE;
 }
 
 /* Search a given list for an object number, and return a ptr to that obj */
-obj_data *get_obj_in_list_num(int num, obj_list& list)
+obj_data *get_obj_in_list_num(int num, OBJLIST& list)
 {
-    obj_data* i;
-
-    OBJ_IN_LIST(i, list)
+    OBJ_IN_OBJLIST(i, list)
 	if (i->item_number == num) 
-	    return(i);
+	    return i;
     END;
   
-    return(0);
+    return 0;
 }
 

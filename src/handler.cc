@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/10/07 08:59:59 $
-*  $Revision: 1.66 $
+*  $Author: smith $
+*  $Date: 2001/12/26 16:51:10 $
+*  $Revision: 1.67.2.4 $
  ************************************************************************* */
 
 #include "config.h"
@@ -431,21 +431,22 @@ int apply_ac(obj_data* obj)
 void equip_align_update(struct char_data *ch)
 {
    int pos;
+   obj_data* item;
    for (pos = 1; pos < MAX_WEAR; pos++)  
-    if (ch->equipment[pos])
-     if (equip_align_fail(ch, ch->equipment[pos])) {
-       act("You feel sickened at the thought of wearing $p, and throw it to the ground!",FALSE, ch, ch->equipment[pos], 0, TO_CHAR);
-       act("$n scowls in disgust, removes $p and throws it to the ground!",FALSE, ch, ch->equipment[pos], 0, TO_ROOM);
+    if ((item=FindObject(ch->equipment[pos])))
+     if (equip_align_fail(ch, item)) {
+       act("You feel sickened at the thought of wearing $p, and throw it to the ground!",FALSE, ch, item, 0, TO_CHAR);
+       act("$n scowls in disgust, removes $p and throws it to the ground!",FALSE, ch, item, 0, TO_ROOM);
        obj_to_room(unequip_char(ch, pos), ch->in_room);
       } else 
-       if (!IsLevelOk(ch, ch->equipment[pos], false)) 
+       if (!IsLevelOk(ch, item, false)) 
          if (ch->in_room != NOWHERE ) {
-           act("You hear insane laughter in your mind as $p is filled with the spirit of Loki and falls from your grasp!", FALSE, ch, ch->equipment[pos], 0, TO_CHAR);
-           act("$n suddenly looks very sheepish and insecure...\n\r$n removes $p and stows it away.", FALSE, ch, ch->equipment[pos], 0, TO_ROOM);
+           act("You hear insane laughter in your mind as $p is filled with the spirit of Loki and falls from your grasp!", FALSE, ch, item, 0, TO_CHAR);
+           act("$n suddenly looks very sheepish and insecure...\n\r$n removes $p and stows it away.", FALSE, ch, item, 0, TO_ROOM);
            obj_to_char(unequip_char(ch, pos), ch);
          } else {
            log("MAJOR ERROR: ch->in_room = NOWHERE when level drained and humming show tunes.");
-           extract_obj(ch->equipment[pos]);
+           extract_obj(item);
          }
  }
 
@@ -505,9 +506,14 @@ void equip_char(struct char_data *ch, struct obj_data *obj, int pos)
 void extract_char(struct char_data *ch)
 {
     struct affected_type *af;
-    struct obj_data *i;
     struct char_data *k;
     int was_in, j;
+    
+    if(ch!=FindChar(ch->Ident())) {
+        print_log("Extracting %s not in world!",GET_NAME(ch));
+        print_log("Bringing %s to world temporarily",GET_NAME(ch));
+        char_to_world(ch);
+    }
   
     if (!ch->followers.empty() || ch->master)
 	die_follower(ch);
@@ -523,14 +529,15 @@ void extract_char(struct char_data *ch)
     if(ch->desc)
     {
 	/* Forget snooping */
-	if ((ch->desc->snoop.snooping) && (ch->desc->snoop.snooping->desc))
-	    ch->desc->snoop.snooping->desc->snoop.snoop_by = 0;
+	char_data* snoop_targ;
+	if ((snoop_targ=FindChar(ch->desc->snoop.snooping)) && (snoop_targ->desc))
+	    snoop_targ->desc->snoop.snoop_by = 0;
     
-	if (ch->desc->snoop.snoop_by) {
+	if ((snoop_targ=FindChar(ch->desc->snoop.snoop_by))) {
 	    send_to_char("Your victim is no longer among us.\n\r",
-			 ch->desc->snoop.snoop_by);
-	    if (ch->desc->snoop.snoop_by->desc)
-		ch->desc->snoop.snoop_by->desc->snoop.snooping = 0;
+			 snoop_targ);
+	    if (snoop_targ->desc)
+		snoop_targ->desc->snoop.snooping = 0;
 	}
     
 	ch->desc->snoop.snooping = ch->desc->snoop.snoop_by = 0;
@@ -545,15 +552,21 @@ void extract_char(struct char_data *ch)
 	count_objects = FALSE;
     
     /* purge carried objects */
+    obj_data* item;
     while (!ch->carrying.empty())
-	extract_obj(ch->carrying.back());
+        if ((item=FindObject(ch->carrying.back())))
+	    extract_obj(item);
+	else {
+	    print_log("Bad stuff happening with inventory in extract_char");
+	    ch->carrying.pop_back();
+	}
 
     /*
       equipment too
       */
   
     for (j=1; j<MAX_WEAR; j++)
-	if ((i = ch->equipment[j]) != 0)
+	if ((ch->equipment[j]))
 	    extract_obj(unequip_char(ch, j));
 
     /* and affects */
@@ -567,10 +580,10 @@ void extract_char(struct char_data *ch)
     stop_charging(ch);
     
     if (MOUNTED(ch))
-	Dismount(ch, MOUNTED(ch), POSITION_STANDING);    
+	Dismount(ch, POSITION_STANDING);    
 
     if (RIDDEN(ch))
-	Dismount(RIDDEN(ch), ch, POSITION_STANDING);
+	ThrowRider(ch, POSITION_STANDING);
 
     /* pull the char from the list */
     char_from_world(ch);
@@ -629,7 +642,7 @@ void update_speed(struct char_data* ch)
     // update for object affects
     for(int i = 1 ; i < MAX_WEAR ; ++i)
     {
-	struct obj_data* obj	= ch->equipment[i];
+	struct obj_data* obj	= FindObject(ch->equipment[i]);
 	if(obj)
 	{
 	    for(int j = 0 ; j < MAX_OBJ_AFFECT ; ++j)

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:10 $
-*  $Revision: 1.6 $
+*  $Author: smith $
+*  $Date: 2001/12/26 09:55:01 $
+*  $Revision: 1.7.2.1 $
 */
 
 /*
@@ -24,13 +24,12 @@
 void MakeNoise(int room, const char *local_snd, const char *distant_snd)
 {
     int door;
-    struct char_data *ch;
-    struct room_data *rp, *orp = 0;
+    room_data *rp, *orp = 0;
     
     rp = real_roomp(room);
     
     if (rp) {
-	CHAR_IN_LIST(ch, rp->people)
+	CHAR_IN_CHARLIST(ch, rp->people)
 	    if (!IS_NPC(ch) &&
 		!IS_AFFECTED(ch, AFF_SILENCE) &&
 		(GET_POS(ch) > POSITION_SLEEPING)) {
@@ -41,7 +40,7 @@ void MakeNoise(int room, const char *local_snd, const char *distant_snd)
 	for (door = 0; door <= 5; door++) {
 	    if (rp->dir_option[door] &&
 		(orp = real_roomp(rp->dir_option[door]->to_room)) ) {
-		CHAR_IN_LIST(ch, orp->people)
+		CHAR_IN_CHARLIST(ch, orp->people)
 		    if (IS_PC(ch) && !IS_AFFECTED(ch, AFF_SILENCE) &&
 			(GET_POS(ch) > POSITION_SLEEPING)) {
 			send_to_char(distant_snd, ch);

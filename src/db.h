@@ -8,9 +8,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 03:36:53 $
-*  $Revision: 1.49.2.1 $
+*  $Author: smith $
+*  $Date: 2001/12/26 09:55:03 $
+*  $Revision: 1.50.6.1 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -261,7 +261,7 @@ extern char_list character_list;
 	{								\
 	    if((_rp = real_roomp(_room)) != NULL)			\
 	    {								\
-                CHAR_IN_LIST(_v, _rp->people)
+                CHAR_IN_CHARLIST(_v, _rp->people)
 
 		
 #define END_CIZ								\

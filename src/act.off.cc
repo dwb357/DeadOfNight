@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.32 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/21 18:34:13 $
+*  $Revision: 1.33 $
  ************************************************************************* */
 
 #include "config.h"
@@ -257,8 +257,9 @@ void do_flee(COMMAND_ARGS)
 	!IS_SET(real_roomp(EXIT(rp, attempt)->to_room)->room_flags, DEATH)) {
       act("$n panics, and attempts to flee.", TRUE, ch, 0, 0, TO_ROOM);
       was_room = ch->in_room;
-      if (RIDDEN(ch)) {
-	die = MoveOne(RIDDEN(ch), attempt);
+      char_data* rider;
+      if ((rider = FindChar(RIDDEN(ch)))) {
+	die = MoveOne(rider, attempt);
       } else {
 	die = MoveOne(ch, attempt);
       }

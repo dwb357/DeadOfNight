@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2000/10/18 03:36:56 $						  *
-*  $Revision: 1.11.2.1 $							  *
+*  $Author: smith $							  *
+*  $Date: 2001/12/26 09:55:06 $						  *
+*  $Revision: 1.12.6.1 $							  *
  */
 
 #include "config.h"
@@ -30,11 +30,10 @@ static int named_char_in_room(int room_nr, void* c_data)
 {
     ncir_data*		ncir = (ncir_data*) c_data;
     room_data*	roomp;
-    char_data*	ch;
 
     if((roomp = real_roomp(room_nr)) != 0)
     {
-	CHAR_IN_LIST(ch, roomp->people)
+	CHAR_IN_CHARLIST(ch, roomp->people)
 	    if(isname(ncir->name, GET_IDENT(ch)))
 	    {
 		ncir->victim = ch;
@@ -70,11 +69,10 @@ static int full_name_in_room(int room_nr, void* c_data)
 {
     fnir_data*		fnir = (fnir_data*) c_data;
     room_data*	roomp;
-    char_data*	ch;
     
     if((roomp = real_roomp(room_nr)) != 0)
     {
-	CHAR_IN_LIST(ch, roomp->people)
+	CHAR_IN_CHARLIST(ch, roomp->people)
 	    if(ch->name == fnir->name)
 	    {
 		fnir->victim = ch;
@@ -107,11 +105,10 @@ track_path* path_to_full_name(int in_room, char* name,
 static int char_in_room(int room_nr, void* c_data)
 {
     room_data*	roomp;
-    char_data*	ch;
     
     if((roomp = real_roomp(room_nr)) != 0)
     {
-	CHAR_IN_LIST(ch, roomp->people)
+	CHAR_IN_CHARLIST(ch, roomp->people)
 	    if(ch == (char_data*) c_data)
 		return 1;
 	END;

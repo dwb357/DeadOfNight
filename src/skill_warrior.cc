@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/10/01 10:46:58 $
-*  $Revision: 1.52 $
+*  $Author: smith $
+*  $Date: 2001/12/26 09:55:05 $
+*  $Revision: 1.53.2.2 $
 */
 #include "config.h"
 
@@ -76,9 +76,11 @@ void do_rescue(COMMAND_ARGS)
     }
 
     tmp_ch = 0;
-    CHAR_IN_LIST(tmp_ch, real_roomp(ch->in_room)->people)
-	if(tmp_ch->fighting == victim->Ident())
+    CHAR_IN_CHARLIST(tmp, real_roomp(ch->in_room)->people)
+	if(tmp->fighting == victim->Ident()) {
+            tmp_ch=tmp;
 	    break;
+        }
     END;
  
     if (!tmp_ch || tmp_ch->fighting != victim->Ident()) {
@@ -548,18 +550,18 @@ void do_disarm(COMMAND_ARGS)
 	return;
     
     mods = dex_app[GET_DEX(victim)].reaction - dex_app[GET_DEX(ch)].reaction;
-    if (!ch->equipment[WEAR_ONHAND] ||
-	GET_ITEM_TYPE(ch->equipment[WEAR_ONHAND]) != ITEM_WEAPON)
+    if (!(w=FindObject(ch->equipment[WEAR_ONHAND])) ||
+	GET_ITEM_TYPE(w) != ITEM_WEAPON)
 	mods += 4;
 
-    if(!victim->equipment[WEAR_ONHAND])
+    if(!(w=FindObject(victim->equipment[WEAR_ONHAND])))
     {
 	send_to_char("They don't have a weapon you fool!\n\r", ch);
 	return;
     }
 
     if(NewSkillSave(ch, victim, SKILL_DISARM, mods, 0) ||
-       IS_SET(victim->equipment[WEAR_ONHAND]->extra_flags, ITEM_NODROP))
+       IS_SET(w->extra_flags, ITEM_NODROP))
     {
 	use_move(ch, 5);
 	act("You try to disarm $N, but fail miserably.",
@@ -608,7 +610,7 @@ void do_charge(COMMAND_ARGS)
 	return;
     }
 
-    wielded = ch->equipment[WEAR_ONHAND];
+    wielded = FindObject(ch->equipment[WEAR_ONHAND]);
     w_type = Getw_type(wielded);
     if(w_type != TYPE_SPEAR)
     {
@@ -690,7 +692,7 @@ void do_charge(COMMAND_ARGS)
 		TRUE, ch, NULL, NULL, TO_ROOM);
 	    send_to_char("You are dismounted in your charge.\n\r", ch);
 
-	    Dismount(ch, ch->mounted_on, POSITION_SITTING);
+	    Dismount(ch, POSITION_SITTING);
 	    WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 	    return;
 	}
@@ -928,10 +930,9 @@ void forge_weapon(struct char_data *ch, char* args)
     {
 	obj_data*	ores[10];
 	int		count = 0;
-	obj_data*	obj;
 
 	// find enough ore to make the item
-	OBJ_IN_LIST(obj, ch->carrying) {
+	OBJ_IN_OBJLIST(obj, ch->carrying) {
 	    if(ObjVnum(obj) == VNUM_FORGE_ORE)
 		ores[count++] = obj;
 	    if(count >= info->ore)

@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2001/12/20 21:07:24 $
-*  $Revision: 1.255 $
+*  $Date: 2001/12/23 02:43:36 $
+*  $Revision: 1.256 $
 */
 
 #include "config.h"
@@ -246,7 +246,7 @@ public:
 			hit(attacker, victim, TYPE_MELEE);
 
 			if((victim = FindChar(attacker->fighting)) &&
-			   (weapon = attacker->equipment[WEAR_OFFHAND]) &&
+			   (weapon = FindObject(attacker->equipment[WEAR_OFFHAND])) &&
 			   (weapon->type_flag == ITEM_WEAPON) &&
 			   can_do(attacker, SKILL_DUAL_WIELD, TRUE) &&
 			   (skill = attacker->skills[SKILL_DUAL_WIELD].learned))
@@ -791,12 +791,11 @@ void deal_bound(char_data* attacker)
 void stop_opponents(char_data* ch, int was_room)
 {
     room_data* rp;
-    char_data* pers;
 
     if(!(rp = real_roomp(was_room)))
 	return;
 
-    CHAR_IN_LIST(pers, rp->people)
+    CHAR_IN_CHARLIST(pers, rp->people)
 	if(pers->fighting == ch->Ident())
 	    stop_fighting(pers);
     END;
@@ -905,14 +904,15 @@ public:
 
 	    if(--(j->timer) <= 0)
 	    {
-		if(j->carried_by)
+	        char_data* carrier;
+		if((carrier=FindChar(j->carried_by)))
 		    act("$p dissolves.", 
-			FALSE, j->carried_by, j, 0, TO_CHAR);
+			FALSE, carrier, j, 0, TO_CHAR);
 		else if((j->in_room != NOWHERE) && 
 			 (!real_roomp(j->in_room)->people.empty()))
 		{
 		    act("$p dissolves.",
-			TRUE, real_roomp(j->in_room)->people.back(),
+			TRUE, FindChar(real_roomp(j->in_room)->people.back()),
 			j, 0, ACT_TO_CHAR | TO_ROOM);
 		}
 		delete this;
@@ -996,9 +996,15 @@ void make_corpse(char_data *ch)
 
     while(!ch->carrying.empty())
     {
-	o = ch->carrying.back();
-	obj_from_char(o);
-	obj_to_obj(o, corpse);
+	o = FindObject(ch->carrying.back());
+	if (o) {
+	    obj_from_char(o);
+	    obj_to_obj(o, corpse);
+	}
+	else {
+	    print_log("Bad stuff happening with character inventory in make_corpse");
+	    ch->carrying.pop_back();
+	}
     }
   
     corpse->char_vnum = MobVnum(ch);
@@ -1490,7 +1496,7 @@ void dam_message(int dam, char_data *ch, char_data *victim,
     dam_weapon_type *ptr;
 
     w_type -= FIRST_WEAPON_DAMAGE; /* Change to base of table with text */
-    wield = ch->equipment[WEAR_ONHAND];
+    wield = FindObject(ch->equipment[WEAR_ONHAND]);
 
     if(dam == 0)
 	ptr = &misses[number(0, (sizeof(misses) / sizeof(*misses)) - 1)];
@@ -1552,9 +1558,9 @@ int DamDetailsOk(char_data *ch, char_data *v, int dam, int type)
       return(FALSE);
 
   if(MOUNTED(ch)) {
-    if(MOUNTED(ch) == v) {
+    if(MOUNTED(ch) == v->Ident()) {
       FallOffMount(ch, v);
-      Dismount(ch, MOUNTED(ch), POSITION_SITTING);
+      Dismount(ch, POSITION_SITTING);
     }
   }
 
@@ -1683,9 +1689,9 @@ bool parry_check(char_data* attack, char_data* vict, int type)
 {
     obj_data*		shield;
 
-    if(!(shield = vict->equipment[WEAR_OFFHAND]))
+    if(!(shield = FindObject(vict->equipment[WEAR_OFFHAND])))
     {
-	if(!(shield = vict->equipment[WEAR_ONHAND]) ||
+	if(!(shield = FindObject(vict->equipment[WEAR_ONHAND])) ||
 	   !IS_SET(shield->extra_flags, ITEM_TWO_HANDED))
 	    return false;
     }
@@ -1816,18 +1822,18 @@ int DamageTrivia(char_data *ch, char_data *v,
     DamageStuff(v, type, dam);
   
     dam = max(dam,0);
-  
-    if(MOUNTED(v)) {
+    char_data* tmp;
+    if((tmp = FindChar(MOUNTED(v)))) {
 	if(!RideCheck(v, -(dam/2))) {
-	    FallOffMount(v, MOUNTED(v));
+	    FallOffMount(v, tmp);
 	    WAIT_STATE(v, PULSE_VIOLENCE*2);
-	    Dismount(v, MOUNTED(v), POSITION_SITTING);
+	    Dismount(v, POSITION_SITTING);
 	}
-    } else if(RIDDEN(v)) {
-	if(!RideCheck(RIDDEN(v), -dam)) {
-	    FallOffMount(RIDDEN(v), v);
-	    WAIT_STATE(RIDDEN(v), PULSE_VIOLENCE*2);
-	    Dismount(RIDDEN(v), v, POSITION_SITTING);
+    } else if((tmp = FindChar(RIDDEN(v)))) {
+	if(!RideCheck(tmp, -dam)) {
+	    FallOffMount(tmp, v);
+	    WAIT_STATE(tmp, PULSE_VIOLENCE*2);
+	    ThrowRider(v, POSITION_SITTING);
 	}
     }
 
@@ -1959,7 +1965,7 @@ void DamageMessages(char_data *ch, char_data *v, int dam,
       
 	if(i < MAX_MESSAGES)
 	{
-	    obj_data* weapon = ch->equipment[WEAR_ONHAND];
+	    obj_data* weapon = FindObject(ch->equipment[WEAR_ONHAND]);
 
 	    nr = number(0, fight_messages[i].number_of_attacks - 1);
 
@@ -2054,9 +2060,10 @@ void DamageMessages(char_data *ch, char_data *v, int dam,
 	    /* chance they fall off */
 	    RideCheck(v, -dam/2);
 	}
-	if(RIDDEN(v)) {
+        char_data* rider;
+	if((rider = FindChar(RIDDEN(v)))) {
 	    /* chance the rider falls off */
-	    RideCheck(RIDDEN(v), -dam);
+	    RideCheck(rider, -dam);
 	}
 	break;
     }
@@ -2315,17 +2322,17 @@ int damage(char_data *ch, char_data *victim,
 	     GET_NAME(ch), dam, GET_NAME(victim));
 
     if(DamCheckDeny(ch, victim, attacktype))
-	return(FALSE);
+	return FALSE;
 
     dam = SkipImmortals(victim, ch, dam);
 
     if(!DamDetailsOk(ch, victim, dam, attacktype))
-	return(FALSE);
+	return FALSE;
  
     dam = DamageTrivia(ch, victim, dam, attacktype, wpn);
 
     if(DoDamage(ch, victim, dam, attacktype)) {
-	return(TRUE);
+	return TRUE;
     }
 
     DamageMessages(ch, victim, dam, attacktype);
@@ -2335,18 +2342,19 @@ int damage(char_data *ch, char_data *victim,
     
     if(DamageEpilog(ch, victim, DEATH_NORMAL)) return(TRUE);
 
-    return(FALSE);		/* not dead */
+    return FALSE;		/* not dead */
 }
 
 int GetWeaponType(char_data *ch, obj_data **wielded) 
 {
     int w_type;
-
-    if(ch->equipment[WEAR_ONHAND] &&
-	(ch->equipment[WEAR_ONHAND]->type_flag == ITEM_WEAPON)) 
+    
+    obj_data* item;
+    if((item =FindObject(ch->equipment[WEAR_ONHAND])) &&
+	(item->type_flag == ITEM_WEAPON)) 
     {
 
-	*wielded = ch->equipment[WEAR_ONHAND];
+	*wielded = item;
 	w_type = Getw_type(*wielded);
 
     }
@@ -2360,7 +2368,7 @@ int GetWeaponType(char_data *ch, obj_data **wielded)
 	*wielded = 0;  /* no weapon */
     }
 
-    return(w_type);
+    return w_type;
 }
 
 int Getw_type(obj_data* obj)
@@ -2472,18 +2480,18 @@ int HitCheckDeny(char_data *ch, char_data *victim, int type)
     if(GET_POS(victim) == POSITION_DEAD)
 	return(TRUE);
 #endif
-
-    if(MOUNTED(ch)) {
+    char_data* tmp;
+    if((tmp = FindChar(MOUNTED(ch)))) {
 	if(!RideCheck(ch, -5)) {
-	    FallOffMount(ch, MOUNTED(ch));
-	    Dismount(ch, MOUNTED(ch), POSITION_SITTING);
+	    FallOffMount(ch, tmp);
+	    Dismount(ch, POSITION_SITTING);
 	    return(TRUE);
 	}
     } else {
-	if(RIDDEN(ch)) {
-	    if(!RideCheck(RIDDEN(ch),-10)) {
-		FallOffMount(RIDDEN(ch), ch);
-		Dismount(RIDDEN(ch), ch, POSITION_SITTING);
+	if((tmp = FindChar(RIDDEN(ch)))) {
+	    if(!RideCheck(tmp,-10)) {
+		FallOffMount(tmp, ch);
+		ThrowRider(ch, POSITION_SITTING);
 		return(TRUE);
 	    }
 	}
@@ -2772,10 +2780,10 @@ void hit(char_data *ch, char_data *victim, int type)
 
     if(HitCheckDeny(ch, victim, type)) return;
 
-    wielded = ch->equipment[WEAR_ONHAND];
+    wielded = FindObject(ch->equipment[WEAR_ONHAND]);
     if(type == SKILL_DUAL_WIELD)
     {
-	wielded = ch->equipment[WEAR_OFFHAND];
+	wielded = FindObject(ch->equipment[WEAR_OFFHAND]);
 	if(!wielded)
 	{
 	    print_log("%s: using dual wield without a weapon...",
@@ -2983,8 +2991,7 @@ void BreakLifeSaverObj(char_data *ch)
      *  check eq for object with the effect
      */
     for (i = 1; i< MAX_WEAR && !found; i++) {
-	if(ch->equipment[i]) {
-	    o = ch->equipment[i];
+	if((o = FindObject(ch->equipment[i]))) {
 	    for (j=0; j<MAX_OBJ_AFFECT; j++) {
 		if(o->affected[j].location == APPLY_SPELL) {
 		    if(IS_SET(o->affected[j].modifier, AFF_LIFE_PROT)) {
@@ -2999,11 +3006,11 @@ void BreakLifeSaverObj(char_data *ch)
 	/*
 	 *  break the fucker.
 	 */
-
+	
 	act("$N disappears as $p shatters with a blinding flash of light!",
-	    TRUE, ch, ch->equipment[found], ch, TO_NOTVICT);
+	    TRUE, ch, o, ch, TO_NOTVICT);
 	act("Your world shifts as $p shatters with a blinding flash of light!",
-	    TRUE, ch, ch->equipment[found], ch, TO_CHAR);
+	    TRUE, ch, o, ch, TO_CHAR);
 	  
 	if((o = unequip_char(ch, found)) != NULL) {
 	    MakeScrap(ch, o, BLOW_DAMAGE);
@@ -3046,13 +3053,13 @@ int BrittleCheck(char_data *ch, int dam)
     if(dam <= 0)
 	return(FALSE);
 
-    if(ch->equipment[WEAR_ONHAND]) {
-	if(IS_OBJ_STAT(ch->equipment[WEAR_ONHAND], ITEM_BRITTLE)) {
+    if((obj=FindObject(ch->equipment[WEAR_ONHAND]))) {
+	if(IS_OBJ_STAT(obj, ITEM_BRITTLE)) {
 	    if((obj = unequip_char(ch,WEAR_ONHAND))!=NULL) {
 		print_ch(ch, "%s shatters and falls to pieces.\n\r", 
 			 OBJ_SHORT(obj));
 		MakeScrap(ch, obj, BLOW_DAMAGE);
-		if (ch->equipment[LOADED]&&
+		if ((ch->equipment[LOADED])&&
 		  0!=(obj=unequip_char(ch,LOADED))) {
 		    print_ch(ch, "%s falls out and onto the ground.\n\r",
 			OBJ_SHORT(obj));
@@ -3238,12 +3245,10 @@ void MakeScrap(char_data *ch, obj_data *obj, int dam_type)
     {
 	if(!obj->contains.empty()) 
 	{
-	    obj_data* obj2;
-
 	    act("The contents of $p spill out.",TRUE,ch,obj,0,TO_CHAR);
 	    act("The contents of $p spill out.",TRUE,ch,obj,0,TO_ROOM);
 
-	    OBJ_IN_LIST(obj2, obj->contains)
+	    OBJ_IN_OBJLIST(obj2, obj->contains)
 		if(DamageOneItem(ch, dam_type, obj2))
 		    MakeScrap(ch, obj2, dam_type);
 		else 
@@ -3260,7 +3265,7 @@ void MakeScrap(char_data *ch, obj_data *obj, int dam_type)
 
     act("$p falls to the ground in scraps.", TRUE, ch, obj, 0, TO_CHAR);
     act("$p falls to the ground in scraps.", TRUE, ch, obj, 0, TO_ROOM);
-  
+    
     if(obj->carried_by)
 	obj_from_char(obj);
     else if(obj->equipped_by)
@@ -3288,12 +3293,11 @@ void DamageAllStuff(char_data *ch, int dam_type)
   
     /* equipment */
     for (j = 1; j < MAX_WEAR; j++) {
-	if(ch->equipment[j] && ch->equipment[j]->item_number>=0) {
-	    obj = ch->equipment[j];
+	if((obj=FindObject(ch->equipment[j])) && obj->item_number>=0) {
 	    if(DamageOneItem(ch, dam_type, obj)) { /* TRUE == destroyed */
 		if((obj = unequip_char(ch,j))!=NULL) {
 		    MakeScrap(ch, obj, dam_type);
-		    if (j==WEAR_ONHAND &&  ch->equipment[LOADED] &&
+		    if (j==WEAR_ONHAND &&  (ch->equipment[LOADED]) &&
 			0 != (obj = unequip_char(ch,LOADED)))
 			if (DamageOneItem(ch, dam_type, obj))
 		            MakeScrap(ch, obj, dam_type);
@@ -3310,7 +3314,7 @@ void DamageAllStuff(char_data *ch, int dam_type)
     }
   
     /* inventory */
-    OBJ_IN_LIST(obj, ch->carrying)
+    OBJ_IN_OBJLIST(obj, ch->carrying)
 	if(obj->item_number >= 0) {
 	    if(DamageOneItem(ch, dam_type, obj)) {
 		MakeScrap(ch, obj, dam_type);
@@ -3588,7 +3592,7 @@ void DamageStuff(char_data *v, int type, int dam)
     int num = number(3,17);
 
     // attempt to damage the item, if it's broken, scrap it
-    obj_data* obj = v->equipment[num];
+    obj_data* obj = FindObject(v->equipment[num]);
     if(0 != obj &&
        DamageOneItem(v, BLOW_DAMAGE, obj) &&
        0 != (obj = unequip_char(v,num))) 
@@ -3652,7 +3656,7 @@ int WeaponSpell(char_data *c, char_data *v,
     int j, num;
   
     if(!w)
-	w = c->equipment[WEAR_ONHAND];
+	w = FindObject(c->equipment[WEAR_ONHAND]);
 
     if((c->in_room != v->in_room) ||
 	(GET_POS(v) == POSITION_DEAD) ||
@@ -3737,7 +3741,7 @@ int sneak_test (char_data *looker, char_data *ch)
 
 char_data *FindVictim(char_data *ch, bool metaAgg)
 {
-    char_data *tmp_ch, *vict;
+    char_data *vict;
     int total = -1;
     int fjump, cjump, mjump, tjump;
     room_data* rp;
@@ -3782,7 +3786,7 @@ char_data *FindVictim(char_data *ch, bool metaAgg)
     }
     
     // loop over everybody in the room and pick a likely suspect
-    CHAR_IN_LIST(tmp_ch, rp->people) {
+    CHAR_IN_CHARLIST(tmp_ch, rp->people) {
 	// skip if it's ourselves or in our group
 	if(tmp_ch == ch || in_group(ch, tmp_ch))
 	    continue;
@@ -3872,7 +3876,7 @@ char_data *FindVictim(char_data *ch, bool metaAgg)
 
 char_data *FindAnAttacker(char_data *ch)
 {
-    char_data *tmp_ch, *vict=NULL;
+    char_data *vict=NULL;
     int ftot, ttot, ctot, mtot;
     int total=0, tmp_total;
     int fjump, cjump, mjump, tjump=0;
@@ -3897,7 +3901,7 @@ char_data *FindAnAttacker(char_data *ch)
       fjump=1; cjump=5; tjump=1; mjump=5; }
 
     /* loop through those in the room */
-    CHAR_IN_LIST(tmp_ch, real_roomp(ch->in_room)->people)
+    CHAR_IN_CHARLIST(tmp_ch, real_roomp(ch->in_room)->people)
       if(tmp_ch->fighting==ch->Ident() && tmp_ch!=ch) {
 
         /* priority to those with aggressive set */

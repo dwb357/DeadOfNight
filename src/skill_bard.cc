@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.64 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/26 21:32:37 $
+*  $Revision: 1.65 $
 */
 #include "config.h"
 
@@ -757,17 +757,17 @@ bool is_instrument(obj_data* obj, int instrument)
 
 bool has_instrument(char_data* ch, int instrument)
 {
-    return (is_instrument(ch->equipment[WEAR_ONHAND], instrument) ||
-	    is_instrument(ch->equipment[WEAR_OFFHAND], instrument));
+    return (is_instrument(FindObject(ch->equipment[WEAR_ONHAND]), instrument) ||
+	    is_instrument(FindObject(ch->equipment[WEAR_OFFHAND]), instrument));
 }
 
 obj_data* find_instrument(char_data* ch, int instrument)
 {
-    if(is_instrument(ch->equipment[WEAR_ONHAND], instrument))
-	return ch->equipment[WEAR_ONHAND];
+    if(is_instrument(FindObject(ch->equipment[WEAR_ONHAND]), instrument))
+	return FindObject(ch->equipment[WEAR_ONHAND]);
 
-    if(is_instrument(ch->equipment[WEAR_OFFHAND], instrument))
-	return ch->equipment[WEAR_OFFHAND];
+    if(is_instrument(FindObject(ch->equipment[WEAR_OFFHAND]), instrument))
+	return FindObject(ch->equipment[WEAR_OFFHAND]);
     
     return NULL;
 }
@@ -1007,7 +1007,6 @@ bool can_attack(char_data* ch, char_data* victim)
 
 char_data*	RandomOpponent(char_data* ch, char_data* cont)
 {
-    char_data*	victim;
     int		points;
     room_data*	rp = real_roomp(ch->in_room);
 
@@ -1018,7 +1017,7 @@ char_data*	RandomOpponent(char_data* ch, char_data* cont)
 	return NULL;
 
     points = 0;
-    CHAR_IN_LIST(victim, rp->people)
+    CHAR_IN_CHARLIST(victim, rp->people)
 	if(!can_attack(ch, victim) ||
 	   victim == cont ||
 	   in_group(victim, cont))
@@ -1037,7 +1036,7 @@ char_data*	RandomOpponent(char_data* ch, char_data* cont)
     END;
 
     points = number(0, points);
-    CHAR_IN_LIST(victim, rp->people)
+    CHAR_IN_CHARLIST(victim, rp->people)
 	if(!can_attack(ch, victim) ||
 	   victim == cont ||
 	   in_group(victim, cont))
@@ -1221,25 +1220,18 @@ class SPELL_CLASS(home) : public SongInfo
     }
 
     void sing(char_data* ch, const char* args) {
-	if(real_roomp(GET_HOME(ch)) == NULL)
-	    GET_HOME(ch) = ROOM_RECALL;
-
 	SongInfo::sing(ch, args);
     }
 
     virtual void spell(byte level, char_data *ch,
 		       int type, char_data *victim,
 		       obj_data *tar_obj) {
+	if(real_roomp(GET_HOME(ch)) == NULL)
+	    GET_HOME(ch) = ROOM_RECALL;
+	int		room = GET_HOME(ch);
+	room_data*	rp = real_roomp(room);
 
-	int room;
-	room_data*	rp;
-	if(!(room = GET_HOME(ch)) || !real_roomp(room))
-	    room = ROOM_RECALL;
-
-	rp = real_roomp(room);
-
-	if(!rp)
-	{
+	if(!rp) {
 	    print_log("fubar in home_class, no room %d", room);
 	    return;
 	}

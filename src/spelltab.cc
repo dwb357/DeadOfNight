@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/13 21:56:21 $
-*  $Revision: 1.56 $
+*  $Author: smith $
+*  $Date: 2001/12/26 09:55:06 $
+*  $Revision: 1.57.2.1 $
  */
 
 #include "config.h"
@@ -286,8 +286,7 @@ bool spell_info::CanLearn(char_data* ch)
 
 void spell_info::do_area_attack(byte level, char_data* ch, int type)
 {
-    struct char_data* victim;
-    struct room_data* roomp;
+    room_data* roomp;
 
     if(!(roomp = real_roomp(ch->in_room)))
     {
@@ -295,16 +294,15 @@ void spell_info::do_area_attack(byte level, char_data* ch, int type)
 		GET_NAME(ch), ch->in_room);
     }
     
-    CHAR_IN_LIST(victim, roomp->people)
+    CHAR_IN_CHARLIST(victim, roomp->people)
 	if (CanHurt(ch, victim) && !in_group(ch, victim))
 	    spell(level, ch, type, victim, 0);
     END;
 }
 
-void spell_info::do_area_spell(byte level, struct char_data* ch, int type)
+void spell_info::do_area_spell(byte level, char_data* ch, int type)
 {
-    struct char_data* victim;
-    struct room_data* roomp;
+    room_data* roomp;
 
     if(!(roomp = real_roomp(ch->in_room)))
     {
@@ -312,7 +310,7 @@ void spell_info::do_area_spell(byte level, struct char_data* ch, int type)
 		GET_NAME(ch), ch->in_room);
     }
     
-    CHAR_IN_LIST(victim, roomp->people)
+    CHAR_IN_CHARLIST(victim, roomp->people)
 	if(in_group(ch, victim))
 	    spell(level, ch, type, victim, 0);
     END;

@@ -4,10 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *  $Author: sedmonds $
-*  $Date: 2001/12/09 09:04:16 $
-*  $Revision: 1.22 $
+*  $Date: 2001/12/20 21:07:25 $
+*  $Revision: 1.23 $
 */
-
 #include "structs.h"
 
 int MissileDamage(char_data *ch, char_data *victim,

@@ -1,9 +1,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:15 $
-*  $Revision: 1.9 $
+*  $Author: smith $
+*  $Date: 2001/12/26 09:55:03 $
+*  $Revision: 1.10.2.1 $
 */
 
 #include "config.h"
@@ -92,6 +92,11 @@ int editor_parser(struct descriptor_data *d, char *str)
     char *linePtr = str;
     char *text, command;
     int lineNo1, lineNo2, look_at;
+    char_data* d_char = d->character;
+    if (!d_char) {
+        print_log("editor_parser - called with no valid character associated to descriptor!!");
+        return 0; // this is bad - bad bad bad;
+    }
  
     if ( (*linePtr++ != '.') || (*(linePtr) == 0) )
 	/* the line does not start with a period, or is just a single period */
@@ -111,8 +116,8 @@ int editor_parser(struct descriptor_data *d, char *str)
  
     case 'h':			/* display the help screen  */
     case '?':
-	send_to_char("\n\r", d->character);
-	do_help(d->character, *text ? text : LINE_EDITOR_TOPIC, 0);
+	send_to_char("\n\r", d_char);
+	do_help(d_char, *text ? text : LINE_EDITOR_TOPIC, 0);
 	break;
  
     case 's':			/* quit and save the message */
@@ -127,7 +132,7 @@ int editor_parser(struct descriptor_data *d, char *str)
 	    else
 		look_at = d->sstr->length();
 	    
-	    print_ch(d->character,
+	    print_ch(d_char,
 "\n\rMemory Available: [%d]  Used: [%d]  Remaining: [%d]\n\r\n\r",
 		    d->max_str,
 		    look_at,
@@ -213,6 +218,7 @@ void editor_list_lines(struct descriptor_data* d,
     char buf[256], *ptr;
     int line_count, look_at;
     char *lines[512];
+    char_data* d_char = d->character;
     
     line_count = split_lines(d, lines, sizeof(lines) / sizeof(*lines));
     if(line_count <= 0)
@@ -225,6 +231,7 @@ void editor_list_lines(struct descriptor_data* d,
     else
 	ptr = buf;
     
+    
     for(look_at = lineNo1 ; look_at <= lineNo2 ; ++look_at)
     {
 	if(withNumbers)
@@ -234,8 +241,8 @@ void editor_list_lines(struct descriptor_data* d,
 
 	if(withPause)
 	    ptr += strlen(ptr);
-	else
-	    send_to_char(ptr, d->character);
+	else if(d_char)
+	    send_to_char(ptr, d_char);
     }
 
     if(withPause)
@@ -267,7 +274,9 @@ void editor_insert_line(struct descriptor_data* d, int lineNo1, char* text)
 
     merge_lines(d, lines, line_count);
     
-    send_to_char("\n\rLine inserted...\n\r", d->character);
+    char_data* d_char = d->character;
+    if (d_char) 
+        send_to_char("\n\rLine inserted...\n\r", d_char);
 }
 
 void editor_replace_lines(struct descriptor_data* d,
@@ -299,7 +308,9 @@ void editor_replace_lines(struct descriptor_data* d,
     
     merge_lines(d, lines, line_count);
     
-    print_ch(d->character, "\n\r%d line(s) %s.\n\r",
+    char_data* d_char=d->character;
+    if (d_char)
+        print_ch(d_char, "\n\r%d line(s) %s.\n\r",
 	    lineNo2 - lineNo1 + 1, repl ? "replaced" : "deleted");
 }
 

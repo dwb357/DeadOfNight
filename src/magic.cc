@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/10/07 08:40:45 $
-*  $Revision: 1.151 $
+*  $Author: smith $
+*  $Date: 2001/12/26 16:21:12 $
+*  $Revision: 1.152.2.3 $
 ************************************************************************* */
 
 #include "config.h"
@@ -269,7 +269,7 @@ void area_affect(int level, int dam, char_data *ch,
 
     rp = real_roomp(ch->in_room);
     
-    CHAR_IN_LIST(vict, rp->people)
+    CHAR_IN_CHARLIST(vict, rp->people)
 	if(ch != vict && !in_group(ch, vict))
 	    targets.push_back(vict->Ident());
     END;
@@ -1163,7 +1163,7 @@ void spell_remove_curse(byte level, char_data *ch, int type,
 	{
 	    for(int i = 1 ; i < MAX_WEAR ; ++i)
 	    {
-		if(((eq = victim->equipment[i]) != 0) &&
+		if(((eq = FindObject(victim->equipment[i])) != 0) &&
 		   IS_SET(eq->extra_flags, ITEM_NODROP))
 		{
 		    eq = unequip_char(victim, i);
@@ -1176,7 +1176,7 @@ void spell_remove_curse(byte level, char_data *ch, int type,
 		}
 	    }
 
-	    OBJ_IN_LIST(eq, victim->carrying)
+	    OBJ_IN_OBJLIST(eq, victim->carrying)
 		if(IS_SET(eq->extra_flags, ITEM_NODROP))
 		{
 		    act("$p glows with a pink light and $n throws it down.",
@@ -1322,9 +1322,15 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	    */
 
 	    while(!obj->contains.empty()) {
-		obj_object = obj->contains.back();
-		obj_from_obj(obj_object);
-		obj_to_char(obj_object, victim);
+		obj_object = FindObject(obj->contains.back());
+		if (obj_object) {
+		    obj_from_obj(obj_object);
+		    obj_to_char(obj_object, victim);
+		}
+		else {
+		    print_log("Bad stuff happening in spell_ressurrection with object contents");
+		    obj->contains.pop_back();
+		}
 	    }
 
 	    /*
@@ -1548,8 +1554,6 @@ void give_feast(byte level, char_data *ch, int type, char_data *victim)
 void spell_heroes_feast(byte level, char_data *ch, int type,
 			char_data *victim, obj_data *obj)
 {
-    char_data *tch;
-
     assert(ch);
     assert(level >= 0);
 
@@ -1558,7 +1562,7 @@ void spell_heroes_feast(byte level, char_data *ch, int type,
 	if (!real_roomp(ch->in_room))
 	    return;
 
-	CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
+	CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
 	    if ((in_group(tch, ch)) && (GET_POS(ch) > POSITION_SLEEPING)) 
 		give_feast(level, ch, type, tch);
 	END;
@@ -1608,8 +1612,8 @@ void spell_mount(byte level, char_data *ch, int type,
     {
 	send_to_char("You hop on your mount's back.\n\r", ch);
 
-	MOUNTED(ch) = m;
-	RIDDEN(m)   = ch;
+	MOUNTED(ch) = m->Ident();
+	RIDDEN(m)   = ch->Ident();
     }
 
     m->exp = 0;
@@ -1628,13 +1632,13 @@ bool can_locate(char_data* ch, obj_data* obj)
 	if(IS_SET(obj->extra_flags, ITEM_NO_LOCATE))
 	    return false;
 
-	if((vict = obj->carried_by) || (vict = obj->equipped_by))
+	if((vict = FindChar(obj->carried_by)) || (vict = FindChar(obj->equipped_by)))
 	{
 	    if(GET_TRUST(vict) > GET_TRUST(ch))
 		return false;
 	}
 
-	obj = obj->in_obj;
+	obj = FindObject(obj->in_obj);
     }
 
     return true;
@@ -1667,19 +1671,21 @@ public:
 	       CAN_SEE_OBJ(ch, i) &&
 	       can_locate(ch, i))
 	    {
-		if(i->carried_by) {
-		    if (strlen(PERS(i->carried_by, ch))>0) {
+	        char_data* carrier;
+	        obj_data* container;
+		if((carrier=FindChar(i->carried_by))) {
+		    if (strlen(PERS(carrier, ch))>0) {
 			print_ch(ch,"%s carried by %s.\n\r",
-				 OBJ_SHORT(i),PERS(i->carried_by,ch));
+				 OBJ_SHORT(i),PERS(carrier,ch));
 		    }
-		} else if(i->equipped_by) {
-		    if (strlen(PERS(i->equipped_by, ch))>0) {
+		} else if((carrier=FindChar(i->equipped_by))) {
+		    if (strlen(PERS(carrier, ch))>0) {
 			print_ch(ch,"%s equipped by %s.\n\r",
-				 OBJ_SHORT(i),PERS(i->equipped_by,ch));
+				 OBJ_SHORT(i),PERS(carrier,ch));
 		    }
-		} else if (i->in_obj) {
+		} else if ((container=FindObject(i->in_obj))) {
 		    print_ch(ch,"%s in %s.\n\r",
-			     OBJ_SHORT(i), OBJ_SHORT(i->in_obj));
+			     OBJ_SHORT(i), OBJ_SHORT(container));
 		} else {
 		    print_ch(ch,"%s in %s.\n\r",OBJ_SHORT(i),
 			     (i->in_room == NOWHERE ?
@@ -1881,7 +1887,6 @@ void spell_faerie_fog (byte level, char_data *ch, int type,
                        char_data *victim, obj_data *obj)
 {
   int found;
-  char_data *tch;
 
   assert(ch);
     assert(level >= 0);
@@ -1892,7 +1897,7 @@ void spell_faerie_fog (byte level, char_data *ch, int type,
   send_to_char("A redish glowing fog envelops the area.\n\r",ch);
   act("A redish glowing fog envelops the area.",FALSE,ch,0,0,TO_ROOM);
 
-  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
+  CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
     if (!in_group(tch, ch) && !IS_IMMORTAL(tch)) {
       found=FALSE;
       if (affected_by_spell(tch,SPELL_INVISIBLE)) {
@@ -2430,7 +2435,7 @@ void RawSummon(char_data *victim, char_data *ch)
 		}
 	    }
 
-	    OBJ_IN_LIST(obj, victim->carrying)
+	    OBJ_IN_OBJLIST(obj, victim->carrying)
 		obj_from_char(obj);
 		extract_obj(obj);
 	    END;
@@ -2546,9 +2551,15 @@ void spell_animate_dead(byte level, char_data *ch, int type,
     IS_CARRYING_W(mob) = 0;
     IS_CARRYING_N(mob) = 0;
     while(!corpse->contains.empty()) {
-	obj_object = corpse->contains.back();
-	obj_from_obj(obj_object);
-	obj_to_char(obj_object, mob);
+	obj_object = FindObject(corpse->contains.back());
+	if (obj_object) {
+	    obj_from_obj(obj_object);
+	    obj_to_char(obj_object, mob);
+	}
+	else {
+	    print_log("Bad things happening with object contents in spell_animate_dead");
+	    corpse->contains.pop_back();
+	}
     }
 
     /* get rid of corpse */
@@ -2627,9 +2638,15 @@ void spell_possession(byte level, char_data *ch, int type,
     IS_CARRYING_N(mob) = 0;
     while(!corpse->contains.empty())
     {
-	obj_object = corpse->contains.back();
-	obj_from_obj(obj_object);
-	obj_to_char(obj_object, mob);
+	obj_object = FindObject(corpse->contains.back());
+	if (obj_object) {
+	    obj_from_obj(obj_object);
+	    obj_to_char(obj_object, mob);
+	}
+	else {
+	    print_log("Bad things happening in spell_possession with corpse contents");
+	    corpse->contains.pop_back();
+	}
     }
 
     /* get rid of corpse */
@@ -2640,7 +2657,7 @@ void spell_golem(byte level, char_data *ch, int type,
 		 char_data *victim, obj_data *obj)
 {
     char_data *gol;
-    obj_data *helm, *jacket, *leggings, *sleeves, *gloves, *boots, *o;
+    obj_data *helm, *jacket, *leggings, *sleeves, *gloves, *boots;
 
     room_data *rp;
     int armor, count=0;
@@ -2653,7 +2670,7 @@ void spell_golem(byte level, char_data *ch, int type,
     helm=jacket=leggings=sleeves=gloves=boots=0;
     rp=real_roomp(ch->in_room);
 
-    OBJ_IN_LIST(o, rp->contents)
+    OBJ_IN_OBJLIST(o, rp->contents)
 	if (ITEM_TYPE(o) == ITEM_ARMOR) {
 	    if (IS_SET(o->wear_flags, ITEM_WEAR_HEAD)) {
 		if (!helm) {
@@ -3175,8 +3192,6 @@ void spell_poison(byte level, char_data *ch, int type,
 void spell_poison_gas(byte level, char_data *ch, int type,
                       char_data *victim, obj_data *obj)
 {
-    char_data *vict;
-    
     assert(ch);
     assert(level >= 0);
 
@@ -3185,7 +3200,7 @@ void spell_poison_gas(byte level, char_data *ch, int type,
     act("A billowing green cloud of poison gas envelops the area!",
 	TRUE, ch, 0, 0, TO_ROOM);
 
-    CHAR_IN_LIST(vict, real_roomp(ch->in_room)->people)
+    CHAR_IN_CHARLIST(vict, real_roomp(ch->in_room)->people)
 	if (ch!=vict && !in_group(ch,vict))
 	{
 	    if(!CanHurt(ch, vict))
@@ -3363,14 +3378,12 @@ void spell_control_weather(byte level, char_data *ch, int type,
 void spell_fly_group(byte level, char_data *ch, int type,
                      char_data *victim, obj_data *obj)
 {
-  char_data *tch;
-
   assert(ch);
 
   if (!real_roomp(ch->in_room))
     return;
 
-  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
+  CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
       spell_flying(level, ch, type, tch, obj);
     }
@@ -3380,14 +3393,12 @@ void spell_fly_group(byte level, char_data *ch, int type,
 void spell_armor_group(byte level, char_data *ch, int type,
                        char_data *victim, obj_data *obj)
 {
-  char_data *tch;
-
   assert(ch);
 
   if (!real_roomp(ch->in_room))
     return;
 
-  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
+  CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
       spell_armor (level, ch, type, tch, obj);
     }
@@ -3397,14 +3408,12 @@ void spell_armor_group(byte level, char_data *ch, int type,
 void spell_invis_group(byte level, char_data *ch, int type,
                        char_data *victim, obj_data *obj)
 {
-  char_data *tch;
-
   assert(ch);
 
   if (!real_roomp(ch->in_room))
     return;
 
-  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
+  CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
       spell_invisibility (level, ch, type, tch, obj);
     }
@@ -3414,14 +3423,12 @@ void spell_invis_group(byte level, char_data *ch, int type,
 void spell_dinvis_group(byte level, char_data *ch, int type,
                         char_data *victim, obj_data *obj)
 {
-  char_data *tch;
-
   assert(ch);
 
   if (!real_roomp(ch->in_room))
     return;
 
-  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
+  CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
       spell_detect_invisibility (level, ch, type, tch, obj);
     }
@@ -3431,14 +3438,12 @@ void spell_dinvis_group(byte level, char_data *ch, int type,
 void spell_true_seeing_group(byte level, char_data *ch, int type,
                              char_data *victim, obj_data *obj)
 {
-  char_data *tch;
-
   assert(ch);
 
   if (!real_roomp(ch->in_room))
     return;
 
-  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
+  CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
       spell_true_seeing(level, ch, type, tch, obj);
     }
@@ -3448,14 +3453,12 @@ void spell_true_seeing_group(byte level, char_data *ch, int type,
 void spell_cure_light_group(byte level, char_data *ch, int type,
                             char_data *victim, obj_data *obj)
 {
-  char_data *tch;
-
   assert(ch);
 
   if (!real_roomp(ch->in_room))
     return;
 
-  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
+  CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
       spell_cure_light (level, ch, type, tch, obj);
     }
@@ -3465,14 +3468,12 @@ void spell_cure_light_group(byte level, char_data *ch, int type,
 void spell_waterbreath_group(byte level, char_data *ch, int type,
                              char_data *victim, obj_data *obj)
 {
-  char_data *tch;
-
   assert(ch);
 
   if (!real_roomp(ch->in_room))
     return;
 
-  CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
+  CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
     if (in_group(ch, tch)) {
       spell_water_breath (level, ch, type, tch, obj);
     }
@@ -3483,7 +3484,6 @@ void spell_recall_group(byte level, char_data *ch, int type,
                         char_data *victim, obj_data *obj)
 {
     int location;
-    char_data *tch;
     room_data* rp = NULL;
     room_data* tp = NULL;
 
@@ -3507,7 +3507,7 @@ void spell_recall_group(byte level, char_data *ch, int type,
 	return;
     }
     
-    CHAR_IN_LIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_CHARLIST(tch, real_roomp(ch->in_room)->people)
 	if (ch!=tch && in_group(ch, tch))
 	{
 	    if(!tch->fighting)

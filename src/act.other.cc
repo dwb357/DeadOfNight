@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/12/10 07:09:46 $
-*  $Revision: 1.78 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/20 21:07:24 $
+*  $Revision: 1.79 $
 ************************************************************************* */
 
 #include "config.h"
@@ -390,7 +390,6 @@ void do_bug(COMMAND_ARGS)
 void do_afk(COMMAND_ARGS)
 {
     char message[80] = "";
-    char_data *v;
     
     if(!IS_PC(ch))
     {
@@ -411,7 +410,7 @@ void do_afk(COMMAND_ARGS)
         strcpy(message, "$n returns to the keyboard.");
     }   
         
-    CHAR_IN_LIST(v, real_roomp(ch->in_room)->people)
+    CHAR_IN_CHARLIST(v, real_roomp(ch->in_room)->people)
         if(ch == v)
             continue;
         else if(!is_stealthy(v, ch))
@@ -818,10 +817,10 @@ void do_quaff(COMMAND_ARGS)
   
     only_argument(argument,buf);
 
-    if((temp = ch->equipment[WEAR_OFFHAND]) &&
+    if((temp = FindObject(ch->equipment[WEAR_OFFHAND])) &&
        isname(buf, OBJ_NAME(temp)))
 	equipped = WEAR_OFFHAND;
-    else if((temp = ch->equipment[WEAR_ONHAND]) &&
+    else if((temp = FindObject(ch->equipment[WEAR_ONHAND])) &&
 	    isname(buf, OBJ_NAME(temp)))
 	equipped = WEAR_ONHAND;
     else if (!(temp = get_obj_in_list_vis(ch,buf,ch->carrying))) {
@@ -912,7 +911,7 @@ void do_recite(COMMAND_ARGS)
     argument = one_argument(argument, buf);
   
     if (!(scroll = get_obj_in_list_vis(ch,buf,ch->carrying))) {
-	scroll = ch->equipment[WEAR_OFFHAND];
+	scroll = FindObject(ch->equipment[WEAR_OFFHAND]);
 	equipped = TRUE;
 	if ((scroll==0) || !isname(buf, OBJ_NAME(scroll))) {
 	    act("You do not have that item.",FALSE,ch,0,0,TO_CHAR);
@@ -996,8 +995,8 @@ void do_use(COMMAND_ARGS)
   
   argument = one_argument(argument,buf);
   
-  if (ch->equipment[WEAR_OFFHAND] == 0 ||
-      !isname(buf, OBJ_NAME(ch->equipment[WEAR_OFFHAND]))) {
+  if (!(stick=FindObject(ch->equipment[WEAR_OFFHAND])) ||
+      !isname(buf, OBJ_NAME(stick))) {
     act("You do not hold that item in your hand.",FALSE,ch,0,0,TO_CHAR);
     return;
   }
@@ -1005,8 +1004,6 @@ void do_use(COMMAND_ARGS)
   if(RIDDEN(ch))
     return;
 
-  stick = ch->equipment[WEAR_OFFHAND];
-  
   if (stick->type_flag == ITEM_STAFF)  {
     act("$n taps $p three times on the ground.",
 	TRUE, ch, stick, 0,TO_ROOM);
@@ -1082,11 +1079,30 @@ void do_use(COMMAND_ARGS)
     send_to_char("Use is normally only for wand's and staff's.\n\r", ch);
 }
 
-void Dismount(char_data *ch, char_data *h, int pos)
+void Dismount(char_data *rider, int pos)
 {
-    MOUNTED(ch) = 0;
-    RIDDEN(h) = 0;
-    SET_POS(ch, pos);
+    char_data* horse = FindChar(MOUNTED(rider));
+    if (!horse) {
+        print_log("Dismount called on %s, with no valid mount",GET_NAME(rider));
+        MOUNTED(rider) = 0;
+        return;
+    }
+    MOUNTED(rider) = 0;
+    RIDDEN(horse) = 0;
+    SET_POS(rider, pos);
+}
+
+void ThrowRider(char_data *horse, int pos)
+{
+    char_data* rider = FindChar(RIDDEN(horse));
+    if (!rider) {
+        print_log("ThrowRider called on %s, with no valid rider",GET_NAME(horse));
+        RIDDEN(horse) = 0;
+        return;
+    }
+    MOUNTED(rider) = 0;
+    RIDDEN(horse) = 0;
+    SET_POS(rider, pos);
 }
 
 void do_mount(COMMAND_ARGS)
@@ -1148,8 +1164,8 @@ void do_mount(COMMAND_ARGS)
 		act("You hop on $N's back.", FALSE, ch, 0, horse, TO_CHAR);
 		act("$n hops on $N's back.", FALSE, ch, 0, horse, TO_NOTVICT);
 		act("$n hops on your back!", FALSE, ch, 0, horse, TO_VICT);
-		MOUNTED(ch) = horse;
-		RIDDEN(horse) = ch;
+		MOUNTED(ch) = horse->Ident();
+		RIDDEN(horse) = ch->Ident();
 		REMOVE_BIT(ch->affected_by, AFF_SNEAK);
 	    } else {
 		act("You try to ride $N, but fall on your butt.", 
@@ -1166,7 +1182,7 @@ void do_mount(COMMAND_ARGS)
 	    return;
 	}
     }
-    else if(!(horse = MOUNTED(ch)))
+    else if(!(horse = FindChar(MOUNTED(ch))))
     {
 	send_to_char("You hop off your hobbyhorse with remarkable agility.\n\r",
 		     ch);
@@ -1176,7 +1192,7 @@ void do_mount(COMMAND_ARGS)
 	act("You dismount from $N.", FALSE, ch, 0, horse, TO_CHAR);
 	act("$n dismounts from $N.", FALSE, ch, 0, horse, TO_NOTVICT);
 	act("$n dismounts from you", FALSE, ch, 0, horse, TO_VICT);
-	Dismount(ch, horse, POSITION_STANDING);
+	Dismount(ch, POSITION_STANDING);
 	return;
     }
 }

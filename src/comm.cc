@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/05/20 19:09:32 $
-*  $Revision: 1.54 $
+*  $Author: smith $
+*  $Date: 2001/12/26 09:55:03 $
+*  $Revision: 1.55.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -440,9 +440,10 @@ int process_output(descriptor_data *t)
 
     /* Cycle thru output queue */
     while (get_from_q(&t->output, i, sizeof(i)))	{  
-	if ((t->snoop.snoop_by) && (t->snoop.snoop_by->desc)) {
-	    write_to_q("% ",&t->snoop.snoop_by->desc->output);
-	    write_to_q(i,&t->snoop.snoop_by->desc->output);
+        char_data* snooper;
+	if ((snooper=FindChar(t->snoop.snoop_by)) && (snooper->desc)) {
+	    write_to_q("% ",&snooper->desc->output);
+	    write_to_q(i,&snooper->desc->output);
 	}
 	if (write_to_descriptor(t->descriptor, i))
 	    return(-1);
@@ -546,11 +547,12 @@ int process_input(descriptor_data *t)
 		strcpy(t->last_input,tmp);
 
 	    write_to_q(tmp, &t->input);
-	    if(t->snoop.snoop_by)
+	    char_data* snooper;
+	    if((snooper=FindChar(t->snoop.snoop_by)))
 	    {
-		write_to_q("% ",&t->snoop.snoop_by->desc->output);
-		write_to_q(tmp,&t->snoop.snoop_by->desc->output);
-		write_to_q("\n\r",&t->snoop.snoop_by->desc->output);
+		write_to_q("% ",&snooper->desc->output);
+		write_to_q(tmp,&snooper->desc->output);
+		write_to_q("\n\r",&snooper->desc->output);
 	    }
 	    if (flag)
 	    {
@@ -612,17 +614,18 @@ void close_socket(descriptor_data *d)
 	--maxdesc;
   
     /* Forget snooping */
-    if (d->snoop.snooping)
-	d->snoop.snooping->desc->snoop.snoop_by = 0;
+    char_data* snoop_targ;
+    if ((snoop_targ=FindChar(d->snoop.snooping)))
+	snoop_targ->desc->snoop.snoop_by = 0;
   
-    if (d->snoop.snoop_by)
+    if ((snoop_targ=FindChar(d->snoop.snoop_by)))
     {
 	send_to_char("Your victim is no longer among us.\n\r",
-		     d->snoop.snoop_by);
-	d->snoop.snoop_by->desc->snoop.snooping = 0;
+		     snoop_targ);
+	snoop_targ->desc->snoop.snooping = 0;
     }
-  
-    if (d->character)
+    
+    if ((d->character))
     {
 	if (d->connected == CON_PLAYING)	
 	{
@@ -704,7 +707,7 @@ void save_all(void)
 
     EACH_DESCRIPTOR(i)
     {
-	if (i->character)
+	if ((i->character))
 	{
 	    SaveChar(NULL, i->character, AUTO_RENT, TRUE);
 	}
@@ -735,7 +738,7 @@ void send_to_all(const char *messg)
     {
 	EACH_DESCRIPTOR(i)
 	{
-	    if (i->connected == CON_PLAYING)
+	    if (i->character && i->connected == CON_PLAYING)
 		if(!IS_WRITING(i->character))
 		    write_to_q(messg, &i->output);
 	}
@@ -752,7 +755,7 @@ void send_to_indoor(const char *messg)
     {
 	EACH_DESCRIPTOR(i)
 	{
-	    if (i->connected == CON_PLAYING)
+	    if (i->character && i->connected == CON_PLAYING)
 		if (!OUTSIDE(i->character) && !IS_WRITING(i->character))
 		    write_to_q(messg, &i->output);
 	}
@@ -768,7 +771,7 @@ void send_to_outdoor(const char *messg)
     {
 	EACH_DESCRIPTOR(i)
 	{
-	    if (i->connected == CON_PLAYING)
+	    if (i->character && i->connected == CON_PLAYING)
 		if (OUTSIDE(i->character) && !IS_WRITING(i->character))
 		    write_to_q(messg, &i->output);
 	}
@@ -785,7 +788,7 @@ void send_to_except(const char *messg, char_data *ch)
     {
 	EACH_DESCRIPTOR(i)
 	{
-	    if (ch->desc != i && i->connected == CON_PLAYING
+	    if (i->character && ch->desc != i && i->connected == CON_PLAYING
 		&& !IS_WRITING(i->character))
 		write_to_q(messg, &i->output);
 	}
@@ -797,10 +800,8 @@ void send_to_except(const char *messg, char_data *ch)
 
 void send_to_room(const char *messg, int room)
 {
-    char_data *i;
-	
     if (messg)
-	CHAR_IN_LIST(i, real_roomp(room)->people)
+	CHAR_IN_CHARLIST(i, real_roomp(room)->people)
 	    if (i->desc && !IS_WRITING(i))
 		write_to_q(messg, &i->desc->output);
         END;
@@ -811,10 +812,8 @@ void send_to_room(const char *messg, int room)
 
 void send_to_room_except(const char *messg, int room, char_data *ch)
 {
-    char_data *i;
-  
     if (messg)
-	CHAR_IN_LIST(i, real_roomp(room)->people)
+	CHAR_IN_CHARLIST(i, real_roomp(room)->people)
 	    if (i != ch && i->desc && !IS_WRITING(i))
 		write_to_q(messg, &i->desc->output);
         END;
@@ -823,10 +822,8 @@ void send_to_room_except(const char *messg, int room, char_data *ch)
 void send_to_room_except_two(const char *messg, int room,
 			     char_data *ch1, char_data *ch2)
 {
-    char_data *i;
-  
     if (messg)
-	CHAR_IN_LIST(i, real_roomp(room)->people)
+	CHAR_IN_CHARLIST(i, real_roomp(room)->people)
 	    if (i != ch1 && i != ch2 && i->desc && !IS_WRITING(i))
 		write_to_q(messg, &i->desc->output);
         END;
@@ -994,7 +991,7 @@ void act(const char *str, int hide_invisible, char_data *ch,
 		      GET_NAME(ch), ch->in_room);
 	    return;
 	}
-	CHAR_IN_LIST(to, rp->people)
+	CHAR_IN_CHARLIST(to, rp->people)
 	    if((to != ch) && (to != (char_data*) vict_obj))
 		act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
 	END;
@@ -1009,8 +1006,6 @@ void act(const char *str, int hide_invisible, char_data *ch,
 
 	if(subtype == ACT_TO_ZONE)
 	{
-	    char_data*	to;
-	    
 	    CHAR_IN_ZONE(ch->in_room, to)
 	    {
 		if(to->in_room != ch->in_room &&
@@ -1149,7 +1144,6 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets)
     char *tokens[MAX_INPUT_LENGTH], *s, *p;
     game_data *otokens[MAX_INPUT_LENGTH];
     obj_data *obj;
-    char_data* to;
     int i, tmp;
 
     if (!arg)
@@ -1210,7 +1204,7 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets)
 	sub_write_to_char(ch, tokens, otokens, type);
 
     if (IS_SET(targets, TO_ROOM))
-	CHAR_IN_LIST(to, real_roomp(ch->in_room)->people)
+	CHAR_IN_CHARLIST(to, real_roomp(ch->in_room)->people)
 	    if (to != ch && SEND_OKAY(to))
 		sub_write_to_char(to, tokens, otokens, type);
         END;
@@ -1219,22 +1213,26 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets)
 void immortal_prompt(descriptor_data* point)
 {
     char_data* ch = point->character;
+    if (!ch) {
+        print_log("Immortal_prompt - invalid character associated with descriptor!!");
+        return;  // probably should abort even, this would be rather serious.
+    }
     room_data* rm = real_roomp(ch->in_room);
     char promptbuf[80], *prompt;
     
     prompt = promptbuf;
     *prompt = 0;
     
-    if(GET_HIT(point->character) < GET_MAX_HIT(point->character)) {
-	if (CheckColor(point->character))
+    if(GET_HIT(ch) < GET_MAX_HIT(ch)) {
+	if (CheckColor(ch))
 	    sprintf(prompt, "%sH:%d%s ",
-		    ANSI_RED, GET_HIT(point->character), ANSI_NORMAL);
+		    ANSI_RED, GET_HIT(ch), ANSI_NORMAL);
 	else
-	    sprintf(prompt, "H:%d ", GET_HIT(point->character));
+	    sprintf(prompt, "H:%d ", GET_HIT(ch));
 	prompt += strlen(prompt);
     }
 
-    if (CheckColor(point->character)) {
+    if (CheckColor(ch)) {
 	sprintf(prompt, "%sR:%ld%s I:%d %c> ",
 		ANSI_BLUE, rm->number, ANSI_NORMAL,
 		ch->invis_level,
@@ -1252,6 +1250,10 @@ void immortal_prompt(descriptor_data* point)
 void mortal_prompt(descriptor_data* point)
 {
     char_data* ch = point->character;
+    if (!ch) {
+        print_log("Mortal_prompt - invalid character associated with descriptor");
+        return; // probably should abort, this is seriously stuffed;
+    }
     char promptbuf[80];
     char* prompt;
     int display;
@@ -1297,6 +1299,10 @@ void mortal_prompt(descriptor_data* point)
 void mobile_prompt(descriptor_data* point)
 {
     char_data* ch = point->character;
+    if (!ch) {
+        print_log("mobile_prompt - invalid character associated with descriptor!!");
+        return; // probably should abort - this is serious stuff.
+    }
     char promptbuf[80];
 
     sprintf(promptbuf,"*H:%d V:%d> ",
@@ -1309,7 +1315,10 @@ void mobile_prompt(descriptor_data* point)
 void player_prompt(descriptor_data* point)
 {
     char_data* ch = point->character;
-    
+    if (!ch) {
+        print_log("player_prompt - invalid character associated with descriptor!!");
+        return; // probably should abort, this is serious stuff!
+    }
     if(!IS_SET(ch->flags, PLR_COMPACT))
 	if (write_to_descriptor(point->descriptor, "\n\r") < 0)
 	    return;

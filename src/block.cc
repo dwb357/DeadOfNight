@@ -1,9 +1,9 @@
 /*
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/12/01 20:13:38 $
-*  $Revision: 1.36 $
+*  $Author: smith $
+*  $Date: 2001/12/13 08:56:47 $
+*  $Revision: 1.37.2.1 $
 */
 #include "config.h"
 
@@ -309,7 +309,7 @@ public:
 		FALSE,c,0,v,TO_ROOM);
 	    act("You grab $N off his mount and throw him onto the street.",
 		FALSE,c,0,v,TO_CHAR);
-	    Dismount(v, v->mounted_on, POSITION_SITTING);
+	    Dismount(v, POSITION_SITTING);
 	}
     }
 };

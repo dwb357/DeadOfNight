@@ -1,9 +1,9 @@
 /*
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/04/25 18:53:43 $
-*  $Revision: 1.38 $
+*  $Author: smith $
+*  $Date: 2001/12/26 16:21:13 $
+*  $Revision: 1.39.2.3 $
  */
 
 #include "config.h"
@@ -189,10 +189,11 @@ public:
 
 	if(!number(0,5))
 	{
-	    if (j->carried_by)
-		room = j->carried_by->in_room;
-	    else if (j->equipped_by)
-		room = j->equipped_by->in_room;
+	    char_data* carrier;
+	    if ((carrier=FindChar(j->carried_by)))
+		room = carrier->in_room;
+	    else if ((carrier=FindChar(j->equipped_by)))
+		room = carrier->in_room;
 	    else if (j->in_room != NOWHERE)
 		room = j->in_room;
 	    else
@@ -393,15 +394,13 @@ int next_mobile_activity(char_data* mob)
 		       (ACT_AFRAID | ACT_HATEFUL | ACT_GUARDIAN |
 			ACT_META_AGG | ACT_AGGRESSIVE))))
     {
-	char_data*	targ;
-	
 	/* if we're just AGG then we gotta have a pc in the
 	   room, otherwise anybody will do, AFRAID, HATEFUL,
 	   and GUARDIAN should really check for an appropriate
 	   target, but... */
 	flags = flags != ACT_AGGRESSIVE;
 
-	CHAR_IN_LIST(targ, rp->people)
+	CHAR_IN_CHARLIST(targ, rp->people)
 	    if((targ != mob) && (flags || IS_PC(targ)))
 		return MOBILE_TIME;
 	END;
@@ -498,22 +497,34 @@ public:
     
 	while(!rp->contents.empty())
 	{
-	    obj = rp->contents.back();
-	    obj_from_room(obj);
-	    obj_to_room(obj, rp->tele_targ);
+	    obj = FindObject(rp->contents.back());
+	    if (obj) {
+	        obj_from_room(obj);
+	        obj_to_room(obj, rp->tele_targ);
+	    }
+            else {
+                print_log("Bad stuff happening with room contents in tele_event_t::process");
+                rp->contents.pop_back();
+	    }
 	}
     
 	while(!rp->people.empty())
 	{
-	    ch = rp->people.back();
-	    char_from_room(ch);
-	    char_to_room(ch, rp->tele_targ);
+	    ch = FindChar(rp->people.back());
+	    if (ch) {
+	        char_from_room(ch);
+	        char_to_room(ch, rp->tele_targ);
 
-	    if(IS_SET(rp->tele_mask, TELE_LOOK))
-		do_look(ch, "", 15);
+	        if(IS_SET(rp->tele_mask, TELE_LOOK))
+		    do_look(ch, "", 15);
 
-	    if(IS_SET(dest->room_flags, DEATH) && !IS_IMMORTAL(ch))
-		do_death_trap(ch);
+	        if(IS_SET(dest->room_flags, DEATH) && !IS_IMMORTAL(ch))
+		    do_death_trap(ch);
+            }
+            else {
+                print_log("Bad stuff happening with room people in tele_event_t::process");
+                rp->people.pop_back();
+            }
 	}
 
 	if(IS_SET(rp->tele_mask, TELE_RANDOM))
@@ -543,7 +554,6 @@ public:
 	room_data*	rp;
 	int			rd;
 	char			buf[256];
-	char_data*	ch;
 	char_data*	c;
 	obj_data*	obj;
 	int			targ;
@@ -583,19 +593,26 @@ public:
 	{
 	    while(!rp->contents.empty())
 	    {
-		obj = rp->contents.back();
-		obj_from_room(obj);
-		obj_to_room(obj, targ);
+		obj = FindObject(rp->contents.back());
+		if (obj) {
+		    obj_from_room(obj);
+		    obj_to_room(obj, targ);
+		}
+                else {
+                    print_log("Bad stuff happening with room contents in river_event_t::process");
+                    rp->contents.pop_back();
+                }
+
 	    }
 
 	    snprintf(buf, sizeof(buf),  "You drift %s\n\r", dirs[rd]);
     
-	    CHAR_IN_LIST(ch, rp->people)
+	    CHAR_IN_CHARLIST(ch, rp->people)
 		if(MOUNTED(ch) ||	/* wait for mount */
 		   IS_AFFECTED(ch, AFF_FLYING)) /* flyers don't drift */
 		    continue;
 
-	    for(c = ch ; c ; c = RIDDEN(c))
+	    for(c = ch ; c ; c = FindChar(RIDDEN(c)))
 	    {
 		if(c->fighting) /* stop combat */
 		    stop_fighting(c);

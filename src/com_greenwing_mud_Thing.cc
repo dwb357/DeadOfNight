@@ -1,9 +1,9 @@
 /*
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
- *  $Author: dwb $
- *  $Date: 1999/11/24 21:06:29 $
- *  $Revision: 1.3.2.1 $
+ *  $Author: smith $
+ *  $Date: 2001/12/26 09:55:03 $
+ *  $Revision: 1.4.8.1 $
  */
 
 #include "config.h"
@@ -204,11 +204,12 @@ jobject JNICALL Java_com_greenwing_mud_Thing_Carried(JNIEnv* env, jobject thing)
     obj_data*	obj = FindThing(env, thing);
     if(!obj)	return NULL;
     
-    if(obj->carried_by)
-	return JavaMobile(obj->carried_by);
+    char_data* carrier;
+    if((carrier=FindChar(obj->carried_by)))
+	return JavaMobile(carrier);
     
-    if(obj->equipped_by)
-	return JavaMobile(obj->equipped_by);
+    if((carrier=FindChar(obj->equipped_by))
+	return JavaMobile(carrier);
 
     return NULL;
 }
@@ -227,7 +228,12 @@ jobject JNICALL Java_com_greenwing_mud_Thing_InRoom(JNIEnv* env, jobject thing)
 jobject JNICALL Java_com_greenwing_mud_Thing_Container(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
-    return obj ? JavaThing(obj->in_obj) : 0;
+    if (!obj)
+        return 0;
+    obj_data* container;
+    if ((container = FindObject(obj->in_obj)))
+        return JavaThing(container);
+    return 0;
 }
 
 jarray JNICALL Java_com_greenwing_mud_Thing_Contents(JNIEnv* env, jobject thing)
@@ -283,13 +289,14 @@ void JNICALL Java_com_greenwing_mud_Thing_AddThing(JNIEnv* env, jobject cont,
 void JNICALL Java_com_greenwing_mud_Thing_Extract(JNIEnv* env, jobject thing)
 {
     obj_data*	obj = FindThing(env, thing);
+    char_data* carrier;
 
     if(!obj)
 	return;
     else if(obj->carried_by)
 	obj_from_char(obj);
-    else if(obj->equipped_by)
-	unequip_char(obj->equipped_by, obj->eq_pos);
+    else if((carrier=FindChar(obj->equipped_by)))
+	unequip_char(carrier, obj->eq_pos);
     else if(obj->in_obj)
 	obj_from_obj(obj);
     else if(obj->in_room != -1)
