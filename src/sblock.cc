@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/06/23 02:41:42 $
-*  $Revision: 1.25 $
+*  $Date: 2002/06/23 02:54:32 $
+*  $Revision: 1.26 $
 */
 
 #include "system.h"
@@ -140,7 +140,7 @@ void string_block::truncate(const char* chars) {
 }
 
 bool string_block::truncate(int newlength) {
-    if (cur <newlength) {
+    if (cur >newlength) {
         cur=newlength;
         data[cur] = 0;
         return true;
