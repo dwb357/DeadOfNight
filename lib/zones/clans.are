@@ -1071,10 +1071,10 @@ D2
 S
 #7661
 Dark Passage~
-You climb down the trapdoor and enter a dark passage.  Small torches set
-into the rough hewn walls light the way.  To the east you see some light
-and hear some talking.  Bodies of those who have tried to enter and have
-been unworthy litter the ground.
+  You climb down the trapdoor and enter a dark passage.  Small torches
+set into the rough hewn walls light the way.  To the east you see some
+light and hear some talking.  Bodies of those who have tried to enter and
+have been unworthy litter the ground.
 ~
 0 584 0
 D1
@@ -1088,7 +1088,7 @@ D4
 S
 #7662
 Main Room~
-You walk into a dimly lit room, it is filled with smoke and you smell
+  You walk into a dimly lit room, it is filled with smoke and you smell
 cheap wine.  Many people walk back and fourth, talking and laughing. 
 This is the main room of The Order of the Black Hand guildhall.  To the
 north you see a large vault, and to the south is the room in which the
@@ -1110,7 +1110,7 @@ D3
 S
 #7663
 Black Hand Vault~
-You stand in a vast steel vault.  Here the members of The Order of the
+  You stand in a vast steel vault.  Here the members of The Order of the
 Black Hand can come and donate equipment for fellow members.  
 ~
 0 584 0
@@ -1121,12 +1121,13 @@ D2
 S
 #7664
 Council Room~
-You stand in a large room with a large oak table and chairs in its
+  You stand in a large room with a large oak table and chairs in its
 center.  Symbols of protection and power are carved into the top of the
 table.  Many scrolls and parchment litter the table, they depict maps of 
 cities, names of bribed officials, and names of the people the Order is
 currently hunting.  This room is used by the high ranking members of the
-guild as a council room where they can discuss guild matters.~
+guild as a council room where they can discuss guild matters.
+~
 0 584 0
 D0
 ~
@@ -1136,10 +1137,10 @@ S
 #7665
 Secret Entrance
 ~
-This room is the entrance to the lair of the T.H.U.G.S. To enter you must
-pass 5 tests. The first is the guild Guardian Mad Max. In each room you
-must leave immediatly to the next or you shall be teleported back to the
-entry way. 
+  This room is the entrance to the lair of the T.H.U.G.S. To enter you
+must pass 5 tests. The first is the guild Guardian Mad Max. In each room
+you must leave immediatly to the next or you shall be teleported back to
+the entry way. 
 ~
 0 0 -1 10 7665 0 0
 D5
@@ -1150,7 +1151,7 @@ S
 #7666
 Guild Hall
 ~
-As you enter the room you notice thats all sounds are muffled and die
+  As you enter the room you notice thats all sounds are muffled and die
 quickly. You look around and notice a healer in the center of the room,
 she is tending to those members in need and she comforts your wounds with
 her touch.
@@ -2007,6 +2008,7 @@ D 0 7659 0 1
 D 0 7665 1 1
 *black hand
 D 0 7661 4 1
+O 0 7639 1 7664		; board
 
 * All Done, All Through
 S
