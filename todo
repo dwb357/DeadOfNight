@@ -11,6 +11,8 @@ TODO list - specified with file and routine, if known/not to many.
 -being forced to attack via failed spell/etc shouldnt list you as the
 initiator of combat
 
+- redo the entire wanted system.
+
 -animate/ressurect creates coin objects (not checked)
 
 -janitors picking up coins does above (not checked)
@@ -26,9 +28,6 @@ sunrise.
 -motd is sent with the first room desc combined with some more stuff as a
 single paged lot, would make better sense to page seperately if possible.
 
-##done a while ago
-- forge giving void messages?
-
 -battle damage of items - change dependence to be not equal for all slots.
 
 -Stonefist to count as magicalweapon?
@@ -38,15 +37,46 @@ single paged lot, would make better sense to page seperately if possible.
 -Fix donate and any similar command so you dont lose camoflauge -
 without stuffing up how it was just fixed.
 
-##done travel_check change nov 24
-- travel_check utility.cc - add check to see if character can see
-victim.  Otherwise modify something so that smart_mobs dont try to
-astral/gate/whatever to people they cant see, which just spams shout for
-no reason.
-
 - consider calling set racial attribs on item removal.  Would fix some
 of the affect removal annoyances.  consider set class attribs as well -
 not that anyone plays paladins :P
 
+- redo racial and other affects and stuff to get rid of annoying
+cancelation of affects while items are still on - or given by race - fix
+racial bonuses to skills at the same time. - give shifters 'race ' which
+is midified - rather then modifying the immunities.
+
 - save causes shifters to get their mobs racial attribs back. including
-racial immunities.
+racial immunities. - would be fied by above point.
+
+- remove more char_data* which are stored in data structures replacing
+with CHARACTER - consider similar for object_data thingies.
+List - with some level of priorities
+obj_data
+ - carried_by - soon
+ - equiped_by - soon
+ - in_obj
+ - contains
+room_data
+ - contents
+ - people - soon
+ - lurkers - soon
+char_data
+ - ridden_by - next
+ - mounted_on - next
+ - equipment
+ - carrying
+ - orig - sooner
+ - curr - sooner
+ - desc - need a descr_hash for that.
+Descriptor_data
+ - character - sooner - think this could be good for shifting idea if
+that went ahead.
+snoop_data
+ - snooping - sooner
+ - snooped_by - sooner
+
+-consider 'shifting' to involve swaping CHARACTER number. 
+
+- stupifyingly long term - change area database to be file sepearted
+and at least versioned - if not extensible format.
