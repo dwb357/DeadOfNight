@@ -5,26 +5,34 @@ SRCDIR = ../src
 CFLAGS = -g
 CXXFLAGS = -I$(SRCDIR) -g
 
-BINS =	list \
-	purge \
-	syntax \
-	freerent \
-	findobj \
+BINS =	\
 	equip \
+	findobj \
+	freerent \
 	ident \
+	list \
+	purge \
 	renum \
-	sign
-SCRS =	backup_lib \
+	sign \
+	syntax
+SCRS =	\
+	backup_lib \
 	backup_wld \
 	checksort \
-	dg-to-don.wld \
 	findpurged \
-	unpurge \
+	unpurge
+PERLS =	\
+	dg-to-don.mob \
+	dg-to-don.obj \
+	dg-to-don.wld \
+	dg-to-don.zon \
 	makeare \
 	maketiny \
 	split \
 	splitare
-UTILS =	$(BINS) $(SCRS)
+UTILS =	$(BINS) $(SCRS) $(PERLS)
+BINDIR = ../bin/
+INST_BIN = $(addprefix $(BINDIR), $(UTILS))
 C_SRCS =list.cc \
 	purge.cc \
 	syntax.cc \
@@ -39,7 +47,10 @@ SRCS =	$(C_SRCS) \
 	backup_lib.sh \
 	backup_wld.sh \
 	checksort.sh \
+	dg-to-don.mob.pl \
+	dg-to-don.obj.pl \
 	dg-to-don.wld.pl \
+	dg-to-don.zon.pl \
 	findpurged.sh \
 	unpurge.sh \
 	makeare.pl \
@@ -52,34 +63,18 @@ LIB_DB = misc.o $(SRCDIR)/db.a
 
 TAR_FILE = ../utils.tar.z
 
-.SUFFIXES:	.sh .pl
-.sh:
-	cp $*.sh $*
-	chmod a+x $*
-
-.pl:
-	cp $*.pl $*
-	chmod a+x $*
-
 all:	$(UTILS)
 
-install:	install_bin install_scr
+install: $(INST_BIN)
 
-install_bin: $(BINS)
-	for file in $? ; do \
-		if [ $$file -nt ../bin/$$file -o \! -x ../bin/$$file ]; then \
-			echo $$file ; \
-			install -s $$file ../bin ; \
-		fi ; \
-	done
+$(BINDIR)% : %.sh
+	install $< $@
 
-install_scr: $(SCRS)
-	for file in $? ; do \
-		if [ $$file -nt ../bin/$$file -o \! -x ../bin/$$file ]; then \
-			echo $$file ; \
-			install $$file ../bin ; \
-		fi ; \
-	done
+$(BINDIR)% : %.pl
+	install $< $@
+
+$(BINDIR)% : %
+	install -s $< $@
 
 tar:
 	tar cvf - $(FILES) | gzip > $(TAR_FILE)

@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1996/11/30 06:01:58 $
-#  $Revision: 1.41 $
+#  $Date: 1996/12/09 00:17:26 $
+#  $Revision: 1.42 $
 #
 
 C = cc
@@ -43,7 +43,11 @@ LDFLAGS = $(PROFILE) $(SYS_LDFLAGS)
 CPP_FLAGS = $(CFLAGS)
 ##
 LIB_DBMS = db.a
-PROGS = dmserver autorun
+BINS = dmserver
+SCRS = autorun
+PROGS = $(BINS) $(SCRS)
+BINDIR = ../bin/
+INST_BIN = $(addprefix $(BINDIR), $(PROGS))
 ##
 ##
 DB_C = \
@@ -256,8 +260,13 @@ TAR_FILE = ../src.tar.z
 
 all : dmserver db.a
 
-install: $(PROGS)
-	install $(PROGS) ../bin
+install: $(INST_BIN)
+
+$(BINDIR)% : %.sh
+	install $< $@
+
+$(BINDIR)% : %
+	install -s $< $@
 
 dmserver : $(DMS_O)
 	test ! -f dmserver || mv -f dmserver dms.old
