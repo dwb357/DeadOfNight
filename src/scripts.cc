@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/03/21 07:09:00 $
-*  $Revision: 1.3 $
+*  $Date: 1996/06/05 00:28:57 $
+*  $Revision: 1.6 $
 **************************************************************************/
 
 
@@ -46,7 +46,8 @@ char_data *get_char_by_room(room_data *room, char *arg) { return NULL; }
 
 
 /* local structures */
-struct wait_event_data {
+struct wait_event_t {
+    event_t event;
     struct trigger_data *trigger;
     struct script_data *script;
     game_data *go;
@@ -157,10 +158,8 @@ void do_attach(char_data *ch, char *argument, int cmd)
 }
 
 
-void trig_wait_event(event_t* e, long now)
+void trig_wait_event(wait_event_t* event, long now)
 {
-    struct wait_event_data *event = (struct wait_event_data *)e;
-
     TRIG_WAIT(event->trigger) = NULL;
 
     script_driver(event->go, event->script, event->trigger, TRIG_RESTART);
@@ -986,7 +985,7 @@ void process_wait(game_data *go, struct script_data *sc,
 		  struct cmdlist_element *cl)
 {
     char buf[MAX_INPUT_LENGTH], *arg;
-    struct wait_event_data *event;
+    struct wait_event_t *event;
     long time, hr, min, ntime = 0;
     char c;
 
@@ -1031,14 +1030,14 @@ void process_wait(game_data *go, struct script_data *sc,
 	}
     }
 
-    CREATE(event, struct wait_event_data, 1);
+    CREATE(event, struct wait_event_t, 1);
     event->trigger = trig;
     event->script = sc;
     event->go = go;
 
     TRIG_WAIT(trig) = event_queue_pulse((event_t*) event,
 					next_pulse(time),
-					trig_wait_event, NULL);
+					(event_func) trig_wait_event, NULL);
 
     trig->curr_state = cl->next;
 }
