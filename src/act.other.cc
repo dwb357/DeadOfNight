@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:43 $
-*  $Revision: 1.60 $
+*  $Date: 1998/12/15 22:13:42 $
+*  $Revision: 1.61 $
 ************************************************************************* */
 
 #include "config.h"
@@ -274,7 +274,7 @@ void do_save(char_data *ch, char *argument, int cmd)
     if(cmd)
 	send_to_char("Saving.\n\r", ch);
 
-    if(SaveChar(NULL, ch, AUTO_RENT, TRUE) && cmd)
+    if(SaveChar(NULL, ch, CRASH_RENT, TRUE) && cmd)
 	send_to_char("!!!SAVE FAILED!!!\n\r", ch);
 }
 
