@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/22 06:06:26 $
-*  $Revision: 1.92.2.2 $
+*  $Date: 1997/06/25 06:21:55 $
+*  $Revision: 1.97 $
 */
 
 #include "config.h"
@@ -1396,17 +1396,19 @@ int DamCheckDeny(struct char_data *ch, struct char_data *victim, int type)
 {
   struct room_data *rp;
 
+#if 0
   if(GET_POS(victim) <= POSITION_DEAD)
   {
       print_log("DamCheckDeny called for dead victim: %s",
 	    GET_NAME(victim));
     return(TRUE);
   }
+#endif
   
   rp = real_roomp(ch->in_room);
   if (rp &&
       (rp->room_flags&PEACEFUL) && 
-      type!=SPELL_POISON &&
+      type != SPELL_POISON &&
       type != TYPE_SUFFERING)
   {
     print_log("damage(%d) to %s from %s called in PEACEFUL room", 
