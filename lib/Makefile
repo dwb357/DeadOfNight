@@ -7,14 +7,14 @@ FILES.null =	ban.list
 install:	tinyworld.zon $(FILES.null) players.d
 
 tinyworld.zon: $(FILE.lst) $(FILES.are)
-	../bin/maketiny $(FILE.lst)
+	~dead/mud/bin/maketiny $(FILE.lst)
 
 $(FILES.null):
 	cp /dev/null $@
 
 players.d:
 	install -d players.d
-	for i in ( a b c d e f g h i j k l m n o p q r s t u v w x y z ) ; do \
+	for i in a b c d e f g h i j k l m n o p q r s t u v w x y z ; do \
 		install -d players.d/$$i ; \
 	done
 
