@@ -2,8 +2,8 @@
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/05/16 02:16:42 $
-*  $Revision: 1.103 $
+*  $Date: 2002/05/16 07:41:03 $
+*  $Revision: 1.104 $
 */
 
 #include "config.h"
@@ -113,7 +113,7 @@ void hide_test(char_data *ch, int cmd) {
                         20 /*inventory*/, 38 /*help*/, 39 /*who*/,
                         54 /*news*/, 55 /*equipment*/, 62 /*weather*/,
                         65 /*last*/, 69 /*save*/, 76 /*time*/,
-                        80, 81, 82, /*idea, bug, typo*/
+                        80, 81, 82, /*idea, bug, typo*/ 152, /* sneak */
                         153 /*hide*/, 156 /* steal */,
                         164 /* practise */, 168 /*info*/, 170 /*practice*/,
                         174 /*levels*/, 186 /*ooc*/, 189 /*reply*/,
