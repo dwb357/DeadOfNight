@@ -4,8 +4,8 @@
 *  Usage: contains all the trigger functions for scripts.                 *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/06/03 04:41:29 $
-*  $Revision: 1.4 $
+*  $Date: 1996/06/10 03:51:03 $
+*  $Revision: 1.5 $
 **************************************************************************/
 
 #include "config.h"
@@ -31,8 +31,7 @@ int trigger_command(struct trigger_data *trg, char_data *actor, int cmd,
 {
     char buf[MAX_INPUT_LENGTH];
 
-    // change to command check.
-    if (!strn_cmp(TRIG_SARG(trg), buf, strlen(buf)))
+    if (cmd == TRIG_NARG(trg))
     {
 	sprintf(buf, "#C%ld", actor->myIdent);
 	add_var(&TRIG_VARS(trg), "actor", buf);

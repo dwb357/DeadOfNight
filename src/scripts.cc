@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/06/09 07:44:28 $
-*  $Revision: 1.10 $
+*  $Date: 1996/06/10 03:50:58 $
+*  $Revision: 1.11 $
 **************************************************************************/
 
 
@@ -40,10 +40,7 @@ int eval_lhs_op_rhs(char *expr, char *result, game_data *go,
 		    struct script_data *sc, struct trigger_data *trig);
 
 /* Remove these */
-obj_data  *get_object_in_equip(char_data *ch, char *arg) { return NULL; }
-obj_data  *get_obj_by_room(room_data *room, char *arg) { return NULL; }
 obj_data  *get_obj_by_obj(obj_data *obj, char *arg) { return NULL; }
-room_data *get_room(char *arg) { return NULL; }
 char_data *get_char_by_obj(obj_data *obj, char *arg) { return NULL; }
 char_data *get_char_by_room(room_data *room, char *arg) { return NULL; }
 
@@ -438,7 +435,7 @@ game_data *find_var_object(char *var, game_data *go)
 {
     room_data *room = NULL;
     obj_data *obj = NULL;
-    char_data *ch = NULL;
+    char_data *tch, *ch = NULL;
     game_data *rst = NULL;
 
     if (var[0] == '#')
@@ -456,7 +453,8 @@ game_data *find_var_object(char *var, game_data *go)
 	case DATATYPE_CHAR:
 	    ch = (char_data *) go;
 
-	    if ((rst = get_object_in_equip(ch, var)));
+	    if (generic_find(var, FIND_OBJ_EQUIP, ch, &tch, &obj))
+	      rst = obj;
 	    else if ((rst = get_obj_in_list(var, ch->carrying)));
 	    else if ((rst = get_char_room(var, ch->in_room)));
 	    else if ((rst = get_obj_in_list(var, real_roomp(ch->in_room)->contents)));
@@ -1334,7 +1332,7 @@ int script_driver(game_data *go, struct script_data *script,
 		  struct trigger_data *trig, int mode)
 {
     static int depth = 0;
-    int ret_val = 1;
+    volatile int ret_val = 1;
     struct cmdlist_element *cl;
     char cmd[MAX_INPUT_LENGTH], died[MAX_INPUT_LENGTH + 60], *p;
 

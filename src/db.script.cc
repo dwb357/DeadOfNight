@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/06/09 07:44:28 $
-*  $Revision: 1.8 $
+*  $Date: 1996/06/10 03:50:56 $
+*  $Revision: 1.9 $
 **************************************************************************/
 
 #include "config.h"
@@ -28,6 +28,7 @@
 #include "scripts.h"
 #include "spell_util.h"
 #include "occur.h"
+#include "cmdtab.h"
 
 /* globals */
 long script_count=0;
@@ -277,6 +278,15 @@ struct trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc)
 	*bc += ss_length(cl->cmd);
 	*cl_end = cl;
 	cl_end = &cl->next;
+    }
+
+    /* Convert command name to number for efficient lookups */
+    if (i == occurCommand)
+    {
+	struct command_info *cmd;
+
+	if ((cmd = lookup_command(TRIG_SARG(trg), 0)))
+	    TRIG_NARG(trg) = cmd->index;
     }
     
     return trg;

@@ -1,12 +1,15 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/02/27 06:48:35 $
-*  $Revision: 1.4 $
+*  $Author: dwb $
+*  $Date: 1996/05/19 05:06:26 $
+*  $Revision: 1.5 $
 */
 
 #include "config.h"
 
 #include <stdio.h>
+#if USE_stdlib
+#include <stdlib.h>
+#endif
 
 #include "structs.h"
 #include "db.h"
@@ -16,9 +19,9 @@
 #include "multiclass.h"
 #include "utils.h"
 
-struct char_data* find_player_in_world(const char* name)
+char_data* find_player_in_world(const char* name)
 {
-    struct char_data* tmp_ch;
+    char_data* tmp_ch;
 
     EACH_CHARACTER(iter, tmp_ch)
     {
@@ -32,9 +35,9 @@ struct char_data* find_player_in_world(const char* name)
 
 
 /* Search a given list for an object, and return a pointer to that object */
-struct obj_data *get_obj_in_list(char *name, struct obj_data *list)
+obj_data *get_obj_in_list(char *name, struct obj_data *list)
 {
-    struct obj_data *i;
+    obj_data *i;
     int j, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
@@ -56,9 +59,9 @@ struct obj_data *get_obj_in_list(char *name, struct obj_data *list)
 }
 
 /*search the entire world for an object, and return a pointer  */
-struct obj_data *get_obj(char *name)
+obj_data *get_obj(char *name)
 {
-    struct obj_data *i;
+    obj_data *i;
     int j = 0, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
@@ -81,10 +84,21 @@ struct obj_data *get_obj(char *name)
     return i;
 }
 
-/* search a room for a char, and return a pointer if found..  */
-struct char_data *get_char_room(char *name, int room)
+/* search world for object from the viewpoint of a room */
+obj_data  *get_obj_by_room(room_data *room, char *name)
 {
-    struct char_data *i;
+    obj_data *obj;
+
+    if ((obj = get_obj_in_list(name, room->contents)))
+	return obj;
+
+    return get_obj(name);
+}
+
+/* search a room for a char, and return a pointer if found..  */
+char_data *get_char_room(char *name, int room)
+{
+    char_data *i;
     int j, number;
     char tmpname[MAX_STRING_LENGTH];
     char *tmp;
@@ -106,9 +120,9 @@ struct char_data *get_char_room(char *name, int room)
 }
 
 /* search all over the world for a char, and return a pointer if found */
-struct char_data *get_char(char *name)
+char_data *get_char(char *name)
 {
-    struct char_data *i;
+    char_data *i;
     int j = 0, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
@@ -132,9 +146,9 @@ struct char_data *get_char(char *name)
 }
 
 /* search all over the world for a char num, and return a pointer if found */
-struct char_data *get_char_num(int nr)
+char_data *get_char_num(int nr)
 {
-    struct char_data *i;
+    char_data *i;
   
     EACH_CHARACTER(iter, i)
     {
@@ -146,13 +160,24 @@ struct char_data *get_char_num(int nr)
     return i;
 }
 
+/* search world for room (number) */
+room_data *get_room(char *arg)
+{
+    int i;
+
+    if (IS_UID_CHAR(arg))
+	return real_roomp(atoi(arg + 2));
+
+    return real_roomp(atoi(arg));
+}
+
 /* ***********************************************************************
    Here follows high-level versions of some earlier routines, ie functionst
    which incorporate the actual player-data.
    *********************************************************************** */
-struct char_data *get_char_room_vis(struct char_data *ch, char *name)
+char_data *get_char_room_vis(char_data *ch, char *name)
 {
-    struct char_data *i;
+    char_data *i;
     int j, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
@@ -179,11 +204,9 @@ struct char_data *get_char_room_vis(struct char_data *ch, char *name)
 
 /* get a character from anywhere in the world, doesn't care much about
    being in the same room... */
-struct char_data *get_char_vis_world(struct char_data *ch, char *name,
-				     int *count)
-     
+char_data *get_char_vis_world(char_data *ch, char *name, int *count)
 {
-    struct char_data *i;
+    char_data *i;
     int j, number;
     char tmpname[MAX_STRING_LENGTH];
     char *tmp;
@@ -210,9 +233,9 @@ struct char_data *get_char_vis_world(struct char_data *ch, char *name,
     return i;
 }
 
-struct char_data *get_char_vis(struct char_data *ch, char *name)
+char_data *get_char_vis(char_data *ch, char *name)
 {
-    struct char_data *i;
+    char_data *i;
   
     /* check location */
     if ((i = get_char_room_vis(ch, name)) != 0)
@@ -221,10 +244,9 @@ struct char_data *get_char_vis(struct char_data *ch, char *name)
     return get_char_vis_world(ch,name, NULL);
 }
 
-struct obj_data *get_obj_in_list_vis(struct char_data *ch, char *name, 
-				     struct obj_data *list)
+obj_data *get_obj_in_list_vis(char_data *ch, char *name, obj_data *list)
 {
-    struct obj_data *i;
+    obj_data *i;
     int j, number;
     char tmpname[MAX_STRING_LENGTH];
     char *tmp;
@@ -244,10 +266,9 @@ struct obj_data *get_obj_in_list_vis(struct char_data *ch, char *name,
     return(0);
 }
 
-struct obj_data *get_obj_vis_world(struct char_data *ch, char *name,
-				   int *count)
+obj_data *get_obj_vis_world(char_data *ch, char *name, int *count)
 {
-    struct obj_data *i;
+    obj_data *i;
     int j, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
@@ -278,9 +299,9 @@ struct obj_data *get_obj_vis_world(struct char_data *ch, char *name,
 }
 
 /*search the entire world for an object, and return a pointer  */
-struct obj_data *get_obj_vis(struct char_data *ch, char *name)
+obj_data *get_obj_vis(char_data *ch, char *name)
 {
-    struct obj_data *i;
+    obj_data *i;
   
     /* scan items carried */
     if ((i = get_obj_in_list_vis(ch, name, ch->carrying)) != 0)
@@ -293,10 +314,10 @@ struct obj_data *get_obj_vis(struct char_data *ch, char *name)
     return get_obj_vis_world(ch, name, NULL);
 }
 
-struct obj_data *get_obj_in_equip_vis(struct char_data* ch, char* name)
+obj_data *get_obj_in_equip_vis(char_data* ch, char* name)
 {
     int i;
-    struct obj_data* obj;
+    obj_data* obj;
   
     for(i = 0 ; i < MAX_WEAR ; ++i)
     {
@@ -308,9 +329,9 @@ struct obj_data *get_obj_in_equip_vis(struct char_data* ch, char* name)
     return NULL;
 }
 
-struct obj_data *get_obj_vis_accessible(struct char_data *ch, char *name)
+obj_data *get_obj_vis_accessible(char_data *ch, char *name)
 {
-    struct obj_data *i;
+    obj_data *i;
     int j, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
@@ -354,8 +375,8 @@ struct obj_data *get_obj_vis_accessible(struct char_data *ch, char *name)
 /* The routine returns a pointer to the next word in *arg (just like the  */
 /* one_argument routine).                                                 */
 
-int generic_find(char *arg, int bitvector, struct char_data *ch,
-		 struct char_data **tar_ch, struct obj_data **tar_obj)
+int generic_find(char *arg, int bitvector, char_data *ch,
+		 char_data **tar_ch, obj_data **tar_obj)
 {
     static const char *ignore[] = {
 	"the",
