@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/29 03:23:59 $
-*  $Revision: 1.10 $
+*  $Date: 1998/01/30 06:21:12 $
+*  $Revision: 1.11 $
  ************************************************************************* */
 
 #include "config.h"
@@ -73,6 +73,8 @@ int mana_limit(struct char_data *ch)
 	max += GET_LEVEL(ch, CLERIC_LEVEL_IND) * 8;
       } else if (HasClass(ch, CLASS_DRUID)) {
 	max += GET_LEVEL(ch, DRUID_LEVEL_IND) * 8;
+      } else if (HasClass(ch, CLASS_DRUID)) {
+	max += GET_LEVEL(ch, BARD_LEVEL_IND) * 8;
       } else if (HasClass(ch, CLASS_PALADIN)) {
 	max += GET_LEVEL(ch, PALADIN_LEVEL_IND) * 6;
       } else if (HasClass(ch, CLASS_RANGER)) {
