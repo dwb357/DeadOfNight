@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.56.2.1 $
+*  $Date: 2002/06/12 08:32:11 $
+*  $Revision: 1.57 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -189,7 +189,11 @@ void log_expect(const char* file, int ident,
 void log_syntax(const char* file, int ident,
                 const char* message, const char* found);
 
+#ifndef HAVE_DIRENT_H
 #include <sys/dir.h>
+#else
+#include <dirent.h>
+#endif
 
 typedef struct {
     char	subdir;

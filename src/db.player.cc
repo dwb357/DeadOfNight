@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.128.2.1 $
+*  $Date: 2002/06/12 08:32:11 $
+*  $Revision: 1.129 $
  */
 
 
@@ -1136,7 +1136,11 @@ void ClosePlayers(PlayerDir* pd) {
 
 char_data* ReadPlayer(PlayerDir* pd, int flags) {
     char_data* 	ch = 0;
+#ifndef HAVE_DIRENT_H
     direct*	dir;
+#else
+    dirent*	dir;
+#endif
     FILE*		fp;
     char		buf[256];
     int			status;
