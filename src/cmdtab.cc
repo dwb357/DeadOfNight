@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/05/01 06:40:52 $
-*  $Revision: 1.44 $
+*  $Date: 1997/05/01 22:42:04 $
+*  $Revision: 1.45 $
  */
 
 #include "config.h"
@@ -254,9 +254,9 @@ struct command_info cmd_list[] = {
   { "grovel", 183, WHILE_RESTING, do_action, 0, 0 },
   { "hit", 184, WHILE_SITTING, do_hit, 1, 0 },
   { "nudge", 185, WHILE_RESTING | whMounted, do_action, 0, 0 },
-  { "peer", 186, WHILE_RESTING | whMounted, do_action, 0, 0 },
+/* GAP */
   { "point", 187, WHILE_RESTING | whMounted, do_action, 0, 0 },
-  { "wonder", 188, WHILE_RESTING | whMounted, do_action, 0, 0 },
+/* GAP */
   { "report", 321, WHILE_RESTING | whMounted | whFighting, do_report, 1, 0 },
   { "reply", 189, WHILE_RESTING | whMounted | whFighting, do_tell, 0, 0 },
   { "snarl", 190, WHILE_RESTING | whMounted, do_action, 0, 0 },

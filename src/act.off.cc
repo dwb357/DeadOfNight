@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:01 $
-*  $Revision: 1.11 $
+*  $Date: 1997/03/14 08:08:21 $
+*  $Revision: 1.12 $
  ************************************************************************* */
 
 #include "config.h"
@@ -107,93 +107,92 @@ void do_kill(struct char_data *ch, char *argument, int cmd)
     }
 }
 
+static void order_follower(struct char_data* ch, 
+			   struct char_data* victim,
+			   char* command)
+{
+    char buf[MAX_STRING_LENGTH];
+
+    if(check_soundproof(victim) ||
+       (victim->master!=ch) ||
+       !IS_AFFECTED(victim, AFF_CHARM))
+	act("$n has an indifferent look.", FALSE, victim, 0, 0, TO_ROOM);
+    else
+    {
+	sprintf(buf, "$N orders you to '%s'", command);
+	act(buf, FALSE, victim, 0, ch, TO_CHAR);
+	command_interpreter(victim, command, 1);
+    }
+}
+
 void do_order(struct char_data *ch, char *argument, int cmd)
 {
-  char name[MAX_INPUT_LENGTH], message[MAX_INPUT_LENGTH];
-  char buf[256];
-  bool found = FALSE;
-  int org_room;
-  struct char_data *victim;
-  struct follow_type *k;
-  
+    char namebuf[MAX_INPUT_LENGTH];
+    char message[MAX_INPUT_LENGTH];
+    char buf[MAX_INPUT_LENGTH];
+    char* name = namebuf;
+    bool found = FALSE;
+    int org_room;
+    struct char_data *victim = 0;
+    struct follow_type *k;
+    int all_f = 0;
 
-  if (apply_soundproof(ch))
-    return;
+    if (apply_soundproof(ch))
+	return;
 
-  half_chop(argument, name, message);
+    half_chop(argument, name, message);
   
-  if (!*name || !*message)
-    send_to_char("Order who to do what?\n\r", ch);
-  else if (!(victim = get_char_room_vis(ch, name)) &&
-	   str_cmp("follower", name) && str_cmp("followers", name))
-    send_to_char("That person isn't here.\n\r", ch);
-  else if (ch == victim)
-  {
-    send_to_char(
-"You obviously suffer from Multiple Personality Disorder.\n\r", ch);
-  }
-  else if (IS_AFFECTED(ch, AFF_CHARM)) {
-    send_to_char(
-"Your superior would not aprove of you giving orders.\n\r",ch);
-    return;
-  } else if(victim) {
-    if (check_soundproof(victim))
-      return;
-    sprintf(buf, "$N orders you to '%s'", message);
-    act(buf, FALSE, victim, 0, ch, TO_CHAR);
-    act("$n gives $N an order.", FALSE, ch, 0, victim, TO_ROOM);
-      
-    if ( (victim->master!=ch) || !IS_AFFECTED(victim, AFF_CHARM) )
+    if (!*name || !*message)
+	send_to_char("Order who to do what?\n\r", ch);
+    else if(IS_AFFECTED(ch, AFF_CHARM)) 
     {
-#if 0
-      if (RIDDEN(victim) == ch) {
-	int check;
-	check = MountEgoCheck(ch, victim);
-	if (check > 5) {
-	  if (RideCheck(ch, -5)) {
-	    act("$n has an indifferent look.", FALSE, victim, 0, 0, TO_ROOM);
-	  } else {
-	    Dismount(ch, victim, POSITION_SITTING);
-	    act("$n gets pissed and $N falls on $S butt!", 
-		FALSE, victim, 0, ch, TO_NOTVICT);
-	    act("$n gets pissed you fall off!", 
-		FALSE, victim, 0, ch, TO_VICT);
-	  }
-	} else if ((check > 0) || IsImmune(victim, IMM_CHARM)){
-	  act("$n has an indifferent look.", FALSE, victim, 0, 0, TO_ROOM);
-	} else {
-	  send_to_char("Ok.\n\r", ch);
-	  command_interpreter(victim, message, 1);
-	}
-      } else {
-	act("$n has an indifferent look.", FALSE, victim, 0, 0, TO_ROOM);
-      }
-#else
-      act("$n has an indifferent look.", FALSE, victim, 0, 0, TO_ROOM);
-#endif
+	send_to_char(
+	    "Your superior would not aprove of you giving orders.\n\r",ch);
+	return;
     }
-    else {
-      send_to_char("Ok.\n\r", ch);
-      command_interpreter(victim, message, 1);
-    }
-  } else {/* This is order "followers" */
-    sprintf(buf, "$n issues the order '%s'.", message);
-    act(buf, FALSE, ch, 0, victim, TO_ROOM);
+    else if(!str_cmp("follower", name) || 
+	    !str_cmp("followers", name) ||
+	    !str_cmp("all", name) ||
+	    (all_f = !strncmp("all.", name, 4)))
+    {
+	if(all_f)
+	    name += 4;
+	else
+	    name = 0;
+
+	sprintf(buf, "$n issues the order '%s'.", message);
+	act(buf, FALSE, ch, 0, victim, TO_ROOM);
       
-    org_room = ch->in_room;
+	org_room = ch->in_room;
       
-    for (k = ch->followers; k; k = k->next) {
-      if (org_room == k->follower->in_room)
-	if (IS_AFFECTED(k->follower, AFF_CHARM)) {
-	  found = TRUE;
-	  command_interpreter(k->follower, message, 1);
+	for (k = ch->followers; k; k = k->next) 
+	{
+	    if(org_room == k->follower->in_room &&
+	       IS_AFFECTED(k->follower, AFF_CHARM) &&
+	       (!name || isname(name, GET_IDENT(k->follower))))
+	    {
+		found = TRUE;
+		order_follower(ch, k->follower, message);
+	    }
 	}
+	if (found)
+	    send_to_char("Ok.\n\r", ch);
+	else
+	    send_to_char("Nobody here is a loyal subject of yours!\n\r", ch);
     }
-    if (found)
-      send_to_char("Ok.\n\r", ch);
+    else if(!(victim = get_char_room_vis(ch, name)))
+	send_to_char("That person isn't here.\n\r", ch);
+    else if(ch == victim)
+    {
+	send_to_char(
+	    "You obviously suffer from Multiple Personality Disorder.\n\r", 
+	    ch);
+    }
     else
-      send_to_char("Nobody here is a loyal subject of yours!\n\r", ch);
-  }
+    {
+	act("$n gives $N an order.", FALSE, ch, 0, victim, TO_ROOM);
+	order_follower(ch, victim, message);
+    }
 }
 
 void do_flee(struct char_data *ch, char *argument, int cmd)

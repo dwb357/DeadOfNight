@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/18 23:18:44 $
-*  $Revision: 1.11 $
+*  $Date: 1996/11/30 06:02:20 $
+*  $Revision: 1.12 $
 */
 #include "config.h"
 
@@ -127,50 +127,54 @@ void do_form(struct char_data *ch, char *argument, int cmd)
 
 void do_chameleon(struct char_data *ch, char *argument, int cmd)
 {
-  int gmod, hmod;
+    int hmod, gmod;
 
-  gmod = 0;
-  hmod = 0;
-  if (!argument || affected_by_spell(ch, SKILL_CHAMELEON)) {
-    send_to_char("Your skin melds and stops assuming the look of your surroundings.\n\r", ch);
-    act("Suddenly the wall comes alive, and $n appears in its place!",TRUE,ch,0,0,TO_ROOM);
-    affect_from_char(ch, SKILL_CHAMELEON);
-    return;
-  }
+    if (!argument || affected_by_spell(ch, SKILL_CHAMELEON)) {
+	send_to_char("Your skin melds and stops assuming the look of your surroundings.\n\r", ch);
+	act("Suddenly the wall comes alive, and $n appears in its place!",
+	    TRUE,ch,0,0,TO_ROOM);
+	affect_from_char(ch, SKILL_CHAMELEON);
+	return;
+    }
 
-  if (!can_do(ch, SKILL_CHAMELEON, FALSE))
-    return;
+    if (!can_do(ch, SKILL_CHAMELEON, FALSE))
+	return;
 
-  CountChBits(ch, ITEM_HUM, CHAM_NOISE_LIMIT, &hmod);
-  if(hmod >= CHAM_NOISE_LIMIT) {
-    send_to_char("Your equipment is making so much noise that it disrupts your attempts!", ch);
-    return;
-  }
-  CountChBits(ch, ITEM_GLOW, CHAM_GLOW_LIMIT, &gmod);
-  if(gmod >= CHAM_GLOW_LIMIT) {
-    send_to_char("You are unable to properly conceal the intensity of your equipment's glow!", ch);
-    return;
-  }
+    CountChBits(ch, ITEM_HUM, CHAM_NOISE_LIMIT, &hmod);
+    if(hmod >= CHAM_NOISE_LIMIT) {
+	send_to_char("Your equipment is making so much noise that it disrupts your attempts!", ch);
+	return;
+    }
+    CountChBits(ch, ITEM_GLOW, CHAM_GLOW_LIMIT, &gmod);
+    if(gmod >= CHAM_GLOW_LIMIT) {
+	send_to_char("You are unable to properly conceal the intensity of your equipment's glow!", ch);
+	return;
+    }
   
-  hmod *= CHAM_NOISE_PENALTY;
-  gmod *= CHAM_GLOW_PENALTY;
+    hmod *= CHAM_NOISE_PENALTY;
+    gmod *= CHAM_GLOW_PENALTY;
 
-  charge_mana(ch, SKILL_CHAMELEON, TRUE);
+    charge_mana(ch, SKILL_CHAMELEON, TRUE);
 
-  send_to_char("You attempt to take on the properties of your surroundings...\n\r",ch);
-  act("$n's skin suddenly begins trying to emulate $s surroundings...",TRUE,ch,0,0,TO_ROOM);
+    send_to_char("You attempt to take on the properties of your surroundings...\n\r",ch);
 
-  if(number(1,101) > (ch->skills[SKILL_CHAMELEON].learned - gmod - hmod)) {
-    if(IS_PC(ch))
-    LearnFromMistake(ch, SKILL_CHAMELEON, 1);
-    return;
-  }
+    if(number(1,101) > (ch->skills[SKILL_CHAMELEON].learned - gmod - hmod)) 
+    {
+	act("$n's skin changes colors as they attempt to fade into the walls.",
+	    TRUE,ch,0,0,TO_ROOM);
+	if(IS_PC(ch))
+	    LearnFromMistake(ch, SKILL_CHAMELEON, 1);
+	return;
+    }
 
-  MakeAffect(ch, ch, SPELL_TYPE_SPELL,
-    SKILL_CHAMELEON, 0, 0, AFF_HIDE,
-    0, 5, FALSE, FALSE, FALSE, do_chameleon, NULL);
+    act("$n's skin suddenly changes colors and they fade into the walls.",
+	TRUE,ch,0,0,TO_ROOM);
 
-  WAIT_STATE(ch, PULSE_VIOLENCE*2);
+    MakeAffect(ch, ch, SPELL_TYPE_SPELL,
+	       SKILL_CHAMELEON, 0, 0, AFF_HIDE,
+	       0, 5, FALSE, FALSE, FALSE, do_chameleon, NULL);
+
+    WAIT_STATE(ch, PULSE_VIOLENCE*2);
 }
 
 void do_melt(struct char_data *ch, char *arg, int cmd)
