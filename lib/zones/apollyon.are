@@ -913,12 +913,12 @@ L
 80
 #ZONE
 #1
-Sadis Forest~
+apollyon~
 10250 10 2
-D 0 10122 0 1	;close cabin outside door (outside)
-D 0 10123 2 1	;close cabin outside door (inside)
-D 0 10136 0 1	;close cabin inside door (inside)
-D 0 10125 2 1	;close cabin inside door (outside)
+D 0 10122 0 1		; close cabin outside door (outside)
+D 0 10123 2 1		; close cabin outside door (inside)
+D 0 10136 0 1		; close cabin inside door (inside)
+D 0 10125 2 1		; close cabin inside door (outside)
 M 0 10104 2 10108	; bone rabbit
 M 0 10105 3 10114	; bone fox
 G 1 10103 20		; bone ring
@@ -930,4 +930,6 @@ M 0 10103 1 10109	; kodiak bear great
 G 1 10101 20		; kodiak cloak
 M 0 10107 1 10137	; shaitan madman
 G 1 10104 10		; peaked hat
-
+S
+$~
+#SHOPS
