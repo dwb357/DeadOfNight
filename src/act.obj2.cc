@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/03/31 05:15:48 $
-*  $Revision: 1.24 $
+*  $Date: 1997/03/31 06:10:17 $
+*  $Revision: 1.25 $
 ************************************************************************* */
 
 #include "config.h"
@@ -671,7 +671,7 @@ void wear(struct char_data *ch, struct obj_data *obj_object, int keyword)
   
     if (!IsHumanoid(ch) && !IS_IMMORTAL(ch))
     {
-	if (!HasHands(ch))
+	if (!HasHands(ch) && (keyword != WEAR_HOVER))
 	{
 	    send_to_char("You can't wear things!\n\r",ch);
 	    return;
