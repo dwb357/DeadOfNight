@@ -2,9 +2,11 @@
 #define UTILITY_H
 
 /*
+ * Copyright 1998-9 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1998/12/30 08:00:38 $
-*  $Revision: 1.35 $
+*  $Date: 1999/01/30 02:47:25 $
+*  $Revision: 1.36 $
 */
 
 void slog(const char* str);

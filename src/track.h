@@ -1,8 +1,8 @@
 /*
- * Copr. 1994 David W. Berry -- All Rights Reserved
+ * Copr. 1994-6 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1996/03/26 04:43:15 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:40 $
 *  $Revision: 1.3 $
  */
 

@@ -5,9 +5,11 @@
 *  file: regen.h , Limit/Gain control module             Part of DIKUMUD *
 *  Usage: declaration of title type                                       *
 *
+* Copyright 1997 - David W. Berry - All Rights Reserved
+*
 *  $Author: dwb $
-*  $Date: 1995/11/14 07:37:08 $
-*  $Revision: 1.4 $
+*  $Date: 1997/10/03 03:40:28 $
+*  $Revision: 1.1 $
 ************************************************************************* */
 
 /* Public Procedures */

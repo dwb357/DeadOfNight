@@ -6,9 +6,11 @@
 #endif
 
 /*
+ * Copyright 1998-9 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:30 $
-*  $Revision: 1.42 $
+*  $Date: 1999/01/09 21:11:20 $
+*  $Revision: 1.43 $
 */
 
 /*  structures */

@@ -1,11 +1,13 @@
 /**************************************************************************
 *  File: ns.c
 *
+* Copyright 1998 - David W. Berry - All Rights Reserved
+*
 *  Usage: contains functions ns lookup and ident
 *
 *  $Author: dwb $
-*  $Date: 1998/04/20 19:02:50 $
-*  $Revision: 1.18 $
+*  $Date: 1998/11/05 01:33:35 $
+*  $Revision: 1.19 $
 **************************************************************************/
 
 #include "config.h"

@@ -1,7 +1,9 @@
 /*
+ * Copyright 1998-9 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1998/12/20 05:13:36 $
-*  $Revision: 1.12 $
+*  $Date: 1999/01/03 08:40:28 $
+*  $Revision: 1.13 $
 */
 
 #include <stdio.h>

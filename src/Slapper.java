@@ -1,3 +1,7 @@
+//
+// Copr. 1999 - David W. Berry -- All rights reserved.
+//
+
 package com.greenwing.mud;
 
 //

@@ -2,9 +2,11 @@
 #define SHOP_H
 
 /*
-*  $Author: egreen $
-*  $Date: 1996/03/21 07:09:01 $
-*  $Revision: 1.4 $
+ * Copyright 1997 - David W. Berry - All Rights Reserved
+ *
+*  $Author: dwb $
+*  $Date: 1997/01/02 02:44:37 $
+*  $Revision: 1.5 $
 */
 
 void boot_the_shops(void);

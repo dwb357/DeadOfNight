@@ -6,9 +6,11 @@
 #endif
 
 /*
-*  $Author: dwb $
-*  $Date: 1996/02/24 08:44:43 $
-*  $Revision: 1.4 $
+ * Copyright 1996 - David W. Berry - All Rights Reserved
+ *
+*  $Author: egreen $
+*  $Date: 1996/03/21 07:09:01 $
+*  $Revision: 1.5 $
 */
 
 int rivendell_guard (struct char_data* targ, struct char_data *ch,

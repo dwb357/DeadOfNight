@@ -2,9 +2,11 @@
 #define __RACE_H
 
 /*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1998/11/20 01:53:17 $
-*  $Revision: 1.5 $
+*  $Date: 1998/12/27 09:02:29 $
+*  $Revision: 1.6 $
 */
 
 /* player (and mob) races */

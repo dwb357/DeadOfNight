@@ -5,9 +5,11 @@
 *  file: utils.h, Utility module.                         Part of DIKUMUD *
 *  Usage: Utility macros                                                  *
 *
+* Copyright 1998-9 - David W. Berry - All Rights Reserved
+*
 *  $Author: dwb $
-*  $Date: 1998/12/26 05:25:42 $
-*  $Revision: 1.32 $
+*  $Date: 1999/02/12 03:35:35 $
+*  $Revision: 1.33 $
 ************************************************************************* */
 
 #include "constants.h"

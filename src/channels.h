@@ -2,9 +2,11 @@
 #define CHANNELS_H
 
 /*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1996/11/16 07:15:31 $
-*  $Revision: 1.3 $
+*  $Date: 1998/01/10 06:50:41 $
+*  $Revision: 1.4 $
 */
 
 #define COM_THINK	0x001

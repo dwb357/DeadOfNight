@@ -1,8 +1,9 @@
 /*
+ * Copyright 1996 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $							  *
-*  $Date: 1995/05/02 19:39:48 $						  *
-*  $Revision: 1.2 $							  *
+*  $Date: 1996/01/05 01:15:18 $						  *
+*  $Revision: 1.3 $							  *
 */
 #include "config.h"
 #include "structs.h"

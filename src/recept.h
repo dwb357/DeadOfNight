@@ -2,9 +2,11 @@
 #define RECEPT_H
 
 /*
+* Copyright 1997 - David W. Berry - All Rights Reserved
+*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:03 $
-*  $Revision: 1.5 $
+*  $Date: 1997/12/09 04:20:52 $
+*  $Revision: 1.6 $
 */
 
 #ifndef DB_H

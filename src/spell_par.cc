@@ -2,10 +2,11 @@
  *  file: spell_parser.c , Basic routines and parsing      Part of DIKUMUD *
  *  Usage : Interpreter of spells                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+ * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/23 06:49:46 $
-*  $Revision: 1.50 $
+*  $Date: 1999/02/12 03:35:35 $
+*  $Revision: 1.51 $
  ************************************************************************* */
 
 #include "config.h"

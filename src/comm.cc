@@ -2,13 +2,11 @@
 *  File: comm.c , Communication module.                   Part of DIKUMUD *
 *  Usage: Communication, central game loop.                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
-*  All Rights Reserved                                                    *
-*  Using *any* part of DikuMud without having read license.doc is         *
-*  violating our copyright.                                               *
+* Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/30 00:37:38 $
-*  $Revision: 1.44 $
+*  $Date: 1999/02/23 23:14:19 $
+*  $Revision: 1.45 $
 ************************************************************************* */
 
 #include "config.h"

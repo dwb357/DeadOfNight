@@ -2,9 +2,11 @@
 #define SPELLTAB_H
 
 /*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:32 $
-*  $Revision: 1.11 $
+*  $Date: 1998/12/30 00:37:40 $
+*  $Revision: 1.12 $
 */
 
 #include <map>

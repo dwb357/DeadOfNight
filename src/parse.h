@@ -1,9 +1,9 @@
 /*
- * Copr. 1993 David W. Berry -- All Rights Reserved
+ * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Date: 1998/03/22 23:47:46 $
+*  $Revision: 1.3 $
  */
 
 #ifndef __PARSE__

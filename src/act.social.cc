@@ -2,10 +2,11 @@
 *  file: act.social.c , Implementation of commands.       Part of DIKUMUD *
 *  Usage : Social commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+* Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:43 $
-*  $Revision: 1.8 $
+*  $Date: 1998/12/15 22:13:42 $
+*  $Revision: 1.9 $
 ************************************************************************* */
 
 #include "config.h"

@@ -2,10 +2,11 @@
  *  file: mobact.c , mobile action module.                 part of dikumud *
  *  usage: procedures generating 'intelligent' behavior in the mobiles.    *
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
+ * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/01 02:06:15 $
-*  $Revision: 1.37 $
+*  $Date: 1999/02/16 05:16:32 $
+*  $Revision: 1.38 $
  ************************************************************************* */
 
 #include "config.h"

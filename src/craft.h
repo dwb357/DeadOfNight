@@ -1,3 +1,10 @@
+/*
+ * Copr. 1997-9 David W. Berry -- All Rights Reserved
+*
+*  $Author: dwb $
+*  $Date: 1995/05/02 19:39:48 $
+*  $Revision: 1.2 $
+ */
 #ifndef CRAFT_H
 #define CRAFT_H
 

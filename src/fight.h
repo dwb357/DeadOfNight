@@ -1,11 +1,12 @@
+/*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+*  $Author: dwb $
+*  $Date: 1999/02/16 05:16:32 $
+*  $Revision: 1.15 $
+*/
+
 #ifndef FIGHT_H
 #define FIGHT_H
-
-/*
-*  $Author: dwb $
-*  $Date: 1999/02/12 03:35:33 $
-*  $Revision: 1.14 $
-*/
 
 int MissileDamage(char_data *ch, char_data *victim,
 	          int dam, int attacktype, obj_data* wpn);

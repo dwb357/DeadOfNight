@@ -4,10 +4,12 @@
 /*************************************************************************
  *  file: structs.h , Structures        .                  Part of DIKUMUD *
  *  Usage: Declarations of central data structures                         *
+*  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
+*  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/30 00:37:40 $
-*  $Revision: 1.72 $
+*  $Date: 1999/03/04 21:58:57 $
+*  $Revision: 1.73 $
  ************************************************************************* */
 
 #include <sys/types.h>

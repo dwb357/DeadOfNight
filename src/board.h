@@ -1,3 +1,11 @@
+/*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
+*  $Author: dwb $
+*  $Date: 1998/07/06 23:56:13 $
+*  $Revision: 1.8 $
+*/
+
 #ifndef BOARD_H
 #define BOARD_H
 
@@ -7,12 +15,6 @@
 #ifndef SPEC_H
 #include "spec.h"
 #endif
-
-/*
-*  $Author: dwb $
-*  $Date: 1998/01/02 05:52:30 $
-*  $Revision: 1.7 $
-*/
 
 class Board : public special_procedure<obj_data>
 {

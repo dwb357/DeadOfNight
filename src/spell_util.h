@@ -2,9 +2,11 @@
 #define SPELL_UTIL_H
 
 /*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:33:22 $
-*  $Revision: 1.8 $
+*  $Date: 1998/06/20 02:23:48 $
+*  $Revision: 1.9 $
 */
 
 bool saves_spell(struct char_data* ch, word save_type, long immune_type);

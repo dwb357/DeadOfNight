@@ -1,10 +1,9 @@
 /* ************************************************************************
-*  File: process.c                               Part of Death's Gate MUD *
-*                                                                         *
 *  Usage: Contains protos and structs used in handling separate processes *
+* Copyright 1996 - David W. Berry - All Rights Reserved
 *                                                                         *
-*  $Author: dwb $
-*  $Date: 1996/05/01 06:17:48 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:35 $
 *  $Revision: 1.2 $
 ************************************************************************ */
 

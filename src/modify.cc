@@ -2,10 +2,11 @@
 *  file: modify.c                                         Part of DIKUMUD *
 *  Usage: Run-time modification (by users) of game variables              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+* Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/03/03 23:59:11 $
-*  $Revision: 1.13 $
+*  $Date: 1998/12/15 22:13:44 $
+*  $Revision: 1.14 $
 ************************************************************************ */
 
 #include "config.h"

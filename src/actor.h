@@ -2,9 +2,11 @@
 #define __ACTOR_H
 
 /*
+ * Copyright 1996 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1996/06/08 16:24:58 $
-*  $Revision: 1.3 $
+*  $Date: 1996/06/09 05:01:30 $
+*  $Revision: 1.4 $
 */
 
 #include <setjmp.h>

@@ -1,9 +1,9 @@
 #
-# Copr. 1994 David W. Berry -- All Rights Reserved
+# Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/03/05 06:19:33 $
-#  $Revision: 1.81 $
+#  $Date: 1999/03/05 06:21:02 $
+#  $Revision: 1.82 $
 #
 
 # options to be set either by uncommenting or on the command line

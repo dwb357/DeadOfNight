@@ -2,10 +2,11 @@
 *  file: constants.c                                      Part of DIKUMUD *
 *  Usage: For constants used by the game.                                 *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+* Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/02 06:09:00 $
-*  $Revision: 1.72 $
+*  $Date: 1999/02/19 23:12:14 $
+*  $Revision: 1.73 $
 ************************************************************************* */
 
 #include "config.h"

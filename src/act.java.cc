@@ -1,11 +1,11 @@
 /*************************************************************************
 *  file: act.java.cc
 *  Usage : java special proc interface
-*  Copyright (C) 1999
+*  Copyright (C) 1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 02:07:27 $
-*  $Revision: 1.1 $
+*  $Date: 1999/03/05 06:19:34 $
+*  $Revision: 1.2 $
 ************************************************************************* */
 
 #include "config.h"

@@ -2,10 +2,11 @@
 *  file: spec_assign.c , Special module.                  Part of DIKUMUD *
 *  Usage: Procedures assigning function pointers.                         *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+*  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:57 $
-*  $Revision: 1.66 $
+*  $Date: 1999/03/05 06:19:34 $
+*  $Revision: 1.67 $
 **************************************************************************/
 
 #include "config.h"

@@ -2,9 +2,11 @@
 #define SKILLS_H
 
 /*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1995/10/31 02:40:58 $
-*  $Revision: 1.3 $
+*  $Date: 1998/02/16 00:05:49 $
+*  $Revision: 1.4 $
 */
 
 int go_direction(struct char_data* ch, int dir, int tracking);

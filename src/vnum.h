@@ -1,7 +1,9 @@
 /*
+ * Copyright 1995-9 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:33 $
-*  $Revision: 1.27 $
+*  $Date: 1999/02/19 23:12:15 $
+*  $Revision: 1.28 $
 */
 
 #ifndef VNUM_H

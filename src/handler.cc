@@ -2,10 +2,11 @@
  *  file: handler.c , Handler module.                      Part of DIKUMUD *
  *  Usage: Various routines for moving about objects/players               *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+ * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/25 03:41:17 $
-*  $Revision: 1.58 $
+*  $Date: 1999/02/05 19:50:50 $
+*  $Revision: 1.59 $
  ************************************************************************* */
 
 #include "config.h"

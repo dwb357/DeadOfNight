@@ -2,9 +2,12 @@
 *  file: newmagic.c , Implementation of spells.           Forbidden Lands *
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
+*  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+* Copyright 1995-9 - David W. Berry - All Rights Reserved
+*
 *  $Author: dwb $
-*  $Date: 1999/02/12 03:35:33 $
-*  $Revision: 1.125 $
+*  $Date: 1999/02/17 22:17:15 $
+*  $Revision: 1.126 $
 ************************************************************************* */
 
 #include "config.h"

@@ -1,7 +1,9 @@
 /*
-*  $Author: thrytis $
-*  $Date: 1995/04/29 08:09:09 $
-*  $Revision: 2.30 $
+ * Copyright 1995 - David W. Berry - All Rights Reserved
+ *
+*  $Author: dwb $
+*  $Date: 1995/05/02 19:39:48 $
+*  $Revision: 1.2 $
 */
 
 #ifndef __UTIL_TIME_H

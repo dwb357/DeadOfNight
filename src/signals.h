@@ -2,9 +2,11 @@
 #define SIGNALS_H
 
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:36 $
-*  $Revision: 1.3 $
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
+*  $Author: dwb $
+*  $Date: 1998/12/12 23:39:47 $
+*  $Revision: 1.4 $
 */
 
 typedef void Sigfunc(int);

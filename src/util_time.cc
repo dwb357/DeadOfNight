@@ -1,8 +1,9 @@
 /*
+*  Copyright (C) 1996 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1995/12/03 17:30:46 $						  *
-*  $Revision: 1.3 $							  *
+*  $Date: 1996/01/05 01:15:18 $						  *
+*  $Revision: 1.4 $							  *
 */
 
 #include <sys/time.h>

@@ -1,11 +1,13 @@
 /* ************************************************************************
 *  File: process.c
 *
+* Copyright 1997 - David W. Berry - All Rights Reserved
+*
 *  Usage: Contains routines to handle separate processes
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:03 $
-*  $Revision: 1.10 $
+*  $Date: 1997/12/10 00:45:29 $
+*  $Revision: 1.11 $
 ************************************************************************ */
 
 #include "config.h"

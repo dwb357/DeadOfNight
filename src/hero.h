@@ -2,12 +2,15 @@
 #define HERO_H
 
 /* ************************************************************************
-*  file: hero.h , Herolist(s).              Copyright (C) Paul Cole  1994 *
+*  file: hero.h , Herolist(s).
 *  Usage: Creating/Maintaining/Inspecting herolists.                      *
 *
+* Copyright (C) Paul Cole  1994
+* Copyright 1996 - David W. Berry - All Rights Reserved
+*
 *  $Author: dwb $
-*  $Date: 1995/10/26 17:32:05 $
-*  $Revision: 1.3 $
+*  $Date: 1996/04/07 22:23:29 $
+*  $Revision: 1.4 $
 ************************************************************************* */
 
 #include "structs.h"

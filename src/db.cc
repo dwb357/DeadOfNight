@@ -2,10 +2,11 @@
 *  file: db.c , Database module.                          Part of DIKUMUD *
 *  Usage: Loading/Saving chars, booting world, resetting etc.             *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
+* Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/23 07:29:39 $
-*  $Revision: 1.35 $
+*  $Date: 1999/03/04 21:58:55 $
+*  $Revision: 1.36 $
 ***************************************************************************/
 
 #include "config.h"

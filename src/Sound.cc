@@ -1,7 +1,9 @@
 /*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:01:59 $
-*  $Revision: 1.3 $
+*  $Date: 1998/11/05 01:33:16 $
+*  $Revision: 1.4 $
 */
 
 /*

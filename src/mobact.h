@@ -1,7 +1,9 @@
 /*
-*  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
+*  $Author: dwbx $
+*  $Date: 1998/06/23 20:27:36 $
+*  $Revision: 1.3 $
 */
 
 #ifndef MOBACT_H

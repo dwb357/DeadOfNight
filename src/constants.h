@@ -1,7 +1,9 @@
 /*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1998/10/09 06:34:33 $
-*  $Revision: 1.19 $
+*  $Date: 1998/11/20 01:53:16 $
+*  $Revision: 1.20 $
 */
 
 #ifndef CONSTANTS_H

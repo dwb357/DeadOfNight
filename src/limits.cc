@@ -2,10 +2,11 @@
  *  file: limits.c , Limit and gain control module.        Part of DIKUMUD *
  *  Usage: Procedures controling gain and limit.     *                     *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+ * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/30 06:21:12 $
-*  $Revision: 1.11 $
+*  $Date: 1998/08/04 00:24:21 $
+*  $Revision: 1.12 $
  ************************************************************************* */
 
 #include "config.h"

@@ -2,10 +2,11 @@
  *  file: act.comm.c , Implementation of commands.         Part of DIKUMUD *
  *  Usage : Communication.                                                 *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+ * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:13 $
-*  $Revision: 1.17 $
+*  $Date: 1998/11/05 01:33:16 $
+*  $Revision: 1.18 $
  ************************************************************************* */
 
 #include "config.h"

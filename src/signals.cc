@@ -2,10 +2,11 @@
 *  file: signals.c , trapping of signals from Unix.       Part of DIKUMUD *
 *  Usage : Signal Trapping.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+* Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:47 $
-*  $Revision: 1.5 $
+*  $Date: 1998/12/15 22:13:45 $
+*  $Revision: 1.6 $
 ************************************************************************* */
 
 #include "config.h"

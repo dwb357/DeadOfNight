@@ -2,10 +2,11 @@
 *  file: actwiz.c , Implementation of commands.           Part of DIKUMUD *
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+* Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/11 00:12:35 $
-*  $Revision: 1.152 $
+*  $Date: 1999/03/04 21:58:55 $
+*  $Revision: 1.153 $
 ************************************************************************* */
 
 #include "config.h"

@@ -2,9 +2,11 @@
 #define CMDTAB_H
 
 /*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1998/03/22 23:47:45 $
-*  $Revision: 1.9 $
+*  $Date: 1998/08/04 05:07:07 $
+*  $Revision: 1.10 $
 */
 
 struct command_info

@@ -2,10 +2,11 @@
 *  file: act.other.c , Implementation of commands.        Part of DIKUMUD *
 *  Usage : Other commands.                                                *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+* Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/23 23:05:12 $
-*  $Revision: 1.64 $
+*  $Date: 1999/02/23 23:06:03 $
+*  $Revision: 1.65 $
 ************************************************************************* */
 
 #include "config.h"

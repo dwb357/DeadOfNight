@@ -1,3 +1,11 @@
+/*
+ *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
+ *
+ *  $Author: dwb $
+ *  $Date: 1999/03/05 06:19:34 $
+ *  $Revision: 1.101 $
+ */
+
 #include "config.h"
 #include "structs.h"
 #include "mudjava.h"

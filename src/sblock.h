@@ -2,9 +2,11 @@
 #define __SBLOCK__
 
 /*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1998/03/13 04:41:32 $
-*  $Revision: 1.8 $
+*  $Date: 1998/12/12 03:20:51 $
+*  $Revision: 1.9 $
 */
 
 /* string blocks */

@@ -1,7 +1,9 @@
 /*
+ * Copyright 1998-9 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1998/12/20 04:10:39 $
-*  $Revision: 1.4 $
+*  $Date: 1999/01/03 08:40:28 $
+*  $Revision: 1.5 $
 */
 
 #ifndef ENG_PROCS_H

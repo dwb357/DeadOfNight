@@ -2,10 +2,11 @@
  *  file: act.informative.c , Implementation of commands.  Part of DIKUMUD *
  *  Usage : Informative commands.                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+ * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/01 20:03:43 $
-*  $Revision: 1.129 $
+*  $Date: 1999/03/04 21:58:55 $
+*  $Revision: 1.130 $
  ***************************************************************************/
 
 #include "config.h"

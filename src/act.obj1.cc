@@ -1,11 +1,12 @@
 /* ************************************************************************
-*  file: act.obj1.c , Implementation of commands.         Part of DIKUMUD *
-*  Usage : Commands mainly moving around objects.                         *
-*  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+*  file: act.obj1.c , Implementation of commands.         Part of DIKUMUD
+*  Usage : Commands mainly moving around objects.
+*  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
+*  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/25 06:13:34 $
-*  $Revision: 1.28 $
+*  $Date: 1999/03/05 06:19:34 $
+*  $Revision: 1.29 $
 ************************************************************************* */
 
 #include "config.h"

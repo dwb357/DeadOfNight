@@ -1,9 +1,11 @@
 /*
 **  magicutils -- stuff that makes the magic files easier to read.
 *
+* Copyright 1995-9 - David W. Berry - All Rights Reserved
+*
 *  $Author: dwb $
-*  $Date: 1998/10/09 06:34:35 $
-*  $Revision: 1.20 $
+*  $Date: 1998/11/05 01:33:33 $
+*  $Revision: 1.21 $
 */
 
 #include "config.h"

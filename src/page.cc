@@ -1,9 +1,9 @@
 /*
- * Copr. 1993 David W. Berry -- All Rights Reserved
+ * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 19:54:18 $
-*  $Revision: 1.14 $
+*  $Date: 1998/12/15 22:13:44 $
+*  $Revision: 1.15 $
  */
 
 #include <stdio.h>

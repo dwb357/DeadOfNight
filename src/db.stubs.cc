@@ -1,7 +1,9 @@
 /*
+ * Copr. 1994-9 David W. Berry -- All Rights Reserved
+*
 *  $Author: dwb $
-*  $Date: 1999/01/27 02:58:57 $
-*  $Revision: 1.30 $
+*  $Date: 1999/03/04 21:58:56 $
+*  $Revision: 1.31 $
 */
 
 #include "config.h"

@@ -2,9 +2,11 @@
 *  file: spells.h , Implementation of magic spells.       Part of DIKUMUD *
 *  Usage : Spells                                                         *
 *
+* Copyright 1998-9 - David W. Berry - All Rights Reserved
+*
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:31 $
-*  $Revision: 1.24 $
+*  $Date: 1999/01/23 23:16:47 $
+*  $Revision: 1.25 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240

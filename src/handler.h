@@ -1,10 +1,11 @@
 /* ************************************************************************
 *  file: handler.h , Handler module.                      Part of DIKUMUD *
 *  Usage: Various routines for moving about objects/players               *
+* Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/07/16 07:28:51 $
-*  $Revision: 1.16 $
+*  $Date: 1998/08/16 04:09:46 $
+*  $Revision: 1.17 $
 ************************************************************************* */
 
 #include "events.h"

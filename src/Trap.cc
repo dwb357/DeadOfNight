@@ -1,9 +1,10 @@
 /*
   Various utilities for handling traps
+  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:16 $
-*  $Revision: 1.14 $
+*  $Date: 1999/02/12 03:35:33 $
+*  $Revision: 1.15 $
 */
 
 #include "config.h"

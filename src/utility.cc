@@ -2,10 +2,11 @@
 *  file: utility.c, Utility module.                       Part of DIKUMUD *
 *  Usage: Utility procedures                                              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+*  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/01/22 07:50:56 $						  *
-*  $Revision: 1.126 $							  *
+*  $Date: 1999/01/30 02:47:24 $						  *
+*  $Revision: 1.127 $							  *
 ************************************************************************* */
 
 #include "config.h"

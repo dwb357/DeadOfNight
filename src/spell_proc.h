@@ -2,9 +2,11 @@
 #define SPELL_PROCS_H
 
 /*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:41 $
-*  $Revision: 1.9 $
+*  $Date: 1998/11/18 20:42:26 $
+*  $Revision: 1.10 $
 */
 
 #define MAKE_SPELL(name) \

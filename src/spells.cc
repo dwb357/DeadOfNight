@@ -2,9 +2,12 @@
 *  file: newspells.c , Implementation of spells.          Forbidden Lands *
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
+*  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
+*  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
+*
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:31 $
-*  $Revision: 1.41 $
+*  $Date: 1999/01/26 07:22:59 $
+*  $Revision: 1.42 $
 ************************************************************************* */
 
 #include "config.h"

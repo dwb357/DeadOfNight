@@ -2,9 +2,11 @@
 #define ACT_H
 
 /*
+ * Copyright 1998-9 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1999/01/31 06:04:55 $
-*  $Revision: 1.38 $
+*  $Date: 1999/03/04 02:07:27 $
+*  $Revision: 1.39 $
 */
 
 int shifter_form_test(int position);

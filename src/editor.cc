@@ -1,7 +1,9 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/02/22 09:12:50 $
-*  $Revision: 1.5 $
+ * Copyright 1996 - David W. Berry - All Rights Reserved
+ *
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:07 $
+*  $Revision: 1.6 $
 */
 
 #include "config.h"

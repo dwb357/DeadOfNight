@@ -1,9 +1,18 @@
+/* ************************************************************************
+*  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+* Copyright 1995-8 - David W. Berry - All Rights Reserved
+*
+*  $Author: dwb $
+*  $Date: 1998/12/15 22:13:45 $
+*  $Revision: 1.6 $
+************************************************************************* */
+
 /*
 **  Levels:  int levels[8]
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:13 $
-*  $Revision: 1.9 $
+*  $Date: 1997/10/03 03:40:27 $
+*  $Revision: 1.10 $
 */
 
 /*

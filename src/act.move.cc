@@ -2,10 +2,11 @@
  *  file: act.movement.c , Implementation of commands      Part of DIKUMUD *
  *  Usage : Movement commands, close/open & lock/unlock doors.             *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+ * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:25 $
-*  $Revision: 1.50 $
+*  $Date: 1998/12/27 22:02:32 $
+*  $Revision: 1.51 $
  ************************************************************************* */
 
 #include "config.h"

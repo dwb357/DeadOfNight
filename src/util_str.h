@@ -1,7 +1,9 @@
 /*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:45 $
-*  $Revision: 1.13 $
+*  $Date: 1998/08/23 08:36:27 $
+*  $Revision: 1.14 $
 */
 
 #ifndef UTIL_STR

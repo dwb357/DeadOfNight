@@ -1,7 +1,9 @@
 /*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+ *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:49 $
-*  $Revision: 1.5 $
+*  $Date: 1998/12/15 22:13:46 $
+*  $Revision: 1.6 $
 */
 
 #ifndef __UTIL_MEM

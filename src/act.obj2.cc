@@ -2,10 +2,11 @@
 *  file: act.obj2.c , Implementation of commands.         Part of DIKUMUD *
 *  Usage : Commands mainly using objects.                                 *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+* Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/31 06:04:55 $
-*  $Revision: 1.42 $
+*  $Date: 1999/02/12 03:35:33 $
+*  $Revision: 1.43 $
 ************************************************************************* */
 
 #include "config.h"

@@ -5,9 +5,12 @@
 *  file: db.h , Database module.                          Part of DIKUMUD *
 *  Usage: Loading/Saving chars booting world.                             *
 *
+*  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
+ * Copr. 1994-9 David W. Berry -- All Rights Reserved
+*
 *  $Author: dwb $
-*  $Date: 1999/01/10 04:06:12 $
-*  $Revision: 1.44 $
+*  $Date: 1999/03/04 21:58:55 $
+*  $Revision: 1.45 $
 ************************************************************************* */
 
 #include "structs.h"

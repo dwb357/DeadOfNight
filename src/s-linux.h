@@ -1,9 +1,9 @@
 /*
- * Copr. 1994 David W. Berry -- All Rights Reserved
+ * Copr. 1994-7 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:36 $
-*  $Revision: 1.4 $
+*  $Author: dwb $
+*  $Date: 1997/12/10 04:11:33 $
+*  $Revision: 1.5 $
  */
 
 #define LINUX		1

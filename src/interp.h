@@ -5,9 +5,11 @@
 *  file: Interpreter.h , Command interpreter module.      Part of DIKUMUD *
 *  Usage: Procedures interpreting user command                            *
 *
+* Copyright 1998 - David W. Berry - All Rights Reserved
+*
 *  $Author: dwb $
-*  $Date: 1998/03/02 03:33:10 $
-*  $Revision: 1.9 $
+*  $Date: 1998/12/02 03:34:00 $
+*  $Revision: 1.10 $
 ************************************************************************* */
 
 void command_interpreter(struct char_data *ch, char *argument, int expand);

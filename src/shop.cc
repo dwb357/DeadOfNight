@@ -2,10 +2,11 @@
 *  file: shop.c , Shop module.                            Part of DIKUMUD *
 *  Usage: Procedures handling shops and shopkeepers.                      *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+* Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:45 $
-*  $Revision: 1.25 $
+*  $Date: 1998/12/31 22:52:03 $
+*  $Revision: 1.26 $
 ************************************************************************* */
 
 #include "config.h"
