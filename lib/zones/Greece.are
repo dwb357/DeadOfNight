@@ -1463,6 +1463,17 @@ A giant two headed club lies here
 5 33554432 1 0
 0 3 9 7
 18 20000 30000
+#6238
+boat~
+a boat~
+A collapsible boat is here, perhaps it still floats.
+~
+~
+22 0 0 0
+0 0 0 0
+10 1000 1000
+L
+15
 #ZONE
 #2000
 Greece~
@@ -1471,6 +1482,7 @@ M 0 6215 3 6266    Mercenary
 M 0 6215 3 6266
 M 0 6215 3 6266
 M 0 6213 2 6267     Captain
+G 1 6238 999 6213	a boat
 M 0 6214 2 6267     Sailor
 M 0 6219 4 6268    Assassin
 M 0 6216 16 6269   Guard
@@ -1559,3 +1571,32 @@ E 1 6216 0 16
 M 0 6230 2 6287  Giant
 S
 #SHOPS
+#6213
+6238
+0
+0
+0
+0
+1.2
+0.8
+0
+0
+0
+0
+0
+%s Sorry, ah don't seem to have none.~
+%s yu ain't got one.~
+%s Ah don't deal in those.~
+%s Ah cain't afford that!~
+%s and I suppose yur good looks is payment enuf?~
+%s here yar.~
+%s here's %d gold fer it.~
+0
+0
+6213
+0
+6267
+8
+18
+0
+0

@@ -4619,9 +4619,9 @@ G 5 1739 999 		; a hunk of cheese
 M 0 1707 12 1845   ; A nomad merchant
 M 0 1706 1 1845   ; Igor the weaponsmith
 E 1 1771 1 17   ; a sesame seed
-G 2 1713 0 		; a rapier
-G 3 1712 18 		; a scimitar
-G 4 1711 0 		; a two-handed bastard sword
+G 2 1713 999 		; a rapier
+G 3 1712 999 		; a scimitar
+G 4 1711 999 		; a two-handed bastard sword
 G 5 1710 0 		; a sickle
 G 6 1709 0 		; a guisarme
 G 7 1708 0 		; a glaive
