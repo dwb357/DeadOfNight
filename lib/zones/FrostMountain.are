@@ -1,7 +1,7 @@
 #MOBILES
 #12300
 giant baby eagle~
-A giant baby eagle~
+a giant baby eagle~
 A gigantic five-foot baby eagle is perched here.
 ~
 Covered in down, clumsily walking about, this baby could almost be cute
@@ -20,7 +20,7 @@ F
 ~
 #12301
 giant baby eagle~
-A giant baby eagle~
+a giant baby eagle~
 A gigantic five-foot baby eagle is perched here.
 ~
 Covered in down, clumsily walking about, this baby could almost be cute
@@ -39,7 +39,7 @@ F
 ~
 #12302
 giant mother eagle~
-A giant mother eagle~
+a giant mother eagle~
 A powerfully-built mother eagle stands guard over her brood.
 ~
 This eagle is a beautiful, seven-foot bird of prey.  Her claws are sharp
@@ -58,11 +58,11 @@ F
 ~
 #12303
 giant male eagle~
-A giant male eagle~
+a giant male eagle~
 A huge, nine-foot eagle looks down at you and glares.
 ~
 A massive nine-foot eagle glares at you hungrily.  This gigantic
-carnivore has claws the size of large daggers, and a beak that is as long
+carnivore has claws the size of large daggers and a beak that is as long
 as your arm.  Its feathers form a massive, thick coat of mail that looks
 like it could turn any sword blade.
 ~
@@ -78,7 +78,7 @@ F
 ~
 #12304
 frost eagle~
-A frost eagle~
+a frost eagle~
 An incredibly white eagle glares at you with blood-red eyes.
 ~
 An incredibly white eagle stands proud and tall, at least six feet tall. 
@@ -102,7 +102,7 @@ F
 The Base of a Huge Mountain~
   You stand at the base of a huge mountain.  Thick clouds obscure the top
 of the peak, making it impossible to see more than halfway up the
-mountain.  A few stunted, twisted pines painfully eke out an life on the
+mountain.  A few stunted, twisted pines painfully eke out a life on the
 boulder-strewn face of the mountain, but otherwise it looks lifeless.  A
 path leads up the mountain.
 ~
@@ -121,7 +121,7 @@ A Narrow, Twisting Mountain Path~
   This narrow, twisted path winds its way up the mountain as far as you
 can see, until it disappears into the mist.  A few twisted, wind-battered
 trees sprout right out of the rocks, and a few tiny lichens cling to the
-sunny side of some large boulders, but other than that, there's no life
+sunny side of some large boulders, but other than that there's no life
 here.
 ~
 0 0 5
@@ -154,7 +154,7 @@ S
 #12303
 A Narrow, Twisting Mountain Path~
   The path is almost gone, you can just barely make out what you think
-might be a trail.  The wind blows, cold, hard, and fast, forcing you to
+might be a trail.  The wind blows, cold, hard and fast, forcing you to
 pull your cloak even more tightly about you.  The path disappears into
 the mist just ahead of you.
 ~
@@ -355,7 +355,7 @@ Inside the Eagles' Nest~
   Inside the nest, you discover that this is apparently the home of a
 large number of very big baby eagles!  The shell remains alone indicate
 that the babies are a good 5 feet tall at least.  Wonder what babies of
-that size would possibly eat?  You may stick around to find out if you'd
+that size would possibly eat?  You may stick around to find out, if you'd
 like... 
 ~
 0 0 5
@@ -391,7 +391,7 @@ D3
 0 0 12341
 S
 #12317
-The Air Above the Outcrop~
+The Air above the Outcrop~
   You are in the air, about one hundred feet above a huge outcrop of
 granite.  Occasionally you can see large birds of prey flying by.  The
 view is actually pretty dull. 
@@ -411,7 +411,7 @@ D4
 0 0 12323
 S
 #12318
-The Air Above the Outcrop~
+The Air above the Outcrop~
   You are in the air, about one hundred feet above a huge outcrop of
 granite.  Occasionally you can see large birds of prey flying by.  The
 view is actually pretty dull. 
@@ -431,7 +431,7 @@ D4
 0 0 12324
 S
 #12319
-The Air Above the Outcrop~
+The Air above the Outcrop~
   You are in the air, about one hundred feet above a huge outcrop of
 granite.  Occasionally you can see large birds of prey flying by.  The
 view is actually pretty dull. 
@@ -451,7 +451,7 @@ D4
 0 0 12325
 S
 #12320
-The Air Above the Outcrop~
+The Air above the Outcrop~
   You are in the air, about one hundred feet above a huge outcrop of
 granite.  Occasionally you can see large birds of prey flying by.  The
 view is actually pretty dull. 
@@ -471,7 +471,7 @@ D4
 0 0 12326
 S
 #12321
-The Air Above the Outcrop~
+The Air above the Outcrop~
   You are in the air, about one hundred feet above a huge outcrop of
 granite.  Occasionally you can see large birds of prey flying by.  The
 view is actually pretty dull.  You can see a large nest to the west.
@@ -491,7 +491,7 @@ D4
 0 0 12327
 S
 #12322
-The Air Above the Outcrop~
+The Air above the Outcrop~
   You are in the air,  about one hundred feet above a huge outcrop of
 granite.  Occasionally you can see large birds of prey flying by.  The
 view is actually pretty dull.  You can see a large nest to the west.
@@ -511,11 +511,11 @@ D4
 0 0 12328
 S
 #12323
-High Above the Path~
+High above the Path~
   Several hundred feet above the ground, the wind blows fiercely.  It
 chills you to the bone.  You can look down and just barely see the path
 below you, on the otherwise featureless granite outcrop.  It's hard to
-fly this high, you feel quite dizzy and need to return to a lower
+fly this high without getting dizzy - you'd be much safer at a lower
 altitude.
 ~
 0 0 8
@@ -525,11 +525,11 @@ D5
 0 0 12317
 S
 #12324
-High Above the Path~
+High above the Path~
   Several hundred feet above the ground, the wind blows fiercely.  It
 chills you to the bone.  You can look down and just barely see the path
 below you, on the otherwise featureless granite outcrop.  It's hard to
-fly this high, you feel quite dizzy and need to return to a lower
+fly this high without getting dizzy - you'd be much safer at a lower
 altitude.
 ~
 0 0 8
@@ -539,11 +539,11 @@ D5
 0 0 12318
 S
 #12325
-High Above the Path~
+High above the Path~
   Several hundred feet above the ground, the wind blows fiercely.  It
 chills you to the bone.  You can look down and just barely see the path
 below you, on the otherwise featureless granite outcrop.  It's hard to
-fly this high, you feel quite dizzy and need to return to a lower
+fly this high without getting dizzy - you'd be much safer at a lower
 altitude.
 ~
 0 0 8
@@ -553,11 +553,11 @@ D5
 0 0 12319
 S
 #12326
-High Above the Path~
+High above the Path~
   Several hundred feet above the ground, the wind blows fiercely.  It
 chills you to the bone.  You can look down and just barely see the path
 below you, on the otherwise featureless granite outcrop.  It's hard to
-fly this high, you feel quite dizzy and need to return to a lower
+fly this high without getting dizzy - you'd be much safer at a lower
 altitude.
 ~
 0 0 8
@@ -567,11 +567,11 @@ D5
 0 0 12320
 S
 #12327
-High Above the Path~
+High above the Path~
   Several hundred feet above the ground, the wind blows fiercely.  It
 chills you to the bone.  You can look down and just barely see the path
 below you, on the otherwise featureless granite outcrop.  It's hard to
-fly this high, you feel quite dizzy and need to return to a lower
+fly this high without getting dizzy - you'd be much safer at a lower
 altitude.
 ~
 0 0 8
@@ -581,11 +581,11 @@ D5
 0 0 12321
 S
 #12328
-High Above the Path~
+High above the Path~
   Several hundred feet above the ground, the wind blows fiercely.  It
 chills you to the bone.  You can look down and just barely see the path
 below you, on the otherwise featureless granite outcrop.  It's hard to
-fly this high, you feel quite dizzy and need to return to a lower
+fly this high without getting dizzy - you'd be much safer at a lower
 altitude.
 ~
 0 0 8
@@ -676,8 +676,9 @@ S
 #12334
 A Huge, Frost-Covered Nest~
   You have arrived at the nest.  It is covered with a thick layer of ice
-that glistens in the sun.  Those bone-chilling cries are much louder now. 
-It looks like you can crawl through a hole in the nest to the north.
+that glistens in the sun.  Those bone-chilling cries are much louder
+here.  It looks like you can crawl through a hole in the nest to the
+north.
 ~
 0 0 5
 D2
@@ -691,7 +692,7 @@ D0
 S
 #12335
 Inside a Huge, Frost-Covered Nest~
-  This nest is huge, and partly protects you from the wind, even though
+  This nest is huge and partly protects you from the wind, even though
 it's not covered.  However, it feels colder inside the nest, even though
 there is no wind.  Horrid, mind-numbing, bone-chilling shrieks come from
 the north.

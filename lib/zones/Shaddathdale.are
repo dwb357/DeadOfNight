@@ -4,7 +4,7 @@ daniel ironforge~
 Daniel Ironforge~
 A tall man with bright blue eyes is studying a thick book here.
 ~
-He wears his shiny suit of platemail without a helm.  His appearance is
+He wears his shiny suit of plate without a helm.  His appearance is
 such that you immediately know that he keeps himself and his belongings
 impeccably clean.
 ~
@@ -65,7 +65,7 @@ lemhi~
 Lemhi~
 A man dressed in a light blue robe is praying here.
 ~
-He is a old, peaceful-looking man with peppered brown hair.  He has a
+He is an old, peaceful-looking man with peppered brown hair.  He has a
 holy symbol embroidered in his robe.
 ~
 128 0 800 A 4
@@ -121,7 +121,7 @@ F
 #15881
 squirrel~
 a squirrel~
-A squirrel is barking to his complaints that you're here!
+A squirrel is barking his complaints that you're here!
 ~
 It is a common grey squirrel, complete with bushy tail and beady eyes!
 ~
@@ -140,7 +140,7 @@ goldfish giant fish~
 a giant goldfish~
 A large orange fish is swimming around in the pool here.
 ~
-This is a very large goldfish that swims about lazily in search for food
+This is a very large goldfish that swims about lazily in search of food
 with which to overeat.
 ~
 130 0 0 A 2
@@ -158,14 +158,14 @@ jackrabbit rabbit~
 a jackrabbit~
 A funny bunny with long ears is twitching his nose at you!
 ~
-It has long hind legs and long ears and finds you most interesting.
-Though it doesn't care to get a closer look at you, its gaze never leaves
+He has long hind legs and long ears and finds you most interesting.
+Though he doesn't care to get a closer look at you, his gaze never leaves
 you.
 ~
 130 0 0 A 2
 30 -9 -9 30d8+588 3d8+17
 -1 0 0 14
-7 7 0
+7 7 1
 S
 
 ~
@@ -312,7 +312,7 @@ dustin spurhassle~
 Dustin Spurhassle~
 A short little thief named Dustin Spurhassle stands here.
 ~
-He has gnomish features, and looks a bit skittish at your presence.  
+He has gnomish features and looks a bit skittish at your presence.  
 ~
 128 0 -400 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -347,7 +347,7 @@ F
 ~
 #15893
 assassin~
-The Assassin~
+the assassin~
 A figure dressed completely in black tries to kill you.
 ~
 He has no distinguishable details, for he is covered head to toe in black
@@ -404,8 +404,8 @@ F
 ~
 #15896
 sergeant arms~
-Sergeant at Arms~
-A Sergeant at Arms stands here.
+the sergeant-at-arms~
+A sergeant-at-arms stands here.
 ~
 Of military background, his awards are displayed on his lapel proudly. 
 He looks you up and down, sizing you up.
@@ -424,7 +424,7 @@ F
 ~
 #15897
 parson~
-the Parson~
+the parson~
 A devout parson stands here offering prayers in your behalf.
 ~
 He is a small, pale man of middle age.  Dressed in white, he looks rather
@@ -527,11 +527,11 @@ F
 ~
 #15902
 guard gatekeep~
-the Gatekeep Guard~
+a Gatekeep Guard~
 A tall guard watches over the gate to the Shaddathdale Keep.
 ~
 The Lords of Shaddathdale have chosen only the finest warriors in their
-behalf, and these are no exception.  Seasoned and battlescarred, they
+behalf, and these are no exception.  Seasoned and battle scarred, they
 look as though they fear nothing in the world.
 ~
 2 0 800 A 5
@@ -550,7 +550,7 @@ F
 ~
 #15903
 guard tower~
-the Tower Guard~
+a Tower Guard~
 A stout tower guard is responsible for manning one of the keep towers.
 ~
 His appearance is similar to the other guards in the Keep, for the Lords
@@ -779,7 +779,7 @@ F
 ~
 #15914
 lady sweet old~
-a Sweet Old Lady~
+a sweet old lady~
 A sweet old lady offers to tell you the secret of her stones.
 ~
 She has a pleasant look on her face, and age has not removed the sparkle
@@ -912,6 +912,8 @@ long, thick black hair is pulled back into a ponytail.
 55 -20 -20 55d8+2095 6d8+28
 4320 0
 7 7 1
+P
+WeaponGuy
 S
 
 ~
@@ -1000,7 +1002,7 @@ townswoman woman~
 a townswoman~
 A townswoman wanders the streets.
 ~
-She windowshops aimlessly, and pays no heed to anyone around her.
+She window-shops aimlessly, and pays no heed to anyone around her.
 ~
 0 0 600 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -1058,7 +1060,7 @@ pig~
 a pig~
 A dirty old pig wallows in the mud.
 ~
-Fat, round, pink, your basic pig.
+Fat, round, pink - your basic pig.
 ~
 2 0 0 A 0
 10 11 11 10d8+41 1d8+6
@@ -1329,7 +1331,7 @@ L
 #15885
 wool socks pair~
 a pair of wool socks~
-A pair of thick wool socks waits to warm your feet.
+A pair of thick wool socks wait to warm your feet.
 ~
 ~
 9 16 65 0
@@ -1531,9 +1533,9 @@ A fresh classic chocolate chip cookie has been left here for you.
 2 0 0 0
 1 20 0
 #15905
-plate spring dawn platemail~
+plate spring dawn~
 the Plate of the Spring Dawn~
-A brightly polished suit of platemail awaits a noble wearer.
+A brightly polished suit of plate awaits a noble wearer.
 ~
 ~
 9 33554437 9 1142948311
@@ -1544,35 +1546,39 @@ A
 A
 29 16
 E
-plate spring dawn platemail~
-This exceptional set of platemail was crafted, perhaps divinely, for use
+plate spring dawn plate~
+  This exceptional set of plate was crafted, perhaps divinely, for use
 by paladins and others of noble pursuits.
 ~
 L
 30
 #15906
 holy sword sun longsword~
-a Holy Sword of the Rising Sun~
+the Holy Sword of the Rising Sun~
 A longsword with a bright, unblemished blade lies here.
 ~
 ~
-5 33554437 8193 1142948309
+5 33554437 8193 1142948341
 0 4 6 3
 12 150000 80000
 A
 40 2
 A
 30 120
+A
+57 1
+A
+57 29
 E
 holy sword sun longsword~
-This sword serves only those of good virtue, as those who divinely
+  This sword serves only those of good virtue, as those who divinely
 enchanted this sword have decreed!
 ~
 L
 30
 #15907
 wolf claw necklace~
-a Wolf Claw necklace~
+a wolf claw necklace~
 A ragged necklace with a withered wolf's claw is tangled up here.
 ~
 ~
@@ -1585,7 +1591,7 @@ L
 20
 #15908
 short sword backstabbing~
-a Short Sword of Backstabbing~
+a short sword of backstabbing~
 A short sword with a slightly curved blade is waiting to be used.
 ~
 ~
@@ -1600,12 +1606,12 @@ L
 30
 #15909
 mace disruption~
-a Mace of Disruption~
-A heavy mace with thick knobbies on it head lies here.
+a mace of disruption~
+A heavy mace with thick knobs on its head lies here.
 ~
 ~
 5 33554436 8193 1073741921
-0 0 0 0
+0 5 5 7
 15 60000 25000
 A
 30 59
@@ -1795,7 +1801,7 @@ Shadow Gap~
   The rough spires that stretch to the sky before you dominate your field
 of vision.  They and the surrounding hills cast deep shadows over your
 vantage point, especially in the late afternoon.  The road you have been
-travelling continues to the south and to the north, splitting the age-old
+traveling continues to the south and to the north, splitting the age-old
 mountains and disappearing into the shadows and into the heart of the
 range.  
 ~
@@ -1813,8 +1819,8 @@ S
 The Sounds of Haggling~
   The cool, calm air coupled with the foreboding darkness of the shadows
 cast a gloom over the trail.  You begin to hear a familiar noise from the
-north.  It is the sound of people-LOTS of people!  Shaddathdale must not
-be far from here!
+north.  It is the sound of people - LOTS of people!  Shaddathdale must
+not be far from here!
 ~
 0 0 5
 D0
@@ -1846,12 +1852,12 @@ D0
 S
 #15878
 View of the Marketplace~
-  All the color and splendor of the Shaddathdale Marketplace is now in
-full view!  You can see that a variety of things are sold and bought
-here, from exotic spices to fattened livestock to beautiful polished
-stones for that "special someone".  Your senses come alive as your nose
-catches a whiff of fresh baked bread and your ears follow a faint tune
-played on a flute.
+  All the color and splendor of the Shaddathdale Marketplace is in full
+view!  You can see that a variety of things are sold and bought here,
+from exotic spices to fattened livestock to beautiful polished stones for
+that "special someone".  Your senses come alive as your nose catches a
+whiff of fresh baked bread and your ears follow a faint tune played on a
+flute.
 ~
 0 524288 5
 D2
@@ -1959,7 +1965,7 @@ Barterer's Boulevard~
 feverishly vie for anything of value that you have.  Just in a matter of
 seconds you notice one particular item change ownership three times!  It
 is as though their true pleasure is not in the profit, but in the actual
-hunt for a bargain!  To the west is the breadmaker.
+hunt for a bargain!  To the west is the baker.
 ~
 0 524288 1
 D1
@@ -2080,9 +2086,9 @@ S
 Shaddath Road~
   From here you can almost see the rest of Shaddathdale.  The farmalnds
 to the north, shadowed by the tallest peaks of this mountain chain.  To
-the south, more mountains.  The west you see the neverending smoke rising
-from the burning pit.  To the east, a line of buildings on the south side
-of the road and a distant tower on the north side.
+the south, more mountains.  The west you see the never-ending smoke
+rising from the burning pit.  To the east, a line of buildings on the
+south side of the road and a distant tower on the north side.
 ~
 0 524288 1
 D1
@@ -2096,10 +2102,10 @@ D2
 S
 #15890
 Shaddath Road~
- You stand at the north end of the jutting ridge.  You can see two young
+  You stand at the north end of the jutting ridge.  You can see two young
 ones, a boy and a girl, climbing up a narrow crevice to the top.  From
 the grins on their faces and their blushing cheeks, you know they are up
-to some no-good shenannigans!  Perhaps they are going somewhere they
+to some no-good shenanigans!  Perhaps they are going somewhere they
 aren't supposed to go?
 ~
 0 524288 1
@@ -2226,7 +2232,7 @@ S
 Shaddath Road~
   You stand at a three-way intersection in the heart of Shaddathdale. 
 The path to the south leads to Shaddathdale Keep, where the Lords of the
-land reside.  West will get you to Shaddathdale's maketplace of fame,
+land reside.  West will get you to Shaddathdale's marketplace of fame,
 with various shops along the way, while east will lead to some of the
 villager's homes and, eventually, the road to the mines!
 ~
@@ -2304,9 +2310,10 @@ S
 Shaddath Walk~
   Here the path bends to the east and south.  There is a small, polished
 wooden bench here for those not fond of walking or who are not able to
-walk much.  Many of the townsfolk send their children her to play despite
-the objections of the Lords, knowing that the area is well-protected and
-guarded, and there's no chance of them wandering off and getting lost. 
+walk much.  Many of the townsfolk send their children here to play
+despite the objections of the Lords, knowing that the area is
+well-protected and guarded, and there's no chance of them wandering off
+and getting lost. 
 ~
 0 524288 1
 D0
@@ -2331,9 +2338,9 @@ S
 #15899
 Shaddath Walk~
   At this point the path is covered in shadow nearly all day.  The town
-is no longer visible to the nothwest, nor is the keep visible to the
+is no longer visible to the northwest, nor is the keep visible to the
 northeast.  The flowers that lined the path are replaced by small trees
-here, full of birds who dart back and forth from limb to ground scouring
+here, full of birds that dart back and forth from limb to ground scouring
 the ever-moist soil for grubs and worms. 
 ~
 0 524288 1
@@ -2348,7 +2355,7 @@ D3
 S
 #15900
 Shaddath Walk~
-   The path elbows south and west here.  To the south you can see that it
+  The path elbows south and west here.  To the south you can see that it
 again goes east, toward the Keep.  This small crevice between the
 mountains provides good refuge from the scorching sun on hot summer days,
 as the temperature is always a few degrees cooler.  You notice several
@@ -2412,7 +2419,7 @@ the prettiest.  It features dark granite with inlaid hardwood planks
 every foot or so and an unusual wrought iron chandelier hanging from the
 ceiling.  Legend has it that one of the Lords had fallen in love with his
 cook on this bridge.  Indeed she could prepare the finest meals, but her
-true profession was that of a thief!  After relieveing all of the Lords
+true profession was that of a thief!  After relieving all of the Lords
 of at least some of their wealth she was discovered!  The heartbroken
 Lord, to prevent her from being captured and punished, brought her here,
 said goodbye, and tearfully banished her from the town. 
@@ -2452,13 +2459,13 @@ D3
 S
 #15905
 Shaddath Walk~
-  The sight before you is majestic! If you are approaching from the west,
-this is your first view of it.  If you are headed opposite, it is your
-last.  Nestled in the center of a small glen against a backdrop of bare
-mountains is the jewel of all Shaddath, the Shaddathdale Keep.  From here
-you have a fair view of its outer wall and the upper part of the Halls of
-the Lords within it.  You can make out soldiers patrolling the top of the
-wall and some stationed on each tower, of which there are six. 
+  The sight before you is majestic!  If you are approaching from the
+west, this is your first view of it.  If you are headed opposite, it is
+your last.  Nestled in the center of a small glen against a backdrop of
+bare mountains is the jewel of all Shaddath, the Shaddathdale Keep.  From
+here you have a fair view of its outer wall and the upper part of the
+Halls of the Lords within it.  You can make out soldiers patrolling the
+top of the wall and some stationed on each tower, of which there are six. 
 ~
 0 524288 1
 D1
@@ -2474,9 +2481,9 @@ S
 Shaddath Walk~
   To the north a glen offers a peaceful break in the mountains.  In the
 center stands the regal Shaddathdale Keep.  It is home of the rulers of
-this land and meeting place of nobles and diplomats from  all over the
+this land and meeting place of nobles and diplomats from all over the
 world.  To the west is the lovely Shaddath Walk.  Many honorable
-dignitaries and heroes of legend have trod this path, and now you may
+dignitaries and heroes of legend have trodden this path, and now you may
 count yourself among them!
 ~
 0 524288 1
@@ -2519,7 +2526,7 @@ The Gatekeep~
 see the front of Ironforge Hall, said to be a haven for paladins.  You
 are certain that by now your every move is being watched by the guards in
 each of the Keep's towers and who knows where!?  The portcullis is still
-closed and without an invitation you're not sure how you'll ever get
+closed, and without an invitation, you're not sure how you'll ever get
 in!
 ~
 0 524288 1
@@ -2658,8 +2665,8 @@ D3
 S
 #15915
 Fine Wines~
-  A lively foreigner has chosen this spot to sell his specialty-wine!  As
-is the norm at this marketplace, his product is rivaled by none in the
+  A lively foreigner has chosen this spot to sell his specialty - wine! 
+As is the norm at this marketplace, his product is rivaled by none in the
 known world, and as always the price is equally unrivalled.  Much of the
 wine served at social functions of the Keep are bought here.  There are
 free samples for those so inclined to try their hand at wine tasting. 
@@ -2712,7 +2719,7 @@ Leatherworks~
   The smell in this shop is very soothing, only slightly tainted by some
 of the dyes used.  The craftsman who makes the items herein is very
 skilled, careful to make every item as comfortable as possible for the
-user.  There are many different things availible, but this particular
+user.  There are many different things available, but this particular
 leatherworker specializes in footwear, said by many to be the best money
 can buy!
 ~
@@ -2733,7 +2740,7 @@ heated oils and iron, capped with the smell of burning coal in the forge.
 Many common items are displayed throughout the shop, but his best work is
 hanging on the wall behind the counter!
 ~
-0 524424 0
+0 524440 0
 D0
 ~
 ~
@@ -2747,7 +2754,7 @@ marketplace and the other specialty shops that dot the roadside.  Despite
 all this, some of the "old timers" loyally kept this as their favorite
 hangout.  Thus, it was converted into a tavern.  The name never changed,
 as the barkeep will tell you, '...it is still a trading post, but instead
-of good merchandise, we trade good times!'.  There is a side entrance to
+of good merchandise, we trade good times!'  There is a side entrance to
 the east.
 ~
 0 524296 0
@@ -2763,7 +2770,7 @@ S
 #15921
 The Lords and Ladies Inn~
   This inn was built shortly after the old trading post across the
-street.  It was used largely by the miners who travelled here to work in
+street.  It was used largely by the miners who traveled here to work in
 the mines.  During that time the wall around the Keep was near
 completion, and Shaddathdale showed great promise.  The lobby is
 dimly-lit and looks comfortable, much as the rooms no doubt do.  There is
@@ -2829,7 +2836,7 @@ tower zor~
   It seems distant, yet it isn't so.  Though common sense dictates that
 buildings don't do such, your eyes are telling you that the building
 pulsates, as if taking long, deep breaths.  As if that weren't enough,
-you catch glimpses of lightning streaking about and hugging  the tower...
+you catch glimpses of lightning streaking about and hugging the tower...
 or so your eyes would have you believe! 
 ~
 S
@@ -2885,7 +2892,7 @@ as if clouds are toying with the tower's supply of natural light.
 S
 #15926
 Main Hallway~
-  This is the main hallway of Ironforge Hall.  Immediately you recogninze
+  This is the main hallway of Ironforge Hall.  Immediately you recognize
 the cleanliness of the building and everything in it.  The echoes of
 every little sound resonate sharply and crisply from the solid marble
 that the interior is composed of.  You can hear soft chanting coming from
@@ -2936,7 +2943,7 @@ D3
 S
 #15928
 Main Hallway~
-  This is the southern end of te main hallway in Ironforge Hall.
+  This is the southern end of the main hallway in Ironforge Hall.
 Everything around you is sold marble that reflects sound quite nicely. 
 It is almost as if you are in some sort of chapel or temple.  You pick up
 faint chanting coming from a room just north and to the left.  A large
@@ -3050,7 +3057,7 @@ D2
 S
 #15933
 Library~
-  This library, like the rest of this hall, is spick and span.  All the
+  This library, like the rest of this hall, is spick-and-span.  All the
 books are categorized and arranged on the shelves such that it would make
 the most anal retentive librarian proud.  You're not sure, but it looks
 as though the books are even arranged by size!  There are only two tables
@@ -3067,7 +3074,7 @@ S
 #15934
 Guest Quarters~
   This room is simple and tidy, just like the rest.  Currently there is
-noone using it, as all the drawers and armoire are empty.  There is no
+no one using it, as all the drawers and armoire are empty.  There is no
 sign of the pink disc that normally seems to jump out at you around every
 corner.  Perhaps Lord Ironforge is gracious enough to spare his guests
 the sight of it in their own room!
@@ -3080,7 +3087,7 @@ D0
 S
 #15935
 Spiral Staircase~
- This staircase winds its way to the first floor in a spiral.  The
+  This staircase winds its way to the first floor in a spiral.  The
 railings and supports are fashioned into the likeness of rosebushes.  The
 steps are polished rosewood and every other one has carved into it the
 symbol of Lord Ironforge's god.   
@@ -3220,7 +3227,7 @@ S
 #15942
 Main Hallway~
   This is the south end of the main hallway.  Just like the north end, it
-contains various plant life dangling about.  There is a small rack
+contains various plants dangling about.  There is a small rack
 mounted on the wall upon which to hang your coat or cloak.  You can't put
 your finger on it, but something's amiss in this place that is supposed
 to represent a dignitary's home.
@@ -3278,7 +3285,7 @@ Stairs~
 the cut-off branches on them.  The handrails and supports are the same
 way, but the risers are carefully finished and polished oak.  Odd little
 vines weave their way in and out and around the staircase, suggesting
-that it is the vines themselves that hold it in place. You are at the
+that it is the vines themselves that hold it in place.  You are at the
 bottom of these stairs.
 ~
 0 524808 0
@@ -3294,12 +3301,12 @@ S
 #15946
 Nature Path~
   Despite the fact that you are inside the hall of a lord, the floor
-beneath you is solid earth.  You can hear the sounds of various wildlife
-echo throughout this great chamber.  There is no question that powerful
-magic is at work here, as you can see that different terrains and
-climates exist within inches of one another.  The path continues to the
-west.  To the north is an arrid, dry environment while to the south is a
-cooler highland type area. You may exit into the main hallway to the
+beneath you is solid earth.  You can hear the sounds of various types of
+wildlife echo throughout this great chamber.  There is no question that
+powerful magic is at work here, as you can see that different terrains
+and climates exist within inches of one another.  The path continues to
+the west.  To the north is an acrid environment while to the south is a
+cooler highland type area.  You may exit into the main hallway to the
 east.  
 ~
 0 524288 0
@@ -3458,7 +3465,7 @@ William's Quarters~
   Nothing in this room was made by a professional.  For instance, instead
 of a bed there is a large hammock made of limber vines hanging across the
 room.  The desk features two large stones as legs, while the top is
-composed of thick, sundried hide.  The chest is nought but a section of
+composed of thick, sun dried hide.  The chest is naught but a section of
 hollowed-out sequoia tree trunk, and the drapes and bedclothes are of
 various furs sewn together.
 ~
@@ -3789,8 +3796,8 @@ Secret Vault~
   OK, so it isn't so secret anymore!  Apparently there's more to the
 nitpicky packrat gnome living here!  This must be his personal vault
 where he normally keeps his goodies (when he has any).  The vault isn't
-anything fancy, but the locking mechanism sure is a doozie-a custom lock
-made by Javon Himself!
+anything fancy, but the locking mechanism sure is a doozie - a custom
+lock made by Javon Himself!
 ~
 0 524872 0
 D4
@@ -3874,7 +3881,7 @@ S
 #15978
 Shrine Room~
   The first thing that catches your eye in this room is the statue of a
-12' tall man wearing a chestplate and a full helm.  His bare arms and
+12' tall man wearing a chest plate and a full helm.  His bare arms and
 legs are scarred and bloody and he rides two horses, standing with one
 foot on each of them.  The horses wear light barding with a crest on
 them.  You can go south toward the exit, east, and west.
@@ -4029,7 +4036,7 @@ S
 #15986
 Personal Room~
   This appears to be some sort of miniature shrine room.  There is a
-golden idol on a pedastal in the back of the room, similar to the statue
+golden idol on a pedestal in the back of the room, similar to the statue
 in the downstairs shrine room.  The same symbol can be seen on a banner
 behind the idol, and there is a soft rug on the floor for kneeling and
 praying.
@@ -4058,11 +4065,11 @@ D1
 S
 #15988
 Stairs~
- This is one of the most unique stairways you have ever seen, which seems
-to be a trademark of the halls of this keep.  The railings, support, and
-frame are made of swords, while the risers are simply flattened-out
-shields.  The blades, of course, have been dulled, but the entire
-staircase is kept polished nonetheless.
+  This is one of the most unique stairways you have ever seen, which
+seems to be a trademark of the halls of this keep.  The railings,
+support, and frame are made of swords, while the risers are simply
+flattened-out shields.  The blades, of course, have been dulled, but the
+entire staircase is kept polished nonetheless.
 ~
 0 524808 0
 D3
@@ -4120,7 +4127,7 @@ S
 #15991
 Kitchen~
   The kitchen is no different from the great feasthall, as everything in
-here is of the latest style and finest quality.  Huge cast iron pots hang
+here is of the latest style and finest quality.  Huge cast-iron pots hang
 from giant hooks over a large cutting block.  There are two large
 fireplaces, as well as two brick ovens.  A nice big pot of stew boils in
 one of the fireplaces, penetrating the air with a tantalizing aroma!
@@ -4219,7 +4226,7 @@ S
 Coat Room~
   This is the formal coat room, where guests may leave their coats during
 formal meetings in the meeting hall.  There are enough hooks here to
-accomodate half the clothing worn by the guards of the Keep!  On the
+accommodate half the clothing worn by the guards of the Keep!  On the
 north wall is a full-length mirror so guests can check their appearance
 before going on.
 ~
@@ -4263,8 +4270,8 @@ Meeting Hall~
   A large table stands in the center, shaped like a hexagon except with
 one side missing for access to the inside.  Comfortable chairs surround
 the stout table, waiting for their occupants to convene.  Each setting is
-equipped with a quill and bottle of ink. An enormous tapestry hangs over
-the center of the room bearing the symbol of the Lords of Shaddathdale-A
+equipped with a quill and bottle of ink.  An enormous tapestry hangs over
+the center of the room bearing the symbol of the Lords of Shaddathdale: a
 serpent with wyrm heads on each end facing a sword in the center, which
 is flanked on one side by an image of the sun and an image of the moon on
 the other side, underneath the wyrm heads. 
@@ -4318,10 +4325,10 @@ S
 #16001
 Outer Gatekeep~
   Though you have come this far, the portcullis is not raised for you. 
-In fact, you hear a shout from above saying 'Begone! You've no business
-here!'.  As those words echo and fade into the hollows around you, you
-hear a new sound coming from within the Keep-a horse and carriage!  It is
-coming toward the gatekeep, apparently leaving.  This may be your only
+In fact, you hear a shout from above saying 'Begone!  You've no business
+here!'  As those words echo and fade into the hollows around you, you
+hear a new sound coming from within the Keep - a horse and carriage!  It
+is coming toward the gatekeep, apparently leaving.  This may be your only
 chance to sneak in!  The portcullis slowly begins to rise...
 ~
 0 524800 -1 32 16002 3 32 5
@@ -4335,8 +4342,8 @@ Inner Gatekeep~
   This spot is the only way to get out of the Keep.  If you dash off to
 the south, you can run under the portcullis before it closes and escape
 down Shaddath Walk, or, if you prefer, you may stay inside and take your
-chances.  Who knows-maybe no one will even ask to see the invitation you
-don't have!
+chances.  Who knows - maybe no one will even ask to see the invitation
+you don't have!
 ~
 0 524292 0
 D2
@@ -4490,7 +4497,7 @@ S
 #16010
 West Side of Primos~
   From this angle Primos Hall looks completely intact.  It is the only
-side of the building that wholly survived whatever catastrphy befell it. 
+side of the building that wholly survived whatever catastrophe befell it. 
 The path here runs north and south.
 ~
 0 524808 0
@@ -4545,7 +4552,7 @@ D2
 S
 #16013
 Northwest Corner of Deathrage~
-  You stand between the Northwest wall of the Keep and the northwest
+  You stand between the northwest wall of the Keep and the northwest
 corner of Deathrage Hall.  The path goes south toward the stables and
 east toward the Northwest Tower.
 ~
@@ -4562,7 +4569,7 @@ S
 #16014
 North Entrance of Deathrage~
   You are directly behind Deathrage Hall, on the north side.  There is an
-entrance to the Hall here as well, to the south.  The path goes west or
+entrance to the hall here as well, to the south.  The path goes west or
 east.
 ~
 0 524808 0
@@ -4588,7 +4595,7 @@ Northwest Corner of Courtyard~
   You can see the courtyard of the Keep from here, to the southeast.  To
 the southwest is the corner of Deathrage Hall and to the northeast is the
 corner of Garros Hall.  You can go directly north toward the rear of
-Garros Hall or west to the rear of Deathrage Hall.  Directly east wil
+Garros Hall or west to the rear of Deathrage Hall.  Directly east will
 take you to the front of Garros Hall while south takes you to the east
 side of Deathrage.  Confused yet?
 ~
@@ -4614,7 +4621,7 @@ S
 West Side of Garros~
   You are between Garros Hall and the Northwest Tower.  There is an
 entrance to the tower here to the west.  To the east is a delivery door
-to the Garros Hall Storehouse.  The path goes on to the north and south
+to the Garros Hall storehouse.  The path goes on to the north and south
 as well.
 ~
 0 524808 0
@@ -4638,8 +4645,8 @@ S
 #16017
 Northwest Corner of Garros~
   The walkway has led you to the northwest corner of Garros Hall.  You
-may go south toward the Northwest Tower or east to go directly behing the
-Hall.
+may go south toward the Northwest Tower or east to go directly behind the
+hall.
 ~
 0 524808 0
 D1
@@ -4654,7 +4661,7 @@ S
 #16018
 North Side of Garros~
   This is the northernmost point inside the Keep.  You are between The
-North Wall and the rear of Garros Hall.  You only options are east and
+north wall and the rear of Garros Hall.  Your only options are east and
 west.
 ~
 0 524808 0
@@ -4670,8 +4677,8 @@ S
 #16019
 Northeast Corner of Garros~
   The walkway has led you to the northeast corner of Garros Hall.  You
-may go south toward the Northeast Tower or west to go directly behing the
-Hall.  
+may go south toward the Northeast Tower or west to go directly behind the
+hall.  
 ~
 0 524808 0
 D3
@@ -4685,7 +4692,7 @@ D2
 S
 #16020
 East Side of Garros~
- You are between Garros Hall and the NortheastTower.  There is an
+  You are between Garros Hall and the Northeast Tower.  There is an
 entrance to the tower here to the east.  The path goes on to the north
 and south as well.  
 ~
@@ -4730,7 +4737,7 @@ S
 #16022
 North Side of Ka'Heen~
   You are standing behind Ka'Heen Hall.  Directly north is an entrance to
-the Northest Tower.  The path runs west toward the courtyard and east.
+the Northeast Tower.  The path runs west toward the courtyard and east.
 ~
 0 524808 0
 D1
@@ -4749,7 +4756,7 @@ S
 #16023
 Northeast Corner of Ka'Heen~
   Your view is of the northeast corner of Ka'Heen hall.  To the west is
-the entrance to the Northeast Tower and south takes you to the East side
+the entrance to the Northeast Tower and south takes you to the east side
 of Ka'Heen Hall.
 ~
 0 524808 0
@@ -4779,10 +4786,10 @@ D2
 S
 #16025
 Carriage House~
-  This is the Keep's carriage house.  The Lords own only one carriage,
+  This is the Keep's carriage house.  The Lords own only one carriage;
 the other spaces are for guests.  There is an entrance to the East Tower
 to the east.  To the west is the front of Ka'Heen Hall.  North takes you
-toward the rear of the Hall while south goes to the east side of
+toward the rear of the hall while south goes to the east side of
 Goldtooth Hall.
 ~
 0 524808 0
@@ -4948,7 +4955,7 @@ S
 #16033
 North End of Courtyard~
   This is the north end of a large courtyard in the center of the Keep. 
-From here you can go down a wide stairway to the central courtyard or, if
+>From here you can go down a wide stairway to the central courtyard or, if
 you prefer to avoid stairs, you may circumvent the central courtyard by
 going east or west.
 ~
@@ -4995,7 +5002,7 @@ S
 Center of Courtyard~
   This is the center of the courtyard, as well as the center of the Keep.
 The large fountain that dominates the center is a work of art.  It is a
-large pool, with a dragon's head protruding from the center facing the
+large pool with a dragon's head protruding from the center facing the
 sky.  It swallows a sword, tip first, while four claws emerge from the
 water in the position of the four cardinal directions.  Each claw
 clutches a glowing ball of crystal, which illuminates the courtyard at
@@ -5043,7 +5050,7 @@ S
 #16037
 South End of Courtyard~
   This is the south end of a large courtyard in the center of the Keep. 
-From here you can go down a wide stairway to the central courtyard or, if
+>From here you can go down a wide stairway to the central courtyard or, if
 you prefer to avoid stairs, you may circumvent the central courtyard by
 going east or west.  
 ~
@@ -5136,7 +5143,7 @@ D2
 S
 #16041
 East Side of Deathrage~
-  You stand just beside Deathrage Hall, just to your west.  A beautiful
+  You stand beside Deathrage Hall, just to your west.  A beautiful
 courtyard lies just to the east, but from here you are able to see most
 of the keep.  Neatly laid out and symmetrical, it is a sight to behold!
 ~
@@ -5180,7 +5187,7 @@ S
 East Side of Primos~
   This narrow walkway runs north and south along the western wall. 
 Primos Hall can be seen just to your east, and north of it is Deathrage
-Hall.  A doorway to your immediate west appears to lead one into the west
+Hall.  A doorway to your immediate west appears to lead into the west
 guard tower.
 ~
 0 524808 0
@@ -5224,7 +5231,7 @@ S
 Southeast Corner of Deathrage~
   A walkway runs east from here between Deathrage and Primos Halls, but
 the main walkway runs north and south.  Just to the east is a large
-courtyard, with a beautiful fountain in its center.
+courtyard with a beautiful fountain in its center.
 ~
 0 524808 0
 D0
@@ -5244,8 +5251,8 @@ S
 Southwest Corner of Ka'Heen~
   A small walkway leads from here between Ka'Heen and Goldtooth Halls
 toward the east guard tower.  The main walk, however, leads north and
-south from here, and around a large courtyard in the center of the keep. 
-A beautiful fountain dominates the center of the courtyard.
+south around a large courtyard in the center of the keep.  A beautiful
+fountain dominates the center of the courtyard.
 ~
 0 524808 0
 D1
@@ -5551,7 +5558,7 @@ D5
 S
 #16062
 Southwest Wall~
-  From here, you can see over the delapidated ruins of what used to be
+  From here, you can see over the dilapidated ruins of what used to be
 Primos Hall and are able to view most of the rest of the keep.  It is
 neatly laid out, and obviously the home of the most important Lords in
 Shaddath.  Looking off the wall to the southwest, you are able to see
@@ -5607,7 +5614,7 @@ D2
 S
 #16065
 Northwest Wall~
-  A blast of cold arcic air from the north is enough to keep any guard
+  A blast of cold arctic air from the north is enough to keep any guard
 awake at night!  Though the view is splendid, it is scarcely worth the
 effort to linger and look, for the frigid wind is enough to make the
 mightiest of warriors run for cover!
@@ -5690,7 +5697,7 @@ S
 Collapse!~
   The floor beneath you cracks and moans, and suddenly gives way. 
 Gravity is now your master, as it pulls you down toward the rubble below.
-You are filled with excrutiating pain throughout your body, as you slam
+You are filled with excruciating pain throughout your body, as you slam
 to the floor and do your best to shield yourself from the falling rubble.
 Then a large section of the upper floor breaks off at once, and slams
 down into your face, leaving your last memory that of a sudden flash of
@@ -5704,7 +5711,7 @@ Exotic Domestic Animals~
 lands, like many other things you can buy in this marketplace.  There are
 several to choose from, each one indeed unusual, but something about them
 is vaguely familiar as well.  All are promised to be loyal animal
-companions, altthough the seller will say little else.
+companions, although the seller will say little else.
 ~
 0 524432 5
 D0
@@ -5754,7 +5761,7 @@ Path to the Burning Pit~
   Here the path goes west and south.  You have a pretty good view of the
 pit from here, though you're not close enough to throw anything into it.
 This would be a good time to head south toward the road if you are just
-seeing the sights, as the nauseous odor is becoming quite strong.
+seeing the sights, as the nauseating odor is becoming quite strong.
 Besides, you wouldn't want to run the risk of bumping into that deformed
 monster that is rumored to wander around in the pit, would you?
 ~
@@ -5820,7 +5827,7 @@ S
 Emotion in a Stone~
   This peculiar little tent sells peculiar little items called Emote
 Stones.  They are various colors of various stones in various sizes, each
-color representing a specific emotion. The stones lay grouped in piles,
+color representing a specific emotion.  The stones lay grouped in piles,
 by color, on a small table.  It is easy to ascertain that they are
 carefully collected and polished by the old lady that sells them.  You
 can see by the degree of shine that she puts much effort and great

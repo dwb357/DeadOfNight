@@ -23,7 +23,7 @@ larger kitten ghatten ghat~
 the large ghatten~
 A larger ghatten is here.
 ~
-It looks like its smaller sibling but for being...well...larger.
+It looks like its smaller sibling but for being... well... larger.
 ~
 64 16 1000 A 1
 11 10 10 11d8+55 2d8+2
@@ -40,7 +40,7 @@ male adult ghat~
 the male ghat~
 An adult male ghat is here hunting for dinner.
 ~
-Larger yet...how big could they be?...this ghat's head is barely above
+Larger yet... how big could they be?  This ghat's head is barely above
 your knee. 
 ~
 64 16 1000 A 1
@@ -54,7 +54,7 @@ F
 
 ~
 #12178
-matron female ghat~
+matron female ghat mother~
 the mother ghat~
 The matron ghat is here guarding her human's camp.
 ~
@@ -124,9 +124,10 @@ L
 #12175
 A Small Wooded Path~
   You are just off the road and at the entrance of a light forest.  This
-place must be pretty in the spring but it seems to be fall now.  The
-branches of the trees are bare, and leaves cover the ground.  Your
-footsteps rustle in the quietness of the woods.  The path continues west.
+place must be pretty in the spring, when the new leaves and flowers start
+budding.  The branches of the many of the trees are bare right now, and
+leaves cover the ground.  Your footsteps rustle in the quietness of the
+woods.  The path continues west.
 ~
 0 0 3
 D3
@@ -179,7 +180,7 @@ D2
 0 0 12187
 S
 #12178
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -199,7 +200,7 @@ D2
 0 0 12185
 S
 #12179
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -215,7 +216,7 @@ D0
 0 0 12180
 S
 #12180
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -231,7 +232,7 @@ D1
 0 0 12181
 S
 #12181
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -243,7 +244,7 @@ D3
 0 0 12180
 S
 #12182
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -259,7 +260,7 @@ D1
 0 0 12183
 S
 #12183
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -275,7 +276,7 @@ D2
 0 0 12184
 S
 #12184
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -287,7 +288,7 @@ D0
 0 0 12183
 S
 #12185
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -313,14 +314,14 @@ floored with a thick layer of moss that has not been dried by the autumn.
 The dense bush covers you above and to the sides and the only exit is a
 small hole to the east.
 ~
-0 0 3
+0 256 3 2
 D1
 ~
 ~
 1 0 12185
 S
 #12187
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -344,7 +345,7 @@ D2
 0 0 12189
 S
 #12188
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -356,7 +357,7 @@ D3
 0 0 12187
 S
 #12189
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -376,7 +377,7 @@ D3
 0 0 12195
 S
 #12190
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -396,7 +397,7 @@ D2
 0 0 12193
 S
 #12191
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -412,7 +413,7 @@ D2
 0 0 12192
 S
 #12192
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -424,7 +425,7 @@ D0
 0 0 12191
 S
 #12193
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -440,7 +441,7 @@ D3
 0 0 12194
 S
 #12194
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -485,7 +486,7 @@ D2
 0 0 12197
 S
 #12197
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -501,7 +502,7 @@ D1
 0 0 12198
 S
 #12198
-A Path Through the Underbush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -517,7 +518,7 @@ D2
 0 0 12199
 S
 #12199
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -537,7 +538,7 @@ D1
 0 0 12201
 S
 #12200
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -549,7 +550,7 @@ D1
 0 0 12199
 S
 #12201
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -569,7 +570,7 @@ D1
 0 0 12206
 S
 #12202
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -589,7 +590,7 @@ D1
 0 0 12205
 S
 #12203
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -605,7 +606,7 @@ D3
 0 0 12204
 S
 #12204
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -617,7 +618,7 @@ D1
 0 0 12203
 S
 #12205
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.
@@ -633,7 +634,7 @@ D0
 0 0 12207
 S
 #12206
-A Path Through the Underbrush~
+A Path through the Underbrush~
   You are surrounded by shades of yellows and browns.  Along with the
 sound of rodents in the leaves, you hear the crunching sound of something
 larger nearby.

@@ -52,7 +52,7 @@ hands well calloused.
 66 262144 0 A 4
 50 -20 -20 50d8+1721 5d8+28
 1500 0
-7 7 0
+7 7 2
 S
 
 ~
@@ -369,7 +369,7 @@ the dancer~
 A young woman dances here.
 ~
 This young woman is dressed in the height of fashion.  Several yards of
-material must have gone into the skirt of the dress alone!  Its somewhat
+material must have gone into the skirt of the dress alone!  It’s somewhat
 amazing she can stand (much less dance) with that much clothing hindering
 her.
 ~
@@ -468,7 +468,7 @@ could not be that advanced.
 66 262144 0 A 4
 45 -20 -20 45d8+1383 5d8+23
 250 0
-7 7 0
+7 7 2
 S
 
 ~
@@ -578,7 +578,7 @@ lady maid servant woman~
 the woman~
 A lady in waiting waits here.
 ~
-This woman look patient, as if she is very used to waiting.  Her clothes
+This woman looks patient, as if she is very used to waiting.  Her clothes
 are well out of date, but still in good condition.
 ~
 66 262144 0 A 3
@@ -806,6 +806,8 @@ A huge ornate crystal punch bowl sits here.
 10000 0 -1
 P
 Fountain
+L
+35
 #10849
 sack small canvas~
 a small sack~
@@ -853,7 +855,7 @@ L
 #10853
 sword long longsword~
 a longsword~
-A longsword lays here, collecting dust.
+A longsword lies here, collecting dust.
 ~
 ~
 5 33554436 8193 841
@@ -863,6 +865,10 @@ A
 40 3
 A
 2 1
+A
+57 1
+A
+57 29
 L
 45
 #10854
@@ -879,7 +885,7 @@ L
 #10855
 message scroll~
 a message scroll~
-A small scroll lays here, forgotten.
+A small scroll lies here, forgotten.
 ~
 ~
 2 16 1 0
@@ -944,7 +950,7 @@ L
 #10860
 bathing suit~
 a woman's bathing suit~
-A woman's bathing suit lays here, frilling.
+A woman's bathing suit lies here, frilling.
 ~
 ~
 11 16 9 4194304
@@ -1824,7 +1830,7 @@ Kitchen~
   This spacious room is obviously a kitchen.  Fire pits, ovens, stoves,
 sinks, and lots of cabinets and shelves are taking up space.  Against the
 south wall is what looks like it might be a chute leading downstairs. 
-There isn't an opening on this side of the wall, it looks as if it is
+There isn't an opening on this side of the wall; it looks as if it is
 accessed from the outside.
 ~
 0 524296 0
@@ -2674,9 +2680,10 @@ ballroom.
 ~
 0 589832 0
 D0
-Heavy curtains.~
+Heavy curtains.
+~
 curtains~
-2 0 10929
+3 0 10929
 D2
 The ballroom continues.~
 ballroom~
