@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:21 $
-*  $Revision: 1.135 $
+*  $Date: 1998/08/04 00:19:21 $
+*  $Revision: 1.136 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1630,8 +1630,8 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	    break;
 	case ITEM_INSTRUMENT:
 	    sprinttype(j->value[0], instrument_types, buf2);
-	    sb.printf("Type: %s", buf2);
-	    sb.printf("Status: %d/%d", j->value[1], j->value[2]);
+	    sb.printf("Type: %s\n\rStatus: %d/%d",
+		      buf2, j->value[1], j->value[2]);
 	    break;
 	default:
 	    sb.printf("Values 0-3 : [%ld] [%ld] [%ld] [%ld]",
