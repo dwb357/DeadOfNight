@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-7 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/21 22:18:25 $
-*  $Revision: 1.13 $
+*  $Author: smith $
+*  $Date: 2002/08/10 10:03:17 $
+*  $Revision: 1.1 $
  */
 
 //
@@ -34,8 +34,8 @@
 #define HAVE_inet_ntoa		1
 #define HAVE_srand		1
 #define HAVE_getdtablesize	1
-#undef HAVE_sbrk		1
-#undef HAVE_end		1
+#undef HAVE_sbrk		
+#undef HAVE_end		
 
 //
 // define existence of some fields

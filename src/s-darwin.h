@@ -2,8 +2,8 @@
  * Copr. 1994-7 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:27 $
-*  $Revision: 1.4.4.1 $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.5 $
  */
 
 //
@@ -14,11 +14,11 @@
 #define HAVE_STDLIB_H		1
 #define HAVE_UNISTD_H		1
 #define HAVE_ARPA_INET_H	1
-#undef HAVE_FEATURES_H		1
-#undef HAVE_MALLOC_H		1
-#undef HAVE_GETOPT_H		1
+#undef HAVE_FEATURES_H		
+#undef HAVE_MALLOC_H		
+#undef HAVE_GETOPT_H		
 #define	HAVE_ERRNO_H		1
-#undef HAVE_GDBM_H		1
+#undef HAVE_GDBM_H		
 
 #if defined(__GNUG__) && ((__GNUC__ * 1000 + __GNUC_MINOR__) <= 3000)
 #define HAVE_strstream		1
@@ -32,8 +32,8 @@
 #define HAVE_inet_ntoa		1
 #define HAVE_srand		1
 #define HAVE_getdtablesize	1
-#undef HAVE_sbrk		1
-#undef HAVE_end			1
+#undef HAVE_sbrk		
+#undef HAVE_end			
 
 //
 // define existence of some fields
