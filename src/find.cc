@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/11 06:55:33 $
-*  $Revision: 1.11 $
+*  $Date: 1998/06/11 21:03:12 $
+*  $Revision: 1.12 $
 */
 
 #include "config.h"
@@ -667,8 +667,8 @@ int generic_find(char *arg, int bitvector, char_data *ch,
     if (!name[0])
 	return(0);
   
-    *tar_ch  = 0;
-    *tar_obj = 0;
+    if(tar_ch)	*tar_ch  = 0;
+    if(tar_obj)	*tar_obj = 0;
   
     if (IS_SET(bitvector, FIND_CHAR_ROOM)) { /* Find person in room */
 	if ((*tar_ch = get_char_room_vis(ch, name)) != 0) {
