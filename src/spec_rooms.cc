@@ -1,14 +1,17 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/10/04 19:09:25 $
-*  $Revision: 1.37 $
+*  $Date: 1997/12/19 20:46:55 $
+*  $Revision: 1.38 $
 */
 #include "config.h"
 
 #include <stdio.h>
 #if USE_stdlib
 #include <stdlib.h>
+#endif
+#if USE_errno
+#include <errno.h>
 #endif
 
 #include "structs.h"
@@ -537,6 +540,12 @@ void SaveRoomObjects(room_data* rp)
     sprintf(buf, "rooms/%ld", rp->number);
     
     fstream	stream(buf, ios::out);
+    if(!stream.is_open())
+    {
+	print_log("SaveRoomObjects: %s: %s", buf, strerror(errno));
+	return;
+    }
+
     CTaggedFile	file(&stream);
     
     for(obj = rp->contents ; obj ; obj = next)
@@ -562,6 +571,12 @@ void LoadRoomObjects(room_data* rp)
     sprintf(buf, "rooms/%ld", rp->number);
     
     fstream	stream(buf, ios::in);
+    if(!stream.is_open())
+    {
+	print_log("LoadRoomObjects: %s: %s", buf, strerror(errno));
+	return;
+    }
+
     CTaggedFile	file(&stream, CTaggedFactory::gFactory);
     
     while((tag = file.ReadObject()) != NULL)
