@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/01/22 01:41:14 $
-*  $Revision: 1.29 $
+*  $Author: smith $
+*  $Date: 2001/04/22 00:47:21 $
+*  $Revision: 1.30 $
 ************************************************************************* */
 
 #include "config.h"
@@ -89,6 +89,9 @@ CGuild* CGuild::FindGuild(const char* name)
 
 CGuild* CGuild::FindGuild(int num)
 {
+//Special negative Guild numbers
+    if (num<0) num=-num;
+
     for(GuildListIterator it = gGuilds.begin() ; it != gGuilds.end() ; it++)
 	if((*it)->number == num)
 	    return *it;
@@ -158,7 +161,7 @@ CGuild::~CGuild(void)
 int CGuild::IsMember(char_data* ch)
 {
     return ((ch->guild == number) ||
-	    (IS_IMMORTAL(ch) && Sponsor() == ch->name));
+	    (IS_IMMORTAL(ch) && Sponsor() == ch->name) || ch->guild < 0);
 }
 
 int CGuild::Join(char_data* ch)

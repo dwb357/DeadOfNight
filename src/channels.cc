@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/04/16 09:01:43 $
-*  $Revision: 1.30 $
+*  $Author: dwb $
+*  $Date: 2001/05/20 01:32:01 $
+*  $Revision: 1.31 $
 */
 
 #include "config.h"
@@ -618,7 +618,8 @@ public:
 
 
 //
-// Clan - a channel for everybody in the same clan as the user
+// 
+//Clan - a channel for everybody in the same clan as the user
 //
 class Clan : public Channel
 {
@@ -640,6 +641,105 @@ public:
 
 	return guild && guild->IsMember(vict);
     }
+
+// over-ride the following so as to allow prepending of chan number for
+// those with special negative guild numbers.
+
+//
+// send the channel message to a single target player
+//
+void Tell(char_data* ch, char_data* vict, const char* mesg)
+{
+    const char* name;
+    char poly[256] = "";
+    
+    if(ch == vict)
+	name = "You";
+    else if(!CAN_SEE(vict, ch))
+	name = "Someone";
+    else if(!IS_IMMORTAL(vict) || !IS_SET(ch->mob_act, ACT_POLYSELF))
+	name = GET_NAME(ch);
+    else
+    {
+	name = GET_NAME(ch);
+	snprintf(poly, sizeof(poly), " (%s)", GET_REAL_NAME(ch));
+    }
+
+    if (vict->guild>=0)
+        print_ch(vict, mMesgFormat, name, poly, mesg);
+    else 
+    {
+        char preMesg[MAX_STRING_LENGTH] ="";
+        snprintf(preMesg, sizeof(preMesg),"#%d-%s",ch->guild,mMesgFormat);
+        print_ch(vict, preMesg, name, poly, mesg);
+    }
+}
+
+//
+// send the channel message to a single target player
+//
+void Emote(char_data* ch, char_data* vict, const char* mesg)
+{
+    const char* name;
+    char poly[256] = "";
+    
+    if(ch == vict)
+	name = "You";
+    else if(!CAN_SEE(vict, ch))
+	name = "Someone";
+    else if(!IS_IMMORTAL(vict) || !IS_SET(ch->mob_act, ACT_POLYSELF))
+	name = GET_NAME(ch);
+    else
+    {
+	name = GET_NAME(ch);
+	snprintf(poly, sizeof(poly), " (%s)", GET_REAL_NAME(ch));
+    }
+
+    while(isspace(*mesg))
+	mesg++;
+
+    if (vict->guild>=0)
+        print_ch(vict, "[%s] %s%s %s\n\r", mName, name, poly, mesg);
+    else 
+    {
+        print_ch(vict, "#%d-[%s] %s%s %s\n\r",ch->guild,mName,name,poly,mesg);
+    }
+}
+
+//
+// send an action (social) to a single player
+//
+void Action(char_data* ch, char_data* vict,
+		     social_messg* action, char_data* target)
+{
+    const char* format;
+    char buf[MAX_STRING_LENGTH];
+
+    if(action->hide && !CAN_SEE(vict, ch))
+	return;
+
+    if(!target)
+	format = (ch == vict) ? action->char_no_arg : action->others_no_arg;
+    else if(target == ch)
+	format = (ch == vict) ? action->char_auto : action->others_auto;
+    else if(target == vict)
+	format = action->vict_found;
+    else
+	format = (ch == vict) ? action->char_found : action->others_found;
+
+    if(!format)
+	return;
+
+    expand_act(vict, format, buf, sizeof(buf), ch, NULL, target);
+	
+    if (vict->guild>=0)
+        print_ch(vict, "[%s] %s\n\r", mName, buf);
+    else 
+    {
+        print_ch(vict, "#%d-[%s] %s\n\r",ch->guild, mName, buf);
+    }
+}
+
 };
 
 
