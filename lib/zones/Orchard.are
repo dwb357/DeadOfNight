@@ -53,7 +53,7 @@ F
 #7453
 weeds green~
 the green weeds~
-The orchard is overun with green weeds.
+The orchard is overrun with green weeds.
 ~
 Thick weeds cover the ground and if you look, they seem to move.
 ~
@@ -72,7 +72,7 @@ beetle black large~
 the black beetle~
 A large black beetle slowly walks across the path.
 ~
-If you bother it, the beetle warns you away with a hissss.
+If you bother it, the beetle warns you away with a hisses.
 ~
 64 0 -300 S
 5 16 16 3d6+5 1d8+1
@@ -87,7 +87,7 @@ F
 #7455
 snake garter~
 the gartersnake~
-A cute little gartersnake slitheres by.
+A cute little gartersnake slithers by.
 ~
 The greenish gartersnake has a slight attitude.
 ~
@@ -334,7 +334,7 @@ S
 Another apple tree.~
 You are standing under the branches of a large apple tree.
 The tree has obviously received the very best of care from
-an experienced gardner.
+an experienced gardener.
 ~
 0 0 2
 D1
@@ -523,7 +523,7 @@ This is the westernmost path of the orchard.  You can detect
 sounds from the city at this point and the trees are slightly
 smaller than the trees on the Eastern side.
 
-Ahead and behind you are apple trees with fresh fruit rippening.
+Ahead and behind you are apple trees with fresh fruit ripening.
 ~
 0 0 2
 D0
@@ -633,7 +633,7 @@ D3
 S
 #7468
 A weedy path.~
-This path is seldom travelled as evidenced by it being overgrown
+This path is seldom traveled as evidenced by it being overgrown
 with weeds.
 
 Small rodents have built nests in the weeds and birds are

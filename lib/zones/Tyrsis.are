@@ -621,7 +621,7 @@ Lewie the pawn broker is here polishing some of his wares.
 Lewie is your typical business man in this part of the city.  His greasy
 hair has been chopped haphazardly, which matches the style of his greying
 beard.  His clothes probably came from his shop... perhaps once fine
-garments, they are miss fitted and rather worn.  He has a pleasent look
+garments, they are miss fitted and rather worn.  He has a pleasant look
 on his face, as if he had just successfully swindled someone.
 ~
 6 8 0 A 3
@@ -806,7 +806,7 @@ A twisted chunk of black metal lies here.
 #4664
 key rimmer fed federation~
 a mystical key~
-A small chunk of metal lies here, fading in and out of existance.
+A small chunk of metal lies here, fading in and out of existence.
 ~
 ~
 18 65536 1 0
@@ -3727,7 +3727,7 @@ S
 On the Docks of Tyrsis~
 You are standing on the docks of the famous seaport of Tyrsis.  From here,
 travelers from all over the world can voyage to the lands to the north, and
-these docks recieve travelers from all parts of the world.  A boat is tied
+these docks receive travelers from all parts of the world.  A boat is tied
 to the west.
 ~
 6 0 0
@@ -3778,7 +3778,7 @@ You catch sight of the Northern Continent.
 S
 #4777
 Pulling up to the dock~
-Your boat manuvers itself into landing.
+Your boat maneuvers itself into landing.
 ~
 6 0 -1 30 3794 1 0
 S
@@ -3809,7 +3809,7 @@ S
 #4781
 Land sighted!~
 You come within sight of the Southern Continent, the skyline of Tyrsis
-is just barely visable.
+is just barely visible.
 ~
 6 0 -1 30 4782 1 0
 S
@@ -3849,7 +3849,7 @@ sure business goes as usual.
 ~
 0 541308 0
 D2
-Beyond the exit you can see the pleasent park.
+Beyond the exit you can see the pleasant park.
 ~
 ~
 0 -1 4717

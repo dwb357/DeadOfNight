@@ -2,7 +2,7 @@
 #400
 elemental fire conjure_spell~
 a fire elemental~
-A elemental fire burns fiercly here.
+A elemental fire burns fiercely here.
 ~
 It is a searing mass of animated flame.  The fire elemental burns like
 an inferno as it moves about.
@@ -95,10 +95,10 @@ and then offers you a little copper bowl.
 #407
 salamander poly_spell~
 a salamander~
-A long, slimey salamander slithers around on the ground.
+A long, slimy salamander slithers around on the ground.
 ~
 Looking at this makes you want to puke, it seems to remind you of 
-a slimey mandrake root.
+a slimy mandrake root.
 ~
 0 0 0 A 0
 20 20 20 40 1d2+0
@@ -1294,7 +1294,7 @@ The ring of hero's lies here.
 0 0 20000
 E
 ring hero~
-Perfecly circular, the ring is an absolute work of art.  Made of
+Perfectly circular, the ring is an absolute work of art.  Made of
 seemingly 24 Karat gold and faceted with 20 different rare gemstones,
 the ring is more intricate than the King of Pancea's most prized
 jewelry.  There seems to be in inscription.

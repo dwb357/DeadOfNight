@@ -534,7 +534,7 @@ the ogre queen~
 An Ogre wearing fairly clean clothes is sitting here on a throne.
 ~
 The queen looks as regal as an ogre possibly can.  She has a large
-sceptre in one hand!
+scepter in one hand!
 ~
 130 0 -1000 A 1
 20 4 4 320 3d3+12
@@ -740,7 +740,7 @@ D3
 E
 sign~
 WARNING!!!!
-Dont go North if you are under 6th level or not in a group!!
+Don't go North if you are under 6th level or not in a group!!
 WARNING!!!!
 ~
 S
@@ -1108,7 +1108,7 @@ a faint message.
 S
 #3731
 Passage~
-  You have come to a deadend.  You can go North. 
+  You have come to a dead-end.  You can go North. 
 ~
 9 9 0
 D0
@@ -1757,7 +1757,7 @@ secret~
 S
 #3770
 Passage~
-  You have standing in a tunnel.  It's a deadend.  You see a sign on
+  You have standing in a tunnel.  It's a dead-end.  You see a sign on
 the wall.  You can go South. 
 ~
 9 9 0
@@ -1955,7 +1955,7 @@ S
 #3783
 Orange Knight's Room~
   You are standing in a hexagonal room.  You see there is a tall
-knight standing protectly in front of a ladder going down into the
+knight standing protectively in front of a ladder going down into the
 darkness. You can go North, South, or Down. 
 ~
 9 9 0
@@ -1970,7 +1970,7 @@ secret~
 S
 #3784
 Passage~
-  You have come to a deadend.  The passage looks like it has
+  You have come to a dead-end.  The passage looks like it has
 collapsed. You can go South. 
 ~
 9 9 0
@@ -2235,7 +2235,7 @@ D1
 0 -1 3802
 S
 #3799
-Vistor's Quarters~
+Visitor's Quarters~
   You have entered a room with some beds and dressers.  There is
 a closet or two against the walls.  It's cleaner here.  You can go
 South. 
@@ -2249,7 +2249,7 @@ S
 #3800
 Kitchens of the Ogres~
   You have entered a huge kitchen.  There are pots and pans
-everywhere! Big pots are cooking on the stoves.  God knows whats
+everywhere! Big pots are cooking on the stoves.  God knows what's
 in them!  If you aren't careful, it might be you!  You can South. 
 ~
 9 9 0
@@ -2366,7 +2366,7 @@ D3
 S
 #3806
 Passage~
-  You are standing in a tunnel.  You have come to a deadend.  You can
+  You are standing in a tunnel.  You have come to a dead-end.  You can
 go South. 
 ~
 9 9 0

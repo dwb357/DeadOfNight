@@ -208,7 +208,7 @@ A
 E
 ring~
 This ring means much to any who wears it.  It doesn't look all that special though. It's a 
-simple gold band with the egraved words 'With love and hope for our future together'.~
+simple gold band with the engraved words 'With love and hope for our future together'.~
 L
 1
 #11394
@@ -323,13 +323,13 @@ use~
 5 10000 5000
 E
 robe~
-These are the vestaments worn by a priest or cleric to perform ceremonies. They are white with purple and gold trim.~
+These are the vestments worn by a priest or cleric to perform ceremonies. They are white with purple and gold trim.~
 L
 1
 #11402
 slice wedding cake~
 a slice of wedding cake~
-A slice of wedding cake lays here. It looks like it would taste reallly good.
+A slice of wedding cake lays here. It looks like it would taste really good.
 ~
 use~
 19 16 1 0
@@ -398,14 +398,14 @@ use~
 1 40 20
 E
 beef~
-This rib of prime beef looks mouthwatering. They are cut small so that you can eat them 
+This rib of prime beef looks mouth-watering. They are cut small so that you can eat them 
 without to much of a mess.~
 L
 1
 #11407
 vault key~
 a vault key~
-A small peuter keys lays here.
+A small pewter keys lays here.
 ~
 use~
 18 0 16385 0
@@ -858,10 +858,10 @@ S
 0
 0
 %s read the list.~
-%s sorry, i'm not interested in buying anything today.~
-%s no matter what your selling, i'm not buying and thats final!~
+%s sorry, I'm not interested in buying anything today.~
+%s no matter what your selling, I'm not buying and thats final!~
 %s trying to cheat me again eh! Try again when you have money.~
-%s this item is worth more then i'm willing to pay. Try elsewheres!~
+%s this item is worth more then I'm willing to pay. Try elsewheres!~
 %s that'll be %d coins, please.~
 %s you'll get no coins for it.~
 1
@@ -887,10 +887,10 @@ S
 0
 0
 %s read the list.~
-%s sorry, i'm not interested in buying anything today.~
-%s no matter what your selling, i'm not buying and thats final!~
+%s sorry, I'm not interested in buying anything today.~
+%s no matter what your selling, I'm not buying and thats final!~
 %s trying to cheat me again eh! Try again when you have money, dood.~
-%s this item is worth more then i'm willing to pay. Try elsewheres!~
+%s this item is worth more then I'm willing to pay. Try elsewheres!~
 %s that'll be %d coins, please.~
 %s you'll get no coins for it.~
 1
@@ -916,10 +916,10 @@ S
 0
 0
 %s read the list.~
-%s sorry, i'm not interested in buying anything today.~
-%s no matter what your selling, i'm not buying and thats final!~
+%s sorry, I'm not interested in buying anything today.~
+%s no matter what your selling, I'm not buying and thats final!~
 %s trying to cheat me again eh! Try again when you have money, dood.~
-%s this item is worth more then i'm willing to pay. Try elsewheres!~
+%s this item is worth more then I'm willing to pay. Try elsewheres!~
 %s that'll be %d coins, please.~
 %s you'll get no coins for it.~
 1

@@ -567,13 +567,13 @@ job very seriously. He says, "What are you doing in my room! Get out!".
 -1 -1 1
 The skexie magister waves a quill at you threateningly.
 ~
-You here some murmering nearby.
+You here some murmuring nearby.
 ~
 S
 The skexie magister waves a quill at you threateningly.
 ~
 F
-You here some murmering nearby.
+You here some murmuring nearby.
 ~
 #2678
 scribe skexie~
@@ -589,14 +589,14 @@ He doesn't even care that you are looking. He keeps on writing.
 The skexie scribe re-inks his quill, and continues to scribble
 frantically.
 ~
-You here some murmering nearby.
+You here some murmuring nearby.
 ~
 S
 The skexie scribe re-inks his quill, and continues to scribble
 frantically.
 ~
 F
-You here some murmering nearby.
+You here some murmuring nearby.
 ~
 #2679
 bard skexie~
@@ -1341,7 +1341,7 @@ S
 Southern Salon~
   This is the northern salon area.  There are resting spots and
 lounging areas here.  Skexie children enjoy the furniture as a
-jungle jim.  The room is well kept in case company wanders in.
+jungle gym.  The room is well kept in case company wanders in.
 The room is rarely used. 
 ~
 64 0 0
@@ -3036,7 +3036,7 @@ M 0     2657     13     2703    ; the flying rat
 D 0     2703     1     1    ; Entrance To The Skexie Quarters
 M 0     2684     10     2704    ; a Bachelor Skexie
 M 0     2659     9     2704    ; the Skexie Guard
-D 0     2704     3     1    ; Inside The Skexie Quaters
+D 0     2704     3     1    ; Inside The Skexie Quarters
 M 0     2684     10     2705    ; a Bachelor Skexie
 M 0     2660     21     2707    ; the Skexie Maiden
 M 0     2657     13     2707    ; the flying rat

@@ -1,7 +1,7 @@
 #ROOMS
 #31100
 The Bridge of Sendic~
-  The Bridge decends to the ground east of here and connects with a major
+  The Bridge descends to the ground east of here and connects with a major
 roadway, and is the only way to access the southern continent from
 Tyrsis. Back to the west is the Bridge, and Tyrsis.  Going north or south
 would mean leaping off the Bridge to your bloody death, therefore causing
@@ -167,7 +167,7 @@ A small sign on the gate proudly proclaims "Kalos' Wilderness Outfitters."
 S
 #31109
 On a pontoon bridge~
-  The pontoons vibrate and sway alarmingly with your motion, but dont
+  The pontoons vibrate and sway alarmingly with your motion, but don't
 worry, in actuality these kind of bridges are very safe.  To the west is
 the shore, and the bridge continues the east, leading to a small island.
 ~
@@ -299,7 +299,7 @@ S
 #31116
 The eastern shore of the island~
   The island lies off to the west, and the mainland is to your east over
-a ponton bridge.
+a pontoon bridge.
 ~
 91 0 2
 D1
@@ -366,7 +366,7 @@ S
 #31120
 On the pontoon bridge~
   You stand at one end of a pontoon bridge.  An island is west of you,
-and the bridge streaches east over the bay, leading to the mainland.
+and the bridge stretches east over the bay, leading to the mainland.
 ~
 91 0 1
 D1
@@ -381,7 +381,7 @@ S
 #31121
 On the pontoon bridge~
   As you walk along the bridge, the sky darkens.  A storm is brewing.  If
-you dont wish for a wave to wash you under the sea, I would hurry along.
+you don't wish for a wave to wash you under the sea, I would hurry along.
 ~
 91 0 -1 80 31122 1 1
 D1
@@ -402,7 +402,7 @@ perhaps your immortal soul.
 S
 #31123
 On the pontoon bridge~
-  The storm has abaited.  The mainland lies to the east, while the bridge
+  The storm has abated.  The mainland lies to the east, while the bridge
 to the island continues west.
 ~
 91 0 1
@@ -499,7 +499,7 @@ S
 On the roadway~
   The roadway turns east to follow the shore.  It also runs north.  To
 the south and the west is a dense forest.  You catch a glimpse of a tower
-over the treetops, but then it dissapears.  Perhaps it was your
+over the treetops, but then it disappears.  Perhaps it was your
 imagination.
 ~
 91 0 2
@@ -532,7 +532,7 @@ D3
 S
 #31131
 On the roadway at the base of a cliff~
-  To the east is a very tall cliff that streaches south as far as you can
+  To the east is a very tall cliff that stretches south as far as you can
 see. The roadway leads back west, and turns south to run along the base
 of the cliff.
 ~
@@ -554,9 +554,9 @@ S
 Going up the cliff~
   Congratulations! You, my dear mortal, have discovered the elusive art
 of flying.  To reward you for your ever-vigilant levitation, you can
-continue up the side of this cliff.  Runner-ups will recieve the home
+continue up the side of this cliff.  Runner-ups will receive the home
 version of the Dead of Night for their computer.  Some members of our
-studio audiance will burn forever in the firey pits of hell.
+studio audience will burn forever in the fiery pits of hell.
 ~
 91 0 8
 D4
@@ -584,12 +584,12 @@ D5
 S
 #31134
 At the top of the cliff~
-  You stand at the top of the cliff.  Dont ask me how you came to stand
+  You stand at the top of the cliff.  Don't ask me how you came to stand
 on the rock by going straight up the side and not moving east to be on
 the brink, thats your problem.  As it is, there is a desert to your east,
 and a sheer drop below you.  Although you can fly, for some reason you
 cannot go into the air in any direction other than down.  Call it
-lazyness if you shall, after all, I'm the one who can slay, so feel free
+laziness if you shall, after all, I'm the one who can slay, so feel free
 to put my work down.
 ~
 91 0 5
@@ -1175,7 +1175,7 @@ D2
 0 0 31168
 S
 #31168
-On the road through the crevace~
+On the road through the crevice~
 ~
 91 0 5
 D0
@@ -1188,7 +1188,7 @@ D2
 0 0 31169
 S
 #31169
-On the road through the crevace~
+On the road through the crevice~
 
 ~
 91 0 5
@@ -1202,9 +1202,9 @@ D2
 0 0 31170
 S
 #31170
-The crevace levels out~
-  The crevace surfaces, leaving you fully aboveground.  You find yourself
-at the east coast of the continent, the ocean streaching as far as the
+The crevice levels out~
+  The crevice surfaces, leaving you fully aboveground.  You find yourself
+at the east coast of the continent, the ocean stretching as far as the
 eye can see. The roadway still continues south.
 ~
 91 0 2
@@ -1342,7 +1342,7 @@ S
 #31180
 The boat fairly flys over the water~
   You are moving very, very fast.  This is not like the old boat to
-Xanth, I dont have the time to build a huge string of rooms 8-)
+Xanth, I don't have the time to build a huge string of rooms 8-)
 ~
 91 0 -1 30 31181 1 1
 S
@@ -1442,7 +1442,7 @@ S
 The banks of a large river~
   There is a large, raging river to the west, any attempts by the
 construction crews to cross it were met with bloody death and
-dismemberment.  Due to these unfortunate occurances, the workers named it
+dismemberment.  Due to these unfortunate occurrences, the workers named it
 the River of the Dead.  The roadway leads due north, away from the river,
 which leads north-west.
 ~
@@ -1476,7 +1476,7 @@ D2
 S
 #31190
 On the roadway in a small grove~
-  Dont you read room titles?  This is the roadway, and it is in a small
+  Don't you read room titles?  This is the roadway, and it is in a small
 grove.
 ~
 91 0 3
@@ -1711,7 +1711,7 @@ D0
 S
 #31207
 In the River of Death~
-  The river pulls you incessently inland at a high rate of speed.
+  The river pulls you incessantly inland at a high rate of speed.
 ~
 91 0 7 15 0
 D0
@@ -1797,7 +1797,7 @@ D0
 S
 #31216
 The rope snaps!~
- The boat is carried away by a suprisingly strong current.
+ The boat is carried away by a surprisingly strong current.
 ~
 91 0 -1 10 31217 1 1
 S
@@ -1809,7 +1809,7 @@ The boat is pulled by the current~
 S
 #31218
 Faster...~
-  You are travelling even faster now.  What could be creating this
+  You are traveling even faster now.  What could be creating this
 incredible pull? And what is that roaring sound?
 ~
 91 0 -1 10 31219 1 1
@@ -2103,7 +2103,7 @@ A murky swamp~
   The air around you is dank and humid, smelling of rotting flesh.  Mist
 swirls all about, reducing visibility to zero.  The ground is mucky and
 seems to seek to drag you under.  Through the trees you catch glimpses of
-a stone structure.  A faint trail is bearly visible leading south.
+a stone structure.  A faint trail is barely visible leading south.
 ~
 81 1 6
 D0

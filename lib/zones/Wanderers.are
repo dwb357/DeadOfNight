@@ -17,7 +17,7 @@ wanderers doctor brain~
 the good doctor~
 A good doctor waits to heal you.
 ~
-A good doctor looks brainey.
+A good doctor looks brainy.
 ~
 322 33554560 0 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -158,7 +158,7 @@ board -guild=19 -write=1 -read=1 -remove=6
 Healing Room~
 This room was provided by the clan as a sanctuary for weary travelers.
 Feel free to use it, but please leave all minions outside.  Also, please
-dont drop anything in this room, we try to keep a clean house here.  A
+don't drop anything in this room, we try to keep a clean house here.  A
 small dial protrudes from the eastern wall.
 ~
 0 819320 0
@@ -204,7 +204,7 @@ S
 #30752
 A large chamber~
 You are in a large chamber with a vaulted ceiling.  As you stare upwards
-at the magnificent paintings on the ceilling, a tear slides down your
+at the magnificent paintings on the ceiling, a tear slides down your
 cheek.  The painting depicts man's fall from grace, and subsequent life
 of toil.
 ~
@@ -254,7 +254,7 @@ S
 #30755
 A meeting room~
 A large half-circle stone table occupies the center of the room.  Several
-chairs circle the table on the outter edge.  A podium occupies the center
+chairs circle the table on the outer edge.  A podium occupies the center
 of the inner edge.  This is where the members of the Wanderers come
 together when it is necessary to convene.
 ~
@@ -267,7 +267,7 @@ S
 #30756
 A large pool~
 A large pool, that might be better named a small lake, is inside this
-room.  A stone walkway cirlces the pool, and steps lead into the pool on
+room.  A stone walkway circles the pool, and steps lead into the pool on
 each of the four sides.
 ~
 0 584 6
@@ -286,7 +286,7 @@ D5
 S
 #30757
 Underwater~
-Several beautifull species of fish inhabit this pool.  Also used by
+Several beautiful species of fish inhabit this pool.  Also used by
 members for relaxation, there was some contention that fish should not
 also occupy it.  
 ~
@@ -303,7 +303,7 @@ S
 #30758
 A large pool~
 A large pool, that might be better named a small lake, is inside this
-room.  A stone walkway cirlces the pool, and steps lead into the pool on
+room.  A stone walkway circles the pool, and steps lead into the pool on
 each of the four sides.
 ~
 0 584 6
@@ -420,7 +420,7 @@ D0
 S
 #30765
 Underwater~
-Several beautifull species of fish inhabit this pool.  Also used by
+Several beautiful species of fish inhabit this pool.  Also used by
 members for relaxation, there was some contention that fish should not
 also occupy it.  
 ~
@@ -441,7 +441,7 @@ S
 #30766
 A large pool~
 A large pool, that might be better named a small lake, is inside this
-room.  A stone walkway cirlces the pool, and steps lead into the pool on
+room.  A stone walkway circles the pool, and steps lead into the pool on
 each of the four sides.
 ~
 0 66120 6
@@ -452,7 +452,7 @@ D0
 S
 #30767
 Underwater~
-Several beautifull species of fish inhabit this pool.  Also used by
+Several beautiful species of fish inhabit this pool.  Also used by
 members for relaxation, there was some contention that fish should not
 also occupy it.  
 ~
@@ -496,7 +496,7 @@ D3
 S
 #30770
 Wanderer's Inn~
-A sexy little receptionist flashes her beautifull smile at you when you
+A sexy little receptionist flashes her beautiful smile at you when you
 walk in.  You wonder if you can get her to show you her room....
 ~
 0 2808 0
@@ -598,5 +598,5 @@ M 0     30753     1     30757    load fish please :)
 *
 *                      All done, All through
 *                      Ok, you already know where the hall goes, so a little reminder to
-*                      make sure recallls and stuff load unlimited, thanks
+*                      make sure recalls and stuff load unlimited, thanks
 S

@@ -83,7 +83,7 @@ D3
 S
 #10105
 Deep in the woods~
-Emmersed deep within the forest, you can't help but imprint the
+Immersed deep within the forest, you can't help but imprint the
 surroundings into your memory.  The floor is several inches deep in
 fallen leaves and needles from the canopy high above.  The deep scent of
 peat rises from the floor with your every step.  A sharp cliff drops to
@@ -178,7 +178,7 @@ S
 Deep in the woods~
 Thick brush surrounds you, hiding your tracks.  You feel a sense of
 panic, realizing that you cannot see an exit from this small area.  You
-notice that there are no large trees here, only short, inpenetrable
+notice that there are no large trees here, only short, impenetrable
 brush.  The ground beneath you quivers as you step upon it.
 ~
 0 0 3
@@ -495,7 +495,7 @@ S
 Approaching a cabin in the woods~
 You approach the door of a small cabin.  The log cabin looks lie it was
 made from hand, from the trees of the very forest you just left.  A small,
-thouroughly worn bench sits here, under the stoop of the cabin.
+thoroughly worn bench sits here, under the stoop of the cabin.
 ~
 0 0 1
 D0
@@ -548,7 +548,7 @@ S
 The cabin foyer~
 Cabinets cover the walls from ceiling to floor.  All of them are empty,
 their doors in various states of disrepair.  There is a break in the
-cabinets to the south, seemingly into the livingroom.
+cabinets to the south, seemingly into the living room.
 ~
 0 8 0
 D1
@@ -642,7 +642,7 @@ S
 #10130
 The cabin roof~
 From the north edge of the roof you get a close look at the huge trees
-of the forest.  Towering above you they are quite forboding, and indicate
+of the forest.  Towering above you they are quite foreboding, and indicate
 the extreme isolation of this home.
 ~
 0 0 4
@@ -774,7 +774,7 @@ S
 #10101
 kodiak bear~
 a kodiak bear~
-An enourmous bear stands here, ready to attack!
+An enormous bear stands here, ready to attack!
 ~
 This creature looks absolutely ferocious.  Blood hangs from its teeth,
 onto its matted fur.  It looks to be a giant polar bear, though much more
@@ -796,7 +796,7 @@ a kodiak bear~
 A large ferocious bear is here, ready to attack!
 ~
 This large bear stands 8' tall when on all fours.  It's huge paws look to
-be forbidable, and quite lethal.  Blood drips from its huge teeth.
+be formidable, and quite lethal.  Blood drips from its huge teeth.
 ~
 40 33817088 -1000 A 6
 75 -20 -20 75d8+3960 8d8+39
@@ -811,7 +811,7 @@ F
 #10103
 great kodiak bear~
 a kodiak bear~
-An enourmous bear stands here at the ready.
+An enormous bear stands here at the ready.
 ~
 This mammoth creature looks to be the lord of the kodiak.  He stands a
 full 20 feet tall when on all four, and looks to be a viscous monster. 
@@ -832,7 +832,7 @@ bone rabbit~
 a bone rabbit~
 A skeletal looking giant rabbit stands here, ready to attack!
 ~
-This rabbit is absolutley huge.  Standing nearly 15' tall, it looks as
+This rabbit is absolutely huge.  Standing nearly 15' tall, it looks as
 though this would be indeed a fierce foe.
 ~
 40 262656 -1000 A 6

@@ -184,7 +184,7 @@ A prisoner is chained to the wall here.
 ~
 Though his clothes are all in rags, you can see that at one time they
 must have been fine garments.  A metal muzzle has been fitted over the
-poor wretch's mouth, wether to keep him from screaming, or to silence his
+poor wretch's mouth, whether to keep him from screaming, or to silence his
 spell casting you cannot tell.  He looks quite mad, no doubt he's been
 mistreated horribly.
 ~
@@ -2037,7 +2037,7 @@ The shadows obscure your vision.
 S
 #4962
 Entrance to the High Tower~
-  You have reached the entrance to the high tower of sorcerery.  The
+  You have reached the entrance to the high tower of sorcery.  The
 tower looms above you at an incredible height.  It seems to disappear
 into the storm clouds above.  A diamond gate is to the north, guarded
 by a huge golem.  The trail back south has disappeared behind you. 
@@ -2049,12 +2049,12 @@ D0
 0 -1 4963
 S
 #4963
-Inside the High Tower of Sorcerery~
+Inside the High Tower of Sorcery~
   You are inside the high tower of sorcery.  The sight is truly
 amazing.  From here, it is obvious that somehow, the tower is much
 larger on the inside than it is on the outside.  Young mages walk
 about, completely oblivious to your presence.  Exits lead north to
-the common room, west to the dinning room, east to a plain hallway
+the common room, west to the dining room, east to a plain hallway
 and back south through the gate. 
 ~
 9 8 0
@@ -2119,8 +2119,8 @@ D3
 0 -1 4963
 S
 #4966
-Dinning Room~
-  You are in the dinning area of the student mages.  From the number
+Dining Room~
+  You are in the dining area of the student mages.  From the number
 of tables and chairs here, you can see that this room could easily
 seat several hundred people.  It is oddly deserted here, obviously
 not meal time.  Exits lead west to the kitchen, and back east. 
@@ -2291,7 +2291,7 @@ S
 #4976
 A dark passage~
   You are in a dark passage, which comes to an abrupt stop at what
-appears to be a cave-in to the west.  It is certainly unpassable, and
+appears to be a cave-in to the west.  It is certainly impassable, and
 perhaps quite dangerous just being this close.  The only exit leads
 back east. 
 ~
@@ -2435,7 +2435,7 @@ S
 #4985
 Guardians chamber~
   You are in the chamber of the tower guardians.  It is rather
-sparsely furnished, but then again the odd occupants dont look to
+sparsely furnished, but then again the odd occupants don't look to
 need furniture. Here and there a disembodied pair of hands or eyes
 flits about. 
 ~
@@ -2512,7 +2512,7 @@ S
 A hallway~
   You are in a long hallway leading west from here.  The walls
 emit a faint magical glow which provides enough light to see by.
-Some faint moonlight can be seen in the culdesac to the east.
+Some faint moonlight can be seen in the cul-de-sac to the east.
 The hallway continues west and stairs lead down to the level below. 
 ~
 9 8 0
@@ -2532,7 +2532,7 @@ D3
 S
 #4991
 Culdesac~
-  You are in a small culdesac.  A window to the east is letting in
+  You are in a small cul-de-sac.  A window to the east is letting in
 moonlight and a pleasant breeze.  Through it, the surrounding country
 side can be seen.  The only apparent exit leads back west to the
 hallway. 
@@ -3325,7 +3325,7 @@ D3
 S
 #5038
 The Mad Alchemist's workroom~
-  You are in the workroom of The Mad Alchemist.  Bubbling braizers,
+  You are in the workroom of The Mad Alchemist.  Bubbling braziers,
 long glass tubes and scores of oddly shaped vials and bottles are
 everywhere. It is incredibly messy here, crushed glass and other trash
 litter the floor.  The only apparent exit is the one you entered by. 
@@ -3392,7 +3392,7 @@ S
 #5042
 Inside the energy field~
   You feel a stomach twisting sensation as you enter the energy
-field, suddenly you dont think you are where you were.  You are very
+field, suddenly you don't think you are where you were.  You are very
 confused. 
 ~
 9 8 0
@@ -4119,7 +4119,7 @@ D3
 S
 #5085
 The scrying chamber~
-  You are in the scying chamber of the high tower of sorcerery.
+  You are in the scying chamber of the high tower of sorcery.
 It is here that arcane rituals are performed to enable those of the
 art to look in upon denizens throughout the world and spy out their
 darkest secrets.  A huge black cauldron is in the center of the room,
@@ -4922,7 +4922,7 @@ S
 #5129
 The altar~
   You are in a small chapel designed around a beautifully crafted
-golden altar.  Many icons to lesser dieties line the room, but it
+golden altar.  Many icons to lesser deities line the room, but it
 is obvious by one glance at the symbols on the altar, that this room
 was designed for the worship of Mystra, the goddess of magic. 
 ~
@@ -5028,7 +5028,7 @@ D5
 0 -1 5136
 S
 #5136
-The Pancea laboratory of tharmagtalogical study!!~
+The Pancea laboratory of thaumatalogical study!!~
   The room is filled with treasure and magic items.  WOW!!  This must
 be the mother load.  Actually, this is the treasure chamber for the
 thieve's society of Pancea.  You feel a breeze rustle your hair as
@@ -5292,7 +5292,7 @@ S
 0
 #ZONE
 #550
-Tower of Sorcerery~
+Tower of Sorcery~
 5149 30 2
 M 0     4952     8     4954    Shadow Guardian
 M 0     4952     8     4955    Shadow Guardian
