@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:30 $
-*  $Revision: 1.1 $
+*  $Date: 1998/12/27 20:56:37 $
+*  $Revision: 1.2 $
 */
 #include "config.h"
 
@@ -147,7 +147,10 @@ void do_bleed(char_data *ch, char* args, int cmdNo)
 
     // if they're still here and it was an aggressive act start a fight
     if(vict && aggr)
+    {
+	set_fighting(ch, vict);
 	StartFight(vict, ch, TRUE, FALSE);
+    }
 
     ch->alignment -= 25;
     if(ch->alignment < -1000)
