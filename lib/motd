@@ -1,6 +1,8 @@
-DEAD OF NIGHT NEWS                               Updated: 24 Sep 2001
+DEAD OF NIGHT NEWS                               Updated: 7 Oct 2001
 
 			    ** Changes **
+
++  Bards should finally be able to actually track.
 
 +  The much awaited legend list has arrived, try 'legendlist'.
 
@@ -9,9 +11,6 @@ DEAD OF NIGHT NEWS                               Updated: 24 Sep 2001
 +  Paladin tracking skill should now work.  Druids now get track skill
    at level 18.  Druids now have an improved tracking range.  Minor
    and Major Track spells are now self-only.
-
-+  Paladin and psionic skills have been readjusted, they should be
-   more satisfactory now :)
 
 +  Old news:  acapella works, turn undead works, scrapping moderated
 

@@ -627,6 +627,8 @@ void do_track(COMMAND_ARGS)
 	    dist = 10 * GET_LEVEL(ch, RANGER_LEVEL_IND);
 	else if(IS_SET(ch->clss, CLASS_DRUID))
 	    dist = 5 * GET_LEVEL(ch, DRUID_LEVEL_IND);
+	else if (IS_SET(ch->clss, CLASS_BARD))
+	    dist = 4 * GET_LEVEL(ch, BARD_LEVEL_IND);
 	else if (IS_SET(ch->clss, CLASS_THIEF))
 	    dist = 3 * GET_LEVEL(ch, THIEF_LEVEL_IND);
 	else if (IS_SET(ch->clss, CLASS_WARRIOR))
