@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/23 21:40:41 $
-*  $Revision: 1.29 $
+*  $Date: 1998/12/12 23:39:44 $
+*  $Revision: 1.30 $
 ***************************************************************************/
 
 #include "config.h"
@@ -128,7 +128,7 @@ void boot_db(void)
     log("Load clans.");
     CGuild::InitGuilds();
     
-    for (i = 0; i < zone_table.size(); i++)
+    for (i = 0; i < (int) zone_table.size(); i++)
     {
 	char	*s;
 	int	d,e;
@@ -154,7 +154,7 @@ void close_world(void)
     kill_command_pointers();
     log("kill object command pointers");
     kill_obj_cmd_ptrs();
-    log("kill spell pointers");
+    log("kill shops");
     kill_shops();
     log("kill pose messages");
     kill_pose_messages();

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/23 21:40:42 $
-*  $Revision: 1.32 $
+*  $Date: 1998/12/12 23:39:46 $
+*  $Revision: 1.33 $
 */
 
 #include "config.h"
@@ -102,9 +102,7 @@ int main (int argc, char **argv)
     FILE* fp;
     
 #ifdef USE_GC
-    GC_init();
     GC_enable_incremental();
-    GC_dump();
 #endif
 
     ring_init();

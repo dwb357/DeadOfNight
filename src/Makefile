@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/12/12 03:20:46 $
-#  $Revision: 1.69 $
+#  $Date: 1998/12/12 23:39:43 $
+#  $Revision: 1.70 $
 #
 
 # gc=true
@@ -20,6 +20,7 @@ JOBS		:= -pipe
 INCS		:= 
 DEFS		:=
 LSYS		:=
+DEPS		:=
 
 ## for PC running RedHat Linux 5.0 (with glibc2)
 OTHER_CFLAGS	+= -m486 
@@ -27,7 +28,7 @@ SYS_HEADER	= s-linux.h
 SYS_LDFLAGS	=
 LIBRARIES	= -lcrypt
 BINSTALL_FLAGS	= -m 0775
-
+OBJDIR		= obj
 
 ifeq ($(efence), true)
 LIBRARIES	+= -lefence
@@ -35,11 +36,14 @@ endif
 
 ifeq ($(leaks), true)
 LIBRARIES	+= ../gc/gc.a
+DEPS		+= ../gc/gc.a
 endif
 
 ifeq ($(gc), true)
 LIBRARIES	+= ../gc/gc.a
+DEPS		+= ../gc/gc.a
 DEFS		+= -DUSE_GC
+OBJDIR		= gc
 #LSYS		+= -Wl,-defsym,_DYNAMIC=0 -static
 endif
 
@@ -54,8 +58,8 @@ LDFLAGS		:= $(SYM) $(PROF) $(LSYS)
 #
 # target names
 #
-LIB_DBMS	= db.a
-BINS		= dmserver
+LIB		= db.a
+BINS		= $(OBJDIR)/dmserver
 SCRS		= autorun
 PROGS		= $(BINS) $(SCRS)
 BINDIR		= ../bin/
@@ -262,14 +266,17 @@ SYS_HDRS = \
 	s-ultrix.h
 
 ##
-DB_O =	$(DB_C:.cc=.o) db.stubs.o
+DB_O =	$(addprefix $(OBJDIR)/,$(DB_C:.cc=.o) db.stubs.o)
 
-FILES_d = $(addprefix ., $(FILES_c:.cc=.d) db.stubs.d)
-FILES_o = $(FILES_c:.cc=.o)
+FILES_d = $(addprefix $(OBJDIR)/,$(FILES_c:.cc=.d) db.stubs.d)
+FILES_o = $(addprefix $(OBJDIR)/,$(FILES_c:.cc=.o))
 
-all : dmserver db.a
+all : $(OBJDIR) $(OBJDIR)/dmserver $(OBJDIR)/$(LIB)
 
-install: $(INST_BIN) db.a
+install: $(INST_BIN) $(LIB)
+
+$(OBJDIR):
+	install -d $(OBJDIR)
 
 $(BINDIR)% : %.sh
 	install $(BINSTALL_FLAGS) $< $@
@@ -278,15 +285,19 @@ $(BINDIR)% : %
 	strip $< -o $@
 	chmod 775 $@
 
-dmserver : $(FILES_o)
+$(OBJDIR)/dmserver : $(FILES_o) $(DEPS)
 	$(CXX) $(LDFLAGS) -o $@ $(FILES_o) $(LIBRARIES)
 
-$(LIB_DBMS) : $(DB_O)
-	rm -f $(LIB_DBMS)
-	ar cq $(LIB_DBMS) $(DB_O)
+$(LIB):	$(OBJDIR)/$(LIB)
+	install $(OBJDIR)/$(LIB) $(LIB)
+
+$(OBJDIR)/$(LIB) : $(DB_O)
+	rm -f $(LIB)
+	ar cq $(LIB) $(DB_O)
 
 clean : 
-	rm -f dmserver $(LIB_DBMS) system.h *.o .*.d
+	rm -rf obj gc
+	rm -f dmserver $(LIB) system.h
 
 system.h :  $(SYS_HEADER)
 	rm -f system.h
@@ -297,9 +308,11 @@ spell_glue.inc: MakeSpellGlue spell_list
 
 spell_glue.o: spell_glue.cc spell_glue.inc
 
-%.o: %.cc system.h
-	$(CXX) -c $(CPPFLAGS) $(CXXFLAGS) $< -o $@
-	@$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< -o .$*.d
+vpath %.o	$(OBJDIR)
+
+$(OBJDIR)/%.o:	%.cc system.h
+	$(CXX) -c -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
+	@$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< -o $(OBJDIR)/$*.d
 
 TAGS:	system.h $(FILES_c) $(FILES_h)
 	etags $(FILES_c) $(FILES_h)

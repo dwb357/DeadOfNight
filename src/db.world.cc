@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 04:48:56 $
-*  $Revision: 1.45 $
+*  $Date: 1998/12/12 23:39:46 $
+*  $Revision: 1.46 $
  */
 
 #include "config.h"
@@ -142,21 +142,14 @@ int load_one_room(FILE *fl, room_data *rp)
 {
     char chk[50];
     int dir;
-    int   bc=0;
     int	tmp;
     char buf[256];
     char* ptr;
     
     extra_descr_data *new_descr;
     
-    bc = sizeof(room_data);
-    
     rp->name = fread_string(fl);
-    if (rp->name && *rp->name)
-	bc += strlen(rp->name);
     rp->description = fread_string(fl);
-    if (rp->description && *rp->description)
-	bc += strlen(rp->description);
     
     ptr = fgets(buf, sizeof(buf), fl);
     
@@ -241,17 +234,13 @@ int load_one_room(FILE *fl, room_data *rp)
 	case 'D':
 	    GETN(dir);
 	    setup_dir(fl, rp->number, dir);
-	    bc += sizeof(room_direction_data);
 	    break;
 	    
 	case 'E':		/* extra description field */
 	    CREATE(new_descr,extra_descr_data,1);
-	    bc += sizeof(extra_descr_data);
 	    
 	    new_descr->keyword = ss_fread(fl);
-	    bc += ss_length(new_descr->keyword);
 	    new_descr->description = ss_fread(fl);
-	    bc += ss_length(new_descr->description);
 	    new_descr->next = rp->ex_description;
 	    rp->ex_description = new_descr;
 	    break;
@@ -270,11 +259,6 @@ int load_one_room(FILE *fl, room_data *rp)
 	    break;
 	}
     }
-
-#if BYTE_COUNT
-    if (bc >= 1000)
-	fprintf(stderr, "Byte count for this room[%d]: %d\n",rp->number,  bc);
-#endif
 
     OccurToRoom(rp, 0, occurCreate, 0, NULL);
     
@@ -316,9 +300,6 @@ void boot_world(const char* file)
 	    rp = room_find_or_create(virtual_nr);
 	    rp->number = virtual_nr;
 	    load_one_room(fl, rp);
-#ifdef USE_GC
-	    GC_gcollect();
-#endif
 	}
 	else if(!strncmp(ptr, "$~", 2))
 	    break;
@@ -589,7 +570,10 @@ void boot_zones(const char* file)
 
     fclose(fl);
 
-    
+    vector<zone_data>::iterator	it;
+	
+    for(it = zone_table.begin() ; it != zone_table.end() ; ++it)
+	printf("%s\n", (*it).name);
 }
 
 
