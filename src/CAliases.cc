@@ -25,6 +25,8 @@ CAliases::~CAliases(void)
 
 void CAliases::Add(const char* pattern, const char* alias)
 {
+    Delete(pattern);
+
     mAliases[pattern] = alias;
 }
 
@@ -47,7 +49,14 @@ char* CAliases::Expand(const char* pattern, char* dest, int max)
 
 void CAliases::Delete(const char* pattern)
 {
-    mAliases.erase(pattern);
+    iterator it = mAliases.find(pattern);
+
+    if(it != mAliases.end())
+    {
+	debug_free((void*) (*it).first);
+	debug_free((void*) (*it).second);
+	mAliases.erase(it);
+    }
 }
 
 bool CAliases::Aliased(const char* pattern)
