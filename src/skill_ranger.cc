@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 19:29:54 $
-*  $Revision: 1.59 $
+*  $Date: 1999/06/06 23:14:44 $
+*  $Revision: 1.60 $
 */
 #include "config.h"
 
@@ -398,7 +398,7 @@ void stun_opponent(struct char_data* ch,
     affected_type *af;
 
     // break up the fight
-    if(ch->fighting == victim->Ident())
+    if(IS_PC(ch) && ch->fighting == victim->Ident())
 	stop_fighting(ch);
     stop_fighting(victim);
 
