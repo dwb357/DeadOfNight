@@ -122,46 +122,44 @@ D3
 S
 #31107
 On the roadway~
-The roadway continues east and west.  To the east, you can see the ocean
-filling an inlet bay.
+  The roadway continues east and west.  To the east at the edge of a bay
+is a small recently built fort.  A thin trail of smoke over the palisade
+can be seen, giving proof that someone lives there.
+  There is a sign over the gate in the wall.
 ~
-91 0 0
+91 0 2
 D1
+A gate is set in the side of a newly built palisade.
 ~
-~
-0 -1 31108
+gate~
+1 0 7152
 D3
 ~
 ~
 0 -1 31106
+E
+sign~
+A small sign on the gate proudly proclaims "Kalos' Wilderness
+Outfitters."~
 S
 #31108
 At the shore~
-The roadway has brought you to a bay.  To the north is a small, newly built
-palisade with a small sign on the gate.  Beyond the wall you can see a small
-stream of smoke rising from a building on the other side of the wall.  A
-pontoon bridge leads over the water to a small island in the west, and you
-can see a dangerous-looking swamp to the south.  There seems to be the
-beginning of a path leading to the swamp, but it seems as if the builders
-did not get very far in their work.
+  You are standing on the shore of a bay.  To the west is a small, newly
+built palisade with a small sign on the gate.  Beyond the wall you can
+see a small stream of smoke rising from a building on the other side of
+the wall.  A pontoon bridge leads over the water to a small island in the
+west.
 ~
 91 0 0
-D0
-A small palisade provides protection from the wilderness.~
-gate~
-1 -1 7150
 D1
 A pontoon bridge leads out over the bay towards an island.~
 ~
 0 -1 31109
-D2
-A faint path leads into a foreboding swap.~
-~
-0 -1 31143
 D3
-A long road leads back towards Tyrsis.~
+A small palisade provides protection from the wilderness.
 ~
-0 -1 31107
+gate~
+0 0 7150
 E
 sign~
 A small sign on the gate proudly proclaims "Kalos' Wilderness Outfitters."
@@ -754,16 +752,22 @@ D3
 S
 #31143
 The beginning of a small path~
-The roadway is to your north, and the path you are currently on leads south
-for a short distance, terminating abruptly near the edge of a swamp.  It doesnt
-look quite finished.
+  To the north is a recently built palisade, the sharpened tops of the
+the logs discouraging unwanted visitors.  A small gate is set in the
+wall, providing limited access into the fort.
+  To the south is a faint path leading towards a dark foreboding swamp. 
+The trail terminates abruptly near the edge of the swamp, forcing any
+foolhardy adventurers to find their own way.
 ~
 91 0 0
 D0
+A gate is set in the newly built palisade, protecting the fort from
+unwanted visitors.
 ~
-~
-0 -1 31108
+gate~
+0 -1 7156
 D2
+A faint path leads towards a foreboding swamp.
 ~
 ~
 0 -1 31144
@@ -831,7 +835,7 @@ to seek to drag you under.
 D0
 ~
 ~
-0 -1 31147
+0 -1 31146
 D1
 ~
 ~

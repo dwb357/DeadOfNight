@@ -1,22 +1,36 @@
 #ROOMS
 #7150
-Inside the Palisade~
-  The palisade provides a fragment of sanity from the southern
-wilderness.  The north end of the compound is filled with a small log
-building, serving as a shop and a home to a brave frontierman.  Along the
-western wall of the compound, providing a little bit of color to the
-otherwise brown courtyard, is a small garden abundant with fresh
-vegetables.
+An Intersection in the Fort~
+  You are at the center of the fort.  The main road on the continent runs
+through here, heading west towards Tyrsis and east across a bay into the
+most savage areas of this part of the world.  Where you stand, the road
+branches south, leading towards the southern gate of the compound and
+into the swamps to the south of the village.  On the north side of the
+road is a well which provides water for the Fort.  Beyond that is Dundred
+Kalos's shop, the cornerstone of this community.
 ~
-78 524292 1
+78 524288 1
 D0
-An open door leads into a small cabin~
+An open door leads into a small cabin.
+~
 ~
 0 -1 7151
+D1
+Beyond the gate, a pontoon bridge leads across the bay to a small island.
+~
+gate
+~
+1 -1 31109
 D2
-A heavy wooden gate protects the compounds from the roaming monsters.~
-gate~
-1 -1 31108
+A road heads off towards the southern gate of the Fort.~
+~
+0 -1 7156
+D3
+The dusty road leads west by the inn towards the western gates of the
+Fort.
+~
+~
+0 -1 7152
 S
 #7151
 A Small Shop~
@@ -31,6 +45,86 @@ D2
 An open door leads outside to the small compound.~
 ~
 0 -1 7150
+S
+#7152
+A Road~
+  The palisade walls have been extended westward, to make room for the
+new two story building being constructed to the south.  To the north,
+Dundred Kalos has expanded his garden to take advantage of the extra
+room.  The road goes west out of the compound, and east towards an
+intersection.
+~
+0 524292 1
+D0
+A prosperous garden fills the north west corner of the fort.
+~
+~
+0 -1 7153
+D1
+The road heads towards the center of the compound.
+~
+~
+0 -1 7150
+D3
+The road leads out of the gate and onto Tyrsis.
+~
+~
+0 0 31107
+S
+#7153
+A Garden~
+  You are in Dundred Kalos' newly expanded garden.  The ripening
+vegetables make a colorful sight, with the bright yellows of the squash,
+the oranges of the pumpkins, the reds of the tomatoes, and the almost
+glowing violet of the katums mixing with the various shades of greens of
+the foliage.
+  The walls of the fort protect the north and west sides of the garden. 
+To the west is the side of Kalos' shop, and the road is to the south.
+~
+0 524288 2
+D2
+The road lies to the south of this garden.
+~
+~
+0 -1 7152
+S
+#7154
+name~
+description
+~
+0 0 0
+S
+#7155
+name~
+description
+~
+0 0 0
+S
+#7156
+A Road~
+  The road heads north to an intersection, and south out the gates and
+into the swamplands beyond.  The palisade has recently been extended,
+expanding south to allow room for a two story building under construction
+to the west.
+~
+0 524292 1
+D0
+The road goes north towards an intersection.
+~
+~
+0 -1 7150
+D2
+A heavy wooden gate protects the compounds from the roaming monsters.
+~
+gate
+~
+0 0 31143
+S
+#7157
+name~
+description
+~
+0 0 0
 S
 #MOBILES
 #7150
