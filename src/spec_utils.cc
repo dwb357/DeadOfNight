@@ -1,8 +1,8 @@
 /*
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:38 $
-*  $Revision: 1.6 $
+*  $Author: dwb $
+*  $Date: 1996/11/20 00:33:53 $
+*  $Revision: 1.7 $
 */
 #include "config.h"
 
@@ -259,19 +259,24 @@ int attack_convict(struct char_data* ch)
 {
     struct char_data* targ;
     struct room_data* rp;
+    struct char_data* nch;
 
     if((rp = real_roomp(ch->in_room)) == NULL)
 	return 0;
 
-    for(targ = rp->people ; targ ; targ = targ->next_in_room)
+    for(targ = rp->people ; targ ; targ = nch)
     {
+	nch = targ->next_in_room;
+
 	if(IS_SET(targ->flags, PLR_PKILLER))
 	{
 	    act("$n screams 'Murder! Scum of the earth!'",
 		FALSE, ch, NULL, targ, TO_ROOM);
 	start_fighting:
-	    if(!IS_SET(rp->room_flags, PEACEFUL))
+	    if(!IS_SET(rp->room_flags, PEACEFUL)) {
 		hit(ch, targ, TYPE_UNDEFINED);
+		return TRUE;
+	    }
 	    else
 	    {
 		act("$n spits on the floor and invites $N to step outside",
