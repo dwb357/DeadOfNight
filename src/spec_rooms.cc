@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/01 18:20:42 $
-*  $Revision: 1.58.2.2 $
+*  $Date: 1999/12/08 08:57:19 $
+*  $Revision: 1.59 $
 */
 #include "config.h"
 
@@ -404,7 +404,7 @@ int bank (room_data* rp, char_data *ch,
 	    send_to_char("Go away, you bother me.\n\r", ch);
 	    return(TRUE);
 	} else if (money + GET_BANK(ch) > GET_MAX_LEVEL(ch)*800000) {
-	    send_to_char("I'm sorry, Regulations only allow us to ensure 800000 coins per level.\n\r",ch);
+	    send_to_char("I'm sorry, Regulations only allow us to insure 800000 coins per level.\n\r",ch);
 	    return(TRUE);
 	} else {
 	    send_to_char("Thank you.\n\r",ch);
