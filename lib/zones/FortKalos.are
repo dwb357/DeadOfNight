@@ -35,8 +35,8 @@ S
 #7151
 A Small Shop~
   This small store is packed with various merchandise.  The mixture
-smells from the dried foods, leather goods, and oils assult your nose as
-you enter.  The owner has appearently concentrated on a range of goods,
+smells from the dried foods, leather goods, and oils assault your nose as
+you enter.  The owner has apparently concentrated on a range of goods,
 knowing that there are no other shops within a week's journey to buy the
 necessities.
 ~
@@ -96,7 +96,7 @@ S
 The Black Moon Tavern~
   The room is mostly filled with several wooden tables surrounded with
 crude chairs.  A polished bar sets near the western wall of this room. 
-The pleasent smell of a home cooked mean drifts through the kitchen
+The pleasant smell of a home cooked mean drifts through the kitchen
 entrance behind the bar.  The north wall is taken up by a flight of
 stairs leading up to the receptionist and private rooms.
 ~
@@ -176,7 +176,7 @@ Dundred Kalos, the shop's owner, is here organizing his shelves.
 ~
 As one might expect from someone brave enough to live on the savage 
 frontier, Dundred Kalos is a very large man.  He stands twenty inches
-tall, with muscles bulging appearent underneath his simple tunic.  In
+tall, with muscles bulging apparent underneath his simple tunic.  In
 contrast to his rugged nature, Dundred always is seen with a bright smile
 and welcomes the chance to talk to customers.
 ~
@@ -189,12 +189,12 @@ generic_warrior
 P
 shop_keeper
 #7151
-Lars Drepper innkeeper receptionist~
+Lars Drepper inn keeper receptionist~
 Lars~
-A young innkeeper sits behind the desk.~
+A young inn keeper sits behind the desk.~
 Lars Drepper is the inn owner's son.  He gets the boring job of watching
 the desk, checking in new customers and keeping an eye on things.  His
-lax duties as the innkeeper has not made him fat or lazy; no one in part
+lax duties as the inn keeper has not made him fat or lazy; no one in part
 of the real survives long if they do.
 ~
 2 33554432 325 A 3
@@ -334,7 +334,7 @@ A small flask was dropped here.~
 1 5000 1000
 E
 elixir herbal flask healing~
-A pungent oder eminiates from this ceramic vial.  Its contents are
+A pungent oder emanates from this ceramic vial.  Its contents are
 contained by a small plug of soft wood.
 ~
 L
@@ -398,7 +398,7 @@ S
 5
 %s I am afraid I don't have that in stock right now.  Try back in a few
 weeks.~
-%s I must examin any merchandise before I will consider buying it.~
+%s I must examine any merchandise before I will consider buying it.~
 %s Sorry, I doubt that would sell in this store.~
 %s I don't think I could sell something that expensive in this shop.~
 %s It looks as if that is beyond your budget.~
