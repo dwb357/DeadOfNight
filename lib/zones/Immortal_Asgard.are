@@ -151,12 +151,28 @@ D5
 ~
 0 -1 105
 S
+#OBJECTS
+#100
+board bulletin wiz~
+a bulletin board~
+A large Wizard board is mounted on a wall here.
+~
+~
+24 512 0 0
+0 0 0 0
+0 0 0
+E
+board~
+Use "Look AT board" to see a listing of the messages. Use "Read
+<message number>" or "Remove <message number>" to read or remove
+a message, respectively.
+~
+P
+board -read=1 -write=1
 #ZONE
 #100
 Immortal Asgard~
 299 20 2
-X 0     403     100
-O 0     403     99     100    Immortal Board
-L 0     495     9999          limit quest tokens (1)
-L 0     496     9999          limit quest tokens (5)
+X 0     100     100
+O 0     100     99     100    Immortal Board
 S

@@ -951,23 +951,6 @@ a message, respectively.
 ~
 P
 board -write=1
-#403
-board bulletin wiz~
-a bulletin board~
-A large Wizard board is mounted on a wall here.
-~
-~
-24 512 0 0
-0 0 0 0
-0 0 0
-E
-board~
-Use "Look AT board" to see a listing of the messages. Use "Read
-<message number>" or "Remove <message number>" to read or remove
-a message, respectively.
-~
-P
-board -read=1 -write=1
 #404
 board bulletin mortal~
 a bulletin board~
@@ -1982,5 +1965,22 @@ A fine druidic leather gorget lies waiting on the ground.
 9 1073742096 5 0
 20 20 0 0
 5 500 100
+#508
+quest clue scroll~
+a clue scroll~
+A not so subtle clue is here on the ground.
+~
+~
+16 268435456 0 0
+0 0 0 0
+1 0 0
+L
+1
 #ZONE
+system objects~
+299 20 2
+L 0	508	9999          limit quest clue scrolls
+L 0	504	9999	      limit quest baggies
+L 0     495     9999          limit quest tokens (1)
+L 0     496     9999          limit quest tokens (5)
 #SHOPS
