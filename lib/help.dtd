@@ -3,20 +3,34 @@
 -->
 
 <!ELEMENT	helptable
-			(helpentry+)
+	(helpentry+)
 >
 <!ATTLIST	helptable
-			helpmaster	CDATA	#REQUIRED
+	helpmaster	CDATA	#REQUIRED
 >
 
-<!ELEMENT	helpentry
-			keyword+,
-			helpdesc+,
-			seealso*
->
-<!ELEMENT	seealso		(#PCDATA)>
-<!ELEMENT	keyword		(#PCDATA)>
+<!ELEMENT	helpentry	(
+	keyword+,
+	(syntax|level|mana|move|race|type|duration)*,
+	helpdesc+,
+	seealso*
+)>
+
 <!ELEMENT	helpdesc	(#PCDATA)>
 <!ATTLIST	helpdesc
-			mintrust	CDATA	"0"
+	mintrust	CDATA	"0"
 >
+
+<!ELEMENT	level		(#PCDATA)>
+<!ATTLIST	level
+	class		CDATA	"ANY"
+>
+
+<!ELEMENT	seealso		(#PCDATA)>
+<!ELEMENT	keyword		(#PCDATA)>
+<!ELEMENT	syntax		(#PCDATA)>
+<!ELEMENT	mana		(#PCDATA)>
+<!ELEMENT	move		(#PCDATA)>
+<!ELEMENT	race		(#PCDATA)>
+<!ELEMENT	type		(#PCDATA)>
+<!ELEMENT	duration	(#PCDATA)>
