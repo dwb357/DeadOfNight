@@ -5472,8 +5472,9 @@ See Also: haste
 "SITEBAN"
 Type:     immortal
 Syntax:   siteban list
-          siteban remove <site>\n\r"
-          siteban deny|allow <site> [new|<trust>|<cname>]\n\r",
+          siteban remove <site>
+          siteban new <site>
+          siteban deny|allow <site> [<trust>|<cname>]
 
   The siteban command is used to maintain the site ban list.  The list
 itself has 2 primary types of entries, deny and allow.  "deny" entries
@@ -5495,7 +5496,7 @@ add the command:
           siteban deny *.itis.com 1
 
   To prevent new characters from being created from itis.com:
-          siteban deny *.itis.com new
+          siteban new *.itis.com
 this is equivalent to (and list will show:)
           siteban deny *.itis.com -1
           siteban allow *.itis.com 0

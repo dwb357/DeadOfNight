@@ -344,8 +344,10 @@ void kill_bans(void)
 void do_siteban(struct char_data *ch, char *argument, int cmdno)
 {
     char	cmd[MAX_STRING_LENGTH];
+    char	site[MAX_STRING_LENGTH];
 
     argument = one_argument(argument, cmd);
+    argument = one_argument(argument, site);
 
     if(is_abbrev(cmd, "list"))
     {
@@ -359,16 +361,19 @@ void do_siteban(struct char_data *ch, char *argument, int cmdno)
 
 	send_to_char(s.str(), ch);
     }
+    else if(is_abbrev(cmd, "new"))
+    {
+	SiteBan::add(new SiteBan(true, site, NULL, 0));
+	SiteBan::add(new SiteBan(false, site, NULL, -1));
+	SiteBan::write();
+    }
     else if(is_abbrev(cmd, "remove"))
     {
-	while(isspace(*argument))
-	    argument++;
-	SiteBan::remove(argument);
+	SiteBan::remove(site);
 	SiteBan::write();
     }
     else
     {
-	char	site[MAX_STRING_LENGTH];
 	char	name[MAX_STRING_LENGTH];
 	bool	allow;
 	int	trust;
@@ -382,23 +387,20 @@ void do_siteban(struct char_data *ch, char *argument, int cmdno)
 	    allow = false;
 	else
 	{
-	usage:
 	    send_to_char(
 		"Usage: siteban list\n\r"
 		"       siteban remove <site>\n\r"
-		"       siteban deny|allow <site> [new|<trust>|<cname>]\n\r",
+		"       siteban new <site>\n\r"
+		"       siteban deny <site> [<trust>|<cname>]\n\r"
+		"       siteban allow <site> [<trust>|<cname>]\n\r",
 		ch);
-	    goto usage;
+	    return;
 	}
 
-	argument = one_argument(argument, site);
-	
 	argument = one_argument(argument, cmd);
 
 	if(!*cmd)
 	    ;
-	else if(!strcmp(cmd, "new"))
-	    trust = -1;
 	else if(isdigit(*cmd))
 	    trust = strtol(cmd, NULL, 0);
 	else
