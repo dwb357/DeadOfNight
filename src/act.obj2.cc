@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/18 19:23:46 $
-*  $Revision: 1.39 $
+*  $Date: 1998/12/27 09:02:26 $
+*  $Revision: 1.40 $
 ************************************************************************* */
 
 #include "config.h"
@@ -158,11 +158,11 @@ void do_drink(struct char_data *ch, char *argument, int cmd)
 				    [temp->value[2]][DRUNK]*amount)/4
 );
       
-      if(GET_COND(ch, FULL) != -1 && IsVampire(ch))
+      if(GET_COND(ch, FULL) != -1 && !IsVampire(ch))
 	gain_condition(ch,FULL,(int)((int)drink_aff
 				     [temp->value[2]][FULL]*amount)/4);
       
-      if(GET_COND(ch, THIRST) != -1 && IsVampire(ch))
+      if(GET_COND(ch, THIRST) != -1 && !IsVampire(ch))
 	gain_condition(ch,THIRST,(int)((int)drink_aff
 				       [temp->value[2]][THIRST]*amount)
 /4);
