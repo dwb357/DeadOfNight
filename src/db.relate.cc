@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/13 21:56:19 $
-*  $Revision: 1.42 $
+*  $Author: smith $
+*  $Date: 2001/07/07 01:36:25 $
+*  $Revision: 1.43 $
  */
 
 #include "config.h"
@@ -30,6 +30,7 @@
 #include "occur.h"
 #include "timers.h"
 #include "periodic.h"
+#include "spells.h"
 
 /* put an object in an object (quaint)  */
 void obj_to_obj(obj_data *obj, obj_data *obj_to)
