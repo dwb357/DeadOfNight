@@ -320,10 +320,10 @@ wet cavern~
 S
 #7201
 Water Cavern~
-You are in a water filled cavern.  The area is quite large, the currents
-are diminished by the huge size of the cavern.  The water is rather
-murky, making it nearly impossible to make out what might be swimming in
-here with you.
+  You are in a water filled cavern.  The area is quite large, the
+currents are diminished by the huge size of the cavern.  The water is
+rather murky, making it nearly impossible to make out what might be
+swimming in here with you.
 ~
 0 9 9 0 0
 D0
@@ -337,7 +337,7 @@ water cavern~
 S
 #7202
 Water Cavern~
-You are in a large water filled cavern.  Being underwater has many
+  You are in a large water filled cavern.  Being underwater has many
 advantages... if you think hard, maybe you can think of one of them.  The
 water here is murky with all kinds of interesting things that you don't
 want to look too closely at.  It's hard to see much of anything beyond
@@ -355,7 +355,7 @@ water cavern~
 S
 #7203
 Water Cavern~
-The cavern is much smaller here, ending in a hole that exits out to the
+  The cavern is much smaller here, ending in a hole that exits out to the
 ocean.  The current is very strong, but you don't have to worry too much
 about being swept away with it as the hole is grated over to prevent
 anything large escaping.  Ah, I mean entering of course.
@@ -368,11 +368,11 @@ water cavern~
 S
 #7204
 Wet Cavern~
-You are in a large cavern with water dripping everywhere you look.  The
+  You are in a large cavern with water dripping everywhere you look.  The
 ground is wet and even has runnels going into little streams and heading
 off to the west.  Speaking of the west, the cavern seems at first to dead
 end here, but as you look to the west you can see that the water has
-filled a chamber that is considerably lower than this portion of the pit. 
+filled a chamber that is considerably lower than this portion of the pit.
 You can head out of the pit by going toward the light to the south.
 ~
 0 9 0
@@ -387,7 +387,7 @@ wet cavern~
 S
 #7205
 Wet Cavern~
-You are in a wet cave.  There is water dripping everywhere.  Off the
+  You are in a wet cave.  There is water dripping everywhere.  Off the
 walls, off the ceiling, even seeming to drip up from the floor... it is
 wet in here in other words.  The cavern looks as if it may have been made
 by the ever present water hollowing it out.  It looks as if you might be
@@ -405,7 +405,7 @@ topside~
 S
 #7206
 Side Tunnel~
-The little stream of water that you're walking through disappears under
+  The little stream of water that you're walking through disappears under
 the wall to the west.  If you look closely, you can just see a small hole
 through the wall.  It appears that there is a chamber on the other side
 of the western wall, however it is not possible to get to it from this
@@ -419,7 +419,7 @@ side tunnel~
 S
 #7207
 Side Tunnel~
-You are standing in the middle of a small tunnel.  It looks like the
+  You are standing in the middle of a small tunnel.  It looks like the
 tunnel is mostly natural, made from water flowing underground, but the
 tunnel has been enlarged and shored up with timbers and stones.  The
 tunnel continues to the east and west.
@@ -436,7 +436,7 @@ side tunnel~
 S
 #7208
 Side Tunnel~
-You are in the middle of a tunnel that has a stream running through the
+  You are in the middle of a tunnel that has a stream running through the
 middle of it.  The tunnel looks as if it was made from the natural force
 of underground water flow, but there are signs that someone has enlarged
 what already existed.  The stream (and tunnel) flows from the south to
@@ -454,7 +454,7 @@ side tunnel~
 S
 #7209
 Side Tunnel~
-You are in a fairly moist tunnel.  No streams of water are flowing
+  You are in a fairly moist tunnel.  No streams of water are flowing
 through here, but moisture collects on the sides of the rough hewn tunnel
 and collects to form small runnels.  The smell is incredible and you pass
 piles of garbage here and there.  Looking up at the ceiling, you can just
@@ -473,7 +473,7 @@ side tunnel~
 S
 #7210
 Side Tunnel~
-Well this is disgusting.  I do hope you don't have any sense of smell! 
+  Well this is disgusting.  I do hope you don't have any sense of smell! 
 There are large piles of garbage and what looks like it might even be
 sewage (but best not to examine those piles too closely).  The tunnel
 appears to be man made, hewn from the soil and embedded with stone and
@@ -487,10 +487,10 @@ side tunnel~
 S
 #7211
 Side Tunnel~
-You are standing in a nasty mix of water and garbage.  The smell is less
-than nice, and the footing less than sure!  This tunnel seems to be made
-rather than naturally occurring, but the marks on the walls are very old,
-as if this tunnel was made over a century ago.  There are small trap
+  You are standing in a nasty mix of water and garbage.  The smell is
+less than nice, and the footing less than sure!  This tunnel seems to be
+made rather than naturally occurring, but the marks on the walls are very
+old, as if this tunnel was made over a century ago.  There are small trap
 doors in the ceiling, most of them seem to be directly over the larger
 piles of garbage.
 ~
@@ -506,7 +506,7 @@ side tunnel~
 S
 #7212
 Side Tunnel~
-You are in a stinky tunnel.  A small stream of water and garbage
+  You are in a stinky tunnel.  A small stream of water and garbage
 sluggishly makes it way to the west.  Larger piles of sewage and garbage
 lay about the tunnel.  The tunnel continues west and east.
 ~
@@ -522,7 +522,7 @@ side tunnel~
 S
 #7213
 Side Tunnel~
-This tunnel could sure use one of the many sanitation workers you see
+  This tunnel could sure use one of the many sanitation workers you see
 hustling about topside in a city!  They apparently don't make enough to
 brave places like these.  Waste from the many people living in the city
 above has accumulated here.  You can see the faint outlines of several
@@ -546,7 +546,7 @@ alcove~
 S
 #7214
 Side Tunnel~
-You are in a stinky, slimy, and well... less than sanitary tunnel.  It
+  You are in a stinky, slimy, and well... less than sanitary tunnel.  It
 appears to end abruptly to the east.  The sludge that is the mixture of
 the liquid and solid wastes slowly makes it way to the west.
 ~
@@ -558,7 +558,7 @@ side tunnel~
 S
 #7215
 Side Tunnel~
-A small stream of not so savory content flows from the south to the
+  A small stream of not so savory content flows from the south to the
 north.  The tunnel appears to be natural, but there are signs that it has
 been enlarged and shored up to prevent its collapse.
 ~
@@ -574,7 +574,7 @@ walkway ledge~
 S
 #7216
 Side Tunnel~
-You are in a tunnel.  So is a whole bunch of garbage.  It is rather
+  You are in a tunnel.  So is a whole bunch of garbage.  It is rather
 disgusting really.  You shouldn't look too closely at what you are
 stepping over.  The tunnel looks to be made rather than natural.  You can
 see the gouges in the walls from the tools that were used.
@@ -591,9 +591,9 @@ walkway ledge~
 S
 #7217
 Side Tunnel~
-You are in a small hole in the wall, calling it a tunnel is being rather
-generous really.  Small piles of garbage have accumulated in this little
-tunnel.  Not a place for the squeamish to rest certainly.
+  You are in a small hole in the wall, calling it a tunnel is being
+rather generous really.  Small piles of garbage have accumulated in this
+little tunnel.  Not a place for the squeamish to rest certainly.
 ~
 0 9 0
 D2
@@ -603,7 +603,7 @@ walkway ledge~
 S
 #7218
 Side Tunnel~
-This tunnel is rather nasty, smell, and disgusting.  Well, unless you
+  This tunnel is rather nasty, smell, and disgusting.  Well, unless you
 LIKE lots of garbage and sewage everywhere you look.  Then it's a small
 piece of heaven.  The sludge on the floor of the tunnel slowly glurps its
 way south.
@@ -620,7 +620,7 @@ walkway ledge~
 S
 #7219
 Alcove~
-This little alcove off the main sewage tunnel should be filthy, mucky,
+  This little alcove off the main sewage tunnel should be filthy, mucky,
 nasty, and from the tunnel, it looked like it was!  But instead, it looks
 like someone has been keeping the place clean and relatively free of
 nasty bits.  If you look to the floor, you can see where someone has
@@ -635,7 +635,7 @@ side tunnel~
 S
 #7220
 Wash Out~
-This small alcove looks like it was cut out from the main tunnel by
+  This small alcove looks like it was cut out from the main tunnel by
 natural forces.  The signs on the walls and ceiling point to a lot of
 water rushing through unexpectedly.  Hm.  I do hope a flood isn't due
 anytime in the near future... or that you can breath underwater.
@@ -648,10 +648,10 @@ walkway ledge~
 S
 #7221
 Walkway Ledge~
-You are on a narrow ledge that lines a very large tunnel.  In the center
-of the tunnel is a river of water and sewage.  The ledge you are on is
-slippery and nasty with garbage and sewage.  There is a large grate to
-the west where the water with its cargo of nastiness dumps into the
+  You are on a narrow ledge that lines a very large tunnel.  In the
+center of the tunnel is a river of water and sewage.  The ledge you are
+on is slippery and nasty with garbage and sewage.  There is a large grate
+to the west where the water with its cargo of nastiness dumps into the
 ocean.  The grate is large enough that it allows any sunlight or
 moonlight in.
 ~
@@ -667,11 +667,11 @@ sewer~
 S
 #7222
 Walkway ledge~
-You are on a narrow walkway that is slick with sludge.  Just to the south
-of you, you see a flowing river of what might be water with a whole lot
-of garbage in it.  You can see some light shining down on the walkway to
-the east.  You can also see a very large grate to the west that lets in
-light.
+  You are on a narrow walkway that is slick with sludge.  Just to the
+south of you, you see a flowing river of what might be water with a whole
+lot of garbage in it.  You can see some light shining down on the walkway
+to the east.  You can also see a very large grate to the west that lets
+in light.
 ~
 0 9 0
 D0
@@ -693,11 +693,11 @@ sewer~
 S
 #7223
 Walkway Ledge~
-Walking on this ledge is treacherous with its uncertain footing.  Having
-to tread through the bits of slime and garbage is not as easy as one
-might think on a narrow ledge.  At least there is light shining through a
-large grate in the ceiling here.  You can hear the sounds of a city above
-you.  A ladder of metal rungs has been pounded into the wall.
+  Walking on this ledge is treacherous with its uncertain footing. 
+Having to tread through the bits of slime and garbage is not as easy as
+one might think on a narrow ledge.  At least there is light shining
+through a large grate in the ceiling here.  You can hear the sounds of a
+city above you.  A ladder of metal rungs has been pounded into the wall.
 ~
 0 0 1
 D3
@@ -719,7 +719,7 @@ street~
 S
 #7224
 Walkway Ledge~
-Slipping and sliding over the garbage that has been spilt here on this
+  Slipping and sliding over the garbage that has been spilt here on this
 narrow walkway is sooo much fun.  You can see a tunnel leading off the
 sewer to the north.  There is light coming from the ceiling to the west
 and the east.
@@ -744,7 +744,7 @@ side tunnel~
 S
 #7225
 Walkway Ledge~
-Garbage, garbage everywhere and not a clean place to step.  Ah well,
+  Garbage, garbage everywhere and not a clean place to step.  Ah well,
 that's what squires are for right?  To clean your shoes?  Well if you
 have one, yours will be unhappy with you!  The stench in this canal of
 sewage is incredible.  At least the light from above helps you make out
@@ -776,7 +776,7 @@ streets~
 S
 #7226
 Walkway Ledge~
-You are on a narrow ledge above a stinking, nasty, and very well used
+  You are on a narrow ledge above a stinking, nasty, and very well used
 sewer.  You can see a tunnel leading off to the north.  There is some
 light coming from the ceiling to the west.
 ~
@@ -800,7 +800,7 @@ sewer~
 S
 #7227
 Walkway Ledge~
-The ledge here is narrow and slick with slime, sludge, and other nasty
+  The ledge here is narrow and slick with slime, sludge, and other nasty
 things.  Just to the south is the main portion of a working sewer.  You
 can see it rather well as the light from the streets above penetrate
 through a grill set in the ceiling over that section of sewer.
@@ -821,7 +821,7 @@ sewer~
 S
 #7228
 Walkway Ledge~
-The stench here is incredible.  Garbage and sewage combine to make the
+  The stench here is incredible.  Garbage and sewage combine to make the
 heady odor.  The ledge you are on is full of both.  The water running to
 the south of you is filled with lots of bits that one wouldn't want to
 look too closely at.
@@ -842,10 +842,10 @@ sewer~
 S
 #7229
 Walkway Ledge~
-On this section of ledge, you can see the start of a tunnel to the north. 
-As you peer closely, you can see that it looks more like a section of the
-tunnel you are in was washed out in a flood.  A flood could really help
-matters in here for cleanliness, but then again.
+  On this section of ledge, you can see the start of a tunnel to the
+north.  As you peer closely, you can see that it looks more like a
+section of the tunnel you are in was washed out in a flood.  A flood
+could really help matters in here for cleanliness, but then again.
 ~
 0 9 0
 D3
@@ -867,7 +867,7 @@ sewer~
 S
 #7230
 Walkway Ledge~
-You stand at one end of the main sewer.  The ledge here is very narrow
+  You stand at one end of the main sewer.  The ledge here is very narrow
 and slick.  Looking up, you can see a large trap door in the ceiling.  A
 big house must dump their trash here.  The smell is almost unbearable
 here.  There are piles of garbage and sewage on the ledge, a particularly
@@ -885,8 +885,8 @@ sewer~
 S
 #7231
 Sewer~
-Oh boy!  You are in a sewer!  Aren't you enthused!  Well maybe not.  The
-water rushes around you in its hurry to exit this nasty little
+  Oh boy!  You are in a sewer!  Aren't you enthused!  Well maybe not. 
+The water rushes around you in its hurry to exit this nasty little
 underground waterway.  The good news is that the current cannot wash you
 away, the large grate across the flow prevents anything too large from
 exiting the sewer system at this point.  Yes, that means there are large
@@ -909,7 +909,7 @@ sewer~
 S
 #7232
 Sewer~
-You are... yes... walking hip deep and sometimes higher in a stinking
+  You are... yes... walking hip deep and sometimes higher in a stinking
 sewer, the deep holes have you actually swimming in this... stuff.  My
 how the mighty have fallen.  There is a ledge that you could pull
 yourself up on to the south, as well as one to the north.  While they are
@@ -936,7 +936,7 @@ sewer~
 S
 #7233
 Sewer~
-Wading through the muck and the mud... gee, it sounds so much more
+  Wading through the muck and the mud... gee, it sounds so much more
 romantic when the bards sing of it.  Somehow this just doesn't seem to
 fit a heroic ideal really.  You can see a patch of light on the ledge to
 the north.  There is also a handy ledge to the south you could pull
@@ -962,8 +962,8 @@ sewer~
 S
 #7234
 Sewer~
-Murky, mucky, incredibly thick water flows by you on all sides.  Grime in
-so many different flavors and scents so foul that you would have to
+  Murky, mucky, incredibly thick water flows by you on all sides.  Grime
+in so many different flavors and scents so foul that you would have to
 invent a whole new vocabulary to adequately describe the nauseous mix. 
 The sewer flows, or more accurately glurgs, from the east going west. 
 There are handy ledges you could pull yourself up on to the north and the
@@ -989,8 +989,8 @@ sewer~
 S
 #7235
 Sewer~
-Ewww!  What just floated by you?  Oh well, you probably didn't really
-want to know anyway.  Yes, you are swimming through a nasty bit of sewer. 
+  Ewww!  What just floated by you?  Oh well, you probably didn't really
+want to know anyway.  Yes, you are swimming through a nasty bit of sewer.
 The stuff you are swimming through was at one time water, but so much
 sewage now clogs it that it would be too kind to name it merely 'water'
 anymore.
@@ -1015,7 +1015,7 @@ walkway ledge~
 S
 #7236
 Sewer~
-Oh looky!  You're in a sewer!  Now how did that happen?  Well I'm sure
+  Oh looky!  You're in a sewer!  Now how did that happen?  Well I'm sure
 you are enjoying your stay at the hotel de sewage here.  Have a nice
 mint... or whatever.  A hankie with heavy perfume on it would likely be
 even more appreciated.  It stinks in here.  The smell is so thick it
@@ -1041,7 +1041,7 @@ walkway ledge~
 S
 #7237
 Sewer~
-You are wading in the center of a dirty, smelly, gross, and otherwise
+  You are wading in the center of a dirty, smelly, gross, and otherwise
 irredeemable stretch of sewage.  There is a ledge to the north as well as
 to the south.  Unless you are enjoying your wading experience, you may
 want to pull yourself out.  A grate overhead lets in some of the light
@@ -1067,8 +1067,8 @@ walkway ledge~
 S
 #7238
 Sewer~
-Sludge sludge sludge sludge... okay, maybe it will never make the top 10
-countdown of the best lyrics in Seaside... but at least it adequately
+  Sludge sludge sludge sludge... okay, maybe it will never make the top
+10 countdown of the best lyrics in Seaside... but at least it adequately
 describes much of what you are wading through.  Some light reflects off
 the sludge to the west.  You can also see a slimy ledge to the north and
 another one to the south.
@@ -1093,8 +1093,8 @@ walkway ledge~
 S
 #7239
 Sewer~
-At least you know where you can put people that truly annoy you now.  Of
-course, they would probably have the common sense to climb out of the
+  At least you know where you can put people that truly annoy you now. 
+Of course, they would probably have the common sense to climb out of the
 stinking sewer, unlike a certain heroic individual...  Heh.  The sludge
 and nasty gunk fouling the underground river make wading here very
 noisome.  There is a ledge to the south, and another one to the north.
@@ -1119,11 +1119,12 @@ sewer~
 S
 #7240
 Sewer~
-You are at the eastern most edge of the main sewer.  You can see a grate
-that prevents any more movement to the east.  The water here is nearly as
-befouled as that to be found to the west, but not quite.  Still not what
-you might call potable by any means.  There are ledges to the north and
-south.  Or you can continue wading through this muck to the west.
+  You are at the eastern most edge of the main sewer.  You can see a
+grate that prevents any more movement to the east.  The water here is
+nearly as befouled as that to be found to the west, but not quite.  Still
+not what you might call potable by any means.  There are ledges to the
+north and south.  Or you can continue wading through this muck to the
+west.
 ~
 0 9 0
 D3
@@ -1141,8 +1142,8 @@ walkway ledge~
 S
 #7241
 Walkway Ledge~
-About the only thing good about this ledge... is that it isn't under the
-sewer water, currently.  The slime and goo you step through, over and
+  About the only thing good about this ledge... is that it isn't under
+the sewer water, currently.  The slime and goo you step through, over and
 around is left over from the last time the sewer flooded.  There is a
 splash of light illuminating the floor of the ledge to the east. 
 Reaching your hand to the wall, you can feel a depression in the stone
@@ -1165,10 +1166,10 @@ walkway ledge~
 S
 #7242
 Walkway Ledge~
-Slip sliding away... why is it the bards can always make things like this
-seem romantic and heroic?  Sliding through the slime just isn't as poetic
-as the bards make it sound!  There is some light falling down from a
-grate above your head.  Beyond that, the ledge continues both east and
+  Slip sliding away... why is it the bards can always make things like
+this seem romantic and heroic?  Sliding through the slime just isn't as
+poetic as the bards make it sound!  There is some light falling down from
+a grate above your head.  Beyond that, the ledge continues both east and
 west, and the sewer stinks to the north.  Some metal rungs are set into
 the wall, it looks like you could climb up to the street here.
 ~
@@ -1192,7 +1193,7 @@ street~
 S
 #7243
 Walkway Ledge~
-Walking along this ledge is so much fun.  You're getting all dirty and
+  Walking along this ledge is so much fun.  You're getting all dirty and
 slimy from the gunk left on the floor, the smell of the sewer to the
 north overwhelms all other odors... just lots to recommend this place as
 a vacation spot.  You can see a splash of light on the ledge to the west.
@@ -1213,9 +1214,9 @@ sewer~
 S
 #7244
 Walkway Ledge~
-Walking along this slippery, slimy, gross, and otherwise disgusting ledge
-is better than wading through the sewer to the north.  But one has to
-wonder if there are not better places to take a stroll.  There is some
+  Walking along this slippery, slimy, gross, and otherwise disgusting
+ledge is better than wading through the sewer to the north.  But one has
+to wonder if there are not better places to take a stroll.  There is some
 light coming from the ceiling to the east.
 ~
 0 9 0
@@ -1234,7 +1235,7 @@ sewer~
 S
 #7245
 Walkway Ledge~
-The light from the streets above clearly illuminate the floor of the
+  The light from the streets above clearly illuminate the floor of the
 ledge.  I bet you wish it didn't!  At least without the good lighting,
 you could pretend you were walking through mud, instead of sewage.
 ~
@@ -1254,12 +1255,12 @@ sewer~
 S
 #7246
 Walkway Ledge~
-The sludge on the floor of the ledge is, if anything, thicker here.  The
-light from the grate to the west is too far away to show you the floor
-here, so you can at least pretend it is mud... unless you bring your
-light source down and bend over and... well anyway.  A sluggish stream of
-sewage comes for a side tunnel to the south, it flows across the ledge to
-fall into the sewer to the north with a glurk.
+  The sludge on the floor of the ledge is, if anything, thicker here. 
+The light from the grate to the west is too far away to show you the
+floor here, so you can at least pretend it is mud... unless you bring
+your light source down and bend over and... well anyway.  A sluggish
+stream of sewage comes for a side tunnel to the south, it flows across
+the ledge to fall into the sewer to the north with a glurk.
 ~
 0 9 0
 D3
@@ -1281,10 +1282,10 @@ side tunnel~
 S
 #7247
 Walkway Ledge~
-The ledge here is slick and treacherous.  Sewage is not the best traction
-item you could find on a walkway like this.  Just be careful and maybe
-you won't fall into the sewer itself.  A side tunnel leads off to the
-south.
+  The ledge here is slick and treacherous.  Sewage is not the best
+traction item you could find on a walkway like this.  Just be careful and
+maybe you won't fall into the sewer itself.  A side tunnel leads off to
+the south.
 ~
 0 9 0
 D3
@@ -1306,7 +1307,7 @@ side tunnel~
 S
 #7248
 Walkway Ledge~
-You slide over the slick gunk on the narrow ledge, keeping to your feet
+  You slide over the slick gunk on the narrow ledge, keeping to your feet
 by a bare margin.  The sewer directly below the ledge beckons with thick,
 sludgy water.  Not a good place to take a refreshing swim.
 ~
@@ -1326,9 +1327,9 @@ walkway ledge~
 S
 #7249
 Walkway Ledge~
-Slick, nasty, gross, sludgy, slimy, gee, the adjectives just keep coming. 
-You are on a ledge just above a sewer that is in active use.  What do you
-think it smells and looks like?  Ewww.
+  Slick, nasty, gross, sludgy, slimy, gee, the adjectives just keep
+coming.  You are on a ledge just above a sewer that is in active use. 
+What do you think it smells and looks like?  Ewww.
 ~
 0 9 0
 D3
@@ -1346,7 +1347,7 @@ sewer~
 S
 #7250
 Walkway Ledge~
-The walkway is slick with sludge and slime and other debris that one
+  The walkway is slick with sludge and slime and other debris that one
 wouldn't want to really get any closer to.  The walkway seems to just end
 here, a wall of unworked rock directly to the east.  The sewer water
 comes through a grate to the north east.
@@ -1363,7 +1364,7 @@ sewer~
 S
 #7251
 Washout~
-A flood has eroded the wall of the sewer tunnel until its made a small
+  A flood has eroded the wall of the sewer tunnel until its made a small
 room.  And you are in that room.  The same floods have picked up debris
 and placed it in this little washout.  Considering that all the 'debris'
 it had to work with was sewage, well, I'm sure you get the picture.
@@ -1376,7 +1377,7 @@ walkway ledge~
 S
 #7252
 Side Tunnel~
-This tunnel is not as terrible as the ones to the north, across the
+  This tunnel is not as terrible as the ones to the north, across the
 sewer.  Apparently, fewer people live on this side of the city... or
 there are fewer houses with the necessary little trap door.  It still
 isn't sanitary, but at least it isn't completely disgusting.
@@ -1393,7 +1394,7 @@ side tunnel~
 S
 #7253
 Side Tunnel~
-The tunnel continues to get cleaner as you get further from the actual
+  The tunnel continues to get cleaner as you get further from the actual
 sewer (or nastier if you head toward the sewer naturally).  The floors
 still have piles of sewage on them, but they are further apart and easier
 to step around.
@@ -1410,7 +1411,7 @@ side tunnel~
 S
 #7254
 Side Tunnel~
-The tunnel snakes around, going first one way, then the other.  Your
+  The tunnel snakes around, going first one way, then the other.  Your
 sense of direction is the only thing keeping you straight here
 underground.  The stench of the sewers is far away and easy to ignore. 
 The tunnel here is relatively clean and free of debris.
@@ -1427,7 +1428,7 @@ side tunnel~
 S
 #7255
 Side Tunnel~
-The tunnel snakes around, going first one way, then the other.  Your
+  The tunnel snakes around, going first one way, then the other.  Your
 sense of direction is the only thing keeping you straight here
 underground.  The stench of the sewers is far away and easy to ignore. 
 The tunnel here is relatively clean and free of debris.
@@ -1444,7 +1445,7 @@ side tunnel~
 S
 #7256
 Side Tunnel~
-The tunnel snakes around, going first one way, then the other.  Your
+  The tunnel snakes around, going first one way, then the other.  Your
 sense of direction is the only thing keeping you straight here
 underground.  The stench of the sewers is far away and easy to ignore. 
 The tunnel here is relatively clean and free of debris.
@@ -1461,7 +1462,7 @@ side tunnel~
 S
 #7257
 Side Tunnel~
-The tunnel snakes around, going first one way, then the other.  Your
+  The tunnel snakes around, going first one way, then the other.  Your
 sense of direction is the only thing keeping you straight here
 underground.  The stench of the sewers is far away and easy to ignore. 
 The tunnel here is relatively clean and free of debris.
@@ -1478,7 +1479,7 @@ old tunnel~
 S
 #7258
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1495,7 +1496,7 @@ old tunnel~
 S
 #7259
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1516,7 +1517,7 @@ old tunnel~
 S
 #7260
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1533,7 +1534,7 @@ old tunnel~
 S
 #7261
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1550,7 +1551,7 @@ old tunnel~
 S
 #7262
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1571,7 +1572,7 @@ old tunnel~
 S
 #7263
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1588,7 +1589,7 @@ old tunnel~
 S
 #7264
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1605,7 +1606,7 @@ old tunnel~
 S
 #7265
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1622,7 +1623,7 @@ old tunnel~
 S
 #7266
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1643,7 +1644,7 @@ old tunnel~
 S
 #7267
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1660,7 +1661,7 @@ old tunnel~
 S
 #7268
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1677,7 +1678,7 @@ old tunnel~
 S
 #7269
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1694,7 +1695,7 @@ old tunnel~
 S
 #7270
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1715,7 +1716,7 @@ old tunnel~
 S
 #7271
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1732,7 +1733,7 @@ old tunnel~
 S
 #7272
 Side Tunnel~
-You are in a tunnel.  So is a whole bunch of garbage.  It is rather
+  You are in a tunnel.  So is a whole bunch of garbage.  It is rather
 disgusting really.  You shouldn't look too closely at what you are
 stepping over.  The tunnel looks to be made rather than natural.  You can
 see the gouges in the walls from the tools that were used.
@@ -1749,7 +1750,7 @@ side tunnel~
 S
 #7273
 Side Tunnel~
-The nastiness doesn't get any better as you get further from the main
+  The nastiness doesn't get any better as you get further from the main
 sewer.  There must be a lot of houses right over you.  Little trap doors
 in the ceiling with piles of sewage under them abound.
 ~
@@ -1765,10 +1766,10 @@ side tunnel~
 S
 #7274
 Side Tunnel~
-A nasty little stream winds its way around the corner, going slowly west
-to get to the main sewer.  It is not up to its job of cleaning the tunnel
-and the smell just deepens and ripens the further you get from the main
-sewer.
+  A nasty little stream winds its way around the corner, going slowly
+west to get to the main sewer.  It is not up to its job of cleaning the
+tunnel and the smell just deepens and ripens the further you get from the
+main sewer.
 ~
 0 9 0
 D3
@@ -1782,10 +1783,10 @@ side tunnel~
 S
 #7275
 Side Tunnel~
-The piles of human waste and old table scraps mesh until you cannot tell
-one from the other.  Perhaps you could package this stuff!  It would make
-great fertilizer!  Or perhaps not.  The stench is incredible.  Heat rises
-up from the piles in a nauseating miasma.
+  The piles of human waste and old table scraps mesh until you cannot
+tell one from the other.  Perhaps you could package this stuff!  It would
+make great fertilizer!  Or perhaps not.  The stench is incredible.  Heat
+rises up from the piles in a nauseating miasma.
 ~
 0 9 0
 D0
@@ -1799,10 +1800,10 @@ side tunnel~
 S
 #7276
 Side Tunnel~
-The piles of human waste and old table scraps mesh until you cannot tell
-one from the other.  Perhaps you could package this stuff!  It would make
-great fertilizer!  Or perhaps not.  The stench is incredible.  Heat rises
-up from the piles in a nauseating miasma.
+  The piles of human waste and old table scraps mesh until you cannot
+tell one from the other.  Perhaps you could package this stuff!  It would
+make great fertilizer!  Or perhaps not.  The stench is incredible.  Heat
+rises up from the piles in a nauseating miasma.
 ~
 0 9 0
 D0
@@ -1816,9 +1817,9 @@ side tunnel~
 S
 #7277
 Side Tunnel~
-The piles of human waste and old table scraps mesh until you cannot tell
-one from the other.  The tunnel seems to finally end here.  The only way
-out seems to be back to the south.
+  The piles of human waste and old table scraps mesh until you cannot
+tell one from the other.  The tunnel seems to finally end here.  The only
+way out seems to be back to the south.
 ~
 0 9 0
 D2
@@ -1828,7 +1829,7 @@ side tunnel~
 S
 #7278
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1845,7 +1846,7 @@ old tunnel~
 S
 #7279
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.  You are at a crossroads, you can go
@@ -1867,7 +1868,7 @@ old tunnel~
 S
 #7280
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1884,7 +1885,7 @@ old tunnel~
 S
 #7281
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1901,7 +1902,7 @@ old tunnel~
 S
 #7282
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1918,7 +1919,7 @@ old tunnel~
 S
 #7283
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1935,7 +1936,7 @@ old tunnel~
 S
 #7284
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1952,7 +1953,7 @@ old tunnel~
 S
 #7285
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.  You are at a crossroads and can
@@ -1974,7 +1975,7 @@ old tunnel~
 S
 #7286
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -1991,7 +1992,7 @@ old tunnel~
 S
 #7287
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2008,7 +2009,7 @@ old tunnel~
 S
 #7288
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2025,7 +2026,7 @@ old tunnel~
 S
 #7289
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2042,7 +2043,7 @@ old tunnel~
 S
 #7290
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.  The tunnel seems to dead end here.  The
@@ -2056,7 +2057,7 @@ old tunnel~
 S
 #7291
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2073,7 +2074,7 @@ old tunnel~
 S
 #7292
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2090,7 +2091,7 @@ old tunnel~
 S
 #7293
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2107,7 +2108,7 @@ old tunnel~
 S
 #7294
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2124,7 +2125,7 @@ old tunnel~
 S
 #7295
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.  You are at a crossroads and can
@@ -2146,7 +2147,7 @@ old tunnel~
 S
 #7296
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.  The tunnel seems to dead end here.  The
@@ -2160,7 +2161,7 @@ old tunnel~
 S
 #7297
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2177,7 +2178,7 @@ old tunnel~
 S
 #7298
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2194,7 +2195,7 @@ old tunnel~
 S
 #7299
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2211,7 +2212,7 @@ old tunnel~
 S
 #7300
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2228,7 +2229,7 @@ old tunnel~
 S
 #7301
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2245,7 +2246,7 @@ old tunnel~
 S
 #7302
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2262,7 +2263,7 @@ old tunnel~
 S
 #7303
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2279,7 +2280,7 @@ old tunnel~
 S
 #7304
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2296,7 +2297,7 @@ old tunnel~
 S
 #7305
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2313,7 +2314,7 @@ old tunnel~
 S
 #7306
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2330,7 +2331,7 @@ old tunnel~
 S
 #7307
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
@@ -2347,7 +2348,7 @@ old tunnel~
 S
 #7308
 Old Tunnel~
-This tunnel may have been natural a very long time ago, but someone (or
+  This tunnel may have been natural a very long time ago, but someone (or
 something) has taken tools to the walls, floor, and ceiling.  The marks
 of stone cutting are very old, erosion has worked away at the sharp cuts
 until they are rounded and worn.
