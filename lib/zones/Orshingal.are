@@ -1813,8 +1813,6 @@ A
 5 1
 A
 40 1
-L
-20
 #4191
 display case~
 display case~
@@ -1824,6 +1822,8 @@ There is a large display case here.
 15 0 0 0
 1000 13 4192 0
 1000 0 0
+L
+20
 #4192
 key chain~
 key chain~
