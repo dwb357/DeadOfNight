@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:42 $
-*  $Revision: 1.146 $
+*  $Date: 1998/12/16 23:48:02 $
+*  $Revision: 1.147 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3148,8 +3148,10 @@ void do_start(char_data *ch)
 	}
     }
     
-    SetRacialAttribs(ch);
     ch->affected_by = 0;
+
+    SetRacialAttribs(ch);
+
     ch->spells_to_learn = 2;
     
     ch->flags = PLR_ECHO | PLR_WIMPY | PLR_AUTOEXIT;
