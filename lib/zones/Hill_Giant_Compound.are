@@ -3704,7 +3704,7 @@ D 0     3933     1     2    ; Great Hall
 D 0     3933     3     2    ; Great Hall
 D 0     3934     1     2    ; Torch Lined Hallway
 M 0     3911     2     3937    ; the Hill Giant Chieftain
-E 1     3922     3     5    ; A Shirt of Blue Dragon Scale Armor
+E 1     3922     0     5    ; A Shirt of Blue Dragon Scale Armor
 E 2     3907     128     6    ; a steel helm
 E 3     3920     2     16    ; A giant two handed sword
 D 0     3937     2     2    ; Chief's Chamber
@@ -4059,17 +4059,15 @@ E 2     3907     128     6    ; a steel helm
 E 3     3913     84     17    ; a large round shield
 E 4     3910     63     16    ; a two-handed sword
 D 0     4016     0     0    ; Stairwell to Upper Level
+X 0     3915     4018          remove silver chest
 O 0     3915     4     4018    ; a silver chest
-P 1     3912     6     3915    ; a huge treasure
-P 2     3912     6     3915    ; a huge treasure
-O 0     3915     4     4018    ; a silver chest
-P 1     3906     62     3915    ; a golden potion
-P 2     3906     62     3915    ; a golden potion
-P 3     3924     0     3915    ; A Cloak of Protection
-O 0     3915     4     4018    ; a silver chest
-P 1     3926     0     3915    ; an opal potion
-P 2     3926     0     3915    ; a runed dagger
-P 3     3901     89     3915    ; a pipeweed bread
+P 1     3912     0     3915    ; a huge treasure
+P 2     3912     0     3915    ; a huge treasure
+P 3     3924     0     3915    cloak of protection
+P 4     3906     0     3915    golden potion
+P 5     3906     0     3915    golden potion
+P 6     3926     0     3915    runed dagger
+P 7     3926     0     3915    runed dagger
 D 0     4018     1     2    ; Treasure Room
 D 0     4020     3     2    ; Treasure Room
 O 0     3912     6     4021    ; a huge treasure
