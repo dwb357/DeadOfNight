@@ -2,8 +2,8 @@
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/12/12 23:39:49 $						  *
-*  $Revision: 1.29 $							  *
+*  $Date: 1999/03/05 06:56:18 $						  *
+*  $Revision: 1.30 $							  *
 */
 
 #include "config.h"
@@ -619,12 +619,6 @@ int wildcmp(const char *s1, const char *s2)
     return !*s1 && !*s2;	/* same if we ran out of both at
 				   the same time */
 } /* end wildcmp */
-
-extern "C" char* strdup(const char* src)
-{
-    log("Don't use strdup you doop");
-    return str_dup(src);
-}
 
 char* get_quoted(char* src, char* dst)
 {
