@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:00:49 $
+*  $Revision: 1.41 $
 */
 
 #include "system.h"
@@ -239,7 +239,7 @@ bool Board::write(obj_data* obj, char_data* ch,
     snprintf(temp, len, "/%s - %s/  %s",tmstr,GET_REAL_NAME(ch).c_str(),arg);
 
     mHead.push_back(temp);
-    mMsgs.push_back((const char*) 0);
+    mMsgs.push_back("");
 
     act("$n starts to write a message.", TRUE, ch, 0, 0, TO_ROOM);
     descriptor_data* tmp_desc = FindDescriptor(ch->desc);
