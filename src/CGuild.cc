@@ -190,6 +190,8 @@ void CGuild::DoLevel(char_data* ch, char* argument)
 	print_ch(ch, "%s is level %d\n\r", GET_IDENT(vict), vict->guild_level);
     else if((lev = atoi(argument)) < 1 || lev > maxlevel)
 	send_to_char("Illegal level\n\r", ch);
+    else if(vict->guild_level >= ch->guild_level)
+	send_to_char("They're more important than you are!\n\r", ch);
     else if(!ismaster && lev > ch->guild_level)
 	send_to_char("Stick to your limits buddy!\n\r", ch);
     else
