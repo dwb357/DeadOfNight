@@ -1214,6 +1214,10 @@ flowers grow from the vines, providing a pleasent view.  You see springs
 bubbling to the east, and a pile of used equipment to the west.
 ~
 0 576 3
+D0
+~
+~
+0 0 7723
 D1
 ~
 ~
@@ -1253,7 +1257,7 @@ You step into a room carved into the mess of tangled vines.  Rows of
 hammocks line the room, and you suddenly have an urge to lie down and
 relax in one of them.
 ~
-0 576 3
+0 752 3
 D4
 ~
 ~
@@ -2180,6 +2184,19 @@ D0
 ~
 0 0 7720
 S
+#7723
+The Tinkerer's Office~
+You step into a room filled with artifacts of all sizes, from the
+smallest wand to the largest ballista.  Sitting behind a desk lies an
+aging man, tinkering with some trinket or another. He smiles as you walk
+into his office.
+~
+0 584 0
+D2
+~
+~
+0 0 7668
+S
 #MOBILES
 #7600
 solarian guard~
@@ -2619,6 +2636,37 @@ P
 generic_druid
 P
 blocker clan north 20
+#7633
+natural order repair man~
+Meric~
+A man robed in forest green garbs is here tinkering.
+~
+  You look at a tall man with nimble fingers.  He is fixing someone's
+armor.
+~
+67 0 1000 A 4
+50 -29 -29 50d8+1721 5d8+28
+3214 1000000
+7 7 1
+P
+RepairGuy
+P
+generic_warrior
+S
+Do you have anything you need repaired?~
+#7634
+natural order receptionist~
+a nimble receptionist~
+A woman with skin tainted-green sits at a desk.
+~
+Tell the clan leader to write this.
+~
+66 0 0 A 1
+20 1 1 20d8+241 2d8+11
+0 0
+7 7 0
+P
+receptionist -limited 25
 #7661
 black hand thief guard~
 A Thief Guard~
@@ -2639,8 +2687,8 @@ An old Ewok rests here, helping the weak.
 You see a small furry creature, standing here, helping those in need.  He
 reaches out a hand to help.
 ~
-10 0 750 A 2
-18 3 3 18d8+190 2d8+9
+10 0 750 A 4
+50 -29 -29 50d8+1721 5d8+28
 -1 100 24000 3
 7 7 0
 P
@@ -3452,6 +3500,29 @@ The claw of a baby dragon lies here in a clenched fist.
 9 80 262145 0
 0 0 0 0
 2 50000 0
+#7671
+solarian bond age~
+A golden sphere on a gold hoop.~
+An image of the sun in purest gold depends from a hoop fashioned of
+golden wire.
+~
+~
+11 68 262145 1610612736
+0 0 0 0
+1 100000 0
+A
+9 25
+#7672
+solarian binding youth~
+A circle of gold on a gold hoop.~
+A stylized sun fashioned of purest gold depends from a gold hoop.
+~
+~
+11 68 262145 1610612736
+0 0 0 0
+1 100000 0
+A
+9 -25
 #ZONE
 #1
 Clan Halls~
@@ -3563,6 +3634,8 @@ M 0 7662 1 7673		; ewok cleric caster
 M 0 7629 1 7667		; guard ranger
 M 0 7632 1 7667		; guard druid
 O 0 7664 1 7668		; board
+M 0 7633 1 7723		; repair man
+M 0 7634 1 7670		; receptionist
 * Lunarians
 D 0 7675 4 1		; close palm tree
 D 0 7685 5 1		; close palm tree
