@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:22:05 $
-*  $Revision: 1.29 $
+*  $Date: 1997/08/07 19:15:55 $
+*  $Revision: 1.30 $
 */
 #include "config.h"
 
@@ -735,6 +735,37 @@ int diablo_gate(struct room_data* rp, struct char_data *ch,
 	}
 
 	return TRUE;
+    }
+
+    return FALSE;
+}
+
+
+int lunar_boat(struct room_data* rp, struct char_data *ch,
+	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    char *room;
+    switch(type)
+    {
+    case occurInit:
+	room = (char *) arg;
+	while (*room && isspace(*room)) room++;
+	sp->extra = atoi(room);
+	break;
+
+    case occurCommand:
+	if(cmd == 282) // jump
+	    if (real_roomp(sp->extra) != NULL) {
+		act("$n jumps over the side of the ship!",
+		    TRUE, ch, 0, 0, TO_ROOM);
+		send_to_char("You dive over the side of the ship!\n\r", ch);
+
+		char_from_room(ch);
+		char_to_room(ch, sp->extra);
+
+		return TRUE;
+	    }
+	break;
     }
 
     return FALSE;

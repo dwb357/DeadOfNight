@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:22:02 $
-*  $Revision: 1.27 $
+*  $Date: 1997/07/25 20:40:42 $
+*  $Revision: 1.28 $
 */
 
 /*  structures */
@@ -257,6 +257,8 @@ int room_saver(struct room_data* targ,  struct char_data* ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int diablo_gate(struct room_data* targ,  struct char_data* ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int lunar_boat(struct room_data* rp, struct char_data *ch,
+	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* for scripts */
 int script_special(game_data *targ, char_data *ch, OccurType type,
