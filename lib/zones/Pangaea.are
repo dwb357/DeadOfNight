@@ -1032,6 +1032,12 @@ D3
 S
 #3750
 E Market Sq~
+  Hand made items line the stands of the local market. Travellers voyage
+from near and far for the quality one can find at the Pangaean market. 
+You peek and ponder as your eyes scan over an assortment things ranging
+from pottery to linens.  As nice as they are these things will only weigh
+you down on your journey, so you decide to keep hold of the few coins you
+have.
 ~
 100 524288 1
 D0
@@ -1192,7 +1198,11 @@ D2
 S
 #3758
 Grocer~
-This description is yet unfinished...
+  Grenville Potts, a rather enormous, happy man, ambles towards you as
+you look through his selection of fine produce.  Brilliant colors of
+fruits and vegetables meet your gaze as you peer around the grocery store
+for something to eat.  Quickly you make your choice and set off on your
+trek once again.
 ~
 100 524440 0
 D2
@@ -1992,7 +2002,13 @@ D3
 S
 #3802
 Pet Shop~
-description
+  The sound of squawking birds and barking dogs ring out in your ears as
+you enter this dreary place.  Sad eyes look up at you from their small
+cages begging to be taken out of this hell.  Judging by the stench of the
+store the cleaning of the animals cages has not been a high priority. 
+You look inside at a small puppy and notice its ribs protruding through
+its coat of golden fur, but its eyes are bright and alert so you ponder
+buying him for some company and protection for your travels.
 ~
 0 156 0
 D0
@@ -2116,8 +2132,13 @@ D2
 0 0 3748
 S
 #3814
-The Bar~
-description
+The Fox and Hound Pub~
+  Gleaming brass and plush red velvet seats are the first things that
+meet your eyes as you enter the Fox and Hound Pub.  The spotless Mahogany
+bar with its golden, brass fixtures looks like a pleasant spot to rest
+your weary bones for a few to consume a rich pint of dark ale.  Sam pours
+you a frothy one and you begin to regale him with tales of your
+adventures.
 ~
 0 524296 0
 D0
