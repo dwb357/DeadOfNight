@@ -1,3 +1,7 @@
+<!--
+"-//dead.greenwing.com//Guild List 1.0//EN"
+-->
+
 <!ELEMENT	guildlist	
 			(guild+)
 >

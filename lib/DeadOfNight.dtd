@@ -1,3 +1,7 @@
+<!--
+"-//dead.greenwing.com//Area File 1.0//EN"
+-->
+
 <!ENTITY	% positions	'
 (dead|mortal|incapacitated|stunned|sleeping|resting|sitting|standing)
 '>
