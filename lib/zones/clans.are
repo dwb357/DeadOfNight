@@ -709,6 +709,20 @@ P
 caster_for_hire
 P
 generic_cleric
+#7054
+solarian receptionist brother henry~
+Brother Henry~
+Brother Henry is patiently awaiting your request.
+~
+  Dressed in the typical brown monks habit, Brother Henry looks to be a
+most patient and helpful chap.
+~
+2 0 1000 A 1
+25 0 0 100 1d8+15
+0 0
+6 6 1
+P
+receptionist
 #7080
 guard zha van helsing~
 Van Helsing~
@@ -906,7 +920,7 @@ P
 atm_machine
 #7055
 ale~
-an ale~
+a mug of ale~
 A pewter mug full of ale.
 ~
 ~
@@ -1116,7 +1130,7 @@ face in the foam with your finger.
 ~
 #7122
 shot glass whiskey~
-A crystal shot glass ~
+A crystal shot glass~
 A lovely shot glass with amber liquid sits on the bar.
 ~
 ~
@@ -1162,6 +1176,7 @@ G 3 7056 1000 7052	barrel
 G 4 7111 1000 7052	loaf of bread
 G 5 7112 1000 7052	seed cake
 M 0 7053 1 7139		cleric
+M 0 7054 1 7137		cleric
 O 0 7051 1 7050		solarian fountain
 O 0 7052 1 7051		solarian board
 O 0 7053 1 7051		solarian rulebook
