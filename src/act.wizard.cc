@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:13 $
-*  $Revision: 1.109 $
+*  $Date: 1997/10/04 18:39:17 $
+*  $Revision: 1.110 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2058,9 +2058,10 @@ public:
     shutdown_event_t(long when)
 	: event_t("shutdown %s", ctime(&when))
     {
+	print_log("shutdown scheduled: %s", ctime(&when));
 	m_time = when;
 	shutdown_event = this;
-	requeue();
+	requeue(::time(0));
     }
     ~shutdown_event_t(void)
     {
@@ -2070,14 +2071,18 @@ public:
 
     long	time(void) const	{ return m_time; }
 
-    void	process(int)
+    void	process(int now)
     {
-	struct descriptor_data *d;
-	int delta = (time() - ::time(0) + 30) / 60;
+	int delta = (time() - now) / 60;
 
 	if (delta <= 0)
 	{
-	    EACH_DESCRIPTOR(d_iter, d) {
+	    struct descriptor_data *d;
+
+	    print_log("shutdown occuring: %s", ctime((time_t*) &now));
+
+	    EACH_DESCRIPTOR(d_iter, d) 
+	    {
 		if (!d->connected && d->character)
 		{
 		    send_to_char("The demi-lich has forced you to 'wake'.\n\r",
@@ -2102,36 +2107,41 @@ public:
    	}
 	else
 	{
-	    char buf[100];
-	    sprintf(buf,
-		    "\n\rThe game will autoreboot in %d minute%s.\n\r\n\r",
-		    delta, delta == 1 ? "" : "s");
-
-	    send_to_all_regardless(buf);
-	    requeue();
+	    requeue(now);
 	}
     }
 
-    void requeue(void)
+    void requeue(time_t now)
     {
-	int delta = (time() - ::time(0) + 30) / 60;
+	int delta = (time() - now) / 60;
+	int warning;
+	char buf[100];
+
+	sprintf(buf,
+		"\n\rThe game will autoreboot in %d minute%s.\n\r\n\r",
+		delta, delta == 1 ? "" : "s");
+
+	send_to_all_regardless(buf);
+
 	if(delta > 10)
 	{
 	    if(delta % 10)
-		delta -= delta % 10;
+		warning = delta - delta % 10;
 	    else
-		delta -= 10;
+		warning = delta - 10;
 	}
 	else if(delta > 5)
-	    delta = 5;
+	    warning = 5;
 	else if(delta > 3)
-	    delta = 3;
+	    warning = 3;
 	else if(delta > 2)
-	    delta = 2;
+	    warning = 2;
+	else if(delta > 1)
+	    warning = 1;
 	else
-	    delta = 1;
-	
-	queue(time() - delta * 60, FALSE);
+	    warning = 0;
+
+	queue(time() - warning * 60, FALSE);
     }
 
 private:
@@ -2174,8 +2184,8 @@ void do_shutdown(struct char_data *ch, char *argument, int cmd)
 	    else
 	    {
 		tm = shutdown_event->when() - time(0);
-		print_ch(ch, "Shutdown will occur in %.1f minutes.\n\r",
-			 (float) tm / 60.);
+		print_ch(ch, "Shutdown will occur in %d:%02d minutes.\n\r",
+			 tm / 60, tm % 60);
 	    }
 	}
 	else if ((tm = atoi(arg)) > 0)
