@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/02/12 00:19:22 $
-*  $Revision: 1.129 $
+*  $Date: 2002/05/11 07:19:27 $
+*  $Revision: 1.130 $
 */
 
 #include "config.h"
@@ -1164,7 +1164,8 @@ int Keftab(char_data* targ, char_data *ch,
                 for(targ_item = SWORD_ANCIENTS ;
                         !found && (targ_item <= SWORD_ANCIENTS + 20);
                         targ_item++) {
-                    if ((HasObject(i, targ_item))&&(GET_MAX_LEVEL(i) < 30)) {
+                    if ((0 != HasObject(i, targ_item))
+			&&(GET_MAX_LEVEL(i) < 30)) {
                         AddHated(targ, i);
                         SetHunting(targ, i);
                         found = TRUE;
@@ -1179,7 +1180,7 @@ int Keftab(char_data* targ, char_data *ch,
         for(targ_item = SWORD_ANCIENTS ;
                 !found && (targ_item <= SWORD_ANCIENTS + 20);
                 targ_item++) {
-            if ((HasObject(targ->hunt_info->victim, targ_item))
+            if ((0 != HasObject(targ->hunt_info->victim, targ_item))
                     &&(GET_MAX_LEVEL(targ->hunt_info->victim) < 30))
                 found = TRUE;
         }
