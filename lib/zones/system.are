@@ -1,3 +1,4 @@
+#ROOMS
 #MOBILES
 #400
 elemental fire conjure_spell~
@@ -580,7 +581,7 @@ What do you expect?  He's battle scarred and war torn.
 1 128 500 A 0
 10 11 11 10d8+41 1d8+6
 2000 5000
--1 -1 1
+-1 -1 4 0 1048576 0
 P
 bounty_hunter
 P
@@ -601,7 +602,7 @@ What do you expect?  He's battle scarred and war torn.
 1 128 500 A 1
 20 1 1 20d8+241 2d8+11
 4000 55000
--1 -1 1
+-1 -1 4 0 1048576 0
 P
 bounty_hunter
 P
@@ -622,7 +623,7 @@ What do you expect?  He's battle scarred and war torn.
 1 128 500 A 2
 30 -9 -9 30d8+588 3d8+17
 6000 110000
--1 -1 1
+-1 -1 4 0 1048576 0
 P
 bounty_hunter
 P
@@ -643,7 +644,7 @@ What do you expect?  He's battle scarred and war torn.
 1 128 500 A 3
 40 -19 -19 40d8+1081 4d8+22
 8000 220000
--1 -1 1
+-1 -1 4 0 1048576 0
 P
 bounty_hunter
 P
@@ -664,7 +665,7 @@ What do you expect?  He's battle scarred and war torn.
 1 128 500 A 4
 50 -20 -20 50d8+1721 5d8+28
 10000 500000
--1 -1 1
+-1 -1 4 0 1048576 0
 P
 bounty_hunter
 P
@@ -685,7 +686,7 @@ What do you expect?  He's battle scarred and war torn.
 1 128 1000 A 5
 60 -20 -20 60d8+2507 6d8+33
 3410 0
-7 7 1
+7 7 4 0 1048576 0
 P
 bounty_hunter
 P
@@ -706,7 +707,7 @@ What do you expect?  He's battle scarred and war torn.
 1 128 1000 A 6
 70 -20 -20 70d8+3439 7d8+39
 8933 600000
-7 7 1
+7 7 4 0 1048576 0
 P
 bounty_hunter
 P
@@ -727,7 +728,7 @@ What do you expect?  He's battle scarred and war torn.
 1 128 1000 A 6
 80 -20 -20 80d8+4518 8d8+44
 12000 0
-7 7 1
+7 7 4 0 1048576 0
 P
 bounty_hunter
 P
@@ -748,7 +749,7 @@ What do you expect?  He's battle scarred and war torn.
 1 128 1000 A 7
 90 -20 -20 90d8+5743 9d8+50
 12984 0
-7 7 1
+7 7 4 0 1048576 0
 P
 bounty_hunter
 P
@@ -769,7 +770,7 @@ What do you expect?  He's battle scarred and war torn.
 1 128 1000 A 7
 100 -20 -20 100d8+7115 10d8+55
 15000 0
-7 7 1
+7 7 4 0 1048576 0
 P
 bounty_hunter
 P
@@ -790,7 +791,7 @@ What do you expect?  He's battle scarred and war torn.
 1 128 1000 A 8
 110 -20 -20 110d8+8633 11d8+61
 15000 0
-7 7 1
+7 7 4 0 1048576 0
 P
 bounty_hunter
 P
@@ -811,7 +812,7 @@ What do you expect?  He's battle scarred and war torn.
 1 128 1000 A 8
 120 -20 -20 120d8+10297 12d8+66
 15000 0
-7 7 1
+7 7 4 0 1048576 0
 P
 bounty_hunter
 P
@@ -2098,3 +2099,4 @@ L 0     495     9999          limit quest tokens (1)
 L 0     504     9999          limit quest baggies
 L 0     496     9999          limit quest tokens (5)
 S
+#SHOPS

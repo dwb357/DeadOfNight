@@ -5642,9 +5642,9 @@ M 0     1731     1     1912    ; the spotted lion
 D 0     1912     0     2    ; Cell
 M 0     1729     1     1913    ; the minotaur lizard
 D 0     1913     0     2    ; Cell
-M 0     1749     15     1959    ; an Efreet
-M 0     1749     15     1959    ; an Efreet
-M 0     1749     15     1959    ; an Efreet
+M 0     1749     5     1959    ; an Efreet
+M 0     1749     5     1959    ; an Efreet
+M 0     1749     5     1959    ; an Efreet
 R 0     100     10
 X 1     1769     1959
 O 2     1769     7     1959    ; The Daemon Claw

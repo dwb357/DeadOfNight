@@ -1293,9 +1293,9 @@ E 3     5162     20     15    ; A bracelet
 G 4     5150     3          ; a small treasure
 G 5     5150     3          ; a small treasure
 M 0     5156     19     5173    ; A Mongolian Guard
-M 0     5158     15     5184    ; an Efreet
-M 0     5158     15     5184    ; an Efreet
-M 0     5158     15     5184    ; an Efreet
+M 0     5158     5     5184    ; an Efreet
+M 0     5158     5     5184    ; an Efreet
+M 0     5158     5     5184    ; an Efreet
 M 0     5151     1     5184    ; The Evil Jailor
 E 1     5153     0     16    ; A Skullblade
 M 0     5156     19     5185    ; A Mongolian Guard
