@@ -101,3 +101,10 @@ create CGuild
 	master		"Hellion"
 	entry		15
 end
+create CGuild
+	number		21
+	name		"Rustics"
+	master		"Oberon"
+	entry		15
+end
+
