@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/02/25 06:34:12 $
-*  $Revision: 1.95 $
+*  $Date: 2003/04/10 11:05:02 $
+*  $Revision: 1.96 $
 */
 #include "system.h"
 
@@ -617,13 +617,24 @@ void LoadRoomObjects(room_data* rp)
 
     for(node = list->getFirstChild() ; node ; node = node->getNextSibling())
     {
+        int duplicate = 0;
 	if(node->getNodeType() == DOMNode::ELEMENT_NODE &&
 	   0 == XMLString::compareString(node->getNodeName(), objEltName))
 	{
 	    obj_data*	obj = new obj_data(dynamic_cast<DOMElement*>(node));
-	   
-	    obj_to_world(obj, true);
-	    obj_to_room(obj, rp->number);
+
+            OBJ_IN_GDLIST(tobj, rp->contents) {
+              if( ObjVnum(tobj) == ObjVnum(obj) ) {
+                obj_to_world(obj,true);
+                extract_obj(obj);
+                duplicate=1;
+              }
+            } END;
+
+            if( !duplicate ) {
+	        obj_to_world(obj, true);
+                obj_to_room(obj, rp->number);
+	    }
 	}
     }
 }
