@@ -1,3 +1,220 @@
+#ROOMS
+#10390
+Path~
+  As you walk this mostly overgrown path, you see what looks like the
+ruins of a structure to the Southeast.
+~
+0 0 2
+D0
+~
+~
+0 0 7903
+D2
+~
+~
+0 0 10391
+S
+#10391
+Entrance~
+  You are at what used to be the entrance of a temple.  One of the doors
+is half hanging, the other is gone.   Many of the pillars supporting this
+structure have crumbled and fallen.  There are bits of long ago burned
+wood  scattered about.
+~
+0 4 2
+D0
+~
+~
+0 0 10390
+D1
+~
+~
+0 0 10392
+S
+#10392
+Ruined Temple~
+  This is the entry hall of the temple.  Bits of cloth and burned wood
+are scattered about here.  Your  nose detects the faint smell of dogs. 
+There is something written on the wall here in faint charcoal. 
+~
+0 0 0
+D1
+~
+~
+0 0 10396
+D3
+~
+~
+0 0 10391
+E
+wall faint charcoal~
+"Why did she desert us?  We were faithful until the very end."~
+S
+#10393
+Ruined Temple~
+  You find yourself in the Northwest corner of the temple.  A battered
+bookcase is lying here on the  floor, as well as the pulpy remains of
+many books.  Many of the books look like they have been chewed  on by
+some kind of wild beast.  
+~
+0 0 0
+D1
+~
+~
+0 0 10394
+D2
+~
+~
+0 0 10396
+S
+#10394
+Ruined Temple~
+  This is the northern side of the temple.  In the thick dust on the
+floor, you see animal tracks.
+~
+0 0 0
+D1
+~
+~
+0 0 10395
+D2
+~
+~
+0 0 10397
+D3
+~
+~
+0 0 10393
+S
+#10395
+Ruined Temple~
+  This is the Northeast corner.  The dog smell is stronger here.
+~
+0 0 0
+D2
+~
+~
+0 0 10398
+D3
+~
+~
+0 0 10394
+S
+#10396
+Ruined Temple~
+  You are just inside the ruined temple. Many of the pillars holding up
+the roof appear ready to fall.   You see a fountain, tipped over and
+shattered.  It smells like dogs here.
+~
+0 0 0
+D0
+~
+~
+0 0 10393
+D1
+~
+~
+0 0 10397
+D2
+~
+~
+0 0 10399
+D3
+~
+~
+0 0 10391
+S
+#10397
+Ruined Temple~
+  This is the center of the ruined temple. Here the roof has collapsed,
+and you are standing in rubble..   Even though there is no roof, the
+smell of dogs is almost overpowering.
+~
+0 0 2
+D0
+~
+~
+0 0 10394
+D1
+~
+~
+0 0 10398
+D2
+~
+~
+0 0 10400
+D3
+~
+~
+0 0 10396
+S
+#10398
+Altar~
+  The altar is here. On either side of the altar are remains of statues,
+which have been defaced with evil  runes. Dark stains are on the alter
+and the floor nearby.
+~
+0 0 0
+D0
+~
+~
+0 0 10395
+D2
+~
+~
+0 0 10401
+D3
+~
+~
+0 0 10397
+S
+#10399
+Ruined Temple~
+  This is the South West corner.  There is a  pile of bones here, wrapped
+in the tattered remnant of a  priest's garb.  Some wild animal has
+obviously been at the remains.
+~
+0 0 0
+D0
+~
+~
+0 0 10396
+D1
+~
+~
+0 0 10400
+S
+#10400
+Ruined Temple~
+  This is the Southern wall. ~
+0 0 0
+D0
+~
+~
+0 0 10397
+D1
+~
+~
+0 0 10401
+D3
+~
+~
+0 0 10399
+S
+#10401
+Ruined Temple~
+  This is the Southeast corner.  The smell of dog is stronger here.
+~
+0 0 0
+D0
+~
+~
+0 0 10398
+D3
+~
+~
+0 0 10400
+S
 #MOBILES
 #10390
 orthrus hound dog~
@@ -105,214 +322,6 @@ use~
 1 1500 0
 L
 3
-#ROOMS
-#10390
-Path~
-  As you walk this mostly overgrown path, you see what looks like the ruins of a structure to the Southeast.
-~
-0 0 2
-D2
-~
-~
-0 0 10391
-D0
-~
-~
-0 0 7903
-S
-#10391
-Entrance~
-  You are at what used to be the entrance of a temple.  One of the doors is half hanging, the other is gone.  
-Many of the pillars supporting this structure have crumbled and fallen.  There are bits of long ago burned wood 
-scattered about.
-~
-0 4 2
-D1
-~
-~
-0 0 10392
-D0
-~
-~
-0 0 10390
-S
-#10392
-Ruined Temple~
-  This is the entry hall of the temple.  Bits of cloth and burned wood are scattered about here.  Your 
-nose detects the faint smell of dogs.  There is something written on the wall here in faint charcoal. 
-~
-0 0 0
-D1
-~
-~
-0 0 10396
-D3
-~
-~
-0 0 10391
-E
-wall~
-"Why did she desert us?  We were faithful until the very end."~
-S
-#10393
-Ruined Temple~
-  You find yourself in the Northwest corner of the temple.  A battered bookcase is lying here on the 
-floor, as well as the pulpy remains of many books.  Many of the books look like they have been chewed 
-on by some kind of wild beast.  
-~
-0 0 0
-D2
-~
-~
-0 0 10396
-D1
-~
-~
-0 0 10394
-S
-#10394
-Ruined Temple~
-  This is the northern side of the temple.  In the thick dust on the floor, you see animal tracks.
-~
-0 0 0
-D2
-~
-~
-0 0 10397
-D1
-~
-~
-0 0 10395
-D3
-~
-~
-0 0 10393
-S
-#10395
-Ruined Temple~
-  This is the Northeast corner.  The dog smell is stronger here.
-~
-0 0 0
-D2
-~
-~
-0 0 10398
-D3
-~
-~
-0 0 10394
-S
-#10396
-Ruined Temple~
-  You are just inside the ruined temple. Many of the pillars holding up the roof appear ready to fall.  
-You see a fountain, tipped over and shattered.  It smells like dogs here.
-~
-0 0 0
-D0
-~
-~
-0 0 10393
-D2
-~
-~
-0 0 10399
-D1
-~
-~
-0 0 10397
-D3
-~
-~
-0 0 10391
-S
-#10397
-Ruined Temple~
-  This is the center of the ruined temple. Here the roof has collapsed, and you are standing in rubble..  
-Even though there is no roof, the smell of dogs is almost overpowering.
-~
-0 0 2
-D0
-~
-~
-0 0 10394
-D2
-~
-~
-0 0 10400
-D1
-~
-~
-0 0 10398
-D3
-~
-~
-0 0 10396
-S
-#10398
-Altar~
-  The altar is here. On either side of the altar are remains of statues, which have been defaced with evil 
-runes. Dark stains are on the alter and the floor nearby.
-~
-0 0 0
-D0
-~
-~
-0 0 10395
-D2
-~
-~
-0 0 10401
-D3
-~
-~
-0 0 10397
-S
-#10399
-Ruined Temple~
-  This is the South West corner.  There is a  pile of bones here, wrapped in the tattered remnant of a 
-priest's garb.  Some wild animal has obviously been at the remains.
-~
-0 0 0
-D0
-~
-~
-0 0 10396
-D1
-~
-~
-0 0 10400
-S
-#10400
-Ruined Temple~
-  This is the Southern wall. ~
-0 0 0
-D0
-~
-~
-0 0 10397
-D1
-~
-~
-0 0 10401
-D3
-~
-~
-0 0 10399
-S
-#10401
-Ruined Temple~
-  This is the Southeast corner.  The smell of dog is stronger here.
-~
-0 0 0
-D0
-~
-~
-0 0 10398
-D3
-~
-~
-0 0 10400
-S
 #ZONE
 #10390
 ruined_temple~
@@ -334,3 +343,4 @@ M 0     10390     3     10400    orthrus
 M 0     10390     4     10401    orthrus
 O 0     10392     1     10392    gold feather
 S
+#SHOPS
