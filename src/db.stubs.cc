@@ -288,3 +288,7 @@ void randomize_mob(char_data*)
 void SwitchStuff(char_data* from, char_data* to)
 {
 }
+
+void die(char_data *ch, bool loselevel) {
+    fprintf(stderr, "die(\"%s\", %d)\n", ch->GetName(), loselevel);
+}
