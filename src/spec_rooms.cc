@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/26 07:22:59 $
-*  $Revision: 1.56 $
+*  $Date: 1999/03/05 06:56:15 $
+*  $Revision: 1.57 $
 */
 #include "config.h"
 
@@ -111,13 +111,31 @@ int pet_shops(room_data* targ, char_data *ch,
 
 	char_to_room(pet, ch->in_room);
     
-	if (*pet_name) {
-	    sprintf(buf,"%s %s", GET_IDENT(pet), pet_name);
+	if (*pet_name) 
+	{
+	    snprintf(buf, sizeof(buf),"%s %s", GET_IDENT(pet), pet_name);
 	    ss_free(pet->name);
 	    pet->name = ss_make(buf);
       
-	    sprintf(buf,"%sA small sign on a chain around the neck says 'My Name is %s'\n\r",
-		    ss_data(pet->description), pet_name);
+	    snprintf(buf, sizeof(buf),
+"%s"
+"A small sign on a chain around the neck says:\n\r"
+"  My Name is %s\n\r"
+"  I belong to %s\n\r",
+		    ss_data(pet->description), 
+		    pet_name,
+		    GET_REAL_NAME(ch));
+	    ss_free(pet->description);
+	    pet->description = ss_make(buf);
+	}
+	else
+	{
+	    snprintf(buf, sizeof(buf),
+"%s"
+"A small sign on a chain around the neck says:\n\r"
+"  I belong to %s\n\r",
+		    ss_data(pet->description), 
+		    GET_REAL_NAME(ch));
 	    ss_free(pet->description);
 	    pet->description = ss_make(buf);
 	}
