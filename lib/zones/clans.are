@@ -157,6 +157,22 @@ D0
 ~
 ~
 0 0 1227
+D3
+~
+~
+0 0 7081
+S
+#7081
+Donation Room~
+  This is where members can leave equipment they would like to not be
+carrying around.  Also, this are is percieved as a donation room for
+those who need it.
+~
+0 0 0
+D1
+~
+~
+0 0 7080
 S
 #7090
 A Shaded Grove~
@@ -250,6 +266,18 @@ this guy just to get out of some lousy rose garden.
 60 -20 -20 2400 60d8
 0 0
 7 7 4 0 526336 0
+P
+blocker
+#7080
+guard zha van helsing~
+Van Helsing~
+Van Helsing stands here guarding the ZHA's from intruders.
+~
+~
+3 0 0 A 1
+10 15 15 10d8+20 1d8
+0 0
+7 7 1
 P
 blocker
 #OBJECTS
@@ -384,8 +412,9 @@ O 0 7053 1 7051		solarian rulebook
 O 0 7054 1 7050		solarian atm machine
 D 0 7056 1 2		lock vault door
 D 0 7054 3 2		lock vault door
-O 0 7080 1 7080		natural order fountain
-O 0 7081 1 7080		natural order atm machine
+M 0 7080 1 7080		zha guard
+O 0 7080 1 7080		zha fountain
+O 0 7081 1 7080		zha atm machine
 O 0 7090 1 7091		mystic fountain
 O 0 7091 1 7095		mystic atm machine
 S

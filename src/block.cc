@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/16 07:15:30 $
-*  $Revision: 1.17 $
+*  $Date: 1996/11/20 07:13:11 $
+*  $Revision: 1.18 $
 */
 #include "config.h"
 
@@ -46,8 +46,9 @@ int clan_block(struct char_data *c, struct char_data *v)
     
     switch(MobVnum(c))
     {
-    case 7050:	guild = 3;		break;
-    default:	guild = 0;		break;
+    case 7050:	guild = 3;	break;
+    case 7080:	guild = 5;	break;
+    default:	guild = 0;	break;
     }
     
     if(v->guild != guild)
@@ -228,6 +229,7 @@ int blocker(struct char_data *targ, struct char_data* ch,
 
 	/* clan blockers */
 	{ 7050,  7057,  WEST,  clan_block },
+	{ 7080,  7080,  WEST,  clan_block },
 
 	{ 0, 0, 0, NULL }
     };
