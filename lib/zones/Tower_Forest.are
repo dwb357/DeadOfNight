@@ -20,7 +20,7 @@ F
 #10451
 doe deer~
 the deer~
-A beautiful White Tail doe stands here, poised for flight.
+A beautiful white-tail doe stands here, poised for flight.
 ~
 Large ears swivel at the slightest sound, she seems ready at any moment
 to spring away.
@@ -36,7 +36,7 @@ F
 
 ~
 #10452
-br'r rabbit~
+br'er rabbit~
 the rabbit~
 A large rabbit looks at you imploringly.
 ~
@@ -57,9 +57,9 @@ F
 #10453
 statue stone~
 the statue~
-The Statue stands here, immobile.
+The statue stands here, immobile.
 ~
-A large statue, made of some unearthly black stone stands here.
+A large statue, made of some unearthly black stone, stands here.
 ~
 65602 33554688 0 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -94,7 +94,7 @@ timber wolf~
 a large wolf~
 A large timber wolf growls hungrily.
 ~
-Large and lean, he looks really really hungry.
+Large and lean, he looks really... really hungry.
 ~
 100 786432 0 A 1
 15 6 6 15d8+123 2d8+6
@@ -111,7 +111,7 @@ priest lich~
 the lich~
 The decaying form of a humanoid lich in rotting priest's robes confronts you.
 ~
-The flesh seems to be rotting from it's bones even as you watch.  The
+The flesh seems to be rotting from its bones even as you watch.  The
 threadbare robes are spotted with mold and decay.
 ~
 32834 33559553 -500 A 3
@@ -129,8 +129,8 @@ ghost acolyte~
 the ghost~
 The ghostly figure of a person in priestly robes floats here.
 ~
-You see a translucent glowing figure, it's ghostly robes are inscribed
-with religious symbols and it's eyes are empty sockets.  It seems enraged
+You see a translucent glowing figure, its ghostly robes are inscribed
+with religious symbols and its eyes are empty sockets.  It seems enraged
 at your intrusion.
 ~
 96 256 -500 A 2
@@ -169,8 +169,8 @@ the lurker~
 A large spidery form insinuates itself with the wall.
 ~
 You see a creature with long, thin limbs that are attached to an equally
-thin torso.  The head is vaguely humanoid, but it's eyes have slit
-pupils.  The tongue that flicks out from it's mouth is forked.
+thin torso.  The head is vaguely humanoid, but its eyes have slit pupils. 
+The tongue that flicks out from its mouth is forked.
 ~
 8388804 1572864 0 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -269,7 +269,7 @@ L
 #10450
 Wooded Path~
   This path is much narrower then the main road.  The path seems to be
-mostly maintained by the animals  of the forest.  You spy an occasional
+mostly maintained by the animals of the forest.  You spy an occasional
 track in the dirt of the trail.
 ~
 0 0 3
@@ -284,9 +284,9 @@ D2
 S
 #10451
 Wooded Path~
-  The path continues to narrow.  The switch backs you are forced to
-follow to climb up has your sense of direction confused.  Far away, bird
-song can be heard.
+  The path continues to narrow.  The switchbacks you are forced to follow
+to climb up have your sense of direction confused.  Far away, bird song
+can be heard.
 ~
 0 0 4
 D2
@@ -351,7 +351,7 @@ S
 Through the Valley~
   The ravine curves to the west and south, the hills to the west showing
 smaller and fewer trees.  A small animal path winds up the hill to the
-north east.  The steep path shows considerable signs of wear and looks to
+northeast.  The steep path shows considerable signs of wear and looks to
 be very treacherous.
 ~
 0 0 3
@@ -383,8 +383,8 @@ Through the Valley~
 S
 #10457
 Small Animal Path~
- The path winds down the hill into a clearing, it also goes south, around
-the hill.  The sound of running water is very near.  You can smell
+  The path winds down the hill into a clearing, it also goes south,
+around the hill.  The sound of running water is very near.  You can smell
 dampness in the air.
 ~
 0 0 4
@@ -399,7 +399,7 @@ Clearing~
 S
 #10458
 Clearing~
- A large clearing stretches out before you.  Tall meadow grasses and
+  A large clearing stretches out before you.  Tall meadow grasses and
 flowers fill the valley.  Foxgloves, larkspur, bachelor buttons, and
 other flowers offset the deep green grass.  A small stream meanders
 through the meadow, bubbling over its rocky bed.  A small animal path
@@ -418,7 +418,7 @@ S
 #10459
 Clearing~
   The clearing continues to the west, the green carpet dotted here and
-there with spots of colorful flowers.  A small stream winds it's way
+there with spots of colorful flowers.  A small stream winds its way
 through the meadow.  To the east you can see an opening in the trees, the
 ground beneath the trees glinting white in the dappled sunlight.
 ~
@@ -452,7 +452,7 @@ Clearing~
 S
 #10461
 White Pathway~
-  The path of white stones continue to the north and west.  The huge
+  The path of white stones continues to the north and west.  The huge
 trees lining the path remind you of sentinels.  Are they guarding the
 forest beyond the path?  Or are they guarding the path?
 ~
@@ -467,13 +467,13 @@ White Pathway~
 0 0 10460
 S
 #10462
-Before the Citadel~
+Before the Ruins~
   Standing upon the path of broken white stones, you behold what was once
 a large wall of black rock.  The stones that once formed this mighty
 structure have tumbled down to form huge heaps of broken black rock.  An
 opening of sorts confronts you, leading through the rubble.  A lone howl
-is answered by the echo of maniacal laughter.  Making you wonder if you
-really want to investigate the ruin.
+is answered by the echo of maniacal laughter, aking you wonder if it is
+really wise to investigate the ruins.
 ~
 0 0 3
 D1
@@ -493,7 +493,7 @@ S
 Side of Wooded Hill~
   You follow the path down the side of the hill, hoping to get closer to
 the odd black formation.  At the bottom of this hill, you notice an
-extensive brush and briar patch, mostly briars.  By carefully, prodding
+extensive brush and briar patch, mostly briars.  By carefully prodding
 the patch, you can see a path of sorts.
 ~
 0 0 4
@@ -510,10 +510,9 @@ S
 Through the Briar Patch~
   In your hopes to reach the black pile of stone quicker, you find
 yourself completely enmeshed in a briar patch.  The thorny bushes catch
-at your hair and clothing, causing small rips and scratches where ever
-possible.  You find that backing out is no longer possible, the brambles
-close up behind you and it is not possible in this enclosed space to turn
-around.
+at your hair and clothing, causing small rips and scratches whereever
+possible.  You find that backing out is no longer possible; the brambles
+close up behind you and make it impossible to turn around.
 ~
 0 0 2
 D1
@@ -624,7 +623,7 @@ S
 #10471
 Dense Woods~
   You walk and walk and walk and walk, will these woods ever end?  The
-gloom and silence seem an unnatural thing.  Surely there should be more
+gloom and silence seem unnatural things.  Surely there should be more
 birds?
 ~
 0 1 3
@@ -647,7 +646,7 @@ dense woods~
 S
 #10472
 Dense Woods~
-  The woods appear to be thining out.  You can see the sky over head and
+  The woods appear to be thinning out.  You can see the sky over head and
 soft hesitant sounds of small animals greet your ears.  Looking about,
 you see that the trees appear to thin out even more to the north.
 ~
@@ -671,9 +670,9 @@ dense woods~
 S
 #10473
 Light Woods~
-  Tall trees surround you on all sides. Peering through them, you can see
-that the trees continue to thin out to the north.  To the south however,
-the forest appears much more solid.
+  Tall trees surround you on all sides.  Peering through them, you can
+see that the trees continue to thin out to the north.  To the south
+however, the forest appears much more solid.
 ~
 0 0 3
 D0
@@ -817,7 +816,7 @@ before the black temple~
 S
 #10481
 Altar Room~
-  A large dias occupies the north of this room.  Upon the dias is an
+  A large dais occupies the north of this room.  Upon the dais is an
 altar designed to take humanoid sacrifices.  Several rows of stone pews
 line the east and west walls.
 ~
@@ -833,11 +832,11 @@ black temple antechamber~
 S
 #10482
 High Priest's Chamber~
-  This room was once very well appointed, now it has all gone to ruin and
-decay.  Molding cloth covers the chairs.  Rotting tapestries adorn the
-walls.  A canopied bed, the cloth from the frame rotting in strips, sits
-in the corner.  Upon closer inspection,  you realize the wood frame of
-the bed, chairs, and table is in a high state of decay.
+  This room was once very well appointed but now it has all gone to ruin
+and decay.  Molding cloth covers the chairs.  Rotting tapestries adorn
+the walls.  A canopied bed, the cloth from the frame rotting in strips,
+sits in the corner.  Upon closer inspection, you realize the wood frames
+of the bed, chairs, and table are in a high state of decay.
 ~
 0 1 0
 D3
@@ -860,7 +859,7 @@ S
 Dining Hall~
   Long stone tables are scattered about this room as if some giant
 windstorm had hurled them about.  Many of the smaller stone benches are
-broken, and stone debris fills this room.
+broken and stone debris fills this room.
 ~
 0 1 0
 D2
@@ -883,7 +882,7 @@ S
 #10486
 Garbage Pit~
   This large room is completely devoid of any ornamentation of any kind. 
-Piles of rust are scattered about the room.
+Piles of rusted metal are scattered about the room.
 ~
 0 65537 0
 D0
@@ -1013,7 +1012,7 @@ S
 ~
 #ZONE
 #10450
-Tower forest~
+Black Temple and Forest~
 10490 29 2
 * AUTHOR: Kelwin
 M 0     10454     6     10451    Rabbit

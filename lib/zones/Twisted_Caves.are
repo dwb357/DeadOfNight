@@ -4,7 +4,7 @@ disgusting animal~
 a twisted animal~
 A disgusting animal is here.  You can't tell what it is.
 ~
-Ugly ugly ugly.
+Ugly, ugly, ugly.
 ~
 96 0 -50 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -102,9 +102,9 @@ L
 30
 #ROOMS
 #10500
-A winding path~
+A Winding Path~
   Your feet make almost no sound as you trod a seldom used path.  Forest
-animals scurry out of your way, and dash into the underbrush.  You see a
+animals scurry out of your way and dash into the underbrush.  You see a
 clearing ahead.  A sign is here.
 ~
 0 0 3
@@ -118,10 +118,11 @@ D0
 0 0 31112
 E
 sign~
-ABANDON HOPE ALL WHO ENTER HERE!~
+  ABANDON HOPE ALL WHO ENTER HERE!
+~
 S
 #10501
-A small clearing~
+A Small Clearing~
   The underbrush starts to become less and less crowding.  Sunlight
 streams down from the canopy and fills this clearing with a harsh yellow
 light.  The light becomes an odd haze and seems to pull you into it.
@@ -137,8 +138,8 @@ light~
 0 0 10502
 S
 #10502
-A different forest~
-  As you pass through the light, the forest is altered in a non-definable
+A Different Forest~
+  As you pass through the light, the forest is altered in a undefinable
 way.  It is still the same forest, yet it is bizarrely twisted.  Strange
 shadows move swiftly from tree to tree and a strange groaning fills the
 air.
@@ -162,10 +163,9 @@ D2
 0 0 10509
 S
 #10503
-The twisted forest~
-  Sick and twisted shaped creatures move through the forest.  They are
-apparently oblivious as to your presence.  Their forms disgust you and
-make your stomach quiver.
+The Twisted Forest~
+  Sick and twisted shaped creatures move through the forest.  Their forms
+are disgusting, nauseating, and they act as loathsome as they appear.
 ~
 0 0 3
 D2
@@ -182,10 +182,9 @@ D1
 0 0 10507
 S
 #10504
-The twisted forest~
-  Sick and twisted shaped creatures move through the forest.  They are
-apparently oblivious as to your presence.  Their forms disgust you and
-make your stomach quiver.
+The Twisted Forest~
+  Sick and twisted shaped creatures move through the forest.  Their forms
+are disgusting, nauseating, and they act as loathsome as they appear.
 ~
 0 0 3
 D3
@@ -202,10 +201,9 @@ D2
 0 0 10508
 S
 #10505
-The twisted forest~
-  Sick and twisted shaped creatures move through the forest.  They are
-apparently oblivious as to your presence.  Their forms disgust you and
-make your stomach quiver.
+The Twisted Forest~
+  Sick and twisted shaped creatures move through the forest.  Their forms
+are disgusting, nauseating, and they act as loathsome as they appear.
 ~
 0 0 3
 D1
@@ -218,10 +216,9 @@ D0
 0 0 10506
 S
 #10506
-The twisted forest~
-  Sick and twisted shaped creatures move through the forest.  They are
-apparently oblivious as to your presence.  Their forms disgust you and
-make your stomach quiver.
+The Twisted Forest~
+  Sick and twisted shaped creatures move through the forest.  Their forms
+are disgusting, nauseating, and they act as loathsome as they appear.
 ~
 0 0 3
 D2
@@ -234,10 +231,9 @@ D1
 0 0 10503
 S
 #10507
-The twisted forest~
-  Sick and twisted shaped creatures move through the forest.  They are
-apparently oblivious as to your presence.  Their forms disgust you and
-make your stomach quiver.
+The Twisted Forest~
+  Sick and twisted shaped creatures move through the forest.  Their forms
+are disgusting, nauseating, and they act as loathsome as they appear.
 ~
 0 0 3
 D2
@@ -254,10 +250,9 @@ D3
 0 0 10503
 S
 #10508
-The twisted forest~
-  Sick and twisted shaped creatures move through the forest.  They are
-apparently oblivious as to your presence.  Their forms disgust you and
-make your stomach quiver.
+The Twisted Forest~
+  Sick and twisted shaped creatures move through the forest.  Their forms
+are disgusting, nauseating, and they act as loathsome as they appear.
 ~
 0 0 3
 D0
@@ -270,10 +265,9 @@ D3
 0 0 10509
 S
 #10509
-The twisted forest~
-  Sick and twisted shaped creatures move through the forest.  They are
-apparently oblivious as to your presence.  Their forms disgust you and
-make your stomach quiver.
+The Twisted Forest~
+  Sick and twisted shaped creatures move through the forest.  Their forms
+are disgusting, nauseating, and they act as loathsome as they appear.
 ~
 0 0 3
 D1
@@ -290,10 +284,9 @@ D3
 0 0 10510
 S
 #10510
-The twisted forest~
-  Sick and twisted shaped creatures move through the forest.  They are
-apparently oblivious as to your presence.  Their forms disgust you and
-make your stomach quiver.
+The Twisted Forest~
+  Sick and twisted shaped creatures move through the forest.  Their forms
+are disgusting, nauseating, and they act as loathsome as they appear.
 ~
 0 0 3
 D1
@@ -306,10 +299,9 @@ D3
 0 0 10511
 S
 #10511
-The twisted forest~
-  Sick and twisted shaped creatures move through the forest.  They are
-apparently oblivious as to your presence.  Their forms disgust you and
-make your stomach quiver.
+The Twisted Forest~
+  Sick and twisted shaped creatures move through the forest.  Their forms
+are disgusting, nauseating, and they act as loathsome as they appear.
 ~
 0 0 3
 D1
@@ -322,7 +314,7 @@ D0
 0 0 10512
 S
 #10512
-A twisted path~
+A Twisted Path~
   You are walking upon a path through this twisted wilderness.
 ~
 0 0 3
@@ -336,7 +328,7 @@ D0
 0 0 10513
 S
 #10513
-A hole in the ground~
+A Hole in the Ground~
   A small hole leads into the ground.  It's just big enough for you to
 squeeze through.  Or is it?
 ~
@@ -351,10 +343,10 @@ D5
 0 0 10514
 S
 #10514
-A cave~
+A Cave~
   A vast cave system opens before you.  Strange echoes bounce around the
 walls before quieting.  The air is damp and cold; goose bumps rise on
-your arms.  You hope your stay here is short.
+your arms.  
 ~
 0 13 0
 D4
@@ -367,10 +359,10 @@ D1
 0 0 10515
 S
 #10515
-A cave~
+A Cave~
   A vast cave system opens before you.  Strange echoes bounce around the
 walls before quieting.  The air is damp and cold; goose bumps rise on
-your arms.  You hope your stay here is short.
+your arms.
 ~
 0 9 0
 D3
@@ -383,10 +375,10 @@ D0
 0 0 10516
 S
 #10516
-A cave~
+A Cave~
   A vast cave system opens before you.  Strange echoes bounce around the
 walls before quieting.  The air is damp and cold; goose bumps rise on
-your arms.  You hope your stay here is short.
+your arms.
 ~
 0 9 0
 D2
@@ -399,10 +391,10 @@ D3
 0 0 10517
 S
 #10517
-A cave~
+A Cave~
   A vast cave system opens before you.  Strange echoes bounce around the
 walls before quieting.  The air is damp and cold; goose bumps rise on
-your arms.  You hope your stay here is short.
+your arms.
 ~
 0 9 0
 D1
@@ -415,7 +407,7 @@ D2
 0 0 10518
 S
 #10518
-Another hole~
+Another Hole~
   A darker, creepier hole leads down into the earth.
 ~
 0 9 0
@@ -429,7 +421,7 @@ D5
 0 0 10519
 S
 #10519
-Descending into the bowels of the earth~
+Descending into the Bowels of the Earth~
   You are climbing down the hole, when the rock crumbles and you plummet
 into a pit of darkness.
 ~
@@ -440,19 +432,19 @@ D4
 0 0 10518
 S
 #10520
-Falling into darkness.~
-  One might say this fall represents your fall from Grace, and the
-struggle towards the light.  That tends to be to philosophical, so we'll
+Falling into Darkness~
+  One might say this fall represents your fall from grace, and the
+struggle towards the light.  That tends to be too philosophical, so we'll
 just say you're falling.
 ~
 0 1673 -1 2 10521 2 2 0
 S
 #10521
-A soft bed of mush~
+A Soft Bed of Mush~
   KERTHWUNK!!!!!  You have just landed in the NASTIEST bed of mush in
-creation.  You are covered in stuff so thick, you think you should die,
-just to get clean.  But don't despair, there is a waterfall flowing down
-the north wall.  Go clean up.
+creation.  You are covered in stuff so thick you think death would be
+preferrable, if it would get you clean.  But don't despair, there is a
+waterfall flowing down the north wall.  Go clean up.
 ~
 0 9 0
 D0
@@ -491,7 +483,7 @@ D0
 0 0 10524
 S
 #10524
-A glowing tunnel~
+A Glowing Tunnel~
   Strange how this tunnel is perfectly smooth.  You'd think a natural
 cave would have knobs and stuff.
 ~
@@ -506,7 +498,7 @@ D1
 0 0 10525
 S
 #10525
-A glowing cavern~
+A Glowing Cavern~
   A large cavern expands around a bend in the tunnel.  This is definitely
 a natural cavern.  Nothing this big could NOT be natural.
 ~
@@ -529,7 +521,7 @@ D1
 0 0 10528
 S
 #10526
-A glowing cavern~
+A Glowing Cavern~
   You walk around the cavern, carefully dodging holes and stalagmites. 
 It seems rather peaceful except for the odd shuffling things.
 ~
@@ -540,7 +532,7 @@ D2
 0 0 10525
 S
 #10527
-A glowing cavern~
+A Glowing Cavern~
   You walk around the cavern, carefully dodging holes and stalagmites. 
 It seems rather peaceful except for the odd shuffling things.
 ~
@@ -551,7 +543,7 @@ D0
 0 0 10525
 S
 #10528
-A glowing cavern~
+A Glowing Cavern~
   You walk around the cavern, carefully dodging holes and stalagmites. 
 It seems rather peaceful except for the odd shuffling things.
 ~
@@ -574,7 +566,7 @@ D1
 0 0 10531
 S
 #10529
-A glowing cavern~
+A Glowing Cavern~
   You walk around the cavern, carefully dodging holes and stalagmites. 
 It seems rather peaceful except for the odd shuffling things.
 ~
@@ -585,7 +577,7 @@ D2
 0 0 10528
 S
 #10530
-A glowing cavern~
+A Glowing Cavern~
   You walk around the cavern, carefully dodging holes and stalagmites. 
 It seems rather peaceful except for the odd shuffling things.
 ~
@@ -596,9 +588,9 @@ D0
 0 0 10528
 S
 #10531
-A glowing throne~
+A Glowing Throne~
   A huge throne carved from the glowing stone occupies the east wall. 
-From the size of this chair, you would not want to run into the owner in
+>From the size of this chair, you would not want to run into the owner in
 a dark alley. 
 ~
 0 65544 0
@@ -643,7 +635,7 @@ S
 ~
 #ZONE
 #10500
-Twisted caves~
+Twisted Caves~
 10531 48 2
 M 0     10500     20     10503    animal
 M 0     10500     20     10504    animal

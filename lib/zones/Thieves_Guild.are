@@ -928,7 +928,7 @@ S
 #6954
 Hallway~
   The dimly lit hallway reaches south into the heart of the old building. 
-From the west come strong odors.
+>From the west come strong odors.
 ~
 53 8 0
 D0
@@ -2156,7 +2156,7 @@ S
 ~
 #ZONE
 #1490
-Thieves Guild~
+Dark Society~
 7049 51 2
 D 0     6950     2     2    Door to Alley
 D 0     6950     0     1

@@ -24,8 +24,8 @@ thief woman~
 a thief~
 This woman is gorgeous.
 ~
-A gorgeous woman dressed in very little.  Several long strips of silk wind
-about her body.  They move sinuously as she moves.
+A gorgeous woman dressed in very little.  Several long strips of silk
+wind about her body.  They move sinuously as she moves.
 ~
 320 0 -500 A 1
 20 1 1 20d8+241 2d8+11
@@ -85,7 +85,7 @@ F
 #10550
 thin dirk~
 a thin dirk~
-a razor sharp dirk glints in the light
+A razor sharp dirk glints in the light.
 ~
 use~
 5 4 8193 2147484663
@@ -100,9 +100,9 @@ L
 #ROOMS
 #10550
 Beneath the Bar~
-You stand under the trapdoor behind the bar.  You hear people's footsteps
-as they walk over your head. This is apparently some sort of gathering
-place for thieves.
+  You stand under the trapdoor behind the bar.  You hear people's
+footsteps as they walk over your head.  This is apparently some sort of
+gathering place for thieves.
 ~
 0 8 0
 D2
@@ -116,9 +116,9 @@ D4
 S
 #10551
 A Wooden Corridor~
-Many oddly dressed men and women pass you by in the corridor.  All of
-them have the same air about them that suggests they are thieves.  You
-check your pockets fearfully.
+  Many oddly dressed men and women pass you by in the corridor.  All of
+them have the same air about them that suggests they are thieves.  If you
+have anything of value with you, you'd better keep a close eye on it.
 ~
 0 8 0
 D0
@@ -140,7 +140,7 @@ D2
 S
 #10552
 Check In~
-Here is where the thieves pay their guild tithes.  The man behind the
+  Here is where the thieves pay their guild tithes.  The man behind the
 desk looks at you questioningly.  He is probably wondering whether to
 have you thrown out or not.
 ~
@@ -152,8 +152,8 @@ D1
 S
 #10553
 Guild Fence~
-This is where enterprising thieves bring their booty to get cash for it. 
-The fence is a thin wiry man that eyes your possessions with a nasty
+  This is where enterprising thieves bring their booty to get cash for
+it.  The fence is a thin wiry man that eyes your possessions with a nasty
 smile.
 ~
 0 520 0
@@ -166,8 +166,8 @@ pawnshop
 S
 #10554
 Feast Hall~
-A long rectangular table occupies most of this hall.  Several thieves are
-sitting at the table, chatting and eating.  A couple of thieves are
+  A long rectangular table occupies most of this hall.  Several thieves
+are sitting at the table, chatting and eating.  A couple of thieves are
 playing a game of Cripple Mr. Onion at one end of the table.
 ~
 0 8 0
@@ -190,7 +190,7 @@ D2
 S
 #10555
 Kitchen~
-Many cooks scramble around in here, trying to get ready for the evening
+  Many cooks scramble around in here, trying to get ready for the evening
 meal.  There are a few stray dogs gobbling up scraps that fall in the
 rush.
 ~
@@ -206,7 +206,7 @@ D2
 S
 #10556
 Back Door~
-A plain looking wooden door stands closed before you.  There is a small
+  A plain looking wooden door stands closed before you.  There is a small
 note beside the door.
 ~
 0 8 0
@@ -215,17 +215,18 @@ D0
 ~
 0 0 10555
 D1
+
 ~
 ~
 0 0 1229
 E
 small note~
-This leads out to the sewers.  Be warned, the door closes behind you.
+  This leads out to the sewers.  Be warned, the door closes behind you.
 ~
 S
 #10557
 Practice Room~
-A pell stands here.  Unlike a regular pell, this one is dressed like a
+  A pell stands here.  Unlike a regular pell, this one is dressed like a
 person and has pockets lined with bells.  Some pockets are also lined
 with razor blades.  The Master Thief believes in rigorous training.
 ~
@@ -237,8 +238,9 @@ D1
 S
 #10558
 Recreation Hall~
-It is here that the thieves relax, chat, and have an altogether good
-time.  You smile as you enter the relaxed and joyful atmosphere.
+  It is here that the thieves relax, chat, and have an altogether good
+time.  The relaxed and joyful atmosphere is envigorating, a marked
+contrast to the serious atmosphere of the rest of the guild.
 ~
 0 8 0
 D0
@@ -260,7 +262,7 @@ D2
 S
 #10559
 Bunks~
-This room is used for sleeping purposes only.  Several of the bunks are
+  This room is used for sleeping purposes only.  Several of the bunks are
 already filled.  Deep sonorous snores arise from the sleepers.
 ~
 0 1032 0
@@ -271,7 +273,7 @@ D3
 S
 #10560
 Bunks~
-This room is used for sleeping purposes only.  Several of the bunks are
+  This room is used for sleeping purposes only.  Several of the bunks are
 already filled.  Deep sonorous snores arise from the sleepers.
 ~
 0 1032 0
@@ -282,9 +284,9 @@ D1
 S
 #10561
 Southern Wing~
-The southern wing is where the higher ups in the thief ranks stay.  You
+  The southern wing is where the higher ups in the thief ranks stay.  You
 are not sure you should be in here.  No one else comes this way, and
-those passing by look at you strangely.   There is a sign here. 
+those passing by look at you strangely.  There is a sign here. 
 ~
 0 8 0
 D0
@@ -293,11 +295,25 @@ D0
 0 0 10558
 E
 sign~
-This area under construction.
+  This area under construction.
 
 D
 ~
 S
+#LAYOUT
+10550 1 100 300 150 350
+10551 1 300 300 350 350
+10552 1 300 100 350 150
+10553 1 300 500 350 550
+10554 1 500 300 550 350
+10555 1 500 500 550 550
+10556 1 700 500 750 550
+10557 1 500 100 550 150
+10558 1 700 300 750 350
+10559 1 700 500 750 550
+10560 1 700 100 750 150
+10561 1 900 300 950 350
+~
 #ZONE
 #10550
 Thief Guild~
