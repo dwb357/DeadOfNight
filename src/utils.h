@@ -8,8 +8,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:50:04 $
-*  $Revision: 1.38 $
+*  $Date: 2000/10/09 21:32:34 $
+*  $Revision: 1.39 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -323,3 +323,7 @@ inline int GET_SKILL(char_data* ch, int skill_no)
 }
 
 #endif
+
+
+
+bool has_instrument(char_data* ch, int instrument);

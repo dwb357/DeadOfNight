@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:15 $
-*  $Revision: 1.29 $
+*  $Author: sedmonds $
+*  $Date: 2001/11/24 10:03:00 $
+*  $Revision: 1.30 $
 */
 
 #include "config.h"
@@ -22,7 +22,7 @@
 #include "handler.h"
 #include "race.h"
 #include "utils.h"
-
+#include "util_num.h"
 /* --------------------------- SUPPORT ROUTINES ------------------------ */
 
 int wilderness(char_data *ch);
@@ -572,7 +572,7 @@ int logic_dirt_throw( char_data *ch, char_data *vict)
        wpn->value[3] != 10)
       return (0);
 
-    return(logic_new_skill_saves(ch, vict, SKILL_DIRT_THROW, 0, 0));	
+    return(logic_new_skill_saves(ch, vict, SKILL_DIRT_THROW, 5, 0));	
 }
 
 int logic_circle( char_data *ch, char_data *vict)
@@ -616,6 +616,32 @@ int logic_backstab(char_data *ch, char_data *vict)
       return (0);
 
    return (3);
+}
+
+int logic_taunt( char_data *ch, char_data *vict )
+{
+   if( ch->attackers > 2 ||
+	!CAN_SEE( ch, vict ) ||
+	MOUNTED( vict ) )
+	return (0);
+
+   if( affected_by_spell(vict, SKILL_TAUNT))
+	return (0);
+
+   return( logic_new_skill_saves(ch, vict, SKILL_TAUNT, 0, IMM_SONIC ) );
+}
+
+int logic_riddle( char_data *ch, char_data *vict )
+{
+    if( ch->fighting )
+	return (0);
+
+    if( vict->attackers >= 3 ||
+	!CAN_SEE( ch, vict ) ||
+	MOUNTED( vict ) )
+	return (0);
+
+    return (logic_new_skill_saves( ch, vict, SKILL_RIDDLE, 0, IMM_SONIC)/2);
 }
 
 int logic_kick(char_data *ch, char_data *vict)

@@ -9,8 +9,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:55 $
-*  $Revision: 1.45.2.1 $
+*  $Date: 2000/10/18 23:16:51 $
+*  $Revision: 1.46 $
 */
 
 /*  structures */
@@ -221,6 +221,8 @@ int mana_regen(struct char_data* targ, struct char_data *ch,
 int death_knell(struct char_data* targ, struct char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int vampire_mist(struct char_data* targ, struct char_data *ch,
+		 OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int retarded_bard(struct char_data* targ, struct char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* objects */

@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 23:16:51 $
-*  $Revision: 1.74 $
+*  $Date: 2001/04/21 23:30:27 $
+*  $Revision: 1.75 $
 **************************************************************************/
 
 #include "config.h"
@@ -160,6 +160,7 @@ mob_proc_associations[] =
     MAKE_PROC(web_slinger, interestCombat),
     MAKE_PROC(wild_undead, interestIdle | interestCombat | interestFume),
     MAKE_PROC(vampire_mist, interestCommand),
+    MAKE_PROC(retarded_bard, interestSmart | interestTimeOut ),
 #ifdef JAVA
     { "java", (MobOccurHandler) java, interestCreate | interestInit }
 #endif
