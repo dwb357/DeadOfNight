@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2003/04/10 12:32:20 $
-*  $Revision: 1.85 $
+*  $Date: 2003/05/10 17:19:03 $
+*  $Revision: 1.86 $
 */
 #include "system.h"
 
@@ -1789,8 +1789,8 @@ void do_sing(COMMAND_ARGS) {
 void do_songs(COMMAND_ARGS) {
     string_block sb;
     sorted_skills	skills(BARD_LEVEL_IND,
-                         GET_LEVEL(ch, BARD_LEVEL_IND),
-                         false);
+			       GET_LEVEL(ch, BARD_LEVEL_IND),
+			       false);
 
     sb.printf("Level Name            Title\n\r");
 
@@ -1798,7 +1798,9 @@ void do_songs(COMMAND_ARGS) {
         SongInfo*	song = dynamic_cast<SongInfo*>(skills.top());
         skills.pop();
 
-        if(song->type() == SPELL_TYPE_SONG && song->title)
+        if(NULL != song && 
+	   song->type() == SPELL_TYPE_SONG &&
+	   song->title)
             sb.printf(" %3d  %-15s %s\n\r",
                       song->min_level[BARD_LEVEL_IND],
                       song->name,
