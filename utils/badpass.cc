@@ -123,7 +123,7 @@ int ListAttempts(char* filename, char** sites)
 	{
 	    GDBM_Datum	count(gdbm_fetch(file, key));
 
-	    printf("%5d: %*s\n", (int) count, key.dsize, key.dptr);
+	    printf("%5d: %.*s\n", (int) count, key.dsize, key.dptr);
 	}
     }
     else
