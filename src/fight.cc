@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/10 21:57:26 $
-*  $Revision: 1.176 $
+*  $Date: 1999/01/23 23:16:45 $
+*  $Revision: 1.177 $
 */
 
 #include "config.h"
@@ -2345,7 +2345,8 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco)
 
     if(IS_AFFECTED(victim,AFF_ILLUSION) &&
 	!IS_AFFECTED(ch, AFF_TRUE_SIGHT) &&
-	!IS_AFFECTED(ch, AFF_GREAT_SIGHT))
+	!IS_AFFECTED(ch, AFF_GREAT_SIGHT) &&
+       victim->fighting == ch->Ident())
     {
 	int images = (GET_MAX_LEVEL(victim) + 9) / 10;
 
