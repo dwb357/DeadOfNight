@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:03:52 $
-*  $Revision: 1.41 $
+*  $Date: 2002/10/31 17:30:44 $
+*  $Revision: 1.42 $
 */
 
 #include "system.h"
@@ -63,7 +63,7 @@ void __debug_check(void* ptr, const char* file, int line)
 
 static int		mem_debug_level = 0;
 
-#ifdef DEBUG
+#if DEBUG > 0
 static ring_log_t*	mem_log;
 #endif
 
