@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/26 04:54:04 $
-*  $Revision: 1.165 $
+*  $Date: 1998/12/27 22:13:46 $
+*  $Revision: 1.166 $
 */
 
 #include "config.h"
@@ -1155,9 +1155,9 @@ void raw_kill(char_data *ch)
       give them some food and water so they don't whine.
       */
     if(GET_COND(ch,THIRST) != -1)
-	GET_COND(ch,THIRST) = 1;
+	GET_COND(ch,THIRST) = 12;
     if(GET_COND(ch,FULL) != -1)
-	GET_COND(ch,FULL) = 1;
+	GET_COND(ch,FULL) = 12;
  
     /*
      *   return them from polymorph
