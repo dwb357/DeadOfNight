@@ -99,7 +99,6 @@ int tics = 0;        /* for extern checkpointing */
 void flush_queues(descriptor_data *d);
 void nonblock(int s);
 void parse_name(descriptor_data *desc, char *arg);
-void save_all(void);
 void mobile_prompt(descriptor_data* point);
 void mortal_prompt(descriptor_data* point);
 void immortal_prompt(descriptor_data* point);
