@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:13 $
+*  $Revision: 1.108 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -522,6 +522,7 @@ public:
     sstring_t	password;
 
     dword in_room;		/* Location                    */
+    dword in_room_saved;
     Board* board;
 
     FLAGS resist;		/* Resistances                  */

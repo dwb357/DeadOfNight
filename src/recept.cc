@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:12 $
+*  $Revision: 1.88 $
 */
 
 #include "system.h"
@@ -672,7 +672,7 @@ bool ChargeRent(char_data* ch) {
 	type = " (Check-In)";
     else
     {
-	switch(ch->in_room)
+	switch(ch->in_room_saved)
 	{
 	case AUTO_RENT:
 	    type = " (Auto)";

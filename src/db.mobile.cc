@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2003/03/02 10:38:52 $
-*  $Revision: 1.110 $
+*  $Date: 2003/03/02 11:11:20 $
+*  $Revision: 1.111 $
  */
 
 #include "system.h"
@@ -652,6 +652,7 @@ void char_data::clear(void) {
     int i;
 
     in_room = NOWHERE;
+    in_room_saved = NOWHERE;
     board = NULL;
 
     resist = 0;
@@ -1212,9 +1213,9 @@ char_data::char_data(DOMElement* node)
     }
 
 // settting room without a char_to_room call isnt a valid idea - Smith.
-// however we currently depend on in_room to display rent types, ugh.
-// therefore we fudge things by loading it down here.
-    setFromAttribute(in_room, node, "room"); 
+// however since we need the info, put it in a different variable for
+// good luck.
+    setFromAttribute(in_room_saved, node, "room"); 
 
     SET_MAX_LEVEL(this);
     SET_MOB_LEVEL(this);

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:12 $
+*  $Revision: 1.125 $
 */
 
 #include "system.h"
@@ -830,7 +830,7 @@ void enter_game(descriptor_data* d, int to_room) {
 
     /* if they rented out heal them for the time they've been gone */
     time_off /= SECS_PER_MUD_HOUR;
-    if((ch->in_room > 0) && (time_off > 0)) {
+    if((ch->in_room_saved > 0) && (time_off > 0)) {
         int gain, limit, gained = 0;
 
         time_off *= 2;		/* double normal healing rate */
