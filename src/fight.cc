@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.261 $
+*  $Date: 2002/05/20 22:20:25 $
+*  $Revision: 1.262 $
 */
 
 #include "system.h"
@@ -1216,7 +1216,7 @@ void group_gain(char_data *ch, char_data *victim) {
 
     EACH_FOLLOWER(k, f)
 	if(IS_AFFECTED(f, AFF_GROUP) && (f->in_room == ch->in_room)) {
-	    double exp = (double) exp_level(k, false) * share;
+	    double exp = (double) exp_level(f, false) * share;
 	    gain_exp(f, (experience_t) exp, FALSE);
 	    change_alignment(f, victim);
 	}
