@@ -689,6 +689,8 @@ public:
 
     sstring_t			notes;
 
+    static void			save_modified(void);
+
     bool			is_modified(void) const;
     void			set_modified(void);
     void			clr_modified(void);

@@ -553,8 +553,11 @@ void game_loop(int s) {
 
         tr_end(busy_times + 5);
 
-        ring_log(0, "purge_deleted\n");
+	ring_log(0, "auto saves\n");
+	char_data::save_modified();
+
         // kill everything in the delete list
+        ring_log(0, "purge_deleted\n");
         purge_deleted();
 
 #ifdef USE_GC

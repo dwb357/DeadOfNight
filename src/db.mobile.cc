@@ -61,6 +61,7 @@ index_table<char_data*> mob_index;
 long mob_count = 0;
 long unique_mob = 0;
 FILE *mob_f;			/* file containing mob prototypes  */
+std::list<GAMEDATA>		gSaveList;
 
 /*
 **  distributed monster stuff
@@ -1402,9 +1403,38 @@ bool char_data::is_modified(void) const
 void char_data::set_modified(void)
 {
     modified = true;
+
+    if(find(gSaveList.begin(), gSaveList.end(), Ident()) == gSaveList.end())
+	gSaveList.push_back(Ident());
 }
 
 void char_data::clr_modified(void)
 {
     modified = false;
+
+    std::list<GAMEDATA>::iterator it = find(gSaveList.begin(),
+					     gSaveList.end(),
+					     Ident());
+
+    if(it != gSaveList.end())
+	gSaveList.erase(it);
+}
+
+void char_data::save_modified(void)
+{
+    while(!gSaveList.empty())
+    {
+	GAMEDATA	id = gSaveList.front();
+	gSaveList.pop_front();
+
+	char_data*	ch = FindChar(id);
+
+	if(NULL != ch)
+	{
+	    OfferChar(ch, AUTO_RENT);
+	    SaveChar(ch, AUTO_RENT);
+
+	    send_to_char("Saved.\n\r", ch);
+	}
+    }
 }
