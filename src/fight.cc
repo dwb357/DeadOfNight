@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/16 00:35:38 $
-*  $Revision: 1.156 $
+*  $Date: 1998/10/25 04:35:59 $
+*  $Revision: 1.157 $
 */
 
 #include "config.h"
@@ -3363,7 +3363,8 @@ struct char_data *FindVictim(struct char_data *ch)
 	return (NULL);
 
     /* if we don't have special vision and rooms dark, punt */
-    if(!IS_AFFECTED(ch, AFF_TRUE_SIGHT | AFF_GREAT_SIGHT) && is_dark(rp))
+    if(!IS_AFFECTED(ch, AFF_TRUE_SIGHT | AFF_GREAT_SIGHT | AFF_INFRAVISION)
+       && is_dark(rp))
 	return NULL;
     
     /* choose best target based on int and multipliers */
