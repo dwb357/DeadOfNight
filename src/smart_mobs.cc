@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:35 $
-*  $Revision: 1.19 $
+*  $Date: 2002/01/18 15:54:51 $
+*  $Revision: 1.20 $
 */
 
 #include "config.h"
@@ -324,7 +324,7 @@ int generic_ranger(struct char_data *targ, struct char_data *ch,
     return generic_smart_mob(targ, ch, type, RANGER_LEVEL_IND, fight, peace);
 }
 
-int generic_bard(struct char_data *targ, struct char_data *ch,
+int retarded_bard(struct char_data *targ, struct char_data *ch,
                  OccurType type, int cmd, const void *arg,
                  SpecialProc *sp) {
     static int fight[][MAX_SET_SIZE] = {
@@ -342,7 +342,7 @@ int generic_bard(struct char_data *targ, struct char_data *ch,
 
 /* slightly smarter bard */
 
-int retarded_bard(struct char_data *targ, struct char_data *ch,
+int generic_bard(struct char_data *targ, struct char_data *ch,
                   OccurType type, int cmd, const void *arg,
                   SpecialProc *sp) {
     room_data* rp = 0;
