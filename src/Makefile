@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/03/05 17:44:45 $
-#  $Revision: 1.84 $
+#  $Date: 1999/03/05 17:47:13 $
+#  $Revision: 1.85 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -284,14 +284,16 @@ ifeq ($(mudjava),true)
 CLASSDIR	= com/greenwing/mud
 CLASSES_zip	= /usr/local/jdk/lib/classes.zip
 MUDJAVA_java =	\
+		MudException.java \
 		MudData.java \
 		Mobile.java \
-		MudException.java \
+		Thing.java \
 		Special.java \
 		CharSpecial.java \
 		Slapper.java
 MUDJAVA_cc =	com_greenwing_mud_Mobile.cc \
-		com_greenwing_mud_Special.cc
+		com_greenwing_mud_Special.cc \
+		com_greenwing_mud_Thing.cc
 MUDJAVA_class =	$(addprefix $(CLASSDIR)/, $(MUDJAVA_java:.java=.class))
 MUDJAVA_h =	$(MUDJAVA_cc:.cc=.h)
 MUDJAVA_o =	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.o))
@@ -357,7 +359,7 @@ $(OBJDIR)/%.o:	%.cc system.h
 
 $(MUDJAVA_zip):	$(MUDJAVA_class)
 	rm -f $(MUDJAVA_zip)
-	zip -0 $(MUDJAVA_zip) $(MUDJAVA_class)
+	zip -q0 $(MUDJAVA_zip) $(MUDJAVA_class)
 
 $(CLASSDIR)/%.class: %.java
 	guavac -d . -classpath .:$(CLASSES_zip) $<

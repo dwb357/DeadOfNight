@@ -2,8 +2,8 @@
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/03/05 06:19:34 $
- *  $Revision: 1.101 $
+ *  $Date: 1999/03/05 06:56:04 $
+ *  $Revision: 1.3 $
  */
 
 #include "config.h"
@@ -27,8 +27,8 @@ JNINativeMethod gMobileNatives[] = {
     {	"DoCommand",	"(Ljava/lang/String;)V",	MNAME(DoCommand) },
     {	"Name",		"()Ljava/lang/String;",		MNAME(Name) },
     {	"Title",	"()Ljava/lang/String;",		MNAME(Title) },
-    {	"LongDesc",	"()Ljava/lang/String;",		MNAME(LongDesc) },
-    {	"ShortDesc",	"()Ljava/lang/String;",		MNAME(ShortDesc) },
+    {	"LongName",	"()Ljava/lang/String;",		MNAME(LongName) },
+    {	"Description",	"()Ljava/lang/String;",		MNAME(Description) },
     {	"Keywords",	"()Ljava/lang/String;",		MNAME(Keywords) },
     {	"Send",		"(Ljava/lang/String;)V",	MNAME(Send) }
 };
@@ -65,90 +65,145 @@ static char_data*	FindMobile(JNIEnv* env, jobject obj)
 }
 
 
-// void Send(String) - b
+// void Send(String) - send a string to a this mobile
 void Java_com_greenwing_mud_Mobile_Send(JNIEnv* env, jobject obj, jstring mesg)
 {
+    // find 'em
     char_data*	mob = FindMobile(env, obj);
-
     if(!mob)
 	return;
 
+    // get the ascii text out of the string
     jboolean	isCopy;
     const char*	smesg = env->GetStringUTFChars(mesg, &isCopy);
 
+    // call the core to send it
     send_to_char(smesg, mob);
 
+    // release the ascii text
     env->ReleaseStringUTFChars(mesg, smesg);
 }
 
+// return the name of the mobile as a java string
 jstring Java_com_greenwing_mud_Mobile_Name(JNIEnv* env, jobject obj)
 {
+    // find 'em
     char_data*	mob = FindMobile(env, obj);
-
     if(!mob)
 	return NULL;
 
+    // if they have a name create a java.lang.String from the ascii
     return GET_NAME(mob) ? env->NewStringUTF(GET_NAME(mob)) : 0;
 }
 
+// return the title of this mobile
 jstring Java_com_greenwing_mud_Mobile_Title(JNIEnv* env, jobject obj)
 {
+    // find 'em
     char_data*	mob = FindMobile(env, obj);
-
     if(!mob)
 	return NULL;
 
+    // if they have a title return it
     return GET_TITLE(mob) ? env->NewStringUTF(GET_TITLE(mob)) : 0;
 }
 
-jstring Java_com_greenwing_mud_Mobile_LongDesc(JNIEnv* env, jobject obj)
+// return the long description (what you see when you look at the room)
+jstring Java_com_greenwing_mud_Mobile_LongName(JNIEnv* env, jobject obj)
 {
+    // find 'em
     char_data*	mob = FindMobile(env, obj);
-
     if(!mob)
 	return NULL;
 
+    // make a string from the long description if they have one
     return mob->long_descr ? env->NewStringUTF(ss_data(mob->long_descr)) : 0;
 }
 
+// return the keywords for the mobile
 jstring Java_com_greenwing_mud_Mobile_Keywords(JNIEnv* env, jobject obj)
 {
+    // find 'em
     char_data*	mob = FindMobile(env, obj);
-
     if(!mob)
 	return NULL;
 
+    // return a java string for the keywords
     return GET_IDENT(mob) ? env->NewStringUTF(GET_IDENT(mob)) : 0;
 }
 
-jstring Java_com_greenwing_mud_Mobile_ShortDesc(JNIEnv* env, jobject obj)
+// return the short desc (what you see when the mobile does something)
+jstring Java_com_greenwing_mud_Mobile_Description(JNIEnv* env, jobject obj)
 {
+    // find 'em
     char_data*	mob = FindMobile(env, obj);
-
     if(!mob)
 	return NULL;
 
-    return mob->short_descr ? env->NewStringUTF(ss_data(mob->short_descr)) : 0;
+    // make a java string and return it
+    return mob->description ? env->NewStringUTF(ss_data(mob->description)) : 0;
 }
 
+//
+// DoCommand - have this mobile execute a command
+//
+void Java_com_greenwing_mud_Mobile_DoCommand(JNIEnv* env, jobject obj, 
+					     jstring command)
+{
+    // find our real data
+    char_data*	mob = FindMobile(env, obj);
+    if(!mob)
+	return;
+
+    // fetch the text of the command itself
+    jboolean	isCopy;
+    const char*	com = env->GetStringUTFChars(command, &isCopy);
+    if(!com)
+	return;
+    
+    // get a mutable copy
+    char	buf[256];
+    strncpy(buf, com, sizeof(buf));
+    buf[sizeof(buf)] = 0;
+
+    // release the text
+    env->ReleaseStringUTFChars(command, com);
+
+    // actually execute the command
+    command_interpreter(mob, buf, FALSE);
+}
+
+
+//
+// java_char - the actual special proc glue that passes the special
+// proc requests on to the java routine
+//
+
+// proto-type for the Handle routine
 #define HANDLE_PROTO \
 "(Lcom/greenwing/mud/MudData;Lcom/greenwing/mud/Mobile;IILjava/lang/Object;)I"
+
+// proto-type for the <init> (constructor) routine
 #define INIT_PROTO	"(Lcom/greenwing/mud/MudData;Ljava/lang/String;I)V"
 
 int java_char(struct char_data* targ, struct char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
+    // extract the actual java object
     jobject	obj = (jobject) sp->extra;
     jmethodID	method;
     jclass	clazz;
     char	buf[256];
     int		rval = 0;
-    const char*	argument;
+    char*	argument = (char*) arg;
     jobject	extra = NULL;
 
     switch(type)
     {
     case occurInit:
+	// on an Init event we need to find and instantiate the java
+	// object itself
+
 	// get the class name
 	strcpy(buf, "com.greenwing.mud.");
 	argument = get_quoted((char*) arg, buf + strlen(buf));
@@ -179,59 +234,40 @@ int java_char(struct char_data* targ, struct char_data *ch,
 
     case occurCommand:
     case occurHuh:
-	extra = gJNI->NewStringUTF((const char*) arg);
+	// Command and Huh have a string argument to be passed
+	extra = gJNI->NewStringUTF(argument);
 	break;
 
-#if 0
     case occurReceive:
+	// Receive has a java object to be passed.  We call JavaThing
+	// to create the java object and pass it on.
 	extra = JavaThing((obj_data*) arg);
 	break;
-#endif
 
     case occurPay:
-	extra = JavaInteger((int) arg);
-	break;
-
     case occurDamage:
+	// Pay and Damage have an extra integer parameter
 	extra = JavaInteger((int) arg);
 	break;
     }
 
+    // get the class from the object
     clazz = gJNI->GetObjectClass(obj);
     if(gJNI->ExceptionOccurred())
 	goto exception;
 
+    // get it's Handle method
     method = gJNI->GetMethodID(clazz, "Handle", HANDLE_PROTO);
     if(gJNI->ExceptionOccurred())
 	goto exception;
 
+    // invoke the Handle method
     rval = gJNI->CallIntMethod(obj, method,
 			       JavaMobile(targ), JavaMobile(ch),
 			       type, cmd, extra);
     if(gJNI->ExceptionOccurred())
 	goto exception;
 
+    // return the result of the Handle method
     return rval;
 }
-
-void Java_com_greenwing_mud_Mobile_DoCommand(JNIEnv* env, jobject obj, 
-					     jstring command)
-{
-    char_data*	mob = FindMobile(env, obj);
-    if(!mob)
-	return;
-
-    jboolean	isCopy;
-    const char*	com = env->GetStringUTFChars(command, &isCopy);
-    if(!com)
-	return;
-    
-    char	buf[256];
-    strncpy(buf, com, sizeof(buf));
-    buf[sizeof(buf)] = 0;
-
-    env->ReleaseStringUTFChars(command, com);
-
-    command_interpreter(mob, buf, FALSE);
-}
-

@@ -4,8 +4,6 @@
 
 package com.greenwing.mud;
 
-import java.lang.String;
-
 //
 // Mobile's including players, polymorphs, and non-players
 //
@@ -47,12 +45,23 @@ class Mobile extends MudData {
 
 	// accessors for some common fields, no sets for now, I'm really
 	// not sure how good an idea that is yet.
+
+	// the mobiles keywords
 	native public String		Keywords();
+
+	// the mobile's name, or what get's used when the mob takes an action
 	native public String		Name();
+
+	// the title, only valid for players
 	native public String		Title();
-	native public String		ShortDesc();
-	native public String		LongDesc();
+
+	// the long description which is used when the room is displayed
+	native public String		LongName();
+	
+	// the description, used when somebody "look at <mobile>"
+	native public String		Description();
 
 	// our identifying key 
 	private int					mIdent;
 }
+

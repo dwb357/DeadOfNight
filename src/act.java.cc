@@ -4,8 +4,8 @@
 *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:19:34 $
-*  $Revision: 1.2 $
+*  $Date: 1999/03/05 06:56:02 $
+*  $Revision: 1.3 $
 ************************************************************************* */
 
 #include "config.h"
@@ -27,6 +27,9 @@ static char_data*	gJavaActor = 0;
 
 jclass			gMobileClass;
 jfieldID		gMobileInit;
+
+jclass			gThingClass;
+jfieldID		gThingInit;
 
 jclass			gSpecialClass;
 
@@ -78,12 +81,17 @@ void start_java(void)
     gMobileClass = gJNI->FindClass("com.greenwing.mud.Mobile");
     gJNI->RegisterNatives(gMobileClass, gMobileNatives, gMobileNativeCount);
 
+    // define the Thing call-backs
+    gThingClass = gJNI->FindClass("com.greenwing.mud.Thing");
+    gJNI->RegisterNatives(gThingClass, gThingNatives, gThingNativeCount);
+
     // define the Special call-backs
     gSpecialClass = gJNI->FindClass("com.greenwing.mud.Special");
     gJNI->RegisterNatives(gSpecialClass, gSpecialNatives, gSpecialNativeCount);
 
     // prefetch a few key methods
     gMobileInit = gJNI->GetMethodID(gMobileClass, "<init>", "(I)V");
+    gThingInit = gJNI->GetMethodID(gThingClass, "<init>", "(I)V");
 }
 
 void kill_java(void)
@@ -167,6 +175,15 @@ jobject JavaMobile(char_data* ch)
 	return NULL;
 
     return gJNI->NewObject(gMobileClass, gMobileInit, ch->Ident());
+}
+
+// create a java object corresponding to an object
+jobject JavaThing(obj_data* obj)
+{
+    if(!obj)
+	return NULL;
+
+    return gJNI->NewObject(gThingClass, gThingInit, obj->Ident());
 }
 
 // create a java integer object corresponding to a mobile

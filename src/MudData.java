@@ -4,8 +4,6 @@
 
 package com.greenwing.mud;
 
-import java.lang.String;
-
 // common ancestor to all mud-sourced objects.  Mostly this is
 // involved in saving the common type for inherited classes.  While we
 // store the Identifier we're really doing that for the sub-class

@@ -13,10 +13,12 @@ class Slapper extends CharSpecial {
 	public Slapper(MudData iOwner, String iArgs, int iPointer) {
 		super(iOwner, iArgs, iPointer);
 
-		// we only want to see commands
-		SetInterest(1 << occurCommand);
+		SetInterest(0);					// turn off all interests
+		AddInterest(occurCommand);		// we want commands
+		AddInterest(occurReceive);		// and receive
 	}
 
+	// if somebody tries to say something we interrupt them and slap them
 	public int Command(MudData iTarg,
 					   Mobile iActor,
 					   int iCmd,
@@ -39,5 +41,16 @@ class Slapper extends CharSpecial {
 
 		// if it's not a say command go ahead and let them do it
 		return 0;
+	}
+
+	// if somebody gives us something mouth off and throw it on the floor
+	public int Receive(MudData iTarg,
+					   Mobile iActor,
+					   int iCmd,
+					   Object iArg) {
+		Owner().DoCommand("say You can't buy me off with cheap trinkets!");
+		Owner().DoCommand("drop " + iArg);
+
+		return 1;
 	}
 }

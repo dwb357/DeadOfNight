@@ -4,8 +4,6 @@
 
 package com.greenwing.mud;
 
-import java.lang.String;
-
 //
 // A generic exception thrown by the mud java system
 //

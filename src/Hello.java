@@ -11,10 +11,10 @@ class Hello {
 		mob.Send("Keywords: " + mob.Keywords() + "\n");
 		mob.Send("Name: " + mob.Name() + "\n");
 		mob.Send("Title: " + mob.Title() + "\n");
-		mob.Send("Short: " + mob.ShortDesc() + "\n");
-		if(mob.LongDesc() != null)
-			mob.Send("Long: " + mob.LongDesc() + "\n");
+		mob.Send("LongName: " + mob.LongName() + "\n");
+		if(mob.Description() != null)
+			mob.Send("Description: " + mob.Description() + "\n");
 		else
-			mob.Send("Long: <NONE>\n");
+			mob.Send("Description: <NONE>\n");
 	}
 }
