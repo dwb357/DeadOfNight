@@ -550,7 +550,8 @@ void game_loop(int s) {
         }
 
 	ring_log(0, "check_idling\n");
-	check_idling();
+	if(0 == (pulse % PULSE_PER_MUD_HOUR))
+	    check_idling();
 
 	ring_log(0, "auto saves\n");
 	char_data::save_modified();
