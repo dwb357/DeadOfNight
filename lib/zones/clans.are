@@ -1066,8 +1066,8 @@ An ATM Machine is here, property of the Solarians.
 P
 atm_machine
 #7605
-ale~
-a mug of ale~
+mug ale~
+a mug~
 A pewter mug full of ale.
 ~
 ~
@@ -1077,7 +1077,7 @@ A pewter mug full of ale.
 L
 1
 #7606
-barrel~
+barrel water~
 a barrel~
 A barrel of water.
 ~
@@ -1225,7 +1225,7 @@ A scroll of recall is here on the ground.
 L
 1
 #7618
-Diablo Fountain~
+diablo fountain~
 a fountain~
 A large fountain is here.
 ~
@@ -1236,7 +1236,7 @@ A large fountain is here.
 P
 fountain
 #7619
-Diablo Clan board~
+diablo clan board~
 a black board~
 A board labelled Zifnab's board is here.
 ~
@@ -1298,7 +1298,7 @@ A
 L
 15
 #7624
-Diablo member board~
+diablo member board~
 ~
 A board labelled clan member to clan member is here.
 ~
@@ -1309,7 +1309,7 @@ A board labelled clan member to clan member is here.
 P
 board
 #7625
-Sherwood Strongbox~
+sherwood strongbox~
 a strongbox~
 A strongbox is here for clan members finances.
 ~
@@ -1325,7 +1325,7 @@ is very inviting.
 P
 atm_machine
 #7626
-Sherwood Stream~
+sherwood stream~
 a stream~
 A stream dances through the glade.
 ~
@@ -1341,7 +1341,7 @@ downstream!).
 P
 fountain
 #7627
-Sherwood tree board ~
+sherwood tree board ~
 a tree~
 A tree is here with messages posted to it.
 ~
@@ -1365,7 +1365,7 @@ You see s small earring with a crossed wand and an arrow inscribed on it.
 0 0 0 0
 0 0 0
 #7629
-Sherwood fire~
+sherwood fire~
 a fire~
 A nice fire is centered in the campground.
 ~
