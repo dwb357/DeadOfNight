@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/04/18 23:15:39 $
-*  $Revision: 1.229 $
+*  $Date: 2001/04/19 06:47:52 $
+*  $Revision: 1.230 $
 */
 
 #include "config.h"
@@ -3005,6 +3005,7 @@ int PreProcDam(char_data *ch, int type, int dam)
 	Our_Bit = IMM_FEAR;
 	break;
 
+/*  Already getting a save
     case SKILL_COMBUSTION:
     case SKILL_DRAIN_MANA:
     case SKILL_CONSTRICT:
@@ -3013,6 +3014,7 @@ int PreProcDam(char_data *ch, int type, int dam)
     case SKILL_THOUGHT_THROW:
 	Our_Bit = IMM_PSIONIC;
 	break;
+*/
 
     case SPELL_FIRESHIELD:
     case SPELL_BURNING_HANDS:
@@ -3095,7 +3097,7 @@ int PreProcDam(char_data *ch, int type, int dam)
 
     case SONG_BRAIN_DAMAGE:
     case SONG_WABBIT:
-    case SKILL_HOLY_WARCRY:
+/*    case SKILL_HOLY_WARCRY: Already getting a save */
 	Our_Bit = IMM_SONIC;
 	break;
 
@@ -3281,18 +3283,21 @@ int ItemSave(char_data* ch, obj_data *i, int dam_type)
 	if(num <= 1) continue;
 	if(num >= 20) return(TRUE);
   
-	for(j=0; j<MAX_OBJ_AFFECT; j++)
+	for(j=0; j<MAX_OBJ_AFFECT; j++) {
 	    if((i->affected[j].location == APPLY_SAVING_SPELL) || 
 		(i->affected[j].location == APPLY_SAVE_ALL)) {
 		num -= i->affected[j].modifier;
 	    }
-	if(i->affected[j].location != APPLY_NONE) {
-	    num += 1;
-	}
-	if(i->affected[j].location == APPLY_HITROLL) {
-	    num += i->affected[j].modifier;
-	}
-  
+	    if(i->affected[j].location != APPLY_NONE) {
+	        num += 1;
+	    }
+	    if(i->affected[j].location == APPLY_HITROLL) {
+	        num += i->affected[j].modifier;
+	    }
+	    if(i->affected[j].location == APPLY_HITNDAM) {
+	        num += i->affected[j].modifier;
+	    }
+        }
 	if(ITEM_TYPE(i) != ITEM_ARMOR)
 	    num += 1;
   
