@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/06/29 16:09:41 $						  *
-*  $Revision: 1.132 $							  *
+*  $Date: 1999/06/29 19:48:33 $						  *
+*  $Revision: 1.133 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -3109,7 +3109,7 @@ void advance_level(char_data *ch, int clss)
 
 		/* repair their con a little bit so it's not a
 		   permanent thing */
-		ch->abilities.com += 1;
+		ch->abilities.con += 1;
 	    }
 
 	    ch->max_hit += add_hp;
