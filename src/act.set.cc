@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:34 $
-*  $Revision: 1.70 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:35 $
+*  $Revision: 1.71 $
 */
 
 #include "system.h"
@@ -271,7 +271,7 @@ Variable Variables[] =
         },
         {   "uid",       "see uid's in 'where'",
             vtFlag,
-	    CAST(char_data::flags),     0,      TRUST_LORD, NULL,
+	    CAST(char_data::flags),     0,      TRUST_CREATOR, NULL,
 	    PLR_UID_WHERE
         },
         {   "anon",      "don't show up in hero list",
