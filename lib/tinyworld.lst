@@ -124,7 +124,9 @@ Farmers_Market                  11546-11577
 The_Crypt                       11578-11636
 Baskerville                     11637-11653
 Forgotten_Lake                  11654-11692
-Unallocated			11693-29999
+Trans_Castle			11693-11728
+Trans_Town			11728-11751
+Unallocated			11752-29999
 #Clan Halls			30000-30999
 Clan_Kindred			30600-30699
 Clan_Knights_of_the_Round	30700-30799
