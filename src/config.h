@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/31 22:51:42 $
-*  $Revision: 1.14 $
+*  $Date: 1999/01/01 20:38:46 $
+*  $Revision: 1.15 $
  */
 
 #include "system.h"
@@ -191,3 +191,5 @@ extern int	OBJ_LEVEL_SLOP;
 extern int	CARRY_GOLD;
 extern bool	HARD_CARRY_LIMIT;
 
+// how long to blacklist names for by default
+extern int	DEFAULT_BLACKLIST;

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/12/31 21:21:49 $						  *
-*  $Revision: 1.125 $							  *
+*  $Date: 1999/01/22 07:50:56 $						  *
+*  $Revision: 1.126 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2791,7 +2791,7 @@ bool is_mobname(const char *name)
     return mob_index.lookup(name) != -1;
 }
 
-#define BLACKLIST	"blacklist"
+#define BLACKLIST		"blacklist"
 
 class string_sort
 {
@@ -2964,7 +2964,7 @@ void do_blacklist(char_data* ch, char* args, int cmd)
     else
     {
 	char	buf[MAX_STRING_LENGTH];
-	int	duration = 30;
+	int	duration = DEFAULT_BLACKLIST;
 
 	one_argument(args, buf);
 	if(*buf)
