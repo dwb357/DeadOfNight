@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1998/06/07 01:03:16 $
-*  $Revision: 1.9 $
+*  $Author: dwbx $
+*  $Date: 1998/07/16 05:16:39 $
+*  $Revision: 1.10 $
 */
 #include "config.h"
 
@@ -102,6 +102,7 @@ void do_brew (struct char_data *ch, char *argument, int cmd)
 	send_to_char("Oops... you really messed it up this time.\n\r",ch);
 	if(IS_PC(ch))
 	    LearnFromMistake(ch, SKILL_BREW, 0);
+	WAIT_STATE(ch,PULSE_VIOLENCE*2);
 	if (number(1,10)==1) 
 	{
 	    send_to_char("In fact, it blows up right in your face!\n\r",ch);
@@ -114,7 +115,6 @@ void do_brew (struct char_data *ch, char *argument, int cmd)
 	    if(ch->postion == POSITION_DEAD)
 		die(ch);
 	}
-	WAIT_STATE(ch,PULSE_VIOLENCE*2);
 	return;
     }
 
