@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:07:25 $
-*  $Revision: 1.95 $
+*  $Date: 2002/10/22 12:18:29 $
+*  $Revision: 1.96 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -378,7 +378,7 @@ public:
     int river_dir;		/* dir of flow on river               */
     int river_speed;		/* speed of flow on river             */
 
-    word light;			// relative lightness of room, can see at 32
+    dword light;		// relative lightness of room, can see at 32
 
     unsigned char moblim;	/* # of mobs allowed in room.         */
 
