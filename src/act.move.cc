@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/17 21:12:20 $
-*  $Revision: 1.61 $
+*  $Author: smith $
+*  $Date: 2001/04/16 09:01:43 $
+*  $Revision: 1.62 $
  ************************************************************************* */
 
 #include "config.h"
@@ -1024,8 +1024,8 @@ void do_lock(COMMAND_ARGS)
 	else
 	{
 	    SET_BIT(obj->value[1], CONT_LOCKED);
-	    send_to_char("*Cluck*\n\r", ch);
-	    act("$n locks $p - 'cluck', it says.", FALSE, ch, obj, 0, TO_ROOM);
+	    send_to_char("*Click*\n\r", ch);
+	    act("$n locks $p - 'click', it says.", FALSE, ch, obj, 0, TO_ROOM);
 	}
     }
     else if(door >= 0)
