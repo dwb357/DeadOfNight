@@ -13,7 +13,7 @@ private:
     {
 	longs = (iBits + bits_per_entry - 1) / bits_per_entry;
 	bits = iBits;
-	map = new unsigned long(longs);
+	map = new unsigned long[longs];
     }
     
     void		Free(void)
