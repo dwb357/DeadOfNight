@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:38 $
-*  $Revision: 1.13 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 19:13:22 $
+*  $Revision: 1.14 $
 */
 
 #include "system.h"
@@ -346,7 +346,7 @@ void game_loop(int s) {
         }
 
         ring_log(0, "select timeout = %d.%06d\n",
-                 timeout.tv_sec, timeout.tv_usec);
+                 (int) timeout.tv_sec, (int) timeout.tv_usec);
         cnt = select(maxdesc + 1, &input_set, &output_set, &exc_set, &timeout);
         ring_log(0, "select found %d\n", cnt);
 

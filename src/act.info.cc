@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:34 $
-*  $Revision: 1.183 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 19:13:13 $
+*  $Revision: 1.184 $
  ***************************************************************************/
 
 #include "system.h"
@@ -2498,8 +2498,8 @@ void do_world(COMMAND_ARGS) {
     print_ch(ch, "Total number of rooms in world: %ld\n\r", room_count);
 #endif
 
-    print_ch(ch, "Total number of zones in world: %ld\n\r\n\r",
-             zone_table.size());
+    print_ch(ch, "Total number of zones in world: %d\n\r\n\r",
+             (int) zone_table.size());
     print_ch(ch, "Total number of distinct mobiles in world: %ld\n\r",
              unique_mob);
     print_ch(ch, "Total number of distinct objects in world: %ld\n\r",

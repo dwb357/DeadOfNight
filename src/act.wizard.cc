@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:35 $
-*  $Revision: 1.227 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 19:13:17 $
+*  $Revision: 1.228 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1328,7 +1328,7 @@ void do_stat(COMMAND_ARGS) {
                   IS_CARRYING_W(k),
                   IS_CARRYING_N(k) );
 
-        sb.printf("Items in inventory: %ld  ", k->carrying.size());
+        sb.printf("Items in inventory: %d  ", (int) k->carrying.size());
 
 	{
 	    int count2 = 0;

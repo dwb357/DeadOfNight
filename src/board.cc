@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:35 $
-*  $Revision: 1.46 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 19:13:21 $
+*  $Revision: 1.47 $
 */
 
 #include "system.h"
@@ -181,8 +181,8 @@ bool Board::read(obj_data* obj, char_data* ch,
     ring_log(NULL, "board %d: body ptr = 0x%p\n",
              ObjVnum(obj), mMsgs[msg - 1].c_str());
     if(mMsgs[msg - 1]) {
-        ring_log(NULL, "board %d: body len = %ld\n",
-                 ObjVnum(obj), strlen(mMsgs[msg- 1]));
+        ring_log(NULL, "board %d: body len = %d\n",
+                 ObjVnum(obj), (int) strlen(mMsgs[msg- 1]));
         sb.append(mMsgs[msg - 1]);
     }
 
