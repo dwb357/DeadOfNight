@@ -92,7 +92,7 @@ F
 
 ~
 #11396
-chef cook ~
+chef cook~
 a chef~
 A chef stands here waiting to fill your food orders.
 ~
@@ -222,8 +222,11 @@ use~
 5 10000 5000
 E
 dress~
-This dress is made of the finest satin that shimmers and sways when you wear it.  Embroidered around the low-cut neckline, sleeves, and hem of the dress are flowers hand embroidered with the finest gold and silver threads.
-  ~
+  This dress is made of the finest satin that shimmers and sways when
+you wear it.  Embroidered around the low-cut neckline, sleeves, and
+hem of the dress are flowers hand embroidered with the finest gold and
+silver threads.
+~
 L
 1
 #11395

@@ -126,7 +126,7 @@ D2
 0 0 10189
 S
 #10191
-A Narrow Trail ~
+A Narrow Trail~
 You walk on a narrow path with tall grass on both sides of you.  Looking
 North, you see a hut with bones and skulls fastened to the entrance. 
 Turning around, you spot a clearing and dirt path a ways to the South. 
@@ -906,7 +906,7 @@ faint.
 ~
 0 0 2
 D0
- ~
+~
 ~
 0 0 10239
 D1

@@ -118,7 +118,7 @@ F
 
 ~
 #10849
-housekeeper ~
+housekeeper~
 Housekeeper~
 A housekeeper is here cleaning up the room.
 ~
@@ -332,7 +332,7 @@ board
 L
 70
 #10854
-red rose ~
+red rose~
 a red rose~
 A single Red Rose lies here, taken from Lavendar's Garden.
 ~
@@ -796,7 +796,7 @@ west~
 0 0 10860
 S
 #10862
-The Kitchen ~
+The Kitchen~
 There is a large island is the middle of the room. Lying on it are some
 ingredients and foods waiting to be prepared. Some Cooks are here, along 
 with Jacque Lavendar's Head Cook, They are always exchanging recipes and

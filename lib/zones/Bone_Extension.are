@@ -39,7 +39,7 @@ finds you easy prey.
 ~
 0 4 2
 D0
- ~
+~
 ~
 0 0 10186
 D1
@@ -558,7 +558,7 @@ D3
 0 0 10149
 S
 #10159
-Glowing Cavern ~
+Glowing Cavern~
 This room is a pleasant surprise.  True, it doesn't come close to the
 beauty of the previous room.  The flowstones are intricate and colorful,
 and there are pure white "soda straw" stalactites that emenate a pleasant
@@ -572,7 +572,7 @@ D3
 0 0 10160
 S
 #10160
-A very beautiful cave ~
+A very beautiful cave~
 Here is an exquisite room with massive stalagmites, stalactites, and
 barite deposits.  This room has not been touched by the judicious
 sledgehammer in an attempt to make it more habitable.  Water dripping
@@ -614,7 +614,7 @@ D5
 0 0 10162
 S
 #10162
-Living Quarters ~
+Living Quarters~
 You've stumbled on the alpha couple of the Half-Orcs that live in this
 cave! The smooth cave walls are lined with furs and animal skins that
 probably came from the critters of the Bone Forest. You realize the
@@ -648,7 +648,7 @@ D2
 0 0 10164
 S
 #10164
-Inside the Cave Entrance ~
+Inside the Cave Entrance~
 You stand just inside the cave and are nearly knocked to the ground from
 gusts of wind that enter and leave the cave.  Some time in the future you
 will have to ask someone that is well read why a cave would breath so
@@ -691,7 +691,7 @@ towards the entrance~
 0 0 10164
 S
 #10166
-waterfall ~
+waterfall~
 A beautiful waterfall cascades from above forming a crystal clear pool of
 water at your feet.  You could stand here forever admiring the beauty.  
 WHAT'S THAT??   Something catches your eyes in the water.  You become
@@ -877,7 +877,7 @@ D1
 0 0 10173
 S
 #10175
-Lake ~
+Lake~
 SPLASH... you fall face first into a gelid lake. Angrily you stand up and
 find your self waste-deep in water and surround by a cool mist. This must
 the source of the stream that runs through these massive caverns.  As you
@@ -918,7 +918,7 @@ D5
 0 0 10177
 S
 #10177
-Dreary Downwards tunnel ~
+Dreary Downwards tunnel~
 Maybe, you should turn back.  After slipping numerous times on the algae
 coverd stones, pressing  on doesn't  feel too desireable.  Looking back,
 you notice your marks on the stones have left a faint green-white glow,
@@ -966,7 +966,7 @@ Back into the tunnel~
 0 0 10177
 S
 #10179
-Gnome Dungeon ~
+Gnome Dungeon~
 Wow! that was a lot of work to get in here.  Freezing cold water comes up
 to your ankles and you begin to shiver. As your eyes grow accustomed to
 the light you make out 2 small figures huddling in the far corner. 
@@ -981,7 +981,7 @@ Base of Tunnel~
 3 0 10178
 S
 #10180
-Elf Dungeon ~
+Elf Dungeon~
 Wow! that was a lot of work to get in here.  Freezing cold water comes up
 to your ankles and you begin to shiver. As your eyes grow accustomed to
 the light you make out 2 small figures huddling in the far corner. 
@@ -992,11 +992,11 @@ to imprison the creatures they despise.
 0 9 0
 D3
 ~
-Tunnel Base ~
+Tunnel Base~
 3 0 10178
 S
 #10181
-Hobbit Dungeon ~
+Hobbit Dungeon~
 Wow! that was a lot of work to get in here.  Freezing cold water comes up
 to your ankles and you begin to shiver. As your eyes grow accustomed to
 the light you make out 2 small figures huddling in the far corner. 
@@ -1022,7 +1022,7 @@ to imprison creatures they despise.
 0 9 0
 D1
 ~
-Tunnel Base ~
+Tunnel Base~
 3 0 10178
 D3
 ~
@@ -1107,7 +1107,7 @@ F
 
 ~
 #10140
-terrified elf ~
+terrified elf~
 A terrified elf~
 A terrified elf cowers here
 ~
@@ -1457,7 +1457,7 @@ F
 ~
 #OBJECTS
 #10138
-spring water ~
+spring water~
 some refreshing spring water~
 A bubbling spring pushes through the granite stone
 ~

@@ -1688,7 +1688,7 @@ D1
 0 0 6084
 D2
 ~
-door ~
+door~
 1 0 6082
 S
 #6084
@@ -1819,7 +1819,7 @@ east~
 1 0 6093
 D2
 ~
-gate ~
+gate~
 2 29531 6091
 D3
 ~
@@ -1886,7 +1886,7 @@ you can see a shrine of some sorts.
 93 2633 9 0 0
 D0
 ~
-gates ~
+gates~
 7 28510 6131
 D2
 ~
@@ -2092,7 +2092,7 @@ D5
 0 0 6107
 S
 #6109
-A pale hallway ~
+A pale hallway~
   This hallway is much more for utility than for display. The muted
 amber color which is painted thinly on the walls glows a nice soft
 light to see by.
@@ -2112,7 +2112,7 @@ door~
 1 0 6111
 S
 #6110
-A pale hallway ~
+A pale hallway~
   This hallway is much more for utility than for display. The muted
 amber color which is painted thinly on the walls glows a nice soft
 light to see by.
@@ -2132,7 +2132,7 @@ door~
 1 0 6114
 S
 #6111
-A sleeping chamber ~
+A sleeping chamber~
   This spartan but tidy room must belong to one of the guards or
 servants of this great palace.
 ~
@@ -2183,36 +2183,36 @@ door~
 1 0 6116
 S
 #6114
-A sleeping chamber ~
+A sleeping chamber~
   This spartan but tidy room must belong to one of the guards or
 servants of this great palace.
 ~
 93 2633 9 0 0
 D1
 ~
-door ~
+door~
 1 0 6110
 S
 #6115
-A sleeping chamber ~
+A sleeping chamber~
   This spartan but tidy room must belong to one of the guards or
 servants of this great palace.
 ~
 93 2633 9 0 0
 D1
 ~
-door ~
+door~
 1 0 6112
 S
 #6116
-A sleeping chamber ~
+A sleeping chamber~
   This spartan but tidy room must belong to one of the guards or
 servants of this great palace.
 ~
 93 2633 9 0 0
 D1
 ~
-door ~
+door~
 1 0 6113
 S
 #6117
@@ -2244,18 +2244,18 @@ engagements in the future.
 93 2633 9 0 0
 D1
 ~
-door ~
+door~
 1 0 6117
 S
 #6119
-A sleeping chamber ~
+A sleeping chamber~
   This spartan but tidy room must belong to one of the guards or
 servants of this great palace.
 ~
 93 585 0
 D3
 ~
-door ~
+door~
 1 0 6120
 S
 #6120
@@ -2286,11 +2286,11 @@ servants of this great palace.
 93 2633 9 0 0
 D3
 ~
-door ~
+door~
 1 0 6122
 S
 #6122
-A pale hallway ~
+A pale hallway~
   This hallway is much more for utility than for display. The muted
 amber color which is painted thinly on the walls glows a nice soft
 light to see by.
@@ -2321,7 +2321,7 @@ door~
 1 0 6124
 S
 #6124
-A pale hallway ~
+A pale hallway~
   This hallway is much more for utility than for display. The muted
 amber color which is painted thinly on the walls glows a nice soft
 light to see by.
@@ -2341,14 +2341,14 @@ D2
 0 0 6122
 S
 #6125
-A sleeping chamber ~
+A sleeping chamber~
   This spartan but tidy room must belong to one of the guards or
 servants of this great palace.
 ~
 93 2633 9 0 0
 D3
 ~
-door ~
+door~
 1 0 6147
 S
 #6126
@@ -2384,7 +2384,7 @@ D1
 0 0 6128
 D2
 ~
-door ~
+door~
 1 28510 6126
 S
 #6128
@@ -2430,7 +2430,7 @@ table. ready to work on your damaged equipment.
 93 2632 9 0 0
 D1
 ~
-door ~
+door~
 7 0 6129
 S
 #6131
@@ -2691,7 +2691,7 @@ the evil Sahuagin and make the Undersea Kingdom one of peace!
 93 2633 0
 D3
 ~
-door ~
+door~
 1 28510 6143
 D5
 ~
@@ -2708,7 +2708,7 @@ the storm begins to worsen to almost disastrous levels of fury!
 93 589 -1 0 6159 3 50 0
 D5
 ~
-storm ~
+storm~
 35 29523 6132
 S
 #6146
@@ -2722,7 +2722,7 @@ throne~
 4 29525 6144
 S
 #6147
-A pale hallway ~
+A pale hallway~
   This hallway is much more for utility than for display. The muted
 amber color which is painted thinly on the walls glows a nice soft
 light to see by.

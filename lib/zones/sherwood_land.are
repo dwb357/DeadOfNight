@@ -215,7 +215,7 @@ F
 
 ~
 #11157
-fire ant guard ~
+fire ant guard~
 a red fire ant guard~
 A very dangerous red fire ant guard stands here protecting his queen.
 ~
@@ -237,7 +237,7 @@ F
 
 ~
 #11158
-fire ant guard ~
+fire ant guard~
 a red fire ant guard~
 A very dangerous red fire ant guard stands here protecting his queen.
 ~
@@ -1391,7 +1391,7 @@ F
 
 ~
 #11214
-bullhead ~
+bullhead~
 a bullhead~
 A bullhead swims along the bottom as it scavengers for food.
 ~
@@ -3578,7 +3578,7 @@ seal~
 This heavy golden seal has the letter 'S' engraved on the bottom of it, and
 was the property of the Sheriff of Nottingham. It's supposed to be used
 to put an impression in heated wax that seals important letters, but
-lately though it seems to have been used as a nutcracker and head basher. ~
+lately though it seems to have been used as a nutcracker and head basher.~
 L
 10
 #11152
@@ -4126,7 +4126,7 @@ L
 1
 #11190
 cherry pie~
-a cherry pie ~
+a cherry pie~
 A delicious looking cherry pie lays here waiting for you to eat it.
 ~
 use~
@@ -5839,7 +5839,7 @@ D3
 0 0 11195
 S
 #11195
-Forest Road ~
+Forest Road~
   Well guess your imagination wasn't playing tricks on you after all. The
 forest suddenly opens up and an ancient tower is before you.  You whistle
 appreciatively. Its wonderful to find civilization at last! 
@@ -6032,7 +6032,7 @@ forests beauty and enjoy the peace that seems to radiate from it. Many
 different kinds of sweet smelling herbs and lichens grow on the forest
 floor.
  
- ~
+~
 0 0 3
 D1
 ~
@@ -6050,7 +6050,7 @@ forests beauty and enjoy the peace that seems to radiate from it. Many
 different kinds of sweet smelling herbs and lichens grow on the forest
 floor.
  
- ~
+~
 0 0 3
 D1
 ~
@@ -6090,7 +6090,7 @@ forests beauty and enjoy the peace that seems to radiate from it. Many
 different kinds of sweet smelling herbs and lichens grow on the forest
 floor.
  
- ~
+~
 0 0 3
 D0
 ~
@@ -7217,7 +7217,7 @@ your eyes as you realize you are going to die....
 0 16448 -1 50 11253 1 3
 S
 #11264
-Sherwood Lake ~
+Sherwood Lake~
   You are swimming in the cool, refreshing waters of the northern part of
 Lake Sherwood. The water is quite clear here and you can see practically
 to the bottom of it. Fish swim beneath your feet and seaweed wavers in
@@ -7240,7 +7240,7 @@ D5
 0 0 11257
 S
 #11265
-Sherwood Lake ~
+Sherwood Lake~
  You are swimming in the northeast part of Lake Sherwood. The water is
 pale blue-gray and its cool and refreshing to swim in.  Impassible stone
 walls, made up of various colored rocks, surround the lake. Beneath your
@@ -7262,7 +7262,7 @@ D5
 0 0 11282
 S
 #11266
-Sherwood Lake ~
+Sherwood Lake~
   You are swimming in the cool, refreshing waters of the northwestern
 part of Lake Sherwood. Lily pads with delicate pink flowers grow densely
 near the sheer multi-colored rock wall that's far west of you. An eagle
@@ -7280,7 +7280,7 @@ D2
 0 0 11270
 S
 #11267
-Sherwood Lake ~
+Sherwood Lake~
   You are swimming in the northern part of Lake Sherwood. The pale
 blue-gray water is somewhat clearer here.  A fish jumps near by. Its
 scales flashing silvery in the sun. Seaweed sways in the slowly moving
@@ -7309,7 +7309,7 @@ D5
 0 0 11283
 S
 #11268
-Sherwood Lake ~
+Sherwood Lake~
   You are swimming in the northern part of Lake Sherwood.  The pale-blue
 water glistens and sparkles from the sun that shines brightly overhead.
 It really is quite peaceful here and the tall colorful rock walls that
@@ -7339,7 +7339,7 @@ D5
 0 0 11284
 S
 #11269
-Sherwood Lake ~
+Sherwood Lake~
   You are swimming in the northeastern part of Lake Sherwood. The water
 is quite clear here. You notice a slight movement in the water as a
 turtle surfaces a minute, gazes at you, and then dives swiftly downwards
@@ -7361,7 +7361,7 @@ D5
 0 0 11285
 S
 #11270
-Sherwood Lake ~
+Sherwood Lake~
   You are standing up to your knees in the western part of Lake Sherwood. 
 A soft sandy beach is to your west and the lake continues in all other
 directions.
@@ -7385,7 +7385,7 @@ D3
 0 0 11293
 S
 #11271
-Sherwood Lake ~
+Sherwood Lake~
   You are swimming in the center of Lake Sherwood. The water is quite
 clear and feels refreshing. A sudden swift movement just below the
 surface  attracts your attention. Maybe your eyes are playing tricks on
@@ -7415,7 +7415,7 @@ D5
 0 0 11286
 S
 #11272
-Sherwood Lake ~
+Sherwood Lake~
   You are swimming in the center of Lake Sherwood. The blue-gray water is
 quite clear here. As you gaze downwards, trying to see what's hidden in
 the depths below you, the only thing you can see is long tendrils of
@@ -7445,7 +7445,7 @@ D5
 0 0 11287
 S
 #11273
-Sherwood Lake ~
+Sherwood Lake~
   You are swimming in the cool, refreshing waters of the eastern part of
 Lake Sherwood. The water is quite clear here and you can see practically
 to the bottom of it. Fish swim beneath your feet and seaweed sways slowly
@@ -7492,7 +7492,7 @@ D5
 0 0 11289
 S
 #11275
-Sherwood Lake ~
+Sherwood Lake~
   You are standing up to your knees in Lake Sherwood. Lily pads with
 delicate pink blossoms grow densely near the western and southerly
 shores. The sound of bull frogs can be heard at times. A deep ribbeting
@@ -7518,7 +7518,7 @@ D3
 0 0 11295
 S
 #11276
-Sherwood Lake ~
+Sherwood Lake~
   You are swimming in the cool, refreshing water in the southern part of
 Lake Sherwood. The pale blue-gray water sparkles and shines from the
 brightness of the sun overhead. Fish swim and hide in the dense seaweed
@@ -7547,7 +7547,7 @@ D5
 0 0 11290
 S
 #11277
-Sherwood Lake ~
+Sherwood Lake~
   You are swimming in the southern part of Lake Sherwood. Floating a
 short distance away from you is a half-eaten bloated corpse. Its eyes
 staring vacantly at the sky. The corpse suddenly bobs up and down, then
@@ -7577,7 +7577,7 @@ D5
 0 0 11291
 S
 #11278
-Sherwood Lake ~
+Sherwood Lake~
   You are swimming in the southeastern part of Lake Sherwood. The sun
 shines brightly down on the lake causing the water to sparkle and
 glitter. Sheer colorful stone walls surround the lake giving it a sense
@@ -7602,7 +7602,7 @@ D5
 0 0 11292
 S
 #11279
-Sherwood Lake ~
+Sherwood Lake~
   You are standing up to your knees in the southwestern part of Lake
 Sherwood. A partially sunken canoe bounces against the southern shore
 from the motion of the waves against it.  As you examine it further you
@@ -7630,7 +7630,7 @@ D3
 0 0 11296
 S
 #11280
-Sherwood Lake ~
+Sherwood Lake~
   You are standing up to your knees in the southern part of Lake
 Sherwood. A soft sandy beach is to your south. Sheer colorful stone walls
 surround the lake making you feel isolated and alone. The lake continues
@@ -7655,7 +7655,7 @@ D3
 0 0 11279
 S
 #11281
-Sherwood Lake ~
+Sherwood Lake~
   You are standing up to your knees in the southeastern part of Lake
 Sherwood. As you gaze towards the southerly shore you notice two black
 swans on it touching their reddish-orange beaks together as if they were
@@ -8305,7 +8305,7 @@ your feet and you find yourself falling to your doom below.
 0 16960 -1 50 11310 1 0
 S
 #11310
-Free Fall ~
+Free Fall~
   The air whistles around you and your arms flail wildly as you try to
 fly like a bird hoping your body won't hit the ground, but to no avail.
 In your wild plunge downwards, tree branches slam into you taking your

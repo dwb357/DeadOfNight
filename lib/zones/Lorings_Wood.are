@@ -214,7 +214,7 @@ F
 ~
 #OBJECTS
 #2350
-treasure coins gold ~
+treasure coins gold~
 a small treasure~
 A small treasure has been forgotten.
 ~
@@ -232,7 +232,7 @@ An old scroll has been left here.
 10 12 -1 -1
 1 500 100
 #2352
-cairn fountain ~
+cairn fountain~
 a cairn~
 A stone cairn sits here.
 ~
@@ -669,7 +669,7 @@ D3
 ~
 0 -1 2364
 E
-door ~
+door~
 There is a large wooden door to the north. On it is painted a silver crescent.
 ~
 S
