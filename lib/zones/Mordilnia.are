@@ -1952,6 +1952,8 @@ Off in the distance, someone babbles random confusions.
 ~
 P
 generic_mage
+L
+shop_keeper
 #1459
 belmirek jeweller~
 Belmirek~
@@ -1963,7 +1965,7 @@ He looks like a fink.
 23 1 2 424 3d3+14
 4600 70000
 8 8 1
-L
+P
 shop_keeper
 #1460
 heimslan~
@@ -1976,7 +1978,7 @@ A tall, brooding man.  He looks around, then smiles at you.
 23 1 2 424 3d3+14
 4600 70000
 8 8 1
-L
+P
 shop_keeper
 #1461
 damathar~
@@ -1993,7 +1995,7 @@ inspecting your manner.
 8 8 1
 P
 generic_warrior
-L
+P
 shop_keeper
 #1462
 syrathen~
@@ -2008,7 +2010,7 @@ You see before you a young, bright cleric.
 8 8 1
 P
 generic_cleric
-L
+P
 shop_keeper
 #1463
 illyari innkeeper~
@@ -2178,7 +2180,7 @@ obscured by an ornate red eye patch.
 8 8 1
 P
 generic_warrior
-L
+P
 shop_keeper
 #1473
 patrolman guard~
