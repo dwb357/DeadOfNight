@@ -5046,13 +5046,13 @@ See Also: ATTRIBUTE, DEXTERITY
 #
 "TRIP"
 Type:   skill
-Class:  thief
-Level:  9
+Class:  thief/bard
+Level:  9/55
 Move:   10
 Syntax: trip [<victim>]
 
-  Using this skill a thief may force an opponent to the ground.  The
-victim will be unable to cast or perform any other skills until they
+  Using this skill a thief or bard may force an opponent to the ground.
+The victim will be unable to cast or perform any other skills until they
 stand up.  Missing the attempt will result in you suffering similar
 consequences.
 
