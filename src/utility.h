@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:42 $
-*  $Revision: 1.42.2.1 $
+*  $Date: 1999/12/08 08:57:20 $
+*  $Revision: 1.43 $
 */
 
 void slog(const char* str);
@@ -25,9 +25,9 @@ int check_soundproof(char_data* ch);
 int check_nomagic(char_data* ch, int noisy = 1);
 struct time_info_data age(char_data* ch);
 
-static int MobCountInRoom(char_list& list)
+inline int MobCountInRoom(room_data* rp)
 {
-    return list.size();
+    return rp->people.size();
 }
 
 int RideCheck(char_data* ch, int mod);

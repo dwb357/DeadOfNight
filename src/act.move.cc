@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:27 $
-*  $Revision: 1.53.2.1 $
+*  $Date: 1999/12/08 08:57:12 $
+*  $Revision: 1.54 $
  ************************************************************************* */
 
 #include "config.h"
@@ -126,7 +126,7 @@ int ValidMove( struct char_data *ch, int cmd)
     }     
 
     if (IS_SET(rp->room_flags, TUNNEL) && 
-	MobCountInRoom(rp->people) > rp->moblim &&
+	MobCountInRoom(rp) > rp->moblim &&
 	!IS_IMMORTAL(ch))
     {
 	send_to_char("Sorry, there is no room to get in there.\n\r", ch);

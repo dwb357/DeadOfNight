@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/12/01 18:20:43 $						  *
-*  $Revision: 1.136.2.2 $							  *
+*  $Date: 1999/12/08 08:57:19 $						  *
+*  $Revision: 1.137 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2276,7 +2276,7 @@ int travel_check(char_data* ch, char_data* vict)
        (IS_SET(rp->room_flags, IMMORT_RM) &&
 	!IS_GOD(ch)) ||
        (IS_SET(rp->room_flags, TUNNEL) &&
-	(MobCountInRoom(rp->people)>rp->moblim)) ||
+	(MobCountInRoom(rp)>rp->moblim)) ||
        (IS_SET(ch->mob_act, ACT_HUGE) &&
 	IS_SET(rp->room_flags, INDOORS)))
 	return 0;
