@@ -512,7 +512,8 @@ const char* race_names[] =
     "TREANT",
     "HUMAAN",
     "SERPENT",
-    "VAMPIRE"
+    "VAMPIRE",
+    "HALF-OGRE"
 };
 TABLE_SIZE(race_names);
 
