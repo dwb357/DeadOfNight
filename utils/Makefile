@@ -17,6 +17,7 @@ BINS =	list \
 SCRS =	backup_lib \
 	backup_wld \
 	checksort \
+	dg-to-don.wld \
 	findpurged \
 	unpurge \
 	makeare \
@@ -38,6 +39,7 @@ SRCS =	$(C_SRCS) \
 	backup_lib.sh \
 	backup_wld.sh \
 	checksort.sh \
+	dg-to-don.wld.pl \
 	findpurged.sh \
 	unpurge.sh \
 	makeare.pl \
