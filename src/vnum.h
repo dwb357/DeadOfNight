@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/03/25 06:57:31 $
-*  $Revision: 1.9 $
+*  $Date: 1996/03/25 07:47:52 $
+*  $Revision: 1.10 $
 */
 
 #ifndef VNUM_H
@@ -68,7 +68,7 @@
 
 /* chessboard */
 #define Elf_Home		1120
-#define Bakery			3802
+#define Bakery			3758
 #define Dump			3780
 #define Ivory_Gate		1173
 
