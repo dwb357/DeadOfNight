@@ -137,7 +137,7 @@ int purge(struct char_data *ch)
     maxlevel = GetMaxLevel(ch);
     days = (time(0) - ch->logon) / SECS_PER_REAL_DAY;
     bound = ((maxlevel <= NEWBIE_MAX_LEVEL) ? NEWBIE_MAX_AGE :
-	     (maxlevel <= 50) ? MORTAL_MAX_AGE : IMMORTAL_MAX_AGE);
+	     (ch->trust <= 1) ? MORTAL_MAX_AGE : IMMORTAL_MAX_AGE);
     
     del = 0;
     
