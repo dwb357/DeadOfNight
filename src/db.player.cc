@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/07/18 05:02:28 $
-*  $Revision: 1.84 $
+*  $Date: 1998/07/19 03:41:01 $
+*  $Revision: 1.85 $
  */
 
 
@@ -1715,6 +1715,7 @@ void SetRacialAttribs ( struct char_data *ch)
     case RACE_ELEMENTAL:
 	SET_BIT(ch->M_immune, IMM_NONMAG);
 	SET_BIT(ch->M_immune, IMM_PLUS1);
+	SET_BIT(ch->immune, IMM_SHIFT);
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
 	break;
     case RACE_OGRE:
@@ -1750,6 +1751,7 @@ void SetRacialAttribs ( struct char_data *ch)
 	SET_BIT(ch->M_immune, IMM_SLEEP);
 	SET_BIT(ch->M_immune, IMM_HOLD);
 	SET_BIT(ch->M_immune, IMM_CHARM);
+	SET_BIT(ch->M_immune, IMM_SHIFT);
 	SET_BIT(ch->immune, IMM_NONMAG);
 	SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
 	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
@@ -1767,6 +1769,7 @@ void SetRacialAttribs ( struct char_data *ch)
 	SET_BIT(ch->M_immune, IMM_DRAIN);
 	SET_BIT(ch->M_immune, IMM_PLUS1);
 	SET_BIT(ch->M_immune, IMM_CHARM);
+	SET_BIT(ch->M_immune, IMM_SHIFT);
 	SET_BIT(ch->immune, IMM_SLASH);
 	SET_BIT(ch->immune, IMM_PIERCE);
 	ch->weight = number(1, 5);
@@ -1831,6 +1834,7 @@ void SetRacialAttribs ( struct char_data *ch)
 	SET_BIT(ch->immune, IMM_SLASH);
 	SET_BIT(ch->M_immune, IMM_CHARM);
 	SET_BIT(ch->M_immune, IMM_SLEEP);
+	SET_BIT(ch->M_immune, IMM_SHIFT);
 	SET_BIT(ch->immune, IMM_HOLD);
 	break;
     case RACE_QUICKLING:
