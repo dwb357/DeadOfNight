@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/22 12:52:08 $
-*  $Revision: 1.206 $
+*  $Author: smith $
+*  $Date: 2002/10/22 15:01:56 $
+*  $Revision: 1.207 $
 ************************************************************************* */
 
 #include "system.h"
@@ -943,9 +943,15 @@ void affects_stat(game_data* k, string_block& sb) {
                                   (const char*) apply_types[(int) (*aff)->location(i)], buf2);
                         break;
 
+		    case APPLY_RACIAL_WEAPON:
+			sb.printf("     Racial Weapon: %s\n\r",
+				  race_info[(*aff)->modifier(i)].name);
+			break;
+
                     default:
                         sb.printf("     Modifies %s by %ld points\n\r",
-                                  (const char*) apply_types[(*aff)->location(i)], (*aff)->modifier(i));
+                                  apply_types[(*aff)->location(i)],
+				  (*aff)->modifier(i));
                         break;
                     }
                     if((*aff)->bitvector(i)) {
