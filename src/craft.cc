@@ -3,8 +3,8 @@
  *
 *
 *  $Author: sedmonds $
-*  $Date: 2003/04/05 16:47:55 $
-*  $Revision: 1.36 $
+*  $Date: 2003/04/05 17:09:31 $
+*  $Revision: 1.37 $
 ************************************************************************* */
 
 #include "system.h"
@@ -68,7 +68,7 @@ void craft_event::process(int now) {
             if(!stage->skill)	// done?
             {
                 complete(true);
-                if( FindChar(player()->Ident()) )
+                if( player() )
                   delete this;
                 return;
             }
