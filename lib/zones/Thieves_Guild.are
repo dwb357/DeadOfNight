@@ -2310,12 +2310,12 @@ P 1     6985     0     6982    band light
 P 2     6986     0     6982    band shadow
 P 3     6987     0     6982    figurine
 M 0     6971     1     7018    Grandmaster
-E 1     6967     0     14    wields knife
-E 2     6968     0     3    wears cape
-E 3     6969     0     4    wears armor
+E 1     6967     0     16    wields knife
+E 2     6968     0     12    wears cape
+E 3     6969     0     5    wears armor
 E 4     6970     0     14    wearss bracers
-E 5     6971     0     6    wears greaves
-E 6     6972     0     10    wears shield
+E 5     6971     0     7    wears greaves
+E 6     6972     0     17    wears shield
 M 0     6972     1     7018    Panther
-E 1     6966     0     3    wears neckchain
+G 1     6966     0     		give panther eog neckchain
 S
