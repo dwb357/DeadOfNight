@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/10 01:29:57 $
-*  $Revision: 1.92 $
+*  $Date: 2002/12/12 13:30:49 $
+*  $Revision: 1.93 $
 */
 #include "system.h"
 
@@ -456,7 +456,7 @@ bool pawnshop (SPEC_ROOM_ARGS) {
         send_to_char("Sorry bud, I only BUY stuff!", ch);
         break;
 
-    case cmdSell:
+    case cmdValue:
         only_argument((const char *) arg, argm);
         if(!(*argm)) {
             send_to_char("What do you want to value??\n\r", ch);
@@ -490,7 +490,7 @@ bool pawnshop (SPEC_ROOM_ARGS) {
         print_ch(ch,"I value this item at %d to %d coins.'\n\r", vone, vtwo);
         break;
 
-    case cmdValue:
+    case cmdSell:
         only_argument((const char *) arg, argm);
 
         if(!(*argm)) {
