@@ -4,8 +4,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:34 $
-*  $Revision: 1.24.2.1 $
+*  $Date: 1999/12/08 08:57:16 $
+*  $Revision: 1.25 $
 */
 
 #include "config.h"
@@ -51,6 +51,10 @@ void SwitchStuff( char_data *giver, char_data *taker)
 	}
     }
   
+    // if the target isn't sexless, transfer their sex
+    if(IS_NPC(taker) && taker->sex != SEX_NEUTRAL)
+	taker->sex = giver->sex;
+
     /*
      *    gold...
      */
