@@ -31,7 +31,6 @@ void Usage(const char* name);
 int main(int argc, char** argv)
 {
     int opt;
-    extern int optind;
 
     while((opt = getopt(argc, argv, "d:o:l:")) != EOF)
     {
