@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 2002/05/22 20:32:56 $
-#  $Revision: 1.105.2.1 $
+#  $Date: 2002/06/12 08:32:09 $
+#  $Revision: 1.106 $
 #
 
 ifndef gcc3
@@ -280,7 +280,7 @@ $(LIB) : $(DB_O)
 	$(RANLIB) $(LIB)
 
 clean : 
-	rm -rf obj gc
+	rm -rf $(OBJDIR) gc
 	rm -rf dmserver $(LIB) system.h
 	rm -rf $(MUDJAVA_zip) com $(MUDJAVA_h)
 
