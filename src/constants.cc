@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:49 $
-*  $Revision: 1.48 $
+*  $Date: 1997/09/30 03:56:39 $
+*  $Revision: 1.49 $
 ************************************************************************* */
 
 #include "config.h"
@@ -125,7 +125,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "!Heroes Feast!",
     "!Group Fly!",
     "Your electric ward wears off.",
-    "!Web!",
+    "You free your self from the slimy web.",
     "You lose your minor tracking ability.",
     "Your major tracking ability fades away.",
     "!Disintegrate!",
