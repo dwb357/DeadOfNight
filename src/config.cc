@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/12/09 04:20:51 $
-*  $Revision: 1.26 $
+*  $Date: 1998/01/02 05:52:30 $
+*  $Revision: 1.27 $
  */
 
 #include "system.h"
@@ -84,7 +84,7 @@ int IMMUNE_DAMAGE(int dam)
  *  range to allow to group at all
  */
 int MAX_FREE_GROUP	= 50;
-int MAX_GROUP_RANGE	= 50;
+int MAX_GROUP_RANGE	= 0;	// 0 to allow free grouping
 
 /*
  * set 1 to take rent out of players bank account.

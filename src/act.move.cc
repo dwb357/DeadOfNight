@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/23 08:36:23 $
-*  $Revision: 1.45 $
+*  $Date: 1998/08/23 22:30:02 $
+*  $Revision: 1.46 $
  ************************************************************************* */
 
 #include "config.h"
@@ -1439,7 +1439,7 @@ int CanFollow(struct char_data* ch, struct char_data* leader)
     }
     cl = get_average_level(ch);
     ll = get_average_level(leader);
-    if(cl < MAX_FREE_GROUP)	/* low levels can follow anybody */
+    if(!MAX_GROUP_RANGE || cl < MAX_FREE_GROUP)
 	return 1;
     if(cl > (ll + MAX_GROUP_RANGE))
     {
