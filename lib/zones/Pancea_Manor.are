@@ -522,8 +522,7 @@ S
 #1428
 Guest Hallway~
   This well lit hallway leads to the guest rooms.  There is a guard
-post to the north and the hallway continues to the east.  There is
-a door to one of the bedrooms to the south. 
+post to the north and the hallway continues to the east.
 ~
 22 8 0
 D0
@@ -534,10 +533,6 @@ D1
 ~
 ~
 0 -1 1429
-D2
-~
-door~
-1 -1 341
 S
 #1429
 Guest Hallway~

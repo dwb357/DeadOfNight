@@ -921,23 +921,6 @@ D2
 ~
 0 -1 1497
 S
-#1499
-On the Road to Mordilnia~
-  You walk on an old dirt road, though it seems less abused here than
-it is farther north.  Either side of the road here is surrounded by
-thick shrubbery, which starts here and extends southward until it
-reaches the walls of Mordilnia. 
-~
-71 0 1
-D0
-~
-~
-0 -1 18282
-D2
-~
-~
-0 -1 1498
-S
 #1500
 Blackraven Avenue~
   You stand at the beginning of Blackraven avenue, which heads east
@@ -2799,9 +2782,6 @@ E 4 1460 26 9		pair of metal gauntlets
 E 5 1463 27 10		pair of metal sleeves
 E 6 1480 24 11		large, blue-tinted iron shield
 M 0 1480 12 1497                      Gateguard
-M 0 1482 6 1499                       evil rogue
-M 0 1482 6 1499                       evil rogue
-M 0 1482 6 1499                       evil rogue
 M 0 1477 12 1500                      Citizen
 M 0 1477 12 1501                      Citizen
 M 0 1477 12 1501                      Citizen
