@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/10 03:20:10 $
-*  $Revision: 1.27.4.1 $
+*  $Date: 1999/12/10 03:27:43 $
+*  $Revision: 1.28 $
 ************************************************************************* */
 
 #include "config.h"
@@ -273,7 +273,7 @@ void CGuild::DoEject(char_data* ch, const char* argument)
 	print_log("%s ejects %s from %s",
 		  GET_IDENT(ch),
 		  GET_IDENT(vict),
-		  Name().data);
+		  Name().data());
 	print_ch(ch, "You ejects %s\n\r", GET_IDENT(vict));
 	print_ch(vict, "%s ejects you from %s\n\r",
 		 GET_IDENT(ch), Name().data());
