@@ -1,9 +1,9 @@
 /*
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/03/26 05:48:07 $
-*  $Revision: 1.33 $
+*  $Author: dwb $
+*  $Date: 1996/04/12 19:12:49 $
+*  $Revision: 1.34 $
  */
 
 #include "config.h"
@@ -275,7 +275,7 @@ struct command_info cmd_list[] = {
   { "consider", 201, WHILE_RESTING | whMounted, do_consider, 1, 0 },
   { "group", 202, WHILE_RESTING | whMounted | whFighting, do_group, 1, 0 },
   { "restore", 203, WHILE_DEAD, do_restore, 1, GCMD_RESTORE },
-  { "return", 204, WHILE_STANDING, do_return, 1, 0 },
+  { "return", 204, WHILE_STANDING | whFighting, do_return, 1, 0 },
   { "switch", 205, WHILE_DEAD, do_switch, 1, GCMD_SWITCH },
   { "quaff", 206, WHILE_RESTING | whMounted | whFighting, do_quaff, 1, 0 },
   { "recite", 207, WHILE_STANDING | whMounted, do_recite, 1, 0 },

@@ -3,9 +3,9 @@
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/04/03 07:23:58 $
-*  $Revision: 1.68 $
+*  $Author: dwb $
+*  $Date: 1996/04/10 22:42:35 $
+*  $Revision: 1.69 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2295,6 +2295,8 @@ void do_return(struct char_data *ch, char *argument, int cmd)
     extract_char(ch);
     do_save(per, "", 0);
   }
+
+  WAIT_STATE(per, 18);
 }
 
 
