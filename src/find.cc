@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:52 $
-*  $Revision: 1.7.4.1 $
+*  $Date: 1997/09/30 01:33:57 $
+*  $Revision: 1.9 $
 */
 
 #include "config.h"
@@ -418,6 +418,9 @@ char_data *get_char_vis_world(char_data *ch, char *name, int *count)
 	return NULL;
     }
   
+    if(!strcmp(name, "me") || !strcmp(name, "self"))
+	return ch;
+
     strcpy(tmpname,name);
     tmp = tmpname;
     if(!(number = get_number(&tmp)))
