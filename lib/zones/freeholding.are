@@ -1,0 +1,3004 @@
+#MOBILES
+#15000
+statue woman priestess~
+the statue~
+A black stone statue of a woman stands here.
+~
+As you look closer, you notice the trapping of a high priestess worked
+into the detail of this finely carved jet black stone.
+~
+64 0 0 A 2
+45 -20 -20 45d8+1383 5d8+23
+-1 0 0 30
+7 7 0
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#15001
+statue man warrior~
+the statue~
+A jet black statue of a man stands here.
+~
+Looking closer, you notice that the statue has been worked to include all
+the trappings of a warrior, the spear tip even looks sharp enough to use!
+~
+64 0 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 0 0 30
+7 7 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15002
+statue monkey~
+the statue~
+A jet black statue of a monkey stands here.
+~
+As you look closer, you notice the incredible detail.  Even the fangs
+look realistic and sharp on this statue.
+~
+64 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 30
+7 7 0
+S
+
+~
+F
+
+~
+#15003
+statue leopard~
+the statue~
+A jet black statue of a leopard stands here.
+~
+As you look closer, you notice the fine detail in the muscle, it looks
+ready to leap!
+~
+64 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 0 30
+7 7 0
+S
+
+~
+F
+
+~
+#15004
+howler monkey~
+the monkey~
+A large monkey howls at you from the highest thing it could climb onto.
+~
+This is a very large monkey, and the noise it makes is blood curdling.
+~
+64 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 15
+7 7 0
+S
+
+~
+F
+
+~
+#15005
+scarlet red macaw parrot~
+the macaw~
+A flashy red, blue and yellow feathered parrot talks to itself overhead.
+~
+You can see why some people use the feathers for ceremonial dress.  The
+colors are very vivid and contrast beautifully.
+~
+64 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 10
+7 7 0
+S
+
+~
+F
+
+~
+#15006
+snake constrictor boa vine~
+the constrictor~
+A loop of vine dangles down.
+~
+Wait a minute!  A vine with eyes?  And a forked tongue?  Oh my...
+~
+98 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 8
+7 7 0
+S
+
+~
+F
+
+~
+#15007
+plant carnivorous trap~
+the plant~
+A large leafy plant sways gently here.
+~
+You look more closely at this plant and realize that the breeze is not
+blowing.  Several large leaves come out from a large bulbous base.  Soft
+crunching noises come from the plant.
+~
+98 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 16
+7 7 0
+S
+
+~
+F
+
+~
+#15008
+peccary pig~
+the pig~
+A small pig roots around here, looking for fungus.
+~
+You see a small hairy pig rooting around, looking for whatever goodies it
+can find.
+~
+68 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 15
+7 7 0
+S
+
+~
+F
+
+~
+#15009
+giant pigmy dwarf~
+the dwarf~
+A giant pigmy dwarf stands here, brandishing a spear.
+~
+Talk about going native!  This dwarf has bits of foliage in its hair and
+beard and wears nothing more complicated than a loincloth.
+~
+100 256 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 2
+7 7 0
+S
+
+~
+F
+
+~
+#15010
+priest man~
+the priest~
+A priest of some sect or another stands here.
+~
+His rainment proclaims his title as holy to some order, but the odd
+markings and talismans defy definition.
+~
+64 0 0 A 2
+40 -19 -19 40d8+1081 4d8+22
+5000 0
+7 7 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#15011
+priestess woman~
+the priestess~
+A stately woman in robes stands here.
+~
+Her finery is not as fine as it could be, the damp of the forest has a
+bad effect on cloth.  She wears all the trappings of a priestess,
+although it is difficult to tell what sect she belongs to.
+~
+64 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+5000 0
+7 7 2
+P
+generic_druid
+S
+
+~
+F
+
+~
+#15012
+high priestess woman~
+the priestess~
+An older woman gazes around with too wise eyes.
+~
+She has all the trappings of a high priestes.  The talismans and symbols
+are a bit odd though, hard to say what sect she belongs to.
+~
+64 0 0 A 3
+45 -20 -20 45d8+1383 5d8+23
+5000 0
+7 7 2
+P
+generic_druid
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#15013
+slave man~
+the slave~
+A man is hobbled here.
+~
+He looks down at his feet as he shuffles off to whatever chore he has
+been set.
+~
+192 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+0 0
+7 7 1
+S
+
+~
+F
+
+~
+#15014
+slave woman~
+the slave~
+A woman is hobbled here.
+~
+She shuffles around, looking despondant as she goes about whatever
+business she has been ordered to do.
+~
+192 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+0 0
+7 7 2
+S
+
+~
+F
+
+~
+#15015
+slave child~
+the slave~
+A child with dull eyes stands here.
+~
+The poor things spirit has been broken, you watch as it tries to clear
+away some of the new growth using only its hands.
+~
+192 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+0 0
+7 7 0
+S
+
+~
+F
+
+~
+#15016
+warrior man~
+the warrior~
+A man stands here, holding a spear.
+~
+He gazes about proudly, sure of his battle ability.
+~
+64 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+4000 0
+7 7 1
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#15017
+warrior woman amazon~
+the amazon~
+A woman in armor stands here, spear at the ready.
+~
+She is dressed scantily in metal bits that could be construed as armor,
+if the opponent agreed to only strike to the covered areas and to avoid
+all the flesh that is showing.
+~
+64 0 0 A 3
+45 -20 -20 45d8+1383 5d8+23
+8000 0
+7 7 2
+P
+generic_ranger
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15018
+govenor tilly man~
+the govenor~
+A man sits here, oblivious to his surroundings.
+~
+He is watching the wall, how very...absorbing it seems to him.  His eyes
+would be glassy, but since they are coated with dust like the rest of
+him, they do not reflect enough light to look glassy.
+~
+66 0 0 A 3
+45 -20 -20 45d8+1383 5d8+23
+-1 0 0 25
+7 7 1
+S
+
+~
+F
+
+~
+#15019
+servant woman girl~
+the servant~
+A servant stands here, waiting to be of service.
+~
+She is well trained to her task, waiting patiently for someone to require
+something of her.  However, she is not so well trained that a small smile
+does not escape her lips from time to time.
+~
+194 0 500 A 3
+35 -14 -14 35d8+816 4d8+17
+5000 0
+7 7 2
+S
+
+~
+F
+
+~
+#15020
+dorin man~
+Dorin~
+A man in comfortable clothes lounges here.
+~
+He is wearing ecletic clothing drawn from many different cultures, they
+should clash, but instead meld nicely.
+~
+64 0 500 A 3
+45 -20 -20 45d8+1383 5d8+23
+-1 10000 0 1
+7 7 1
+P
+generic_mage
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#15021
+embassador man~
+the embassador~
+A man in official looking clothing looks officiously at you.
+~
+His fine clothing defines him as a man of some rank, the purple slash
+across his torso marks him as an ambassador.
+~
+66 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+3000 0
+7 7 1
+S
+
+~
+F
+
+~
+#15022
+tourist man sightseer~
+the tourist~
+A sightseer stands here, seeing the sights.
+~
+If he was any louder in his clothing choice, you would be able to hear
+him in the next port.  He rubber necks, looking at everything he can,
+sketching some of it for posterity.
+~
+448 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+4000 0
+7 7 1
+S
+
+~
+F
+
+~
+#15023
+forester woman young~
+the forester~
+A young woman stands here, trimming down the creepers and undergrowth.
+~
+Now that you look closer, you see her sprinkle a bit of something near
+the roots of the growth, even as she trims a few leaves away.
+~
+64 256 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+3000 0
+7 7 2
+P
+generic_druid
+S
+
+~
+F
+
+~
+#15024
+noble woman native~
+the noble~
+A noble native woman stands here.
+~
+Talk about your noble savage.  Her clothing is bright splashes of color,
+her jewelry clanking softly in time to her movements.
+~
+192 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 0
+7 7 2
+S
+
+~
+F
+
+~
+#15025
+noble man native~
+the noble~
+A native man stands here, proud in his bright clothing.
+~
+With feathers in his hair and on his clothing, it would be hard to miss
+this young man in a crowd...unless that crowd was likewise garbed...
+~
+192 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+6000 0
+7 7 1
+S
+
+~
+F
+
+~
+#15026
+petitioner penitent person~
+the petitioner~
+A person in rags crawls around here.
+~
+It is hard to tell gender or even exact species.  This person has rubbed
+ashes and mud in their hair and their clothing is soiled and torn to
+rags.  By the looks of things, they've been crawling a long ways.
+~
+192 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+0 0
+7 7 0
+S
+
+~
+F
+
+~
+#15027
+shopkeeper bob~
+Bob~
+An older man stands here, polishing rocks.
+~
+He looks pretty busy, polishing all the bits and pieces of valuable, semi
+valuable, and worthless junk that he sells to those wishing immortal
+intervention.
+~
+66 0 0 A 3
+45 20 20 1d4 1d3
+4000 0
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#15028
+voodoo man priest~
+the man~
+A man sits here, looking inward.
+~
+You look more closely at his clothing and the trinkets he wears and
+realize he is a practioner of Voodoo...of course we all know it isn't
+real, just mumbo jumbo...
+~
+64 1024 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+10000 0
+6 6 1
+S
+
+~
+F
+
+~
+#15029
+leopard cat~
+the leopard~
+A large spotted cat lounges here.
+~
+The dappling of his coat and the dappling of the light help it blend into
+the background...and what a pretty coat.
+~
+64 1048576 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#15030
+snake bird feathered~
+the feathered snake~
+A snaky looking dragon with feathers stuck all over it stands here.
+~
+Wait, no...not a dragon...no legs...it is a snake with feathers all over
+it.  And what beautiful feathers, they are irridescent, reflecting
+rainbows back at you.
+~
+118 0 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 0 0 50
+7 7 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#15000
+stone spear~
+the stone spear~
+A spear made entirely of black stone rests here.
+~
+use~
+5 8 8193 73
+0 2 8 11
+15 200 200
+L
+30
+#15001
+spear small~
+the spear~
+A small sharpened bit of wood lies here on the ground.
+~
+use~
+5 16 57345 73
+0 1 6 11
+10 200 200
+L
+30
+#15002
+ritual dagger~
+the dagger~
+An ornate dagger gleams at you from the ground.
+~
+use~
+5 65540 24577 0
+0 1 6 11
+3 10000 10000
+L
+30
+#15003
+spear~
+the spear~
+A large war spear lies here on the ground.
+~
+use~
+5 16 8193 73
+0 2 6 11
+22 5000 5000
+L
+30
+#15004
+shield~
+the shield~
+An oblong piece of iron wood lies upon the ground.
+~
+use~
+9 16 16385 73
+15 15 0 0
+10 600 600
+A
+17 -30
+L
+30
+#15005
+flower shirt~
+the shirt~
+A pile of large floral print lies here, glaring at you.
+~
+use~
+11 16 9 0
+0 0 0 0
+2 400 400
+L
+30
+#15006
+shorts~
+the shorts~
+A pile of khaki cotton blends with the dust.
+~
+use~
+11 16 33 0
+0 0 0 0
+2 400 400
+L
+30
+#15007
+jade necklace~
+the necklace~
+A necklace with jade beads sits here.
+~
+use~
+11 8 16389 0
+0 0 0 0
+2 5000 5000
+A
+4 1
+L
+30
+#15008
+string beads~
+the string of beads~
+A string of beads gleam dully upon the ground.
+~
+use~
+11 8 16389 0
+0 0 0 0
+2 5000 5000
+L
+30
+#15009
+sacrificial dagger sacrifice~
+the dagger~
+A blob of metal and jade in the shape of a dagger lays here.
+~
+use~
+8 12 1 0
+0 0 0 0
+3 10000 10000
+L
+30
+#15010
+jade figurine~
+the piece of jade~
+A piece of jade sits here, carved into a blob.
+~
+use~
+8 8 1 0
+0 0 0 0
+3 10000 10000
+L
+30
+#15011
+amber necklace~
+the necklace~
+A necklace of amber beads sits here.
+~
+use~
+11 16 16389 0
+0 0 0 0
+2 6000 6000
+L
+30
+#15012
+silver cross neckchain chain~
+the silver cross~
+A small silver cross on a chain sits here.
+~
+use~
+11 33554756 5 1073741824
+0 0 0 0
+1 60000 60000
+A
+25 -4
+L
+45
+#15013
+sigil ring~
+the ring~
+A heavy copper ring sits here.
+~
+use~
+11 132 3 0
+0 0 0 0
+2 6000 6000
+A
+3 -2
+A
+4 -1
+L
+30
+#15014
+gold torc golden circlet~
+the torc~
+A circlet of gold lays here in the dirt.
+~
+use~
+11 4 5 0
+0 0 0 0
+4 5000 5000
+L
+30
+#15015
+doll straw figure~
+the doll~
+A small straw doll lays here in the dust.
+~
+use~
+3 144 16385 2147483648
+30 17 3 3
+1 0 0
+L
+30
+#15016
+brass small key~
+the key~
+A small brass key lays here, with no door to open.
+~
+use~
+18 4 16385 0
+0 0 0 0
+1 10 -1
+L
+30
+#ROOMS
+#15000
+Docks~
+  You stand on some wooden boards over the swaying water of the bay.  The
+high cries of birds compete with the dull booming noise that is the surf
+meeting the beach.  The dock continues to the east and north.
+~
+0 0 1
+D0
+~
+docks~
+0 0 15009
+D1
+~
+docks~
+0 0 15001
+S
+#15001
+Docks~
+  The polished wooden planks gleam beneath your feet, washed by the clean
+water of the bay.  The scent of salt spray and damp wood are heavy in the
+air.  You can see a small cargo boat to the east.  The docks continue to
+the west.
+~
+0 0 1
+D3
+~
+docks~
+0 0 15000
+D1
+~
+small boat~
+0 0 15002
+S
+#15002
+Small Boat~
+  This small boat looks like it is mostly for the transport of cargo. 
+Boxes and crates are stacked against the railings.  You can see some
+stairs leading into the hold of this small boat.  The docks continue to
+the west.  You can see some more docks across the water to the east.  The
+boat appears to be ready to cast off, the destination will be Seaside.
+~
+0 4 -1 32 15093 3 0 1
+D3
+~
+docks~
+0 0 15001
+E
+stairs stair~
+You look down the stairs and realize there is
+no way you will be able to enter the hold.
+It is stacked floor to ceiling with cargo.~
+S
+#15003
+Docks~
+  The wooden planks sway under you in time to the movements of the water
+in this small bay.  The smell of the sea is rather pleasant here,
+consisting more of salt then fish or decay.  The docks continue to the
+east.  You can see a boat across the water to the west.
+~
+0 0 1
+D1
+~
+docks~
+0 0 15004
+S
+#15004
+Docks~
+  The wooden planks in this section of the docks has been bound to
+several other sections, perhaps for stability.  You notice the swaying is
+less here than in sections that are not so bound.  A faint musty smell is
+in the air.
+~
+0 0 1
+D0
+~
+docks~
+0 0 15010
+D3
+~
+docks~
+0 0 15003
+D1
+~
+docks~
+0 0 15005
+S
+#15005
+Docks~
+  This section of the docks has been lashed to several other sections,
+perhaps to improve stability.  You can see the broad horizon of the ocean
+from here.  Far out in the ocean, you see the occasional spouting of a
+whale, the wheeling of a sea bird.  The dock continues to the west, east,
+and north.
+~
+0 0 1
+D0
+~
+docks~
+0 0 15011
+D1
+~
+docks~
+0 0 15006
+D3
+~
+docks~
+0 0 15004
+S
+#15006
+Docks~
+  The clean wooden planks beneath you heave and buck in rhythm to the
+wave action of the bay.  The high cry of sea birds can be heard as they
+go about their business overhead.
+~
+0 0 1
+D3
+~
+docks~
+0 0 15005
+S
+#15007
+Docks~
+  The wooden planks beneath you move with every shift in the current. 
+You can see more of the wooden docks across the water to the west.  This
+dock continues to the east.
+~
+0 0 1
+D1
+~
+docks~
+0 0 15008
+S
+#15008
+Docks~
+  The wooden planks of the dock are almost incredibly clean.  While the
+dock moves with the wave action, it rides low enough in the water that is
+constantly being washed by the water of the bay.
+~
+0 0 1
+D0
+~
+docks~
+0 0 15012
+D3
+~
+~
+0 0 15007
+S
+#15009
+Docks~
+  Talk about taking a long walk off a...okay, well maybe it's not a pier,
+just a dock.  The floating dock bucks and heaves under you to the time of
+the waves.  You can see the Boardwalk to the north, while the docks
+continue to the south.
+~
+0 0 1
+D2
+~
+docks~
+0 0 15000
+D0
+~
+boardwalk~
+0 0 15013
+S
+#15010
+Docks~
+  The wooden planks of the dock here are particularily long.  If you've
+seen the other parts of the dock, you might estimate them to be twice as
+long as the other sections.  In comparison to the other docks of this
+bay, this floating dock is rather stable.  The large dock continues to
+the east and south.
+~
+0 0 0
+D2
+~
+docks~
+0 0 15004
+D0
+~
+boardwalk~
+0 0 15017
+D1
+~
+docks~
+0 0 15011
+S
+#15011
+Docks~
+  This section of stable docking rocks gently under you.  You can smell a
+faint musty odor over the salt tang of the sea breeze.
+~
+0 0 1
+D0
+~
+boardwalk~
+0 0 15018
+D2
+~
+docks~
+0 0 15005
+D3
+~
+docks~
+0 0 15010
+S
+#15012
+Docks~
+  The wooden planks beneath you buck and heave in time to the swell and
+ebb of the current in the bay.  You can see the boardwalk to the north,
+while the docks continue to the south.
+~
+0 0 1
+D0
+~
+boardwalk~
+0 0 15022
+D2
+~
+docks~
+0 0 15008
+S
+#15013
+Boardwalk~
+  The shore of the bay has been reinforced to make this lovely wooden
+walkway.  As you look down, you realize the wood of the walk is made of a
+jet black, very hard wood.  The gaps between the boards are slim enough
+that a coin would become wedged in them if you attempted to slip one
+between the slats.  A large house is to the west, and you see a small
+bronze plaque just in front of it.  The boardwalk continues to the east,
+while a road of sorts leads off more or less north.
+~
+0 0 1
+D0
+~
+dorin row~
+0 0 15055
+D1
+~
+boardwalk~
+0 0 15014
+D3
+~
+single door~
+7 15016 15023
+D2
+~
+docks~
+0 0 15009
+E
+plaque sign bronze~
+The plaque reads as follows:
+Do not tresspass, by order of the Govenor.
+Property of Govenor Tilly.
+Signed, Govenor Tilly.~
+S
+#15014
+Boardwalk~
+  The hard, dark wood that makes up the slats of this walkway absorbs all
+vibration, making no noise  when walked upon.  The walk continues to the
+east and west.  You can see a big house to the west, and a slightly
+smaller one is to the northeast.
+~
+0 0 1
+D3
+~
+boardwalk~
+0 0 15013
+D1
+~
+boardwalk~
+0 0 15015
+S
+#15015
+Boardwalk~
+  If you look down, you will notice that the wood that this walk consists
+of is a jet black, very hard wood. Stomping upon the walk will yeild no
+noise nor will the walk give in any way to such voilence.  You see a
+large house to the north.  It has a brass plaque stuck in the front yard,
+just before the door.
+~
+0 0 1
+D0
+~
+single door~
+3 0 15029
+D3
+~
+boardwalk~
+0 0 15014
+D1
+~
+boardwalk~
+0 0 15016
+E
+plaque bronze sign~
+The plaque reads as follows:
+Govenor Tilly is a prig.
+Come on in and we'll play a round
+of Billiards.  Everyone invited, except
+Govenor Tilly.  Dorin the wayfinder~
+S
+#15016
+Boardwalk~
+  The planks beneath you are a jet black color with odd purple
+highlights.  It certainly seems solid enough.  The boardwalk continues to
+the west and east.  A road wanders off to the north.
+~
+0 0 1
+D0
+~
+tilly row~
+0 0 15068
+D3
+~
+boardwalk~
+0 0 15015
+D1
+~
+boardwalk~
+0 0 15017
+S
+#15017
+Boardwalk~
+  As you walk along, you notice that the planks of jet black wood that
+make up the boardwalk are set very close together, you couldn't even
+wedge a coin between them.  The foliage near the boardwalk seems to
+increase to the east.  The boardwalk continues to the east and west,
+while you see a very large dock to the south.
+~
+0 0 1
+D3
+~
+boardwalk~
+0 0 15016
+D1
+~
+boardwalk~
+0 0 15018
+D2
+~
+docks~
+0 0 15010
+S
+#15018
+Boardwalk~
+  The hard, dark planks under you absorb all the noise of any footsteps
+placed upon them.  You see a relatively straight and wide road leading to
+the north, where you catch a glimpse of a step pyramid in the distance. 
+To the south are the docks, while the boardwalk continues to the east and
+west.
+~
+0 0 1
+D0
+~
+temple road~
+0 0 15041
+D2
+~
+docks~
+0 0 15011
+D3
+~
+boardwalk~
+0 0 15017
+D1
+~
+boardwalk~
+0 0 15019
+S
+#15019
+Boardwalk~
+  As you walk along this section of the boardwalk, you can see how new it
+is compared to the 'old' city over which Freeholding was built.  Ruins
+and broken bits of statuary fill an overgrown field to the north.  The
+darkly shining boardwalk continues to the east and west.
+~
+0 0 1
+D3
+~
+boardwalk~
+0 0 15018
+D1
+~
+boardwalk~
+0 0 15020
+S
+#15020
+Boardwalk~
+  The wood of this walk is a jet black color...it wouldn't show any dark
+stains...probably not even blood.  This lovely walkway continues to the
+east and west, while to the north you can see a road heading off into the
+foliage.
+~
+0 0 1
+D3
+~
+boardwalk~
+0 0 15019
+D1
+~
+boardwalk~
+0 0 15021
+D0
+~
+foss road~
+0 0 15070
+S
+#15021
+Boardwalk~
+  You can smell flowers somewhere nearby; either that or floral perfume,
+hard to say over the salt brine scent of the bay.  The dark planks of the
+walkway continue to the east and west, while a pleasant looking little
+building is to the north.  There is a brass plaque in front of the little
+building.
+~
+0 0 1
+D3
+~
+boardwalk~
+0 0 15020
+D1
+~
+boardwalk~
+0 0 15022
+D0
+~
+single door~
+3 0 15034
+E
+brass plaque sign~
+The sign reads as follows:
+Property of the Port City of Seaside.
+Embassy of Seaside.  Enter and
+tred upon the ground of Seaside.
+signed Lord Foss~
+S
+#15022
+Boardwalk~
+  You are at the easternmost end of the wood walkway.  The scent of decay
+is very heavy in the air, completely overwhelming the 'clean sea air'
+scent of salt spray.  You see a clearing to the east.  A road wanders off
+to the north.  The walkway continues to the west, while some docks can be
+seen to the south.
+~
+0 0 1
+D3
+~
+boardwalk~
+0 0 15021
+D1
+~
+clearing~
+0 0 15038
+D0
+~
+garden row~
+0 0 15066
+D2
+~
+docks~
+0 0 15012
+S
+#15023
+Receiving Room~
+  This grand entrance room is filled with large, costly pieces of
+furniture.  A solid mahogany coat/hat/boot rack with built in bench and
+mirror takes up much of the east wall, leaving barely enough room for the
+large oak door.  Stately tables clash darkly with large chunky chairs. 
+The amount of chairs would indicate that this may double as a waiting
+room of some type.  There are doors leading in all cardinal directions
+except to the south.  You can see a staircase winding down as well.
+~
+0 8 0
+D0
+~
+dining room~
+0 0 15027
+D3
+~
+kitchen~
+0 0 15025
+D5
+~
+basement~
+0 0 15024
+D1
+~
+single door~
+7 15016 15013
+S
+#15024
+Basement~
+  This basement is a budding wine cellar.  The large racks that will one
+day hold many pricey vintages are all in place.  Not all of the space is
+taken up by such hopeful racks, there are some barrels and holding boxes
+down here as well.
+~
+0 9 0
+D4
+~
+receiving room~
+0 0 15023
+E
+wine racks rack~
+You search long and hard, but nary
+a bottle is to be found.~
+E
+barrel barrels~
+The barrels are clearly marked, although
+they appear to be empty just now.  You
+see labels for pickles, salted herring, and
+other such foodstuffs.~
+E
+holding boxes box~
+You closely examine the holding boxes
+to see them marked 'potatoes' and 'sugar'
+and 'salt' and other such staples.  They
+all appear to be empty at the present.~
+S
+#15025
+Kitchen~
+  This large and functional looking kitchen looks as if it could feed an
+entire army.  Huge cauldrons are placed in monstrous fire pits.  Large
+chopping tables and enormous sinks line the walls.  It looks like all the
+trappings are here, but where is the food?
+~
+0 8 0
+D0
+~
+dining room~
+0 0 15026
+D1
+~
+recieving room~
+0 0 15023
+S
+#15026
+Dining Room~
+  You are in the western part of the formal dining room.  This room
+houses a long table.  The chairs placed at the table indicate a readiness
+for a state banquet.  A nice white tablecloth has been placed upon the
+table, but the places are not set.  You see no evidence of fork, knife,
+or plate.  Nor is there any evidence of any food, not even a whiff of it.
+~
+0 8 0
+D0
+~
+breakfast nook~
+0 0 15028
+D1
+~
+dining room~
+0 0 15027
+S
+#15027
+Dining Room~
+  You are in the eastern part of the formal dining room.  The long table
+stretches out far to the west.  The chairs are all drawn up to the table,
+the table has a nice white cloth...but where are the food and the guests? 
+You can't smell anything cooking.
+~
+0 8 0
+D3
+~
+dining room~
+0 0 15026
+D2
+~
+receiving room~
+0 0 15023
+S
+#15028
+Breakfast Nook~
+  The large windows in this room convert it into a solar of sorts.  A
+small table sits in the middle of the floor surrounded by 6 chairs.  A
+much more informal affair than the dining room.  The odd thing is that
+when you look closely at the furniture, you see a thin coating of dust
+over everything.
+~
+0 0 0
+D2
+~
+dining room~
+0 0 15026
+S
+#15029
+Front Room~
+  For a receiving room, this first room is very casual.  Large
+overstuffed cushions line the floor with chairs and love seats lining the
+walls.  The colors are all bright and cheery.  You can see doors leading
+in all cardinal directions.
+~
+0 8 0
+D0
+~
+storage~
+0 0 15031
+D2
+~
+single door~
+3 0 15015
+D3
+~
+dining room~
+0 0 15032
+D1
+~
+billiard room~
+0 0 15030
+S
+#15030
+Billiard Room~
+  This large game room is dominated by a huge billiard table in the very
+center of it.  Some smaller tables are provided to the side for those who
+would rather play a different game.  The furnishings give the air of use
+without neglect.
+~
+0 8 0
+D3
+~
+front room~
+0 0 15029
+S
+#15031
+Storage Room~
+  This room is full of boxes and crates all marked with odd symbols and
+sigils.  Large unmarked bales and barrels line the walls.  A table with
+an open ledger chained to it sits off to one side.
+~
+0 8 0
+D2
+~
+front room~
+0 0 15029
+E
+symbols sigils symbol sigil~
+The markings differ from each other as
+well as differing from trader symbols.
+Some appear to be wardings, while
+others appear to be foreign script,
+perhaps just marking what's inside.~
+E
+bale bales barrel barrels~
+Well, you might want to reconsider trying to
+take any of these things.  The full bales and
+containers each weigh a considerable amount,
+certainly you can find something of better worth
+and easier transport!~
+E
+ledger~
+The ledger is written in some foreign script,
+but it may be a list of what is in this room.
+The odd little demarkations beside the
+script may be numbers perhaps?~
+S
+#15032
+Dining Room~
+  This informal little dining room has a small table that could seat
+perhaps 40 people.  You can see a larger table neatly folded against the
+wall, for yet larger gatherings.  Some lovely smells seem to be coming
+from the west.
+~
+0 8 0
+D3
+~
+kitchen~
+0 0 15033
+D1
+~
+front room~
+0 0 15029
+S
+#15033
+Kitchen~
+  The kitchen, some say, is the heart of the home...or is that the hearth
+of the home?  Well anyway.  The delicious smells of baking and cooking
+seems to have permeated the walls of this room.  The room is filled with
+large ovens and fire pits.  Big tables for cutting and preparing foods
+line the walls between the cooking spaces.  If you look about, perhaps
+you can find a bite to hold you over until your next meal.
+~
+0 8 0
+D1
+~
+dining room~
+0 0 15032
+S
+#15034
+Front Room~
+  The front room, is clearly marked 'embassy' on many surfaces in many
+different languages.  There is even a small list of rules just inside the
+door in Trader Speak.  This room manages to look very officious. A large
+oak desk presides over several oak chairs in the corner.  You can see and
+smell a delightful garden to the north through an archway.  There is a
+doorway to the east and south as well.
+~
+0 524296 0
+D2
+~
+single door~
+3 0 15021
+D0
+~
+garden~
+0 0 15036
+D1
+~
+chat room~
+0 0 15035
+E
+sign rules list~
+This is the embassy of Lord Foss of Seaside.
+On it's grounds you are officially in Seaside.
+All rules and regulations that preside over
+Seaside preside here.
+signed Lord Foss~
+S
+#15035
+Chat Room~
+  This large airy room looks even bigger because of the huge windows that
+fill up the north and south walls.  To the north you can see a lush
+garden, while the view to the south is that of the beautiful bay.  Small
+chairs and tables are strewn about this room to aid in private
+discussions.
+~
+0 524288 0
+D3
+~
+front room~
+0 0 15034
+S
+#15036
+Garden~
+  You walk through a very lush garden.  The plants are so large and
+verdant it is almost like being in the rain forest, although there do
+seem to be more flowering plants then you would see in the wild in such a
+small space.  You can barely see an overgrown path wending its way to the
+east.  An archway to the south leads back into the embassy.
+~
+0 524288 3
+D2
+~
+front room~
+0 0 15034
+D1
+~
+garden~
+0 0 15037
+S
+#15037
+Garden~
+  Large blossoms of different shades and shapes meet your eye at every
+angle and direction.  The scent of the different flowers is almost
+offensive in its power and diversity.  You can barely make out a foot
+path leading to the west.
+~
+0 524288 3
+D3
+~
+garden~
+0 0 15036
+S
+#15038
+Clearing~
+  This spot has been cleared of almost all the weeds and undergrowth that
+surrounds the city.  In places you can see where some of the growth has
+been repeatedly cut back.  You can see a large hole in the easternmost
+side of this clearing that may explain why the Boardwalk to the west has
+not been extended any further than it is.  It looks like you would just
+fit into the hole, if you really felt the need to try it.  A faint odor
+of roasting meat lingers in the still air of the clearing.
+~
+0 0 2
+D3
+~
+boardwalk~
+0 0 15022
+D5
+~
+pit~
+0 0 15039
+S
+#15039
+Pit~
+ This pit is damp and dark.  You can see rich loamy topsoil even this far
+underground.  If you jump up, you can just reach the edges of the hole in
+the clearing and pull yourself up.  Otherwise, you could slide your way
+to the east where it looks like the pit may open up a bit.
+~
+0 13 0
+D1
+~
+pit~
+0 0 15040
+D4
+~
+clearing~
+0 0 15038
+S
+#15040
+Pit~
+  This large oval pit is at its widest in this section.  You can see
+roots dangling down from the ceiling through the rich loamy topsoil of
+the rain forest up above.  The scent of burnt meat and decay is thick in
+the air.
+~
+0 9 0
+D3
+~
+pit~
+0 0 15039
+S
+#15041
+Temple Road~
+  The road is slightly overgrown and you can see where an effort has been
+made to keep the forest that surrounds this city at bay.  Numerous
+creepers and small bushes have sprung into being among the evidence of
+charred and cut vegetation.  A mostly cleared space is to the north,
+while the boardwalk and the bay lie to the south.  The road is so
+overgrown on both sides that pushing through it is not much of an option.
+~
+0 0 1
+D0
+~
+temple square~
+0 0 15045
+D2
+~
+boardwalk~
+0 0 15018
+S
+#15042
+Temple Square~
+  You stand in the center of a more or less cleared space.  There is a
+very large statue to some sort of god here.  Or maybe it is to a goddess. 
+Kind of hard to make out any details on its worn and weathered features. 
+The rain forest growth seems particularily heavy near the large worked
+stone.
+~
+0 0 1
+D3
+~
+temple square~
+0 0 15043
+D1
+~
+temple square~
+0 0 15047
+D0
+~
+temple square~
+0 0 15049
+D2
+~
+temple square~
+0 0 15045
+E
+statue~
+Well, the stone was carved at one time.  It
+is a bleached white color and thus stands 
+out from the growth that covers it rather well.
+It is very difficult to make out any details as
+the weather and jungle growth has taken its toll.~
+S
+#15043
+Temple Square~
+  You can see old paving stones crumbling away beneath your feet, but
+just barely through the creepers on the walk.  You can see where someone
+has burned and cut a great deal of vegetation away from the cobbles to
+make this large clearing.  It looks to be a neverending job as the
+creeper vines and other low-lying plants are already taking over the
+square.
+~
+0 0 1
+D3
+~
+temple way~
+0 0 15060
+D1
+~
+temple square~
+0 0 15042
+D0
+~
+temple square~
+0 0 15050
+D2
+~
+temple square~
+0 0 15044
+S
+#15044
+Temple Square~
+  At this, the southwestern corner of the cleared area, you can see where
+the rain forest has already struck back to reclaim the area.  There are
+burn marks and cut marks on some of the heavier vegetation, but much of
+it is young, healthy and thriving.
+~
+0 0 1
+D0
+~
+temple square~
+0 0 15043
+D1
+~
+temple square~
+0 0 15045
+S
+#15045
+Temple Square~
+  You stand at the southernmost end of a large cleared space.  The stones
+you can see paving the way beneath your feet are literally rotting as you
+stand upon them.  Some of the rocks have already given way to meld into
+the dark rich ground.  You can barely see a hint of brass in the center
+of the 'road' that you stand upon.  The brush and weeds have already
+overgrown much of this area.
+~
+0 0 1
+D0
+~
+temple square~
+0 0 15042
+D2
+~
+temple road~
+0 0 15041
+D3
+~
+temple square~
+0 0 15044
+D1
+~
+temple square~
+0 0 15046
+E
+brass plaque sign~
+You brush away the growth over the
+plaque and read: This space has been
+cleared and rededicated to the old Gods
+that once ruled this area.  May they rest
+forever in peace.  signed Lord Foss~
+S
+#15046
+Temple Square~
+  As you wander about the southeastern corner of this large clearing, you
+notice odd white deposits caked on the ground.  Several shoots are
+pushing their way through this mild blockage on their way to the
+sunlight.  Dense growth prevents your movement to the south and east.
+~
+0 0 1
+D0
+~
+temple square~
+0 0 15047
+D3
+~
+temple square~
+0 0 15045
+E
+white deposit deposits caked~
+Upon closer examination, you can see that
+the white granuals are in all actuality salt.
+It is said that highly salting an area will
+prevent new plant growth...obviously
+someone forgot to tell the plants here that.~
+S
+#15047
+Temple Square~
+  You can see some broken stones beneath you that are crumbling away to
+rejoin the soil.  You only just see this under the new thick growth of
+vegetation.  Someone has been hacking away at the growth here, trying to
+keep it off the roads it would seem.  You can see that burning has been
+tried with little success as well.  A small path leads off to the east. 
+You can just see a stone monolith to the west.
+~
+0 0 1
+D0
+~
+temple square~
+0 0 15048
+D2
+~
+temple square~
+0 0 15046
+D3
+~
+temple square~
+0 0 15042
+D1
+~
+temple way~
+0 0 15061
+S
+#15048
+Temple Square~
+  You stand in the northeastern corner of a large cleared area.  The
+growth from the rain forest is taking over this corner.  It would be nigh
+unto impossible to force yourself even an inch to the east or the north.
+The smell of humus is very thick in the air.
+~
+0 0 1
+D3
+~
+temple square~
+0 0 15049
+D2
+~
+temple square~
+0 0 15047
+S
+#15049
+Temple Square~
+  You stand on some stones that you can scarcely see through the new
+vegetation that has taken root on the floor of the square.  You can see a
+very large white stone to the south, there seems to be a goodly amount of
+green draping it.  Temple road leads more or less north from here.
+~
+0 0 1
+D0
+~
+temple road~
+0 0 15051
+D2
+~
+temple square~
+0 0 15042
+D3
+~
+temple square~
+0 0 15050
+D1
+~
+temple square~
+0 0 15048
+S
+#15050
+Temple Square~
+  You stand at the northwestern corner of a large clearing.  The
+vegetation from the rain forest is trying its level best to take back the
+clearing into itself.  The places where the growth has been cut back look
+relatively fresh, even so the new growth replacing it is already thick.
+~
+0 0 1
+D1
+~
+temple square~
+0 0 15049
+D2
+~
+temple square~
+0 0 15043
+S
+#15051
+Temple Road~
+  The road that you are on is extremely overgrown, even though you can
+see evidence of recent attempts to keep the vegetation of the lush rain
+forest at bay.  A soft humming can be heard to the east, where you spy a
+shop.  To the south you can see a large clear area.  To the north you spy
+a step pryamid.
+~
+0 0 1
+D0
+~
+temple road ~
+0 0 15052
+D1
+~
+petitioner's shop~
+0 0 15054
+D2
+~
+temple square~
+0 0 15049
+S
+#15052
+Temple Road~
+  At this place, where the road and two alleyways converge, the creepers
+and undergrowth have been cleared pretty well.  You can see the crumbling
+stones under your feet.  Appearantly there was a road here a very long
+time ago.  The step pryamid to the north appears very large and imposing,
+the top of it towering far overhead.
+~
+0 0 1
+D0
+~
+temple road~
+0 0 15053
+D2
+~
+temple road~
+0 0 15051
+D3
+~
+alley~
+0 0 15073
+D1
+~
+alley~
+0 0 15076
+S
+#15053
+Temple Road~
+  You are very close to the step pryamid here, you could almost reach out
+and touch its white stone surface.  You can see stairs leading up, up, up
+to an entrance.  The sounds of the city, never loud because of the
+encroaching forest, seem even farther away.
+~
+0 0 1
+D2
+~
+temple road~
+0 0 15052
+S
+#15054
+Petitioner's Shop~
+  This shop sells all kinds of odd and supposedly valuable trinkets. 
+After all, the faithful should not approach the gods empty handed, what
+would the gods think?  Various icons and small bits of jade and amber are
+displayed for sale to those who would seek the favor of the gods.
+~
+0 8 0
+D3
+~
+temple road~
+0 0 15051
+S
+#15055
+Dorin Row~
+  Crumbling white stones crunch softly underfoot as you tread along this
+small footpath.  Dimly through the dense foliage to either side of the
+path, you can see large sprawling buildings to the east and west.  The
+path continues to the north, while the boardwalk is to the south.
+~
+0 0 1
+D0
+~
+dorin row~
+0 0 15056
+D2
+~
+boardwalk~
+0 0 15013
+S
+#15056
+Dorin Row~
+  The large trees that line this path seem to loom in, trying to reclaim
+the route and reabsorb it into the forest.  Long creepers and vines
+dangle from the  trees to brush against you as you pass.  The path
+continues to the north and south.
+~
+0 0 1
+D0
+~
+temple way~
+0 0 15057
+D2
+~
+dorin row~
+0 0 15055
+S
+#15057
+Temple Way~
+  An effort has been made to civilize this stretch of road.  The larger
+trees have been removed, and there is evidence that the underbrush has
+undergone intense removal efforts.  Signs of charring and cutting can be
+seen on all sides.  The forest seems undaunted in that there is also
+signs of new growth everywhere as well.
+~
+0 0 1
+D2
+~
+dorin row~
+0 0 15056
+D1
+~
+temple way~
+0 0 15058
+S
+#15058
+Temple Way~
+  The road is somewhat overgrown here, but you can see evidence of
+massive attempts to clear this path.  Large char marks can be seen on
+much of the older vegetation.  The younger foliage seems to consider this
+a grand opportunity to grow as fast as possible and grab up its share of
+the sunlight before the forest reclaims the clear space.  The road
+continues to the east and west.
+~
+0 0 1
+D3
+~
+temple way~
+0 0 15057
+D1
+~
+temple way~
+0 0 15059
+S
+#15059
+Temple Way~
+  The dense growth of the forest has been cleared here to make way for a
+crossroads.  Two roads meet here, then go their separate ways.  Temple
+Way goes east and west from here, while Tilly Row wanders to the north
+and south.
+~
+0 0 1
+D0
+~
+tilly row~
+0 0 15071
+D2
+~
+tilly row~
+0 0 15067
+D3
+~
+temple way~
+0 0 15058
+D1
+~
+temple way~
+0 0 15060
+S
+#15060
+Temple Way~
+  The path is less overgrown here, perhaps because the forest is so busy
+to the east in the large clearing. The signs of machetes at work can be
+seen everywhere, yet they have not cleared the area well enough to allow
+access to any direction besides east and west.
+~
+0 0 1
+D3
+~
+temple way~
+0 0 15059
+D1
+~
+temple square~
+0 0 15043
+S
+#15061
+Temple Way~
+  As you wander along this overgrown path, you can hear the soft drip
+drip of moisture seeking its way to the soil under the great trees that
+line the path to the north and south.  A large clearing can be seen to
+the west, while the road continues to the east.
+~
+0 0 1
+D3
+~
+temple square~
+0 0 15047
+D1
+~
+temple way~
+0 0 15062
+S
+#15062
+Temple Way~
+  The path is cleared a bit better here then in some other places,
+perhaps because it is a crossroads.  Temple Way runs mostly east and
+westerly, while Foss Road wanders to the north and south.
+~
+0 0 1
+D0
+~
+foss road~
+0 0 15074
+D2
+~
+foss road~
+0 0 15069
+D3
+~
+temple way~
+0 0 15061
+D1
+~
+temple way~
+0 0 15063
+S
+#15063
+Temple Way~
+  The path is fairly overrun here by the creepers and vines that the
+forest sends out over the slim route. To the east, the path seems even
+more densely crowded by the forest, while it opens up to the west.
+~
+0 0 1
+D3
+~
+temple way~
+0 0 15062
+D1
+~
+temple way~
+0 0 15064
+S
+#15064
+Temple Way~
+  As you push aside the thick green curtains that trail down from the
+trees overhead, you see a small path that seems to run through some
+crumbling green and white buildings to the east.  Peering around in the
+gloom you can also just see a tiny footpath (or what you might presume is
+a tiny footpath) leading off to the south.
+~
+0 0 1
+D3
+~
+temple way~
+0 0 15063
+D1
+~
+ruins~
+0 0 15077
+D2
+~
+garden row~
+0 0 15065
+S
+#15065
+Garden Row~
+  The foliage of the forest goes mostly unchecked here.  There do seem to
+be more than the normal number of flowers growing at the sides of this
+small path.  Their perfume is fairly intoxicating.  It looks like you
+could push your way to the north or south through the foliage.
+~
+0 0 1
+D0
+~
+temple way~
+0 0 15064
+D2
+~
+garden row~
+0 0 15066
+S
+#15066
+Garden Row~
+  As you push your way through the densely growing flowers and vines, you
+can just see a path leading to the north, through more of the uncut
+forest.  As you peer about, you become aware of a small path leading off
+to the east.  A large clear area, with glints of blue off the bay,
+beckons to you from the south.
+~
+0 0 1
+D0
+~
+garden row~
+0 0 15065
+D2
+~
+boardwalk~
+0 0 15022
+D1
+~
+ruins~
+0 0 15086
+S
+#15067
+Tilly Row~
+  As you wander along this path, you can't help but notice how much
+effort has been expended in attempting to keep it cleared.  It is very
+obvious that if left to itself, the forest would reclaim this area very
+quickly.  Tall trees hang over the path and brush you with their vines
+and trailing creepers.  How very friendly of them....
+~
+0 0 1
+D0
+~
+temple way~
+0 0 15059
+D2
+~
+tilly row~
+0 0 15068
+S
+#15068
+Tilly Row~
+  As you walk along this overgrown path, you can smell the scent of humus
+and decay.  If your sense of smell is very keen, you may even notice a
+slight 'rotten meat' kind of smell, or is that just your imagination? 
+The tall plants to the east and west seem to loom over you and herd you
+down the path.  You can see a reassuring glimpse of blue from the bay to
+the south.
+~
+0 0 1
+D0
+~
+tilly row~
+0 0 15067
+D2
+~
+boardwalk~
+0 0 15016
+S
+#15069
+Foss Road~
+  As you wander along this narrow road, you spy the occasional uprising
+of stone among the dense foliage.  If you look closely upon the jutting
+stones, you can just make out that they were once worked into some sort
+of shape, but time and erosion have taken their toll.
+~
+0 0 1
+D0
+~
+temple way~
+0 0 15062
+D2
+~
+foss road~
+0 0 15070
+S
+#15070
+Foss Road~
+  Wandering along this narrow path, you notice several white stones
+thrusting up from the ground to loom above the bushes of the forest.  The
+stones have been worked by some long ago culture to represent, very
+loosely, animals and people.  The fine details have been completely
+eroded.  The path continues to the north, while you can see a glimpse of
+the bay to the south.
+~
+0 0 1
+D0
+~
+foss road~
+0 0 15069
+D2
+~
+boardwalk~
+0 0 15020
+S
+#15071
+Tilly Row~
+  The path is barely passable here.  The undergrowth has nearly
+eradicated the path that was cut and burned not all that long ago.  As
+you push your way through, you can see that the path continues to the
+north and south.
+~
+0 0 1
+D0
+~
+tilly row~
+0 0 15072
+D2
+~
+temple way~
+0 0 15059
+S
+#15072
+Tilly Row~
+  The way is all but impassable here, let's hope you don't need to turn
+around too quickly...was that a noise?  The path continues getting more
+overgrown to the east...at least you think it continues to the east. 
+While to the south it widens out slightly.
+~
+0 0 1
+D1
+~
+alley~
+0 0 15073
+D2
+~
+tilly row~
+0 0 15071
+S
+#15073
+Alley~
+  This alley is all but overrun by the lush foliage.  Eww, what is that
+ripe smell?  Perhaps the natives have been fertilizing this area, it sure
+smells like it.  The path seems to continue to the west, and opens up to
+the east.
+~
+0 0 1
+D3
+~
+tilly row~
+0 0 15072
+D1
+~
+temple road~
+0 0 15052
+S
+#15074
+Foss Road~
+  As you travel down this winding path, you see that the vegetation has
+not been cut back from the path for some time.  The way becomes all but
+impassable to the north.
+~
+0 0 1
+D0
+~
+foss road~
+0 0 15075
+D2
+~
+temple way~
+0 0 15062
+S
+#15075
+Foss Road~
+  Pushing your way through by dint of much effort, you can see that the
+path widens out slightly to the south.  It looks as if it might also
+continue to the west, but its rather hard to tell if that is wishful
+thinking or a true path.
+~
+0 0 1
+D2
+~
+foss road~
+0 0 15074
+D3
+~
+alley~
+0 0 15076
+D0
+~
+~
+0 0 15125
+S
+#15076
+Alley~
+  As you push through the foliage of the alley, you notice a rather ripe
+smell.  Have the natives been fertilizing here?  Judging by the growth
+rate of the cut back vegetation, it is entirely plausible.  You can see a
+path to the west, and you think you might see a path leading off to the
+east...
+~
+0 0 1
+D3
+~
+temple road~
+0 0 15052
+D1
+~
+foss road~
+0 0 15075
+S
+#15077
+Ruins~
+  The stones of the old building, or group of buildings, you can see
+thrusting up from the ground are rather artistically draped with deep
+green vines and creepers.  You might even admire the effect if it wasn't
+obscuring the details so much.  A narrow track seems to lead through the
+ruins to the north.
+~
+0 4 3
+D0
+~
+ruins~
+0 0 15078
+D3
+~
+temple way~
+0 0 15064
+S
+#15078
+Ruins~
+  As you make your way along this narrow way, you see what looks like the
+remains of an old building all around you.  The white crumbling stones
+are draped with a large variety of vines and creepers.  Small flowers
+peek out through the deep green foliage, making a lovely picture, now if
+only the growths wouldn't obscure your vision so much...
+~
+0 0 3
+D0
+~
+ruins~
+0 0 15079
+D2
+~
+ruins~
+0 0 15077
+S
+#15079
+Ruins~
+  The building that once stood here must have been of a goodly size.  You
+can see the crumbling white rock on every side.  There are openings in
+the rock to the north, south, and west.  The forest has draped green over
+all the rock, trying to complete its reclaimation of this area.
+~
+0 0 3
+D0
+~
+ruins~
+0 0 15080
+D2
+~
+ruins~
+0 0 15078
+D3
+~
+ruins~
+0 0 15084
+S
+#15080
+Ruins~
+  You stand at the northeast corner of the tumbled down building.  You
+can smell decay, humus, and the floral perfume of the many flowers,
+underneath the forest scents is an odd flat metallic scent.  The forest
+seems suddenly very quiet.
+~
+0 0 3
+D3
+~
+ruins~
+0 0 15081
+D2
+~
+ruins~
+0 0 15079
+S
+#15081
+Ruins~
+  The crumbling white rock of the old building surrounds you on every
+side.  Deep green creepers and vines trail over the worked stone,
+breaking down the walls, inexorable as the pervasive damp.  The small
+flowers that can be seen dotting every surface add their light floral
+perfume to the scent of forest decay.
+~
+0 0 3
+D3
+~
+ruins~
+0 0 15082
+D1
+~
+ruins~
+0 0 15080
+S
+#15082
+Ruins~
+  You stand at the northwestern corner of the ruined white stone
+building.  An odd flat metallic tang that is tasted as much as smelled
+hangs heavy in the air here.  A black sludgey substance coats some of the
+walls.  You can see openings in the tumbled down walls to the south and
+to the east.
+~
+0 0 3
+D1
+~
+ruins~
+0 0 15081
+D2
+~
+ruins~
+0 0 15083
+E
+black sludgey substance blood~
+As you peer closely at the sludge, you realize
+that it has an incredible simularity to old blood
+that has not dried.  The sludge is everywhere
+here, something big (or several smaller somethings)
+must have been messily killed here.~
+S
+#15083
+Ruins~
+  As you walk through the tumbled down remains of the white stone walls,
+you see lumps of the same type of stone rising up out of the forest floor
+beside the walls.  Looking closely, you see the lumps must have once been
+statues of some sort.  Brushing aside some of the undergrowth, you see a
+small stone altar in the corner.  You can go north or east.
+~
+0 0 3
+D0
+~
+ruins~
+0 0 15082
+D1
+~
+ruins~
+0 0 15084
+S
+#15084
+Ruins~
+  Winding your way through the ruined white walls of the ancient
+building, you can see some color marking the northern wall.  The deep
+green vines and creepers obscure most of the wall from your sight. You
+can go west, east, or south.
+~
+0 0 3
+D3
+~
+ruins~
+0 0 15083
+D1
+~
+ruins~
+0 0 15079
+D2
+~
+ruins~
+0 0 15085
+E
+wall color mural~
+There was once a mural on this wall.
+Now most of the picture is missing,
+even if you brush away all the creepers,
+you cannot see what the mural was
+supposed to represent.~
+S
+#15085
+Ruins~
+  You stand in a small clearing demarcated by vine draped white stone
+'walls' on three sides.  There is a small hole on the southern most wall
+of this small ancient room.  The hole is much too small to enter, unless
+you were a snake...but it doesn't look like it goes very far...wait...is
+that a hissing sound you hear?
+~
+0 0 3
+D0
+~
+ruins~
+0 0 15084
+S
+#15086
+Ruins~
+  You stand in a natural clearing, or at least nature hasn't reclaimed it
+yet from the builders that came many hundreds of years ago and placed
+this white stone.  You see white stone poking up through a layer of
+green.  Some of the stone seems to be worked into flat blocks, like that
+of a wall, other pieces seem to be more rounded.  You can go further into
+the ruins to the north or the east, or you can return to Garden Row to
+the west.  Oddly, the ruins are more open than the foot path...
+~
+0 4 3
+D0
+~
+ruins~
+0 0 15089
+D3
+~
+garden row~
+0 0 15066
+D1
+~
+ruins~
+0 0 15087
+S
+#15087
+Ruins~
+  The flat stones of the crumbling walls form a corner to the south east. 
+A rather large lumpy piece of stone stands sentry in that corner.  You
+can see a white stone floor beneath you, under the forest debris.
+~
+0 0 3
+D0
+~
+ruins~
+0 0 15088
+D3
+~
+ruins~
+0 0 15086
+S
+#15088
+Ruins~
+  You stand in the middle of a long corridor of green draped white stone. 
+Many of the lumps of stone line the northern wall.  You can smell dust
+over the damp and decay of the forest.  The vegetation is still and
+silent around you, at odds with the far off calls of birds and small
+animals you can hear.
+~
+0 0 3
+D2
+~
+ruins~
+0 0 15087
+D3
+~
+ruins~
+0 0 15089
+D1
+~
+ruins~
+0 0 15090
+S
+#15089
+Ruins~
+  The ruins around you are very well preserved, in comparison to some of
+the other ancient worked stone you may notice around Freeholding.  The
+walls come together to form a corner to the northwest.  You see a thin
+thread of black stone among the white under the forest debris at your
+feet.
+~
+0 0 3
+D1
+~
+ruins~
+0 0 15088
+D2
+~
+ruins~
+0 0 15086
+E
+thread black~
+As you brush away the undergrowth, touching
+the black stone, you feel a slight tingle in your
+fingertips, the feeling is easily dismissed as
+imagination.  The black stone is no more than
+a couple inches across and a few feet long.~
+S
+#15090
+Ruins~
+  As you stand in the northeastern corner of this bit of ruins, you
+become aware of a soft humming sound that seems to be coming from the
+southeast.  The birds and small animals that infest the forest
+surrounding you are oddly silent.  The scent of decay and humus is strong
+in the air.
+~
+0 0 3
+D3
+~
+ruins~
+0 0 15088
+D2
+~
+ruins~
+0 0 15091
+S
+#15091
+Ruins~
+  You wander among vine draped ancient white stone.  The stone is so old
+it is crumbling, returning itself to the forest.  The walls come together
+in the south west, forming a corner.  Large lumps of white stone line the
+walls.  You can hear a humming noise coming from the east.
+~
+0 0 3
+D0
+~
+ruins~
+0 0 15090
+D1
+~
+ruins~
+0 0 15092
+S
+#15092
+Ruins~
+  The ruins dead end here, allowing you to exit only to the west.  A
+large black stone altar presides beside the eastern wall.  The altar
+seems to be the source of an odd humming sound.  The humming is rhythmic
+and low, like a lullaby...
+~
+0 32772 3
+D3
+~
+ruins~
+0 0 15091
+E
+black altar~
+Whatever the altar is made of, it appears
+to be rather resistant to decay and forest
+growth.  There is none of the signs of
+age, nor any vines, creepers, or even
+decay or debris upon the altar.~
+S
+#15093
+Out to Sea~
+  As the boat leaves the bay, it picks up speed, and you are on your way!
+~
+0 0 -1 30 15094 3 0 1
+S
+#15094
+On the Sea~
+  The boat fairly skims across the water as the land falls away and you
+are surrounded by water as far as the eye can see.
+~
+0 0 -1 30 15095 3 0 1
+S
+#15095
+Nearing Land~
+  The boat starts to slow as you sight land up ahead.  The cry of 'Land
+Ho!' is passed among the crew.
+~
+0 0 -1 30 15096 3 0 1
+S
+#15096
+Into the Bay~
+  The small boat enters a large bay filled with activity.  Many of the
+docks are already filled with ships.  Your boat slowly sidles up to an
+empty slot and docks.
+~
+0 0 -1 30 12110 3 0 1
+S
+#15097
+Docking Maneuvers~
+  The boat slides up to an empty dock to deposit its passengers before
+another run.
+~
+0 0 -1 32 15001 3 0 1
+S
+#15098
+Nearing Land~
+  The boat starts to slow as it nears land.  The tiny speck on the
+horizon has grown and grown, you now see that it is a full continent, not
+just a tiny island.
+~
+0 0 -1 32 15097 3 0 1
+S
+#15099
+Out to Sea~
+  As the boat speeds away from the bay, you find yourself surrounded by
+water, no land in sight in any direction.  Good thing no one has tampered
+with the compass...you haven't tampered with the compass have you?
+~
+0 0 -1 32 15098 3 0 1
+S
+#15100
+Leaving the Bay~
+  The boat begins to pick up speed as it leaves the bay.  Talk of sea
+monsters abound, it seems several have been sighted on the way to this
+mystical new continent.
+~
+0 0 -1 32 15099 3 0 1
+S
+#15101
+Small Boat~
+  This small boat is nearly ready to cast off.  You hear the excited crew
+talking about Freeholding.  If you don't wish to go, you better step off
+quick before being stranded on the boat...
+~
+0 4 -1 32 15100 3 0 1
+D1
+~
+~
+0 0 12110
+S
+#LAYOUT
+15000 1 882 273 932 323
+15001 1 880 370 930 420
+15002 1 880 570 930 620
+15003 1 860 676 910 726
+15004 1 857 747 907 797
+15005 1 856 825 906 875
+15006 1 858 896 908 946
+15007 1 733 1278 783 1328
+15008 1 731 1351 781 1401
+15009 1 808 270 858 320
+15010 1 790 744 840 794
+15011 1 787 823 837 873
+15012 1 653 1351 703 1401
+15013 1 721 270 771 320
+15014 1 721 356 771 406
+15015 1 721 439 771 489
+15016 1 722 590 772 640
+15017 1 723 742 773 792
+15018 1 723 818 773 868
+15019 1 575 989 625 1039
+15020 1 570 1065 620 1115
+15021 1 570 1183 620 1233
+15022 1 570 1352 620 1402
+15023 1 720 188 770 238
+15024 1 796 103 846 153
+15025 1 720 100 770 150
+15026 1 644 100 694 150
+15027 1 643 188 693 238
+15028 1 565 101 615 151
+15029 1 570 438 620 488
+15030 1 573 513 623 563
+15031 1 504 434 554 484
+15032 1 572 375 622 425
+15033 1 573 313 623 363
+15034 1 493 1184 543 1234
+15035 1 493 1261 543 1311
+15036 1 422 1186 472 1236
+15037 1 423 1264 473 1314
+15038 1 574 1507 624 1557
+15039 1 640 1435 690 1485
+15040 1 639 1510 689 1560
+15041 1 587 820 637 870
+15042 1 375 811 425 861
+15043 1 376 741 426 791
+15044 1 441 743 491 793
+15045 1 440 817 490 867
+15046 1 440 892 490 942
+15047 1 375 888 425 938
+15048 1 298 889 348 939
+15049 1 299 811 349 861
+15050 1 306 738 356 788
+15051 1 233 813 283 863
+15052 1 169 813 219 863
+15053 1 100 814 150 864
+15054 1 232 882 282 932
+15055 1 641 273 691 323
+15056 1 516 273 566 323
+15057 1 384 273 434 323
+15058 1 387 423 437 473
+15059 1 382 598 432 648
+15060 1 379 670 429 720
+15061 1 375 968 425 1018
+15062 1 375 1054 425 1104
+15063 1 375 1131 425 1181
+15064 1 372 1352 422 1402
+15065 1 451 1352 501 1402
+15066 1 512 1353 562 1403
+15067 1 485 596 535 646
+15068 1 618 599 668 649
+15069 1 441 1056 491 1106
+15070 1 503 1062 553 1112
+15071 1 288 596 338 646
+15072 1 170 599 220 649
+15073 1 170 702 220 752
+15074 1 266 1054 316 1104
+15075 1 170 1055 220 1105
+15076 1 169 883 219 933
+15077 1 369 1422 419 1472
+15078 1 299 1423 349 1473
+15079 1 233 1423 283 1473
+15080 1 166 1425 216 1475
+15081 1 166 1360 216 1410
+15082 1 165 1295 215 1345
+15083 1 232 1296 282 1346
+15084 1 232 1359 282 1409
+15085 1 303 1361 353 1411
+15086 1 512 1424 562 1474
+15087 1 513 1506 563 1556
+15088 1 451 1504 501 1554
+15089 1 450 1424 500 1474
+15090 1 450 1575 500 1625
+15091 1 513 1575 563 1625
+15092 1 515 1645 565 1695
+15093 1 961 574 1011 624
+15094 1 1040 643 1090 693
+15095 1 1109 730 1159 780
+15096 1 1161 812 1211 862
+15097 1 954 368 1004 418
+15098 1 1032 415 1082 465
+15099 1 1107 464 1157 514
+15100 1 1195 533 1245 583
+15101 1 1227 624 1277 674
+~
+#SHOPS
+#15027
+15008
+15009
+15010
+15012
+0
+1.2
+0.8
+8
+0
+0
+0
+0
+%s You can't sell what you ain't got.~
+%s I just ain't got it.~
+%s Try somebody who cares.~
+%s Sorry, but I just can't afford it right now.~
+%s Be nice if you had the cash, freak.~
+%s Here's %d gold for your trouble.~
+%s That'll be %d gold.~
+0
+0
+15027
+0
+15054
+8
+20
+0
+0
+#ZONE
+#15000
+Freeholding~
+15124 30 2
+* AUTHOR: Stormy aka Sandy Spitz
+*                      Freeholding is a port city that connects via Seaside by sea
+*                      To a continent (see Kitiara for details)
+*                      Room #1096 should connect to an empty place on the
+*                      Seaside docks (going to Seaside)
+*                      Room #1101 should be connected to an empty place on the
+*                      Seaside docks (departing to Freeholding)
+M 0     15022     4     15000    Tourist
+E 1     15005     99     5    flower shirt
+E 2     15006     99     7    khaki shorts
+M 0     15013     3     15001    Slave-man
+M 0     15016     6     15001    Warrior-man
+E 1     15003     99     16    spear
+E 2     15004     99     16    shield
+M 0     15013     3     15003    Slave-man
+M 0     15016     6     15004    Warrior-man
+E 1     15003     99     16    spear
+E 2     15004     99     16    shield
+M 0     15016     6     15004    Warrior-man
+E 1     15003     99     16    spear
+E 2     15004     99     16    shield
+M 0     15016     6     15006    Warrior-man
+E 1     15003     99     16    spear
+E 2     15004     99     16    shield
+M 0     15016     6     15006    Warrior-man
+E 1     15003     99     16    spear
+E 2     15004     99     16    shield
+M 0     15016     6     15008    Warrior-man
+E 1     15003     99     16    spear
+E 2     15004     99     16    shield
+M 0     15013     3     15009    Slave-man
+M 0     15017     3     15010    Warrior-woman
+E 1     15003     99     16    spear
+E 2     15004     99     17    shield
+M 0     15022     4     15010    Tourist
+E 1     15005     99     5    flower shirt
+E 2     15006     99     7    khaki shorts
+M 0     15014     2     15010    Slave-woman
+M 0     15017     3     15011    Warrior-woman
+E 1     15003     99     16    spear
+E 2     15004     99     17    shield
+M 0     15010     3     15013    Priest
+E 1     15002     99     16    ritual dagger
+M 0     15011     3     15014    Priestess
+E 1     15002     99     16    ritual dagger
+M 0     15010     3     15015    Priest
+E 1     15002     99     16    ritual dagger
+M 0     15014     2     15016    Slave-woman
+M 0     15022     4     15017    Tourist
+E 1     15005     99     5    flower shirt
+E 2     15006     99     7    khaki shorts
+M 0     15011     3     15019    Priestess
+E 1     15002     99     16    ritual dagger
+M 0     15017     3     15021    Warrior-woman
+E 1     15003     99     16    spear
+E 2     15004     99     17    shield
+M 0     15011     3     15022    Priestess
+E 1     15002     99     16    ritual dagger
+M 0     15022     4     15022    Tourist
+E 1     15005     99     5    flower shirt
+E 2     15006     99     7    khaki shorts
+D 0     15013     3     2    Door to Gov. house
+D 0     15023     1     2    Door from Gov house
+M 0     15018     1     15024    Govenor Tilly/zombie
+E 1     15013     99     2    sigil ring
+D 0     15015     0     1    Door to Dorin house
+D 0     15029     2     1    Door from Dorin house
+M 0     15019     3     15029    Servant
+M 0     15020     1     15030    Sir Dorin
+E 1     15012     99     3    silver cross neckchain
+M 0     15026     3     15032    Petitioner
+M 0     15019     3     15033    Servant
+D 0     15021     0     1    Door to embassy
+D 0     15034     2     1    Door from embassy
+M 0     15021     1     15034    Embassador
+M 0     15019     3     15035    Servant
+M 0     15005     2     15036    Scarlet Macaw
+M 0     15015     3     15037    Slave-child
+M 0     15008     2     15037    Peccary
+M 0     15008     2     15038    Peccary
+M 0     15030     1     15040    Feathered Snake
+M 0     15010     3     15041    Priest
+E 1     15002     99     16    ritual dagger
+M 0     15023     3     15041    Forester
+M 0     15003     1     15042    Statue-leopard
+M 0     15024     3     15042    Noble-woman
+E 1     15007     99     3    jade necklace
+M 0     15001     4     15043    Statue-warrior
+E 1     15000     99     16    stone spear
+M 0     15000     3     15045    Statue-high priestess
+M 0     15026     3     15046    Petitioner
+M 0     15023     3     15047    Forester
+M 0     15025     2     15047    Noble-man
+E 1     15014     99     3    gold torc
+M 0     15001     4     15048    Statue-warrior
+E 1     15000     99     16    stone spear
+M 0     15024     3     15049    Noble-woman
+E 1     15007     99     3    jade necklace
+M 0     15000     3     15050    Statue-high priestess
+M 0     15029     3     15050    Leopard
+M 0     15024     3     15051    Noble-woman
+E 1     15007     99     3    jade necklace
+M 0     15012     2     15053    High Priestess
+E 1     15003     99     16    spear
+E 2     15004     99     17    shield
+M 0     15027     1     15054    Bob, the shopkeeper
+M 0     15026     3     15054    Petitioner
+M 0     15006     2     15055    Snake
+M 0     15004     3     15055    Howler Monkey
+M 0     15001     4     15056    Statue-warrior
+E 1     15000     99     16    stone spear
+M 0     15005     2     15057    Scarlet Macaw
+M 0     15015     3     15057    Slave-child
+M 0     15025     2     15059    Noble-man
+E 1     15014     99     3    gold torc
+M 0     15023     3     15061    Forester
+M 0     15004     3     15063    Howler Monkey
+M 0     15004     3     15064    Howler Monkey
+M 0     15006     2     15065    Snake
+M 0     15007     1     15066    Plant
+M 0     15001     4     15067    Statue-warrior
+E 1     15000     99     16    stone spear
+M 0     15015     3     15069    Slave-child
+M 0     15002     2     15073    Statue-monkey
+M 0     15000     3     15074    Statue-high priestess
+M 0     15002     2     15076    Statue-monkey
+M 0     15009     8     15082    Giant Pigmy Dwarf
+E 1     15001     99     16    spear
+M 0     15009     8     15082    Giant Pigmy Dwarf
+E 1     15001     99     16    spear
+M 0     15009     8     15082    Giant Pigmy Dwarf
+E 1     15001     99     16    spear
+M 0     15009     8     15083    Giant Pigmy Dwarf
+E 1     15001     99     16    spear
+M 0     15009     8     15083    Giant Pigmy Dwarf
+E 1     15001     99     16    spear
+M 0     15009     8     15084    Giant Pigmy Dwarf
+E 1     15001     99     16    spear
+M 0     15028     1     15085    Voodoo
+E 1     15015     99     17    straw doll
+G 2     15016     1          brass key (gov house)
+M 0     15029     3     15087    Leopard
+M 0     15029     3     15090    Leopard
+M 0     15009     8     15089    Giant Pigmy Dwarf
+E 1     15001     99     16    spear
+M 0     15009     8     15089    Giant Pigmy Dwarf
+E 1     15001     99     16    spear
+S
