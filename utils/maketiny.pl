@@ -38,21 +38,24 @@ while(<>) {
 	print $base . ".are";
 
 	while (<AREA>) {
-	    if(/^#ROOMS$/) {
-	       &target(*OUTPUT, "$tinyworld.wld");
-	   }
-	    elsif(/^#MOBILES$/) {
-		  &target(*OUTPUT, "$tinyworld.mob");
-	      }
-	    elsif(/^#OBJECTS$/) {
-		  &target(*OUTPUT, "$tinyworld.obj");
-	      }
-	    elsif(/^#ZONE$/) {
-		  &target(*OUTPUT, "$tinyworld.zon");
-	      }
-	    elsif(/^#SHOPS$/) {
-		  &target(*OUTPUT, "$tinyworld.shp");
-	      }
+	    if(/^\#ROOMS$/) {
+		&target(*OUTPUT, "$tinyworld.wld");
+	    }
+	    elsif(/^\#MOBILES$/) {
+		&target(*OUTPUT, "$tinyworld.mob");
+	    }
+	    elsif(/^\#OBJECTS$/) {
+		&target(*OUTPUT, "$tinyworld.obj");
+	    }
+	    elsif(/^\#ZONE$/) {
+		&target(*OUTPUT, "$tinyworld.zon");
+	    }
+	    elsif(/^\#SHOPS$/) {
+		&target(*OUTPUT, "$tinyworld.shp");
+	    }
+	    elsif(/^\#LAYOUT$/) {
+		&target(*OUTPUT, "/dev/null");
+	    }
 	    elsif(!defined(OUTPUT)) {
 		print $_;
 	    } else {

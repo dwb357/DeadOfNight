@@ -31,4 +31,10 @@ foreach i ( $* )
 		echo '#SHOPS' >> $base.are
 		fgrep -v '$~' $base.shp >> $base.are
 	endif
+
+	if ( -r $base.ext && ! -z $base.ext ) then
+		fgrep -v '$~' $base.ext >> $base.are
+	endif
+
 end
+

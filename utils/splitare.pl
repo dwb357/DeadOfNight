@@ -24,6 +24,7 @@ sub splitare {
     unlink "$name.obj";
     unlink "$name.zon";
     unlink "$name.shp";
+    unlink "$name.ext";
 
     open AREA, $name . ".are" or die $name . ".are: $!\n";
 
@@ -45,6 +46,10 @@ sub splitare {
 	elsif(/^\#SHOPS$/) {
 	    &target(*OUTPUT, "$name.shp");
 	}
+	elsif(/^\#LAYOUT$/) {
+	    &target(*OUTPUT, "$name.ext");
+	    print OUTPUT "#LAYOUT\n";
+	}
 	elsif(!defined(OUTPUT)) {
 	    print $_;
 	} else {
@@ -61,6 +66,7 @@ sub splitare {
     &terminate(*OUTPUT, "$name.zon");
     &terminate(*OUTPUT, "$name.mob");
     &terminate(*OUTPUT, "$name.shp");
+    &terminate(*OUTPUT, "$name.ext");
 }
 
 foreach $file (@ARGV) {
