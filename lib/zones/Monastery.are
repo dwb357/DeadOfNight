@@ -722,16 +722,16 @@ D0
 7 17155 17171
 S
 #17174
-Outside the window~
-Well, you're now in midair with the ground rushing towards you. The
+Outside the Window~
+  Well, you're now in midair with the ground rushing towards you. The
 courtyard gets bigger and bigger and bigger......
 ~
 0 580 -1 32 17175 1 0
 S
 #17175
-A sickening crunch!~
-You hit the surface of the courtyard with a sickening crunch and slowly
-get your wits back. Looking about, you see....
+A Sickening Crunch!~
+  You hit the surface of the courtyard with a sickening crunch and slowly
+get your wits back.  Looking about, you see....
 ~
 0 580 -1 20 17151 1 0
 S
@@ -765,7 +765,7 @@ S
 ~
 #ZONE
 #17150
-The forgotten monastery~
+The Forgotten Monastery~
 17199 45 2
 * AUTHOR: Bhaal
 *                      Normal door lines added
