@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/10 09:59:29 $
-*  $Revision: 1.159 $
+*  $Date: 2002/12/10 21:04:20 $
+*  $Revision: 1.160 $
  */
 
 
@@ -1541,7 +1541,17 @@ int RacialAttackType (const char_data *ch) {
     }
 }
 
+inline void SetMinSkill(char_data* ch, int skill_no, int value)
+{
+    if(GET_SKILL(ch, skill_no) < value)
+	SET_SKILL(ch, skill_no, value);
+}
+
+
 void SetClassAttribs(char_data* ch) {
+    if (HasClass(ch, CLASS_WARRIOR))
+        SetMinSkill(ch, SKILL_COMPARE, 100);
+
     if (HasClass(ch, CLASS_PALADIN) && GET_MAX_LEVEL(ch) > 20)
         if (!IS_AFFECTED(ch, AFF_SENSE_AURA))
 	{
@@ -1595,11 +1605,6 @@ void AddWeaponsImmunities(char_data* ch, long bits) {
     }
 }
 
-inline void SetMinSkill(char_data* ch, int skill_no, int value)
-{
-    if(GET_SKILL(ch, skill_no) < value)
-	SET_SKILL(ch, skill_no, value);
-}
 
 inline void SetImmunity(char_data* ch, int value) {
     if(IS_SET(ch->mob_act, ACT_SHIFTER))

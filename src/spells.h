@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/11/25 02:47:17 $
-*  $Revision: 1.29 $
+*  $Date: 2002/01/18 15:54:52 $
+*  $Revision: 1.30 $
 ************************************************************************* */
 
 #ifndef SPELLS_H
@@ -285,6 +285,9 @@
 
 // new song added 1/4/99
 #define SONG_MANA		     240
+
+// add skill so compare is self documenting
+#define SKILL_COMPARE                241
 
 #define MAX_SKILLS		     300
 
