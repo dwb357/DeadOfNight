@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/22 22:32:48 $
-*  $Revision: 1.40 $
+*  $Date: 1999/11/22 22:36:26 $
+*  $Revision: 1.41 $
 */
 #include "config.h"
 
@@ -161,9 +161,9 @@ class song_affect : public affected_type
 public:
     // all the normal initialization fun and games
     song_affect(char_data* bard, char_data* victim,
-		      int duration, int skill, va_list args);
+		dword duration, int skill, va_list args);
     song_affect(char_data* bard, char_data* victim,
-		      int duration, int skill, ...);
+		      dword duration, int skill, ...);
 
     // oops, it timed out so we gotta nuke the affect
     virtual void	process(int now);
@@ -553,7 +553,7 @@ void bardic_event_t::process(int now)
 
 
 song_affect::song_affect(char_data* bard, char_data* victim,
-			 int duration, int skill, ...)
+			 dword duration, int skill, ...)
     : affected_type(victim, bard, SPELL_TYPE_SONG, skill,
 		    duration, 0, APPLY_LAST)
 {
@@ -564,7 +564,7 @@ song_affect::song_affect(char_data* bard, char_data* victim,
 }
 
 song_affect::song_affect(char_data* bard, char_data* victim,
-			 int duration, int skill, va_list args)
+			 dword duration, int skill, va_list args)
     : affected_type(victim, bard, SPELL_TYPE_SONG, skill,
 		    duration, 0, args) 
 {
@@ -1263,10 +1263,10 @@ class SPELL_CLASS(off_to_war) : public SongInfo
 		       obj_data *tar_obj) {
 	add_song_affect(ch,
 			victim,
-			PULSE_PER_MUD_HOUR * GET_MAX_LEVEL(ch),
+			PULSE_PER_MUD_HOUR * (GET_MAX_LEVEL(ch) + 4) / 5,
 			skill,
 			APPLY_AC, -10 - level, 0,
-			APPLY_HND, (level + 9) / 10, 0,
+			APPLY_HITNDAM, (level + 9) / 10, 0,
 			APPLY_LAST);
     }
 };
