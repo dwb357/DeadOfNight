@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/04/10 11:01:04 $
-*  $Revision: 1.179 $
+*  $Date: 2003/04/10 12:32:19 $
+*  $Revision: 1.180 $
 ************************************************************************* */
 
 #include "system.h"
@@ -348,7 +348,7 @@ void spell_light (SPELL_ARGS) {
         MakeAffect(ch, rp, SPELL_TYPE_SPELL, SPELL_LIGHT, 0, 5,
 		   APPLY_LIGHT, 100, 0, APPLY_LAST);
     } else {
-	if(NULL != (obj = make_object(BALL_OF_LIGHT, VIRTUAL)))
+	if(NULL == (obj = make_object(BALL_OF_LIGHT, VIRTUAL)))
 	{
             log ("screwup in create light spell.");
             send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
@@ -398,7 +398,7 @@ void spell_darkness (SPELL_ARGS) {
 		   APPLY_LIGHT, -100, 0,
 		   APPLY_LAST);
     } else {
-        if (NULL != (obj = make_object(BALL_OF_DARK, VIRTUAL)))
+        if (NULL == (obj = make_object(BALL_OF_DARK, VIRTUAL)))
 	{
             log ("screwup in create light spell.");
             send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
