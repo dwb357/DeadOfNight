@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/01/16 05:05:49 $
-*  $Revision: 1.73 $
+*  $Date: 1997/03/08 04:47:33 $
+*  $Revision: 1.74 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1431,146 +1431,158 @@ void do_exits(struct char_data *ch, char *argument, int)
 
 void do_score(struct char_data *ch, char *argument, int)
 {
-  struct time_info_data playing_time;
+    int i;
+    bool show;
+    struct time_info_data playing_time;
  
-  if(IS_SET(ch->mob_act, ACT_IT)) {
-      print_ch(ch, "%sYou are IT!%s  Tag someone!\n\r", 
-	       UseColor(ch, ANSI_VIOLET), UseColor(ch, ANSI_NORMAL));
-  }
+    if(IS_SET(ch->mob_act, ACT_IT)) {
+	print_ch(ch, "%sYou are IT!%s  Tag someone!\n\r", 
+		 UseColor(ch, ANSI_VIOLET), UseColor(ch, ANSI_NORMAL));
+    }
 
-  print_ch(ch, "You are %d years old.%s\n\r", 
-	   GET_AGE(ch),
-	   ((age(ch).month == 0 && age(ch).day == 0) ?
-	    " It's your birthday today." : ""));
+    print_ch(ch, "You are %d years old.%s\n\r", 
+	     GET_AGE(ch),
+	     ((age(ch).month == 0 && age(ch).day == 0) ?
+	      " It's your birthday today." : ""));
   
-  if (!IS_IMMORTAL(ch) && !IS_NPC(ch)) {
-    if (GET_COND(ch,DRUNK)>10)
-      send_to_char("You are intoxicated.\n\r", ch);
-    if ((GET_COND(ch,FULL)<2) && (GET_COND(ch,FULL) != -1))
-      send_to_char("You are hungry...\n\r", ch);
-    if ((GET_COND(ch,THIRST)<2) && (GET_COND(ch,THIRST) != -1))
-      send_to_char("You are thirsty...\n\r", ch);
-  }
+    if (!IS_IMMORTAL(ch) && !IS_NPC(ch)) {
+	if (GET_COND(ch,DRUNK)>10)
+	    send_to_char("You are intoxicated.\n\r", ch);
+	if ((GET_COND(ch,FULL)<2) && (GET_COND(ch,FULL) != -1))
+	    send_to_char("You are hungry...\n\r", ch);
+	if ((GET_COND(ch,THIRST)<2) && (GET_COND(ch,THIRST) != -1))
+	    send_to_char("You are thirsty...\n\r", ch);
+    }
   
-  print_ch(ch, 
-	  "You have %d(%d) hit, %d(%d) mana and %d(%d) movement points.\n\r",
-	  GET_HIT(ch),GET_MAX_HIT(ch),
-	  GET_MANA(ch),GET_MAX_MANA(ch),
-	  GET_MOVE(ch),GET_MAX_MOVE(ch));
+    print_ch(ch, 
+	     "You have %d(%d) hit, %d(%d) mana and %d(%d) movement.\n\r",
+	     GET_HIT(ch),GET_MAX_HIT(ch),
+	     GET_MANA(ch),GET_MAX_MANA(ch),
+	     GET_MOVE(ch),GET_MAX_MOVE(ch));
   
-  print_ch(ch, "Your alignment (-1000 : +1000): %d.\n\r", GET_ALIGNMENT(ch));
-  if(GET_CHOSEN_ALIGNMENT(ch) > 350)
-      send_to_char("You have chosen to be a minion of goodness.\n\r", ch);
-  else if (GET_CHOSEN_ALIGNMENT(ch) < -350)
-      send_to_char("You have chosen to be a minion of evil.\n\r", ch);
-  else
-      send_to_char("You have chosen to be a minion of neutrality.\n\r", ch);
+    print_ch(ch, "Your alignment (-1000 : +1000): %d.\n\r", GET_ALIGNMENT(ch));
+    if(GET_CHOSEN_ALIGNMENT(ch) > 350)
+	send_to_char("You have chosen to be a minion of goodness.\n\r", ch);
+    else if (GET_CHOSEN_ALIGNMENT(ch) < -350)
+	send_to_char("You have chosen to be a minion of evil.\n\r", ch);
+    else
+	send_to_char("You have chosen to be a minion of neutrality.\n\r", ch);
 
-  print_ch(ch, "You have scored %ld exp, and have %ld gold coins.\n\r",
-	   GET_EXP(ch),GET_GOLD(ch));
+    print_ch(ch, "You have scored %ld exp, and have %ld gold coins.\n\r",
+	     GET_EXP(ch),GET_GOLD(ch));
 
-  if(!IS_NPC(ch) || !IS_SET(ch->mob_act, ACT_POLYSELF)){
-      print_ch(ch, "You are a member of the %s race.\n\r",
-	       race_info[GET_RACE(ch)].name);
-  }
+    if(!IS_NPC(ch) || !IS_SET(ch->mob_act, ACT_POLYSELF)){
+	print_ch(ch, "You are a member of the %s race.\n\r",
+		 race_info[GET_RACE(ch)].name);
+    }
 
-  send_to_char("Levels:  ", ch);
-  if(GET_LEVEL(ch,MAGE_LEVEL_IND)>0)
-    print_ch(ch, "Ma:%2d ",GET_LEVEL(ch,MAGE_LEVEL_IND));
-  if(GET_LEVEL(ch,CLERIC_LEVEL_IND)>0)
-    print_ch(ch, "Cl:%2d ",GET_LEVEL(ch,CLERIC_LEVEL_IND));
-  if(GET_LEVEL(ch,WARRIOR_LEVEL_IND)>0)
-    print_ch(ch, "Wa:%2d ",GET_LEVEL(ch,WARRIOR_LEVEL_IND));
-  if(GET_LEVEL(ch,THIEF_LEVEL_IND)>0)
-    print_ch(ch, "Th:%2d ",GET_LEVEL(ch,THIEF_LEVEL_IND));
-  if(GET_LEVEL(ch,PALADIN_LEVEL_IND)>0)
-    print_ch(ch, "Pa:%2d ",GET_LEVEL(ch,PALADIN_LEVEL_IND));
-  if(GET_LEVEL(ch,DRUID_LEVEL_IND)>0)
-    print_ch(ch, "Dr:%2d ",GET_LEVEL(ch,DRUID_LEVEL_IND));
-  if(GET_LEVEL(ch,PSI_LEVEL_IND)>0)
-    print_ch(ch, "Ps:%2d ",GET_LEVEL(ch,PSI_LEVEL_IND));
-  if(GET_LEVEL(ch,RANGER_LEVEL_IND)>0)
-    print_ch(ch, "Ra:%2d ",GET_LEVEL(ch,RANGER_LEVEL_IND));
-  if(GET_LEVEL(ch,SHIFTER_LEVEL_IND)>0)
-    print_ch(ch, "Sh:%2d ",GET_LEVEL(ch,SHIFTER_LEVEL_IND));
-  if(GET_LEVEL(ch,BARD_LEVEL_IND)>0)
-    print_ch(ch, "Ba:%2d ",GET_LEVEL(ch,BARD_LEVEL_IND));
-  send_to_char("\n\r",ch);
+    send_to_char("Levels:  ", ch);
+    if(GET_LEVEL(ch,MAGE_LEVEL_IND)>0)
+	print_ch(ch, "Ma:%2d ",GET_LEVEL(ch,MAGE_LEVEL_IND));
+    if(GET_LEVEL(ch,CLERIC_LEVEL_IND)>0)
+	print_ch(ch, "Cl:%2d ",GET_LEVEL(ch,CLERIC_LEVEL_IND));
+    if(GET_LEVEL(ch,WARRIOR_LEVEL_IND)>0)
+	print_ch(ch, "Wa:%2d ",GET_LEVEL(ch,WARRIOR_LEVEL_IND));
+    if(GET_LEVEL(ch,THIEF_LEVEL_IND)>0)
+	print_ch(ch, "Th:%2d ",GET_LEVEL(ch,THIEF_LEVEL_IND));
+    if(GET_LEVEL(ch,PALADIN_LEVEL_IND)>0)
+	print_ch(ch, "Pa:%2d ",GET_LEVEL(ch,PALADIN_LEVEL_IND));
+    if(GET_LEVEL(ch,DRUID_LEVEL_IND)>0)
+	print_ch(ch, "Dr:%2d ",GET_LEVEL(ch,DRUID_LEVEL_IND));
+    if(GET_LEVEL(ch,PSI_LEVEL_IND)>0)
+	print_ch(ch, "Ps:%2d ",GET_LEVEL(ch,PSI_LEVEL_IND));
+    if(GET_LEVEL(ch,RANGER_LEVEL_IND)>0)
+	print_ch(ch, "Ra:%2d ",GET_LEVEL(ch,RANGER_LEVEL_IND));
+    if(GET_LEVEL(ch,SHIFTER_LEVEL_IND)>0)
+	print_ch(ch, "Sh:%2d ",GET_LEVEL(ch,SHIFTER_LEVEL_IND));
+    if(GET_LEVEL(ch,BARD_LEVEL_IND)>0)
+	print_ch(ch, "Ba:%2d ",GET_LEVEL(ch,BARD_LEVEL_IND));
+    send_to_char("\n\r",ch);
 
-  send_to_char("Maxes:   ", ch);
-  if(GET_LEVEL(ch,MAGE_LEVEL_IND)>0)
-    print_ch(ch, "Ma:%2d ",GET_HIGH_LEVEL(ch,MAGE_LEVEL_IND));
-  if(GET_LEVEL(ch,CLERIC_LEVEL_IND)>0)
-    print_ch(ch, "Cl:%2d ",GET_HIGH_LEVEL(ch,CLERIC_LEVEL_IND));
-  if(GET_LEVEL(ch,WARRIOR_LEVEL_IND)>0)
-    print_ch(ch, "Wa:%2d ",GET_HIGH_LEVEL(ch,WARRIOR_LEVEL_IND));
-  if(GET_LEVEL(ch,THIEF_LEVEL_IND)>0)
-    print_ch(ch, "Th:%2d ",GET_HIGH_LEVEL(ch,THIEF_LEVEL_IND));
-  if(GET_LEVEL(ch,PALADIN_LEVEL_IND)>0)
-    print_ch(ch, "Pa:%2d ",GET_HIGH_LEVEL(ch,PALADIN_LEVEL_IND));
-  if(GET_LEVEL(ch,DRUID_LEVEL_IND)>0)
-    print_ch(ch, "Dr:%2d ",GET_HIGH_LEVEL(ch,DRUID_LEVEL_IND));
-  if(GET_LEVEL(ch,PSI_LEVEL_IND)>0)
-    print_ch(ch, "Ps:%2d ",GET_HIGH_LEVEL(ch,PSI_LEVEL_IND));
-  if(GET_LEVEL(ch,RANGER_LEVEL_IND)>0)
-    print_ch(ch, "Ra:%2d ",GET_HIGH_LEVEL(ch,RANGER_LEVEL_IND));
-  if(GET_LEVEL(ch,SHIFTER_LEVEL_IND)>0)
-    print_ch(ch, "Sh:%2d ",GET_HIGH_LEVEL(ch,SHIFTER_LEVEL_IND));
-  if(GET_LEVEL(ch,BARD_LEVEL_IND)>0)
-    print_ch(ch, "Ba:%2d ",GET_HIGH_LEVEL(ch,BARD_LEVEL_IND));
-  send_to_char("\n\r",ch);
+    for(i = 0, show = false ; i < MAX_LEVEL_IND ; ++i) {
+	if(GET_HIGH_LEVEL(ch, i) > GET_LEVEL(ch, i))
+	{
+	    show = true;
+	    break;
+	}
+    }
 
-  if(GET_TRUST(ch) == 0)
-  {
-      send_to_char("Experience points till next level:  ", ch);
+    if(show) {
+	send_to_char("Maxes:   ", ch);
+	if(GET_LEVEL(ch,MAGE_LEVEL_IND)>0)
+	    print_ch(ch, "Ma:%2d ",GET_HIGH_LEVEL(ch,MAGE_LEVEL_IND));
+	if(GET_LEVEL(ch,CLERIC_LEVEL_IND)>0)
+	    print_ch(ch, "Cl:%2d ",GET_HIGH_LEVEL(ch,CLERIC_LEVEL_IND));
+	if(GET_LEVEL(ch,WARRIOR_LEVEL_IND)>0)
+	    print_ch(ch, "Wa:%2d ",GET_HIGH_LEVEL(ch,WARRIOR_LEVEL_IND));
+	if(GET_LEVEL(ch,THIEF_LEVEL_IND)>0)
+	    print_ch(ch, "Th:%2d ",GET_HIGH_LEVEL(ch,THIEF_LEVEL_IND));
+	if(GET_LEVEL(ch,PALADIN_LEVEL_IND)>0)
+	    print_ch(ch, "Pa:%2d ",GET_HIGH_LEVEL(ch,PALADIN_LEVEL_IND));
+	if(GET_LEVEL(ch,DRUID_LEVEL_IND)>0)
+	    print_ch(ch, "Dr:%2d ",GET_HIGH_LEVEL(ch,DRUID_LEVEL_IND));
+	if(GET_LEVEL(ch,PSI_LEVEL_IND)>0)
+	    print_ch(ch, "Ps:%2d ",GET_HIGH_LEVEL(ch,PSI_LEVEL_IND));
+	if(GET_LEVEL(ch,RANGER_LEVEL_IND)>0)
+	    print_ch(ch, "Ra:%2d ",GET_HIGH_LEVEL(ch,RANGER_LEVEL_IND));
+	if(GET_LEVEL(ch,SHIFTER_LEVEL_IND)>0)
+	    print_ch(ch, "Sh:%2d ",GET_HIGH_LEVEL(ch,SHIFTER_LEVEL_IND));
+	if(GET_LEVEL(ch,BARD_LEVEL_IND)>0)
+	    print_ch(ch, "Ba:%2d ",GET_HIGH_LEVEL(ch,BARD_LEVEL_IND));
+	send_to_char("\n\r",ch);
+    }
+
+    if(GET_TRUST(ch) == 0)
+    {
+	send_to_char("Experience points till next level:  ", ch);
 
 #define SHOW_EXP_TO_LEVEL(name, idx) \
-      if(GET_LEVEL(ch,idx)>0) \
-      { \
-	    print_ch(ch, #name ":%ld  ", \
-		     EXP_TO_LEVEL(ch, GET_LEVEL(ch, idx) + 1) - GET_EXP(ch)); \
-      }
-  SHOW_EXP_TO_LEVEL(Ma, MAGE_LEVEL_IND);
-  SHOW_EXP_TO_LEVEL(Cl, CLERIC_LEVEL_IND);
-  SHOW_EXP_TO_LEVEL(Wa, WARRIOR_LEVEL_IND);
-  SHOW_EXP_TO_LEVEL(Th, THIEF_LEVEL_IND);
-  SHOW_EXP_TO_LEVEL(Pa, PALADIN_LEVEL_IND);
-  SHOW_EXP_TO_LEVEL(Dr, DRUID_LEVEL_IND);
-  SHOW_EXP_TO_LEVEL(Ps, PSI_LEVEL_IND);
-  SHOW_EXP_TO_LEVEL(Ra, RANGER_LEVEL_IND);
-  SHOW_EXP_TO_LEVEL(Sh, SHIFTER_LEVEL_IND);
-  SHOW_EXP_TO_LEVEL(Ba, BARD_LEVEL_IND);
+	if(GET_LEVEL(ch,idx)>0) \
+	    { \
+		  print_ch(ch, #name ":%ld  ", \
+			   EXP_TO_LEVEL(ch, GET_LEVEL(ch, idx) + 1) - GET_EXP(ch)); \
+											}
+	SHOW_EXP_TO_LEVEL(Ma, MAGE_LEVEL_IND);
+	SHOW_EXP_TO_LEVEL(Cl, CLERIC_LEVEL_IND);
+	SHOW_EXP_TO_LEVEL(Wa, WARRIOR_LEVEL_IND);
+	SHOW_EXP_TO_LEVEL(Th, THIEF_LEVEL_IND);
+	SHOW_EXP_TO_LEVEL(Pa, PALADIN_LEVEL_IND);
+	SHOW_EXP_TO_LEVEL(Dr, DRUID_LEVEL_IND);
+	SHOW_EXP_TO_LEVEL(Ps, PSI_LEVEL_IND);
+	SHOW_EXP_TO_LEVEL(Ra, RANGER_LEVEL_IND);
+	SHOW_EXP_TO_LEVEL(Sh, SHIFTER_LEVEL_IND);
+	SHOW_EXP_TO_LEVEL(Ba, BARD_LEVEL_IND);
 #undef SHOW_EXP_TO_LEVEL
 	  
-      send_to_char("\n\r", ch);
-  }
+	send_to_char("\n\r", ch);
+    }
   
-  print_ch(ch,"This ranks you as %s %s.\n\r", GET_NAME(ch), GET_TITLE(ch));
+    print_ch(ch,"This ranks you as %s %s.\n\r", GET_NAME(ch), GET_TITLE(ch));
   
-  playing_time = real_time_passed((time(0)-ch->logon) +
-				  ch->played, 0);
-  print_ch(ch,"You have been playing for %d days and %d hours.\n\r",
-	   playing_time.day,
-	   playing_time.hours);		
+    playing_time = real_time_passed((time(0)-ch->logon) +
+				    ch->played, 0);
+    print_ch(ch,"You have been playing for %d days and %d hours.\n\r",
+	     playing_time.day,
+	     playing_time.hours);		
   
-  switch(GET_POS(ch)) {
-  case POSITION_DEAD : 
-    send_to_char("You are DEAD!\n\r", ch); break;
-  case POSITION_MORTALLYW :
-    send_to_char("You are mortally wounded!, you should seek help!\n\r", ch); break;
-  case POSITION_INCAP : 
-    send_to_char("You are incapacitated, slowly fading away\n\r", ch); break;
-  case POSITION_STUNNED : 
-    send_to_char("You are stunned! You can't move\n\r", ch); break;
-  case POSITION_SLEEPING : 
-    send_to_char("You are sleeping.\n\r",ch); break;
-  case POSITION_RESTING  : 
-    send_to_char("You are resting.\n\r",ch); break;
-  case POSITION_SITTING  : 
-    send_to_char("You are sitting.\n\r",ch); break;
-  case POSITION_STANDING : 
-    send_to_char("You are standing.\n\r",ch); break;
-  }
+    switch(GET_POS(ch)) {
+    case POSITION_DEAD : 
+	send_to_char("You are DEAD!\n\r", ch); break;
+    case POSITION_MORTALLYW :
+	send_to_char("You are mortally wounded!, you should seek help!\n\r", ch); break;
+    case POSITION_INCAP : 
+	send_to_char("You are incapacitated, slowly fading away\n\r", ch); break;
+    case POSITION_STUNNED : 
+	send_to_char("You are stunned! You can't move\n\r", ch); break;
+    case POSITION_SLEEPING : 
+	send_to_char("You are sleeping.\n\r",ch); break;
+    case POSITION_RESTING  : 
+	send_to_char("You are resting.\n\r",ch); break;
+    case POSITION_SITTING  : 
+	send_to_char("You are sitting.\n\r",ch); break;
+    case POSITION_STANDING : 
+	send_to_char("You are standing.\n\r",ch); break;
+    }
   
 }
 

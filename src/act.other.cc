@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/01/16 03:41:17 $
-*  $Revision: 1.29 $
+*  $Date: 1997/03/16 02:29:41 $
+*  $Revision: 1.30 $
 ************************************************************************* */
 
 #include "config.h"
@@ -216,6 +216,9 @@ void do_quit(struct char_data *ch, char *argument, int cmd)
 	return;
     }
   
+    while(isspace(*argument))
+	argument++;
+
     if(strcmp(argument, "yes"))
     {
 	send_to_char("You might really want to rent at an inn.\n\r"
