@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:02:57 $
+*  $Revision: 1.52 $
 */
 
 #include "system.h"
@@ -271,4 +271,9 @@ CGuild* CGuild::FindGuild(int num) {
 
 int wilderness(char_data* in) {
     return 0;
+}
+
+sstring_t ClassTitles(char_data *ch) 
+{
+    return sstring_t("");
 }
