@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/04/17 12:39:29 $
-*  $Revision: 1.168 $
+*  $Date: 2003/04/28 12:12:45 $
+*  $Revision: 1.169 $
  */
 
 
@@ -1555,7 +1555,7 @@ bool AutoSave(char_data* ch,
     if(!force && !ch->is_modified())
 	return true;
     
-    if(!silent)
+    if(!silent && CAN_SEE(ch, targ))
 	print_ch(ch, "Saving %s...\n\r", GET_NAME(targ).c_str());
 
     equip_align_update(ch);
@@ -1564,7 +1564,7 @@ bool AutoSave(char_data* ch,
     
     if(!SaveChar(ch, room, false))
     {
-	if(!silent)
+	if(!silent && CAN_SEE(ch, targ))
 	    print_ch(ch, "Save Failed: %s\n\r", GET_NAME(targ).c_str());
 
 	return false;
