@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/04 05:28:10 $
-*  $Revision: 1.120 $
+*  $Date: 1998/03/13 23:25:15 $
+*  $Revision: 1.121 $
 ************************************************************************* */
 
 #include "config.h"
@@ -304,7 +304,8 @@ void do_passwd(struct char_data *ch, char *argument, int cmdnum)
 {
    char name[MAX_INPUT_LENGTH], npasswd[MAX_INPUT_LENGTH];
    struct char_data* player;
-   
+   char* ptr;
+
    /*
     *  sets the specified user's password.
     */
@@ -314,9 +315,7 @@ void do_passwd(struct char_data *ch, char *argument, int cmdnum)
    /*
     *  get user's name:
     */
-   argument = one_argument(argument, name);
-   argument = one_argument(argument, npasswd);
-
+   half_chop(argument, name, npasswd);
 
    if(!*name && !*npasswd)
    {
@@ -373,6 +372,8 @@ void do_passwd(struct char_data *ch, char *argument, int cmdnum)
    /*
     *  encrypt new password.
     */
+   if((ptr = index(npasswd, ' ')) != NULL)
+       *ptr = '\0';
    if (!*npasswd || strlen(npasswd) > 10)
    {
        send_to_char("Illegal password\n\r", ch);

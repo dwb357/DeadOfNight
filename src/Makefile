@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/03/03 03:16:10 $
-#  $Revision: 1.57 $
+#  $Date: 1998/03/03 23:58:59 $
+#  $Revision: 1.58 $
 #
 
 #
@@ -19,22 +19,7 @@ CPPFLAGS	:=
 LDFLAGS		:= $(SYMBOLS) $(PROFILE)
 
 
-#
-# System dependent configuration
-#
-## use below for PH/UX
-#SYS_HEADER = s-hpux.h
-
-## use below for A/UX
-#SYS_HEADER = s-aux.h
-
-## use below for Sun Sparc
-#SYS_HEADER = s-sparc.h
-
-## for Vax running some ultrix or other...
-#SYS_HEADER = s-ultrix.h
-
-## for PC running some linux
+## for PC running RedHat Linux 5.0 (with glibc2)
 OTHER_CFLAGS	+= -m486 
 SYS_HEADER	= s-linux.h
 SYS_LDFLAGS	=
