@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/18 05:02:43 $
-*  $Revision: 1.59 $
+*  $Date: 1998/07/23 04:21:20 $
+*  $Revision: 1.60 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1404,6 +1404,6 @@ const struct attack_hit_type attack_hit_text[] =
     {"pierce", "pierces"},	/* TYPE_PIERCE   */
     {"impale", "impales"},	/* TYPE_RANGEWEAPON */
     {"spear",  "spears"},	// TYPE_SPEAR
-    {"hit",    "hit"}		/* TYPE_HIT      */
+    {"hit",    "hits"}		/* TYPE_HIT      */
 };
 

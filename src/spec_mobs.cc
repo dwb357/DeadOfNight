@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/23 04:02:43 $
-*  $Revision: 1.83 $
+*  $Date: 1998/07/23 04:03:33 $
+*  $Revision: 1.84 $
 */
 
 #include "config.h"
@@ -3254,7 +3254,7 @@ int earth_elemental(struct char_data* targ, struct char_data *ch,
 	return (TRUE);
     }
 
-    act("$n draws upon its abilities and ulneashes an earthquake!",
+    act("$n draws upon its abilities and unleashes an earthquake!",
 	TRUE,targ,0,0,TO_ROOM);
     
     int level = GET_MOB_LEVEL(targ);
