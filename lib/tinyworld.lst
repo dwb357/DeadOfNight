@@ -73,13 +73,13 @@ Prydain                          6676-6749
 Souk				 6750-6899
 Monk_Monastary			 6900-6949
 Thieves_Guild			 6950-7049
-clans				 7050-7149
 FortKalos			 7150-7185
 #Kelith				 7186-7320
 Astral_Plane			 7350-7449
 Orchard                          7450-7499
 Carnival                         7500-7549
-Unallocated                      7550-30999
+clans				 7600-7799
+Unallocated                      7800-30999
 Northern_Roads                  31000-31099
 Southern_Roads                  31100-33159
 system

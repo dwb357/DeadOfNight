@@ -1,5 +1,5 @@
 #ROOMS
-#7050
+#7600
 Brighly Lit Foyer~
   You're in a brightly lit corridor.  The path board room is to the
 north, while a hallway to the west leads further into the path house. 
@@ -9,19 +9,19 @@ Most of the southern wall is filled with a massive mural.
 D0
 ~
 ~
-0 0 7051
+0 0 7601
 D1
 ~
 ~
-0 0 7057
+0 0 7607
 D2
 ~
 ~
-0 0 7134
+0 0 7636
 D3
 ~
 ~
-0 0 7052
+0 0 7602
 E
 mural~
   The mural covers the southern wall with a collection of images.  Each
@@ -30,7 +30,7 @@ the wall and wonder if maybe someday you'll deserve the least corner of
 it.
 ~
 S
-#7051
+#7601
 Board Room~
   Not a sound can be heard in this room.
 ~
@@ -38,9 +38,9 @@ Board Room~
 D2
 ~
 ~
-0 0 7050
+0 0 7600
 S
-#7052
+#7602
 Corridor~
   This brightly lit corridor has doors to each direction.
 ~
@@ -48,21 +48,21 @@ Corridor~
 D0
 ~
 ~
-0 0 7138
+0 0 7640
 D1
 ~
 ~
-0 0 7050
+0 0 7600
 D2
 ~
 ~
-0 0 7055
+0 0 7605
 D3
 ~
 ~
-0 0 7054
+0 0 7604
 S
-#7053
+#7603
 Hospital~
   The smell of astringents fills the room.  None the less, the quiet,
 peaceful atmosphere makes you sure it's a wonderful place to relax.
@@ -71,9 +71,9 @@ peaceful atmosphere makes you sure it's a wonderful place to relax.
 D1
 ~
 ~
-0 0 7138
+0 0 7640
 S
-#7054
+#7604
 Jaymes' Office~
   This ornate office must certainly belong to an important and impressive
 individual.
@@ -82,15 +82,15 @@ individual.
 D1
 ~
 ~
-0 0 7052
+0 0 7602
 D3
 ~
 ~
-41 7050 7056
+41 7050 7606
 P
 House
 S
-#7055
+#7605
 Storage Room~
   This seems to be the guild main room for the storage of excess
 equipment.  You know from your internment lecture, that you should leave
@@ -100,13 +100,13 @@ any unneeded equipment here and feel free to take what of it you need.
 D0
 ~
 ~
-0 0 7052
+0 0 7602
 P
 donation
 P
 room_saver
 S
-#7056
+#7606
 Vault~
   This is the path's most secure vault.  Stored here are the most
 valuable of the path's belongings.
@@ -115,11 +115,11 @@ valuable of the path's belongings.
 D1
 ~
 ~
-33 7050 7054
+33 7050 7604
 P
 room_saver
 S
-#7057
+#7607
 Rose Garden~
   You stand in a beautiful rose garden.  Neatly trimmed rose bushes line
 the paths that meander through the garden.  A massive classical building
@@ -133,9 +133,9 @@ D1
 D3
 ~
 ~
-0 0 7050
+0 0 7600
 S
-#7070
+#7608
 The Mystic Bridge~
   Here you walk on a Bridge to what seems to be a castle.  You look at
 the Castle and see some runes on it?  The Castle looks a little
@@ -149,7 +149,7 @@ D0
 ~
 0 0 31083
 S
-#7080
+#7609
 Zombie Haters Anonymous Guild Hall~
   The Hall inspires a feeling of peace and tranquility in all who enter. 
 As your gaze wonders around the room you notice many paintings of high
@@ -164,9 +164,9 @@ D0
 D3
 ~
 ~
-0 0 7081
+0 0 7610
 S
-#7081
+#7610
 Donation Room~
   This is where members can leave equipment they would like to not be
 carrying around.  Also, this are is percieved as a donation room for
@@ -176,9 +176,9 @@ those who need it.
 D1
 ~
 ~
-0 0 7080
+0 0 7609
 S
-#7090
+#7611
 A Shaded Grove~
 description
 ~
@@ -190,9 +190,9 @@ D0
 D2
 ~
 ~
-0 -1 7091
+0 -1 7612
 S
-#7091
+#7612
 Mystic Courtyard~
 description
 ~
@@ -200,25 +200,25 @@ description
 D0
 ~
 ~
-0 -1 7090
+0 -1 7611
 D1
 ~
 ~
-0 -1 7093
+0 -1 7614
 D3
 ~
 ~
-0 -1 7092
+0 -1 7613
 D4
 ~
 ~
-0 -1 7094
+0 -1 7615
 D5
 ~
 ~
-0 -1 7095
+0 -1 7616
 S
-#7092
+#7613
 Barracks of the Mystic Knights~
 description
 ~
@@ -226,9 +226,9 @@ description
 D1
 ~
 ~
-0 -1 7091
+0 -1 7612
 S
-#7093
+#7614
 A Quiet Lounge~
 description
 ~
@@ -236,9 +236,9 @@ description
 D3
 ~
 ~
-0 -1 7091
+0 -1 7612
 S
-#7094
+#7615
 Library of the Mystics~
 description
 ~
@@ -246,9 +246,9 @@ description
 D5
 ~
 ~
-0 -1 7091
+0 -1 7612
 S
-#7095
+#7616
 A Vault~
 description
 ~
@@ -256,9 +256,9 @@ description
 D4
 ~
 ~
-0 -1 7091
+0 -1 7612
 S
-#7110
+#7617
 A Clearing~
   You enter a clearing in the woods.  Towering over you is a large statue
 of a man wearing a robe and pointy hat.  As you look more closely at the
@@ -273,15 +273,15 @@ D0
 D1
 ~
 ~
-0 0 7132
+0 0 7634
 D5
 ~
 trapdoor~
-63 0 7111
+63 0 7618
 P
 diablo_gate
 S
-#7111
+#7618
 Below the Statue~
   You enter a small cramped corridor.  It is very dark but you see some
 light coming from below you.  You feel an evil presence that sends a
@@ -291,15 +291,15 @@ shiver down your spine.
 D4
 ~
 trapdoor~
-1 0 7132
+1 0 7634
 D5
 You see a small stone room with two torches lighting it.  It appears to
 be some sort of checkpoint.  Are you sure you're supposed to be here?~
 The Diablo's Guard Room
 ~
-0 0 7112
+0 0 7619
 S
-#7112
+#7619
 The Diablo's Guard Room~
   You enter a small room that is lit by two torches on the wall.  The
 walls and ceiling appear to be stone.  It looks like some sort of check
@@ -310,13 +310,13 @@ sure you're supposed to be here?
 D0
 A large courtyard is north of here.~
 ~
-0 0 7113
+0 0 7620
 D4
 ~
 ~
-0 0 7111
+0 0 7618
 S
-#7113
+#7620
 A Small Courtyard~
   You've entered a small courtyard carved in the stone.  It is
 illuminated   with an eerie red light.  You smell something good coming
@@ -326,25 +326,25 @@ from the east.
 D0
 ~
 ~
-0 0 7121
+0 0 7623
 D1
 ~
 ~
-0 0 7119
+0 0 7621
 D2
 ~
 ~
-0 0 7112
+0 0 7619
 D3
 ~
 ~
-0 0 7120
+0 0 7622
 D5
 ~
 ~
-0 0 7140
+0 0 7642
 S
-#7119
+#7621
 The Bakery~
   The smell of freshly baked bread accosts you.  In front of you is a
 large case filled with bakery items.
@@ -353,9 +353,9 @@ large case filled with bakery items.
 D3
 ~
 ~
-0 0 7113
+0 0 7620
 S
-#7120
+#7622
 Kranar's Magic Shop~
   Kranar is here faithfully mixing potions.  You've heard that he is as
 old as the stone you stand on and wonder if his skills are still sharp.
@@ -364,9 +364,9 @@ old as the stone you stand on and wonder if his skills are still sharp.
 D1
 ~
 ~
-0 0 7113
+0 0 7620
 S
-#7121
+#7623
 Fountain Court~
   A large fountain stands in the middle of the courtyard.  It looks a lot
 like the statue out in the forest.
@@ -375,21 +375,21 @@ like the statue out in the forest.
 D0
 ~
 ~
-0 0 7124
+0 0 7626
 D1
 ~
 ~
-0 0 7122
+0 0 7624
 D2
 ~
 ~
-0 0 7113
+0 0 7620
 D3
 ~
 ~
-0 0 7123
+0 0 7625
 S
-#7122
+#7624
 Good Will~
   You've entered a shop that looks vaguely familiar.  A young man steps
 up to you and asks if you have any items you'd like to donate for the
@@ -399,9 +399,9 @@ less fortunate?
 D3
 ~
 ~
-0 0 7121
+0 0 7623
 S
-#7123
+#7625
 Diablo Bank and Trust~
   A very burly man stands at the counter counting money.  "WELL?  Did you
 need something or not?" he hollars.
@@ -410,15 +410,15 @@ need something or not?" he hollars.
 D1
 ~
 ~
-0 0 7121
+0 0 7623
 D3
 ~
 ~
-0 0 7130
+0 0 7632
 P
 bank
 S
-#7124
+#7626
 The Great Room~
   You enter a huge cavernous room.  The ceiling is carved into the stone
 above and is at least 50 feet over your head.  You are awed by the sheer
@@ -428,21 +428,21 @@ size of the room and wonder why it needs to be so large.
 D0
 ~
 ~
-0 0 7127
+0 0 7629
 D1
 ~
 ~
-0 0 7125
+0 0 7627
 D2
 ~
 ~
-0 0 7121
+0 0 7623
 D3
 ~
 ~
-0 0 7126
+0 0 7628
 S
-#7125
+#7627
 Lom's Spells~
   Lom hobbles around the room mumbling something about eye of newt.  Are
 you sure you want him to cast a spell for you?
@@ -451,9 +451,9 @@ you sure you want him to cast a spell for you?
 D3
 ~
 ~
-0 0 7124
+0 0 7626
 S
-#7126
+#7628
 Infirmary~
   Ah, you've come to the right place to nurse your wounds.  There are
 several healers scurrying about tending to the wounds of your fellow
@@ -463,9 +463,9 @@ clansmen.
 D1
 ~
 ~
-0 0 7124
+0 0 7626
 S
-#7127
+#7629
 The Devil's Brew~
   You've entered the local tavern.  Grab a stool and have a draft while
 you await your fellow clansmen.  To the west is Zifnab's office.
@@ -474,17 +474,17 @@ you await your fellow clansmen.  To the west is Zifnab's office.
 D1
 ~
 ~
-0 0 7128
+0 0 7630
 D2
 ~
 ~
-0 0 7124
+0 0 7626
 D3
 ~
 ~
-0 0 7129
+0 0 7631
 S
-#7128
+#7630
 Diablo's Bed and Breakfast~
   For such an evil place this looks like a nice place to spend the night.
 ~
@@ -492,17 +492,17 @@ Diablo's Bed and Breakfast~
 D0
 ~
 ~
-0 0 7131
+0 0 7633
 D2
 ~
 ~
-0 0 7133
+0 0 7635
 D3
 ~
 ~
-0 0 7127
+0 0 7629
 S
-#7129
+#7631
 Zifnab's Office~
   You enter a large office with a magnificant oaken desk.  It is
 cluttered with papers and other items.  It looks like Zifnab is busy
@@ -512,9 +512,9 @@ planning the future of the clan.
 D1
 ~
 ~
-0 0 7127
+0 0 7629
 S
-#7130
+#7632
 The Vault~
   You've entered a large vault.  It looks as though it's strong enough to
 save things even if the world crashed.
@@ -523,11 +523,11 @@ save things even if the world crashed.
 D1
 ~
 ~
-0 0 7123
+0 0 7625
 P
 room_saver
 S
-#7131
+#7633
 The Diablo Board Room~
   You've entered a very quiet room with a large black board on the wall.
 ~
@@ -535,9 +535,9 @@ The Diablo Board Room~
 D2
 ~
 ~
-0 0 7128
+0 0 7630
 S
-#7132
+#7634
 A Thicket of Bushes~
 You have wandered into a thicket of thorny bushes.  Curiously enough
 there appear to be lots of boot prints coming out of the thicket.
@@ -546,9 +546,9 @@ there appear to be lots of boot prints coming out of the thicket.
 D3
 ~
 ~
-0 0 7110
+0 0 7617
 S
-#7133
+#7635
 Diablo Player Board Room~
   You've entered a very quiet room.  A large board is on the wall.  It
 appears to have messages written on it.
@@ -557,9 +557,9 @@ appears to have messages written on it.
 D0
 ~
 ~
-0 0 7128
+0 0 7630
 S
-#7134
+#7636
 Hall of Commerce~
   This narrow corridor is packed with tiny shops.  The rush of varying
 sights, smells, and sounds is truly dizzying.
@@ -568,17 +568,17 @@ sights, smells, and sounds is truly dizzying.
 D0
 ~
 ~
-0 0 7050
+0 0 7600
 D1
 ~
 ~
-0 0 7136
+0 0 7638
 D3
 ~
 ~
-0 0 7135
+0 0 7637
 S
-#7135
+#7637
 Banfiz's Shop of Horrors~
   This small shop is dark and musty.  Musty old books line the shelves.
 ~
@@ -586,9 +586,9 @@ Banfiz's Shop of Horrors~
 D1
 ~
 ~
-0 0 7134
+0 0 7636
 S
-#7136
+#7638
 The Silver Rose~
   This bright cheery establishment seems to be a fine place to sit down,
 have a brew and a fine meal.  The stairs in the corner would seem to
@@ -598,13 +598,13 @@ promise available beds as well.
 D3
 ~
 ~
-0 0 7134
+0 0 7636
 D4
 ~
 ~
-0 0 7137
+0 0 7639
 S
-#7137
+#7639
 The Silver Rose Inn~
   As promised, this would seem to be a fine place to rent a bed and stay
 the night.
@@ -613,9 +613,9 @@ the night.
 D5
 ~
 ~
-0 0 7136
+0 0 7638
 S
-#7138
+#7640
 Chapel~
   This is a quiet and serene room, a quiet place to just take a break and
 contemplate the meaning of life and the vows you have taken.
@@ -624,17 +624,17 @@ contemplate the meaning of life and the vows you have taken.
 D1
 ~
 ~
-0 0 7139
+0 0 7641
 D2
 ~
 ~
-0 0 7052
+0 0 7602
 D3
 ~
 ~
-0 0 7053
+0 0 7603
 S
-#7139
+#7641
 Alcove~
   You stand in a small brightly lit alcove.  Out the colored window you
 can vaguely spy the rose garden.
@@ -643,9 +643,9 @@ can vaguely spy the rose garden.
 D3
 ~
 ~
-0 0 7138
+0 0 7640
 S
-#7140
+#7642
 Shifter's Lane~
 You enter a small dark room.  It smells bad and reminds you of the zoo. 
 You hear wimpering coming softly from around you.
@@ -654,21 +654,21 @@ You hear wimpering coming softly from around you.
 D0
 ~
 ~
-0 0 7141
+0 0 7643
 D1
 ~
 ~
-0 0 7143
+0 0 7645
 D2
 ~
 ~
-0 0 7142
+0 0 7644
 D4
 ~
 ~
-0 0 7113
+0 0 7620
 S
-#7141
+#7643
 A Cage~
 You enter a small dank cage.  It smells like hay and animal droppings.
 ~
@@ -676,9 +676,9 @@ You enter a small dank cage.  It smells like hay and animal droppings.
 D2
 ~
 ~
-0 0 7140
+0 0 7642
 S
-#7142
+#7644
 A Cage~
 You enter a small dank cage that smells like a barn.
 ~
@@ -686,9 +686,9 @@ You enter a small dank cage that smells like a barn.
 D0
 ~
 ~
-0 0 7140
+0 0 7642
 S
-#7143
+#7645
 A Cage~
 You enter a dark cage.  There is a wimpering coming from the corner.
 ~
@@ -696,10 +696,46 @@ You enter a dark cage.  There is a wimpering coming from the corner.
 D3
 ~
 ~
-0 0 7140
+0 0 7642
+S
+#7646
+Sherwood Chasm~
+Having climbed the stone you pause at a wondrous sight.  A chasm opens
+before you with a fallen log the only path across.  At the far side a
+large fellow with a mischievous grin invites you to cross.  The staff he
+idly twirls gives you pause.
+~
+0 0 4
+D3
+~
+~
+0 0 7647
+D5
+~
+~
+0 0 3003
+S
+#7647
+Sherwood Glade~
+Having passed Little John you enter a clearing in a little valley which
+has become a wonderful campsite.  Lounging about the campfire are a small
+band.  As they sit around the campfire some are eating, drinking, and you
+get the idea they spend hours lying about their mighty exploits.  The
+biggest liar seems to be an indolent fellow Robinhood.  You can hear him
+tell how he bested 12 dragons at once..  Ginni rolls her eyes and wonders
+if it ever ends.  A clear stream dances thru the glade.  A strongbox
+catches your eye.  One tree has a number of messages nailed to it.  As
+the trees cast their shadows over this merry glade even the stars seem to
+twinkle with laughter at this offbeat band of adventurers.
+~
+0 33488 4
+D1
+~
+~
+0 0 7646
 S
 #MOBILES
-#7050
+#7600
 solarian guard~
 The Solarian Guard~
 A Solarian Guard stands here, carefully checking credentials.~
@@ -714,7 +750,7 @@ P
 blocker
 P
 generic_paladin
-#7051
+#7601
 banfiz solarian~
 Banfiz~
 The mage Banfiz cheerily greets you.
@@ -731,7 +767,7 @@ P
 generic_mage
 P
 caster_for_hire
-#7052
+#7602
 solarian bartender~
 the bartender~
 A swarthy bartender is here.
@@ -747,7 +783,7 @@ P
 shop_keeper
 P
 generic_warrior
-#7053
+#7603
 solarian cleric~
 a cleric~
 A cleric in white robes stands beside a donation box.
@@ -766,7 +802,7 @@ P
 caster_for_hire
 P
 generic_cleric
-#7054
+#7604
 solarian receptionist brother henry~
 Brother Henry~
 Brother Henry is patiently awaiting your request.
@@ -780,7 +816,7 @@ most patient and helpful chap.
 6 6 1
 P
 receptionist
-#7080
+#7605
 guard zha van helsing~
 Van Helsing~
 Van Helsing stands here guarding the ZHA's from intruders.
@@ -792,7 +828,7 @@ Van Helsing stands here guarding the ZHA's from intruders.
 7 7 1
 P
 blocker
-#7110
+#7606
 lom~
 Lom~
 Lom hobbles about.~
@@ -810,7 +846,7 @@ generic_mage
 S
 What can I do for you?
 ~
-#7111
+#7607
 kranar~
 Kranar~
 A withered old man wanders about.~
@@ -822,7 +858,7 @@ A withered old man wanders about.~
 7 7 4 0 2048 0
 P
 shop_keeper
-#7112
+#7608
 baker~
 the baker~
 The Baker Stands here baking.~
@@ -834,7 +870,7 @@ The Baker Stands here baking.~
 7 7 4 0 2048 0
 P
 shop_keeper
-#7113
+#7609
 receptionist~
 the receptionist
 ~
@@ -848,7 +884,7 @@ A tall slender woman stands here talking to the guests.
 7 7 5 0 2048 0
 P
 receptionist
-#7114
+#7610
 bartender~
 the bartender~
 The bartender is pouring drinks for your fellow clansmen.
@@ -862,7 +898,7 @@ clansmen.
 7 7 5 0 2048 0
 P
 shop_keeper
-#7115
+#7611
 diablo guard~
 a Diablo guard~
 A huge Guard stands here asking for your identification.
@@ -877,7 +913,7 @@ P
 blocker
 S
 Let me see your papers.  NOW!~
-#7116
+#7612
 diablo watchman~
 a Diablo watchman~
 A Diablo watchman keeps an eye out for intruders.
@@ -891,7 +927,7 @@ you're glad you are a clan member and not an intruder.
 7 7 4 0 2048 0
 S
 Hello clansman.~
-#7117
+#7613
 diablo repair man~
 The Diablo repair man~
 The Diablo Repair man stands here repairing something.
@@ -909,7 +945,7 @@ P
 generic_warrior
 S
 Do you have anything you need repaired?~
-#7118
+#7614
 baby yellow dragon~
 a small yellow dragon~
 A very young yellow dragon is chained in the corner.
@@ -922,7 +958,7 @@ It is small and young and looks very scared to be here.
 8 8 1
 P
 BreathWeapon
-#7119
+#7615
 baby purple dragon~
 a purple dragon~
 A small purple dragon is cowering in the corner.
@@ -935,7 +971,7 @@ She looks scared to be here.
 8 8 2
 P
 BreathWeapon
-#7120
+#7616
 baby bronze dragon~
 a bronze dragon~
 A very small bronze dragon is chained to the wall.
@@ -948,8 +984,23 @@ You look at a small bronze dragon cowering in the corner.
 8 8 2
 P
 BreathWeapon
+#7617
+Large man Little John Guard~
+a large man~
+A large man stands here twirling a staff.
+~
+A burly fellow with a hearty laugh invites you to spar with him.
+~
+70 33587712 0 A 5
+50 -29 -29 50d8+1721 5d8+28
+0 0
+7 7 4 0 3072 0
+P
+blocker
+P
+generic_ranger
 #OBJECTS
-#7050
+#7600
 solarian key tiny~
 The Solarian Key~
 A tiny key is here on the ground.
@@ -958,7 +1009,7 @@ A tiny key is here on the ground.
 18 0 0 0
 0 0 0 0
 0 1 1
-#7051
+#7601
 fountain~
 fountain~
   There's an ornate marble fountain here.
@@ -969,7 +1020,7 @@ fountain~
 0 0 0
 P
 fountain
-#7052
+#7602
 board solarian~
 board~
 The solarian bulletin board dominates this silent room.
@@ -980,7 +1031,7 @@ The solarian bulletin board dominates this silent room.
 10000 0 0
 P
 board
-#7053
+#7603
 solarian rulebook volume book~
 rulebook~
 A large volume, bound in perfect, white leather rests on a stand.
@@ -1003,7 +1054,7 @@ self-defense or the strictest of circumstances.  Examples of
 circumstances which MIGHT be ruled justifiable are the protection of
 other innocents being unjustly persecuted.
 ~
-#7054
+#7604
 atm machine~
 atm machine~
 An ATM Machine is here, property of the Solarians.
@@ -1014,7 +1065,7 @@ An ATM Machine is here, property of the Solarians.
 1000 0 0
 P
 atm_machine
-#7055
+#7605
 ale~
 a mug of ale~
 A pewter mug full of ale.
@@ -1025,7 +1076,7 @@ A pewter mug full of ale.
 1 2 1
 L
 1
-#7056
+#7606
 barrel~
 a barrel~
 A barrel of water.
@@ -1036,7 +1087,7 @@ A barrel of water.
 20 100 1
 L
 1
-#7080
+#7607
 fountain zha zombie haters anonymous~
 the fountain~
 An ornate fountain gushes merrily here.
@@ -1052,7 +1103,7 @@ Donation will allow more items like it to be added.
 ~
 P
 fountain
-#7081
+#7608
 atm zha zombie haters anonymous~
 the atm machine~
 An atm machine awaits your transaction.
@@ -1067,7 +1118,7 @@ atm machine~
 ~
 P
 atm_machine
-#7090
+#7609
 fountain marble drink~
 a marble fountain~
 A marble dragon rests in a fountain, spitting water into the air.~
@@ -1081,7 +1132,7 @@ The dragon must have some sort of enchantment which pulls water from the
 pool and ejects it through the mouth of the dragon.~
 P
 fountain
-#7091
+#7610
 atm machine slots~
 ATM machine~
 A magical device is on the wall here, with slots for coins.~
@@ -1091,7 +1142,7 @@ A magical device is on the wall here, with slots for coins.~
 0 0 0
 P
 atm_machine
-#7110
+#7611
 black mages hat~
 a black pointy hat~
 A Black Pointy hat lies here.~
@@ -1105,7 +1156,7 @@ A
 9 10
 L
 20
-#7111
+#7612
 loaf bread~
 A loaf of bread~
 A loaf of bread sits here.
@@ -1116,7 +1167,7 @@ A loaf of bread sits here.
 1 10 5
 L
 1
-#7112
+#7613
 seed cake~
 A seed cake~
 A tasty seed cake has been left here.
@@ -1127,7 +1178,7 @@ A tasty seed cake has been left here.
 2 40 10
 L
 1
-#7113
+#7614
 danish pastry~
 A danish pastry~
 A small danish pastry sits here.
@@ -1138,7 +1189,7 @@ A small danish pastry sits here.
 0 5 3
 L
 1
-#7114
+#7615
 healing potion~
 A Potion of Healing~
 A vial with an international white and red label is here.
@@ -1149,7 +1200,7 @@ A vial with an international white and red label is here.
 1 4500 0
 L
 1
-#7115
+#7616
 staff purple black~
 A purple and black staff~
 A purple and black staff has been carelessly left here.
@@ -1162,7 +1213,7 @@ A
 30 74
 L
 15
-#7116
+#7617
 scroll recall~
 A scroll of recall~
 A scroll of recall is here on the ground.
@@ -1173,7 +1224,7 @@ A scroll of recall is here on the ground.
 1 3200 0
 L
 1
-#7118
+#7618
 Diablo Fountain~
 a fountain~
 A large fountain is here.
@@ -1184,7 +1235,7 @@ A large fountain is here.
 100000 0 0
 P
 fountain
-#7119
+#7619
 Diablo Clan board~
 a black board~
 A board labelled Zifnab's board is here.
@@ -1195,7 +1246,7 @@ A board labelled Zifnab's board is here.
 10000 0 0
 P
 board
-#7120
+#7620
 silky grey gloves~
 silky grey gloves~
 A pair of silky grey gloves is on the ground. 
@@ -1210,7 +1261,7 @@ A
 17 -20
 L
 20
-#7121
+#7621
 pint beer ~
 A Frosty Pint~
 You see a pint of dark beer.
@@ -1224,7 +1275,7 @@ pint guiness~
   It has a smooth white head on it.  You take a moment to carve a smiley
 face in the foam with your finger.
 ~
-#7122
+#7622
 shot glass whiskey~
 A crystal shot glass~
 A lovely shot glass with amber liquid sits on the bar.
@@ -1233,7 +1284,7 @@ A lovely shot glass with amber liquid sits on the bar.
 17 16 1 0
 1 1 5 0
 1 50 0
-#7123
+#7623
 diablo earring~
 a black ruby earring~
 A dark stone earring rests on the floor.
@@ -1246,7 +1297,7 @@ A
 29 16
 L
 15
-#7124
+#7624
 Diablo member board~
 ~
 A board labelled clan member to clan member is here.
@@ -1257,76 +1308,163 @@ A board labelled clan member to clan member is here.
 10000 0 0
 P
 board
+#7625
+Sherwood Strongbox~
+a strongbox~
+A strongbox is here for clan members finances.
+~
+~
+13 0 0 0
+0 0 0 0
+100000 0 0
+E
+strongbox~
+An open trunk with folks throwing in and taking out...that glint of gold
+is very inviting.
+~
+P
+atm_machine
+#7626
+Sherwood Stream~
+a stream~
+A stream dances through the glade.
+~
+~
+17 0 0 0
+0 0 0 0
+10000 0 0
+E
+stream~
+It's a stream, you might drink from it?  (PLEASWE take a bath
+downstream!).
+~
+P
+fountain
+#7627
+Sherwood tree board ~
+a tree~
+A tree is here with messages posted to it.
+~
+~
+24 0 0 0
+0 0 0 0
+1000 0 0
+E
+tree~
+Feel free to add your message, we even take bad jokes here.  :)
+~
+P
+board
+#7628
+sherwood earring~
+a dangling earring~
+You see s small earring with a crossed wand and an arrow inscribed on it.
+~
+~
+11 0 262145 0
+0 0 0 0
+0 0 0
+#7629
+Sherwood fire~
+a fire~
+A nice fire is centered in the campground.
+~
+use~
+13 0 0 0
+0 0 0 0
+100000 0 0
+E
+fire~
+You look into the dancing flames of the fire.
+~
+#7630
+wooden staff~
+a wooden staff~
+a long wooden staff has been left here.
+~
+~
+5 0 8193 0
+0 4 6 11
+10 5000 1000
+L
+25
 #ZONE
 #1
 Clan Halls~
-7149 10 2
+7799 10 2
 * solarian
-M 0 7050 2 7057		solarian clan guard
-M 0 7050 2 7057		solarian clan guard
-M 0 7051 1 7135		banfiz
-M 0 7052 1 7136		tavern keeper
-G 1 7055 1000 7052	ale
-G 2 7122 1000 7052	pint
-G 3 7056 1000 7052	barrel
-G 4 7111 1000 7052	loaf of bread
-G 5 7112 1000 7052	seed cake
-M 0 7053 1 7139		cleric
-M 0 7054 1 7137		cleric
-O 0 7051 1 7050		solarian fountain
-O 0 7052 1 7051		solarian board
-O 0 7053 1 7051		solarian rulebook
-O 0 7054 1 7050		solarian atm machine
-D 0 7056 1 2		lock vault door
-D 0 7054 3 2		lock vault door
+M 0 7600 2 7607		solarian clan guard
+M 0 7600 2 7607		solarian clan guard
+M 0 7601 1 7637		banfiz
+M 0 7602 1 7638		tavern keeper
+G 1 7605 1000 7052	ale
+G 2 7622 1000 7052	pint
+G 3 7606 1000 7052	barrel
+G 4 7612 1000 7052	loaf of bread
+G 5 7613 1000 7052	seed cake
+M 0 7603 1 7641		cleric
+M 0 7604 1 7639		cleric
+O 0 7601 1 7600		solarian fountain
+O 0 7602 1 7601		solarian board
+O 0 7603 1 7601		solarian rulebook
+O 0 7604 1 7600		solarian atm machine
+D 0 7606 1 2		lock vault door
+D 0 7604 3 2		lock vault door
 * zha
-M 0 7080 1 7080		zha guard
-O 0 7080 1 7080		zha fountain
-O 0 7081 1 7080		zha atm machine
+M 0 7605 1 7609		zha guard
+O 0 7607 1 7609		zha fountain
+O 0 7608 1 7609		zha atm machine
 * mystics
-O 0 7090 1 7091		mystic fountain
-O 0 7091 1 7095		mystic atm machine
+O 0 7609 1 7612		mystic fountain
+O 0 7610 1 7616		mystic atm machine
 * diablos
-M 0 7110 1 7125
-M 0 7111 1 7120
-G 1 7110 1000 7111
-G 2 7114 1000 7111
-G 3 7115 1000 7111
-G 4 7116 1000 7111
-G 5 7120 1000 7111
-M 0 7112 1 7119
-G 1 7111 1000 7112
-G 2 7112 1000 7112
-G 3 7113 1000 7112
-M 0 7113 1 7128
-M 0 7114 1 7127         ; Diablo Bartender
-G 1 7121 1000 7124      ; Diablo pint
-G 2 7122 1000 7124      ; Diablo shot
-O 0 7124 1 7133         ; Diablo player board.
-O 0 7119 1 7131         ; Diablo clan board.
-M 0 7115 2 7112
-E 1 7120 1000 9
-M 0 7115 2 7112
-E 1 7120 1000 9
-M 0 7116 4 7121
-E 1 7120 1000 9
-M 0 7116 4 7124
-E 1 7120 1000 9
-M 0 7116 4 7124
-E 1 7120 1000 9
-M 0 7117 1 7124
-O 0 7118 1 7121			fountain
-M 0 7118 1 7141
-M 0 7119 1 7142
-M 0 7120 1 7143
+M 0 7606 1 7627
+M 0 7607 1 7622
+G 1 7611 1000 7111
+G 2 7615 1000 7111
+G 3 7616 1000 7111
+G 4 7617 1000 7111
+G 5 7620 1000 7111
+M 0 7608 1 7621
+G 1 7612 1000 7112
+G 2 7613 1000 7112
+G 3 7614 1000 7112
+M 0 7609 1 7630
+M 0 7610 1 7629         ; Diablo Bartender
+G 1 7621 1000 7124      ; Diablo pint
+G 2 7622 1000 7124      ; Diablo shot
+O 0 7624 1 7635         ; Diablo player board.
+O 0 7619 1 7633         ; Diablo clan board.
+M 0 7611 2 7619
+E 1 7620 1000 9
+M 0 7611 2 7619
+E 1 7620 1000 9
+M 0 7612 4 7623
+E 1 7620 1000 9
+M 0 7612 4 7626
+E 1 7620 1000 9
+M 0 7612 4 7626
+E 1 7620 1000 9
+M 0 7613 1 7626
+O 0 7618 1 7623			fountain
+M 0 7614 1 7643
+M 0 7615 1 7644
+M 0 7616 1 7645
+* Sherwood
+M 0 7617 1 7646
+E 1 7630 1000 16
+O 0 7625 1 7647
+O 0 7626 1 7647
+O 0 7627 1 7647
+O 0 7629 1 7647
 S
 #SHOPS
-#7052
-7055
-7122
-7056
-7111
-7112
+#7602
+7605
+7622
+7606
+7612
+7613
 0.9
 1.1
 0
@@ -1343,19 +1481,19 @@ Thank you, %s.  Here's %d gold.~
 Here you are %s, that will be %d gold.~
 0
 0
-7052
+7602
 0
-7136
+7638
 8
 20
 0
 0
-#7111
-7116
-7114
-7120
-7115
-7110
+#7607
+7617
+7615
+7620
+7616
+7611
 0.5
 1.1
 4
@@ -1372,17 +1510,17 @@ I'll give you %d for that.~
 Here you go.  That will be %d.~
 0
 0
-7111
+7607
 0
-7120
+7622
 0
 23
 0
 0
-#7112
-7113
-7111
-7112
+#7608
+7614
+7612
+7613
 0
 0
 0.5
@@ -1401,16 +1539,16 @@ Thank you.  Here's %d.~
 That'll cost you %d.~
 0
 0
-7112
+7608
 0
-7119
+7621
 0
 23
 0
 0
-#7114
-7121
-7122
+#7610
+7621
+7622
 0
 0
 0
@@ -1430,9 +1568,9 @@ That will be %d coins.  Enjoy your purchase.~
 Thanks.~
 0
 0
-7114
+7610
 0
-7127
+7629
 0
 24
 0
