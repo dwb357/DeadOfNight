@@ -514,7 +514,7 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
         SET_BIT(ch->flags, PLR_THIEF);
         room_data* room = real_roomp(victim->in_room);
         const char* where = room ? room->name.c_str() : "nowhere";
-        print_log("%s noticed %s stealing from him at %s(%d) - flagged THIEF.",
+        print_log("%s noticed %s's attempted steal in room %s(%d) - flagged THIEF.",
                   GET_NAME(victim).c_str(), GET_NAME(ch).c_str(), 
                   where, victim->in_room);
     }
