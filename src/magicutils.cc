@@ -4,8 +4,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:03:50 $
-*  $Revision: 1.37 $
+*  $Date: 2002/10/22 02:00:18 $
+*  $Revision: 1.38 $
 */
 
 #include "system.h"
@@ -311,6 +311,12 @@ void identify(char_data* ch, obj_data* obj) {
                 snprintbit(aff->modifier, immunity_names, buf3,sizeof(buf3));
                 print_ch(ch, "    Affects: %s By %s\n\r", buf2, buf3);
                 break;
+
+	    case APPLY_RACIAL_WEAPON:
+		print_ch(ch, "    Racial Weapon: %s\n\r",
+			 race_info[aff->modifier].name);
+		break;
+
             case APPLY_SKILL:
                 applyspell=spell_by_number((aff->modifier>>16) & 0xffff);
                 if (applyspell)
