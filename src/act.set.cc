@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/16 07:15:30 $
-*  $Revision: 1.22 $
+*  $Date: 1996/11/30 06:02:02 $
+*  $Revision: 1.23 $
 */
 
 #include "config.h"
@@ -379,8 +379,8 @@ static void show_all_variables(struct char_data* ch,
     
     for(var = Variables ; var->name ; var++)
     {
-	if((GET_MAX_LEVEL(ch) >= var->level) ||
-	   (IS_GOD(ch) && (GET_TRUST(ch) >= var->trust)))
+	if((GET_MAX_LEVEL(ch) >= var->level) &&
+	   (GET_TRUST(ch) >= var->trust))
 	{
 	    width += show_variable(ch, vict, var);
 	    if(width < 40)
@@ -451,8 +451,8 @@ void do_mortal_set(struct char_data *ch, char *argument, int cmd)
     {
 	set_usage(ch, cmd);
     }
-    else if((GET_MAX_LEVEL(ch) < var->level) &&
-	    (!IS_GOD(ch) || (GET_TRUST(ch) < var->trust)))
+    else if((GET_MAX_LEVEL(ch) < var->level) ||
+	    (GET_TRUST(ch) < var->trust))
     {
 	send_to_char("Not yet shorty\n\r", ch);
     }
