@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/01/29 06:34:54 $
-*  $Revision: 1.40 $
+*  $Date: 1998/02/02 08:09:10 $
+*  $Revision: 1.41 $
 */
 #include "config.h"
 
@@ -713,6 +713,7 @@ public:
 	    }
 	}
 
+	delete this;
     }
 
 private:
