@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 20:36:07 $
-*  $Revision: 1.37 $
+*  $Date: 1999/06/06 21:25:04 $
+*  $Revision: 1.38 $
 */
 #include "config.h"
 
@@ -294,7 +294,8 @@ void do_berserk(struct char_data *ch, char *argument, int cmd)
     if (!can_do(ch, SKILL_BERSERK, FALSE))
 	return;
 
-    if(IS_AFFECTED(ch, AFF_BERSERK)) {
+    if(IS_AFFECTED(ch, AFF_BERSERK)) 
+    {
 	send_to_char("You are already berserk!\n\r", ch);
 	return;
     }
@@ -335,7 +336,7 @@ void do_berserk(struct char_data *ch, char *argument, int cmd)
 	use_move(ch, 10);
 	SET_BIT(ch->affected_by, AFF_BERSERK);
 	send_to_char("You go BERSERK!\n\r", ch);
-	act("$n's eyes glow madly, as he starts foaming at the mouth!",
+	act("$n's eyes glow madly, as $m starts foaming at the mouth!",
 	    TRUE,ch,0,0,TO_ROOM);
     }
 }
