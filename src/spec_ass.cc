@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/04/10 11:04:35 $
-*  $Revision: 1.93 $
+*  $Date: 2003/04/14 11:01:33 $
+*  $Revision: 1.94 $
 **************************************************************************/
 
 #include "system.h"
@@ -186,7 +186,7 @@ proc_assoc<obj_data>  obj_proc_associations[] = {
 };
 
 proc_assoc<room_data> room_proc_associations[] = {
-    MAKE_PROC(Donation, interestCommand),
+    MAKE_PROC(Donation, interestCommand | interestDropped),
     MAKE_PROC(House, interestCommand | interestInit | interestFree),
     MAKE_PROC(bank, interestCommand),
     MAKE_PROC(dump, interestCommand | interestLeft),
