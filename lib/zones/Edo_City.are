@@ -4,8 +4,8 @@ peasant~
 a peasant~
 A peasant keeps his eyes down as he hurries away.
 ~
-A low born farmer wearing rags about his thin form. A large staw hat
-shields his face from the sun. He glances about him briefly before
+A low born farmer wearing rags about his thin form.  A large staw hat
+shields his face from the sun.  He glances about him briefly before
 hurrying on to his task.
 ~
 192 0 0 A 2
@@ -59,7 +59,8 @@ geisha girl~
 a Geisha girl~
 A beautiful woman dressed in a flamboyant kimono stands here.
 ~
-A very pretty young lady isn't she? What she doing in a place like this??
+A very pretty young lady isn't she?  What she doing in a place like
+this??
 ~
 192 0 0 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -78,7 +79,7 @@ thief~
 a thief~
 A thief skulks in the crowds here.
 ~
-A weasley little man with beady eyes and sticky fingers. Better check
+A weasley little man with beady eyes and sticky fingers.  Better check
 your purse!
 ~
 100 524288 -1000 A 3
@@ -98,9 +99,9 @@ samurai warrior~
 a samurai~
 A proud Samurai stands here watching all with careful eyes.
 ~
-Stoic is set the brow of such a figure. He stands tall and proud, as
-sturdy as the mountain. The warrior keeps one hand on a finely made sword
-as if it was his very soul.
+Stoic is set the brow of such a figure.  He stands tall and proud, as
+sturdy as the mountain.  The warrior keeps one hand on a finely made
+sword as if it was his very soul.
 ~
 64 0 400 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -115,11 +116,11 @@ F
 
 ~
 #16231
-damiyo noble lord~
-a Damiyo~
+daimyo noble lord~
+a Daimyo~
 A noble lord walks past in splendant finery.
 ~
-His eyes are those of bored and too well-lived nobility. However, the
+His eyes are those of bored and too well-lived nobility.  However, the
 easy grip of his weapon proves he didn't get there by being overly nice.
 ~
 64 0 0 A 4
@@ -139,7 +140,7 @@ neko cat kitty~
 a cute Neko~
 A cute little kitty cat rubs against you.
 ~
-All silky soft fur and gentle innocent meows... Isn't it CUTE?
+All silky soft fur and gentle innocent meows...  Isn't it CUTE?
 ~
 192 0 1000 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -177,7 +178,7 @@ archer student~
 an archer~
 An archer student carries a bow here.
 ~
-A young female with a longbow. She performs her art with a trained and
+A young female with a longbow.  She performs her art with a trained and
 practiced eye, proving that her ability could be just as effective as the
 swords of warriors.
 ~
@@ -198,9 +199,9 @@ rikryu tea master~
 the tea master, Rikryu~
 The great tea master, Rikryu, contemplates his cup.
 ~
-A wizened man of solemn nature and peaceful calm. He slowly perfected the
-spiritual nature of tea into a respected art form. He is dressed well and
-neat, gazing upon you in simple curiousity. 
+A wizened man of solemn nature and peaceful calm.  He slowly perfected
+the spiritual nature of tea into a respected art form.  He is dressed
+well and neat, gazing upon you in simple curiousity. 
 ~
 66 0 1000 A 3
 45 -20 -20 45d8+1383 5d8+23
@@ -219,7 +220,7 @@ masamune weaponsmaster~
 the weaponsmaster Masamune~
 The legendary weaponsmaster designs a new sword.
 ~
-Muscles hardened from his endless labor, soot staining his brow. The
+Muscles hardened from his endless labor, soot staining his brow.  The
 great weaponsmaster, Masamune molds the finest steel into a weapon many
 say could cut through rock. 
 ~
@@ -244,7 +245,7 @@ Fuma, Lord of the Kabuki theatre rubs his hands greedily.
 ~
 Gaudily dressed and thin, he's a disgusting snake with a honey'd tongue.
 Dealing in people instead of goods, he has brought many families to
-shame. His shifting eyes watch carefully for any signs of danger. to his
+shame.  His shifting eyes watch carefully for any signs of danger. to his
 person or his money.
 ~
 198 0 0 A 3
@@ -262,7 +263,7 @@ taki magic mistress~
 Taki~
 Taki, the mistress of magic watches you here.
 ~
-A beautiful woman, whose long hair ends in beads that tinkle softly. Her
+A beautiful woman, whose long hair ends in beads that tinkle softly.  Her
 black, red and gold kimono drapes about her form... rustling gently with
 every gesture of her graceful hands.
 ~
@@ -284,9 +285,9 @@ Yagyu Munenori~
 The bushido master and trainer of samurai goes through his lessons.
 ~
 The shogun's imperial trainer, Munenori leads his school into greatness
-with wisdom and skill. A practical man, he is dressed simply to allow for
-freedom of movement, his garbs bearing the lotus symbol of the Shogun.
-Keen-eyed, he watches every movement you make for flaws.
+with wisdom and skill.  A practical man, he is dressed simply to allow
+for freedom of movement, his garbs bearing the lotus symbol of the
+Shogun.  Keen-eyed, he watches every movement you make for flaws.
 ~
 66 0 1000 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -323,7 +324,7 @@ a storyteller~
 A storyteller brilliantly weaves a stunning tale for the actors.
 ~
 Dressed completely in black, she sits in the shadows of the theatre so
-that the audience won't focus on her. She is completely engrossed with
+that the audience won't focus on her.  She is completely engrossed with
 her duty, as timing is everything.
 ~
 66 0 0 A 2
@@ -359,10 +360,10 @@ actor kabuki~
 a Kabuki actor~
 A Kabuki actor performs a daring tale for the audience.
 ~
-Talk about colors! You aren't sure of that is a human or a monster with
-his garishly painted face, masks, and brightly colored clothes. The actor
-says nothing but bounces about the stage in mock battles and tragic feats
-of honor.
+Talk about colors!  You aren't sure of that is a human or a monster with
+his garishly painted face, masks, and brightly colored clothes.  The
+actor says nothing but bounces about the stage in mock battles and tragic
+feats of honor.
 ~
 64 0 0 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -400,8 +401,8 @@ Ucchan~
 Lovely Ucchan prepares food with a BIG spatula!
 ~
 A young girl not more than seventeen with long black hair pulled into a
-ponytail. She runs the family shop and cooks for the tired workers and
-curious foreigners that come in off the streets. She smiles at you
+ponytail.  She runs the family shop and cooks for the tired workers and
+curious foreigners that come in off the streets.  She smiles at you
 perkily and asks for your order.
 ~
 66 0 0 A 3
@@ -421,7 +422,7 @@ reig man armorer~
 Reig~
 A burly man with a big hammer stands here.
 ~
-Reig's gruff mannerisms come from his harsh duty. The best armorer in
+Reig's gruff mannerisms come from his harsh duty.  The best armorer in
 town, he takes his work seriously, as it could mean the difference
 between life or death of a warrior.
 ~
@@ -442,8 +443,8 @@ overseer warehouse~
 the Overseer~
 The Overseer counts the crates of goods.
 ~
-Stern and gruff, he frowns constantly. His clothes are dirty and he reeks
-of fish and sweat. 
+Stern and gruff, he frowns constantly.  His clothes are dirty and he
+reeks of fish and sweat. 
 ~
 96 0 0 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -1010,8 +1011,8 @@ L
 #ROOMS
 #16225
 The Boat to Edo~
-     You stand upon a magnificent Dragon Ship that will take you across
-the seas to the exotic city of Edo. The sailors busy themselves preparing
+  You stand upon a magnificent Dragon Ship that will take you across the
+seas to the exotic city of Edo.  The sailors busy themselves preparing
 for the ship's departure.
 ~
 0 4 -1 30 16226 3 30 0
@@ -1022,15 +1023,15 @@ D1
 S
 #16226
 Cast Off!~
-     Your journey has begun. You spend the days talking with merchants
-and sailors on board the ship and they empart many tales of the priceless
+  Your journey has begun.  You spend the days talking with merchants and
+sailors on board the ship and they empart many tales of the priceless
 beauty of the Orient.
 ~
 0 4 -1 30 16227 3 30 0
 S
 #16227
 Smooth Sailing~
-     All about you is a landscape of endless blue. The gentle rocking of
+  All about you is a landscape of endless blue.  The gentle rocking of
 the ship soothes your spirit and you stand on the bow of the ship, hoping
 to be the first to catch sight of the jeweled city.
 ~
@@ -1038,18 +1039,18 @@ to be the first to catch sight of the jeweled city.
 S
 #16228
 Land Ho!~
-     The watchful eyes of the crew inform you that the city has been
-sighted and they will be reaching it very soon. You notice the passengers
+  The watchful eyes of the crew inform you that the city has been sighted
+and they will be reaching it very soon.  You notice the passengers
 gathering their things and you do the same.
 ~
 0 4 -1 30 16229 3 30 0
 S
 #16229
 The Docks~
-    The boat pulls into the docks and you step onto the Renown Island.
-The docks are bustling as travelers from all over the world exit their
-ships and start down the fabled road to Edo, jewel of the Orient.  Just
-to the south, a different boat is preparing for departure.
+  The boat pulls into the docks and you step onto the Renown Island.  The
+docks are bustling as travelers from all over the world exit their ships
+and start down the fabled road to Edo, jewel of the Orient.  Just to the
+south, a different boat is preparing for departure.
 ~
 0 0 1
 D0
@@ -1063,11 +1064,11 @@ south~
 S
 #16230
 Trade Route~
-    The long road stretches out from the bustling piers, firmly packed
-and hard from the trample of hundreds of feet upon it every day. The rows
-of foreign traders and city folk eventually merge into a sort of long
-line that drones with a multitude of languages. As you approach the city,
-the speech slowly evens out into that of the city's inhabitants.
+  The long road stretches out from the bustling piers, firmly packed and
+hard from the trample of hundreds of feet upon it every day.  The rows of
+foreign traders and city folk eventually merge into a sort of long line
+that drones with a multitude of languages.  As you approach the city, the
+speech slowly evens out into that of the city's inhabitants.
 ~
 0 0 1
 D0
@@ -1081,8 +1082,8 @@ south~
 S
 #16231
 Before the City Gates~
-    The great gates of Edo tower high above your head. They never close,
-seeing as business passes though them at all hours of the day and night.
+  The great gates of Edo tower high above your head.  They never close,
+seeing as business passes though them at all hours of the day and night. 
 Beyond the heads of those in front, you catch glimpses of the graceful
 designs of the buildings inside the city. 
 ~
@@ -1098,14 +1099,14 @@ south~
 S
 #16232
 Southern Gates~
-     The dirt road passes through a set of open gates where stern-faced
-guards check you over before admitting you with a wave. Suspicious
+  The dirt road passes through a set of open gates where stern-faced
+guards check you over before admitting you with a wave.  Suspicious
 glances play over the foreign clothing, but once inside you are immersed
-into a bustling metropolis. The archaic, yet traditionally elaborate
-designs of the buildings give homage to Gods and great heroes. The smells
-of new foods, sights of gaily clothed artisans, and din of many people
-assault your senses.  A monk in somber robes passes you by with a
-courteous bow. "Welcome to Edo."
+into a bustling metropolis.  The archaic, yet traditionally elaborate
+designs of the buildings give homage to Gods and great heroes.  The
+smells of new foods, sights of gaily clothed artisans, and din of many
+people assault your senses.  A monk in somber robes passes you by with a
+courteous bow.  "Welcome to Edo."
 ~
 0 0 1
 D0
@@ -1119,10 +1120,10 @@ south~
 S
 #16233
 Sakura and Kanji~
-    The imperial road of Sakura continues its northward run, breaking
-only to allow for the passage of Kanji Avenue, which runs from the east
-and west of here. Mostly seen are foreigners bringing trade and peasants
-or fisherman who carry their wares from the fields and lakes nearby.
+  The imperial road of Sakura continues its northward run, breaking only
+to allow for the passage of Kanji Avenue, which runs from the east and
+west of here.  Mostly seen are foreigners bringing trade and peasants or
+fisherman who carry their wares from the fields and lakes nearby.
 ~
 0 0 1
 D0
@@ -1144,12 +1145,12 @@ west~
 S
 #16234
 Sakura Road~
-     The air is flavored with the scent of cherry blossoms in bloom and
-the streets are forever crowded.  All about this imperial capital,
-merchants shout their wares to nobility and peasant alike.  Farmers cast
-down their eyes before the march of warriors, who in turn step aside for
-the horses of Lords in finery. Things done here hold firm to an old-style
-tradition. The militaristic efficiency of the city's works only give a
+  The air is flavored with the scent of cherry blossoms in bloom and the
+streets are forever crowded.  All about this imperial capital, merchants
+shout their wares to nobility and peasant alike.  Farmers cast down their
+eyes before the march of warriors, who in turn step aside for the horses
+of Lords in finery.  Things done here hold firm to an old-style
+tradition.  The militaristic efficiency of the city's works only give a
 testimony to the power of its Shogun Lord.
 ~
 0 0 1
@@ -1164,7 +1165,7 @@ south~
 S
 #16235
 Sakura Road~
-      The cherry scent of the streets is overthrown here by the delicious
+  The cherry scent of the streets is overthrown here by the delicious
 smell of meats and breads cooking nearby.  The streets are growing
 stuffier and the noise louder.  Just ahead you can see the riotous mass
 of the open market.
@@ -1189,10 +1190,10 @@ west~
 S
 #16236
 Central Square~
-     Here Sakura and Wisteria collide in a mosaic of activity. One must
-tread carefully as shadowy forms move through the overload of people. The
-noise is deafening to say the least, and nigh overwhelming as all the
-wares of the city are brought here to the open market. Foreigners come
+  Here Sakura and Wisteria collide in a mosaic of activity.  One must
+tread carefully as shadowy forms move through the overload of people. 
+The noise is deafening to say the least, and nigh overwhelming as all the
+wares of the city are brought here to the open market.  Foreigners come
 here to buy or trade, all overseen by the no-nonsense gaze of the
 ever-present Samurai.
 ~
@@ -1216,10 +1217,10 @@ west~
 S
 #16237
 Sakura Road~
-     The thinning crowds are mostly made up of servants who, venturing
-this far out of the castle, have come to seek some delicacy for their
-Lords. They move quickly in their hurry to fulfill their tasks, bypassing
-the groups of people traveling northward to the city's renowned inn.
+  The thinning crowds are mostly made up of servants who, venturing this
+far out of the castle, have come to seek some delicacy for their Lords. 
+They move quickly in their hurry to fulfill their tasks, bypassing the
+groups of people traveling northward to the city's renowned inn.
 ~
 0 0 1
 D0
@@ -1233,10 +1234,10 @@ south~
 S
 #16238
 Sakura Road~
-     The noise of the crowd takes on a more somber tone as the constant
-hum of ritual chanting drifts out of the nearby Shrine. Those who have
-come here are either interested in a good jar of sake at the inn or have
-come to send up prayers and wishes to the gods.
+  The noise of the crowd takes on a more somber tone as the constant hum
+of ritual chanting drifts out of the nearby Shrine.  Those who have come
+here are either interested in a good jar of sake at the inn or have come
+to send up prayers and wishes to the gods.
 ~
 0 0 1
 D0
@@ -1258,10 +1259,10 @@ west~
 S
 #16239
 Sakura and Ryuken~
-   The pleasure district of Ryuken Road intersects Sakura just before the
-palace.  All about this place roam the elite nobility. Since fights and
+  The pleasure district of Ryuken Road intersects Sakura just before the
+palace.  All about this place roam the elite nobility.  Since fights and
 bouts of honor are often called here, the Samurai are far more heavily
-present. Some rumors say that the shogun's gold passes far more readily
+present.  Some rumors say that the shogun's gold passes far more readily
 from his guards to these places than many would be willing to admit.
 ~
 0 0 0
@@ -1284,12 +1285,12 @@ west~
 S
 #16240
 Entrance to Edo Castle~
-   Standing before the wide steps that lead into the chosen palace of the
+  Standing before the wide steps that lead into the chosen palace of the
 Shogun Lord, you witness the gathered Samurai of renown and honor, for
-only the most elite can bear the emblem of the Shogun. The great palace
+only the most elite can bear the emblem of the Shogun.  The great palace
 towers above your head, the gilded tiles glittering in the sun. From a
 distance, the elegant, sweeping eaves and double tiers seemed almost
-delicate. But now that you are before it, the Castle seems impregnable.
+delicate.  But now that you are before it, the Castle seems impregnable.
 ~
 0 0 1
 D2
@@ -1299,11 +1300,11 @@ south~
 S
 #16241
 Wisteria Ave~
-      Not as fully crowded as the Central Square but no less noisy, these
-areas of the trade road are     frequented mostly by high-ranking
-warriors who need their armor repaired or have come to find new ones.
-Rather popular, it's echoed by the ever-incessant pounding of the hammer
-and the smell of oils and leather.
+  Not as fully crowded as the Central Square but no less noisy, these
+areas of the trade road are frequented mostly by high-ranking warriors
+who need their armor repaired or have come to find new ones.  Rather
+popular, it's echoed by the ever-incessant pounding of the hammer and the
+smell of oils and leather.
 ~
 0 0 1
 D0
@@ -1325,9 +1326,9 @@ west~
 S
 #16242
 Wisteria Ave~
-     Here the industrial road is getting closer to the main trade center.
+  Here the industrial road is getting closer to the main trade center. 
 The noise level is just starting to increase to a dull hum that sounds
-nearby. More peasants are seen in their hurry to reach the center of
+nearby.  More peasants are seen in their hurry to reach the center of
 town.
 ~
 0 0 1
@@ -1342,8 +1343,8 @@ west~
 S
 #16243
 Wisteria Ave~
-     The streets are very quiet and peaceful; pulled back as it is from
-the rush of crowds in the central market. Being near to the eastern wall,
+  The streets are very quiet and peaceful; pulled back as it is from the
+rush of crowds in the central market.  Being near to the eastern wall,
 there is not much here, though occasionally you will see a few shady
 individuals sulk about in the cracks between the buildings.
 ~
@@ -1359,7 +1360,7 @@ west~
 S
 #16244
 Eastern Wall and Wisteria~
-     The long trade road ends abruptly at the city's eastern wall. It is
+  The long trade road ends abruptly at the city's eastern wall.  It is
 quiet and dark here in the beginning of the alleyway and there is nothing
 of note here.  An iron grate is stuck in the street and seems to lead
 into the sewers.
@@ -1380,9 +1381,9 @@ west~
 S
 #16245
 Wisteria Ave~
-    Just past the great din of the central square, the steady sounds of
-the Weaponsmith in production drown out the hawk of merchants. Damiyo and
-Samurai warriors mill about here. Not very many peasants, except for the
+  Just past the great din of the central square, the steady sounds of the
+Weaponsmith in production drown out the hawk of merchants.  Daimyo and
+Samurai warriors mill about here.  Not very many peasants, except for the
 servants who run past, burdened under their heavy loads, and those whose
 simpler needs fall to the small store to the south.
 ~
@@ -1406,10 +1407,10 @@ west~
 S
 #16246
 Wisteria Ave~
-     The eternal sounds of work are just beginning here on the trade
-road's western edge. Even though it's just the outskirts, one can still
-smell the burning coals of forges and hear the distant pounds of hammers;
-a familiar scent and sound that marks the well known trade road.
+  The eternal sounds of work are just beginning here on the trade road's
+western edge.  Even though it's just the outskirts, one can still smell
+the burning coals of forges and hear the distant pounds of hammers; a
+familiar scent and sound that marks the well known trade road.
 ~
 0 0 1
 D1
@@ -1423,9 +1424,9 @@ west~
 S
 #16247
 Wisteria Ave~
-    It is quiet and the silence is both welcome and wary. Traversing the
+  It is quiet and the silence is both welcome and wary.  Traversing the
 city's industrial road, one can see workers, peasants, and nobility all
-heading for its center to the east. There are not many people and even
+heading for its center to the east.  There are not many people and even
 sparse Samurai in this area.
 ~
 0 0 1
@@ -1440,11 +1441,10 @@ west~
 S
 #16248
 Western Gate~
-     The sturdy gates of Edo's western entrance do not have as many
-Samurai as the others. Those few who venture into the city this way are
-usually bedraggled and tired from the trip over the mountains. The few
-guards who wander about here talk amongst themselves; bored by the
-inactivity.
+  The sturdy gates of Edo's western entrance do not have as many Samurai
+as the others.  Those few who venture into the city this way are usually
+bedraggled and tired from the trip over the mountains.  The few guards
+who wander about here talk amongst themselves; bored by the inactivity.
 ~
 0 0 0
 D0
@@ -1462,11 +1462,11 @@ east~
 S
 #16249
 Eastern Wall and Ryuken~
-     The most popular area of the city's entertainment district, this
-street is crowded with people coming and going. Some stand on the corner
-and chat a bit drunkenly. Most of the flow of traffic is headed south;
-among them are those who still look a tad too dignified even though they
-wear plain clothes.
+  The most popular area of the city's entertainment district, this street
+is crowded with people coming and going.  Some stand on the corner and
+chat a bit drunkenly.  Most of the flow of traffic is headed south; among
+them are those who still look a tad too dignified even though they wear
+plain clothes.
 ~
 0 0 1
 D2
@@ -1480,10 +1480,10 @@ west~
 S
 #16250
 Eastern Wall Road~
-    The silent emptiness of the alleyway suddenly explodes into a crowd
-of people!  Citizens and foreigners of all levels of birth have flocked
-into the area to visit the great Kabuki theatre stationed here. Loud
-sounds of laughter and occasional clapping are heard to the west.
+  The silent emptiness of the alleyway suddenly explodes into a crowd of
+people!  Citizens and foreigners of all levels of birth have flocked into
+the area to visit the great Kabuki theatre stationed here.  Loud sounds
+of laughter and occasional clapping are heard to the west.
 ~
 0 0 1
 D0
@@ -1501,8 +1501,8 @@ west~
 S
 #16251
 Eastern Wall Road~
-    This quiet alleyway is dark and peaceful. It runs along the East Side
-of the city, between the protective walls and the many buildings. Not
+  This quiet alleyway is dark and peaceful.  It runs along the East Side
+of the city, between the protective walls and the many buildings.  Not
 many people come here beyond the occasional patrol and those who dwell
 ever in shadow.
 ~
@@ -1518,10 +1518,10 @@ south~
 S
 #16252
 Eastern Wall Road~
-     This quiet alleyway is dark and peaceful. It runs along the East
-Side of the city, between the protective walls and the many buildings.
-Not many people come here beyond the occasional patrol and those who
-dwell ever in shadow.
+  This quiet alleyway is dark and peaceful.  It runs along the East Side
+of the city, between the protective walls and the many buildings.  Not
+many people come here beyond the occasional patrol and those who dwell
+ever in shadow.
 ~
 0 0 1
 D0
@@ -1535,10 +1535,10 @@ south~
 S
 #16253
 Eastern Wall Road~
-     This quiet alleyway is dark and peaceful. It runs along the East
-Side of the city, between the protective walls and the many buildings.
-Not many people come here beyond the occasional patrol and those who
-dwell ever in shadow.
+  This quiet alleyway is dark and peaceful.  It runs along the East Side
+of the city, between the protective walls and the many buildings.  Not
+many people come here beyond the occasional patrol and those who dwell
+ever in shadow.
 ~
 0 0 1
 D0
@@ -1552,8 +1552,8 @@ south~
 S
 #16254
 Eastern Wall and Kanji~
-     Here, where the walls cut around sharply and the alley ends, the
-road opens up onto the common labor trails. The whole area is filled with
+  Here, where the walls cut around sharply and the alley ends, the road
+opens up onto the common labor trails.  The whole area is filled with
 peasants and fishermen who bow under eternal work.
 ~
 0 0 1
@@ -1568,10 +1568,10 @@ west~
 S
 #16255
 Kanji Ave~
-     The stench of fish is overwhelming!  Up north is the warehouse.
-Loads of buckets of fish and other stuff are stored in there until
-they're shipped to the stores or to other lands. All the workers in this
-area are wearing cloths over their noses!
+  The stench of fish is overwhelming!  Up north is the warehouse.  Loads
+of buckets of fish and other stuff are stored in there until they're
+shipped to the stores or to other lands.  All the workers in this area
+are wearing cloths over their noses!
 ~
 0 0 1
 D0
@@ -1589,9 +1589,9 @@ west~
 S
 #16256
 Kanji Ave~
-     A cool, fresh breeze blows in here from the nearby lake. This is
-where most of the workers are clustered about as they transport their
-catch to the warehouse to the east.
+  A cool, fresh breeze blows in here from the nearby lake.  This is where
+most of the workers are clustered about as they transport their catch to
+the warehouse to the east.
 ~
 0 0 1
 D1
@@ -1605,7 +1605,7 @@ west~
 S
 #16257
 Kanji Ave~
-     The labor road continues on its heavily trodden run, supporting the
+  The labor road continues on its heavily trodden run, supporting the
 endless feet of workers and buyers that pass along its hard-packed
 surface.
 ~
@@ -1621,7 +1621,7 @@ west~
 S
 #16258
 Kanji Ave~
-     The labor road continues on its heavily trodden run, supporting the
+  The labor road continues on its heavily trodden run, supporting the
 endless feet of workers and buyers that pass along its hard-packed
 surface.
 ~
@@ -1637,7 +1637,7 @@ west~
 S
 #16259
 Kanji Ave~
-     The labor road continues on its heavily trodden run, supporting the
+  The labor road continues on its heavily trodden run, supporting the
 endless feet of workers and buyers that pass along its hard-packed
 surface.
 ~
@@ -1653,9 +1653,9 @@ west~
 S
 #16260
 Kanji Ave~
-     The labor road continues on its heavily trodden run, supporting the
+  The labor road continues on its heavily trodden run, supporting the
 endless feet of workers and buyers that pass along its hard-packed
-surface. The crowds of people are very thin here.
+surface.  The crowds of people are very thin here.
 ~
 0 0 0
 D1
@@ -1669,8 +1669,8 @@ west~
 S
 #16261
 West Wall and Kanji~
-     At this solemn corner there is practically no sign of the throngs of
-citizens, guards, or workers that inhabit this great city. Every once in
+  At this solemn corner there is practically no sign of the throngs of
+citizens, guards, or workers that inhabit this great city.  Every once in
 a while the very brave might venture here, only to vanish on their task
 as fast as they can go.
 ~
@@ -1686,9 +1686,9 @@ east~
 S
 #16262
 Western Wall Road~
-     This part of the western roadway is totally devoid of people. It's
-as if the whole area was shunned for some reason. There is nothing here
-but silence and dirt, except for a small unassuming brick building to the
+  This part of the western roadway is totally devoid of people.  It's as
+if the whole area was shunned for some reason.  There is nothing here but
+silence and dirt, except for a small unassuming brick building to the
 east. 
 ~
 0 0 1
@@ -1707,7 +1707,7 @@ east~
 S
 #16263
 Western Wall Road~
-      A large roadway that's usually pretty busy with people coming and
+  A large roadway that's usually pretty busy with people coming and
 going.  It runs along the west side of the city, between the fortress
 walls and the buildings.  
 ~
@@ -1723,7 +1723,7 @@ south~
 S
 #16264
 Western Wall Road~
-     A large roadway that's usually pretty busy with people coming and
+  A large roadway that's usually pretty busy with people coming and
 going.  It runs along the west side of the city, between the fortress
 walls and the buildings. 
 ~
@@ -1739,10 +1739,10 @@ south~
 S
 #16265
 Western Wall Road~
-    There is a line here that stretchs out of the doors of the teahouse
-to the east. It is bustling with activity as irate noblity attempt to
-nose their way in as special guests and grumbling servants try to get out
-of the way of the horses.
+  There is a line here that stretchs out of the doors of the teahouse to
+the east.  It is bustling with activity as irate noblity attempt to nose
+their way in as special guests and grumbling servants try to get out of
+the way of the horses.
 ~
 0 0 1
 D0
@@ -1760,10 +1760,10 @@ east~
 S
 #16266
 West Wall and Ryuken~
-     A rather busy corner road here on the city's northwest end. The
-ever-bustling teahouse nearby overshadows it. Special guests ride away to
-the house's eastern entrance while those who are regular patrons head for
-the northern door. 
+  A rather busy corner road here on the city's northwest end.  The
+ever-bustling teahouse nearby overshadows it.  Special guests ride away
+to the house's eastern entrance while those who are regular patrons head
+for the northern door. 
 ~
 0 0 0
 D2
@@ -1777,8 +1777,8 @@ east~
 S
 #16267
 Ryuken Road~
-    The heavily trod, yet well-maintained road continues on its eat-west
-run. Here the traffic is starting to get a little bit heavier and there
+  The heavily trod, yet well-maintained road continues on its eat-west
+run.  Here the traffic is starting to get a little bit heavier and there
 is little sign of the many samurai, though a few still appear in places. 
 ~
 0 0 0
@@ -1793,8 +1793,8 @@ west~
 S
 #16268
 Ryuken Road~
-     There isn't much to see here. Just the road passing through town as
-it bypasses the nearby castle. The guards are scarce; it seems they have
+  There isn't much to see here.  Just the road passing through town as it
+bypasses the nearby castle.  The guards are scarce; it seems they have
 nothing to guard in this part of town!  A path runs northward out of
 town, toward a thin forest.
 ~
@@ -1814,9 +1814,9 @@ D0
 S
 #16269
 Ryuken Road~
-     The squads of Samurai are thick here. Most of them are young, but a
-few grizzled warriors are found as well. To the north stands the Imperial
-Dojo where the elite are weeded out for training.
+  The squads of Samurai are thick here.  Most of them are young, but a
+few grizzled warriors are found as well.  To the north stands the
+Imperial Dojo where the elite are weeded out for training.
 ~
 0 0 0
 D1
@@ -1834,8 +1834,8 @@ north~
 S
 #16270
 Ryuken Road~
-      Just past the main intersection ride the horses of the rich. There
-aren't many here. Those who linger in this area are gazing upon the
+  Just past the main intersection ride the horses of the rich.  There
+aren't many here.  Those who linger in this area are gazing upon the
 sweeping design of the palace or wandering off on their way to another
 destination.
 ~
@@ -1851,8 +1851,8 @@ west~
 S
 #16271
 Ryuken Road~
-   Sounds of parties, laughing, and occasional fighting are heard in the
-distance. As usual, the city's entertainment district is in full motion.
+  Sounds of parties, laughing, and occasional fighting are heard in the
+distance.  As usual, the city's entertainment district is in full motion.
 No matter what the time of day, it's always exploding in action along its
 run.
 ~
@@ -1868,9 +1868,9 @@ west~
 S
 #16272
 Ryuken Road~
-     There is heavy traffic here. Mostly nobility or those on official
+  There is heavy traffic here.  Mostly nobility or those on official
 business.  There are a few who have decided to give themselves a rare and
-decadent luxury by coming to this place. To the south is the famous
+decadent luxury by coming to this place.  To the south is the famous
 teahouse and the gentle scents of the leaves drift out to entice the
 mingled crowd.
 ~
@@ -1890,12 +1890,12 @@ south~
 S
 #16273
 Shrine~
-    A gong sounds from somewhere inside and the faint, endless hum of
-chanting lends a soothing music to this solemn place. The whole of it is
-built more beautiful than even the palace. Dark black tiles and gold over
-the trim of tiers gives the building an element of respect. The inside is
-dark and cool; the floors kept immaculately clear. There is a single
-large pillar in the room, surrounded by pots that are filled with
+  A gong sounds from somewhere inside and the faint, endless hum of
+chanting lends a soothing music to this solemn place.  The whole of it is
+built more beautiful than even the palace.  Dark black tiles and gold
+over the trim of tiers gives the building an element of respect.  The
+inside is dark and cool; the floors kept immaculately clear.  There is a
+single large pillar in the room, surrounded by pots that are filled with
 fragrant ash from the incense that always burns.
 ~
 0 1343664 0
@@ -1906,9 +1906,9 @@ east~
 S
 #16274
 Weaponsmith~
-    The overheated air and steamy darkness lend a mysterious touch to
-this place. The sounds of pounding metal accompanied by the hiss of heat
-hitting water give patrons a strange sort of music. Those who work here
+  The overheated air and steamy darkness lend a mysterious touch to this
+place.  The sounds of pounding metal accompanied by the hiss of heat
+hitting water give patrons a strange sort of music.  Those who work here
 are masters of the craft, displaying their skills with stoic dignity and
 secrecy.
 ~
@@ -1920,10 +1920,10 @@ south~
 S
 #16275
 Armory~
-     Never stopping, the pounding hammers go on. The smell of oil and
-metal mingling with the hot scent of new leather permeate the air. They
-work slowly, insisting upon the sturdiness of their work. Others put some
-of the newly created armor through harsh beating to test them, and they
+  Never stopping, the pounding hammers go on.  The smell of oil and metal
+mingling with the hot scent of new leather permeate the air.  They work
+slowly, insisting upon the sturdiness of their work.  Others put some of
+the newly created armor through harsh beating to test them, and they
 carry them back to the smiths to smooth out the very few dents.
 ~
 0 524304 0
@@ -1934,10 +1934,10 @@ south~
 S
 #16276
 General Store~
-     Common practicality meets tasteful simplicity within this small
-shop. The rows are divided into sections bearing various items for sale.
-This place is usually very busy, as common folk and servants almost daily
-frequent it. The shopkeeper glances up from his work on a new outfit and
+  Common practicality meets tasteful simplicity within this small shop. 
+The rows are divided into sections bearing various items for sale.  This
+place is usually very busy, as common folk and servants almost daily
+frequent it.  The shopkeeper glances up from his work on a new outfit and
 listens attentively to your request.
 ~
 0 524304 0
@@ -1952,11 +1952,11 @@ east~
 S
 #16277
 Magic Shop~
-     The room is dark and your senses flood with the strange tingle of
-power in the air. Despite its outer looks, the room is very large and
-filled with strange objects of magic. It its simple but exquisitely
-decorated with rare finery. Sitting on a chair, watching you, is the
-keeper. And she too has a strong aura about her.
+  The room is dark and your senses flood with the strange tingle of power
+in the air.  Despite its outer looks, the room is very large and filled
+with strange objects of magic.  It its simple but exquisitely decorated
+with rare finery. Sitting on a chair, watching you, is the keeper.  And
+she too has a strong aura about her.
 ~
 0 524304 0
 D3
@@ -1966,10 +1966,10 @@ west~
 S
 #16278
 Warehouse~
-     This place reeks most horridly of fish! All about the room are
-numerous crates packed with outgoing goods. The wet floor is very slick
-and dangerous to be on. But the men that move about in here seem to not
-notice it. Only once in a while does a crate drop, spilling its contents
+  This place reeks most horridly of fish! All about the room are numerous
+crates packed with outgoing goods.  The wet floor is very slick and
+dangerous to be on.  But the men that move about in here seem to not
+notice it.  Only once in a while does a crate drop, spilling its contents
 all over the floor and sending the workers into a scramble to clean it
 up.
 ~
@@ -1981,10 +1981,10 @@ south~
 S
 #16279
 Coffee House~
-     For such a quaint little side street shop, it is rather popular.
+  For such a quaint little side street shop, it is rather popular. 
 Inside the smells of cooking foods, breads, and brewing coffee make you
-feel relaxed and at home. The laughter is light and free here. It is a
-place where people can chat and be totally relaxed. The Chef passes out
+feel relaxed and at home.  The laughter is light and free here.  It is a
+place where people can chat and be totally relaxed.  The Chef passes out
 another plate, then turns to take your order.
 ~
 0 524288 0
@@ -1999,12 +1999,12 @@ west~
 S
 #16280
 The Tea House~
-    Favored of nobility and considered a luxury by those who could afford
-it, the teahouse attracts multitudes of wealthy visitors. The refined
+  Favored of nobility and considered a luxury by those who could afford
+it, the teahouse attracts multitudes of wealthy visitors.  The refined
 decor with its handmade oriental rugs compliments a smooth, stone tiled
-floor. The torches in the sconces are all gold; magically made to burn
-eternally in their hollow shells. The waiting seats are goose down,
-filled and covered over with velvet. In the distance one can hear the
+floor.  The torches in the sconces are all gold; magically made to burn
+eternally in their hollow shells.  The waiting seats are goose down,
+filled and covered over with velvet.  In the distance one can hear the
 sounds of gentle music playing.
 ~
 0 0 0
@@ -2023,11 +2023,11 @@ west~
 S
 #16281
 Main Room~
-     Sweet music blends here with the subtle lighting in an almost
-magical effect. Numerous people are already seated here and enjoying the
-ritual tea ceremony and light entertainment. It is a very upscale place
-and all the patrons are dressed in their finest clothing. The hosts move
-about among the crowds, chatting and taking orders.
+  Sweet music blends here with the subtle lighting in an almost magical
+effect.  Numerous people are already seated here and enjoying the ritual
+tea ceremony and light entertainment.  It is a very upscale place and all
+the patrons are dressed in their finest clothing.  The hosts move about
+among the crowds, chatting and taking orders.
 ~
 0 0 0
 D1
@@ -2041,10 +2041,10 @@ west~
 S
 #16282
 Rikryu's Room~
-     For many years the great master of the tea ceremony lived here in
-this area of the teahouse. Sectioned off from the main hosting areas, it
-is where Rikryu stays and occasionally entertains very special guests. 
-If lucky, his greatest students will earn the right to enter this room.
+  For many years the great master of the tea ceremony lived here in this
+area of the teahouse.  Sectioned off from the main hosting areas, it is
+where Rikryu stays and occasionally entertains very special guests.  If
+lucky, his greatest students will earn the right to enter this room.
 ~
 0 0 0
 D3
@@ -2054,12 +2054,12 @@ west~
 S
 #16283
 The Nataku Inn~
-     A rather large inn, the Nataku is designed to accommodate the
-frequent rush of visitors to the city. Not especially spectacular in
-design, it is nevertheless immaculately clean and spacious. Nearly the
-size of the beloved shrine, it is a marvel that draws many people into
-its halls for rest and relaxation.  The sounds of clinking glass and
-merriment can be heard to the south.
+  A rather large inn, the Nataku is designed to accommodate the frequent
+rush of visitors to the city.  Not especially spectacular in design, it
+is nevertheless immaculately clean and spacious.  Nearly the size of the
+beloved shrine, it is a marvel that draws many people into its halls for
+rest and relaxation.  The sounds of clinking glass and merriment can be
+heard to the south.
 ~
 0 524304 0
 D2
@@ -2073,9 +2073,9 @@ west~
 S
 #16284
 Sake Bar~
-     A pair of young maidens bow to you as you enter the lounge. All
-about are areas where one may sit and have a cup of sake or chat with
-other patrons. It is  usually busy at all times of the day or night, and
+  A pair of young maidens bow to you as you enter the lounge.  All about
+are areas where one may sit and have a cup of sake or chat with other
+patrons.  It is  usually busy at all times of the day or night, and
 because of that the Samurai occasionally wander in to drag the over-drunk
 to their beds or to the streets if necessary.
 ~
@@ -2087,11 +2087,11 @@ north~
 S
 #16285
 Shinkage Dojo~
-    This place is timeless in its traditional styled decor. The floor is
-solid hardwood, polished to perfection. Rows of abandoned shoes rest like
-sentinals near the doorway into the inner area. It is a very simple place
-that is not noted for finery or flamboyancy. The awe it inspires comes
-from its reputation as a school for elite warriors.
+  This place is timeless in its traditional styled decor.  The floor is
+solid hardwood, polished to perfection.  Rows of abandoned shoes rest
+like sentinals near the doorway into the inner area.  It is a very simple
+place that is not noted for finery or flamboyancy.  The awe it inspires
+comes from its reputation as a school for elite warriors.
 ~
 0 0 0
 D0
@@ -2105,11 +2105,11 @@ south~
 S
 #16286
 Training Hall~
-     A hard, wooden floor covered with a HUGE mat is the first thing you
-see. The second is the wall, covered with every weapon imaginable and
-even a few you have never seen before. The few trainees that manage to
+  A hard, wooden floor covered with a HUGE mat is the first thing you
+see.  The second is the wall, covered with every weapon imaginable and
+even a few you have never seen before.  The few trainees that manage to
 have the honor of being here get everything thrown at them in their
-training to become Samurai. The tests are strict and failure means
+training to become Samurai.  The tests are strict and failure means
 dishonor and death.
 ~
 0 0 0
@@ -2128,8 +2128,8 @@ south~
 S
 #16287
 Targeting Room~
-     This is a long room filled with targets. Straight lines of archers
-stand here practicing their skills with utmost seriousness. You wonder
+  This is a long room filled with targets.  Straight lines of archers
+stand here practicing their skills with utmost seriousness.  You wonder
 how you are going to ever get past with all those arrows flying!
 ~
 0 0 0
@@ -2144,7 +2144,7 @@ west~
 S
 #16288
 Presence of the Master~
-     Behold the sacred chambers of the Imperial martial combat teacher.
+  Behold the sacred chambers of the Imperial martial combat teacher. 
 Trainer of the Shogun himself and the most elite of Samurai, his position
 is almost equal to the ruler.  Your presence is most certainly an
 unwelcome one, for no stranger is welcome in the personal chambers of the
@@ -2158,10 +2158,10 @@ south~
 S
 #16289
 Calmari's Room~
-     A simple and gently feminine room this is, mostly used as an
-audience room for her students. There is a low bed near the far wall. She
-has a few personal belongings but that is all.  A small shrine near the
-bed shows her holy dedication to her duty and to her Lord.
+  A simple and gently feminine room this is, mostly used as an audience
+room for her students.  There is a low bed near the far wall.  She has a
+few personal belongings but that is all.  A small shrine near the bed
+shows her holy dedication to her duty and to her Lord.
 ~
 0 0 0
 D2
@@ -2171,9 +2171,9 @@ south~
 S
 #16290
 The Kabuki Theatre~
-     The front room of the great theatre is a rather garish place that
-was built to enchant and mystify. Cases with crafted dolls in glass are
-set about the room. Teasing paintings of actors in dress and ornaments of
+  The front room of the great theatre is a rather garish place that was
+built to enchant and mystify.  Cases with crafted dolls in glass are set
+about the room.  Teasing paintings of actors in dress and ornaments of
 bizarre yet exquisitely crafted masks dot the walls.
 ~
 0 0 0
@@ -2188,9 +2188,9 @@ west~
 S
 #16291
 Audience Seats~
-     Rows upon rows upon rows of seats for the spectators. The people who
+  Rows upon rows upon rows of seats for the spectators.  The people who
 frequent here must be rather thin, for the chairs don't look especially
-comfortable. It's very dark, and the only lights come from the stage up
+comfortable.  It's very dark, and the only lights come from the stage up
 ahead.
 ~
 0 1025 0
@@ -2205,9 +2205,9 @@ west~
 S
 #16292
 The Stage~
-     BRIGHT!!!  All kinds of lights beam down here, making it nearly
-impossible to hide. You really can't see the audience out there though
-you hear the occasional murmurs. All you can see is whomever might be on
+  BRIGHT!!!  All kinds of lights beam down here, making it nearly
+impossible to hide.  You really can't see the audience out there though
+you hear the occasional murmurs.  All you can see is whomever might be on
 the wooden stage with you.
 ~
 0 0 0
@@ -2226,9 +2226,9 @@ east~
 S
 #16293
 Bandstand~
-     Three rows of musicians kneel on the floor at the side of the stage.
+  Three rows of musicians kneel on the floor at the side of the stage. 
 Dressed all in black, they can barely be seen and that is the way it
-should be. They are not there to be seen, but heard, as they play with
+should be.  They are not there to be seen, but heard, as they play with
 intense concentration to the storyteller's words to ensure that the
 timing is perfect.
 ~
@@ -2240,10 +2240,10 @@ south~
 S
 #16294
 Behind the Curtains~
-     Here the actors are waiting for their chance to go on stage. There
-is no joking around nor talking in whispers as they wait in silence for
+  Here the actors are waiting for their chance to go on stage.  There is
+no joking around nor talking in whispers as they wait in silence for
 their cue.  A few can be seen mouthing over their lines one last time,
-but always stopping with the passing gaze of the Director. There is
+but always stopping with the passing gaze of the Director.  There is
 nothing else here besides the mass of props and costume changes.
 ~
 0 0 0
@@ -2258,9 +2258,9 @@ south~
 S
 #16295
 Backstage~
-     This is where the dressing rooms are located. The rows of doors
-proclaim the room's intended function. Actors and stagehands bustle to
-and from. There is a crack in the west wall but otherwise it's rather
+  This is where the dressing rooms are located.  The rows of doors
+proclaim the room's intended function.  Actors and stagehands bustle to
+and from.  There is a crack in the west wall but otherwise it's rather
 boring here.
 ~
 0 0 0
@@ -2275,10 +2275,10 @@ west~
 S
 #16296
 Geisha House~
-     You have found the secret Geisha House! This is a seedy joint and an
-eyesore to the city. Its patrons hide their faces carefully lest they are
-recognized and brought to shame. It's a rather poorly decorated and
-run-down old building. But not so bad as to frighten off the scores of
+  You have found the secret Geisha House!  This is a seedy joint and an
+eyesore to the city.  Its patrons hide their faces carefully lest they
+are recognized and brought to shame.  It's a rather poorly decorated and
+run-down old building.  But not so bad as to frighten off the scores of
 people who end up here everyday.
 ~
 0 0 0
@@ -2293,8 +2293,8 @@ west~
 S
 #16297
 The Cage~
-     Lines of carefully dressed and made-up Geisha girls sit in a row of
-benches behind a steel cage. The seats are worn, showing that they have
+  Lines of carefully dressed and made-up Geisha girls sit in a row of
+benches behind a steel cage.  The seats are worn, showing that they have
 been often used. 
 ~
 0 0 0
@@ -2309,9 +2309,9 @@ east~
 S
 #16298
 Office~
-     Splendor in excessive taste is what you get in this room. Obviously
+  Splendor in excessive taste is what you get in this room.  Obviously
 the master of this place has been living a bit too good off the house
-sales. To see the gaudy place is enough to make one sick and the idea of
+sales.  To see the gaudy place is enough to make one sick and the idea of
 how it was brought about would inflame one's sense of righteousness. 
 ~
 0 0 0
@@ -2322,8 +2322,8 @@ south~
 S
 #16299
 Dragon Ship~
-     You gaze out over the railing of the ship as it begins to pull away
-from the lands of the Orient. Turning away and preparing for the journey
+  You gaze out over the railing of the ship as it begins to pull away
+from the lands of the Orient.  Turning away and preparing for the journey
 home, you note that the great city has burned itself into your mind with
 memories of danger and delight.
 ~
@@ -2331,25 +2331,25 @@ memories of danger and delight.
 S
 #16300
 Sailing~
-     The soft rocking motion of the ship lulls you into a transient calm
-as the journey continues. You spend the days gazing over your obtained
+  The soft rocking motion of the ship lulls you into a transient calm as
+the journey continues.  You spend the days gazing over your obtained
 treasures and joking with the crew.
 ~
 0 0 -1 30 16301 3 30 0
 S
 #16301
 Nearing the Docks~
-     The journey is almost over and the ship is pulling into the docks.
-You gather your things and prepare to disembark.
+  The journey is almost over and the ship is pulling into the docks.  You
+gather your things and prepare to disembark.
 ~
 0 0 -1 30 15000 3 30 0
 S
 #16302
 Edo Trail~
-   To the south lies Edo City.  This trail is a little-known entranceway
+ To the south lies Edo City.  This trail is a little-known entranceway
 from the north, leading one deep into the land of Shaddath.  A few
 muffled sounds may be heard from within the city, but the particular area
-to the south seems to be a slower end of town, lending to little traffic. 
+to the south seems to be a slower end of town, lending to little traffic.
 The trail breaks off from Ryuken Road just south of here, and heads
 northward into the forest and out of sight.
 ~
@@ -2722,13 +2722,13 @@ O 0     16251     1     16236    fountain
 X 0     16251     16236          rem fountain
 M 0     16230     11     16236    Samurai Warrior
 E 1     16240     99     16    Katana
-M 0     16231     1     16236    Damiyo
+M 0     16231     1     16236    Daimyo
 E 1     16244     0     16    Fine Katana
 M 0     16227     3     16236    Merchant
 M 0     16225     4     16236    Peasent
 M 0     16254     2     16238    Foreigner
 M 0     16227     3     16238    Merchant
-M 0     16231     3     16239    Damiyo
+M 0     16231     3     16239    Daimyo
 E 1     16244     0     16    Fine Katana
 M 0     16230     11     16240    Samurai Warrior
 E 1     16240     99     16    Katana
@@ -2753,7 +2753,7 @@ M 0     16225     4     16258    Peasent
 M 0     16226     2     16260    Farmer's Wife
 M 0     16247     1     16278    Overseer
 M 0     16234     4     16262    Neko Cat
-M 0     16231     3     16245    Damiyo
+M 0     16231     3     16245    Daimyo
 E 1     16244     0     16    Fine Katana
 M 0     16225     4     16245    Peasent
 M 0     16230     11     16248    Samurai Warrior
@@ -2774,7 +2774,7 @@ M 0     16235     1     16282    Rikryu, teamaster
 E 1     16245     0     16    Golden Teaspoon
 M 0     16230     11     16286    Samurai Warrior
 E 1     16240     99     16    Katana
-M 0     16231     3     16286    Damiyo
+M 0     16231     3     16286    Daimyo
 E 1     16244     0     16    Fine Katana
 M 0     16234     4     16287    Archers
 M 0     16234     4     16287    Archers
