@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <time.h>
 
-#ifdef HAVE_getopt_h
+#ifdef HAVE_GETOPT_H
 #include <getopt.h>
 #endif
 

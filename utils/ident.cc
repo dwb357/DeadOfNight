@@ -1,12 +1,14 @@
 /* ************************************************************************
-*  File: ident.c                                 Part of Death's Gate MUD *
+ *  File: ident.c							  *
 *                                                                         *
 *  Usage: utility used by the MUD to resolve host names and user names    *
 *                                                                         *
-*  $Author: smith $
-*  $Date: 2002/01/14 06:20:09 $
-*  $Revision: 1.6 $
+*  $Author: dwb $
+*  $Date: 2002/05/21 21:52:29 $
+*  $Revision: 1.7 $
 ************************************************************************ */
+
+#include "system.h"
 
 #include <netdb.h>
 #include <string.h>
@@ -85,7 +87,7 @@ void getremoteuser(
     int			retn;
     fd_set		rset, wset;
     struct timeval 	tval;
-    int			len2;
+    socklen_t		len2;
 
     // create a socket
     if((sock = socket(PF_INET, SOCK_STREAM, 0)) < 0)

@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.64 $
+*  $Date: 2002/05/20 22:20:22 $
+*  $Revision: 1.65 $
 ************************************************************************* */
 
 #include "system.h"
@@ -329,7 +329,7 @@ int init_socket(int port) {
 int new_connection(int s) {
     sockaddr_in isa;
     /* sockaddr peer; */
-    socket_size_t i;
+    socklen_t i;
     int t;
 
     i = sizeof(isa);
@@ -358,7 +358,7 @@ char* inet_ntoa(in_addr addr) {
 
 int new_descriptor(int s) {
     int desc;
-    socket_size_t size;
+    socklen_t size;
     descriptor_data *newd;
     sockaddr_in remote, local;
 

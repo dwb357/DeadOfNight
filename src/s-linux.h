@@ -2,8 +2,8 @@
  * Copr. 1994-7 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/20 23:45:42 $
-*  $Revision: 1.11 $
+*  $Date: 2002/05/21 16:21:34 $
+*  $Revision: 1.12 $
  */
 
 //
@@ -59,9 +59,6 @@ typedef unsigned long	udword;
 typedef udword		FLAGS;
 typedef long long	qword;
 typedef unsigned long long uqword;
-
-#include <sys/types.h>
-typedef size_t		socket_size_t;
 
 using namespace std;
 

@@ -2,7 +2,7 @@
 
 #include <iostream>
 #include <fstream>
-#ifdef HAVE_getopt_h
+#ifdef HAVE_GETOPT_H
 #include <getopt.h>
 #endif
 #include <stdlib.h>

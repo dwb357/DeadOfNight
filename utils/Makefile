@@ -82,7 +82,7 @@ DIRS =	$(BINDIR) $(OBJDIR) $(LIBDIR)
 
 all:	$(DIRS) $(BINS)
 
-install: $(INST_BIN)
+install: $(DIRS) $(INST_BIN)
 
 tar:
 	tar cvf - $(FILES) | gzip > $(TAR_FILE)
