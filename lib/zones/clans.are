@@ -2379,7 +2379,7 @@ a fountain~
 P
 fountain
 #7602
-solarian board~
+board solarian~
 board~
 The solarian bulletin board dominates this silent room.
 ~
@@ -2594,7 +2594,7 @@ A large fountain is here.
 P
 fountain
 #7619
-sherwood clan board~
+board sherwood clan~
 a bulletin board~
 A board labelled Clan Leaders Board is on the wall.
 ~
@@ -2656,7 +2656,7 @@ A
 L
 15
 #7624
-sherwood member board~
+board sherwood member~
 a bulletin board~
 A board labelled clan member to clan member is here.
 ~
@@ -2699,7 +2699,7 @@ downstream!).
 P
 fountain
 #7627
-sherwood tree board ~
+board sherwood tree~
 a bulletin board~
 A tree is here with messages posted to it.
 ~
@@ -2816,7 +2816,7 @@ imbued with magic, and that any item dropped here will be disposed of.
 Pindar
 ~
 #7638
-mystics board~
+board mystics~
 board~
 A large message board hangs on the wall.
 ~
@@ -2827,7 +2827,7 @@ A large message board hangs on the wall.
 P
 board -guild Mystics -remove 6 -read 1 -write 1
 #7639
-black hand board~
+board black hand~
 a bulletin board~
 A large board sits here, emblazoned with a black hand.
 ~
@@ -2847,7 +2847,7 @@ a small brass key~
 0 0 0 0
 1 0 0
 #7641
-lunarians board~
+board lunarians~
 action~
 A board covered with mystical carvings hangs on one wall.
 ~
@@ -2996,7 +2996,7 @@ use~
 2 2 1 0
 10 150 0
 #7657
-thugs bulletin board~
+board thugs bulletin~
 bulletin board~
 This board is made of the same materials as the walls and floors.  In
 fact, you cannot tell where one begins, and the other ends.  On it, you
@@ -3009,7 +3009,7 @@ can write a note to the general clan population.
 P
 board -guild T.H.U.G.S -remove 6 -read 1 -write 1
 #7658
-thugs complaint board~
+board thugs complaint~
 complaint board~
 This board is made of mahogany.  On it you can 'write <message title>' to
 leave me any problems/suggestions you have for the clan.
@@ -3068,7 +3068,7 @@ A greyish scroll lies here in the dust.
 L
 1
 #7664
-natural order board~
+board natural order~
 a bulletin board~
 A board hangs here on the wall.
 ~
