@@ -1,4 +1,17 @@
 # 1 was Immortals
+# is now 'special' clan.
+create CGuild
+	number	1
+	name	"Clans"
+	master	"Kyara"
+	sponsor	"Malice"
+	entry	1
+	enlist	2
+	level	3
+	eject	4
+	max	9
+	abbrev	"   "
+end
 # 2 was Builders
 # 3 was Solarians
 create CGuild
