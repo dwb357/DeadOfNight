@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2003/04/04 00:01:24 $
-*  $Revision: 1.93 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 10:59:50 $
+*  $Revision: 1.94 $
 */
 
 #include "system.h"
@@ -54,7 +54,6 @@ FILE *obj_f;			/* file containing mob prototypes  */
 bool count_objects = true;
 
 /* forward declarations */
-obj_data* read_object(int nr);
 obj_data* parse_object(FILE* obj_f, int nr);
 
 #define ITEM_WEAR_SHIELD     512
@@ -62,15 +61,6 @@ obj_data* parse_object(FILE* obj_f, int nr);
 
 obj_data*       FindObject(GAMEDATA id) {
     return dynamic_cast<obj_data*>(game_data::FindGame(id));
-}
-
-void boot_objects(const char* file) {
-    if (!(obj_f = fopen(file, "r"))) {
-        perror(file);
-        exit(0);
-    }
-
-    unique_obj = obj_index.generate(obj_f, "object");
 }
 
 
@@ -90,11 +80,6 @@ obj_data* make_object(int nr, int type) {
     if((rl < 0) || (rl >= static_cast<int>(obj_index.size())))
         return NULL;
 
-    if(!obj_index[rl].proto) {
-        obj_index[rl].proto = read_object(rl);
-        obj_count--;
-    }
-
     if(obj_index[rl].proto)
         obj = new obj_data(obj_index[rl].proto);
     else
@@ -104,12 +89,6 @@ obj_data* make_object(int nr, int type) {
         obj_to_world(obj);
 
     return obj;
-}
-
-/* read an object from OBJ_FILE */
-obj_data *read_object(int nr) {
-    fseek(obj_f, obj_index[nr].pos, 0);
-    return parse_object(obj_f, nr);
 }
 
 #define GETN(fld) \
@@ -222,7 +201,7 @@ obj_data* parse_object(FILE* obj_f_in, int nr) {
 
     obj = new obj_data();
 
-    virt = virt_object(nr);
+    virt = nr;
 
     /* *** string data *** */
 

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/02/25 06:34:11 $
-*  $Revision: 1.63 $
+*  $Date: 2003/04/10 10:59:56 $
+*  $Revision: 1.64 $
 */
 
 #include "system.h"
@@ -307,5 +307,13 @@ void OfferChar(char_data* ch,
 	       char_data* recept,
 	       obj_cost* cost,
 	       rent_info_t* rate)
+{
+}
+
+void read_shop(FILE* fl)
+{
+}
+
+void verify_shops()
 {
 }

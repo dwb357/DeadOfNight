@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/03/05 06:03:26 $
-*  $Revision: 1.56 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 10:59:46 $
+*  $Revision: 1.57 $
 ***************************************************************************/
 
 #include "system.h"
@@ -67,6 +67,22 @@ weather_data weather_info;	/* the infomation about the weather */
 /* local procedures */
 void reset_time(void);
 void write_spell_list(void);
+
+class create_to_all_rooms : public RoomIterator
+{
+public:
+    create_to_all_rooms()
+    {
+    }
+
+    bool operator()(room_data* rp)
+    {
+         OccurToRoom(rp, 0, occurCreate, cmd_fake, NULL);
+         return false;
+    }
+
+};
+
 void boot_db(void) {
     event_t::init();
 
@@ -85,31 +101,35 @@ void boot_db(void) {
     log("Load clans.");
     CGuild::InitGuilds();
 
-    log("Booting Mobiles.");
-    boot_mobiles(MOB_FILE);
+    log("Booting Area List.");
+    boot_arealist(AREA_LIST_FILE);
 
-    log("Booting Objects.");
-    boot_objects(OBJ_FILE);
+    log("Initing area data structures");
+    mob_index.resize(WORLD_SIZE);
+    obj_index.resize(WORLD_SIZE);
+    init_world();
+
+    log("Booting Areas.");
+    boot_areas();
+
+    log("Verifying Areas");
+    verify_areas();
+    
+    log("Notifying room procs");
+    create_to_all_rooms create_iterator;
+    create_iterator.iterate();
+    
 
     if(!no_pscan) {
         log("Booting Players.");
         boot_players(PLAYER_DIR);
     }
 
-    log("Booting Shops.");
-    boot_the_shops();
-
     log("Loading Help Table.");
     build_help_index();
 
     log("Loading XML Help Table.");
     help_data::InitHelp();
-
-    log("Loading zone table.");
-    boot_zones(ZONE_FILE);
-
-    log("Loading rooms.");
-    boot_world(WORLD_FILE);
 
     log("Renumbering zone table.");
     renum_zone_table();

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/02/25 06:34:12 $
-*  $Revision: 1.53 $
+*  $Date: 2003/04/10 11:05:01 $
+*  $Revision: 1.54 $
 */
 #include "system.h"
 
@@ -775,9 +775,9 @@ public:
                 int	end = strtol(ptr + 1, &ptr, 10);
 
                 while(start <= end)
-                    AddTarget(start++, false);
+                    AddTarget(start++);
             } else
-                AddTarget(start, true);
+                AddTarget(start);
         } while(*options);
     }
 
@@ -804,6 +804,18 @@ public:
         if(!isname(reinterpret_cast<const char*>(argument), OBJ_NAME(targ)))
             return false;
 
+        // figure out where to go
+        unsigned long index;
+        long		vnum = -1;
+
+        while(mTargets.size() > 0 && 
+              !CheckTarget(vnum = mTargets[index = number(0, mTargets.size() -1)], true))
+        {
+            print_log("range_gate (%s) invalid target (%ld) being removed",
+                      OBJ_NAME(targ).c_str(), vnum);
+            mTargets.erase(mTargets.begin() + index);
+        }
+
         // make sure there's somewhere to go
         if(mTargets.size() == 0) {
             print_log("range_gate (%s) has no targets",
@@ -811,15 +823,7 @@ public:
             return true;
         }
 
-        // figure out where to go
-        long		vnum = mTargets[number(0, mTargets.size() - 1)];
         room_data*	rp = real_roomp(vnum);
-
-        if(!rp) {
-            print_log("range_gate (%s) has invalid target: %ld",
-                      OBJ_NAME(targ).c_str(), vnum);
-            return true;
-        }
 
         // print some messages
         act("You step into $p and the world shifts around you.\n\r",
@@ -841,27 +845,36 @@ public:
         return true;
     }
 
-    void AddTarget(int iRoom, bool iVerbose) {
+    bool CheckTarget(int iRoom, bool iVerbose)
+    {
         room_data*	rp = real_roomp(iRoom);
 
         if(!rp) {
             if(iVerbose)
                 print_log("range_gate: %s: non-existent room: %d",
                           OBJ_NAME(mData).c_str(), iRoom);
+            return false;
         } else if(!mIn && IS_SET(rp->room_flags, NO_TRAVEL_IN)) {
             if(iVerbose)
                 print_log("range_gate: %s: !IN: %d",
                           OBJ_NAME(mData).c_str(), iRoom);
+            return false;
         } else if(IS_SET(rp->room_flags, GOD_RM | IMMORT_RM)) {
             if(iVerbose)
                 print_log("range_gate: %s: restricted room: %d",
                           OBJ_NAME(mData).c_str(), iRoom);
+            return false;
         } else if(!mPeace && IS_SET(rp->room_flags, PEACEFUL)) {
             if(iVerbose)
                 print_log("range_gate: %s: PEACEFUL: %d",
                           OBJ_NAME(mData).c_str(), iRoom);
-        } else
-            mTargets.push_back(iRoom);
+            return false;
+        }
+        return true;
+    }
+
+    void AddTarget(int iRoom) {
+        mTargets.push_back(iRoom);
     }
 };
 

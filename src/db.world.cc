@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/02/07 20:13:44 $
-*  $Revision: 1.86 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 10:59:57 $
+*  $Revision: 1.87 $
  */
 
 #include "system.h"
@@ -14,6 +14,11 @@
 #endif
 #include <cctype>
 
+#include <xercesc/dom/DOM.hpp>
+
+#include "XMLFile.h"
+#include "XMLTranscode.h"
+#include "XMLUtils.h"
 #include "structs.h"
 #include "config.h"
 #include "db.h"
@@ -22,6 +27,7 @@
 #include "find.h"
 #include "utility.h"
 #include "opinion.h"
+#include "shop.h"
 #include "spell_util.h"
 #include "util_mem.h"
 #include "utils.h"
@@ -42,11 +48,353 @@ room_data        *room_db[WORLD_SIZE];
 #endif
 
 vector<zone_data, collectable>	zone_table;
+static sstring_t areaMaster;
 
 long room_count=0;
 
 bool setup_dir(FILE *fl, room_data* rp, int dir);
 void randomize_mob(char_data* ch);
+
+
+void boot_arealist(const char* file)
+{
+    zone_table.clear();
+    XMLFile             parser;
+
+    DOMDocument*        doc = parser.parse(file, "arealist");
+    if(NULL == doc)
+    {
+        print_log("%s", parser.GetError().c_str());
+        return;
+    }
+
+    // get the root element (arealist)
+    DOMElement*         list = doc->getDocumentElement();
+
+    // process root element attributes
+    DOMNamedNodeMap*    attribs = list->getAttributes();
+    for(unsigned int i = 0 ; i < attribs->getLength() ; ++i)
+    {
+        DOMNode*        attr = attribs->item(i);
+        XMLTranscode    name(attr->getNodeName());
+
+        if(0 == XMLString::compareString(name, "areamaster"))
+        {
+            XMLTranscode        value(attr->getNodeValue());
+            areaMaster = value.c_str();
+        }
+        else
+        {
+            print_log("%s: arealist: illegal attribute: %s",
+                      file,
+                      name.c_str());
+        }
+    }
+
+    // process each <area> tag
+    XMLTranscode        tag("area");
+    DOMNodeList*        areas = list->getElementsByTagName(tag.xml_str());
+    for(unsigned int i = 0 ; i < areas->getLength() ; ++i)
+    {
+        DOMElement*     element = dynamic_cast<DOMElement*>(areas->item(i));
+
+        zone_data temp_zone;
+        setFromAttribute(temp_zone.filename, element, "filename");
+        zone_table.push_back(temp_zone);
+    }
+}
+
+#define RM_NONE -1
+#define RM_MOBILE 0
+#define RM_OBJECT 1
+#define RM_ROOM 2
+#define RM_SHOP 3
+#define RM_LAYOUT 4
+#define RM_ZONE 5
+// GETN is used for zone loading below.
+#undef GETN
+#define GETN(fld) \
+{ \
+    long tmp; \
+    if(!parse_number("zone file", #fld, zon, &ptr, &tmp)) \
+	break; \
+    fld = tmp; \
+}
+
+// legacy .are file entry loading.
+bool process_entry(FILE* file, unsigned int vnum, int mode, unsigned int index)
+{
+    long pos = ftell(file);
+    switch (mode)
+    {
+        case RM_MOBILE:
+            if (mob_index[vnum].proto)
+                delete mob_index[vnum].proto;
+            mob_index[vnum].proto = parse_mobile(file, vnum);
+      	    mob_index[vnum].name = mob_index[vnum].proto->name;
+            mob_index[vnum].limit = -1;
+        break;
+        case RM_OBJECT:
+            if (obj_index[vnum].proto)
+                delete obj_index[vnum].proto;
+            obj_index[vnum].proto = parse_object(file, vnum);
+      	    obj_index[vnum].name = obj_index[vnum].proto->name;
+            mob_index[vnum].limit = -1;
+        break;
+        case RM_ROOM:
+            {
+                room_data* rp;
+
+                ring_log(NULL, "room_find_create %d\n", vnum);
+                rp = room_find_or_create(vnum);
+                rp->number = vnum;
+                ring_log(NULL, "load_one_room\n");
+                load_one_room(file, rp, index);
+            }
+        break;
+        case RM_SHOP:
+            read_shop(file);
+        break;
+        case RM_LAYOUT:
+            print_log("Something broken in a layout section.");
+            return false;
+        break;
+        case RM_ZONE:
+            {
+                char buf[256];
+                const char* ptr;
+                int zon = 0;
+                int cmd_no, cc;
+                if (zone_table[index].loaded)
+                {
+                    print_log("multiple zones in one file - not supported!");
+                    return false;
+                }
+                zone_table[index].loaded = true;
+                /* alloc a new zone */
+                zone_table[index].name.fread(file);
+                if(!(ptr = fgets(buf, sizeof(buf), file)))
+                    break;
+
+                GETN(zone_table[index].top);
+                GETN(zone_table[index].lifespan);
+                GETN(zone_table[index].reset_mode);
+
+                zone_table[index].bottom = vnum;
+                zone_table[index].pcs_in_zone = 0;
+                zone_table[index].age = 0;
+
+                /* read the command table */
+                for(cmd_no = 0, cc = 0 ; ; ) {
+                    reset_com	cmd;
+
+                    if(!(ptr = fgets(buf, sizeof(buf), file)))
+                        break;
+
+                    while(isspace(*ptr))
+                        ptr++;
+
+                    if(*ptr == '*')
+                        continue;
+
+                    cmd.command = *ptr;
+
+                    if(*ptr++ == 'S')
+                        break;
+
+                    GETN(cmd.if_flag);
+                    GETN(cmd.arg1);
+                    GETN(cmd.arg2);
+
+                    if(cmd.command == 'M' ||
+                            cmd.command == 'O' ||
+                            cmd.command == 'C' ||
+                            cmd.command == 'E' ||
+                            cmd.command == 'P' ||
+                            cmd.command == 'D')
+                         GETN(cmd.arg3)
+                    else
+                        cmd.arg3 = 0;
+
+                    zone_table[index].cmd.push_back(cmd);
+                }
+            }
+        break;
+        default:
+            print_log("Something broke bad in area files.");
+            return false;
+        break;
+    }
+    fseek(file, pos, 0);
+    return true;
+} 
+
+bool read_area(unsigned int index, const sstring_t& filename)
+{
+
+    const char* area_sections[] = {
+        "MOBILES",
+        "OBJECTS",
+        "ROOMS",
+        "SHOPS",
+        "LAYOUT",
+        "ZONE",
+        0
+    };
+
+    if (filename.ends_with(".xml"))
+    {
+        print_log("No support for xml area files as of yet.");
+        return false;
+    }
+    else if (!filename.ends_with(".are"))
+    {
+        print_log("Unrecognised file extension.");
+        return false;
+    }
+    FILE* area_f;
+    if (!(area_f = fopen(filename.c_str(), "r"))) {
+        perror(filename.c_str());
+        return false;
+    }
+
+    // legacy area file code.
+    // uses a double pass on each entry since the entry read code
+    // almost reads past the end of the entry;
+
+    int mode = RM_NONE;
+    int vnum = -1;
+
+    char buf[MAX_INPUT_LENGTH];
+    while (fgets(buf, sizeof(buf), area_f)) {
+        if (*buf == '#') {
+            if (isdigit(*(buf+1)))  //new vnum
+            {
+                if (mode == RM_NONE)
+                {
+                    print_log("Numbers outside of section.");
+                    fclose(area_f);
+                    return false;
+                }
+                vnum = atoi(buf+1);
+                if (!process_entry(area_f, vnum, mode, index))
+                {
+                    fclose(area_f);
+                    return false;
+                }
+            }
+            else  // new section heading
+            {
+                for (int k=1; buf[k] ; ++k)
+                {
+                    if (buf[k]=='\n' || buf[k]=='\r')
+                    {
+                        buf[k] = '\0';
+                        break;
+                    }
+                }
+                unsigned int i;
+                for (i = 0; area_sections[i]; ++i)
+                    if (!strcmp(buf+1, area_sections[i]))
+                        break;
+            
+                if (area_sections[i])
+                    mode = i;
+                else
+                    mode = RM_NONE;
+
+                if (mode == RM_NONE)
+                {
+                    print_log("Unrecognised section in area file. (%s)", buf+1);
+                    fclose(area_f);
+                    return false;
+                }
+            }
+        }
+    }
+    fclose(area_f);
+    return true;
+}
+
+void boot_areas()
+{
+    for (unsigned int i = 0; i < zone_table.size(); ++i)
+    {
+        if (zone_table[i].loaded == false)
+        {
+            if (!read_area(i, zone_table[i].filename))
+            {
+                print_log("Failed to load area: %s.", 
+                          zone_table[i].filename.c_str());
+            }
+        }
+    }
+}
+
+class check_room_within_zone: public RoomIterator
+{
+public:
+    check_room_within_zone()
+    {
+    }
+
+    bool operator()(room_data* rp)
+    {
+        int vnum = rp->number;
+        if (rp->zone < 0 || rp->zone >= static_cast<int>(zone_table.size()))
+        {
+            print_log("Room %s(%d) is not a member of any zone.",
+                      rp->name.c_str(), vnum);
+            return false;
+        }
+        if (zone_table[rp->zone].bottom > vnum)
+        {
+            print_log("Room %s(%d) is before start of zone %s.",
+                      rp->name.c_str(), vnum, 
+                      zone_table[rp->zone].name.c_str());
+        }
+        else if (zone_table[rp->zone].top < vnum)
+        {
+            print_log("Room %s(%d) is after end of zone %s.",
+                      rp->name.c_str(), vnum, 
+                      zone_table[rp->zone].name.c_str());
+        }
+        return false;
+    }
+
+};
+
+void verify_areas()
+{
+    for (unsigned int i = 0; i < zone_table.size(); ++i)
+    {
+        if (zone_table[i].top < zone_table[i].bottom)
+        {
+            print_log("Zone %s has negative length!", 
+                      zone_table[i].name.c_str());
+        }
+        if (i < zone_table.size() -1)
+        {
+            if (zone_table[i].top >= zone_table[i+1].bottom)
+            {
+                print_log("Zone %s overlaps with %s", 
+                          zone_table[i].name.c_str(),
+                          zone_table[i+1].name.c_str());
+            }
+        }
+    }
+    // verify shops
+    verify_shops();
+    // verify rooms with zones.
+    check_room_within_zone room_check;
+    room_check.iterate();
+
+//FIXME: implement these two checks. (note - many zones not conform.
+    // verify objs within zones.
+    // verify mobs within zones.
+
+
+}
 
 /* for setting zone flags */
 class zone_flag : public RoomIterator
@@ -129,6 +477,7 @@ void completely_cleanout_room(room_data *rp) {
     cleanout_room(rp);
 }
 
+#undef GETN
 #define GETN(fld)							\
 {									\
     long __tmp;								\
@@ -137,7 +486,7 @@ void completely_cleanout_room(room_data *rp) {
     fld = __tmp;							\
 }
 
-bool load_one_room(FILE *fl, room_data *rp) {
+bool load_one_room(FILE *fl, room_data *rp, unsigned int zone_num) {
     int dir;
     int	tmp;
     char buf[256];
@@ -149,27 +498,9 @@ bool load_one_room(FILE *fl, room_data *rp) {
     rp->description.fread(fl);
 
     ptr = fgets(buf, sizeof(buf), fl);
+    GETN(tmp);
 
-    if(zone_table.size()) {
-        vector<zone_data, collectable>::iterator it;
-
-        GETN(tmp);
-
-        /* OBS: Assumes ordering of input rooms */
-
-        for(it = zone_table.begin() ;
-                it != zone_table.end() && rp->number > (*it).top ;
-                ++it)
-            ;
-
-        if(it == zone_table.end()) {
-            fprintf(stderr, "Room %ld is outside of any zone.\n", rp->number);
-            return 0;
-        }
-
-        rp->zone = it - zone_table.begin();
-    }
-
+    rp->zone = zone_num;
     GETN(rp->room_flags);
     GETN(rp->sector_type);
 
@@ -247,57 +578,12 @@ bool load_one_room(FILE *fl, room_data *rp) {
         }
     }
 
-    OccurToRoom(rp, 0, occurCreate, cmd_fake, NULL);
+//    OccurToRoom(rp, 0, occurCreate, cmd_fake, NULL);
 
     return true;
 }
 
 
-
-/* load the rooms */
-void boot_world(const char* file) {
-    FILE *fl;
-    long virtual_nr;
-    room_data	*rp;
-    const char* ptr;
-    char buf[256];
-
-    ring_log(NULL, "init_world\n");
-    init_world();
-
-    if (!(fl = fopen(file, "r")))	{
-        perror(file);
-        log("boot_world: could not open world file.");
-        exit(0);
-    }
-
-    while(!feof(fl)) {
-        if(!(ptr = fgets(buf, sizeof(buf), fl)))
-            break;
-
-        if(*ptr == '#') {
-            ptr++;
-            if(!parse_number("room file", "vnum", virtual_nr,
-                             &ptr, &virtual_nr)) {
-                log("while looking for next room");
-                continue;
-            }
-            ring_log(NULL, "room_find_create %ld\n", virtual_nr);
-            rp = room_find_or_create(virtual_nr);
-            rp->number = virtual_nr;
-            ring_log(NULL, "load_one_room\n");
-            load_one_room(fl, rp);
-        } else if(!strncmp(ptr, "$~", 2))
-            break;
-        else {
-            if((ptr = strchr(buf, '\n')) != 0)
-                *const_cast<char*>(ptr) = 0;
-            print_log("after #%ld, skipping: \"%s\"", virtual_nr, buf);
-        }
-    }
-
-    fclose(fl);
-}
 
 /* read direction data */
 bool setup_dir(FILE *fl, room_data* rp, int dir) {
@@ -320,7 +606,6 @@ bool setup_dir(FILE *fl, room_data* rp, int dir) {
 
     if(exit->keyword && isname("secret", exit->keyword))
         exit->exit_info |= EX_SECRET;
-
     return true;
 }
 
@@ -439,94 +724,6 @@ void renum_zone_table(void) {
             }
         }
     }
-}
-
-
-/* load the zone table and command tables */
-#undef GETN
-#define GETN(fld) \
-{ \
-    long tmp; \
-    if(!parse_number("zone file", #fld, zon, &ptr, &tmp)) \
-	break; \
-    fld = tmp; \
-}
-
-void boot_zones(const char* file) {
-    FILE *fl;
-    int zon, zc;
-    int cmd_no, cc, ignored;
-    const char *ptr;
-    char buf[256];
-
-    if (!(fl = fopen(file, "r")))	{
-        perror(file);
-        exit(0);
-    }
-
-    for(zon = 0, zc = 0 ; ; ) {
-        zone_data	zone;
-
-        if(!(ptr = fgets(buf, sizeof(buf), fl)))
-            break;
-
-        if(*ptr == '$')
-            break;
-
-        if(*ptr++ != '#')
-            continue;
-
-        GETN(ignored);
-
-        /* alloc a new zone */
-        zone.name.fread(fl);
-        if(!(ptr = fgets(buf, sizeof(buf), fl)))
-            break;
-
-        GETN(zone.top);
-        GETN(zone.lifespan);
-        GETN(zone.reset_mode);
-
-        zone.pcs_in_zone = 0;
-        zone.age = 0;
-
-        /* read the command table */
-        for(cmd_no = 0, cc = 0 ; ; ) {
-            reset_com	cmd;
-
-            if(!(ptr = fgets(buf, sizeof(buf), fl)))
-                break;
-
-            while(isspace(*ptr))
-                ptr++;
-
-            if(*ptr == '*')
-                continue;
-
-            cmd.command = *ptr;
-
-            if(*ptr++ == 'S')
-                break;
-
-            GETN(cmd.if_flag);
-            GETN(cmd.arg1);
-            GETN(cmd.arg2);
-
-            if(cmd.command == 'M' ||
-                    cmd.command == 'O' ||
-                    cmd.command == 'C' ||
-                    cmd.command == 'E' ||
-                    cmd.command == 'P' ||
-                    cmd.command == 'D')
-                GETN(cmd.arg3);
-
-            zone.cmd.push_back(cmd);
-        }
-
-        zone_table.push_back(zone);
-    }
-
-    fclose(fl);
 }
 
 

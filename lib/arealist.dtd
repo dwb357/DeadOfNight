@@ -1,0 +1,15 @@
+<!--
+"-//dead.greenwing.com//Area List 1.0//EN"
+-->
+
+<!ELEMENT	arealist	
+			(area+)
+>
+<!ATTLIST	arealist
+			areamaster	CDATA	#REQUIRED
+>
+
+<!ELEMENT	area		EMPTY>
+<!ATTLIST	area	
+			filename	CDATA	#REQUIRED
+>

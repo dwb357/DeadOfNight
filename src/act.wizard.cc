@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/04/10 10:58:53 $
-*  $Revision: 1.250 $
+*  $Author: smith $
+*  $Date: 2003/04/21 03:49:57 $
+*  $Revision: 1.251 $
 ************************************************************************* */
 
 #include "system.h"
@@ -3774,10 +3774,11 @@ void do_show(COMMAND_ARGS) {
         vector<zone_data, collectable>::iterator	zd;
         zone = 0;
 
-        bottom = 0;
         sb.append(
             "# Zone   name                        lifespan age     rooms     reset   pcs"
             "\n\r");
+
+        int previous = -1;
 
         for(zd = zone_table.begin() ; zd != zone_table.end() ; zd++, zone++) {
             const char	*mode;
@@ -3796,11 +3797,18 @@ void do_show(COMMAND_ARGS) {
                 mode = "!unknown!";
                 break;
             }
+            if ((*zd).bottom!=previous+1)
+            {
+                sb.printf("%4d %-32s %4dm %4dm %6d-%-6d %-8.8s %d\n\r",
+                          -1, "vacant spot", 0,
+                          0, previous+1, (*zd).bottom-1,
+                          "noway", 0);                
+            }
             sb.printf("%4d %-32s %4dm %4dm %6d-%-6d %-8.8s %d\n\r",
                       zone, (*zd).name.c_str(), (*zd).lifespan,
-                      (*zd).age, bottom, (*zd).top,
+                      (*zd).age, (*zd).bottom, (*zd).top,
                       mode, (*zd).pcs_in_zone);
-            bottom = (*zd).top+1;
+            previous = (*zd).top;
         }
     } else if(is_abbrev(buf, "objects")) {
         which_i = reinterpret_cast<index_table<game_data*>*>(&obj_index);
@@ -3817,22 +3825,25 @@ void do_show(COMMAND_ARGS) {
 
         else {
             if (zone>=0) {
-                bottom = zone ? (zone_table[zone-1].top+1) : 0;
+                bottom = zone ? (zone_table[zone].bottom) : 0;
                 top = zone_table[zone].top;
             }
 
             sb.append("VNUM  count limit names\n\r");
             int objn = 0;
             for(it = which_i->begin() ; it != which_i->end() ; ++it, ++objn)
-                if((*it).pos) {
-                    if((zone >= 0) ? (objn<bottom || objn>top)
-		       : !isname(zonenum, (*it).name))
-                        continue;	/* optimize later*/
+            {
+                if((zone >= 0) ? (objn<bottom || objn>top)
+                               : !isname(zonenum, (*it).name))
+                    continue;	/* optimize later*/
 
-                    sb.printf("%5d %4d %4d  %s\n\r",
-                              objn, (*it).number, (*it).limit,
-                              (*it).name.c_str());
-                }
+                if (!(*it).name)
+                    continue;
+                    
+                sb.printf("%5d %4d %4d  %s\n\r",
+                          objn, (*it).number, (*it).limit,
+                          (*it).name.c_str());
+            }
         }
     }
     else if (is_abbrev(buf, "rooms"))

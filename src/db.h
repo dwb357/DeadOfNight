@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/04/10 10:59:47 $
-*  $Revision: 1.73 $
+*  $Date: 2003/04/17 12:39:27 $
+*  $Revision: 1.74 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -28,12 +28,14 @@ extern long file_version;
 /* public procedures in db.c */
 
 void boot_db(void);
-void boot_objects(const char* file);
-void boot_mobiles(const char* file);
 void boot_players(const char* dir);
-void boot_world(const char* file);
+void boot_arealist(const char* file);
+void boot_areas();
+void verify_areas();
 
-void boot_zones(const char* file);
+char_data* parse_mobile(FILE* fl, int nr);
+obj_data* parse_object(FILE* fl, int nr);
+
 void kill_zones(void);
 
 void boot_songs(const char* file);
@@ -49,7 +51,7 @@ void completely_cleanout_room(room_data* rp);
 void cleanout_room(room_data* rp);
 void set_title(char_data* ch);
 void reset_zone(int zone);
-bool load_one_room(FILE* fl, room_data* p);
+bool load_one_room(FILE* fl, room_data* p, unsigned int zone_num);
 bool UnderLimit(int rnum, int most);
 void extract_obj(obj_data *obj);
 obj_data *get_obj_num(int nr);
@@ -109,17 +111,22 @@ public:
 /* zone definition structure. for the 'zone-table'   */
 class zone_data {
 public:
+    sstring_t filename;         /* name of the location of file */
     sstring_t name;			/* name of this zone          */
     int lifespan;		/* how long between resets (minutes)  */
     int age;			/* current age of this zone (minutes) */
+    int bottom;			/* lower limit for rooms in this zone */
     int top;			/* upper limit for rooms in this zone */
 
     int reset_mode;		/* conditions for reset (see below)   */
     vector<reset_com, ptrfree> cmd;
 
+    bool loaded;
+
     int pcs_in_zone;		/* count of pc's in this zone	      */
 
-    zone_data(void) : name() {
+    zone_data(void) : filename(), name() {
+        loaded=false;
     }
 
     /*
@@ -223,6 +230,17 @@ public:
 
 int real_mobile(int virt);
 int virt_mobile(int real);
+
+class MobileIterator
+{
+public:
+    MobileIterator(void) {}
+    virtual ~MobileIterator(void) {}
+
+    virtual bool	operator()(char_data* mob) = 0;
+
+    bool	iterate(void);
+};
 
 void init_world(void);
 void close_world(void);

@@ -100,7 +100,8 @@ void db_boot_objects(void)
     if(!objs_in)
     {
 	db_init();
-	boot_objects(obj_file.c_str());
+        boot_arealist("arealist.xml");
+        boot_areas();
 	objs_in = 1;
     }
 }
@@ -112,7 +113,8 @@ void db_boot_mobiles(void)
     if(!mobs_in)
     {
 	db_init();
-	boot_mobiles(mob_file.c_str());
+        boot_arealist("arealist.xml");
+        boot_areas();
 	mobs_in = 1;
     }
 }

@@ -4,9 +4,9 @@
 /* ************************************************************************
  * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2003/03/11 18:03:31 $
-*  $Revision: 1.66 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 11:05:17 $
+*  $Revision: 1.67 $
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -676,6 +676,10 @@
 
 #define GUILD_PUBID	"-//dead.greenwing.com//Guild List 1.0//EN"
 #define GUILD_SYSID	"guildlist.dtd"
+
+#define AREAS_PUBID	"-//dead.greenwing.com//Area List 1.0//EN"
+#define AREAS_SYSID	"arealist.dtd"
+#define AREA_LIST_FILE  "arealist.xml"
 
 #define WEAPON_SMITE	0
 #define WEAPON_STAB	1

@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2003/04/10 11:05:13 $						  *
-*  $Revision: 1.206 $							  *
+*  $Date: 2003/04/17 12:39:38 $						  *
+*  $Revision: 1.207 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -999,14 +999,14 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname) {
                 }
 
                 rp->number = vnum;
-                load_one_room(fp, rp);
+                load_one_room(fp, rp, 0);
 
             } else {
                 send_to_char(".",ch);
                 /*  read w/out loading */
                 dummy = new room_data;
                 dummy->number = vnum;
-                load_one_room(fp, dummy);
+                load_one_room(fp, dummy, 0);
                 delete dummy;
             }
         } else if(!strncmp(ptr, "$~", 2))

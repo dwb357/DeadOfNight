@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/13 03:16:56 $
-*  $Revision: 1.53 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 11:03:20 $
+*  $Revision: 1.54 $
 ************************************************************************* */
 
 #include "system.h"
@@ -606,66 +606,54 @@ bool shop_keeper(SPEC_MOB_ARGS) {
     return false;
 }
 
-void boot_the_shops(void) {
-    char buf[256];
+void read_shop(FILE* shop_f)
+{
     int temp;
     int count;
-    FILE *shop_f;
+    shop_data	shop;
 
-    if (!(shop_f = fopen(SHOP_FILE, "r"))) {
-        perror("Error in boot shop\n");
-        exit(0);
+    for(count=0;count<MAX_PROD;count++) {
+        fscanf(shop_f,"%d \n", &temp);
+        if (temp >= 0)
+            shop.producing[count]= real_object(temp);
+        else
+            shop.producing[count]= temp;
     }
+    fscanf(shop_f,"%lf \n", &shop.profit_buy);
+    fscanf(shop_f,"%lf \n", &shop.profit_sell);
+    for(count=0;count<MAX_TRADE;count++) {
+        fscanf(shop_f,"%d \n", &temp);
+        shop.type[count] = temp;
+    }
+    shop.no_such_item1.fread(shop_f);
+    shop.no_such_item2.fread(shop_f);
+    shop.do_not_buy.fread(shop_f);
+    shop.missing_cash1.fread(shop_f);
+    shop.missing_cash2.fread(shop_f);
+    shop.message_buy.fread(shop_f);
+    shop.message_sell.fread(shop_f);
+    fscanf(shop_f,"%d \n", &shop.temper1);
+    fscanf(shop_f,"%d \n", &shop.temper2);
+    fscanf(shop_f,"%d \n", &shop.keeper);
+    fscanf(shop_f,"%d \n", &shop.with_who);
+    fscanf(shop_f,"%d \n", &shop.in_room);
+    fscanf(shop_f,"%d \n", &shop.open1);
+    fscanf(shop_f,"%d \n", &shop.close1);
+    fscanf(shop_f,"%d \n", &shop.open2);
+    fscanf(shop_f,"%d \n", &shop.close2);
 
-    while(fgets(buf, sizeof(buf), shop_f)) {
-        if(*buf == '#')		/* a new shop */
+    shop_index.push_back(shop);
+}
+
+void verify_shops()
+{
+    vector<shop_data, collectable>::iterator	it;
+    for(it = shop_index.begin() ; it != shop_index.end() ; ++it)
+        if(real_mobile((*it).keeper) < 0)
         {
-            shop_data	shop;
-
-            for(count=0;count<MAX_PROD;count++) {
-                fscanf(shop_f,"%d \n", &temp);
-                if (temp >= 0)
-                    shop.producing[count]= real_object(temp);
-                else
-                    shop.producing[count]= temp;
-            }
-            fscanf(shop_f,"%lf \n", &shop.profit_buy);
-            fscanf(shop_f,"%lf \n", &shop.profit_sell);
-            for(count=0;count<MAX_TRADE;count++) {
-                fscanf(shop_f,"%d \n", &temp);
-                shop.type[count] = temp;
-            }
-            shop.no_such_item1.fread(shop_f);
-            shop.no_such_item2.fread(shop_f);
-            shop.do_not_buy.fread(shop_f);
-            shop.missing_cash1.fread(shop_f);
-            shop.missing_cash2.fread(shop_f);
-            shop.message_buy.fread(shop_f);
-            shop.message_sell.fread(shop_f);
-            fscanf(shop_f,"%d \n", &shop.temper1);
-            fscanf(shop_f,"%d \n", &shop.temper2);
-            fscanf(shop_f,"%d \n", &shop.keeper);
-            fscanf(shop_f,"%d \n", &shop.with_who);
-            fscanf(shop_f,"%d \n", &shop.in_room);
-            fscanf(shop_f,"%d \n", &shop.open1);
-            fscanf(shop_f,"%d \n", &shop.close1);
-            fscanf(shop_f,"%d \n", &shop.open2);
-            fscanf(shop_f,"%d \n", &shop.close2);
-
-            if(real_mobile(shop.keeper) > 0)
-                shop.keeper = real_mobile(shop.keeper);
-            else {
-                print_log("Non-existent shopkeeper vnum = %d in room %d",
-                          shop.keeper, shop.in_room);
-                shop.keeper = 0;
-            }
-
-            shop_index.push_back(shop);
-        } else if(*buf == '$')	/* EOF */
-            break;
-    }
-
-    fclose(shop_f);
+            print_log("Shop listed as having keeper %d, but mob doesnt exist.",
+                      (*it).keeper);
+        }    
 }
 
 void kill_shops(void) {

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/03/02 20:46:30 $
-*  $Revision: 1.112 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 10:59:49 $
+*  $Revision: 1.113 $
  */
 
 #include "system.h"
@@ -67,7 +67,6 @@ FILE *mob_f;			/* file containing mob prototypes  */
 */
 
 /* forward declarations */
-char_data* read_mobile(int nr);
 char_data* parse_mobile(FILE* fp, int nr);
 void clone_opinion(Opinion* op);
 
@@ -82,15 +81,6 @@ char_data*      FindLiveChar(GAMEDATA id) {
     if (tmp_ch && tmp_ch->live()) 
          return tmp_ch;
     return NULL;
-}
-
-void boot_mobiles(const char* file) {
-    if (!(mob_f = fopen(file, "r"))) {
-        perror(file);
-        exit(0);
-    }
-
-    unique_mob = mob_index.generate(mob_f, "mobile");
 }
 
 /* create a new mobile */
@@ -109,9 +99,6 @@ char_data* make_mobile(int nr, int type) {
     if((rl < 0) || (rl >= static_cast<int>(mob_index.size())))
         return NULL;
 
-    if(!mob_index[rl].proto)
-        mob_index[rl].proto = read_mobile(rl);
-
     if(mob_index[rl].proto)
         mob = new char_data(mob_index[rl].proto);
     else
@@ -126,11 +113,6 @@ char_data* make_mobile(int nr, int type) {
     return mob;
 }
 
-/* read a mobile from MOB_FILE */
-char_data *read_mobile(int nr) {
-    fseek(mob_f, mob_index[nr].pos, 0);
-    return parse_mobile(mob_f, nr);
-}
 #define GETN(fld) \
 { \
     long tmp; \
@@ -161,9 +143,9 @@ char_data* parse_mobile(FILE* mob_f_in, int nr) {
     int cnt, size, mod;
     int virt;
 
-    virt = virt_mobile(nr);
+    virt = nr;
 
-    fseek(mob_f_in, mob_index[nr].pos, 0);
+//    fseek(mob_f_in, mob_index[nr].pos, 0);
 
     mob = new char_data();
 
@@ -1519,4 +1501,19 @@ void char_data::save_modified(void)
 	if(saved >= kMaxSave)
 	    break;
     }
+}
+
+bool MobileIterator::iterate(void)
+{
+    index_table<char_data*>::iterator it;
+    register int i;
+
+    for(it = mob_index.begin(), i = 0  ; it != mob_index.end() ; ++it, ++i)
+    {
+        char_data *temp;
+        if((temp = (*it).proto) != 0 && operator()(temp))
+            return true;
+    }
+
+    return false;
 }
