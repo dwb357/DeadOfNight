@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:37 $
-*  $Revision: 1.48 $
+*  $Date: 1998/12/03 20:21:13 $
+*  $Revision: 1.49 $
 */
 
 #include "config.h"
@@ -56,7 +56,9 @@ extern "C"
 #define DEFAULT_RENT_NORMAL	0
 #define DEFAULT_RENT_LIMITED	35
 
-rent_info_t auto_rent_info =  {	DEFAULT_RENT_LIMITED, 50 };
+rent_info_t auto_rent_info =	{ 100, 100 };	// way high auto-rent rent
+rent_info_t crash_rent_info =	{ 0, 0 };	// no rent for crash saves
+
 rent_info_t default_rent_info = { DEFAULT_RENT_NORMAL, DEFAULT_RENT_LIMITED };
 
 static void drop_unrented_obj(char_data* ch, obj_data* obj);
@@ -292,10 +294,12 @@ int OfferChar(char_data* recep, char_data* ch,
 
     if(!ri)
     {
-	if(room == AUTO_RENT)
-	    ri = &auto_rent_info;
-	else
-	    ri = &default_rent_info;
+	switch(room)
+	{
+	case AUTO_RENT:		ri = &auto_rent_info;		break;
+	case CRASH_RENT:	ri = &crash_rent_info;		break;
+	default:		ri = &default_rent_info;	break;
+	}
     }
 
     for(i = 1 ; i < MAX_WEAR ; ++i)
@@ -759,30 +763,29 @@ static void drop_unrented_obj(char_data* ch, obj_data* obj)
 
 int ChargeRent(char_data* ch)
 {
-    long		time_off;
     dword		total_rent;
-    double		hours_off;
-    double		days_off;
     char		buf[256];
     int			gold;
     
-    time_off = time(0) - ch->logon;
-    hours_off = ((double) time_off) / (60. * 60.);
     if(IS_SET(ch->delete_flag, HOUSED))
     {
-      total_rent = 0;
-      strcpy(buf, "Char reconnected from check-in");
+	total_rent = 0;
+	strcpy(buf, "Char reconnected from check-in");
     }
-    else if((hours_off < 1.0) && (ch->in_room == AUTO_RENT))
+    else if(ch->in_room == CRASH_RENT)
     {
 	total_rent = 0;
-	strcpy(buf, "Char reconnecting after auto-rent");
+	strcpy(buf, "Char reconnecting after crash-rent");
     }
     else
     {
-	days_off = hours_off / 24.;
+	long time_off = time(0) - ch->logon;
+	double hours_off = ((double) time_off) / (60. * 60.);
+	double days_off = hours_off / 24.;
 	total_rent = (long) ((double) ch->rent_cost * days_off);
-	sprintf(buf, "Rent %ld for %.1f hours", total_rent, hours_off);
+	sprintf(buf, "%sRent %ld for %.1f hours",
+		ch->in_room == AUTO_RENT ? "Auto-" : "", 
+		total_rent, hours_off);
     }
    
     slog(buf);
