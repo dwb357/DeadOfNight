@@ -8,7 +8,7 @@ A small elf boy, no more than 15 in age, stands before you wearing forest
 clothes.  He seems to only want to help you and keep the room in orderly
 condition.
 ~
-2 0 1000 A 0
+2 524288 1000 A 0
 1 20 20 1d4 1d3
 -1 0 0 1
 7 7 1
@@ -29,7 +29,7 @@ A young Rebel in training, this elven girl is dressed in forest clothes.
 Her long dark hair is pulled back and tied with vines.  Her dark eyes
 have a slight upward tilt to them.  
 ~
-2 0 1000 A 0
+2 524288 1000 A 0
 35 20 20 1d4 1d3
 -1 0 0 1
 7 7 2
