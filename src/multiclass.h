@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:10 $
-*  $Revision: 1.6 $
+*  $Date: 1999/11/24 21:06:35 $
+*  $Revision: 1.6.2.1 $
 */
 
 #ifndef MULTICLASS_H
@@ -16,7 +16,6 @@ int OnlyClass( struct char_data *ch, int clss);
 int HowManyClasses(struct char_data *ch);
 int BestClass(struct char_data* ch);
 int BestFightingClass(struct char_data *ch);
-int BestThiefClass(struct char_data *ch);
 int BestMagicClass(struct char_data *ch);
 int GetMaxLevel(struct char_data *ch);
 int GetSecMaxLev(struct char_data* ch);
