@@ -25,3 +25,21 @@ create CGuild
 	enlist		5
 	eject		5
 end
+create CGuild
+	number		5
+	name		"ZHA"
+	master		"Ikill"
+	entry		15
+end
+create CGuild
+	number		6
+	name		"Natural Order"
+	master		"Lithanos"
+	entry		15
+end
+create CGuild
+	number		7
+	name		"Diablo"
+	master		"Zifnab"
+	entry		15
+end
