@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.44 $
+*  $Date: 2002/05/20 22:20:22 $
+*  $Revision: 1.45 $
 ***************************************************************************/
 
 #include "system.h"
@@ -84,6 +84,9 @@ void boot_db(void) {
     log("   Commands.");
     assign_command_pointers();
 
+    log("Load clans.");
+    CGuild::InitGuilds();
+
     log("Booting Mobiles.");
     boot_mobiles(MOB_FILE);
 
@@ -124,9 +127,6 @@ void boot_db(void) {
 
     log("Loading songs.");
     boot_songs(SONG_FILE);
-
-    log("Load clans.");
-    CGuild::InitGuilds();
 
     for (i = 0; i < (int) zone_table.size(); i++) {
         char	*s;
