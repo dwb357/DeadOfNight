@@ -52,6 +52,14 @@ public:
     void addSeealso(const sstring_t&);
     void addDescription(const sstring_t&, int = 0);
     void addKeyword(const sstring_t&);
+    void addSyntax(const sstring_t&, int = 0);
+    void addLevel(int, const sstring_t&);
+    void setType( const sstring_t& );
+    void setMana( const sstring_t& );
+    void setMove( const sstring_t& );
+    void setDamage( const sstring_t& );
+    void setDuration( const sstring_t& );
+    void addRace(const sstring_t& );
 
     int descCount(void) const;
     const trustDesc& getTrustDesc(int) const;

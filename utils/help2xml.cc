@@ -324,6 +324,7 @@ DOMElement*	BuildDOMEntry(FILE* fp, DOMDocument* document)
 		  if((clvl=sLItem->classlvl[k])!=0){
 		    snprintf(valStr, sizeof(valStr), "%d", clvl);
 		    DOMElement* dome=AddTextElement(document, entry, gLevelElement, valStr);
+		    setAttribute(dome,"lev",valStr);
 		    setAttribute(dome,"class",classes[k]);
 		  }
 		//crosscheck type.  hoorah!

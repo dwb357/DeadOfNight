@@ -2,8 +2,8 @@
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.14 $
+*  $Date: 2002/11/09 05:14:56 $
+*  $Revision: 1.15 $
  */
 
 #include "system.h"
@@ -12,6 +12,7 @@
 #ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
+#include <ctype.h>
 
 #include "structs.h"
 #include "config.h"
@@ -96,7 +97,7 @@ void AddParseEntry(parse_table* tableP,
         } else {
             /* conceivably have to split an entry here */
             while((match_len < entry->same_len) &&
-                    (entry->key[match_len] == key[match_len])) {
+                    (toupper(entry->key[match_len]) == toupper(key[match_len]))) {
                 match_len++;
             }
 
