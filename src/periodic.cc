@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/02 04:18:56 $
-*  $Revision: 1.45 $
+*  $Date: 1997/10/02 04:49:49 $
+*  $Revision: 1.46 $
 */
 
 #include "config.h"
@@ -417,8 +417,12 @@ public:
     {
 	char_data*		ch = FindChar(m_player);
 
-	if(!ch || (ch->timers[m_which] != this))
-	    log("link check failed");
+	if(!ch || (ch->timers[m_which] == this))
+	    return;
+
+	log("link check failed");
+
+	m_player = 0;
     }
 
     void process(int now)
@@ -501,16 +505,16 @@ void update_one_regen(struct char_data* ch, int index,
 	}
 	else if(event->rate() != gain)
 	{			// already healing, update when
-	    int next = gain;
-
-	    if(event->when())
-		next = gain - (pulse - (event->when() - event->rate()));
+	    int next = gain - (pulse - (event->when() - event->rate()));
 	    
+	    next = MIN(MAX(next, 0), gain);
+
+	    print_log("gain: %s(%d) %d - (%d - (%d - %d)) = %d",
+		      GET_REAL_NAME(ch), index,
+		      gain, pulse, event->when(), event->rate(), next);
+
 	    event->rate(gain);
 	    event->cancel();
-	    
-	    next = MIN(MAX(next, 0), PULSE_PER_MUD_HOUR);
-
 	    event->queue(next_pulse(next), TRUE);
 	}
     }
