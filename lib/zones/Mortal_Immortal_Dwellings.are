@@ -585,7 +585,7 @@ A board labeled "Imm/Builders" is on the wall.
 0 0 0 0
 1000 0 0
 P
-board -guild=2 -read=1
+board -guild=2 -remove=2 -read=1 -write=1
 #361
 rose god~
 an incredibly beautiful rose~
@@ -674,7 +674,7 @@ A board labeled "Builders Exchange" is on the wall.
 0 0 0 0
 1000 0 0
 P
-board -guild=2 -read=1
+board -guild=2 -remove=2 -read=1 -write=1
 #368
 gold wedding ring~
 a gold wedding band~
@@ -715,7 +715,8 @@ L 0     401     20          ; quest board
 L 0     402     20          ; wiz board
 L 0     100     20          ; pc-imm board
 L 0     404     20          ; fledit board
-O 0     360     1     360    ; builders board
+X 0	360     360
+O 0     360     20     360    ; builders board
 L 0     360     20          ; builders board
 X 0	381	370
 O 0	381	20    370    ; imm quest board
