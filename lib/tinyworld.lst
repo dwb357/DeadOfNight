@@ -126,7 +126,10 @@ Baskerville                     11637-11653
 Forgotten_Lake                  11654-11692
 Unallocated			11693-29999
 #Clan Halls			30000-30999
-Mystics                         30925-30949
+Clan_Kindred			30600-30699
+Clan_Knights_of_the_Round	30700-30799
+Clan_Solarian			30800-30899
+Mystics                         30900-30999
 Northern_Roads                  31000-31099
 Southern_Roads                  31100-33159
 #END OF ZONES
