@@ -1,16 +1,6 @@
 # 1 was Immortals
 # 2 was Builders
-#create CGuild
-#	number	3
-#	name	"Solarians"
-#	master	"Leviathan"
-#	sponsor	"Smith"
-#	entry	30
-#	eject	5
-#	enlist	5
-#	level	5
-#	max	7
-#end
+# 3 was Solarians
 create CGuild
 	number	4
 	name	"Kindred"
@@ -30,22 +20,11 @@ create CGuild
 	entry	15
 	max	7
 end
-#create CGuild
-#	number	6
-#	name	"Magic Empire"
-#	master	"Drizzit"
-#	sponsor	"Seth"
-#	entry	40
-#	max	8
-#	enlist	5
-#	eject	6
-#	level	6
-#	abbrev	"Mag"
-#end
+# 6 was Magic Empire
 create CGuild
 	number	7
 	name	"Amazons"
-	master	"Tamrissa"
+	master	"Atalanta"
 	sponsor	"Alicia"
 	max	6
 	enlist	4
@@ -64,4 +43,3 @@ create CGuild
         level   5
         abbrev  "Mar"
 end
-
