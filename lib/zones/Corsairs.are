@@ -1,0 +1,2384 @@
+#MOBILES
+#9500
+seagull gull large~
+a large seagull~
+A large, white gull flaps around here, squawking loudly.
+~
+Dirty white, with a long yellow beak, this sea-bird peers through its
+beady eyes, eyeing the contents of the room.  Its feathers are ragged,
+and some are missing altogether.  Its feet are webbed, and make a patting
+noise as it waddles about.
+~
+192 2048 -100 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 10
+7 7 3 0 1048576 0
+S
+
+~
+F
+
+~
+#9501
+small red crab~
+a small, red crab~
+A little crimson crab scuttles sideways here.
+~
+Covered by a hard red shell, this crab runs in a sideways fashion, making
+little clicking noises to itself.  A pair of pincers are visible
+protruding from the shell; while not appearing to be very sharp, they
+might be able to deliver quite a nip.
+~
+64 0 -113 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 11
+7 7 3 64 1048576 16
+S
+
+~
+F
+
+~
+#9502
+seagull grey~
+a grey seagull~
+A large, grey seagull swoops through the air here.
+~
+Cackling to itself, a seagull dives through the air.  Its feathers are
+white, mottled with a light grey.  On its head, a black patch marks it
+uniquely.  Its beak is a bright orange, and hooks over at the end, giving
+it the right shape to open up a fish.
+~
+192 2048 0 A 2
+22 -1 -1 22d8+299 3d8+9
+-1 0 0 10
+7 7 0
+S
+
+~
+F
+
+~
+#9503
+pirate guard drunk~
+a pirate guard~
+A pirate sits here, hiccupping and singing to himself.
+~
+Hairy and unkempt, a pirate sits against the wall, an unreal bottle held
+in his hand.  Waving it in the air occasionally, he bellows obscenities
+at passing imaginary people.  His hair is loose around his shoulders, and
+its long, greasy ringlets seem to have an oily look about them.
+~
+2 520 -450 A 2
+30 -9 -9 30d8+588 3d8+17
+5273 0
+6 6 4 0 1051648 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9504
+swaying pirate guard~
+an inebriated pirate~
+A bearded pirate stands here, swaying gently.
+~
+Wearing a red headscarf over his long hair, this pirate weaves on the
+spot.  His shoulders are broad, and his skin is browned from many hours
+spent in the sun.  Running from one ear to the other across his throat, a
+large, ragged scar is a souvenir of a previous battle from which there
+was a lucky escape.
+~
+66 262656 -450 A 2
+29 -8 -8 29d8+547 3d8+16
+3498 0
+7 7 4 0 1051648 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9505
+drunk pirate man~
+a drunk pirate~
+A pirate wanders through the tunnels here, groaning to himself.
+~
+Clutching his head in his hand, this dirty dwarf stumbles around in a
+daze.  His beard is tangled and bits of food still hang in the bristles. 
+His well-muscled form has an almost offensive odor hanging around it, a
+sign of not washing for a long time.
+~
+64 262656 -450 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 1706 0 2
+7 7 4 0 1051648 1024
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9506
+sweaty pirate drunk man~
+a sweaty, drunk pirate~
+A man with a bottle in one hand stands here, sweating profusely.
+~
+Tall and well-built, a well-tanned pirate leans against a wall.  He has
+long hair that probably used to be blond, but is now a dirty brown.  His
+torso is covered with a multitude of scars and tattoos, testament to
+years at sea.  One of his eyes has a long scar running through it, and
+the eye itself is a strange milky white color, while the other remains a
+dark brown.
+~
+64 512 -400 A 3
+34 -13 -13 34d8+768 4d8+16
+-1 0 0 1
+7 7 4 0 1051648 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9507
+sleepy pirate drunk~
+a sleepy pirate~
+A pirate sits here, his head drooping down onto his chest.
+~
+Looking at the room through half-closed eyes, this man has drunk more
+than his fair share of alcohol.  His entire right arm is covered with a
+long, winding tattoo of a snake, its head down at his hand.  One of the
+fingers on the left hand is completely missing, with no stump to show
+where it had been, and the thumb of the right hand is only half there -
+what happened to it is a mystery.
+~
+66 0 -400 A 3
+36 -15 -15 36d8+866 4d8+18
+0 0
+7 7 4 1024 1050624 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9508
+pirate drunk angry~
+an aggressive pirate~
+A pirate stands here, arguing with anyone close to him.
+~
+This pirate's mood seems to be nearly as foul as his odor as he bellows
+insults at anyone who disturbs him.  His baleful glare is fixed on a
+point three feet in front of him, and he directs his angry slurring at
+the unfortunate figment of his imagination.  As he rants, clouds of spit
+and alcohol spray out in front of him, giving whoever walks in front an
+impromptu shower of sorts.
+~
+610 262664 -537 A 3
+40 -19 -19 40d8+1081 4d8+22
+1315 0
+7 7 4 0 1312768 16
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9509
+chef pirate cook man~
+the pirate chef~
+A large man, wearing a white hat and sweating profusely stands here.
+~
+A tall, slightly pudgy man with a ruddy complexion, the chef prepares to
+whip up another 'delight'.  His red beard is uncut, with scraps of food
+and other substances stuck in it.  His belly sticks out, with red hair
+running down from his barrel chest to the top of his navel.
+~
+66 512 -564 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 3488 0 2
+7 7 4 1 1051648 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9510
+pirate assistant young~
+a young pirate~
+A young man runs around here, helping the cook.
+~
+Spotty and slightly skinny, this young man is tasked to carry out all the
+jobs the cook doesn't want, like gutting, stuffing and washing up.  His
+expression is one of complete frustration, and he mutters constantly
+under his breath.
+~
+66 512 -125 A 3
+32 -11 -11 32d8+675 4d8+14
+1574 0
+7 7 4 0 1050624 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9511
+drunk pirate man~
+a very drunk pirate~
+A pirate is slumped here, stinking of grog and vomit.
+~
+Half asleep and half dead, this man has had FAR too much to drink.  His
+skin is pale and he snorts to himself occasionally.  His long black hair
+is greasy and looks very dirty, matching with his face.  On his left
+shoulder there is a tattoo of a skull and crossbones on a black
+background, while on his right he has a picture of a lady in a very
+biological position.
+~
+66 4096 -536 A 2
+25 -4 -4 25d8+396 3d8+9
+1321 0
+4 7 4 0 1050624 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9512
+pirate sober guard~
+a sober pirate~
+A pirate stands here, with a deadpan expression.
+~
+Clean-shaven and well-tanned, this man appears to be completely sober. 
+His eyes are a brilliant blue, while his hair is a light brown.  On his
+left bicep, a tattoo of a skull and crossbones has been inked in black. 
+Standing at almost seven feet tall, he almost dwarfs anyone who he comes
+across, which is probably the idea.
+~
+66 262664 -465 A 4
+43 -20 -20 43d8+1258 5d8+21
+9454 0
+7 7 4 0 1050624 0
+P
+generic_warrior
+P
+blocker all north
+S
+
+~
+F
+
+~
+#9513
+pirate first mate man~
+the first mate~
+A hulking, well built man stands here, muttering to himself.
+~
+This man is very large, with huge biceps and a barrel chest.  His face
+bears much scar tissue, and looks like life has been chewing on it.  He
+has a stubbly chin and is missing the earlobe of his left ear.  Apart
+from a small tuft of white hair at the top, he is completely bald.  His
+torso is covered with tattoos, some showing various symbols of his
+profession, others famous ships and flags.
+~
+98 262664 -643 A 4
+43 -20 -20 43d8+1258 5d8+21
+11234 0
+7 7 4 0 265216 0
+P
+generic_warrior
+P
+generic_thief
+S
+
+~
+F
+
+~
+#9514
+captain pirate man jimmy~
+Captain Jimmy~
+A huge man with a massive frame and angry expression stands here.
+~
+Standing over six feet tall and four foot wide, Captain Jimmy is a
+pirate's pirate.  His arms are heavily muscled and scarred from years of
+buccaneering.  His face has a grizzled look about it, with a bushy beard,
+large drooping mustache and bright, penetrating eyes.
+~
+98 33817216 -684 A 4
+45 -20 -20 45d8+1383 5d8+23
+12135 0
+7 7 4 1024 1312768 0
+P
+generic_warrior
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#9515
+pirate man singing drunk~
+a drunk pirate~
+A pirate stands here, bellowing a 'tuneful' sea-shanty.
+~
+Tall and rangy, this pirate has thick dark hair covering most of his
+torso and arms.  His thick, black beard mingles with the chest on his
+hair and the hair on his head, which he wears loose.  One of his eyes is
+a vivid green color, while the other is a rather dull brown.  His arms
+are well muscled and he has a large tattoo of a sword on his right
+forearm.
+~
+68 262656 0 A 3
+35 -14 -14 35d8+816 4d8+17
+0 0
+7 7 4 0 1050624 0
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#9516
+man pirate angry furious~
+a furious pirate~
+A man with a very dark expression glares around the room here.
+~
+Beneath large bushy eyebrows, a pair of bright green eyes angrily stare
+out.  A nose which appears to have been broken many times is flattened
+across his face.  His hair, which is a wiry mess of brown, is very
+unkempt and has pieces of food and dirt hanging in it.
+~
+32866 33554560 -800 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 0 6
+7 7 4 2048 1310720 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9517
+tired pirate man haggard~
+a tired looking pirate~
+A man stands here, with a haggard look on his face.
+~
+With large bags under his eyes, this pirate looks like he hasn't slept in
+days.  His beard is very unkempt and his eyes are a peculiar shade of
+bloodshot.  His skin is drawn and pale, like old parchment.  His
+shoulders are slumped with his tiredness and his eyes keep drooping lower
+and lower.
+~
+2 262656 -564 A 3
+37 -16 -16 37d8+918 4d8+19
+4465 0
+7 7 4 2048 1049600 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#9518
+pirate man clean healthy~
+a healthy looking pirate~
+A man stands here, looking clean and healthy.
+~
+Quite out of keeping with his surroundings, this pirate is clean-shaven,
+not dirty and sober.  His hair has been swept back into a neat ponytail,
+and his face is shaved.  The man's figure is well muscled, while his skin
+is a deep brown from many hours spent in the sun.  His eyes are a vivid
+shade of green, while his locks are a chestnut brown.  Poking through his
+hair, two semi-pointed ears emerge.
+~
+82 33816704 500 A 4
+42 -20 -20 42d8+1197 5d8+20
+-1 4646 0 6
+7 7 4 1024 1050624 4
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#9519
+statue merman guard~
+a merman statue~
+A merman statue stands here, seeming almost alive.
+~
+This statue stands at just under six feet.  Its legs are covered with a
+type of fish scales, while the upper body is covered with a
+bronze-colored skin.  Aside from the scales, the form is that of a human
+being, with the differences marking the figure as a member of Triton's
+Kingdom.  The eyes of the statue are the most brilliant shade of green,
+more so than any king's emerald.
+~
+65538 262784 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 0 12
+7 7 3 256 1051648 4
+P
+generic_warrior
+P
+blocker all south
+S
+
+~
+F
+
+~
+#9520
+statue merwoman guard~
+a merwoman statue~
+A merwoman statue stands here, seeming almost alive.
+~
+The figure of a merwoman stands here, its figure both beautiful and
+sinister.  The expression on the face is twisted into a cruel smile,
+making the statue seem menacing as well as lovely.  A skin of bronze
+scales cover the lower body, while the top half is left bare.  Long hair
+flows down the statue's back and almost touches the floor.
+~
+65602 262784 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 0 12
+7 7 5 256 1051648 4
+P
+generic_warrior
+P
+blocker all south
+S
+
+~
+F
+
+~
+#9521
+pirate jailor man~
+the pirate jailor~
+A large man stands here, whistling to himself.
+~
+Leaning against a wall, this man whistles a sea-shanty to himself.  His
+belly hangs over the waistband of his trousers, and his arms are flabby. 
+Beneath all that fat, there is more than likely enough strength to deal
+with anyone who decides to try and escape.  At the top of his right
+bicep, a large tattoo of a skull has been drawn, with the words, 'Death
+or Glory' beneath it.
+~
+34 262656 -465 A 3
+38 -17 -17 38d8+971 4d8+20
+-1 3748 0 2
+7 7 4 3072 1048576 0
+P
+generic_warrior
+P
+blocker all west
+S
+
+~
+F
+
+~
+#9522
+doctor hermann pirate man~
+Dr. Hermann~
+A man covered in blood stands here, giggling.
+~
+Old and withered, Doctor Hermann stands here, his hands covered in dry
+blood.  His hair sticks out from the side of his head in grey wisps like
+little clouds.  His nose is large and hooked, giving him the look of a
+bird of prey.  Long scars mark his arms and chest, while tattoos cover
+almost his entire torso.
+~
+2 262272 -673 A 4
+41 -20 -20 41d8+1138 5d8+19
+7646 0
+7 7 4 262144 1051648 0
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#9523
+rat large roland~
+a large rat~
+A cat-sized rat scuttles across the room here.
+~
+Its yellow teeth dripping with rat-spit, this disgusting creature is
+around the size of a family cat but a lot uglier.  A thin layer of dirty
+fur covers its body, which is speckled with large scabs and scars.
+~
+192 524288 -544 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 46
+7 7 3 0 256 0
+S
+
+~
+F
+
+~
+#9524
+rat vermin~
+a verminous rat~
+A small, black rat sits here, sniffing the air.
+~
+Though missing half an ear, this rat seems to be well-fed and healthy. 
+Its eyes bulge out slightly, and its nose twitches constantly.  The tip
+of its tail is missing as well as patches of its black fur.
+~
+192 524288 -531 A 3
+33 -12 -12 33d8+721 4d8+15
+-1 0 0 46
+7 7 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#9500
+coconut nut brown~
+a hairy brown coconut~
+A large, brown nut lies here, with thick hair on its surface.
+~
+use~
+17 16 1 0
+10 10 10 0
+11 0 0
+E
+coconut~
+  About six inches in diameter, this coconut has a thick husk on it and
+three black marks at the top that look like three pure black eyes.
+~
+L
+1
+#9501
+bush flower red~
+a red bushflower~
+A small flower lies here, its leaves a bright scarlet.
+~
+use~
+13 16 16385 0
+0 0 0 0
+2 0 0
+E
+flower bushflower red~
+  The leaves of this flower blend from scarlet to dark crimson close to
+the center.  Tiny thorns jag out from the stem, their tips a dark blue
+color.
+~
+L
+1
+#9502
+broken glass shard sliver~
+a sliver of broken glass~
+A shard of brown glass lies here.
+~
+use~
+5 33619968 24577 2147483648
+0 4 7 11
+5 5000 10000
+A
+4 -2
+A
+40 2
+E
+sliver broken glass~
+  About one foot long, this shard of broken glass has a razor sharp edge,
+with a needle point.  The glass has a brown hue, with various
+imperfections spoiling its surface.
+~
+L
+24
+#9503
+conch shell seashell~
+a large conch shell~
+A pink shell lies here, curling in on itself.
+~
+use~
+4 72 16385 1073741824
+40 10 10 42
+6 13215 25000
+E
+conch shell pink seashell~
+  A shell in the shape of a spiral. this conch has a white edge to the
+pink color of the curls.  One end has a small hole the size of a eyeball,
+while the other has a large, bell-shaped hole.  On the outside of the
+shell, an inscription spirals along the curve of the shell, reading
+'Pirates' treasure opens many doors.'
+~
+L
+30
+#9504
+rotting meat rotten green~
+a hunk of rotting meat~
+A large chunk of meat lies here, turning slightly green.
+~
+use~
+19 0 1 0
+11 0 0 1
+1 0 0
+E
+meat rotten hunk green rotting~
+  Originally brown, this piece of meat has turned slightly green with age
+and the sea air.
+~
+L
+1
+#9505
+green bottle~
+a green bottle~
+A bottle made from green glass lies here.
+~
+use~
+17 0 1 0
+10 10 4 0
+11 0 0
+E
+green bottle~
+  A large, thin-necked bottle, the label on it reading 'For Those Nights
+You Don't Want To Remember'.
+~
+L
+1
+#9506
+green mass food slime~
+a mass of green slime~
+A puddle of slime, probably food, lies here, 
+~
+use~
+19 0 1 0
+2 0 0 0
+0 0 0
+E
+slime mass green food~
+  This spongy pile of green matter was probably a vegetable in its last
+life.  Now, it has been left to decompose and it has done so with style. 
+A repulsive smell wafts up from the ex-vegetable, which drips gently.
+~
+L
+1
+#9507
+rotting chicken leg ~
+a rotting chicken leg~
+A rotting chicken leg has been dropped here.
+~
+use~
+19 16 1 0
+5 0 0 1
+0 0 0
+E
+chicken leg rotten~
+  A half-eaten leg has been left here, a bone poking through the green
+meat.
+~
+L
+1
+#9508
+candle melted~
+a half-melted candle~
+A candle lies here, half of the wax melted away
+~
+use~
+1 65616 16385 0
+0 0 0 0
+0 0 0
+A
+34 -10
+A
+35 -10
+E
+candle melted wax~
+  A wax candle, originally thin and white, now has burned down to a
+bubbly, withered mess.  The wick is still present and the candle can
+still be used as a light.
+~
+L
+1
+#9509
+wooden mug~
+a wooden mug~
+A heavy wooden mug, bound with thin iron bands, stands here.
+~
+use~
+17 20 1 0
+3 1 1 0
+4 0 0
+E
+wooden mug~
+  This mug has been made out of strips of wood strapped together with
+bands, much like a miniature barrel with a handle.
+~
+L
+1
+#9510
+broken pot~
+a broken pot~
+A broken pot, with a large crack down the side, stands here.
+~
+use~
+15 65544 1 0
+50 0 0 0
+56 400 100
+E
+pot broken~
+  A terracotta color, this pot has pictures of warriors and Amazons
+painted on the side.  The figures are locked in mortal combat, with the
+Amazon women seeming to be on the winning side.
+~
+L
+35
+#9511
+ears necklace ear~
+a necklace of ears~
+A necklace formed from severed and bloody ears lies here.
+~
+use~
+11 33554512 5 2147483664
+0 0 0 0
+3 15000 75000
+A
+1 2
+A
+4 -5
+E
+necklace ears ear~
+  A foul necklace, made from twine.  Sixteen ears have been removed from
+their owners and strung onto the twine.  Each of the ears has shrunk due
+to age, but that makes it no less despicable.
+~
+L
+20
+#9512
+stash treasure small~
+a small stash~
+A tidy pile of coins lies here, catching the light.
+~
+use~
+20 0 1 0
+25000 0 0 0
+1 0 0
+#9513
+rust rusted cutlass sword~
+a rusty cutlass~
+A cutlass stands against the wall here, rusting slightly.
+~
+use~
+5 100663300 8193 0
+0 4 7 3
+7 13000 50000
+A
+46 1
+A
+30 4
+E
+rusty sword rusted cutlass~
+  From the hilt to the tip, there is a thin line of brown rust running
+the length of this sword.  The edge appears reasonably sharp and in good
+condition, however.
+~
+L
+29
+#9514
+dagger broken~
+a split dagger~
+A dagger with only a shard of the blade remaining is stuck in the ground here
+~
+use~
+5 4 24577 2684354627
+0 4 4 1
+3 6000 12000
+A
+2 2
+A
+40 -1
+A
+57 3
+E
+dagger broken~
+  About four inches from the hand guard, this dagger has been untidily
+shattered.  The remaining piece of it is jagged, like an orc axe.
+~
+L
+20
+#9515
+shining dagger~
+a shining dagger~
+A shining dagger has been embedded in the wall here.
+~
+use~
+5 33554436 24577 2149581468
+0 5 5 11
+3 30000 10000
+A
+40 2
+A
+13 25
+A
+5 -3
+A
+57 3
+E
+shining dagger~
+  The blade of this dagger has been inscribed with many different runes. 
+Some of them are colored a deep umber, while others are a sky blue.
+~
+L
+40
+#9516
+dart green~
+a small green dart~
+A small dart with green feathers lies here.
+~
+use~
+5 33554468 57345 0
+0 5 5 10
+1 1000 20000
+E
+dart green~
+  A dart with green feathers and small red bands down the side lies here.
+~
+L
+30
+#9517
+seachest chest sea~
+a large, heavy seachest~
+A large, iron bound seachest lies here, covered in a thick layer of dust.
+~
+use~
+15 134217769 0 0
+100 15 9518 0
+9999 0 -1
+E
+seachest~
+  Set in the centre of the chest, a large lock has been set.  The
+bindings around the chest are made from tempered iron, and have a magical
+glow about them.
+~
+#9518
+large key iron~
+a large iron key~
+A key lies here, intricate in design and made from iron.
+~
+use~
+18 4 1 0
+0 0 0 0
+1 0 -1
+E
+key iron~
+  A key in the shape of a sea-squid.  Its tentacles curl around and form
+the key itself.
+~
+#9519
+sea spirit~
+the Spirit of the Sea~
+An orb floats here, the sound of the waves emanating from it.
+~
+use~
+11 33554534 1048577 536871168
+0 0 0 0
+1 40000 40000
+A
+29 65536
+A
+5 1
+E
+sea spirit~
+  A small, light blue orb bobs in the air next to you.  The surface of it
+swims constantly with a foam-like liquid.  From inside the orb, the sound
+of gulls calling and waves crashing can be heard.
+~
+L
+45
+#9520
+copper key~
+a copper key~
+A small copper key lies here, slightly tarnished.
+~
+use~
+18 4 1 0
+0 0 0 0
+1 0 -1
+E
+key copper~
+  The design of this key is simple:  two bands of copper intertwined
+about each other.  The edges of the metal have turned a strange shade of
+green.
+~
+#9521
+corpse man dead ~
+a dead man~
+A corpse lies here, horribly mutilated and bloodied.
+~
+use~
+15 16 1 0
+30 0 0 0
+45 0 -1
+E
+corpse man dead~
+  Inside the dead man, there is the usual collection of innards and
+fluids, as well as a last meal by the look of things.
+~
+L
+1
+#9522
+heart man human~
+a human heart~
+A heart lies here, dripping blood.
+~
+use~
+11 8 1048577 0
+0 0 0 0
+2 1000 10000
+A
+5 1
+E
+heart~
+  About the size of a normal fist, this heart is a deep pink, turning to
+crimson at the edges.  Blood seeps out of the valves, and it is
+slightly spongy to the touch, like a ... sponge.
+~
+L
+10
+#9523
+kidney man human~
+a human kidney~
+A kidney lies here, looking bean-shaped.
+~
+use~
+13 144 16385 0
+0 0 0 0
+2 100 100
+E
+kidney~
+  Shaped like a kidney bean, this organ has been cut from the body of a
+human.
+~
+L
+1
+#9524
+stomach man human~
+a human stomach~
+A stomach lies here, bulging slightly.
+~
+use~
+15 16 1 0
+5 0 0 0
+6 100 100
+E
+stomach~
+  Resembling a large pink bag, this stomach has a small opening at the
+top, and another, slightly smaller opening at the bottom.
+~
+#9525
+food digested ~
+a mass of half-digested food~
+A pile of food lies here, half-slime and half solid.
+~
+use~
+19 128 1 0
+2 0 0 1
+0 100 100
+E
+food digested~
+  A disgusting mass of green bile and previously pink food; why anyone
+would want to carry this round is a mystery.
+~
+#9526
+chainmail mail shirt~
+a chainmail shirt~
+A light, shiny chainmail shirt lies here.
+~
+use~
+11 33554438 9 536870912
+0 0 0 0
+6 7500 45000
+A
+13 25
+A
+1 2
+E
+chainmail mail shirt~
+  Made from small links of metal, this shirt reflects the light and
+appears to be quite well made.
+~
+L
+45
+#9527
+cutlass sword pirate~
+a large curved cutlass~
+A curved sword lies here.
+~
+use~
+5 33554436 8193 2098076
+0 4 8 5
+5 10000 15000
+A
+40 1
+A
+2 1
+E
+cutlass sword~
+  About four feet in length, with a curved blade, this cutlass has many
+notches along the length of the blade.
+~
+L
+30
+#9528
+trousers~
+a pair of ragged trousers~
+A pair of blue trousers, ripped around the ankles, lies here.
+~
+use~
+11 0 33 8388608
+0 0 0 0
+0 4000 5000
+A
+2 2
+E
+trousers~
+  These trousers have slash marks and burns along all of their length. 
+The material is rough and coarse, probably not the height of fashion.
+~
+L
+25
+#9529
+dagger notched~
+a notched dagger~
+A dagger lies here, with many holes and notches along its blade.
+~
+use~
+5 132 24577 2147483648
+0 4 5 11
+2 1300 1000
+A
+2 -1
+A
+57 3
+E
+dagger~
+  With many notches along the blade, this dagger resembles a small saw
+rather than a dagger.
+~
+L
+25
+#9530
+crude mace~
+a crude mace~
+A large branch with nails hammered in lies here.
+~
+use~
+5 8 8193 8388608
+0 3 8 4
+7 6000 13000
+A
+1 2
+E
+crude mace~
+  This branch is around three feet long and has had large nails hammered
+through the wood, providing a very effective means of stopping enemies.
+~
+L
+29
+#9531
+shirt loose~
+a loose, white shirt~
+A flowing white shirt lies here in a crumpled heap.
+~
+use~
+11 0 9 0
+0 0 0 0
+1 100 100
+E
+loose shirt~
+  Once white, probably, this shirt has seen much better days.  Stains on
+the sleeves show a history of encounters with wine, foods, and blood.
+~
+L
+1
+#9532
+breeches~
+a pair of old breeches~
+A pair of breeches, covered in stains and dirt, lie here.
+~
+use~
+11 32 33 2097251
+0 0 0 0
+3 7500 5000
+A
+14 50
+A
+40 -2
+E
+breeches~
+  Full of holes and covered in stains, these breeches have seen better
+days.  They were probably red one day, but time and life has ruined their
+style.
+~
+L
+40
+#9533
+bottle ale~
+a bottle of ale~
+A large brown bottle lies here, with 'Strong Ale' written on the side.
+~
+use~
+17 8 1 0
+6 6 3 0
+7 0 0
+L
+1
+#9534
+spear long~
+a long wooden spear~
+A spear lies here, around six feet in length.
+~
+use~
+5 8 8193 67
+0 4 3 13
+4 0 0
+A
+18 3
+A
+19 1
+E
+spear~
+  At six feet long, this spear has a tip of nearly a foot of steel. 
+Small carvings around the shaft indicate hand grips.
+~
+L
+36
+#9535
+chain leggings~
+a pair of chain leggings~
+A pair of leggings, made from chainmail, lie here.
+~
+use~
+11 134 33 2097300
+0 0 0 0
+3 1200 3500
+A
+2 -1
+A
+1 2
+E
+chain leggings~
+  Small links of metal make up these leggings.  Spills and splashes of
+blood mark them and tell a bit of their history.
+~
+L
+20
+#9536
+red scarf headscarf~
+a red headscarf~
+A red square of fabric with a swirling pattern on it lies here.
+~
+use~
+11 65544 17 0
+0 0 0 0
+1 5000 0
+A
+17 -15
+E
+headscarf red~
+  The pattern on this headscarf is one of a starfish, repeated all over
+the material.
+~
+L
+15
+#9537
+chefs hat~
+a chef's hat~
+A large white hat with a puffy top lies here, resembling long popcorn.
+~
+use~
+11 66 17 0
+0 0 0 0
+1 4000 40000
+A
+25 -3
+A
+4 -1
+A
+3 1
+E
+hat chefs~
+  Around two feet long, the hat has a ridged column of fabric, topped by
+a puffed up tip that resembles a cabbage.
+~
+L
+40
+#9538
+large carving knife~
+a large carving knife~
+A large, slightly blunt knife lies here, food stains marking the blade.
+~
+use~
+5 33554437 24577 536870912
+0 6 6 3
+4 12000 87500
+A
+1 1
+A
+13 10
+A
+14 10
+A
+57 3
+E
+carving knife~
+  From the tip of the blade to the pommel this knife is around two and a
+half feet long.  Red, yellow and sometimes green stains mark the blade,
+showing the contents of the menu for the last four months.
+~
+L
+40
+#9539
+check trousers~
+a pair of checked trousers~
+A pair of checked trousers lie in a heap here,
+~
+use~
+11 0 33 2147483648
+0 0 0 0
+1 12 100
+A
+2 1
+E
+checked trousers~
+  A pair of trousers that no-one in their right mind would wear.
+~
+L
+36
+#9540
+woolen night cap nightcap~
+a woolen nightcap~
+A tapered hat lies here, with a woolen bobble at one end.
+~
+use~
+11 33554624 17 0
+0 0 0 0
+1 1 2500
+A
+5 -4
+A
+14 -20
+A
+27 1024
+E
+woolen night cap nightcap~
+  This hat is made out of rough wool.  Pale blue stripes run up the side
+of the blue fabric.  At the tip of the hat, a large bobble has been sewn.
+~
+#9541
+slippers fluffy~
+a pair of fluffy slippers~
+A pair of slippers lie here, with a fluffy rabbit on each toe.
+~
+use~
+11 33554433 65 2147483648
+0 0 0 0
+1 6000 35000
+A
+2 1
+A
+34 20
+A
+14 25
+L
+35
+#9542
+trident golden~
+a golden trident~
+A trident lies here, its golden surface shining in the light.
+~
+use~
+5 33554438 8193 8388608
+0 7 4 13
+7 2500 45000
+A
+40 2
+A
+1 1
+E
+trident golden~
+  This weapon is six feet long, and splits off into three points at one
+end.  These points are lethally sharp, with small barbs cut into them.
+~
+L
+40
+#9543
+trident silver~
+a silver trident~
+A trident lies here, its silver surface shining in the light.
+~
+use~
+5 33554438 8193 4194304
+0 6 4 11
+7 1500 15000
+E
+trident silver~
+  This trident's points have been delicately carved; small swirls wind
+their way up the shaft of the weapon.  In the tips tiny barbs have been
+cut, making it lethal as well as beautiful.
+~
+L
+40
+#9544
+morningstar skulldenter~
+a huge, red morningstar~
+A morningstar made from a dull crimson metal lies here.
+~
+use~
+5 100663366 8193 536870912
+0 8 3 4
+23 7500 45000
+A
+13 10
+A
+40 4
+A
+51 -1
+E
+morningstar skulldenter~
+  Made from crimson steel, this morningstar's head is the same size as a hobbit's head. 
+Large metal points protrude from the head, while the handle has been covered by a 
+hand guard.~
+L
+50
+#9545
+bone saw bonesaw~
+a bloody bonesaw~
+A large saw lies here, its cutters covered in blood and gore.
+~
+use~
+5 33554438 8193 2147483664
+0 4 7 5
+16 2300 20000
+A
+4 -2
+E
+bone saw bonesaw~
+  The handle on this saw is about the only part that isn't covered in
+blood and guts, the rest of the blade is stained a dull, reddish-brown.
+~
+L
+43
+#9546
+stash treasure small~
+a pirate's stash~
+A small heap of gold lies here.
+~
+use~
+20 0 1 0
+50000 0 0 0
+2 0 0
+#9547
+seachest chest sea~
+a small, plain seachest~
+A plain seachest lies here.
+~
+use~
+15 9 0 0
+100 5 0 0
+10 1000 2000
+E
+seachest~
+  This chest is plain and bound only with a single lock.
+~
+L
+30
+#9548
+large key~
+a large metal key~
+A key lies here, salt encrusted on its surface.
+~
+use~
+18 12 1 0
+0 0 0 0
+1 0 -1
+L
+25
+#9549
+groggery key~
+the key to the groggery~
+A key lies here, a picture of a bottle on its grip.
+~
+use~
+18 4 1 0
+0 0 0 0
+1 0 -1
+L
+20
+#9550
+seachest chest sea~
+a large, iron-bound seachest~
+A large seachest, strapped with iron-bands.
+~
+use~
+15 134217737 0 0
+100 15 9518 0
+9999 0 -1
+E
+seachest~
+  This chest, made from studded dark wood, has been sealed shut with a
+large lock.
+~
+#ROOMS
+#9500
+The Foot of a Hill~
+  With the wall of the city to the west, the path continues to the south
+and also up a sandy hill.  Sounds of waves crashing can be heard in the
+distance, along with the calling of gulls as they circle high above on
+the sea thermals.  Large boulders line the trail, with various sea-birds
+nesting in the crevices. The noise of the city life can still be heard,
+livestock and people calling to each other.
+~
+0 65536 4
+D2
+~
+~
+0 0 9501
+D0
+
+~
+~
+0 0 1879
+E
+boulders~
+  Some the size of small houses, the others merely the size of a man,
+these boulders were here a long time before the city and will likely be
+here a long time afterwards.
+~
+S
+#9501
+At the Top of the Slope~
+  From the top of the mound, a clear view is afforded of the city to the
+north; high bushes obscure any sight of the eastern ocean.  Palm trees
+tower above you here, their huge fronds drooping down towards the path. 
+Trails in the sand show that this way is regularly used, bird tracks and
+those of humanoids have scattered the sand.
+~
+0 65536 4
+D0
+~
+~
+0 0 9500
+D3
+~
+~
+0 0 9502
+D2
+~
+~
+0 0 9504
+E
+trails tracks ~
+  Many different animal tracks have marked the sand, showing that wolves
+and horses, among others, have traveled this way.
+~
+E
+palm fronds trees~
+  Large green leaves, each about six feet long, flourish in the sun. 
+Coconuts cluster at the top of the trees, occasionally falling to the
+ground below.
+~
+S
+#9502
+Before a Small Hut~
+  Almost leaning against a large rock, a ramshackle hut stands; its walls
+and roof made out of crude planks of wood.  Birds nest on the roof, and
+wild animals run in and out of the building.  This shelter looks almost
+ready to fall down.  A thick plume of smoke rises from out of a hole in
+the roof, and curls skywards.  Upon the walls and door, a variety of red
+stains have been splashed, a long trail of red liquid leads inside the
+hut.
+~
+0 65536 2
+D1
+
+~
+~
+0 0 9501
+D3
+
+~
+~
+1 0 9503
+E
+smoke~
+  Thick, white smoke blows in all the wind's direction, scattering to the
+four points of the compass.
+~
+E
+stains~
+  Upon closer inspection, these stains appear to be someone's blood and 
+have been made by someone dragging their hands across the surfaces. 
+~
+S
+#9503
+Inside a Hut~
+  Smoky and dark, this hut seems to have kept the elements outside where
+they belong.  Broken cups and plates have been scattered underneath a
+window in the southern wall.  In the ceiling a shuttered lamp hangs from
+a chain, swinging gently in the breeze.  In the corner of the room, a bed
+made from palm leaves and planks has been erected and lies unmade.  In
+the center of the floor, a small fire lies smoldering, pouring white
+smoke into the room.  Crimson stains circle the room, marking nearly
+every piece of furniture with a dark red handprint.  On the wall, a small
+wooden sign has been hung.
+~
+0 8 0
+D1
+
+~
+~
+1 0 9502
+E
+sign~
+My first is in catch, but not in cache.
+My second in runt, and also in rash
+~
+E
+lamp shuttered~
+  This lantern has a cover, which allows it to be opened and closed in
+inclement weather.  It is currently mounted on a chain attached to the
+ceiling.
+~
+S
+#9504
+At the Base of a Cliff~
+  Rising up from the sand, a huge, white stone cliff towers here.  Small
+tufts of growth stick out from the face, while seabirds take off and land
+on outcrops and plants.  Small rocks protrude from the cliff, forming a
+crude natural ladder upwards.  To the east, the sandy path continues on a
+downwards slope, leading towards the sound of crashing waves.
+~
+0 65536 5
+D0
+~
+~
+0 0 9501
+D4
+
+~
+~
+0 0 9505
+S
+#9505
+On an Outcrop~
+  A natural shelf hangs out from the cliff here, a large bush manages to
+eke out an existence on this dry rock.  Upon looking down, a splendid
+view of the city of New Thalos is available to the northwest, while to
+the east a shimmering ocean rolls and crashes.  The handholds continue up
+the cliff, leading, perhaps, to the top.
+~
+0 0 -1 20 9506 2 4 5
+D5
+~
+~
+0 0 9504
+D4
+~
+~
+0 0 9507
+S
+#9506
+In Front of a Cave~
+  A natural shelf hangs out from the cliff here and a large bush manages
+to eke out an existence on this dry rock.  Upon looking down, a splendid
+view of the city of New Thalos is available to the northwest, while to
+the east a shimmering ocean rolls and crashes.  The handholds continue up
+the cliff, leading, perhaps, to the top.  Behind the bush, a small, dark
+cave is visible.
+~
+0 0 -1 16 9505 2 4 5
+D4
+~
+~
+0 0 9507
+D5
+~
+~
+0 0 9504
+D2
+~
+~
+0 0 9508
+S
+#9507
+At the Top of the Cliff~
+  The cliff seems not to be a cliff at all, rather a large needle of
+stone rising up from out of the sea.  An amazing view is afforded of the
+ocean and surrounding area; with a keen eye, one could see for many
+leagues in all directions.  The rocky platform is bare, apart from a
+patch of rather unhealthy looking grass and a sign which bears a notice
+written in red paint.
+~
+0 0 4
+D5
+
+~
+~
+0 0 9505
+E
+sign~
+  Trust your feelings, dive from the highest point and you shall be taken
+under Triton's care.
+~
+S
+#9508
+Inside the Cave's Entrance~
+  The tunnel-like cave is lighter than it appeared from outside, with
+torches mounted in iron brackets providing a flickering half light. 
+Fine, almost white sand lines the cave's floor; the walls curve gently up
+and over, forming an almost perfect semi-circle.  Pieces of broken brown
+glass lie scattered in the sand, some obvious, others not so obvious.
+~
+0 8 0
+D0
+~
+~
+0 0 9506
+D2
+~
+~
+0 0 9509
+S
+#9509
+Dead-End~
+  The cave ends here, with only a cave wall in all directions but north.  
+The calling of sea-birds echoes through the tunnel, amplifying and
+reverberating.  The torches provide light enough to see by, while the
+shadows from the mountings distort and warp, giving the cave an eerie
+feeling.  A statue of a merman holding a conch horn stands behind the
+trapdoor, its brass body tarnished green by the salt air.
+~
+0 8 0
+D0
+~
+~
+0 0 9508
+D5
+
+~
+trapdoor wooden~
+9 0 9510
+E
+conch shell~
+  The conch shell bears some spiraling lines of inscribed markings.
+~
+E
+inscription markings ~
+  It reads, "Pirates' treasure opens many doors."
+~
+P
+password -reclose=20 down say "treasure" The trapdoor swings silently open.
+P
+password -reclose=20 down say "Treasure" The trapdoor swings silently open.
+S
+#9510
+Underneath a Trapdoor~
+  Below the trapdoor, a ladder hangs from two hooks, providing access
+upwards.  Items of rotting foodstuff lie on the floor, decomposing
+gently, while bottles litter the area - some broken, some intact. 
+Sticking from out of the cave wall to the east, a cutlass has been driven
+with some force straight into a rock face.  A veil of thin smoke drifts
+lazily through the air, accompanied by the smell of food evolving.  A
+sign has been crudely nailed to the wall.
+~
+0 8 0
+D4
+
+~
+trapdoor wooden~
+9 0 9509
+D2
+~
+~
+0 0 9511
+E
+sign~
+The password be me favrite drink, yo ho ho.
+
+sined,
+
+Captin Jimmy
+             
+~
+P
+password -reclose=20 up say "rum" The trapdoor swings silently open.
+P
+password -reclose=20 up say "Rum" The trapdoor swings silently open.
+S
+#9511
+Guard Station~
+  Barring the way south, an iron-barred door stands.  Around the door, a
+wooden partition prevents anyone squeezing past the door.  Hanging on the
+wall, a variety of signs pilfered from random places hang, warning of
+'Wet Paint', 'Thieves About' and bizarrely, 'Have a Nice Day'.  On either
+side of the door a large pile of empty flagons and bottles is heaped,
+seeping different colored liquid onto the sand.
+~
+0 8 0
+D0
+
+~
+~
+0 0 9510
+D2
+
+~
+iron barred door~
+1 9548 9512
+S
+#9512
+Inside the Armory~
+  Row upon row of weapons racks hang from the walls here, all filled with
+some variety of bottle or another.  The occasional weapon lies forgotten
+on the floor, half-eaten away by dripping grog.  To the north a large
+door bars the way, while to the south the tunnel opens up into a brightly
+lit cavern.
+~
+0 8 0
+D0
+
+~
+iron barred door~
+1 9548 9511
+D2
+
+~
+~
+0 0 9513
+S
+#9513
+The Dining Hall~
+  Inside this roomy cavern wooden benches and tables stand in rows, their
+tops filled with plates of food invariably going a pale shade of green. 
+Bottles also stand on the tables, mostly empty.  A dartboard hangs on the
+wall to the west.  Daggers and axes protrude from the wall all around it,
+none actually in the dartboard.  In the eastern wall, a small serving
+window has been set, with steam and other fumes pouring from whatever
+lies behind it.  To the west and south, two corridors lead off, the sign
+above the western tunnel is marked 'Pryvat', while the southern is
+labeled, 'SlePE Rums'.
+~
+0 8 0
+D0
+~
+~
+0 0 9512
+D1
+~
+~
+0 0 9514
+D3
+~
+~
+0 0 9516
+D2
+~
+~
+0 0 9525
+S
+#9514
+The Kitchen~
+  This 'kitchen' is a disaster, with pots and pans piled about, dead
+animals hanging from the ceiling and various sharp implements lying
+around.  A large fire is kept going underneath a huge cauldron, in which
+are bubbling substances unknown.  Leaves, hunks of meat and the odd
+finger are strewn around, giving the room a tasteful air.  Sunk into the
+southern wall, a huge iron door guards whatever lies beyond.
+~
+0 8 0
+D3
+~
+~
+0 0 9513
+D2
+
+~
+~
+33 9549 9515
+S
+#9515
+Groggery~
+  A vast shelved room, the Groggery holds the entire supply of untouched
+grog.  Huge barrels stand in rows, each fitted with a small steel tap. 
+On the shelves, glass bottles stand neatly:  some brown, some green, all
+full.  The torches that light up the room throw a light onto the bottles,
+which bend the light, giving way to some very strange shapes and shadows.
+~
+0 8 0
+D0
+
+~
+~
+33 9549 9514
+S
+#9516
+Pryvat~
+  This dark corridor has two doors leading off from it, both unlabelled.  
+The western door has a slightly heavier look about it, and holds a hefty
+lock, while the southern door seems almost flimsy in comparison.  Cobwebs
+hang from the western door, as if it hadn't been used in a while.  The
+tunnel continues to the north and also to the east, back to the dining
+hall.
+~
+0 8 0
+D1
+
+~
+~
+0 0 9513
+D3
+
+~
+heavy door~
+33 9520 9517
+D2
+~
+flimsy door~
+3 0 9518
+D0
+~
+~
+0 0 9519
+S
+#9517
+An Empty Room~
+  Inside the heavily-doored room, there is nothing.  Huge silky curtains
+of cobwebs hang from the corners of the room and drape themselves around
+the walls.  The torches that hang on the walls appear to have burnt out a
+long time ago.  On the northern wall an array of shelves stand empty,
+with nothing but dust occupying their space now.
+~
+0 9 0
+D1
+
+~
+~
+33 9520 9516
+S
+#9518
+Little Boys' Room~
+  The air in this room could be ignited.  Through the haze that hangs in
+the air, and the smell, it is possible to see that this room is used as a
+lavatory to a multitude of drunken seafarers.  A roughly-cut wooden seat
+has had a circular hole cut in it and been mounted over a pit.  Various
+books and leaflets have been left on a shelf to the side of the seat, all
+with pages torn out.  Hanging on the door is a sign stating, 'We Aim To
+Please.  Would You Aim Too, Please?'
+~
+0 8 0
+D0
+~
+~
+3 0 9516
+S
+#9519
+Outside the Doors~
+  The corridor rounds off into itself here, with just a circular room at
+the end.  Two doors lead off from the hall, each with a sign above them,
+the western door is marked, 'First Mate', the northern door, 'Captain'.  
+High above in the cavern roof a large iron chandelier has been hung.  It
+casts a bright light over the room.
+~
+0 8 0
+D2
+
+~
+~
+0 0 9516
+D3
+
+~
+~
+3 0 9520
+D0
+
+~
+~
+33 9520 9521
+S
+#9520
+Sleeping Chamber~
+  The walls of this room are covered in soot and grime.  In the center of
+the floor is a pit containing a smoldering fire.  A pile of furs in one
+corner appear to be used as a bed, while skins and skulls from many
+different beings have been hung on the wall.  Coils of rope hang on hooks
+alongside grappling hooks and various flags.  Standing in the
+northwestern corner of the room a small shrine to the gods of the sea has
+been erected, its hands filled with scraps of food.
+~
+0 8 0
+D1
+
+~
+~
+3 0 9519
+S
+#9521
+Large Quarters~
+  Inside this room a fire burns from a sunken pit in the center.  Designs
+have been drawn on the walls in a black ink, showing sea-battles and
+monsters of the deep.  A large, four-poster bed stands opposite the door,
+the curtains tied back to the posts.  Against the eastern wall, a large
+sea-chest lies, bound with iron bands and chained to the wall.  A statue
+stands next to the chest with small, white candles burning on each side
+of the figure.
+~
+0 8 0
+D2
+
+~
+~
+33 9520 9519
+D3
+
+~
+~
+1 0 9522
+S
+#9522
+Staircase~
+  At the bottom of a cramped and dank staircase, there is little
+illumination other than the light filtering down from the top of the
+stairs.  A set of stone stairs ascend in a spiral towards whatever lies
+above.  The flagstones of the floor are covered with a thick layer of
+grime, with moss and mold growing between the cracks.  Spiderwebs arch
+between the roof and the walls in the corners, dew-like damp gathered on
+the strands, giving them the impression of a long strand of spittle.
+~
+0 8 0
+D1
+
+~
+~
+1 0 9521
+D4
+~
+~
+0 0 9523
+S
+#9523
+Top of the Staircase~
+  A set of winding stairs lead down into darkness below, their surface
+damp and slippery.  A single window provides light here, looking out over
+a lagoon where a ship is moored offshore.  Light reflects from off the
+waves, creating shimmering patterns on the walls.  A door is set in the
+stone wall to the west, made from thick oak and hardened into a
+semi-metal state over time.  It seems to be firmly shut.  Through the
+window, the crash of the waves can be heard as they break onto the sand
+of the shore.
+~
+0 8 0
+D5
+~
+~
+0 0 9522
+D3
+~
+~
+39 0 9524
+S
+#9524
+In a Dark Cellar~
+  This room is filled with large barrels, all marked with different types
+of brewer's runes.  There is little light, but a shuttered lantern has
+been hung on a beam next to a ladder, providing a dim glow.  Condensation
+has formed on the metal framework of the lantern, as the air is fairly
+cold.  Small puddles of water have pooled in the depressions underneath
+the barrels.  The overflow of liquid seeps between the stones on the
+floor and into the earth.  Onto each barrel stand a knockhammer has been
+chained, used to place the tap into the barrel.
+~
+0 9 0
+D1
+
+~
+~
+47 0 9523
+D4
+
+~
+~
+9 0 1847
+S
+#9525
+Dank Corridor~
+  On the floor of this passage various scraps of food and small, rounded
+seashells lie in the sand.  To the east and west doors stand, their
+frames carved from the rock.  Torches hang the right of each door, giving
+enough light for someone to see the handle.  The passage continues both
+north and south; the north being well-lit, while the southern way seems
+darker and quieter.
+~
+0 8 0
+D0
+~
+~
+0 0 9513
+D3
+~
+~
+1 0 9526
+D1
+~
+~
+1 0 9527
+D2
+~
+~
+0 0 9528
+S
+#9526
+Musty Room~
+  Inside this smoke-filled room it is hard to see much at all.  The
+source of the smoke is a fireplace set in the southern wall, which seems
+to be blocked and billowing smoke.  Various pictures have been hung on
+the wall, depicting battles of some sort or other.  Animal hides heaped
+in the corner form a rudimentary, if itchy, bed, while other furnishings
+seem to be absent.  The light in the room comes from the fire as well as
+a torch held in the hand of a statue in the corner of the room.
+~
+0 8 0
+D1
+~
+~
+1 0 9525
+S
+#9527
+Well Lit Room~
+  Shelves containing a vast amount of books line three of the four walls
+of this room.  The western wall contains the door, a reading desk and a
+small wooden desk.  Tall candleholders stand in each corner, giving a
+bright feel about the room.  The shelves themselves reach from floor to
+ceiling and contain around ten shelves, each holding ten books.  A small,
+wooden box has been pushed underneath the bed, disturbing the sand of the
+floor.
+~
+0 8 0
+D3
+~
+~
+1 0 9525
+S
+#9528
+End of the Corridor~
+  From this rounded chamber three doors lead off through the rock.  The
+southern door has a better-made look about it, while the two other doors
+look plain as the other doors have.  On either side of the southern door
+two torches have been mounted on the wall, but are not lit.
+~
+0 8 0
+D0
+
+~
+~
+0 0 9525
+D3
+
+~
+~
+1 0 9529
+D1
+
+~
+~
+1 0 9530
+D2
+
+~
+~
+1 0 9531
+S
+#9529
+Sick Room~
+  Blood sprays mark the walls and various limbs and appendages have been
+thrown into a basket in the corner of the room.  Swarms of flies buzz
+around the room from one pool of blood to the other.  In the center of
+the bed is a raised platform with leather straps attached.  Hanging on
+the wall is an array of surgical tools, from hacksaws to axes, nearly all
+of which bear large bloodstains on the blade.  Next to the door a medical
+chart, which seems to be showing the body as having two hearts, has been
+nailed to the wall.
+~
+0 8 0
+D1
+~
+~
+1 0 9528
+S
+#9530
+Cell~
+  Bisecting this room is a set of iron bars with a thin door set at the
+edge.  Manacles have been set in the wall, their current occupant a
+rather sad-looking skeleton.  A brazier stands next to the door, its
+coals long since extinguished.  Hanging from out of it, a set of poker
+irons have rusted onto the metal.  The skeleton sitting under the irons
+is clothed in a set of rags which have been slashed to tatters.
+~
+0 8 0
+D3
+~
+~
+1 0 9528
+S
+#9531
+Resplendent Shrine~
+  The focal point of this room is a large, gold-colored statue which
+occupies a large portion of the floor space.  It shows a merman, holding
+a trident in his right hand and a ship in his left, in a pose of
+defiance.  He wears a crown upon his head, and his long mane of hair
+flows down his back.  Waves are crashing around him, and his expression
+seems to be one of terrible anger.  Red curtains cover the walls of this
+room, obscuring every surface but the door.  Various items, gold coins
+and coin-purses, have been placed in a dish at the feet of the icon.
+~
+0 8 0
+D0
+~
+~
+1 0 9528
+S
+#LAYOUT
+9500 1 105 222 155 272
+9501 1 168 222 218 272
+9502 1 168 161 218 211
+9503 1 168 100 218 150
+9504 1 229 222 279 272
+9505 1 167 287 217 337
+9506 1 167 345 217 395
+9507 1 100 346 150 396
+9508 1 228 345 278 395
+9509 1 291 345 341 395
+9510 1 354 283 404 333
+9511 1 415 283 465 333
+9512 1 477 283 527 333
+9513 1 539 283 589 333
+9514 1 539 347 589 397
+9515 1 599 347 649 397
+9516 1 540 221 589 270
+9517 1 539 160 589 210
+9518 1 599 220 649 270
+9519 1 477 220 527 270
+9520 1 477 159 527 209
+9521 1 416 220 466 270
+9522 1 416 159 466 209
+9523 1 354 220 404 270
+9524 1 354 159 404 209
+9525 1 659 283 709 333
+9526 1 659 221 709 271
+9527 1 659 346 709 396
+9528 1 720 283 770 333
+9529 1 720 220 770 270
+9530 1 720 345 770 395
+9531 1 781 283 831 333
+~
+#ZONE
+#9500
+Thalosian Corsairs~
+9531 24 2
+* AUTHOR: Snowlock (cicada@mail.com)
+M 0     9500     6     9501    Loads large seagull in Rm 4301, L2
+M 0     9501     5     9504    add crabs at base of cliff
+M 0     9501     5     9504    another crab
+M 0     9515     1     9525    Loads singing pirate in Rm 4325, L1
+E 1     9528     30     7    Equips singing pirate with trousers
+E 2     9529     5     16    Equips singing pirate with dagger
+M 0     9507     1     9513    Loads sleepy pirate in Rm 4313, L1
+E 1     9531     30     5    Equips shirt
+E 2     9530     5     16    Equips mace
+E 3     9528     30     7    Equips trousers
+M 0     9506     1     9513    Loads sweaty pirate in Rm 4313, L1
+E 1     9532     30     7    Equips breeches
+E 2     9515     5     16    Equips shining dagger
+M 0     9508     1     9513    Loads drunk pirate in Rm 4313, L1
+E 1     9528     30     7    Equips trousers
+G 2     9533     999          Equips bottle of ale
+M 0     9516     1     9525    Loads furious pirate in Rm 4325, L1
+G 1     9509     999          Equips mug
+E 2     9528     30     7    Equips trousers
+E 3     9527     5     16    Equips cutlass
+M 0     9503     1     9511    Loads guard 1 in Rm 4311, L1
+E 1     9534     50     16    Equips spear
+E 2     9535     30     7    Equips leggings
+E 3     9526     10     5    Equips chainmail
+M 0     9504     1     9511    Loads guard 2 in Rm 4311, L1
+E 1     9527     5     16    Equips cutlass
+E 2     9528     30     7    Equips trousers
+E 3     9536     30     6    Equips headscarf
+M 0     9500     6     9505    Loads large seagull in Rm 4305, L2
+M 0     9500     6     9506    Loads large seagull in Rm 4306, L2
+M 0     9502     6     9507    Loads grey seagull in Rm 4307, L2
+M 0     9505     1     9512    Loads wandering pirate in Rm 4312, L1
+G 1     9509     999          Equips mug
+E 2     9532     30     7    Equips breeches
+E 3     9529     5     16    Equips dagger
+M 0     9509     1     9514    Loads chef in Rm 4314, L1
+E 1     9537     20     6    Equips chefs hat
+E 2     9538     5     16    Equips carving knife
+E 3     9539     30     7    Equips chef trousers
+G 4     9549     1          key
+M 0     9510     1     9514    Loads assistant in Rm 4314, L1
+E 1     9539     30     7    Equips checked trousers
+E 2     9536     30     6    Equips red scarf
+M 0     9511     1     9515    Loads v. drunk pirate in Rm 4315, L1
+E 1     9527     5     16    Equips cutlass
+E 2     9528     30     7    Equips trousers
+M 0     9512     2     9519    Loads sober guard in Rm 4319, L2
+E 1     9526     10     5    Equips chainmail
+E 2     9535     10     7    Equips chain leggings
+E 3     9534     50     16    Equips spear
+M 0     9513     1     9520    Loads first mate in Rm 4320, L1
+G 1     9520     1          Gives First Mate Capt's key, L1
+E 2     9526     10     5    Equips First Mate with Chainmail (Body)
+E 3     9527     5     16    Equips First Mate with Cutlass (Wield)
+M 0     9514     1     9521    Loads Capt. in Rm 4321, L1
+G 1     9518     1          Gives Capt. seachest key, L1
+E 2     9526     10     5    Equips Capt with Chainmail (Body)
+E 3     9527     5     16    Equips Capt with Cutlass (Wield)
+E 4     9528     30     7    Equips Capt with Trousers (Legs)
+M 0     9517     1     9526    Loads tired pirate in Rm 4326, L1
+E 1     9540     10     6    Equips nightcap
+E 2     9541     5     8    Equips slippers
+E 3     9532     30     7    Equips breeches
+M 0     9518     1     9527    Loads healthy pirate in Rm 4327, L1
+E 1     9528     30     7    Equips trousers
+M 0     9520     1     9528    Loads merwoman guard in Rm 4328, L1
+E 1     9543     20     16    Equips silver trident
+M 0     9519     1     9528    Loads merman guard in Rm 4328, L1
+E 1     9542     10     16    Equips golden trident
+M 0     9521     1     9530    Loads jailor in Rm 4330, L1
+E 1     9544     5     16    Equips morningstar
+E 2     9535     5     7    Equips leggings
+E 3     9526     5     5    Equips chainmail
+M 0     9522     1     9529    Loads Hermann in Rm 4329, L1
+E 1     9545     5     16    Equips bonesaw
+E 2     9532     30     7    Equips breeches
+M 0     9523     2     9518    Loads Large Rat in Rm 4318, L2
+M 0     9524     4     9519    Loads Verm. Rat in Rm 4319, L4
+*                      End of Mobiles + Mobile Equipment
+*                      Start of Items
+X 0     9501     9505          remove bushflower
+O 0     9501     99     9505    Loads bushflower in Rm 4305, L3
+X 0     9500     9501          remove coconut
+O 0     9500     999     9501    load coconut in room 9501
+X 0     9501     9504          remove bushflower
+O 0     9501     99     9504    Loads bushflower in Rm 4304, L1
+X 0     9501     9506          remove bushflower
+O 0     9501     99     9506    Loads bushflower in Rm 4305, L3
+X 0     9502     9508          remove shard
+O 0     9502     2     9508    Loads glass shard in Rm 4308, L2
+X 0     9504     9508          remove meat
+O 0     9504     99     9508    Loads rotting meat in Rm 4308, L9999
+X 0     9505     9509          remove bottle
+O 0     9505     99     9509    Loads green bottle in Rm 4309, L2
+O 0     9503     10     9509    load conch
+X 0     9503     9509          remove conch
+X 0     9506     9510          remove mass
+O 0     9506     99     9510    Loads green mass in Rm 4310, L3
+X 0     9508     9510          remove candle
+O 0     9508     99     9510    Loads candle in Rm 4310, L5
+X 0     9507     9510
+O 0     9507     99     9510    Loads chicken leg in Rm 4310, L8
+X 0     9510     9511          removes pot
+O 0     9510     500     9511    Loads broken pot in Rm 4311, L1
+P 1     9512     10     9510    puts stash in broken pot
+P 2     9511     0     9510    puts necklace of ears in broken pot
+P 3     9548     1     9510    loads large key in broken pot
+X 0     9513     9512          remove cutlass
+O 0     9513     20     9512    Loads rusted cutlass in Rm 4312, L250
+X 0     9514     9512          remove broken dagger
+O 0     9514     30     9512    Loads broken dagger in Rm 4312, L300
+X 0     9515     9513          remove shining dagger
+O 0     9515     20     9513    Loads shining dagger in Rm 4313, L100
+X 0     9516     9513          remove dart
+O 0     9516     20     9513    Loads green dart in Rm 4313, L200
+X 0     9521     9503          removes corpse
+O 0     9521     1     9503    Loads corpse in Rm 4303, L1
+P 1     9524     99     9521    puts stomach in corpse
+P 1     9525     3     9524    puts food in stomach
+P 3     9523     99     9521    puts kidney in corpse
+P 4     9522     10     9521    puts heart in corpse
+X 0     9517     9517          removes seachest
+O 0     9517     1     9517    Loads seachest in Rm 4317, L1
+P 1     9519     0     9517    puts spirit in seachest, limit 0
+X 0     9547     9527          remove extra seachest
+O 0     9547     50     9527    Loads plain seachest in Rm, 4327
+P 1     9546     3     9547    put stash in small seachest
+X 0     9547     9521          removes extra seachest
+O 0     9547     50     9521    Loads seachest in Rm 4321, L1
+*                      End of Items
+*                      Item load limits need to be looked at
+*                      Start of D-Lines
+D 0     9502     3     0    Door between 4302/3 - Open
+D 0     9503     1     0
+D 0     9509     5     2    Door between 4309/10 - Closed + Locked
+D 0     9510     4     2
+D 0     9511     2     2    Door between 4311/12 - Closed+Locked
+D 0     9512     0     2
+D 0     9516     3     2    Door between 4316/7 - Closed+Locked
+D 0     9517     1     2
+D 0     9514     2     2    Door between 4314/5 - Closed+Locked
+D 0     9515     0     2
+D 0     9519     3     1    Door between 4319/20 - Closed
+D 0     9520     1     1
+D 0     9519     0     2    Door between 4319/21 - Closed+locked
+D 0     9521     2     2
+D 0     9521     3     1    Door between 4321/4322 - Closed
+D 0     9522     1     1
+D 0     9525     3     1    Door between 4325/6 - Closed
+D 0     9526     1     1
+D 0     9525     1     1    Door between 4325/7 - Closed
+D 0     9527     3     1
+D 0     9528     3     1    Door between 4328/9 - Closed
+D 0     9529     1     1
+D 0     9530     3     1    Door between 4330/28 - Closed
+D 0     9528     1     1
+D 0     9528     2     1    Door between 4328/31 - Closed
+D 0     9531     0     1
+D 0     9524     4     1    secret door up to Smuggler's Inn in NTS&G
+*                      End of D-Lines
+*
+*                      - snowlock wishes zone to be attached at room 1879 (NT)
+S
