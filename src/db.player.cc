@@ -1493,33 +1493,19 @@ int SaveChar(char_data* ch, int in_room)
 {
     int status = 0;
     char_data*	rch;
-    obj_data* was_equip[MAX_WEAR];
-    int	i;
     char file[256], new_file[256], bak_file[256];
 #ifdef NUKE_OLD_PFILES
     char old_file[256];
 #endif
     char *name;
-    int hit, mana, move, old_room;
 
     if(!IS_PC(ch) || !ch->is_modified())
-        return 1;
+        return 0;
+
+    int old_room = ch->in_room;
+    ch->in_room = in_room;
 
     rch = real_character(ch);
-    hit = GET_HIT(ch);
-    mana = GET_MANA(ch);
-    move = GET_MOVE(ch);
-    old_room = ch->in_room;
-
-    if(rch != ch) 
-    {
-        for(i = 1 ; i < MAX_WEAR ; ++i)
-            was_equip[i] = FindObject(ch->equipment[i]);
-
-        SwitchStuff(ch, rch);
-
-        rch->desc = ch->desc;
-    }
 
     name = lower(GET_IDENT(rch));
     snprintf(file, sizeof(file), "%s%c/%s.xml", 
@@ -1543,12 +1529,10 @@ int SaveChar(char_data* ch, int in_room)
 						     "-//dead.greenwing.com//Area File 1.0//EN",
 						     "DeadOfNight.dtd");
 	
-	ch->in_room = in_room;
-
 	DOMElement*	docElt = document->getDocumentElement();
 	document->removeChild(docElt);
 
-	DOMElement*	element = rch->buildDOM(document);
+	DOMElement*	element = ch->buildDOM(document);
 	document->appendChild(element);
 
 	if(!writer.write(new_file))
@@ -1597,22 +1581,6 @@ int SaveChar(char_data* ch, int in_room)
     }
 
     ch->in_room = old_room;
-
-    if(rch != ch) {
-        SwitchStuff(rch, ch);
-        rch->desc = 0;
-
-        for(i = 1 ; i < MAX_WEAR ; ++i) {
-            if(was_equip[i]) {
-                obj_from_char(was_equip[i]);
-                raw_equip(ch, was_equip[i], i);
-            }
-        }
-    }
-
-    ch->hit = hit;
-    ch->move = move;
-    ch->mana = mana;
 
     ch->clr_modified();
 

@@ -1223,98 +1223,99 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
     DOMElement*		element = doc->createElement(IS_PC(this) ?
 						     gPlayerName :
 						     gMobileName);
+    char_data*		rch = real_character(this);
 
     // turn off all the affects
-    enable_affects(this, false);
+    enable_affects(rch, false);
 
     // formatting
     element->appendChild(doc->createTextNode(gLF));
 
     // universal attributes
-    setAttribute(doc, element, "name", name);
-    setAttribute(doc, element, "acts", mob_act);
-    setAttribute(doc, element, "sex", sex);
-    setAttribute(doc, element, "str", abilities.str);
-    setAttribute(doc, element, "int", abilities.intel);
-    setAttribute(doc, element, "wis", abilities.wis);
-    setAttribute(doc, element, "dex", abilities.dex);
-    setAttribute(doc, element, "con", abilities.con);
-    setAttribute(doc, element, "mana", mana);
-    setAttribute(doc, element, "mmana", max_mana);
-    setAttribute(doc, element, "hits", hit);
-    setAttribute(doc, element, "mhits", max_hit);
-    setAttribute(doc, element, "move", move);
-    setAttribute(doc, element, "mmove", max_move);
-    setAttribute(doc, element, "armor", armor);
-    setAttribute(doc, element, "tohit", hitroll);
-    setAttribute(doc, element, "todam", damroll);
-    setAttribute(doc, element, "race", race);
-    setAttribute(doc, element, "gold", gold);
-    setAttribute(doc, element, "align", alignment);
+    setAttribute(doc, element, "name", rch->name);
+    setAttribute(doc, element, "acts", rch->mob_act);
+    setAttribute(doc, element, "sex", rch->sex);
+    setAttribute(doc, element, "str", rch->abilities.str);
+    setAttribute(doc, element, "int", rch->abilities.intel);
+    setAttribute(doc, element, "wis", rch->abilities.wis);
+    setAttribute(doc, element, "dex", rch->abilities.dex);
+    setAttribute(doc, element, "con", rch->abilities.con);
+    setAttribute(doc, element, "mana", rch->mana);
+    setAttribute(doc, element, "mmana", rch->max_mana);
+    setAttribute(doc, element, "hits", rch->hit);
+    setAttribute(doc, element, "mhits", rch->max_hit);
+    setAttribute(doc, element, "move", rch->move);
+    setAttribute(doc, element, "mmove", rch->max_move);
+    setAttribute(doc, element, "armor", rch->armor);
+    setAttribute(doc, element, "tohit", rch->hitroll);
+    setAttribute(doc, element, "todam", rch->damroll);
+    setAttribute(doc, element, "race", rch->race);
+    setAttribute(doc, element, "gold", rch->gold);
+    setAttribute(doc, element, "align", rch->alignment);
 
-    addTextElement(doc, element, "short", short_descr);
-    addTextElement(doc, element, "description", description);
+    addTextElement(doc, element, "short", rch->short_descr);
+    addTextElement(doc, element, "description", rch->description);
 
-    if(IS_NPC(this))
+    if(IS_NPC(rch))
     {				// mob-only attributes
-	setAttribute(doc, element, "vnum", nr);
-	setAttribute(doc, element, "level", level[WARRIOR_LEVEL_IND]);
-	setAttribute(doc, element, "speed", mult_att);
-	setAttribute(doc, element, "immune", immune);
-	setAttribute(doc, element, "resist", resist);
-	setAttribute(doc, element, "susc", susc);
-	setAttribute(doc, element, "damtype", attack_type);
-	setAttribute(doc, element, "position", position);
-	setAttribute(doc, element, "defpos", default_pos);
+	setAttribute(doc, element, "vnum", rch->nr);
+	setAttribute(doc, element, "level", rch->level[WARRIOR_LEVEL_IND]);
+	setAttribute(doc, element, "speed", rch->mult_att);
+	setAttribute(doc, element, "immune", rch->immune);
+	setAttribute(doc, element, "resist", rch->resist);
+	setAttribute(doc, element, "susc", rch->susc);
+	setAttribute(doc, element, "damtype", rch->attack_type);
+	setAttribute(doc, element, "position", rch->position);
+	setAttribute(doc, element, "defpos", rch->default_pos);
 
-	addTextElement(doc, element, "long", long_descr);
+	addTextElement(doc, element, "long", rch->long_descr);
     }
     else
     {				// player-only attributes
 	time_t	now = time(0);
 
-	setAttribute(doc, element, "played", played + now - logon);
+	setAttribute(doc, element, "played", rch->played + now - rch->logon);
 	setAttribute(doc, element, "logon", now);
-	setAttribute(doc, element, "birth", birth);
-	setAttribute(doc, element, "home", hometown);
-	setAttribute(doc, element, "room", in_room);
-	setAttribute(doc, element, "weight", weight);
-	setAttribute(doc, element, "height", height);
-	setAttribute(doc, element, "class", clss);
-	setAttribute(doc, element, "trust", trust);
-	setAttribute(doc, element, "flee", flee);
-	setAttribute(doc, element, "bank", bankgold);
-	setAttribute(doc, element, "exp", exp);
-	setAttribute(doc, element, "prac", spells_to_learn);
-	setAttribute(doc, element, "godcmds", god_cmds);
-	setAttribute(doc, element, "invis", invis_level);
-	setAttribute(doc, element, "flags", flags);
-	setAttribute(doc, element, "delete", delete_flag);
-	setAttribute(doc, element, "chans", channels);
-	setAttribute(doc, element, "host", hostname);
-	setAttribute(doc, element, "motd", motd);
-	setAttribute(doc, element, "imotd", imotd);
-	setAttribute(doc, element, "promptdelay", prompt_delay);
-	setAttribute(doc, element, "guild", guild);
-	setAttribute(doc, element, "glevel", guild_level);
-	setAttribute(doc, element, "hunger", conditions[FULL]);
-	setAttribute(doc, element, "thirst", conditions[THIRST]);
-	setAttribute(doc, element, "drunk", conditions[DRUNK]);
-	setAttribute(doc, element, "rent", rent_cost);
+	setAttribute(doc, element, "birth", rch->birth);
+	setAttribute(doc, element, "home", rch->hometown);
+	setAttribute(doc, element, "room", rch->in_room);
+	setAttribute(doc, element, "weight", rch->weight);
+	setAttribute(doc, element, "height", rch->height);
+	setAttribute(doc, element, "class", rch->clss);
+	setAttribute(doc, element, "trust", rch->trust);
+	setAttribute(doc, element, "flee", rch->flee);
+	setAttribute(doc, element, "bank", rch->bankgold);
+	setAttribute(doc, element, "exp", rch->exp);
+	setAttribute(doc, element, "prac", rch->spells_to_learn);
+	setAttribute(doc, element, "godcmds", rch->god_cmds);
+	setAttribute(doc, element, "invis", rch->invis_level);
+	setAttribute(doc, element, "flags", rch->flags);
+	setAttribute(doc, element, "delete", rch->delete_flag);
+	setAttribute(doc, element, "chans", rch->channels);
+	setAttribute(doc, element, "host", rch->hostname);
+	setAttribute(doc, element, "motd", rch->motd);
+	setAttribute(doc, element, "imotd", rch->imotd);
+	setAttribute(doc, element, "promptdelay", rch->prompt_delay);
+	setAttribute(doc, element, "guild", rch->guild);
+	setAttribute(doc, element, "glevel", rch->guild_level);
+	setAttribute(doc, element, "hunger", rch->conditions[FULL]);
+	setAttribute(doc, element, "thirst", rch->conditions[THIRST]);
+	setAttribute(doc, element, "drunk", rch->conditions[DRUNK]);
+	setAttribute(doc, element, "rent", rch->rent_cost);
 
-	addTextElement(doc, element, "password", password);
-	addTextElement(doc, element, "title", title);
+	addTextElement(doc, element, "password", rch->password);
+	addTextElement(doc, element, "title", rch->title);
 
 	for(int i = 0 ; i < MAX_LEVEL_IND ; ++i)
 	{
-	    if(level[i] > 0)
+	    if(rch->level[i] > 0)
 	    {
 		DOMElement*	cElt = doc->createElement(gClassName);
 
 		setAttribute(doc, cElt, "index", i);
-		setAttribute(doc, cElt, "level", level[i]);
-		if(level[i] != high_level[i])
-		    setAttribute(doc, cElt, "max", high_level[i]);
+		setAttribute(doc, cElt, "level", rch->level[i]);
+		if(rch->level[i] != rch->high_level[i])
+		    setAttribute(doc, cElt, "max", rch->high_level[i]);
 
 		element->appendChild(cElt);
 		element->appendChild(doc->createTextNode(gLF));
@@ -1325,9 +1326,9 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 	{
 	    DOMElement* riElt = doc->createElement(gResInfoName);
 
-	    setAttribute(doc, riElt, "class", res_info.clss);
-	    setAttribute(doc, riElt, "level", res_info.level);
-	    setAttribute(doc, riElt, "exp", res_info.exp);
+	    setAttribute(doc, riElt, "class", rch->res_info.clss);
+	    setAttribute(doc, riElt, "level", rch->res_info.level);
+	    setAttribute(doc, riElt, "exp", rch->res_info.exp);
 	    
 	    element->appendChild(riElt);
 	    element->appendChild(doc->createTextNode(gLF));
@@ -1341,7 +1342,7 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 	    element->appendChild(doc->createTextNode(gLF));
 	}
 
-	addTextElement(doc, element, "notes", notes);
+	addTextElement(doc, element, "notes", rch->notes);
 
 	for(unsigned int i = 0 ; i < skills.size() ; ++i)
 	{
@@ -1356,40 +1357,40 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 		element->appendChild(doc->createTextNode(gLF));
 	    }
 	}
-
-	for(int i = 0 ; i < MAX_WEAR ; ++i)
-	{
-	    obj_data*	obj = FindObject(equipment[i]);
-	    if(NULL != obj)
-	    {
-		DOMElement*	eElt = obj->buildDOM(doc);
-		if(NULL != eElt)
-		{
-		    DOMElement*	wElt = doc->createElement(gWornName);
-		
-		    setAttribute(doc, wElt, "where", i);
-		    wElt->appendChild(doc->createTextNode(gLF));
-		    wElt->appendChild(eElt);
-		    wElt->appendChild(doc->createTextNode(gLF));
-
-		    element->appendChild(wElt);
-		    element->appendChild(doc->createTextNode(gLF));
-		}
-	    }
-	}
-
-	OBJ_IN_GDLIST(obj, carrying) {
-	    DOMElement*		oElt = obj->buildDOM(doc);
-	    if(NULL != oElt)
-	    {
-		element->appendChild(oElt);
-		element->appendChild(doc->createTextNode(gLF));
-	    }
-	} END;
     }
 
     // turn affects back on
-    enable_affects(this, true);
+    enable_affects(rch, true);
+
+    for(int i = 0 ; i < MAX_WEAR ; ++i)
+    {
+	obj_data*	obj = FindObject(equipment[i]);
+	if(NULL != obj)
+	{
+	    DOMElement*	eElt = obj->buildDOM(doc);
+	    if(NULL != eElt)
+	    {
+		DOMElement*	wElt = doc->createElement(gWornName);
+		
+		setAttribute(doc, wElt, "where", i);
+		wElt->appendChild(doc->createTextNode(gLF));
+		wElt->appendChild(eElt);
+		wElt->appendChild(doc->createTextNode(gLF));
+
+		element->appendChild(wElt);
+		element->appendChild(doc->createTextNode(gLF));
+	    }
+	}
+    }
+
+    OBJ_IN_GDLIST(obj, carrying) {
+	DOMElement*		oElt = obj->buildDOM(doc);
+	if(NULL != oElt)
+	{
+	    element->appendChild(oElt);
+	    element->appendChild(doc->createTextNode(gLF));
+	}
+    } END;
 
     return element;
 }
