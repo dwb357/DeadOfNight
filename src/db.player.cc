@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/03/14 08:08:22 $
-*  $Revision: 1.54 $
+*  $Date: 1997/03/15 07:57:59 $
+*  $Revision: 1.55 $
  */
 
 
@@ -513,15 +513,15 @@ int getskills(struct char_data* ch, FILE* fp)
     {
 	for(i = 0, p = ch->skills ; i < MAX_SKILLS ; ++i, ++p)
 	{
-	    struct spell_info*	info;
-	    int			max;
-	    
 	    if(spell_count > 0)
 	    {
+		struct spell_info*	info;
+
 		if((info = spell_by_number(i)) != 0)
 		{
-		    max = (info->targets & TAR_SKILL) ? MaxSkill : MaxSpell;
-		    max -= RacialLearnModifier(ch, i);
+		    int max = (info->targets & TAR_SKILL) ? MaxSkill : MaxSpell;
+		    if((max -= RacialLearnModifier(ch, i)) < 0)
+			max = 0;
 		    if(p->learned > max)
 		    {
 			print_log("%s skill has illegal value: %s (%d)",
