@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1997/07/17 02:01:35 $
-*  $Revision: 1.31 $
+*  $Author: dwb $
+*  $Date: 1997/07/26 04:26:05 $
+*  $Revision: 1.32 $
 */
 #include "config.h"
 
@@ -324,7 +324,7 @@ int stun_event(AffectTimer* timer, int now)
     {
 	aff->save_bonus++;
 	event_queue_pulse(aff->timer,
-			  next_pulse(PULSE_VIOLENCE),
+			  next_combat(aff->holder),
 			  (event_func) stun_event,
 			  NULL);
     }
@@ -359,7 +359,7 @@ void stun_opponent(struct char_data* ch,
 
     event_cancel(af->timer, false);
     event_queue_pulse(af->timer,
-		      next_pulse(2),
+		      next_combat(victim),
 		      (event_func) stun_event,
 		      NULL);
 }
