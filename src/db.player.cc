@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/04/22 04:22:54 $
-*  $Revision: 1.117 $
+*  $Date: 2001/04/23 01:31:28 $
+*  $Revision: 1.118 $
  */
 
 
@@ -158,7 +158,7 @@ void reset_char(char_data *ch)
     }
 
     for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i)
-	ch->timers[0] = 0;
+	ch->timers[i] = 0;
 
     ch->guild = 0;
     ch->guild_level = 0;
