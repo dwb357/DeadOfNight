@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/07/20 00:41:47 $
-*  $Revision: 1.8 $
+*  $Author: dwb $
+*  $Date: 1998/01/28 03:27:47 $
+*  $Revision: 1.9 $
 */
 
 #ifndef UTIL_STR
@@ -42,5 +42,6 @@ int old_search_block(const char *argument,int begin,int length,
 		     const char **list,int mode);
 int wildcmp(const char *s1, const char *s2);
 int newstrlen(const char* str);
+char* strn_cat(char* dest, const char* src, int max);
 
 #endif

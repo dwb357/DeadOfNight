@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/01/28 03:27:47 $						  *
-*  $Revision: 1.18 $							  *
+*  $Date: 1998/03/03 23:59:12 $						  *
+*  $Revision: 1.19 $							  *
 */
 
 #include "config.h"
@@ -650,3 +650,9 @@ char* get_quoted(char* src, char* dst)
     return src;
 }
 
+char* strn_cat(char* dest, const char* src, int max)
+{
+    int len = strlen(dest);
+
+    return strncat(dest + len, src, max - len);
+}

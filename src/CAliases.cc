@@ -38,9 +38,7 @@ char* CAliases::Expand(const char* pattern, char* dest, int max) const
 
     if(it != mAliases.end())
     {
-	strncpy(dest, (*it).second, max);
-	strncat(dest, arg, max);
-
+	snprintf(dest, max, "%s%s", (*it).second, arg);
 	return dest;
     }
     else

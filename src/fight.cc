@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/23 23:55:36 $
-*  $Revision: 1.131 $
+*  $Date: 1998/03/19 23:51:58 $
+*  $Revision: 1.132 $
 */
 
 #include "config.h"
@@ -1007,7 +1007,7 @@ void make_head(char_data* ch)
 	ss_free(o->action_description);
 	o->action_description = ss_make(buf);
 
-	strncat(buf, " is lying on the ground.", sizeof(buf));
+	strn_cat(buf, " is lying on the ground.", sizeof(buf));
 	ss_free(o->description);
 	o->description = ss_make(buf);
 

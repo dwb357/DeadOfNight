@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/05 09:36:45 $
-*  $Revision: 1.70 $
+*  $Date: 1998/04/20 19:02:49 $
+*  $Revision: 1.71 $
 */
 
 #include "config.h"
@@ -176,7 +176,7 @@ void command_interpreter(struct char_data *ch, char *argument, int expand)
 	return;
     
     if(expand && ch->aliases)
-	input = ch->aliases->Expand(argument, expanded, sizeof(expanded) -1);
+	input = ch->aliases->Expand(argument, expanded, sizeof(expanded));
     else
 	input = argument;
     
