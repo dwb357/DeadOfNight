@@ -1,7 +1,7 @@
 /*
-*  $Author: dwbx $
-*  $Date: 1998/07/16 20:37:33 $
-*  $Revision: 1.20 $
+*  $Author: dwb $
+*  $Date: 1998/10/15 18:30:43 $
+*  $Revision: 1.21 $
 */
 
 #include "config.h"
@@ -317,14 +317,14 @@ bool Board::remove(obj_data* obj, char_data* ch,
 
     one_argument(arg, buf);
     
-    if (!check_limits(ch, mRemove))
-       return(0);
-
     if (!*buf || !isdigit(*buf))
-	return(0);
+	return 0;
 
     if (!(msg = atoi(buf)))
-	return(0);
+	return 0;
+
+    if (!check_limits(ch, mRemove))
+       return 1;
 
     if (msg < 1 || msg > mCount) 
     {
