@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/06 22:38:53 $
-*  $Revision: 1.131 $
+*  $Date: 1999/06/07 03:41:48 $
+*  $Revision: 1.132 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1452,28 +1452,8 @@ void spell_resurrection(byte level, char_data *ch, int type,
 
 	    /* find them already playing */
 	    if((tmp_ch = get_player(NULL, ss_data(obj->char_name))) != 0)
-	    {
 		in_game = 1;
-	    }
-	    else
-	    {				/* find them at the menu */
-		EACH_DESCRIPTOR(desc)
-		{
-		    if(desc->character &&
-		       GET_IDENT(desc->character) &&
-		       !str_cmp(GET_IDENT(desc->character),
-				ss_data(obj->char_name)))
-		    {
-			tmp_ch = desc->character;
-			in_game = 1;
-		    }
-		}
-		END;
-	    }
-
-	    /* find them in the file */
-	    if(!tmp_ch &&
-	       !(tmp_ch = LoadChar(0, ss_data(obj->char_name), READ_ALL)))
+	    else if(!(tmp_ch = LoadChar(0, ss_data(obj->char_name), READ_ALL)))
 	    {
 		print_log("Ressing non existent char: %s",
 			  ss_data(obj->char_name));
@@ -1500,7 +1480,16 @@ void spell_resurrection(byte level, char_data *ch, int type,
 		GET_GOLD(ch) -= 150000;
 	    }
 	    
-	    if(GET_CON(tmp_ch) <= 3)
+	    GET_MANA(ch) = 1;
+	    GET_MOVE(ch) = 1;
+	    GET_HIT(ch) = 1;
+	    update_regens(ch, updateAll);
+
+	    GET_POS(ch) = POSITION_STUNNED;
+	    act("$n collapses from the effort!",TRUE, ch, 0, 0, TO_ROOM);
+	    send_to_char("You collapse from the effort\n\r",ch);
+
+	    if(get_raw_con(tmp_ch) <= 3)
 	    {
 		send_to_char(
 		    "The body does not have the strength to be recreated.\n\r", ch);
@@ -1530,14 +1519,7 @@ void spell_resurrection(byte level, char_data *ch, int type,
 		TRUE, ch, obj, 0, TO_ROOM);
 	    act("$p dissappears in the blink of an eye.",
 		TRUE, ch, obj, 0, TO_ROOM);
-	    GET_MANA(ch) = 1;
-	    GET_MOVE(ch) = 1;
-	    GET_HIT(ch) = 1;
-	    update_regens(ch, updateAll);
       
-	    GET_POS(ch) = POSITION_STUNNED;
-	    act("$n collapses from the effort!",TRUE, ch, 0, 0, TO_ROOM);
-	    send_to_char("You collapse from the effort\n\r",ch);
 	    ObjFromCorpse(obj);
 
 	    if(in_game &&

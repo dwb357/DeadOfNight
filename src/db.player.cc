@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/06 22:00:09 $
-*  $Revision: 1.106 $
+*  $Date: 1999/06/07 03:41:47 $
+*  $Revision: 1.107 $
  */
 
 
@@ -40,6 +40,7 @@
 #include "periodic.h"
 #include "CAliases.h"
 #include "sblock.h"
+#include "comm.h"
 
 const int PLAYER_VERSION	= 19;
 
@@ -1376,7 +1377,28 @@ void advance_level(char_data *ch, int clss)
 	int cnt = HowManyClasses(ch);
 	add_hp = (add_hp + cnt / 2) / cnt;
 
-	ch->max_hit += max(1, add_hp);
+	if(get_raw_con(ch) >= 3)
+	    /* always gain hps if at least 3 real con (ie., never took
+	       advantage of the res below con 3 bug */
+	    ch->max_hit += max(1, add_hp);
+	else
+	{
+	    add_hp -= con_app[GET_CON(ch)].hitp;
+	    add_hp += con_app[get_raw_con(ch)].hitp;
+
+	    /* if they've taken advantage of the res with con below 3
+	       bug then let 'em lose hps, but log why */
+	    if(add_hp <= 0)
+	    {
+		print_log("%s con(%d) losing %d hps at level",
+			  GET_REAL_NAME(ch), get_raw_con(ch), add_hp);
+
+		/* let them know why */
+		send_to_char("Your health is rapidly failing you.\n\r", ch);
+	    }
+
+	    ch->max_hit += add_hp;
+	}
 
 	if (ch->spells_to_learn < 240)
 	    ch->spells_to_learn += max(2, wis_app[GET_WIS(ch)].bonus);
