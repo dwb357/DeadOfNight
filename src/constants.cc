@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:46 $
-*  $Revision: 1.86 $
+*  $Author: dwb $
+*  $Date: 2002/05/15 22:22:29 $
+*  $Revision: 1.87 $
 ************************************************************************* */
 
 #include "config.h"
@@ -168,7 +168,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] = {
     "spell 146 please report.",
     "spell 147 please report.",
     "spell 148 please report.",
-    "spell 149 please report.",
+    "The blessing of a holy warrior fades.",
     "spell 150 please report.",
     "spell 151 please report.",
     "spell 152 please report.",

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:35 $
-*  $Revision: 1.20 $
+*  $Date: 2002/01/18 15:54:50 $
+*  $Revision: 1.21 $
 */
 #include "config.h"
 
@@ -27,6 +27,7 @@
 #include "newsaves.h"
 #include "multiclass.h"
 #include "act.h"
+#include "magicutils.h"
 
 /*** paladin skills ***/
 
@@ -95,7 +96,8 @@ void do_heroic_rescue(COMMAND_ARGS) {
     }
 }
 
-void do_blessing(COMMAND_ARGS) {
+void do_blessing(COMMAND_ARGS) 
+{
     int rating,level,mana;
     char_data *dude;
 
@@ -107,18 +109,22 @@ void do_blessing(COMMAND_ARGS) {
 
     mana = min(50, GET_MAX_LEVEL(ch));
 
-    if (ch->alignment<350) {
+    if (ch->alignment<350) 
+    {
         send_to_char ("You are despised by your deity.\n\r",ch);
         return;
     }
 
-    if (dude->alignment<0) {
+    if (dude->alignment<0) 
+    {
         send_to_char ("That person is too evil to deserve blessing.\n\r",ch);
         return;
     }
 
-    if (GET_MANA(ch) < mana) {
-        send_to_char("You haven't the spiritual resources to do that now.\n\r",ch);
+    if (GET_MANA(ch) < mana) 
+    {
+        send_to_char("You haven't the spiritual resources to do that now.\n\r",
+		     ch);
         return;
     }
 
@@ -126,52 +132,103 @@ void do_blessing(COMMAND_ARGS) {
     rating = level * ch->alignment / 1000;
     rating = bound(0, rating, 50);
 
-    if (number(1,101)>ch->skills[SKILL_BLESSING].learned || rating == 0) {
+    WAIT_STATE(ch,PULSE_VIOLENCE*2);
+
+    if (number(1,101)>ch->skills[SKILL_BLESSING].learned || rating == 0) 
+    {
         send_to_char ("You fail in the bestowal of your blessing\n\r",ch);
         use_mana(ch, mana / 2);
         LearnFromMistake(ch, SKILL_BLESSING, 1);
-    } else {
-        use_mana(ch, mana);
-
-        if (!(affected_by_spell(dude,SPELL_BLESS)))
-            spell_bless(level,ch,SPELL_TYPE_SPELL,dude,0);
-
-        if (rating>=10)
-            spell_refresh(level,ch,SPELL_TYPE_SPELL, dude,0);
-
-        if (rating>=20)
-            if (!(affected_by_spell(dude,SPELL_ARMOR)))
-                spell_armor(level,ch,SPELL_TYPE_SPELL,dude,0);
-
-        if (rating>=30)
-            if (!(affected_by_spell(dude,SPELL_STRENGTH)))
-                spell_strength(level,ch,SPELL_TYPE_SPELL,dude,0);
-
-        if (rating>=40) {
-            if (!(affected_by_spell(dude,SPELL_SANCTUARY)))
-                spell_sanctuary(level,ch,SPELL_TYPE_SPELL,dude,0);
-            if (ch == dude && GET_HIT(ch) < GET_MAX_HIT(ch)/2)
-                spell_cure_critic(level,ch,SPELL_TYPE_SPELL,dude,0);
-        }
-
-        if (rating>=50)
-            if (ch == dude && GET_HIT(ch) < GET_MAX_HIT(ch)/5)
-                spell_heal(level,ch,SPELL_TYPE_SPELL,dude,0);
-
-        if (ch == dude) {
-            send_to_char("You bless yourself.\n\r", ch);
-            act("$n blesses $mself.",TRUE,ch,0,0,TO_ROOM);
-        } else {
-            act ("$n blesses $N!",TRUE,ch,0,dude,TO_ROOM);
-            act ("You bless $N!",TRUE,ch,0,dude,TO_CHAR);
-            act ("$n blesses you!",TRUE,ch,0,dude,TO_VICT);
-        }
-
-        send_to_char ("An awesome feeling of holy power overcomes you!\n\r",dude);
-        update_pos (dude);
+	return;
     }
 
-    WAIT_STATE(ch,PULSE_VIOLENCE*2);
+    affected_type::raw_affect	affects[4];
+    int				aff_count = 0;
+    int				leech = 0;
+
+    use_mana(ch, mana);
+
+    if (rating>=10)
+	spell_refresh(level,ch,SPELL_TYPE_SPELL, dude,0);
+
+    if (rating>=40 && ch == dude && GET_HIT(ch) < GET_MAX_HIT(ch) / 2)
+	spell_cure_critic(level,ch,SPELL_TYPE_SPELL,dude,0);
+
+    if (rating>=50)
+	if (ch == dude && GET_HIT(ch) < GET_MAX_HIT(ch)/5)
+	    spell_heal(level,ch,SPELL_TYPE_SPELL,dude,0);
+
+    if(!affected_by_spell(dude, SKILL_BLESSING))
+    {
+	if (!affected_by_spell(dude, SPELL_BLESS))
+	{
+	    leech += 1;
+	    affects[aff_count].m_location = APPLY_SAVING_SPELL;
+	    affects[aff_count].m_modifier = -(max(1, level / 10));
+	    affects[aff_count++].m_bitvector = 0;
+	}
+
+	if (rating>=20 && !affected_by_spell(dude,SPELL_ARMOR))
+	{
+	    leech += 2;
+	    affects[aff_count].m_location = APPLY_AC;
+	    affects[aff_count].m_modifier = -10 - level;
+	    affects[aff_count++].m_bitvector = 0;
+	}	    
+
+	if (rating>=30 && !affected_by_spell(dude,SPELL_STRENGTH))
+	{
+	    leech += 2;
+	    affects[aff_count].m_location = APPLY_STR;
+	    if(HasClass(dude, CLASS_WARRIOR | CLASS_PALADIN | CLASS_RANGER))
+		affects[aff_count].m_modifier = max(level / 6, 1);
+	    else
+		affects[aff_count].m_modifier = max(level / 11, 1);
+	    affects[aff_count++].m_bitvector = 0;
+	}	    
+
+	if(rating >= 40 && !IS_AFFECTED(dude, AFF_SANCTUARY))
+	{
+	    leech += 10;
+	    affects[aff_count].m_location = APPLY_NONE;
+	    affects[aff_count].m_modifier = 0;
+	    affects[aff_count++].m_bitvector = AFF_SANCTUARY;
+	}
+    }
+
+    if(aff_count > 0)
+    {
+	if (ch == dude) 
+	{
+	    send_to_char("You bless yourself.\n\r", ch);
+	    act("$n blesses $mself.",TRUE,ch,0,0,TO_ROOM);
+	}
+	else 
+	{
+	    act ("$n blesses $N!",TRUE,ch,0,dude,TO_ROOM);
+	    act ("You bless $N!",TRUE,ch,0,dude,TO_CHAR);
+	    act ("$n blesses you!",TRUE,ch,0,dude,TO_VICT);
+	}
+
+	// we tell a little white lie to the affect system and call
+	// this a spell even though it's really a skill so that
+	// ongoing/leech mana will be charged instead of a fixed
+	// duration
+	MakeAffect(ch,			// char_data* caster,
+		   dude,		// char_data* target,
+		   SPELL_TYPE_SPELL,	// int spell_type,
+		   SKILL_BLESSING,	// int aff_type,
+		   (level + 9) / 10,	// int duration,
+		   leech,		// int mana_cost,
+		   aff_count,		// int affect_count,
+		   affects		// affected_type::raw_affect* affects
+	    );
+
+	send_to_char ("An awesome feeling of holy power overcomes you!\n\r",
+		      dude);
+    }
+
+    update_pos (dude);
 }
 
 void do_lay_on_hands (COMMAND_ARGS) {

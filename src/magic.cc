@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/11 07:19:26 $
-*  $Revision: 1.156 $
+*  $Author: dwb $
+*  $Date: 2002/05/16 00:09:32 $
+*  $Revision: 1.157 $
 ************************************************************************* */
 
 #include "config.h"
@@ -833,7 +833,8 @@ void spell_armor(byte level, char_data *ch, int type,
     assert(victim);
     assert(level >= 0);
 
-    if (affected_by_spell(victim, SPELL_ARMOR))
+    if (affected_by_spell(victim, SPELL_ARMOR) ||
+	affected_by_spell(victim, SKILL_BLESSING))
         return;
 
     MakeAffect(ch, victim, type, SPELL_ARMOR, (level + 4) / 5, 2,
@@ -1031,7 +1032,9 @@ void spell_bless(byte level, char_data *ch, int type,
                  char_data *victim, obj_data *obj) {
     assert(level >= 0);
 
-    if (victim->fighting ||  affected_by_spell(victim, SPELL_BLESS))
+    if (victim->fighting || 
+	affected_by_spell(victim, SPELL_BLESS) ||
+	affected_by_spell(victim, SKILL_BLESSING))
         return;
 
     MakeAffect(ch, victim, type, SPELL_BLESS, level, 1,
@@ -1048,7 +1051,9 @@ void spell_strength(byte level, char_data *ch, int type,
     assert(victim);
     assert(level >= 0);
 
-    if (affected_by_spell(victim,SPELL_STRENGTH)) {
+    if(affected_by_spell(victim,SPELL_STRENGTH) ||
+	affected_by_spell(victim, SKILL_BLESSING)) 
+    {
         act("Nothing seems to happen.", FALSE, ch,0,0,TO_CHAR);
         return;
     }
