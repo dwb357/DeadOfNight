@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:45 $
-*  $Revision: 1.23 $
+*  $Date: 1998/12/30 22:45:40 $
+*  $Revision: 1.24 $
 */
 #include "config.h"
 
@@ -701,4 +701,148 @@ void book_data::read(char_data* ch, const char* name, const char* arg) {
        print_ch(ch, 
 		"\n\rTo read a chapter type \"read %s <chapter>\"\n\r",
 		name);
+}
+
+
+class range_gate_proc : public special_procedure<obj_data>
+{
+private:
+    vector<long>	mTargets;
+    bool		mIn;
+    bool		mPeace;
+
+    static base_special_procedure::option_list	mOptions[];
+
+public:
+    range_gate_proc(obj_data* object, char*& options) 
+	: special_procedure(object) {
+
+	if(!parse_options(options, mOptions))
+	    usage(object);
+
+	do
+	{
+	    char	buf[256];
+	    char*	ptr = buf;
+
+	    options = one_argument(options, buf);
+
+	    if(!*ptr)
+		break;
+
+	    int		start = strtol(ptr, &ptr, 10);
+
+	    if(*ptr == '-')
+	    {
+		int	end = strtol(ptr + 1, &ptr, 10);
+		
+		while(start <= end)
+		    AddTarget(start++, FALSE);
+	    }
+	    else
+		AddTarget(start, TRUE);
+	} while(*options);
+    }
+
+    ~range_gate_proc(void) {
+    }
+
+    virtual void usage(obj_data* obj) {
+	print_log("range_gate(%s): usage "
+		  "\"range_gate [-in] [-peace] <room>|<room>-<room> ...\"",
+		  OBJ_NAME(obj));
+    }
+
+    virtual bool Command(obj_data* obj, char_data* ch,
+		       int cmd, const void* arg,
+		       SpecialProc* sp) {
+	// only enter is important
+	if(cmd != 7)
+	    return false;
+
+	// make sure they're entering this gate
+	if(!isname((const char*) arg, OBJ_NAME(obj)))
+	    return false;
+
+	// make sure there's somewhere to go
+	if(mTargets.size() == 0)
+	{
+	    print_log("range_gate (%s) has no targets",
+		      OBJ_NAME(obj));
+	    return true;
+	}
+
+	// figure out where to go
+	int		index = number(0, mTargets.size());
+	room_data*	rp = real_roomp(mTargets[index]);
+
+	if(!rp)
+	{
+	    print_log("range_gate (%s) has invalid target: %d",
+		      OBJ_NAME(obj), mTargets[index]);
+	    return true;
+	}
+
+	// print some messages
+	act("You step into $p and the world shifts around you.\n\r",
+	    FALSE, ch, obj, NULL, TO_CHAR);
+	act("$n steps into $p and fades from existence.\n\r",
+	    TRUE, ch, obj, NULL, TO_ROOM);
+
+	// transfer them
+	char_from_room(ch);
+	char_to_room(ch, rp->number);
+
+	// print some more messages
+	act("With a loud pop, $n appears from nowhere.\n\r",
+	    FALSE, ch, NULL, NULL, TO_ROOM);
+
+	// make them look around
+	do_look(ch, "", -1);
+
+	return true;
+    }
+
+    void AddTarget(int iRoom, bool iVerbose) {
+	room_data*	rp = real_roomp(iRoom);
+
+	if(!rp)
+	{
+	    if(iVerbose)
+		print_log("range_gate: %s: non-existent room: %d",
+			  OBJ_NAME(mData), iRoom);
+	}
+	else if(!mIn && IS_SET(rp->room_flags, NO_TRAVEL_IN))
+	{
+	    if(iVerbose)
+		print_log("range_gate: %s: !IN: %d",
+			  OBJ_NAME(mData), iRoom);
+	}
+	else if(IS_SET(rp->room_flags, GOD_RM | IMMORT_RM))
+	{
+	    if(iVerbose)
+		print_log("range_gate: %s: restricted room: %d",
+			  OBJ_NAME(mData), iRoom);
+	}
+	else if(!mPeace && IS_SET(rp->room_flags, PEACEFUL))
+	{
+	    if(iVerbose)
+		print_log("range_gate: %s: PEACEFUL: %d",
+			  OBJ_NAME(mData), iRoom);
+	}
+	else
+	    mTargets.push_back(iRoom);
+    }
+};
+
+base_special_procedure::option_list	range_gate_proc::mOptions[] = {
+    BSP_OPTION("-in", opt_bool, range_gate_proc::mIn, false),
+    BSP_OPTION("-peace", opt_bool, range_gate_proc::mPeace, false),
+    { NULL }
+};
+	
+int range_gate(obj_data* obj, char_data* ch,
+	       OccurType type, int cmd, const void* arg, SpecialProc* sp)
+{
+    return special_glue(obj, ch, type, cmd, arg, sp, (range_gate_proc*) 0);
 }

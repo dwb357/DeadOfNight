@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/25 06:54:54 $
-*  $Revision: 1.41 $
+*  $Date: 1998/12/27 09:02:30 $
+*  $Revision: 1.42 $
 */
 
 /*  structures */
@@ -236,6 +236,8 @@ int atm_machine(struct obj_data* targ,  struct char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int book(struct obj_data* targ,  struct char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int range_gate(struct obj_data* targ,  struct char_data *ch,
+	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
     /* rooms */
 int dump(struct room_data* targ, struct char_data *ch,
