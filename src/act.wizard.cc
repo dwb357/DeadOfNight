@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/15 07:00:42 $
-*  $Revision: 1.137 $
+*  $Date: 1998/08/15 19:25:35 $
+*  $Revision: 1.138 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1535,7 +1535,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	    sb.printf("  Equipped by: %s", GET_NAME(j->equipped_by));
 
 	else if(j->in_obj)
-	    sb.printf("  In object: %s", OBJ_NAME(j->in_obj));
+	    sb.printf("  In object: %s", fname(OBJ_NAME(j->in_obj)));
 
 	else
 	    sb.append("  On floor");
@@ -1658,7 +1658,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
         {
 	    sb.append("Contains :\n\r");
 	    for(j2=j->contains;j2;j2 = j2->next_content) {
-	        sb.append(OBJ_NAME(j2));
+	        sb.append(fname(OBJ_NAME(j2)));
 		sb.append("\n\r");
 	    }
 	}

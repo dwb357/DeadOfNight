@@ -903,7 +903,7 @@ void expand_act(struct char_data* to, const char* str, char* buf,
 		i = vict_obj ? (char *) vict_obj : "<VOID>";
 		break;
 	    case 'F':
-		i = vict_obj ? (char *) vict_obj : "<VOID>";
+		i = vict_obj ? fname((char *) vict_obj) : "<VOID>";
 		break;
 	    case '$':
 		i = "$"; 

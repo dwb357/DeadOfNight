@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1998/06/11 06:57:39 $
-*  $Revision: 1.23 $
+*  $Date: 1997/10/04 18:39:19 $
+*  $Revision: 1.22 $
 **************************************************************************/
 
 
@@ -327,7 +327,7 @@ void do_sstat(char_data *ch, char *argument, int cmd)
 	else if (obj->equipped_by)
 	    sb.printf("Equipped by: %s", GET_NAME(obj->equipped_by));
 	else if (obj->in_obj)
-	    sb.printf("In object: %s", OBJ_NAME(obj->in_obj));
+	    sb.printf("In object: %s", fname(OBJ_NAME(obj->in_obj)));
 	else if ((i = room_of_object(obj)) != NOWHERE)
 	    sb.printf("In room: %d", i);
 	else

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/03 16:08:44 $
-*  $Revision: 1.88 $
+*  $Date: 1998/08/03 17:24:10 $
+*  $Revision: 1.89 $
 */
 
 #include "config.h"
@@ -611,7 +611,7 @@ int janitor(struct char_data* targ, struct char_data *ch,
             obj_from_room(i);
             obj_to_char(i, targ);
             if((!CAN_WEAR(i, ITEM_WEAR_ONHAND)) && (can_wear_test(targ,i))) 
-		do_wear(targ,OBJ_NAME(i),0);
+		do_wear(targ,fname(OBJ_NAME(i)),0);
             return(TRUE);
         }
     }
@@ -951,7 +951,7 @@ int cityguard(struct char_data* targ, struct char_data *ch,
 			    act("$n screams 'PROTECT THE INNOCENT! BANZAI!!! CHARGE!!! SPOON!'", 
 				FALSE, targ, 0, 0, TO_ROOM);
 			if(targ->master == evil)
-			    do_action(targ, GET_NAME(evil), 130);
+			    do_action(targ, fname(GET_NAME(evil)), 130);
 			else
 			    hit(targ, evil, TYPE_UNDEFINED);
 			return TRUE;
@@ -968,7 +968,7 @@ int cityguard(struct char_data* targ, struct char_data *ch,
 			if (!targ->skills[SKILL_RESCUE].learned)
 			    targ->skills[SKILL_RESCUE].learned = GET_MAX_LEVEL(targ)*3+30;
 			if(targ->master == evil)
-			    do_action(targ, GET_NAME(evil), 130);
+			    do_action(targ, fname(GET_NAME(evil)), 130);
 			else
 			    do_rescue(targ, GET_NAME(vict), 0);
 			return TRUE;
@@ -2664,7 +2664,7 @@ int lone_troll (struct char_data* targ, struct char_data *ch,
 		    /*** wear item if not a weapon ***/
 		    if((!CAN_WEAR(temp, ITEM_WEAR_ONHAND)) &&
 		       (can_wear_test(targ,temp))) 
-			do_wear(targ,OBJ_NAME(temp),0);
+			do_wear(targ,fname(OBJ_NAME(temp)),0);
 
 		    /*** cannot take item, so transfer from corpse to room ***/      
 		} else {

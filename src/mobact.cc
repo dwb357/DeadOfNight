@@ -3,9 +3,9 @@
  *  usage: procedures generating 'intelligent' behavior in the mobiles.    *
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwbx $
-*  $Date: 1998/06/23 20:27:23 $
-*  $Revision: 1.30 $
+*  $Author: dwb $
+*  $Date: 1998/07/19 03:41:03 $
+*  $Revision: 1.31 $
  ************************************************************************* */
 
 #include "config.h"
@@ -230,7 +230,7 @@ int MobScavenge(struct char_data *ch)
       obj_to_char(best_obj, ch);
       act("$n gets $p.",FALSE,ch,best_obj,0,TO_ROOM);
       if((!CAN_WEAR(best_obj, WEAR_ONHAND)) && (can_wear_test(ch,best_obj))) 
-	do_wear(ch,OBJ_NAME(best_obj),0); /*** wear item ***/
+	do_wear(ch,fname(OBJ_NAME(best_obj)),0); /*** wear item ***/
       return TRUE;
     }
   }

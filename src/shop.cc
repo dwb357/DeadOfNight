@@ -3,9 +3,9 @@
 *  Usage: Procedures handling shops and shopkeepers.                      *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1998/06/23 06:10:08 $
-*  $Revision: 1.20 $
+*  $Author: dwbx $
+*  $Date: 1998/07/23 07:16:02 $
+*  $Revision: 1.21 $
 ************************************************************************* */
 
 #include "config.h"
@@ -164,7 +164,7 @@ void shopping_buy( char *arg, struct char_data *ch,
     if ((IS_CARRYING_N(ch) + num) > (CAN_CARRY_N(ch)))
     {
 	print_ch(ch,"%s : You can't carry that many items.\n\r", 
-		OBJ_NAME(temp1));
+		fname(OBJ_NAME(temp1)));
 	return;
     }
 
@@ -221,7 +221,7 @@ void shopping_buy( char *arg, struct char_data *ch,
 	if ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(it)) > CAN_CARRY_W(ch))
 	{
 	    print_ch(ch,"%s : You can't carry that much weight.\n\r", 
-		    OBJ_NAME(temp1));
+		    fname(OBJ_NAME(temp1)));
 	    break;
 	}
 

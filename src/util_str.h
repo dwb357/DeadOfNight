@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/19 03:41:07 $
-*  $Revision: 1.12 $
+*  $Date: 1998/08/02 21:12:45 $
+*  $Revision: 1.13 $
 */
 
 #ifndef UTIL_STR
@@ -26,6 +26,7 @@ char* escape(const char* src);
 int get_number(char** name);
 char* get_quoted(char* src, char* dst);
 int isname(const char *str, const char *namelist);
+char *fname(char *namelist);
 int split_string(char *str, char *sep, char **argv);
 void split_last(const char* src, char* first, char* last);
 char* one_argument(const char* src, char* buffer);
