@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/12/30 22:45:40 $
-*  $Revision: 1.24 $
+*  $Date: 1999/01/09 21:10:58 $
+*  $Revision: 1.25 $
 */
 #include "config.h"
 
@@ -27,6 +27,7 @@
 #include "recept.h"
 #include "util_mem.h"
 #include "sblock.h"
+#include "spec.h"
 
 /* ********************************************************************
 *  Special procedures for objects                                     *
