@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/08 02:21:33 $
-*  $Revision: 1.33 $
+*  $Date: 1996/04/10 22:42:36 $
+*  $Revision: 1.34 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2599,6 +2599,9 @@ void spell_golem(byte level, struct char_data *ch, int type,
 void spell_charm(byte level, struct char_data *ch, int type,
                  struct char_data *victim, struct obj_data *obj)
 {
+  int levels = 0;
+  struct follow_type *k;
+  
   assert(ch && victim);
 
   if (victim == ch) {
@@ -2623,6 +2626,23 @@ void spell_charm(byte level, struct char_data *ch, int type,
 
   if(!CountFollowers(ch))
     return;
+
+  for (k = ch->followers; k; k = k->next)
+    if (IS_AFFECTED(k->follower, AFF_CHARM) &&
+	affected_by_spell(k->follower, SPELL_CHARM))
+      levels += GET_MAX_LEVEL(k->follower);
+
+  /* limit charmed followers to 6*level */
+  if (levels + GET_MAX_LEVEL(victim) > 6 * GET_MAX_LEVEL(ch)) {
+    if (!levels)
+      act("$N's mind is much too powerful for you to control.",
+	  TRUE, ch, 0, victim, TO_CHAR);
+    else
+      act("Your mind is taxed too much already controlling other minds.",
+	  TRUE, ch, 0, victim, TO_CHAR);
+    return;
+  }
+
 
   if(NewSkillSave(ch, victim, SPELL_CHARM, 0, IMM_CHARM))
   {
