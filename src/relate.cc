@@ -436,12 +436,7 @@ void queue_mobile_activity(struct char_data* mob)
        any pending activity */
     if((when = next_mobile_activity(mob)) < 0)
     {
-	if(mob->timers[ACTIVITY_TIMER])
-	{
-	    ring_log(0, "discard mobact(%lx) for %s\n",
-		     mob->timers[ACTIVITY_TIMER], GET_NAME(mob));
-	    cancel_mobile_activity(mob);
-	}
+	cancel_mobile_activity(mob);
 	return;
     }
     

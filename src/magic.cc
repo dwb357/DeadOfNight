@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/09 04:19:03 $
-*  $Revision: 1.52 $
+*  $Date: 1997/01/01 22:23:29 $
+*  $Revision: 1.53 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2036,7 +2036,7 @@ void spell_regen(byte level, struct char_data *ch, int type,
 
   MakeAffect(ch, victim, type, SPELL_REGEN, 0, APPLY_NONE, AFF_REGENERATE,
              3, 15, FALSE, FALSE, FALSE, NULL, NULL);
-  queue_mobile_activity(victim);
+  update_regens(victim, updateAll);
 }
 
 void spell_empathic_heal(byte level, struct char_data *ch, int type,

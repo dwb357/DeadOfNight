@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/07/18 06:05:46 $
-*  $Revision: 1.24 $
+*  $Date: 1996/11/30 06:02:06 $
+*  $Revision: 1.25 $
  */
 
 #include "config.h"
@@ -585,7 +585,7 @@ void char_to_room(struct char_data *ch, int room)
     
     // start up any mobs in the room
     for(mob = rp->people ; mob ; mob = mob->next_in_room)
-	if(!IS_PC(ch) && !mob->timers[ACTIVITY_TIMER])
+	if(!mob->timers[ACTIVITY_TIMER])
 	{
 	    OccurToMob(mob, ch, occurEnter, 0, NULL);
 	    queue_mobile_activity(mob);
