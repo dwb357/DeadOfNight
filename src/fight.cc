@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/02 07:40:20 $
-*  $Revision: 1.174 $
+*  $Date: 1999/01/02 22:27:14 $
+*  $Revision: 1.175 $
 */
 
 #include "config.h"
@@ -1919,14 +1919,11 @@ int LifeSavers(char_data* ch)
 	    TRUE, ch, NULL, NULL, TO_ROOM);
 	send_to_char("Your world shifts in a burst of flame.\n\r", ch);
 	    
-	if(!(location = GET_HOME(ch)))
+	if(!(location = GET_HOME(ch)) || !real_roomp(location))
 	    location = ROOM_RECALL;
 
 	if(!IS_PC(ch))
 	    extract_char(ch);
-	else if(!real_roomp(location))
-	    print_log("NO_DEATH recall %s to %d\n",
-		      GET_NAME(ch), location);
 	else
 	{
 	    char_from_room(ch);
