@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/11/16 23:36:57 $
-*  $Revision: 1.4 $
+*  $Date: 1995/11/20 05:15:12 $
+*  $Revision: 1.5 $
 */
 #include "config.h"
 
@@ -868,7 +868,10 @@ void do_animal_friendship(struct char_data *ch, char *argument,int command)
       act ("$n puts out $s hands to make friends with $N but gets attacked!",TRUE,ch,0,target,TO_ROOM);
       AddHated(target, ch);
       if (!target->fighting)
-        set_fighting(target, ch);
+      {
+	  SetCharFighting(ch, target);
+	  SetVictFighting(ch, target);
+      }
     } else {
       act ("You try to make friends with $N but are unsuccesful.",TRUE,ch,0,target,TO_CHAR);
       act ("$n puts out $s hands to make friends with $N but is unsuccesful.",TRUE,ch,0,target,TO_ROOM);
