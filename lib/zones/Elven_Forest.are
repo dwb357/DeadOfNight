@@ -55,7 +55,7 @@ D3
 0 -1 7801
 S
 #7803
-Intersection ~
+Intersection~
   You are standing in an intersection of two trails.  One goes east and
 west into the forest and one goes north and south.  You see a bridge to
 the south of here.
@@ -784,7 +784,7 @@ F
 
 ~
 #7802
-elf ranger ~
+elf ranger~
 A Elven Ranger~
 An Elven Ranger sits here enjoying the fine weather.
 ~
@@ -979,7 +979,7 @@ F
 ~
 #7813
 orc acolyte~
-An Orc Acolyte ~
+An Orc Acolyte~
 An Acolyte stands here chanting.
 ~
   The Acolyte looks young and doesn't know much about magic.
@@ -1091,7 +1091,7 @@ A beautiful elven longsword lies here.~
 L
 3
 #7805
-rat ~
+rat~
 a dead Rat~
 A dead Rat lies here deathly still.~
 ~
