@@ -639,7 +639,7 @@ a kiwi fruit~
 This brownish fruit grows only on the fableded Kiwi Tree of the
 Lunarians.
 ~
-use~
+~
 19 0 1 0
 10 0 0 0
 1 1 1
@@ -648,7 +648,7 @@ lunarians fountain~
 a fountain~
 A marble fountain, colored with swirling white and black is here.
 ~
-use~
+~
 17 0 0 0
 24 24 0 2
 1000000 1 1
@@ -657,9 +657,9 @@ lunarians coffee jug~
 jug of coffee~
 A small jug full of a hot, brown liquid sits here.
 ~
-use~
+~
 17 0 1 0
-2 2 1 0
+2 2 12 0
 10 150 0
 #30961
 scroll identify lunarians greyish~

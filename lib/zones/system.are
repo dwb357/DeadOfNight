@@ -1747,8 +1747,8 @@ A small bag.
 2 2 1
 #489
 bottle vodka~
-a bottle of absolute vodka~
-a bottle of absolute vodka is here begging to be drank~
+a bottle of Absolut vodka~
+a bottle of Absolut vodka is here begging to be drank.~
 ~
 17 0 16385 0
 25 25 16 0
@@ -1756,7 +1756,7 @@ a bottle of absolute vodka is here begging to be drank~
 #490
 pizza slice~
 A slice of pizza~
-A slice of pizza is here looking very tasty~
+A slice of pizza is here looking very tasty.~
 ~
 19 0 1 0
 15 0 0 0
@@ -1824,7 +1824,7 @@ use~
 0 0 0 0
 0 0 0
 #498
-warrior dagger~
+dagger warrior~
 a dagger~
 A handsome dagger awaits a worthy soul.
 ~
@@ -1835,7 +1835,7 @@ A handsome dagger awaits a worthy soul.
 A
 40 1
 #499
-warrior mace~
+mace warrior~
 a mace~
 A handsome mace awaits a worthy soul.
 ~
@@ -1846,18 +1846,18 @@ A handsome mace awaits a worthy soul.
 A
 40 1
 #500
-warrior broad sword broadsword~
+broad sword broadsword warrior~
 a broadsword~
 A handsome broadsword awaits a worthy soul.
 ~
 ~
 5 1073741828 8193 1019
-0 1 1 5
+0 1 1 3
 20 0 0
 A
 40 1
 #501
-warrior spear~
+spear warrior~
 a spear~
 A handsome spear awaits a worthy soul.
 ~
@@ -1867,5 +1867,25 @@ A handsome spear awaits a worthy soul.
 20 0 0
 A
 40 1
+#502
+axe warrior~
+an axe~
+A great muckin' axe awaits a worthy soul.
+~
+~
+5 1610612740 8193 1019
+0 1 1 5
+20 0 0
+A
+40 1
+#10793
+forge ore~
+a pile of ore~
+A pile of raw ore awaits an eager miner.
+~
+~
+8 8 1 0
+0 0 0 0
+20 0 -1
 #ZONE
 #SHOPS
