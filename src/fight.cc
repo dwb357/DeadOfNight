@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/06/28 01:29:06 $
-*  $Revision: 1.237 $
+*  $Author: sedmonds $
+*  $Date: 2001/09/26 07:52:28 $
+*  $Revision: 1.238 $
 */
 
 #include "config.h"
@@ -2023,11 +2023,9 @@ void DamageMessages(char_data *ch, char_data *v, int dam,
 // Add condition where berserk mob ought not to stand/flee
 // add condition where attack type bash and trip should not cause stand/flee
 // 9/26/2001
-	    if((IS_SET(v->mob_act, ACT_WIMPY) &&
-		!IS_AFFECTED(v, AFF_BERSERK)) ||
-	       (IS_SET(v->flags, PLR_WIMPY) &&
-		!IS_AFFECTED(v, AFF_BERSERK)) ||
-		!(attacktype == SKILL_BASH || attacktype == SKILL_TRIP ))
+	    if( ( (IS_SET(v->mob_act, ACT_WIMPY) && !IS_AFFECTED(v, AFF_BERSERK) ) ||
+	       (IS_SET(v->flags, PLR_WIMPY) && !IS_AFFECTED(v, AFF_BERSERK) ) ) &&
+		!(attacktype == SKILL_BASH || attacktype == SKILL_TRIP ) )
 	    {
 		if(GET_POS(v) != POSITION_STANDING)
 		    StandUp(v);
