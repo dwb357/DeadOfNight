@@ -27,8 +27,8 @@ fzoul mid cleric guildmaster~
 Fzoul the cleric~
 Fzoul, the cleric guildmaster, stands here reciting a prayer.
 ~
-You have no doubt that this guildmaster is truly close to your god. Fzoul
-has a peaceful loving look, and is surrounded by a white aura.
+You have no doubt that this guildmaster is truly close to your god. 
+Fzoul has a peaceful loving look, and is surrounded by a white aura.
 ~
 3 0 0 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -72,7 +72,7 @@ durnan mid warrior guildmaster~
 Durnan the warrior~
 Durnan, the warrior guildmaster, is here swinging an enormous axe!
 ~
-This is the great Durnan, huge and strong, and bulging with muscle.
+This is the great Durnan, huge and strong, and bulging with muscle. 
 Several scars across his body attest to the might warrior life Durnan has
 led.
 ~
@@ -409,8 +409,8 @@ Shazilmira~
 Shazilmira, the mage guildguard, sits here reading a book.
 ~
 He is an experienced mage who has specialized in the field of combat
-magic. He is here to guard the mage's Guild and his superior knowledge of
-offensive as well as defensive spells make him a deadly opponent.
+magic.  He is here to guard the mage's Guild and his superior knowledge
+of offensive as well as defensive spells make him a deadly opponent.
 ~
 3 8 800 A 0
 23 1 2 424 3d3+14
@@ -953,7 +953,7 @@ L
 #1463
 metal sleeves~
 a pair of metal sleeves~
-a pair of metal sleeves is lying here.
+A pair of metal sleeves are lying here.
 ~
 ~
 9 0 257 73
@@ -964,7 +964,7 @@ L
 #1464
 sack~
 a sack~
-A sack lies here
+A sack lies here.
 ~
 ~
 15 0 16385 0
@@ -975,7 +975,7 @@ L
 #1465
 backpack back pack~
 a backpack~
-A backpack lies here
+A backpack lies here.
 ~
 ~
 15 0 131073 0
@@ -986,7 +986,7 @@ L
 #1466
 pouch belt~
 a belt pouch~
-A belt pouch lies here
+A belt pouch lies here.
 ~
 ~
 15 0 2049 0
@@ -1178,7 +1178,7 @@ A dark metallic key is lying here, barely noticeable.
 #1450
 Entrance to Paladin's Guild~
   This area is immaculately clean!  There are pews and an altar near the
-front of the room.  Light shines in through stained glass windows.
+front of the room.  Light shines in through stained glass windows. 
 Stoutly clad warriors reverently mill about, whispering to themselves and
 beating their breasts.  This is a most holy place. 
 ~
@@ -1194,7 +1194,7 @@ Stairs up to paladin guildmaster
 0 -1 1451
 S
 #1451
-This is the private area of a paladin guildmaster~
+This is the Private Area of a Paladin Guildmaster~
   There are paladins in this room, all listening intently to a man near
 the front of the area.  He is here to teach all mid level paladins the
 ways of their class.  He looks very skilled and I wouldn't suggest
@@ -1209,7 +1209,7 @@ Stairs down to paladin guild entrance.
 S
 #1452
 Entrance to Ranger's Guild~
-  The smell of the forest overwhelms you as you step into a wooded area.
+  The smell of the forest overwhelms you as you step into a wooded area. 
 Here, people of the wood may rest and to the south may also train. 
 ~
 71 524900 3
@@ -1257,7 +1257,7 @@ S
 Secret grove of the druid guildmaster~
   People are gathered within a circular arrangement of stones.  You can
 hear chanting throughout this area.  It seems like a low thunder.  A
-figure wearing an Elk head is in the center of the circle holding a knife
+figure wearing an elk head is in the center of the circle holding a knife
 to a small rabbit's neck! 
 ~
 71 524900 3
@@ -1269,8 +1269,8 @@ S
 #1456
 Entrance to Psionist's Guild~
   The smell of incense is thick in this room.  A man sits in the middle
-of room reciting mantras of power.  There are strange mosaics covering
-all of the walls in this area. 
+of the room reciting mantras of power.  There are strange mosaics
+covering all of the walls in this area. 
 ~
 71 524908 0
 D0
@@ -1283,7 +1283,7 @@ D5
 0 -1 1457
 S
 #1457
-Library of the psionist guildmaster~
+Library of the Psionist Guildmaster~
   Everybody in this room is sitting Lotus style.  Objects and people are
 floating about the room!!!  The room is dark and contemplative. 
 ~
@@ -1360,8 +1360,8 @@ S
 #1461
 Temple Road~
   Near the center of this long road, you look north and south for exits
-from this long, tiring expanse of cobbled pavement.  South of here, you
-see the inside of the Midwest gate, while southwest is its exit.
+from this long, tiring expanse of cobbled pavement. South of here, you
+see the inside of the Midwest gate, while southwest is its exit. 
 Southeast of here, you spy a humble temple.  To the northeast, however, a
 grand, majestic oak towers above the buildings of the city. 
 ~
@@ -1380,7 +1380,7 @@ Temple Road~
   As you walk the long, seemingly endless variety of cobblestones which
 make up this road, you notice a great vision of greenery to the east.
 Turning to look, you see a majestic, gargantuan tree... certainly the
-largest oak you've ever seen in a largely populated area. It's
+largest oak you've ever seen in a largely populated area.  It's
 singularity seems to make it some sort of symbolic presence, like a
 talisman of ultimate nature grasped cruelly in the stony talons of
 society.  The road continues from here, both to the north and the south. 
@@ -1480,7 +1480,7 @@ Opal Court~
   This semi-road, cobble stoned as is the rest of the city, heads north,
 toward the town wall, and the jewelry shop above.  Glancing westward, you
 see a gate leading out of town, while the scenery of the east flows
-toward the center of Mordilnia, and a bit past it. The sounds of a forge
+toward the center of Mordilnia, and a bit past it.  The sounds of a forge
 can be heard nearby, and you wince at the deafening reverberations of the
 hammer as it meets the anvil, sending a ringing sound through the
 streets, a sound not unlike that of heavy weaponry clashing furiously in
@@ -1538,11 +1538,11 @@ D5
 S
 #1470
 Diamond Street~
-  This is the westernmost end of Diamond Street.  Even farther west
-is Opal Court, and the Northwest Gate.  The cobblestone street is
-covered in soot and ash, and the sounds of a forge can be heard, both
-coming from the blacksmith to the south.  A cleaner section of the
-street can be found eastward. 
+  This is the westernmost end of Diamond Street.  Even farther west is
+Opal Court, and the Northwest Gate.  The cobblestone street is covered in
+soot and ash, and the sounds of a forge can be heard, both coming from
+the blacksmith to the south.  A cleaner section of the street can be
+found eastward. 
 ~
 71 524288 1
 D1
@@ -1560,13 +1560,13 @@ D3
 S
 #1471
 The Blacksmith~
-  You stand inside the sooty workshop of Mordilnia's Blacksmith.
-The walls and ceiling are blackened with heat and grime, giving you
-a good impression of a fiery dragon's lair.  The floor is constructed
-of cobbled stone, some of which has been worked loose over the years.
-A large assortment of armours and weapons hang from the walls here,
-and a giant cauldron of cool, steel-quenching water lies in the center
-of the room, waiting to extinguish the metal's heat. 
+  You stand inside the sooty workshop of Mordilnia's Blacksmith.  The
+walls and ceiling are blackened with heat and grime, giving you a good
+impression of a fiery dragon's lair.  The floor is constructed of cobbled
+stone, some of which has been worked loose over the years.  A large
+assortment of armours and weapons hang from the walls here,
+and a giant cauldron of cool, steel-quenching water lies in the center of
+the room, waiting to extinguish the metal's heat. 
 ~
 71 524296 0
 D0
@@ -1576,11 +1576,11 @@ D0
 S
 #1472
 Diamond Street~
-  The smell of roses, apples, and oranges wafts through the street
-here, coming from a beautiful courtyard to the north.  The cobblestones
-in this section of the street are so clean that they seem to have
-been polished with great care, but to the west the street is filthy
-with ashes and soot.  To the east, you see the town square. 
+  The smell of roses, apples, and oranges wafts through the street here,
+coming from a beautiful courtyard to the north.  The cobblestones in this
+section of the street are so clean that they seem to have been polished
+with great care, but to the west the street is filthy with ashes and
+soot.  To the east, you see the town square. 
 ~
 71 524288 1
 D0
@@ -1598,13 +1598,13 @@ D3
 S
 #1473
 The Mordilnia Town Square~
-  At the center of town, you see that Mordilnia bustles with activity,
-as clouds of dust float lazily down the cobblestone street, marking
-the passing of many people.  Here in the the heart of the town, you
-can see the groups of establishments and small villas lining the
-streets. Diamond Street leads west from here, Blackraven Avenue leads
-east, and Phantom Road leads south.  To the north, Wizard Way leads
-to the North Gate, and beyond. 
+  At the center of town, you see that Mordilnia bustles with activity, as
+clouds of dust float lazily down the cobblestone street, marking the
+passing of many people.  Here in the the heart of the town, you can see
+the groups of establishments and small villas lining the streets. 
+Diamond Street leads west from here, Blackraven Avenue leads east, and
+Phantom Road leads south.  To the north, Wizard Way leads to the North
+Gate, and beyond. 
 ~
 71 524288 1
 D0
@@ -1626,10 +1626,10 @@ D3
 S
 #1474
 Phantom Road~
-  The sun beats warmly down your back and on the street here.  A sense
-of friendliness and good cheer fills the air.  The cobblestone road
-runs north, into the town square, and southward.  To the east, the
-sign of a small tavern catches your eye. 
+  The sun beats warmly down your back and on the street here. A sense of
+friendliness and good cheer fills the air.  The cobblestone road runs
+north, into the town square, and southward.  To the east, the sign of a
+small tavern catches your eye. 
 ~
 71 524288 1
 D0
@@ -1652,13 +1652,13 @@ You see a wooden sign, hanging from above the doorway. It reads:
 S
 #1475
 Der Ratskeller's Bar and Grille~
-  You sense an air of peace and well-being here, as this is the
-palace of drunken gossip and rest from adventure.  The hardwood floor
-is finely polished and still shines, though many heeled boots have
-tried to scar its surface in the past.  The building is illuminated
-by many small candles hanging from oaken pillars, giving the room
-a warm, cheery glow. Many tables are sitting around the room, and a
-long, oaken bar sits against the far wall. 
+  You sense an air of peace and well-being here, as this is the palace of
+drunken gossip and rest from adventure.  The hardwood floor is finely
+polished and still shines, though many heeled boots have tried to scar
+its surface in the past. The building is illuminated by many small
+candles hanging from oaken pillars, giving the room a warm, cheery glow. 
+Many tables are sitting around the room, and a long, oaken bar sits
+against the far wall. 
 ~
 71 524296 0
 D3
@@ -1672,12 +1672,12 @@ D4
 S
 #1476
 The Inn of Der Ratskeller's~
-  This room is made of finely polished wood, from which wafts a
-pleasant, and somewhat familiar smell.  The sconces holding the
-candles which illuminate the room are crafted from fine pewter, and
-the mahogany staircase leading down to the Bar looks well cared for. 
+  This room is made of finely polished wood, from which wafts a pleasant,
+and somewhat familiar smell.  The sconces holding the candles which
+illuminate the room are crafted from fine pewter, and the mahogany
+staircase leading down to the Bar looks well cared for. 
 ~
-71 524876 0
+71 524892 0
 D5
 ~
 ~
@@ -1685,11 +1685,11 @@ D5
 S
 #1477
 Phantom Road~
-  You stand on Phantom Road, which leads north and south from here.
-To the west, you see The Apothecary Shop, where one can pay to
-have spells of a beneficial sort cast to restore health and vigor.
-Northeast from here, you see Der Ratskeller's Bar and Grille, while
-The Executioner's Block lies to the southwest. 
+  You stand on Phantom Road, which leads north and south from here.  To
+the west, you see The Apothecary Shop, where one can pay to have spells
+of a beneficial sort cast to restore health and vigor.  Northeast from
+here, you see Der Ratskeller's Bar and Grille, while The Executioner's
+Block lies to the southwest. 
 ~
 71 524288 1
 D0
@@ -1707,16 +1707,16 @@ D3
 S
 #1478
 The Apothecary Shop~
-  Standing in this humble building, you can see the vast amounts of
-holy articles which serve as the rooms decor.  Splendid portraits of
-ancient gods are hung neatly upon the walls, as well as intricately
-gilded golden candelabra which hold herb-scented, multicolored
-candles of a respected and lovely craft.  Vast, almost limitless
-tomes containing holy knowledge fill countless shelves, as well as
-statuettes depicting deities of every pantheon and creed.  At the
-front of the shop, for that is the true purpose of this otherwise
-saintly abode, sits a small, mahogany desk scarred by many years of
-loving use by quill and scroll. 
+  Standing in this humble building, you can see the vast amounts of holy
+articles which serve as the rooms decor.  Splendid portraits of ancient
+gods are hung neatly upon the walls, as well as intricately gilded golden
+candelabra which hold herb-scented, multicolored candles of a respected
+and lovely craft.  Vast, almost limitless tomes containing holy knowledge
+fill countless shelves, as well as statuettes depicting deities of every
+pantheon and creed.  At the
+front of the shop, for that is the true purpose of this otherwise saintly
+abode, sits a small, mahogany desk scarred by many years of loving use by
+quill and scroll. 
 ~
 71 524296 1
 D1
@@ -1726,9 +1726,9 @@ D1
 S
 #1479
 Phantom Road~
-  You are standing on Phantom Road, which continues to the north.
-The Executioner's Block lies west of here, and you see an Apothecary
-Shop to the northwest. 
+  You are standing on Phantom Road, which continues to the north.  The
+Executioner's Block lies west of here, and you see an Apothecary Shop to
+the northwest. 
 ~
 71 524288 1
 D0
@@ -1742,15 +1742,15 @@ D3
 S
 #1480
 The Executioner's Block~
-  At the center of the intersection stands a large wooden stage
-of sorts.  At the southern edge of the stage, you see a podium,
-its ebony surface a grim testament to the death which has been
-dealt here.  In the center of the wooden stage, a guillotine stands,
-solemnly waiting for its wicked blade to bite into flesh and bone.
-Spectators of past decapitations have always gasped at the meaty
-thump of a severed head falling into the blood-lined interior of the
-bucket below.  East of here, you see Phantom Road.  East Avenue runs
-south into South Street from here, and oddly enough, you see an oak
+  At the center of the intersection stands a large wooden stage of sorts. 
+At the southern edge of the stage, you see a podium, its ebony surface a
+grim testament to the death which has been dealt here.  In the center of
+the wooden stage, a guillotine stands, solemnly waiting for its wicked
+blade to bite into flesh and bone.  Spectators of past decapitations have
+always gasped at the meaty thump of a severed head falling into the
+blood-lined interior of the bucket below.  East of here, you see Phantom
+Road.  East Avenue runs south into South Street from here, and oddly
+enough, you see an oak
 tree shading the grass of the Town Common to the west. 
 ~
 71 524288 1
@@ -1769,16 +1769,16 @@ D3
 S
 #1481
 The Town Common~
-  You stand on the soft, fragrant grasses of the Town Common, where
-those who seek rest or socialization often venture.  You see many
-indications of past lounging, such as soft indentations in the
-grass where someone has briefly taken seat for lunch or small talk.
-Small, wild flowers grow in dense, well-distributed patches throughout
-the common, giving you a picture of simplistic beauty.  A great,
-towering oak resides west of here, shading that part of the common
+  You stand on the soft, fragrant grasses of the Town Common, where those
+who seek rest or socialization often venture.  You see many indications
+of past lounging, such as soft indentations in the grass where someone
+has briefly taken seat for lunch or small talk.  Small, wild flowers grow
+in dense, well-distributed patches throughout the common, giving you a
+picture of simplistic beauty.  A great, towering oak resides west of
+here, shading that part of the common
 and providing an adequate place of slumber.  The only irony to these
-sights is the existence of the sadistic tool of death just east of
-here, a great chopping block for those of unruly nature. 
+sights is the existence of the sadistic tool of death just east of here,
+a great chopping block for those of unruly nature. 
 ~
 71 524288 2
 D1
@@ -1792,17 +1792,16 @@ D3
 S
 #1482
 At The Great Oak~
-  You stand at the thick base of the gargantuan Great Oak.  Its trunk
-is as thick as any building in Mordilnia, a testimony to its great
-age. None of the inhabitants know how or why it is here, but some have
-guessed that it was planted millennia ago by a wizened race of Druidic
-creatures, as a legacy of their passing, and some traveler set up
-camp at its base, eventually deciding to stay, building Mordilnia as
-a whole around this central figurehead of nature and beauty.  No one
-has dared bring blade against this tree, for some unspoken law, or
-perhaps a Druidic ritual, has forbade it.  The Town Common lies east
-of here, shaded by the branches of the oak, while the Temple Road is
-to the west. 
+  You stand at the thick base of the gargantuan Great Oak.  Its trunk is
+as thick as any building in Mordilnia, a testimony to its great age. 
+None of the inhabitants know how or why it is here, but some have guessed
+that it was planted millennia ago by a wizened race of Druidic creatures,
+as a legacy of their passing, and some traveler set up camp at its base,
+eventually deciding to stay, building Mordilnia as
+a whole around this central figurehead of nature and beauty.  No one has
+dared bring blade against this tree, for some unspoken law, or perhaps a
+Druidic ritual, has forbade it.  The Town Common lies east of here,
+shaded by the branches of the oak, while the Temple Road is to the west. 
 ~
 71 524288 3
 D1
@@ -1816,12 +1815,11 @@ D3
 S
 #1483
 East Avenue~
-  As you stand here, you see that East Avenue continues southward,
-to South Street, which eventually meanders off into the Guild
-Roads.  North of here, you see The Executioner's Block, and shiver
-uncomfortably at the thought of your neck under the blade.  To the
-southeast, you see a sign claiming that the door beneath it leads to
-the Bank of Mordilnia. 
+  As you stand here, you see that East Avenue continues southward, to
+South Street, which eventually meanders off into the Guild Roads.  North
+of here, you see The Executioner's Block, and shiver uncomfortably at the
+thought of your neck under the blade.  To the southeast, you see a sign
+claiming that the door beneath it leads to the Bank of Mordilnia. 
 ~
 71 524288 1
 D0
@@ -1835,9 +1833,9 @@ D2
 S
 #1484
 East Avenue~
-  You are standing on East Avenue.  The street runs north, where
-you can see a guillotine at its end, and southward to South Street.
-Glancing to the east, you see the reputable Bank of Mordilnia. 
+  You are standing on East Avenue.  The street runs north, where you can
+see a guillotine at its end, and southward to South Street.  Glancing to
+the east, you see the reputable Bank of Mordilnia. 
 ~
 71 524288 1
 D0
@@ -1855,13 +1853,13 @@ D2
 S
 #1485
 The Bank of Mordilnia~
-  You stand in the lavishly furnished bank of Mordilnia.  Soft,
-leather upholstered couches line the walls, though they seem to show
-no signs of use, past or recent.  The carpeted floor and paneled
-walls, accompanied by the soft glow of the illuminating wall lamps
-suggest wealth and prosperity.  A single, barred window lies to the
-east, behind which the bank teller makes note of and executes all
-transactions.  Through the door to the west, you see East Avenue. 
+  You stand in the lavishly furnished bank of Mordilnia.  Soft, leather
+upholstered couches line the walls, though they seem to show no signs of
+use, past or recent.  The carpeted floor and paneled walls, accompanied
+by the soft glow of the illuminating wall lamps suggest wealth and
+prosperity.  A single, barred window lies to the east, behind which the
+bank teller makes note of and executes all transactions.  Through the
+door to the west, you see East Avenue. 
 ~
 71 524296 0
 D3
@@ -1873,9 +1871,9 @@ bank
 S
 #1486
 East Avenue~
-  You stand on the southernmost end of East Avenue, which seems
-to lack any prominent features...  at least any worth mention.
-The roadway continues north and south from this point. 
+  You stand on the southernmost end of East Avenue, which seems to lack
+any prominent features... at least any worth mention.  The roadway
+continues north and south from this point. 
 ~
 71 524288 1
 D0
@@ -1889,12 +1887,12 @@ D2
 S
 #1487
 Intersection: East Avenue and South Street~
-  You stand at an intersection, looking intently at your surroundings
-for a hint of where you should travel.  East Avenue runs north from
-here, eventually to the infamous executioner's block.  South Street
-runs both west and east.  Along the westernmost section of the street,
-you see a few shops and other buildings, while eastward the road
-abruptly ends, meandering to the south, onto the Guild Roads. 
+  You stand at an intersection, looking intently at your surroundings for
+a hint of where you should travel.  East Avenue runs north from here,
+eventually to the infamous executioner's block.  South Street runs both
+west and east.  Along the westernmost section of the street, you see a
+few shops and other buildings, while eastward the road abruptly ends,
+meandering to the south, onto the Guild Roads. 
 ~
 71 524288 1
 D0
@@ -1912,10 +1910,10 @@ D3
 S
 #1488
 South Street~
-  You are at the eastern end of South Street, which continues to the
-west some distance until merging with Temple Road.  Northwest of here
-lies East Avenue, and to the south you see the famous Guild Roads -
-so named for the almost central concentration of the guilds. 
+  You are at the eastern end of South Street, which continues to the west
+some distance until merging with Temple Road.  Northwest of here lies
+East Avenue, and to the south you see the famous Guild Roads - so named
+for the almost central concentration of the guilds. 
 ~
 71 524288 1
 D2
@@ -1929,9 +1927,9 @@ D3
 S
 #1489
 South Street~
-  The dust which comes up from your walking is thick here; this road
-is less traveled than the others.  It continues both to the east
-and west, turning north to the immediate east onto East Avenue. 
+  The dust which comes up from your walking is thick here; this road is
+less traveled than the others.  It continues both to the east and west,
+turning north to the immediate east onto East Avenue. 
 ~
 71 524288 1
 D1
@@ -1945,9 +1943,9 @@ D3
 S
 #1490
 South Street~
-  You stand on South Street, which continues to the east and west
-from here.  The cobbled stones of this street seem to be less worn, as
-this area is not as often traveled as the other streets in the city. 
+  You stand on South Street, which continues to the east and west from
+here.  The cobbled stones of this street seem to be less worn, as this
+area is not as often traveled as the other streets in the city. 
 ~
 71 524288 1
 D1
@@ -1961,9 +1959,9 @@ D3
 S
 #1491
 South Street~
-  You stand on the western end of South Street, which runs east of
-here. To the north, Temple Road continues in that direction, with no
-end in sight. 
+  You stand on the western end of South Street, which runs east of here. 
+To the north, Temple Road continues in that direction, with no end in
+sight. 
 ~
 71 524288 1
 D0
@@ -1979,8 +1977,8 @@ S
 Temple Road~
   You are standing at the southernmost end of Temple Road.  Its rough,
 cobbled surface extends far to the north, and suddenly ends south of
-here, turning eastward on South Street.  To the northeast, you see
-the Temple of Mordilnia, just opposite the Midwest gate. 
+here, turning eastward on South Street.  To the northeast, you see the
+Temple of Mordilnia, just opposite the Midwest gate. 
 ~
 71 524288 1
 D0
@@ -1994,11 +1992,11 @@ D2
 S
 #1493
 Heimslan's Surplus Equipment Shop~
-  You stand in a small, comfortable shop.  The stone floor has a few
-rugs thrown on it, so that wet or muddied adventurers have a spot
-to clean their boots.  Shelves line the walls here, lined and neatly
-packed with a great multitude of adventuring equipment; from bags to
-torches, and beyond. 
+  You stand in a small, comfortable shop.  The stone floor has a few rugs
+thrown on it, so that wet or muddied adventurers have a spot to clean
+their boots.  Shelves line the walls here, lined and neatly packed with a
+great multitude of adventuring equipment; from bags to torches, and
+beyond. 
 ~
 71 524296 0
 D3
@@ -2008,13 +2006,13 @@ D3
 S
 #1494
 In Front of the Villa~
-  You stand in the front yard of this lavish courtyard.  There is
-a beautiful marble fountain of a dragon with water flowing from its
-mouth, positioned in the center of the walkway.  Large apple and orange
-trees line the sides of the building as you look at it, giving you a
-sense of peaceful splendor.  The fresh-cut lawn and exotic flowers show
-you that the owner of this place has much wealth.  Northward, through
-the marble support columns, is a large double door. 
+  You stand in the front yard of this lavish courtyard.  There is a
+beautiful marble fountain of a dragon with water flowing from its mouth,
+positioned in the center of the walkway.  Large apple and orange trees
+line the sides of the building as you look at it, giving you a sense of
+peaceful splendor.  The fresh-cut lawn and exotic flowers show you that
+the owner of this place has much wealth.  Northward, through the marble
+support columns, is a large double door. 
 ~
 71 524288 1
 D0
@@ -2028,9 +2026,9 @@ D2
 S
 #1495
 Wizard Way~
-  Nearly in the center of town, you can hear, if not taste, the
-goings-on of the inhabitants.  The cobblestone road leads north,
-eventually out of town, and south, into the Town Square and beyond. 
+  Nearly in the center of town, you can hear, if not taste, the goings-on
+of the inhabitants.  The cobblestone road leads north, eventually out of
+town, and south, into the Town Square and beyond. 
 ~
 71 524288 1
 D0
@@ -2044,9 +2042,9 @@ D2
 S
 #1496
 Wizard Way~
-  Here at the northernmost sector of town, you can still hear the
-sounds of the wilderness, mixed in with the more familiar bustling
-of civilization.  To the north, a gate leads out of town, into the
+  Here at the northernmost sector of town, you can still hear the sounds
+of the wilderness, mixed in with the more familiar bustling of
+civilization.  To the north, a gate leads out of town, into the
 wilderness, and southward, the road continues. 
 ~
 71 524288 1
@@ -2062,8 +2060,8 @@ S
 #1497
 Inside the North Gate of Mordilnia~
   You are inside the walls of the town, an unpaved dirt road leading
-north, and Wizard Way leading southward.  The walls look strong and
-new, but are much weaker than those surrounding Midgaard. 
+north, and Wizard Way leading southward.  The walls look strong and new,
+but are much weaker than those surrounding Midgaard. 
 ~
 71 524288 1
 D0
@@ -2077,9 +2075,9 @@ D2
 S
 #1498
 Outside the North Gate of Mordilnia~
-  You are outside of the protective walls of Mordilnia, just south
-of here, and are exposed to the elements of the wilderness, so close
-to the haven of the town. 
+  You are outside of the protective walls of Mordilnia, just south of
+here, and are exposed to the elements of the wilderness, so close to the
+haven of the town. 
 ~
 71 0 1
 D0
@@ -2117,17 +2115,17 @@ D0
 S
 #1501
 Blackraven Avenue~
-  Here, the scents of chemical and spice are nearly overpowering,
-and your hair at the base of your neck stands on end with the strong
-magical energy that is pulsating through the atmosphere.  Some sort
-of hypnotic residue floats through the air here, for your vision
-blurs and colors change; from magenta to fuchsia, to every visible
-color imaginable.  The sign of the shop to the north seems to waver
-and dance writhingly, and the cobbled stones beneath your feet seem
-to shift restlessly, as if they were tiny, sentient beings, set on
-carrying your weight with only their sheer size in numbers.  Then a
-fresh wind tugs at your face and through your hair, and all is normal
-in the world once again. 
+  Here, the scents of chemical and spice are nearly overpowering, and
+your hair at the base of your neck stands on end with the strong magical
+energy that is pulsating through the atmosphere.  Some sort of hypnotic
+residue floats through the air here, for your vision blurs and colors
+change; from magenta to fuchsia, to every visible color imaginable.  The
+sign of the shop to the north seems to waver
+and dance writhingly, and the cobbled stones beneath your feet seem to
+shift restlessly, as if they were tiny, sentient beings, set on carrying
+your weight with only their sheer size in numbers.  Then a fresh wind
+tugs at your face and through your hair, and all is normal in the world
+once again. 
 ~
 71 524288 1
 D0
@@ -2146,12 +2144,12 @@ S
 #1502
 Blackraven Avenue~
   You are standing at the easternmost end of Blackraven Avenue, which
-stops here with the eastern town wall.  The street continues to the
-west from here, and to the immediate west you see a spiraling cloud
-of multicolored gases, just it front of the Alchemy Shop.  The source
-of these gases seems to be a ventilation pipe leading from the roof
-of the establishment.  Here, it is dead calm.  There is a small house
-to the south of you. 
+stops here with the eastern town wall.  The street continues to the west
+from here, and to the immediate west you see a spiraling cloud of
+multicolored gases, just it front of the Alchemy Shop.  The source of
+these gases seems to be a ventilation pipe leading from the roof of the
+establishment.  Here, it is dead calm.  There is a small house to the
+south of you. 
 ~
 71 524288 1
 D2
@@ -2167,14 +2165,14 @@ S
 The House of Supreme Alchemy~
   As you stand in this dim, musty room, you discover that the cloying
 smells of exotic spices and strange chemicals are not as strong as they
-are out on the street.  In fact, this doesn't look to be a laboratory
-of any sort, so the room where the various potions and other oddities
-are made must be located in the back somewhere, with a ventilation
-shaft extending above the shop.  Here, you see strange, arcane symbols
-attached to the walls here and there along with shelves full of bottled
-liquids and jarred powders.  A large, stone-carved counter lies in the
-center of the room, with neatly stacked papers and other secretarial
-paraphernalia lining its top.  To the south, you see the street. 
+are out on the street.  In fact, this doesn't look to be a laboratory of
+any sort, so the room where the various potions and other oddities are
+made must be located in the back somewhere, with a ventilation shaft
+extending above the shop.  Here, you see strange, arcane symbols attached
+to the walls here and there along with shelves full of bottled liquids
+and jarred powders.  A large, stone-carved counter lies in the center of
+the room, with neatly stacked papers and other secretarial paraphernalia
+lining its top.  To the south, you see the street. 
 ~
 71 524296 0
 D2
@@ -2184,11 +2182,11 @@ D2
 S
 #1504
 The Guild Roads~
-  You are standing at the beginning of a maze-like procession of
-streets, which contain and are compromised of all the guilds of
-every profession.  The odd construction of these roads has never
-been fully understood...  as if some deranged architect were put to
-the task of designing a trap of knowledge for the unwary. 
+  You are standing at the beginning of a maze-like procession of streets,
+which contain and are compromised of the guilds of almost every
+profession.  The odd construction of these roads has never been fully
+understood, as if some deranged architect were put to the task of
+designing a trap of knowledge for the unwary. 
 ~
 71 524288 1
 D0
@@ -2206,10 +2204,10 @@ D2
 S
 #1505
 The Guild Roads~
-  Walking along the cobbled stone street, with the wind whipping
-through your hair, you notice a lone Knight standing before a majestic
-oaken door to the south.  The road leads east and west, but stops in
-either direction.  You feel boxed in for some unspecified reason... 
+  Walking along the cobbled stone street, with the wind whipping through
+your hair, you notice a lone knight standing before a majestic oaken door
+to the south.  The road leads east and west, but stops in either
+direction.  You feel boxed in for some unspecified reason... 
 ~
 71 524288 1
 D1
@@ -2227,11 +2225,11 @@ D3
 S
 #1506
 The Guild Roads~
-  You stand at the eastern corner of the northernmost block of
-the Guild Roads.  You wonder why the roads were not constructed
-as one, with the various guilds lining it, instead of its current
-configuration.  The road continues both to the west and the south,
-and you see the entrance to the Warrior's Guild to the southwest. 
+  You stand at the eastern corner of the northernmost block of the Guild
+Roads.  You wonder why the roads were not constructed as one, with the
+various guilds lining it, instead of its current configuration.  The road
+continues both to the west and the south, and you see the entrance to the
+Warrior's Guild to the southwest. 
 ~
 71 524288 1
 D2
@@ -2246,10 +2244,10 @@ S
 #1507
 The Guild Roads~
   You are standing on the Guild Roads, which twist and wind their way
-together in a strange, mysterious fashion.  To the north, the road
-ends, but turns to the west.  Southward, the road continues into an
-entryway of some sort, but turns eastward.  West of here, you see
-the entrance to the guild of Warrior's. 
+together in a strange, mysterious fashion.  To the north, the road ends,
+but turns to the west.  Southward, the road continues into an entryway of
+some sort, but turns eastward.  West of here, you see the entrance to the
+guild of Warrior's. 
 ~
 71 524288 1
 D0
@@ -2268,12 +2266,11 @@ S
 #1508
 The Guild Roads~
   You are standing on The Guild Roads, which continue to the north and
-the east, though both directions end with the town wall.  Where the
-road ends to the north, it turns westward, and where it ends to the
-east, it turns to the south.  An odd configuration of streets, if
-you ever saw one...  South of here is the Entryway to the Guild of
-Cleric's, while to the northwest you see the Entryway to the Warrior's
-Guild. 
+the east, though both directions end with the town wall.  Where the road
+ends to the north, it turns westward, and where it ends to the east, it
+turns to the south.  An odd configuration of streets, if you ever saw
+one...  South of here is the Entryway to the Guild of Clerics, while to
+the northwest you see the Entryway to the Warriors' Guild. 
 ~
 71 524288 1
 D0
@@ -2313,11 +2310,11 @@ D3
 S
 #1510
 The Guild Roads~
-  You stand on the northern corner of the eastern block of the
-Guild Roads.  The road continues both to the west and to the south.
-The southern stretch ends with the town wall, but turns westward
-once again, while just south of here lies the Southeast gate, the
-only eastern gate in all of Mordilnia. 
+  You stand on the northern corner of the eastern block of the Guild
+Roads.  The road continues both to the west and to the south.  The
+southern stretch ends with the town wall, but turns westward once again,
+while just south of here lies the Southeast gate, the only eastern gate
+in all of Mordilnia. 
 ~
 71 524288 1
 D2
@@ -2332,12 +2329,12 @@ S
 #1511
 Inside the Southeast Gate of Mordilnia~
   You stand at the Southeast gate of Mordilnia, a heavy oaken
-portal with overlapping iron bands for reinforcement.  It stands
-nearly three men tall, and looks to be a cumbersome thing to open.
-Looking closely at its surface, you see that it has been hacked in
-several places, as if someone from the inside were trying to get out.
-The Guild Roads continue north and south of here, the northern stretch
-turning westward as does the southern end. 
+portal with overlapping iron bands for reinforcement.  It stands nearly
+three men tall, and looks to be a cumbersome thing to open.  Looking
+closely at its surface, you see that it has been hacked in several
+places, as if someone from the inside were trying to get out.  The Guild
+Roads continue north and south of here, the northern stretch turning
+westward as does the southern end. 
 ~
 71 524288 1
 D0
@@ -2355,11 +2352,11 @@ D2
 S
 #1512
 The Guild Roads~
-  You stand on the southern corner of the eastern block of the
-Guild Roads.  The road continues both to the west and to the north.
-The northern stretch ends with the town wall, but turns westward
-once again, while just north of here lies the Southeast gate, the
-only eastern gate in all of Mordilnia. 
+  You stand on the southern corner of the eastern block of the Guild
+Roads.  The road continues both to the west and to the north.  The
+northern stretch ends with the town wall, but turns westward once again,
+while just north of here lies the Southeast gate, the only eastern gate
+in all of Mordilnia. 
 ~
 71 524288 1
 D0
@@ -2396,12 +2393,11 @@ S
 #1514
 The Guild Roads~
   You are standing on The Guild Roads, which continue to the south and
-the east, though both directions end with the town wall.  Where the
-road ends to the south, it turns westward, and where it ends to the
-east, it turns to the north.  An odd configuration of streets, if
-you ever saw one...  North of here is the Entryway to the Guild of
-Cleric's, while to the southwest you see the Entryway to the Guild
-of Thieves. 
+the east, though both directions end with the town wall.  Where the road
+ends to the south, it turns westward, and where it ends to the east, it
+turns to the north.  An odd configuration of streets, if you ever saw
+one...  North of here is the Entryway to the Guild of Cleric's, while to
+the southwest you see the Entryway to the Guild of Thieves. 
 ~
 71 524288 1
 D0
@@ -2420,10 +2416,10 @@ S
 #1515
 The Guild Roads~
   You are standing on the Guild Roads, which twist and wind their way
-together in a strange, mysterious fashion.  To the south, the road
-ends, but turns to the west.  Northward, the road continues into an
-entryway of some sort, but turns eastward.  West of here, you see
-the entrance to the guild of Thieves. 
+together in a strange, mysterious fashion.  To the south, the road ends,
+but turns to the west.  Northward, the road continues into an entryway of
+some sort, but turns eastward.  West of here, you see the entrance to the
+guild of Thieves. 
 ~
 71 524288 1
 D0
@@ -2441,11 +2437,11 @@ D3
 S
 #1516
 The Guild Roads~
-  You stand at the eastern corner of the southernmost block of
-the Guild Roads.  You wonder why the roads were not constructed
-as one, with the various guilds lining it, instead of its current
-configuration.  The road continues both to the west and the north,
-and you see the entrance to the Thieves' Guild to the northwest. 
+  You stand at the eastern corner of the southernmost block of the Guild
+Roads.  You wonder why the roads were not constructed as one, with the
+various guilds lining it, instead of its current configuration.  The road
+continues both to the west and the north, and you see the entrance to the
+Thieves' Guild to the northwest. 
 ~
 71 524288 1
 D0
@@ -2459,14 +2455,14 @@ D3
 S
 #1517
 The Entryway to The Guild of Warrior's~
-  You are standing at the entryway of the Guild of Warrior's; a
-guild of brute strength and instinct, a guild of people who revel
-in hacking the life out of their adversaries.  The roof above you
-is made of finely polished ceramic tile, while the walls are made
-of a hard, granite-like substance.  The southern door, which leads
-into the main room itself, is crafted of a sturdy wood which has been
-sanded and finished to a gleaming shine.  On either side of the door,
-exquisite marble columns as big around as an average sized tree hold
+  You are standing at the entryway of the Guild of Warrior's; a guild of
+brute strength and instinct, a guild of people who revel in hacking the
+life out of their adversaries.  The roof above you is made of finely
+polished ceramic tile, while the walls are made of a hard, granite-like
+substance.  The southern door, which leads into the main room itself, is
+crafted of a sturdy wood which has been sanded and finished to a gleaming
+shine.  On either side of the door, exquisite marble columns as big
+around as an average sized tree hold
 up the ceiling above your head, so beautiful and yet so stonily strong
 and cold. 
 ~
@@ -2491,10 +2487,10 @@ S
 #1518
 The Guild Roads~
   You are standing on the Guild Roads, which twist and wind their way
-together in a strange, mysterious fashion.  To the north, the road
-ends, but turns to the west.  Southward, the road continues into an
-entryway of some sort, but turns westward.  East of here, you see
-the entrance to the guild of Warrior's. 
+together in a strange, mysterious fashion.  To the north, the road ends,
+but turns to the west.  Southward, the road continues into an entryway of
+some sort, but turns westward.  East of here, you see the entrance to the
+guild of Warriors. 
 ~
 71 524288 1
 D0
@@ -2513,12 +2509,12 @@ S
 #1519
 The Guild Roads~
   You are standing on The Guild Roads, which continue to the north and
-the west, though the northern stretch intersects with South Street,
-while west ends end with the town wall.  Where the road ends to the
-north, it turns westward, and where it ends to the west, it turns to
-the south.  An odd configuration of streets, if you ever saw one...
-South of here is the Entryway to the Guild of Mage's, while to the
-northeast you see the Entryway to the Warrior's Guild. 
+the west, though the northern stretch intersects with South Street, while
+west ends end with the town wall.  Where the road ends to the north, it
+turns westward, and where it ends to the west, it turns to the south.  An
+odd configuration of streets, if you ever saw one...  South of here is
+the Entryway to the Guild of Mage's, while to the northeast you see the
+Entryway to the Warrior's Guild. 
 ~
 71 524288 1
 D0
@@ -2558,11 +2554,10 @@ D3
 S
 #1521
 The Guild Roads~
-  You stand on the northern corner of the western block of the
-Guild Roads.  The road continues both to the east and to the south.
-The southern stretch ends with the town wall, but turns both east
-and west, the western stretch leading to the Southwest Tower of
-Mordilnia. 
+  You stand on the northern corner of the western block of the Guild
+Roads.  The road continues both to the east and to the south.  The
+southern stretch ends with the town wall, but turns both east and west,
+the western stretch leading to the Southwest Tower of Mordilnia. 
 ~
 71 524288 1
 D1
@@ -2576,11 +2571,10 @@ D2
 S
 #1522
 The Guild Roads~
-  Looking at the city from overhead, you would see that, at your
-present location, this side of the Guild Roads differs from the
-eastern side in that there is no gate here, another testament to the
-strangeness of the Roads' creator.  You can go north and south from
-here. 
+  Looking at the city from overhead, you would see that, at your present
+location, this side of the Guild Roads differs from the eastern side in
+that there is no gate here, another testament to the strangeness of the
+Roads' creator.  You can go north and south from here. 
 ~
 71 524288 1
 D0
@@ -2594,12 +2588,11 @@ D2
 S
 #1523
 The Guild Roads~
-  You stand at the southern corner of the western block of The
-Guild Roads.  The road continues to the north, west, and east.
-The northern stretch ends with the town wall, but turns eastward.
-East of here, the road continues, but turns southward, while to
-the immediate west, the road makes a sharp turn southward, to the
-Southwest Tower of Mordilnia. 
+  You stand at the southern corner of the western block of The Guild
+Roads.  The road continues to the north, west, and east.  The northern
+stretch ends with the town wall, but turns eastward.  East of here, the
+road continues, but turns southward, while to the immediate west, the
+road makes a sharp turn southward, to the Southwest Tower of Mordilnia. 
 ~
 71 524288 1
 D0
@@ -2617,9 +2610,9 @@ D3
 S
 #1524
 The Guild Roads~
-  You stand at the westernmost end of the Guild Roads.  The road
-leads back to the east, turning northward to the immediate east.
-South of here, you see the Southwest Tower of Mordilnia. 
+  You stand at the westernmost end of the Guild Roads.  The road leads
+back to the east, turning northward to the immediate east.  South of
+here, you see the Southwest Tower of Mordilnia. 
 ~
 71 524288 1
 D1
@@ -2633,8 +2626,8 @@ D2
 S
 #1525
 Inside the Southwest Tower of Mordilnia~
-  There is a stairway leading up and a wooden arch to the south.
-To the north the guild roads continue. 
+  There is a stairway leading up and a wooden arch to the south.  To the
+north the guild roads continue. 
 ~
 71 524288 1
 D0
@@ -2653,8 +2646,8 @@ D4
 S
 #1526
 Atop the Southwest Tower of Mordilnia~
-  You have a breathtaking view of the river and forest to your
-south and west and a awe inspiring picture of the grand city to the
+  You have a breathtaking view of the river and forest to your south and
+west while an awe inspiring picture of the grand city is visible to the
 northeast. 
 ~
 71 524288 0
@@ -2665,17 +2658,17 @@ D5
 S
 #1527
 The Entryway to The Guild of Magicians~
-  You are standing at the entryway of the Guild of Magicians; a guild
-of arcane lore, ancient runes, and mysterious ways.  The sorcery which
-encircles this building leaves you in awe of its power, for you can
-taste an electricity in the air just standing here.  The roof above
-you is made of finely polished ceramic tile, while the walls are
-made of a hard, granite-like substance.  The western door, which
-leads into the main room itself, is crafted of a sturdy wood which
-has been sanded and finished to a gleaming shine.  On either side of
-the door, exquisite marble columns as big around as an average sized
-tree hold up the ceiling above your head, so beautiful and yet so
-stonily strong and cold. 
+  You are standing at the entryway of the Guild of Magicians; a guild of
+arcane lore, ancient runes, and mysterious ways.  The sorcery which
+encircles this building leaves you in awe of its power, for you can taste
+an electricity in the air just standing here.  The roof above you is made
+of finely polished ceramic tile, while the walls are made of a hard,
+granite-like substance.  The western door, which leads into the main room
+itself, is crafted of a sturdy wood which
+has been sanded and finished to a gleaming shine.  On either side of the
+door, exquisite marble columns as big around as an average sized tree
+hold up the ceiling above your head, so beautiful and yet so stonily
+strong and cold. 
 ~
 71 524876 0
 D0
@@ -2712,12 +2705,11 @@ S
 #1529
 The Guild Roads~
   You are standing on The Guild Roads, which continue to the south and
-the west, though both directions end with the town wall.  Where the
-road ends to the south, it turns eastward, and where it ends to
-the west, it turns to the north.  An odd configuration of streets,
-if you ever saw one...  North of here is the Entryway to the Guild
-of Magic-Users, while to the southeast you see the Entryway to the
-Thieves' Guild. 
+the west, though both directions end with the town wall.  Where the road
+ends to the south, it turns eastward, and where it ends to the west, it
+turns to the north.  An odd configuration of streets, if you ever saw
+one...  North of here is the Entryway to the Guild of Magic-Users, while
+to the southeast you see the Entryway to the Thieves' Guild. 
 ~
 71 524288 1
 D0
@@ -2760,11 +2752,11 @@ D3
 S
 #1531
 The Guild Roads~
-  You stand at the western corner of the southernmost block of
-the Guild Roads.  You wonder why the roads were not constructed
-as one, with the various guilds lining it, instead of its current
-configuration.  The road continues both to the east and the north,
-and you see the entrance to the Thieves' Guild to the northeast. 
+  You stand at the western corner of the southernmost block of the Guild
+Roads.  You wonder why the roads were not constructed as one, with the
+various guilds lining it, instead of its current configuration.  The road
+continues both to the east and the north, and you see the entrance to the
+Thieves' Guild to the northeast. 
 ~
 71 524288 1
 D0
@@ -2779,10 +2771,10 @@ S
 #1532
 The Guild Roads~
   You are standing on the Guild Roads, which twist and wind their way
-together in a strange, mysterious fashion.  To the south, the road
-ends, but turns to the east.  Northward, the road continues into an
-entryway of some sort, but turns westward.  East of here, you see
-the entrance to the guild of Thieves. 
+together in a strange, mysterious fashion.  To the south, the road ends,
+but turns to the east.  Northward, the road continues into an entryway of
+some sort, but turns westward.  East of here, you see the entrance to the
+guild of Thieves. 
 ~
 71 524288 1
 D0
@@ -2800,15 +2792,15 @@ D2
 S
 #1533
 The Entryway to The Guild of Thieves~
-  You are standing at the entryway of the Guild of Thieves; a guild
-of quick thinking and even quicker hands.  A guild where shadows are
-home and trust is impossible.  The roof above you is made of finely
-polished ceramic tile, while the walls are made of a hard, granite-like
-substance.  The northern door, which leads into the main room itself,
-is crafted of a sturdy wood which has been sanded and finished to a
-gleaming shine.  On either side of the door, exquisite marble columns
-as big around as an average sized tree hold up the ceiling above your
-head, so beautiful and yet so stonily strong and cold. 
+  You are standing at the entryway of the Guild of Thieves; a guild of
+quick thinking and even quicker hands.  A guild where shadows are home
+and trust is impossible.  The roof above you is made of finely polished
+ceramic tile, while the walls are made of a hard, granite-like substance. 
+The northern door, which leads into the main room itself, is crafted of a
+sturdy wood which has been sanded and finished to a gleaming shine.  On
+either side of the door, exquisite marble columns as big around as an
+average sized tree hold up the ceiling above your head, so beautiful and
+yet so stonily strong and cold. 
 ~
 71 524877 0
 D0
@@ -2830,13 +2822,13 @@ D3
 S
 #1534
 The Room of Shadowed Pasts~
-  The room is filled with a thick cloud of smoke, spewing forth
-from a large urn filled with exotic incense and dried spices.
-The smoke and its pleasant odor do not fill you with dull, meditative
-thoughts. Rather, they sharpen your senses, hone your instincts...
-make you slightly paranoid.  Instruments of the thieving trade line
-the walls and rest upon tables throughout the room, but you can tell
-they are not of high-quality; mere toys for trainees.  All is quiet
+  The room is filled with a thick cloud of smoke, spewing forth from a
+large urn filled with exotic incense and dried spices.  The smoke and its
+pleasant odor do not fill you with dull, meditative thoughts. Rather,
+they sharpen your senses, hone your instincts... make you slightly
+paranoid.  Instruments of the thieving trade line the walls and rest upon
+tables throughout the room, but you can tell they are not of
+high-quality; mere toys for trainees.  All is quiet
 here, as is the way of the silent and sure thief. 
 ~
 71 524877 0
@@ -2847,13 +2839,13 @@ D2
 S
 #1535
 The Room of Magical Arts~
-  You are standing in a large room, full of scrolls and inkwells,
-arcane runes and the like.  Large, oaken tables line the walls,
-cluttered with unfinished scrolls and alchemical experiments.  Over in
-one corner of the room, a circle of candles containing a chalked
-pentacle lie undisturbed, a circle of summoning.  Large portraits of
-past mages unleashing powerful incantations upon their foes hang on
-the walls, as do strange words of advice for powerful spells. 
+  You are standing in a large room, full of scrolls and inkwells, arcane
+runes and the like.  Large, oaken tables line the walls, cluttered with
+unfinished scrolls and alchemical experiments.  Over in one corner of the
+room, a circle of candles containing a chalked pentacle lie undisturbed,
+a circle of summoning.  Large portraits of
+past mages unleashing powerful incantations upon their foes hang on the
+walls, as do strange words of advice for powerful spells. 
 ~
 71 524876 0
 D1
@@ -2865,14 +2857,14 @@ S
 The Chamber of War~
   You stand in a fortress-like room, walled with reinforced
 iron, and adorned with a multitude of deadly and artfully crafted
-weapons. Double-edged swords and serrated blades, as well as huge
-axes of war and weapons designed to literally crush the life out
-of one's opponent are carefully, and almost lovingly cleaned and
-displayed in museum-fashion in glass cases and velvet-lined chests.
-Large, bulky suits of armor rest on quilted tables and crates, as well
-as some that have been put up on display.  The room is strangely clean,
-though that is due to the fact that if it were not, weapons and armor
-both would go to ruin in a dry heap of crimson rust and corrosion. 
+weapons. Double-edged swords and serrated blades, as well as huge axes of
+war and weapons designed to literally crush the life out of one's
+opponent are carefully, and almost lovingly cleaned and displayed in
+museum-fashion in glass cases and velvet-lined chests. Large, bulky suits
+of armor rest on quilted tables and crates, as well as some that have
+been put up on display.  The room is strangely clean, though that is due
+to the fact that if it were not, weapons and armor both would go to ruin
+in a dry heap of crimson rust and corrosion. 
 ~
 71 524876 0
 D0
@@ -2881,17 +2873,17 @@ D0
 0 -1 1517
 S
 #1537
-The Entryway to The Guild of Cleric's~
-  You are standing at the entryway of the Guild of Cleric's; a guild
-of priests whom have devoted their lives to adventuring and the art
-of healing.  An aura of extreme holiness radiates from the walls of
-this place.  The roof above you is made of finely polished ceramic
-tile, while the walls are made of a hard, granite-like substance.
-The eastern door, which leads into the main room itself, is crafted of
-a sturdy wood which has been sanded and finished to a gleaming shine.
-On either side of the door, exquisite marble columns as big around
-as an average sized tree hold up the ceiling above your head, so
-beautiful and yet so stonily strong and cold. 
+The Entryway to The Guild of Clerics~
+  You are standing at the entryway of the Guild of Clerics; a guild of
+priests whom have devoted their lives to adventuring and the art of
+healing.  An aura of extreme holiness radiates from the walls of this
+place.  The roof above you is made of finely polished ceramic tile, while
+the walls are made of a hard, granite-like substance.  The eastern door,
+which leads into the main room itself, is crafted of a sturdy wood which
+has been sanded and finished to a gleaming shine.  On either side of the
+door, exquisite marble columns as big around as an average sized tree
+hold up the ceiling above your head, so beautiful and yet so stonily
+strong and cold. 
 ~
 71 524876 0
 D0
@@ -2909,13 +2901,12 @@ D2
 S
 #1538
 The Room of the Healing Arts~
-  You stand within a small shrine, dedicated to no specific deity,
-yet to all gods known throughout the realms.  Marble arches and
-granite columns add to the grand scene of holiness, as does the gold
-and silver altar in the center of this vast room.  Cleric's of every
-creed and social class kneel before the precious oracle, heads bowed
-in silent prayer, awaiting their magical reward for fulfilling their
-religious duties. 
+  You stand within a small shrine, dedicated to no specific deity, yet to
+all gods known throughout the realms.  Marble arches and granite columns
+add to the grand scene of holiness, as does the gold and silver altar in
+the center of this vast room.  Clerics of every creed and social class
+kneel before the precious oracle, heads bowed in silent prayer, awaiting
+their magical reward for fulfilling their religious duties. 
 ~
 71 524876 0
 D3
@@ -2925,8 +2916,7 @@ D3
 S
 #1539
 Inside the Southern Gate of Mordilnia~
-  You are in the southern gate of Mordilnia, may you enjoy Darkenelf's
-little area. 
+  You are in the southern gate of Mordilnia, there is a small sign here. 
 ~
 71 524288 0
 D0
@@ -2937,12 +2927,16 @@ D2
 ~
 gate~
 1 -1 1540
+E
+sign small~
+  May you enjoy Darkenelf's little area.
+~
 S
 #1540
 Outside the Southern Gate of Mordilnia~
   You see before you a huge gate.  There are very high walls stretching
-as far as the eye can see on either side of the gate.  A sign above
-the gate informs you that this is the castle and lands of Mordilnia. 
+as far as the eye can see on either side of the gate.  A sign above the
+gate informs you that this is the castle and lands of Mordilnia. 
 ~
 71 4 1
 D0
@@ -2956,9 +2950,9 @@ D2
 S
 #1541
 Outside the Southeast Gate of Mordilnia~
-  You stand just outside the grand city of Mordilnia on what seems
-to be a very infrequently traveled road.  To the east lies the river
-and darkness, while the west beckons you to bask in its light. 
+  You stand just outside the grand city of Mordilnia on what seems to be
+a very infrequently traveled road.  To the east lies the river and
+darkness, while the west beckons you to bask in its light. 
 ~
 71 4 1
 D1
@@ -3007,9 +3001,9 @@ Royal Academy of Performing Arts~
 produced many of the great legends in theatre throughout the decades, one
 must consider it the highest honor to even be accepted into such
 prestigious ranks.  This foyer is adorned with various antique
-instruments, once belong to the greatest performers in the land, and now
-safely preserved in glass cases for their prodigy.  Classrooms are to the
-north.
+instruments, once belonging to the greatest performers in the land, and
+now safely preserved in glass cases for their prodigy.  Classrooms are to
+the north.
 ~
 0 524296 0
 D2
