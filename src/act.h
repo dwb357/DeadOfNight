@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/22 23:47:42 $
-*  $Revision: 1.24 $
+*  $Date: 1998/06/16 06:35:02 $
+*  $Revision: 1.25 $
 */
 
 int shifter_form_test(int position);
@@ -336,10 +336,10 @@ bool use_breath(struct char_data* ch, char* argument, int cmd);
 social_messg* find_action(int cmd);
 social_messg* find_action(const char* name);
 
-int try_to_get(struct char_data* ch,
-	       struct obj_data* obj,
-	       struct obj_data* sub_object,
-	       bool hide_from_others);
-bool drop_object(char_data* ch, obj_data* obj, bool hide_from_others);
+bool get_object(struct char_data* ch, struct obj_data* obj,
+	       struct obj_data* cont, bool hide);
+bool drop_object(char_data* ch, obj_data* obj, bool hide);
+bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide);
+bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide);
 
 #endif

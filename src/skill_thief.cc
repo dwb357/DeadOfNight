@@ -1126,7 +1126,7 @@ void do_palm(struct char_data* ch, char* arg, int cmd)
     if(!(succ = (number(1, 100) < ch->skills[SKILL_SLEIGHT].learned)))
 	LearnFromMistake(ch, SKILL_SLEIGHT, TRUE);
 
-    try_to_get(ch, targ, cont, succ);
+    get_object(ch, targ, cont, succ);
 
     WAIT_STATE(ch, 12);
 }
