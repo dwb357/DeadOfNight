@@ -3,9 +3,9 @@
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/06/08 16:24:56 $
-*  $Revision: 1.76 $
+*  $Author: egreen $
+*  $Date: 1996/06/08 22:42:00 $
+*  $Revision: 1.77 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1509,7 +1509,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		  j->cost_per_day,  j->timer,
 		  j->cont_weight);
       
-	if(room_of_object(j))
+	if(room_of_object(j) != NOWHERE)
 	    sb.printf("In room: %d", room_of_object(j));
 	else
 	    sb.append("In room: NOWHERE");

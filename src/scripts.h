@@ -4,8 +4,8 @@
 *         function prototypes for scripts.c                               *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/03/25 00:14:45 $
-*  $Revision: 1.2 $
+*  $Date: 1996/06/03 04:41:27 $
+*  $Revision: 1.3 $
 **************************************************************************/
 
 
@@ -15,8 +15,8 @@
 
 
 struct trig_var_data {
-    sstring_t *name;			/* name of variable  */
-    sstring_t *value;			/* value of variable */
+    char *name;				/* name of variable  */
+    char *value;			/* value of variable */
   
     struct trig_var_data *next;
 };
@@ -55,16 +55,24 @@ struct script_data {
 };
 
 
+struct trig_type_table {
+    char *name;
+    byte narg;
+    byte sarg;
+};
+
+
 #define SCRIPT_NAME(scr)	((scr)->name ? ss_data((scr)->name) : 0)
 #define SCRIPT_VNUM(scr)	(virt_script(scr->nr))
 
 #define TRIG_SARG(trg)		((trg)->sarg ? ss_data((trg)->sarg) : 0)
+#define TRIG_NARG(trg)		((trg)->narg)
 #define TRIG_VARS(trg)		((trg)->var_list)
 #define TRIG_DEPTH(trg)		((trg)->depth)
 #define TRIG_WAIT(trg)		((trg)->wait_event)
 
-#define VAR_NAME(var)		((var)->name ? ss_data((var)->name) : 0)
-#define VAR_VALUE(var)		((var)->value ? ss_data((var)->value) : 0)
+#define VAR_NAME(var)		((var)->name)
+#define VAR_VALUE(var)		((var)->value)
 
 
 /* modes for script_driver */
@@ -78,3 +86,5 @@ struct script_data {
 void add_var(struct trig_var_data **var_list, char *name, char *value);
 int script_driver(game_data *go, struct script_data *script,
 		  struct trigger_data *trig, int mode);
+
+extern struct trig_type_table trig_types[];

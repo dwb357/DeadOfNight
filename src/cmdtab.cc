@@ -1,9 +1,9 @@
 /*
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:28 $
-*  $Revision: 1.36 $
+*  $Author: dwb $
+*  $Date: 1996/05/22 05:01:42 $
+*  $Revision: 1.37 $
  */
 
 #include "config.h"
@@ -511,6 +511,7 @@ struct command_info cmd_list[] = {
   { "craft", 437, WHILE_STANDING, do_craft, 0, 0 },
   { "agree", 438, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "abort", 439, WHILE_DEAD | whActing, do_abort, 0, 0 },
+  { "sstat", 440, WHILE_DEAD, do_sstat, 0, GCMD_BASIC2 },
 
   { 0 }
 };

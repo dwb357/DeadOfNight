@@ -2,9 +2,9 @@
 #define ACT_H
 
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:24 $
-*  $Revision: 1.15 $
+*  $Author: dwb $
+*  $Date: 1996/05/22 05:01:35 $
+*  $Revision: 1.16 $
 */
 
 int shifter_form_test(int position);
@@ -225,6 +225,7 @@ void do_songs(struct char_data *ch, char *argument, int cmd);
 void do_spell_shield(struct char_data *ch, char *arg, int cmd);
 void do_spells(struct char_data *ch, char *arg, int cmd); /* jdb 11-6 */
 void do_split(struct char_data *ch, char *arg, int cmd);
+void do_sstat(char_data *ch, char *argument, int cmd);
 void do_stand(struct char_data* ch, char* argument, int cmd);
 void do_stat(struct char_data *ch, char *arg, int cmd);
 void do_stats(struct char_data* ch, char* arg, int cmd);

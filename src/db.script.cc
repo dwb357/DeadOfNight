@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/06/07 03:08:50 $
-*  $Revision: 1.6 $
+*  $Date: 1996/06/08 22:42:00 $
+*  $Revision: 1.7 $
 **************************************************************************/
 
 #include "config.h"
@@ -48,15 +48,7 @@ byte parse_script_type(char *str);
 struct trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc);
 
 
-/*
- * this struct needs serious work, but it'll do until
- * there are more than one script files to put stuff in
- */
-struct {
-    char *name;
-    byte narg;
-    byte sarg;
-} trig_types[] = {
+struct trig_type_table trig_types[] = {
     { "command"	, 0, 0 },
     { "create"	, 0, 0 },
     { "delete"	, 0, 0 },
@@ -272,7 +264,7 @@ struct trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc)
 	
 	arg = skip_spaces(str);
 	strtok(arg, "\n\r");
-	if (!str_cmp(arg, "end "))
+	if (!strn_cmp(arg, "end ", 4))
 	{
 	    arg = skip_spaces(arg + 4);
 	    if (!strn_cmp(arg, trig_types[i].name, strlen(trig_types[i].name)))
@@ -345,8 +337,8 @@ void free_var_list(struct trig_var_data *var_list)
     {
 	vd_next = vd->next;
 
-	ss_free(vd->name);
-	ss_free(vd->value);
+	FREE(vd->name);
+	FREE(vd->value);
 	FREE(vd);
     }
 }

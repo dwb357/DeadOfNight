@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/06/07 03:08:56 $
-*  $Revision: 1.8 $
+*  $Date: 1996/06/08 22:42:01 $
+*  $Revision: 1.9 $
 **************************************************************************/
 
 
@@ -171,19 +171,77 @@ SpecialProc *find_script_spec(SpecialProc *special)
 }
 
 
-void stat_script(struct script_data *script)
+int interest_index(dword interest)
 {
+    int i;
+
+    if (!interest)
+	return -1;
+
+    for (i = 0; !((1<<i) & interest); i++);
+
+    return i;
+}
+
+
+void stat_script(struct script_data *script, string_block *sb)
+{
+    struct trig_var_data *tv;
+
+    sb->append("--------------------------------------------------\n\r");
+    
+    sb->printf("Script: '%s'\n\r", SCRIPT_NAME(script));
+    sb->printf("  Global Variables: %s\n\r",
+	       script->global_vars ? "" : "None");
+    for (tv = script->global_vars; tv; tv = tv->next)
+	sb->printf("    %15s:  %s\n\r", VAR_NAME(tv), VAR_VALUE(tv));
+
+    for (struct trigger_data *trg = script->trig_list; trg; trg = trg->next)
+    {
+	int index;
+
+	if ((index = interest_index(trg->interest)) < 0)
+	{
+	    sb->append("Unknown trigger type!\n\r");
+	    return;
+	}
+
+	sb->append("------------------------------\n\r");
+	sb->printf("on %s", trig_types[index].name);
+	if (trig_types[index].narg)
+	    sb->printf(" %d", TRIG_NARG(trg));
+	if (trig_types[index].sarg)
+	    sb->printf(" %s", TRIG_SARG(trg));
+	sb->append("\n\r");
+	
+	for (struct cmdlist_element *cl = trg->cmdlist; cl; cl = cl->next)
+	    sb->printf("%s\n\r", ss_data(cl->cmd));
+
+	sb->printf("end %s\n\r\n\r", trig_types[index].name);
+
+	sb->printf("Trigger vars: %s\n\r", TRIG_VARS(trg) ? "" : "None");
+	for (tv = TRIG_VARS(trg); tv; tv = tv->next)
+	    sb->printf("    %15s:  %s\n\r", VAR_NAME(tv), VAR_VALUE(tv));
+
+	if (TRIG_WAIT(trg))
+	    sb->printf("Wait: %ld, Current line: %s\r\n",
+		    TRIG_WAIT(trg)->when - next_pulse(0),
+		    trg->curr_state ? ss_data(trg->curr_state->cmd) : "None!");
+	
+    }
+
+    sb->append("--------------------------------------------------\n\r");
 }
 
 
 void do_sstat(char_data *ch, char *argument, int cmd)
 {
     char arg1[MAX_INPUT_LENGTH];
-    int is_mob = 0, is_obj = 0, found = 0;
+    int ismob = 0, isobj = 0, found = 0, i;
     char_data *mob = NULL;
     obj_data *obj = NULL;
     string_block sb;
-    SpecialProc *sp;
+    SpecialProc *sp = NULL;
     
     argument = skip_spaces(one_argument(argument, arg1));
 
@@ -196,48 +254,82 @@ void do_sstat(char_data *ch, char *argument, int cmd)
 
     if (*argument)
     {
-	is_mob = is_abbrev("mobile", arg1);
-	is_obj = is_abbrev("object", arg1);
+	ismob = is_abbrev(arg1, "mobile");
+	isobj = is_abbrev(arg1, "object");
     }
 
-    else if (!str_cmp("room", arg1))
+    if (!str_cmp("room", arg1))
     {
 	room_data *room = real_roomp(ch->in_room);
 
 	sb.printf(
-	  "Room name: %s, Of zone : %d. V-Number : %ld, In room : %ld\n\r\n\r",
-	  room->name, room->zone, room->number, ch->in_room);
+  "Room name: '%s', Of zone: [%3d]. VNum: [%5ld], In room: [%5ld]\n\r\n\r",
+            room->name, room->zone, room->number, ch->in_room);
 
-	for (sp = find_script_spec(room->specials); sp;
-	     sp = find_script_spec(sp))
-	{
-	    stat_script((struct script_data *) sp->extra);
-	    found = TRUE;
-	}
+	sp = room->specials;
     }
 
-    else if (is_mob || (!is_obj && (mob = get_char_vis_world(ch, arg1, NULL))))
+    else if (ismob || (!isobj && (mob = get_char_vis_world(ch, arg1, NULL))))
     {
 	if (!mob && !(mob = get_char_vis_world(ch, argument, NULL)))
 	{
 	    send_to_char("You can't find a mobile like that.\n\r", ch);
 	    return;
 	}
+	
+	sb.printf(
+	    "%s - Name: '%s' VNum [%5d], In room [%5ld]\n\r",
+	    (!IS_NPC(mob) ? "PC" : (!IS_MOB(mob) ? "NPC" : "MOB")),
+	    GET_NAME(mob), MobVnum(mob), mob->in_room);
+	
+	sb.printf("Short description: %s\n\r",
+		  mob->short_descr ? ss_data(mob->short_descr) : "None");
+
+	sb.printf("Long description: %s\n\r",
+		  mob->long_descr ? ss_data(mob->long_descr) : "None\n\r");
+      
+	sp = mob->specials;
     }
 
-    else if (is_obj || (obj = get_obj_vis_world(ch, arg1, NULL)))
+    else if (isobj || (obj = get_obj_vis_world(ch, arg1, NULL)))
     {
 	if (!obj && !(obj = get_obj_vis_world(ch, argument, NULL)))
 	{
 	    send_to_char("You can't find an object like that.\n\r", ch);
 	    return;
 	}
+
+	sb.printf("Object name: [%s], VNum: [%5d]\n\r",
+		  OBJ_NAME(obj), ObjVnum(obj));
+	sb.printf("Short description: %s\n\r",
+		  (OBJ_SHORT(obj) ? OBJ_SHORT(obj) : "None"));
+
+	if (obj->carried_by)
+	    sb.printf("Carried by: %s", GET_NAME(obj->carried_by));
+	else if (obj->equipped_by)
+	    sb.printf("Equipped by: %s", GET_NAME(obj->equipped_by));
+	else if (obj->in_obj)
+	    sb.printf("In object: %s", fname(OBJ_NAME(obj->in_obj)));
+	else if ((i = room_of_object(obj)) != NOWHERE)
+	    sb.printf("In room: %d", i);
+	else
+	    sb.append("Lost in space.");
+
+	sb.append("\n\r\n\r");
+
+	sp = obj->specials;
     }
 
     else
     {
 	send_to_char("There is no object or mobile by that name.\n\r", ch);
 	return;
+    }
+
+    for (sp = find_script_spec(sp); sp; sp = find_script_spec(sp->next))
+    {
+	stat_script((struct script_data *) sp->extra, &sb);
+	found = TRUE;
     }
 
     if (!found)
@@ -266,16 +358,16 @@ void add_var(struct trig_var_data **var_list, char *name, char *value)
 
     if (vd)
     {
-	ss_free(vd->value);
-	vd->value = ss_make(value);
+	FREE(vd->value);
+	vd->value = str_dup(value);
     }
 
     else
     {
 	CREATE(vd, struct trig_var_data, 1);
 
-	vd->name = ss_make(name);
-	vd->value = ss_make(value);
+	vd->name = str_dup(name);
+	vd->value = str_dup(value);
   
 	vd->next = *var_list;
 	*var_list = vd;
@@ -286,8 +378,8 @@ void add_var(struct trig_var_data **var_list, char *name, char *value)
 /* frees memory associated with var */
 void free_var_el(struct trig_var_data *var)
 {
-    ss_free(var->name);
-    ss_free(var->value);
+    FREE(var->name);
+    FREE(var->value);
     FREE(var);
 }
 
@@ -297,7 +389,7 @@ int remove_var(struct trig_var_data **var_list, char *name)
 {
     struct trig_var_data *i, *j;
 
-    for (j = NULL, i = *var_list; i && str_cmp(name, ss_data(i->name));
+    for (j = NULL, i = *var_list; i && str_cmp(name, i->name);
 	 j = i, i = i->next);
 
     if (i)
@@ -1217,7 +1309,7 @@ void process_global(struct script_data *sc, struct trigger_data *trig,
     }
 
     for (vd = TRIG_VARS(trig); vd; vd = vd->next)
-	if (!str_cmp(ss_data(vd->name), var))
+	if (!str_cmp(vd->name, var))
 	    break;
 
     if (!vd)
@@ -1226,8 +1318,8 @@ void process_global(struct script_data *sc, struct trigger_data *trig,
 	return;
     }    
 
-    add_var(&(sc->global_vars), ss_data(vd->name), ss_data(vd->value));
-    remove_var(&TRIG_VARS(trig), ss_data(vd->name));
+    add_var(&(sc->global_vars), vd->name, vd->value);
+    remove_var(&TRIG_VARS(trig), vd->name);
 }
 
 
