@@ -155,7 +155,8 @@ DragonSpine			16425-16549
 ToyBox	                        16550-16599
 quest mobs and items            16600-16624
 ElvenCourt.are                  16625-16749
-#Unallocated			16750-28999
+Arena_of_Crom                   16750-16774
+#Unallocated			16775-28999
 quest_zone			29000-29999
 #Clan Halls			30000-30999
 Clan_Martyr                     30300-30399
