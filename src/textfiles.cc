@@ -1,9 +1,9 @@
 /*************************************************************************
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/03/05 06:56:17 $
-*  $Revision: 1.3 $
+*  $Author: sedmonds $
+*  $Date: 1999/06/07 00:40:08 $
+*  $Revision: 1.4 $
  ************************************************************************* */
 
 #include "config.h"
@@ -21,11 +21,11 @@
     
 #include "structs.h"
 #include "textfiles.h"
+#include "utils.h"
 #include "utility.h"
 #include "util_mem.h"
 #include "comm.h"
 #include "util_str.h"
-#include "utils.h"
 
 string_block policy;
 string_block credits;

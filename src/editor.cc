@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:07 $
-*  $Revision: 1.6 $
+*  $Date: 1999/03/05 06:56:06 $
+*  $Revision: 1.7 $
 */
 
 #include "config.h"
@@ -17,12 +17,12 @@
 #include "structs.h"
 #include "comm.h"
 #include "modify.h"
+#include "utils.h"
 #include "utility.h"
 #include "act.h"
 #include "util_str.h"
 #include "interp.h"
 #include "util_mem.h"
-#include "utils.h"
 
 /* forward declaration */
 void editor_list_lines(struct descriptor_data* d,
