@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:10 $
-*  $Revision: 1.73 $
+*  $Author: smith $
+*  $Date: 2002/08/31 02:22:24 $
+*  $Revision: 1.74 $
  ************************************************************************* */
 
 #include "system.h"
@@ -37,6 +37,7 @@
 #include "track.h"
 #include "skills.h"
 #include "util_num.h"
+#include "ringlog.h"
 
 /* forward declarations */
 int CanFollow(char_data* ch, char_data* leader);
@@ -484,26 +485,50 @@ void DisplayGroupMove(char_data *ch, int dir, int was_in, int total) {
 
 void do_move(COMMAND_ARGS) {
     char_data* tmp;
-    if ((tmp = FindChar(RIDDEN(ch)))) {
-        if (RideCheck(tmp, 0)) {
+
+    ring_log(NULL, "do_move(%s, %s, %d)",
+	     GET_NAME(ch), argument, cmd);
+
+    if(NULL != (tmp = FindChar(RIDDEN(ch))))
+    {
+	ring_log(NULL, "mount moving: mount:%s rider:%s",
+		 GET_NAME(ch), GET_NAME(tmp));
+        if (RideCheck(tmp, 0)) 
+	{
             do_move(tmp, argument, cmd);
-            return;
-        } else {
+	    goto done;
+        }
+	else 
+	{
+	    ring_log(NULL, "FallOffMount(%s, %s)",
+		     GET_NAME(tmp), GET_NAME(ch));
             FallOffMount(tmp, ch);
+
+	    ring_log(NULL, "ThrowRider(%s)",
+		     GET_NAME(ch));
             ThrowRider(ch, POSITION_SITTING);
         }
     }
-
-    cmd -= 1;
 
     /*
      ** the move is valid, check for follower/master conflicts.
      */
 
     if(!ch->followers.empty())
-        MoveGroup(ch, cmd);
+    {
+	ring_log(NULL, "MoveGroup(%s, %d)", GET_NAME(ch), cmd - 1);
+        MoveGroup(ch, cmd - 1);
+    }
     else
-        MoveOne(ch, cmd);
+    {
+	ring_log(NULL, "MoveOne(%s, %d)", GET_NAME(ch), cmd - 1);
+        MoveOne(ch, cmd - 1);
+    }
+
+ done:
+
+    ring_log(NULL, "~do_move(%s, %s, %d)",
+	     GET_NAME(ch), argument, cmd);
 }
 
 void liquid_move(char_data *ch, int was_in, int dir) {
