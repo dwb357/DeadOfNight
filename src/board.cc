@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2003/04/14 11:41:58 $
-*  $Revision: 1.53 $
+*  $Date: 2003/04/14 12:06:53 $
+*  $Revision: 1.54 $
 */
 
 #include "system.h"
@@ -546,7 +546,7 @@ void Board::Message::Edit(char_data* ch, const sstring_t& subject)
 
     {
 	char	buf[32];
-	time_t	now;
+	time_t	now = time(0);
 
 	ctime(&now);
 	strftime(buf, sizeof(buf), "%d %b %H:%M", localtime(&now));
