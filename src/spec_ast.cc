@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:22 $
-*  $Revision: 1.14 $
+*  $Date: 1997/03/03 07:12:56 $
+*  $Revision: 1.15 $
 */
 #include "config.h"
 
@@ -391,6 +391,11 @@ int astral_berry(struct obj_data* targ, struct char_data *ch,
     if(FIGHTING(ch))
     {
 	send_to_char("You're much to busy for that.\n", ch);
+	return TRUE;
+    }
+
+    if(GET_COND(ch,FULL)>20)	/* Stomach full */	{	
+	send_to_char("You are too full to eat more!\n\r", ch);
 	return TRUE;
     }
 
