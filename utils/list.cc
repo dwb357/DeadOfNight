@@ -244,6 +244,11 @@ void show(char_data *ch)
 	else
 	    class_text[8] = ' ';
 
+	if(IS_SET(ch->clss, CLASS_BARD))
+	    class_text[9] = 'B';
+	else
+	    class_text[9] = ' ';
+
 	printf("%.*s", MAX_LEVEL_IND, class_text);
     }
 
