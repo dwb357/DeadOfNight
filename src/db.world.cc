@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:46 $
-*  $Revision: 1.46 $
+*  $Date: 1998/12/13 03:22:04 $
+*  $Revision: 1.47 $
  */
 
 #include "config.h"
@@ -567,13 +567,7 @@ void boot_zones(const char* file)
 	zone_table.push_back(zone);
     }
 
-
     fclose(fl);
-
-    vector<zone_data>::iterator	it;
-	
-    for(it = zone_table.begin() ; it != zone_table.end() ; ++it)
-	printf("%s\n", (*it).name);
 }
 
 
