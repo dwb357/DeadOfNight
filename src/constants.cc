@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/09 01:55:01 $
-*  $Revision: 1.43 $
+*  $Date: 1997/04/25 03:49:17 $
+*  $Revision: 1.44 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1363,5 +1363,6 @@ const char* instrument_types[] =
     "WIND",
     "STRING",
     "PERCUSSION",
-    "PIANO"
+    "PIANO",
+    "\n"
     };
