@@ -1275,9 +1275,9 @@ Amil's wedding band is here on the ground.
 0 0 0 0
 2 25000 25000
 A
-51 5
+51 1
 A
-52 15
+52 1
 A
 29 16
 E
@@ -1520,7 +1520,7 @@ the Sword of Stench~
 The sword only a fly could love lies here.
 ~
 ~
-6 33554437 8193 0
+5 33554437 8193 0
 0 3 5 0
 30 10000 5000
 A
@@ -1651,7 +1651,7 @@ A necklace made from the unfortunate victims of the Necromancer.  Each
 tooth lovingly pulled before the victims perished to preserve the living
 tissue of the teeth~
 L
-25
+50
 #9024
 necromancers staff~
 the necromancers staff~
