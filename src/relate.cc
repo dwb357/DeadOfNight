@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:11 $
-*  $Revision: 1.28 $
+*  $Date: 1999/06/07 06:46:35 $
+*  $Revision: 1.29 $
  */
 
 #include "config.h"
@@ -938,14 +938,20 @@ void affected_type::pay_costs(void)
 	if(m_duration > 0)
 	    m_duration--;
 
-	if(c && 
-	   GET_MANA(c) > m_mana_cost &&
-	   same_zone(h, c) &&
-	   number(1, 100) < c->skills[m_type].learned
-	    )
-	    use_mana(c, m_mana_cost);
-	else
+	if(!c || (GET_MANA(c) < m_mana_cost) || !same_zone(h, c))
 	    m_duration = -1;
+	else
+	{
+	    use_mana(c, m_mana_cost);
+
+	    spell_info* info = spell_by_number(m_type);
+
+	    int max = (info && info->type() == SPELL_TYPE_SPELL) ?
+		MaxSpell : MaxSkill;
+
+	    if(number(1, max) > c->skills[m_type].learned)
+		m_duration = -1;
+	}
     }
     else
 	m_duration--;
