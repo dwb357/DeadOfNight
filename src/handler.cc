@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/21 22:36:14 $
-*  $Revision: 1.47 $
+*  $Date: 1998/01/26 01:41:15 $
+*  $Revision: 1.48 $
  ************************************************************************* */
 
 #include "config.h"
@@ -79,6 +79,10 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
 	
     case APPLY_SEX:
 	GET_SEX(ch) = (!(ch->sex-1))+1;
+	break;
+
+    case APPLY_ATTACK_TYPE:
+	ch->attack_type = add ? mod : 0;
 	break;
 
     case APPLY_SKILL:
@@ -265,10 +269,6 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
         case APPLY_BHD:
             ch->damnodice += mod;
             ch->damsizedice += mod;
-            break;
-
-        case APPLY_ATTACK_TYPE:
-            ch->attack_type = mod;
             break;
 
 	case APPLY_SPEED:

@@ -165,6 +165,8 @@ void do_backstab(struct char_data *ch, char *argument, int cmd)
 {
     struct char_data *victim;
     int mods;
+    obj_data* wielded;
+    int w_type;
 
     if (cmd==154) {
 	if (!can_do(ch, SKILL_BACKSTAB, FALSE))
@@ -217,14 +219,6 @@ void do_backstab(struct char_data *ch, char *argument, int cmd)
     else if (IS_SET(victim->mob_act, ACT_HUGE)) 
         act("You glide up quietly behind $N...",FALSE,ch,0,victim,TO_CHAR);
 
-    if (!ch->equipment[WEAR_ONHAND])
-    {
-	send_to_char("You poke him in the ribs with your finger.\n\r", ch);
-        act("$n just poked you in the ribs in a most violent fashion!",
-	    TRUE,ch,0,victim,TO_VICT);
-	return;
-    }
-
     if (MOUNTED(victim) && !IS_AFFECTED(ch, AFF_FLYING))
     {
 	send_to_char("You can't possibly jump over their mount and backstab!\n\r", ch);
@@ -237,9 +231,22 @@ void do_backstab(struct char_data *ch, char *argument, int cmd)
         return;
     }
  
-    if (ch->equipment[WEAR_ONHAND]->value[3] != 11 &&
-        ch->equipment[WEAR_ONHAND]->value[3] != 1  &&
-        ch->equipment[WEAR_ONHAND]->value[3] != 10) {
+    if((wielded = ch->equipment[WEAR_ONHAND]) != NULL)
+	w_type = Getw_type(wielded);
+    else
+	w_type = ch->attack_type;
+
+    if(w_type == 0)
+    {
+	send_to_char("You poke him in the ribs with your finger.\n\r", ch);
+        act("$n just poked you in the ribs in a most violent fashion!",
+	    TRUE,ch,0,victim,TO_VICT);
+	return;
+    }
+    else if(w_type != TYPE_PIERCE &&
+	    w_type != TYPE_STAB &&
+	    w_type != TYPE_STING)
+    {
         send_to_char("Only piercing or stabbing weapons can be used to backstab.\n\r", ch);
         return;
     }
