@@ -2,8 +2,8 @@
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:25 $
-*  $Revision: 1.7.2.1 $
+*  $Date: 1999/12/08 08:57:09 $
+*  $Revision: 1.8 $
  */
 #ifndef __CTaggedFile_H
 #define __CTaggedFile_H
@@ -34,10 +34,11 @@ public:
     void		SkipWhite(void);
 
     void		WriteString(const char* str);
-    void		WriteString(const sstring_t& str) {
+// Was causing Room_saver infinite loop.
+/*    void		WriteString(const sstring_t& str) {
 	WriteString(str);
     }
-
+*/
 protected:
     string		ReadQuoted(void);
     string		ReadBlock(void);
