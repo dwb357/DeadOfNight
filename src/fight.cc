@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:08 $
-*  $Revision: 1.85 $
+*  $Date: 1996/12/30 05:09:03 $
+*  $Revision: 1.86 $
 */
 
 #include "config.h"
@@ -1532,7 +1532,7 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
 	v->was_in_room = v->in_room;
 	if (v->in_room != NOWHERE)
 	    char_from_room(v);
-	char_to_room(v, ROOM_STORAGE);
+	char_to_room(v, ROOM_COMBAT_STORAGE);
 	if (IS_NPC(v)) {
 	    do_return(v, "", 0);
 	}

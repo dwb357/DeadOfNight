@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/06/04 06:56:26 $
-*  $Revision: 1.15 $
+*  $Author: egreen $
+*  $Date: 1996/08/06 23:10:16 $
+*  $Revision: 1.16 $
 */
 
 #ifndef VNUM_H
@@ -119,6 +119,7 @@
 #define	ROOM_NULL		0
 #define	ROOM_VOID      		1
 #define	ROOM_STORAGE		3
+#define	ROOM_COMBAT_STORAGE	4
 #define ROOM_PORTAL		5
 #define ROOM_WOMB		6
 #define	ROOM_IMMORT_HOME	100

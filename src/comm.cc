@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:04 $
-*  $Revision: 1.27 $
+*  $Date: 1996/12/15 08:00:27 $
+*  $Revision: 1.28 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1399,7 +1399,8 @@ void check_idling(struct char_data *ch)
     }
     else if(ch->timer > 7 &&
 	    ch->in_room != ROOM_VOID &&
-	    ch->in_room != ROOM_STORAGE)
+	    ch->in_room != ROOM_STORAGE &&
+	    ch->in_room != ROOM_COMBAT_STORAGE)
     {
 	if(ch->in_room == ROOM_WOMB && !ch->desc)
 	    extract_char(ch);
