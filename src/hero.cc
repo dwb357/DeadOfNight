@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:16 $
-*  $Revision: 1.14 $
+*  $Date: 1999/12/13 21:56:19 $
+*  $Revision: 1.15 $
 */
 #include "config.h"
 
@@ -41,7 +41,11 @@ public:
 	char buf[MAX_STRING_LENGTH];
 
 	name = ch->name;
-	exp = GET_EXP(ch);
+	char_data* cch=ch;
+	// real xp is on current shift - Smith
+	while(cch->curr)
+	    cch=cch->curr;
+	exp = GET_EXP(cch);
 	level = GET_MAX_LEVEL(ch);
 	clss = GET_CLASS(ch);
 	race = race_info[ch->race].name;
@@ -117,8 +121,9 @@ void add_char_to_hero_list(char_data *ch)
 	log("add_char_to_hero:  illegal character");
 	return;
     }
-    
-    exp = GET_EXP(rch);
+    // ch instead of rch - as latest poly has the real amount of xp
+    // scored by the player - Smith.
+    exp = GET_EXP(ch);
     max_level = GET_MAX_LEVEL(rch);
 
     if(IS_GOD(rch))
