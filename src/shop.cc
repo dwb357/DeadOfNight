@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/20 21:41:08 $
-*  $Revision: 1.34 $
+*  $Author: smith $
+*  $Date: 2001/04/15 12:57:56 $
+*  $Revision: 1.35 $
 ************************************************************************* */
 
 #include "config.h"
@@ -71,6 +71,11 @@ shop_data* shop_find(int nr);
 
 int is_ok(char_data *keeper, char_data *ch, shop_data* shop)
 {
+    if (IS_PC(keeper) ) {
+	do_say(keeper,
+		"What do I know about running a shop?",17);
+	return(FALSE);
+    }
     if (shop->open1>time_info.hours){
 	do_say(keeper,
 	       "Come back later!",17);
