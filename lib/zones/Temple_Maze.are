@@ -1,9 +1,68 @@
+#MOBILES
+#1348
+liar labyrinth~
+a labyrinth liar~
+A labyrinth liar stands here speaking almost unceasingly.
+~
+It speaks the truth a quarter of the time.  I think!
+~
+7 0 -400 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+P
+temple_labrynth_liar
+S
+
+~
+F
+
+~
+#1349
+liar labyrinth~
+a labyrinth liar~
+A labyrinth liar stands here speaking almost constantly.
+~
+It speaks the truth a quarter of the time.  I think!
+~
+7 0 -400 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+P
+temple_labrynth_liar
+S
+
+~
+F
+
+~
+#1350
+sentry labyrinth~
+the labyrinth sentry~
+The labyrinth sentry stands here in total silence, unflinching to the end.
+~
+A large, impassive fellow who seems to ignore the little people out
+there.
+~
+2 0 0 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+P
+temple_labrynth_sentry
+S
+
+~
+F
+
+~
 #ROOMS
 #1348
 Entrance to the Temple Labyrinth~
-  This is a chance to turn back.  Once in, return is not
-guaranteed. Turn back to the south and leave or continue into the fray.
-There is a large flashing neon sign here attracting your attention. 
+  This is a chance to turn back.  Once in, return is not guaranteed. 
+Turn back to the south and leave or continue into the fray.  There is a
+large flashing neon sign here attracting your attention. 
 ~
 58 9 0
 D0
@@ -28,21 +87,20 @@ A small crack in the wall
 0 0 1349
 E
 sign neon~
-It reads:
+  It reads:
 
-               This area designed specifically for mid-level
-               players.  Caution all who  enter  who  aren't
+               This area designed specifically for low level
+               players.  Caution all who enter who aren’t
                between levels 5 and 10.
 
                            You have been warned!
-
 ~
 S
 #1349
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -67,10 +125,10 @@ A small crack in the wall
 0 0 1350
 S
 #1350
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rites.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -95,10 +153,10 @@ A small crack in the wall
 0 0 1349
 S
 #1351
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -123,10 +181,10 @@ A small crack in the wall
 0 0 1349
 S
 #1352
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -151,10 +209,10 @@ A small crack in the wall
 0 0 1348
 S
 #1353
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -179,10 +237,10 @@ A small crack in the wall
 0 0 1351
 S
 #1354
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -207,10 +265,10 @@ A small crack in the wall
 0 0 1353
 S
 #1355
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -235,10 +293,10 @@ A small crack in the wall
 0 0 1357
 S
 #1356
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -263,10 +321,10 @@ A small crack in the wall
 0 0 1349
 S
 #1357
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too.  
 ~
 58 9 0
 D0
@@ -291,10 +349,10 @@ A small crack in the wall
 0 0 1360
 S
 #1358
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too.  
 ~
 58 9 0
 D0
@@ -319,10 +377,10 @@ A small crack in the wall
 0 0 1357
 S
 #1359
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -347,10 +405,10 @@ A small crack in the wall
 0 0 1349
 S
 #1360
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -375,10 +433,10 @@ A small crack in the wall
 0 0 1354
 S
 #1361
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -403,10 +461,10 @@ A small crack in the wall
 0 0 1362
 S
 #1362
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -431,10 +489,10 @@ A small crack in the wall
 0 0 1361
 S
 #1363
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+   This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -459,10 +517,10 @@ A small crack in the wall
 0 0 1350
 S
 #1364
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -487,10 +545,10 @@ A small crack in the wall
 0 0 1359
 S
 #1365
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -515,10 +573,10 @@ A small crack in the wall
 0 0 1357
 S
 #1366
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -543,10 +601,10 @@ A small crack in the wall
 0 0 1364
 S
 #1367
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too.  
 ~
 58 9 0
 D0
@@ -571,10 +629,10 @@ A small crack in the wall
 0 0 1351
 S
 #1368
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -599,10 +657,10 @@ A small crack in the wall
 0 0 1368
 S
 #1369
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -627,10 +685,10 @@ A small crack in the wall
 0 0 1348
 S
 #1370
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too. 
 ~
 58 9 0
 D0
@@ -655,10 +713,10 @@ A small crack in the wall
 0 0 1349
 S
 #1371
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rights.  Only they know the true path!  Maybe you could learn it too. 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rights.  Only they
+know the true path!  Maybe you could learn it too.  
 ~
 58 9 0
 D0
@@ -683,11 +741,11 @@ A small crack in the wall
 0 0 1351
 S
 #1372
-A small room~
-  This small room has been carved out of the bedrock under
-Midgaard. The High Priests of Odin come here to perform many ancient
-rites.  Only they know the true path and you have found it.  There is
-a ladder leading up here.  There are no other exits! 
+A Small Room~
+  This small room has been carved out of the bedrock under Pangaea.  The
+High Priests of Odin come here to perform many ancient rites.  Only they
+know the true path and you have found it.  There is a ladder leading up
+here.  There are no other exits! 
 ~
 58 9 0
 D4
@@ -696,75 +754,60 @@ A ladder leading up!
 ~
 0 -1 1250
 S
-#MOBILES
-#1348
-liar labyrinth~
-a labyrinth liar~
-A labyrinth liar stands here speaking almost unceasingly.
+#LAYOUT
+1348 1 700 300 750 350
+1349 1 700 100 750 150
+1350 1 500 300 550 350
+1351 1 700 500 750 550
+1352 1 900 500 950 550
+1353 1 700 500 750 550
+1354 1 900 700 950 750
+1355 1 700 700 750 750
+1356 1 500 700 550 750
+1357 1 700 500 750 550
+1358 1 700 700 750 750
+1359 1 500 500 550 550
+1360 1 700 300 750 350
+1361 1 900 300 950 350
+1362 1 700 300 750 350
+1363 1 700 500 750 550
+1364 1 500 700 550 750
+1365 1 300 500 350 550
+1366 1 500 500 550 550
+1367 1 300 700 350 750
+1368 1 100 500 150 550
+1369 1 700 500 750 550
+1370 1 300 500 350 550
+1371 1 900 500 950 550
+1372 1 900 700 950 750
 ~
-It speaks the truth a quarter of the time. I think!
-~
-7 0 -400 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-P
-temple_labrynth_liar
-#1349
-liar labyrinth~
-a labyrinth liar~
-A labyrinth liar stands here speaking almost constantly.
-~
-It speaks the truth a quarter of the time. I think!
-~
-7 0 -400 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-P
-temple_labrynth_liar
-#1350
-sentry labyrinth~
-the labyrinth sentry~
-The labyrinth sentry stands here in total silence. Unflinching to the end.
-~
-An large impassive fellow who seems to ignore the little people out there.
-~
-2 0 0 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-P
-temple_labrynth_sentry
-#OBJECTS
 #ZONE
 #1700
 Temple Maze~
 1399 40 2
-M 0 1348 15 1348
-M 0 1348 15 1349
-M 0 1348 15 1350
-M 0 1348 15 1351
-M 0 1348 15 1353
-M 0 1348 15 1354
-M 0 1348 15 1355
-M 0 1348 15 1356
-M 0 1348 15 1358
-M 0 1348 15 1359
-M 0 1348 15 1360
-M 0 1348 15 1361
-M 0 1348 15 1363
-M 0 1348 15 1364
-M 0 1348 15 1369
-M 0 1349 9 1352
-M 0 1349 9 1357
-M 0 1349 9 1362
-M 0 1349 9 1365
-M 0 1349 9 1366
-M 0 1349 9 1367
-M 0 1349 9 1368
-M 0 1349 9 1370
-M 0 1349 9 1371
-M 0 1350 1 1372  The Sentry
+M 0     1348     15     1348
+M 0     1348     15     1349
+M 0     1348     15     1350
+M 0     1348     15     1351
+M 0     1348     15     1353
+M 0     1348     15     1354
+M 0     1348     15     1355
+M 0     1348     15     1356
+M 0     1348     15     1358
+M 0     1348     15     1359
+M 0     1348     15     1360
+M 0     1348     15     1361
+M 0     1348     15     1363
+M 0     1348     15     1364
+M 0     1348     15     1369
+M 0     1349     9     1352
+M 0     1349     9     1357
+M 0     1349     9     1362
+M 0     1349     9     1365
+M 0     1349     9     1366
+M 0     1349     9     1367
+M 0     1349     9     1368
+M 0     1349     9     1370
+M 0     1349     9     1371
+M 0     1350     1     1372    The Sentry
 S
-#SHOPS
