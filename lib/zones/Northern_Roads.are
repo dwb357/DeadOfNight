@@ -20,6 +20,10 @@ Inland Sea Road~
 the south and forested hills lie to the north.
 ~
 0 0 2
+D0
+~
+~
+0 0 10450
 D1
 ~
 ~
@@ -28,10 +32,6 @@ D3
 ~
 ~
 0 0 30726
-D0
-~
-~
-0 0 10450
 S
 #31003
 Inland Sea Road~
@@ -766,6 +766,10 @@ D0
 ~
 ~
 0 0 31045
+D1
+~
+~
+0 0 31052
 D2
 ~
 ~
@@ -788,7 +792,7 @@ D0
 D1
 ~
 ~
-0 0 30755
+0 0 30750
 D2
 ~
 ~
@@ -844,6 +848,21 @@ D3
 ~
 ~
 0 0 31050
+S
+#31052
+Rise off the Big River~
+Immediately to the west is a wide, flowing river.  Trees grow here in
+abundance, nearly obscuring the path heading north.
+~
+260 1 3
+D0
+~
+~
+0 0 6900
+D3
+~
+~
+0 0 31047
 S
 #31053
 Big River~
@@ -1244,8 +1263,11 @@ D3
 ~
 0 0 31055
 S
+#MOBILES
+#OBJECTS
 #ZONE
 #310
 Northern Roads~
 31099 0 0
 S
+#SHOPS

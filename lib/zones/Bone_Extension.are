@@ -750,7 +750,7 @@ D0
 D1
 ~
 Inn Entrance~
-119 1002 10169
+1 0 10169
 S
 #10169
 Kajl'sSleeping Quarters~
@@ -766,11 +766,11 @@ down on that bed before your head hurts any more.
 D1
 ~
 ~
-8 0 10182
+1 0 10182
 D3
 ~
 Inn Entrance~
-55 1002 10168
+1 0 10168
 P
 House
 S
@@ -1027,7 +1027,7 @@ Tunnel Base ~
 D3
 ~
 ~
-63 1002 10169
+1 0 10169
 S
 #10183
 Necromancer's Chamber of Death~
