@@ -228,7 +228,7 @@ a staff made of birch~
 A birch staff has carelessly been left here.
 ~
 ~
-4 64 16385 477
+4 64 16385 989
 12 10 10 16
 5 5000 2000
 #2010
@@ -237,7 +237,7 @@ a long sword~
 A long sword has been left here.
 ~
 ~
-5 0 8193 0
+5 0 8193 65
 0 1 8 3
 6 250 35
 #2011
@@ -274,7 +274,7 @@ A small mining pick made of what appears to be silver lies on the
 ground.
 ~
 pierce~
-5 0 8193 2147483648
+5 0 8193 2147483713
 0 1 6 11
 3 1600 500
 A
@@ -287,7 +287,7 @@ the amulet~
 A mushroom shaped amulet lies on the ground.
 ~
 ~
-9 65 5 16777372
+9 65 5 16778140
 15 15 0 0
 2 10000 5000
 A
@@ -316,7 +316,7 @@ a platinum wand~
 A platinum wand lies here.
 ~
 ~
-3 2 16385 14
+3 2 16385 958
 6 20 20 25
 8 35000 20000
 #2019
@@ -334,7 +334,7 @@ a short sword~
 There lies a short sword.
 ~
 ~
-5 0 8193 0
+5 0 8193 65
 0 1 6 11
 4 80 10
 A

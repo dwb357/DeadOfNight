@@ -1,3 +1,462 @@
+#MOBILES
+#6213
+captain~
+the captain~
+A retired captain stands here, telling old sea tales.
+~
+This captain has eaten more sharks than you have killed peas.
+~
+3 0 900 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 4 0 2048 0
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#6214
+sailor~
+the sailor~
+A sailor stands here, waiting to help you.
+~
+He looks like a strong, fit sailor.
+~
+2 0 900 A 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6215
+mercenary warrior~
+a brave warrior~
+A brave warrior sharpening his sword stands here.
+~
+This brave warrior does not fear death.  He has been through trials of
+life and death that are unknown to you.  His wounds from many a battle
+have formed scars on his bulging muscles.
+~
+7 0 0 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6216
+guard~
+a graecian guard~
+A Graecian Guard cautiously watches his post.
+~
+This man wears the insignia of the town of Graecia on his breastplate.
+Although, lightly armored, his battle scars indicate that this man REALLY
+knows how to fight.  Judging by his companions, you think it would be
+wise not to anger him.
+~
+2 0 1000 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6217
+agamemnon king~
+King Agamemnon~
+King Agamemnon, ruler of Graecia, is sitting upon his throne.
+~
+King Agamemnon, the wise and fair ruler of Graecia is sitting on his huge
+throne.  He has huge muscles balanced only by his wisdom.  As you can
+tell, he is the strongest warrior in all of Graecia.
+~
+3 128 1000 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+6 6 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6218
+scholar~
+scholar~
+A Scholar, arguing over the future of Graecia is standing here.
+~
+This feeble old man represents the wisdom of Graecia.  He was taught by
+Aristotle and really is much wiser than you will ever be.  He is advising
+King Agamemnon about the future of Graecia.
+~
+2 0 0 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 1
+S
+
+~
+F
+
+~
+#6219
+thief assassin~
+an assassin~
+An assassin is hiding here, eager to place a dagger in your back.
+~
+This cruel man is wearing a black cloak which conceals him very well. 
+Judging by the way he stalks you as you look around, it would be a good
+idea to leave before he attacks.
+~
+39 1048576 -1000 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6220
+hercules~
+Hercules~
+Hercules is resting here, tired from his many labors.
+~
+Hercules is wearing only a Large belt and shorts about his waist.  He is
+definitely the largest man you have ever seen.  He is wielding a huge
+club that is made from the finest wood in all of Graecia.  His muscles
+are so huge that it looks like he could crush you by flexing.
+~
+3 128 0 A 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+6 6 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6221
+horse~
+a horse~
+A horse is here making a big mess for you to clean up.
+~
+This horse has been spoiled rotten from the start.  He is allowed to do
+whatever he wants and Nero might even recruit him into his army if he's
+lucky.
+~
+2 0 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 5000 14
+-1 -1 1
+S
+
+~
+F
+
+~
+#6222
+lion nemean~
+the Nemean Lion~
+The Nemean Lion is looking for its next meal.
+~
+This lion is mean!  His hide looks to be as hard as steel and his teeth
+remind you of a knife shop.  His claws are as sharp as swords.  He looks
+straight into your eyes and you can tell that he is thinking DINNER.
+~
+34 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 55000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#6223
+hydra pyro~
+the Hydra~
+The Pyro Hydra is stalking for prey
+~
+Count them... 1, 2, 4, 8, 10!  Ten huge heads coming from all directions
+to eat you.  He has the body of a dragon, but his ten heads mean that he
+is no push-over.
+~
+4194338 0 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 25000 80000 24
+-1 -1 2
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#6224
+amazon guard~
+an amazon~
+A huge amazon warrior stands here, defending her home.
+~
+This woman is huge, considering she towers over you at nearly 7 feet in
+height.  Now you know why no one has attacked their secret village and
+survived.  Although she is only equipped with a spear and shield, she
+looks like a formidable opponent
+~
+2 0 500 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 2
+S
+
+~
+F
+
+~
+#6225
+queen amazon hippolyta~
+Queen Hippolyta~
+Queen Hippolyta, queen of the amazons, stands here.
+~
+This fierce warrior is the queen of the amazons.  You can tell that she
+earned her position by battle.  Like her sisters she is only armed with a
+spear and shield, but her agility is amazing.  Around her waist is a
+Jeweled Girdle, which signifies her leadership over the amazon tribe.
+~
+3 128 0 A 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+-1 -1 2
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6226
+giant~
+a giant~
+A Huge Two-Headed Giant stands here guarding Geryon.
+~
+The only strange thing you notice other than his huge size is his second
+head.  They say two heads are better than one.  As they grin you feel
+like maybe the old saying may be true after all.
+~
+7 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 20
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6227
+dog~
+a two-headed dog~
+A giant two-headed dog snarls at you.
+~
+You've seen dogs, and giants, but never a giant dog.  And certainly not
+one with two heads.  His legs are so muscular that he could rip you to
+shreds without even using both sets of his powerful jaws.  But you
+wouldn't get so lucky.
+~
+2 0 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 5000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#6228
+oxen geryon~
+Geryon~
+Geryon, Nero's prized Oxen, stands here eating some grass.
+~
+This is the largest oxen you have ever seen.  You can see PRIME RIB
+written all over him in tiny letters.  He is flawless in all respects and
+his presence makes you the slightest bit hungry.
+~
+2 0 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 5000 14
+-1 -1 1
+S
+
+~
+F
+
+~
+#6229
+dragon~
+a watchful dragon~
+The watchful dragon roars as you enter.
+~
+He looks very angry...
+~
+4194338 0 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 25000 80000 24
+-1 -1 1
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#6230
+giant~
+a giant~
+A huge giant stands here.
+~
+He is a typical giant: tall, strong, and mean.  His huge club indicates
+that he doesn't like you very much.
+~
+38 0 -1000 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 20
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#6209
+breast plate~
+a breast plate~
+A breast plate is lying on the ground.
+~
+~
+9 0 9 73
+7 7 0 0
+32 2000 250
+#6210
+sleeves plate~
+a pair of plate sleeves~
+a pair of plate sleeves is lying here.
+~
+~
+9 0 257 73
+7 7 0 0
+8 500 70
+#6211
+two two-handed sword~
+a two-handed sword~
+A two-handed sword lies here
+~
+~
+5 536870912 8193 65
+0 3 5 3
+30 850 150
+#6212
+girdle jeweled~
+a jeweled girdle~
+A Black Girdle studded with rubies is lying here
+~
+~
+9 65 2049 0
+0 0 0 0
+1 25000 25000
+A
+1 2
+A
+17 -10
+#6213
+skin lion~
+a lion skin~
+The Skin of the Nemean Lion is lying here
+~
+~
+9 0 1025 0
+0 0 0 0
+5 10000 10000
+A
+17 -10
+A
+25 -1
+#6214
+green cloak scaly~
+a green cloak~
+The Scaly Green Dragon Cloak is lying here
+~
+~
+9 3 1025 2097160
+20 20 0 0
+10 5000 5000
+A
+35 30
+A
+34 30
+L
+40
+#6215
+ring scaly~
+a scaly ring~
+A Strange ring is lying here
+~
+~
+9 64 3 0
+20 20 0 0
+1 5000 5000
+A
+17 -20
+#6216
+club hercules~
+a giant club~
+A giant two headed club lies here
+~
+~
+5 570425344 1 0
+0 3 9 7
+18 20000 30000
+#6238
+boat~
+a boat~
+A collapsible boat is here, perhaps it still floats.
+~
+~
+24 0 0 0
+0 0 0 0
+10 1000 1000
+L
+15
 #ROOMS
 #6263
 Entrance to Greece~
@@ -1125,465 +1584,89 @@ D5
 ~
 0 -1 5700
 S
-#MOBILES
+#LAYOUT
+6263 1 1700 1100 1750 1150
+6264 1 1500 1100 1550 1150
+6265 1 1300 1100 1350 1150
+6266 1 1300 900 1350 950
+6267 1 1100 900 1150 950
+6268 1 1100 1100 1150 1150
+6269 1 900 1100 950 1150
+6270 1 700 1100 750 1150
+6271 1 500 1100 550 1150
+6272 1 700 1300 750 1350
+6273 1 700 900 750 950
+6274 1 700 700 750 750
+6275 1 500 700 550 750
+6276 1 700 500 750 550
+6277 1 700 300 750 350
+6278 1 700 100 750 150
+6279 1 900 500 950 550
+6280 1 500 500 550 550
+6281 1 300 500 350 550
+6282 1 100 500 150 550
+6283 1 900 700 950 750
+6284 1 1100 700 1150 750
+6285 1 1100 500 1150 550
+6286 0 1200 400 1250 450
+6287 1 1300 700 1350 750
+6288 1 1100 1300 1150 1350
+6289 1 1100 1500 1150 1550
+6290 1 1100 1700 1150 1750
+6291 1 1300 1700 1350 1750
+6292 1 1100 1900 1150 1950
+6293 1 900 1700 950 1750
+6294 1 700 1700 750 1750
+6295 1 700 1900 750 1950
+6296 1 900 1900 950 1950
+6297 1 500 1900 550 1950
+6298 1 700 2100 750 2150
+6299 1 900 2300 950 2350
+6300 1 1100 1900 1150 1950
+6301 1 1100 2100 1150 2150
+6302 1 1100 2300 1150 2350
+6303 1 1300 2100 1350 2150
+6304 1 1300 1900 1350 1950
+6305 1 1500 1900 1550 1950
+6306 1 1700 1900 1750 1950
+6307 1 1500 2100 1550 2150
+6308 1 1900 1900 1950 1950
+6309 1 700 2300 750 2350
+6310 1 900 2500 950 2550
+6311 1 1100 2500 1150 2550
+6312 1 900 1500 950 1550
+6313 0 1000 1400 1050 1450
+~
+#SHOPS
 #6213
-captain~
-the captain~
-A retired captain stands here, telling old sea tales.
-~
-This captain has eaten more sharks than you have killed peas.
-~
-3 0 900 A 3
-35 -14 -14 35d8+816 4d8+17
-7000 160000
--1 -1 4 0 2048 0
-P
-shop_keeper
-S
-
-~
-F
-
-~
-#6214
-sailor~
-the sailor~
-A sailor stands here, waiting to help you.
-~
-He looks like a strong, fit sailor.
-~
-2 0 900 A 2
-30 -9 -9 30d8+588 3d8+17
-6000 110000
--1 -1 1
-S
-
-~
-F
-
-~
-#6215
-mercenary warrior~
-a brave warrior~
-A brave warrior sharpening his sword stands here.
-~
-This brave warrior does not fear death.  He has been through trials of
-life and death that are unknown to you.  His wounds from many a battle
-have formed scars on his bulging muscles.
-~
-7 0 0 A 1
-15 6 6 15d8+123 2d8+6
-3000 30000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6216
-guard~
-a graecian guard~
-A Graecian Guard cautiously watches his post.
-~
-This man wears the insignia of the town of Graecia on his breastplate.
-Although, lightly armored, his battle scars indicate that this man REALLY
-knows how to fight.  Judging by his companions, you think it would be
-wise not to anger him.
-~
-2 0 1000 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 1
-S
-
-~
-F
-
-~
-#6217
-agamemnon king~
-King Agamemnon~
-King Agamemnon, ruler of Graecia, is sitting upon his throne.
-~
-King Agamemnon, the wise and fair ruler of Graecia is sitting on his huge
-throne.  He has huge muscles balanced only by his wisdom.  As you can
-tell, he is the strongest warrior in all of Graecia.
-~
-3 128 1000 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
-6 6 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6218
-scholar~
-scholar~
-A Scholar, arguing over the future of Graecia is standing here.
-~
-This feeble old man represents the wisdom of Graecia.  He was taught by
-Aristotle and really is much wiser than you will ever be.  He is advising
-King Agamemnon about the future of Graecia.
-~
-2 0 0 A 0
-10 11 11 10d8+41 1d8+6
-2000 5000
--1 -1 1
-S
-
-~
-F
-
-~
-#6219
-thief assassin~
-an assassin~
-An assassin is hiding here, eager to place a dagger in your back.
-~
-This cruel man is wearing a black cloak which conceals him very well. 
-Judging by the way he stalks you as you look around, it would be a good
-idea to leave before he attacks.
-~
-39 1048576 -1000 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#6220
-hercules~
-Hercules~
-Hercules is resting here, tired from his many labors.
-~
-Hercules is wearing only a Large belt and shorts about his waist.  He is
-definitely the largest man you have ever seen.  He is wielding a huge
-club that is made from the finest wood in all of Graecia.  His muscles
-are so huge that it looks like he could crush you by flexing.
-~
-3 128 0 A 2
-30 -9 -9 30d8+588 3d8+17
-6000 110000
-6 6 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6221
-horse~
-a horse~
-A horse is here making a big mess for you to clean up.
-~
-This horse has been spoiled rotten from the start.  He is allowed to do
-whatever he wants and Nero might even recruit him into his army if he's
-lucky.
-~
-2 0 0 A 0
-10 11 11 10d8+41 1d8+6
--1 0 5000 14
--1 -1 1
-S
-
-~
-F
-
-~
-#6222
-lion nemean~
-the Nemean Lion~
-The Nemean Lion is looking for its next meal.
-~
-This lion is mean!  His hide looks to be as hard as steel and his teeth
-remind you of a knife shop.  His claws are as sharp as swords.  He looks
-straight into your eyes and you can tell that he is thinking DINNER.
-~
-34 0 0 A 1
-20 1 1 20d8+241 2d8+11
--1 0 55000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#6223
-hydra pyro~
-the Hydra~
-The Pyro Hydra is stalking for prey
-~
-Count them... 1, 2, 4, 8, 10!  Ten huge heads coming from all directions
-to eat you.  He has the body of a dragon, but his ten heads mean that he
-is no push-over.
-~
-4194338 0 -1000 A 2
-25 -4 -4 25d8+396 3d8+12
--1 25000 80000 24
--1 -1 2
-P
-BreathWeapon
-S
-
-~
-F
-
-~
-#6224
-amazon guard~
-an amazon~
-A huge amazon warrior stands here, defending her home.
-~
-This woman is huge, considering she towers over you at nearly 7 feet in
-height.  Now you know why no one has attacked their secret village and
-survived.  Although she is only equipped with a spear and shield, she
-looks like a formidable opponent
-~
-2 0 500 A 1
-15 6 6 15d8+123 2d8+6
-3000 30000
--1 -1 2
-S
-
-~
-F
-
-~
-#6225
-queen amazon hippolyta~
-Queen Hippolyta~
-Queen Hippolyta, queen of the amazons, stands here.
-~
-This fierce warrior is the queen of the amazons.  You can tell that she
-earned her position by battle.  Like her sisters she is only armed with a
-spear and shield, but her agility is amazing.  Around her waist is a
-Jeweled Girdle, which signifies her leadership over the amazon tribe.
-~
-3 128 0 A 2
-30 -9 -9 30d8+588 3d8+17
-6000 110000
--1 -1 2
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6226
-giant~
-a giant~
-A Huge Two-Headed Giant stands here guarding Geryon.
-~
-The only strange thing you notice other than his huge size is his second
-head.  They say two heads are better than one.  As they grin you feel
-like maybe the old saying may be true after all.
-~
-7 0 0 A 2
-25 -4 -4 25d8+396 3d8+12
--1 5000 80000 20
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6227
-dog~
-a two-headed dog~
-A giant two-headed dog snarls at you.
-~
-You've seen dogs, and giants, but never a giant dog.  And certainly not
-one with two heads.  His legs are so muscular that he could rip you to
-shreds without even using both sets of his powerful jaws.  But you
-wouldn't get so lucky.
-~
-2 0 0 A 0
-10 11 11 10d8+41 1d8+6
--1 0 5000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#6228
-oxen geryon~
-Geryon~
-Geryon, Nero's prized Oxen, stands here eating some grass.
-~
-This is the largest oxen you have ever seen.  You can see PRIME RIB
-written all over him in tiny letters.  He is flawless in all respects and
-his presence makes you the slightest bit hungry.
-~
-2 0 0 A 0
-10 11 11 10d8+41 1d8+6
--1 0 5000 14
--1 -1 1
-S
-
-~
-F
-
-~
-#6229
-dragon~
-a watchful dragon~
-The watchful dragon roars as you enter.
-~
-He looks very angry...
-~
-4194338 0 -1000 A 2
-25 -4 -4 25d8+396 3d8+12
--1 25000 80000 24
--1 -1 1
-P
-BreathWeapon
-S
-
-~
-F
-
-~
-#6230
-giant~
-a giant~
-A huge giant stands here.
-~
-He is a typical giant: tall, strong, and mean.  His huge club indicates
-that he doesn't like you very much.
-~
-38 0 -1000 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 20
--1 -1 1
-S
-
-~
-F
-
-~
-#OBJECTS
-#6209
-breast plate~
-a breast plate~
-A breast plate is lying on the ground.
-~
-~
-9 0 9 73
-7 7 0 0
-32 2000 250
-#6210
-sleeves plate~
-a pair of plate sleeves~
-a pair of plate sleeves is lying here.
-~
-~
-9 0 257 73
-7 7 0 0
-8 500 70
-#6211
-two two-handed sword~
-a two-handed sword~
-A two-handed sword lies here
-~
-~
-5 536870912 8193 0
-0 3 5 3
-30 850 150
-#6212
-girdle jeweled~
-a jeweled girdle~
-A Black Girdle studded with rubies is lying here
-~
-~
-9 65 2049 0
-0 0 0 0
-1 25000 25000
-A
-1 2
-A
-17 -10
-#6213
-skin lion~
-a lion skin~
-The Skin of the Nemean Lion is lying here
-~
-~
-9 0 1025 0
-0 0 0 0
-5 10000 10000
-A
-17 -10
-A
-25 -1
-#6214
-green cloak scaly~
-a green cloak~
-The Scaly Green Dragon Cloak is lying here
-~
-~
-9 3 1025 4
-20 20 0 0
-10 5000 5000
-A
-35 30
-A
-34 30
-L
-40
-#6215
-ring scaly~
-a scaly ring~
-A Strange ring is lying here
-~
-~
-9 64 3 0
-20 20 0 0
-1 5000 5000
-A
-17 -20
-#6216
-club hercules~
-a giant club~
-A giant two headed club lies here
-~
-~
-5 570425344 1 0
-0 3 9 7
-18 20000 30000
-#6238
-boat~
-a boat~
-A collapsible boat is here, perhaps it still floats.
-~
-~
-24 0 0 0
-0 0 0 0
-10 1000 1000
-L
-15
+6238
+0
+0
+0
+0
+1.5
+0.58
+0
+0
+0
+0
+0
+%s Sorry, ah don't seem to have none.~
+%s you ain't got one.~
+%s Ah don't deal in those.~
+%s Ah cain't afford that!~
+%s and I suppose yur good looks is payment enuf?~
+%s here yar.~
+%s here's %d gold fer it.~
+0
+0
+6213
+0
+6267
+8
+18
+0
+0
 #ZONE
 #2000
 Greece~
@@ -1680,33 +1763,3 @@ M 0     6230     2     6287    Giant
 E 1     6216     0     16
 M 0     6230     2     6287    Giant
 S
-#SHOPS
-#6213
-6238
-0
-0
-0
-0
-1.5
-0.58
-0
-0
-0
-0
-0
-%s Sorry, ah don't seem to have none.~
-%s you ain't got one.~
-%s Ah don't deal in those.~
-%s Ah cain't afford that!~
-%s and I suppose yur good looks is payment enuf?~
-%s here yar.~
-%s here's %d gold fer it.~
-0
-0
-6213
-0
-6267
-8
-18
-0
-0

@@ -1023,14 +1023,24 @@ i.e.: split 5000, if there are 2 members in the group each will receive
 
 See Also: GROUP, RESTRICTIONS, BANK
 #
+"BARD"
+
+  Bards follow in the Celtic tradition of wandering keepers of oral
+tradition.  The primary skill of a bard is his ability to weave a
+magical tune.  As most of the songs of a bard affect groups of people,
+bards are at their most effective in groups.  As a side affect of
+their many travels, bards also pick up skills both from warriors and
+from thieves.
+
+See Also: PRACTICE, RESTRICTIONS, LEVELS, SONGS, SING, RULES, ATTACKS
+#
 "CLERIC"
 
   This class gives you the wisdom of peace, blessing and healing,
 though it is possible to learn more violent spells.  You can improve
 your spells by using the practice command.
 
-See Also: PRACTICE, RESTRICTIONS, LEVELS, CAST, SPELLS, RULES,
-                   ATTACKS
+See Also: PRACTICE, RESTRICTIONS, LEVELS, CAST, SPELLS, RULES, ATTACKS
 #
 "MAGE" "MAGIC USER"
 
@@ -2963,37 +2973,25 @@ Syntax: show m <mob keyword>, show o <obj keyword>, show zones
         show m <zone number to see all the mobs for a certain zone>
 #
 "ATTACKS"
-
-             Here is a list of # of attacks for each class
+  Here is a list of # of attacks for each class
 
      Warriors:
         11+  2 attacks/ round.
         22+  3 attacks/ round.
         33+  4 attacks/ round.
         50+  5 attacks/ round.
+     Paladins, Rangers, Shapeshifters, Bards:
+        16+  2 attacks/ round.   
+        32+  3 attacks/ round.
+        50+  4 attacks/ round.
      Thieves:
         25+  2 attacks/ round.
         50+  3 attacks/ round.
-     Clerics:
+     Clerics, Druids:
         1+   1 attack/ round.
-     Mages:
+	50+  2 attacks/ round.
+     Mages, Psionicists:
         1+   1 attack/ round.
-     Paladins:
-        16+  2 attacks/ round.   
-        32+  3 attacks/ round.
-        50+  4 attacks/ round.
-     Rangers:
-        16+  2 attacks/ round.   
-        32+  3 attacks/ round.
-        50+  4 attacks/ round.
-     Druids:
-        1+   1 attack/ round.
-     Psionicists:
-        1+   1 attack/ round.
-     Shapeshifters:
-        16+  2 attacks/ round.
-        32+  3 attacks/ round.
-        50+  4 attacks/ round.
 #
 "SET NAME" "NAME"
 Syntax:  set name [<new name>]
@@ -5736,7 +5734,7 @@ See Also:  play
 #
 "PLAY"
 Class:  bard
-Level:  2
+Level:  1
 
   With this automatic skill a bard learns to play an instrument in
 accompaniment to his singing.  Some songs require no instrument,
@@ -5747,7 +5745,7 @@ See Also:  sing
 #
 "INSTRUMENT"
 Class:  bard
-Level:  2
+Level:  19
 Syntax: craft <instrument>
 
   With this skill a bard is able to go into the woodlands and carve an
@@ -5758,7 +5756,7 @@ See Also:  craft
 #
 "TUNE"
 Class:  bard
-Level:  2
+Level:  1
 Syntax: tune <instrument>
 
   As an instrument is used, it slowly drifts out of condition.  With
@@ -5771,7 +5769,7 @@ See Also:  instrument, craft
 "SWINDLE"
 Syntax:  swindle <object> <name> [<amount>]
 Class:   bard
-Level:   6
+Level:   35
 
   Attempts to sell a item to a character.  The liklihood of success is
 based on a wide variety of factors including the bard's intelligence,
@@ -5783,7 +5781,7 @@ See Also:  sell, buy
 #
 "LORE"
 Class:   bard
-Level:   15
+Level:   37
 Syntax:  lore <item>
 
   The bard delves through his vast knowledge of stories and tales and
@@ -5794,7 +5792,7 @@ See Also:  identify
 #
 "ACAPPELLA"
 Class:   bard
-Level:   30
+Level:   31
 Syntax:  automatic
 
   Once a bard learns this skill she may attempt to sing songs
@@ -5803,19 +5801,20 @@ of the song is greatly reduced when sung acappella.
 
 See Also:  sing
 #
-"KILL THE WABBIT"
+"KILL THE WABBIT" "WABBIT"
 Type:    song
 Class:   bard
-Level:   1
+Level:   7
 Syntax:  sing wabbit
 Inst:    any
+
   This obnoxious little ditty harms the ears of all those not grouped
 with the bard.
 #
-"OFF WE GO TO WAR"
+"OFF WE GO TO WAR" "OFF" "WAR"
 Type:    song
 Class:   bard
-Level:   2
+Level:   1
 Syntax:  sing off
 Inst:    percussion
 
@@ -5823,21 +5822,21 @@ Inst:    percussion
 bonus to armor class and ability to hit and damage an opponent.  This
 bonus is provided to all those grouped with the bard.
 #
-"WAIL OF THE BANSHEE"
+"WAIL OF THE BANSHEE" "WAIL" "BANSHEE"
 Type:    song
 Class:   bard
-Level:   4
+Level:   5
 Syntax:  sing wail
 Inst:    none
 
   The sheer horror of this song causes all those within hearing to
 flee from the bard.
 #
-"ENTER SANDMAN"
+"ENTER SANDMAN" "SANDMAN"
 Type:    song
 Class:   bard
-Level:   5
-Syntax:  sing enter
+Level:   9
+Syntax:  sing sandman
 Inst:    string
 
   This quiet lullaby entices all those within hearing into a deep
@@ -5846,64 +5845,70 @@ slumber.
 "MASQUERADE"
 Type:    song
 Class:   bard
-Level:   7
+Level:   27
 Syntax:  sing masq
+Inst:    woodwind
 
   This disguise song allows a neutral bard and party members to travel
-unmoleted through the lands.
+unmolested through the lands.
 #
-"ERIK THE AWFUL"
+"ERIK THE AWFUL" "ERIK"
 Type:    song
 Class:   bard
-Level:   8
+Level:   29
 Syntax:  sing erik
 
   Those grouped with the bard are driven into a frenzy, attacking all
 those around them with astonishing ferocity.
 #
-"SUGAR PLUM"
+"SUGAR PLUM" "SUGAR"
 Type:    song
 Class:   bard
-Level:   10
+Level:   3
 Syntax:  sing sug
+Inst:    any
 
   With this song, the bard summons a small sprite to lite his path.
 #
 "LUMBERJACK"
 Type:    song
 Class:   bard
-Level:   11
+Level:   45
 Syntax:  sing lum
+Inst:    none
 
-  This song is so annoying and repetitive that all thos around the
+  This song is so annoying and repetitive that all those around the
 singer are slowed.  This song is continuous so the abort command must
 be used to terminate it.
 
 See Also:  abort
 #
-"ANGEL OF MUSIC"
+"ANGEL OF MUSIC" "ANGEL"
 Type:    song
 Class:   bard
 Level:   13
 Syntax:  sing ang
+Inst:    any
 
   This song slowly heals all those grouped with the bard.
 #
 "JUDAS"
 Type:    song
 Class:   bard
-Level:   14
+Level:   49
 Syntax:  sing jud
+Inst:    any
 
   With this song the bard drives those around him into such a frenzy
 that they attack those around them.  Those grouped with the bard are
 immune to this powerful affect.
 #
-"KEEP HIM TALKING"
+"KEEP HIM TALKING" "SILENCE"
 Type:    song
 Class:   bard
-Level:   21
-Syntax:  sing keep
+Level:   61
+Syntax:  sing silence
+Inst:    any
 
   This song throws a pall of silence upon those around the bard.
 Those affected by the silence may neither talk, nor cast until the
@@ -5912,8 +5917,9 @@ affect dissipates.
 "HI HO"
 Type:    song
 Class:   bard
-Level:   23
-Syntax:  sing hi
+Level:   17
+Syntax:  sing 'hi ho'
+Inst:    any
 
   This song provides a refreshing interlude to all those grouped with
 the bard.  This is a continuous song and hence must be stopped with
@@ -5924,47 +5930,52 @@ See Also: abort
 "DRINK WITH ME"
 Type:    song
 Class:   bard
-Level:   29
+Level:   65
 Syntax:  sing drink
+Inst:    any
 
   This song provides a rousing good party for all those grouped with
 the bard.  The party comes complete with food, beverage, and alcohol.
 #
-"BRAIN DAMAGE"
+"BRAIN DAMAGE" "BRAIN"
 Type:    song
 Class:   bard
-Level:   35
-Syntax:  sing brain
+Level:   67
+Syntax:  sing 'brain d'
+Inst:    brass
 
   This attack song causes intense pain and agony to those surrounding
 the bard.  The blinding headache suffered by the survivers severely
 impedes their thought processes.
 #
-"BRING HIM HOME"
+"BRING HIM HOME" "HOME"
 Type:    song
 Class:   bard
-Level:   40
-Syntax:  sing bring
+Level:   59
+Syntax:  sing home
+Inst:    any
 
   This song immediately takes the bard and those grouped him to the
 bard's recall point.
 #
-"SONG OF LIFE"
+"SONG OF LIFE" "LIFE"
 Type:    song
 Class:   bard
-Level:   18
+Level:   51
 Syntax:  sing life
+Inst:    none
 
   This song allows the bard to notice the presence of all life forms
 around him.
 
 See Also:  SENSE LIFE
 #
-"GIFT OF THE BARD"
+"GIFT OF THE BARD" "GIFT"
 Type:    song
 Class:   bard
 Level:   25
 Syntax:  sing gift
+Inst:    string
 
   This song substantially increases the bards ability to resist magic
 and other harmful effects.
@@ -5974,17 +5985,31 @@ Type:    song
 Class:   bard
 Level:   39
 Syntax:  sing dancing
+Inst:    percussion
 
   This song makes the mobs or characters not grouped with the bard
 stop whatever they are doing and dance.  The dance is so vigorous that
 any victims will quickly tire.  
+#
+"DANCE OF THE WITCH" "WITCH"
+Type:    song
+Class:   bard
+Level:   75
+Syntax:  sing witches
+Inst:    percussion
+
+  This song has been described by one faithful as a Grateful Dead
+concert.  To quote, "You eat something weird, dance alot, get tired,
+but feel real magical."  The something wierd is a sprig of mistletoe.
+The really magical is a restoration of mana.  Dancing alot and getting
+tired you can hopefully figure out on your own.
 #
 "RIDDLE"
 Type:    riddle
 Class:   bard
 Level:   23
 Syntax:  riddle <victim>
- 
+Inst:     
   With this command the bard poses a riddle to his victim.  If the
 bard is successful in his endeavor, the victim will stop it's every
 action in an attempt to resolve the quandry.
@@ -5999,9 +6024,8 @@ as a song which plays continuously.
 "TAUNT"
 Type:    command
 Class:   bard
-Level:   18
+Level:   53
 Syntax:  taunt <target>
-Cost:    15 mana, 5 move
 
   Target becomes enraged, and attacks furiously, they lose hnd and ac
 depending on the level of the bard, as the words deprive them of
@@ -6009,7 +6033,7 @@ reason.
 #
 "DANCE"
 Class:   bard
-Level:   20
+Level:   57
 Syntax:  Automatic
 
   This skill comes from the courtly dancing that the bard learns as he

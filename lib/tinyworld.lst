@@ -128,7 +128,17 @@ Trans_Castle			11693-11728
 Trans_Town			11728-11751
 Oz				11775-11899
 mordor                          11900-11999
-Seaside				12000-12100
+Seaside				12000-12099
+seasidewrf			12100-12159
+freeholding			15000-
+BeatenPaths			15125-
+TheDunes			15200-
+Hyborea				15375-
+GanGaree			15600-
+weddings			15700-
+annwn				15750-
+Shaddathdale			15875-
+Opera				16200-
 Unallocated			11878-29999
 #Clan Halls			30000-30999
 Clan_Martyr                     30300-30399

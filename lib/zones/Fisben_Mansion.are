@@ -208,7 +208,7 @@ a wooden sword~
 A wooden sword lies here.
 ~
 use~
-5 64 8193 1610613611
+5 64 8193 1610612843
 0 2 5 3
 4 1222 1000
 A
@@ -221,7 +221,7 @@ a longsword~
 A longsword is stuck into the dirt here.
 ~
 use~
-5 64 8193 1610613347
+5 64 8193 1610612835
 0 3 5 3
 3 5555 5000
 A
@@ -247,7 +247,7 @@ a small piece of cloth~
 A clout is used to cover the genital area.
 ~
 use~
-9 0 9 131
+9 0 9 99
 12 12 0 0
 2 15000 20000
 A
@@ -264,7 +264,7 @@ a pole-arm~
 A long pole-arm leans against a wall.
 ~
 use~
-5 0 8193 1610612739
+5 0 8193 1610612843
 0 3 5 5
 12 3215 3500
 A

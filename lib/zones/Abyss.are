@@ -606,7 +606,7 @@ a silver trident~
 A trident crafted from fine silver has been placed here.
 ~
 ~
-5 33554464 8193 65
+5 33554464 8193 67
 0 3 6 11
 10 85000 85000
 A
@@ -690,7 +690,7 @@ the fire blade~
 A large sword lies here, smoldering in flames.
 ~
 ~
-5 128 8193 99
+5 128 8193 0
 0 2 10 3
 10 25000 25000
 A

@@ -689,7 +689,7 @@ some minotaur combat gloves~
 A pair of metal plated gloves lie here.
 ~
 ~
-9 0 129 0
+9 0 129 65
 10 10 0 0
 6 10000 2500
 A
@@ -700,7 +700,7 @@ a suit of spiked garde armor~
 Spiked chainmail armor lies here.
 ~
 ~
-9 0 9 0
+9 0 9 65
 10 10 0 0
 8 25000 5000
 A
@@ -711,7 +711,7 @@ some black minotaur greaves~
 Some black metal greaves lie here.
 ~
 ~
-9 0 33 0
+9 0 33 65
 10 10 0 0
 9 25000 5000
 #5853
@@ -720,7 +720,7 @@ some black minotaur vambraces~
 Some black metal vambraces lie here.
 ~
 ~
-9 0 257 0
+9 0 257 65
 10 10 0 0
 9 25000 5000
 #5854
@@ -755,7 +755,7 @@ a black metal neckguard~
 A black metal collar rests here.
 ~
 ~
-9 64 5 2684354560
+9 64 5 2684354625
 10 10 0 0
 10 10000 1500
 A
@@ -766,7 +766,7 @@ some spiked gauntlets~
 A pair of spiked gauntlets lie here.
 ~
 ~
-9 0 129 0
+9 0 129 65
 13 13 0 0
 10 15000 2500
 A
@@ -777,7 +777,7 @@ a shadow shield~
 A shadowy shield rests here.
 ~
 ~
-9 0 513 0
+9 0 513 65
 15 15 0 0
 15 50000 7500
 A
@@ -790,7 +790,7 @@ a shortsword named 'NightBringer'~
 A very evil looking shortsword lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 65
 0 5 4 11
 9 75000 10000
 A
@@ -801,7 +801,7 @@ a golden helm~
 A helm pure gold rests here.
 ~
 ~
-9 0 17 0
+9 0 17 65
 15 15 0 0
 15 25000 5000
 A
@@ -814,7 +814,7 @@ a golden breast plate~
 A golden breast plate lies here.
 ~
 ~
-9 0 9 0
+9 0 9 65
 15 15 0 0
 18 35000 6500
 A
@@ -836,7 +836,7 @@ a huge tower shield~
 A huge shield lies here.
 ~
 ~
-9 0 513 0
+9 0 513 65
 10 10 0 0
 14 10000 1500
 #5864
@@ -845,7 +845,7 @@ a huge mace named 'DawnBringer'~
 A huge mace lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 73
 0 5 5 6
 24 50000 10000
 A
@@ -950,7 +950,7 @@ a huge mithril mace~
 A huge mithril  mace.
 ~
 ~
-5 0 8193 0
+5 0 8193 65
 0 4 4 6
 13 25000 5000
 A
@@ -1116,7 +1116,7 @@ a wicked shortsword~
 A wicked looking shortsword lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 65
 0 3 5 11
 11 50000 5000
 A
@@ -1140,7 +1140,7 @@ a suit of black minotaur chainmail~
 A huge pile of black chainmail rests here.
 ~
 ~
-9 0 9 0
+9 0 9 73
 20 20 0 0
 12 100000 100000
 A
@@ -1153,7 +1153,7 @@ a spiked buckler~
 A small spiked buckler rests here.
 ~
 ~
-9 0 513 0
+9 0 513 65
 10 10 0 0
 5 22500 5000
 A
@@ -1175,7 +1175,7 @@ a horned minotaur helm~
 A small horned helm rests here.
 ~
 ~
-9 0 17 0
+9 0 17 65
 10 10 0 0
 8 20000 20000
 #5895
@@ -1197,7 +1197,7 @@ a suit of ethereal plate~
 A suit of shimmering plate armor rests here.
 ~
 ~
-9 33554432 9 0
+9 33554432 9 65
 15 15 0 0
 1 125000 125000
 A
@@ -1212,7 +1212,7 @@ an ethereal helm~
 A shimmering helm rests here.
 ~
 ~
-9 0 17 0
+9 0 17 65
 10 10 0 0
 5 75000 75000
 A
@@ -1223,7 +1223,7 @@ an ethereal blade~
 A shimmering blade lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 65
 0 8 4 3
 1 10000 1000
 A
@@ -1355,7 +1355,7 @@ a kopesh sword~
 A sword with a curved blade lies here.
 ~
 ~
-5 0 8193 0
+5 0 8193 65
 0 5 3 3
 13 10000 1000
 #5913
@@ -1364,7 +1364,7 @@ a pair of steel vambraces~
 A gleaming pair of vambraces lies here.
 ~
 ~
-9 0 256 0
+9 0 256 73
 10 10 0 0
 7 5000 450
 #5914
@@ -1373,7 +1373,7 @@ a pair of steel greaves~
 A gleaming pair of greaves lie here.
 ~
 ~
-9 0 33 0
+9 0 33 73
 10 10 0 0
 7 5000 450
 #5915
@@ -1382,7 +1382,7 @@ a battle axe~
 A dangerous looking battle axe rests here.
 ~
 ~
-5 0 8193 0
+5 0 8193 65
 0 4 4 3
 18 7500 1250
 #5916
@@ -1391,7 +1391,7 @@ a steel breast plate~
 A fine piece of armor, breast plate, lies here.
 ~
 ~
-9 0 9 0
+9 0 9 73
 10 10 0 0
 10 8000 1000
 #5917
@@ -1400,7 +1400,7 @@ a steel helm~
 A steel helm has been left here.
 ~
 ~
-9 0 17 0
+9 0 17 73
 10 10 0 0
 6 3000 450
 #5918
@@ -1409,7 +1409,7 @@ a huge halberd~
 A huge halberd has been left here.
 ~
 ~
-5 64 8193 0
+5 64 8193 107
 0 9 2 3
 18 20000 20000
 A
@@ -1420,7 +1420,7 @@ a blue steel helm and visor~
 A helm and visor of blue steel rests here.
 ~
 ~
-9 0 17 0
+9 0 17 73
 10 10 0 0
 8 10000 10000
 #5920
@@ -1429,7 +1429,7 @@ a pair of blue steel greaves~
 Some greaves made of blue steel rest here.
 ~
 ~
-9 0 33 0
+9 0 33 73
 10 10 0 0
 8 10000 10000
 #5921
@@ -1438,7 +1438,7 @@ a pair of blue steel vambraces~
 Some vambraces made of blue steel rest here.
 ~
 ~
-9 0 257 0
+9 0 257 73
 10 10 0 0
 8 10000 10000
 #5922
@@ -1447,7 +1447,7 @@ a two-handed sword~
 A large sword lies here.
 ~
 ~
-5 536870976 8193 0
+5 536870976 8193 107
 0 6 3 3
 18 20000 20000
 A
@@ -1458,7 +1458,7 @@ a red steel helm and visor~
 A helm and visor made of red steel rests here.
 ~
 ~
-9 0 17 0
+9 0 17 73
 10 10 0 0
 8 20000 20000
 #5924
@@ -1467,7 +1467,7 @@ a pair of red steel greaves~
 Some greaves made of red steel rest here.
 ~
 ~
-9 0 33 0
+9 0 33 73
 10 10 0 0
 8 20000 20000
 #5925
@@ -1476,7 +1476,7 @@ a pair of red steel vambraces~
 Some vambraces made of red steel rest here.
 ~
 ~
-9 0 257 0
+9 0 257 73
 10 10 0 0
 8 20000 20000
 #5926
@@ -1485,7 +1485,7 @@ a minotaur glaive~
 A very large glaive rests here.
 ~
 ~
-5 0 8193 0
+5 0 8193 107
 0 5 4 3
 19 45000 45000
 A
@@ -1496,7 +1496,7 @@ a crimson steel helm and visor~
 A helm and visor made of crimson steel rests here.
 ~
 ~
-9 0 17 0
+9 0 17 73
 10 10 0 0
 8 40000 40000
 #5928
@@ -1505,7 +1505,7 @@ a pair of crimson steel greaves~
 Some greaves made of crimson steel rest here.
 ~
 ~
-9 0 33 0
+9 0 33 73
 10 10 0 0
 8 40000 40000
 #5929
@@ -1514,7 +1514,7 @@ a pair of crimson steel vambraces~
 Some vambraces made of crimson steel rest here.
 ~
 ~
-9 0 257 0
+9 0 257 73
 10 10 0 0
 8 40000 40000
 #5930
@@ -1523,7 +1523,7 @@ a huge morningstar~
 A huge mace rests here.
 ~
 ~
-5 0 8193 0
+5 0 8193 65
 0 7 3 6
 20 65000 65000
 A
@@ -1552,7 +1552,7 @@ a huge wooden maul~
 A huge wooden maul rests here.
 ~
 ~
-5 0 8193 0
+5 0 8193 73
 0 5 5 6
 22 100000 100000
 #5934
@@ -1579,7 +1579,7 @@ an ogre spear~
 A crude spear rests here.
 ~
 ~
-5 0 8193 0
+5 0 8193 65
 0 2 5 13
 8 1000 1000
 #5937
@@ -1623,9 +1623,7 @@ Some heavy gauntlets lie here.
 A
 1 2
 A
-18 5
-A
-19 5
+40 5
 L
 65
 #5941
@@ -1634,7 +1632,7 @@ a massive club~
 A massive club lies here, discarded.
 ~
 ~
-5 0 8193 0
+5 0 8193 65
 0 5 13 6
 19 15000 15000
 #5942
@@ -3713,6 +3711,108 @@ D1
 brown door~
 33 5904 5947
 S
+#LAYOUT
+5850 1 500 400 550 450
+5851 1 700 400 750 450
+5852 1 900 400 950 450
+5853 1 1100 400 1150 450
+5854 1 900 600 950 650
+5855 1 1100 600 1150 650
+5856 1 1300 600 1350 650
+5857 1 1300 400 1350 450
+5858 1 1300 200 1350 250
+5859 1 1100 200 1150 250
+5860 1 1500 400 1550 450
+5861 1 1500 200 1550 250
+5862 1 1500 600 1550 650
+5863 1 1700 200 1750 250
+5864 1 1700 400 1750 450
+5865 1 1700 600 1750 650
+5866 1 1700 800 1750 850
+5867 1 1900 200 1950 250
+5868 1 1900 400 1950 450
+5869 1 1900 600 1950 650
+5870 0 2000 100 2050 150
+5871 0 2000 300 2050 350
+5872 0 2000 500 2050 550
+5873 0 2200 100 2250 150
+5874 0 2200 300 2250 350
+5875 0 2200 500 2250 550
+5876 0 2400 300 2450 350
+5877 1 1100 800 1150 850
+5878 1 1100 1000 1150 1050
+5879 1 1100 1200 1150 1250
+5880 1 1100 1400 1150 1450
+5881 1 1300 1400 1350 1450
+5882 1 1500 1200 1550 1250
+5883 1 1500 1400 1550 1450
+5884 1 1500 1600 1550 1650
+5885 1 1700 1200 1750 1250
+5886 1 1700 1400 1750 1450
+5887 1 1700 1600 1750 1650
+5888 1 1500 1800 1550 1850
+5889 1 1500 2000 1550 2050
+5890 1 1300 2000 1350 2050
+5891 1 1100 2000 1150 2050
+5892 1 900 1800 950 1850
+5893 1 900 2000 950 2050
+5894 1 900 2200 950 2250
+5895 1 700 1800 750 1850
+5896 1 700 2000 750 2050
+5897 1 700 2200 750 2250
+5898 1 500 2000 550 2050
+5899 1 300 2000 350 2050
+5900 1 100 2000 150 2050
+5901 0 2800 300 2850 350
+5902 0 2800 500 2850 550
+5903 0 2600 300 2650 350
+5904 0 2800 300 2850 350
+5905 0 3000 300 3050 350
+5906 0 3000 700 3050 750
+5907 0 3200 300 3250 350
+5908 0 3200 500 3250 550
+5909 0 3000 500 3050 550
+5910 0 3400 500 3450 550
+5911 1 3300 600 3350 650
+5912 2 3200 700 3250 750
+5913 2 3400 500 3450 550
+5914 2 3400 700 3450 750
+5915 2 3400 900 3450 950
+5916 2 3600 500 3650 550
+5917 2 3600 700 3650 750
+5918 2 3600 900 3650 950
+5919 2 3800 500 3850 550
+5920 2 3800 700 3850 750
+5921 2 3800 900 3850 950
+5922 2 4200 1700 4250 1750
+5923 2 4400 1700 4450 1750
+5924 2 4600 1700 4650 1750
+5925 2 3600 1100 3650 1150
+5926 2 3400 1300 3450 1350
+5927 2 3600 1300 3650 1350
+5928 2 3800 1300 3850 1350
+5929 2 3600 1500 3650 1550
+5930 2 3600 1700 3650 1750
+5931 2 3600 1900 3650 1950
+5932 2 3800 1900 3850 1950
+5933 2 3600 2100 3650 2150
+5934 2 3800 2100 3850 2150
+5935 2 3600 2300 3650 2350
+5936 2 3600 2500 3650 2550
+5937 2 4000 1900 4050 1950
+5938 2 4200 1900 4250 1950
+5939 2 4400 1900 4450 1950
+5940 2 4200 2100 4250 2150
+5941 2 4400 2100 4450 2150
+5942 2 4600 1900 4650 1950
+5943 2 3800 2500 3850 2550
+5944 2 4600 2100 4650 2150
+5945 2 3600 2700 3650 2750
+5946 2 3800 2700 3850 2750
+5947 2 4800 1900 4850 1950
+5948 2 4800 2100 4850 2150
+5949 2 4800 1700 4850 1750
+~
 #ZONE
 #580
 Mahn-Tor Keep~

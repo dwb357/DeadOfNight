@@ -1,0 +1,1013 @@
+#MOBILES
+#15600
+gaunt merchant pale~
+the gaunt merchant~
+A merchant stands here looking pale and gaunt.
+~
+This man looks desparate.  Trying not to look poor, he wears colorful
+clothes that are too big for his emaciated figure.  His hair lies limp on
+his white head, and he wrings his hands.
+~
+66 33554432 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 50000 0 1
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#15601
+haunt citizen ghost~
+the ghost of a citizen~
+Aha!  A ghost of a citizen haunts the streets.
+~
+You've finally got one in your sights.  It wasn't your imagination, after
+all.  The ghost looks truly miserable.
+~
+64 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 28
+7 7 0
+P
+generic_psi
+S
+
+~
+F
+
+~
+#OBJECTS
+#15600
+potion bubbly waterbreath~
+a bubbly potion~
+A potion lies on the ground fizzing softly.
+~
+use~
+10 65554 16385 0
+20 68 0 0
+1 9000 1000
+L
+35
+#15601
+potion crystal clear fly~
+a crystal clear potion~
+A potion lies here and you can see right through it.
+~
+use~
+10 80 16385 0
+20 69 0 0
+1 6000 1000
+L
+35
+#15602
+scroll recall~
+a scroll of recall~
+Someone has left a scroll here.
+~
+use~
+2 16 16385 0
+20 42 0 0
+1 5000 1000
+L
+1
+#15603
+fountain~
+the fountain~
+A pretty tiled fountain trickles here.
+~
+use~
+17 27 0 0
+24 24 0 2
+20000 1 0
+P
+Fountain
+#ROOMS
+#15600
+A Sudden Dip in the River~
+  You feel weightless for a moment as the river suddenly drops.  You are
+immediately splashed back into the water, but next time you might not be
+so lucky.  The current moves terribly fast here.
+~
+0 0 7 20 2
+D0
+~
+~
+0 0 15601
+D2
+~
+~
+0 0 15687
+S
+#15601
+The Gan Garee River~
+  As you continue on the river you notice the large fish that inhabit the
+water below you.  You watch them eat smaller fish and get eaten by larger
+fish.  It sort of makes you think about the world in which you live. You
+hear a noise like thunder to the south.
+~
+0 0 7 20 2
+D2
+~
+~
+0 0 15600
+D0
+~
+~
+0 0 15602
+S
+#15602
+A Bend in the River~
+  The current flows south, here, but there is more river to the east.  If
+you go east it will take a lot more energy, and you'd best mind that big
+rock over there, too.
+~
+0 0 7 20 2
+D1
+~
+~
+0 0 15603
+D2
+~
+~
+0 0 15601
+S
+#15603
+The Middle of the Gan Garee River~
+  You are now floating in the Gan Garee River.  There was once a city
+named Gan Garee that thrived on its banks, but it has been practically a
+ghost town for quite some time.  The river flows to the west, but to the
+east there is a very large boulder in the river.  To the north and the
+south, the river widens.
+~
+0 0 7 20 3
+D0
+~
+~
+0 0 15604
+D2
+~
+~
+0 0 15616
+D1
+~
+~
+0 0 15617
+D3
+~
+~
+0 0 15602
+S
+#15604
+Along the North Bank~
+  To the west is the river bend, to the south is the center of the river,
+and to the east is more of the north bank.  The current tries to carry
+you swiftly downstream, and it takes a large amount of strength to
+continue east.
+~
+0 0 7 20 3
+D1
+~
+~
+0 0 15605
+D2
+~
+~
+0 0 15603
+D3
+~
+~
+0 0 15602
+S
+#15605
+Further Along the North Bank~
+  As you move through the river, the current tries to pull you westward. 
+The muddy river bottom is stirred by the flow of water, and you
+distinctively hear the wind whispering.  
+~
+0 0 7 20 3
+D1
+~
+~
+0 0 15606
+D3
+~
+~
+0 0 15604
+S
+#15606
+Under a Bridge~
+  Here, the Gan Garee River passes under an old wooden bridge.  The
+bridge is high enough above you that there is no worry about hitting your
+head, but low enough that it darkens the water around you. The bridge
+continues over the river to the southwest.
+~
+0 0 7 20 3
+D1
+~
+~
+0 0 15607
+D3
+~
+~
+0 0 15605
+D2
+~
+~
+0 0 15619
+S
+#15607
+A Turn in the River~
+  The current tries to carry you west, but the river moves a bit more
+slowly here.  To the north is another bridge and past that, the river
+starts to twist.  To the south is a shop, but the flow of the river
+prevents you from getting to it.
+~
+0 0 7 20 3
+D0
+~
+~
+0 0 15686
+D3
+~
+~
+0 0 15606
+S
+#15608
+On the Gan Garee River~
+  To the south is a wide section of the river, but to the west are many
+turns.  The current pulls you southward.
+~
+0 0 7 20 2
+D3
+~
+~
+0 0 15609
+D2
+~
+~
+0 0 15686
+S
+#15609
+A Twisted Part of the River~
+  It is very difficult to navigate now, especially if you try to go
+upstream.  You wonder how this river came to be the shape that it is but
+can only conclude that some strange god made it so.  You pray for your
+safety and continue onward.
+~
+0 0 7 20 1
+D0
+~
+~
+0 0 15610
+D1
+~
+~
+0 0 15608
+S
+#15610
+Through the Turns~
+  You must now commit all your attention to your survival in this swiftly
+flowing river.  Glances towards the banks show you fleeting images
+similar to the city you've seen so far.  Hmm, was that a face back there?  
+You spare a moment to look at the bank you have already passed, but if
+there was someone there, they are gone now.
+~
+0 0 7 20 2
+D3
+~
+~
+0 0 15611
+D2
+~
+~
+0 0 15609
+S
+#15611
+On the Gan Garee River~
+  The river moves a bit more slowly here, but the wind seems to have
+picked up.  An odd moaning noise fills the air around you.  You see some
+trees to the north of you bend.  Perhaps that was the sound of bending
+wood.
+~
+0 0 7 20 1
+D2
+~
+~
+0 0 15612
+D1
+~
+~
+0 0 15610
+S
+#15612
+On the Gan Garee River~
+  This seems to be one end of a twisted part of the river.  The current
+tries to pull you north into that section, while to the west, things seem
+much calmer.  
+~
+0 0 7 20 0
+D3
+~
+~
+0 0 15613
+D0
+~
+~
+0 0 15611
+S
+#15613
+On the Gan Garee River~
+  Here, the river meets a man-made canal.  The canal is to the west,
+while the river flows from the north and away to the east.  When you look
+to the north, you can see what appears to be a small lake.  
+~
+0 0 7 20 1
+D0
+~
+~
+0 0 15614
+D1
+~
+~
+0 0 15612
+D3
+~
+~
+0 0 15655
+S
+#15614
+Approaching the Reservoir~
+  To the south, there is an intersection between a canal and the river. 
+You now see that there is a reservoir to the north.  On either bank,
+there are many run down buildings connected by narrow cobbled streets.
+~
+0 0 7 20 2
+D0
+~
+~
+0 0 15615
+D2
+~
+~
+0 0 15613
+S
+#15615
+A Reservoir~
+  Once long ago, someone built dams here.  The river still flows north to
+south, but a large wall blacks most of the flow to the south and
+redirects it to the east and to the west.  There, the water cascades over
+the dams and you don't think you'd be able to return to the reservoir
+that way.
+~
+0 0 7 30 2
+D2
+~
+~
+0 0 15614
+D3
+~
+~
+0 0 15629
+D0
+~
+~
+0 0 15630
+D1
+~
+~
+0 0 15631
+S
+#15616
+Along the South Bank~
+  To the south, you see the muddy riverbank, and to the north, deeper
+water.  Further to the east, you see some buildings on the shore that
+might have been part of the city.  You see that on the river bottom, no
+plants can survive in this strong westward current.
+~
+0 0 7 24 3
+D1
+~
+~
+0 0 15618
+D0
+~
+~
+0 0 15603
+D3
+~
+~
+0 0 15602
+S
+#15617
+A Large Boulder~
+  You have landed on a HUGE rock in the center of the river.  It is so
+big that there are shrubs growing on it.  At the center of the 'island'
+on which you find yourself, there is a pool.  The pool is more than big
+enough around for you to get into, but you cannot see the bottom.
+~
+0 0 5
+D1
+~
+~
+0 0 15619
+D3
+~
+~
+0 0 15603
+D5
+~
+~
+0 0 15669
+S
+#15618
+Further Along the South Bank~
+  As always, the river tries to pull you downstream.  You can see birds
+on the bank to the south and some in the shallows.  They are mostly ducks
+and geese, but there is one crane arching its beautiful neck into the
+river for a fish to eat.  A log sticks into the water near you, and a
+turtle suns himself on it.
+~
+0 0 7 30 3
+D1
+~
+~
+0 0 15619
+D3
+~
+~
+0 0 15616
+S
+#15619
+Under a Bridge~
+  A wooden bridge passes over the river here casting shadows on
+everything under it.  You need to duck your head slightly to get under
+the bridge, but it gets higher off the river to the northeast.  To the
+south, you see a place where you can exit the river.  The water beneath
+you is dark and murky.
+~
+0 0 7 24 3
+D1
+~
+~
+0 0 15606
+D2
+~
+~
+0 0 15621
+D3
+~
+~
+0 0 15618
+S
+#15620
+On a Bridge~
+  You walk along an old wooden bridge that runs above the Gan Garee
+River.  The bridge is about wide enough for a carriage, though at this
+point, it's probably not strong enough for one.  There are railings to
+either side of the bridge and you succumb to the childish urge to grab a
+railing and lean over to look at the water.  Wasn't that fun. 
+~
+0 0 1
+D0
+~
+~
+0 0 15622
+D5
+~
+~
+0 0 15621
+S
+#15621
+A Landing~
+  There are some random cobblestones here, as you leave the water. 
+Actually, it looks like there was once a road or a wharf here.  You can
+climb a set of steep stairs to get to the bridge.
+~
+0 0 1
+D4
+~
+~
+0 0 15620
+D0
+~
+~
+0 0 15619
+S
+#15622
+On a Bridge~
+  From here you can see a good bit of the river as it rushes to the west. 
+Some small dark birds flit overhead and you imagine soaring through the
+sky....the bridge continues to the south or you can head down a very
+steep set of stairs to the street level.
+~
+0 0 1
+D5
+~
+~
+0 0 15623
+D2
+~
+~
+0 0 15620
+S
+#15623
+On a Narrow Street~
+  You hear a strange whispering noise all around you.  Must be the wind. 
+This place looks really abandoned.  There are old apartments and empty
+shops off this street, but they all seem to be filled with dust.
+~
+0 0 1
+D1
+~
+~
+0 0 15624
+D4
+~
+~
+0 0 15622
+S
+#15624
+A Twist in the Street~
+  The street winds a bit and comes to another bridge over the Gan Garee
+River.  This all must have been part of the great city, at one time. 
+Here, you can go up another delapidated set of stairs or go back to the
+west.
+~
+0 0 1
+D4
+~
+~
+0 0 15625
+D3
+~
+~
+0 0 15623
+S
+#15625
+A Split in the Bridge~
+  Here the bridge goes off to the south and to the east.  Most
+interesting.  The area to the east looks much like what you've already
+seen, but the neighborhood to the south looks a bit more lively.  The
+water below you splashes against the supports for the bridge.  Maybe
+that's what that whispering noise is.
+~
+0 0 1
+D2
+~
+~
+0 0 15626
+D5
+~
+~
+0 0 15624
+D1
+~
+~
+0 0 15667
+S
+#15626
+On a Bridge~
+  This section of bridge seems to be in slightly better repair than the
+other parts you've seen.  The stairs especially look well cared for, and
+you decide to take a look down there.
+~
+0 0 1
+D5
+~
+~
+0 0 15627
+D0
+~
+~
+0 0 15625
+S
+#15627
+A Narrow Street~
+  You look around and notice that almost all the buildings around you are
+nothing but shacks.   There are a few trees here that look as if they've
+been watered, but you think that there might be something alive to the
+east.
+~
+0 0 1
+D4
+~
+~
+0 0 15626
+D1
+~
+~
+0 0 15628
+S
+#15628
+A Tiny Shop~
+  Tucked away in the alleys and empty buildings you've found a little
+store.  The shop you are in has no curtains on its two small windows and
+the shopkeeper only carries a few things.  An exit is to the north,
+leading one right to the river.
+~
+0 24 0
+D3
+~
+~
+0 0 15627
+D0
+~
+~
+0 0 15607
+S
+#15629
+A Dam that Flows West~
+  You have come to the bottom of the dam, here, and cannot progress to
+the east.  This branch of the river flows off to the west, and a bridge
+passes rather high overhead.  This section of the river is man-made so is
+really more of a canal.  
+~
+0 0 7 30 3
+D3
+~
+~
+0 0 15632
+S
+#15630
+On the Gan Garee River~
+  The water is clear and cold and flows rapidly to the south.  In that
+direction is a large reservoir that once served to irrigate the city's
+gardens and bring water to its residents.  
+~
+0 0 7 24 2
+D2
+~
+~
+0 0 15615
+D0
+~
+~
+0 0 15640
+S
+#15631
+A Dam that Flows East~
+  You are at the base of the dam, and the thundering crash of water
+nearly deafens you.  You can't get back over the dam from here, so you'd
+best continue to the east.
+~
+0 0 7 30 1
+D1
+~
+~
+0 0 15647
+S
+#15632
+ The Canal~
+  Water flows from the dam to the east in a westward direction.  The
+buildings on the banks of the canal seem to be offices.  Perhaps this was
+once the district for municipal workers.
+~
+0 0 7 24 3
+D1
+~
+~
+0 0 15629
+D3
+~
+~
+0 0 15633
+S
+#15633
+On the Canal~
+  The canal continues in the same direction it's been going...you hear a
+strange noise from the banks, and your head snaps around.  You see
+nothing unexpected.
+~
+0 0 7 24 3
+D1
+~
+~
+0 0 15632
+D3
+~
+~
+0 0 15634
+S
+#15634
+The Canal Near the Park~
+  This bit of canal seems to wind through what used to be a park.  Here
+and there, benches can be found in the thich brush that has grown since
+the city's abandonment.
+~
+0 0 7 24 2
+D1
+~
+~
+0 0 15633
+D2
+~
+~
+0 0 15635
+S
+#15635
+On the Canal~
+  The park is still all around you.  You pass by bricked flowerbeds whose
+flowers have long since spread out, and by shrubs which might have once
+been topiary.  The current tries to carry you to the east.
+~
+0 0 7 24 1
+D0
+~
+~
+0 0 15634
+D1
+~
+~
+0 0 15636
+S
+#15636
+By a Landing~
+  The current of the canal flows to the south, but to the east is a
+floating platform of some sort.  To the north of you, you see what used
+to be an athletic field.  Now, it is full of tall grasses and brush.
+~
+0 0 7 24 2
+D3
+~
+~
+0 0 15635
+D1
+~
+~
+0 0 15637
+D2
+~
+~
+0 0 15638
+S
+#15637
+A Landing~
+  Here, you can enter or exit the water.  To the west is a canal, to the
+east is the Gan Garee River, and upwards is a bridge.  The bridge is
+stabilized by posts to the bottom of the canal, and a ladder drops to the
+floating platform.
+~
+0 0 1
+D3
+~
+~
+0 0 15636
+D1
+~
+~
+0 0 15614
+D4
+~
+~
+0 0 15659
+S
+#15638
+On the Canal~
+  The current has slowed somewhat, and the park that the canal flows
+through has become more thoroughly wooded.  It is very shady here.  To
+the west is a large pond.
+~
+0 0 7 30 3
+D0
+~
+~
+0 0 15636
+D3
+~
+~
+0 0 15639
+D1
+~
+~
+0 0 15654
+S
+#15639
+A Large Pond~
+  The canal forms a pool here.  The banks of the pond are mossy and the
+water is clear.  You can see straight to the signifigantly distant bottom
+through the glassy surface and you are tempted to stay a while and take a
+swim.
+~
+0 0 7 30 0
+D1
+~
+~
+0 0 15638
+S
+#15640
+Passing Under a Bridge~
+  As the current pulls insistantly southward, you notice a high bridge
+overhead.  It's seems terribly narrow, but perhaps that is only because
+of its distance from you.  Empty warehouses line this part of the river.
+~
+0 0 7 30 2
+D2
+~
+~
+0 0 15630
+D0
+~
+~
+0 0 15641
+S
+#15641
+A Bend in the River~
+  The current is quite swift here at a bend in the river.  A lone duck
+searches for duckweed in the tiny pools at the river's edge.  He looks as
+run down as the city of Gan Garee itself.
+~
+0 0 7 30 2
+D2
+~
+~
+0 0 15640
+D1
+~
+~
+0 0 15642
+S
+#15642
+Bend in the River~
+  The river bends from north to west here and the current is quite
+strong.  Some sharp looking rocks in the water make traveling risky at
+best, and the foam off the rocks certainly doesn't help.
+~
+0 0 7 30 3
+D3
+~
+~
+0 0 15641
+D0
+~
+~
+0 0 15643
+S
+#15643
+On the Gan Garee River~
+  Water rushes past you as you attmpt to maintain your heading in the
+water.  Branches reach out at you from the banks of the river and seem to
+snag you.  An ancient little man sits on the bank with his feet in the
+icy water; he is fishing.
+~
+0 0 7 24 2
+D2
+~
+~
+0 0 15642
+D0
+~
+~
+0 0 15644
+S
+#15644
+A Bend in the River~
+  The river bends to the south here, and the plants and animals seem much
+more lively.  Sprinkles of wildflowers bring color to the banks.  A way
+to the northwest, you spot some snowcapped mountains.
+~
+0 0 7 24 2
+D2
+~
+~
+0 0 15643
+D3
+~
+~
+0 0 15645
+S
+#15645
+Some Merry Waterfalls~
+  The water seems to leap and fly over the stones that make up the falls
+here.  The water here is shallow enough that you can wade through it and
+up the falls to what seems to be a lake of some sort.  There are
+mountains to the northwest.
+~
+0 0 6
+D1
+~
+~
+0 0 15644
+D3
+~
+~
+0 0 15646
+S
+#15646
+A Mountain Pool~
+  Your breath catches at the beautiful sight before you.  Tall, majestic
+peaks rise before you, and they seem to touch the sky.  The sky is clear
+and is reflected in the water before you.  The pool in which you stand is
+round and is fed by a few mountain streams that trickle in from the north
+and west. 
+~
+0 524308 6
+D1
+~
+~
+0 0 15645
+D0
+~
+~
+0 0 15691
+S
+#15647
+On a Canal~
+  The water here seems pretty clean as it flows off to the residential
+neighborhood.  All the same, you hope the water was a lot cleaner when
+the city was inhabited.  
+~
+0 0 7 24 1
+D3
+~
+~
+0 0 15631
+D1
+~
+~
+0 0 15648
+S
+#15648
+On a Canal~
+  To the north is a dock that connects to the streets of Gan Garee and to
+the river near the reservoir.  You see a wisp of smoke hover in the air
+for a moment and then vanish.
+~
+0 0 7 24 1
+D3
+~
+~
+0 0 15647
+D0
+~
+~
+0 0 15649
+D1
+~
+~
+0 0 15650
+S
+#15649
+A Small Dock~
+  A wooden dock juts into the canal here.  To the north is the paved
+street and a bridge system.  You imagine that this dock was an integral
+part of Gan Garee's humming trade business and it seems rather amazing
+how easily propserity can be
+~
+0 0 0
+S
+#LAYOUT
+15600 1 2100 1500 2150 1550
+15601 1 1900 1500 1950 1550
+15602 1 1700 1500 1750 1550
+15603 1 1700 1700 1750 1750
+15604 1 1500 1700 1550 1750
+15605 1 1700 2100 1750 2150
+15606 1 1700 2300 1750 2350
+15607 1 1700 2500 1750 2550
+15608 1 1500 1500 2200 2600
+15609 1 1500 1300 2200 2400
+15610 1 1300 1300 2000 2400
+15611 1 1300 1100 2000 2200
+15612 1 1500 1100 2200 2200
+15613 1 1500 900 2200 2000
+15614 1 1300 900 2000 2000
+15615 1 1100 900 1800 2000
+15616 1 1900 1700 1950 1750
+15617 1 1700 1900 1750 1950
+15618 1 1700 1900 1750 1950
+15619 1 1700 2100 1750 2150
+15620 2 1800 2200 1850 2250
+15621 1 1900 2100 1950 2150
+15622 2 1600 2200 1650 2250
+15623 1 1700 2100 1750 2150
+15624 1 1700 2300 1750 2350
+15625 2 1600 2400 1650 2450
+15626 2 1800 2400 1850 2450
+15627 1 1900 2300 1950 2350
+15628 1 1900 2500 1950 2550
+15629 1 1100 700 1800 1800
+15630 1 900 900 1600 2000
+15631 1 1100 1100 1800 2200
+15632 1 1100 500 1800 1600
+15633 1 1100 300 1800 1400
+15634 1 1100 100 1800 1200
+15635 1 1300 100 2000 1200
+15636 1 1300 300 2000 1400
+15637 1 1300 500 2000 1600
+15638 1 1500 300 2200 1400
+15639 1 1500 100 2200 1200
+15640 1 700 900 1400 2000
+15641 1 500 900 1200 2000
+15642 1 500 1100 1200 2200
+15643 1 300 1100 1000 2200
+15644 1 100 1100 800 2200
+15645 1 100 900 800 2000
+15646 1 100 700 800 1800
+15647 1 1100 1300 1800 2400
+15648 1 1100 1500 1800 2600
+15649 1 900 1500 1600 2600
+~
