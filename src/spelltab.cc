@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/06/16 06:40:48 $
-*  $Revision: 1.37 $
+*  $Date: 1998/06/20 02:23:48 $
+*  $Revision: 1.38 $
  */
 
 #include "config.h"
@@ -22,6 +22,7 @@
 #include "eng_procs.h"
 #include "util_mem.h"
 #include "cmdtab.h"
+#include "utility.h"
 
 /* forward declarations */
 extern struct spell_info spell_list[];
@@ -40,29 +41,36 @@ void kill_spell_pointers(void)
 
 void assign_spell_pointers(void)
 {
-  struct spell_info* info;
+    struct spell_info* info;
 
-  spell_table = MakeParseTable(spell_hash(0), spell_hash);
+    spell_table = MakeParseTable(spell_hash(0), spell_hash);
   
-  for(spell_count = 0, info = spell_list ; info->name ; info++)
-  {
-    AddParseEntry(spell_table, info->name, (void*) info);
-    if(info->number > spell_count)
-      spell_count = info->number + 1;
-  }
+    for(spell_count = 0, info = spell_list ; info->name ; info++)
+    {
+	AddParseEntry(spell_table, info->name, (void*) info);
+	if(info->number > spell_count)
+	    spell_count = info->number + 1;
+    }
 
-  if(spell_count < MAX_SKILLS)
-      spell_count = MAX_SKILLS;
+    if(spell_count < MAX_SKILLS)
+	spell_count = MAX_SKILLS;
   
-  CREATE(spell_index, struct spell_info*, spell_count);
+    CREATE(spell_index, struct spell_info*, spell_count);
 
-  for(info = spell_list ; info->name ; info++)
-    spell_index[info->number] = info;
+    for(info = spell_list ; info->name ; info++)
+    {
+	if(spell_index[info->number])
+	    print_log("Duplicate spell #%d, %s && %s",
+		      info->number, spell_index[info->number]->name,
+		      info->name);
+	else
+	    spell_index[info->number] = info;
+    }
 }
 
 struct spell_info* spell_by_number(int spellNo)
 {
-  if((spellNo <= 0) || (spellNo > spell_count))
+  if((spellNo <= 0) || (spellNo >= spell_count))
     return 0;
 
   return spell_index[spellNo];
@@ -832,23 +840,23 @@ struct spell_info spell_list[] =
 	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
 	  { 0, 0, 0, 0, 0, 20, 0, 0, 0 }},
 
-    { "fire breath", 201, 12, WHILE_STANDING | whFighting, 30, cast_fire_breath,
+    { "fire breath", SPELL_FIRE_BREATH, 12, WHILE_STANDING | whFighting, 30, cast_fire_breath,
 	  0,0,
 	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
 	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "poison gas breath", 202, 12, WHILE_STANDING | whFighting, 30, cast_poison_gas_breath,
+    { "poison gas breath", SPELL_POISON_GAS_BREATH, 12, WHILE_STANDING | whFighting, 30, cast_poison_gas_breath,
 	  0,0,
 	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
 	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "frost breath", 203, 12, WHILE_STANDING | whFighting, 30, cast_frost_breath,
+    { "frost breath", SPELL_FROST_BREATH, 12, WHILE_STANDING | whFighting, 30, cast_frost_breath,
 	  0,0,
 	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
 	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "acid breath", 204, 12, WHILE_STANDING | whFighting, 30, cast_acid_breath,
+    { "acid breath", SPELL_ACID_BREATH, 12, WHILE_STANDING | whFighting, 30, cast_acid_breath,
 	  0,0,
 	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
 	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "lightning breath", 205, 12, WHILE_STANDING | whFighting, 30, cast_lightning_breath,
+    { "lightning breath", SPELL_LIGHTNING_BREATH, 12, WHILE_STANDING | whFighting, 30, cast_lightning_breath,
 	  0,0,
 	  TAR_IGNORE | TAR_AREA | TAR_VIOLENT,
 	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
