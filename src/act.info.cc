@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/17 21:12:20 $
-*  $Revision: 1.150 $
+*  $Date: 2001/01/28 00:44:32 $
+*  $Revision: 1.151 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2510,8 +2510,8 @@ void do_spells(COMMAND_ARGS)
     int i;
     string_block sb;
     spell_info::iterator it;
-
-    sb.printf("     # %-25s  M  C  W  T Pa  D Ps  R  H\n\r", "Name");
+    // Bard column added - Smith
+    sb.printf("     # %-25s  M  C  W  T Pa  D Ps  R  H  B\n\r", "Name");
   
     for(i = 1, it = spell_info::begin() ; it != spell_info::end() ; ++it, ++i)
     {
@@ -2519,7 +2519,7 @@ void do_spells(COMMAND_ARGS)
 	
 	if(spell)
 	    sb.printf(
-"%-2.2s %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
+"%-2.2s %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
 		      spell->stype(), spell->skill, spell->name,
 		      spell->min_level[MAGE_LEVEL_IND],
 		      spell->min_level[CLERIC_LEVEL_IND], 
@@ -2529,7 +2529,8 @@ void do_spells(COMMAND_ARGS)
 		      spell->min_level[DRUID_LEVEL_IND],
 		      spell->min_level[PSI_LEVEL_IND],
 		      spell->min_level[RANGER_LEVEL_IND],
-		      spell->min_level[SHIFTER_LEVEL_IND]);
+		      spell->min_level[SHIFTER_LEVEL_IND],
+		      spell->min_level[BARD_LEVEL_IND]);
     }
 
     sb.page_string(ch);
