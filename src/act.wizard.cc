@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/05/05 02:44:41 $
-*  $Revision: 1.126 $
+*  $Date: 1998/05/31 03:51:30 $
+*  $Revision: 1.127 $
 ************************************************************************* */
 
 #include "config.h"
@@ -4073,7 +4073,7 @@ void do_skills(struct char_data *ch, char *argument, int cmd)
     spell_info* sinfo;
 
     argument = one_argument(argument, name);
-    argument = one_argument(argument, skill);
+    argument = get_quoted(argument, skill);
     argument = one_argument(argument, value);
 
     if(!name[0]) 
