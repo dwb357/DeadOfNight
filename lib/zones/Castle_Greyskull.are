@@ -168,15 +168,13 @@ L
 75
 #8002
 castle soirse key~
-a key ~
+a key~
 A large key with a dragon embazoned on it lies here.
 ~
 ~
 18 0 1 2147483648
 0 0 0 0
-1 0 0
-L
-1
+1 0 -1
 #8003
 zifnab's key~
 a small key~
@@ -1046,7 +1044,7 @@ Castle Greyskull~
 *
 M 0     8001     2     8004    ;Gate Guard
 E 1     8008     2     16    ;Wield Dragon Axe
-G 2     8002     1     8001    ;Give them the gate key
+G 2     8002     2          ;Give them the gate key
 M 0     8001     2     8004    ;Gate Guard
 E 1     8008     2     16    ;Wield Dragon Axe
 M 0     8000     6     8011    ;Moat Snake
@@ -1077,7 +1075,7 @@ M 0     8003     2     8007    ;Servant
 G 1     8004     4     8003    ;Give dried meat to the servant
 M 0     8004     2     8005    ;Maid
 X 0     8001     8032          ;remove the tome if it's there
-O 0     8001     100     8032    ;Tome of magic
+O 0     8001     10     8032    ;Tome of magic
 O 0     8004     4     8027    ;Stick of meat
 D 0     8004     0     2
 D 0     8005     2     2
