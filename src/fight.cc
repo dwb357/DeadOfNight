@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/18 06:42:24 $
-*  $Revision: 1.162 $
+*  $Date: 1998/11/18 19:18:47 $
+*  $Revision: 1.163 $
 */
 
 #include "config.h"
@@ -886,14 +886,35 @@ void make_corpse(struct char_data *ch)
     struct obj_data *money, *misc = NULL;
     object_event* event;
     char buf[MAX_INPUT_LENGTH];
-    int i, ADeadBody=FALSE;
+    int i;
   
     corpse = new obj_data;
   
     corpse->item_number = NOWHERE;
     corpse->in_room = NOWHERE;
   
-    if (!IS_NPC(ch) || (!IsUndead(ch) && !IsOoze(ch))) {
+    if (IsUndead(ch)) {
+	ss_free(corpse->name);
+	ss_free(corpse->description);
+	ss_free(corpse->short_description);
+      
+	corpse->name = ss_make("dust pile");
+	corpse->description = ss_make("A pile of dust is here.");
+	corpse->short_description = ss_make("a pile of dust");	   
+	corpse->weight = 1;
+    } else if (IsOoze(ch)) {
+	ss_free(corpse->name);
+	ss_free(corpse->description);
+	ss_free(corpse->short_description);
+      
+	corpse->name = ss_make("slime slimey ooze");
+	corpse->description = ss_make("A strange slimey ooze covers the ground.");
+	corpse->short_description = ss_make("a pile of goopy ooze");
+
+	corpse->weight = 1;
+    }
+    else
+    {
 	ss_free(corpse->name);
 	ss_free(corpse->description);
 	ss_free(corpse->short_description);
@@ -907,25 +928,9 @@ void make_corpse(struct char_data *ch)
 	sprintf(buf, "the corpse of %s", GET_NAME(ch));
 	corpse->short_description = ss_make(buf);
     
-	ADeadBody = TRUE;
+	corpse->weight = GET_WEIGHT(ch);
 
 	corpse->char_name = ss_share(ch->name);
-    } else if (IsUndead(ch)) {
-	ss_free(corpse->name);
-	ss_free(corpse->description);
-	ss_free(corpse->short_description);
-      
-	corpse->name = ss_make("dust pile");
-	corpse->description = ss_make("A pile of dust is here.");
-	corpse->short_description = ss_make("a pile of dust");	   
-    } else if (IsOoze(ch)) {
-	ss_free(corpse->name);
-	ss_free(corpse->description);
-	ss_free(corpse->short_description);
-      
-	corpse->name = ss_make("slime slimey ooze");
-	corpse->description = ss_make("A strange slimey ooze covers the ground.");
-	corpse->short_description = ss_make("a pile of goopy ooze");
     }
   
     if(GET_GOLD(ch)>0 &&
@@ -942,7 +947,6 @@ void make_corpse(struct char_data *ch)
     corpse->wear_flags = ITEM_TAKE;
     corpse->value[0] = 0;	/* You can't store stuff in a corpse */
     corpse->value[3] = 1;	/* corpse identifyer */
-    corpse->weight = ADeadBody ? GET_WEIGHT(ch) : 1;
     corpse->cost_per_day = -1;
     if (IS_NPC(ch))
 	corpse->timer = MAX_NPC_CORPSE_TIME;
