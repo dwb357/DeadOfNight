@@ -300,7 +300,7 @@ void whod_loop(void)
 	    print_log("WHO request from %s served.", hostname);
 
 	    sb.printf("\n\r");
-	    sb.center("***  Active players on %s" MUDNAME, 78);
+	    sb.center("***  Active players on " MUDNAME, 78);
 	    sb.printf("\n\r");
 	    sb.printf("\n\r");
 
@@ -308,7 +308,7 @@ void whod_loop(void)
 		if(!IS_PC(ch))
 		    continue;
 
-		if(!DISPLAY_LINKDEAD && (NULL == ch->desc))
+		if(!DISPLAY_LINKDEAD && (0 == ch->desc))
 		    continue;
 
 		if((GET_TRUST(ch) > 0) &&
