@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/02/16 08:16:09 $
-*  $Revision: 1.11 $
+*  $Date: 1998/03/19 21:26:40 $
+*  $Revision: 1.12 $
  */
 
 #include "config.h"
@@ -23,9 +23,10 @@
 int NewSkillSave(struct char_data* ch, struct char_data* vic,
 		 int skillNo, int extraMods, long immunes)
 {
-    int chance, skill = 0, tries = 0;
+    int skill = 0, tries = 0;
     int	succ = FALSE;
- 
+    double chance;
+
     if(IsImmune(vic, immunes))	/* if victim is immune don't bother */
       return TRUE;		/* with anything more... */	
     
@@ -33,11 +34,15 @@ int NewSkillSave(struct char_data* ch, struct char_data* vic,
       return TRUE;		/* if they don't have the skill yet */
 				/* they automatically fail */
 
-    chance = 50 - extraMods * 5 +
-	(5 * (GET_MAX_LEVEL(ch) - GET_MAX_LEVEL(vic)) / 2);
+    chance = 50. - extraMods * -5.;
+    if(GET_MAX_LEVEL(ch) > GET_MAX_LEVEL(vic))
+	chance += 2.5 * (GET_MAX_LEVEL(ch) - GET_MAX_LEVEL(vic));
+    else
+	chance += 5 * (GET_MAX_LEVEL(ch) - GET_MAX_LEVEL(vic));
+
     if(skillNo)
-	chance = chance * ch->skills[skillNo].learned / 100;
-    chance = bound(10, 100 - chance, 90);
+	chance = chance * ch->skills[skillNo].learned / 100.;
+    chance = bound(1., 100. - chance, 90.);
     
     tries = 1;
     if(immunes && IsResist(vic, immunes))
@@ -54,13 +59,13 @@ int NewSkillSave(struct char_data* ch, struct char_data* vic,
 	}
     }
 
-#if 0
+#if 1
     print_slog("NS: %20.20s(%2d) %20.20s(%2d) %10.10s(%2d) %2d %s",
 	       GET_NAME(ch), GET_MAX_LEVEL(ch),
 	       GET_NAME(vic), GET_MAX_LEVEL(vic),
 	       skillNo ? spell_name(skillNo) : "general",
 	       skillNo ? ch->skills[skillNo].learned : 0,
-	       chance, succ ? "S" : "F");
+	       (int) chance, succ ? "S" : "F");
 #endif
 
     return succ;
