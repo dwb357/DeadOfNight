@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/03/09 05:55:12 $
-*  $Revision: 1.7 $
+*  $Date: 1996/03/19 23:43:07 $
+*  $Revision: 1.8 $
 */
 
 #ifndef VNUM_H
@@ -72,9 +72,9 @@
 #define Dump			3780
 #define Ivory_Gate		1173
 
-#define SWORD_ANCIENTS 25000
+#define SWORD_ANCIENTS 		5501
 
-#define ONE_RING 1105
+#define ONE_RING		4154
 
 /* lattimore */
 #undef	LATTIMORE
@@ -90,6 +90,8 @@
 #endif
 
 /* trogolodytes */
+#undef TROG_SHAMAN
+#ifdef TROG_SHAMAN
 #define DEITY 21124
 #define DEITY_NAME "golgar"
 #define SHAMAN_NAME "shaman"
@@ -100,6 +102,8 @@
 #define GhostLieutenant 21139
 
 #define Necklace 21122
+
+#endif
 
 #define	ROOM_NULL		0
 #define	ROOM_VOID      		1
@@ -179,9 +183,9 @@
 #define	OBJ_LOAF		1108
 #define	OBJ_BISCUIT		1109
 
-#define	ROOM_ASTRAL_ENTRY 7601
-#define GUARD_HALL 3007
+#define GUARD_HALL		3707
 
+#define	ROOM_ASTRAL_ENTRY 7601
 #define FIRST_POOL_MOB 7600 
 
 #endif
