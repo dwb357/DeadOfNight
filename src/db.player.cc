@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/03/31 03:39:09 $
-*  $Revision: 1.37 $
+*  $Date: 1996/04/01 01:16:24 $
+*  $Revision: 1.38 $
  */
 
 
@@ -42,7 +42,7 @@
 #include "timers.h"
 #include "periodic.h"
 
-#define PLAYER_VERSION		5
+#define PLAYER_VERSION		6
 #define TANNED_GEAR_WEAPON      6648
 #define BOWYERY_WEAPON          6657
 #define FLETCHERY_ARROW         6659
@@ -437,28 +437,41 @@ int putsstring(const sstring_t* string, FILE* fp)
 	return putbyte(0, fp);
 
     len = ss_length(string);
-    
-    return (putbyte(len, fp) ||
-	    (fwrite(ss_data(string), sizeof(char), len, fp) != len));
+
+    if(len > 254)
+	return (putbyte(255, fp) ||
+		putword(len, fp) ||
+		fwrite(ss_data(string), sizeof(char), len, fp) != len);
+    else
+	return (putbyte(len, fp) ||
+		(fwrite(ss_data(string), sizeof(char), len, fp) != len));
 }
 
 int getsstring(sstring_t** string, FILE* fp)
 {
-    unsigned char len;
-    char	buf[256];
-    
+    uword	len;
+    unsigned char data;
+    sstring_t*	str;
+
     if(*string)
 	ss_free(*string);
     
-    if(getbyte(&len, fp))
+    if(getbyte(&data, fp))
 	return 1;
 
-    if(fread(buf, 1, len, fp) != len)
-	return 1;
-    buf[len] = 0;
+    if(file_version > 5 && data == 255)
+    {
+	if(getword(&len, fp))
+	    return 1;
+    }
+    else
+	len = data;
     
-    *string = ss_make(buf);
-
+    str = ss_empty(len);
+    
+    if(fread(ss_data(str), 1, len, fp) != len)
+	return 1;
+    
     return 0;
 }
 
@@ -472,16 +485,31 @@ int putstring(const char* string, FILE* fp)
     
     len = strlen(string);
     
-    return (putbyte(len, fp) ||
-	    (fwrite(string, sizeof(char), len, fp) != len));
+
+    if(len > 254)
+	return (putbyte(255, fp) ||
+		putword(len, fp) ||
+		fwrite(string, sizeof(char), len, fp) != len);
+    else
+	return (putbyte(len, fp) ||
+		(fwrite(string, sizeof(char), len, fp) != len));
 }
 
 int getstring(char** string, FILE* fp)
 {
-    unsigned char	len;
+    uword		len;
+    ubyte		data;
     
-    if(getbyte(&len, fp))
+    if(getbyte(&data, fp))
 	return 1;
+
+    if(file_version > 5 && data == 255)
+    {
+	if(getword(&len, fp))
+	    return 1;
+    }
+    else
+	len = data;
 
     if(len == 0)
     {
