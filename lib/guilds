@@ -42,3 +42,15 @@ create CGuild
 	level	6
 	abbrev	"Mag"
 end
+create CGuild
+	number	7
+	name	"Black Hand"
+	master	"Dalamar"
+	sponsor	"Sensi"
+	entry	"29"
+	max	11
+	enlist  9
+        eject	7
+	level	9
+	abbrev	"   "
+end
