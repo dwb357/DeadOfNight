@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:17 $
-*  $Revision: 1.1.4.2 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:11 $
+*  $Revision: 1.2 $
 */
 
 #include "system.h"
@@ -491,7 +491,15 @@ void game_loop(int s) {
                         point->input_fun = NULL;
                         f(tmp_char, comm);
                     } else if (tmp_char){
-                        ring_log(0, "do command: %s: %s\n", STATE_NAME(point), comm);
+			char_data*	ch = (0 != point) ?
+			    FindChar(point->character) : 0;
+			const char*	name = (0 != ch && 0 != ch->name) ?
+			    GET_IDENT(ch) : "<unnamed>";
+			int		room = (0 != ch) ? ch->in_room : -1;
+
+                        ring_log(0, "do command: %s (room#%d): %s\n",
+				 name, room, comm);
+
                         command_interpreter(tmp_char, comm, 1);
                     }
                 } else {
