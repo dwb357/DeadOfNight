@@ -1306,6 +1306,22 @@ P
 caster_for_hire
 P
 generic_cleric
+#7619
+knight mystic~
+a mystic knight~
+A Mystic Knight in gleaming armor stands on guard.~
+A large knight stands at attention here, carefully inspecting everyone as
+they walk by.  His armor, covered in the markings of the Mystics, sparkle
+in the sunlight.  His hand remains close to his sword, prepared for
+action at any moment.~
+0 0 1000 A 6
+80 -59 -59 80d8+4518 8d8+44
+0 0
+7 7 1
+P
+blocker clan south mystic
+P
+generic_paladin
 #OBJECTS
 #7600
 solarian key tiny~
@@ -1777,6 +1793,7 @@ O 0 7608 1 7609		zha atm machine
 * mystics
 O 0 7609 1 7612		mystic fountain
 O 0 7610 1 7616		mystic atm machine
+M 0 7619 1 7611		mystic guard
 * diablos
 M 0 7606 1 7627
 M 0 7607 1 7622
