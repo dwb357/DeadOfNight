@@ -856,10 +856,10 @@ See Also: TOHIT, DAMAGE, RESISTANCES, IMMUNITIES, ARMOR CLASS,
                    SAVING THROWS, ALIGNMENT, WISDOM, INTELLIGENCE, 
                    DEXTERITY, CONSTITUTION, LEVELS
 #
-"PICK"
+"PICK" "PICK LOCK"
 Type:   skill
-Class:  thief
-Level:  3
+Class:  thief/bard
+Level:  3/33
 Syntax: pick <object|direction>
 
   Picking locks enables a thief to open objects or doors without the
@@ -1954,8 +1954,8 @@ See Also: SCORE, ATTRIBUTE
 #
 "DODGE"
 Type:   skill
-Class:  warrior/thief/paladin/ranger
-Level:  4/7/8/8
+Class:  warrior/thief/paladin/ranger/bard
+Level:  4/7/8/8/15
 Syntax: automatic
 
   Practicing this skill enables you to passively dodge blows in combat
@@ -2061,8 +2061,8 @@ See Also: GRAB, RESTRICTIONS, LEVELS, IDENTIFY
 #
 "DISARM"
 Type:   skill
-Class:  warrior/thief/paladin/ranger
-Level:  10/15/10/15
+Class:  warrior/thief/paladin/ranger/bard
+Level:  10/15/10/15/63
 Move:   10
 Syntax: disarm [<victim>]
 
@@ -2075,8 +2075,8 @@ level, and your dexterity.
 #
 "TRACK"
 Type:   skill
-Class:  warrior/thief/paladin/ranger/druid
-Level:  15/10/15/10/18
+Class:  warrior/thief/paladin/ranger/druid/bard
+Level:  15/10/15/10/18/43
 Syntax: track <target>
 
   This will let you track down a player or mobile that is in the area.
@@ -5072,8 +5072,8 @@ combat.
 #
 "SEARCH"
 Type:   skill
-Class:  thief
-Level:  22
+Class:  thief/bard
+Level:  22/41
 Mana:   10
 Syntax: search [<direction | object>]
 
