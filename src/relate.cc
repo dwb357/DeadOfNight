@@ -425,6 +425,13 @@ void queue_mobile_activity(struct char_data* mob)
     char*	mesg = NULL;
     char	buf[256];
     
+    /* if we're a pc, don't bother */
+    if(IS_PC(mob)) 
+    {
+	cancel_mobile_activity(mob);
+	return;
+    }
+
     /* if time isn't needed, or is no longer needed, cancel
        any pending activity */
     if((when = next_mobile_activity(mob)) < 0)
