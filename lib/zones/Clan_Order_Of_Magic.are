@@ -483,7 +483,7 @@ back corner is a straw bed laid upon the floor.  A small glowing mesphit
 sleeps, perched atop the rafters.  The only exit from the chamber is to
 the south.
 ~
-0 3592 0
+0 520 0
 D2
 
 ~
@@ -502,7 +502,7 @@ is a rocking chair.  In the northeastern corner of the room, behind a
 thick velvet curtain, is a bed covered in furs.  To the west is a solid
 wooden door.
 ~
-0 2568 0
+0 520 0
 D3
 
 ~
@@ -522,7 +522,7 @@ ignore the neutral and amuse the good.  The pixies appear to be sorting
 the tomes into a certain order while providing ample light at the same
 time.  The only exit to this room is through an arched exit to the north.
 ~
-0 68104 0
+0 520 0
 D0
 
 ~
@@ -539,7 +539,7 @@ row of books that range in all sizes and colors.  The light comes from
 several orbs lazily moving in a circular pattern along the ceiling.  The
 only visible exit is through an oaken door to the east.
 ~
-0 2568 0
+0 520 0
 D1
 
 ~
@@ -600,7 +600,7 @@ Leaning against the eastern wall is a staff with a ball of swirling magic
 hovering atop.  The archway to the south leads back to the main
 staircase.
 ~
-0 2568 0
+0 520 0
 D2
 
 ~
@@ -618,7 +618,7 @@ There is a comfortable bed in the northeastern corner, partially shrouded
 by a silk curtain.  The archway to the west leads back to the main
 staircase.
 ~
-0 2568 0
+0 520 0
 D3
 
 ~
@@ -636,7 +636,7 @@ northeastern corner, partially shrouded by a silk curtain.  In the
 southwestern corner is a black mahogany cabinet.  The archway to the
 north leads back to the main staircase.
 ~
-0 2568 0
+0 520 0
 D0
 
 ~
@@ -656,7 +656,7 @@ partially shrouded by a silk curtain.  Leaning against the northern wall,
 next to the bed, is a walking staff.  The archway to the east leads back
 to the main staircase.
 ~
-0 2568 0
+0 520 0
 D1
 
 ~
@@ -746,7 +746,7 @@ The room is lit with oil lamps that hang from the walls and ceiling.
 There is a sign on the northern wall warning about the dangers of
 drinking and flying.
 ~
-0 2568 0
+0 520 0
 D1
 
 ~
@@ -761,7 +761,7 @@ breathtaking landscapes.  This room is brightly lit with oil lamps that
 hang on the wall.  To the west is the bar, to the east is the
 receptionist.
 ~
-0 2568 0
+0 520 0
 D2
 ~
 ~
@@ -785,7 +785,7 @@ stand to be whisked off to their rooms.  There are more portals on the
 northern wall, however, in stead of showing nice scenery, they show
 images of very comfortable stately rooms.  The inn continues to the west.
 ~
-0 2616 0
+0 536 0
 D3
 
 ~
@@ -850,7 +850,7 @@ with stone slates as pages.  The walls are covered from floor to ceiling
 with books, with the exception of the middle of the northern wall where
 there is a large message board.  The library continues to the south.
 ~
-0 2568 0
+0 520 0
 D2
 
 ~
@@ -868,7 +868,7 @@ sign on the eastern wall, amid the books, reading:
 The ceiling of this room is giving off an odd glow, effectively lighting
 this room.  There is an arched exit to the west.
 ~
-0 2568 0
+0 520 0
 D3
 
 ~
@@ -894,7 +894,7 @@ ceiling with books, with the exception of the middle of the southern wall
 where there is a large message board.  The library continues to the
 north.
 ~
-0 2568 0
+0 520 0
 D0
 
 ~
@@ -957,7 +957,7 @@ Magi Supplies~
 of all shapes and sizes.  To light the room there is a small glowing orb
 fastened to the ceiling.  The room continues to the west.
 ~
-0 2568 0
+0 520 0
 D3
 
 ~
@@ -972,7 +972,7 @@ Magi Supplies~
 sign on the southern wall with a shop picture and an arrow west, Also one
 with a junk symbol and an arrow pointing east.
 ~
-0 2568 0
+0 520 0
 D0
 
 ~
@@ -997,7 +997,7 @@ yellow robe, a spell component pouch, a scrying stone, and a leather
 bound book.  This room is lit with one small glowing orb fastened to the
 ceiling.
 ~
-0 512 0
+0 520 0
 D1
 
 ~
@@ -1063,7 +1063,7 @@ There are vines crawling up the walls in this area as well giving a very
 refreshing nature oriented area.  The light in this room comes from light
 flowers blooming on the ceiling.
 ~
-0 2568 0
+0 520 0
 D0
 
 ~
@@ -1078,7 +1078,7 @@ potions seem to be winning out.  The floor is a solid, smooth marble in
 this area, and there are some benches along the western wall.  There is
 an archway to the east.
 ~
-0 2568 0
+0 520 0
 D1
 
 ~
@@ -1103,7 +1103,7 @@ boil releasing mind altering scents.  The walls are also covered in
 carpets, providing a cozy atmosphere.  The light in this room comes from
 orbs of light that casually float around the room at hip level.
 ~
-0 35336 0
+0 33288 0
 D2
 
 ~
@@ -2227,7 +2227,7 @@ is covered in a forest of seaweed.  The seaweed is many different colors
 including red, green, black and orange.  There is a very tall structure
 up ahead, shrouded at its base in seaweed.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D0
 
 ~
@@ -2246,7 +2246,7 @@ very smooth stone, there is no visible exit off this room aside from the
 one to the north.  Above the archway to the north is a golden engraved
 sign reading: "Thank you for visiting The Tower of High Wizardry"
 ~
-0 2560 9 0 0
+0 520 9 0 0
 D0
 
 ~
@@ -2265,7 +2265,7 @@ close without actually coming into the path.  The path itself has once
 again turned to sand.  There is a little hole in the middle of the path,
 as if a stone was missing.
 ~
-0 2592 9 0 0
+0 520 9 0 0
 D1
 
 ~
@@ -2289,7 +2289,7 @@ deep plush and vividly green.  Just off the path, before the greenery,
 there are two ivory statues; in the center rests a bench made of marble. 
 To the east there is an opening in the structure.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D2
 
 ~
@@ -2307,7 +2307,7 @@ Along an Obscure Structure~
 gemstones and bitsa of coral.  Off to the side is a large patch of very
 low seaweed.  Amid the seaweed is a little clump of eggs.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D0
 
 ~
@@ -2327,7 +2327,7 @@ trail.  Amongst the sand are seashells of various size and shapes.  The
 colors of the coral reef contrast nicely against the plant life surround
 them.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D1
 
 ~
@@ -2346,7 +2346,7 @@ from the current of water flowing harshly against it.  The seaweed grows
 uncontrollably along this trail.  There is a bare patch, revealing smooth
 crystal rocks on the ground.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D0
 
 ~
@@ -2365,7 +2365,7 @@ long row of stones neatly surrounds the sides.  Green fern-like plants
 have grown around and between the stones.  Off to the west is a pedestal,
 upon which is a female mindflayer holding a fish and a coldball.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D0
 
 ~
@@ -2384,7 +2384,7 @@ back and forth with the water flow.  Little fish swim around, feeding on
 the foliage.  Huge mounds of coral decorate the edges of this road
 nicely.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D3
 
 ~
@@ -2403,7 +2403,7 @@ seaweed grows uncontrollably, and is only limited by the stones that form
 the pathway.  Little fish seem to have found a calm place under a
 partially uplifted stone next to the round structure.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D0
 
 ~
@@ -2422,7 +2422,7 @@ sand.  It is surrounded by coral of many different colors that seems to
 glimmer in the light that reaches to these depths.  The structure is
 round, and the path goes northeast and northwest around the structure.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D3
 
 ~
@@ -2446,7 +2446,7 @@ seaweed grows uncontrollably, and is only limited by the stones that form
 the pathway.  Little fish seem to have found a calm place under a
 partially uplifted stone next to the round structure.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D3
 
 ~
@@ -2465,7 +2465,7 @@ back and forth with the water flow.  Little fish swim around, feeding on
 the foliage.  Huge mounds of coral decorate the edges of this road
 nicely.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D2
 
 ~
@@ -2485,7 +2485,7 @@ fern-like plants have grown around and between the stones.  Off to the
 east is a pedestal, upon which is a male mindflayer holding a staff and
 an acidball.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D3
 
 ~
@@ -2504,7 +2504,7 @@ from the current of water flowing harshly against it.  The seaweed grows
 uncontrollably along this trail.  There is a bare patch, revealing smooth
 crystal rocks on the ground.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D2
 
 ~
@@ -2523,7 +2523,7 @@ bone colored sand.  Deep, dense foliage covers the sides of this trail.
 Amongst the sand are seashells of various size and shapes.  The colors of
 the coral reef contrast nicely against the plant life surrounding them.
 ~
-0 2592 9 0 0
+0 512 9 0 0
 D2
 
 ~
@@ -2541,7 +2541,7 @@ Along an Obscure Structure~
 gemstones and bits of coral.  Off to the side is a large patch of very
 low seaweed.  Amid the seaweed is a little clump of eggs.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D1
 
 ~
@@ -2560,7 +2560,7 @@ deep plush and vividly green.  Just off the path, before the greenery,
 there are two ivory statues; in the center rests a bench made of marble. 
 To the west there is an opening in the structure.
 ~
-0 2560 9 0 0
+0 512 9 0 0
 D2
 
 ~
@@ -2782,6 +2782,6 @@ D 0     30501     3     1
 D 0     30505     1     1
 D 0     30501     2     1
 D 0     30504     0     1
-D 0     30581     4     1    Secret door up to 31312 (Dragon Sea)
+D 0     30581     4     1    Secret door up to 31312 .. intra-zone doors are bad
 L 0     30515     9999
 S
