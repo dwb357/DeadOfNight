@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1996/11/20 00:33:53 $
-*  $Revision: 1.7 $
+*  $Date: 1997/03/31 06:10:38 $
+*  $Revision: 1.8 $
 */
 #include "config.h"
 
@@ -266,14 +266,16 @@ int attack_convict(struct char_data* ch)
 
     for(targ = rp->people ; targ ; targ = nch)
     {
+	char*	why = 0;
+
 	nch = targ->next_in_room;
 
-	if(IS_SET(targ->flags, PLR_PKILLER))
+        if(IS_SET(targ->flags, PLR_LOSER))
 	{
-	    act("$n screams 'Murder! Scum of the earth!'",
-		FALSE, ch, NULL, targ, TO_ROOM);
+            why = "$n says 'You LOSER! You don't deserve to liiive!'";
 	start_fighting:
 	    if(!IS_SET(rp->room_flags, PEACEFUL)) {
+		act(why, FALSE, ch, NULL, targ, TO_ROOM);
 		hit(ch, targ, TYPE_UNDEFINED);
 		return TRUE;
 	    }
@@ -285,16 +287,14 @@ int attack_convict(struct char_data* ch)
 		    FALSE, ch, NULL, targ, TO_VICT);
 	    }
 	}
-        if(IS_SET(targ->flags, PLR_THIEF))
+	else if(IS_SET(targ->flags, PLR_PKILLER))
 	{
-            act("$n screams 'You pathetic thieving scumbag!'",
-                 FALSE, ch, NULL, targ, TO_ROOM);
+	    why = "$n screams 'Murder! Scum of the earth!'";
 	    goto start_fighting;
 	}
-        if(IS_SET(targ->flags, PLR_LOSER))
+        else if(IS_SET(targ->flags, PLR_THIEF))
 	{
-            act("$n says 'You LOSER! You don't deserve to liiive!'",
-                 FALSE, ch, NULL, targ, TO_ROOM);
+            why = "$n screams 'You pathetic thieving scumbag!'";
 	    goto start_fighting;
 	}
     }
