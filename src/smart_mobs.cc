@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1997/03/07 07:16:40 $
-*  $Revision: 1.10 $
+*  $Author: dwb $
+*  $Date: 1998/07/15 21:06:13 $
+*  $Revision: 1.11 $
 */
 #include "config.h"
 #include "structs.h"
@@ -214,8 +214,8 @@ int generic_cleric(struct char_data *targ, struct char_data *ch,
     static int fight[][MAX_SET_SIZE] = { 
 	{SPELL_POISON_GAS, 0},
 	{SPELL_HARMFUL_TOUCH, SPELL_WITHER, SPELL_RUPTURE, SPELL_IMPLODE,
-	 SPELL_DISINTEGRATE, SPELL_HEAL, 0}, 
-	{SPELL_PARALYSIS, SPELL_WEAKNESS, SPELL_BLINDNESS, SPELL_POISON,
+	 SPELL_DISINTEGRATE, SPELL_HEAL, SPELL_PARALYSIS, 0}, 
+	{SPELL_WEAKNESS, SPELL_BLINDNESS, SPELL_POISON,
 	 SPELL_CURSE, 0},
 	{0}
     };
@@ -319,7 +319,8 @@ int generic_ranger(struct char_data *targ, struct char_data *ch,
 		   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static int fight[][MAX_SET_SIZE] = {
-	{SKILL_THRUST, SKILL_KICK, SPELL_WEB, SPELL_FAERIE_FIRE, 0},
+	{SKILL_STUN, 0},
+	{SKILL_THRUST, SPELL_WEB, SPELL_FAERIE_FIRE, 0},
 	{0}
     };
     static int peace[][MAX_SET_SIZE] = {

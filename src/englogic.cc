@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/15 21:06:12 $
-*  $Revision: 1.19 $
+*  $Date: 1998/08/02 21:12:25 $
+*  $Revision: 1.20 $
 */
 
 #include "config.h"
@@ -340,7 +340,7 @@ int logic_paralyze (struct char_data *ch, struct char_data *vict)
    if (IS_AFFECTED(vict, AFF_PARALYSIS) ||
       (GET_MAX_LEVEL(ch)+3)<GET_MAX_LEVEL(vict))
       return (0);
-   return (logic_saves(vict, SAVING_PARA, IMM_HOLD));
+   return (logic_new_skill_saves(ch, vict, SKILL_STUN, 0, IMM_HOLD));   
 }
 
 int logic_fear (struct char_data *ch, struct char_data *vict)
