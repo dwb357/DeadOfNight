@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/23 23:41:01 $
-*  $Revision: 1.178 $
+*  $Date: 1999/01/25 03:41:17 $
+*  $Revision: 1.179 $
 */
 
 #include "config.h"
@@ -1147,6 +1147,9 @@ void raw_kill(char_data *ch)
 	END;
     }
     
+    // prevent removing +HP EQ from killing them again
+    GET_HIT(ch) = 1;
+
     // make the corpse and stuff it with all our belongings
     make_corpse(ch);
 
