@@ -1502,7 +1502,7 @@ int SaveChar(char_data* ch, int in_room)
     char *name;
     int hit, mana, move, old_room;
 
-    if(!IS_PC(ch))
+    if(!IS_PC(ch) || !ch->is_modified())
         return 1;
 
     rch = real_character(ch);
@@ -1613,6 +1613,8 @@ int SaveChar(char_data* ch, int in_room)
     ch->hit = hit;
     ch->move = move;
     ch->mana = mana;
+
+    ch->clr_modified();
 
     return status;
 }

@@ -1117,8 +1117,7 @@ void raw_kill(char_data *ch) {
         REMOVE_BIT(ch->mob_act, ACT_PATTACK);
 
         // and finally save them to avoid duplication issues
-	OfferChar(ch, AUTO_RENT);
-        SaveChar(ch, AUTO_RENT);
+	ch->set_modified();
     } else
         extract_char(ch);
 }

@@ -1072,3 +1072,14 @@ DOMElement* obj_affected_type::buildDOM(DOMDocument* doc)
    
     return obj;
 }
+
+void obj_data::set_modified(void)
+{
+    char_data*	ch;
+
+    if(carried_by && (0 != (ch = FindChar(carried_by))))
+	ch->set_modified();
+
+    if(equipped_by && (0 != (ch = FindChar(equipped_by))))
+	ch->set_modified();
+}

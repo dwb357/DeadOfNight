@@ -214,8 +214,8 @@ void do_quit(COMMAND_ARGS) {
 
     StuffToRoom(ch, ch->in_room);
 
+    ch->set_modified();
     OfferChar(ch, AUTO_RENT);
-
     if(SaveChar(ch, AUTO_RENT)) {
         send_to_char("!!! SAVE FAILED !!!\n\r", ch);
         return;
@@ -244,11 +244,16 @@ void do_save(COMMAND_ARGS) {
 
     equip_align_update(ch);
 
+    if(!ch->is_modified())
+    {
+	send_to_char("Don't be annoying.\n\r", ch);
+	return;
+    }
+
     if(cmd != cmd_fake)
         send_to_char("Saving.\n\r", ch);
 
     OfferChar(ch, CRASH_RENT);
-
     if(SaveChar(ch, CRASH_RENT) && (cmd!=cmd_fake))
         send_to_char("!!!SAVE FAILED!!!\n\r", ch);
 }

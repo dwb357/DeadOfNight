@@ -49,6 +49,8 @@ void obj_to_obj(obj_data *obj, obj_data *obj_to) {
 
     if(obj->loader.length() == 0)
         obj->loader = obj_to->loader;
+
+    obj->set_modified();
 }
 
 
@@ -58,8 +60,11 @@ void obj_from_obj(obj_data *obj) {
 
     assert(!obj->carried_by && !obj->equipped_by && obj->in_room == NOWHERE);
 
+    obj->set_modified();
+
     obj_data* container;
     if ((container = FindObject(obj->in_obj))) {
+
         obj_from = container;
         obj_from->contains.erase(obj->Ident());
 
@@ -197,6 +202,8 @@ void raw_equip(char_data* ch, obj_data* obj, int pos)
 
     if(!obj->loader)
         obj->loader = real_character(ch)->name;
+
+    obj->set_modified();
 }
 
 obj_data *unequip_char(char_data *ch, int pos)
@@ -215,6 +222,8 @@ obj_data *unequip_char(char_data *ch, int pos)
 		  GET_NAME(ch).c_str(),pos);
         return NULL;
     }
+
+    obj->set_modified();
 
     enable_affects(ch, false);
 
@@ -442,6 +451,8 @@ void obj_to_char(obj_data *object, char_data *ch) {
 
     if(object->loader.length() == 0)
         object->loader = real_character(ch)->name;
+
+    object->set_modified();
 }
 
 
@@ -453,6 +464,8 @@ void obj_from_char(obj_data *object) {
     }
 
     char_data* carrier = FindChar(object->carried_by);
+
+    object->set_modified();
 
     if (!carrier) {
         print_log("%s object is not carried by anyone",OBJ_NAME(object).c_str());

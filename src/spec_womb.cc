@@ -346,8 +346,7 @@ void womb_done(char_data* ch, const char* cmd) {
             print_ch(ch,
                      "You've been granted %ld exp, go to your guild and gain\n\r", GET_EXP(ch));
 
-	OfferChar(ch, AUTO_RENT);
-        SaveChar(ch, AUTO_RENT);
+	ch->set_modified();
 
         char_to_world(ch);
         char_to_room(ch, ROOM_PORTAL);

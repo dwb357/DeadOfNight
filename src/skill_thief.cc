@@ -661,10 +661,6 @@ void do_steal(COMMAND_ARGS) {
                 obj=unequip_char(victim, LOADED);
                 obj_to_char(obj, ch);
             }
-            if(NODUPLICATES) {
-                do_save(ch, "", cmd_fake);
-                do_save(victim, "", cmd_fake);
-            }
         }
     } else {
         /* Steal some gold coins */
@@ -672,6 +668,8 @@ void do_steal(COMMAND_ARGS) {
         if (gold > 0) {
             GET_GOLD(ch) += gold;
             GET_GOLD(victim) -= gold;
+	    ch->set_modified();
+	    victim->set_modified();
             print_ch(ch, "Bingo! You got %d gold coins.\n\r", gold);
         } else {
             send_to_char("You couldn't get any gold...\n\r", ch);

@@ -866,8 +866,7 @@ void enter_game(descriptor_data* d, int to_room) {
     }
 
     /* save to make sure everything's still consistent */
-    OfferChar(ch, AUTO_RENT);
-    SaveChar(ch, AUTO_RENT);
+    ch->set_modified();
 
     char_to_world(ch);
 

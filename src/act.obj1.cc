@@ -97,6 +97,8 @@ bool get(char_data *ch,
                       GET_REAL_NAME(ch).c_str(),obj_object->value[0]);
         }
 
+	ch->set_modified();
+
         extract_obj(obj_object);
     }
     return true;
@@ -478,6 +480,7 @@ void do_drop(COMMAND_ARGS) {
         tmp = create_money(amount);
         obj_to_room(tmp,ch->in_room);
         GET_GOLD(ch)-=amount;
+	ch->set_modified();
         return;
     }
 
@@ -489,9 +492,6 @@ void do_drop(COMMAND_ARGS) {
                 OBJ_IN_GDLIST(tmp2, ch->carrying) {
                     drop_object(ch, tmp2, false);
                 } END;
-
-                if(NODUPLICATES)
-                    do_save(ch, "", cmd_fake);
             }
         } else {
             /* &&&&&& */
@@ -519,8 +519,6 @@ void do_drop(COMMAND_ARGS) {
                 if (num > 0)
                     num--;
             }
-            if(NODUPLICATES)
-                do_save(ch, "", cmd_fake);
         }
     } else {
         send_to_char("Drop what?\n\r", ch);
@@ -611,8 +609,6 @@ void do_put(COMMAND_ARGS) {
                 }
                 num--;
             }
-            if(NODUPLICATES)
-                do_save(ch, "", cmd_fake);
         }
     }
 }
@@ -844,8 +840,8 @@ void do_give(COMMAND_ARGS) {
 
             OccurToMob(vict, ch, occurPay, cmd_fake, (const char*) amount);
 
-	    OfferChar(ch, AUTO_RENT);
-            SaveChar(ch, AUTO_RENT);
+	    ch->set_modified();
+	    vict->set_modified();
 
             if ((GET_GOLD(vict) >= 500000) &&
                     (amount > 100000) &&
@@ -915,11 +911,6 @@ void do_give(COMMAND_ARGS) {
 
         if(!found)
             send_to_char("You do not seem to have that.\n\r", ch);
-
-        if(NODUPLICATES) {
-            do_save(ch, "", cmd_fake);
-            do_save(vict, "", cmd_fake);
-        }
     }
 }
 

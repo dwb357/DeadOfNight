@@ -361,6 +361,8 @@ public:
 
     vector<SpecialProc>	specials;
 
+    void		set_modified(void);
+
 private:
     void clear(void);
 };
@@ -687,8 +689,13 @@ public:
 
     sstring_t			notes;
 
+    bool			is_modified(void) const;
+    void			set_modified(void);
+    void			clr_modified(void);
+
 private:
     void clear(void);
+    bool			modified;
 };
 
 

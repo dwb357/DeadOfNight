@@ -569,8 +569,7 @@ bool atm_machine(SPEC_OBJ_ARGS) {
             GET_GOLD(ch) = GET_GOLD(ch) - money;
             GET_BANK(ch) = GET_BANK(ch) + money;
             print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
-	    OfferChar(ch, AUTO_RENT);
-            SaveChar(ch, AUTO_RENT);
+	    ch->set_modified();
         }
         break;
 

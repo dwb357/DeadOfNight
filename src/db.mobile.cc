@@ -1393,3 +1393,18 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 
     return element;
 }
+
+bool char_data::is_modified(void) const
+{
+    return modified;
+}
+
+void char_data::set_modified(void)
+{
+    modified = true;
+}
+
+void char_data::clr_modified(void)
+{
+    modified = false;
+}

@@ -267,6 +267,7 @@ public:
         if(!IS_GOD(ch))
             ch->hometown = ch->in_room;
 
+	ch->set_modified();
         if(SaveChar(ch, ch->in_room))
             return true;
 
@@ -493,6 +494,7 @@ public:
             if(!IS_GOD(ch))
                 ch->hometown = ch->in_room;
 
+	    ch->set_modified();
             if(SaveChar(ch, ch->in_room))
                 return true;
 
@@ -554,6 +556,7 @@ public:
             if(!IS_GOD(ch))
                 ch->hometown = ch->in_room;
 
+	    ch->set_modified();
             if(SaveChar(ch, ch->in_room))
                 return true;
 

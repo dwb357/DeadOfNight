@@ -361,8 +361,7 @@ void do_death_trap(char_data* v) {
     send_to_char("You bite the big one in a DT!\n\r", v);
     char_to_room(v, ROOM_PORTAL);
 
-    OfferChar(v, AUTO_RENT);
-    SaveChar(v, AUTO_RENT);
+    v->set_modified();
 }
 
 

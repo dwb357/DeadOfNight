@@ -395,6 +395,7 @@ bool bank (SPEC_ROOM_ARGS) {
         send_to_char("I'm sorry, but we can no longer hold more than 800000 coins per level.\n\r", ch);
         GET_GOLD(ch) += GET_BANK(ch)-GET_MAX_LEVEL(ch)*800000;
         GET_BANK(ch) = GET_MAX_LEVEL(ch)*800000;
+	ch->set_modified();
     }
 
     /*deposit*/
@@ -413,8 +414,7 @@ bool bank (SPEC_ROOM_ARGS) {
             GET_GOLD(ch) = GET_GOLD(ch) - money;
             GET_BANK(ch) = GET_BANK(ch) + money;
             print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
-	    OfferChar(ch, AUTO_RENT);
-            SaveChar(ch, AUTO_RENT);
+	    ch->set_modified();
             return true;
         }
         /*withdraw*/
@@ -433,6 +433,7 @@ bool bank (SPEC_ROOM_ARGS) {
                 GET_GOLD(ch) = GET_GOLD(ch) + money;
                 GET_BANK(ch) = GET_BANK(ch) - money;
                 print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
+		ch->set_modified();
                 return true;
             }
         }

@@ -342,11 +342,13 @@ void do_passwd(COMMAND_ARGS) {
     }
 
     player->password = crypt(npasswd, player->name);
+    player->set_modified();
 
     if(player != ch) {
         /*
         *   save char to file
         */
+	OfferChar(player, player->in_room);
         SaveChar(player, player->in_room);
 
         /*
