@@ -1,25 +1,11 @@
-create CGuild
-	number	1
-	name	"Immortals"
-	master	"Malice"
-	sponsor	"Malice"
-	max	7
-end
-create CGuild
-	number 	2
-	name	"Builders"
-	master	"Mbuna"
-	sponsor	"Mbuna"
-	abbrev	"BLDR"
-	max	7
-end
+# 1 was Immortals
+# 2 was Builders
 create CGuild
 	number	3
 	name	"Solarians"
 	master	"Henry"
 	sponsor	"Stormy"
 	entry	30
-	abbrev	"SOL"
 	eject	5
 	enlist	5
 	level	5
@@ -31,7 +17,6 @@ create CGuild
 	master	"Dracula"
 	sponsor	"Kajl"
 	entry	30
-	abbrev	"Kin"
 	enlist	3
 	level	4
 	eject	5
@@ -43,6 +28,5 @@ create CGuild
 	master	"Tivao"
 	sponsor	"Katelynn"
 	entry	15
-	abbrev	"Wat"
 	max	7
 end
