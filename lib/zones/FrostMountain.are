@@ -1004,3 +1004,44 @@ S
 12350 7 2100 900 2150 950
 12351 6 2200 800 2250 850
 ~
+#ZONE
+#12300
+frost mountain~
+12374 60 2
+M 0     12300     4     12315    baby eagle sentinel
+M 0     12301     8     12315    baby eagle
+M 0     12301     8     12315    baby eagle
+*
+M 0     12300     4     12316    baby eagle sentinel
+M 0     12300     8     12316    baby eagle
+M 0     12300     8     12316    baby eagle
+*
+M 0     12304     9     12338    frost eagle
+*
+M 0     12304     9     12339    frost eagle
+*
+M 0     12304     9     12340    frost eagle
+*
+M 0     12302     8     12341    huge female eagle
+M 0     12302     8     12341    huge female eagle
+M 0     12303     12     12341    huge male eagle
+*
+M 0     12302     8     12342    huge female eagle
+M 0     12303     12     12342    huge male eagle
+M 0     12303     12     12342    huge male eagle
+*
+M 0     12302     8     12343    huge female eagle
+M 0     12303     12     12343    huge male eagle
+M 0     12303     12     12343    huge male eagle
+*
+M 0     12302     8     12344    huge female eagle
+M 0     12302     8     12344    huge female eagle
+M 0     12303     12     12344    huge male eagle
+*
+M 0     12302     8     12345    huge female eagle
+M 0     12303     12     12345    huge male eagle
+*
+M 0     12302     8     12346    huge female eagle
+M 0     12303     12     12346    huge male eagle
+S
+
