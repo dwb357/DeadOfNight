@@ -93,10 +93,10 @@ RoomItemDesc RoomItems[RoomItemCount] =
 };
 
 Room::Room(void)
-    : flags(room_bits),
+    : flags(room_bits, room_bits_count),
       sector_type(sector_types, sector_types_count),
       river_dir(dirs, dirs_count),
-      tele_mask(tel_type)
+      tele_mask(tel_type, tel_type_count)
 {
     number = 0;
     name = strdup("name");

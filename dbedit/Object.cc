@@ -167,9 +167,9 @@ Object& Object::operator=(const Object& src)
 
 Object::Object(void)
     : type(item_types, item_types_count),
-      wear(wear_bits),
-      extra(extra_bits),
-      rest(rest_bits)
+      wear(wear_bits, wear_bits_count),
+      extra(extra_bits, extra_bits_count),
+      rest(rest_bits, rest_bits_count)
 {
     int		i;
     

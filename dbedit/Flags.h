@@ -12,7 +12,7 @@ class CursesWindow;
 class Flags
 {
 public:
-    Flags(const char* n[32]);
+    Flags(const char** n, int max);
     Flags(const Flags& s);
     
     Flags&		operator=(const Flags& src);

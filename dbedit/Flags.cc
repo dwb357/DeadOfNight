@@ -20,14 +20,11 @@ private:
 };
 
 
-Flags::Flags(const char* n[32])
+Flags::Flags(const char** n, int iMax)
 {
     names = n;
     bits = 0;
-
-    for(max = 31 ; max >= 0 && !n[max] ; --max)
-	;
-    max++;
+    max = iMax;
 }
 
 int Flags::Edit(const char* title)
@@ -67,7 +64,7 @@ const char* Flags::BitName(int num) const
 {
     static char	buf[32];
     
-    if(names[num] && *names[num])
+    if(num < max && names[num] && *names[num])
 	return names[num];
     else
     {
