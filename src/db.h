@@ -5,9 +5,9 @@
 *  file: db.h , Database module.                          Part of DIKUMUD *
 *  Usage: Loading/Saving chars booting world.                             *
 *
-*  $Author: dwb $
-*  $Date: 1996/03/09 17:20:02 $
-*  $Revision: 1.12 $
+*  $Author: egreen $
+*  $Date: 1996/03/18 00:19:00 $
+*  $Revision: 1.13 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -309,6 +309,10 @@ extern array_t object_list;
 extern struct index_data* obj_index;
 extern int top_of_objt;
 extern long obj_count;
+
+extern struct index_data* script_index;
+extern int top_of_scriptt;
+extern long script_count;
 
 #if HASH
 extern struct hash_header room_db;
