@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 2000/10/18 22:39:44 $
-#  $Revision: 1.98.2.1 $
+#  $Date: 2000/10/18 23:16:50 $
+#  $Revision: 1.99 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -136,6 +136,7 @@ FILES_c =  \
 	find.cc \
 	hero.cc \
 	interp.cc \
+	legend.cc \
 	magic.cc \
 	magicutils.cc \
 	mobact.cc \
@@ -215,6 +216,7 @@ FILES_h = \
 	heap.h \
 	hero.h \
 	interp.h \
+	legend.h \
 	regen.h \
 	magicutils.h \
 	mobact.h \

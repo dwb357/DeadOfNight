@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:30 $
-*  $Revision: 1.38.2.1 $
+*  $Date: 1999/12/08 08:57:14 $
+*  $Revision: 1.39 $
 ***************************************************************************/
 
 #include "config.h"
@@ -42,6 +42,7 @@
 #include "util_str.h"
 #include "shop.h"
 #include "hero.h"
+#include "legend.h"
 #include "util_mem.h"
 #include "siteban.h"
 #include "CGuild.h"
@@ -151,6 +152,8 @@ void close_world(void)
     kill_boards();
     log("kill hero list");
     kill_hero_list();
+    log("kill legend list");
+    kill_legend_list();
     log("kill command pointers");
     kill_command_pointers();
     log("kill shops");

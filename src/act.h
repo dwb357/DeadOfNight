@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/07/30 22:55:39 $
-*  $Revision: 1.46 $
+*  $Date: 2001/02/06 21:38:38 $
+*  $Revision: 1.47 $
 */
 
 int shifter_form_test(int position);
@@ -158,6 +158,7 @@ ADD_COMMAND(last);
 ADD_COMMAND(last_rite);
 ADD_COMMAND(lay_on_hands);
 ADD_COMMAND(leave);
+ADD_COMMAND(legendlist);
 ADD_COMMAND(levels);
 ADD_COMMAND(levitate);
 ADD_COMMAND(load);

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2001/05/26 03:01:30 $						  *
-*  $Revision: 1.152 $							  *
+*  $Author: smith $							  *
+*  $Date: 2001/07/07 14:37:31 $						  *
+*  $Revision: 1.153 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -43,6 +43,7 @@
 #include "util_str.h"
 #include "track.h"
 #include "hero.h"
+#include "legend.h"
 #include "utils.h"
 #include "util_mem.h"
 #include "utility.h"
@@ -2499,9 +2500,10 @@ void boot_players(const char* dir)
 		    ptr->members[ptr->number++] = line;
 		}
 	    }
-	    else
+	    else {
 		add_char_to_hero_list(ch);
-
+		add_char_to_legend_list(ch);
+	    }
 	    extract_char(ch);
 	    purge_deleted();
 	}

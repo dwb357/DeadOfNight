@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/07/07 14:00:00 $
-*  $Revision: 1.16 $
+*  $Date: 2001/07/07 14:53:13 $
+*  $Revision: 1.17 $
 */
 #include "config.h"
 
@@ -30,6 +30,7 @@
 #include <list>
 #include "sblock.h"
 #include "act.h"
+#include "legend.h"
 
 #define MAX_HEROES 20
 
@@ -128,6 +129,8 @@ void add_char_to_hero_list(char_data *ch)
 
     if(IS_GOD(rch))
 	return;
+    if(is_legend(rch))
+        return;
     
     list<hero_info>::iterator	current = find(heroes.begin(),
 					       heroes.end(),

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/04/16 09:01:43 $
-*  $Revision: 1.42 $
+*  $Author: dwb $
+*  $Date: 2001/04/17 05:56:54 $
+*  $Revision: 1.43 $
 */
 
 #include "config.h"
@@ -26,7 +26,8 @@
 #include "util_mem.h"
 #include "act.h"
 #include "db.h"
-
+#include "legend.h"
+#include "hero.h"
 #define MAX_NAME_LEN	20
 
 typedef struct Variable	Variable;
@@ -72,6 +73,9 @@ static int var_flee(struct char_data* ch,
 		    struct char_data* vict,
 		    Variable* var, const char* arg);
 static int var_home(struct char_data* ch,
+		    struct char_data* vict,
+		    Variable* var, const char* arg);
+static int var_legend(struct char_data* ch,
 		    struct char_data* vict,
 		    Variable* var, const char* arg);
 
@@ -185,6 +189,11 @@ Variable Variables[] =
     },
     {	"glevel",	"",
 	vtWord,		CHAROFF(guild_level),0,	TRUST_LORD,	NULL
+    },
+// *FIXME* min imm level to toggle legend status - Smith.
+    {	"legend",	"make target a legend",
+	vtFlag,		CHAROFF(flags),		0,	1,
+	var_legend,	PLR_LEGEND
     },
     {	NULL   }
 };
@@ -605,21 +614,43 @@ static int var_home(struct char_data* ch,
 }
 
 static int var_flee(struct char_data* ch,
-		     struct char_data* vict,
-		     Variable* var, const char* arg)
+                     struct char_data* vict,
+                     Variable* var, const char* arg)
 {
-    int		flee = atoi(arg);
-    int		hp = GET_MAX_HIT(vict) / 3;
+    int         flee = atoi(arg);
+    int         hp = GET_MAX_HIT(vict) / 3;
 
     if(flee < 0)
-	flee = 0;
+        flee = 0;
     else if(flee > hp)
     {
-	print_ch(ch, "flee must be between 0 and %d\n\r", hp);
-	flee = hp;
+        print_ch(ch, "flee must be between 0 and %d\n\r", hp);
+        flee = hp;
     }
 
     vict->flee = flee;
+
+    return 1;
+}
+
+static int var_legend(struct char_data* ch,
+		     struct char_data* vict,
+		     Variable* var, const char* arg)
+{
+    dword*	ptr = ADDR_OF(vict, var->offset, dword*);
+
+    if(!strcmp(arg, "off")) {
+	*ptr &= ~var->extra;
+        remove_char_from_legend_list(vict);
+        add_char_to_hero_list(vict);
+    }
+    else if(!strcmp(arg, "on")) {
+	*ptr |= var->extra;
+        add_char_to_legend_list(vict);
+        remove_char_from_hero_list(vict);
+    }
+    else
+	send_to_char("argument must be \"on\" or \"off\"\n\r", ch);
 
     return 1;
 }

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/04/21 13:54:48 $
-*  $Revision: 1.155 $
+*  $Date: 2001/04/22 04:29:22 $
+*  $Revision: 1.156 $
  ***************************************************************************/
 
 #include "config.h"
@@ -44,6 +44,7 @@
 #include "find.h"
 #include "sblock.h"
 #include "hero.h"
+#include "legend.h"
 #include "track.h"
 #include "recept.h"
 #include "magicutils.h"
@@ -2895,6 +2896,7 @@ void delete_player(const char* name, char_data* ch)
 	    true, ch, NULL, NULL, TO_ROOM);
 	send_to_char("You have been deleted.\n\r", ch);
 
+	remove_char_from_legend_list(ch);
 	remove_char_from_hero_list(ch);
 	extract_char(ch);
     }

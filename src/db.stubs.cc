@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:50 $
-*  $Revision: 1.38 $
+*  $Author: smith $
+*  $Date: 2001/07/07 03:02:01 $
+*  $Revision: 1.39 $
 */
 
 #include "config.h"
@@ -253,6 +253,10 @@ int EXP_TO_LEVEL(struct char_data* ch, int level)
 }
 
 void add_char_to_hero_list(struct char_data *ch)
+{
+}
+
+void add_char_to_legend_list(struct char_data *ch)
 {
 }
 

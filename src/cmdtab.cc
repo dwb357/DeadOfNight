@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/02/06 21:38:38 $
-*  $Revision: 1.86 $
+*  $Author: smith $
+*  $Date: 2001/06/25 04:54:20 $
+*  $Revision: 1.87 $
  */
 
 #include "config.h"
@@ -536,6 +536,7 @@ struct command_info cmd_list[] = {
    { "sing", 458, WHILE_RESTING | whMounted | whFighting, do_sing, 0, 0 },
    { "taunt", 459, WHILE_RESTING | whMounted | whFighting, do_taunt, 0, 0 },
    { "riddle", 460, WHILE_RESTING | whMounted, do_riddle, 0, 0 },
+   { "legendlist", 461, WHILE_DEAD, do_legendlist, 0, 0 },
 
    { 0 }
 };
