@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/10 06:50:42 $
-*  $Revision: 1.51 $
+*  $Date: 1998/01/11 23:25:48 $
+*  $Revision: 1.52 $
  */
 
 #include "config.h"
@@ -88,7 +88,7 @@ struct command_info cmd_list[] = {
   { "say", 17, WHILE_RESTING | whMounted | whFighting, do_say, 0, 0 },
   { "shout", 18, WHILE_RESTING | whMounted | whFighting, do_comm, 2, 0 },
   { "tell", 19, WHILE_RESTING | whMounted | whFighting, do_tell, 0, 0 },
-  { "inventory", 20, WHILE_DEAD, do_inventory, 0, 0 },
+  { "inventory", 20, WHILE_RESTING | whMounted | whFighting, do_inventory, 0, 0 },
   { "qui", 21, WHILE_DEAD, do_qui, 0, 0 },
   { "bounce", 22, WHILE_STANDING, do_action, 0, 0 },
   { "smile", 23, WHILE_RESTING | whMounted | whFighting, do_action, 0, 0 },
