@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/17 03:21:06 $
-*  $Revision: 1.88 $
+*  $Date: 1996/12/19 05:49:14 $
+*  $Revision: 1.89 $
 ************************************************************************* */
 
 #include "config.h"
@@ -834,7 +834,7 @@ void do_at(struct char_data *ch, char *argument, int cmd)
     char_from_room(ch);
     char_to_room(ch, location);
 
-    command_interpreter(ch, command, 1);
+    command_interpreter(ch, command, 0);
   
     /* check if the guy's still there */
     for (target_mob = real_roomp(location)->people; target_mob; target_mob =
