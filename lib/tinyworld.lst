@@ -151,7 +151,9 @@ giantbees                       12450-12550
 Twilight_Forest                 12551-12614
 Drahq				12615-12699
 Tundra				12700-12824
-Unallocated2			12825-14999
+# gap - to be filled by 2 zones but not just yet.
+cathedral                       12950-12999
+Unallocated2			13000-14999
 freeholding			15000-15124
 BeatenPaths			15125-15199
 TheDunes			15200-15374
