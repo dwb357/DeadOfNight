@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/06/12 08:32:11 $
-*  $Revision: 1.64 $
+*  $Date: 2002/09/06 02:38:10 $
+*  $Revision: 1.65 $
 */
 
 #include "system.h"
@@ -754,7 +754,7 @@ void weight_change_object(obj_data *obj, int weight)
 
     if((obj->weight + weight) < 1) {
         weight = 1 - obj->weight;
-        print_slog("Bad weight change on an object %s.", obj->GetName());
+        print_log("Bad weight change on an object %s.", obj->GetName());
     }
 
     obj->weight += weight;
@@ -766,7 +766,7 @@ void weight_change_object(obj_data *obj, int weight)
         IS_CARRYING_W(tmp_ch) += weight;
 	if(IS_CARRYING_W(tmp_ch) < 0)
 	{
-	    print_slog("Bad weight change on character %s.", 
+	    print_log("Bad weight change on character %s.", 
 		       GET_REAL_NAME(tmp_ch));
 	    IS_CARRYING_W(tmp_ch) = 0;
 	}
