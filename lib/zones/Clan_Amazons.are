@@ -29,7 +29,7 @@ She has blonde hair and a dark tan from many days under the sun.  As you
 look into her pale blue eyes, you see years of pain...a brief image of a
 man with a knife...She and her twin sister bear small matching scars. 
 ~
-65538 33554432 0 A 4
+65538 33554432 0 A 6
 75 -20 -20 75d8+3960 8d8+39
 -1 0 0 1
 7 7 5 0 1055744 0
@@ -53,7 +53,7 @@ skirt and a chestpiece crafted of bone beads.  Aviananne's golden hair is
 woven into many tiny braids which are looped into  elaborate coils about
 her head.
 ~
-65538 33554432 0 A 4
+65538 33554432 0 A 6
 75 -20 -20 75d8+3960 8d8+39
 -1 0 0 1
 7 7 5 0 1055744 0
@@ -100,7 +100,7 @@ use~
 0 0 0 0
 20 0 0
 P
-board -guild=7 -remove=5 -read=1 -write=1
+board
 #30403
 amazons tree atm shade~
 the magical tree~
@@ -153,7 +153,7 @@ S
 #30402
 Junction in Bridges~
 Some pontoon bridges interesect here, there are many running in all
-directions.  Some long some short.  The forest looks the same in all
+directions.  Some long, some short.  The forest looks the same in all
 directions and the sun barely peeks through the thick trees.  Some small
 bridges lead to crude looking but sturdy huts where the ancient
 inhabitants lived.
@@ -372,7 +372,7 @@ D2
 D0
 ~
 ~
-0 0 30415
+0 0 30462
 S
 #30412
 Junction in Bridges~
@@ -446,15 +446,11 @@ WHOOPS!.... You make a wrong turn and fall off the bridge.  You plummet
 through the forest, branches scraping you all the way down.  My the
 ground is approaching awful fast, time to break out the old recall?
 ~
-0 576 3
+0 576 -1 12 30462 2 0 3
 D5
 ~
 ~
 11 0 30420
-D2
-~
-~
-8 0 30411
 S
 #30416
 You fall to your bloody death~
@@ -641,7 +637,7 @@ its bounds are marked by smooth white stones the size of a woman's fist.
 There are some scuff marks in the grass here that show you that someone
 was fighting here.  There are benches at opposite edges of the circle
 which are probably for combatants to sit on and rest.  There are also
-ashes on the ground which tell you that this might be the site of Amazons
+ashes on the ground which tell you that this might be the site of Amazon
 ceremonies.   All around you is the training ground for young warriors.
 ~
 0 131840 2 2
@@ -688,7 +684,7 @@ Southwestern Training Area~
 In this area of the training grounds, a small group of musicians practice
 for a festival that appears to be coming up.  A hobbit woman plays the
 pipe, a gnome plays the drums, and a half-elf plays a lute of some sort. 
-To the east you see a very large hut.  You note that the women inside the
+To the west you see a very large hut.  You note that the women inside the
 hut, like you, cannot help to dance to the enchanting rhythm.
 ~
 0 512 2
@@ -810,7 +806,8 @@ S
 Donation Room~
 This seems to be the junk hut.  Things of all natures lie about this
 place.  You see old spears and shields but also bits of armor, food, and
-plant matter.  What is going on in here anyway?
+plant matter.  What is going on in here anyway? There is a large glowing
+sign floating in mid air here.
 ~
 0 524 0
 D1
@@ -820,8 +817,10 @@ D1
 E
 bits~
 This used to be a room full of masks and costumes for the amazons rituals.  What happened here is that a wild boar got into the village and laid waste to this room before it was killed.  Since then, they Amazons have put random stuff in here.~
-P
-room_saver
+E
+sign~
+Please don't use this donation room to store items. A strange tear in the fabric of the Realms is present here..
+Alicia~
 S
 #30435
 Northwestern Training Area~
@@ -912,7 +911,7 @@ dwarves play dice, while a crowd of half-orcs in the far corner are
 watching an armwrestling match.  You notice the table next to you move a
 little and realize that under it, an elf and a human are kissing
 passionately.   Maybe this wouldn't be such a bad place to have a private
-conversation.  Everyone around here is too busy too listen anyway...
+conversation.  Everyone around here is too busy to listen anyway...
 ~
 0 512 0
 D3
@@ -938,7 +937,7 @@ Valkyerie's Quarters~
 This is where the tribes second in command lives.  It was designed with
 practicality in mind but also with a tasteful eye.  The straw pallet in
 the corner is overlaid with a featherbed which is clothed in deep green
-silk.  The floor is packed dirt, but with patterend woven mats covering
+silk.  The floor is packed dirt, but with patterned woven mats covering
 it.  The leather flap by the door is well made and painted with symbols
 of protection, and a delicate glass windchime hangs near it.  It's
 tinkling sound carries into the room and makes it feel light and airy.  
@@ -1016,7 +1015,7 @@ S
 #30444
 Up a small hill~
 Your feet take to the gentle slope here, and your breath in the fragrance
-of the scented grasses that yo tread on.  It's an all around beautiful
+of the scented grasses that you tread on.  It's an all around beautiful
 day and you can't help but enjoy the fresh air and light excercise.  Some
 insect-eating birds dart overhead chasing things that you cannot see.  To
 the east the ground gets a bit steeper, and back to the west you see a
@@ -1134,8 +1133,8 @@ D5
 S
 #30451
 A Flowery Field~
-The flowers here are simply extraordinary.  The patch you stand in now
-are in all shades of blues and violets.  There are bluebells, asters,
+The flowers here are simply extraordinary.  The patch you stand in now is
+in all shades of blues and violets.  There are bluebells, asters,
 crocuses and violets but surprisingly no bees.  Perhaps, by some freak of
 nature, they found a place with more choice flowers than this.  You stand
 near a large flat rock that is only inches above the ground.  It looks
@@ -1215,7 +1214,7 @@ WOW.  You didn't know lemon trees could grow this big...but then again
 you didn't even know lemons grew on trees.  There is a wooden bench here
 whose seat is some kind of animal hide.  This seems like a peaceful
 enough spot.  When you look up you spy lots of lemons.  And lots of
-birds.  Maybe this sin't such a great place after all.
+birds.  Maybe this isn't such a great place after all.
 ~
 0 512 3
 D0
@@ -1282,6 +1281,9 @@ D2
 E
 ring wall~
 Among the many shiny prizes here is a large masculine ring.  A faceted ruby is set into the open mouth of a dragon.  Truly revolting. ~
+E
+altar~
+As you gaze at the altar, a feeling of serenity flows over you. You smile to yourself as thoughts of warmth, happiness and home fill your soul as the spirit of the Goddess Alicia envelops you.~
 S
 #30459
 The Pear Orchard~
@@ -1338,74 +1340,83 @@ D1
 ~
 0 0 30421
 S
+#30462
+You fall to your bloody death~
+WHOOPS!.... You make a wrong turn and fall off the bridge.  You plummet
+through the forest, branches scraping you all the way down.  My the
+ground is approaching awful fast, time to break out the old recall?
+~
+0 576 -1 50 30415 2 0 3
+S
 #LAYOUT
-30400 1 100 101 1383 655
-30401 1 1209 253 1259 303
-30402 1 1133 253 1183 303
-30403 1 1133 329 1183 379
-30404 1 1133 178 1183 228
-30405 1 1133 403 1183 453
-30406 1 1208 403 1258 453
-30407 1 1208 479 1258 529
-30408 1 1058 253 1108 303
-30409 1 1208 554 1258 604
-30410 1 983 253 1033 303
-30411 1 983 328 1033 378
-30412 1 983 403 1033 453
-30413 1 983 479 1033 529
-30414 1 1134 479 1184 529
-30415 1 908 328 958 378
-30416 1 1040 177 1090 227
-30417 1 908 479 958 529
-30418 1 1209 329 1259 379
-30419 1 1284 329 1334 379
-30420 0 831 325 881 375
-30421 1 329 325 379 375
-30422 0 754 322 804 372
-30423 0 681 324 731 374
-30424 0 606 325 656 375
-30425 0 756 254 806 304
-30426 0 537 325 587 375
-30427 0 606 400 656 450
-30428 0 606 250 656 300
-30429 0 538 400 588 450
-30430 0 606 475 656 525
-30431 0 538 475 588 525
-30432 0 538 250 588 300
-30433 0 606 175 656 225
-30434 0 538 175 588 225
-30435 0 463 250 513 300
-30436 0 463 325 513 375
-30437 0 463 400 513 450
-30438 0 463 475 513 525
-30439 0 388 400 438 450
-30440 0 387 248 437 298
-30441 0 462 174 512 224
-30442 0 463 100 513 150
-30443 0 388 325 438 375
-30444 0 326 400 376 450
-30445 0 326 475 376 525
-30446 0 251 475 301 525
-30447 0 176 475 226 525
-30448 0 101 400 151 450
-30449 0 101 475 151 525
-30450 -1 156 400 206 450
-30451 -2 211 400 261 450
-30452 -2 268 400 318 450
-30453 -2 211 325 261 375
-30454 -2 211 250 261 300
-30455 -2 272 250 322 300
-30456 -1 270 323 320 373
-30457 -2 211 175 261 225
-30458 -2 136 175 186 225
-30459 -2 270 175 320 225
-30460 -2 330 175 380 225
-30461 -2 330 250 380 300
+30400 1 100 100 1383 654
+30401 1 1232 269 1282 319
+30402 1 1156 269 1206 319
+30403 1 1156 345 1206 395
+30404 1 1156 194 1206 244
+30405 1 1156 419 1206 469
+30406 1 1231 419 1281 469
+30407 1 1231 495 1281 545
+30408 1 1081 269 1131 319
+30409 1 1231 570 1281 620
+30410 1 1006 269 1056 319
+30411 1 1005 344 1055 394
+30412 1 1006 419 1056 469
+30413 1 1006 495 1056 545
+30414 1 1157 495 1207 545
+30415 1 870 420 920 470
+30416 1 1063 193 1113 243
+30417 1 931 495 981 545
+30418 1 1232 345 1282 395
+30419 1 1307 345 1357 395
+30420 0 854 341 904 391
+30421 1 352 341 402 391
+30422 0 777 338 827 388
+30423 0 704 340 754 390
+30424 0 629 341 679 391
+30425 0 784 224 834 274
+30426 0 560 341 610 391
+30427 0 629 416 679 466
+30428 0 629 266 679 316
+30429 0 561 416 611 466
+30430 0 629 491 679 541
+30431 0 561 491 611 541
+30432 0 561 266 611 316
+30433 0 629 191 679 241
+30434 0 561 191 611 241
+30435 0 486 266 536 316
+30436 0 486 341 536 391
+30437 0 486 416 536 466
+30438 0 486 491 536 541
+30439 0 411 415 461 465
+30440 0 410 264 460 314
+30441 0 485 190 535 240
+30442 0 486 116 536 166
+30443 0 411 341 461 391
+30444 0 349 416 399 466
+30445 0 349 491 399 541
+30446 0 274 491 324 541
+30447 0 199 491 249 541
+30448 0 121 416 171 466
+30449 0 124 491 174 541
+30450 -1 178 416 228 466
+30451 -2 234 416 284 466
+30452 -2 291 416 341 466
+30453 -2 234 341 284 391
+30454 -2 234 266 284 316
+30455 -2 295 266 345 316
+30456 -1 293 339 343 389
+30457 -2 234 190 284 240
+30458 -2 159 190 209 240
+30459 -2 293 190 343 240
+30460 -2 353 191 403 241
+30461 -2 353 266 403 316
+30462 1 937 344 987 394
 ~
 #ZONE
 #30400
-Amazon Clan hall~
-30499 10 2
+Amazon Clan~
+30499 15 2
 * AUTHOR: Clan Administrator
 *                      objects
 X 0     30403     30436          remove atm
@@ -1421,8 +1432,8 @@ M 0     30402     1     30423    guard
 *                      doors
 D 0     30423     0     1    entrance gate
 D 0     30424     2     1    exit gate
-D 0     30435     3     1    queen's quarters entrance
-D 0     30441     1     1    queen's quarters exit
+D 0     30435     3     0    queen's quarters entrance
+D 0     30441     1     0    queen's quarters exit
 D 0     30435     0     1    valkyerie's quarters entrance
 D 0     30440     2     1    valkyerie's quarters exit
 D 0     30437     0     0    meeting hall entrance
