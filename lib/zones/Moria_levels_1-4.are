@@ -362,16 +362,9 @@ S
 #4274
 The valley~
   You are in a small valley, surrounded by hills and a mountain to
-the south.  In the mountain there is a cave.  To the north, a path
-stretches into the hills. 
+the south.  In the mountain there is a cave.
 ~
 27 0 2
-D0
-You can see the path through the hills. To the far north, you can
-make out some smoke.
-~
-~
-0 -1 9000
 D2
 ~
 ~
