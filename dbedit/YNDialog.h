@@ -1,9 +1,9 @@
 #ifndef YNDIALOG_H
 #define YNDIALOG_H
 
-#include "CursesW.h"
+#include "ncurses/cursesw.h"
 
-class YNDialog : public CursesWindow
+class YNDialog : public NCursesWindow
 {
 public:
     YNDialog(const char* title, ...);

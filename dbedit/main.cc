@@ -1,6 +1,6 @@
 #pragma implementation "ListEditor.h"
 
-#include "CursesW.h"
+#include "ncurses/cursesw.h"
 #include "Object.h"
 #include "Room.h"
 #include "Mobile.h"

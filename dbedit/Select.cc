@@ -2,7 +2,7 @@
 #include "Editors.h"
 
 #include <linux/termios.h>
-#include "CursesW.h"
+#include "ncurses/cursesw.h"
 #include <string.h>
 
 #define EDIT_COLS	60

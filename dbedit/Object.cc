@@ -4,7 +4,7 @@
 #include "ItemDescEditor.h"
 
 #include <linux/termios.h>
-#include "CursesW.h"
+#include "ncurses/cursesw.h"
 #include <string.h>
 
 #include "Editors.h"

@@ -4,9 +4,9 @@
 #ifndef EDIT_H
 #include "edit.h"
 #endif
-#include "CursesW.h"
+#include "ncurses/cursesw.h"
 
-class Editor : public CursesWindow
+class Editor : public NCursesWindow
 {
 public:
     Editor(const char* title, int lines, int cols);

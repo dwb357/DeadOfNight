@@ -17,8 +17,7 @@ FILES_cc =	main.cc			\
 		YNDialog.cc		\
 		diku.cc			\
 		constants.cc		\
-		misc.cc			\
-		CursesW.cc
+		misc.cc
 
 FILES_h =	edit.h			\
 		diku.h			\
@@ -46,15 +45,15 @@ SYMS =		-g
 CPPFLAGS =
 CXXFLAGS =	$(OPT) $(SYMS) -Wall -fexternal-templates
 LINKFLAGS =	$(OPT) $(SYMS)
-LIBS =		-lg++ -lncurses
+LIBS =		-lncurses -lncurses++ -lncurses -lncurses++
 
 all:	dbedit dbedit_s
 
 dbedit:	$(FILES_o)
-	g++ $(LINKFLAGS) $(CXXFLAGS) -o $@ $(FILES_o) $(LIBS)
+	$(CXX) $(LINKFLAGS) $(CXXFLAGS) -o $@ $(FILES_o) $(LIBS)
 
 dbedit_s:$(FILES_o)
-	g++ $(LINKFLAGS) $(CXXFLAGS) -o $@ $(FILES_o) $(LIBS) -static
+	$(CXX) $(LINKFLAGS) $(CXXFLAGS) -o $@ $(FILES_o) $(LIBS) -static
 
 clean:
 	-rm -f dbedit *.o .*.d *~

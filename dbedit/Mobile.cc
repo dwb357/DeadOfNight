@@ -325,7 +325,7 @@ const EVAL_H = 8;
 
 void Mobile::Evaluate(void)
 {
-    CursesWindow	window(EVAL_H, EVAL_W,
+    NCursesWindow	window(EVAL_H, EVAL_W,
 			       (LINES - EVAL_H) / 2, (COLS - EVAL_W) / 2);
     double		hp_level;
     int			use = 0;
@@ -333,22 +333,22 @@ void Mobile::Evaluate(void)
     // title/frame
     window.erase();
     window.box('|', '-');
-    window.mvaddstr(0, (EVAL_W - strlen(Name())) / 2, Name());
+    window.addstr(0, (EVAL_W - strlen(Name())) / 2, Name());
 
     hp_level = 2.5506 * 2.5506 - 4 * .7322 * (-11.934 - 
 					      DoDieRolls(max_hit, 1));
     hp_level = -2.5506 + sqrt(hp_level) / 2. / .7322;
 
-    window.mvprintw(1, 2, "Level:           %4d", level);
-    window.mvprintw(2, 2, "Dam:   %-9s %4d", damage, DoDieRolls(damage, 1));
-    window.mvprintw(3, 2, "Hps:   %-9s %4d", max_hit, (int) hp_level);
-    window.mvprintw(4, 2, "AC:    %-9d %4d", armor, 21 - armor);
-    window.mvprintw(5, 2, "ToHit: %-9d %4d", hitroll, 21 - hitroll);
+    window.printw(1, 2, "Level:           %4d", level);
+    window.printw(2, 2, "Dam:   %-9s %4d", damage, DoDieRolls(damage, 1));
+    window.printw(3, 2, "Hps:   %-9s %4d", max_hit, (int) hp_level);
+    window.printw(4, 2, "AC:    %-9d %4d", armor, 21 - armor);
+    window.printw(5, 2, "ToHit: %-9d %4d", hitroll, 21 - hitroll);
 
     use = (DoDieRolls(damage, 1) * 3 +
 	   (int) hp_level * 3) / 6;
 
-    window.mvprintw(6, 2, "Use:             %4d", use);
+    window.printw(6, 2, "Use:             %4d", use);
 
     // get it drawn
     refresh();

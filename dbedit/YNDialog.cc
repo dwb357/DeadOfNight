@@ -5,7 +5,7 @@
 #include <stdlib.h>
 
 YNDialog::YNDialog(const char* iTitle, ...)
-: CursesWindow(3, COLS - 8, 2, 4)
+: NCursesWindow(3, COLS - 8, 2, 4)
 {
     va_list	args;
     char	buf[COLS];
@@ -40,9 +40,9 @@ int YNDialog::Ask(const char* question, ...)
     {
 	erase();
 	box('|', '-');
-	mvaddstr(0, (width - strlen(title)) / 2, title);
-	mvaddstr(2, width - 15, "Answer y or n");
-	mvaddstr(1, 1, buf);
+	addstr(0, (width - strlen(title)) / 2, title);
+	addstr(2, width - 15, "Answer y or n");
+	addstr(1, 1, buf);
     
 	refresh();
 	c = getch();

@@ -5,7 +5,7 @@
 #include <stdlib.h>
 
 Editor::Editor(const char* t, int l, int c)
-: CursesWindow(l + 2, c + 2, (LINES - l - 2) / 2, (COLS - c - 2) / 2 )
+: NCursesWindow(l + 2, c + 2, (LINES - l - 2) / 2, (COLS - c - 2) / 2 )
 {
     title = strdup(t);
     width = c;
@@ -385,7 +385,7 @@ void StringEditor::DrawFrame(void)
 
 void StringEditor::DrawInsert(void)
 {
-    mvaddstr(lines + 1, 3, insert ? " Insert ----" : " Overwrite ");
+    addstr(lines + 1, 3, insert ? " Insert ----" : " Overwrite ");
 }
 
 void StringEditor::ToggleInsert(void)

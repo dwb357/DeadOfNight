@@ -78,7 +78,7 @@ Simulator::CommandTable	Simulator::commands[] =
 	 
 
 Simulator::Simulator(Room** l, int m, int* c, int start)
-    : CursesWindow(LINES, COLS, 0, 0)
+    : NCursesWindow(LINES, COLS, 0, 0)
 {
     rooms = l;
     max = m;
@@ -220,7 +220,7 @@ int Simulator::DoCommand(int argc, char** argv)
     CommandTable*	found;
     
     if((found = FindCommand(argv[0])) != NULL)
-	return (found->proc)(argc, argv);
+	return (this->*found->proc)(argc, argv);
 
     return 0;
 }

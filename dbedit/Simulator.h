@@ -11,9 +11,9 @@
 #include "ListEditor.h"
 #endif
 
-#include "CursesW.h"
+#include "ncurses/cursesw.h"
 
-class Simulator : public CursesWindow
+class Simulator : public NCursesWindow
 {
 public:
     Simulator(Room** l, int max, int* cnt, int start = 0);
