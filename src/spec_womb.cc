@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1996/03/27 07:47:41 $
-*  $Revision: 1.9 $
+*  $Date: 1996/04/01 02:18:13 $
+*  $Revision: 1.10 $
 */
 #include "config.h"
 
@@ -327,6 +327,12 @@ void	womb_class(womb_state* state, char_data* ch, const char* cmd)
 	    {
 		GET_RACE(ch) = RACE_LYCANTH;
 		state->state &= ~need_race;
+	    }
+	    else if(GET_RACE(ch) == RACE_LYCANTH)
+	    {
+		print_ch(ch, "Lycanthropes may only be shifters.\n");
+		GET_RACE(ch) = 0;
+		state->state |= need_race;
 	    }
 	}
     }
